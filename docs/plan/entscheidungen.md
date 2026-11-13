@@ -1031,7 +1031,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Danach:** Karte V1, Stücke 2, 4, 5, 6, 7.
 - Offen beim Projektinhaber: Reihenfolge, Kaimauer mit Kante und Pollern oder mit Geländer, Ladenschrift, Tiefe der Ladenfronten.
 
-## 14.11.2026, 00:27 – Ladenschrift angelehnt an die echten Marken (Wunsch 00:19)
+## 14.11.2026, 00:22 – Ladenschrift angelehnt an die echten Marken (Wunsch 00:19)
 - Jede Kette bekommt die Farben und die Schriftart ihres Vorbilds, aber kein Logo und kein Zeichen der echten Marke. Die Tabelle steht als `SCHILD_STIL` in `tools/welt_bau.py`:
 
   | Marke | Vorbild | Schild |
