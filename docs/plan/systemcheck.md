@@ -99,7 +99,7 @@ Werkzeug: `python3 tools/pruef_welt_karte.py` (liest Karte und Spurnetz, rechnet
 **Noch nicht gemessen (Vermutungen, die als Nächstes ein Werkzeug brauchen):** lichte Höhe der drei Unterführungen in der Welt; Höhen von Hochbahn und Fernbahn (rechnet die Welt selbst, die Karte hat keine Gleishöhen – es gibt nichts zum Vergleichen); Markierungen auf steilen Stücken; alles, was nur das Auge sieht (Flimmern, verzogene Bilder, Lücken zwischen Körpern) – dafür fehlt eine feste Bildrunde über die ganze Karte; Bildrate über die ganze Karte (misst nur der Projektinhaber).
 **Nichts davon ist behoben.** P1 und H1–H3 haben dieselbe Wurzel wie das Planum (die Welt formt den Boden nicht); Vorschlag: ein Bauzettel „Boden formen“ (Straßen nach Profil, Wasser waagerecht, Plätze eben, Boden an Türen).
 
-## 10. Nachtrag 13.11., 16:40 – „Haben wir alles überprüft?“ (Auftrag 16:25)
+## 10. Nachtrag 13.11., 16:30 – „Haben wir alles überprüft?“ (Auftrag 16:25)
 | Nr. | Befund | Stand |
 |---|---|---|
 | H4 | **Brücken nur 12 m breit statt 29–37 m.** Das Welt-Werkzeug rechnet die Breite der Straße in Feldern und setzt sie als Meter ein (`welt_bau.py`, Straßenbrücken, seit Rohbau 1b). Wer auf einer Brücke am Rand läuft, fällt: Ring bis 31 m, Schräge 8 m, Kanalbrücke 4 m, Kaistraße 3 m. 1.626 von 2.442 Querproben neben der Platte (neue Prüfung K5). Autos nicht betroffen: alle 894 Spurpunkte liegen auf der Platte. Die weißen Streifen unter der Ringbrücke (Bildrunde Nr. 15) sind Markierungen, die über die Plattenkante hängen | gemessen, nicht behoben – Lieferung 1 „Boden formen“, Punkt 4 |

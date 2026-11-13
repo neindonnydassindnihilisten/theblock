@@ -6639,10 +6639,10 @@
        "art": "befehl",
        "befehl": "python3 tools/pruef_welt_bau.py",
        "erwartet": [
-        "^K1",
-        "^K2",
-        "^K3",
-        "^K4"
+        "K1 +Lichte",
+        "K2 +Körper",
+        "K3 +Böschungen",
+        "K4 +Spurpunkte"
        ]
       },
       {
@@ -6757,7 +6757,7 @@
        "art": "datei",
        "datei": "docs/plan/systemcheck.md",
        "enthaelt": [
-        "## 10. Nachtrag 13.11., 16:40",
+        "## 10. Nachtrag 13.11., 16:30",
         "H4",
         "Brücken nur 12 m breit"
        ]
@@ -6766,7 +6766,7 @@
        "art": "befehl",
        "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
        "erwartet": [
-        "^K5"
+        "K5 +Brückenplatte"
        ]
       },
       {
