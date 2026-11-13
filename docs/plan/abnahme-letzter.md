@@ -1,16 +1,15 @@
-# Abnahme-Bericht 2026-11-13-2315 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-2330 (13.11.2026)
 
-Auftrag im Wortlaut: „Ich habe nicht ganz verstanden was du fixen wolltest und was du gefixt hast, das was kaputt war, was ich vorhin gemeint hatte war, dass die Brücken seitliche am Anfang jeweils die Lücken bzw Löcher haben, wie hier auf dem Bild immernoch zu sehen. Das meinst du mit 1. C, oder? Dann bin ich einverstanden, erst Generator umbauen. 2. Ja 3. Ja, nur schade, dass alles zweidimensional und flach ist"
+Auftrag im Wortlaut: „Beim Marktplatz ist der Boden zu tief irgendwie? Dachte wir haben Höhenchecks? Wo kommen denn diese ganzen Kartenfehler her? Muss man übrigens noch was am Map Editor ändern?"
 
-**2 erfüllt · 0 teilweise · 3 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Erklären, was gefixt werden sollte und was gefixt wurde | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 2 | Löcher seitlich am Anfang der Brücken beheben (Teil des bestätigten B) | ✔ erfüllt | K7  Widerlager ohne Graben: Boden hinter dem Plattenende (15012 Proben)    0 Enden mit Graben, 0 Proben über 0,6 m tiefer; braucht den Blick des Projektinhabers: Kaistraße West Brückenanfang aus dem Blickwinkel des Bildes |
-| 3 | Generator wellenfrei umbauen, dann Brücken gerade (C) | ○ offen | Bauzettel zum Okay folgt (Regel: nichts bauen ohne Okay) |
-| 4 | Schrift je Kette oder Laden (Ja) | ○ offen | Vorschlag liegt beim Projektinhaber (Design: fragen) |
-| 5 | Ladenfronten räumlicher statt flach | ○ offen | Vorschlag liegt beim Projektinhaber |
+| 1 | Marktplatz nachsehen: warum liegt der Boden zu tief | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 2 | Erklären, warum die Höhenprüfungen es nicht als Fehler gemeldet haben | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 3 | Erklären, woher die Kartenfehler kommen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 4 | Sagen, ob am Karteneditor etwas zu ändern ist | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

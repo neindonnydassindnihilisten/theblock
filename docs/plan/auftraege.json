@@ -7819,6 +7819,69 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2330",
+   "zeit": "2026-11-13 23:30",
+   "wortlaut": "Beim Marktplatz ist der Boden zu tief irgendwie? Dachte wir haben Höhenchecks? Wo kommen denn diese ganzen Kartenfehler her? Muss man übrigens noch was am Map Editor ändern?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Marktplatz nachsehen: warum liegt der Boden zu tief",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Marktplatz: 1 m Stufe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Erklären, warum die Höhenprüfungen es nicht als Fehler gemeldet haben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Sammelposten F"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Erklären, woher die Kartenfehler kommen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Woher die Fehler kommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sagen, ob am Karteneditor etwas zu ändern ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Karteneditor"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

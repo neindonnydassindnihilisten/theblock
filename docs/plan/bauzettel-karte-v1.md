@@ -120,7 +120,7 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | Ufermauer am Ostende der Kanalbrücke: Spalt an der Ecke zwischen Mauer und Gehweg (gemeldet 22:10, Bodenstreifen behoben) | 140,427 | offen – Sprungpunkt „Test: Kanalbrücke Ostende“ |
 | W2: 3 geschlossene Höfe ohne Zugang (360, 94, 61 m²) | 301,399 · 411,482 · 333,480 | mit Stück 2 (Durchgänge) |
 | W3: ein Wartehäuschen steht auf der Fahrbahn | 290,517 | mit Stück 4 |
-| P4: Marktplatz 1,8 m Höhenunterschied (Straßenfelder im Platz behalten ihr Profil) | 385,504 | offen |
+| Marktplatz: 1 m Stufe zur Straße im Norden und im Süden (Platz waagerecht auf 4 % Gefälle; Regel „Plätze eben“) – ebenso Basketballplatz 0,7 m, Parkplatz 0,6 m | 385,496 · 385,512 | offen – Vorschlag 23:31, wartet auf Entscheidung |
 | Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
 | E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
 | F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
