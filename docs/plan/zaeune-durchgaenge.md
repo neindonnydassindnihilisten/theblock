@@ -38,7 +38,7 @@ Die Stadt steigt von Süden nach Norden an: Strom und Hafen unten, darüber Kana
 
 ## 3. Viertel für Viertel
 **Hinweis 13.11.:** Die ausführlichen Steckbriefe der Viertel stehen jetzt in `viertel.md` (ostdeutsche Hafenstadt, 1996). Hier bleibt, was Grenzen und Durchgänge betrifft.
-Zahlen aus Karte 2 (Entwurf 12), Flächen in Prozent der Viertelfläche, Grenzen in km.
+Zahlen aus Karte 2 (Entwurf 12; Entwurf 13 ändert nur Werk und Hafen), Flächen in Prozent der Viertelfläche, Grenzen in km.
 **Achtung (13.11.): Die Spalten Fläche, Fahrbahn bis Hof (in Prozent) und „Hofgröße Median“ sind unzuverlässig** (Viertel-Raster reicht über die Stadt hinaus; Median zählt Restflächen). Verlässlich: Zahl der Häuser. Siehe Abschnitt 8.
 | Viertel | Fläche | Häuser | Fahrbahn | Gehweg | Grün | Haus | Hof | Höfe (offen / nur über Grün / umschlossen) | Hofgröße Median | Gehweg–Hof | Gehweg–Grün | Grün–Hof | Ufer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -88,9 +88,10 @@ Zahlen aus Karte 2 (Entwurf 12), Flächen in Prozent der Viertelfläche, Grenzen
 - **Dekoration:** Paletten, Fischkisten, Taue, Kräne, Gleisreste, Laternen an hohen Masten.
 
 ### 3.6 Werk „Hörma und Söhne“ – eine Mauer, ein Tor, das Zuhause
-- **Bauweise:** 13 ha, 3 Häuser, 86 % Grün (verwildert), Kesselhaus mit Schornstein (25 m), 9 Mauerstücke (23–72 m lang, 0,7–2,6 m hoch), ein Tor, Zufahrt, Stellplatz, Garten mit Beeten, Grill.
+- **Bauweise:** 13 ha, 86 % Grün (verwildert); seit Entwurf 13 fünf Gebäude (Kesselhaus mit Flügel und Anbau, Werkstatt im Garten, ein Stück Damm), Schornstein 27 m, Turm; 9 Mauerstücke (0,7–2,6 m hoch, zusammen rund 400 m), ein Tor, Zufahrt, Stellplatz, Garten mit Beeten, Grill.
+- **Entscheidung 13.11., 10:51 – ersetzt die Lücken-Regel für das Werk:** „Mauer muss zu, Kesselhaus hat eigenes ehemaliges Industriegebiet, da gibts keine Tore.“ Die 9 Stücke stehen heute verstreut auf dem Gelände und bilden keine Grenze. Neu: eine geschlossene Mauer um das Grundstück. Wie man hineinkommt, ist noch zu klären (Frage gestellt). Kartenänderung, noch nicht gebaut.
 - **Grenz-Sprache:** die einzige echte Ummauerung der Stadt (A27). Die Mauer erzählt die Geschichte: hoch, wo das Werk noch steht; niedrig und eingefallen, wo es verfällt.
-- **Was zu ist:** die hohen Stücke (über 2 m) sind Sperre, die niedrigen Kante oder Hürde – **die Lücken sind die Schleichwege nach Hause.** Das Tor ist das erste Tor, das dem Spieler gehört (Zustand offen/zu, später abschließbar).
+- **Was zu ist (überholt für das Werk seit 13.11., 10:51 – Mauer wird geschlossen, siehe oben):** die hohen Stücke (über 2 m) sind Sperre, die niedrigen Kante oder Hürde – **die Lücken sind die Schleichwege nach Hause.** Das Tor ist das erste Tor, das dem Spieler gehört (Zustand offen/zu, später abschließbar).
 - **Hier lohnt die Mechanik zuerst:** Übersteigen nach Höhe, Tor-Zustand. Beides lässt sich am eigenen Grundstück sorgfältig bauen und prüfen, bevor es die ganze Stadt betrifft.
 - **Dekoration:** alte Bäume, Schrott, Schienenreste, Unkraut; im Garten, was der Spieler baut (Grundstücke B1, B2).
 

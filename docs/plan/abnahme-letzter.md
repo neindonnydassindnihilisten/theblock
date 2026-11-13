@@ -1,14 +1,20 @@
-# Abnahme-Bericht 2026-11-13-1011 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1051 (13.11.2026)
 
-Auftrag im Wortlaut: „1. Läuft alles stabil. Es stören tatsächlich große offene Fläche, es gibt noch kein Bahnhof? Manche Straßen sind leicht "stufen" formig, nicht so wie früher aber bisschen. Innenhof des Plattenbaus ist komplett leer. Kesselhaus grundstück hat durchgänge zum plattenbau wieso auch immer, Kesselhaus grundstück hat keine Grenzen. 2. Zum teste passt es, bisschen mehr wäre toll, aber jetzt schauen wir erstmal 3. Lass uns nochmal checken ob die Systeme richtig gebaut sind und aktuell sind 4. passt"
+Auftrag im Wortlaut: „1. doc nachziehen, dann schreiben
+2. mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet, da gibts keine Tore.
+3. Kann erstmal bleiben
 
-**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+Ich hätte gerne den Überblick, welche Systeme von uns neu und aktuell sind, und welche noch alt. Bevor wir anfangen alte System in die neue freshe Map einzubauen, sowie verkehr und npcs und alles andere wäre es wichtig, alles nochmal nachzuvollziehen um den Überblick zu haben. Wir stecken sehr viel Arbeit in die Map, wäre schade wenn wir jetzt zu schnell weitergehen und uns Probleme bauen"
+
+**2 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Beobachtungen aufnehmen und die Ursachen klären (offene Flächen, Bahnhof, Stufen, leerer Hof, Kesselhaus ohne Grenzen) | ◐ teilweise | Ursachen geklärt und belegt; behoben ist nichts, das braucht einen Bauzettel und ein Okay |
-| 2 | Welt-Kit passt zum Testen, etwas mehr wäre gut, erstmal schauen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 3 | Prüfen, ob die Systeme richtig gebaut und aktuell sind | ◐ teilweise | Kern, Karte, Welt-Werkzeug, Verkehr, Fahren, Passanten, Docs und Werkzeuge geprüft; nicht geprüft: Inhalt der übrigen Kartenfelder, fünf ältere Docs, ruhende Systeme, Verkehr in der Welt gegen die Messlatte |
+| 1 | Docs nachziehen | ◐ teilweise | nachgezogen: gesamtplan (Stand je Phase, Abschnitte 2, 4, 6), verbindungen (Abschnitt 9), weltaufbau, viertel, zaeune-durchgaenge, kartenregeln (A27), fahrplan, CLAUDE.md, Quellen-Register. Nicht neu gefasst: Gesamtplan als Fassung 4 mit neuer Reihenfolge (wartet auf Bestätigung der Reihenfolge); die Plan-Docs für später und die ruhenden Docs sind nur eingeordnet, nicht geprüft |
+| 2 | Danach den Bauzettel schreiben (Die Welt liest die ganze Karte) | ✔ erfüllt | docs/plan/bauzettel-welt-liest-karte.md vorhanden und belegt |
+| 3 | Mauer am Kesselhaus muss zu: eigenes ehemaliges Industriegebiet, keine Tore | ◐ teilweise | Entscheidung festgehalten (entscheidungen, viertel, zaeune-durchgaenge, kartenregeln, Register Q-WA10); gebaut ist nichts – braucht Kartenrunde 2 (Entwurf 14) und zwei Antworten: wo die Mauer läuft, wie man hineinkommt |
+| 4 | Kanaltal im Norden kann erstmal bleiben | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 5 | Überblick: welche Systeme sind neu und aktuell, welche alt – alles nachvollziehen, bevor alte Systeme in die neue Karte kommen | ◐ teilweise | Überblick steht (alle 40 alten Module, neuer Motor, Rechenkern, Werkzeuge, Daten, Karte, 45 Docs eingeordnet). Nicht geprüft: Logik der alten Module im Einzelnen, die 44 Tests des alten Spiels, ob Figur/Editor/Bildplan zum finalen Stil passen, Inhalt der Plan-Docs für später |
 
 ## Daueranforderungen
 | Regel | | Beleg |

@@ -5634,6 +5634,142 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1051",
+   "zeit": "2026-11-13 10:51",
+   "wortlaut": "1. doc nachziehen, dann schreiben\n2. mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet, da gibts keine Tore.\n3. Kann erstmal bleiben\n\nIch hätte gerne den Überblick, welche Systeme von uns neu und aktuell sind, und welche noch alt. Bevor wir anfangen alte System in die neue freshe Map einzubauen, sowie verkehr und npcs und alles andere wäre es wichtig, alles nochmal nachzuvollziehen um den Überblick zu haben. Wir stecken sehr viel Arbeit in die Map, wäre schade wenn wir jetzt zu schnell weitergehen und uns Probleme bauen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Docs nachziehen",
+     "status": "teilweise",
+     "fehlt": "nachgezogen: gesamtplan (Stand je Phase, Abschnitte 2, 4, 6), verbindungen (Abschnitt 9), weltaufbau, viertel, zaeune-durchgaenge, kartenregeln (A27), fahrplan, CLAUDE.md, Quellen-Register. Nicht neu gefasst: Gesamtplan als Fassung 4 mit neuer Reihenfolge (wartet auf Bestätigung der Reihenfolge); die Plan-Docs für später und die ruhenden Docs sind nur eingeordnet, nicht geprüft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/verbindungen.md",
+       "enthaelt": [
+        "## 9. Stand im neuen Motor",
+        "### 9.2 Verbindungen, die in der Nacht zum 13.11. ohne Plan entstanden sind"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/gesamtplan.md",
+       "enthaelt": [
+        "nachgeführt 13.11., 11:30",
+        "## 6. Übersicht aller Systeme (Stand 13.11., 11:30)",
+        "Entwurf 13, gesperrt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "Stand 13.11., 11:30",
+        "Entwurf 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/viertel.md",
+       "enthaelt": [
+        "Schornstein 27 m",
+        "Die Mauer muss zu"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/zaeune-durchgaenge.md",
+       "enthaelt": [
+        "ersetzt die Lücken-Regel für das Werk"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Danach den Bauzettel schreiben (Die Welt liest die ganze Karte)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-welt-liest-karte.md",
+       "enthaelt": [
+        "wartet auf Okay",
+        "## 2. Was gebaut wird",
+        "## 4. Was nicht gebaut wird",
+        "## 5. Bilder",
+        "## 6. Grenzen und Risiken",
+        "## 7. Fertig, wenn"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Mauer am Kesselhaus muss zu: eigenes ehemaliges Industriegebiet, keine Tore",
+     "status": "teilweise",
+     "fehlt": "Entscheidung festgehalten (entscheidungen, viertel, zaeune-durchgaenge, kartenregeln, Register Q-WA10); gebaut ist nichts – braucht Kartenrunde 2 (Entwurf 14) und zwei Antworten: wo die Mauer läuft, wie man hineinkommt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kartenregeln.md",
+       "enthaelt": [
+        "Entscheidung 13.11., 10:51 zu A27"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-welt-liest-karte.md",
+       "enthaelt": [
+        "## 3. Davor nötig: Kartenrunde 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kanaltal im Norden kann erstmal bleiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "**Kanaltal im Norden:** „Kann erstmal bleiben.“"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Überblick: welche Systeme sind neu und aktuell, welche alt – alles nachvollziehen, bevor alte Systeme in die neue Karte kommen",
+     "status": "teilweise",
+     "fehlt": "Überblick steht (alle 40 alten Module, neuer Motor, Rechenkern, Werkzeuge, Daten, Karte, 45 Docs eingeordnet). Nicht geprüft: Logik der alten Module im Einzelnen, die 44 Tests des alten Spiels, ob Figur/Editor/Bildplan zum finalen Stil passen, Inhalt der Plan-Docs für später",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/systeme.md",
+       "enthaelt": [
+        "## 1. Das Bild in fünf Sätzen",
+        "## 3. Alle Systeme nach den sechs Schichten des Gesamtplans",
+        "## 5. Wo wir uns Probleme bauen würden",
+        "## 7. Stand der Docs",
+        "## 8. Nicht geprüft"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

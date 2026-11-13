@@ -91,13 +91,53 @@
    ],
    "stand": {
     "docs/plan/bauzettel-rohbau.md": "26e06894d02c",
-    "docs/plan/kartenregeln.md": "fad51c547b14",
+    "docs/plan/kartenregeln.md": "2e4a276efd90",
     "docs/plan/architektur.md": "e0a718c00aad",
     "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
     "docs/plan/probe-strasse.md": "9f917964a1b5",
-    "docs/plan/viertel.md": "804e49bb4b1a"
+    "docs/plan/viertel.md": "97d4ae732035"
    },
    "abgeglichen": "2026-11-13"
+  },
+  "fahren": {
+   "doc": "docs/plan/verkehr.md",
+   "abschnitt": "Quellen-Abgleich Fahren",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/verkehr.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/vorbilder.md"
+   ],
+   "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis die Leseliste gelesen, das Register nachgezogen und der Abschnitt im Doc geschrieben ist. Fahren läuft bisher nur als Grundform (bauzettel-nacht.md 4)."
+  },
+  "bevoelkerung": {
+   "doc": "docs/plan/bevoelkerung.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/bevoelkerung.md",
+    "docs/plan/npc-system.md",
+    "docs/plan/typen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/verbindungen-karte2.md",
+    "docs/plan/vorbilder.md"
+   ],
+   "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis gelesen ist. Passanten laufen bisher nur als Platzhalter (bauzettel-nacht.md 6)."
+  },
+  "weltkit": {
+   "doc": "docs/plan/bauzettel-nacht.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/stil.md",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+    "docs/plan/architektur.md",
+    "docs/plan/marken.md",
+    "docs/plan/viertel.md",
+    "docs/plan/weltaufbau.md"
+   ],
+   "hinweis": "angelegt 13.11.; noch nie abgeglichen. Das Welt-Kit entstand in der Nacht ohne Quellen-Abgleich. Vor weiteren Fassaden, Läden oder Einzelstücken abgleichen."
   }
  },
  "eintraege": [
@@ -990,6 +1030,16 @@
    ],
    "status": "drin",
    "wo": "tools/welt_motor.html:fragen nur diese Funktion"
+  },
+  {
+   "id": "Q-WA10",
+   "quelle": "Entscheidung 13.11., 10:51; kartenregeln.md A27; viertel.md (Werk)",
+   "inhalt": "Mauer am Werk geschlossen, keine Tore; die Welt zeichnet die Mauern der Karte mit Kollision",
+   "wohin": "Kartenrunde 2 (Entwurf 14), danach Welt liest die Karte",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "offen"
   }
  ]
 }

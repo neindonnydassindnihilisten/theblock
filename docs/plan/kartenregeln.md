@@ -103,6 +103,8 @@ Seit 12.11., 3:52 **im Prüfer:** O1 (Schornstein, echte Sichtlinie über Gelän
 
 Die Mauerreste und der Schornstein stehen in der Kartendatei (`werk`), haben aber noch keine Felder für die Kollision; das kommt mit dem Motor.
 
+**Entscheidung 13.11., 10:51 zu A27:** „Mauer muss zu, Kesselhaus hat eigenes ehemaliges Industriegebiet, da gibts keine Tore.“ Heute erzeugt der Generator 9 lose Mauerstücke verstreut auf dem Gelände und ein Tor; das ist keine Grenze. A27 wird mit Kartenrunde 2 neu gefasst (geschlossene Mauer um das Grundstück; Zugang noch zu klären) und der Prüfer angepasst. Bis dahin gilt die Karte Entwurf 13 unverändert.
+
 ## 5. Regeln für die Platte
 
 | Nr. | Regel |

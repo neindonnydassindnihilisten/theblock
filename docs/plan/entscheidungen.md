@@ -765,3 +765,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Welt läuft beim Projektinhaber stabil. **Welt-Kit: zum Testen passt es**, „bisschen mehr wäre toll, aber jetzt schauen wir erstmal“ – keine weiteren Varianten vorerst.
 - Es stören: große offene Flächen, kein erkennbarer Bahnhof, leicht stufige Straßen, leerer Innenhof der Platte, Kesselhaus-Grundstück ohne Grenzen und mit Durchgängen zur Platte.
 - Systemcheck: `systemcheck.md`. Kern und Karte stimmen; die Welt liest nur 12 von 35 Feldern der Karte; drei Dinge der Nacht sind nicht nach Entwurf gebaut; die Docs hängen hinterher. Gebaut wurde nichts.
+
+## 13.11., 10:51 – Reihenfolge, Mauer am Werk, Kanaltal, Überblick vor dem Weiterbauen
+
+- **Reihenfolge:** erst die Docs nachziehen, dann den Bauzettel schreiben. Erledigt: `gesamtplan` (Stand je Phase), `verbindungen` (Abschnitt 9: Stand im neuen Motor), `weltaufbau`, `viertel`, `zaeune-durchgaenge`, `kartenregeln` (A27), Quellen-Register (drei neue Systeme, Q-WA10). Bauzettel: `bauzettel-welt-liest-karte.md` – wartet auf Okay.
+- **Mauer am Werk:** „mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet, da gibts keine Tore.“ Ersetzt die Regel „Mauerreste mit Lücken als Schleichwege“ für das Werk. Nachgesehen: Die 9 Mauerstücke der Karte stehen verstreut im Werk-Viertel und bilden keine Grenze. Braucht eine Kartenrunde (Entwurf 14). **Offen (gefragt):** Mauer um das ganze Werk-Viertel oder um das Grundstück; wie man hineinkommt.
+- **Kanaltal im Norden:** „Kann erstmal bleiben.“
+- **Überblick vor dem Weiterbauen:** „Bevor wir anfangen alte System in die neue freshe Map einzubauen … wäre es wichtig, alles nochmal nachzuvollziehen … wäre schade wenn wir jetzt zu schnell weitergehen und uns Probleme bauen.“ → `systeme.md`: zwei Spiele ohne gemeinsamen Code; kein altes System lässt sich als Code einsetzen; neu und gemessen ist nur der Verkehr (ferne Stufe); es fehlt das Fundament (fester Spielschritt, Grundbausteine). Vorschlag für die Reihenfolge in Abschnitt 6 dort – **nicht beschlossen**.
+- Berichtigungen zum Systemcheck: Bolzplätze stehen nur als drei Orts-Punkte in der Karte, nicht als Fläche. Unter den 11 Sonderbauten ist keine Schule (Rathaus, Polizeiwache, Klinik, Tankstelle, Club, vier Supermärkte, Autohändler, Fitnessstudio); der Bahnhof ist ein benanntes Haus, kein Sonderbau.

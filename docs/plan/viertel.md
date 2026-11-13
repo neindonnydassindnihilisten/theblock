@@ -1,7 +1,7 @@
 # THE BLOCK – Die sieben Viertel: Steckbriefe (Fassung 2, 13.11.2026, 0:20; Antworten vom 0:03 eingetragen)
 
 **Status: Entwurf von Claude nach den 13 Punkten der World Creation Bible (Abschnitt 13), in Fassung 2 an unsere Geschichte angepasst (Auftrag 12.11., 23:57): Jedes Viertel hat einen Punkt 14 „Rolle in der Geschichte“, Punkt 10 folgt der Bevölkerung. Nichts gebaut, keine Bilder. Wartet auf Abnahme je Viertel.**
-**Rahmen (entschieden 12.11., 23:38):** Der Block ist eine **erfundene ostdeutsche Hafenstadt nach der Wende, im Jahr 1996.** Karte 2 (Entwurf 12) bleibt, wie sie ist.
+**Rahmen (entschieden 12.11., 23:38):** Der Block ist eine **erfundene ostdeutsche Hafenstadt nach der Wende, im Jahr 1996.** Karte 2 bleibt (beim Schreiben Entwurf 12, seit 13.11. Entwurf 13: Kesselhaus als Einzelstück, zweite Hafenkneipe).
 
 **Kennzeichnung** (Bible, Regel 6): **[K]** steht so in Karte 2 oder in einem beschlossenen Doc · **[T]** historische Tatsache · **[A]** plausible Annahme, noch zu prüfen · **[E]** Erfindung für unsere Stadt, zur Entscheidung.
 Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die Grenz-Regeln stehen weiter dort.
@@ -103,7 +103,7 @@ Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die
 1. **Lage [K]:** 13 ha, 12–20 m über dem Strom, relativ zentral.
 2. **Hintergrund [K/E]:** altes Industriegelände, alles zerfallen außer dem Kesselhaus [K]. **[E]:** nach der Wende abgewickelt.
 3. **Soziale Struktur [K]:** niemand außer dem Spieler.
-4. **Architektur und Zustand [K]:** Kesselhaus um 1900 aus Backstein, Schornstein 25 m, 9 Mauerstücke (0,7–2,6 m hoch), ein Tor mit Torbogen, Hallenreste.
+4. **Architektur und Zustand [K]:** Kesselhaus um 1900 aus Backstein (seit Entwurf 13: Halle mit Satteldach, Flügel, Anbau, Turm), Schornstein 27 m. In der Karte stehen heute 9 lose Mauerstücke (0,7–2,6 m hoch) und ein Tor. **Entscheidung 13.11., 10:51: Die Mauer muss zu – das Kesselhaus hat sein eigenes ehemaliges Industriegelände, keine Tore.** Das ist eine Kartenänderung (Kartenrunde 2, Entwurf 14) und noch nicht gebaut.
 5. **Straßenbild [K]:** eine Zufahrt, alte Werkstraßen, Pfade.
 6. **Läden [K]:** keine.
 7. **Straßenmöbel [A]:** Werkslaternen ohne Licht, Gleisreste, Pförtnerhaus leer, altes Firmenschild.

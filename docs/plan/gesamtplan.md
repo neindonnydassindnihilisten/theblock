@@ -1,4 +1,6 @@
-# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20: Abschnitt 11, Kesselhaus, Immobilien innen, Verbindungsplan Karte 2)
+# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20; **nachgeführt 13.11., 11:30:** Stand je Phase, Abschnitte 2, 4 und 6)
+
+> **Stand 13.11.:** Die Phasen und ihre Reihenfolge gelten weiter. Nachgeführt ist, was seit dem 11.11. gebaut und entschieden wurde. Den Überblick über alle Systeme (neu, alt, nur Plan) gibt `systeme.md`; die nächsten Schritte im Kleinen `fahrplan.md`. Eine Fassung 4 mit neuer Reihenfolge entsteht erst, wenn der Projektinhaber die Reihenfolge aus `systeme.md` Abschnitt 6 bestätigt hat.
 
 Auftrag des Projektinhabers (11.11., Fragerunde): „Erst den Gesamtplan neu schreiben", bevor weitergebaut wird.
 Diese Fassung ersetzt Fassung 2 (Auftrag 21:23: „erstmal Plan auffrischen, dann Rest"). Neu eingearbeitet: Stil-Leitbild, Architektur-Baukasten, Höhe und Skyline, Bausatz statt Karten-Gemälde, frische Karte vor allen Bildern, Auswertung der Original-Daten. Abschnitt 10 listet, was sich gegenüber Fassung 2 geändert hat. Sie fasst alle Entscheidungen bis heute, die Studie der drei GTA-Teile (`the-block-re3-studie.md`, Prinzipien R1 bis R40) und die Auswertung der Original-Datendateien zu **einem Bauplan mit Reihenfolge** zusammen.
@@ -30,9 +32,10 @@ Jede Phase unten hat eine Abnahme, die sich an diesen Sätzen misst.
 | Gebäude | **Bausatz je Viertel plus Formbausteine plus Einzelstücke**, in festen Maßen (Fassadenfeld 3 m, Geschosshöhe je Bautyp). Bilder überleben jede neue Karte. Keine am Stück gemalten Kartenstücke. Fachwerk erst mit späteren Altstadt-Bezirken. (`the-block-architektur.md`) |
 | Sichten | **Frei umschaltbar:** von oben, Third Person, Ego. Alle drei gleichwertig. |
 | Figuren | **Papierfiguren:** flache, gezeichnete Figuren in der 3D-Welt (Ausschneidebogen, Daumenkino). |
-| Welt | Der Block ist der erste, raue Stadtteil. Vorlage Hamburg (St. Pauli und Hafen). 1 Feld = 3 m, 768 × 768 Felder (2,3 km), mit echter Höhe. Weitere Stadtteile später, großer Hafen am anderen Ufer, erst Fähre, dann Tunnel. |
+| Welt | Der Block ist der erste, raue Stadtteil: eine **erfundene ostdeutsche Hafenstadt nach der Wende, 1996** (Entscheidung 12.11., 23:38; Hamburg gilt nur noch für den Grundriss). 1 Feld = 3 m, 768 × 768 Felder (2,3 km), mit echter Höhe. Weitere Stadtteile später, großer Hafen am anderen Ufer, erst Fähre, dann Tunnel. |
 | Höhe | **Stärker, mit Steilstücken.** Echte Höhe an jeder Stelle (R1), nicht feste Ebenen. **Hohe Häuser und Skyline, später auch Wolkenkratzer.** Von oben darf man nur die eigene Straße sehen; Regler für die Kamerahöhe. Ferne Stadtteile stehen als Skyline am Horizont (gemischt: Bankentürme, Büro-Hochhäuser, überzeichnete Wolkenkratzer). |
-| Karte | Kommt aus dem Generator, läuft durch Prüfer und Verkehrssimulation. Keine Handskizzen. **Wird jetzt frisch erzeugt, mit allem neuen Wissen, bevor ein Bild entsteht.** Kacheln und Anschlüsse für weitere Stadtteile sind schon drin (V80). Größe von Der Block: offen (heute 1,5 km; größer gewünscht). |
+| Karte | Kommt aus dem Generator, läuft durch Prüfer und Verkehrssimulation. Keine Handskizzen. **Stand: Karte 2, Entwurf 13, gesperrt** (768 × 768 Felder, 1.296 Häuser, 107 Kacheln). Änderungen nur über den Editor als neuer Entwurf. |
+| Karo | Vorerst ohne (Entscheidung 13.11., 2:51). Die Probe liegt vor; später als Einstellung des Motors möglich, ohne neue Bilder. |
 | Bevölkerung | Mischform: 900 benannte Personen (Bevölkerungsplan Fassung 3) mit echtem Leben, dazu namenlose Passanten nach Ort und Uhrzeit. Kinder nur Kulisse. Fahrräder richtig. |
 | Polizei | Nur mit Zeugen oder wenn ein Polizist es selbst sieht. |
 | Crews | Zwei von Anfang an: Kiezgrößen von der Meile, Hafenleute. Ignorieren den Spieler zuerst. |
@@ -60,7 +63,7 @@ Jede Phase unten hat eine Abnahme, die sich an diesen Sätzen misst.
 
 ## 4. Was aus dem jetzigen Spiel wird
 
-Das heutige Spiel (V79) ist über viele Schritte gewachsen und geht von einer flachen Welt aus. Mit Höhe, 3D und drei Sichten wird der Kern neu gebaut. **Vorschlag, nichts davon ist beschlossen; Entfernen nur mit Zustimmung:**
+Das alte Spiel (hier Fassung 82, online Fassung 55) ist über viele Schritte gewachsen und geht von einer flachen Welt aus. Mit Höhe, 3D und drei Sichten wird der Kern neu gebaut. **Stand 13.11.:** Der neue Motor steht daneben und teilt keinen Code mit dem alten Spiel; welches System wo steht, zeigt `systeme.md`. Die Tabelle bleibt der Vorschlag vom 11.11.; **Entfernen nur mit Zustimmung:**
 
 | Teil | Vorschlag |
 |---|---|
@@ -77,7 +80,7 @@ Das heutige Spiel (V79) ist über viele Schritte gewachsen und geht von einer fl
 | Mehrspieler über claude.ai | wird später durch einen eigenen Server ersetzt |
 | Level-Editor | **darf raus** (Entscheidung 20:40); der Generator übernimmt seine Aufgabe |
 
-Solange der neue Motor nicht mindestens so viel kann wie V79, bleibt V79 spielbar daneben liegen.
+Solange der neue Motor nicht mindestens so viel kann wie das alte Spiel, bleibt das alte Spiel spielbar daneben liegen.
 
 ## 5. Reihenfolge in Phasen
 
@@ -91,6 +94,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Projektinhaber sagt „passt" oder korrigiert.
 
 ### Phase 1 – Karte 2: frisch erzeugt, mit Höhe, Zonen, Architektur und allem Nötigen für die Systeme
+- **Stand 13.11.: erledigt.** Entwurf 13 gesperrt, Prüfer 48 Regeln ohne Fehler, Verkehr voll gemessen. Offen als Ergänzung: geschlossene Mauer am Werk (Kartenrunde 2), Grün und Zäune, Art der Orte, Läden für 1996.
 - **Maßgeblich ist `the-block-verbindungen-karte2.md`** (Prüfregeln H, Z, S, G, A, P, O). Karte: 768 × 768 Felder (2,3 km), Kacheln zu 64 Feldern.
 - **Reihenfolge innerhalb der Phase:** Verbindungsplan ergänzen (erledigt) → Generator und Prüfer umbauen → dem Projektinhaber nur Pläne zeigen (Höhe, Zonen, Netz, Gebäude als Höhenmodell, in einfachen Farben) → Abnahme der Karte → erst dann Bilder (Phase 1b).
 - Gebäude nach Architektur-Baukasten: Fronten in ganzen Feldern, Geschosshöhe je Bautyp, Bausatz und Formbausteine je Haus, Strich-Stufe je Haus, freigehaltene Grundflächen für Einzelstücke, Läden in Standardbreiten, höhere Häuser und Landmarken, Umriss des Stadtteils für die Skyline.
@@ -104,12 +108,14 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Höhenplan und Zonenplan der Stadt als Bild; Prüfbericht ohne Fehler; Verkehr rechnet auf dem Netz ohne Hänger.
 
 ### Phase 1b – Stil-Anker und erste Bausätze (nach Abnahme der Karte, jeweils erst fragen)
+- **Stand 13.11.: überholt in der Form.** Der Stil ist final (neun Referenzbilder). Statt Ankern je Bausatz gibt es das Welt-Kit (15 Bilder, ganze Stadt eingekleidet, „zum Testen passt es“); Einzelstücke und Varianten folgen nach `fahrplan.md`.
 - Vorlagen-Zeichner: Werkzeug, das zu jedem Bausatz-Teil die maßgenaue Vorlage malt.
 - Stil-Anker je Bausatz (Gründerzeit-Eckhaus, Speicher, Platte, dazu eins in der kaputten Strich-Stufe), dann Papierfigur, dann Anzeige. Der Projektinhaber nimmt jeden Anker ab.
 - Danach Bausätze füllen, dann Einzelstücke. Parallel zu Phase 2 möglich.
 - **Abnahme:** Die Anker treffen den Stil; ein Probe-Straßenzug aus Bausatz-Teilen sieht nicht nach Wiederholung aus.
 
 ### Phase 2 – Neuer Motor und Darstellung
+- **Stand 13.11.: zum Teil erledigt.** Steht und ist abgenommen: ganze Karte in 3D aus den Kartendaten, Höhe, Kollision, drei Kameras, Figur, Brücken und zwei Ebenen. **Fehlt:** fester Spielschritt, feste Vorräte, Sektoren, Fallen mit Schaden, Detailstufen und Skyline, Grenzen an der ganzen Welt gemessen; die Welt liest erst 12 von 35 Feldern der Karte (`systemcheck.md`).
 - Welt in 3D aus den Kartendaten, im gezeichneten Stil mit Karos; Gebäude als Körper aus Formbausteinen mit den Bausatz-Bildern (bis die da sind: einfache Farben).
 - Drei Detailstufen je Gebäude (nah, mittel, fern) und Skyline am Horizont; Regler für die Kamerahöhe.
 - Drei Kameras, frei umschaltbar. Papierfigur für den Spieler.
@@ -119,6 +125,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Man kann durch den ganzen Block laufen, in allen drei Sichten, mit Höhe. Die Grenzen stehen als Zahlen fest.
 
 ### Phase 3 – Grundbausteine
+- **Stand 13.11.: nicht begonnen.**
 - Ereignisse (ein Kanal, mit Ort, Stärke, Auslöser, Ablauf; R11).
 - Plätze und Anziehungspunkte mit Belegen und Warteschlange.
 - Stufen nah, mittel, fern nach Kontingent.
@@ -127,6 +134,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** je Baustein ein Test, der ohne Bild viele Minuten rechnet und zählt.
 
 ### Phase 4 – Verkehr
+- **Stand 13.11.: ferne Stufe erledigt** (Rechenkern `src/v2/verkehr2.js`, gemessen). In der Welt läuft sie als Grundform (Autos als Kästen), dazu Fahren als Grundform – beides vorgezogen in der Nacht zum 13.11., ohne Phase 3. Fehlt: nahe Stufe, Aufträge je Auto, Parken, Räder, Bus, Taxi, Bahn.
 - Zwei Stufen (Schiene, echte Physik) mit klaren Auslösern (R2); Fahrphysik auf Federn mit Höhe (R18); Fahrwerte als Tabelle.
 - Erzeugen und Entfernen nach Blick und Tempo, je Kamera (R3, R4); Menge aus Zone × Straßendichte.
 - Auftrag + Fahrstil + Zwischenhandlung (R10): Taxi, Bus, Lieferwagen, Polizei, Verfolger auf einem System.
@@ -134,6 +142,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Messlatte 1 für den Verkehr: 10 Minuten an fünf Stellen, Zähler für alles Dumme ist null. Taxifahrt quer durch die Stadt ohne Sprung.
 
 ### Phase 5 – Bevölkerung
+- **Stand 13.11.: nicht begonnen.** In der Welt laufen 26 Passanten als Platzhalter ohne Ziel; sie ersetzen diese Phase nicht.
 - Namenlose Passanten nach Zonenart, Wochentag und Uhrzeit (R31), acht Typen je Zone, nachts andere.
 - Benannte Personen mit Wohnung, Arbeit, Tagesablauf; als Daten, die in der Nähe zu Figuren werden.
 - Gehen auf dem Fußnetz, Ampel je nach Typ, Anziehungspunkte nutzen, plaudern, Bus und Bahn.
@@ -180,38 +189,38 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 
 **Was sich früh lohnt und nicht warten muss:** Sprüche, Namen, Marken, Crew-Namen und Bild-Proben können jederzeit nebenher entstehen. Die Phasen 7 bis 10 lassen sich in der Reihenfolge tauschen, wenn der Projektinhaber etwas früher spielen will.
 
-## 6. Übersicht aller Systeme
+## 6. Übersicht aller Systeme (Stand 13.11., 11:30)
 
-✔ gebaut · ◐ teils oder alt · ○ fehlt
+✔ für die neue Welt gebaut · ◐ Grundform oder Platzhalter in der neuen Welt · alt = nur im alten Spiel · ○ fehlt
+Die ausführliche Tabelle mit Dateien und Bemerkungen steht in `systeme.md`.
 
 | System | Stand | Phase |
 |---|---|---|
-| Generator, Prüfer, Karte ohne Höhe | ✔ | 1 |
-| Höhe, Zonen mit Art, Anziehungspunkte, Eingänge, Kacheln | ○ | 1 |
-| 3D-Darstellung, drei Kameras, Papierfiguren | ◐ (Ego-Sicht alt) | 2 |
-| Sektoren, Vorräte, Spielschritt, Kollision mit Höhe | ○ | 2 |
-| Grenzen gemessen | ○ | 2 |
+| Generator, Prüfer, Editor, Karte 2 mit Höhe, Zonen, Eingängen, Kacheln, Anziehungspunkten | ✔ | 1 |
+| Welt in 3D aus der Karte, Höhe, Kollision, drei Kameras, Figur | ✔ (liest 12 von 35 Feldern) | 2 |
+| Welt-Kit, Dächer | ◐ | 1b, 12 |
+| Fester Spielschritt, Vorräte, Sektoren | ○ | 2 |
+| Grenzen gemessen | ◐ (nur an der Probe-Straße) | 2 |
 | Ereignisse, Plätze, Stufen, Aufgaben-Ränge, Entscheidungstabellen | ○ | 3 |
-| Datenschicht | ◐ (nur Preise) | 3 |
-| Verkehr auf Netz und Schiene | ✔ | 4 |
-| Zwei Stufen, Aufträge, Fahrphysik mit Höhe, Parken, Fahrräder | ○ | 4 |
-| Taxi, Bus, Verfolger | ◐ altes Netz | 4 |
-| Hochbahn | ◐ | 1, 4 |
-| Passanten nach Zone und Uhrzeit | ◐ alt | 5 |
+| Datenschicht | ◐ (Fahrzeuge, Belegung, Typen als Dateien; Preise alt; keine gemeinsame Stelle) | 3 |
+| Verkehr, ferne Stufe auf Netz und Spuren | ✔ | 4 |
+| Verkehr in der Welt, Fahren | ◐ | 4 |
+| Nahe Stufe, Aufträge, Parken, Fahrräder | ○ | 4 |
+| Taxi, Bus, Hochbahn | alt | 4 |
+| Passanten | ◐ Platzhalter; alt | 5 |
 | Benannte Personen mit Tagesablauf | ○ | 5 |
-| Wahrnehmung, Reaktionen, Weitersagen | ◐ alt | 6 |
-| Zeugen, Fahndung, Polizei, Rettung | ◐ alt | 6 |
-| Nahkampf mit Stilen, Waffen mit Können | ◐ alt | 7 |
+| Wahrnehmung, Reaktionen, Zeugen, Fahndung, Polizei | alt | 6 |
+| Nahkampf, Waffen | alt | 7 |
 | Fähigkeiten, Körper | ○ | 7 |
-| Läden, Marken, Kundschaft | ◐ | 8 |
-| Immobilien, Banken, Unterschlupf, Growhaus | ◐ alt / ○ | 8 |
-| Crews, Revier | ◐ alt | 9 |
+| Läden, Geld, Ruf, Garage | alt | 8 |
+| Immobilien, Banken, Unterschlupf, Growhaus, Bauen | alt / ○ | 8 |
+| Crews, Revier, Sprühen | alt | 9 |
+| Aufträge, Heists, Nebenjobs, Rennen | alt | 10 |
 | Glücksspiel, Fitness, Einbruch, Minispiele | ○ | 10 |
-| Aufträge, Heists, Nebenjobs | ◐ alt | 10 |
-| Mehrspieler, Speichern | ◐ alt | 11 |
-| Uhr, Tag und Nacht | ✔ | 2, 12 |
+| Mehrspieler, Speichern | alt | 11 |
+| Uhr, Tag und Nacht | alt; neu: feste Uhr | 2, 12 |
 | Wetter, Licht-Tabelle | ○ | 12 |
-| Ton, Sprüche | ◐ | 12 |
+| Ton, Sprüche | alt | 12 |
 
 ## 7. Risiken und wie wir sie klein halten
 1. **Bildmenge für drei Sichten.** Gegenmittel: Papierfiguren, wenige Blickwinkel, Proben vor jeder großen Bildrunde, wiederverwendbare Bausätze (Fassaden, Innenräume je Kette).

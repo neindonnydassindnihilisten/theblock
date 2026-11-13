@@ -1,12 +1,14 @@
 # Weltaufbau aus der Karte – Entwurf zum Abstimmen (Fassung 2, 13.11.2026, 0:50)
 
+> **Stand 13.11., 11:30:** Die Karte ist jetzt **Entwurf 13** (zweite Hafenkneipe, Kesselhaus als Einzelstück; 1.296 Häuser, Werk 5 Gebäude). Gebaut sind Rohbau 1a und 1b, Dächer, Welt-Kit. **Noch nicht gebaut aus diesem Entwurf:** Aufbau in Kacheln (Abschnitt 4; die Welt entsteht in einem Stück), Straßenflächen aus dem Netz (der Boden kommt aus Feldern), Objekt-Format (Abschnitt 6), Asset-Katalog (Abschnitt 7). Die Welt liest 12 von 35 Feldern der Karte – Befund in `systemcheck.md`, Überblick in `systeme.md`, nächster Schritt in `bauzettel-welt-liest-karte.md`.
+
 **Status: E1–E7 vom Projektinhaber am 13.11., 0:43 angenommen („Bin mit allem einverstanden“; Rohbau zuerst: „Ja“; E5 Bildgröße bleibt zu prüfen). **Gebaut: Rohbau Lieferung 1a (13.11., 1:40), `dist/der-block-rohbau.html` – Ergebnis in `bauzettel-rohbau.md` Abschnitt 9.**** Fassung 2 ersetzt Fassung 1 (12.11., 18:05) und ist an alles angepasst, was seitdem entschieden wurde. Offene Entscheidungen: Abschnitt 9.
 
 ## 1. Rahmen (alles entschieden)
 - **Stil final:** German 90s Underground – Hand-drawn Gross-Up Realism; neun Referenzbilder in `art/stil/final/`, Regeln in `stil.md` (Fassung 2). Bild 1 ist der Ziel-Look für die Sicht von oben, Bild 4 und 5 für die Straße. Ein Bild je Teil, keine Strich-Stufen.
 - **Ort und Zeit:** erfundene ostdeutsche Hafenstadt nach der Wende, 1996. Steckbriefe der sieben Viertel und die Rolle jedes Viertels in der Geschichte: `viertel.md`.
 - **Leitfaden:** World Creation Bible – Makro (Stadt, Viertel, Achsen), Meso (Gebäude, Läden, Plätze, Höfe), Mikro (Telefonzelle, Automat, Müll, Schild). Tatsache, Annahme und Erfindung getrennt kennzeichnen; Unsicheres ist Recherchebedarf.
-- **Karte:** Karte 2, Entwurf 12 bleibt („wir müssen jetzt einfach die Map mal aufbauen und mal spielen, dann kommt mehr“, 13.11.). Geprüft am 13.11.: kein struktureller Änderungsbedarf.
+- **Karte:** Karte 2 bleibt (damals Entwurf 12, seit 13.11. Entwurf 13; „wir müssen jetzt einfach die Map mal aufbauen und mal spielen, dann kommt mehr“, 13.11.). Geprüft am 13.11.: kein struktureller Änderungsbedarf.
 - **Vorrang:** „Mir ist wichtiger, ein gutes Spiel zu designen. Optimisation ist relativ egal am Anfang“ (13.11.). Ziel ist der PC (iPads mit M-Prozessor wären denkbar); Leistung wird mitgemessen, aber nichts wird ihretwegen vereinfacht.
 - **Karoblock als Papier:** gewünscht, noch nicht erprobt (`stil.md` 6).
 - **Autos:** nach echten Modellen der Zeit, ohne Logos in Spielbildern.
@@ -16,7 +18,7 @@
 Die Probe-Straße hat ihren Zweck erfüllt (drei Kameras, Bildrate, Gliederpuppe, Lastprobe). Ihr Bau-Werkzeug ist Handarbeit für genau diesen Ausschnitt: eingepasste Gerade, von Hand gesetzte Dinge, flacher Boden, nur Seitenansichten, Bilder im alten Stil. Ein Viertel darauf aufzubauen hieße, jede Stelle später noch einmal anzufassen.
 **Vorschlag (E1):** Die Probe bleibt als Vorführ- und Messstand stehen. Die Welt entsteht mit einem neuen, allgemeinen Aufbau, der **nur aus den Kartendaten** rechnet.
 
-## 3. Was die Karte schon liefert (Karte 2, Entwurf 12, abgenommen und gesperrt)
+## 3. Was die Karte schon liefert (Zahlen von Entwurf 12; Entwurf 13 hat 2 Häuser mehr und im Werk 5 statt 3 Gebäude)
 | Was | Zahl |
 |---|---|
 | Größe | 768 × 768 Felder zu 3 m = 2,3 × 2,3 km; 12 × 12 Kacheln zu 192 m, 107 davon belegt |
@@ -136,7 +138,7 @@ Eingebaut in `dist/probe-strasse.html` (Taste L oder `?last=1`): vervielfacht di
 **Folge für den Aufbau:** Die Zeichenleistung begrenzt die Kachelzahl auf diesem Rechner nicht. Die Grenze liegt voraussichtlich bei Bildmenge und Laden – das muss der erste Hof zeigen (Bildspeicher und Ladezeit mitmessen).
 
 ## Quellen
-Karte 2 Entwurf 12; `viertel.md`, `stil.md`, `zaeune-durchgaenge.md`, `architektur.md`, `kartenregeln.md`, `probe-strasse.md`, `gesamtplan.md`, `verbindungen-karte2.md`, `bauzettel-rohbau.md`; World Creation Bible (Abschnitte 23, 25–28, 30); Entscheidungen vom 12.11., 23:25 bis 13.11., 0:34.
+Karte 2 Entwurf 12 (beim Schreiben; heute Entwurf 13); `viertel.md`, `stil.md`, `zaeune-durchgaenge.md`, `architektur.md`, `kartenregeln.md`, `probe-strasse.md`, `gesamtplan.md`, `verbindungen-karte2.md`, `bauzettel-rohbau.md`; World Creation Bible (Abschnitte 23, 25–28, 30); Entscheidungen vom 12.11., 23:25 bis 13.11., 0:34.
 
 ### Quellen-Abgleich (Register `quellen.json`, System „weltaufbau“)
 | Nr. | Quelle | Was | Stand im Rohbau 1a |

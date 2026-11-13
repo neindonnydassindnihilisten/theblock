@@ -1,5 +1,7 @@
 # THE BLOCK – Fahrplan (Fassung 1, 13.11.2026, morgens) – Stand und die nächsten Schritte
 
+> **Nachtrag 13.11., 11:45:** Schritt 1 (dein Blick) ist erfolgt: läuft stabil; Mängel und Ursachen in `systemcheck.md`. Vor den Schritten 2 bis 12 steht jetzt der Überblick `systeme.md` mit dem Vorschlag: erst die Karte fertig lesen (`bauzettel-welt-liest-karte.md`, deckt Schritt 2 und Teile von 6 ab), dann das Fundament des Motors und die Grundbausteine, dann Systeme. Die Schritte 3, 4, 7, 8 (Einkleiden) können daneben laufen; 5, 9, 10 (Fahren fertig, Spielanfang, Bevölkerung) warten auf das Fundament. Schritt 6: Die Mauer am Werk wird geschlossen (Entscheidung 10:51), keine Mauerreste.
+
 Anlass: „refresh alles und check den plan durch … Ist unser Plan detailliert genug?“ (13.11., 2:51).
 Gelesen dafür: `gesamtplan.md` Abschnitt 5 (Phasen), `weltaufbau.md` Abschnitte 8 und 9, `arbeitsregeln.md`, `entscheidungen.md` ab 12.11. abends, `bauzettel-rohbau.md`, `bauzettel-kartenrunde1.md`. **Nicht neu gelesen:** `bildplan.md`, `bevoelkerung.md`, `npc-system.md`, `verkehr.md` (nur die Stellen zum Rechenkern), `architektur.md` (nur Kesselhaus).
 
@@ -42,7 +44,7 @@ Reihenfolge ist ein Vorschlag. Jeder Schritt bekommt vor dem Bauen wieder seinen
 | 11 | **Uhrzeit und Licht** | Tag, Abend, Nacht; Fensterlicht; Laternen | je Fassade 1 Nachtfassung: 6 | Nacht sieht aus wie Referenzbild 4 | 3 |
 | 12 | **Übrige Viertel** | Werk, Hafen, Kanalviertel, Ostkreuz, Feld, Mitte zuletzt | je 10–20 | Abnahmeliste je Viertel | 8 |
 
-## 4. Was im Gesamtplan zu ändern ist (noch nicht geändert)
+## 4. Was im Gesamtplan zu ändern ist (Stand je Phase und Abschnitte 2, 4, 6 am 13.11., 11:30 nachgeführt; neue Reihenfolge noch nicht)
 - Phase 1b und 2 neu fassen: Welt-Kit zuerst, Einzelstücke danach; die Stil-Anker je Bausatz entfallen als eigener Schritt.
 - Phase 4 und 5: vermerken, was als Platzhalter schon läuft.
 - Abschnitt 2 (Grundentscheidungen): Stil, Ort und Jahr, Karo vorerst ohne.

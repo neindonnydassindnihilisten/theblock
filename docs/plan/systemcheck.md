@@ -24,9 +24,9 @@ Es wurde **nichts gebaut**, nur nachgesehen. Jede Zeile nennt, womit geprüft wu
 ## 3. Deine Beobachtungen und ihre Ursache
 | Beobachtung | Ursache | Steht es in der Karte? |
 |---|---|---|
-| **Kein Bahnhof** | Es gibt ihn: „Fernbahnhof Ostkreuz“, 132 × 30 m, 3 Geschosse. Er trägt die Fassade eines Geschäftshauses und ist deshalb nicht zu erkennen. Dasselbe gilt für alle 11 Sonderbauten (Rathaus, Wache, Schule …). Die 7 Hochbahn-Stationen fehlen ganz. | ja (Haus 50, `sonderbauten`, `bahn.bhf`) – wird nicht gelesen |
+| **Kein Bahnhof** | Es gibt ihn: „Fernbahnhof Ostkreuz“, 132 × 30 m, 3 Geschosse. Er trägt die Fassade eines Geschäftshauses und ist deshalb nicht zu erkennen. Dasselbe gilt für alle 11 Sonderbauten (Rathaus, Polizeiwache, Klinik, Tankstelle, Club, vier Supermärkte, Autohändler, Fitnessstudio – berichtigt 13.11., 11:45: eine Schule ist nicht darunter; der Bahnhof selbst ist kein Sonderbau, sondern ein benanntes Haus). Die 7 Hochbahn-Stationen fehlen ganz. | ja (Haus 50, `sonderbauten`, `bahn.bhf`) – wird nicht gelesen |
 | **Kesselhaus ohne Grenzen, Durchgänge zur Platte** | Die Karte hat 9 Mauerstücke am Werk (zusammen 397 m, 0,7–2,6 m hoch). Die Welt zeichnet keins davon. Dazu: Die Mauer ist nach Regel A27 absichtlich nur in Resten da („ein paar überwachsene Mauerreste“), die Lücken sind als Schleichwege gedacht. | ja (`werk.mauern`) – wird nicht gelesen |
-| **Innenhof der Platte leer, große offene Flächen** | 38,7 % der Karte sind Wiese, 11,6 % Hof – und darauf steht nichts. Die Karte hat Flächen für Park, Wege, Bolzplatz, Markt, 20 Parkplätze, 25 Haltestellen, 14 Telefone; die Welt liest keins davon. **Bäume, Hecken, Zäune, Hofmöbel stehen gar nicht in der Karte** – dafür gibt es noch keine Regeln. | teils (`vec.park/wege/bolz/markt`, `parkplaetze`, `obj`) – nicht gelesen; Rest fehlt |
+| **Innenhof der Platte leer, große offene Flächen** | 38,7 % der Karte sind Wiese, 11,6 % Hof – und darauf steht nichts. Die Karte hat je eine Fläche für Park, Markt und Feld, 6 Wege, 20 Parkplätze, 25 Haltestellen, 14 Telefone; die Welt liest keins davon. (Berichtigt 13.11., 11:45: Bolzplätze stehen nur als drei Orts-Punkte in der Karte, nicht als Fläche.) **Bäume, Hecken, Zäune, Hofmöbel stehen gar nicht in der Karte** – dafür gibt es noch keine Regeln. | teils (`vec.park/wege/markt/feld`, `parkplaetze`, `obj`) – nicht gelesen; Rest fehlt |
 | **Straßen leicht stufenförmig** | Der Boden wird aus den Feldern (3 m) gebaut. Die Karte hat die Straßen auch als Linien mit Breite; der Verkehr fährt schon darauf. Der beschlossene Entwurf (`weltaufbau.md` 4) sagt „Straßenflächen aus dem Netz“ – das ist nicht umgesetzt. | ja (`vec.edges`) – nur für Brücken gelesen |
 
 ## 4. Was nicht nach Entwurf gebaut oder nicht aktuell ist
@@ -51,11 +51,11 @@ Es wurde **nichts gebaut**, nur nachgesehen. Jede Zeile nennt, womit geprüft wu
 - Figuren, Editor, Probe-Straße (ruhen).
 - Der Verkehr in der Welt gegen seine Messlatte.
 
-## 6. Vorschlag (noch kein Bauzettel)
+## 6. Vorschlag (Bauzettel dazu seit 13.11., 11:45: `bauzettel-welt-liest-karte.md`; Überblick aller Systeme: `systeme.md`)
 **Ein Schritt „Die Welt liest die ganze Karte“ behebt S1, S3 und vier der sechs Beobachtungen, fast ohne neue Bilder:**
-1. Mauern am Werk als Bänder mit Kollision nach Höhe (hoch = Sperre, niedrig = Kante).
+1. Mauern am Werk als Bänder mit Kollision. (Entscheidung 10:51: Die Mauer muss zu – die 9 Stücke der Karte stehen lose im Gelände und bilden keine Grenze; das braucht erst eine Kartenrunde.)
 2. Straßenflächen, Bordstein und Mittellinie aus den Linien der Karte – eine Wahrheit für Bild, Kollision und Verkehr.
-3. Park, Wege, Bolzplatz, Markt, Parkplätze als Flächen; Haltestellen, Telefone, Läden als Platzhalter-Körper am richtigen Ort.
+3. Park, Wege, Markt, Parkplätze als Flächen; Haltestellen, Telefone, Läden als Platzhalter-Körper am richtigen Ort.
 4. Hochbahn-Stationen als Körper; Sonderbauten gekennzeichnet (Name über dem Eingang als Entwickler-Schild, bis sie eigene Fassaden haben).
 5. Tür dort, wo die Karte den Eingang hat.
 Danach erst Regeln für das, was in der Karte fehlt (Bäume, Hecken, Zäune, Hofmöbel) – das ist Gestaltung und braucht deine Entscheidungen je Viertel.

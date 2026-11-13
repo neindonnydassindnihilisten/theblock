@@ -1,4 +1,6 @@
-# THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40)
+# THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40; **13.11., 11:30: Abschnitt 9 – Stand im neuen Motor**)
+
+> **Wichtig seit 13.11.:** „Haben wir“ in den Abschnitten 3 bis 5 meint das alte Spiel (Verkehr V76). Was davon in der neuen Welt da ist, steht in Abschnitt 9. Der Plan selbst – die sechs gemeinsamen Dinge, die Verbindungskarte, die Reihenfolge – gilt unverändert.
 
 **Nachgeführt:** Grenzen auf 900 benannte Personen, Abschnitt 7 mit den inzwischen gefallenen Entscheidungen, Verweis auf den Teil für Karte 2 (`the-block-verbindungen-karte2.md`, Abschnitt 9). Noch offen und vor Phase 3 fällig: Fassung 4 für die Systeme (Aufgaben in fünf Rängen, Entscheidungstabellen je Auslöser, Gruppen, Fähigkeiten als Daten; Studie R1–R40).
 
@@ -140,6 +142,36 @@ Das ist das nächste Vorbild für „ganze Welt wird simuliert": 2.400 Figuren a
 - Wie die Unreal-Stadtdemo Übergänge mit der Ampel öffnet und schließt.
 - Der Reddit-Beitrag „What exactly is it about GTA V's world…" (vom Projektinhaber genannt) ist von hier aus gesperrt; sein Inhalt fehlt.
 - Der zweite KCD-Vortrag, auf den die Folien verweisen (GDC 2025, Matěj Marko: wie die Figuren ihre Abläufe wählen).
+
+## 9. Stand im neuen Motor (13.11., 11:30)
+
+Geprüft am Code (`tools/welt_motor.html`, `src/v2/verkehr2.js`) und an Karte 2, Entwurf 13.
+
+### 9.1 Die sechs gemeinsamen Dinge
+| Ding | In der Karte 2 | Im neuen Motor | Fehlt |
+|---|---|---|---|
+| **Wege** | Fahrspuren, Bögen, Vorfahrt, Ampelphasen (Spurnetz); 701 Übergänge; Gleise; Gehwege als Felder | Der Verkehr fährt auf den Spuren. Passanten gehen auf Gehweg-Feldern, ohne Netz | Gehweg-Netz mit Ecken; Übergänge für Fußgänger; Schiene mit Zug |
+| **Plätze** | 20 Parkplätze, 25 Haltestellen, 7 Stationen, Eingänge, 67 Orte | nichts | das ganze Modul |
+| **Ereignisse** | – | nichts | das ganze Modul |
+| **Rollen** | je Haus: Bewohner, Wohnungen, Crew, Laden | nichts (Autos des Verkehrs haben keinen Fahrer als Figur) | das ganze Modul |
+| **Uhr und Stufen** | Belegung nach Uhrzeit | feste Uhr 14; der Verkehr hat eine Stufe (fern, auf Spuren) | laufende Uhr; nahe Stufe; Zähler „im Bild aufgetaucht“ |
+| **Erinnerung** | – | nichts | das ganze Modul |
+
+### 9.2 Verbindungen, die in der Nacht zum 13.11. ohne Plan entstanden sind
+| Verbindung | Wie gelöst | Bewertung |
+|---|---|---|
+| Spieler und eigenes Auto ↔ Verkehr | Halte-Regel im Motor: Autos des Verkehrs halten vor Spieler und Auto. Sitzt **außerhalb** des Rechenkerns | Notlösung. Gehört als „Hindernis auf der Spur“ in den Kern (Abschnitt 5, Punkte 1 und 7) |
+| Verkehr ↔ Kamera | Neue Autos entstehen 190–220 m entfernt – ausgelegt für die Draufsicht der Messung | verletzt in der Welt die Regel „nichts entsteht im Bild“; nicht gemessen |
+| Passanten ↔ Verkehr | keine: Passanten bleiben auf dem Gehweg und überqueren nie | Platzhalter |
+| Passanten ↔ Autos, Spieler | Autos im Weg sperren; mehr nicht | Platzhalter |
+| Fahren ↔ Welt | eigene Kollision des Autos gegen Häuser und Gelände; eigene Fahrwerte im Motor | zweite Stelle neben `daten/fahrzeuge.json` |
+| Zeit | Motor rechnet mit der Bildzeit, Verkehr im 0,1-s-Takt, Passanten mit der Bildzeit | kein gemeinsamer Spielschritt |
+
+### 9.3 Was daraus folgt
+1. Vor jedem weiteren System kommt der **gemeinsame Spielschritt** (feste Zeit, feste Reihenfolge) – sonst misst jeder Test etwas anderes als das Spiel.
+2. Die Reihenfolge aus Abschnitt 6 gilt weiter: Grenzen messen → Grundbausteine (Ereignisse, Plätze, Übergänge, Stufen) → Verkehr anschließen → Passanten → NPC-System.
+3. Die drei Notlösungen aus 9.2 werden dabei ersetzt, nicht erweitert.
+4. Jedes System bekommt vor seinem Bauzettel einen eigenen Unterabschnitt hier: womit verbunden, was nie passieren darf, wie gemessen.
 
 ## Quellen
 - Nachbau des GTA-2-Codes (`CarAI.cpp`, `Ped.cpp`, `PublicTransport.cpp`, `TaxiList.cpp`, `enums.hpp`), vom Projektinhaber geliefert
