@@ -165,3 +165,12 @@ Entscheidung des Projektinhabers: „Alles alte ist Erfahrung, auf die man sich 
 5. **Grundformen der Nacht zum 13.11.** (Fahren, Verkehr in der Welt, Passanten) werden beim richtigen Bau ersetzt, nicht erweitert.
 6. Fehlerliste, neu: **F24 – Liste der Originale nicht nachgezogen.** Nach dem Erzeugen der 17 Bilder der Nacht (Karo-Probe, Welt-Kit) lief `tools/originale.py` nicht; das Lade-Skript beim Projektinhaber kannte sie deshalb nicht, obwohl ans Sichern erinnert wurde. Gefunden beim Vergleich vor und nach der Trennung. Regel: nach jedem fal-Lauf sofort `python3 tools/originale.py` und die neue Lade-Datei schicken.
 7. Fehlerliste, neu: **F25 – Uhrzeiten in Docs geschätzt.** In den Docs vom 13.11. vormittags standen Uhrzeiten, die bis zu 45 Minuten vorausliefen („11:30“ für etwas, das um 11:05 geschrieben wurde) – Entscheidungen von 11:11 und 11:22 sahen dadurch älter aus als die Docs davor. Berichtigt. Regel: Uhrzeit vor dem Eintragen mit `date` nachsehen.
+
+## Nachtrag 13.11.2026, 11:55 – Ideen-Durchgang vor Gamedesign
+
+Regel des Projektinhabers: „Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind.“
+
+1. **Keine Idee aus `erfahrungen.md` gilt als beschlossen**, auch nicht die mit [W] gekennzeichneten Wünsche von damals. Sie stammen aus einem anderen Spiel (Draufsicht, flache Karte, anderer Stil, anderer Ort).
+2. **Vor dem Gamedesign eines Systems** – also vor seinem Plan und seinem Bauzettel – wird der passende Abschnitt **Punkt für Punkt mit dem Projektinhaber durchgegangen**: bleibt, wird geändert, fällt weg, oder offen. Ich lege die Punkte vor und sage zu jedem, was aus heutiger Sicht dafür und dagegen spricht (neuer Motor, drei Sichten, Stadt von 1996, finaler Stil, spätere Entscheidungen); entschieden wird von ihm.
+3. Das Ergebnis steht in `erfahrungen.md` Abschnitt 23 und in der Entscheidungsliste. Erst danach entsteht der Plan des Systems.
+4. Das gilt genauso für die Plan-Docs vom 11. und 12.11. (Bevölkerung, NPC-System, Immobilien, Bausystem, Mehrspieler), bevor aus ihnen gebaut wird.

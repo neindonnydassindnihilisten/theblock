@@ -23,7 +23,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 
 ## 3. Alt und Neu (Entscheidung 13.11., 11:11 und 11:22)
 - **„Alles alte ist Erfahrung, auf die man sich beziehen kann.“** Die Systeme werden für den neuen Motor neu gebaut. Aus `alt/` wird **kein Code** übernommen.
-- **Die Gameplay-Ideen sind wichtig und dürfen nicht verloren gehen:** `docs/plan/erfahrungen.md` (je System: was es gab, was der Projektinhaber wollte, Zahlen, Lehren). **Vor dem Bauzettel jedes Systems den passenden Abschnitt lesen.** Dazu `daten/preise.json` (echte Preise in D-Mark) und `daten/erfahrung-altes-spiel.json` (alle Tabellen des alten Spiels zum Nachschlagen).
+- **Die Gameplay-Ideen sind wichtig und dürfen nicht verloren gehen:** `docs/plan/erfahrungen.md` (je System: was es gab, was der Projektinhaber wollte, Zahlen, Lehren). **Ideen-Durchgang (Regel 13.11., 11:55):** Keine Idee dort gilt als beschlossen. Vor Gamedesign und vor dem Einbau eines Systems wird sein Abschnitt Punkt für Punkt mit dem Projektinhaber durchgegangen (noch tragfähig und aktuell? bleibt, geändert, fällt weg); Stand in Abschnitt 23 dort. Dazu `daten/preise.json` (echte Preise in D-Mark) und `daten/erfahrung-altes-spiel.json` (alle Tabellen des alten Spiels zum Nachschlagen).
 - `alt/` ist eingefroren: nichts darin ändern, nichts von der neuen Seite dorthin verweisen. Der Abnahme-Check prüft beides. Das alte Spiel baut dort weiter: `cd alt && node build.mjs` (siehe `alt/LIESMICH.md`).
 - Welches System neu, alt oder nur Plan ist: `docs/plan/systeme.md`.
 

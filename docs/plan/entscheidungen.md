@@ -789,3 +789,9 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Mauer:** Lesart bestätigt – um das ganze Werk-Gelände, ein großes Tor in der Mitte der Straßenseite als einziger Eingang.
 - **Getrennt (13.11., 11:45):** Altes Spiel liegt in `alt/` (Code, Bilder, Tests, Werkzeuge, Docs, Karte 1), eingefroren und dort baubar. Neue kurze `CLAUDE.md`. Gelöst: die Einstellung von Karte 2 hat ihre eigene Grundlage (`tools/stadt_derblock2_basis.py`), der Abnahme-Check prüft statt Karte 1 jetzt „alt unverändert“ und „Neu hängt nicht an Alt“, die Probe-Straße hat ihr Handbild bei sich. Geprüft: Karte 2 entsteht Byte-gleich neu; Welt, Rohbau, Probe-Straße, Editor und das alte Spiel bauen Byte-gleich wie vorher.
 - **Dabei gefunden:** Die Liste der fal-Originale kannte die 17 Bilder der Nacht nicht (Fehler F24); nachgezogen, jetzt 522 Originale.
+
+## 13.11., 11:55 – Trennung abgenommen; Ideen-Durchgang vor Gamedesign
+
+- „Passt alles, bilder sind runtergeladen.“ Die Trennung ist abgenommen; die Originale der Nacht sind gesichert (nachgesehen: der Ordner `art/welt/kit` liegt beim Projektinhaber).
+- **Neue Regel:** „Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind.“ → Arbeitsregeln (Nachtrag 11:55), `erfahrungen.md` Abschnitt 23 (Stand je Abschnitt, alle „offen“). Keine Idee von damals gilt als beschlossen.
+- Nicht als Bau-Okay gelesen: „Passt alles“ ist keine ausdrückliche Freigabe für Lieferung 1 des Bauzettels – nachgefragt.

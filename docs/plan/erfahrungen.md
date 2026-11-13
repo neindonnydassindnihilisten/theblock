@@ -4,7 +4,7 @@ Anlass (11:22): „wichtig: ganzen Gameplay Idee nicht vergessen, der code und d
 
 **Was das ist:** alles, was das alte Spiel (Fassungen 1 bis 82, 6. bis 11.11.2026) an Spielideen, Regeln, Zahlen und Lehren hatte – herausgezogen, bevor das alte Spiel in den Ordner `alt/` gewandert ist. Der alte Code wird nicht übernommen; diese Liste ist das, worauf die neuen Systeme aufbauen.
 
-**Wie es benutzt wird:** Vor dem Bauzettel eines neuen Systems den passenden Abschnitt hier lesen und entscheiden, was übernommen, geändert oder gestrichen wird. Nichts hier ist für das neue Spiel beschlossen, nur weil es im alten lief.
+**Wie es benutzt wird (Regel vom 13.11., 11:55):** **Keine Idee hier ist geprüft.** Bevor ein System entworfen oder eingebaut wird, gehen der Projektinhaber und ich seinen Abschnitt Punkt für Punkt durch: Ist die Idee noch tragfähig und aktuell? Ergebnis je Punkt: bleibt, wird geändert, fällt weg, offen. Der Stand steht in Abschnitt 23. Nichts hier ist für das neue Spiel beschlossen, nur weil es im alten lief – auch die Wünsche von damals nicht.
 
 **Quellen (alle gelesen oder ausgelesen):** die alte Projektübersicht (`alt/CLAUDE-alt.md`, Abschnitte 1 bis 8 ganz; ab 7s die Teile zu Spielmechanik, die Teile nur zu Bildtechnik überflogen), die Doku des Kollegen (`alt/docs/aenderungen-kollege-v5.md`, `-v7.md`), die Tabellen im alten Code (ausgelesen nach `daten/erfahrung-altes-spiel.json` und `daten/preise.json`). Nicht Zeile für Zeile gelesen: der alte Code selbst und `alt/docs/UEBERGABE-V24-V26.md`.
 
@@ -230,3 +230,31 @@ Weitere Ideen stehen in `ideen.md` (Knast als Ort, Viertel wird gezeichnet, Damp
 | Sprüche-Tabelle | `dist/The-Block-Sprueche-und-Designs.xlsx` |
 | Recherche Heists und Lebendigkeit | `gameplay-recherche.md` |
 | Welches System neu, alt oder nur Plan ist | `systeme.md` |
+
+## 23. Durchgang der Ideen (Regel vom 13.11., 11:55)
+„Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind.“
+
+Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Nach dem Durchgang steht hier das Datum, und bei jedem Punkt im Abschnitt: bleibt, geändert, fällt weg.
+
+| Abschnitt | Durchgegangen | Fällig vor |
+|---|---|---|
+| 1 Leitideen | offen | allem Weiteren – am besten zuerst |
+| 2 Körper und Fortbewegung | offen | Fundament des Motors |
+| 3 Autos und Fahren | offen | Fahren fertig bauen |
+| 4 Verkehr, Taxi, Bus, Bahn | offen | Verkehr nahe Stufe, Aufträge je Auto |
+| 5 Polizei und Fahndung | offen | Wahrnehmung, Zeugen, Polizei |
+| 6 Kampf und Waffen | offen | Kampf |
+| 7 Crews, Reviere, Sprühen | offen | Crews und Revier |
+| 8 Geld und Aufstieg | offen | Datenschicht, Geld und Besitz |
+| 9 Läden | offen | Eingänge und Läden (schon beim Einkleiden) |
+| 10 Straße: Ware, Rauchen, Finden | offen | Aktivitäten; Objekte in der Welt |
+| 11 Immobilien | offen | Geld und Besitz |
+| 12 Aufträge und Aktivitäten | offen | Aktivitäten |
+| 13 Leute | offen | Bevölkerung |
+| 14 Welt | offen | Regeln für Objekte und Grün, Uhrzeit und Licht |
+| 15 Anzeigen und Bedienung | offen | erste Anzeigen im neuen Spiel |
+| 16 Sichten | offen | Figur und Ego-Sicht weiterbauen |
+| 17 Mehrspieler | offen | Mehrspieler |
+| 18 Eigene Figur | offen | Charaktereditor weiterbauen |
+| 19 Bewusst herausgenommen | offen | zusammen mit 1 |
+| 21 Offene Wünsche | offen | zusammen mit 1 |
