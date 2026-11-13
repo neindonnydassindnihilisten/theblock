@@ -912,6 +912,6 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Projektinhaber: „Videothek Brenner“ · „Nimm deine Vorschläge erstmal“. In der Karte (Entwurf 16, neu gesichert 20:46): alle 90 Läden mit Namen außer Rathaus, Wache, Hinterzimmer; Namen mit Viertel-Bezug gezielt gesetzt (Kiosk Giebelblick Platte, Kiosk Kanalblick, Bahnhofskiosk Gute Reise Ostkreuz, Kiosk Am Anleger Mitte, Hafenpelle Hafen, Plattenkrug Platte, Glück Auf Ostkreuz, Zum Blauen Peter am Kai, Klabautermann am Treffpunkt der Hafenleute), die übrigen der Reihe nach. Gegen Entwurf 16 von 20:36 nur Namen anders (55 Häuser). Prüfer 0 Fehler.
 - Schnellprüfung gemessen: 19 Sekunden (nicht rund 5 Minuten wie geschätzt) – in Regel und Docs berichtigt.
 
-## 13.11., 21:08 – Karte V1, Stück 1 (Boden fertig) gebaut
+## 13.11., 21:00 – Karte V1, Stück 1 (Boden fertig) gebaut
 - Wasser als waagerechter Spiegel je Gewässer, Türen ohne Stufe (Fußboden folgt dem Boden vor der Tür), 42 Plätze eben; Prüfwerkzeug `pruef_wege.py` (W1 Türen erreichbar, W2 Inseln, W3 Körper auf der Fahrbahn) mit Gegenprobe; P1 neu gefasst (F31). Zahlen und Befunde: Bauzettel „Karte V1“ Abschnitte 8 und 9.
 

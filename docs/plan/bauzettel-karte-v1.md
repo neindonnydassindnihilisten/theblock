@@ -125,7 +125,7 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
 
 ## 9. Stand der Stücke
-### Stück 1 – Boden fertig (13.11., 21:08)
+### Stück 1 – Boden fertig (13.11., 21:00)
 - **Wasser:** je Gewässer ein waagerechter Spiegel als eigene Fläche im Motor (alle sechs Gewässer auf 0,0 m), Grund 1 m darunter, am Ufer 0,35 m; auf dem Boden unter Wasserfeldern Ufer statt Wasserbild. Gemaltes Wasser bleibt nicht begehbar.
 - **Türen:** Liegt der Fußboden der Karte mehr als 0,35 m über oder unter dem Boden vor der Tür, folgt er dem Boden vor der Tür (+15 cm Stufe) – 537 Häuser; die Karte bleibt unverändert, der Maßvergleich M1 kennt die Regel. Kesselhaus ausgenommen.
 - **Plätze:** alle 42 Plätze der Karte (Sport, Parken, Spiel, Lager, Markt, Fest) waagerecht auf dem Median des Geländes.
