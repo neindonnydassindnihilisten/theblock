@@ -963,3 +963,17 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Warum die Prüfungen es nicht als Fehler zeigten:** Die Sturzkarte sah die Stufe, zählt Stufen bis 1 m auf Plätzen aber im Sammelposten F (7.695 Schritte). Den habe ich als „Ränder der eben gemachten Plätze“ auf die Befundliste gelegt, ohne die größten Stellen anzusehen. P4 hatte den Marktplatz gemeldet („1,8 m schief“); ich habe die Zahl nicht bis zur Ursache verfolgt.
 - **Woher die Fehler kommen:** Die meisten der zuletzt gemeldeten Fehler entstehen beim Übersetzen der Karte in 3D, nicht in der Karte: Brückenloch, Wasser unter Brücken, Buckel Ring Ost, Marktplatz. Die Karte ist ein 3-m-Raster mit einer Höhe je Feld; Straßen und Brücken laufen dagegen als Linien. An jeder Naht (Raster gegen Linie, Platz gegen Straße, Land gegen Wasser) muss der Bau Rampe, Treppe oder Mauer selbst erfinden – dort entstehen die Fehler. Echte Kartenfehler (Generator): Brücken schräg zum Raster, Türrichtung an 7 Läden, Wartehäuschen auf der Fahrbahn, 3 geschlossene Höfe, und jede Änderung verschiebt die ganze Stadt.
 - **Karteneditor:** Ja, mit dem Generator-Umbau. Heute ist jeder Editor-Schritt eine Änderung der Beschreibung plus Neubau der ganzen Karte; daher kommt die Welle. Es fehlen: Änderungen nur im Ausschnitt, Höhen und Plätze (Neigung, Treppe), Brücken.
+
+## 13.11.2026, 23:45 – Plätze am Hang, Sportplätze mit Mauer, schärfere Prüfungen (Auftrag 23:39: „a) Ja b) Ja c) Ja“)
+- **a)** 30 Markt-, Fest-, Park-, Stell- und Lagerplätze liegen jetzt als schiefe Ebene. Die Ebene läuft durch die festen Höhen am Rand (Straßen, Gehwege) und hat höchstens 8 % Gefälle je Richtung. Der Marktplatz liegt bündig mit den Straßen im Norden und Süden.
+- **b)** 12 Sport- und Spielplätze bleiben eben. An Kanten über 0,35 m steht unten eine Mauer. Keine Insel entstanden (W2 unverändert 3).
+- **c) Neue Fehlerarten der Sturzkarte, kein Sammelposten mehr:**
+  - **H:** Kante auf oder an einem Platz, über 0,5 m auf 3 m. Gemessen über 3 m, weil der Boden zwischen zwei Höhenpunkten eine Schräge ist und keine Stufe. Vorher 164 Schritte an 6 Stellen, nachher 0.
+  - **I:** Steile Kante am Ufer auf befestigtem Boden, feines Raster 0,5 m. 717 Schritte an 13 Stellen, auch nach dem Bau. Das ist ein **neuer Befund**: An Kai und Ufer fällt der Hof- oder Gehwegboden auf den letzten 1,5 m zum Wasser hin ab (Höhenraster 3 m), ohne Kaimauer. Der Umbau wartet auf die Bestätigung des Projektinhabers.
+  - **P4** erlaubt Markt, Fest, Parken und Lager jetzt bis 8,5 % Gefälle.
+- **Gemessen:** F 7.695 → 7.463. A 5, E 47, K6 1, K7 0, W1 0, Maßvergleich 0 falsch.
+- **Lehren (F33, Nachtrag 23:39 in den Arbeitsregeln):** kein Sammelposten ohne Blick; Nähte jeder neuen Regel vorher messen; gemeldeter Fehler zuerst messen; seltsame Zahlen sofort verfolgen; Bildrunde an den Nähten; Höhen langfristig im Generator festlegen.
+- **Sprungpunkte:**
+  - „Test: Marktplatz (folgt dem Hang, 23:39)“
+  - „Test: Ufer-Kante am Kai (I, offen)“
+  - „Test: Ufer-Kante an der Schräge (I, offen)“

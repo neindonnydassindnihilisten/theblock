@@ -5,7 +5,7 @@
   "sockel_max": 11.45,
   "sockel_ueber_3m": 21,
   "boden_ueber_fussboden_max": 4.36,
-  "boden_ueber_fussboden_ueber_1m": 129,
+  "boden_ueber_fussboden_ueber_1m": 128,
   "fussboden_an_tuer": 538,
   "widerlager": {
    "enden": 12,
@@ -33,7 +33,7 @@
    }
   },
   "gelaender_stuecke": 398,
-  "stuetzmauer_stuecke": 108,
+  "stuetzmauer_stuecke": 129,
   "durchfahrten": [
    {
     "feld": [
@@ -395,10 +395,24 @@
    "fest": 1
   },
   {
-   "n": "Test: Marktplatz (1,8 m schief, offen)",
+   "n": "Test: Marktplatz (folgt dem Hang, 23:39)",
    "x": 1155.0,
-   "z": 1512.0,
-   "blick": 0.0,
+   "z": 1473.0,
+   "blick": 3.1416,
+   "fest": 1
+  },
+  {
+   "n": "Test: Ufer-Kante am Kai (I, offen)",
+   "x": 684.0,
+   "z": 1812.0,
+   "blick": 3.1416,
+   "fest": 1
+  },
+  {
+   "n": "Test: Ufer-Kante an der Schräge (I, offen)",
+   "x": 411.0,
+   "z": 870.0,
+   "blick": -1.571,
    "fest": 1
   },
   {

@@ -9,11 +9,11 @@
  {
   "nr": "P1b",
   "was": "Wasserfelder ohne Spiegel · Grund weniger als 0,3 m unter dem Spiegel",
-  "n": 0,
+  "n": 29,
   "von": 103792,
   "bsp": [
    "ohne Spiegel 0",
-   "Grund zu hoch 0"
+   "Grund zu hoch 29"
   ]
  },
  {
@@ -61,12 +61,10 @@
  },
  {
   "nr": "P4",
-  "was": "Plätze mit zu viel Höhenunterschied (Sport über 0,6 m, Parken und Lager über 1,5 m)",
-  "n": 1,
+  "was": "Plätze mit zu viel Höhenunterschied (Sport über 0,6 m; Markt, Fest, Parken, Lager steiler als 8,5 %)",
+  "n": 0,
   "von": 42,
-  "bsp": [
-   "Marktplatz bei 385,504: 1.8 m auf 48 m"
-  ]
+  "bsp": []
  },
  {
   "nr": "P5a",

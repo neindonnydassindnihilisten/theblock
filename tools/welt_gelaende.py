@@ -94,16 +94,25 @@ def formen(B, roh, M):
                     ln = math.hypot(pts[j + 2][0] - x1, pts[j + 2][1] - z1) or 1; y = np.where(t_roh > 1, y1 + (pts[j + 2][2] - y1) * ((t_roh - 1) * L) / ln, y)
             # Übergangsstück (ein Ende hoch): Boden folgt dem Profil ganz bis zum hohen Ende – dort beginnt die Platte auf derselben Höhe (keine Stufe)
             hfest[j0:j1, i0:i1][m] = y[m]; dbest[j0:j1, i0:i1][m] = d[m]; fest[j0:j1, i0:i1][m] = True
-    # Plätze eben (Karte V1, Stück 1, 13.11.): Sport-, Park-, Spiel-, Lager-, Markt- und Festplätze der Karte liegen waagerecht auf dem Mittelwert
+    # Plätze (Karte V1, Stück 1, 13.11.; geändert 23:39 nach F33): Sport- und Spielplätze eben, Markt-, Fest-, Park-, Stell- und Lagerplätze als schiefe Ebene (siehe unten). Früher alle waagerecht auf dem Mittelwert
     # (Median) des rohen Geländes darunter; Straßenfelder darin behalten ihr Profil, Wasser bleibt Wasser. Kanten gleichen Böschung und Stützmauer aus.
     from PIL import Image as _Im, ImageDraw as _Dr
     PLATZ = ('Bolzplatz', 'Basketballplatz', 'Skaterplatz', 'Platz der Korbfreunde', 'Parkplatz', 'Stellplatz', 'Festplatz', 'Marktplatz', 'Spielplatz', 'Lagerplatz')
     st['plaetze_eben'] = 0
+    SPORT = ('Bolzplatz', 'Basketballplatz', 'Skaterplatz', 'Platz der Korbfreunde', 'Spielplatz'); sport_m = np.zeros((H, W), bool)
     for o in B.get('orte', []):
         if not o.get('n', '').startswith(PLATZ) or len(o.get('p', [])) < 3: continue
         im = _Im.new('1', (W, H), 0); _Dr.Draw(im).polygon([(q[0], q[1]) for q in o['p']], fill=1, outline=1); m = np.array(im, bool) & ~fest & (T != 4)
         if m.sum() < 2: continue
-        hfest[m] = round(float(np.median(roh[m])), 2); fest |= m; st['plaetze_eben'] += 1
+        if o['n'].startswith(SPORT):                                                   # Sport- und Spielplätze: eben (Regel b, 13.11., 23:39); Kanten über 0,35 m bekommen unten eine Mauer
+            hfest[m] = round(float(np.median(roh[m])), 2); sport_m |= m; st['plaetze_eben'] += 1
+        else:                                                                          # Markt-, Fest-, Park-, Stell- und Lagerplätze folgen dem Hang (Regel a, 13.11., 23:39):
+            rg = ndi.binary_dilation(m) & ~m & fest                                    # schiefe Ebene durch die festen Höhen am Rand (Straßen, Gehwege), sonst durch das rohe Gelände
+            jj, ii = np.nonzero(rg if rg.sum() >= 6 else m); zz = hfest[jj, ii] if rg.sum() >= 6 else roh[jj, ii]
+            A_ = np.c_[np.ones(len(jj)), ii, jj]; kf = np.linalg.lstsq(A_, zz, rcond=None)[0]
+            kf[1:] = np.clip(kf[1:], -.08 * M, .08 * M)                               # höchstens 8 % Gefälle je Richtung
+            mj, mi = np.nonzero(m); hfest[mj, mi] = np.round(kf[0] + kf[1] * mi + kf[2] * mj, 2); st['plaetze_schief'] = st.get('plaetze_schief', 0) + 1
+        fest |= m
     # Straßenfelder der Karte, die das Band der Linie nicht erreicht (Gehweg im Feldraster breiter als die Linie): Höhe des nächsten Straßenfeldes
     rest = np.isin(T, (1, 2, 9)) & ~fest & ~unter
     if rest.any():
@@ -149,6 +158,8 @@ def formen(B, roh, M):
     for dj, di in ((0, 1), (1, 0)):
         a = boden[:H - dj, :W - di]; b = boden[dj:, di:]; steil = np.abs(a - b) > STUETZ_AB * M
         steil &= ~(W4[:H - dj, :W - di] & W4[dj:, di:])
+        sp_ = sport_m[:H - dj, :W - di] ^ sport_m[dj:, di:]                       # Rand eines Sportplatzes: ab 0,35 m Höhenunterschied eine Mauer (Regel b, 23:39)
+        steil |= sp_ & (np.abs(a - b) > .35) & ~(W4[:H - dj, :W - di] | W4[dj:, di:])
         for j, i in zip(*np.nonzero(steil)):
             # Mauer auf der Grenze zwischen den Feldern, Länge ein Feld
             if di: x0 = x1 = (i + 1) * M; z0, z1 = j * M, (j + 1) * M

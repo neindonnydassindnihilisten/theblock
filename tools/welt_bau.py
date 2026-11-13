@@ -449,7 +449,9 @@ ORTE.append(dict(n='Test: Schräge, Brückenende (Widerlager)', x=round(137 * M,
 ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(716 * M, 1), z=round(556 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(166 * M, 1), z=round(573 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, Loch am Brückenanfang (23:15)', x=round(167 * M, 1), z=round(578.3 * M, 1), blick=-1.571, fest=1))
-ORTE.append(dict(n='Test: Marktplatz (1,8 m schief, offen)', x=round(385 * M, 1), z=round(504 * M, 1), blick=0.0, fest=1))
+ORTE.append(dict(n='Test: Marktplatz (folgt dem Hang, 23:39)', x=round(385 * M, 1), z=round(491 * M, 1), blick=3.1416, fest=1))
+ORTE.append(dict(n='Test: Ufer-Kante am Kai (I, offen)', x=round(228 * M, 1), z=round(604 * M, 1), blick=3.1416, fest=1))
+ORTE.append(dict(n='Test: Ufer-Kante an der Schräge (I, offen)', x=round(137 * M, 1), z=round(290 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))
 # Hang (Wunsch 13.11., 22:07 „Bitte teleport zum hang“): das Haus, dessen Fußboden am weitesten der Tür gefolgt ist, und das Haus, an dem der Boden am höchsten über dem Fußboden liegt

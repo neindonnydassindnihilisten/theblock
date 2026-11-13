@@ -120,10 +120,11 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | Ufermauer am Ostende der Kanalbrücke: Spalt an der Ecke zwischen Mauer und Gehweg (gemeldet 22:10, Bodenstreifen behoben) | 140,427 | offen – Sprungpunkt „Test: Kanalbrücke Ostende“ |
 | W2: 3 geschlossene Höfe ohne Zugang (360, 94, 61 m²) | 301,399 · 411,482 · 333,480 | mit Stück 2 (Durchgänge) |
 | W3: ein Wartehäuschen steht auf der Fahrbahn | 290,517 | mit Stück 4 |
-| Marktplatz: 1 m Stufe zur Straße im Norden und im Süden (Platz waagerecht auf 4 % Gefälle; Regel „Plätze eben“) – ebenso Basketballplatz 0,7 m, Parkplatz 0,6 m | 385,496 · 385,512 | offen – Vorschlag 23:31, wartet auf Entscheidung |
+| Marktplatz: 1 m Stufe zur Straße im Norden und im Süden (Platz waagerecht auf 4 % Gefälle; Regel „Plätze eben“) – ebenso Basketballplatz 0,7 m, Parkplatz 0,6 m | 385,496 · 385,512 | behoben 23:45 (Plätze am Hang, Sportplätze mit Mauer; H = 0) |
+| I: Kai- und Uferkante ohne Mauer – Boden fällt auf den letzten 1,5 m zum Wasser ab (717 Schritte an 13 Stellen, bis 0,8 m auf 0,5 m) | 228,606 · 135,290 · 268,608 u. a. | offen – wartet auf Bestätigung (Vorschlag: Kaimauer an der Feldkante, Boden bis zur Kante eben) |
 | Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
 | E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
-| F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
+| F: Stufe auf Hof/Platz 0,3–1 m (seit 23:45: 7.463; Plätze über 0,5 m jetzt eigene Fehlerart H) | Höfe | offen – größte Stellen noch ansehen (Regel 23:39) |
 | A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | behoben 23:22 (Hinterfüllung) |
 | Graben (Loch) seitlich hinter 7 Brückenenden, bis 6 m tief (gemeldet 23:15) | Kaistraße, Schräge, Kanalbrücke | behoben 23:22, Prüfung K7 = 0 |
 | Aufgefüllte Wasserfelder am Widerlager zeigen Sand, nicht begehbar | 7 Brückenenden | offen – mit dem Generator-Umbau |

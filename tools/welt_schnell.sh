@@ -8,5 +8,5 @@ KIT=1 python3 tools/welt_bau.py > "$A/bau-welt.txt" 2>&1 || { echo "BAU WELT FEH
 python3 tools/pruef_sturz.py dist/der-block-welt.html "$A/sturzkarte.png" > "$A/pruef-sturz.txt" 2>&1 || echo "STURZKARTE FEHLGESCHLAGEN"
 python3 tools/pruef_welt_bau.py dist/der-block-welt.html > "$A/pruef-welt-bau.txt" 2>&1 || echo "BAUPRÜFUNG FEHLGESCHLAGEN"
 python3 tools/pruef_wege.py dist/der-block-welt.html "$A/wegekarte.png" > "$A/pruef-wege.txt" 2>&1 || echo "WEGE-PRÜFUNG FEHLGESCHLAGEN"
-grep -E "^[A-G]  " "$A/pruef-sturz.txt"; grep -E "^K[0-9]" "$A/pruef-welt-bau.txt" | cut -c1-120; grep -E "^W[0-9]" "$A/pruef-wege.txt" | cut -c1-120
+grep -E "^[A-I]  " "$A/pruef-sturz.txt"; grep -E "^K[0-9]" "$A/pruef-welt-bau.txt" | cut -c1-120; grep -E "^W[0-9]" "$A/pruef-wege.txt" | cut -c1-120
 echo "Schnellprüfung fertig in $(( $(date +%s) - s )) s – Ausgaben in $A (Rohbau nicht neu gebaut)"

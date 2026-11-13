@@ -7882,6 +7882,85 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2339",
+   "zeit": "2026-11-13 23:39",
+   "wortlaut": "a) Ja b) Ja c) Ja · Was lernen wir noch draus?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "a) Markt-, Fest-, Park-, Lagerplätze folgen dem Hang",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-welt.html /tmp/sturz-abn.png",
+       "erwartet": [
+        "H  .* 0 Schritte"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_karte.py",
+       "erwartet": [
+        "P4 .* 0 von 42"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "b) Sportplätze eben, Kanten über 0,35 m mit Mauer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_gelaende.py",
+       "enthaelt": [
+        "Rand eines Sportplatzes: ab 0,35 m"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_wege.py dist/der-block-welt.html /tmp/wege-abn.png",
+       "erwartet": [
+        "W2 .* 3 Inseln"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "c) Prüfungen schärfen: Platzkanten über 0,5 m und Stürze ans Ufer als Fehler",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/pruef_sturz.py",
+       "enthaelt": [
+        "H Kante auf oder an einem Platz",
+        "I Steile Kante am Ufer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Lehren aufschreiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Nachtrag 13.11.2026, 23:39",
+        "F33"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

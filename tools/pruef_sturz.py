@@ -4,6 +4,7 @@
 # Rechnet mit derselben Höhe, Brückenplatte und denselben Hindernissen wie der Motor (tools/welt_lesen.py), auf einem Raster von 1,5 m über die ganze Karte.
 # Arten:  A Sturz auf befestigter Fläche (> 1 m)   B Stufe auf Straße (0,3–1 m)   F Stufe auf Hof oder Platz   C Brückenplatte endet auf der Straße
 #         D Brückenrand ohne Geländer (Platte → Gelände neben der Straße)   E Hang steiler als 1 : 1,5 auf unbefestigtem Boden
+#         H Kante auf/an Platz über 0,5 m   I steile Kante am Ufer auf befestigtem Boden (Raster 0,5 m) – beide Fehler, kein Sammelposten (Regel 23:39)
 # Aufruf: python3 tools/pruef_sturz.py [spieldatei] [bild.png]    Standard: dist/der-block-rohbau.html. Schreibt art/karte2/pruef-sturz.json und ein Übersichtsbild.
 import sys, os, json, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, 'tools')
@@ -58,13 +59,44 @@ for ax in (0, 1):
     for j, i in zip(*np.nonzero(ok_ & (sprung > .15) & (sprung <= 3.0))):
         jj, ii = (j + 1, i) if ax == 0 else (j, i + 1); j2, i2 = (jj + 1, ii) if ax == 0 else (jj, ii + 1)
         fund.append(('G', jj, ii, j2, i2, float(sprung[j, i])))
+# H Kante auf oder an einem Platz: über 0,5 m auf 3 m (steiler als 17 %) (Regel 13.11., 23:39, „c) Ja“): Plätze aus der Karte (Markt, Fest, Park, Sport, Spiel, Lager);
+#   jeder Schritt in, aus oder auf einem Platz über 0,5 m ohne Wand ist ein Fehler (vorher im Sammelposten F oder B; Fehler F33)
+from PIL import Image as _PI, ImageDraw as _PD
+import json as _js
+_KB = _js.load(open('art/karte2/block.json')); _FM = W.FM
+_PLN = ('Bolzplatz', 'Basketballplatz', 'Skaterplatz', 'Platz der Korbfreunde', 'Parkplatz', 'Stellplatz', 'Festplatz', 'Marktplatz', 'Spielplatz', 'Lagerplatz')
+_pi = _PI.new('1', (n, m), 0); _pd = _PD.Draw(_pi)
+for o in _KB.get('orte', []):
+    if str(o.get('n', '')).startswith(_PLN) and len(o.get('p', [])) >= 3: _pd.polygon([(q[0] * _FM / S, q[1] * _FM / S) for q in o['p']], fill=1, outline=1)
+PL = np.array(_pi, bool)
+for dj, di in ((0, 2), (2, 0)):                       # über 3 m (zwei Rasterschritte): der Boden zwischen zwei Höhenpunkten ist eine schiefe Fläche, keine senkrechte Stufe
+    a = (slice(0, m - dj), slice(0, n - di)); b = (slice(dj, m), slice(di, n)); beide = frei[a] & frei[b] & frei[(slice(dj // 2, m - dj // 2), slice(di // 2, n - di // 2))]
+    d = np.abs(G_[a] - G_[b]); mk = beide & (PL[a] | PL[b]) & (d > .5) & np.isnan(DK[a]) & np.isnan(DK[b])
+    for j, i in zip(*np.nonzero(mk)): fund.append(('H', j, i, j + dj, i + di, float(d[j, i])))
+# I Steile Kante am Ufer auf befestigtem Boden (Regel 23:39; Fehler F32: Graben am Brückenanfang lag zwischen zwei Rasterpunkten zu 1,5 m):
+#   feines Raster 0,5 m in Feldern bis 2 Felder neben Wasser; zwei betretbare Nachbarn auf Straße, Gehweg, Platz oder Sand mit über 0,35 m Höhenunterschied (steiler als 70 %), ohne Wand dazwischen
+_fs = .5
+_wf = ndi.binary_dilation(np.asarray(W.T) == 4, iterations=2)
+_jj, _ii = np.nonzero(_wf); _sub = int(round(W.FM / _fs))
+for _f0 in range(0, len(_jj), 20000):
+    jj_, ii_ = _jj[_f0:_f0 + 20000], _ii[_f0:_f0 + 20000]
+    oy, ox = np.meshgrid(np.arange(_sub), np.arange(_sub), indexing='ij')
+    PX = (ii_[:, None, None] * W.FM + (ox[None] + .5) * _fs); PZ = (jj_[:, None, None] * W.FM + (oy[None] + .5) * _fs)
+    for ddx, ddz in ((_fs, 0), (0, _fs)):
+        x0 = PX.ravel(); z0 = PZ.ravel(); x1 = x0 + ddx; z1 = z0 + ddz
+        b0, g0, k0, t0 = W.boden(x0, z0); b1, g1, k1, t1 = W.boden(x1, z1)
+        ok = (t0 != 4) & (t1 != 4) & np.isin(t0, (1, 2, 8, 9, 14, 20)) & np.isin(t1, (1, 2, 8, 9, 14, 20)) & (np.abs(b0 - b1) > .35)
+        ok &= ~W.gesperrt(x0, z0) & ~W.gesperrt(x1, z1)
+        ok &= np.isnan(k0) & np.isnan(k1)                     # Plattenränder prüft D (mit Geländer)
+        for k in np.nonzero(ok)[0]:
+            if kein_hindernis(x0[k], z0[k], x1[k], z1[k]): fund.append(('I', int(z0[k] / S), int(x0[k] / S), int(z1[k] / S), int(x1[k] / S), float(abs(b0[k] - b1[k]))))
 # Wände zwischen zwei Punkten prüfen (dünne Mauern liegen zwischen den Rasterpunkten)
 fund = [f for f in fund if kein_hindernis(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]) and not (f[0] == 'D' and am_gelaender(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]))] if len(fund) < 400000 else fund
 NAMEN = dict(A='Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)', B='Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)', F='Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)', C='Brückenplatte endet mitten auf der Straße',
-             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)', G='Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)')
+             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)', G='Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)', H='Kante auf oder an einem Platz (über 0,5 m auf 3 m; Fehler)', I='Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)')
 erg = {}
 print('Sturzkarte: %s · Raster %.1f m · %d begehbare Punkte' % (DATEI, S, int(frei.sum())))
-for art in 'ABFCDEG':
+for art in 'ABFCDEGHI':
     F = [f for f in fund if f[0] == art]; M = np.zeros((m, n), bool)
     for f in F: M[f[1], f[2]] = True
     lab, k = ndi.label(M, structure=np.ones((3, 3)))
@@ -82,11 +114,11 @@ json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open('art/karte2/pruef-st
 # Übersichtsbild: Karte grau, Funde farbig
 from PIL import Image, ImageDraw
 im = np.full((m, n, 3), 236, np.uint8); im[STRASSE] = (200, 200, 200); im[T_ == 4] = (190, 210, 230); im[W.gesperrt(X, Z) & (T_ != 4)] = (150, 140, 135)
-FARBE = dict(A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), G=(255, 0, 160), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
-for art in 'EFDBGCA':
+FARBE = dict(H=(120, 0, 0), I=(0, 0, 120), A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), G=(255, 0, 160), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
+for art in 'EFDBGCAHI':
     for f in fund:
         if f[0] == art: im[f[1], f[2]] = FARBE[art]
 bild = Image.fromarray(im); bild = bild.resize((n // 1, m // 1)); dr = ImageDraw.Draw(bild)
-for k_, art in enumerate('ABFCDEG'):
+for k_, art in enumerate('ABFCDEGHI'):
     dr.rectangle([10, 10 + k_ * 18, 24, 24 + k_ * 18], fill=FARBE[art]); dr.text((30, 11 + k_ * 18), art + ' ' + NAMEN[art], fill=(0, 0, 0))
 os.makedirs(os.path.dirname(BILD), exist_ok=True); bild.save(BILD); print('Bild:', BILD)

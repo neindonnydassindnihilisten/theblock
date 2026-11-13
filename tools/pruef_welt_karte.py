@@ -94,8 +94,8 @@ unb = []
 for n_, P in fl:
     xs = [q[0] for q in P]; ys = [q[1] for q in P]; hh = [hf(x, y) for x in np.linspace(min(xs), max(xs), 8) for y in np.linspace(min(ys), max(ys), 8)]; sp = max(hh) - min(hh)
     lang = max(max(xs) - min(xs), max(ys) - min(ys)) * M
-    if sp > (.6 if n_.startswith(('Bolz', 'Basket', 'Skater', 'Platz der', 'Spiel')) else 1.5): unb.append((sp, n_, int(np.mean(xs)), int(np.mean(ys)), lang))
-unb.sort(reverse=True); zeile('P4', 'Plätze mit zu viel Höhenunterschied (Sport über 0,6 m, Parken und Lager über 1,5 m)', len(unb), len(fl), ['%s bei %d,%d: %.1f m auf %.0f m' % (u[1], u[2], u[3], u[0], u[4]) for u in unb], 'Plätzen')
+    if (sp > .6) if n_.startswith(('Bolz', 'Basket', 'Skater', 'Platz der', 'Spiel')) else (sp > max(.6, .085 * lang)): unb.append((sp, n_, int(np.mean(xs)), int(np.mean(ys)), lang))   # seit 23:39: Markt, Fest, Parken, Lager dürfen dem Hang folgen (bis 8 %)
+unb.sort(reverse=True); zeile('P4', 'Plätze mit zu viel Höhenunterschied (Sport über 0,6 m; Markt, Fest, Parken, Lager steiler als 8,5 %)', len(unb), len(fl), ['%s bei %d,%d: %.1f m auf %.0f m' % (u[1], u[2], u[3], u[0], u[4]) for u in unb], 'Plätzen')
 
 # P5 Eingänge: Feld vor der Tür begehbar? Stufe zwischen Fußboden des Hauses (z_m) und Boden vor der Tür?
 zu = []; stufe = []; n5 = 0
