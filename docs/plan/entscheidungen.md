@@ -1011,7 +1011,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Dev-Buch:** auf morgen verschoben (Wunsch 00:08).
 - **Neu zum Testen:** „Kaistraße West, unsichtbare Wand auf der Brücke (00:08)“. Offen: „Schräge, Hof am Ufer uneben (offen, 00:08)“.
 
-## 14.11.2026, 00:18 – Vorschlag: was auf die nächsten Bauzettel kommt (Frage 00:16)
+## 14.11.2026, 00:17 – Vorschlag: was auf die nächsten Bauzettel kommt (Frage 00:16)
 - **Bauzettel A „Ufer und Kanten“ (zuerst):** gemeinsame Ursache sind die Nähte zwischen Höhen.
   1. Bruchkanten im Boden statt Schrägen und 3-m-Mauerstücken.
   2. Durchgehende Kaimauer an befestigten Ufern, Böschung an Wiese und Sand.
