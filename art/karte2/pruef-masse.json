@@ -105,6 +105,14 @@
    "ist": "1968 anders, davon 1968 Wasser unter Brücken",
    "ok": true,
    "bsp": []
+  },
+  {
+   "nr": "M9",
+   "was": "Läden: Front (Sonderbau: Schild) an der Tür, nach außen, am Boden, Name, unverzerrt",
+   "soll": "93 Läden",
+   "ist": "0 Fehler; Hinweis: an 7 Läden zeigt die Türrichtung der Karte (ax, ay) nicht zur Wand, an der das Türfeld liegt – Front folgt dem Türfeld",
+   "ok": true,
+   "bsp": []
   }
  ]
 }

@@ -6890,7 +6890,7 @@
        "befehl": "python3 tools/pruef_masse.py dist/der-block-welt.html",
        "erwartet": [
         "M2   ok",
-        "0 von 13 Vergleichen FALSCH"
+        "0 von [0-9]+ Vergleichen FALSCH"
        ]
       },
       {
@@ -7657,7 +7657,7 @@
        "befehl": "python3 tools/pruef_masse.py",
        "erwartet": [
         "M8 +ok",
-        "0 von 13 Vergleichen FALSCH"
+        "0 von [0-9]+ Vergleichen FALSCH"
        ]
       }
      ]
@@ -7724,12 +7724,19 @@
     {
      "nr": 6,
      "text": "Ladenfronten in den Motor einbauen",
-     "status": "offen",
-     "fehlt": "folgt als nächster Schritt",
+     "status": "erfüllt",
      "pruefung": [
       {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_masse.py",
+       "erwartet": [
+        "M9 +ok",
+        "0 von [0-9]+ Vergleichen FALSCH"
+       ]
+      },
+      {
        "art": "blick",
-       "was": "Ladenfronten im Spiel"
+       "was": "Ladenfronten im Spiel an den Sprungpunkten „Test: Laden …“"
       }
      ]
     }

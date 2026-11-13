@@ -118,5 +118,31 @@ T2 = np.repeat(np.repeat(W.T, BS, 0), BS, 1); wb = im[:, :, 2] == 4
 anders = int((wb != (T2 == 4)).sum()); unter_bruecke = int((wb & np.isin(T2, (1, 2, 9))).sum())     # unter hohen Platten zeigt der Boden, was darunter liegt (seit „Boden formen“ auch unter neuen Brücken auf Straßenfeldern)
 zeile('M8', 'Wasser: jedes Wasserfeld der Karte ist Wasser; dazu nur Brückenfelder unter hohen Platten', '%d Bildpunkte, Rest nur unter Brücken' % int((T2 == 4).sum()),
       '%d anders, davon %d Wasser unter Brücken' % (anders, unter_bruecke), anders == unter_bruecke)
+# M9 Läden (Karte V1, Stück 3): jeder Laden der Karte hat an seiner Tür eine Front (Sonderbauten: ein Schild) mit seinem Namen;
+#    Front höchstens 4 m neben der Tür (Türfeld liegt vor der Wand), nach außen gewandt (Türfeld vor der Front; die Türrichtung ax/ay der Karte passt an 7 Läden nicht zur Lage), Unterkante am Boden (−1,0 … +0,2 m; am Hang folgt sie dem tiefsten Punkt unter der Front), Bild nicht verzerrt (Breite : Höhe = Bildanteil · 2)
+if 'laeden' in D:
+    LD = D['laeden']; FR = {f[10]: f for f in LD['fronten']}; SC = {}
+    for s_ in LD['schilder']: SC.setdefault(s_[8], []).append(s_)
+    SONDER = {'rathaus', 'klinik', 'wache', 'club', 'tankstelle', 'autohaendler', 'fitness'}; fehl9 = []; n9 = 0; abw9 = []
+    for g in B['gebaeude']:
+        l = g.get('laden')
+        if not l: continue
+        n9 += 1; e = g.get('eingang') or {}; px, pz = (e.get('x', 0) + .5) * M, (e.get('y', 0) + .5) * M; nm = (l.get('marke') or '').strip()
+        if l['s'] in SONDER:
+            s_ = SC.get(g['nr'])
+            if (nm or g.get('name')) and not s_: fehl9.append('%d %s: kein Schild' % (g['nr'], l['s'])); continue
+            continue
+        f = FR.get(g['nr'])
+        if not f: fehl9.append('%d %s: keine Front' % (g['nr'], l['s'])); continue
+        _, x0, z0, x1, z1, y0, y1, u0, u1 = f[:9]; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2; br = math.hypot(x1 - x0, z1 - z0); hh = y1 - y0
+        nx, nz = -(z1 - z0) / br, (x1 - x0) / br                                     # links → rechts von außen = (nz, -nx) ⇒ außen = (−dz, dx)
+        if math.hypot(cx - px, cz - pz) > 4.0: fehl9.append('%d %s: Front %.1f m neben der Tür' % (g['nr'], l['s'], math.hypot(cx - px, cz - pz)))
+        if (px - cx) * nx + (pz - cz) * nz < -.3: fehl9.append('%d %s: Tür liegt hinter der Front (Front zeigt nicht nach außen zur Tür)' % (g['nr'], l['s']))
+        if (e.get('ax') or e.get('ay')) and nx * e['ax'] + nz * e['ay'] < .5: abw9.append(g['nr'])
+        gb = float(W.boden(np.array([cx + nx * .6]), np.array([cz + nz * .6]))[1][0])
+        if not (-1.0 <= y0 - gb <= .2): fehl9.append('%d %s: Unterkante %.2f m über dem Boden' % (g['nr'], l['s'], y0 - gb))
+        if abs(br / hh - (u1 - u0) * 2) > .02: fehl9.append('%d %s: Bild verzerrt' % (g['nr'], l['s']))
+        if nm and not any(LD['namen'][s_[0]][0] == nm for s_ in SC.get(g['nr'], [])): fehl9.append('%d %s: Name „%s“ fehlt' % (g['nr'], l['s'], nm))
+    zeile('M9', 'Läden: Front (Sonderbau: Schild) an der Tür, nach außen, am Boden, Name, unverzerrt', '%d Läden' % n9, '%d Fehler; Hinweis: an %d Läden zeigt die Türrichtung der Karte (ax, ay) nicht zur Wand, an der das Türfeld liegt – Front folgt dem Türfeld' % (len(fehl9), len(abw9)), not fehl9, fehl9)
 json.dump(dict(datei=DATEI, falsch=FEHLER, ergebnis=ERG), open(ORD + '/pruef-masse.json', 'w'), ensure_ascii=False, indent=1)
 print('\n%d von %d Vergleichen FALSCH' % (FEHLER, len(ERG)))

@@ -442,7 +442,84 @@ _e1 = G[_t1]['eingang']; _blickpunkt('Test: Hang, Haustür (Fußboden %+.1f m)' 
 _t2 = max((e for e in HAUS if e['nr'] < 100000 and G[e['nr']]['art'] not in ('damm', 'kesselhaus', 'kran', 'tank')), key=lambda e: max(hoehe(q[0], q[1]) for q in e['p']) - e['z'])
 _q2 = max(_t2['p'], key=lambda q: hoehe(q[0], q[1])); _c2 = (sum(q[0] for q in _t2['p']) / len(_t2['p']) / M, sum(q[1] for q in _t2['p']) / len(_t2['p']) / M)
 _blickpunkt('Test: Hang, Haus im Hang (Boden %.1f m über Fußboden)' % (hoehe(_q2[0], _q2[1]) - _t2['z']), _c2[0], _c2[1], (_q2[0] / M - _c2[0]) * 1.6, (_q2[1] / M - _c2[1]) * 1.6, (1, 2, 3, 8))
-_i = min(6, len(WEG) - 1); ORTE[0]['blick'] = round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 3); START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
+# ---------- Ladenfronten (Karte V1, Stück 3; Bildauftrag docs/plan/bildauftrag-ladenfronten.md, Namen 20:21/20:29/20:45) ----------
+# Jeder Laden der Karte bekommt an der Hauswand vor seiner Tür die gezeichnete Front seiner Art (Erdgeschoss, 2 : 1, höchstens 9,6 × 4,8 m, nie verzerrt:
+# ist die Wand kürzer, wird das Bild mittig beschnitten); den Namen schreibt der Motor auf das leere Schildfeld. Sonderbauten behalten ihre Fassade und bekommen
+# nur ein Schild über der Tür. Hinterzimmer ohne Namen bekommt kein Schild (geheim).
+LFRONT_ART = dict(baecker='l_baecker', kiosk='l_kiosk', currywurst='l_wurstbude', kneipe='l_kneipe', hafenkneipe='l_kneipe',
+                  supermarkt='l_supermarkt', kaufhalle='l_supermarkt', discounter='l_supermarkt', spielhalle='l_spielhalle', wettbuero='l_spielhalle',
+                  amt='l_amt_bank', bank='l_amt_bank', boxkeller='l_tuer', ringerverein='l_tuer', kampfsportschule='l_tuer', jugendtreff='l_tuer', hinterzimmer='l_tuer',
+                  lackierer='l_werkstatt', tuner='l_werkstatt', schrottpresse='l_werkstatt', abschlepper='l_werkstatt', baumarkt='l_baumarkt', bastler='l_bretterbude')
+LSCHILD_NUR = {'rathaus', 'klinik', 'wache', 'club', 'tankstelle', 'autohaendler', 'fitness'}
+def lfront_art(g):
+    s = g['laden']['s']
+    if s in LSCHILD_NUR: return None
+    if s == 'hehler': return 'l_bretterbude' if g['art'] == 'bude' else 'l_tuer'
+    if s in LFRONT_ART: return LFRONT_ART[s]
+    return 'l_laden_50er' if (g.get('bauzeit', '').startswith('Nachkrieg') or g['art'] == 'platte' or s in ('imbiss', 'taxistand')) else 'l_laden_alt'   # Klamotten, Drogerie, Trödel, Mixtape, Friseur, Café, Waschsalon, Videothek, Imbiss, Taxistand
+LAEDEN = None; LFRONT = {}
+if os.environ.get('KIT'):
+    _lb = sorted(f[:-5] for f in os.listdir('art/welt/laden') if f.startswith('l_') and f.endswith('.webp'))
+    LFRONT = {k: 'data:image/webp;base64,' + base64.b64encode(open('art/welt/laden/%s.webp' % k, 'rb').read()).decode() for k in _lb}
+    _band = {}                                                     # Schildfeld je Bild: oberer und unterer Rand (Anteil der Bildhöhe), gemessen am dunklen Strich unter dem Schild
+    for k in _lb:
+        _a = 255 - np.asarray(Image.open('art/welt/laden/%s.webp' % k).convert('L'), float)[:, 100:668].mean(1); _n = len(_a)
+        _u = 30 + int(np.argmax(_a[30:100] > 90)); _band[k] = (6 / 384, (_u - 3) / _n)
+    _hz = {}
+    for e in HAUS:
+        if e['nr'] < 100000: _hz.setdefault(e['nr'], []).append(e)
+    _namen = []; _fr = []; _sch = []; _ohne = []; _nr_typ = {}
+    def _ni(t, brett):
+        if [t, brett] not in _namen: _namen.append([t, brett])
+        return _namen.index([t, brett])
+    for g in B['gebaeude']:
+        l = g.get('laden'); e_ = g.get('eingang')
+        if not l: continue
+        if not e_ or g['nr'] not in _hz: _ohne.append(g['nr']); continue
+        px, pz = (e_['x'] + .5) * M, (e_['y'] + .5) * M; ax, ay = float(e_.get('ax') or 0), float(e_.get('ay') or 0)
+        best = None
+        for h in _hz[g['nr']]:
+            P = h['p']; cx = sum(q[0] for q in P) / len(P); cz = sum(q[1] for q in P) / len(P)
+            for i in range(len(P)):
+                A_, B_ = P[i], P[(i + 1) % len(P)]; dx, dz = B_[0] - A_[0], B_[1] - A_[1]; L = math.hypot(dx, dz)
+                if L < 2: continue
+                nx, nz = dz / L, -dx / L
+                if (A_[0] + B_[0]) / 2 * nx + (A_[1] + B_[1]) / 2 * nz < cx * nx + cz * nz: nx, nz = -nx, -nz      # Normale nach außen
+                t = max(0., min(1., ((px - A_[0]) * dx + (pz - A_[1]) * dz) / L / L)); d = math.hypot(A_[0] + t * dx - px, A_[1] + t * dz - pz)
+                if ax or ay: d += 4 * max(0., .7 - (nx * ax + nz * ay))                          # Wand, die zur Tür hinaus zeigt, bevorzugt
+                if best is None or d < best[0]: best = (d, h, A_, dx / L, dz / L, L, t * L, nx, nz)
+        _, h, A_, ex, ez, L, s0, nx, nz = best; f = round(.78 + .22 * max(0., -nx * .5 + nz * .86), 3)
+        typ = lfront_art(g); name = (l.get('marke') or (g.get('name') if typ is None else '') or '').strip()
+        _nr_typ[g['nr']] = (typ, name)
+        if typ:
+            top = h['z'] + h['h']; mm = [hoehe(A_[0] + ex * s, A_[1] + ez * s) for s in (max(0, s0 - 4.8), s0, min(L, s0 + 4.8))]
+            y0 = min(min(mm), h['z'] - .15) - .05; HH = min(4.8, top - y0); WW = min(2 * HH, L - .2)
+            sm = min(max(s0, WW / 2 + .1), L - WW / 2 - .1); du = WW / (2 * HH) / 2
+            o = .04; xa, za = A_[0] + ex * (sm - WW / 2) + nx * o, A_[1] + ez * (sm - WW / 2) + nz * o; xb, zb = A_[0] + ex * (sm + WW / 2) + nx * o, A_[1] + ez * (sm + WW / 2) + nz * o
+            # Bild von außen gelesen: links → rechts = Richtung (nz, -nx); Kante läuft in (ex, ez)
+            if ex * nz - ez * nx < 0: xa, za, xb, zb = xb, zb, xa, za
+            _fr.append([_lb.index(typ), round(xa, 2), round(za, 2), round(xb, 2), round(zb, 2), round(y0, 2), round(y0 + HH, 2), round(.5 - du, 4), round(.5 + du, 4), f, g['nr']])
+            if name:
+                b0, b1 = _band[typ]; bh = (b1 - b0) * HH; hq = min(.8 * bh, .9 * WW / 12.8); wq = hq * 12.8; yq = y0 + HH * (1 - (b0 + b1) / 2)
+                o = .07; cxm, czm = A_[0] + ex * sm + nx * o, A_[1] + ez * sm + nz * o; rx, rz = nz, -nx
+                _sch.append([_ni(name, 0), round(cxm - rx * wq / 2, 2), round(czm - rz * wq / 2, 2), round(cxm + rx * wq / 2, 2), round(czm + rz * wq / 2, 2), round(yq - hq / 2, 2), round(yq + hq / 2, 2), f, g['nr']])
+        elif name:                                                   # Sonderbau: Schild 0,7 m hoch über der Tür, Unterkante 3 m über dem Fußboden
+            wq = min(8.0, L - 1.0); hq = wq / 12.8; o = .07; sm = min(max(s0, wq / 2 + .5), L - wq / 2 - .5); cxm, czm = A_[0] + ex * sm + nx * o, A_[1] + ez * sm + nz * o; rx, rz = nz, -nx
+            y1 = h['z'] + min(3.0, h['h'] - hq - .4)
+            _sch.append([_ni(name, 1), round(cxm - rx * wq / 2, 2), round(czm - rz * wq / 2, 2), round(cxm + rx * wq / 2, 2), round(czm + rz * wq / 2, 2), round(y1, 2), round(y1 + hq, 2), f, g['nr']])
+    LAEDEN = dict(bilder=_lb, fronten=_fr, namen=_namen, schilder=_sch)
+    PRUEF.update(laeden=dict(laeden=sum(1 for g in B['gebaeude'] if g.get('laden')), fronten=len(_fr), schilder=len(_sch), namen=len(_namen), ohne_tuer=_ohne))
+    print('Ladenfronten: %d Fronten (%d Bilder), %d Schilder, %d Namen, ohne Tür: %s' % (len(_fr), len(_lb), len(_sch), len(_namen), _ohne))
+    # Sprungpunkte (Regel 22:10): je Bild ein Laden, dazu ein Sonderbau-Schild
+    _gez = set()
+    for g in sorted(B['gebaeude'], key=lambda g: (not (_nr_typ.get(g['nr']) or (0, ''))[1], g['nr'])):
+        tn = _nr_typ.get(g['nr'])
+        if not tn or not g.get('eingang'): continue
+        k = tn[0] or 'schild'
+        if k in _gez: continue
+        _gez.add(k); e_ = g['eingang']
+        _blickpunkt('Test: Laden %s (%s)' % (k[2:] if k != 'schild' else 'Schild Sonderbau', tn[1] or 'ohne Namen'), e_['x'], e_['y'], (e_.get('ax') or 0) * 5, (e_.get('ay') or 0) * 5, (1, 2, 3, 8, 14))
+_i = min(6, len(WEG) - 1); ORTE[0]['blick'] =round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 3); START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
 
 # ---------- Figur (unverändert aus der Probe: Raucher als Gliederpuppe, Bild von oben, Brustkamera mit Kinn und Kippe) ----------
 TEX = {}
@@ -507,7 +584,7 @@ _gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v &
 GEL_BILD = dict(w=GW, h=GH, r=GR, off=1000, png='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN, spiegel=SPIEGEL_RUNS,
-         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, namen=NAMEN, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, namen=NAMEN, **KITD, **({'laeden': LAEDEN, 'lfront': LFRONT} if LAEDEN else {}), autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))

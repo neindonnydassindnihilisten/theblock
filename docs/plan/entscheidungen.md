@@ -941,3 +941,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **D Passanten auf der Platte:** später (wie vereinbart).
 - Neu gemessen: Sturzkarte A 7 an 4 Stellen (neu 134,316 am Ende der Schräge, 1,6 m), E 47 (vorher 43); W2 7 Inseln (neu: Flächen unter Brücken); P1d 468 Bildpunkte an den Enden der Schräge. Auf der Befundliste.
 - Ladenfronten: alle 13 Originale über „Originale laden.command“ geholt, selbst geprüft (2 : 1, gerade, Schildfeld leer, keine Schrift, keine Menschen, keine Marken; Zeitungen und Tags nur als Formen), als webp 768 × 384 in `art/welt/laden/`. Einbau in den Motor folgt.
+
+## 13.11.2026, 23:02 – Ladenfronten im Motor (Karte V1, Stück 3)
+- **Was:** 86 Läden zeigen an der Wand vor ihrer Tür die gezeichnete Front ihrer Art (13 Bilder), darüber den Namen auf dem leeren Schildfeld. Die 7 Sonderbauten (Rathaus, Klinik, Wache, Club, Tankstelle, Autohändler, Fitness) behalten ihre Fassade und bekommen ein Schild über der Tür. Hinterzimmer bekommt kein Schild.
+- **Regeln:** Front höchstens 9,6 × 4,8 m und nie verzerrt (kurze Wand: Bild mittig beschnitten; Imbissbuden: Höhe bis zur Traufe). Unterkante am tiefsten Bodenpunkt unter der Front. Front auf der Wand, an der das Türfeld liegt.
+- **Zuordnung:** Bäcker, Kiosk, Wurstbude, Kneipe und Hafenkneipe, Supermarkt (auch Kaufhalle und Discounter), Spielhalle und Wettbüro, Amt und Bank, Tür (Boxkeller, Ringer, Kampfsport, Jugendtreff, Hinterzimmer, Hehler in der Stadt), Werkstatt (Lackierer, Tuner, Schrottpresse, Abschlepper), Baumarkt, Bretterbude (Bastler, Hehler am Feld). Übrige Läden: in Nachkriegsbauten, Platte, bei Imbiss und Taxistand die Front „50er“, sonst „Altbau“.
+- **Schrift:** fette Grotesk, dunkelbraun, eine für alle. Platzhalter, bis der Projektinhaber Schriftart je Laden oder Kette festlegt (Design: fragen).
+- **Neue Prüfung M9** (pruef_masse): Front an der Tür, nach außen, am Boden, Name, unverzerrt – 93 Läden, 0 Fehler. Gefunden: An 7 Läden zeigt die Türrichtung der Karte (ax, ay) nicht zur Wand, an der das Türfeld liegt. Die Front folgt dem Türfeld. Steht auf der Befundliste.
+- **Sprungpunkte:** „Test: Laden <Bild> (<Name>)“ für jedes der 13 Bilder, dazu „Test: Laden Schild Sonderbau (Rathaus)“.

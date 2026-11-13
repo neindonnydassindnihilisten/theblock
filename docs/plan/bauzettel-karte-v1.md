@@ -129,6 +129,8 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | W2: Flächen unter Brücken als Inseln (7 Inseln, 2.645 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
 | Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Widerlager deckt es; Karte gerade ziehen (C) wartet auf Entscheidung |
 | Passanten stecken in Brückenplatten (D) | alle Brücken | später |
+| Türrichtung (ax, ay) der Karte passt an 7 Läden nicht zur Wand des Türfelds (z. B. Haus 242, 249, 651, 929) – Dachfirst richtet sich nach ax, ay | Mitte, Ostkreuz, Kanalviertel | offen – Generator |
+| Ladenschrift: eine Platzhalter-Schrift für alle | alle Läden | Projektinhaber entscheidet |
 
 ## 9. Stand der Stücke
 ### Stück 1 – Boden fertig (13.11., 21:00)
@@ -136,3 +138,6 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 - **Türen:** Liegt der Fußboden der Karte mehr als 0,35 m über oder unter dem Boden vor der Tür, folgt er dem Boden vor der Tür (+15 cm Stufe) – 537 Häuser; die Karte bleibt unverändert, der Maßvergleich M1 kennt die Regel. Kesselhaus ausgenommen.
 - **Plätze:** alle 42 Plätze der Karte (Sport, Parken, Spiel, Lager, Markt, Fest) waagerecht auf dem Median des Geländes.
 - **Messung vorher → nachher:** P1 Wasser schief 5 von 6 → 0 (alte Messung war falsch, siehe F31) · P5b Türen mit Stufe über 1 m 157 → über 0,35 m 0 · P4 Plätze 10 → 1 · Sturzkarte A 5 → 5, E 6 → 29 (Ufer), F 7.221 → 7.697 · K2 0 schweben · Maßvergleich alle ok · W1 0 Türen unerreichbar.
+### Stück 3 – Eingänge und Läden (13.11., 23:02)
+- 13 Fronten erzeugt und geprüft; 86 Läden mit Front und Name, 7 Sonderbauten mit Schild (siehe entscheidungen 23:02). Prüfung M9: 0 Fehler.
+- Offen in Stück 3: Eingänge der Wohnhäuser (Treppen, Türen) – nicht Teil der 13 Bilder.
