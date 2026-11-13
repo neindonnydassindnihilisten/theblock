@@ -1,15 +1,12 @@
-# Abnahme-Bericht 2026-11-14-0008 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-0016 (14.11.2026)
 
-Auftrag im Wortlaut: „Bild 1 Koordinaten: Unsichtbare Wand am gefixten Feld, auch kein Einzelfall glaube ich? Bild 2 komplett uneben, glitchy, Seltsam gezogene Wand, ziehe erstmal keine Wände an kanten, lieber sauber lassen und richtig machen · Devbuch auf morgen verschieben · (Rückfrage:) Nevermind, habe vergessen dass das eh behoben wird, oder? · Das ist kein Wasserfeld, das ist Gehweg auf der Brücke in der Nähe der Stelle wo davor das Loch war."
+Auftrag im Wortlaut: „Was sollten wir noch auf den nächsten Bauzettel tun?"
 
-**3 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Unsichtbare Wand auf der Brücke beheben, auch an anderen Stellen | ✔ erfüllt | K8  Unsichtbare Wand: Körper mit Kollision ganz unter einer Brückenplatte (2425 geprüft) 0 Körper; braucht den Blick des Projektinhabers: Feld 164,578 über die Brücke laufen |
-| 2 | Bild 2: unebener Hof und Mauertreppe – richtig machen statt Mauern an Kanten | ○ offen | kommt mit dem Bauzettel „Ufer und Kanten“ (Projektinhaber 00:10: wird eh behoben) |
-| 3 | Keine neuen Mauern an Kanten bis dahin | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 4 | Dev-Buch auf morgen verschieben | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Vorschlag, was auf die nächsten Bauzettel kommt | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

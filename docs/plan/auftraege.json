@@ -8140,6 +8140,28 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0016",
+   "zeit": "2026-11-14 00:16",
+   "wortlaut": "Was sollten wir noch auf den nächsten Bauzettel tun?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorschlag, was auf die nächsten Bauzettel kommt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Vorschlag: was auf die nächsten Bauzettel kommt",
+        "Bauzettel B „Generator“"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1010,3 +1010,23 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Meldung 00:08, Bild 2, Feld 135,300, Schräge:** Hof uneben, Treppe aus 3-m-Mauerstücken. Das sind die alten Raster-Stützmauern und meine Flügelmauern. Der Projektinhaber („erstmal keine Wände an Kanten ziehen, lieber sauber lassen und richtig machen“; danach „Nevermind, habe vergessen, dass das eh behoben wird, oder?“): Die Mauern bleiben vorerst. Der Bauzettel „Ufer und Kanten“ macht es richtig, ohne einzelne Mauerstücke an Kanten. Bis dahin baue ich keine neuen Kantenmauern.
 - **Dev-Buch:** auf morgen verschoben (Wunsch 00:08).
 - **Neu zum Testen:** „Kaistraße West, unsichtbare Wand auf der Brücke (00:08)“. Offen: „Schräge, Hof am Ufer uneben (offen, 00:08)“.
+
+## 14.11.2026, 00:18 – Vorschlag: was auf die nächsten Bauzettel kommt (Frage 00:16)
+- **Bauzettel A „Ufer und Kanten“ (zuerst):** gemeinsame Ursache sind die Nähte zwischen Höhen.
+  1. Bruchkanten im Boden statt Schrägen und 3-m-Mauerstücken.
+  2. Durchgehende Kaimauer an befestigten Ufern, Böschung an Wiese und Sand.
+  3. Kollision mit Höhe.
+  4. Passanten auf der Platte.
+  5. Widerlager neu: nur zwischen den Flügelmauern, aufgefüllte Felder begehbar.
+  6. Häuser am Hang (126) mit Sockel oder Terrasse.
+  7. Buckel Ring Ost und die Kanten an Kreuzungen (G).
+  8. Größte Stufen in Höfen (F) ansehen.
+  9. Prüfungen dazu: Mauerstück ohne Nachbar; W2 ohne Flächen unter Brücken; Nahtrunde (Bilder der schlimmsten Stellen jeder Prüfart automatisch).
+- **Bauzettel B „Generator“:**
+  1. Wellenfrei: kleine Änderung, kleine Wirkung.
+  2. Brücken gerade zum Raster.
+  3. Generator legt Höhen fest (Plätze, Brückenköpfe, Rampen).
+  4. Türrichtung, Wartehäuschen, geschlossene Höfe, Übergang 240,352.
+  5. Karteneditor: Änderung im Ausschnitt, Höhen, Plätze, Brücken.
+- **Danach:** Karte V1, Stücke 2, 4, 5, 6, 7.
+- Offen beim Projektinhaber: Reihenfolge, Kaimauer mit Kante und Pollern oder mit Geländer, Ladenschrift, Tiefe der Ladenfronten.
