@@ -1,14 +1,19 @@
-# Abnahme-Bericht 2026-11-13-1227 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1321 (13.11.2026)
 
-Auftrag im Wortlaut: „Einverstanden mit allem, Buch bereden wir später"
+Auftrag im Wortlaut: „Ab jetzt: nicht jedes mal Dev-Buch update, sondern nur einmal am Tag. Das sollte ressourcen sparen und die antwortzeit kürzer halten.
 
-**2 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+1. Passt, alles flüssig. Das einzige was mir auf die Schnelle aufgefallen ist, dass brücken die eine steigung haben, treppenförmig sind
+2. Das passt so
+3. ja, Mauer sollte aber das Grundstück umrahmen, sodass die Mauer am Gehweg steht, falls das schon so ist, gut."
+
+**2 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Lieferung 1 des Bauzettels „Die Welt liest die ganze Karte“ bauen (1.1–1.6: Straßen aus den Linien ohne Stufen, eine Bodenkarte, Markierungen und Zebrastreifen, Flächen, eine Quelle, Wächter über alle Kartenfelder); Messlatten F1–F5, F8, F9 | ◐ teilweise | Gebaut und gemessen (F1, F3, F4, F5, F8, F9 bestanden). Abweichung von 1.3: Wohnstraßen und Gassen ohne Mittellinie – Frage an den Projektinhaber. Abweichung von 1.1: Abstandskarte je 1,5 m statt Feldraster 75 cm (glatter und kleiner). F2 (glatte Kanten) braucht den Blick des Projektinhabers. Kreuzungsecken bleiben eckig (Grenze im Bauzettel) |
-| 2 | Mauerverlauf als Plan vorlegen (Kartenrunde 2), noch nicht in die Karte bauen | ✔ erfüllt | geschrieben /tmp/plan-mauer-probe.png (1248, 1078) · Mauer 1405 m, Ecken NW (232.6, 220.0) SW (230.2, 288.7) SO (397.0, 291.1) NO (398.5, 220.0), Tor 316.0–320.0; art/welt/pruef/plan-mauer-werk.png vorhanden und belegt; docs/plan/quellen.json vorhanden und belegt |
-| 3 | Dev-Buch: später bereden; bis dahin nur das Logbuch nachziehen | ✔ erfüllt | docs/buch/dev-buch.md vorhanden und belegt; geschrieben: dist/THE-BLOCK-Dev-Buch.pdf · 29 Seiten · 7.4 MB · 18 Kapitel · 27 Bildblöcke |
+| 1 | Regel: Dev-Buch nur noch einmal am Tag nachziehen | ✔ erfüllt | CLAUDE.md vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
+| 2 | Lieferung 1 abgenommen („Passt, alles flüssig“); Wohnstraßen ohne Mittellinie bleiben („Das passt so“) – festhalten | ✔ erfüllt | docs/plan/bauzettel-welt-liest-karte.md vorhanden und belegt |
+| 3 | Gemeldeter Fehler: Brücken mit Steigung sind treppenförmig – beheben | ◐ teilweise | Behoben und im Standbild vorher/nachher geprüft (Kanalbrücke, 8 %); Sammellauf 9 von 9. Ob es in Bewegung passt, sieht der Projektinhaber |
+| 4 | Mauer bauen (Kartenrunde 2): um das ganze Grundstück, direkt am Gehweg, ein großes Tor | ◐ teilweise | In der Karte gebaut und geprüft (Entwurf 14, gesichert, nicht gesperrt). In der Welt noch nicht zu sehen – das ist Lieferung 2 des Bauzettels (Mauer als Körper mit Kollision); danach sperren |
 
 ## Daueranforderungen
 | Regel | | Beleg |

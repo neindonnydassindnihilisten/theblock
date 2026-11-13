@@ -26,14 +26,14 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 - **Die Gameplay-Ideen sind wichtig und dürfen nicht verloren gehen:** `docs/plan/erfahrungen.md` (je System: was es gab, was der Projektinhaber wollte, Zahlen, Lehren). **Ideen-Durchgang (Regel 13.11., 11:55):** Keine Idee dort gilt als beschlossen. Vor Gamedesign und vor dem Einbau eines Systems wird sein Abschnitt Punkt für Punkt mit dem Projektinhaber durchgegangen (noch tragfähig und aktuell? bleibt, geändert, fällt weg); Stand in Abschnitt 23 dort. Dazu `daten/preise.json` (echte Preise in D-Mark) und `daten/erfahrung-altes-spiel.json` (alle Tabellen des alten Spiels zum Nachschlagen).
 - `alt/` ist eingefroren: nichts darin ändern, nichts von der neuen Seite dorthin verweisen. Der Abnahme-Check prüft beides. Das alte Spiel baut dort weiter: `cd alt && node build.mjs` (siehe `alt/LIESMICH.md`).
 - Welches System neu, alt oder nur Plan ist: `docs/plan/systeme.md`.
-- **Dev-Buch** (Auftrag 13.11., 12:15): `docs/buch/dev-buch.md` → `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`. **Nach jedem Auftrag, der etwas entschieden, gebaut oder gelernt hat, ins Logbuch eintragen und das PDF neu bauen** (Arbeitsregeln, Nachtrag 12:15).
+- **Dev-Buch** (Auftrag 13.11., 12:15): `docs/buch/dev-buch.md` → `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`. **Nur einmal am Tag nachziehen** (Regel 13.11., 13:21: „nicht jedes mal Dev-Buch update, sondern nur einmal am Tag“ – spart Ressourcen und Antwortzeit): am Ende des Arbeitstags oder beim ersten Auftrag des nächsten Tags das Logbuch aus der Entscheidungsliste nachtragen und das PDF einmal bauen.
 - **Die Leitideen des neuen Spiels: `docs/plan/leitfaden.md`** (erster Ideen-Durchgang, 13.11.). Kern: klarkommen und aufsteigen in einer lebendigen Stadt.
 
 ## 4. Wo wir stehen (13.11.2026)
 | Baustein | Stand |
 |---|---|
-| Karte 2, Entwurf 13 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | gesperrt; Generator, Prüfer (48 Regeln), Editor |
-| Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); liest erst 12 von 35 Feldern der Karte |
+| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 13 gesperrt; **Arbeitskarte = Entwurf 14** (dazu die geschlossene Mauer am Werk, zur Abnahme); Generator, Prüfer (48 Regeln), Editor |
+| Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); seit Lieferung 1 (13.11., abgenommen 13:21): Boden aus den Straßenlinien, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; liest 16 von 35 Feldern, Wächter für den Rest; Sammellauf `sh tools/welt_tests.sh <arbeitsordner>` |
 | Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Dächer | „zum Testen passt es“ |
 | Verkehr, ferne Stufe (Rechenkern) | gemessen |
 | Fahren, Verkehr in der Welt, Passanten | Grundform und Platzhalter – werden beim richtigen Bau ersetzt, nicht erweitert |
@@ -41,8 +41,8 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
 | Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
 
-- **Nächster Bauzettel (wartet auf Okay):** `docs/plan/bauzettel-welt-liest-karte.md`.
-- **Entschieden, noch nicht gebaut:** Mauer um das ganze Werk-Gelände mit einem großen Tor in der Mitte (Kartenrunde 2, wird Entwurf 14). Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
+- **Laufender Bauzettel:** `docs/plan/bauzettel-welt-liest-karte.md` – Lieferung 1 abgenommen; als Nächstes Lieferung 2 (Mauer als Körper, Stationen, Haltestellen, Telefone, Namen auf N).
+- **In der Karte, noch nicht in der Welt:** Mauer um das ganze Werk-Gelände direkt am Gehweg, ein großes Tor an der Feldstraße (Entwurf 14). Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
 - **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
 
 ## 5. Aufbau des Projekts
@@ -56,7 +56,7 @@ theblock/
     stadt_pruef.py, karte2_abnahme.py                            Prüfer
     kartenedit.py, kartenops.py, preset.py                       Editor, Karten-Stände (sichern, sperren)
     spurnetz.py, belegung.py, fahrzeuge.py, verkehr_zuschauen.py Verkehr: Spuren, Belegung, Fahrzeugdaten, Zuschau-Bild
-    welt_bau.py, welt_motor.html                                 die Welt: Werkzeug und Motor
+    welt_bau.py, welt_boden.py, welt_motor.html, welt_tests.sh   die Welt: Werkzeug, Bodenkarte und Markierungen, Motor, Sammellauf der Tests
     abnahme.py, quellencheck.py, originale.py                    Pflicht-Checks, Liste der fal-Originale
     probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py   ruhend (Probe-Straße, Figur, Editor, Bildaufträge)
   daten/               Tabellen: fahrzeuge.json, belegung-sa.json, typen.json, bildplan.json, preise.json, erfahrung-altes-spiel.json

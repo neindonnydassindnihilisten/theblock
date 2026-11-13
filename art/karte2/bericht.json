@@ -234,8 +234,8 @@
   },
   {
    "nr": "A27",
-   "regel": "Hörma und Söhne: Kesselhaus steht, hat einen Eingang, ist kaufbar, hat Zufahrt und Stellplatz; sonst nur Mauerreste",
-   "wert": "1 Kesselhaus · kaufbar True · Stellplatz für 2 Autos · 9 Mauerreste · 0 andere Häuser auf dem Gelände",
+   "regel": "Hörma und Söhne: Kesselhaus steht, hat einen Eingang, ist kaufbar, hat Zufahrt und Stellplatz; geschlossene Mauer um das Gelände mit einem Tor; innen nur Mauerreste",
+   "wert": "1 Kesselhaus · kaufbar True · Stellplatz für 2 Autos · Mauer 1413 m, eine Öffnung von 12.0 m (Tor), 0 Punkte auf Haus oder Fahrbahn, Zufahrt durchs Tor True, Kesselhaus innen True, Mauerreste innen True · 7 Mauerreste · 0 andere Häuser auf dem Gelände",
    "ok": true,
    "stellen": []
   },

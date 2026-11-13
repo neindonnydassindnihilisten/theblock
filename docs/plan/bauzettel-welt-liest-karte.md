@@ -32,6 +32,8 @@ Stand der Karte: 9 lose Mauerstücke, verstreut über das Werk-Viertel (13 ha), 
 Zu bauen: Generator-Regel für eine geschlossene Mauer, Prüfregel A27 neu, Karte als Entwurf 14, volle Verkehrsmessung, sperren.
 **Antworten 13.11., 11:11:** „1. Um das ganze Grundstück 2. es gibt ein großes Tor in der mitte, Eingang zum Grundstück“. **Bestätigt 11:22:** Die Mauer läuft um das ganze Werk-Gelände, das damit das Grundstück des Kesselhauses ist; ein großes Tor in der Mitte der Straßenseite ist der einzige Eingang, die Zufahrt führt hindurch. Vor dem Bau der Karte zeige ich den Mauerverlauf als Plan.
 
+**Gebaut 13.11., 13:27 – Entwurf 14 (gesichert, zur Abnahme, nicht gesperrt):** Okay 13:21 („ja, Mauer sollte aber das Grundstück umrahmen, sodass die Mauer am Gehweg steht“). `werk.mauer`: ein Linienzug von Torpfeiler zu Torpfeiler, 1.413 m, 2,6 m hoch, 0,4 m dick, 20 cm hinter der Gehweg-Außenkante; Tor 12 m an der Feldstraße (x 316–320), Zufahrt läuft hindurch; Nordseite gerade bei y = 220 vor dem Bahndamm. 7 Mauerreste innen (2 entfielen, sie reichten über die Nordmauer). Gegenüber Entwurf 13 ist **nur das Feld `werk` anders** (verglichen). Prüfer 48 Regeln, 0 passen nicht (A27 neu; Gegenprobe: Entwurf 13 fällt bei A27 durch); Spurnetz 0; volle Verkehrsmessung 84 Läufe: 0 Zusammenstöße, niemand wartet über 2 Minuten. Plan: `art/welt/pruef/plan-mauer-werk.png`. **Die Welt zeichnet die Mauer noch nicht** – das ist Lieferung 2 (2.1). Gesperrt wird nach deinem Blick auf die Mauer in der Welt.
+
 **Die Fragen dazu waren (beantwortet):**
 1. **Wo läuft die Mauer?** Um das ganze Werk-Viertel (13 ha) oder nur um das Grundstück (136 × 115 m)?
 2. **Wie kommt man hinein?** „Keine Tore“ kann heißen: (a) eine offene Einfahrt an der Zufahrt, ohne Torflügel; (b) wirklich rundum zu, und es gibt eine bestimmte Stelle zum Hineinkommen; (c) nur zur Platte hin zu, zur Straße im Süden bleibt die Einfahrt. Mit dem Auto zum Stellplatz geht nur bei (a) oder (c).
@@ -77,7 +79,7 @@ Okay → Lieferung 1 bauen → eine Spieldatei an dich → dein Blick → (Antwo
 |---|---|---|
 | 1.1 | erfüllt, **anders als geplant** | Statt eines viermal feineren Feldrasters (75 cm) speichert die Bodenkarte je 1,5 m den **Abstand zur Fahrbahnkante und zur Gehwegkante** (2 Punkte je Feld, 1.536 × 1.536, 179 KB). Der Bildschirm rechnet daraus die Kante für jeden Bildpunkt – glatt bei jeder Auflösung, und viermal kleiner als geplant. Bordstein 21 cm mit Fuge, Rinne auf der Fahrbahn. 116 Treppenfelder am Rand durch den Nachbarn ersetzt; 574 Brückenfelder unter hohen Brücken bekommen den Boden darunter |
 | 1.2 | erfüllt | Eine Abfrage `typ()` für Bild, Passanten und Messungen; Kollision und Höhe nehmen weiter das Feld (`feldtyp()`), damit man auf Brücken laufen kann |
-| 1.3 | erfüllt bis auf eine **Abweichung** | 2.551 Linien (Mittel-, Fahrstreifen- und Randlinien nach Straßenklasse), 611 Zebrastreifen, 90 Fußgängerfurten mit Haltelinie, an Kreuzungen und Übergängen unterbrochen, auf Brücken mit der Fahrbahn. **Abweichung:** Wohnstraßen und Gassen haben keine Mittellinie (so in deutschen Wohnstraßen üblich) – der Bauzettel sagte „auf Straßen mit Gegenverkehr“. Frage an den Projektinhaber |
+| 1.3 | erfüllt (Abweichung am 13.11., 13:21 bestätigt: „Das passt so“) | 2.551 Linien (Mittel-, Fahrstreifen- und Randlinien nach Straßenklasse), 611 Zebrastreifen, 90 Fußgängerfurten mit Haltelinie, an Kreuzungen und Übergängen unterbrochen, auf Brücken mit der Fahrbahn. **Abweichung:** Wohnstraßen und Gassen haben keine Mittellinie (so in deutschen Wohnstraßen üblich) – der Bauzettel sagte „auf Straßen mit Gegenverkehr“. Frage an den Projektinhaber |
 | 1.4 | erfüllt | 20 Parkplätze und 7 Höfe (Parkplatz, Tankstelle, Autohändler) als Asphalt mit Stellplatzlinien; Markt gepflastert; 4 Bolzplätze (Grand) und 4 Basketballplätze, Platz der Korbfreunde, Skaterplatz (Asphalt) mit Linien; Beete. Park, Wege, Kesselhaus-Zufahrt standen schon in den Feldern und bleiben |
 | 1.5 | erfüllt | Karte, Spurnetz, Belegung aus einem Ordner (Standard `art/karte2/`); die Kopfzeile nennt die Karte: „der-block-v82-entwurf13 (gesperrt)“ |
 | 1.6 | erfüllt | Wächter: 35 Felder, 16 gelesen, 19 mit Grund nicht. Probe mit einem erfundenen Feld: Bau bricht ab (Rückgabewert 1) |
@@ -85,11 +87,11 @@ Okay → Lieferung 1 bauen → eine Spieldatei an dich → dein Blick → (Antwo
 | Messlatte | Ergebnis |
 |---|---|
 | F1 | ✔ erfundenes Feld → Abbruch |
-| F2 | Standbilder vorher/nachher an fünf schrägen Straßen: `art/welt/pruef/lieferung1-strassen-auge.jpg`, `…-oben.jpg` – **dein Blick** |
+| F2 | ✔ abgenommen 13.11., 13:21: „Passt, alles flüssig.“ Dabei gemeldet: Brücken mit Steigung waren treppenförmig – behoben (die Brückenstücke folgen jetzt der Steigung, 157 Stücke) |
 | F3 | ✔ 99,8 % von 2.518 Auto-Positionen auf Fahrbahn (4 Stellen, je 45 s). Die 5 daneben stehen an der Schrägen-Brücke auf dem Deck über Gehweg und Wasser |
 | F4 | ✔ 0 von 4.679 Passanten-Proben auf Fahrbahn, 0 im Haus |
 | F5 | ✔ 123.793 Fahrbahn-, Gehweg- und Brückenfelder frei (0 zu); beide Autoläufe kommen an, in beiden Tests (Rohbau 62 s und 73 s, Welt 58 s und 67 s) |
 | F8 | ✔ Spieldatei 6,73 MB (+0,47 MB); Rohbau und Welt laden ohne Fehler |
 | F9 | ✔ Sammellauf `tools/welt_tests.sh`: 9 von 9 Tests ok (Rückgabewert 0, etwa 18 Minuten ohne Grafikkarte) |
 
-**Grenzen (bekannt, nicht behoben):** Kreuzungsecken sind eckig (keine Rundung); Wasser- und Uferkanten und Plätze fern der Straßen bleiben im 3-m-Raster; Linien der Sportplätze sind dünn. Dreiecke der Welt: 101.700 → 234.800 (vermutlich die Markierungen; nicht zerlegt) – hier ohne Grafikkarte gleich schnell, auf deinem Rechner **nicht geprüft**.
+**Grenzen (bekannt, nicht behoben):** Kreuzungsecken sind eckig (keine Rundung); Wasser- und Uferkanten und Plätze fern der Straßen bleiben im 3-m-Raster; Linien der Sportplätze sind dünn. Dreiecke der Welt: 101.700 → 234.800 (vermutlich die Markierungen; nicht zerlegt) – hier ohne Grafikkarte gleich schnell, auf dem Rechner des Projektinhabers flüssig (13:21).

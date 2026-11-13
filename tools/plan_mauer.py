@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # THE BLOCK – Planbild Mauer um das Werk-Gelände (Kartenrunde 2, Vorschlag, noch nicht in der Karte). Auftrag 13.11.2026, 12:27.
 # Liest nur die Karte (art/karte2/block.json) und zeichnet: heutige Mauerreste, Kesselhaus, Zufahrt, heutiges Tor,
-# die vorgeschlagene geschlossene Mauer (0,5 Feld innerhalb der Gehwegkante) mit einem großen Tor in der Mitte der Straßenseite.
+# die vorgeschlagene geschlossene Mauer (direkt an der Gehwegkante) mit einem großen Tor in der Mitte der Straßenseite.
 # Aufruf: python3 tools/plan_mauer.py [ziel.png]   (Standard: art/welt/pruef/plan-mauer-werk.png)
 import json, sys, os, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, 'tools')
@@ -9,9 +9,9 @@ import numpy as np, welt_boden as WB
 from PIL import Image, ImageDraw, ImageFont
 B = json.load(open('art/karte2/block.json')); T = WB._feldtypen(B); M = float(B['massstab'])
 ZIEL = sys.argv[1] if len(sys.argv) > 1 else 'art/welt/pruef/plan-mauer-werk.png'
-EINRUECK = 0.5          # Felder innerhalb der Gehweg-Außenkante
+EINRUECK = 0.07         # Felder innerhalb der Gehweg-Außenkante: die Mauer steht am Gehweg (Entscheidung 13.11., 13:21)
 TOR_X, TOR_B = B['werk']['tor'][0], 4.0     # Tor-Mitte (heutiges Tor, in der Flucht der Grenzstraße) und Breite in Feldern (12 m)
-NORD_Y = 220.0          # Nordseite: gerade vor dem Bahndamm (Damm ist nicht dicht, F19)
+NORD_Y = 220.0
 E_ = B['vec']['edges']
 
 def mitte(name, koord, wert):
@@ -90,8 +90,8 @@ schild((410, 250), 'Achse', 14, (255, 255, 255), hg=(88, 88, 92))
 schild((314, 207), 'Bahndamm (nicht dicht)', 13, (110, 80, 70))
 schild((300, 228), 'Hörma und Söhne – altes Werk-Gelände', 17, (30, 30, 30), fett='Bold')
 # Kopf
-d.text((18, 16), 'Mauer um das Werk-Gelände – Vorschlag (Kartenrunde 2)', font=F('Bold', 26), fill=(30, 30, 30))
-d.text((18, 54), 'Plan, noch nicht in der Karte. Grundlage: Karte 2, Entwurf 13 (gesperrt). Norden oben.', font=F('Regular', 16), fill=(90, 86, 80))
+d.text((18, 16), 'Mauer um das Werk-Gelände (Kartenrunde 2, Entwurf 14)', font=F('Bold', 26), fill=(30, 30, 30))
+d.text((18, 54), 'Rot: wie in Entwurf 14 gebaut. Norden oben.', font=F('Regular', 16), fill=(90, 86, 80))
 # Fuß: Legende und Maßstab
 y0 = im.height + KOPF + 18
 def leg(x, farbe, t, art='linie'):
@@ -104,11 +104,11 @@ def leg(x, farbe, t, art='linie'):
 leg(18, ROT, 'neue Mauer, geschlossen'); leg(300, (150, 90, 50), 'heutige Mauerreste (%d)' % len(W['mauern']), 'duenn')
 leg(580, (40, 120, 190), 'Zufahrt (bleibt)', 'strich'); leg(820, (40, 120, 190), 'heutiges Tor', 'kreis')
 y1 = y0 + 40
-tx_ = ('Mauer %d m lang (West %d · Süd %d · Ost %d · Nord %d), 0,5 Feld innerhalb der Gehwegkante. '
+tx_ = ('Mauer %d m lang (West %d · Süd %d · Ost %d · Nord %d), direkt an der Gehwegkante. '
        'Ein Tor, %d m breit,|an der Stelle des heutigen Tors (in der Flucht der Grenzstraße). ' %
        (round(gesamt * M), round(L['West'] * M), round((L['Sued'] + L['Sued_ost']) * M), round(L['Ost'] * M), round(L['Nord'] * M), round(TOR_B * M)))
 a_, b_ = tx_.split('|'); d.text((18, y1), a_, font=F('Regular', 15), fill=(60, 58, 54)); d.text((18, y1 + 24), b_, font=F('Regular', 15), fill=(60, 58, 54))
-d.text((18, y1 + 48), 'Nordseite gerade vor dem Bahndamm, weil der Damm Lücken hat. Die Mauerreste innen bleiben als Ruinen stehen (zwei reichen über die neue Nordmauer).', font=F('Regular', 15), fill=(60, 58, 54))
+d.text((18, y1 + 48), 'Nordseite gerade vor dem Bahndamm, weil der Damm Lücken hat. Die Mauerreste innen bleiben als Ruinen; zwei, die über die Nordmauer reichten, sind entfallen.', font=F('Regular', 15), fill=(60, 58, 54))
 # Maßstab 30 m
 mx = im.width - 18 - 10 * S; my = y1 + 86
 d.line([(mx, my), (mx + 10 * S, my)], fill=(30, 30, 30), width=3); d.line([(mx, my - 6), (mx, my + 6)], fill=(30, 30, 30), width=2); d.line([(mx + 10 * S, my - 6), (mx + 10 * S, my + 6)], fill=(30, 30, 30), width=2)

@@ -221,9 +221,27 @@ if D.get('gelaende'):
     ueber = sum(1 for k in KA if k.get('steigung_max', 0) > GRENZE[k['kl']] + .5)
     zeile('N1', 'Höhenprofil je Kante an Wegknoten alle 4 Felder, nirgends steiler als 22 %', '%d Kanten über 22 %% · %d Kanten mit Steilstück über der Regelsteigung ihrer Klasse' % (len(st), ueber), not st, st)
     Wk = D.get('werk') or {}; kh = [g for g in GEB if g['art'] == 'kesselhaus' and g['name'] == 'Kesselhaus']    # Flügel und Anbau (Kartenrunde 1) gehören zum Kesselhaus und zählen nicht als eigenes Haus
-    zeile('A27', 'Hörma und Söhne: Kesselhaus steht, hat einen Eingang, ist kaufbar, hat Zufahrt und Stellplatz; sonst nur Mauerreste', '%d Kesselhaus · kaufbar %s · Stellplatz für %d Autos · %d Mauerreste · %d andere Häuser auf dem Gelände' % (
-        len(kh), bool(kh and kh[0]['kaufbar']), (Wk.get('stellplatz') or {}).get('plaetze', 0), len(Wk.get('mauern', [])), sum(1 for g in GEB if g['viertel'] == 'Werk' and g['art'] not in ('kesselhaus', 'schuppen', 'damm'))),
-        len(kh) == 1 and bool(kh[0]['eingang']) and bool(kh[0]['kaufbar']) and (Wk.get('stellplatz') or {}).get('plaetze', 0) >= 2 and 4 <= len(Wk.get('mauern', [])) <= 12 and not any(g['viertel'] == 'Werk' and g['art'] not in ('kesselhaus', 'schuppen', 'damm') for g in GEB))
+    # A27 (Kartenrunde 2, 13.11.): geschlossene Mauer um das ganze Gelände, genau eine Öffnung (das Tor), die Zufahrt läuft hindurch, kein Haus steht auf der Mauer
+    Mw = Wk.get('mauer') or {}; mp = Mw.get('p') or []; m_ok = False; m_txt = 'keine Mauer'
+    if len(mp) > 3:
+        import math as _m
+        luecke = _m.hypot(mp[0][0] - mp[-1][0], mp[0][1] - mp[-1][1]) * FM; tor = Mw.get('tor') or {}
+        sprung = max(_m.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(mp, mp[1:]))                       # längstes Stück (Nordseite gerade): nur zur Auskunft
+        xs_ = [q[0] for q in mp]; ys_ = [q[1] for q in mp]; drin = lambda q: min(xs_) < q[0] < max(xs_) and min(ys_) < q[1] < max(ys_)
+        haus_auf = 0
+        for a, b in zip(mp, mp[1:]):
+            n = max(1, int(_m.hypot(b[0] - a[0], b[1] - a[1]) * 2))
+            for k in range(n + 1):
+                x = a[0] + (b[0] - a[0]) * k / n; y = a[1] + (b[1] - a[1]) * k / n
+                if t[int(y), int(x)] in (5, 1): haus_auf += 1
+        zf = Wk.get('zufahrt') or []; durch = bool(zf) and abs(zf[0][0] - tor.get('x', -99)) <= tor.get('breite_m', 0) / FM / 2 and not drin(zf[0]) and drin(zf[-1])
+        kh_drin = bool(kh) and drin((kh[0]['eingang']['x'], kh[0]['eingang']['y']))
+        reste_drin = all(drin(q) for m in Wk.get('mauern', []) for q in m['p'])
+        m_ok = abs(luecke - tor.get('breite_m', -1)) < .2 and 9 <= luecke <= 15 and haus_auf == 0 and durch and kh_drin and reste_drin
+        m_txt = 'Mauer %d m, eine Öffnung von %.1f m (Tor), %d Punkte auf Haus oder Fahrbahn, Zufahrt durchs Tor %s, Kesselhaus innen %s, Mauerreste innen %s' % (Mw.get('laenge_m', 0), luecke, haus_auf, durch, kh_drin, reste_drin)
+    zeile('A27', 'Hörma und Söhne: Kesselhaus steht, hat einen Eingang, ist kaufbar, hat Zufahrt und Stellplatz; geschlossene Mauer um das Gelände mit einem Tor; innen nur Mauerreste', '%d Kesselhaus · kaufbar %s · Stellplatz für %d Autos · %s · %d Mauerreste · %d andere Häuser auf dem Gelände' % (
+        len(kh), bool(kh and kh[0]['kaufbar']), (Wk.get('stellplatz') or {}).get('plaetze', 0), m_txt, len(Wk.get('mauern', [])), sum(1 for g in GEB if g['viertel'] == 'Werk' and g['art'] not in ('kesselhaus', 'schuppen', 'damm'))),
+        len(kh) == 1 and bool(kh[0]['eingang']) and bool(kh[0]['kaufbar']) and (Wk.get('stellplatz') or {}).get('plaetze', 0) >= 2 and m_ok and 4 <= len(Wk.get('mauern', [])) <= 12 and not any(g['viertel'] == 'Werk' and g['art'] not in ('kesselhaus', 'schuppen', 'damm') for g in GEB))
     GS = D.get('grundstuecke') or []; bpl = [b for g_ in GS for b in g_['bauplaetze']]; freie = [b for b in bpl if 'belegt' not in b]
     def _in(P, q): return min(a[0] for a in P) - .1 <= q[0] <= max(a[0] for a in P) + .1 and min(a[1] for a in P) - .1 <= q[1] <= max(a[1] for a in P) + .1
     aussen = [b['id'] for g_ in GS for b in g_['bauplaetze'] if not all(_in(g_['f'], q) for q in b['f'])]
@@ -385,6 +403,7 @@ print('\n=== STADT-PRÜFUNG: %s (%d × %d Felder, 1 Feld = %d m) ===' % (D['name
 for e in ERG: print('%-7s %-12s %s\n          %s' % (e['nr'], {True: 'passt', False: 'PASST NICHT', None: 'Hinweis'}[e['ok']], e['regel'], e['wert']))
 nok = sum(1 for e in ERG if e['ok'] is False)
 print('\n%d Regeln geprüft · %d passen nicht' % (len(ERG), nok))
+if os.sep + 'presets' + os.sep in os.path.abspath(ORDNER) + os.sep: print('(Preset: nur gelesen, kein Bericht geschrieben – Fehler F26)'); sys.exit(1 if nok else 0)
 json.dump(dict(stadt=D['name'], ergebnis=ERG), open(ORDNER + '/bericht.json', 'w'), indent=1, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 if MARK:
     S = 3; im = Image.open(ORDNER + '/grundriss.png').convert('RGB'); g = ImageDraw.Draw(im)

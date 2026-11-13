@@ -40,12 +40,12 @@ Es wurde **nichts gebaut**, nur nachgesehen. Geprüft: alle 40 Module des alten 
 ### Schicht 2 – Karte
 | System | Stand | Wo | Bemerkung |
 |---|---|---|---|
-| Karte 2, Entwurf 13 | **NEU ✔** gesperrt | `presets/der-block-v82-entwurf13` | 768 × 768 Felder zu 3 m, 1.296 Häuser, 35 Felder |
+| Karte 2, Entwurf 13 (gesperrt); Entwurf 14 zur Abnahme (wie 13, dazu die Mauer am Werk) | **NEU ✔** | `presets/der-block-v82-entwurf13`, `…-entwurf14` | 768 × 768 Felder zu 3 m, 1.296 Häuser, 35 Felder |
 | Generator, Prüfer (48 Regeln), Editor, Presets | **NEU ✔** | `tools/stadtgen.py`, `stadt_pruef.py`, `kartenedit.py`, `preset.py` | Macken: `systemcheck.md` S11 |
 | Spurnetz: Spuren, Bögen, Vorfahrt, Ampelphasen, Übergänge, Haltestellen | **NEU ✔** | `art/karte2/spurnetz.json` | der Verkehr fährt darauf |
 | Für Systeme vorbereitet, von nichts gelesen (seit 13.11. liest die Welt davon Parkplätze, Sportplätze, Markt, Beete) | **NEU ◐** | 67 Orte als Flächen, 45 Orte mit Art (Bäckerei, Currywurst, Bolzplatz, Basketball, Kampfschule …), 20 Parkplätze, 6 Grundstücke, 11 Sonderbauten, Hafen-Anlagen; je Haus: Wohnungen, Bewohner, Crew, kaufbar, Laden (90 Häuser) | wartet auf Welt und Systeme |
 | Aus dem alten Spiel mitgeführt | **ALT** in neuer Karte | 64 Objekte im Format des alten Spiels: 25 Laden-Marker in 11 alten Ladenarten (Bude, Waffen, Lack, Presse …), 25 Bushaltestellen, 14 Telefone | Lage brauchbar; die Ladenarten sind die des alten Spiels und für 1996 neu zu entscheiden |
-| Fehlt in der Karte | **–** | Bäume, Hecken, Zäune, Hofmöbel; geschlossene Mauer am Werk; Dachform; Art und Besitzer der Orte; Läden für 1996 | braucht Regeln und deine Entscheidungen |
+| Fehlt in der Karte | **–** | Bäume, Hecken, Zäune, Hofmöbel; Dachform; (geschlossene Mauer am Werk: seit Entwurf 14 in der Karte) Art und Besitzer der Orte; Läden für 1996 | braucht Regeln und deine Entscheidungen |
 | Karte 1 (512 × 512), alte Stadt-Generatoren (Kiez, Beton City), Level-Editor | **ALT** | `art/block`, `src/10-level`, `12-kiez`, `90-editor` | bleibt beim alten Spiel |
 
 ### Schicht 3 – Motor

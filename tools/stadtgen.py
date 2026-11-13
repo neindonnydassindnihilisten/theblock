@@ -969,8 +969,34 @@ def werk(r, f):
         if rw.random() < .4: pp.append((Z[0] - math.sin(a) * L * .5, Z[1] + math.cos(a) * L * .5))     # Mauerecke
         if _belegt(recht(mx, my, L * 1.2 + 3, L * 1.2 + 3, a)) or any(not drin(q[0], q[1], 3) or reg[int(q[1]), int(q[0])] != r for q in pp): continue
         mauern.append(dict(p=[(round(q[0], 1), round(q[1], 1)) for q in pp], h_m=round(rw.uniform(.6, 2.6), 1), bewachsen=True))
+    # Geschlossene Mauer um das ganze Werk-Gelände (Kartenrunde 2, Entscheidungen 13.11., 10:51 / 11:11 / 13:21: „Mauer muss zu“, „um das ganze Grundstück“,
+    # „ein großes Tor in der Mitte“, „sodass die Mauer am Gehweg steht“). Die Mauer folgt der Gehweg-Außenkante der drei Straßen; die Nordseite läuft gerade
+    # vor dem Bahndamm (der Damm hat Lücken). Würfelt nichts: der Rest der Karte bleibt Byte-gleich.
+    mauer = None; Mz = Wk.get('mauer')
+    if Mz:
+        def _mitte(name, koord, wert):
+            i = 1 if koord == 'y' else 0
+            for e in E:
+                if e['n'] != name: continue
+                for a_, b_ in zip(e['p'], e['p'][1:]):
+                    if min(a_[i], b_[i]) <= wert <= max(a_[i], b_[i]) and a_[i] != b_[i]:
+                        t_ = (wert - a_[i]) / (b_[i] - a_[i]); return a_[1 - i] + t_ * (b_[1 - i] - a_[1 - i]), e['w'] / 2 + e['sw']
+            raise SystemExit('Werk-Mauer: Straße %s bei %s=%s nicht gefunden' % (name, koord, wert))
+        ab = Mz.get('abstand', .07); ny = Mz['nord_y']; tb = Mz.get('tor_b', 4.0); txm = Wk['tor'][0]
+        def _w(y_): c_, h_ = _mitte(Mz['west'], 'y', y_); return c_ + h_ + ab
+        def _o(y_): c_, h_ = _mitte(Mz['ost'], 'y', y_); return c_ - h_ - ab
+        def _s(x_): c_, h_ = _mitte(Mz['sued'], 'x', x_); return c_ - h_ - ab
+        f0, f1 = Mz['bereich']; ys_ = _s(f0 + 2); xw = _w(ys_); ys_ = _s(xw); xw = _w(ys_); ye_ = _s(f1 - 2); xe = _o(ye_); ye_ = _s(xe); xe = _o(ye_)
+        def _reihe(fn, a_, b_, quer, n_=24): return [((fn(a_ + (b_ - a_) * i / n_), a_ + (b_ - a_) * i / n_) if quer else (a_ + (b_ - a_) * i / n_, fn(a_ + (b_ - a_) * i / n_))) for i in range(n_ + 1)]
+        west_ = _reihe(_w, ny, ys_, True); sued1 = _reihe(_s, xw, txm - tb / 2, False); sued2 = _reihe(_s, txm + tb / 2, xe, False); ost_ = _reihe(_o, ye_, ny, True)
+        zug1 = sued1[::-1] + west_[::-1][1:] + [ost_[-1]] + ost_[::-1][1:] + sued2[::-1][1:]      # vom linken Torpfeiler im Uhrzeigersinn bis zum rechten
+        zug1 = [[round(q[0], 2), round(q[1], 2)] for q in zug1]
+        mauer = dict(p=zug1, h_m=Mz.get('h_m', 2.6), dicke_m=Mz.get('dicke_m', .4), bewachsen=True,
+                     tor=dict(x=txm, y=round(_s(txm), 2), breite_m=round(tb * 3, 1), pfeiler=[zug1[0], zug1[-1]]), laenge_m=round(sum(hyp(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(zug1, zug1[1:])) * 3))
+        mauern = [m for m in mauern if all(q[1] > ny + 1 for q in m['p'])]          # Mauerreste, die über die neue Nordmauer reichen, entfallen
+        print('Werk: Mauer geschlossen, %d m, Tor %.0f m bei x=%s' % (mauer['laenge_m'], tb * 3, txm))
     WERK = dict(n=Wk['n'], kesselhaus=hh is not None, schornstein=(dict(x=x - k['b'] / 2 + 5 + 1.2, y=y - k['t'] / 2 - 1.2, h_m=k['schornstein']) if k.get('teile') else dict(x=x - k['b'] / 2 - 1.2, y=y - 1, h_m=k['schornstein'])), tor=list(Wk['tor']),
-                **({'turm': teile[-1]['turm']} if k.get('teile') else {}), zufahrt=[list(q) for q in zufahrt], stellplatz=dict(f=[list(q) for q in stell], plaetze=2, erweiterbar=True, fuer='eigene und geklaute Autos'), garten=[list(q) for q in garten], beete=[list(q) for q in beete], grill=[x - 2, gy + 4], hund=[x + 4, gy + 5], mauern=mauern)
+                **({'turm': teile[-1]['turm']} if k.get('teile') else {}), zufahrt=[list(q) for q in zufahrt], stellplatz=dict(f=[list(q) for q in stell], plaetze=2, erweiterbar=True, fuer='eigene und geklaute Autos'), garten=[list(q) for q in garten], beete=[list(q) for q in beete], grill=[x - 2, gy + 4], hund=[x + 4, gy + 5], mauern=mauern, **({'mauer': mauer} if mauer else {}))
     print('Werk: Kesselhaus', 'steht' if hh else 'FEHLT', '· Werkstatt', 'steht' if ws else 'fehlt', '· Mauerreste:', len(mauern))
 
 

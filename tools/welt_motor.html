@@ -153,9 +153,11 @@ function bauen(){
    else for(const sd of[-1,1])for(let o=-br_/2+.3;o<=br_/2-.3;o+=.75)quad(x+dx*sd*ti/2+nx*o,z+dz*sd*ti/2+nz*o,x+dx*sd*ti/2+nx*(o+.5),z+dz*sd*ti/2+nz*(o+.5),.25,br)}
   markB=m.length?puffer(new Float32Array(m)):null;if(markB)dreiecke+=markB.n/3}
  // Häuser: Wände vom Sockel (unter dem tiefsten Geländepunkt) bis zur Traufe, flaches Dach in der Dachfarbe
- const KIT=D.kit,grp={},gv=(key,x,y,z,u,v,c)=>{(grp[key]||(grp[key]=[])).push(x,y,z,u,v,c[0],c[1],c[2])},DT={rot:[1,1,1],braun:[.72,.62,.55],grau:[.62,.64,.68],gelb:[1.05,.95,.72],flach:[1,1,1],karo:[.9,.92,1],fahrbahn:[1,1,1],gleis:[.8,.78,.76]};
- const k=[],kp=[],vp_=(x,y,z,u,v,f)=>kp.push(x,y,z,u,v,f,f,f),hell=(nx,nz)=>.78+.22*Math.max(0,-nx*.5+nz*.86),ve=(x,y,z,u,v,c,f)=>k.push(x,y,z,u,v,c[0]*f/255,c[1]*f/255,c[2]*f/255);
- for(const h of D.haus){const P=h.p,{d,s}=dreiecken(P),art=D.arten[h.a],w=WAND[art]||[206,196,178],dc=DACH[D.daecher[h.d]]||DACH.flach,ton=.94+((h.nr*37)%13)/100,top=h.z+h.h,g=h.h/Math.max(1,h.s);let lauf=0;
+ const KIT=D.kit,grp={},gv=(key,x,y,z,u,v,c)=>{(grp[key]||(grp[key]=[])).push(x,sy(x,y,z),z,u,v,c[0],c[1],c[2])},DT={rot:[1,1,1],braun:[.72,.62,.55],grau:[.62,.64,.68],gelb:[1.05,.95,.72],flach:[1,1,1],karo:[.9,.92,1],fahrbahn:[1,1,1],gleis:[.8,.78,.76]};
+ // SH: Scherung eines Körpers längs seiner Achse (Brückenstücke mit Steigung): y wandert von -dy/2 am Anfang bis +dy/2 am Ende
+ let SH=null;const sy=(x,y,z)=>{if(!SH)return y;const dx=SH[2]-SH[0],dz=SH[3]-SH[1],t=((x-SH[0])*dx+(z-SH[1])*dz)/(dx*dx+dz*dz||1);return y+(Math.min(1,Math.max(0,t))-.5)*SH[4]};
+ const k=[],kp=[],vp_=(x,y,z,u,v,f)=>kp.push(x,sy(x,y,z),z,u,v,f,f,f),hell=(nx,nz)=>.78+.22*Math.max(0,-nx*.5+nz*.86),ve=(x,y,z,u,v,c,f)=>k.push(x,sy(x,y,z),z,u,v,c[0]*f/255,c[1]*f/255,c[2]*f/255);
+ for(const h of D.haus){SH=h.sh||null;const P=h.p,{d,s}=dreiecken(P),art=D.arten[h.a],w=WAND[art]||[206,196,178],dc=DACH[D.daecher[h.d]]||DACH.flach,ton=.94+((h.nr*37)%13)/100,top=h.z+h.h,g=h.h/Math.max(1,h.s);let lauf=0;
   const F=KIT?D.fas[h.a]:null,fk=F&&F[0],fm=F&&fk[0]==='f',hue=[1+((h.nr*13)%9-4)/90,1+((h.nr*29)%9-4)/110,1+((h.nr*7)%9-4)/90],dn=D.daecher[h.d],dk=dn==='fahrbahn'?'b_asphalt':dn==='gleis'?'b_hof':(dn==='flach'||dn==='karo')?'d_flach':'d_ziegel',dtv=(DT[dn]||DT.flach).map(c=>c*ton);
   for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz)||1,f=hell(s*dz/l,-s*dx/l)*ton,v0=(h.u-h.z)/g,v1=h.h/g;
    if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0,u1=lauf,a0=h.u,a1=top;if(fm){const n=Math.max(1,Math.round(l/9.6));u0=l<6.2?.34:0;u1=l<6.2?.66:n;a0=(h.u-h.z)/g;a1=h.h/g}else{u0=lauf;u1=lauf+l}

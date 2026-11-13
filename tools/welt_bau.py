@@ -156,6 +156,8 @@ for k in B['netz']['kanten']:
         if not (hochm[j] and hochm[j + 1]): continue
         (x0, z0, y0), (x1, z1, y1) = pts[j], pts[j + 1]; dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; nx, nz = -dz / l * bw, dx / l * bw
         koerper([(x0 - nx, z0 - nz), (x1 - nx, z1 - nz), (x1 + nx, z1 + nz), (x0 + nx, z0 + nz)], (y0 + y1) / 2, (y0 + y1) / 2 - 0.9, 'bruecke', 'fahrbahn', 0)
+        # Steigung (13.11., 13:21, „Brücken mit Steigung sind treppenförmig“): das Stück wird im Motor geschert – Höhe y0 am Anfang, y1 am Ende, wie deck()
+        if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = [round(x0, 2), round(z0, 2), round(x1, 2), round(z1, 2), round(y1 - y0, 3)]
     BRUECKEN.append(dict(n=k['n'], hw=round(bw, 2), p=[[round(x, 2), round(z, 2), round(y, 2)] for x, z, y in pts], hoch=int(hochm.sum()), _hm=[p[2] - hoehe(p[0], p[1]) > 0.3 for p in pts], _id=k['id']))   # _hm ohne Aufweitung: nur wo die Platte wirklich über dem Gelände liegt
 BR_HOCH = {}
 for b in BRUECKEN:
