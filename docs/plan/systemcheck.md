@@ -109,3 +109,6 @@ Werkzeug: `python3 tools/pruef_welt_karte.py` (liest Karte und Spurnetz, rechnet
 | – | Quellen-Check „weltaufbau“ hatte einen Fehler (kartenregeln geändert, nicht abgeglichen); Q-WA10 ist gebaut | behoben |
 | – | Bildrunde Entwurf 15: alle 9 Vergleichsblätter angesehen; neu nur die weißen Streifen an der Ringbrücke (H4). Bekannt und gewollt: Rathaus, Klinik, Wache sehen aus wie Wohnhäuser (Fassaden fehlen) | angesehen |
 | – | Nach dem Umbau der Entwickler-Hilfen liefen 3 von 10 Tests, nicht der ganze Sammellauf | läuft vor Lieferung 1 |
+
+## 11. Nachtrag 13.11., 17:44 – Stand nach „Boden formen“, Lieferung 1
+Behoben: H1 (Ring stürzt ins Tal – jetzt Brücke), H2 (schiefe Wohnstraße – quer waagerecht), H3 (Stufen an Brückenenden), H4 (Brücken zu schmal – volle Breite mit Geländer), K1 (4,0 m unter der Fernbahn – jetzt 4,9 m), Versatz des Höhenrasters, Wallstraße und Westachse zu steil. Offen für Lieferung 2: Wasser schief (im feinen Raster bis 7,7 m sichtbar), Eingänge mit Stufe (157), unebene Plätze (10), 11 Häuser mit Boden über dem Fußboden, unter Brücken über Wasser ist der Boden begehbar, obwohl er als Wasser gezeichnet ist. Für eine Kartenrunde: 1 Übergang endet auf der Fahrbahn (240,352); Höfe und Plätze am Hang (Sturzkarte F).

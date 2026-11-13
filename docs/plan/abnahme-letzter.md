@@ -1,13 +1,16 @@
-# Abnahme-Bericht 2026-11-13-1637 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1705 (13.11.2026)
 
-Auftrag im Wortlaut: „[16:34] Alter, wie lange sollen wir noch 1 stunde jeweils nach einzelnen Fehlern suchen? [16:35] Und was wenn wir bauen und danach noch mehr Fehler aus der aktuellen Version finden? Ich dachte wir haben tausend tools gebaut die alles messen können, was fehlt denn noch? [16:36] Mit Fable? [16:37] Dann schreibe bitte jetzt alle nötigen Prüfungen"
+Auftrag im Wortlaut: „Los"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Alle nötigen Prüfungen schreiben – solche, die alles abdecken statt Einzelfragen (Sturzkarte, Maßvergleich), mit Selbsttest, im Sammellauf | ✔ erfüllt | Bild: /tmp/sturz-probe.png; 1 von 13 Vergleichen FALSCH; tools/welt_tests.sh vorhanden und belegt; docs/plan/pruefungen.md vorhanden und belegt |
-| 2 | Sagen, was danach noch durchrutschen kann | ✔ erfüllt | docs/plan/pruefungen.md vorhanden und belegt |
+| 1 | Boden formen, Lieferung 1: feines Gelände, Straßen nach Profil (quer waagerecht), Böschungen und Stützmauern | ✔ erfüllt | (D) Brückenplatten: Stufe zwischen Boden und Platte an Anfang und Ende; tools/welt_gelaende.py vorhanden und belegt |
+| 2 | Brücken in voller Breite mit Geländer; jede Straße, die hoch über dem Gelände liegt, wird Brücke (Ring im Osten); keine Stufe an Brückenenden | ✔ erfüllt | 0 von 13 Vergleichen FALSCH; Bild: /tmp/sturz-probe.png |
+| 3 | Wallstraße, Westachse (Unterführungen) und Bahnbrücke über der Westachse (lichte Höhe 4,7 m) | ✔ erfüllt | K5  Brückenplatte über die ganze Breite von Fahrbahn und Gehweg            0 von 2161 Querproben fallen neben die Platte |
+| 4 | Kleinigkeiten der Karte: 3 versperrte Eingänge, 1 Haus auf dem Gehweg, 1 Übergang | ◐ teilweise | Zwei der drei Punkte waren keine Fehler (Messfehler der Prüfung P5a, berichtigt; Gehwegfarbe unter einem Haus, unsichtbar). Offen: 1 Übergang endet auf der Fahrbahn – braucht eine Kartenrunde |
+| 5 | Nach dem Bau alle Prüfungen, Liste vorher/nachher, Bildrunde | ✔ erfüllt | art/welt/pruef/bildrunde/boden-formen-1/vergleich-1.jpg vorhanden und belegt; docs/plan/bauzettel-boden-formen.md vorhanden und belegt; docs/plan/pruefungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

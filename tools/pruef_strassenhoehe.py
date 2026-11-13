@@ -9,13 +9,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 import numpy as np
 B = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'art/karte2/block.json')); M = float(B['massstab'])
 GEL = B['gelaende']; GW, GH, GR = GEL['w'], GEL['h'], GEL['raster']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0
-if os.environ.get('WELT'):   # Höhe so, wie eine gebaute Spieldatei sie hat (z. B. WELT=dist/der-block-probe-fein.html) – statt der Karte
-    _s = open(os.environ['WELT']).read(); _D, _ = json.JSONDecoder().raw_decode(_s[_s.index('const D=') + 8:]); GEL = _D['gel']
-    GW, GH, GR = GEL['w'], GEL['h'], GEL['r']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0; print('Höhe aus', os.environ['WELT'], '(Raster %d Felder)' % GR)
-def hoehe(x, z):
-    u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
-    i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]
-    return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+# Höhe der WELT (seit „Boden formen“, 13.11.): aus der gebauten Spieldatei, mit Brückenplatte wie bodenY im Motor (tools/welt_lesen.py).
+# WELT=<spieldatei> wählt die Datei; ohne Angabe dist/der-block-rohbau.html. KARTE_ROH=1 misst stattdessen das rohe Gelände der Karte (Vergleich).
+if not os.environ.get('KARTE_ROH'):
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import welt_lesen as _WL
+    _WELT = _WL.Welt(_WL.laden(os.environ.get('WELT') or 'dist/der-block-rohbau.html')); print('Höhe aus', os.environ.get('WELT') or 'dist/der-block-rohbau.html', '(Boden der Welt, mit Brückenplatten)')
+    def hoehe(x, z): return float(_WELT.boden(np.array([x]), np.array([z]))[0][0])
+else:
+    def hoehe(x, z):
+        u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
+        i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]
+        return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+
 E_ = B['vec']['edges']; out = []; quer = []; knick = []; diff = []; lippen = []
 for k in B['netz']['kanten']:
     e = E_[k['id']]; P = [(q[0] * M, q[1] * M) for q in e['p']]; ds = [math.dist(a, b) for a, b in zip(P, P[1:])]; L = sum(ds)

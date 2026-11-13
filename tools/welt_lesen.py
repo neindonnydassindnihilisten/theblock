@@ -2,7 +2,7 @@
 # Liest eine gebaute Spieldatei und rechnet Höhe, Bodenart (Feld), Brückenplatte und Hindernisse genau wie der Motor (tools/welt_motor.html):
 #   hoehe()   = hoehe(x,z)            zwei Dreiecke je Rasterfeld
 #   deck()    = deck(x,z)             nächste Brückenlinie innerhalb ihrer halben Breite hw
-#   boden()   = bodenY(x,z) ohne Bezug: Platte, wenn Feld Fahrbahn/Gehweg/Brücke und Platte > Gelände + 0,3 m
+#   boden()   = bodenY(x,z) ohne Bezug: Platte, wo sie liegt und > Gelände + 0,3 m
 #   gesperrt  = blockiert(x,z,r): Körper mit Kollision (k ≠ 0) als Vieleck plus Radius, Türme
 # Alles vektorisiert auf Rastern, damit die ganze Welt (2,3 km × 2,3 km) in Sekunden geprüft werden kann.
 import json, math
@@ -10,13 +10,22 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
+def gel_z(G):
+    """Höhenraster der Spieldatei in Metern (Liste in Dezimetern oder, seit „Boden formen“, Bild mit 16 bit)."""
+    import base64
+    if G.get('png'):
+        import io; from PIL import Image
+        a = np.array(Image.open(io.BytesIO(base64.b64decode(G['png'].split(',', 1)[1]))).convert('RGB')).astype(np.int32)
+        return ((a[:, :, 0] << 8 | a[:, :, 1]) - G['off']).astype(np.float32) / 10
+    return np.array(G['z'], np.float32).reshape(G['h'], G['w']) / 10
+
 def laden(datei):
     s = open(datei).read(); D, _ = json.JSONDecoder().raw_decode(s[s.index('const D=') + 8:]); return D
 
 class Welt:
     def __init__(self, D):
         self.D = D; self.FM = D['feld']; self.W, self.H = D['w'], D['h']; G = D['gel']
-        self.GW, self.GH, self.GS = G['w'], G['h'], G['r'] * self.FM; self.GZ = np.array(G['z'], np.float32).reshape(self.GH, self.GW) / 10
+        self.GW, self.GH, self.GS = G['w'], G['h'], G['r'] * self.FM; self.GZ = gel_z(G)
         T = np.zeros(self.W * self.H, np.uint8); i = 0
         for k in range(0, len(D['t']), 2): T[i:i + D['t'][k + 1]] = D['t'][k]; i += D['t'][k + 1]
         self.T = T.reshape(self.H, self.W); self.WX, self.WZ = self.W * self.FM, self.H * self.FM
@@ -46,7 +55,7 @@ class Welt:
         return by
     def boden(self, x, z):
         g = self.hoehe(x, z); t = self.feldtyp(x, z); d = self.deck(x, z)
-        auf = np.isin(t, (1, 2, 9)) & ~np.isnan(d) & (d > g + .3)
+        auf = ~np.isnan(d) & (d > g + .3)          # wie bodenY im Motor (seit 13.11. ohne Bedingung an die Feldart)
         return np.where(auf, d, g), g, np.where(auf, d, np.nan), t
     def sperrraster(self, schritt=.5, r=.38):
         """Raster (schritt m) der Stellen, an denen blockiert(x,z,r) wahr ist: Körper mit Kollision, um r vergrößert; Türme."""

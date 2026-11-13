@@ -1,11 +1,32 @@
 {
  "pruef": {
   "haeuser": 1296,
-  "sockel_median": 0.46,
-  "sockel_max": 11.7,
-  "sockel_ueber_3m": 13,
-  "boden_ueber_fussboden_max": 0.59,
-  "boden_ueber_fussboden_ueber_1m": 0,
+  "sockel_median": 0.53,
+  "sockel_max": 11.46,
+  "sockel_ueber_3m": 40,
+  "boden_ueber_fussboden_max": 3.35,
+  "boden_ueber_fussboden_ueber_1m": 11,
+  "boden": {
+   "png_kb": 179,
+   "bildpunkte_anders_als_feld": 85766,
+   "stufenfelder_ersetzt": 113,
+   "stufenfelder_geprueft": 475,
+   "brueckenfelder_unter_platte": 3059,
+   "flaechen": {
+    "parkplaetze": 20,
+    "hoefe_als_parkplatz": 7,
+    "markt_bp": 7344,
+    "korb_bp": 1296,
+    "korb": 5,
+    "skate_bp": 640,
+    "skate": 1,
+    "bolz_bp": 1956,
+    "bolz": 4,
+    "beete_bp": 192
+   }
+  },
+  "gelaender_stuecke": 422,
+  "stuetzmauer_stuecke": 82,
   "durchfahrten": [
    {
     "feld": [
@@ -41,7 +62,7 @@
     ],
     "breite_m": 42,
     "strasse": true,
-    "licht_m": 4.7
+    "licht_m": 5.6
    },
    {
     "feld": [
@@ -50,7 +71,7 @@
     ],
     "breite_m": 45,
     "strasse": true,
-    "licht_m": 4.7
+    "licht_m": 5.6
    },
    {
     "feld": [
@@ -59,7 +80,7 @@
     ],
     "breite_m": 45,
     "strasse": true,
-    "licht_m": 5.6
+    "licht_m": 6.5
    },
    {
     "feld": [
@@ -79,24 +100,28 @@
   },
   "bruecken": [
    {
-    "n": "Ring",
-    "laenge_m": 264
+    "n": "Ring (West)",
+    "laenge_m": 240
    },
    {
-    "n": "Kaistraße",
-    "laenge_m": 51
+    "n": "Ring (Ost)",
+    "laenge_m": 225
    },
    {
-    "n": "Kaistraße",
-    "laenge_m": 33
+    "n": "Kaistraße (West)",
+    "laenge_m": 36
+   },
+   {
+    "n": "Kaistraße (Ost)",
+    "laenge_m": 18
    },
    {
     "n": "Schräge",
-    "laenge_m": 114
+    "laenge_m": 60
    },
    {
     "n": "Kanalbrücke",
-    "laenge_m": 51
+    "laenge_m": 36
    }
   ],
   "lieferung2": {
@@ -115,25 +140,6 @@
    },
    "namen": 211,
    "namen_weit": 51
-  },
-  "boden": {
-   "png_kb": 179,
-   "bildpunkte_anders_als_feld": 79647,
-   "stufenfelder_ersetzt": 116,
-   "stufenfelder_geprueft": 458,
-   "brueckenfelder_unter_platte": 574,
-   "flaechen": {
-    "parkplaetze": 20,
-    "hoefe_als_parkplatz": 7,
-    "markt_bp": 7344,
-    "korb_bp": 1296,
-    "korb": 5,
-    "skate_bp": 640,
-    "skate": 1,
-    "bolz_bp": 1956,
-    "bolz": 4,
-    "beete_bp": 192
-   }
   },
   "markierung": {
    "linien": 2551,
@@ -200,8 +206,14 @@
    "blick": 0.785
   },
   {
-   "n": "Test: auf Brücke Ring",
-   "x": 522.0,
+   "n": "Test: auf Brücke Ring (West)",
+   "x": 531.0,
+   "z": 90.0,
+   "blick": 1.571
+  },
+  {
+   "n": "Test: auf Brücke Ring (Ost)",
+   "x": 2142.0,
    "z": 90.0,
    "blick": 1.571
   },
@@ -219,19 +231,19 @@
   },
   {
    "n": "Test: auf Brücke Schräge",
-   "x": 376.86,
-   "z": 923.38,
-   "blick": 1.913
+   "x": 371.2,
+   "z": 921.37,
+   "blick": 1.907
   },
   {
    "n": "Test: auf Brücke Kanalbrücke",
-   "x": 390.06,
-   "z": 1264.66,
-   "blick": 1.657
+   "x": 396.05,
+   "z": 1265.17,
+   "blick": 1.654
   },
   {
    "n": "Test: unter der Ringbrücke",
-   "x": 496.0,
+   "x": 532.0,
    "z": 114.0,
    "blick": -1.03,
    "unten": 1

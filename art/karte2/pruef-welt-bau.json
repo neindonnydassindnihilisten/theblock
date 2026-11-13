@@ -1,16 +1,16 @@
 {
  "K1": {
   "was": "Lichte Höhe über Straßen: Kreuzungen von Straße und Bauwerk",
-  "wert": "15 Stellen · kleinste 4.0 m · unter 4,5 m: 2",
+  "wert": "15 Stellen · kleinste 4.9 m · unter 4,5 m: 0",
   "bsp": [
-   "4.0 m  bahnbruecke über Westachse bei Feld 227,194",
-   "4.5 m  bahnbruecke über Achse bei Feld 405,213",
-   "4.8 m  hochbahn über Wallstraße bei Feld 658,113",
-   "5.1 m  bahnbruecke über Wallstraße bei Feld 657,219",
-   "5.1 m  hochbahn über Hafenstraße bei Feld 642,585",
-   "5.2 m  hochbahn über Lotsenstraße bei Feld 561,595",
+   "4.9 m  bahnbruecke über Westachse bei Feld 227,194",
+   "5.2 m  hochbahn über Stich Ost bei Feld 531,109",
    "5.2 m  hochbahn über Achse bei Feld 404,110",
-   "5.2 m  hochbahn über Stich Ost bei Feld 531,109"
+   "5.2 m  hochbahn über Hafenstraße bei Feld 308,596",
+   "5.3 m  hochbahn über Lotsenstraße bei Feld 561,595",
+   "5.3 m  hochbahn über Speicherstraße bei Feld 431,601",
+   "5.3 m  hochbahn über Wallstraße bei Feld 658,113",
+   "5.3 m  hochbahn über Stich West bei Feld 312,111"
   ]
  },
  "K4": {
@@ -19,28 +19,23 @@
   "bsp": []
  },
  "K2": {
-  "was": "Körper auf dem Boden (2343 geprüft, 95 hängen gewollt)",
+  "was": "Körper auf dem Boden (2425 geprüft, 95 hängen gewollt)",
   "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 0",
   "bsp": []
  },
  "K3": {
-  "was": "Böschungen abseits der Straßen (Raster 12 m, 29455 Nachbarpaare)",
-  "wert": "Median 1.7 % · 99 % unter 28 % · größte 66 % · über 67 % (1 : 1,5): 0 · über 100 %: 0 · größter Höhensprung 7.9 m",
+  "was": "Böschungen abseits der Straßen (Raster 3 m, 241033 Nachbarpaare)",
+  "wert": "Median 3.3 % · 99 % unter 40 % · größte 67 % · über 67 % (1 : 1,5): 0 · über 100 %: 0 · größter Höhensprung 2.0 m",
   "bsp": [
-   "66 % bei Feld 202,22 (7.9 m)",
-   "60 % bei Feld 202,38 (7.2 m)",
-   "58 % bei Feld 206,22 (7.0 m)",
-   "57 % bei Feld 678,38 (6.8 m)"
+   "67 % bei Feld 240,606 (2.0 m)",
+   "67 % bei Feld 218,604 (2.0 m)",
+   "67 % bei Feld 148,476 (2.0 m)",
+   "63 % bei Feld 538,180 (1.9 m)"
   ]
  },
  "K5": {
   "was": "Brückenplatte über die ganze Breite von Fahrbahn und Gehweg",
-  "wert": "1626 von 2442 Querproben fallen neben die Platte",
-  "bsp": [
-   "Ring: 984 Proben, ab 6.2 m neben der Mitte (Straße ist 36.6 m breit), Sturz bis 31 m",
-   "Kaistraße: 216 Proben, ab 6.5 m neben der Mitte (Straße ist 36.0 m breit), Sturz bis 3 m",
-   "Schräge: 312 Proben, ab 6.5 m neben der Mitte (Straße ist 36.0 m breit), Sturz bis 8 m",
-   "Kanalbrücke: 114 Proben, ab 5.2 m neben der Mitte (Straße ist 29.4 m breit), Sturz bis 4 m"
-  ]
+  "wert": "0 von 2161 Querproben fallen neben die Platte",
+  "bsp": []
  }
 }

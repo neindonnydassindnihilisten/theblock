@@ -42,7 +42,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
 | Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
 
-- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge, Ausgangswerte, Probe-Datei) fertig; Lieferung 1 wartet auf den Blick auf die Probe. Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
+- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig; als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
 - Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
 - **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
 
@@ -57,7 +57,8 @@ theblock/
     stadt_pruef.py, karte2_abnahme.py                            Prüfer
     kartenedit.py, kartenops.py, preset.py                       Editor, Karten-Stände (sichern, sperren)
     spurnetz.py, belegung.py, fahrzeuge.py, verkehr_zuschauen.py Verkehr: Spuren, Belegung, Fahrzeugdaten, Zuschau-Bild
-    welt_bau.py, welt_boden.py, welt_motor.html, welt_tests.sh   die Welt: Werkzeug, Bodenkarte und Markierungen, Motor, Sammellauf der Tests
+    welt_bau.py, welt_gelaende.py, welt_boden.py, welt_motor.html, welt_tests.sh   die Welt: Werkzeug, Boden formen, Bodenkarte und Markierungen, Motor, Sammellauf
+    welt_lesen.py, pruef_*.py, bildrunde_blatt.py                Prüfwerkzeuge (Katalog: docs/plan/pruefungen.md)
     abnahme.py, quellencheck.py, originale.py                    Pflicht-Checks, Liste der fal-Originale
     probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py   ruhend (Probe-Straße, Figur, Editor, Bildaufträge)
   daten/               Tabellen: fahrzeuge.json, belegung-sa.json, typen.json, bildplan.json, preise.json, erfahrung-altes-spiel.json

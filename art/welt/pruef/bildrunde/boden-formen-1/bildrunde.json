@@ -1,0 +1,666 @@
+{
+ "datei": "der-block-welt.html",
+ "standorte": [
+  {
+   "nr": "01",
+   "n": "Bahnhofsvorplatz (Start)",
+   "feld": [
+    589.5,
+    270
+   ],
+   "frei": true,
+   "boden": 21.65,
+   "gelaende": 21.65,
+   "art": 2
+  },
+  {
+   "nr": "02",
+   "n": "Tor am Kesselhaus",
+   "feld": [
+    318.5,
+    292.5
+   ],
+   "frei": true,
+   "boden": 19.7,
+   "gelaende": 19.7,
+   "art": 2
+  },
+  {
+   "nr": "03",
+   "n": "Viertel Platte",
+   "feld": [
+    444.5,
+    109.5
+   ],
+   "frei": true,
+   "boden": 33.7,
+   "gelaende": 33.7,
+   "art": 2
+  },
+  {
+   "nr": "04",
+   "n": "Viertel Mitte",
+   "feld": [
+    422.5,
+    531.5
+   ],
+   "frei": true,
+   "boden": 8.7,
+   "gelaende": 8.7,
+   "art": 2
+  },
+  {
+   "nr": "05",
+   "n": "Viertel Ostkreuz",
+   "feld": [
+    589.5,
+    397.5
+   ],
+   "frei": true,
+   "boden": 16,
+   "gelaende": 16,
+   "art": 2
+  },
+  {
+   "nr": "06",
+   "n": "Viertel Kanalviertel",
+   "feld": [
+    216.5,
+    395.5
+   ],
+   "frei": true,
+   "boden": 16.2,
+   "gelaende": 16.2,
+   "art": 2
+  },
+  {
+   "nr": "07",
+   "n": "Viertel Feld",
+   "feld": [
+    395.5,
+    367.5
+   ],
+   "frei": true,
+   "boden": 17.4,
+   "gelaende": 17.4,
+   "art": 2
+  },
+  {
+   "nr": "08",
+   "n": "Viertel Hafen",
+   "feld": [
+    483.5,
+    630.5
+   ],
+   "frei": true,
+   "boden": 2.1,
+   "gelaende": 2.1,
+   "art": 2
+  },
+  {
+   "nr": "09",
+   "n": "Viertel Werk",
+   "feld": [
+    332.5,
+    291.5
+   ],
+   "frei": true,
+   "boden": 19.5,
+   "gelaende": 19.5,
+   "art": 2
+  },
+  {
+   "nr": "10",
+   "n": "Test: auf Brücke Ring (West)",
+   "feld": [
+    177,
+    30
+   ],
+   "frei": true,
+   "boden": 30.55,
+   "gelaende": 0,
+   "art": 4
+  },
+  {
+   "nr": "11",
+   "n": "Test: auf Brücke Kaistraße (West)",
+   "feld": [
+    159,
+    573.4
+   ],
+   "frei": true,
+   "boden": 2.68,
+   "gelaende": 0,
+   "art": 4
+  },
+  {
+   "nr": "12",
+   "n": "Test: auf Brücke Kaistraße (Ost)",
+   "feld": [
+    710.7,
+    556.7
+   ],
+   "frei": true,
+   "boden": 2.84,
+   "gelaende": 0,
+   "art": 4
+  },
+  {
+   "nr": "13",
+   "n": "Test: auf Brücke Schräge",
+   "feld": [
+    123.7,
+    307.1
+   ],
+   "frei": true,
+   "boden": 7.7,
+   "gelaende": 0,
+   "art": 3
+  },
+  {
+   "nr": "14",
+   "n": "Test: auf Brücke Kanalbrücke",
+   "feld": [
+    132,
+    421.7
+   ],
+   "frei": true,
+   "boden": 3.67,
+   "gelaende": 0,
+   "art": 4
+  },
+  {
+   "nr": "15",
+   "n": "Test: unter der Ringbrücke",
+   "feld": [
+    177.3,
+    38
+   ],
+   "frei": true,
+   "boden": 1.18,
+   "gelaende": 1.18,
+   "art": 3
+  },
+  {
+   "nr": "16",
+   "n": "Test: Durchfahrt Westachse",
+   "feld": [
+    226.5,
+    209.5
+   ],
+   "frei": true,
+   "boden": 21.9,
+   "gelaende": 21.9,
+   "art": 1
+  },
+  {
+   "nr": "17",
+   "n": "Test: Durchfahrt Achse",
+   "feld": [
+    404.5,
+    226.5
+   ],
+   "frei": true,
+   "boden": 21.3,
+   "gelaende": 21.3,
+   "art": 1
+  },
+  {
+   "nr": "18",
+   "n": "Test: Durchfahrt Wallstraße",
+   "feld": [
+    655.5,
+    233.5
+   ],
+   "frei": true,
+   "boden": 19.8,
+   "gelaende": 19.8,
+   "art": 1
+  },
+  {
+   "nr": "19",
+   "n": "Test: unter der Hochbahn",
+   "feld": [
+    439.5,
+    589.5
+   ],
+   "frei": true,
+   "boden": 3.2,
+   "gelaende": 3.2,
+   "art": 2
+  },
+  {
+   "nr": "20",
+   "n": "Rathaus",
+   "feld": [
+    381.5,
+    504.5
+   ],
+   "frei": true,
+   "boden": 11.3,
+   "gelaende": 11.3,
+   "art": 2
+  },
+  {
+   "nr": "21",
+   "n": "Tankstelle",
+   "feld": [
+    516.5,
+    550.5
+   ],
+   "frei": true,
+   "boden": 7.3,
+   "gelaende": 7.3,
+   "art": 2
+  },
+  {
+   "nr": "22",
+   "n": "Klinik",
+   "feld": [
+    410.5,
+    457.5
+   ],
+   "frei": true,
+   "boden": 13.9,
+   "gelaende": 13.9,
+   "art": 2
+  },
+  {
+   "nr": "23",
+   "n": "Polizeiwache",
+   "feld": [
+    529.5,
+    301.5
+   ],
+   "frei": true,
+   "boden": 20.2,
+   "gelaende": 20.2,
+   "art": 2
+  },
+  {
+   "nr": "24",
+   "n": "Hochbahn Fischmarkt",
+   "feld": [
+    264.5,
+    596.5
+   ],
+   "frei": true,
+   "boden": 2.8,
+   "gelaende": 2.8,
+   "art": 2
+  },
+  {
+   "nr": "25",
+   "n": "Hochbahn Anleger",
+   "feld": [
+    427.5,
+    602.5
+   ],
+   "frei": true,
+   "boden": 2.6,
+   "gelaende": 2.6,
+   "art": 2
+  },
+  {
+   "nr": "26",
+   "n": "Hochbahn Wall",
+   "feld": [
+    625.5,
+    590.5
+   ],
+   "frei": true,
+   "boden": 2.9,
+   "gelaende": 2.9,
+   "art": 2
+  },
+  {
+   "nr": "27",
+   "n": "Hochbahn Ostkreuz",
+   "feld": [
+    662.5,
+    258.5
+   ],
+   "frei": true,
+   "boden": 18.1,
+   "gelaende": 18.1,
+   "art": 2
+  },
+  {
+   "nr": "28",
+   "n": "Hochbahn Platte Ost",
+   "feld": [
+    632.5,
+    110.5
+   ],
+   "frei": true,
+   "boden": 34.6,
+   "gelaende": 34.6,
+   "art": 2
+  },
+  {
+   "nr": "29",
+   "n": "Hochbahn Platte Mitte",
+   "feld": [
+    440.5,
+    112.5
+   ],
+   "frei": true,
+   "boden": 33.5,
+   "gelaende": 33.5,
+   "art": 2
+  },
+  {
+   "nr": "30",
+   "n": "Hochbahn Platte West",
+   "feld": [
+    263.5,
+    110.5
+   ],
+   "frei": true,
+   "boden": 33,
+   "gelaende": 33,
+   "art": 2
+  },
+  {
+   "nr": "31",
+   "n": "Ring Ost, Talkante",
+   "feld": [
+    655,
+    30.5
+   ],
+   "frei": true,
+   "boden": 35.6,
+   "gelaende": 35.6,
+   "art": 1
+  },
+  {
+   "nr": "32",
+   "n": "Ring Ost, im Tal",
+   "feld": [
+    700,
+    31
+   ],
+   "frei": true,
+   "boden": 32.2,
+   "gelaende": 7.1,
+   "art": 3
+  },
+  {
+   "nr": "33",
+   "n": "Ring West, Brückenende",
+   "feld": [
+    205,
+    30.5
+   ],
+   "frei": true,
+   "boden": 32.81,
+   "gelaende": 28.5,
+   "art": 1
+  },
+  {
+   "nr": "34",
+   "n": "Hang, Wohnstraße quer",
+   "feld": [
+    166.3,
+    226
+   ],
+   "frei": true,
+   "boden": 14.25,
+   "gelaende": 14.25,
+   "art": 1
+  },
+  {
+   "nr": "35",
+   "n": "Hang, Wohnstraße Süd",
+   "feld": [
+    165.6,
+    262
+   ],
+   "frei": true,
+   "boden": 15.37,
+   "gelaende": 15.37,
+   "art": 1
+  },
+  {
+   "nr": "36",
+   "n": "Hangstraße",
+   "feld": [
+    188,
+    328
+   ],
+   "frei": true,
+   "boden": 14.25,
+   "gelaende": 14.25,
+   "art": 1
+  },
+  {
+   "nr": "37",
+   "n": "Schräge, Rampe",
+   "feld": [
+    148,
+    316.5
+   ],
+   "frei": true,
+   "boden": 6.45,
+   "gelaende": 6.45,
+   "art": 1
+  },
+  {
+   "nr": "38",
+   "n": "Kanal, Ufer Süd",
+   "feld": [
+    150,
+    440
+   ],
+   "frei": true,
+   "boden": 2.75,
+   "gelaende": 2.75,
+   "art": 1
+  },
+  {
+   "nr": "39",
+   "n": "Kanalbrücke, Ende",
+   "feld": [
+    143,
+    422
+   ],
+   "frei": true,
+   "boden": 3.2,
+   "gelaende": 3.2,
+   "art": 1
+  },
+  {
+   "nr": "40",
+   "n": "Kai, Hafenstraße",
+   "feld": [
+    642,
+    582
+   ],
+   "frei": true,
+   "boden": 3.25,
+   "gelaende": 3.25,
+   "art": 1
+  },
+  {
+   "nr": "41",
+   "n": "Strom, Kaikante",
+   "feld": [
+    380,
+    628
+   ],
+   "frei": true,
+   "boden": 2.1,
+   "gelaende": 2.1,
+   "art": 1
+  },
+  {
+   "nr": "42",
+   "n": "Werk, Mauer Südwest",
+   "feld": [
+    226,
+    293
+   ],
+   "frei": true,
+   "boden": 19.1,
+   "gelaende": 19.1,
+   "art": 1
+  },
+  {
+   "nr": "43",
+   "n": "Werk, im Gelände",
+   "feld": [
+    300,
+    270
+   ],
+   "frei": true,
+   "boden": 20.2,
+   "gelaende": 20.2,
+   "art": 3
+  },
+  {
+   "nr": "44",
+   "n": "Skaterplatz",
+   "feld": [
+    203,
+    520
+   ],
+   "frei": true,
+   "boden": 9.8,
+   "gelaende": 9.8,
+   "art": 8
+  },
+  {
+   "nr": "45",
+   "n": "Bolzplatz Platte",
+   "feld": [
+    624,
+    162
+   ],
+   "frei": true,
+   "boden": 34.6,
+   "gelaende": 34.6,
+   "art": 3
+  },
+  {
+   "nr": "46",
+   "n": "Parkplatz Platte",
+   "feld": [
+    370,
+    158
+   ],
+   "frei": true,
+   "boden": 31.9,
+   "gelaende": 31.9,
+   "art": 8
+  },
+  {
+   "nr": "47",
+   "n": "Festplatz",
+   "feld": [
+    451,
+    392
+   ],
+   "frei": true,
+   "boden": 16.3,
+   "gelaende": 16.3,
+   "art": 2
+  },
+  {
+   "nr": "48",
+   "n": "Kanaltal Nord, Ufer",
+   "feld": [
+    156,
+    175
+   ],
+   "frei": true,
+   "boden": 3.25,
+   "gelaende": 3.25,
+   "art": 3
+  },
+  {
+   "nr": "49",
+   "n": "Westpark",
+   "feld": [
+    252,
+    255
+   ],
+   "frei": true,
+   "boden": 19.95,
+   "gelaende": 19.95,
+   "art": 3
+  },
+  {
+   "nr": "50",
+   "n": "Ostpark",
+   "feld": [
+    380,
+    255
+   ],
+   "frei": true,
+   "boden": 20.45,
+   "gelaende": 20.45,
+   "art": 3
+  },
+  {
+   "nr": "51",
+   "n": "Werk, Tor von innen",
+   "feld": [
+    318,
+    280
+   ],
+   "frei": true,
+   "boden": 19.95,
+   "gelaende": 19.95,
+   "art": 8
+  },
+  {
+   "nr": "52",
+   "n": "Ring Ost, auf der neuen Brücke",
+   "feld": [
+    715,
+    28
+   ],
+   "frei": true,
+   "boden": 30.88,
+   "gelaende": 3.8,
+   "art": 3
+  },
+  {
+   "nr": "53",
+   "n": "Ring Ost, unter der neuen Brücke",
+   "feld": [
+    715,
+    48
+   ],
+   "frei": false,
+   "boden": 0,
+   "gelaende": 0,
+   "art": 4
+  },
+  {
+   "nr": "54",
+   "n": "Wallstraße, Hang",
+   "feld": [
+    672,
+    160
+   ],
+   "frei": true,
+   "boden": 25.35,
+   "gelaende": 25.35,
+   "art": 3
+  },
+  {
+   "nr": "55",
+   "n": "Westachse, Unterführung",
+   "feld": [
+    226,
+    200
+   ],
+   "frei": true,
+   "boden": 23.05,
+   "gelaende": 23.05,
+   "art": 1
+  }
+ ],
+ "fehlt": []
+}

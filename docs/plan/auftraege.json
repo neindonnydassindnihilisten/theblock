@@ -6850,6 +6850,116 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1705",
+   "zeit": "2026-11-13 17:05",
+   "wortlaut": "Los",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Boden formen, Lieferung 1: feines Gelände, Straßen nach Profil (quer waagerecht), Böschungen und Stützmauern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "WELT=dist/der-block-welt.html python3 tools/pruef_strassenhoehe.py",
+       "erwartet": [
+        "\\(A\\).*größte 0\\.[0-4]",
+        "\\(B\\).*über 6 %: 0\\.0 %"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_gelaende.py",
+       "enthaelt": [
+        "def formen",
+        "BOESCHUNG",
+        "Stützmauer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Brücken in voller Breite mit Geländer; jede Straße, die hoch über dem Gelände liegt, wird Brücke (Ring im Osten); keine Stufe an Brückenenden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_masse.py dist/der-block-welt.html",
+       "erwartet": [
+        "M2   ok",
+        "0 von 13 Vergleichen FALSCH"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-welt.html /tmp/sturz-probe.png",
+       "erwartet": [
+        "C  Brückenplatte endet mitten auf der Straße +[0-9] Schritte",
+        "D  Brückenrand ohne Geländer.* 0 Schritte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Wallstraße, Westachse (Unterführungen) und Bahnbrücke über der Westachse (lichte Höhe 4,7 m)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "kleinste 4\\.[7-9]|kleinste [5-9]",
+        "unter 4,5 m: 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kleinigkeiten der Karte: 3 versperrte Eingänge, 1 Haus auf dem Gehweg, 1 Übergang",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_karte.py",
+       "erwartet": [
+        "P5a .* 0 von 1248"
+       ]
+      }
+     ],
+     "fehlt": "Zwei der drei Punkte waren keine Fehler (Messfehler der Prüfung P5a, berichtigt; Gehwegfarbe unter einem Haus, unsichtbar). Offen: 1 Übergang endet auf der Fahrbahn – braucht eine Kartenrunde"
+    },
+    {
+     "nr": 5,
+     "text": "Nach dem Bau alle Prüfungen, Liste vorher/nachher, Bildrunde",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/bildrunde/boden-formen-1/vergleich-1.jpg"
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "## 10. Ergebnis Lieferung 1",
+        "| Messung | vorher | nachher | Ziel |"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefungen.md",
+       "enthaelt": [
+        "## 5. Lauf nach „Boden formen“"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

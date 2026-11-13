@@ -4,508 +4,785 @@
  "ergebnis": {
   "A": {
    "was": "Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)",
-   "paare": 270,
-   "stellen": 2,
-   "liste": [
-    {
-     "feld": [
-      204,
-      30
-     ],
-     "punkte": 164,
-     "max_m": 1.2,
-     "laenge_m": 36
-    },
-    {
-     "feld": [
-      680,
-      31
-     ],
-     "punkte": 106,
-     "max_m": 1.0,
-     "laenge_m": 28
-    }
-   ]
-  },
-  "B": {
-   "was": "Stufe auf Fahrbahn, Gehweg, Platz oder Platte (0,3 bis 1 m)",
-   "paare": 11094,
-   "stellen": 42,
+   "paare": 5,
+   "stellen": 3,
    "liste": [
     {
      "feld": [
       136,
-      30
+      288
      ],
-     "punkte": 1338,
-     "max_m": 0.9,
-     "laenge_m": 84
+     "punkte": 1,
+     "max_m": 1.0,
+     "laenge_m": 2
     },
     {
      "feld": [
-      684,
-      30
+      135,
+      290
      ],
-     "punkte": 884,
+     "punkte": 1,
      "max_m": 1.0,
-     "laenge_m": 66
+     "laenge_m": 2
     },
+    {
+     "feld": [
+      183,
+      323
+     ],
+     "punkte": 1,
+     "max_m": 1.0,
+     "laenge_m": 2
+    }
+   ]
+  },
+  "B": {
+   "was": "Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)",
+   "paare": 287,
+   "stellen": 53,
+   "liste": [
+    {
+     "feld": [
+      594,
+      178
+     ],
+     "punkte": 24,
+     "max_m": 0.9,
+     "laenge_m": 9
+    },
+    {
+     "feld": [
+      652,
+      199
+     ],
+     "punkte": 13,
+     "max_m": 0.8,
+     "laenge_m": 9
+    },
+    {
+     "feld": [
+      536,
+      182
+     ],
+     "punkte": 10,
+     "max_m": 0.7,
+     "laenge_m": 10
+    },
+    {
+     "feld": [
+      228,
+      572
+     ],
+     "punkte": 14,
+     "max_m": 0.5,
+     "laenge_m": 12
+    },
+    {
+     "feld": [
+      160,
+      289
+     ],
+     "punkte": 10,
+     "max_m": 0.6,
+     "laenge_m": 8
+    },
+    {
+     "feld": [
+      384,
+      508
+     ],
+     "punkte": 14,
+     "max_m": 0.4,
+     "laenge_m": 20
+    },
+    {
+     "feld": [
+      183,
+      327
+     ],
+     "punkte": 8,
+     "max_m": 0.6,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      156,
+      384
+     ],
+     "punkte": 9,
+     "max_m": 0.5,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      154,
+      428
+     ],
+     "punkte": 9,
+     "max_m": 0.5,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      673,
+      558
+     ],
+     "punkte": 8,
+     "max_m": 0.5,
+     "laenge_m": 9
+    },
+    {
+     "feld": [
+      653,
+      301
+     ],
+     "punkte": 6,
+     "max_m": 0.6,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      656,
+      402
+     ],
+     "punkte": 6,
+     "max_m": 0.6,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      170,
+      232
+     ],
+     "punkte": 7,
+     "max_m": 0.5,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      170,
+      224
+     ],
+     "punkte": 5,
+     "max_m": 0.6,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      169,
+      267
+     ],
+     "punkte": 6,
+     "max_m": 0.5,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      410,
+      184
+     ],
+     "punkte": 5,
+     "max_m": 0.5,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      655,
+      366
+     ],
+     "punkte": 5,
+     "max_m": 0.5,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      317,
+      132
+     ],
+     "punkte": 6,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      653,
+      134
+     ],
+     "punkte": 6,
+     "max_m": 0.4,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      398,
+      580
+     ],
+     "punkte": 6,
+     "max_m": 0.4,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      655,
+      393
+     ],
+     "punkte": 5,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      188,
+      439
+     ],
+     "punkte": 4,
+     "max_m": 0.5,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      645,
+      573
+     ],
+     "punkte": 5,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      170,
+      260
+     ],
+     "punkte": 3,
+     "max_m": 0.6,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      307,
+      132
+     ],
+     "punkte": 4,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      468,
+      178
+     ],
+     "punkte": 4,
+     "max_m": 0.4,
+     "laenge_m": 6
+    },
+    {
+     "feld": [
+      399,
+      562
+     ],
+     "punkte": 4,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      656,
+      436
+     ],
+     "punkte": 3,
+     "max_m": 0.5,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      504,
+      578
+     ],
+     "punkte": 3,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      388,
+      579
+     ],
+     "punkte": 3,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      410,
+      195
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      154,
+      324
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      654,
+      358
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      187,
+      428
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      222,
+      528
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      422,
+      530
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      234,
+      550
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      390,
+      552
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      226,
+      561
+     ],
+     "punkte": 2,
+     "max_m": 0.4,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      536,
+      180
+     ],
+     "punkte": 1,
+     "max_m": 0.5,
+     "laenge_m": 2
+    }
+   ]
+  },
+  "F": {
+   "was": "Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)",
+   "paare": 7226,
+   "stellen": 232,
+   "liste": [
     {
      "feld": [
       672,
       152
      ],
-     "punkte": 1516,
-     "max_m": 0.5,
-     "laenge_m": 226
-    },
-    {
-     "feld": [
-      746,
-      30
-     ],
-     "punkte": 652,
-     "max_m": 0.9,
-     "laenge_m": 48
-    },
-    {
-     "feld": [
-      196,
-      30
-     ],
-     "punkte": 602,
-     "max_m": 0.9,
-     "laenge_m": 42
-    },
-    {
-     "feld": [
-      136,
-      297
-     ],
-     "punkte": 474,
+     "punkte": 1512,
      "max_m": 0.8,
-     "laenge_m": 124
-    },
-    {
-     "feld": [
-      188,
-      109
-     ],
-     "punkte": 594,
-     "max_m": 0.5,
-     "laenge_m": 84
-    },
-    {
-     "feld": [
-      128,
-      108
-     ],
-     "punkte": 609,
-     "max_m": 0.4,
-     "laenge_m": 86
-    },
-    {
-     "feld": [
-      209,
-      30
-     ],
-     "punkte": 232,
-     "max_m": 1.0,
-     "laenge_m": 36
+     "laenge_m": 231
     },
     {
      "feld": [
       170,
       314
      ],
-     "punkte": 486,
-     "max_m": 0.4,
-     "laenge_m": 76
-    },
-    {
-     "feld": [
-      111,
-      304
-     ],
-     "punkte": 382,
-     "max_m": 0.5,
-     "laenge_m": 42
-    },
-    {
-     "feld": [
-      656,
-      204
-     ],
-     "punkte": 286,
-     "max_m": 0.6,
-     "laenge_m": 156
-    },
-    {
-     "feld": [
-      166,
-      230
-     ],
-     "punkte": 430,
-     "max_m": 0.3,
-     "laenge_m": 68
-    },
-    {
-     "feld": [
-      226,
-      604
-     ],
-     "punkte": 350,
-     "max_m": 0.3,
-     "laenge_m": 92
-    },
-    {
-     "feld": [
-      158,
-      249
-     ],
-     "punkte": 219,
-     "max_m": 0.3,
-     "laenge_m": 50
-    },
-    {
-     "feld": [
-      128,
-      422
-     ],
-     "punkte": 128,
-     "max_m": 0.5,
-     "laenge_m": 27
-    },
-    {
-     "feld": [
-      708,
-      557
-     ],
-     "punkte": 160,
-     "max_m": 0.4,
-     "laenge_m": 36
-    },
-    {
-     "feld": [
-      714,
-      556
-     ],
-     "punkte": 159,
-     "max_m": 0.4,
-     "laenge_m": 36
-    },
-    {
-     "feld": [
-      140,
-      422
-     ],
-     "punkte": 126,
-     "max_m": 0.4,
-     "laenge_m": 27
-    },
-    {
-     "feld": [
-      164,
-      359
-     ],
-     "punkte": 124,
-     "max_m": 0.4,
-     "laenge_m": 66
-    },
-    {
-     "feld": [
-      276,
-      608
-     ],
-     "punkte": 165,
-     "max_m": 0.3,
+     "punkte": 516,
+     "max_m": 0.9,
      "laenge_m": 78
     },
     {
      "feld": [
-      167,
-      342
+      190,
+      109
      ],
-     "punkte": 164,
-     "max_m": 0.3,
+     "punkte": 622,
+     "max_m": 0.6,
+     "laenge_m": 87
+    },
+    {
+     "feld": [
+      128,
+      108
+     ],
+     "punkte": 607,
+     "max_m": 0.5,
+     "laenge_m": 96
+    },
+    {
+     "feld": [
+      650,
+      260
+     ],
+     "punkte": 323,
+     "max_m": 0.8,
+     "laenge_m": 192
+    },
+    {
+     "feld": [
+      140,
+      264
+     ],
+     "punkte": 219,
+     "max_m": 0.9,
+     "laenge_m": 134
+    },
+    {
+     "feld": [
+      166,
+      353
+     ],
+     "punkte": 366,
+     "max_m": 0.5,
+     "laenge_m": 100
+    },
+    {
+     "feld": [
+      232,
+      605
+     ],
+     "punkte": 152,
+     "max_m": 1.0,
+     "laenge_m": 99
+    },
+    {
+     "feld": [
+      157,
+      246
+     ],
+     "punkte": 150,
+     "max_m": 0.9,
+     "laenge_m": 30
+    },
+    {
+     "feld": [
+      157,
+      264
+     ],
+     "punkte": 118,
+     "max_m": 0.9,
+     "laenge_m": 28
+    },
+    {
+     "feld": [
+      170,
+      622
+     ],
+     "punkte": 67,
+     "max_m": 0.8,
+     "laenge_m": 60
+    },
+    {
+     "feld": [
+      316,
+      660
+     ],
+     "punkte": 91,
+     "max_m": 0.5,
+     "laenge_m": 104
+    },
+    {
+     "feld": [
+      283,
+      608
+     ],
+     "punkte": 49,
+     "max_m": 0.9,
+     "laenge_m": 30
+    },
+    {
+     "feld": [
+      402,
+      662
+     ],
+     "punkte": 86,
+     "max_m": 0.5,
+     "laenge_m": 105
+    },
+    {
+     "feld": [
+      137,
+      302
+     ],
+     "punkte": 47,
+     "max_m": 0.9,
+     "laenge_m": 20
+    },
+    {
+     "feld": [
+      171,
+      276
+     ],
+     "punkte": 45,
+     "max_m": 0.9,
+     "laenge_m": 14
+    },
+    {
+     "feld": [
+      140,
+      298
+     ],
+     "punkte": 42,
+     "max_m": 0.9,
+     "laenge_m": 26
+    },
+    {
+     "feld": [
+      174,
+      239
+     ],
+     "punkte": 40,
+     "max_m": 0.9,
+     "laenge_m": 24
+    },
+    {
+     "feld": [
+      199,
+      604
+     ],
+     "punkte": 39,
+     "max_m": 0.9,
+     "laenge_m": 30
+    },
+    {
+     "feld": [
+      182,
+      648
+     ],
+     "punkte": 55,
+     "max_m": 0.6,
+     "laenge_m": 45
+    },
+    {
+     "feld": [
+      176,
+      286
+     ],
+     "punkte": 36,
+     "max_m": 0.9,
+     "laenge_m": 15
+    },
+    {
+     "feld": [
+      151,
+      299
+     ],
+     "punkte": 36,
+     "max_m": 0.9,
+     "laenge_m": 16
+    },
+    {
+     "feld": [
+      346,
+      662
+     ],
+     "punkte": 59,
+     "max_m": 0.5,
+     "laenge_m": 72
+    },
+    {
+     "feld": [
+      186,
+      434
+     ],
+     "punkte": 40,
+     "max_m": 0.7,
+     "laenge_m": 32
+    },
+    {
+     "feld": [
+      288,
+      634
+     ],
+     "punkte": 54,
+     "max_m": 0.5,
+     "laenge_m": 81
+    },
+    {
+     "feld": [
+      650,
+      310
+     ],
+     "punkte": 38,
+     "max_m": 0.7,
+     "laenge_m": 18
+    },
+    {
+     "feld": [
+      634,
+      647
+     ],
+     "punkte": 44,
+     "max_m": 0.6,
+     "laenge_m": 52
+    },
+    {
+     "feld": [
+      500,
+      658
+     ],
+     "punkte": 42,
+     "max_m": 0.6,
+     "laenge_m": 46
+    },
+    {
+     "feld": [
+      268,
+      607
+     ],
+     "punkte": 40,
+     "max_m": 0.6,
+     "laenge_m": 30
+    },
+    {
+     "feld": [
+      191,
+      618
+     ],
+     "punkte": 30,
+     "max_m": 0.8,
+     "laenge_m": 39
+    },
+    {
+     "feld": [
+      617,
+      649
+     ],
+     "punkte": 38,
+     "max_m": 0.6,
+     "laenge_m": 50
+    },
+    {
+     "feld": [
+      157,
+      282
+     ],
+     "punkte": 24,
+     "max_m": 0.9,
+     "laenge_m": 10
+    },
+    {
+     "feld": [
+      653,
+      419
+     ],
+     "punkte": 30,
+     "max_m": 0.7,
+     "laenge_m": 16
+    },
+    {
+     "feld": [
+      574,
+      653
+     ],
+     "punkte": 34,
+     "max_m": 0.6,
      "laenge_m": 42
     },
     {
      "feld": [
       164,
-      575
+      299
      ],
-     "punkte": 158,
-     "max_m": 0.3,
-     "laenge_m": 40
+     "punkte": 22,
+     "max_m": 0.9,
+     "laenge_m": 15
     },
     {
      "feld": [
-      152,
-      573
+      655,
+      645
      ],
-     "punkte": 152,
-     "max_m": 0.3,
-     "laenge_m": 36
-    },
-    {
-     "feld": [
-      140,
-      248
-     ],
-     "punkte": 101,
-     "max_m": 0.3,
+     "punkte": 32,
+     "max_m": 0.6,
      "laenge_m": 34
     },
     {
      "feld": [
-      168,
-      108
+      516,
+      657
      ],
-     "punkte": 45,
-     "max_m": 0.4,
-     "laenge_m": 15
+     "punkte": 32,
+     "max_m": 0.6,
+     "laenge_m": 44
     },
     {
      "feld": [
-      180,
-      27
-     ],
-     "punkte": 56,
-     "max_m": 0.3,
-     "laenge_m": 16
-    },
-    {
-     "feld": [
-      164,
-      33
-     ],
-     "punkte": 56,
-     "max_m": 0.3,
-     "laenge_m": 16
-    },
-    {
-     "feld": [
-      168,
-      218
-     ],
-     "punkte": 56,
-     "max_m": 0.3,
-     "laenge_m": 21
-    },
-    {
-     "feld": [
-      184,
-      326
-     ],
-     "punkte": 56,
-     "max_m": 0.3,
-     "laenge_m": 21
-    },
-    {
-     "feld": [
-      203,
-      603
-     ],
-     "punkte": 55,
-     "max_m": 0.3,
-     "laenge_m": 26
-    },
-    {
-     "feld": [
-      713,
-      35
+      684,
+      641
      ],
      "punkte": 30,
-     "max_m": 0.3,
-     "laenge_m": 16
+     "max_m": 0.6,
+     "laenge_m": 32
     },
     {
      "feld": [
-      594,
-      180
+      182,
+      340
      ],
-     "punkte": 27,
-     "max_m": 0.3,
-     "laenge_m": 10
+     "punkte": 21,
+     "max_m": 0.8,
+     "laenge_m": 14
     },
     {
      "feld": [
-      155,
-      253
+      200,
+      437
      ],
-     "punkte": 20,
-     "max_m": 0.3,
-     "laenge_m": 15
-    },
-    {
-     "feld": [
-      153,
-      25
-     ],
-     "punkte": 6,
-     "max_m": 0.3,
-     "laenge_m": 4
-    },
-    {
-     "feld": [
-      187,
-      35
-     ],
-     "punkte": 6,
-     "max_m": 0.3,
-     "laenge_m": 4
-    },
-    {
-     "feld": [
-      719,
-      35
-     ],
-     "punkte": 6,
-     "max_m": 0.3,
-     "laenge_m": 4
-    },
-    {
-     "feld": [
-      165,
-      377
-     ],
-     "punkte": 6,
-     "max_m": 0.3,
-     "laenge_m": 4
-    },
-    {
-     "feld": [
-      666,
-      113
-     ],
-     "punkte": 1,
-     "max_m": 0.5,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      166,
-      110
-     ],
-     "punkte": 1,
-     "max_m": 0.4,
-     "laenge_m": 2
+     "punkte": 21,
+     "max_m": 0.8,
+     "laenge_m": 24
     }
    ]
   },
   "C": {
    "was": "Brückenplatte endet mitten auf der Straße",
-   "paare": 716,
-   "stellen": 12,
+   "paare": 1,
+   "stellen": 1,
    "liste": [
     {
      "feld": [
-      167,
-      28
+      129,
+      425
      ],
-     "punkte": 173,
-     "max_m": 30.4,
-     "laenge_m": 260
-    },
-    {
-     "feld": [
-      167,
-      32
-     ],
-     "punkte": 173,
-     "max_m": 30.4,
-     "laenge_m": 260
-    },
-    {
-     "feld": [
-      124,
-      306
-     ],
-     "punkte": 88,
-     "max_m": 7.5,
-     "laenge_m": 81
-    },
-    {
-     "feld": [
-      124,
-      310
-     ],
-     "punkte": 87,
-     "max_m": 7.5,
-     "laenge_m": 81
-    },
-    {
-     "feld": [
-      134,
-      420
-     ],
-     "punkte": 30,
-     "max_m": 3.8,
-     "laenge_m": 45
-    },
-    {
-     "feld": [
-      134,
-      423
-     ],
-     "punkte": 30,
-     "max_m": 3.8,
-     "laenge_m": 45
-    },
-    {
-     "feld": [
-      158,
-      572
-     ],
-     "punkte": 30,
-     "max_m": 2.7,
-     "laenge_m": 45
-    },
-    {
-     "feld": [
-      158,
-      575
-     ],
-     "punkte": 30,
-     "max_m": 2.7,
-     "laenge_m": 45
-    },
-    {
-     "feld": [
-      712,
-      558
-     ],
-     "punkte": 20,
-     "max_m": 2.9,
-     "laenge_m": 30
-    },
-    {
-     "feld": [
-      710,
-      555
-     ],
-     "punkte": 14,
-     "max_m": 2.8,
-     "laenge_m": 21
-    },
-    {
-     "feld": [
-      156,
-      319
-     ],
-     "punkte": 32,
-     "max_m": 0.7,
-     "laenge_m": 28
-    },
-    {
-     "feld": [
-      89,
-      420
-     ],
-     "punkte": 7,
-     "max_m": 0.4,
-     "laenge_m": 9
+     "punkte": 1,
+     "max_m": 0.3,
+     "laenge_m": 2
     }
    ]
   },
@@ -517,35 +794,71 @@
   },
   "E": {
    "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
-   "paare": 18,
-   "stellen": 3,
+   "paare": 7,
+   "stellen": 7,
    "liste": [
     {
      "feld": [
-      203,
-      23
+      130,
+      315
      ],
-     "punkte": 6,
-     "max_m": 1.2,
-     "laenge_m": 4
+     "punkte": 1,
+     "max_m": 1.6,
+     "laenge_m": 2
     },
     {
      "feld": [
-      205,
-      37
+      135,
+      305
      ],
-     "punkte": 6,
+     "punkte": 1,
+     "max_m": 1.4,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      129,
+      424
+     ],
+     "punkte": 1,
+     "max_m": 1.4,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      135,
+      322
+     ],
+     "punkte": 1,
      "max_m": 1.1,
-     "laenge_m": 4
+     "laenge_m": 2
     },
     {
      "feld": [
-      681,
-      37
+      141,
+      429
      ],
-     "punkte": 6,
+     "punkte": 1,
+     "max_m": 1.1,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      152,
+      577
+     ],
+     "punkte": 1,
+     "max_m": 1.1,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      706,
+      551
+     ],
+     "punkte": 1,
      "max_m": 1.0,
-     "laenge_m": 4
+     "laenge_m": 2
     }
    ]
   }

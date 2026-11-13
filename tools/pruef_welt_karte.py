@@ -9,13 +9,18 @@ from scipy import ndimage as ndi
 ORD = sys.argv[1] if len(sys.argv) > 1 else 'art/karte2'
 B = json.load(open(ORD + '/block.json')); SN = json.load(open(ORD + '/spurnetz.json')); M = float(B['massstab']); W, H = B['w'], B['h']
 GEL = B['gelaende']; GW, GH, GR = GEL['w'], GEL['h'], GEL['raster']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0
-if os.environ.get('WELT'):   # Höhe so, wie eine gebaute Spieldatei sie hat (z. B. WELT=dist/der-block-probe-fein.html) – statt der Karte
-    _s = open(os.environ['WELT']).read(); _D, _ = json.JSONDecoder().raw_decode(_s[_s.index('const D=') + 8:]); GEL = _D['gel']
-    GW, GH, GR = GEL['w'], GEL['h'], GEL['r']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0; print('Höhe aus', os.environ['WELT'], '(Raster %d Felder)' % GR)
-def hoehe(x, z):          # x, z in Metern – wie tools/welt_bau.py
-    u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
-    i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]
-    return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+# Höhe der WELT (seit „Boden formen“, 13.11.): aus der gebauten Spieldatei, mit Brückenplatte wie bodenY im Motor (tools/welt_lesen.py).
+# WELT=<spieldatei> wählt die Datei; ohne Angabe dist/der-block-rohbau.html. KARTE_ROH=1 misst stattdessen das rohe Gelände der Karte (Vergleich).
+if not os.environ.get('KARTE_ROH'):
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import welt_lesen as _WL
+    _WELT = _WL.Welt(_WL.laden(os.environ.get('WELT') or 'dist/der-block-rohbau.html')); print('Höhe aus', os.environ.get('WELT') or 'dist/der-block-rohbau.html', '(Boden der Welt, mit Brückenplatten)')
+    def hoehe(x, z): return float(_WELT.boden(np.array([x]), np.array([z]))[0][0])
+else:
+    def hoehe(x, z):          # x, z in Metern – wie tools/welt_bau.py
+        u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
+        i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]
+        return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+
 hf = lambda fx, fy: hoehe(fx * M, fy * M)
 T = WB._feldtypen(B); RGB, A2, ST, R, G = WB.bauen(B, {}); S = WB.S
 def art(fx, fy):          # Bodenart aus der feinen Bodenkarte (ohne Brücken-Sonderfall): 1 Fahrbahn, 2 Gehweg, sonst Feldart
@@ -73,12 +78,12 @@ zu = []; stufe = []; n5 = 0
 for g in B['gebaeude']:
     e = g.get('eingang')
     if not e or g['art'] == 'damm': continue
-    n5 += 1; vx, vy = e['x'] + e.get('ax', 0), e['y'] + e.get('ay', 0)
+    n5 += 1; vx, vy = e['x'], e['y']          # das Eingangsfeld selbst (liegt außen vor der Wand); bis 13.11. 17:20 wurde ein Feld weiter geprüft – das zählte Türen in 3 m breiten Lücken als versperrt
     if not (0 <= vx < W and 0 <= vy < H) or int(T[vy, vx]) in (4, 5): zu.append((g['nr'], g['art'], e['x'], e['y'], int(T[vy, vx]) if 0 <= vx < W and 0 <= vy < H else -1))
     d = hf(vx + .5, vy + .5) - g['z_m']
     if abs(d) > 1.0: stufe.append((abs(d), d, g['nr'], g['art'], e['x'], e['y']))
 stufe.sort(reverse=True)
-zeile('P5a', 'Eingänge, vor denen ein Haus oder Wasser liegt', len(zu), n5, ['%s Nr. %s bei %d,%d' % (z[1], z[0], z[2], z[3]) for z in zu], 'Eingängen')
+zeile('P5a', 'Eingänge, deren Eingangsfeld ein Haus oder Wasser ist', len(zu), n5, ['%s Nr. %s bei %d,%d' % (z[1], z[0], z[2], z[3]) for z in zu], 'Eingängen')
 zeile('P5b', 'Eingänge mit mehr als 1 m Stufe zwischen Boden vor der Tür und Fußboden', len(stufe), n5, ['%s Nr. %s bei %d,%d: %+.1f m' % (s[3], s[2], s[4], s[5], s[1]) for s in stufe], 'Eingängen')
 
 # P6 Übergänge: Mitte auf der Fahrbahn, beide Enden auf Gehweg oder Platz (nicht Fahrbahn, Wasser, Haus)
@@ -100,7 +105,7 @@ for e in B['vec']['edges']:
     for a, b in zip(P, P[1:]):
         l = math.dist(a, b)
         if l < .5: continue
-        tx, ty = (b[0] - a[0]) / l, (b[1] - a[1]) / l; mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; o = e['w'] / 2 + e['sw']
+        tx, ty = (b[0] - a[0]) / l, (b[1] - a[1]) / l; mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; o = e['w'] / 2 + e['sw'] - .1   # 30 cm innerhalb der Außenkante (genau auf der Kante endet die Brückenplatte)
         for s_ in (-1, 1):
             n8 += 1; d = hf(mx - ty * o * s_, my + tx * o * s_) - hf(mx, my)
             if abs(d) > 1.5 and int(T[min(H - 1, max(0, int(my)))][min(W - 1, max(0, int(mx)))]) != 9: steil.append((abs(d), d, e['n'] or e['kl'], round(mx), round(my)))

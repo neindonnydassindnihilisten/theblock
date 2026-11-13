@@ -91,7 +91,7 @@ def bauen(B, bruecken_hoch):
         if andere and len(andere) >= strasse_aussen:
             A[j, i] = max(set(andere), key=andere.count); ersetzt += 1
     ST['stufenfelder_ersetzt'] = ersetzt; ST['stufenfelder_geprueft'] = int(kand.sum())
-    # Brückenfelder unter erhöhten Platten: Bodenart des nächsten Feldes, das weder Straße noch Brücke ist
+    # Felder unter erhöhten Platten: Bodenart des nächsten Feldes, das weder Straße noch Brücke ist
     from scipy import ndimage as ndi
     hoch = [(x, y) for pts in bruecken_hoch.values() for x, y, h in pts if h]
     if hoch:
@@ -99,7 +99,7 @@ def bauen(B, bruecken_hoch):
         for (x, y) in hoch:
             i0, i1, j0, j1 = max(int(x) - 8, 0), min(int(x) + 9, W), max(int(y) - 8, 0), min(int(y) + 9, H)
             nah[j0:j1, i0:i1] |= np.hypot(X[j0:j1, i0:i1] + .5 - x, Y[j0:j1, i0:i1] + .5 - y) < 6.5
-        ziel = nah & (T == 9)
+        ziel = nah & np.isin(T, (1, 2, 9))      # seit „Boden formen“ auch Straßenfelder: unter neuen Brücken (Ring Ost) liegt Gelände; Straßen, die darunter durchführen, zeichnen R und G weiter
         _, (jj, ii) = ndi.distance_transform_edt(np.isin(T, (1, 2, 9)), return_indices=True)
         A[ziel] = T[jj[ziel], ii[ziel]]; A[ziel & (A == 5)] = 8
         ST['brueckenfelder_unter_platte'] = int(ziel.sum())

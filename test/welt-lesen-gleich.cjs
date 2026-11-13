@@ -8,5 +8,6 @@ const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
  const r=await p.evaluate(()=>{let s=12345;const zf=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;const out=[];const WX=D.w*D.feld,WZ=D.h*D.feld;
   // Hälfte gleichmäßig, Hälfte an Brücken (dort sind die Fallen)
   for(let k=0;k<20000;k++){let x,z;if(k%2){x=zf()*WX;z=zf()*WZ}else{const B=D.bruecken[k%D.bruecken.length],P=B.p[Math.floor(zf()*B.p.length)];x=P[0]+(zf()-.5)*40;z=P[1]+(zf()-.5)*40}
-   out.push([+x.toFixed(3),+z.toFixed(3),+__hoehe(x,z).toFixed(3),+__boden(x,z).toFixed(3),__feldtyp(x,z),__frei(x,z,.38)?1:0])}return out});
+   x=+x.toFixed(3);z=+z.toFixed(3);   // erst runden, dann rechnen – sonst liegen Punkte an Feldgrenzen im Motor und im Prüfwerkzeug auf verschiedenen Seiten
+   out.push([x,z,+__hoehe(x,z).toFixed(3),+__boden(x,z).toFixed(3),__feldtyp(x,z),__frei(x,z,.38)?1:0])}return out});
  fs.writeFileSync('welt-lesen-motor.json',JSON.stringify(r));console.log('Punkte',r.length);await b.close()})();

@@ -52,7 +52,7 @@ function bodenAbstand(x,z){const s=BF.s,u=Math.min(Math.max(x/FM*s-.5,0),BF.w-1.
 function typ(x,z){if(!BF)return feldtyp(x,z);if(x<0||z<0||x>=WX||z>=WZ)return 0;const a=BF.a[Math.floor(z/FM*BF.s)*BF.w+Math.floor(x/FM*BF.s)];if(a===4)return a;
  const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a}
 const TYPNAME={1:'Fahrbahn',2:'Gehweg',3:'Wiese',4:'Wasser',5:'Haus',8:'Hof',9:'Brücke oder Steg',14:'Sand'};
-const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM,GZ=Float32Array.from(D.gel.z,v=>v/10);
+const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM;let GZ=D.gel.z?Float32Array.from(D.gel.z,v=>v/10):null;   // Höhe je Feld; seit „Boden formen“ (13.11.) als Bild (16 bit in Rot und Grün, Dezimeter + Versatz), gelesen in laden()
 // Höhe an der Stelle (x, z): zwei Dreiecke je Rasterfeld, genau wie das Bodennetz – Füße, Häuser und Kameras fragen nur diese Funktion
 function hoehe(x,z){let u=(x-GS/2)/GS,v=(z-GS/2)/GS;u=Math.min(Math.max(u,0),GW-1.000001);v=Math.min(Math.max(v,0),GH-1.000001);
  const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*GW+i,h00=GZ[k],h10=GZ[k+1],h01=GZ[k+GW],h11=GZ[k+GW+1];return a>=b?h00+a*(h10-h00)+b*(h11-h10):h00+b*(h01-h00)+a*(h11-h01)}
@@ -60,7 +60,7 @@ function hoehe(x,z){let u=(x-GS/2)/GS,v=(z-GS/2)/GS;u=Math.min(Math.max(u,0),GW-
 for(const b of D.bruecken){b.a=1e9;b.b=1e9;b.c=-1e9;b.d=-1e9;for(const q of b.p){b.a=Math.min(b.a,q[0]);b.b=Math.min(b.b,q[1]);b.c=Math.max(b.c,q[0]);b.d=Math.max(b.d,q[1])}}
 function deck(x,z){let bd=1e9,by=null;for(const b of D.bruecken){if(x<b.a-b.hw||x>b.c+b.hw||z<b.b-b.hw||z>b.d+b.hw)continue;const P=b.p;for(let i=0;i<P.length-1;i++){const a=P[i],c=P[i+1],dx=c[0]-a[0],dz=c[1]-a[1],l=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z,d=ex*ex+ez*ez;if(d<b.hw*b.hw&&d<bd){bd=d;by=a[2]+t*(c[2]-a[2])}}}return by}
 // ref = Höhe, auf der die Figur gerade steht: wer unten im Tal läuft, bleibt unten, wer auf der Brücke läuft, bleibt oben
-function bodenY(x,z,ref){const g=hoehe(x,z),t=feldtyp(x,z);if(t===1||t===2||t===9){const y=deck(x,z);if(y!==null&&y>g+.3&&(ref===undefined||ref>=y-1.5))return y}return g}
+function bodenY(x,z,ref){const g=hoehe(x,z),y=deck(x,z);if(y!==null&&y>g+.3&&(ref===undefined||ref>=y-1.5))return y;return g}   // Platte überall, wo sie liegt (seit „Boden formen“ so breit wie die Straße; vorher nur auf Straßenfeldern)
 let steht=undefined;function gang(x,z,r){if(!frei(x,z,r))return false;if(r>.3&&typeof autoImWeg==='function'&&!imAutoFlag()&&!AL&&autoImWeg(x,z,r))return false;   /* der Autolauf (Entwickler-Hilfe) geht durch Autos, sonst blockieren sich Läufer und haltendes Auto */if(steht===undefined)return true;return bodenY(x,z,steht)>=steht-1.5}
 function karrenDa(){return typeof karren!=='undefined'&&karren.length>0}
 function imAutoFlag(){return typeof imAuto!=='undefined'&&!!imAuto}
@@ -113,6 +113,7 @@ function tex2d(img,nah){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,
 // Flächen in schlichten Papierfarben (keine Bilder): ein Bildpunkt je Feld
 
 async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ if(D.gel.png){const im=await bild(D.gel.png),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;GZ=new Float32Array(n);for(let k=0;k<n;k++)GZ[k]=((d[4*k]<<8|d[4*k+1])-D.gel.off)/10}
  await Promise.all(Object.entries(D.tex).map(async([k,v])=>{tex[k]=tex2d(await bild(v))}));
  if(D.kit){for(const[k,v]of Object.entries(D.kit)){const im=await bild(v),c=document.createElement('canvas');c.width=1024;c.height=1024;c.getContext('2d').drawImage(im,0,0,1024,1024);const t=tex2d(c);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);tex['k_'+k]=t}
 }
@@ -128,7 +129,7 @@ function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
 let markB=null;let kitG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
 // Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
-const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
+const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],gelaender:[96,98,100],stuetzmauer:[172,166,156],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
 const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92]};
 function dreiecken(P){const n=P.length,idx=[...P.keys()],out=[];let fl=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];fl+=a[0]*b[1]-b[0]*a[1]}const s=fl>0?1:-1;let wache=0;
  while(idx.length>3&&wache++<500){let ok=false;for(let i=0;i<idx.length;i++){const a=P[idx[(i+idx.length-1)%idx.length]],b=P[idx[i]],c=P[idx[(i+1)%idx.length]];

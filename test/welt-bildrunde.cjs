@@ -5,14 +5,15 @@
 const { chromium } = require('playwright'); const fs=require('fs'), path=require('path');
 const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
 const NAMEN=['Bahnhofsvorplatz (Start)','Tor am Kesselhaus','Viertel Platte','Viertel Mitte','Viertel Ostkreuz','Viertel Kanalviertel','Viertel Feld','Viertel Hafen','Viertel Werk',
- 'Test: auf Brücke Ring','Test: auf Brücke Kaistraße (West)','Test: auf Brücke Kaistraße (Ost)','Test: auf Brücke Schräge','Test: auf Brücke Kanalbrücke','Test: unter der Ringbrücke',
+ 'Test: auf Brücke Ring (West)','Test: auf Brücke Kaistraße (West)','Test: auf Brücke Kaistraße (Ost)','Test: auf Brücke Schräge','Test: auf Brücke Kanalbrücke','Test: unter der Ringbrücke',
  'Test: Durchfahrt Westachse','Test: Durchfahrt Achse','Test: Durchfahrt Wallstraße','Test: unter der Hochbahn',
  'Rathaus','Tankstelle','Klinik','Polizeiwache','Hochbahn Fischmarkt','Hochbahn Anleger','Hochbahn Wall','Hochbahn Ostkreuz','Hochbahn Platte Ost','Hochbahn Platte Mitte','Hochbahn Platte West'];
 // [Name, Feld x, Feld y, Blick (0 = Norden, π/2 = Osten)]
 const FELDER=[['Ring Ost, Talkante',655,30.5,1.571],['Ring Ost, im Tal',700,31,-1.571],['Ring West, Brückenende',205,30.5,-1.571],['Hang, Wohnstraße quer',166.3,226,3.1416],['Hang, Wohnstraße Süd',165.6,262,0],
  ['Hangstraße',188,328,0.6],['Schräge, Rampe',148,316.5,-1.2],['Kanal, Ufer Süd',150,440,3.1416],['Kanalbrücke, Ende',143,422,-1.571],['Kai, Hafenstraße',642,582,-1.571],['Strom, Kaikante',380,628,3.1416],
  ['Werk, Mauer Südwest',226,293,0.9],['Werk, im Gelände',300,270,1.571],['Skaterplatz',203,520,0],['Bolzplatz Platte',624,162,0],['Parkplatz Platte',370,158,0],['Festplatz',451,392,0],['Kanaltal Nord, Ufer',156,175,-1.571],
- ['Westpark',252,255,1.571],['Ostpark',380,255,-1.571],['Werk, Tor von innen',318,280,3.1416]];   // seit Kartenrunde 3 (neu hinten angehängt, damit die Nummern der älteren Runden gleich bleiben)
+ ['Westpark',252,255,1.571],['Ostpark',380,255,-1.571],['Werk, Tor von innen',318,280,3.1416],
+ ['Ring Ost, auf der neuen Brücke',715,28,1.571],['Ring Ost, unter der neuen Brücke',715,48,0],['Wallstraße, Hang',672,160,0],['Westachse, Unterführung',226,200,0]];   // seit „Boden formen“ Lieferung 1   // seit Kartenrunde 3 (neu hinten angehängt, damit die Nummern der älteren Runden gleich bleiben)
 const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const f=[];
  const p=await b.newPage({viewport:{width:900,height:560}});p.on('pageerror',e=>f.push(e.message));

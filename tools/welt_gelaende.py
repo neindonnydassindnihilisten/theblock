@@ -1,0 +1,121 @@
+# THE BLOCK – Boden formen (Bauzettel „Boden formen“, Lieferung 1: Punkte 1–4; Okay 13.11.2026, 17:05 „Los“).
+# Aus dem rohen Gelände der Karte (Höhe je Feld, art/karte2/hoehe.npy) und den Höhenprofilen der Straßen (netz.kanten[].z) entsteht der Boden der Welt:
+#   1. Höhe je Feld (Punkt in der Feldmitte) statt alle 4 Felder.
+#   2. Unter Fahrbahn und Gehweg gilt das Profil der Straße: längs wie in der Karte, quer waagerecht.
+#   3. Wo das Profil hoch über dem Gelände liegt (mehr als BRUECKE_AB) oder über Wasser und Brückenfeldern, wird die Straße Brücke (Platte in voller Breite).
+#      Das gilt für jede Straße – so wird auch der Ring im Osten zur Brücke.
+#   4. Daneben läuft der Boden als Böschung (höchstens 1 : BOESCHUNG) ins Gelände aus; wo zwei feste Höhen zu nah beieinander liegen (Straße neben Wasser,
+#      Straße neben Straße auf anderer Höhe), entsteht eine Stützmauer.
+# Wasser und alles andere, was nicht an einer Straße liegt, bleibt in dieser Lieferung roh (Wasser waagerecht, Plätze, Türen: Lieferung 2).
+import math
+import numpy as np
+from scipy import ndimage as ndi
+
+BRUECKE_AB = 4.0        # m: Profil so hoch über dem Gelände → Platte statt Damm
+BRUECKE_MIN = 5         # Punkte (je 3 m): kürzere hohe Stücke werden Damm
+BOESCHUNG = 0.6         # höchstes Gefälle neben der Straße (1 : 1,67)
+STUETZ_AB = 0.67        # Gefälle zwischen zwei Nachbarfeldern, ab dem eine Stützmauer steht (1 : 1,5)
+
+
+def _punkte(e, k, M):
+    """Punkte alle 3 m entlang der Straßenlinie (Meter) mit Höhe aus dem Profil (wie bisher in welt_bau.py für die Brücken)."""
+    P = [(q[0] * M, q[1] * M) for q in e['p']]; ds = [0.0] + [math.dist(P[i - 1], P[i]) for i in range(1, len(P))]; L = sum(ds); zs = k['z']
+    n = max(2, int(L / 3.0) + 1); out = []
+    for j in range(n):
+        s = L * j / (n - 1); acc = 0.0
+        for i in range(1, len(P)):
+            if acc + ds[i] >= s - 1e-6 or i == len(P) - 1:
+                f = min(max((s - acc) / (ds[i] or 1), 0), 1); x = P[i - 1][0] + f * (P[i][0] - P[i - 1][0]); z = P[i - 1][1] + f * (P[i][1] - P[i - 1][1])
+                tx, tz = (P[i][0] - P[i - 1][0]) / (ds[i] or 1), (P[i][1] - P[i - 1][1]) / (ds[i] or 1); break
+            acc += ds[i]
+        u = s / L * (len(zs) - 1); i0 = min(int(u), len(zs) - 2); y = zs[i0] + (u - i0) * (zs[i0 + 1] - zs[i0]); out.append((x, z, float(y), tx, tz))
+    return out
+
+
+def formen(B, roh, M):
+    """roh: Höhe je Feld (H × W, Meter). Liefert Boden (H × W), Brücken [dict(kante, n, hw, p=[[x,z,y]], hoch=[bool])], Stützmauern [((x0,z0),(x1,z1),oben,unten)], Zahlen."""
+    H, W = roh.shape; T = np.zeros(W * H, np.uint8); i = 0
+    for k in range(0, len(B['t']), 2): T[i:i + B['t'][k + 1]] = B['t'][k]; i += B['t'][k + 1]
+    T = T.reshape(H, W)
+    fest = np.zeros((H, W), bool); hfest = np.zeros((H, W), np.float64); dbest = np.full((H, W), np.inf); unter = np.zeros((H, W), bool)
+    E = B['vec']['edges']; BR = []; st = dict(bruecken=0, bruecken_neu=[], felder_strasse=0)
+    def roh_an(x, z):
+        return float(roh[min(H - 1, max(0, int(z / M))), min(W - 1, max(0, int(x / M)))])
+    def typ_an(x, z):
+        fx, fz = int(x / M), int(z / M); return int(T[fz, fx]) if 0 <= fx < W and 0 <= fz < H else 0
+    for k in B['netz']['kanten']:
+        e = E[k['id']]
+        if not k.get('z') or len(k['z']) < 2: continue
+        pts = _punkte(e, k, M); hb = (e['w'] / 2 + e['sw']) * M            # halbe Breite in Metern (Fahrbahn + Gehweg)
+        # Brückenstücke: Profil hoch über dem Gelände, oder Wasser bzw. Brückenfeld der Karte unter der Mitte
+        hoch = np.array([(y - roh_an(x, z) > BRUECKE_AB) or typ_an(x, z) in (4, 9) for x, z, y, _, _ in pts])
+        if k.get('ebene') == 'unterfuehrung': hoch[:] = False
+        lab, n = ndi.label(hoch)
+        for s_ in range(1, n + 1):                                   # zu kurze hohe Stücke ohne Wasser werden Damm
+            idx = np.nonzero(lab == s_)[0]
+            if len(idx) < BRUECKE_MIN and not any(typ_an(pts[j][0], pts[j][1]) in (4, 9) for j in idx): hoch[idx] = False
+        if hoch.any():
+            BR.append(dict(kante=k['id'], n=k['n'] or k['kl'], hw=round(hb, 2), p=[[round(x, 2), round(z, 2), round(y, 2)] for x, z, y, _, _ in pts], hoch=[bool(h) for h in hoch]))
+            if k.get('ebene') != 'bruecke': st['bruecken_neu'].append(k['n'] or k['kl'])
+        # Felder unter Fahrbahn und Gehweg auf das Profil setzen (nicht unter den hohen Stücken – dort liegt der Boden darunter)
+        for j in range(len(pts) - 1):
+            if hoch[j] and hoch[j + 1]:                                 # unter der Platte: merken, damit dort keine Straßenfläche nachgezogen wird
+                (xa, za, *_), (xb, zb, *_) = pts[j], pts[j + 1]
+                for f in (0, .5, 1):
+                    cx_, cz_ = xa + (xb - xa) * f, za + (zb - za) * f; r_ = int(hb / M) + 2; ci, cj = int(cx_ / M), int(cz_ / M)
+                    yy, xx = np.mgrid[max(cj - r_, 0):min(cj + r_ + 1, H), max(ci - r_, 0):min(ci + r_ + 1, W)]
+                    unter[yy[np.hypot((xx + .5) * M - cx_, (yy + .5) * M - cz_) <= hb + M], xx[np.hypot((xx + .5) * M - cx_, (yy + .5) * M - cz_) <= hb + M]] = True
+                continue
+            (x0, z0, y0, tx, tz), (x1, z1, y1, _, _) = pts[j], pts[j + 1]
+            r = hb + .75 * M
+            i0, i1 = max(int((min(x0, x1) - r) / M), 0), min(int((max(x0, x1) + r) / M) + 1, W)
+            j0, j1 = max(int((min(z0, z1) - r) / M), 0), min(int((max(z0, z1) + r) / M) + 1, H)
+            if i0 >= i1 or j0 >= j1: continue
+            yy, xx = np.mgrid[j0:j1, i0:i1]; cx = (xx + .5) * M; cz = (yy + .5) * M
+            dx, dz = x1 - x0, z1 - z0; l2 = dx * dx + dz * dz or 1; t_roh = ((cx - x0) * dx + (cz - z0) * dz) / l2; t = np.clip(t_roh, 0, 1)
+            d = np.hypot(x0 + t * dx - cx, z0 + t * dz - cz); y = y0 + t * (y1 - y0)
+            m = (d <= hb + .75 * M - .01) & (d < dbest[j0:j1, i0:i1]) & (T[j0:j1, i0:i1] != 4)
+            if hoch[max(0, j - 8):j + 10].any(): m &= (t_roh >= 0) & (t_roh <= 1)   # nahe einer Platte: nicht über die Stückenden hinaus (sonst liegt unter dem Brückenanfang ein Damm auf der Höhe von davor)
+            # Übergangsstück (ein Ende hoch): Boden folgt dem Profil ganz bis zum hohen Ende – dort beginnt die Platte auf derselben Höhe (keine Stufe)
+            hfest[j0:j1, i0:i1][m] = y[m]; dbest[j0:j1, i0:i1][m] = d[m]; fest[j0:j1, i0:i1][m] = True
+    # Straßenfelder der Karte, die das Band der Linie nicht erreicht (Gehweg im Feldraster breiter als die Linie): Höhe des nächsten Straßenfeldes
+    rest = np.isin(T, (1, 2, 9)) & ~fest & ~unter
+    if rest.any():
+        _, (jj, ii) = ndi.distance_transform_edt(~fest, return_indices=True)
+        nah = rest & (np.hypot(jj - np.mgrid[0:H, 0:W][0], ii - np.mgrid[0:H, 0:W][1]) <= 3)
+        hfest[nah] = hfest[jj[nah], ii[nah]]; fest |= nah; st['strassenfelder_nachgezogen'] = int(nah.sum())
+    # Bankett: ein Feld rund um die Straße auf derselben Höhe – sonst steigt die äußere Hälfte des letzten Gehwegfeldes schon in die Böschung (Dreiecke zwischen den Feldmitten)
+    ring = ndi.binary_dilation(fest, structure=np.ones((3, 3), bool)) & ~fest & ~unter & (T != 4)
+    if ring.any():
+        _, (jj, ii) = ndi.distance_transform_edt(~fest, return_indices=True)
+        hfest[ring] = hfest[jj[ring], ii[ring]]; fest |= ring; st['bankett_felder'] = int(ring.sum())
+    st['felder_strasse'] = int(fest.sum())
+    # Wasser bleibt in dieser Lieferung roh und fest (sonst würde eine Böschung es anheben)
+    wasser = (T == 4) & ~fest; hfest[wasser] = roh[wasser]; fest |= wasser
+    # Böschungen: jedes freie Feld höchstens BOESCHUNG steil zu jedem festen Feld; sonst bleibt das rohe Gelände
+    INF = 1e9; lo = np.where(fest, hfest, -INF); hi = np.where(fest, hfest, INF)
+    nb = [(-1, 0, M), (1, 0, M), (0, -1, M), (0, 1, M), (-1, -1, M * 1.4142), (-1, 1, M * 1.4142), (1, -1, M * 1.4142), (1, 1, M * 1.4142)]
+    def schieb(A, dj, di, fuell):
+        out = np.full_like(A, fuell); sj = slice(max(dj, 0), H + min(dj, 0)); si = slice(max(di, 0), W + min(di, 0))
+        tj = slice(max(-dj, 0), H + min(-dj, 0)); ti = slice(max(-di, 0), W + min(-di, 0)); out[sj, si] = A[tj, ti]; return out
+    for it in range(60):
+        lo2, hi2 = lo.copy(), hi.copy()
+        for dj, di, d in nb:
+            lo2 = np.maximum(lo2, schieb(lo, dj, di, -INF) - BOESCHUNG * d); hi2 = np.minimum(hi2, schieb(hi, dj, di, INF) + BOESCHUNG * d)
+        lo2[fest] = hfest[fest]; hi2[fest] = hfest[fest]
+        if np.array_equal(lo2, lo) and np.array_equal(hi2, hi): break
+        lo, hi = lo2, hi2
+    boden = np.where(fest, hfest, np.clip(roh, lo, np.maximum(lo, hi)))
+    st['boeschung_iter'] = it + 1; st['geaendert_felder'] = int((np.abs(boden - roh) > .05).sum()); st['geaendert_max_m'] = round(float(np.abs(boden - roh).max()), 2)
+    # Stützmauern: zwischen zwei Nachbarfeldern, die zu steil zueinander liegen (feste Höhen, die die Böschung nicht ausgleichen kann)
+    mauern = []
+    for dj, di in ((0, 1), (1, 0)):
+        a = boden[:H - dj, :W - di]; b = boden[dj:, di:]; steil = np.abs(a - b) > STUETZ_AB * M
+        steil &= ~((T[:H - dj, :W - di] == 4) & (T[dj:, di:] == 4))
+        for j, i in zip(*np.nonzero(steil)):
+            # Mauer auf der Grenze zwischen den Feldern, Länge ein Feld
+            if di: x0 = x1 = (i + 1) * M; z0, z1 = j * M, (j + 1) * M
+            else: z0 = z1 = (j + 1) * M; x0, x1 = i * M, (i + 1) * M
+            mauern.append(((x0, z0), (x1, z1), float(max(a[j, i], b[j, i])), float(min(a[j, i], b[j, i]))))
+    st['stuetzmauer_stuecke'] = len(mauern); st['bruecken'] = len(BR)
+    return boden.astype(np.float32), BR, mauern, st

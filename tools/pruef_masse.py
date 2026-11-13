@@ -33,15 +33,17 @@ zeile('M1', 'Häuser: da, Umriss, Höhe, Fußboden wie in der Karte', '%d Häuse
 dm = [h for h in D['haus'] if h['nr'] < 100000 and A[h['a']] == 'damm']; runter = [h['nr'] for h in dm if h['h'] + .05 < G[h['nr']]['hoehe_m']]
 zeile('M1b', 'Fernbahn-Damm: Stücke nur angehoben, nie niedriger als in der Karte', '%d Stücke' % len(dm), '%d niedriger' % len(runter), not runter)
 
-# M2 Straßenbrücken: Platte so breit wie Fahrbahn und Gehweg der Karte
+# M2 Straßenbrücken: Platte so breit wie Fahrbahn und Gehweg der Straße, auf der sie liegt (Straße = nächste Linie der Karte zur Mitte der Platte)
 br = []
-for k in B['netz']['kanten']:
-    if k.get('ebene') != 'bruecke': continue
-    e = B['vec']['edges'][k['id']]; soll = (e['w'] + 2 * e['sw']) * M
-    ist = next((b['hw'] * 2 for b in D['bruecken'] if b['n'] == k['n'] and abs(b['p'][0][0] - e['p'][0][0] * M) + abs(b['p'][0][1] - e['p'][0][1] * M) < 1), None)
-    br.append((k['n'], soll, ist))
-zeile('M2', 'Straßenbrücken: Breite der Platte = Fahrbahn + Gehwege', ', '.join('%s %.0f m' % (n, s) for n, s, i in br), ', '.join('%s %.1f m' % (n, i or 0) for n, s, i in br),
-      all(i is not None and abs(i - s) < .5 for n, s, i in br))
+for b_ in D['bruecken']:
+    P = b_['p']; mx, mz = P[len(P) // 2][0] / M, P[len(P) // 2][1] / M; best = (1e9, None)
+    for e in B['vec']['edges']:
+        for p0, p1 in zip(e['p'], e['p'][1:]):
+            dx, dz = p1[0] - p0[0], p1[1] - p0[1]; l2 = dx * dx + dz * dz or 1; t = max(0, min(1, ((mx - p0[0]) * dx + (mz - p0[1]) * dz) / l2)); d = math.hypot(p0[0] + t * dx - mx, p0[1] + t * dz - mz)
+            if d < best[0]: best = (d, e)
+    br.append((b_['n'], (best[1]['w'] + 2 * best[1]['sw']) * M, b_['hw'] * 2))
+zeile('M2', 'Straßenbrücken: Breite der Platte = Fahrbahn + Gehwege', ', '.join('%s %.0f m' % (n, s_) for n, s_, i in br), ', '.join('%s %.1f m' % (n, i) for n, s_, i in br),
+      bool(br) and all(abs(i - s_) < .5 for n, s_, i in br))
 
 # M3 Straßen im Boden: gezeichnete Fahrbahn- und Gehwegbreite quer zu jeder Straße (Mitte jedes Abschnitts) wie in der Karte
 bb = D['boden']; im = np.array(Image.open(io.BytesIO(base64.b64decode(bb['src'].split(',', 1)[1]))).convert('RGB')).astype(np.float32); BS, K = bb['s'], bb['k']
@@ -111,7 +113,7 @@ zeile('M7', 'Übergänge: Zebra ohne Ampel, Furt mit Ampel', '%d Zebra, %d Furt'
       zebra == sum(1 for u in U if not u['ampel']) and furt == sum(1 for u in U if u['ampel']))
 # M8 Wasser: jedes Wasserfeld der Karte ist in der Welt Wasser (Bodenart)
 T2 = np.repeat(np.repeat(W.T, BS, 0), BS, 1); wb = im[:, :, 2] == 4
-anders = int((wb != (T2 == 4)).sum()); unter_bruecke = int((wb & (T2 == 9)).sum())
+anders = int((wb != (T2 == 4)).sum()); unter_bruecke = int((wb & np.isin(T2, (1, 2, 9))).sum())     # unter hohen Platten zeigt der Boden, was darunter liegt (seit „Boden formen“ auch unter neuen Brücken auf Straßenfeldern)
 zeile('M8', 'Wasser: jedes Wasserfeld der Karte ist Wasser; dazu nur Brückenfelder unter hohen Platten', '%d Bildpunkte, Rest nur unter Brücken' % int((T2 == 4).sum()),
       '%d anders, davon %d Wasser unter Brücken' % (anders, unter_bruecke), anders == unter_bruecke)
 json.dump(dict(datei=DATEI, falsch=FEHLER, ergebnis=ERG), open(ORD + '/pruef-masse.json', 'w'), ensure_ascii=False, indent=1)

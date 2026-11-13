@@ -9,9 +9,10 @@
 import json, sys, os, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 import numpy as np
+sys.path.insert(0, 'tools')
 DATEI = sys.argv[1] if len(sys.argv) > 1 else 'dist/der-block-rohbau.html'; ORD = sys.argv[2] if len(sys.argv) > 2 else 'art/karte2'
 s = open(DATEI).read(); D, _ = json.JSONDecoder().raw_decode(s[s.index('const D=') + 8:]); SN = json.load(open(ORD + '/spurnetz.json')); KB = json.load(open(ORD + '/block.json'))
-FM = D['feld']; W, H = D['w'], D['h']; G = D['gel']; GW, GH, GS = G['w'], G['h'], G['r'] * FM; GZ = np.array(G['z'], np.float32).reshape(GH, GW) / 10
+FM = D['feld']; W, H = D['w'], D['h']; G = D['gel']; GW, GH, GS = G['w'], G['h'], G['r'] * FM; GZ = __import__('welt_lesen').gel_z(G)
 T = np.zeros(W * H, np.uint8); i = 0
 for k in range(0, len(D['t']), 2): T[i:i + D['t'][k + 1]] = D['t'][k]; i += D['t'][k + 1]
 T = T.reshape(H, W)
@@ -32,7 +33,8 @@ def deck(x, z):                         # wie im Motor
             a, c = P[i], P[i + 1]; dx, dz = c[0] - a[0], c[1] - a[1]; l = dx * dx + dz * dz or 1; t = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l)); d = (a[0] + t * dx - x) ** 2 + (a[1] + t * dz - z) ** 2
             if d < hw * hw and d < bd: bd = d; by = a[2] + t * (c[2] - a[2]); wer = b['n']
     return by, wer
-ARTEN = D['arten']; OBEN = ('bruecke', 'bahnbruecke', 'hochbahn', 'bahnsteig', 'stationsdach')
+BR_KANTEN = {b.get('k') for b in D['bruecken'] if b.get('k') is not None}
+ARTEN = D['arten']; OBEN = ('bruecke', 'bahnbruecke', 'hochbahn', 'bahnsteig', 'stationsdach', 'gelaender')
 def unterkante(h, x, z):                # Unterkante eines Körpers an der Stelle (mit Scherung der Brückenstücke)
     y = h['z']
     if h.get('sh'):
@@ -58,18 +60,19 @@ def zeile(nr, was, wert, bsp=()): ERG[nr] = dict(was=was, wert=wert, bsp=list(bs
 # ---- K1 lichte Höhe und K4 Verkehr unter Brücken
 licht = {}; gehoben = []; n1 = 0
 for r in SN['richtungen']:
-    ka = KA.get(r['kante'], {}); eigen_bruecke = ka.get('ebene') == 'bruecke'
+    ka = KA.get(r['kante'], {}); eigen_bruecke = ka.get('ebene') == 'bruecke' or r['kante'] in BR_KANTEN
     for q in r['p'][::2]:
         x, z = q[0] * FM, q[1] * FM
         if not (0 <= x < W * FM and 0 <= z < H * FM): continue
         n1 += 1; g = hoehe(x, z); dk, wer = deck(x, z); auf_deck = dk is not None and dk > g + .3
         boden = dk if (auf_deck and eigen_bruecke) else g
-        if auf_deck and not eigen_bruecke and feldtyp(x, z) in (1, 2, 9): gehoben.append((r.get('n', ''), round(q[0]), round(q[1]), wer, round(dk - g, 1)))
+        if auf_deck and not eigen_bruecke: gehoben.append((r.get('n', ''), round(q[0]), round(q[1]), wer, round(dk - g, 1)))
         for h in gitter.get((int(x // ZELLE), int(z // ZELLE)), ()):
             a_, b_, c_, d_ = h['bb']
             if x < a_ or x > c_ or z < b_ or z > d_ or not drin(h['p'], x, z): continue
             l = unterkante(h, x, z) - boden
             if l < .6: continue                                   # das ist die eigene Platte unter den Rädern
+            if eigen_bruecke and ARTEN[h['a']] in ('bruecke', 'gelaender'): continue   # Teile der eigenen Brücke (Übergang: Platte noch dicht über dem Boden)
             key = (ARTEN[h['a']], r.get('n', '') or ka.get('kl', ''))
             if key not in licht or l < licht[key][0]: licht[key] = (l, round(q[0]), round(q[1]))
 eng = sorted([(v[0], k, v[1], v[2]) for k, v in licht.items()])
@@ -94,6 +97,7 @@ schwebt.sort(reverse=True); versinkt.sort(reverse=True)
 zeile('K2', 'Körper auf dem Boden (%d geprüft, %d hängen gewollt)' % (n2, haengt), 'schwebt: %d · ragt weniger als 0,5 m aus dem Boden: %d' % (len(schwebt), len(versinkt)),
       ['schwebt %.2f m: %s Nr. %s bei %d,%d' % s_ for s_ in schwebt[:4]] + ['versinkt (Boden %.2f m über der Oberkante): %s Nr. %s bei %d,%d' % (v[0] + .5 - .5, v[1], v[2], v[3], v[4]) for v in versinkt[:4]])
 
+SPERR = __import__('welt_lesen').Welt(D); SPERR.sperrraster(.5, .1)
 # ---- K3 Böschungen: Gefälle zwischen Nachbarpunkten des Höhenrasters, abseits von Fahrbahn, Gehweg, Brücke, Wasser
 st = []; 
 for dj, di in ((0, 1), (1, 0)):
@@ -102,6 +106,7 @@ for dj, di in ((0, 1), (1, 0)):
     for j, i in zip(jj, ii):
         x0, z0, x1, z1 = (i + .5) * GS, (j + .5) * GS, (i + di + .5) * GS, (j + dj + .5) * GS
         if feldtyp(x0, z0) in (1, 2, 9, 4) or feldtyp(x1, z1) in (1, 2, 9, 4): continue
+        if SPERR is not None and SPERR.gesperrt(np.array([(x0 + x1) / 2]), np.array([(z0 + z1) / 2]))[0]: continue     # Stützmauer oder Haus dazwischen
         st.append((float(pct[j, i]), round(x0 / FM), round(z0 / FM), float(abs(b[j, i] - a[j, i]))))
 p = np.array([s_[0] for s_ in st]); st.sort(reverse=True)
 zeile('K3', 'Böschungen abseits der Straßen (Raster %.0f m, %d Nachbarpaare)' % (GS, len(st)), 'Median %.1f %% · 99 %% unter %.0f %% · größte %.0f %% · über 67 %% (1 : 1,5): %d · über 100 %%: %d · größter Höhensprung %.1f m' % (

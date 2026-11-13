@@ -1,4 +1,4 @@
-# THE BLOCK – Bauzettel: Boden formen (13.11.2026, 15:08) – Okay 15:16 (Sprache: „Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind“); Lieferung 0 fertig, Bau wartet auf deinen Blick auf die Probe
+# THE BLOCK – Bauzettel: Boden formen (13.11.2026, 15:08) – Lieferung 1 gebaut 13.11., 17:41 (Abschnitt 10); Okay 15:16 (Sprache: „Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind“); Lieferung 0 fertig, Bau wartet auf deinen Blick auf die Probe
 
 Anlass: Höhenprüfung und Suchlauf (`systemcheck.md`, Abschnitte 8 und 9), Auftrag 15:06 („1. Ja“). **Nichts davon ist gebaut.**
 Der erste Bauzettel nach der Regel „Erst messen, dann bauen“ (13.11., 14:42): Abschnitt 3 nennt die Werkzeuge, die **vor** dem Bau stehen müssen.
@@ -109,3 +109,30 @@ Okay → **Lieferung 0:** die fehlenden Werkzeuge, Ausgangswerte, Bildrunde „v
 **Kartenrunde 3** (Grundstück halb, Westpark, Ostpark, Mauer 3,5 m) ist mit diesen Werkzeugen gebaut und gemessen – Bildrunde vorher (`entwurf14-vorher`) und nachher (`entwurf15`) mit Vergleichsblättern.
 
 **Blick auf die Probe (13.11., 16:24):** „Kein Unterschied“ – auf dem Rechner des Projektinhabers zeigen heutige Welt und Probe beide 60 Bilder/s, 16,7 ms (Bildschirmfoto, Gehweg vor dem Werk-Tor). Einschränkung: 60 ist die Grenze des Bildschirms (Bildwiederholrate); wie viel Luft darunter bleibt, zeigt die Anzeige nicht. Für den Bau heißt das: Das feine Gelände ist auf diesem Rechner tragbar. **Ziele für B9 noch nicht bestätigt.**
+
+## 10. Ergebnis Lieferung 1 (13.11., 17:41; Okay 17:05 „Los“) – Straßen, Brücken, Ring
+**Gebaut:** `tools/welt_gelaende.py` (neu: Boden formen), `tools/welt_bau.py` (Höhe je Feld als Bild, Brücken aus dem geformten Boden in voller Breite mit Geländer, Stützmauern, lichte Höhe der Fernbahn über der ganzen Fläche), `tools/welt_motor.html` (Höhe aus dem Bild; Brückenplatte überall, wo sie liegt), `tools/welt_boden.py` (unter neuen Brücken Gelände statt Straße).
+
+**Wie:** Höhe je Feld (Punkt in der Feldmitte – damit ist auch der Versatz um ein halbes Feld weg). Fahrbahn, Gehweg und ein Feld Bankett folgen dem Profil der Karte, quer waagerecht. Wo das Profil mehr als 4 m über dem Gelände liegt oder über Wasser, wird die Straße Brücke – so wurde der Ring im Osten (225 m) zur sechsten Brücke. Die Platte beginnt genau dort, wo der Boden aufhört, dem Profil zu folgen. Daneben Böschungen höchstens 1 : 1,67; wo das nicht reicht, 82 Stücke Stützmauer (Krone 1 m über der höheren Seite). 422 Geländerstücke.
+
+| Messung | vorher | nachher | Ziel |
+|---|---|---|---|
+| B1 Boden gegen Profil | größte 27,9 m, 1,3 % über 1 m | größte 0,09 m, Median 2 cm | 99 % unter 15 cm ✔ |
+| B2 Querneigung | größte 20,5 %, 0,7 % über 10 % | größte 4,0 %, 95 % unter 1,3 % | keine über 6 % ✔ |
+| B3 Knick längs | 48 Prozentpunkte | 9,1 (eine Wohnstraße, Profil der Karte) | keiner über 8 – **knapp verfehlt** |
+| B4/B5 Brückenenden, Ring | 12 Stufen, Ring stürzt 28 m | Sturzkarte C: 1 Schritt (0,3 m) | ✔ |
+| Sturzkarte A Sturz | 270 Schritte | 5 (3 Stellen, je 1 m, am Kanal bei 135,290) | |
+| Sturzkarte B Stufe auf Straße (über 23 %) | 11.094* | 287 an 53 Stellen (meist Damm-Durchlässe und Hangstraßen nahe 22 %) | |
+| Sturzkarte D Brückenrand ohne Geländer | 0 (Brücken zu schmal) | 0 | ✔ |
+| K1 lichte Höhe | 4,0 m (Fernbahn über Westachse) | 4,9 m | 4,7 m ✔ |
+| K5 / M2 Brückenbreite | 12 m statt 29–37 m | volle Breite, 0 Proben neben der Platte | ✔ |
+| K2 Körper | 0 schweben | 0 schweben | ✔ |
+| K4 Autos unter Brücken | 0 | 0 | ✔ |
+| Maßvergleich | 12 von 13 | 13 von 13 | ✔ |
+| Spieldatei | 6,83 MB | 6,89 MB (Höhe als Bild, 99 KB) | ✔ |
+*vorher zählte B auch Höfe und Plätze; jetzt eigene Art F.
+
+**Tests:** 10 von 10 – 8 im Sammellauf, die beiden Autolauf-Tests nach einer Änderung an den Tests einzeln wiederholt: alle vier Läufe kommen an (57 s und 67 s), alle 123.793 Fahrbahn-, Gehweg- und Brückenfelder frei. Autos auf der Fahrbahn 99,9 %, Passanten 0 auf der Fahrbahn, 0 im Haus. Dabei Fehler F29 gefunden: Der Sammellauf hatte nicht angekommene Autoläufe als „ok“ gezählt – behoben.
+
+**Was das feinere Gelände sichtbar gemacht hat (Lieferung 2, nicht behoben):** Wasser liegt in 5 von 6 Gewässern schief, im Kanaltal bis 7,7 m (im groben Raster sah es nach 1,7 m aus); 157 statt 111 Eingänge mit über 1 m Stufe; 11 Häuser, an denen der Boden über 1 m über dem Fußboden liegt (Damm neben der Straße); 10 statt 8 unebene Plätze; Sturzkarte F: Höfe und Plätze am Hang (232 Stellen, z. B. ein 228 m langer Hof bei 672,152 – das ist die Karte).
+**Kleinigkeiten der Karte:** Die „3 versperrten Eingänge“ waren ein Messfehler meiner Prüfung (sie prüfte ein Feld zu weit; die Türen gehen in 3 m breite Durchgänge) – berichtigt, 0. Das Haus auf dem Gehweg: die Bodenkarte malt 14 m² Gehweg unter ein Haus, unsichtbar, kein Fehler im Spiel. Offen: 1 Übergang endet auf der Fahrbahn (240,352) – nächste Kartenrunde.

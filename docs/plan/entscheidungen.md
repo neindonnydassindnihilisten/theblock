@@ -869,3 +869,10 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 
 - „Alter, wie lange sollen wir noch 1 stunde jeweils nach einzelnen Fehlern suchen? … was wenn wir bauen und danach noch mehr Fehler aus der aktuellen Version finden? Ich dachte wir haben tausend tools gebaut die alles messen können, was fehlt denn noch?“ – „Dann schreibe bitte jetzt alle nötigen Prüfungen.“ (Auf „Mit Fable?“: Empfehlung, nicht am Modell, sondern an der Methode anzusetzen.)
 - Gebaut: Sturzkarte (`pruef_sturz.py`, jeder Schritt in der ganzen Welt), Maßvergleich (`pruef_masse.py`, jedes Bauwerk gegen die Karte), gemeinsame Grundlage `welt_lesen.py` mit Selbsttest gegen den Motor; alles im Sammellauf. Katalog und erster Lauf: `pruefungen.md`. Neu gefunden: Wallstraße und Westachse in der Welt auf langen Stücken bis 33 % steil.
+
+## 13.11., 17:05 – „Los“ für Boden formen, Lieferung 1
+
+- Gebaut (Ergebnis `bauzettel-boden-formen.md` Abschnitt 10): Höhe je Feld; Straßen folgen dem Profil der Karte, quer waagerecht; jede Straße, die mehr als 4 m über dem Gelände oder über Wasser liegt, wird Brücke (dadurch Ring Ost als sechste Brücke); Brücken in voller Breite mit Geländer; Böschungen und 82 Stücke Stützmauer; Fernbahn über der Westachse 4,9 m statt 4,0 m. Alle Prüfungen vorher und nachher, Bildrunde vorher/nachher (`art/welt/pruef/bildrunde/boden-formen-1`).
+- Motor: Die Brückenplatte gilt jetzt überall, wo sie liegt (vorher nur auf Straßenfeldern – an den Rändern der breiten Platte wäre man sonst durchgefallen).
+- Die „Kleinigkeiten der Karte“: 3 versperrte Eingänge waren ein Messfehler der Prüfung; das Haus auf dem Gehweg ist nur Bodenfarbe unter dem Haus. Offen: 1 Übergang (nächste Kartenrunde).
+- Sichtbar geworden, für Lieferung 2: Wasser im feinen Raster stärker schief, mehr Eingänge mit Stufe, 11 Häuser mit Boden über dem Fußboden.
