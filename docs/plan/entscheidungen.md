@@ -759,3 +759,9 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Entwurf 13 gesperrt** nach voller Verkehrsmessung ohne Fehler. Der Editor arbeitet weiter; Änderungen werden Entwurf 14.
 - **Stand in git**, Schritt für Schritt; dazu ein kleines Sicherungspaket.
 - **Gebaut:** Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Fahren, Verkehr in der Welt, Passanten als Platzhalter. Alles in `bauzettel-nacht.md`, der Plan in `fahrplan.md`.
+
+## 13.11., 10:11 – Erster Blick auf die Welt, Systemcheck
+
+- Welt läuft beim Projektinhaber stabil. **Welt-Kit: zum Testen passt es**, „bisschen mehr wäre toll, aber jetzt schauen wir erstmal“ – keine weiteren Varianten vorerst.
+- Es stören: große offene Flächen, kein erkennbarer Bahnhof, leicht stufige Straßen, leerer Innenhof der Platte, Kesselhaus-Grundstück ohne Grenzen und mit Durchgängen zur Platte.
+- Systemcheck: `systemcheck.md`. Kern und Karte stimmen; die Welt liest nur 12 von 35 Feldern der Karte; drei Dinge der Nacht sind nicht nach Entwurf gebaut; die Docs hängen hinterher. Gebaut wurde nichts.

@@ -5580,6 +5580,60 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1011",
+   "zeit": "2026-11-13 10:11",
+   "wortlaut": "1. Läuft alles stabil. Es stören tatsächlich große offene Fläche, es gibt noch kein Bahnhof? Manche Straßen sind leicht \"stufen\" formig, nicht so wie früher aber bisschen. Innenhof des Plattenbaus ist komplett leer. Kesselhaus grundstück hat durchgänge zum plattenbau wieso auch immer, Kesselhaus grundstück hat keine Grenzen. 2. Zum teste passt es, bisschen mehr wäre toll, aber jetzt schauen wir erstmal 3. Lass uns nochmal checken ob die Systeme richtig gebaut sind und aktuell sind 4. passt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Beobachtungen aufnehmen und die Ursachen klären (offene Flächen, Bahnhof, Stufen, leerer Hof, Kesselhaus ohne Grenzen)",
+     "status": "teilweise",
+     "fehlt": "Ursachen geklärt und belegt; behoben ist nichts, das braucht einen Bauzettel und ein Okay",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/systemcheck.md",
+       "enthaelt": [
+        "## 3. Deine Beobachtungen und ihre Ursache",
+        "Fernbahnhof Ostkreuz"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Welt-Kit passt zum Testen, etwas mehr wäre gut, erstmal schauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Welt-Kit: zum Testen passt es"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfen, ob die Systeme richtig gebaut und aktuell sind",
+     "status": "teilweise",
+     "fehlt": "Kern, Karte, Welt-Werkzeug, Verkehr, Fahren, Passanten, Docs und Werkzeuge geprüft; nicht geprüft: Inhalt der übrigen Kartenfelder, fünf ältere Docs, ruhende Systeme, Verkehr in der Welt gegen die Messlatte",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/systemcheck.md",
+       "enthaelt": [
+        "## 2. Was richtig und aktuell ist",
+        "## 4. Was nicht nach Entwurf gebaut oder nicht aktuell ist",
+        "## 5. Nicht geprüft"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

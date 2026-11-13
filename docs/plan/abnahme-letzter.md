@@ -1,16 +1,14 @@
-# Abnahme-Bericht 2026-11-13-0251 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1011 (13.11.2026)
 
-Auftrag im Wortlaut: „C1 sieht ganz cool aus, aber will nicht riskieren jetzt viele Bilder zu generieren die unbrauchbar werden. Wir machen erstmal ohne weiter. bitte refresh alles und check den plan durch. ich gehe jetzt schlafen, fable ist an. Mach bitte bis morgen früh alles fertig was geht im auto modus. Speicher jetzt den Stand, damit morgen nichts verloren ist und man schrittweise zurück kann. Ist unser Plan detailliert genug? Morgen sollte so viel fertig sein wie möglich. / Rückfragen 2:55: Bilder so viel wie nötig mit wiederverwendeten Assets; Mechanik alles; Ziel alles; Entwurf 13: später anpassen durch Editor?"
+Auftrag im Wortlaut: „1. Läuft alles stabil. Es stören tatsächlich große offene Fläche, es gibt noch kein Bahnhof? Manche Straßen sind leicht "stufen" formig, nicht so wie früher aber bisschen. Innenhof des Plattenbaus ist komplett leer. Kesselhaus grundstück hat durchgänge zum plattenbau wieso auch immer, Kesselhaus grundstück hat keine Grenzen. 2. Zum teste passt es, bisschen mehr wäre toll, aber jetzt schauen wir erstmal 3. Lass uns nochmal checken ob die Systeme richtig gebaut sind und aktuell sind 4. passt"
 
-**3 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Karo: vorerst ohne weitermachen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 2 | Alles auffrischen und den Plan durchsehen; ist er detailliert genug? | ◐ teilweise | Fahrplan mit Antwort und zwölf Schritten geschrieben; Gesamtplan selbst noch nicht umgeschrieben; vier Docs nicht neu gelesen (im Fahrplan genannt) |
-| 3 | Stand jetzt sichern, schrittweise zurück möglich | ✔ erfüllt | .git/HEAD vorhanden und belegt; docs/plan/bauzettel-nacht.md vorhanden und belegt |
-| 4 | Bis morgen früh so viel wie möglich fertig machen (Auto-Modus): Karte, Bilder mit Wiederverwendung, alle Mechaniken | ◐ teilweise | gebaut: Welt-Kit, Fahren, Verkehr, Passanten als Platzhalter, Entwurf 13 gesperrt. Nicht gebaut: Ladenfronten, Markierungen, Bäume, Zäune, gezeichnete Autos, Einzelstücke, echte Bevölkerung, Polizei, Kampf, Läden von innen – siehe fahrplan.md. Nichts davon auf echter Grafikkarte geprüft |
-| 5 | Entwurf 13: später weiter anpassen durch den Editor möglich? | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Beobachtungen aufnehmen und die Ursachen klären (offene Flächen, Bahnhof, Stufen, leerer Hof, Kesselhaus ohne Grenzen) | ◐ teilweise | Ursachen geklärt und belegt; behoben ist nichts, das braucht einen Bauzettel und ein Okay |
+| 2 | Welt-Kit passt zum Testen, etwas mehr wäre gut, erstmal schauen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 3 | Prüfen, ob die Systeme richtig gebaut und aktuell sind | ◐ teilweise | Kern, Karte, Welt-Werkzeug, Verkehr, Fahren, Passanten, Docs und Werkzeuge geprüft; nicht geprüft: Inhalt der übrigen Kartenfelder, fünf ältere Docs, ruhende Systeme, Verkehr in der Welt gegen die Messlatte |
 
 ## Daueranforderungen
 | Regel | | Beleg |
