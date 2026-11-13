@@ -11,7 +11,7 @@
    "enden": 12,
    "stuetzmauern_ersetzt": 11,
    "fluegel_stuecke": 144,
-   "stirnwaende": 7
+   "stirnwaende": 1
   },
   "boden": {
    "png_kb": 179,
@@ -384,6 +384,13 @@
    "n": "Test: Kaistraße West, Brückenende (Widerlager)",
    "x": 498.0,
    "z": 1719.0,
+   "blick": -1.571,
+   "fest": 1
+  },
+  {
+   "n": "Test: Kaistraße West, Loch am Brückenanfang (23:15)",
+   "x": 501.0,
+   "z": 1734.9,
    "blick": -1.571,
    "fest": 1
   },

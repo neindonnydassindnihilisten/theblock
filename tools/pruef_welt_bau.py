@@ -5,6 +5,7 @@
 #   K2 Körper auf dem Boden: schwebt etwas, versinkt etwas?
 #   K6 Oberseite der Brückenstücke = Laufhöhe (sonst sichtbare Kante, die keine Laufprüfung findet)
 #   K3 Böschungen: wie steil ist der Boden abseits der Straßen, gibt es Sprünge?
+#   K7 Widerlager ohne Graben: hinter jedem Plattenende kein Loch zwischen den Flügelmauern
 #   K4 Verkehr unter Brücken: würde der Motor ein Auto auf die Brücke heben, das darunter fährt?
 # Aufruf: python3 tools/pruef_welt_bau.py [spieldatei] [kartenordner]   (Standard dist/der-block-rohbau.html, art/karte2). Bericht, Rückgabewert 0.
 import json, sys, os, math
@@ -147,4 +148,19 @@ for h in D['haus']:
             if abs(top - geh) > .05: ab6.append((round(top - geh, 2), round(x / FM), round(z / FM)))
 ab6.sort(key=lambda t: -abs(t[0]))
 zeile('K6', 'Oberseite der Brückenstücke = Laufhöhe (%d Proben)' % n6, '%d Proben weichen über 5 cm ab' % len(ab6), ['%+.2f m bei Feld %d,%d' % t for t in ab6[:6]])
+# K7 Widerlager ohne Graben (gemeldet 13.11., 23:15: „Lücken bzw. Löcher seitlich am Anfang der Brücken“): auf dem Land hinter jedem Plattenende,
+#    zwischen den Flügelmauern (bis 9 m weit, quer bis 0,3 m vor der Mauer), liegt der Boden nirgends mehr als 0,6 m unter der Platte am Ende
+n7 = 0; ab7 = []
+for b in D['bruecken']:
+    P = b['p']; Hh = b['h']; bw = b['hw']
+    for j in range(len(P)):
+        if not Hh[j]: continue
+        for nb in (j - 1, j + 1):
+            if 0 <= nb < len(P) and not Hh[nb] and ((nb == j - 1 and j + 1 < len(P) and Hh[j + 1]) or (nb == j + 1 and j - 1 >= 0 and Hh[j - 1])):
+                ex, ez, ey = P[j]; dx, dz = P[nb][0] - ex, P[nb][1] - ez; l = math.hypot(dx, dz) or 1; u = (dx / l, dz / l); nv = (-dz / l, dx / l)
+                Sg, Lg = np.meshgrid(np.arange(.5, 9.01, .5), np.arange(-bw + .3, bw - .29, .5)); X = ex + Sg * u[0] + Lg * nv[0]; Zz = ez + Sg * u[1] + Lg * nv[1]
+                bb = SPERR.boden(X.ravel(), Zz.ravel())[0]; n7 += bb.size; t7 = bb < ey - .6
+                if t7.any(): k = int(np.argmin(bb)); ab7.append((b['n'], int(ex / FM), int(ez / FM), int(t7.sum()), ey - float(bb[k]), int(X.ravel()[k] / FM), int(Zz.ravel()[k] / FM)))
+zeile('K7', 'Widerlager ohne Graben: Boden hinter dem Plattenende (%d Proben)' % n7, '%d Enden mit Graben, %d Proben über 0,6 m tiefer' % (len(ab7), sum(t[3] for t in ab7)),
+      ['%s Ende Feld %d,%d: %d Proben, bis %.1f m tief bei Feld %d,%d' % t for t in ab7])
 json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)

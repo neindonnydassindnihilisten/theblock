@@ -124,10 +124,12 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
 | E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
 | F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
-| A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | offen – Sprungpunkt „Test: Schräge, Brückenende (Widerlager)“ |
+| A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | behoben 23:22 (Hinterfüllung) |
+| Graben (Loch) seitlich hinter 7 Brückenenden, bis 6 m tief (gemeldet 23:15) | Kaistraße, Schräge, Kanalbrücke | behoben 23:22, Prüfung K7 = 0 |
+| Aufgefüllte Wasserfelder am Widerlager zeigen Sand, nicht begehbar | 7 Brückenenden | offen – mit dem Generator-Umbau |
 | P1d: 468 Bildpunkte Ufer ohne Wasserspiegel an den Enden der Schräge | 134,316 u. a. | offen |
-| W2: Flächen unter Brücken als Inseln (7 Inseln, 2.645 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
-| Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Widerlager deckt es; Karte gerade ziehen (C) wartet auf Entscheidung |
+| W2: Flächen unter Brücken als Inseln (seit 23:22: 3 Inseln, 515 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
+| Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Entscheidung 23:15: erst Generator wellenfrei umbauen (Bauzettel folgt) |
 | Passanten stecken in Brückenplatten (D) | alle Brücken | später |
 | Türrichtung (ax, ay) der Karte passt an 7 Läden nicht zur Wand des Türfelds (z. B. Haus 242, 249, 651, 929) – Dachfirst richtet sich nach ax, ay | Mitte, Ostkreuz, Kanalviertel | offen – Generator |
 | Ladenschrift: eine Platzhalter-Schrift für alle | alle Läden | Projektinhaber entscheidet |

@@ -949,3 +949,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Schrift:** fette Grotesk, dunkelbraun, eine für alle. Platzhalter, bis der Projektinhaber Schriftart je Laden oder Kette festlegt (Design: fragen).
 - **Neue Prüfung M9** (pruef_masse): Front an der Tür, nach außen, am Boden, Name, unverzerrt – 93 Läden, 0 Fehler. Gefunden: An 7 Läden zeigt die Türrichtung der Karte (ax, ay) nicht zur Wand, an der das Türfeld liegt. Die Front folgt dem Türfeld. Steht auf der Befundliste.
 - **Sprungpunkte:** „Test: Laden <Bild> (<Name>)“ für jedes der 13 Bilder, dazu „Test: Laden Schild Sonderbau (Rathaus)“.
+
+## 13.11.2026, 23:22 – Loch an den Brückenanfängen behoben (Meldung 23:15, Bild Kaistraße West)
+- **Ursache:** Zwischen Gehweg und Flügelmauer ragten Ufer- und Wasserfelder in den Bereich hinter dem Plattenende. Der Boden fiel dort bis 6 m ab, ein Graben, in den man hineinläuft. Die Widerlager von 22:52 hatten nur die Mauerklötze ersetzt, den Graben nicht. Meine Meldung „behoben“ war falsch (Fehler F32).
+- **Behebung (Teil von B, bestätigt 22:38):** Das Widerlager ist jetzt hinterfüllt. Die Rasterpunkte von 3 m vor bis 10,5 m hinter dem Plattenende und quer bis 3 m über die Flügelmauer hinaus liegen auf der Linie von der Platte zur Straße dahinter. Unter der Platte liegen sie 30 cm darunter. 32 Rasterpunkte wurden angehoben.
+- **Neue Prüfung K7** (pruef_welt_bau): Graben hinter Plattenenden. Vorher 7 Enden mit 195 Proben, nachher 0.
+- **Nebenwirkung, gemessen:** Sturzkarte A 7 → 5, W2 Inseln 7 → 3, K6 1 → 1.
+- **Bleibt:** Die aufgefüllten Wasserfelder zeigen Sand und sind nicht begehbar, weil die Karte sie als Wasser führt. Man bleibt am Gehwegrand stehen.
+- **C ist etwas anderes als das Loch:** Bei C geht es um die schräge Lage der Brücken zum Raster (Geländer schräg zum Ufer). Der Projektinhaber will zuerst den Generator umbauen (Antwort 23:15). Dafür kommt ein Bauzettel zum Okay, davor wird nichts gebaut.

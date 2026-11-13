@@ -19,17 +19,17 @@
   "bsp": []
  },
  "K2": {
-  "was": "Körper auf dem Boden (2602 geprüft, 95 hängen gewollt)",
-  "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 13",
+  "was": "Körper auf dem Boden (2596 geprüft, 95 hängen gewollt)",
+  "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 17",
   "bsp": [
-   "versinkt (Boden 0.95 m über der Oberkante): stuetzmauer Nr. 101657 bei 129,417",
-   "versinkt (Boden 0.92 m über der Oberkante): stuetzmauer Nr. 101537 bei 136,305",
-   "versinkt (Boden 0.90 m über der Oberkante): stuetzmauer Nr. 101665 bei 714,562",
-   "versinkt (Boden 0.89 m über der Oberkante): stuetzmauer Nr. 101550 bei 129,426"
+   "versinkt (Boden 0.95 m über der Oberkante): stuetzmauer Nr. 101651 bei 129,417",
+   "versinkt (Boden 0.90 m über der Oberkante): stuetzmauer Nr. 101659 bei 714,562",
+   "versinkt (Boden 0.89 m über der Oberkante): stuetzmauer Nr. 101545 bei 129,426",
+   "versinkt (Boden 0.89 m über der Oberkante): stuetzmauer Nr. 101665 bei 162,579"
   ]
  },
  "K3": {
-  "was": "Böschungen abseits der Straßen (Raster 3 m, 236842 Nachbarpaare)",
+  "was": "Böschungen abseits der Straßen (Raster 3 m, 236843 Nachbarpaare)",
   "wert": "Median 3.3 % · 99 % unter 43 % · größte 67 % · über 67 % (1 : 1,5): 0 · über 100 %: 0 · größter Höhensprung 2.0 m",
   "bsp": [
    "67 % bei Feld 240,606 (2.0 m)",
@@ -49,5 +49,10 @@
   "bsp": [
    "-0.05 m bei Feld 134,312"
   ]
+ },
+ "K7": {
+  "was": "Widerlager ohne Graben: Boden hinter dem Plattenende (15012 Proben)",
+  "wert": "0 Enden mit Graben, 0 Proben über 0,6 m tiefer",
+  "bsp": []
  }
 }

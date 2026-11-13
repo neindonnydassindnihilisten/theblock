@@ -196,6 +196,22 @@ for bf in BRF:
             if 0 <= nb < len(pts) and not hoch[nb] and ((nb == j - 1 and j + 1 < len(pts) and hoch[j + 1]) or (nb == j + 1 and j - 1 >= 0 and hoch[j - 1])):
                 ex, ez, ey = pts[j]; dx, dz = pts[nb][0] - ex, pts[nb][1] - ez; l = math.hypot(dx, dz) or 1
                 ENDEN.append(dict(e=(ex, ez, ey), u=(dx / l, dz / l), n=(-dz / l, dx / l), bw=bw, innen=pts[j - 1 if nb == j + 1 else j + 1]))
+# Hinterfüllung (gemeldet 13.11., 23:15, Bild Kaistraße West: Loch seitlich am Brückenanfang): Zwischen den Flügelmauern lag der Boden dort, wo Ufer- oder Wasserfelder
+# in den Bereich ragen, bis 6 m tiefer als die Platte – ein Graben, in den man hineinläuft. Ein echtes Widerlager ist hinterfüllt: Die Rasterpunkte von 3 m vor dem Plattenende
+# bis 10,5 m dahinter und quer bis eine Rasterweite (3 m) über die Flügelmauer hinaus liegen höchstens 10 cm unter der Linie von der Platte zur Straße dahinter
+# (unter der Platte: 30 cm unter ihrer Oberseite, damit der Boden nicht durch die Platte sticht).
+# (Raster 3 m: ein Punkt jenseits der Mauer muss mit, sonst schneidet das Dreieck zwischen zwei Rasterpunkten den Graben wieder auf.) Messung: pruef_welt_bau K7.
+HINTERFUELLT = 0
+_vx = (np.arange(Z.shape[1]) + .5) * M; _vz = (np.arange(Z.shape[0]) + .5) * M; _VX, _VZ = np.meshgrid(_vx, _vz)
+for E in ENDEN:
+    (ex, ez, ey), (ux, uz), (nx, nz), bw = E['e'], E['u'], E['n'], E['bw']
+    a10 = hoehe(ex + ux * 10.5, ez + uz * 10.5)
+    s_ = (_VX - ex) * ux + (_VZ - ez) * uz; l_ = np.abs((_VX - ex) * nx + (_VZ - ez) * nz)
+    m_ = (s_ >= -3.0) & (s_ <= 10.5 + M) & (l_ <= bw + M)
+    _di = max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez)); _gi = (E['innen'][2] - ey) / _di          # Steigung der Platte nach innen
+    ziel = np.where(s_ >= 0, ey + (a10 - ey) * np.clip(s_, 0, 10.5) / 10.5 - .1, ey + _gi * (-s_) - .3)            # unter der Platte: 30 cm unter ihrer Oberseite (in der Platte verborgen)
+    neu = m_ & (Z < ziel - .05); HINTERFUELLT += int(neu.sum()); Z[neu] = np.round(ziel[neu] * 10) / 10
+print('Widerlager hinterfüllt: %d Rasterpunkte angehoben' % HINTERFUELLT)
 def _im_widerlager(cx, cz):          # auf dem Land vor dem Plattenende, im Bereich der Flügelmauern: diese ersetzen die Raster-Stützmauern
     for E in ENDEN:
         rx, rz = cx - E['e'][0], cz - E['e'][1]; s_ = rx * E['u'][0] + rz * E['u'][1]; l_ = abs(rx * E['n'][0] + rz * E['n'][1])
@@ -432,6 +448,7 @@ ORTE.append(dict(n='Test: Ring West, Wasser unter der Brücke (22:38)', x=round(
 ORTE.append(dict(n='Test: Schräge, Brückenende (Widerlager)', x=round(137 * M, 1), z=round(316 * M, 1), blick=-1.2, fest=1))
 ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(716 * M, 1), z=round(556 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(166 * M, 1), z=round(573 * M, 1), blick=-1.571, fest=1))
+ORTE.append(dict(n='Test: Kaistraße West, Loch am Brückenanfang (23:15)', x=round(167 * M, 1), z=round(578.3 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Marktplatz (1,8 m schief, offen)', x=round(385 * M, 1), z=round(504 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))

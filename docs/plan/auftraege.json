@@ -7741,6 +7741,84 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2315",
+   "zeit": "2026-11-13 23:15",
+   "wortlaut": "Ich habe nicht ganz verstanden was du fixen wolltest und was du gefixt hast, das was kaputt war, was ich vorhin gemeint hatte war, dass die Brücken seitliche am Anfang jeweils die Lücken bzw Löcher haben, wie hier auf dem Bild immernoch zu sehen. Das meinst du mit 1. C, oder? Dann bin ich einverstanden, erst Generator umbauen. 2. Ja 3. Ja, nur schade, dass alles zweidimensional und flach ist",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Erklären, was gefixt werden sollte und was gefixt wurde",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "C ist etwas anderes als das Loch"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Löcher seitlich am Anfang der Brücken beheben (Teil des bestätigten B)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "K7 .* 0 Enden mit Graben"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Kaistraße West Brückenanfang aus dem Blickwinkel des Bildes"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Generator wellenfrei umbauen, dann Brücken gerade (C)",
+     "status": "offen",
+     "fehlt": "Bauzettel zum Okay folgt (Regel: nichts bauen ohne Okay)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "erst Generator wellenfrei umbauen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Schrift je Kette oder Laden (Ja)",
+     "status": "offen",
+     "fehlt": "Vorschlag liegt beim Projektinhaber (Design: fragen)",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Schriftwahl"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Ladenfronten räumlicher statt flach",
+     "status": "offen",
+     "fehlt": "Vorschlag liegt beim Projektinhaber",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Vorschlag Tiefe der Fronten"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
