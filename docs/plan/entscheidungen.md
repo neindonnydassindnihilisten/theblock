@@ -885,3 +885,15 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Frage 19:12 „Warum dauern die Aufträge so lange gerade?“, Okay 19:21 „Sehr gut, trag das als regeln ein alles“. Neue Regeln (Arbeitsregeln, Nachtrag 19:21): kleiner Fehler → Schnellprüfung `tools/welt_schnell.sh` (rund 5 Minuten) und gezielter Blick; Sammellauf und Bildrunde am Ende einer Lieferung; Autoläufe nur bei Änderungen an Bewegung oder Kollision; Doku bei kleinen Fixes knapp; erst die ganze Stelle durchdenken, dann ändern.
 - Damit gilt für den Buckel-Fix am Ring Ost: Schnellprüfung und Blick auf die Stelle genügen (beides gemacht, dazu lief der volle Sammellauf: 10 von 10); die Bildrunde kommt mit Lieferung 2.
 
+
+## 13.11., 19:29 – Buckel zurückgestellt, Frage nach dem Plan bis zur fertigen Karte
+- Projektinhaber: „Der Buckel ist nicht weg, aber sowas können wir doch jederzeit ändern später oder?“ – Befund offen: Buckel am Anfang der Brücke Ring Ost (Feld 677,33) ist im Spiel noch spürbar; Ursache nach der Behebung nicht gefunden (nicht geprüft). Zurückgestellt; die Welt wird aus der Karte gebaut, eine Behebung im Werkzeug geht später nicht verloren.
+- Frage: „Was ist gerade der Plan bis zur fertigen Map?“ – Vorschlag in der Antwort (nicht beschlossen): erst spielbare Graubox, dann Gameplay auf der Karte testen, dann die Karte nach dem Spiel ändern, zuletzt Feinschliff und Einkleiden.
+
+## 13.11., 19:45 – Karte V1: erst die komplette Karte, dann probieren
+- Projektinhaber (19:37): erste Version der kompletten Map fertigstellen, damit man testen kann; Spielideen kommen beim Probieren. Kein Graubox-Umweg.
+- Antworten auf die Rückfragen: Inhalt V1 = Boden fertig, Grün und Grenzen, Eingänge und Läden, Straßenleben, Licht und Nacht, Kesselhaus, Autos gezeichnet · Bilderrahmen rund 45 · nur Blocker sofort beheben, Rest auf die Befundliste · ein Bauzettel, eine Lieferung · Läden: Claude schlägt vor, Projektinhaber entscheidet · Uhr läuft, Tag = 48 Minuten · Grün gemischt nach Viertel · geparkte Autos mittel nach Viertel · Autos nach echten Modellen der Zeit ohne Logos.
+- Entwurf 15 gesperrt (19:45).
+- Bauzettel `bauzettel-karte-v1.md` zum Okay; noch nichts gebaut.
+- 19:45, Hinweis des Projektinhabers: „Nicht Inspirationen und World Bible vergessen und so, hast noch unsere Designchoices auf dem Schirm?“ – Bauzettel Karte V1 um Abschnitt 1a ergänzt (Leseliste, was jede Quelle festlegt, drei Widersprüche zum Entscheiden: 89 Läden mit eigenem Design, Karoblock, Regen).
+

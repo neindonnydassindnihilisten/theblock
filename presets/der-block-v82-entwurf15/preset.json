@@ -3,7 +3,7 @@
  "zeit": "2026-11-13 15:36",
  "notiz": "Kartenrunde 3 (13.11.): Grundstück Kesselhaus halb so groß (264 × 210 m), Tor genau in der Mitte; links Westpark, rechts Ostpark; Mauer 3,5 m hoch, 939 m; 6 Mauerreste. Sonst Byte-gleich Entwurf 14. Zur Abnahme.",
  "spielversion": "V82",
- "gesperrt": false,
+ "gesperrt": true,
  "kennzahlen": {
   "stadt": "Der Block",
   "felder": [

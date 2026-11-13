@@ -34,7 +34,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 ## 4. Wo wir stehen (13.11.2026)
 | Baustein | Stand |
 |---|---|
-| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 13 gesperrt; **Arbeitskarte = Entwurf 15** (Mauer am Werk 3,5 m, Grundstück halb so groß, Westpark und Ostpark; zur Abnahme); Generator, Prüfer (48 Regeln), Editor |
+| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | **Entwurf 15 gesperrt** (13.11., 19:45; Mauer am Werk 3,5 m, Grundstück halb so groß, Westpark und Ostpark); Generator, Prüfer (48 Regeln), Editor |
 | Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); seit Lieferung 1 (13.11., abgenommen 13:21): Boden aus den Straßenlinien, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; liest 16 von 35 Feldern, Wächter für den Rest; Sammellauf `sh tools/welt_tests.sh <arbeitsordner>` |
 | Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Dächer | „zum Testen passt es“ |
 | Verkehr, ferne Stufe (Rechenkern) | gemessen |
@@ -43,7 +43,8 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
 | Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
 
-- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig, dazu die Nachbesserung „Buckel am Ring Ost“ (18:22, Abschnitt 11, Fehler F30); als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
+- **Nächster Bauzettel, zum Okay:** `docs/plan/bauzettel-karte-v1.md` – erste komplette Fassung der Welt zum Probieren (Boden fertig, Grün und Grenzen, Läden, Straßenleben, Licht und Nacht, Kesselhaus, Autos; rund 45 Bilder; nur Blocker sofort, Rest auf die Befundliste dort).
+- **Davor:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig, dazu die Nachbesserung „Buckel am Ring Ost“ (18:22, Abschnitt 11, Fehler F30); als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
 - Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
 - **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
 
@@ -68,7 +69,7 @@ theblock/
     welt/kit/          die 15 Bilder des Welt-Kits; welt/pruef/ Prüfbilder
     stil/final/        die neun Referenzbilder des finalen Stils
     probe/, editor/    Figur, Hände, Probe-Straße, Editor-Teile (ruhend)
-  presets/             alle Stände von Karte 2; gesperrt: Entwurf 12 und 13
+  presets/             alle Stände von Karte 2; gesperrt: Entwurf 12, 13 und 15
   test/                Tests der neuen Seite (Welt, Rohbau, Verkehr 2)
   dist/                gebaute Dateien: der-block-welt.html, der-block-rohbau.html, der-block-karoprobe.html, verkehr-zuschauen.html, probe-strasse.html, editor-probe.html; dazu die Sprüche-Tabelle
   docs/plan/           alle Pläne, Regeln, Bauzettel, Entscheidungen

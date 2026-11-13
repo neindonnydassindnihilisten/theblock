@@ -7076,6 +7076,61 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1937",
+   "zeit": "2026-11-13 19:37",
+   "wortlaut": "Ich dachte, wenn man eine coole, realistische Map baut die authentisch ist, kommt alles von selbst beim Probieren. Deshalb würde ich jetzt einfach eine erste Version der kompletten Map fertigstellen, damit man langsam testen kann. […] Was denkst du? – 19:38: Frage mich wieder bitte detailliert",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Detailliert nachfragen und die Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "Was entschieden ist",
+        "ein Tag = 48 Minuten",
+        "Rahmen rund 45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Entwurf 15 sperren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/preset.py list",
+       "erwartet": [
+        "entwurf15"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel Karte V1 zum Okay (noch nichts bauen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "Was kann unbemerkt falsch sein",
+        "Was nicht gebaut wird",
+        "Grenzen und Risiken",
+        "Fertig, wenn",
+        "Befundliste"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,12 +1,14 @@
-# Abnahme-Bericht 2026-11-13-1921 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1937 (13.11.2026)
 
-Auftrag im Wortlaut: „Sehr gut, trag das als regeln ein alles"
+Auftrag im Wortlaut: „Ich dachte, wenn man eine coole, realistische Map baut die authentisch ist, kommt alles von selbst beim Probieren. Deshalb würde ich jetzt einfach eine erste Version der kompletten Map fertigstellen, damit man langsam testen kann. […] Was denkst du? – 19:38: Frage mich wieder bitte detailliert"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Die vorgeschlagenen Regeln eintragen: Schnellprüfung bei kleinen Fehlern, Sammellauf und Bildrunde am Ende einer Lieferung, Autoläufe nur bei Bewegung/Kollision, Doku knapp, erst durchdenken dann ändern | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; CLAUDE.md vorhanden und belegt; tools/welt_schnell.sh vorhanden und belegt; docs/plan/pruefungen.md vorhanden und belegt |
+| 1 | Detailliert nachfragen und die Antworten festhalten | ✔ erfüllt | docs/plan/bauzettel-karte-v1.md vorhanden und belegt |
+| 2 | Entwurf 15 sperren | ✔ erfüllt | * = liegt gerade im Spiel   (die Karte im Spiel ist in keinem Preset gesichert!) |
+| 3 | Bauzettel Karte V1 zum Okay (noch nichts bauen) | ✔ erfüllt | docs/plan/bauzettel-karte-v1.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
