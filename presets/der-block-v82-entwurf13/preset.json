@@ -3,7 +3,7 @@
  "zeit": "2026-11-13 02:24",
  "notiz": "Kartenrunde 1 (13.11.): zweite Hafenkneipe am Hafenrand; Kesselhaus als Einzelstück (Halle mit Satteldach, Flügel, Anbau, Turm, Schornstein in der Ecke), Grundstück größer. Zur Abnahme.",
  "spielversion": "V82",
- "gesperrt": false,
+ "gesperrt": true,
  "kennzahlen": {
   "stadt": "Der Block",
   "felder": [
