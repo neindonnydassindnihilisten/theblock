@@ -864,3 +864,8 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 ## 13.11., 16:24 – Probe mit feinem Gelände: kein Unterschied
 
 - „Kein Unterschied“ (zwei Bildschirmfotos: Welt und Probe je 60 Bilder/s, 16,7 ms; 241.000 gegen 1.349.000 Dreiecke). Beide stehen an der Grenze des Bildschirms; die Reserve darunter ist nicht gemessen. Das feine Gelände gilt damit als tragbar für „Boden formen“. Offen: Ziele für B9, Sperren von Entwurf 15.
+
+## 13.11., 16:37 – Alle Prüfungen statt einzelner Suchrunden
+
+- „Alter, wie lange sollen wir noch 1 stunde jeweils nach einzelnen Fehlern suchen? … was wenn wir bauen und danach noch mehr Fehler aus der aktuellen Version finden? Ich dachte wir haben tausend tools gebaut die alles messen können, was fehlt denn noch?“ – „Dann schreibe bitte jetzt alle nötigen Prüfungen.“ (Auf „Mit Fable?“: Empfehlung, nicht am Modell, sondern an der Methode anzusetzen.)
+- Gebaut: Sturzkarte (`pruef_sturz.py`, jeder Schritt in der ganzen Welt), Maßvergleich (`pruef_masse.py`, jedes Bauwerk gegen die Karte), gemeinsame Grundlage `welt_lesen.py` mit Selbsttest gegen den Motor; alles im Sammellauf. Katalog und erster Lauf: `pruefungen.md`. Neu gefunden: Wallstraße und Westachse in der Welt auf langen Stücken bis 33 % steil.

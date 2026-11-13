@@ -6,7 +6,14 @@ P=$(cd "$(dirname "$0")/.." && pwd); A=${1:-/tmp/welt-tests}; mkdir -p "$A"; cd 
 python3 tools/welt_bau.py > "$A/bau-rohbau.txt" 2>&1 || { echo "BAU ROHBAU FEHLGESCHLAGEN"; exit 1; }
 KIT=1 python3 tools/welt_bau.py > "$A/bau-welt.txt" 2>&1 || { echo "BAU WELT FEHLGESCHLAGEN"; exit 1; }
 : > "$A/uebersicht.txt"
-python3 tools/pruef_strassenhoehe.py > "$A/pruef-strassenhoehe.txt" 2>&1; python3 tools/pruef_welt_karte.py > "$A/pruef-welt-karte.txt" 2>&1; python3 tools/pruef_welt_bau.py > "$A/pruef-welt-bau.txt" 2>&1   # Karte gegen Welt (Bericht, Regel 14:42)
+# Prüfungen „Karte gegen Welt“ (Regeln 14:42 und 16:37) – Berichte; die Zusammenfassung steht in pruefungen.txt
+python3 tools/pruef_strassenhoehe.py > "$A/pruef-strassenhoehe.txt" 2>&1
+python3 tools/pruef_welt_karte.py > "$A/pruef-welt-karte.txt" 2>&1
+python3 tools/pruef_welt_bau.py dist/der-block-welt.html > "$A/pruef-welt-bau.txt" 2>&1
+python3 tools/pruef_masse.py dist/der-block-welt.html > "$A/pruef-masse.txt" 2>&1
+python3 tools/pruef_sturz.py dist/der-block-welt.html "$A/sturzkarte.png" > "$A/pruef-sturz.txt" 2>&1
+(cd "$A" && node "$P/test/welt-lesen-gleich.cjs" > /dev/null 2>&1 && python3 "$P/tools/welt_lesen_vergleich.py" welt-lesen-motor.json "$P/dist/der-block-welt.html") > "$A/pruef-selbsttest.txt" 2>&1 || echo "SELBSTTEST DER PRÜFWERKZEUGE FEHLGESCHLAGEN" >> "$A/pruef-selbsttest.txt"
+{ grep -E "GLEICH" "$A/pruef-selbsttest.txt"; grep -E "^M[0-9]" "$A/pruef-masse.txt" | cut -c1-90; grep -E "^[A-E]  " "$A/pruef-sturz.txt"; grep -E "^K[0-9]" "$A/pruef-welt-bau.txt" | cut -c1-110; grep -E "^\(" "$A/pruef-strassenhoehe.txt" | cut -c1-110; grep -E "^P[0-9]" "$A/pruef-welt-karte.txt" | cut -c1-110; } > "$A/pruefungen.txt"
 for t in verkehr2-knoten rohbau-bruecke rohbau-kesselhaus welt-strassen welt-boden welt-lieferung2 welt-fahren-verkehr welt-bilder rohbau-1b welt-felder-autolauf; do
   arg=""; [ "$t" = verkehr2-knoten ] && arg="45 8 5 $P/art/karte2/spurnetz.json"   # dieser Test liest das Spurnetz mit relativem Pfad
   s=$(date +%s); (cd "$A" && timeout 1800 node "$P/test/$t.cjs" $arg) > "$A/$t.txt" 2>&1; rc=$?

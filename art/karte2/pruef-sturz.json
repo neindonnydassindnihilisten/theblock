@@ -1,0 +1,553 @@
+{
+ "datei": "dist/der-block-welt.html",
+ "raster_m": 1.5,
+ "ergebnis": {
+  "A": {
+   "was": "Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)",
+   "paare": 270,
+   "stellen": 2,
+   "liste": [
+    {
+     "feld": [
+      204,
+      30
+     ],
+     "punkte": 164,
+     "max_m": 1.2,
+     "laenge_m": 36
+    },
+    {
+     "feld": [
+      680,
+      31
+     ],
+     "punkte": 106,
+     "max_m": 1.0,
+     "laenge_m": 28
+    }
+   ]
+  },
+  "B": {
+   "was": "Stufe auf Fahrbahn, Gehweg, Platz oder Platte (0,3 bis 1 m)",
+   "paare": 11094,
+   "stellen": 42,
+   "liste": [
+    {
+     "feld": [
+      136,
+      30
+     ],
+     "punkte": 1338,
+     "max_m": 0.9,
+     "laenge_m": 84
+    },
+    {
+     "feld": [
+      684,
+      30
+     ],
+     "punkte": 884,
+     "max_m": 1.0,
+     "laenge_m": 66
+    },
+    {
+     "feld": [
+      672,
+      152
+     ],
+     "punkte": 1516,
+     "max_m": 0.5,
+     "laenge_m": 226
+    },
+    {
+     "feld": [
+      746,
+      30
+     ],
+     "punkte": 652,
+     "max_m": 0.9,
+     "laenge_m": 48
+    },
+    {
+     "feld": [
+      196,
+      30
+     ],
+     "punkte": 602,
+     "max_m": 0.9,
+     "laenge_m": 42
+    },
+    {
+     "feld": [
+      136,
+      297
+     ],
+     "punkte": 474,
+     "max_m": 0.8,
+     "laenge_m": 124
+    },
+    {
+     "feld": [
+      188,
+      109
+     ],
+     "punkte": 594,
+     "max_m": 0.5,
+     "laenge_m": 84
+    },
+    {
+     "feld": [
+      128,
+      108
+     ],
+     "punkte": 609,
+     "max_m": 0.4,
+     "laenge_m": 86
+    },
+    {
+     "feld": [
+      209,
+      30
+     ],
+     "punkte": 232,
+     "max_m": 1.0,
+     "laenge_m": 36
+    },
+    {
+     "feld": [
+      170,
+      314
+     ],
+     "punkte": 486,
+     "max_m": 0.4,
+     "laenge_m": 76
+    },
+    {
+     "feld": [
+      111,
+      304
+     ],
+     "punkte": 382,
+     "max_m": 0.5,
+     "laenge_m": 42
+    },
+    {
+     "feld": [
+      656,
+      204
+     ],
+     "punkte": 286,
+     "max_m": 0.6,
+     "laenge_m": 156
+    },
+    {
+     "feld": [
+      166,
+      230
+     ],
+     "punkte": 430,
+     "max_m": 0.3,
+     "laenge_m": 68
+    },
+    {
+     "feld": [
+      226,
+      604
+     ],
+     "punkte": 350,
+     "max_m": 0.3,
+     "laenge_m": 92
+    },
+    {
+     "feld": [
+      158,
+      249
+     ],
+     "punkte": 219,
+     "max_m": 0.3,
+     "laenge_m": 50
+    },
+    {
+     "feld": [
+      128,
+      422
+     ],
+     "punkte": 128,
+     "max_m": 0.5,
+     "laenge_m": 27
+    },
+    {
+     "feld": [
+      708,
+      557
+     ],
+     "punkte": 160,
+     "max_m": 0.4,
+     "laenge_m": 36
+    },
+    {
+     "feld": [
+      714,
+      556
+     ],
+     "punkte": 159,
+     "max_m": 0.4,
+     "laenge_m": 36
+    },
+    {
+     "feld": [
+      140,
+      422
+     ],
+     "punkte": 126,
+     "max_m": 0.4,
+     "laenge_m": 27
+    },
+    {
+     "feld": [
+      164,
+      359
+     ],
+     "punkte": 124,
+     "max_m": 0.4,
+     "laenge_m": 66
+    },
+    {
+     "feld": [
+      276,
+      608
+     ],
+     "punkte": 165,
+     "max_m": 0.3,
+     "laenge_m": 78
+    },
+    {
+     "feld": [
+      167,
+      342
+     ],
+     "punkte": 164,
+     "max_m": 0.3,
+     "laenge_m": 42
+    },
+    {
+     "feld": [
+      164,
+      575
+     ],
+     "punkte": 158,
+     "max_m": 0.3,
+     "laenge_m": 40
+    },
+    {
+     "feld": [
+      152,
+      573
+     ],
+     "punkte": 152,
+     "max_m": 0.3,
+     "laenge_m": 36
+    },
+    {
+     "feld": [
+      140,
+      248
+     ],
+     "punkte": 101,
+     "max_m": 0.3,
+     "laenge_m": 34
+    },
+    {
+     "feld": [
+      168,
+      108
+     ],
+     "punkte": 45,
+     "max_m": 0.4,
+     "laenge_m": 15
+    },
+    {
+     "feld": [
+      180,
+      27
+     ],
+     "punkte": 56,
+     "max_m": 0.3,
+     "laenge_m": 16
+    },
+    {
+     "feld": [
+      164,
+      33
+     ],
+     "punkte": 56,
+     "max_m": 0.3,
+     "laenge_m": 16
+    },
+    {
+     "feld": [
+      168,
+      218
+     ],
+     "punkte": 56,
+     "max_m": 0.3,
+     "laenge_m": 21
+    },
+    {
+     "feld": [
+      184,
+      326
+     ],
+     "punkte": 56,
+     "max_m": 0.3,
+     "laenge_m": 21
+    },
+    {
+     "feld": [
+      203,
+      603
+     ],
+     "punkte": 55,
+     "max_m": 0.3,
+     "laenge_m": 26
+    },
+    {
+     "feld": [
+      713,
+      35
+     ],
+     "punkte": 30,
+     "max_m": 0.3,
+     "laenge_m": 16
+    },
+    {
+     "feld": [
+      594,
+      180
+     ],
+     "punkte": 27,
+     "max_m": 0.3,
+     "laenge_m": 10
+    },
+    {
+     "feld": [
+      155,
+      253
+     ],
+     "punkte": 20,
+     "max_m": 0.3,
+     "laenge_m": 15
+    },
+    {
+     "feld": [
+      153,
+      25
+     ],
+     "punkte": 6,
+     "max_m": 0.3,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      187,
+      35
+     ],
+     "punkte": 6,
+     "max_m": 0.3,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      719,
+      35
+     ],
+     "punkte": 6,
+     "max_m": 0.3,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      165,
+      377
+     ],
+     "punkte": 6,
+     "max_m": 0.3,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      666,
+      113
+     ],
+     "punkte": 1,
+     "max_m": 0.5,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      166,
+      110
+     ],
+     "punkte": 1,
+     "max_m": 0.4,
+     "laenge_m": 2
+    }
+   ]
+  },
+  "C": {
+   "was": "Brückenplatte endet mitten auf der Straße",
+   "paare": 716,
+   "stellen": 12,
+   "liste": [
+    {
+     "feld": [
+      167,
+      28
+     ],
+     "punkte": 173,
+     "max_m": 30.4,
+     "laenge_m": 260
+    },
+    {
+     "feld": [
+      167,
+      32
+     ],
+     "punkte": 173,
+     "max_m": 30.4,
+     "laenge_m": 260
+    },
+    {
+     "feld": [
+      124,
+      306
+     ],
+     "punkte": 88,
+     "max_m": 7.5,
+     "laenge_m": 81
+    },
+    {
+     "feld": [
+      124,
+      310
+     ],
+     "punkte": 87,
+     "max_m": 7.5,
+     "laenge_m": 81
+    },
+    {
+     "feld": [
+      134,
+      420
+     ],
+     "punkte": 30,
+     "max_m": 3.8,
+     "laenge_m": 45
+    },
+    {
+     "feld": [
+      134,
+      423
+     ],
+     "punkte": 30,
+     "max_m": 3.8,
+     "laenge_m": 45
+    },
+    {
+     "feld": [
+      158,
+      572
+     ],
+     "punkte": 30,
+     "max_m": 2.7,
+     "laenge_m": 45
+    },
+    {
+     "feld": [
+      158,
+      575
+     ],
+     "punkte": 30,
+     "max_m": 2.7,
+     "laenge_m": 45
+    },
+    {
+     "feld": [
+      712,
+      558
+     ],
+     "punkte": 20,
+     "max_m": 2.9,
+     "laenge_m": 30
+    },
+    {
+     "feld": [
+      710,
+      555
+     ],
+     "punkte": 14,
+     "max_m": 2.8,
+     "laenge_m": 21
+    },
+    {
+     "feld": [
+      156,
+      319
+     ],
+     "punkte": 32,
+     "max_m": 0.7,
+     "laenge_m": 28
+    },
+    {
+     "feld": [
+      89,
+      420
+     ],
+     "punkte": 7,
+     "max_m": 0.4,
+     "laenge_m": 9
+    }
+   ]
+  },
+  "D": {
+   "was": "Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "E": {
+   "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
+   "paare": 18,
+   "stellen": 3,
+   "liste": [
+    {
+     "feld": [
+      203,
+      23
+     ],
+     "punkte": 6,
+     "max_m": 1.2,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      205,
+      37
+     ],
+     "punkte": 6,
+     "max_m": 1.1,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
+      681,
+      37
+     ],
+     "punkte": 6,
+     "max_m": 1.0,
+     "laenge_m": 4
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# THE BLOCK – Maßvergleich Karte gegen Welt für jedes Bauwerk (Auftrag 13.11.2026, 16:37). Fragt für alles, was die Welt aus der Karte baut:
+# Ist es da, liegt es am richtigen Ort, hat es die Maße der Karte (Breite, Länge, Höhe)? Liest Karte (art/karte2) und gebaute Spieldatei.
+# Aufruf: python3 tools/pruef_masse.py [spieldatei] [kartenordner]   → Bericht, art/karte2/pruef-masse.json. Rückgabewert 0 (Bericht).
+import sys, os, json, math, io, base64
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, 'tools')
+import numpy as np
+from PIL import Image
+import welt_lesen as WL
+DATEI = sys.argv[1] if len(sys.argv) > 1 else 'dist/der-block-welt.html'; ORD = sys.argv[2] if len(sys.argv) > 2 else 'art/karte2'
+D = WL.laden(DATEI); W = WL.Welt(D); B = json.load(open(ORD + '/block.json')); M = float(B['massstab']); A = D['arten']
+ERG = []; FEHLER = 0
+def zeile(nr, was, soll, ist, ok, bsp=()):
+    global FEHLER
+    FEHLER += 0 if ok else 1; ERG.append(dict(nr=nr, was=was, soll=soll, ist=ist, ok=ok, bsp=list(bsp)[:6]))
+    print('%-4s %-6s %-58s soll: %-28s ist: %s' % (nr, 'ok' if ok else 'FALSCH', was, soll, ist)); [print('             ' + b) for b in list(bsp)[:6]]
+koerper = {}
+for h in D['haus']: koerper.setdefault(A[h['a']], []).append(h)
+def mitte(P): return (sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P))
+
+# M1 Häuser: jedes Haus der Karte genau einmal, gleicher Umriss, gleiche Höhe und Fußboden
+G = {g['nr']: g for g in B['gebaeude']}; welt = {h['nr']: h for h in D['haus'] if h['nr'] < 100000}
+fehlt = [h['nr'] for h in B['haus'] if h['nr'] not in welt]; umriss = []; hoch = []; fuss = []
+for h in B['haus']:
+    w = welt.get(h['nr'])
+    if not w: continue
+    if len(w['p']) != len(h['p']) or max(abs(a[0] - b[0] * M) + abs(a[1] - b[1] * M) for a, b in zip(w['p'], h['p'])) > .05: umriss.append(h['nr'])
+    if h['art'] != 'damm' and abs(w['h'] - G[h['nr']]['hoehe_m']) > .05: hoch.append((h['nr'], w['h'], G[h['nr']]['hoehe_m']))
+    if abs(w['z'] - h['z']) > .05: fuss.append(h['nr'])
+zeile('M1', 'Häuser: da, Umriss, Höhe, Fußboden wie in der Karte', '%d Häuser' % len(B['haus']), '%d da · Umriss anders %d · Höhe anders %d · Fußboden anders %d' % (len(B['haus']) - len(fehlt), len(umriss), len(hoch), len(fuss)),
+      not fehlt and not umriss and not hoch and not fuss, ['fehlt Nr. %s' % n for n in fehlt[:3]] + ['Höhe Nr. %s: Welt %.1f, Karte %.1f' % x for x in hoch[:3]])
+# M1b Fernbahn-Damm: Krone auf Gleishöhe (die Welt hebt die Damm-Stücke an) – Höhe nur nach oben verändert
+dm = [h for h in D['haus'] if h['nr'] < 100000 and A[h['a']] == 'damm']; runter = [h['nr'] for h in dm if h['h'] + .05 < G[h['nr']]['hoehe_m']]
+zeile('M1b', 'Fernbahn-Damm: Stücke nur angehoben, nie niedriger als in der Karte', '%d Stücke' % len(dm), '%d niedriger' % len(runter), not runter)
+
+# M2 Straßenbrücken: Platte so breit wie Fahrbahn und Gehweg der Karte
+br = []
+for k in B['netz']['kanten']:
+    if k.get('ebene') != 'bruecke': continue
+    e = B['vec']['edges'][k['id']]; soll = (e['w'] + 2 * e['sw']) * M
+    ist = next((b['hw'] * 2 for b in D['bruecken'] if b['n'] == k['n'] and abs(b['p'][0][0] - e['p'][0][0] * M) + abs(b['p'][0][1] - e['p'][0][1] * M) < 1), None)
+    br.append((k['n'], soll, ist))
+zeile('M2', 'Straßenbrücken: Breite der Platte = Fahrbahn + Gehwege', ', '.join('%s %.0f m' % (n, s) for n, s, i in br), ', '.join('%s %.1f m' % (n, i or 0) for n, s, i in br),
+      all(i is not None and abs(i - s) < .5 for n, s, i in br))
+
+# M3 Straßen im Boden: gezeichnete Fahrbahn- und Gehwegbreite quer zu jeder Straße (Mitte jedes Abschnitts) wie in der Karte
+bb = D['boden']; im = np.array(Image.open(io.BytesIO(base64.b64decode(bb['src'].split(',', 1)[1]))).convert('RGB')).astype(np.float32); BS, K = bb['s'], bb['k']
+def bodenwerte(xm, zm):     # bilinear wie der Grafikchip: R = Abstand zur Fahrbahnkante, G = zur Gehwegkante (Meter)
+    u = xm / M * BS - .5; v = zm / M * BS - .5; i = int(math.floor(u)); j = int(math.floor(v)); a = u - i; b = v - j; H_, W_ = im.shape[:2]
+    def px(jj, ii): return im[min(max(jj, 0), H_ - 1), min(max(ii, 0), W_ - 1)]
+    c = px(j, i) * (1 - a) * (1 - b) + px(j, i + 1) * a * (1 - b) + px(j + 1, i) * (1 - a) * b + px(j + 1, i + 1) * a * b
+    return (c[0] - 128) / K, (c[1] - 128) / K
+ab = []; n3 = 0
+KNOT = np.array([(k['x'], k['y']) for k in B['netz']['knoten']])
+for e in B['vec']['edges']:
+    P = e['p']; soll_f, soll_g = e['w'] * M, e['sw'] * M
+    for p0, p1 in zip(P, P[1:]):
+        l = math.dist(p0, p1)
+        if l < 4: continue
+        mx, mz = (p0[0] + p1[0]) / 2 * M, (p0[1] + p1[1]) / 2 * M; tx, tz = (p1[0] - p0[0]) / l, (p1[1] - p0[1]) / l
+        if W.feldtyp(np.array([mx]), np.array([mz]))[0] in (0, 4, 9) or not np.isnan(W.deck(np.array([mx]), np.array([mz]))[0]): continue      # außerhalb, Wasser, Brücke: dort zeigt der Boden, was darunter liegt
+        if np.hypot(KNOT[:, 0] * M - mx, KNOT[:, 1] * M - mz).min() < 30: continue      # an Kreuzungen weitet sich die Fläche – dort nicht messen
+        n3 += 1; seiten = []
+        for sd in (-1, 1):                 # von der Mitte nach außen: erst bis zur Fahrbahnkante, dann bis zur Gehwegkante
+            o = 0.0
+            while o < 40 and bodenwerte(mx - tz * o * sd, mz + tx * o * sd)[0] > 0: o += .05
+            f_ = o
+            while o < 60 and bodenwerte(mx - tz * o * sd, mz + tx * o * sd)[1] > 0: o += .05
+            seiten.append((f_, o - f_))
+        fb = seiten[0][0] + seiten[1][0]
+        if abs(fb - soll_f) > .75 or any(g_ < soll_g - .5 for _, g_ in seiten): ab.append((e['n'] or e['kl'], round(mx / M), round(mz / M), fb, soll_f, seiten[0][1], seiten[1][1], soll_g))
+zeile('M3', 'Straßen im Boden: Fahrbahn ±0,75 m, kein Gehweg schmaler als in der Karte (abseits der Kreuzungen; breiter, wo ein Platz anschließt)', '%d Querschnitte' % n3, '%d weichen ab' % len(ab), not ab,
+      ['%s bei %d,%d: Fahrbahn %.1f m (Karte %.1f), Gehwege %.1f / %.1f m (Karte je %.1f)' % a for a in ab[:6]])
+
+# M4 Hochbahn: Platte entlang der ganzen Trasse, Breite wie in der Karte; Stationen am Ort der Karte
+hb = koerper.get('hochbahn', []); bp = [q for q in B['bahn']['p'] if 0 <= q[0] < B['w'] and 0 <= q[1] < B['h']]
+breite = [math.dist(h['p'][0], h['p'][3]) for h in hb]; soll_b = float(B['bahn']['w']) * M
+zeile('M4', 'Hochbahn: ein Stück je Trassenabschnitt, Breite wie in der Karte', '%d Stücke, %.1f m' % (len(bp) - 1, soll_b), '%d Stücke, %.1f–%.1f m' % (len(hb), min(breite), max(breite)),
+      len(hb) == len(bp) - 1 and all(abs(b_ - soll_b) < .3 for b_ in breite))
+st = [n for n in D['namen'] if n[0].startswith('Hochbahn ')]; weg = []
+for s in B['bahn'].get('bhf', []):
+    t = next((n for n in st if n[0] == 'Hochbahn ' + s['n']), None)
+    if not t or math.hypot(t[1] - s['x'] * M, t[2] - s['y'] * M) > 1: weg.append(s['n'])
+zeile('M4b', 'Hochbahn-Stationen am Ort der Karte (±1 m)', '%d' % len(B['bahn'].get('bhf', [])), '%d daneben' % len(weg), not weg, weg)
+bs = koerper.get('bahnsteig', []); zeile('M4c', 'Bahnsteige: zwei je Station', '%d' % (2 * len(B['bahn'].get('bhf', []))), '%d' % len(bs), len(bs) == 2 * len(B['bahn'].get('bhf', [])))
+
+# M5 Mauer am Werk: Länge, Höhe über dem Boden, Toröffnung
+Wk = B.get('werk') or {}; Mw = Wk.get('mauer')
+if Mw:
+    ms = koerper.get('mauer', []); lang = sum(max(math.dist(h['p'][0], h['p'][1]), math.dist(h['p'][1], h['p'][2])) for h in ms)
+    rest_n = sum(1 for m_ in Wk.get('mauern', []))
+    haupt = [h for h in ms if abs((h['z'] + h['h']) - max(W.hoehe(np.array([q[0]]), np.array([q[1]]))[0] for q in h['p']) - Mw['h_m']) < .05]
+    pf = koerper.get('pfeiler', []); luecke = math.dist(mitte(pf[0]['p']), mitte(pf[1]['p'])) if len(pf) == 2 else 0
+    lang_h = sum(max(math.dist(h['p'][0], h['p'][1]), math.dist(h['p'][1], h['p'][2])) for h in haupt)
+    zeile('M5', 'Mauer am Werk: Länge der vollen Mauer, Höhe über dem höheren Boden, Tor', '%d m, %.1f m hoch, Tor %.0f m' % (Mw['laenge_m'], Mw['h_m'], Mw['tor']['breite_m']),
+          '%.0f m (ohne Überlappung an den Stoßstellen) in %d Stücken genau %.1f m hoch, Pfeilerabstand %.1f m; dazu %d Mauerreste' % (lang_h - Mw.get('dicke_m', .4) * (len(Mw['p']) - 1), len(haupt), Mw['h_m'], luecke, rest_n),
+          abs(lang_h - Mw.get('dicke_m', .4) * (len(Mw['p']) - 1) - Mw['laenge_m']) < Mw['laenge_m'] * .02 and abs(luecke - Mw['tor']['breite_m']) < 1.5)
+# M6 Dinge der Karte als Körper: Haltestellen, Telefone, Sonderbauten
+hs = koerper.get('wartehaus', []); zeile('M6', 'Haltestellen: ein Wartehäuschen (4 Teile) je Haltestelle', '%d' % len(B['netz'].get('haltestellen', [])), '%d' % (len(hs) // 4), len(hs) == 4 * len(B['netz'].get('haltestellen', [])))
+ph = [o for o in B.get('obj', []) if o['k'] == 'phone']; tz_ = koerper.get('telefon', [])
+zeile('M6b', 'Telefone: eine Zelle je Telefon der Karte', '%d' % len(ph), '%d' % len(tz_), len(ph) == len(tz_))
+leer = []
+for sb in B.get('sonderbauten', []):
+    cx, cz = mitte([(q[0] * M, q[1] * M) for q in sb['bau']])
+    treffer = [h for h in D['haus'] if h['nr'] < 100000 and min(q[0] for q in h['p']) <= cx <= max(q[0] for q in h['p']) and min(q[1] for q in h['p']) <= cz <= max(q[1] for q in h['p'])]
+    if not treffer: leer.append(sb['n'])
+zeile('M6c', 'Sonderbauten: an der Stelle der Karte steht ein Haus', '%d' % len(B.get('sonderbauten', [])), '%d ohne Haus' % len(leer), not leer, leer)
+# M7 Markierungen: ein Zebrastreifen je Übergang ohne Ampel, eine Furt je Übergang mit Ampel
+Z = D['mark']['z']; zebra = sum(1 for i in range(0, len(Z), 7) if Z[i + 5] == 0); furt = len(Z) // 7 - zebra; U = B['netz']['uebergaenge']
+zeile('M7', 'Übergänge: Zebra ohne Ampel, Furt mit Ampel', '%d Zebra, %d Furt' % (sum(1 for u in U if not u['ampel']), sum(1 for u in U if u['ampel'])), '%d Zebra, %d Furt' % (zebra, furt),
+      zebra == sum(1 for u in U if not u['ampel']) and furt == sum(1 for u in U if u['ampel']))
+# M8 Wasser: jedes Wasserfeld der Karte ist in der Welt Wasser (Bodenart)
+T2 = np.repeat(np.repeat(W.T, BS, 0), BS, 1); wb = im[:, :, 2] == 4
+anders = int((wb != (T2 == 4)).sum()); unter_bruecke = int((wb & (T2 == 9)).sum())
+zeile('M8', 'Wasser: jedes Wasserfeld der Karte ist Wasser; dazu nur Brückenfelder unter hohen Platten', '%d Bildpunkte, Rest nur unter Brücken' % int((T2 == 4).sum()),
+      '%d anders, davon %d Wasser unter Brücken' % (anders, unter_bruecke), anders == unter_bruecke)
+json.dump(dict(datei=DATEI, falsch=FEHLER, ergebnis=ERG), open(ORD + '/pruef-masse.json', 'w'), ensure_ascii=False, indent=1)
+print('\n%d von %d Vergleichen FALSCH' % (FEHLER, len(ERG)))

@@ -1,0 +1,39 @@
+# THE BLOCK – Alle Prüfungen der neuen Seite (13.11.2026, 16:41; Auftrag 16:37 „schreibe bitte jetzt alle nötigen Prüfungen“)
+
+**Wozu:** Bis heute fragte jedes Werkzeug nach einem Einzelfall; was keins fragte, blieb unbemerkt (Fehler F27). Jetzt gibt es zwei Prüfungen, die nicht nach Ursachen fragen, sondern **alles** abdecken: die **Sturzkarte** (jeder Schritt in der ganzen Welt) und den **Maßvergleich** (jedes Bauwerk gegen die Karte). Die Einzelprüfungen bleiben als genaue Messlatten.
+**Wann:** alle laufen im Sammellauf `sh tools/welt_tests.sh <arbeitsordner>`; Zusammenfassung in `<arbeitsordner>/pruefungen.txt`. Vor jedem Bau ein Lauf als Ausgangswert, nach jedem Bau ein Lauf zum Vergleich.
+**Die Prüfwerkzeuge werden selbst geprüft** (Lehre aus F28): `test/welt-lesen-gleich.cjs` + `tools/welt_lesen_vergleich.py` vergleichen an 20.000 Punkten Höhe, Boden, Feldart und „frei“ der Prüfwerkzeuge mit dem Motor. Stand: gleich (Höhe auf 1 mm; „frei“ an 0,25 % der Punkte vorsichtiger als der Motor, nie weniger).
+
+## 1. Prüfungen, die alles abdecken
+| Werkzeug | fragt | findet zum Beispiel |
+|---|---|---|
+| `tools/pruef_sturz.py` | Jeder begehbare Punkt der Welt, alle 1,5 m, mit derselben Höhe, Brückenplatte und denselben Hindernissen wie der Motor: Gibt es zum Nachbarn einen Sprung ohne Wand dazwischen? Arten A Sturz auf befestigter Fläche, B Stufe, C Brückenplatte endet auf der Straße, D Brückenrand ohne Geländer, E Hang steiler als 1 : 1,5. Bild: `art/welt/pruef/sturzkarte.png` | Ring stürzt ins Tal, zu schmale Brücken, Brückenstufen, schiefe Hangstraßen, Steilstücke in Unterführungen |
+| `tools/pruef_masse.py` | Für jedes Bauwerk, das die Welt aus der Karte baut: da, am richtigen Ort, mit den Maßen der Karte? M1 Häuser (Umriss, Höhe, Fußboden), M1b Bahndamm, M2 Brückenbreite, M3 Fahrbahn- und Gehwegbreite im Boden, M4 Hochbahn und Stationen, M5 Mauer (Länge, Höhe, Tor), M6 Haltestellen, Telefone, Sonderbauten, M7 Zebrastreifen und Furten, M8 Wasser | Brücken nur ein Drittel so breit |
+
+## 2. Genaue Messlatten
+| Werkzeug | misst |
+|---|---|
+| `tools/pruef_strassenhoehe.py` | Boden gegen Höhenprofil jeder Straße, Querneigung, Knicke, Brückenenden |
+| `tools/pruef_welt_karte.py` | Wasser waagerecht, Plätze eben, Eingänge (frei, Stufe), Kreuzungshöhe, Gehwegrand, Häuser auf Straßen, Spuren auf der Fahrbahn, Übergänge |
+| `tools/pruef_welt_bau.py` | K1 lichte Höhe über Straßen, K2 Körper auf dem Boden, K3 Böschungen, K4 Autos unter Brücken, K5 Brückenplatte über die ganze Breite |
+| `tools/stadt_pruef.py` | 48 Regeln der Karte (Prüfer des Generators) |
+| Tests `test/*.cjs` im Sammellauf | Felder frei, Autoläufe, Autos auf Fahrbahn (F3), Passanten (F4), Mauer sperrt (F6), Sprungpunkte und Namen (F7), Brücken, Kesselhaus, Bilder, Fahren, Verkehr |
+| Feste Bildrunde `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` | 51 Standorte, vorher und nachher – für alles, was nur das Auge sieht |
+
+## 3. Was keine Prüfung abdeckt
+- Wie es aussieht (Bilder, Flimmern, Stimmigkeit) – Bildrunde und dein Blick.
+- Ob es flüssig läuft – nur auf deinem Rechner messbar (die Anzeige oben rechts zeigt seit F28 die echte Bildzeit, aber nicht unter der Grenze des Bildschirms).
+- Verhalten, das in keinem Testlauf vorkommt (z. B. seltene Wege des Verkehrs).
+- Fehler in der Karte selbst, die der Prüfer nicht als Regel kennt – die Sturzkarte und der Maßvergleich zeigen aber ihre Wirkung in der Welt.
+
+## 4. Erster Lauf (13.11., 16:43, Entwurf 15, heutige Welt) – das ist die vollständige Fehlerliste vor „Boden formen“
+**Selbsttest:** gleich. **Maßvergleich:** 12 von 13 stimmen; falsch nur M2 (Brücken 12 m statt 29–37 m breit). **Sturzkarte:**
+| Art | Schritte | Stellen | wo |
+|---|---|---|---|
+| A Sturz auf befestigter Fläche | 270 | 2 | Ring: Brückenende West (204,30), Ring Ost an der Talkante (680,31) |
+| B Stufe 0,3–1 m (Straße steiler als 20 %) | 11.094 | 42 | Ring Ost und West (Tal), **Wallstraße 226 m lang bis 33 % (672,152) und an der Unterführung (656,204)**, **Westachse (188,109)**, Schräge, Kaistraße (226,604), Wohnstraßen am Hang (136,297; 166,230) |
+| C Brückenplatte endet auf der Straße | 716 | 12 | alle 5 Brücken (zu schmal) |
+| D Brückenrand ohne Geländer | 0 | 0 | – (weil die Platten so schmal sind; nach dem Verbreitern wird D an jeder Brücke auftauchen → Geländer gehören dann in Lieferung 1) |
+| E Hang steiler als 1 : 1,5 | 18 | 3 | an den Brückenenden des Rings |
+**Einzelprüfungen:** wie in `systemcheck.md` 8–10 (Wasser schief, 111 Eingänge mit Stufe, 8 Plätze uneben, 4,0 m unter der Fernbahn, 3 versperrte Eingänge, 1 Haus auf dem Gehweg).
+**Bewertung:** Alles außer den Kleinigkeiten in der Karte hat dieselbe Ursache – die Welt legt Straßen, Wasser und Plätze auf das rohe Gelände und baut die Brücken zu schmal. Genau das ist „Boden formen“, Lieferung 1 und 2. Neu gegenüber den Einzelprüfungen: Wallstraße und Westachse (beide mit Unterführung) sind in der Welt auf langen Stücken viel zu steil.

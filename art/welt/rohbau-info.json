@@ -1,10 +1,10 @@
 {
  "pruef": {
   "haeuser": 1296,
-  "sockel_median": 0.42,
-  "sockel_max": 11.46,
-  "sockel_ueber_3m": 14,
-  "boden_ueber_fussboden_max": 0.26,
+  "sockel_median": 0.46,
+  "sockel_max": 11.7,
+  "sockel_ueber_3m": 13,
+  "boden_ueber_fussboden_max": 0.59,
   "boden_ueber_fussboden_ueber_1m": 0,
   "durchfahrten": [
    {
@@ -80,23 +80,23 @@
   "bruecken": [
    {
     "n": "Ring",
-    "laenge_m": 261
+    "laenge_m": 264
    },
    {
     "n": "Kaistraße",
-    "laenge_m": 45
+    "laenge_m": 51
    },
    {
     "n": "Kaistraße",
-    "laenge_m": 30
+    "laenge_m": 33
    },
    {
     "n": "Schräge",
-    "laenge_m": 111
+    "laenge_m": 114
    },
    {
     "n": "Kanalbrücke",
-    "laenge_m": 45
+    "laenge_m": 51
    }
   ],
   "lieferung2": {
@@ -118,9 +118,9 @@
   },
   "boden": {
    "png_kb": 179,
-   "bildpunkte_anders_als_feld": 79673,
-   "stufenfelder_ersetzt": 114,
-   "stufenfelder_geprueft": 461,
+   "bildpunkte_anders_als_feld": 79647,
+   "stufenfelder_ersetzt": 116,
+   "stufenfelder_geprueft": 458,
    "brueckenfelder_unter_platte": 574,
    "flaechen": {
     "parkplaetze": 20,
@@ -201,7 +201,7 @@
   },
   {
    "n": "Test: auf Brücke Ring",
-   "x": 531.0,
+   "x": 522.0,
    "z": 90.0,
    "blick": 1.571
   },
@@ -213,15 +213,15 @@
   },
   {
    "n": "Test: auf Brücke Kaistraße (Ost)",
-   "x": 2126.18,
-   "z": 1671.31,
+   "x": 2132.13,
+   "z": 1670.22,
    "blick": 1.39
   },
   {
    "n": "Test: auf Brücke Schräge",
-   "x": 371.2,
-   "z": 921.37,
-   "blick": 1.907
+   "x": 376.86,
+   "z": 923.38,
+   "blick": 1.913
   },
   {
    "n": "Test: auf Brücke Kanalbrücke",
@@ -231,7 +231,7 @@
   },
   {
    "n": "Test: unter der Ringbrücke",
-   "x": 532.0,
+   "x": 496.0,
    "z": 114.0,
    "blick": -1.03,
    "unten": 1

@@ -6779,6 +6779,77 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1637",
+   "zeit": "2026-11-13 16:37",
+   "wortlaut": "[16:34] Alter, wie lange sollen wir noch 1 stunde jeweils nach einzelnen Fehlern suchen? [16:35] Und was wenn wir bauen und danach noch mehr Fehler aus der aktuellen Version finden? Ich dachte wir haben tausend tools gebaut die alles messen können, was fehlt denn noch? [16:36] Mit Fable? [16:37] Dann schreibe bitte jetzt alle nötigen Prüfungen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Alle nötigen Prüfungen schreiben – solche, die alles abdecken statt Einzelfragen (Sturzkarte, Maßvergleich), mit Selbsttest, im Sammellauf",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-welt.html /tmp/sturz-probe.png",
+       "erwartet": [
+        "A  Sturz",
+        "B  Stufe",
+        "C  Brückenplatte",
+        "D  Brückenrand",
+        "E  Hang"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_masse.py dist/der-block-welt.html",
+       "erwartet": [
+        "M1 ",
+        "M2 ",
+        "M3 ",
+        "M4 ",
+        "M5 ",
+        "M6 ",
+        "M7 ",
+        "M8 "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_tests.sh",
+       "enthaelt": [
+        "pruef_sturz.py",
+        "pruef_masse.py",
+        "welt-lesen-gleich.cjs",
+        "pruefungen.txt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefungen.md",
+       "enthaelt": [
+        "## 4. Erster Lauf",
+        "## 3. Was keine Prüfung abdeckt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Sagen, was danach noch durchrutschen kann",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefungen.md",
+       "enthaelt": [
+        "Was keine Prüfung abdeckt"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

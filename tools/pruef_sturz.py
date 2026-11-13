@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+# THE BLOCK – Stufen- und Sturzkarte der ganzen Welt (Auftrag 13.11.2026, 16:37). Fragt nicht nach einer Ursache, sondern nach der Wirkung:
+# Wo kann man in der Welt einen Schritt (1,5 m) machen und dabei plötzlich steigen oder fallen, ohne dass eine Wand im Weg steht?
+# Rechnet mit derselben Höhe, Brückenplatte und denselben Hindernissen wie der Motor (tools/welt_lesen.py), auf einem Raster von 1,5 m über die ganze Karte.
+# Arten:  A Sturz auf befestigter Fläche (> 1 m)   B Stufe auf befestigter Fläche (0,3–1 m)   C Brückenplatte endet auf der Straße
+#         D Brückenrand ohne Geländer (Platte → Gelände neben der Straße)   E Hang steiler als 1 : 1,5 auf unbefestigtem Boden
+# Aufruf: python3 tools/pruef_sturz.py [spieldatei] [bild.png]    Standard: dist/der-block-rohbau.html. Schreibt art/karte2/pruef-sturz.json und ein Übersichtsbild.
+import sys, os, json, math
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, 'tools')
+import numpy as np
+from scipy import ndimage as ndi
+import welt_lesen as WL
+DATEI = sys.argv[1] if len(sys.argv) > 1 else 'dist/der-block-rohbau.html'; BILD = sys.argv[2] if len(sys.argv) > 2 else 'art/welt/pruef/sturzkarte.png'
+W = WL.Welt(WL.laden(DATEI)); W.sperrraster(.5, .38); S = 1.5
+n = int(W.WX / S); m = int(W.WZ / S); xs = (np.arange(n) + .5) * S; zs = (np.arange(m) + .5) * S; X, Z = np.meshgrid(xs, zs)
+B_, G_, DK, T_ = W.boden(X.ravel(), Z.ravel()); G_ = G_.reshape(m, n); DK = DK.reshape(m, n); T_ = T_.reshape(m, n)
+frei = (T_ != 4) & ~W.gesperrt(X, Z) & (X > .38) & (Z > .38)
+FEST = np.isin(T_, (1, 2, 8, 9, 14, 20))          # befestigt: Fahrbahn, Gehweg, Hof/Platz, Brücke, Sand (Plätze); 20 = Parkplatz (nur Bodenkarte)
+STRASSE = np.isin(T_, (1, 2, 9))
+fund = []                                           # (art, j, i, j2, i2, delta)
+def kein_hindernis(x0, z0, x1, z1):
+    return not any(W.gesperrt(np.array([x0 + (x1 - x0) * f]), np.array([z0 + (z1 - z0) * f]))[0] for f in (.2, .4, .6, .8))
+for dj, di in ((0, 1), (1, 0)):
+    a = (slice(0, m - dj), slice(0, n - di)); b = (slice(dj, m), slice(di, n)); beide = frei[a] & frei[b]
+    # Bodenebene gegen Bodenebene
+    d = np.abs(G_[a] - G_[b]); fest = FEST[a] & FEST[b]
+    for art, maske in (('A', beide & fest & (d > 1.0)), ('B', beide & fest & (d > .3) & (d <= 1.0)), ('E', beide & ~fest & (d > 1.0))):
+        for j, i in zip(*np.nonzero(maske)): fund.append((art, j, i, j + dj, i + di, float(d[j, i])))
+    # Plattenebene: von der Platte zum Nachbarn
+    for p, q in ((a, b), (b, a)):
+        hat = ~np.isnan(DK[p]) & beide; nb_deck = ~np.isnan(DK[q])
+        dd = np.abs(np.where(nb_deck, DK[q], G_[q]) - np.nan_to_num(DK[p]))
+        c = hat & ~nb_deck & STRASSE[q] & (dd > .3); dr = hat & ~nb_deck & ~STRASSE[q] & (dd > 1.0); s_ = hat & nb_deck & (dd > .3)
+        oj, oi = (0, 0) if p is a else (dj, di); qj, qi = (dj, di) if p is a else (0, 0)
+        for art, maske in (('C', c), ('D', dr), ('B', s_)):
+            for j, i in zip(*np.nonzero(maske)): fund.append((art, j + oj, i + oi, j + qj, i + qi, float(dd[j, i])))
+# Wände zwischen zwei Punkten prüfen (dünne Mauern liegen zwischen den Rasterpunkten)
+fund = [f for f in fund if kein_hindernis(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]])] if len(fund) < 400000 else fund
+NAMEN = dict(A='Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)', B='Stufe auf Fahrbahn, Gehweg, Platz oder Platte (0,3 bis 1 m)', C='Brückenplatte endet mitten auf der Straße',
+             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)')
+erg = {}
+print('Sturzkarte: %s · Raster %.1f m · %d begehbare Punkte' % (DATEI, S, int(frei.sum())))
+for art in 'ABCDE':
+    F = [f for f in fund if f[0] == art]; M = np.zeros((m, n), bool)
+    for f in F: M[f[1], f[2]] = True
+    lab, k = ndi.label(M, structure=np.ones((3, 3)))
+    stellen = []
+    for s_ in ndi.find_objects(lab):
+        if s_ is None: continue
+        jj, ii = s_; cnt = int((lab[s_] > 0).sum())
+        dmax = max(f[5] for f in F if jj.start <= f[1] < jj.stop and ii.start <= f[2] < ii.stop)
+        stellen.append(dict(feld=[round((ii.start + ii.stop) / 2 * S / W.FM), round((jj.start + jj.stop) / 2 * S / W.FM)], punkte=cnt, max_m=round(dmax, 1), laenge_m=round(max(jj.stop - jj.start, ii.stop - ii.start) * S)))
+    stellen.sort(key=lambda s: -s['punkte'] * s['max_m'])
+    erg[art] = dict(was=NAMEN[art], paare=len(F), stellen=len(stellen), liste=stellen[:40])
+    print('%s  %-72s %6d Schritte an %4d Stellen' % (art, NAMEN[art], len(F), len(stellen)))
+    for s in stellen[:6]: print('       Feld %4d,%-4d  %4d Punkte, %4.0f m lang, bis %.1f m' % (s['feld'][0], s['feld'][1], s['punkte'], s['laenge_m'], s['max_m']))
+json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open('art/karte2/pruef-sturz.json', 'w'), ensure_ascii=False, indent=1)
+# Übersichtsbild: Karte grau, Funde farbig
+from PIL import Image, ImageDraw
+im = np.full((m, n, 3), 236, np.uint8); im[STRASSE] = (200, 200, 200); im[T_ == 4] = (190, 210, 230); im[W.gesperrt(X, Z) & (T_ != 4)] = (150, 140, 135)
+FARBE = dict(A=(220, 0, 0), B=(255, 140, 0), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
+for art in 'EDBCA':
+    for f in fund:
+        if f[0] == art: im[f[1], f[2]] = FARBE[art]
+bild = Image.fromarray(im); bild = bild.resize((n // 1, m // 1)); dr = ImageDraw.Draw(bild)
+for k_, art in enumerate('ABCDE'):
+    dr.rectangle([10, 10 + k_ * 18, 24, 24 + k_ * 18], fill=FARBE[art]); dr.text((30, 11 + k_ * 18), art + ' ' + NAMEN[art], fill=(0, 0, 0))
+os.makedirs(os.path.dirname(BILD), exist_ok=True); bild.save(BILD); print('Bild:', BILD)
