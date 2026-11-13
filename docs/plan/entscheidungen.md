@@ -933,3 +933,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   4. **Passanten** gehen auf dem Boden, nicht auf der Brückenplatte (Platzhalter), und stecken deshalb bis zur Hüfte in der Brücke.
 - Ladenfronten: 13 Bilder erzeugt (Freigabe 22:25 „kannst du schonmal generieren nebenbei“), Links in `art/welt/laden/urls.json`, Bildbeschreibungen `prompts.json`. Herunterladen geht hier nicht (gesperrt, auch über den Rechner); `Originale laden.command` im Ordner „Generierte Visuals“ ist nachgezogen. Selbstprüfung nicht möglich (keine Vorschau verfügbar) – nicht geprüft.
 
+
+## 13.11.2026, 22:52 – Brücken behoben (Auftrag 22:38 „Bin einverstanden mit deinen Vorschlägen, behebe!“)
+- **A Wasser unter Brücken:** Unter hohen Brückenplatten über Wasser liegt jetzt Wasser mit demselben Spiegel (Brückenfelder, deren Nachbar Wasser ist; feste Felder und ihr Rand ausgenommen). M8: 1.968 Bildpunkte Wasser unter Brücken, sonst alles wie die Karte.
+- **B Widerlager:** An den 12 Enden hoher Brücken ersetzen Flügelmauern (je Seite 6 Stücke, Oberkante 1,1 m über dem Gehweg, in der Flucht des Geländers) und eine Stirnwand die Raster-Mauerstücke auf dem Gehweg (11 entfernt). Stützmauern unter der Platte enden an der Unterkante der Platte.
+- **C Brücken in der Karte gerade ziehen: zurückgenommen.** Der Umbau der Karte verschob 1.134 Häuser und würfelte Läden in andere Viertel (der Generator ist nicht wellenfrei). Karte wieder byteglich Entwurf 16. Entscheidung offen: Karte so lassen (B deckt den Anblick) oder erst den Generator wellenfrei machen.
+- **D Passanten auf der Platte:** später (wie vereinbart).
+- Neu gemessen: Sturzkarte A 7 an 4 Stellen (neu 134,316 am Ende der Schräge, 1,6 m), E 47 (vorher 43); W2 7 Inseln (neu: Flächen unter Brücken); P1d 468 Bildpunkte an den Enden der Schräge. Auf der Befundliste.
+- Ladenfronten: alle 13 Originale über „Originale laden.command“ geholt, selbst geprüft (2 : 1, gerade, Schildfeld leer, keine Schrift, keine Menschen, keine Marken; Zeitungen und Tags nur als Formen), als webp 768 × 384 in `art/welt/laden/`. Einbau in den Motor folgt.

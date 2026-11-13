@@ -122,7 +122,7 @@ def formen(B, roh, M):
     # Wasser unter Brücken (13.11., 22:38): Die Karte hat dort Brückenfelder; liegt eine Platte darüber und ist das nächste Feld, das weder Straße noch Brücke ist,
     # Wasser, gehört das Feld zum Gewässer (sonst lag dort seit dem Wasserspiegel ein Sandstreifen quer durchs Wasser)
     _, (jn, in_) = ndi.distance_transform_edt(np.isin(T, (1, 2, 9)), return_indices=True)
-    W4 = (T == 4) | ((T == 9) & unter_genau & (T[jn, in_] == 4) & ~fest);   # feste Felder (Straße, Widerlager) bleiben, wie sie sind
+    W4 = (T == 4) | ((T == 9) & unter_genau & (T[jn, in_] == 4) & ~ndi.binary_dilation(fest, structure=np.ones((3, 3), bool)));   # feste Felder (Straße, Widerlager) und ihr Nachbarfeld bleiben (sonst Kante am Widerlager)
     st['wasser_unter_bruecken'] = int((W4 & (T != 4)).sum())
     wasser = W4 & ~fest; lab_w, n_w = ndi.label(W4); spiegel = np.full((H, W), np.nan, np.float32); st['gewaesser'] = []
     for k in range(1, n_w + 1):

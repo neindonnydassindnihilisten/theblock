@@ -1,15 +1,17 @@
-# Abnahme-Bericht 2026-11-13-2225 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-2238 (13.11.2026)
 
-Auftrag im Wortlaut: „Glaube dass jede Brücke diese Fehler hat, nicht nur das, bei den ersten Bildern sieht man, dass die Begrenzung komplett schief ist, wie passiert sowas denn?: Siehe Bilder: Fixe erst nach Bestätigung von mir, und vor allem, wenn man es nicht später fixen kann. · Ladenfronten kannst du schonmal generieren nebenbei"
+Auftrag im Wortlaut: „Bin einverstanden mit deinen Vorschlägen, behebe! Command kann ich nicht ausführen grade, aber bilder sind gut. · Jetzt gings wieder"
 
-**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 0 teilweise · 2 offen · 1 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Erklären, wie die Fehler an den Brücken entstehen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 2 | Prüfen, ob es jede Brücke betrifft | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 3 | Nicht fixen vor Bestätigung | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 4 | Ladenfronten erzeugen | ◐ teilweise | 13 Bilder erzeugt; Herunterladen aus der Arbeitsumgebung gesperrt – braucht „Originale laden.command“ auf dem Rechner des Projektinhabers; Selbstprüfung und Einbau danach |
+| 1 | A: Wasser unter den Brücken | ✔ erfüllt | 0 von 13 Vergleichen FALSCH |
+| 2 | B: richtige Widerlager an den Brückenenden | ✔ erfüllt | tools/welt_bau.py vorhanden und belegt |
+| 3 | C: Brücken in der Karte gerade ziehen | ✗ nicht möglich | Kartenumbau verschob 1.134 Häuser und Läden – zurückgenommen; Entscheidung des Projektinhabers offen |
+| 4 | D: Passanten auf der Platte – später | ○ offen | vereinbart: später |
+| 5 | Originale der Ladenfronten holen, wenn das Command wieder geht, und prüfen | ✔ erfüllt | 13 |
+| 6 | Ladenfronten in den Motor einbauen | ○ offen | folgt als nächster Schritt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

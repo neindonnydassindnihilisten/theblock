@@ -185,15 +185,58 @@ for bf in BRF:
                 if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = sh
     n = bf['n'] + ((' (West)' if pts[len(pts) // 2][0] < W * M / 2 else ' (Ost)') if _namen[bf['n']] > 1 else '')
     BRUECKEN.append(dict(n=n, k=bf['kante'], hw=round(bw, 2), p=pts, h=[1 if q else 0 for q in hoch], hoch=int(sum(hoch)), _hm=hoch, _id=bf['kante']))
+# Widerlager (13.11., 22:43, Bestätigung 22:38): An jedem Plattenende ersetzen Flügelmauern in Richtung der Brücke die Raster-Stützmauern dort
+# (vorher: Treppe aus 3-m-Mauerblöcken auf dem Gehweg und Spalten an den Ecken, weil Brücke und Feldraster nicht parallel laufen). Dazu eine Stirnwand unter dem Plattenende.
+ENDEN = []
+for bf in BRF:
+    pts = bf['p']; hoch = bf['hoch']; bw = bf['hw']
+    for j in range(len(pts)):
+        if not hoch[j]: continue
+        for nb in (j - 1, j + 1):
+            if 0 <= nb < len(pts) and not hoch[nb] and ((nb == j - 1 and j + 1 < len(pts) and hoch[j + 1]) or (nb == j + 1 and j - 1 >= 0 and hoch[j - 1])):
+                ex, ez, ey = pts[j]; dx, dz = pts[nb][0] - ex, pts[nb][1] - ez; l = math.hypot(dx, dz) or 1
+                ENDEN.append(dict(e=(ex, ez, ey), u=(dx / l, dz / l), n=(-dz / l, dx / l), bw=bw, innen=pts[j - 1 if nb == j + 1 else j + 1]))
+def _im_widerlager(cx, cz):          # auf dem Land vor dem Plattenende, im Bereich der Flügelmauern: diese ersetzen die Raster-Stützmauern
+    for E in ENDEN:
+        rx, rz = cx - E['e'][0], cz - E['e'][1]; s_ = rx * E['u'][0] + rz * E['u'][1]; l_ = abs(rx * E['n'][0] + rz * E['n'][1])
+        if 0.0 <= s_ <= 9.5 and l_ <= E['bw'] - 0.3: return True     # nur Blöcke auf Fahrbahn und Gehweg; Ufermauern daneben bleiben (sonst Lücken an schrägen Brücken)
+    return False
+_st_vorher = len(STUETZ); STUETZ = [w for w in STUETZ if not _im_widerlager((w[0][0] + w[1][0]) / 2, (w[0][1] + w[1][1]) / 2)]
+def _platte_ueber(cx, cz):           # Unterkante der Platte über dieser Stelle (oder None) – Stützmauern unter der Platte enden darunter, statt durch die Platte zu ragen
+    best = None
+    for b in BRUECKEN:
+        P = b['p']; hf = b['h']
+        for k in range(len(P) - 1):
+            if not (hf[k] and hf[k + 1]): continue
+            (ax, az, ay), (bx, bz, by) = P[k], P[k + 1]; dx, dz = bx - ax, bz - az; l2 = dx * dx + dz * dz or 1; t = ((cx - ax) * dx + (cz - az) * dz) / l2
+            if 0 <= t <= 1 and math.hypot(ax + t * dx - cx, az + t * dz - cz) <= b['hw'] + .3: y = ay + t * (by - ay) - 0.9; best = y if best is None else min(best, y)
+    return best
+WIDERLAGER = dict(enden=len(ENDEN), stuetzmauern_ersetzt=_st_vorher - len(STUETZ), fluegel_stuecke=0, stirnwaende=0)
+for E in ENDEN:
+    (ex, ez, ey), (ux, uz), (nx, nz), bw = E['e'], E['u'], E['n'], E['bw']
+    for sd in (-1, 1):                                   # Flügelmauern: Fortsetzung des Geländers auf dem Land, 9 m in Stücken zu 1,5 m
+        for k in range(6):
+            s0, s1 = k * 1.5, (k + 1) * 1.5; a0, a1 = bw - .25, bw
+            q = [(ex + ux * s0 + nx * a0 * sd, ez + uz * s0 + nz * a0 * sd), (ex + ux * s1 + nx * a0 * sd, ez + uz * s1 + nz * a0 * sd), (ex + ux * s1 + nx * a1 * sd, ez + uz * s1 + nz * a1 * sd), (ex + ux * s0 + nx * a1 * sd, ez + uz * s0 + nz * a1 * sd)]
+            innen = max(hoehe(ex + ux * s + nx * (bw - 1.0) * sd, ez + uz * s + nz * (bw - 1.0) * sd) for s in (s0, s1))
+            aussen = min(hoehe(ex + ux * s + nx * (bw + o) * sd, ez + uz * s + nz * (bw + o) * sd) for s in (s0, s1) for o in (.5, 2.0))
+            koerper(q, innen + 1.1, min(aussen, innen) - .4, 'stuetzmauer', 'flach', 1); WIDERLAGER['fluegel_stuecke'] += 1
+    s_w = -1.5                                           # Stirnwand: 1,5 m unter der Platte, quer über die ganze Breite, bis unter die Platte
+    cx, cz = ex + ux * s_w, ez + uz * s_w; q = [(cx - nx * bw - ux * .3, cz - nz * bw - uz * .3), (cx + nx * bw - ux * .3, cz + nz * bw - uz * .3), (cx + nx * bw + ux * .3, cz + nz * bw + uz * .3), (cx - nx * bw + ux * .3, cz - nz * bw + uz * .3)]
+    unten = min(hoehe(cx + nx * o, cz + nz * o) for o in np.linspace(-bw, bw, 9))
+    oben = ey + (E['innen'][2] - ey) * (1.5 / max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez))) - 0.9
+    if oben - unten > .3: koerper(q, oben, unten - .4, 'stuetzmauer', 'flach', 1); WIDERLAGER['stirnwaende'] += 1
+print('Widerlager:', json.dumps(WIDERLAGER))
 # Stützmauern: wo zwei feste Höhen zu nah beieinander liegen (Widerlager am Wasser, Straße neben Straße); Krone 1 m über der höheren Seite, mit Kollision
 for (x0, z0), (x1, z1), oben, unten in STUETZ:
     dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; ux, uz = -dz / l * .2, dx / l * .2
     oben = max(oben, *(hoehe(x, z) for x, z in ((x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)))); unten = min(unten, *(hoehe(x, z) for x, z in ((x0, z0), (x1, z1))))
-    koerper([(x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)], oben + 1.0, unten - .4, 'stuetzmauer', 'flach', 1)
+    _pu = _platte_ueber((x0 + x1) / 2, (z0 + z1) / 2); _top = oben + 1.0 if _pu is None else min(oben + 1.0, _pu)
+    if _top - (unten - .4) > .3: koerper([(x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)], _top, unten - .4, 'stuetzmauer', 'flach', 1)
 BR_HOCH = {}
 for b in BRUECKEN:
     BR_HOCH[b['_id']] = [(q[0] / M, q[1] / M, bool(h)) for q, h in zip(b['p'], b.pop('_hm'))]; b.pop('_id')
-PRUEF.update(boden=GELST, gelaender_stuecke=GEL_N, stuetzmauer_stuecke=len(STUETZ), durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
+PRUEF.update(widerlager=WIDERLAGER, boden=GELST, gelaender_stuecke=GEL_N, stuetzmauer_stuecke=len(STUETZ), durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
 
 # ---------- Lieferung 2 (13.11.): Mauern, Stationen, Haltestellen, Telefone, Namen – schlichte Körper am richtigen Ort, kein Design ----------
 ARTEN += ['mauer', 'pfeiler', 'bahnsteig', 'stationsdach', 'wartehaus', 'telefon']
@@ -385,6 +428,10 @@ ORTE.append(dict(n='Test: Kanalbrücke Ostende (gemeldet 22:10)', x=round(141.5 
 ORTE.append(dict(n='Test: Wasser Kanaltal (Spiegel)', x=round(156 * M, 1), z=round(175 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Parkplatz Platte (eben)', x=round(370 * M, 1), z=round(162 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Ring Ost Brückenanfang (Buckel, offen)', x=round(672 * M, 1), z=round(33 * M, 1), blick=1.571, fest=1))
+ORTE.append(dict(n='Test: Ring West, Wasser unter der Brücke (22:38)', x=round(179 * M, 1), z=round(16 * M, 1), blick=0.0, fest=1))
+ORTE.append(dict(n='Test: Schräge, Brückenende (Widerlager)', x=round(137 * M, 1), z=round(316 * M, 1), blick=-1.2, fest=1))
+ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(716 * M, 1), z=round(556 * M, 1), blick=-1.571, fest=1))
+ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(166 * M, 1), z=round(573 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Marktplatz (1,8 m schief, offen)', x=round(385 * M, 1), z=round(504 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))

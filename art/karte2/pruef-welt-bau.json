@@ -19,12 +19,17 @@
   "bsp": []
  },
  "K2": {
-  "was": "Körper auf dem Boden (2515 geprüft, 95 hängen gewollt)",
-  "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 0",
-  "bsp": []
+  "was": "Körper auf dem Boden (2602 geprüft, 95 hängen gewollt)",
+  "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 13",
+  "bsp": [
+   "versinkt (Boden 0.95 m über der Oberkante): stuetzmauer Nr. 101657 bei 129,417",
+   "versinkt (Boden 0.92 m über der Oberkante): stuetzmauer Nr. 101537 bei 136,305",
+   "versinkt (Boden 0.90 m über der Oberkante): stuetzmauer Nr. 101665 bei 714,562",
+   "versinkt (Boden 0.89 m über der Oberkante): stuetzmauer Nr. 101550 bei 129,426"
+  ]
  },
  "K3": {
-  "was": "Böschungen abseits der Straßen (Raster 3 m, 236853 Nachbarpaare)",
+  "was": "Böschungen abseits der Straßen (Raster 3 m, 236842 Nachbarpaare)",
   "wert": "Median 3.3 % · 99 % unter 43 % · größte 67 % · über 67 % (1 : 1,5): 0 · über 100 %: 0 · größter Höhensprung 2.0 m",
   "bsp": [
    "67 % bei Feld 240,606 (2.0 m)",
@@ -35,7 +40,7 @@
  },
  "K5": {
   "was": "Brückenplatte über die ganze Breite von Fahrbahn und Gehweg",
-  "wert": "0 von 2053 Querproben fallen neben die Platte",
+  "wert": "0 von 2017 Querproben fallen neben die Platte",
   "bsp": []
  },
  "K6": {

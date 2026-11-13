@@ -7641,6 +7641,99 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2238",
+   "zeit": "2026-11-13 22:38",
+   "wortlaut": "Bin einverstanden mit deinen Vorschlägen, behebe! Command kann ich nicht ausführen grade, aber bilder sind gut. · Jetzt gings wieder",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "A: Wasser unter den Brücken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_masse.py",
+       "erwartet": [
+        "M8 +ok",
+        "0 von 13 Vergleichen FALSCH"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B: richtige Widerlager an den Brückenenden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "WIDERLAGER",
+        "Test: Kaistraße Ost, Brückenende (Widerlager)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "C: Brücken in der Karte gerade ziehen",
+     "status": "nicht möglich",
+     "fehlt": "Kartenumbau verschob 1.134 Häuser und Läden – zurückgenommen; Entscheidung des Projektinhabers offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "C Brücken in der Karte gerade ziehen: zurückgenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "D: Passanten auf der Platte – später",
+     "status": "offen",
+     "fehlt": "vereinbart: später",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "Passanten stecken in Brückenplatten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Originale der Ladenfronten holen, wenn das Command wieder geht, und prüfen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/welt/laden/*.webp | wc -l",
+       "erwartet": [
+        "^13"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Ladenfronten in den Motor einbauen",
+     "status": "offen",
+     "fehlt": "folgt als nächster Schritt",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Ladenfronten im Spiel"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

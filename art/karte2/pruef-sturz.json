@@ -4,9 +4,18 @@
  "ergebnis": {
   "A": {
    "was": "Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)",
-   "paare": 5,
-   "stellen": 3,
+   "paare": 7,
+   "stellen": 4,
    "liste": [
+    {
+     "feld": [
+      134,
+      316
+     ],
+     "punkte": 2,
+     "max_m": 1.6,
+     "laenge_m": 3
+    },
     {
      "feld": [
       136,
@@ -38,8 +47,8 @@
   },
   "B": {
    "was": "Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)",
-   "paare": 283,
-   "stellen": 60,
+   "paare": 292,
+   "stellen": 63,
    "liste": [
     {
      "feld": [
@@ -151,6 +160,15 @@
     },
     {
      "feld": [
+      164,
+      578
+     ],
+     "punkte": 4,
+     "max_m": 0.8,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
       170,
       224
      ],
@@ -241,6 +259,15 @@
     },
     {
      "feld": [
+      140,
+      426
+     ],
+     "punkte": 2,
+     "max_m": 0.9,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
       170,
       260
      ],
@@ -265,6 +292,24 @@
      "punkte": 4,
      "max_m": 0.4,
      "laenge_m": 6
+    },
+    {
+     "feld": [
+      713,
+      551
+     ],
+     "punkte": 2,
+     "max_m": 0.8,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      708,
+      552
+     ],
+     "punkte": 2,
+     "max_m": 0.8,
+     "laenge_m": 3
     },
     {
      "feld": [
@@ -373,15 +418,6 @@
      "punkte": 2,
      "max_m": 0.4,
      "laenge_m": 3
-    },
-    {
-     "feld": [
-      713,
-      551
-     ],
-     "punkte": 1,
-     "max_m": 0.8,
-     "laenge_m": 2
     },
     {
      "feld": [
@@ -585,7 +621,7 @@
   },
   "F": {
    "was": "Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)",
-   "paare": 7697,
+   "paare": 7695,
    "stellen": 237,
    "liste": [
     {
@@ -788,21 +824,21 @@
     },
     {
      "feld": [
-      137,
-      302
-     ],
-     "punkte": 41,
-     "max_m": 0.9,
-     "laenge_m": 20
-    },
-    {
-     "feld": [
       174,
       239
      ],
      "punkte": 40,
      "max_m": 0.9,
      "laenge_m": 24
+    },
+    {
+     "feld": [
+      137,
+      302
+     ],
+     "punkte": 40,
+     "max_m": 0.9,
+     "laenge_m": 18
     },
     {
      "feld": [
@@ -2737,34 +2773,43 @@
   },
   "E": {
    "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
-   "paare": 43,
-   "stellen": 34,
+   "paare": 47,
+   "stellen": 36,
    "liste": [
     {
      "feld": [
-      134,
+      135,
+      318
+     ],
+     "punkte": 2,
+     "max_m": 1.6,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      132,
       306
      ],
      "punkte": 2,
-     "max_m": 1.8,
+     "max_m": 1.2,
      "laenge_m": 3
     },
     {
      "feld": [
       132,
+      308
+     ],
+     "punkte": 2,
+     "max_m": 1.2,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      130,
       310
      ],
      "punkte": 2,
-     "max_m": 1.8,
-     "laenge_m": 3
-    },
-    {
-     "feld": [
-      132,
-      312
-     ],
-     "punkte": 2,
-     "max_m": 1.8,
+     "max_m": 1.2,
      "laenge_m": 3
     },
     {
@@ -2773,7 +2818,7 @@
       314
      ],
      "punkte": 2,
-     "max_m": 1.8,
+     "max_m": 1.2,
      "laenge_m": 3
     },
     {
@@ -2796,8 +2841,8 @@
     },
     {
      "feld": [
-      135,
-      307
+      132,
+      311
      ],
      "punkte": 1,
      "max_m": 1.7,
@@ -2806,25 +2851,34 @@
     {
      "feld": [
       134,
-      310
+      306
      ],
      "punkte": 1,
-     "max_m": 1.7,
+     "max_m": 1.6,
      "laenge_m": 2
     },
     {
      "feld": [
       133,
-      312
+      309
      ],
      "punkte": 1,
-     "max_m": 1.7,
+     "max_m": 1.6,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      131,
+      314
+     ],
+     "punkte": 1,
+     "max_m": 1.6,
      "laenge_m": 2
     },
     {
      "feld": [
       132,
-      315
+      316
      ],
      "punkte": 1,
      "max_m": 1.6,
@@ -2841,8 +2895,8 @@
     },
     {
      "feld": [
-      712,
-      557
+      714,
+      561
      ],
      "punkte": 1,
      "max_m": 1.2,
@@ -3050,8 +3104,8 @@
   },
   "G": {
    "was": "Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)",
-   "paare": 1089,
-   "stellen": 191,
+   "paare": 1103,
+   "stellen": 199,
    "liste": [
     {
      "feld": [
@@ -3235,6 +3289,15 @@
     },
     {
      "feld": [
+      714,
+      551
+     ],
+     "punkte": 4,
+     "max_m": 0.8,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
       156,
       384
      ],
@@ -3286,6 +3349,15 @@
      "punkte": 12,
      "max_m": 0.2,
      "laenge_m": 9
+    },
+    {
+     "feld": [
+      164,
+      579
+     ],
+     "punkte": 3,
+     "max_m": 0.8,
+     "laenge_m": 4
     },
     {
      "feld": [
@@ -3442,6 +3514,15 @@
     },
     {
      "feld": [
+      164,
+      578
+     ],
+     "punkte": 3,
+     "max_m": 0.4,
+     "laenge_m": 4
+    },
+    {
+     "feld": [
       388,
       580
      ],
@@ -3559,6 +3640,24 @@
     },
     {
      "feld": [
+      134,
+      316
+     ],
+     "punkte": 1,
+     "max_m": 0.8,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      135,
+      317
+     ],
+     "punkte": 1,
+     "max_m": 0.8,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
       159,
       474
      ],
@@ -3610,15 +3709,6 @@
      "punkte": 4,
      "max_m": 0.2,
      "laenge_m": 4
-    },
-    {
-     "feld": [
-      714,
-      552
-     ],
-     "punkte": 2,
-     "max_m": 0.4,
-     "laenge_m": 3
     },
     {
      "feld": [
@@ -3802,6 +3892,24 @@
     },
     {
      "feld": [
+      140,
+      426
+     ],
+     "punkte": 1,
+     "max_m": 0.5,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      141,
+      427
+     ],
+     "punkte": 1,
+     "max_m": 0.5,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
       220,
       36
      ],
@@ -3970,6 +4078,24 @@
      "punkte": 2,
      "max_m": 0.2,
      "laenge_m": 3
+    },
+    {
+     "feld": [
+      707,
+      552
+     ],
+     "punkte": 1,
+     "max_m": 0.4,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      708,
+      553
+     ],
+     "punkte": 1,
+     "max_m": 0.4,
+     "laenge_m": 2
     },
     {
      "feld": [

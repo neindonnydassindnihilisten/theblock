@@ -124,6 +124,11 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
 | E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
 | F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
+| A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | offen – Sprungpunkt „Test: Schräge, Brückenende (Widerlager)“ |
+| P1d: 468 Bildpunkte Ufer ohne Wasserspiegel an den Enden der Schräge | 134,316 u. a. | offen |
+| W2: Flächen unter Brücken als Inseln (7 Inseln, 2.645 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
+| Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Widerlager deckt es; Karte gerade ziehen (C) wartet auf Entscheidung |
+| Passanten stecken in Brückenplatten (D) | alle Brücken | später |
 
 ## 9. Stand der Stücke
 ### Stück 1 – Boden fertig (13.11., 21:00)
