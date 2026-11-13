@@ -1,0 +1,110 @@
+{
+ "datei": "dist/der-block-welt.html",
+ "falsch": 0,
+ "ergebnis": [
+  {
+   "nr": "M1",
+   "was": "Häuser: da, Umriss, Höhe, Fußboden wie in der Karte",
+   "soll": "1296 Häuser",
+   "ist": "1296 da · Umriss anders 0 · Höhe anders 0 · Fußboden anders 0",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M1b",
+   "was": "Fernbahn-Damm: Stücke nur angehoben, nie niedriger als in der Karte",
+   "soll": "48 Stücke",
+   "ist": "0 niedriger",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M2",
+   "was": "Straßenbrücken: Breite der Platte = Fahrbahn + Gehwege",
+   "soll": "Ring (West) 37 m, Ring (Ost) 37 m, Kaistraße (West) 36 m, Kaistraße (Ost) 36 m, Schräge 36 m, Kanalbrücke 29 m",
+   "ist": "Ring (West) 36.6 m, Ring (Ost) 36.6 m, Kaistraße (West) 36.0 m, Kaistraße (Ost) 36.0 m, Schräge 36.0 m, Kanalbrücke 29.4 m",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M3",
+   "was": "Straßen im Boden: Fahrbahn ±0,75 m, kein Gehweg schmaler als in der Karte (abseits der Kreuzungen; breiter, wo ein Platz anschließt)",
+   "soll": "733 Querschnitte",
+   "ist": "0 weichen ab",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M4",
+   "was": "Hochbahn: ein Stück je Trassenabschnitt, Breite wie in der Karte",
+   "soll": "291 Stücke, 13.8 m",
+   "ist": "291 Stücke, 13.8–13.8 m",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M4b",
+   "was": "Hochbahn-Stationen am Ort der Karte (±1 m)",
+   "soll": "7",
+   "ist": "0 daneben",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M4c",
+   "was": "Bahnsteige: zwei je Station",
+   "soll": "14",
+   "ist": "14",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M5",
+   "was": "Mauer am Werk: Länge der vollen Mauer, Höhe über dem höheren Boden, Tor",
+   "soll": "939 m, 3.5 m hoch, Tor 12 m",
+   "ist": "936 m (ohne Überlappung an den Stoßstellen) in 305 Stücken genau 3.5 m hoch, Pfeilerabstand 12.0 m; dazu 6 Mauerreste",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M6",
+   "was": "Haltestellen: ein Wartehäuschen (4 Teile) je Haltestelle",
+   "soll": "25",
+   "ist": "25",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M6b",
+   "was": "Telefone: eine Zelle je Telefon der Karte",
+   "soll": "14",
+   "ist": "14",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M6c",
+   "was": "Sonderbauten: an der Stelle der Karte steht ein Haus",
+   "soll": "11",
+   "ist": "0 ohne Haus",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M7",
+   "was": "Übergänge: Zebra ohne Ampel, Furt mit Ampel",
+   "soll": "611 Zebra, 90 Furt",
+   "ist": "611 Zebra, 90 Furt",
+   "ok": true,
+   "bsp": []
+  },
+  {
+   "nr": "M8",
+   "was": "Wasser: jedes Wasserfeld der Karte ist Wasser; dazu nur Brückenfelder unter hohen Platten",
+   "soll": "415168 Bildpunkte, Rest nur unter Brücken",
+   "ist": "2420 anders, davon 2420 Wasser unter Brücken",
+   "ok": true,
+   "bsp": []
+  }
+ ]
+}

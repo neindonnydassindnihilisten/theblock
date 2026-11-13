@@ -137,14 +137,14 @@
   {
    "nr": "K12",
    "regel": "Gebäude liefern Nummer, Eingang, Wohnungen, Ecke",
-   "wert": "1296 Gebäude · 90 mit Laden · 701 Übergänge · 25 Haltestellen",
+   "wert": "1296 Gebäude · 93 mit Laden · 701 Übergänge · 25 Haltestellen",
    "ok": true,
    "stellen": []
   },
   {
    "nr": "K15",
    "regel": "Kaufbare Gebäude eingeplant",
-   "wert": "Platte 20 · Mitte 30 · Ostkreuz 20 · Kanalviertel 20 · Feld 8 · Hafen 13 · Werk 1 · Labor möglich 72 · Growhaus möglich 60",
+   "wert": "Platte 17 · Mitte 30 · Ostkreuz 20 · Kanalviertel 20 · Feld 8 · Hafen 13 · Werk 1 · Labor möglich 72 · Growhaus möglich 57",
    "ok": true,
    "stellen": []
   },
@@ -172,7 +172,7 @@
   {
    "nr": "Orte",
    "regel": "Pflicht-Orte und Läden",
-   "wert": "abschlepper 1 · amt 1 · autohaendler 1 · baecker 13 · bank 2 · bastler 1 · baumarkt 1 · boxkeller 1 · cafe 1 · club 1 · currywurst 12 · drogerie 1 · fitness 1 · friseur 2 · hafenkneipe 2 · hehler 2 · hinterzimmer 1 · imbiss 2 · jugendtreff 1 · kampfsportschule 1 · kaufhalle 1 · kiosk 12 · klamotten 2 · klinik 1 · kneipe 7 · lackierer 1 · mixtape 3 · rathaus 1 · ringerverein 1 · schrottpresse 1 · spielhalle 1 · supermarkt 4 · tankstelle 1 · taxistand 1 · troedel 1 · tuner 1 · wache 1 · waschsalon 1 · wettbuero 1",
+   "wert": "abschlepper 1 · amt 1 · autohaendler 1 · baecker 13 · bank 2 · bastler 1 · baumarkt 1 · boxkeller 1 · cafe 1 · club 1 · currywurst 12 · discounter 1 · drogerie 1 · fitness 1 · friseur 2 · hafenkneipe 2 · hehler 2 · hinterzimmer 1 · imbiss 2 · jugendtreff 1 · kampfsportschule 1 · kaufhalle 1 · kiosk 12 · klamotten 3 · klinik 1 · kneipe 7 · lackierer 1 · mixtape 3 · rathaus 1 · ringerverein 1 · schrottpresse 1 · spielhalle 1 · supermarkt 4 · tankstelle 1 · taxistand 1 · troedel 1 · tuner 1 · videothek 1 · wache 1 · waschsalon 1 · wettbuero 1",
    "ok": true,
    "stellen": []
   },
@@ -326,7 +326,7 @@
   {
    "nr": "O9",
    "regel": "Jeder Laden und Ort hat die Vorgabe „eigene Form, eigenes Design, eigener Innenraum\"",
-   "wert": "90 von 90 Läden mit Vorgabe · davon Filialen einer Kette (Grundbild der Marke, leichte Unterschiede je Filiale): 21",
+   "wert": "93 von 93 Läden mit Vorgabe · davon Filialen einer Kette (Grundbild der Marke, leichte Unterschiede je Filiale): 24",
    "ok": true,
    "stellen": []
   },

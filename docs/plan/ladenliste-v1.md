@@ -28,16 +28,17 @@
 | Jugendtreff | **Pisser** | Platte |
 Einverstanden: die 13 Fronten (Abschnitt 3) und Schilder als Schrift im Motor.
 
-**Was davon nicht zur gesperrten Karte passt (Entwurf 15) – braucht eine kleine Kartenrunde oder eine andere Lösung:**
-| Wunsch | In der Karte | Frage |
+**Antworten 20:29 und Kartenrunde 4 (Entwurf 16, 20:36, nicht gesperrt):**
+| Frage | Antwort | In der Karte |
 |---|---|---|
-| Kaufhalle = Saufland, Fetto = kleiner Discounter | Die Kaufhalle (Platte Ost) trägt die Marke Fetto; einen eigenen Laden für Fetto gibt es nicht | Kaufhalle auf Saufland umstellen ist nur ein Name. **Wo steht Fetto?** |
-| Zeh & Haar in der Platte | steht in der Mitte („Hinter der Meile“); in der Platte gibt es keinen Klamottenladen | in die Platte verlegen (in ein Erdgeschoss eines Plattenbaus)? |
-| Arschlecker in der Platte | steht in der Mitte; in der Platte gibt es keine Drogerie | ebenso verlegen? |
-| E'DICKER und Alda gehoben | E'DICKER in der Mitte (passt zu Besuchern der Meile); **Alda am Festplatz im Feld, dem ärmsten Viertel** | Alda dort lassen oder tauschen (z. B. mit SHNIDL im Kanalviertel, wo „am Wasser besser Gestellte“ wohnen)? |
-| Penner Discounter | Platte Ost – passt | – |
-
-**Noch offen:** Tankstelle („Minöl“ oder „Sprit & Sprit“ oder eigener Name) und die Namen der Einzelläden unten.
+| Wo steht Fetto? | „Platte, nahe Penner“ | Fetto (Art `discounter`) im Plattenbau Platte Ost bei 496,80 – zwischen Saufland (443,87) und Penner (564,79) |
+| Zeh & Haar und Arschlecker | in die Platte | Zeh & Haar im Plattenbau Platte West bei 337,80; Arschlecker in Platte West bei 368,42 |
+| Ihre alten Plätze in der Mitte | „Andere Läden rein“ | Vögler (Klamotten, normal; Marke aus `marken.md`) im alten Haus von Zeh & Haar; **Videothek** im alten Haus von Arschlecker – **Name offen** |
+| Alda im armen Feld | „Mit SHNIDL tauschen“ | Alda jetzt im Kanalviertel, SHNIDL am Festplatz im Feld |
+| Tankstelle | **„Deutsche Wüste“** | ✔ |
+| Kaufhalle | Saufland | ✔ |
+| alle übrigen Namen aus Abschnitt 0 | | ✔ als Marke des Ladens in der Karte |
+**Was sich dabei sonst geändert hat (gemessen gegen Entwurf 15):** nur diese Läden; 29 Häuser tragen nur einen neuen Namen. Die drei Plattenbauten mit neuem Laden waren als Wohnung kaufbar; als Ketten sind sie es nicht mehr (Regel `marken.md` 1: Ketten nicht kaufbar) – Platte hat damit 3 kaufbare Häuser weniger. Die Videothek ist nicht kaufbar (ihr Haus war vorher eine Kette). Prüfer 48 Regeln, 0 Fehler; Spurnetz 0; Verkehr 0 Zusammenstöße.
 
 ## 1. Stand in der Karte (Entwurf 15, vor diesen Entscheidungen)
 | Laden | Marke | Wo |

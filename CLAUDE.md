@@ -34,7 +34,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 ## 4. Wo wir stehen (13.11.2026)
 | Baustein | Stand |
 |---|---|
-| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | **Entwurf 15 gesperrt** (13.11., 19:45; Mauer am Werk 3,5 m, Grundstück halb so groß, Westpark und Ostpark); Generator, Prüfer (48 Regeln), Editor |
+| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 15 gesperrt (19:45); **Arbeitskarte = Entwurf 16** (Kartenrunde 4, 20:36: Läden mit Namen und Klassen, `ladenliste-v1.md`; nicht gesperrt); Generator, Prüfer (48 Regeln), Editor |
 | Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); seit Lieferung 1 (13.11., abgenommen 13:21): Boden aus den Straßenlinien, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; liest 16 von 35 Feldern, Wächter für den Rest; Sammellauf `sh tools/welt_tests.sh <arbeitsordner>` |
 | Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Dächer | „zum Testen passt es“ |
 | Verkehr, ferne Stufe (Rechenkern) | gemessen |

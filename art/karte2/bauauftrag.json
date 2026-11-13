@@ -100,7 +100,7 @@
    "laden": {
     "s": "kaufhalle",
     "kette": true,
-    "marke": "Fetto",
+    "marke": "Saufland",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -236,7 +236,7 @@
    "laden": {
     "s": "tankstelle",
     "kette": false,
-    "marke": "",
+    "marke": "Deutsche Wüste",
     "eigenbau": true,
     "design": {
      "form": "eigen",
@@ -372,7 +372,7 @@
    "laden": {
     "s": "klinik",
     "kette": false,
-    "marke": "",
+    "marke": "Melusinenhospital",
     "eigenbau": true,
     "spiel": "klinik",
     "obj": 23,
@@ -421,7 +421,7 @@
    "laden": {
     "s": "club",
     "kette": false,
-    "marke": "",
+    "marke": "Speckschüttler",
     "eigenbau": true,
     "design": {
      "form": "eigen",
@@ -521,7 +521,7 @@
    "laden": {
     "s": "supermarkt",
     "kette": true,
-    "marke": "Alda",
+    "marke": "SHNIDL",
     "eigenbau": true,
     "design": {
      "form": "eigen",
@@ -617,7 +617,7 @@
    "laden": {
     "s": "supermarkt",
     "kette": true,
-    "marke": "SHNIDL",
+    "marke": "Alda",
     "eigenbau": true,
     "design": {
      "form": "eigen",
@@ -665,7 +665,7 @@
    "laden": {
     "s": "autohaendler",
     "kette": false,
-    "marke": "",
+    "marke": "Fast wie neu",
     "eigenbau": true,
     "spiel": "autos",
     "obj": 24,
@@ -719,7 +719,7 @@
    "laden": {
     "s": "fitness",
     "kette": false,
-    "marke": "",
+    "marke": "Alles Natur Bruder",
     "eigenbau": true,
     "design": {
      "form": "eigen",
@@ -825,7 +825,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -928,7 +928,7 @@
    "laden": {
     "s": "klamotten",
     "kette": true,
-    "marke": "Zeh & Haar",
+    "marke": "Vögler",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -975,7 +975,7 @@
    "laden": {
     "s": "amt",
     "kette": false,
-    "marke": "",
+    "marke": "Unsicher",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1120,7 +1120,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1167,7 +1167,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1267,7 +1267,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1368,7 +1368,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1568,7 +1568,7 @@
    "laden": {
     "s": "wettbuero",
     "kette": false,
-    "marke": "",
+    "marke": "Glückspilz",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1817,7 +1817,7 @@
    "laden": {
     "s": "spielhalle",
     "kette": false,
-    "marke": "",
+    "marke": "Glückssträhne",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2025,7 +2025,7 @@
    "laden": {
     "s": "bank",
     "kette": false,
-    "marke": "",
+    "marke": "Deutsch & Blank",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2393,7 +2393,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2440,7 +2440,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2541,7 +2541,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3282,7 +3282,7 @@
    "laden": {
     "s": "bank",
     "kette": false,
-    "marke": "",
+    "marke": "Schweinspart",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4064,9 +4064,9 @@
    "wohnungen": 8,
    "bewohner": 0,
    "laden": {
-    "s": "drogerie",
-    "kette": true,
-    "marke": "Arschlecker",
+    "s": "videothek",
+    "kette": false,
+    "marke": "",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4561,22 +4561,27 @@
    },
    "wohnungen": 248,
    "bewohner": 8,
-   "laden": null,
-   "kaufbar": {
-    "typ": "wohnung",
-    "neben": [
-     "leere wohnung"
-    ],
-    "labor": false,
-    "grow": true
+   "laden": {
+    "s": "drogerie",
+    "kette": true,
+    "marke": "Arschlecker",
+    "design": {
+     "form": "eigen",
+     "aussen": "eigen",
+     "innen": "eigen",
+     "kette": "gemeinsames Grundbild der Marke, jede Filiale mit leichten Unterschieden"
+    }
    },
+   "kaufbar": null,
    "z_m": 35.59,
    "hang_m": 0.64,
    "crew": "",
    "hinterhaus": false,
    "fassungen": [
     "tag",
-    "nacht"
+    "nacht",
+    "offen",
+    "zu"
    ]
   },
   {
@@ -4842,7 +4847,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4889,7 +4894,7 @@
    "laden": {
     "s": "jugendtreff",
     "kette": false,
-    "marke": "",
+    "marke": "Pisser",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4935,7 +4940,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4979,22 +4984,27 @@
    },
    "wohnungen": 171,
    "bewohner": 8,
-   "laden": null,
-   "kaufbar": {
-    "typ": "wohnung",
-    "neben": [
-     "leere wohnung"
-    ],
-    "labor": false,
-    "grow": true
+   "laden": {
+    "s": "klamotten",
+    "kette": true,
+    "marke": "Zeh & Haar",
+    "design": {
+     "form": "eigen",
+     "aussen": "eigen",
+     "innen": "eigen",
+     "kette": "gemeinsames Grundbild der Marke, jede Filiale mit leichten Unterschieden"
+    }
    },
+   "kaufbar": null,
    "z_m": 34.21,
    "hang_m": 0.86,
    "crew": "",
    "hinterhaus": false,
    "fassungen": [
     "tag",
-    "nacht"
+    "nacht",
+    "offen",
+    "zu"
    ]
   },
   {
@@ -5066,7 +5076,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -5110,22 +5120,27 @@
    },
    "wohnungen": 147,
    "bewohner": 8,
-   "laden": null,
-   "kaufbar": {
-    "typ": "wohnung",
-    "neben": [
-     "leere wohnung"
-    ],
-    "labor": false,
-    "grow": true
+   "laden": {
+    "s": "discounter",
+    "kette": true,
+    "marke": "Fetto",
+    "design": {
+     "form": "eigen",
+     "aussen": "eigen",
+     "innen": "eigen",
+     "kette": "gemeinsames Grundbild der Marke, jede Filiale mit leichten Unterschieden"
+    }
    },
+   "kaufbar": null,
    "z_m": 35.74,
    "hang_m": 0.81,
    "crew": "",
    "hinterhaus": false,
    "fassungen": [
     "tag",
-    "nacht"
+    "nacht",
+    "offen",
+    "zu"
    ]
   },
   {
@@ -5155,7 +5170,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -5467,7 +5482,7 @@
    "laden": {
     "s": "baecker",
     "kette": true,
-    "marke": "Bäckerei-Kette",
+    "marke": "Goldene Kruste",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -5970,7 +5985,7 @@
    "laden": {
     "s": "baumarkt",
     "kette": false,
-    "marke": "",
+    "marke": "Halbe Sachen",
     "spiel": "baumarkt",
     "obj": 20,
     "design": {

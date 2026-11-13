@@ -1,0 +1,257 @@
+{
+ "hinweis": "Stellen, an denen der Blick eine lange Achse entlang ins Leere läuft. Hier gehört später ein Blickfang hin (Landmarke, Turm, Kran, Reklame, Querbau). Liste für den Inhalt, kein Fehler der Karte.",
+ "stellen": [
+  {
+   "achse": "Feldstraße",
+   "sicht_m": 1248,
+   "x": 645.4,
+   "y": 299.9
+  },
+  {
+   "achse": "Feldstraße",
+   "sicht_m": 1125,
+   "x": 610.4,
+   "y": 300.0
+  },
+  {
+   "achse": "Feldstraße",
+   "sicht_m": 1065,
+   "x": 285.2,
+   "y": 297.5
+  },
+  {
+   "achse": "Magistrale",
+   "sicht_m": 1203,
+   "x": 639.2,
+   "y": 132.0
+  },
+  {
+   "achse": "Magistrale",
+   "sicht_m": 1182,
+   "x": 251.0,
+   "y": 129.9
+  },
+  {
+   "achse": "Magistrale",
+   "sicht_m": 984,
+   "x": 554.2,
+   "y": 132.0
+  },
+  {
+   "achse": "Kaistraße",
+   "sicht_m": 1047,
+   "x": 495.6,
+   "y": 587.3
+  },
+  {
+   "achse": "Kaistraße",
+   "sicht_m": 870,
+   "x": 460.5,
+   "y": 588.0
+  },
+  {
+   "achse": "Kaistraße",
+   "sicht_m": 858,
+   "x": 288.8,
+   "y": 577.5
+  },
+  {
+   "achse": "Achse",
+   "sicht_m": 987,
+   "x": 408.0,
+   "y": 140.6
+  },
+  {
+   "achse": "Achse",
+   "sicht_m": 966,
+   "x": 408.2,
+   "y": 187.2
+  },
+  {
+   "achse": "Achse",
+   "sicht_m": 786,
+   "x": 399.1,
+   "y": 511.9
+  },
+  {
+   "achse": "Wallstraße",
+   "sicht_m": 903,
+   "x": 654.0,
+   "y": 260.3
+  },
+  {
+   "achse": "Wallstraße",
+   "sicht_m": 570,
+   "x": 655.0,
+   "y": 342.9
+  },
+  {
+   "achse": "Wallstraße",
+   "sicht_m": 564,
+   "x": 654.0,
+   "y": 192.1
+  },
+  {
+   "achse": "Westachse",
+   "sicht_m": 801,
+   "x": 225.2,
+   "y": 78.6
+  },
+  {
+   "achse": "Westachse",
+   "sicht_m": 600,
+   "x": 229.0,
+   "y": 112.5
+  },
+  {
+   "achse": "Westachse",
+   "sicht_m": 600,
+   "x": 219.7,
+   "y": 433.9
+  },
+  {
+   "achse": "Bahnhofstraße",
+   "sicht_m": 555,
+   "x": 585.0,
+   "y": 320.6
+  },
+  {
+   "achse": "Rampenstraße",
+   "sicht_m": 600,
+   "x": 506.6,
+   "y": 239.3
+  },
+  {
+   "achse": "Rampenstraße",
+   "sicht_m": 387,
+   "x": 507.0,
+   "y": 324.0
+  },
+  {
+   "achse": "Rampenstraße",
+   "sicht_m": 387,
+   "x": 501.7,
+   "y": 455.1
+  },
+  {
+   "achse": "Kanalbrücke",
+   "sicht_m": 384,
+   "x": 172.8,
+   "y": 421.9
+  },
+  {
+   "achse": "Kanalbrücke",
+   "sicht_m": 357,
+   "x": 96.3,
+   "y": 421.5
+  },
+  {
+   "achse": "Meile",
+   "sicht_m": 417,
+   "x": 625.5,
+   "y": 511.5
+  },
+  {
+   "achse": "Meile",
+   "sicht_m": 402,
+   "x": 451.3,
+   "y": 521.0
+  },
+  {
+   "achse": "Meile",
+   "sicht_m": 375,
+   "x": 562.1,
+   "y": 516.1
+  },
+  {
+   "achse": "Schräge",
+   "sicht_m": 561,
+   "x": 196.9,
+   "y": 337.9
+  },
+  {
+   "achse": "Schräge",
+   "sicht_m": 477,
+   "x": 367.2,
+   "y": 414.5
+  },
+  {
+   "achse": "Schräge",
+   "sicht_m": 471,
+   "x": 333.2,
+   "y": 402.0
+  },
+  {
+   "achse": "Grenzstraße",
+   "sicht_m": 582,
+   "x": 321.0,
+   "y": 320.0
+  },
+  {
+   "achse": "Grenzstraße",
+   "sicht_m": 564,
+   "x": 318.5,
+   "y": 483.4
+  },
+  {
+   "achse": "Grenzstraße",
+   "sicht_m": 495,
+   "x": 321.0,
+   "y": 368.6
+  },
+  {
+   "achse": "Mittelstraße",
+   "sicht_m": 420,
+   "x": 644.1,
+   "y": 362.4
+  },
+  {
+   "achse": "Mittelstraße",
+   "sicht_m": 411,
+   "x": 502.8,
+   "y": 366.1
+  },
+  {
+   "achse": "Hafenstraße",
+   "sicht_m": 402,
+   "x": 452.7,
+   "y": 629.9
+  },
+  {
+   "achse": "Hafenstraße",
+   "sicht_m": 387,
+   "x": 493.6,
+   "y": 628.0
+  },
+  {
+   "achse": "Stich Ost",
+   "sicht_m": 351,
+   "x": 531.0,
+   "y": 171.0
+  },
+  {
+   "achse": "Hinterm Damm",
+   "sicht_m": 324,
+   "x": 567.0,
+   "y": 185.0
+  },
+  {
+   "achse": "Hinterm Damm",
+   "sicht_m": 255,
+   "x": 524.2,
+   "y": 183.0
+  },
+  {
+   "achse": "Hinterm Damm",
+   "sicht_m": 255,
+   "x": 489.9,
+   "y": 186.1
+  },
+  {
+   "achse": "Uferstraße",
+   "sicht_m": 276,
+   "x": 147.0,
+   "y": 424.4
+  }
+ ]
+}

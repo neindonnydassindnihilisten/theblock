@@ -730,7 +730,7 @@ def sonderbauten():
         if quer: BAU_ = (X, Y if vorn else Y + hof, b, tf); HOF_ = (X, Y + tf if vorn else Y, b, hof)
         else: BAU_ = (X if vorn else X + hof, Y, tf, b); HOF_ = (X + tf if vorn else X, Y, hof, b)
         R_ = lambda q, e=0.0: [(q[0] + e, q[1] + e), (q[0] + q[2] - e, q[1] + e), (q[0] + q[2] - e, q[1] + q[3] - e), (q[0] + e, q[1] + q[3] - e)]
-        hh = haus(R_(BAU_, .3), sb['h'], sb['d'], 0.0, art=sb['art'], frei=True, name=sb['n'], fest=True, sonder=dict(s=sb['s'], marke=sb.get('marke', ''), kette=bool(sb.get('marke')), spiel=sb.get('spiel')))
+        hh = haus(R_(BAU_, .3), sb['h'], sb['d'], 0.0, art=sb['art'], frei=True, name=sb['n'], fest=True, sonder=dict(s=sb['s'], marke=sb.get('marke', ''), kette=bool(sb.get('kette', bool(sb.get('marke')))), spiel=sb.get('spiel')))
         if hh is None: print('  Sonderbau', sb['s'], ': Haus nicht gesetzt (Hang)'); continue
         if hof:
             platz(R_(HOF_), T['WALK' if vor else 'HOF'], sb.get('hofname', 'Hof'), sperr=True)
@@ -1228,13 +1228,13 @@ for e in ORTE2:
     if e['art'] != 'baeckerei': continue
     kand = sorted((hyp(h['c'][0] - e['x'], h['c'][1] - e['y']), i) for i, h in enumerate(HAUS) if h['eingang'] and 'laden' not in h and h['art'] in WOHN and h['art'] != 'hinterhaus')
     if kand and kand[0][0] < 70:
-        h = HAUS[kand[0][1]]; h['laden'] = dict(s='baecker', kette=True, marke='Bäckerei-Kette'); e.update(gesetzt=True, haus=h['nr'], x=round(h['c'][0], 1), y=round(h['c'][1], 1)); FILIALEN += 1
+        h = HAUS[kand[0][1]]; h['laden'] = dict(s='baecker', kette=True, marke=C.get('baecker_marke', 'Bäckerei-Kette')); e.update(gesetzt=True, haus=h['nr'], x=round(h['c'][0], 1), y=round(h['c'][1], 1)); FILIALEN += 1
 if ORTE2: print('Bäckerei-Filialen in Häusern: %d von %d' % (FILIALEN, sum(1 for e in ORTE2 if e['art'] == 'baeckerei')))
 for h in HAUS:
     if h['art'] == 'imbiss' and h['eingang']: h['laden'] = dict(s='currywurst', kette=False, marke='')
 # feste Bauten sind selbst Orte
 for h in HAUS:
-    if h.get('fest') and h['art'] in ('kaufhalle',): h['laden'] = dict(s='kaufhalle', kette=True, marke='Fetto')
+    if h.get('fest') and h['art'] in ('kaufhalle',): h['laden'] = dict(s='kaufhalle', kette=True, marke=C.get('kaufhalle_marke', 'Fetto'))
     if h.get('sonder') and h['eingang']:                       # Sonderbauten (12.11., 4:33): eigenes Gebäude, eigener Innenraum
         sd = h['sonder']; h['laden'] = dict(s=sd['s'], kette=sd['kette'], marke=sd['marke'], eigenbau=True)
         if sd.get('spiel'):
@@ -1268,6 +1268,22 @@ for h in zeilen:
     if any(hyp(h['c'][0] - q[0], h['c'][1] - q[1]) < 60 for q in tel): continue
     p = such(h['eingang']['x'], h['eingang']['y'], amwand, 8)
     if p: obj.append(dict(k='phone', x=p[0], y=p[1], g=len(tel) % 3, lvl=len(tel) // 5)); tel.append(h['c'])
+
+# Späte Läden (Kartenrunde 4, 13.11.2026): erst nach Kaufbar und Telefonen, ohne Zufall – so verschiebt sich sonst nichts in der Karte.
+#   statt=<Marke>: der Laden mit dieser Marke bekommt Art, Marke und Kette neu (das Haus bleibt) · sonst: nächstes freies Haus mit Eingang beim Punkt bei=(x, y)
+for o in C.get('laeden_spaet', []):
+    if o.get('statt'):
+        tr = [h for h in HAUS if h.get('laden') and h['laden'].get('marke') == o['statt']]
+        if len(tr) != 1: FEHLT.append('später Laden: %d Treffer für „%s“' % (len(tr), o['statt'])); continue
+        h = tr[0]; h['laden'].update(s=o['s'], marke=o.get('marke', ''), kette=bool(o.get('kette')))
+    else:
+        kb = sorted((h for h in HAUS if h['eingang'] and 'laden' not in h and h['art'] not in KEIN_LADEN), key=lambda h: hyp(h['c'][0] - o['bei'][0], h['c'][1] - o['bei'][1]))
+        if not kb: FEHLT.append('später Laden ohne Haus: ' + o['s']); continue
+        h = kb[0]; h['laden'] = dict(s=o['s'], kette=bool(o.get('kette')), marke=o.get('marke', ''))
+        if HOEHE2 is not None: h['laden']['design'] = dict(form='eigen', aussen='eigen', innen='eigen', **(dict(kette='gemeinsames Grundbild der Marke, jede Filiale mit leichten Unterschieden') if h['laden'].get('kette') else {}))
+        if h.get('kaufbar'):                                  # Ketten sind nicht kaufbar (marken.md 1)
+            if h['laden']['kette']: del h['kaufbar']
+            else: h['kaufbar']['typ'] = 'laden'
 
 # ================================================================ 8 WEGE FÜR LEUTE: Übergänge (S13), Haltestellen (S14)
 UEB = []

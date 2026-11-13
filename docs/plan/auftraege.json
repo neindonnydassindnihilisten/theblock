@@ -7272,14 +7272,21 @@
     {
      "nr": 5,
      "text": "Zeh & Haar und Arschlecker stehen in der Platte",
-     "status": "teilweise",
-     "fehlt": "Festgehalten in Marken-Doc und Ladenliste; in der Karte (Entwurf 15, gesperrt) stehen beide noch in der Mitte – Verlegen ist eine Kartenänderung, Rückfrage gestellt (20:23).",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/marken.md",
        "enthaelt": [
         "Zeh & Haar und Arschlecker stehen in der Platte"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print([(g['viertel'],g['laden']['marke']) for g in B['gebaeude'] if g.get('laden') and g['laden'].get('marke') in ('Zeh & Haar','Arschlecker')])\"",
+       "erwartet": [
+        "\\('Platte', 'Zeh & Haar'\\)",
+        "\\('Platte', 'Arschlecker'\\)"
        ]
       }
      ]
@@ -7340,9 +7347,90 @@
     {
      "nr": 9,
      "text": "In Karte und Welt umsetzen (Namen auf den Schildern, Marken in der Karte, Standort Fetto)",
-     "status": "offen",
-     "fehlt": "Kommt mit Stück 3 von Karte V1; Standort für Fetto und Verlegen in die Platte warten auf die Antwort des Projektinhabers.",
-     "pruefung": []
+     "status": "teilweise",
+     "fehlt": "In der Karte umgesetzt (Entwurf 16): alle Namen als Marke, Fetto in der Platte, Alda/SHNIDL getauscht. Die Schilder in der Welt kommen mit Stück 3 von Karte V1; Name der Videothek offen.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print(sorted({g['laden']['marke'] for g in B['gebaeude'] if g.get('laden')}))\"",
+       "erwartet": [
+        "Saufland",
+        "Fetto",
+        "Goldene Kruste",
+        "Deutsche Wüste",
+        "Halbe Sachen",
+        "Melusinenhospital",
+        "Pisser",
+        "Vögler"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-2029",
+   "zeit": "2026-11-13 20:29",
+   "wortlaut": "Antworten: Fetto „Platte, nahe Penner“ · Mitte „Andere Läden rein“ · Alda „Mit SHNIDL tauschen“ · Tankstelle „Deutsche Wüste“",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fetto in der Platte nahe Penner",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print([(g['viertel'],g['ecke']) for g in B['gebaeude'] if (g.get('laden') or {}).get('marke')=='Fetto'])\"",
+       "erwartet": [
+        "\\('Platte', 'Platte Ost'\\)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Freie Plätze in der Mitte mit anderen Läden",
+     "status": "teilweise",
+     "fehlt": "Vögler und Videothek gesetzt; Name der Videothek offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print([(g['viertel'],g['laden']['s'],g['laden']['marke']) for g in B['gebaeude'] if g['nr'] in (120,989)])\"",
+       "erwartet": [
+        "'Mitte', 'klamotten', 'Vögler'",
+        "'Mitte', 'videothek'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Alda und SHNIDL tauschen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print([(g['viertel'],g['laden']['marke']) for g in B['gebaeude'] if (g.get('laden') or {}).get('marke') in ('Alda','SHNIDL')])\"",
+       "erwartet": [
+        "\\('Feld', 'SHNIDL'\\)",
+        "\\('Kanalviertel', 'Alda'\\)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Tankstelle heißt Deutsche Wüste",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ladenliste-v1.md",
+       "enthaelt": [
+        "Deutsche Wüste"
+       ]
+      }
+     ]
     }
    ]
   }

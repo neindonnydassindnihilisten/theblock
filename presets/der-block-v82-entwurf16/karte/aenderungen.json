@@ -1,0 +1,232 @@
+{
+ "hinweis": "Änderungsliste des Karteneditors (tools/kartenedit.py). Karte = Generator + Beschreibung + diese Schritte.",
+ "schritte": [
+  {
+   "op": "laden_neu",
+   "s": "hafenkneipe",
+   "bei": [
+    360,
+    641
+   ],
+   "nr": 1,
+   "text": "laden hafenkneipe 360,641",
+   "notiz": "Kartenrunde 1: zweite Hafenkneipe am Treffpunkt der Hafenleute; Kesselhaus als Einzelstück aus mehreren Körpern"
+  },
+  {
+   "op": "cfg",
+   "pfad": "kaufhalle_marke",
+   "wert": "Saufland",
+   "nr": 2,
+   "text": "cfg kaufhalle_marke=Saufland",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "baecker_marke",
+   "wert": "Goldene Kruste",
+   "nr": 3,
+   "text": "cfg baecker_marke=Goldene Kruste",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.6.marke",
+   "wert": "SHNIDL",
+   "nr": 4,
+   "text": "cfg sonderbauten.6.marke=SHNIDL",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.8.marke",
+   "wert": "Alda",
+   "nr": 5,
+   "text": "cfg sonderbauten.8.marke=Alda",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.1.marke",
+   "wert": "Deutsche Wüste",
+   "nr": 6,
+   "text": "cfg sonderbauten.1.marke=Deutsche Wüste",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.3.marke",
+   "wert": "Melusinenhospital",
+   "nr": 7,
+   "text": "cfg sonderbauten.3.marke=Melusinenhospital",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.4.marke",
+   "wert": "Speckschüttler",
+   "nr": 8,
+   "text": "cfg sonderbauten.4.marke=Speckschüttler",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.9.marke",
+   "wert": "Fast wie neu",
+   "nr": 9,
+   "text": "cfg sonderbauten.9.marke=Fast wie neu",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.10.marke",
+   "wert": "Alles Natur Bruder",
+   "nr": 10,
+   "text": "cfg sonderbauten.10.marke=Alles Natur Bruder",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.1.marke",
+   "wert": "Glückssträhne",
+   "nr": 11,
+   "text": "cfg orte.1.marke=Glückssträhne",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.2.marke",
+   "wert": "Glückspilz",
+   "nr": 12,
+   "text": "cfg orte.2.marke=Glückspilz",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.18.marke",
+   "wert": "Unsicher",
+   "nr": 13,
+   "text": "cfg orte.18.marke=Unsicher",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.19.marke",
+   "wert": "Deutsch & Blank",
+   "nr": 14,
+   "text": "cfg orte.19.marke=Deutsch & Blank",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.20.marke",
+   "wert": "Schweinspart",
+   "nr": 15,
+   "text": "cfg orte.20.marke=Schweinspart",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.29.marke",
+   "wert": "Pisser",
+   "nr": 16,
+   "text": "cfg orte.29.marke=Pisser",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "orte.35.marke",
+   "wert": "Halbe Sachen",
+   "nr": 17,
+   "text": "cfg orte.35.marke=Halbe Sachen",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "laeden_spaet",
+   "wert": [
+    {
+     "statt": "Zeh & Haar",
+     "s": "klamotten",
+     "marke": "Vögler",
+     "kette": 1
+    },
+    {
+     "statt": "Arschlecker",
+     "s": "videothek",
+     "marke": "",
+     "kette": 0
+    },
+    {
+     "s": "klamotten",
+     "marke": "Zeh & Haar",
+     "kette": 1,
+     "bei": [
+      337,
+      80
+     ]
+    },
+    {
+     "s": "drogerie",
+     "marke": "Arschlecker",
+     "kette": 1,
+     "bei": [
+      368,
+      42
+     ]
+    },
+    {
+     "s": "discounter",
+     "marke": "Fetto",
+     "kette": 1,
+     "bei": [
+      496,
+      80
+     ]
+    }
+   ],
+   "nr": 18,
+   "text": "cfg laeden_spaet=[{\"statt\":\"Zeh & Haar\",\"s\":\"klamotten\",\"marke\":\"Vögler\",\"kette\":1},{\"statt\":\"Arschlecker\",\"s\":\"videothek\",\"marke\":\"\",\"kette\":0},{\"s\":\"klamotten\",\"marke\":\"Zeh & Haar\",\"kette\":1,\"bei\":[337,80]},{\"s\":\"drogerie\",\"marke\":\"Arschlecker\",\"kette\":1,\"bei\":[368,42]},{\"s\":\"discounter\",\"marke\":\"Fetto\",\"kette\":1,\"bei\":[496,80]}]",
+   "notiz": "Kartenrunde 4 (13.11., 20:21–20:29): Namen und Klassen der Läden; Fetto, Zeh & Haar, Arschlecker in die Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.1.kette",
+   "wert": false,
+   "nr": 19,
+   "text": "cfg sonderbauten.1.kette=false",
+   "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.3.kette",
+   "wert": false,
+   "nr": 20,
+   "text": "cfg sonderbauten.3.kette=false",
+   "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.4.kette",
+   "wert": false,
+   "nr": 21,
+   "text": "cfg sonderbauten.4.kette=false",
+   "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.9.kette",
+   "wert": false,
+   "nr": 22,
+   "text": "cfg sonderbauten.9.kette=false",
+   "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  },
+  {
+   "op": "cfg",
+   "pfad": "sonderbauten.10.kette",
+   "wert": false,
+   "nr": 23,
+   "text": "cfg sonderbauten.10.kette=false",
+   "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  }
+ ]
+}

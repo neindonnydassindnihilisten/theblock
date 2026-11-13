@@ -903,3 +903,8 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Projektinhaber: Fetto kleiner Discounter (keine Kaufhalle), Kaufhalle = „Saufland“, Penner Discounter und Konkurrent, SHNIDL Mittelklasse, E'DICKER und Alda gehoben, Zeh & Haar und Arschlecker „definitiv Platte“. Namen: Goldene Kruste, Halbe Sachen, Deutsch & Blank, Schweinspart, Fast wie neu, Alles Natur Bruder, Speckschüttler, Glückssträhne, Glückspilz, Unsicher (Amt), Melusinenhospital, Pisser (Jugendtreff). Einverstanden mit 13 Fronten und Schrift im Motor.
 - Offen: Standort für Fetto, Verlegen von Zeh & Haar und Arschlecker in die Platte, Alda im armen Feld (alles Kartenänderungen an Entwurf 15), Name der Tankstelle, Namen der Einzelläden.
 
+## 13.11., 20:29 – Kartenrunde 4: Läden (Entwurf 16)
+- Antworten: Fetto in die Platte nahe Penner · freie Plätze in der Mitte mit anderen Läden füllen · Alda und SHNIDL tauschen · Tankstelle „Deutsche Wüste“.
+- Gebaut als Kartenrunde 4 über den Karteneditor (Schritte in `art/karte2/aenderungen.json`), gesichert als Entwurf 16 (20:36, nicht gesperrt). Generator: Kaufhalle- und Bäckerei-Marke einstellbar; „späte Läden“ nach Kaufbar und Telefonen, damit sich sonst nichts verschiebt (gemessen: nur die gewollten Häuser anders); Sonderbauten mit Namen bleiben Einzelläden. Ketten sind nicht kaufbar: 3 kaufbare Plattenbauten weniger.
+- Offen: Name der Videothek (Mitte); Namen der Einzelläden.
+
