@@ -103,6 +103,7 @@ Vor jeder Antwort, jedem Vorschlag und jedem Schritt prüft Claude sich selbst:
 | F20 | Seite lud nach Umbau nicht, Test lief 60 s ins Leere | neuer Name doppelt vergeben, Test fing Skriptfehler vor dem Start nicht ab | nach jedem Umbau zuerst ein Ladetest mit Fehlerausgabe des Browsers, dann die langen Tests | Tests |
 | F21 | Fahren sah im Test kaputt aus; es war der Test (ohne Grafikkarte 2 Bilder/s, Zeitschritt gedeckelt) | Bewegung über Wartezeit geprüft | Bewegung im Test über feste Rechenschritte prüfen (`__schritt`) | Tests |
 | F22 | eigenes Auto stand auf einer Fahrspur, Verkehr und Auto blockierten sich | etwas auf die Spur gestellt, das der Verkehr nicht kennt | nichts auf eine Spur stellen, das der Verkehr nicht kennt | Verkehr |
+| F23 | Testlauf im Hintergrund als bestanden gelesen, obwohl er an der Zeitgrenze abgebrochen war | Ausgabe des Laufs davor für das Ergebnis gehalten | Ergebnis erst lesen, wenn der Lauf sein Ende gemeldet hat; Ausgabe nennt die geprüfte Datei | Tests |
 
 ---
 

@@ -51,7 +51,7 @@ for(const b of D.bruecken){b.a=1e9;b.b=1e9;b.c=-1e9;b.d=-1e9;for(const q of b.p)
 function deck(x,z){let bd=1e9,by=null;for(const b of D.bruecken){if(x<b.a-b.hw||x>b.c+b.hw||z<b.b-b.hw||z>b.d+b.hw)continue;const P=b.p;for(let i=0;i<P.length-1;i++){const a=P[i],c=P[i+1],dx=c[0]-a[0],dz=c[1]-a[1],l=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z,d=ex*ex+ez*ez;if(d<b.hw*b.hw&&d<bd){bd=d;by=a[2]+t*(c[2]-a[2])}}}return by}
 // ref = Höhe, auf der die Figur gerade steht: wer unten im Tal läuft, bleibt unten, wer auf der Brücke läuft, bleibt oben
 function bodenY(x,z,ref){const g=hoehe(x,z),t=typ(x,z);if(t===1||t===2||t===9){const y=deck(x,z);if(y!==null&&y>g+.3&&(ref===undefined||ref>=y-1.5))return y}return g}
-let steht=undefined;function gang(x,z,r){if(!frei(x,z,r))return false;if(r>.3&&typeof autoImWeg==='function'&&!imAutoFlag()&&autoImWeg(x,z,r))return false;if(steht===undefined)return true;return bodenY(x,z,steht)>=steht-1.5}
+let steht=undefined;function gang(x,z,r){if(!frei(x,z,r))return false;if(r>.3&&typeof autoImWeg==='function'&&!imAutoFlag()&&!AL&&autoImWeg(x,z,r))return false;   /* der Autolauf (Entwickler-Hilfe) geht durch Autos, sonst blockieren sich Läufer und haltendes Auto */if(steht===undefined)return true;return bodenY(x,z,steht)>=steht-1.5}
 function karrenDa(){return typeof karren!=='undefined'&&karren.length>0}
 function imAutoFlag(){return typeof imAuto!=='undefined'&&!!imAuto}
 function viertel(x,z){const fx=x/FM,fz=z/FM,xs=D.viertel.xs,ys=D.viertel.ys;let i=0,j=0;while(i<xs.length-2&&xs[i+1]<=fx)i++;while(j<ys.length-2&&ys[j+1]<=fz)j++;const c=D.viertel.c[j][i];return c<0?'–':D.viertel.n[c]}
@@ -76,11 +76,15 @@ void main(){o=vec4(dunst(raster(texture(T,vuv).rgb*vc,vec2(vuv.x*bw,vp.y),vd),vd
 // Welt-Kit (13.11.): gezeichnete Flächen. modus 1 = Fassade (uv.x in Bildbreiten, uv.y in Geschossen: unten Erdgeschoss, darüber das Obergeschoss gestapelt), modus 0 = Fläche in Metern / skala
 const P_KIT=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float modus,skala;${NEBEL}out vec4 o;
-void main(){vec3 t;if(modus>.5){float g=vuv.y,v=g<0.?.99-fract(-g*.3)*.09:g<1.?1.-clamp(g,.004,.996)*.5:.5-clamp(fract(g),.006,.994)*.5;vec2 q=vuv*vec2(1.,.5);t=textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}`);
+void main(){vec3 t;if(modus>.5){float g=vuv.y,v=g<0.?.99-fract(-g*.3)*.09:g<1.?1.-clamp(g,.004,.996)*.5:.5-clamp(fract(g),.006,.994)*.5;vec2 q=vuv*vec2(1.,.5);t=g<0.?textureLod(T,vec2(vuv.x,.96),5.5).rgb*.82:textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}`);
 const P_GRUND=prog(VS,`#version 300 es
-precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D T,A,G,W,H,S,N;${NEBEL}out vec4 o;
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D T,A,G,W,H,S,N;uniform float fw;${NEBEL}out vec4 o;
 void main(){float t=floor(texture(T,vuv).r*255.+.5);vec2 q=vp.xz;vec3 a=texture(A,q/9.).rgb,g=texture(G,q/1.7).rgb,w=texture(W,q/7.).rgb,h=texture(H,q/7.).rgb,s=texture(S,q/14.).rgb,n=texture(N,q/7.).rgb;
- vec3 c=t==1.?a:t==2.||t==9.?g:t==4.?s:t==5.||t==8.?h:t==14.?n:w;o=vec4(dunst(c*vc,vd),1.);}`);
+ vec3 c=t==1.?a:t==2.||t==9.?g:t==4.?s:t==5.||t==8.?h:t==14.?n:w;
+ // Bordstein: wo Gehweg an Fahrbahn stößt, ein heller Steinstreifen (21 cm) mit dunkler Fuge – nur Bild, die Kollision bleibt das Feld
+ if(t==2.&&vd<260.){vec2 f=fract(vuv*fw);float k=0.,l=0.;for(int i=0;i<4;i++){vec2 d=i==0?vec2(-1.,0.):i==1?vec2(1.,0.):i==2?vec2(0.,-1.):vec2(0.,1.);float tn=floor(texture(T,vuv+d/fw).r*255.+.5);if(tn!=1.)continue;float e=i==0?f.x:i==1?1.-f.x:i==2?f.y:1.-f.y;k=max(k,1.-smoothstep(.06,.075,e));l=max(l,1.-smoothstep(.006,.014,e));}
+  c=mix(c,vec3(.74,.73,.7)*(.9+.2*g.r),k*.9);c*=1.-.45*l;}
+ o=vec4(dunst(c*vc,vd),1.);}`);
 // Körper: Farbe je Ecke; an Wänden feine Linien je Geschoss und je 3 m (Maßstab), Sockel dunkler; Dach (uv.y < -50) ohne Linien
 const P_FARBE=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}out vec4 o;
@@ -269,7 +273,7 @@ function zeichne(dt){
  const setz=p=>{gl.useProgram(p);gl.uniformMatrix4fv(gl.getUniformLocation(p,'VP'),false,VP);gl.uniform3fv(gl.getUniformLocation(p,'eye'),eye);gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863);gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};
  let rufe=0;
  const kr=p=>gl.uniform1f(gl.getUniformLocation(p,'karo'),karoModus);
- if(D.kit){setz(P_GRUND);[['T','typ'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.activeTexture(gl.TEXTURE0)}
+ if(D.kit){setz(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'fw'),FW);[['T','typ'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.activeTexture(gl.TEXTURE0)}
  else{setz(P_BODEN);kr(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,bodenT);gl.uniform1i(gl.getUniformLocation(P_BODEN,'T'),0)}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
  setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;
  if(D.kit){setz(P_KIT);gl.uniform1i(gl.getUniformLocation(P_KIT,'T'),0);for(const key in kitG){gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),key[0]==='f'?1:0);gl.uniform1f(gl.getUniformLocation(P_KIT,'skala'),KSKALA[key]||6);gl.bindTexture(gl.TEXTURE_2D,tex['k_'+key]);gl.bindVertexArray(kitG[key].vao);gl.drawArrays(gl.TRIANGLES,0,kitG[key].n);rufe++}}

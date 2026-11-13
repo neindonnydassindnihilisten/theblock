@@ -48,8 +48,11 @@ Die Regel „nichts bauen ohne Rückfrage“ war für diese Nacht ausdrücklich 
 | Verkehr 3 Minuten gerechnet | Autos bleiben, 9 von 11 fahren | wie oben |
 | Passanten | 26, davon 24 gehen, keiner im Haus | wie oben |
 | Rohbau ohne Bilder lädt weiter | ja | `test/welt-bilder.cjs` mit `DATEI=der-block-rohbau.html` |
-**Nicht geprüft:** alles auf echter Grafikkarte (Bildrate, Aussehen, Bedienung); der Test läuft hier mit rund 2 Bildern/s, deshalb ist das Fahrgefühl nur gerechnet, nicht erlebt. Die Tests von 1a/1b (alle 123.793 Felder frei, beide Autoläufe) sind im Rohbau nach dem Umbau noch einmal bestanden; in der eingekleideten Welt mit Verkehr lief der Autolauf-Test bei Redaktionsschluss noch (Ergebnis siehe Antwort vom Morgen).
+**Nicht geprüft:** alles auf echter Grafikkarte (Bildrate, Aussehen, Bedienung); der Test läuft hier mit rund 2 Bildern/s, deshalb ist das Fahrgefühl nur gerechnet, nicht erlebt. Die Tests von 1a/1b (alle 123.793 Felder frei, beide Autoläufe) sind im Rohbau nach dem Umbau noch einmal bestanden; in der eingekleideten Welt mit Verkehr ebenfalls (`test/welt-felder-autolauf.cjs`: 123.793 Felder frei, beide Autoläufe kommen an). Dabei gefunden und behoben: Der Autolauf blieb vor einem haltenden Auto stecken (Auto hält für den Läufer, Läufer kommt nicht durchs Auto); der Autolauf geht jetzt durch Autos. Zu Fuß von Hand muss man um ein haltendes Auto herumgehen.
+
+**Nachtrag:** Bordstein als heller Steinstreifen mit Fuge, wo Gehweg an Fahrbahn stößt (nur Bild). Der Sockel unter den Häusern ist jetzt ruhig getönt statt verschmiert.
 
 ## 8. Fehlerliste – was dazukam
+- F23: Einen Testlauf im Hintergrund als bestanden gelesen, obwohl er an der Zeitgrenze abgebrochen war (die sichtbaren Zeilen stammten vom Lauf davor). Lehre: Ergebnis erst lesen, wenn der Lauf sein Ende gemeldet hat; jede Ausgabezeile nennt, welche Datei sie geprüft hat.
 - F21: Im Test sah das Fahren kaputt aus (1 m in 8 s). Ursache war nicht das Auto, sondern der Test: ohne Grafikkarte 2 Bilder/s, der Motor deckelt den Zeitschritt. Lehre: Bewegung im Test über feste Rechenschritte prüfen (`__schritt`), nicht über Wartezeit.
 - F22: Das eigene Auto stand zuerst auf einer Fahrspur; ein Auto des Verkehrs hielt davor, beide blockierten sich. Lehre: Dinge, die der Verkehr nicht kennt, nie auf eine Spur stellen.
