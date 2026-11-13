@@ -6034,6 +6034,35 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1201",
+   "zeit": "2026-11-13 12:01",
+   "wortlaut": "Leitfaden zuerst durchgehen, clean slate",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Die Leitideen zuerst durchgehen, von null an (clean slate)",
+     "status": "teilweise",
+     "fehlt": "Leitideen (Abschnitt 1), das bewusst Herausgenommene (19) und die offenen Wünsche (21) Punkt für Punkt mit heutiger Einschätzung vorgelegt; die Entscheidungen des Projektinhabers stehen aus. Lieferung 1 des Bauzettels wartet so lange",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/erfahrungen.md",
+       "enthaelt": [
+        "**vorgelegt 13.11., 12:05**"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "13.11., 12:01 – Leitfaden zuerst"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,13 +1,12 @@
-# Abnahme-Bericht 2026-11-13-1155 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1201 (13.11.2026)
 
-Auftrag im Wortlaut: „Passt alles, bilder sind runtergeladen. Für die Zukunft: Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind"
+Auftrag im Wortlaut: „Leitfaden zuerst durchgehen, clean slate"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**0 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Regel für die Zukunft: Vor Gamedesign und vor dem Einbau von Systemen alle damaligen Ideen einzeln durchgehen – noch tragfähig und aktuell? | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; docs/plan/erfahrungen.md vorhanden und belegt; CLAUDE.md vorhanden und belegt |
-| 2 | Rückmeldung festhalten: passt alles; Originale sind heruntergeladen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Die Leitideen zuerst durchgehen, von null an (clean slate) | ◐ teilweise | Leitideen (Abschnitt 1), das bewusst Herausgenommene (19) und die offenen Wünsche (21) Punkt für Punkt mit heutiger Einschätzung vorgelegt; die Entscheidungen des Projektinhabers stehen aus. Lieferung 1 des Bauzettels wartet so lange |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,4 +18,4 @@ Auftrag im Wortlaut: „Passt alles, bilder sind runtergeladen. Für die Zukunft
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |

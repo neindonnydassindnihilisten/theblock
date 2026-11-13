@@ -795,3 +795,8 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - „Passt alles, bilder sind runtergeladen.“ Die Trennung ist abgenommen; die Originale der Nacht sind gesichert (nachgesehen: der Ordner `art/welt/kit` liegt beim Projektinhaber).
 - **Neue Regel:** „Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind.“ → Arbeitsregeln (Nachtrag 11:55), `erfahrungen.md` Abschnitt 23 (Stand je Abschnitt, alle „offen“). Keine Idee von damals gilt als beschlossen.
 - Nicht als Bau-Okay gelesen: „Passt alles“ ist keine ausdrückliche Freigabe für Lieferung 1 des Bauzettels – nachgefragt.
+
+## 13.11., 12:01 – Leitfaden zuerst, clean slate
+
+- „Leitfaden zuerst durchgehen, clean slate“. Gebaut wird vorerst nichts; Lieferung 1 des Bauzettels wartet.
+- Vorgelegt (12:05): die sieben Leitideen des alten Spiels, das am 10.11. Herausgenommene und die offenen Wünsche von damals – je Punkt mit dem, was heute dafür und dagegen spricht, und einem Vorschlag. Dazu die Frage, ob die Leitlinien seit dem 11.11. (Ziel und Messlatte, Geschichte, Stadt 1996, Stil, drei Sichten, Simulation statt Kulisse) als Grundlage stehen bleiben oder auch neu aufgerollt werden. **Entscheidungen stehen aus.**
