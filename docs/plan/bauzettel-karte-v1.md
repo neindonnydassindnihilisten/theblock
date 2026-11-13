@@ -31,6 +31,21 @@
 | `vorbilder.md` | Messlatte GTA und Red Dead: Die Welt soll später Leben tragen – Plätze, Bänke, Kioske, Höfe so setzen, dass dort später Figuren etwas tun können |
 | `geschichte.md` | Kesselhaus und Weg Bahnhof → Kesselhaus |
 
+**Bezüge zu GTA und den Studien** (Hinweis des Projektinhabers, 19:57; gelesen am 13.11., 20:00: `zaeune-durchgaenge.md` Abschnitte 4 und 7, `re3-studie.md` Abschnitte 10, 18, 25, 31, 32, 37 und Teil B, `gta2-studie.md` Abschnitt 4). Was daraus in V1 gilt:
+| Stück | Regel aus den Studien | Quelle |
+|---|---|---|
+| 2 Grenzen | Vier Klassen A Sperre, B Hürde, C Kante, D offen; Klasse A nur, wo Gelände oder Staatsmacht sperrt. **Kein Zaun ohne Grund.** Sperren stehen in kurzen Gruppen an einer Stelle (Einfahrt, Hof, Kurve), nicht als Band um Blöcke. Kein Riegel länger als 100–200 m ohne Durchlass. Ein Durchgang ist ein Objekt mit Zustand (offen, zu), kein Loch. Jeder Hof zu Fuß erreichbar; große Höfe zwei Zugänge | Zaun-Studie 4.1–4.3, 7.2, 7.7 |
+| 2 Grün | Bäume sind die Masse der Dekoration (GTA III: 198 bis 1.103 je Gebiet). Kleinzeug nach Flächenregel: Fläche je Objekt, Mindestabstand, Drehung, Größenspanne (San Andreas: Schutt auf Brache eines je 4–5 m², Büsche am Rand eines je 20–33 m²) | Zaun-Studie 7.3, 7.6; re3 37 |
+| 4 Straßenleben | Masse sind Bäume, Schilder, Laternen. **Müll, Bänke, Telefone selten und gezielt** (je Gebiet 30–60), nur wo ein Ort sie begründet (Haltestelle, Platz, Eingang, Kiosk). Laternen alle 15–21 m. Jedes Viertel hat Dinge, die es nur dort gibt | Zaun-Studie 4.4, 7.2, 7.3 |
+| 4 alle Dinge | Jedes Ding bekommt in den Daten eine Physik-Klasse (fliegt weg, knickt um, steht fest) und „kletterbar ja/nein“ – in V1 nur als Angabe, das Verhalten kommt mit dem Fahren | Zaun-Studie 7.4, 7.5 |
+| 4 Plätze | Bank, Haltestelle, Imbissstand, Geldautomat, Kiosk sind später Anziehungspunkte für Figuren (Vice City). V1 legt sie als Liste mit Ort und Art in die Welt-Daten, damit die Bevölkerung sie später findet | re3 Teil B |
+| 5 Licht | Tageszeit als Tabelle: je Stunde Lichtfarbe, Himmelsfarben, Nebel, Sichtweite. Fenster hell von 19 Uhr bis 3 oder 4 Uhr; Leuchtreklame mit Tag- und Nachtfassung. **Fensterlicht nie nach Raster raten** – nur aus gemalten Nachtfassungen oder markierten Fenstern (offener Punkt E-W2) | re3 10, 25, 32 |
+| 3 Läden | Eingang als Daten mit Öffnungszeiten; Filialen einer Kette teilen ein Grundbild | re3 18, 37 |
+| 7 Autos | Jedes Fahrzeug hat Klasse und Häufigkeit; Farbtabelle mit erlaubten Farben je Wagen (`daten/fahrzeuge.json`, Farben 1990–1995). Geparkte Autos nach Schicht des Viertels | re3 32 |
+| alle | Zwei Detailstufen und Sichtweite je Ding (Kleinkram 100 m, Mittel 220 m): Kleinteile werden nur nah gezeichnet – das hält die Bildrate | re3 10, 25 |
+| alle | Bilder nur gerade von vorn und gerade von oben | gta2 4 |
+Diese Zahlen sind Vergleich und Maßstab; wo sie unserer Welt widersprechen, gilt unsere Welt (Zaun-Studie 7).
+
 **Entschieden am 13.11., 19:54** (drei Stellen, an denen frühere Entscheidungen und dieser Bauzettel nicht zusammenpassten):
 1. **Läden:** „Einverstanden“ – in V1 eine Front je Ladenart plus eigenes Schild je Laden; das eigene Design je Laden (Entscheidung 12.11., 4:33) kommt nach V1.
 2. **Karoblock:** „Erstmal ohne.“ Das Karo ist eine Einstellung im Motor (Fassung C1 der Karo-Probe) und kann später darübergelegt werden, ohne ein Bild neu zu erzeugen.

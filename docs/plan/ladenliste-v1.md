@@ -1,4 +1,4 @@
-# THE BLOCK – Ladenliste für Karte V1 (13.11.2026, 20:05) – Vorschlag von Claude, zum Entscheiden
+# THE BLOCK – Ladenliste für Karte V1 (13.11.2026, 19:58) – Vorschlag von Claude, zum Entscheiden
 
 **Grundlage:** Karte 2, Entwurf 15: 90 Läden und Orte, 39 Arten (aus `gebaeude[].laden`). Marken des Projektinhabers aus `marken.md`. Alles in der Spalte „Vorschlag“ ist **nicht beschlossen** – streichen, ändern, ersetzen. Kein Bild entsteht vor deiner Entscheidung.
 **Regeln, an die ich mich halte:** an Echtes angelehnt, satirisch, Denglisch erlaubt (`marken.md` 1); Ketten überall gleiches Schild; Einzelläden mit eigenem Namen; keine echten Marken, keine echten Personen.

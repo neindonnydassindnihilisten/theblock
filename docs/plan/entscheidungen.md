@@ -897,4 +897,5 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Bauzettel `bauzettel-karte-v1.md` zum Okay; noch nichts gebaut.
 - 19:45, Hinweis des Projektinhabers: „Nicht Inspirationen und World Bible vergessen und so, hast noch unsere Designchoices auf dem Schirm?“ – Bauzettel Karte V1 um Abschnitt 1a ergänzt (Leseliste, was jede Quelle festlegt, drei Widersprüche zum Entscheiden: 89 Läden mit eigenem Design, Karoblock, Regen).
 - 19:54, Projektinhaber zu den drei Widersprüchen: Läden „Einverstanden“ (V1: Front je Ladenart plus Schild je Laden, eigenes Design danach) · Karo „Erstmal ohne“ (bleibt Einstellung im Motor) · Regen nicht in V1 „ok“. Das Okay zum Bauzettel selbst steht noch aus.
+- 19:56 „Los“ für Karte V1. 19:57: „Hast du die Bezüge zu GTA und die Studien noch auf dem Schirm?“ – nachgelesen (Zaun-Studie 4 und 7, re3-Studie 10, 18, 25, 31, 32, 37, GTA-2-Studie 4) und als Regeln je Stück in den Bauzettel (Abschnitt 1a) geschrieben. Ladenliste `ladenliste-v1.md` zum Entscheiden vorgelegt.
 
