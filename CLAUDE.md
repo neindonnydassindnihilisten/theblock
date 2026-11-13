@@ -19,7 +19,8 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 11. **Nichts geht online.** Das Artifact bleibt auf der alten Fassung 55. Dateien an den Projektinhaber nur als Datei, vorerst **keine ZIP, nur die Spieldatei**.
 12. **Privat:** die E-Mail-Adresse des Projektinhabers nie an fremde Dienste; keine Zugangsdaten oder Kontonamen in Docs.
 13. **Fremde Daten nur lesen** (GTA-Daten auf dem Rechner des Projektinhabers); dort nichts installieren, verbundene Ordner nur lesen (Ausnahme: das Lade-Skript für die Originale).
-14. Antworten auf Deutsch, knapp. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann. Docs neu fassen statt anstückeln; Projekt-Docs unter `claude/the-block-<name>.md`.
+14. **Erst messen, dann bauen** (Regel 13.11., 14:42, Fehler F27): Prüfwerkzeuge werden vor dem Bau erdacht und geschrieben, nicht danach. Jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Ausgangswert vor dem Bau. Karte gegen Welt für jede Angabe: `tools/pruef_welt_karte.py`, `tools/pruef_strassenhoehe.py` (laufen im Sammellauf).
+15. Antworten auf Deutsch, knapp. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann. Docs neu fassen statt anstückeln; Projekt-Docs unter `claude/the-block-<name>.md`.
 
 ## 3. Alt und Neu (Entscheidung 13.11., 11:11 und 11:22)
 - **„Alles alte ist Erfahrung, auf die man sich beziehen kann.“** Die Systeme werden für den neuen Motor neu gebaut. Aus `alt/` wird **kein Code** übernommen.

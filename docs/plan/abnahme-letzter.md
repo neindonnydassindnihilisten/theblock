@@ -1,19 +1,14 @@
-# Abnahme-Bericht 2026-11-13-1321 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1442 (13.11.2026)
 
-Auftrag im Wortlaut: „Ab jetzt: nicht jedes mal Dev-Buch update, sondern nur einmal am Tag. Das sollte ressourcen sparen und die antwortzeit kürzer halten.
+Auftrag im Wortlaut: „Wenn das mit den Straßenhöhen die ganze Zeit da war und es uns beiden nicht aufgefallen ist weil ich die map nicht richtig testen konnte, was könnte sich noch verstecken und was könnte in zukunft an ähnlichen fehlern entstehen? Sowas müssen wir testen, fixen und absehen. Du hast ein Tool gebaut um Straßengleichheit zu messen, aber erst nachdem der Fehler sehr lange unbemerkt da war. Das ist gravierend... sowas darf in Zukunft nicht mehr passieren, wir geben uns mühe und sind sorgfältig, da sollte man auch alle tools sich ausdenken und schreiben, BEVOR, nicht DANACH"
 
-1. Passt, alles flüssig. Das einzige was mir auf die Schnelle aufgefallen ist, dass brücken die eine steigung haben, treppenförmig sind
-2. Das passt so
-3. ja, Mauer sollte aber das Grundstück umrahmen, sodass die Mauer am Gehweg steht, falls das schon so ist, gut."
-
-**2 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 1 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Regel: Dev-Buch nur noch einmal am Tag nachziehen | ✔ erfüllt | CLAUDE.md vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
-| 2 | Lieferung 1 abgenommen („Passt, alles flüssig“); Wohnstraßen ohne Mittellinie bleiben („Das passt so“) – festhalten | ✔ erfüllt | docs/plan/bauzettel-welt-liest-karte.md vorhanden und belegt |
-| 3 | Gemeldeter Fehler: Brücken mit Steigung sind treppenförmig – beheben | ◐ teilweise | Behoben und im Standbild vorher/nachher geprüft (Kanalbrücke, 8 %); Sammellauf 9 von 9. Ob es in Bewegung passt, sieht der Projektinhaber |
-| 4 | Mauer bauen (Kartenrunde 2): um das ganze Grundstück, direkt am Gehweg, ein großes Tor | ◐ teilweise | In der Karte gebaut und geprüft (Entwurf 14, gesichert, nicht gesperrt). In der Welt noch nicht zu sehen – das ist Lieferung 2 des Bauzettels (Mauer als Körper mit Kollision); danach sperren |
+| 1 | Beantworten und testen: was könnte sich noch verstecken? | ◐ teilweise | Acht Fragen Karte gegen Welt gemessen (Befund im Systemcheck 9). Nicht gemessen: Unterführungen, Gleishöhen, alles nur fürs Auge (Bildrunde fehlt), Bildrate |
+| 2 | Fixen | ○ offen | Nichts behoben: Die Befunde (Straßenhöhe, Wasser, Plätze, Türen) brauchen einen eigenen Bauschritt „Boden formen“ – Bauzettel wartet auf Okay |
+| 3 | Absehen: was kann in Zukunft Ähnliches entstehen – Regel, damit es nicht mehr passiert (Werkzeuge BEVOR, nicht DANACH) | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; CLAUDE.md vorhanden und belegt; tools/welt_tests.sh vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -25,4 +20,4 @@ Auftrag im Wortlaut: „Ab jetzt: nicht jedes mal Dev-Buch update, sondern nur e
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 5 |

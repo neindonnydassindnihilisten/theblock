@@ -68,3 +68,33 @@ Danach erst Regeln für das, was in der Karte fehlt (Bäume, Hecken, Zäune, Hof
 | S12 Zwei Quellen | offen (Bauzettel Punkt 1.5) |
 | neu | Alt und Neu getrennt (`alt/`), Überblick `systeme.md`, Erfahrungen `erfahrungen.md`. Die Liste der fal-Originale war seit der Nacht nicht nachgezogen (17 Bilder fehlten) – behoben |
 | S1 bis S9 | unverändert offen; S1 und S3 im Bauzettel `bauzettel-welt-liest-karte.md` |
+
+## 8. Nachtrag 13.11., 14:06 – Höhe der Straßen geprüft (Auftrag 13:58)
+Werkzeug: `python3 tools/pruef_strassenhoehe.py` (liest nur die Karte, rechnet die Höhe wie die Welt). 12.096 Proben auf 356 Straßen, alle 3 m. Bilder: `art/welt/pruef/strassenhoehe-fehler.jpg`.
+
+| Nr. | Befund | Maß | Wo |
+|---|---|---|---|
+| H1 | **Der Ring stürzt im Osten ins Tal.** Die Karte führt ihn dort als Bauwerk auf 27–35 m Höhe; die Welt legt die Fahrbahn auf den Talboden | 28 m zu tief, Gefälle bis 54 % | Ring, Felder 660–783 / 30 (370 m) |
+| H2 | **Eine Wohnstraße am Hang liegt schief.** Die Welt legt jede Straße auf das rohe Gelände; quer zur Fahrbahn gleicht nichts aus | bis 20,5 % quer (2,8 m auf 14 m Fahrbahn), 270 m lang | Wohnstraße ohne Namen, Felder 166 / 227–263 |
+| H3 | **Stufe an jedem Brückenende.** Die Platte beginnt erst, wo sie 30 cm über dem Boden liegt | 12 Enden an 5 Brücken; 30 cm im Laufen und Fahren, im Bild bis 1,8 m Kante am Widerlager | Ring, Kaistraße (2), Schräge, Kanalbrücke |
+| H4 | Sonst folgt der Boden dem Höhenprofil der Karte | Median 3 cm, 95 % unter 24 cm; Querneigung Median 0,3 %, 95 % unter 3,4 %; Längsknicke über 12 % nur am Ring (H1) | ganze Stadt |
+
+**Ursache für H1 bis H3 ist dieselbe:** Die Karte hat für jede Straße ein ausgeglichenes Höhenprofil (Damm, Brücke, Einschnitt). Die Welt nutzt es nur an den fünf Kanten mit Ebene „Brücke“; überall sonst zeichnet sie die Fahrbahn auf das Gelände, dessen Raster 12 m weit ist. **Nicht behoben** – das ist ein eigener Schritt („Straßen bekommen ihr Planum“), kein Flicken: Vorschlag und Rückfrage in der Antwort vom 13.11..
+**Nicht geprüft:** Gehwege und Plätze abseits der Fahrbahn; Häuser am Hang (dafür gibt es die Sockel-Messung im Rohbau); die drei Unterführungen.
+
+## 9. Nachtrag 13.11., 14:44 – Suchlauf „Was versteckt sich noch?“ (Auftrag 14:42)
+Werkzeug: `python3 tools/pruef_welt_karte.py` (liest Karte und Spurnetz, rechnet Höhe und Bodenart wie die Welt). Acht Fragen „zeigt die Welt, was die Karte weiß?“, Stand Entwurf 14.
+
+| Nr. | Frage | Befund | Gewicht |
+|---|---|---|---|
+| P1 | Liegt das Wasser waagerecht? | **Nein, bei allen 6 Gewässern.** Die Welt malt Wasser auf das Gelände: Kanal bis 2,1 m schief, Strom 1,4 m | hoch |
+| P5b | Passt der Boden vor der Tür zum Fußboden des Hauses? | **111 von 1.248 Eingängen** mit mehr als 1 m Stufe (bis 3,2 m), vor allem am Hang im Westen | hoch, sobald es Türen gibt |
+| P7, P8 | Knoten und Gehwegrand auf der Höhe der Karte? | 6 von 221 Knoten über 0,5 m daneben (bis 2,0 m); 15 Stellen mit über 1,5 m quer – dieselbe Hanglage wie H2 | gehört zu H1–H3 |
+| P4 | Sind Plätze eben? | 8 von 42 nicht: Skaterplatz 2,9 m auf 48 m, zwei Parkplätze 2,6 und 3,6 m auf 120 m, Festplatz 1,8 m | mittel |
+| P5a | Ist das Feld vor jeder Tür frei? | 3 Eingänge führen in ein Haus (Tankdach Nr. 55, Hinterhäuser Nr. 580 und 713) | klein |
+| P2 | Steht ein Haus auf Fahrbahn oder Gehweg? | 1 von 1.296 (Altbau Nr. 489, 14 m² auf dem Gehweg) | klein |
+| P3 | Liegen die Spuren des Verkehrs auf der Fahrbahn? | 15 von 25.721 Punkten daneben (Bögen in Knoten über die Gehwegecke) | klein |
+| P6 | Enden die Übergänge am Gehweg? | 1 von 701 nicht (Feld 240,352) | klein |
+
+**Noch nicht gemessen (Vermutungen, die als Nächstes ein Werkzeug brauchen):** lichte Höhe der drei Unterführungen in der Welt; Höhen von Hochbahn und Fernbahn (rechnet die Welt selbst, die Karte hat keine Gleishöhen – es gibt nichts zum Vergleichen); Markierungen auf steilen Stücken; alles, was nur das Auge sieht (Flimmern, verzogene Bilder, Lücken zwischen Körpern) – dafür fehlt eine feste Bildrunde über die ganze Karte; Bildrate über die ganze Karte (misst nur der Projektinhaber).
+**Nichts davon ist behoben.** P1 und H1–H3 haben dieselbe Wurzel wie das Planum (die Welt formt den Boden nicht); Vorschlag: ein Bauzettel „Boden formen“ (Straßen nach Profil, Wasser waagerecht, Plätze eben, Boden an Türen).

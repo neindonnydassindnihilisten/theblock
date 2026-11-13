@@ -166,6 +166,7 @@ Entscheidung des Projektinhabers: „Alles alte ist Erfahrung, auf die man sich 
 6. Fehlerliste, neu: **F24 – Liste der Originale nicht nachgezogen.** Nach dem Erzeugen der 17 Bilder der Nacht (Karo-Probe, Welt-Kit) lief `tools/originale.py` nicht; das Lade-Skript beim Projektinhaber kannte sie deshalb nicht, obwohl ans Sichern erinnert wurde. Gefunden beim Vergleich vor und nach der Trennung. Regel: nach jedem fal-Lauf sofort `python3 tools/originale.py` und die neue Lade-Datei schicken.
 7. Fehlerliste, neu: **F25 – Uhrzeiten in Docs geschätzt.** In den Docs vom 13.11. vormittags standen Uhrzeiten, die bis zu 45 Minuten vorausliefen („11:30“ für etwas, das um 11:05 geschrieben wurde) – Entscheidungen von 11:11 und 11:22 sahen dadurch älter aus als die Docs davor. Berichtigt. Regel: Uhrzeit vor dem Eintragen mit `date` nachsehen.
 8. Fehlerliste, neu: **F26 – Prüfer auf ein gesperrtes Preset losgelassen (13.11., 13:25).** Für eine Gegenprobe lief `stadt_pruef.py` auf der Karte im gesperrten Preset Entwurf 13 und schrieb dort seinen Bericht hinein; `preset check` meldete „beschädigt“. Aus git wiederhergestellt, Prüfsummen stimmen wieder. Ursache: nicht bedacht, dass der Prüfer neben die Karte schreibt. Maßnahme: Der Prüfer schreibt in `presets/` nichts mehr (nur lesen); nach jeder Kartenrunde `preset check` für alle gesperrten Stände.
+9. Fehlerliste, neu: **F27 – Das Messwerkzeug kam nach dem Fehler (13.11., 14:42).** Die Höhenfehler der Straßen (Ring stürzt 28 m ins Tal, Wohnstraße 20 % schief, Stufen an Brücken) lagen seit dem Rohbau in der Welt. Bemerkt hat sie der Projektinhaber auf Standbildern; erst danach entstand `pruef_strassenhoehe.py`. Ursache: Geprüft wurde nur, was die Messlatten des jeweiligen Bauzettels nannten (Felder frei, Autolauf kommt an, Sockel der Häuser) – nie die Frage „zeigt die Welt, was die Karte weiß?“ für jede Angabe der Karte. Der Projektinhaber: „Das ist gravierend … da sollte man auch alle tools sich ausdenken und schreiben, BEVOR, nicht DANACH.“ Maßnahme: Regel „Erst messen, dann bauen“ (Nachtrag 14:42).
 
 ## Nachtrag 13.11.2026, 11:55 – Ideen-Durchgang vor Gamedesign
 
@@ -187,3 +188,13 @@ Auftrag des Projektinhabers: „Dev-Buch anfangen, retrospektiv schreiben und im
 5. **Vor dem Schicken:** Seitenübersicht ansehen (Umbrüche, Bilder, Tabellen).
 
 **Geändert 13.11., 13:21:** „Ab jetzt: nicht jedes mal Dev-Buch update, sondern nur einmal am Tag. Das sollte ressourcen sparen und die antwortzeit kürzer halten.“ Punkt 2 gilt jetzt so: **einmal am Tag** (am Ende des Arbeitstags oder beim ersten Auftrag des nächsten Tags) das Logbuch aus der Entscheidungsliste nachtragen, PDF einmal bauen und schicken. Zwischendurch kein Buch-Bau.
+
+
+## Nachtrag 13.11.2026, 14:42 – Erst messen, dann bauen
+Auftrag des Projektinhabers: „Sowas müssen wir testen, fixen und absehen. … sowas darf in Zukunft nicht mehr passieren, wir geben uns mühe und sind sorgfältig, da sollte man auch alle tools sich ausdenken und schreiben, BEVOR, nicht DANACH.“
+
+1. **Prüfwerkzeug vor dem Bau.** Jeder Bauzettel bekommt den Abschnitt „Was kann unbemerkt falsch sein – und womit messen wir es?“. Für jede Angabe, die das neue Stück liest oder erzeugt (Höhe, Lage, Größe, Richtung, Menge), steht dort eine Messung. Die Werkzeuge dafür werden **vor** dem Bau geschrieben und einmal auf den alten Stand losgelassen (Ausgangswert). Ohne diesen Abschnitt und ohne Ausgangswert kein Bau.
+2. **Karte gegen Welt, für alles.** `tools/pruef_welt_karte.py` und `tools/pruef_strassenhoehe.py` fragen für jede Angabe der Karte: Zeigt die Welt das so? Sie laufen im Sammellauf mit, nach jeder Kartenrunde und nach jeder Lieferung der Welt. Kommt eine Angabe dazu, kommt eine Prüfung dazu (der Wächter der Felder erinnert daran).
+3. **Suchlauf statt Zufallsfund.** Vor jedem neuen System: einmal gezielt fragen „Was könnte sich hier verstecken?“, die Vermutungen aufschreiben und jede messen – auch die, die unwahrscheinlich wirken.
+4. **Was nur das Auge sieht, bekommt eine feste Bildrunde:** dieselben Standorte in jeder Lieferung (Rundgang über die ganze Karte), damit der Projektinhaber nicht zufällig auf Fehler stoßen muss. (Werkzeug dafür: noch nicht gebaut – Vorschlag.)
+5. Ein Befund ohne Behebung ist erlaubt, ein unbemerkter Fehler nicht: Befunde stehen mit Maß und Ort im Systemcheck, bis sie behoben sind.

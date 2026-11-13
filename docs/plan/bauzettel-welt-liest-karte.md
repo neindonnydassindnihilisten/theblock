@@ -1,4 +1,4 @@
-# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – Okay 12:27; Lieferung 1 gebaut (Ergebnis Abschnitt 9), Lieferung 2 wartet auf Kartenrunde 2
+# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – Okay 12:27; Lieferung 1 abgenommen (Abschnitt 9), Lieferung 2 gebaut (Abschnitt 10)
 
 Anlass: Systemcheck (`systemcheck.md`), Auftrag 10:51 („doc nachziehen, dann schreiben“). Okay 13.11., 12:27: „Einverstanden mit allem“.
 Vorher nachgesehen (alle Zahlen aus Karte 2, Entwurf 13, heute gelesen): Felder der Karte, Linien der Straßen gegen die Felder gemessen, Werk, Objekte, Stationen, Sonderbauten. Quellen-Check „weltaufbau“ besteht; offen dort: Q-WA6, Q-WA7, Q-WA10.
@@ -95,3 +95,23 @@ Okay → Lieferung 1 bauen → eine Spieldatei an dich → dein Blick → (Antwo
 | F9 | ✔ Sammellauf `tools/welt_tests.sh`: 9 von 9 Tests ok (Rückgabewert 0, etwa 18 Minuten ohne Grafikkarte) |
 
 **Grenzen (bekannt, nicht behoben):** Kreuzungsecken sind eckig (keine Rundung); Wasser- und Uferkanten und Plätze fern der Straßen bleiben im 3-m-Raster; Linien der Sportplätze sind dünn. Dreiecke der Welt: 101.700 → 234.800 (vermutlich die Markierungen; nicht zerlegt) – hier ohne Grafikkarte gleich schnell, auf dem Rechner des Projektinhabers flüssig (13:21).
+
+## 10. Ergebnis Lieferung 2 (13.11., 14:05; Okay 13:58 „Gerne“; Karte: Entwurf 14)
+**Gebaut:** in `tools/welt_bau.py` der Abschnitt „Lieferung 2“, im Motor die Namen-Ebene (Taste N), Test `test/welt-lieferung2.cjs` (im Sammellauf). Bilder: `art/welt/pruef/lieferung2-mauer-namen.jpg`.
+
+| Nr. | Stand | Was es ist |
+|---|---|---|
+| 2.1 | erfüllt | Mauer am Werk: 1.413 m in 414 Stücken (je bis 4 m, Krone stuft am Gefälle), 2,6 m hoch, Betonbild rötlich getönt, mit Kollision; zwei Torpfeiler; 7 Mauerreste |
+| 2.2 | erfüllt | 7 Hochbahn-Stationen: zwei Seitenbahnsteige (54 m) auf Gleishöhe, Dach auf Stützen. Nicht begehbar, keine Treppe |
+| 2.3 | erfüllt | 25 Wartehäuschen (Rückwand mit Kollision, längs zur Straße der Linie), 14 Telefonzellen (gelb, auf einer Feldecke, mit Kollision) |
+| 2.4 | erfüllt, eine Lücke | Taste N: 209 Namen (51 weit sichtbar: Sonderbauten, Stationen, benannte Häuser, Gewässer; 158 nah: Läden, Orte). Die Schilder scheinen durch Häuser hindurch. **Lücke:** Die Namen der Ecken (`ecken`) haben in der Karte keine Lage und fehlen |
+| 2.5 | erfüllt | 18 neue Sprungpunkte: 11 Sonderbauten, 7 Stationen |
+
+| Messlatte | Ergebnis |
+|---|---|
+| F6 | ✔ 200 Proben quer zur Mauer: keine kommt durch; im Tor 441 Punkte frei |
+| F7 | ✔ alle 11 Sonderbauten und 7 Stationen haben Sprungpunkt und Name; Fernbahnhof und Rathaus haben ihren Namen |
+| F5, F9 | ✔ Sammellauf 10 von 10 ok; 123.793 Felder frei, alle Autoläufe kommen an – auch durchs Tor zum Kesselhaus. Im ersten Lauf fielen 3 zugestellte Gehwegfelder auf (drei Wartehäuschen an Hochbahn-Stationen standen falsch, weil diese Haltestellen keine Straßenkante haben) – behoben, Lauf wiederholt |
+| F8 | Spieldatei 6,84 MB (+0,59 MB gegenüber dem Stand vor dem Bauzettel; erlaubt 1 MB) |
+
+Wächter jetzt: 35 Felder, 19 gelesen, 16 mit Grund nicht. Die 25 Laden-Marker in `obj` (Ladenarten des alten Spiels) werden bewusst nicht gezeichnet.

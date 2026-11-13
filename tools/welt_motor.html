@@ -14,6 +14,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 #dev{right:12px;bottom:12px;width:220px}#dev b{display:block}#dev small{display:block;color:#6d6457;margin:2px 0 6px}#dev button{display:block;width:100%;text-align:left;margin-top:3px;padding:3px 8px;background:#f6f1e6}
 #ego{position:fixed;inset:0;pointer-events:none;display:none}
 #rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.2) 100%)}
+#namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
 #fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
 </style></head><body>
 <canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
@@ -23,6 +24,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
 <div class="zettel" id="dev"><b>Entwickler-Hilfen</b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf</small></div>
+<div id="namen"></div>
 <div id="fehler"></div>
 <script>__VERKEHRKERN__</script>
 <script>
@@ -125,7 +127,7 @@ function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
 let markB=null;let kitG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
 // Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
-const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180]};
+const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
 const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92]};
 function dreiecken(P){const n=P.length,idx=[...P.keys()],out=[];let fl=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];fl+=a[0]*b[1]-b[0]*a[1]}const s=fl>0?1:-1;let wache=0;
  while(idx.length>3&&wache++<500){let ok=false;for(let i=0;i<idx.length;i++){const a=P[idx[(i+idx.length-1)%idx.length]],b=P[idx[i]],c=P[idx[(i+1)%idx.length]];
@@ -203,14 +205,14 @@ function sprung(i){const o=D.orte[i];if(!o)return;sp.x=o.x;sp.z=o.z;sp.blick=kam
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
 let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
 addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig-e.movementY*.0026))}});
 addEventListener('wheel',e=>{if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
 const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen'];
 function sicht(m){if(m!==0&&kam.modus===0)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
- document.getElementById('hilfe').innerHTML=HILFE[m]+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W S</b> Gas und Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse':'');document.getElementById('ego').style.display=m===2?'block':'none'}
+ document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W S</b> Gas und Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse':'');document.getElementById('ego').style.display=m===2?'block':'none'}
 document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
 {const d=document.getElementById('dev');D.orte.forEach((o,i)=>{const b=document.createElement('button');b.textContent='→ '+o.n;b.onclick=()=>{sprung(i);b.blur()};d.appendChild(b)})}
 const GRAV=11;
@@ -285,6 +287,16 @@ function egoBild(huepf,dt){const w=egoC.width=innerWidth,h=egoC.height=innerHeig
  for(let i=flocken.length-1;i>=0;i--){const f=flocken[i];if(f.neu){f.neu=false;f.x=tip[0];f.y=tip[1]}f.t+=dt;f.vy+=520*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>h+60){flocken.splice(i,1);continue}
   if(f.stummel){const Tt=D.ego.stufen[f.von];eg.save();eg.translate(f.x,f.y);eg.rotate(wk+f.t*5);eg.drawImage(stufB[f.von],-Tt.w*voll/2,-Tt.h*voll/2,Tt.w*voll,Tt.h*voll);eg.restore()}
   else{const k=Math.min(aschB.length-1,Math.floor(f.t/.13)),A=D.ego.asche[k];eg.save();eg.translate(f.x,f.y);eg.rotate(wk-.4);eg.drawImage(aschB[k],-A.w*voll/2,-A.h*voll/2,A.w*voll,A.h*voll);eg.restore()}}}
+// ---------- Namen zum Einschalten (Taste N, Lieferung 2): schwebende Schilder über Sonderbauten, Stationen, benannten Häusern, Läden und Orten ----------
+let namenAn=false;const NAMEN=D.namen||[],namenEl=document.getElementById('namen'),namenPool=[];
+function namenSchalten(an){namenAn=an===undefined?!namenAn:!!an;namenEl.style.display=namenAn?'block':'none'}
+function namenZeigen(VP,eye){if(!namenAn)return;const sicht=[];
+ for(const n of NAMEN){const dx=n[1]-eye[0],dy=n[3]-eye[1],dz=n[2]-eye[2],d=Math.hypot(dx,dy,dz);if(d>(n[4]?170:900))continue;
+  const w=VP[3]*n[1]+VP[7]*n[3]+VP[11]*n[2]+VP[15];if(w<.5)continue;const x=(VP[0]*n[1]+VP[4]*n[3]+VP[8]*n[2]+VP[12])/w,y=(VP[1]*n[1]+VP[5]*n[3]+VP[9]*n[2]+VP[13])/w;if(Math.abs(x)>1.05||Math.abs(y)>1.05)continue;sicht.push([d,x,y,n])}
+ sicht.sort((a,b)=>a[0]-b[0]);const N=Math.min(sicht.length,48);
+ for(let i=0;i<N;i++){let e=namenPool[i];if(!e){e=namenPool[i]=document.createElement('i');namenEl.appendChild(e)}const[d,x,y,n]=sicht[i];if(e.textContent!==n[0])e.textContent=n[0];e.className=n[4]?'':'w';e.style.display='';e.style.left=((x+1)/2*innerWidth).toFixed(0)+'px';e.style.top=((1-y)/2*innerHeight).toFixed(0)+'px';e.style.opacity=d>(n[4]?120:650)?.55:1}
+ for(let i=N;i<namenPool.length;i++)namenPool[i].style.display='none';window.__namenSichtbar=N}
+window.__namen=namenSchalten;
 function zeichne(dt){
  const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
  const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);steht=gy;
@@ -295,6 +307,7 @@ function zeichne(dt){
    const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}
   ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}
  VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,kam.hoehe*.02):.3,kam.modus===0?kam.hoehe+400:7000),lookAt(eye,ziel,auf));
+ namenZeigen(VP,eye);
  gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  const setz=p=>{gl.useProgram(p);gl.uniformMatrix4fv(gl.getUniformLocation(p,'VP'),false,VP);gl.uniform3fv(gl.getUniformLocation(p,'eye'),eye);gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863);gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};
  let rufe=0;

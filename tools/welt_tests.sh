@@ -6,7 +6,8 @@ P=$(cd "$(dirname "$0")/.." && pwd); A=${1:-/tmp/welt-tests}; mkdir -p "$A"; cd 
 python3 tools/welt_bau.py > "$A/bau-rohbau.txt" 2>&1 || { echo "BAU ROHBAU FEHLGESCHLAGEN"; exit 1; }
 KIT=1 python3 tools/welt_bau.py > "$A/bau-welt.txt" 2>&1 || { echo "BAU WELT FEHLGESCHLAGEN"; exit 1; }
 : > "$A/uebersicht.txt"
-for t in verkehr2-knoten rohbau-bruecke rohbau-kesselhaus welt-strassen welt-boden welt-fahren-verkehr welt-bilder rohbau-1b welt-felder-autolauf; do
+python3 tools/pruef_strassenhoehe.py > "$A/pruef-strassenhoehe.txt" 2>&1; python3 tools/pruef_welt_karte.py > "$A/pruef-welt-karte.txt" 2>&1   # Karte gegen Welt (Bericht, Regel 14:42)
+for t in verkehr2-knoten rohbau-bruecke rohbau-kesselhaus welt-strassen welt-boden welt-lieferung2 welt-fahren-verkehr welt-bilder rohbau-1b welt-felder-autolauf; do
   arg=""; [ "$t" = verkehr2-knoten ] && arg="45 8 5 $P/art/karte2/spurnetz.json"   # dieser Test liest das Spurnetz mit relativem Pfad
   s=$(date +%s); (cd "$A" && timeout 1800 node "$P/test/$t.cjs" $arg) > "$A/$t.txt" 2>&1; rc=$?
   f=$(grep -cE "PAGE |TypeError|ReferenceError|Error:|\"zu\":[1-9]|haengt\":true|timeout" "$A/$t.txt")

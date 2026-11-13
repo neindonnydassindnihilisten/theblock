@@ -23,16 +23,17 @@ if M != 3.0: sys.exit('Maßstab der Karte ist %s m je Feld – das Welt-Werkzeug
 FELDER_GELESEN = {
     'w': 'Breite', 'h': 'Höhe', 'massstab': 'Meter je Feld', 'name': 'Name des Stadtteils (Kopfzeile)', 't': 'Bodenart je Feld',
     'gelaende': 'Höhe', 'haus': 'Häuser (Vielecke, Höhe, Dach)', 'gebaeude': 'Gebäudedaten (Name, Viertel, Geschosse)', 'bahn': 'Fernbahn und Hochbahn',
-    'netz': 'Knoten, Kanten (Brücken, Höhen), Übergänge', 'vec': 'Straßenlinien, Markt, Bolzplatz, Wege, Park', 'viertel': 'Viertel', 'werk': 'Kesselhaus, Schornstein, Turm, Stellplatz, Beete',
-    'orte': 'Sprungpunkte und Wege der Tests', 'parkplaetze': 'Parkplätze (Boden und Markierung)', 'sonderbauten': 'Höfe der Sonderbauten (Parkplätze)'}
+    'netz': 'Knoten, Kanten (Brücken, Höhen), Übergänge', 'vec': 'Straßenlinien, Markt, Bolzplatz, Wege, Park', 'viertel': 'Viertel', 'werk': 'Kesselhaus, Schornstein, Turm, Stellplatz, Beete, Mauer mit Tor, Mauerreste',
+    'orte': 'Sprungpunkte und Wege der Tests, Sportplätze, Namen', 'parkplaetze': 'Parkplätze (Boden und Markierung)', 'sonderbauten': 'Höfe der Sonderbauten (Parkplätze), Namen, Sprungpunkte',
+    'obj': 'Telefone als Körper (Haltestellen kommen aus netz.haltestellen; die 25 Laden-Marker im Format des alten Spiels werden nicht gelesen)', 'orte2': 'Namen der Orte mit Art', 'wasser': 'Namen der Gewässer (das Wasser selbst kommt aus den Feldern)'}
 FELDER_NICHT = {
     'blockrand': 'Kennzahl des Generators (Anteil geschlossener Blockrand), keine Welt',
     'gen': 'Name des Generators', 'own': 'leer (altes Format: Besitzer der Blöcke)', 'stree': 'leer (altes Format: Straßenbäume)', 'rail': 'leer (altes Format)',
     'ht': 'altes Feld-Format (Hausgeschosse je Feld); die Welt nimmt die Häuser als Vielecke', 'st': 'altes Feld-Format (Hausstil je Feld)', 'pm': 'altes Feld-Format (Häuser je Feld)',
     'sp': 'altes Feld-Format (Markierung besonderer Felder für das alte Spiel)', 'lanes': 'altes Spurformat; der Verkehr nimmt das Spurnetz (spurnetz.json)', 'spawn': 'Startpunkt des alten Spiels; die Welt startet am Bahnhof',
     'kacheln': 'Kachel-Aufbau kommt mit dem Fundament des Motors (systeme.md, Schritt B)', 'welt': 'Anschlüsse an andere Stadtteile – erst mit dem zweiten Stadtteil',
-    'obj': 'Haltestellen, Telefone, Laden-Marker – Lieferung 2 (Körper und Namen)', 'orte2': 'Orte mit Art – Lieferung 2 (Namen)', 'ecken': 'Namen der Ecken – Lieferung 2 (Namen)',
-    'grundstuecke': 'Grundstücke und Bauplätze – Bausystem (später)', 'hafen': 'Anlagen und Lagerplätze des Hafens – beim Einkleiden des Hafens', 'wasser': 'Namen der Gewässer – Lieferung 2 (Namen); das Wasser selbst steht in t'}
+    'ecken': 'Namen der Ecken ohne Lage in der Karte (nur Name, Viertel, Bauart) – braucht erst einen Ort',
+    'grundstuecke': 'Grundstücke und Bauplätze – Bausystem (später)', 'hafen': 'Anlagen und Lagerplätze des Hafens – beim Einkleiden des Hafens'}
 _unbekannt = sorted(set(B) - set(FELDER_GELESEN) - set(FELDER_NICHT))
 if _unbekannt: sys.exit('WÄCHTER: Die Karte hat Felder, die das Welt-Werkzeug nicht kennt: %s – lesen oder mit Grund in FELDER_NICHT eintragen' % ', '.join(_unbekannt))
 _fehlen = sorted((set(FELDER_GELESEN) | set(FELDER_NICHT)) - set(B))
@@ -163,6 +164,93 @@ BR_HOCH = {}
 for b in BRUECKEN:
     BR_HOCH[b['_id']] = [(q[0] / M, q[1] / M, bool(h)) for q, h in zip(b['p'], b.pop('_hm'))]; b.pop('_id')
 PRUEF.update(durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
+
+# ---------- Lieferung 2 (13.11.): Mauern, Stationen, Haltestellen, Telefone, Namen – schlichte Körper am richtigen Ort, kein Design ----------
+ARTEN += ['mauer', 'pfeiler', 'bahnsteig', 'stationsdach', 'wartehaus', 'telefon']
+L2 = dict(mauer_m=0, mauerstuecke=0, mauerreste=0, stationen=0, haltestellen=0, telefone=0)
+def _band(pts_m, hoch, dicke, art='mauer', koll=1, schritt=4.0):
+    """Mauer entlang eines Linienzugs (Meter): Stücke bis `schritt` m, jedes mit ebener Krone `hoch` über dem höheren Ende – auf Gefälle stuft die Krone wie bei einer echten Mauer."""
+    n = 0
+    for (x0, z0), (x1, z1) in zip(pts_m, pts_m[1:]):
+        l = math.hypot(x1 - x0, z1 - z0)
+        if l < .05: continue
+        k = max(1, int(math.ceil(l / schritt))); dx, dz = (x1 - x0) / l, (z1 - z0) / l; nx, nz = -dz * dicke / 2, dx * dicke / 2
+        for i in range(k):
+            a = l * i / k - (dicke / 2 if i == 0 else 0); b = l * (i + 1) / k + (dicke / 2 if i == k - 1 else 0)      # an den Ecken überlappen, damit keine Lücke bleibt
+            ax, az, bx_, bz_ = x0 + dx * a, z0 + dz * a, x0 + dx * b, z0 + dz * b; g0, g1 = hoehe(ax, az), hoehe(bx_, bz_)
+            koerper([(ax - nx, az - nz), (bx_ - nx, bz_ - nz), (bx_ + nx, bz_ + nz), (ax + nx, az + nz)], max(g0, g1) + hoch, min(g0, g1) - .4, art, 'flach', koll); n += 1
+    return n
+_wk = B.get('werk') or {}
+if _wk.get('mauer'):
+    _m = _wk['mauer']; _pm = [(q[0] * M, q[1] * M) for q in _m['p']]
+    L2['mauerstuecke'] = _band(_pm, _m['h_m'], _m.get('dicke_m', .4)); L2['mauer_m'] = round(sum(strecke(_pm)))
+    for q in _m['tor']['pfeiler']:                                         # Torpfeiler: 1,2 m im Quadrat, 1 m höher als die Mauer
+        x, z = q[0] * M, q[1] * M; koerper([(x - .6, z - .6), (x + .6, z - .6), (x + .6, z + .6), (x - .6, z + .6)], hoehe(x, z) + _m['h_m'] + 1.0, hoehe(x, z) - .4, 'pfeiler', 'flach', 1)
+    L2['tor'] = dict(feld=[_m['tor']['x'], _m['tor']['y']], breite_m=_m['tor']['breite_m'])
+for _m in _wk.get('mauern', []): _band([(q[0] * M, q[1] * M) for q in _m['p']], _m['h_m'], .5); L2['mauerreste'] += 1
+# Hochbahn-Stationen: zwei Seitenbahnsteige auf Gleishöhe und ein Dach auf Stützen. Noch nicht begehbar (keine Treppe), ohne Kollision (liegt über den Köpfen).
+STATIONEN = []
+for st in B['bahn'].get('bhf', []):
+    sx, sz = st['x'] * M, st['y'] * M; k0 = min(range(len(bp)), key=lambda i: (bp[i][0] - sx) ** 2 + (bp[i][1] - sz) ** 2)
+    tx, tz = st['tx'], st['ty']; l = math.hypot(tx, tz) or 1; tx, tz = tx / l, tz / l; nx, nz = -tz, tx; gl_ = float(zb[k0]); LB, BB = 27.0, 3.6     # halbe Länge, Breite des Bahnsteigs
+    def _r(a0, a1, q0, q1): return [(sx + tx * a0 + nx * q0, sz + tz * a0 + nz * q0), (sx + tx * a1 + nx * q0, sz + tz * a1 + nz * q0), (sx + tx * a1 + nx * q1, sz + tz * a1 + nz * q1), (sx + tx * a0 + nx * q1, sz + tz * a0 + nz * q1)]
+    for s_ in (-1, 1):
+        q0, q1 = sorted((s_ * hw, s_ * (hw + BB))); koerper(_r(-LB, LB, q0, q1), gl_ + .95, gl_ - 1.2, 'bahnsteig', 'flach', 0)
+        for a in (-20, -10, 0, 10, 20):
+            qm = s_ * (hw + BB - .5); koerper(_r(a - .2, a + .2, qm - .2, qm + .2), gl_ + 4.6, gl_ + .95, 'stuetze', 'flach', 0)
+    koerper(_r(-LB + 2, LB - 2, -(hw + BB + .4), hw + BB + .4), gl_ + 4.95, gl_ + 4.6, 'stationsdach', 'flach', 0)
+    STATIONEN.append(dict(n=st['n'], x=round(sx, 1), z=round(sz, 1), y=round(gl_ + 5.6, 1), boden=round(hoehe(sx, sz), 1))); L2['stationen'] += 1
+# Haltestellen: Wartehäuschen (Rückwand mit Kollision, Dach und Seiten ohne) am hinteren Rand des Gehwegs, längs zur Straße der Linie
+_E = B['vec']['edges']
+def _fuss(e, x, y):
+    best = (1e9, 0, 0, 1, 0)
+    for a, b in zip(e['p'], e['p'][1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]; l2 = dx * dx + dy * dy or 1; t = max(0, min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)); fx, fy = a[0] + t * dx, a[1] + t * dy; d = math.hypot(x - fx, y - fy)
+        if d < best[0]: l = math.sqrt(l2); best = (d, fx, fy, dx / l, dy / l)
+    return best
+HALTE = []
+for h_ in B['netz'].get('haltestellen', []):
+    x, y = h_['x'] + .5, h_['y'] + .5; d, fx, fy, tx, tz = _fuss(_E[h_['kante']], x, y) if h_['kante'] >= 0 else min(_fuss(e_, x, y) for e_ in _E); ox, oz = (x - fx) / (d or 1), (y - fy) / (d or 1)      # Haltestellen an Stationen haben keine Kante: nächste Straße;          # nach außen, weg von der Straße
+    cx, cz = (x + ox * .3) * M, (y + oz * .3) * M; g = hoehe(cx, cz)
+    def _r(a0, a1, q0, q1): return [(cx + tx * a0 + ox * q0, cz + tz * a0 + oz * q0), (cx + tx * a1 + ox * q0, cz + tz * a1 + oz * q0), (cx + tx * a1 + ox * q1, cz + tz * a1 + oz * q1), (cx + tx * a0 + ox * q1, cz + tz * a0 + oz * q1)]
+    koerper(_r(-1.8, 1.8, -.1, .1), g + 2.3, g - .3, 'wartehaus', 'flach', 1)                     # Rückwand
+    for a in (-1.8, 1.7): koerper(_r(a, a + .1, -1.3, -.1), g + 2.3, g - .3, 'wartehaus', 'flach', 0)      # Seitenwände
+    koerper(_r(-1.95, 1.95, -1.5, .2), g + 2.5, g + 2.3, 'wartehaus', 'flach', 0)                 # Dach
+    HALTE.append(dict(linie=h_.get('linie', ''), x=round(cx, 1), z=round(cz, 1))); L2['haltestellen'] += 1
+# Telefone: Zelle 1 × 1 m, 2,3 m hoch, auf einer Feldecke (dort ist sie am weitesten von jeder Feldmitte – kein Feld wird zugestellt)
+TELEFONE = []
+for o in B.get('obj', []):
+    if o['k'] != 'phone': continue
+    ecke = next(((ex, ey) for ex, ey in ((o['x'], o['y']), (o['x'] + 1, o['y']), (o['x'], o['y'] + 1), (o['x'] + 1, o['y'] + 1))
+                 if all(int(T[ey - b_, ex - a_]) in (2, 8) for a_ in (0, 1) for b_ in (0, 1))), None)
+    if ecke is None: L2['telefon_ohne_platz'] = L2.get('telefon_ohne_platz', 0) + 1; continue
+    x, z = ecke[0] * M, ecke[1] * M; g = hoehe(x, z); koerper([(x - .5, z - .5), (x + .5, z - .5), (x + .5, z + .5), (x - .5, z + .5)], g + 2.3, g - .3, 'telefon', 'flach', 1)
+    TELEFONE.append(dict(x=x, z=z)); L2['telefone'] += 1
+# Namen zum Einschalten (Taste N): [Name, x, z, Höhe, Klasse] – Klasse 0 = weit sichtbar (Sonderbau, Station, benanntes Haus, Gewässer, Viertel-Ecke), 1 = nah (Laden, Ort)
+NAMEN = []
+def _name(n, x, z, y, kl):
+    if not n: return
+    if any(q[0] == n and math.hypot(q[1] - x, q[2] - z) < (150 if kl == 0 else 30) for q in NAMEN): return     # derselbe Name in der Nähe nur einmal (Sonderbau und sein Haus)
+    NAMEN.append([n, round(x, 1), round(z, 1), round(y, 1), kl])
+_mitte = lambda P: (sum(q[0] for q in P) / len(P) * M, sum(q[1] for q in P) / len(P) * M)
+for sb in B.get('sonderbauten', []):
+    x, z = _mitte(sb['bau']); _name(sb['n'] + (' · ' + sb['marke'] if sb.get('marke') and sb['marke'] not in sb['n'] else ''), x, z, hoehe(x, z) + sb.get('stock', 1) * 3.2 + 4, 0)
+for st in STATIONEN: _name('Hochbahn ' + st['n'], st['x'], st['z'], st['y'] + 1, 0)
+for g_ in B['gebaeude']:
+    e = g_.get('eingang')
+    if not e: continue
+    x, z = (e['x'] + .5) * M, (e['y'] + .5) * M; ld = g_.get('laden')
+    if g_.get('name') and g_['art'] not in ('kesselhaus',) or g_.get('name') == 'Kesselhaus': _name(g_['name'], x, z, hoehe(x, z) + g_['hoehe_m'] + 3, 0)
+    if ld:
+        t = (ld.get('marke') or '').strip(); art = ld['s'].replace('_', ' ').capitalize(); _name((t + ' (' + art + ')') if t and t.lower() != art.lower() else art, x, z, hoehe(x, z) + 4.2, 1)
+for o in B.get('orte', []):
+    if o['n'] in ('Parkplatz', 'Lagerplatz') or o['n'].startswith(('Zufahrt', 'Treppe')): continue
+    x, z = _mitte(o['p']); _name(o['n'], x, z, hoehe(x, z) + 3.5, 1)
+for o in B.get('orte2', []): _name(o['n'], o['x'] * M, o['y'] * M, hoehe(o['x'] * M, o['y'] * M) + 3.5, 1)
+for w_ in B.get('wasser', []):
+    if w_.get('f'): x, z = _mitte(w_['f']); _name(w_['n'], x, z, hoehe(x, z) + 6, 0)
+L2['namen'] = len(NAMEN); L2['namen_weit'] = sum(1 for n in NAMEN if n[4] == 0)
+PRUEF['lieferung2'] = L2; print('Lieferung 2:', json.dumps(L2, ensure_ascii=False))
 
 # ---------- Bodenkarte und Markierungen aus den Linien der Karte (Lieferung 1, Punkte 1.1–1.4) ----------
 import welt_boden as WB
@@ -298,17 +386,22 @@ if os.environ.get('KIT') or os.environ.get('VERKEHR'):
 # Welt-Kit (13.11.): wenige gezeichnete Flächen, überall wiederverwendet. Je Bauart: Bild, Abtönung. Bilder: art/welt/kit (fal, Links in urls.json).
 _FAS = dict(altbau='f_altbau', besetzt='f_altbau', hinterhaus='f_altbau', kern='f_kern', mitte='f_mitte', einfach='f_einfach', bude='f_einfach', imbiss='f_einfach', platte='f_platte',
             halle='f_halle', schuppen='f_halle', fischhalle='f_halle', werft='f_halle', bootsschuppen='f_halle', zollschuppen='f_halle', supermarkt='f_halle', kaufhalle='f_halle', tankstelle='f_halle', tankdach='w_beton',
-            kesselhaus='w_beton', damm='b_wiese', bunker='w_beton', kran='w_beton', tank='w_beton', bruecke='w_beton', bahnbruecke='w_beton', hochbahn='w_beton', stuetze='w_beton')
-_TON = dict(hinterhaus=[.86, .84, .82], besetzt=[.9, .86, .8], schuppen=[.8, .74, .7], bude=[.95, .9, .78], imbiss=[1.0, .92, .76], kesselhaus=[1.12, 1.1, 1.06], damm=[.9, .94, .84], bahnbruecke=[.74, .7, .68], hochbahn=[.76, .73, .7], kran=[.8, .86, .9])
+            kesselhaus='w_beton', damm='b_wiese', bunker='w_beton', kran='w_beton', tank='w_beton', bruecke='w_beton', bahnbruecke='w_beton', hochbahn='w_beton', stuetze='w_beton',
+            mauer='w_beton', pfeiler='w_beton', bahnsteig='w_beton', stationsdach='w_beton', wartehaus='w_beton', telefon='w_beton')
+_TON = dict(hinterhaus=[.86, .84, .82], besetzt=[.9, .86, .8], schuppen=[.8, .74, .7], bude=[.95, .9, .78], imbiss=[1.0, .92, .76], kesselhaus=[1.12, 1.1, 1.06], damm=[.9, .94, .84], bahnbruecke=[.74, .7, .68], hochbahn=[.76, .73, .7], kran=[.8, .86, .9],
+            mauer=[.92, .8, .72], pfeiler=[.84, .72, .64], bahnsteig=[.9, .88, .84], stationsdach=[.62, .66, .64], wartehaus=[.7, .78, .8], telefon=[1.15, 1.02, .5])
 KITD = {}
 if os.environ.get('KIT'):
     KITD = dict(kit={f[:-5]: 'data:image/webp;base64,' + base64.b64encode(open('art/welt/kit/' + f, 'rb').read()).decode() for f in sorted(os.listdir('art/welt/kit')) if f.endswith('.webp')},
                 fas=[[_FAS.get(a, 'f_mitte'), _TON.get(a, [1, 1, 1])] for a in ARTEN])
 sch = B['werk']['schornstein']; _tu = B['werk'].get('turm')
 TUERME = [[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m'], 1.5, 1.0, [176, 110, 92]]] + ([[round(_tu['x'] * M, 2), round(_tu['y'] * M, 2), _tu['h_m'], _tu['r_m'], _tu['r_m'], [168, 166, 158]]] if _tu else [])
+# Sprungpunkte für Sonderbauten und Stationen (Lieferung 2, Punkt 2.5): auf dem nächsten Gehweg, Blick zum Ziel
+for _n, _x, _z in [(sb['n'], *_mitte(sb['bau'])) for sb in B.get('sonderbauten', [])] + [('Hochbahn ' + st['n'], st['x'], st['z']) for st in STATIONEN]:
+    gx, gy = naechster_gehweg(_x / M, _z / M); ORTE.append(dict(n=_n, x=round(gx * M, 1), z=round(gy * M, 1), blick=round(math.atan2(_x - gx * M, -(_z - gy * M)), 3), fest=1))
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=dict(w=GW, h=GH, r=GR, z=[int(v) for v in GEL['z']]), haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN,
-         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, namen=NAMEN, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))

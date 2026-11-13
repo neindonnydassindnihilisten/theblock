@@ -6365,6 +6365,165 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1358",
+   "zeit": "2026-11-13 13:58",
+   "wortlaut": "1. Brücken besser, kannst du aber kurz die Straßen auf Fehler überprüfen? Grade was Höhe angeht, habs gefühl ich hab bei dir in den Screenshots Höhenfehler gesehen, aber bin unsicher.\n2. Gerne\n\nBTW: Wir haben noch viele große leere spots, vorallem zwischen Häusern, aber das kommt später, oder? Jetzt ist ja noch alles raw",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Straßen auf Fehler prüfen, besonders die Höhe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_strassenhoehe.py",
+       "erwartet": [
+        "12096 Punkte",
+        "\\(A\\)",
+        "\\(B\\)",
+        "\\(C\\)",
+        "\\(D\\)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/systemcheck.md",
+       "enthaelt": [
+        "## 8. Nachtrag 13.11., 14:06",
+        "H1",
+        "H2",
+        "H3",
+        "Nicht behoben"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/strassenhoehe-fehler.jpg"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lieferung 2 bauen (Mauer als Körper mit Kollision, Stationen, Haltestellen, Telefone, Namen auf N, Sprungpunkte; F6, F7)",
+     "status": "teilweise",
+     "fehlt": "Gebaut, F6 und F7 bestanden, Sammellauf bestanden. Namen der Ecken fehlen (keine Lage in der Karte). Aussehen und Entwurf 14 sperren: Blick des Projektinhabers",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "cd /tmp && node /home/claude/theblock/test/welt-lieferung2.cjs",
+       "erwartet": [
+        "\"durch\":0",
+        "Tor \\{\"punkte\":441,\"zu\":0\\}",
+        "\"fehlt\":\\[\\]",
+        "BESTANDEN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-welt-liest-karte.md",
+       "enthaelt": [
+        "## 10. Ergebnis Lieferung 2"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Mauer, Tor, Stationen, Haltestellen, Telefone, Namen (N) im Spiel"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Frage beantworten: leere Flächen zwischen Häusern kommen später?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "große leere spots"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-1442",
+   "zeit": "2026-11-13 14:42",
+   "wortlaut": "Wenn das mit den Straßenhöhen die ganze Zeit da war und es uns beiden nicht aufgefallen ist weil ich die map nicht richtig testen konnte, was könnte sich noch verstecken und was könnte in zukunft an ähnlichen fehlern entstehen? Sowas müssen wir testen, fixen und absehen. Du hast ein Tool gebaut um Straßengleichheit zu messen, aber erst nachdem der Fehler sehr lange unbemerkt da war. Das ist gravierend... sowas darf in Zukunft nicht mehr passieren, wir geben uns mühe und sind sorgfältig, da sollte man auch alle tools sich ausdenken und schreiben, BEVOR, nicht DANACH",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Beantworten und testen: was könnte sich noch verstecken?",
+     "status": "teilweise",
+     "fehlt": "Acht Fragen Karte gegen Welt gemessen (Befund im Systemcheck 9). Nicht gemessen: Unterführungen, Gleishöhen, alles nur fürs Auge (Bildrunde fehlt), Bildrate",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_karte.py",
+       "erwartet": [
+        "P1 ",
+        "P2 ",
+        "P3 ",
+        "P4 ",
+        "P5a",
+        "P5b",
+        "P6 ",
+        "P7 ",
+        "P8 "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/systemcheck.md",
+       "enthaelt": [
+        "## 9. Nachtrag 13.11., 14:44",
+        "Noch nicht gemessen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fixen",
+     "status": "offen",
+     "fehlt": "Nichts behoben: Die Befunde (Straßenhöhe, Wasser, Plätze, Türen) brauchen einen eigenen Bauschritt „Boden formen“ – Bauzettel wartet auf Okay",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Absehen: was kann in Zukunft Ähnliches entstehen – Regel, damit es nicht mehr passiert (Werkzeuge BEVOR, nicht DANACH)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F27",
+        "Erst messen, dann bauen",
+        "Ausgangswert"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "Erst messen, dann bauen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_tests.sh",
+       "enthaelt": [
+        "pruef_welt_karte.py",
+        "pruef_strassenhoehe.py"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
