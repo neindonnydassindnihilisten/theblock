@@ -174,3 +174,13 @@ Regel des Projektinhabers: „Bevor wir Gamedesign machen und Systeme irgendwo e
 2. **Vor dem Gamedesign eines Systems** – also vor seinem Plan und seinem Bauzettel – wird der passende Abschnitt **Punkt für Punkt mit dem Projektinhaber durchgegangen**: bleibt, wird geändert, fällt weg, oder offen. Ich lege die Punkte vor und sage zu jedem, was aus heutiger Sicht dafür und dagegen spricht (neuer Motor, drei Sichten, Stadt von 1996, finaler Stil, spätere Entscheidungen); entschieden wird von ihm.
 3. Das Ergebnis steht in `erfahrungen.md` Abschnitt 23 und in der Entscheidungsliste. Erst danach entsteht der Plan des Systems.
 4. Das gilt genauso für die Plan-Docs vom 11. und 12.11. (Bevölkerung, NPC-System, Immobilien, Bausystem, Mehrspieler), bevor aus ihnen gebaut wird.
+
+## Nachtrag 13.11.2026, 12:15 – Dev-Buch
+
+Auftrag des Projektinhabers: „Dev-Buch anfangen, retrospektiv schreiben und immer updaten wenn was passiert, PDF Buch mit informativen aber gut verdaulichen Texten mit passender Dokumentation mit Bildern von allem.“
+
+1. **Text:** `docs/buch/dev-buch.md` (Markdown, Bilder mit `@bild` / `@bilder`). **Bau:** `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`.
+2. **Immer nachziehen, wenn etwas passiert:** am Ende jedes Auftrags, der etwas entschieden, gebaut oder gelernt hat, eine Zeile ins Logbuch (letztes Kapitel, Zeit von `date`); bei größeren Schritten (abgenommene Lieferung, neues System, neue Karte) ein eigenes Kapitel mit Bildern aus den Prüfbildern. Danach das PDF neu bauen und mitschicken.
+3. **Ton:** informativ, gut verdaulich, ohne Fachsprache; ehrlich auch bei Fehlern. Zitate des Projektinhabers im Wortlaut.
+4. **Bilder:** nur aus dem Projekt (Prüfbilder, Pläne, Stilvorlagen); jedes Bild vor dem Einbau ansehen. Das Buch darf auf Bilder in `alt/` verweisen (sie sind eingefroren und bleiben stabil) – die einzige erlaubte Verbindung der neuen Seite zu `alt/` neben `tools/originale.py`.
+5. **Vor dem Schicken:** Seitenübersicht ansehen (Umbrüche, Bilder, Tabellen).

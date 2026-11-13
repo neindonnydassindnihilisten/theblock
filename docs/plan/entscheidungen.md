@@ -800,3 +800,18 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 
 - „Leitfaden zuerst durchgehen, clean slate“. Gebaut wird vorerst nichts; Lieferung 1 des Bauzettels wartet.
 - Vorgelegt (12:02): die sieben Leitideen des alten Spiels, das am 10.11. Herausgenommene und die offenen Wünsche von damals – je Punkt mit dem, was heute dafür und dagegen spricht, und einem Vorschlag. Dazu die Frage, ob die Leitlinien seit dem 11.11. (Ziel und Messlatte, Geschichte, Stadt 1996, Stil, drei Sichten, Simulation statt Kulisse) als Grundlage stehen bleiben oder auch neu aufgerollt werden. **Entscheidungen stehen aus.**
+
+## 13.11., 12:14 – Leitfaden entschieden; 12:15 – Dev-Buch
+
+- **Leitideen durchgegangen** (Vorlage 12:02): „1. passt“ mit zwei Änderungen, „2. D passt so“, „3. Glaube nicht“ (keine Leitidee fehlt). Ergebnis: `leitfaden.md`.
+  - Kern: klarkommen und aufsteigen in einer lebendigen Stadt; Gangkrieg ist ein Weg, nicht der Mittelpunkt.
+  - Bleiben: wenige Orte mit Liebe, persönlich, keine echten Personen und Logos, echte Preise in D-Mark (Zahlen für Ost 1996 prüfen), Zustand färbt die Welt (später), keine versteckten Belohnungen.
+  - Geändert: „Schicht“ wird „Milieu“; Tuner und Lackierer wie in echt; PC als Ziel.
+  - **Anders als vorgeschlagen:** Sammel-Tonträger „einplanen, erstmal als Collectibles, Feinheiten kommen später“. Und: „dass man elemente selbst ‚malen‘ kann ist immernoch eine coole idee und passt zum Block, feinheiten später“.
+  - Weg: alte Crews, Bündeln (bis neu gewollt), in der Stadt zeichnen, Block bebauen, Chinatown-Tor, Inseln, Handy-App vorerst.
+  - Die Grundlage seit 11.11. (Ziel und Messlatte, Simulation, Geschichte, Stadt 1996, Stil, drei Sichten) bleibt.
+- **Dev-Buch (12:15):** „Dev-Buch anfangen, retrospektiv schreiben und immer updaten wenn was passiert, PDF Buch mit informativen aber gut verdaulichen Texten mit passender Dokumentation mit Bildern von allem.“
+
+## 13.11., 12:22 – Dev-Buch, Ausgabe 1
+
+- Erste Ausgabe gebaut: 28 Seiten, 14 Kapitel plus Vorwort, Zeitleiste, Zahlen und Logbuch, 25 Bildblöcke aus Prüfbildern, Plänen und Stilvorlagen. Rückblick 6. bis 13.11. aus der alten Projektübersicht, der Entscheidungsliste, dem Karten-Logbuch und der Fehlerliste. Ablauf und Pflicht zum Nachziehen: Arbeitsregeln, Nachtrag 12:15.

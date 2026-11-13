@@ -20,3 +20,7 @@ Notizen des Projektinhabers und aus den Gesprächen, **noch nicht eingeplant**. 
 - Leitlinie „alle neuen GTA-Teile mit GTA 2 verbinden": ist die Messlatte im Gesamtplan.
 - „Der Block" als neuer Stadtteil: gebaut als Karte 1 (512 Felder); Karte 2 folgt mit 768 Feldern. (Die frühe Notiz „320 × 320" ist überholt.)
 - Benutzbare Hochbahn, Kanäle, Bahnhof: in Karte 1 vorhanden, in Karte 2 eingeplant.
+
+## Nachtrag 13.11., 12:14 (aus dem Leitfaden-Durchgang)
+- **Collectibles:** Kassetten, Platten, CDs kommen wieder, „erstmal als Collectibles, Feinheiten kommen später“. Offen: wofür sie gut sind.
+- **Elemente selbst malen:** „ist immernoch eine coole idee und passt zum Block, feinheiten später“. Offen: was man malt (Auto, Tag, Kleidung, Möbel?) und wo.

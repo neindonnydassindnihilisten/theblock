@@ -26,6 +26,8 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 - **Die Gameplay-Ideen sind wichtig und dürfen nicht verloren gehen:** `docs/plan/erfahrungen.md` (je System: was es gab, was der Projektinhaber wollte, Zahlen, Lehren). **Ideen-Durchgang (Regel 13.11., 11:55):** Keine Idee dort gilt als beschlossen. Vor Gamedesign und vor dem Einbau eines Systems wird sein Abschnitt Punkt für Punkt mit dem Projektinhaber durchgegangen (noch tragfähig und aktuell? bleibt, geändert, fällt weg); Stand in Abschnitt 23 dort. Dazu `daten/preise.json` (echte Preise in D-Mark) und `daten/erfahrung-altes-spiel.json` (alle Tabellen des alten Spiels zum Nachschlagen).
 - `alt/` ist eingefroren: nichts darin ändern, nichts von der neuen Seite dorthin verweisen. Der Abnahme-Check prüft beides. Das alte Spiel baut dort weiter: `cd alt && node build.mjs` (siehe `alt/LIESMICH.md`).
 - Welches System neu, alt oder nur Plan ist: `docs/plan/systeme.md`.
+- **Dev-Buch** (Auftrag 13.11., 12:15): `docs/buch/dev-buch.md` → `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`. **Nach jedem Auftrag, der etwas entschieden, gebaut oder gelernt hat, ins Logbuch eintragen und das PDF neu bauen** (Arbeitsregeln, Nachtrag 12:15).
+- **Die Leitideen des neuen Spiels: `docs/plan/leitfaden.md`** (erster Ideen-Durchgang, 13.11.). Kern: klarkommen und aufsteigen in einer lebendigen Stadt.
 
 ## 4. Wo wir stehen (13.11.2026)
 | Baustein | Stand |
@@ -88,7 +90,7 @@ Die Tests der Welt legen ihre Prüfbilder ins aktuelle Verzeichnis – aus einem
 ## 7. Die wichtigsten Docs (`docs/plan/`)
 | Frage | Doc |
 |---|---|
-| Was gilt? Was wurde entschieden? | `arbeitsregeln.md`, `entscheidungen.md` |
+| Was gilt? Was wurde entschieden? | `arbeitsregeln.md`, `entscheidungen.md`, `leitfaden.md` |
 | Wo stehen wir, was kommt? | `systeme.md`, `fahrplan.md`, `gesamtplan.md`, `systemcheck.md` |
 | Was war im alten Spiel, worauf bauen wir auf? | `erfahrungen.md` |
 | Wie sieht es aus? | `stil.md`, `art-direction/WORLD_CREATION_BIBLE.md`, `viertel.md`, `marken.md`, `architektur.md` |

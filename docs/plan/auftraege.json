@@ -6063,6 +6063,83 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1214",
+   "zeit": "2026-11-13 12:14",
+   "wortlaut": "1. passt (B3 aber einplanen, erstmal als Collectibles, Feinheiten kommen später) (C1 ändern wie du sagst, aber dass man elemente selbst \"malen\" kann ist immernoch eine coole idee und passt zum Block, feinheiten später)\n2.  D passt so.\n3. Glaube nicht\n\n[12:15] Dev-Buch anfangen, retrospektiv schreiben und immer updaten wenn was passiert, PDF Buch mit informativen aber gut verdaulichen Texten mit passender Dokumentation mit Bildern von allem.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Leitideen entschieden festhalten (A, B, C wie vorgeschlagen; B3 als Collectibles einplanen; C1 ändern, selbst malen bleibt als Idee; D bleibt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/leitfaden.md",
+       "enthaelt": [
+        "Klarkommen und aufsteigen in einer lebendigen Stadt",
+        "erstmal als Collectibles, Feinheiten kommen später",
+        "passt zum Block, feinheiten später",
+        "„D passt so“"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/erfahrungen.md",
+       "enthaelt": [
+        "Durchgegangen am 13.11., 12:14"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Dev-Buch anfangen: retrospektiv, als PDF, informativ und gut verdaulich, mit Bildern von allem",
+     "status": "teilweise",
+     "fehlt": "Ausgabe 1 steht (28 Seiten, Rückblick 6.–13.11., 25 Bildblöcke). „Bilder von allem“ nur in Auswahl: je Kapitel 1–3 Bildblöcke aus rund 1.000 Prüfbildern; die Zeit vor dem 7.11. (Fassungen des Kollegen) ohne eigene Bilder, weil keine vorliegen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/buch.py | tail -1",
+       "erwartet": [
+        "geschrieben: dist/THE-BLOCK-Dev-Buch.pdf · 2\\d Seiten"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/buch/dev-buch.md",
+       "enthaelt": [
+        "# Vorwort",
+        "# Logbuch",
+        "@bild"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Dev-Buch immer updaten, wenn etwas passiert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Nachtrag 13.11.2026, 12:15 – Dev-Buch",
+        "Immer nachziehen, wenn etwas passiert"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "ins Logbuch eintragen und das PDF neu bauen"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

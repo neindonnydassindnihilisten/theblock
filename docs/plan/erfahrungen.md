@@ -13,6 +13,7 @@ Anlass (11:22): „wichtig: ganzen Gameplay Idee nicht vergessen, der code und d
 ---
 
 ## 1. Leitideen, die durch alles liefen
+> **Durchgegangen am 13.11., 12:14 – Ergebnis in `leitfaden.md`.** Kern geändert (klarkommen und aufsteigen statt Gangspiel); wenige Orte mit Liebe, persönlich, keine echten Personen und Logos, echte Preise, Zustand färbt die Welt: bleiben; „Schicht“ wird „Milieu“; die alten Crews fallen weg.
 - **[W]** Gangspiel in einer deutschen Stadt der 90er: Crews, Reviere, Autofahren, Schießen, Blöcke per Graffiti erobern. Kein Remake von GTA 1 und 2, aber in deren Geist; dazu die lebendige Welt von Red Dead Redemption.
 - **[W]** „Lieber wenige Blöcke mit Liebe zum Detail als überall generischen Inhalt.“
 - **[W]** So persönlich wie möglich: Sprüche, Slang, Namen und Stimmung kommen vom Projektinhaber (Tabelle „The-Block-Sprueche-und-Designs“, 482 Einträge), nicht frei erfunden.
@@ -194,6 +195,7 @@ Anlass (11:22): „wichtig: ganzen Gameplay Idee nicht vergessen, der code und d
 - **Seit 12.11.:** neuer Charaktereditor mit Geschlechtern, Körperbau, Zustand (`charaktereditor.md`, ruht).
 
 ## 19. Bewusst herausgenommen (10.11., „genau solche komischen Mechaniken wollte ich aus dem Code raushaben“)
+> **Durchgegangen am 13.11., 12:14:** Geheime Belohnungen, Rausch-Fundsachen, Zufallsbonus bleiben weg (Grundsatz G7). Bündeln bleibt weg, bis es neu gewollt ist. **Kassetten, Platten, CDs kommen wieder – als Collectibles, Feinheiten später.**
 - Geheime Belohnungen: Panzer für alle Platten, Schlüssel der Stadt, Geld oder Waffe vom Penner.
 - Rauschzustände aus Fundsachen: Koffeinschock, Bomber-Rausch, Goldkette als Schild, Extraleben.
 - Zufallsereignisse: Polonaise (Bonus fürs Umfahren), Drift-Schub.
@@ -211,6 +213,7 @@ Anlass (11:22): „wichtig: ganzen Gameplay Idee nicht vergessen, der code und d
 7. **Platzhalter kennzeichnen** – Namen, Zahlen, Sprüche warten auf den Projektinhaber.
 
 ## 21. Offene Wünsche aus der alten Zeit
+> **Durchgegangen am 13.11., 12:14:** Auto-Werkstatt → Tuner und Lackierer wie in echt; **„Elemente selbst malen“ bleibt als Idee** („passt zum Block“). In der Stadt zeichnen, Block bebauen, Story-Kampagne, Chinatown-Tor, Inseln, Handy-App: weg. Dev-Buch: wird angefangen. Zug, Jobs, Autowaffen, Flasche abbrechen, Coolness: offen bis zum Durchgang ihrer Systeme.
 - Auto-Werkstatt (Autos selbst bemalen), Waffenbank, in der Stadt zeichnen (Rampen, Mauern), eigenen Block bebauen **[W, als Langfrist-Plan bestätigt]**.
 - Zug, Autowaffen, Bus- und Abschlepp-Jobs, Story-Kampagne mit Aufträgen in mehreren Phasen.
 - Chinatown-Tor, drei Inseln mit Zug und Flughafen **[K]**.
@@ -238,7 +241,7 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 
 | Abschnitt | Durchgegangen | Fällig vor |
 |---|---|---|
-| 1 Leitideen | **vorgelegt 13.11., 12:02** – wartet auf die Entscheidungen des Projektinhabers („Leitfaden zuerst durchgehen, clean slate“) | allem Weiteren – am besten zuerst |
+| 1 Leitideen | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | allem Weiteren – am besten zuerst |
 | 2 Körper und Fortbewegung | offen | Fundament des Motors |
 | 3 Autos und Fahren | offen | Fahren fertig bauen |
 | 4 Verkehr, Taxi, Bus, Bahn | offen | Verkehr nahe Stufe, Aufträge je Auto |
@@ -256,5 +259,5 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 | 16 Sichten | offen | Figur und Ego-Sicht weiterbauen |
 | 17 Mehrspieler | offen | Mehrspieler |
 | 18 Eigene Figur | offen | Charaktereditor weiterbauen |
-| 19 Bewusst herausgenommen | vorgelegt 13.11., 12:02 | zusammen mit 1 |
-| 21 Offene Wünsche | vorgelegt 13.11., 12:02 | zusammen mit 1 |
+| 19 Bewusst herausgenommen | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | zusammen mit 1 |
+| 21 Offene Wünsche | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | zusammen mit 1 |
