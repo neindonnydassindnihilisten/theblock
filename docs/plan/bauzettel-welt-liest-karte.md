@@ -30,7 +30,9 @@ Die Welt zeigt alles, was die Karte schon weiß – ohne neue Bilder. Danach sie
 Deine Entscheidung: „Mauer muss zu, Kesselhaus hat eigenes ehemaliges Industriegebiet, da gibts keine Tore.“
 Stand der Karte: 9 lose Mauerstücke, verstreut über das Werk-Viertel (13 ha), ein Tor im Süden, Zufahrt vom Tor zum Stellplatz. Das Grundstück des Kesselhauses selbst ist ein Rechteck von 136 × 115 m mitten darin.
 Zu bauen: Generator-Regel für eine geschlossene Mauer, Prüfregel A27 neu, Karte als Entwurf 14, volle Verkehrsmessung, sperren.
-**Zwei Fragen, bevor ich das zeichnen kann:**
+**Antworten 13.11., 11:11:** „1. Um das ganze Grundstück 2. es gibt ein großes Tor in der mitte, Eingang zum Grundstück“. Meine Lesart (noch zu bestätigen): Die Mauer läuft um das ganze Werk-Gelände, das damit das Grundstück des Kesselhauses ist; ein großes Tor in der Mitte der Straßenseite ist der einzige Eingang, die Zufahrt führt hindurch. Vor dem Bau der Karte zeige ich den Mauerverlauf als Plan.
+
+**Die Fragen dazu waren:**
 1. **Wo läuft die Mauer?** Um das ganze Werk-Viertel (13 ha) oder nur um das Grundstück (136 × 115 m)?
 2. **Wie kommt man hinein?** „Keine Tore“ kann heißen: (a) eine offene Einfahrt an der Zufahrt, ohne Torflügel; (b) wirklich rundum zu, und es gibt eine bestimmte Stelle zum Hineinkommen; (c) nur zur Platte hin zu, zur Straße im Süden bleibt die Einfahrt. Mit dem Auto zum Stellplatz geht nur bei (a) oder (c).
 

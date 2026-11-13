@@ -5770,6 +5770,58 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1111",
+   "zeit": "2026-11-13 11:11",
+   "wortlaut": "1. Um das ganze Grundstück \n2. es gibt ein großes Tor in der mitte, Eingang zum Grundstück \n\nLass uns bevor wir weitermachen nochmal alles entzerren, und alt von Neut trennen. Alles alte ist Erfahrung, auf die man sich beziehen kann. Ich würde aber generell die ganzen Systeme noch mal passen für den neuen Motor bauen. Ist das richtig? Was meinst du? Wir haben ja ein Dokument in dem der Plan für das ganze Worldbuilding steht, wenn wir jetzt altes von neuem trennen, geht ja nichts verloren, oder? Mir wäre es aber wichtig nochmal „frisch“ anzufangen. Wir sollten uns von dem alten Zeug trennen, was denkst du?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Mauer um das ganze Grundstück; ein großes Tor in der Mitte als Eingang",
+     "status": "teilweise",
+     "fehlt": "Antworten festgehalten; gebaut ist nichts (Kartenrunde 2 braucht Bauzettel und Okay). Meine Lesart „das ganze Werk-Gelände“ ist noch nicht bestätigt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Um das ganze Grundstück",
+        "großes Tor in der mitte"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-welt-liest-karte.md",
+       "enthaelt": [
+        "Antworten 13.11., 11:11"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage beantworten: Alt von Neu trennen, Systeme für den neuen Motor neu bauen, frisch anfangen – ist das richtig, geht dabei etwas verloren?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "13.11., 11:11 – Alt von Neu trennen",
+        "Nachgesehen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Alt von Neu trennen (entzerren)",
+     "status": "offen",
+     "fehlt": "nur Vorschlag gemacht; Verschieben und Archivieren erst nach Okay",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
