@@ -102,7 +102,7 @@
    "nr": "M8",
    "was": "Wasser: jedes Wasserfeld der Karte ist Wasser; dazu nur Brückenfelder unter hohen Platten",
    "soll": "415168 Bildpunkte, Rest nur unter Brücken",
-   "ist": "2420 anders, davon 2420 Wasser unter Brücken",
+   "ist": "1968 anders, davon 1968 Wasser unter Brücken",
    "ok": true,
    "bsp": []
   }

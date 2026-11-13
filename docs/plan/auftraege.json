@@ -7503,6 +7503,78 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2210",
+   "zeit": "2026-11-13 22:10",
+   "wortlaut": "Bitte generiere ab jetzt immer direkt abkürzungen oder testszenarien mit · bei der brücke ist was komisch · Bild 1 zeigt sogar Loch",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel: Abkürzungen und Testszenarien immer gleich mitbauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Nachtrag 13.11.2026, 22:10"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "Abkürzungen gleich mitbauen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fehler an der Brücke (Streifen über der Fahrbahn) beheben und messen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "WELT=dist/der-block-welt.html python3 tools/pruef_welt_karte.py",
+       "erwartet": [
+        "P1d .* 0 von"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Loch an der Ufermauer neben der Brücke",
+     "status": "teilweise",
+     "fehlt": "Der Bodenstreifen ist behoben; der Spalt an der Ecke zwischen Ufermauer und Gehweg bleibt (Befundliste, kein Blocker – Regel 19:21/V1)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "Spalt an der Ecke zwischen Mauer und Gehweg"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sprungpunkte zu den Stellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "Test: Kanalbrücke Ostende (gemeldet 22:10)",
+        "Test: Hof ohne Zugang (offen)"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

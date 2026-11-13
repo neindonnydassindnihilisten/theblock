@@ -212,3 +212,9 @@ Frage des Projektinhabers (19:12): „Warum dauern die Aufträge so lange gerade
 4. **Erst die ganze Stelle durchdenken, dann ändern.** Vor dem ersten Eingriff alle Folgen der Änderung durchgehen (wer liest diese Angabe noch? was liegt daneben, davor, dahinter?), damit ein Fehler in einer Runde behoben ist – nicht in drei wie am 13.11. beim Buckel am Ring Ost (Kappe hinter dem Plattenende, Mulde, Boden über der Platte).
 5. Unverändert gilt: Prüfwerkzeuge vor dem Bau (Nachtrag 14:42), Ausgangswert vor jeder Lieferung, nichts als fertig melden, was nicht gemessen ist.
 
+## Nachtrag 13.11.2026, 22:10 – Abkürzungen und Testszenarien immer gleich mitbauen
+Auftrag des Projektinhabers: „Bitte generiere ab jetzt immer direkt abkürzungen oder testszenarien mit.“
+1. **Zu jedem neuen Stück, jedem behobenen Fehler und jeder offenen Stelle der Befundliste kommt im selben Bau ein Sprungpunkt in die Welt** (Liste der Orte, Name „Test: …“, mit Blick auf die Stelle; bei offenen Stellen „(offen)“ im Namen). In `tools/welt_bau.py` beim Block „Gemeldete Stellen“.
+2. Braucht eine Stelle mehr als einen Blick (ein Ablauf: Brücke hinauflaufen, Tür erreichen, Auto über die Kante fahren), kommt ein Testszenario dazu – als Test in `test/` und, wo es dem Projektinhaber hilft, als Sprungpunkt am Anfang des Ablaufs.
+3. In jeder Antwort, die etwas Gebautes meldet, stehen die Namen der Sprungpunkte, damit der Projektinhaber direkt hinspringen kann.
+

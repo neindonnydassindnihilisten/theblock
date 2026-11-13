@@ -24,6 +24,13 @@
   "bsp": []
  },
  {
+  "nr": "P1d",
+  "was": "Bildpunkte mit Wasser- oder Uferboden ohne Wasser und ohne Platte darüber",
+  "n": 0,
+  "von": 417136,
+  "bsp": []
+ },
+ {
   "nr": "P2",
   "was": "Häuser, die auf der gezeichneten Fahrbahn (über 2 m²) oder dem Gehweg (über 9 m²) stehen",
   "n": 1,

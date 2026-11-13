@@ -117,6 +117,7 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | G: 185 Stellen mit Buckel oder Kante, 172 an Kreuzungen | ganze Karte | offen |
 | 13 Stellen G auf Strecken, größte 0,4 m (Kaistraße Ost) | 714,552 u. a. | Ursache nicht geprüft |
 | 1 Übergang | 240,352 | nächste Kartenrunde |
+| Ufermauer am Ostende der Kanalbrücke: Spalt an der Ecke zwischen Mauer und Gehweg (gemeldet 22:10, Bodenstreifen behoben) | 140,427 | offen – Sprungpunkt „Test: Kanalbrücke Ostende“ |
 | W2: 3 geschlossene Höfe ohne Zugang (360, 94, 61 m²) | 301,399 · 411,482 · 333,480 | mit Stück 2 (Durchgänge) |
 | W3: ein Wartehäuschen steht auf der Fahrbahn | 290,517 | mit Stück 4 |
 | P4: Marktplatz 1,8 m Höhenunterschied (Straßenfelder im Platz behalten ihr Profil) | 385,504 | offen |

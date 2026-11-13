@@ -55,12 +55,16 @@ def strassen(B, bruecken_hoch):
     for k in B['netz']['kanten']:
         e = B['vec']['edges'][k['id']]
         if k['id'] in bruecken_hoch:
-            pts = bruecken_hoch[k['id']]; stueck = []
+            pts = bruecken_hoch[k['id']]; stueck = []; vorher = None
             for x, y, hoch in pts:
                 if hoch:
+                    if stueck: stueck.append((x, y))                 # bis an den ersten hohen Punkt: dort beginnt die Platte (sonst Lücke von einem Stück, 13.11., 22:10)
                     if len(stueck) > 1: out.append((stueck, e['w'], e['sw']))
                     stueck = []
-                else: stueck.append((x, y))
+                else:
+                    if not stueck and vorher is not None and vorher[2]: stueck.append((vorher[0], vorher[1]))   # ab dem letzten hohen Punkt
+                    stueck.append((x, y))
+                vorher = (x, y, hoch)
             if len(stueck) > 1: out.append((stueck, e['w'], e['sw']))
         else: out.append(([tuple(q) for q in e['p']], e['w'], e['sw']))
     return out
@@ -75,7 +79,7 @@ def _rechteck(m, f, wert, nur=None):
     return (i1 - i0) * (j1 - j0)
 
 
-def bauen(B, bruecken_hoch):
+def bauen(B, bruecken_hoch, unter=None):
     W, H = B['w'], B['h']; T = _feldtypen(B); ST = {}
     R, G = _abstand_band(strassen(B, bruecken_hoch), W, H)
     # Abstand an der Feldmitte (für die Stufen-Regel): Mittel der 2 × 2 Bildpunkte
@@ -94,7 +98,12 @@ def bauen(B, bruecken_hoch):
     # Felder unter erhöhten Platten: Bodenart des nächsten Feldes, das weder Straße noch Brücke ist
     from scipy import ndimage as ndi
     hoch = [(x, y) for pts in bruecken_hoch.values() for x, y, h in pts if h]
-    if hoch:
+    if unter is not None:                     # genau die Felder unter einer Platte, die mehr als 1 m über dem Boden liegt (seit 13.11., 22:10; vorher ein Kreis um jeden hohen Punkt –
+        ziel = unter & np.isin(T, (1, 2, 9))  #  der reichte über das Plattenende auf die Straße, dort lag dann Wasser- bzw. Uferboden quer über der Fahrbahn)
+        _, (jj, ii) = ndi.distance_transform_edt(np.isin(T, (1, 2, 9)), return_indices=True)
+        A[ziel] = T[jj[ziel], ii[ziel]]; A[ziel & (A == 5)] = 8
+        ST['brueckenfelder_unter_platte'] = int(ziel.sum())
+    elif hoch:
         nah = np.zeros((H, W), bool); Y, X = np.mgrid[0:H, 0:W]
         for (x, y) in hoch:
             i0, i1, j0, j1 = max(int(x) - 8, 0), min(int(x) + 9, W), max(int(y) - 8, 0), min(int(y) + 9, H)

@@ -52,6 +52,16 @@ else:
     zeile('P1', 'Wasser: Gewässer mit schiefem Spiegel (über 5 cm)', len(schief), n, ['%.2f m auf %d Feldern um %d,%d' % s_ for s_ in schief])
     zeile('P1b', 'Wasserfelder ohne Spiegel · Grund weniger als 0,3 m unter dem Spiegel', ohne + flach, int((T == 4).sum()), ['ohne Spiegel %d' % ohne, 'Grund zu hoch %d' % flach], 'Felder')
     zeile('P1c', 'Landfelder am Wasser, deren Boden unter dem Spiegel liegt (trockene Senke)', len(senke), len(jj), ['%.2f m bei %d,%d' % s_ for s_ in senke], 'Felder')
+    # P1d (13.11., 22:10, gemeldet: Uferboden quer über der Fahrbahn am Ende der Kanalbrücke): Bildpunkte, die als Wasser/Ufer gezeichnet werden, aber weder Wasser
+    #     haben noch unter einer Platte liegen
+    import base64 as _b64, io as _io
+    from PIL import Image as _Im
+    _bd = _WELT.D['boden']; _a = np.array(_Im.open(_io.BytesIO(_b64.b64decode(_bd['src'].split(',', 1)[1]))))[:, :, 2]; _s = _bd['s']
+    jj, ii = np.nonzero(_a == 4); fx, fy = (ii + .5) / _s, (jj + .5) / _s
+    ohne_w = np.isnan(SP[np.clip(fy.astype(int), 0, H - 1), np.clip(fx.astype(int), 0, W - 1)])
+    dk = _WELT.deck(fx[ohne_w] * M, fy[ohne_w] * M); falsch = np.isnan(dk)
+    orte_ = sorted({(int(x) // 4 * 4, int(y) // 4 * 4) for x, y in zip(fx[ohne_w][falsch], fy[ohne_w][falsch])})
+    zeile('P1d', 'Bildpunkte mit Wasser- oder Uferboden ohne Wasser und ohne Platte darüber', int(falsch.sum()), len(jj), ['bei %d,%d' % o for o in orte_[:6]], 'Bildpunkte')
 
 # P2 Häuser auf Fahrbahn oder Gehweg der Linien
 auf = []; 

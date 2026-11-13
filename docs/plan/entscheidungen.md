@@ -918,3 +918,9 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 
 ## 13.11., 22:07 – „Bitte teleport zum hang“
 - Zwei Sprungpunkte in der Welt: „Test: Hang, Haustür (Fußboden −4,3 m)“ (Feld 164,248: das Haus, dessen Fußboden am weitesten der Tür gefolgt ist) und „Test: Hang, Haus im Hang (Boden 4,4 m über Fußboden)“ (Feld 180,242: das Haus, das am tiefsten im Hang steckt). Werden bei jedem Bau neu gesucht.
+
+## 13.11., 22:10 – „bei der brücke ist was komisch“, Regel Abkürzungen
+- Gemeldet mit zwei Bildern (Feld 141,426, Ostende der Kanalbrücke): ein Streifen Ufer- bzw. Sandboden lag quer über der Fahrbahn, daneben ein Loch an der Ufermauer. Ursache: (1) Das Straßenband der Bodenkarte endete einen Punkt vor dem Plattenanfang, die Platte beginnt erst am ersten hohen Punkt – dazwischen ein 3-m-Stück ohne Straße; (2) Felder „unter der Platte“ wurden als Kreis um jeden hohen Punkt bestimmt und reichten über das Plattenende hinaus auf die Fahrbahn; dort wurde die Bodenart „Wasser“ gezeichnet (seit Stück 1 als Ufer, vorher als Wasserbild). Behoben: Straßenband bis an den Plattenanfang; „unter der Platte“ genau aus der Platte (Feldmitte unter einem Plattenstück, Platte über 1 m über dem Boden). Neue Prüfung P1d (Wasser- oder Uferboden ohne Wasser und ohne Platte): vorher 240 Bildpunkte, jetzt 0. Die Ufermauer neben der Brücke mit dem Spalt an der Ecke bleibt auf der Befundliste.
+- Regel: „Bitte generiere ab jetzt immer direkt abkürzungen oder testszenarien mit“ – Arbeitsregeln, Nachtrag 22:10; CLAUDE.md Regel 16.
+- Neue Sprungpunkte: Test: Kanalbrücke Ostende (gemeldet 22:10) · Test: Wasser Kanaltal (Spiegel) · Test: Parkplatz Platte (eben) · Test: Ring Ost Brückenanfang (Buckel, offen) · Test: Marktplatz (1,8 m schief, offen) · Test: Wartehäuschen auf der Fahrbahn (offen) · Test: Hof ohne Zugang (offen).
+

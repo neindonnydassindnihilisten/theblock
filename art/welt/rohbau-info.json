@@ -9,10 +9,10 @@
   "fussboden_an_tuer": 538,
   "boden": {
    "png_kb": 179,
-   "bildpunkte_anders_als_feld": 85766,
+   "bildpunkte_anders_als_feld": 85445,
    "stufenfelder_ersetzt": 113,
-   "stufenfelder_geprueft": 475,
-   "brueckenfelder_unter_platte": 3059,
+   "stufenfelder_geprueft": 476,
+   "brueckenfelder_unter_platte": 2192,
    "flaechen": {
     "parkplaetze": 20,
     "hoefe_als_parkplatz": 7,
@@ -323,6 +323,55 @@
    "z": 496.5,
    "blick": -2.876,
    "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Kanalbrücke Ostende (gemeldet 22:10)",
+   "x": 424.5,
+   "z": 1279.5,
+   "blick": -1.9,
+   "fest": 1
+  },
+  {
+   "n": "Test: Wasser Kanaltal (Spiegel)",
+   "x": 468.0,
+   "z": 525.0,
+   "blick": -1.571,
+   "fest": 1
+  },
+  {
+   "n": "Test: Parkplatz Platte (eben)",
+   "x": 1110.0,
+   "z": 486.0,
+   "blick": 0.0,
+   "fest": 1
+  },
+  {
+   "n": "Test: Ring Ost Brückenanfang (Buckel, offen)",
+   "x": 2016.0,
+   "z": 99.0,
+   "blick": 1.571,
+   "fest": 1
+  },
+  {
+   "n": "Test: Marktplatz (1,8 m schief, offen)",
+   "x": 1155.0,
+   "z": 1512.0,
+   "blick": 0.0,
+   "fest": 1
+  },
+  {
+   "n": "Test: Wartehäuschen auf der Fahrbahn (offen)",
+   "x": 870.0,
+   "z": 1563.0,
+   "blick": 0.0,
+   "fest": 1
+  },
+  {
+   "n": "Test: Hof ohne Zugang (offen)",
+   "x": 903.0,
+   "z": 1176.0,
+   "blick": 3.1416,
    "fest": 1
   },
   {

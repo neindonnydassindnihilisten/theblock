@@ -284,7 +284,17 @@ PRUEF['lieferung2'] = L2; print('Lieferung 2:', json.dumps(L2, ensure_ascii=Fals
 
 # ---------- Bodenkarte und Markierungen aus den Linien der Karte (Lieferung 1, Punkte 1.1–1.4) ----------
 import welt_boden as WB
-_rgb, _a2, BODEN_ST, _r, _g = WB.bauen(B, BR_HOCH)
+# Felder unter einer Platte, die mehr als 1 m über dem Boden liegt (Feldmitte; nur Plattenstücke mit beiden Enden hoch, ohne Kappen)
+UNTER_PLATTE = np.zeros((H, W), bool); _Y, _X = np.mgrid[0:H, 0:W]; _cx = (_X + .5) * M; _cz = (_Y + .5) * M
+for b in BRUECKEN:
+    P = b['p']; hf = b['h']
+    for k in range(len(P) - 1):
+        if not (hf[k] and hf[k + 1]): continue
+        (ax, az, ay), (bx, bz, by) = P[k], P[k + 1]; i0, i1 = int(min(ax, bx) / M - b['hw'] / M) - 1, int(max(ax, bx) / M + b['hw'] / M) + 2; j0, j1 = int(min(az, bz) / M - b['hw'] / M) - 1, int(max(az, bz) / M + b['hw'] / M) + 2
+        sl = np.s_[max(j0, 0):min(j1, H), max(i0, 0):min(i1, W)]; dx, dz = bx - ax, bz - az; l2 = dx * dx + dz * dz or 1
+        t = ((_cx[sl] - ax) * dx + (_cz[sl] - az) * dz) / l2; d = np.hypot(ax + np.clip(t, 0, 1) * dx - _cx[sl], az + np.clip(t, 0, 1) * dz - _cz[sl])
+        UNTER_PLATTE[sl] |= (t >= 0) & (t <= 1) & (d <= b['hw']) & (Z[sl] < ay + t * (by - ay) - 1.0)
+_rgb, _a2, BODEN_ST, _r, _g = WB.bauen(B, BR_HOCH, UNTER_PLATTE)
 _bb = io.BytesIO(); Image.fromarray(_rgb).save(_bb, 'PNG', optimize=True)
 BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
 MARK, MARK_ST = WB.markierungen(B, BR_HOCH)
@@ -370,6 +380,14 @@ for g in B['gebaeude']:
 _pl = max((h for h in B['haus'] if h['art'] == 'platte'), key=lambda h: (G[h['nr']]['stock'] == 5) * 1000 + G[h['nr']]['front_m'])
 _px = sum(q[0] for q in _pl['p']) / len(_pl['p']); _py = sum(q[1] for q in _pl['p']) / len(_pl['p']); _e = G[_pl['nr']]['eingang']
 _blickpunkt('Test: Plattenbau (Karo-Probe)', _px, _py, _e['ax'] * 12 + 3, _e['ay'] * 12 + 3, (1, 2, 3, 8))
+# Gemeldete Stellen (Regel 13.11., 22:10: zu jedem Fix und jedem neuen Stück gleich einen Sprungpunkt): Kanalbrücke Ostende – Streifen Uferboden quer über der Fahrbahn, Mauer am Ufer
+ORTE.append(dict(n='Test: Kanalbrücke Ostende (gemeldet 22:10)', x=round(141.5 * M, 1), z=round(426.5 * M, 1), blick=-1.9, fest=1))
+ORTE.append(dict(n='Test: Wasser Kanaltal (Spiegel)', x=round(156 * M, 1), z=round(175 * M, 1), blick=-1.571, fest=1))
+ORTE.append(dict(n='Test: Parkplatz Platte (eben)', x=round(370 * M, 1), z=round(162 * M, 1), blick=0.0, fest=1))
+ORTE.append(dict(n='Test: Ring Ost Brückenanfang (Buckel, offen)', x=round(672 * M, 1), z=round(33 * M, 1), blick=1.571, fest=1))
+ORTE.append(dict(n='Test: Marktplatz (1,8 m schief, offen)', x=round(385 * M, 1), z=round(504 * M, 1), blick=0.0, fest=1))
+ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
+ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))
 # Hang (Wunsch 13.11., 22:07 „Bitte teleport zum hang“): das Haus, dessen Fußboden am weitesten der Tür gefolgt ist, und das Haus, an dem der Boden am höchsten über dem Fußboden liegt
 _hz = {h['nr']: h for h in B['haus']}; _wz = {e['nr']: e for e in HAUS}
 _t1 = max(TUER_ANGEPASST, key=lambda n: abs(_wz[n]['z'] - float(_hz[n]['z'])))
