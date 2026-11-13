@@ -31,14 +31,27 @@ ERG = []
 def zeile(nr, was, n, von, bsp, einheit='Stellen'):
     ERG.append(dict(nr=nr, was=was, n=n, von=von, bsp=bsp)); print('%-4s %-78s %5d von %-6d %s   %s' % (nr, was, n, von, einheit, ' · '.join(bsp[:4])))
 
-# P1 Wasser: liegt jede Wasserfläche waagerecht? (Die Welt zeichnet Wasser auf das Gelände.)
-lab, n = ndi.label(T == 4); schief = []; 
-for k in range(1, n + 1):
-    ys, xs = np.nonzero(lab == k)
-    if len(xs) < 20: continue
-    hh = np.array([hf(x + .5, y + .5) for x, y in zip(xs[::3], ys[::3])]); sp = float(hh.max() - hh.min())
-    if sp > .5: schief.append((sp, len(xs), int(xs.mean()), int(ys.mean())))
-schief.sort(reverse=True); zeile('P1', 'Wasserflächen, deren Oberfläche mehr als 0,5 m Höhenunterschied hat', len(schief), n, ['%.1f m auf %d Feldern um %d,%d' % s for s in schief])
+# P1 Wasser (neu gefasst 13.11., Karte V1 Stück 1): Die Welt zeichnet je Gewässer einen waagerechten Spiegel (D.spiegel) über dem Grund.
+#    Gemessen: Wasserfelder ohne Spiegel · Gewässer mit mehr als 5 cm Höhenunterschied im Spiegel · Grund nicht mindestens 0,3 m unter dem Spiegel
+#    · Landfelder neben dem Wasser, deren Boden unter dem Spiegel liegt (trockene Senke, die kein Wasser zeigt).
+#    Früher maß P1 die Laufhöhe und zählte dabei Brückenplatten über dem Wasser mit („7,7 m schief“ war die Platte, nicht das Wasser; 13.11., 20:55).
+lab, n = ndi.label(T == 4); schief = []
+if os.environ.get('KARTE_ROH'):
+    zeile('P1', 'Wasser: nur in der gebauten Welt messbar (KARTE_ROH)', 0, n, [])
+else:
+    SP = np.full((H, W), np.nan, np.float32); R4 = _WELT.D.get('spiegel', [])
+    for k in range(0, len(R4), 4): SP[R4[k + 1], R4[k + 2]:R4[k + 3] + 1] = R4[k] / 10
+    ohne = int(((T == 4) & np.isnan(SP)).sum()); jj, ii = np.nonzero(T == 4)
+    grund = _WELT.hoehe((ii + .5) * M, (jj + .5) * M); flach = int((grund > SP[jj, ii] - .3).sum())
+    for k in range(1, n + 1):
+        m = lab == k; v = SP[m]; v = v[~np.isnan(v)]
+        if m.sum() >= 20 and len(v) and v.max() - v.min() > .05: ys, xs = np.nonzero(m); schief.append((float(v.max() - v.min()), int(m.sum()), int(xs.mean()), int(ys.mean())))
+    nah = ndi.binary_dilation(T == 4) & (T != 4); lv = np.where(np.isnan(SP), -np.inf, SP); lvn = ndi.maximum_filter(lv, size=3)
+    jj, ii = np.nonzero(nah); g2 = _WELT.hoehe((ii + .5) * M, (jj + .5) * M); senke = [(round(float(lvn[j, i] - g), 2), int(i), int(j)) for g, j, i in zip(g2, jj, ii) if g < lvn[j, i] - .05]
+    senke.sort(reverse=True)
+    zeile('P1', 'Wasser: Gewässer mit schiefem Spiegel (über 5 cm)', len(schief), n, ['%.2f m auf %d Feldern um %d,%d' % s_ for s_ in schief])
+    zeile('P1b', 'Wasserfelder ohne Spiegel · Grund weniger als 0,3 m unter dem Spiegel', ohne + flach, int((T == 4).sum()), ['ohne Spiegel %d' % ohne, 'Grund zu hoch %d' % flach], 'Felder')
+    zeile('P1c', 'Landfelder am Wasser, deren Boden unter dem Spiegel liegt (trockene Senke)', len(senke), len(jj), ['%.2f m bei %d,%d' % s_ for s_ in senke], 'Felder')
 
 # P2 Häuser auf Fahrbahn oder Gehweg der Linien
 auf = []; 
@@ -75,16 +88,17 @@ unb.sort(reverse=True); zeile('P4', 'Plätze mit zu viel Höhenunterschied (Spor
 
 # P5 Eingänge: Feld vor der Tür begehbar? Stufe zwischen Fußboden des Hauses (z_m) und Boden vor der Tür?
 zu = []; stufe = []; n5 = 0
+WZ_FUSS = {} if os.environ.get('KARTE_ROH') else {h['nr']: h['z'] for h in _WELT.D['haus'] if h.get('nr', 0) < 100000}
 for g in B['gebaeude']:
     e = g.get('eingang')
     if not e or g['art'] == 'damm': continue
     n5 += 1; vx, vy = e['x'], e['y']          # das Eingangsfeld selbst (liegt außen vor der Wand); bis 13.11. 17:20 wurde ein Feld weiter geprüft – das zählte Türen in 3 m breiten Lücken als versperrt
     if not (0 <= vx < W and 0 <= vy < H) or int(T[vy, vx]) in (4, 5): zu.append((g['nr'], g['art'], e['x'], e['y'], int(T[vy, vx]) if 0 <= vx < W and 0 <= vy < H else -1))
-    d = hf(vx + .5, vy + .5) - g['z_m']
-    if abs(d) > 1.0: stufe.append((abs(d), d, g['nr'], g['art'], e['x'], e['y']))
+    d = hf(vx + .5, vy + .5) - (WZ_FUSS.get(g['nr'], g['z_m']))      # Fußboden der Welt (seit Karte V1 folgt er an Türen dem Boden davor); ohne Welt der Karte
+    if abs(d) > .35: stufe.append((abs(d), d, g['nr'], g['art'], e['x'], e['y']))
 stufe.sort(reverse=True)
 zeile('P5a', 'Eingänge, deren Eingangsfeld ein Haus oder Wasser ist', len(zu), n5, ['%s Nr. %s bei %d,%d' % (z[1], z[0], z[2], z[3]) for z in zu], 'Eingängen')
-zeile('P5b', 'Eingänge mit mehr als 1 m Stufe zwischen Boden vor der Tür und Fußboden', len(stufe), n5, ['%s Nr. %s bei %d,%d: %+.1f m' % (s[3], s[2], s[4], s[5], s[1]) for s in stufe], 'Eingängen')
+zeile('P5b', 'Eingänge mit mehr als 0,35 m Stufe zwischen Boden vor der Tür und Fußboden der Welt', len(stufe), n5, ['%s Nr. %s bei %d,%d: %+.1f m' % (s[3], s[2], s[4], s[5], s[1]) for s in stufe], 'Eingängen')
 
 # P6 Übergänge: Mitte auf der Fahrbahn, beide Enden auf Gehweg oder Platz (nicht Fahrbahn, Wasser, Haus)
 schlecht = []

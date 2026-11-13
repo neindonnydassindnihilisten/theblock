@@ -1,11 +1,12 @@
 {
  "pruef": {
   "haeuser": 1296,
-  "sockel_median": 0.53,
-  "sockel_max": 11.46,
-  "sockel_ueber_3m": 40,
-  "boden_ueber_fussboden_max": 3.35,
-  "boden_ueber_fussboden_ueber_1m": 11,
+  "sockel_median": 0.34,
+  "sockel_max": 11.45,
+  "sockel_ueber_3m": 21,
+  "boden_ueber_fussboden_max": 4.36,
+  "boden_ueber_fussboden_ueber_1m": 129,
+  "fussboden_an_tuer": 538,
   "boden": {
    "png_kb": 179,
    "bildpunkte_anders_als_feld": 85766,
@@ -213,7 +214,7 @@
   },
   {
    "n": "Test: auf Brücke Ring (Ost)",
-   "x": 2142.0,
+   "x": 2145.0,
    "z": 90.0,
    "blick": 1.571
   },

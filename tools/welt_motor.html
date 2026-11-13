@@ -95,11 +95,11 @@ const P_KIT=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float modus,skala;${NEBEL}out vec4 o;
 void main(){vec3 t;if(modus>.5){float g=vuv.y,v=g<0.?.99-fract(-g*.3)*.09:g<1.?1.-clamp(g,.004,.996)*.5:.5-clamp(fract(g),.006,.994)*.5;vec2 q=vuv*vec2(1.,.5);t=g<0.?textureLod(T,vec2(vuv.x,.96),5.5).rgb*.82:textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}`);
 const P_GRUND=prog(VS,`#version 300 es
-precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D A,G,W,H,S,N;${NEBEL}${BODENART}out vec4 o;
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D A,G,W,H,S,N;uniform float wsp;${NEBEL}${BODENART}out vec4 o;
 void main(){float rb,gb;float t=bodenart(vuv,rb,gb);vec2 q=vp.xz;vec3 a=texture(A,q/9.).rgb,g=texture(G,q/1.7).rgb,w=texture(W,q/7.).rgb,h=texture(H,q/7.).rgb,s=texture(S,q/14.).rgb,n=texture(N,q/7.).rgb;
- vec3 c=t==1.||t==20.?a:t==2.||t==9.?g:t==4.?s:t==5.||t==8.?h:t==14.?n:w;
+ vec3 c=wsp>.5?s:t==1.||t==20.?a:t==2.||t==9.?g:t==4.?n:t==5.||t==8.?h:t==14.?n:w;   // Wasser: eigene Spiegelfläche (wsp); auf dem Boden unter Wasserfeldern Ufer und Grund (Karte V1, 13.11.)
  // Bordstein entlang der Fahrbahnkante der Linien: heller Stein (21 cm) mit dunkler Fuge; auf der Fahrbahn eine dunklere Rinne (30 cm)
- if(vd<260.){float fu,k=bordstein(rb,t,fu);c=mix(c,vec3(.74,.73,.7)*(.9+.2*g.r),k*.9);c*=1.-.45*fu;if(t==1.&&rb<.3)c*=.88+.12*smoothstep(0.,.3,rb);}
+ if(wsp<.5&&vd<260.){float fu,k=bordstein(rb,t,fu);c=mix(c,vec3(.74,.73,.7)*(.9+.2*g.r),k*.9);c*=1.-.45*fu;if(t==1.&&rb<.3)c*=.88+.12*smoothstep(0.,.3,rb);}
  o=vec4(dunst(c*vc,vd),1.);}`);
 // Körper: Farbe je Ecke; an Wänden feine Linien je Geschoss und je 3 m (Maßstab), Sockel dunkler; Dach (uv.y < -50) ohne Linien
 const P_FARBE=prog(VS,`#version 300 es
@@ -128,7 +128,7 @@ async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.N
 // ---------- Geometrie ----------
 function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
-let markB=null;let kitG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
+let markB=null,spiegelB=null;let kitG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
 // Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
 const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],gelaender:[96,98,100],stuetzmauer:[172,166,156],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
 const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92]};
@@ -146,6 +146,11 @@ function bauen(){
  const a=new Float32Array((n-1)*(n-1)*48);let o=0;const ecke=(i,j)=>{const l=licht(i,j);a[o++]=xs[i];a[o++]=hz(i,j);a[o++]=zs[j];a[o++]=xs[i]/WX;a[o++]=zs[j]/WZ;a[o++]=l;a[o++]=l;a[o++]=l};
  for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){ecke(i,j);ecke(i+1,j);ecke(i+1,j+1);ecke(i,j);ecke(i+1,j+1);ecke(i,j+1)}
  boden=puffer(a);dreiecke+=boden.n/3;
+ // Wasserspiegel (Karte V1, Stück 1, 13.11.): je Gewässer eine waagerechte Fläche über dem Grund; die Uferlinie liegt dort, wo das Gelände den Spiegel schneidet
+ if(D.spiegel&&D.spiegel.length){const R=D.spiegel,w=new Float32Array(R.length/4*48),kit=!!D.kit;let o2=0;
+  const e2=(x,y,z)=>{w[o2++]=x;w[o2++]=y;w[o2++]=z;w[o2++]=kit?x/WX:0;w[o2++]=kit?z/WZ:-100;w[o2++]=kit?1:.42;w[o2++]=kit?1:.53;w[o2++]=kit?1:.6};
+  for(let k=0;k<R.length;k+=4){const y=R[k]/10,z0=R[k+1]*FM,z1=z0+FM,x0=R[k+2]*FM,x1=(R[k+3]+1)*FM;e2(x0,y,z0);e2(x1,y,z0);e2(x1,y,z1);e2(x0,y,z0);e2(x1,y,z1);e2(x0,y,z1)}
+  spiegelB=puffer(w);dreiecke+=spiegelB.n/3}
  // Markierungen (welt_boden.py, markierungen): Linien [x0,z0,x1,z1,breite,strich,lücke,brücke], Übergänge [x,z,winkel,breite,tiefe,art,brücke]; Stücke ≤ 1,5 m folgen dem Boden
  {const m=[],FB=[.92,.91,.87],y=(x,z,br)=>{const g=hoehe(x,z)+.035;if(br){const d=deck(x,z);if(d!==null)return Math.max(d+.07,g)}return g};window.__markY=y;   /* für den Selbsttest: Markierung liegt knapp über der Laufhöhe (Buckel Ring Ost, 13.11., 18:22) */
   const quad=(x0,z0,x1,z1,b,br)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz);if(l<.01)return;const nx=-dz/l*b/2,nz=dx/l*b/2,n=Math.max(1,Math.ceil(l/1.5));
@@ -319,8 +324,9 @@ function zeichne(dt){
  let rufe=0;
  const kr=p=>gl.uniform1f(gl.getUniformLocation(p,'karo'),karoModus);
  const bf=p=>{gl.uniform1f(gl.getUniformLocation(p,'fs'),BF.w);gl.uniform1f(gl.getUniformLocation(p,'fk'),BF.k)};
- if(D.kit){setz(P_GRUND);bf(P_GRUND);[['F','boden'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.activeTexture(gl.TEXTURE0)}
+ if(D.kit){setz(P_GRUND);bf(P_GRUND);[['F','boden'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0);gl.activeTexture(gl.TEXTURE0)}
  else{setz(P_BODEN);kr(P_BODEN);bf(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.uniform1i(gl.getUniformLocation(P_BODEN,'F'),0)}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
+ if(spiegelB){if(D.kit){gl.useProgram(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),1)}else{setz(P_FARBE);kr(P_FARBE)}gl.bindVertexArray(spiegelB.vao);gl.drawArrays(gl.TRIANGLES,0,spiegelB.n);rufe++;if(D.kit)gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0)}
  // Markierungen: flach auf dem Boden, gegen Flimmern nach vorn geschoben
  if(markB){setz(P_FARBE);kr(P_FARBE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);gl.bindVertexArray(markB.vao);gl.drawArrays(gl.TRIANGLES,0,markB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}
  setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;

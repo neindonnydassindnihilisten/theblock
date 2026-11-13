@@ -6,7 +6,7 @@
 #      Das gilt für jede Straße – so wird auch der Ring im Osten zur Brücke.
 #   4. Daneben läuft der Boden als Böschung (höchstens 1 : BOESCHUNG) ins Gelände aus; wo zwei feste Höhen zu nah beieinander liegen (Straße neben Wasser,
 #      Straße neben Straße auf anderer Höhe), entsteht eine Stützmauer.
-# Wasser und alles andere, was nicht an einer Straße liegt, bleibt in dieser Lieferung roh (Wasser waagerecht, Plätze, Türen: Lieferung 2).
+# Wasser (seit Karte V1, Stück 1): je Gewässer ein waagerechter Spiegel, Grund 1 m darunter. Plätze und Türen: siehe Bauzettel „Karte V1“.
 import math
 import numpy as np
 from scipy import ndimage as ndi
@@ -15,6 +15,8 @@ BRUECKE_AB = 4.0        # m: Profil so hoch über dem Gelände → Platte statt 
 BRUECKE_MIN = 5         # Punkte (je 3 m): kürzere hohe Stücke werden Damm
 BOESCHUNG = 0.6         # höchstes Gefälle neben der Straße (1 : 1,67)
 STUETZ_AB = 0.67        # Gefälle zwischen zwei Nachbarfeldern, ab dem eine Stützmauer steht (1 : 1,5)
+WASSERTIEFE = 1.0       # m: Grund unter dem Wasserspiegel (Karte V1, Stück 1)
+UFERTIEFE = 0.35        # m: Grund der Wasserfelder am Ufer
 
 
 def _punkte(e, k, M):
@@ -87,6 +89,16 @@ def formen(B, roh, M):
                     ln = math.hypot(pts[j + 2][0] - x1, pts[j + 2][1] - z1) or 1; y = np.where(t_roh > 1, y1 + (pts[j + 2][2] - y1) * ((t_roh - 1) * L) / ln, y)
             # Übergangsstück (ein Ende hoch): Boden folgt dem Profil ganz bis zum hohen Ende – dort beginnt die Platte auf derselben Höhe (keine Stufe)
             hfest[j0:j1, i0:i1][m] = y[m]; dbest[j0:j1, i0:i1][m] = d[m]; fest[j0:j1, i0:i1][m] = True
+    # Plätze eben (Karte V1, Stück 1, 13.11.): Sport-, Park-, Spiel-, Lager-, Markt- und Festplätze der Karte liegen waagerecht auf dem Mittelwert
+    # (Median) des rohen Geländes darunter; Straßenfelder darin behalten ihr Profil, Wasser bleibt Wasser. Kanten gleichen Böschung und Stützmauer aus.
+    from PIL import Image as _Im, ImageDraw as _Dr
+    PLATZ = ('Bolzplatz', 'Basketballplatz', 'Skaterplatz', 'Platz der Korbfreunde', 'Parkplatz', 'Stellplatz', 'Festplatz', 'Marktplatz', 'Spielplatz', 'Lagerplatz')
+    st['plaetze_eben'] = 0
+    for o in B.get('orte', []):
+        if not o.get('n', '').startswith(PLATZ) or len(o.get('p', [])) < 3: continue
+        im = _Im.new('1', (W, H), 0); _Dr.Draw(im).polygon([(q[0], q[1]) for q in o['p']], fill=1, outline=1); m = np.array(im, bool) & ~fest & (T != 4)
+        if m.sum() < 2: continue
+        hfest[m] = round(float(np.median(roh[m])), 2); fest |= m; st['plaetze_eben'] += 1
     # Straßenfelder der Karte, die das Band der Linie nicht erreicht (Gehweg im Feldraster breiter als die Linie): Höhe des nächsten Straßenfeldes
     rest = np.isin(T, (1, 2, 9)) & ~fest & ~unter
     if rest.any():
@@ -99,8 +111,14 @@ def formen(B, roh, M):
         _, (jj, ii) = ndi.distance_transform_edt(~fest, return_indices=True)
         hfest[ring] = hfest[jj[ring], ii[ring]]; fest |= ring; st['bankett_felder'] = int(ring.sum())
     st['felder_strasse'] = int(fest.sum())
-    # Wasser bleibt in dieser Lieferung roh und fest (sonst würde eine Böschung es anheben)
-    wasser = (T == 4) & ~fest; hfest[wasser] = roh[wasser]; fest |= wasser
+    # Wasser (Karte V1, Stück 1, 13.11.): je Gewässer ein waagerechter Spiegel (10-%-Wert des rohen Geländes unter dem Gewässer, auf 10 cm).
+    # Für Böschungen und Stützmauern zählt das Wasser auf Spiegelhöhe; erst danach sinkt der Grund um WASSERTIEFE – so bleibt das Ufer, wie es war,
+    # und der Spiegel (eigene Fläche im Motor) schneidet die Uferböschung: die Uferlinie liegt dort, wo das Gelände den Spiegel erreicht.
+    wasser = (T == 4) & ~fest; lab_w, n_w = ndi.label(T == 4); spiegel = np.full((H, W), np.nan, np.float32); st['gewaesser'] = []
+    for k in range(1, n_w + 1):
+        m = (lab_w == k); lv = round(float(np.percentile(roh[m], 10)), 1); spiegel[m] = lv
+        if m.sum() >= 20: jj, ii = np.nonzero(m); st['gewaesser'].append(dict(felder=int(m.sum()), um=[int(ii.mean()), int(jj.mean())], spiegel_m=lv, roh_m=[round(float(roh[m].min()), 1), round(float(roh[m].max()), 1)]))
+    hfest[wasser] = spiegel[wasser]; fest |= wasser
     # Böschungen: jedes freie Feld höchstens BOESCHUNG steil zu jedem festen Feld; sonst bleibt das rohe Gelände
     INF = 1e9; lo = np.where(fest, hfest, -INF); hi = np.where(fest, hfest, INF)
     nb = [(-1, 0, M), (1, 0, M), (0, -1, M), (0, 1, M), (-1, -1, M * 1.4142), (-1, 1, M * 1.4142), (1, -1, M * 1.4142), (1, 1, M * 1.4142)]
@@ -127,4 +145,7 @@ def formen(B, roh, M):
             else: z0 = z1 = (j + 1) * M; x0, x1 = i * M, (i + 1) * M
             mauern.append(((x0, z0), (x1, z1), float(max(a[j, i], b[j, i])), float(min(a[j, i], b[j, i]))))
     st['stuetzmauer_stuecke'] = len(mauern); st['bruecken'] = len(BR)
+    w_ = T == 4; ufer = w_ & ndi.binary_dilation(~w_, structure=np.ones((3, 3), bool))     # Wasserfelder am Land: flacher Grund (0,35 m), sonst wird das Ufer zur Kante
+    boden = np.where(w_, spiegel - np.where(ufer, UFERTIEFE, WASSERTIEFE), boden)       # Grund unter dem Spiegel
+    st['_spiegel'] = spiegel
     return boden.astype(np.float32), BR, mauern, st

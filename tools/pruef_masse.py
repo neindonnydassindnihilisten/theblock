@@ -26,7 +26,9 @@ for h in B['haus']:
     if not w: continue
     if len(w['p']) != len(h['p']) or max(abs(a[0] - b[0] * M) + abs(a[1] - b[1] * M) for a, b in zip(w['p'], h['p'])) > .05: umriss.append(h['nr'])
     if h['art'] != 'damm' and abs(w['h'] - G[h['nr']]['hoehe_m']) > .05: hoch.append((h['nr'], w['h'], G[h['nr']]['hoehe_m']))
-    if abs(w['z'] - h['z']) > .05: fuss.append(h['nr'])
+    if abs(w['z'] - h['z']) > .05:                       # Ausnahme (Karte V1, 13.11.): Fußboden = Boden vor der Tür + 15 cm, wenn die Karte dort eine Stufe über 0,35 m hätte
+        e_ = G[h['nr']].get('eingang'); gd = float(W.hoehe(np.array([(e_['x'] + .5) * M]), np.array([(e_['y'] + .5) * M]))[0]) if e_ else None
+        if gd is None or abs(w['z'] - (gd + .15)) > .06 or abs(h['z'] - gd) <= .35: fuss.append(h['nr'])
 zeile('M1', 'Häuser: da, Umriss, Höhe, Fußboden wie in der Karte', '%d Häuser' % len(B['haus']), '%d da · Umriss anders %d · Höhe anders %d · Fußboden anders %d' % (len(B['haus']) - len(fehlt), len(umriss), len(hoch), len(fuss)),
       not fehlt and not umriss and not hoch and not fuss, ['fehlt Nr. %s' % n for n in fehlt[:3]] + ['Höhe Nr. %s: Welt %.1f, Karte %.1f' % x for x in hoch[:3]])
 # M1b Fernbahn-Damm: Krone auf Gleishöhe (die Welt hebt die Damm-Stücke an) – Höhe nur nach oben verändert

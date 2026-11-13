@@ -117,3 +117,16 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | G: 185 Stellen mit Buckel oder Kante, 172 an Kreuzungen | ganze Karte | offen |
 | 13 Stellen G auf Strecken, größte 0,4 m (Kaistraße Ost) | 714,552 u. a. | Ursache nicht geprüft |
 | 1 Übergang | 240,352 | nächste Kartenrunde |
+| W2: 3 geschlossene Höfe ohne Zugang (360, 94, 61 m²) | 301,399 · 411,482 · 333,480 | mit Stück 2 (Durchgänge) |
+| W3: ein Wartehäuschen steht auf der Fahrbahn | 290,517 | mit Stück 4 |
+| P4: Marktplatz 1,8 m Höhenunterschied (Straßenfelder im Platz behalten ihr Profil) | 385,504 | offen |
+| Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
+| E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
+| F: 7.697 statt 7.221 Schritte Stufe auf Hof/Platz (Ränder der eben gemachten Plätze) | Plätze | offen |
+
+## 9. Stand der Stücke
+### Stück 1 – Boden fertig (13.11., 21:08)
+- **Wasser:** je Gewässer ein waagerechter Spiegel als eigene Fläche im Motor (alle sechs Gewässer auf 0,0 m), Grund 1 m darunter, am Ufer 0,35 m; auf dem Boden unter Wasserfeldern Ufer statt Wasserbild. Gemaltes Wasser bleibt nicht begehbar.
+- **Türen:** Liegt der Fußboden der Karte mehr als 0,35 m über oder unter dem Boden vor der Tür, folgt er dem Boden vor der Tür (+15 cm Stufe) – 537 Häuser; die Karte bleibt unverändert, der Maßvergleich M1 kennt die Regel. Kesselhaus ausgenommen.
+- **Plätze:** alle 42 Plätze der Karte (Sport, Parken, Spiel, Lager, Markt, Fest) waagerecht auf dem Median des Geländes.
+- **Messung vorher → nachher:** P1 Wasser schief 5 von 6 → 0 (alte Messung war falsch, siehe F31) · P5b Türen mit Stufe über 1 m 157 → über 0,35 m 0 · P4 Plätze 10 → 1 · Sturzkarte A 5 → 5, E 6 → 29 (Ufer), F 7.221 → 7.697 · K2 0 schweben · Maßvergleich alle ok · W1 0 Türen unerreichbar.

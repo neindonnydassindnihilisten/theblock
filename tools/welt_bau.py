@@ -55,6 +55,16 @@ T = np.array(_t, np.uint8).reshape(H, W)
 import welt_gelaende as WG
 ROH = np.load(os.path.join(ORDNER, 'hoehe.npy')).astype(np.float32)
 Z, BRF, STUETZ, GELST = WG.formen(B, ROH, M); GW, GH, GR = W, H, 1
+Z = (np.round(Z * 10) / 10).astype(np.float32)   # so wie die Spieldatei die Höhe speichert (Dezimeter) – alle Rechnungen hier sehen denselben Boden wie der Motor
+SPIEGEL = GELST.pop('_spiegel')             # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
+SPIEGEL_RUNS = []                           # je Zeile zusammenhängende Wasserfelder gleicher Spiegelhöhe: [Spiegel in dm, Zeile, erstes Feld, letztes Feld]
+for _j in range(H):
+    _r = SPIEGEL[_j]; _i = 0
+    while _i < W:
+        if np.isnan(_r[_i]): _i += 1; continue
+        _k = _i
+        while _k + 1 < W and _r[_k + 1] == _r[_i]: _k += 1
+        SPIEGEL_RUNS += [int(round(float(_r[_i]) * 10)), _j, _i, _k]; _i = _k + 1
 print('Boden geformt:', json.dumps(GELST, ensure_ascii=False))
 def hoehe(x, z):
     """Höhe in Metern an der Stelle (x, z) in Metern – dieselbe Rechnung wie im Motor (zwei Dreiecke je Rasterfeld)."""
@@ -85,16 +95,21 @@ def dachform(h, g, P):
     return dict(f=1 if form == 'sattel' else 2, fr=[round(fr[0], 3), round(fr[1], 3)], fn=float(neig or 30), fh=[round(vorn[0], 3), round(vorn[1], 3)])
 G = {g['nr']: g for g in B['gebaeude']}
 ARTEN = sorted({h['art'] for h in B['haus']}); DAECHER = sorted({h.get('d') or 'flach' for h in B['haus']})
-HAUS = []; sockel = []; tief = []
+HAUS = []; sockel = []; tief = []; TUER_STUFE = .35; TUER_ANGEPASST = []
 for h in B['haus']:
     g = G[h['nr']]; P = [[round(p[0] * M, 2), round(p[1] * M, 2)] for p in h['p']]
-    gel = [hoehe(p[0], p[1]) for p in P]; z = float(h['z']); unten = min(min(gel), z) - 0.4      # Sockel: Wand reicht bis unter den tiefsten Geländepunkt
+    gel = [hoehe(p[0], p[1]) for p in P]; z = float(h['z'])
+    _e = g.get('eingang')                                                                        # Tür ohne Stufe (Karte V1, Stück 1, 13.11.): liegt der Fußboden der Karte
+    if _e and h['art'] not in ('damm', 'kran', 'tank', 'kesselhaus'):                       # mehr als TUER_STUFE über oder unter dem Boden vor der Tür, folgt er dem Boden vor der Tür
+        _gd = hoehe((_e['x'] + .5) * M, (_e['y'] + .5) * M)                                        # (eine Stufe von 15 cm); die Karte bleibt, wie sie ist (Maßvergleich M1 kennt die Regel)
+        if abs(z - _gd) > TUER_STUFE: z = round(_gd + .15, 2); TUER_ANGEPASST.append(h['nr'])
+    unten = min(min(gel), z) - 0.4      # Sockel: Wand reicht bis unter den tiefsten Geländepunkt
     sockel.append(z - min(gel)); tief.append(max(gel) - z)
     e = dict(p=P, z=round(z, 2), h=round(float(g['hoehe_m']), 2), u=round(unten, 2), s=int(g['stock']), a=ARTEN.index(h['art']), d=DAECHER.index(h.get('d') or 'flach'), nr=h['nr'])
     e.update(dachform(h, g, P)); HAUS.append(e)
 sockel, tief = np.array(sockel), np.array(tief)
 PRUEF = dict(haeuser=len(HAUS), sockel_median=round(float(np.median(sockel)), 2), sockel_max=round(float(sockel.max()), 2), sockel_ueber_3m=int((sockel > 3.0).sum()),
-             boden_ueber_fussboden_max=round(float(tief.max()), 2), boden_ueber_fussboden_ueber_1m=int((tief > 1.0).sum()))
+             boden_ueber_fussboden_max=round(float(tief.max()), 2), boden_ueber_fussboden_ueber_1m=int((tief > 1.0).sum()), fussboden_an_tuer=len(TUER_ANGEPASST))
 
 # ---------- Lieferung 1b (Okay 13.11., 1:24): Brücken, Fernbahn mit Durchfahrten, Hochbahn auf Stützen ----------
 # Die Karte speichert für die Bahnen keine Gleishöhe. Sie entsteht hier nach derselben Regel wie im Generator (tools/karte2_stufe1.py, bahnhoehe):
@@ -419,7 +434,7 @@ _v = np.round(Z * 10).astype(np.int32) + 1000; assert _v.min() >= 0 and _v.max()
 _gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v & 255).astype(np.uint8), np.zeros(_v.shape, np.uint8)])).save(_gb, 'PNG', optimize=True)
 GEL_BILD = dict(w=GW, h=GH, r=GR, off=1000, png='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
-         viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN,
+         viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN, spiegel=SPIEGEL_RUNS,
          schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, namen=NAMEN, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

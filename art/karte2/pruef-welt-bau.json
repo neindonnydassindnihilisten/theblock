@@ -4,13 +4,13 @@
   "wert": "15 Stellen · kleinste 4.9 m · unter 4,5 m: 0",
   "bsp": [
    "4.9 m  bahnbruecke über Westachse bei Feld 227,194",
-   "5.2 m  hochbahn über Stich Ost bei Feld 531,109",
    "5.2 m  hochbahn über Achse bei Feld 404,110",
+   "5.2 m  hochbahn über Stich Ost bei Feld 531,109",
    "5.2 m  hochbahn über Hafenstraße bei Feld 308,596",
    "5.3 m  hochbahn über Lotsenstraße bei Feld 561,595",
-   "5.3 m  hochbahn über Speicherstraße bei Feld 431,601",
    "5.3 m  hochbahn über Wallstraße bei Feld 658,113",
-   "5.3 m  hochbahn über Stich West bei Feld 312,111"
+   "5.3 m  bahnbruecke über Achse bei Feld 405,213",
+   "5.3 m  hochbahn über Speicherstraße bei Feld 431,601"
   ]
  },
  "K4": {
@@ -24,7 +24,7 @@
   "bsp": []
  },
  "K3": {
-  "was": "Böschungen abseits der Straßen (Raster 3 m, 241038 Nachbarpaare)",
+  "was": "Böschungen abseits der Straßen (Raster 3 m, 236853 Nachbarpaare)",
   "wert": "Median 3.3 % · 99 % unter 43 % · größte 67 % · über 67 % (1 : 1,5): 0 · über 100 %: 0 · größter Höhensprung 2.0 m",
   "bsp": [
    "67 % bei Feld 240,606 (2.0 m)",
