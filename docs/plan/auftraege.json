@@ -7575,6 +7575,72 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2225",
+   "zeit": "2026-11-13 22:25",
+   "wortlaut": "Glaube dass jede Brücke diese Fehler hat, nicht nur das, bei den ersten Bildern sieht man, dass die Begrenzung komplett schief ist, wie passiert sowas denn?: Siehe Bilder: Fixe erst nach Bestätigung von mir, und vor allem, wenn man es nicht später fixen kann. · Ladenfronten kannst du schonmal generieren nebenbei",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Erklären, wie die Fehler an den Brücken entstehen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Zwei Geometrien",
+        "Unter allen Brücken über Wasser fehlt das Wasser"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfen, ob es jede Brücke betrifft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Kaistraße Ost −10,4°"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nicht fixen vor Bestätigung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Fixes an der Welt erst nach Bestätigung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Ladenfronten erzeugen",
+     "status": "teilweise",
+     "fehlt": "13 Bilder erzeugt; Herunterladen aus der Arbeitsumgebung gesperrt – braucht „Originale laden.command“ auf dem Rechner des Projektinhabers; Selbstprüfung und Einbau danach",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/welt/laden/urls.json",
+       "enthaelt": [
+        "l_baecker",
+        "l_bretterbude"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

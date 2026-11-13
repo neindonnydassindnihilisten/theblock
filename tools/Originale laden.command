@@ -527,9 +527,22 @@ hol "art/welt/kit" "bilder_b_hof.png" "https://v3b.fal.media/files/b/0ab23e63/Pk
 hol "art/welt/kit" "bilder_b_wasser.png" "https://v3b.fal.media/files/b/0ab23e63/760ksUc3I65xCctYwZVap_Qf4jTo6b.png"
 hol "art/welt/kit" "bilder_b_sand.png" "https://v3b.fal.media/files/b/0ab23e64/95vn1DgcxAghtPf4_e8CX_gpamUozd.png"
 hol "art/welt/kit" "bilder_w_beton.png" "https://v3b.fal.media/files/b/0ab23e64/5Yf1dsXF3v9nUx3t6yddp_qvmjdZZ9.png"
+hol "art/welt/laden" "bilder_l_baecker.png" "https://v3b.fal.media/files/b/0ab259b0/NmzXMKkdKKzbPG-r3N1LE_YstuCpqV.png"
+hol "art/welt/laden" "bilder_l_kiosk.png" "https://v3b.fal.media/files/b/0ab259b0/5MWrtwkhaTEiEL4UvvmDe_NJrwMx4C.png"
+hol "art/welt/laden" "bilder_l_wurstbude.png" "https://v3b.fal.media/files/b/0ab259b0/mu_iBGvDog0SApHd99d6f_7M5d1MJ9.png"
+hol "art/welt/laden" "bilder_l_kneipe.png" "https://v3b.fal.media/files/b/0ab259b0/zppjQtuiB68TWdX6tnhyh_mWtFo28v.png"
+hol "art/welt/laden" "bilder_l_supermarkt.png" "https://v3b.fal.media/files/b/0ab259b0/5sDGe3HHSmdAHPSmBZ7Hi_E1Q3iJ8w.png"
+hol "art/welt/laden" "bilder_l_laden_alt.png" "https://v3b.fal.media/files/b/0ab259b0/6ILP-DCHNRVKf0Cww3X3M_YSFQpFYF.png"
+hol "art/welt/laden" "bilder_l_laden_50er.png" "https://v3b.fal.media/files/b/0ab259b0/OV5ytg3BqgXtfrd7Zn2wx_CtCxkMeP.png"
+hol "art/welt/laden" "bilder_l_spielhalle.png" "https://v3b.fal.media/files/b/0ab259b0/rQVl17mILFQYB9k1KMFAI_yx0lnWH3.png"
+hol "art/welt/laden" "bilder_l_amt_bank.png" "https://v3b.fal.media/files/b/0ab259b2/xVEU89Yo_lABjpdBi_tR7_57K9npch.png"
+hol "art/welt/laden" "bilder_l_tuer.png" "https://v3b.fal.media/files/b/0ab259b2/ibMrR1gkpdldw2LISeYC1_kYyGDPny.png"
+hol "art/welt/laden" "bilder_l_werkstatt.png" "https://v3b.fal.media/files/b/0ab259b2/d6CStNETksfcGWgK4GRX7_rE7DdqYY.png"
+hol "art/welt/laden" "bilder_l_baumarkt.png" "https://v3b.fal.media/files/b/0ab259b2/nK-4kURh5HVjA5XhqeplX_lsCSvC8P.png"
+hol "art/welt/laden" "bilder_l_bretterbude.png" "https://v3b.fal.media/files/b/0ab259b2/xDKUG5ARyuR_XQmPa-_h6_9gpPL7dA.png"
 }
 MODUS=pruef; liste
-echo "Stand der Liste: 522 Bilder. Schon gesichert: $DA. Es fehlen: $NEU."
+echo "Stand der Liste: 535 Bilder. Schon gesichert: $DA. Es fehlen: $NEU."
 if [ "$NEU" = 0 ]; then echo "Alles gesichert, nichts zu tun. Dieses Fenster kann geschlossen werden."; exit 0; fi
 : > FEHLT.txt; MODUS=lade; liste
 echo; echo "Fertig: $(find art -type f | wc -l) Dateien im Ordner, $(wc -l < FEHLT.txt) nicht ladbar (siehe FEHLT.txt)"

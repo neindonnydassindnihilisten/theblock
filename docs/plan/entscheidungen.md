@@ -924,3 +924,12 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Regel: „Bitte generiere ab jetzt immer direkt abkürzungen oder testszenarien mit“ – Arbeitsregeln, Nachtrag 22:10; CLAUDE.md Regel 16.
 - Neue Sprungpunkte: Test: Kanalbrücke Ostende (gemeldet 22:10) · Test: Wasser Kanaltal (Spiegel) · Test: Parkplatz Platte (eben) · Test: Ring Ost Brückenanfang (Buckel, offen) · Test: Marktplatz (1,8 m schief, offen) · Test: Wartehäuschen auf der Fahrbahn (offen) · Test: Hof ohne Zugang (offen).
 
+## 13.11., 22:25 – Brücken: Ursachen (nicht behoben, wartet auf Bestätigung); Ladenfronten erzeugt
+- Projektinhaber (7 Bilder): „Glaube dass jede Brücke diese Fehler hat … die Begrenzung komplett schief, wie passiert sowas denn? Fixe erst nach Bestätigung von mir, und vor allem, wenn man es nicht später fixen kann.“ – Regel: Fixes an der Welt erst nach Bestätigung; zuerst, was sich später nicht mehr leicht ändern lässt.
+- Ursachen (gemessen bzw. nachgesehen):
+  1. **Zwei Geometrien:** Brücke, Geländer und Straßenband folgen der Straßenlinie der Karte; Wasser, Ufer und Stützmauern folgen dem 3-m-Feldraster. Liegt die Linie schräg zum Raster (Kanalbrücke 4,6°, Kaistraße West 2,6°, Kaistraße Ost −10,4°, Schräge 19,6°; Ring West und Ost genau 0°), läuft das Geländer schräg gegen das gerade Ufer und die Treppen der Feldkanten.
+  2. **Stützmauern als Raster-Stücke:** An jeder zu steilen Feldkante steht ein 3 m langes Mauerstück, 1 m höher als die höhere Seite. An Brückenenden ergibt das Treppen aus Mauerblöcken auf dem Gehweg und Spalten an den Ecken.
+  3. **Unter allen Brücken über Wasser fehlt das Wasser:** Die Karte hat dort Brückenfelder statt Wasser; seit dem Wasserspiegel (20:55) bekommt nur Wasserfeld einen Spiegel – darunter erscheint ein Sandstreifen (Bild 1, Ring West). Fehler von mir; die Prüfung P1d schloss Stellen unter Platten aus.
+  4. **Passanten** gehen auf dem Boden, nicht auf der Brückenplatte (Platzhalter), und stecken deshalb bis zur Hüfte in der Brücke.
+- Ladenfronten: 13 Bilder erzeugt (Freigabe 22:25 „kannst du schonmal generieren nebenbei“), Links in `art/welt/laden/urls.json`, Bildbeschreibungen `prompts.json`. Herunterladen geht hier nicht (gesperrt, auch über den Rechner); `Originale laden.command` im Ordner „Generierte Visuals“ ist nachgezogen. Selbstprüfung nicht möglich (keine Vorschau verfügbar) – nicht geprüft.
+

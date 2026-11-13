@@ -1,15 +1,15 @@
-# Abnahme-Bericht 2026-11-13-2210 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-2225 (13.11.2026)
 
-Auftrag im Wortlaut: „Bitte generiere ab jetzt immer direkt abkürzungen oder testszenarien mit · bei der brücke ist was komisch · Bild 1 zeigt sogar Loch"
+Auftrag im Wortlaut: „Glaube dass jede Brücke diese Fehler hat, nicht nur das, bei den ersten Bildern sieht man, dass die Begrenzung komplett schief ist, wie passiert sowas denn?: Siehe Bilder: Fixe erst nach Bestätigung von mir, und vor allem, wenn man es nicht später fixen kann. · Ladenfronten kannst du schonmal generieren nebenbei"
 
 **3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Regel: Abkürzungen und Testszenarien immer gleich mitbauen | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; CLAUDE.md vorhanden und belegt |
-| 2 | Fehler an der Brücke (Streifen über der Fahrbahn) beheben und messen | ✔ erfüllt | P8   Stellen, an denen der Gehwegrand mehr als 1,5 m über oder unter der Fahrbahnmitte liegt     0 von 2720   Stellen |
-| 3 | Loch an der Ufermauer neben der Brücke | ◐ teilweise | Der Bodenstreifen ist behoben; der Spalt an der Ecke zwischen Ufermauer und Gehweg bleibt (Befundliste, kein Blocker – Regel 19:21/V1) |
-| 4 | Sprungpunkte zu den Stellen | ✔ erfüllt | tools/welt_bau.py vorhanden und belegt |
+| 1 | Erklären, wie die Fehler an den Brücken entstehen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 2 | Prüfen, ob es jede Brücke betrifft | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 3 | Nicht fixen vor Bestätigung | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 4 | Ladenfronten erzeugen | ◐ teilweise | 13 Bilder erzeugt; Herunterladen aus der Arbeitsumgebung gesperrt – braucht „Originale laden.command“ auf dem Rechner des Projektinhabers; Selbstprüfung und Einbau danach |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,4 +21,4 @@ Auftrag im Wortlaut: „Bitte generiere ab jetzt immer direkt abkürzungen oder 
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 8 |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |

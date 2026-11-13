@@ -1,0 +1,23 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "13.11.2026, 22:29",
+ "vorlagen": [
+  "p7_topdown",
+  "p2_kleinstadt"
+ ],
+ "bilder": {
+  "l_baecker": "https://v3b.fal.media/files/b/0ab259b0/NmzXMKkdKKzbPG-r3N1LE_YstuCpqV.png",
+  "l_kiosk": "https://v3b.fal.media/files/b/0ab259b0/5MWrtwkhaTEiEL4UvvmDe_NJrwMx4C.png",
+  "l_wurstbude": "https://v3b.fal.media/files/b/0ab259b0/mu_iBGvDog0SApHd99d6f_7M5d1MJ9.png",
+  "l_kneipe": "https://v3b.fal.media/files/b/0ab259b0/zppjQtuiB68TWdX6tnhyh_mWtFo28v.png",
+  "l_supermarkt": "https://v3b.fal.media/files/b/0ab259b0/5sDGe3HHSmdAHPSmBZ7Hi_E1Q3iJ8w.png",
+  "l_laden_alt": "https://v3b.fal.media/files/b/0ab259b0/6ILP-DCHNRVKf0Cww3X3M_YSFQpFYF.png",
+  "l_laden_50er": "https://v3b.fal.media/files/b/0ab259b0/OV5ytg3BqgXtfrd7Zn2wx_CtCxkMeP.png",
+  "l_spielhalle": "https://v3b.fal.media/files/b/0ab259b0/rQVl17mILFQYB9k1KMFAI_yx0lnWH3.png",
+  "l_amt_bank": "https://v3b.fal.media/files/b/0ab259b2/xVEU89Yo_lABjpdBi_tR7_57K9npch.png",
+  "l_tuer": "https://v3b.fal.media/files/b/0ab259b2/ibMrR1gkpdldw2LISeYC1_kYyGDPny.png",
+  "l_werkstatt": "https://v3b.fal.media/files/b/0ab259b2/d6CStNETksfcGWgK4GRX7_rE7DdqYY.png",
+  "l_baumarkt": "https://v3b.fal.media/files/b/0ab259b2/nK-4kURh5HVjA5XhqeplX_lsCSvC8P.png",
+  "l_bretterbude": "https://v3b.fal.media/files/b/0ab259b2/xDKUG5ARyuR_XQmPa-_h6_9gpPL7dA.png"
+ }
+}
