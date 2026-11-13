@@ -6742,6 +6742,43 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1625",
+   "zeit": "2026-11-13 16:25",
+   "wortlaut": "Haben wir alles überprüft? Fehlt noch etwas vor dem nächsten Schritt?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ehrlich prüfen, ob vor Lieferung 1 von „Boden formen“ alles überprüft ist, und sagen, was fehlt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/systemcheck.md",
+       "enthaelt": [
+        "## 10. Nachtrag 13.11., 16:40",
+        "H4",
+        "Brücken nur 12 m breit"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "^K5"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py weltaufbau",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

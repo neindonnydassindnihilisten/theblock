@@ -94,7 +94,7 @@
    ],
    "stand": {
     "docs/plan/bauzettel-rohbau.md": "26e06894d02c",
-    "docs/plan/kartenregeln.md": "ca2f5971e8ce",
+    "docs/plan/kartenregeln.md": "edcf1a657f31",
     "docs/plan/architektur.md": "e0a718c00aad",
     "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
     "docs/plan/probe-strasse.md": "9f917964a1b5",
@@ -1042,11 +1042,12 @@
    "id": "Q-WA10",
    "quelle": "Entscheidungen 13.11., 10:51, 11:11, 11:22; kartenregeln.md A27; viertel.md (Werk); Plan art/welt/pruef/plan-mauer-werk.png",
    "inhalt": "Mauer um das ganze Werk-Gelände geschlossen, ein großes Tor in der Mitte der Straßenseite als einziger Eingang (ersetzt „keine Tore“ von 10:51); die Welt zeichnet die Mauern der Karte mit Kollision",
-   "wohin": "Karte: gebaut in Entwurf 14 (werk.mauer, 13.11., 13:27). Welt: Lieferung 2 des Bauzettels (Mauer als Körper mit Kollision) – offen",
+   "wohin": "gebaut 13.11. (Kartenrunden 2 und 3, Lieferung 2)",
    "systeme": [
     "weltaufbau"
    ],
-   "status": "offen"
+   "status": "drin",
+   "wo": "tools/welt_bau.py:Lieferung 2 (13.11.): Mauern"
   },
   {
    "id": "E-V1",

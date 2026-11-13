@@ -106,4 +106,21 @@ for dj, di in ((0, 1), (1, 0)):
 p = np.array([s_[0] for s_ in st]); st.sort(reverse=True)
 zeile('K3', 'Böschungen abseits der Straßen (Raster %.0f m, %d Nachbarpaare)' % (GS, len(st)), 'Median %.1f %% · 99 %% unter %.0f %% · größte %.0f %% · über 67 %% (1 : 1,5): %d · über 100 %%: %d · größter Höhensprung %.1f m' % (
     np.median(p), np.percentile(p, 99), p.max(), int((p > 67).sum()), int((p > 100).sum()), max(s_[3] for s_ in st)), ['%.0f %% bei Feld %d,%d (%.1f m)' % s_ for s_ in st[:4]])
+# ---- K5 Brücken tragen die ganze Straße: quer über Fahrbahn und Gehweg (Breite aus der Karte) muss der Boden der Welt die Platte sein, wo die Platte hoch liegt
+fehl = []; n5 = 0
+for k in KB['netz']['kanten']:
+    if k.get('ebene') != 'bruecke': continue
+    e = KB['vec']['edges'][k['id']]; hb = (e['w'] / 2 + e['sw']) * FM; P = [(q[0] * FM, q[1] * FM) for q in e['p']]
+    for (x0, z0), (x1, z1) in zip(P, P[1:]):
+        l = math.hypot(x1 - x0, z1 - z0); tx, tz = (x1 - x0) / (l or 1), (z1 - z0) / (l or 1)
+        for t in np.arange(0, l, 6.0):
+            cx, cz = x0 + tx * t, z0 + tz * t; dm, _ = deck(cx, cz)
+            if dm is None or dm < hoehe(cx, cz) + 2: continue          # nur wo die Platte in der Mitte deutlich über dem Boden liegt
+            for o in np.arange(-hb + .5, hb - .4, 1.0):
+                x, z = cx - tz * o, cz + tx * o; n5 += 1; d_, _ = deck(x, z)
+                if d_ is None or d_ < hoehe(x, z) + .3: fehl.append((k['n'], round(abs(o), 1), round(x / FM), round(z / FM), round(dm - hoehe(x, z), 1)))
+gr5 = {}
+for f_ in fehl: gr5.setdefault(f_[0], []).append(f_)
+zeile('K5', 'Brückenplatte über die ganze Breite von Fahrbahn und Gehweg', '%d von %d Querproben fallen neben die Platte' % (len(fehl), n5),
+      ['%s: %d Proben, ab %.1f m neben der Mitte (Straße ist %.1f m breit), Sturz bis %.0f m' % (n_, len(v), min(f_[1] for f_ in v), 2 * max(f_[1] for f_ in v) + 1, max(f_[4] for f_ in v)) for n_, v in gr5.items()])
 json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)

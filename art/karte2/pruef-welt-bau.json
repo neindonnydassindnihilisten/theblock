@@ -32,5 +32,15 @@
    "58 % bei Feld 206,22 (7.0 m)",
    "57 % bei Feld 678,38 (6.8 m)"
   ]
+ },
+ "K5": {
+  "was": "Brückenplatte über die ganze Breite von Fahrbahn und Gehweg",
+  "wert": "1626 von 2442 Querproben fallen neben die Platte",
+  "bsp": [
+   "Ring: 984 Proben, ab 6.2 m neben der Mitte (Straße ist 36.6 m breit), Sturz bis 31 m",
+   "Kaistraße: 216 Proben, ab 6.5 m neben der Mitte (Straße ist 36.0 m breit), Sturz bis 3 m",
+   "Schräge: 312 Proben, ab 6.5 m neben der Mitte (Straße ist 36.0 m breit), Sturz bis 8 m",
+   "Kanalbrücke: 114 Proben, ab 5.2 m neben der Mitte (Straße ist 29.4 m breit), Sturz bis 4 m"
+  ]
  }
 }

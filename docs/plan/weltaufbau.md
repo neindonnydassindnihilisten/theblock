@@ -152,3 +152,6 @@ Karte 2 Entwurf 12 (beim Schreiben; heute Entwurf 13); `viertel.md`, `stil.md`, 
 | Q-WA7 | Architektur 5b | Detailstufen, Skyline | offen – vorerst nicht nötig (Lastprobe) |
 | Q-WA8 | World Creation Bible 23 | Makro vor Meso vor Mikro | drin |
 | Q-WA9 | Verbindungen Karte 2 (H1) | eine Höhenfunktion für Boden, Figur, Häuser, Kameras | drin |
+
+## Nachtrag 13.11. – Mauer am Werk (Q-WA10)
+Gebaut: Karte Entwurf 15 (`werk.mauer`: geschlossen, 3,5 m, ein Tor 12 m in der Mitte der Feldstraße; Grundstück 264 × 210 m, daneben Westpark und Ostpark). Die Welt zeichnet die Mauer als Körper mit Kollision (`welt_bau.py`, Lieferung 2), Prüfer A27 und Test `welt-lieferung2` (F6, Parks offen) messen es. Q-WA10 ist damit „drin“.
