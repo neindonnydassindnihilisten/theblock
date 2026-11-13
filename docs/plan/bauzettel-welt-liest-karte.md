@@ -1,4 +1,4 @@
-# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:45) – wartet auf Okay
+# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – wartet auf Okay
 
 Anlass: Systemcheck (`systemcheck.md`), Auftrag 10:51 („doc nachziehen, dann schreiben“). **Nichts davon ist gebaut.**
 Vorher nachgesehen (alle Zahlen aus Karte 2, Entwurf 13, heute gelesen): Felder der Karte, Linien der Straßen gegen die Felder gemessen, Werk, Objekte, Stationen, Sonderbauten. Quellen-Check „weltaufbau“ besteht; offen dort: Q-WA6, Q-WA7, Q-WA10.

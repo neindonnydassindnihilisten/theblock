@@ -27,6 +27,6 @@ node build.mjs            # baut dist/the-block.html (eine Datei, offline spielb
 ```
 Geprüft am 13.11.: Der Bau aus diesem Ordner ergibt Byte für Byte dieselben Dateien wie vor der Trennung.
 
-**Tests** (aus diesem Ordner starten, sie öffnen `alt/dist/test.html`): `node test/<name>.cjs`, alle zusammen `sh tools/alltests.sh`. Die festen Pfade in den Tests wurden auf `alt/` umgestellt; gelaufen sind die Tests nach der Trennung nicht.
+**Tests** (aus diesem Ordner starten, sie öffnen `alt/dist/test.html`): `node test/<name>.cjs`, alle zusammen `sh tools/alltests.sh`. Die festen Pfade in den Tests wurden auf `alt/` umgestellt. Nach der Trennung lief nur eine Stichprobe (`gears.cjs`): Sie lädt das Spiel aus `alt/dist` und macht ihre ersten Bilder, bricht dann an einer späteren Stelle ab. Ob sie vor der Trennung bestand, ist nicht geprüft – viele alte Tests zielten auf die alte Stadt und waren schon vorher überholt.
 
 **Nicht mehr möglich aus diesem Ordner:** Karte 1 neu erzeugen (der Kartengenerator gehört zur neuen Seite; die fertige Karte 1 liegt in `art/block/block.json`, ihre Einstellung als Kopie in `tools/stadt_derblock.py`). Dafür den git-Stand `vor-trennung-1113` nehmen.

@@ -1,4 +1,4 @@
-# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20; **nachgeführt 13.11., 11:30:** Stand je Phase, Abschnitte 2, 4 und 6)
+# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20; **nachgeführt 13.11., 11:05:** Stand je Phase, Abschnitte 2, 4 und 6)
 
 > **Stand 13.11.:** Die Phasen und ihre Reihenfolge gelten weiter. Nachgeführt ist, was seit dem 11.11. gebaut und entschieden wurde. Den Überblick über alle Systeme (neu, alt, nur Plan) gibt `systeme.md`; die nächsten Schritte im Kleinen `fahrplan.md`. Eine Fassung 4 mit neuer Reihenfolge entsteht erst, wenn der Projektinhaber die Reihenfolge aus `systeme.md` Abschnitt 6 bestätigt hat.
 
@@ -189,7 +189,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 
 **Was sich früh lohnt und nicht warten muss:** Sprüche, Namen, Marken, Crew-Namen und Bild-Proben können jederzeit nebenher entstehen. Die Phasen 7 bis 10 lassen sich in der Reihenfolge tauschen, wenn der Projektinhaber etwas früher spielen will.
 
-## 6. Übersicht aller Systeme (Stand 13.11., 11:30)
+## 6. Übersicht aller Systeme (Stand 13.11., 11:05)
 
 ✔ für die neue Welt gebaut · ◐ Grundform oder Platzhalter in der neuen Welt · alt = nur im alten Spiel · ○ fehlt
 Die ausführliche Tabelle mit Dateien und Bemerkungen steht in `systeme.md`.

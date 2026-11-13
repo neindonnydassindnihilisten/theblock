@@ -1,6 +1,6 @@
-# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:30; nachgeführt 12:30 nach der Trennung)
+# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:05; nachgeführt 11:45 nach der Trennung)
 
-> **Seit 13.11., 12:30 sind Alt und Neu getrennt.** Alles, was hier **ALT** heißt, liegt eingefroren im Ordner `alt/` (Pfade wie `src/40-world` meinen jetzt `alt/src/40-world.js`). Die Spielideen daraus stehen in `erfahrungen.md`, die Preise in `daten/preise.json`. Aus `alt/` wird kein Code übernommen.
+> **Seit 13.11., 11:45 sind Alt und Neu getrennt.** Alles, was hier **ALT** heißt, liegt eingefroren im Ordner `alt/` (Pfade wie `src/40-world` meinen jetzt `alt/src/40-world.js`). Die Spielideen daraus stehen in `erfahrungen.md`, die Preise in `daten/preise.json`. Aus `alt/` wird kein Code übernommen.
 
 Anlass (10:51): „Ich hätte gerne den Überblick, welche Systeme von uns neu und aktuell sind, und welche noch alt. Bevor wir anfangen alte System in die neue freshe Map einzubauen, sowie verkehr und npcs und alles andere wäre es wichtig, alles nochmal nachzuvollziehen um den Überblick zu haben.“
 

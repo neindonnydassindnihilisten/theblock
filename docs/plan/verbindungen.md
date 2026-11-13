@@ -1,4 +1,4 @@
-# THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40; **13.11., 11:30: Abschnitt 9 – Stand im neuen Motor**)
+# THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40; **13.11., 11:05: Abschnitt 9 – Stand im neuen Motor**)
 
 > **Wichtig seit 13.11.:** „Haben wir“ in den Abschnitten 3 bis 5 meint das alte Spiel (Verkehr V76). Was davon in der neuen Welt da ist, steht in Abschnitt 9. Der Plan selbst – die sechs gemeinsamen Dinge, die Verbindungskarte, die Reihenfolge – gilt unverändert.
 
@@ -143,7 +143,7 @@ Das ist das nächste Vorbild für „ganze Welt wird simuliert": 2.400 Figuren a
 - Der Reddit-Beitrag „What exactly is it about GTA V's world…" (vom Projektinhaber genannt) ist von hier aus gesperrt; sein Inhalt fehlt.
 - Der zweite KCD-Vortrag, auf den die Folien verweisen (GDC 2025, Matěj Marko: wie die Figuren ihre Abläufe wählen).
 
-## 9. Stand im neuen Motor (13.11., 11:30)
+## 9. Stand im neuen Motor (13.11., 11:05)
 
 Geprüft am Code (`tools/welt_motor.html`, `src/v2/verkehr2.js`) und an Karte 2, Entwurf 13.
 

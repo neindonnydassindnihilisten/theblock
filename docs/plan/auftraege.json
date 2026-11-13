@@ -5665,8 +5665,8 @@
        "art": "datei",
        "datei": "docs/plan/gesamtplan.md",
        "enthaelt": [
-        "nachgeführt 13.11., 11:30",
-        "## 6. Übersicht aller Systeme (Stand 13.11., 11:30)",
+        "nachgeführt 13.11., 11:05",
+        "## 6. Übersicht aller Systeme (Stand 13.11., 11:05)",
         "Entwurf 13, gesperrt"
        ]
       },
@@ -5674,7 +5674,7 @@
        "art": "datei",
        "datei": "docs/plan/weltaufbau.md",
        "enthaelt": [
-        "Stand 13.11., 11:30",
+        "Stand 13.11., 11:05",
         "Entwurf 13"
        ]
       },
@@ -5838,7 +5838,7 @@
     {
      "nr": 1,
      "text": "Alt von Neu trennen nach den sechs Schritten (Stand markieren, Erfahrungen und Preise herausziehen, Altes nach alt/ und baubar, neue kurze Projektübersicht, Abhängigkeiten lösen, prüfen)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -5909,8 +5909,23 @@
     {
      "nr": 3,
      "text": "Projekt-Docs über das alte Spiel mit alt kennzeichnen",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Projekt-Docs über das alte Spiel werden mit „alt“ gekennzeichnet"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls alt/docs/plan/baukasten2.md alt/docs/plan/der-block.md alt/docs/plan/zusammenarbeit.md alt/CLAUDE-alt.md | wc -l",
+       "erwartet": [
+        "^4"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,

@@ -83,7 +83,7 @@ theblock/
 | Abnahme | `python3 tools/abnahme.py` |
 | Quellen | `python3 tools/quellencheck.py <system>` |
 
-Nach jedem Umbau am Motor zuerst ein Ladetest mit Fehlerausgabe (Fehler F20). Hintergrund-Tests nur als bestanden lesen, wenn der Rückgabewert stimmt (F23).
+Die Tests der Welt legen ihre Prüfbilder ins aktuelle Verzeichnis – aus einem Arbeitsordner starten (`cd <arbeitsordner> && node /home/claude/theblock/test/<name>.cjs`), nicht aus dem Projektordner. Nach jedem Umbau am Motor zuerst ein Ladetest mit Fehlerausgabe (Fehler F20). Hintergrund-Tests nur als bestanden lesen, wenn der Rückgabewert stimmt (F23).
 
 ## 7. Die wichtigsten Docs (`docs/plan/`)
 | Frage | Doc |
