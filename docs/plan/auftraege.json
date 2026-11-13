@@ -6524,6 +6524,62 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1506",
+   "zeit": "2026-11-13 15:06",
+   "wortlaut": "1. Ja\n2. Was meinst du?\n3. Ist gut, Mauer kann noch etwas höher sein, das Grundstück des Kesselhauses ist aber zu groß, das kann ruhig halb so groß sein, rest kann zum Park werden. Oder?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel „Boden formen“ schreiben (mit den Messwerkzeugen zuerst)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "wartet auf Okay",
+        "Was kann unbemerkt falsch sein",
+        "## 7. Fertig, wenn",
+        "Lieferung 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Meinung zur festen Bildrunde sagen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "feste Bildrunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Mauer höher; Grundstück des Kesselhauses halb so groß, Rest Park – Meinung sagen („Oder?“), als Plan vorlegen, nicht bauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/plan-grundstueck-halb.png"
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Grundstück halb so groß"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
