@@ -11,7 +11,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 #sicht button.an{background:#2b2620;color:#efe9dc}
 #mess{right:12px;top:12px;text-align:right;font-variant-numeric:tabular-nums;min-width:170px}
 #hilfe{left:12px;bottom:12px;max-width:520px;color:#3c352c}
-#dev{right:12px;bottom:12px;width:220px}#dev b{display:block}#dev small{display:block;color:#6d6457;margin:2px 0 6px}#dev button{display:block;width:100%;text-align:left;margin-top:3px;padding:3px 8px;background:#f6f1e6}
+#dev{right:12px;bottom:12px;width:220px}#dev>b{display:block;cursor:pointer;user-select:none}#dev small{display:block;color:#6d6457;margin:2px 0 6px}#dev button{display:block;width:100%;text-align:left;margin-top:3px;padding:3px 8px;background:#f6f1e6}
+#devliste{max-height:calc(100vh - 210px);overflow-y:auto;padding-right:2px}#dev.zu #devliste,#dev.zu small{display:none}
 #ego{position:fixed;inset:0;pointer-events:none;display:none}
 #rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.2) 100%)}
 #namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
@@ -23,7 +24,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 <div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button></div>
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
-<div class="zettel" id="dev"><b>Entwickler-Hilfen</b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf</small></div>
+<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
 <div id="namen"></div>
 <div id="fehler"></div>
 <script></script>
@@ -205,7 +206,7 @@ function sprung(i){const o=D.orte[i];if(!o)return;sp.x=o.x;sp.z=o.z;sp.blick=kam
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
 let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
 addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig-e.movementY*.0026))}});
@@ -214,7 +215,10 @@ const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kam
 function sicht(m){if(m!==0&&kam.modus===0)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
  document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W S</b> Gas und Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse':'');document.getElementById('ego').style.display=m===2?'block':'none'}
 document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
-{const d=document.getElementById('dev');D.orte.forEach((o,i)=>{const b=document.createElement('button');b.textContent='→ '+o.n;b.onclick=()=>{sprung(i);b.blur()};d.appendChild(b)})}
+{const d=document.getElementById('devliste');D.orte.forEach((o,i)=>{const b=document.createElement('button');b.textContent='→ '+o.n;b.onclick=()=>{sprung(i);b.blur()};d.appendChild(b)})}
+// Entwickler-Hilfen auf- und zuklappen (13.11., 16:12: „überdeckt den halben Screen und man kann ihn nicht ausschalten“) – Klick auf den Kopf oder Taste H; zu beim Start
+function devSchalten(){const d=document.getElementById('dev');d.classList.toggle('zu');document.getElementById('devkopf').firstChild.textContent=d.classList.contains('zu')?'Entwickler-Hilfen ▸ ':'Entwickler-Hilfen ▾ '}
+document.getElementById('devkopf').onclick=devSchalten;window.__dev=devSchalten;
 const GRAV=11;
 // Springen, ganz einfach (Stand der Probe, 12.11., 17:26): keine Puste, keine Fitness, kein Sturz. Weitere Mechaniken werden einzeln entworfen.
 function sprungTaste(){if(sp.luft||imAutoFlag())return;sp.vy=3.6;sp.luft=true;ascheAb()}
@@ -335,7 +339,7 @@ function zeichne(dt){
  if(kam.modus===2&&!imAuto)egoBild(huepf,dt);
  return{rufe,dreiecke:Math.round(dreiecke+dynD)}}
 let zuletzt=performance.now(),ms=[],stand={},ladezeit=0;
-function lauf(t){const dt=Math.min(.05,(t-zuletzt)/1000);zuletzt=t;schritt(dt);const a=performance.now(),z=zeichne(dt);gl.flush();ms.push(dt*1000);if(ms.length>90)ms.shift();
+function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;schritt(dt);const a=performance.now(),z=zeichne(dt);gl.flush();ms.push(echt);if(ms.length>90)ms.shift();   // echte Bildzeit messen (bis 13.11. stand hier die auf 50 ms begrenzte Spielzeit – die Anzeige zeigte nie unter 20 Bilder/s)
  const m=ms.reduce((x,y)=>x+y,0)/ms.length;stand={fps:1000/m,ms:m,cpu:performance.now()-a,...z,modus:kam.modus,x:sp.x,z:sp.z,y:sp.y,boden:gy,zustand:zustand(),ladezeit};window.__stand=stand;
  if(Math.floor(t/250)!==Math.floor((t-dt*1000)/250)){document.getElementById('mess').innerHTML=`<b>${stand.fps.toFixed(0)}</b> Bilder/s · ${m.toFixed(1)} ms<br>${z.dreiecke.toLocaleString('de')} Dreiecke · ${z.rufe} Zeichenrufe<br>${D.info.haeuser.toLocaleString('de')} Häuser, ${D.haus.length-D.info.haeuser} Bauteile · Datei 2.6 MB<br>geladen in ${ladezeit.toFixed(1)} s`;
   document.getElementById('ort').innerHTML=`Feld <b>${Math.floor(sp.x/FM)}, ${Math.floor(sp.z/FM)}</b> · ${TYPNAME[feldtyp(sp.x,sp.z)===9?9:typ(sp.x,sp.z)]||'–'}<br>Viertel <b>${viertel(sp.x,sp.z)}</b> · Höhe <b>${gy.toFixed(1).replace('.',',')} m</b>`+(imAuto?`<br>Auto: <b>${Math.round(Math.abs(imAuto.v)*3.6)} km/h</b>`:'')}

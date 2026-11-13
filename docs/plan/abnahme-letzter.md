@@ -1,16 +1,13 @@
-# Abnahme-Bericht 2026-11-13-1516 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1612 (13.11.2026)
 
-Auftrag im Wortlaut: „[Sprache, im Auto] Ja, links und rechts Park, eigentlich ganz lustig die Idee. Mach einfach mal zuerst, nenn die einfach nach ihren Himmelsrichtungen. Also zum Beispiel Ost- und Westpark. Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind und dass ab jetzt die Fehler, die wir bis jetzt vermeiden können, nicht mehr vorkommen.
+Auftrag im Wortlaut: „Der devmode überdeckt den halben screen und man kann ihn nicht ausshalten, deshalb hab ich oben rechts die werte nicht gesehen"
 
-[15:16] Los"
-
-**0 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Grundstück halb so groß mit Westpark und Ostpark links und rechts; Mauer 3,5 m (Kartenrunde 3) | ◐ teilweise | Gebaut und gemessen (Entwurf 15). Sperren nach dem Blick des Projektinhabers |
-| 2 | Bauzettel „Boden formen“ freigegeben – aber erst loslegen, wenn alle Werkzeuge stehen: Lieferung 0 (fehlende Prüfwerkzeuge, Ausgangswerte, Bildrunde, Probe-Datei) | ◐ teilweise | Lieferung 0 fertig (Werkzeuge, Ausgangswerte, Bildrunde, Probe-Datei). Lieferung 1 und 2 (das Formen) warten auf den Blick des Projektinhabers auf die Probe (Geschwindigkeit) und auf die Ziele für B9 |
-| 3 | Sicherstellen, dass vermeidbare Fehler nicht mehr vorkommen (Werkzeuge vor dem Bau) | ◐ teilweise | Werkzeuge für alles, was ich mir für diesen Bau als Fehler vorstellen kann, stehen und laufen im Sammellauf. Eine Garantie, dass nie wieder etwas unbemerkt bleibt, kann ich nicht geben – nur, dass jede Angabe der Karte und jeder Körper der Welt gemessen wird und die Bildrunde jede Lieferung zeigt |
+| 1 | Entwickler-Hilfen abschaltbar machen, sie dürfen die Werte oben rechts nicht verdecken | ✔ erfüllt | tools/welt_motor.html vorhanden und belegt; dist/der-block-welt.html vorhanden und belegt |
+| 2 | Die Werte oben rechts müssen stimmen (dabei gefunden: Bildrate war nach unten bei 20 gedeckelt) | ✔ erfüllt | tools/welt_motor.html vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

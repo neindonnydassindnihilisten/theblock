@@ -6691,6 +6691,57 @@
      "fehlt": "Werkzeuge für alles, was ich mir für diesen Bau als Fehler vorstellen kann, stehen und laufen im Sammellauf. Eine Garantie, dass nie wieder etwas unbemerkt bleibt, kann ich nicht geben – nur, dass jede Angabe der Karte und jeder Körper der Welt gemessen wird und die Bildrunde jede Lieferung zeigt"
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1612",
+   "zeit": "2026-11-13 16:12",
+   "wortlaut": "Der devmode überdeckt den halben screen und man kann ihn nicht ausshalten, deshalb hab ich oben rechts die werte nicht gesehen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entwickler-Hilfen abschaltbar machen, sie dürfen die Werte oben rechts nicht verdecken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "class=\"zettel zu\" id=\"dev\"",
+        "e.code==='KeyH'",
+        "max-height:calc(100vh - 210px)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-welt.html",
+       "enthaelt": [
+        "devSchalten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Die Werte oben rechts müssen stimmen (dabei gefunden: Bildrate war nach unten bei 20 gedeckelt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "ms.push(echt)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F28"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
