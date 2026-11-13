@@ -7131,6 +7131,67 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1956",
+   "zeit": "2026-11-13 19:56",
+   "wortlaut": "Los",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Karte V1, Stück 1: Boden fertig (Wasser waagerecht, Türen ohne Stufe, Plätze eben wo möglich)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Stück 2: Grün und Grenzen nach Viertel",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Stück 3: Eingänge und Läden (Ladenliste vorab zum Entscheiden)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 4,
+     "text": "Stück 4: Straßenleben (Laternen, Schilder, Bänke, Tonnen, geparkte Autos)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 5,
+     "text": "Stück 5: Licht und Nacht, Uhr 48 Minuten",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 6,
+     "text": "Stück 6: Kesselhaus fertig",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 7,
+     "text": "Stück 7: Autos gezeichnet",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 8,
+     "text": "Prüfwerkzeuge vor dem Bau, Ausgangswert, am Ende Sammellauf und Bildrunde",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 9,
+     "text": "Designgrundlagen (Leseliste) vor Bau und Bildaufträgen lesen",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
