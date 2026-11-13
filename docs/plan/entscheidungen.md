@@ -899,3 +899,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - 19:54, Projektinhaber zu den drei Widersprüchen: Läden „Einverstanden“ (V1: Front je Ladenart plus Schild je Laden, eigenes Design danach) · Karo „Erstmal ohne“ (bleibt Einstellung im Motor) · Regen nicht in V1 „ok“. Das Okay zum Bauzettel selbst steht noch aus.
 - 19:56 „Los“ für Karte V1. 19:57: „Hast du die Bezüge zu GTA und die Studien noch auf dem Schirm?“ – nachgelesen (Zaun-Studie 4 und 7, re3-Studie 10, 18, 25, 31, 32, 37, GTA-2-Studie 4) und als Regeln je Stück in den Bauzettel (Abschnitt 1a) geschrieben. Ladenliste `ladenliste-v1.md` zum Entscheiden vorgelegt.
 
+## 13.11., 20:21 – Namen und Klassen der Läden
+- Projektinhaber: Fetto kleiner Discounter (keine Kaufhalle), Kaufhalle = „Saufland“, Penner Discounter und Konkurrent, SHNIDL Mittelklasse, E'DICKER und Alda gehoben, Zeh & Haar und Arschlecker „definitiv Platte“. Namen: Goldene Kruste, Halbe Sachen, Deutsch & Blank, Schweinspart, Fast wie neu, Alles Natur Bruder, Speckschüttler, Glückssträhne, Glückspilz, Unsicher (Amt), Melusinenhospital, Pisser (Jugendtreff). Einverstanden mit 13 Fronten und Schrift im Motor.
+- Offen: Standort für Fetto, Verlegen von Zeh & Haar und Arschlecker in die Platte, Alda im armen Feld (alles Kartenänderungen an Entwurf 15), Name der Tankstelle, Namen der Einzelläden.
+

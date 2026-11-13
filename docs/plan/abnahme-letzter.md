@@ -1,14 +1,13 @@
-# Abnahme-Bericht 2026-11-13-1937 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-2021 (13.11.2026)
 
-Auftrag im Wortlaut: „Ich dachte, wenn man eine coole, realistische Map baut die authentisch ist, kommt alles von selbst beim Probieren. Deshalb würde ich jetzt einfach eine erste Version der kompletten Map fertigstellen, damit man langsam testen kann. […] Was denkst du? – 19:38: Frage mich wieder bitte detailliert"
+Auftrag im Wortlaut: „ALSO: Fetto ist kleiner Discounter, keine Kaufhalle. Die Kaufehalle ist "Saufland". Penner auch Discounter, Konkurrent von Fetto. Shnidl ist Mittelklasse. E'DICKER und Alda sind gehobenere Läden. Zeh & Haar ist definitiv Platte, Arschlecker auch. Bäckerei heißt "Goldene Kruste." Baumarkt heißt "Halbe Sachen" Eine Bank heißt "Deutsch & Blank", die andere "Schweinspart". Autohändler heißt "Fast wie neu" Fitness Studio "Alles Natur Bruder" Club heißt "Speckschüttler" Spielhalle: "Glückssträhne" Wettbüro: "Glückspilz" Amt: "Unsicher" Klinik: Melusinenhospital Jugendtreff: "Pisser" Einverstanden mit 2. und 3."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 2**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Detailliert nachfragen und die Antworten festhalten | ✔ erfüllt | docs/plan/bauzettel-karte-v1.md vorhanden und belegt |
-| 2 | Entwurf 15 sperren | ✔ erfüllt | * = liegt gerade im Spiel   (die Karte im Spiel ist in keinem Preset gesichert!) |
-| 3 | Bauzettel Karte V1 zum Okay (noch nichts bauen) | ✔ erfüllt | docs/plan/bauzettel-karte-v1.md vorhanden und belegt |
+| 1 | Namen und Klassen festhalten (Ladenliste, Marken-Doc) | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 2 | In Karte und Welt umsetzen (Standorte Fetto, Zeh & Haar, Arschlecker; Klassen) | ○ offen |  |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,3 +20,7 @@ Auftrag im Wortlaut: „Ich dachte, wenn man eine coole, realistische Map baut d
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
+
+## Fehler
+- Der Auftrag ist zu grob zerlegt: 2 Anforderungen für diesen Wortlaut
+- Anforderung 2 ist „offen" ohne Angabe, was fehlt

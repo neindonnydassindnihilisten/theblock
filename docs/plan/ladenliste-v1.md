@@ -3,7 +3,43 @@
 **Grundlage:** Karte 2, Entwurf 15: 90 Läden und Orte, 39 Arten (aus `gebaeude[].laden`). Marken des Projektinhabers aus `marken.md`. Alles in der Spalte „Vorschlag“ ist **nicht beschlossen** – streichen, ändern, ersetzen. Kein Bild entsteht vor deiner Entscheidung.
 **Regeln, an die ich mich halte:** an Echtes angelehnt, satirisch, Denglisch erlaubt (`marken.md` 1); Ketten überall gleiches Schild; Einzelläden mit eigenem Namen; keine echten Marken, keine echten Personen.
 
-## 1. Was schon feststeht (Karte und `marken.md`)
+## 0. Entschieden vom Projektinhaber (13.11., 20:21)
+| Laden | Name | Klasse / Ort |
+|---|---|---|
+| Kaufhalle | **Saufland** | groß (Platte) |
+| Discounter | **Fetto** | klein, billig – **keine Kaufhalle** |
+| Discounter | **Penner** | billig, Konkurrent von Fetto |
+| Supermarkt | **SHNIDL** | Mittelklasse |
+| Supermarkt | **E'DICKER** | gehoben |
+| Supermarkt | **Alda** | gehoben |
+| Klamotten | **Zeh & Haar** | „definitiv Platte“ |
+| Drogerie | **Arschlecker** | Platte |
+| Klamotten | FIK | unverändert (billig) |
+| Bäckerei-Kette | **Goldene Kruste** | 13 Filialen |
+| Baumarkt | **Halbe Sachen** | Ostkreuz |
+| Banken | **Deutsch & Blank**, **Schweinspart** | Ostkreuz |
+| Autohändler | **Fast wie neu** | Hafen |
+| Fitnessstudio | **Alles Natur Bruder** | Feld |
+| Club | **Speckschüttler** | Ostkreuz |
+| Spielhalle | **Glückssträhne** | Mitte |
+| Wettbüro | **Glückspilz** | Mitte |
+| Amt | **Unsicher** | Mitte |
+| Klinik | **Melusinenhospital** | Mitte |
+| Jugendtreff | **Pisser** | Platte |
+Einverstanden: die 13 Fronten (Abschnitt 3) und Schilder als Schrift im Motor.
+
+**Was davon nicht zur gesperrten Karte passt (Entwurf 15) – braucht eine kleine Kartenrunde oder eine andere Lösung:**
+| Wunsch | In der Karte | Frage |
+|---|---|---|
+| Kaufhalle = Saufland, Fetto = kleiner Discounter | Die Kaufhalle (Platte Ost) trägt die Marke Fetto; einen eigenen Laden für Fetto gibt es nicht | Kaufhalle auf Saufland umstellen ist nur ein Name. **Wo steht Fetto?** |
+| Zeh & Haar in der Platte | steht in der Mitte („Hinter der Meile“); in der Platte gibt es keinen Klamottenladen | in die Platte verlegen (in ein Erdgeschoss eines Plattenbaus)? |
+| Arschlecker in der Platte | steht in der Mitte; in der Platte gibt es keine Drogerie | ebenso verlegen? |
+| E'DICKER und Alda gehoben | E'DICKER in der Mitte (passt zu Besuchern der Meile); **Alda am Festplatz im Feld, dem ärmsten Viertel** | Alda dort lassen oder tauschen (z. B. mit SHNIDL im Kanalviertel, wo „am Wasser besser Gestellte“ wohnen)? |
+| Penner Discounter | Platte Ost – passt | – |
+
+**Noch offen:** Tankstelle („Minöl“ oder „Sprit & Sprit“ oder eigener Name) und die Namen der Einzelläden unten.
+
+## 1. Stand in der Karte (Entwurf 15, vor diesen Entscheidungen)
 | Laden | Marke | Wo |
 |---|---|---|
 | Kaufhalle | Fetto | Platte |
@@ -16,23 +52,7 @@
 | Bäckerei-Kette (13 Filialen) | Name: Platzhalter | Platte 5, Mitte 4, Ostkreuz 3, Kanalviertel 1 |
 | Altes Werk | Hörma und Söhne (Platzhalter) | Werk |
 
-## 2. Namen, die noch fehlen – Vorschläge
-**Ketten und große Einzelstücke**
-| Laden | Vorschlag 1 | Vorschlag 2 |
-|---|---|---|
-| Bäckerei-Kette | „Goldkruste“ | „Weckle & Söhne“ |
-| Baumarkt (Ostkreuz) | „Hau-Rein Baumarkt“ | „Praktikant“ |
-| Tankstelle (Mitte) | „Minöl“ | „Sprit & Sprit“ |
-| Banken (2, Ostkreuz) | „Spaßkasse“ und „Raffbank“ | „Deutsche Blank“ |
-| Autohändler (Hafen) | „Auto-Paradies Ehrlicher Ede“ | „Gebrauchtwagen Wendehals“ |
-| Fitnessstudio (Feld) | „Muckibude Eisenhart“ | „Body-Kombinat“ |
-| Club (Ostkreuz) | „Tanzpalast Kombinat“ | „Club Umspannwerk“ |
-| Spielhalle (Mitte) | „Spielothek Las Vegas II“ | „Daddelhalle Royal“ |
-| Wettbüro (Mitte) | „Wett-Eck Sichere Sache“ | „Tipp-Topp Wetten“ |
-| Amt (Mitte) | „Arbeitsamt“ | „Amt für Arbeit und Sonstiges“ |
-| Klinik | „Poliklinik Mitte“ | – |
-| Jugendtreff (Platte) | „Jugendklub Freundschaft“ | „Jugendklub Platte 7“ |
-
+## 2. Namen der Einzelläden – Vorschläge, noch nicht entschieden
 **Einzelläden**
 | Art | Anzahl | Vorschläge (einer je Laden; Zuordnung zu den Standorten mache ich nach Viertel) |
 |---|---|---|

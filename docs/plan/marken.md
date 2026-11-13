@@ -81,3 +81,11 @@ Es gibt keine andere Bäckerei-Marke. Supermärkte führen kein frisches Brot (V
 - Namen für Bäckerei-Kette, Baumarkt, Möbelkatalog.
 - Marken für Autos, Elektronik, Zeitungen, Banken, Wettbüros, Fitnessstudio (später).
 - Welche Kette in welchem Viertel sitzt (kommt mit Karte 2; Schicht der Zone bestimmt die Marke).
+
+## 8. Nachtrag 13.11.2026, 20:21 – Entscheidungen des Projektinhabers zu Karte V1
+Diese Angaben gehen den Tabellen in Abschnitt 2 vor.
+- **Supermärkte nach Klasse:** Fetto und Penner – kleine Discounter, Konkurrenten · SHNIDL – Mittelklasse · E'DICKER und Alda – gehoben · **Saufland – die Kaufhalle** (Fetto ist keine Kaufhalle).
+- **Zeh & Haar und Arschlecker stehen in der Platte.**
+- **Gesetzte Namen:** Bäckerei-Kette „Goldene Kruste“ · Baumarkt „Halbe Sachen“ · Banken „Deutsch & Blank“ und „Schweinspart“ · Autohändler „Fast wie neu“ · Fitnessstudio „Alles Natur Bruder“ · Club „Speckschüttler“ · Spielhalle „Glückssträhne“ · Wettbüro „Glückspilz“ · Amt „Unsicher“ · Klinik „Melusinenhospital“ · Jugendtreff „Pisser“.
+- Liste aller Läden mit Stand: `ladenliste-v1.md`.
+

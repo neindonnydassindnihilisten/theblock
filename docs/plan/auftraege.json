@@ -7192,6 +7192,46 @@
      "pruefung": []
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2021",
+   "zeit": "2026-11-13 20:21",
+   "wortlaut": "ALSO: Fetto ist kleiner Discounter, keine Kaufhalle. Die Kaufehalle ist \"Saufland\". Penner auch Discounter, Konkurrent von Fetto. Shnidl ist Mittelklasse. E'DICKER und Alda sind gehobenere Läden. Zeh & Haar ist definitiv Platte, Arschlecker auch. Bäckerei heißt \"Goldene Kruste.\" Baumarkt heißt \"Halbe Sachen\" Eine Bank heißt \"Deutsch & Blank\", die andere \"Schweinspart\". Autohändler heißt \"Fast wie neu\" Fitness Studio \"Alles Natur Bruder\" Club heißt \"Speckschüttler\" Spielhalle: \"Glückssträhne\" Wettbüro: \"Glückspilz\" Amt: \"Unsicher\" Klinik: Melusinenhospital Jugendtreff: \"Pisser\" Einverstanden mit 2. und 3.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Namen und Klassen festhalten (Ladenliste, Marken-Doc)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/marken.md",
+       "enthaelt": [
+        "Goldene Kruste",
+        "Halbe Sachen",
+        "Schweinspart",
+        "Melusinenhospital",
+        "Saufland – die Kaufhalle"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/ladenliste-v1.md",
+       "enthaelt": [
+        "Alles Natur Bruder",
+        "Speckschüttler",
+        "Glückspilz"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "In Karte und Welt umsetzen (Standorte Fetto, Zeh & Haar, Arschlecker; Klassen)",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
