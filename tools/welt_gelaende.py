@@ -39,7 +39,7 @@ def formen(B, roh, M):
     H, W = roh.shape; T = np.zeros(W * H, np.uint8); i = 0
     for k in range(0, len(B['t']), 2): T[i:i + B['t'][k + 1]] = B['t'][k]; i += B['t'][k + 1]
     T = T.reshape(H, W)
-    fest = np.zeros((H, W), bool); hfest = np.zeros((H, W), np.float64); dbest = np.full((H, W), np.inf); unter = np.zeros((H, W), bool)
+    fest = np.zeros((H, W), bool); hfest = np.zeros((H, W), np.float64); dbest = np.full((H, W), np.inf); unter = np.zeros((H, W), bool); unter_genau = np.zeros((H, W), bool)
     E = B['vec']['edges']; BR = []; st = dict(bruecken=0, bruecken_neu=[], felder_strasse=0)
     def roh_an(x, z):
         return float(roh[min(H - 1, max(0, int(z / M))), min(W - 1, max(0, int(x / M)))])
@@ -63,6 +63,11 @@ def formen(B, roh, M):
         for j in range(len(pts) - 1):
             if hoch[j] and hoch[j + 1]:                                 # unter der Platte: merken, damit dort keine Straßenfläche nachgezogen wird
                 (xa, za, *_), (xb, zb, *_) = pts[j], pts[j + 1]
+                # genau unter der Platte (Feldmitte, ohne Kappen über die Stückenden) – für das Wasser unter Brücken (13.11., 22:38)
+                i0_, i1_ = max(int((min(xa, xb) - hb) / M) - 1, 0), min(int((max(xa, xb) + hb) / M) + 2, W); j0_, j1_ = max(int((min(za, zb) - hb) / M) - 1, 0), min(int((max(za, zb) + hb) / M) + 2, H)
+                yy_, xx_ = np.mgrid[j0_:j1_, i0_:i1_]; cx_g, cz_g = (xx_ + .5) * M, (yy_ + .5) * M; dxg, dzg = xb - xa, zb - za; l2g = dxg * dxg + dzg * dzg or 1
+                tg = ((cx_g - xa) * dxg + (cz_g - za) * dzg) / l2g; dg = np.hypot(xa + np.clip(tg, 0, 1) * dxg - cx_g, za + np.clip(tg, 0, 1) * dzg - cz_g)
+                unter_genau[j0_:j1_, i0_:i1_] |= (tg >= 0) & (tg <= 1) & (dg <= hb)
                 for f in (0, .5, 1):
                     cx_, cz_ = xa + (xb - xa) * f, za + (zb - za) * f; r_ = int(hb / M) + 2; ci, cj = int(cx_ / M), int(cz_ / M)
                     yy, xx = np.mgrid[max(cj - r_, 0):min(cj + r_ + 1, H), max(ci - r_, 0):min(ci + r_ + 1, W)]
@@ -114,7 +119,12 @@ def formen(B, roh, M):
     # Wasser (Karte V1, Stück 1, 13.11.): je Gewässer ein waagerechter Spiegel (10-%-Wert des rohen Geländes unter dem Gewässer, auf 10 cm).
     # Für Böschungen und Stützmauern zählt das Wasser auf Spiegelhöhe; erst danach sinkt der Grund um WASSERTIEFE – so bleibt das Ufer, wie es war,
     # und der Spiegel (eigene Fläche im Motor) schneidet die Uferböschung: die Uferlinie liegt dort, wo das Gelände den Spiegel erreicht.
-    wasser = (T == 4) & ~fest; lab_w, n_w = ndi.label(T == 4); spiegel = np.full((H, W), np.nan, np.float32); st['gewaesser'] = []
+    # Wasser unter Brücken (13.11., 22:38): Die Karte hat dort Brückenfelder; liegt eine Platte darüber und ist das nächste Feld, das weder Straße noch Brücke ist,
+    # Wasser, gehört das Feld zum Gewässer (sonst lag dort seit dem Wasserspiegel ein Sandstreifen quer durchs Wasser)
+    _, (jn, in_) = ndi.distance_transform_edt(np.isin(T, (1, 2, 9)), return_indices=True)
+    W4 = (T == 4) | ((T == 9) & unter_genau & (T[jn, in_] == 4) & ~fest);   # feste Felder (Straße, Widerlager) bleiben, wie sie sind
+    st['wasser_unter_bruecken'] = int((W4 & (T != 4)).sum())
+    wasser = W4 & ~fest; lab_w, n_w = ndi.label(W4); spiegel = np.full((H, W), np.nan, np.float32); st['gewaesser'] = []
     for k in range(1, n_w + 1):
         m = (lab_w == k); lv = round(float(np.percentile(roh[m], 10)), 1); spiegel[m] = lv
         if m.sum() >= 20: jj, ii = np.nonzero(m); st['gewaesser'].append(dict(felder=int(m.sum()), um=[int(ii.mean()), int(jj.mean())], spiegel_m=lv, roh_m=[round(float(roh[m].min()), 1), round(float(roh[m].max()), 1)]))
@@ -138,14 +148,14 @@ def formen(B, roh, M):
     mauern = []
     for dj, di in ((0, 1), (1, 0)):
         a = boden[:H - dj, :W - di]; b = boden[dj:, di:]; steil = np.abs(a - b) > STUETZ_AB * M
-        steil &= ~((T[:H - dj, :W - di] == 4) & (T[dj:, di:] == 4))
+        steil &= ~(W4[:H - dj, :W - di] & W4[dj:, di:])
         for j, i in zip(*np.nonzero(steil)):
             # Mauer auf der Grenze zwischen den Feldern, Länge ein Feld
             if di: x0 = x1 = (i + 1) * M; z0, z1 = j * M, (j + 1) * M
             else: z0 = z1 = (j + 1) * M; x0, x1 = i * M, (i + 1) * M
             mauern.append(((x0, z0), (x1, z1), float(max(a[j, i], b[j, i])), float(min(a[j, i], b[j, i]))))
     st['stuetzmauer_stuecke'] = len(mauern); st['bruecken'] = len(BR)
-    w_ = T == 4; ufer = w_ & ndi.binary_dilation(~w_, structure=np.ones((3, 3), bool))     # Wasserfelder am Land: flacher Grund (0,35 m), sonst wird das Ufer zur Kante
+    w_ = W4; ufer = w_ & ndi.binary_dilation(~w_, structure=np.ones((3, 3), bool))     # Wasserfelder am Land: flacher Grund (0,35 m), sonst wird das Ufer zur Kante
     boden = np.where(w_, spiegel - np.where(ufer, UFERTIEFE, WASSERTIEFE), boden)       # Grund unter dem Spiegel
     st['_spiegel'] = spiegel
     return boden.astype(np.float32), BR, mauern, st

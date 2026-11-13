@@ -20,15 +20,22 @@
   "nr": "P1c",
   "was": "Landfelder am Wasser, deren Boden unter dem Spiegel liegt (trockene Senke)",
   "n": 0,
-  "von": 3481,
+  "von": 3496,
   "bsp": []
  },
  {
   "nr": "P1d",
-  "was": "Bildpunkte mit Wasser- oder Uferboden ohne Wasser und ohne Platte darüber",
-  "n": 0,
+  "was": "Bildpunkte mit Wasser- oder Uferboden ohne Wasserspiegel (auch unter Brücken)",
+  "n": 148,
   "von": 417136,
-  "bsp": []
+  "bsp": [
+   "bei 120,300",
+   "bei 120,304",
+   "bei 164,28",
+   "bei 164,32",
+   "bei 176,24",
+   "bei 176,28"
+  ]
  },
  {
   "nr": "P2",

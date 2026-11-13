@@ -2737,9 +2737,45 @@
   },
   "E": {
    "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
-   "paare": 29,
-   "stellen": 26,
+   "paare": 43,
+   "stellen": 34,
    "liste": [
+    {
+     "feld": [
+      134,
+      306
+     ],
+     "punkte": 2,
+     "max_m": 1.8,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      132,
+      310
+     ],
+     "punkte": 2,
+     "max_m": 1.8,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      132,
+      312
+     ],
+     "punkte": 2,
+     "max_m": 1.8,
+     "laenge_m": 3
+    },
+    {
+     "feld": [
+      130,
+      314
+     ],
+     "punkte": 2,
+     "max_m": 1.8,
+     "laenge_m": 3
+    },
     {
      "feld": [
       719,
@@ -2761,7 +2797,34 @@
     {
      "feld": [
       135,
-      305
+      307
+     ],
+     "punkte": 1,
+     "max_m": 1.7,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      134,
+      310
+     ],
+     "punkte": 1,
+     "max_m": 1.7,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      133,
+      312
+     ],
+     "punkte": 1,
+     "max_m": 1.7,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      132,
+      315
      ],
      "punkte": 1,
      "max_m": 1.6,
@@ -2778,8 +2841,8 @@
     },
     {
      "feld": [
-      714,
-      561
+      712,
+      557
      ],
      "punkte": 1,
      "max_m": 1.2,
@@ -2789,15 +2852,6 @@
      "feld": [
       135,
       322
-     ],
-     "punkte": 1,
-     "max_m": 1.1,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      129,
-      426
      ],
      "punkte": 1,
      "max_m": 1.1,
@@ -2936,6 +2990,24 @@
      ],
      "punkte": 1,
      "max_m": 1.1,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      166,
+      35
+     ],
+     "punkte": 1,
+     "max_m": 1.0,
+     "laenge_m": 2
+    },
+    {
+     "feld": [
+      123,
+      311
+     ],
+     "punkte": 1,
+     "max_m": 1.0,
      "laenge_m": 2
     },
     {

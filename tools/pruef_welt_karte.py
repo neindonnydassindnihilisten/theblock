@@ -46,7 +46,8 @@ else:
     for k in range(1, n + 1):
         m = lab == k; v = SP[m]; v = v[~np.isnan(v)]
         if m.sum() >= 20 and len(v) and v.max() - v.min() > .05: ys, xs = np.nonzero(m); schief.append((float(v.max() - v.min()), int(m.sum()), int(xs.mean()), int(ys.mean())))
-    nah = ndi.binary_dilation(T == 4) & (T != 4); lv = np.where(np.isnan(SP), -np.inf, SP); lvn = ndi.maximum_filter(lv, size=3)
+    WS = ~np.isnan(SP); nah = ndi.binary_dilation(WS) & ~WS;     # Wasser = Felder mit Spiegel (seit 22:38 auch Brückenfelder über Wasser)
+    lv = np.where(np.isnan(SP), -np.inf, SP); lvn = ndi.maximum_filter(lv, size=3)
     jj, ii = np.nonzero(nah); g2 = _WELT.hoehe((ii + .5) * M, (jj + .5) * M); senke = [(round(float(lvn[j, i] - g), 2), int(i), int(j)) for g, j, i in zip(g2, jj, ii) if g < lvn[j, i] - .05]
     senke.sort(reverse=True)
     zeile('P1', 'Wasser: Gewässer mit schiefem Spiegel (über 5 cm)', len(schief), n, ['%.2f m auf %d Feldern um %d,%d' % s_ for s_ in schief])
@@ -59,9 +60,9 @@ else:
     _bd = _WELT.D['boden']; _a = np.array(_Im.open(_io.BytesIO(_b64.b64decode(_bd['src'].split(',', 1)[1]))))[:, :, 2]; _s = _bd['s']
     jj, ii = np.nonzero(_a == 4); fx, fy = (ii + .5) / _s, (jj + .5) / _s
     ohne_w = np.isnan(SP[np.clip(fy.astype(int), 0, H - 1), np.clip(fx.astype(int), 0, W - 1)])
-    dk = _WELT.deck(fx[ohne_w] * M, fy[ohne_w] * M); falsch = np.isnan(dk)
+    falsch = np.ones(int(ohne_w.sum()), bool)      # seit 22:38 auch unter Platten: dort gehört Wasser hin (vorher ausgenommen – so blieb der Sandstreifen unter allen Brücken unbemerkt)
     orte_ = sorted({(int(x) // 4 * 4, int(y) // 4 * 4) for x, y in zip(fx[ohne_w][falsch], fy[ohne_w][falsch])})
-    zeile('P1d', 'Bildpunkte mit Wasser- oder Uferboden ohne Wasser und ohne Platte darüber', int(falsch.sum()), len(jj), ['bei %d,%d' % o for o in orte_[:6]], 'Bildpunkte')
+    zeile('P1d', 'Bildpunkte mit Wasser- oder Uferboden ohne Wasserspiegel (auch unter Brücken)', int(falsch.sum()), len(jj), ['bei %d,%d' % o for o in orte_[:6]], 'Bildpunkte')
 
 # P2 Häuser auf Fahrbahn oder Gehweg der Linien
 auf = []; 

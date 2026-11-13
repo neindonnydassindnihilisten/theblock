@@ -19,7 +19,7 @@
   "bsp": []
  },
  "K2": {
-  "was": "Körper auf dem Boden (2440 geprüft, 95 hängen gewollt)",
+  "was": "Körper auf dem Boden (2515 geprüft, 95 hängen gewollt)",
   "wert": "schwebt: 0 · ragt weniger als 0,5 m aus dem Boden: 0",
   "bsp": []
  },
@@ -35,7 +35,7 @@
  },
  "K5": {
   "was": "Brückenplatte über die ganze Breite von Fahrbahn und Gehweg",
-  "wert": "0 von 2017 Querproben fallen neben die Platte",
+  "wert": "0 von 2053 Querproben fallen neben die Platte",
   "bsp": []
  },
  "K6": {
