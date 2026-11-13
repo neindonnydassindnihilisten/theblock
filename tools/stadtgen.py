@@ -12,7 +12,7 @@
 #   8 Wege für Leute: Übergänge, Haltestellen, Hochbahn        (S13, S14, A14, A22)
 #   9 Ausgabe     Karte im Spielformat + netz + gebaeude + Bericht
 # Aufruf: python3 tools/stadtgen.py [derblock]   → art/block/block.json, grundriss.png, bauauftrag.json, bericht.json
-# Danach: python3 tools/stadt_pruef.py (unabhängige Prüfung) · node build.mjs · node test/verkehr-diag.cjs (Simulation, S18)
+# Danach: python3 tools/stadt_pruef.py (unabhängige Prüfung) · Karte 2: python3 tools/kartenedit.py bauen --voll (Spurnetz, Belegung, Verkehrsmessung) · Welt: python3 tools/welt_bau.py
 import sys, json, math, os, random, collections, importlib
 import numpy as np, cv2
 from scipy import ndimage

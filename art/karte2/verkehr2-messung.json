@@ -2,23 +2,23 @@
  "netz": "art/karte2/spurnetz.json",
  "laeufe": [
   {
-   "autos": 628,
+   "autos": 589,
    "minuten": 10,
-   "tempo_kmh": 23.1,
-   "steht_anteil": 22,
-   "wartet_ueber_45s": 149,
-   "wartet_ueber_120s": 20,
-   "laengste_wartezeit_s": 230,
+   "tempo_kmh": 23.4,
+   "steht_anteil": 21.6,
+   "wartet_ueber_45s": 101,
+   "wartet_ueber_120s": 22,
+   "laengste_wartezeit_s": 293,
    "zusammenstoesse": 0,
-   "auffahren": 32,
+   "auffahren": 7,
    "notbremsungen": 0,
-   "stauloeser": 101,
-   "umgeplant": 42,
-   "spurwechsel": 884,
-   "hinaus": 379,
-   "herein": 475,
-   "eingeparkt": 1288,
-   "ausgeparkt": 1192,
+   "stauloeser": 91,
+   "umgeplant": 29,
+   "spurwechsel": 790,
+   "hinaus": 366,
+   "herein": 471,
+   "eingeparkt": 1296,
+   "ausgeparkt": 1191,
    "wartet_draussen": 0,
    "schlimmste_knoten": [
     {
@@ -26,665 +26,204 @@
      "x": 660,
      "y": 30,
      "regel": "ampel",
-     "wartesekunden": 5016,
-     "durch": 260
+     "wartesekunden": 5167,
+     "durch": 251
     },
     {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
+     "knoten": 0,
+     "x": 225,
+     "y": 30,
      "regel": "ampel",
-     "wartesekunden": 4136,
-     "durch": 204
+     "wartesekunden": 3252,
+     "durch": 222
     },
     {
-     "knoten": 10,
-     "x": 222,
-     "y": 350,
+     "knoten": 44,
+     "x": 582,
+     "y": 364,
      "regel": "ampel",
-     "wartesekunden": 3740,
-     "durch": 142
+     "wartesekunden": 3178,
+     "durch": 103
+    },
+    {
+     "knoten": 106,
+     "x": 150,
+     "y": 404,
+     "regel": "vorfahrt",
+     "wartesekunden": 3159,
+     "durch": 80
     },
     {
      "knoten": 36,
      "x": 318,
      "y": 393,
      "regel": "ampel",
-     "wartesekunden": 3226,
-     "durch": 113
+     "wartesekunden": 3049,
+     "durch": 116
+    },
+    {
+     "knoten": 34,
+     "x": 501,
+     "y": 517,
+     "regel": "ampel",
+     "wartesekunden": 2987,
+     "durch": 118
+    }
+   ],
+   "dichte_je_km": 8,
+   "saat": 1,
+   "rechenzeit_s": 6,
+   "steht_am_ende_ueber_60s": 24,
+   "zusammenstoss_orte": []
+  },
+  {
+   "autos": 1030,
+   "minuten": 10,
+   "tempo_kmh": 15.6,
+   "steht_anteil": 40.6,
+   "wartet_ueber_45s": 808,
+   "wartet_ueber_120s": 285,
+   "laengste_wartezeit_s": 542,
+   "zusammenstoesse": 0,
+   "auffahren": 17,
+   "notbremsungen": 0,
+   "stauloeser": 327,
+   "umgeplant": 68,
+   "spurwechsel": 1070,
+   "hinaus": 445,
+   "herein": 501,
+   "eingeparkt": 1385,
+   "ausgeparkt": 1329,
+   "wartet_draussen": 0,
+   "schlimmste_knoten": [
+    {
+     "knoten": 2,
+     "x": 660,
+     "y": 30,
+     "regel": "ampel",
+     "wartesekunden": 12478,
+     "durch": 274
+    },
+    {
+     "knoten": 163,
+     "x": 151,
+     "y": 442,
+     "regel": "vorfahrt",
+     "wartesekunden": 9713,
+     "durch": 59
     },
     {
      "knoten": 1,
      "x": 402,
      "y": 30,
      "regel": "ampel",
-     "wartesekunden": 2979,
-     "durch": 222
-    },
-    {
-     "knoten": 17,
-     "x": 399,
-     "y": 429,
-     "regel": "ampel",
-     "wartesekunden": 2848,
-     "durch": 150
-    }
-   ],
-   "dichte_je_km": 8,
-   "saat": 1,
-   "rechenzeit_s": 6.3,
-   "steht_am_ende_ueber_60s": 18,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 628,
-   "minuten": 10,
-   "tempo_kmh": 22.8,
-   "steht_anteil": 22.9,
-   "wartet_ueber_45s": 171,
-   "wartet_ueber_120s": 50,
-   "laengste_wartezeit_s": 471,
-   "zusammenstoesse": 0,
-   "auffahren": 29,
-   "notbremsungen": 0,
-   "stauloeser": 139,
-   "umgeplant": 36,
-   "spurwechsel": 899,
-   "hinaus": 374,
-   "herein": 477,
-   "eingeparkt": 1314,
-   "ausgeparkt": 1211,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 10,
-     "x": 222,
-     "y": 350,
-     "regel": "ampel",
-     "wartesekunden": 6010,
-     "durch": 154
+     "wartesekunden": 9355,
+     "durch": 276
     },
     {
      "knoten": 76,
      "x": 222,
      "y": 334,
      "regel": "vorfahrt",
-     "wartesekunden": 4585,
-     "durch": 67
-    },
-    {
-     "knoten": 73,
-     "x": 193,
-     "y": 312,
-     "regel": "vorfahrt",
-     "wartesekunden": 3841,
-     "durch": 54
-    },
-    {
-     "knoten": 34,
-     "x": 501,
-     "y": 517,
-     "regel": "ampel",
-     "wartesekunden": 3401,
-     "durch": 141
-    },
-    {
-     "knoten": 160,
-     "x": 177,
-     "y": 559,
-     "regel": "vorfahrt",
-     "wartesekunden": 3401,
-     "durch": 55
-    },
-    {
-     "knoten": 39,
-     "x": 186,
-     "y": 333,
-     "regel": "vorfahrt",
-     "wartesekunden": 2847,
-     "durch": 116
-    }
-   ],
-   "dichte_je_km": 8,
-   "saat": 2,
-   "rechenzeit_s": 5.5,
-   "steht_am_ende_ueber_60s": 62,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 628,
-   "minuten": 10,
-   "tempo_kmh": 23,
-   "steht_anteil": 22,
-   "wartet_ueber_45s": 156,
-   "wartet_ueber_120s": 33,
-   "laengste_wartezeit_s": 253,
-   "zusammenstoesse": 0,
-   "auffahren": 17,
-   "notbremsungen": 1,
-   "stauloeser": 157,
-   "umgeplant": 41,
-   "spurwechsel": 970,
-   "hinaus": 384,
-   "herein": 468,
-   "eingeparkt": 1341,
-   "ausgeparkt": 1257,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 21,
-     "x": 669,
-     "y": 564,
-     "regel": "ampel",
-     "wartesekunden": 5130,
-     "durch": 205
-    },
-    {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
-     "regel": "ampel",
-     "wartesekunden": 4996,
-     "durch": 205
-    },
-    {
-     "knoten": 10,
-     "x": 222,
-     "y": 350,
-     "regel": "ampel",
-     "wartesekunden": 3412,
-     "durch": 160
-    },
-    {
-     "knoten": 34,
-     "x": 501,
-     "y": 517,
-     "regel": "ampel",
-     "wartesekunden": 3365,
-     "durch": 136
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 3020,
-     "durch": 230
-    },
-    {
-     "knoten": 33,
-     "x": 315,
-     "y": 516,
-     "regel": "ampel",
-     "wartesekunden": 2877,
-     "durch": 129
-    }
-   ],
-   "dichte_je_km": 8,
-   "saat": 3,
-   "rechenzeit_s": 5.4,
-   "steht_am_ende_ueber_60s": 28,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 1099,
-   "minuten": 10,
-   "tempo_kmh": 15.8,
-   "steht_anteil": 37.1,
-   "wartet_ueber_45s": 890,
-   "wartet_ueber_120s": 207,
-   "laengste_wartezeit_s": 328,
-   "zusammenstoesse": 0,
-   "auffahren": 22,
-   "notbremsungen": 159,
-   "stauloeser": 379,
-   "umgeplant": 76,
-   "spurwechsel": 1202,
-   "hinaus": 434,
-   "herein": 558,
-   "eingeparkt": 1510,
-   "ausgeparkt": 1386,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 13029,
-     "durch": 281
-    },
-    {
-     "knoten": 0,
-     "x": 225,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 11097,
-     "durch": 287
-    },
-    {
-     "knoten": 38,
-     "x": 160,
-     "y": 321,
-     "regel": "vorfahrt",
-     "wartesekunden": 7600,
-     "durch": 144
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 7586,
-     "durch": 279
-    },
-    {
-     "knoten": 163,
-     "x": 151,
-     "y": 442,
-     "regel": "vorfahrt",
-     "wartesekunden": 7583,
-     "durch": 77
-    },
-    {
-     "knoten": 18,
-     "x": 403,
-     "y": 297,
-     "regel": "ampel",
-     "wartesekunden": 7538,
-     "durch": 157
-    }
-   ],
-   "dichte_je_km": 14,
-   "saat": 1,
-   "rechenzeit_s": 8.7,
-   "steht_am_ende_ueber_60s": 114,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 1099,
-   "minuten": 10,
-   "tempo_kmh": 15.6,
-   "steht_anteil": 38.9,
-   "wartet_ueber_45s": 833,
-   "wartet_ueber_120s": 269,
-   "laengste_wartezeit_s": 525,
-   "zusammenstoesse": 0,
-   "auffahren": 16,
-   "notbremsungen": 0,
-   "stauloeser": 367,
-   "umgeplant": 85,
-   "spurwechsel": 1220,
-   "hinaus": 429,
-   "herein": 560,
-   "eingeparkt": 1483,
-   "ausgeparkt": 1352,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 17197,
-     "durch": 286
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 9790,
-     "durch": 272
-    },
-    {
-     "knoten": 106,
-     "x": 150,
-     "y": 404,
-     "regel": "vorfahrt",
-     "wartesekunden": 9162,
-     "durch": 81
-    },
-    {
-     "knoten": 21,
-     "x": 669,
-     "y": 564,
-     "regel": "ampel",
-     "wartesekunden": 8784,
-     "durch": 241
-    },
-    {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
-     "regel": "ampel",
-     "wartesekunden": 7732,
-     "durch": 216
-    },
-    {
-     "knoten": 10,
-     "x": 222,
-     "y": 350,
-     "regel": "ampel",
-     "wartesekunden": 7081,
-     "durch": 142
-    }
-   ],
-   "dichte_je_km": 14,
-   "saat": 2,
-   "rechenzeit_s": 8.6,
-   "steht_am_ende_ueber_60s": 196,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 1099,
-   "minuten": 10,
-   "tempo_kmh": 15.7,
-   "steht_anteil": 38.3,
-   "wartet_ueber_45s": 838,
-   "wartet_ueber_120s": 221,
-   "laengste_wartezeit_s": 511,
-   "zusammenstoesse": 0,
-   "auffahren": 45,
-   "notbremsungen": 0,
-   "stauloeser": 428,
-   "umgeplant": 67,
-   "spurwechsel": 1244,
-   "hinaus": 422,
-   "herein": 559,
-   "eingeparkt": 1520,
-   "ausgeparkt": 1383,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 14223,
-     "durch": 289
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 9728,
-     "durch": 272
-    },
-    {
-     "knoten": 0,
-     "x": 225,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 8630,
-     "durch": 273
-    },
-    {
-     "knoten": 21,
-     "x": 669,
-     "y": 564,
-     "regel": "ampel",
-     "wartesekunden": 8265,
-     "durch": 259
-    },
-    {
-     "knoten": 163,
-     "x": 151,
-     "y": 442,
-     "regel": "vorfahrt",
-     "wartesekunden": 7654,
+     "wartesekunden": 7747,
      "durch": 73
-    },
-    {
-     "knoten": 10,
-     "x": 222,
-     "y": 350,
-     "regel": "ampel",
-     "wartesekunden": 7459,
-     "durch": 163
-    }
-   ],
-   "dichte_je_km": 14,
-   "saat": 3,
-   "rechenzeit_s": 9.4,
-   "steht_am_ende_ueber_60s": 190,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 1571,
-   "minuten": 10,
-   "tempo_kmh": 11.6,
-   "steht_anteil": 48.2,
-   "wartet_ueber_45s": 1799,
-   "wartet_ueber_120s": 549,
-   "laengste_wartezeit_s": 539,
-   "zusammenstoesse": 0,
-   "auffahren": 46,
-   "notbremsungen": 0,
-   "stauloeser": 603,
-   "umgeplant": 73,
-   "spurwechsel": 1335,
-   "hinaus": 460,
-   "herein": 578,
-   "eingeparkt": 1450,
-   "ausgeparkt": 1332,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 19379,
-     "durch": 291
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 17901,
-     "durch": 290
-    },
-    {
-     "knoten": 0,
-     "x": 225,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 17614,
-     "durch": 275
-    },
-    {
-     "knoten": 18,
-     "x": 403,
-     "y": 297,
-     "regel": "ampel",
-     "wartesekunden": 11490,
-     "durch": 176
-    },
-    {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
-     "regel": "ampel",
-     "wartesekunden": 11296,
-     "durch": 228
-    },
-    {
-     "knoten": 11,
-     "x": 223,
-     "y": 294,
-     "regel": "vorfahrt",
-     "wartesekunden": 11169,
-     "durch": 51
-    }
-   ],
-   "dichte_je_km": 20,
-   "saat": 1,
-   "rechenzeit_s": 11.8,
-   "steht_am_ende_ueber_60s": 391,
-   "zusammenstoss_orte": []
-  },
-  {
-   "autos": 1571,
-   "minuten": 10,
-   "tempo_kmh": 11,
-   "steht_anteil": 50.6,
-   "wartet_ueber_45s": 1906,
-   "wartet_ueber_120s": 665,
-   "laengste_wartezeit_s": 567,
-   "zusammenstoesse": 2,
-   "auffahren": 17,
-   "notbremsungen": 40,
-   "stauloeser": 618,
-   "umgeplant": 99,
-   "spurwechsel": 1408,
-   "hinaus": 454,
-   "herein": 582,
-   "eingeparkt": 1376,
-   "ausgeparkt": 1248,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 23857,
-     "durch": 285
-    },
-    {
-     "knoten": 41,
-     "x": 504,
-     "y": 297,
-     "regel": "ampel",
-     "wartesekunden": 14901,
-     "durch": 144
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 14494,
-     "durch": 284
-    },
-    {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
-     "regel": "ampel",
-     "wartesekunden": 11920,
-     "durch": 216
-    },
-    {
-     "knoten": 21,
-     "x": 669,
-     "y": 564,
-     "regel": "ampel",
-     "wartesekunden": 11227,
-     "durch": 252
-    },
-    {
-     "knoten": 11,
-     "x": 223,
-     "y": 294,
-     "regel": "vorfahrt",
-     "wartesekunden": 9945,
-     "durch": 42
-    }
-   ],
-   "dichte_je_km": 20,
-   "saat": 2,
-   "rechenzeit_s": 12.3,
-   "steht_am_ende_ueber_60s": 471,
-   "zusammenstoss_orte": [
-    [
-     8,
-     85,
-     88
-    ],
-    [
-     126,
-     951,
-     961
-    ]
-   ]
-  },
-  {
-   "autos": 1571,
-   "minuten": 10,
-   "tempo_kmh": 11.7,
-   "steht_anteil": 47,
-   "wartet_ueber_45s": 1715,
-   "wartet_ueber_120s": 452,
-   "laengste_wartezeit_s": 595,
-   "zusammenstoesse": 0,
-   "auffahren": 42,
-   "notbremsungen": 13,
-   "stauloeser": 628,
-   "umgeplant": 76,
-   "spurwechsel": 1407,
-   "hinaus": 444,
-   "herein": 583,
-   "eingeparkt": 1520,
-   "ausgeparkt": 1381,
-   "wartet_draussen": 0,
-   "schlimmste_knoten": [
-    {
-     "knoten": 2,
-     "x": 660,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 20369,
-     "durch": 291
-    },
-    {
-     "knoten": 1,
-     "x": 402,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 19724,
-     "durch": 291
-    },
-    {
-     "knoten": 0,
-     "x": 225,
-     "y": 30,
-     "regel": "ampel",
-     "wartesekunden": 18334,
-     "durch": 284
-    },
-    {
-     "knoten": 29,
-     "x": 183,
-     "y": 575,
-     "regel": "ampel",
-     "wartesekunden": 16816,
-     "durch": 234
-    },
-    {
-     "knoten": 106,
-     "x": 150,
-     "y": 404,
-     "regel": "vorfahrt",
-     "wartesekunden": 14292,
-     "durch": 66
     },
     {
      "knoten": 27,
      "x": 312,
      "y": 582,
      "regel": "ampel",
-     "wartesekunden": 10616,
-     "durch": 223
+     "wartesekunden": 7404,
+     "durch": 205
+    },
+    {
+     "knoten": 10,
+     "x": 222,
+     "y": 350,
+     "regel": "ampel",
+     "wartesekunden": 7004,
+     "durch": 145
+    }
+   ],
+   "dichte_je_km": 14,
+   "saat": 1,
+   "rechenzeit_s": 9.2,
+   "steht_am_ende_ueber_60s": 223,
+   "zusammenstoss_orte": []
+  },
+  {
+   "autos": 1472,
+   "minuten": 10,
+   "tempo_kmh": 12,
+   "steht_anteil": 46.4,
+   "wartet_ueber_45s": 1497,
+   "wartet_ueber_120s": 425,
+   "laengste_wartezeit_s": 571,
+   "zusammenstoesse": 0,
+   "auffahren": 34,
+   "notbremsungen": 0,
+   "stauloeser": 445,
+   "umgeplant": 90,
+   "spurwechsel": 1237,
+   "hinaus": 474,
+   "herein": 568,
+   "eingeparkt": 1440,
+   "ausgeparkt": 1346,
+   "wartet_draussen": 0,
+   "schlimmste_knoten": [
+    {
+     "knoten": 1,
+     "x": 402,
+     "y": 30,
+     "regel": "ampel",
+     "wartesekunden": 24161,
+     "durch": 282
+    },
+    {
+     "knoten": 2,
+     "x": 660,
+     "y": 30,
+     "regel": "ampel",
+     "wartesekunden": 18491,
+     "durch": 294
+    },
+    {
+     "knoten": 154,
+     "x": 358,
+     "y": 471,
+     "regel": "rechts-vor-links",
+     "wartesekunden": 12089,
+     "durch": 62
+    },
+    {
+     "knoten": 0,
+     "x": 225,
+     "y": 30,
+     "regel": "ampel",
+     "wartesekunden": 11494,
+     "durch": 284
+    },
+    {
+     "knoten": 21,
+     "x": 669,
+     "y": 564,
+     "regel": "ampel",
+     "wartesekunden": 11323,
+     "durch": 258
+    },
+    {
+     "knoten": 27,
+     "x": 312,
+     "y": 582,
+     "regel": "ampel",
+     "wartesekunden": 9954,
+     "durch": 215
     }
    ],
    "dichte_je_km": 20,
-   "saat": 3,
-   "rechenzeit_s": 11.9,
-   "steht_am_ende_ueber_60s": 261,
+   "saat": 1,
+   "rechenzeit_s": 12.5,
+   "steht_am_ende_ueber_60s": 250,
    "zusammenstoss_orte": []
   }
  ]

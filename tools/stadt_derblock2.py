@@ -2,11 +2,11 @@
 # Regeln: docs/plan/kartenregeln.md (Fassung 4), strassenbau.md (Fassung 2), verbindungen-karte2.md (Abschnitt 9).
 # 1 Feld = 3 m, Karte 768 × 768 = 2.304 m. Norden ist oben (kleines y). Alle Namen sind Platzhalter.
 #
-# Grundlage ist die Lage von Karte 1 (tools/stadt_derblock.py, 512 Felder). Für Karte 2 werden die LAGEN mit 1,5 gestreckt;
+# Grundlage ist die Lage von Karte 1 (heute tools/stadt_derblock2_basis.py, 512 Felder; die Einstellung von Karte 1 selbst liegt eingefroren in alt/tools/stadt_derblock.py). Für Karte 2 werden die LAGEN mit 1,5 gestreckt;
 # BREITEN und GRÖSSEN (Kanal, Damm, Bahn, Blockraster, Bauten) bleiben in echten Maßen. Dadurch entstehen mehr Blöcke je Viertel
 # statt größerer Blöcke (Kartenregel K1). Darunter stehen die Ergänzungen und Änderungen für Karte 2 ausgeschrieben.
 import copy
-from stadt_derblock import CFG as ALT
+from stadt_derblock2_basis import CFG as ALT   # eigene Grundlage von Karte 2 (seit der Trennung am 13.11.; Karte 1 liegt in alt/)
 
 F = 1.5
 _PUNKTLISTEN = ('f', 'p', 'punkte', 'zentrum', 'markt')

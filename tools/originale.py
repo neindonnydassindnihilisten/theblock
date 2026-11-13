@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sammelt alle fal-Links aus art/**/urls.json -> docs/plan/originale.json und tools/originale-laden.sh (Arbeitsregel 12.11., 16:09)
+# Sammelt alle fal-Links aus art/**/urls.json und alt/art/**/urls.json -> docs/plan/originale.json und tools/originale-laden.sh (Arbeitsregel 12.11., 16:09)
 import json, glob, re, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 MUSTER = r'https://[a-z0-9.]*fal\.media/[^"\s\\)]+'
@@ -11,10 +11,12 @@ def lauf(o, pfad, f):
         for i, v in enumerate(o): lauf(v, pfad + [str(i)], f)
     elif isinstance(o, str):
         for u in re.findall(MUSTER, o): rows.append((f, '_'.join(pfad), u))
-for f in sorted(glob.glob('art/**/urls.json', recursive=True)):
-    try: lauf(json.load(open(f)), [], os.path.dirname(f))
+# seit der Trennung (13.11.) liegen die Bilder des alten Spiels in alt/art; im Ordner des Projektinhabers heißen sie weiter art/...
+_ohne = lambda f: f[4:] if f.startswith('alt/') else f
+for f in sorted(glob.glob('art/**/urls.json', recursive=True) + glob.glob('alt/art/**/urls.json', recursive=True), key=_ohne):
+    try: lauf(json.load(open(f)), [], os.path.dirname(_ohne(f)))
     except Exception:
-        for u in sorted(set(re.findall(MUSTER, open(f).read()))): rows.append((os.path.dirname(f), 'bild', u))
+        for u in sorted(set(re.findall(MUSTER, open(f).read()))): rows.append((os.path.dirname(_ohne(f)), 'bild', u))
 seen = set(); out = []
 for d, n, u in rows:
     if u in seen: continue

@@ -1,4 +1,6 @@
-# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:30)
+# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:30; nachgeführt 12:30 nach der Trennung)
+
+> **Seit 13.11., 12:30 sind Alt und Neu getrennt.** Alles, was hier **ALT** heißt, liegt eingefroren im Ordner `alt/` (Pfade wie `src/40-world` meinen jetzt `alt/src/40-world.js`). Die Spielideen daraus stehen in `erfahrungen.md`, die Preise in `daten/preise.json`. Aus `alt/` wird kein Code übernommen.
 
 Anlass (10:51): „Ich hätte gerne den Überblick, welche Systeme von uns neu und aktuell sind, und welche noch alt. Bevor wir anfangen alte System in die neue freshe Map einzubauen, sowie verkehr und npcs und alles andere wäre es wichtig, alles nochmal nachzuvollziehen um den Überblick zu haben.“
 
@@ -29,7 +31,8 @@ Es wurde **nichts gebaut**, nur nachgesehen. Geprüft: alle 40 Module des alten 
 | Belegung der Straßen nach Uhrzeit | **NEU ✔** | `art/karte2/belegung.json` | der Verkehr liest sie |
 | Figuren-Typen und Temperamente | **NEU ◐** | `daten/typen.json` (12.11.) | nur das Bild-Werkzeug `tools/prompt.py` liest sie; kein Spielsystem |
 | Bildplan | **NEU ◐** | `daten/bildplan.json` (12.11., vor dem Stil-Reset) | nicht geprüft, ob er noch gilt |
-| Preise, Löhne, Beute in D-Mark | **ALT** | `src/05-preise.js` | reine Tabelle, als Daten übernehmbar |
+| Preise, Löhne, Beute in D-Mark | **NEU ◐** herausgezogen | `daten/preise.json` (aus dem alten Spiel) | liegt bereit; kein System liest sie |
+| Tabellen des alten Spiels zum Nachschlagen | Erfahrung | `daten/erfahrung-altes-spiel.json` | Fahrwerte, Waffen, Ware, Heists, Schichten, Läden – nicht maßgeblich |
 | Fahrwerte, Waffen, Ware, Aufträge, Sprüche | **ALT** | im Code verteilt (`40-world`, `60-game`, `62-street`, `65-missions`) | müssen erst in Tabellen (Datenschicht, Phase 3) |
 | Sprüche-Tabelle (Excel, 482 Einträge) | gültig | `dist/The-Block-Sprueche-und-Designs.xlsx` | unabhängig vom Motor |
 | Datenschicht (alle Tabellen an einer Stelle, Prüfung beim Laden) | **–** | | Phase 3, nicht begonnen |
@@ -105,8 +108,8 @@ Es wurde **nichts gebaut**, nur nachgesehen. Geprüft: alle 40 Module des alten 
 ## 4. Was aus dem alten Spiel mitkommt – und was nicht
 | Kommt mit | Wie |
 |---|---|
-| Daten | Preise sofort; Fahrwerte, Waffen, Ware als Ausgangswerte, sobald es die Datenschicht gibt |
-| Regeln, die du am Spiel abgenommen hast | stehen in `CLAUDE.md` (Abschnitte 7b–7r) und werden je System in dessen Plan übernommen |
+| Daten | Preise liegen schon in `daten/preise.json`; Fahrwerte, Waffen, Ware als Ausgangswerte in `daten/erfahrung-altes-spiel.json` |
+| Spielideen und Regeln, die du am Spiel abgenommen hast | stehen jetzt in `erfahrungen.md` (je System, mit Kennzeichen Wunsch, Platzhalter, entfernt); Wortlaut in `alt/CLAUDE-alt.md` |
 | Messlatten | 44 Tests des alten Spiels zeigen, was ein System können muss (heute nicht gelaufen) |
 | Ideen und Abläufe | Taxi, Bus, Heists, Rennen, Läden von innen – als Vorlage für den Neubau |
 | **Kommt nicht mit** | **Warum** |
@@ -137,12 +140,12 @@ Fahren, Verkehr in der Welt und Passanten bleiben bis dahin, was sie sind: Grund
 ## 7. Stand der Docs
 | Gruppe | Docs |
 |---|---|
-| **Aktuell** (13.11.) | `arbeitsregeln`, `entscheidungen`, `systeme`, `systemcheck`, `fahrplan`, `bauzettel-*`, `karten-logbuch`, `stil`, `geschichte` |
+| **Aktuell** (13.11.) | `arbeitsregeln`, `entscheidungen`, `systeme`, `erfahrungen`, `systemcheck`, `fahrplan`, `bauzettel-*`, `karten-logbuch`, `stil`, `geschichte` |
 | **Heute nachgezogen** | `gesamtplan` (Fassung 3, nachgeführt), `verbindungen` (Abschnitt 9 neu), `weltaufbau`, `viertel`, `zaeune-durchgaenge` (Entwurf 13, Werk) |
 | **Gültig, älter, nicht neu geprüft** | `kartenregeln`, `strassenbau`, `verkehr`, `verbindungen-karte2`, `architektur`, `marken`, `vorbilder`, Studien (`re3`, `gta2`, `gameplay-recherche`), `art-direction-abgleich` |
 | **Plan für später, vom 11./12.11., nicht neu geprüft** | `bevoelkerung`, `npc-system`, `immobilien`, `bausystem`, `mehrspieler`, `ideen`, `typen` |
 | **Vor dem Stil-Reset, ruht** | `bildplan`, `prompts`, `bauauftrag`, `bildpipeline`, `sichten-animationen`, `charaktereditor`, `figuren`, `probe-strasse` |
-| **Archiv oder altes Spiel** | `baukasten2`, `der-block`, `the-block` (Übersicht vom 11.11.), `zusammenarbeit`, lange Abschnitte in `CLAUDE.md` |
+| **Altes Spiel, jetzt in `alt/docs/plan/`** | `baukasten2`, `der-block`, `the-block` (Übersicht vom 11.11.), `zusammenarbeit`; die alte Projektübersicht als `alt/CLAUDE-alt.md` |
 
 **Quellen-Register (13.11.):** Der Quellen-Check besteht für Verkehr, Karte und Weltaufbau. Für die ruhenden Systeme Charaktereditor und Probe-Straße schlägt er fehl (Quellen seit dem letzten Abgleich geändert) – vor dem Weiterbau dort abgleichen. Neu angelegt, noch nie abgeglichen: Fahren, Bevölkerung, Welt-Kit; der Check schlägt dort mit Absicht fehl, bis die Leseliste gelesen ist.
 

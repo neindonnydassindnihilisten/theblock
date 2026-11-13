@@ -1,9 +1,0 @@
-/* Ego-Sicht vor Ladenfronten (Tag und Nacht) und unter der Hochbahn */
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1300,height:800}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('file:///home/claude/theblock/dist/test.html');await p.waitForTimeout(800);await p.evaluate(()=>{__TB.Style.hasProfile=true});await p.click('#bPlay');await p.waitForTimeout(300);await p.keyboard.press('Enter');await p.waitForTimeout(2500);
-const L=await p.evaluate(()=>{const H=__TB.World.L.kiez.haus,out=[];for(const[k,v]of BK2.laeden){const[id,i,s]=k.split(',').map(Number),h=H[id],P=h.p,n=P.length;let a=P[i],bb=P[(i+1)%n];let nx=-(bb[1]-a[1]),ny=bb[0]-a[0];const l=Math.hypot(nx,ny);nx/=l;ny/=l;if(((a[0]+bb[0])/2-h.c[0])*nx+((a[1]+bb[1])/2-h.c[1])*ny<0){nx=-nx;ny=-ny}if((bb[0]-a[0])*ny+(bb[1]-a[1])*-nx<0){const t=a;a=bb;bb=t}const seg=Math.max(1,Math.round(l/1.05));out.push({v,x:a[0]+(bb[0]-a[0])*(s+.5)/seg,y:a[1]+(bb[1]-a[1])*(s+.5)/seg,nx,ny})}const r=__TB.World.L.kiez.rail;return{L:out,r}});
-await p.evaluate(()=>FP.toggle());await p.waitForTimeout(2500);
-let i=0;const shot=async(x,y,yaw,pitch,U)=>{await p.evaluate(([x,y,yaw,pitch,U])=>{const G=__TB.Game,P=G.player;P.x=x;P.y=y;G.wanted=0;G.clock=U;FP.yaw=yaw;FP.pitch=pitch},[x,y,yaw,pitch,U]);await p.waitForTimeout(2500);await p.screenshot({path:`test/ego-laden-${++i}.png`})};
-for(const U of[13,23])for(const q of L.L.filter(q=>['laden_waffen','laden_klinik','laden_kopier'].includes(q.v)))await shot(q.x+q.nx*2.6+q.ny*.8,q.y+q.ny*2.6-q.nx*.8,Math.atan2(-q.ny,-q.nx)+.25,.1,U);
-const r=L.r,mx=(r.a[0]+r.b[0])/2,my=(r.a[1]+r.b[1])/2,ya=Math.atan2(r.b[1]-r.a[1],r.b[0]-r.a[0]);await shot(mx,my,ya,.45,13);await shot(mx+10,my-12,ya+1.9,.2,13);
-console.log(errs.length?errs.slice(0,5):'no errors');await b.close()})();

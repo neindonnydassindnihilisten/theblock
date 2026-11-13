@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();
+await p.goto('file:///home/claude/theblock/alt/dist/test.html');await p.waitForTimeout(800);await p.evaluate(()=>{__TB.Style.hasProfile=true});await p.click('#bPlay');await p.waitForTimeout(300);await p.keyboard.press('Enter');await p.waitForTimeout(1500);
+console.log(JSON.stringify(await p.evaluate(()=>{const G=__TB.Game,W=__TB.World,L=W.L,P=G.player,out={};
+ for(const[n,x,y]of[['West',151,132],['Achse',270,144],['Wall',438,150]]){let zu=0;for(let d=-8;d<=8;d+=.5)for(let o=-2.5;o<=2.5;o+=.5)if(L.solidAt(x+o,y+d))zu++;out[n]={versperrt:zu};
+  P.x=x+.5;P.y=y+14;G.wanted=0;G.god=true;__TB.Render.baseZoom=20;__TB.Render.minZoom=18;__TB.Render.snap();G.paused=true;const seen=new Set(),side=new Map();for(let i=0;i<60*120;i++){G.step(1/60);for(const c of W.cars){if(!c.driver||c.driver.isPlayer||Math.abs(c.x-x)>6)continue;const sg=c.y>y?1:-1,o=side.get(c);if(o&&o!==sg&&Math.abs(c.y-y)<3)seen.add(c);side.set(c,sg)}}out[n].autos_durch=seen.size;G.paused=false;out[n].autos_nah=W.cars.filter(c=>Math.hypot(c.x-x,c.y-y)<25).length}
+ return out})));await b.close()})();

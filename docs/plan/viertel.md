@@ -103,7 +103,7 @@ Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die
 1. **Lage [K]:** 13 ha, 12–20 m über dem Strom, relativ zentral.
 2. **Hintergrund [K/E]:** altes Industriegelände, alles zerfallen außer dem Kesselhaus [K]. **[E]:** nach der Wende abgewickelt.
 3. **Soziale Struktur [K]:** niemand außer dem Spieler.
-4. **Architektur und Zustand [K]:** Kesselhaus um 1900 aus Backstein (seit Entwurf 13: Halle mit Satteldach, Flügel, Anbau, Turm), Schornstein 27 m. In der Karte stehen heute 9 lose Mauerstücke (0,7–2,6 m hoch) und ein Tor. **Entscheidung 13.11., 10:51: Die Mauer muss zu – das Kesselhaus hat sein eigenes ehemaliges Industriegelände, keine Tore.** Das ist eine Kartenänderung (Kartenrunde 2, Entwurf 14) und noch nicht gebaut.
+4. **Architektur und Zustand [K]:** Kesselhaus um 1900 aus Backstein (seit Entwurf 13: Halle mit Satteldach, Flügel, Anbau, Turm), Schornstein 27 m. In der Karte stehen heute 9 lose Mauerstücke (0,7–2,6 m hoch) und ein Tor. **Entscheidung 13.11., 10:51: Die Mauer muss zu – das Kesselhaus hat sein eigenes ehemaliges Industriegelände, keine Tore.** **Bestätigt 13.11., 11:11 und 11:22:** Die Mauer läuft um das ganze Werk-Gelände (13 ha) – das ist das Grundstück des Kesselhauses. Ein großes Tor in der Mitte der Straßenseite ist der einzige Eingang; die Zufahrt führt hindurch. Das ist eine Kartenänderung (Kartenrunde 2, Entwurf 14) und noch nicht gebaut.
 5. **Straßenbild [K]:** eine Zufahrt, alte Werkstraßen, Pfade.
 6. **Läden [K]:** keine.
 7. **Straßenmöbel [A]:** Werkslaternen ohne Licht, Gleisreste, Pförtnerhaus leer, altes Firmenschild.

@@ -2305,6 +2305,16 @@
 "url": "https://v3b.fal.media/files/b/0ab22f5e/7S8LH-QqymG0ersqVzH1x_Oss94Vvv.png"
 },
 {
+"ordner": "art/probe/karo",
+"name": "bilder_platte_a.png",
+"url": "https://v3b.fal.media/files/b/0ab23d50/s0F02pKd6Wn7wn_A0c-T4_us78foaq.png"
+},
+{
+"ordner": "art/probe/karo",
+"name": "bilder_platte_b.png",
+"url": "https://v3b.fal.media/files/b/0ab23d50/-EAARoAhGov07o2KyO57W_MPJr2oks.png"
+},
+{
 "ordner": "art/probe/strasse",
 "name": "bilder_kesselhaus.png",
 "url": "https://v3b.fal.media/files/b/0ab22d3c/_suuJiHAN7E0xabn7zySI_SVMYVAxM.png"
@@ -2523,5 +2533,80 @@
 "ordner": "art/ui",
 "name": "mix_b.png",
 "url": "https://v3b.fal.media/files/b/0ab1d4c0/IqZXLXsRFJBAG3xYEnnWF_MjvFYkqD.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_altbau.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/SI1wI8LZuGwt7_mz5hO2x_1x9FJaMd.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_kern.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/tx3gTzlk5ju38GiHiTalm_TWu4exxw.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_mitte.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/38ts0uLyyw6QNhzUfkKHY_WXIi2GR0.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_einfach.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/J45WA3zx_s7uijxQuDb0q_7BZM3F90.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_halle.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/SBXKkpTbB50mfTqv_fB6I_zos11HOP.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_f_platte.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/QCg75ubWApJhGK5VuO1PE_NPbR8aMu.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_d_ziegel.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/c2PGVqDwYkVHzvbid440Y_xPJtm8Vw.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_d_flach.png",
+"url": "https://v3b.fal.media/files/b/0ab23e61/SJxrUn2rPI8AFbIBdPP0p_jEzNSnjE.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_asphalt.png",
+"url": "https://v3b.fal.media/files/b/0ab23e64/T_rQWmByvHZYfkrbPhFVT_Y7Eu1Kc2.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_gehweg.png",
+"url": "https://v3b.fal.media/files/b/0ab23e64/ArWgVO4JzlOohqDftnyMh_P2LkoXMK.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_wiese.png",
+"url": "https://v3b.fal.media/files/b/0ab23e64/KOd3LI6ALzIcoF01JyvdQ_kTxxRZNs.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_hof.png",
+"url": "https://v3b.fal.media/files/b/0ab23e63/PkKXBWCHhzpAZ66rXzhbG_pitwGQRv.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_wasser.png",
+"url": "https://v3b.fal.media/files/b/0ab23e63/760ksUc3I65xCctYwZVap_Qf4jTo6b.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_b_sand.png",
+"url": "https://v3b.fal.media/files/b/0ab23e64/95vn1DgcxAghtPf4_e8CX_gpamUozd.png"
+},
+{
+"ordner": "art/welt/kit",
+"name": "bilder_w_beton.png",
+"url": "https://v3b.fal.media/files/b/0ab23e64/5Yf1dsXF3v9nUx3t6yddp_qvmjdZZ9.png"
 }
 ]

@@ -362,7 +362,7 @@ for v, f in (('v', 'gehen_vorn'), ('s', 'gehen_seite'), ('h', 'gehen_hinten')):
         if v == 's': ax -= 0.04
         big = im.resize((im.width * 2, im.height * 2), Image.LANCZOS); GEH[v].append([tex('geh_%s%d' % (v, k), big), round(im.width * mpp, 3), round(im.height * mpp, 3), round(ax, 3)])
 print('Gehphasen:', {k: len(v) for k, v in GEH.items()})
-hand = Image.open('art/fp/out/kippe.webp').convert('RGBA'); b_ = io.BytesIO(); hand.save(b_, 'WEBP', quality=88); HAND = 'data:image/webp;base64,' + base64.b64encode(b_.getvalue()).decode()
+hand = Image.open('art/probe/ego/hand_kippe_alt.webp').convert('RGBA'); b_ = io.BytesIO(); hand.save(b_, 'WEBP', quality=88); HAND = 'data:image/webp;base64,' + base64.b64encode(b_.getvalue()).decode()
 def steh(fx, seite, quer, kurs, nme):
     x = (fx - X0) * M; return [round(x, 2), round(zc(x) + (vz(34) if seite < 0 else vz(466)) + quer, 2), kurs, nme]
 NPC = [steh(331.5, 1, 0.6, 0.3, 'dicke_frau'), steh(332.6, -1, 0.3, 2.6, 'goldkette'), steh(293.2, 1, 0.2, 5.2, 'goldkette'), steh(300.5, -1, 0.5, 2.2, 'dicke_frau'), steh(355.5, 1, 0.5, 4.2, 'dicke_frau')]

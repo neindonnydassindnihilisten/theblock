@@ -13,7 +13,8 @@
     "docs/plan/verkehr.md",
     "docs/plan/strassenbau.md",
     "docs/plan/verbindungen-karte2.md",
-    "docs/plan/vorbilder.md"
+    "docs/plan/vorbilder.md",
+    "docs/plan/erfahrungen.md"
    ],
    "stand": {
     "docs/plan/re3-studie.md": "558573ab09e1",
@@ -21,7 +22,8 @@
     "docs/plan/verkehr.md": "f35b884e17fc",
     "docs/plan/strassenbau.md": "e655c14f4581",
     "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
-    "docs/plan/vorbilder.md": "4734ae08cf4d"
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/erfahrungen.md": "5b1835a27ae6"
    },
    "abgeglichen": "2026-11-13"
   },
@@ -87,15 +89,17 @@
     "docs/plan/architektur.md",
     "docs/plan/verbindungen-karte2.md",
     "docs/plan/probe-strasse.md",
-    "docs/plan/viertel.md"
+    "docs/plan/viertel.md",
+    "docs/plan/erfahrungen.md"
    ],
    "stand": {
     "docs/plan/bauzettel-rohbau.md": "26e06894d02c",
-    "docs/plan/kartenregeln.md": "2e4a276efd90",
+    "docs/plan/kartenregeln.md": "ca2f5971e8ce",
     "docs/plan/architektur.md": "e0a718c00aad",
     "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
     "docs/plan/probe-strasse.md": "9f917964a1b5",
-    "docs/plan/viertel.md": "97d4ae732035"
+    "docs/plan/viertel.md": "c9d0b17ba6d0",
+    "docs/plan/erfahrungen.md": "5b1835a27ae6"
    },
    "abgeglichen": "2026-11-13"
   },
@@ -107,7 +111,8 @@
     "docs/plan/gta2-studie.md",
     "docs/plan/verkehr.md",
     "docs/plan/verbindungen.md",
-    "docs/plan/vorbilder.md"
+    "docs/plan/vorbilder.md",
+    "docs/plan/erfahrungen.md"
    ],
    "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis die Leseliste gelesen, das Register nachgezogen und der Abschnitt im Doc geschrieben ist. Fahren läuft bisher nur als Grundform (bauzettel-nacht.md 4)."
   },
@@ -122,7 +127,8 @@
     "docs/plan/typen.md",
     "docs/plan/verbindungen.md",
     "docs/plan/verbindungen-karte2.md",
-    "docs/plan/vorbilder.md"
+    "docs/plan/vorbilder.md",
+    "docs/plan/erfahrungen.md"
    ],
    "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis gelesen ist. Passanten laufen bisher nur als Platzhalter (bauzettel-nacht.md 6)."
   },
@@ -135,7 +141,8 @@
     "docs/plan/architektur.md",
     "docs/plan/marken.md",
     "docs/plan/viertel.md",
-    "docs/plan/weltaufbau.md"
+    "docs/plan/weltaufbau.md",
+    "docs/plan/erfahrungen.md"
    ],
    "hinweis": "angelegt 13.11.; noch nie abgeglichen. Das Welt-Kit entstand in der Nacht ohne Quellen-Abgleich. Vor weiteren Fassaden, Läden oder Einzelstücken abgleichen."
   }
@@ -1038,6 +1045,69 @@
    "wohin": "Kartenrunde 2 (Entwurf 14), danach Welt liest die Karte",
    "systeme": [
     "weltaufbau"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-V1",
+   "quelle": "erfahrungen.md 4 (Taxi)",
+   "inhalt": "Taxi: etwa 38 % frei im Verkehr; Auswahl nach Fahrstrecke statt Luftlinie; Fortschritt an der Bewegung messen",
+   "wohin": "Verkehr, Aufträge je Auto (Taxi)",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-V2",
+   "quelle": "erfahrungen.md 4 (Bus, Hochbahn, Ampeln)",
+   "inhalt": "Bus als echte Linie mit Mitfahren; Hochbahn mit Halt und Fahrgästen; Polizei im Einsatz und Spieler halten nicht an Ampeln",
+   "wohin": "Verkehr, Bus und Bahn",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-V3",
+   "quelle": "erfahrungen.md 3 (Fahren)",
+   "inhalt": "Gänge R, 1, 2, 3; Nitro nur in manchen Autos; Tempo je Wagen deutlich gestaffelt; Innenraum zum Umschauen",
+   "wohin": "Fahren",
+   "systeme": [
+    "verkehr",
+    "fahren"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-W1",
+   "quelle": "erfahrungen.md 14 und 20",
+   "inhalt": "Der Ort entscheidet, wo Dinge stehen (Tabelle); Müll und Boden nach Schicht und Viertel; zu viel Deko stört",
+   "wohin": "Welt: Regeln für Objekte und Grün",
+   "systeme": [
+    "weltaufbau",
+    "weltkit"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-W2",
+   "quelle": "erfahrungen.md 14",
+   "inhalt": "Fensterlicht nie nach Raster raten – nur aus gemalten Nachtfassungen oder markierten Fenstern",
+   "wohin": "Welt: Uhrzeit und Licht",
+   "systeme": [
+    "weltaufbau",
+    "weltkit"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "E-B1",
+   "quelle": "erfahrungen.md 13",
+   "inhalt": "Passanten mit Eigenheiten (eilig, normal, gemütlich; ein Drittel tut etwas); Orte nach Uhrzeit belebt; große Flächen brauchen feste Sammelpunkte",
+   "wohin": "Bevölkerung",
+   "systeme": [
+    "bevoelkerung"
    ],
    "status": "offen"
   }

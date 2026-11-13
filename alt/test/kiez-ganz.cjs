@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:1300}});p.on('pageerror',e=>console.log(e.message));
+await p.goto('file:///home/claude/theblock/alt/dist/test.html');await p.waitForTimeout(800);await p.evaluate(()=>{__TB.Style.hasProfile=true});await p.click('#bPlay');await p.waitForTimeout(300);await p.keyboard.press('Enter');await p.waitForTimeout(2500);
+const [x0,y0,n]=(process.env.R||'0,0,192').split(',').map(Number);
+await p.evaluate(([x0,y0,n,process_h])=>{const TS=__TS,W=__TB.World,c=document.createElement('canvas');c.width=c.height=n*TS;const g=c.getContext('2d');Kiezboden.bake(g,W,x0,y0,n);if(!process_h){const px=(x)=>(x-x0)*TS,py=(y)=>(y-y0)*TS;Kiezhaus.draw(g,px,py,TS,0,{cx:x0+n/2,cy:y0+n/2,hw:n,hh:n});g.setTransform(1,0,0,1,0,0)}const o=document.createElement('canvas');o.width=o.height=1300;o.getContext('2d').drawImage(c,0,0,1300,1300);o.style.cssText='position:fixed;left:0;top:0;z-index:99999';document.body.appendChild(o)},[x0,y0,n,!!process.env.OHNE]);
+await p.screenshot({path:process.env.OUT||'test/kiez-ganz.png'});await b.close()})();

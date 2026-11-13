@@ -1,0 +1,7 @@
+/* Der Block: Start, Bericht der Karte, Bilder an Orten. AT="x,y;x,y" ZOOM=.. UHR=.. KARTE=1 */
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1300,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n')[1]));
+await p.goto('file:///home/claude/theblock/alt/dist/test.html');await p.waitForTimeout(800);await p.evaluate(()=>{__TB.Style.hasProfile=true});await p.click('#bPlay');await p.waitForTimeout(300);await p.keyboard.press('Enter');await p.waitForTimeout(1500);
+console.log(JSON.stringify(await p.evaluate(()=>({name:__TB.World.L.name,w:__TB.World.L.w,karte:Karte.bericht(),autos:__TB.World.cars.length,leute:__TB.World.peds.length,ort:Karte.ortsname(__TB.Game.player.x,__TB.Game.player.y)}))));
+const Z=+(process.env.ZOOM||26),spots=(process.env.AT||'290,205').split(';').map(s=>s.split(',').map(Number));let i=0;
+for(const[x,y]of spots){await p.evaluate(([x,y,Z,U,K])=>{Karte.sicht=!!K;const G=__TB.Game,P=G.player;P.x=x+.5;P.y=y+.5;G.wanted=0;G.clock=U;__TB.Render.baseZoom=Z;__TB.Render.minZoom=Z*.9;__TB.Render.snap()},[x,y,Z,+(process.env.UHR||13),process.env.KARTE||0]);await p.waitForTimeout(+(process.env.WAIT||3500));await p.screenshot({path:`test/block-${++i}.png`})}
+console.log(errs.length?errs.slice(0,6):'no errors');await b.close()})();

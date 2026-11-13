@@ -22,7 +22,7 @@ Ein Preset liegt in presets/<name>/ und enthält:
 Jedes save/lock/load schreibt eine Zeile ins Karten-Logbuch docs/plan/karten-logbuch.md.
 
 'load' sichert die Karte, die gerade im Spiel liegt, vorher selbst als Preset '_vorher'.
-Danach 'node build.mjs', damit das Spiel die Karte bekommt.
+Danach die Welt neu bauen (python3 tools/welt_bau.py), damit das Spiel die Karte bekommt.
 """
 import sys, os, json, hashlib, shutil, datetime, glob, re
 
@@ -369,7 +369,7 @@ def cmd_load(n, mit_generator=False):
     k = meta['kennzahlen']
     print('Eingesetzt: %s  (%s, %s×%s Felder, %s Gebäude)%s' % (n, k['stadt'], k['felder'][0], k['felder'][1], k['gebaeude'],
                                                              ' samt Generator' if mit_generator else ''))
-    print('Jetzt: node build.mjs')
+    print('Jetzt: python3 tools/welt_bau.py (und KIT=1 python3 tools/welt_bau.py)')
 
 
 def cmd_diff(a, b):

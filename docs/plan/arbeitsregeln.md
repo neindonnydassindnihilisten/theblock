@@ -153,3 +153,14 @@ Vor jeder Antwort, jedem Vorschlag und jedem Schritt prüft Claude sich selbst:
 - **Animation und Mechanik trennen:** Bewegungen und Bilder sind das eine; Spielregeln dazu (Höhen, Fitness, Puste, Verstecken) werden einzeln besprochen und erst dann gebaut.
 - Ausnahmen wie bisher: gemeldete Fehler beheben, Doku nachziehen, Fragen beantworten.
 - Anlass: In der Runde 16:51 wurden ohne Rückfrage Sprung- und Sturzregeln, Puste, Baumklettern mit „versteckt" und das Ausblenden der Ego-Hand eingebaut.
+
+## Nachtrag 13.11.2026, 11:22 – Alt und Neu sind getrennt
+
+Entscheidung des Projektinhabers: „Alles alte ist Erfahrung, auf die man sich beziehen kann“; die Systeme werden für den neuen Motor neu gebaut; „nochmal frisch anfangen“. Und: „die Ideen für das Gameplay und System sind wichtig, damit wir später drauf aufbauen können“.
+
+1. **`alt/` ist eingefroren.** Dort liegt das alte Spiel mit Code, Bildern, Tests, Werkzeugen, Docs und Karte 1. Nichts darin wird geändert; der Abnahme-Check prüft das gegen die git-Marke `alt-getrennt-1113`.
+2. **Kein Code aus `alt/` ins neue Spiel**, und keine Datei der neuen Seite verweist dorthin (der Abnahme-Check prüft es). Ausnahme: `tools/originale.py` liest die Bild-Links der alten Bilder mit, damit die Liste der Originale vollständig bleibt.
+3. **Vor dem Bauzettel jedes Systems den passenden Abschnitt in `erfahrungen.md` lesen** und im Bauzettel sagen, was von dort übernommen, geändert oder gestrichen wird. `erfahrungen.md` steht in den Leselisten des Quellen-Registers.
+4. **Daten statt Code:** Was an Zahlen mitkommt, liegt in `daten/` (`preise.json`, `erfahrung-altes-spiel.json`). Die alten Tabellen sind Erfahrungswerte, nicht maßgeblich; was gilt, entscheidet der Plan des neuen Systems.
+5. **Grundformen der Nacht zum 13.11.** (Fahren, Verkehr in der Welt, Passanten) werden beim richtigen Bau ersetzt, nicht erweitert.
+6. Fehlerliste, neu: **F24 – Liste der Originale nicht nachgezogen.** Nach dem Erzeugen der 17 Bilder der Nacht (Karo-Probe, Welt-Kit) lief `tools/originale.py` nicht; das Lade-Skript beim Projektinhaber kannte sie deshalb nicht, obwohl ans Sichern erinnert wurde. Gefunden beim Vergleich vor und nach der Trennung. Regel: nach jedem fal-Lauf sofort `python3 tools/originale.py` und die neue Lade-Datei schicken.

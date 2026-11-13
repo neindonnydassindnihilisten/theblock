@@ -22,11 +22,18 @@
     "PASST NICHT"
    ]
   },
-  "Karte 1 unverändert": {
+  "Altes Spiel eingefroren (alt/ unverändert seit der Trennung)": {
    "art": "befehl",
-   "befehl": "sh tools/_k1gleich.sh",
+   "befehl": "git diff --quiet alt-getrennt-1113 -- alt/src alt/build.mjs alt/art alt/tools alt/CLAUDE-alt.md && [ -z \"$(git status --porcelain alt/src alt/build.mjs alt/art alt/tools)\" ] && echo \"alt unverändert\" || echo \"alt GEÄNDERT\"",
    "erwartet": [
-    "gleich dem gesperrten Preset"
+    "alt unverändert"
+   ]
+  },
+  "Neue Seite hängt nicht am alten Spiel": {
+   "art": "befehl",
+   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py ; echo ENDE",
+   "erwartet": [
+    "^ENDE"
    ]
   },
   "Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten)": {
@@ -5832,13 +5839,72 @@
      "nr": 1,
      "text": "Alt von Neu trennen nach den sechs Schritten (Stand markieren, Erfahrungen und Preise herausziehen, Altes nach alt/ und baubar, neue kurze Projektübersicht, Abhängigkeiten lösen, prüfen)",
      "status": "offen",
-     "pruefung": []
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "alt/LIESMICH.md",
+       "enthaelt": [
+        "eingefroren am 13.11.2026"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "neu gefasst am 13.11.2026 nach der Trennung",
+        "## 3. Alt und Neu"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/stadt_derblock2_basis.py",
+       "enthaelt": [
+        "GRUNDLAGE VON KARTE 2"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "git tag -l vor-trennung-1113 alt-getrennt-1113 | tr '\\n' ' '",
+       "erwartet": [
+        "alt-getrennt-1113 vor-trennung-1113"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "cp art/karte2/block.json /tmp/tb_block_vor.json && python3 tools/stadtgen.py derblock2 >/dev/null 2>&1 && cmp art/karte2/block.json /tmp/tb_block_vor.json && cmp art/karte2/block.json presets/der-block-v82-entwurf13/karte/block.json && echo KARTE-BYTE-GLEICH",
+       "erwartet": [
+        "KARTE-BYTE-GLEICH"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "KIT=1 python3 tools/welt_bau.py >/dev/null 2>&1; python3 tools/welt_bau.py >/dev/null 2>&1; md5sum dist/der-block-welt.html dist/der-block-rohbau.html | cut -c1-32 | tr '\\n' ' '",
+       "erwartet": [
+        "d7b316afb6c0f2501e69b8050d5665ac c995e1e7c45323954501114b9f3ecd5d"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "(cd alt && node build.mjs >/dev/null 2>&1; md5sum dist/the-block.html | cut -c1-32)",
+       "erwartet": [
+        "36a305f9b501190162dab637f1943718"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Figur, Charaktereditor, Probe-Straße bleiben auf der neuen Seite als ruhend",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls tools/probe_strasse.py tools/editor_seite.py tools/glieder.py dist/probe-strasse.html dist/editor-probe.html art/probe/glieder/atlas.png | wc -l",
+       "erwartet": [
+        "^6"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -5849,14 +5915,57 @@
     {
      "nr": 4,
      "text": "Mauer: Lesart bestätigt (ganzes Werk-Gelände, ein großes Tor in der Mitte)",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kartenregeln.md",
+       "enthaelt": [
+        "Bestätigt 13.11., 11:11 und 11:22"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-welt-liest-karte.md",
+       "enthaelt": [
+        "**Bestätigt 11:22:**"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "Wichtig: die ganzen Gameplay-Ideen und System-Ideen nicht vergessen, damit später darauf aufgebaut werden kann",
-     "status": "offen",
-     "pruefung": []
+     "status": "teilweise",
+     "fehlt": "erfahrungen.md hat 22 Abschnitte aus der alten Projektübersicht (Abschnitte 1 bis 8 ganz gelesen), der Doku des Kollegen und den Tabellen des Codes; dazu preise.json und erfahrung-altes-spiel.json. Nicht Zeile für Zeile gegen den alten Code geprüft; die Teile der alten Übersicht zur Bildtechnik (ab 7s) nur überflogen; die Übergabe-Doku an den Kollegen nicht gelesen. Der Projektinhaber sollte gegenlesen, ob ihm eine Idee fehlt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/erfahrungen.md",
+       "enthaelt": [
+        "## 3. Autos und Fahren",
+        "## 10. Straße: Ware, Rauchen, Finden",
+        "## 12. Aufträge und Aktivitäten",
+        "## 19. Bewusst herausgenommen",
+        "## 20. Lehren, die für jedes neue System gelten",
+        "## 21. Offene Wünsche aus der alten Zeit"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;p=json.load(open('daten/preise.json'))['preise'];t=json.load(open('daten/erfahrung-altes-spiel.json'))['tabellen'];print(len(p),len(t),len(t['CARS']),len(t['WEAPONS']),len(t['WARE']))\"",
+       "erwartet": [
+        "^51 22 17 19 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Vor dem Bauzettel jedes Systems den passenden Abschnitt in `erfahrungen.md` lesen"
+       ]
+      }
+     ]
     }
    ]
   }
