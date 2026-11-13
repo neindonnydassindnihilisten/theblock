@@ -1,16 +1,12 @@
-# Abnahme-Bericht 2026-11-13-1705 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-1921 (13.11.2026)
 
-Auftrag im Wortlaut: „Los"
+Auftrag im Wortlaut: „Sehr gut, trag das als regeln ein alles"
 
-**4 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Boden formen, Lieferung 1: feines Gelände, Straßen nach Profil (quer waagerecht), Böschungen und Stützmauern | ✔ erfüllt | (D) Brückenplatten: Stufe zwischen Boden und Platte an Anfang und Ende; tools/welt_gelaende.py vorhanden und belegt |
-| 2 | Brücken in voller Breite mit Geländer; jede Straße, die hoch über dem Gelände liegt, wird Brücke (Ring im Osten); keine Stufe an Brückenenden | ✔ erfüllt | 0 von 13 Vergleichen FALSCH; Bild: /tmp/sturz-probe.png |
-| 3 | Wallstraße, Westachse (Unterführungen) und Bahnbrücke über der Westachse (lichte Höhe 4,7 m) | ✔ erfüllt | K5  Brückenplatte über die ganze Breite von Fahrbahn und Gehweg            0 von 2161 Querproben fallen neben die Platte |
-| 4 | Kleinigkeiten der Karte: 3 versperrte Eingänge, 1 Haus auf dem Gehweg, 1 Übergang | ◐ teilweise | Zwei der drei Punkte waren keine Fehler (Messfehler der Prüfung P5a, berichtigt; Gehwegfarbe unter einem Haus, unsichtbar). Offen: 1 Übergang endet auf der Fahrbahn – braucht eine Kartenrunde |
-| 5 | Nach dem Bau alle Prüfungen, Liste vorher/nachher, Bildrunde | ✔ erfüllt | art/welt/pruef/bildrunde/boden-formen-1/vergleich-1.jpg vorhanden und belegt; docs/plan/bauzettel-boden-formen.md vorhanden und belegt; docs/plan/pruefungen.md vorhanden und belegt |
+| 1 | Die vorgeschlagenen Regeln eintragen: Schnellprüfung bei kleinen Fehlern, Sammellauf und Bildrunde am Ende einer Lieferung, Autoläufe nur bei Bewegung/Kollision, Doku knapp, erst durchdenken dann ändern | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; CLAUDE.md vorhanden und belegt; tools/welt_schnell.sh vorhanden und belegt; docs/plan/pruefungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

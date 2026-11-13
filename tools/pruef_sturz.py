@@ -24,7 +24,7 @@ def am_gelaender(x0, z0, x1, z1):
         if 0 <= j < GEL_R.shape[0] and 0 <= i < GEL_R.shape[1] and GEL_R[j, i]: return True
     return False
 n = int(W.WX / S); m = int(W.WZ / S); xs = (np.arange(n) + .5) * S; zs = (np.arange(m) + .5) * S; X, Z = np.meshgrid(xs, zs)
-B_, G_, DK, T_ = W.boden(X.ravel(), Z.ravel()); G_ = G_.reshape(m, n); DK = DK.reshape(m, n); T_ = T_.reshape(m, n)
+B_, G_, DK, T_ = W.boden(X.ravel(), Z.ravel()); B_ = B_.reshape(m, n); G_ = G_.reshape(m, n); DK = DK.reshape(m, n); T_ = T_.reshape(m, n)
 frei = (T_ != 4) & ~W.gesperrt(X, Z) & (X > .38) & (Z > .38)
 FEST = np.isin(T_, (1, 2, 8, 9, 14, 20)) & np.isnan(DK)          # befestigt: Fahrbahn, Gehweg, Hof/Platz, Brücke, Sand (Plätze); 20 = Parkplatz (nur Bodenkarte)
 # Bodenebene: Wo eine Platte über dem Punkt liegt (DK), steht man auf der Platte; der Boden darunter ist Gelände unter der Brücke, keine Straße
@@ -47,13 +47,24 @@ for dj, di in ((0, 1), (1, 0)):
         oj, oi = (0, 0) if p is a else (dj, di); qj, qi = (dj, di) if p is a else (0, 0)
         for art, maske in (('C', c), ('D', dr), ('B', s_)):
             for j, i in zip(*np.nonzero(maske)): fund.append((art, j + oj, i + oi, j + qj, i + qi, float(dd[j, i])))
+# G Buckel oder Kante (Auftrag 13.11., 18:22: „Brücke Richtung Osten hat am Anfang einen Bump“): ein Schritt, der sich vom Gefälle davor und danach abhebt –
+# also kein gleichmäßiger Hang, sondern ein Sprung. Auf der Höhe, auf der man geht (mit Platte), über Straßen und Platten, Raster 1,5 m.
+ging = frei & (np.isin(T_, (1, 2, 9)) | ~np.isnan(DK))
+for ax in (0, 1):
+    d1 = np.diff(B_, axis=ax)                                                  # Höhenschritt zwischen Nachbarn
+    if ax == 0: vor, mit, nach = d1[:-2, :], d1[1:-1, :], d1[2:, :]; ok_ = ging[1:-2, :] & ging[2:-1, :] & ging[:-3, :] & ging[3:, :]
+    else: vor, mit, nach = d1[:, :-2], d1[:, 1:-1], d1[:, 2:]; ok_ = ging[:, 1:-2] & ging[:, 2:-1] & ging[:, :-3] & ging[:, 3:]
+    sprung = np.abs(mit - (vor + nach) / 2)
+    for j, i in zip(*np.nonzero(ok_ & (sprung > .15) & (sprung <= 3.0))):
+        jj, ii = (j + 1, i) if ax == 0 else (j, i + 1); j2, i2 = (jj + 1, ii) if ax == 0 else (jj, ii + 1)
+        fund.append(('G', jj, ii, j2, i2, float(sprung[j, i])))
 # Wände zwischen zwei Punkten prüfen (dünne Mauern liegen zwischen den Rasterpunkten)
 fund = [f for f in fund if kein_hindernis(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]) and not (f[0] == 'D' and am_gelaender(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]))] if len(fund) < 400000 else fund
 NAMEN = dict(A='Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)', B='Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)', F='Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)', C='Brückenplatte endet mitten auf der Straße',
-             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)')
+             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)', G='Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)')
 erg = {}
 print('Sturzkarte: %s · Raster %.1f m · %d begehbare Punkte' % (DATEI, S, int(frei.sum())))
-for art in 'ABFCDE':
+for art in 'ABFCDEG':
     F = [f for f in fund if f[0] == art]; M = np.zeros((m, n), bool)
     for f in F: M[f[1], f[2]] = True
     lab, k = ndi.label(M, structure=np.ones((3, 3)))
@@ -64,18 +75,18 @@ for art in 'ABFCDE':
         dmax = max(f[5] for f in F if jj.start <= f[1] < jj.stop and ii.start <= f[2] < ii.stop)
         stellen.append(dict(feld=[round((ii.start + ii.stop) / 2 * S / W.FM), round((jj.start + jj.stop) / 2 * S / W.FM)], punkte=cnt, max_m=round(dmax, 1), laenge_m=round(max(jj.stop - jj.start, ii.stop - ii.start) * S)))
     stellen.sort(key=lambda s: -s['punkte'] * s['max_m'])
-    erg[art] = dict(was=NAMEN[art], paare=len(F), stellen=len(stellen), liste=stellen[:40])
+    erg[art] = dict(was=NAMEN[art], paare=len(F), stellen=len(stellen), liste=stellen)
     print('%s  %-72s %6d Schritte an %4d Stellen' % (art, NAMEN[art], len(F), len(stellen)))
     for s in stellen[:6]: print('       Feld %4d,%-4d  %4d Punkte, %4.0f m lang, bis %.1f m' % (s['feld'][0], s['feld'][1], s['punkte'], s['laenge_m'], s['max_m']))
 json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open('art/karte2/pruef-sturz.json', 'w'), ensure_ascii=False, indent=1)
 # Übersichtsbild: Karte grau, Funde farbig
 from PIL import Image, ImageDraw
 im = np.full((m, n, 3), 236, np.uint8); im[STRASSE] = (200, 200, 200); im[T_ == 4] = (190, 210, 230); im[W.gesperrt(X, Z) & (T_ != 4)] = (150, 140, 135)
-FARBE = dict(A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
-for art in 'EFDBCA':
+FARBE = dict(A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), G=(255, 0, 160), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
+for art in 'EFDBGCA':
     for f in fund:
         if f[0] == art: im[f[1], f[2]] = FARBE[art]
 bild = Image.fromarray(im); bild = bild.resize((n // 1, m // 1)); dr = ImageDraw.Draw(bild)
-for k_, art in enumerate('ABFCDE'):
+for k_, art in enumerate('ABFCDEG'):
     dr.rectangle([10, 10 + k_ * 18, 24, 24 + k_ * 18], fill=FARBE[art]); dr.text((30, 11 + k_ * 18), art + ' ' + NAMEN[art], fill=(0, 0, 0))
 os.makedirs(os.path.dirname(BILD), exist_ok=True); bild.save(BILD); print('Bild:', BILD)

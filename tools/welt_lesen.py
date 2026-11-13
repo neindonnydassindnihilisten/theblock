@@ -47,15 +47,20 @@ class Welt:
             sel = (x >= P[:, 0].min() - hw) & (x <= P[:, 0].max() + hw) & (z >= P[:, 1].min() - hw) & (z <= P[:, 1].max() + hw)
             if not sel.any(): continue
             xs, zs = x[sel], z[sel]; bds, bys = bd[sel], by[sel]
+            hf = b.get('h'); ist = lambda q: 0 <= q < len(P) - 1 and (not hf or (hf[q] and hf[q + 1]))
+            nd = np.full(xs.shape, np.inf); ny = np.full(xs.shape, np.nan); nok = np.zeros(xs.shape, bool)
             for k in range(len(P) - 1):
+                if not ist(k): continue                              # nur wo eine Platte liegt (wie im Motor)
                 a, c = P[k], P[k + 1]; dx, dz = c[0] - a[0], c[1] - a[1]; l = dx * dx + dz * dz or 1
-                t = np.clip(((xs - a[0]) * dx + (zs - a[1]) * dz) / l, 0, 1); d = (a[0] + t * dx - xs) ** 2 + (a[1] + t * dz - zs) ** 2
-                m = (d < hw * hw) & (d < bds); bds = np.where(m, d, bds); bys = np.where(m, a[2] + t * (c[2] - a[2]), bys)
+                t0 = ((xs - a[0]) * dx + (zs - a[1]) * dz) / l; t = np.clip(t0, 0, 1); d = (a[0] + t * dx - xs) ** 2 + (a[1] + t * dz - zs) ** 2
+                m = d < nd; nd = np.where(m, d, nd); ny = np.where(m, a[2] + t * (c[2] - a[2]), ny)
+                nok = np.where(m, ~(((t0 < 0) & (not ist(k - 1))) | ((t0 > 1) & (not ist(k + 1)))), nok)   # hinter einem freien Plattenende: keine Platte
+            m = nok & (nd < hw * hw) & (nd < bds); bds = np.where(m, nd, bds); bys = np.where(m, ny, bys)
             bd[sel] = bds; by[sel] = bys
         return by
     def boden(self, x, z):
         g = self.hoehe(x, z); t = self.feldtyp(x, z); d = self.deck(x, z)
-        auf = ~np.isnan(d) & (d > g + .3)          # wie bodenY im Motor (seit 13.11. ohne Bedingung an die Feldart)
+        auf = ~np.isnan(d) & (d > g - .02)          # wie bodenY im Motor (seit 13.11., 18:22: Platte, sobald sie nicht unter dem Boden liegt)
         return np.where(auf, d, g), g, np.where(auf, d, np.nan), t
     def sperrraster(self, schritt=.5, r=.38):
         """Raster (schritt m) der Stellen, an denen blockiert(x,z,r) wahr ist: Körper mit Kollision, um r vergrößert; Türme."""

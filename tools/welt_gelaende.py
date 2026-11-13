@@ -75,7 +75,16 @@ def formen(B, roh, M):
             dx, dz = x1 - x0, z1 - z0; l2 = dx * dx + dz * dz or 1; t_roh = ((cx - x0) * dx + (cz - z0) * dz) / l2; t = np.clip(t_roh, 0, 1)
             d = np.hypot(x0 + t * dx - cx, z0 + t * dz - cz); y = y0 + t * (y1 - y0)
             m = (d <= hb + .75 * M - .01) & (d < dbest[j0:j1, i0:i1]) & (T[j0:j1, i0:i1] != 4)
-            if hoch[max(0, j - 8):j + 10].any(): m &= (t_roh >= 0) & (t_roh <= 1)   # nahe einer Platte: nicht über die Stückenden hinaus (sonst liegt unter dem Brückenanfang ein Damm auf der Höhe von davor)
+            if hoch[max(0, j - 8):j + 10].any():                          # nahe einer Platte: nicht über die Stückenden hinaus (sonst liegt unter dem Brückenanfang ein Damm auf der Höhe von davor)
+                ue = M / math.sqrt(l2)                                       # ... außer am hohen Ende eines Übergangsstücks: ein Feld weiter, auf der Höhe des Plattenendes (Widerlager; sonst Mulde zwischen Plattenende und Straße, 13.11., 18:30)
+                lo = -ue if (hoch[j] and not hoch[j + 1]) else 0; hi = 1 + ue if (hoch[j + 1] and not hoch[j]) else 1
+                m &= (t_roh >= lo) & (t_roh <= hi)
+                # dort die Höhe der Platte selbst (ihr Gefälle weiter), nicht die des Plattenendes – sonst ragt der Boden an geneigten Brücken über die Platte (K6, 13.11., 18:40)
+                L = math.sqrt(l2)
+                if lo < 0 and j > 0:
+                    lp = math.hypot(x0 - pts[j - 1][0], z0 - pts[j - 1][1]) or 1; y = np.where(t_roh < 0, y0 + (pts[j - 1][2] - y0) * (-t_roh * L) / lp, y)
+                if hi > 1 and j + 2 < len(pts):
+                    ln = math.hypot(pts[j + 2][0] - x1, pts[j + 2][1] - z1) or 1; y = np.where(t_roh > 1, y1 + (pts[j + 2][2] - y1) * ((t_roh - 1) * L) / ln, y)
             # Übergangsstück (ein Ende hoch): Boden folgt dem Profil ganz bis zum hohen Ende – dort beginnt die Platte auf derselben Höhe (keine Stufe)
             hfest[j0:j1, i0:i1][m] = y[m]; dbest[j0:j1, i0:i1][m] = d[m]; fest[j0:j1, i0:i1][m] = True
     # Straßenfelder der Karte, die das Band der Linie nicht erreicht (Gehweg im Feldraster breiter als die Linie): Höhe des nächsten Straßenfeldes

@@ -9,5 +9,7 @@ dh = np.abs(g - R[:, 2]); db = np.abs(b - R[:, 3]); dt = (t != R[:, 4]).sum(); d
 print('(frei anders: alle %d in Richtung „Raster sperrt, Motor frei“)' % int((dfr & ~fr).sum()) if not (dfr & fr).any() else 'frei: Raster lässt durch, wo der Motor sperrt!')
 print('Punkte %d · Höhe: größte Abweichung %.4f m · Boden (mit Platte): größte %.4f m, über 1 cm: %d · Feldart anders: %d · frei anders: %d (%.2f %%; Raster 0,5 m, an Hauskanten erwartet)' % (
     len(R), dh.max(), db.max(), int((db > .01).sum()), int(dt), int(dfr.sum()), dfr.mean() * 100))
-ok = dh.max() < .01 and (db > .01).sum() == 0 and dt <= len(R) // 5000 and dfr.mean() < .01 and not (dfr & fr).any()      # Feldart: Rundung genau auf der Feldgrenze; frei: Raster darf nur vorsichtiger sein (sperrt mehr), nie weniger
+mk = R[:, 6] if R.shape[1] > 6 else np.full(len(R), .05); mf = int(((mk < .02) | (mk > .09)).sum())   # Markierung einer Brückenlinie: 2 bis 9 cm über der Laufhöhe (sonst Knick oder Linie unter der Platte, Buckel Ring Ost 13.11.)
+print('Markierung über der Laufhöhe: %.3f bis %.3f m, außerhalb 2–9 cm: %d' % (mk.min(), mk.max(), mf))
+ok = mf == 0 and dh.max() < .01 and (db > .01).sum() == 0 and dt <= len(R) // 5000 and dfr.mean() < .01 and not (dfr & fr).any()      # Feldart: Rundung genau auf der Feldgrenze; frei: Raster darf nur vorsichtiger sein (sperrt mehr), nie weniger
 print('GLEICH' if ok else 'NICHT GLEICH'); sys.exit(0 if ok else 1)

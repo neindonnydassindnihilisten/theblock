@@ -9,5 +9,5 @@ const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
   // Hälfte gleichmäßig, Hälfte an Brücken (dort sind die Fallen)
   for(let k=0;k<20000;k++){let x,z;if(k%2){x=zf()*WX;z=zf()*WZ}else{const B=D.bruecken[k%D.bruecken.length],P=B.p[Math.floor(zf()*B.p.length)];x=P[0]+(zf()-.5)*40;z=P[1]+(zf()-.5)*40}
    x=+x.toFixed(3);z=+z.toFixed(3);   // erst runden, dann rechnen – sonst liegen Punkte an Feldgrenzen im Motor und im Prüfwerkzeug auf verschiedenen Seiten
-   out.push([x,z,+__hoehe(x,z).toFixed(3),+__boden(x,z).toFixed(3),__feldtyp(x,z),__frei(x,z,.38)?1:0])}return out});
+   out.push([x,z,+__hoehe(x,z).toFixed(3),+__boden(x,z).toFixed(3),__feldtyp(x,z),__frei(x,z,.38)?1:0,+(__markY(x,z,true)-__boden(x,z)).toFixed(3)])}return out});   // 7.: Markierung einer Brückenlinie über der Laufhöhe (seit 13.11., 18:22)
  fs.writeFileSync('welt-lesen-motor.json',JSON.stringify(r));console.log('Punkte',r.length);await b.close()})();

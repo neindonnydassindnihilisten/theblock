@@ -25,8 +25,8 @@
     "beete_bp": 192
    }
   },
-  "gelaender_stuecke": 422,
-  "stuetzmauer_stuecke": 82,
+  "gelaender_stuecke": 398,
+  "stuetzmauer_stuecke": 97,
   "durchfahrten": [
    {
     "feld": [
@@ -225,9 +225,9 @@
   },
   {
    "n": "Test: auf Brücke Kaistraße (Ost)",
-   "x": 2132.13,
-   "z": 1670.22,
-   "blick": 1.39
+   "x": 2135.1,
+   "z": 1669.67,
+   "blick": 1.388
   },
   {
    "n": "Test: auf Brücke Schräge",
@@ -237,9 +237,9 @@
   },
   {
    "n": "Test: auf Brücke Kanalbrücke",
-   "x": 396.05,
-   "z": 1265.17,
-   "blick": 1.654
+   "x": 399.04,
+   "z": 1265.42,
+   "blick": 1.652
   },
   {
    "n": "Test: unter der Ringbrücke",

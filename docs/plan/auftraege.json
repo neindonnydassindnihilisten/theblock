@@ -6960,6 +6960,122 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1822",
+   "zeit": "2026-11-13 18:22",
+   "wortlaut": "Bringe richtung osten hat am anfang eine \"bump\", sichtbar im videoclip. Soll das Wasser so sein?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gemeldeter Fehler: Buckel am Anfang der Brücke Richtung Osten (Ring Ost) – erst messen, dann beheben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-welt.html",
+       "erwartet": [
+        "C  Brückenplatte endet mitten auf der Straße +0 Schritte"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "K6 .* [0-3] Proben weichen über 5 cm ab",
+        "K5 .* 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "function ist(b,i)",
+        "y>g-.02",
+        "Math.max(d+.07,g)",
+        "window.__markY"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F30"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage beantworten: Soll das Wasser so sein? (schief, man steht im Bach unter der Ringbrücke)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Soll das Wasser so sein?“: Nein"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "if(typ(x,z)===4){const d=deck(x,z)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-1921",
+   "zeit": "2026-11-13 19:21",
+   "wortlaut": "Sehr gut, trag das als regeln ein alles",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Die vorgeschlagenen Regeln eintragen: Schnellprüfung bei kleinen Fehlern, Sammellauf und Bildrunde am Ende einer Lieferung, Autoläufe nur bei Bewegung/Kollision, Doku knapp, erst durchdenken dann ändern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Nachtrag 13.11.2026, 19:21",
+        "Schnellprüfung",
+        "am Ende einer Lieferung",
+        "Bewegung oder Kollision",
+        "Doku knapp",
+        "Erst die ganze Stelle durchdenken"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "Prüfen nach Größe des Schritts",
+        "welt_schnell.sh"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_schnell.sh",
+       "enthaelt": [
+        "pruef_sturz.py",
+        "pruef_welt_bau.py"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefungen.md",
+       "enthaelt": [
+        "Schnellprüfung"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

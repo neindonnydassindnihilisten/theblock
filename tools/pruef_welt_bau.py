@@ -3,6 +3,7 @@
 # Liest die gebaute Spieldatei (alle Körper, Brücken, Höhenraster so, wie der Motor sie bekommt) und das Spurnetz – nicht die Karte.
 #   K1 lichte Höhe über jeder Straße (Brücken, Bahnbrücken, Hochbahn, Bahnsteige, Dächer der Stationen)
 #   K2 Körper auf dem Boden: schwebt etwas, versinkt etwas?
+#   K6 Oberseite der Brückenstücke = Laufhöhe (sonst sichtbare Kante, die keine Laufprüfung findet)
 #   K3 Böschungen: wie steil ist der Boden abseits der Straßen, gibt es Sprünge?
 #   K4 Verkehr unter Brücken: würde der Motor ein Auto auf die Brücke heben, das darunter fährt?
 # Aufruf: python3 tools/pruef_welt_bau.py [spieldatei] [kartenordner]   (Standard dist/der-block-rohbau.html, art/karte2). Bericht, Rückgabewert 0.
@@ -28,10 +29,14 @@ def deck(x, z):                         # wie im Motor
     for b in BR:
         a_, b_, c_, d_ = b['bb']; hw = b['hw']
         if x < a_ - hw or x > c_ + hw or z < b_ - hw or z > d_ + hw: continue
-        P = b['p']
+        P = b['p']; hf = b.get('h'); ist = lambda q: 0 <= q < len(P) - 1 and (not hf or (hf[q] and hf[q + 1]))
+        nd = 1e9; ny = None; nok = False
         for i in range(len(P) - 1):
-            a, c = P[i], P[i + 1]; dx, dz = c[0] - a[0], c[1] - a[1]; l = dx * dx + dz * dz or 1; t = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l)); d = (a[0] + t * dx - x) ** 2 + (a[1] + t * dz - z) ** 2
-            if d < hw * hw and d < bd: bd = d; by = a[2] + t * (c[2] - a[2]); wer = b['n']
+            if not ist(i): continue
+            a, c = P[i], P[i + 1]; dx, dz = c[0] - a[0], c[1] - a[1]; l = dx * dx + dz * dz or 1; t0 = ((x - a[0]) * dx + (z - a[1]) * dz) / l
+            t = max(0, min(1, t0)); d = (a[0] + t * dx - x) ** 2 + (a[1] + t * dz - z) ** 2
+            if d < nd: nd = d; ny = a[2] + t * (c[2] - a[2]); nok = not ((t0 < 0 and not ist(i - 1)) or (t0 > 1 and not ist(i + 1)))   # hinter einem freien Plattenende: keine Platte
+        if nok and nd < hw * hw and nd < bd: bd = nd; by = ny; wer = b['n']
     return by, wer
 BR_KANTEN = {b.get('k') for b in D['bruecken'] if b.get('k') is not None}
 ARTEN = D['arten']; OBEN = ('bruecke', 'bahnbruecke', 'hochbahn', 'bahnsteig', 'stationsdach', 'gelaender')
@@ -64,7 +69,7 @@ for r in SN['richtungen']:
     for q in r['p'][::2]:
         x, z = q[0] * FM, q[1] * FM
         if not (0 <= x < W * FM and 0 <= z < H * FM): continue
-        n1 += 1; g = hoehe(x, z); dk, wer = deck(x, z); auf_deck = dk is not None and dk > g + .3
+        n1 += 1; g = hoehe(x, z); dk, wer = deck(x, z); auf_deck = dk is not None and dk > g - .02
         boden = dk if (auf_deck and eigen_bruecke) else g
         if auf_deck and not eigen_bruecke: gehoben.append((r.get('n', ''), round(q[0]), round(q[1]), wer, round(dk - g, 1)))
         for h in gitter.get((int(x // ZELLE), int(z // ZELLE)), ()):
@@ -128,4 +133,18 @@ gr5 = {}
 for f_ in fehl: gr5.setdefault(f_[0], []).append(f_)
 zeile('K5', 'Brückenplatte über die ganze Breite von Fahrbahn und Gehweg', '%d von %d Querproben fallen neben die Platte' % (len(fehl), n5),
       ['%s: %d Proben, ab %.1f m neben der Mitte (Straße ist %.1f m breit), Sturz bis %.0f m' % (n_, len(v), min(f_[1] for f_ in v), 2 * max(f_[1] for f_ in v) + 1, max(f_[4] for f_ in v)) for n_, v in gr5.items()])
+# ---- K6 Sichtbare Platte = Laufhöhe (Lehre aus dem Buckel am Ring Ost, 13.11., 18:22): Oberseite jedes Brückenstücks gegen die Höhe, auf der die Figur dort geht.
+#      Weicht beides ab, sieht man eine Kante oder einen Buckel, den die Sturzkarte (sie misst nur die Laufhöhe) nicht sieht.
+ab6 = []; n6 = 0; ib = ARTEN.index('bruecke')
+for h in D['haus']:
+    if h['a'] != ib or len(h['p']) != 4: continue
+    q = h['p']
+    for u_ in np.linspace(.02, .98, 13):
+        for v_ in np.linspace(.02, .98, 13):
+            ax, az = q[0][0] + (q[1][0] - q[0][0]) * u_, q[0][1] + (q[1][1] - q[0][1]) * u_; bx, bz = q[3][0] + (q[2][0] - q[3][0]) * u_, q[3][1] + (q[2][1] - q[3][1]) * u_
+            x, z = ax + (bx - ax) * v_, az + (bz - az) * v_; n6 += 1
+            top = unterkante(h, x, z) + h['h']; g = hoehe(x, z); dk, _ = deck(x, z); geh = dk if (dk is not None and dk > g - .02) else g
+            if abs(top - geh) > .05: ab6.append((round(top - geh, 2), round(x / FM), round(z / FM)))
+ab6.sort(key=lambda t: -abs(t[0]))
+zeile('K6', 'Oberseite der Brückenstücke = Laufhöhe (%d Proben)' % n6, '%d Proben weichen über 5 cm ab' % len(ab6), ['%+.2f m bei Feld %d,%d' % t for t in ab6[:6]])
 json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)

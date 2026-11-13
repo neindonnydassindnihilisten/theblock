@@ -136,3 +136,23 @@ Okay → **Lieferung 0:** die fehlenden Werkzeuge, Ausgangswerte, Bildrunde „v
 
 **Was das feinere Gelände sichtbar gemacht hat (Lieferung 2, nicht behoben):** Wasser liegt in 5 von 6 Gewässern schief, im Kanaltal bis 7,7 m (im groben Raster sah es nach 1,7 m aus); 157 statt 111 Eingänge mit über 1 m Stufe; 11 Häuser, an denen der Boden über 1 m über dem Fußboden liegt (Damm neben der Straße); 10 statt 8 unebene Plätze; Sturzkarte F: Höfe und Plätze am Hang (232 Stellen, z. B. ein 228 m langer Hof bei 672,152 – das ist die Karte).
 **Kleinigkeiten der Karte:** Die „3 versperrten Eingänge“ waren ein Messfehler meiner Prüfung (sie prüfte ein Feld zu weit; die Türen gehen in 3 m breite Durchgänge) – berichtigt, 0. Das Haus auf dem Gehweg: die Bodenkarte malt 14 m² Gehweg unter ein Haus, unsichtbar, kein Fehler im Spiel. Offen: 1 Übergang endet auf der Fahrbahn (240,352) – nächste Kartenrunde.
+
+## 11. Nachbesserung 13.11., 18:22 – Buckel am Anfang der Brücke Ring Ost (gemeldeter Fehler, Video)
+**Was war:** Auf den Übergangsstücken (ein Ende hoch, eins am Boden) lag eine Brückenplatte. Die Figur ging dort auf dem Boden, solange die Platte weniger als 0,3 m darüber lag (Schwelle im Motor) – sie sank bis 0,3 m in die Platte, die Randlinie verschwand unter der Platte und tauchte wieder auf. Die Sturzkarte sah es nicht: Sie misst nur die Laufhöhe, und die war stetig (Fehler F30).
+**Behoben:**
+- Brückenplatte nur, wo beide Enden eines Stücks hoch liegen (`h` je Punkt in `D.bruecken`); im Motor, in `welt_lesen.py` und `pruef_welt_bau.py` gleich.
+- Laufhöhe und Markierung nehmen die Platte, sobald sie nicht unter dem Boden liegt (Schwelle −2 cm statt +30 cm); die Markierung liegt immer knapp über dem, worauf man geht.
+- Keine Platte hinter einem freien Plattenende (beim ersten Versuch reichte sie dort als unsichtbare Kappe bis 6 m weiter – Sturzkarte C stieg von 1 auf 26, so gefunden).
+- Am Plattenende trägt ein Feld Boden auf der Höhe der Platte (Widerlager), sonst lag zwischen Plattenende und Straße eine Mulde von 0,9 m.
+- Geländer an allen Plattenstücken; gemaltes Wasser ist nur von der Platte aus begehbar (vorher stand man unter der neuen Brücke im Bach).
+**Neu gemessen:** K6 Oberseite jedes Brückenstücks gegen die Laufhöhe (13 × 13 Proben je Stück), G Buckel oder Kante beim Gehen (Sturzkarte), Selbsttest: Markierung gegen Laufhöhe im Motor. K6 auf dem Stand vor der Behebung: 298 Proben daneben, am Ring Ost das Ostende (0,29 m) – den Anfang aus dem Video traf sie knapp nicht (Stelle schmaler als 25 cm).
+
+| Messung | vorher (Lieferung 1) | nachher |
+|---|---|---|
+| Sturzkarte C Plattenende auf der Straße | 1 | 0 |
+| K6 Platte ≠ Laufhöhe (über 5 cm) | 298 Proben (bis 0,30 m) | 1 Probe (0,05 m, Schräge) |
+| Sturzkarte A / B / D / E | 5 / 287 / 0 / 7 | 5 / 290 / 0 / 6 |
+| G Buckel oder Kante (neu, Ausgangswert) | – | 185 Stellen, 172 davon an Kreuzungen (Kreuzungshöhe gegen Straßengefälle, Lieferung 2), 13 auf Strecken, größte 0,5 m |
+| K1 / K2 / K4 / K5 | 4,9 m / 0 / 0 / 0 | 4,9 m / 0 / 0 / 0 |
+| Stützmauerstücke | 82 | 97 (Widerlager) |
+

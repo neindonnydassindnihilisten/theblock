@@ -157,19 +157,19 @@ GEL_N = 0
 for bf in BRF:
     pts = bf['p']; hoch = bf['hoch']; bw = bf['hw']
     for j in range(len(pts) - 1):
-        if not (hoch[j] or hoch[j + 1]): continue
+        if not (hoch[j] and hoch[j + 1]): continue          # Platte nur, wo beide Enden hoch liegen; am Übergang trägt der Boden (er folgt dem Profil bis hierher) – sonst liegt ein Stück Platte auf dem Boden und bildet eine Kante (Buckel, 13.11., 18:22)
         (x0, z0, y0), (x1, z1, y1) = pts[j], pts[j + 1]; dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; ux, uz = -dz / l, dx / l
         sh = [round(x0, 2), round(z0, 2), round(x1, 2), round(z1, 2), round(y1 - y0, 3)]
         koerper([(x0 - ux * bw, z0 - uz * bw), (x1 - ux * bw, z1 - uz * bw), (x1 + ux * bw, z1 + uz * bw), (x0 + ux * bw, z0 + uz * bw)], (y0 + y1) / 2, (y0 + y1) / 2 - 0.9, 'bruecke', 'fahrbahn', 0)
         if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = sh
-        if hoch[j] or hoch[j + 1]:                      # Geländer an beiden Rändern, auch auf den Übergangsstücken (nur zum Sehen; dass man nicht hinunterfällt, regelt der Motor: kein Schritt mehr als 1,5 m hinab)
+        if True:                                        # Geländer an beiden Rändern (nur zum Sehen; dass man nicht hinunterfällt, regelt der Motor: kein Schritt mehr als 1,5 m hinab)
             for sd in (-1, 1):
                 a0, a1 = bw - .25, bw
                 q = [(x0 + ux * a0 * sd, z0 + uz * a0 * sd), (x1 + ux * a0 * sd, z1 + uz * a0 * sd), (x1 + ux * a1 * sd, z1 + uz * a1 * sd), (x0 + ux * a1 * sd, z0 + uz * a1 * sd)]
                 koerper(q, (y0 + y1) / 2 + 1.1, (y0 + y1) / 2 - 0.9, 'gelaender', 'flach', 0); GEL_N += 1
                 if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = sh
     n = bf['n'] + ((' (West)' if pts[len(pts) // 2][0] < W * M / 2 else ' (Ost)') if _namen[bf['n']] > 1 else '')
-    BRUECKEN.append(dict(n=n, k=bf['kante'], hw=round(bw, 2), p=pts, hoch=int(sum(hoch)), _hm=hoch, _id=bf['kante']))
+    BRUECKEN.append(dict(n=n, k=bf['kante'], hw=round(bw, 2), p=pts, h=[1 if q else 0 for q in hoch], hoch=int(sum(hoch)), _hm=hoch, _id=bf['kante']))
 # Stützmauern: wo zwei feste Höhen zu nah beieinander liegen (Widerlager am Wasser, Straße neben Straße); Krone 1 m über der höheren Seite, mit Kollision
 for (x0, z0), (x1, z1), oben, unten in STUETZ:
     dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; ux, uz = -dz / l * .2, dx / l * .2

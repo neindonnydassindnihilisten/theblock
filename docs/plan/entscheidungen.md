@@ -876,3 +876,12 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Motor: Die Brückenplatte gilt jetzt überall, wo sie liegt (vorher nur auf Straßenfeldern – an den Rändern der breiten Platte wäre man sonst durchgefallen).
 - Die „Kleinigkeiten der Karte“: 3 versperrte Eingänge waren ein Messfehler der Prüfung; das Haus auf dem Gehweg ist nur Bodenfarbe unter dem Haus. Offen: 1 Übergang (nächste Kartenrunde).
 - Sichtbar geworden, für Lieferung 2: Wasser im feinen Raster stärker schief, mehr Eingänge mit Stufe, 11 Häuser mit Boden über dem Fußboden.
+
+## 13.11., 18:22 – Buckel am Ring Ost, Wasser
+- Gemeldet (Video): Buckel am Anfang der neuen Brücke Ring Ost. Ursache: Brückenplatte auf den Übergangsstücken, Figur ging bis 0,3 m tiefer auf dem Boden, Randlinie sprang. Behoben (Bauzettel „Boden formen“ Abschnitt 11): Platte nur über den hohen Stücken, Laufhöhe und Markierung folgen der Platte, Widerlager am Plattenende. Neue Prüfungen K6 und G; Fehler F30.
+- Frage „Soll das Wasser so sein?“: Nein. Das Wasser folgt noch dem rohen, schiefen Gelände – das ist Lieferung 2. Unter der neuen Brücke stand man im gemalten Bach; jetzt ist gemaltes Wasser nur von der Platte aus begehbar.
+
+## 13.11., 19:21 – Prüfen nach Größe des Schritts
+- Frage 19:12 „Warum dauern die Aufträge so lange gerade?“, Okay 19:21 „Sehr gut, trag das als regeln ein alles“. Neue Regeln (Arbeitsregeln, Nachtrag 19:21): kleiner Fehler → Schnellprüfung `tools/welt_schnell.sh` (rund 5 Minuten) und gezielter Blick; Sammellauf und Bildrunde am Ende einer Lieferung; Autoläufe nur bei Änderungen an Bewegung oder Kollision; Doku bei kleinen Fixes knapp; erst die ganze Stelle durchdenken, dann ändern.
+- Damit gilt für den Buckel-Fix am Ring Ost: Schnellprüfung und Blick auf die Stelle genügen (beides gemacht, dazu lief der volle Sammellauf: 10 von 10); die Bildrunde kommt mit Lieferung 2.
+

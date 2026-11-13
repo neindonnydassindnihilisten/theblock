@@ -19,8 +19,9 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 11. **Nichts geht online.** Das Artifact bleibt auf der alten Fassung 55. Dateien an den Projektinhaber nur als Datei, vorerst **keine ZIP, nur die Spieldatei**.
 12. **Privat:** die E-Mail-Adresse des Projektinhabers nie an fremde Dienste; keine Zugangsdaten oder Kontonamen in Docs.
 13. **Fremde Daten nur lesen** (GTA-Daten auf dem Rechner des Projektinhabers); dort nichts installieren, verbundene Ordner nur lesen (Ausnahme: das Lade-Skript für die Originale).
-14. **Erst messen, dann bauen** (Regel 13.11., 14:42, Fehler F27): Prüfwerkzeuge werden vor dem Bau erdacht und geschrieben, nicht danach. Jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Ausgangswert vor dem Bau. **Alle Prüfungen: `docs/plan/pruefungen.md`** – vor allem die zwei, die alles abdecken: Sturzkarte `tools/pruef_sturz.py` (jeder Schritt in der ganzen Welt) und Maßvergleich `tools/pruef_masse.py` (jedes Bauwerk gegen die Karte); sie laufen mit allen Einzelprüfungen und einem Selbsttest im Sammellauf (Zusammenfassung `pruefungen.txt`). Feste Bildrunde vor und nach jedem Umbau.
-15. Antworten auf Deutsch, knapp. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann. Docs neu fassen statt anstückeln; Projekt-Docs unter `claude/the-block-<name>.md`.
+14. **Erst messen, dann bauen** (Regel 13.11., 14:42, Fehler F27): Prüfwerkzeuge werden vor dem Bau erdacht und geschrieben, nicht danach. Jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Ausgangswert vor dem Bau. **Alle Prüfungen: `docs/plan/pruefungen.md`** – vor allem die zwei, die alles abdecken: Sturzkarte `tools/pruef_sturz.py` (jeder Schritt in der ganzen Welt) und Maßvergleich `tools/pruef_masse.py` (jedes Bauwerk gegen die Karte); sie laufen mit allen Einzelprüfungen und einem Selbsttest im Sammellauf (Zusammenfassung `pruefungen.txt`). Feste Bildrunde vor und nach jeder Lieferung.
+15. **Prüfen nach Größe des Schritts** (Regel 13.11., 19:21): Kleiner Fehler → Schnellprüfung `sh tools/welt_schnell.sh <arbeitsordner>` (Welt bauen, Sturzkarte, Bauprüfung, rund 5 Minuten) und gezielter Blick auf die Stelle; Sammellauf und Bildrunde einmal am Ende einer Lieferung; Autoläufe nur, wenn sich Bewegung oder Kollision ändert. Doku bei kleinen Fixes knapp (Entscheidungen, ggf. Fehlerliste), der Rest am Ende der Lieferung. Erst die ganze Stelle durchdenken, dann ändern – ein Fehler, eine Runde.
+16. Antworten auf Deutsch, knapp. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann. Docs neu fassen statt anstückeln; Projekt-Docs unter `claude/the-block-<name>.md`.
 
 ## 3. Alt und Neu (Entscheidung 13.11., 11:11 und 11:22)
 - **„Alles alte ist Erfahrung, auf die man sich beziehen kann.“** Die Systeme werden für den neuen Motor neu gebaut. Aus `alt/` wird **kein Code** übernommen.
@@ -42,7 +43,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
 | Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
 
-- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig; als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
+- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig, dazu die Nachbesserung „Buckel am Ring Ost“ (18:22, Abschnitt 11, Fehler F30); als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
 - Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
 - **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
 
@@ -57,7 +58,7 @@ theblock/
     stadt_pruef.py, karte2_abnahme.py                            Prüfer
     kartenedit.py, kartenops.py, preset.py                       Editor, Karten-Stände (sichern, sperren)
     spurnetz.py, belegung.py, fahrzeuge.py, verkehr_zuschauen.py Verkehr: Spuren, Belegung, Fahrzeugdaten, Zuschau-Bild
-    welt_bau.py, welt_gelaende.py, welt_boden.py, welt_motor.html, welt_tests.sh   die Welt: Werkzeug, Boden formen, Bodenkarte und Markierungen, Motor, Sammellauf
+    welt_bau.py, welt_gelaende.py, welt_boden.py, welt_motor.html, welt_tests.sh, welt_schnell.sh   die Welt: Werkzeug, Boden formen, Bodenkarte und Markierungen, Motor, Sammellauf, Schnellprüfung
     welt_lesen.py, pruef_*.py, bildrunde_blatt.py                Prüfwerkzeuge (Katalog: docs/plan/pruefungen.md)
     abnahme.py, quellencheck.py, originale.py                    Pflicht-Checks, Liste der fal-Originale
     probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py   ruhend (Probe-Straße, Figur, Editor, Bildaufträge)

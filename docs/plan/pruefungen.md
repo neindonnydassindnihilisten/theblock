@@ -1,13 +1,13 @@
 # THE BLOCK – Alle Prüfungen der neuen Seite (13.11.2026, 16:41; Auftrag 16:37 „schreibe bitte jetzt alle nötigen Prüfungen“)
 
 **Wozu:** Bis heute fragte jedes Werkzeug nach einem Einzelfall; was keins fragte, blieb unbemerkt (Fehler F27). Jetzt gibt es zwei Prüfungen, die nicht nach Ursachen fragen, sondern **alles** abdecken: die **Sturzkarte** (jeder Schritt in der ganzen Welt) und den **Maßvergleich** (jedes Bauwerk gegen die Karte). Die Einzelprüfungen bleiben als genaue Messlatten.
-**Wann:** alle laufen im Sammellauf `sh tools/welt_tests.sh <arbeitsordner>`; Zusammenfassung in `<arbeitsordner>/pruefungen.txt`. Vor jedem Bau ein Lauf als Ausgangswert, nach jedem Bau ein Lauf zum Vergleich.
-**Die Prüfwerkzeuge werden selbst geprüft** (Lehre aus F28): `test/welt-lesen-gleich.cjs` + `tools/welt_lesen_vergleich.py` vergleichen an 20.000 Punkten Höhe, Boden, Feldart und „frei“ der Prüfwerkzeuge mit dem Motor. Stand: gleich (Höhe auf 1 mm; „frei“ an 0,25 % der Punkte vorsichtiger als der Motor, nie weniger).
+**Wann:** alle laufen im Sammellauf `sh tools/welt_tests.sh <arbeitsordner>`; Zusammenfassung in `<arbeitsordner>/pruefungen.txt`. Vor jeder Lieferung ein Lauf als Ausgangswert, am Ende der Lieferung ein Lauf zum Vergleich, dazu die Bildrunde. **Nach einem kleinen Fehler nur die Schnellprüfung** `sh tools/welt_schnell.sh <arbeitsordner>` (Welt bauen, Sturzkarte, Bauprüfung, rund 5 Minuten) und ein gezielter Blick auf die Stelle (Regel 13.11., 19:21).
+**Die Prüfwerkzeuge werden selbst geprüft** (Lehre aus F28): `test/welt-lesen-gleich.cjs` + `tools/welt_lesen_vergleich.py` vergleichen an 20.000 Punkten Höhe, Boden, Feldart und „frei“ (seit 18:22 auch: Markierung einer Brückenlinie 2–9 cm über der Laufhöhe, im Motor selbst gemessen) der Prüfwerkzeuge mit dem Motor. Stand: gleich (Höhe auf 1 mm; „frei“ an 0,25 % der Punkte vorsichtiger als der Motor, nie weniger).
 
 ## 1. Prüfungen, die alles abdecken
 | Werkzeug | fragt | findet zum Beispiel |
 |---|---|---|
-| `tools/pruef_sturz.py` | Jeder begehbare Punkt der Welt, alle 1,5 m, mit derselben Höhe, Brückenplatte und denselben Hindernissen wie der Motor: Gibt es zum Nachbarn einen Sprung ohne Wand dazwischen? Arten A Sturz auf befestigter Fläche, B Stufe, C Brückenplatte endet auf der Straße, D Brückenrand ohne Geländer, E Hang steiler als 1 : 1,5. Bild: `art/welt/pruef/sturzkarte.png` | Ring stürzt ins Tal, zu schmale Brücken, Brückenstufen, schiefe Hangstraßen, Steilstücke in Unterführungen |
+| `tools/pruef_sturz.py` | Jeder begehbare Punkt der Welt, alle 1,5 m, mit derselben Höhe, Brückenplatte und denselben Hindernissen wie der Motor: Gibt es zum Nachbarn einen Sprung ohne Wand dazwischen? Arten A Sturz auf befestigter Fläche, B Stufe, C Brückenplatte endet auf der Straße, D Brückenrand ohne Geländer, E Hang steiler als 1 : 1,5. Bild: `art/welt/pruef/sturzkarte.png` | Ring stürzt ins Tal, zu schmale Brücken, Brückenstufen, schiefe Hangstraßen, Steilstücke in Unterführungen. Seit 18:22 auch G Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach). |
 | `tools/pruef_masse.py` | Für jedes Bauwerk, das die Welt aus der Karte baut: da, am richtigen Ort, mit den Maßen der Karte? M1 Häuser (Umriss, Höhe, Fußboden), M1b Bahndamm, M2 Brückenbreite, M3 Fahrbahn- und Gehwegbreite im Boden, M4 Hochbahn und Stationen, M5 Mauer (Länge, Höhe, Tor), M6 Haltestellen, Telefone, Sonderbauten, M7 Zebrastreifen und Furten, M8 Wasser | Brücken nur ein Drittel so breit |
 
 ## 2. Genaue Messlatten
@@ -15,10 +15,10 @@
 |---|---|
 | `tools/pruef_strassenhoehe.py` | Boden gegen Höhenprofil jeder Straße, Querneigung, Knicke, Brückenenden |
 | `tools/pruef_welt_karte.py` | Wasser waagerecht, Plätze eben, Eingänge (frei, Stufe), Kreuzungshöhe, Gehwegrand, Häuser auf Straßen, Spuren auf der Fahrbahn, Übergänge |
-| `tools/pruef_welt_bau.py` | K1 lichte Höhe über Straßen, K2 Körper auf dem Boden, K3 Böschungen, K4 Autos unter Brücken, K5 Brückenplatte über die ganze Breite |
+| `tools/pruef_welt_bau.py` | K1 lichte Höhe über Straßen, K2 Körper auf dem Boden, K3 Böschungen, K4 Autos unter Brücken, K5 Brückenplatte über die ganze Breite, K6 Oberseite der Brückenstücke = Laufhöhe (seit 18:22, F30: was man sieht gegen das, worauf man geht) |
 | `tools/stadt_pruef.py` | 48 Regeln der Karte (Prüfer des Generators) |
 | Tests `test/*.cjs` im Sammellauf | Felder frei, Autoläufe, Autos auf Fahrbahn (F3), Passanten (F4), Mauer sperrt (F6), Sprungpunkte und Namen (F7), Brücken, Kesselhaus, Bilder, Fahren, Verkehr |
-| Feste Bildrunde `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` | 51 Standorte, vorher und nachher – für alles, was nur das Auge sieht |
+| Feste Bildrunde `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` | 55 Standorte, vorher und nachher – für alles, was nur das Auge sieht |
 
 ## 3. Was keine Prüfung abdeckt
 - Wie es aussieht (Bilder, Flimmern, Stimmigkeit) – Bildrunde und dein Blick.
