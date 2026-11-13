@@ -51,6 +51,9 @@ T = np.array(_t, np.uint8).reshape(H, W)
 
 # ---------- Höhe: Raster alle 4 Felder, Punkt (i, j) liegt in der Mitte seiner 4 × 4 Felder (geprüft gegen Knoten- und Haushöhen) ----------
 GEL = B['gelaende']; GW, GH, GR = GEL['w'], GEL['h'], GEL['raster']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0
+if os.environ.get('FEIN'):   # Probe (Bauzettel „Boden formen“, Lieferung 0): Höhe je Feld statt alle 4 Felder – nur um Geschwindigkeit und Größe zu messen, nichts geformt
+    _hf = np.load(os.path.join(ORDNER, 'hoehe.npy')); GEL = dict(GEL, raster=1, w=W, h=H, z=[int(round(float(v) * 10)) for v in _hf.ravel()]); GW, GH, GR = W, H, 1; Z = _hf.astype(np.float32)
+    print('PROBE FEIN: Höhenraster %d × %d, alle %d m' % (GW, GH, int(M)))
 def hoehe(x, z):
     """Höhe in Metern an der Stelle (x, z) in Metern – dieselbe Rechnung wie im Motor (zwei Dreiecke je Rasterfeld)."""
     u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
@@ -405,7 +408,7 @@ D = dict(feld=M, w=W, h=H, t=B['t'], gel=dict(w=GW, h=GH, r=GR, z=[int(v) for v 
          info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
-AUS = 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html'
+AUS = 'dist/der-block-probe-fein.html' if os.environ.get('FEIN') else 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
 os.makedirs('art/welt', exist_ok=True); json.dump(dict(pruef=PRUEF, orte=ORTE, weg_punkte=[len(WEG), len(WEG2)]), open('art/welt/rohbau-info.json', 'w'), indent=1, ensure_ascii=False)
 print(AUS, round(len(html.encode()) / 1e6, 2), 'MB'); print(json.dumps(PRUEF, ensure_ascii=False)); print([o['n'] for o in ORTE])

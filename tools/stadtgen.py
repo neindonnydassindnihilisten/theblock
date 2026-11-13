@@ -986,6 +986,8 @@ def werk(r, f):
         def _w(y_): c_, h_ = _mitte(Mz['west'], 'y', y_); return c_ + h_ + ab
         def _o(y_): c_, h_ = _mitte(Mz['ost'], 'y', y_); return c_ - h_ - ab
         def _s(x_): c_, h_ = _mitte(Mz['sued'], 'x', x_); return c_ - h_ - ab
+        if Mz.get('west_x'):        # Kartenrunde 3 (13.11., 15:16): Grundstück halb so groß, Seiten gerade; links und rechts davon Parks
+            _w = lambda y_: Mz['west_x']; _o = lambda y_: Mz['ost_x']
         f0, f1 = Mz['bereich']; ys_ = _s(f0 + 2); xw = _w(ys_); ys_ = _s(xw); xw = _w(ys_); ye_ = _s(f1 - 2); xe = _o(ye_); ye_ = _s(xe); xe = _o(ye_)
         def _reihe(fn, a_, b_, quer, n_=24): return [((fn(a_ + (b_ - a_) * i / n_), a_ + (b_ - a_) * i / n_) if quer else (a_ + (b_ - a_) * i / n_, fn(a_ + (b_ - a_) * i / n_))) for i in range(n_ + 1)]
         west_ = _reihe(_w, ny, ys_, True); sued1 = _reihe(_s, xw, txm - tb / 2, False); sued2 = _reihe(_s, txm + tb / 2, xe, False); ost_ = _reihe(_o, ye_, ny, True)
@@ -994,6 +996,10 @@ def werk(r, f):
         mauer = dict(p=zug1, h_m=Mz.get('h_m', 2.6), dicke_m=Mz.get('dicke_m', .4), bewachsen=True,
                      tor=dict(x=txm, y=round(_s(txm), 2), breite_m=round(tb * 3, 1), pfeiler=[zug1[0], zug1[-1]]), laenge_m=round(sum(hyp(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(zug1, zug1[1:])) * 3))
         mauern = [m for m in mauern if all(q[1] > ny + 1 for q in m['p'])]          # Mauerreste, die über die neue Nordmauer reichen, entfallen
+        if Mz.get('west_x'):
+            mauern = [m for m in mauern if not any((min(q[0] for q in m['p']) - 1 < xs_ < max(q[0] for q in m['p']) + 1) for xs_ in (Mz['west_x'], Mz['ost_x']))]   # Reste, die die Seitenmauer berühren, entfallen
+            for pn, a_, b_ in Mz.get('parks', []):       # Parks: Wiese wie bisher, frei von Häusern, als Ort mit Namen
+                platz([(a_, ny), (b_, ny), (b_, _s(b_) - .1), (a_, _s(a_) - .1)], T['GRASS'], pn)
         print('Werk: Mauer geschlossen, %d m, Tor %.0f m bei x=%s' % (mauer['laenge_m'], tb * 3, txm))
     WERK = dict(n=Wk['n'], kesselhaus=hh is not None, schornstein=(dict(x=x - k['b'] / 2 + 5 + 1.2, y=y - k['t'] / 2 - 1.2, h_m=k['schornstein']) if k.get('teile') else dict(x=x - k['b'] / 2 - 1.2, y=y - 1, h_m=k['schornstein'])), tor=list(Wk['tor']),
                 **({'turm': teile[-1]['turm']} if k.get('teile') else {}), zufahrt=[list(q) for q in zufahrt], stellplatz=dict(f=[list(q) for q in stell], plaetze=2, erweiterbar=True, fuer='eigene und geklaute Autos'), garten=[list(q) for q in garten], beete=[list(q) for q in beete], grill=[x - 2, gy + 4], hund=[x + 4, gy + 5], mauern=mauern, **({'mauer': mauer} if mauer else {}))

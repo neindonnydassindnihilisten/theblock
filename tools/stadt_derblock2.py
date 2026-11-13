@@ -71,7 +71,9 @@ CFG['linien'] += [
 # Relativ zentral (K7-Ausnahme, A27), zwischen Feldstraße und Fernbahn, westlich der Achse. Alles zerfallen außer dem Kesselhaus; viel Grün.
 CFG['werk'] = dict(n='Hörma und Söhne', f=[(236, 232), (392, 236), (392, 290), (236, 290)],
                    kesselhaus=dict(x=330, y=262, b=14, t=8, stock=4, neigung=22, teile=True, schornstein=27, grundstueck=(31, 26)), tor=(318, 292),
-                   mauer=dict(west='Westachse', ost='Achse', sued='Feldstraße', nord_y=220.0, bereich=(230, 399), tor_b=4.0, abstand=.07, h_m=2.6, dicke_m=.4))
+                   mauer=dict(west='Westachse', ost='Achse', sued='Feldstraße', nord_y=220.0, bereich=(230, 399), tor_b=4.0, abstand=.07, h_m=3.5, dicke_m=.4,
+                              # Kartenrunde 3 (13.11., 15:16): Grundstück halb so groß, Tor genau in der Mitte; links Westpark, rechts Ostpark (Namen vorerst nach Himmelsrichtung)
+                              west_x=274.0, ost_x=362.0, parks=[('Westpark', 232.4, 274.0), ('Ostpark', 362.0, 397.3)]))
 # Das Tor liegt an der Feldstraße genau in der Flucht der Grenzstraße: Man fährt von Süden gerade auf den Torbogen zu.
 # Der Schlachthof behält die Fläche östlich der Achse.
 

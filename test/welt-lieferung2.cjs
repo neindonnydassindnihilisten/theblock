@@ -13,7 +13,10 @@ const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
  const r6=await p.evaluate(st=>{let durch=0;const bsp=[];for(const[x,z,nx,nz]of st){let zu=false;for(let o=-2;o<=2.001;o+=.1)if(!__frei(x+nx*o,z+nz*o,.38)){zu=true;break}if(!zu){durch++;bsp.push([+(x/3).toFixed(1),+(z/3).toFixed(1)])}}return{proben:st.length,durch,bsp:bsp.slice(0,5)}},st);
  const tx=tor.x*3,tz=tor.y*3;
  const rt=await p.evaluate(([tx,tz])=>{let zu=0,n=0;for(let q=-4;q<=4.001;q+=1)for(let o=-6;o<=6.001;o+=.25){n++;if(!__frei(tx+q,tz+o,.38))zu++}return{punkte:n,zu}},[tx,tz]);
- console.log('F6 Mauer',JSON.stringify(r6),'Tor',JSON.stringify(rt));
+ // Kartenrunde 3: Parks neben dem Grundstück sind offen – von der Straße (Gehweg) bis zur Mitte des Parks kein Hindernis
+ const PK=B.orte.filter(o=>o.n==='Westpark'||o.n==='Ostpark').map(o=>{const xs=o.p.map(q=>q[0]),ys=o.p.map(q=>q[1]);return{n:o.n,x0:Math.min(...xs),x1:Math.max(...xs),y:(Math.min(...ys)+Math.max(...ys))/2}});
+ const rp=await p.evaluate(PK=>PK.map(k=>{const vonW=k.n==='Westpark';const a=vonW?k.x0-2.5:k.x1+2.5,b=(k.x0+k.x1)/2;let zu=0,n=0;for(let x=Math.min(a,b);x<=Math.max(a,b);x+=.1){n++;if(!__frei(x*3,k.y*3,.38))zu++}return{n:k.n,proben:n,zu}}),PK);
+ console.log('F6 Mauer',JSON.stringify(r6),'Tor',JSON.stringify(rt),'Parks offen',JSON.stringify(rp));
  // F7: Sprungpunkt und Name je Sonderbau und Station
  const soll=B.sonderbauten.map(s=>s.n).concat(B.bahn.bhf.map(s=>'Hochbahn '+s.n)).concat(['Fernbahnhof Ostkreuz','Rathaus']);
  const r7=await p.evaluate(soll=>{const o=D.orte,nm=D.namen,aus=[];for(const n of soll){const i=o.findIndex(q=>q.n===n);const name=nm.some(q=>q[0].startsWith(n));let frei=null;if(i>=0)frei=__frei(o[i].x,o[i].z,.38);if(!(name&&(i>=0?frei:true))||(i<0&&n!=='Fernbahnhof Ostkreuz'))aus.push([n,i,name,frei])}return{soll:soll.length,fehlt:aus,namen:nm.length,orte:o.length}},soll);
@@ -30,4 +33,4 @@ const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
  const ra=await p.evaluate(()=>D.orte.find(q=>q.n==='Rathaus'));if(ra)await bild('namen_rathaus',ra.x,ra.z,ra.blick,.2,true);
  await p.evaluate(()=>{__sicht(0);__kam.hoehe=260;__namen(true)});await p.waitForTimeout(1200);await p.screenshot({path:'l2_namen_oben.png'});
  console.log('Namen sichtbar von oben',await p.evaluate('window.__namenSichtbar'));
- const ok=r6.durch===0&&rt.zu===0&&r7.fehlt.length===0&&!f.length;console.log('Fehler',JSON.stringify(f),ok?'BESTANDEN':'NICHT BESTANDEN');await b.close();process.exit(ok?0:1)})();
+ const ok=r6.durch===0&&rt.zu===0&&r7.fehlt.length===0&&!f.length&&rp.every(k=>k.zu===0)&&(rp.length===0||rp.length===2);console.log('Fehler',JSON.stringify(f),ok?'BESTANDEN':'NICHT BESTANDEN');await b.close();process.exit(ok?0:1)})();

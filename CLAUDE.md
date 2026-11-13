@@ -19,7 +19,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 11. **Nichts geht online.** Das Artifact bleibt auf der alten Fassung 55. Dateien an den Projektinhaber nur als Datei, vorerst **keine ZIP, nur die Spieldatei**.
 12. **Privat:** die E-Mail-Adresse des Projektinhabers nie an fremde Dienste; keine Zugangsdaten oder Kontonamen in Docs.
 13. **Fremde Daten nur lesen** (GTA-Daten auf dem Rechner des Projektinhabers); dort nichts installieren, verbundene Ordner nur lesen (Ausnahme: das Lade-Skript für die Originale).
-14. **Erst messen, dann bauen** (Regel 13.11., 14:42, Fehler F27): Prüfwerkzeuge werden vor dem Bau erdacht und geschrieben, nicht danach. Jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Ausgangswert vor dem Bau. Karte gegen Welt für jede Angabe: `tools/pruef_welt_karte.py`, `tools/pruef_strassenhoehe.py` (laufen im Sammellauf).
+14. **Erst messen, dann bauen** (Regel 13.11., 14:42, Fehler F27): Prüfwerkzeuge werden vor dem Bau erdacht und geschrieben, nicht danach. Jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Ausgangswert vor dem Bau. Karte gegen Welt für jede Angabe: `tools/pruef_welt_karte.py`, `tools/pruef_strassenhoehe.py`, gebaute Welt: `tools/pruef_welt_bau.py` (laufen im Sammellauf); feste Bildrunde `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` vor und nach jedem Umbau.
 15. Antworten auf Deutsch, knapp. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann. Docs neu fassen statt anstückeln; Projekt-Docs unter `claude/the-block-<name>.md`.
 
 ## 3. Alt und Neu (Entscheidung 13.11., 11:11 und 11:22)
@@ -33,7 +33,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 ## 4. Wo wir stehen (13.11.2026)
 | Baustein | Stand |
 |---|---|
-| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 13 gesperrt; **Arbeitskarte = Entwurf 14** (dazu die geschlossene Mauer am Werk, zur Abnahme); Generator, Prüfer (48 Regeln), Editor |
+| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 13 gesperrt; **Arbeitskarte = Entwurf 15** (Mauer am Werk 3,5 m, Grundstück halb so groß, Westpark und Ostpark; zur Abnahme); Generator, Prüfer (48 Regeln), Editor |
 | Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); seit Lieferung 1 (13.11., abgenommen 13:21): Boden aus den Straßenlinien, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; liest 16 von 35 Feldern, Wächter für den Rest; Sammellauf `sh tools/welt_tests.sh <arbeitsordner>` |
 | Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Dächer | „zum Testen passt es“ |
 | Verkehr, ferne Stufe (Rechenkern) | gemessen |
@@ -42,8 +42,8 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
 | Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
 
-- **Laufender Bauzettel:** `docs/plan/bauzettel-welt-liest-karte.md` – Lieferung 1 abgenommen; als Nächstes Lieferung 2 (Mauer als Körper, Stationen, Haltestellen, Telefone, Namen auf N).
-- **In der Karte, noch nicht in der Welt:** Mauer um das ganze Werk-Gelände direkt am Gehweg, ein großes Tor an der Feldstraße (Entwurf 14). Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
+- **Laufender Bauzettel:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge, Ausgangswerte, Probe-Datei) fertig; Lieferung 1 wartet auf den Blick auf die Probe. Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
+- Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
 - **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
 
 ## 5. Aufbau des Projekts

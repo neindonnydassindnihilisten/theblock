@@ -1,0 +1,216 @@
+{
+ "stadt": "Der Block",
+ "stufe": "2a",
+ "felder": [
+  768,
+  768
+ ],
+ "massstab_m": 3,
+ "kennzahlen": {
+  "strassen_km": 39.4,
+  "je_klasse_km": {
+   "schnell": 2.4,
+   "haupt": 11.6,
+   "sammel": 9.0,
+   "wohn": 15.5,
+   "gasse": 0.9
+  },
+  "knoten": 227,
+  "kanten": 356,
+  "knoten_nach_armen": {
+   "1": 15,
+   "3": 151,
+   "4": 61
+  },
+  "bauland_km2": 2.7,
+  "dichte_km_je_km2": 14.6,
+  "bloecke": 141,
+  "block_median_m2": 3699,
+  "block_kurze_seite_median_m": 48,
+  "block_lange_seite_median_m": 90,
+  "zu_steil": 9,
+  "verworfen": {
+   "zu steil": 36,
+   "Knotenabstand": 1215,
+   "Winkel": 5,
+   "zu dicht neben Straße oder Ufer": 25
+  },
+  "je_flaeche": {
+   "Alter Kern": {
+    "bloecke": 37,
+    "kurz_m": 36,
+    "lang_m": 57
+   },
+   "Am Kanal": {
+    "bloecke": 10,
+    "kurz_m": 44,
+    "lang_m": 168
+   },
+   "Am Wall": {
+    "bloecke": 20,
+    "kurz_m": 34,
+    "lang_m": 81
+   },
+   "Bahnböschung": {
+    "bloecke": 1,
+    "kurz_m": 90,
+    "lang_m": 717
+   },
+   "Bahnhofsgelände": {
+    "bloecke": 1,
+    "kurz_m": 195,
+    "lang_m": 441
+   },
+   "Bahnhofsviertel": {
+    "bloecke": 12,
+    "kurz_m": 26,
+    "lang_m": 84
+   },
+   "Bunkerfeld": {
+    "bloecke": 1,
+    "kurz_m": 219,
+    "lang_m": 360
+   },
+   "Festplatz": {
+    "bloecke": 1,
+    "kurz_m": 279,
+    "lang_m": 399
+   },
+   "Hafenrand": {
+    "bloecke": 4,
+    "kurz_m": 106,
+    "lang_m": 352
+   },
+   "Hinter der Meile": {
+    "bloecke": 14,
+    "kurz_m": 48,
+    "lang_m": 98
+   },
+   "Hörma und Söhne": {
+    "bloecke": 1,
+    "kurz_m": 267,
+    "lang_m": 507
+   },
+   "Kanalufer Nord": {
+    "bloecke": 9,
+    "kurz_m": 66,
+    "lang_m": 78
+   },
+   "Platte Ost": {
+    "bloecke": 5,
+    "kurz_m": 147,
+    "lang_m": 348
+   },
+   "Platte West": {
+    "bloecke": 4,
+    "kurz_m": 144,
+    "lang_m": 368
+   },
+   "Schlachthof": {
+    "bloecke": 1,
+    "kurz_m": 213,
+    "lang_m": 279
+   },
+   "Schrägenviertel": {
+    "bloecke": 16,
+    "kurz_m": 36,
+    "lang_m": 100
+   },
+   "Uferwiese": {
+    "bloecke": 2,
+    "kurz_m": 80,
+    "lang_m": 360
+   },
+   "Wallanlagen": {
+    "bloecke": 2,
+    "kurz_m": 64,
+    "lang_m": 771
+   }
+  }
+ },
+ "zu_steil": [
+  {
+   "x": 156,
+   "y": 293,
+   "pct": 18.5,
+   "klasse": "wohn",
+   "laenge_m": 54
+  },
+  {
+   "x": 164,
+   "y": 293,
+   "pct": 15.2,
+   "klasse": "wohn",
+   "laenge_m": 3
+  },
+  {
+   "x": 167,
+   "y": 228,
+   "pct": 20.4,
+   "klasse": "wohn",
+   "laenge_m": 30
+  },
+  {
+   "x": 165,
+   "y": 263,
+   "pct": 16.9,
+   "klasse": "wohn",
+   "laenge_m": 12
+  },
+  {
+   "x": 648,
+   "y": 332,
+   "pct": 15.9,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 162,
+   "y": 380,
+   "pct": 21.4,
+   "klasse": "wohn",
+   "laenge_m": 18
+  },
+  {
+   "x": 160,
+   "y": 404,
+   "pct": 17.6,
+   "klasse": "wohn",
+   "laenge_m": 12
+  },
+  {
+   "x": 652,
+   "y": 398,
+   "pct": 16.3,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 164,
+   "y": 470,
+   "pct": 15.7,
+   "klasse": "wohn",
+   "laenge_m": 6
+  }
+ ],
+ "pruefung": [
+  {
+   "nr": "S1",
+   "regel": "keine losen Enden (jede Straße endet an Straße, Wendestelle oder Ausfahrt)",
+   "wert": "0 lose Enden",
+   "ok": true
+  },
+  {
+   "nr": "S4",
+   "regel": "höchstens vier Arme je Knoten",
+   "wert": "größte Zahl 4",
+   "ok": true
+  },
+  {
+   "nr": "S20",
+   "regel": "Nebenstraßen: steiler als ihre Klasse nur als Steilstück (höchstens 22 %, höchstens 60 m)",
+   "wert": "9 Steilstücke, steilstes 21.4 %, längstes 54 m",
+   "ok": true
+  }
+ ]
+}

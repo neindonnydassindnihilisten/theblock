@@ -1,4 +1,4 @@
-# THE BLOCK – Bauzettel: Boden formen (13.11.2026, 15:08) – wartet auf Okay
+# THE BLOCK – Bauzettel: Boden formen (13.11.2026, 15:08) – Okay 15:16 (Sprache: „Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind“); Lieferung 0 fertig, Bau wartet auf deinen Blick auf die Probe
 
 Anlass: Höhenprüfung und Suchlauf (`systemcheck.md`, Abschnitte 8 und 9), Auftrag 15:06 („1. Ja“). **Nichts davon ist gebaut.**
 Der erste Bauzettel nach der Regel „Erst messen, dann bauen“ (13.11., 14:42): Abschnitt 3 nennt die Werkzeuge, die **vor** dem Bau stehen müssen.
@@ -66,3 +66,44 @@ Die Welt legt heute alles auf das rohe Gelände (ein Höhenpunkt alle 12 m). Die
 
 ## 8. Ablauf
 Okay → **Lieferung 0:** die fehlenden Werkzeuge, Ausgangswerte, Bildrunde „vorher“, Probe-Datei mit feinem Gelände → dein Blick auf die Probe und die Ziele für B9 → **Lieferung 1:** Straßen, Brücken, Ring (Punkte 1–4) → **Lieferung 2:** Wasser, Plätze, Türen (Punkte 5–7) → je eine Spieldatei.
+
+## 9. Ergebnis Lieferung 0 (13.11., 16:00) – Werkzeuge stehen, Ausgangswerte gemessen, **noch nichts geformt**
+
+**Werkzeuge (alle im Sammellauf `tools/welt_tests.sh`):**
+| Werkzeug | prüft |
+|---|---|
+| `tools/pruef_strassenhoehe.py` | B1–B5 (Boden gegen Profil, quer, Knicke, Brückenenden) |
+| `tools/pruef_welt_karte.py` | B6–B8 und mehr: Wasser, Plätze, Türen, Kreuzungen, Häuser auf Straßen, Spuren, Übergänge |
+| `tools/pruef_welt_bau.py` (neu) | liest die **gebaute Spieldatei**: K1 lichte Höhe über jeder Straße, K2 Körper auf dem Boden, K3 Böschungen, K4 würde der Motor ein Auto unter einer Brücke auf die Platte heben |
+| `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` (neu) | feste Bildrunde: 51 Standorte (alle Viertel, Brücken, Durchfahrten, Stationen, Sonderbauten, Hang, Ufer, Werk, Parks), je Augenhöhe und von oben; Blätter und Vergleich vorher/nachher unter `art/welt/pruef/bildrunde/<stand>/` |
+| beide Prüfskripte mit `WELT=<spieldatei>` | messen die Höhe einer gebauten Datei statt der Karte (für die Probe und später für den Umbau) |
+
+**Ausgangswerte (Entwurf 15, heutige Welt):**
+| Nr. | Wert |
+|---|---|
+| B1 | Median 3 cm, 1,3 % über 1 m, größte 27,9 m |
+| B2 | 0,7 % über 10 %, größte 20,5 % |
+| B3 | größter Knick 48 Prozentpunkte |
+| B4 | 12 Brückenenden mit 30 cm bis 1,8 m |
+| B6 | 6 von 6 Gewässern schief, bis 2,1 m |
+| B7 | 8 von 42 Plätzen uneben |
+| B8 | 111 von 1.248 Eingängen über 1 m |
+| K1 | 15 Kreuzungen Straße/Bauwerk, kleinste lichte Höhe **4,0 m** (Bahnbrücke über der Westachse), 2 unter 4,5 m – **neuer Befund**: Regel H5 der Karte verlangt 4,7 m unter der Fernbahn |
+| K2 | 0 Körper schweben, 0 versinken |
+| K3 | Böschungen bis 66 %, keine über 1 : 1,5 |
+| K4 | 0 von 5.427 Spurpunkten würden auf eine Brücke gehoben |
+
+**Vorgeschlagene Ziele für B9:** K1 überall mindestens 4,5 m (Fernbahn 4,7 m); K2 bleibt 0/0; K3 keine Stelle über 1 : 1 ohne Stützmauer; K4 bleibt 0.
+
+**Probe-Datei** `dist/der-block-probe-fein.html` (Höhe je Feld statt alle 4 Felder, sonst nichts geändert):
+| | heute | Probe |
+|---|---|---|
+| Dateigröße | 6,8 MB | 8,7 MB (+1,9 MB; im Bau würde die Höhe als Bild gespeichert, erwartet deutlich weniger – nicht gemessen) |
+| Dreiecke | 242.000 | 1.350.000 |
+| Zeit je Bild hier ohne Grafikkarte | 0,69 s | 1,60 s (2,3-mal so lang) |
+| Speicher (JavaScript) | 123 MB | 239 MB |
+| B1 / B2 / B3 | wie oben | praktisch gleich; **Knicke über 12 % steigen von 0,04 % auf 0,13 %** |
+
+**Was die Probe zeigt:** Feineres Gelände allein behebt nichts – es macht die Straße sogar unruhiger, weil man die rohen Hügel jetzt genauer sieht. Das Formen (Punkte 2–7) ist der eigentliche Schritt. Ob 1,35 Millionen Dreiecke auf deinem Rechner flüssig laufen, kann ich hier nicht messen.
+**Dabei aufgefallen, nicht geprüft:** Das Höhenraster der Welt liegt möglicherweise um ein halbes Feld (1,5 m) versetzt gegen die Höhe der Karte (der Generator nimmt Feld 4i+2, die Welt setzt den Punkt auf die Feldgrenze). Wird vor Lieferung 1 geklärt.
+**Kartenrunde 3** (Grundstück halb, Westpark, Ostpark, Mauer 3,5 m) ist mit diesen Werkzeugen gebaut und gemessen – Bildrunde vorher (`entwurf14-vorher`) und nachher (`entwurf15`) mit Vergleichsblättern.

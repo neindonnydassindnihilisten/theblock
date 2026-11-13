@@ -100,9 +100,9 @@
    }
   ],
   "lieferung2": {
-   "mauer_m": 1413,
-   "mauerstuecke": 414,
-   "mauerreste": 7,
+   "mauer_m": 939,
+   "mauerstuecke": 306,
+   "mauerreste": 6,
    "stationen": 7,
    "haltestellen": 25,
    "telefone": 14,
@@ -113,7 +113,7 @@
     ],
     "breite_m": 12.0
    },
-   "namen": 209,
+   "namen": 211,
    "namen_weit": 51
   },
   "boden": {

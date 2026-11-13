@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+# THE BLOCK – Prüfung der gebauten Welt (Bauzettel „Boden formen“, Lieferung 0; Regel „Erst messen, dann bauen“, 13.11.2026).
+# Liest die gebaute Spieldatei (alle Körper, Brücken, Höhenraster so, wie der Motor sie bekommt) und das Spurnetz – nicht die Karte.
+#   K1 lichte Höhe über jeder Straße (Brücken, Bahnbrücken, Hochbahn, Bahnsteige, Dächer der Stationen)
+#   K2 Körper auf dem Boden: schwebt etwas, versinkt etwas?
+#   K3 Böschungen: wie steil ist der Boden abseits der Straßen, gibt es Sprünge?
+#   K4 Verkehr unter Brücken: würde der Motor ein Auto auf die Brücke heben, das darunter fährt?
+# Aufruf: python3 tools/pruef_welt_bau.py [spieldatei] [kartenordner]   (Standard dist/der-block-rohbau.html, art/karte2). Bericht, Rückgabewert 0.
+import json, sys, os, math
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+import numpy as np
+DATEI = sys.argv[1] if len(sys.argv) > 1 else 'dist/der-block-rohbau.html'; ORD = sys.argv[2] if len(sys.argv) > 2 else 'art/karte2'
+s = open(DATEI).read(); D, _ = json.JSONDecoder().raw_decode(s[s.index('const D=') + 8:]); SN = json.load(open(ORD + '/spurnetz.json')); KB = json.load(open(ORD + '/block.json'))
+FM = D['feld']; W, H = D['w'], D['h']; G = D['gel']; GW, GH, GS = G['w'], G['h'], G['r'] * FM; GZ = np.array(G['z'], np.float32).reshape(GH, GW) / 10
+T = np.zeros(W * H, np.uint8); i = 0
+for k in range(0, len(D['t']), 2): T[i:i + D['t'][k + 1]] = D['t'][k]; i += D['t'][k + 1]
+T = T.reshape(H, W)
+def hoehe(x, z):
+    u = min(max((x - GS / 2) / GS, 0), GW - 1.000001); v = min(max((z - GS / 2) / GS, 0), GH - 1.000001)
+    i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = GZ[j, i], GZ[j, i + 1], GZ[j + 1, i], GZ[j + 1, i + 1]
+    return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+def feldtyp(x, z): return int(T[min(H - 1, max(0, int(z / FM))), min(W - 1, max(0, int(x / FM)))])
+BR = D['bruecken']
+for b in BR: b['bb'] = (min(q[0] for q in b['p']), min(q[1] for q in b['p']), max(q[0] for q in b['p']), max(q[1] for q in b['p']))
+def deck(x, z):                         # wie im Motor
+    bd = 1e9; by = None; wer = None
+    for b in BR:
+        a_, b_, c_, d_ = b['bb']; hw = b['hw']
+        if x < a_ - hw or x > c_ + hw or z < b_ - hw or z > d_ + hw: continue
+        P = b['p']
+        for i in range(len(P) - 1):
+            a, c = P[i], P[i + 1]; dx, dz = c[0] - a[0], c[1] - a[1]; l = dx * dx + dz * dz or 1; t = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l)); d = (a[0] + t * dx - x) ** 2 + (a[1] + t * dz - z) ** 2
+            if d < hw * hw and d < bd: bd = d; by = a[2] + t * (c[2] - a[2]); wer = b['n']
+    return by, wer
+ARTEN = D['arten']; OBEN = ('bruecke', 'bahnbruecke', 'hochbahn', 'bahnsteig', 'stationsdach')
+def unterkante(h, x, z):                # Unterkante eines Körpers an der Stelle (mit Scherung der Brückenstücke)
+    y = h['z']
+    if h.get('sh'):
+        x0, z0, x1, z1, dy = h['sh']; dx, dz = x1 - x0, z1 - z0; t = ((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz or 1); y += (min(1, max(0, t)) - .5) * dy
+    return y
+def drin(P, x, z):
+    c = False; j = len(P) - 1
+    for i in range(len(P)):
+        a, b = P[i], P[j]
+        if (a[1] > z) != (b[1] > z) and x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]: c = not c
+        j = i
+    return c
+ZELLE = 30.0; gitter = {}
+for h in D['haus']:
+    if ARTEN[h['a']] not in OBEN: continue
+    xs = [q[0] for q in h['p']]; zs = [q[1] for q in h['p']]; h['bb'] = (min(xs), min(zs), max(xs), max(zs))
+    for gi in range(int(min(xs) // ZELLE), int(max(xs) // ZELLE) + 1):
+        for gj in range(int(min(zs) // ZELLE), int(max(zs) // ZELLE) + 1): gitter.setdefault((gi, gj), []).append(h)
+KA = {k['id']: k for k in KB['netz']['kanten']}
+ERG = {}
+def zeile(nr, was, wert, bsp=()): ERG[nr] = dict(was=was, wert=wert, bsp=list(bsp)[:8]); print('%-3s %-70s %s' % (nr, was, wert)); [print('      ' + b) for b in list(bsp)[:8]]
+
+# ---- K1 lichte Höhe und K4 Verkehr unter Brücken
+licht = {}; gehoben = []; n1 = 0
+for r in SN['richtungen']:
+    ka = KA.get(r['kante'], {}); eigen_bruecke = ka.get('ebene') == 'bruecke'
+    for q in r['p'][::2]:
+        x, z = q[0] * FM, q[1] * FM
+        if not (0 <= x < W * FM and 0 <= z < H * FM): continue
+        n1 += 1; g = hoehe(x, z); dk, wer = deck(x, z); auf_deck = dk is not None and dk > g + .3
+        boden = dk if (auf_deck and eigen_bruecke) else g
+        if auf_deck and not eigen_bruecke and feldtyp(x, z) in (1, 2, 9): gehoben.append((r.get('n', ''), round(q[0]), round(q[1]), wer, round(dk - g, 1)))
+        for h in gitter.get((int(x // ZELLE), int(z // ZELLE)), ()):
+            a_, b_, c_, d_ = h['bb']
+            if x < a_ or x > c_ or z < b_ or z > d_ or not drin(h['p'], x, z): continue
+            l = unterkante(h, x, z) - boden
+            if l < .6: continue                                   # das ist die eigene Platte unter den Rädern
+            key = (ARTEN[h['a']], r.get('n', '') or ka.get('kl', ''))
+            if key not in licht or l < licht[key][0]: licht[key] = (l, round(q[0]), round(q[1]))
+eng = sorted([(v[0], k, v[1], v[2]) for k, v in licht.items()])
+zeile('K1', 'Lichte Höhe über Straßen: Kreuzungen von Straße und Bauwerk', '%d Stellen · kleinste %.1f m · unter 4,5 m: %d' % (len(eng), eng[0][0] if eng else 0, sum(1 for e in eng if e[0] < 4.5)),
+      ['%.1f m  %s über %s bei Feld %d,%d' % (e[0], e[1][0], e[1][1], e[2], e[3]) for e in eng])
+orte4 = {}
+for g_ in gehoben: orte4.setdefault((g_[0], g_[3]), []).append(g_)
+zeile('K4', 'Spurpunkte unter einer Brücke, die der Motor auf die Platte heben würde', '%d von %d Punkten an %d Stellen' % (len(gehoben), n1, len(orte4)),
+      ['%s unter Brücke %s: %d Punkte, z. B. Feld %d,%d (Platte %.1f m über dem Boden)' % (k[0] or 'Straße', k[1], len(v), v[0][1], v[0][2], v[0][4]) for k, v in orte4.items()])
+
+# ---- K2 Körper auf dem Boden
+schwebt = []; versinkt = []; haengt = 0; n2 = 0
+for h in D['haus']:
+    a = ARTEN[h['a']]
+    if a in OBEN: continue
+    n2 += 1; gs = [hoehe(q[0], q[1]) for q in h['p']]; u = h.get('u', h['z']); top = h['z'] + h['h']
+    if u - max(gs) > 1.5 and a in ('wartehaus', 'stuetze'): haengt += 1; continue          # Dach des Wartehäuschens, Stützen des Stationsdachs: gewollt über dem Boden
+    luft = u - min(gs)
+    if luft > .02: schwebt.append((luft, a, h.get('nr'), round(h['p'][0][0] / FM), round(h['p'][0][1] / FM)))
+    if top < max(gs) + .5: versinkt.append((max(gs) - top, a, h.get('nr'), round(h['p'][0][0] / FM), round(h['p'][0][1] / FM)))
+schwebt.sort(reverse=True); versinkt.sort(reverse=True)
+zeile('K2', 'Körper auf dem Boden (%d geprüft, %d hängen gewollt)' % (n2, haengt), 'schwebt: %d · ragt weniger als 0,5 m aus dem Boden: %d' % (len(schwebt), len(versinkt)),
+      ['schwebt %.2f m: %s Nr. %s bei %d,%d' % s_ for s_ in schwebt[:4]] + ['versinkt (Boden %.2f m über der Oberkante): %s Nr. %s bei %d,%d' % (v[0] + .5 - .5, v[1], v[2], v[3], v[4]) for v in versinkt[:4]])
+
+# ---- K3 Böschungen: Gefälle zwischen Nachbarpunkten des Höhenrasters, abseits von Fahrbahn, Gehweg, Brücke, Wasser
+st = []; 
+for dj, di in ((0, 1), (1, 0)):
+    a = GZ[:GH - dj, :GW - di]; b = GZ[dj:, di:]; pct = np.abs(b - a) / GS * 100
+    jj, ii = np.nonzero(pct > 0)
+    for j, i in zip(jj, ii):
+        x0, z0, x1, z1 = (i + .5) * GS, (j + .5) * GS, (i + di + .5) * GS, (j + dj + .5) * GS
+        if feldtyp(x0, z0) in (1, 2, 9, 4) or feldtyp(x1, z1) in (1, 2, 9, 4): continue
+        st.append((float(pct[j, i]), round(x0 / FM), round(z0 / FM), float(abs(b[j, i] - a[j, i]))))
+p = np.array([s_[0] for s_ in st]); st.sort(reverse=True)
+zeile('K3', 'Böschungen abseits der Straßen (Raster %.0f m, %d Nachbarpaare)' % (GS, len(st)), 'Median %.1f %% · 99 %% unter %.0f %% · größte %.0f %% · über 67 %% (1 : 1,5): %d · über 100 %%: %d · größter Höhensprung %.1f m' % (
+    np.median(p), np.percentile(p, 99), p.max(), int((p > 67).sum()), int((p > 100).sum()), max(s_[3] for s_ in st)), ['%.0f %% bei Feld %d,%d (%.1f m)' % s_ for s_ in st[:4]])
+json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)

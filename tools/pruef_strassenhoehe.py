@@ -9,6 +9,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 import numpy as np
 B = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'art/karte2/block.json')); M = float(B['massstab'])
 GEL = B['gelaende']; GW, GH, GR = GEL['w'], GEL['h'], GEL['raster']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0
+if os.environ.get('WELT'):   # Höhe so, wie eine gebaute Spieldatei sie hat (z. B. WELT=dist/der-block-probe-fein.html) – statt der Karte
+    _s = open(os.environ['WELT']).read(); _D, _ = json.JSONDecoder().raw_decode(_s[_s.index('const D=') + 8:]); GEL = _D['gel']
+    GW, GH, GR = GEL['w'], GEL['h'], GEL['r']; Z = np.array(GEL['z'], np.float32).reshape(GH, GW) / 10.0; print('Höhe aus', os.environ['WELT'], '(Raster %d Felder)' % GR)
 def hoehe(x, z):
     u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
     i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]

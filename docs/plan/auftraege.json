@@ -6580,6 +6580,117 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-1516",
+   "zeit": "2026-11-13 15:16",
+   "wortlaut": "[Sprache, im Auto] Ja, links und rechts Park, eigentlich ganz lustig die Idee. Mach einfach mal zuerst, nenn die einfach nach ihren Himmelsrichtungen. Also zum Beispiel Ost- und Westpark. Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind und dass ab jetzt die Fehler, die wir bis jetzt vermeiden können, nicht mehr vorkommen.\n\n[15:16] Los",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Grundstück halb so groß mit Westpark und Ostpark links und rechts; Mauer 3,5 m (Kartenrunde 3)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json | grep -A1 \"^A27\"",
+       "erwartet": [
+        "A27 +passt",
+        "3.5 m hoch",
+        "Tor in der Mitte True",
+        "Westpark und Ostpark draußen True"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;a=json.load(open('presets/der-block-v82-entwurf14/karte/block.json'));b=json.load(open('art/karte2/block.json'));print('anders',sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k)))\"",
+       "erwartet": [
+        "anders \\['orte', 'werk'\\]"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/preset.py check",
+       "erwartet": [
+        "entwurf15 +in Ordnung",
+        "entwurf13 +in Ordnung"
+       ],
+       "verboten": [
+        "BESCH"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/bildrunde/entwurf15/vergleich-9.jpg"
+      },
+      {
+       "art": "blick",
+       "was": "Westpark, Ostpark, Mauer und Tor im Spiel"
+      }
+     ],
+     "fehlt": "Gebaut und gemessen (Entwurf 15). Sperren nach dem Blick des Projektinhabers"
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel „Boden formen“ freigegeben – aber erst loslegen, wenn alle Werkzeuge stehen: Lieferung 0 (fehlende Prüfwerkzeuge, Ausgangswerte, Bildrunde, Probe-Datei)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py",
+       "erwartet": [
+        "^K1",
+        "^K2",
+        "^K3",
+        "^K4"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_tests.sh",
+       "enthaelt": [
+        "pruef_welt_bau.py",
+        "pruef_welt_karte.py",
+        "pruef_strassenhoehe.py",
+        "welt-lieferung2"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "test/welt-bildrunde.cjs"
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-probe-fein.html"
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "## 9. Ergebnis Lieferung 0",
+        "Ausgangswerte",
+        "Probe-Datei"
+       ]
+      }
+     ],
+     "fehlt": "Lieferung 0 fertig (Werkzeuge, Ausgangswerte, Bildrunde, Probe-Datei). Lieferung 1 und 2 (das Formen) warten auf den Blick des Projektinhabers auf die Probe (Geschwindigkeit) und auf die Ziele für B9"
+    },
+    {
+     "nr": 3,
+     "text": "Sicherstellen, dass vermeidbare Fehler nicht mehr vorkommen (Werkzeuge vor dem Bau)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Erst messen, dann bauen"
+       ]
+      }
+     ],
+     "fehlt": "Werkzeuge für alles, was ich mir für diesen Bau als Fehler vorstellen kann, stehen und laufen im Sammellauf. Eine Garantie, dass nie wieder etwas unbemerkt bleibt, kann ich nicht geben – nur, dass jede Angabe der Karte und jeder Körper der Welt gemessen wird und die Bildrunde jede Lieferung zeigt"
+    }
+   ]
   }
  ]
 }

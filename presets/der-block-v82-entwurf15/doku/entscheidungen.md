@@ -1,0 +1,851 @@
+# THE BLOCK – Entscheidungen des Projektinhabers (laufende Liste, Stand 11.11.2026, 23:59 Uhr; Überholtes ist durchgestrichen und verweist auf den neuen Stand)
+
+Eine Stelle für alles, was entschieden ist. **Bei Widerspruch zu einem älteren Dokument gilt diese Liste.** Die Einzel-Dokumente werden mit der nächsten Fassung des Gesamtplans nachgezogen.
+(Arbeitskopie im Projektordner: `theblock/docs/plan/entscheidungen.md`.)
+
+## Fragerunde 11.11., 20:20
+- **Sichten: frei umschaltbar** (von oben, Third Person, Ego), alle drei gleichwertig.
+- **Figuren: Papierfiguren** (flache, gezeichnete Figuren in der 3D-Welt).
+- **Höhe: stärker, mit Steilstücken** (mehr Stufen, steile Straßen, Aussichtspunkte).
+- **Als Nächstes: erst den Gesamtplan neu schreiben.** Erledigt als `the-block-gesamtplan.md`, Fassung 2; wartet auf Abnahme.
+- Größe: Der Block (1,5 km) entspricht etwa einer Insel von GTA 3; weitere, größere Stadtteile sind gewollt. Die Karte wird dafür in Kacheln mit Übergängen angelegt.
+- Die Datenordner von GTA 3, Vice City und San Andreas sind ausgewertet (Studie, Teil F).
+
+## Stilvorlagen (Fragerunde 11.11., 20:40) – gilt für alle neuen Bilder
+- **Alle bisherigen Stilvorlagen sind raus, außer:** Bild A (`art/ui/vorschau/4-mix-a.webp`) und die Bilder im Stil der Hände.
+- **Gültige Vorlagen** (Blatt `art/stil/vorlagenblatt.png`, Nummern 1–27): Bild A; Armaturenbrett; Dreh-Hände (`art/roll`); Hände in allen Posen, roh und eklig (`art/fp/src`); Drogen-Bilder (Line, Pille, Pappe, Blech, Kruste, Drogen-Blatt); Innenraum Auto und Taxi-Rückbank; die Anzeigen-Vorschauen (Zettel + Edding, Fotokopie, Buntstift, Mischung B).
+- **Nicht mehr Vorlage:** die bisherigen Fassaden, die bisherigen Figuren (Passanten und eigene Figur), das Kiez-Lieblingsstück, Laden-Fronten, Auto-Blätter. Die Bilder bleiben im Spiel, bis sie neu gemacht sind; neue Bilder werden nicht mehr nach ihnen gemalt.
+- Das ist der früher besprochene **„leicht abgefuckte" Stil**: gezeichnet mit Stift, leicht übertrieben realistisch, von roh bis eklig.
+- **Inspiration Def Jam** (vom Projektinhaber, 20:40): der Look von Def Jam: Fight for NY und der 90er-Hip-Hop-Grafik: Urban Grunge (starke Konturen, Graffiti, Spritzer, harte Straßendynamik), rohes plakatives Grafikdesign aus der Graffiti-Kultur, fette Aufkleber-Schrift, Neon- und Scheinwerfer-Kontraste. **Soll wirken in:** Figuren, Anzeigen und Menüs, Schildern und Wänden in der Welt, Titelbild und Zwischenbildern.
+- **Ergänzung 20:55, Häuser im Bleistift-Stil:** Der Projektinhaber hat elf Bleistift- und Tuschezeichnungen von Straßen und Häusern und eine Zeichenanleitung (Altstadt-Fassade) als Richtung für Gebäude geschickt: „nur Hände als Vorlage für Städte ist vielleicht unklug." Gemeinsame Merkmale: sichtbare Schraffur (Fassaden von unten nach oben, Straße in Laufrichtung), Fenster dunkel mit hellem Spiegelstreifen, fette Bordstein- und Umrisslinien, Papier scheint durch, verwischte Wolkenhimmel, leicht schiefe Linien. **Diese Bilder sind Werke anderer Zeichner und werden nicht als Bildvorlage an fal gegeben;** sie dienen als Beschreibung der Zeichenweise. Daraus entstehen eigene Gebäude-Vorlagen („Stil-Anker"), die der Projektinhaber abnimmt und die dann für alle Gebäude gelten. Offen: wie viel Farbe (reiner Bleistift oder Bleistift mit wenig Farbe wie bei den Händen), wie sauber oder krakelig.
+- **21:00, Farbe und Leitvorlage:** Die Stadt wird **farbig**. **NBA Street ist „die perfekte Stilvorlage"**; die Bleistift-Bilder waren nur zur Orientierung für Häuser. Leitsatz: Street- und Hip-Hop-Ästhetik der 90er mit europäischem und deutschem Flair, alles gezeichnet wie auf einen karierten Block. **Strich nach Viertel** (sauber bis krakelig je nach Zustand) ist gewollt, „müsste aber gut durchgedacht und designed werden". Entwurf dazu: `the-block-stil.md`.
+- **21:03: Metall und Chrom sind raus** aus dem Stil („könnte irritieren").
+- **21:04 bis 21:10, Bausatz statt Karten-Gemälde:** Bilder sollen jede neue Karte und spätere Stadtteile überleben. Gewollt sind **schönere und einzigartige Gebäude, nicht nur Quader**, je Viertel passend. **Erst die Architektur mit Maßen festlegen, dann generieren.** Entwurf: `the-block-architektur.md` (Grundmaße, Formbausteine, Bausatz je Viertel, Einzelstücke, Prüfregeln).
+- Annahmen von Claude, weil nicht beantwortet (bitte korrigieren): Karos bleiben dünn über allem wie heute; Fassaden werden neu im Stil von Bild A und der Hände gemalt, Zustand je nach Schicht von roh bis eklig.
+
+## Altes Spiel (Fragerunde 20:40)
+- **Rausnehmen:** alte Stadt (Beton City), Kiez-Probe und Level-Editor dürfen aus dem Spiel entfernt werden. Die alten Fassungen bleiben als ZIP erhalten. Umsetzung zusammen mit dem Wechsel auf den neuen Motor, nicht vorher.
+- **Gesamtplan Fassung 2 ist noch nicht abgenommen** („Erst den Plan lesen"). Bis dahin nur Vorlagen und Proben, kein Bau am Motor.
+
+## Geschichte und Mächte (11.11., 22:02) – Einzelheiten in `the-block-geschichte.md`
+- **Anfang:** unschuldig im Knast → zwielichtiger Anwalt holt einen heraus → Kesselhaus von einem „anonymen Wohltäter" → kein Geld → freie Wahl, wie man anfängt (legal und illegal) → hocharbeiten, später Unternehmen kaufen.
+- Im Kesselhaus ist „zufälligerweise" alles für **Unterschlupf und die Anfänge einer Weedfarm**; der Rest kommt aus dem **Baumarkt**.
+- **„LKW" = Leberkäsweckle** (bestätigt).
+- **Bäckerei-Kette:** einzige Bäckerei im Block **und** an krummen Dingern beteiligt, wichtig für die Geschichte, zwielichtig, „aber guter Leberkäsweckle".
+- **Hafengang heißt „Fischgesichter"** (Platzhalter). Dazu eine **Plattenbaugang** (ohne Namen). Die Aufmerksamkeit von Bäckerei, Hafengang oder Plattenbaugang zieht man irgendwann „durch bestimmte Faktoren" auf sich.
+- **Geklärt (22:23): Es bleibt bei zwei Crews.** Die **Kiezgrößen von der Meile** (Türsteher, Schutzgeld) **kommen aus dem Plattenbau**; das ist die „Plattenbaugang". Die **Hafenleute** werden von allen anderen im Block als **„Fischgesichter"** beschimpft; wie sie wirklich heißen, weiß man am Anfang nicht. Dazu die Bäckerei-Kette als dritte Macht.
+- **Knast:** eigener, abgelegener Ort, nicht mit der Stadt verbunden; **vorerst ein Ladebild**. Später wäre gut: Man kann in den Knast kommen und auf verschiedenen Wegen wieder herauskommen.
+- **Orte der Handlung außerhalb des Blocks** (in anderen Stadtteilen) müssen am Anfang nicht gebaut werden. Annahme von Claude: Das betrifft Knast, Kanzlei und Zentrale der Bäckerei; der Baumarkt bleibt im Block, weil man dort für die Weedfarm einkauft.
+- **Namen: Platzhalter**, werden später ersetzt (Bäckerei-Kette, Anwalt, Crews).
+
+## Kesselhaus und Einrichten (11.11., 22:23)
+- **Das Kesselhaus hat einen schönen, alten, geräumigen Garten.**
+- **Innen:** industriell, Lagerhaus, alte Dampfmaschinen, „industrielle Stimmung, aber gemütlich". Irgendwo ist eine **coole Wohnung eingebaut**: ein gemütlicher Platz mitten im Industriechaos, **mit Ausblick auf alles, was man sich mit der Zeit einrichtet und aufbaut** (Lager, Weedplantage, andere „Labore", Möbel und Deko).
+- **Neue Mechanik: gekaufte Immobilien von innen einrichten.** Zum Beispiel über einen **cool gezeichneten Möbelkatalog**, aus dem man bestellt. **Inspiration: Die Sims.**
+
+## Karte 2: Größe und besondere Orte (11.11., 21:35)
+- **Größe: mittel.** 768 × 768 Felder = 2,3 km Kantenlänge, 5,3 km². Kachelgröße bleibt 64 Felder (12 × 12 Kacheln).
+- **Maßstab hochschrauben, nichts Bestimmtes aufblasen:** Die Stadt wächst als Ganzes und realistisch, nach den Stadt-Vorlagen (Hamburg, Berlin, Manhattan, Hongkong), den Karten- und Straßenbau-Regeln und den Verhältnissen; verbunden mit Bevölkerungsverteilung, benannten Personen und dem Sozialsystem.
+- **Öffentliche Sportplätze**, auf denen man trainieren kann; für alles kommen später Minispiele.
+- **Basketballplätze** (mehrere) für das spätere Basketball-Minispiel. **Ein besonderer, cooler Platz, an dem sich die „Korbfreunde" treffen.**
+- **Ein Skaterplatz** für die spätere Skateboard-Mechanik.
+- **Das „Kesselhaus":** die erste Basis, die man durch die Geschichte bekommt (Geschichte kommt noch). Ein altes, schönes Industriegebäude. Fotos vom Projektinhaber (21:44) liegen als Orientierung in `art/stil/orte/kesselhaus-*.jpg` (nur zum Ablesen von Form und Stimmung, nicht als Bildvorlage für den Generator). Was man sieht: weiß verputzter Hallenbau mit flachem Giebel und rundem Fenster darin, hohe Sprossenfenster in Dreiergruppen, roter Backstein-Schornstein mit Stahltreppe, grauer runder Betonturm an der Seite, niedriger Anbau mit rotem Ziegeldach und grünen Türen, Parkplatz und Grün davor. Innen eine hohe Maschinenhalle mit einem alten, graublau gestrichenen Großdiesel mit Schwungrad und Generator, Rohren, Geländern und gefliestem Boden.
+- **Altes, etwas „abgefucktes" Rathaus mit kleinem Marktplatz davor.**
+- **Platz der „Korbfreunde": unter der Hochbahn.** Muss später gut gestaltet werden.
+- **Prinzip für besondere Orte (21:44):** Manche besonderen Orte spielt man **nur in Ego oder Third Person**, sobald man dort ankommt; und es gibt eine **eigene, animierte Ansicht, wenn man daran vorbeifährt**. „Dieses Prinzip ist generell nicht schlecht für besondere Orte."
+- **Bäckerei-Kette mit Monopol im Block:** Dort kauft man „LKWs" (von Claude gelesen als Leberkäsweckle; bitte bestätigen) und anderes deutsches Fast Food. Name der Kette kommt vom Projektinhaber.
+- **Kleine Currywurst-Stände, immer wieder**, so gesetzt, dass sie im Straßensystem Sinn ergeben (Kreuzungen, Haltestellen, Märkte, vor Kneipen, am Hafen).
+- **Alles Genannte gehört in den Plan, auch als Mechanik** (Auftrag 21:44). Liste: Gesamtplan, Abschnitt 11.
+- „Sollte auch erstmal reichen für den Block."
+
+## Gebäudehöhe, Kamera und Skyline (11.11., 21:16)
+- **Hohe Häuser und Skyline sind gewollt, auch Wolkenkratzer.** Dass man von oben dann nur die Straße sieht, auf der man fährt, ist erwünscht („ist immersive").
+- **Regler für die Kamerahöhe** in der Sicht von oben.
+- **Fernsicht:** In der Ferne soll man die nächste Stadt an ihren Hochhausbezirken erkennen, auch wenn sie sehr weit weg ist („wäre der Wahnsinn").
+- Messung GTA 3 (Kollisionsdateien): Mitte der Gebäudehöhen 26 m, mittlere Hälfte 12 bis 44 m, höchstes Zehntel ab 67 m, Hochhäuser 170 bis 440 m; im rauen ersten Stadtteil Mitte 25 m, fast alles unter 50 m.
+- **Skyline der Nachbarstadt: gemischt** (Bankentürme, Büro-Hochhäuser und überzeichnete Wolkenkratzer nebeneinander).
+- **Fachwerk erstmal weglassen**; kommt später mit Altstadt-Bezirken. Der Bausatz „Fachwerk und Giebelhaus" ruht, der Alte Kern in Der Block wird Gründerzeit und älterer Altbau.
+- Folgen für die Technik: drei Detailstufen je Gebäude (nah mit allen Teilen, mittel als einfacher Körper mit Bild, fern als Umriss in der Skyline); jeder Stadtteil liefert aus dem Generator seinen Umriss für die Fernsicht; Sichtweite in Ego und Third Person bis zum Horizont für Umrisse, nicht für Einzelheiten.
+
+## Voraussetzungen für mehrere Stadtteile (Auftrag 20:25: „Lass uns diese Voraussetzungen erfüllen")
+- **Kacheln:** in der Karte seit V80 (64 Felder Kante, Anschlüsse am Rand, Prüfregeln W1–W5). Nachladen im Spiel kommt mit dem neuen Motor.
+- **Kleine Menge gleichzeitig:** erste Messung: 1.000 Leute kosten 1,4 ms Rechenzeit je Schritt (Budget 16 ms). Grenze wird das Zeichnen sein; Messung dafür im neuen Motor.
+- **Bilder:** fal ist wieder aufgeladen. Vor jedem Generieren wird gefragt. Bedarf Der Block: 74 Gebäude mit eigenem Bild (Läden, feste Bauten), rund 10 Fassaden-Bausätze für die übrigen 430 Häuser, dazu Papierfiguren.
+
+## Hauptziel und Messlatte (11.11., 19:12)
+- **Hauptziel:** Das Spiel soll wirklich so komplex und gut werden wie geplant. Alles, was dafür nötig ist, wird abgearbeitet.
+- **Messlatte für Qualität:** GTA 2, GTA 3, San Andreas und die modernen GTA, kombiniert mit allen anderen Vorbildern (Red Dead, Fable, Weed Firm, Sleeping Dogs).
+- **Zielgerät ist der PC.** Handys sind vorerst nicht wichtig (später mit Optimierung denkbar).
+- **Kein Festhalten am alten Code oder an HTML.** Eine andere Technik ist erlaubt, wenn sie besser ist. **Entschieden (19:29): Web-Technik bleibt, die Darstellung wird ganz auf 3D-Grafik umgestellt, die Grenzen werden gemessen;** Karte und Regeln werden so abgelegt, dass ein Umzug möglich bleibt.
+- **Höhe gehört in den Kartengenerator**, von der ersten Stufe an (Gelände, Brücken, Unterführungen, Rampen, Treppen), **so realistisch wie möglich im Verhältnis**. Umsetzung nach GTA 3: echte Höhe an jeder Stelle statt fester Ebenen (`the-block-re3-studie.md`, R1).
+- **Kampfsystem nach Sleeping Dogs**, dazu **verschiedene Kampfstile lernen wie in San Andreas**. Stile (bestätigt): Boxen im Boxkeller, Kickboxen in der Kampfsportschule, Ringen im Verein, Straßenkampf von einem alten Türsteher.
+- **Dev-Log als „Büchlein":** Verlauf des Projekts mit Screenshots und Beschreibungen der Arbeitsweise. Als Datei im Projektordner, auf Deutsch.
+- Das leere fal-Guthaben ist nur ein vorübergehendes Hindernis.
+- **Studie GTA 3, Vice City, San Andreas (Fassung 2):** `the-block-re3-studie.md`, 40 Prinzipien R1–R40. Zweite Quelle: gta-reversed (San Andreas).
+- **Stil bleibt:** gezeichnet, leicht „abgefuckt", mit Karos. Die Umstellung auf 3D-Grafik ändert nur die Technik, nicht den Look.
+- re3 (nachgebauter Quelltext von GTA 3): nur lesen, nur Prinzipien übernehmen, kein Code. Die Autoren erlauben nur Lernen und Modding; Take-Two hat 2021 geklagt, die Klage wurde 2023 fallen gelassen.
+
+## Recherche: Kampf
+- **Sleeping Dogs:** leichte Schläge (Kette bis fünf), schwere Schläge, Kombinationen daraus; Konter kurz vor dem Treffer (zu früh oder zu spät heißt einstecken), Konter entwaffnet; Griff gegen Gegner, die blocken: festhalten, mitziehen, schlagen, in andere werfen; Umgebung: gegriffenen Gegner zu einem markierten Gegenstand ziehen (Container, Rolltor, Säge); Angriffe aus dem Sprint, über Hindernisse springen und dabei entwaffnen; Knochenbrecher schüchtern Umstehende ein; „Face"-Leiste füllt sich durch gute Kämpfe, voll gibt sie Vorteile und Gegner zögern. Neue Techniken schaltet man nach und nach frei.
+- **San Andreas:** drei Stile bei drei Trainern (Boxen, Kung-Fu, Muay Thai), je Stil ein Lauf-Angriff, ein Boden-Angriff und eine Kombination; Voraussetzung 35 % Muskeln; Training an Geräten mit Tageslimit.
+
+## Arbeitsweise
+- **Immer alle Werkzeuge und gesammelten Informationen für den Zweck benutzen, für den sie gesammelt wurden** (Regel vom 11.11., 17:33). Für Karten heißt das: Generator (`tools/block.py`), Prüfer (`tools/block_pruef.py`), Verkehrssimulation, Kartenregeln, Straßenbau-Regeln, Bevölkerungsplan und die Stadt-Vorlagen. Keine Skizzen mehr aus Wegwerf-Skripten.
+- Erst der Verbindungsplan, dann bauen. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann.
+- Vor jedem Generieren von Bildern fragen. Nichts geht online. Entfernen und Look ändern nur nach Rückfrage.
+
+## Stadt und Karte
+- Der Block ist der erste, raue Teil der Stadt; der zweite Stadtteil kommt später.
+- Vorlage Hamburg (St. Pauli und Hafen). Der große Hafen liegt am anderen Ufer. Hinüber: erst Fähre, später Tunnel.
+- 1 Feld = 3 Meter. ~~512 × 512 Felder~~ **(überholt: 768 × 768, siehe unten)**, etwa so groß wie St. Pauli. (Bestätigt durch die Richtlinie für Stadtstraßen: ein Fahrstreifen ist 2,75 bis 3,25 m breit, also ein Feld.)
+- Die Platte liegt hinter der Bahn.
+- ~~5 bis 20 Blöcke je Viertel.~~ **(überholt: 10 bis 40, Kartenregeln Fassung 4)**
+- Die Karte wird einmal neu erzeugt, nach Kartenregeln, Straßenbau-Regeln und Bevölkerungsplan.
+- Lagepläne kommen aus dem Generator und laufen durch Prüfer und Verkehrssimulation. Das Straßennetz wird zukunftsfest angelegt (`the-block-strassenbau.md`).
+- ~~Wahrzeichen: Platzhalter.~~ **(überholt: Schornstein des Kesselhauses und Hochbunker)**
+
+## Kartengenerator (gebaut 11.11., V77)
+- **`tools/stadtgen.py`** ist der neue Generator, **`tools/stadt_derblock.py`** die Beschreibung von Der Block, **`tools/stadt_pruef.py`** die unabhängige Prüfung. Der alte Generator `tools/block.py` und die alte Karte (`art/block/block_v76.json`) bleiben liegen.
+- Ablauf: Kanten → Gerüst als Graph → Flächen → Nebennetz als Graph → Felder → Bebauung → Gebäudedaten → Wege für Leute → Ausgabe. Danach Prüfung, Spiel bauen, Verkehr simulieren.
+- Die Karte liefert jetzt zusätzlich: `netz` (Knoten mit Art und Regelung, Kanten mit Klasse, Spuren, Einbahn, Parken, Rad, Bus, Tempo, Ebene), `gebaeude` (Nummer, Eingang, Wohnungen, Bewohner, Laden, Marke, kaufbar, Nebenräume), `ecken`, Übergänge, Haltestellen und `art/block/bauauftrag.json`.
+- **Angepasste Straßenbau-Zahlen** (gegenüber `the-block-strassenbau.md`, Entwurf 1): Knotenabstand Hauptstraße 24 Felder (72 m), Sammelstraße 18, Wohnstraße und Gasse 14; im alten Kern überall 14. Grund: Bei 30 Feldern passte in keine Masche des Gerüsts eine Seitenstraße. S2 gilt nur noch für die Schnellstraße.
+- **V79:** Der Bahndamm ist an Straßen und Wasser unterbrochen (stand vorher als Gebäude quer über der Straße). Neue Prüfregel S12b (kein Haus auf einer Fahrbahn) und Test `test/unterfuehrung.cjs` (Autos müssen wirklich durchfahren).
+- Noch nicht im Generator: Siedlung der 20er (P9), Kulisse am anderen Ufer, Unterführungen als echte Ebene (heute Lücke im Damm), Einbahnstraßen und Radwege im Verkehr (Daten sind da), Malpläne für den Boden, längliche Blöcke (A4), mehr Höfe in der Platte.
+
+## Bevölkerung
+- Mischform: ~~bis zu 400~~ **900** benannte Personen (geändert 23:22) mit echtem Leben, dazu namenlose Passanten.
+- Kinder nur als Kulisse. Platte gemischt (Familien, Jugendliche, Rentner, „alte Hasen"). Herkunft gemischt nach Viertel.
+- **Kriminalität:** Verhältnis wie echt (meist Diebstahl), Häufigkeit doppelt so hoch wie der erste Vorschlag: alle paar Minuten etwas Kleines in Sichtweite, etwa jede Spielstunde etwas Hartes.
+- **Fahrräder: richtig, mit fahrenden Leuten.** Der Spieler fährt auch.
+- Erinnerung sperrt vorerst nichts; ob sie je eine Mechanik sperrt, wird vor dem Einbau geklärt.
+
+## Crews (ersetzt „vorerst eine Crew")
+- **Zwei rivalisierende Crews von Anfang an:**
+  - **Kiezgrößen von der Meile:** Ältere, stellen Türsteher, nehmen Schutzgeld. Gefährlich, mit Regeln.
+  - **Hafenleute:** Schmuggel über Kai und Speicher, Verbindung zum anderen Ufer.
+- **Am Anfang ignorieren sie den Spieler.**
+- Namen, Farben, Bosse: Platzhalter, kommen vom Projektinhaber.
+
+## Immobilien und Geld
+- Vorbild: **San Andreas, gemischt mit Fable.**
+- Kaufbar sind Immobilien und Einzelläden. **Ketten vorerst nicht.**
+- **Mieter erst ohne Folgen** (nur Einnahmen). Folgen sind als späteres Update vorgesehen; die Karte legt schon an, wer wo wohnt.
+- **Geld wird abgeholt:** Legale Miete holt man selbst ab; später kann man Leute einstellen, die das übernehmen. Geld aus krummen Sachen sammelt sich vor Ort bis zu einer Grenze.
+- **Banken:** Geld muss irgendwo liegen. Kein Online-Banking; Bargeld, Bank und Verstecke sind getrennte Orte.
+- **Unterschlupf wie in San Andreas:** speichern, Garage, Kleiderschrank. Der Mixtape-Laden speichert weiterhin auch.
+- **Growhaus zuerst** (Dachboden, Laube, leere Wohnung). **Schoki selbst herstellen.** Das ist der „Start ins Business" und zieht die Aufmerksamkeit der Crews auf den Spieler.
+- **Vorbild Weed Firm 1 und 2** (eine der ersten Inspirationen für das Spiel). Was dem Projektinhaber daran Spaß gemacht hat: anpflanzen, mit **gekauftem Wasser** gießen, warten, ernten, verkaufen, **selbst rauchen, mit den Kunden umgehen**. Laut Bewertungen: verschiedene Sorten, Musik vom Plattenspieler lässt Pflanzen schneller wachsen, mit Kunden einen rauchen, Aufgaben je Stufe, Gefahr durch korrupte Polizisten und Gangster, Raum und Laden mit Postern, Böden und Zubehör einrichten, humorvolle Geschichte, viele Figuren und Minispiele.
+
+## Marken und Gebäude
+- Läden werden richtige Gebäude mit eigenem Design. Die Karte liefert je Gebäude einen Bauauftrag für die Bildgenerierung (`the-block-bauauftrag.md`).
+- Marken je Schicht, satirisch an echte angelehnt, auch schlecht übersetzt und Denglisch. Namen: `the-block-marken.md` (dort stehen die vom Projektinhaber gesetzten Namen und die Drafts).
+- **Fitnessstudio** muss es geben, zum Trainieren wie in San Andreas.
+
+## Sprüche und Meldungen
+- Wenn man stirbt: **„Siehst du was passiert?"** (vom Projektinhaber, 11.11.)
+
+## Neue Spielsysteme (aus San Andreas, vom Projektinhaber gewählt)
+- **Fähigkeiten wachsen durch Tun** (fahren, laufen, schießen).
+- **Körper verändert sich** (Essen, Training im Fitnessstudio, Rausch, Schlägereien); Leute reagieren darauf.
+- **Einbrüche in Wohnungen.**
+- **Freizeit-Minispiele** (Billard, Basketball, Tanzen, Automaten).
+- **Glücksspiel als sehr wichtiges Element:** viele verschiedene Spiele, so gut und genau wie möglich. Eine vollständige Casino-Simulation, dazu illegale Pokerrunden, Pferdewetten und Ähnliches.
+
+## Mehrspieler
+- Erst 4 Spieler, später gern mehr. Beides (zusammen und gegeneinander), zuerst zusammen. Welt hängt vorerst am Gastgeber. Zehn Regeln: `the-block-mehrspieler.md`.
+
+## Recherche-Notizen
+
+**San Andreas (was Fans feiern):** Fähigkeiten und Werte, die durch Tun wachsen; Körper, der sich verändert; Revierkämpfe mit Wellen, Gegenangriffen und Einnahmen je Gebiet; drei Städte, die sich nacheinander öffnen; Einbrüche; 37 Unterschlüpfe (speichern, Garage, Schrank, von 6.000 bis 120.000 Dollar); 10 Geschäfte, davon nur 3 zu kaufen, die übrigen durch Aufträge freigeschaltet, mit Tageseinnahmen von 2.000 bis 10.000 Dollar, die man am Dollarzeichen vor dem Laden abholt.
+
+**Glücksspiel in San Andreas:** Blackjack, Video-Poker, Roulette, Glücksrad, Automaten; Pferdewetten in Wettbüros mit Einsätzen von 5 bis 10.000 Dollar und Quoten bis 12 zu 1. Eine versteckte Fähigkeit steigt mit dem Umsatz und öffnet höhere Einsätze und Kredit. Wer Schulden nicht zahlt, wird von bewaffneten Geldeintreibern verfolgt.
+
+**Glücksspiel für die 90er in Deutschland (vom Projektinhaber am 11.11. so bestätigt):** Spielhalle mit Automaten, staatliche Spielbank mit Roulette und Blackjack, Trabrennbahn und Wettbüro, Hinterzimmer mit Poker und Würfeln, Hütchenspieler auf der Meile, Wetten auf Kämpfe und Rennen. **Lotto wie in echt** (Schein am Kiosk, Ziehung, echte Chancen: man kann wirklich Glück haben) und **Rubbellose**.
+
+**Straßenmaße (vom Projektinhaber geliefert):** Stadtstraße 2,75 bis 3,25 m je Fahrstreifen, Gehweg in der Regel mindestens 2,50 m (an Engstellen 1,00 bis 1,50 m); Landstraße 3,25 bis 3,75 m; Autobahn 3,50 bis 3,75 m je Fahrstreifen, Seitenstreifen 3,00 m.
+
+## Vor einer Veröffentlichung zu klären
+- Markennamen mit genug Abstand zu echten Marken; echte Markennamen nur mit Erlaubnis.
+- Glücksspiel und Drogen heben die Altersfreigabe und werden von den App-Stores streng geprüft.
+- Rechte an generierten Bildern, Server statt claude.ai-Diensten.
+
+## Quellen
+- San Andreas, Immobilien: https://gtabase.com/gta-san-andreas/properties
+- San Andreas, Revierkämpfe: https://gtaintel.com/news/san-andreas-territory-war-mechanics
+- San Andreas, vermisste Funktionen: https://www.sportskeeda.com/gta/5-gta-san-andreas-features-mysteriously-never-seen-series
+- San Andreas, Glücksspiel: https://gtaintel.com/news/san-andreas-las-venturas-gambling-guide
+- Weed Firm: https://www.levelwinner.com/weed-firm-replanted-cheats-tips-tricks-to-grow-your-virtual-pot-and-earn-from-it/
+- Sleeping Dogs, Kampf: https://primagames.com/news/mean-streets-sleeping-dogs-hong-kong-fighting-surv
+- San Andreas, Studios und Kampfstile: https://www.gtabase.com/gta-san-andreas/side-missions/gyms
+- re3: https://github.com/hottabxp/re3 · Klage: https://www.pcgamer.com/take-two-dismisses-lawsuit-against-grand-theft-auto-modders
+
+## Kesselhaus-Lage und Immobilien innen (11.11., 22:40)
+- **Einrichten: zuerst feste Stellflächen, freies Raster später.** („Klar")
+- **Lage Kesselhaus:** relativ zentral, in einem alten ehemaligen Industriegebiet, in dem alles zerfallen ist außer dem Kesselhaus. **Rundherum schön grün** (überwucherte Brache, alter Garten).
+- **Aussehen:** soll den Fotos des Projektinhabers aus derselben Perspektive ähnlich sehen.
+- **Garten am Anfang:** Anbau draußen, Grillen mit Leuten, Werkstatt, Hund.
+- **Alle kaufbaren Immobilien** haben einen eigenen Stil je nach Viertel und sind einrichtbar. Vorschlag Claude: Grundriss-Vorlagen je Immobilienart, Stil aus Bausatz und Strich-Stufe des Viertels, gleiche Stellflächen und gleicher Katalog; nur das Kesselhaus ist ein Einzelstück.
+- **Kesselhaus-Fotos (22:46):** Der Projektinhaber hat eigene Fotos aus anderem Winkel geschickt (drei HEIC-Dateien, hier noch nicht lesbar) und ein fremdes, öffentlich zugängliches Bild der anderen Seite (`art/stil/orte/kesselhaus-andere-seite-FREMD.jpg`: helle Putzfassade mit abgeschrägten Ecken, hohe Sprossenfenster zwischen ockerfarbenen Pfeilern, Schriftband oben, daneben Torbogen „1925" und gelber Backsteinbau). **Das fremde Bild geht nicht als Vorlage an den Bildgenerator, nur als Beschreibung.** Den Spruch an der Fassade ersetzen wir durch einen eigenen.
+- **Eigene Fotos des Projektinhabers (22:48), dürfen als Bildvorlage dienen:** `art/stil/orte/kesselhaus-rueckseite1-eigen.png` und `-rueckseite2-eigen.png` (Rückseite: runder roter Backstein-Schornstein mit Blechhaube direkt am Gebäude, weißer Putzbau mit abgeschrägten Ecken, Giebel mit Rundfenster, verzinkte Außentreppe, niedriger Anbau mit kleinen Fensterreihen, rechts hohe Fensterwand). `art/stil/orte/industrieruine-eigen.png`: **Vorlage für das zerfallene Industriegebiet rund ums Kesselhaus** (Backsteinruine mit achteckigem Turm und kaputtem Spitzdach, eingestürzte Dächer, Birken wachsen aus dem Gemäuer, Rohrleitungen, Graffiti am Sockel, Bauzaun, Stahlmast, überwucherte Brache, Waldhügel dahinter).
+- **Kesselhaus innen, Aufbau (22:53):** Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen"). Unten die Dampfmaschine und daneben der **freie Lagerplatz**, auf dem sich über die Zeit alles entwickelt (Lager, Plantage, „Labore"). **Oben auf der Empore der gemütliche Wohnbereich**, von dem man gleichzeitig **in den Garten und ins Grüne** und **hinunter auf den Lagerplatz** schaut. An der Emporenwand alte Schalttafeln. Vorlagen (fremd, nur Beschreibung): `art/stil/orte/kesselhaus-halle-von-oben-FREMD.jpg` (Tische und Leute darauf gehören nicht dazu), `kesselhaus-vorne-wikipedia-FREMD.jpg` (Giebel mit Rundfenster, drei hohe Fenster, vorgesetzter niedriger Anbau mit rotem Ziegeldach, Schornstein rechts, runder Turm links).
+- **Fotos als Vorlage (23:04):** Das Kesselhaus ist öffentliches Gut, veröffentlicht wird vorerst nichts. Daher: **Für interne Entwürfe dürfen auch die fremden Kesselhaus-Fotos als Vorlage dienen.** Vor einer Veröffentlichung wird das Kesselhaus aus komplett eigenen Fotos neu erzeugt (der Projektinhaber hat Zugang). Gilt nur fürs Kesselhaus, nicht für fremde Zeichnungen oder Spielbilder.
+- **Kesselhaus ähnlich, aber nicht eins zu eins** (älter, abgewohnter, eigener Spruch, eigenes Umfeld): einverstanden.
+- **Dampfmaschine wieder in Gang setzen:** vorbereiten, muss nicht sein.
+- **Verbindungsplan Fassung 4** (Abschnitt 9: was Karte 2 liefern muss) geschrieben.
+- **23:20: Alles aufgefrischt** (Auftrag „Aktualisiere erst alles, Regeln und Plan auffrischen mit allem neuen"): Arbeitsregeln, Gesamtplan, Architektur, Geschichte, Stil-Leitbild, CLAUDE.md.
+- **23:12: Fachjargon ist erlaubt.** Die alte Regel „ohne Fachjargon" ist aufgehoben.
+- **23:12: Fachjargon ist erlaubt.** Die alte Regel „ohne Fachjargon" entfällt; knapp und auf Deutsch bleibt.
+
+## 23:17 – Lage, Zerfall, Innenräume
+- **Topografie einverstanden:** Wasser und Hafen im Süden; Platte oben am Hang, Altbau und Meile in der Mitte, Hafen unten.
+- **Ruinen:** Es muss keine echten Ruinen geben. Das Ruinen-Foto war Inspiration für das „Zerfallene" rund ums Kesselhaus; auch das ist kein Muss.
+- **Innenräume: Wände, Böden und Möbel sind änderbar.**
+- Regelwerk für Karte 2 abgeglichen: Rangfolge und Überschreibungen älterer Docs stehen in `the-block-verbindungen-karte2.md`, Abschnitt 9.0. Arbeitstitel „Altes Werk" für das Gebiet ums Kesselhaus (Platzhalter).
+
+## 23:22 – Sauber arbeiten
+- **900 benannte Personen.** („Dadurch dass wir eh nicht alle gleichzeitig simulieren, ist das doch relativ egal.")
+- **Ältere Docs werden neu geschrieben, nicht überschrieben:** „Auf jeden Fall neuschreiben, damit keine Fehler passieren, wir müssen sauber arbeiten." Erledigt 23:50: Kartenregeln Fassung 4, Straßenbau Fassung 2, Bevölkerung Fassung 3. Regel für die Zukunft: Ändert eine Entscheidung ein Regel-Doc, wird das Doc selbst neu gefasst; keine Überschreibungstabellen.
+
+## 23:31 – Name des Werksgeländes, weitere Docs
+- **„Hörma und Söhne"** ist der Platzhalter-Name für das alte Werksgelände rund ums Kesselhaus (ersetzt Claudes Arbeitstitel „Altes Werk"). Der Name kann am Torbogen stehen.
+- Die Zuordnung Baumarkt → Ostkreuz, Skaterplatz → Kanalviertel, Korbfreunde-Platz → Hafenrand: **passt.**
+- Auch die übrigen älteren Docs werden gegengelesen und neu gefasst („Ja, mach."). Erledigt: Immobilien F2, Bauauftrag F2, Baukasten 2 (Archiv), Der Block F2, Verkehr F2, NPC-System F2, Mehrspieler F2, Verbindungsplan nachgeführt.
+- **Wunsch (23:32): Werkzeug, das erzeugte Karten als „Preset" speichert.**
+- **Preset-Werkzeug gebaut (23:40):** `tools/preset.py`. Erstes Preset `der-block-v81` (heutige Übergangskarte, gesperrt). Regel: Jede erzeugte Karte wird gesichert, abgenommene werden gesperrt.
+
+## 23:44 – Presets und Durchsicht
+- **Preset-Namen:** Name des Stadtteils plus aktuelle Version, mit der Doku verbunden, „damit man alles rückverfolgen kann". Umgesetzt: `<stadtteil>-v<version>[-<zusatz>]`, Kopie aller Plan-Dokumente im Preset, Karten-Logbuch `docs/plan/karten-logbuch.md`. Erstes Preset heißt jetzt `der-block-v81`.
+- **Alle übrigen Docs gegengelesen und neu gefasst** („Geh trotzdem zur Sicherheit alles durch"): Übersicht `the-block.md`, Vorbilder, Ideen, Figuren, Zusammenarbeit, Marken, GTA-2-Studie, Gameplay-Recherche. Nicht angefasst: `karoland-ideen.md` (anderes Projekt).
+- Offen: Richtwert „kaufbar je Viertel" – Claude meinte Stückzahlen (25–35 Häuser in der Mitte), der Projektinhaber verstand Prozent (25–35 %).
+
+## 23:49 – Start Karte 2
+- **Kaufbar:** rund 100 bis 130 Häuser auf der ganzen Karte (Stückzahlen wie im Immobilien-Doc), nicht ein Drittel aller Häuser.
+- **Karte 2 entsteht in drei Stufen, je mit Abnahme:** (1) Gelände, Wasser, Bahn, Hauptnetz; (2) Zonen, Nebennetz, besondere Orte; (3) Häuser, Plätze, Bevölkerung.
+- **Motor-Probe direkt nach der Karte,** auf einer Kachel mit Platzhalter-Klötzen, vor den Bildmengen.
+
+## Karte 2, Stufe 1 (11.11., kurz vor Mitternacht) – liegt zur Abnahme vor
+- Neu: `tools/stadt_derblock2.py` (Beschreibung von Karte 2), `tools/gelaende.py` (Höhe in Metern), `tools/karte2_stufe1.py` (Pläne und Prüfung). Ergebnis in `art/karte2/`, gesichert als Preset `der-block-v82-stufe1`.
+- **Setzungen von Claude, die der Projektinhaber abnehmen oder ändern kann:**
+  - Der Block liegt auf einem Rücken über dem Strom; **Kanal und Wallgraben liegen in Tälern auf Wasserhöhe**, weil ein Kanal sonst von der Platte (40 m) zum Strom (0 m) Schleusen bräuchte.
+  - Höhen: Kai 3 m, alter Kern 6 m, Meile 10 m, Wohnraster 16 m, Bahn 22 m, Platte 39 m (bis 44 m).
+  - **Fernbahn auf Damm (rund 6 m über Grund) und als Viadukt über beide Täler** (bis 26 m hoch); drei Durchfahrten mit 5,2 bis 5,4 m.
+  - **Der Ring überspannt die Täler als Hochbrücke.**
+  - **Hochbahn** steigt vom Kai (Gleis 9 m) am Wall entlang bis zur Platte (Gleis 45 m), höchstens 4 %.
+  - Neue Gerüststraßen wegen der größeren Karte: Mittelstraße, Hangstraße (am Kanalhang), Hinterm Damm; Bahnhofstraße verlängert; die beiden Stiche in der Platte sind Sammelstraßen.
+  - **Kanalaue:** Der Talgrund am Kanal unterhalb der Platte bleibt grün.
+  - **Hörma und Söhne** liegt zwischen Feldstraße und Fernbahn, westlich der Achse (400 m von der Kartenmitte); das Tor steht an der Feldstraße genau in der Flucht der Grenzstraße. Kesselhaus auf 20 m Höhe.
+  - Aufschüttungen bis 4 m werden als Damm gebaut, darüber gilt eine Straße als Brücke.
+- Prüfung Stufe 1: 11 Regeln, 0 Fehler. O1 (Sichtbarkeit des Schornsteins) ist vorläufig, weil noch keine Häuser stehen.
+
+## 12.11., 0:08 – Rückmeldung zu Stufe 1
+- **Topografie mit den beiden Tälern: passt erstmal.** Eine Alternative ist nur nötig, wenn Claude sie für nötig hält (Claude: nicht nötig).
+- **Hangkante zur Platte: etwas unruhiger.** Umgesetzt: eine Kerbe am Stich West (die Straße steigt in der Kerbe hinauf), ein Vorsprung östlich der Achse, kleinere Wellen.
+- **Hörma und Söhne liegt gut.**
+- **Etwas mehr Hafenrand.** Umgesetzt: Das Ufer des Stroms liegt 24 Felder (72 m) weiter südlich; neue Hafenstraße als Schleife über den Hafenrand; der Fischhafen ist entsprechend länger.
+- Stand gesichert als Preset `der-block-v82-stufe1b`. Prüfung: 11 Regeln, 0 Fehler.
+- Schwachstelle: Die Straße „Hinterm Damm" läuft am Hangfuß an ihrer Steigungsgrenze (12 %) und braucht ein kurzes Brückenstück; in Stufe 2 anders führen oder streichen.
+
+## 12.11., 0:15 – Straßennetz
+- Erster Zwischenstand von Stufe 2 ist das **volle Straßennetz** (vor Zonen und besonderen Orten).
+- **Blockgrößen: Mischung** aus realistischen Altbau-Blöcken (etwa 60 × 125 m) und kleinteiligeren Blöcken wie in GTA (50 bis 80 m).
+- **Größe reicht:** Der Block als erster Stadtteil entspricht etwa einer Insel aus GTA 3.
+
+## Karte 2, Stufe 2a (12.11., 0:20) – Straßennetz als Zwischenstand
+- **Nebennetz neu gebaut** (neu bauen statt flicken): Flächen werden in Blöcke geteilt, statt gerade Linien durch ganze Flächen zu legen. Das alte Verfahren ließ auf der größeren Karte die meisten Flächen leer (34 km, 91 Blöcke). Jetzt: **42 km Straßen, 250 Kreuzungen und Einmündungen, 153 Blöcke, im Mittel 45 × 81 m.**
+- Straßenbau Fassung 3: neue Regeln S5b (genau gegenüber wird Kreuzung) und S6b (Wohnstraßen dürfen alle 48 m einmünden).
+- Neu in der Beschreibung: Plattenweg West und Ost (zweite Längsstraße in der Platte), Speicherstraße und Lotsenstraße am Hafenrand, Flächen „Bahnhofsgelände" und „Bahnböschung".
+- Bekannte Mängel dieses Zwischenstands: einzelne lose Enden im alten Kern und an der Schrägen; Platte, Hafenrand, Schlachthof und Bahnhofsgelände haben noch keine Erschließung (Wege, Höfe, Hallenstraßen kommen mit der Bebauung); 15 kurze Stücke sind zu steil für ihre Klasse und werden Steilstück oder Treppe; die Höhe der Nebenstraßen ist nur vom Gelände abgelesen, noch nicht ausgerundet.
+- Prüfung des Zwischenstands: S1 11 lose Enden (Fehler), S20 15 Stücke zu steil (Fehler), S4 in Ordnung.
+- Gesichert als Preset `der-block-v82-stufe2a`.
+
+## Karte 2, Stufe 2b (12.11., 0:45) – Zonen, Reviere, Orte; liegt zur Abnahme vor
+- Rückmeldung zum Straßennetz (0:27): „Passt alles so."
+- Netz bereinigt: Einmündungen werden beim Teilen exakt eingetragen (keine losen Enden mehr); 16 kurze Steilstücke am Kanalhang und am Wall (bis 20,6 %, höchstens 39 m) gelten als Steilstück nach Regel.
+- **191 Zonen** nach Charakter, im Mittel rund 21.000 m². Arten: Wohnen einfach, Wohnen besser (am Kanal), alter Kern, Meile, Geschäftsstraße, Rathaus und Markt, Bahnhofsgegend, Platte, Platte-Zentrum, Hafenrand, Schlachthof, Feld, Hörma und Söhne, Grün.
+- **Zustand je Zone (1 sauber bis 4 kaputt) ist ein Vorschlag von Claude:** am Kanal 1, Wohnraster und Geschäftsstraßen 2, alter Kern, Meile, Bahnhof, Platte, Hafen 3, Feld, Werk und östlicher Hafenrand 4; mit Streuung um eine Stufe.
+- **Reviere:** Kiezgrößen auf der Meile (8 Zonen), zu Hause in der Platte; Hafenleute am Hafenrand (12 Zonen); je ein Treffpunkt.
+- **13 Bäckerei-Filialen** (jede bewohnte Zone höchstens 350 m entfernt, zuerst an den Stationen), **12 Currywurst-Stände**, 5 Basketballplätze samt Platz der Korbfreunde, 3 Bolzplätze, 2 Trainingsorte, 4 Kampfschulen. Lagen sind ungefähr; die Adresse (Haus, Eingang) kommt mit den Häusern in Stufe 3.
+- Prüfung: Stufe 1 11 Regeln, Stufe 2a 3 Regeln, Stufe 2b 8 Regeln, zusammen 22, 0 Fehler. Preset `der-block-v82-stufe2b`.
+- Noch offen in Stufe 2: Höhe je Wegknoten ausrunden (N1), Belegungstabellen je Zonenart (Z3), Hanggrün als eigene Zonen nördlich der Bahn, alte Werkstraßen im Werk.
+
+## 12.11., 0:37 – „Erst alle Risiken beseitigen vor dem Commit"
+- **Erster voller Lauf des Hauptgenerators auf Karte 2** (bisher lief nur das Straßennetz): läuft in 8 Sekunden durch. 924 Häuser, 900 benannte Bewohner verteilt, 101 kaufbare Gebäude, 102 von 144 Kacheln belegt.
+- Der Hauptprüfer meldete beim ersten Lauf 8 Verstöße; alle behoben:
+  - Abstand der Einmündungen auch zwischen Nebenstraßen (S5): genau gegenüber oder mindestens 14 Felder.
+  - Kaufhalle stand auf dem neuen Plattenweg (S12b): Plattenweg nach Norden verlegt.
+  - Hafenstraße mündete spitz und zu dicht ein (S3, S6): Enden neu gelegt, im Westen als Verlängerung der Grenzstraße.
+  - Haltestellen an Hochbahn-Stationen ohne Übergang (S13): bekommen einen eigenen Übergang, auf Hauptstraßen mit Mittelinsel.
+  - Nebenstraße zu dicht neben der Schrägen (S10): solche Lagen werden verworfen.
+  - Zwei Steilstücke über 60 m: solche Lagen bleiben frei.
+  - Prüfregeln an die Fassungen der Docs angeglichen: K1 (10–60 Blöcke auf der großen Karte), S6 mit S6b, K4 ohne schmale Streifen.
+- **Stand der Prüfung: Hauptprüfer 30 Regeln, Stufenprüfungen 22 Regeln, 0 Fehler.** Karte 1 entsteht weiter unverändert (Gegenprobe über das Preset).
+- Gesichert als Preset `der-block-v82-entwurf1`.
+- **Was Stufe 3 noch leisten muss (keine Prüfregel deckt es bisher ab):** Hafenrand ist fast leer (Speicher und Hallen fehlen); Hörma und Söhne ohne Kesselhaus und Werkstraßen; Häuser kennen die Höhe nicht (Platte steht teils im Hang, Regel H3 fehlt im Prüfer); Höhe steht nicht in der Kartendatei; Blockränder sind locker bebaut statt geschlossen; ein Laden (Tuner) findet keinen Platz; Architektur-Maße (ganze Fassadenfelder, Bausatz, Strich-Stufe) fehlen je Haus.
+
+## 12.11., 0:48 – Hafenrand, Werk, Reviere
+- **Hafenrand:** lockere Hallen mit Lagerplätzen und Brachen, dazu **Hafen-Infrastruktur der Hafenleute** (Anlagen, die der Crew gehören).
+- **Hörma und Söhne:** nur das Kesselhaus und ein paar überwachsene Mauerreste. Keine weiteren Hallen.
+- **Die Meile ist als Ganzes ein Revier** (Kiezgrößen). Passt dazu, dass die Hafenleute viel Platz am Hafen haben.
+
+## 12.11. – Stufe 3, Entwurf 2 (Risiken aus dem ersten vollen Lauf)
+- **Blockränder:** Ursache der Lücken gefunden. Die Blöcke sind zwischen den Gehwegen nur rund 12 Felder (36 m) tief, die Häuser waren 21–27 m tief: Die zweite Hausreihe passte nicht. Jetzt 12–16 m tiefe Häuser, schmalere Häuser schließen Lücken. **84 % der Straßenfront bebaut** (vorher etwa ein Drittel), 1.327 Häuser statt 924. Neue Prüfregel A23 (mindestens 75 %).
+- **Höhe:** Häuser bleiben weg, wo der Boden unter ihnen mehr als 3 m fällt (H3; bis 0,6 m Sockel, bis 3 m Hanggeschoss). Die Höhe steht jetzt in der Kartendatei: Raster alle 4 Felder, je Knoten, je Kante als Profil (N1), je Haus (H7). Hauptstraßen übernehmen ihre Gradiente aus Stufe 1 (`art/karte2/strassenhoehe.pkl`).
+- **Hörma und Söhne:** Kesselhaus (30 × 21 m, kaufbar, Eingang zur Zufahrt), Schornstein, Garten mit Beeten und Werkstatt, Zufahrt vom Tor, 9 überwachsene Mauerreste. Prüfregel A27.
+- **Hafenrand:** 7 lockere Hallen, 6 Lagerplätze, Brachen; Anlagen der Hafenleute (Fischhalle, Bootsschuppen, Werft mit Slipanlage, Hafenkontor, Zollschuppen, 2 Tanks, 3 Kräne), nicht kaufbar. Namen sind Platzhalter. Prüfregel A28.
+- **Orte aus Stufe 2b:** 13 Bäckerei-Filialen sitzen in Häusern, 12 Currywurst-Stände stehen als kleine Bauten (kaufbar), Basketball- und Bolzplätze sind angelegt. Nicht untergebracht: 2 Sportplätze, Skaterplatz, 1 Basketballplatz (kein ebener freier Platz in der Nähe). Prüfregel O7.
+- **Schlachthof und Bahnhofsgelände:** mehr, kleinere Hallen; Tuner, Lackierer, Baumarkt, Abschlepper haben jetzt alle ein Haus.
+- **Prüfer: 37 Regeln, 0 Fehler.** Stufen 1, 2a, 2b weiter ohne Fehler. Karte 1 unverändert (Gegenprobe über das Preset).
+- **Verkehrssimulation (S18) zum ersten Mal auf Karte 2:** Das Spiel lädt die Karte (Probe-Build `KARTE=art/karte2/block.json node build.mjs` → `dist/test-karte2.html`). 10 Minuten an 5 Stellen: keine Abstürze, keine Zusammenstöße, alle Autos auf der Spur, höchstens 0,2 % der Proben auf dem Gehweg (Karte 1: 0 %). **Offen:** an 2 von 5 Stellen stehen viele Autos länger als 8 s ohne Rot (Platte, Kreuzung Stich West/Magistrale: 119; Kanalviertel um die Kanalbrücke: 150; Karte 1 zum Vergleich: 40). Ursache noch nicht geklärt (Rückstau an der Ampel oder Fehler an einem Knoten). S18 gilt damit als **nicht bestanden**.
+- **Weiter offen:** Die Platte hat am Hang Lücken (Riegel fallen wegen H3 weg; Terrassen wären die Lösung). S21, S22, H6, Z3 sind noch nicht im Prüfer. Mauerreste und Schornstein haben noch keine Kollision. Durchfahrten-Test (`test/unterfuehrung.cjs`) ist auf Karte 2 noch nicht gelaufen.
+
+## 12.11., 1:07 – Hang, Hafenrand, Parken am Kesselhaus
+- **Hang darf schwächer werden, wenn er Probleme macht.** Umgesetzt: Die Hochfläche der Platte ist flacher (höchster Punkt rund 36 m statt 43 m); die Hangkante zur Bahn bleibt. Am Hang selbst fallen noch 5 Plattenriegel weg; diese Lagen bleiben grün. Stufe 1 läuft weiter ohne Fehler.
+- **Hafenrand: realistisch.** Umgesetzt: 14 Hallen, 9 Lagerplätze, Brachen, 10 Anlagen der Hafenleute.
+- **Das Grundstück des Kesselhauses zählt als Parkplatz für eigene oder geklaute Autos.** Umgesetzt: befahrbare Zufahrt vom Tor, Stellplatz für 6 Autos; Prüfregel A27 verlangt beides.
+- **Verkehrssimulation (S18), Nachprüfung der beiden Staustellen** (`test/stau-diag.cjs`): kein Dauerstau. Platte, Stich West/Magistrale: Rückstau vor der Ampel, längste Standzeit am Ende der Messung 10 s. Kanalbrücke: nach 5 Minuten steht kein Auto länger als 8 s. Die hohen Zählwerte waren viele kurze Wartezeiten. Offen bleibt: einzelne Autos geraten kurz auf den Gehweg (bis 8 in 10 Minuten, 0,2 % der Messungen; auf Karte 1 sind es 3). Das ist Verhalten des Verkehrs im Spiel, kein Fehler im Netz.
+- Gesichert als Preset `der-block-v82-entwurf3`.
+
+## 12.11., 1:17 – Verkehr, Stellplatz, Bausystem, Sportplätze
+- **Beobachtung des Projektinhabers:** Die Autos der NPCs „schwimmen" beim Fahren teils nach links und rechts (das eigene Auto nicht). Wird untersucht.
+- **Immer auf der sicheren Seite:** Nach jeder Änderung an Gelände oder Netz läuft die Verkehrsmessung neu, bevor es weitergeht.
+- **Stellplatz am Kesselhaus: zunächst 2 Plätze, erweiterbar.**
+- **Bausystem auf Grundstücken wird eingeplant** (Vorschlag von Claude, jetzt angenommen): Auf dem eigenen Grundstück kann man bauen. Später kann man auf größeren Karten Grundstücke kaufen und bebauen.
+- **Skaterplatz und Sportplätze:** Dafür dürfen ein paar Häuser wegfallen.
+
+## 12.11. – Umsetzung zu 1:17 und Ergebnis der Verkehrsmessung (Stand Entwurf 4)
+- **Stellplatz:** 2 Plätze am Kesselhaus. **Bausystem:** Plan `docs/plan/bausystem.md` (Entwurf 1). Die Karte führt jetzt `grundstuecke` mit Bauplätzen: am Kesselhaus 5 Bauplätze, davon 3 frei. Neue Prüfregel G1.
+- **Plätze:** Skaterplatz (am Hang, bis 3 m erlaubt), alle Basketball-, Bolz- und Sportplätze stehen; sie werden vor den Häusern gesetzt. 1.322 Häuser, Blockrand 83 %.
+- **Prüfer: 38 Regeln, 0 Fehler.** Stufen 1, 2a, 2b ohne Fehler. Karte 1 unverändert.
+- **„Schwimmen" der NPC-Autos, Ursache gefunden:** Die Autos weichen jedem Fußgänger aus, der langsam oder stehend in ihrer Spur ist, und zwar sofort und bis zu 4 m weit. Gemessen auf Karte 1: 4 bis 5 Ausweichbögen je Auto und Minute, die meisten wegen Fußgängern. Es ist also kein Fehler der Animation, sondern das Ausweichen (`src/51-verkehr.js`, `abtasten`).
+  - Ein Versuch (erst bremsen, dann ausweichen) halbiert die Bögen etwa, ließ aber in einer Messung mehr Autos hängen bleiben. **Deshalb ist der Versuch nur mit `?neuweich` an; das Spiel fährt weiter wie V81.** Sauber lösen: im neuen Verkehr (Phase 4) oder mit mehr Messläufen.
+- **Verkehrsmessung auf Karte 2 nach der Hangänderung: S18 nicht bestanden.** Keine Abstürze, keine Zusammenstöße, alle Autos auf der Spur. Aber: Das Spiel entfernt Autos, die länger als 45 s warten und nicht im Bild sind. Diese Zahl hatte ich bisher nicht ausgewertet; sie zeigt Staus, die man am Messpunkt nicht sieht. Meine Aussage „kein Dauerstau" von 1:12 war damit falsch.
+  - Entfernte Autos in 10 Minuten je Messstelle: Mitte 160, Platte 6, Ostkreuz 21, Kai 297, Kanalviertel 0. Karte 1 zum Vergleich an einer Stelle: 0 bis 121. Die Werte schwanken stark von Lauf zu Lauf.
+  - **Ursache 1 (behoben):** Das Spiel setzte seine Ampeln selbst und kam auf Karte 2 auf 88 Stück, auch an Wohnstraßen. Die Karte sagte 47. Jetzt: Ampel nur, wo sich zwei Hauptstraßen treffen oder eine Sammelstraße eine Hauptstraße kreuzt: **22 Ampeln**. Die Regelung steht in der Karte und gilt im Spiel (`netz.regeln_gelten`), dazu die Grünzeit je Achse. Straßenbau Fassung 4, S8. In der Platte sank die Zahl von 176 auf 6.
+  - **Ursache 2 (offen):** Linksabbieger blockieren die einzige Spur je Richtung, und an Kai und in der Mitte liegen die Knoten an Hauptstraßen nur rund 20 Felder (60 m) auseinander: Zwei, drei wartende Autos füllen das Stück, der Stau läuft in die nächste Kreuzung zurück.
+  - Mögliche Abhilfe: Abbiegespuren an Ampelknoten (die Hauptstraßen sind 18 m breit, der Platz ist da), größerer Knotenabstand an Hauptstraßen nahe Ampeln, einzelne Einmündungen nur rechts rein und rechts raus.
+- Neue Messwerkzeuge: `test/weg-diag.cjs` (wo und warum Autos entfernt werden), `test/kreuz-diag.cjs` (eine Kreuzung genau), `test/stau-diag.cjs`, `test/schwimmen-diag.cjs`. Probe-Build: `KARTE=art/karte2/block.json node build.mjs`.
+- Gesichert als Preset `der-block-v82-entwurf4`, **nicht gesperrt**.
+
+## 12.11., 1:51 – Neuer Verkehr beginnt; Fragen zum Bausystem; Stilhinweis
+- **„Fang schon mal direkt mit dem neuen Verkehr an"**, mit Inspirationen, Regeln und den neuen Erkenntnissen. Währenddessen Fragen zum Bausystem (8 Fragen gestellt, Antworten stehen aus).
+- **Verkehr 2, erster Schritt gebaut:** Spurnetz der Karte (`tools/spurnetz.py`, Prüfregeln V1–V8 ohne Fehler), Rechenkern der fernen Stufe (`src/v2/verkehr2.js`), Messung ohne Bild (`test/verkehr2-mess.cjs`: 10 Minuten ganze Stadt in 5 bis 12 Sekunden). Noch nicht im Spiel. Stand und Zahlen: `docs/plan/verkehr.md` Fassung 3.
+- **Messlatte noch nicht erreicht:** keine Zusammenstöße bei leichter und mittlerer Dichte, aber bei leichter Dichte warten 20 bis 50 von 628 Autos in 10 Minuten länger als 2 Minuten.
+- Dabei an der Karte geändert: Grünzeiten 14/7 und 10/10 (vorher 10/6, 8/8); gleichrangige Sammelstraßen: Vorfahrt für die Straße, die aus der Stadt führt oder durchgeht, sonst Ampel (25 Ampeln). Prüfer weiter 38 Regeln ohne Fehler, Karte 1 unverändert.
+- **Stilhinweis des Projektinhabers** (Begriffe zur Richtung NBA Street) im Stil-Leitbild nachgetragen; Künstler und Schrift ungeprüft; in Bildaufträgen nur Merkmale, keine Namen.
+
+## 12.11., 2:23 – Bausystem beantwortet; Dichte; Einbahn; Stau als Gestaltung
+- **Bausystem** (alle acht Fragen): bauen erst selbst, später die Crew; Material kaufen und liefern lassen, selbst holen oder klauen; Schwarzbau geht immer, das Amt kann kommen, Schmieren hilft; alle Bauteile in 2 bis 3 Stufen; geklaute Autos bleiben heiß bis zum Umlackieren oder Kennzeichentausch; Gebautes kann kaputtgehen oder weggenommen werden, aber erst wenn Crews und Polizei stehen; 4 bis 6 Grundstücke im Block; Baufortschritt sichtbar, wenige Zwischenbilder. Doc `bausystem.md` Entwurf 2.
+- **Dichte:** Die leichte Dichte ist die normale; nachts weniger, auf der Meile am Abend mehr.
+- **Einbahnstraßen:** so, dass der Verkehr flüssig ist.
+- **Stau darf sein, aber gestaltet:** nicht überall und nicht unkontrolliert. Neue Messlatte in `verkehr.md`.
+- **Frage: GTA-Daten im Verkehr benutzt?** Ehrliche Antwort: die Prinzipien ja, die Zahlen bisher nur zum Teil. Tabelle in `verkehr.md`. Ampeltakt aus GTA 3 gemessen und verworfen.
+
+## 12.11., 2:29 – Kritik: wieder herumgedoktert, ohne die Quellen zu nutzen
+- Berechtigt. Claude hat Verkehr 2 als geschlossenes System der ganzen Stadt gerechnet und daran Ampeln und Spuren verstellt, statt die Belegung um den Spieler aus der Studie zu bauen (Zonen-Tabelle, Straßendichte, Erzeugen und Entfernen nach Blick).
+- **Nachgeholt:** Studien ganz gelesen; `tools/belegung.py` (Z3: jede Zone hat eine Tabelle), `Blase` im Rechenkern, Messung `test/verkehr2-blase.cjs`. Ergebnis über 84 Läufe zu 10 Minuten: 0 Zusammenstöße, 0 Autos im Bild erzeugt oder entfernt, kein Auto wartet länger als 2 Minuten (längste Wartezeit 75 s, Platte).
+- **Neue Arbeitsregel „Quellen zuerst"** in `arbeitsregeln.md`.
+
+## 12.11., 2:39 – Quellen-Check als Pflicht; Fahrzeugkatalog jetzt; Originaldaten
+- **„Wir brauchen echt einen Check, den du immer wieder durchführst, der dich zwingt, unsere Recherche zu benutzen."** Gebaut: `tools/quellencheck.py` mit Register `docs/plan/quellen.json` (55 Einträge: 40 Prinzipien der Studie, 15 Messwerte und Vorbilder für den Verkehr). Läuft vor jedem Bauschritt und beim Packen; Packen bricht bei Fehlern ab. Der erste Lauf fand zehn Lücken (unter anderem ein nie gelesenes Doc), die sind behoben.
+- **Viele verschiedene Autos, Design jetzt, Bilder später;** Verhältnis der Klassen aus GTA. Gebaut: Fahrzeugkatalog mit 64 Fahrzeugen (`daten/fahrzeuge.json`), Klassen und Größen nach GTA 3 (direkt aus den Originaldateien gelesen), im Verkehr eingebaut und gemessen.
+- **San Andreas direkt auslesen:** gewollt, aber die Ordner von San Andreas und Vice City waren nicht erreichbar (auf dem Schreibtisch leer, Laufwerk nicht angeschlossen). Steht als offener Eintrag Z-SA-POP im Register.
+
+## 12.11., 2:48 – Abnahme-Check; Data-Ordner als Anhang
+- **„Noch ein Check, der wirklich prüft, ob du die Aufgabe gründlich und richtig erledigt hast, den Vorstellungen und Anforderungen entsprechend."** Gebaut: `tools/abnahme.py` mit Register `docs/plan/auftraege.json`. Jeder Auftrag steht im Wortlaut, zerlegt in Anforderungen mit Prüfung; dazu sieben Daueranforderungen. Packen bricht ab, wenn der Check Fehler meldet.
+- **Data-Ordner als Anhang:** zwei RAR-Archive (Vice City, San Andreas). Hier nicht entpackbar (kein Entpacker, keine Installation). San Andreas bleibt ungelesen; gebraucht werden die Ordner entpackt oder als ZIP.
+
+## 12.11., 2:53 – Data-Ordner da: San Andreas und Vice City gelesen
+- San Andreas (popcycle.dat, cargrp.dat, vehicles.ide) und Vice City (default.ide) direkt auf dem Rechner gelesen, nichts kopiert. Belegung und Wagenklassen kommen jetzt aus diesen Daten statt aus Schätzungen (`tools/belegung.py`, `daten/belegung-sa.json`). Fahrzeugkatalog mit den Klassen von San Andreas, 70 Fahrzeuge.
+- Wichtigster Unterschied zur Schätzung: nachts kaum weniger Autos (12 statt 4 bis 6), aber weniger Leute; die Wagenklasse folgt den Leuten, die gerade in der Gegend sind.
+- Messlatte hält (Werktag und Wochenende). Abnahme-Check zum Auftrag ohne Fehler.
+- Beim ersten echten Lauf hat der Abnahme-Check einen Fehler im Quellen-Check durchgewunken (Fehler im Check selbst). Behoben und mit absichtlichem Fehler gegengeprüft. Die beiden veralteten Belege im Quellen-Register sind korrigiert.
+
+## 12.11., 3:14 – Gegendarten, Crew-Autos, 90er-Verhältnisse, Zuschau-Bild
+- **Platte = Wohnen arm, Meile = Vergnügen, Hafen = Industrie,** auf Meile und Hafen dazu Crew-Autos; Autos zeigen die Präsenz der Fraktionen. Umgesetzt wie in GTA: Anteil der Crew-Autos folgt dem Bandenanteil der Gegend im Zeitfenster (San Andreas); eigene Modelle je Fraktion (Kiezgrößen, Hafenleute, Polizei). Gemessen: Kai 19 % Hafenleute, Meile 12 % und Platte 13 % Kiezgrößen, Polizei 2–4 %. Grundanteile geschätzt (Z-FRAKTION), Blick im Zuschau-Bild entscheidet.
+- **„Wie meinst du Typen?"** Gemeint waren Typen = Fahrzeugarten (Kleinwagen, Kombi, Bulli, Transporter usw.) innerhalb der Klassen. Antwort des Projektinhabers: realistische Verhältnisse der 90er. Recherchiert (Bestand, Alter, Lkw/Bus/Krad-Anteile, Hafen-Schwerverkehr, Lackfarben 1990–95) und mit GTA abgeglichen; die Verteilung aus San Andreas passt, Alter und Lackfarben kommen aus der Recherche (verkehr.md, Register Z-90ER).
+- **Bild zum Zuschauen:** `dist/verkehr-zuschauen.html`, offline, nicht online gestellt (Regel „Nichts geht online").
+
+## 12.11., 3:40 – Weiter: Karte 2 zur Abnahme
+- **„OK"** zur Reihenfolge: Verkehr 2 gilt als stabile Grundmechanik, Feinheiten später. Jetzt Karte 2 abschließen (Übersicht → Grundstücke → Sperren nach OK), danach Phase 1b (Bilder, jeweils erst fragen) und Phase 2 (Motor).
+- **Abnahme-Übersicht gebaut:** `python3 tools/karte2_abnahme.py` → drei Bilder in `art/karte2/` (`abnahme-1-uebersicht.png`, `abnahme-2-hoehe-zonen.png`, `abnahme-3-ausschnitte.png`). Das Werkzeug liest nur, die Karte bleibt unverändert.
+- **Grundstücke für das Bausystem, Vorschlag (noch nicht festgeschrieben):** G1 Kesselhaus steht. Vorgeschlagen G2 Brache am Bunkerfeld, G3 Lagerplatz am Hafenrand (Revier der Hafenleute), G4 Hof am Schlachthof, G5 Garagenhof an der Platte, G6 Baulücke im Kanalviertel; alle frei, eben (unter 1 m), 6–9 m zur Straße. Liste: `art/karte2/grundstuecke-vorschlag.json`. Übernahme in den Generator erst nach OK. Namen sind Platzhalter.
+- **Karte nicht gesperrt** (wartet auf OK).
+- **Vor der Abnahme offen gesagt – noch nicht geprüft oder gebaut:** Sichtlinien (H6, damit auch „Schornstein von drei Hauptstraßen sichtbar"), Belegungstabelle als Prüfregel (Z3), Ausrundung und ebene Kreuzungen (S21, S22), Einbahnstraßen (0 %, Soll 15–25 %), Mauerreste und Schornstein ohne Kollisionsfelder, kaufbare Häuser nur als Zahl je Viertel (Liste mit Grundriss-Vorlage kommt mit Phase 8). Quellen-Abgleich Karte nachgezogen (kartenregeln.md 2b; R22, R23 offen).
+
+## 12.11., 3:52 – Karte 2: erste Fassung gut, alle Grundstücke, offene Punkte vor dem Sperren
+- **„Sieht für die erste Version gut aus.“** Lage, Viertel, Hang und Hafenrand bleiben.
+- **Grundstücke: „Alle, der erste ist ja kostenlos, den bekommt man mit der Story direkt.“** G1 Kesselhaus kostenlos mit der Story; G2 bis G6 stehen jetzt in der Karte und sind zu kaufen (Preise offen). Beim Einbau um 1 bis 2 Felder verschoben, damit sie frei von Gehweg, Pfad und Schutzgrün liegen.
+- **Offene Punkte vor dem Sperren: „Ja, unbedingt.“** Erledigt: Einbahnstraßen (18 %, S11, S19), Längsschnitte ausgeglichen (S21, S22), Sichtlinie zum Schornstein gemessen (O1: von 5 Hauptstraßen sichtbar), Belegung je Zone als Prüfregel (Z3). Prüfer jetzt 45 Regeln, 0 Fehler. Verkehr gemessen: Messlatte hält, gleich flüssig wie vorher.
+- **Nicht erledigt, braucht eine Entscheidung: H6 (Sichtbrecher alle 250 m).** Die Messung zeigt: Das Hauptnetz besteht aus langen Geraden (Ring 1.500 m, Feldstraße 1.248 m, Magistrale 1.203 m, Meile 624 m). Die Regel widerspricht A17 und der abgenommenen Lage. Vorschlag Claude: Lage behalten, Regel neu fassen (250 m nur für Wohnstraßen; Hauptachsen dürfen lang sein, enden aber an einem Blickfang, und der Motor begrenzt die Sichtweite mit Dunst und Detailstufen, gemessen in Phase 2). Bis zur Entscheidung zählt H6 als Hinweis.
+- **Weiter offen (kommt mit dem Motor oder später):** Kollision für Mauerreste und Schornstein; Böschung oder Stützmauer an zwei Wohnstraßen am Kanalhang (Fahrbahn bis 3,2 m neben dem Gelände); Liste der kaufbaren Häuser mit Grundriss (Phase 8).
+- **Karte nicht gesperrt:** wartet auf die Entscheidung zu H6.
+
+## 12.11., 4:23 – Sichtweite gewollt; Regel H6 in Fassung a); Läden und ihre Gebäude
+- **„Sichtweite ist super, sofern es stabil läuft.“** Weite Sicht ist gewollt. Vorgabe für den Motor (Phase 2): Die Sichtweite wird an der Leistung gemessen und so begrenzt (Dunst, Detailstufen), dass es stabil läuft; nicht die Karte wird dafür verbogen.
+- **„a) Dein Vorschlag“** (250 m nur für Wohnstraßen; Hauptachsen dürfen lang sein, enden an einem Blickfang). Als H6 und H6b im Prüfer. **Die Messung zeigt: Die Karte hält auch diese Fassung nicht.** Wohnstraßen: 347 Messpunkte über 250 m, längste Gerade 903 m (das Raster hat lange gerade Wohnstraßen). Hauptachsen: an 17 Achsen endet die Sicht an Stellen ohne Blickfang. Claude hatte den Vorschlag gemacht, ohne Wohnstraßen und Blickfänge getrennt zu messen; das war ein Fehler. Beide Regeln zählen als Hinweis, bis entschieden ist. Vorschlag jetzt: Wohnstraßen-Grenze streichen (weite Sicht ist gewollt), Blickfänge als Liste für den Inhalt (Landmarken an den Enden der Achsen), keine Änderung der Lage.
+- **„Kommt die Sichtweite auch auf die Höhe der Häuser an?“** Gemessen (Rundumsicht in Augenhöhe, Mittel über 360 Richtungen): Ob Häuser da sind, entscheidet fast alles – Meile 862 m ohne Häuser, 76 m mit. Wie hoch sie sind, ändert auf Straßenhöhe kaum etwas (halbe, normale, doppelte Höhe: 76 m). Von oben zählt die Höhe: von der Hangkante sieht man 442 Hausstücke bei halber, 358 bei normaler, 241 bei doppelter Haushöhe. Für die Leistung zählt also vor allem der Blick von oben (Platte, Hang) und die langen Achsen.
+- **„Wo sind die Läden platziert? Haben sie eigene Gebäude mit eigenem Wert für die Designs? Die Läden müssen bestimmt groß sein, um immersiv zu wirken.“** Stand der Karte (Bild `abnahme-5-laeden.png`): 89 Gebäude mit Laden oder Ort. 68 davon sind ein Erdgeschoss in einem normalen Haus (Front 9 bis 24 m, 10 bis 16 m tief), 21 haben ein eigenes Gebäude (Kaufhalle 60 × 39 m, Hallen am Schlachthof für Baumarkt, Abschlepper, Lackierer, Schrottpresse, Autohändler, Tuner; 12 Currywurst-Stände, Buden). Jedes Gebäude hat Werte für die Bilder (Art, Bauzeit, Zustand, Front, Geschosse, Dach, Fassungen Tag/Nacht/offen/zu, Marke). **Lücke:** Rathaus (15 × 13 m), Tankstelle (in einem Altbau), Wache, Klinik, Club, Supermärkte (9 bis 21 m Front) und Autohändler haben kein eigenes Gebäude und sind zu klein. Vorschlag: diese als eigene Bauten mit eigener Fläche (Einzelstücke nach Architektur 5), vor dem Sperren. Wartet auf Entscheidung (Design).
+- **Karte nicht gesperrt:** wegen der Ladengebäude (Änderung an der Karte) und H6.
+
+## 12.11., 4:33 – Sichtgrenze gestrichen, Sonderbauten gebaut, Läden mit eigenem Design
+- **„1. Ja“:** Die 250-m-Grenze ist gestrichen. H6 ist Messwert, die Blickfänge stehen als Liste für den Inhalt in `art/karte2/blickfaenge.json` (42 Stellen an 17 Achsen).
+- **„2. Einverstanden. Ein großes Fitnessstudio sollte es aber geben.“** Gebaut als eigene Gebäude mit eigener Fläche: Rathaus mit Marktplatz (48 × 27 m), Tankstelle mit Dach (42 × 12 m Kassenhaus, Hof), Wache mit Hof (39 × 24 m), Klinik mit Vorfahrt (51 × 30 m), Club (39 × 30 m), vier Supermärkte als Flachbau mit Parkplatz (je 39 × 27 m), Autohändler mit Hof (33 × 21 m), Fitnessstudio (51 × 33 m, 2 Geschosse, Parkplatz). Dafür fielen 28 Häuser weg (1.322 → 1.294); Wohnraum, Blockrand (82 %) und alle Pflicht-Orte passen weiter.
+- **Ehrlich dazu:** Die Lage hat der Generator gewählt (nächste freie Stelle am Gehweg beim alten Standort). Das Rathaus steht dadurch 45 Felder nördlich des alten Punkts, der Supermarkt im Kanalviertel 78 Felder entfernt; in den kleinen Blöcken des alten Kerns passt ein Bau dieser Größe nicht. Die Bauten sind nach echten Maßen der 90er bemessen; neben den Hallen am Schlachthof (63 × 40 m) wirken sie nicht riesig.
+- **„Sofern alle anderen Gebäude, die es schon gibt, unique Formen, Designs und Innenaussehen bekommen mit Innenarchitektur, passt das.“** Als Vorgabe in Karte (Feld `laden.design`, Prüfregel O9) und Architektur-Doc 5·1. Offen: Gilt das auch für jede Filiale einer Kette?
+- **„3. Unbedingt jetzt bauen“:** erledigt. Prüfer 48 Regeln, 0 Fehler; Verkehr: Messlatte hält (84 Läufe).
+- **4:39, Wunsch: „ein Dev-Map-Editor, den du benutzen könntest, um schneller Änderungen in der Map zu machen, kombiniert mit den Presets“.** Noch nicht gebaut. Vorschlag: Werkzeug `tools/kartenedit.py` mit einer Änderungsliste über der Kartenbeschreibung (setzen, verschieben, entfernen von Bauten, Läden, Grundstücken, Plätzen, Einbahnstraßen), Ausschnitt-Bildern, Bauen und Prüfen in einem Schritt, Vorher-Nachher-Bild gegen ein Preset, Sichern und Zurück über die Presets.
+- **Karte nicht gesperrt:** Die Lage der Sonderbauten soll der Projektinhaber erst sehen.
+
+## 12.11., 4:50 – Bevölkerung gegen die Karte, Ketten, Dev-Karteneditor, Animationen
+- **Frage: Bevölkerungs- und NPC-System an die Karte anpassen, vor dem Generieren?** Ja, in sechs Punkten (Abgleich mit Zahlen in `the-block-bevoelkerung.md`, Abschnitt 10): namenlose Bewohner, Stellen je Gebäude, Größe der Crews gegen den Anteil der Crew-Autos, Schicht „gut“ je Haus, Übersetzung der San-Andreas-Gruppen in unsere Typen, Personal und Stammgäste der neuen Orte. Für Gebäude-Bilder muss nichts warten; für Figuren-Bilder braucht es zuerst die Typenliste.
+- **„1. Kann ich erst dann im Spiel beurteilen, zur Not generieren wir einzelne Visuals nochmal neu.“** Lage und Größe der Sonderbauten bleiben vorerst.
+- **„2. Leichte Unterschiede wären toll.“** Ketten: gemeinsames Grundbild der Marke, jede Filiale leicht anders (Feld `laden.design.kette`, Architektur 5·1).
+- **„3. Erstmal ist der Editor für dich … so effortless und so tief wie möglich … später für User umbauen.“** Gebaut: `tools/kartenedit.py` (Befehle) und `tools/kartenops.py` (Änderungen als Daten). Ein Aufruf trägt Änderungen ein, baut die Karte, prüft (Prüfer, Spurnetz, kurzer Verkehr) und macht ein Vorher-Nachher-Bild; rund 28 Sekunden. Zurücknehmen stellt die Karte genau wieder her (geprüft). Sichern, Holen und Vergleichen laufen über die Presets. Die Änderungsliste `art/karte2/aenderungen.json` ist Daten; ein späterer Editor für Nutzer schreibt dieselben Schritte.
+- **Grenze des Editors:** Eine Änderung kann die Umgebung mitverändern (Läden und Häuser in der Nähe werden neu gewürfelt, weil der Generator die ganze Karte neu erzeugt). Der Prüfer zeigt, wenn etwas nicht passt (im Selbsttest: Bau ohne freie Stelle, Grundstück auf belegtem Grund, Einbahn auf einer Hauptstraße – alle drei gemeldet).
+- **4:51, Animationen: „Ich hätte gerne schon basic animations für fast alles, was sie braucht, zumindest ein paar Frames.“** Vorgabe für das Generieren: Zu jedem Bild gehört die Frage, was sich daran bewegt; wo etwas sich bewegt, entstehen gleich ein paar Bilder (Daumenkino). Der Bildplan mit Bewegungen je Art (Figuren, Autos, Gebäude, Läden, Stadtmöbel) kommt vor dem ersten Lauf zur Abnahme.
+
+## 12.11., 5:01 – Figuren, drei Sichten, Animationen; Chinatown Wars als Quelle
+- **Zu klären und zu entwerfen:** die Figuren-Design-Frage, die drei Sichten (Ego, Third Person, von oben) und die Animationen dahinter. Richtung des Projektinhabers: **„eine Mischung aus GTA 2 und GTA 3 mit unserer Ego-Perspektive wäre perfekt.“**
+- **GTA Chinatown Wars als weitere Quelle** (Idee des Projektinhabers; er sucht Daten). Gebraucht wird der entpackte Datenordner in einem verbundenen Ordner, nur zum Lesen (Maße und Prinzipien, nichts wird kopiert, nichts installiert). Am nützlichsten: PSP-Fassung (ISO entpackt) oder Handy-Fassung (Datenordner der App); DS-Fassung geht auch. Gesucht darin: Karte und Zonen, Fahrzeug- und Fußgängertabellen, Kamera-Einstellungen, Animationslisten der Figuren. Stand der Suche (Claude, 12.11.): keine vollständige Dekompilierung gefunden; es gibt Entpack-Werkzeuge der Mod-Szene. Register: Z-CTW, offen.
+
+## 12.11., 5:09 – Geprüft: „spine-hero-skill“ (Hinweis des Projektinhabers)
+- **Was es ist:** eine Anleitung für Coding-Agenten, die eine gemalte Figur in Teile schneidet, auf ein Skelett setzt (Spine 4.2) und Bewegungen als Schlüsselbilder schreibt; ein Video dient nur als Zeitvorlage; ein Skript misst Fehler (rutschende Füße, Risse), eine Fehlerliste wächst mit. Stand: 3 Commits, keine Lizenz angegeben, nur Seitenansicht, ein Held; Rig-Bau und Aufnahme-Skript liegen nicht bei.
+- **Einschätzung Claude:** Als Werkzeug nicht übernehmen (unfertig, ohne Lizenz, Spine kostet Lizenz für Editor und Laufzeit). **Die Methode ist für uns sinnvoll:** Papierfigur aus Teilen mit Gelenken statt jedes Bewegungsbild einzeln zu generieren. Eine Zeichnung je Typ und Ansicht reicht dann; alle Bewegungen gelten für alle Figuren, Kleidung wird getauscht. Abgespielt in wenigen Schritten je Sekunde bleibt der Daumenkino-Look. Offen und zu entscheiden im Entwurf „Sichten und Animationen“: eigenes einfaches Gelenk-System im Motor (Vorschlag) gegen Einzelbilder.
+
+## 12.11., 5:14 – Figuren-Animation: beides ausprobieren; Chinatown-Wars-Recomp angesehen
+- **„Müssen wir beides ausprobieren.“** Figur aus Teilen mit Gelenken und echte Einzelbilder werden beide als Probe gebaut und nebeneinander gezeigt (derselbe Typ, dieselbe Bewegung, in allen drei Sichten). Erst danach wird entschieden. Vor dem Generieren der Probe wird gefragt.
+- **Recomp `highcmd/chinatown-wars-psp-recomp` (Hinweis des Projektinhabers):** Werkzeug, das die PSP-Fassung in ein PC-Programm übersetzt. Es enthält **keine Spieldaten und keinen Spielcode**; beides entsteht erst beim Einrichten aus einer eigenen ISO (USA, ULUS-10490, v1.01). Der erzeugte Code ist maschinell übersetzter Maschinencode, kein lesbarer Quelltext wie bei der GTA-3-Studie. Für unsere Studie liefert das Repo selbst deshalb nichts; nützlich ist es zum Ansehen des Spiels am PC (es hat eine zuschaltbare Third-Person-Kamera). Gebraucht wird weiter der **entpackte Inhalt der ISO** (Ordner PSP_GAME), nur zum Lesen. Z-CTW bleibt offen.
+
+## 12.11., 5:16 – Karte 2 gesperrt; Entwurf Sichten und Bewegungen; Bildplan
+- **„In der aktuellen Version, ja.“** Karte 2 ist gesperrt: Preset `der-block-v82-entwurf12` (48 Prüfregeln ohne Fehler, Verkehr hält die Messlatte). Änderungen laufen ab jetzt über den Karteneditor und werden als neuer Stand gesichert.
+- **Entwurf geschrieben:** `the-block-sichten-animationen.md` (drei Sichten, Figur in drei Sichten, zwei Wege für Bewegungen, Bewegung bei allem anderen, Plan für die Probe). Alles Vorschlag, nichts gebaut, nichts generiert.
+- **„Mittlerweile sollten wir ja eine nahezu perfekte Liste an nötigen Zeichnungen und Animationen haben, oder?“** Bis eben nicht: Es gab nur die Liste der Gebäude (Bauauftrag) und den Fahrzeugkatalog, keine Liste für Figuren, Bewegungen, Stadtmöbel, Innenräume. Jetzt gibt es den **Bildplan** (`tools/bildplan.py` → `the-block-bildplan.md`, `daten/bildplan.json`): 73 Zeilen, rund 2.900 Bilder mit Figuren aus Teilen. Davon gezählt aus Karte und Katalog 793, aus Regeln gerechnet 883, von Claude geschätzt 1.144, an der fehlenden Typenliste hängend 111. Mit Einzelbildern je Bewegung wären es allein für Figuren rund 8.700 statt 400.
+- **Kosten der Probe:** nicht bezifferbar; die Preisabfrage nennt nur „1 Dollar je Einheit“ ohne Einheiten je Bild. Vorschlag: mit einem Bild beginnen, Kontostand vergleichen, dann Preis nennen und erneut fragen.
+
+## 12.11., 5:33 – Erster Schnitt, Sichtwechsel, Stil-Anker Figur, Typenliste, Kameradaten, Chinatown Wars
+- **„Die Tausenden Bilder sind erstmal zu viel … Schritt für Schritt.“** Der Bildplan bleibt als Gesamtliste; gebaut wird in Schnitten. Schnitt 1 = ein Straßenzug zum Ansehen in allen drei Sichten, 61 Aufträge an fal (Liste im Bildplan). Vor jedem Schnitt wird gefragt.
+- **„Spiel darf von selbst wechseln, sonst free choice.“** In Sichten-Entwurf 2a eingetragen.
+- **Stil-Anker Figur erzeugt (ein Bild, mit OK):** Typ aus der Platte in drei Ansichten, `art/probe/figur/anker_platte_01.webp`. Stilvorlagen waren drei eigene Bilder (Taxi-Rückbank, Knie, Faust). **Nicht mitgegeben:** Häuser, das Vorlagenblatt, Bild A – lokale Dateien lassen sich aus Claudes Umgebung nicht zu fal hochladen (Adresse gesperrt); die Hauptinspirationen gehen nach Regel nie als Bild mit. Wartet auf Abnahme.
+- **Preis:** fal nennt weder Preis je Bild noch Guthaben; Claude kann den Betrag nicht ablesen. Der Projektinhaber sieht ihn im fal-Konto.
+- **5:36: „Wir dürfen nicht wie letztes Mal mit der blöden Wand feststecken wegen Modellen.“** Regel im Bauauftrag 5a: vor jeder Serie Modell-Vergleich mit je einem Bild; höchstens drei Versuche je Motiv und Modell, dann Weg wechseln und sofort sagen.
+- **Typenliste:** Vorschlag mit 36 Typen in `the-block-typen.md`, mit Übersetzung der Gruppen aus San Andreas. Wartet auf Streichen und Ergänzen.
+- **5:33: „Kameradaten unbedingt ablesen aus GTA 3 und Chinatown Wars.“** GTA 3: aus dem nachgebauten Quelltext gelesen (Blickwinkel 70°; hinter der Figur 2,1 / 3,3 / 4,7 m; von oben zu Fuß 9 bis 16 m, im Auto 24 bis 56 m mit Vorausschau; hinter dem Auto Wagendiagonale plus Zoom). Chinatown Wars: Die ISO liegt vor (nicht entpackt; Claude hat sie direkt gelesen, ohne etwas zu schreiben). **Kamera und Animationen sind nicht lesbar:** Archive mit Binärdaten, Programm verschlüsselt. Lesbar nur Namen von 106 Fahrzeugen. Ersatz: Bildschirmfotos aus dem laufenden Spiel ausmessen.
+
+## 12.11., 5:47 – Figur zu generisch; Bildaufträge neu aufgebaut; klein anfangen
+- **„Sie sieht super generisch aus, sie trifft … auf keine einzige Inspiration zu …, wir haben doch einen Plan?“** Der erste Stil-Anker ist abgelehnt. Ursachen (Claude): Auftrag verlangte „glaubwürdige echte Person, keine Karikatur“, neutrale Haltung, gedeckte Farben; die Merkmale der Hauptinspirationen standen nicht im Auftrag; als Vorlage nur Hände und Innenraum. Dazu war der Plan selbst zu zahm („leicht überzeichnet“).
+- **„Bessere Prompts … basierend auf unserem Stilplan und Hauptinspirationen.“** Gebaut: feste Schichten für jeden Bildauftrag (`the-block-prompts.md`, `tools/prompt.py`): Zeichenweise, Form, Auftritt, Zeit und Ort, Motiv, Blatt, Verbote; Prüfliste gegen die Inspirationen vor dem Zeigen. Stil-Leitbild und Figuren-Doc: **deutlich** statt leicht überzeichnet.
+- **„Bilder hochladen bei einzelnen Dingen, die man spezifisch generieren muss.“** Regel in `the-block-prompts.md` 3.
+- **Scribble-Vorverarbeitung bei fal (Hinweis):** macht aus einem Bild eine Strichkarte, erzeugt selbst nichts. Sinnvoll, um eigene Fotos (Kesselhaus) als Formvorlage ohne Foto-Look mitzugeben; Versuch im Modell-Vergleich der Gebäude.
+- **„Wir fangen klein an … Kompromisse am Anfang, Hauptsache die Unique-Dinge stehen.“** Reihenfolge: einzigartige Dinge zuerst, normale Häuser aus einem kleinen Baukasten (6 bis 9 Bilder je Bausatz in kleinster Fassung), kreativ benutzt.
+- **„Passe die Looks an die Inspirationen und an die 90er an.“** Typenliste Vorschlag 2 (`daten/typen.json`, `the-block-typen.md`): je Typ lautes Erkennungszeichen, Farben, Haltung.
+- **„Wenn, dann ja, aber frag.“** Vor dem nächsten Bild wird gefragt; nichts erzeugt seit dem abgelehnten Anker.
+
+## 12.11., 5:56 – Temperament und Gesicht
+- **„Haben wir nicht auch Temperamente für die NPCs? Könnte man nicht direkt passende Gesichtsausdrücke zu passenden Menschen generieren?“** Ja: Das NPC-System hat vier Temperamente (mutig, ängstlich, neugierig, aggressiv). Übernommen: Jeder Typ bekommt ein häufiges und ein zweites Temperament (`daten/typen.json`, Vorschlag von Claude); das Gesicht zeigt das Temperament schon in Ruhe (Baustein im Bildauftrag); je Kopf ein Blatt mit sechs Ausdrücken (ruhig, redet, lacht, wütend, erschrocken, Schmerz). Bei Figuren aus Teilen wird nur der Kopf getauscht: 72 Blätter für alle 36 Typen mit je zwei Köpfen. Bei Einzelbildern müsste jede Bewegung je Ausdruck neu gezeichnet werden – ein weiterer Grund, den Gelenk-Weg ernsthaft zu proben. Nichts erzeugt.
+
+## 12.11., 6:00 – Stil-Anker Figur, zweiter Anlauf (mit OK: „Ja“)
+- Zwei Bilder erzeugt, beide aus den Bausteinen (`tools/prompt.py figur 1 deutlich` und `… stark`), mit aggressivem Ruhegesicht: `art/probe/figur/anker_platte_02_deutlich.webp`, `anker_platte_02_stark.webp`, Vergleich mit dem abgelehnten ersten Bild in `vergleich_anker.png`.
+- Prüfliste (Claude): Auftritt, fette Kontur wie ein Aufkleber, laute Farben, Gesicht mit Charakter, Zeit und Ort und Zeichenweise bestanden bei beiden. **Nicht prüfbar: die Hände** – die Haltung „Hände in den Jackentaschen“ verdeckt sie. Bei „stark“ sitzt die Bauchtasche in den drei Ansichten nicht gleich. Die gezogene Bodenlinie und Wischspuren müssen beim Zuschneiden weg.
+- Wartet auf die Wahl des Projektinhabers (deutlich, stark oder dazwischen).
+
+## 12.11., 6:03 – Weitere Inspiration für Gesichter: „Weed Firm“
+- **„Hier, die Weed Firm Faces!!!“** (Link des Projektinhabers auf Figurenzeichnungen zum Handyspiel Weed Firm). Gilt als Inspiration für die **Gesichter**. Claude konnte das Bild selbst nicht ansehen (die Seite liefert nur Text; kein Bild als Datei). Regel bleibt: Fremde Zeichnungen gehen nie als Bild an den Generator, nur ihre Merkmale als Text. Die Merkmale werden eingetragen, sobald der Projektinhaber das Bild als Datei in den Chat legt oder die Merkmale nennt. Vorläufig aus Claudes Kenntnis des Spiels (unbestätigt): schräge Kundschaft als Karikaturen, jedes Gesicht eine eigene Fratze mit einem übergroßen Merkmal.
+
+## 12.11., 6:06 – Gesichter grotesk, Hände, Modell-Vergleich
+- **„Sowas, bisschen Beavis and Butt-Head auch, das Abgefuckte nicht vergessen. Die Hände!! Außerdem bitte unterschiedliche Modelle ausprobieren.“** (dazu drei Bilder grotesker Karikatur-Gesichter als Vorbild). Die Bilder gehen nicht an den Generator; ihre Merkmale stehen als Text in den neuen Bausteinen `FRATZE`, `HAENDE`, `ABGEFUCKT` (`tools/prompt.py`, beschrieben in `prompts.md` 7). Hände müssen in jeder Ansicht sichtbar sein; Haltungen, die sie verdecken, sind gestrichen.
+- **Modell-Vergleich** (drei Bilder, derselbe Auftrag): `art/probe/figur/anker_platte_03_nanobanana.webp`, `…_gptimage.webp`, `…_seedream.webp`, nebeneinander in `vergleich_modelle_03.png`. Prüfung und Tabelle in `prompts.md` 8. Kurz: GPT Image trifft Fratze, Hände und Dreck am besten (Mangel: Blick von unten, Tasche in falscher Farbe); Nano Banana zu zahm, aber sauberstes Blatt; Seedream fällt durch (Zeichen wie ein Marken-Logo auf den Schuhen, Bauchtasche doppelt).
+- Wartet auf die Wahl des Projektinhabers (Modell und Stärke). Danach, nur nach Rückfrage: ein Bild mit gerader Ansicht als Anker, dann Ausdrucksblatt.
+
+## 12.11., 12:12 – Mischung aus Bild 1 und 2 mit Hip-Hop-Zeichenstil
+- **„Eine Mischung aus 1 und 2 und unserem Hiphop Zeichenstil wäre cool“** (dazu ein weiteres Vorbild: Trinker-Zeichnung mit kratzigem Strich). Claude liest „1 und 2“ als Bild A (Nano Banana) und Bild B (GPT Image) aus dem Modell-Vergleich; Seedream ist damit raus. Neue Stärke `mix` in `tools/prompt.py` (`FRATZE_MIX`, `FORM['mix']`, `KRATZ`, `GERADE`), beschrieben in `prompts.md` 9. Das Vorbild geht nicht an den Generator, nur seine Merkmale.
+- Um 12:12 noch nichts erzeugt (Claude fragt vorher); der Versuch kam mit der Nachricht von 12:17.
+
+## 12.11., 12:17 – Zweifel an der Richtung; ein Versuch noch, dann neu angehen
+- **„Glaube ich habe uns vielleicht in die falsche Richtung geführt, wir haben mit den ekligen und nicht ekligen Händen angefangen im leicht übertriebenen hyperrealistischen Stil. Nach deinem nächsten Versuch lass nochmal angehen.“**
+- Gelesen als: ein Versuch noch (der angefragte, ein Bild), danach wird die Richtung der Figuren neu besprochen. Ausgangspunkt dafür sind die Hände: **leicht übertrieben, fast hyperrealistisch**, roh bis eklig.
+- Der Versuch: `art/probe/figur/anker_platte_04_mix.webp` (GPT Image, Stärke `mix`, ein Bild). Prüfung (Claude): Gesicht jetzt ein Mensch statt Zombie, Hände groß und sichtbar mit Tattoo, Dreck vorhanden, Tasche in allen Ansichten gleich. Mängel: weiter Blick von unten (Schuhe und Beine zu groß, obwohl „gerade Ansicht“ verlangt war), Gesicht eher wütend als dumpf.
+- Gegenüberstellung mit den Händen: `art/probe/figur/vergleich_04_richtung.png`. Beobachtung (Claude): Die Hände haben dünne Linien, feine Schraffur, gedeckte Farben, echte Maße und **keine** fette Aufkleber-Kontur. Alle Figuren-Versuche seit 5:47 sind davon weggerückt (Karikatur, fette Kontur, laute Flächen). Ob die Stärken `deutlich`, `stark`, `mix` und die Bausteine `FRATZE`, `AUFTRITT` bleiben, ist damit **offen**; nichts wird entfernt, bis der Projektinhaber entschieden hat.
+
+## 12.11., 12:26 – Figuren im Stil der Hände; nur Gesichter übertrieben; keine Außenkontur
+- **„Ja, aber nur die Gesichter. Die sollten etwas übertrieben sein wie eine Hip-Hop-Karikatur und die Weed-Firm-Bilder, aber immer noch im Stil der Hände und dem Realistischen. ‚Verzogene‘ Gesichter. Du kannst gerne zu den Händen einzelne Gesichter generieren mal, dann den Rest dazu.“**
+- **Außenkontur: „Ganz weg, so wie bei den Händen.“**
+- **„Ja, probiere ruhig unterschiedliche Formulierungen.“**
+- Damit überholt: „Figuren deutlich überzeichnet“ (5:47), die fette Aufkleber-Kontur, die Stärken `deutlich`, `stark`, `mix` und die Bausteine `FRATZE`, `FORM`, `AUFTRITT` für Figuren (bleiben in `tools/prompt.py` stehen, werden nicht mehr benutzt; Entfernen nur nach Rückfrage). Körper, Hände und Kleidung: realistisch wie die Hände, nur leicht übertrieben.
+- Erzeugt: sechs Köpfe des Platten-Jungen (drei Formulierungen × zwei Modelle), `art/probe/figur/kopf_platte_01_<a|b|c>_<nano|gpt>.webp`, Übersicht `vergleich_05_koepfe.png`. Auftrag: `python3 tools/prompt.py kopf 1 <a|b|c>`. Prüfung in `prompts.md` 11.
+
+## 12.11., 12:28 – Leitidee: Mini-Simulation mit zwei Bildwelten
+- **„Wir wollten ja eine kleine ‚Minisimulation‘ der Realität. Das Coole an der Idee ist der Kontrast vom Gemalten auf dem Block, und dazu drastischer Kontrast zu den überrealistischen Händen und Dingen in der ‚Nah‘-Perspektive.“**
+- Gelesen als Leitidee für alle Bilder: **Fern** (von oben, die Stadt) = gemalt auf dem karierten Block. **Nah** (Ego-Sicht, Hände, Dinge, Gesichter vor einem) = überrealistisch gezeichnet. Der Kontrast ist gewollt und soll drastisch sein.
+- Offen (Frage an den Projektinhaber): Wo liegt die Grenze? Vorschlag Claude: Von oben gemalt und einfach; Ego-Sicht überrealistisch; Third Person dazwischen – die Figur dort eher nah (realistisch) oder eher fern (gemalt)?
+
+## 12.11., 12:35 – Kopf 5B als Richtung; Porträts für Dialoge, Szenen, Läden
+- **„Finde 5B tatsächlich ziemlich gut von dem ‚Übertriebenen‘ her. Immer noch realistisch, aber übertriebene Proportionen, das sollte die Richtung sein.“** 5B = `art/probe/figur/kopf_platte_01_b_gpt.webp` (GPT Image, Formulierung B: zwei Merkmale klar übertrieben – langer schwerer Kiefer, abstehende Ohren – Rest naturgetreu).
+- **Einsatz:** „Wir werden solche Bilder ja auch bei Dialogen, Cutscenes haben und in Momenten, wo man irgendwo angesprochen wird, oder in einen Laden geht und so. Dafür ist das Bild auch gut.“ → Porträts gehören zur Nah-Welt (überrealistisch).
+- **„Wenn das noch etwas mehr im Stil der Hände wäre, wäre auch cool.“** Probe: 5B mit beiden Modellen im Strich der Hände nachgezeichnet (`kopf_platte_02_hand_nano.webp`, `…_gpt.webp`, Vergleich `vergleich_06_kopf_hand.png`).
+
+## 12.11., 12:40 – Farben kräftiger; Third Person wie im Western-Vorbild
+- **„Die Farben sind nicht mehr so kräftig wie bei den Händen und dem Face“** (zur Nachzeichnung mit Nano Banana, `kopf_platte_02_hand_nano.webp`).
+- **Third Person: „einfach wie bei Red Dead Redemption, auch im Stil der Hände.“** Kamera hinter der Schulter wie dort (Werte in `sichten-animationen.md` 2a, GTA-3-Kamera als Messlatte), Figur im Stil der Hände. Damit gehört Third Person zur Nah-Welt; nur die Sicht von oben ist gemalt. Im Bildauftrag steht kein Spielname, nur die Merkmale.
+- **„Noch ein Versuch mit kräftigeren Farben, lade die Vorlage, wo die Hand einen Joint oder Kippe oder Knarre hält, auch mit.“** Erzeugt: `kopf_platte_03_farbe_nano.webp` (Vorlagen: 5B, Hand mit Joint, Hand mit Pistole, Hand mit Kippe), Vergleich `vergleich_07_kopf_farbe.png`.
+- Beobachtung (Claude): Die Hände haben eine **dunkle Bleistift-Kontur** (dünn bis mittel), nur keine fette Marker-Aufkleberkante. „Kontur ganz weg wie bei den Händen“ heißt also: keine Aufkleberkante; die gezeichnete Umrisslinie der Hände bleibt.
+
+## 12.11., 12:45 – Kopf abgenommen; ganzer Körper
+- Farbkraft von `kopf_platte_03_farbe_nano.webp`: **„reicht“**. Dieser Kopf ist der Anker für den Platten-Jungen.
+- Ganzer Körper: **„Ja“**. Erzeugt als Modell-Vergleich (Bauauftrag 5a): `koerper_platte_01_nano.webp`, `koerper_platte_01_gpt.webp`, Vergleich `vergleich_08_koerper.png`. Auftrag: `python3 tools/prompt.py koerper 1` (neue Bausteine `KOERPER_H`, `KOERPER_FORM`, `KOERPER_ZUSTAND`, `KOERPER_BLATT`). Prüfung in `prompts.md` 14.
+
+## 12.11., 12:51 – Vorlage aus ChatGPT: „Näher waren wir noch kein einziges Mal“
+- Der Projektinhaber hat ein eigenes Bild aus ChatGPT gezeigt (fünf Typen ganz, vier Köpfe nah): **„Schau mal, erster Versuch mit ChatGPT: Näher waren wir bis jetzt noch kein einziges Mal.“** Gesichert als `art/stil/vorlagen/chatgpt_01_typen.png`. Als eigenes Bild des Projektinhabers darf es Bildvorlage für fal sein.
+- Merkmale und Vergleich mit unseren Versuchen: `prompts.md` 15. Kurz: der ganze Mensch ist überzeichnet (Knollennase, Lider, Körperbau, Haltung), Feder und Lasur wie die Hände, Farbe nur als Akzent.
+- Noch nichts danach erzeugt; Vorschlag und Fragen an den Projektinhaber offen.
+
+## 12.11., 12:58 – Zweite Vorlage aus ChatGPT (Welt)
+- Ohne Text gezeigt: Typen, Autos, Plattenbau, Kiosk, Stadt von oben, Disco, Industrie, alles im Strich von Vorlage 1. Gesichert als `art/stil/vorlagen/chatgpt_02_welt.png`. Merkmale und vier offene Widersprüche (fern/nah, Berlin statt Hafenstadt, Autos wie echte Modelle, kein Karo): `prompts.md` 16. Nichts erzeugt.
+
+## 12.11., 12:59 – Art-Direction-Paket „German 90s Underground“
+- Der Projektinhaber hat ein Paket aus ChatGPT geschickt (Master-Leitlinie, Master-Prompt für Claude, Bildaufträge, drei Referenzbilder). Abgelegt in `docs/plan/art-direction/`; Abgleich mit unseren Entscheidungen: `art-direction-abgleich.md`. Was passt, gilt ab jetzt mit; fünf Widersprüche (W1 Städte, W2 fern/nah, W3 Karo, W4 echte Automodelle, W5 Symbole) warten auf Entscheidung, W5 ist als Verbot umgesetzt.
+
+## 12.11., 13:11 – Art Direction: Widersprüche entschieden
+- **„Vorschläge ok“** zu W1–W4 (`art-direction-abgleich.md` 2):
+  - **W1:** Der Block bleibt die erste Stadt (Hafenstadt); eine ostdeutsche Kleinstadt nach der Wende und eine Berlin-artige Großstadt kommen später als weitere Städte.
+  - **W2:** Fern und nah in derselben Zeichenweise; fern gröber und mit weniger Detail, nah Gross-Up.
+  - **W3:** Karo bleibt in der Sicht von oben und in Menüs; nah ohne Karo.
+  - **W4:** Keine echten Automodelle im Bildauftrag, nur Merkmale; die Autos sehen eigenständig aus.
+- **„Ja“:** Bausteine aus dem Paket neu gefasst und den Platten-Jungen neu erzeugt (Konzeptblatt, Vorlagen: Kopf, Ausschnitt aus Vorlage 1, Hand mit Joint; beide Modelle).
+- **„Alles in der ZIP drin“:** Der ChatGPT-Text ist `docs/plan/art-direction/IMAGE_PROMPTS.md`.
+- Ergebnis: `art/probe/figur/konzept_platte_01_nano.webp`, `konzept_platte_01_gpt.webp`, Vergleich `vergleich_09_konzept.png`; Prüfung `prompts.md` 17.
+
+## 12.11., 13:19 – Neu nach den ChatGPT-Bildern und -Prompts
+- **„Scheiß mal auf diesen Platten-Jungen. Ich habe dir Bilder von ChatGPT und die Prompts hochgeladen, generiere NEU, GENAU so wie auf diesen Bildern, weiter mit dem Modell und dem Prompt, wie GPT es dir geschrieben hat.“**
+- Platten-Junge beiseitegelegt (Bilder bleiben, nichts gelöscht).
+- Erzeugt: alle sieben Prompts aus `docs/plan/art-direction/IMAGE_PROMPTS.md` **wörtlich** (deutsch, mit den Negativvorgaben), Modell **GPT Image 2.6** (OpenAI, das Modell hinter der Bildgenerierung von ChatGPT; bei fal die Bearbeitungsfassung mit Vorlagen), 1536 × 1024, Vorlagen: Typenblatt, Weltblatt, Hand mit Joint. Ablage `art/probe/art-direction/p1…p7`, Übersicht `uebersicht.png`, Links `urls.json`.
+- Prüfung (Claude): Stil trifft die Vorlagen bei allen sieben. **Hinweis für später (Veröffentlichung, W4):** In 4 und 5 stehen echte Marken (Zigaretten-, Cola-, Bier- und Automarken, ein echter Bandname), in 1 ein Firmenlogo auf einer Kappe und das DDR-Wappen. Für interne Konzeptbilder egal; für Spielbilder müssen sie raus.
+
+## 12.11., 13:34 – Look abgenommen
+- **„Na endlich... jetzt haben wir's!! Ja, das ist der Look. Finde alle Bilder richtig gut!“** Die sieben Bilder in `art/probe/art-direction/` sind zusammen mit den drei Referenzbildern der Stil-Anker für alles. Weg: ChatGPT-Prompts (`IMAGE_PROMPTS.md`) wörtlich als Grundlage, Modell GPT Image 2.6, Referenzbilder dabei.
+- **Charaktereditor wird ebenfalls neu** in diesem Stil (überholt „Figuren-Designer und eigene Figur bleiben, wie sie sind“, 09.11.).
+- **„Jetzt basierend darauf anfangen, die Visuals zu generieren … Charaktere bzw. Charaktereditor, Straßen, Häuser, alles. Logisch von der Reihenfolge her.“** Reihenfolge als Vorschlag in `bildplan.md` („Reihenfolge im neuen Look“). Noch nichts erzeugt; Freigabe für Stufe 1 offen.
+
+## 12.11., 13:39 – „Mach wie du denkst“
+- Reihenfolge Stufe 0–8 (`bildplan.md`) gilt. Stufe 0 und 1 gemacht: acht Spiel-Anker, erster Typ der Kleinkriminelle im Trainingsanzug (Wahl Claude). Ergebnis und Prüfung in `bildplan.md` („Stufe 0 und 1 erledigt“), Bilder `art/probe/stufe1/`.
+
+## 12.11., 13:51 – Echte Marken vorerst erlaubt; Dach ohne Wand; Gesicht frontal
+- **„Echte Marken sind vorerst kein Problem, ist sogar cool für die kreative Atmosphäre.“** Das Marken-Verbot ist aus den Bildaufträgen genommen (`AD_MARKEN_DE`). Weiter verboten: echte Personen, verbotene oder extremistische Symbole. Überholt damit vorerst W4 („keine echten Automodelle“) und die Regel „keine echten Marken- oder Teamlogos“. **Vor einer Veröffentlichung** (Steam, Stores) müssen Marken ersetzt werden; dafür bleibt die Liste der Bilder mit Marken in `bildplan.md`.
+- **„Bei Altbau Dach sieht man Dach und Hauswand auf einmal gemalt, wir generieren die Wände doch einzeln mit, oder?“** Ja: Wände (Fassaden) werden einzeln erzeugt, das Dach ist nur die Dachfläche senkrecht von oben. Auftrag `altbau_dach` neu gefasst (KEINE Hauswand), neu erzeugt.
+- **„Bei 1 ist der Charakter von vorne immer noch leicht seitlich im Gesicht. Das Charakter-Sheet ist wirklich richtig gut, aber da fehlen die Gesichter direkt von vorne.“** Vorderansicht als Bearbeitung des Blatts mit Gesicht exakt frontal (`figur_vorn`). Regel für alle Typen: Vorderansicht und Porträt mit Gesicht direkt von vorn.
+
+## 12.11., 13:55 – Charaktereditor: Geschlechter, Körperbau, Zustand
+- **„Für den Charakter Editor: Beide Geschlechter, unterschiedliche Körperbauten/Formen, Eklig, weniger eklig usw. In unserem aktuellen Stil.“**
+- Festgehalten für Stufe 6 (`bildplan.md`): Grundkörper Mann und Frau; Körperbauten als Auswahl (Vorschlag: dünn, normal, kräftig/breit, dick, sehnig, dazu Größe klein/mittel/groß); Zustand als Regler von gepflegt über abgerissen bis eklig (Haut, Pickel, Narben, Zähne, fettige Haare, Flecken, Augenringe), jeweils mit Gesicht direkt von vorn, Seite, Rücken; Stil wie die abgenommenen Bilder (GPT Image 2.6, Referenzbilder).
+- Offen (Frage an den Nutzer): wie viele Körperbauten und Zustandsstufen; ob Alter auch ein Regler ist.
+- **13:53, Bildfehler gemeldet:** zweite halb durchsichtige Zigarette neben dem Mund der Figur – entfernt.
+
+## 12.11., 13:59 – Editor-Vorlagen ohne Accessoires, NPCs und Editor einheitlich
+- **„Accessoires wie Kippe im Mund für Characterdesign frei wählbar, für den Charaktereditor müssen wir Templates ohne Accessoires generieren … NPCs bestehen auch aus Generationen des Editors. Muss aber nicht sein … vielleicht eher unique? Es sollte aber alles einheitlich sein.“**
+- **Fest:** Editor-Vorlagen ohne Accessoires (keine Kippe, Tasche, Kette, Kappe, Brille); Accessoires sind eigene Teile. Der Typ mit der Kippe ist ein NPC-Blatt und bleibt so.
+- **Vorschlag Claude (offen):** zwei Wege, ein Gerüst. (1) Fußvolk/Masse wird aus dem Editor-Baukasten gewürfelt (Körperbau, Zustand, Kopf, Kleidung, Accessoires) – billig, viel Abwechslung, automatisch einheitlich. (2) Typen und Hauptfiguren werden einzeln gezeichnet (unique), aber auf denselben Grundkörpern (gleiche Körperbauten, Proportionen, Ansichten, Gelenkpunkte), damit Bewegungen, Kleidungstausch und Look für alle gleich gelten. Einheitlich durch dieselben Grundkörper, Prompt-Bausteine und Referenzbilder.
+- Folge für die Reihenfolge: Grundkörper (Stufe 6, Teil 1) zuerst, dann Typen (Stufe 5) darauf. Vorschlag, noch nicht abgenommen.
+
+## 12.11., 14:05 – Grundkörper-Plan abgenommen
+- **„1. Yes 2. Yes, aber mit Bierbauch, Haarig sein oder nicht wäre auch witzig, 3 Zustände reichen 3. Unterwäsche, Feinripp 4. Lets go“**
+- Fest: Fußvolk aus dem Editor-Baukasten, Typen und Hauptfiguren einzeln, alle auf denselben Grundkörpern.
+- Körperbauten: dünn, normal, kräftig, dick, sehnig, **Bierbauch**; dazu Regler **Behaarung** (glatt bis stark behaart) und **Alter**. Zustände: 3 (gepflegt, abgerissen, eklig).
+- Grundkörper in Feinripp-Unterwäsche, barfuß, ohne Accessoires.
+- Probe: Mann und Frau, Körperbau normal, je gepflegt und eklig (4 Bilder). Eklig wird als Bearbeitung des gepflegten Blatts erzeugt, damit es dieselbe Person bleibt – so funktioniert später auch der Zustandsregler. Baustein `grund()` in `tools/prompt.py`.
+
+## 12.11., 14:10 – Nase der Frau
+- **„Mach, die Nase der Frau ist aber vollkommen übertrieben“** (mit Profilausschnitt). Nase verkleinert, Baustein geändert (Frau: normal große, gerade Nase). „Mach“ = Körperbauten erzeugen: 10 Blätter + eklig neu, siehe `bildplan.md`.
+- **14:15: „Bierbauch sieht eher aus wie schwanger, sieht super falsch aus – vor allem bei der Frau.“** Baustein Bierbauch neu: weicher, schlaffer Hängebauch aus Fett mit Speckrollen und Hüftgold, ausdrücklich kein praller Kugelbauch. Beide neu erzeugt.
+
+## 12.11., 14:25 – Editor: Sheet als Maßstab, erst System mit drei Presets
+- **„1. Auf jeden Fall, halte dich an die Charaktersheets 2. Darf ruhig realistisch grotesk im Sinn von Karikatur werden 3. Plane alles ein, aber lass uns erstmal drei Charakter-Presets machen, aus denen man mischen kann, nicht zu viel auf einmal. Erst System bauen. Noch nicht zu viele Körperbauten einbauen, nur vorbereiten.“**
+- Umsetzung in `charaktereditor.md` (Fassung 2): Presets Kettenraucher, Dicke Frau, Goldkette; Teile als Ebenen, Hautton-Regler; weitere Körperbauten nur vorbereitet.
+- **14:37: „beste Stilvorlage : Uebersicht“** – festgehalten; welche Übersicht gemeint ist, ist nachgefragt (Kandidaten: `art/probe/art-direction/uebersicht.png` mit den sieben abgenommenen Bildern, `art/probe/grundkoerper/uebersicht*.png`, `art/probe/stufe1/uebersicht.png`). Bis zur Antwort gilt weiter: die sieben abgenommenen Bilder plus Referenzbilder.
+
+## 12.11., 14:44 – Stilvorlage, ZIP, jetzt ins Spiel
+- **„1. Die mit den 7 abgenommenen Art-Direction-Bildern“** – beste Stilvorlage ist `art/probe/art-direction/uebersicht.png` (die sieben Bilder p1–p7). Sie bleiben die erste Referenz für alle Bildaufträge.
+- **„2. Passt erstmal“** – ZIP bleibt wie sie ist; alte Karten-Stände werden weiter mitgepackt. Wird erst wieder Thema, wenn die 400-MB-Grenze erreicht ist.
+- **„3. Ne passt erstmal, müssen langsam mal ins Spiel reinkommen.“** – Editor ruht auf dem Stand der ersten Stufe (keine neuen Köpfe, Hals bleibt). Nächster Schritt ist der Einbau ins Spiel: Stufe 2 des Bildplans (Einbau-Probe) zusammen mit Phase 2 des Gesamtplans (neuer Motor, zuerst eine Probe-Straße).
+
+## 12.11., 14:47–14:56 – Probe-Straße: Kesselhaus, Raucher, große Texturen, Autos
+- **„Mach das, du kannst ruhig zur Not und damit das Beispiel gut ist noch ein paar Bilder generieren. 1. Einverstanden, das Kesselhaus wäre auch cool. 2. Der Raucher erstmal, ganz normal“**
+- **14:55: „Generiere bitte auch gleich passende Stadtvisuals für die Oberflächen, Straßen auch z.b usw., für ein immersive Gefühl beim ersten Testen“ · „Autos auch“**
+- **14:56: „Nicht Straßendetails eigentlich, eher die großen Texturen wie Straßen und Gehwege, ein paar Gebäude“** – die Kleinteile (Details, Stadtmöbel, Kleinkram) waren da schon beauftragt und sind als Zugabe eingebaut; danach große Einzeltexturen, Straßenquerschnitt, zwei weitere Fassaden.
+- Gebaut: `dist/probe-strasse.html`, Beschreibung `probe-strasse.md`. 23 Bildaufträge.
+
+
+
+## 12.11., 15:31 – Probe-Straße, Rückmeldung
+
+Wortlaut: „Fresh! Paar Kleinigkeiten noch, aber fürs erste beeindruckend. 1. Bildrate super, keine Bedenken 2. Third Person Kamera ist zu weit hinten, diese sollte man aber auch bisschen einstellen können. Sie sollte näher, etwas versetzt nach rechts oder links sitzen (auch einstellbar), sowie bei vielen third person shooter (Schulterkamera) 3. Genau, das machen wir. Autotexturen sind noch komplett falsch "gefaltet"“
+
+- Bildrate des neuen Motors: abgenommen.
+- Third Person = Schulterkamera, näher, seitlich versetzt, Abstand und Seite einstellbar.
+- Gehbewegung für die Spielfigur wird gemacht (vier Schrittphasen je Ansicht).
+- Autos: Faltung neu (Profil aus der Seitenansicht statt Kiste).
+
+
+## 12.11., 15:43 und 15:46
+
+- Idee „Sucht und Nüchternheit als zwei Wege“ (Wortlaut in `ideen.md`): gefällt dem Projektinhaber, Ausgestaltung offen, noch nichts gebaut.
+- Figur von oben war falsch gezeichnet („halb invertiert“) – korrigiert.
+- „Option am Start auswählen: Anfangscharakter entweder der Raucher oder der Typ mit Goldkette.“ – in der Probe-Straße eingebaut.
+
+- 16:05: „Der Raucher von oben sieht weird und gekrümmt aus, nicht so wie der Goldketten dude“ – neu erzeugt mit der Goldketten-Draufsicht als Grundlage. Merksatz: Draufsichten von Figuren immer aus einer abgenommenen Draufsicht ableiten, nicht frei erzeugen.
+
+
+## 12.11., 16:07/16:09 – Originale sichern, mehr Transparenz
+
+- „Können wir die bilder die fal generiert nicht automatisch in höchster Qualität sichern? Das wusste ich nicht. Das müssen wir schleunigst ändern, damit der neue festgelegte style nicht verloren geht.“ – Liste aller 491 Original-Links (`docs/plan/originale.json`), Lade-Skript `tools/originale-laden.sh`, die 7 Art-Direction-Bilder in der fal-Bibliothek abgelegt.
+- „Du musst transparenter mit mir sein und mehr mitdenken von vorne rein um sowas von Anfang an zu vermeiden“ – neue Arbeitsregel (Nachtrag 16:09 in `arbeitsregeln.md`): Grenzen und Risiken vorab sagen.
+
+
+## 12.11., 16:20 – Skript in den Ordner, Raucher passt, Tests ja
+
+Wortlaut: „1. Wie? Kannst du das Script so schreiben, dass es direkt in diesen ordner runterläd den ich reingeladen habe. 2. Passt, die Frau brauchen wir erstmal nicht 3. Ja“
+
+- `Originale laden.command` liegt im verbundenen Ordner „Generierte Visuals“ (Doppelklick).
+- Raucher von oben abgenommen; dicke Frau von oben vorerst nicht neu.
+- Hintergrund-Test: Sieger ist der transparente Hintergrund direkt vom Modell – neue Regel in `bildpipeline.md`.
+- Gliederpuppen-Probe gebaut (Raucher von der Seite, Taste G). Entscheidung, ob das der Weg für alle Figuren wird, steht aus.
+
+
+## 12.11., 16:39 – Gliederpuppe gefällt, erst das System
+
+Wortlaut: „Wow, viel besser, Das sieht schon nach Animation aus. Paar kleine Probleme, hab dir ein Video aufgenommen. Die Armtexturen glitchen teilweise in den Oberkörper von der Seite. Ansonsten ist es wirklich cool. Download ist fertig, erinnere mich bitte immer wieder daran die Bilder zu sichern, cool wäre es, wenn das Skript vor dem Download schnell checkt welche Files schon da sind. 2. Kein vergleich zu vorhin. Es ist flüssig und hochaufgelöst jetzt. 3. Ne, wenn erstmal System verbessern, bevor wir unnötig viel Zeit und Energie verlieren. Sobald das System steht, schauen wir weiter“
+
+- Gliederpuppe ist die Richtung für Animation.
+- Erst das System verbessern, dann weitere Figuren (Arbeitsregel).
+- Immer wieder ans Sichern erinnern (Arbeitsregel); Skript prüft vorab.
+- Originale vollständig gesichert (492 Dateien, 1,3 GB).
+
+- 16:42: Idee „Ego-Sicht als Brustkamera“ (Kinn und Kippe am oberen Bildrand, Kippe brennt ab, Asche fällt) – Wortlaut in `ideen.md`, noch nicht gebaut. **Erst den Raucher „fertig“ machen** als Fundament; die anderen Figuren werden danach daran angepasst.
+
+
+## 12.11., 16:51–17:07 – Raucher fertig machen
+- „Bin mit allem einverstanden, hau rein. Mach die Charakterwahl am Anfang nochmal aus auch.“ – Reihenfolge „Raucher fertig“ gilt; Start ohne Charakterwahl.
+- Bewegungen und Mechaniken: springen, klettern, über Dinge springen abhängig von den Körpereigenschaften („nicht fit genug … fliegt man auf die Fresse“), Bäume hochklettern und verstecken. Erste Fassung gebaut.
+- 16:54: „Die ganzen Dekos sowie Bäume und andere Sachen bekommen wir später schon auch drei Dimensional hin, oder“ – ja, später (siehe `bildpipeline.md`).
+- 17:00: Rückansicht falsch (Hose von vorn, Arm nicht von hinten) – korrigiert.
+- 17:04: Kippe nicht aus dem Code, sondern **gezeichnete Stufen und Asche-Einzelbilder**; Glühen später als Effekt. Umgesetzt.
+- 17:06: Kinn in der Ego-Sicht **von hinten-unten**, nur ein Stück ekliges Kinn, deckend, kein Gesicht. Umgesetzt (zweites Bild).
+- 17:07: „Die Arme mit Schultern brauchen dedicated Drawings von vorne und von hinten, passend zur Körperform des Rauchers“ – offen, zwei Bildaufträge vom Modell abgelehnt.
+
+
+## 12.11., 17:16 – Nichts bauen ohne Rückfrage
+
+Wortlaut: „Verstecken im Baum soll noch noch keine Mechanik sein, das ist zu früh eingebaut worden. Ich wollte lediglich Animationen für springen und klettern, zu denen man sorgälftig eine Mechanik baut. Bau bitte nichts ohne mich zu fragen“
+
+- Neue Arbeitsregel (Nachtrag 17:16). Verstecken im Baum ist **keine** beschlossene Mechanik; die in der Probe eingebauten Regeln (Sprunghöhe nach Fitness, Sturz, Puste, Klettern, versteckt) gelten als nicht abgenommen. Was davon wieder herauskommt, entscheidet der Projektinhaber.
+
+- 17:22: „Deaktiviere erstmal nur das hinfallen, und die Fitness Mechanik, die machen wir einzeln sorgfältig“ – beides abgeschaltet (Schalter `MECH`), nicht gelöscht.
+
+- 17:26: „Mach die Puste auch raus ich will nur springen und klettern drin haben, ganz rudimentär. ALLEs andere raus was du gemacht hast“ – Puste, Fitness, Verstecken, Drüberspringen nach Höhe und Sturz sind aus der Probe entfernt; es bleiben einfaches Springen und Klettern.
+
+- 17:27: „Wir machen dann erstmal mit dem Rest der Welt weiter und gehen von den Charactern weg, das kann später fortgesetzt werden detailliert, oder?“ – ja. **Figuren ruhen**, weiter mit der Welt. Stand der Figuren zum Wiedereinstieg: `bildpipeline.md` und `probe-strasse.md` (Gliederpuppe in drei Ansichten, einfaches Springen/Klettern, Brustkamera; offen: eigene Arme je Ansicht, Glut/Rauch, Mechaniken einzeln, Editor ↔ Gliederpuppe).
+
+
+## 12.11., 17:34 – Weiter mit der Welt; Regeln neu gefasst
+Wortlaut: „Check bitte durch, was für das zukunftsorientierte Arbeiten jetzt sinnvoll wäre. Ist 3d jetzt relevant um darauf aufbauen zu können? 2. nicht nur Zäune, sondern alles was dazu gehört zu einer normalen Stadt. 3. Ja 4. Definitiv. Dann vielleicht erstmal ein Viertel komplett ausbauen und testen? Sag mir bitte kritisch was du darüber denkst und wie wir jetzt vorgehen sollten. Führe die wichtigen Checks durch und überprüfe und aktualisiere die Regeln. Wir müssen aus unseren Fehlern lernen, das ist die wichtigste Regel“
+
+- **Entschieden:** Stadt-Ausstattung umfasst alles, was zu einer normalen Stadt gehört (nicht nur Zäune). Autos verbessern: ja. Spielbilder aus den Originalen neu schneiden: definitiv.
+- **Arbeitsregeln Fassung 3** mit „aus Fehlern lernen“ als oberster Regel, Bauzettel, Fehlerliste F1–F15.
+- **Einschätzung Claude, 17:45 (Vorschlag, noch nicht entschieden):** Ein Viertel ganz ausbauen ist der richtige Weg (Gesamtplan Risiko 5: „erst ein Stadtteil mit allen Kernsystemen, dann Breite“), aber erst nach drei Grundlagen, die jetzt billig und später teuer sind: (1) Gelände mit Höhe im neuen Motor – die Karte hat es, die Probe ist flach; (2) Lastgrenzen als Zahlen auf der Grafikkarte des Projektinhabers; (3) ein festes Format für jedes Stadt-Objekt mit den Ansichten, die man für alle drei Kameras und fürs Falten braucht, dazu ein abgestimmtes Stadt-Inventar. 3D ist jetzt als Format-Entscheidung wichtig, nicht als Sofort-Umbau. „Komplett“ braucht vorab eine Abnahmeliste.
+
+
+## 12.11., 17:47 – Selbständig weiter, ohne Arbeit, die Nacharbeit erzeugt
+Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig größere Aufgaben anfangen. Ich bin jetzt erst mal unterwegs. Denk aber bitte dran: keine große Arbeit verrichten, die später nur für Probleme sorgt. Wir müssen von dem nachbearbeiten und Flicken wegkommen. Das ist sehr sehr wichtig.“
+
+- Gebaut: Pack-Werkzeug packt nur noch gesperrte Karten-Stände; **Lastprobe** in der Probe-Straße (Taste L).
+- **Bewusst nicht gebaut:** Gelände in der Probe. Begründung und neuer Weg in `weltaufbau.md` (Entwurf): Probe einfrieren, Viertel mit einem allgemeinen Kachel-Aufbau aus den Kartendaten bauen. Sieben Entscheidungen (E1–E7) warten dort auf den Projektinhaber.
+
+
+## 12.11., 18:02 – Studie Zäune und Durchgänge
+
+- Auftrag per Sprache: Studien und alle Daten (GTA, Karte) zu Zäunen, Sperren, Durchgängen und Dekoration durchgehen. Ergebnis: `zaeune-durchgaenge.md` (Studie und Regelvorschlag, sechs offene Fragen). Nichts gebaut.
+- Spielbilder aus den Originalen und Stil-Anker Platte: zurückgestellt, bis E1, E3 und E5 aus `weltaufbau.md` entschieden sind.
+
+## 12.11., 23:25 – Stil-Reset: finales Design, World Creation Bible
+
+- **Entscheidung des Projektinhabers:** Alle bisherigen Artstyle-Inspirationen sind raus. Final sind die neun Referenzbilder (`art/stil/final/`) und Teil I der World Creation Bible. `stil.md` ist als Fassung 2 neu gefasst. Überholt: NBA Street und Def Jam als Stilvorlage, „Dreckige Zettel + Edding“/Bild A, Bleistift-Vorlagen für Gebäude, „zwei Bildwelten“ (12.11., 12:28), W2.
+- **Bible als Leitfaden für das World Design:** Makro, Meso, Mikro; sechs Phasen; Tatsache, Annahme, Erfindung getrennt kennzeichnen. Abgleich in `art-direction-abgleich.md` (Fassung 2).
+- **Offen (Fragen gestellt):** Der Block als ostdeutsche Hafenstadt nach der Wende (K1), Jahr (K2), Karo (W3), echte Automodelle im Bildauftrag (W4), Strich nach Zustand.
+- Weiter gültig: eigene Marken in Spielbildern, keine echten Personen, keine verbotenen Symbole, W1 (Der Block zuerst), W5.
+
+## 12.11., 23:38 – Ost-Hafenstadt 1996, Karo bleibt, echte Automodelle
+
+- **K1:** Der Block wird eine ostdeutsche Hafenstadt nach der Wende. Karte 2 bleibt. Die Entscheidung „Vorlage Hamburg“ gilt nur noch für den Grundriss.
+- **K2:** Jahr 1996.
+- **Karo:** soll bleiben, „als wäre alles auf einen Karoblock gemalt worden“ – muss erst erprobt werden (`stil.md` 6).
+- **Autos:** echte Modelle als Vorlage, zeitgerecht; W4 aufgehoben. Logos in Spielbildern bleiben weg.
+- **Steckbriefe je Viertel** nach den 13 Punkten der Bible: `viertel.md` (Fassung 1, Entwurf).
+- Offen: Strich nach Zustand (Rückfrage des Projektinhabers, erklärt).
+
+## 13.11., 0:03 – Geschichte bestätigt, Strich-Stufen gestrichen
+
+- **Ankunft:** Nach dem Knast am Bahnhof Ostkreuz, mit nichts; man muss selbst zum Kesselhaus kommen. Feld und Werk ohne Macht. Vier Schichten der Stadtgeschichte, Nachwende-Lesart der Mächte, Hochbahn: bestätigt.
+- **Strich nach Zustand:** gestrichen („kann man nachliefern“). Ein Bild je Teil.
+- **Erstes Viertel:** noch offen. Empfehlung Claude: **Platte zuerst** (ein Hof als erste Abnahme, dann das Viertel), danach Werk und der Weg Bahnhof → Kesselhaus.
+
+## 13.11., 0:09 – Neue Regel: nicht voreilig
+
+- „Neue Regel: nicht voreilig, check yourself before you wreck yourself.“ Als Abschnitt 0a in den Arbeitsregeln, dazu Fehler F16 (drei voreilige Schritte von Claude in dieser Nacht).
+- Die Frage „Sollten wir nicht jetzt nochmal die Map mit dem Editor bearbeiten?“ ist beantwortet mit „ja, als eine gebündelte Runde“; **geprüft ist davon noch nichts** (was der Editor kann, was sich mitverändert). Die Empfehlung „Platte zuerst“ gilt nur als Meinung, nicht als Plan – es fehlen Lastprobe und E1–E7.
+
+## 13.11., 0:14 – Kartenstruktur geprüft: kein Umbau nötig; Berichtigung Hinterhöfe
+
+- Frage des Projektinhabers: „Gibt es etwas an der Kartenstruktur, was wir jetzt ändern sollten vor dem Weitermachen?“
+- **Geprüft (Kartenbild, Hofflächen, Weg Bahnhof → Tor, Befehle des Karteneditors):** kein struktureller Änderungsbedarf gefunden. **Berichtigt:** Die Aussage „im Altbau fehlen die Hinterhöfe“ war falsch (F17); Zaun-Studie und Steckbriefe sind korrigiert.
+- Offen bleiben Ergänzungen ohne Umbau: Art und Besitzer der Orte, Art des Grüns, Grenzlinien mit Durchlässen (kann der Editor heute nicht), Läden für 1996 (kann der Editor), Lage der Hafenkneipe (zwei Stellen in den Daten).
+- Nicht geprüft: Plattenhöfe gegen P1, Feinlage einzelner Läden, alles, was erst der Kachel-Aufbau zeigt.
+
+## 13.11., 0:21 – Karte bleibt, zwei Hafenkneipen, Lastprobe nachgeprüft
+
+- „Wir müssen jetzt einfach die Map mal aufbauen und mal spielen, dann kommt mehr.“ – keine Kartenwünsche; Karte 2 Entwurf 12 bleibt Grundlage.
+- **Hafenkneipe: „mach einfach zwei“.** Die Kneipe am Kai (Mitte) bleibt, am Treffpunkt der Hafenleute am Hafenrand kommt eine zweite. **Noch nicht in der Karte:** Der Eintrag braucht einen Lauf des Karteneditors (neuer Entwurf, alle Prüfungen neu); er wird mit der nächsten Kartenrunde gemacht, nicht einzeln.
+- **Lastprobe nachgeprüft (0:25):** läuft hier in allen zehn Stufen ohne Fehler durch und gibt die Tabelle aus. Die Zahlen aus dieser Umgebung (Software-Renderer) sind nicht aussagekräftig und in sich widersprüchlich (1–9 ms je Bild, aber nur 20 Bilder/s). Maßgeblich bleibt die Messung auf dem Rechner des Projektinhabers.
+
+## 13.11., 0:29 – Lastprobe gemessen
+
+- Rechner des Projektinhabers (Apple M5, 3024 × 1808): alle zehn Stufen 120 Bilder/s, höchstens 2,3 ms je Bild (Tabelle in `weltaufbau.md` 9). Die Zeichenleistung begrenzt die Welt auf diesem Rechner nicht.
+- Nicht gemessen: schwächere Geräte; viele verschiedene Bilder (Speicher, Laden, Dateigröße); detailreichere Häuser. Das misst der erste Hof mit.
+
+## 13.11., 0:34 – Design vor Optimierung; Weltaufbau Fassung 2
+
+- „Mir ist ehrlich gesagt wichtiger, ein gutes Spiel zu designen erstmal. Optimisation ist relativ egal am Anfang, da es erstmal auf dem PC laufen soll.“ – Leistung wird mitgemessen, aber nichts ihretwegen vereinfacht; keine Mindest-Bildrate als Abnahmepunkt.
+- `weltaufbau.md` als Fassung 2 neu gefasst (Auftrag: „Auf jeden Fall“). E1–E7 neu vorgelegt; neu ist der Vorschlag, zuerst die ganze Karte im Rohbau spielbar zu machen. **Nichts davon entschieden.**
+
+## 13.11., 0:43 – E1–E7 angenommen, Rohbau zuerst; Kesselhaus
+
+- „Bin mit allem einverstanden“ – E1 bis E7 aus `weltaufbau.md` gelten (E5 Bildgröße bleibt zu prüfen). Rohbau der ganzen Karte zuerst: „Ja“.
+- **Bauzettel** für den Rohbau: `bauzettel-rohbau.md` (zwei Lieferungen; wartet auf Okay). Berichtigt: Fahren ist nicht Teil des Rohbaus.
+- **Kesselhaus:** „sieht noch nicht ganz richtig aus und der Turm ist falsch platziert“. Nachgesehen: Schornstein in der Karte frei 3,6 m westlich der Giebelwand, auf dem Foto direkt am Gebäude an der Rückseite; Höhe in der Karte 9,6 m gegen 12–14 m im Architektur-Doc. Rückfrage gestellt, nichts geändert.
+
+## 13.11., 0:49 – Rohbau 1a freigegeben und gebaut; Kesselhaus-Zeichnung; Läden
+
+- Bauzettel Rohbau, Lieferung 1a: „Ja“. Gebaut: `dist/der-block-rohbau.html` (ganze Karte, Boden mit Höhe, 1.294 Häuser als Körper, Figur, drei Kameras, Entwickler-Hilfen). Ergebnis und Auffälligkeiten: `bauzettel-rohbau.md` Abschnitt 9. Lieferung 1b (Brücken, Unterführungen, Damm, Viadukt) steht aus.
+- **Kesselhaus („Ich dachte, du hast bei fal das Kesselhaus nachzeichnen lassen von beiden Hauptseiten?“):** Ja – ein Blatt mit zwei geraden Ansichten liegt vor (`art/probe/strasse/kesselhaus.webp`: Längsseite mit Tor, Giebelseite mit Außentreppe; Stand 12.11. nachmittags, vor dem Stil-Reset). In der Probe trägt die Rückseite dasselbe Bild wie die Vorderseite, und der Schornstein kommt aus dem Code an der Stelle der Karte (frei, 3,6 m neben dem Giebel). Eine gezeichnete Rückseite mit Schornstein gibt es nicht. Im Rohbau ist das Kesselhaus ein schlichter Körper.
+- **Läden („hat jeder Laden ein eigenes dedicated Gebäude mit Design?“):** Nachgesehen in Karte 2: 89 Läden. Eigene Gebäude haben 31: 26 Einzelbauten (Rathaus, Tankstelle, Wache, Klinik, Club, vier Supermärkte, Autohändler, Fitnessstudio, Kaufhalle, 12 Currywurst-Stände, 2 Buden) und 5 Werkstatt-Läden in eigenen Hallen. Die übrigen 58 (alle 12 Kioske, 13 Bäckerei-Filialen, 7 Kneipen …) sitzen im Erdgeschoss eines Wohnhauses. Jeder Laden trägt in der Karte den Vermerk „Form, Außen, Innen: eigen“ – geplant ist also eine eigene Ladenfront je Laden; gezeichnet ist davon im neuen Stil noch nichts. Offen: ob Kioske (Referenzbild 1: frei stehendes Häuschen) eigene Buden werden sollen.
+
+
+## 13.11., 1:24 – Rohbau 1a abgenommen, 1b gebaut; Kioske; Kesselhaus; keine ZIP
+
+- **Rohbau 1a:** „Alles stabil, 120 fps durchgehend, fast 90k Dreiecke“ (Rechner des Projektinhabers). Lieferung 1b: „yes“ – gebaut, Ergebnis in `bauzettel-rohbau.md` Abschnitt 10.
+- **Kioske und Läden im Wohnhaus: „So wie in echt, halte dich immer an die World Bible.“** Also kein eigenes Häuschen für jeden Laden: Kiosk, Bäcker, Kneipe sitzen wie in echt im Erdgeschoss eines Hauses (Tür, Schaufenster, Schild an der Wand), eigene Gebäude nur, wo es sie in echt gibt (Kaufhalle, Tankstelle, Imbissbude). Wie das je Viertel 1996 aussah, wird beim Einkleiden nach der Bible recherchiert und als Tatsache/Annahme/Erfindung gekennzeichnet.
+- **Kesselhaus:** Der Schornstein kommt an die Rückseite in die Ecke wie auf dem Foto („Ja“) – vorgemerkt für die Kartenrunde (Lage steht in der Karte). **Die gezeichnete Außentreppe fehlt** („wann kommt sowas?“): Sie kommt mit dem Einkleiden des Werks als eigenes Teil mit eigener Kollision; der Rohbau zeigt keine Bilder.
+- **Lieferung: vorerst keine ZIP** („du musst erstmal auch keine zip mehr packen am ende“). Es kommt nur die Spieldatei einzeln. Das Pack-Werkzeug darf die gestrichenen Stilvorlagen (`art/stil/vorlagen`) weglassen („4. Ja“) – wird umgesetzt, wenn wieder gepackt wird.
+- **Berichtigung:** Die Aussage vom 13.11., 1:15 „Bahndamm ist dicht, Platte nur über Sprungpunkte“ war falsch (nicht nachgesehen). Die Lücken im Damm stehen in der Karte.
+
+## 13.11., 2:00 – Rohbau 1b abgenommen
+
+- „Passt so erstmal“ zu Lieferung 1b mit den Test-Sprungpunkten. Der Rohbau der ganzen Karte steht damit. Das Kanaltal im Norden bleibt vorerst, wie es in der Karte steht (keine Änderung verlangt).
+
+## 13.11., 2:04 – Kartenrunde zuerst, Karo-Probe daneben; Kesselhaus-Form
+
+- „zuerst 2. währenddessen 1.?“ – gelesen als: Kartenrunde zuerst, die Karo-Probe wird währenddessen abgestimmt. Bauzettel und Bildbeschreibung: `bauzettel-kartenrunde1.md` (wartet auf Okay).
+- **Kesselhaus:** „da ist obendrauf ein dreieckiges Dach noch“ – der Rohbau zeichnet alle Häuser flach, die Karte kennt keine Dachform. Das Kesselhaus soll als Einzelstück aus mehreren Körpern mit Satteldach in die Karte.
+
+## 13.11., 2:16 – Kartenrunde 1 gebaut (Entwurf 13), Dächer, Karo-Probe
+
+- Okay: „1. Ja, Kesselhaus kann ruhig viel größer werden, das Grundstück ist riesig 2. Glaube ja 3. Realistisch 4. ja“.
+- **Entwurf 13** (zur Abnahme, nicht gesperrt): zweite Hafenkneipe am Hafenrand; Kesselhaus als Einzelstück (Halle mit Satteldach, Flügel, Anbau, Schornstein in der Ecke, zweiter Turm), Grundstück größer. Der Rohbau liest jetzt Entwurf 13.
+- **Dächer realistisch:** Sattel- und Pultdächer nach Bauart im Rohbau; die Regel steht im Werkzeug, nicht in der Karte.
+- **Karo-Probe** liegt vor (vier Fassungen); die Entscheidung, wo das Karo sitzt, steht aus.
+- Ergebnis, Nebenwirkungen und Grenzen: `bauzettel-kartenrunde1.md` Abschnitt 9.
+
+## 13.11., 2:51–2:55 – Nachtschicht im Auto-Modus
+
+- **Karo: vorerst ohne.** „C1 sieht ganz cool aus, aber will nicht riskieren jetzt viele Bilder zu generieren die unbrauchbar werden. Wir machen erstmal ohne weiter.“ C1 ist eine Einstellung im Motor und bleibt später möglich, ohne ein Bild neu zu erzeugen.
+- **Auto-Modus für diese Nacht:** bauen ohne einzelnes Okay; Bilder „so viel wie du brauchst …, aber mit reused assets“; Mechanik „alles in voller und bester, wenn nicht sogar überarbeiteter Form“; Ziel „alles“. Gilt nur für diese Nacht.
+- **Entwurf 13 gesperrt** nach voller Verkehrsmessung ohne Fehler. Der Editor arbeitet weiter; Änderungen werden Entwurf 14.
+- **Stand in git**, Schritt für Schritt; dazu ein kleines Sicherungspaket.
+- **Gebaut:** Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Fahren, Verkehr in der Welt, Passanten als Platzhalter. Alles in `bauzettel-nacht.md`, der Plan in `fahrplan.md`.
+
+## 13.11., 10:11 – Erster Blick auf die Welt, Systemcheck
+
+- Welt läuft beim Projektinhaber stabil. **Welt-Kit: zum Testen passt es**, „bisschen mehr wäre toll, aber jetzt schauen wir erstmal“ – keine weiteren Varianten vorerst.
+- Es stören: große offene Flächen, kein erkennbarer Bahnhof, leicht stufige Straßen, leerer Innenhof der Platte, Kesselhaus-Grundstück ohne Grenzen und mit Durchgängen zur Platte.
+- Systemcheck: `systemcheck.md`. Kern und Karte stimmen; die Welt liest nur 12 von 35 Feldern der Karte; drei Dinge der Nacht sind nicht nach Entwurf gebaut; die Docs hängen hinterher. Gebaut wurde nichts.
+
+## 13.11., 10:51 – Reihenfolge, Mauer am Werk, Kanaltal, Überblick vor dem Weiterbauen
+
+- **Reihenfolge:** erst die Docs nachziehen, dann den Bauzettel schreiben. Erledigt: `gesamtplan` (Stand je Phase), `verbindungen` (Abschnitt 9: Stand im neuen Motor), `weltaufbau`, `viertel`, `zaeune-durchgaenge`, `kartenregeln` (A27), Quellen-Register (drei neue Systeme, Q-WA10). Bauzettel: `bauzettel-welt-liest-karte.md` – wartet auf Okay.
+- **Mauer am Werk:** „mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet, da gibts keine Tore.“ Ersetzt die Regel „Mauerreste mit Lücken als Schleichwege“ für das Werk. Nachgesehen: Die 9 Mauerstücke der Karte stehen verstreut im Werk-Viertel und bilden keine Grenze. Braucht eine Kartenrunde (Entwurf 14). **Offen (gefragt):** Mauer um das ganze Werk-Viertel oder um das Grundstück; wie man hineinkommt.
+- **Kanaltal im Norden:** „Kann erstmal bleiben.“
+- **Überblick vor dem Weiterbauen:** „Bevor wir anfangen alte System in die neue freshe Map einzubauen … wäre es wichtig, alles nochmal nachzuvollziehen … wäre schade wenn wir jetzt zu schnell weitergehen und uns Probleme bauen.“ → `systeme.md`: zwei Spiele ohne gemeinsamen Code; kein altes System lässt sich als Code einsetzen; neu und gemessen ist nur der Verkehr (ferne Stufe); es fehlt das Fundament (fester Spielschritt, Grundbausteine). Vorschlag für die Reihenfolge in Abschnitt 6 dort – **nicht beschlossen**.
+- Berichtigungen zum Systemcheck: ~~Bolzplätze stehen nur als drei Orts-Punkte in der Karte, nicht als Fläche.~~ **Selbst falsch, berichtigt 13.11., 12:55:** Die Karte hat 4 Bolzplätze, 4 Basketballplätze, den Platz der Korbfreunde und einen Skaterplatz als Rechtecke (`orte`), dazu den Bolzplatz noch einmal in `vec.feld`. Nachgesehen in den Kartendaten, nicht im Bild (F19). Unter den 11 Sonderbauten ist keine Schule (Rathaus, Polizeiwache, Klinik, Tankstelle, Club, vier Supermärkte, Autohändler, Fitnessstudio); der Bahnhof ist ein benanntes Haus, kein Sonderbau.
+
+## 13.11., 11:11 – Alt von Neu trennen; Mauer und Tor
+
+- **Mauer am Werk:** „1. Um das ganze Grundstück 2. es gibt ein großes Tor in der mitte, Eingang zum Grundstück“. Lesart (zu bestätigen): Mauer um das ganze Werk-Gelände, ein großes Tor in der Mitte der Straßenseite als einziger Eingang. Ersetzt „keine Tore“ von 10:51.
+- **Wunsch des Projektinhabers:** alles entzerren, Alt von Neu trennen; „Alles alte ist Erfahrung, auf die man sich beziehen kann“; die Systeme für den neuen Motor neu bauen; „nochmal frisch anfangen“, „uns von dem alten Zeug trennen“.
+- **Antwort (Empfehlung, nichts verschoben):** Ja. Kein altes System lässt sich als Code einsetzen (`systeme.md`), der Gesamtplan sah den Neubau schon vor. Trennen heißt archivieren, nicht löschen.
+- **Nachgesehen**, was beim Trennen verloren gehen könnte: (1) Entscheidungen zu Mechaniken vom 6. bis 10.11. stehen nur in der alten `CLAUDE.md` (Abschnitte 5 bis 8) – die Entscheidungsliste beginnt am 11.11.; (2) die Preise in D-Mark stehen nur im Code (`src/05-preise.js`); (3) drei Stellen, an denen Neu an Alt hängt: die Karten-Einstellung von Karte 2 baut auf der von Karte 1 auf (`stadt_derblock2` → `stadt_derblock`), der Abnahme-Check prüft Karte 1 mit, die Figur der Welt nutzt Werkzeuge und Bilder der Probe. Das Worldbuilding (Bible, Viertel, Weltaufbau, Geschichte, Stil) hängt an nichts Altem.
+- **Vorschlag, wartet auf Okay:** Stand markieren → Erfahrungen und Preise herausziehen → Altes in einen Ordner `alt/` (bleibt baubar) → neue kurze `CLAUDE.md` → die drei Abhängigkeiten lösen → prüfen (Karte Byte-gleich, Welt baut, Tests).
+
+## 13.11., 11:22 – Trennen freigegeben; Gameplay-Ideen sichern; Mauer bestätigt
+
+- **Okay für das Trennen** nach den sechs Schritten. Figur, Charaktereditor und Probe-Straße bleiben auf der neuen Seite als ruhend. Projekt-Docs über das alte Spiel werden mit „alt“ gekennzeichnet.
+- **„wichtig: ganzen Gameplay Idee nicht vergessen … die Ideen für das Gameplay und System sind wichtig, damit wir später drauf aufbauen können“** → `erfahrungen.md` (22 Abschnitte: je System Ideen, Wünsche, Zahlen, Lehren; gekennzeichnet nach Wunsch, Kollege, Platzhalter, entfernt), `daten/preise.json`, `daten/erfahrung-altes-spiel.json`.
+- **Mauer:** Lesart bestätigt – um das ganze Werk-Gelände, ein großes Tor in der Mitte der Straßenseite als einziger Eingang.
+- **Getrennt (13.11., 11:45):** Altes Spiel liegt in `alt/` (Code, Bilder, Tests, Werkzeuge, Docs, Karte 1), eingefroren und dort baubar. Neue kurze `CLAUDE.md`. Gelöst: die Einstellung von Karte 2 hat ihre eigene Grundlage (`tools/stadt_derblock2_basis.py`), der Abnahme-Check prüft statt Karte 1 jetzt „alt unverändert“ und „Neu hängt nicht an Alt“, die Probe-Straße hat ihr Handbild bei sich. Geprüft: Karte 2 entsteht Byte-gleich neu; Welt, Rohbau, Probe-Straße, Editor und das alte Spiel bauen Byte-gleich wie vorher.
+- **Dabei gefunden:** Die Liste der fal-Originale kannte die 17 Bilder der Nacht nicht (Fehler F24); nachgezogen, jetzt 522 Originale.
+
+## 13.11., 11:55 – Trennung abgenommen; Ideen-Durchgang vor Gamedesign
+
+- „Passt alles, bilder sind runtergeladen.“ Die Trennung ist abgenommen; die Originale der Nacht sind gesichert (nachgesehen: der Ordner `art/welt/kit` liegt beim Projektinhaber).
+- **Neue Regel:** „Bevor wir Gamedesign machen und Systeme irgendwo einbauen, gehen wir nochmal alles einzeln durch, um zu schauen ob alle damaligen ideen noch viable und aktuell sind.“ → Arbeitsregeln (Nachtrag 11:55), `erfahrungen.md` Abschnitt 23 (Stand je Abschnitt, alle „offen“). Keine Idee von damals gilt als beschlossen.
+- Nicht als Bau-Okay gelesen: „Passt alles“ ist keine ausdrückliche Freigabe für Lieferung 1 des Bauzettels – nachgefragt.
+
+## 13.11., 12:01 – Leitfaden zuerst, clean slate
+
+- „Leitfaden zuerst durchgehen, clean slate“. Gebaut wird vorerst nichts; Lieferung 1 des Bauzettels wartet.
+- Vorgelegt (12:02): die sieben Leitideen des alten Spiels, das am 10.11. Herausgenommene und die offenen Wünsche von damals – je Punkt mit dem, was heute dafür und dagegen spricht, und einem Vorschlag. Dazu die Frage, ob die Leitlinien seit dem 11.11. (Ziel und Messlatte, Geschichte, Stadt 1996, Stil, drei Sichten, Simulation statt Kulisse) als Grundlage stehen bleiben oder auch neu aufgerollt werden. **Entscheidungen stehen aus.**
+
+## 13.11., 12:14 – Leitfaden entschieden; 12:15 – Dev-Buch
+
+- **Leitideen durchgegangen** (Vorlage 12:02): „1. passt“ mit zwei Änderungen, „2. D passt so“, „3. Glaube nicht“ (keine Leitidee fehlt). Ergebnis: `leitfaden.md`.
+  - Kern: klarkommen und aufsteigen in einer lebendigen Stadt; Gangkrieg ist ein Weg, nicht der Mittelpunkt.
+  - Bleiben: wenige Orte mit Liebe, persönlich, keine echten Personen und Logos, echte Preise in D-Mark (Zahlen für Ost 1996 prüfen), Zustand färbt die Welt (später), keine versteckten Belohnungen.
+  - Geändert: „Schicht“ wird „Milieu“; Tuner und Lackierer wie in echt; PC als Ziel.
+  - **Anders als vorgeschlagen:** Sammel-Tonträger „einplanen, erstmal als Collectibles, Feinheiten kommen später“. Und: „dass man elemente selbst ‚malen‘ kann ist immernoch eine coole idee und passt zum Block, feinheiten später“.
+  - Weg: alte Crews, Bündeln (bis neu gewollt), in der Stadt zeichnen, Block bebauen, Chinatown-Tor, Inseln, Handy-App vorerst.
+  - Die Grundlage seit 11.11. (Ziel und Messlatte, Simulation, Geschichte, Stadt 1996, Stil, drei Sichten) bleibt.
+- **Dev-Buch (12:15):** „Dev-Buch anfangen, retrospektiv schreiben und immer updaten wenn was passiert, PDF Buch mit informativen aber gut verdaulichen Texten mit passender Dokumentation mit Bildern von allem.“
+
+## 13.11., 12:22 – Dev-Buch, Ausgabe 1
+
+- Erste Ausgabe gebaut: 28 Seiten, 14 Kapitel plus Vorwort, Zeitleiste, Zahlen und Logbuch, 25 Bildblöcke aus Prüfbildern, Plänen und Stilvorlagen. Rückblick 6. bis 13.11. aus der alten Projektübersicht, der Entscheidungsliste, dem Karten-Logbuch und der Fehlerliste. Ablauf und Pflicht zum Nachziehen: Arbeitsregeln, Nachtrag 12:15.
+
+## 13.11., 12:27 – Okay für den Bauzettel „Die Welt liest die ganze Karte“; Ergebnis Lieferung 1 (12:56)
+
+- „Einverstanden mit allem, Buch bereden wir später.“ → Lieferung 1 gebaut, Mauer als Plan vorgelegt, Dev-Buch nur im Logbuch nachgezogen.
+- **Ergebnis Lieferung 1:** `bauzettel-welt-liest-karte.md`, Abschnitt 9. Zwei Abweichungen vom Bauzettel: (1) die Bodenkarte speichert je 1,5 m den Abstand zu den Kanten statt eines 75-cm-Rasters (glatter, kleiner); (2) **Wohnstraßen und Gassen ohne Mittellinie – Frage an den Projektinhaber**.
+- Dabei aufgenommen: alle Sportplätze der Karte (4 Bolz-, 4 Basketballplätze, Platz der Korbfreunde, Skaterplatz). Meine Berichtigung von 10:51 („Bolzplätze nur als Punkte“) war falsch.
+- **Mauer am Werk, Plan** (`art/welt/pruef/plan-mauer-werk.png`, Werkzeug `tools/plan_mauer.py`): geschlossene Mauer 0,5 Feld innerhalb der Gehwegkante, rund 1.400 m; ein Tor, 12 m breit, an der Stelle des heutigen Tors in der Flucht der Grenzstraße (die genaue Mitte der Straßenseite liegt rund 13 m weiter westlich); Nordseite gerade vor dem Bahndamm, weil der Damm Lücken hat; die 9 Mauerreste bleiben innen als Ruinen. **Wartet auf Okay**, dann Kartenrunde 2 (Entwurf 14).
+
+## 13.11., 13:21 – Lieferung 1 abgenommen; Dev-Buch nur einmal am Tag; Mauer freigegeben
+
+- **Neue Regel:** „Ab jetzt: nicht jedes mal Dev-Buch update, sondern nur einmal am Tag. Das sollte ressourcen sparen und die antwortzeit kürzer halten.“ → Arbeitsregeln und `CLAUDE.md` geändert. Das Logbuch wird einmal am Tag aus dieser Liste nachgetragen.
+- **Lieferung 1:** „Passt, alles flüssig.“ Abgenommen (F2). Wohnstraßen und Gassen ohne Mittellinie: „Das passt so.“
+- **Gemeldet:** „brücken die eine steigung haben, treppenförmig“. Ursache: Die Brückenplatte bestand aus waagerechten Stücken je 3 m (seit dem Rohbau so, kein Schaden aus Lieferung 1). Behoben: Jedes Stück folgt jetzt der Steigung, genau wie die Höhe, auf der man läuft und fährt (157 Stücke mit Steigung, bis 8 %).
+- **Mauer:** „ja, Mauer sollte aber das Grundstück umrahmen, sodass die Mauer am Gehweg steht, falls das schon so ist, gut.“ Im Plan stand sie 1,5 m vom Gehweg entfernt – geändert: direkt an der Gehwegkante. **Kartenrunde 2 gebaut → Entwurf 14** (gesichert 13:27, zur Abnahme, nicht gesperrt): nur das Feld `werk` ist anders als in Entwurf 13; Prüfer, Spurnetz und volle Verkehrsmessung ohne Fehler. Einzelheiten: `bauzettel-welt-liest-karte.md` Abschnitt 3, `kartenregeln.md` A27.
+- **Eigener Fehler dabei (F26):** Der Prüfer schrieb bei einer Gegenprobe seinen Bericht in das gesperrte Preset Entwurf 13. Wiederhergestellt, Prüfsummen stimmen; der Prüfer schreibt in Presets nichts mehr.
+
+## 13.11., 13:58 – Höhe der Straßen prüfen; Lieferung 2 freigegeben
+
+- „Brücken besser, kannst du aber kurz die Straßen auf Fehler überprüfen? Grade was Höhe angeht …“ → geprüft, Befund in `systemcheck.md` Abschnitt 8: der Ring stürzt im Osten 28 m ins Tal (H1), eine Wohnstraße am Hang liegt bis 20 % schief (H2), an 12 Brückenenden eine Stufe von 30 cm (H3); sonst folgt der Boden dem Profil der Karte (Median 3 cm). Eine gemeinsame Ursache: Die Welt nutzt das Höhenprofil der Straßen nur an Brücken. **Nicht behoben, Vorschlag „Planum“ wartet auf Okay.**
+- „2. Gerne“ → **Lieferung 2 gebaut** (Mauer mit Kollision, 7 Stationen, 25 Wartehäuschen, 14 Telefonzellen, 209 Namen auf Taste N, 18 Sprungpunkte). Ergebnis: `bauzettel-welt-liest-karte.md` Abschnitt 10.
+- „Wir haben noch viele große leere spots, vorallem zwischen Häusern, aber das kommt später, oder? Jetzt ist ja noch alles raw“ → Ja. Bäume, Hecken, Zäune, Hofmöbel stehen nicht in der Karte; dafür braucht es Regeln je Viertel und Entscheidungen des Projektinhabers (eigener Schritt nach dem Lesen der Karte, `systemcheck.md` Abschnitt 6).
+- **Einwurf 14:11:** „Supermarktnamen sind Viertel und Bevölkerungsschichts abhängig, das haben wir alles aufgeschrieben?“ → Ja: `marken.md` (Marken je Schicht, Namen vom 11.11.) und die Karte (Platte, arm: Penner und Kaufhalle Fetto; Feld, arm: Alda; Mitte, einfach: E'DICKER; Kanalviertel, einfach: SHNIDL). Offen: Unnorma und Saufland sind nicht gesetzt; es gibt keine Prüfregel „Marke passt zur Schicht des Viertels“ – die Zuordnung steht von Hand in der Kartenbeschreibung.
+
+## 13.11., 14:42 – Erst messen, dann bauen
+
+- „Wenn das mit den Straßenhöhen die ganze Zeit da war und es uns beiden nicht aufgefallen ist … was könnte sich noch verstecken …? Sowas müssen wir testen, fixen und absehen. … Das ist gravierend … da sollte man auch alle tools sich ausdenken und schreiben, BEVOR, nicht DANACH.“
+- **Neue Regel** (Arbeitsregeln, Nachtrag 14:42; `CLAUDE.md` Regel 14; Fehler F27): Prüfwerkzeuge vor dem Bau; jeder Bauzettel sagt, was unbemerkt falsch sein kann und womit es gemessen wird; Karte gegen Welt für jede Angabe; Suchlauf vor jedem System.
+- **Suchlauf gemacht** (`tools/pruef_welt_karte.py`, Befund `systemcheck.md` Abschnitt 9): Wasser liegt bei allen 6 Gewässern schief (bis 2,1 m); 111 Eingänge mit über 1 m Stufe zum Fußboden; 8 von 42 Plätzen uneben; dazu Kleinigkeiten. Nichts davon behoben. **Vorschlag, wartet auf Okay:** Bauzettel „Boden formen“.
+
+## 13.11., 15:06 – Bauzettel „Boden formen“; Mauer höher, Grundstück halb so groß
+
+- „1. Ja“ → `bauzettel-boden-formen.md` geschrieben, **wartet auf Okay**. Erst Werkzeuge und Ausgangswerte (Lieferung 0, mit Probe-Datei für die Geschwindigkeit), dann Straßen und Brücken, dann Wasser, Plätze, Türen.
+- „2. Was meinst du?“ (feste Bildrunde) → Empfehlung: ja, als Teil von Lieferung 0 des Bauzettels – rund 40 feste Standorte, vorher und nachher.
+- „3. Ist gut, Mauer kann noch etwas höher sein, das Grundstück des Kesselhauses ist aber zu groß, das kann ruhig halb so groß sein, rest kann zum Park werden. Oder?“ → Lieferung 2 damit im Grundsatz abgenommen. **Vorschlag als Plan, nicht gebaut** (`art/welt/pruef/plan-grundstueck-halb.png`): Grundstück halb so groß – 264 × 210 m um das Kesselhaus, das Tor liegt dann genau in der Mitte der Straßenseite; links und rechts je ein Park (132 und 108 m breit); Mauer 3,5 m statt 2,6 m, rund 940 m lang; 5 der 7 Mauerreste liegen dann als Ruinen im Park. Wäre Kartenrunde 3 (Entwurf 15); Entwurf 14 wird deshalb nicht gesperrt. **Offen (gefragt):** zwei Parks oder einer; Höhe 3,5 m; Name des Parks.
