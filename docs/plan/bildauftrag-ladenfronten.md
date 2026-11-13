@@ -1,4 +1,4 @@
-# THE BLOCK – Bildauftrag Ladenfronten (Karte V1, Stück 3) – 13.11.2026, 21:04 – zum Abstimmen, noch kein Bild erzeugt
+# THE BLOCK – Bildauftrag Ladenfronten (Karte V1, Stück 3) – 13.11.2026, 21:02 – zum Abstimmen, noch kein Bild erzeugt
 
 **Anzahl:** 13 Bilder (aus dem Rahmen von rund 45 für Karte V1). Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, danach `python3 tools/originale.py`.
 **Modell und Vorlagen wie beim Welt-Kit** (alle 15 im ersten Versuch brauchbar): `openai/gpt-image-2.6/flare/edit`, die zwei Stilvorlagen des Kits (`p7_topdown`, `p2_kleinstadt`, nur als Stilvorlage). Keine fremden Spielbilder, keine echten Marken.
