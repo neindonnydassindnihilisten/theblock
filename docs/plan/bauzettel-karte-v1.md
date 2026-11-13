@@ -31,10 +31,10 @@
 | `vorbilder.md` | Messlatte GTA und Red Dead: Die Welt soll später Leben tragen – Plätze, Bänke, Kioske, Höfe so setzen, dass dort später Figuren etwas tun können |
 | `geschichte.md` | Kesselhaus und Weg Bahnhof → Kesselhaus |
 
-**Drei Stellen, an denen frühere Entscheidungen und dieser Bauzettel nicht zusammenpassen – bitte entscheiden:**
-1. **Läden:** Entschieden ist (12.11., 4:33), dass alle 89 Läden und Orte eigene Form und eigenes Design bekommen. V1 mit rund 14 Fronten je Ladenart wäre nur eine Vorstufe. Vorschlag: in V1 Front je Ladenart plus eigenes Schild je Laden; das eigene Design je Laden nach V1.
-2. **Karoblock:** `stil.md` sagt „Karoblock bleibt“ (12.11.), später entschieden „Karo vorerst ohne“. V1 baue ich ohne Karo, wenn du nichts anderes sagst.
-3. **Regen und nasses Pflaster** (Referenzbild 4, Bible 19) sind nicht in V1; nur Tag, Abend, Nacht.
+**Entschieden am 13.11., 19:54** (drei Stellen, an denen frühere Entscheidungen und dieser Bauzettel nicht zusammenpassten):
+1. **Läden:** „Einverstanden“ – in V1 eine Front je Ladenart plus eigenes Schild je Laden; das eigene Design je Laden (Entscheidung 12.11., 4:33) kommt nach V1.
+2. **Karoblock:** „Erstmal ohne.“ Das Karo ist eine Einstellung im Motor (Fassung C1 der Karo-Probe) und kann später darübergelegt werden, ohne ein Bild neu zu erzeugen.
+3. **Regen und nasses Pflaster:** nicht in V1 – „Das ist ok“.
 
 ## 2. Was gebaut wird
 | Nr. | Stück | Inhalt | Bilder (Schätzung) |
