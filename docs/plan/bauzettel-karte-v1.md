@@ -31,7 +31,7 @@
 | `vorbilder.md` | Messlatte GTA und Red Dead: Die Welt soll später Leben tragen – Plätze, Bänke, Kioske, Höfe so setzen, dass dort später Figuren etwas tun können |
 | `geschichte.md` | Kesselhaus und Weg Bahnhof → Kesselhaus |
 
-**Bezüge zu GTA und den Studien** (Hinweis des Projektinhabers, 19:57; gelesen am 13.11., 20:00: `zaeune-durchgaenge.md` Abschnitte 4 und 7, `re3-studie.md` Abschnitte 10, 18, 25, 31, 32, 37 und Teil B, `gta2-studie.md` Abschnitt 4). Was daraus in V1 gilt:
+**Bezüge zu GTA und den Studien** (Hinweis des Projektinhabers, 19:57; gelesen am 13.11., 19:58: `zaeune-durchgaenge.md` Abschnitte 4 und 7, `re3-studie.md` Abschnitte 10, 18, 25, 31, 32, 37 und Teil B, `gta2-studie.md` Abschnitt 4). Was daraus in V1 gilt:
 | Stück | Regel aus den Studien | Quelle |
 |---|---|---|
 | 2 Grenzen | Vier Klassen A Sperre, B Hürde, C Kante, D offen; Klasse A nur, wo Gelände oder Staatsmacht sperrt. **Kein Zaun ohne Grund.** Sperren stehen in kurzen Gruppen an einer Stelle (Einfahrt, Hof, Kurve), nicht als Band um Blöcke. Kein Riegel länger als 100–200 m ohne Durchlass. Ein Durchgang ist ein Objekt mit Zustand (offen, zu), kein Loch. Jeder Hof zu Fuß erreichbar; große Höfe zwei Zugänge | Zaun-Studie 4.1–4.3, 7.2, 7.7 |
