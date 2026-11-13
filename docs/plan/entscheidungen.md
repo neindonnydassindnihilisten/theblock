@@ -799,4 +799,4 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 ## 13.11., 12:01 – Leitfaden zuerst, clean slate
 
 - „Leitfaden zuerst durchgehen, clean slate“. Gebaut wird vorerst nichts; Lieferung 1 des Bauzettels wartet.
-- Vorgelegt (12:05): die sieben Leitideen des alten Spiels, das am 10.11. Herausgenommene und die offenen Wünsche von damals – je Punkt mit dem, was heute dafür und dagegen spricht, und einem Vorschlag. Dazu die Frage, ob die Leitlinien seit dem 11.11. (Ziel und Messlatte, Geschichte, Stadt 1996, Stil, drei Sichten, Simulation statt Kulisse) als Grundlage stehen bleiben oder auch neu aufgerollt werden. **Entscheidungen stehen aus.**
+- Vorgelegt (12:02): die sieben Leitideen des alten Spiels, das am 10.11. Herausgenommene und die offenen Wünsche von damals – je Punkt mit dem, was heute dafür und dagegen spricht, und einem Vorschlag. Dazu die Frage, ob die Leitlinien seit dem 11.11. (Ziel und Messlatte, Geschichte, Stadt 1996, Stil, drei Sichten, Simulation statt Kulisse) als Grundlage stehen bleiben oder auch neu aufgerollt werden. **Entscheidungen stehen aus.**

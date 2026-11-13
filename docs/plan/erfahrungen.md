@@ -238,7 +238,7 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 
 | Abschnitt | Durchgegangen | Fällig vor |
 |---|---|---|
-| 1 Leitideen | **vorgelegt 13.11., 12:05** – wartet auf die Entscheidungen des Projektinhabers („Leitfaden zuerst durchgehen, clean slate“) | allem Weiteren – am besten zuerst |
+| 1 Leitideen | **vorgelegt 13.11., 12:02** – wartet auf die Entscheidungen des Projektinhabers („Leitfaden zuerst durchgehen, clean slate“) | allem Weiteren – am besten zuerst |
 | 2 Körper und Fortbewegung | offen | Fundament des Motors |
 | 3 Autos und Fahren | offen | Fahren fertig bauen |
 | 4 Verkehr, Taxi, Bus, Bahn | offen | Verkehr nahe Stufe, Aufträge je Auto |
@@ -256,5 +256,5 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 | 16 Sichten | offen | Figur und Ego-Sicht weiterbauen |
 | 17 Mehrspieler | offen | Mehrspieler |
 | 18 Eigene Figur | offen | Charaktereditor weiterbauen |
-| 19 Bewusst herausgenommen | vorgelegt 13.11., 12:05 | zusammen mit 1 |
-| 21 Offene Wünsche | vorgelegt 13.11., 12:05 | zusammen mit 1 |
+| 19 Bewusst herausgenommen | vorgelegt 13.11., 12:02 | zusammen mit 1 |
+| 21 Offene Wünsche | vorgelegt 13.11., 12:02 | zusammen mit 1 |
