@@ -4,9 +4,18 @@
  "ergebnis": {
   "A": {
    "was": "Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)",
-   "paare": 5,
-   "stellen": 3,
+   "paare": 7,
+   "stellen": 4,
    "liste": [
+    {
+     "feld": [
+      135,
+      304
+     ],
+     "punkte": 2,
+     "max_m": 1.6,
+     "laenge_m": 3
+    },
     {
      "feld": [
       136,
@@ -2629,44 +2638,44 @@
   },
   "E": {
    "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
-   "paare": 47,
-   "stellen": 36,
+   "paare": 156,
+   "stellen": 31,
    "liste": [
     {
      "feld": [
       132,
-      306
-     ],
-     "punkte": 2,
-     "max_m": 1.2,
-     "laenge_m": 3
-    },
-    {
-     "feld": [
-      132,
-      308
-     ],
-     "punkte": 2,
-     "max_m": 1.2,
-     "laenge_m": 3
-    },
-    {
-     "feld": [
-      130,
       310
      ],
-     "punkte": 2,
-     "max_m": 1.2,
-     "laenge_m": 3
+     "punkte": 73,
+     "max_m": 2.7,
+     "laenge_m": 30
     },
     {
      "feld": [
       130,
-      314
+      422
+     ],
+     "punkte": 35,
+     "max_m": 1.6,
+     "laenge_m": 27
+    },
+    {
+     "feld": [
+      131,
+      316
      ],
      "punkte": 2,
-     "max_m": 1.2,
+     "max_m": 1.7,
      "laenge_m": 3
+    },
+    {
+     "feld": [
+      129,
+      426
+     ],
+     "punkte": 3,
+     "max_m": 1.1,
+     "laenge_m": 4
     },
     {
      "feld": [
@@ -2685,51 +2694,6 @@
      "punkte": 2,
      "max_m": 1.0,
      "laenge_m": 3
-    },
-    {
-     "feld": [
-      132,
-      311
-     ],
-     "punkte": 1,
-     "max_m": 1.7,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      135,
-      305
-     ],
-     "punkte": 1,
-     "max_m": 1.6,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      134,
-      306
-     ],
-     "punkte": 1,
-     "max_m": 1.6,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      133,
-      309
-     ],
-     "punkte": 1,
-     "max_m": 1.6,
-     "laenge_m": 2
-    },
-    {
-     "feld": [
-      131,
-      314
-     ],
-     "punkte": 1,
-     "max_m": 1.6,
-     "laenge_m": 2
     },
     {
      "feld": [
@@ -4647,7 +4611,7 @@
   },
   "I": {
    "was": "Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)",
-   "paare": 717,
+   "paare": 724,
    "stellen": 13,
    "liste": [
     {
@@ -4688,6 +4652,15 @@
     },
     {
      "feld": [
+      135,
+      304
+     ],
+     "punkte": 5,
+     "max_m": 1.1,
+     "laenge_m": 8
+    },
+    {
+     "feld": [
       286,
       609
      ],
@@ -4712,15 +4685,6 @@
      "punkte": 8,
      "max_m": 0.4,
      "laenge_m": 12
-    },
-    {
-     "feld": [
-      135,
-      304
-     ],
-     "punkte": 5,
-     "max_m": 0.5,
-     "laenge_m": 8
     },
     {
      "feld": [

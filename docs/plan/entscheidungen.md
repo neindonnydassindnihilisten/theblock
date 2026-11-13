@@ -1000,3 +1000,13 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   - Die Hinterfüllung wird auf die Breite zwischen den Flügelmauern begrenzt.
   - Messung vorher: I (717), Stützmauer-Stücke am Wasser (107), neue Prüfung „Block ohne Nachbar“.
 - Sprungpunkt: „Test: Hafen, Hof am Wasser (gemeldet 23:58)“.
+
+## 14.11.2026, 00:13 – Unsichtbare Wand auf der Brücke behoben; Mauern bleiben bis „Ufer und Kanten“; Dev-Buch morgen
+- **Meldung 00:08, Bild 1, Feld 164,578, Gehweg auf der Brücke:** Die Kollision im Motor ist flach, sie kennt keine Höhe. Stützmauern unter der Platte, die ich um 22:52 nur gekappt habe, und die Stirnwand sperrten deshalb den Weg auf der Platte darüber. Fehler von mir.
+  - Neue Prüfung K8: Körper mit Kollision unter einer Platte. Vorher 44, nachher 0.
+  - Behebung: Mauern unter einer Platte haben keine Kollision mehr.
+  - **Nebenwirkung, gemessen:** Neben den Brückenenden fehlen diesen Mauern jetzt auch für den, der unten am Ufer geht. Sturzkarte A 5 → 7 (neu: Feld 135,304), E 47 → 156, davon 6 Stellen unter einer Platte.
+  - Richtig wäre eine Kollision mit Höhe: Ein Körper sperrt nur, wenn er über die Füße der Figur reicht. Das kommt in den Bauzettel „Ufer und Kanten“; es ist eine Änderung an der Bewegung, also mit Autoläufen.
+- **Meldung 00:08, Bild 2, Feld 135,300, Schräge:** Hof uneben, Treppe aus 3-m-Mauerstücken. Das sind die alten Raster-Stützmauern und meine Flügelmauern. Der Projektinhaber („erstmal keine Wände an Kanten ziehen, lieber sauber lassen und richtig machen“; danach „Nevermind, habe vergessen, dass das eh behoben wird, oder?“): Die Mauern bleiben vorerst. Der Bauzettel „Ufer und Kanten“ macht es richtig, ohne einzelne Mauerstücke an Kanten. Bis dahin baue ich keine neuen Kantenmauern.
+- **Dev-Buch:** auf morgen verschoben (Wunsch 00:08).
+- **Neu zum Testen:** „Kaistraße West, unsichtbare Wand auf der Brücke (00:08)“. Offen: „Schräge, Hof am Ufer uneben (offen, 00:08)“.

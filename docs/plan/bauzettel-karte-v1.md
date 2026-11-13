@@ -128,6 +128,9 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | behoben 23:22 (Hinterfüllung) |
 | Graben (Loch) seitlich hinter 7 Brückenenden, bis 6 m tief (gemeldet 23:15) | Kaistraße, Schräge, Kanalbrücke | behoben 23:22, Prüfung K7 = 0 |
 | Aufgefüllte Wasserfelder am Widerlager zeigen Sand, nicht begehbar | 7 Brückenenden | offen – mit dem Generator-Umbau |
+| Unsichtbare Wand auf der Brücke (Mauern unter der Platte mit Kollision) | Kaistraße West u. a., 44 Körper | behoben 00:13 (K8 = 0) |
+| Seit 00:13: Mauern unter Brückenplatten ohne Kollision, daneben am Ufer fehlt der Halt (A 5 → 7, E 47 → 156) | Brückenenden | offen – Kollision mit Höhe, Bauzettel „Ufer und Kanten“ |
+| Hof am Ufer der Schräge uneben, Treppe aus 3-m-Mauerstücken | 135,300 | offen – Bauzettel „Ufer und Kanten“ (keine Mauerstücke an Kanten) |
 | P1d: 468 Bildpunkte Ufer ohne Wasserspiegel an den Enden der Schräge | 134,316 u. a. | offen |
 | W2: Flächen unter Brücken als Inseln (seit 23:22: 3 Inseln, 515 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
 | Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Entscheidung 23:15: erst Generator wellenfrei umbauen (Bauzettel folgt) |

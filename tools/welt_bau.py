@@ -241,14 +241,16 @@ for E in ENDEN:
     cx, cz = ex + ux * s_w, ez + uz * s_w; q = [(cx - nx * bw - ux * .3, cz - nz * bw - uz * .3), (cx + nx * bw - ux * .3, cz + nz * bw - uz * .3), (cx + nx * bw + ux * .3, cz + nz * bw + uz * .3), (cx - nx * bw + ux * .3, cz - nz * bw + uz * .3)]
     unten = min(hoehe(cx + nx * o, cz + nz * o) for o in np.linspace(-bw, bw, 9))
     oben = ey + (E['innen'][2] - ey) * (1.5 / max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez))) - 0.9
-    if oben - unten > .3: koerper(q, oben, unten - .4, 'stuetzmauer', 'flach', 1); WIDERLAGER['stirnwaende'] += 1
+    if oben - unten > .3: koerper(q, oben, unten - .4, 'stuetzmauer', 'flach', 0); WIDERLAGER['stirnwaende'] += 1   # ohne Kollision: liegt unter der Platte (Kollision ohne Höhe)
 print('Widerlager:', json.dumps(WIDERLAGER))
 # Stützmauern: wo zwei feste Höhen zu nah beieinander liegen (Widerlager am Wasser, Straße neben Straße); Krone 1 m über der höheren Seite, mit Kollision
 for (x0, z0), (x1, z1), oben, unten in STUETZ:
     dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; ux, uz = -dz / l * .2, dx / l * .2
     oben = max(oben, *(hoehe(x, z) for x, z in ((x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)))); unten = min(unten, *(hoehe(x, z) for x, z in ((x0, z0), (x1, z1))))
-    _pu = _platte_ueber((x0 + x1) / 2, (z0 + z1) / 2); _top = oben + 1.0 if _pu is None else min(oben + 1.0, _pu)
-    if _top - (unten - .4) > .3: koerper([(x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)], _top, unten - .4, 'stuetzmauer', 'flach', 1)
+    _pus = [p_ for p_ in (_platte_ueber(x0, z0), _platte_ueber((x0 + x1) / 2, (z0 + z1) / 2), _platte_ueber(x1, z1)) if p_ is not None]
+    _pu = min(_pus) if _pus else None; _top = oben + 1.0 if _pu is None else min(oben + 1.0, _pu)
+    # unter einer Platte ohne Kollision: die Kollision im Motor ist flach (ohne Höhe) und sperrte sonst den Weg auf der Platte darüber (unsichtbare Wand, gemeldet 14.11., 00:08)
+    if _top - (unten - .4) > .3: koerper([(x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)], _top, unten - .4, 'stuetzmauer', 'flach', 0 if _pus else 1)
 BR_HOCH = {}
 for b in BRUECKEN:
     BR_HOCH[b['_id']] = [(q[0] / M, q[1] / M, bool(h)) for q, h in zip(b['p'], b.pop('_hm'))]; b.pop('_id')
@@ -450,7 +452,9 @@ ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(71
 ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(166 * M, 1), z=round(573 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, Loch am Brückenanfang (23:15)', x=round(167 * M, 1), z=round(578.3 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Marktplatz (folgt dem Hang, 23:39)', x=round(385 * M, 1), z=round(491 * M, 1), blick=3.1416, fest=1))
-ORTE.append(dict(n='Test: Hafen, Hof am Wasser (gemeldet 23:58)', x=round(170 * M, 1), z=round(583 * M, 1), blick=-0.6, fest=1))
+ORTE.append(dict(n='Test: Kaistraße West, unsichtbare Wand auf der Brücke (00:08)', x=round(165.5 * M, 1), z=round(577.5 * M, 1), blick=-1.571, fest=1))
+ORTE.append(dict(n='Test: Schräge, Hof am Ufer uneben (offen, 00:08)', x=round(136 * M, 1), z=round(299 * M, 1), blick=-2.4, fest=1))
+ORTE.append(dict(n='Test: Hafen, Hof am Wasser (gemeldet 23:58, offen)', x=round(170 * M, 1), z=round(583 * M, 1), blick=-0.6, fest=1))
 ORTE.append(dict(n='Test: Ufer-Kante am Kai (I, offen)', x=round(228 * M, 1), z=round(604 * M, 1), blick=3.1416, fest=1))
 ORTE.append(dict(n='Test: Ufer-Kante an der Schräge (I, offen)', x=round(137 * M, 1), z=round(290 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
@@ -600,7 +604,7 @@ for _n, _x, _z in [(sb['n'] + (' ' + sb['marke'] if sb.get('marke') else ''), *_
     gx, gy = naechster_gehweg(_x / M, _z / M); ORTE.append(dict(n=_n, x=round(gx * M, 1), z=round(gy * M, 1), blick=round(math.atan2(_x - gx * M, -(_z - gy * M)), 3), fest=1))
 # Entwickler-Menü in Gruppen (Wunsch 13.11., 23:57: „pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben“).
 # NEU_TESTS wird bei jeder Lieferung neu gesetzt: die Sprungpunkte, die der Projektinhaber jetzt ansehen soll (Namensanfang genügt). Sie stehen nur in „Neu zum Testen“.
-NEU_TESTS = ['Test: Kaistraße West, Loch am Brückenanfang', 'Test: Marktplatz (folgt dem Hang', 'Test: Ufer-Kante am Kai', 'Test: Ufer-Kante an der Schräge', 'Test: Hafen, Hof am Wasser']
+NEU_TESTS = ['Test: Kaistraße West, unsichtbare Wand auf der Brücke']
 def _gruppe(n):
     if any(n.startswith(t) for t in NEU_TESTS): return 'Neu zum Testen'
     if 'offen' in n: return 'Offene Befunde'

@@ -427,7 +427,7 @@
    "z": 1734.9,
    "blick": -1.571,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Marktplatz (folgt dem Hang, 23:39)",
@@ -435,15 +435,31 @@
    "z": 1473.0,
    "blick": 3.1416,
    "fest": 1,
+   "k": "Plätze und Hang"
+  },
+  {
+   "n": "Test: Kaistraße West, unsichtbare Wand auf der Brücke (00:08)",
+   "x": 496.5,
+   "z": 1732.5,
+   "blick": -1.571,
+   "fest": 1,
    "k": "Neu zum Testen"
   },
   {
-   "n": "Test: Hafen, Hof am Wasser (gemeldet 23:58)",
+   "n": "Test: Schräge, Hof am Ufer uneben (offen, 00:08)",
+   "x": 408.0,
+   "z": 897.0,
+   "blick": -2.4,
+   "fest": 1,
+   "k": "Offene Befunde"
+  },
+  {
+   "n": "Test: Hafen, Hof am Wasser (gemeldet 23:58, offen)",
    "x": 510.0,
    "z": 1749.0,
    "blick": -0.6,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Ufer-Kante am Kai (I, offen)",
@@ -451,7 +467,7 @@
    "z": 1812.0,
    "blick": 3.1416,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Ufer-Kante an der Schräge (I, offen)",
@@ -459,7 +475,7 @@
    "z": 870.0,
    "blick": -1.571,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Wartehäuschen auf der Fahrbahn (offen)",

@@ -8072,6 +8072,74 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0008",
+   "zeit": "2026-11-14 00:08",
+   "wortlaut": "Bild 1 Koordinaten: Unsichtbare Wand am gefixten Feld, auch kein Einzelfall glaube ich? Bild 2 komplett uneben, glitchy, Seltsam gezogene Wand, ziehe erstmal keine Wände an kanten, lieber sauber lassen und richtig machen · Devbuch auf morgen verschieben · (Rückfrage:) Nevermind, habe vergessen dass das eh behoben wird, oder? · Das ist kein Wasserfeld, das ist Gehweg auf der Brücke in der Nähe der Stelle wo davor das Loch war.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Unsichtbare Wand auf der Brücke beheben, auch an anderen Stellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "K8 .* 0 Körper"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Feld 164,578 über die Brücke laufen"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bild 2: unebener Hof und Mauertreppe – richtig machen statt Mauern an Kanten",
+     "status": "offen",
+     "fehlt": "kommt mit dem Bauzettel „Ufer und Kanten“ (Projektinhaber 00:10: wird eh behoben)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-v1.md",
+       "enthaelt": [
+        "Hof am Ufer der Schräge uneben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Keine neuen Mauern an Kanten bis dahin",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Bis dahin baue ich keine neuen Kantenmauern"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Dev-Buch auf morgen verschieben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Dev-Buch:** auf morgen verschoben"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

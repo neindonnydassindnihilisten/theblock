@@ -5,6 +5,7 @@
 #   K2 Körper auf dem Boden: schwebt etwas, versinkt etwas?
 #   K6 Oberseite der Brückenstücke = Laufhöhe (sonst sichtbare Kante, die keine Laufprüfung findet)
 #   K3 Böschungen: wie steil ist der Boden abseits der Straßen, gibt es Sprünge?
+#   K8 Unsichtbare Wand: Körper mit Kollision unter einer Brückenplatte (Kollision im Motor ohne Höhe)
 #   K7 Widerlager ohne Graben: hinter jedem Plattenende kein Loch zwischen den Flügelmauern
 #   K4 Verkehr unter Brücken: würde der Motor ein Auto auf die Brücke heben, das darunter fährt?
 # Aufruf: python3 tools/pruef_welt_bau.py [spieldatei] [kartenordner]   (Standard dist/der-block-rohbau.html, art/karte2). Bericht, Rückgabewert 0.
@@ -163,4 +164,13 @@ for b in D['bruecken']:
                 if t7.any(): k = int(np.argmin(bb)); ab7.append((b['n'], int(ex / FM), int(ez / FM), int(t7.sum()), ey - float(bb[k]), int(X.ravel()[k] / FM), int(Zz.ravel()[k] / FM)))
 zeile('K7', 'Widerlager ohne Graben: Boden hinter dem Plattenende (%d Proben)' % n7, '%d Enden mit Graben, %d Proben über 0,6 m tiefer' % (len(ab7), sum(t[3] for t in ab7)),
       ['%s Ende Feld %d,%d: %d Proben, bis %.1f m tief bei Feld %d,%d' % t for t in ab7])
+# K8 Unsichtbare Wand auf der Brücke (gemeldet 14.11., 00:08, Feld 164,578): Die Kollision im Motor ist flach (ohne Höhe). Ein Körper mit Kollision,
+#    der ganz unter einer Brückenplatte liegt, sperrt deshalb auch den Weg auf der Platte darüber.
+n8 = 0; ab8 = []
+for h in D['haus']:
+    if h.get('k') == 0: continue
+    P = np.array(h['p'], float); top = h['z'] + h['h']; c = P.mean(axis=0); pts = np.vstack([P, c[None], (P + c) / 2])
+    dk = SPERR.deck(pts[:, 0], pts[:, 1]); n8 += 1
+    if np.any(~np.isnan(dk) & (dk > top + .05)): ab8.append((D['arten'][h['a']], int(c[0] / FM), int(c[1] / FM), float(np.nanmax(dk) - top)))
+zeile('K8', 'Unsichtbare Wand: Körper mit Kollision ganz unter einer Brückenplatte (%d geprüft)' % n8, '%d Körper' % len(ab8), ['%s bei Feld %d,%d, %.1f m unter der Platte' % t for t in ab8])
 json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)
