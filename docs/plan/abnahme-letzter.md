@@ -2,12 +2,19 @@
 
 Auftrag im Wortlaut: „ALSO: Fetto ist kleiner Discounter, keine Kaufhalle. Die Kaufehalle ist "Saufland". Penner auch Discounter, Konkurrent von Fetto. Shnidl ist Mittelklasse. E'DICKER und Alda sind gehobenere Läden. Zeh & Haar ist definitiv Platte, Arschlecker auch. Bäckerei heißt "Goldene Kruste." Baumarkt heißt "Halbe Sachen" Eine Bank heißt "Deutsch & Blank", die andere "Schweinspart". Autohändler heißt "Fast wie neu" Fitness Studio "Alles Natur Bruder" Club heißt "Speckschüttler" Spielhalle: "Glückssträhne" Wettbüro: "Glückspilz" Amt: "Unsicher" Klinik: Melusinenhospital Jugendtreff: "Pisser" Einverstanden mit 2. und 3."
 
-**1 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 2**
+**7 erfüllt · 1 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Namen und Klassen festhalten (Ladenliste, Marken-Doc) | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 2 | In Karte und Welt umsetzen (Standorte Fetto, Zeh & Haar, Arschlecker; Klassen) | ○ offen |  |
+| 1 | Fetto: kleiner Discounter, keine Kaufhalle | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 2 | Kaufhalle heißt Saufland | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 3 | Penner: Discounter, Konkurrent von Fetto | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 4 | SHNIDL Mittelklasse; E'DICKER und Alda gehoben | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt |
+| 5 | Zeh & Haar und Arschlecker stehen in der Platte | ◐ teilweise | Festgehalten in Marken-Doc und Ladenliste; in der Karte (Entwurf 15, gesperrt) stehen beide noch in der Mitte – Verlegen ist eine Kartenänderung, Rückfrage gestellt (20:24). |
+| 6 | Namen: Goldene Kruste, Halbe Sachen, Deutsch & Blank, Schweinspart, Fast wie neu, Alles Natur Bruder, Speckschüttler, Glückssträhne, Glückspilz, Unsicher, Melusinenhospital, Pisser | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt |
+| 7 | Einverstanden mit den 13 Fronten | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 8 | Einverstanden mit Schildern als Schrift im Motor | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
+| 9 | In Karte und Welt umsetzen (Namen auf den Schildern, Marken in der Karte, Standort Fetto) | ○ offen | Kommt mit Stück 3 von Karte V1; Standort für Fetto und Verlegen in die Platte warten auf die Antwort des Projektinhabers. |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,7 +27,3 @@ Auftrag im Wortlaut: „ALSO: Fetto ist kleiner Discounter, keine Kaufhalle. Die
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-
-## Fehler
-- Der Auftrag ist zu grob zerlegt: 2 Anforderungen für diesen Wortlaut
-- Anforderung 2 ist „offen" ohne Angabe, was fehlt
