@@ -7961,6 +7961,117 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-2357",
+   "zeit": "2026-11-13 23:57",
+   "wortlaut": "Das Devmenü ist super unübersichtlich, pack bitte alles in kategorien und pack die neuen tests die ich dürchführen soll immer in eine einzelne kategorie ganz oben",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entwickler-Menü in Kategorien",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "REIHE=['Neu zum Testen'"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c '\"k\":\"Läden\"' dist/der-block-welt.html",
+       "erwartet": [
+        "^[1-9]"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Neue Tests in eigener Kategorie ganz oben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "NEU_TESTS = ["
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Immer so (bei jeder Lieferung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "NEU_TESTS"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Entwickler-Menü in Gruppen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-2358",
+   "zeit": "2026-11-13 23:58",
+   "wortlaut": "Was ist hier mit dem Boden und der Mauer links los? Solche Orte gibts sehr oft",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stelle nachsehen und erklären (Boden, Mauer links)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Befund Ufer und Kai",
+        "Erhöhter Sandblock im Wasser"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Sagen, wie oft es solche Stellen gibt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "2,5 km befestigte Uferkante"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Beheben",
+     "status": "offen",
+     "fehlt": "wartet auf Okay zum Bauzettel „Ufer und Kanten“ (Regel 22:25)",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Okay des Projektinhabers"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

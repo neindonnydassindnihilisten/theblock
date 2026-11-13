@@ -977,3 +977,26 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   - „Test: Marktplatz (folgt dem Hang, 23:39)“
   - „Test: Ufer-Kante am Kai (I, offen)“
   - „Test: Ufer-Kante an der Schräge (I, offen)“
+
+## 13.11.2026, 23:59 – Entwickler-Menü in Gruppen (Wunsch 23:57)
+- Sprungpunkte in 9 Gruppen, „Neu zum Testen“ ganz oben, gelb und aufgeklappt. Die übrigen Gruppen sind zugeklappt, „Test:“ fällt in der Anzeige weg. Sonderbauten tragen ihre Marke (Supermarkt Penner usw.).
+- Neu zum Testen (4):
+  - Kaistraße West, Loch am Brückenanfang
+  - Marktplatz (folgt dem Hang)
+  - Ufer-Kante am Kai
+  - Ufer-Kante an der Schräge
+- Regel in CLAUDE.md (16) und Arbeitsregeln: `NEU_TESTS` bei jeder Lieferung neu setzen.
+
+## 14.11.2026, 00:01 – Befund Ufer und Kai (Meldung 13.11., 23:58, Bild Feld 168,580 Hafen: „Was ist hier mit dem Boden und der Mauer links los? Solche Orte gibts sehr oft“)
+- **Was dort zu sehen ist (nachgemessen):**
+  1. **Hof fällt zum Wasser schräg ab:** von 1,8 m auf −0,4 m über das letzte halbe Feld, ohne Kaimauer. Das ist der Befund I.
+  2. **Mauer links:** ein einzelnes 3-m-Stück der Raster-Stützmauer (Feld 165,580,5, 4 m hoch). Es steht nur dort, wo der Höhenunterschied vor dem Absenken des Gewässergrunds über 2 m lag; an den Nachbarfeldern fehlt es. So entstehen einzelne Blöcke.
+  3. **Erhöhter Sandblock im Wasser:** Den hat meine Hinterfüllung von 23:22 erzeugt. Sie reicht 3 m über die Flügelmauer hinaus, dort liegen jetzt 2 × 3 Wasserfelder auf 2,4–2,6 m, mit steilem Rand zum Wasser. Diese Nebenwirkung habe ich nicht gemessen; K7 prüft nur innerhalb der Flügelmauern. Das ist ein Fehler von mir (Lehre 2, Nachtrag 23:39).
+- **Wie oft:** 2,5 km befestigte Uferkante (Straße, Gehweg, Hof, Brücke, Parken gegen Wasser), dazu 9,0 km natürliches Ufer (Wiese, Sand). 107 der 274 Stützmauer-Stücke stehen am Wasser.
+- **Ursache:** Das Höhenraster hat 3 m. Zwischen dem letzten Landpunkt und dem ersten Wasserpunkt ist der Boden immer eine Schräge, eine senkrechte Kante gibt es nicht. Mauern stehen nur als 3-m-Blöcke, wo eine Schwelle überschritten ist. Eine durchgehende Regel für Ufer fehlt.
+- **Vorschlag (wartet auf Okay, Regel 22:25):** Bauzettel „Ufer und Kanten“.
+  - Der Boden bekommt Bruchkanten: An befestigten Ufern endet der Boden senkrecht an der Feldgrenze, davor steht eine durchgehende Kaimauer statt einzelner Blöcke.
+  - Natürliche Ufer (Wiese, Sand) bleiben Böschung.
+  - Die Hinterfüllung wird auf die Breite zwischen den Flügelmauern begrenzt.
+  - Messung vorher: I (717), Stützmauer-Stücke am Wasser (107), neue Prüfung „Block ohne Nachbar“.
+- Sprungpunkt: „Test: Hafen, Hof am Wasser (gemeldet 23:58)“.

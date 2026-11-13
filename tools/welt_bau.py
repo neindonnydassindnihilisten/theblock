@@ -450,6 +450,7 @@ ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(71
 ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(166 * M, 1), z=round(573 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, Loch am Brückenanfang (23:15)', x=round(167 * M, 1), z=round(578.3 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Marktplatz (folgt dem Hang, 23:39)', x=round(385 * M, 1), z=round(491 * M, 1), blick=3.1416, fest=1))
+ORTE.append(dict(n='Test: Hafen, Hof am Wasser (gemeldet 23:58)', x=round(170 * M, 1), z=round(583 * M, 1), blick=-0.6, fest=1))
 ORTE.append(dict(n='Test: Ufer-Kante am Kai (I, offen)', x=round(228 * M, 1), z=round(604 * M, 1), blick=3.1416, fest=1))
 ORTE.append(dict(n='Test: Ufer-Kante an der Schräge (I, offen)', x=round(137 * M, 1), z=round(290 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
@@ -595,8 +596,22 @@ if os.environ.get('KIT'):
 sch = B['werk']['schornstein']; _tu = B['werk'].get('turm')
 TUERME = [[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m'], 1.5, 1.0, [176, 110, 92]]] + ([[round(_tu['x'] * M, 2), round(_tu['y'] * M, 2), _tu['h_m'], _tu['r_m'], _tu['r_m'], [168, 166, 158]]] if _tu else [])
 # Sprungpunkte für Sonderbauten und Stationen (Lieferung 2, Punkt 2.5): auf dem nächsten Gehweg, Blick zum Ziel
-for _n, _x, _z in [(sb['n'], *_mitte(sb['bau'])) for sb in B.get('sonderbauten', [])] + [('Hochbahn ' + st['n'], st['x'], st['z']) for st in STATIONEN]:
+for _n, _x, _z in [(sb['n'] + (' ' + sb['marke'] if sb.get('marke') else ''), *_mitte(sb['bau'])) for sb in B.get('sonderbauten', [])] + [('Hochbahn ' + st['n'], st['x'], st['z']) for st in STATIONEN]:
     gx, gy = naechster_gehweg(_x / M, _z / M); ORTE.append(dict(n=_n, x=round(gx * M, 1), z=round(gy * M, 1), blick=round(math.atan2(_x - gx * M, -(_z - gy * M)), 3), fest=1))
+# Entwickler-Menü in Gruppen (Wunsch 13.11., 23:57: „pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben“).
+# NEU_TESTS wird bei jeder Lieferung neu gesetzt: die Sprungpunkte, die der Projektinhaber jetzt ansehen soll (Namensanfang genügt). Sie stehen nur in „Neu zum Testen“.
+NEU_TESTS = ['Test: Kaistraße West, Loch am Brückenanfang', 'Test: Marktplatz (folgt dem Hang', 'Test: Ufer-Kante am Kai', 'Test: Ufer-Kante an der Schräge', 'Test: Hafen, Hof am Wasser']
+def _gruppe(n):
+    if any(n.startswith(t) for t in NEU_TESTS): return 'Neu zum Testen'
+    if 'offen' in n: return 'Offene Befunde'
+    if n.startswith('Test: Laden'): return 'Läden'
+    if n.startswith(('Bahnhofsvorplatz', 'Tor am', 'Viertel ')): return 'Start und Viertel'
+    if n.startswith(('Hochbahn ', 'Test: unter der Hochbahn', 'Test: Durchfahrt')): return 'Hochbahn und Durchfahrten'
+    if any(w in n for w in ('Brücke', 'brücke', 'Wasser', 'Ufer', 'Kanal')): return 'Brücken und Wasser'
+    if any(w in n for w in ('platz', 'Platz', 'Hang')): return 'Plätze und Hang'
+    if n.startswith('Test: '): return 'Gebäude'
+    return 'Sonderbauten'
+for _o in ORTE: _o['k'] = _gruppe(_o['n'])
 # Höhe als Bild: 16 bit (Dezimeter + 1000) in Rot und Grün – 99 KB statt 1,5 MB als Zahlenliste
 _v = np.round(Z * 10).astype(np.int32) + 1000; assert _v.min() >= 0 and _v.max() < 65536
 _gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v & 255).astype(np.uint8), np.zeros(_v.shape, np.uint8)])).save(_gb, 'PNG', optimize=True)

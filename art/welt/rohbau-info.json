@@ -162,126 +162,146 @@
    "n": "Bahnhofsvorplatz (Start)",
    "x": 1768.5,
    "z": 810.0,
-   "blick": -1.571
+   "blick": -1.571,
+   "k": "Start und Viertel"
   },
   {
    "n": "Tor am Kesselhaus",
    "x": 955.5,
    "z": 877.5,
-   "blick": 0.0
+   "blick": 0.0,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Platte",
    "x": 1333.5,
    "z": 328.5,
-   "blick": 1.571
+   "blick": 1.571,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Mitte",
    "x": 1267.5,
    "z": 1594.5,
-   "blick": 4.712
+   "blick": 4.712,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Ostkreuz",
    "x": 1768.5,
    "z": 1192.5,
-   "blick": 1.571
+   "blick": 1.571,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Kanalviertel",
    "x": 649.5,
    "z": 1186.5,
-   "blick": 0.0
+   "blick": 0.0,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Feld",
    "x": 1186.5,
    "z": 1102.5,
-   "blick": 0.0
+   "blick": 0.0,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Hafen",
    "x": 1450.5,
    "z": 1891.5,
-   "blick": 4.712
+   "blick": 4.712,
+   "k": "Start und Viertel"
   },
   {
    "n": "Viertel Werk",
    "x": 997.5,
    "z": 874.5,
-   "blick": 0.785
+   "blick": 0.785,
+   "k": "Start und Viertel"
   },
   {
    "n": "Test: auf Brücke Ring (West)",
    "x": 528.0,
    "z": 90.0,
-   "blick": 1.571
+   "blick": 1.571,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: auf Brücke Ring (Ost)",
    "x": 2145.0,
    "z": 90.0,
-   "blick": 1.571
+   "blick": 1.571,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: auf Brücke Kaistraße (West)",
    "x": 477.14,
    "z": 1720.18,
-   "blick": 1.617
+   "blick": 1.617,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: auf Brücke Kaistraße (Ost)",
    "x": 2135.1,
    "z": 1669.67,
-   "blick": 1.388
+   "blick": 1.388,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: auf Brücke Schräge",
    "x": 379.7,
    "z": 924.39,
-   "blick": 1.913
+   "blick": 1.913,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: auf Brücke Kanalbrücke",
    "x": 399.04,
    "z": 1265.42,
-   "blick": 1.652
+   "blick": 1.652,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: unter der Ringbrücke",
    "x": 532.0,
    "z": 114.0,
    "blick": -1.03,
-   "unten": 1
+   "unten": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Durchfahrt Westachse",
    "x": 679.5,
    "z": 628.5,
    "blick": 0.087,
-   "unten": 1
+   "unten": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Test: Durchfahrt Achse",
    "x": 1213.5,
    "z": 679.5,
    "blick": 0.087,
-   "unten": 1
+   "unten": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Test: Durchfahrt Wallstraße",
    "x": 1966.5,
    "z": 700.5,
    "blick": 0.087,
-   "unten": 1
+   "unten": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Test: unter der Hochbahn",
    "x": 1318.5,
    "z": 1768.5,
    "blick": 1.57,
-   "unten": 1
+   "unten": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Test: Kesselhaus Rückseite",
@@ -289,7 +309,8 @@
    "z": 724.5,
    "blick": 2.644,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Kesselhaus Vorderseite",
@@ -297,7 +318,8 @@
    "z": 832.5,
    "blick": -0.222,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Kesselhaus Giebel",
@@ -305,7 +327,8 @@
    "z": 793.5,
    "blick": 1.443,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Hafenkneipe (Mitte)",
@@ -313,7 +336,8 @@
    "z": 1747.5,
    "blick": 0.091,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Hafenkneipe (Hafen)",
@@ -321,7 +345,8 @@
    "z": 1876.5,
    "blick": 3.065,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Plattenbau (Karo-Probe)",
@@ -329,105 +354,128 @@
    "z": 496.5,
    "blick": -2.876,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Gebäude"
   },
   {
    "n": "Test: Kanalbrücke Ostende (gemeldet 22:10)",
    "x": 424.5,
    "z": 1279.5,
    "blick": -1.9,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Wasser Kanaltal (Spiegel)",
    "x": 468.0,
    "z": 525.0,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Parkplatz Platte (eben)",
    "x": 1110.0,
    "z": 486.0,
    "blick": 0.0,
-   "fest": 1
+   "fest": 1,
+   "k": "Plätze und Hang"
   },
   {
    "n": "Test: Ring Ost Brückenanfang (Buckel, offen)",
    "x": 2016.0,
    "z": 99.0,
    "blick": 1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Ring West, Wasser unter der Brücke (22:38)",
    "x": 537.0,
    "z": 48.0,
    "blick": 0.0,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Schräge, Brückenende (Widerlager)",
    "x": 411.0,
    "z": 948.0,
    "blick": -1.2,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Kaistraße Ost, Brückenende (Widerlager)",
    "x": 2148.0,
    "z": 1668.0,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Kaistraße West, Brückenende (Widerlager)",
    "x": 498.0,
    "z": 1719.0,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Kaistraße West, Loch am Brückenanfang (23:15)",
    "x": 501.0,
    "z": 1734.9,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Marktplatz (folgt dem Hang, 23:39)",
    "x": 1155.0,
    "z": 1473.0,
    "blick": 3.1416,
-   "fest": 1
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Hafen, Hof am Wasser (gemeldet 23:58)",
+   "x": 510.0,
+   "z": 1749.0,
+   "blick": -0.6,
+   "fest": 1,
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Ufer-Kante am Kai (I, offen)",
    "x": 684.0,
    "z": 1812.0,
    "blick": 3.1416,
-   "fest": 1
+   "fest": 1,
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Ufer-Kante an der Schräge (I, offen)",
    "x": 411.0,
    "z": 870.0,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Wartehäuschen auf der Fahrbahn (offen)",
    "x": 870.0,
    "z": 1563.0,
    "blick": 0.0,
-   "fest": 1
+   "fest": 1,
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Hof ohne Zugang (offen)",
    "x": 903.0,
    "z": 1176.0,
    "blick": 3.1416,
-   "fest": 1
+   "fest": 1,
+   "k": "Offene Befunde"
   },
   {
    "n": "Test: Hang, Haustür (Fußboden -4.3 m)",
@@ -435,7 +483,8 @@
    "z": 742.5,
    "blick": 1.661,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Plätze und Hang"
   },
   {
    "n": "Test: Hang, Haus im Hang (Boden 4.4 m über Fußboden)",
@@ -443,133 +492,152 @@
    "z": 727.5,
    "blick": -2.369,
    "unten": 1,
-   "fest": 1
+   "fest": 1,
+   "k": "Plätze und Hang"
   },
   {
    "n": "Rathaus",
    "x": 1144.5,
    "z": 1513.5,
    "blick": -1.471,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Tankstelle",
+   "n": "Tankstelle Deutsche Wüste",
    "x": 1549.5,
    "z": 1651.5,
    "blick": -3.0,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
    "n": "Polizeiwache",
    "x": 1588.5,
    "z": 904.5,
    "blick": 3.142,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Klinik",
+   "n": "Klinik Melusinenhospital",
    "x": 1231.5,
    "z": 1372.5,
    "blick": 1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Club",
+   "n": "Club Speckschüttler",
    "x": 1849.5,
    "z": 1489.5,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Supermarkt",
+   "n": "Supermarkt Penner",
    "x": 1690.5,
    "z": 217.5,
    "blick": 3.142,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Supermarkt",
+   "n": "Supermarkt SHNIDL",
    "x": 1498.5,
    "z": 1009.5,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Supermarkt",
+   "n": "Supermarkt E'DICKER",
    "x": 1204.5,
    "z": 1516.5,
    "blick": 1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Supermarkt",
+   "n": "Supermarkt Alda",
    "x": 652.5,
    "z": 1369.5,
    "blick": -1.571,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Autohändler",
+   "n": "Autohändler Fast wie neu",
    "x": 1273.5,
    "z": 844.5,
    "blick": 0.0,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
-   "n": "Fitnessstudio",
+   "n": "Fitnessstudio Alles Natur Bruder",
    "x": 1468.5,
    "z": 904.5,
    "blick": 3.142,
-   "fest": 1
+   "fest": 1,
+   "k": "Sonderbauten"
   },
   {
    "n": "Hochbahn Fischmarkt",
    "x": 793.5,
    "z": 1789.5,
    "blick": -0.477,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Anleger",
    "x": 1282.5,
    "z": 1807.5,
    "blick": 1.116,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Wall",
    "x": 1876.5,
    "z": 1771.5,
    "blick": 1.219,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Ostkreuz",
    "x": 1987.5,
    "z": 775.5,
    "blick": 1.535,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Platte Ost",
    "x": 1897.5,
    "z": 331.5,
    "blick": -1.448,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Platte Mitte",
    "x": 1321.5,
    "z": 337.5,
    "blick": -1.547,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   },
   {
    "n": "Hochbahn Platte West",
    "x": 790.5,
    "z": 331.5,
    "blick": -1.486,
-   "fest": 1
+   "fest": 1,
+   "k": "Hochbahn und Durchfahrten"
   }
  ],
  "weg_punkte": [

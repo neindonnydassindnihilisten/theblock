@@ -228,3 +228,9 @@ Frage des Projektinhabers: „Was lernen wir noch draus?“
 4. **Eine seltsame Zahl wird sofort bis zur Ursache verfolgt**, statt sie zu notieren (P4 „1,8 m“).
 5. **Die Bildrunde schaut auf die Nähte**, also auf die schlimmsten Stellen der Sturzkarte, nicht nur auf Übersichten.
 6. **Die meisten Fehler entstehen beim Übersetzen der Karte in 3D.** Langfristig legt der Generator Höhen von Plätzen, Brückenköpfen und Rampen fest, statt dass die Welt sie erfindet. Das gehört in den Bauzettel für den Generator-Umbau.
+
+## Nachtrag 13.11.2026, 23:57 – Entwickler-Menü in Gruppen
+Wunsch des Projektinhabers: „Das Devmenü ist super unübersichtlich, pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben.“
+- Die Sprungpunkte stehen in Gruppen: Neu zum Testen, Offene Befunde, Brücken und Wasser, Plätze und Hang, Läden, Gebäude, Sonderbauten, Hochbahn und Durchfahrten, Start und Viertel. Nur „Neu zum Testen“ ist beim Öffnen aufgeklappt.
+- **Bei jeder Lieferung** setze ich `NEU_TESTS` in `tools/welt_bau.py` neu, mit den Sprungpunkten, die der Projektinhaber jetzt ansehen soll. Sie stehen nur in dieser Gruppe. Bei der nächsten Lieferung wandern sie in ihre Sachgruppe zurück. Die Antwort nennt dieselben Namen.
+
