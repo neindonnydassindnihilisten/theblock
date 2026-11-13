@@ -474,6 +474,26 @@ LFRONT_ART = dict(baecker='l_baecker', kiosk='l_kiosk', currywurst='l_wurstbude'
                   supermarkt='l_supermarkt', kaufhalle='l_supermarkt', discounter='l_supermarkt', spielhalle='l_spielhalle', wettbuero='l_spielhalle',
                   amt='l_amt_bank', bank='l_amt_bank', boxkeller='l_tuer', ringerverein='l_tuer', kampfsportschule='l_tuer', jugendtreff='l_tuer', hinterzimmer='l_tuer',
                   lackierer='l_werkstatt', tuner='l_werkstatt', schrottpresse='l_werkstatt', abschlepper='l_werkstatt', baumarkt='l_baumarkt', bastler='l_bretterbude')
+# Schrift der Schilder (Wunsch 14.11., 00:19: „Beschriftungen für die Namen bzw. Schilder: angelehnt an die echten Marken“): nur Farben und Schriftart wie das Vorbild,
+# kein Logo, kein Zeichen der echten Marke. g = Grund, s = Schrift, f = Schriftart (sans, serif, schreib, eng), gr = Großbuchstaben, r = Rand. Vorbilder in docs/plan/marken.md.
+SCHILD_STIL = {
+    'Fetto': dict(g='#f5d018', s='#161616', f='sans'),                    # Netto
+    'Penner': dict(g='#d3121b', s='#ffffff', f='sans', gr=1),             # Penny
+    'Saufland': dict(g='#ffffff', s='#e10915', f='sans', r='#e10915'),    # Kaufland
+    'SHNIDL': dict(g='#0050aa', s='#fff000', f='sans', gr=1, r='#e30613'),  # Lidl
+    'Alda': dict(g='#0b2559', s='#ffffff', f='sans', gr=1),               # Aldi
+    "E'DICKER": dict(g='#ffd400', s='#1a3e8c', f='sans', gr=1),           # Edeka
+    'Zeh & Haar': dict(g='#d90f1a', s='#ffffff', f='sans'),               # C&A
+    'Arschlecker': dict(g='#ffffff', s='#00489a', f='sans', gr=1, r='#00489a'),  # Schlecker
+    'Deutsch & Blank': dict(g='#0018a8', s='#ffffff', f='eng'),           # Deutsche Bank
+    'Schweinspart': dict(g='#ee0000', s='#ffffff', f='sans'),             # Sparkasse
+    'Goldene Kruste': dict(g='#f3e6c4', s='#7a3d12', f='schreib'),        # Bäckerkette
+    'Deutsche Wüste': dict(g='#0063cb', s='#ffffff', f='sans', gr=1),     # Tankstelle (Aral)
+    'Glückssträhne': dict(g='#ffcc00', s='#b30000', f='sans', gr=1),      # Spielothek
+    'Glückspilz': dict(g='#ffcc00', s='#b30000', f='sans', gr=1),
+    'Halbe Sachen': dict(g='#f07d00', s='#ffffff', f='sans', gr=1),       # Baumarkt (Obi)
+    'Unsicher': dict(g='#e9e6dc', s='#1d3c6e', f='eng'),                  # Amt
+}
 LSCHILD_NUR = {'rathaus', 'klinik', 'wache', 'club', 'tankstelle', 'autohaendler', 'fitness'}
 def lfront_art(g):
     s = g['laden']['s']
@@ -494,8 +514,10 @@ if os.environ.get('KIT'):
         if e['nr'] < 100000: _hz.setdefault(e['nr'], []).append(e)
     _namen = []; _fr = []; _sch = []; _ohne = []; _nr_typ = {}
     def _ni(t, brett):
-        if [t, brett] not in _namen: _namen.append([t, brett])
-        return _namen.index([t, brett])
+        st = SCHILD_STIL.get(t)
+        e = [t, brett] + ([st] if st else [])
+        if e not in _namen: _namen.append(e)
+        return _namen.index(e)
     for g in B['gebaeude']:
         l = g.get('laden'); e_ = g.get('eingang')
         if not l: continue

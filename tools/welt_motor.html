@@ -119,8 +119,12 @@ async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.N
  // Ladenfronten (Karte V1, Stück 3): Bilder je Art, Namen als Schrift aus einem Bild mit allen Namen (2 Spalten, Zeilen zu 80 Bildpunkten)
  if(D.lfront){await Promise.all(Object.entries(D.lfront).map(async([k,v])=>{tex['l_'+k]=tex2d(await bild(v))}));
   const N=D.laeden.namen,R=Math.max(1,Math.ceil(N.length/2)),c=document.createElement('canvas');c.width=2048;c.height=R*80;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';
-  N.forEach(([t,brett],i)=>{const ox=(i%2)*1024,oy=Math.floor(i/2)*80;if(brett){x.fillStyle='#e6dabd';x.fillRect(ox+3,oy+3,1018,74);x.strokeStyle='#4a3b2c';x.lineWidth=5;x.strokeRect(ox+6,oy+6,1012,68)}
-   let px=brett?58:68;const fn=p=>'bold '+p+'px "Arial Narrow", Arial, Helvetica, sans-serif';x.font=fn(px);const w=x.measureText(t).width;if(w>(brett?940:990)){px=Math.floor(px*(brett?940:990)/w);x.font=fn(px)}x.fillStyle='#31251b';x.fillText(t,ox+512,oy+42)});
+  // Schrift angelehnt an die Vorbilder (14.11., 00:19): Grund, Schriftfarbe, Schriftart, Großbuchstaben, Rand je Marke (D.laeden.namen[i][2])
+  const FAM={sans:'"Arial Black", "Arial", Helvetica, sans-serif',serif:'Georgia, "Times New Roman", serif',schreib:'"Brush Script MT", "Segoe Script", "Apple Chancery", cursive',eng:'"Arial Narrow", "Helvetica Neue", Arial, sans-serif'};
+  N.forEach(([t0,brett,st],i)=>{const ox=(i%2)*1024,oy=Math.floor(i/2)*80,S=st||{},t=S.gr?t0.toUpperCase():t0;
+   if(S.g){x.fillStyle=S.g;x.fillRect(ox+2,oy+2,1020,76);if(S.r){x.strokeStyle=S.r;x.lineWidth=6;x.strokeRect(ox+5,oy+5,1014,70)}}
+   else if(brett){x.fillStyle='#e6dabd';x.fillRect(ox+3,oy+3,1018,74);x.strokeStyle='#4a3b2c';x.lineWidth=5;x.strokeRect(ox+6,oy+6,1012,68)}
+   let px=S.g?60:brett?58:68;const fn=p=>(S.f==='schreib'?'italic bold ':S.f==='eng'?'':'bold ')+p+'px '+(FAM[S.f]||'"Arial Narrow", Arial, Helvetica, sans-serif');x.font=fn(px);const w=x.measureText(t).width,mx=S.g||brett?930:990;if(w>mx){px=Math.floor(px*mx/w);x.font=fn(px)}x.fillStyle=S.s||'#31251b';x.fillText(t,ox+512,oy+42)});
   tex.lnamen=tex2d(c)}
  if(D.kit){for(const[k,v]of Object.entries(D.kit)){const im=await bild(v),c=document.createElement('canvas');c.width=1024;c.height=1024;c.getContext('2d').drawImage(im,0,0,1024,1024);const t=tex2d(c);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);tex['k_'+k]=t}
 }

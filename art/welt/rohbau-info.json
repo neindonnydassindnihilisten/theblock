@@ -155,7 +155,14 @@
    "haltelinien": 90,
    "sportplaetze": 10
   },
-  "weg_bahnhof_tor_m": 881
+  "weg_bahnhof_tor_m": 881,
+  "laeden": {
+   "laeden": 93,
+   "fronten": 86,
+   "schilder": 92,
+   "namen": 79,
+   "ohne_tuer": []
+  }
  },
  "orte": [
   {
@@ -510,6 +517,132 @@
    "unten": 1,
    "fest": 1,
    "k": "Plätze und Hang"
+  },
+  {
+   "n": "Test: Laden supermarkt (Saufland)",
+   "x": 1327.5,
+   "z": 220.5,
+   "blick": 3.051,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden Schild Sonderbau (Rathaus)",
+   "x": 1096.5,
+   "z": 1507.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden laden_alt (Trödel-Tempel An- & Verkauf)",
+   "x": 661.5,
+   "z": 958.5,
+   "blick": -1.681,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden baecker (Goldene Kruste)",
+   "x": 664.5,
+   "z": 1030.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden kiosk (Kiosk Am Anleger)",
+   "x": 1195.5,
+   "z": 1318.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden amt_bank (Unsicher)",
+   "x": 1192.5,
+   "z": 1435.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden kneipe (Zum Blauen Peter)",
+   "x": 1549.5,
+   "z": 1744.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden laden_50er (Grillhaus Bosporus)",
+   "x": 814.5,
+   "z": 1534.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden spielhalle (Glückspilz)",
+   "x": 1012.5,
+   "z": 1546.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden tuer (Tiger-Dojo)",
+   "x": 1654.5,
+   "z": 943.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden werkstatt (Schrott-Gott)",
+   "x": 1444.5,
+   "z": 739.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden baumarkt (Halbe Sachen)",
+   "x": 1576.5,
+   "z": 775.5,
+   "blick": 3.051,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden wurstbude (Hafenpelle)",
+   "x": 1441.5,
+   "z": 1801.5,
+   "blick": 0.111,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
+  },
+  {
+   "n": "Test: Laden bretterbude (An- und Verkauf)",
+   "x": 1147.5,
+   "z": 952.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1,
+   "k": "Läden"
   },
   {
    "n": "Rathaus",

@@ -1030,3 +1030,27 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   5. Karteneditor: Änderung im Ausschnitt, Höhen, Plätze, Brücken.
 - **Danach:** Karte V1, Stücke 2, 4, 5, 6, 7.
 - Offen beim Projektinhaber: Reihenfolge, Kaimauer mit Kante und Pollern oder mit Geländer, Ladenschrift, Tiefe der Ladenfronten.
+
+## 14.11.2026, 00:27 – Ladenschrift angelehnt an die echten Marken (Wunsch 00:19)
+- Jede Kette bekommt die Farben und die Schriftart ihres Vorbilds, aber kein Logo und kein Zeichen der echten Marke. Die Tabelle steht als `SCHILD_STIL` in `tools/welt_bau.py`:
+
+  | Marke | Vorbild | Schild |
+  |---|---|---|
+  | Fetto | Netto | gelb, schwarz |
+  | Penner | Penny | rot, weiß, groß geschrieben |
+  | Saufland | Kaufland | weiß, rot, roter Rand |
+  | SHNIDL | Lidl | blau, gelb, roter Rand |
+  | Alda | Aldi | dunkelblau, weiß |
+  | E'DICKER | Edeka | gelb, blau |
+  | Zeh & Haar | C&A | rot, weiß |
+  | Arschlecker | Schlecker | weiß, blau |
+  | Deutsch & Blank | Deutsche Bank | blau, weiß, schmale Schrift |
+  | Schweinspart | Sparkasse | rot, weiß |
+  | Deutsche Wüste | Aral | blau, weiß |
+  | Glückssträhne, Glückspilz | Spielothek | gelb, rot |
+  | Halbe Sachen | Obi | orange, weiß |
+  | Goldene Kruste | Bäckerkette | creme, braune Schreibschrift |
+  | Unsicher | Amt | grau, blau |
+
+- Läden ohne Vorbild behalten die dunkelbraune Platzhalterschrift.
+- Im Spiel nimmt der Rechner des Spielers die nächstliegende Schrift, die bei ihm installiert ist; im Testbrowser fehlt „Arial Black“.
