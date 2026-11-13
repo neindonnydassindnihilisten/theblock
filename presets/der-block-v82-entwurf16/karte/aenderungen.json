@@ -227,6 +227,144 @@
    "nr": 23,
    "text": "cfg sonderbauten.10.kette=false",
    "notiz": "Kartenrunde 4: Sonderbauten mit Namen bleiben Einzelläden (kaufbar wie vorher)"
+  },
+  {
+   "op": "cfg",
+   "pfad": "laeden_spaet.1.marke",
+   "wert": "Brenner",
+   "nr": 24,
+   "text": "cfg laeden_spaet.1.marke=Brenner",
+   "notiz": "Kartenrunde 4b (13.11., 20:45): Videothek „Brenner“; Namen der Einzelläden nach den Vorschlägen aus ladenliste-v1.md"
+  },
+  {
+   "op": "cfg",
+   "pfad": "ladennamen",
+   "wert": {
+    "kiosk": [
+     {
+      "n": "Kiosk Giebelblick",
+      "viertel": "Platte"
+     },
+     {
+      "n": "Kiosk Kanalblick",
+      "viertel": "Kanalviertel"
+     },
+     {
+      "n": "Bahnhofskiosk Gute Reise",
+      "viertel": "Ostkreuz"
+     },
+     {
+      "n": "Kiosk Am Anleger",
+      "viertel": "Mitte"
+     },
+     "Trinkhalle Durst",
+     "Kippe & Korn",
+     "Zeitungen Tabak Lotto Schulze",
+     "Zum Pfand",
+     "Tabak-Eck",
+     "Büdchen Bärbel",
+     "Lotto-Otto",
+     "Spätkauf Nachtschicht"
+    ],
+    "currywurst": [
+     {
+      "n": "Hafenpelle",
+      "viertel": "Hafen"
+     },
+     "Curry-Uwe",
+     "Zur fetten Pelle",
+     "Darm & Charme",
+     "Curry 96",
+     "Pommes Schranke",
+     "Wurst-Case",
+     "Zum scharfen Eck",
+     "Fettfleck",
+     "Curry-Kalle",
+     "Wurstbude Mutti",
+     "Wurstwasser"
+    ],
+    "kneipe": [
+     {
+      "n": "Plattenkrug",
+      "viertel": "Platte"
+     },
+     {
+      "n": "Gaststätte Glück Auf",
+      "viertel": "Ostkreuz"
+     },
+     "Zum letzten Heller",
+     "Zur Ewigen Lampe",
+     "Eckkneipe Zapfhahn",
+     "Bei Moni",
+     "Schluckspecht"
+    ],
+    "hafenkneipe": [
+     {
+      "n": "Zum Blauen Peter",
+      "viertel": "Mitte"
+     },
+     {
+      "n": "Klabautermann",
+      "viertel": "Hafen"
+     }
+    ],
+    "mixtape": [
+     "Bandsalat",
+     "Tape Deck",
+     "Kassettenkopf"
+    ],
+    "friseur": [
+     "Haarmonie",
+     "Salon Chic"
+    ],
+    "imbiss": [
+     "Grillhaus Bosporus",
+     "Asia-Imbiss Glückskeks"
+    ],
+    "cafe": [
+     "Café Kännchen"
+    ],
+    "troedel": [
+     "Trödel-Tempel An- & Verkauf"
+    ],
+    "waschsalon": [
+     "Schleudertrauma"
+    ],
+    "boxkeller": [
+     "BC Linker Haken"
+    ],
+    "ringerverein": [
+     "RSV Schwitzkasten"
+    ],
+    "kampfsportschule": [
+     "Tiger-Dojo"
+    ],
+    "taxistand": [
+     "Taxi-Ruf 2 22 22"
+    ],
+    "abschlepper": [
+     "Abschleppdienst Haken"
+    ],
+    "lackierer": [
+     "Lackiererei Farbenfroh"
+    ],
+    "tuner": [
+     "Tief & Breit Tuning"
+    ],
+    "schrottpresse": [
+     "Schrott-Gott"
+    ],
+    "bastler": [
+     "Löt & Hoffnung"
+    ],
+    "hehler": [
+     "An- und Verkauf",
+     "An- und Verkauf"
+    ]
+   },
+   "nr": 25,
+   "text": "cfg ladennamen={\"kiosk\":[{\"n\":\"Kiosk Giebelblick\",\"viertel\":\"Platte\"},{\"n\":\"Kiosk Kanalblick\",\"viertel\":\"Kanalviertel\"},{\"n\":\"Bahnhofskiosk Gute Reise\",\"viertel\":\"Ostkreuz\"},{\"n\":\"Kiosk Am Anleger\",\"viertel\":\"Mitte\"},\"Trinkhalle Durst\",\"Kippe & Korn\",\"Zeitungen Tabak Lotto Schulze\",\"Zum Pfand\",\"Tabak-Eck\",\"Büdchen Bärbel\",\"Lotto-Otto\",\"Spätkauf Nachtschicht\"],\"currywurst\":[{\"n\":\"Hafenpelle\",\"viertel\":\"Hafen\"},\"Curry-Uwe\",\"Zur fetten Pelle\",\"Darm & Charme\",\"Curry 96\",\"Pommes Schranke\",\"Wurst-Case\",\"Zum scharfen Eck\",\"Fettfleck\",\"Curry-Kalle\",\"Wurstbude Mutti\",\"Wurstwasser\"],\"kneipe\":[{\"n\":\"Plattenkrug\",\"viertel\":\"Platte\"},{\"n\":\"Gaststätte Glück Auf\",\"viertel\":\"Ostkreuz\"},\"Zum letzten Heller\",\"Zur Ewigen Lampe\",\"Eckkneipe Zapfhahn\",\"Bei Moni\",\"Schluckspecht\"],\"hafenkneipe\":[{\"n\":\"Zum Blauen Peter\",\"viertel\":\"Mitte\"},{\"n\":\"Klabautermann\",\"viertel\":\"Hafen\"}],\"mixtape\":[\"Bandsalat\",\"Tape Deck\",\"Kassettenkopf\"],\"friseur\":[\"Haarmonie\",\"Salon Chic\"],\"imbiss\":[\"Grillhaus Bosporus\",\"Asia-Imbiss Glückskeks\"],\"cafe\":[\"Café Kännchen\"],\"troedel\":[\"Trödel-Tempel An- & Verkauf\"],\"waschsalon\":[\"Schleudertrauma\"],\"boxkeller\":[\"BC Linker Haken\"],\"ringerverein\":[\"RSV Schwitzkasten\"],\"kampfsportschule\":[\"Tiger-Dojo\"],\"taxistand\":[\"Taxi-Ruf 2 22 22\"],\"abschlepper\":[\"Abschleppdienst Haken\"],\"lackierer\":[\"Lackiererei Farbenfroh\"],\"tuner\":[\"Tief & Breit Tuning\"],\"schrottpresse\":[\"Schrott-Gott\"],\"bastler\":[\"Löt & Hoffnung\"],\"hehler\":[\"An- und Verkauf\",\"An- und Verkauf\"]}",
+   "notiz": "Kartenrunde 4b (13.11., 20:45): Videothek „Brenner“; Namen der Einzelläden nach den Vorschlägen aus ladenliste-v1.md"
   }
  ]
 }

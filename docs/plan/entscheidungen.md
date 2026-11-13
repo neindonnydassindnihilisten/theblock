@@ -882,7 +882,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Frage „Soll das Wasser so sein?“: Nein. Das Wasser folgt noch dem rohen, schiefen Gelände – das ist Lieferung 2. Unter der neuen Brücke stand man im gemalten Bach; jetzt ist gemaltes Wasser nur von der Platte aus begehbar.
 
 ## 13.11., 19:21 – Prüfen nach Größe des Schritts
-- Frage 19:12 „Warum dauern die Aufträge so lange gerade?“, Okay 19:21 „Sehr gut, trag das als regeln ein alles“. Neue Regeln (Arbeitsregeln, Nachtrag 19:21): kleiner Fehler → Schnellprüfung `tools/welt_schnell.sh` (rund 5 Minuten) und gezielter Blick; Sammellauf und Bildrunde am Ende einer Lieferung; Autoläufe nur bei Änderungen an Bewegung oder Kollision; Doku bei kleinen Fixes knapp; erst die ganze Stelle durchdenken, dann ändern.
+- Frage 19:12 „Warum dauern die Aufträge so lange gerade?“, Okay 19:21 „Sehr gut, trag das als regeln ein alles“. Neue Regeln (Arbeitsregeln, Nachtrag 19:21): kleiner Fehler → Schnellprüfung `tools/welt_schnell.sh` (gemessen 19 Sekunden) und gezielter Blick; Sammellauf und Bildrunde am Ende einer Lieferung; Autoläufe nur bei Änderungen an Bewegung oder Kollision; Doku bei kleinen Fixes knapp; erst die ganze Stelle durchdenken, dann ändern.
 - Damit gilt für den Buckel-Fix am Ring Ost: Schnellprüfung und Blick auf die Stelle genügen (beides gemacht, dazu lief der volle Sammellauf: 10 von 10); die Bildrunde kommt mit Lieferung 2.
 
 
@@ -907,4 +907,8 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - Antworten: Fetto in die Platte nahe Penner · freie Plätze in der Mitte mit anderen Läden füllen · Alda und SHNIDL tauschen · Tankstelle „Deutsche Wüste“.
 - Gebaut als Kartenrunde 4 über den Karteneditor (Schritte in `art/karte2/aenderungen.json`), gesichert als Entwurf 16 (20:36, nicht gesperrt). Generator: Kaufhalle- und Bäckerei-Marke einstellbar; „späte Läden“ nach Kaufbar und Telefonen, damit sich sonst nichts verschiebt (gemessen: nur die gewollten Häuser anders); Sonderbauten mit Namen bleiben Einzelläden. Ketten sind nicht kaufbar: 3 kaufbare Plattenbauten weniger.
 - Offen: Name der Videothek (Mitte); Namen der Einzelläden.
+
+## 13.11., 20:45 – Videothek „Brenner“, Namen der Einzelläden
+- Projektinhaber: „Videothek Brenner“ · „Nimm deine Vorschläge erstmal“. In der Karte (Entwurf 16, neu gesichert 20:46): alle 90 Läden mit Namen außer Rathaus, Wache, Hinterzimmer; Namen mit Viertel-Bezug gezielt gesetzt (Kiosk Giebelblick Platte, Kiosk Kanalblick, Bahnhofskiosk Gute Reise Ostkreuz, Kiosk Am Anleger Mitte, Hafenpelle Hafen, Plattenkrug Platte, Glück Auf Ostkreuz, Zum Blauen Peter am Kai, Klabautermann am Treffpunkt der Hafenleute), die übrigen der Reihe nach. Gegen Entwurf 16 von 20:36 nur Namen anders (55 Häuser). Prüfer 0 Fehler.
+- Schnellprüfung gemessen: 19 Sekunden (nicht rund 5 Minuten wie geschätzt) – in Regel und Docs berichtigt.
 

@@ -771,7 +771,7 @@
    "laden": {
     "s": "troedel",
     "kette": false,
-    "marke": "",
+    "marke": "Trödel-Tempel An- & Verkauf",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -872,7 +872,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Kiosk Am Anleger",
     "spiel": "bude",
     "obj": 6,
     "design": {
@@ -1064,7 +1064,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Spätkauf Nachtschicht",
     "spiel": "bude",
     "obj": 5,
     "design": {
@@ -1214,7 +1214,7 @@
    "laden": {
     "s": "hafenkneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Zum Blauen Peter",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1314,7 +1314,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Zur Ewigen Lampe",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1415,7 +1415,7 @@
    "laden": {
     "s": "imbiss",
     "kette": false,
-    "marke": "",
+    "marke": "Grillhaus Bosporus",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1469,7 +1469,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Lotto-Otto",
     "spiel": "bude",
     "obj": 4,
     "design": {
@@ -1665,7 +1665,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Zum letzten Heller",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1719,7 +1719,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Büdchen Bärbel",
     "spiel": "bude",
     "obj": 3,
     "design": {
@@ -1870,7 +1870,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Eckkneipe Zapfhahn",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -1971,7 +1971,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Gaststätte Glück Auf",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2071,7 +2071,7 @@
    "laden": {
     "s": "imbiss",
     "kette": false,
-    "marke": "",
+    "marke": "Asia-Imbiss Glückskeks",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2294,7 +2294,7 @@
    "laden": {
     "s": "mixtape",
     "kette": false,
-    "marke": "",
+    "marke": "Bandsalat",
     "spiel": "kopier",
     "obj": 12,
     "design": {
@@ -2630,7 +2630,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Zeitungen Tabak Lotto Schulze",
     "spiel": "bude",
     "obj": 7,
     "design": {
@@ -2729,7 +2729,7 @@
    "laden": {
     "s": "cafe",
     "kette": false,
-    "marke": "",
+    "marke": "Café Kännchen",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -2826,7 +2826,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Kiosk Kanalblick",
     "spiel": "bude",
     "obj": 11,
     "design": {
@@ -2882,7 +2882,7 @@
    "laden": {
     "s": "waschsalon",
     "kette": false,
-    "marke": "",
+    "marke": "Schleudertrauma",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3021,7 +3021,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Bahnhofskiosk Gute Reise",
     "spiel": "bude",
     "obj": 8,
     "design": {
@@ -3077,7 +3077,7 @@
    "laden": {
     "s": "mixtape",
     "kette": false,
-    "marke": "",
+    "marke": "Tape Deck",
     "spiel": "kopier",
     "obj": 14,
     "design": {
@@ -3174,7 +3174,7 @@
    "laden": {
     "s": "friseur",
     "kette": false,
-    "marke": "",
+    "marke": "Haarmonie",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3228,7 +3228,7 @@
    "laden": {
     "s": "taxistand",
     "kette": false,
-    "marke": "",
+    "marke": "Taxi-Ruf 2 22 22",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3328,7 +3328,7 @@
    "laden": {
     "s": "kampfsportschule",
     "kette": false,
-    "marke": "",
+    "marke": "Tiger-Dojo",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3382,7 +3382,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Zum Pfand",
     "spiel": "bude",
     "obj": 9,
     "design": {
@@ -3478,7 +3478,7 @@
    "laden": {
     "s": "friseur",
     "kette": false,
-    "marke": "",
+    "marke": "Salon Chic",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3829,7 +3829,7 @@
    "laden": {
     "s": "ringerverein",
     "kette": false,
-    "marke": "",
+    "marke": "RSV Schwitzkasten",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -3882,7 +3882,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Tabak-Eck",
     "spiel": "bude",
     "obj": 10,
     "design": {
@@ -4066,7 +4066,7 @@
    "laden": {
     "s": "videothek",
     "kette": false,
-    "marke": "",
+    "marke": "Brenner",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4113,7 +4113,7 @@
    "laden": {
     "s": "mixtape",
     "kette": false,
-    "marke": "",
+    "marke": "Kassettenkopf",
     "spiel": "kopier",
     "obj": 13,
     "design": {
@@ -4212,7 +4212,7 @@
    "laden": {
     "s": "hehler",
     "kette": false,
-    "marke": "",
+    "marke": "An- und Verkauf",
     "spiel": "waffen",
     "obj": 15,
     "design": {
@@ -4267,7 +4267,7 @@
    "laden": {
     "s": "boxkeller",
     "kette": false,
-    "marke": "",
+    "marke": "BC Linker Haken",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4320,7 +4320,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Schluckspecht",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4416,7 +4416,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Bei Moni",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4511,7 +4511,7 @@
    "laden": {
     "s": "kneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Plattenkrug",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -4653,7 +4653,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Kiosk Giebelblick",
     "spiel": "bude",
     "obj": 0,
     "design": {
@@ -4792,7 +4792,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Trinkhalle Durst",
     "spiel": "bude",
     "obj": 2,
     "design": {
@@ -5217,7 +5217,7 @@
    "laden": {
     "s": "kiosk",
     "kette": false,
-    "marke": "",
+    "marke": "Kippe & Korn",
     "spiel": "bude",
     "obj": 1,
     "design": {
@@ -5725,7 +5725,7 @@
    "laden": {
     "s": "schrottpresse",
     "kette": false,
-    "marke": "",
+    "marke": "Schrott-Gott",
     "spiel": "presse",
     "obj": 18,
     "design": {
@@ -5780,7 +5780,7 @@
    "laden": {
     "s": "lackierer",
     "kette": false,
-    "marke": "",
+    "marke": "Lackiererei Farbenfroh",
     "spiel": "lack",
     "obj": 17,
     "design": {
@@ -5835,7 +5835,7 @@
    "laden": {
     "s": "tuner",
     "kette": false,
-    "marke": "",
+    "marke": "Tief & Breit Tuning",
     "spiel": "tuner",
     "obj": 21,
     "design": {
@@ -5932,7 +5932,7 @@
    "laden": {
     "s": "abschlepper",
     "kette": false,
-    "marke": "",
+    "marke": "Abschleppdienst Haken",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6432,7 +6432,7 @@
    "laden": {
     "s": "hafenkneipe",
     "kette": false,
-    "marke": "",
+    "marke": "Klabautermann",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6569,7 +6569,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Hafenpelle",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6620,7 +6620,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Curry-Kalle",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6671,7 +6671,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Wurstwasser",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6722,7 +6722,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Wurstbude Mutti",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6773,7 +6773,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Curry 96",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6824,7 +6824,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Zur fetten Pelle",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6875,7 +6875,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Darm & Charme",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6926,7 +6926,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Curry-Uwe",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -6977,7 +6977,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Pommes Schranke",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -7028,7 +7028,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Fettfleck",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -7079,7 +7079,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Wurst-Case",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -7130,7 +7130,7 @@
    "laden": {
     "s": "currywurst",
     "kette": false,
-    "marke": "",
+    "marke": "Zum scharfen Eck",
     "design": {
      "form": "eigen",
      "aussen": "eigen",
@@ -7181,7 +7181,7 @@
    "laden": {
     "s": "hehler",
     "kette": false,
-    "marke": "",
+    "marke": "An- und Verkauf",
     "spiel": "waffen",
     "obj": 16,
     "design": {
@@ -7314,7 +7314,7 @@
    "laden": {
     "s": "bastler",
     "kette": false,
-    "marke": "",
+    "marke": "Löt & Hoffnung",
     "spiel": "bombe",
     "obj": 19,
     "design": {

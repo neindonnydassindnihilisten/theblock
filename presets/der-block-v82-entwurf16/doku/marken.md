@@ -88,4 +88,5 @@ Diese Angaben gehen den Tabellen in Abschnitt 2 vor.
 - **Zeh & Haar und Arschlecker stehen in der Platte.**
 - **Gesetzte Namen:** Bäckerei-Kette „Goldene Kruste“ · Baumarkt „Halbe Sachen“ · Banken „Deutsch & Blank“ und „Schweinspart“ · Autohändler „Fast wie neu“ · Fitnessstudio „Alles Natur Bruder“ · Club „Speckschüttler“ · Spielhalle „Glückssträhne“ · Wettbüro „Glückspilz“ · Amt „Unsicher“ · Klinik „Melusinenhospital“ · Jugendtreff „Pisser“.
 - Liste aller Läden mit Stand: `ladenliste-v1.md`.
+- **20:29:** Tankstelle „Deutsche Wüste“. Fetto steht in der Platte nahe Penner; Alda und SHNIDL getauscht (Alda Kanalviertel, SHNIDL Feld); in der Mitte statt Zeh & Haar jetzt Vögler, statt Arschlecker eine Videothek (Name offen). In der Karte seit Entwurf 16.
 

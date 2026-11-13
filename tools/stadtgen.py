@@ -1285,6 +1285,20 @@ for o in C.get('laeden_spaet', []):
             if h['laden']['kette']: del h['kaufbar']
             else: h['kaufbar']['typ'] = 'laden'
 
+# Namen der Einzelläden (Kartenrunde 4, 13.11.2026): je Art eine Namensliste; Einträge {n, viertel} gehen zuerst an einen Laden in diesem Viertel,
+# die übrigen der Reihe nach (Häuser von Nord nach Süd, West nach Ost). Ohne Zufall, nur Läden ohne Marke.
+for s_, namen in C.get('ladennamen', {}).items():
+    hs = sorted((h for h in HAUS if h.get('laden') and h['laden']['s'] == s_ and not h['laden'].get('marke')), key=lambda h: (round(h['c'][1], 1), round(h['c'][0], 1)))
+    frei = list(namen)
+    for h in hs:
+        n = next((x for x in frei if isinstance(x, dict) and x.get('viertel') == h['viertel']), None)
+        if n: h['laden']['marke'] = n['n']; frei.remove(n)
+    for h in hs:
+        if h['laden'].get('marke'): continue
+        n = next((x for x in frei if not isinstance(x, dict)), None) or next(iter(frei), None)
+        if n is None: FEHLT.append('Name fehlt für ' + s_); break
+        h['laden']['marke'] = n['n'] if isinstance(n, dict) else n; frei.remove(n)
+
 # ================================================================ 8 WEGE FÜR LEUTE: Übergänge (S13), Haltestellen (S14)
 UEB = []
 for k, inf in NINFO.items():

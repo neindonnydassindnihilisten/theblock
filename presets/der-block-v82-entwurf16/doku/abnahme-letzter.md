@@ -1,20 +1,15 @@
-# Abnahme-Bericht 2026-11-13-2021 (13.11.2026)
+# Abnahme-Bericht 2026-11-13-2029 (13.11.2026)
 
-Auftrag im Wortlaut: „ALSO: Fetto ist kleiner Discounter, keine Kaufhalle. Die Kaufehalle ist "Saufland". Penner auch Discounter, Konkurrent von Fetto. Shnidl ist Mittelklasse. E'DICKER und Alda sind gehobenere Läden. Zeh & Haar ist definitiv Platte, Arschlecker auch. Bäckerei heißt "Goldene Kruste." Baumarkt heißt "Halbe Sachen" Eine Bank heißt "Deutsch & Blank", die andere "Schweinspart". Autohändler heißt "Fast wie neu" Fitness Studio "Alles Natur Bruder" Club heißt "Speckschüttler" Spielhalle: "Glückssträhne" Wettbüro: "Glückspilz" Amt: "Unsicher" Klinik: Melusinenhospital Jugendtreff: "Pisser" Einverstanden mit 2. und 3."
+Auftrag im Wortlaut: „Antworten: Fetto „Platte, nahe Penner“ · Mitte „Andere Läden rein“ · Alda „Mit SHNIDL tauschen“ · Tankstelle „Deutsche Wüste“"
 
-**7 erfüllt · 1 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Fetto: kleiner Discounter, keine Kaufhalle | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 2 | Kaufhalle heißt Saufland | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt; docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 3 | Penner: Discounter, Konkurrent von Fetto | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 4 | SHNIDL Mittelklasse; E'DICKER und Alda gehoben | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt |
-| 5 | Zeh & Haar und Arschlecker stehen in der Platte | ◐ teilweise | Festgehalten in Marken-Doc und Ladenliste; in der Karte (Entwurf 15, gesperrt) stehen beide noch in der Mitte – Verlegen ist eine Kartenänderung, Rückfrage gestellt (20:24). |
-| 6 | Namen: Goldene Kruste, Halbe Sachen, Deutsch & Blank, Schweinspart, Fast wie neu, Alles Natur Bruder, Speckschüttler, Glückssträhne, Glückspilz, Unsicher, Melusinenhospital, Pisser | ✔ erfüllt | docs/plan/marken.md vorhanden und belegt |
-| 7 | Einverstanden mit den 13 Fronten | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 8 | Einverstanden mit Schildern als Schrift im Motor | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
-| 9 | In Karte und Welt umsetzen (Namen auf den Schildern, Marken in der Karte, Standort Fetto) | ○ offen | Kommt mit Stück 3 von Karte V1; Standort für Fetto und Verlegen in die Platte warten auf die Antwort des Projektinhabers. |
+| 1 | Fetto in der Platte nahe Penner | ✔ erfüllt | [('Platte', 'Platte Ost')] |
+| 2 | Freie Plätze in der Mitte mit anderen Läden | ◐ teilweise | Vögler und Videothek gesetzt; Name der Videothek offen |
+| 3 | Alda und SHNIDL tauschen | ✔ erfüllt | [('Feld', 'SHNIDL'), ('Kanalviertel', 'Alda')] |
+| 4 | Tankstelle heißt Deutsche Wüste | ✔ erfüllt | docs/plan/ladenliste-v1.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |

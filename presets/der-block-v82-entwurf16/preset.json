@@ -1,7 +1,7 @@
 {
  "name": "der-block-v82-entwurf16",
- "zeit": "2026-11-13 20:36",
- "notiz": "Kartenrunde 4 (13.11., 20:21–20:36): Namen und Klassen der Läden (Saufland, Goldene Kruste, Halbe Sachen, Deutsche Wüste u. a.); Fetto, Zeh & Haar, Arschlecker in der Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht. Sonst gleich Entwurf 15.",
+ "zeit": "2026-11-13 20:46",
+ "notiz": "Kartenrunde 4 (13.11., 20:21–20:47): Namen und Klassen aller Läden (ladenliste-v1.md), Videothek Brenner, Einzelläden nach den Vorschlägen; Fetto, Zeh & Haar, Arschlecker in der Platte; Vögler und Videothek in der Mitte; Alda und SHNIDL getauscht. Sonst gleich Entwurf 15.",
  "spielversion": "V82",
  "gesperrt": false,
  "kennzahlen": {
@@ -22,7 +22,7 @@
   "fehler": 0
  },
  "doku": {
-  "abnahme-letzter.md": "Abnahme-Bericht 2026-11-13-2021 (13.11.2026)",
+  "abnahme-letzter.md": "Abnahme-Bericht 2026-11-13-2029 (13.11.2026)",
   "arbeitsregeln.md": "THE BLOCK – Arbeitsregeln (Fassung 3, Stand 12.11.2026, 17:45; ergänzt 13.11. um Abschnitt 0a und F16–F18)",
   "architektur.md": "THE BLOCK – Architektur-Baukasten (Entwurf 1, 11.11.2026, 21:30; aufgefrischt 23:20)",
   "art-direction-abgleich.md": "THE BLOCK – World Creation Bible: Abgleich mit unserem Stand (Fassung 2, 12.11.2026, 23:55)",
@@ -94,12 +94,12 @@
    "bytes": 282520
   },
   "karte/aenderungen.json": {
-   "sha256": "db398d967ffa1426f04dd686c4ad9e7672612d59bee389ddca2806660431f847",
-   "bytes": 8165
+   "sha256": "eeaff2e2d2d9e24535e6d2ee401bb3f6e15839961521defc224c3983fd77dc04",
+   "bytes": 12563
   },
   "karte/bauauftrag.json": {
-   "sha256": "283c5c4c8c28f4b538d4134b5a1f36679b2e98a784ee31433c19b69281fc66a0",
-   "bytes": 123404
+   "sha256": "5649ebec2ea14fba03a088c75c0d3abf3dbf7b6041aa075b30ea3f4031c2904b",
+   "bytes": 124211
   },
   "karte/belegung.json": {
    "sha256": "e25568c4b3a81386b767d78c5036432ddec28d98b6b6e8bc52cc64d10885cadb",
@@ -114,8 +114,8 @@
    "bytes": 3729
   },
   "karte/block.json": {
-   "sha256": "4c208c1ff3278a3fd6b165a151aef4d5f03eec4a43d8c5fa2653685d8c124444",
-   "bytes": 2305625
+   "sha256": "48eb6f69d0e5e78a3397139613c76dda2606bd8f8747fcbf5f82fafebdd2fb4d",
+   "bytes": 2306432
   },
   "karte/grundriss.png": {
    "sha256": "d5b157c5ed095b33a6b287fd6353da2703596495b4d85e67dc34c04b24dd5ec9",
@@ -202,8 +202,8 @@
    "bytes": 59246
   },
   "karte/verkehr2-blase.json": {
-   "sha256": "b38a3bed0b09becc07b405451cf511eedc4fa8e83bea5308acc12f8bde126908",
-   "bytes": 34608
+   "sha256": "ae4e1be8ab3cc81906d0d99285886cb43f9bbdb09a8f568c3da7f5d9087e6beb",
+   "bytes": 7097
   },
   "karte/verkehr2-messung.json": {
    "sha256": "676712df8fb3738fcbbf6e117c94f123718f7f3e7a2d5ee47ee1b04f84643e47",
@@ -214,8 +214,8 @@
    "bytes": 2359424
   },
   "generator/stadtgen.py": {
-   "sha256": "e82864b1d3bf6272e13dc996f1f72d6b0f065db79c7087390d594725c53fb352",
-   "bytes": 123410
+   "sha256": "2485161bc60f99e0acfd5b2d860e28479671430f263d3d716df2aa3e7e25ea4e",
+   "bytes": 124398
   },
   "generator/stadt_pruef.py": {
    "sha256": "d9231e44af5b6d137575e2f2337ff03e020295732dd614f095ffef2ed904e943",
@@ -250,8 +250,8 @@
    "bytes": 19168
   },
   "doku/abnahme-letzter.md": {
-   "sha256": "8ac69e74d40e6a5d4c9fc3d2e110c9687b9795ad54914f78d076bd92b7951800",
-   "bytes": 3312
+   "sha256": "474270f4696d0e718fbafb62a4c624c78e1d68300a304033208550a8ea48f806",
+   "bytes": 1757
   },
   "doku/arbeitsregeln.md": {
    "sha256": "f0401e317886a845fba7e8bac8057970871487f212e0f1e74c49d6ffef4627bb",
@@ -314,8 +314,8 @@
    "bytes": 9828
   },
   "doku/entscheidungen.md": {
-   "sha256": "7eb7463fad9e6f3eec0b21cf614cbe02c6f307bf34aa11b2f4443eb605bf20f0",
-   "bytes": 139481
+   "sha256": "bf5feaf8a69ca8684bc5a3040040c6541e49b7391b26367ff4c57e1ae4793a67",
+   "bytes": 140201
   },
   "doku/erfahrungen.md": {
    "sha256": "f7a9c3de9587c12f4476eb8d3d4acb2474b5ca6e847cd781c3951f244d71f14f",
@@ -358,16 +358,16 @@
    "bytes": 19589
   },
   "doku/ladenliste-v1.md": {
-   "sha256": "7d1ec3ddf9550606229ea276ed65b1c6a75f158ec90b1e544b327e6c81412014",
-   "bytes": 7249
+   "sha256": "39d261fbc12b332df8df47e251290e88d37edb2dbfff630111323e0e0e4f82e1",
+   "bytes": 7492
   },
   "doku/leitfaden.md": {
    "sha256": "d6643cb3a74903e33b9891dd7c9c362163c9aa4fcdeb64bcfa051606b840a902",
    "bytes": 4460
   },
   "doku/marken.md": {
-   "sha256": "560e7c22a2df9537df3a80a75d0be9a060ea14e9ea80951e852b7846fa9027c7",
-   "bytes": 6198
+   "sha256": "6ab8d2f7e72acfbbaa8a69b2e2ba53f2ccdd3636c66bfa212d2b74e2ea00d801",
+   "bytes": 6466
   },
   "doku/mehrspieler.md": {
    "sha256": "b8f7a9aa3430cf3e46c2fd989dd684ba72bba97b1a21aa52d14b1abb0de0d8cc",

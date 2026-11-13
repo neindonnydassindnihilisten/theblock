@@ -1,5 +1,5 @@
 #!/bin/sh
-# Schnellprüfung nach einem kleinen Fehler (Regel 13.11., 19:21): nur die Welt neu bauen, dann Sturzkarte und Bauprüfung (rund 5 Minuten).
+# Schnellprüfung nach einem kleinen Fehler (Regel 13.11., 19:21): nur die Welt neu bauen, dann Sturzkarte und Bauprüfung (gemessen 19 Sekunden).
 # Der volle Sammellauf (tools/welt_tests.sh) und die Bildrunde laufen einmal am Ende einer Lieferung; die Autoläufe nur, wenn sich Bewegung oder Kollision ändert.
 # Aufruf: sh tools/welt_schnell.sh [arbeitsordner]   – danach die betroffene Stelle gezielt ansehen (Bild oder Höhenschnitt).
 P=$(cd "$(dirname "$0")/.." && pwd); A=${1:-/tmp/welt-schnell}; mkdir -p "$A"; cd "$P" || exit 1

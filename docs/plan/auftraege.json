@@ -7348,7 +7348,7 @@
      "nr": 9,
      "text": "In Karte und Welt umsetzen (Namen auf den Schildern, Marken in der Karte, Standort Fetto)",
      "status": "teilweise",
-     "fehlt": "In der Karte umgesetzt (Entwurf 16): alle Namen als Marke, Fetto in der Platte, Alda/SHNIDL getauscht. Die Schilder in der Welt kommen mit Stück 3 von Karte V1; Name der Videothek offen.",
+     "fehlt": "In der Karte umgesetzt (Entwurf 16): alle Namen als Marke. Die Schilder in der Welt kommen mit Stück 3 von Karte V1.",
      "pruefung": [
       {
        "art": "befehl",
@@ -7390,8 +7390,7 @@
     {
      "nr": 2,
      "text": "Freie Plätze in der Mitte mit anderen Läden",
-     "status": "teilweise",
-     "fehlt": "Vögler und Videothek gesetzt; Name der Videothek offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
@@ -7428,6 +7427,41 @@
        "datei": "docs/plan/ladenliste-v1.md",
        "enthaelt": [
         "Deutsche Wüste"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-2045",
+   "zeit": "2026-11-13 20:45",
+   "wortlaut": "1. Videothek Brenner 2. Nimm deine Vorschläge erstmal",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Videothek heißt Brenner",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));print([g['laden'] ['marke'] for g in B['gebaeude'] if (g.get('laden') or {}).get('s')=='videothek'])\"",
+       "erwartet": [
+        "Brenner"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Einzelläden mit den Vorschlägen benennen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;B=json.load(open('art/karte2/block.json'));L=[g['laden'] for g in B['gebaeude'] if g.get('laden')];print('ohne Namen:',sorted(l['s'] for l in L if not l.get('marke')))\"",
+       "erwartet": [
+        "ohne Namen: \\['hinterzimmer', 'rathaus', 'wache'\\]"
        ]
       }
      ]

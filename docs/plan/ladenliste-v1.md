@@ -33,7 +33,7 @@ Einverstanden: die 13 Fronten (Abschnitt 3) und Schilder als Schrift im Motor.
 |---|---|---|
 | Wo steht Fetto? | „Platte, nahe Penner“ | Fetto (Art `discounter`) im Plattenbau Platte Ost bei 496,80 – zwischen Saufland (443,87) und Penner (564,79) |
 | Zeh & Haar und Arschlecker | in die Platte | Zeh & Haar im Plattenbau Platte West bei 337,80; Arschlecker in Platte West bei 368,42 |
-| Ihre alten Plätze in der Mitte | „Andere Läden rein“ | Vögler (Klamotten, normal; Marke aus `marken.md`) im alten Haus von Zeh & Haar; **Videothek** im alten Haus von Arschlecker – **Name offen** |
+| Ihre alten Plätze in der Mitte | „Andere Läden rein“ | Vögler (Klamotten, normal; Marke aus `marken.md`) im alten Haus von Zeh & Haar; **Videothek „Brenner“** (20:45) im alten Haus von Arschlecker |
 | Alda im armen Feld | „Mit SHNIDL tauschen“ | Alda jetzt im Kanalviertel, SHNIDL am Festplatz im Feld |
 | Tankstelle | **„Deutsche Wüste“** | ✔ |
 | Kaufhalle | Saufland | ✔ |
@@ -53,7 +53,8 @@ Einverstanden: die 13 Fronten (Abschnitt 3) und Schilder als Schrift im Motor.
 | Bäckerei-Kette (13 Filialen) | Name: Platzhalter | Platte 5, Mitte 4, Ostkreuz 3, Kanalviertel 1 |
 | Altes Werk | Hörma und Söhne (Platzhalter) | Werk |
 
-## 2. Namen der Einzelläden – Vorschläge, noch nicht entschieden
+## 2. Namen der Einzelläden – „Nimm deine Vorschläge erstmal“ (20:45), so in der Karte (Entwurf 16)
+Namen mit Viertel-Bezug gehen an einen Laden in diesem Viertel, die übrigen der Reihe nach. Hehler: „An- und Verkauf“ auf Pappe. Ohne Namen: Rathaus, Wache, Hinterzimmer.
 **Einzelläden**
 | Art | Anzahl | Vorschläge (einer je Laden; Zuordnung zu den Standorten mache ich nach Viertel) |
 |---|---|---|
