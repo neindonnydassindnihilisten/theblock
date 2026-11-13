@@ -101,6 +101,8 @@ Vor jeder Antwort, jedem Vorschlag und jedem Schritt prüft Claude sich selbst:
 | F18 | Der Dauer-Check „Entscheidungsliste nachgezogen (heute)“ suchte fest nach „12.11.“ – er bestand am 13.11. mehrfach, ohne etwas zu prüfen, und schlug dann grundlos fehl | Datum fest eingetragen statt berechnet | Prüfungen dürfen kein festes Datum und keinen festen Stand enthalten | Check rechnet das heutige Datum (Berliner Zeit) |
 | F19 | „Bahndamm ist dicht“ behauptet und ins Doc geschrieben; die Karte hat dort Lücken | vom Bild des Rohbaus auf die Karte geschlossen, Karte nicht gelesen | Aussagen über die Karte nur aus den Kartendaten; was im Rohbau auffällt, erst gegen die Karte prüfen | Abschnitt 0a |
 | F20 | Seite lud nach Umbau nicht, Test lief 60 s ins Leere | neuer Name doppelt vergeben, Test fing Skriptfehler vor dem Start nicht ab | nach jedem Umbau zuerst ein Ladetest mit Fehlerausgabe des Browsers, dann die langen Tests | Tests |
+| F21 | Fahren sah im Test kaputt aus; es war der Test (ohne Grafikkarte 2 Bilder/s, Zeitschritt gedeckelt) | Bewegung über Wartezeit geprüft | Bewegung im Test über feste Rechenschritte prüfen (`__schritt`) | Tests |
+| F22 | eigenes Auto stand auf einer Fahrspur, Verkehr und Auto blockierten sich | etwas auf die Spur gestellt, das der Verkehr nicht kennt | nichts auf eine Spur stellen, das der Verkehr nicht kennt | Verkehr |
 
 ---
 

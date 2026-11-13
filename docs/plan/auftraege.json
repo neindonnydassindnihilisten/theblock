@@ -5442,6 +5442,144 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-13-0251",
+   "zeit": "2026-11-13 02:51",
+   "wortlaut": "C1 sieht ganz cool aus, aber will nicht riskieren jetzt viele Bilder zu generieren die unbrauchbar werden. Wir machen erstmal ohne weiter. bitte refresh alles und check den plan durch. ich gehe jetzt schlafen, fable ist an. Mach bitte bis morgen früh alles fertig was geht im auto modus. Speicher jetzt den Stand, damit morgen nichts verloren ist und man schrittweise zurück kann. Ist unser Plan detailliert genug? Morgen sollte so viel fertig sein wie möglich. / Rückfragen 2:55: Bilder so viel wie nötig mit wiederverwendeten Assets; Mechanik alles; Ziel alles; Entwurf 13: später anpassen durch Editor?",
+   "bauzettel": {
+    "okay": "Auto-Modus 13.11., 2:51 und Antworten 2:55",
+    "gebaut": [
+     "Welt-Kit",
+     "Fahren",
+     "Verkehr in der Welt",
+     "Passanten (Platzhalter)",
+     "Entwurf 13 gesperrt"
+    ],
+    "nicht": [
+     "keine Einzelstücke",
+     "keine Läden-Fronten",
+     "keine Markierungen, Bäume, Zäune",
+     "kein Karo"
+    ],
+    "bilder": 15,
+    "grenzen": [
+     "nur Vorschauen 768 px",
+     "Tests ohne Grafikkarte",
+     "Passanten und Fahren nur Grundform"
+    ],
+    "fertig": [
+     "Welt lädt",
+     "Fahrtest",
+     "Verkehr rechnet",
+     "Docs und Plan"
+    ],
+    "fehlerliste": [
+     "F16",
+     "F17",
+     "F20",
+     "F21",
+     "F22"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Karo: vorerst ohne weitermachen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Karo: vorerst ohne."
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Alles auffrischen und den Plan durchsehen; ist er detailliert genug?",
+     "status": "teilweise",
+     "fehlt": "Fahrplan mit Antwort und zwölf Schritten geschrieben; Gesamtplan selbst noch nicht umgeschrieben; vier Docs nicht neu gelesen (im Fahrplan genannt)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/fahrplan.md",
+       "enthaelt": [
+        "Für die Richtung ja, für die Arbeit nein",
+        "## 3. Die nächsten Schritte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Stand jetzt sichern, schrittweise zurück möglich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": ".git/HEAD"
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nacht.md",
+       "enthaelt": [
+        "## 1. Stand sichern"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Bis morgen früh so viel wie möglich fertig machen (Auto-Modus): Karte, Bilder mit Wiederverwendung, alle Mechaniken",
+     "status": "teilweise",
+     "fehlt": "gebaut: Welt-Kit, Fahren, Verkehr, Passanten als Platzhalter, Entwurf 13 gesperrt. Nicht gebaut: Ladenfronten, Markierungen, Bäume, Zäune, gezeichnete Autos, Einzelstücke, echte Bevölkerung, Polizei, Kampf, Läden von innen – siehe fahrplan.md. Nichts davon auf echter Grafikkarte geprüft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-welt.html",
+       "enthaelt": [
+        "THE BLOCK · Welt",
+        "Verkehr2"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/welt/kit/urls.json",
+       "enthaelt": [
+        "f_altbau"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nacht.md",
+       "enthaelt": [
+        "## 7. Geprüft"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Welt, Fahren, Verkehr auf echter Grafikkarte"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Entwurf 13: später weiter anpassen durch den Editor möglich?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Entwurf 13 gesperrt"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

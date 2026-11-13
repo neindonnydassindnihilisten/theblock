@@ -751,3 +751,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Dächer realistisch:** Sattel- und Pultdächer nach Bauart im Rohbau; die Regel steht im Werkzeug, nicht in der Karte.
 - **Karo-Probe** liegt vor (vier Fassungen); die Entscheidung, wo das Karo sitzt, steht aus.
 - Ergebnis, Nebenwirkungen und Grenzen: `bauzettel-kartenrunde1.md` Abschnitt 9.
+
+## 13.11., 2:51–2:55 – Nachtschicht im Auto-Modus
+
+- **Karo: vorerst ohne.** „C1 sieht ganz cool aus, aber will nicht riskieren jetzt viele Bilder zu generieren die unbrauchbar werden. Wir machen erstmal ohne weiter.“ C1 ist eine Einstellung im Motor und bleibt später möglich, ohne ein Bild neu zu erzeugen.
+- **Auto-Modus für diese Nacht:** bauen ohne einzelnes Okay; Bilder „so viel wie du brauchst …, aber mit reused assets“; Mechanik „alles in voller und bester, wenn nicht sogar überarbeiteter Form“; Ziel „alles“. Gilt nur für diese Nacht.
+- **Entwurf 13 gesperrt** nach voller Verkehrsmessung ohne Fehler. Der Editor arbeitet weiter; Änderungen werden Entwurf 14.
+- **Stand in git**, Schritt für Schritt; dazu ein kleines Sicherungspaket.
+- **Gebaut:** Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Fahren, Verkehr in der Welt, Passanten als Platzhalter. Alles in `bauzettel-nacht.md`, der Plan in `fahrplan.md`.
