@@ -326,6 +326,22 @@
    "fest": 1
   },
   {
+   "n": "Test: Hang, Haustür (Fußboden -4.3 m)",
+   "x": 493.5,
+   "z": 742.5,
+   "blick": 1.661,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Hang, Haus im Hang (Boden 4.4 m über Fußboden)",
+   "x": 538.5,
+   "z": 727.5,
+   "blick": -2.369,
+   "unten": 1,
+   "fest": 1
+  },
+  {
    "n": "Rathaus",
    "x": 1144.5,
    "z": 1513.5,

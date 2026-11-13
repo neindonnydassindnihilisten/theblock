@@ -370,6 +370,13 @@ for g in B['gebaeude']:
 _pl = max((h for h in B['haus'] if h['art'] == 'platte'), key=lambda h: (G[h['nr']]['stock'] == 5) * 1000 + G[h['nr']]['front_m'])
 _px = sum(q[0] for q in _pl['p']) / len(_pl['p']); _py = sum(q[1] for q in _pl['p']) / len(_pl['p']); _e = G[_pl['nr']]['eingang']
 _blickpunkt('Test: Plattenbau (Karo-Probe)', _px, _py, _e['ax'] * 12 + 3, _e['ay'] * 12 + 3, (1, 2, 3, 8))
+# Hang (Wunsch 13.11., 22:07 „Bitte teleport zum hang“): das Haus, dessen Fußboden am weitesten der Tür gefolgt ist, und das Haus, an dem der Boden am höchsten über dem Fußboden liegt
+_hz = {h['nr']: h for h in B['haus']}; _wz = {e['nr']: e for e in HAUS}
+_t1 = max(TUER_ANGEPASST, key=lambda n: abs(_wz[n]['z'] - float(_hz[n]['z'])))
+_e1 = G[_t1]['eingang']; _blickpunkt('Test: Hang, Haustür (Fußboden %+.1f m)' % (_wz[_t1]['z'] - float(_hz[_t1]['z'])), _e1['x'], _e1['y'], _e1['ax'] * 5, _e1['ay'] * 5, (1, 2, 3, 8))
+_t2 = max((e for e in HAUS if e['nr'] < 100000 and G[e['nr']]['art'] not in ('damm', 'kesselhaus', 'kran', 'tank')), key=lambda e: max(hoehe(q[0], q[1]) for q in e['p']) - e['z'])
+_q2 = max(_t2['p'], key=lambda q: hoehe(q[0], q[1])); _c2 = (sum(q[0] for q in _t2['p']) / len(_t2['p']) / M, sum(q[1] for q in _t2['p']) / len(_t2['p']) / M)
+_blickpunkt('Test: Hang, Haus im Hang (Boden %.1f m über Fußboden)' % (hoehe(_q2[0], _q2[1]) - _t2['z']), _c2[0], _c2[1], (_q2[0] / M - _c2[0]) * 1.6, (_q2[1] / M - _c2[1]) * 1.6, (1, 2, 3, 8))
 _i = min(6, len(WEG) - 1); ORTE[0]['blick'] = round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 3); START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
 
 # ---------- Figur (unverändert aus der Probe: Raucher als Gliederpuppe, Bild von oben, Brustkamera mit Kinn und Kippe) ----------

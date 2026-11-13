@@ -915,3 +915,6 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 ## 13.11., 21:00 – Karte V1, Stück 1 (Boden fertig) gebaut
 - Wasser als waagerechter Spiegel je Gewässer, Türen ohne Stufe (Fußboden folgt dem Boden vor der Tür), 42 Plätze eben; Prüfwerkzeug `pruef_wege.py` (W1 Türen erreichbar, W2 Inseln, W3 Körper auf der Fahrbahn) mit Gegenprobe; P1 neu gefasst (F31). Zahlen und Befunde: Bauzettel „Karte V1“ Abschnitte 8 und 9.
 
+
+## 13.11., 22:07 – „Bitte teleport zum hang“
+- Zwei Sprungpunkte in der Welt: „Test: Hang, Haustür (Fußboden −4,3 m)“ (Feld 164,248: das Haus, dessen Fußboden am weitesten der Tür gefolgt ist) und „Test: Hang, Haus im Hang (Boden 4,4 m über Fußboden)“ (Feld 180,242: das Haus, das am tiefsten im Hang steckt). Werden bei jedem Bau neu gesucht.
