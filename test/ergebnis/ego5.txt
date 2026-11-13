@@ -1,0 +1,6 @@
+taxi wartet true
+fährt nach Villenviertel
+nach dem Rauchen {"ts":null,"rolled":0}
+snief
+gedreht {"st":"licht","it":{"kind":"joint","ware":"snief","q":0.7,"drags":5,"selbst":true},"dreh":1}
+no errors

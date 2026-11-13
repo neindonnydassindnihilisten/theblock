@@ -1,0 +1,258 @@
+{
+ "stadt": "Der Block",
+ "stufe": "2a",
+ "felder": [
+  768,
+  768
+ ],
+ "massstab_m": 3,
+ "kennzahlen": {
+  "strassen_km": 41.8,
+  "je_klasse_km": {
+   "schnell": 2.4,
+   "haupt": 11.6,
+   "sammel": 9.1,
+   "wohn": 17.4,
+   "gasse": 1.3
+  },
+  "knoten": 285,
+  "kanten": 431,
+  "knoten_nach_armen": {
+   "1": 21,
+   "2": 14,
+   "3": 187,
+   "4": 63
+  },
+  "bauland_km2": 2.7,
+  "dichte_km_je_km2": 15.5,
+  "bloecke": 153,
+  "block_median_m2": 3186,
+  "block_kurze_seite_median_m": 45,
+  "block_lange_seite_median_m": 81,
+  "zu_steil": 15,
+  "verworfen": {
+   "Winkel": 13,
+   "Knotenabstand": 745,
+   "zu steil": 6
+  },
+  "je_flaeche": {
+   "Alter Kern": {
+    "bloecke": 45,
+    "kurz_m": 33,
+    "lang_m": 66
+   },
+   "Am Kanal": {
+    "bloecke": 14,
+    "kurz_m": 32,
+    "lang_m": 87
+   },
+   "Am Wall": {
+    "bloecke": 24,
+    "kurz_m": 42,
+    "lang_m": 70
+   },
+   "Bahnböschung": {
+    "bloecke": 1,
+    "kurz_m": 90,
+    "lang_m": 717
+   },
+   "Bahnhofsgelände": {
+    "bloecke": 1,
+    "kurz_m": 195,
+    "lang_m": 441
+   },
+   "Bahnhofsviertel": {
+    "bloecke": 12,
+    "kurz_m": 33,
+    "lang_m": 69
+   },
+   "Bunkerfeld": {
+    "bloecke": 1,
+    "kurz_m": 219,
+    "lang_m": 360
+   },
+   "Festplatz": {
+    "bloecke": 1,
+    "kurz_m": 279,
+    "lang_m": 399
+   },
+   "Hafenrand": {
+    "bloecke": 3,
+    "kurz_m": 123,
+    "lang_m": 363
+   },
+   "Hinter der Meile": {
+    "bloecke": 14,
+    "kurz_m": 44,
+    "lang_m": 114
+   },
+   "Hörma und Söhne": {
+    "bloecke": 1,
+    "kurz_m": 267,
+    "lang_m": 507
+   },
+   "Kanalufer Nord": {
+    "bloecke": 8,
+    "kurz_m": 60,
+    "lang_m": 88
+   },
+   "Platte Ost": {
+    "bloecke": 5,
+    "kurz_m": 126,
+    "lang_m": 348
+   },
+   "Platte West": {
+    "bloecke": 4,
+    "kurz_m": 117,
+    "lang_m": 368
+   },
+   "Schlachthof": {
+    "bloecke": 1,
+    "kurz_m": 213,
+    "lang_m": 279
+   },
+   "Schrägenviertel": {
+    "bloecke": 14,
+    "kurz_m": 57,
+    "lang_m": 111
+   },
+   "Uferwiese": {
+    "bloecke": 2,
+    "kurz_m": 80,
+    "lang_m": 360
+   },
+   "Wallanlagen": {
+    "bloecke": 2,
+    "kurz_m": 64,
+    "lang_m": 771
+   }
+  }
+ },
+ "zu_steil": [
+  {
+   "x": 157,
+   "y": 271,
+   "pct": 19.4,
+   "klasse": "wohn",
+   "laenge_m": 39
+  },
+  {
+   "x": 163,
+   "y": 271,
+   "pct": 17.9,
+   "klasse": "wohn",
+   "laenge_m": 18
+  },
+  {
+   "x": 156,
+   "y": 300,
+   "pct": 18.3,
+   "klasse": "wohn",
+   "laenge_m": 39
+  },
+  {
+   "x": 162,
+   "y": 300,
+   "pct": 16.4,
+   "klasse": "wohn",
+   "laenge_m": 12
+  },
+  {
+   "x": 166,
+   "y": 217,
+   "pct": 19.8,
+   "klasse": "wohn",
+   "laenge_m": 72
+  },
+  {
+   "x": 160,
+   "y": 250,
+   "pct": 20.6,
+   "klasse": "wohn",
+   "laenge_m": 39
+  },
+  {
+   "x": 161,
+   "y": 250,
+   "pct": 20.3,
+   "klasse": "wohn",
+   "laenge_m": 30
+  },
+  {
+   "x": 648,
+   "y": 334,
+   "pct": 15.9,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 648,
+   "y": 313,
+   "pct": 15.9,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 162,
+   "y": 386,
+   "pct": 19.8,
+   "klasse": "wohn",
+   "laenge_m": 18
+  },
+  {
+   "x": 160,
+   "y": 406,
+   "pct": 17.1,
+   "klasse": "wohn",
+   "laenge_m": 12
+  },
+  {
+   "x": 650,
+   "y": 390,
+   "pct": 16.4,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 169,
+   "y": 488,
+   "pct": 15.0,
+   "klasse": "wohn",
+   "laenge_m": 3
+  },
+  {
+   "x": 162,
+   "y": 454,
+   "pct": 15.4,
+   "klasse": "wohn",
+   "laenge_m": 6
+  },
+  {
+   "x": 164,
+   "y": 471,
+   "pct": 15.4,
+   "klasse": "wohn",
+   "laenge_m": 6
+  }
+ ],
+ "pruefung": [
+  {
+   "nr": "S1",
+   "regel": "keine losen Enden (jede Straße endet an Straße, Wendestelle oder Ausfahrt)",
+   "wert": "11 lose Enden",
+   "ok": false
+  },
+  {
+   "nr": "S4",
+   "regel": "höchstens vier Arme je Knoten",
+   "wert": "größte Zahl 4",
+   "ok": true
+  },
+  {
+   "nr": "S20",
+   "regel": "Nebenstraßen unter der Steigungsgrenze ihrer Klasse",
+   "wert": "15 Stücke zu steil",
+   "ok": false
+  }
+ ]
+}

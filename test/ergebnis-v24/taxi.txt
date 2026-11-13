@@ -1,0 +1,16 @@
+gewinkt { ph: 'pick', d: 18 }
+angekommen { ph: 'wait', t: 0, d: 4, prompt: undefined }
+Ziele 15 [
+  'Nächster Mixtape-Laden | ¤195',
+  'Nächster Hehler | ¤95',
+  'Nächster Klinik | ¤275',
+  'Nächster Kiosk | ¤310',
+  'Villenviertel | reich | ¤615',
+  'Uptown | wohlhabend | ¤675'
+]
+{"ph":"ride","ai":"taxi","x":213.5,"y":217.2,"dg":87.7,"sp":5.8,"path":8,"Dn":134,"stop":false,"block":0,"rev":0}
+{"ph":"ride","ai":"taxi","x":236.8,"y":194.2,"dg":69.4,"sp":4.8,"path":8,"Dn":83,"stop":false,"block":0,"rev":0}
+{"ph":"ride","ai":"taxi","x":243.1,"y":166.5,"dg":48.4,"sp":0,"path":10,"Dn":54,"stop":false,"block":0.13402988629931012,"rev":0}
+{"ph":"ride","ai":"taxi","x":214.1,"y":151.5,"dg":22.1,"sp":4.2,"path":9,"Dn":13,"stop":false,"block":3.7815695214931657,"rev":0}
+Fahrt 37 s { car: false, money: 4690, where: 'Innenstadt' } bezahlt 310
+no errors

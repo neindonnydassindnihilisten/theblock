@@ -1,0 +1,27 @@
+modal true
+{
+  t: 'Abrechnung',
+  n: 1,
+  say: 'Erledige Jasmin Bassbox in Plattenbau.',
+  rw: 1100
+}
+{
+  done: true,
+  money: 10100,
+  resp: [ 6, -3.962000000000004, 0 ],
+  done2: [
+    1, 0, 0, 0, 0,
+    0, 0, 0, 0
+  ]
+}
+{
+  m: 7200,
+  wp: 'mp',
+  inv: { faust: 1, pistole: 24, flasche: 1, mp: 160 }
+}
+{
+  money: 7200,
+  own: 217,
+  inv: { faust: 1, pistole: 24, flasche: 1, mp: 160 }
+}
+no errors

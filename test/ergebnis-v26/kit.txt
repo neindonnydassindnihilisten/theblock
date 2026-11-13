@@ -1,0 +1,2 @@
+{ img: 'kit17muv9s', kit: true, draw: 15615 }
+[ 'Failed to load resource: net::ERR_NAME_NOT_RESOLVED' ]

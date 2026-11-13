@@ -1,0 +1,12 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "12.11.2026, 16:30",
+ "baustein": "python3 tools/prompt.py glieder2 (v1: hgtest, Index 4)",
+ "bilder": {
+  "raucher_seite": "https://v3b.fal.media/files/b/0ab22f6a/mHb18Pt_oLKP3yG2uQOK3_A1FcowfW.png",
+  "glieder_v1": "https://v3b.fal.media/files/b/0ab22f5e/YGtPGr3A42u2MhDPBkYQp_cSVo3Ybw.png",
+  "raucher_vorn": "https://v3b.fal.media/files/b/0ab23024/RMY_2HFqFm2j53_wBfoW9_09vt6p6X.png",
+  "raucher_hinten": "https://v3b.fal.media/files/b/0ab2304b/SlM03ekzlghg3tbVbTCID_OihQJXjY.png",
+  "raucher_hinten_v1": "https://v3b.fal.media/files/b/0ab23024/YNAQWrEiTiup1tKHENvAC_rBXHt7VX.png"
+ }
+}

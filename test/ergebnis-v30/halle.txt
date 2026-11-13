@@ -1,0 +1,9 @@
+Hallen: 33 | Sperre mit Fahndung: {"rein":false,"grund":null}
+Hinweis am Tor: E: Lagerhalle betreten
+drin: {"on":true,"wachen":2,"beute":12,"tresor":3415}
+gelaufen: 14.0 Felder | gesprungen: true
+Sammelzeug {"ka":1,"lp":0,"cd":0} -> {"ka":2,"lp":0,"cd":0}
+Tresor: {"lose":3415,"ruf":2,"offen":true} (lose vorher 0)
+raus: {"on":false,"x":200,"y":308,"wp":"pistole","lose":3415,"geld":0}
+Spielstand: {"money":0,"lose":3415,"tt":"{\"ka\":2,\"lp\":0,\"cd\":0}"}
+keine Fehler

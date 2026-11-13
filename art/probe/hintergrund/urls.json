@@ -1,0 +1,12 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "12.11.2026, 16:25",
+ "baustein": "python3 tools/prompt.py hgtest",
+ "bilder": {
+  "papier": "https://v3b.fal.media/files/b/0ab22e35/8glV5w6n4gSy1sr4-qt7D_emRxZ8X8.png",
+  "transparent": "https://v3b.fal.media/files/b/0ab22f5e/j9QTvsqSqOdk05jL1pbWA_YNBeVG54.png",
+  "magenta": "https://v3b.fal.media/files/b/0ab22f5e/3BPOr_dBuGDm8YhN2nydj_OpVoQW5L.png",
+  "gruen": "https://v3b.fal.media/files/b/0ab22f5e/wquvJKlEuB3FwZFPOacQR_5WsDKKTy.png",
+  "schwarz": "https://v3b.fal.media/files/b/0ab22f5e/7S8LH-QqymG0ersqVzH1x_Oss94Vvv.png"
+ }
+}

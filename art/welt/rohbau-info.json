@@ -1,0 +1,277 @@
+{
+ "pruef": {
+  "haeuser": 1296,
+  "sockel_median": 0.46,
+  "sockel_max": 11.7,
+  "sockel_ueber_3m": 13,
+  "boden_ueber_fussboden_max": 0.59,
+  "boden_ueber_fussboden_ueber_1m": 0,
+  "durchfahrten": [
+   {
+    "feld": [
+     141,
+     195
+    ],
+    "breite_m": 42,
+    "strasse": false,
+    "licht_m": null
+   },
+   {
+    "feld": [
+     167,
+     196
+    ],
+    "breite_m": 30,
+    "strasse": false,
+    "licht_m": null
+   },
+   {
+    "feld": [
+     197,
+     197
+    ],
+    "breite_m": 27,
+    "strasse": false,
+    "licht_m": null
+   },
+   {
+    "feld": [
+     227,
+     198
+    ],
+    "breite_m": 42,
+    "strasse": true,
+    "licht_m": 4.7
+   },
+   {
+    "feld": [
+     405,
+     215
+    ],
+    "breite_m": 45,
+    "strasse": true,
+    "licht_m": 4.7
+   },
+   {
+    "feld": [
+     656,
+     222
+    ],
+    "breite_m": 45,
+    "strasse": true,
+    "licht_m": 5.6
+   },
+   {
+    "feld": [
+     712,
+     213
+    ],
+    "breite_m": 32,
+    "strasse": false,
+    "licht_m": null
+   }
+  ],
+  "hochbahn": {
+   "stuetzen": 482,
+   "weggelassen": 102,
+   "licht_min_m": 4.9,
+   "breite_m": 13.8
+  },
+  "bruecken": [
+   {
+    "n": "Ring",
+    "laenge_m": 264
+   },
+   {
+    "n": "Kaistraße",
+    "laenge_m": 51
+   },
+   {
+    "n": "Kaistraße",
+    "laenge_m": 33
+   },
+   {
+    "n": "Schräge",
+    "laenge_m": 114
+   },
+   {
+    "n": "Kanalbrücke",
+    "laenge_m": 51
+   }
+  ],
+  "weg_bahnhof_tor_m": 881
+ },
+ "orte": [
+  {
+   "n": "Bahnhofsvorplatz (Start)",
+   "x": 1768.5,
+   "z": 810.0,
+   "blick": -1.571
+  },
+  {
+   "n": "Tor am Kesselhaus",
+   "x": 955.5,
+   "z": 877.5,
+   "blick": 0.0
+  },
+  {
+   "n": "Viertel Platte",
+   "x": 1333.5,
+   "z": 328.5,
+   "blick": 1.571
+  },
+  {
+   "n": "Viertel Mitte",
+   "x": 1267.5,
+   "z": 1594.5,
+   "blick": 4.712
+  },
+  {
+   "n": "Viertel Ostkreuz",
+   "x": 1768.5,
+   "z": 1192.5,
+   "blick": 1.571
+  },
+  {
+   "n": "Viertel Kanalviertel",
+   "x": 649.5,
+   "z": 1186.5,
+   "blick": 0.0
+  },
+  {
+   "n": "Viertel Feld",
+   "x": 1186.5,
+   "z": 1102.5,
+   "blick": 0.0
+  },
+  {
+   "n": "Viertel Hafen",
+   "x": 1450.5,
+   "z": 1891.5,
+   "blick": 4.712
+  },
+  {
+   "n": "Viertel Werk",
+   "x": 997.5,
+   "z": 874.5,
+   "blick": 0.785
+  },
+  {
+   "n": "Test: auf Brücke Ring",
+   "x": 522.0,
+   "z": 90.0,
+   "blick": 1.571
+  },
+  {
+   "n": "Test: auf Brücke Kaistraße (West)",
+   "x": 477.14,
+   "z": 1720.18,
+   "blick": 1.617
+  },
+  {
+   "n": "Test: auf Brücke Kaistraße (Ost)",
+   "x": 2132.13,
+   "z": 1670.22,
+   "blick": 1.39
+  },
+  {
+   "n": "Test: auf Brücke Schräge",
+   "x": 376.86,
+   "z": 923.38,
+   "blick": 1.913
+  },
+  {
+   "n": "Test: auf Brücke Kanalbrücke",
+   "x": 390.06,
+   "z": 1264.66,
+   "blick": 1.657
+  },
+  {
+   "n": "Test: unter der Ringbrücke",
+   "x": 496.0,
+   "z": 114.0,
+   "blick": -1.03,
+   "unten": 1
+  },
+  {
+   "n": "Test: Durchfahrt Westachse",
+   "x": 679.5,
+   "z": 628.5,
+   "blick": 0.087,
+   "unten": 1
+  },
+  {
+   "n": "Test: Durchfahrt Achse",
+   "x": 1213.5,
+   "z": 679.5,
+   "blick": 0.087,
+   "unten": 1
+  },
+  {
+   "n": "Test: Durchfahrt Wallstraße",
+   "x": 1966.5,
+   "z": 700.5,
+   "blick": 0.087,
+   "unten": 1
+  },
+  {
+   "n": "Test: unter der Hochbahn",
+   "x": 1318.5,
+   "z": 1768.5,
+   "blick": 1.57,
+   "unten": 1
+  },
+  {
+   "n": "Test: Kesselhaus Rückseite",
+   "x": 961.5,
+   "z": 724.5,
+   "blick": 2.644,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Kesselhaus Vorderseite",
+   "x": 1000.5,
+   "z": 832.5,
+   "blick": -0.222,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Kesselhaus Giebel",
+   "x": 931.5,
+   "z": 793.5,
+   "blick": 1.443,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Hafenkneipe (Mitte)",
+   "x": 1549.5,
+   "z": 1747.5,
+   "blick": 0.091,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Hafenkneipe (Hafen)",
+   "x": 1054.5,
+   "z": 1876.5,
+   "blick": 3.065,
+   "unten": 1,
+   "fest": 1
+  },
+  {
+   "n": "Test: Plattenbau (Karo-Probe)",
+   "x": 1498.5,
+   "z": 496.5,
+   "blick": -2.876,
+   "unten": 1,
+   "fest": 1
+  }
+ ],
+ "weg_punkte": [
+  149,
+  176
+ ]
+}

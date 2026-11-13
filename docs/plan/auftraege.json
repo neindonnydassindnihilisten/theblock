@@ -1,0 +1,5447 @@
+{
+ "hinweis": "Aufträge des Projektinhabers im Wortlaut, zerlegt in Anforderungen mit Prüfung. Geprüft von tools/abnahme.py.",
+ "dauer": {
+  "Quellen-Check bestanden": {
+   "art": "befehl",
+   "befehl": "python3 tools/quellencheck.py",
+   "erwartet": [
+    "Quellen-Check bestanden"
+   ]
+  },
+  "Kartenprüfer Karte 2 ohne Fehler": {
+   "art": "befehl",
+   "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+   "erwartet": [
+    "· 0 passen nicht"
+   ]
+  },
+  "Spurnetz-Prüfregeln ohne Fehler": {
+   "art": "befehl",
+   "befehl": "python3 tools/spurnetz.py art/karte2/block.json",
+   "verboten": [
+    "PASST NICHT"
+   ]
+  },
+  "Karte 1 unverändert": {
+   "art": "befehl",
+   "befehl": "sh tools/_k1gleich.sh",
+   "erwartet": [
+    "gleich dem gesperrten Preset"
+   ]
+  },
+  "Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten)": {
+   "art": "befehl",
+   "befehl": "node test/verkehr2-blase.cjs art/karte2 10 8,12,18,22 1,2,3",
+   "erwartet": [
+    "Zusammenstöße 0 · wartet >45 s \\d+ · >120 s 0 · im Bild erzeugt 0 · im Bild entfernt 0"
+   ]
+  },
+  "Keine fremden Spieldaten im Projekt": {
+   "art": "befehl",
+   "befehl": "find . -iname \"*.rar\" -o -iname \"handling.cfg\" -o -iname \"popcycle.dat\" -o -iname \"default.ide\" -o -iname \"*.scm\" | grep -v node_modules | head -3; echo ENDE",
+   "erwartet": [
+    "^ENDE"
+   ]
+  },
+  "Entscheidungsliste nachgezogen (heute)": {
+   "art": "befehl",
+   "befehl": "tail -40 docs/plan/entscheidungen.md | grep -c \"^## $(TZ=Europe/Berlin date +%d.%m.)\"",
+   "erwartet": [
+    "^[1-9]"
+   ]
+  }
+ },
+ "auftraege": [
+  {
+   "id": "2026-11-12-0248",
+   "zeit": "12.11.2026, 2:48",
+   "wortlaut": "Noch ein check der wirklich prüft ob du die aufgabe gründlich und richtig erledigt hast, den vorstellungen und anforderungen entsprechend. Im Anhang nochmal alle Data Ordner",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ein weiterer Check, der prüft, ob die Aufgabe gründlich und richtig erledigt ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/abnahme.py",
+       "enthaelt": [
+        "Daueranforderungen",
+        "frisch aus"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/pack.sh",
+       "enthaelt": [
+        "abnahme.py"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "… den Vorstellungen und Anforderungen entsprechend: Der Auftrag wird im Wortlaut festgehalten und Punkt für Punkt geprüft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "wortlaut"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Abnahme-Check"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ob es den Vorstellungen entspricht (gefällt, fühlt sich richtig an)",
+     "status": "teilweise",
+     "fehlt": "Das kann kein Werkzeug entscheiden. Der Check markiert solche Punkte als „braucht den Blick des Projektinhabers\"; eine unabhängige zweite Prüfung durch einen getrennten Prüfer ist möglich, wenn der Projektinhaber sie will."
+    },
+    {
+     "nr": 4,
+     "text": "Alle Data-Ordner aus dem Anhang benutzen (Vice City, San Andreas)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/belegung-sa.json",
+       "enthaelt": [
+        "popcycle.dat"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Originaldaten von San Andreas auslesen (Auftrag von 2:39)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/belegung-sa.json",
+       "enthaelt": [
+        "popcycle.dat"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0253",
+   "zeit": "12.11.2026, 2:39 und 2:53",
+   "wortlaut": "Das Verhältnis und die Verteilung von Autoklassen sollten wir ja auch aus GTA rausfinden können. Originaldaten aus San Andreas aber auf jeden Fall rauslesen. (2:53:) Drei Ordner sind jetzt da.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Originaldaten San Andreas direkt auslesen (popcycle.dat, cargrp.dat, vehicles.ide), nur lesen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/belegung-sa.json",
+       "enthaelt": [
+        "popcycle.dat",
+        "Wohnen arm",
+        "Bandengebiet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/belegung.py",
+       "enthaelt": [
+        "cargrp.dat + vehicles.ide"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Vice City ebenfalls auslesen (Klassen und Häufigkeiten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/fahrzeuge.py",
+       "enthaelt": [
+        "'Vice City (default.ide)'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Belegung je Zone mit den echten Werten aus San Andreas statt Schätzung (Autos, Leute, Werktag/Wochenende, 12 Zeitfenster)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/belegung.py art/karte2",
+       "erwartet": [
+        "9 Gegendarten aus San Andreas",
+        "ohne Tabelle: 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Verhältnis und Verteilung der Autoklassen aus GTA ableiten (wie in San Andreas: Leute-Gruppen der Zone → Wagengruppen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/v2/verkehr2.js",
+       "enthaelt": [
+        "Leute-Gruppen der Gegend im Zeitfenster → ihre Wagenklassen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Fahrzeugkatalog an die Klassen aus San Andreas anpassen, mehr verschiedene Autos",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/fahrzeuge.py",
+       "erwartet": [
+        "70 Fahrzeuge",
+        "gehoben",
+        "zweirad"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Verkehr mit den neuen Daten neu messen (Messlatte hält)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "WE=1 node test/verkehr2-blase.cjs art/karte2 10 2,12,22 1",
+       "erwartet": [
+        "Zusammenstöße 0 · wartet >45 s \\d+ · >120 s 0 · im Bild erzeugt 0 · im Bild entfernt 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Quellen-Register und Verkehrs-Doc nachgezogen, Schätzungen klar von Daten getrennt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/verkehr.md",
+       "enthaelt": [
+        "Originaldaten San Andreas und Vice City",
+        "Geschätzt bleibt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py verkehr",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Gestaltete Staus, Bild zum Zuschauen, Bandengebiet, Einbahn (aus früheren Aufträgen, hier nicht verlangt)",
+     "status": "offen",
+     "fehlt": "nicht Teil dieses Auftrags; stehen in verkehr.md unter „Als Nächstes\""
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0314",
+   "zeit": "12.11.2026, 3:14",
+   "wortlaut": "1. Platte = Arm. Meile = Vergnügen, aber auch Gang bzw Crewautos. Hafen = Industrie aber auch Gang bzw Crewautos. Crewautos und Autos generell sind wichtig für die immersive Darstellung der Präsenz verschiedener Fraktionen. 2. Wie meinst du Typen? Einfach realistische Verhältnisse, recherchiere ruhig im Internet und in Gta. Wir befinden uns ja in den 90ern ungefähr. 3. Gerne (Bild zum Zuschauen).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Platte als Gegendart „Wohnen arm“ (bestätigen, nicht ändern)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/belegung.py",
+       "enthaelt": [
+        "'platte': 'Wohnen arm'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Meile: Vergnügen, dazu Crew-Autos der Kiezgrößen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/belegung.py",
+       "enthaelt": [
+        "'meile': 'Vergnügen'"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr2-blase.cjs art/karte2 10 12,22 1",
+       "erwartet": [
+        "Meile: Kiezgrößen 1\\d %"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hafen: Industrie, dazu Crew-Autos der Hafenleute",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/belegung.py",
+       "enthaelt": [
+        "'hafen': 'Industrie'"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr2-blase.cjs art/karte2 10 12,22 1",
+       "erwartet": [
+        "Kai: Hafenleute 1\\d %"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Crew-Autos so, dass die Präsenz der Fraktionen sichtbar wird (Anteil, eigene Modelle, nach Revier und Uhrzeit), Mechanik wie in GTA",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/v2/verkehr2.js",
+       "enthaelt": [
+        "Fraktionen zuerst",
+        "t.bande[fe]"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "daten/fahrzeuge.json",
+       "enthaelt": [
+        "Limousine der Kiezgrößen",
+        "Transporter der Hafenleute",
+        "Zivilstreife"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/verkehr.md",
+       "enthaelt": [
+        "Mechanik wie in GTA"
+       ]
+      }
+     ],
+     "hinweis": "Grundanteile geschätzt (Z-FRAKTION offen); ob sichtbar genug: Blick des Projektinhabers im Zuschau-Bild"
+    },
+    {
+     "nr": 5,
+     "text": "Frage „Wie meinst du Typen?“ kurz beantworten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Typen = Fahrzeugarten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Realistische Verhältnisse der Fahrzeuge für Deutschland in den 90ern recherchieren (Internet, Quellen nennen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/verkehr.md",
+       "enthaelt": [
+        "Verhältnisse in Deutschland in den 90ern",
+        "Quellen der Recherche",
+        "40,4 Mio."
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py verkehr",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "… und in GTA (Originaldaten) abgleichen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/verkehr.md",
+       "enthaelt": [
+        "Abgleich mit GTA"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Fahrzeugkatalog und Häufigkeiten danach anpassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/fahrzeuge.py",
+       "enthaelt": [
+        "Recherche Deutschland 90er",
+        "FARBEN"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;print(len(json.load(open('daten/fahrzeuge.json'))['fahrzeuge']))\"",
+       "erwartet": [
+        "^7[4-9]|^[89]\\d"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Bild zum Zuschauen: der neue Verkehr läuft sichtbar auf Karte 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr-zuschauen.cjs",
+       "erwartet": [
+        "keine Fehler"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/verkehr-zuschauen.html",
+       "enthaelt": [
+        "Verkehr zuschauen",
+        "Kiezgrößen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Messlatte des Verkehrs hält weiter",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr2-blase.cjs art/karte2 10 8,12,18,22 1,2,3",
+       "erwartet": [
+        "Zusammenstöße 0 · wartet >45 s \\d+ · >120 s 0 · im Bild erzeugt 0 · im Bild entfernt 0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0340",
+   "zeit": "12.11.2026, 3:40",
+   "wortlaut": "OK (zu: Karte 2 abschließen. 1. Übersicht von Karte 2 zur Abnahme zeigen, mit Höhe, Zonen, Reviere, Kesselhaus-Grundstück und Hafenrand. 2. Grundstücke für das Bausystem festlegen, 4–6 Stück, Plätze auf der Karte vorschlagen. 3. Karte nach OK sperren. 4. Danach Phase 1b und Phase 2.)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Übersicht von Karte 2 als Bild: Grundriss mit Vierteln und besonderen Orten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte2_abnahme.py",
+       "erwartet": [
+        "3 Bilder · besondere Orte 13 · Grundstücke vorhanden 1 · vorgeschlagen 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "abnahme-1-uebersicht.png",
+        "VIERTEL",
+        "Besondere Orte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Übersicht zeigt die Höhe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "def hoehenbild",
+        "Linien alle 5 m"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Übersicht zeigt Zonen und Reviere der Crews",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "def zonenbild",
+        "Kiezgrößen: dicht schraffiert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Übersicht zeigt das Kesselhaus-Grundstück im Ausschnitt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "KESSELHAUS",
+        "bauplaetze"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Übersicht zeigt den Hafenrand im Ausschnitt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "HAFENRAND",
+        "ANL"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Grundstücke für das Bausystem: 4–6 Plätze auf der Karte vorschlagen (Vorschlag, noch nicht festgeschrieben)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte2/grundstuecke-vorschlag.json",
+       "enthaelt": [
+        "\"G2\"",
+        "\"G6\"",
+        "Vorschlag, nicht in block.json"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Karte erst nach OK des Projektinhabers sperren (jetzt nicht sperren)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "cat presets/der-block-v82-entwurf9/preset.json 2>/dev/null || cat presets/der-block-v82-entwurf9/*.json | head -20",
+       "erwartet": [
+        "\"gesperrt\": false"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Offen sagen, was an der Karte noch nicht geprüft oder gebaut ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "noch nicht geprüft oder gebaut",
+        "Sichtlinien (H6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0352",
+   "zeit": "12.11.2026, 3:52",
+   "wortlaut": "1. Sieht für die erste Version gut aus. 2. Alle, der erste ist ja kostenlos, den bekommt man mit der Story direkt. 3. Ja, unbedingt. (zu: 1. Passen Lage, Viertel, Hang, Hafenrand? 2. Welche Grundstücke G2–G6? 3. Offene Punkte vor dem Sperren erledigen, vor allem Sichtlinien und Einbahnstraßen?)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lage der Karte für die erste Version abgenommen: festhalten, nichts an Lage, Vierteln, Hang, Hafenrand ändern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Lage, Viertel, Hang und Hafenrand bleiben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Alle Grundstücke G2–G6 in die Karte übernehmen (Generator, Regel G1: Stellplätze und freie, ebene Bauplätze)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "6 Grundstück\\(e\\) · 15 Bauplätze, davon 13 frei · außerhalb: 0 · nicht frei: 0 · nicht eben: 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "G1 Kesselhaus ist kostenlos und kommt mit der Story; die anderen sind zu kaufen (in Karte und Bausystem-Doc festhalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte2/block.json",
+       "enthaelt": [
+        "Story (kostenlos, von Anfang an)",
+        "kaufen (Preis offen)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bausystem.md",
+       "enthaelt": [
+        "kostenlos, mit der Story"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sichtlinien messen (H6) und Regel O1: Schornstein von mindestens drei Hauptstraßen sichtbar; als Prüfregel",
+     "status": "teilweise",
+     "fehlt": "O1 gemessen und bestanden (Schornstein von 5 Hauptstraßen sichtbar). H6 gemessen, aber nicht erfüllt: lange Geraden bis 1.500 m gegen die 250-m-Regel; Regel widerspricht A17 und der abgenommenen Lage – Entscheidung des Projektinhabers nötig, bis dahin Hinweis im Prüfer"
+    },
+    {
+     "nr": 5,
+     "text": "Einbahnstraßen einbauen (S19: 15–25 %, S11 paarweise, alles erreichbar), so dass der Verkehr flüssig bleibt; Verkehrsmessung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "S11     passt",
+        "S19     passt",
+        "Einbahn 1[5-9] %|Einbahn 2[0-5] %"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr2-blase.cjs art/karte2 10 8,12,18,22 1,2,3",
+       "erwartet": [
+        "Zusammenstöße 0 · wartet >45 s \\d+ · >120 s 0 · im Bild erzeugt 0 · im Bild entfernt 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Weitere offene Punkte vor dem Sperren: S21 (Ausrundung), S22 (ebene Kreuzungen), Z3 (Belegung je Zone) als Prüfregeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "S21     passt",
+        "S22     passt",
+        "Z3      passt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Karte danach prüfen (Prüfer ohne Fehler, Spurnetz, Messlatte Verkehr) und als Preset sichern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "45 Regeln geprüft · 0 passen nicht"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls presets/der-block-v82-entwurf10",
+       "erwartet": [
+        "."
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sperren erst, wenn die offenen Punkte erledigt sind; was offen bleibt, klar sagen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Karte nicht gesperrt:** wartet auf die Entscheidung zu H6",
+        "Weiter offen (kommt mit dem Motor oder später)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0423",
+   "zeit": "12.11.2026, 4:23",
+   "wortlaut": "Sichtweite ist super, sofern es stabil läuft. a) Dein Vorschlag. Außerdem kommt die Sichtweite ja teilweise auch auf die Höhe der Häuser an oder? (a = Lage behalten, Regel ändern: 250 m nur für Wohnstraßen; Hauptachsen dürfen lang sein, enden aber an einem Blickfang; Sichtweite begrenzt der Motor mit Dunst und Detailstufen. Dann Karte sperren.) Nachträge 4:23 und 4:24: Wo sind eigentlich die ganzen Läden und so platziert? Und haben diese eigene Gebäude mit eigenem Wert für die Designs? Die Läden müssen ja auch bestimmt groß sein um immersive zu wirken.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Weite Sicht ist gewollt, Bedingung: es läuft stabil – als Vorgabe für den Motor festhalten (Messung in Phase 2)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Vorgabe für den Motor (Phase 2): Die Sichtweite wird an der Leistung gemessen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Regel H6 neu fassen (Vorschlag a): 250 m nur für Wohnstraßen und Gassen; in Docs und Prüfer",
+     "status": "teilweise",
+     "fehlt": "Regel steht als H6 in Prüfer und Kartenregeln; die Karte hält sie nicht (347 Messpunkte über 250 m) – Hinweis, Entscheidung offen"
+    },
+    {
+     "nr": 3,
+     "text": "Hauptachsen: dürfen lang sein, enden an einem Blickfang – messen und im Prüfer zeigen",
+     "status": "teilweise",
+     "fehlt": "gemessen (H6b): an 17 Achsen Stellen ohne Blickfang; Blickfänge noch nicht gesetzt – Entscheidung offen"
+    },
+    {
+     "nr": 4,
+     "text": "Frage beantworten: hängt die Sichtweite auch von der Höhe der Häuser ab? (mit Messung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Meile 862 m ohne Häuser, 76 m mit",
+        "442 Hausstücke"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Karte 2 sperren",
+     "status": "offen",
+     "fehlt": "nicht gesperrt: Ladengebäude (Änderung an der Karte) und H6 sind zu entscheiden"
+    },
+    {
+     "nr": 6,
+     "text": "Frage: Wo sind die Läden platziert, haben sie eigene Gebäude mit eigenen Werten für die Designs? (zeigen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte2_abnahme.py",
+       "enthaelt": [
+        "abnahme-5-laeden.png"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "68 davon sind ein Erdgeschoss in einem normalen Haus"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Läden groß genug, um immersiv zu wirken",
+     "status": "offen",
+     "fehlt": "Lücke benannt (Rathaus, Tankstelle, Wache, Klinik, Club, Supermärkte, Autohändler zu klein, ohne eigenes Gebäude); Vorschlag eigene Bauten – Design-Entscheidung des Projektinhabers nötig"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0433",
+   "zeit": "12.11.2026, 4:33",
+   "wortlaut": "1. Ja (250-m-Grenze streichen, Blickfänge später als Inhalt). 2. Einverstanden (eigene große Gebäude für Rathaus, Tankstelle, Wache, Klinik, Club, Supermärkte, Autohändler). Ein großes Fitnessstudio sollte es aber geben. Sofern alle anderen Gebäude die es schon gibt unique Formen, Designs und Innenaussehen bekommen mit Innenarchitektur passt das. 3. Unbedingt jetzt bauen. Nachtrag 4:39: eigentlich bräuchten wir ein dev map editor den du benutzen könntest um schneller änderungen in der Map zu machen, das kombiniert mit den Presets, weißt was ich meine?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "250-m-Grenze streichen (Docs und Prüfer); Sicht bleibt als Messwert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "H6      Hinweis      Sicht die Straße entlang \\(Messwert; keine Grenze mehr"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kartenregeln.md",
+       "enthaelt": [
+        "Die 250-m-Grenze ist gestrichen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Blickfänge an den Enden der Hauptachsen als Liste für den Inhalt festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte2/blickfaenge.json",
+       "enthaelt": [
+        "\"achse\"",
+        "Liste für den Inhalt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Eigene große Gebäude mit eigener Fläche: Rathaus (am Marktplatz), Tankstelle (Dach, Zapfsäulen), Wache, Klinik, Club",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "O8      passt",
+        "11 von 11 gesetzt",
+        "rathaus 1296 m², tankstelle 504 m², wache 936 m², klinik 1530 m², club 1170 m²"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte2/block.json",
+       "enthaelt": [
+        "\"Marktplatz\"",
+        "\"tankdach\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Supermärkte als Flachbau mit Parkplatz",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;b=json.load(open('art/karte2/block.json'));print(sum(1 for s in b['sonderbauten'] if s['s']=='supermarkt' and s['hof'] and s['stock']==1),'Flachbauten mit Parkplatz')\"",
+       "erwartet": [
+        "^4 Flachbauten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Autohändler mit Hof voller Wagen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte2/block.json",
+       "enthaelt": [
+        "Hof des Autohändlers"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Ein großes Fitnessstudio",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "fitness 1683 m²"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Alle anderen Ladengebäude, die es schon gibt, bekommen eigene Form, eigenes Design und eigenes Innenaussehen mit Innenarchitektur (in den Daten und Docs als Vorgabe festhalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "O9      passt",
+        "89 von 89 Läden mit Vorgabe"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/architektur.md",
+       "enthaelt": [
+        "eigene Form, eigenes Design und einen eigenen Innenraum mit Innenarchitektur"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Jetzt bauen, vor dem Sperren; danach prüfen (Prüfer, Verkehr) und zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "48 Regeln geprüft · 0 passen nicht"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/verkehr2-blase.cjs art/karte2 10 12,22 1",
+       "erwartet": [
+        "Zusammenstöße 0 · wartet >45 s \\d+ · >120 s 0 · im Bild erzeugt 0 · im Bild entfernt 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Dev-Karteneditor für Claude, kombiniert mit den Presets",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut; Vorschlag steht in entscheidungen.md (4:39), wartet auf Bestätigung des Zuschnitts"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0450",
+   "zeit": "12.11.2026, 4:50",
+   "wortlaut": "Dadurch, dass wir jetzt so eine detaillierte Map haben, müssen wir nicht unser NPC und Gesellschafts/Bevölkerungsschicht System nochmal anpassen, vor allem vor dem Generieren? Zu deinen Fragen: 1. Kann ich erst dann im Spiel beurteilen, zur Not generieren wir einzelne Visuals nochmal neu. 2. Leichte Unterschiede wären toll. 3. Erstmal ist der Editor für dich, damit du so effortless wie möglich und so tief wie möglich eingreifen kannst mit so wenig Handgriffen und Aufwand wie möglich. Später kann man das System für User umbauen. Nachtrag 4:51: Wenn wir gleich zum Generieren kommen; ich hätte gerne schon basic animations für fast alles was sie braucht zumindest ein paar Frames.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: Müssen NPC-System und Bevölkerungs-/Schichtsystem an die detaillierte Karte angepasst werden, vor dem Generieren der Bilder? (Abgleich Docs gegen Karte, mit Zahlen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bevoelkerung.md",
+       "enthaelt": [
+        "Abgleich mit Karte 2 (12.11., 4:50)",
+        "16.139 Wohnungen",
+        "12 Leute können nicht jedes fünfte Auto fahren",
+        "11 Gruppen aus San Andreas"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lage und Größe der Sonderbauten bleiben vorerst; Beurteilung im Spiel, Visuals notfalls einzeln neu (festhalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Lage und Größe der Sonderbauten bleiben vorerst"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ketten: Filialen mit leichten Unterschieden (in Karte und Docs)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/stadt_pruef.py art/karte2/block.json",
+       "erwartet": [
+        "leichte Unterschiede je Filiale\\): 2\\d"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/architektur.md",
+       "enthaelt": [
+        "jede Filiale unterscheidet sich leicht"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Dev-Karteneditor für Claude: tief eingreifen (Bauten, Läden, Grundstücke, Plätze, Straßen/Einbahn, Zonen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/kartenops.py",
+       "enthaelt": [
+        "sonderbau_setzen",
+        "laden_neu",
+        "grundstueck_setzen",
+        "platz_neu",
+        "einbahn",
+        "frei",
+        "op == 'cfg'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Editor: so wenig Handgriffe wie möglich (ein Befehl: ändern, bauen, prüfen, Bild)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/kartenedit.py bauen",
+       "erwartet": [
+        "Prüfer: 48 Regeln geprüft · 0 passen nicht · Spurnetz: 0 Regeln passen nicht",
+        "Dauer: \\d+ s"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/kartenedit.py",
+       "enthaelt": [
+        "schritt-%03d.png",
+        "vorher"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Editor mit Presets kombiniert (sichern, zurück, vergleichen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/kartenedit.py",
+       "enthaelt": [
+        "k == 'sichern'",
+        "k == 'hol'",
+        "k == 'vergleich'",
+        "k == 'zurueck'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Editor so gebaut, dass er später für Nutzer umgebaut werden kann (Änderungen als Daten, nicht als Code)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/stadt_derblock2.py",
+       "enthaelt": [
+        "art/karte2/aenderungen.json",
+        "from kartenops import anwenden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Animationen: zu fast allem ein paar Frames, schon beim Generieren (als Vorgabe festhalten; Bildplan vor dem ersten Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Bildplan mit Bewegungen je Art"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0501",
+   "zeit": "12.11.2026, 5:01",
+   "wortlaut": "Wir müssen außerdem noch die Character-Design-Frage klären und First, Third und Topdown Perspektive und die Animationen dahinter besprechen und draften. Ich finde eine Mischung aus GTA 2 und GTA 3 mit unserer Ego-Perspektive wäre perfekt. Es gibt GTA Chinatown Wars! Ich suche direkt Recomp und ISO bzw. Daten, was brauchst du??",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Sagen, was von Chinatown Wars gebraucht wird (kurz, sofort)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Gebraucht wird der entpackte Datenordner"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Richtung festhalten: Mischung aus GTA 2 und GTA 3 mit unserer Ego-Perspektive",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Mischung aus GTA 2 und GTA 3 mit unserer Ego-Perspektive"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Figuren-Design-Frage klären",
+     "status": "offen",
+     "fehlt": "noch nicht besprochen; Entwurf folgt als nächster Schritt"
+    },
+    {
+     "nr": 4,
+     "text": "Ego, Third Person und Sicht von oben besprechen und entwerfen",
+     "status": "offen",
+     "fehlt": "Entwurf folgt als nächster Schritt"
+    },
+    {
+     "nr": 5,
+     "text": "Animationen dahinter besprechen und entwerfen",
+     "status": "offen",
+     "fehlt": "Entwurf folgt als nächster Schritt (zusammen mit dem Bildplan)"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0516",
+   "zeit": "12.11.2026, 5:16",
+   "wortlaut": "1. mach ich gleich (Chinatown-Wars-ISO entpacken). 2. gerne (Entwurf zu den drei Sichten und den Animationen, inklusive Plan für die Probe: welcher Typ, welche Bewegung, wie viele Bilder, was es bei fal kostet). Mittlerweile sollten wir ja eine nahezu perfekte Liste an nötigen Zeichnungen und Animationen haben, oder? 3. in der aktuellen Version, ja (Karte sperren).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Karte 2 in der aktuellen Version sperren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/preset.py list",
+       "erwartet": [
+        "🔒\\s+der-block-v82-entwurf12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Entwurf: die drei Sichten (Ego, Third Person, von oben) – Kamera und Darstellung je Sicht, Richtung GTA 2 + GTA 3 + unsere Ego-Sicht",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Von oben (wie GTA 2)",
+        "Third Person (wie GTA 3)",
+        "Ego (unsere)",
+        "Quellen-Abgleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Entwurf: Animationen (was bewegt sich, wie viele Bilder), für Figuren, Autos, Gebäude, Läden, Stadtmöbel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Bewegung bei allem anderen",
+        "Motor bewegt",
+        "Bildfolge"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "Was sich bewegt",
+        "## Fahrzeuge",
+        "## Stadtmöbel",
+        "## Läden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Plan für die Probe beider Wege (Gelenke und Einzelbilder): Typ, Bewegung, Zahl der Bilder, Kosten bei fal",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Plan für die Probe",
+        "Weg A",
+        "Weg B",
+        "12 Aufträge an fal",
+        "Einen ehrlichen Betrag kann Claude deshalb nicht nennen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Frage beantworten: Haben wir eine nahezu vollständige Liste der nötigen Zeichnungen und Animationen? Liste aus Karte und Katalogen erzeugen und ehrlich sagen, was fehlt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/bildplan.py",
+       "erwartet": [
+        "Bildplan: \\d+ Zeilen · Bilder mit Figuren aus Teilen \\d+ \\(gezählt \\d+ · Regel \\d+ · Vorschlag \\d+ · fehlt \\d+\\)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "Wie vollständig ist die Liste?",
+        "Bei den Figuren fehlt die Typenliste"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Nichts generieren ohne Rückfrage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "find art -newer docs/plan/sichten-animationen.md -name \"*.webp\" | head -3; echo ENDE",
+       "erwartet": [
+        "^ENDE"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0533",
+   "zeit": "12.11.2026, 5:33",
+   "wortlaut": "Die Tausenden Bilder sind erstmal zu viel, wir wollten ja einen ersten Schnitt haben. Wir können schon viele machen, aber wir sollten Schritt für Schritt rangehen. 1. Spiel darf von selbst wechseln, sonst free choice. 2. Ja (Typ passt, mit dem ersten Bild starten: Stil-Anker Figur, danach Preis nennen). 3. Ja (Typenliste mit etwa 36 Typen als Vorschlag). 4. Ist im Files-Ordner, auf den du Zugriff hast (Chinatown Wars). Nachträge 5:33–5:36: Kameradaten unbedingt ablesen aus GTA 3 und Chinatown Wars. Jetzt ist es drin, sry. Hast du bei fal die Häuser und die ganzen Stilvorlagen und Hauptinspirationen mit reingepackt? Wichtig: wir dürfen nicht wie letztes Mal mit der blöden Wand feststecken wegen Modellen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bildplan in Schritte teilen: ein erster Schnitt statt Tausender Bilder, Schritt für Schritt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/bildplan.py",
+       "erwartet": [
+        "Erster Schnitt: \\d\\d Aufträge an fal"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "Schritt für Schritt: der erste Schnitt",
+        "Summe Schnitt 1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Sichten: Spiel darf von selbst wechseln, sonst freie Wahl (festhalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Spiel darf von selbst wechseln, sonst free choice"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probe starten: erstes Bild Stil-Anker Figur (Typ aus der Platte), nur dieses eine; danach Preis je Bild nennen",
+     "status": "teilweise",
+     "fehlt": "Bild erzeugt (art/probe/figur/anker_platte_01.webp) und selbst geprüft; den Preis kann Claude nicht nennen: fal gibt weder Preis je Bild noch Guthaben heraus"
+    },
+    {
+     "nr": 4,
+     "text": "Typenliste mit etwa 36 Typen als Vorschlag schreiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/typen.md",
+       "enthaelt": [
+        "| 36 |",
+        "Übersetzung der Gruppen aus San Andreas",
+        "Platten-Junge"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Chinatown-Wars-Daten im Files-Ordner lesen (nur lesen): Kamera, Animationslisten, Karte, Tabellen – und sagen, was lesbar ist",
+     "status": "teilweise",
+     "fehlt": "ISO direkt gelesen: Aufbau, 7.391 gepackte Stücke entpackbar, aber Binärdaten; lesbar nur Namen (106 Fahrzeuge). Karte, Tabellen, Animationslisten nicht lesbar"
+    },
+    {
+     "nr": 6,
+     "text": "Kameradaten aus GTA 3 ablesen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Kamerawerte aus GTA 3",
+        "2,1 m · 3,3 m · 4,7 m",
+        "24 m im Stand bis 56 m",
+        "70°"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/re3-studie.md",
+       "enthaelt": [
+        "im Wortlaut gelesen am 12.11., 5:40"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Kameradaten aus Chinatown Wars ablesen",
+     "status": "nicht möglich",
+     "fehlt": "Kamera steckt im verschlüsselten Programm der ISO, nicht in lesbaren Daten; Ersatz vorgeschlagen: Bildschirmfotos aus dem laufenden Spiel ausmessen"
+    },
+    {
+     "nr": 8,
+     "text": "Frage beantworten: Häuser, Stilvorlagen, Hauptinspirationen bei fal mitgegeben?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "**Nicht mitgegeben:** Häuser, das Vorlagenblatt, Bild A"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Nicht wieder an einem Modell feststecken (Regel)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauauftrag.md",
+       "enthaelt": [
+        "Nicht am Modell feststecken",
+        "Höchstens drei Versuche je Motiv und Modell"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0547",
+   "zeit": "12.11.2026, 5:47",
+   "wortlaut": "Dann musst du für fal bessere Prompts formulieren basierend auf unserem Stilplan und Hauptinspirationen. Bilder hochladen bei einzelnen Dingen die man spezifisch generieren muss. 1. Nein, sie sieht super generisch aus, sie trifft ohne Scheiß auf keine einzige Inspiration zu die ich dir gegeben habe, wir haben doch einen Plan? 2. https://fal.ai/models/fal-ai/image-preprocessors/scribble/api#schema-input (?) 3. ist egal, wir fangen klein an und arbeiten uns hoch. Selbst wenn am Anfang einige normale Häuser noch gleich aussehen, wir machen Kompromisse am Anfang, Hauptsache die Unique Dinge stehen, und Baukästen generieren kostet ja nicht viel oder? Vor allem wenn man diese dann kreativ benutzt. 4. Passe den Looks an die Inspirationen und an die 90er an. 5. Wenn, dann ja, aber frag.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bessere Prompts für fal, aufgebaut aus Stilplan und Hauptinspirationen (als feste Bausteine, nicht aus dem Bauch)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 1 stark",
+       "erwartet": [
+        "distorted urban realism",
+        "GIANT hands",
+        "thick black marker contour",
+        "mid 1990s",
+        "NOT New York"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Jeder Auftrag hat dieselben Schichten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bilder nur bei Dingen hochladen, die man spezifisch generieren muss (Regel festhalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Nur bei Dingen, die genau so aussehen müssen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Figur war generisch: sagen, woran es lag, und den Anker neu aufsetzen (Prompt), ohne ohne Rückfrage zu generieren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Warum das erste Bild generisch war"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Figuren deutlich überzeichnet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Hinweis Scribble-Vorverarbeitung bei fal ansehen und einschätzen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Strichkarte",
+        "HED und PiDi"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Klein anfangen, Kompromisse am Anfang, die einzigartigen Dinge zuerst; Frage beantworten: Baukästen kosten nicht viel?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Klein anfangen",
+        "6 bis 9 Bilder je Bausatz"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Looks der Typenliste an Inspirationen und 90er anpassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py doc",
+       "erwartet": [
+        "36 Typen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/typen.md",
+       "enthaelt": [
+        "Vorschlag 2",
+        "Ballonseide-Hose in Lila und Türkis",
+        "Haltung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Vor dem nächsten Generieren fragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/",
+       "erwartet": [
+        "anker_platte_01.webp"
+       ],
+       "verboten": [
+        "anker_platte_02"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0556",
+   "zeit": "12.11.2026, 5:56",
+   "wortlaut": "Haben wir nicht auch Temperamente für die NPCs? Könnte man nicht direkt passende Gesichtsausdrücke zu passenden Menschen generieren?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: Gibt es Temperamente im NPC-System?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/npc-system.md",
+       "enthaelt": [
+        "Temperament (mutig, ängstlich, neugierig, aggressiv)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Passende Gesichtsausdrücke zu passenden Menschen: Temperament je Typ, Gesicht im Bildauftrag, Ausdrucksblatt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 26",
+       "erwartet": [
+        "Temperament: aggressive"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py ausdruck",
+       "erwartet": [
+        "six heads"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py doc && grep -c \"Temperament\" docs/plan/typen.md",
+       "erwartet": [
+        "36 Typen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nichts generieren ohne Rückfrage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/",
+       "verboten": [
+        "anker_platte_02"
+       ],
+       "erwartet": [
+        "anker_platte_01"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0600",
+   "zeit": "12.11.2026, 6:00",
+   "wortlaut": "Ja (Platten-Jungen neu erzeugen, mit aggressivem Ruhegesicht, in zwei Stärken: deutlich und stark, 2 Bilder).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zwei Bilder erzeugen (deutlich, stark), nicht mehr",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c anker_platte_02",
+       "erwartet": [
+        "^2$"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Aus den festen Bausteinen, mit Temperament im Gesicht",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "tools/prompt.py figur 1 deutlich",
+        "tools/prompt.py figur 1 stark"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Vor dem Zeigen gegen die Prüfliste prüfen und Mängel nennen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Nicht prüfbar: die Hände"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-0606",
+   "zeit": "12.11.2026, 6:06",
+   "wortlaut": "(drei Bilder als Vorbild für Gesichter) Sowas, bisschen Beavis and Butt-Head auch, das Abgefuckte nicht vergessen. Die Hände!! Außerdem bitte unterschiedliche Modelle ausprobieren.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gesichter wie in den drei gezeigten Bildern: Merkmale ablesen und in den Bildauftrag schreiben (die Bilder selbst gehen nicht an den Generator)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/prompt.py",
+       "enthaelt": [
+        "FRATZE = ",
+        "bulging bloodshot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "2a Fratze",
+        "gehen **nicht** an den Generator"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Dazu ein bisschen Beavis-und-Butt-Head-Art (als Merkmale)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/prompt.py",
+       "enthaelt": [
+        "slack-jawed 90s-slacker"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Das Abgefuckte nicht vergessen (roh bis eklig)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/prompt.py",
+       "enthaelt": [
+        "ABGEFUCKT = ",
+        "Nothing clean"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 1 stark",
+       "erwartet": [
+        "filthy"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Die Hände: groß und sichtbar",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 1 stark",
+       "erwartet": [
+        "BOTH hands fully visible",
+        "never in pockets"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "riesig, adrig, dreckig, genau"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Unterschiedliche Modelle ausprobieren (Modell-Vergleich, je ein Bild)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c anker_platte_03",
+       "erwartet": [
+        "^3$"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "nano-banana-2.1",
+        "gpt-image-2.6",
+        "seedream/v5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "## 8. Modell-Vergleich Figur",
+        "**Empfehlung (Claude):**"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1212",
+   "zeit": "12.11.2026, 12:12",
+   "wortlaut": "(ein Bild als weiteres Vorbild: Trinker, kratziger Strich) Eine Mischung aus 1 und 2 und unserem Hiphop zeichenstil wäre cool",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Mischung aus Bild 1 und 2 des Modell-Vergleichs als Bildauftrag fassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 1 mix",
+       "erwartet": [
+        "not a zombie or monster",
+        "straight orthographic view"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Unser Hip-Hop-Zeichenstil ist drin (Form der Hauptinspirationen, eigene Hand-Bilder als Zeichenweise)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py figur 1 mix",
+       "erwartet": [
+        "hip-hop fighting game",
+        "colored pencil"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gezeigtes Vorbild nur als Merkmale aufnehmen, nicht als Bild",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/prompt.py",
+       "enthaelt": [
+        "KRATZ = ",
+        "Every hair is its own single stroke"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Das Vorbild geht nicht an den Generator"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Vor dem Erzeugen fragen (um 12:12 nichts erzeugt; Freigabe kam 12:17)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Um 12:12 noch nichts erzeugt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1217",
+   "zeit": "12.11.2026, 12:17",
+   "wortlaut": "glaube ich habe uns vielleicht in die falsche richtung geführt, wir haben mit den ekligen und nicht ekligen Händen angefangen im leicht übertriebenen hyperrealistischem Stil. Nach deinem nächsten versuch lass nochmal angehen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Den nächsten Versuch noch machen (ein Bild)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c anker_platte_04",
+       "erwartet": [
+        "^1$"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "anker_platte_04_mix",
+        "figur 1 mix"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zweifel festhalten: Ausgangspunkt waren die Hände (leicht übertrieben, hyperrealistisch); Richtung gilt als offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "12:17 – Zweifel an der Richtung",
+        "**offen**"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "## 10. Richtung offen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Danach die Richtung neu angehen: Gegenüberstellung mit den Händen als Grundlage zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/vergleich_04_richtung.png",
+       "erwartet": [
+        "vergleich_04"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1226",
+   "zeit": "12.11.2026, 12:26",
+   "wortlaut": "1. ja, aber nur die gesichter. die sollten etwas übertrieben sein wie eine hip hop karrikatur und die weed firm bilder, aber immernoch im stil der hände und dem realistischen. \"verzogene\" gesichter. du kannst gerne zu den händen einzelne gesichter generieren mal, dann den rest dazu. 2. Ganz weg, so wie bei den Händen. 3. ja, probiere ruhig unterschiedliche formulierungen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nur die Gesichter etwas übertrieben („verzogen“, Hip-Hop-Karikatur), sonst Stil der Hände und realistisch",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/prompt.py",
+       "enthaelt": [
+        "KOPF_FORM = dict(",
+        "a warped, pulled face"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/figuren.md",
+       "enthaelt": [
+        "nur das Gesicht etwas übertrieben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fette Außenkontur ganz weg, wie bei den Händen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py kopf 1 a",
+       "erwartet": [
+        "NO thick black outline"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Ganz weg, so wie bei den Händen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Einzelne Gesichter passend zu den Händen erzeugen (der Rest der Figur kommt danach)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c kopf_platte_01",
+       "erwartet": [
+        "^6$"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/vergleich_05_koepfe.png",
+       "erwartet": [
+        "vergleich_05"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Unterschiedliche Formulierungen ausprobieren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "kopf 1 a",
+        "kopf 1 b",
+        "kopf 1 c"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "A leicht",
+        "B Kiefer + Ohren",
+        "C verzogen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1228",
+   "zeit": "12.11.2026, 12:28",
+   "wortlaut": "wir wollten ja eine kleine \"minisimulation\" der realität. Das coole an der Idee ist der Kontrast vom gemalten auf dem Block, und dazu drastische kontrast zu den überrealistischen Händen und dingen in der \"nah\" perspektive.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Leitidee festhalten: fern gemalt auf dem Block, nah überrealistisch, drastischer Kontrast",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "12:28 – Leitidee"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Zwei Bildwelten"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "zwei Bildwelten mit drastischem Kontrast"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1235",
+   "zeit": "12.11.2026, 12:35",
+   "wortlaut": "Finde 5B tatsächlich ziemlich gut von dem \"übertriebenen\" her. Immernoch realistisch aber übertriebene Proportionen, das sollte die richtung sein. Wir werden solche Bilder ja auch bei Dialogen, Cutscenes haben und in Momenten wo man irgendwo angesprochen wird, oder in einen Laden geht und so. Dafür ist das Bild auch gut. Wenn das noch etwas mehr im Stil der Hände und so wäre, wäre auch cool.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Richtung festhalten: Kopf 5B (realistisch, übertriebene Proportionen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "12:35 – Kopf 5B als Richtung",
+        "kopf_platte_01_b_gpt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Einsatz festhalten: solche Bilder für Dialoge, Zwischenszenen, Angesprochen-Werden, Laden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Porträts gehören zur Nah-Welt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "Porträts dienen auch für Dialoge"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "5B mehr in den Stil der Hände bringen (Probe)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c kopf_platte_02_hand",
+       "erwartet": [
+        "^2$"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/vergleich_06_kopf_hand.png",
+       "erwartet": [
+        "vergleich_06"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "kopf_platte_02_hand_nano",
+        "kopf_platte_02_hand_gpt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1240",
+   "zeit": "12.11.2026, 12:40",
+   "wortlaut": "1. Die Farben sind nicht mehr so kräftig wie bei den Händen und dem Face 2. Third Person einfach wie bei Read Dead Redemption, auch im stil der Hände 3. Noch ein Versuch mit kräftigeren Farben, lade die Vorlage wo die Hand einen Joint oder Kippe oder Knarre hält auch mit",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Mangel festhalten: Farben der Nachzeichnung zu blass gegenüber Händen und 5B",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "nicht mehr so kräftig wie bei den Händen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Third Person festhalten: Kamera wie im Western-Vorbild, Figur im Stil der Hände (Nah-Welt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/sichten-animationen.md",
+       "enthaelt": [
+        "Third Person wie im Western-Vorbild",
+        "Nah-Welt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Noch ein Versuch mit kräftigeren Farben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c kopf_platte_03_farbe",
+       "erwartet": [
+        "^1$"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/vergleich_07_kopf_farbe.png",
+       "erwartet": [
+        "vergleich_07"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Hand-Vorlage mit Joint, Kippe oder Knarre mitgeben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "Hand mit Joint, Hand mit Pistole, Hand mit Kippe"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1245",
+   "zeit": "12.11.2026, 12:45",
+   "wortlaut": "1. reicht 2. Ja (Farbkraft des Kopfes reicht; ganzen Körper zu diesem Kopf erzeugen: vorn, Seite, hinten, Stil der Hände, Hände sichtbar, Kleidung aus der Typenliste)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Kopf kopf_platte_03_farbe_nano als abgenommen festhalten (Farbkraft reicht)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "abgenommen 12:45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ganzen Körper zu diesem Kopf erzeugen: vorn, Seite, hinten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c koerper_platte_01",
+       "erwartet": [
+        "^2$"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/vergleich_08_koerper.png",
+       "erwartet": [
+        "vergleich_08"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Im Stil der Hände, Hände sichtbar, Kleidung aus der Typenliste",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py koerper 1",
+       "erwartet": [
+        "drawings of hands",
+        "both hands visible in every view",
+        "Olive-green bomber jacket"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Modell-Vergleich vor der Serie (Bauauftrag 5a)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "koerper_platte_01_nano",
+        "koerper_platte_01_gpt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "## 14. Ganzer Körper zum Kopf",
+        "**Empfehlung (Claude): B"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1251",
+   "zeit": "12.11.2026, 12:51",
+   "wortlaut": "schau mal, erster versuch mit chatgpt: Näher waren wir bis jetzt noch kein einziges mal. (dazu ein Bild: fünf Typen ganz und vier Köpfe nah)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bild als eigene Stilvorlage des Projektinhabers sichern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/stil/vorlagen/chatgpt_01_typen.png art/stil/vorlagen/chatgpt_01_typen_klein.webp",
+       "erwartet": [
+        "chatgpt_01_typen.png",
+        "chatgpt_01_typen_klein.webp"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Merkmale ablesen und mit unseren Versuchen vergleichen (was macht es näher?)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "## 15. Vorlage des Projektinhabers",
+        "**Folgerung:**"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nächsten Schritt vorschlagen, nichts erzeugen ohne Rückfrage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Noch nichts danach erzeugt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1258",
+   "zeit": "12.11.2026, 12:58",
+   "wortlaut": "(ohne Text: zweites Bild aus ChatGPT – acht Typen, vier Autos, Plattenbau, Kiosk/Spielhalle, Stadt von oben, Disco, Industrie)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bild als eigene Stilvorlage sichern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/stil/vorlagen/chatgpt_02_welt.png art/stil/vorlagen/chatgpt_02_welt_klein.webp",
+       "erwartet": [
+        "chatgpt_02_welt.png"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Merkmale für Welt, Autos, Sicht von oben ablesen und gegen unsere Regeln prüfen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/prompts.md",
+       "enthaelt": [
+        "## 16. Zweite Vorlage",
+        "Widersprüche zu bisherigen Entscheidungen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1259",
+   "zeit": "12.11.2026, 12:59",
+   "wortlaut": "(ohne Text: German_90s_Underground_Art_Direction.zip – Art-Direction-Paket aus ChatGPT)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Paket vollständig lesen und unverändert im Projekt ablegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls docs/plan/art-direction/ art/stil/vorlagen/art-direction/",
+       "erwartet": [
+        "ART_DIRECTION_MASTER.md",
+        "CLAUDE_MASTER_PROMPT.md",
+        "IMAGE_PROMPTS.md",
+        "01_original_gross_up_zeichenreferenz.jpeg"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Mit unseren Entscheidungen abgleichen: was gilt, was widerspricht",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction-abgleich.md",
+       "enthaelt": [
+        "## 1. Was zu unseren Entscheidungen passt",
+        "| W1 |",
+        "| W4 |"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Widersprüche nicht still übernehmen, sondern zur Entscheidung vorlegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "warten auf Entscheidung"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1311",
+   "zeit": "12.11.2026, 13:11",
+   "wortlaut": "1. Vorschläge ok 2. Ja 3. alles in der zip drin",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorschläge zu W1–W4 als Entscheidung übernehmen und Docs nachziehen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "13:11 – Art Direction: Widersprüche entschieden",
+        "**W4:**"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction-abgleich.md",
+       "enthaelt": [
+        "entschieden 12.11., 13:11"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bausteine aus dem Art-Direction-Paket neu fassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py konzept 1",
+       "erwartet": [
+        "German 90s underground comic art",
+        "gross-up",
+        "extremist or banned symbols"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Platten-Jungen neu erzeugen: Konzeptblatt (Figur ganz + Kopf nah), Vorlagen Hand, Typenblatt, Kopf, beide Modelle",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/figur/ | grep -c konzept_platte_01",
+       "erwartet": [
+        "^2$"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/figur/urls.json",
+       "enthaelt": [
+        "konzept_platte_01_nano",
+        "konzept_platte_01_gpt",
+        "vorlage_typen_ausschnitt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Prompt des Projektinhabers = IMAGE_PROMPTS.md aus der ZIP; als Grundlage nutzen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction-abgleich.md",
+       "enthaelt": [
+        "IMAGE_PROMPTS.md"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1319",
+   "zeit": "12.11.2026, 13:19",
+   "wortlaut": "scheiß mal auf diesen Plattenjungen man. Ich habe dir bilder von chatgpt und die prompts hochgeladen, generiere NEU, GENAU so wie auf diesen Bildern weiter mit dem model und dem prompt wie gpt es dir geschrieben hat",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Platten-Jungen beiseitelegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Platten-Junge beiseitegelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Neu erzeugen mit den Prompts aus IMAGE_PROMPTS.md, wörtlich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction/prompts_wortlaut.json",
+       "enthaelt": [
+        "Erstelle ein professionelles Character-Design-Sheet",
+        "Negativvorgaben: Keine modernen Smartphones"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Mit dem Modell von ChatGPT (bei fal: GPT Image) und den ChatGPT-Bildern als Vorlage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/art-direction/urls.json",
+       "enthaelt": [
+        "openai/gpt-image-2.6/flare/edit",
+        "vorlage_02_typen",
+        "vorlage_03_welt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Ergebnis genau so wie die ChatGPT-Bilder: prüfen und zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/art-direction/ | grep -c \"^p[1-7]_\"",
+       "erwartet": [
+        "^7$"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/art-direction/uebersicht.png",
+       "erwartet": [
+        "uebersicht"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1334",
+   "zeit": "12.11.2026, 13:34",
+   "wortlaut": "Na endlich... jetzt haben wirs!! Ja, das ist der Look. Finde alle Bilder richtig gut! Jetzt können wir basierend darauf anfangen die Visuals zu generieren, oder? Charaktäre bzw. Charaktereditor auch neu in diesem Stil, Straßen, Häuser, alles. Müssen nur logisch von der Reihenfolge her die sache angehen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Look als abgenommen festhalten (alle sieben Bilder)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "13:34 – Look abgenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Charaktereditor ebenfalls neu in diesem Stil festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Charaktereditor wird ebenfalls neu"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Logische Reihenfolge für alle Visuals vorschlagen (Figuren, Editor, Straßen, Häuser, alles)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "## Reihenfolge im neuen Look (Vorschlag 12.11., 13:34)",
+        "| 0 | Bausteine",
+        "**Spiel-Anker**",
+        "**Charaktereditor**"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Vor dem Generieren fragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Noch nichts erzeugt; Freigabe für Stufe 1 offen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1339",
+   "zeit": "12.11.2026, 13:39",
+   "wortlaut": "Mach wie du denkst (Reihenfolge ok; Stufe 0 und 1 mit etwa 8 Bildern; erster Typ nach Wahl von Claude)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stufe 0: ChatGPT-Prompts als feste Vorlagen im Werkzeug, Marken-Verbot, Referenzset",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py anker figur",
+       "erwartet": [
+        "Keine echten Marken",
+        "Negativvorgaben",
+        "NdtL0J"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Stufe 1: acht Spiel-Anker (Figur-Spielblatt, Altbau Fassade + Dach, Platte Fassade + Dach, Boden, erfundenes Auto, Anzeige)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/stufe1/",
+       "erwartet": [
+        "figur.webp",
+        "altbau_fassade.webp",
+        "altbau_dach.webp",
+        "platte_fassade.webp",
+        "platte_dach.webp",
+        "boden.webp",
+        "auto.webp",
+        "anzeige.webp"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Jedes Bild prüfen (Spieltauglichkeit: Ansichten, gerade Sicht, kachelbar, keine Marken) und zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "### Stufe 0 und 1 erledigt",
+        "| Bild | Spieltauglich? | Mangel |"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/stufe1/uebersicht.png art/probe/stufe1/boden_kacheltest.png",
+       "erwartet": [
+        "uebersicht",
+        "kacheltest"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1351",
+   "zeit": "12.11.2026, 13:51",
+   "wortlaut": "Bei 3, Altbau Dach sieht man dach und hauswand auf einmal gemalt, wir generieren die Wände doch einzeln mit, oder? Bei 1. Ist der Charakter von vorne immernoch leicht seitlich im Gesicht, nicht direkt frontal. Das Charakter sheet ist wirklich richtig gut, aber da fehlen die gesichter direkt von vorne, aber ist vielleicht noch nicht schlimm.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: Wände werden einzeln erzeugt; Dach nur als reine Draufsicht ohne Wand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Wände (Fassaden) werden einzeln erzeugt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Altbau-Dach neu: nur Dachfläche senkrecht von oben, keine Hauswand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py anker altbau_dach",
+       "erwartet": [
+        "KEINE Hauswand"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/stufe1/urls.json",
+       "enthaelt": [
+        "OBeCyJig8CeUGKkwpYCWT",
+        "altbau_dach_v1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Figur: Vorderansicht mit Gesicht direkt frontal",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/stufe1/urls.json",
+       "enthaelt": [
+        "Wf6Dc78BrOWyUeo7ywBiu",
+        "figur_v1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/stufe1/gesicht_vorher_nachher.png",
+       "erwartet": [
+        "gesicht"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gesichter direkt von vorn für Typen festhalten (Porträt-Regel)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "Vorderansicht und Porträt mit Gesicht direkt von vorn"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1351b",
+   "zeit": "12.11.2026, 13:51",
+   "wortlaut": "Echte Marken sind vorerst kein Problem, ist sogar cool für die kreative Atmosphäre",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Marken-Verbot aus den Bildaufträgen nehmen (vorerst); Personen- und Symbol-Verbot bleiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py anker figur",
+       "erwartet": [
+        "Keine echten Personen, keine verbotenen oder extremistischen Symbole."
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Als Entscheidung festhalten, mit Hinweis auf Veröffentlichung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "13:51 – Echte Marken vorerst erlaubt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1355",
+   "zeit": "2026-11-12 13:55",
+   "wortlaut": "Bildfehler, zweite halb durchsichtige Zigarette am Ohr irgendwie / Für den Charakter Editor: Beide Geschlechter, unterschiedliche Körperbauten/Formen, Eklig, weniger eklig usw. In unserem aktuellen Stil",
+   "anforderungen": [
+    {
+     "text": "Zweite Zigarette aus dem Figurenbild entfernen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/stufe1/urls.json",
+       "enthaelt": [
+        "sSNPfVYxtH1A6bC_tDHby",
+        "figur_v2"
+       ]
+      }
+     ],
+     "nr": 1
+    },
+    {
+     "text": "Charaktereditor-Vorgaben (beide Geschlechter, Körperbauten, Zustand eklig bis gepflegt, aktueller Stil) festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildplan.md",
+       "enthaelt": [
+        "Zustandsstufen von gepflegt über abgerissen bis eklig"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Charaktereditor: Geschlechter, Körperbau, Zustand"
+       ]
+      }
+     ],
+     "nr": 2
+    },
+    {
+     "text": "Charaktereditor-Bilder erzeugen",
+     "status": "offen",
+     "fehlt": "Stufe 6; Umfang (Zahl der Körperbauten/Zustandsstufen) noch zu klären",
+     "nr": 3
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1359",
+   "zeit": "2026-11-12 13:59",
+   "wortlaut": "Grundsätzlich: Accessoires wie kippe im Mund für Characterdesign ist frei wählbar, für den Charaktereditor müssen wir Templates ohne Accessoires generieren, falls der Dude mit der Kippe hier als NPC gedacht ist, passt das. Außer: NPCs bestehen auch aus Generationen des Editors. Muss aber nicht sein, wenn die NPCs unabhängig vom Editor gemacht werden, sind sie vielleicht eher unique? Es sollte aber alles einheitlich sein",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel festhalten: Editor-Vorlagen ohne Accessoires, Accessoires als eigene Teile",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Editor-Vorlagen ohne Accessoires"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage NPCs aus Editor oder unique beantworten, Einheitlichkeit sichern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "zwei Wege, ein Gerüst"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1405",
+   "zeit": "2026-11-12 14:05",
+   "wortlaut": "1. Yes 2. Yes, aber mit Bierbauch, Haarig sein oder nicht wäre auch witzig, 3 zustände reichen 3. Unterwäsche, Feinripp 4. Lets go",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten (Baukasten + Typen auf gleichen Grundkörpern, Körperbauten inkl. Bierbauch, Behaarung, 3 Zustände, Feinripp)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Bierbauch",
+        "Behaarung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe Grundkörper: Mann und Frau, je gepflegt und eklig (4 Bilder), ohne Accessoires, Feinripp",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/grundkoerper/urls.json",
+       "enthaelt": [
+        "mann_normal_gepflegt",
+        "frau_normal_gepflegt",
+        "mann_normal_eklig",
+        "frau_normal_eklig"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py grund frau",
+       "erwartet": [
+        "KEINE Accessoires",
+        "Feinripp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1410",
+   "zeit": "2026-11-12 14:10",
+   "wortlaut": "Mach, die Nase der Frau ist aber vollkommen übertrieben",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nase der Frau verkleinern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/grundkoerper/urls.json",
+       "enthaelt": [
+        "c2TnlD6Nw7F1yCDHtqthH",
+        "frau_normal_gepflegt_v1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py grund frau",
+       "erwartet": [
+        "normal große, gerade Nase"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Körperbauten erzeugen (dünn, normal, kräftig, dick, sehnig, Bierbauch; Mann und Frau)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/grundkoerper/urls.json",
+       "enthaelt": [
+        "mann_duenn_gepflegt",
+        "mann_normal_gepflegt",
+        "mann_sehnig_gepflegt",
+        "mann_kraeftig_gepflegt",
+        "mann_dick_gepflegt",
+        "mann_bierbauch_gepflegt",
+        "frau_duenn_gepflegt",
+        "frau_normal_gepflegt",
+        "frau_sehnig_gepflegt",
+        "frau_kraeftig_gepflegt",
+        "frau_dick_gepflegt",
+        "frau_bierbauch_gepflegt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/grundkoerper/uebersicht_mann.png art/probe/grundkoerper/uebersicht_frau.png",
+       "erwartet": [
+        "uebersicht_frau"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1415",
+   "zeit": "2026-11-12 14:15",
+   "wortlaut": "Bierbauch sieht eher aus wie schwanger, sieht super falsch aus / vor allem bei der frau",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bierbauch neu, nicht schwanger wirkend (vor allem Frau)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/grundkoerper/urls.json",
+       "enthaelt": [
+        "qjXgeT6Y-IbTEWycW9MxJ",
+        "55P0lQZoC_G_EF0KvjlUb",
+        "bierbauch_gepflegt_v1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py grund bau bierbauch x",
+       "erwartet": [
+        "NICHT schwanger"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1418",
+   "zeit": "2026-11-12 14:18",
+   "wortlaut": "Wir bekommen wir es hin, dass der Charakter Editor so divers ist wie möglich, sodass man die Menschen vom Charaktersheet hinbekommen kann?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Aufbau des Editors für maximale Vielfalt beantworten und festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/charaktereditor.md",
+       "enthaelt": [
+        "Ebenen statt fertiger Figuren",
+        "Hautton"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Abgleich mit den Figuren des Charaktersheets",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/charaktereditor.md",
+       "enthaelt": [
+        "Nachbau-Test",
+        "Kettenraucher",
+        "Punk"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1425",
+   "zeit": "2026-11-12 14:25",
+   "wortlaut": "1. Auf jeden Fall, halte dich an die Charaktersheets 2. Darf ruhig \"realistich grotesk im sinn von karrikatur\" werden, wie gesagt, charaktersheets 3. Plane alles ein, aber lass uns erste mal drei charakter presets machen aus den man mischen kann, nicht zu viel auf einmal. Erst system bauen. Noch nicht zu viele Köperbauten einbauen, nur vorbereiten, dami solche Dinge für später möglich sind",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Diversität wie im Charaktersheet festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/charaktereditor.md",
+       "enthaelt": [
+        "halte dich an die Charaktersheets",
+        "vietnamesisch"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Köpfe realistisch-grotesk wie Karikatur (Sheet)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/prompt.py teil",
+       "erwartet": [
+        "realistisch-grotesk im Sinn einer Karikatur"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Alles einplanen (Plan im Doc)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/charaktereditor.md",
+       "enthaelt": [
+        "Ebenen statt fertiger Figuren",
+        "Vorbereitet, nicht gebaut"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Drei Charakter-Presets, aus denen man mischen kann",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/editor/teile.json",
+       "enthaelt": [
+        "\"kettenraucher\"",
+        "\"dicke_frau\"",
+        "\"goldkette\""
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/editor/pruef/mischungen.png art/editor/pruef/presets.png",
+       "erwartet": [
+        "mischungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "System zuerst bauen (Werkzeug + Daten + Editor-Seite)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/editor_teile.py bauen",
+       "erwartet": [
+        "3 Körper, 9 Teile"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/editor_seite.py",
+       "erwartet": [
+        "editor-probe.html"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Weitere Körperbauten nur vorbereiten, nicht einbauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/editor/teile.json",
+       "enthaelt": [
+        "\"vorbereitet\"",
+        "passform_je_bau",
+        "ausgemergelt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1437",
+   "zeit": "2026-11-12 14:37",
+   "wortlaut": "beste stilvorlage : Uebersicht",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Festhalten, welche Übersicht die beste Stilvorlage ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "beste Stilvorlage ist `art/probe/art-direction/uebersicht.png`"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1444",
+   "zeit": "2026-11-12 14:44",
+   "wortlaut": "1. Die mit den 7 abgenommenen Art-Direction-Bildern 2. Passt erstmal 3. Ne passt erstmal, müssen langsam mal ins spiel reinkommen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stilvorlage festhalten: Übersicht der 7 Art-Direction-Bilder",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Die mit den 7 abgenommenen Art-Direction-Bildern"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "ZIP unverändert lassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "alte Karten-Stände werden weiter mitgepackt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Editor ruht; nächster Schritt ist der Einbau ins Spiel (festhalten und ansagen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Nächster Schritt ist der Einbau ins Spiel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1447",
+   "zeit": "2026-11-12 14:47",
+   "wortlaut": "Mach das, du kannst ruhig zur Not und damit das Beispiel gut ist noch ein paar Bilder generieren. 1. Einverstanden, das Kesselhaus wäre auch cool. 2. Der Raucher erstmal, ganz normal / 14:55: Generiere bitte auch gleich passende Stadtvisuals für die Oberflächen, Straßen auch z.b usw., für ein immersive Gefühl beim ersten testen / Autos auch / 14:56: Nicht Straßendetails eigentlich, eher die großen Texturen wie Straßen und Gehwege, ein paar Gebäude",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Probe-Straße im neuen Motor bauen (Straßenzug aus Karte 2, neue Bilder, eigene Datei)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/probe_strasse.py",
+       "erwartet": [
+        "dist/probe-strasse.html",
+        "'haeuser': 43"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Drei Sichten umschaltbar: oben, Third Person, Ego",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "Von oben",
+        "Third Person",
+        "Ego",
+        "kam.modus===2"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/sicht1_oben.png art/probe/strasse/pruef/sicht2_third.png art/probe/strasse/pruef/sicht3_ego.png",
+       "erwartet": [
+        "sicht3_ego"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ecke mit Altbau und Platte, Kesselhaus dabei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/probe-strasse.md",
+       "enthaelt": [
+        "270 m nördlich hinter dem Damm",
+        "Kesselhaus mit Zufahrt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_strasse.py",
+       "enthaelt": [
+        "kh_giebel",
+        "'platte'"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Spielfigur: der Raucher (Kettenraucher-Preset), ganz normal, läuft durch die Straße",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "figur('kettenraucher',sp.x,sp.z"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_strasse.py",
+       "enthaelt": [
+        "SPEC['presets'][nme]"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Bei Bedarf ein paar Bilder erzeugen, damit das Beispiel gut ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/strasse/urls.json",
+       "enthaelt": [
+        "kesselhaus",
+        "oben_kettenraucher",
+        "baeume"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Messwerte zur Leistung, altes Spiel unberührt",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/probe-strasse.md",
+       "enthaelt": [
+        "nicht belastbar gemessen",
+        "das alte Spiel (V55) ist unberührt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls dist/the-block.html",
+       "erwartet": [
+        "the-block.html"
+       ]
+      }
+     ],
+     "fehlt": "Bilder je Sekunde nur auf dem Rechner des Projektinhabers messbar (Testumgebung ohne Grafikkarte); Lastgrenzen noch nicht ausgelotet"
+    },
+    {
+     "nr": 7,
+     "text": "Große Texturen für Oberflächen (Straße, Gehweg), ein paar Gebäude",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/strasse/urls.json",
+       "enthaelt": [
+        "asphalt",
+        "gehweg",
+        "kopfstein",
+        "wiese",
+        "strasse_quer",
+        "altbau_fassade_3",
+        "altbau_fassade_4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Autos auch",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/strasse/urls.json",
+       "enthaelt": [
+        "auto_trabant",
+        "auto_benz",
+        "auto_barkas"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_strasse.py",
+       "enthaelt": [
+        "barkas=(S2 + 'auto_barkas.webp'"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1531",
+   "zeit": "2026-11-12 15:31",
+   "wortlaut": "Fresh! Paar Kleinigkeiten noch, aber fürs erste beeindruckend. 1. Bildrate super, keine Bedenken 2. Third Person Kamera ist zu weit hinten, diese sollte man aber auch bisschen einstellen können. Sie sollte näher, etwas versetzt nach rechts oder links sitzen (auch einstellbar), sowie bei vielen third person shooter (Schulterkamera) 3. Genau, das machen wir. Autotexturen sind noch komplett falsch \"gefaltet\"",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bildrate: Rückmeldung festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Bildrate des neuen Motors: abgenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Third Person als Schulterkamera: näher, seitlich versetzt (rechts/links), Abstand und Versatz einstellbar",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "k_abst",
+        "k_seite",
+        "tb_schulter",
+        "Schulter wechseln"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/schulter_steht.png art/probe/strasse/pruef/schulter_links.png",
+       "erwartet": [
+        "schulter_links"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gehbewegung für den Raucher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/probe_strasse.py",
+       "erwartet": [
+        "Gehphasen: {'v': 4, 's': 4, 'h': 4}"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "D.geh[",
+        "Math.floor(sp.phase)%4"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/gehen.png",
+       "erwartet": [
+        "gehen.png"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Autos richtig falten (Texturen sitzen falsch)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_strasse.py",
+       "enthaelt": [
+        "NPROF",
+        "AMASS"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/autos.png",
+       "erwartet": [
+        "autos.png"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1543",
+   "zeit": "2026-11-12 15:43",
+   "wortlaut": "Witzige Gameplay Design Idee: Man ist Raucher, und muss auch Rauchen um entspannt zu bleiben, wenn man lange nicht raucht bzw. die Drogen die man konsumiert nicht nimmt, gibts Probleme. Man kann aber wenn man will komplett sober werden und dann krasse Vorteile davon bekommen, aber das braucht aufwand und commitment, wie in Echt. Entweder man macht zwei Skilltrees, \"Gut\" und \"Schlecht\" und kann sich freiwillig in beide Richtungen entwickeln mit unique Gameplay mechanics für beide Trees oder so, da können wir noch designen, die Idee gefällt mir aber, was meinst? / Übrigens: Beim top down bild ist die zeichnung verbugged, der Dude ist halb invertiert, arme und füße falsche richtung",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Idee Sucht/Nüchternheit mit zwei Entwicklungsrichtungen festhalten und einschätzen (nichts bauen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ideen.md",
+       "enthaelt": [
+        "Sucht und Nüchternheit als zwei Wege"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Figur von oben: Arme und Füße zeigen in die falsche Richtung – korrigieren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/strasse/urls.json",
+       "enthaelt": [
+        "raucher_oben_v2",
+        "frau_oben_v1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/oben_richtung.png",
+       "erwartet": [
+        "oben_richtung"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1546",
+   "zeit": "2026-11-12 15:46",
+   "wortlaut": "Option am Start auswählen: Anfangscharakter entweder der Raucher oder der Typ mit Goldkette.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Auswahl am Start der Probe-Straße: Raucher oder Typ mit Goldkette als Spielfigur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "id=\"wahl\"",
+        "goldkette:['Der Typ mit Goldkette'",
+        "Q.get('wer')"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/wahl.png art/probe/strasse/pruef/wahl_goldkette.png",
+       "erwartet": [
+        "wahl_goldkette"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1605",
+   "zeit": "2026-11-12 16:05",
+   "wortlaut": "Der Raucher von oben sieht weird und gekrümmt aus, nicht so wie der Goldketten dude",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Raucher von oben neu: gerade Haltung wie beim Typ mit Goldkette",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/probe/strasse/urls.json",
+       "enthaelt": [
+        "raucher_oben_v3"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/strasse/pruef/oben_vergleich.png",
+       "erwartet": [
+        "oben_vergleich"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1607",
+   "zeit": "2026-11-12 16:07",
+   "wortlaut": "Können wir die bilder die fal generiert nicht automatisch in höchster Qualität sichern? Das wusste ich nicht. Das müssen wir schleunigst ändern, damit der neue festgelegte style nicht verloren geht. / 16:09: Du musst transparenter mit mir sein und mehr mitdenken von vorne rein um sowas von Anfang an zu vermeiden",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "fal-Bilder in höchster Qualität sichern",
+     "status": "erfüllt",
+     "fehlt": "Download vom Projektinhaber bestätigt (16:39: „Download ist fertig“); im Ordner lagen 492 Dateien, FEHLT.txt leer.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/originale.py",
+       "erwartet": [
+        "Originale gelistet"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "sh -n tools/originale-laden.sh && echo syntax-ok",
+       "erwartet": [
+        "syntax-ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Transparenter sein, Grenzen vorab sagen – als Arbeitsregel festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Grenzen und Risiken zuerst",
+        "Jedes fal-Bild wird als Original gesichert"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1620",
+   "zeit": "2026-11-12 16:20",
+   "wortlaut": "1. Wie? Kannst du das Script so schreiben, dass es direkt in diesen ordner runterläd den ich reingeladen habe. 2. Passt, die Frau brauchen wir erstmal nicht 3. Ja",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lade-Skript, das direkt in den verbundenen Ordner „Generierte Visuals“ lädt, dort ablegen und erklären",
+     "status": "erfüllt",
+     "fehlt": "Download vom Projektinhaber bestätigt (16:39: „Download ist fertig“); im Ordner lagen 492 Dateien, FEHLT.txt leer.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/originale.py && sh -n 'tools/Originale laden.command' && echo syntax-ok",
+       "erwartet": [
+        "Originale gelistet",
+        "syntax-ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Raucher von oben abgenommen, Frau vorerst nicht – festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Raucher von oben abgenommen; dicke Frau von oben vorerst nicht neu"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hintergrund-Test (etwa vier Bilder) an einer Figur, Sieger benennen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/hintergrund_test.py",
+       "erwartet": [
+        "vergleich.png",
+        "transparent"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildpipeline.md",
+       "enthaelt": [
+        "Transparent vom Modell",
+        "Sieger"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gliederpuppen-Probe mit dem Raucher von der Seite, im Vergleich zur gezeichneten Gehbewegung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/glieder.py",
+       "erwartet": [
+        "Teile: 7"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function puppe(",
+        "const GANG=",
+        "KeyG"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/glieder/vergleich_gehen.png",
+       "erwartet": [
+        "vergleich_gehen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1639",
+   "zeit": "2026-11-12 16:39",
+   "wortlaut": "Wow, viel besser, Das sieht schon nach Animation aus. Paar kleine Probleme, hab dir ein Video aufgenommen. Die Armtexturen glitchen teilweise in den Oberkörper von der Seite. Ansonsten ist es wirklich cool. Download ist fertig, erinnere mich bitte immer wieder daran die Bilder zu sichern, cool wäre es, wenn das Skript vor dem Download schnell checkt welche Files schon da sind. 2. Kein vergleich zu vorhin. Es ist flüssig und hochaufgelöst jetzt. 3. Ne, wenn erstmal System verbessern, bevor wir unnötig viel Zeit und Energie verlieren. Sobald das System steht, schauen wir weiter / 16:42: Ego Ansicht: Wie als hätte man dem Protagonisten eine Kamera an die Brust gesteckt, bzw etwas unter dem Hals. Daher auch die Perspektive in der Egosicht. Man sieht am oberen Bildschirm Rand noch leicht das Kinn des jeweiligen Protagonisten und die dazugehörigen Accessoires, wie die Kippe aus dem Mund hängen, die abbrennt und kürzer über Zeit, von der immer wieder Asche runter fällt wenn man sich bewegt ruckartig, oder schießt, oder mit dingen interagiert. (Wir machen jetzt erstmal mit den Raucher \"fertig\", dann haben wir ein Fundament … was meinst du dazu?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Arm verschwindet teilweise im Oberkörper (Video) – beheben",
+     "status": "teilweise",
+     "fehlt": "Ursache behoben (Lagen-Versatz), aber im Software-Renderer nicht nachprüfbar – braucht den Blick des Projektinhabers auf seiner Grafikkarte.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "nx*lage*.004"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Skript prüft vor dem Download, welche Dateien schon da sind",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/originale.py && sh -n 'tools/Originale laden.command' && grep -c 'MODUS=pruef' 'tools/Originale laden.command'",
+       "erwartet": [
+        "Originale gelistet",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Immer wieder ans Sichern der Bilder erinnern – als Regel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Ans Sichern erinnern"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gliederpuppe ist die Richtung; erst das System verbessern, dann weitere Figuren – festhalten und Plan vorlegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildpipeline.md",
+       "enthaelt": [
+        "Plan „System steht\"",
+        "Gliederpuppe ist die Richtung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Idee Brustkamera (Kinn, Kippe, Asche) festhalten und einschätzen; Reihenfolge „erst Raucher fertig“ festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ideen.md",
+       "enthaelt": [
+        "Ego-Sicht als Brustkamera"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Erst den Raucher „fertig“ machen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1651",
+   "zeit": "2026-11-12 16:51",
+   "wortlaut": "Bin mit allem einverstanden, hau rein. Mach die Charakterwahl am Anfang nochmal aus auch. Damit du gleich ein vollständiges Movement Set generierst für den Raucher: Man sollte später auch springen und klettern können, (wir haben doch Zäune und so in der Map, oder?) Bäume hochklettern zum Beispiel und sich drin verstecken und so wenn man gesucht wird und sowas in der Art. Über dinge drüber springen wäre auch cool, vor allem basierend auf die Körpereigenschaften. Wenn man über eine Bank, Zaun oder Mülleimer drüberspringen will und nicht fit genug ist, fliegt man auf die Fresse. / 16:52: Die mechaniken dafür bräuchten wir noch / 17:00: Fehler, Oberkörper von hinten aber Hose an der Hüfte von vorne (man sieht die Schlaufen für den hosenbund, daran erkennt man das gut) und die arme haben keine ansicht von hinten / 17:04: Von der Zigarette würde ich mehrere Versionen generieren, von frisch angezündet, dann stufen weise abgebrannter, mit einzelnen gemalten Frames fürs \"asche\" runter fallen, wo die Kippe dann auch kürzer wird, in den Momenten wo man mit Dingen interagiert, verstehst? Dann das später mit effekten versehen fürs glühen. Wenn mandie Kippe komplett mit code macht stört das die Ästhetik glaube ich. / 16:54: Die ganzen Dekos sowie Bäume und andere Sachen bekommen wir später schon auch drei Dimensional hin, oder",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Charakterwahl am Start aus",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/probe-strasse.md",
+       "enthaelt": [
+        "keine Charakterwahl mehr"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Raucher als Gliederpuppe von vorn und hinten",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/glieder.py",
+       "erwartet": [
+        "vorn Teile: 5",
+        "hinten Teile: 5"
+       ]
+      }
+     ],
+     "fehlt": "Vorn und hinten gebaut; eigene linke/rechte Arme mit Schultern fehlen (Bildauftrag vom Modell abgelehnt), ein Arm wird gespiegelt."
+    },
+    {
+     "nr": 3,
+     "text": "Bewegungs-Set: stehen, gehen, rennen, rauchen, springen, drüberspringen, klettern, hinfallen",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function puppeS(",
+        "function puppeV(",
+        "function sprungTaste()"
+       ]
+      }
+     ],
+     "fehlt": "Alle Bewegungen laufen von der Seite; von vorn/hinten fehlt Rauchen, Hinfallen zeigt immer die Seitenansicht. Ob es gut aussieht, braucht den Blick des Projektinhabers. Nachtrag 17:26: Mechaniken auf Wunsch wieder entfernt; es bleiben einfaches Springen und Klettern. Prüfung auf den neuen Stand gesetzt."
+    },
+    {
+     "nr": 4,
+     "text": "Mechaniken: springen, über Dinge springen abhängig von Körpereigenschaften (sonst auf die Fresse), Bäume hochklettern und verstecken",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function puppeS(",
+        "function puppeV(",
+        "function sprungTaste()"
+       ]
+      }
+     ],
+     "fehlt": "Springen, Drüberspringen/Sturz nach Fitness und Puste, Baumklettern gebaut und im Test durchgespielt; Verstecken ist nur ein Zustand (niemand sucht), Zäune gibt es in der Karte noch nicht. Nachtrag 17:26: Mechaniken auf Wunsch wieder entfernt; es bleiben einfaches Springen und Klettern. Prüfung auf den neuen Stand gesetzt."
+    },
+    {
+     "nr": 5,
+     "text": "Ego-Sicht als Brustkamera: Kinn, Kippe brennt ab, Asche fällt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function egoBild(",
+        "D.ego.hoehe"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/ego/pruef_ego.png art/probe/ego/kinn2.webp",
+       "erwartet": [
+        "kinn2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Frage beantworten: Zäune in der Karte?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/probe-strasse.md",
+       "enthaelt": [
+        "noch keine Zäune als eigene Objekte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Rückansicht korrigieren: Hose von hinten, Arm von hinten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/probe/glieder/raucher_hinten_v1.webp art/probe/glieder/raucher_hinten_v2_roh.webp",
+       "erwartet": [
+        "v2_roh"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Kippe als gezeichnete Stufen (frisch bis Stummel) und gezeichnete Asche-Einzelbilder statt Code; kürzer werden bei Interaktion",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/probe_strasse.py",
+       "erwartet": [
+        "Kippe: 7 Stufen, 4 Asche-Bilder"
+       ]
+      }
+     ],
+     "fehlt": "Sieben gezeichnete Stufen und vier Asche-Bilder eingebaut; Glühen und Rauch als Effekt fehlen noch (laut Auftrag später)."
+    },
+    {
+     "nr": 9,
+     "text": "Frage beantworten: Deko und Bäume später dreidimensional?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bildpipeline.md",
+       "enthaelt": [
+        "Dreidimensionale Deko"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1722",
+   "zeit": "2026-11-12 17:22",
+   "wortlaut": "Verstecken im Baum soll noch noch keine Mechanik sein, das ist zu früh eingebaut worden. Ich wollte lediglich Animationen für springen und klettern, zu denen man sorgälftig eine Mechanik baut. Bau bitte nichts ohne mich zu fragen / 17:22: Deaktiviere erstmal nur das hinfallen, und die Fitness Mechanik, die machen wir einzeln sorgfältig",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel: nichts bauen ohne Rückfrage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Nichts bauen ohne Rückfrage"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Hinfallen deaktivieren (nur abschalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "const MECH={sturz:false,fitness:false}",
+        "if(!MECH.sturz){sp.lvx=sp.lvz=0;return}"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Fitness-Mechanik deaktivieren (nur abschalten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "MECH.fitness?(D.koerper[wer]||{fit:.5}):{fit:.5}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1726",
+   "zeit": "2026-11-12 17:26",
+   "wortlaut": "Mach die Puste auch raus ich will nur springen und klettern drin haben, ganz rudimentär. ALLEs andere raus was du gemacht hast",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Puste raus",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'puste' tools/probe_motor.html || true",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Nur Springen und Klettern, ganz einfach; alle anderen eingebauten Mechaniken raus (Verstecken, Drüberspringen nach Höhe, Sturz, Fitness)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'versteckt\\|sprungH\\|MECH\\|sturz()' tools/probe_motor.html || true",
+       "erwartet": [
+        "0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function sprungTaste()",
+        "sp.vy=3.6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1734",
+   "zeit": "2026-11-12 17:34",
+   "wortlaut": "Check bitte durch, was für das zukunftsorientierte Arbeiten jetzt sinnvoll wäre. Ist 3d jetzt relevant um darauf aufbauen zu können? 2. nicht nur Zäune, sondern alles was dazu gehört zu einer normalen Stadt. 3. Ja 4. Definitiv Dann vielleicht erstmal ein Viertel komplett ausbauen und testen? Sag mir bitte kritisch was du darüber denkst und wie wir jetzt vorgehen sollten. Führe die wichtigen Checks durch und überprüfe und aktualisiere die Regeln. Wir müssen aus unseren Fehlern lernen, das ist die wichtigste Regel",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Checks durchführen (Quellen, Abnahme, Stand der Docs und Regeln)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py | tail -1",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Regeln überprüfen und aktualisieren; aus Fehlern lernen als wichtigste Regel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Fassung 3",
+        "Die wichtigste Regel: aus Fehlern lernen",
+        "## 8. Fehlerliste",
+        "Bauzettel"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "STAND UND REGELN, 12.11.2026, 17:45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kritische Einschätzung: 3D jetzt? Viertel komplett ausbauen? Vorgehen vorschlagen (nichts bauen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Einschätzung Claude, 17:45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Festhalten: alles, was zu einer normalen Stadt gehört (nicht nur Zäune); Autos ja; Spielbilder aus Originalen definitiv",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "nicht nur Zäune, sondern alles was dazu gehört zu einer normalen Stadt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1747",
+   "zeit": "2026-11-12 17:47",
+   "wortlaut": "Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig größere Aufgaben anfangen. Ich bin jetzt erst mal unterwegs. Denk aber bitte dran: keine große Arbeit verrichten, die später nur für Probleme sorgt. Wir müssen von dem nachbearbeiten und Flicken wegkommen. Das ist sehr sehr wichtig.",
+   "bauzettel": {
+    "okay": "allgemeines Okay 17:47 zur vorgeschlagenen Reihenfolge (17:45)",
+    "gebaut": [
+     "Pack-Werkzeug: nur gesperrte Karten-Stände in die ZIP (F13)",
+     "Lastprobe als Schalter in der Probe-Straße (misst, baut nichts Sichtbares um)",
+     "Gelände mit Höhe: Höhenraster der Karte als eine Quelle für Boden, Häuser, Dinge, Figur, Kamera",
+     "Stadt-Inventar und Objekt-Format als Entwurf zum Abstimmen (Doc, kein Bau)"
+    ],
+    "nicht": [
+     "keine neuen Bilder",
+     "keine Mechaniken (kein Fallen, kein Schaden, keine Fitness)",
+     "kein Viertel-Ausbau",
+     "kein Umbau der Autos (wartet auf das Objekt-Format)",
+     "Spielbilder aus den Originalen: wartet, bis das Objekt-Format abgestimmt ist"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Test nur ohne Grafikkarte: Bildrate und Tiefenfehler sieht nur der Projektinhaber",
+     "Die Probe bleibt eine Probe: Höhe wird als allgemeine Funktion gebaut, die der spätere Kachel-Aufbau wiederverwendet"
+    ],
+    "fertig": [
+     "Lastprobe liefert auf Knopfdruck eine Tabelle",
+     "Figur läuft sichtbar bergauf und bergab, nichts schwebt oder versinkt",
+     "Entwurf Inventar/Format liegt als Doc mit offenen Fragen vor"
+    ],
+    "fehlerliste": [
+     "F7",
+     "F8",
+     "F13",
+     "F14",
+     "F11"
+    ],
+    "geaendert": "18:00: Gelände nicht in die Probe nachgerüstet – der Probe-Bau ist Handarbeit für einen Ausschnitt, Höhe dort einzubauen wäre Flicken. Stattdessen im Entwurf weltaufbau.md als Teil des allgemeinen Kachel-Aufbaus eingeplant."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Selbständig weiterarbeiten nach der vorgeschlagenen Reihenfolge, ohne Arbeit, die später Nacharbeit erzeugt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "Warum nicht einfach die Probe-Straße ausbauen",
+        "Offene Entscheidungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Pack-Werkzeug: ZIP dauerhaft unter der Sendegrenze",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/pack.sh",
+       "enthaelt": [
+        "Nur gesperrte (abgenommene) Karten-Stände"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Lastprobe bereitstellen",
+     "status": "teilweise",
+     "fehlt": "Lastprobe ist eingebaut und läuft fehlerfrei durch; die Zahlen vom Rechner des Projektinhabers stehen aus.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/probe_motor.html",
+       "enthaelt": [
+        "function lastStart()",
+        "LSTUFEN",
+        "gl.finish()"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gelände mit Höhe in der Probe",
+     "status": "nicht möglich",
+     "fehlt": "Bewusst nicht gebaut: Höhe in die handgebaute Probe nachzurüsten wäre Nacharbeit auf Zeit. Steht als Teil des Kachel-Aufbaus im Entwurf weltaufbau.md und wartet auf die Entscheidung E1.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "## 4. Höhe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Stadt-Inventar und Objekt-Format als Entwurf",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "## 5. Objekt-Format",
+        "## 6. Stadt-Inventar",
+        "## 7. Wann ist ein Viertel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-1802",
+   "zeit": "2026-11-12 18:02",
+   "wortlaut": "(per Sprache, unterwegs) Gibt es andere Aufgaben, die du jetzt erledigen könntest, die eine Weile brauchen vielleicht? … Gern, das kannst du alles gerne machen. Ich würde mit den Studien anfangen, dass du gucken kannst, wie die Logik funktioniert, wo Zäune sein müssen, wo Zäune sind, wo Durchgänge sind. Schau bitte nochmal die ganzen Daten, die wir haben, durch und so, damit du anhand von GTA und dem Map ein gutes Beispiel hast. Wie es funktioniert und welche Bereiche zum Beispiel abgesperrt sein müssen, wo muss man auf dem Zaun stehen. Wo nicht, wo muss ein Durchgang sein, wo ist Dekoration, und sowas in der Art. / 18:02: Ja",
+   "bauzettel": {
+    "okay": "per Sprache und 18:02 „Ja“",
+    "gebaut": [
+     "Studie: Logik von Zäunen, Absperrungen, Durchgängen und Dekoration aus den GTA-Daten, den Studien und Karte 2 – als Doc mit Regeln, die der Kachel-Aufbau später aus der Karte ableitet"
+    ],
+    "nicht": [
+     "nichts im Spiel bauen",
+     "keine Zäune setzen",
+     "keine Mechanik (Klettern über Zäune) bauen – nur beschreiben"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "GTA-Daten nur lesen, nur Maße und Prinzipien, nichts ins Projekt"
+    ],
+    "fertig": [
+     "Doc mit Befunden (Zahlen), Regeln und offenen Fragen"
+    ],
+    "fehlerliste": [
+     "F2",
+     "F8",
+     "F11",
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Studien und alle vorhandenen Daten (GTA, Karte) zu Zäunen, Absperrungen, Durchgängen, Dekoration durchgehen und als Regeln festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/zaeune-durchgaenge.md",
+       "enthaelt": [
+        "## 2. Befunde aus den GTA-Daten",
+        "## 4. Was Karte 2 hergibt",
+        "## 5. Regelvorschlag",
+        "## 6. Offene Fragen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Spielbilder aus den Originalen neu schneiden",
+     "status": "offen",
+     "fehlt": "Zurückgestellt: hängt an Entscheidung E1 (Probe einfrieren?) und E5 (Bildgröße). Die Probe-Bilder jetzt neu zu schneiden wäre Arbeit an einem Stand, der vielleicht nicht weitergebaut wird."
+    },
+    {
+     "nr": 3,
+     "text": "Stil-Anker Platte (höchstens drei Bilder)",
+     "status": "offen",
+     "fehlt": "Nicht erzeugt: Objekt-Format (E3) und Bildgröße (E5) sind nicht entschieden, und die Regel verlangt vorher eine abgestimmte Bildbeschreibung. Beschreibung steht in der Antwort zur Freigabe."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-2018",
+   "zeit": "2026-11-12 20:18",
+   "wortlaut": "Dann sollten wir nicht nur auf GTA aufbauen, sonder die Logik und das System unseres Map-Designs verstehen. GTA ist die Inspiration, wir bauen ja trotzdem unser eigenes Spiel und müssen unsere eigene Welt immersiv aufbauen",
+   "bauzettel": {
+    "okay": "Doc-Arbeit, ohne Bauzettel erlaubt",
+    "gebaut": [
+     "Studie Zäune/Durchgänge neu gefasst (Fassung 2): geht von Karte 2, Kartenregeln, Geschichte und Bevölkerung aus; GTA nur noch Gegenprobe"
+    ],
+    "nicht": [
+     "nichts im Spiel bauen",
+     "keine Bilder"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Karte unterscheidet Grün nicht nach Art",
+     "Regeln sind Vorschlag, nicht entschieden"
+    ],
+    "fertig": [
+     "Doc Fassung 2 mit Abschnitt je Viertel"
+    ],
+    "fehlerliste": [
+     "F2",
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Logik und System des eigenen Karten-Designs als Grundlage der Studie",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/zaeune-durchgaenge.md",
+       "enthaelt": [
+        "## 2. Die Logik unserer Welt",
+        "## 3. Viertel für Viertel",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "GTA nur als Inspiration/Gegenprobe, nicht als Grundlage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/zaeune-durchgaenge.md",
+       "enthaelt": [
+        "## 7. Gegenprobe: Befunde aus den GTA-Daten"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-2325",
+   "zeit": "2026-11-12 23:25",
+   "wortlaut": "Nochmal kurz. kleiner Reset: Schmeiß alle artstyle Inspirationen raus die wir bis jetzt drin hatten. Hier ist das finale Design für alles was wir machen. Diese Desgins sind perfekt. Die Bilder kennst du schon, die haben wir generiert, aber ich habe sie nochmal in hoher Qualität reingepackt. Ich habe dir hier deshalb auch eine \"WORLD CREATION BIBLE\" die ich generiert habe, das war ursprünglich mal eine CLAUD.MD. Schau sie komplett und gründlich durch. Diese ist für das grundsätzliche World Design ein guter Leitfaden. Du kannst gerne noch ähnlich zu Hafenstädten recherchieren.",
+   "bauzettel": {
+    "okay": "Doc-Arbeit auf Anweisung",
+    "gebaut": [
+     "Stil neu gefasst (final)",
+     "Bible und Referenzbilder abgelegt",
+     "Abgleich Bible ↔ Stand mit erster Hafenstadt-Recherche"
+    ],
+    "nicht": [
+     "nichts im Spiel",
+     "keine Bilder",
+     "alte Vorlagen-Dateien nicht gelöscht",
+     "tools/prompt.py nicht geändert"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Recherche ist ein erster Durchgang",
+     "Karo, Strich-Stufen, Ost/West, Jahr sind offen"
+    ],
+    "fertig": [
+     "stil.md Fassung 2",
+     "Abgleich Fassung 2"
+    ],
+    "fehlerliste": [
+     "F2",
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Alle bisherigen Artstyle-Inspirationen raus; die neun Bilder sind das finale Design",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Fassung 2",
+        "## 3. Was nicht mehr gilt",
+        "art/stil/final/"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/vorbilder.md",
+       "enthaelt": [
+        "keine Spiele mehr als Stil-Vorbild"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bible komplett und gründlich durchsehen; Leitfaden für das World Design",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+       "enthaelt": [
+        "ABSCHLIESSENDE LEITIDEE"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction-abgleich.md",
+       "enthaelt": [
+        "## 2. Wo wir je Phase stehen",
+        "## 3. Wo Bible und Stand sich reiben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Recherche zu Hafenstädten (freigestellt)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/art-direction-abgleich.md",
+       "enthaelt": [
+        "## 4. Hafenstädte",
+        "### 4.5 Recherchebedarf"
+       ]
+      }
+     ],
+     "fehlt": "erster Durchgang mit vier Quellen; Recherchebedarf aufgelistet; Stralsund/Wismar, Treuhand, Straßenmöbel der 90er noch nicht recherchiert (freigestellte Aufgabe, wird mit den Viertel-Steckbriefen fortgesetzt)"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-2338",
+   "zeit": "2026-11-12 23:38",
+   "wortlaut": "1. Ja, der Block wird zur ostdeutschen Hafenstadt nach der Wende 2. 1996 ist gut 3. Es wäre cool wenn wir es schaffen den Karoblock beizubehalten, als wäre als auf einen Karoblock gemalt worden. 4. Echte Modelle als Vorlage, zeitgerecht 5. Was meinst du damit? 6. Gerne",
+   "bauzettel": {
+    "okay": "Punkt 6: „Gerne“",
+    "gebaut": [
+     "Steckbriefe der sieben Viertel nach den 13 Punkten der Bible (Doc)",
+     "Entscheidungen 1–4 eingetragen"
+    ],
+    "nicht": [
+     "nichts im Spiel",
+     "keine Bilder",
+     "Karte nicht geändert"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Punkte 7, 9–11 je Viertel sind Annahmen, nicht recherchiert",
+     "Karo-Papier nicht erprobt"
+    ],
+    "fertig": [
+     "viertel.md mit 7 Steckbriefen"
+    ],
+    "fehlerliste": [
+     "F2",
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen 1–4 festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Karoblock bleibt",
+        "echte Modelle als Vorlage"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Ost-Hafenstadt 1996"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage 5 erklären",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Strich nach Zustand"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Steckbrief je Viertel nach den 13 Punkten der Bible",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/viertel.md",
+       "enthaelt": [
+        "## 1. Platte",
+        "## 7. Hafenrand und Schlachthof",
+        "13. **Erkennungsmerkmale"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-12-2357",
+   "zeit": "2026-11-12 23:57",
+   "wortlaut": "passe die steckbriefe kurz an unsere story an, sodass sie darauf und auf den Kontext basieren.",
+   "bauzettel": {
+    "okay": "Doc-Arbeit",
+    "gebaut": [
+     "viertel.md Fassung 2"
+    ],
+    "nicht": [
+     "nichts im Spiel",
+     "keine Bilder"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Folgerungen sind mit [E] markiert und nicht entschieden"
+    ],
+    "fertig": [
+     "Punkt 14 je Viertel"
+    ],
+    "fehlerliste": [
+     "F2"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Steckbriefe an Story und Kontext anpassen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/viertel.md",
+       "enthaelt": [
+        "Fassung 2",
+        "Die Geschichte, um die sich alles dreht",
+        "14. **Rolle in der Geschichte:** **Der Baumarkt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0003",
+   "zeit": "2026-11-13 00:03",
+   "wortlaut": "1. Ja, man muss auch dann gleich mal zum Kesselhaus kommen, wie muss man selbst klarkommen 2. Streichen erstmal, raus damit. Kann man nachliefern. 3. Passt! 4. Was meinst du?",
+   "bauzettel": {
+    "okay": "Doc-Arbeit",
+    "gebaut": [
+     "Antworten eingetragen"
+    ],
+    "nicht": [
+     "nichts gebaut"
+    ],
+    "bilder": 0,
+    "grenzen": [],
+    "fertig": [
+     "Docs nachgezogen"
+    ],
+    "fehlerliste": [
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten 1–3 festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/geschichte.md",
+       "enthaelt": [
+        "selbst zum Kesselhaus kommen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil.md",
+       "enthaelt": [
+        "Strich nach Zustand gestrichen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage 4 beantworten: Empfehlung erstes Viertel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Platte zuerst"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0009",
+   "zeit": "2026-11-13 00:09",
+   "wortlaut": "Neue Regel: nicht voreilig, check yourself before you wreck yourself",
+   "bauzettel": {
+    "okay": "Regel-Doc",
+    "gebaut": [
+     "Arbeitsregeln 0a, F16"
+    ],
+    "nicht": [
+     "nichts gebaut"
+    ],
+    "bilder": 0,
+    "grenzen": [],
+    "fertig": [
+     "Regel steht"
+    ],
+    "fehlerliste": [
+     "F16"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel aufnehmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "## 0a. Nicht voreilig",
+        "| F16 |"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0014",
+   "zeit": "2026-11-13 00:14",
+   "wortlaut": "Gibt es etwas an der Kartenstruktur, was wir jetzt ändern sollten vor dem weitermachen? Davon hängt das mit dem Editor",
+   "bauzettel": {
+    "okay": "Frage, nur Prüfung",
+    "gebaut": [
+     "Prüfung der Kartenstruktur",
+     "Berichtigung der falschen Hinterhof-Aussage"
+    ],
+    "nicht": [
+     "Karte nicht geändert",
+     "Editor nicht ausgeführt (nur gelesen und `wo`/`liste`)"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "geprüft nur, was genannt ist"
+    ],
+    "fertig": [
+     "Antwort mit Geprüft/Nicht geprüft"
+    ],
+    "fehlerliste": [
+     "F16",
+     "F17"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten, geprüft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Kartenstruktur geprüft: kein Umbau nötig"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/zaeune-durchgaenge.md",
+       "enthaelt": [
+        "berichtigt 13.11."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0021",
+   "zeit": "2026-11-13 00:21",
+   "wortlaut": "1. bis jetzt nicht, wir müssen jetzt einfach die map mal aufbauen und mal spielen, dann kommt mehr. 2. mach einfach zwei / Check mal noch mal die stressprobe ab",
+   "bauzettel": {
+    "okay": "Prüfung und Doc",
+    "gebaut": [
+     "Lastprobe hier durchlaufen lassen",
+     "Entscheidung Hafenkneipe eingetragen"
+    ],
+    "nicht": [
+     "Karte nicht geändert (zweite Hafenkneipe erst mit der nächsten Kartenrunde)",
+     "Probe nicht geändert"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Zahlen aus dem Software-Renderer sagen nichts über echte Hardware"
+    ],
+    "fertig": [
+     "Lastprobe läuft durch, Bericht"
+    ],
+    "fehlerliste": [
+     "F16"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lastprobe noch einmal prüfen",
+     "status": "teilweise",
+     "fehlt": "Funktion geprüft (zehn Stufen, keine Fehler); echte Zahlen kann nur der Rechner des Projektinhabers liefern",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Lastprobe nachgeprüft"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zwei Hafenkneipen",
+     "status": "teilweise",
+     "fehlt": "entschieden und eingetragen; in die Karte kommt sie mit der nächsten Kartenrunde",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/viertel.md",
+       "enthaelt": [
+        "beide"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0029",
+   "zeit": "2026-11-13 00:29",
+   "wortlaut": "(Tabelle der Lastprobe vom Rechner des Projektinhabers, Apple M5, 3024 × 1808)",
+   "bauzettel": {
+    "okay": "Doc",
+    "gebaut": [
+     "Ergebnis eingetragen und eingeordnet"
+    ],
+    "nicht": [
+     "nichts gebaut"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "ein Rechner, eine Szene vervielfacht"
+    ],
+    "fertig": [
+     "Tabelle in weltaufbau.md"
+    ],
+    "fehlerliste": [
+     "F11",
+     "F16"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lastprobe-Ergebnis festhalten und einordnen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "Apple M5",
+        "Was das nicht sagt"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0034",
+   "zeit": "2026-11-13 00:34",
+   "wortlaut": "1. Mir ist ehrlich gesagt wichtiger, ein gutes Spiel zu designen erstmal. Optimisation ist relativ egal am Anfang, da es erstmal auf dem PC laufen soll. (Ipads haben auch m prozessoren.. von daher...) 2. Auf jeden fall",
+   "bauzettel": {
+    "okay": "2. „Auf jeden Fall“ (Doc-Arbeit)",
+    "gebaut": [
+     "weltaufbau.md Fassung 2"
+    ],
+    "nicht": [
+     "nichts gebaut",
+     "keine Bilder"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Aufwand des Rohbaus nicht geprüft",
+     "Bildgröße des Modells nicht geprüft"
+    ],
+    "fertig": [
+     "E1–E7 neu vorgelegt"
+    ],
+    "fehlerliste": [
+     "F14",
+     "F16",
+     "F17"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "weltaufbau.md an Stil, Ort, Jahr und Messung anpassen, E1–E7 neu vorlegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "Fassung 2",
+        "## 1. Rahmen",
+        "## 7. Asset-Katalog",
+        "| **E7** |",
+        "Apple M5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Design vor Optimierung festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Design vor Optimierung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ziel erstmal PC (iPads mit M-Prozessor als Möglichkeit) festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "Ziel ist der PC"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0043",
+   "zeit": "2026-11-13 00:43",
+   "wortlaut": "1. Bin mit allem einverstanden, aber das Kesselhaus sieht noch nicht ganz richtig aus und der Turm ist falsch platziert, ansonsten gut. 2. Ja",
+   "bauzettel": {
+    "okay": "2. „Ja“ = Bauzettel schreiben",
+    "gebaut": [
+     "Bauzettel Rohbau (Doc)",
+     "Kesselhaus nachgesehen"
+    ],
+    "nicht": [
+     "nichts gebaut",
+     "Karte nicht geändert"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Unterführungen nicht nachgesehen"
+    ],
+    "fertig": [
+     "Bauzettel liegt vor"
+    ],
+    "fehlerliste": [
+     "F8",
+     "F16",
+     "F17"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "E1–E7 als angenommen festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/weltaufbau.md",
+       "enthaelt": [
+        "am 13.11., 0:43 angenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus/Turm: Meldung aufnehmen",
+     "status": "teilweise",
+     "fehlt": "nachgesehen und Rückfrage gestellt; Korrektur braucht die Antwort des Projektinhabers (wo der Turm stehen soll, was am Haus nicht stimmt)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "Kesselhaus und Turm"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel für den Rohbau mit geprüftem Aufwand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "## 1. Was ich vorher nachgesehen habe",
+        "## 5. Grenzen und Risiken",
+        "## 6. Woran"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0049",
+   "zeit": "2026-11-13 00:49",
+   "wortlaut": "1. Ja 2. Ich dachte du hast bei fal das Kesselhaus nachzeichnen lassen von beiden Hauptseiten? und wichtig: hat jeder Laden/Geschäft ein eigenes dedicated Gebäude mit Design? Manchmal sind Kiosk Eingänge einfach an einer flachen wand eines Hauses dran, oder ist das nur Aussehen?",
+   "bauzettel": {
+    "okay": "13.11., 0:49: „1. Ja“ auf Bauzettel Rohbau, Lieferung 1a",
+    "gebaut": [
+     "Rohbau 1a: Boden mit Höhe, Flächen in Papierfarben, 1.294 Häuser als Körper, Kollision, Figur, drei Kameras, Start am Bahnhof, Entwickler-Hilfen, Messanzeige"
+    ],
+    "nicht": [
+     "keine Bilder",
+     "keine Bäume, Möbel, Zäune",
+     "kein Verkehr, keine Passanten, kein Fahren",
+     "keine Brücken/Unterführungen (1b)",
+     "Karte nicht geändert",
+     "Probe-Straße nicht geändert"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Stufen von 3 m an schrägen Straßen",
+     "Tests ohne Grafikkarte",
+     "Brücken hängen durch, Damm dicht (1b)"
+    ],
+    "fertig": [
+     "Abnahmepunkte 1–4 des Bauzettels geprüft",
+     "5 und 6 beim Projektinhaber"
+    ],
+    "fehlerliste": [
+     "F8",
+     "F16",
+     "F17",
+     "F13",
+     "F14"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Rohbau Lieferung 1a bauen (Bauzettel)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-rohbau.html",
+       "enthaelt": [
+        "THE BLOCK · Rohbau"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "## 9. Ergebnis Lieferung 1a"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "120 fps durchgehend"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage Kesselhaus: von beiden Hauptseiten gezeichnet?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "ein Blatt mit zwei geraden Ansichten liegt vor"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Frage Läden: eigenes Gebäude mit Design je Laden?",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "89 Läden"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0124",
+   "zeit": "2026-11-13 01:24",
+   "wortlaut": "1. Alles stabil, 120 fps durchgehend fast 90k dreiecke 2. So wie in echt, halte dich immer an die World bible 3.Ja, und die Metalltrpeppe am Rand fehlt noch obwohl sie gezeichnet wurde, wann kommt sowas? 4. Ja 5.yes / 4. ja / du musst erstmal auch keine zip mehr packen am ende",
+   "bauzettel": {
+    "okay": "13.11., 1:24: „5.yes“ auf Lieferung 1b",
+    "gebaut": [
+     "Fernbahn auf Gleishöhe mit Bahnbrücken",
+     "Hochbahn auf Stützen",
+     "fünf Straßenbrücken",
+     "Lauf-Regel für zwei Ebenen",
+     "zweiter Autolauf"
+    ],
+    "nicht": [
+     "keine Bilder",
+     "kein Geländer als Körper",
+     "Karte nicht geändert",
+     "kein Fahren"
+    ],
+    "bilder": 0,
+    "grenzen": [
+     "Gleishöhen gerechnet, nicht aus der Karte",
+     "Tests ohne Grafikkarte",
+     "Hochbahn über Häusern nicht geprüft"
+    ],
+    "fertig": [
+     "alle Fahrbahn-/Gehweg-/Brückenfelder frei",
+     "Autolauf Bahnhof→Tor und Bahnhof→Platte"
+    ],
+    "fehlerliste": [
+     "F16",
+     "F17",
+     "F19",
+     "F20"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Messwerte 1a zur Kenntnis nehmen und festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "120 fps durchgehend"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kioske/Läden so wie in echt, nach der World Bible",
+     "status": "teilweise",
+     "fehlt": "als Entscheidung festgehalten; Recherche und Umsetzung kommen mit dem Einkleiden",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "So wie in echt, halte dich immer an die World Bible"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Turm an die Rückseite; Frage: wann kommt die Metalltreppe",
+     "status": "teilweise",
+     "fehlt": "Frage beantwortet; Turm-Lage ist für die Kartenrunde vorgemerkt, Treppe kommt mit dem Einkleiden des Werks",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Die gezeichnete Außentreppe fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Pack-Werkzeug darf alte Stilvorlagen weglassen",
+     "status": "teilweise",
+     "fehlt": "erlaubt und festgehalten; nicht umgesetzt, weil vorerst keine ZIP gepackt wird",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "art/stil/vorlagen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Rohbau Lieferung 1b bauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-rohbau.html",
+       "enthaelt": [
+        "Lieferung 1a + 1b",
+        "bodenY"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rohbau.md",
+       "enthaelt": [
+        "## 10. Ergebnis Lieferung 1b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Rohbau 1b abgenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Vorerst keine ZIP mehr packen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "vorerst keine ZIP, nur die Spieldatei einzeln"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0204",
+   "zeit": "2026-11-13 02:04",
+   "wortlaut": "zuerst 2. währenddessen 1.? Kesselhaus form ist immernoch nicht ganz richtig, da ist obendrauf ein dreieckiges Dach noch",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zuerst die Kartenrunde",
+     "status": "teilweise",
+     "fehlt": "Bauzettel liegt vor; gebaut wird erst nach dem Okay",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kartenrunde1.md",
+       "enthaelt": [
+        "## 2. Was gebaut wird"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Währenddessen die Karo-Probe abstimmen",
+     "status": "teilweise",
+     "fehlt": "Bildbeschreibung liegt zur Abstimmung vor; generiert wird erst nach dem Okay",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kartenrunde1.md",
+       "enthaelt": [
+        "## 8. Karo-Probe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kesselhaus: Form stimmt nicht, dreieckiges Dach fehlt",
+     "status": "teilweise",
+     "fehlt": "nachgesehen und in den Bauzettel aufgenommen; nicht gebaut",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kartenrunde1.md",
+       "enthaelt": [
+        "flachem Satteldach"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-0216",
+   "zeit": "2026-11-13 02:16",
+   "wortlaut": "1. Ja, Kesselhaus kann ruhig viel größer werden, das Grundstück ist riesig 2. Glaube ja 3. Realistisch 4. ja",
+   "bauzettel": {
+    "okay": "13.11., 2:16 auf bauzettel-kartenrunde1.md",
+    "gebaut": [
+     "Entwurf 13: zweite Hafenkneipe, Kesselhaus aus mehreren Körpern",
+     "Rohbau: Sattel- und Pultdächer, Türme",
+     "Karo-Probe mit 2 fal-Bildern"
+    ],
+    "nicht": [
+     "keine weiteren Kartenänderungen",
+     "keine Außentreppe",
+     "keine Mechanik"
+    ],
+    "bilder": 2,
+    "grenzen": [
+     "Maße des Kesselhauses geschätzt",
+     "Zustand von 27 Gebäuden neu gewürfelt",
+     "Tests ohne Grafikkarte"
+    ],
+    "fertig": [
+     "Prüfer ohne Fehler",
+     "Rohbau-Tests bestanden",
+     "Vergleichsbilder liegen vor"
+    ],
+    "fehlerliste": [
+     "F16",
+     "F17",
+     "F20"
+    ]
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Kartenrunde 1 bauen; Kesselhaus darf viel größer werden",
+     "status": "teilweise",
+     "fehlt": "gebaut und geprüft als Entwurf 13; Abnahme durch den Projektinhaber und volle Verkehrsmessung stehen aus",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "presets/der-block-v82-entwurf13/karte/block.json",
+       "enthaelt": [
+        "Kesselhaus Flügel"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kartenrunde1.md",
+       "enthaelt": [
+        "## 9. Ergebnis"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Kesselhaus von vier Seiten neben den Fotos"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus-Form wie gelesen",
+     "status": "teilweise",
+     "fehlt": "so gebaut; „Glaube ja“ ist keine feste Bestätigung – Blick des Projektinhabers steht aus",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/kartenrunde1_kesselhaus_vergleich.png"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Dächer realistisch für alle Häuser",
+     "status": "teilweise",
+     "fehlt": "gebaut nach Regel je Bauart; Firstrichtung nur in Stichproben angesehen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "def dachform"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/welt/pruef/kartenrunde1_daecher.png"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Karo-Probe mit 2 Bildern",
+     "status": "teilweise",
+     "fehlt": "Probe liegt vor; die Entscheidung des Projektinhabers steht aus",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karoprobe.html",
+       "enthaelt": [
+        "Karo-Probe (Taste K)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/probe/karo/vergleich.png"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

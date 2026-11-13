@@ -1,0 +1,11 @@
+Anteile { smoke: '6%', laufen: '68%', look: '6%', talk: '18%', window: '2%' }
+Tempo laufender Passanten (Felder/s, Schnitt): 1.24  Spieler geht 3,7
+Polonaise-Leute im Bild (max): 0
+Szene { b: [ 314.82, 159.5 ], P: [ 316.62, 160.9 ], civ: 4, doing: 34 }
+34 155 wander/sit/2 wander/talk/4 wander/talk/3 wander/smoke/2
+7 43 wander/sit/2 wander/talk/4 wander/talk/3 wander/smoke/2
+7 43 wander/sit/2 wander/talk/4 wander/talk/3 wander/smoke/2
+4 44 wander/sit/2 wander/talk/4 wander/talk/3 wander/smoke/2
+4 50 wander/sit/2 wander/talk/4 wander/talk/3 wander/smoke/2
+im Bild: sit,smoke,talk,talk,look
+no errors

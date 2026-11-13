@@ -1,0 +1,20 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "12.11.2026, 13:22",
+ "groesse": "1536 × 1024, quality high",
+ "prompts": "docs/plan/art-direction/prompts_wortlaut.json (IMAGE_PROMPTS.md wörtlich + Negativvorgaben)",
+ "vorlagen": [
+  "https://v3b.fal.media/files/b/0ab22b23/wgjKGZbJq49t9WD31TSuS_vorlage_02_typen.webp",
+  "https://v3b.fal.media/files/b/0ab22b2f/m1cIatiUljV-JFlUeKnC8_vorlage_03_welt.webp",
+  "https://v3b.fal.media/files/b/0ab1b313/Hz7ocftgS1GMZORpWUSqf_LchmSijm.png (Hand mit Joint = Referenzbild 01)"
+ ],
+ "bilder": {
+  "p1_npcs": "https://v3b.fal.media/files/b/0ab22b35/NdtL0J_pIcd_485iY1wxz_5YvJAL66.png",
+  "p2_kleinstadt": "https://v3b.fal.media/files/b/0ab22b35/K4obJIv83Qo8GLvNNrReQ_Ecfy5gRw.png",
+  "p3_hinterhof": "https://v3b.fal.media/files/b/0ab22b35/4b9TOwgBtRBaFox4nRsCu_0s1JgIAk.png",
+  "p4_kiosk": "https://v3b.fal.media/files/b/0ab22b35/eKrAvzQa2lY6YrR8ispw-_MdQORB7P.png",
+  "p5_fahrzeuge": "https://v3b.fal.media/files/b/0ab22b36/L3RB5DOot92Z0sV7YohKc_qL4449Bi.png",
+  "p6_grossup": "https://v3b.fal.media/files/b/0ab22b36/5IWQkkUGxQrZBtm_aL7-s_wjNgd71K.png",
+  "p7_topdown": "https://v3b.fal.media/files/b/0ab22b36/Sf0wmn2HlySsQ2lWCl6fV_0FxThh9Y.png"
+ }
+}

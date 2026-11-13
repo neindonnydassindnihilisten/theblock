@@ -1,0 +1,28 @@
+perf { stepMs: 4.91, frameMs: 32.32, cars: 43, peds: 97 }
+{ phones: 9, shops: 72, picks: 3086, blocks: 217, hefte: 26 }
+wanted {
+  w: 0,
+  heat: 0,
+  copCars: 0,
+  tanks: 0,
+  cops: 0,
+  hp: 100,
+  dying: 0,
+  lives: 2
+}
+wanted2 { w: 0, hp: 100, dying: 0, lives: 9, paused: false }
+{ name: 'Hinterhof 7', tagging: false, cur: 'Hinterhof 7' }
+owned 1
+war { wave: 2, waves: 2, phase: 'tag', n: 0 }
+nach krieg { owned: 2, war: false, tag: false, money: 3200 }
+kurier 2 {"i":0,"tgt":true,"timer":null}
+klau 3 {"i":0,"tgt":true,"timer":null}
+ziel 1 {"i":0,"tgt":true,"timer":null}
+aufraeumen 1 {"i":0,"tgt":true,"timer":null}
+bombe 3 {"i":0,"tgt":true,"timer":null}
+konvoi 1 {"i":0,"tgt":true,"timer":98.90000000000006}
+taxi 3 {"i":0,"tgt":true,"timer":null}
+rennen 5 {"i":0,"tgt":true,"timer":null}
+tags 3 {"i":0,"tgt":true,"timer":60.63046521357843}
+schutz 1 {"ended":true}
+no errors

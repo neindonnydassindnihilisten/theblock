@@ -1,0 +1,6 @@
+offen: true | Reiter: Waffen/Währung/Sammlung/Stand
+Währung: Kohle=¤5.000 | Lose Scheine=¤1.800 | Kassetten=7× | Schallplatten=3× | CDs=2× | Tauschwert gesamt=72
+Sammlung Zeilen: 7
+Stand: Eigene Blöcke, Ruf, Kombi, Leben, Fahndung, Eigene Autos, Eigene Immobilien, Geschaffte Dinger, Uhrzeit, Respekt Kings, Respekt Dogs, Respekt Bombers
+Waffe pistole -> faust | Q schließt: true
+keine Fehler

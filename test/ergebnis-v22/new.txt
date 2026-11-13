@@ -1,0 +1,22 @@
+boot ms 1177
+{
+  stepMs: 1.01,
+  frameMs: 8.04,
+  cars: 31,
+  peds: 91,
+  blocks: 217,
+  own: [ 15, 22, 24, 156 ],
+  shops: 72
+}
+swim30 { hp: 100, swim: 30, dying: 0 }
+swim50 { hp: 61, swim: 50.5 }
+gang { n: 5 }
+drop { dead: true, drops: 0, inv: { faust: 1, pistole: 24, mp: 40 } }
+way { x: 211.7432272893813, y: 203.91440909646045 }
+closed { modal: false, paused: false }
+{ k: 'beat', none: true }
+{ k: 'snatch', none: true }
+{ k: 'crash', n: 1 }
+{ k: 'deal', none: true }
+szenen { n: 0, t: 8.7 }
+no errors

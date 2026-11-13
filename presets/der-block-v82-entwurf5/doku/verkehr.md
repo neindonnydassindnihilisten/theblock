@@ -1,0 +1,104 @@
+# THE BLOCK – Verkehr: Regeln und Aufbau (Fassung 3, 12.11.2026)
+
+Ersetzt Fassung 2 vollständig. Neu: **Verkehr 2** hat begonnen (Entscheidung des Projektinhabers vom 12.11., 1:51: „Fang schon mal direkt mit dem neuen Verkehr an"). Die Regeln 1–20 gelten weiter; 21–27 kommen aus den Messungen vom 12.11. dazu. Zum Netz selbst siehe `the-block-strassenbau.md` (S1–S22, N1).
+
+Auftrag des Projektinhabers: „ein komplett neues, realistisches, reaktives Verkehrssystem", Vorbild GTA 2 (Code des Nachbaus) und moderne Verkehrssimulationen; vorher Regeln festlegen, damit Fehler gar nicht erst entstehen.
+
+## Woher die Regeln kommen
+- **GTA 2** (Nachbau `CriminalRETeam/gta2_re`, `CarAI.cpp`): Autos folgen Fahrpfeilen, planen die Abbiegung vor der nächsten Kreuzung (`PlanTurnAtNextJunction`), tasten jede Runde den Weg vor sich ab (`ScanAheadForObstacles`, `CheckRoadAhead`) und reagieren je nach Hindernis: Auto, Fußgänger, Gegenstand (`ReactToNearbyCar/Ped/Object`) – bremsen, auskuppeln, hupen. Einsatzfahrzeuge haben Vorrang. Wer von der Straße abkommt, sucht sie wieder (`seeking_road`), wer zu lange feststeckt, gilt als liegengeblieben. Zähler für „steht schon lange" und „weiche diesem Auto aus".
+- **Intelligent Driver Model** (Treiber, Hennecke, Helbing 2000): eine Formel für Gas und Bremse aus eigenem Tempo, Abstand und Annäherung an den Vordermann. Kein Auffahren, keine Ruckelei.
+- **SUMO** (DLR): Kreuzungen haben eigene Spuren je Abbiegung; für jede Spur steht fest, welche anderen ihr in die Quere kommen („Feinde") und wer Vorfahrt hat. Niemand fährt in eine Kreuzung, aus der er nicht wieder herauskommt („keep clear"). Kurventempo aus dem Radius. Ungeduld wächst mit der Wartezeit.
+- **CARLA Traffic Manager**: Autos außerhalb des Geschehens laufen vereinfacht auf Schienen, in der Nähe mit echter Physik; neue Autos entstehen nur außerhalb der Sicht.
+
+Wir übernehmen Prinzipien, keinen Code.
+
+## Die Regeln (so gebaut, dass die alten Fehler nicht mehr möglich sind)
+1. **Jede Spur ist eine Linie, jede Abbiegung auch.** Über die Kreuzung führt für jede erlaubte Richtung ein eigener Bogen. Es gibt keine geraden Sprünge mehr – damit kein Eckenschneiden, kein Gehweg, keine Gegenspur.
+2. **Autos fahren auf der Linie, nicht ungefähr in ihre Richtung.** Ungestört liegt ein Auto exakt auf seiner Spur. Erst wenn es gestört wird (gerammt, weggeschoben, Fahrer in Panik), übernimmt die Fahrphysik; danach sucht es seine Spur wieder.
+3. **Abstand nach Formel** (IDM): Wunschabstand = Mindestabstand + Tempo × Zeitlücke + Zuschlag beim Auffahren. Gilt für Vordermann, Haltelinie, Fußgänger, Wracks, den Spieler.
+4. **Kurventempo aus dem Radius**, rechtzeitig vorher gebremst.
+5. **Vorfahrt steht vorher fest:** Ampel vor allem anderen; sonst größere Straße vor kleinerer; bei gleichem Rang rechts vor links; Linksabbieger warten auf Gegenverkehr.
+6. **Lücke prüfen:** Einfahren nur, wenn kein Auto mit Vorfahrt den eigenen Weg erreicht, bevor man ihn geräumt hat – und niemand, der schon in der Kreuzung ist, im Weg steht.
+7. **Kreuzung freihalten:** Einfahren nur, wenn dahinter Platz ist.
+8. **Keine Blockade für immer:** Wer lange wartet, nimmt kleinere Lücken; stehen alle, fährt einer.
+9. **Reaktiv:** bremsen für Fußgänger, hupen, stehenden Hindernissen ausweichen (auch über die Gegenspur, wenn frei), für Blaulicht rechts ranfahren, blinken, Bremslicht.
+10. **Geparkte Autos stehen am Bordstein**, nicht in der Spur, und nicht nahe an Kreuzungen.
+11. **Neue Autos erscheinen nur außerhalb des Bildes.**
+12. **Messen statt glauben:** `node test/verkehr-diag.cjs` zählt Gehweg, Gegenspur, Zusammenstöße, Stillstand, Auftauchen – vor und nach jeder Änderung.
+
+Beim Testen dazugekommen:
+
+13. **Haltelinien dürfen sich nicht berühren:** Treffen zwei Straßen spitz aufeinander, werden beide Spuren weiter vor der Kreuzung gekappt.
+14. **Stummelspuren** (kürzer als ein Auto) zwischen zwei dicht liegenden Kreuzungen gehören zur Kreuzung: dort bleibt keiner stehen, ihre Ampel zählt nicht.
+15. **Freie Fahrt verfällt**, wenn das Auto trotzdem 2,5 s steht. In der Kreuzung hält der, der später freie Fahrt bekam.
+16. **Am Kartenrand** verlassen Autos die Stadt, statt zu wenden.
+17. **Unfälle räumen sich:** Nach dem Streit steigen die Fahrer wieder ein. Ein Wrack ohne Fahrer, an dem keiner vorbeikommt, verschwindet (außer Sicht sofort, im Bild nach 26 s). Autos, die der Spieler gefahren hat, bleiben.
+18. **Letzter Ausweg:** Wer länger als 45 s steht und nicht gesehen wird, verschwindet.
+
+19. **Durchfahrten sind wirklich frei:** Kein Damm, kein Haus, keine Stütze auf einer Spur (Kartenregel S12b); jede Durchfahrt wird im Test durchfahren.
+20. **Taxi kürzt nicht vorschnell ab** (V78): Abweichen vom Netz nur als letzter Ausweg.
+
+Aus den Messungen vom 12.11. (alter Verkehr auf Karte 2, erster Lauf von Verkehr 2):
+
+21. **Die Karte regelt, das Spiel rät nicht.** Spuren, Abbiegespuren, Bögen, Vorfahrt, Ampeln und Phasen stehen im Spurnetz der Karte. (Das alte Spiel setzte sich selbst 88 Ampeln, auch an Wohnstraßen.)
+22. **Linksabbieger blockieren keine Geradeausspur:** An Ampeln haben Hauptstraßen entweder 2 + 2 Spuren oder eine Abbiegespur links (36 m). Linksabbieger haben eine eigene Phase und dürfen im Hauptgrün fahren, wenn die Lücke reicht.
+23. **Lücken werden mit echter Anfahrzeit gerechnet.** Wer aus dem Stand losfährt, braucht länger über die Kreuzung als einer, der rollt. (Mit geschätztem Dauertempo gab es Zusammenstöße.)
+24. **Stehen mehrere voreinander, fährt, wer am längsten wartet.** Der Stau-Löser greift nur, wenn wirklich alle stehen, nie gegen ein fahrendes Auto mit Vorfahrt.
+25. **Je Rechenschritt bekommt an einem Schnittpunkt nur einer die Einfahrt.**
+26. **Fahrten haben Anfang und Ende.** Autos parken aus, fahren 450 m bis 2 km und parken ein; nur ein Teil kommt am Kartenrand herein. Endloses Herumfahren staut die großen Straßen zu.
+27. **Alles Entfernte wird gezählt.** Der „letzte Ausweg" (Regel 18) versteckt Staus; jede Messung wertet aus, wo und warum Autos entfernt wurden oder lange stehen.
+
+## Aufbau
+
+### Alter Verkehr (im Spiel V82)
+`src/51-verkehr.js` (`Verkehr`). Bleibt, bis Verkehr 2 ihn ablöst. Liest auf Karte 2 die Regelung der Knoten und die Grünzeiten aus der Karte (`netz.regeln_gelten`). Versuch gegen das „Schwimmen" der NPC-Autos nur mit `?neuweich`.
+
+### Verkehr 2 (im Bau, noch nicht im Spiel)
+| Teil | Datei | Stand |
+|---|---|---|
+| **Spurnetz der Karte** | `tools/spurnetz.py` → `art/karte2/spurnetz.json`, Bild `spurnetz.png` | steht: 712 Richtungen, 832 Spuren, 1.743 Bögen, 14 Abbiegespuren, 25 Ampeln mit Phasen; Prüfregeln V1–V8 ohne Fehler |
+| **Rechenkern ferne Stufe** (Schiene) | `src/v2/verkehr2.js` | läuft ohne Bild und ohne Spiel, im Browser und in Node; fester Zufall (wiederholbar) |
+| **Messung** | `test/verkehr2-mess.cjs`, `test/verkehr2-knoten.cjs` | 10 Minuten ganze Stadt in 5 bis 12 Sekunden |
+| Nahe Stufe (Fahrphysik), Übergabe fern ↔ nah | – | offen (braucht den neuen Motor) |
+| Belegung je Zone, Aufträge und Fahrstil, Parken, Fußgänger, Fahrräder, Bus, Taxi | – | offen |
+
+**Das Spurnetz** (Einheiten: Felder und Sekunden):
+- `richtungen`: je Kante zwei (Einbahn: eine), mit Linie, Höhenprofil, Tempo und ihren Spuren. Spurbreite 1 Feld (3 m). Hauptstraßen 2 + 2 (Achse, Magistrale, Kaistraße, Wallstraße, Ring) oder 1 + 1 mit Abbiegespur an Ampeln.
+- Je Spur steht, wohin sie darf (links, geradeaus, rechts): innen links, außen rechts, geradeaus bei ein oder zwei Spuren immer (Studie R8).
+- `boegen`: je erlaubter Bewegung eine eigene Linie über die Kreuzung, mit Radius und Höchsttempo (Querbeschleunigung 2,4 m/s²), ihren **Feinden** (welche Bögen sie kreuzt, an welcher Stelle) und wem sie **weicht**.
+- `knoten`: Regelung; an Ampeln die **Phasen** (Grün je Achse, eigene Phase für Linksabbieger, Räumen, Fußgänger) mit Umlauf und Versatz an einer gemeinsamen Stadtuhr.
+- Prüfregeln: V1 jede Spur hat einen Bogen; V2 in jede Spur führt einer; V3 von jeder Einfahrt überallhin und von überall hinaus; V4 kein Bogen enger als 4,5 m; V5 jeder Konflikt ohne Ampel hat eine Vorfahrt; V6 an Ampeln hat jeder Bogen Grün, kreuzende nur zusammen, wenn einer weicht; V7 Abbiegespur mindestens 18 m; V8 keine Richtung kürzer als 4 Felder.
+
+**Der Rechenkern:** Abbiegung beim Einfahren in eine Strecke planen und die passende Spur suchen (GTA 2); Abstand nach Formel (IDM); vor dem Bogen prüfen: Ampel, Platz dahinter, niemand in der Kreuzung im Weg, Lücke zu allen mit Vorfahrt; Ungeduld und Stau-Löser; Spurwechsel nur mit Lücke, die kürzere Schlange nehmen; Fahrten mit Ausparken und Einparken.
+
+## Stand, gemessen
+
+### Alter Verkehr
+- V76 bis V80 auf Karte 1: siehe Fassung 2 (Gehweg 0,1 %, keine Dauerblockade, Durchfahrten frei).
+- 12.11. auf Karte 2: keine Zusammenstöße, aber **nicht bestanden**: in 10 Minuten je Messstelle bis zu 297 Autos entfernt, weil sie über 45 s warteten (Karte 1: 0 bis 121; schwankt stark). Ursachen: zu viele Ampeln (behoben: 22 statt 88), Linksabbieger auf der einzigen Spur, kurze Knotenabstände an Hauptstraßen.
+- „Schwimmen" der NPC-Autos: Ausweichen vor Fußgängern, 4 bis 5 Bögen je Auto und Minute, bis 4 m weit.
+
+### Verkehr 2, erster Lauf (12.11., ganze Karte 2, 10 Minuten, je drei Läufe)
+| Autos je Spur-Kilometer | Autos | steht | wartet über 2 Minuten | Zusammenstöße |
+|---|---|---|---|---|
+| 8 (leicht, etwa GTA-Dichte) | 628 | 22 % | 20 bis 50 | 0 |
+| 14 | 1.099 | 37 bis 39 % | 207 bis 269 | 0 |
+| 20 (dicht) | 1.571 | 47 bis 51 % | 452 bis 665 | 0 bis 2 |
+
+- Die Messlatte („Zähler für alles Dumme ist null") ist **noch nicht erreicht**: Zusammenstöße sind bei leichter und mittlerer Dichte null, aber Autos warten zu lange.
+- Wo gestanden wird (leichte Dichte): 62 % vor Ampeln (Rot und Schlange dahinter), 28 % an Einmündungen mit Vorfahrt, der Rest an Kreuzungen rechts vor links.
+- Ausprobiert ohne klaren Gewinn: Grünzeiten kürzer oder länger, ohne Fußgängerphase, alle Hauptstraßen 2 + 2. Geholfen haben: Vorfahrt für Durchgangsstraßen statt rechts vor links, Abbiegespuren, Spurwahl nach Schlangenlänge, Fahrten mit Anfang und Ende.
+- Kleine Zahl „Auffahren" (17 bis 46 Rechenschritte mit zu kleinem Abstand je Lauf): noch nicht untersucht.
+
+## Als Nächstes (Reihenfolge)
+1. Lange Wartezeiten: Nachfrage aus den Zonen statt Zufall (Belegung je Zonenart und Tageszeit), Ampeln entlang einer Achse abstimmen (grüne Welle), Einmündungen direkt neben Ampeln prüfen (rechts rein, rechts raus).
+2. Einbahnstraßen (S19 verlangt 15 bis 25 %; heute 0 %), mit Prüfung, dass alles erreichbar bleibt.
+3. Auffahren und die seltenen Zusammenstöße bei dichter Belegung klären.
+4. Bild zum Zuschauen (Autos als Punkte auf dem Spurbild), damit der Projektinhaber den Verkehr laufen sieht.
+5. Höhe: Steigung wirkt auf Tempo und Bremsweg; 5-m-Regel für Brücken (Studie R1).
+6. Fußgänger an Übergängen, Fußgängerphase nach Bedarf.
+7. Nahe Stufe mit Fahrphysik und Übergabe (mit dem neuen Motor); Aufträge und Fahrstil (Taxi, Bus, Lieferwagen, Polizei); Parken am Bordstein und auf Stellplätzen.
+
+## Offen (Fragen)
+- Welche Dichte soll sich „normal" anfühlen? Vorschlag: 8 Autos je Spur-Kilometer am Tag, weniger in der Nacht, mehr auf der Meile am Abend.
+- Einbahnstraßen: Wo passen sie zum Viertel (alter Kern, Altbau-Raster)?

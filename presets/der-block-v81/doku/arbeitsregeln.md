@@ -1,0 +1,46 @@
+# THE BLOCK – Arbeitsregeln (Stand 11.11.2026, 23:20)
+
+Die Regeln, nach denen am Projekt gearbeitet wird. Stehen auch in `CLAUDE.md` Abschnitt 2; hier liegen sie getrennt, damit sie nicht in der Chronik untergehen. Bei Widerspruch gilt die Entscheidungsliste (`the-block-entscheidungen.md`).
+
+## 1. Umgang
+- Antworten auf Deutsch und knapp. **Fachbegriffe sind erlaubt** (23:12: „Du kannst ruhig Fachjargon benutzen"); keine Umschreibungen mehr nötig. Fertige Arbeit als Bild zeigen.
+- **Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann** (Entscheidungen, Material, eigenes Testen). Unklare oder zu große Aufträge offen ansprechen. („Kritisiere gerne meine Prompts.")
+- Bei Design, Sprüchen, Slang, Namen und Stimmung **immer fragen**. Namen sind vorerst **Platzhalter** und als solche zu kennzeichnen.
+- Auf Claude Fable hinweisen, wenn eine Aufgabe schwere Denkarbeit am Stück braucht.
+- Nichts als geprüft ausgeben, was nicht geprüft ist. (Anlass: Bahndamm quer über der Straße, V79.)
+
+## 2. Reihenfolge
+- **Erst der Verbindungsplan, dann bauen.** Zu jeder Verbindung gehört eine Regel, was nie passieren darf, und ein Test. Für die neue Karte gilt `the-block-verbindungen-karte2.md`; Abschnitt 9.0 dort regelt die Rangfolge aller Karten-Dokumente.
+- **Erst Architektur und Maße, dann generieren.** **Erst die frische Karte, dann Bilder.**
+- **Karten entstehen nur aus Generator + Prüfer + Verkehrssimulation.** Dem Projektinhaber zuerst Pläne zeigen, Abnahme abwarten.
+- Alle gesammelten Werkzeuge und Erkenntnisse benutzen (Studie R1–R40, Messwerte, Stadtbau-Regeln, Bevölkerungsplan).
+- **Regel-Docs werden neu gefasst, nicht überschrieben** (23:22: „wir müssen sauber arbeiten"). Ändert eine Entscheidung ein Doc, wird das Doc selbst aktualisiert; keine Tabellen, die ältere Docs punktuell außer Kraft setzen. Vor jedem Bauschritt prüfen, ob alle Docs, auf die er sich stützt, auf Stand sind.
+- **Jede erzeugte Karte wird als Preset gesichert** (`python3 tools/preset.py save <name> -m "Notiz"`), bevor die nächste erzeugt wird. Abgenommene Karten werden gesperrt (`lock`). Ein Preset enthält Karte, Pläne, Prüfbericht und den Stand von Generator und Prüfer, mit Prüfsummen. Bilder und Tests nennen das Preset, zu dem sie gehören.
+- **Höhe gehört in den Generator**, nicht in einen späteren Schritt.
+
+## 3. Bauen
+- **Neu bauen statt flicken**, vorher ansagen, was neu gebaut wird und was wegfällt. Erkennungszeichen: Ein Fehler hält nur noch durch Sonderregeln, und jede Reparatur erzeugt den nächsten.
+- **Entfernen nur nach Rückfrage.** Aussehen ändern nur mit ausdrücklichem Okay. (Freigegeben zum Rausnehmen mit dem neuen Motor: alte Stadt, Kiez-Probe, Level-Editor.)
+- **Tests laufen selbständig**, soweit sie eine Änderung prüfen; kein ganzer Testlauf aus Gewohnheit.
+- Nach jedem Bauschritt: ZIP **und** die Spieldatei `THE_BLOCK_Vxx.html` einzeln.
+- **Nichts geht online.** Das Artifact bleibt auf V55.
+
+## 4. Bilder
+- **Vor jedem Generieren (fal) fragen.** Erst als Probe zeigen, dann einbauen.
+- Stilvorlagen sind nur noch Bild A und die Bilder im Stil der Hände (`art/stil/vorlagenblatt.png`). Leitbild: `the-block-stil.md`. Kein Metall- oder Chrom-Look.
+- Keine echten Personen, keine echten Marken- oder Teamlogos. Vorbilder (NBA Street, Def Jam, GTA) sind Richtung, nichts wird nachgezeichnet.
+- **Fremde Zeichnungen und Spielbilder gehen nicht als Vorlage an den Generator**, nur als Beschreibung.
+- **Eigene Fotos des Projektinhabers dürfen als Vorlage dienen** (`art/stil/orte/*-eigen.png`).
+- **Ausnahme Kesselhaus (23:04):** Für interne Entwürfe dürfen auch die fremden Fotos Vorlage sein; vor einer Veröffentlichung wird neu aus eigenen Fotos erzeugt. Das Kesselhaus wird ähnlich, aber nicht eins zu eins gezeichnet; der echte Spruch an der Fassade wird nicht übernommen.
+
+## 5. Fremde Quellen und der Rechner des Projektinhabers
+- GTA-Quellen und -Daten: **nur lesen, nur Maße und Prinzipien.** Kein Code, keine Inhalte, nichts davon ins Projekt oder ins ZIP. Lesekopien liegen außerhalb des Projektordners.
+- **Auf dem Rechner des Projektinhabers nichts installieren und nichts schreiben.** Verbundene Ordner werden nur gelesen.
+- Die E-Mail-Adresse des Projektinhabers ist privat.
+- Fotos im Format HEIC kann Claude hier nicht öffnen; als JPG oder PNG schicken.
+
+## 6. Beispiele für „neu bauen statt flicken"
+- Kollision aus der gemalten Maske geraten → Haus-Vieleck als einzige Wahrheit (Abweichung vorher 12,7 % der Hausfläche, nachher 0).
+- Straße mitmalen lassen → der Motor zeichnet sie.
+- Ganze Szenen malen lassen → jedes Haus einzeln; jetzt: Bausatz je Viertel.
+- Verkehr nach Wegpunkten → Autos auf Spuren mit Vorfahrtsregeln (Gehweg-Anteil 5,5 % → 0,1 %).

@@ -1,0 +1,28 @@
+{"wo":"Villenviertel","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.4}
+{"wo":"Uptown","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Yard","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Innenstadt","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Chinatown","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.6}
+{"wo":"Altstadt","frei":0,"start":14,"neu":true,"ph":"wait","s":4,"entfernt":0,"endAbst":2.4}
+{"wo":"Kiez","frei":0,"start":14,"neu":true,"ph":"wait","s":2,"entfernt":0,"endAbst":8.8}
+{"wo":"Plattenbau","frei":0,"start":14,"neu":true,"ph":"wait","s":5,"entfernt":0,"endAbst":2.5}
+{"wo":"Plattenbau Süd","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Hafen","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+vorbei Uptown 15 vorbeifahrendes wait 2.5 s
+vorbei Chinatown 16 vorbeifahrendes wait 5 s
+vorbei Plattenbau 16 anderes(neu true, meins 83 fahrer true, anderes 18 luft 14) wait 3 s
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'a')
+    at laneNearAhead (file:///home/claude/theblock/dist/test.html:2284:68)
+    at Object.cost (file:///home/claude/theblock/dist/test.html:4078:20)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:257)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/theblock/test/taxihail.cjs:36:20 {
+  log: []
+}
+
+Node.js v22.23.4

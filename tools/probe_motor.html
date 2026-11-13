@@ -1,0 +1,259 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE BLOCK – Probe-Straße</title>
+<style>
+html,body{margin:0;height:100%;background:#efe9dc;overflow:hidden;font:14px/1.35 Georgia,serif;color:#2b2620}
+canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
+.zettel{position:fixed;background:rgba(239,233,220,.9);border:1.5px solid #2b2620;border-radius:3px;padding:7px 10px;box-shadow:2px 3px 0 rgba(43,38,32,.35)}
+#kopf{left:12px;top:12px}#kopf b{letter-spacing:.06em}#kopf small{display:block;color:#6d6457}
+#sicht{left:50%;top:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px}
+#sicht button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:3px;padding:4px 10px;cursor:pointer}
+#sicht button.an{background:#2b2620;color:#efe9dc}
+#mess{right:12px;top:12px;text-align:right;font-variant-numeric:tabular-nums;min-width:150px}
+#hilfe{left:12px;bottom:12px;max-width:430px;color:#3c352c}
+#schulter{right:12px;bottom:12px;display:none;width:230px}#schulter label{display:grid;grid-template-columns:58px 1fr 44px;gap:6px;align-items:center;margin-top:3px}#schulter input{width:100%}#schulter span{text-align:right;font-variant-numeric:tabular-nums}#schulter small{display:block;color:#6d6457;margin-top:4px}
+#hand{position:fixed;right:-2vw;bottom:-6vh;height:62vh;pointer-events:none;display:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#ego{position:fixed;inset:0;pointer-events:none;display:none}
+#rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.22) 100%)}
+#wahl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;gap:28px;background:rgba(239,233,220,.94);z-index:5;flex-wrap:wrap}
+#wahl h2{position:absolute;top:6vh;left:0;right:0;text-align:center;margin:0;font-size:22px;letter-spacing:.04em}
+#wahl button{font:inherit;cursor:pointer;background:#f6f1e6;border:1.5px solid #2b2620;border-radius:3px;padding:14px 22px 12px;box-shadow:3px 4px 0 rgba(43,38,32,.35);display:flex;flex-direction:column;align-items:center;gap:8px;color:#2b2620}
+#wahl button:hover,#wahl button:focus{background:#fff8d6;outline:none;transform:translate(-1px,-1px)}
+#wahl img{height:46vh;max-height:420px}
+#wahl small{color:#6b6255}
+#last{left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(720px,92vw);z-index:6}#last textarea{width:100%;height:230px;font:12px/1.35 ui-monospace,Menlo,monospace;margin-top:8px;box-sizing:border-box}#last button{font:inherit;padding:5px 12px;border:1.5px solid #2b2620;background:#f6f1e6;border-radius:3px;cursor:pointer;margin-right:6px}
+#fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
+</style></head><body>
+<canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div><img id="hand" alt="">
+<div class="zettel" id="kopf"><b>THE BLOCK · Probe-Straße</b><small>Am Kesselhaus · Karte 2 · neuer Motor</small></div>
+<div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Third Person</button><button data-m="2">3 · Ego</button></div>
+<div class="zettel" id="mess"></div>
+<div class="zettel" id="hilfe"></div>
+<div class="zettel" id="schulter"><b>Schulterkamera</b>
+<label>Abstand <input type="range" id="k_abst" min="1.2" max="6" step="0.1"><span></span></label>
+<label>Seite <input type="range" id="k_seite" min="-1.1" max="1.1" step="0.05"><span></span></label>
+<label>Höhe <input type="range" id="k_hoch" min="1.1" max="2.2" step="0.05"><span></span></label>
+<small>Mausrad: Abstand · C: Schulter wechseln</small></div>
+<div id="wahl"><h2>Wer bist du?</h2></div>
+<div class="zettel" id="last"><b>Lastprobe</b> – misst, wie viel der Motor auf diesem Rechner schafft. Dauert etwa 40 Sekunden; währenddessen bitte nichts drücken und das Fenster vorn lassen.<br><br><button id="l_start">Starten</button><button id="l_kopie">Ergebnis kopieren</button><button id="l_zu">Schließen</button><span id="l_stand"></span><textarea id="l_text" readonly></textarea></div>
+<div id="fehler"></div>
+<script>
+const D=__DATEN__;
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+if(!gl){const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Dieser Browser kann kein WebGL 2. Die Probe braucht das.';throw new Error('kein WebGL2')}
+const Q=new URLSearchParams(location.search);
+// ---------- Rechnen ----------
+const V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+function persp(fov,asp,n,f){const t=1/Math.tan(fov/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
+function lookAt(e,c,u){const z=V.norm(V.sub(e,c)),x=V.norm(V.cross(u,z)),y=V.cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]}
+function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+// ---------- Programme ----------
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}
+ gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'uv');gl.bindAttribLocation(p,2,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}
+const VS=`#version 300 es
+in vec3 p;in vec2 uv;in vec3 c;uniform mat4 VP;uniform vec3 eye;out vec2 vuv;out vec3 vc;out vec3 vw;out float vd;
+void main(){vuv=uv;vc=c;vw=p;vd=distance(p,eye);gl_Position=VP*vec4(p,1.);}`;
+const NEBEL=`uniform vec3 nebelf;uniform float nebel;vec3 dunst(vec3 c,float d){float f=nebel>0.?1.-exp(-pow(d/nebel,1.7)):0.;return mix(c,nebelf,clamp(f,0.,1.));}`;
+const P_TEX=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;
+void main(){vec4 t=texture(T,vuv);if(t.a<.42)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);
+const P_BODEN=prog(VS,`#version 300 es
+precision highp float;precision highp sampler2DArray;in vec3 vw;in float vd;uniform sampler2D M0,M1,M2;uniform sampler2DArray L;uniform vec2 welt;uniform float gr[8];${NEBEL}out vec4 o;
+void main(){vec2 u=vw.xz/welt;vec3 a=texture(M0,u).rgb,b=texture(M1,u).rgb,c=texture(M2,u).rgb;float w[8]=float[8](a.r,a.g,a.b,b.r,b.g,b.b,c.r,c.g);
+ vec3 col=vec3(0.);float s=0.;for(int i=0;i<8;i++){if(w[i]>.004){col+=w[i]*texture(L,vec3(vw.xz/gr[i],float(i))).rgb;s+=w[i];}}col/=max(s,.001);
+ float k=w[0]*w[1];col=mix(col,vec3(.66,.64,.6),smoothstep(.16,.25,k)*.75);
+ float rand=min(min(u.x,1.-u.x),min(u.y,1.-u.y));col=mix(vec3(.937,.914,.863),col,smoothstep(0.,.012,rand));
+ o=vec4(dunst(col,vd),1.);}`);
+// ---------- Texturen ----------
+const tex={};const WR={r:gl.REPEAT,c:gl.CLAMP_TO_EDGE,m:gl.MIRRORED_REPEAT};const ani=gl.getExtension('EXT_texture_filter_anisotropic');
+function bild(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function tex2d(img,wrap){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,WR[wrap[0]]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,WR[wrap[1]]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ if(ani)gl.texParameterf(gl.TEXTURE_2D,ani.TEXTURE_MAX_ANISOTROPY_EXT,8);return t}
+let bodenL,bodenM=[];
+async function laden(){
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ await Promise.all(Object.entries(D.tex).map(async([k,v])=>{tex[k]=tex2d(await bild(v.src),v.wrap)}));
+ bodenM=await Promise.all(D.boden.masken.map(async s=>{const t=tex2d(await bild(s),'cc');return t}));
+ const im=await Promise.all(D.boden.schichten.map(bild));bodenL=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,bodenL);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,10,gl.RGBA8,768,768,8);
+ im.forEach((i,k)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,k,768,768,1,gl.RGBA,gl.UNSIGNED_BYTE,i));gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+ for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D_ARRAY,w,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ if(ani)gl.texParameterf(gl.TEXTURE_2D_ARRAY,ani.TEXTURE_MAX_ANISOTROPY_EXT,8)}
+// ---------- Geometrie ----------
+function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
+const fest=[],flach=[];let boden,dynB;let dreiecke=0;
+function bauen(){for(const[k,v]of Object.entries(D.geo)){const p=puffer(new Float32Array(v));p.t=k;fest.push(p);dreiecke+=p.n/3}
+ for(const[k,v]of Object.entries(D.flach)){const p=puffer(new Float32Array(v));p.t=k;flach.push(p);dreiecke+=p.n/3}
+ const[w,h]=D.welt;boden=puffer(new Float32Array([0,0,0,0,0,1,1,1, w,0,0,0,0,1,1,1, w,0,h,0,0,1,1,1, 0,0,0,0,0,1,1,1, w,0,h,0,0,1,1,1, 0,0,h,0,0,1,1,1]));
+ dynB=puffer(new Float32Array(8*6*600),true)}
+// ---------- Welt, Kollision ----------
+const KOLL=D.koll.map(p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return{p,a,b,c,d}});
+function imPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function abst2(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z;return ex*ex+ez*ez}
+function frei(x,z,r){if(x<r||z<r||x>D.welt[0]-r||z>D.welt[1]-r)return false;
+ for(const k of KOLL){if(x<k.a-r||x>k.c+r||z<k.b-r||z>k.d+r)continue;if(imPoly(x,z,k.p))return false;for(let i=0;i<k.p.length;i++)if(abst2(x,z,k.p[i],k.p[(i+1)%k.p.length])<r*r)return false}
+ for(const k of D.kreise){const d=k[2]+r;if((x-k[0])**2+(z-k[1])**2<d*d)return false}return true}
+// ---------- Zustand ----------
+const sp={x:+(Q.get('x')??D.start[0]),z:+(Q.get('z')??D.start[1]),blick:+(Q.get('blick')??D.start[2]),geht:0,phase:0,y:0,vy:0,luft:false,fall:0,fallD:0,baum:null,steh:0,rauchU:0,lvx:0,lvz:0};
+const kam={modus:+(Q.get('m')??1),gier:+(Q.get('gier')??D.start[2]),neig:+(Q.get('neig')??-0.08),hoehe:+(Q.get('h')??34),abst:2.4,seite:0.55,hoch:1.6};
+try{const g=JSON.parse(localStorage.getItem('tb_schulter')||'null');if(g)for(const k of['abst','seite','hoch'])if(typeof g[k]==='number')kam[k]=g[k]}catch(e){}
+for(const k of['abst','seite','hoch'])if(Q.get(k)!==null)kam[k]=+Q.get(k);
+function regler(){for(const k of['abst','seite','hoch']){const i=document.getElementById('k_'+k);i.value=kam[k];i.nextElementSibling.textContent=k==='seite'?(Math.abs(kam[k])<.03?'Mitte':(kam[k]>0?'rechts ':'links ')+Math.abs(kam[k]).toFixed(2)):kam[k].toFixed(1)+' m'}
+ try{localStorage.setItem('tb_schulter',JSON.stringify({abst:kam.abst,seite:kam.seite,hoch:kam.hoch}))}catch(e){}}
+for(const k of['abst','seite','hoch'])document.getElementById('k_'+k).oninput=e=>{kam[k]=+e.target.value;regler()};
+const npc=D.npc.map(n=>({x:n[0],z:n[1],blick:n[2],ruhe:n[2],name:n[3]}));
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyH'){handAn=!handAn;sicht(kam.modus)}if(e.code==='KeyL')lastZettel();if(e.code==='KeyG'){puppeAn=!puppeAn;sicht(kam.modus)}if(e.code==='KeyC'){kam.seite=-(Math.abs(kam.seite)<.1?.55:kam.seite);regler()}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});
+addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
+let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
+addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig-e.movementY*.0026))}});
+addEventListener('wheel',e=>{if(kam.modus===1){kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));regler()}else kam.hoehe=Math.max(16,Math.min(90,kam.hoehe+Math.sign(e.deltaY)*3))},{passive:true});
+const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe · <b>1 2 3</b> oder <b>V</b> Sicht wechseln · <b>Leertaste</b> springen, am Baum klettern (W/S) · <b>F</b> Figur wählen · <b>L</b> Lastprobe','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln · <b>1 2 3</b> Sicht · <b>Leertaste</b> springen, am Baum klettern (W/S) · <b>F</b> Figur wählen · <b>L</b> Lastprobe','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>1 2 3</b> Sicht · <b>Leertaste</b> springen, am Baum klettern (W/S) · <b>F</b> Figur wählen · <b>L</b> Lastprobe'];
+function sicht(m){if(m!==0&&kam.modus===0)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
+ document.getElementById('hilfe').innerHTML=HILFE[m]+(m===1?' · <b>G</b> Gliederpuppe (von der Seite): '+(puppeAn?'an':'aus'):'');document.getElementById('hand').style.display=m===2&&wer==='kettenraucher'&&handAn?'block':'none';document.getElementById('ego').style.display=m===2&&wer==='kettenraucher'?'block':'none';document.getElementById('schulter').style.display=m===1?'block':'none';regler()}
+document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});document.getElementById('hand').src=D.hand;
+let wer='kettenraucher',wahlOffen=false;const WER={kettenraucher:['Der Raucher','mit Gehbewegung und Hand in der Ego-Sicht'],goldkette:['Der Typ mit Goldkette','noch ohne Gehbewegung und ohne Hand']};
+function nimm(k){wer=k;wahlOffen=false;document.getElementById('wahl').style.display='none';try{localStorage.setItem('tb_wer',k)}catch(e){}sicht(kam.modus)}
+function wahl(){const w=document.getElementById('wahl');if(w.children.length<2)for(const k in WER){const b=document.createElement('button');b.innerHTML='<img alt="" src="'+D.tex[D.fig[k].v[0]].src+'"><b>'+WER[k][0]+'</b><small>'+WER[k][1]+'</small>';b.onclick=()=>{nimm(k);b.blur()};w.appendChild(b)}
+ if(document.pointerLockElement)document.exitPointerLock();wahlOffen=true;w.style.display='flex'}
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!wahlOffen)wahl()});
+function winkel(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
+const GRAV=11;let handAn=false;
+// Springen und Klettern, ganz einfach (12.11., 17:26): keine Puste, keine Fitness, kein Verstecken, kein Drüberspringen, kein Sturz. Mechaniken dazu werden einzeln entworfen.
+function sprungTaste(){if(wahlOffen||sp.fall>0)return;
+ if(sp.baum){sp.baum=null;sp.luft=true;sp.vy=0;sp.lvx=sp.lvz=0;return}                                    // vom Baum abspringen
+ if(sp.luft)return;
+ for(const k of D.kreise)if(k[4]==='b'&&(sp.x-k[0])**2+(sp.z-k[1])**2<1.35*1.35){sp.baum=k;sp.geht=0;const d=Math.hypot(sp.x-k[0],sp.z-k[1])||1;sp.x=k[0]+(sp.x-k[0])/d*.75;sp.z=k[1]+(sp.z-k[1])/d*.75;sp.blick=Math.atan2(k[0]-sp.x,-(k[1]-sp.z));ascheAb();return}
+ sp.vy=3.6;sp.luft=true;ascheAb()}
+function schritt(dt){if(wahlOffen){sp.geht=0;return}
+ if(kam.modus!==0)kam.gier+=((taste.KeyE||taste.ArrowRight?1:0)-(taste.KeyQ||taste.ArrowLeft?1:0))*dt*2.2;
+ for(const n of npc){const dx=sp.x-n.x,dz=sp.z-n.z,nah=dx*dx+dz*dz<30;const ziel=nah?Math.atan2(dx,-dz):n.ruhe;n.blick+=winkel(ziel-n.blick)*Math.min(1,dt*3)}
+ kippeSchritt(dt);
+ if(sp.fall>0){sp.fall-=dt;sp.geht=0;sp.y=Math.max(0,sp.y-dt*9);if(sp.fall<=0)sp.fall=0;return}
+ const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0);
+ if(sp.baum){const top=sp.baum[5]||4;sp.geht=0;if(vor){sp.y=Math.max(0,Math.min(top,sp.y+vor*.9*dt));sp.phase+=dt*8}if(sp.y<=0&&vor<0)sp.baum=null;return}
+ let vx=0,vz=0;
+ if(kam.modus===0){vx=quer+((taste.ArrowRight?1:0)-(taste.ArrowLeft?1:0));vz=-vor}else{const s=Math.sin(kam.gier),c=Math.cos(kam.gier);vx=s*vor+c*quer;vz=-c*vor+s*quer}
+ const l=Math.hypot(vx,vz),rennt=!!(taste.ShiftLeft||taste.ShiftRight)&&l>0;
+ if(sp.luft){sp.vy-=GRAV*dt;sp.y+=sp.vy*dt;const nx=sp.x+sp.lvx*dt,nz=sp.z+sp.lvz*dt;if(frei(nx,sp.z,.38))sp.x=nx;if(frei(sp.x,nz,.38))sp.z=nz;
+  if(sp.y<=0&&sp.vy<0){sp.y=0;sp.luft=false;ascheAb()}sp.geht=0;return}
+ sp.geht=l>0?1:0;
+ if(l>0){const tempo=rennt?5.6:2.3,v=tempo*dt/l,nx=sp.x+vx*v,nz=sp.z+vz*v;sp.lvx=vx/l*tempo;sp.lvz=vz/l*tempo;if(frei(nx,sp.z,.38))sp.x=nx;if(frei(sp.x,nz,.38))sp.z=nz;
+  const ziel=Math.atan2(vx,-vz);sp.blick+=winkel(ziel-sp.blick)*Math.min(1,dt*12);if(rennt&&!sp.rennt)ascheAb();sp.rennt=rennt;sp.phase+=dt*(sp.rennt?13:8);sp.steh=0;sp.rauchU=0}
+ else{sp.lvx=sp.lvz=0;sp.rennt=false;sp.steh+=dt;const w=sp.steh%9;sp.rauchU=w>6?Math.min(1,(w-6)/.5,(9-w)/.5):0}
+ if(kam.modus===2)sp.blick=kam.gier}
+// Kippe in der Ego-Sicht (17:04): gezeichnete Stufen von frisch bis Stummel. Bei jedem Ruck (springen, landen, losrennen, klettern, hinfallen, schnelle Drehung)
+// fällt die Asche als gezeichnetes Daumenkino ab und die Kippe ist eine Stufe kürzer; ohne Ruck nach einer Weile von selbst. Nach dem Stummel kommt nach kurzer Pause die nächste (vorläufig automatisch).
+const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[];let gierAlt=0;
+function ascheAb(){if(kip.pause>0||kip.ruhe<1.2)return;kip.ruhe=0;kip.seit=0;const letzte=kip.stufe>=D.ego.stufen.length-1;flocken.push({t:0,x:0,y:0,vx:(Math.random()-.5)*30,vy:20,stummel:letzte,von:kip.stufe,neu:true});if(letzte)kip.pause=3;else kip.stufe++}
+function kippeSchritt(dt){kip.t+=dt;kip.ruhe+=dt;const dg=Math.abs(winkel(kam.gier-gierAlt))/Math.max(dt,.001);gierAlt=kam.gier;if(dg>5)ascheAb();
+ if(kip.pause>0){kip.pause-=dt;if(kip.pause<=0){kip.stufe=0;kip.seit=0}return}
+ kip.seit+=dt;if(kip.seit>14)ascheAb()}
+// ---------- Zeichnen ----------
+let dyn=new Map(),eye=[0,0,0],VP,rechts=[1,0,0];
+function dq(t,P,U,c){let a=dyn.get(t);if(!a){a=[];dyn.set(t,a)}for(const i of[0,1,2,0,2,3])a.push(P[i][0],P[i][1],P[i][2],U[i][0],U[i][1],c,c,c)}
+function steher(t,x,y,z,w,h,spiegel,c=1){const rx=rechts[0]*w/2,rz=rechts[2]*w/2,u0=spiegel?1:0,u1=spiegel?0:1;dq(t,[[x-rx,y,z-rz],[x+rx,y,z+rz],[x+rx,y+h,z+rz],[x-rx,y+h,z-rz]],[[u0,1],[u1,1],[u1,0],[u0,0]],c)}
+function lieger(t,x,y,z,blick,w,h){const f=[Math.sin(blick)*h/2,-Math.cos(blick)*h/2],r=[Math.cos(blick)*w/2,Math.sin(blick)*w/2];dq(t,[[x+f[0]-r[0],y,z+f[1]-r[1]],[x+f[0]+r[0],y,z+f[1]+r[1]],[x-f[0]+r[0],y,z-f[1]+r[1]],[x-f[0]-r[0],y,z-f[1]-r[1]]],[[0,0],[1,0],[1,1],[0,1]],1)}
+function steherA(t,x,y,z,w,h,spiegel,ax){const a=spiegel?1-ax:ax,lx=-a*w,rx=(1-a)*w,u0=spiegel?1:0,u1=spiegel?0:1;dq(t,[[x+rechts[0]*lx,y,z+rechts[2]*lx],[x+rechts[0]*rx,y,z+rechts[2]*rx],[x+rechts[0]*rx,y+h,z+rechts[2]*rx],[x+rechts[0]*lx,y+h,z+rechts[2]*lx]],[[u0,1],[u1,1],[u1,0],[u0,0]],1)}
+// Gliederpuppe: Teile aus einem Bild je Ansicht, über Gelenke bewegt (Maße in Metern, y nach oben). Seite: x nach vorn, sg = -1 spiegelt.
+let puppeAn=Q.get('puppe')!=='0';
+const GANG={steht:{A:0,B:0,C:0,E:.06,L:-.02,K:0},geht:{A:.42,B:.95,C:.3,E:.22,L:-.06,K:.025},rennt:{A:.74,B:1.55,C:.6,E:1.25,L:-.2,K:.03}};
+const rot2=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c]},add2=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub2=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+function zustand(){return sp.fall>0?'liegt':sp.baum?'klettert':sp.luft?'luft':sp.geht?(sp.rennt?'rennt':'geht'):sp.rauchU>0?'raucht':'steht'}
+function fallMass(){const t=sp.fallD-sp.fall,f=t<.35?t/.35:(sp.fall<.6?sp.fall/.6:1);return f*f*(3-2*f)}
+// Zeichner für eine Lage: Punkt im Figurenraum -> Welt; W dreht die ganze Figur um den Fußpunkt, jede Lage liegt 4 mm näher an der Kamera
+function lagen(R,x,z,sg,W,oy,hell){let lage=0;const ex=eye[0]-x,ez=eye[2]-z,el=Math.hypot(ex,ez)||1,nx=ex/el,nz=ez/el;
+ return(n,pv,w,c,sy=1,flip=false)=>{lage++;const t=R.teile[n];let r=t.recht,u=t.uv;if(flip){r=[-r[2],r[1],-r[0],r[3]];u=[u[2],u[1],u[0],u[3]]}
+  const P=[[r[0],r[3]],[r[2],r[3]],[r[2],r[1]],[r[0],r[1]]].map(e=>{const q=rot2(add2(pv,rot2([e[0],e[1]*sy],w)),W);return[x+rechts[0]*sg*q[0]+nx*lage*.004,Math.max(.01,q[1]+oy),z+rechts[2]*sg*q[0]+nz*lage*.004]});
+  dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell)}}
+function puppeS(x,z,sg,st,tau,hell){const R=D.rig.s,G=R.gelenke,m=st==='rennt'?GANG.rennt:st==='geht'?GANG.geht:GANG.steht;
+ const bein=t=>({th:m.A*Math.sin(t),kb:m.B*Math.pow(Math.max(0,Math.cos(t+Math.PI/4)),2),fz:m.A*.35*Math.max(0,Math.sin(t))}),arm=t=>{const ua=m.L-m.C*Math.sin(t);return{ua,fa:ua+m.E+m.C*.5*Math.max(0,-Math.sin(t))}};
+ let b1=bein(tau),b2=bein(tau+Math.PI),a1=arm(tau),a2=arm(tau+Math.PI),L=m.L,ko=m.L*.4+m.K*Math.sin(2*tau),W=0,oy=0,boden=true;
+ if(st==='raucht'){const u=sp.rauchU;a1={ua:.55*u,fa:.06+2.7*u}}
+ if(st==='luft'){const auf=sp.vy>0;b1=auf?{th:1,kb:1.5,fz:0}:{th:.5,kb:.35,fz:.2};b2=auf?{th:.15,kb:.9,fz:0}:{th:-.25,kb:.5,fz:0};a1=auf?{ua:1.3,fa:1.9}:{ua:2.2,fa:2.5};a2=auf?{ua:-.5,fa:.2}:{ua:1.7,fa:2.1};L=-.16;ko=-.05;boden=false;oy=sp.y}
+ if(st==='klettert'){const s=Math.sin(tau);a1={ua:2.5+.45*s,fa:2.8+.45*s};a2={ua:2.5-.45*s,fa:2.8-.45*s};b1={th:.75+.45*s,kb:1.5+.5*s,fz:0};b2={th:.75-.45*s,kb:1.5-.5*s,fz:0};L=-.05;ko=.25;boden=false;oy=sp.y}
+ if(st==='liegt'){const e=fallMass();W=-Math.PI/2*e;oy=.2*e+sp.y;a1={ua:2.4*e,fa:2.7*e};a2={ua:2*e,fa:2.4*e};b1={th:.15*e,kb:.3*e,fz:0};b2={th:-.2*e,kb:.1,fz:0};L=0;ko=.5*e;boden=false}
+ const kin=b=>{const sh=b.th-b.kb,knie=add2(G.huefte,rot2(sub2(G.knie,G.huefte),b.th)),kn=add2(knie,rot2(sub2(G.knoechel,G.knie),sh));return{th:b.th,sh,knie,kn,fu:sh*.45+b.fz}},k1=kin(b1),k2=kin(b2);
+ if(boden)oy=G.knoechel[1]-Math.min(k1.kn[1],k2.kn[1]);
+ const hals=add2(G.huefte,rot2(sub2(G.hals,G.huefte),L)),schu=add2(G.huefte,rot2(sub2(G.schulter,G.huefte),L)),ell=a=>add2(schu,rot2(sub2(G.ellbogen,G.schulter),a.ua)),teil=lagen(R,x,z,sg,W,oy,hell);
+ teil('oberarm',schu,a2.ua,.8);teil('unterarm',ell(a2),a2.fa,.8);teil('schenkel',G.huefte,k2.th,.82);teil('wade',k2.knie,k2.sh,.82);teil('fuss',k2.kn,k2.fu,.82);
+ teil('rumpf',G.huefte,L,1);teil('kopf',hals,ko,1);
+ teil('schenkel',G.huefte,k1.th,1);teil('wade',k1.knie,k1.sh,1);teil('fuss',k1.kn,k1.fu,1);teil('oberarm',schu,a1.ua,1);teil('unterarm',ell(a1),a1.fa,1)}
+// von vorn / von hinten: Beine heben sich abwechselnd (gestaucht), Körper wippt und pendelt, Arme pendeln in die Tiefe (kürzer/länger)
+function puppeV(x,z,v,st,tau,hell){const R=D.rig[v],G=R.gelenke,m=st==='rennt'?GANG.rennt:st==='geht'?GANG.geht:GANG.steht,s=Math.sin(tau),p=Math.max(0,s),n=Math.max(0,-s);
+ let l1=m.A*.22*p,l2=m.A*.22*n,s1=1-m.A*.3*p,s2=1-m.A*.3*n,sway=m.A*.05*s,W=m.A*.045*s,aL=.03+m.C*.12,aR=.03+m.C*.12,kL=1-m.C*.3*p,kR=1-m.C*.3*n,oy=m.A*.03*Math.abs(Math.cos(tau));
+ if(st==='luft'){const auf=sp.vy>0;l1=l2=0;s1=auf?.7:.92;s2=auf?.78:.95;aL=aR=auf?.9:2.3;kL=kR=1;oy=sp.y+(auf?.12:0);W=0;sway=0}
+ if(st==='klettert'){l1=.18*p;l2=.18*n;s1=1-.3*p;s2=1-.3*n;aL=2.75+.22*s;aR=2.75-.22*s;kL=kR=1;oy=sp.y;W=.04*s;sway=0}
+ const teil=lagen(R,x+rechts[0]*sway,z+rechts[2]*sway,1,W,oy,hell);
+ teil('bein_l',[G.bein_l[0],G.bein_l[1]+l1],0,1,s1);teil('bein_r',[G.bein_r[0],G.bein_r[1]+l2],0,1,s2);teil('rumpf',G.rumpf,0,1);teil('kopf',G.hals,m.K*s,1);
+ teil('arm',G.schulter_l,-aL,1,kL,true);teil('arm',G.schulter_r,aR,1,kR)}
+function figur(name,x,z,blick,huepf,selbst){const F=D.fig[name];
+ if(kam.modus===0){const wk=selbst&&sp.geht?[.06,0,-.06,0][Math.floor(sp.phase)%4]:0,gr=selbst?1.25*(1+sp.y*.12):1.25;lieger(F.o[0],x,1.2+(selbst?sp.y:0),z,blick+wk,F.o[1]*gr,F.o[2]*gr);return}
+ if(selbst&&kam.modus===2)return;
+ const zu=Math.atan2(x-eye[0],-(z-eye[2])),rel=winkel(blick-zu),a=Math.abs(rel);let kz=a<Math.PI/4?'h':a>3*Math.PI/4?'v':'s';
+ if(selbst&&wer==='kettenraucher'&&puppeAn&&D.rig){const st=zustand(),tau=Math.floor(sp.phase*1.5)/1.5/(sp.rennt?5:6)*2*Math.PI,hell=1;if(st==='liegt')kz='s';
+  if(kz==='s')puppeS(x,z,rel<0?-1:1,st,tau,hell);else puppeV(x,z,kz,st,tau,hell);return}
+ if(selbst&&sp.geht&&wer==='kettenraucher'&&D.geh&&D.geh[kz]){const g=D.geh[kz][Math.floor(sp.phase)%4];steherA(g[0],x,0,z,g[1],g[2],kz==='s'&&rel<0,g[3]);return}
+ const v=F[kz];steher(v[0],x,huepf+(selbst?sp.y:0),z,v[1],v[2],kz==='s'&&rel<0)}
+// Ego-Sicht als Brustkamera: Kinn am oberen Bildrand, die gezeichnete Kippe hängt aus dem Mundwinkel
+const egoC=document.getElementById('ego'),eg=egoC.getContext('2d'),kinnB=new Image();kinnB.src=D.ego.kinn;const bild1=o=>{const i=new Image();i.src=o.src;return i},stufB=D.ego.stufen.map(bild1),aschB=D.ego.asche.map(bild1);
+function egoBild(huepf,dt){const w=egoC.width=innerWidth,h=egoC.height=innerHeight;eg.clearRect(0,0,w,h);if(!kinnB.complete||!stufB[0].complete)return;
+ const fe=sp.fall>0?fallMass():0,ch=h*.24,cw=ch*D.ego.seiten,kx=(w-cw)/2+Math.sin(sp.phase*.5)*sp.geht*7,ky=-ch*.1+huepf*180+fe*h*.1-sp.vy*3;
+ const mx=kx+cw*D.ego.mund[0],my=ky+ch*D.ego.mund[1],voll=h*.3,wk=Math.PI/2+.16+Math.sin(sp.phase*.5)*sp.geht*.05+Math.sin(kip.t*1.3)*.012,S=D.ego.stufen[kip.stufe],innen=voll*.07;let tip=[mx,my];
+ if(kip.pause<=0){eg.save();eg.translate(mx,my);eg.rotate(wk);eg.scale(.72,1);eg.drawImage(stufB[kip.stufe],-innen,-S.h*voll/2,S.w*voll,S.h*voll);eg.restore();const L=(S.w*voll-innen)*.72; /* von hinten gesehen: in der Länge verkürzt */tip=[mx+Math.cos(wk)*L,my+Math.sin(wk)*L]}
+ eg.drawImage(kinnB,kx,ky,cw,ch);
+ for(let i=flocken.length-1;i>=0;i--){const f=flocken[i];if(f.neu){f.neu=false;f.x=tip[0];f.y=tip[1]}f.t+=dt;f.vy+=520*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>h+60){flocken.splice(i,1);continue}
+  if(f.stummel){const T=D.ego.stufen[f.von];eg.save();eg.translate(f.x,f.y);eg.rotate(wk+f.t*5);eg.drawImage(stufB[f.von],-T.w*voll/2,-T.h*voll/2,T.w*voll,T.h*voll);eg.restore()}
+  else{const k=Math.min(aschB.length-1,Math.floor(f.t/.13)),A=D.ego.asche[k];eg.save();eg.translate(f.x,f.y);eg.rotate(wk-.4);eg.drawImage(aschB[k],-A.w*voll/2,-A.h*voll/2,A.w*voll,A.h*voll);eg.restore()}}}
+function zeichne(t){
+ const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
+ const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;/* Daumenkino: Schritt im Takt der Gehbilder */let ziel,auf=[0,1,0],fov=1.05,nebel=330;
+ if(kam.modus===0){eye=[sp.x,kam.hoehe,sp.z+.01];ziel=[sp.x,0,sp.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
+ else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
+  if(kam.modus===2){const fe=sp.fall>0?fallMass():0,eh=(wer==='kettenraucher'?D.ego.hoehe:1.64);eye=[sp.x,(eh+huepf*.6)*(1-fe*.78)+sp.y,sp.z];r[1]-=fe*.8;fov=1.25}
+  else{let sv=kam.seite;for(;Math.abs(sv)>.05&&!frei(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);const A=kam.abst,tp=[sp.x+rechts[0]*sv,kam.hoch+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;if(frei(ex,ez,.22)||tp[1]-r[1]*A*k>19)break}
+   eye=[tp[0]-r[0]*A*k,Math.max(.35,tp[1]-r[1]*A*k),tp[2]-r[2]*A*k];fov=1.12}
+  ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}
+ VP=mul(persp(fov,w/h,.25,1400),lookAt(eye,ziel,auf));
+ gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+ const setz=p=>{gl.useProgram(p);gl.uniformMatrix4fv(gl.getUniformLocation(p,'VP'),false,VP);gl.uniform3fv(gl.getUniformLocation(p,'eye'),eye);gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863);gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};
+ setz(P_BODEN);gl.uniform2fv(gl.getUniformLocation(P_BODEN,'welt'),D.welt);gl.uniform1fv(gl.getUniformLocation(P_BODEN,'gr'),D.boden.groesse);
+ bodenM.forEach((m,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,m);gl.uniform1i(gl.getUniformLocation(P_BODEN,'M'+i),i)});gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D_ARRAY,bodenL);gl.uniform1i(gl.getUniformLocation(P_BODEN,'L'),3);
+ gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,6);let rufe=1;
+ setz(P_TEX);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-4);for(const p of flach){gl.bindTexture(gl.TEXTURE_2D,tex[p.t]);gl.bindVertexArray(p.vao);gl.drawArrays(gl.TRIANGLES,0,p.n);rufe++}gl.disable(gl.POLYGON_OFFSET_FILL);
+ for(const p of fest){gl.bindTexture(gl.TEXTURE_2D,tex[p.t]);gl.bindVertexArray(p.vao);gl.drawArrays(gl.TRIANGLES,0,p.n);rufe++}
+ const KOP=LAST.an?lastKopien():[];for(const M of KOP){gl.uniformMatrix4fv(gl.getUniformLocation(P_TEX,'VP'),false,M);for(const p of fest){gl.bindTexture(gl.TEXTURE_2D,tex[p.t]);gl.bindVertexArray(p.vao);gl.drawArrays(gl.TRIANGLES,0,p.n);rufe++}}
+ if(KOP.length)gl.uniformMatrix4fv(gl.getUniformLocation(P_TEX,'VP'),false,VP);
+ dyn=new Map();const oben=kam.modus===0;
+ for(const b of D.baeume){const B=D.baum[b[2]],s=b[3];if(oben){if(b[2]===3)continue;const g=B.w*s*.5,y=B.h*s*.62;dq(B.oben,[[b[0]-g,y,b[1]-g],[b[0]+g,y,b[1]-g],[b[0]+g,y,b[1]+g],[b[0]-g,y,b[1]+g]],[[0,0],[1,0],[1,1],[0,1]],.92)}else steher(B.tex,b[0],0,b[1],B.w*s,B.h*s,false)}
+ if(!oben)for(const d of D.dinge)steher(d[2],d[0],0,d[1],d[3],d[4],false);
+ for(const n of npc)figur(n.name,n.x,n.z,n.blick,0,false);figur(wer,sp.x,sp.z,sp.blick,huepf,true);
+ if(LAST.an&&kam.modus!==0)for(let i=0;i<LAST.n;i++){const q=Math.ceil(Math.sqrt(LAST.n));puppeS(sp.x+(i%q-q/2)*1.6+6,sp.z+(Math.floor(i/q)-q/2)*1.6,i%2?1:-1,'geht',t*.006+i,1)}
+ let dynD=0;for(const[t,a]of dyn){const f=new Float32Array(a);gl.bindVertexArray(dynB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,dynB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++;dynD+=f.length/24
+  for(const M of KOP){gl.uniformMatrix4fv(gl.getUniformLocation(P_TEX,'VP'),false,M);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++;dynD+=f.length/24}if(KOP.length)gl.uniformMatrix4fv(gl.getUniformLocation(P_TEX,'VP'),false,VP)}
+ if(kam.modus===2){const hd=document.getElementById('hand');hd.style.transform=`translate(${Math.sin(sp.phase*.5)*sp.geht*10}px,${huepf*260}px)`;if(wer==='kettenraucher')egoBild(huepf,dtBild)}
+ return{rufe,dreiecke:Math.round(dreiecke*(1+KOP.length)+dynD+2)}}
+// ---------- Lastprobe (12.11., 17:50): vervielfacht die Szene (Kopien daneben) und setzt gehende Gliederpuppen dazu; misst die Zeit je Bild mit gl.finish() ----------
+const LSTUFEN=[[1,0],[4,0],[9,0],[16,0],[25,0],[1,50],[1,150],[1,400],[9,150],[25,400]];
+const LAST={an:false,k:1,n:0,stufe:0,t:0,ms:[],fr:[],erg:[]};
+function lastKopien(){const o=[];for(let i=1;i<LAST.k;i++){const q=Math.ceil(Math.sqrt(LAST.k)),dx=(i%q)*D.welt[0],dz=-Math.floor(i/q)*D.welt[1],T=[1,0,0,0,0,1,0,0,0,0,1,0,dx,0,dz,1];o.push(mul(VP,T))}return o}
+function lastZettel(){const z=document.getElementById('last');z.style.display=z.style.display==='block'?'none':'block';if(document.pointerLockElement)document.exitPointerLock()}
+function lastStart(){if(LAST.an)return;sicht(1);kam.gier=D.start[2];kam.neig=-.08;sp.x=D.start[0];sp.z=D.start[1];Object.assign(LAST,{an:true,stufe:0,t:0,ms:[],fr:[],erg:[]});[LAST.k,LAST.n]=LSTUFEN[0];document.getElementById('l_text').value=''}
+function lastSchritt(dt,msBild){LAST.t+=dt;if(LAST.t>1){LAST.ms.push(msBild);LAST.fr.push(dt*1000)}
+ document.getElementById('l_stand').textContent=' Stufe '+(LAST.stufe+1)+' von '+LSTUFEN.length+' …';
+ if(LAST.t>3.6){const mit=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length),s=[...LAST.ms].sort((a,b)=>a-b),p95=s[Math.floor(s.length*.95)]||0;
+  LAST.erg.push({k:LAST.k,n:LAST.n,ms:mit(LAST.ms),p95,fps:1000/mit(LAST.fr),dre:stand.dreiecke,rufe:stand.rufe});LAST.stufe++;LAST.t=0;LAST.ms=[];LAST.fr=[];
+  if(LAST.stufe>=LSTUFEN.length){LAST.an=false;LAST.k=1;LAST.n=0;lastFertig()}else[LAST.k,LAST.n]=LSTUFEN[LAST.stufe]}}
+function lastFertig(){const e=gl.getExtension('WEBGL_debug_renderer_info'),karte=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'unbekannt',f=(v,n)=>String(v).padStart(n);
+ let z='THE BLOCK Lastprobe · '+new Date().toLocaleString('de')+'\nGrafik: '+karte+'\nFenster: '+cv.width+' × '+cv.height+' Bildpunkte\n\nHäuser  Bäume  Autos  Figuren  Dreiecke  Zeichenrufe  ms je Bild  (95 %)  Bilder/s\n';
+ for(const r of LAST.erg)z+=f(D.info.haeuser*r.k,6)+f(D.info.baeume*r.k,7)+f(D.info.autos*r.k,7)+f(r.n+npc.length+1,9)+f(r.dre.toLocaleString('de'),10)+f(r.rufe,13)+f(r.ms.toFixed(1),12)+f(r.p95.toFixed(1),8)+f(r.fps.toFixed(0),10)+'\n';
+ z+='\n„ms je Bild“ = Rechnen und Zeichnen einer Szene bis die Grafikkarte fertig ist. 16,7 ms entsprechen 60 Bildern/s. „Bilder/s“ ist durch den Bildschirm begrenzt.';
+ document.getElementById('l_text').value=z;document.getElementById('l_stand').textContent=' fertig';window.__last=LAST.erg}
+document.getElementById('l_start').onclick=lastStart;document.getElementById('l_zu').onclick=lastZettel;document.getElementById('l_kopie').onclick=()=>{const t=document.getElementById('l_text');t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value)};
+let zuletzt=performance.now(),ms=[],stand={},dtBild=.016;
+function lauf(t){const dt=Math.min(.05,(t-zuletzt)/1000);zuletzt=t;dtBild=dt;schritt(dt);const a=performance.now();const z=zeichne(t);if(LAST.an){gl.finish();stand.dreiecke=z.dreiecke;stand.rufe=z.rufe;lastSchritt(dt,performance.now()-a)}else gl.flush();ms.push(dt*1000);if(ms.length>90)ms.shift();
+ const m=ms.reduce((x,y)=>x+y,0)/ms.length;stand={fps:1000/m,ms:m,cpu:performance.now()-a,...z,modus:kam.modus,x:sp.x,z:sp.z,y:sp.y,zustand:zustand(),kippe:kip.stufe};window.__stand=stand;
+ if(Math.floor(t/250)!==Math.floor((t-dt*1000)/250))document.getElementById('mess').innerHTML=`<b>${stand.fps.toFixed(0)}</b> Bilder/s · ${m.toFixed(1)} ms<br>${z.dreiecke.toLocaleString('de')} Dreiecke · ${z.rufe} Zeichenrufe<br>${D.info.haeuser} Bauten · ${D.info.baeume} Bäume · ${D.info.autos} Autos`;
+ requestAnimationFrame(lauf)}
+laden().then(()=>{bauen();sicht(kam.modus);if(Q.get('last'))lastZettel();if(WER[Q.get('wer')])nimm(Q.get('wer'));window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
+</script></body></html>

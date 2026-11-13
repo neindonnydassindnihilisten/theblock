@@ -1,0 +1,49 @@
+{
+  cars: 26,
+  peds: 85,
+  x: 207.5,
+  y: 221.5,
+  car: null,
+  fps: undefined,
+  t: 0.4666666666666666,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 34,
+  peds: 98,
+  x: 209.29752947965383,
+  y: 218.6826356101956,
+  car: null,
+  fps: undefined,
+  t: 2.3833333333333298,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 41,
+  peds: 121,
+  x: 209.74821571529637,
+  y: 218.68483752036983,
+  car: 'taxi',
+  fps: undefined,
+  t: 4.899999999999988,
+  paused: false,
+  sp: 5.472422886897236,
+  modal: false
+}
+{
+  cars: 46,
+  peds: 122,
+  x: 209.74821571529637,
+  y: 218.68483752036983,
+  car: 'taxi',
+  fps: undefined,
+  t: 6.849999999999981,
+  paused: false,
+  sp: 0.8845679676122153,
+  modal: false
+}
+no errors

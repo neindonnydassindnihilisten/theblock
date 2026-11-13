@@ -1,0 +1,18 @@
+modal true
+{
+  t: 'Auto besorgen',
+  n: 3,
+  say: 'Finde den Kiste in Am Wasserturm 4.',
+  rw: 1000
+}
+{
+  m: 8200,
+  wp: 'mp',
+  inv: { faust: 1, pistole: 24, flasche: 2, mp: 160 }
+}
+{
+  money: 8200,
+  own: 217,
+  inv: { faust: 1, pistole: 24, flasche: 2, mp: 160 }
+}
+no errors

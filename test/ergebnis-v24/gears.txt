@@ -1,0 +1,3 @@
+Auto { type: 'kritz', gear: 1, nitro: false }
+{"gang1":{"vf":4.48,"gear":1,"turbo":false},"gang2":{"vf":6.39,"gear":2,"turbo":false},"gang3":{"vf":8.93,"gear":3,"turbo":false},"R":{"vf":-3.9,"gear":"R","turbo":false},"bremseImGang1":{"vf":0,"gear":1,"turbo":false},"nitroKiste":{"vf":3.46,"gear":3,"turbo":false},"nitroGT":{"auto":"sport","vf":8.17,"gear":3,"turbo":true},"tippen":2}
+no errors

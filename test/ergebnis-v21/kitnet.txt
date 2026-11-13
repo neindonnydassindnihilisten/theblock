@@ -1,0 +1,22 @@
+{
+  size: 573,
+  hasDraw: null,
+  img: 'kit17pz830',
+  ready: true,
+  badKit: {
+    skin: 'm1',
+    c: {},
+    sag: 0,
+    hair: '',
+    beard: '',
+    face: '',
+    hat: '',
+    top: '',
+    jacket: '',
+    pants: '',
+    shoes: '',
+    chain: '',
+    acc: '',
+    draw: null
+  }
+} no errors

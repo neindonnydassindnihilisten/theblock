@@ -1,0 +1,23 @@
+modal true
+{
+  t: 'Kurierfahrt',
+  n: 2,
+  say: 'Hol das Paket in Windmill-Ecke 3.',
+  rw: 900
+}
+{
+  done: true,
+  money: 9900,
+  resp: [ 6, 0, 0 ],
+  done2: [
+    1, 0, 0, 0, 0,
+    0, 0, 0, 0
+  ]
+}
+{ m: 7200, wp: 'mp', inv: { faust: 1, pistole: 24, mp: 160 } }
+{
+  money: 7200,
+  own: 217,
+  inv: { faust: 1, pistole: 24, mp: 160, flasche: 1 }
+}
+no errors

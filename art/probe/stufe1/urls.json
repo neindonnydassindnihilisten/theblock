@@ -1,0 +1,18 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "12.11.2026, 13:45",
+ "auftrag": "python3 tools/prompt.py anker <name>",
+ "bilder": {
+  "figur": "https://v3b.fal.media/files/b/0ab22bf2/sSNPfVYxtH1A6bC_tDHby_OQWl7Lu2.png",
+  "altbau_fassade": "https://v3b.fal.media/files/b/0ab22b9b/5lwyTaP-xenuJaHAEkIQ8_rmx1QLNB.png",
+  "altbau_dach": "https://v3b.fal.media/files/b/0ab22bd8/OBeCyJig8CeUGKkwpYCWT_9iUeQCqc.png",
+  "platte_fassade": "https://v3b.fal.media/files/b/0ab22b9b/4ft9B13nqM4jW0GbqoOVg_Vo5ru9Sp.png",
+  "platte_dach": "https://v3b.fal.media/files/b/0ab22b9b/eXCN1XjO_3RXmU8RfpDGX_jdHRyARP.png",
+  "boden": "https://v3b.fal.media/files/b/0ab22b9b/z8OhNhh9iJ9rRSp49Kzum_TiYs2wb2.png",
+  "auto": "https://v3b.fal.media/files/b/0ab22b9b/wBJKgX2MlNtOTv8uhYD3V_V8LrgN2c.png",
+  "anzeige": "https://v3b.fal.media/files/b/0ab22b9b/PHrmasQozWvoDj29SOKrW_nm7bwqF2.png",
+  "altbau_dach_v1": "https://v3b.fal.media/files/b/0ab22b9b/csd15_UnedCU1jdgvUXsD_d8H8idt9.png",
+  "figur_v1": "https://v3b.fal.media/files/b/0ab22b9b/CjRAGHcJbfUsb_dlaLFji_Jcbsktcy.png",
+  "figur_v2": "https://v3b.fal.media/files/b/0ab22bd9/Wf6Dc78BrOWyUeo7ywBiu_CtiTo0Cx.png"
+ }
+}

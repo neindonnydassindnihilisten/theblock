@@ -1,0 +1,39 @@
+{
+ "refs": [
+  "https://v3b.fal.media/files/b/0ab1f8bf/FVzTJip9g7Nqc7zrWoyp__8QXFPkDU.png",
+  "https://v3b.fal.media/files/b/0ab1b313/Hz7ocftgS1GMZORpWUSqf_LchmSijm.png",
+  "https://v3b.fal.media/files/b/0ab1b313/OTuZQ5IFDMNTtndoKKPPy_QKsVFDKI.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/gUCUxOatWaptQutQKmWQo_JDA6Npcf.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/Q35La4FT8vCAUO-lzuqf8_tcbEPKkr.png",
+  "https://v3b.fal.media/files/b/0ab1d3eb/twfujEfpRiadgwMzd2Cld_Hr7rzRL9.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/U2jGleebWI8pmeZZnTbt0_hcXWYT2F.png",
+  "https://v3b.fal.media/files/b/0ab1b4f3/yUDqvZP1KtUow2S63pjQS_ETDS5gW7.png",
+  "https://v3b.fal.media/files/b/0ab1b313/8h4Fg8c5oG9Ic5h2BxD1u_pqNPhhY2.png",
+  "https://v3b.fal.media/files/b/0ab1b552/7eeMlOiqSqEbZEQA-dXrL_gElFJwvZ.png",
+  "https://v3b.fal.media/files/b/0ab1b551/iaJQ_vn_XxdaRBmyUHygI_ThtbIxHf.png",
+  "https://v3b.fal.media/files/b/0ab1b551/vEQ8HiFpDgi3ltvoXajRq_QlSirGMu.png",
+  "https://v3b.fal.media/files/b/0ab1c262/qfe4sM0y1I7u_Qwv1UXQa_w2mftv3P.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/c_TxSBF-J8g5wZDaAtCL8_GVj83Xpc.png",
+  "https://v3b.fal.media/files/b/0ab1b255/hZCTd_X_SdYV3IlQLHf-__NoPQLDUt.png",
+  "https://v3b.fal.media/files/b/0ab1b551/jpvyMO2gK49QSI7ZzgwX4_hvQ9mDja.png"
+ ],
+ "base": "All 16 images are drawn by the same artist with the same hand, pencils and paper. Image 1 is one part of an ordinary, lived-in 1990s Kreuzberg tenement facade by this artist. Draw a NEW matching part of the same facade, by this same artist, exactly like image 1: the same graphite and colored-pencil strokes and hatching, the same paper, the same plaster in the same tone and the same level of wear (intact and inhabited, worn, some grime, soot streaks and small cracks, small spots where brick shows, NOT derelict), the same straight-on front view without perspective, the same scale. The glass of any window shows NO reflections, only the dim room behind. No people, no readable text. ",
+ "parts": {
+  "fallrohr": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a plain piece of the wall with no opening, a rusty drainpipe running straight down the whole height from the very top edge to the very bottom edge of the sheet, a pipe bracket, a little soot.",
+  "durchfahrt": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a carriage gateway into the courtyard, an arched opening with a heavy old wooden gate standing half open, the dark passage and a bit of the courtyard behind, a few scribbled tags beside it.",
+  "rolltor": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a ground-floor garage or shop opening closed with a scratched metal roller shutter, a padlock at the bottom, a few scribbled tags and a torn sticker on the shutter.",
+  "gitter": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a ground-floor window protected by a simple iron grille, a low plinth of rough grey render at the bottom of the sheet, a few scribbled tags.",
+  "zugenagelt": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a window of an empty flat, boarded up from inside with old plywood behind the glass, one pane cracked, a faded sticker.",
+  "fenster2": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a double window with one wing tilted open, a net curtain moving a bit, a satellite dish mounted on the wall beside it.",
+  "fenster3": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a window with an old-fashioned plastic roller blind half pulled down, a wilted plant and an ashtray on the inner sill, a small crack in the plaster.",
+  "gesims": "The part is a WIDE horizontal strip, one window-bay wide and only a quarter of a storey high, filling the whole sheet edge to edge: the plain moulded storey band (cornice band) that runs between two floors of the facade, slightly weathered, with soot streaks running down from it. Nothing else.",
+  "dachkante": "The part is a WIDE horizontal strip, one window-bay wide and half a storey high, filling the whole sheet edge to edge: the top of the facade with the main cornice with small dentils, a zinc rain gutter on top and the edge of the roof tiles above it, rust streaks, a pigeon spike strip. Nothing below the cornice except a little plain wall.",
+  "sockel": "The part is a WIDE horizontal strip, one window-bay wide and a third of a storey high, filling the whole sheet edge to edge: the base of the facade at the pavement, a rough grey rendered plinth with splash dirt, a small basement window with a grate, a few scribbled tags and a dog-pee stain. Nothing else.",
+  "tuer": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: the house entrance, an old wooden double door with a transom window above, worn varnish, a brass handle, a doorbell panel with name tags, a few scribbled tags and stickers beside it, a low step.",
+  "laden": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a small ground-floor shop front of an old corner shop, a big shop window with goods behind it (bottles, crates, newspapers), a glass door, a blank empty sign board above, a few stickers and scribbled tags.",
+  "balkon": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a tall window door with a small wrought-iron balcony in front of it, slightly rusty but intact, a folding chair, an ashtray and a few beer bottles on the balcony, a plant in a pot.",
+  "wand": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a plain piece of the wall with no opening at all, only the worn plaster with a few hairline cracks, soot streaks and one small spot where brick shows.",
+  "spaeti": "The part is one window-bay wide and one storey high and fills the whole sheet, with the same amount of wall around the opening as in image 1. The part: a ground-floor late-night kiosk shop front with a faded striped awning, a shop window full of bottles, snacks and cigarette ads without readable words, a crate of empty bottles on the pavement edge, stickers on the door."
+ },
+ "night": "Edit image 1. Keep EXACTLY the same drawing, the same pencil strokes, the same window, framing and composition, pixel for pixel. Only change the time of day to a dark night: the wall, sill and frame become dark blue-grey night tones drawn with dense pencil hatching, and the room behind the window is lit by a warm yellow lamp, so the curtains glow warm. No reflections in the glass, no sky, no people, no text."
+}

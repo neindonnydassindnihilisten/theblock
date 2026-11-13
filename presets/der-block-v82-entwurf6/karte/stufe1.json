@@ -1,0 +1,360 @@
+{
+ "stadt": "Der Block",
+ "stufe": 1,
+ "felder": [
+  768,
+  768
+ ],
+ "massstab_m": 3,
+ "hoehe": {
+  "min": 1.0,
+  "max": 37.405731201171875,
+  "mittel": 17.02150535583496
+ },
+ "strassen": [
+  {
+   "n": "Ring",
+   "klasse": "schnell",
+   "laenge_m": 2307,
+   "von_m": 27.0,
+   "bis_m": 37.1,
+   "steigung_max": 3.0,
+   "grenze": 6,
+   "bruecke_felder": 188
+  },
+  {
+   "n": "Magistrale",
+   "klasse": "haupt",
+   "laenge_m": 1305,
+   "von_m": 31.7,
+   "bis_m": 34.4,
+   "steigung_max": 4.0,
+   "grenze": 8,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Westachse",
+   "klasse": "haupt",
+   "laenge_m": 1644,
+   "von_m": 3.9,
+   "bis_m": 34.6,
+   "steigung_max": 7.3,
+   "grenze": 8,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Achse",
+   "klasse": "haupt",
+   "laenge_m": 1665,
+   "von_m": 3.3,
+   "bis_m": 35.8,
+   "steigung_max": 7.3,
+   "grenze": 8,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Wallstraße",
+   "klasse": "haupt",
+   "laenge_m": 1602,
+   "von_m": 5.2,
+   "bis_m": 35.4,
+   "steigung_max": 7.7,
+   "grenze": 8,
+   "bruecke_felder": 12
+  },
+  {
+   "n": "Kaistraße",
+   "klasse": "haupt",
+   "laenge_m": 2313,
+   "von_m": 2.5,
+   "bis_m": 7.3,
+   "steigung_max": 4.3,
+   "grenze": 8,
+   "bruecke_felder": 19
+  },
+  {
+   "n": "Meile",
+   "klasse": "haupt",
+   "laenge_m": 1325,
+   "von_m": 9.2,
+   "bis_m": 11.7,
+   "steigung_max": 1.9,
+   "grenze": 8,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Schräge",
+   "klasse": "haupt",
+   "laenge_m": 1612,
+   "von_m": 6.0,
+   "bis_m": 18.8,
+   "steigung_max": 7.4,
+   "grenze": 8,
+   "bruecke_felder": 31
+  },
+  {
+   "n": "Feldstraße",
+   "klasse": "sammel",
+   "laenge_m": 1305,
+   "von_m": 15.7,
+   "bis_m": 20.3,
+   "steigung_max": 12.0,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Grenzstraße",
+   "klasse": "sammel",
+   "laenge_m": 860,
+   "von_m": 3.5,
+   "bis_m": 19.7,
+   "steigung_max": 3.9,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Rampenstraße",
+   "klasse": "sammel",
+   "laenge_m": 1022,
+   "von_m": 3.3,
+   "bis_m": 21.6,
+   "steigung_max": 4.6,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Bahnhofstraße",
+   "klasse": "sammel",
+   "laenge_m": 761,
+   "von_m": 9.3,
+   "bis_m": 22.2,
+   "steigung_max": 2.8,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Uferstraße",
+   "klasse": "sammel",
+   "laenge_m": 766,
+   "von_m": 2.6,
+   "bis_m": 10.6,
+   "steigung_max": 5.1,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Kanalbrücke",
+   "klasse": "sammel",
+   "laenge_m": 671,
+   "von_m": 3.0,
+   "bis_m": 15.8,
+   "steigung_max": 9.0,
+   "grenze": 12,
+   "bruecke_felder": 12
+  },
+  {
+   "n": "Stich Ost",
+   "klasse": "sammel",
+   "laenge_m": 396,
+   "von_m": 27.8,
+   "bis_m": 36.1,
+   "steigung_max": 7.8,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Stich West",
+   "klasse": "sammel",
+   "laenge_m": 378,
+   "von_m": 22.9,
+   "bis_m": 34.3,
+   "steigung_max": 7.4,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Hafenstraße",
+   "klasse": "sammel",
+   "laenge_m": 1207,
+   "von_m": 2.0,
+   "bis_m": 4.7,
+   "steigung_max": 4.4,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Hinterm Damm",
+   "klasse": "sammel",
+   "laenge_m": 775,
+   "von_m": 25.4,
+   "bis_m": 31.2,
+   "steigung_max": 12.0,
+   "grenze": 12,
+   "bruecke_felder": 2
+  },
+  {
+   "n": "Hangstraße",
+   "klasse": "sammel",
+   "laenge_m": 361,
+   "von_m": 14.3,
+   "bis_m": 20.4,
+   "steigung_max": 7.6,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Mittelstraße",
+   "klasse": "sammel",
+   "laenge_m": 468,
+   "von_m": 13.6,
+   "bis_m": 18.2,
+   "steigung_max": 6.8,
+   "grenze": 12,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Plattenweg West",
+   "klasse": "wohn",
+   "laenge_m": 531,
+   "von_m": 33.8,
+   "bis_m": 34.8,
+   "steigung_max": 0.8,
+   "grenze": 15,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Plattenweg Ost",
+   "klasse": "wohn",
+   "laenge_m": 774,
+   "von_m": 34.6,
+   "bis_m": 35.9,
+   "steigung_max": 1.7,
+   "grenze": 15,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Speicherstraße",
+   "klasse": "wohn",
+   "laenge_m": 120,
+   "von_m": 2.1,
+   "bis_m": 3.2,
+   "steigung_max": 1.8,
+   "grenze": 15,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Lotsenstraße",
+   "klasse": "wohn",
+   "laenge_m": 114,
+   "von_m": 2.2,
+   "bis_m": 3.7,
+   "steigung_max": 2.5,
+   "grenze": 15,
+   "bruecke_felder": 0
+  },
+  {
+   "n": "Fischmarktmole",
+   "klasse": "wohn",
+   "laenge_m": 197,
+   "von_m": 1.7,
+   "bis_m": 2.6,
+   "steigung_max": 1.8,
+   "grenze": 15,
+   "bruecke_felder": 0
+  }
+ ],
+ "durchfahrten": [
+  {
+   "strasse": "Westachse",
+   "x": 227,
+   "y": 198,
+   "strasse_m": 23.1,
+   "bahn_m": 29.2,
+   "licht_m": 5.3
+  },
+  {
+   "strasse": "Achse",
+   "x": 405,
+   "y": 215,
+   "strasse_m": 22.2,
+   "bahn_m": 28.2,
+   "licht_m": 5.2
+  },
+  {
+   "strasse": "Wallstraße",
+   "x": 657,
+   "y": 222,
+   "strasse_m": 21.4,
+   "bahn_m": 28.4,
+   "licht_m": 6.2
+  }
+ ],
+ "pruefung": [
+  {
+   "nr": "H2/S20",
+   "regel": "Steigung je Gerüststraße unter der Grenze ihrer Klasse",
+   "wert": "25 Straßen, alle in Ordnung",
+   "ok": true
+  },
+  {
+   "nr": "H5",
+   "regel": "Durchfahrt unter der Fernbahn mindestens 4.7 m",
+   "wert": "3 Durchfahrten, kleinste 5.2 m",
+   "ok": true
+  },
+  {
+   "nr": "B-Fern",
+   "regel": "Fernbahn höchstens 1.5 % Steigung",
+   "wert": "1.5 %, Gleis 24 bis 30 m, bis 26 m über Grund",
+   "ok": true
+  },
+  {
+   "nr": "B-Hoch",
+   "regel": "Hochbahn höchstens 4.0 % Steigung",
+   "wert": "4.0 %, Gleis 8 bis 42 m",
+   "ok": true
+  },
+  {
+   "nr": "B1",
+   "regel": "Hochbahn mindestens 5,5 m über Grund und Straße",
+   "wert": "6.5 m",
+   "ok": true
+  },
+  {
+   "nr": "H1",
+   "regel": "Gelände stetig: kein Sprung über 2 m zwischen Nachbarfeldern (Stellen über 22 % werden Hanggrün, Treppe oder Stützmauer)",
+   "wert": "größter Sprung 1.43 m; 4.7 % der Landfläche steiler als 22 %, 12.6 % steiler als 12 %",
+   "ok": true
+  },
+  {
+   "nr": "H4",
+   "regel": "Wasser liegt überall auf einem Spiegel",
+   "wert": "Spiegel 0.0 m, Land mindestens 1.0 m",
+   "ok": true
+  },
+  {
+   "nr": "K16",
+   "regel": "Höhenstufen von Süd nach Nord wie geplant",
+   "wert": "Kai 3 m · alter Kern 6 m · Meile 10 m · Wohnraster 16 m · Bahn 22 m · Platte 34 m",
+   "ok": true
+  },
+  {
+   "nr": "K4",
+   "regel": "Gerüst: jede bebaubare Stelle höchstens 60 Felder von einer Gerüststraße",
+   "wert": "größter Abstand 59 Felder, 95 % unter 35",
+   "ok": true
+  },
+  {
+   "nr": "O1",
+   "regel": "Schornstein des Kesselhauses von mindestens drei Hauptstraßen sichtbar (vorläufig: nur Gelände, noch ohne Häuser)",
+   "wert": "8: Ring, Magistrale, Westachse, Achse, Wallstraße, Kaistraße, Meile, Schräge",
+   "ok": true
+  },
+  {
+   "nr": "O1b",
+   "regel": "Kesselhaus höchstens 500 m von der Kartenmitte",
+   "wert": "400 m",
+   "ok": true
+  }
+ ]
+}

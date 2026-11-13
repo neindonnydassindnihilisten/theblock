@@ -1,0 +1,2 @@
+{ baseball: 24, sniperHp: 76, dead: false }
+no errors

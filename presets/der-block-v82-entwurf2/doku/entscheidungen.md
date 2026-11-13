@@ -1,0 +1,288 @@
+# THE BLOCK – Entscheidungen des Projektinhabers (laufende Liste, Stand 11.11.2026, 23:59 Uhr; Überholtes ist durchgestrichen und verweist auf den neuen Stand)
+
+Eine Stelle für alles, was entschieden ist. **Bei Widerspruch zu einem älteren Dokument gilt diese Liste.** Die Einzel-Dokumente werden mit der nächsten Fassung des Gesamtplans nachgezogen.
+(Arbeitskopie im Projektordner: `theblock/docs/plan/entscheidungen.md`.)
+
+## Fragerunde 11.11., 20:20
+- **Sichten: frei umschaltbar** (von oben, Third Person, Ego), alle drei gleichwertig.
+- **Figuren: Papierfiguren** (flache, gezeichnete Figuren in der 3D-Welt).
+- **Höhe: stärker, mit Steilstücken** (mehr Stufen, steile Straßen, Aussichtspunkte).
+- **Als Nächstes: erst den Gesamtplan neu schreiben.** Erledigt als `the-block-gesamtplan.md`, Fassung 2; wartet auf Abnahme.
+- Größe: Der Block (1,5 km) entspricht etwa einer Insel von GTA 3; weitere, größere Stadtteile sind gewollt. Die Karte wird dafür in Kacheln mit Übergängen angelegt.
+- Die Datenordner von GTA 3, Vice City und San Andreas sind ausgewertet (Studie, Teil F).
+
+## Stilvorlagen (Fragerunde 11.11., 20:40) – gilt für alle neuen Bilder
+- **Alle bisherigen Stilvorlagen sind raus, außer:** Bild A (`art/ui/vorschau/4-mix-a.webp`) und die Bilder im Stil der Hände.
+- **Gültige Vorlagen** (Blatt `art/stil/vorlagenblatt.png`, Nummern 1–27): Bild A; Armaturenbrett; Dreh-Hände (`art/roll`); Hände in allen Posen, roh und eklig (`art/fp/src`); Drogen-Bilder (Line, Pille, Pappe, Blech, Kruste, Drogen-Blatt); Innenraum Auto und Taxi-Rückbank; die Anzeigen-Vorschauen (Zettel + Edding, Fotokopie, Buntstift, Mischung B).
+- **Nicht mehr Vorlage:** die bisherigen Fassaden, die bisherigen Figuren (Passanten und eigene Figur), das Kiez-Lieblingsstück, Laden-Fronten, Auto-Blätter. Die Bilder bleiben im Spiel, bis sie neu gemacht sind; neue Bilder werden nicht mehr nach ihnen gemalt.
+- Das ist der früher besprochene **„leicht abgefuckte" Stil**: gezeichnet mit Stift, leicht übertrieben realistisch, von roh bis eklig.
+- **Inspiration Def Jam** (vom Projektinhaber, 20:40): der Look von Def Jam: Fight for NY und der 90er-Hip-Hop-Grafik: Urban Grunge (starke Konturen, Graffiti, Spritzer, harte Straßendynamik), rohes plakatives Grafikdesign aus der Graffiti-Kultur, fette Aufkleber-Schrift, Neon- und Scheinwerfer-Kontraste. **Soll wirken in:** Figuren, Anzeigen und Menüs, Schildern und Wänden in der Welt, Titelbild und Zwischenbildern.
+- **Ergänzung 20:55, Häuser im Bleistift-Stil:** Der Projektinhaber hat elf Bleistift- und Tuschezeichnungen von Straßen und Häusern und eine Zeichenanleitung (Altstadt-Fassade) als Richtung für Gebäude geschickt: „nur Hände als Vorlage für Städte ist vielleicht unklug." Gemeinsame Merkmale: sichtbare Schraffur (Fassaden von unten nach oben, Straße in Laufrichtung), Fenster dunkel mit hellem Spiegelstreifen, fette Bordstein- und Umrisslinien, Papier scheint durch, verwischte Wolkenhimmel, leicht schiefe Linien. **Diese Bilder sind Werke anderer Zeichner und werden nicht als Bildvorlage an fal gegeben;** sie dienen als Beschreibung der Zeichenweise. Daraus entstehen eigene Gebäude-Vorlagen („Stil-Anker"), die der Projektinhaber abnimmt und die dann für alle Gebäude gelten. Offen: wie viel Farbe (reiner Bleistift oder Bleistift mit wenig Farbe wie bei den Händen), wie sauber oder krakelig.
+- **21:00, Farbe und Leitvorlage:** Die Stadt wird **farbig**. **NBA Street ist „die perfekte Stilvorlage"**; die Bleistift-Bilder waren nur zur Orientierung für Häuser. Leitsatz: Street- und Hip-Hop-Ästhetik der 90er mit europäischem und deutschem Flair, alles gezeichnet wie auf einen karierten Block. **Strich nach Viertel** (sauber bis krakelig je nach Zustand) ist gewollt, „müsste aber gut durchgedacht und designed werden". Entwurf dazu: `the-block-stil.md`.
+- **21:03: Metall und Chrom sind raus** aus dem Stil („könnte irritieren").
+- **21:04 bis 21:10, Bausatz statt Karten-Gemälde:** Bilder sollen jede neue Karte und spätere Stadtteile überleben. Gewollt sind **schönere und einzigartige Gebäude, nicht nur Quader**, je Viertel passend. **Erst die Architektur mit Maßen festlegen, dann generieren.** Entwurf: `the-block-architektur.md` (Grundmaße, Formbausteine, Bausatz je Viertel, Einzelstücke, Prüfregeln).
+- Annahmen von Claude, weil nicht beantwortet (bitte korrigieren): Karos bleiben dünn über allem wie heute; Fassaden werden neu im Stil von Bild A und der Hände gemalt, Zustand je nach Schicht von roh bis eklig.
+
+## Altes Spiel (Fragerunde 20:40)
+- **Rausnehmen:** alte Stadt (Beton City), Kiez-Probe und Level-Editor dürfen aus dem Spiel entfernt werden. Die alten Fassungen bleiben als ZIP erhalten. Umsetzung zusammen mit dem Wechsel auf den neuen Motor, nicht vorher.
+- **Gesamtplan Fassung 2 ist noch nicht abgenommen** („Erst den Plan lesen"). Bis dahin nur Vorlagen und Proben, kein Bau am Motor.
+
+## Geschichte und Mächte (11.11., 22:02) – Einzelheiten in `the-block-geschichte.md`
+- **Anfang:** unschuldig im Knast → zwielichtiger Anwalt holt einen heraus → Kesselhaus von einem „anonymen Wohltäter" → kein Geld → freie Wahl, wie man anfängt (legal und illegal) → hocharbeiten, später Unternehmen kaufen.
+- Im Kesselhaus ist „zufälligerweise" alles für **Unterschlupf und die Anfänge einer Weedfarm**; der Rest kommt aus dem **Baumarkt**.
+- **„LKW" = Leberkäsweckle** (bestätigt).
+- **Bäckerei-Kette:** einzige Bäckerei im Block **und** an krummen Dingern beteiligt, wichtig für die Geschichte, zwielichtig, „aber guter Leberkäsweckle".
+- **Hafengang heißt „Fischgesichter"** (Platzhalter). Dazu eine **Plattenbaugang** (ohne Namen). Die Aufmerksamkeit von Bäckerei, Hafengang oder Plattenbaugang zieht man irgendwann „durch bestimmte Faktoren" auf sich.
+- **Geklärt (22:23): Es bleibt bei zwei Crews.** Die **Kiezgrößen von der Meile** (Türsteher, Schutzgeld) **kommen aus dem Plattenbau**; das ist die „Plattenbaugang". Die **Hafenleute** werden von allen anderen im Block als **„Fischgesichter"** beschimpft; wie sie wirklich heißen, weiß man am Anfang nicht. Dazu die Bäckerei-Kette als dritte Macht.
+- **Knast:** eigener, abgelegener Ort, nicht mit der Stadt verbunden; **vorerst ein Ladebild**. Später wäre gut: Man kann in den Knast kommen und auf verschiedenen Wegen wieder herauskommen.
+- **Orte der Handlung außerhalb des Blocks** (in anderen Stadtteilen) müssen am Anfang nicht gebaut werden. Annahme von Claude: Das betrifft Knast, Kanzlei und Zentrale der Bäckerei; der Baumarkt bleibt im Block, weil man dort für die Weedfarm einkauft.
+- **Namen: Platzhalter**, werden später ersetzt (Bäckerei-Kette, Anwalt, Crews).
+
+## Kesselhaus und Einrichten (11.11., 22:23)
+- **Das Kesselhaus hat einen schönen, alten, geräumigen Garten.**
+- **Innen:** industriell, Lagerhaus, alte Dampfmaschinen, „industrielle Stimmung, aber gemütlich". Irgendwo ist eine **coole Wohnung eingebaut**: ein gemütlicher Platz mitten im Industriechaos, **mit Ausblick auf alles, was man sich mit der Zeit einrichtet und aufbaut** (Lager, Weedplantage, andere „Labore", Möbel und Deko).
+- **Neue Mechanik: gekaufte Immobilien von innen einrichten.** Zum Beispiel über einen **cool gezeichneten Möbelkatalog**, aus dem man bestellt. **Inspiration: Die Sims.**
+
+## Karte 2: Größe und besondere Orte (11.11., 21:35)
+- **Größe: mittel.** 768 × 768 Felder = 2,3 km Kantenlänge, 5,3 km². Kachelgröße bleibt 64 Felder (12 × 12 Kacheln).
+- **Maßstab hochschrauben, nichts Bestimmtes aufblasen:** Die Stadt wächst als Ganzes und realistisch, nach den Stadt-Vorlagen (Hamburg, Berlin, Manhattan, Hongkong), den Karten- und Straßenbau-Regeln und den Verhältnissen; verbunden mit Bevölkerungsverteilung, benannten Personen und dem Sozialsystem.
+- **Öffentliche Sportplätze**, auf denen man trainieren kann; für alles kommen später Minispiele.
+- **Basketballplätze** (mehrere) für das spätere Basketball-Minispiel. **Ein besonderer, cooler Platz, an dem sich die „Korbfreunde" treffen.**
+- **Ein Skaterplatz** für die spätere Skateboard-Mechanik.
+- **Das „Kesselhaus":** die erste Basis, die man durch die Geschichte bekommt (Geschichte kommt noch). Ein altes, schönes Industriegebäude. Fotos vom Projektinhaber (21:44) liegen als Orientierung in `art/stil/orte/kesselhaus-*.jpg` (nur zum Ablesen von Form und Stimmung, nicht als Bildvorlage für den Generator). Was man sieht: weiß verputzter Hallenbau mit flachem Giebel und rundem Fenster darin, hohe Sprossenfenster in Dreiergruppen, roter Backstein-Schornstein mit Stahltreppe, grauer runder Betonturm an der Seite, niedriger Anbau mit rotem Ziegeldach und grünen Türen, Parkplatz und Grün davor. Innen eine hohe Maschinenhalle mit einem alten, graublau gestrichenen Großdiesel mit Schwungrad und Generator, Rohren, Geländern und gefliestem Boden.
+- **Altes, etwas „abgefucktes" Rathaus mit kleinem Marktplatz davor.**
+- **Platz der „Korbfreunde": unter der Hochbahn.** Muss später gut gestaltet werden.
+- **Prinzip für besondere Orte (21:44):** Manche besonderen Orte spielt man **nur in Ego oder Third Person**, sobald man dort ankommt; und es gibt eine **eigene, animierte Ansicht, wenn man daran vorbeifährt**. „Dieses Prinzip ist generell nicht schlecht für besondere Orte."
+- **Bäckerei-Kette mit Monopol im Block:** Dort kauft man „LKWs" (von Claude gelesen als Leberkäsweckle; bitte bestätigen) und anderes deutsches Fast Food. Name der Kette kommt vom Projektinhaber.
+- **Kleine Currywurst-Stände, immer wieder**, so gesetzt, dass sie im Straßensystem Sinn ergeben (Kreuzungen, Haltestellen, Märkte, vor Kneipen, am Hafen).
+- **Alles Genannte gehört in den Plan, auch als Mechanik** (Auftrag 21:44). Liste: Gesamtplan, Abschnitt 11.
+- „Sollte auch erstmal reichen für den Block."
+
+## Gebäudehöhe, Kamera und Skyline (11.11., 21:16)
+- **Hohe Häuser und Skyline sind gewollt, auch Wolkenkratzer.** Dass man von oben dann nur die Straße sieht, auf der man fährt, ist erwünscht („ist immersive").
+- **Regler für die Kamerahöhe** in der Sicht von oben.
+- **Fernsicht:** In der Ferne soll man die nächste Stadt an ihren Hochhausbezirken erkennen, auch wenn sie sehr weit weg ist („wäre der Wahnsinn").
+- Messung GTA 3 (Kollisionsdateien): Mitte der Gebäudehöhen 26 m, mittlere Hälfte 12 bis 44 m, höchstes Zehntel ab 67 m, Hochhäuser 170 bis 440 m; im rauen ersten Stadtteil Mitte 25 m, fast alles unter 50 m.
+- **Skyline der Nachbarstadt: gemischt** (Bankentürme, Büro-Hochhäuser und überzeichnete Wolkenkratzer nebeneinander).
+- **Fachwerk erstmal weglassen**; kommt später mit Altstadt-Bezirken. Der Bausatz „Fachwerk und Giebelhaus" ruht, der Alte Kern in Der Block wird Gründerzeit und älterer Altbau.
+- Folgen für die Technik: drei Detailstufen je Gebäude (nah mit allen Teilen, mittel als einfacher Körper mit Bild, fern als Umriss in der Skyline); jeder Stadtteil liefert aus dem Generator seinen Umriss für die Fernsicht; Sichtweite in Ego und Third Person bis zum Horizont für Umrisse, nicht für Einzelheiten.
+
+## Voraussetzungen für mehrere Stadtteile (Auftrag 20:25: „Lass uns diese Voraussetzungen erfüllen")
+- **Kacheln:** in der Karte seit V80 (64 Felder Kante, Anschlüsse am Rand, Prüfregeln W1–W5). Nachladen im Spiel kommt mit dem neuen Motor.
+- **Kleine Menge gleichzeitig:** erste Messung: 1.000 Leute kosten 1,4 ms Rechenzeit je Schritt (Budget 16 ms). Grenze wird das Zeichnen sein; Messung dafür im neuen Motor.
+- **Bilder:** fal ist wieder aufgeladen. Vor jedem Generieren wird gefragt. Bedarf Der Block: 74 Gebäude mit eigenem Bild (Läden, feste Bauten), rund 10 Fassaden-Bausätze für die übrigen 430 Häuser, dazu Papierfiguren.
+
+## Hauptziel und Messlatte (11.11., 19:12)
+- **Hauptziel:** Das Spiel soll wirklich so komplex und gut werden wie geplant. Alles, was dafür nötig ist, wird abgearbeitet.
+- **Messlatte für Qualität:** GTA 2, GTA 3, San Andreas und die modernen GTA, kombiniert mit allen anderen Vorbildern (Red Dead, Fable, Weed Firm, Sleeping Dogs).
+- **Zielgerät ist der PC.** Handys sind vorerst nicht wichtig (später mit Optimierung denkbar).
+- **Kein Festhalten am alten Code oder an HTML.** Eine andere Technik ist erlaubt, wenn sie besser ist. **Entschieden (19:29): Web-Technik bleibt, die Darstellung wird ganz auf 3D-Grafik umgestellt, die Grenzen werden gemessen;** Karte und Regeln werden so abgelegt, dass ein Umzug möglich bleibt.
+- **Höhe gehört in den Kartengenerator**, von der ersten Stufe an (Gelände, Brücken, Unterführungen, Rampen, Treppen), **so realistisch wie möglich im Verhältnis**. Umsetzung nach GTA 3: echte Höhe an jeder Stelle statt fester Ebenen (`the-block-re3-studie.md`, R1).
+- **Kampfsystem nach Sleeping Dogs**, dazu **verschiedene Kampfstile lernen wie in San Andreas**. Stile (bestätigt): Boxen im Boxkeller, Kickboxen in der Kampfsportschule, Ringen im Verein, Straßenkampf von einem alten Türsteher.
+- **Dev-Log als „Büchlein":** Verlauf des Projekts mit Screenshots und Beschreibungen der Arbeitsweise. Als Datei im Projektordner, auf Deutsch.
+- Das leere fal-Guthaben ist nur ein vorübergehendes Hindernis.
+- **Studie GTA 3, Vice City, San Andreas (Fassung 2):** `the-block-re3-studie.md`, 40 Prinzipien R1–R40. Zweite Quelle: gta-reversed (San Andreas).
+- **Stil bleibt:** gezeichnet, leicht „abgefuckt", mit Karos. Die Umstellung auf 3D-Grafik ändert nur die Technik, nicht den Look.
+- re3 (nachgebauter Quelltext von GTA 3): nur lesen, nur Prinzipien übernehmen, kein Code. Die Autoren erlauben nur Lernen und Modding; Take-Two hat 2021 geklagt, die Klage wurde 2023 fallen gelassen.
+
+## Recherche: Kampf
+- **Sleeping Dogs:** leichte Schläge (Kette bis fünf), schwere Schläge, Kombinationen daraus; Konter kurz vor dem Treffer (zu früh oder zu spät heißt einstecken), Konter entwaffnet; Griff gegen Gegner, die blocken: festhalten, mitziehen, schlagen, in andere werfen; Umgebung: gegriffenen Gegner zu einem markierten Gegenstand ziehen (Container, Rolltor, Säge); Angriffe aus dem Sprint, über Hindernisse springen und dabei entwaffnen; Knochenbrecher schüchtern Umstehende ein; „Face"-Leiste füllt sich durch gute Kämpfe, voll gibt sie Vorteile und Gegner zögern. Neue Techniken schaltet man nach und nach frei.
+- **San Andreas:** drei Stile bei drei Trainern (Boxen, Kung-Fu, Muay Thai), je Stil ein Lauf-Angriff, ein Boden-Angriff und eine Kombination; Voraussetzung 35 % Muskeln; Training an Geräten mit Tageslimit.
+
+## Arbeitsweise
+- **Immer alle Werkzeuge und gesammelten Informationen für den Zweck benutzen, für den sie gesammelt wurden** (Regel vom 11.11., 17:33). Für Karten heißt das: Generator (`tools/block.py`), Prüfer (`tools/block_pruef.py`), Verkehrssimulation, Kartenregeln, Straßenbau-Regeln, Bevölkerungsplan und die Stadt-Vorlagen. Keine Skizzen mehr aus Wegwerf-Skripten.
+- Erst der Verbindungsplan, dann bauen. Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann.
+- Vor jedem Generieren von Bildern fragen. Nichts geht online. Entfernen und Look ändern nur nach Rückfrage.
+
+## Stadt und Karte
+- Der Block ist der erste, raue Teil der Stadt; der zweite Stadtteil kommt später.
+- Vorlage Hamburg (St. Pauli und Hafen). Der große Hafen liegt am anderen Ufer. Hinüber: erst Fähre, später Tunnel.
+- 1 Feld = 3 Meter. ~~512 × 512 Felder~~ **(überholt: 768 × 768, siehe unten)**, etwa so groß wie St. Pauli. (Bestätigt durch die Richtlinie für Stadtstraßen: ein Fahrstreifen ist 2,75 bis 3,25 m breit, also ein Feld.)
+- Die Platte liegt hinter der Bahn.
+- ~~5 bis 20 Blöcke je Viertel.~~ **(überholt: 10 bis 40, Kartenregeln Fassung 4)**
+- Die Karte wird einmal neu erzeugt, nach Kartenregeln, Straßenbau-Regeln und Bevölkerungsplan.
+- Lagepläne kommen aus dem Generator und laufen durch Prüfer und Verkehrssimulation. Das Straßennetz wird zukunftsfest angelegt (`the-block-strassenbau.md`).
+- ~~Wahrzeichen: Platzhalter.~~ **(überholt: Schornstein des Kesselhauses und Hochbunker)**
+
+## Kartengenerator (gebaut 11.11., V77)
+- **`tools/stadtgen.py`** ist der neue Generator, **`tools/stadt_derblock.py`** die Beschreibung von Der Block, **`tools/stadt_pruef.py`** die unabhängige Prüfung. Der alte Generator `tools/block.py` und die alte Karte (`art/block/block_v76.json`) bleiben liegen.
+- Ablauf: Kanten → Gerüst als Graph → Flächen → Nebennetz als Graph → Felder → Bebauung → Gebäudedaten → Wege für Leute → Ausgabe. Danach Prüfung, Spiel bauen, Verkehr simulieren.
+- Die Karte liefert jetzt zusätzlich: `netz` (Knoten mit Art und Regelung, Kanten mit Klasse, Spuren, Einbahn, Parken, Rad, Bus, Tempo, Ebene), `gebaeude` (Nummer, Eingang, Wohnungen, Bewohner, Laden, Marke, kaufbar, Nebenräume), `ecken`, Übergänge, Haltestellen und `art/block/bauauftrag.json`.
+- **Angepasste Straßenbau-Zahlen** (gegenüber `the-block-strassenbau.md`, Entwurf 1): Knotenabstand Hauptstraße 24 Felder (72 m), Sammelstraße 18, Wohnstraße und Gasse 14; im alten Kern überall 14. Grund: Bei 30 Feldern passte in keine Masche des Gerüsts eine Seitenstraße. S2 gilt nur noch für die Schnellstraße.
+- **V79:** Der Bahndamm ist an Straßen und Wasser unterbrochen (stand vorher als Gebäude quer über der Straße). Neue Prüfregel S12b (kein Haus auf einer Fahrbahn) und Test `test/unterfuehrung.cjs` (Autos müssen wirklich durchfahren).
+- Noch nicht im Generator: Siedlung der 20er (P9), Kulisse am anderen Ufer, Unterführungen als echte Ebene (heute Lücke im Damm), Einbahnstraßen und Radwege im Verkehr (Daten sind da), Malpläne für den Boden, längliche Blöcke (A4), mehr Höfe in der Platte.
+
+## Bevölkerung
+- Mischform: ~~bis zu 400~~ **900** benannte Personen (geändert 23:22) mit echtem Leben, dazu namenlose Passanten.
+- Kinder nur als Kulisse. Platte gemischt (Familien, Jugendliche, Rentner, „alte Hasen"). Herkunft gemischt nach Viertel.
+- **Kriminalität:** Verhältnis wie echt (meist Diebstahl), Häufigkeit doppelt so hoch wie der erste Vorschlag: alle paar Minuten etwas Kleines in Sichtweite, etwa jede Spielstunde etwas Hartes.
+- **Fahrräder: richtig, mit fahrenden Leuten.** Der Spieler fährt auch.
+- Erinnerung sperrt vorerst nichts; ob sie je eine Mechanik sperrt, wird vor dem Einbau geklärt.
+
+## Crews (ersetzt „vorerst eine Crew")
+- **Zwei rivalisierende Crews von Anfang an:**
+  - **Kiezgrößen von der Meile:** Ältere, stellen Türsteher, nehmen Schutzgeld. Gefährlich, mit Regeln.
+  - **Hafenleute:** Schmuggel über Kai und Speicher, Verbindung zum anderen Ufer.
+- **Am Anfang ignorieren sie den Spieler.**
+- Namen, Farben, Bosse: Platzhalter, kommen vom Projektinhaber.
+
+## Immobilien und Geld
+- Vorbild: **San Andreas, gemischt mit Fable.**
+- Kaufbar sind Immobilien und Einzelläden. **Ketten vorerst nicht.**
+- **Mieter erst ohne Folgen** (nur Einnahmen). Folgen sind als späteres Update vorgesehen; die Karte legt schon an, wer wo wohnt.
+- **Geld wird abgeholt:** Legale Miete holt man selbst ab; später kann man Leute einstellen, die das übernehmen. Geld aus krummen Sachen sammelt sich vor Ort bis zu einer Grenze.
+- **Banken:** Geld muss irgendwo liegen. Kein Online-Banking; Bargeld, Bank und Verstecke sind getrennte Orte.
+- **Unterschlupf wie in San Andreas:** speichern, Garage, Kleiderschrank. Der Mixtape-Laden speichert weiterhin auch.
+- **Growhaus zuerst** (Dachboden, Laube, leere Wohnung). **Schoki selbst herstellen.** Das ist der „Start ins Business" und zieht die Aufmerksamkeit der Crews auf den Spieler.
+- **Vorbild Weed Firm 1 und 2** (eine der ersten Inspirationen für das Spiel). Was dem Projektinhaber daran Spaß gemacht hat: anpflanzen, mit **gekauftem Wasser** gießen, warten, ernten, verkaufen, **selbst rauchen, mit den Kunden umgehen**. Laut Bewertungen: verschiedene Sorten, Musik vom Plattenspieler lässt Pflanzen schneller wachsen, mit Kunden einen rauchen, Aufgaben je Stufe, Gefahr durch korrupte Polizisten und Gangster, Raum und Laden mit Postern, Böden und Zubehör einrichten, humorvolle Geschichte, viele Figuren und Minispiele.
+
+## Marken und Gebäude
+- Läden werden richtige Gebäude mit eigenem Design. Die Karte liefert je Gebäude einen Bauauftrag für die Bildgenerierung (`the-block-bauauftrag.md`).
+- Marken je Schicht, satirisch an echte angelehnt, auch schlecht übersetzt und Denglisch. Namen: `the-block-marken.md` (dort stehen die vom Projektinhaber gesetzten Namen und die Drafts).
+- **Fitnessstudio** muss es geben, zum Trainieren wie in San Andreas.
+
+## Sprüche und Meldungen
+- Wenn man stirbt: **„Siehst du was passiert?"** (vom Projektinhaber, 11.11.)
+
+## Neue Spielsysteme (aus San Andreas, vom Projektinhaber gewählt)
+- **Fähigkeiten wachsen durch Tun** (fahren, laufen, schießen).
+- **Körper verändert sich** (Essen, Training im Fitnessstudio, Rausch, Schlägereien); Leute reagieren darauf.
+- **Einbrüche in Wohnungen.**
+- **Freizeit-Minispiele** (Billard, Basketball, Tanzen, Automaten).
+- **Glücksspiel als sehr wichtiges Element:** viele verschiedene Spiele, so gut und genau wie möglich. Eine vollständige Casino-Simulation, dazu illegale Pokerrunden, Pferdewetten und Ähnliches.
+
+## Mehrspieler
+- Erst 4 Spieler, später gern mehr. Beides (zusammen und gegeneinander), zuerst zusammen. Welt hängt vorerst am Gastgeber. Zehn Regeln: `the-block-mehrspieler.md`.
+
+## Recherche-Notizen
+
+**San Andreas (was Fans feiern):** Fähigkeiten und Werte, die durch Tun wachsen; Körper, der sich verändert; Revierkämpfe mit Wellen, Gegenangriffen und Einnahmen je Gebiet; drei Städte, die sich nacheinander öffnen; Einbrüche; 37 Unterschlüpfe (speichern, Garage, Schrank, von 6.000 bis 120.000 Dollar); 10 Geschäfte, davon nur 3 zu kaufen, die übrigen durch Aufträge freigeschaltet, mit Tageseinnahmen von 2.000 bis 10.000 Dollar, die man am Dollarzeichen vor dem Laden abholt.
+
+**Glücksspiel in San Andreas:** Blackjack, Video-Poker, Roulette, Glücksrad, Automaten; Pferdewetten in Wettbüros mit Einsätzen von 5 bis 10.000 Dollar und Quoten bis 12 zu 1. Eine versteckte Fähigkeit steigt mit dem Umsatz und öffnet höhere Einsätze und Kredit. Wer Schulden nicht zahlt, wird von bewaffneten Geldeintreibern verfolgt.
+
+**Glücksspiel für die 90er in Deutschland (vom Projektinhaber am 11.11. so bestätigt):** Spielhalle mit Automaten, staatliche Spielbank mit Roulette und Blackjack, Trabrennbahn und Wettbüro, Hinterzimmer mit Poker und Würfeln, Hütchenspieler auf der Meile, Wetten auf Kämpfe und Rennen. **Lotto wie in echt** (Schein am Kiosk, Ziehung, echte Chancen: man kann wirklich Glück haben) und **Rubbellose**.
+
+**Straßenmaße (vom Projektinhaber geliefert):** Stadtstraße 2,75 bis 3,25 m je Fahrstreifen, Gehweg in der Regel mindestens 2,50 m (an Engstellen 1,00 bis 1,50 m); Landstraße 3,25 bis 3,75 m; Autobahn 3,50 bis 3,75 m je Fahrstreifen, Seitenstreifen 3,00 m.
+
+## Vor einer Veröffentlichung zu klären
+- Markennamen mit genug Abstand zu echten Marken; echte Markennamen nur mit Erlaubnis.
+- Glücksspiel und Drogen heben die Altersfreigabe und werden von den App-Stores streng geprüft.
+- Rechte an generierten Bildern, Server statt claude.ai-Diensten.
+
+## Quellen
+- San Andreas, Immobilien: https://gtabase.com/gta-san-andreas/properties
+- San Andreas, Revierkämpfe: https://gtaintel.com/news/san-andreas-territory-war-mechanics
+- San Andreas, vermisste Funktionen: https://www.sportskeeda.com/gta/5-gta-san-andreas-features-mysteriously-never-seen-series
+- San Andreas, Glücksspiel: https://gtaintel.com/news/san-andreas-las-venturas-gambling-guide
+- Weed Firm: https://www.levelwinner.com/weed-firm-replanted-cheats-tips-tricks-to-grow-your-virtual-pot-and-earn-from-it/
+- Sleeping Dogs, Kampf: https://primagames.com/news/mean-streets-sleeping-dogs-hong-kong-fighting-surv
+- San Andreas, Studios und Kampfstile: https://www.gtabase.com/gta-san-andreas/side-missions/gyms
+- re3: https://github.com/hottabxp/re3 · Klage: https://www.pcgamer.com/take-two-dismisses-lawsuit-against-grand-theft-auto-modders
+
+## Kesselhaus-Lage und Immobilien innen (11.11., 22:40)
+- **Einrichten: zuerst feste Stellflächen, freies Raster später.** („Klar")
+- **Lage Kesselhaus:** relativ zentral, in einem alten ehemaligen Industriegebiet, in dem alles zerfallen ist außer dem Kesselhaus. **Rundherum schön grün** (überwucherte Brache, alter Garten).
+- **Aussehen:** soll den Fotos des Projektinhabers aus derselben Perspektive ähnlich sehen.
+- **Garten am Anfang:** Anbau draußen, Grillen mit Leuten, Werkstatt, Hund.
+- **Alle kaufbaren Immobilien** haben einen eigenen Stil je nach Viertel und sind einrichtbar. Vorschlag Claude: Grundriss-Vorlagen je Immobilienart, Stil aus Bausatz und Strich-Stufe des Viertels, gleiche Stellflächen und gleicher Katalog; nur das Kesselhaus ist ein Einzelstück.
+- **Kesselhaus-Fotos (22:46):** Der Projektinhaber hat eigene Fotos aus anderem Winkel geschickt (drei HEIC-Dateien, hier noch nicht lesbar) und ein fremdes, öffentlich zugängliches Bild der anderen Seite (`art/stil/orte/kesselhaus-andere-seite-FREMD.jpg`: helle Putzfassade mit abgeschrägten Ecken, hohe Sprossenfenster zwischen ockerfarbenen Pfeilern, Schriftband oben, daneben Torbogen „1925" und gelber Backsteinbau). **Das fremde Bild geht nicht als Vorlage an den Bildgenerator, nur als Beschreibung.** Den Spruch an der Fassade ersetzen wir durch einen eigenen.
+- **Eigene Fotos des Projektinhabers (22:48), dürfen als Bildvorlage dienen:** `art/stil/orte/kesselhaus-rueckseite1-eigen.png` und `-rueckseite2-eigen.png` (Rückseite: runder roter Backstein-Schornstein mit Blechhaube direkt am Gebäude, weißer Putzbau mit abgeschrägten Ecken, Giebel mit Rundfenster, verzinkte Außentreppe, niedriger Anbau mit kleinen Fensterreihen, rechts hohe Fensterwand). `art/stil/orte/industrieruine-eigen.png`: **Vorlage für das zerfallene Industriegebiet rund ums Kesselhaus** (Backsteinruine mit achteckigem Turm und kaputtem Spitzdach, eingestürzte Dächer, Birken wachsen aus dem Gemäuer, Rohrleitungen, Graffiti am Sockel, Bauzaun, Stahlmast, überwucherte Brache, Waldhügel dahinter).
+- **Kesselhaus innen, Aufbau (22:53):** Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen"). Unten die Dampfmaschine und daneben der **freie Lagerplatz**, auf dem sich über die Zeit alles entwickelt (Lager, Plantage, „Labore"). **Oben auf der Empore der gemütliche Wohnbereich**, von dem man gleichzeitig **in den Garten und ins Grüne** und **hinunter auf den Lagerplatz** schaut. An der Emporenwand alte Schalttafeln. Vorlagen (fremd, nur Beschreibung): `art/stil/orte/kesselhaus-halle-von-oben-FREMD.jpg` (Tische und Leute darauf gehören nicht dazu), `kesselhaus-vorne-wikipedia-FREMD.jpg` (Giebel mit Rundfenster, drei hohe Fenster, vorgesetzter niedriger Anbau mit rotem Ziegeldach, Schornstein rechts, runder Turm links).
+- **Fotos als Vorlage (23:04):** Das Kesselhaus ist öffentliches Gut, veröffentlicht wird vorerst nichts. Daher: **Für interne Entwürfe dürfen auch die fremden Kesselhaus-Fotos als Vorlage dienen.** Vor einer Veröffentlichung wird das Kesselhaus aus komplett eigenen Fotos neu erzeugt (der Projektinhaber hat Zugang). Gilt nur fürs Kesselhaus, nicht für fremde Zeichnungen oder Spielbilder.
+- **Kesselhaus ähnlich, aber nicht eins zu eins** (älter, abgewohnter, eigener Spruch, eigenes Umfeld): einverstanden.
+- **Dampfmaschine wieder in Gang setzen:** vorbereiten, muss nicht sein.
+- **Verbindungsplan Fassung 4** (Abschnitt 9: was Karte 2 liefern muss) geschrieben.
+- **23:20: Alles aufgefrischt** (Auftrag „Aktualisiere erst alles, Regeln und Plan auffrischen mit allem neuen"): Arbeitsregeln, Gesamtplan, Architektur, Geschichte, Stil-Leitbild, CLAUDE.md.
+- **23:12: Fachjargon ist erlaubt.** Die alte Regel „ohne Fachjargon" ist aufgehoben.
+- **23:12: Fachjargon ist erlaubt.** Die alte Regel „ohne Fachjargon" entfällt; knapp und auf Deutsch bleibt.
+
+## 23:17 – Lage, Zerfall, Innenräume
+- **Topografie einverstanden:** Wasser und Hafen im Süden; Platte oben am Hang, Altbau und Meile in der Mitte, Hafen unten.
+- **Ruinen:** Es muss keine echten Ruinen geben. Das Ruinen-Foto war Inspiration für das „Zerfallene" rund ums Kesselhaus; auch das ist kein Muss.
+- **Innenräume: Wände, Böden und Möbel sind änderbar.**
+- Regelwerk für Karte 2 abgeglichen: Rangfolge und Überschreibungen älterer Docs stehen in `the-block-verbindungen-karte2.md`, Abschnitt 9.0. Arbeitstitel „Altes Werk" für das Gebiet ums Kesselhaus (Platzhalter).
+
+## 23:22 – Sauber arbeiten
+- **900 benannte Personen.** („Dadurch dass wir eh nicht alle gleichzeitig simulieren, ist das doch relativ egal.")
+- **Ältere Docs werden neu geschrieben, nicht überschrieben:** „Auf jeden Fall neuschreiben, damit keine Fehler passieren, wir müssen sauber arbeiten." Erledigt 23:50: Kartenregeln Fassung 4, Straßenbau Fassung 2, Bevölkerung Fassung 3. Regel für die Zukunft: Ändert eine Entscheidung ein Regel-Doc, wird das Doc selbst neu gefasst; keine Überschreibungstabellen.
+
+## 23:31 – Name des Werksgeländes, weitere Docs
+- **„Hörma und Söhne"** ist der Platzhalter-Name für das alte Werksgelände rund ums Kesselhaus (ersetzt Claudes Arbeitstitel „Altes Werk"). Der Name kann am Torbogen stehen.
+- Die Zuordnung Baumarkt → Ostkreuz, Skaterplatz → Kanalviertel, Korbfreunde-Platz → Hafenrand: **passt.**
+- Auch die übrigen älteren Docs werden gegengelesen und neu gefasst („Ja, mach."). Erledigt: Immobilien F2, Bauauftrag F2, Baukasten 2 (Archiv), Der Block F2, Verkehr F2, NPC-System F2, Mehrspieler F2, Verbindungsplan nachgeführt.
+- **Wunsch (23:32): Werkzeug, das erzeugte Karten als „Preset" speichert.**
+- **Preset-Werkzeug gebaut (23:40):** `tools/preset.py`. Erstes Preset `der-block-v81` (heutige Übergangskarte, gesperrt). Regel: Jede erzeugte Karte wird gesichert, abgenommene werden gesperrt.
+
+## 23:44 – Presets und Durchsicht
+- **Preset-Namen:** Name des Stadtteils plus aktuelle Version, mit der Doku verbunden, „damit man alles rückverfolgen kann". Umgesetzt: `<stadtteil>-v<version>[-<zusatz>]`, Kopie aller Plan-Dokumente im Preset, Karten-Logbuch `docs/plan/karten-logbuch.md`. Erstes Preset heißt jetzt `der-block-v81`.
+- **Alle übrigen Docs gegengelesen und neu gefasst** („Geh trotzdem zur Sicherheit alles durch"): Übersicht `the-block.md`, Vorbilder, Ideen, Figuren, Zusammenarbeit, Marken, GTA-2-Studie, Gameplay-Recherche. Nicht angefasst: `karoland-ideen.md` (anderes Projekt).
+- Offen: Richtwert „kaufbar je Viertel" – Claude meinte Stückzahlen (25–35 Häuser in der Mitte), der Projektinhaber verstand Prozent (25–35 %).
+
+## 23:49 – Start Karte 2
+- **Kaufbar:** rund 100 bis 130 Häuser auf der ganzen Karte (Stückzahlen wie im Immobilien-Doc), nicht ein Drittel aller Häuser.
+- **Karte 2 entsteht in drei Stufen, je mit Abnahme:** (1) Gelände, Wasser, Bahn, Hauptnetz; (2) Zonen, Nebennetz, besondere Orte; (3) Häuser, Plätze, Bevölkerung.
+- **Motor-Probe direkt nach der Karte,** auf einer Kachel mit Platzhalter-Klötzen, vor den Bildmengen.
+
+## Karte 2, Stufe 1 (11.11., kurz vor Mitternacht) – liegt zur Abnahme vor
+- Neu: `tools/stadt_derblock2.py` (Beschreibung von Karte 2), `tools/gelaende.py` (Höhe in Metern), `tools/karte2_stufe1.py` (Pläne und Prüfung). Ergebnis in `art/karte2/`, gesichert als Preset `der-block-v82-stufe1`.
+- **Setzungen von Claude, die der Projektinhaber abnehmen oder ändern kann:**
+  - Der Block liegt auf einem Rücken über dem Strom; **Kanal und Wallgraben liegen in Tälern auf Wasserhöhe**, weil ein Kanal sonst von der Platte (40 m) zum Strom (0 m) Schleusen bräuchte.
+  - Höhen: Kai 3 m, alter Kern 6 m, Meile 10 m, Wohnraster 16 m, Bahn 22 m, Platte 39 m (bis 44 m).
+  - **Fernbahn auf Damm (rund 6 m über Grund) und als Viadukt über beide Täler** (bis 26 m hoch); drei Durchfahrten mit 5,2 bis 5,4 m.
+  - **Der Ring überspannt die Täler als Hochbrücke.**
+  - **Hochbahn** steigt vom Kai (Gleis 9 m) am Wall entlang bis zur Platte (Gleis 45 m), höchstens 4 %.
+  - Neue Gerüststraßen wegen der größeren Karte: Mittelstraße, Hangstraße (am Kanalhang), Hinterm Damm; Bahnhofstraße verlängert; die beiden Stiche in der Platte sind Sammelstraßen.
+  - **Kanalaue:** Der Talgrund am Kanal unterhalb der Platte bleibt grün.
+  - **Hörma und Söhne** liegt zwischen Feldstraße und Fernbahn, westlich der Achse (400 m von der Kartenmitte); das Tor steht an der Feldstraße genau in der Flucht der Grenzstraße. Kesselhaus auf 20 m Höhe.
+  - Aufschüttungen bis 4 m werden als Damm gebaut, darüber gilt eine Straße als Brücke.
+- Prüfung Stufe 1: 11 Regeln, 0 Fehler. O1 (Sichtbarkeit des Schornsteins) ist vorläufig, weil noch keine Häuser stehen.
+
+## 12.11., 0:08 – Rückmeldung zu Stufe 1
+- **Topografie mit den beiden Tälern: passt erstmal.** Eine Alternative ist nur nötig, wenn Claude sie für nötig hält (Claude: nicht nötig).
+- **Hangkante zur Platte: etwas unruhiger.** Umgesetzt: eine Kerbe am Stich West (die Straße steigt in der Kerbe hinauf), ein Vorsprung östlich der Achse, kleinere Wellen.
+- **Hörma und Söhne liegt gut.**
+- **Etwas mehr Hafenrand.** Umgesetzt: Das Ufer des Stroms liegt 24 Felder (72 m) weiter südlich; neue Hafenstraße als Schleife über den Hafenrand; der Fischhafen ist entsprechend länger.
+- Stand gesichert als Preset `der-block-v82-stufe1b`. Prüfung: 11 Regeln, 0 Fehler.
+- Schwachstelle: Die Straße „Hinterm Damm" läuft am Hangfuß an ihrer Steigungsgrenze (12 %) und braucht ein kurzes Brückenstück; in Stufe 2 anders führen oder streichen.
+
+## 12.11., 0:15 – Straßennetz
+- Erster Zwischenstand von Stufe 2 ist das **volle Straßennetz** (vor Zonen und besonderen Orten).
+- **Blockgrößen: Mischung** aus realistischen Altbau-Blöcken (etwa 60 × 125 m) und kleinteiligeren Blöcken wie in GTA (50 bis 80 m).
+- **Größe reicht:** Der Block als erster Stadtteil entspricht etwa einer Insel aus GTA 3.
+
+## Karte 2, Stufe 2a (12.11., 0:20) – Straßennetz als Zwischenstand
+- **Nebennetz neu gebaut** (neu bauen statt flicken): Flächen werden in Blöcke geteilt, statt gerade Linien durch ganze Flächen zu legen. Das alte Verfahren ließ auf der größeren Karte die meisten Flächen leer (34 km, 91 Blöcke). Jetzt: **42 km Straßen, 250 Kreuzungen und Einmündungen, 153 Blöcke, im Mittel 45 × 81 m.**
+- Straßenbau Fassung 3: neue Regeln S5b (genau gegenüber wird Kreuzung) und S6b (Wohnstraßen dürfen alle 48 m einmünden).
+- Neu in der Beschreibung: Plattenweg West und Ost (zweite Längsstraße in der Platte), Speicherstraße und Lotsenstraße am Hafenrand, Flächen „Bahnhofsgelände" und „Bahnböschung".
+- Bekannte Mängel dieses Zwischenstands: einzelne lose Enden im alten Kern und an der Schrägen; Platte, Hafenrand, Schlachthof und Bahnhofsgelände haben noch keine Erschließung (Wege, Höfe, Hallenstraßen kommen mit der Bebauung); 15 kurze Stücke sind zu steil für ihre Klasse und werden Steilstück oder Treppe; die Höhe der Nebenstraßen ist nur vom Gelände abgelesen, noch nicht ausgerundet.
+- Prüfung des Zwischenstands: S1 11 lose Enden (Fehler), S20 15 Stücke zu steil (Fehler), S4 in Ordnung.
+- Gesichert als Preset `der-block-v82-stufe2a`.
+
+## Karte 2, Stufe 2b (12.11., 0:45) – Zonen, Reviere, Orte; liegt zur Abnahme vor
+- Rückmeldung zum Straßennetz (0:27): „Passt alles so."
+- Netz bereinigt: Einmündungen werden beim Teilen exakt eingetragen (keine losen Enden mehr); 16 kurze Steilstücke am Kanalhang und am Wall (bis 20,6 %, höchstens 39 m) gelten als Steilstück nach Regel.
+- **191 Zonen** nach Charakter, im Mittel rund 21.000 m². Arten: Wohnen einfach, Wohnen besser (am Kanal), alter Kern, Meile, Geschäftsstraße, Rathaus und Markt, Bahnhofsgegend, Platte, Platte-Zentrum, Hafenrand, Schlachthof, Feld, Hörma und Söhne, Grün.
+- **Zustand je Zone (1 sauber bis 4 kaputt) ist ein Vorschlag von Claude:** am Kanal 1, Wohnraster und Geschäftsstraßen 2, alter Kern, Meile, Bahnhof, Platte, Hafen 3, Feld, Werk und östlicher Hafenrand 4; mit Streuung um eine Stufe.
+- **Reviere:** Kiezgrößen auf der Meile (8 Zonen), zu Hause in der Platte; Hafenleute am Hafenrand (12 Zonen); je ein Treffpunkt.
+- **13 Bäckerei-Filialen** (jede bewohnte Zone höchstens 350 m entfernt, zuerst an den Stationen), **12 Currywurst-Stände**, 5 Basketballplätze samt Platz der Korbfreunde, 3 Bolzplätze, 2 Trainingsorte, 4 Kampfschulen. Lagen sind ungefähr; die Adresse (Haus, Eingang) kommt mit den Häusern in Stufe 3.
+- Prüfung: Stufe 1 11 Regeln, Stufe 2a 3 Regeln, Stufe 2b 8 Regeln, zusammen 22, 0 Fehler. Preset `der-block-v82-stufe2b`.
+- Noch offen in Stufe 2: Höhe je Wegknoten ausrunden (N1), Belegungstabellen je Zonenart (Z3), Hanggrün als eigene Zonen nördlich der Bahn, alte Werkstraßen im Werk.
+
+## 12.11., 0:37 – „Erst alle Risiken beseitigen vor dem Commit"
+- **Erster voller Lauf des Hauptgenerators auf Karte 2** (bisher lief nur das Straßennetz): läuft in 8 Sekunden durch. 924 Häuser, 900 benannte Bewohner verteilt, 101 kaufbare Gebäude, 102 von 144 Kacheln belegt.
+- Der Hauptprüfer meldete beim ersten Lauf 8 Verstöße; alle behoben:
+  - Abstand der Einmündungen auch zwischen Nebenstraßen (S5): genau gegenüber oder mindestens 14 Felder.
+  - Kaufhalle stand auf dem neuen Plattenweg (S12b): Plattenweg nach Norden verlegt.
+  - Hafenstraße mündete spitz und zu dicht ein (S3, S6): Enden neu gelegt, im Westen als Verlängerung der Grenzstraße.
+  - Haltestellen an Hochbahn-Stationen ohne Übergang (S13): bekommen einen eigenen Übergang, auf Hauptstraßen mit Mittelinsel.
+  - Nebenstraße zu dicht neben der Schrägen (S10): solche Lagen werden verworfen.
+  - Zwei Steilstücke über 60 m: solche Lagen bleiben frei.
+  - Prüfregeln an die Fassungen der Docs angeglichen: K1 (10–60 Blöcke auf der großen Karte), S6 mit S6b, K4 ohne schmale Streifen.
+- **Stand der Prüfung: Hauptprüfer 30 Regeln, Stufenprüfungen 22 Regeln, 0 Fehler.** Karte 1 entsteht weiter unverändert (Gegenprobe über das Preset).
+- Gesichert als Preset `der-block-v82-entwurf1`.
+- **Was Stufe 3 noch leisten muss (keine Prüfregel deckt es bisher ab):** Hafenrand ist fast leer (Speicher und Hallen fehlen); Hörma und Söhne ohne Kesselhaus und Werkstraßen; Häuser kennen die Höhe nicht (Platte steht teils im Hang, Regel H3 fehlt im Prüfer); Höhe steht nicht in der Kartendatei; Blockränder sind locker bebaut statt geschlossen; ein Laden (Tuner) findet keinen Platz; Architektur-Maße (ganze Fassadenfelder, Bausatz, Strich-Stufe) fehlen je Haus.
+
+## 12.11., 0:48 – Hafenrand, Werk, Reviere
+- **Hafenrand:** lockere Hallen mit Lagerplätzen und Brachen, dazu **Hafen-Infrastruktur der Hafenleute** (Anlagen, die der Crew gehören).
+- **Hörma und Söhne:** nur das Kesselhaus und ein paar überwachsene Mauerreste. Keine weiteren Hallen.
+- **Die Meile ist als Ganzes ein Revier** (Kiezgrößen). Passt dazu, dass die Hafenleute viel Platz am Hafen haben.

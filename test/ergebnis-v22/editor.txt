@@ -1,0 +1,18 @@
+{
+  blocks: [ [ 4612, -1 ], [ 135, 0 ], [ 150, 1 ] ],
+  objs: 2,
+  spawn: { x: 31.5, y: 40.5 },
+  undo: 16
+}
+{
+  mode: 'play',
+  run: true,
+  paused: false,
+  lanes: 200,
+  cars: 18,
+  peds: 76
+}
+{ len: 1232, same: true, mode: 'editor' }
+no errors
+{ touch: true, scroll: 390, w: 390, hidden: false }
+no errors

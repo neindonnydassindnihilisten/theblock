@@ -1,0 +1,23 @@
+gesperrt [
+  'true Juwelier (Villenviertel) | Ab Ruf 12 (du hast 0). Erst kleine Dinger drehen: Taxi, Kurier, Aufträge, Überfälle. | ¤1.500',
+  'true Geldtransporter (Uptown) | Ab Ruf 35 (du hast 0). Erst kleine Dinger drehen: Taxi, Kurier, Aufträge, Überfälle. | ¤4.000',
+  'true Bank (Innenstadt) | Ab Ruf 70 (du hast 0). Erst kleine Dinger drehen: Taxi, Kurier, Aufträge, Überfälle. | ¤8.000'
+]
+start ohne Ruf false
+Ruf nach Kurier 6
+Juwelier frei? null Transporter Ab Ruf 35 (du hast 12). Erst kleine Dinger drehen: Taxi, Kurier, Aufträge, Überfälle.
+Transporter ohne Juwelier Erst den Juwelier schaffen.
+Händler [ { x: 216, y: 127, v: 'Innenstadt' }, { x: 185, y: 345, v: 'Hafen' } ]
+Prompt undefined
+gekauft {
+  garage: [
+    { type: 'taxi', color: '#f2c53d', broken: false, pat: '', rim: '' }
+  ],
+  out: 1,
+  money: 47480
+}
+drin { seat: 'drive', type: 'taxi', wanted: 0 }
+kaputt [ { type: 'taxi', color: '#f2c53d', broken: true, pat: '', rim: '' } ]
+save {"ruf":50,"garage":[{"type":"taxi","color":"#f2c53d","pat":"","rim":"","broken":true}]}
+repariert [ { type: 'taxi', color: '#f2c53d', broken: false, pat: '', rim: '' } ] kostet 900
+no errors

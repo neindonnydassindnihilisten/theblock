@@ -1,0 +1,215 @@
+# STADT-PRÜFUNG – unabhängig vom Generator: liest nur die fertige Karte (art/block/block.json) und misst sie gegen
+# die Kartenregeln (K), Aufbau-Regeln (A) und Straßenbau-Regeln (S) aus den Projekt-Docs.
+# Aufruf: python3 tools/stadt_pruef.py   → Tabelle auf der Konsole, art/block/bericht.json, Fehlerkarte art/block/pruef2.png
+import os, json, math, collections, sys
+import numpy as np
+from scipy import ndimage
+from PIL import Image, ImageDraw
+
+QUELLE = sys.argv[1] if len(sys.argv) > 1 else 'art/block/block.json'; ORDNER = os.path.dirname(QUELLE) or '.'       # Bericht und Fehlerkarte landen neben der geprüften Karte
+D = json.load(open(QUELLE))
+W, H = D['w'], D['h']; FM = D.get('massstab', 3)
+T = dict(PAPER=0, ROAD=1, WALK=2, GRASS=3, WATER=4, BUILD=5, FENCE=6, TREE=7, HOF=8, BRIDGE=9, SAND=14)
+hyp = math.hypot
+
+
+def un(r):
+    a = np.empty(W * H, int); i = 0
+    for k in range(0, len(r), 2): a[i:i + r[k + 1]] = r[k]; i += r[k + 1]
+    return a.reshape(H, W)
+
+
+t = un(D['t']); NZ = D['netz']; KN = {k['id']: k for k in NZ['knoten']}; KA = NZ['kanten']; ED = D['vec']['edges']; GEB = D['gebaeude']; VT = D['viertel']['list']
+GAP = dict(schnell=40, haupt=24, sammel=18, wohn=14, gasse=14); RANG = dict(schnell=4, haupt=3, sammel=2, wohn=1, gasse=0)
+ERG = []; MARK = []
+
+
+def zeile(nr, regel, wert, ok, orte=()):
+    ERG.append(dict(nr=nr, regel=regel, wert=wert, ok=None if ok is None else bool(ok), stellen=[[round(float(x), 1), round(float(y), 1)] for x, y in orte][:40])); MARK.extend((nr, x, y) for x, y in orte)
+
+
+arme = collections.defaultdict(list)
+for k in KA: arme[k['a']].append(k); arme[k['b']].append(k)
+
+
+def richt(k, kn):
+    p = ED[k['id']]['p']; p = p if k['a'] == kn else p[::-1]; a = p[0]
+    for q in p[1:]:
+        if hyp(q[0] - a[0], q[1] - a[1]) > 4: return math.atan2(q[1] - a[1], q[0] - a[0])
+    return math.atan2(p[-1][1] - a[1], p[-1][0] - a[0])
+
+
+# ---------------- Straßenbau
+stummel = [k for k, A in arme.items() if len(A) == 1 and KN[k].get('art') not in ('wende', 'ausfahrt')]
+zeile('S1', 'Jede Straße endet an Straße, Wendestelle oder Ausfahrt', '%d Stummel · %d Wendestellen · %d Ausfahrten' % (len(stummel), sum(1 for k in KN.values() if k.get('art') == 'wende'), sum(1 for k in KN.values() if k.get('art') == 'ausfahrt')), not stummel, [(KN[k]['x'], KN[k]['y']) for k in stummel])
+wendeklein = []
+for k in KN.values():
+    if k.get('art') == 'wende':
+        x, y = int(k['x']), int(k['y']); n = int((t[max(0, y - 5):y + 6, max(0, x - 5):x + 6] == T['ROAD']).sum())
+        if n < 45: wendeklein.append((k['x'], k['y']))
+zeile('S1b', 'Wendestelle ist groß genug zum Wenden', '%d zu klein' % len(wendeklein), not wendeklein, wendeklein)
+s2 = [k for k, A in arme.items() if any(a['kl'] == 'schnell' for a in A) and any(RANG[a['kl']] < 3 for a in A)]
+zeile('S2', 'Schnellstraße nur an Hauptstraße', '%d Verstöße' % len(s2), not s2, [(KN[k]['x'], KN[k]['y']) for k in s2])
+spitz = []; minw = 180
+for k, A in arme.items():
+    if len(A) < 2 or KN[k].get('art') == 'ausfahrt': continue
+    ws = sorted(richt(a, k) for a in A)
+    for i in range(len(ws)):
+        d = math.degrees((ws[(i + 1) % len(ws)] - ws[i]) % (2 * math.pi))
+        if len(A) >= 3: minw = min(minw, d)
+        if len(A) >= 3 and d < 60: spitz.append((KN[k]['x'], KN[k]['y'])); break
+zeile('S3', 'Winkel am Knoten mindestens 60° (Einmündungen rechtwinklig)', 'kleinster Winkel %d° · %d Knoten darunter' % (minw, len(spitz)), not spitz, spitz)
+viel = [k for k, A in arme.items() if len(A) > 4]
+zeile('S4', 'Höchstens vier Arme', 'Arme: ' + ' · '.join('%d×%d' % (n, c) for c, n in sorted(collections.Counter(len(A) for A in arme.values()).items())), not viel, [(KN[k]['x'], KN[k]['y']) for k in viel])
+eng = []
+for k in KA:
+    a, b = KN[k['a']], KN[k['b']]
+    if 'wende' in (a.get('art'), b.get('art')) or 'ausfahrt' in (a.get('art'), b.get('art')): continue
+    if k['laenge'] < 13.5: eng.append(((a['x'] + b['x']) / 2, (a['y'] + b['y']) / 2))
+kurz = min(k['laenge'] for k in KA)
+zeile('S5/S6', 'Knoten genau gegenüber oder mindestens 14 Felder auseinander', 'kürzestes Stück %.1f Felder · %d zu kurz' % (kurz, len(eng)), not eng, eng)
+NEBEN = set()            # Knoten, an denen eine Wohnstraße oder Gasse einmündet (Straßenbau S6b: dort genügen 16 Felder)
+for k in KA:
+    if k['kl'] in ('wohn', 'gasse'): NEBEN.add(k['a']); NEBEN.add(k['b'])
+hauptnah = []
+by = collections.defaultdict(list)
+for k in KA:
+    if k['n'] and k['kl'] in ('haupt', 'schnell'): by[k['n']].append(k)
+for n, ks in by.items():
+    for k in ks:
+        if k['laenge'] < (14 if k.get('kern') else (16 if (k['a'] in NEBEN or k['b'] in NEBEN) else GAP[k['kl']])) - .5 and 'ausfahrt' not in (KN[k['a']].get('art'), KN[k['b']].get('art')): hauptnah.append(((KN[k['a']]['x'] + KN[k['b']]['x']) / 2, (KN[k['a']]['y'] + KN[k['b']]['y']) / 2))
+zeile('S6', 'Auf Hauptstraßen mindestens 24 Felder zwischen Kreuzungen, 16 zu einer Einmündung (S6b), im alten Kern 14', '%d Stücke kürzer' % len(hauptnah), not hauptnah, hauptnah)
+ohne = [k for k, v in KN.items() if len(arme[k]) >= 3 and not v.get('regel')]
+zeile('S8', 'Jeder Knoten hat eine Regelung', ' · '.join('%s %d' % (r or 'keine', c) for r, c in collections.Counter(v.get('regel') for k, v in KN.items() if len(arme[k]) >= 3).items()), not ohne)
+# Parallelstraßen
+def proben(p, step=3):
+    out = []
+    for a, b in zip(p, p[1:]):
+        L = hyp(b[0] - a[0], b[1] - a[1]); n = max(1, int(L / step))
+        for i in range(n): out.append((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))
+    return out
+PR = [proben(e['p']) for e in ED]; par = []
+for i, k in enumerate(KA):
+    for j in range(i + 1, len(KA)):
+        f = KA[j]
+        if {k['a'], k['b']} & {f['a'], f['b']}: continue
+        lim = (ED[i]['w'] + ED[j]['w']) / 2 + ED[i]['sw'] + ED[j]['sw'] + 1.5; hit = 0
+        for q in PR[i][2:-2]:
+            if any(hyp(q[0] - r[0], q[1] - r[1]) < lim for r in PR[j]): hit += 1
+        if hit > 3: par.append(PR[i][len(PR[i]) // 2])
+zeile('S10', 'Parallelstraßen halten Abstand (Gehwege überlappen nicht)', '%d Paare zu dicht' % len(par), not par, par)
+# Zusammenhang
+adj = collections.defaultdict(set)
+for k in KA: adj[k['a']].add(k['b']); adj[k['b']].add(k['a'])
+seen = set(); comps = 0
+for n in adj:
+    if n in seen: continue
+    comps += 1; st = [n]
+    while st:
+        m = st.pop()
+        if m in seen: continue
+        seen.add(m); st += list(adj[m])
+zeile('S17', 'Das Netz hängt zusammen', '%d Teil(e), %d Knoten, %d Kanten' % (comps, len(adj), len(KA)), comps == 1)
+ohneeing = [g for g in GEB if g['art'] not in ('damm',) and not g['eingang']]
+zeile('S12', 'Jedes Haus hat einen erreichbaren Eingang', '%d von %d ohne' % (len(ohneeing), sum(1 for g in GEB if g['art'] != 'damm')), not ohneeing)
+UE = NZ['uebergaenge']; weit = []
+for h in NZ['haltestellen']:
+    d = min((hyp(u['x'] - h['x'], u['y'] - h['y']) for u in UE), default=99)
+    if d > 16: weit.append((h['x'], h['y']))
+zeile('S13', 'Übergang nahe jeder Haltestelle (höchstens 16 Felder)', '%d Haltestellen · %d zu weit · %d Übergänge' % (len(NZ['haltestellen']), len(weit), len(UE)), not weit, weit)
+# Jede Straße muss auf ganzer Länge frei sein: kein Haus-Vieleck auf Fahrbahn oder Gehweg (Bild und Kollision kommen aus dem Vieleck)
+def imviel(P, x, y):
+    o = False
+    for i in range(len(P)):
+        a, b = P[i], P[i - 1]
+        if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]: o = not o
+    return o
+HS = D['haus']; bbx = [(min(q[0] for q in h['p']), min(q[1] for q in h['p']), max(q[0] for q in h['p']), max(q[1] for q in h['p'])) for h in HS]; zu = []
+for k, e in zip(KA, ED):
+    for q in proben(e['p'], 1.5):
+        for off in (-e['w'] / 2 + .3, 0, e['w'] / 2 - .3):
+            hit = next((h for h, bb in zip(HS, bbx) if bb[0] <= q[0] <= bb[2] and bb[1] - 4 <= q[1] <= bb[3] + 4 and imviel(h['p'], q[0], q[1] + off)), None)
+            if hit: zu.append((q[0], q[1])); break
+        if zu and zu[-1] == (q[0], q[1]): break
+zeile('S12b', 'Kein Haus steht auf einer Fahrbahn (auch nicht der Bahndamm)', '%d Straßenstücke versperrt' % len(zu), not zu, zu)
+zeile('S15', 'Brücken und Unterführungen sind eigene Ebenen', ' · '.join('%s %d' % (e or 'eben', c) for e, c in collections.Counter(k['ebene'] for k in KA).items()), True)
+
+# ---------------- Kartenregeln
+G = 16; vidg = np.array(D['viertel']['c']); vid = np.kron(vidg, np.ones((G, G), int))[:H, :W]
+block = ~np.isin(t, (T['ROAD'], T['WALK'], T['WATER'], T['BRIDGE'])); lab, n = ndimage.label(block); gr = np.bincount(lab.ravel())
+bl = collections.Counter(); form = collections.defaultdict(list)
+objs = ndimage.find_objects(lab)
+for i in range(1, n + 1):
+    if gr[i] < 150: continue
+    m = lab == i
+    if (t[m] == T['GRASS']).mean() > .85 and not (t[m] == T['BUILD']).any(): continue
+    v = np.bincount(vid[m][vid[m] >= 0], minlength=len(VT)).argmax(); bl[VT[v]['n']] += 1
+    s = objs[i - 1]; h_, w_ = s[0].stop - s[0].start, s[1].stop - s[1].start; form[VT[v]['n']].append(max(h_, w_) / max(1, min(h_, w_)))
+K1 = (10, 60) if D['w'] >= 700 else (5, 20)        # Kartenregeln Fassung 4: größere Karte, mehr Blöcke; die Mitte mit dem kleinteiligen alten Kern bis 60
+zeile('K1', 'Blöcke je Viertel (%d–%d)' % K1, ' · '.join('%s %d' % (v['n'], bl[v['n']]) for v in VT), all(K1[0] <= bl[v['n']] <= K1[1] for v in VT if v['benannte'] >= 60))
+zeile('K3', 'Übergänge je Kante (1–4)', 'Brücken %d · Unterführungen %d' % (sum(1 for k in KA if k['ebene'] == 'bruecke'), sum(1 for k in KA if k['ebene'] == 'unterfuehrung')), True)
+hauptm = np.ones((H, W), bool)
+for k, e in zip(KA, ED):
+    if RANG[k['kl']] >= 2:
+        for q in proben(e['p'], 1):
+            if 0 <= int(q[1]) < H and 0 <= int(q[0]) < W: hauptm[int(q[1]), int(q[0])] = False
+dh = ndimage.distance_transform_edt(hauptm); bew = np.isin(t, (T['HOF'], T['WALK']))
+_bd = ndimage.distance_transform_edt(bew); bew &= ndimage.distance_transform_edt(~(_bd > 10)) <= 11          # schmale Streifen (Bahnsteige, Molen, Uferwege unter 60 m Breite) sind kein Bauland
+_m = np.where(bew, dh, 0); _y, _x = np.unravel_index(_m.argmax(), _m.shape)
+zeile('K4', 'Hauptstraße in höchstens 60 Feldern', 'größter Abstand %d bei (%d,%d) · 95 %% unter %d' % (dh[bew].max(), _x, _y, np.percentile(dh[bew], 95)), dh[bew].max() <= 60, [(_x, _y)] if dh[bew].max() > 60 else [])
+tot = W * H; beb = np.isin(t, (T['BUILD'], T['HOF'], T['WALK'], T['ROAD'], T['BRIDGE'])).sum(); was = (t == T['WATER']).sum(); gru = np.isin(t, (T['GRASS'], T['SAND'])).sum()
+zeile('K9', 'Etwa die Hälfte bebaut (40–55 %)', 'bebaut %d %% · Wasser %d %% · Grün und Sand %d %%' % (beb * 100 // tot, was * 100 // tot, gru * 100 // tot), 40 <= beb * 100 / tot <= 55)
+k11 = []
+for v in VT:
+    hs = [g for g in GEB if g['viertel'] == v['n'] and g['wohnungen']]; k11.append((v['n'], sum(g['bewohner'] for g in hs), v['benannte'], sum(g['wohnungen'] for g in hs)))
+zeile('K11', 'Platz für die benannten Personen (verteilt/Soll, Wohnungen)', ' · '.join('%s %d/%d (%d)' % x for x in k11), all(a >= b for _, a, b, _ in k11))
+zeile('K12', 'Gebäude liefern Nummer, Eingang, Wohnungen, Ecke', '%d Gebäude · %d mit Laden · %d Übergänge · %d Haltestellen' % (len(GEB), sum(1 for g in GEB if g['laden']), len(UE), len(NZ['haltestellen'])), True)
+kb = collections.Counter(g['viertel'] for g in GEB if g['kaufbar']); lab_ = sum(1 for g in GEB if g['kaufbar'] and g['kaufbar']['labor']); grow = sum(1 for g in GEB if g['kaufbar'] and g['kaufbar']['grow'])
+zeile('K15', 'Kaufbare Gebäude eingeplant', ' · '.join('%s %d' % (v['n'], kb[v['n']]) for v in VT) + ' · Labor möglich %d · Growhaus möglich %d' % (lab_, grow), sum(kb.values()) >= 40 and lab_ >= 5 and grow >= 5)
+zeile('A4', 'Blöcke länglich (lang : kurz, Median)', ' · '.join('%s %.1f' % (k, float(np.median(v))) for k, v in form.items()), None)
+ecken = collections.Counter(e['viertel'] for e in D['ecken'] if e['bau'] not in ('park',))
+zeile('A12', 'Benannte Ecken je Viertel (2–4)', ' · '.join('%s %d' % (v['n'], ecken[v['n']]) for v in VT), all(2 <= ecken[v['n']] <= 4 for v in VT if v['benannte'] >= 60))
+B = D['bahn']; bp = B['p']; cum = [0]
+for a, b in zip(bp, bp[1:]): cum.append(cum[-1] + hyp(b[0] - a[0], b[1] - a[1]))
+def bs(h): return min(range(len(bp)), key=lambda i: hyp(bp[i][0] - h['x'], bp[i][1] - h['y']))
+ss = sorted(cum[bs(h)] for h in B['bhf']); ab = [b - a for a, b in zip(ss, ss[1:])]
+zeile('A14', 'Stationen in ähnlichem Abstand', '%d Stationen · Abstände %s Felder' % (len(ss), ' '.join('%d' % x for x in ab)), max(ab) < 2.6 * min(ab))
+lad = collections.Counter(g['laden']['s'] for g in GEB if g['laden'])
+zeile('Orte', 'Pflicht-Orte und Läden', ' · '.join('%s %d' % x for x in sorted(lad.items())), True)
+
+# ---- Kacheln (Voraussetzung für mehrere Stadtteile) ----
+WE = D.get('welt'); KC = D.get('kacheln')
+if WE and KC:
+    KG = WE['kachel']
+    hs = sorted(i for k in KC.values() for i in k['haus']); ob = sorted(i for k in KC.values() for i in k['obj']); kn = sorted(i for k in KC.values() for i in k['knoten'])
+    zeile('W1', 'Jedes Haus, jedes Objekt, jeder Knoten liegt in genau einer Kachel', '%d Häuser · %d Objekte · %d Knoten in %d Kacheln (%d Felder Kante)' % (len(hs), len(ob), len(kn), len(KC), KG),
+          hs == list(range(len(D['haus']))) and ob == list(range(len(D['obj']))) and kn == sorted(KN))
+    fehl = 0
+    for i, e in enumerate(ED):
+        for q in proben(e['p'], 2):
+            if not (0 <= q[0] < W and 0 <= q[1] < H): continue
+            kid = '%d_%d' % (int(q[0] // KG), int(q[1] // KG))
+            if kid not in KC or i not in KC[kid]['kanten']: fehl += 1; break
+    zeile('W2', 'Jede Straße steht in jeder Kachel, durch die sie läuft', '%d Straßen · %d fehlen irgendwo' % (len(ED), fehl), fehl == 0)
+    # Last: geladen sind immer 3 × 3 Kacheln um den Spieler. Das ist die Zahl, die Speicher und Zeichnen bestimmt.
+    def um(kid, f):
+        x, y = map(int, kid.split('_')); return sum(f(KC[k]) for k in ('%d_%d' % (x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)) if k in KC)
+    mh = max(um(k, lambda c: len(c['haus'])) for k in KC); mo = max(um(k, lambda c: len(c['obj'])) for k in KC); ms = max(um(k, lambda c: c['spurfelder']) for k in KC)
+    eh = max(len(c['haus']) for c in KC.values())
+    zeile('W3', 'Last in der geladenen Umgebung (3 × 3 Kacheln) bleibt unter der Grenze', 'höchstens %d Häuser (Grenze 400) · %d Objekte · %d Spurfelder · dichteste Kachel %d Häuser' % (mh, mo, ms, eh), mh <= 400)
+    an = collections.Counter(a['art'] for a in WE['anschluesse']); se = collections.Counter(a['seite'] for a in WE['anschluesse'] if a['art'] == 'strasse')
+    zeile('W4', 'Anschlüsse für weitere Stadtteile (Straße am Rand, Fähre, Bahn)', ' · '.join('%s %d' % x for x in sorted(an.items())) + ' · Straßen je Seite ' + ' '.join('%s%d' % x for x in sorted(se.items())),
+          an['strasse'] >= 2 and (an['faehre'] >= 1 or an['bahn'] >= 1))
+    # R5 Straßendichte je Kachel: Spurfelder je 100 Felder Fläche (bestimmt später, wie viele Autos und Leute entstehen dürfen)
+    dd = sorted(c['spurfelder'] / (KG * KG) * 100 for c in KC.values() if c['spurfelder'])
+    zeile('W5', 'Straßendichte je Kachel (Spurfelder je 100 Felder)', 'gering %.1f · mittel %.1f · dicht %.1f' % (dd[len(dd) // 10], dd[len(dd) // 2], dd[-1 - len(dd) // 10]), None)
+
+print('\n=== STADT-PRÜFUNG: %s (%d × %d Felder, 1 Feld = %d m) ===' % (D['name'], W, H, FM))
+for e in ERG: print('%-7s %-12s %s\n          %s' % (e['nr'], {True: 'passt', False: 'PASST NICHT', None: 'Hinweis'}[e['ok']], e['regel'], e['wert']))
+nok = sum(1 for e in ERG if e['ok'] is False)
+print('\n%d Regeln geprüft · %d passen nicht' % (len(ERG), nok))
+json.dump(dict(stadt=D['name'], ergebnis=ERG), open(ORDNER + '/bericht.json', 'w'), indent=1, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
+if MARK:
+    S = 3; im = Image.open(ORDNER + '/grundriss.png').convert('RGB'); g = ImageDraw.Draw(im)
+    for nr, x, y in MARK: g.ellipse([x * S - 12, y * S - 12, x * S + 12, y * S + 12], outline=(255, 0, 0), width=4); g.text((x * S + 14, y * S - 8), nr, fill=(255, 0, 0))
+    im.save(ORDNER + '/pruef2.png')

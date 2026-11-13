@@ -1,0 +1,49 @@
+{
+  cars: 21,
+  peds: 81,
+  x: 207.5,
+  y: 221.5,
+  car: null,
+  fps: undefined,
+  t: 0.3833333333333333,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 30,
+  peds: 94,
+  x: 203.78333370166283,
+  y: 218.67819856014907,
+  car: null,
+  fps: undefined,
+  t: 2.2999999999999967,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 35,
+  peds: 108,
+  x: 204.2705913811167,
+  y: 218.67984525749512,
+  car: 'kritz',
+  fps: undefined,
+  t: 4.799999999999988,
+  paused: false,
+  sp: 4.592808940339703,
+  modal: false
+}
+{
+  cars: 43,
+  peds: 122,
+  x: 204.2705913811167,
+  y: 218.67984525749512,
+  car: 'kritz',
+  fps: undefined,
+  t: 6.733333333333315,
+  paused: false,
+  sp: 2.4242083670676577,
+  modal: false
+}
+no errors

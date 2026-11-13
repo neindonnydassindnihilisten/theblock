@@ -1,0 +1,4 @@
+{ trees: 401, at: { x: 215, y: 220 }, theme: '#8f2ee8' }
+groundTag gibt es noch (wird nicht mehr aufgerufen): undefined
+Theme Kings/eigene Crew: [ '#0f6ae0', '#8f2ee8' ]
+no errors

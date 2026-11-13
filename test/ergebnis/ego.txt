@@ -1,0 +1,21 @@
+{ ok: true, on: true, active: true, gl2: true }
+kiez 265,211 blick 40
+altstadt 120,213 blick 40
+china 33,207 blick 40
+city 215,130 blick 40
+villen 188,33 blick 40
+platte 361,188 blick 40
+hafen 164,344 blick 40
+kiez 265,211 blick 40
+{ car: true }
+{ on: false, shown: false }
+[
+  'Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  'The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio',
+  '[.WebGL-0xe6c0bf4ec00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels'
+]

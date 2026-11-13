@@ -1,0 +1,49 @@
+{
+  cars: 21,
+  peds: 75,
+  x: 207.5,
+  y: 221.5,
+  car: null,
+  fps: undefined,
+  t: 0.41666666666666663,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 31,
+  peds: 83,
+  x: 206.12877280269203,
+  y: 218.64842374013043,
+  car: null,
+  fps: undefined,
+  t: 2.3166666666666633,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 39,
+  peds: 96,
+  x: 206.29112305805424,
+  y: 218.64989168024655,
+  car: 'klammer',
+  fps: undefined,
+  t: 4.8333333333333215,
+  paused: false,
+  sp: 3.4204559182186345,
+  modal: false
+}
+{
+  cars: 48,
+  peds: 114,
+  x: 206.29112305805424,
+  y: 218.64989168024655,
+  car: 'klammer',
+  fps: undefined,
+  t: 6.749999999999981,
+  paused: false,
+  sp: 2.9001972692620233,
+  modal: false
+}
+no errors

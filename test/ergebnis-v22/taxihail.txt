@@ -1,0 +1,25 @@
+{"wo":"Villenviertel","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Uptown","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.4}
+{"wo":"Yard","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Innenstadt","frei":0,"start":14,"neu":true,"ph":"wait","s":4,"entfernt":0,"endAbst":2.4}
+{"wo":"Chinatown","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":3.6}
+{"wo":"Altstadt","frei":0,"start":14,"neu":true,"ph":"wait","s":5,"entfernt":0,"endAbst":2.4}
+{"wo":"Kiez","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Plattenbau","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.6}
+{"wo":"Plattenbau Süd","frei":0,"start":14,"neu":true,"ph":"wait","s":3,"entfernt":0,"endAbst":2.5}
+{"wo":"Hafen","frei":0,"start":18,"neu":true,"ph":"wait","s":4,"entfernt":0,"endAbst":2.4}
+vorbei Uptown 11 vorbeifahrendes wait 2 s
+vorbei Chinatown 16 anderes(neu true, meins 102 fahrer true, anderes 121 luft 14) wait 3.5 s
+vorbei Plattenbau 13 vorbeifahrendes wait 2.5 s
+vorbei Industriegebiet 15 anderes (meins weg) wait 3.5 s
+vorbei Yard 15 anderes (meins weg) wait 4.5 s
+vorbei Altstadt 16 anderes(neu true, meins 114 fahrer true, anderes 15 luft 14) wait 3 s
+vorbeifahrendes Taxi hält: 2 / 6
+entgegen wait 2.5 s entfernt 0
+entgegen wait 6.5 s entfernt 0
+entgegen wait 0.5 s entfernt 0
+entgegen wait 1.5 s entfernt 0
+entgegen wait 12 s entfernt 0
+entgegengehen klappt: 5 / 5
+angekommen 10 / 10 Schnitt 3 s, weggefahren >15: 0
+no errors

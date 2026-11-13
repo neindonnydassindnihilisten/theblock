@@ -1,0 +1,13 @@
+ok   F8 öffnet
+ok   Übersicht zeigt Kohle und Ruf
+ok   Kohle, lose Scheine, Platten, Heists
+ok   Unverwundbar 100
+ok   Bullen weg
+ok   Auto herzaubern
+ok   Ortsgruppen ["Läden 72","Telefone 9","Haltestellen 12","Lagerhallen 33","Viertel 11","Crew-Blöcke 61","Verstecke 18","Immobilien 30","Sonstiges 1"]
+ok   Sprung zum Ort [204.5,142.3]
+ok   Spruch ergänzt
+ok   Farben Dogs
+ok   Nacht
+ok   Esc schließt nur das Menü {"open":false,"paused":false,"mode":"play"}
+no errors

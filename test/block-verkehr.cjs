@@ -1,0 +1,8 @@
+/* Der Block: fährt der Verkehr? 40 s laufen lassen, Autos zählen, die sich kaum bewegt haben; dazu Bildrate. */
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1300,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n')[1]));
+await p.goto('file:///home/claude/theblock/dist/test.html');await p.waitForTimeout(800);await p.evaluate(()=>{__TB.Style.hasProfile=true});await p.click('#bPlay');await p.waitForTimeout(300);await p.keyboard.press('Enter');await p.waitForTimeout(1500);
+const orte=(process.env.AT||'290,205;470,180;110,330;340,410').split(';').map(s=>s.split(',').map(Number));
+for(const[x,y]of orte){await p.evaluate(([x,y])=>{const P=__TB.Game.player;P.x=x+.5;P.y=y+.5;__TB.Game.wanted=0;__TB.Render.snap();window.__a=null},[x,y]);await p.waitForTimeout(6000);
+ await p.evaluate(()=>{window.__a=new Map(__TB.World.cars.filter(c=>c.driver&&c!==__TB.Game.car).map(c=>[c,[c.x,c.y]]));window.__f=0;const t0=performance.now();const f=()=>{window.__f++;if(performance.now()-t0<20000)requestAnimationFrame(f)};f()});await p.waitForTimeout(20500);
+ console.log(x,y,JSON.stringify(await p.evaluate(()=>{let n=0,steht=0,weg=0;for(const[c,q]of __a){if(c.dead||!__TB.World.cars.includes(c)){weg++;continue}n++;if(Math.hypot(c.x-q[0],c.y-q[1])<3)steht++}return{autos:n,stehen:steht,verschwunden:weg,leute:__TB.World.peds.length,bilder_pro_s:Math.round(__f/20)}})))}
+console.log(errs.length?errs.slice(0,6):'no errors');await b.close()})();

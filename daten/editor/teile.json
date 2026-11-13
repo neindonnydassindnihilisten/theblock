@@ -1,0 +1,263 @@
+{
+ "hinweis": "Charaktereditor, erste Stufe (12.11., 14:25). Bilder sind 768x512-Vorschauen (3 Ansichten: vorn 0-256, seite 256-512, hinten 512-768); Originale 1536x1024 unter url.",
+ "koerper": {
+  "mann_duenn": {
+   "bild": "art/editor/grund/mann_duenn.webp",
+   "geschlecht": "mann",
+   "bau": "duenn",
+   "passform": "schmal",
+   "name": "Mann, dünn",
+   "url": "https://v3b.fal.media/files/b/0ab22c53/PyCmKlmVjjnDMgh6vd3xk_ZKrB4cGc.png",
+   "waesche": "art/editor/grund/mann_duenn_waesche.webp",
+   "waesche_url": "https://v3b.fal.media/files/b/0ab22ccf/il_6xA8R01fbHKtDPEDBl_kReJzK9K.png"
+  },
+  "mann_normal": {
+   "bild": "art/editor/grund/mann_normal.webp",
+   "geschlecht": "mann",
+   "bau": "normal",
+   "passform": "normal",
+   "name": "Mann, normal",
+   "url": "https://v3b.fal.media/files/b/0ab22c53/c5bWgZi4uOtMfNMu0Ig3R_TFMmyBFX.png",
+   "waesche": "art/editor/grund/mann_normal_waesche.webp",
+   "waesche_url": "https://v3b.fal.media/files/b/0ab22ccf/Z4JSNMCfCXqWU9mVLh6Oh_p48hMv3W.png"
+  },
+  "frau_dick": {
+   "bild": "art/editor/grund/frau_dick.webp",
+   "geschlecht": "frau",
+   "bau": "dick",
+   "passform": "dick",
+   "name": "Frau, dick",
+   "url": "https://v3b.fal.media/files/b/0ab22c54/Z6GN5L201WmOnikd1RcE3_aP4XPSJM.png",
+   "waesche": "art/editor/grund/frau_dick_waesche.webp",
+   "waesche_url": "https://v3b.fal.media/files/b/0ab22ccf/x6ZuVXvthJguB0JkLnrcE_p9Aiwqyd.png"
+  }
+ },
+ "teile": [
+  {
+   "id": "kopf_kettenraucher",
+   "ebene": "kopf",
+   "grund": "mann_duenn",
+   "bild": "art/editor/roh/kettenraucher_kopf.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/kfdTJDHQ_InPoQ646j2ZZ_x1hdf1FG.png",
+   "name": "Kettenraucher-Kopf",
+   "preset": "kettenraucher",
+   "geschlecht": "mann",
+   "hautmaske": "art/editor/roh/kettenraucher_kopf_haut.webp",
+   "hautmaske_url": "https://v3b.fal.media/files/b/0ab22cdb/BTu90107Gs1rtFkrOd4Qd_pzxtUCXg.png"
+  },
+  {
+   "id": "kleidung_kettenraucher",
+   "ebene": "kleidung",
+   "grund": "mann_duenn",
+   "bild": "art/editor/roh/kettenraucher_kleidung.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/qH8A9fv-Zk1nvwpgJ6N1R_IfmMRfBo.png",
+   "name": "Unterhemd, Jogginghose, Schlappen",
+   "preset": "kettenraucher",
+   "geschlecht": "mann",
+   "passform": "schmal"
+  },
+  {
+   "id": "zubehoer_kettenraucher",
+   "ebene": "zubehoer",
+   "grund": "mann_duenn",
+   "bild": "art/editor/roh/kettenraucher_zubehoer.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/PwY9R1DUjKWSEyyoaiCXO_Jc16nNzH.png",
+   "name": "Kippe",
+   "preset": "kettenraucher",
+   "geschlecht": "mann",
+   "anker": [
+    "mund"
+   ]
+  },
+  {
+   "id": "kopf_dicke_frau",
+   "ebene": "kopf",
+   "grund": "frau_dick",
+   "bild": "art/editor/roh/dicke_frau_kopf.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/i_InEeh95SceZSqd_7u_d_HKW0sRiy.png",
+   "name": "Dutt-Kopf",
+   "preset": "dicke_frau",
+   "geschlecht": "frau",
+   "hautmaske": "art/editor/roh/dicke_frau_kopf_haut.webp",
+   "hautmaske_url": "https://v3b.fal.media/files/b/0ab22cdb/bhm-ho12uwNrPob3f_SQF_9zijl6VL.png"
+  },
+  {
+   "id": "kleidung_dicke_frau",
+   "ebene": "kleidung",
+   "grund": "frau_dick",
+   "bild": "art/editor/roh/dicke_frau_kleidung.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/02pA7lnNvOMd9tnSK4g5n_64jJos3t.png",
+   "name": "Top, Leo-Rock, Badelatschen",
+   "preset": "dicke_frau",
+   "geschlecht": "frau",
+   "passform": "dick"
+  },
+  {
+   "id": "zubehoer_dicke_frau",
+   "ebene": "zubehoer",
+   "grund": "frau_dick",
+   "bild": "art/editor/roh/dicke_frau_zubehoer.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/TMRltGtEEuEscHgdqq1js_iFgTIDUf.png",
+   "name": "Creolen, Handtasche",
+   "preset": "dicke_frau",
+   "geschlecht": "frau",
+   "anker": [
+    "ohr",
+    "hand_rechts"
+   ]
+  },
+  {
+   "id": "kopf_goldkette",
+   "ebene": "kopf",
+   "grund": "mann_normal",
+   "bild": "art/editor/roh/goldkette_kopf.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/5TSpiIV2GsWw8CzNLm0ZM_YYWzrxO7.png",
+   "name": "Cap-Kopf",
+   "preset": "goldkette",
+   "geschlecht": "mann",
+   "hautmaske": "art/editor/roh/goldkette_kopf_haut.webp",
+   "hautmaske_url": "https://v3b.fal.media/files/b/0ab22cdb/9_Zq5FgoFTQdi8ifMJCJE_yHkyycPl.png"
+  },
+  {
+   "id": "kleidung_goldkette",
+   "ebene": "kleidung",
+   "grund": "mann_normal",
+   "bild": "art/editor/roh/goldkette_kleidung.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/EFjKRUwFJ_6JkUhp7S-Bx_eXnqLi9a.png",
+   "name": "T-Shirt, Jeansshorts, Turnschuhe",
+   "preset": "goldkette",
+   "geschlecht": "mann",
+   "passform": "normal"
+  },
+  {
+   "id": "zubehoer_goldkette",
+   "ebene": "zubehoer",
+   "grund": "mann_normal",
+   "bild": "art/editor/roh/goldkette_zubehoer.webp",
+   "url": "https://v3b.fal.media/files/b/0ab22cb4/-XT6POlffG55SXl0fTAes_bG9KOI5P.png",
+   "name": "Goldkette, Ohrring",
+   "preset": "goldkette",
+   "geschlecht": "mann",
+   "anker": [
+    "hals",
+    "ohr"
+   ]
+  }
+ ],
+ "hauttoene": {
+  "hell": [
+   75,
+   5,
+   14
+  ],
+  "rosig": [
+   71,
+   11,
+   16
+  ],
+  "olive": [
+   63,
+   6,
+   22
+  ],
+  "braun": [
+   57,
+   9,
+   20
+  ],
+  "dunkel": [
+   48,
+   7,
+   14
+  ]
+ },
+ "presets": {
+  "kettenraucher": {
+   "name": "Kettenraucher",
+   "koerper": "mann_duenn",
+   "kopf": "kopf_kettenraucher",
+   "kleidung": [
+    "kleidung_kettenraucher"
+   ],
+   "zubehoer": [
+    "zubehoer_kettenraucher"
+   ],
+   "hautton": null
+  },
+  "dicke_frau": {
+   "name": "Dicke Frau",
+   "koerper": "frau_dick",
+   "kopf": "kopf_dicke_frau",
+   "kleidung": [
+    "kleidung_dicke_frau"
+   ],
+   "zubehoer": [
+    "zubehoer_dicke_frau"
+   ],
+   "hautton": null
+  },
+  "goldkette": {
+   "name": "Goldkette",
+   "koerper": "mann_normal",
+   "kopf": "kopf_goldkette",
+   "kleidung": [
+    "kleidung_goldkette"
+   ],
+   "zubehoer": [
+    "zubehoer_goldkette"
+   ],
+   "hautton": null
+  }
+ },
+ "vorbereitet": {
+  "bau": {
+   "liegen_vor": [
+    "mann/frau sehnig",
+    "mann/frau kräftig (neu machen)",
+    "mann/frau Bierbauch",
+    "mann dick",
+    "frau dünn",
+    "frau normal"
+   ],
+   "fehlen": [
+    "ausgemergelt",
+    "sehr dick"
+   ],
+   "grundblaetter": "art/probe/grundkoerper/urls.json"
+  },
+  "passformen": [
+   "schmal",
+   "normal",
+   "breit",
+   "dick"
+  ],
+  "passform_je_bau": {
+   "duenn": "schmal",
+   "sehnig": "schmal",
+   "normal": "normal",
+   "kraeftig": "breit",
+   "bierbauch": "dick",
+   "dick": "dick",
+   "ausgemergelt": "schmal",
+   "sehr_dick": "dick"
+  },
+  "regler": [
+   "alter",
+   "haltung",
+   "groesse",
+   "behaarung",
+   "tattoos",
+   "zustand"
+  ],
+  "ebenen_reihenfolge": [
+   "koerper",
+   "haut_extras",
+   "kleidung_unten",
+   "kleidung_oben",
+   "kopf",
+   "haare",
+   "zubehoer"
+  ]
+ },
+ "hauttoene_hinweis": "Lab-Werte; hell = gemessene Grundkörper (~75), dunkel = gemessener Goldkette-Kopf (51.7) etwas dunkler"
+}

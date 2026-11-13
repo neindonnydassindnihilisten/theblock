@@ -1,0 +1,12 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "12.11.2026, 16:58",
+ "baustein": "python3 tools/prompt.py raucherfertig",
+ "bilder": {
+  "kinn": "https://v3b.fal.media/files/b/0ab23024/MAour_9lY-cL1anLIVzfq_62KlTOLl.png",
+  "kippe": "https://v3b.fal.media/files/b/0ab23024/-0bV9lj44sUgrXttQB4aj_9kJzJ8oz.png",
+  "kippe_stufen": "https://v3b.fal.media/files/b/0ab2305f/Wl3_HXMnhKhTOVHgkMyh9_LydaGCbT.png",
+  "asche": "https://v3b.fal.media/files/b/0ab2305f/gF8iU8hJ-5YSWSMRcH5Vl_cUopMjj4.png",
+  "kinn2": "https://v3b.fal.media/files/b/0ab23071/B0ehmnrXxzRIPC8VAUX8O_5Lnf5nIJ.png"
+ }
+}

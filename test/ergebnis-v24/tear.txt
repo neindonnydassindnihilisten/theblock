@@ -1,0 +1,2 @@
+{ tears: 7, money: 92999 }
+no errors

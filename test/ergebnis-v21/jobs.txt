@@ -1,0 +1,55 @@
+im Taxi { seat: 'drive', type: 'taxi', hud: 'J: Taxi-Job starten' }
+start {
+  k: 'taxi',
+  ph: 'pick',
+  n: 0,
+  sum: 0,
+  fare: undefined,
+  limit: undefined,
+  cust: true,
+  hud: 'Taxi-Job · Fahrgast abholen · 54 m · Fahrten 0'
+}
+eingestiegen {
+  k: 'taxi',
+  ph: 'drop',
+  n: 0,
+  sum: 0,
+  fare: 190,
+  limit: 31,
+  cust: true,
+  hud: 'Taxi-Job · noch 31 s · 76 m · ¤190 · Fahrten 0'
+}
+abgeliefert {
+  k: 'taxi',
+  ph: 'pick',
+  n: 1,
+  sum: 330,
+  fare: 190,
+  limit: 31,
+  cust: true,
+  hud: 'Taxi-Job · Fahrgast abholen · 52 m · Fahrten 1'
+} verdient 330 Fahrpreis 190
+zu langsam {
+  k: 'taxi',
+  ph: 'pick',
+  n: 1,
+  sum: 330,
+  fare: 315,
+  limit: 43,
+  cust: true,
+  hud: 'Taxi-Job · Fahrgast abholen · 26 m · Fahrten 1'
+}
+Feierabend null 0
+Knopf true
+Kurier {
+  k: 'kurier',
+  ph: 'drop',
+  n: 0,
+  sum: 0,
+  fare: 155,
+  limit: 40,
+  cust: false,
+  hud: 'Kurier · Päckchen 1/6 · noch 40 s · 77 m'
+}
+Kurier fertig null verdient 2315
+no errors

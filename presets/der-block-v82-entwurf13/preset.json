@@ -1,0 +1,400 @@
+{
+ "name": "der-block-v82-entwurf13",
+ "zeit": "2026-11-13 02:24",
+ "notiz": "Kartenrunde 1 (13.11.): zweite Hafenkneipe am Hafenrand; Kesselhaus als Einzelstück (Halle mit Satteldach, Flügel, Anbau, Turm, Schornstein in der Ecke), Grundstück größer. Zur Abnahme.",
+ "spielversion": "V82",
+ "gesperrt": false,
+ "kennzahlen": {
+  "stadt": "Der Block",
+  "felder": [
+   768,
+   768
+  ],
+  "gebaeude": null,
+  "schluessel": [],
+  "stufe": "2b",
+  "massstab_m": 3,
+  "hoehe": null,
+  "strassen": 0
+ },
+ "pruefung": {
+  "regeln": 8,
+  "fehler": 0
+ },
+ "doku": {
+  "abnahme-letzter.md": "Abnahme-Bericht 2026-11-13-0204 (13.11.2026)",
+  "arbeitsregeln.md": "THE BLOCK – Arbeitsregeln (Fassung 3, Stand 12.11.2026, 17:45; ergänzt 13.11. um Abschnitt 0a und F16–F18)",
+  "architektur.md": "THE BLOCK – Architektur-Baukasten (Entwurf 1, 11.11.2026, 21:30; aufgefrischt 23:20)",
+  "art-direction-abgleich.md": "THE BLOCK – World Creation Bible: Abgleich mit unserem Stand (Fassung 2, 12.11.2026, 23:55)",
+  "bauauftrag.md": "THE BLOCK – Bauauftrag: was die Karte für jedes Bild liefert (Fassung 2, 11.11.2026, 23:40)",
+  "baukasten2.md": "THE BLOCK – Baukasten 2 (Archiv, Stand 11.11.2026)",
+  "bausystem.md": "THE BLOCK – Bausystem auf Grundstücken (Entwurf 2, 12.11.2026, 2:23)",
+  "bauzettel-kartenrunde1.md": "THE BLOCK – Bauzettel Kartenrunde 1 und Karo-Probe (13.11.2026, 2:15) – wartet auf Okay",
+  "bauzettel-rohbau.md": "Bauzettel: Rohbau der ganzen Karte (13.11.2026; Lieferung 1a gebaut 1:40)",
+  "bevoelkerung.md": "THE BLOCK – Bevölkerungsplan für Der Block (Fassung 3, 11.11.2026, 23:50)",
+  "bildpipeline.md": "Bild-Pipeline – wie wir generieren, damit später wenig neu gemacht werden muss",
+  "bildplan.md": "THE BLOCK – Bildplan: alle nötigen Zeichnungen und Bewegungen (Entwurf 1, 12.11.2026, 5:16)",
+  "charaktereditor.md": "Charaktereditor im neuen Look – Aufbau (Fassung 2, 12.11., 14:30)",
+  "der-block.md": "THE BLOCK – „Der Block\": Stand der Karte (Fassung 2, 11.11.2026, 23:40)",
+  "entscheidungen.md": "THE BLOCK – Entscheidungen des Projektinhabers (laufende Liste, Stand 11.11.2026, 23:59 Uhr; Überholtes ist durchgestrichen und verweist auf den neuen Stand)",
+  "figuren.md": "THE BLOCK – Figuren (Fassung 2, 11.11.2026, 23:55)",
+  "gameplay-recherche.md": "THE BLOCK – Recherche Gameplay (09.11.2026; Stand geprüft 11.11., 23:55)",
+  "gesamtplan.md": "THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20: Abschnitt 11, Kesselhaus, Immobilien innen, Verbindungsplan Karte 2)",
+  "geschichte.md": "THE BLOCK – Geschichte (Notizen des Projektinhabers, Stand 11.11.2026, 22:02)",
+  "gta2-studie.md": "THE BLOCK – Was wir von GTA 2 lernen (10.11.2026; Stand geprüft 11.11., 23:55)",
+  "ideen.md": "THE BLOCK – Ideen für später (Stand 11.11.2026, 23:55)",
+  "immobilien.md": "THE BLOCK – Immobilien, Läden und Verdienst-Gebäude (Fassung 2, 11.11.2026, 23:40)",
+  "kartenregeln.md": "THE BLOCK – Kartenregeln für Karte 2 (Fassung 5, 12.11.2026)",
+  "marken.md": "THE BLOCK – Marken und Ladenketten (Entwurf 4, 11.11.2026, 23:55)",
+  "mehrspieler.md": "THE BLOCK – Mehrspieler und Zukunftsfestigkeit (Fassung 2, 11.11.2026, 23:40)",
+  "npc-system.md": "THE BLOCK – NPC-System: Entwurf (Fassung 2, 11.11.2026, 23:40)",
+  "probe-strasse.md": "Probe-Straße am Kesselhaus – neuer Motor (Fassung 6, Stand 12.11.2026, 18:05)",
+  "prompts.md": "THE BLOCK – Bildaufträge an fal: Bausteine und Prüfliste (Fassung 1, 12.11.2026, 5:47)",
+  "re3-studie.md": "THE BLOCK – Studie: Wie GTA 3, Vice City und San Andreas gebaut sind (Fassung 2, 11.11.2026)",
+  "sichten-animationen.md": "THE BLOCK – Sichten, Figuren und Bewegungen (Entwurf 1, 12.11.2026, 5:16)",
+  "stil.md": "THE BLOCK – Stil (Fassung 2, 12.11.2026, 23:50) – FINAL",
+  "strassenbau.md": "THE BLOCK – Straßenbau-Regeln für den Kartengenerator (Fassung 4, 12.11.2026)",
+  "the-block.md": "THE BLOCK – Übersicht und Einstieg (Fassung 2, 11.11.2026, 23:55)",
+  "typen.md": "THE BLOCK – Typenliste der Figuren (Vorschlag 3, 12.11.2026, 5:56)",
+  "verbindungen-karte2.md": "THE BLOCK – Verbindungsplan, Teil Karte 2",
+  "verbindungen.md": "THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40)",
+  "verkehr.md": "THE BLOCK – Verkehr: Regeln und Aufbau (Fassung 4, 12.11.2026, nach 2:29)",
+  "viertel.md": "THE BLOCK – Die sieben Viertel: Steckbriefe (Fassung 2, 13.11.2026, 0:20; Antworten vom 0:03 eingetragen)",
+  "vorbilder.md": "THE BLOCK – Vorbilder: woran wir uns messen (Fassung 2, 11.11.2026, 23:55)",
+  "weltaufbau.md": "Weltaufbau aus der Karte – Entwurf zum Abstimmen (Fassung 2, 13.11.2026, 0:50)",
+  "zaeune-durchgaenge.md": "Zäune, Sperren, Durchgänge, Dekoration – Studie (Fassung 2, 12.11.2026, 20:45; berichtigt 13.11., 0:30)",
+  "zusammenarbeit.md": "THE BLOCK – Zusammenarbeit mit dem Kollegen und Versionen (Fassung 2, 11.11.2026, 23:55)"
+ },
+ "dateien": {
+  "karte/abnahme-1-uebersicht.png": {
+   "sha256": "b469732bf40661c144ca4a523a22e2cee2ff14d1b3eed9f39f38e9248fb63a9e",
+   "bytes": 449207
+  },
+  "karte/abnahme-2-hoehe-zonen.png": {
+   "sha256": "d92d23b047a59bdf0d53c249848d6e306b0dc55d28e240142ae9557b62cfe00c",
+   "bytes": 457806
+  },
+  "karte/abnahme-3-ausschnitte.png": {
+   "sha256": "3601da5b2aa3b288074090cb349fb9b9ba0a7c0646356ec96bc057bacb780bfb",
+   "bytes": 207730
+  },
+  "karte/abnahme-4-einbahn.png": {
+   "sha256": "682c009eb8e7601702676dce543f931b1ba58459ee12adb053433d1928849875",
+   "bytes": 205259
+  },
+  "karte/abnahme-5-laeden.png": {
+   "sha256": "05d84e772d9c21e7229c1e4029e34fd769569e19504e98fc830ecf520ca92fd5",
+   "bytes": 273556
+  },
+  "karte/aenderungen.json": {
+   "sha256": "bf1a179ac9f76364344f564bb895e00036247ea2cc8c6e20b4a863d9a8ab925f",
+   "bytes": 412
+  },
+  "karte/bauauftrag.json": {
+   "sha256": "78bc762248f5316bdaccf7c26c16da9b6b98078171d27d231fdbe23196776055",
+   "bytes": 122767
+  },
+  "karte/belegung.json": {
+   "sha256": "e25568c4b3a81386b767d78c5036432ddec28d98b6b6e8bc52cc64d10885cadb",
+   "bytes": 86947
+  },
+  "karte/bericht.json": {
+   "sha256": "b4b2cd4afbd52d68c0654fba30dd3052314ee7f91604ba4ed199c3e8d9b64c85",
+   "bytes": 11697
+  },
+  "karte/blickfaenge.json": {
+   "sha256": "a084771c151b80177b948a9671ad5a437c80d92e5aac8b75de416894020706fd",
+   "bytes": 3729
+  },
+  "karte/block.json": {
+   "sha256": "ce4f482c504f5ef5fefb64ebda1c0118d6c25b2a9b4973372f7ddd6658d25645",
+   "bytes": 2303396
+  },
+  "karte/grundriss.png": {
+   "sha256": "053e1c626ab654da5f46d544f4a75af1e6f4689084d10917718facf033d94217",
+   "bytes": 133763
+  },
+  "karte/grundstuecke-vorschlag.json": {
+   "sha256": "3ba77e7baadbe0dc89624908889de8a708c7cbf191937bcb4e1b4a2b6cd7c4eb",
+   "bytes": 2598
+  },
+  "karte/hoehe.npy": {
+   "sha256": "8fa3204026b5056e114d62f19c4577997afa8a9a6e5ea6c7839431b9eda9151a",
+   "bytes": 2359424
+  },
+  "karte/netz.pkl": {
+   "sha256": "897c1e34e44f4f51cbed1857f531d4be14b30d06840acbd4a4f1459d8138edb0",
+   "bytes": 6550829
+  },
+  "karte/pruef2.png": {
+   "sha256": "5f36c3ca527e8dcb10bc5fa0b6e9465022d4dce7bd5f87220970af1104669d46",
+   "bytes": 168684
+  },
+  "karte/spurnetz-bericht.json": {
+   "sha256": "a459dc9368e0bc2eddb5256bb990edd1ef39fc84babc94b48a7bf11c45098c49",
+   "bytes": 1855
+  },
+  "karte/spurnetz.json": {
+   "sha256": "f9701ec255ddb6b1549072475d9c8d9aedce0534ad40f56cc76313f710cccb05",
+   "bytes": 809679
+  },
+  "karte/spurnetz.png": {
+   "sha256": "d551f66d0263afc5ba9308b2633e7db3687ca6f009bfc55952e68977776bb5ca",
+   "bytes": 153255
+  },
+  "karte/strassenhoehe.pkl": {
+   "sha256": "c5ec28ba1f08db30bff4f0dce3145fd43879d0824a03252d26882e4a27583f6e",
+   "bytes": 247040
+  },
+  "karte/stufe1-hoehe.png": {
+   "sha256": "4209e80b6b09b13bd744a8ca5e4d0902227777488edbdd802e8eff50543e17bf",
+   "bytes": 798570
+  },
+  "karte/stufe1-netz.png": {
+   "sha256": "f782e4d3517db40f2d5b03566d7cc26dc0226177eb7053f7c4367c05473c4a8f",
+   "bytes": 541027
+  },
+  "karte/stufe1-schnitt.png": {
+   "sha256": "4dfc4898e9331a2800e008cce1912974f5a2bd14f390e0ec43fee73b9072bde3",
+   "bytes": 71956
+  },
+  "karte/stufe1.json": {
+   "sha256": "1ca697a4833d1077fe431efa74d055348905963fdb107a2824d09e18c2b66122",
+   "bytes": 6849
+  },
+  "karte/stufe2a-netz.png": {
+   "sha256": "5de5bb0803219e4f66898af976255e516ee3c60bfaa3d1934718b17794bed57e",
+   "bytes": 413972
+  },
+  "karte/stufe2a.json": {
+   "sha256": "6471ff61a1803bf643a6f3c893c7bf2a6a3c4d62b67e1d4808052beeed60c757",
+   "bytes": 3463
+  },
+  "karte/stufe2b-zonen.png": {
+   "sha256": "33e9bdb8a0fd808cd6745e9a2a57acebb3b8fbad516195135475272b9da72bc0",
+   "bytes": 125908
+  },
+  "karte/stufe2b.json": {
+   "sha256": "d72b0c45c031297f85ad63c7248a7cf40e07ddcb87ff053a6661581dcf4c6897",
+   "bytes": 59246
+  },
+  "karte/verkehr2-blase.json": {
+   "sha256": "ae4e1be8ab3cc81906d0d99285886cb43f9bbdb09a8f568c3da7f5d9087e6beb",
+   "bytes": 7097
+  },
+  "karte/verkehr2-messung.json": {
+   "sha256": "b590c24bac8252fd44c5f7eba1eb390ccdd4aae645a22164877a73330f67f77d",
+   "bytes": 12402
+  },
+  "karte/zonen.npy": {
+   "sha256": "6eb35fe7dfe6a2b1b218d388ca021c31c76c4837395933545c7c3a3e219ef4bd",
+   "bytes": 2359424
+  },
+  "generator/stadtgen.py": {
+   "sha256": "7f73ce159e6ab3e9fb0f340e0542146bd72f49ecc06f9030f73fd5b1061c5bcd",
+   "bytes": 118445
+  },
+  "generator/stadt_pruef.py": {
+   "sha256": "29ad014b0e9812cc97e217fbe1e6a2dfc0a1eee2436b9b645a90a5e1103c1333",
+   "bytes": 34876
+  },
+  "generator/stadt_derblock.py": {
+   "sha256": "fce5dc2d65d430bb23f54c74bb12abc9b9242141eaaf694be35d530db4efdba2",
+   "bytes": 11997
+  },
+  "generator/stadt_derblock2.py": {
+   "sha256": "4bdb179a386b0c8848a1b7a2c9e417f43939676b033a17c9236ee12f574aaec5",
+   "bytes": 18981
+  },
+  "generator/gelaende.py": {
+   "sha256": "f4198e0bdf64d68defc1e06d287a44efcb51839de95b0a0d1e413e67b52de55b",
+   "bytes": 10121
+  },
+  "generator/karte2_abnahme.py": {
+   "sha256": "8131e4401d543ab4068d52b590f1a3f54a2947689b51eaf10dad7bd3bf8f3ae2",
+   "bytes": 23058
+  },
+  "generator/karte2_stufe1.py": {
+   "sha256": "0319b6c23b6e2fbf95bffe4e96eda7c52b3395f1d01d9227db5e42414e7047f5",
+   "bytes": 22869
+  },
+  "generator/karte2_stufe2a.py": {
+   "sha256": "f9d77709dc4c59cda1986aa1eb75722e588466b5eabedf83e9c00678d7f9836d",
+   "bytes": 9022
+  },
+  "generator/karte2_stufe2b.py": {
+   "sha256": "e083c4385bf21587e34b087c733acd9110cada6112213b83cf8d9c4d458f5bb9",
+   "bytes": 19168
+  },
+  "doku/abnahme-letzter.md": {
+   "sha256": "7d459d4d442ac859ecf672a2b5d098971ac3a0294a1f3b0d5994a31d6705557c",
+   "bytes": 1622
+  },
+  "doku/arbeitsregeln.md": {
+   "sha256": "069e8fb923429d4d526e3ec9e11b428fee26ffe56c63363cb80a8ef2d583a805",
+   "bytes": 22202
+  },
+  "doku/architektur.md": {
+   "sha256": "072a436302a97b814768fb41d4bfdfb35dbe13b516f9d4be8409bfe83c84184f",
+   "bytes": 16174
+  },
+  "doku/art-direction-abgleich.md": {
+   "sha256": "dc05b88870d9447a3d3f3379baabc4910ceef21626db4a28278f017f711d9e3c",
+   "bytes": 10983
+  },
+  "doku/bauauftrag.md": {
+   "sha256": "0222d875774aee188dab0684154898b8ee6f8664394a7e6dca5e4ed3c9ba5e6e",
+   "bytes": 5604
+  },
+  "doku/baukasten2.md": {
+   "sha256": "6ffd92c54cdb6d2921f99faf97e1ad6d9038bdec6922916619b875ef984a2d43",
+   "bytes": 1467
+  },
+  "doku/bausystem.md": {
+   "sha256": "cd79ac27f4e9b7ea5512df6a688ec7226ce2156ffc7e6b13f3e902971b11f64c",
+   "bytes": 7114
+  },
+  "doku/bauzettel-kartenrunde1.md": {
+   "sha256": "efa5752751fad7f631860205450e0888523c28fd5aea78fa1a28cf5617f0adda",
+   "bytes": 5081
+  },
+  "doku/bauzettel-rohbau.md": {
+   "sha256": "3bcc52a6183fffa35c92a7e1f01ed4126ccee3bf841a3956ae0d7869993b4162",
+   "bytes": 13758
+  },
+  "doku/bevoelkerung.md": {
+   "sha256": "14d2ffdcea627a1179acfc29314ef0f0c9d57480e67c083673928b101e019526",
+   "bytes": 14129
+  },
+  "doku/bildpipeline.md": {
+   "sha256": "fb8ba4ff5ab938818c5ba6b7da8ee8fd7ab5bedcdfc322db3e17458391b21483",
+   "bytes": 7322
+  },
+  "doku/bildplan.md": {
+   "sha256": "3d536a87473e5d31c7f70b9d4a519af312b6732edd1c6788de4c8ec5a540c568",
+   "bytes": 24870
+  },
+  "doku/charaktereditor.md": {
+   "sha256": "352c320ac5c81ba562976d5b8ec2d6c6e3b57c11e48c253cda7036cc581cf5f6",
+   "bytes": 9828
+  },
+  "doku/der-block.md": {
+   "sha256": "fd6fdbfe4a8c72ead2937ad20ac7315f6c3069a9e61a65202e5ce22866c6f5df",
+   "bytes": 2462
+  },
+  "doku/entscheidungen.md": {
+   "sha256": "5b3a094ca5a098d9b34a7f7fb446dad820f96cf6d5ec5fb23d977ef6d9cb7dc8",
+   "bytes": 113539
+  },
+  "doku/figuren.md": {
+   "sha256": "36858c69c3c869191756517deb170bca53855e66c25602a255786c61521cd734",
+   "bytes": 3048
+  },
+  "doku/gameplay-recherche.md": {
+   "sha256": "69dd9e17b8a3a514103bd5efc863ee70b4c21e7e13cef67b8c0e528577bf31f3",
+   "bytes": 6948
+  },
+  "doku/gesamtplan.md": {
+   "sha256": "778f62b0e680c6c31b196ac359575ad3c5d5f1a40df1247e72efdc8030dd6b1d",
+   "bytes": 26538
+  },
+  "doku/geschichte.md": {
+   "sha256": "6044cbc261131fd352a98a54a18905c22536bf3c04c22c64fad1f39bd16517bd",
+   "bytes": 4049
+  },
+  "doku/gta2-studie.md": {
+   "sha256": "438ba9432650cb6b2e95cbcbccb80d25fa6474ae74de6829176583d3631ae1f9",
+   "bytes": 5303
+  },
+  "doku/ideen.md": {
+   "sha256": "699d911e02a22a588ba51a6d329b6835f476ed83e18b05fedd2f59a6b5f5929b",
+   "bytes": 3678
+  },
+  "doku/immobilien.md": {
+   "sha256": "c072239efa9ae9bd1f02347e2e597cf237424c92b095727f24f18f41356ced24",
+   "bytes": 9347
+  },
+  "doku/kartenregeln.md": {
+   "sha256": "a341700149df9f898a47ff9c0e3a93455c8179b6efdac69cdca0762420e27330",
+   "bytes": 17987
+  },
+  "doku/marken.md": {
+   "sha256": "c268653f9a860a3d3dbcf91c1bec4d9754d86b252c81974de2cd091e4838f9b4",
+   "bytes": 5340
+  },
+  "doku/mehrspieler.md": {
+   "sha256": "b8f7a9aa3430cf3e46c2fd989dd684ba72bba97b1a21aa52d14b1abb0de0d8cc",
+   "bytes": 4320
+  },
+  "doku/npc-system.md": {
+   "sha256": "e5127277d0c5ca5b1bdb778342f577707d0956b94fd7116a89745d9e706b904a",
+   "bytes": 5593
+  },
+  "doku/probe-strasse.md": {
+   "sha256": "caae3223fe2a5c780af0cfd5933fb06c894e4afe938a272952a8a300a8ee0967",
+   "bytes": 7159
+  },
+  "doku/prompts.md": {
+   "sha256": "ba9d9dadc2baa563050e5855708563f6018c39143bc58d5d6fed5537224cbfaf",
+   "bytes": 24082
+  },
+  "doku/re3-studie.md": {
+   "sha256": "77b44b15106f19e2de9330339bd0ad0a9f62ece7d68f4cf3d1b10c6182880467",
+   "bytes": 49586
+  },
+  "doku/sichten-animationen.md": {
+   "sha256": "26533d3fb854c069204a7ae1752a462ee0bfa4d8c323b1622a58c34b01e07e3e",
+   "bytes": 12773
+  },
+  "doku/stil.md": {
+   "sha256": "cf5b31ef9d129d4e838e7c4eb128d3e43c0d77ea2d3522c979f05d07867cf315",
+   "bytes": 6563
+  },
+  "doku/strassenbau.md": {
+   "sha256": "4154495977dce78a4ea034b3476b4f69dba205d1fe4ed928a60861135bf83ab4",
+   "bytes": 10249
+  },
+  "doku/the-block.md": {
+   "sha256": "f04f3a95b4639391f27b9234d0cc33c626d9172dc6840839318a3a1ec39b1663",
+   "bytes": 4128
+  },
+  "doku/typen.md": {
+   "sha256": "ce62ee22040aca308214f542dea4d2d9ffdcc0ab5eaeff690e1e4eec77322244",
+   "bytes": 12733
+  },
+  "doku/verbindungen-karte2.md": {
+   "sha256": "7825e1fdb9f69fff900f541d94bd85e0f8e75d0dba6495a1b4efb48d6aa08591",
+   "bytes": 8383
+  },
+  "doku/verbindungen.md": {
+   "sha256": "29fb3b0c760b6b3e59f7ef2afad96d292ca7c40bebc2ecfa5b9f47f0359cd79e",
+   "bytes": 19802
+  },
+  "doku/verkehr.md": {
+   "sha256": "2968299f4e482b58eb57c9506e83efca35050ca57bcad703e996abc5aca328e3",
+   "bytes": 25892
+  },
+  "doku/viertel.md": {
+   "sha256": "f98b4e190f8da1c6dd76b9ac9da70bcc692cbfc153326292aed66af807eb4629",
+   "bytes": 21372
+  },
+  "doku/vorbilder.md": {
+   "sha256": "a2f74025711272a25d525b58b4a210ccec2f6ec186f18191a642fe42e2c5411d",
+   "bytes": 8435
+  },
+  "doku/weltaufbau.md": {
+   "sha256": "f90beda8b712fe008e8dfb33bb7b840afa09c6ed53a81329ed89b060106b17cb",
+   "bytes": 17173
+  },
+  "doku/zaeune-durchgaenge.md": {
+   "sha256": "dafcd8f709e82cd57f8ef0a4b27669335178dff9496334b58010910a15f2b62c",
+   "bytes": 25738
+  },
+  "doku/zusammenarbeit.md": {
+   "sha256": "912e4c99891b779087360f924e1e42b772ef5dee4db29005e562fab802d97d00",
+   "bytes": 6287
+  }
+ },
+ "zwischenstand": "art/karte2",
+ "seed": 1994
+}

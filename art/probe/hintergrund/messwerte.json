@@ -1,0 +1,42 @@
+{
+ "papier": {
+  "deckung_mit_mehrheit": 0.9667,
+  "abweichung_vom_original": 0.0,
+  "freie_flaechen_innen": 0,
+  "kruemel": 536,
+  "farbstich_am_rand": 0.0,
+  "weiche_kante": 0.0
+ },
+ "transparent": {
+  "deckung_mit_mehrheit": 0.9711,
+  "abweichung_vom_original": 15.2,
+  "freie_flaechen_innen": 7,
+  "kruemel": 42,
+  "farbstich_am_rand": 0.0,
+  "weiche_kante": 0.83
+ },
+ "magenta": {
+  "deckung_mit_mehrheit": 0.9936,
+  "abweichung_vom_original": 13.9,
+  "freie_flaechen_innen": 8,
+  "kruemel": 20,
+  "farbstich_am_rand": 84.8,
+  "weiche_kante": 0.39
+ },
+ "gruen": {
+  "deckung_mit_mehrheit": 0.9929,
+  "abweichung_vom_original": 17.7,
+  "freie_flaechen_innen": 9,
+  "kruemel": 30,
+  "farbstich_am_rand": 67.0,
+  "weiche_kante": 0.54
+ },
+ "schwarz": {
+  "deckung_mit_mehrheit": 0.9733,
+  "abweichung_vom_original": 14.5,
+  "freie_flaechen_innen": 26,
+  "kruemel": 54,
+  "farbstich_am_rand": 0.0,
+  "weiche_kante": 4.28
+ }
+}

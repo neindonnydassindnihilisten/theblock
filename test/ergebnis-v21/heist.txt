@@ -1,0 +1,124 @@
+[
+  'Juwelier (Villenviertel) | Werkzeug holen, beim Juwelier die Vitrinen einschlagen, bevor die Bullen kommen, Schmuck beim Hehler loswerden. · 1× geschafft | ¤1.500',
+  'Geldtransporter (Uptown) | Den Transporter rammen oder zerschießen, bis er stehen bleibt, Hecktür sprengen, Geldsäcke schnappen, ab zum Unterschlupf. · 1× geschafft | ¤4.000',
+  'Bank (Innenstadt) | Fluchtauto mit Nitro besorgen und am Hintereingang abstellen, Tresor knacken, Beute zum Unterschlupf bringen. | ¤8.000'
+]
+Bank {
+  h: 'bank',
+  i: 0,
+  say: 'Klau das Fluchtauto. Es hat Nitro.',
+  loot: 39200,
+  note: 'Heist: Bank\nKlau das Fluchtauto. Es hat Nitro.',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'bank',
+  i: 1,
+  say: 'Stell es am Hintereingang der Bank ab und steig aus.',
+  loot: 39200,
+  note: 'Heist: Bank\nStell es am Hintereingang der Bank ab und steig aus.',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'bank',
+  i: 2,
+  say: 'Rein in die Bank und den Tresor knacken. Bleib dran!',
+  loot: 39200,
+  note: 'Heist: Bank\nTresor: ▯▯▯▯▯▯▯▯▯▯ 0 % · ran da!',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'bank',
+  i: 2,
+  say: 'Rein in die Bank und den Tresor knacken. Bleib dran!',
+  loot: 39200,
+  note: 'Heist: Bank\nTresor: ▮▯▯▯▯▯▯▯▯▯ 6 %',
+  wanted: 3,
+  bag: 0
+}
+Tresor auf {
+  h: 'bank',
+  i: 3,
+  say: 'Beute geschnappt! Ab zum Fluchtauto!',
+  loot: 39200,
+  note: 'Heist: Bank\nBeute geschnappt! Ab zum Fluchtauto!',
+  wanted: 4,
+  bag: 1
+}
+{
+  h: 'bank',
+  i: 4,
+  say: 'Bring die Beute zum Unterschlupf: Laternenparkplatz 4, Plattenbau Süd.',
+  loot: 39200,
+  note: 'Heist: Bank\n' +
+    'Bring die Beute zum Unterschlupf: Laternenparkplatz 4, Plattenbau Süd.',
+  wanted: 4,
+  bag: 1
+}
+Bank fertig null Beute -8000 Fahndung 4
+Juwelier {
+  h: 'juwelier',
+  i: 0,
+  say: 'Hol das Werkzeug.',
+  loot: 0,
+  note: 'Heist: Juwelier\nHol das Werkzeug.',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'juwelier',
+  i: 1,
+  say: 'Ab zum Juwelier.',
+  loot: 0,
+  note: 'Heist: Juwelier\nAb zum Juwelier.',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'juwelier',
+  i: 2,
+  say: 'Vitrinen einschlagen! Schnell, bevor die Bullen da sind.',
+  loot: 3100,
+  note: 'Heist: Juwelier\n' +
+    'Vitrinen einschlagen! Schnell, bevor die Bullen da sind.\n' +
+    '40 s',
+  wanted: 2,
+  bag: 1
+}
+null
+Juwelier fertig null Geld 50500
+Transporter {
+  h: 'transporter',
+  i: 0,
+  say: 'Halte den Geldtransporter auf! Rammen oder draufschießen, bis er steht.',
+  loot: 0,
+  note: 'Heist: Geldtransporter\n' +
+    'Halte den Geldtransporter auf! Rammen oder draufschießen, bis er steht.',
+  wanted: 0,
+  bag: 0
+}
+{
+  h: 'transporter',
+  i: 1,
+  say: 'Spreng die Hecktür auf. Bleib dran!',
+  loot: 0,
+  note: 'Heist: Geldtransporter\nHecktür: ▯▯▯▯▯▯▯▯▯▯ 0 % · ran da!',
+  wanted: 3,
+  bag: 0
+}
+Tür auf {
+  h: 'transporter',
+  i: 2,
+  say: 'Schnapp dir die Geldsäcke!',
+  loot: 0,
+  note: 'Heist: Geldtransporter\nSchnapp dir die Geldsäcke!',
+  wanted: 4,
+  bag: 0
+}
+null
+Transporter fertig null Beute 0 done { juwelier: 2, transporter: 2, bank: 1 }
+save {"juwelier":2,"transporter":2,"bank":1}
+no errors

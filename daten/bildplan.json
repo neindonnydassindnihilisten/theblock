@@ -1,0 +1,931 @@
+{
+ "stand": "Entwurf 1, 12.11.2026",
+ "karte": "art/karte2",
+ "hinweis": "Liste aller nötigen Zeichnungen und Bewegungen. Nichts davon ist generiert. Herkunft: gezählt, Regel, Vorschlag, fehlt.",
+ "zeilen": [
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Gründerzeit: 23 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 92,
+   "bilder": 92,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "524 Häuser, 15368 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Alter Kern: 23 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 92,
+   "bilder": 92,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "276 Häuser, 5709 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Nachkriegsbau: 23 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 92,
+   "bilder": 92,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "273 Häuser, 6506 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Hinterhof: 10 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 40,
+   "bilder": 40,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "38 Häuser, 353 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Platte: 23 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 92,
+   "bilder": 92,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "37 Häuser, 11208 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Bude und Kiosk: 10 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 40,
+   "bilder": 40,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "36 Häuser, 141 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Halle und Gewerbe: 10 Teile × 2 Strich-Stufen × Tag und Nacht",
+   "stueck": 1,
+   "je": 40,
+   "bilder": 40,
+   "bewegung": "Haustür auf/zu (3), Fenster Licht an/aus (Nachtbild), Gardine (2), Rollladen (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "Regel",
+   "bemerkung": "23 Häuser, 851 Fassadenfelder auf der Karte"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Besetzt (Gründerzeit, Stufe 4)",
+   "stueck": 1,
+   "je": 12,
+   "bilder": 12,
+   "bewegung": "Transparent und Wäsche wehen",
+   "bewegungsbilder": 3,
+   "herkunft": "Vorschlag",
+   "bemerkung": "12 Häuser; Überlagerungen (Bretter, Transparente, Graffiti) auf dem Gründerzeit-Bausatz"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Speicher und Hafen (Kai, Fischhalle, Kontor nutzen ihn mit)",
+   "stueck": 1,
+   "je": 92,
+   "bilder": 92,
+   "bewegung": "Ladeluke auf/zu (3), Kranbalken mit Last (3)",
+   "bewegungsbilder": 6,
+   "herkunft": "Regel",
+   "bemerkung": "Architektur 3; auf Karte 2 sind die Hafenbauten Einzelstücke, der Bausatz dient späteren Speichern"
+  },
+  {
+   "gruppe": "Gebäude: Bausätze",
+   "was": "Überlagerungen für alle Bausätze: Flecken, Risse, Kritzel, Plakatreste, Graffiti, Aufkleber",
+   "stueck": 1,
+   "je": 40,
+   "bilder": 40,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Regel",
+   "bemerkung": "Stil 3: Stufen 3 und 4 entstehen durch Überlagerung"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Autohaus",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Fahnen (3), Wimpelkette (2)",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Bahnhof",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Uhr (Motor), Anzeigetafel klappert (3), Tür (3)",
+   "bewegungsbilder": 6,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Bootsschuppen",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Tür oder Tor auf/zu (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Bunker",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Club",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Leuchtschrift (3), Tür mit Türsteher (3), Lichtblitze im Eingang (2)",
+   "bewegungsbilder": 8,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Fischhalle",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Rolltor (3), Möwen (4)",
+   "bewegungsbilder": 7,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Fitness",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Fenster mit Leuten am Gerät (4), Leuchtschild (2)",
+   "bewegungsbilder": 6,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Kaufhalle",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Schiebetür (3), Leuchtschild (2)",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Kesselhaus",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Rauch am Schornstein (4), Tor auf/zu (3), Licht in der Wohnung",
+   "bewegungsbilder": 7,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht; Vorlage: eigene Fotos"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Klinik",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Schiebetür (3), Leuchtschild (2)",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Kontor",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Tür oder Tor auf/zu (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Kran (3 gleiche)",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Ausleger schwenkt, Haken fährt (Motor), Warnlicht (2)",
+   "bewegungsbilder": 2,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Rathaus",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Uhr läuft (Motor), Fahne weht (3), Tür (3)",
+   "bewegungsbilder": 6,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Schule",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Pausenhof hinter Zaun: Kinder als Kulisse (4)",
+   "bewegungsbilder": 4,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Supermarkt (4 auf der Karte, Kette: Grundbild + leichte Unterschiede)",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Schiebetür (3), Leuchtschild (2), Einkaufswagen",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Supermarkt: Unterschiede je Filiale (Schild, Farbe, Zustand)",
+   "stueck": 4,
+   "je": 2,
+   "bilder": 8,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Tank (2 gleiche)",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Tankdach",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Tür oder Tor auf/zu (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Tankstelle",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Preistafel, Neon flackert (2), Zapfschlauch (2)",
+   "bewegungsbilder": 4,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Wache",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Blaulicht im Hof (2), Rolltor (3)",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Werft",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Schweißfunken (3), Slipwagen (Motor)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Zollschuppen",
+   "stueck": 1,
+   "je": 10,
+   "bilder": 10,
+   "bewegung": "Tür oder Tor auf/zu (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "4 Seiten + Dach, Tag und Nacht"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Hochbahn: Viadukt-Feld, Stütze, Station, Zug",
+   "stueck": 4,
+   "je": 4,
+   "bilder": 16,
+   "bewegung": "Zug fährt (Motor), Türen (3), Funken an der Schiene (2)",
+   "bewegungsbilder": 5,
+   "herkunft": "Regel",
+   "bemerkung": "Kartenregeln A22"
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Bahndamm, Unterführung, Brücke, Kaimauer, Treppe, Stützmauer, Anleger",
+   "stueck": 7,
+   "je": 3,
+   "bilder": 21,
+   "bewegung": "Fähre legt an (Motor), Wasser am Anleger (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "Regel",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Gebäude: Einzelstücke",
+   "was": "Mauerreste am Kesselhaus, Torbogen, Schornstein, Garten (Beete, Grill, Hundehütte)",
+   "stueck": 6,
+   "je": 2,
+   "bilder": 12,
+   "bewegung": "Hund (eigene Figur), Grillrauch (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "gezählt",
+   "bemerkung": "9 Mauerreste"
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Ladenfront für Einzelläden (im Erdgeschoss eines Hauses), je Laden eigen: Tag, Nacht, offen, zu",
+   "stueck": 42,
+   "je": 4,
+   "bilder": 168,
+   "bewegung": "Tür mit Glocke (3), Leuchtschild flackert (2), Rollgitter (3)",
+   "bewegungsbilder": 8,
+   "herkunft": "gezählt",
+   "bemerkung": "20 Ladenarten: amt, bank, boxkeller, cafe, friseur, hafenkneipe, hehler, hinterzimmer, imbiss, jugendtreff, kampfsportschule, kiosk, kneipe, mixtape, ringerverein, spielhalle, taxistand, troedel, waschsalon, wettbuero"
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Ladenfront Kette „baecker“: Grundbild + 13 Filialen mit leichten Unterschieden",
+   "stueck": 1,
+   "je": 17,
+   "bilder": 17,
+   "bewegung": "wie Einzelladen",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Ladenfront Kette „klamotten“: Grundbild + 2 Filialen mit leichten Unterschieden",
+   "stueck": 1,
+   "je": 6,
+   "bilder": 6,
+   "bewegung": "wie Einzelladen",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Ladenfront Kette „drogerie“: Grundbild + 1 Filialen mit leichten Unterschieden",
+   "stueck": 1,
+   "je": 5,
+   "bilder": 5,
+   "bewegung": "wie Einzelladen",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Currywurst-Stände und Buden (eigener kleiner Bau)",
+   "stueck": 14,
+   "je": 3,
+   "bilder": 42,
+   "bewegung": "Klappe auf/zu (3), Dampf (3), Lichterkette (2)",
+   "bewegungsbilder": 8,
+   "herkunft": "gezählt",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Innenraum je Laden und Ort: Raum mit Innenarchitektur, Theke, Warenwand, Verkäufer",
+   "stueck": 73,
+   "je": 3,
+   "bilder": 219,
+   "bewegung": "Verkäufer: stehen, zeigen, kassieren, erschrecken (je 2–3); Kasse, Ventilator, Fernseher (2)",
+   "bewegungsbilder": 12,
+   "herkunft": "gezählt",
+   "bemerkung": "Entscheidung 4:33; heute gibt es 9 alte Innenansichten (V44)"
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Innenraum Ketten: Grundbild je Marke + Unterschiede je Filiale",
+   "stueck": 3,
+   "je": 5,
+   "bilder": 15,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "gezählt",
+   "bemerkung": "16 Filialen"
+  },
+  {
+   "gruppe": "Läden",
+   "was": "Waren als Einzelbilder (an der Wand, im Regal, im Beutel)",
+   "stueck": 1,
+   "je": 120,
+   "bilder": 120,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "heute 16 Waren, 16 Waffen, 9 Stoffe; Liste je Laden fehlt"
+  },
+  {
+   "gruppe": "Fahrzeuge",
+   "was": "Blatt je Fahrzeug: Seite, Front, Heck, oben (ein Blatt, vier Ansichten)",
+   "stueck": 74,
+   "je": 1,
+   "bilder": 74,
+   "bewegung": "Räder drehen (Motor), Tür auf (2), Blinker und Licht (Überlagerung), Auspuff (2)",
+   "bewegungsbilder": 4,
+   "herkunft": "gezählt",
+   "bemerkung": "Katalog: gross 10, crew 10, normal 9, besonders 8, arbeiter 7, arm 6, gehoben 6, chef 6, einsatz 6, zweirad 4, taxi 2; 17 gibt es im alten Look"
+  },
+  {
+   "gruppe": "Fahrzeuge",
+   "was": "Schaden in 2 Stufen und Wrack, je Fahrzeugklasse als Überlagerung",
+   "stueck": 11,
+   "je": 3,
+   "bilder": 33,
+   "bewegung": "Rauch (3), Feuer (4)",
+   "bewegungsbilder": 7,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Fahrzeuge",
+   "was": "Innenraum fürs Fahren in der Ego-Sicht, je Klasse",
+   "stueck": 11,
+   "je": 2,
+   "bilder": 22,
+   "bewegung": "Zeiger, Lenkrad (Motor), Schalthand (2)",
+   "bewegungsbilder": 2,
+   "herkunft": "Regel",
+   "bemerkung": "heute 1 Innenraum und Rückbank Taxi"
+  },
+  {
+   "gruppe": "Fahrzeuge",
+   "was": "Fraktions-Merkmale (Kiezgrößen, Hafenleute, Polizei): Lack, Aufbauten, Kennzeichen heiß/umlackiert",
+   "stueck": 9,
+   "je": 1,
+   "bilder": 9,
+   "bewegung": "Blaulicht (2)",
+   "bewegungsbilder": 2,
+   "herkunft": "gezählt",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Fahrzeuge",
+   "was": "Fahrrad, Mofa mit Fahrer; Bus, Hochbahn-Wagen, Fähre, Boot",
+   "stueck": 6,
+   "je": 1,
+   "bilder": 6,
+   "bewegung": "Treten (4), Kette",
+   "bewegungsbilder": 4,
+   "herkunft": "Regel",
+   "bemerkung": "Bevölkerungsplan: Fahrräder richtig im Spiel"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Weg A, Figur aus Teilen mit Gelenken: je Typ ein Teileblatt in 3 Ansichten (vorn, Seite, hinten)",
+   "stueck": 36,
+   "je": 3,
+   "bilder": 108,
+   "bewegung": "24 Bewegungen als Gelenk-Abläufe, einmal für alle Typen (81 Schlüsselstellungen je Ansicht)",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "Typenliste: Vorschlag mit 36 Typen in the-block-typen.md, noch nicht abgenommen; Sonderposen (sitzen, liegen, Rad) zusätzlich: 8 Bilder je Typ"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Weg A: Sonderposen je Typ (sitzen, liegen, im Auto, auf dem Rad)",
+   "stueck": 36,
+   "je": 8,
+   "bilder": 288,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Weg B, Einzelbilder: je Typ jede Bewegung in 3 Ansichten gezeichnet",
+   "stueck": 36,
+   "je": 243,
+   "bilder": 8748,
+   "bewegung": "steckt in den Bildern",
+   "bewegungsbilder": 0,
+   "herkunft": "fehlt",
+   "bemerkung": "zum Vergleich; 243 Bilder je Typ"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Ausdrucksblatt je Kopf: sechs Ausdrücke (ruhig, redet, lacht, wütend, erschrocken, Schmerz); je Typ zwei Köpfe (zwei Temperamente)",
+   "stueck": 72,
+   "je": 1,
+   "bilder": 72,
+   "bewegung": "Kopf wird getauscht; Blinzeln und Mund aus dem Blatt",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "Idee 5:56: Gesicht zeigt das Temperament (mutig, ängstlich, neugierig, aggressiv)"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Köpfe und Gesichter der wichtigen Benannten (von Hand gestaltet)",
+   "stueck": 60,
+   "je": 2,
+   "bilder": 120,
+   "bewegung": "Blinzeln, Mund (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "Vorschlag",
+   "bemerkung": "900 Benannte aus Schablonen; wichtige von Hand (Bevölkerungsplan)"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Kleidung und Zubehör zum Tauschen (Jacken, Hosen, Schuhe, Mützen, Taschen), je 3 Ansichten",
+   "stueck": 60,
+   "je": 3,
+   "bilder": 180,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "gilt für Weg A; bei Weg B steckt Kleidung im Typ"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Tiere: Hund, Taube, Möwe, Ratte, Katze",
+   "stueck": 5,
+   "je": 3,
+   "bilder": 15,
+   "bewegung": "laufen, fliegen, picken (je 3–4)",
+   "bewegungsbilder": 16,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Spielerfigur (Papierfigur für Third Person und von oben) mit allen Bewegungen",
+   "stueck": 1,
+   "je": 3,
+   "bilder": 3,
+   "bewegung": "alle Bewegungen, dazu klettern, schwimmen, bauen (je 4)",
+   "bewegungsbilder": 12,
+   "herkunft": "fehlt",
+   "bemerkung": "offen: Figuren-Designer im neuen Stil"
+  },
+  {
+   "gruppe": "Figuren",
+   "was": "Ego-Hände: Bestand 48 Bilder + eklige Fassungen; neu für Bauen, Werkzeug, Lenker, Ball, Hantel, Türklinke, Geldübergabe",
+   "stueck": 14,
+   "je": 2,
+   "bilder": 28,
+   "bewegung": "je Ruhe und Aktion",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "Bestand bleibt gültige Stilvorlage"
+  },
+  {
+   "gruppe": "Boden und Natur",
+   "was": "Asphalt nach Zustand, Gehweg je Viertel, Hof, Rasen, Sand, Kai, Gleisbett, Markierungen",
+   "stueck": 22,
+   "je": 1,
+   "bilder": 22,
+   "bewegung": "Pfütze spiegelt (2), Gully dampft (3)",
+   "bewegungsbilder": 5,
+   "herkunft": "Regel",
+   "bemerkung": "Stil 4; heute 14 Böden im alten Look"
+  },
+  {
+   "gruppe": "Boden und Natur",
+   "was": "Dächer je Bausatz von oben + Aufbauten (Kamin, Luke, Schüssel, Antenne, Tank)",
+   "stueck": 8,
+   "je": 2,
+   "bilder": 16,
+   "bewegung": "Kaminrauch (4), Antenne wackelt (2), Wäsche auf dem Dach (3)",
+   "bewegungsbilder": 9,
+   "herkunft": "Regel",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Boden und Natur",
+   "was": "Wasser: Strom, Kanal, Hafenbecken, Ufer",
+   "stueck": 4,
+   "je": 1,
+   "bilder": 4,
+   "bewegung": "Wellen (4), Schaum am Ufer (3), Lichter spiegeln (2)",
+   "bewegungsbilder": 9,
+   "herkunft": "Regel",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Boden und Natur",
+   "was": "Bäume, Büsche, Hecken, Unkraut, Brachengrün, Beete",
+   "stueck": 14,
+   "je": 1,
+   "bilder": 14,
+   "bewegung": "wiegen im Wind (2–3)",
+   "bewegungsbilder": 3,
+   "herkunft": "Vorschlag",
+   "bemerkung": "heute 4 Bäume"
+  },
+  {
+   "gruppe": "Boden und Natur",
+   "was": "Himmel (Tag, Abend, Nacht, bedeckt) und Skyline je Himmelsrichtung, Tag und Nacht",
+   "stueck": 12,
+   "je": 1,
+   "bilder": 12,
+   "bewegung": "Wolken ziehen (Motor), Kräne am anderen Ufer blinken (2), Flugzeug",
+   "bewegungsbilder": 3,
+   "herkunft": "Regel",
+   "bemerkung": "Architektur 5b"
+  },
+  {
+   "gruppe": "Stadtmöbel",
+   "was": "Laterne, Ampel, Litfaßsäule, Bank, Hydrant, Briefkasten, Haltestelle, Telefonzelle, Tonnen, Container, Sperrmüll, Zäune, Poller, Schilder, Automaten, Fahrradständer …",
+   "stueck": 60,
+   "je": 1,
+   "bilder": 60,
+   "bewegung": "Ampel (3 Lichter), Laterne an/aus und flackern (3), Telefon klingelt (2), Automat blinkt (2), Tonne brennt (4), Müll weht (3)",
+   "bewegungsbilder": 17,
+   "herkunft": "Vorschlag",
+   "bemerkung": "heute 32 im alten Look; Liste je Zone fehlt (Verbindungsplan P3)"
+  },
+  {
+   "gruppe": "Stadtmöbel",
+   "was": "Sport und Plätze: Korb, Bolztor, Skater-Rampen, Trainingsgeräte, Marktstände, Festplatz-Buden",
+   "stueck": 16,
+   "je": 1,
+   "bilder": 16,
+   "bewegung": "Netz schwingt (3), Planen (2)",
+   "bewegungsbilder": 5,
+   "herkunft": "gezählt",
+   "bemerkung": "10 Plätze auf der Karte"
+  },
+  {
+   "gruppe": "Stadtmöbel",
+   "was": "Hafen: Kisten, Netze, Poller, Fässer, Paletten, Gabelstapler, Boote",
+   "stueck": 14,
+   "je": 1,
+   "bilder": 14,
+   "bewegung": "Boot schaukelt (3), Netz tropft",
+   "bewegungsbilder": 3,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Stadtmöbel",
+   "was": "Fundsachen, Müll, Graffiti-Tags, Plakate, Aufkleber",
+   "stueck": 60,
+   "je": 1,
+   "bilder": 60,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": "heute 16 Müll-Dinge, 14 Fundsachen"
+  },
+  {
+   "gruppe": "Stadtmöbel",
+   "was": "Leuchtreklame (deutsche Wörter, erfunden)",
+   "stueck": 20,
+   "je": 2,
+   "bilder": 40,
+   "bewegung": "an/aus, flackern, Lauflicht (3)",
+   "bewegungsbilder": 3,
+   "herkunft": "Vorschlag",
+   "bemerkung": "heute 8"
+  },
+  {
+   "gruppe": "Bauen und Wohnen",
+   "was": "Bauteile fürs Grundstück (Stellplatz, Carport, Garage, Schuppen, Lager, Werkstatt, Beete, Gewächshaus, Sitzplatz, Zwinger): 3 Stufen + Zwischenbild im Bau",
+   "stueck": 10,
+   "je": 4,
+   "bilder": 40,
+   "bewegung": "Tor auf/zu (3), Pflanzen wachsen (3)",
+   "bewegungsbilder": 6,
+   "herkunft": "Regel",
+   "bemerkung": "Bausystem Entwurf 2: alle Bauteile in 2–3 Stufen, wenige Zwischenbilder; 6 Grundstücke"
+  },
+  {
+   "gruppe": "Bauen und Wohnen",
+   "was": "Innenräume kaufbarer Immobilien: 8 Grundriss-Vorlagen × 5 Viertel-Sätze (Wände, Böden, Fenster, Türen)",
+   "stueck": 40,
+   "je": 1,
+   "bilder": 40,
+   "bewegung": "Fensterblick zeigt die Straße (Motor)",
+   "bewegungsbilder": 0,
+   "herkunft": "Regel",
+   "bemerkung": "Architektur 5a"
+  },
+  {
+   "gruppe": "Bauen und Wohnen",
+   "was": "Kesselhaus innen: Halle, Dampfmaschine, Empore, Schalttafeln, Wohnung, Lagerplatz",
+   "stueck": 8,
+   "je": 2,
+   "bilder": 16,
+   "bewegung": "Dampfmaschine (4), Schalttafel-Lämpchen (2), Ofen (3)",
+   "bewegungsbilder": 9,
+   "herkunft": "Regel",
+   "bemerkung": "Architektur 5"
+  },
+  {
+   "gruppe": "Bauen und Wohnen",
+   "was": "Möbelkatalog (Versandhauskatalog der 90er)",
+   "stueck": 60,
+   "je": 1,
+   "bilder": 60,
+   "bewegung": "Fernseher, Lampe, Plattenspieler (je 2)",
+   "bewegungsbilder": 6,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Anzeigen und Effekte",
+   "was": "Anzeigen, Symbole, Karte, Telefon, Beutel, Menüs (Zettel, Pappe, Klebeband, Edding)",
+   "stueck": 80,
+   "je": 1,
+   "bilder": 80,
+   "bewegung": "Zettel flattert, Stempel, Abreißen (je 3)",
+   "bewegungsbilder": 9,
+   "herkunft": "Vorschlag",
+   "bemerkung": "Stil-Anker Anzeige zuerst"
+  },
+  {
+   "gruppe": "Anzeigen und Effekte",
+   "was": "Effekte: Explosion, Feuer, Rauch, Staub, Funken, Spritzer, Scherben, Mündungsfeuer, Regen, Dampf",
+   "stueck": 12,
+   "je": 4,
+   "bilder": 48,
+   "bewegung": "jeder Effekt ist eine Bildfolge",
+   "bewegungsbilder": 0,
+   "herkunft": "Regel",
+   "bemerkung": ""
+  },
+  {
+   "gruppe": "Anzeigen und Effekte",
+   "was": "Titel, Zwischenbilder, Crew-Auftritte, Ladebild",
+   "stueck": 12,
+   "je": 1,
+   "bilder": 12,
+   "bewegung": "",
+   "bewegungsbilder": 0,
+   "herkunft": "Vorschlag",
+   "bemerkung": ""
+  }
+ ],
+ "summen": {
+  "bilder_mit_weg_a": 3003,
+  "figuren_weg_a": 396,
+  "figuren_weg_b": 8748,
+  "nach_herkunft": {
+   "Regel": 883,
+   "Vorschlag": 1324,
+   "gezählt": 793,
+   "fehlt": 3
+  },
+  "bewegungen_figur": [
+   [
+    "stehen und atmen",
+    2
+   ],
+   [
+    "gehen",
+    6
+   ],
+   [
+    "rennen",
+    6
+   ],
+   [
+    "umdrehen",
+    2
+   ],
+   [
+    "reden und gestikulieren",
+    3
+   ],
+   [
+    "sitzen (Bank, Tresen, Auto)",
+    2
+   ],
+   [
+    "rauchen, trinken, essen",
+    4
+   ],
+   [
+    "telefonieren (Zelle)",
+    2
+   ],
+   [
+    "tragen (Tüte, Kiste)",
+    2
+   ],
+   [
+    "schlagen und treten",
+    4
+   ],
+   [
+    "getroffen werden",
+    2
+   ],
+   [
+    "fallen, liegen, aufstehen",
+    4
+   ],
+   [
+    "ziehen, zielen, schießen",
+    4
+   ],
+   [
+    "werfen",
+    3
+   ],
+   [
+    "ducken und fliehen",
+    3
+   ],
+   [
+    "einsteigen, aussteigen",
+    3
+   ],
+   [
+    "Rad fahren",
+    4
+   ],
+   [
+    "sprühen",
+    3
+   ],
+   [
+    "tanzen",
+    4
+   ],
+   [
+    "Basketball: dribbeln, werfen",
+    6
+   ],
+   [
+    "trainieren (Sack, Hantel, Reck)",
+    4
+   ],
+   [
+    "durchwühlen, aufheben",
+    3
+   ],
+   [
+    "betteln, Flaschen sammeln",
+    2
+   ],
+   [
+    "jubeln, gaffen, zeigen",
+    3
+   ]
+  ],
+  "typen_angenommen": 36
+ }
+}

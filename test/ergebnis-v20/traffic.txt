@@ -1,0 +1,8 @@
+traffic, moving, stuck15s, offroad, civ, civOnRoad Kiez
+38 36 0 0 64 7
+34 33 0 0 73 2
+36 30 0 0 73 9
+35 33 0 0 69 5
+33 31 0 0 73 4
+34 33 0 0 84 10
+no errors

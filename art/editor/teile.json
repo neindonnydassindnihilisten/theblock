@@ -1,0 +1,106 @@
+{
+ "groesse": [
+  768,
+  512
+ ],
+ "koerper": {
+  "mann_duenn": {
+   "hals": {
+    "vorn": 75,
+    "seite": 86,
+    "hinten": 79
+   },
+   "hals_x": {
+    "vorn": 172,
+    "seite": 379,
+    "hinten": 600
+   },
+   "haut_lab": [
+    78.07,
+    5.35,
+    14.11
+   ],
+   "haut_anteil": 0.1502
+  },
+  "mann_normal": {
+   "hals": {
+    "vorn": 76,
+    "seite": 86,
+    "hinten": 80
+   },
+   "hals_x": {
+    "vorn": 172,
+    "seite": 379,
+    "hinten": 600
+   },
+   "haut_lab": [
+    80.68,
+    6.98,
+    15.44
+   ],
+   "haut_anteil": 0.1899
+  },
+  "frau_dick": {
+   "hals": {
+    "vorn": 75,
+    "seite": 98,
+    "hinten": 88
+   },
+   "hals_x": {
+    "vorn": 169,
+    "seite": 369,
+    "hinten": 603
+   },
+   "haut_lab": [
+    80.59,
+    7.37,
+    16.76
+   ],
+   "haut_anteil": 0.2659
+  }
+ },
+ "teile": {
+  "kopf_kettenraucher": {
+   "haut_lab": [
+    70.83,
+    6.89,
+    13.78
+   ],
+   "deckung": 0.0349
+  },
+  "kleidung_kettenraucher": {
+   "deckung": 0.1944
+  },
+  "zubehoer_kettenraucher": {
+   "deckung": 0.0014
+  },
+  "kopf_dicke_frau": {
+   "haut_lab": [
+    78.64,
+    8.01,
+    17.28
+   ],
+   "deckung": 0.0455
+  },
+  "kleidung_dicke_frau": {
+   "deckung": 0.1228
+  },
+  "zubehoer_dicke_frau": {
+   "deckung": 0.0241
+  },
+  "kopf_goldkette": {
+   "haut_lab": [
+    51.68,
+    7.16,
+    15.05
+   ],
+   "deckung": 0.0365
+  },
+  "kleidung_goldkette": {
+   "deckung": 0.2829
+  },
+  "zubehoer_goldkette": {
+   "deckung": 0.0065
+  }
+ }
+}

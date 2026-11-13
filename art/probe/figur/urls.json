@@ -1,0 +1,218 @@
+{
+ "anker_platte_01": {
+  "url": "https://v3b.fal.media/files/b/0ab22033/stA0ZaB5PWwP_vcpuKwdP_2O6DkE5M.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "2K, 3:2 (2528 × 1696)",
+  "zeit": "12.11.2026, 5:35",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie, Faust (art/fp/urls.json)"
+  ],
+  "hinweis": "Stil-Anker Figur, Typ aus der Platte. Lokal liegt nur die Vorschau (768 px); das Original liegt bei fal.",
+  "stand": "abgelehnt 5:47 (generisch)"
+ },
+ "anker_platte_02_deutlich": {
+  "url": "https://v3b.fal.media/files/b/0ab220cd/WlArsiapbeVyPM5U8vJjK_tKcGNspH.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "2K, 3:2",
+  "zeit": "12.11.2026, 6:01",
+  "auftrag": "python3 tools/prompt.py figur 1 deutlich",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie"
+  ],
+  "stand": "wartet auf Wahl des Projektinhabers"
+ },
+ "anker_platte_02_stark": {
+  "url": "https://v3b.fal.media/files/b/0ab220d0/476kKP19FuY7aylqdyALp_SPVu99El.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "2K, 3:2",
+  "zeit": "12.11.2026, 6:01",
+  "auftrag": "python3 tools/prompt.py figur 1 stark",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie"
+  ],
+  "stand": "wartet auf Wahl des Projektinhabers"
+ },
+ "anker_platte_03_nanobanana": {
+  "url": "https://v3b.fal.media/files/b/0ab220f9/iXvivmPPC20TegrWYAnsT_rmmCXCzK.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "zeit": "12.11.2026, 6:06",
+  "auftrag": "python3 tools/prompt.py figur 1 stark",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie, Faust"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ },
+ "anker_platte_03_gptimage": {
+  "url": "https://v3b.fal.media/files/b/0ab220fa/WpNV0mVOMQLom3-DskLnb_WMHI5VQZ.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "zeit": "12.11.2026, 6:06",
+  "auftrag": "python3 tools/prompt.py figur 1 stark",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie, Faust"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ },
+ "anker_platte_03_seedream": {
+  "url": "https://v3b.fal.media/files/b/0ab22107/TcbXcmAQahNR8k35CJiit_fdd617f57856442c91b65d89416e6ba9.png",
+  "modell": "bytedance/seedream/v5/pro/edit",
+  "zeit": "12.11.2026, 6:06",
+  "auftrag": "python3 tools/prompt.py figur 1 stark",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie, Faust"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers; durchgefallen (Zeichen wie Marken-Logo, Tasche doppelt)"
+ },
+ "anker_platte_04_mix": {
+  "url": "https://v3b.fal.media/files/b/0ab229a8/gFuyIF3WvSy7NVAwA_oQ7_OZpA6ZTP.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1536 × 1024",
+  "zeit": "12.11.2026, 12:19",
+  "auftrag": "python3 tools/prompt.py figur 1 mix",
+  "stilvorlagen": [
+   "eigene Bilder: Taxi-Rückbank, Knie, Faust"
+  ],
+  "stand": "gezeigt; Richtung wird danach neu besprochen (12:17)"
+ },
+ "kopf_platte_01_a_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/9v9e1UnzXIBqvSrgOTZQj_MAs3dAK0.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 a",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_01_b_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/671UQiYTe4r44fKpE-W_t_7V1qnuiV.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 b",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_01_c_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/-iV5s4XQQg_hxELhcdoGS_HHafJUhj.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 c",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_01_a_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/m2QmHQaObh-t9EWCn4gOQ_8XHc6d1O.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 a",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_01_b_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/wCLHYWfi1SKW6B18iRo6q_qAjJMsYK.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 b",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_01_c_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab229e0/mq9R6ZV4jFGQHxH-oZL6O_4sK3RSM7.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:28",
+  "auftrag": "python3 tools/prompt.py kopf 1 c",
+  "stilvorlagen": [
+   "eigene Bilder: Faust eklig, Faust roh, Knie eklig"
+  ],
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_02_hand_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab22a0d/UNoM1tYlJFVUFaN_l-6bt_8DQBhqZK.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:36",
+  "auftrag": "5B (kopf_platte_01_b_gpt) im Strich der Hände nachzeichnen; Vorlagen: 5B + Faust eklig, Faust roh, Knie eklig",
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_02_hand_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab22a0e/1VNM4KdQ2DA1aAUQa50Sk_2z7TQwEp.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:36",
+  "auftrag": "5B (kopf_platte_01_b_gpt) im Strich der Hände nachzeichnen; Vorlagen: 5B + Faust eklig, Faust roh, Knie eklig",
+  "stand": "gezeigt; wartet auf Wahl des Projektinhabers"
+ },
+ "kopf_platte_03_farbe_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab22a2e/gEnt41nfyIgML1qS5AzO4_BJgmVy4X.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "1024 × 1024",
+  "zeit": "12.11.2026, 12:42",
+  "auftrag": "5B im Strich und in der Farbkraft der Hände nachzeichnen; Kleidungsfarben ausdrücklich genannt",
+  "stilvorlagen": [
+   "5B",
+   "eigene Bilder: Hand mit Joint, Hand mit Pistole, Hand mit Kippe"
+  ],
+  "stand": "abgenommen 12:45 („reicht“)"
+ },
+ "koerper_platte_01_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab22a4a/rGTLmgSgCM7-gs62NDlRn_FJiudYrk.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "aufloesung": "2528 × 1696",
+  "zeit": "12.11.2026, 12:47",
+  "auftrag": "python3 tools/prompt.py koerper 1",
+  "stilvorlagen": [
+   "Kopf kopf_platte_03_farbe_nano",
+   "eigene Bilder: Hand mit Joint, Hand mit Pistole, Hand mit Kippe"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ },
+ "koerper_platte_01_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab22a4b/9uvMgJCcL7qeB_90MftZG_8gvrnveU.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "aufloesung": "1536 × 1024",
+  "zeit": "12.11.2026, 12:47",
+  "auftrag": "python3 tools/prompt.py koerper 1",
+  "stilvorlagen": [
+   "Kopf kopf_platte_03_farbe_nano",
+   "eigene Bilder: Hand mit Joint, Hand mit Pistole, Hand mit Kippe"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ },
+ "konzept_platte_01_nano": {
+  "url": "https://v3b.fal.media/files/b/0ab22af4/U517m9HBPiMfHVWxYUFuu_0EE5R89v.png",
+  "modell": "google/nano-banana-2.1/edit",
+  "zeit": "12.11.2026, 13:20",
+  "auftrag": "python3 tools/prompt.py konzept 1",
+  "stilvorlagen": [
+   "Kopf kopf_platte_03_farbe_nano",
+   "Ausschnitt Vorlage 1 (https://v3b.fal.media/files/b/0ab22aef/ZW5Mr9zG2t8gf2mTfWB5Y_vorlage_typen_ausschnitt.webp)",
+   "Hand mit Joint"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ },
+ "konzept_platte_01_gpt": {
+  "url": "https://v3b.fal.media/files/b/0ab22af5/gw79eNXo8ty5dMclDq2nb_txqBehKY.png",
+  "modell": "openai/gpt-image-2.6/flare/edit",
+  "zeit": "12.11.2026, 13:20",
+  "auftrag": "python3 tools/prompt.py konzept 1",
+  "stilvorlagen": [
+   "Kopf kopf_platte_03_farbe_nano",
+   "Ausschnitt Vorlage 1 (https://v3b.fal.media/files/b/0ab22aef/ZW5Mr9zG2t8gf2mTfWB5Y_vorlage_typen_ausschnitt.webp)",
+   "Hand mit Joint"
+  ],
+  "stand": "Modell-Vergleich; wartet auf Wahl des Projektinhabers"
+ }
+}

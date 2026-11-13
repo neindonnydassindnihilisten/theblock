@@ -1,0 +1,150 @@
+{
+ "ziegel0": {
+  "art": "ziegel",
+  "felder": 2.97,
+  "quelle": "k_56_168_w"
+ },
+ "ziegel1": {
+  "art": "ziegel",
+  "felder": 2.97,
+  "quelle": "k_140_56_w"
+ },
+ "ziegel2": {
+  "art": "ziegel",
+  "felder": 2.97,
+  "quelle": "k_56_140_w"
+ },
+ "schiefer0": {
+  "art": "schiefer",
+  "felder": 2.97,
+  "quelle": "k_56_56_w"
+ },
+ "schiefer1": {
+  "art": "schiefer",
+  "felder": 2.97,
+  "quelle": "k_112_84_w"
+ },
+ "schiefer2": {
+  "art": "schiefer",
+  "felder": 2.97,
+  "quelle": "k_56_28_w"
+ },
+ "alt0": {
+  "art": "alt",
+  "felder": 2.5,
+  "quelle": "k_112_0_w"
+ },
+ "alt1": {
+  "art": "alt",
+  "felder": 2.5,
+  "quelle": "k_56_140_w"
+ },
+ "gelb0": {
+  "art": "gelb",
+  "felder": 2.5,
+  "quelle": "k_0_168_w"
+ },
+ "gelb1": {
+  "art": "gelb",
+  "felder": 2.5,
+  "quelle": "k_56_56_w"
+ },
+ "flach0": {
+  "art": "flach",
+  "felder": 1.95,
+  "quelle": "k_84_168_w"
+ },
+ "flach1": {
+  "art": "flach",
+  "felder": 1.95,
+  "quelle": "k_28_168_w"
+ },
+ "hof0": {
+  "art": "hof",
+  "felder": 3.98,
+  "quelle": "k_84_168_w"
+ },
+ "hof1": {
+  "art": "hof",
+  "felder": 3.98,
+  "quelle": "k_168_56_w"
+ },
+ "hof2": {
+  "art": "hof",
+  "felder": 3.98,
+  "quelle": "k_28_168_w"
+ },
+ "gehweg0": {
+  "art": "gehweg",
+  "felder": 2.97,
+  "quelle": "k_140_0_w"
+ },
+ "gehweg1": {
+  "art": "gehweg",
+  "felder": 2.97,
+  "quelle": "k_0_28_w"
+ },
+ "gehweg2": {
+  "art": "gehweg",
+  "felder": 2.97,
+  "quelle": "k_140_28_w"
+ },
+ "wiese0": {
+  "art": "wiese",
+  "felder": 2.97,
+  "quelle": "k_0_56_w"
+ },
+ "wiese1": {
+  "art": "wiese",
+  "felder": 2.97,
+  "quelle": "k_0_84_w"
+ },
+ "wand0": {
+  "art": "wand",
+  "felder": 21.68,
+  "hoehe": 1.45,
+  "quelle": "k_56_28_w"
+ },
+ "wand1": {
+  "art": "wand",
+  "felder": 14.26,
+  "hoehe": 1.95,
+  "quelle": "k_112_0_w"
+ },
+ "wand2": {
+  "art": "wand",
+  "felder": 11.99,
+  "hoehe": 1.48,
+  "quelle": "k_168_0_w"
+ },
+ "wand3": {
+  "art": "wand",
+  "felder": 11.68,
+  "hoehe": 1.05,
+  "quelle": "k_28_168_w"
+ },
+ "wand4": {
+  "art": "wand",
+  "felder": 9.22,
+  "hoehe": 1.48,
+  "quelle": "k_56_168_w"
+ },
+ "wand5": {
+  "art": "wand",
+  "felder": 8.2,
+  "hoehe": 1.48,
+  "quelle": "k_168_84_w"
+ },
+ "wand6": {
+  "art": "wand",
+  "felder": 8.2,
+  "hoehe": 1.05,
+  "quelle": "k_140_168_w"
+ },
+ "wand7": {
+  "art": "wand",
+  "felder": 7.46,
+  "hoehe": 1.05,
+  "quelle": "k_168_56_w"
+ }
+}

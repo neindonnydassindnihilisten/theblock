@@ -1,0 +1,20 @@
+Welt {
+  secrets: 18,
+  estates: 30,
+  types: 'villa,villa,wohnung,wohnung,wohnung,wohnung,waschsalon,waschsalon,wohnung,imbiss,labor,imbiss,imbiss,labor,imbiss,wohnung,imbiss,imbiss,labor,wohnung,wohnung,wohnung,wohnung,waschsalon,wohnung,imbiss,wohnung,wohnung,imbiss,wohnung',
+  pfand: 1770
+}
+Rausch {
+  buffs: [ 'Snief Snaf:45' ],
+  spd: 1.28,
+  fx: 'contrast(1.15) saturate(1.3)'
+}
+gedreht {"rolled":[{"kind":"joint","ware":"funghi","q":0.7936339897260858,"drags":5}],"dreh":1,"ware":{"snief":1,"funghi":2,"sirup":1},"modal":false}
+Rauch {
+  clouds: 20,
+  hp: [ 100, 72, 64 ],
+  rolled: 4,
+  buffs: [ 'Snief Snaf', 'Funky Funghi' ]
+}
+Immo labor 1 Versteck { found: 1 } Speicher { same: true }
+no errors

@@ -1,0 +1,49 @@
+{
+  cars: 22,
+  peds: 76,
+  x: 207.5,
+  y: 221.5,
+  car: null,
+  fps: undefined,
+  t: 0.3833333333333333,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 31,
+  peds: 91,
+  x: 213.7437924946129,
+  y: 215.80075061814225,
+  car: null,
+  fps: undefined,
+  t: 2.3499999999999965,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 41,
+  peds: 116,
+  x: 213.91171209677103,
+  y: 215.6000097864255,
+  car: 'cop',
+  fps: undefined,
+  t: 4.849999999999988,
+  paused: false,
+  sp: 4.284553397746497,
+  modal: false
+}
+{
+  cars: 44,
+  peds: 120,
+  x: 213.91171209677103,
+  y: 215.6000097864255,
+  car: 'cop',
+  fps: undefined,
+  t: 6.683333333333315,
+  paused: false,
+  sp: 0.5348421510850592,
+  modal: false
+}
+no errors

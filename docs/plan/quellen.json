@@ -1,0 +1,995 @@
+{
+ "hinweis": "Register aller Quellen und Prinzipien. Geprüft von tools/quellencheck.py. Stand je Eintrag: drin (mit Beleg Datei:Text), offen, verworfen (mit Grund), ungeprüft (= Fehler, sobald das System aktiv ist).",
+ "aktiv": [
+  "verkehr"
+ ],
+ "systeme": {
+  "verkehr": {
+   "doc": "docs/plan/verkehr.md",
+   "abschnitt": "Belegung um den Spieler",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/verkehr.md",
+    "docs/plan/strassenbau.md",
+    "docs/plan/verbindungen-karte2.md",
+    "docs/plan/vorbilder.md"
+   ],
+   "stand": {
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/verkehr.md": "f35b884e17fc",
+    "docs/plan/strassenbau.md": "e655c14f4581",
+    "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
+    "docs/plan/vorbilder.md": "4734ae08cf4d"
+   },
+   "abgeglichen": "2026-11-13"
+  },
+  "karte": {
+   "doc": "docs/plan/kartenregeln.md",
+   "abschnitt": "Quellen",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/kartenregeln.md",
+    "docs/plan/strassenbau.md",
+    "docs/plan/architektur.md",
+    "docs/plan/verbindungen-karte2.md"
+   ],
+   "stand": {
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/strassenbau.md": "e655c14f4581",
+    "docs/plan/architektur.md": "e0a718c00aad",
+    "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d"
+   },
+   "abgeglichen": "2026-11-13"
+  },
+  "charaktereditor": {
+   "doc": "docs/plan/charaktereditor.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/charaktereditor.md",
+    "docs/plan/figuren.md",
+    "docs/plan/sichten-animationen.md"
+   ],
+   "stand": {
+    "docs/plan/figuren.md": "9f61fdbe5ebf",
+    "docs/plan/sichten-animationen.md": "573d3d5fa2a7"
+   },
+   "abgeglichen": "2026-11-12"
+  },
+  "probestrasse": {
+   "doc": "docs/plan/probe-strasse.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/probe-strasse.md",
+    "docs/plan/gesamtplan.md",
+    "docs/plan/sichten-animationen.md",
+    "docs/plan/architektur.md",
+    "docs/plan/charaktereditor.md"
+   ],
+   "stand": {
+    "docs/plan/gesamtplan.md": "4dff57008eca",
+    "docs/plan/sichten-animationen.md": "168657b66ce3",
+    "docs/plan/architektur.md": "c16162528b7c",
+    "docs/plan/charaktereditor.md": "ea16229971d1"
+   },
+   "abgeglichen": "2026-11-12"
+  },
+  "weltaufbau": {
+   "doc": "docs/plan/weltaufbau.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/weltaufbau.md",
+    "docs/plan/bauzettel-rohbau.md",
+    "docs/plan/kartenregeln.md",
+    "docs/plan/architektur.md",
+    "docs/plan/verbindungen-karte2.md",
+    "docs/plan/probe-strasse.md",
+    "docs/plan/viertel.md"
+   ],
+   "stand": {
+    "docs/plan/bauzettel-rohbau.md": "26e06894d02c",
+    "docs/plan/kartenregeln.md": "fad51c547b14",
+    "docs/plan/architektur.md": "e0a718c00aad",
+    "docs/plan/verbindungen-karte2.md": "2cbe2c19db8d",
+    "docs/plan/probe-strasse.md": "9f917964a1b5",
+    "docs/plan/viertel.md": "804e49bb4b1a"
+   },
+   "abgeglichen": "2026-11-13"
+  }
+ },
+ "eintraege": [
+  {
+   "id": "R1",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Höhe als echte Zahl überall; „höher/tiefer als etwa 5 m wird ignoriert\" statt fester Ebenen",
+   "wohin": "Generator, Prüfer, Verkehr, Kollision",
+   "systeme": [
+    "karte",
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "R2",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Verkehr in zwei Stufen (Schiene, echte Physik) mit klaren Auslösern",
+   "wohin": "Verkehr",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "R3",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Entstehen je nach Tempo und Blick; nie sichtbar in der Nähe",
+   "wohin": "Verkehr, Passanten",
+   "systeme": [
+    "bevoelkerung",
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:Blase.prototype.erzeugen"
+  },
+  {
+   "id": "R4",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Verschwinden: sichtbar weit, unsichtbar nah, nie an der roten Ampel",
+   "wohin": "Verkehr",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:nie an der roten Ampel"
+  },
+  {
+   "id": "R5",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Erlaubte Menge = Dichte des Viertels × Straßendichte",
+   "wohin": "Generator liefert Straßendichte",
+   "systeme": [
+    "karte",
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:Blase.prototype.strassendichte"
+  },
+  {
+   "id": "R6",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Tabellen je Viertel: Autoklassen, Leute-Gruppen, Polizei, Banden",
+   "wohin": "Viertel-Daten",
+   "systeme": [
+    "karte",
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:klassen_gta3"
+  },
+  {
+   "id": "R7",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Stau-Löser nach 15 s",
+   "wohin": "Verkehr",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:Stau-Löser"
+  },
+  {
+   "id": "R8",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Abbiegen nach Spur; Regeln lockern nach Fehlversuchen",
+   "wohin": "Verkehr",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/spurnetz.py:Studie R8"
+  },
+  {
+   "id": "R9",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Eine Ampel-Uhr für die Stadt",
+   "wohin": "Verkehr, Übergänge",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/spurnetz.py:versatz"
+  },
+  {
+   "id": "R10",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Auftrag + Fahrstil + Zwischenhandlung je Auto",
+   "wohin": "Taxi, Bus, Polizei, Verfolger",
+   "systeme": [
+    "polizei",
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "R11",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Weltweite Ereignisliste mit Ort, Täter, Ablaufzeit",
+   "wohin": "Grundbaustein Ereignisse",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R12",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Tat zählt erst, wenn gemeldet",
+   "wohin": "Zeugen (bei uns strenger)",
+   "systeme": [
+    "polizei"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R13",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Punkte je Tat, Stufen mit festen Obergrenzen für Polizei",
+   "wohin": "Fahndung",
+   "systeme": [
+    "polizei"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R14",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Welt in Sektoren mit Listen je Art; nur Bewegtes wird gerechnet",
+   "wohin": "Grundbaustein Leistung",
+   "systeme": [
+    "motor"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R15",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Fahrwerte, Waffen, Schläge, Untergründe als Tabellen",
+   "wohin": "Daten neben `PREIS`",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R16",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Stadt beim Start sofort füllen",
+   "wohin": "Verkehr, Passanten",
+   "systeme": [
+    "bevoelkerung",
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:Blase.prototype.fuellen"
+  },
+  {
+   "id": "R17",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Feste Reihenfolge im Spielschritt",
+   "wohin": "Grundbaustein Schleife",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R18",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Auto als Körper auf vier Federn; Schaden nach Teilen",
+   "wohin": "Fahrphysik (mit Höhe)",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "R19",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Geparkte Autos als feste Erzeuger mit Eigenschaften",
+   "wohin": "Generator (Parkplätze)",
+   "systeme": [
+    "karte",
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "R20",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Garagen und Pickups als Arten mit Regeln",
+   "wohin": "Läden, Unterschlupf, Funde",
+   "systeme": [
+    "wirtschaft"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R21",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Missionen und Beschäftigungen als Skripte aus kleinen Befehlen; kleine Skripte hängen an Orten und Dingen",
+   "wohin": "Aufträge, Minispiele, Growhaus, Glücksspiel",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R22",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Anziehungspunkte mit Warteschlange (Automat, Bank, Haltestelle, Imbiss, Unterstand)",
+   "wohin": "Generator setzt sie, Passanten nutzen sie",
+   "systeme": [
+    "bevoelkerung",
+    "karte"
+   ],
+   "status": "offen",
+   "notiz": "Teile stehen (12 Currywurst-Stände, 25 Haltestellen, 12 Kioske, 2 Banken als Orte); als Anziehungspunkt mit Warteschlange erst mit der Bevölkerung (Phase 5)"
+  },
+  {
+   "id": "R23",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Vorbereitete Polizei-Szenen an festen Stellen",
+   "wohin": "Generator markiert Gassen und Engstellen",
+   "systeme": [
+    "karte"
+   ],
+   "status": "offen",
+   "notiz": "Gassen und Engstellen markieren: mit Polizei (Phase 6)"
+  },
+  {
+   "id": "R24",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Banden als Daten (Wagen, Leute, Waffen)",
+   "wohin": "Crews",
+   "systeme": [
+    "crews"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R25",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Aufgaben in fünf Rängen + sechs Nebenplätze; Rückkehr zum Alltag von selbst",
+   "wohin": "NPC-System (Kern)",
+   "systeme": [
+    "npc"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R26",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Aufgaben als Bausteine, einfach und zusammengesetzt",
+   "wohin": "NPC-System",
+   "systeme": [
+    "npc"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R27",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Entscheidungstabellen: Ereignis → Reaktionen mit Wahrscheinlichkeit je Verhältnis (neutral, Spieler, Freund, Feind)",
+   "wohin": "NPC-System, Charaktere",
+   "systeme": [
+    "npc"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R28",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Beziehungen in fünf Stufen je Typ; bei uns zusätzlich je benannter Person",
+   "wohin": "Bevölkerung, Erinnerung",
+   "systeme": [
+    "bevoelkerung"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R29",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Ereignisse weitersagen an Freunde und Gruppe; „panische Person gesehen\"",
+   "wohin": "Zeugen, Gerüchte",
+   "systeme": [
+    "polizei"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R30",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Gruppen mit eigener Intelligenz, die Aufgaben verteilt",
+   "wohin": "Crews, Polizei, Mitläufer",
+   "systeme": [
+    "crews",
+    "polizei"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R31",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Bevölkerung nach Gegend × Werktag/Wochenende × 2-Stunden-Fenster",
+   "wohin": "Bevölkerungsplan",
+   "systeme": [
+    "bevoelkerung",
+    "karte",
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/belegung.py:GAENGE"
+  },
+  {
+   "id": "R32",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Revierkampf: Stärke je Zone, Provokation, drei Wellen, Gegenangriff, Schwierigkeit nach Besitz",
+   "wohin": "Crews (später)",
+   "systeme": [
+    "crews"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R33",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Fähigkeiten wachsen durch Tun, Regeln als Daten, sofortige Rückmeldung",
+   "wohin": "Fähigkeiten, Körper",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R34",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Kampfstile als Datensätze; Kombination, Blocken, Tritt am Boden",
+   "wohin": "Kampf (mit Sleeping Dogs: Konter, Griff, Umgebung)",
+   "systeme": [
+    "kampf"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R35",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Ein- und Ausgänge als Daten mit Schaltern; Innenräume als eigene Welten",
+   "wohin": "Gebäude, Immobilien, Einbruch",
+   "systeme": [
+    "wirtschaft"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R36",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Läden als Datei: Preise, Arten, Waren mit Wirkung auf Werte",
+   "wohin": "Marken, Läden",
+   "systeme": [
+    "wirtschaft"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R37",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Tod und Festnahme: fester Ablauf, nächster Wiedereinstieg, Kosten nach Stufe",
+   "wohin": "Klinik, Wache",
+   "systeme": [
+    "sonst"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R38",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Tageszeit-Tabelle für Licht, Himmel, Nebel je Wetter",
+   "wohin": "Darstellung (in unserem Stil)",
+   "systeme": [
+    "motor"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R39",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Kleinkram: wehender Müll, Bremsspuren, Scherben, Kreideumriss",
+   "wohin": "Darstellung (in unserem Stil)",
+   "systeme": [
+    "motor"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "R40",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Jede Figur prüft nur ihre nächsten Nachbarn",
+   "wohin": "Leistung",
+   "systeme": [
+    "motor"
+   ],
+   "status": "ungeprüft"
+  },
+  {
+   "id": "Z-SA29",
+   "quelle": "San Andreas, Bevölkerungstabelle (Studie 29)",
+   "inhalt": "12–15 Autos in der Wohngegend, Tagesgänge je Gegend, Werktag/Wochenende, 12 Zeitfenster (seit 12.11., 2:53 ersetzt durch die Originalwerte, Z-SA-POP)",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "verworfen",
+   "stichwort": "Abschnitt 29",
+   "grund": "ersetzt durch die Originalwerte aus popcycle.dat (Z-SA-POP), 12.11., 2:53"
+  },
+  {
+   "id": "Z-G3-52",
+   "quelle": "GTA 3, Erzeugen/Entfernen (Studie 5.2)",
+   "inhalt": "10 m frei, 130 m sichtbar, 50 m unsichtbar, 25 m stehend nach 5 s, nie bei Rot",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/belegung.py:entfernen_sichtbar_m",
+   "stichwort": "Studie 5.2"
+  },
+  {
+   "id": "Z-G3-53",
+   "quelle": "GTA 3, Reisetempo je Klasse (Studie 5.3)",
+   "inhalt": "arm 21–30, normal 27–42, Chef 36–54 km/h, große drei Viertel",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:REISE",
+   "stichwort": "Reisetempo"
+  },
+  {
+   "id": "Z-G3-IDE",
+   "quelle": "GTA 3 default.ide (direkt gelesen 12.11.)",
+   "inhalt": "30 Verkehrsmodelle in 7 Klassen; Häufigkeiten 23/10/20/13/19/10/4 %",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:23 / 10 / 20 / 13 / 19 / 10 / 4",
+   "stichwort": "Fahrzeugkatalog"
+  },
+  {
+   "id": "Z-G3-HAND",
+   "quelle": "GTA 3 handling.cfg (direkt gelesen 12.11.)",
+   "inhalt": "Maße, Masse, Höchsttempo je Fahrzeug",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:handling.cfg",
+   "stichwort": "Fahrzeugkatalog"
+  },
+  {
+   "id": "Z-VC33",
+   "quelle": "Vice City, Wegknoten (Studie 33)",
+   "inhalt": "„hier nicht erzeugen\"; Tempoklasse je Knoten 40/58/2 %",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:hier nicht erzeugen",
+   "stichwort": "hier nicht erzeugen"
+  },
+  {
+   "id": "Z-G3-AMPEL",
+   "quelle": "GTA 3, Ampeltakt (Studie 5.5)",
+   "inhalt": "16,4 s: 5+1, 5+1, 4,4 Fußgänger, keine Linksphase",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "verworfen",
+   "grund": "gemessen 12.11.: mehr Wartende als mit eigener Linksphase",
+   "stichwort": "16,4"
+  },
+  {
+   "id": "Z-G3-54",
+   "quelle": "GTA 3, Bremsen (Studie 5.4)",
+   "inhalt": "Prüffeld 11 m, Bremsen zehnmal schneller als Beschleunigen, Fußgänger 3 m, 5-m-Höhenregel",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Z-G3-SPUR",
+   "quelle": "GTA 3, Spurwechsel (Studie 5.5)",
+   "inhalt": "25 %, nur auf Abschnitten über 14 m; Spurbreite 5 m",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Z-G3-EINBAHN",
+   "quelle": "GTA 3 Kartendaten (Studie 25)",
+   "inhalt": "Spuren: 44 % 1+1, 28 % 2+2, 27 % Einbahn",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/stadtgen.py:def einbahnen",
+   "stichwort": "Z-G3-EINBAHN"
+  },
+  {
+   "id": "Z-GTA2",
+   "quelle": "GTA 2 (Nachbau, Kartenformat)",
+   "inhalt": "Abbiegung vor der Kreuzung planen; Ampeln mindestens eine Bildschirmbreite auseinander; Fahrpfeile",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:PlanTurnAtNextJunction",
+   "stichwort": "GTA 2"
+  },
+  {
+   "id": "Z-IDM",
+   "quelle": "Intelligent Driver Model",
+   "inhalt": "Abstand nach Formel",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "src/v2/verkehr2.js:Sim.prototype.idm",
+   "stichwort": "IDM"
+  },
+  {
+   "id": "Z-SUMO",
+   "quelle": "SUMO",
+   "inhalt": "Feinde je Bogen, Kreuzung freihalten, Ungeduld, Kurventempo aus Radius",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/spurnetz.py:Feinde",
+   "stichwort": "SUMO"
+  },
+  {
+   "id": "Z-CARLA",
+   "quelle": "CARLA Traffic Manager",
+   "inhalt": "zwei Stufen; neue Autos nur außerhalb der Sicht",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Z-SA-POP",
+   "quelle": "San Andreas popcycle.dat / cargrp.dat (Originaldateien)",
+   "inhalt": "Leute und Autos je Gegendart, Werktag/Wochenende, 12 Zeitfenster; Leute-Gruppen; Wagengruppen je Leute-Gruppe",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/belegung.py:popcycle.dat",
+   "stichwort": "popcycle"
+  },
+  {
+   "id": "Z-SA-CARGRP",
+   "quelle": "San Andreas cargrp.dat + vehicles.ide (gelesen 12.11.)",
+   "inhalt": "welche Wagenklassen jede Leute-Gruppe fährt; Klassen arm, normal, reich, Chef, Arbeiter, groß, Taxi, Zweirad",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/belegung.py:GRUPPE_KLASSEN",
+   "stichwort": "cargrp"
+  },
+  {
+   "id": "Z-VC-IDE",
+   "quelle": "Vice City default.ide (gelesen 12.11.)",
+   "inhalt": "Klassen und Häufigkeiten im Zufallsverkehr (Vergleich)",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:Vice City (default.ide)",
+   "stichwort": "Vice City"
+  },
+  {
+   "id": "Z-SA-GANG",
+   "quelle": "San Andreas popcycle.dat, Gegendart Bandengebiet",
+   "inhalt": "Bandengebiet: konstant 8 Leute, 9 Autos; Bandenwagen je Bande (cargrp)",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Z-90ER",
+   "quelle": "Internet-Recherche 12.11.: Wikipedia Wirtschaftszahlen zum Automobil/Deutschland (KBA), GHDI Motorisierung 1960–1990, Nürnberg Verkehrszählung, Wikipedia Bestand an Kfz",
+   "inhalt": "Pkw 1995 40,4 Mio., Alter 6,8 J.; Pkw 86 %, Lkw 3,9 %; Innenstadt Lkw 2,4 %, Bus 0,7 %, Krad 2,2 %; Hafenzufahrt Lkw 33,6 %; Lackfarben 1990–95",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/fahrzeuge.py:Recherche Deutschland 90er",
+   "stichwort": "Z-90ER"
+  },
+  {
+   "id": "Z-SA-BANDE",
+   "quelle": "San Andreas popcycle.dat (Spalte Bande) + cargrp.dat (Bandenwagen)",
+   "inhalt": "Bandenwagen nach Bandenanteil der Gegend im Zeitfenster; eigene Wagen je Bande",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "drin",
+   "wo": "tools/belegung.py:FRAKTIONEN",
+   "stichwort": "Mechanik wie in GTA"
+  },
+  {
+   "id": "Z-FRAKTION",
+   "quelle": "eigene Schätzung 12.11., 3:14",
+   "inhalt": "Grundanteil Crew im Revier 0,25, Zuhause 0,10; Polizei 0,03 × Polizeianteil",
+   "systeme": [
+    "verkehr"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Z-CTW",
+   "quelle": "GTA Chinatown Wars (Daten vom Projektinhaber, noch nicht da)",
+   "inhalt": "Sicht von oben in 3D mit Kontur-Look: Kamera, Karte und Zonen, Fahrzeug- und Fußgängertabellen, Animationslisten",
+   "systeme": [
+    "verkehr",
+    "karte"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-ED1",
+   "quelle": "figuren.md 3 (Bestand)",
+   "inhalt": "Methode anziehen: Teil = Differenz zum Grundkörper-Blatt",
+   "wohin": "tools/editor_teile.py",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "drin",
+   "wo": "tools/editor_teile.py:Methode anziehen"
+  },
+  {
+   "id": "Q-ED2",
+   "quelle": "sichten-animationen.md 4",
+   "inhalt": "Weg A: Figur aus Teilen mit Gelenken, gleiche Grundpose",
+   "wohin": "Motor Phase 2",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-ED3",
+   "quelle": "Charaktersheet (Vorlage 1)",
+   "inhalt": "Nachbau-Test, Typen, Grad der Karikatur",
+   "wohin": "Presets",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "drin",
+   "wo": "docs/plan/charaktereditor.md:Nachbau-Test"
+  },
+  {
+   "id": "Q-ED4",
+   "quelle": "figuren.md 3 (alter Baukasten)",
+   "inhalt": "Hauttöne als Regler, Teile frei kombinierbar",
+   "wohin": "tools/editor_teile.py, Editor-Seite",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "drin",
+   "wo": "tools/editor_teile.py:def hautton"
+  },
+  {
+   "id": "Q-ED5",
+   "quelle": "figuren.md 1",
+   "inhalt": "Erkennbar im Auto: Kopf und Schultern als eigenes Bild",
+   "wohin": "später",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-ED6",
+   "quelle": "sichten-animationen.md 3",
+   "inhalt": "64 px/m, Figur nah ~115x230 px",
+   "wohin": "Motor",
+   "systeme": [
+    "charaktereditor"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-PS1",
+   "quelle": "gesamtplan.md Phase 2",
+   "inhalt": "Probe-Straße, drei Kameras, Papierfigur, Kamerahöhe",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "drin",
+   "wo": "tools/probe_motor.html:kam.hoehe"
+  },
+  {
+   "id": "Q-PS2",
+   "quelle": "sichten-animationen.md 2/3",
+   "inhalt": "Kameras, drei Ansichten, Daumenkino 8/s",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "drin",
+   "wo": "tools/probe_motor.html:Math.floor(sp.phase)%4"
+  },
+  {
+   "id": "Q-PS3",
+   "quelle": "architektur.md Kesselhaus",
+   "inhalt": "Baukörper, Schornstein, Zufahrt, Mauern",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "drin",
+   "wo": "tools/probe_strasse.py:schornstein"
+  },
+  {
+   "id": "Q-PS4",
+   "quelle": "charaktereditor.md",
+   "inhalt": "Figuren aus Editor-Ebenen",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "drin",
+   "wo": "tools/probe_strasse.py:def figur_rgba"
+  },
+  {
+   "id": "Q-PS5",
+   "quelle": "gesamtplan.md Phase 2",
+   "inhalt": "Grenzen als Zahlen messen",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-PS6",
+   "quelle": "re3-studie R1",
+   "inhalt": "Gelände mit Höhe",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-PS7",
+   "quelle": "entscheidungen.md 13:51",
+   "inhalt": "Wände einzeln, Dach nur Dachfläche",
+   "wohin": "Probe-Straße",
+   "systeme": [
+    "probestrasse"
+   ],
+   "status": "drin",
+   "wo": "tools/probe_strasse.py:adach"
+  },
+  {
+   "id": "Q-WA1",
+   "quelle": "kartenregeln.md H7",
+   "inhalt": "Höhe steht in der Kartendatei: Raster alle 4 Felder in Dezimetern",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_bau.py:GEL = B['gelaende']"
+  },
+  {
+   "id": "Q-WA2",
+   "quelle": "kartenregeln.md H3",
+   "inhalt": "Sockel bis zum Gelände; Erdgeschoss auf der Fußbodenhöhe der Karte",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_bau.py:Sockel: Wand reicht bis unter den tiefsten Geländepunkt"
+  },
+  {
+   "id": "Q-WA3",
+   "quelle": "verbindungen-karte2.md 9 (Je Haus: Vieleck)",
+   "inhalt": "Haus-Vieleck ist die eine Wahrheit für Bild und Kollision",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_motor.html:Haus-Vieleck ist die eine Wahrheit"
+  },
+  {
+   "id": "Q-WA4",
+   "quelle": "architektur.md 5b",
+   "inhalt": "Sicht von oben: hohe Häuser dürfen verdecken; Kamerahöhe per Regler",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_motor.html:Kamerahöhe (bis über die ganze Stadt)"
+  },
+  {
+   "id": "Q-WA5",
+   "quelle": "verbindungen-karte2.md 9.1 (H5, S12b)",
+   "inhalt": "Brücken, Unterführungen, Hochbahn mit lichter Höhe",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_bau.py:DURCH"
+  },
+  {
+   "id": "Q-WA6",
+   "quelle": "architektur.md 1",
+   "inhalt": "Geschosshöhe je Bautyp statt 3,2 m überall",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "offen",
+   "grund": "kommt mit dem Einkleiden"
+  },
+  {
+   "id": "Q-WA7",
+   "quelle": "architektur.md 5b",
+   "inhalt": "Drei Detailstufen je Gebäude, Skyline in der Ferne",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "offen",
+   "grund": "kommt mit dem Einkleiden"
+  },
+  {
+   "id": "Q-WA8",
+   "quelle": "World Creation Bible 23",
+   "inhalt": "Makro vor Meso vor Mikro",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "docs/plan/weltaufbau.md:Makro"
+  },
+  {
+   "id": "Q-WA9",
+   "quelle": "verbindungen-karte2.md 9.1 (H1)",
+   "inhalt": "Boden ohne Loch oder Sprung: eine Höhenfunktion für Boden, Figur, Häuser, Kameras",
+   "wohin": "Weltaufbau (Rohbau)",
+   "systeme": [
+    "weltaufbau"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_motor.html:fragen nur diese Funktion"
+  }
+ ]
+}

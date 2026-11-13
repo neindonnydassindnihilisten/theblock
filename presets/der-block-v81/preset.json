@@ -1,0 +1,248 @@
+{
+ "name": "der-block-v81",
+ "zeit": "2026-11-11 23:46",
+ "notiz": "Karte 1: Übergangskarte, 512 Felder, flach; letzter Stand vor Karte 2",
+ "spielversion": "V81",
+ "gesperrt": true,
+ "kennzahlen": {
+  "stadt": "Der Block",
+  "felder": [
+   512,
+   512
+  ],
+  "massstab_m": 3,
+  "generator": "stadtgen",
+  "haeuser": 502,
+  "gebaeude": 502,
+  "kaufbar": 51,
+  "bewohner": 400,
+  "kreuzungen": 74,
+  "kanten": 106,
+  "viertel": 4,
+  "orte": 20,
+  "kacheln": [
+   8,
+   8
+  ],
+  "hoehe": false,
+  "schluessel": [
+   "bahn",
+   "ecken",
+   "gebaeude",
+   "gen",
+   "h",
+   "haus",
+   "ht",
+   "kacheln",
+   "lanes",
+   "massstab",
+   "name",
+   "netz",
+   "obj",
+   "orte",
+   "own",
+   "parkplaetze",
+   "pm",
+   "rail",
+   "sp",
+   "spawn",
+   "st",
+   "stree",
+   "t",
+   "vec",
+   "viertel",
+   "w",
+   "wasser",
+   "welt"
+  ]
+ },
+ "pruefung": {
+  "regeln": 30,
+  "fehler": 0,
+  "funde": 14
+ },
+ "doku": {
+  "arbeitsregeln.md": "THE BLOCK – Arbeitsregeln (Stand 11.11.2026, 23:20)",
+  "architektur.md": "THE BLOCK – Architektur-Baukasten (Entwurf 1, 11.11.2026, 21:30; aufgefrischt 23:20)",
+  "bauauftrag.md": "THE BLOCK – Bauauftrag: was die Karte für jedes Bild liefert (Fassung 2, 11.11.2026, 23:40)",
+  "baukasten2.md": "THE BLOCK – Baukasten 2 (Archiv, Stand 11.11.2026)",
+  "bevoelkerung.md": "THE BLOCK – Bevölkerungsplan für Der Block (Fassung 3, 11.11.2026, 23:50)",
+  "der-block.md": "THE BLOCK – „Der Block\": Stand der Karte (Fassung 2, 11.11.2026, 23:40)",
+  "entscheidungen.md": "THE BLOCK – Entscheidungen des Projektinhabers (laufende Liste, Stand 11.11.2026, 23:59 Uhr; Überholtes ist durchgestrichen und verweist auf den neuen Stand)",
+  "figuren.md": "THE BLOCK – Figuren (Fassung 2, 11.11.2026, 23:55)",
+  "gameplay-recherche.md": "THE BLOCK – Recherche Gameplay (09.11.2026; Stand geprüft 11.11., 23:55)",
+  "gesamtplan.md": "THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20: Abschnitt 11, Kesselhaus, Immobilien innen, Verbindungsplan Karte 2)",
+  "geschichte.md": "THE BLOCK – Geschichte (Notizen des Projektinhabers, Stand 11.11.2026, 22:02)",
+  "gta2-studie.md": "THE BLOCK – Was wir von GTA 2 lernen (10.11.2026; Stand geprüft 11.11., 23:55)",
+  "ideen.md": "THE BLOCK – Ideen für später (Stand 11.11.2026, 23:55)",
+  "immobilien.md": "THE BLOCK – Immobilien, Läden und Verdienst-Gebäude (Fassung 2, 11.11.2026, 23:40)",
+  "kartenregeln.md": "THE BLOCK – Kartenregeln für Karte 2 (Fassung 4, 11.11.2026, 23:45)",
+  "marken.md": "THE BLOCK – Marken und Ladenketten (Entwurf 4, 11.11.2026, 23:55)",
+  "mehrspieler.md": "THE BLOCK – Mehrspieler und Zukunftsfestigkeit (Fassung 2, 11.11.2026, 23:40)",
+  "npc-system.md": "THE BLOCK – NPC-System: Entwurf (Fassung 2, 11.11.2026, 23:40)",
+  "re3-studie.md": "THE BLOCK – Studie: Wie GTA 3, Vice City und San Andreas gebaut sind (Fassung 2, 11.11.2026)",
+  "stil.md": "THE BLOCK – Stil-Leitbild (Entwurf 1, 11.11.2026, 21:15; aufgefrischt 23:20)",
+  "strassenbau.md": "THE BLOCK – Straßenbau-Regeln für den Kartengenerator (Fassung 2, 11.11.2026, 23:45)",
+  "the-block.md": "THE BLOCK – Übersicht und Einstieg (Fassung 2, 11.11.2026, 23:55)",
+  "verbindungen-karte2.md": "THE BLOCK – Verbindungsplan, Teil Karte 2",
+  "verbindungen.md": "THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40)",
+  "verkehr.md": "THE BLOCK – Verkehr: Regeln und Aufbau (Fassung 2, 11.11.2026, 23:40)",
+  "vorbilder.md": "THE BLOCK – Vorbilder: woran wir uns messen (Fassung 2, 11.11.2026, 23:55)",
+  "zusammenarbeit.md": "THE BLOCK – Zusammenarbeit mit dem Kollegen und Versionen (Fassung 2, 11.11.2026, 23:55)"
+ },
+ "dateien": {
+  "karte/block.json": {
+   "sha256": "7278e2240f18d0448562f80c0b102205c73834e84e484688faa8eb52a3d3d135",
+   "bytes": 839350
+  },
+  "karte/bauauftrag.json": {
+   "sha256": "91171b397b5def8f98817b013a7cbdbcca30ca0ad74ab8bee39ef9c8f4a9f13f",
+   "bytes": 51724
+  },
+  "karte/bericht.json": {
+   "sha256": "4f81591197a655d7c1dd5592a4c5890b620925f1dee097ed5fdc558180ca73c4",
+   "bytes": 5403
+  },
+  "karte/pruef.json": {
+   "sha256": "80647cb9b2b0d301c0a603371c47470842d33f21e16fd99c72ac131949296f7f",
+   "bytes": 793
+  },
+  "karte/grundriss.png": {
+   "sha256": "7a21dad5fe1a53d67678f6a92b284dc37f6e420451ddff371a404997b5b07eb2",
+   "bytes": 66410
+  },
+  "karte/netz.png": {
+   "sha256": "a1c9744d2e215e56810ae36f7528b100cf4073fe55e716ddfa0a7cca9a10f116",
+   "bytes": 43028
+  },
+  "karte/pruef.png": {
+   "sha256": "00b5e311847fc26d0b626cbc0e7443aee25d543480d64e1b8a4a8398df42ba86",
+   "bytes": 67053
+  },
+  "karte/pruef2.png": {
+   "sha256": "65d3a4dc2d27f284b5dc313b6a205c88d84c213c6277d91fa056c817c9b06795",
+   "bytes": 68244
+  },
+  "generator/stadtgen.py": {
+   "sha256": "e4939f85829b9ebc0e433ef0cf82e5d5107de7b434dc6c83ba768f821568b5c4",
+   "bytes": 64459
+  },
+  "generator/stadt_pruef.py": {
+   "sha256": "b0e54887582840a304270a201504bf9da9c0df632077513b70d0c184af3c11f1",
+   "bytes": 15415
+  },
+  "generator/stadt_derblock.py": {
+   "sha256": "fce5dc2d65d430bb23f54c74bb12abc9b9242141eaaf694be35d530db4efdba2",
+   "bytes": 11997
+  },
+  "doku/arbeitsregeln.md": {
+   "sha256": "2a05110f8950648a8617b26f18f55dc6a6f3e44d8910dc2b1eab6a26a49e2b9c",
+   "bytes": 4791
+  },
+  "doku/architektur.md": {
+   "sha256": "b43b3c62bb081869210447e5217f274e0fbb85bf7fc80c63fd09176971771706",
+   "bytes": 13463
+  },
+  "doku/bauauftrag.md": {
+   "sha256": "0dff76aa10be04bf618d556cb707cd82861c0eaab5a2121f59feb4dfe6b46066",
+   "bytes": 4243
+  },
+  "doku/baukasten2.md": {
+   "sha256": "6ffd92c54cdb6d2921f99faf97e1ad6d9038bdec6922916619b875ef984a2d43",
+   "bytes": 1467
+  },
+  "doku/bevoelkerung.md": {
+   "sha256": "54ea40f2a8f1e0b10d6a5c0f0182cc82adc939d4d1725aba80b69f26116a8abb",
+   "bytes": 11429
+  },
+  "doku/der-block.md": {
+   "sha256": "01504656c9169bd99953927e367b630551b29b732ba1d7c2727beda8cf96ecce",
+   "bytes": 2459
+  },
+  "doku/entscheidungen.md": {
+   "sha256": "242ffc4fde3a70dfa20db49f3566325e8d9c050ec75f86af0c6c463a9a2d4cde",
+   "bytes": 30052
+  },
+  "doku/figuren.md": {
+   "sha256": "a14e8d082691a10895131a2e9b50b486867441d298c68e55129ceb28cdc2b65c",
+   "bytes": 2789
+  },
+  "doku/gameplay-recherche.md": {
+   "sha256": "69dd9e17b8a3a514103bd5efc863ee70b4c21e7e13cef67b8c0e528577bf31f3",
+   "bytes": 6948
+  },
+  "doku/gesamtplan.md": {
+   "sha256": "a214e43a4273d1e8b262efa182a71dfdbc61311f93b4ce0e6133d9ae682b8792",
+   "bytes": 26424
+  },
+  "doku/geschichte.md": {
+   "sha256": "658e36ec060f6ae0abf17fe74f60930b644a08f3ba8143465d69b0c298c56565",
+   "bytes": 3449
+  },
+  "doku/gta2-studie.md": {
+   "sha256": "438ba9432650cb6b2e95cbcbccb80d25fa6474ae74de6829176583d3631ae1f9",
+   "bytes": 5303
+  },
+  "doku/ideen.md": {
+   "sha256": "59c0fbb1e4998cfddb62164897cb21628ad44edd56d50b92bf6b9cb1f72ad0f5",
+   "bytes": 1512
+  },
+  "doku/immobilien.md": {
+   "sha256": "2bec2e5e15aaaa43901ceeecc20d2040d7fc4dfc7d47646981cc1c8c887bfcfa",
+   "bytes": 8972
+  },
+  "doku/kartenregeln.md": {
+   "sha256": "b66aab55ca2a864b36e5600ba7552d907ebc143ba71280429b19e9f6b43e75f5",
+   "bytes": 12476
+  },
+  "doku/marken.md": {
+   "sha256": "c268653f9a860a3d3dbcf91c1bec4d9754d86b252c81974de2cd091e4838f9b4",
+   "bytes": 5340
+  },
+  "doku/mehrspieler.md": {
+   "sha256": "b8f7a9aa3430cf3e46c2fd989dd684ba72bba97b1a21aa52d14b1abb0de0d8cc",
+   "bytes": 4320
+  },
+  "doku/npc-system.md": {
+   "sha256": "e5127277d0c5ca5b1bdb778342f577707d0956b94fd7116a89745d9e706b904a",
+   "bytes": 5593
+  },
+  "doku/re3-studie.md": {
+   "sha256": "0c073f6b573edbe413e98ac69425a1129162793b0895393162abf8038c757ef5",
+   "bytes": 49415
+  },
+  "doku/stil.md": {
+   "sha256": "205718fb940618018e5484effcc8f1bf4a0329a6f99da7dbe1ac2ef430decee9",
+   "bytes": 6387
+  },
+  "doku/strassenbau.md": {
+   "sha256": "3f3e499a05b8b5c63857e7db4d3e3b32a5dddee546ffd5a4451d2bf4bb33f16a",
+   "bytes": 7380
+  },
+  "doku/the-block.md": {
+   "sha256": "f04f3a95b4639391f27b9234d0cc33c626d9172dc6840839318a3a1ec39b1663",
+   "bytes": 4128
+  },
+  "doku/verbindungen-karte2.md": {
+   "sha256": "a16e2859990cdc27a1f60058140287c6e96a82b2ae481ee1375d460baac79f57",
+   "bytes": 8303
+  },
+  "doku/verbindungen.md": {
+   "sha256": "29fb3b0c760b6b3e59f7ef2afad96d292ca7c40bebc2ecfa5b9f47f0359cd79e",
+   "bytes": 19802
+  },
+  "doku/verkehr.md": {
+   "sha256": "c29bf6ef62cc7f587b881d4dd199ecd50a17e5c02505c882b6c6d181cc6dcd19",
+   "bytes": 6735
+  },
+  "doku/vorbilder.md": {
+   "sha256": "c4e0fbf707bb9696fac5efc866898a34dd1ac8f6d55a24d9b6df9ad2c31b61d1",
+   "bytes": 8652
+  },
+  "doku/zusammenarbeit.md": {
+   "sha256": "912e4c99891b779087360f924e1e42b772ef5dee4db29005e562fab802d97d00",
+   "bytes": 6287
+  }
+ },
+ "seed": 1994
+}

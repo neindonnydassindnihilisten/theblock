@@ -1,0 +1,2 @@
+{ hp: 30 } { hp: 30, dead: false, inv: 4, thrown: 0 } { inv: 3, thrown: 0 }
+no errors

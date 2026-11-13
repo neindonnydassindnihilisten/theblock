@@ -1,0 +1,49 @@
+{
+  cars: 27,
+  peds: 95,
+  x: 207.5,
+  y: 221.5,
+  car: null,
+  fps: undefined,
+  t: 0.4333333333333333,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 29,
+  peds: 96,
+  x: 209.08623493743502,
+  y: 218.7719105470666,
+  car: null,
+  fps: undefined,
+  t: 2.499999999999996,
+  paused: false,
+  sp: 0,
+  modal: false
+}
+{
+  cars: 39,
+  peds: 113,
+  x: 209.36977199360587,
+  y: 218.7776072435781,
+  car: 'bus',
+  fps: undefined,
+  t: 4.966666666666654,
+  paused: false,
+  sp: 3.010237580322395,
+  modal: false
+}
+{
+  cars: 44,
+  peds: 120,
+  x: 209.36977199360587,
+  y: 218.7776072435781,
+  car: 'bus',
+  fps: undefined,
+  t: 7.033333333333314,
+  paused: false,
+  sp: 0.09848849839676214,
+  modal: false
+}
+no errors

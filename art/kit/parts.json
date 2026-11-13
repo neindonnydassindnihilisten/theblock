@@ -1,0 +1,210 @@
+{
+ "base": "https://v3b.fal.media/files/b/0ab16c6e/oMTbj9o3AdzpdUeTbWm7f_yEeGHrou.png",
+ "parts": [
+  [
+   "hair_flattop",
+   "hair",
+   "a tall early-1990s flat-top haircut with a shaved part line"
+  ],
+  [
+   "hair_fade",
+   "hair",
+   "a short high-top fade with a sharp line-up"
+  ],
+  [
+   "hair_cornrows",
+   "hair",
+   "straight-back cornrows braided close to the scalp"
+  ],
+  [
+   "hair_dreads",
+   "hair",
+   "shoulder-length dreadlocks"
+  ],
+  [
+   "hair_afro",
+   "hair",
+   "a big round afro"
+  ],
+  [
+   "hair_undercut",
+   "hair",
+   "an undercut with long hair combed to one side on top (European 90s style)"
+  ],
+  [
+   "hair_mullet",
+   "hair",
+   "a 90s mullet, short on the sides and long in the back"
+  ],
+  [
+   "hair_quiff",
+   "hair",
+   "a slicked-back greased quiff (Latino 90s cholo style, shiny)"
+  ],
+  [
+   "hair_longband",
+   "hair",
+   "long straight hair down to the shoulders held back with a cloth headband"
+  ],
+  [
+   "hair_curtains",
+   "hair",
+   "90s curtain hair with a middle part (East Asian / European boy band style)"
+  ],
+  [
+   "hair_mohawk",
+   "hair",
+   "a tall spiky mohawk with shaved sides"
+  ],
+  [
+   "hair_topknot",
+   "hair",
+   "a samurai-style top knot bun with shaved sides"
+  ],
+  [
+   "face_grin",
+   "face",
+   "a wide cocky grin showing teeth"
+  ],
+  [
+   "face_stare",
+   "face",
+   "a hard, threatening stare with furrowed brows and a tight mouth"
+  ],
+  [
+   "face_gold",
+   "face",
+   "a big smug grin showing gold front teeth"
+  ],
+  [
+   "beard_goatee",
+   "beard",
+   "a goatee"
+  ],
+  [
+   "beard_full",
+   "beard",
+   "a thick full beard"
+  ],
+  [
+   "beard_mustache",
+   "beard",
+   "a thick 90s mustache"
+  ],
+  [
+   "beard_chinstrap",
+   "beard",
+   "a thin chin-strap beard along the jawline"
+  ],
+  [
+   "jacket_puffer",
+   "jacket",
+   "an oversized shiny puffer jacket, zipped up"
+  ],
+  [
+   "jacket_satin",
+   "jacket",
+   "an oversized satin team jacket with contrasting sleeves and stripes on cuffs and collar, snaps closed"
+  ],
+  [
+   "jacket_leather",
+   "jacket",
+   "an oversized 90s leather jacket with color-block panels"
+  ],
+  [
+   "top_hoodie",
+   "top",
+   "an oversized hoodie with the hood down"
+  ],
+  [
+   "top_jersey",
+   "top",
+   "an oversized sleeveless basketball jersey over a white t-shirt, big number 23 on the front and back"
+  ],
+  [
+   "top_tee",
+   "top",
+   "an oversized long white-style t-shirt hanging down to mid-thigh"
+  ],
+  [
+   "pants_overalls",
+   "pants",
+   "baggy denim overalls with one strap hanging down"
+  ],
+  [
+   "pants_track",
+   "pants",
+   "baggy track pants with stripes down the sides"
+  ],
+  [
+   "shoes_boots",
+   "shoes",
+   "chunky work boots with untied laces"
+  ],
+  [
+   "shoes_hightops",
+   "shoes",
+   "chunky basketball high-top sneakers without logos"
+  ],
+  [
+   "shoes_shelltoe",
+   "shoes",
+   "low-top shell-toe sneakers with fat laces, no logos"
+  ],
+  [
+   "hat_capfwd",
+   "hat",
+   "a baseball cap worn forward with a flat brim"
+  ],
+  [
+   "hat_capback",
+   "hat",
+   "a baseball cap worn backwards"
+  ],
+  [
+   "hat_bucket",
+   "hat",
+   "a bucket hat"
+  ],
+  [
+   "hat_beanie",
+   "hat",
+   "a knitted beanie"
+  ],
+  [
+   "chain_rope",
+   "chain",
+   "a thick gold rope chain"
+  ],
+  [
+   "chain_medallion",
+   "chain",
+   "a heavy gold chain with a huge round medallion"
+  ],
+  [
+   "acc_cig",
+   "acc",
+   "a lit cigarette in the corner of the mouth with a thin line of smoke"
+  ],
+  [
+   "acc_joint",
+   "acc",
+   "a lit joint in the corner of the mouth with a little smoke"
+  ],
+  [
+   "acc_pipe",
+   "acc",
+   "a wooden tobacco pipe in the mouth"
+  ],
+  [
+   "pants_baggy",
+   "pants",
+   "baggy jeans (earlier test)"
+  ],
+  [
+   "jacket_windbreaker",
+   "jacket",
+   "color-block windbreaker (earlier test)"
+  ]
+ ]
+}

@@ -1,0 +1,2 @@
+{ img: 'kith1tspc', kit: true, draw: 15771 }
+[ 'Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED' ]

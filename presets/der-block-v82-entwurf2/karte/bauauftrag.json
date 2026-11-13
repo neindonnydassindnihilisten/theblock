@@ -1,0 +1,6745 @@
+{
+ "stadt": "Der Block",
+ "massstab_m_je_feld": 3,
+ "stil": "Buntstift, Look A",
+ "eintraege": [
+  {
+   "nr": 49,
+   "art": "bunker",
+   "name": "Hochbunker",
+   "viertel": "Feld",
+   "ecke": "Bunkerfeld",
+   "schicht": "arm",
+   "bauzeit": "Hochbunker 40er",
+   "zustand": "gepflegt",
+   "front_m": 54.0,
+   "tiefe_m": 48.0,
+   "stock": 7,
+   "hoehe_m": 22.4,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 347,
+    "y": 312,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 18.95,
+   "hang_m": 0.62,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 50,
+   "art": "bahnhof",
+   "name": "Fernbahnhof Ostkreuz",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsgelände",
+   "schicht": "einfach",
+   "bauzeit": "",
+   "zustand": "gepflegt",
+   "front_m": 132.0,
+   "tiefe_m": 30.0,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 587,
+    "y": 238,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 23.11,
+   "hang_m": 0.63,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 51,
+   "art": "kaufhalle",
+   "name": "Kaufhalle",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "",
+   "zustand": "verfallen",
+   "front_m": 60.0,
+   "tiefe_m": 39.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 443,
+    "y": 79,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "kaufhalle",
+    "kette": true,
+    "marke": "Fetto"
+   },
+   "kaufbar": null,
+   "z_m": 40.04,
+   "hang_m": 1.42,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 52,
+   "art": "schule",
+   "name": "Schule",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "",
+   "zustand": "abgewohnt",
+   "front_m": 78.0,
+   "tiefe_m": 30.0,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 605,
+    "y": 159,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 36.16,
+   "hang_m": 2.26,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 73,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 9.0,
+   "tiefe_m": 12.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Westachse",
+   "kante": 15,
+   "eingang": {
+    "x": 227,
+    "y": 344,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 17.8,
+   "hang_m": 0.24,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 76,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 12.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Westachse",
+   "kante": 16,
+   "eingang": {
+    "x": 227,
+    "y": 363,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 17.63,
+   "hang_m": 0.52,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 82,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 24.0,
+   "tiefe_m": 13.7,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Westachse",
+   "kante": 17,
+   "eingang": {
+    "x": 227,
+    "y": 387,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 15,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 11
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 16.67,
+   "hang_m": 0.32,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 89,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 14.7,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "grau",
+   "linie": "Westachse",
+   "kante": 19,
+   "eingang": {
+    "x": 228,
+    "y": 434,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 10,
+   "bewohner": 0,
+   "laden": {
+    "s": "mixtape",
+    "kette": false,
+    "marke": "",
+    "spiel": "kopier",
+    "obj": 12
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 15.74,
+   "hang_m": 0.13,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 107,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.4,
+   "tiefe_m": 14.2,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Westachse",
+   "kante": 24,
+   "eingang": {
+    "x": 222,
+    "y": 546,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 10,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 8.34,
+   "hang_m": 1.0,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 117,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 9.0,
+   "tiefe_m": 15.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "Achse",
+   "kante": 32,
+   "eingang": {
+    "x": 403,
+    "y": 464,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 5
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 13.79,
+   "hang_m": 0.14,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 118,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 27.0,
+   "tiefe_m": 15.4,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Achse",
+   "kante": 33,
+   "eingang": {
+    "x": 391,
+    "y": 480,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 19,
+   "bewohner": 1,
+   "laden": {
+    "s": "amt",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": null,
+   "z_m": 13.07,
+   "hang_m": 0.58,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 120,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 27.0,
+   "tiefe_m": 15.2,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "grau",
+   "linie": "Achse",
+   "kante": 34,
+   "eingang": {
+    "x": 390,
+    "y": 508,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 23,
+   "bewohner": 1,
+   "laden": {
+    "s": "klinik",
+    "kette": false,
+    "marke": "",
+    "spiel": "klinik",
+    "obj": 17
+   },
+   "kaufbar": null,
+   "z_m": 11.29,
+   "hang_m": 0.94,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 121,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 27.0,
+   "tiefe_m": 14.7,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Achse",
+   "kante": 34,
+   "eingang": {
+    "x": 402,
+    "y": 500,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 19,
+   "bewohner": 1,
+   "laden": {
+    "s": "klamotten",
+    "kette": true,
+    "marke": "Zeh & Haar"
+   },
+   "kaufbar": null,
+   "z_m": 11.84,
+   "hang_m": 0.58,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 124,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 8.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Achse",
+   "kante": 35,
+   "eingang": {
+    "x": 389,
+    "y": 528,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.08,
+   "hang_m": 1.29,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 125,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 13.2,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "braun",
+   "linie": "Achse",
+   "kante": 35,
+   "eingang": {
+    "x": 401,
+    "y": 527,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": {
+    "s": "hehler",
+    "kette": false,
+    "marke": "",
+    "spiel": "waffen",
+    "obj": 15
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.02,
+   "hang_m": 0.82,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 129,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 9.0,
+   "tiefe_m": 13.0,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "grau",
+   "linie": "Achse",
+   "kante": 36,
+   "eingang": {
+    "x": 400,
+    "y": 550,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "supermarkt",
+    "kette": true,
+    "marke": "E'DICKER"
+   },
+   "kaufbar": null,
+   "z_m": 7.09,
+   "hang_m": 0.34,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 130,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 14.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Achse",
+   "kante": 37,
+   "eingang": {
+    "x": 388,
+    "y": 565,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 6
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 5.65,
+   "hang_m": 0.86,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 132,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 9.0,
+   "tiefe_m": 13.5,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Achse",
+   "kante": 37,
+   "eingang": {
+    "x": 387,
+    "y": 575,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 4.16,
+   "hang_m": 0.61,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 136,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 21.0,
+   "tiefe_m": 13.6,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "grau",
+   "linie": "Wallstraße",
+   "kante": 42,
+   "eingang": {
+    "x": 652,
+    "y": 305,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 11,
+   "bewohner": 1,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 18.62,
+   "hang_m": 2.4,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 137,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 21.0,
+   "tiefe_m": 12.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "grau",
+   "linie": "Wallstraße",
+   "kante": 42,
+   "eingang": {
+    "x": 652,
+    "y": 312,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 18.08,
+   "hang_m": 2.21,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 140,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 13.2,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "rot",
+   "linie": "Wallstraße",
+   "kante": 43,
+   "eingang": {
+    "x": 652,
+    "y": 340,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 13,
+   "bewohner": 1,
+   "laden": {
+    "s": "bank",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": null,
+   "z_m": 17.12,
+   "hang_m": 2.19,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 150,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 13.3,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Wallstraße",
+   "kante": 46,
+   "eingang": {
+    "x": 656,
+    "y": 445,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 13.35,
+   "hang_m": 1.6,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 165,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 9.0,
+   "tiefe_m": 11.1,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Kaistraße",
+   "kante": 54,
+   "eingang": {
+    "x": 268,
+    "y": 573,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 4.51,
+   "hang_m": 0.69,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 166,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 15.0,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Kaistraße",
+   "kante": 55,
+   "eingang": {
+    "x": 284,
+    "y": 574,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": {
+    "s": "hafenkneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 4.8,
+   "hang_m": 1.08,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 172,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 12.0,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Kaistraße",
+   "kante": 56,
+   "eingang": {
+    "x": 332,
+    "y": 577,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 4.37,
+   "hang_m": 0.79,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 173,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 17.9,
+   "tiefe_m": 13.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Kaistraße",
+   "kante": 57,
+   "eingang": {
+    "x": 349,
+    "y": 577,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": {
+    "s": "tankstelle",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 4.37,
+   "hang_m": 0.9,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 180,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 14.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Kaistraße",
+   "kante": 61,
+   "eingang": {
+    "x": 434,
+    "y": 579,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 4.11,
+   "hang_m": 0.82,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 203,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 13.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Kaistraße",
+   "kante": 69,
+   "eingang": {
+    "x": 643,
+    "y": 562,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 5.53,
+   "hang_m": 0.69,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 210,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 9.0,
+   "tiefe_m": 14.1,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "grau",
+   "linie": "Meile",
+   "kante": 72,
+   "eingang": {
+    "x": 256,
+    "y": 506,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": {
+    "s": "imbiss",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 12.7,
+   "hang_m": 0.91,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 211,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 12.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 73,
+   "eingang": {
+    "x": 267,
+    "y": 518,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 11.37,
+   "hang_m": 0.87,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 214,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 9.4,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 74,
+   "eingang": {
+    "x": 285,
+    "y": 519,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 11.14,
+   "hang_m": 0.63,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 226,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 26.9,
+   "tiefe_m": 14.5,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "Meile",
+   "kante": 75,
+   "eingang": {
+    "x": 324,
+    "y": 510,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 18,
+   "bewohner": 1,
+   "laden": {
+    "s": "bank",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": null,
+   "z_m": 11.63,
+   "hang_m": 1.0,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 229,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 14.7,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "grau",
+   "linie": "Meile",
+   "kante": 76,
+   "eingang": {
+    "x": 352,
+    "y": 523,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 10.22,
+   "hang_m": 0.91,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 233,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.1,
+   "tiefe_m": 14.5,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 77,
+   "eingang": {
+    "x": 376,
+    "y": 524,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 6,
+   "bewohner": 0,
+   "laden": {
+    "s": "klamotten",
+    "kette": true,
+    "marke": "FIK"
+   },
+   "kaufbar": null,
+   "z_m": 10.11,
+   "hang_m": 0.69,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 240,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 26.8,
+   "tiefe_m": 9.7,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 78,
+   "eingang": {
+    "x": 412,
+    "y": 513,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.81,
+   "hang_m": 0.51,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 245,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.1,
+   "tiefe_m": 13.6,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 80,
+   "eingang": {
+    "x": 446,
+    "y": 524,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": {
+    "s": "wettbuero",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.24,
+   "hang_m": 0.79,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 249,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 18.0,
+   "tiefe_m": 12.5,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Meile",
+   "kante": 81,
+   "eingang": {
+    "x": 484,
+    "y": 523,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": {
+    "s": "club",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.44,
+   "hang_m": 0.7,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 251,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 20.9,
+   "tiefe_m": 15.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 81,
+   "eingang": {
+    "x": 461,
+    "y": 512,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "spielhalle",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 11.27,
+   "hang_m": 0.76,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 255,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 18.0,
+   "tiefe_m": 12.3,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 82,
+   "eingang": {
+    "x": 514,
+    "y": 521,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": {
+    "s": "imbiss",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.32,
+   "hang_m": 0.75,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 263,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 13.4,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "braun",
+   "linie": "Meile",
+   "kante": 83,
+   "eingang": {
+    "x": 537,
+    "y": 508,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 10.66,
+   "hang_m": 0.68,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 270,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 24.0,
+   "tiefe_m": 13.7,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "flach",
+   "linie": "Meile",
+   "kante": 84,
+   "eingang": {
+    "x": 560,
+    "y": 507,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 3
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 10.21,
+   "hang_m": 0.66,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 272,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 13.8,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Meile",
+   "kante": 85,
+   "eingang": {
+    "x": 583,
+    "y": 517,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 9.28,
+   "hang_m": 0.73,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 276,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 21.1,
+   "tiefe_m": 12.4,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Meile",
+   "kante": 86,
+   "eingang": {
+    "x": 610,
+    "y": 515,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 4
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 9.15,
+   "hang_m": 0.53,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 280,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 8.9,
+   "tiefe_m": 13.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "grau",
+   "linie": "Meile",
+   "kante": 87,
+   "eingang": {
+    "x": 635,
+    "y": 501,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 9.89,
+   "hang_m": 0.52,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 323,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 24.6,
+   "tiefe_m": 14.7,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "Schräge",
+   "kante": 96,
+   "eingang": {
+    "x": 380,
+    "y": 429,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 17,
+   "bewohner": 1,
+   "laden": {
+    "s": "drogerie",
+    "kette": true,
+    "marke": "Arschlecker"
+   },
+   "kaufbar": null,
+   "z_m": 15.8,
+   "hang_m": 0.43,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 328,
+   "art": "besetzt",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Bunkerfeld",
+   "schicht": "arm",
+   "bauzeit": "Altbau, verfallen",
+   "zustand": "verfallen",
+   "front_m": 15.0,
+   "tiefe_m": 21.5,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "braun",
+   "linie": "Schräge",
+   "kante": 96,
+   "eingang": {
+    "x": 350,
+    "y": 402,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 4,
+   "laden": {
+    "s": "hehler",
+    "kette": false,
+    "marke": "",
+    "spiel": "waffen",
+    "obj": 16
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 17.03,
+   "hang_m": 0.33,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 334,
+   "art": "besetzt",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Bunkerfeld",
+   "schicht": "arm",
+   "bauzeit": "Altbau, verfallen",
+   "zustand": "verfallen",
+   "front_m": 11.3,
+   "tiefe_m": 23.2,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "flach",
+   "linie": "Schräge",
+   "kante": 96,
+   "eingang": {
+    "x": 386,
+    "y": 419,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 7,
+   "bewohner": 4,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 16.08,
+   "hang_m": 0.4,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 339,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 12.1,
+   "tiefe_m": 12.2,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "Schräge",
+   "kante": 97,
+   "eingang": {
+    "x": 451,
+    "y": 442,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "hinterhaus"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 14.57,
+   "hang_m": 0.2,
+   "crew": "",
+   "hinterhaus": true,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 348,
+   "art": "besetzt",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Festplatz",
+   "schicht": "arm",
+   "bauzeit": "Altbau, verfallen",
+   "zustand": "verfallen",
+   "front_m": 18.0,
+   "tiefe_m": 21.8,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "flach",
+   "linie": "Schräge",
+   "kante": 98,
+   "eingang": {
+    "x": 478,
+    "y": 433,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 11,
+   "bewohner": 4,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 14.93,
+   "hang_m": 0.39,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 362,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 24.0,
+   "tiefe_m": 13.5,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "braun",
+   "linie": "Feldstraße",
+   "kante": 103,
+   "eingang": {
+    "x": 532,
+    "y": 301,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 15,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 7
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 20.12,
+   "hang_m": 0.44,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 367,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 13.3,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "grau",
+   "linie": "Feldstraße",
+   "kante": 104,
+   "eingang": {
+    "x": 574,
+    "y": 301,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "fitness",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.3,
+   "hang_m": 0.26,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 370,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 13.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Feldstraße",
+   "kante": 105,
+   "eingang": {
+    "x": 605,
+    "y": 301,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": {
+    "s": "wache",
+    "kette": false,
+    "marke": "",
+    "spiel": "wache",
+    "obj": 18
+   },
+   "kaufbar": null,
+   "z_m": 20.13,
+   "hang_m": 0.36,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 376,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 13.6,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Grenzstraße",
+   "kante": 109,
+   "eingang": {
+    "x": 313,
+    "y": 325,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": {
+    "s": "friseur",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 19.17,
+   "hang_m": 0.19,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 386,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 9.0,
+   "tiefe_m": 11.2,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Grenzstraße",
+   "kante": 113,
+   "eingang": {
+    "x": 312,
+    "y": 434,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 15.63,
+   "hang_m": 0.14,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 404,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 13.8,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "Grenzstraße",
+   "kante": 118,
+   "eingang": {
+    "x": 318,
+    "y": 538,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 8.49,
+   "hang_m": 0.69,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 409,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 11.3,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Grenzstraße",
+   "kante": 119,
+   "eingang": {
+    "x": 317,
+    "y": 562,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 1,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 5.97,
+   "hang_m": 0.7,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 418,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 21.0,
+   "tiefe_m": 12.3,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Rampenstraße",
+   "kante": 125,
+   "eingang": {
+    "x": 508,
+    "y": 411,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 10,
+   "bewohner": 1,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 15.26,
+   "hang_m": 0.28,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 441,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 13.8,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Rampenstraße",
+   "kante": 131,
+   "eingang": {
+    "x": 493,
+    "y": 569,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 5.21,
+   "hang_m": 0.67,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 448,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 13.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "braun",
+   "linie": "Bahnhofstraße",
+   "kante": 134,
+   "eingang": {
+    "x": 586,
+    "y": 323,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 19.5,
+   "hang_m": 0.28,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 449,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 13.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "braun",
+   "linie": "Bahnhofstraße",
+   "kante": 135,
+   "eingang": {
+    "x": 577,
+    "y": 340,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 8
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 18.91,
+   "hang_m": 0.31,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 451,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 13.6,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "braun",
+   "linie": "Bahnhofstraße",
+   "kante": 135,
+   "eingang": {
+    "x": 577,
+    "y": 350,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 6,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 18.53,
+   "hang_m": 0.33,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 477,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 11.3,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "gelb",
+   "linie": "Uferstraße",
+   "kante": 144,
+   "eingang": {
+    "x": 160,
+    "y": 350,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 10.03,
+   "hang_m": 2.48,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 478,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 21.0,
+   "tiefe_m": 11.0,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Uferstraße",
+   "kante": 144,
+   "eingang": {
+    "x": 159,
+    "y": 356,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 11,
+   "bewohner": 0,
+   "laden": {
+    "s": "ringerverein",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "hinterhaus",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 9.15,
+   "hang_m": 2.32,
+   "crew": "",
+   "hinterhaus": true,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 482,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 17.8,
+   "tiefe_m": 14.7,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Uferstraße",
+   "kante": 145,
+   "eingang": {
+    "x": 156,
+    "y": 388,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 10
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 7.25,
+   "hang_m": 2.88,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 490,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 20.8,
+   "tiefe_m": 15.0,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "Uferstraße",
+   "kante": 149,
+   "eingang": {
+    "x": 160,
+    "y": 479,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "cafe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 4.74,
+   "hang_m": 1.95,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 525,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Kanalufer Nord",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 14.4,
+   "tiefe_m": 14.8,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "gelb",
+   "linie": "Hangstraße",
+   "kante": 170,
+   "eingang": {
+    "x": 189,
+    "y": 256,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 0,
+   "laden": {
+    "s": "troedel",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 19.67,
+   "hang_m": 0.29,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 533,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 24.0,
+   "tiefe_m": 13.8,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "Mittelstraße",
+   "kante": 173,
+   "eingang": {
+    "x": 536,
+    "y": 369,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 17.2,
+   "hang_m": 0.42,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 539,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 12.7,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "grau",
+   "linie": "Mittelstraße",
+   "kante": 174,
+   "eingang": {
+    "x": 551,
+    "y": 360,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 11,
+   "bewohner": 1,
+   "laden": {
+    "s": "friseur",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 17.79,
+   "hang_m": 0.35,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 619,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 9.3,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "braun",
+   "linie": "",
+   "kante": 199,
+   "eingang": {
+    "x": 300,
+    "y": 347,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": {
+    "s": "waschsalon",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 18.88,
+   "hang_m": 0.06,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 631,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 21.0,
+   "tiefe_m": 15.5,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "",
+   "kante": 204,
+   "eingang": {
+    "x": 298,
+    "y": 317,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 15,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 19.4,
+   "hang_m": 0.16,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 647,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 12.7,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "braun",
+   "linie": "",
+   "kante": 210,
+   "eingang": {
+    "x": 611,
+    "y": 350,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "mixtape",
+    "kette": false,
+    "marke": "",
+    "spiel": "kopier",
+    "obj": 14
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 18.68,
+   "hang_m": 0.15,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 649,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 21.0,
+   "tiefe_m": 9.5,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": 212,
+   "eingang": {
+    "x": 619,
+    "y": 320,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 6,
+   "bewohner": 0,
+   "laden": {
+    "s": "taxistand",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 19.52,
+   "hang_m": 0.21,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 652,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 13.4,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": 213,
+   "eingang": {
+    "x": 638,
+    "y": 309,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": {
+    "s": "kampfsportschule",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 19.65,
+   "hang_m": 0.6,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 676,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsviertel",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 8.3,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "braun",
+   "linie": "",
+   "kante": 219,
+   "eingang": {
+    "x": 522,
+    "y": 351,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": {
+    "s": "supermarkt",
+    "kette": true,
+    "marke": "Alda"
+   },
+   "kaufbar": null,
+   "z_m": 17.41,
+   "hang_m": 0.22,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 737,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 24.0,
+   "tiefe_m": 13.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "",
+   "kante": 229,
+   "eingang": {
+    "x": 279,
+    "y": 475,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 15,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 14.81,
+   "hang_m": 0.49,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 785,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "gepflegt",
+   "front_m": 24.0,
+   "tiefe_m": 13.8,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "grau",
+   "linie": "",
+   "kante": 239,
+   "eingang": {
+    "x": 635,
+    "y": 437,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 14.18,
+   "hang_m": 0.4,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 794,
+   "art": "einfach",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Am Wall",
+   "schicht": "einfach",
+   "bauzeit": "Nachkriegsbau 50er",
+   "zustand": "abgewohnt",
+   "front_m": 18.0,
+   "tiefe_m": 14.3,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "braun",
+   "linie": "",
+   "kante": 240,
+   "eingang": {
+    "x": 599,
+    "y": 469,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 11.94,
+   "hang_m": 0.32,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 945,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 24.0,
+   "tiefe_m": 15.5,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "rot",
+   "linie": "",
+   "kante": 278,
+   "eingang": {
+    "x": 178,
+    "y": 474,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 17,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 10.07,
+   "hang_m": 2.66,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 967,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 10.4,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "gelb",
+   "linie": "",
+   "kante": 280,
+   "eingang": {
+    "x": 190,
+    "y": 559,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 6,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 4.08,
+   "hang_m": 1.14,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 996,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "gepflegt",
+   "front_m": 21.0,
+   "tiefe_m": 9.0,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "",
+   "kante": 282,
+   "eingang": {
+    "x": 172,
+    "y": 438,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 7,
+   "bewohner": 0,
+   "laden": {
+    "s": "supermarkt",
+    "kette": true,
+    "marke": "SHNIDL"
+   },
+   "kaufbar": null,
+   "z_m": 9.53,
+   "hang_m": 2.26,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 998,
+   "art": "altbau",
+   "name": "",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 21.0,
+   "tiefe_m": 15.3,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "",
+   "kante": 283,
+   "eingang": {
+    "x": 202,
+    "y": 447,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 12,
+   "bewohner": 1,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 9
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 15.21,
+   "hang_m": 0.94,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1019,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 24.0,
+   "tiefe_m": 15.6,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "grau",
+   "linie": "",
+   "kante": 290,
+   "eingang": {
+    "x": 445,
+    "y": 501,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 21,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 11.93,
+   "hang_m": 0.6,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1034,
+   "art": "mitte",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Altbau um 1900",
+   "zustand": "abgewohnt",
+   "front_m": 12.0,
+   "tiefe_m": 11.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "grau",
+   "linie": "",
+   "kante": 295,
+   "eingang": {
+    "x": 455,
+    "y": 458,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": {
+    "s": "mixtape",
+    "kette": false,
+    "marke": "",
+    "spiel": "kopier",
+    "obj": 13
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 14.11,
+   "hang_m": 0.12,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1057,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 9.0,
+   "tiefe_m": 12.9,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "grau",
+   "linie": "",
+   "kante": 303,
+   "eingang": {
+    "x": 545,
+    "y": 538,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "boxkeller",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 8.19,
+   "hang_m": 0.45,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1072,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 9.6,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": 308,
+   "eingang": {
+    "x": 542,
+    "y": 566,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 4,
+   "bewohner": 0,
+   "laden": {
+    "s": "hinterzimmer",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 5.04,
+   "hang_m": 0.69,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1089,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 21.0,
+   "tiefe_m": 13.6,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": 315,
+   "eingang": {
+    "x": 648,
+    "y": 520,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 8,
+   "bewohner": 0,
+   "laden": {
+    "s": "rathaus",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 8.94,
+   "hang_m": 0.68,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1095,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 18.0,
+   "tiefe_m": 13.9,
+   "stock": 4,
+   "hoehe_m": 12.8,
+   "dach": "rot",
+   "linie": "",
+   "kante": 317,
+   "eingang": {
+    "x": 623,
+    "y": 527,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 9,
+   "bewohner": 1,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller",
+     "dachboden"
+    ],
+    "labor": true,
+    "grow": true
+   },
+   "z_m": 8.1,
+   "hang_m": 0.47,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1104,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "gepflegt",
+   "front_m": 15.0,
+   "tiefe_m": 12.6,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": 323,
+   "eingang": {
+    "x": 272,
+    "y": 564,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 5,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 5.69,
+   "hang_m": 0.6,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1145,
+   "art": "kern",
+   "name": "",
+   "viertel": "Mitte",
+   "ecke": "Alter Kern",
+   "schicht": "einfach",
+   "bauzeit": "Altbau vor 1900",
+   "zustand": "abgewohnt",
+   "front_m": 9.0,
+   "tiefe_m": 10.2,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": 341,
+   "eingang": {
+    "x": 367,
+    "y": 572,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 3,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "mietshaus",
+    "neben": [
+     "keller"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 4.58,
+   "hang_m": 0.57,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1188,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 141.0,
+   "tiefe_m": 16.8,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 258,
+    "y": 53,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 243,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 40.81,
+   "hang_m": 0.87,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1189,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 141.0,
+   "tiefe_m": 16.8,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 258,
+    "y": 45,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 243,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 41.23,
+   "hang_m": 0.57,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1190,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 141.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 313,
+    "y": 38,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 133,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 41.45,
+   "hang_m": 0.76,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1192,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 144.0,
+   "tiefe_m": 16.8,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 368,
+    "y": 54,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 248,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 41.26,
+   "hang_m": 0.92,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1194,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 123.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 432,
+    "y": 45,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 116,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 42.56,
+   "hang_m": 0.77,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1196,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 126.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 481,
+    "y": 53,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 119,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 42.09,
+   "hang_m": 0.45,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1198,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 126.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 579,
+    "y": 45,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 119,
+   "bewohner": 7,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 1
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 42.14,
+   "hang_m": 1.46,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1201,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 126.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 628,
+    "y": 55,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 119,
+   "bewohner": 7,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 2
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 41.6,
+   "hang_m": 1.22,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1204,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 99.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 336,
+    "y": 98,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 93,
+   "bewohner": 7,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 37.44,
+   "hang_m": 1.07,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1205,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 99.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 336,
+    "y": 83,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 93,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 39.53,
+   "hang_m": 1.34,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1206,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 99.0,
+   "tiefe_m": 16.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 376,
+    "y": 85,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 78,
+   "bewohner": 7,
+   "laden": {
+    "s": "jugendtreff",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": null,
+   "z_m": 39.84,
+   "hang_m": 1.12,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1207,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 99.0,
+   "tiefe_m": 16.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 376,
+    "y": 98,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 78,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 38.03,
+   "hang_m": 0.92,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1208,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 147.0,
+   "tiefe_m": 16.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 438,
+    "y": 98,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 115,
+   "bewohner": 7,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 38.47,
+   "hang_m": 1.02,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1209,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 156.0,
+   "tiefe_m": 16.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 496,
+    "y": 98,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 122,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 39.15,
+   "hang_m": 1.09,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1210,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 156.0,
+   "tiefe_m": 16.8,
+   "stock": 5,
+   "hoehe_m": 16.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 496,
+    "y": 83,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 122,
+   "bewohner": 7,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 41.0,
+   "hang_m": 1.21,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1213,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 153.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 622,
+    "y": 96,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 144,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 39.05,
+   "hang_m": 0.71,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1215,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 141.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 259,
+    "y": 142,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 133,
+   "bewohner": 7,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 34.5,
+   "hang_m": 1.33,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1219,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "abgewohnt",
+   "front_m": 16.8,
+   "tiefe_m": 98.7,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 420,
+    "y": 154,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 170,
+   "bewohner": 8,
+   "laden": {
+    "s": "supermarkt",
+    "kette": true,
+    "marke": "Penner"
+   },
+   "kaufbar": null,
+   "z_m": 34.96,
+   "hang_m": 2.49,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1221,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 153.0,
+   "tiefe_m": 16.8,
+   "stock": 10,
+   "hoehe_m": 32.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 496,
+    "y": 171,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 240,
+   "bewohner": 8,
+   "laden": {
+    "s": "kneipe",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 33.96,
+   "hang_m": 2.18,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1222,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 16.8,
+   "tiefe_m": 92.7,
+   "stock": 10,
+   "hoehe_m": 32.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 516,
+    "y": 153,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 145,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 36.05,
+   "hang_m": 2.41,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1223,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 91.8,
+   "tiefe_m": 16.8,
+   "stock": 10,
+   "hoehe_m": 32.0,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 488,
+    "y": 144,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 144,
+   "bewohner": 8,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 35.85,
+   "hang_m": 0.89,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1224,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 90.0,
+   "tiefe_m": 16.8,
+   "stock": 6,
+   "hoehe_m": 19.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 555,
+    "y": 144,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 85,
+   "bewohner": 7,
+   "laden": {
+    "s": "kiosk",
+    "kette": false,
+    "marke": "",
+    "spiel": "bude",
+    "obj": 0
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 36.15,
+   "hang_m": 0.63,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1225,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "verfallen",
+   "front_m": 150.0,
+   "tiefe_m": 16.8,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 622,
+    "y": 150,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 259,
+   "bewohner": 8,
+   "laden": null,
+   "kaufbar": {
+    "typ": "wohnung",
+    "neben": [
+     "leere wohnung"
+    ],
+    "labor": false,
+    "grow": true
+   },
+   "z_m": 36.36,
+   "hang_m": 0.56,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1226,
+   "art": "platte",
+   "name": "",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Platte 70er",
+   "zustand": "gepflegt",
+   "front_m": 150.0,
+   "tiefe_m": 16.8,
+   "stock": 11,
+   "hoehe_m": 35.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 622,
+    "y": 144,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 259,
+   "bewohner": 8,
+   "laden": {
+    "s": "baecker",
+    "kette": true,
+    "marke": "Bäckerei-Kette"
+   },
+   "kaufbar": null,
+   "z_m": 36.67,
+   "hang_m": 0.55,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1227,
+   "art": "kesselhaus",
+   "name": "Kesselhaus",
+   "viertel": "Werk",
+   "ecke": "Hörma und Söhne",
+   "schicht": "arm",
+   "bauzeit": "Kesselhaus um 1900, Backstein",
+   "zustand": "abgewohnt",
+   "front_m": 30.0,
+   "tiefe_m": 21.0,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 329,
+    "y": 266,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "kesselhaus",
+    "neben": [
+     "halle mit dampfmaschine",
+     "lagerplatz",
+     "empore",
+     "wohnung oben",
+     "garten",
+     "werkstatt"
+    ],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 20.37,
+   "hang_m": 0.22,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1228,
+   "art": "schuppen",
+   "name": "Werkstatt im Garten",
+   "viertel": "Werk",
+   "ecke": "Hörma und Söhne",
+   "schicht": "arm",
+   "bauzeit": "Schuppen",
+   "zustand": "abgewohnt",
+   "front_m": 15.0,
+   "tiefe_m": 12.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 337,
+    "y": 246,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 20.79,
+   "hang_m": 0.18,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1231,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 422,
+    "y": 250,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "lager",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.54,
+   "hang_m": 0.44,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1232,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "verfallen",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 452,
+    "y": 250,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "lackierer",
+    "kette": false,
+    "marke": "",
+    "spiel": "lack",
+    "obj": 19
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.67,
+   "hang_m": 0.41,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1233,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 482,
+    "y": 250,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "autohaendler",
+    "kette": false,
+    "marke": "",
+    "spiel": "autos",
+    "obj": 22
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 21.15,
+   "hang_m": 0.6,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1234,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 422,
+    "y": 272,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "tuner",
+    "kette": false,
+    "marke": "",
+    "spiel": "tuner",
+    "obj": 24
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.02,
+   "hang_m": 0.49,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1235,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "karo",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 452,
+    "y": 272,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "lager",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.27,
+   "hang_m": 0.46,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1236,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Schlachthof",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "verfallen",
+   "front_m": 63.0,
+   "tiefe_m": 40.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 482,
+    "y": 272,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "schrottpresse",
+    "kette": false,
+    "marke": "",
+    "spiel": "presse",
+    "obj": 20
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 20.68,
+   "hang_m": 0.67,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1237,
+   "art": "halle",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsgelände",
+   "schicht": "einfach",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 80.2,
+   "tiefe_m": 63.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 526,
+    "y": 234,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "baumarkt",
+    "kette": false,
+    "marke": "",
+    "spiel": "baumarkt",
+    "obj": 23
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 22.69,
+   "hang_m": 1.3,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1238,
+   "art": "halle",
+   "name": "",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsgelände",
+   "schicht": "einfach",
+   "bauzeit": "Halle",
+   "zustand": "gepflegt",
+   "front_m": 80.2,
+   "tiefe_m": 63.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 526,
+    "y": 264,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "abschlepper",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 21.69,
+   "hang_m": 1.11,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1239,
+   "art": "fischhalle",
+   "name": "Fischhalle",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Fischhalle",
+   "zustand": "abgewohnt",
+   "front_m": 66.0,
+   "tiefe_m": 30.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "grau",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 311,
+    "y": 642,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.67,
+   "hang_m": 0.22,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1240,
+   "art": "bootsschuppen",
+   "name": "Bootsschuppen",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Bootsschuppen",
+   "zustand": "abgewohnt",
+   "front_m": 36.0,
+   "tiefe_m": 18.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 351,
+    "y": 649,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.51,
+   "hang_m": 0.13,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1241,
+   "art": "werft",
+   "name": "Werft mit Slipanlage",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Werft",
+   "zustand": "verfallen",
+   "front_m": 66.0,
+   "tiefe_m": 30.0,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "karo",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 435,
+    "y": 644,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.62,
+   "hang_m": 0.22,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1242,
+   "art": "kontor",
+   "name": "Hafenkontor",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Kontor",
+   "zustand": "abgewohnt",
+   "front_m": 30.0,
+   "tiefe_m": 24.0,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "rot",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 469,
+    "y": 634,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.93,
+   "hang_m": 0.26,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1243,
+   "art": "zollschuppen",
+   "name": "Zollschuppen",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Zollschuppen",
+   "zustand": "abgewohnt",
+   "front_m": 72.0,
+   "tiefe_m": 21.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 539,
+    "y": 639,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.73,
+   "hang_m": 0.16,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1244,
+   "art": "tank",
+   "name": "Tanklager",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Tank",
+   "zustand": "gepflegt",
+   "front_m": 23.5,
+   "tiefe_m": 23.5,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 604,
+    "y": 624,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 2.18,
+   "hang_m": 0.26,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1245,
+   "art": "tank",
+   "name": "Tanklager",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Tank",
+   "zustand": "gepflegt",
+   "front_m": 23.5,
+   "tiefe_m": 23.5,
+   "stock": 3,
+   "hoehe_m": 9.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 618,
+    "y": 623,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 2.22,
+   "hang_m": 0.29,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1246,
+   "art": "kran",
+   "name": "Kran",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Hafenkran",
+   "zustand": "verfallen",
+   "front_m": 10.2,
+   "tiefe_m": 10.2,
+   "stock": 8,
+   "hoehe_m": 25.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 451,
+    "y": 657,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.45,
+   "hang_m": 0.08,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1247,
+   "art": "kran",
+   "name": "Kran",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Hafenkran",
+   "zustand": "verfallen",
+   "front_m": 10.2,
+   "tiefe_m": 10.2,
+   "stock": 8,
+   "hoehe_m": 25.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 499,
+    "y": 654,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.51,
+   "hang_m": 0.09,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1248,
+   "art": "kran",
+   "name": "Kran",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Hafenkran",
+   "zustand": "verfallen",
+   "front_m": 10.2,
+   "tiefe_m": 10.2,
+   "stock": 8,
+   "hoehe_m": 25.6,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 574,
+    "y": 648,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": null,
+   "z_m": 1.64,
+   "hang_m": 0.09,
+   "crew": "Hafenleute",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1251,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "gepflegt",
+   "front_m": 62.0,
+   "tiefe_m": 24.4,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 652,
+    "y": 624,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "lager",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 2.07,
+   "hang_m": 0.18,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1253,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 72.0,
+   "tiefe_m": 31.7,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 585,
+    "y": 627,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "lager",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 2.03,
+   "hang_m": 0.25,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1255,
+   "art": "halle",
+   "name": "",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Halle",
+   "zustand": "abgewohnt",
+   "front_m": 64.6,
+   "tiefe_m": 27.4,
+   "stock": 2,
+   "hoehe_m": 6.4,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 353,
+    "y": 636,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "lager",
+    "neben": [
+     "lager"
+    ],
+    "labor": true,
+    "grow": false
+   },
+   "z_m": 1.8,
+   "hang_m": 0.2,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1256,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 477,
+    "y": 609,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 2.51,
+   "hang_m": 0.07,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1257,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 353,
+    "y": 592,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 3.21,
+   "hang_m": 0.27,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1258,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 295,
+    "y": 616,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 2.26,
+   "hang_m": 0.07,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1259,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Hafen",
+   "ecke": "Hafenrand",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "gepflegt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 631,
+    "y": 597,
+    "ax": 0,
+    "ay": 1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 2.8,
+   "hang_m": 0.14,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1260,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Ostkreuz",
+   "ecke": "Bahnhofsgelände",
+   "schicht": "einfach",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 641,
+    "y": 262,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 21.48,
+   "hang_m": 0.64,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1261,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 626,
+    "y": 115,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 37.54,
+   "hang_m": 0.34,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1262,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Platte",
+   "ecke": "Platte Ost",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "verfallen",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 439,
+    "y": 118,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 36.18,
+   "hang_m": 0.52,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1263,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Platte",
+   "ecke": "Platte West",
+   "schicht": "arm",
+   "bauzeit": "Stand",
+   "zustand": "gepflegt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 262,
+    "y": 115,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 35.91,
+   "hang_m": 0.59,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1264,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Kanalviertel",
+   "ecke": "Schrägenviertel",
+   "schicht": "einfach",
+   "bauzeit": "Stand",
+   "zustand": "gepflegt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 234,
+    "y": 371,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 17.36,
+   "hang_m": 0.27,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1265,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Kanalviertel",
+   "ecke": "Am Kanal",
+   "schicht": "einfach",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 210,
+    "y": 511,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 11.35,
+   "hang_m": 0.48,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1266,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Mitte",
+   "ecke": "Hinter der Meile",
+   "schicht": "einfach",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 405,
+    "y": 440,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 14.84,
+   "hang_m": 0.26,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1267,
+   "art": "imbiss",
+   "name": "Currywurst-Stand",
+   "viertel": "Ostkreuz",
+   "ecke": "Wallanlagen",
+   "schicht": "einfach",
+   "bauzeit": "Stand",
+   "zustand": "abgewohnt",
+   "front_m": 9.6,
+   "tiefe_m": 9.6,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 677,
+    "y": 510,
+    "ax": 1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "currywurst",
+    "kette": false,
+    "marke": ""
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 8.51,
+   "hang_m": 0.95,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  },
+  {
+   "nr": 1301,
+   "art": "bude",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Bunkerfeld",
+   "schicht": "arm",
+   "bauzeit": "Bude",
+   "zustand": "verfallen",
+   "front_m": 14.2,
+   "tiefe_m": 13.2,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 384,
+    "y": 381,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "bude",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 16.95,
+   "hang_m": 0.14,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1305,
+   "art": "bude",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Bunkerfeld",
+   "schicht": "arm",
+   "bauzeit": "Bude",
+   "zustand": "verfallen",
+   "front_m": 14.2,
+   "tiefe_m": 13.7,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 382,
+    "y": 342,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "bude",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 18.14,
+   "hang_m": 0.17,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1321,
+   "art": "bude",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Festplatz",
+   "schicht": "arm",
+   "bauzeit": "Bude",
+   "zustand": "verfallen",
+   "front_m": 9.7,
+   "tiefe_m": 12.2,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 488,
+    "y": 309,
+    "ax": -1,
+    "ay": 0
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "bude",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 19.58,
+   "hang_m": 0.27,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1325,
+   "art": "bude",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Festplatz",
+   "schicht": "arm",
+   "bauzeit": "Bude",
+   "zustand": "verfallen",
+   "front_m": 14.0,
+   "tiefe_m": 12.4,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "flach",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 486,
+    "y": 410,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": null,
+   "kaufbar": {
+    "typ": "bude",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 15.27,
+   "hang_m": 0.17,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht"
+   ]
+  },
+  {
+   "nr": 1326,
+   "art": "bude",
+   "name": "",
+   "viertel": "Feld",
+   "ecke": "Festplatz",
+   "schicht": "arm",
+   "bauzeit": "Bude",
+   "zustand": "verfallen",
+   "front_m": 9.4,
+   "tiefe_m": 10.0,
+   "stock": 1,
+   "hoehe_m": 3.2,
+   "dach": "braun",
+   "linie": "",
+   "kante": -1,
+   "eingang": {
+    "x": 481,
+    "y": 316,
+    "ax": 0,
+    "ay": -1
+   },
+   "wohnungen": 0,
+   "bewohner": 0,
+   "laden": {
+    "s": "bastler",
+    "kette": false,
+    "marke": "",
+    "spiel": "bombe",
+    "obj": 21
+   },
+   "kaufbar": {
+    "typ": "laden",
+    "neben": [],
+    "labor": false,
+    "grow": false
+   },
+   "z_m": 19.04,
+   "hang_m": 0.18,
+   "crew": "",
+   "hinterhaus": false,
+   "fassungen": [
+    "tag",
+    "nacht",
+    "offen",
+    "zu"
+   ]
+  }
+ ]
+}

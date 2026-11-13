@@ -1,0 +1,178 @@
+{
+ "hinweis": "Vorschlag, nicht in block.json. Wird erst nach OK des Projektinhabers als Grundstück in den Generator übernommen (Regel G1).",
+ "vorhanden": [
+  "G1 Grundstück Kesselhaus"
+ ],
+ "vorschlag": [
+  {
+   "id": "G2",
+   "n": "Brache am Bunkerfeld",
+   "stimmung": "mitten in der Stadt, jeder sieht es – Schwarzbau mit Risiko",
+   "f": [
+    [
+     340,
+     300
+    ],
+    [
+     352,
+     300
+    ],
+    [
+     352,
+     309
+    ],
+    [
+     340,
+     309
+    ]
+   ],
+   "groesse_m": [
+    36,
+    27
+   ],
+   "eben_m": 0.51,
+   "zur_strasse_m": 6.7,
+   "zone": 105,
+   "zonenart": "brache",
+   "flaeche": "Bunkerfeld",
+   "macht": null,
+   "hoehe_m": 19.1
+  },
+  {
+   "id": "G3",
+   "n": "Lagerplatz am Hafenrand",
+   "stimmung": "im Revier der Hafenleute – geht nur mit ihnen oder gegen sie",
+   "f": [
+    [
+     323,
+     606
+    ],
+    [
+     335,
+     606
+    ],
+    [
+     335,
+     615
+    ],
+    [
+     323,
+     615
+    ]
+   ],
+   "groesse_m": [
+    36,
+    27
+   ],
+   "eben_m": 0.28,
+   "zur_strasse_m": 6.7,
+   "zone": 170,
+   "zonenart": "hafen",
+   "flaeche": "Hafenrand",
+   "macht": "Hafenleute (Revier)",
+   "hoehe_m": 2.4
+  },
+  {
+   "id": "G4",
+   "n": "Hof am Schlachthof",
+   "stimmung": "an der Bahn, laut, keiner fragt – gut für Werkstatt und Lager",
+   "f": [
+    [
+     410,
+     236
+    ],
+    [
+     419,
+     236
+    ],
+    [
+     419,
+     248
+    ],
+    [
+     410,
+     248
+    ]
+   ],
+   "groesse_m": [
+    27,
+    36
+   ],
+   "eben_m": 0.34,
+   "zur_strasse_m": 9.0,
+   "zone": 87,
+   "zonenart": "industrie",
+   "flaeche": "Schlachthof",
+   "macht": null,
+   "hoehe_m": 20.7
+  },
+  {
+   "id": "G5",
+   "n": "Garagenhof an der Platte",
+   "stimmung": "Zuhause der Kiezgrößen, arm – billig, viele Augen",
+   "f": [
+    [
+     514,
+     56
+    ],
+    [
+     526,
+     56
+    ],
+    [
+     526,
+     64
+    ],
+    [
+     514,
+     64
+    ]
+   ],
+   "groesse_m": [
+    36,
+    24
+   ],
+   "eben_m": 0.22,
+   "zur_strasse_m": 6.0,
+   "zone": 22,
+   "zonenart": "platte",
+   "flaeche": "Platte Ost",
+   "macht": "Kiezgrößen von der Meile (Zuhause)",
+   "hoehe_m": 36.0
+  },
+  {
+   "id": "G6",
+   "n": "Baulücke im Kanalviertel",
+   "stimmung": "Altbau, Hinterhof – klein, unauffällig",
+   "f": [
+    [
+     301,
+     446
+    ],
+    [
+     310,
+     446
+    ],
+    [
+     310,
+     453
+    ],
+    [
+     301,
+     453
+    ]
+   ],
+   "groesse_m": [
+    27,
+    21
+   ],
+   "eben_m": 0.34,
+   "zur_strasse_m": 9.0,
+   "zone": 82,
+   "zonenart": "wohnen-einfach",
+   "flaeche": "Schrägenviertel",
+   "macht": null,
+   "hoehe_m": 15.0
+  }
+ ]
+}

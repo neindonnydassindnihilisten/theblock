@@ -1,0 +1,67 @@
+{
+ "stadt": "Der Block",
+ "pruefung": [
+  {
+   "nr": "V1",
+   "regel": "Jede Spur hat am Ende mindestens einen Bogen (außer an der Ausfahrt am Kartenrand)",
+   "wert": "832 Spuren · 0 ohne Bogen",
+   "ok": true
+  },
+  {
+   "nr": "V2",
+   "regel": "In jede Spur führt mindestens ein Bogen (außer an der Einfahrt; Abbiegespuren erreicht man durch Spurwechsel)",
+   "wert": "0 ohne Zufahrt",
+   "ok": true
+  },
+  {
+   "nr": "V3",
+   "regel": "Von jeder Einfahrt ist jede Richtung erreichbar, und von jeder Richtung eine Ausfahrt",
+   "wert": "712 Richtungen · 0 nicht erreichbar · 0 ohne Weg hinaus",
+   "ok": true
+  },
+  {
+   "nr": "V4",
+   "regel": "Kein Bogen enger als 4,5 m Radius (Wendeschleifen ausgenommen)",
+   "wert": "1743 Bögen · engster 6.0 m · 0 zu eng",
+   "ok": true
+  },
+  {
+   "nr": "V5",
+   "regel": "Jeder Konflikt ohne Ampel hat eine Vorfahrt",
+   "wert": "2764 Konfliktpaare · 0 ohne Regel",
+   "ok": true
+  },
+  {
+   "nr": "V6",
+   "regel": "An jeder Ampel hat jeder Bogen Grün, und zwei kreuzende Bögen haben nur zusammen Grün, wenn einer dem anderen weicht",
+   "wert": "25 Ampeln · 0 Bögen ohne Grün · 0 Paare zusammen grün ohne Vorrang",
+   "ok": true
+  },
+  {
+   "nr": "V7",
+   "regel": "Abbiegespuren sind mindestens 6 Felder (18 m) lang",
+   "wert": "14 Abbiegespuren · 0 zu kurz",
+   "ok": true
+  },
+  {
+   "nr": "V8",
+   "regel": "Keine Richtung kürzer als 4 Felder zwischen zwei Kreuzungsflächen (Verkehr Regel 14)",
+   "wert": "kürzeste 6.1 Felder · 0 zu kurz",
+   "ok": true
+  },
+  {
+   "nr": "S19",
+   "regel": "Spurverteilung: 55–65 % 1 + 1, 15–25 % 2 + 2, 15–25 % Einbahn (Hinweis)",
+   "wert": "1+1 76 % · 2+2 24 % · einbahn 0 %",
+   "ok": null
+  }
+ ],
+ "kennzahlen": {
+  "richtungen": 712,
+  "spuren": 832,
+  "boegen": 1743,
+  "abbiegespuren": 14,
+  "ampeln": 25,
+  "spur_km": 78.5
+ }
+}

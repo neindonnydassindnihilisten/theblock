@@ -1,0 +1,24 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "baustein": "tools/prompt.py grund",
+ "bilder": {
+  "frau_normal_gepflegt": "https://v3b.fal.media/files/b/0ab22c4d/c2TnlD6Nw7F1yCDHtqthH_STO0i9wq.png",
+  "frau_normal_eklig": "https://v3b.fal.media/files/b/0ab22c53/ntHr3YUgcBilpiLM3yN82_rhw8IzMf.png",
+  "frau_normal_gepflegt_v1": "https://v3b.fal.media/files/b/0ab22c30/wN47xDU_GJdu16v60IFDX_bYtzB19q.png",
+  "frau_normal_eklig_v1": "https://v3b.fal.media/files/b/0ab22c36/Jm_C11Cq_UcrvFaFCvfXM_uwNqp5Xu.png",
+  "mann_sehnig_gepflegt": "https://v3b.fal.media/files/b/0ab22c2e/tXqSkzv0fqFVZWTBcgSTA_lt3EBEjZ.png",
+  "mann_sehnig_eklig": "https://v3b.fal.media/files/b/0ab22c34/qno6qSVvoQe9Ro2qpfCxK_vOul2D6f.png",
+  "mann_normal_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/c5bWgZi4uOtMfNMu0Ig3R_TFMmyBFX.png",
+  "mann_duenn_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/PyCmKlmVjjnDMgh6vd3xk_ZKrB4cGc.png",
+  "mann_kraeftig_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/tznan2BqvNLQ97hXPPalx_yUOptWzg.png",
+  "mann_dick_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/L_5-oYbcqzPZHHaxCgXlw_k2KP7hYv.png",
+  "mann_bierbauch_gepflegt": "https://v3b.fal.media/files/b/0ab22c68/55P0lQZoC_G_EF0KvjlUb_4x4czPls.png",
+  "frau_duenn_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/laoYncAfO60K8ihZjjgLA_QiB6luom.png",
+  "frau_kraeftig_gepflegt": "https://v3b.fal.media/files/b/0ab22c53/EGuMCdgbT_85L-OKSUlXm_UKZG7kfN.png",
+  "frau_dick_gepflegt": "https://v3b.fal.media/files/b/0ab22c54/Z6GN5L201WmOnikd1RcE3_aP4XPSJM.png",
+  "frau_sehnig_gepflegt": "https://v3b.fal.media/files/b/0ab22c54/n5gA5fLQwQNiIYDHSG_n1_MMQBbc4U.png",
+  "frau_bierbauch_gepflegt": "https://v3b.fal.media/files/b/0ab22c68/qjXgeT6Y-IbTEWycW9MxJ_bDmWqWGf.png",
+  "frau_bierbauch_gepflegt_v1": "https://v3b.fal.media/files/b/0ab22c55/27gVv5rERvWiVogpbHezH_CvUeF0El.png",
+  "mann_bierbauch_gepflegt_v1": "https://v3b.fal.media/files/b/0ab22c53/PG1PjThiJoh6Kqm-tJyig_krlIWN96.png"
+ }
+}

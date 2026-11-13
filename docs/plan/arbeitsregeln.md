@@ -1,0 +1,152 @@
+# THE BLOCK – Arbeitsregeln (Fassung 3, Stand 12.11.2026, 17:45; ergänzt 13.11. um Abschnitt 0a und F16–F18)
+
+Die Regeln, nach denen am Projekt gearbeitet wird. Diese Fassung ersetzt die vom 11.11.; die Nachträge vom 12.11. sind eingearbeitet und stehen unten nur noch als Chronik mit Wortlaut. Bei Widerspruch gilt die Entscheidungsliste (`the-block-entscheidungen.md`).
+
+## 0. Die wichtigste Regel: aus Fehlern lernen
+„Wir müssen aus unseren Fehlern lernen, das ist die wichtigste Regel" (Projektinhaber, 12.11., 17:34).
+- **Jeder Fehler, den der Projektinhaber meldet oder den Claude selbst bemerkt, kommt sofort in die Fehlerliste (Abschnitt 8):** was passiert ist, warum, welche Regel daraus folgt, woran man die Einhaltung prüft.
+- **Vor jedem Bauschritt wird die Fehlerliste gelesen** und im Bauzettel (Abschnitt 3) steht, welche Einträge für diesen Schritt gelten.
+- **Selbst gesehene Fehler werden nicht durchgewunken.** Sieht Claude in einem Bild oder Ergebnis etwas Falsches, wird es vor dem Zeigen behoben oder beim Zeigen als Erstes genannt.
+- Derselbe Fehler ein zweites Mal heißt: die Regel war zu schwach – dann wird die Regel geändert, nicht nur der Fehler behoben.
+
+## 0a. Nicht voreilig – erst prüfen, dann sagen oder tun
+„Neue Regel: nicht voreilig, check yourself before you wreck yourself" (Projektinhaber, 13.11., 0:09).
+Vor jeder Antwort, jedem Vorschlag und jedem Schritt prüft Claude sich selbst:
+1. **Habe ich nachgesehen, oder nehme ich an?** Was ein Werkzeug kann, was in der Karte steht, was ein Doc sagt, wird nachgeschlagen, bevor es behauptet oder vorgeschlagen wird. Was nicht nachgesehen ist, heißt in der Antwort „nicht geprüft".
+2. **Ist das schon dran?** Kein Vorschlag, keine Empfehlung und keine Reihenfolge, solange eine Voraussetzung fehlt (offene Entscheidung, fehlende Messung). Dann zuerst die Voraussetzung nennen.
+3. **Ist das gefragt?** Eine Frage wird beantwortet, nicht mit einem Arbeitspaket. Nichts mitbauen, nichts mitentscheiden.
+4. **Kein Haken ohne Prüfung.** Ein Check wird nie „durchgeklickt": Abgleich, Abnahme und Quellen-Check erst bestätigen, nachdem das Geforderte wirklich gelesen oder gemessen ist.
+5. **Was geht dabei kaputt?** Vor jeder Änderung an Karte, Regeln oder Docs: was hängt daran, was wird mitverändert, was muss neu geprüft werden.
+6. **Im Zweifel kleiner und langsamer:** lieber eine geprüfte Aussage als fünf vermutete.
+
+## 1. Umgang
+- Antworten auf Deutsch und knapp. Fachbegriffe sind erlaubt. Fertige Arbeit als Bild zeigen.
+- **Am Ende jeder Antwort steht, was der Projektinhaber beitragen kann.** Unklare oder zu große Aufträge offen ansprechen („Kritisiere gerne meine Prompts").
+- Bei Design, Sprüchen, Slang, Namen und Stimmung **immer fragen**. Namen sind Platzhalter und so zu kennzeichnen.
+- **Grenzen und Risiken zuerst:** Vor einem Arbeitsschritt sagen, was die Umgebung nicht kann oder was später teuer wird (Auflösung, ablaufende Links, gesperrtes Netz, Größenlimits, Tests nur im Software-Renderer, Kosten). In der Antwort, nicht nur im Doc.
+- **Nichts als geprüft ausgeben, was nicht geprüft ist.** Was nur der Projektinhaber prüfen kann (echte Grafikkarte, Gefallen), wird als Prüfauftrag an ihn benannt.
+- **Abweichungen von einer Regel vorher ansagen.**
+- Auf Claude Fable hinweisen, wenn eine Aufgabe schwere Denkarbeit am Stück braucht.
+
+## 2. Reihenfolge
+- **Erst der Verbindungsplan, dann bauen.** Für Karte 2 gilt `the-block-verbindungen-karte2.md`.
+- **Erst Architektur und Maße, dann generieren. Erst die Karte, dann Bilder.** Karte 2 (Entwurf 12) ist abgenommen und gesperrt.
+- **Erst das System, dann die Menge:** keine Bildserien und keine weiteren Figuren, bevor Verfahren und Format an einem Beispiel abgenommen sind.
+- **Animation und Mechanik getrennt:** Bewegungen und Bilder sind das eine; Spielregeln dazu werden einzeln besprochen, entworfen und erst dann gebaut.
+- **Quellen zuerst:** `python3 tools/quellencheck.py <system>` vor jedem Bauschritt; Leseliste ganz lesen. Fällt eine Messung schlecht aus: erst den Abgleich prüfen, dann Stellschrauben.
+- Karten entstehen nur aus Generator + Prüfer + Verkehrssimulation; jede Karte wird als Preset gesichert, abgenommene werden gesperrt. Höhe gehört in den Generator.
+- **Regel-Docs werden neu gefasst, nicht fortgeschrieben.** Ändert eine Entscheidung ein Doc, wird das Doc selbst aktualisiert – kein Anhängen von Nachträgen, die Älteres stillschweigend außer Kraft setzen.
+
+## 3. Bauen
+- **Nichts bauen ohne Rückfrage.** Vor jedem Bauschritt steht ein **Bauzettel** in der Antwort, und es wird auf das Okay gewartet:
+  1. Was genau gebaut wird (Liste). 2. Was ausdrücklich **nicht** dazugehört. 3. Wie viele Bilder generiert werden. 4. Grenzen und Risiken. 5. Woran man sieht, dass es fertig ist. 6. Welche Einträge der Fehlerliste gelten.
+- Klingt eine Nachricht wie ein Auftrag, ist aber nicht eindeutig: nachfragen, nicht bauen.
+- Ohne Rückfrage erlaubt: gemeldete Fehler beheben, Doku nachziehen, Fragen beantworten, Checks laufen lassen.
+- **Neu bauen statt flicken**, vorher ansagen, was neu gebaut wird und was wegfällt.
+- **Entfernen nur nach Rückfrage.** Aussehen ändern nur mit ausdrücklichem Okay.
+- **Abnahme-Check ist Pflicht:** Auftrag im Wortlaut vor der Arbeit in `docs/plan/auftraege.json`, am Ende `python3 tools/abnahme.py`, Bericht in die Antwort. „Erfüllt" ohne bestandene Prüfung gibt es nicht.
+- Tests laufen selbständig, soweit sie eine Änderung prüfen.
+- **Lieferung (seit 13.11., 1:24): vorerst keine ZIP, nur die Spieldatei einzeln** („du musst erstmal auch keine zip mehr packen am ende“). Früher: nach einem Bauschritt die ZIP und die Spieldatei einzeln. Kleine Korrekturen: nur die Spieldatei, die ZIP folgt gesammelt beim nächsten Bauschritt. (Die ZIP stößt an die Sendegrenze von 400 MiB; die älteren Karten-Stände werden deshalb nicht mitgepackt – dauerhafte Lösung im Pack-Werkzeug steht aus.)
+- **Nichts geht online.** Das Artifact bleibt auf V55.
+
+## 4. Bilder
+- **Vor jedem Generieren (fal) fragen**, mit Anzahl. Erst als Probe zeigen, dann einbauen.
+- **Vor einem neuen Motiv die Bildbeschreibung abstimmen:** in zwei, drei Sätzen sagen, was man auf dem Bild sehen wird (Blickwinkel, was zu sehen ist, was nicht) – erst nach dem Okay generieren.
+- **Höchstens drei Versuche je Motiv und Modell** (`bauauftrag.md` 5a); danach Verfahren, Vorlage oder Modell wechseln und das vorher sagen.
+- **Stilvorlage:** die sieben abgenommenen Art-Direction-Bilder (`art/probe/art-direction/`, Entscheidung 12.11., 14:44). Kein Metall- oder Chrom-Look.
+- **Verfahren:** `bildpipeline.md` (Originale sichern, Hintergrund, Gliederpuppe, „gezeichnet vor Code", eigene Zeichnung je Ansicht). **Eine Probe ist kein Beweis:** ein Verfahren wird erst zur Regel, wenn es an mindestens drei verschiedenen Fällen gehalten hat.
+- **Selbstprüfung vor dem Zeigen:** Blickrichtung und Ansicht stimmen (vorn/hinten/oben), Hände und Füße zeigen richtig, Kleidung passt zur Ansicht, Transparenz ist sauber (Alpha geprüft), nichts doppelt.
+- **Originale sichern:** Link sofort in `urls.json`; nach jedem Generieren `python3 tools/originale.py`, die Datei `Originale laden.command` im Ordner „Generierte Visuals" aktualisieren und **in der Antwort ans Sichern erinnern** (Anzahl neuer Bilder).
+- Keine echten Personen, keine verbotenen oder extremistischen Symbole. **Echte Marken sind vorerst erlaubt** (12.11., 13:51) und werden vor einer Veröffentlichung ersetzt.
+- Fremde Zeichnungen und Spielbilder gehen nicht als Bild an den Generator, nur als Beschreibung; keine Spiel- oder Künstlernamen im Bildauftrag. Eigene Bilder und Fotos des Projektinhabers dürfen Vorlage sein. Ausnahme Kesselhaus wie bisher (interne Entwürfe; vor Veröffentlichung neu aus eigenen Fotos).
+- Lehnt das Modell einen Auftrag ab: nicht unverändert wiederholen; dem Projektinhaber sagen und erst nach seinem Okay mit neuem Wortlaut versuchen.
+
+## 5. Fremde Quellen und der Rechner des Projektinhabers
+- GTA-Quellen und -Daten: nur lesen, nur Maße und Prinzipien. Nichts davon ins Projekt oder ins ZIP.
+- **Auf dem Rechner des Projektinhabers nichts installieren.** Verbundene Ordner werden nur gelesen. **Ausnahme (12.11., 16:20):** In den Ordner „Generierte Visuals" darf Claude das Lade-Skript für die Originale legen und aktualisieren; sonst nichts.
+- Die E-Mail-Adresse des Projektinhabers ist privat. Keine Zugangsdaten oder Kontonamen in Docs.
+
+## 6. Arbeitsrhythmus (Vorschlag aus dem 12.11., gilt bis auf Widerruf)
+- Ein Schritt = ein Bauzettel → Okay → bauen ohne Zwischenstände → **eine** Lieferung → Rückmeldung gesammelt.
+- Kommt während des Bauens eine neue Idee, wird sie notiert (`ideen.md`) und nicht mitgebaut.
+- Anlass: am 12.11. zwischen 13:50 und 17:30 36 Aufträge, 15 ZIPs und rund 40 Bilder, ein großer Teil davon Nacharbeit.
+
+## 7. Beispiele für „neu bauen statt flicken"
+- Kollision aus der gemalten Maske → Haus-Vieleck als einzige Wahrheit.
+- Straße mitmalen lassen → der Motor zeichnet sie.
+- Ganze Szenen malen lassen → jedes Haus einzeln; jetzt Bausatz je Viertel.
+- Verkehr nach Wegpunkten → Autos auf Spuren mit Vorfahrtsregeln.
+- Gehphasen einzeln zeichnen → Gliederpuppe aus einem Bild je Ansicht.
+
+## 8. Fehlerliste (wird fortgeschrieben; vor jedem Bauschritt lesen)
+| Nr. | Was passiert ist | Warum | Regel daraus | Prüfung |
+|---|---|---|---|---|
+| F1 | Bahndamm stand quer über den Straßen und galt als geprüft (V79) | Prüfer maß nicht die Formen, die man sieht | Nichts als geprüft ausgeben, was nicht geprüft ist | Prüfer misst sichtbare Formen; Abnahme-Check |
+| F2 | Am Verkehr „ewig rumgedoktort", ohne die gesammelten Quellen zu nutzen (12.11., 2:29) | aus der Erinnerung gearbeitet | Quellen-Check vor jedem Bauschritt | `tools/quellencheck.py` |
+| F3 | Abnahme-Check winkte einen gescheiterten Befehl durch (2:53) | Fehler im Werkzeug | jede Änderung am Check mit absichtlichem Fehler gegenprüfen | Gegenprobe |
+| F4 | fal-Originale nie gesichert, nur 768-Pixel-Vorschauen; dem Projektinhaber nie als Risiko gesagt (16:07) | Grenze stand im Doc, nicht in einer Antwort | Grenzen und Risiken zuerst; Originale sichern und erinnern | Antwort enthält Erinnerung; Liste = Ordner |
+| F5 | Figur von oben viermal erzeugt (schaut in die Kamera, halb verdreht, gekrümmt) | frei erzeugt statt aus abgenommener Draufsicht abgeleitet; Bild gezeigt, ohne Haltung zu prüfen | Draufsichten ableiten; Selbstprüfung vor dem Zeigen; drei Versuche | Checkliste Abschnitt 4 |
+| F6 | Vierter Versuch trotz Regel „höchstens drei", ohne es vorher zu sagen | Regel stand nicht in den Arbeitsregeln | Abweichungen vorher ansagen; Regel hierher übernommen | Bauzettel nennt Versuch Nr. |
+| F7 | Arm der Gliederpuppe verschwand auf der echten Grafikkarte im Körper (16:39) | Teile in einer Ebene; Test nur im Software-Renderer | nicht prüfbare Stellen vorab nennen, gezielter Prüfauftrag | Bauzettel Punkt 4 |
+| F8 | Mechaniken (Puste, Fitness, Sturz, Verstecken, Hindernishöhen) ohne Auftrag eingebaut und wieder entfernt (17:16–17:26) | mehrdeutige Nachricht als Bauauftrag gelesen; Animation und Mechanik vermischt | nichts bauen ohne Bauzettel und Okay; Animation und Mechanik trennen | Auftrag in `auftraege.json` trägt das Okay |
+| F9 | Kinn für die Ego-Sicht als Gesicht von unten gemalt und kopfüber eingesetzt (17:06) | Beschreibung nicht verstanden und nicht rückgefragt | Bildbeschreibung vor neuem Motiv abstimmen | Okay zur Beschreibung liegt vor |
+| F10 | Rückansicht mit Hose von vorn und Arm nicht von hinten gezeigt (17:00); die Kordel hatte Claude gesehen und nicht gemeldet | selbst gesehenen Fehler durchgewunken | selbst gesehene Fehler beheben oder als Erstes nennen | Selbstprüfung |
+| F11 | „Transparent vom Modell" nach einem einzigen Test zur Regel erklärt; kurz darauf schwarzer Grund und Schleier | eine Probe als Beweis genommen | Verfahren erst nach drei verschiedenen Fällen zur Regel; Alpha immer prüfen | Alpha-Kennzahlen im Werkzeug |
+| F12 | Kippe aus Code-Formen und Effekten gebaut, obwohl der Stil gezeichnet ist (17:04) | Ästhetik-Frage nicht gestellt | gezeichnet vor Code; bei Aussehen fragen | Bauzettel |
+| F13 | ZIP über der Sendegrenze, seit V82z7 jedes Mal von Hand gekürzt | Werkzeug nicht angepasst, Frage blieb offen | wiederkehrende Handgriffe ins Werkzeug – nach Okay | Pack-Werkzeug |
+| F14 | `probe-strasse.md` und diese Regeln bestanden aus aneinandergehängten Nachträgen | gegen „neu fassen" verstoßen | Docs neu fassen | Doc hat eine Fassungsnummer, keine überholten Abschnitte |
+| F15 | Kosten der Bilder nie genannt | nicht nachgesehen | Anzahl vorher nennen; Preis lässt sich aus dem Werkzeug nicht sicher ablesen – Projektinhaber sieht den Verbrauch im fal-Konto | Bauzettel Punkt 3 |
+| F16 | 13.11.: (a) Quellen-Check zweimal mit `--abgeglichen` bestätigt, ohne das Register gegen die geänderten Docs zu lesen; (b) Liste von Kartenänderungen vorgeschlagen, ohne vorher zu prüfen, was der Karteneditor kann; (c) Reihenfolge der Viertel empfohlen, obwohl Lastprobe und E1–E7 fehlen | voreilig: bestätigt, vorgeschlagen und empfohlen vor dem Nachsehen | Abschnitt 0a: erst prüfen, dann sagen oder tun; kein Haken ohne Prüfung | in der Antwort steht, was nachgesehen ist und was nicht; `--abgeglichen` nur mit Satz, was gelesen wurde |
+| F17 | 12./13.11.: „Im Altbau fehlen die Hinterhöfe, Median 27 m²“ als Befund in zwei Docs und drei Antworten – falsch. Die Karte hat große Blockhöfe; der Median zählte 425 Restflächen mit. Dazu Grün-Anteile je Viertel aus einem Raster, das über die Stadt hinausreicht | eine Zahl ausgerechnet und geglaubt, ohne die Karte anzusehen; daraus fast einen Kartenumbau vorgeschlagen | **jede Zahl aus der Karte gegen das Kartenbild prüfen**, bevor sie zum Befund wird; Kennzahl nennen, die zur Frage passt (Fläche statt Stückzahl) | Befund nennt, womit er geprüft wurde |
+| F18 | Der Dauer-Check „Entscheidungsliste nachgezogen (heute)“ suchte fest nach „12.11.“ – er bestand am 13.11. mehrfach, ohne etwas zu prüfen, und schlug dann grundlos fehl | Datum fest eingetragen statt berechnet | Prüfungen dürfen kein festes Datum und keinen festen Stand enthalten | Check rechnet das heutige Datum (Berliner Zeit) |
+| F19 | „Bahndamm ist dicht“ behauptet und ins Doc geschrieben; die Karte hat dort Lücken | vom Bild des Rohbaus auf die Karte geschlossen, Karte nicht gelesen | Aussagen über die Karte nur aus den Kartendaten; was im Rohbau auffällt, erst gegen die Karte prüfen | Abschnitt 0a |
+| F20 | Seite lud nach Umbau nicht, Test lief 60 s ins Leere | neuer Name doppelt vergeben, Test fing Skriptfehler vor dem Start nicht ab | nach jedem Umbau zuerst ein Ladetest mit Fehlerausgabe des Browsers, dann die langen Tests | Tests |
+
+---
+
+# Chronik der Nachträge vom 12.11.2026 (Wortlaute; inhaltlich oben eingearbeitet)
+
+## Nachtrag 12.11.2026, 2:29 – Quellen zuerst (nach berechtigter Kritik des Projektinhabers)
+„Schon wieder wurde ewig rumgedoktort, ohne dass die gesammelten Quellen und Infos genutzt wurden."
+- **Vor der ersten Zeile Code steht der Quellen-Abgleich im Doc des Systems:** eine Tabelle „Quelle → Wert oder Prinzip → wo es benutzt wird". Dafür werden die Studien (`re3-studie`, `gta2-studie`, `gameplay-recherche`, `vorbilder`) und die Regel-Docs **ganz gelesen**, nicht aus der Erinnerung zitiert.
+- **Wenn eine Messung schlecht ausfällt, wird zuerst der Abgleich geprüft** (fehlt ein Wert aus den Quellen? ist der Aufbau ein anderer als in den Quellen?), erst danach an Stellschrauben gedreht.
+- **Nach dem Bau steht dieselbe Tabelle mit Stand im Doc,** dazu die Liste dessen, was aus den Quellen noch fehlt.
+- Anlass: Verkehr 2 wurde zuerst als geschlossenes System der ganzen Stadt gerechnet und verstellt, obwohl die Studie die Belegung um den Spieler mit Zahlen beschreibt.
+
+
+## Nachtrag 12.11.2026, 2:39 – Der Quellen-Check ist Pflicht („ein Check, der dich zwingt")
+- **Werkzeug:** `python3 tools/quellencheck.py <system>`; Register `docs/plan/quellen.json`.
+- **Wann:** vor jedem Bauschritt an einem System, nach jeder schlechten Messung, und beim Packen. `tools/pack.sh` bricht ab, wenn der Check Fehler meldet.
+- **Was er erzwingt:** (1) Jedes Prinzip der Studien steht im Register. (2) Für das System ist jeder Eintrag entschieden: drin, offen oder verworfen. (3) „drin" ist belegt (Datei und Textstelle werden geprüft), „verworfen" hat eine Begründung. (4) Das Doc des Systems nennt jede benutzte Quelle. (5) Wurde eine Quelle geändert, gilt der Abgleich als veraltet, bis sie neu gelesen und das Register nachgezogen ist (`--abgeglichen`).
+- **Grenze:** Der Check kann nicht prüfen, ob eine Quelle gut verstanden wurde. Er prüft, dass nichts übergangen wird und dass Behauptungen belegt sind.
+- **Neue Systeme** (Karte, Bevölkerung, Polizei, Kampf, Wirtschaft, Motor) werden im Register angelegt, bevor an ihnen gebaut wird; ihre Einträge stehen bis dahin auf „ungeprüft".
+
+
+## Nachtrag 12.11.2026, 2:48 – Der Abnahme-Check ist Pflicht
+„Noch ein Check, der wirklich prüft, ob du die Aufgabe gründlich und richtig erledigt hast, den Vorstellungen und Anforderungen entsprechend."
+- **Werkzeug:** `python3 tools/abnahme.py`; Register `docs/plan/auftraege.json`; Bericht `docs/plan/abnahme-letzter.md`.
+- **Vor der Arbeit:** Der Auftrag wird im Wortlaut eingetragen und in einzelne Anforderungen zerlegt, jede mit einer Prüfung (Befehl mit erwarteter Ausgabe, Datei mit Textstelle, oder „braucht den Blick des Projektinhabers").
+- **Nach der Arbeit:** Der Check führt alle Prüfungen frisch aus, dazu die Daueranforderungen: Quellen-Check, Kartenprüfer, Spurnetz, Karte 1 unverändert, Verkehrsmessung, keine fremden Spieldaten im Projekt, Entscheidungsliste nachgezogen.
+- **„Erfüllt" ohne bestandene Prüfung gibt es nicht.** Teilweise, offen und nicht möglich brauchen einen Satz, was fehlt. Der Bericht kommt in die Antwort.
+- `tools/pack.sh` bricht ab, wenn der Check Fehler meldet.
+- **Grenze:** Ob etwas gefällt, entscheidet der Projektinhaber. Auf Wunsch prüft zusätzlich ein getrennter Prüfer, der die Arbeit nicht gemacht hat.
+
+- **Gegenprobe (12.11., 2:53):** Der Abnahme-Check hatte selbst einen Fehler: Ein gescheiterter Befehl galt als „unentschieden" statt als „nicht bestanden" und wurde durchgewunken. Behoben; seitdem wird jede Änderung am Check mit einem absichtlichen Fehler gegengeprüft (er muss scheitern).
+
+
+## Nachtrag 12.11.2026, 16:09 – Grenzen vorab sagen, Originale sichern
+„Du musst transparenter mit mir sein und mehr mitdenken von vorne rein um sowas von Anfang an zu vermeiden." Anlass: Die fal-Bilder liegen im Projekt nur als 768-Pixel-Vorschauen, die Originale wurden nie gesichert – das stand in der Doku, wurde dem Projektinhaber aber nie als Risiko gesagt. Dazu 16:07: „Können wir die bilder die fal generiert nicht automatisch in höchster Qualität sichern? … Das müssen wir schleunigst ändern, damit der neue festgelegte style nicht verloren geht."
+- **Grenzen und Risiken zuerst:** Vor einem Arbeitsschritt wird gesagt, was die Umgebung nicht kann oder was später teuer wird (Auflösung, ablaufende Links, gesperrtes Netz, Größenlimits, nur im Software-Renderer getestet). Nicht erst, wenn es auffällt. Gehört in die Antwort, nicht nur in ein Doc.
+- **Abweichungen von einer Regel offen ansagen** (z. B. vierter Versuch trotz Regel „höchstens 3"), bevor sie passieren.
+- **Jedes fal-Bild wird als Original gesichert:** Link sofort in `urls.json` des Ordners; `docs/plan/originale.json` und `tools/originale-laden.sh` werden nach jedem Generieren neu erzeugt (`python3 tools/originale.py`). Das Skript lädt auf dem Rechner des Projektinhabers alle Originale in voller Auflösung. Abgenommene Stilvorlagen zusätzlich in der fal-Bibliothek ablegen.
+- **Stand der Technik hier:** Aus dieser Arbeitsumgebung lassen sich fal-Originale nicht herunterladen (Netz gesperrt, auch über den verbundenen Rechner); gearbeitet wird mit 768-Pixel-Vorschauen. Sobald die Originale in einem verbundenen Ordner liegen, werden die Spielbilder daraus neu geschnitten.
+- **Ans Sichern erinnern (12.11., 16:39):** „erinnere mich bitte immer wieder daran die Bilder zu sichern". Nach jedem Generieren: Liste neu erzeugen, `Originale laden.command` im Ordner „Generierte Visuals" aktualisieren und in der Antwort sagen: „Bitte `Originale laden.command` doppelklicken – N neue Bilder." Das Skript prüft zuerst, was schon da ist, und lädt nur, was fehlt.
+- **Erst das System, dann die Menge (12.11., 16:39):** „erstmal System verbessern, bevor wir unnötig viel Zeit und Energie verlieren. Sobald das System steht, schauen wir weiter". Keine weiteren Figuren oder Bildserien, bevor Pipeline und Gliederpuppe abgenommen sind.
+- **Lehre aus dem Arm-Fehler:** Meine Tests laufen im Software-Renderer; Fehler der Tiefenprüfung (Teile in einer Ebene) zeigt er nicht. Solche Stellen vorab nennen und den Projektinhaber gezielt darauf schauen lassen.
+
+## Nachtrag 12.11.2026, 17:16 – Nichts bauen ohne Rückfrage
+„Verstecken im Baum soll noch noch keine Mechanik sein, das ist zu früh eingebaut worden. Ich wollte lediglich Animationen für springen und klettern, zu denen man sorgfältig eine Mechanik baut. Bau bitte nichts ohne mich zu fragen"
+- **Vor jedem Bauschritt fragen:** erst sagen, was genau gebaut würde (Liste), und auf das Okay warten. Das gilt auch, wenn eine Nachricht wie ein Auftrag klingt, aber nicht eindeutig ist („Die Mechaniken dafür bräuchten wir noch" hieß: später, sorgfältig – nicht: jetzt bauen).
+- **Animation und Mechanik trennen:** Bewegungen und Bilder sind das eine; Spielregeln dazu (Höhen, Fitness, Puste, Verstecken) werden einzeln besprochen und erst dann gebaut.
+- Ausnahmen wie bisher: gemeldete Fehler beheben, Doku nachziehen, Fragen beantworten.
+- Anlass: In der Runde 16:51 wurden ohne Rückfrage Sprung- und Sturzregeln, Puste, Baumklettern mit „versteckt" und das Ausblenden der Ego-Hand eingebaut.

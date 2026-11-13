@@ -1,0 +1,16 @@
+{
+ "hinweis": "Änderungsliste des Karteneditors (tools/kartenedit.py). Karte = Generator + Beschreibung + diese Schritte.",
+ "schritte": [
+  {
+   "op": "laden_neu",
+   "s": "hafenkneipe",
+   "bei": [
+    360,
+    641
+   ],
+   "nr": 1,
+   "text": "laden hafenkneipe 360,641",
+   "notiz": "Kartenrunde 1: zweite Hafenkneipe am Treffpunkt der Hafenleute; Kesselhaus als Einzelstück aus mehreren Körpern"
+  }
+ ]
+}

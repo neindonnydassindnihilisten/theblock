@@ -1,0 +1,4 @@
+Karte offen: true | Leinwand: true
+Hinweisfelder: {"Laden":"Kiosk / Kippen, Schnaps, Zeitung","Haltestelle":"Haltestelle Kettenkarussell 2 / Linie 9 · Schnellreise","Immobilie":"Villa · Villenviertel / gehört dir","Telefon":"Telefon Bombers / Mittlere Dinger"}
+Ziel gesetzt: true | Karte zu: true
+keine Fehler

@@ -1,0 +1,9 @@
+Treffpunkte: {"treffs":3,"nachts":false,"grund":"Die Szene trifft sich erst nach Einbruch der Dunkelheit."}
+bereit: {"imAuto":true,"grund":null} | Hinweis: E: Rennen starten · Einsatz ¤1.500
+mit E im Auto: {"imAuto":true,"laeuft":true}
+Start: {"ok":true,"tore":12,"laenge":204,"fans":107,"sperren":30,"gegner":3,"geld":7500,"phase":"count"}
+nach Countdown: {"phase":"fahrt","autos":34,"normaleLeute":0}
+Sieg: {"on":false,"geld":10500,"ruf":3} | danach: {"on":false,"fans":0,"leute":52,"modal":true}
+andere Strecke: true
+Niederlage: {"on":false,"geldVor":7500,"geld":7500}
+keine Fehler

@@ -1,0 +1,87 @@
+# DER BLOCK, KARTE 2 – Beschreibung für den Kartengenerator (Stufe 1: Gelände, Wasser, Bahn, Hauptnetz).
+# Regeln: docs/plan/kartenregeln.md (Fassung 4), strassenbau.md (Fassung 2), verbindungen-karte2.md (Abschnitt 9).
+# 1 Feld = 3 m, Karte 768 × 768 = 2.304 m. Norden ist oben (kleines y). Alle Namen sind Platzhalter.
+#
+# Grundlage ist die Lage von Karte 1 (tools/stadt_derblock.py, 512 Felder). Für Karte 2 werden die LAGEN mit 1,5 gestreckt;
+# BREITEN und GRÖSSEN (Kanal, Damm, Bahn, Blockraster, Bauten) bleiben in echten Maßen. Dadurch entstehen mehr Blöcke je Viertel
+# statt größerer Blöcke (Kartenregel K1). Darunter stehen die Ergänzungen und Änderungen für Karte 2 ausgeschrieben.
+import copy
+from stadt_derblock import CFG as ALT
+
+F = 1.5
+_PUNKTLISTEN = ('f', 'p', 'punkte', 'zentrum', 'markt')
+
+
+def _pt(q): return (round(q[0] * F, 1), round(q[1] * F, 1))
+
+
+def _streck(o):
+    if isinstance(o, dict):
+        n = {}
+        for k, v in o.items():
+            if k in _PUNKTLISTEN and isinstance(v, (list, tuple)): n[k] = [_pt(q) for q in v]
+            elif k in ('x', 'y') and isinstance(v, (int, float)): n[k] = round(v * F, 1)
+            else: n[k] = _streck(v)
+        return n
+    if isinstance(o, list): return [_streck(v) for v in o]
+    return o
+
+
+CFG = _streck(copy.deepcopy(ALT))
+CFG.update(name='Der Block', w=768, h=768, seed=1995, massstab=3, kachel=64)
+CFG['grenzen'] = [[_pt(q) for q in g] for g in ALT['grenzen']]
+CFG['anleger'] = [(round(a[0] * F), a[1], a[2]) for a in ALT['anleger']]
+CFG['start'] = _pt(ALT['start'])
+
+# ---------------------------------------------------------------- Gelände (K16, A25, P10; Höhen in Metern über dem Strom)
+# Der Block liegt auf einem Geestrücken über dem Strom (Vorbild: Hamburgs Geesthang). Kanal im Westen und Wallgraben im Osten
+# liegen in Tälern auf Wasserhöhe; dazwischen steigt das Land von Süden nach Norden. Nördlich der Bahn kommt die Hangkante,
+# oben die Platte mit Blick über die Stadt.
+CFG['gelaende'] = dict(
+    wasserspiegel=0.0,
+    # Längsprofil auf dem Rücken, von Süden (großes y) nach Norden: (y, Höhe)
+    profil=[(768, 1.0), (640, 1.2), (600, 2.2), (585, 3.0), (555, 6.5), (515, 10.5), (470, 13.5), (420, 15.5), (360, 17.5),
+            (300, 19.5), (235, 21.5), (205, 23.0), (188, 26.0), (165, 31.0), (140, 34.5), (100, 38.5), (60, 41.5), (0, 43.0)],
+    tal=dict(breite=58, sohle=2.0),          # Täler an Kanal und Wallgraben: so weit (Felder) reicht der Talhang, Sohle über Wasser
+    rauschen=dict(wellen=150, hub=1.6),       # sanfte Buckel
+    # Hangkante nördlich der Bahn: wo sie steil ist (Treppen, Steilstücke) und wo sanft (Hauptstraßen steigen dort hinauf)
+    hang=dict(y0=206, y1=150, steil=[(120, 1.0), (300, 0.55), (470, 1.0), (590, 0.7)], schaerfe=0.75),
+    # Größte Steigung je Klasse (Straßenbau Abschnitt 2), in Prozent
+    steigung=dict(schnell=6, haupt=8, sammel=12, wohn=15, gasse=15, steil=22),
+    fernbahn=dict(steigung=1.5, ueber_gelaende=6.0, licht=4.7),     # Fernbahn auf Damm und Viadukt
+    hochbahn=dict(steigung=4.0, ueber_gelaende=6.5),                # Hochbahn auf Stützen
+    aussicht=[dict(n='Plattenkante', x=420, y=158), dict(n='Kanalblick', x=236, y=150)],
+)
+
+# ---------------------------------------------------------------- Gerüst: Ergänzungen für die größere Karte (K4: höchstens 60 Felder zur nächsten Gerüststraße)
+for l in CFG['linien']:
+    if l['n'] in ('Stich Ost', 'Stich West'): l['k'] = 'sammel'            # in der Platte tragen sie jetzt Verkehr
+for l in CFG['linien']:
+    if l['n'] == 'Bahnhofstraße': l['p'] = [(582, 258)] + l['p']      # bis vor den Fernbahnhof (K4: Nordteil des Bahnhofsviertels)
+CFG['linien'] += [
+    dict(n='Hinterm Damm', k='sammel', p=[(402, 190), (468, 188), (531, 186), (596, 189), (660, 195)]),   # nördlich der Fernbahn, von der Achse zur Wallstraße (K4)
+    dict(n='Hangstraße', k='sammel', p=[(185, 334), (193, 314), (193, 272), (198, 246), (226, 237)]),   # halb den Kanalhang hinauf: erschließt Kanalufer Nord (K4)
+    dict(n='Mittelstraße', k='sammel', p=[(504, 366), (584, 364), (660, 362)]),          # zwischen Feldstraße und Meile, Bahnhofsviertel
+]
+
+# ---------------------------------------------------------------- Hörma und Söhne (Platzhalter): altes Werksgelände mit dem Kesselhaus
+# Relativ zentral (K7-Ausnahme, A27), zwischen Feldstraße und Fernbahn, westlich der Achse. Alles zerfallen außer dem Kesselhaus; viel Grün.
+CFG['werk'] = dict(n='Hörma und Söhne', f=[(236, 232), (392, 236), (392, 290), (236, 290)],
+                   kesselhaus=dict(x=330, y=262, b=10, t=7, schornstein=25, grundstueck=(23, 20)), tor=(318, 292))
+# Das Tor liegt an der Feldstraße genau in der Flucht der Grenzstraße: Man fährt von Süden gerade auf den Torbogen zu.
+# Der Schlachthof behält die Fläche östlich der Achse.
+
+# ---------------------------------------------------------------- Besondere Orte (Stufe 2 setzt sie; hier nur die Lage, damit Stufe 1 sie zeigen kann)
+CFG['besondere'] = [
+    dict(n='Kesselhaus', x=330, y=262),
+    dict(n='Platz der Korbfreunde (unter der Hochbahn)', x=470, y=599),
+    dict(n='Rathaus mit Marktplatz', x=372, y=548),
+    dict(n='Baumarkt', x=610, y=250),
+    dict(n='Skaterplatz', x=176, y=470),
+]
+
+CFG['beschriftung'] = [('Platte', 300, 88), ('Kanalviertel', 150, 360), ('Feld', 392, 340), ('Schlachthof', 500, 262), ('Ostkreuz', 590, 330),
+                       ('Mitte', 420, 470), ('Alter Kern', 300, 548), ('Hafenrand', 500, 606)]
+
+# Kanalaue: der Talgrund am Kanal unterhalb der Platte bleibt grün (Volkspark am Wasser); die Platte schaut vom Hang darauf (P7, P10)
+CFG['gruen'].append(dict(n='Kanalaue', f=[(150, 36), (221, 36), (221, 196), (192, 202), (172, 240), (136, 242), (140, 196)]))

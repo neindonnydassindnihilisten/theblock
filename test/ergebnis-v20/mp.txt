@@ -1,0 +1,44 @@
+ok   Gastgeber spielt
+gast { peds: 41, cars: 16, others: 1, slot: 1, tp: 1, me: [ 207.7, 222.3 ] } host {
+  remotes: 1,
+  rp: [ 207.69999999999888, 222.30000000000086, 1 ],
+  max: 1620
+}
+ok   Gastgeber kennt den Gast
+ok   Gast sieht den Gastgeber
+ok   Gast sieht Passanten und Autos
+ok   Gast hat Platz 1
+ok   Startpunkt gleich
+ok   Bewegung kommt beim Gastgeber an [[212.26321000000004,222.3],[212.25961674030495,222.29988259776738]]
+auto {
+  id: 366,
+  x: 211.52965580387283,
+  y: 219.75742979568145,
+  seat: 'drive',
+  drv: true
+}
+ok   Gastgeber sitzt am Steuer
+mitfahren { seat: 'pass', car: 366 } { pass: [ 'Gasti' ], seat: 'pass' }
+ok   Gast fährt mit
+ok   Beifahrer sieht das Auto fahren [[211.50986548408326,223.33553806366692],[211.46987432708983,224.63338228075696]]
+ok   Gast schießt aus dem Auto (Munition beim Gastgeber 22)
+ok   Gast ist ausgestiegen
+selbst fahren { seat: 'drive', id: 350 } 350
+ok   Gast sitzt am Steuer
+fahrt [ 211.13000165259044, 222.50000019412082, true ] [ 211.2293003493232, 230.99873041753642 ] [ 211.226125148767, 230.7614419259661, true ]
+ok   Gast fährt, Gastgeber sieht es
+ok   Gast erobert einen Block, beide sehen es
+krieg { by: true, foes: 4, tg: 4, hp: 90.08000000000001, wave: 1 } { phase: 'fight', foes: 4, hud: 'Revierkampf · Welle 1/2 · noch 4' }
+ok   Revierkampf läuft für den Gast
+ok   Gast sieht den Revierkampf
+ok   Gast holt sich den Kings-Block
+ok   Gast ist raus
+pvp { team: 0, hostile: true, hp: 100 }
+ok   Gast spielt für die Kings
+kill { dead: true, hp: 0, n: 11, money: 680, tp: 2 }
+ok   Gastgeber kann den Gast der anderen Crew crossen
+ok   Gast merkt es
+ok   Gast steht wieder auf
+ok   Presence des Gastgebers bleibt unter 4 KiB: 2414
+ok   Gast kommt zurück ins Menü, wenn der Gastgeber geht
+no errors

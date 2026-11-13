@@ -1,0 +1,12 @@
+Villenviertel: 62 s
+Uptown: 48 s
+Yard: 63 s
+Innenstadt: 45 s
+Chinatown: 69 s
+Altstadt: 28 s
+Kiez: 44 s
+Plattenbau: 25 s
+Plattenbau Süd: NICHT angekommen (103 weg)
+Hafen: 28 s
+Industriegebiet: 50 s
+no errors

@@ -1,0 +1,341 @@
+{
+ "stadt": "Der Block",
+ "ergebnis": [
+  {
+   "nr": "S1",
+   "regel": "Jede Straße endet an Straße, Wendestelle oder Ausfahrt",
+   "wert": "0 Stummel · 9 Wendestellen · 6 Ausfahrten",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S1b",
+   "regel": "Wendestelle ist groß genug zum Wenden",
+   "wert": "0 zu klein",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S2",
+   "regel": "Schnellstraße nur an Hauptstraße",
+   "wert": "0 Verstöße",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S3",
+   "regel": "Winkel am Knoten mindestens 60° (Einmündungen rechtwinklig)",
+   "wert": "kleinster Winkel 66° · 0 Knoten darunter",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S4",
+   "regel": "Höchstens vier Arme",
+   "wert": "Arme: 15×1 · 151×3 · 61×4",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S5/S6",
+   "regel": "Knoten genau gegenüber oder mindestens 14 Felder auseinander",
+   "wert": "kürzestes Stück 14.0 Felder · 0 zu kurz",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S6",
+   "regel": "Auf Hauptstraßen mindestens 24 Felder zwischen Kreuzungen, 16 zu einer Einmündung (S6b), im alten Kern 14",
+   "wert": "0 Stücke kürzer",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S8",
+   "regel": "Jeder Knoten hat eine Regelung",
+   "wert": "ampel 25 · vorfahrt 131 · rechts-vor-links 56",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S10",
+   "regel": "Parallelstraßen halten Abstand (Gehwege überlappen nicht)",
+   "wert": "0 Paare zu dicht",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S17",
+   "regel": "Das Netz hängt zusammen",
+   "wert": "1 Teil(e), 227 Knoten, 356 Kanten",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S12",
+   "regel": "Jedes Haus hat einen erreichbaren Eingang",
+   "wert": "0 von 1246 ohne",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S13",
+   "regel": "Übergang nahe jeder Haltestelle (höchstens 16 Felder)",
+   "wert": "25 Haltestellen · 0 zu weit · 701 Übergänge",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S12b",
+   "regel": "Kein Haus steht auf einer Fahrbahn (auch nicht der Bahndamm)",
+   "wert": "0 Straßenstücke versperrt",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S15",
+   "regel": "Brücken und Unterführungen sind eigene Ebenen",
+   "wert": "bruecke 5 · eben 348 · unterfuehrung 3",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K1",
+   "regel": "Blöcke je Viertel (10–60)",
+   "wert": "Platte 18 · Mitte 44 · Ostkreuz 35 · Kanalviertel 32 · Feld 2 · Hafen 4 · Werk 1",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K3",
+   "regel": "Übergänge je Kante (1–4)",
+   "wert": "Brücken 5 · Unterführungen 3",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K4",
+   "regel": "Hauptstraße in höchstens 60 Feldern",
+   "wert": "größter Abstand 52 bei (452,380) · 95 % unter 39",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K9",
+   "regel": "Etwa die Hälfte bebaut (40–55 %)",
+   "wert": "bebaut 42 % · Wasser 17 % · Grün und Sand 40 %",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K11",
+   "regel": "Platz für die benannten Personen (verteilt/Soll, Wohnungen)",
+   "wert": "Platte 292/292 (5730) · Mitte 214/214 (3780) · Ostkreuz 158/158 (2333) · Kanalviertel 180/180 (4193) · Feld 56/56 (103) · Hafen 0/0 (0) · Werk 0/0 (0)",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K12",
+   "regel": "Gebäude liefern Nummer, Eingang, Wohnungen, Ecke",
+   "wert": "1294 Gebäude · 89 mit Laden · 701 Übergänge · 25 Haltestellen",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "K15",
+   "regel": "Kaufbare Gebäude eingeplant",
+   "wert": "Platte 20 · Mitte 30 · Ostkreuz 20 · Kanalviertel 20 · Feld 8 · Hafen 13 · Werk 1 · Labor möglich 72 · Growhaus möglich 59",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "A4",
+   "regel": "Blöcke länglich (lang : kurz, Median)",
+   "wert": "Platte 1.7 · Ostkreuz 2.2 · Werk 1.4 · Kanalviertel 2.3 · Feld 1.5 · Mitte 1.6 · Hafen 3.3",
+   "ok": null,
+   "stellen": []
+  },
+  {
+   "nr": "A12",
+   "regel": "Benannte Ecken je Viertel (2–4)",
+   "wert": "Platte 2 · Mitte 2 · Ostkreuz 3 · Kanalviertel 3 · Feld 2 · Hafen 2 · Werk 1",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "A14",
+   "regel": "Stationen in ähnlichem Abstand",
+   "wert": "7 Stationen · Abstände 165 197 372 185 196 176 Felder",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "Orte",
+   "regel": "Pflicht-Orte und Läden",
+   "wert": "abschlepper 1 · amt 1 · autohaendler 1 · baecker 13 · bank 2 · bastler 1 · baumarkt 1 · boxkeller 1 · cafe 1 · club 1 · currywurst 12 · drogerie 1 · fitness 1 · friseur 2 · hafenkneipe 1 · hehler 2 · hinterzimmer 1 · imbiss 2 · jugendtreff 1 · kampfsportschule 1 · kaufhalle 1 · kiosk 12 · klamotten 2 · klinik 1 · kneipe 7 · lackierer 1 · mixtape 3 · rathaus 1 · ringerverein 1 · schrottpresse 1 · spielhalle 1 · supermarkt 4 · tankstelle 1 · taxistand 1 · troedel 1 · tuner 1 · wache 1 · waschsalon 1 · wettbuero 1",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "W1",
+   "regel": "Jedes Haus, jedes Objekt, jeder Knoten liegt in genau einer Kachel",
+   "wert": "1294 Häuser · 64 Objekte · 227 Knoten in 107 Kacheln (64 Felder Kante)",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "W2",
+   "regel": "Jede Straße steht in jeder Kachel, durch die sie läuft",
+   "wert": "356 Straßen · 0 fehlen irgendwo",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "W3",
+   "regel": "Last in der geladenen Umgebung (3 × 3 Kacheln) bleibt unter der Grenze",
+   "wert": "höchstens 336 Häuser (Grenze 400) · 12 Objekte · 4256 Spurfelder · dichteste Kachel 45 Häuser",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "W4",
+   "regel": "Anschlüsse für weitere Stadtteile (Straße am Rand, Fähre, Bahn)",
+   "wert": "bahn 2 · faehre 6 · strasse 6 · Straßen je Seite O2 W4",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "W5",
+   "regel": "Straßendichte je Kachel (Spurfelder je 100 Felder)",
+   "wert": "gering 3.1 · mittel 6.7 · dicht 12.7",
+   "ok": null,
+   "stellen": []
+  },
+  {
+   "nr": "H7",
+   "regel": "Die Höhe steht in der Kartendatei (Raster, je Knoten, je Kante, je Haus)",
+   "wert": "Raster 192 × 192 alle 4 Felder · 227 von 227 Knoten · 356 von 356 Kanten · 1294 von 1294 Häusern",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "H3",
+   "regel": "Höhenunterschied unter jedem Haus höchstens 3 m (ein Hanggeschoss)",
+   "wert": "0 Häuser darüber · 432 mit Hanggeschoss (über 0,6 m) · größter Wert 3.0 m",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "N1",
+   "regel": "Höhenprofil je Kante an Wegknoten alle 4 Felder, nirgends steiler als 22 %",
+   "wert": "0 Kanten über 22 % · 2 Kanten mit Steilstück über der Regelsteigung ihrer Klasse",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "A27",
+   "regel": "Hörma und Söhne: Kesselhaus steht, hat einen Eingang, ist kaufbar, hat Zufahrt und Stellplatz; sonst nur Mauerreste",
+   "wert": "1 Kesselhaus · kaufbar True · Stellplatz für 2 Autos · 9 Mauerreste · 0 andere Häuser auf dem Gelände",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "G1",
+   "regel": "Bausystem: Jedes Grundstück hat Stellplätze und freie Bauplätze; Bauplätze liegen im Grundstück, sind frei und eben (höchstens 1 m)",
+   "wert": "6 Grundstück(e) · 15 Bauplätze, davon 13 frei · außerhalb: 0 · nicht frei: 0 · nicht eben: 0",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "A28",
+   "regel": "Hafenrand: lockere Hallen, Lagerplätze, Anlagen der Hafenleute",
+   "wert": "10 von 10 Anlagen stehen · 14 Hallen · 9 Lagerplätze · keine Anlage kaufbar: True",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "O7",
+   "regel": "Orte aus Stufe 2b stehen auf der Karte: Bäckerei-Filialen in Häusern (Monopol), Stände und Plätze",
+   "wert": "13 von 13 Filialen · 0 andere Bäcker · 22 von 22 Ständen und Plätzen",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "O8",
+   "regel": "Sonderbauten: Rathaus, Tankstelle, Wache, Klinik, Club, 4 Supermärkte, Autohändler, großes Fitnessstudio haben ein eigenes Gebäude mit Eingang und eigener Fläche (mindestens 600 m² Grundfläche, Tankstelle 150 m² plus Dach)",
+   "wert": "11 von 11 gesetzt · Grundflächen rathaus 1296 m², tankstelle 504 m², wache 936 m², klinik 1530 m², club 1170 m², supermarkt 1053 m², supermarkt 1053 m², supermarkt 1053 m², supermarkt 1053 m², autohaendler 693 m², fitness 1683 m² · zusätzlich in normalem Haus: 0 · zu klein: 0 · ohne Freifläche: 0",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "A23",
+   "regel": "Blockrand: In Altbau, Kern, Mitte und einfachem Wohnen steht an mindestens 75 % der Straßenfront ein Haus",
+   "wert": "82 % von 8928 Feldern Front",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S11",
+   "regel": "Einbahnstraßen: jeder Knoten bleibt von jedem aus erreichbar; der Weg zurück zum Anfang einer Einbahnstraße ist höchstens 400 Felder (1,2 km) lang",
+   "wert": "100 Einbahn-Kanten · nicht erreichbar 0 · kein Rückweg 0 · längster Rückweg 215 Felder (Mittel 107)",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S19",
+   "regel": "Einbahnstraßen: 15–25 % der Netzlänge (Anteil 2 + 2 und 1 + 1 misst das Spurnetz, tools/spurnetz.py)",
+   "wert": "Einbahn 18 % der Netzlänge",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S21",
+   "regel": "Kuppen und Senken ausgerundet: Steigungswechsel je Wegknoten höchstens 6 Prozentpunkte",
+   "wert": "0 Kanten mit Knick · größter Wechsel 5.6 Punkte",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "S22",
+   "regel": "Kreuzungen liegen eben: Gefälle auf den ersten 12 m jedes Arms höchstens 4 %",
+   "wert": "0 von 212 Kreuzungen und Einmündungen steiler · größter Wert 3.8 %",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "O1",
+   "regel": "Schornstein des Kesselhauses ist von mindestens drei Hauptstraßen aus zu sehen (Sichtlinie über Gelände und Häuser)",
+   "wert": "5 Hauptstraßen: Achse, Magistrale, Schräge, Wallstraße, Westachse · dazu Sammelstraßen: Feldstraße, Grenzstraße, Hangstraße, Hinterm Damm, Rampenstraße, Stich West · weiteste Sicht 1025 m",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "H6",
+   "regel": "Sicht die Straße entlang (Messwert; keine Grenze mehr, die Sichtweite begrenzt der Motor)",
+   "wert": "längste freie Sicht 1560 m (Ring) · 19 Achsen über 250 m: Ring 1560 m, Feldstraße 1248 m, Magistrale 1203 m, Kaistraße 1047 m, Achse 987 m, Wallstraße 903 m, Westachse 879 m, Bahnhofstraße 771 m, Rampenstraße 753 m, Kanalbrücke 663 m, Meile 624 m, Schräge 624 m, Grenzstraße 582 m, Mittelstraße 420 m, Hafenstraße 402 m, Stich Ost 363 m, Hinterm Damm 324 m, Uferstraße 276 m, Stich West 267 m · Wohnstraßen: 347 Messpunkte über 250 m, längste 903 m",
+   "ok": null,
+   "stellen": []
+  },
+  {
+   "nr": "H6b",
+   "regel": "Blickfänge (Liste für den Inhalt): Stellen, an denen eine lange Achse ohne Blickfang endet",
+   "wert": "42 Stellen an 17 Achsen → blickfaenge.json",
+   "ok": null,
+   "stellen": []
+  },
+  {
+   "nr": "O9",
+   "regel": "Jeder Laden und Ort hat die Vorgabe „eigene Form, eigenes Design, eigener Innenraum\"",
+   "wert": "89 von 89 Läden mit Vorgabe · davon Filialen einer Kette (Grundbild der Marke, leichte Unterschiede je Filiale): 21",
+   "ok": true,
+   "stellen": []
+  },
+  {
+   "nr": "Z3",
+   "regel": "Jede Zone hat eine Belegungstabelle: Werktag und Wochenende, je 12 Zeitfenster (Leute, Autos, Gruppen)",
+   "wert": "191 Zonen · ohne Tabelle 0 · Gegendarten 9, unvollständig 0",
+   "ok": true,
+   "stellen": []
+  }
+ ]
+}

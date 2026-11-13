@@ -1,0 +1,30 @@
+{
+ "_base": "Image 1 shows the target drawing technique only: slightly exaggerated realistic colored-pencil and graphite drawing with visible hatching, ink outlines and rough paper texture (use it only for the technique, not the content). Draw a flat, straight-on orthographic ELEVATION of one building facade, no perspective, no vanishing lines, no sky, no street, no people, no cars. The facade fills the WHOLE image edge to edge with no border or margin. It shows exactly TWO storeys stacked (top half = one upper floor, bottom half = the ground floor) and exactly FOUR equal bays side by side, each bay exactly one quarter of the width, the wall continuing across the left and right image edges as if the building goes on. Bottom row, bay 1: a shop window; bay 2: an entrance door; bay 3 and 4: one window each. Top row: one window centred in each of the four bays, small variations between them. Window frames clearly drawn. No legible text, no signs with words, no brand logos. 1990s European city. The building: ",
+ "_eklig": " Draw the SAME building as a run-down, disgusting, neglected version: dirty stained walls, peeling plaster, cracks, water stains, some broken or boarded-up windows, dirty layers of scrawled graffiti (abstract scribbles and blobs, no readable words), torn posters, grime.",
+ "order": [
+  "altbau_ocker",
+  "altbau_rot",
+  "altbau_mint",
+  "fachwerk",
+  "altbau_bogen",
+  "halle",
+  "container_blau",
+  "container_rost",
+  "china",
+  "villa",
+  "platte",
+  "glas"
+ ],
+ "altbau_ocker": "a Gruenderzeit tenement house with warm ochre plaster, white window frames, stucco window headers, a cornice band between the floors",
+ "altbau_rot": "a Gruenderzeit tenement house with salmon-red plaster, cream stucco details around the windows",
+ "altbau_mint": "a Gruenderzeit tenement house with pale mint-green plaster, white stucco window surrounds",
+ "fachwerk": "a half-timbered house: cream plaster panels between dark brown timber beams, small mullioned windows",
+ "altbau_bogen": "an old sandstone-coloured house with round-arched windows and arched shop window",
+ "halle": "an industrial warehouse hall with grey-blue corrugated metal siding, a big roller door instead of the entrance, small high windows",
+ "container_blau": "a stack of blue shipping containers seen from the side: corrugated steel, the bottom row shows container doors with locking bars, top row plain corrugated side walls (no windows)",
+ "container_rost": "a stack of rust-red shipping containers seen from the side: corrugated steel, the bottom row shows container doors with locking bars, top row plain corrugated side walls (no windows)",
+ "china": "a Chinatown shop house with peach plaster, red painted window frames, small red lanterns, red awning over the shop window, signs only as abstract red and gold shapes without characters",
+ "villa": "a white upper-class villa with tall windows and dark green wooden shutters, a small balcony railing, an elegant front door",
+ "platte": "an East-German prefabricated concrete panel block (Plattenbau): grey concrete panels with visible joints, simple rectangular windows, a plain metal entrance door",
+ "glas": "a modern office tower with a blue glass curtain wall, thin steel mullions, a glass entrance door in the ground floor"
+}

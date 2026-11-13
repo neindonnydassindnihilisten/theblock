@@ -1,0 +1,9 @@
+Auto { type: 'kritz', gear: 1, nitro: false }
+/home/claude/theblock/test/gears.cjs:22
+const box=await (await p.$('#hDrive')).boundingBox();await p.mouse.click(box.x+box.width*.27,box.y+box.height*.91);await p.waitForTimeout(400);res.tippen=await p.evaluate(()=>__TB.Game.car.gear);
+                                                                             ^
+
+TypeError: Cannot read properties of null (reading 'x')
+    at /home/claude/theblock/test/gears.cjs:22:78
+
+Node.js v22.23.4

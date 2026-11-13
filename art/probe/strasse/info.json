@@ -1,0 +1,23 @@
+{
+ "karte": "der-block-v82-entwurf12",
+ "ausschnitt": [
+  258,
+  183,
+  394,
+  334
+ ],
+ "meter": [
+  408.0,
+  453.0
+ ],
+ "haeuser": 43,
+ "autos": 10,
+ "baeume": 190,
+ "dinge": 33,
+ "dreiecke": 1350,
+ "texturen": 97,
+ "strasse": {
+  "breite_m": 15.0,
+  "schraege": 0.0161
+ }
+}

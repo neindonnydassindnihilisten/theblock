@@ -1,0 +1,36 @@
+import fs from 'fs';
+/* Zwei Fassungen: dist/the-block.html (alles eingebettet, läuft auch offline als einzelne Datei)
+   und dist/web/ (index.html + img/…: Bilder als eigene Dateien, für das Artifact und später App/Steam) */
+let WEB=false;
+/* KARTE=art/karte2/block.json node build.mjs → nur dist/test-karte2.html (Probe einer anderen Karte; das Spiel in dist/ bleibt unberührt) */
+const KARTE=process.env.KARTE||'art/block/block.json';
+const pic=(dir,f,group)=>{if(!WEB)return 'data:image/'+(f.endsWith('.png')?'png':'webp')+';base64,'+fs.readFileSync(dir+'/'+f).toString('base64');
+ fs.mkdirSync('dist/web/img/'+group,{recursive:true});fs.copyFileSync(dir+'/'+f,'dist/web/img/'+group+'/'+f);return 'img/'+group+'/'+f};
+const emb=(dir,group,skip)=>{const o={};if(fs.existsSync(dir))for(const f of fs.readdirSync(dir).sort())if(f.endsWith('.webp')&&!(skip&&skip(f)))o[f.slice(0,-5)]=pic(dir,f,group);return o};
+/* Strip-down 10.11.: raus sind der Level-Editor (90-editor), das Dev-Menü (88-dev) und die alte Stadt
+   (genCity, jetzt in docs/alte-stadt.js). Alles andere bleibt im Bau – Abschalten hätte zu viel gebrochen.
+   Die beiden Module liegen weiter in src/, src/03-aus.js fängt ihre Aufrufe ab. */
+const parts=['00-core','03-aus','04-werkbank','05-preise','10-level','11-karte','12-kiez','13-bahn','14-ampel','15-viertel','20-art','25-fig','26-kit','30-audio','40-world','50-ai','51-verkehr','52-scenes','60-game','61-leben','62-street','64-taxi','63-bus','66-jobs','65-missions','67-heist','68-garage','70-render','71-stadt3d','72-fp','74-indoor','76-rennen','80-ui','82-laden','85-spray','95-main'];
+function bake(){
+/* Generierte Figuren (art/figs), Baukasten (art/kit/atlas + kit.json), Musik (Base64, wird mit atob gelesen), Drehen, Waffen, Ego-Hände, Autos, Fassaden */
+const figs=emb('art/figs','figs',f=>f.startsWith('mock'));
+if(process.env.MOCKFIG)figs.mock='data:image/png;base64,'+fs.readFileSync('art/figs/mock.png').toString('base64');
+let kitMeta=null;const kit=fs.existsSync('art/kit/atlas/kit.json')?(kitMeta=JSON.parse(fs.readFileSync('art/kit/atlas/kit.json','utf8')),emb('art/kit/atlas','kit')):{};
+const mus=fs.existsSync('art/music/quintulpe.mp3')?fs.readFileSync('art/music/quintulpe.mp3').toString('base64'):'';
+const roll=emb('art/roll','roll'),weap=emb('art/weap','weap');
+const fpMeta=dir=>fs.existsSync(dir+'/meta.json')?JSON.parse(fs.readFileSync(dir+'/meta.json','utf8')):{};
+const fpjs='const FPH_SRC='+JSON.stringify(emb('art/fp/out','fp'))+';const FPH_META='+JSON.stringify(fpMeta('art/fp/out'))+';const FPCAR_SRC='+JSON.stringify(emb('art/fpcar/out','fpcar'))+';const FPCAR_META='+JSON.stringify(fpMeta('art/fpcar/out'))+';const FPFAS_SRC='+JSON.stringify(emb('art/fassade/out','fassade'))+';const MOEBEL_SRC='+JSON.stringify(emb('art/moebel/out','moebel'))+';const FUND_SRC='+JSON.stringify(emb('art/fund/out','fund'))+';const BODEN_SRC='+JSON.stringify(emb('art/boden/out','boden'))+';const MALBODEN_SRC='+JSON.stringify(fs.existsSync('art/malboden/out')?emb('art/malboden/out','malboden'):{})+';const KIEZMAL_SRC='+JSON.stringify(fs.existsSync('art/kiezmal/out')?emb('art/kiezmal/out','kiezmal'):{})+';const KIEZMASKE_SRC='+JSON.stringify(fs.existsSync('art/kiezmal/maske')?emb('art/kiezmal/maske','kiezmaske',f=>!/^k_\d+_\d+\.webp$/.test(f)):{})+';const KIEZBM_SRC='+JSON.stringify(fs.existsSync('art/kiezmal/bodenmaske')?emb('art/kiezmal/bodenmaske','kiezbm'):{})+';const KIEZFAS_SRC='+JSON.stringify(fs.existsSync('art/kiezfas/out')?emb('art/kiezfas/out','kiezfas'):{})+';const KIEZHAUS_SRC='+JSON.stringify(fs.existsSync('art/kiezhaus/out')?emb('art/kiezhaus/out','kiezhaus'):{})+';const KIEZHAUS_META='+(fs.existsSync('art/kiezhaus/out/meta.json')?fs.readFileSync('art/kiezhaus/out/meta.json','utf8').replace(/\s+/g,''):'{}')+';const KIEZERNTE_SRC='+JSON.stringify(fs.existsSync('art/kiezernte/out')?emb('art/kiezernte/out','kiezernte'):{})+';const KIEZERNTE_META='+(fs.existsSync('art/kiezernte/out/meta.json')?fs.readFileSync('art/kiezernte/out/meta.json','utf8').replace(/\s+/g,''):'{}')+';const KIEZ_DATA='+(fs.existsSync('art/kiez/kiez.json')?fs.readFileSync('art/kiez/kiez.json','utf8'):'null')+';const BLOCK_DATA='+(fs.existsSync(KARTE)?fs.readFileSync(KARTE,'utf8'):'null')+';const DROGEN_SRC='+JSON.stringify(emb('art/drogen/out','drogen'))+';const FUND_META='+(fs.existsSync('art/fund/meta.json')?fs.readFileSync('art/fund/meta.json','utf8').replace(/\s+/g,''):'{}')+';const MOEBEL_META='+(fs.existsSync('art/moebel/meta.json')?fs.readFileSync('art/moebel/meta.json','utf8').replace(/\s+/g,''):'{}')+';const NEON_SRC='+JSON.stringify(emb('art/neon/out','neon'))+';const NEON_META='+(fs.existsSync('art/neon/meta.json')?fs.readFileSync('art/neon/meta.json','utf8').replace(/\s+/g,''):'{}')+';const LADEN_SRC='+JSON.stringify(emb('art/laden/out','laden'))+';const LADEN_META='+(fs.existsSync('art/laden/meta.json')?fs.readFileSync('art/laden/meta.json','utf8').replace(/\s+/g,''):'{}')+';const BK2_SRC='+JSON.stringify(fs.existsSync('art/baukasten2/out')?emb('art/baukasten2/out','bk2'):{})+';const BK2_META='+(fs.existsSync('art/baukasten2/out/meta.json')?fs.readFileSync('art/baukasten2/out/meta.json','utf8'):'null')+';const DACH_SRC='+JSON.stringify(emb('art/dach/out','dach'))+';const DACH_META='+(fs.existsSync('art/dach/meta.json')?fs.readFileSync('art/dach/meta.json','utf8').replace(/\s+/g,''):'{}')+';';
+return fpjs+'const WEAP_SRC='+JSON.stringify(weap)+';const ROLL_SRC='+JSON.stringify(roll)+';const MUS_B64='+JSON.stringify(mus)+';const FIGIMG_SRC='+JSON.stringify(figs)+';const KIT_SRC='+JSON.stringify(kit)+';const KIT_META='+JSON.stringify(kitMeta)+';'}
+const code=parts.map(p=>fs.readFileSync(`src/${p}.js`,'utf8'));
+const page=figjs=>fs.readFileSync('src/template.html','utf8')+'\n<script>\n(function(){\n'+[figjs,...code].join('\n')+'\n})();\n</script>\n';
+const html=page(bake()),lines=html.split('\n').length;
+fs.mkdirSync('dist',{recursive:true});
+if(process.env.KARTE){fs.writeFileSync('dist/test-karte2.html','<!doctype html><html><head><meta charset=utf8></head><body>'+html+'</body></html>');console.log('Probe gebaut: dist/test-karte2.html mit',KARTE);process.exit(0)}
+fs.writeFileSync('dist/the-block.html',html);
+const wrapped=`<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body>${html}</body></html>`;
+fs.writeFileSync('dist/test.html',wrapped);
+/* Web-Fassung */
+fs.rmSync('dist/web',{recursive:true,force:true});WEB=true;const web=page(bake());fs.writeFileSync('dist/web/index.html',web);
+let wsz=0,wn=0;const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=d+'/'+f.name;if(f.isDirectory())walk(p);else{wsz+=fs.statSync(p).size;wn++}}};walk('dist/web');
+fs.writeFileSync('dist/web/test.html',wrapped.replace(html,()=>web));
+console.log('built',(html.length/1024|0)+'KB',lines+' lines','| web: index',(web.length/1024|0)+'KB,',wn,'Dateien,',(wsz/1024|0)+'KB');

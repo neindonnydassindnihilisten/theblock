@@ -1,0 +1,27 @@
+{
+ "refs": [
+  "https://v3b.fal.media/files/b/0ab1f85f/0E8fECjM7uOcmoTG_S_bY_Kclvjdeq.png",
+  "https://v3b.fal.media/files/b/0ab1b313/Hz7ocftgS1GMZORpWUSqf_LchmSijm.png",
+  "https://v3b.fal.media/files/b/0ab1b313/OTuZQ5IFDMNTtndoKKPPy_QKsVFDKI.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/gUCUxOatWaptQutQKmWQo_JDA6Npcf.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/Q35La4FT8vCAUO-lzuqf8_tcbEPKkr.png",
+  "https://v3b.fal.media/files/b/0ab1d3eb/twfujEfpRiadgwMzd2Cld_Hr7rzRL9.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/U2jGleebWI8pmeZZnTbt0_hcXWYT2F.png",
+  "https://v3b.fal.media/files/b/0ab1b4f3/yUDqvZP1KtUow2S63pjQS_ETDS5gW7.png",
+  "https://v3b.fal.media/files/b/0ab1b313/8h4Fg8c5oG9Ic5h2BxD1u_pqNPhhY2.png",
+  "https://v3b.fal.media/files/b/0ab1b552/7eeMlOiqSqEbZEQA-dXrL_gElFJwvZ.png",
+  "https://v3b.fal.media/files/b/0ab1b551/iaJQ_vn_XxdaRBmyUHygI_ThtbIxHf.png",
+  "https://v3b.fal.media/files/b/0ab1b551/vEQ8HiFpDgi3ltvoXajRq_QlSirGMu.png",
+  "https://v3b.fal.media/files/b/0ab1c262/qfe4sM0y1I7u_Qwv1UXQa_w2mftv3P.png",
+  "https://v3b.fal.media/files/b/0ab1d3e2/c_TxSBF-J8g5wZDaAtCL8_GVj83Xpc.png",
+  "https://v3b.fal.media/files/b/0ab1b255/hZCTd_X_SdYV3IlQLHf-__NoPQLDUt.png",
+  "https://v3b.fal.media/files/b/0ab1b551/jpvyMO2gK49QSI7ZzgwX4_hvQ9mDja.png"
+ ],
+ "base": "All 16 images are drawn by the same artist with the same hand, pencils and paper. Image 1 is one part of a run-down Berlin tenement facade (a window) by this artist. Draw a NEW matching part for the same facade, by this same artist, exactly like image 1: the same graphite and colored-pencil strokes and hatching, the same paper, the same cracked, stained plaster in the same tone, the same straight-on front view, the same framing and scale: one window-bay wide and one storey high, filling the whole sheet, with the same amount of wall around the opening as in image 1. No people, no readable text. The part: ",
+ "parts": {
+  "tuer": "an old wooden double entrance door with a transom window above, scratched paint, a dented handle, a doorbell panel, a few scribbled tags on the wall.",
+  "fallrohr": "a plain piece of the same wall with no opening, only crumbling plaster with bricks showing through, water stains, soot, and a rusty dented drainpipe running down from top to bottom.",
+  "laden": "a small ground-floor shop front: a shop window with a dusty display and a glass door, a blank empty sign board above, a few torn poster scraps and scribbled tags.",
+  "balkon": "a tall window door with a small rusty wrought-iron balcony in front of it, a few dead plants in a pot on the balcony."
+ }
+}

@@ -1,0 +1,2 @@
+{"best":{"x":117,"y":160},"n":29,"imgs":["npc_bboy_a","npc_bboy_b","npc_bboy_c","npc_flygirl_a","npc_flygirl_b","npc_anzug_a","npc_anzug_b","npc_oma_a","npc_oma_b","npc_jogger","npc_hund","npc_skater","npc_bboy_e","npc_flygirl_e","npc_hund_e","npc_oma_e","npc_kings_1","npc_dogs_1","npc_bombers_1","npc_crew_1","npc_kings_2","npc_dogs_2","npc_bombers_2","npc_crew_2","npc_boss_kings","npc_boss_dogs","npc_boss_bombers","npc_cop_1","npc_cop_2"]}
+no errors
