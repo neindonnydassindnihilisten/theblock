@@ -1040,8 +1040,8 @@
   },
   {
    "id": "Q-WA10",
-   "quelle": "Entscheidung 13.11., 10:51; kartenregeln.md A27; viertel.md (Werk)",
-   "inhalt": "Mauer am Werk geschlossen, keine Tore; die Welt zeichnet die Mauern der Karte mit Kollision",
+   "quelle": "Entscheidungen 13.11., 10:51, 11:11, 11:22; kartenregeln.md A27; viertel.md (Werk); Plan art/welt/pruef/plan-mauer-werk.png",
+   "inhalt": "Mauer um das ganze Werk-Gelände geschlossen, ein großes Tor in der Mitte der Straßenseite als einziger Eingang (ersetzt „keine Tore“ von 10:51); die Welt zeichnet die Mauern der Karte mit Kollision",
    "wohin": "Kartenrunde 2 (Entwurf 14), danach Welt liest die Karte",
    "systeme": [
     "weltaufbau"

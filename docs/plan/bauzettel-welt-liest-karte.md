@@ -1,6 +1,6 @@
-# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – wartet auf Okay
+# THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – Okay 12:27; Lieferung 1 gebaut (Ergebnis Abschnitt 9), Lieferung 2 wartet auf Kartenrunde 2
 
-Anlass: Systemcheck (`systemcheck.md`), Auftrag 10:51 („doc nachziehen, dann schreiben“). **Nichts davon ist gebaut.**
+Anlass: Systemcheck (`systemcheck.md`), Auftrag 10:51 („doc nachziehen, dann schreiben“). Okay 13.11., 12:27: „Einverstanden mit allem“.
 Vorher nachgesehen (alle Zahlen aus Karte 2, Entwurf 13, heute gelesen): Felder der Karte, Linien der Straßen gegen die Felder gemessen, Werk, Objekte, Stationen, Sonderbauten. Quellen-Check „weltaufbau“ besteht; offen dort: Q-WA6, Q-WA7, Q-WA10.
 
 ## 1. Ziel
@@ -69,3 +69,27 @@ Zu bauen: Generator-Regel für eine geschlossene Mauer, Prüfregel A27 neu, Kart
 
 ## 8. Ablauf
 Okay → Lieferung 1 bauen → eine Spieldatei an dich → dein Blick → (Antworten zur Mauer → Kartenrunde 2 als Entwurf 14 →) Lieferung 2 → eine Spieldatei.
+
+## 9. Ergebnis Lieferung 1 (13.11., 12:55; Messwerte aus dem Sammellauf mit der gelieferten Datei)
+**Gebaut:** `tools/welt_boden.py` (neu: Bodenkarte, Flächen, Markierungen), `tools/welt_bau.py` (Wächter, eine Quelle, Name der Karte), `tools/welt_motor.html` (Boden und Bordstein aus der Bodenkarte, Markierungen, Bodenart als eine Abfrage), Tests `welt-strassen`, `welt-boden`, Sammellauf `tools/welt_tests.sh`.
+
+| Nr. | Stand | Was es ist |
+|---|---|---|
+| 1.1 | erfüllt, **anders als geplant** | Statt eines viermal feineren Feldrasters (75 cm) speichert die Bodenkarte je 1,5 m den **Abstand zur Fahrbahnkante und zur Gehwegkante** (2 Punkte je Feld, 1.536 × 1.536, 179 KB). Der Bildschirm rechnet daraus die Kante für jeden Bildpunkt – glatt bei jeder Auflösung, und viermal kleiner als geplant. Bordstein 21 cm mit Fuge, Rinne auf der Fahrbahn. 116 Treppenfelder am Rand durch den Nachbarn ersetzt; 574 Brückenfelder unter hohen Brücken bekommen den Boden darunter |
+| 1.2 | erfüllt | Eine Abfrage `typ()` für Bild, Passanten und Messungen; Kollision und Höhe nehmen weiter das Feld (`feldtyp()`), damit man auf Brücken laufen kann |
+| 1.3 | erfüllt bis auf eine **Abweichung** | 2.551 Linien (Mittel-, Fahrstreifen- und Randlinien nach Straßenklasse), 611 Zebrastreifen, 90 Fußgängerfurten mit Haltelinie, an Kreuzungen und Übergängen unterbrochen, auf Brücken mit der Fahrbahn. **Abweichung:** Wohnstraßen und Gassen haben keine Mittellinie (so in deutschen Wohnstraßen üblich) – der Bauzettel sagte „auf Straßen mit Gegenverkehr“. Frage an den Projektinhaber |
+| 1.4 | erfüllt | 20 Parkplätze und 7 Höfe (Parkplatz, Tankstelle, Autohändler) als Asphalt mit Stellplatzlinien; Markt gepflastert; 4 Bolzplätze (Grand) und 4 Basketballplätze, Platz der Korbfreunde, Skaterplatz (Asphalt) mit Linien; Beete. Park, Wege, Kesselhaus-Zufahrt standen schon in den Feldern und bleiben |
+| 1.5 | erfüllt | Karte, Spurnetz, Belegung aus einem Ordner (Standard `art/karte2/`); die Kopfzeile nennt die Karte: „der-block-v82-entwurf13 (gesperrt)“ |
+| 1.6 | erfüllt | Wächter: 35 Felder, 16 gelesen, 19 mit Grund nicht. Probe mit einem erfundenen Feld: Bau bricht ab (Rückgabewert 1) |
+
+| Messlatte | Ergebnis |
+|---|---|
+| F1 | ✔ erfundenes Feld → Abbruch |
+| F2 | Standbilder vorher/nachher an fünf schrägen Straßen: `art/welt/pruef/lieferung1-strassen-auge.jpg`, `…-oben.jpg` – **dein Blick** |
+| F3 | ✔ 99,8 % von 2.518 Auto-Positionen auf Fahrbahn (4 Stellen, je 45 s). Die 5 daneben stehen an der Schrägen-Brücke auf dem Deck über Gehweg und Wasser |
+| F4 | ✔ 0 von 4.679 Passanten-Proben auf Fahrbahn, 0 im Haus |
+| F5 | ✔ 123.793 Fahrbahn-, Gehweg- und Brückenfelder frei (0 zu); beide Autoläufe kommen an, in beiden Tests (Rohbau 62 s und 73 s, Welt 58 s und 67 s) |
+| F8 | ✔ Spieldatei 6,73 MB (+0,47 MB); Rohbau und Welt laden ohne Fehler |
+| F9 | ✔ Sammellauf `tools/welt_tests.sh`: 9 von 9 Tests ok (Rückgabewert 0, etwa 18 Minuten ohne Grafikkarte) |
+
+**Grenzen (bekannt, nicht behoben):** Kreuzungsecken sind eckig (keine Rundung); Wasser- und Uferkanten und Plätze fern der Straßen bleiben im 3-m-Raster; Linien der Sportplätze sind dünn. Dreiecke der Welt: 101.700 → 234.800 (vermutlich die Markierungen; nicht zerlegt) – hier ohne Grafikkarte gleich schnell, auf deinem Rechner **nicht geprüft**.

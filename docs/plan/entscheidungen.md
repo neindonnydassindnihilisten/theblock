@@ -772,7 +772,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 - **Mauer am Werk:** „mauer muss zu, kesselhaus hat eigenes ehemaliges industriegebiet, da gibts keine Tore.“ Ersetzt die Regel „Mauerreste mit Lücken als Schleichwege“ für das Werk. Nachgesehen: Die 9 Mauerstücke der Karte stehen verstreut im Werk-Viertel und bilden keine Grenze. Braucht eine Kartenrunde (Entwurf 14). **Offen (gefragt):** Mauer um das ganze Werk-Viertel oder um das Grundstück; wie man hineinkommt.
 - **Kanaltal im Norden:** „Kann erstmal bleiben.“
 - **Überblick vor dem Weiterbauen:** „Bevor wir anfangen alte System in die neue freshe Map einzubauen … wäre es wichtig, alles nochmal nachzuvollziehen … wäre schade wenn wir jetzt zu schnell weitergehen und uns Probleme bauen.“ → `systeme.md`: zwei Spiele ohne gemeinsamen Code; kein altes System lässt sich als Code einsetzen; neu und gemessen ist nur der Verkehr (ferne Stufe); es fehlt das Fundament (fester Spielschritt, Grundbausteine). Vorschlag für die Reihenfolge in Abschnitt 6 dort – **nicht beschlossen**.
-- Berichtigungen zum Systemcheck: Bolzplätze stehen nur als drei Orts-Punkte in der Karte, nicht als Fläche. Unter den 11 Sonderbauten ist keine Schule (Rathaus, Polizeiwache, Klinik, Tankstelle, Club, vier Supermärkte, Autohändler, Fitnessstudio); der Bahnhof ist ein benanntes Haus, kein Sonderbau.
+- Berichtigungen zum Systemcheck: ~~Bolzplätze stehen nur als drei Orts-Punkte in der Karte, nicht als Fläche.~~ **Selbst falsch, berichtigt 13.11., 12:55:** Die Karte hat 4 Bolzplätze, 4 Basketballplätze, den Platz der Korbfreunde und einen Skaterplatz als Rechtecke (`orte`), dazu den Bolzplatz noch einmal in `vec.feld`. Nachgesehen in den Kartendaten, nicht im Bild (F19). Unter den 11 Sonderbauten ist keine Schule (Rathaus, Polizeiwache, Klinik, Tankstelle, Club, vier Supermärkte, Autohändler, Fitnessstudio); der Bahnhof ist ein benanntes Haus, kein Sonderbau.
 
 ## 13.11., 11:11 – Alt von Neu trennen; Mauer und Tor
 
@@ -815,3 +815,10 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 ## 13.11., 12:22 – Dev-Buch, Ausgabe 1
 
 - Erste Ausgabe gebaut: 28 Seiten, 14 Kapitel plus Vorwort, Zeitleiste, Zahlen und Logbuch, 25 Bildblöcke aus Prüfbildern, Plänen und Stilvorlagen. Rückblick 6. bis 13.11. aus der alten Projektübersicht, der Entscheidungsliste, dem Karten-Logbuch und der Fehlerliste. Ablauf und Pflicht zum Nachziehen: Arbeitsregeln, Nachtrag 12:15.
+
+## 13.11., 12:27 – Okay für den Bauzettel „Die Welt liest die ganze Karte“; Ergebnis Lieferung 1 (12:56)
+
+- „Einverstanden mit allem, Buch bereden wir später.“ → Lieferung 1 gebaut, Mauer als Plan vorgelegt, Dev-Buch nur im Logbuch nachgezogen.
+- **Ergebnis Lieferung 1:** `bauzettel-welt-liest-karte.md`, Abschnitt 9. Zwei Abweichungen vom Bauzettel: (1) die Bodenkarte speichert je 1,5 m den Abstand zu den Kanten statt eines 75-cm-Rasters (glatter, kleiner); (2) **Wohnstraßen und Gassen ohne Mittellinie – Frage an den Projektinhaber**.
+- Dabei aufgenommen: alle Sportplätze der Karte (4 Bolz-, 4 Basketballplätze, Platz der Korbfreunde, Skaterplatz). Meine Berichtigung von 10:51 („Bolzplätze nur als Punkte“) war falsch.
+- **Mauer am Werk, Plan** (`art/welt/pruef/plan-mauer-werk.png`, Werkzeug `tools/plan_mauer.py`): geschlossene Mauer 0,5 Feld innerhalb der Gehwegkante, rund 1.400 m; ein Tor, 12 m breit, an der Stelle des heutigen Tors in der Flucht der Grenzstraße (die genaue Mitte der Straßenseite liegt rund 13 m weiter westlich); Nordseite gerade vor dem Bahndamm, weil der Damm Lücken hat; die 9 Mauerreste bleiben innen als Ruinen. **Wartet auf Okay**, dann Kartenrunde 2 (Entwurf 14).

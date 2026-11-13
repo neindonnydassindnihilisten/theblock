@@ -272,3 +272,9 @@ Hier steht fortlaufend, was seit der ersten Ausgabe passiert ist.
 | 13.11., 11:55 | Neue Regel: Vor jedem Gamedesign werden die Ideen von damals einzeln durchgegangen. |
 | 13.11., 12:14 | Leitfaden entschieden: Kern neu gefasst; Sammel-Tonträger kommen als Collectibles wieder; „Elemente selbst malen“ bleibt als Idee. |
 | 13.11., 12:15 | Auftrag: Dev-Buch anfangen, rückblickend schreiben, immer aktualisieren. Ausgabe 1 entsteht. |
+| 13.11., 12:27 | Okay für den Bauzettel „Die Welt liest die ganze Karte“. Über das Buch reden wir später. |
+| 13.11., 12:56 | Lieferung 1 der Welt gebaut: Straßenkanten aus den Linien der Karte statt aus 3-m-Feldern, Bordstein, Markierungen, 611 Zebrastreifen, Parkplätze und Sportplätze. Ein Wächter bricht den Bau ab, wenn die Karte ein Feld hat, das die Welt nicht kennt. Mauer um das Werk als Plan vorgelegt. |
+
+@bild art/welt/pruef/lieferung1-strassen-auswahl.jpg | Zwei der fünf schrägen Straßen, links vorher (Kanten aus 3-m-Feldern), rechts nachher (Kanten aus den Linien der Karte, mit Markierung).
+
+@bild art/welt/pruef/plan-mauer-werk.png | Vorschlag: eine geschlossene Mauer um das alte Werk-Gelände, ein großes Tor an der Feldstraße. Noch nicht in der Karte.

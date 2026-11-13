@@ -1,4 +1,4 @@
-# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:05; nachgeführt 11:45 nach der Trennung)
+# THE BLOCK – Überblick aller Systeme: was neu ist, was alt (Fassung 1, 13.11.2026, 11:05; nachgeführt 11:45 nach der Trennung und 12:55 nach Lieferung 1 der Welt)
 
 > **Seit 13.11., 11:45 sind Alt und Neu getrennt.** Alles, was hier **ALT** heißt, liegt eingefroren im Ordner `alt/` (Pfade wie `src/40-world` meinen jetzt `alt/src/40-world.js`). Die Spielideen daraus stehen in `erfahrungen.md`, die Preise in `daten/preise.json`. Aus `alt/` wird kein Code übernommen.
 
@@ -43,7 +43,7 @@ Es wurde **nichts gebaut**, nur nachgesehen. Geprüft: alle 40 Module des alten 
 | Karte 2, Entwurf 13 | **NEU ✔** gesperrt | `presets/der-block-v82-entwurf13` | 768 × 768 Felder zu 3 m, 1.296 Häuser, 35 Felder |
 | Generator, Prüfer (48 Regeln), Editor, Presets | **NEU ✔** | `tools/stadtgen.py`, `stadt_pruef.py`, `kartenedit.py`, `preset.py` | Macken: `systemcheck.md` S11 |
 | Spurnetz: Spuren, Bögen, Vorfahrt, Ampelphasen, Übergänge, Haltestellen | **NEU ✔** | `art/karte2/spurnetz.json` | der Verkehr fährt darauf |
-| Für Systeme vorbereitet, von nichts gelesen | **NEU ◐** | 67 Orte als Flächen, 45 Orte mit Art (Bäckerei, Currywurst, Bolzplatz, Basketball, Kampfschule …), 20 Parkplätze, 6 Grundstücke, 11 Sonderbauten, Hafen-Anlagen; je Haus: Wohnungen, Bewohner, Crew, kaufbar, Laden (90 Häuser) | wartet auf Welt und Systeme |
+| Für Systeme vorbereitet, von nichts gelesen (seit 13.11. liest die Welt davon Parkplätze, Sportplätze, Markt, Beete) | **NEU ◐** | 67 Orte als Flächen, 45 Orte mit Art (Bäckerei, Currywurst, Bolzplatz, Basketball, Kampfschule …), 20 Parkplätze, 6 Grundstücke, 11 Sonderbauten, Hafen-Anlagen; je Haus: Wohnungen, Bewohner, Crew, kaufbar, Laden (90 Häuser) | wartet auf Welt und Systeme |
 | Aus dem alten Spiel mitgeführt | **ALT** in neuer Karte | 64 Objekte im Format des alten Spiels: 25 Laden-Marker in 11 alten Ladenarten (Bude, Waffen, Lack, Presse …), 25 Bushaltestellen, 14 Telefone | Lage brauchbar; die Ladenarten sind die des alten Spiels und für 1996 neu zu entscheiden |
 | Fehlt in der Karte | **–** | Bäume, Hecken, Zäune, Hofmöbel; geschlossene Mauer am Werk; Dachform; Art und Besitzer der Orte; Läden für 1996 | braucht Regeln und deine Entscheidungen |
 | Karte 1 (512 × 512), alte Stadt-Generatoren (Kiez, Beton City), Level-Editor | **ALT** | `art/block`, `src/10-level`, `12-kiez`, `90-editor` | bleibt beim alten Spiel |
@@ -51,7 +51,7 @@ Es wurde **nichts gebaut**, nur nachgesehen. Geprüft: alle 40 Module des alten 
 ### Schicht 3 – Motor
 | System | Stand | Wo | Bemerkung |
 |---|---|---|---|
-| Welt aus der Karte: Gelände mit Höhe, Häuser als Körper, Brücken, Durchfahrten, Hochbahn-Trasse, zwei Ebenen | **NEU ✔** (1a, 1b abgenommen) | `tools/welt_bau.py`, `tools/welt_motor.html` | liest 12 von 35 Feldern der Karte |
+| Welt aus der Karte: Gelände mit Höhe, Häuser als Körper, Brücken, Durchfahrten, Hochbahn-Trasse, zwei Ebenen | **NEU ✔** (1a, 1b abgenommen) | `tools/welt_bau.py`, `tools/welt_boden.py`, `tools/welt_motor.html` | seit Lieferung 1 (13.11.): liest 16 von 35 Feldern, 19 mit Grund nicht (Wächter bricht bei unbekanntem Feld ab); Boden aus den Straßenlinien statt aus Feldern, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; Karte, Spurnetz und Belegung aus einem Ordner |
 | Kollision mit Höhe, Laufen, Springen | **NEU ✔** | Motor | Fallen mit Schaden: nicht da (es gibt noch kein Leben) |
 | Drei Kameras | **NEU ✔** | Motor | |
 | Fester Spielschritt in fester Reihenfolge | **–** | | der neue Motor rechnet mit der Bildzeit; nur der Verkehr hat einen festen Takt. Das alte Spiel hatte ihn (1/60 s) |

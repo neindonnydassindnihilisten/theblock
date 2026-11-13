@@ -13,9 +13,37 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 import editor_teile as ET
 import glieder as GL
 
-KARTE = os.environ.get('KARTE', 'presets/der-block-v82-entwurf13/karte/block.json')
-M = 3.0
+# Eine Quelle (Lieferung 1, Punkt 1.5): Karte, Spurnetz und Belegung kommen aus demselben Ordner. Standard: die Arbeitskarte art/karte2.
+KARTE = os.environ.get('KARTE', 'art/karte2/block.json'); ORDNER = os.path.dirname(KARTE)
 B = json.load(open(KARTE)); W, H = B['w'], B['h']
+M = float(B['massstab'])
+if M != 3.0: sys.exit('Maßstab der Karte ist %s m je Feld – das Welt-Werkzeug rechnet mit 3 m' % M)
+# Wächter (1.6): jedes Feld der Karte ist hier entweder gelesen oder mit Grund ausgelassen. Ein neues Feld bricht den Bau ab,
+# damit nie wieder still etwas in der Karte steht, das die Welt nicht zeigt (Befund Systemcheck 13.11.: 12 von 35 gelesen).
+FELDER_GELESEN = {
+    'w': 'Breite', 'h': 'Höhe', 'massstab': 'Meter je Feld', 'name': 'Name des Stadtteils (Kopfzeile)', 't': 'Bodenart je Feld',
+    'gelaende': 'Höhe', 'haus': 'Häuser (Vielecke, Höhe, Dach)', 'gebaeude': 'Gebäudedaten (Name, Viertel, Geschosse)', 'bahn': 'Fernbahn und Hochbahn',
+    'netz': 'Knoten, Kanten (Brücken, Höhen), Übergänge', 'vec': 'Straßenlinien, Markt, Bolzplatz, Wege, Park', 'viertel': 'Viertel', 'werk': 'Kesselhaus, Schornstein, Turm, Stellplatz, Beete',
+    'orte': 'Sprungpunkte und Wege der Tests', 'parkplaetze': 'Parkplätze (Boden und Markierung)', 'sonderbauten': 'Höfe der Sonderbauten (Parkplätze)'}
+FELDER_NICHT = {
+    'blockrand': 'Kennzahl des Generators (Anteil geschlossener Blockrand), keine Welt',
+    'gen': 'Name des Generators', 'own': 'leer (altes Format: Besitzer der Blöcke)', 'stree': 'leer (altes Format: Straßenbäume)', 'rail': 'leer (altes Format)',
+    'ht': 'altes Feld-Format (Hausgeschosse je Feld); die Welt nimmt die Häuser als Vielecke', 'st': 'altes Feld-Format (Hausstil je Feld)', 'pm': 'altes Feld-Format (Häuser je Feld)',
+    'sp': 'altes Feld-Format (Markierung besonderer Felder für das alte Spiel)', 'lanes': 'altes Spurformat; der Verkehr nimmt das Spurnetz (spurnetz.json)', 'spawn': 'Startpunkt des alten Spiels; die Welt startet am Bahnhof',
+    'kacheln': 'Kachel-Aufbau kommt mit dem Fundament des Motors (systeme.md, Schritt B)', 'welt': 'Anschlüsse an andere Stadtteile – erst mit dem zweiten Stadtteil',
+    'obj': 'Haltestellen, Telefone, Laden-Marker – Lieferung 2 (Körper und Namen)', 'orte2': 'Orte mit Art – Lieferung 2 (Namen)', 'ecken': 'Namen der Ecken – Lieferung 2 (Namen)',
+    'grundstuecke': 'Grundstücke und Bauplätze – Bausystem (später)', 'hafen': 'Anlagen und Lagerplätze des Hafens – beim Einkleiden des Hafens', 'wasser': 'Namen der Gewässer – Lieferung 2 (Namen); das Wasser selbst steht in t'}
+_unbekannt = sorted(set(B) - set(FELDER_GELESEN) - set(FELDER_NICHT))
+if _unbekannt: sys.exit('WÄCHTER: Die Karte hat Felder, die das Welt-Werkzeug nicht kennt: %s – lesen oder mit Grund in FELDER_NICHT eintragen' % ', '.join(_unbekannt))
+_fehlen = sorted((set(FELDER_GELESEN) | set(FELDER_NICHT)) - set(B))
+print('Wächter: %d Felder der Karte · %d gelesen · %d bewusst nicht%s' % (len(B), len(set(FELDER_GELESEN) & set(B)), len(set(FELDER_NICHT) & set(B)), (' · nicht in dieser Karte: ' + ', '.join(_fehlen)) if _fehlen else ''))
+import hashlib, glob as _glob
+_h = hashlib.sha256(open(KARTE, 'rb').read()).hexdigest()
+KARTE_NAME = 'Arbeitskarte (nicht gesperrt)'
+for _pj in sorted(_glob.glob('presets/*/preset.json')):
+    _pr = json.load(open(_pj)); _kb = os.path.join(os.path.dirname(_pj), 'karte', 'block.json')
+    if _pr.get('gesperrt') and os.path.exists(_kb) and hashlib.sha256(open(_kb, 'rb').read()).hexdigest() == _h: KARTE_NAME = os.path.basename(os.path.dirname(_pj)) + ' (gesperrt)'
+print('Karte:', KARTE, '=', KARTE_NAME)
 _t = []
 for k in range(0, len(B['t']), 2): _t += [B['t'][k]] * B['t'][k + 1]
 T = np.array(_t, np.uint8).reshape(H, W)
@@ -128,8 +156,21 @@ for k in B['netz']['kanten']:
         if not (hochm[j] and hochm[j + 1]): continue
         (x0, z0, y0), (x1, z1, y1) = pts[j], pts[j + 1]; dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; nx, nz = -dz / l * bw, dx / l * bw
         koerper([(x0 - nx, z0 - nz), (x1 - nx, z1 - nz), (x1 + nx, z1 + nz), (x0 + nx, z0 + nz)], (y0 + y1) / 2, (y0 + y1) / 2 - 0.9, 'bruecke', 'fahrbahn', 0)
-    BRUECKEN.append(dict(n=k['n'], hw=round(bw, 2), p=[[round(x, 2), round(z, 2), round(y, 2)] for x, z, y in pts], hoch=int(hochm.sum())))
+    BRUECKEN.append(dict(n=k['n'], hw=round(bw, 2), p=[[round(x, 2), round(z, 2), round(y, 2)] for x, z, y in pts], hoch=int(hochm.sum()), _hm=[p[2] - hoehe(p[0], p[1]) > 0.3 for p in pts], _id=k['id']))   # _hm ohne Aufweitung: nur wo die Platte wirklich über dem Gelände liegt
+BR_HOCH = {}
+for b in BRUECKEN:
+    BR_HOCH[b['_id']] = [(q[0] / M, q[1] / M, bool(h)) for q, h in zip(b['p'], b.pop('_hm'))]; b.pop('_id')
 PRUEF.update(durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
+
+# ---------- Bodenkarte und Markierungen aus den Linien der Karte (Lieferung 1, Punkte 1.1–1.4) ----------
+import welt_boden as WB
+_rgb, _a2, BODEN_ST, _r, _g = WB.bauen(B, BR_HOCH)
+_bb = io.BytesIO(); Image.fromarray(_rgb).save(_bb, 'PNG', optimize=True)
+BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
+MARK, MARK_ST = WB.markierungen(B, BR_HOCH)
+_fein = WB.entscheide(_r, _g, _a2); _alt = np.repeat(np.repeat(T, WB.S, 0), WB.S, 1)
+PRUEF.update(boden=dict(png_kb=len(_bb.getvalue()) // 1024, bildpunkte_anders_als_feld=int((_fein != _alt).sum()), **BODEN_ST), markierung=MARK_ST)
+print('Boden:', PRUEF['boden']); print('Markierung:', MARK_ST)
 
 # ---------- Viertel, Sprungpunkte, Weg Bahnhof -> Tor ----------
 V = B['viertel']; VN = [v['n'] for v in V['list']]; VC = np.array(V['c'], np.int8)
@@ -251,8 +292,7 @@ _st = B['werk']['stellplatz']['f']; _sx = sum(q[0] for q in _st) / 4; _sy = sum(
 AUTOS = [[round(_ax * M, 1), round(_ay * M, 1), round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 2), 3.6, 1.5, 1.44, 'Kleinwagen'], [round(_sx * M - 2, 1), round(_sy * M, 1), 3.14, 4.5, 1.7, 1.42, 'Limousine']]
 VERKEHR = {}
 if os.environ.get('KIT') or os.environ.get('VERKEHR'):
-    _ord = os.path.dirname(KARTE).replace('presets/der-block-v82-entwurf13/karte', 'art/karte2')
-    VERKEHR = dict(verkehr=dict(netz=json.load(open('art/karte2/spurnetz.json')), beleg=json.load(open('art/karte2/belegung.json')), fz=json.load(open('daten/fahrzeuge.json'))))
+    VERKEHR = dict(verkehr=dict(netz=json.load(open(os.path.join(ORDNER, 'spurnetz.json'))), beleg=json.load(open(os.path.join(ORDNER, 'belegung.json'))), fz=json.load(open('daten/fahrzeuge.json'))))
 # Welt-Kit (13.11.): wenige gezeichnete Flächen, überall wiederverwendet. Je Bauart: Bild, Abtönung. Bilder: art/welt/kit (fal, Links in urls.json).
 _FAS = dict(altbau='f_altbau', besetzt='f_altbau', hinterhaus='f_altbau', kern='f_kern', mitte='f_mitte', einfach='f_einfach', bude='f_einfach', imbiss='f_einfach', platte='f_platte',
             halle='f_halle', schuppen='f_halle', fischhalle='f_halle', werft='f_halle', bootsschuppen='f_halle', zollschuppen='f_halle', supermarkt='f_halle', kaufhalle='f_halle', tankstelle='f_halle', tankdach='w_beton',
@@ -266,8 +306,8 @@ sch = B['werk']['schornstein']; _tu = B['werk'].get('turm')
 TUERME = [[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m'], 1.5, 1.0, [176, 110, 92]]] + ([[round(_tu['x'] * M, 2), round(_tu['y'] * M, 2), _tu['h_m'], _tu['r_m'], _tu['r_m'], [168, 166, 158]]] if _tu else [])
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=dict(w=GW, h=GH, r=GR, z=[int(v) for v in GEL['z']]), haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN,
-         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
-         info=dict(karte='der-block-v82-entwurf12', stand='Rohbau 1a + 1b', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
+         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html'

@@ -99,6 +99,32 @@
     "laenge_m": 51
    }
   ],
+  "boden": {
+   "png_kb": 179,
+   "bildpunkte_anders_als_feld": 79647,
+   "stufenfelder_ersetzt": 116,
+   "stufenfelder_geprueft": 458,
+   "brueckenfelder_unter_platte": 574,
+   "flaechen": {
+    "parkplaetze": 20,
+    "hoefe_als_parkplatz": 7,
+    "markt_bp": 7344,
+    "korb_bp": 1296,
+    "korb": 5,
+    "skate_bp": 640,
+    "skate": 1,
+    "bolz_bp": 1956,
+    "bolz": 4,
+    "beete_bp": 192
+   }
+  },
+  "markierung": {
+   "linien": 2551,
+   "zebra": 611,
+   "furt": 90,
+   "haltelinien": 90,
+   "sportplaetze": 10
+  },
   "weg_bahnhof_tor_m": 881
  },
  "orte": [

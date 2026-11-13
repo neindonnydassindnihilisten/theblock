@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const f=[];
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message));
   await p.goto('file:///home/claude/theblock/dist/der-block-rohbau.html?m=1'); await p.waitForFunction('window.__fertig||window.__fehler',null,{timeout:60000}); console.log('Ladefehler', await p.evaluate('window.__fehler||null'));
-  const r = await p.evaluate(()=>{let n=0,zu=0,bsp=[];for(let j=0;j<768;j++)for(let i=0;i<768;i++){const x=(i+.5)*3,z=(j+.5)*3,t=__typ(x,z);if(t!==1&&t!==2&&t!==9)continue;n++;if(!__frei(x,z,.38)){zu++;if(bsp.length<8)bsp.push([i,j,t])}}return{n,zu,bsp}}); console.log('Felder',JSON.stringify(r));
+  const r = await p.evaluate(()=>{let n=0,zu=0,bsp=[];for(let j=0;j<768;j++)for(let i=0;i<768;i++){const x=(i+.5)*3,z=(j+.5)*3,t=(window.__feldtyp||__typ)(x,z);if(t!==1&&t!==2&&t!==9)continue;n++;if(!__frei(x,z,.38)){zu++;if(bsp.length<8)bsp.push([i,j,t])}}return{n,zu,bsp}}); console.log('Felder',JSON.stringify(r));
   // Brücken: entlang der Mittellinie frei, Bodenhöhe = Brückenhöhe, kein Sprung über 0,5 m
   console.log('Brücken', await p.evaluate(()=>JSON.stringify(window.D_bruecken||null)));
   for (const w of [0,1]) { await p.evaluate(w=>{window.__autolauf(16,w)},w); const t0=Date.now(); for(;;){ await p.waitForTimeout(3000); const o=JSON.parse(await p.evaluate(()=>JSON.stringify(window.__al))); if(o.fertig||o.haengt||Date.now()-t0>420000){console.log('Lauf',w,JSON.stringify({fertig:o.fertig,haengt:o.haengt,t:Math.round(o.t),wo:o.wo}));break} } }
