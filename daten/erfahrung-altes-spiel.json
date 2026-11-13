@@ -1,0 +1,1849 @@
+{
+ "stand": "13.11.2026",
+ "quelle": "Tabellen des alten Spiels (Fassung 82), mit tools-Skript aus alt/src herausgezogen",
+ "hinweis": "Erfahrungswerte zum Nachschlagen, NICHT maßgeblich für das neue Spiel. Einheiten sind die des alten Spiels (1 Feld = 10 m, Tempo in Feldern je Sekunde). Platzhalter-Namen (Crews, Sender, Verkäufer) waren nie abgenommen. Was davon gilt, entscheidet der Plan des jeweiligen neuen Systems.",
+ "tabellen": {
+  "GANGS": [
+   {
+    "name": "Uptown Kings",
+    "short": "Kings",
+    "color": "#0f6ae0",
+    "dark": "#0b4694",
+    "tint": "#b4d7fc",
+    "boss": "MC Beton",
+    "radio": 1,
+    "car": "kuli",
+    "tag": "KINGS"
+   },
+   {
+    "name": "Yard Dogs",
+    "short": "Dogs",
+    "color": "#0b9b4c",
+    "dark": "#07632f",
+    "tint": "#aaeec4",
+    "boss": "DJ Moos",
+    "radio": 2,
+    "car": "filz",
+    "tag": "DOGS"
+   },
+   {
+    "name": "Hafen Bombers",
+    "short": "Bombers",
+    "color": "#ff8400",
+    "dark": "#b55a00",
+    "tint": "#ffd9a2",
+    "boss": "Lady Fatcap",
+    "radio": 0,
+    "car": "leucht",
+    "tag": "BOMB"
+   },
+   {
+    "name": "Deine Crew",
+    "short": "Crew",
+    "color": "#8f2ee8",
+    "dark": "#58169f",
+    "tint": "#dcc2fb",
+    "boss": "",
+    "radio": 3,
+    "car": "crew",
+    "tag": "CREW"
+   }
+  ],
+  "ZEITUNGEN": [
+   "Betonblatt",
+   "Der Dosenbote",
+   "Hofpost",
+   "Nachtkurier",
+   "Gleis-Anzeiger",
+   "Hafenecho",
+   "Stadtteilblatt",
+   "Der Aufschrei",
+   "Wandzeitung",
+   "Abendkanne"
+  ],
+  "CARS": {
+   "klammer": {
+    "name": "Rostlaube",
+    "len": 0.88,
+    "wid": 0.46,
+    "mass": 0.7,
+    "acc": 5.4,
+    "top": 7,
+    "turn": 3.5,
+    "grip": 8,
+    "hp": 70,
+    "brake": 16,
+    "style": "small",
+    "val": 150
+   },
+   "kritz": {
+    "name": "Kiste",
+    "len": 1.06,
+    "wid": 0.52,
+    "mass": 1,
+    "acc": 7.2,
+    "top": 9.4,
+    "turn": 3.2,
+    "grip": 7.5,
+    "hp": 100,
+    "brake": 16,
+    "style": "sedan",
+    "val": 300
+   },
+   "limo": {
+    "name": "Dicker Schlitten",
+    "len": 1.46,
+    "wid": 0.56,
+    "mass": 1.5,
+    "acc": 7,
+    "top": 11.4,
+    "turn": 2.6,
+    "grip": 7,
+    "hp": 130,
+    "brake": 15,
+    "style": "limo",
+    "val": 900
+   },
+   "sport": {
+    "name": "Turbo GT",
+    "len": 1.08,
+    "wid": 0.54,
+    "mass": 0.95,
+    "acc": 15,
+    "top": 16.5,
+    "turn": 3.4,
+    "grip": 7.6,
+    "hp": 90,
+    "brake": 19,
+    "style": "sport",
+    "val": 1500,
+    "nitro": true
+   },
+   "van": {
+    "name": "Boombox Van",
+    "len": 1.26,
+    "wid": 0.6,
+    "mass": 1.6,
+    "acc": 5.6,
+    "top": 8,
+    "turn": 2.6,
+    "grip": 6.8,
+    "hp": 150,
+    "brake": 13,
+    "style": "van",
+    "val": 400
+   },
+   "taxi": {
+    "name": "Nachttaxi",
+    "len": 1.08,
+    "wid": 0.53,
+    "mass": 1.1,
+    "acc": 8.6,
+    "top": 11.2,
+    "turn": 3.1,
+    "grip": 7.5,
+    "hp": 110,
+    "brake": 16,
+    "style": "taxi",
+    "val": 350,
+    "color": "#f2c53d"
+   },
+   "bus": {
+    "name": "Linie 9",
+    "len": 2.2,
+    "wid": 0.7,
+    "mass": 3,
+    "acc": 3.4,
+    "top": 6.2,
+    "turn": 1.9,
+    "grip": 6.5,
+    "hp": 260,
+    "brake": 11,
+    "style": "bus",
+    "val": 700,
+    "color": "#f2c53d",
+    "seats": 8
+   },
+   "truck": {
+    "name": "Betonlaster",
+    "len": 2,
+    "wid": 0.7,
+    "mass": 3.4,
+    "acc": 3.2,
+    "top": 6,
+    "turn": 1.9,
+    "grip": 6.4,
+    "hp": 280,
+    "brake": 10,
+    "style": "truck",
+    "val": 800
+   },
+   "moped": {
+    "name": "Mofa",
+    "len": 0.74,
+    "wid": 0.28,
+    "mass": 0.35,
+    "acc": 10,
+    "top": 9.6,
+    "turn": 4.2,
+    "grip": 9,
+    "hp": 40,
+    "brake": 18,
+    "style": "moped",
+    "val": 120
+   },
+   "eis": {
+    "name": "Eiswagen",
+    "len": 1.24,
+    "wid": 0.6,
+    "mass": 1.4,
+    "acc": 5,
+    "top": 7,
+    "turn": 2.7,
+    "grip": 7,
+    "hp": 130,
+    "brake": 13,
+    "style": "eis",
+    "val": 500,
+    "color": "#f4a7c4"
+   },
+   "sani": {
+    "name": "Krankenwagen",
+    "len": 1.3,
+    "wid": 0.6,
+    "mass": 1.5,
+    "acc": 8.4,
+    "top": 11,
+    "turn": 2.8,
+    "grip": 7.2,
+    "hp": 150,
+    "brake": 15,
+    "style": "sani",
+    "val": 600,
+    "color": "#f2f2ee"
+   },
+   "cop": {
+    "name": "Streifenwagen",
+    "len": 1.12,
+    "wid": 0.54,
+    "mass": 1.25,
+    "acc": 6.6,
+    "top": 9.2,
+    "turn": 3.2,
+    "grip": 8,
+    "hp": 170,
+    "brake": 18,
+    "style": "cop",
+    "val": 1000,
+    "color": "#0f4fd0"
+   },
+   "panzer": {
+    "name": "Räumpanzer",
+    "len": 1.55,
+    "wid": 0.86,
+    "mass": 7,
+    "acc": 3.4,
+    "top": 5,
+    "turn": 1.8,
+    "grip": 11,
+    "hp": 900,
+    "brake": 14,
+    "style": "tank",
+    "val": 5000,
+    "color": "#b9423d",
+    "gun": true,
+    "seats": 2
+   },
+   "kuli": {
+    "name": "Kings Coupé",
+    "len": 1.14,
+    "wid": 0.54,
+    "mass": 1.1,
+    "acc": 11,
+    "top": 13.6,
+    "turn": 3.2,
+    "grip": 7.8,
+    "hp": 130,
+    "brake": 17,
+    "style": "gang",
+    "val": 800,
+    "color": "#0f6ae0",
+    "gangDark": "#0b4694",
+    "nitro": true
+   },
+   "filz": {
+    "name": "Yard Pickup",
+    "len": 1.22,
+    "wid": 0.58,
+    "mass": 1.4,
+    "acc": 8.4,
+    "top": 10.8,
+    "turn": 2.9,
+    "grip": 7.2,
+    "hp": 170,
+    "brake": 15,
+    "style": "gang",
+    "val": 800,
+    "color": "#0b9b4c",
+    "gangDark": "#07632f"
+   },
+   "leucht": {
+    "name": "Bomber Buggy",
+    "len": 0.98,
+    "wid": 0.56,
+    "mass": 0.9,
+    "acc": 12.5,
+    "top": 14.2,
+    "turn": 3.5,
+    "grip": 7.2,
+    "hp": 110,
+    "brake": 16,
+    "style": "gang",
+    "val": 800,
+    "color": "#ff8400",
+    "gangDark": "#b55a00",
+    "nitro": true
+   },
+   "crew": {
+    "name": "Crew-Schlitten",
+    "len": 1.2,
+    "wid": 0.56,
+    "mass": 1.2,
+    "acc": 12,
+    "top": 14,
+    "turn": 3.2,
+    "grip": 8,
+    "hp": 190,
+    "brake": 18,
+    "style": "gang",
+    "val": 1200,
+    "color": "#8f2ee8",
+    "gangDark": "#58169f",
+    "nitro": true
+   }
+  },
+  "GEARS": {
+   "1": {
+    "top": 0.42,
+    "acc": 1.2
+   },
+   "2": {
+    "top": 0.7,
+    "acc": 1,
+    "lug": 0.75
+   },
+   "3": {
+    "top": 1,
+    "acc": 0.95,
+    "lug": 0.5
+   },
+   "R": {
+    "top": 1,
+    "acc": 1
+   }
+  },
+  "WEAPONS": {
+   "faust": {
+    "name": "Fäuste",
+    "melee": true,
+    "dmg": 13,
+    "rate": 0.34,
+    "range": 0.75,
+    "price": 0
+   },
+   "flasche": {
+    "name": "Pfandflasche",
+    "thrown": "flasche",
+    "dmg": 26,
+    "rate": 0.55,
+    "reach": 6.5,
+    "price": 0
+   },
+   "gitarre": {
+    "name": "Gitarre",
+    "melee": true,
+    "dmg": 16,
+    "rate": 0.6,
+    "range": 1.05,
+    "price": 0,
+    "busk": true
+   },
+   "pistole": {
+    "name": "Knarre",
+    "dmg": 15,
+    "rate": 0.3,
+    "spread": 0.04,
+    "speed": 26,
+    "ammo": 48,
+    "snd": "shot",
+    "price": 400,
+    "life": 0.6
+   },
+   "mp": {
+    "name": "Maschinenpistole",
+    "dmg": 8,
+    "rate": 0.085,
+    "spread": 0.11,
+    "speed": 28,
+    "ammo": 160,
+    "snd": "mp",
+    "price": 1800,
+    "life": 0.5
+   },
+   "flinte": {
+    "name": "Schrotflinte",
+    "dmg": 10,
+    "rate": 0.85,
+    "spread": 0.3,
+    "speed": 22,
+    "ammo": 24,
+    "pellets": 7,
+    "snd": "flinte",
+    "price": 2400,
+    "life": 0.34,
+    "col": "#d6339a"
+   },
+   "flamme": {
+    "name": "Flammenwerfer",
+    "dmg": 4,
+    "rate": 0.05,
+    "spread": 0.2,
+    "speed": 9,
+    "ammo": 220,
+    "flame": true,
+    "snd": "flamme",
+    "price": 4500,
+    "life": 0.5
+   },
+   "rakete": {
+    "name": "Raketenwerfer",
+    "dmg": 0,
+    "rate": 1.1,
+    "spread": 0,
+    "speed": 15,
+    "ammo": 8,
+    "rocket": true,
+    "snd": "rakete",
+    "price": 9000,
+    "life": 2.2
+   },
+   "tinte": {
+    "name": "Molli",
+    "rate": 0.7,
+    "ammo": 8,
+    "thrown": "tinte",
+    "price": 900
+   },
+   "granate": {
+    "name": "Granate",
+    "rate": 0.7,
+    "ammo": 8,
+    "thrown": "granate",
+    "price": 1500
+   },
+   "blitz": {
+    "name": "Elektroschocker",
+    "dmg": 30,
+    "rate": 0.42,
+    "ammo": 40,
+    "bolt": true,
+    "snd": "blitz",
+    "price": 9000
+   },
+   "revolver": {
+    "name": "Revolver",
+    "dmg": 30,
+    "rate": 0.6,
+    "spread": 0.025,
+    "speed": 30,
+    "ammo": 30,
+    "snd": "flinte",
+    "price": 700,
+    "life": 0.6
+   },
+   "kalasch": {
+    "name": "Kalaschnikow",
+    "dmg": 14,
+    "rate": 0.11,
+    "spread": 0.07,
+    "speed": 32,
+    "ammo": 150,
+    "snd": "mp",
+    "price": 4500,
+    "life": 0.6
+   },
+   "sniper": {
+    "name": "Scharfschützengewehr",
+    "dmg": 80,
+    "rate": 1.4,
+    "spread": 0,
+    "speed": 46,
+    "ammo": 15,
+    "snd": "flinte",
+    "price": 6000,
+    "life": 0.85
+   },
+   "abgesaegt": {
+    "name": "Abgesägte",
+    "dmg": 11,
+    "rate": 0.55,
+    "spread": 0.48,
+    "speed": 20,
+    "ammo": 24,
+    "pellets": 9,
+    "snd": "flinte",
+    "price": 1600,
+    "life": 0.22,
+    "col": "#d6339a"
+   },
+   "baseball": {
+    "name": "Baseballschläger",
+    "melee": true,
+    "dmg": 24,
+    "rate": 0.55,
+    "range": 1.05,
+    "price": 150,
+    "knock": 4
+   },
+   "messer": {
+    "name": "Messer",
+    "melee": true,
+    "dmg": 20,
+    "rate": 0.24,
+    "range": 0.8,
+    "price": 200
+   },
+   "schlagring": {
+    "name": "Schlagring",
+    "melee": true,
+    "dmg": 18,
+    "rate": 0.28,
+    "range": 0.78,
+    "price": 120
+   },
+   "machete": {
+    "name": "Machete",
+    "melee": true,
+    "dmg": 30,
+    "rate": 0.5,
+    "range": 1,
+    "price": 450
+   }
+  },
+  "WEAPON_ORDER": [
+   "faust",
+   "flasche",
+   "gitarre",
+   "pistole",
+   "mp",
+   "flinte",
+   "flamme",
+   "rakete",
+   "tinte",
+   "granate",
+   "blitz",
+   "revolver",
+   "kalasch",
+   "sniper",
+   "abgesaegt",
+   "baseball",
+   "messer",
+   "schlagring",
+   "machete"
+  ],
+  "WARE": {
+   "schnee": {
+    "name": "Schnee",
+    "say": "Line Schnee",
+    "col": "#f4f4f0",
+    "how": "ziehen",
+    "unit": "Gramm",
+    "info": "schneller, mehr Puste, härtere Schläge",
+    "buff": {
+     "spd": 1.22,
+     "stam": 2.2,
+     "punch": 1.25,
+     "dur": 60,
+     "fx": "contrast(1.18) saturate(1.25) brightness(1.04)",
+     "zoom": 1
+    },
+    "crash": {
+     "spd": 0.85,
+     "stam": 0.6,
+     "dmgIn": 1.1,
+     "dur": 40
+    }
+   },
+   "mj": {
+    "name": "MJ",
+    "say": "MJ",
+    "col": "#5f8f3a",
+    "how": "joint",
+    "unit": "Gramm",
+    "info": "ruhig, steckt mehr ein, heilt langsam, etwas träge",
+    "buff": {
+     "regen": 0.35,
+     "dmgIn": 0.88,
+     "spd": 0.92,
+     "dur": 90,
+     "fx": "saturate(1.3) sepia(.12) blur(.4px)",
+     "vign": 0.35
+    },
+    "crash": {
+     "stam": 0.8,
+     "dur": 30
+    }
+   },
+   "schoki": {
+    "name": "Schoki",
+    "say": "Schoki",
+    "col": "#5a3a22",
+    "how": "joint",
+    "unit": "Gramm",
+    "info": "wie MJ, schwerer und länger",
+    "buff": {
+     "regen": 0.3,
+     "dmgIn": 0.84,
+     "spd": 0.86,
+     "dur": 110,
+     "fx": "sepia(.28) saturate(.95) blur(.55px)",
+     "vign": 0.45
+    },
+    "crash": {
+     "stam": 0.75,
+     "spd": 0.9,
+     "dur": 40
+    }
+   },
+   "teile": {
+    "name": "Teile",
+    "say": "ein Teil",
+    "col": "#f0a6c8",
+    "how": "pille",
+    "unit": "Pille",
+    "info": "Puste ohne Ende, Farben pumpen, danach Durchhänger",
+    "buff": {
+     "stam": 3,
+     "spd": 1.1,
+     "punch": 1.1,
+     "dur": 120,
+     "pulse": 1
+    },
+    "crash": {
+     "dmgIn": 1.15,
+     "spd": 0.9,
+     "dur": 60
+    }
+   },
+   "pep": {
+    "name": "Pep",
+    "say": "Pep",
+    "col": "#efe6c4",
+    "how": "ziehen",
+    "unit": "Gramm",
+    "info": "sehr schnell, zappelig, harter Absturz",
+    "buff": {
+     "spd": 1.32,
+     "stam": 3,
+     "dur": 90,
+     "fx": "contrast(1.25) saturate(1.1)",
+     "jit": 1
+    },
+    "crash": {
+     "spd": 0.75,
+     "stam": 0.5,
+     "dur": 50
+    }
+   },
+   "pappe": {
+    "name": "Pappe",
+    "say": "eine Pappe",
+    "col": "#e0559b",
+    "how": "zunge",
+    "unit": "Trip",
+    "info": "langer Trip, die Stadt verbiegt sich",
+    "buff": {
+     "regen": 0.15,
+     "dur": 150,
+     "trip": 1,
+     "wob": 1
+    },
+    "crash": null
+   },
+   "h": {
+    "name": "H",
+    "say": "H vom Blech",
+    "col": "#8a6a42",
+    "how": "folie",
+    "unit": "Gramm",
+    "info": "spürt kaum Schmerz, heilt, sehr langsam; danach Entzug",
+    "buff": {
+     "dmgIn": 0.5,
+     "regen": 0.5,
+     "spd": 0.72,
+     "dur": 80,
+     "fx": "saturate(.55) brightness(.92) blur(.6px)",
+     "vign": 0.7
+    },
+    "crash": {
+     "dmgIn": 1.3,
+     "spd": 0.8,
+     "stam": 0.6,
+     "dur": 90
+    }
+   },
+   "snief": {
+    "name": "Snief Snaf",
+    "say": "bissle Snief Snaf",
+    "col": "#bfe0f4",
+    "how": "ziehen",
+    "unit": "Briefchen",
+    "info": "schneller, mehr Puste",
+    "buff": {
+     "spd": 1.28,
+     "stam": 2,
+     "dur": 45,
+     "fx": "contrast(1.15) saturate(1.3)",
+     "zoom": 0.6
+    },
+    "crash": {
+     "spd": 0.85,
+     "stam": 0.6,
+     "dur": 25
+    }
+   },
+   "kruste": {
+    "name": "Engelskruste",
+    "say": "Engelskruste",
+    "col": "#ef8a17",
+    "how": "essen",
+    "unit": "Brocken",
+    "info": "Fäuste wie Hämmer, frisst aber Leben",
+    "buff": {
+     "punch": 2.2,
+     "spd": 1.15,
+     "regen": -0.4,
+     "dur": 35,
+     "fx": "sepia(.35) saturate(1.8) hue-rotate(-20deg)",
+     "jit": 0.4
+    },
+    "crash": {
+     "spd": 0.8,
+     "dmgIn": 1.2,
+     "dur": 30
+    }
+   }
+  },
+  "KONSUM": {
+   "ziehen": [
+    "line",
+    "line",
+    "*schnief*"
+   ],
+   "pille": [
+    "pille",
+    "pille_b",
+    "*schluck*"
+   ],
+   "zunge": [
+    "pappe",
+    "pappe_b",
+    "*auf die Zunge*"
+   ],
+   "folie": [
+    "folie",
+    "folie_b",
+    "*zieht vom Blech*"
+   ],
+   "essen": [
+    "kruste",
+    "kruste_b",
+    "*knirsch*"
+   ]
+  },
+  "IMMO": {
+   "wohnung": {
+    "name": "Wohnung",
+    "price": 2500,
+    "rent": 30,
+    "w": 9
+   },
+   "imbiss": {
+    "name": "Imbiss",
+    "price": 6000,
+    "rent": 90,
+    "w": 5,
+    "rob": [
+     500,
+     1500
+    ]
+   },
+   "waschsalon": {
+    "name": "Waschsalon",
+    "price": 9000,
+    "rent": 140,
+    "w": 4,
+    "rob": [
+     800,
+     2000
+    ]
+   },
+   "labor": {
+    "name": "Labor",
+    "price": 12000,
+    "rent": 0,
+    "w": 4,
+    "cap": 12,
+    "max": 1
+   },
+   "villa": {
+    "name": "Villa",
+    "price": 20000,
+    "rent": 220,
+    "w": 0,
+    "min": 3
+   }
+  },
+  "FUNDREGEL": {
+   "tape": {
+    "open": [
+     "hof",
+     "ecke"
+    ],
+    "p": 0.2,
+    "near": "kopier"
+   },
+   "platte": {
+    "open": [
+     "ecke",
+     "halle"
+    ],
+    "p": 0.3,
+    "near": "kopier"
+   },
+   "cd": {
+    "open": [
+     "ecke",
+     "halle"
+    ],
+    "p": 0.3,
+    "near": "kopier"
+   },
+   "armor": {
+    "open": [
+     "zaun",
+     "hof"
+    ],
+    "p": 0.4,
+    "hide": [
+     "sofa",
+     "matratze",
+     "muell",
+     "saecke",
+     "palette"
+    ]
+   },
+   "heal": {
+    "open": [
+     "hof"
+    ],
+    "p": 0.4,
+    "near": "klinik"
+   },
+   "geld": {
+    "open": [
+     "ecke"
+    ],
+    "p": 0.3,
+    "hide": [
+     "container",
+     "tonne",
+     "bin",
+     "muell",
+     "saecke"
+    ]
+   },
+   "_waffe": {
+    "open": [
+     "crew",
+     "halle",
+     "ecke"
+    ],
+    "p": 0.6,
+    "hide": [
+     "container",
+     "palette",
+     "reifen",
+     "muell"
+    ]
+   },
+   "dose": {
+    "open": [
+     "hof",
+     "ecke"
+    ],
+    "p": 0.5
+   },
+   "zucker": {
+    "open": [
+     "hof"
+    ],
+    "p": 0.3,
+    "hide": [
+     "tonne",
+     "bin",
+     "saecke"
+    ],
+    "near": "bude"
+   },
+   "rausch": {
+    "open": [
+     "park",
+     "ufer",
+     "hof"
+    ],
+    "p": 0.4
+   },
+   "zettel": {
+    "open": [
+     "hof"
+    ],
+    "p": 0.3,
+    "hide": [
+     "tonne",
+     "bin"
+    ],
+    "near": "wache"
+   },
+   "leben": {
+    "open": [
+     "ufer",
+     "park"
+    ],
+    "p": 1,
+    "hide": []
+   },
+   "flasche": {
+    "pfand": [
+     "sitz",
+     "kiosk",
+     "hof",
+     "muell"
+    ]
+   }
+  },
+  "HEIST": {
+   "bank": {
+    "name": "Bank",
+    "where": "Innenstadt",
+    "cost": 8000,
+    "loot": 28000,
+    "ruf": 70,
+    "cd": 600,
+    "brief": "Fluchtauto mit Nitro besorgen und am Hintereingang abstellen, Tresor knacken, Beute zum Unterschlupf bringen."
+   },
+   "juwelier": {
+    "name": "Juwelier",
+    "where": "Villenviertel",
+    "cost": 1500,
+    "loot": 1400,
+    "ruf": 12,
+    "cd": 420,
+    "brief": "Werkzeug holen, beim Juwelier die Vitrinen einschlagen, bevor die Bullen kommen, Schmuck beim Hehler loswerden."
+   },
+   "transporter": {
+    "name": "Geldtransporter",
+    "where": "Uptown",
+    "cost": 4000,
+    "loot": 4600,
+    "ruf": 35,
+    "cd": 480,
+    "brief": "Den Transporter rammen oder zerschießen, bis er stehen bleibt, Hecktür sprengen, Geldsäcke schnappen, ab zum Unterschlupf."
+   }
+  },
+  "RUF_FOR": {
+   "taxi": 1,
+   "kurier": 1,
+   "deal": 1,
+   "rob": 2,
+   "block": 2,
+   "auftrag": 3,
+   "heist": 10
+  },
+  "KLASSE": [
+   {
+    "preis": 0.5,
+    "miete": 0.68,
+    "verkauf": 0.5,
+    "einn": 40,
+    "copT": 1.5,
+    "streife": 0.02,
+    "ware": 0.7,
+    "nein": 0.15,
+    "beute": 0.6,
+    "civ": 6
+   },
+   {
+    "preis": 0.85,
+    "miete": 0.95,
+    "verkauf": 0.6,
+    "einn": 60,
+    "copT": 1.15,
+    "streife": 0.04,
+    "ware": 0.95,
+    "nein": 0.22,
+    "beute": 0.9,
+    "civ": 10
+   },
+   {
+    "preis": 1.5,
+    "miete": 1.4,
+    "verkauf": 0.7,
+    "einn": 85,
+    "copT": 0.85,
+    "streife": 0.08,
+    "ware": 1.25,
+    "nein": 0.3,
+    "beute": 1.4,
+    "civ": 16
+   },
+   {
+    "preis": 2.6,
+    "miete": 2.2,
+    "verkauf": 0.8,
+    "einn": 120,
+    "copT": 0.6,
+    "streife": 0.12,
+    "ware": 1.7,
+    "nein": 0.4,
+    "beute": 2.2,
+    "civ": 28
+   }
+  ],
+  "SCHICHT": [
+   "arm",
+   "einfach",
+   "wohlhabend",
+   "reich"
+  ],
+  "VK": {
+   "china": {
+    "name": "Chinatown",
+    "cls": 1,
+    "col": "#d6402b",
+    "fills": [
+     "asia",
+     "asia",
+     "dense",
+     "hof"
+    ],
+    "st": [
+     8
+    ],
+    "hi": [
+     2,
+     4
+    ],
+    "jog": 5,
+    "gasse": 0.6,
+    "cars": {
+     "moped": 4,
+     "van": 3,
+     "kritz": 2,
+     "taxi": 2,
+     "klammer": 1
+    },
+    "civ": {
+     "oma": 2,
+     "anzug": 1,
+     "jogger": 1,
+     "bboy": 1,
+     "flygirl": 1,
+     "hund": 1,
+     "skater": 1
+    },
+    "pave": "china"
+   },
+   "altstadt": {
+    "name": "Altstadt",
+    "cls": 1,
+    "col": "#b0703a",
+    "fills": [
+     "hof",
+     "hof",
+     "dense",
+     "court",
+     "plaza"
+    ],
+    "st": [
+     3,
+     4
+    ],
+    "hi": [
+     2,
+     4
+    ],
+    "jog": 7,
+    "gasse": 0.5,
+    "merge": 0.12,
+    "cars": {
+     "kritz": 3,
+     "klammer": 3,
+     "taxi": 2,
+     "van": 1,
+     "moped": 2
+    },
+    "civ": {
+     "oma": 3,
+     "jogger": 1,
+     "bboy": 1,
+     "flygirl": 1,
+     "hund": 2,
+     "anzug": 1
+    },
+    "pave": "alt"
+   },
+   "kiez": {
+    "name": "Kiez",
+    "cls": 1,
+    "col": "#c42bd6",
+    "fills": [
+     "hof",
+     "asia",
+     "dense",
+     "plaza",
+     "lot"
+    ],
+    "st": [
+     0,
+     1,
+     2
+    ],
+    "hi": [
+     2,
+     4
+    ],
+    "jog": 5,
+    "gasse": 0.4,
+    "cars": {
+     "kritz": 3,
+     "klammer": 2,
+     "taxi": 3,
+     "moped": 3,
+     "van": 1
+    },
+    "civ": {
+     "bboy": 3,
+     "flygirl": 3,
+     "skater": 2,
+     "hund": 1,
+     "jogger": 1
+    },
+    "pave": "kiez"
+   },
+   "city": {
+    "name": "Innenstadt",
+    "cls": 2,
+    "col": "#2a78d6",
+    "fills": [
+     "tower",
+     "tower",
+     "plaza",
+     "city"
+    ],
+    "st": [
+     11,
+     11,
+     0
+    ],
+    "hi": [
+     4,
+     7
+    ],
+    "merge": 0.3,
+    "cars": {
+     "limo": 3,
+     "taxi": 4,
+     "sport": 2,
+     "kritz": 2,
+     "bus": 1,
+     "van": 1
+    },
+    "civ": {
+     "anzug": 5,
+     "jogger": 1,
+     "flygirl": 1,
+     "oma": 1,
+     "skater": 1
+    },
+    "pave": "city"
+   },
+   "villen": {
+    "name": "Villenviertel",
+    "cls": 3,
+    "col": "#3f9d4a",
+    "fills": [
+     "villa",
+     "villa",
+     "villa",
+     "park"
+    ],
+    "st": [
+     9
+    ],
+    "hi": [
+     1,
+     2
+    ],
+    "merge": 0.45,
+    "cars": {
+     "sport": 4,
+     "limo": 4,
+     "kritz": 1
+    },
+    "civ": {
+     "anzug": 3,
+     "oma": 3,
+     "jogger": 4,
+     "hund": 2
+    },
+    "pave": "villa"
+   },
+   "uptown": {
+    "name": "Uptown",
+    "cls": 2,
+    "col": "#2f6fb0",
+    "gang": 0,
+    "gp": 0.64,
+    "fills": [
+     "city",
+     "hof",
+     "court",
+     "tower",
+     "plaza"
+    ],
+    "st": [
+     0,
+     1,
+     2
+    ],
+    "hi": [
+     3,
+     5
+    ],
+    "cars": {
+     "limo": 2,
+     "sport": 2,
+     "kritz": 2,
+     "taxi": 2,
+     "klammer": 1
+    },
+    "civ": {
+     "anzug": 2,
+     "flygirl": 2,
+     "bboy": 2,
+     "jogger": 1,
+     "oma": 1
+    }
+   },
+   "yard": {
+    "name": "Yard",
+    "cls": 1,
+    "col": "#2f9112",
+    "gang": 1,
+    "fills": [
+     "suburb",
+     "suburb",
+     "court",
+     "sport",
+     "park",
+     "hof"
+    ],
+    "st": [
+     3,
+     4,
+     0
+    ],
+    "hi": [
+     2,
+     3
+    ],
+    "cars": {
+     "kritz": 3,
+     "klammer": 3,
+     "van": 2,
+     "moped": 1,
+     "taxi": 1
+    },
+    "civ": {
+     "bboy": 2,
+     "flygirl": 2,
+     "hund": 2,
+     "skater": 2,
+     "oma": 1,
+     "jogger": 1
+    }
+   },
+   "hafen": {
+    "name": "Hafen",
+    "cls": 0,
+    "col": "#d9773f",
+    "gang": 2,
+    "gp": 0.97,
+    "fills": [
+     "docks",
+     "docks",
+     "lot",
+     "hof",
+     "works"
+    ],
+    "st": [
+     5,
+     0
+    ],
+    "hi": [
+     2,
+     3
+    ],
+    "merge": 0.1,
+    "cars": {
+     "truck": 4,
+     "van": 3,
+     "kritz": 2,
+     "klammer": 2
+    },
+    "civ": {
+     "hund": 2,
+     "bboy": 1,
+     "skater": 1,
+     "jogger": 1,
+     "oma": 1
+    },
+    "pave": "hafen"
+   },
+   "platte": {
+    "name": "Plattenbau",
+    "cls": 0,
+    "col": "#7d8796",
+    "fills": [
+     "platte",
+     "platte",
+     "platte",
+     "lot",
+     "sport"
+    ],
+    "st": [
+     10
+    ],
+    "hi": [
+     5,
+     6
+    ],
+    "cars": {
+     "kritz": 4,
+     "klammer": 4,
+     "moped": 3,
+     "van": 1
+    },
+    "civ": {
+     "hund": 3,
+     "bboy": 2,
+     "flygirl": 2,
+     "skater": 2,
+     "oma": 2
+    },
+    "pave": "platte"
+   },
+   "industrie": {
+    "name": "Industriegebiet",
+    "cls": 0,
+    "col": "#8a6a42",
+    "fills": [
+     "works",
+     "works",
+     "docks",
+     "lot"
+    ],
+    "st": [
+     5
+    ],
+    "hi": [
+     2,
+     3
+    ],
+    "merge": 0.4,
+    "cars": {
+     "truck": 5,
+     "van": 3,
+     "kritz": 1
+    },
+    "civ": {
+     "hund": 1,
+     "jogger": 1,
+     "bboy": 1
+    },
+    "pave": "hafen"
+   }
+  },
+  "LEBEN_ART": {
+   "markt": {
+    "wie": "stehen",
+    "fig": [
+     "oma",
+     "anzug",
+     "flygirl",
+     "bboy"
+    ],
+    "r": 1.1,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   },
+   "bolz": {
+    "wie": "kicken",
+    "fig": [
+     "bboy"
+    ],
+    "r": 0.9,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   },
+   "park": {
+    "wie": "gehen",
+    "fig": [
+     "hund",
+     "jogger",
+     "oma",
+     "anzug"
+    ],
+    "r": 1.4,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   },
+   "ufer": {
+    "wie": "sitzen",
+    "fig": [
+     "bboy",
+     "flygirl"
+    ],
+    "r": 1.2,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   },
+   "kiosk": {
+    "wie": "stehen",
+    "fig": [
+     "bboy",
+     "flygirl",
+     "oma"
+    ],
+    "r": 0.8,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   },
+   "halt": {
+    "wie": "warten",
+    "fig": [
+     "oma",
+     "anzug",
+     "flygirl",
+     "bboy"
+    ],
+    "r": 0.7,
+    "n": "[Formel im alten Code: 61-leben.js]"
+   }
+  },
+  "CIVMOOD": {
+   "eilig": {
+    "sp": 1.12,
+    "pause": [
+     18,
+     36
+    ]
+   },
+   "normal": {
+    "sp": 1,
+    "pause": [
+     7,
+     16
+    ]
+   },
+   "gemuetlich": {
+    "sp": 0.82,
+    "pause": [
+     4,
+     10
+    ]
+   }
+  },
+  "STATIONS": [
+   {
+    "name": "Boom Bap FM",
+    "sub": "Kopfnicker aus dem Keller",
+    "bpm": 86,
+    "loop": 4,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   },
+   {
+    "name": "Rave 94",
+    "sub": "Bässe bis die Boxen brechen",
+    "bpm": 132,
+    "loop": 4,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   },
+   {
+    "name": "Yard Riddim",
+    "sub": "Reggae aus dem Stadtpark",
+    "bpm": 76,
+    "loop": 2,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   },
+   {
+    "name": "Electro 83",
+    "sub": "Breakbeats für die Pappe",
+    "bpm": 118,
+    "loop": 4,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   },
+   {
+    "name": "Dub Keller",
+    "sub": "Bonus-Sender aus der Tauschbörse",
+    "lock": "r_dub",
+    "bpm": 70,
+    "loop": 4,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   },
+   {
+    "name": "Jungle 95",
+    "sub": "Bonus-Sender aus der Tauschbörse",
+    "lock": "r_jungle",
+    "bpm": 164,
+    "loop": 4,
+    "step": "[Formel im alten Code: 30-audio.js]"
+   }
+  ],
+  "TPL": {
+   "kurier": "[Formel im alten Code: 65-missions.js]",
+   "klau": "[Formel im alten Code: 65-missions.js]",
+   "ziel": "[Formel im alten Code: 65-missions.js]",
+   "aufraeumen": "[Formel im alten Code: 65-missions.js]",
+   "bombe": "[Formel im alten Code: 65-missions.js]",
+   "konvoi": "[Formel im alten Code: 65-missions.js]",
+   "taxi": "[Formel im alten Code: 65-missions.js]",
+   "rennen": "[Formel im alten Code: 65-missions.js]",
+   "tags": "[Formel im alten Code: 65-missions.js]",
+   "schutz": "[Formel im alten Code: 65-missions.js]"
+  },
+  "SHOPS": {
+   "bude": {
+    "name": "Kiosk",
+    "hint": "Kippen, Schnaps, Zeitung",
+    "col": "#e0b020"
+   },
+   "waffen": {
+    "name": "Hehler",
+    "hint": "Waffen kaufen",
+    "col": "#2a78d6"
+   },
+   "lack": {
+    "name": "Lackierer",
+    "hint": "Fahndung weg",
+    "col": "#c94f7c"
+   },
+   "presse": {
+    "name": "Schrottpresse",
+    "hint": "Auto verkaufen",
+    "col": "#6d6d70"
+   },
+   "kopier": {
+    "name": "Mixtape-Laden",
+    "hint": "Spiel speichern",
+    "col": "#1f9d5a"
+   },
+   "klinik": {
+    "name": "Klinik",
+    "hint": "Heilen",
+    "col": "#d12f2b"
+   },
+   "wache": {
+    "name": "Wache",
+    "hint": "Knast",
+    "col": "#26262a"
+   },
+   "bombe": {
+    "name": "Bastler",
+    "hint": "Autobombe",
+    "col": "#ef8a17"
+   },
+   "autos": {
+    "name": "Autohändler",
+    "hint": "Autos kaufen, Garage",
+    "col": "#0f8f8a"
+   },
+   "baumarkt": {
+    "name": "Baumarkt",
+    "hint": "Werkzeug für Jobs",
+    "col": "#e07a1f"
+   },
+   "tuner": {
+    "name": "Werkstatt",
+    "hint": "Auto tunen",
+    "col": "#7a3fd1"
+   }
+  },
+  "TAUSCH": [
+   [
+    "radio",
+    "Radio",
+    [
+     [
+      "r_dub",
+      "Sender: Dub Keller",
+      15,
+      "Neuer Radiosender, langsam und tief"
+     ],
+     [
+      "r_jungle",
+      "Sender: Jungle 95",
+      30,
+      "Neuer Radiosender, schnelle Breaks"
+     ]
+    ]
+   ],
+   [
+    "dose",
+    "Sprühdosen",
+    [
+     [
+      "c_gold",
+      "Dose Gold",
+      10
+     ],
+     [
+      "c_chrom",
+      "Dose Chrom",
+      10
+     ],
+     [
+      "c_neongruen",
+      "Dose Neongrün",
+      8
+     ],
+     [
+      "c_neonpink",
+      "Dose Neonpink",
+      8
+     ]
+    ]
+   ],
+   [
+    "lack",
+    "Lacke und Felgen",
+    [
+     [
+      "l_gold",
+      "Lack Gold",
+      25
+     ],
+     [
+      "l_chrom",
+      "Lack Chrom",
+      25
+     ],
+     [
+      "l_perl",
+      "Lack Perlmutt",
+      15
+     ],
+     [
+      "l_matt",
+      "Lack Mattschwarz",
+      12
+     ],
+     [
+      "m_streifen",
+      "Muster Rallyestreifen",
+      12
+     ],
+     [
+      "m_karo",
+      "Muster Karo",
+      20
+     ],
+     [
+      "m_flammen",
+      "Muster Flammen",
+      30
+     ],
+     [
+      "f_gold",
+      "Felgen Gold",
+      15
+     ],
+     [
+      "f_chrom",
+      "Felgen Chrom",
+      15
+     ],
+     [
+      "f_neon",
+      "Felgen Neon",
+      10
+     ]
+    ]
+   ],
+   [
+    "kit",
+    "Klamotten",
+    [
+     [
+      "k_jacket_satin",
+      "",
+      20
+     ],
+     [
+      "k_chain_medallion",
+      "",
+      25
+     ],
+     [
+      "k_face_gold",
+      "",
+      30
+     ],
+     [
+      "k_hat_bucket",
+      "",
+      12
+     ],
+     [
+      "k_shoes_shelltoe",
+      "",
+      15
+     ],
+     [
+      "k_top_jersey",
+      "",
+      12
+     ],
+     [
+      "kc_gold",
+      "Klamottenfarbe Gold",
+      20
+     ],
+     [
+      "kc_silber",
+      "Klamottenfarbe Silber",
+      15
+     ],
+     [
+      "kc_neon",
+      "Klamottenfarbe Neon",
+      10
+     ]
+    ]
+   ]
+  ],
+  "PICKS": {
+   "heal": {
+    "name": "Pflaster",
+    "sign": "+"
+   },
+   "flasche": {
+    "name": "Pfandflasche",
+    "sign": "∪"
+   },
+   "tape": {
+    "name": "Kassette",
+    "sign": "K"
+   },
+   "platte": {
+    "name": "Schallplatte",
+    "sign": "LP"
+   },
+   "cd": {
+    "name": "CD",
+    "sign": "CD"
+   },
+   "gitarre": {
+    "name": "Gitarre",
+    "wp": "gitarre",
+    "sign": "♪"
+   },
+   "armor": {
+    "name": "Bomberjacke",
+    "sign": "▣"
+   },
+   "geld": {
+    "name": "Kohle",
+    "sign": "€"
+   },
+   "zettel": {
+    "name": "Kautionsschein",
+    "sign": "K"
+   },
+   "pistole": {
+    "name": "Knarre",
+    "wp": "pistole",
+    "sign": "P"
+   },
+   "ammo": {
+    "name": "Munition",
+    "sign": "≡"
+   },
+   "cash": {
+    "name": "Kohle",
+    "sign": "€"
+   },
+   "rausch": {
+    "name": "Bomber-Rausch",
+    "sign": "!!"
+   },
+   "leben": {
+    "name": "Extraleben",
+    "sign": "♥"
+   },
+   "zucker": {
+    "name": "Koffeinschock",
+    "sign": "C"
+   },
+   "roller": {
+    "name": "Goldkette",
+    "sign": "G"
+   },
+   "dose": {
+    "name": "Sprühdosen",
+    "sign": "D"
+   },
+   "mp": {
+    "name": "Uzi",
+    "wp": "mp",
+    "sign": "U"
+   },
+   "flinte": {
+    "name": "Schrotflinte",
+    "wp": "flinte",
+    "sign": "S"
+   },
+   "granate": {
+    "name": "Granaten",
+    "wp": "granate",
+    "sign": "o"
+   },
+   "tinte": {
+    "name": "Mollis",
+    "wp": "tinte",
+    "sign": "m"
+   },
+   "flamme": {
+    "name": "Sprühflamme",
+    "wp": "flamme",
+    "sign": "F"
+   },
+   "rakete": {
+    "name": "Bazooka",
+    "wp": "rakete",
+    "sign": "B"
+   },
+   "blitz": {
+    "name": "Starkstrom",
+    "wp": "blitz",
+    "sign": "⚡"
+   }
+  }
+ }
+}

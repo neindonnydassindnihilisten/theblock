@@ -1,0 +1,290 @@
+{
+ "stand": "13.11.2026",
+ "quelle": "aus dem alten Spiel herausgezogen (alt/src/05-preise.js, Fassung 82). Entscheidung des Projektinhabers vom 09.11.: alles kostet so viel wie in echt, in D-Mark der 90er; auch die Einnahmen sind echt.",
+ "hinweis": "Geldwerte in DM. zeit: stunde = echte Sekunden je Spielstunde im alten Spiel, monat = Spielstunden je Spielmonat. taxi: Grundpreis + DM je km (nachts teurer), 1 Feld des alten Spiels = 10 m, Umweg-Faktor 1,3. Einträge mit „Formel“ waren im alten Code eine Rechenvorschrift; sie steht in erfahrungen.md. Noch von keinem neuen System gelesen.",
+ "preise": {
+  "stunde": 25,
+  "monat": 720,
+  "start": 50,
+  "kippen": 5,
+  "dreh": 6.5,
+  "flachmann": 4.5,
+  "dosen": 17,
+  "zeitung": 1.5,
+  "jacke": 139,
+  "verband": 12,
+  "kaution": 5000,
+  "waffe": {
+   "pistole": 1200,
+   "revolver": 800,
+   "mp": 3500,
+   "flinte": 1100,
+   "abgesaegt": 650,
+   "kalasch": 1000,
+   "sniper": 6500,
+   "rakete": 6000,
+   "flamme": 8000,
+   "blitz": 250,
+   "tinte": 25,
+   "granate": 1200,
+   "baseball": 35,
+   "messer": 25,
+   "schlagring": 20,
+   "machete": 40
+  },
+  "muni": {
+   "pistole": 45,
+   "revolver": 30,
+   "mp": 90,
+   "flinte": 35,
+   "abgesaegt": 35,
+   "kalasch": 65,
+   "sniper": 50,
+   "rakete": 3000,
+   "flamme": 120,
+   "blitz": 20,
+   "tinte": 25,
+   "granate": 1200
+  },
+  "lack": 1800,
+  "autobombe": 2500,
+  "tuning": {
+   "motor": [
+    380,
+    2900,
+    7800
+   ],
+   "bremsen": [
+    640,
+    1500
+   ],
+   "reifen": [
+    900,
+    1700
+   ],
+   "panzer": [
+    1300,
+    3600
+   ],
+   "nitro": [
+    2400
+   ]
+  },
+  "werkstatt": 750,
+  "baumarkt": {
+   "brecheisen": 28,
+   "bolzenschneider": 65,
+   "flex": 390,
+   "vorschlag": 45,
+   "klebeband": 6,
+   "seil": 19,
+   "maske": 12,
+   "tasche": 35
+  },
+  "aufnehmen": 5,
+  "praxis": 120,
+  "krankenhaus": 300,
+  "strafe": 500,
+  "auto": {
+   "moped": 1400,
+   "klammer": 900,
+   "kritz": 6500,
+   "van": 14000,
+   "taxi": 18000,
+   "eis": 22000,
+   "limo": 48000,
+   "sport": 125000,
+   "crew": 38000
+  },
+  "reparatur": 0.15,
+  "schrott": {
+   "klammer": 100,
+   "kritz": 400,
+   "limo": 2500,
+   "sport": 6000,
+   "van": 700,
+   "taxi": 900,
+   "bus": 1500,
+   "truck": 2500,
+   "moped": 80,
+   "eis": 800,
+   "sani": 1200,
+   "cop": 1500,
+   "panzer": 0,
+   "kuli": 1500,
+   "filz": 1200,
+   "leucht": 1500,
+   "crew": 2000
+  },
+  "taxi": {
+   "grund": 3,
+   "km": 1.93,
+   "nachtKm": 2.1,
+   "feld": 0.01,
+   "umweg": 1.3
+  },
+  "bus": 3.2,
+  "trinkgeld": 0.1,
+  "immo": {
+   "wohnung": {
+    "kauf": 180000,
+    "monat": 800
+   },
+   "imbiss": {
+    "kauf": 150000,
+    "monat": 2500
+   },
+   "waschsalon": {
+    "kauf": 220000,
+    "monat": 2200
+   },
+   "labor": {
+    "kauf": 45000,
+    "monat": 0
+   },
+   "villa": {
+    "kauf": 600000,
+    "monat": 5500
+   }
+  },
+  "ware": {
+   "schnee": [
+    100,
+    150
+   ],
+   "mj": [
+    8,
+    15
+   ],
+   "schoki": [
+    6,
+    10
+   ],
+   "teile": [
+    15,
+    30
+   ],
+   "pep": [
+    12,
+    25
+   ],
+   "pappe": [
+    7,
+    15
+   ],
+   "h": [
+    90,
+    150
+   ],
+   "snief": [
+    90,
+    150
+   ],
+   "kruste": [
+    120,
+    200
+   ]
+  },
+  "kurier": {
+   "je": 12,
+   "mehr": 2
+  },
+  "gitarre": [
+   0.5,
+   2
+  ],
+  "pfand": 0.25,
+  "fund": [
+   2,
+   40
+  ],
+  "kiste": 50,
+  "platte": 40,
+  "versteck": [
+   300,
+   2500
+  ],
+  "boerse": {
+   "civ": [
+    [
+     5,
+     40
+    ],
+    [
+     10,
+     60
+    ],
+    [
+     20,
+     120
+    ],
+    [
+     40,
+     250
+    ]
+   ],
+   "gang": [
+    50,
+    400
+   ]
+  },
+  "schutzgeld": [
+   3,
+   5,
+   8,
+   12
+  ],
+  "blockKasse": 800,
+  "crewKasse": 25000,
+  "ueberfall": {
+   "kiosk": [
+    300,
+    900
+   ],
+   "imbiss": [
+    400,
+    1200
+   ],
+   "waschsalon": [
+    200,
+    700
+   ]
+  },
+  "tresor": [
+   4000,
+   15000
+  ],
+  "szene": 20,
+  "rennen": 500,
+  "auftrag": {
+   "kurier": 500,
+   "auto": 1500,
+   "abrechnung": 3000,
+   "reinemachen": 5000,
+   "knallbonbon": 5000,
+   "laster": 4000,
+   "fahrdienst": 300,
+   "rennen": 1000,
+   "crossing": 200,
+   "halten": 1500
+  },
+  "heist": {
+   "juwelier": {
+    "kosten": 800,
+    "beute": 6000
+   },
+   "transporter": {
+    "kosten": 6000,
+    "beute": 80000
+   },
+   "bank": {
+    "kosten": 12000,
+    "beute": 120000
+   }
+  },
+  "r": "[Formel im alten Code: 05-preise.js]",
+  "von": "[Formel im alten Code: 05-preise.js]",
+  "fahrt": "[Formel im alten Code: 05-preise.js]",
+  "proStunde": "[Formel im alten Code: 05-preise.js]"
+ }
+}
