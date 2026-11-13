@@ -860,3 +860,7 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 
 - „Der devmode überdeckt den halben screen und man kann ihn nicht ausschalten, deshalb hab ich oben rechts die werte nicht gesehen“ → behoben: Entwickler-Hilfen beim Start zugeklappt, auf- und zuklappen mit Klick auf den Kopf oder Taste **H**, offen mit eigener Bildlaufleiste; überdecken die Werte oben rechts nicht mehr (gemessen bei 1280 × 720 und 1600 × 900).
 - **Dabei gefunden (F28):** Die Bildrate oben rechts konnte nie unter 20 fallen (sie rechnete mit dem auf 50 ms begrenzten Spielschritt). Behoben; sie zeigt jetzt die echte Bildzeit. Die Messung vom Morgen (120 Bilder/s auf dem M5) ist davon nicht betroffen.
+
+## 13.11., 16:24 – Probe mit feinem Gelände: kein Unterschied
+
+- „Kein Unterschied“ (zwei Bildschirmfotos: Welt und Probe je 60 Bilder/s, 16,7 ms; 241.000 gegen 1.349.000 Dreiecke). Beide stehen an der Grenze des Bildschirms; die Reserve darunter ist nicht gemessen. Das feine Gelände gilt damit als tragbar für „Boden formen“. Offen: Ziele für B9, Sperren von Entwurf 15.
