@@ -245,15 +245,32 @@ EGO = dict(kinn=url(_gross(_kinn), 90), mund=[round(1 - _mund[0], 3), round(1 - 
            asche=[dict(src=url(_gross(t), 90), w=round(t.width / _st[0].width, 4), h=round(t.height / _st[0].width, 4)) for t in _as])
 
 # ---------- Ausgabe ----------
+# Eigene Autos (Fahren): eins am Bahnhof auf der Fahrbahn, eins auf dem Stellplatz am Kesselhaus. Maße eines Kleinwagens der Zeit.
+_ax, _ay = bx + 2.2, by + 1.2; _i = min(8, len(WEG) - 1)                 # steht auf dem Vorplatz neben dem Start, nicht auf einer Fahrspur
+_st = B['werk']['stellplatz']['f']; _sx = sum(q[0] for q in _st) / 4; _sy = sum(q[1] for q in _st) / 4
+AUTOS = [[round(_ax * M, 1), round(_ay * M, 1), round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 2), 3.6, 1.5, 1.44, 'Kleinwagen'], [round(_sx * M - 2, 1), round(_sy * M, 1), 3.14, 4.5, 1.7, 1.42, 'Limousine']]
+VERKEHR = {}
+if os.environ.get('KIT') or os.environ.get('VERKEHR'):
+    _ord = os.path.dirname(KARTE).replace('presets/der-block-v82-entwurf13/karte', 'art/karte2')
+    VERKEHR = dict(verkehr=dict(netz=json.load(open('art/karte2/spurnetz.json')), beleg=json.load(open('art/karte2/belegung.json')), fz=json.load(open('daten/fahrzeuge.json'))))
+# Welt-Kit (13.11.): wenige gezeichnete Flächen, überall wiederverwendet. Je Bauart: Bild, Abtönung. Bilder: art/welt/kit (fal, Links in urls.json).
+_FAS = dict(altbau='f_altbau', besetzt='f_altbau', hinterhaus='f_altbau', kern='f_kern', mitte='f_mitte', einfach='f_einfach', bude='f_einfach', imbiss='f_einfach', platte='f_platte',
+            halle='f_halle', schuppen='f_halle', fischhalle='f_halle', werft='f_halle', bootsschuppen='f_halle', zollschuppen='f_halle', supermarkt='f_halle', kaufhalle='f_halle', tankstelle='f_halle', tankdach='w_beton',
+            kesselhaus='w_beton', damm='b_wiese', bunker='w_beton', kran='w_beton', tank='w_beton', bruecke='w_beton', bahnbruecke='w_beton', hochbahn='w_beton', stuetze='w_beton')
+_TON = dict(hinterhaus=[.86, .84, .82], besetzt=[.9, .86, .8], schuppen=[.8, .74, .7], bude=[.95, .9, .78], imbiss=[1.0, .92, .76], kesselhaus=[1.12, 1.1, 1.06], damm=[.9, .94, .84], bahnbruecke=[.74, .7, .68], hochbahn=[.76, .73, .7], kran=[.8, .86, .9])
+KITD = {}
+if os.environ.get('KIT'):
+    KITD = dict(kit={f[:-5]: 'data:image/webp;base64,' + base64.b64encode(open('art/welt/kit/' + f, 'rb').read()).decode() for f in sorted(os.listdir('art/welt/kit')) if f.endswith('.webp')},
+                fas=[[_FAS.get(a, 'f_mitte'), _TON.get(a, [1, 1, 1])] for a in ARTEN])
 sch = B['werk']['schornstein']; _tu = B['werk'].get('turm')
 TUERME = [[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m'], 1.5, 1.0, [176, 110, 92]]] + ([[round(_tu['x'] * M, 2), round(_tu['y'] * M, 2), _tu['h_m'], _tu['r_m'], _tu['r_m'], [168, 166, 158]]] if _tu else [])
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=dict(w=GW, h=GH, r=GR, z=[int(v) for v in GEL['z']]), haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN,
-         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, **KITD, autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte='der-block-v82-entwurf12', stand='Rohbau 1a + 1b', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
-html = open('tools/welt_motor.html').read().replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
-AUS = 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-rohbau.html'
+AUS = 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
 os.makedirs('art/welt', exist_ok=True); json.dump(dict(pruef=PRUEF, orte=ORTE, weg_punkte=[len(WEG), len(WEG2)]), open('art/welt/rohbau-info.json', 'w'), indent=1, ensure_ascii=False)
 print(AUS, round(len(html.encode()) / 1e6, 2), 'MB'); print(json.dumps(PRUEF, ensure_ascii=False)); print([o['n'] for o in ORTE])
