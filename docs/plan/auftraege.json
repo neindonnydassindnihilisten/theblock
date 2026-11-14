@@ -10794,6 +10794,41 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-0041",
+   "zeit": "2026-11-15 00:41",
+   "system": "generator",
+   "wortlaut": "los",
+   "bezug": "Lieferung A, erster Schritt: Planbild mit den sechs Sonderflächen als feste Flächen zum Okay (Übergabe Fassung 9; Okay für Lieferung A 14.11., 22:11)",
+   "vorab": {
+    "f1": "Daten: lage.json (Viertel, Plätze, Orte, feste Straßen), karte.json (Felder, 378 Straßen). Die bestätigten Lagen stammen aus karte.json im Commit 50a73e7 (22:08): Kirche (1241, 1794) 2,0 ha, Schule (1000, 1751) 1,4 ha, Hospital (1387, 1835) 1,0 ha, Kaserne (2137, 1422) 7,8 ha, Krankenhaus (1481, 700) 4,8 ha, Schule mit Sportplatz (702, 909) 2,6 ha. Heute steht nur noch die Kaserne (5,7 ha), die übrigen fünf sind geteilt (F42).",
+    "f2": "Annahmen: (1) Die alten Größen waren Reste des Teilens, nicht gewollt – deshalb Größe nach Vorbild (Bereiche in plan_sonder.py). (2) Jede Sonderfläche ist ein eigener Block mit Straßen ringsum oder an einer Hauptstraße; geprüft wird Abstand zu parallelen Straßen (S10) und zu Knoten (S6) gegen das bleibende Netz. (3) In der Nordvorstadt liegen die heutigen Nebenstraßen bis etwa 10° schräg, das Hauptnetz (Plattenstraße, Nordstraße, Magistrale) achsparallel – die Flächen folgen dem Hauptnetz; wie sich das neue Teilen daran ausrichtet, ist nicht geprüft.",
+    "f3": "Ursache, nicht Stelle: Die Sonderflächen waren Reste eines Fehlers im Teilen (F42). Jetzt werden sie als Daten der Lage gesetzt (lage.py, sonderflaechen), bevor geteilt wird. Gehört in Lage und Generator, nicht in die Welt (U2).",
+    "f4": "Werkzeug vor dem Bau: tools/karte3/plan_sonder.py (S-A Viertel/Wasser/Platz/Ort, S-B Fläche, S-C parallele Straßen, S-D Knotenabstand, S-E Abstand untereinander). Gegenprobe mit drei absichtlich falschen Lagen: 7 Befunde, Rückgabewert 1. Mit dem Vorschlag: 0 Befunde.",
+    "f5": "Bild: art/karte3/plan-sonder.png (ganze Stadt) und plan-sonder-nah.png (Altstadt, Nordvorstadt, Ostvorstadt), heutiges Netz blass, bleibendes Netz kräftig, neue Straßen gestrichelt. Der Projektinhaber sieht es jetzt, vor jeder Änderung am Generator.",
+    "f6": "Kleinster Schritt: nur Daten (lage.json, neuer Schlüssel) und Planbild. Generator, Karte, Welt bleiben unverändert (karte.json Byte-gleich geprüft). Nach dem Okay: Generator setzt die Flächen und teilt drumherum."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Sechs Sonderflächen als Daten der Lage, Planbild und Prüfung ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/plan_sonder.py",
+       "erwartet": "Befunde: 0"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lage und Größe der Sonderflächen gefallen dem Projektinhaber",
+     "status": "offen",
+     "fehlt": "Okay des Projektinhabers zum Planbild"
+    }
+   ]
   }
  ]
 }

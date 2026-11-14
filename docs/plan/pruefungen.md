@@ -59,3 +59,5 @@ Selbsttest gleich · Maßvergleich 13 von 13 · Sturzkarte: A 5, B 287 (Straße 
 - **Sturzkarte, neue Zeile J:** gebaute Kante abseits der Straße (Bruchkante: Hofkante, Stützmauer, Kai, Sportplatz). Sie zählt nicht mehr in A und F. Auf der Straße selbst bleibt jede Stufe ein Fehler (B). Grund: Seit B1 sind Stufen zwischen Hof-Ebenen gewollt und haben eine Art.
 - **Sturzkarte I** zählt gebaute Kanten abseits der Straße nicht mehr (Zeile J).
 - **Uhrzeit-Prüfung** (`tools/regelcheck.py uhrzeit`): jede Zeitangabe von heute in allen Plan-Docs gegen die Dateizeit.
+
+- **`tools/karte3/plan_sonder.py`** (15.11.2026, 00:52): Sonderflächen der Lage gegen das bleibende Netz – im Viertel, nicht im Wasser/auf Platz/Ort (S-A), Fläche nach Art (S-B), Abstand neuer Seiten zu parallelen Straßen (S-C), Knotenabstand an den Einmündungen (S-D), Abstand untereinander (S-E). Schreibt `art/karte3/plan-sonder.png` und `plan-sonder-nah.png`.

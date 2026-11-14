@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
-**Stand: Okay 22:11 für Lieferung 0 und A. Lieferung 0 gebaut (22:37), A als Nächstes.** Gehört zu `bauzettel-karte3.md`.
+**Stand: Okay 22:11 für Lieferung 0 und A. Lieferung 0 gebaut (22:37). Lieferung A: Planbild der Sonderflächen zum Okay (00:52).** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 
 ## Warum zusammen
@@ -62,3 +62,11 @@ Zusammen **planen** ist richtig: Erst muss feststehen, welche Flächen frei blei
 - **A2 – Kreuzungen:** gemessen 22:05 über alle Knoten: eine mit fünf Armen (700, 1105: Bahnparallele, Feldstraße, Nordwest-Chaussee), neun mit Winkel außerhalb 75–105° – (775, 1545), (905, 1420), (2240, 420), (380, 1580), (700, 1045), (297, 560), (1600, 1200), (1666, 1030), (2087, 560). Alle stammen aus dem Lageplan (Schritt 1); der Prüfer sah bisher nur Knoten mit neuen Straßen.
 - **A3 – Das Gelände ist flach genug für Türen ohne Stufe:** **nicht geprüft**; wird vor Lieferung B gemessen (Höhenunterschied je Grundstück).
 - **A4 – Die Welt zeichnet einige tausend Körper:** **nicht geprüft** für Karte 3.
+
+## Lieferung A, erster Schritt – Sonderflächen als feste Flächen (Vorschlag, 15.11.2026, 00:52)
+- **Daten:** `lage.py` → `lage.json`, Schlüssel `sonderflaechen` (Name, Viertel, Ring der Straßen, Klasse der neuen Straßen, Vorbild). Lage nach den bestätigten Vorschlägen von 22:03 (Commit `50a73e7`), Größe nach Vorbild statt als Rest des Teilens.
+- **Regel:** Jede Sonderfläche ist ein eigener Block. Seiten an einer bestehenden Straße bleiben, die übrigen werden neue feste Straßen. Danach teilt der Generator drumherum.
+- **Vorschlag:** 1 Kirche mit Kirchhof 0,8 ha (schräg gegenüber dem Markt), 2 Schule 0,5 ha, 3 Hospital 0,5 ha, 4 ehemalige Kaserne 7,1 ha (Güterstraße bis Oststraße, am Ostring, neue Kasernenstraße im Westen), 5 Krankenhaus 4,1 ha (an der Plattenstraße, Seiten in Verlängerung der Anschlüsse der Platte Ost), 6 Schule mit Sportplatz 2,0 ha (an der Nordstraße, 60 m östlich der Chaussee; 140 m vom alten Vorschlag, weil dort die Chaussee durchlief).
+- **Prüfung vor dem Bau:** `tools/karte3/plan_sonder.py` (S-A bis S-E, siehe Kopf der Datei). Gegenprobe mit drei falschen Lagen: 7 Befunde. Vorschlag: 0 Befunde. `karte.json` unverändert (Byte-gleich).
+- **Bilder:** `art/karte3/plan-sonder.png`, `plan-sonder-nah.png`.
+- **Nicht geprüft:** wie sich das neue Teilen in der Nordvorstadt (Nebenstraßen bis 10° schräg) an den achsparallelen Flächen ausrichtet; das zeigt erst der Generatorlauf nach dem Okay.

@@ -2222,6 +2222,80 @@
    "dazu": "innen an der alten Mauer, von der Kaistraße im Westen um die Altstadt bis zur Kaistraße im Osten"
   }
  ],
+ "sonderflaechen": [
+  {
+   "n": "Kirche mit Kirchhof",
+   "viertel": "Altstadt",
+   "ring": [
+    1195,
+    1740,
+    1295,
+    1830
+   ],
+   "kl": "gasse",
+   "vorbild": "Hauptkirche einer Hansestadt, Backstein, Kirchhof ringsum; einen Block vom Markt"
+  },
+  {
+   "n": "Schule",
+   "viertel": "Altstadt",
+   "ring": [
+    965,
+    1730,
+    1045,
+    1800
+   ],
+   "kl": "gasse",
+   "vorbild": "Stadtschule der Gründerzeit, drei Geschosse, Schulhof hinten"
+  },
+  {
+   "n": "Hospital (Stift)",
+   "viertel": "Altstadt",
+   "ring": [
+    1345,
+    1800,
+    1425,
+    1880
+   ],
+   "kl": "gasse",
+   "vorbild": "Heiligen-Geist-Hospital: Kirche, Wohnflügel um einen Hof; nahe Hafentor"
+  },
+  {
+   "n": "ehemalige Kaserne",
+   "viertel": "Ostvorstadt",
+   "ring": [
+    2060,
+    1200,
+    2240,
+    1650
+   ],
+   "kl": "wohn",
+   "vorbild": "Kaserne der Kaiserzeit, später Armee; Mauer, Tor an der Oststraße, Exerzierplatz"
+  },
+  {
+   "n": "Krankenhaus",
+   "viertel": "Nordvorstadt",
+   "ring": [
+    1409,
+    560,
+    1604,
+    800
+   ],
+   "kl": "wohn",
+   "vorbild": "Bezirkskrankenhaus in Pavillons, Park dazwischen; Hauptzufahrt Plattenstraße"
+  },
+  {
+   "n": "Schule mit Sportplatz",
+   "viertel": "Nordvorstadt",
+   "ring": [
+    760,
+    900,
+    920,
+    1045
+   ],
+   "kl": "wohn",
+   "vorbild": "Polytechnische Oberschule (Typenbau der 70er), Schulhof, Sportplatz 100 × 60 m"
+  }
+ ],
  "bruecken": [
   {
    "n": "Teichgrabenbrücke",

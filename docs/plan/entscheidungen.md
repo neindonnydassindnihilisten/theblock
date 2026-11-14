@@ -1366,3 +1366,8 @@ Wortlaut (00:29): „1. Ja 2. Am besten schon, oder? Gibt's ansonsten ähnliche 
 - **Sonderflächen werden in Lieferung A als feste Flächen gesetzt, mit Planbild vorher** (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz).
 - **Schnellcheck** (`/tmp`-Skript, Ergebnis hier): Viertelgrenzen ohne Straße – an Damm, Kai und Kleingärten (gewollt), dazu die Grenze Brache/Hafenvorstadt neben Am Feld (heute unsichtbar, wird in Lieferung A auf die Straße gelegt); schmale Grünstreifen – am Kartenrand, am Kai, im Wall (gerade, nicht wellig); Plätze berühren keine Straße; keine Straßenenden mit Lücke. Keine weitere Stelle derselben Art gefunden.
 - **Markierungen und Fußgängerüberwege:** kommen in Schritt 6 (Verkehr: Spuren, Ampeln, Schilder, Markierung, Zebrastreifen). Heute gilt nur: Mittellinie auf Haupt- und Sammelstraßen ohne Einbahn; Wohnstraßen und Gassen bleiben unmarkiert (wie in echt). Die „unlogischen“ Markierungen werden in Schritt 6 mit geprüft; Beispiele vom Projektinhaber helfen.
+
+## 15.11.2026, 00:52 – Lieferung A begonnen: Sonderflächen als Vorschlag mit Planbild
+Wortlaut (00:41): „los“
+- Sechs Sonderflächen als Daten der Lage (`lage.json`, `sonderflaechen`), je ein eigener Block mit Straßen ringsum oder an einer Hauptstraße. Lage wie am 14.11., 22:03 bestätigt; Größe nach Vorbild (Kirche 0,8 ha, Schulen 0,5 und 2,0 ha, Hospital 0,5 ha, Kaserne 7,1 ha, Krankenhaus 4,1 ha). Schule mit Sportplatz 140 m nach Osten an die Nordstraße, weil an der alten Stelle die Nordwest-Chaussee durchläuft.
+- Prüfwerkzeug `tools/karte3/plan_sonder.py`, vor dem Bau geschrieben; 0 Befunde. Generator und Karte unverändert. Wartet auf das Okay des Projektinhabers.
