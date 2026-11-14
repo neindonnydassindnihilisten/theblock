@@ -1,5 +1,7 @@
 # THE BLOCK – Projektwissen für Claude (neu gefasst am 13.11.2026 nach der Trennung von Alt und Neu)
 
+**Seit 14.11.2026, 13:59 (harter Reset): zuerst `docs/plan/uebergabe.md` lesen.** Sie geht dieser Datei vor, wo beide sich widersprechen (neue, fast flache Karte; schlanker Ablauf).
+
 Diese Datei beschreibt **nur das neue Spiel**. Alles vor dem neuen Motor liegt eingefroren im Ordner `alt/` (dort auch die alte, lange Fassung dieser Datei: `alt/CLAUDE-alt.md`). Lies diese Datei ganz, dann `docs/plan/arbeitsregeln.md`.
 
 ## 1. Was THE BLOCK ist
