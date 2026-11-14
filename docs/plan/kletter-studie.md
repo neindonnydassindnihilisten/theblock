@@ -117,3 +117,7 @@ Viele Korrekturen der letzten Tage sind Flicken, die nach dem Generator ansetzen
 - **A3:** Ein Prüfgitter je Schritt ist im Browser schnell genug. Zu messen; Dying Light brauchte dafür bessere Hardware, wir prüfen nur die Felder direkt vor der Figur.
 - **A4:** Die Webquellen geben Prinzipien, keine Zahlen, außer San Andreas. Zahlen kommen nur aus dem SA-Quelltext und den Originaldaten.
 - **A5:** Der Lesestand für Kollision allgemein in GTA 3 und SA bleibt „Überblick“. Gelesen im Wortlaut ist nur das Klettern in SA. Vor dem Bau wird noch die Fall- und Landelogik gelesen.
+
+## 4. Entschieden (14.11.2026, 02:21)
+- 02:14: Kletterbar ist, was man in echt klettern könnte. Grenze über Figurwerte wie San Andreas. Kein Wegweiser vorerst.
+- 02:20: Stangen, Laternen, Regenrinnen als zweite Stufe. Figurwerte werden von Essen, Sport und Ware beeinflusst (eigenes System „Körper“); die Bewegungsregel liest sie nur.

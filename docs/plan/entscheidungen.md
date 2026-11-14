@@ -1122,3 +1122,8 @@ Wortlaut (02:14): „1. Wir klettern überall, wo man in echt auch klettern kön
 - **Kletterbar ist, was man in echt auch klettern könnte.** Maßstab ist die Wirklichkeit, nicht die Sperrliste von San Andreas: also auch Laternen, Regenrinnen, Zäune, Container, Autos; nicht Glas und glatte hohe Wände ohne Halt. Die Tabelle der Untergründe kommt mit dem Entwurf zum Okay.
 - **Grenze über Figurwerte wie San Andreas** (keine Ausdauer-Leiste). Eine eigene Idee dazu kommt später.
 - **Kein Wegweiser**, erstmal.
+
+## 14.11.2026, 02:21 – Klettern an Stangen später; Figurwerte aus Essen, Sport, Ware
+Wortlaut (02:20): „Mach es als zweite Stufe. Figurwerte ähnlich wie San Andreas, beeinflusst von Essen, Sport, verbunden mit unseren Drogen Mechanics.“
+- **Klettern an Laternen, Regenrinnen, Stangen** kommt als **zweite Stufe** nach der Grundregel (Kante greifen, hochziehen, drüber, runter).
+- **Figurwerte ähnlich wie San Andreas** (dort Fett und Muskel), **beeinflusst von Essen, Sport und der Ware** (Wirkung und Absturz je Ware, Rauchen). Knüpft an: „Körper verändert sich“ (Eintrag oben), Bäckerei und Currywurst (Essen wirkt auf Körper), öffentliche Sportplätze und Fitnessstudio, Ware-Tabelle ( 10), Idee „Sucht und Nüchternheit“ (). Die Kletterregel liest nur die Werte; wie Essen, Sport und Ware sie ändern, kommt als eigenes System „Körper“ mit Entwurf zum Okay.

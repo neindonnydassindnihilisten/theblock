@@ -8600,6 +8600,57 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0220",
+   "zeit": "2026-11-14 02:20",
+   "wortlaut": "Mach es als zweite Stufe. Figurwerte ähnlich wie San Andreas, beeinflusst von Essen, Sport, verbunden mit unseren Drogen Mechanics. An der Stelle, hast du diese Gameplay Ideen auch alle noch drin? Das mit dem rauchen usw.?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten: Stangenklettern zweite Stufe; Figurwerte wie SA aus Essen, Sport, Drogen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "zweite Stufe",
+        "Essen, Sport"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "## 4. Entschieden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfen und sagen, ob die Gameplay-Ideen (Rauchen, Ware, Sucht und Nüchternheit) noch drin sind",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/erfahrungen.md",
+       "enthaelt": [
+        "Rauch-Angriff",
+        "Absturz danach"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/ideen.md",
+       "enthaelt": [
+        "Sucht und Nüchternheit"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
