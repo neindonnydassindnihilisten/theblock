@@ -1359,3 +1359,10 @@ Wortlaut (00:00): „Bild 1: Ecke der Straße fehlt, wurde sie übermalen? Bild 
 ## 15.11.2026, 00:23 – Welliger Grünrand am Bahndamm
 Wortlaut (00:19): „Grenze unterhalb vom punkt, ‚wellig‘ ausgefüllt“
 - Der etwa 2 m breite Böschungsstreifen am Bahndamm wurde aus 3-m-Feldern weich gezeichnet und schwankte an der schrägen Bahn in der Breite. Jetzt nach der Bahnlinie gezeichnet (Kante 8,5 m von der Gleisachse, wo Bauland angrenzt); nur Darstellung.
+
+## 15.11.2026, 00:30 – Zwei Antworten für Lieferung A; Schnellcheck; Markierungen
+Wortlaut (00:29): „1. Ja 2. Am besten schon, oder? Gibt's ansonsten ähnliche Stellen … Mach noch schnell einen kleinen Check, dann lade aktuelle version hoch“ · (00:30): „Viele Straßen haben keine Markierung, manche Markierungen sind unlogisch. Fussgängerüberwege fehlen. Aber das kommt alles später, oder?“
+- **Schiefe Kreuzung Güterstraße (70°) bleibt.**
+- **Sonderflächen werden in Lieferung A als feste Flächen gesetzt, mit Planbild vorher** (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz).
+- **Schnellcheck** (`/tmp`-Skript, Ergebnis hier): Viertelgrenzen ohne Straße – nur an Damm, Kai und Kleingärten (gewollt); schmale Grünstreifen – am Kartenrand, am Kai, im Wall (gerade, nicht wellig); Plätze berühren keine Straße; keine Straßenenden mit Lücke. Keine weitere Stelle derselben Art gefunden.
+- **Markierungen und Fußgängerüberwege:** kommen in Schritt 6 (Verkehr: Spuren, Ampeln, Schilder, Markierung, Zebrastreifen). Heute gilt nur: Mittellinie auf Haupt- und Sammelstraßen ohne Einbahn; Wohnstraßen und Gassen bleiben unmarkiert (wie in echt). Die „unlogischen“ Markierungen werden in Schritt 6 mit geprüft; Beispiele vom Projektinhaber helfen.

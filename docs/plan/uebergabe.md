@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 8, 15.11.2026, 00:23)
+# THE BLOCK – Übergabe (Fassung 9, 15.11.2026, 00:30)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -26,7 +26,7 @@
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
 | 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
 | 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), abgenommen 22:03**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
-| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut und nach sechs Meldungen nachgebessert (23:45)**. **Als Nächstes Lieferung A** (Flächenplan, Grundstücke). Offen beim Projektinhaber: (1) schiefe Kreuzung Güterstraße 70° – darf sie bleiben? (2) Die sechs bestätigten Sonderflächen (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz) als feste Flächen setzen, vorher Planbild – nach F42 sind fünf der sechs Restblöcke verschwunden |
+| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut und nach sechs Meldungen nachgebessert (23:45)**. **Als Nächstes Lieferung A** (Flächenplan, Grundstücke). Entschieden 15.11., 00:29: schiefe Kreuzung Güterstraße bleibt; die sechs Sonderflächen (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz) als feste Flächen setzen – **erster Schritt von Lieferung A: Planbild mit ihrer Lage zum Okay** |
 | 6 | offen |
 
 ## Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)
@@ -41,13 +41,13 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 | Beige Flächen ohne Häuser | kommt in Schritt 4 (Grundstücke, Häuser) | noch nichts zu beurteilen |
 | Sonderflächen (Kirche, Schule, Krankenhaus, Kaserne – Vorschlag) | nur ausgewiesen; Belegung in Schritt 5 | Vorschlag ändern geht jederzeit |
 | Leere Plätze, Parks, keine Bäume, Bänke, Laternen, Läden, Poller | kommt in Schritt 5 | noch nichts zu beurteilen |
-| Keine fahrenden Autos, keine Ampeln, keine Schilder | kommt in Schritt 6 | noch nichts zu beurteilen |
+| Keine fahrenden Autos, keine Ampeln, keine Schilder, Markierungen nur als Mittellinie, keine Zebrastreifen | kommt in Schritt 6 | noch nichts zu beurteilen (Beispiele für unlogische Markierungen gern sammeln) |
 | Flache Farben statt Bildern (Asphalt, Pflaster, Gras) | Einkleiden nach den sechs Schritten | noch nichts zu beurteilen |
 | Geländer am Kartenrand | gewollt (Grenze der Spielwelt) | – |
 
 ## Für den nächsten Chat (Stand 14.11., 23:51)
-- **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (zuletzt hochgeladen 15.11., 00:23; erstmals 14.11., 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
-- **Als Nächstes:** Lieferung A (`bauzettel-karte3-schritt4-5.md`). Vorher die zwei offenen Fragen klären: schiefe Kreuzung Güterstraße (70°) und die sechs Sonderflächen als feste Flächen mit Planbild.
+- **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (zuletzt hochgeladen 15.11., 00:30; erstmals 14.11., 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
+- **Als Nächstes:** Lieferung A (`bauzettel-karte3-schritt4-5.md`): zuerst Planbild mit den sechs Sonderflächen als feste Flächen (Okay des Projektinhabers), dann Flächenplan und Grundstücke. Die zwei Fragen sind beantwortet (Entscheidungen 15.11., 00:29).
 - **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
 - **Fehlerliste bis F43** (`arbeitsregeln.md`). F41–F43: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück.
 - **Spieldatei an den Projektinhaber** immer per Datei (SendUserFile), nie online.

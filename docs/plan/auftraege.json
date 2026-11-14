@@ -10762,6 +10762,38 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-0029",
+   "zeit": "2026-11-15 00:29",
+   "system": "generator",
+   "wortlaut": "1. Ja 2. Am besten schon, oder? … kleinen Check, dann lade aktuelle version hoch · Markierungen kommen später, oder?",
+   "bezug": "Antworten für Lieferung A, Schnellcheck nach ähnlichen Stellen, Hochladen, Frage zu Markierungen",
+   "vorab": {
+    "f1": "Daten: karte.json, lage.json Viertel; Kategorien der Meldungen 14./15.11.",
+    "f2": "Annahme: dieselben Ursachen können anderswo stecken – geprüft mit Skript über die ganze Karte und Bildern an den Treffern.",
+    "f3": "Check, keine Änderung am Bau.",
+    "f4": "Skript: Grenzen ohne Straße, schmale Grünstreifen, Plätze an Wegen, Lücken an Straßenenden.",
+    "f5": "Bilder von oben an fünf Treffern.",
+    "f6": "Nur Doku und Hochladen."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten, Check, Hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schiefe Kreuzung Güterstraße (70°) bleibt",
+        "Schnellcheck"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
