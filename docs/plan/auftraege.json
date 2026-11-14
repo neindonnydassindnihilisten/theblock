@@ -9332,7 +9332,15 @@
      "nr": 1,
      "text": "Frage beantworten: was der Skill „create-map“ ist und ob er uns hilft",
      "status": "erfüllt",
-     "pruefung": []
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Skill „create-map“"
+       ]
+      }
+     ]
     }
    ]
   }

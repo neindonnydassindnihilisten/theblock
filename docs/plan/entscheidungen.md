@@ -1202,3 +1202,8 @@ Wortlaut (10:36, 10:38): „Ich dachte auch, die Karte verfügt über Daten, die
 Wortlaut (10:45): „Ich bin langsam einfach etwas ernüchtert davon, dass ich mich mittlerweile drauf verlassen kann dass du bei fast jeder Aufgabe nicht gründlich arbeitest und Dinge überspringst. … obwohl wir uns die ganzen failsafes, Checks und Regeln aufgebaut haben..“
 - Einschätzung Claude: Die Checks prüfen die Form (Abschnitt „Annahmen“ vorhanden, Uhrzeit nicht in der Zukunft), nicht den Inhalt. Sie finden Fehler, nachdem sie passiert sind. Was ich nicht bedenke, steht in keiner Liste (F37: die entscheidende Annahme über „Hof“ fehlte in den Annahmen). 37 Fehlereinträge und viele Regeln halte ich nicht alle gegenwärtig.
 - Vorschläge (nicht entschieden): kleinere Schritte mit Bild aus Spielersicht vor dem nächsten; ein zweiter, frischer Prüfer (eigener Agent) für Annahmen und Bilder vor jedem Okay und jeder Lieferung; Regeln auf wenige Fragen verdichten, die der Startbefehl schriftlich verlangt; keine großen Entscheidungen nachts.
+
+## 14.11.2026, 11:06 – Frage: Skill „create-map“ (eriknomitch)
+Wortlaut (11:04): „Was das: https://www.skillsdirectory.com/skills/eriknomitch-create-map“
+- Nachgesehen (Seite gelesen): Ein Skill für das Spiel „Workmelt“ – er baut kleine Deathmatch-Arenen (55 × 55 bis 120 × 120 m) aus Bildern oder Grundrissen als Layout-Tabellen plus Baufunktion in dessen eigener Engine. Kein Stadt- oder Geländegenerator.
+- Einschätzung: hilft uns nicht direkt (andere Engine, Arenen statt 2,3-km-Stadt, Karte von Hand statt aus Regeln); nicht installieren. Brauchbare Gedanken, die wir schon haben: alles im Code erzeugt, fester Zufall statt `Math.random`, Selbsttests je Karte.

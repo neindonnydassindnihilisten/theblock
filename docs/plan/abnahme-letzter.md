@@ -2,11 +2,11 @@
 
 Auftrag im Wortlaut: „Was das: https://www.skillsdirectory.com/skills/eriknomitch-create-map"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Frage beantworten: was der Skill „create-map“ ist und ob er uns hilft | ✔ erfüllt |  |
+| 1 | Frage beantworten: was der Skill „create-map“ ist und ob er uns hilft | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,6 +22,3 @@ Auftrag im Wortlaut: „Was das: https://www.skillsdirectory.com/skills/eriknomi
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1104 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
-
-## Fehler
-- Anforderung 1 ist „erfüllt" ohne Prüfung
