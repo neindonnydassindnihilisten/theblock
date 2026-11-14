@@ -1,24 +1,24 @@
 {
  "pruef": {
   "haeuser": 1296,
-  "sockel_median": 0.34,
+  "sockel_median": 0.56,
   "sockel_max": 11.46,
-  "sockel_ueber_3m": 21,
-  "boden_ueber_fussboden_max": 4.43,
-  "boden_ueber_fussboden_ueber_1m": 134,
-  "fussboden_an_tuer": 539,
+  "sockel_ueber_3m": 35,
+  "boden_ueber_fussboden_max": 2.36,
+  "boden_ueber_fussboden_ueber_1m": 8,
+  "fussboden_an_tuer": 0,
   "widerlager": {
    "enden": 12,
-   "hinterfuellt": 121
+   "hinterfuellt": 125
   },
   "kanten": {
-   "kai": 652,
-   "steil": 72,
-   "sport": 10,
-   "widerlager": 24,
+   "kai": 615,
+   "steil": 4074,
+   "sport": 17,
+   "widerlager": 29,
    "felder_trocken": 22,
-   "hinterfuellt": 121,
-   "zellen": 811
+   "hinterfuellt": 125,
+   "zellen": 5456
   },
   "boden": {
    "png_kb": 179,
@@ -39,7 +39,7 @@
     "beete_bp": 192
    }
   },
-  "gelaender_stuecke": 398,
+  "gelaender_stuecke": 483,
   "stuetzmauer_stuecke": 0,
   "durchfahrten": [
    {
@@ -401,7 +401,7 @@
    "z": 571.5,
    "blick": 2.191,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Gebäude"
   },
   {
    "n": "Test: Kreuzung eben – Feldstraße / Wallstraße",
@@ -409,7 +409,7 @@
    "z": 892.5,
    "blick": 1.571,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Gebäude"
   },
   {
    "n": "Test: Ring Ost Brückenanfang (Buckel, 14.11.)",
@@ -524,19 +524,10 @@
    "k": "Offene Befunde"
   },
   {
-   "n": "Test: Hang, Haustür (Fußboden -4.3 m)",
-   "x": 493.5,
-   "z": 742.5,
-   "blick": 1.661,
-   "unten": 1,
-   "fest": 1,
-   "k": "Plätze und Hang"
-  },
-  {
-   "n": "Test: Hang, Haus im Hang (Boden 4.4 m über Fußboden)",
-   "x": 538.5,
-   "z": 727.5,
-   "blick": -2.369,
+   "n": "Test: Hang, Haus im Hang (Boden 2.2 m über Fußboden)",
+   "x": 457.5,
+   "z": 865.5,
+   "blick": -0.959,
    "unten": 1,
    "fest": 1,
    "k": "Plätze und Hang"
@@ -810,10 +801,90 @@
    "blick": -1.486,
    "fest": 1,
    "k": "Hochbahn und Durchfahrten"
+  },
+  {
+   "n": "Test: Erdbau – FRAGE: Höfe am Hang in viele Terrassen geteilt (289 Mauerstücke im Block) – so lassen, oder lieber weniger, höhere Mauern?",
+   "x": 409.5,
+   "z": 892.5,
+   "blick": 1.751,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – höchste Mauer zwischen zwei Grundstücken (2.4 m) – steht die Mauer auf der Grenze, wirkt der Hof eben?",
+   "x": 478.5,
+   "z": 733.5,
+   "blick": 0.0,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Terrassen im steilen Grundstück (1.8 m) – Mauer quer zum Hang",
+   "x": 499.5,
+   "z": 1030.5,
+   "blick": 2.82,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Mauer am Gehweg mit Geländer (2.6 m) – Grundstück tiefer als die Straße",
+   "x": 1180.5,
+   "z": 583.5,
+   "blick": 1.893,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Mauer im Ostkreuz (1.8 m) – Höfe und Betriebsflächen eben, Mauer auf der Grenze?",
+   "x": 1939.5,
+   "z": 979.5,
+   "blick": 0.0,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Wohnhof an der Platte (öffentlich, Wiese ringsum öffentlich) – eben, Kante zur Wiese?",
+   "x": 1645.5,
+   "z": 322.5,
+   "blick": 1.599,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Toreinfahrt zwischen zwei Häusern – vom Gehweg als Rampe in den Hof?",
+   "x": 523.5,
+   "z": 889.5,
+   "blick": -2.554,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Treppe (1.7 m) – hier ist eine Rampe, die Treppe als Körper fehlt noch",
+   "x": 499.5,
+   "z": 346.5,
+   "blick": 0.0,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Haustür ins Hanggeschoss (Fußboden 2.6 m über dem Boden davor)",
+   "x": 448.5,
+   "z": 1297.5,
+   "blick": 1.571,
+   "fest": 1,
+   "k": "Neu zum Testen"
+  },
+  {
+   "n": "Test: Erdbau – Hinterhof im Kanalviertel als eine Ebene (22716 m²) – eben, ohne Buckel?",
+   "x": 757.5,
+   "z": 1219.5,
+   "blick": 1.571,
+   "fest": 1,
+   "k": "Neu zum Testen"
   }
  ],
  "weg_punkte": [
   149,
-  176
+  214
  ]
 }
