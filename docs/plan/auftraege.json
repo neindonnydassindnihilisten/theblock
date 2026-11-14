@@ -10772,10 +10772,10 @@
    "vorab": {
     "f1": "Daten: karte.json, lage.json Viertel; Kategorien der Meldungen 14./15.11.",
     "f2": "Annahme: dieselben Ursachen können anderswo stecken – geprüft mit Skript über die ganze Karte und Bildern an den Treffern.",
-    "f3": "Check, keine Änderung am Bau.",
+    "f3": "Check nach denselben Ursachen wie F43 (Grenze nicht mit Straße verschoben) und den Meldungen 23:38/00:00/00:19 (Streifen, Wegenden, wellige Grenze). Keine neue Ursache gefunden; nichts gehört in die Welt statt in den Generator (U2).",
     "f4": "Skript: Grenzen ohne Straße, schmale Grünstreifen, Plätze an Wegen, Lücken an Straßenenden.",
-    "f5": "Bilder von oben an fünf Treffern.",
-    "f6": "Nur Doku und Hochladen."
+    "f5": "Bilder von oben an fünf Treffern (Teich Ost, Wall West, Bahngelände, Korbfreunde, Kleingärten Ost x 1850): gerade Ränder, keine Wellen, kein Zwickel. Der Projektinhaber sieht sie im neuen Chat beim Planbild von Lieferung A.",
+    "f6": "Kleinster Schritt: nur Doku, Übergabe und Hochladen; der Projektinhaber kann vor Lieferung A einschreiten. Karte, Höhe, Wasser, Straßennetz und Welt bleiben unverändert."
    },
    "anforderungen": [
     {
