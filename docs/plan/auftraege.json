@@ -8534,6 +8534,50 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0202",
+   "zeit": "2026-11-14 02:02",
+   "wortlaut": "Müssen wir jetzt einiges nochmal frisch machen mit den neuen festen Infos damit wir nicht unnötig flicken? Können wir dann auch mehr auf einmal generieren? Oder was geht jetzt? Cool wäre es wenn man überall klettern könnte was da kollisionen hat, recherchiere im Internet über Games mit tollen Parkour und Kletter Mechanics.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antwort: was neu gemacht wird statt geflickt, ob mehr auf einmal generiert werden kann",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "## Neu statt flicken"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Recherche im Internet: Spiele mit guten Parkour- und Klettermechaniken, festgehalten mit Quellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/quellen.json",
+       "enthaelt": [
+        "kletter-studie.md"
+       ]
+      }
+     ]
+    }
+   ],
+   "hinweis": "Frage und Recherche, kein Bauschritt. Startbefehl „bewegung“ lief um 02:02; der Quellen-Check „bewegung“ besteht erst mit dem Entwurf docs/plan/bewegung.md und dem Abgleich der Leseliste – vorher wird an der Bewegung nichts gebaut."
   }
  ]
 }

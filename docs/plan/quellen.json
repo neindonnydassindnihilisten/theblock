@@ -183,7 +183,8 @@
     "docs/plan/zaeune-durchgaenge.md",
     "docs/plan/weltaufbau.md",
     "docs/plan/sichten-animationen.md",
-    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md"
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+    "docs/plan/kletter-studie.md"
    ],
    "stand": {},
    "abgeglichen": ""
@@ -204,7 +205,8 @@
     "docs/plan/architektur.md",
     "docs/plan/viertel.md",
     "docs/plan/verbindungen-karte2.md",
-    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md"
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+    "docs/plan/kletter-studie.md"
    ],
    "stand": {},
    "abgeglichen": ""
@@ -1319,7 +1321,7 @@
   {
    "id": "Q-BW1",
    "quelle": "re3-Studie 24 (Lesestand) und 0",
-   "inhalt": "Vor dem Bau: Kollision und Bewegung der Figur im Quelltext von GTA 3 und San Andreas im Wortlaut lesen (bisher nur „Überblick“ bzw. „nicht gelesen“); Lesekopien /home/claude/quellen/re3 und /sa",
+   "inhalt": "Vor dem Bau: Kollision und Bewegung der Figur im Quelltext von GTA 3 und San Andreas im Wortlaut lesen (bisher nur „Überblick“ bzw. „nicht gelesen“); Lesekopien /home/claude/quellen/re3 und /sa – 14.11., 02:04: Klettern in SA im Wortlaut gelesen (kletter-studie 1); Fallen, Landen, Kollision allgemein noch offen",
    "wohin": "bewegung",
    "systeme": [
     "bewegung"
@@ -1329,7 +1331,7 @@
   {
    "id": "Q-BW2",
    "quelle": "zaeune-durchgaenge 7.5 (San Andreas, Untergründe)",
-   "inhalt": "Steilhang als Oberfläche (nicht hochrennen), „nicht sprinten“ auf Zäunen und Blech, Klettern als Voreinstellung; Kletterhöhe steht im Programm, nicht gemessen",
+   "inhalt": "Steilhang als Oberfläche (nicht hochrennen), „nicht sprinten“ auf Zäunen und Blech, Klettern als Voreinstellung; Kletterhöhe steht im Programm, nicht gemessen – Kletterhöhe gemessen 02:04 im Quelltext: etwa 2,4 m Stand, 2,9 m Sprung",
    "wohin": "bewegung",
    "systeme": [
     "bewegung"
@@ -1443,6 +1445,88 @@
    "wohin": "generator",
    "systeme": [
     "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL1",
+   "quelle": "GTA SA Quelltext TaskSimpleClimb (Lesekopie)",
+   "inhalt": "Prüfgitter vor der Figur, Kletterhöhe etwa 2,4 m Stand / 2,9 m Sprung, Hängen–Hochziehen–Drüber, Platz oben prüfen",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL2",
+   "quelle": "GTA SA surfinfo.dat (Originaldaten, nur gelesen)",
+   "inhalt": "179 Untergründe, 13 nicht kletterbar; Steilhang ohne Hochrennen; nicht sprinten",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL3",
+   "quelle": "Dying Light 1/2 (Game Developer, TechRadar)",
+   "inhalt": "Kanten errechnen statt 50.000 setzen; Stadtmaße an Figurmaße",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung",
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL4",
+   "quelle": "AC Unity/Shadows (GameSpot, RPG Site)",
+   "inhalt": "Parkour runter, sicher fallen lassen, Sperrflächen lenken Wege",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung",
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL5",
+   "quelle": "Breath of the Wild (Zelda Wiki, Zelda Dungeon)",
+   "inhalt": "Ausdauer als Grenze, Fluss ohne Stopp",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL6",
+   "quelle": "Mirror's Edge Catalyst (EA)",
+   "inhalt": "Wegweiser in drei Stufen, Wege aus Testläufen",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL7",
+   "quelle": "Jusant, Kotaku",
+   "inhalt": "kleine klare Strafe, Animation und Können",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL8",
+   "quelle": "Spider-Man 2 GDC 2024",
+   "inhalt": "mehr Tempo heißt alles nachziehen",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
    ],
    "status": "offen"
   }
