@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 5, 14.11.2026, 22:37)
+# THE BLOCK – Übergabe (Fassung 6, 14.11.2026, 23:45)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -26,7 +26,7 @@
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
 | 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
 | 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), abgenommen 22:03**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
-| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut 22:37**; als Nächstes A (Flächenplan: bestätigte Sonderflächen als feste Flächen setzen, dann Grundstücke), dann B Häuser, C Einrichtung |
+| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut und nach sechs Meldungen nachgebessert (23:45)**. **Als Nächstes Lieferung A** (Flächenplan, Grundstücke). Offen beim Projektinhaber: (1) schiefe Kreuzung Güterstraße 70° – darf sie bleiben? (2) Die sechs bestätigten Sonderflächen (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz) als feste Flächen setzen, vorher Planbild – nach F42 sind fünf der sechs Restblöcke verschwunden |
 | 6 | offen |
 
 ## Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)
@@ -44,6 +44,11 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 | Keine fahrenden Autos, keine Ampeln, keine Schilder | kommt in Schritt 6 | noch nichts zu beurteilen |
 | Flache Farben statt Bildern (Asphalt, Pflaster, Gras) | Einkleiden nach den sechs Schritten | noch nichts zu beurteilen |
 | Geländer am Kartenrand | gewollt (Grenze der Spielwelt) | – |
+
+## Für den nächsten Chat (Stand 14.11., spät)
+- Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`.“ **Achtung: die Arbeit dieses Chats liegt nur lokal (Commits bis heute Nacht, nicht hochgeladen).** Wenn der neue Chat das Repository nicht mit diesem Stand findet, gilt Abschnitt „Hochladen“ – der Projektinhaber hat Hochladen vorerst abgelehnt („nächster Zweig sollte mehr Fortschritt beinhalten“); also im selben Chat-Fenster weitermachen oder vorher hochladen lassen.
+- Werkzeuge: `tools/karte3/` (lage, gen, netz, pruef, pruef_netz, welt3, plan), Ladetest `test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle), Bilder von oben `test/karte3-blick.cjs`.
+- Fehlerliste bis F43; F41–F43 betreffen Prüfer, die weniger prüfen als versprochen, und Daten, die beim Verlegen einer Linie zurückbleiben.
 
 ## Ablauf (schlank)
 1. Kurzer Bauzettel (eine halbe Seite: was, woran fertig) → Okay → bauen.

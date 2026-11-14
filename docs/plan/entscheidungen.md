@@ -1341,3 +1341,10 @@ Wortlaut (23:15): „Was ist hier passiert?“ (Wendekreis an der Feldstraße) �
 - **Kreisverkehr:** Mittelinsel als sauberer Kreis ohne inneren Gehweg; Ring mit 48 statt 24 Ecken; an allen Einmündungen der Karte runden die Bordsteine die Ecken ab (weiches Maximum der Straßenbänder, nur Darstellung).
 - **Fußwege:** Auf jedem Weg ohne Fahrbahn malte der Shader einen Bordstein auf die Mittelachse (gleiche Ursache wie 21:40 bei den Fußgängerzonen, damals nur dort behoben). Gemessen „Bordstein ohne Fahrbahn“: vorher 4.808 Bildpunkte, jetzt 0. Wege biegen mit 8 m Bogen statt Knick ab.
 - Noch offen vom Projektinhaber: schiefe Kreuzung Güterstraße (70°); Sonderflächen als feste Flächen setzen.
+
+## 14.11.2026, 23:45 – Drei weitere Meldungen behoben (Baulandstreifen, Wege in den Kleingärten, Beulen an Einmündungen)
+Wortlaut (23:38, gekürzt): „Bild 1: ist der beige bereich an der straße richtig so? … Bild 2: Wege weird? Bild 3: Jedes Straßenende kreiert eine ‚Beule‘ an der Straße an die sie anschließt … Sag mir übrigens bitte bescheid wenn der Chat ineffizient oder zu lang oder unübersichtlich wird“
+- **Beige Streifen:** schmale Baulandstreifen (unter 12 m breit) zwischen Straße und Grün – kein Haus passt hinein. Sie werden jetzt Grün (fünf Stellen).
+- **Wege in den Kleingärten:** folgen jetzt der Richtung der Straßen am Rand; Einmündungen von Wegen mindestens 18 m auseinander oder genau gegenüber. Gemessen „Wegenden 1,5–15 m auseinander“: vorher 22, jetzt 0.
+- **Beulen:** verursacht in der Runde davor (weiches Maximum der Straßenbänder zusammen mit den runden Kappen der Straßenenden). Straßen enden jetzt gerade; die Bordsteinbögen in den Ecken bleiben.
+- **Chat:** Empfehlung, für Lieferung A einen neuen Chat zu öffnen (Übergabe ist aktuell).

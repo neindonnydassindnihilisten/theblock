@@ -19,8 +19,8 @@ MUSTER = {   # Abstand der Straßen (lang × kurz, Meter), Klasse, Winkelstreuun
     'Bahnhofsviertel': dict(tl=120, ts=82, kl='wohn', streu=0, ausrichten=True, enden=('gruen',)),
     'Hafen West': dict(tl=160, ts=100, kl='sammel', streu=0, ausrichten=True, enden=('kai',)),
     'Gewerbe am Güterbahnhof': dict(tl=140, ts=90, kl='sammel', streu=0, ausrichten=True, enden=('gleis',)),
-    'Kleingärten West': dict(tl=80, ts=45, kl='weg', streu=0),
-    'Kleingärten Ost': dict(tl=80, ts=45, kl='weg', streu=0),
+    'Kleingärten West': dict(tl=80, ts=45, kl='weg', streu=0, ausrichten=True),     # Wege rechtwinklig zu den Straßen am Rand (Meldung 23:38)
+    'Kleingärten Ost': dict(tl=80, ts=45, kl='weg', streu=0, ausrichten=True),
     'Brache': dict(tl=220, ts=160, kl='weg', streu=8),
     'Platte West': dict(tl=260, ts=200, kl='weg', streu=0),          # Wohnwege zwischen den Höfen innerhalb der Ringstraße
     'Platte Ost': dict(tl=260, ts=200, kl='weg', streu=0),
@@ -396,13 +396,14 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                       # S5/S6: auf derselben Straße kein Knoten (Ende oder Kreuzung) zwischen 1,5 und 42 m; bestehende Knoten des Netzes auch nicht genau getroffen
                       konflikt = False
                       for ie, (art, qq, si) in enumerate(enden):
-                          if art != 'strasse' or kl == 'weg': continue
+                          if art != 'strasse': continue
                           linie = SEGSTR[si]; arm_neu = lin_c if ie == 0 else -lin_c           # Richtung des neuen Arms vom Endpunkt in die Fläche
                           # S6/S6b nach Klasse der Zielstraße (strassenbau.md): Einmündung an Haupt-/Sammelstraße ≥ 48 m, Kreuzungen an der Hauptstraße ≥ 72 m, an der
                           # Sammelstraße ≥ 54 m, sonst ≥ 42 m; im alten Kern überall 42 m. Je 2 m Reserve.
                           klz = SEGKL[si]; alt = bool(VM['Altstadt'][min(int(qq[1] / M), T.shape[0] - 1), min(int(qq[0] / M), T.shape[1] - 1)])
                           g_ein = 32 if alt else 44 if klz not in ('haupt', 'sammel', 'schnell') else 50
                           g_kreuz = 32 if alt else {'haupt': 74, 'schnell': 74, 'sammel': 56}.get(klz, 44)
+                          if kl == 'weg': g_ein = g_kreuz = 18          # Wege: Einmündungen mindestens 18 m auseinander oder genau gegenüber (Meldung 23:38: fünf Wege in einem Punkt)
                           S_l = _segs([dict(p=linie, kl='wohn')], True); gegenueber = None
                           for e2 in KNOTEN:
                               dd = math.dist(qq, e2)

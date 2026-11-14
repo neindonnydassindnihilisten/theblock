@@ -101,6 +101,11 @@ for _v in L['viertel']:                                       # je Viertel getre
     _lab, _n = ndi.label((T == 8) & _vm & ~_pl); _gr = np.bincount(_lab.ravel()); _klein = (_gr * M * M < (3000 if _v['n'] == 'Bahnhofsviertel' else 1000)); _klein[0] = False     # Bahnhofsviertel (Wiederaufbau der 50er, Zeilen im Grün): Reste unter 0,3 ha werden Grünanlage
     T[_klein[_lab]] = 3; NETZ_INFO['restflaechen_gruen'] += int(_klein.sum())
 
+# Schmale Baulandstreifen (unter 12 m breit, mindestens 12 Felder) zwischen Straße und Grün werden Grün – kein Haus passt hinein (Meldung 23:38, Bild 1)
+_B = T == 8; _yy, _xx = np.mgrid[-2:3, -2:3]; _thin = _B & ~ndi.binary_opening(_B, structure=(_xx ** 2 + _yy ** 2) <= 4.5)
+_lab, _n = ndi.label(_thin); _gr = np.bincount(_lab.ravel()); _gross = _gr >= 12; _gross[0] = False
+T[_gross[_lab]] = 3; NETZ_INFO['schmal_gruen'] = int(_gross.sum())
+
 # Sonderflächen: Großblöcke (über 2 × Obergrenze) bekommen einen Vorschlag zur Nutzung; belegt werden sie in Schritt 5. Gleiche Messung wie K5b im Prüfer.
 SONDER = []
 for _v in L['viertel']:

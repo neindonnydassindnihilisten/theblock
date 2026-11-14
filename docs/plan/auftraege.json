@@ -10636,6 +10636,79 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-2338",
+   "zeit": "2026-11-14 23:38",
+   "system": "generator",
+   "wortlaut": "Bild 1: ist der beige bereich an der straße richtig so? … Bild 2: Wege weird? Bild 3: Jedes Straßenende kreiert eine ‚Beule‘ … Chat ineffizient?",
+   "bezug": "Drei Meldungen (Baulandstreifen, Wege Kleingärten, Beulen) und Frage nach dem Chat",
+   "vorab": {
+    "f1": "Daten: Felder T (Bauland 8), Wege der Kleingärten (karte.json kl weg), Bodenkarte R/G aus welt3._band_glatt (runde Kappen an Straßenenden + weiches Maximum).",
+    "f2": "Annahmen: (a) die beigen Streifen sind Bauland unter 12 m Breite – gemessen per Öffnung: drei Stück über 12 Felder; (b) die Beulen kommen von den Kappen jenseits der Querstraßenmitte – geprüft am Bild nach geraden Enden.",
+    "f3": "Beulen: selbst verursacht in der Runde 23:20 (weiches Maximum). Streifen und Wege: Regeln fehlten. Generator bzw. Zeichnung.",
+    "f4": "Messung vor der Änderung: schmale Baulandteile (3), Wegenden 1,5–15 m auseinander (22).",
+    "f5": "Bilder von oben: Wall, Kleingärten West, Nordstraße, Kreisverkehr.",
+    "f6": "Nur diese drei Stellen; keine neuen Straßen."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Schmale Baulandstreifen werden Grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/gen.py",
+       "enthaelt": [
+        "Schmale Baulandstreifen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Wege der Kleingärten geordnet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/netz.py",
+       "enthaelt": [
+        "Wege: Einmündungen mindestens 18 m auseinander"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Keine Beulen an Einmündungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Gerade Enden statt runder Kappen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Frage nach dem Chat beantworten, Übergabe für einen neuen Chat",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Für den nächsten Chat"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

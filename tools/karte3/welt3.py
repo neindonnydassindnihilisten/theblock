@@ -69,9 +69,14 @@ def _band_glatt(edges, W_, H_, k=1.2):
         i0 = max(int((min(xs_) - rand) * S_), 0); i1 = min(int((max(xs_) + rand) * S_) + 1, W_ * S_); j0 = max(int((min(ys_) - rand) * S_), 0); j1 = min(int((max(ys_) + rand) * S_) + 1, H_ * S_)
         if i0 >= i1 or j0 >= j1: continue
         X_, Y_ = np.meshgrid((np.arange(i0, i1) + .5) / S_, (np.arange(j0, j1) + .5) / S_); d = np.full(X_.shape, 1e9)
-        for (x0, y0), (x1, y1) in zip(p, p[1:]):
+        zu = len(p) > 3 and math.dist(p[0], p[-1]) < 1e-6; nseg = len(p) - 1
+        for si_, ((x0, y0), (x1, y1)) in enumerate(zip(p, p[1:])):
             dx, dy = x1 - x0, y1 - y0; l2 = dx * dx + dy * dy or 1e-9
-            t = np.clip(((X_ - x0) * dx + (Y_ - y0) * dy) / l2, 0, 1); d = np.minimum(d, np.hypot(X_ - (x0 + t * dx), Y_ - (y0 + t * dy)))
+            tr = ((X_ - x0) * dx + (Y_ - y0) * dy) / l2; t = np.clip(tr, 0, 1); dd = np.hypot(X_ - (x0 + t * dx), Y_ - (y0 + t * dy))
+            # Gerade Enden statt runder Kappen (Meldung 23:38: jede einmündende Straße machte mit ihrer Kappe eine Beule auf der anderen Seite der Querstraße)
+            if not zu and si_ == 0 and l2 > 1e-6: dd = np.where(tr < 0, 1e9, dd)
+            if not zu and si_ == nseg - 1 and l2 > 1e-6: dd = np.where(tr > 1, 1e9, dd)
+            d = np.minimum(d, dd)
         R[j0:j1, i0:i1] = smax(R[j0:j1, i0:i1], w / 2 - d); G[j0:j1, i0:i1] = smax(G[j0:j1, i0:i1], w / 2 + sw - d)
     return R, G
 _R, _G = _band_glatt(_kanten, W, H)
