@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 6, 14.11.2026, 23:45)
+# THE BLOCK – Übergabe (Fassung 7, 14.11.2026, 23:51)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -45,10 +45,12 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 | Flache Farben statt Bildern (Asphalt, Pflaster, Gras) | Einkleiden nach den sechs Schritten | noch nichts zu beurteilen |
 | Geländer am Kartenrand | gewollt (Grenze der Spielwelt) | – |
 
-## Für den nächsten Chat (Stand 14.11., spät)
-- Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`.“ **Achtung: die Arbeit dieses Chats liegt nur lokal (Commits bis heute Nacht, nicht hochgeladen).** Wenn der neue Chat das Repository nicht mit diesem Stand findet, gilt Abschnitt „Hochladen“ – der Projektinhaber hat Hochladen vorerst abgelehnt („nächster Zweig sollte mehr Fortschritt beinhalten“); also im selben Chat-Fenster weitermachen oder vorher hochladen lassen.
-- Werkzeuge: `tools/karte3/` (lage, gen, netz, pruef, pruef_netz, welt3, plan), Ladetest `test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle), Bilder von oben `test/karte3-blick.cjs`.
-- Fehlerliste bis F43; F41–F43 betreffen Prüfer, die weniger prüfen als versprochen, und Daten, die beim Verlegen einer Linie zurückbleiben.
+## Für den nächsten Chat (Stand 14.11., 23:51)
+- **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (hochgeladen 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
+- **Als Nächstes:** Lieferung A (`bauzettel-karte3-schritt4-5.md`). Vorher die zwei offenen Fragen klären: schiefe Kreuzung Güterstraße (70°) und die sechs Sonderflächen als feste Flächen mit Planbild.
+- **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
+- **Fehlerliste bis F43** (`arbeitsregeln.md`). F41–F43: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück.
+- **Spieldatei an den Projektinhaber** immer per Datei (SendUserFile), nie online.
 
 ## Ablauf (schlank)
 1. Kurzer Bauzettel (eine halbe Seite: was, woran fertig) → Okay → bauen.
@@ -61,7 +63,7 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 
 ## Wo das Projekt liegt
 - **GitHub, privat:** `neindonnydassindnihilisten/theblock`, Zweig `claude/stand-vor-reset`. Dort liegt der Stand vor diesem Chat (Commit `f09f41d`). Den Code-Stand vor dem Reset hat Commit `678e6cd`.
-- **In diesem Chat entstanden, nur lokal in `/home/claude/theblock`, nicht hochgeladen** (Entscheidung 16:14: „einfach dokumentieren damit später hochladen möglich ist“). Die Commits liegen auf `f09f41d`:
+- **Früher nur lokal, seit 23:51 im Zweig `claude/karte3`** (Entscheidung 16:14: „einfach dokumentieren damit später hochladen möglich ist“). Die Commits liegen auf `f09f41d`:
   - Bauzettel Karte 3
   - Abnahme-Prüfung `tools/alt_pruef.sh`
   - Lageplan Entwurf 2
