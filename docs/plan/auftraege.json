@@ -10204,7 +10204,7 @@
     },
     {
      "nr": 2,
-     "text": "Markt nur für Fußgänger: keine Fahrstraße endet am Markt, Wendekreise davor",
+     "text": "Markt nur für Fußgänger: keine Fahrstraße endet am Markt, Wendekreise davor (seit 20:52 Variante A: Fußgängerzone statt Wendekreis, siehe Auftrag 2059)",
      "status": "erfüllt",
      "pruefung": [
       {
@@ -10275,6 +10275,147 @@
       {
        "art": "blick",
        "was": "Sprungpunkte „Neu zum Testen“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-2059",
+   "zeit": "2026-11-14 20:59",
+   "system": "generator",
+   "wortlaut": "1. A (Markt) · 1. Ja, eine Beschreibung wie es aussehen sollte wäre teilweise auch nicht schlecht 2. Glatte Ränder jetzt 3. Ok",
+   "bezug": "Paket nach der Kritik 20:45: Markt als Fußgängerzone, Wallweg-Fehler, glatte Ränder, Soll-Texte und Legende an den Sprungpunkten, Sonderflächen probieren, Tabelle „Was du jetzt beurteilen kannst“",
+   "vorab": {
+    "f1": "Daten: karte.json (Torstraßen und Gassen, die am Markt enden; Wendekreise), Feldtypen T (Grün 3, Bauland 8, Straße 1/2), Bodenkarte der Welt (R, G aus Linien glatt; B je 1,5-m-Bildpunkt aus den Feldern, stufig). Der Wallweg ist 3 m breit gezeichnet, seine Felder (Mitte ≤ 2,25 m) aber als Hof gemalt – daher doppelt und stufig (welt3.py: A[1,2] = 8).",
+    "f2": "Annahmen: (a) Straßen zum Markt haben vor dem Markt eine Kreuzung – geprüft beim Bau (sonst ganz Fußgängerzone); (b) glatte Grünränder lassen sich aus den Feldern gewinnen (geglättete Fläche, Mitte der Kante) – gemessen mit Treppenecken vor und nach; (c) die Spiellogik bleibt beim Feld – nur Darstellung.",
+    "f3": "Ursache Markt: falsche Frage (entweder/oder) plus stur angewandte Regel. Ursache Stufen: keine Stelle im Plan zuständig. Gegen U2: Fußgängerzone im Generator; Glätten ist nur Darstellung wie der Spiegel unter der Böschung.",
+    "f4": "Vor dem Bau: Prüfer für Fußgängerzone (Markt ohne Fahrstraßen-Ende, jede Fußgängerzone verbindet Markt und Straße), Zähler „Treppenecken an Grünrändern“ in welt3.py mit Ausgangswert.",
+    "f5": "Bilder aus der Sicht von oben: Markt, Wallanlagen (dein Bild 2/3), Teich, Grünstreifen am Damm; vorher/nachher.",
+    "f6": "Nicht angefasst: Hauptstraßen, Höhe, Wasser, Karte 2. Kleinster Schritt: erst Markt und Prüfer, dann Darstellung, dann Texte und Sonderflächen, eine Lieferung."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Kritik und Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Markt als Fußgängerzone (Variante A)",
+        "Glatte Ränder jetzt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Markt nur für Fußgänger, Variante A: Fußgängerzonen bis zur letzten Kreuzung, keine Sackgasse und kein Wendekreis am Markt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     Markt für Fußgänger: [1-9]\\d* Fußgängerzonen, ohne Verbindung 0, Wendekreise am Markt 0",
+        "Netz Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Glatte Ränder (Grün, Wege, Wasser) in der Darstellung; Wallweg nicht mehr doppelt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/welt3.py",
+       "erwartet": [
+        "Grünränder auf Feldgrenzen: [0-6]\\d\\.\\d % \\(ohne Glätten: 100\\.0 %\\)",
+        "dist/der-block-karte3.html"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Soll-Text und Legende an den Sprungpunkten; Karte mit M; schneller mit Umschalt+X",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_motor.html",
+       "enthaelt": [
+        "function zeigeSoll",
+        "function karteSchalten",
+        "?120:32"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "test/karte3-lade.cjs",
+       "enthaelt": [
+        "Karte öffnet nicht",
+        "Soll-Text fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Sonderflächen als Vorschlag ausgewiesen, K5b",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     K5b Großblöcke",
+        "Sonderflächen \\(Vorschlag\\)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Befunde des zweiten Prüfers (Wendefalle, Wasser unter der Brücke, Bordstein in der Fußgängerzone)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     S11b Knoten, an denen man nur wenden kann \\(Einbahn\\): 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Tabelle „Was du jetzt beurteilen kannst“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Was du jetzt beurteilen kannst"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Projektinhaber testet im Spiel",
+     "status": "offen",
+     "fehlt": "Spieldatei geliefert, Blick im Spiel steht aus.",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Markt, Wall, Teich, Karte M, Soll-Texte"
       }
      ]
     }

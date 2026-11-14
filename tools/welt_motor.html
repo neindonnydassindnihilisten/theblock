@@ -16,6 +16,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 #ego{position:fixed;inset:0;pointer-events:none;display:none}
 #rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.2) 100%)}
 #namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
+#soll{left:50%;top:64px;transform:translateX(-50%);max-width:560px;display:none}#soll b.t{display:block;margin-bottom:3px}#soll .z{margin:2px 0}#soll .leg{margin-top:6px;font-size:12px;color:#3c352c}#soll .leg i{display:inline-block;width:11px;height:11px;border:1px solid #2b2620;vertical-align:-1px;margin:0 3px 0 8px}#soll .x{position:absolute;right:6px;top:2px;cursor:pointer}
+#karte{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(43,38,32,.55)}#karte canvas{width:auto;height:auto;max-width:94vw;max-height:94vh;border:2px solid #2b2620;cursor:crosshair;background:#efe9dc}#karte .zettel{left:12px;top:12px}
 #fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
 </style></head><body>
 <canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
@@ -24,8 +26,10 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 <div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button></div>
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
-<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
+<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
 <div id="namen"></div>
+<div class="zettel" id="soll"></div>
+<div id="karte"><canvas id="kartebild"></canvas><div class="zettel"><b>Karte</b> (M oder Esc schließt) · Klick: dorthin springen · roter Punkt: du · gelb: Neu zum Testen</div></div>
 <div id="fehler"></div>
 <script>__VERKEHRKERN__</script>
 <script>
@@ -50,7 +54,7 @@ let BF=null;
 function bodenAbstand(x,z){const s=BF.s,u=Math.min(Math.max(x/FM*s-.5,0),BF.w-1.001),v=Math.min(Math.max(z/FM*s-.5,0),BF.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*BF.w+i,
   l=(A)=>((A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+BF.w]*(1-a)+A[k+BF.w+1]*a)*b-128)/BF.k;return[l(BF.r),l(BF.g)]}
 function typ(x,z){if(!BF)return feldtyp(x,z);if(x<0||z<0||x>=WX||z>=WZ)return 0;const a=BF.a[Math.floor(z/FM*BF.s)*BF.w+Math.floor(x/FM*BF.s)];if(a===4)return a;
- const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a}
+ const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a===BF.pflaster?2:a}
 const TYPNAME={1:'Fahrbahn',2:'Gehweg',3:'Wiese',4:'Wasser',5:'Haus',8:'Hof',9:'Brücke oder Steg',14:'Sand'};
 const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM;let GZ=D.gel.z?Float32Array.from(D.gel.z,v=>v/10):null;   // Höhe je Feld; seit „Boden formen“ (13.11.) als Bild (16 bit in Rot und Grün, Dezimeter + Versatz), gelesen in laden()
 // Höhe an der Stelle (x, z): zwei Dreiecke je Rasterfeld, genau wie das Bodennetz – Füße, Häuser und Kameras fragen nur diese Funktion
@@ -86,16 +90,19 @@ const NEBEL=`uniform vec3 nebelf;uniform float nebel;vec3 dunst(vec3 c,float d){
 // Karo-Probe (13.11.): karo = 3 legt ein Raster der Welt (0,5 m) über alle Flächen; sonst aus
 const KARO=`uniform float karo;in vec3 vp;vec3 raster(vec3 c,vec2 q,float d){if(karo<2.5)return c;vec2 g=q/.5,a=abs(fract(g-.5)-.5)/max(fwidth(g),vec2(1e-5));float l=1.-min(min(a.x,a.y),1.);return mix(c,c*vec3(.66,.76,.92),l*.55*clamp(1.-d/70.,0.,1.));}`;
 // Bodenart je Bildpunkt aus der Bodenkarte (Abstände zu Fahrbahn- und Gehwegkante, gemittelt – daher glatte Kanten; Bodenart außen ohne Mitteln). Gleiche Regel wie typ().
-const BODENART=`uniform sampler2D F;uniform float fs,fk;
+// Glatte Grünränder (14.11., 20:59): zweites Bild GR – R: Grünanteil weich (> 128 = Grün), G: Bodenart, wo kein Grün ist. Nur Darstellung; das Spiel liest die Felder.
+const BODENART=`uniform sampler2D F;uniform sampler2D GR;uniform float fs,fk,hatGr;
 float bodenart(vec2 uv,out float rb,out float gb){vec3 f=texture(F,uv).rgb*255.;rb=(f.r-128.)/fk;gb=(f.g-128.)/fk;float a=floor(texelFetch(F,ivec2(clamp(uv*fs,vec2(0.),vec2(fs-1.))),0).b*255.+.5);
- if(a==4.)return a;if(rb>0.)return 1.;if(gb>0.)return 2.;return a;}
+ if(a==4.)return a;if(rb>0.)return 1.;if(gb>0.)return 2.;
+ if(hatGr>.5){if(texture(GR,uv).r*255.>128.)return 3.;return floor(texelFetch(GR,ivec2(clamp(uv*fs,vec2(0.),vec2(fs-1.))),0).g*255.+.5);}
+ return a;}
 float bordstein(float rb,float t,out float fuge){float px=fwidth(rb)+1e-4,e=-rb;fuge=t==2.?1.-smoothstep(0.,px*1.2+.015,abs(e)):0.;return t==2.?1.-smoothstep(.21-px,.21+px,e):0.;}`;
 const P_TEX=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;
 void main(){vec4 t=texture(T,vuv);if(t.a<.42)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);
 const P_BODEN=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}${BODENART}out vec4 o;
-vec3 farbe(float t){return(t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):vec3(239,233,220))/255.;}
+vec3 farbe(float t){return(t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}
 void main(){float rb,gb,fu;float t=bodenart(vuv,rb,gb);vec3 c=farbe(t);float k=bordstein(rb,t,fu);c=mix(c,vec3(.82,.81,.78),k);c*=1.-.35*fu;o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`);
 const P_WAND=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float bw;${NEBEL}${KARO}out vec4 o;
@@ -113,8 +120,8 @@ void main(){float rb,gb;float t=bodenart(vuv,rb,gb);vec2 q=vp.xz;vec3 a=texture(
  o=vec4(dunst(c*vc,vd),1.);}`);
 // Körper: Farbe je Ecke; an Wänden feine Linien je Geschoss und je 3 m (Maßstab), Sockel dunkler; Dach (uv.y < -50) ohne Linien
 const P_FARBE=prog(VS,`#version 300 es
-precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}out vec4 o;
-void main(){vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;else{float k=clamp(1.-vd/380.,0.,1.);c*=mix(1.,mix(.84,1.,smoothstep(0.,.04,fract(vuv.y))),k);c*=mix(1.,mix(.94,1.,smoothstep(0.,.03,fract(vuv.x/3.))),k);}}c=raster(c,vuv.y>-50.?vec2(vuv.x,vp.y):vp.xz,vd);o=vec4(dunst(c,vd),1.);}`);
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}uniform sampler2D GR;uniform float wmask;uniform vec2 welt;out vec4 o;
+void main(){if(wmask>.5&&texture(GR,vp.xz/welt).b*255.<128.)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;else{float k=clamp(1.-vd/380.,0.,1.);c*=mix(1.,mix(.84,1.,smoothstep(0.,.04,fract(vuv.y))),k);c*=mix(1.,mix(.94,1.,smoothstep(0.,.03,fract(vuv.x/3.))),k);}}c=raster(c,vuv.y>-50.?vec2(vuv.x,vp.y):vp.xz,vd);o=vec4(dunst(c,vd),1.);}`);
 // ---------- Texturen ----------
 const tex={};const ani=gl.getExtension('EXT_texture_filter_anisotropic');
 function bild(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
@@ -144,8 +151,9 @@ async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.N
   const a=await bild(D.karo.a),b=await bild(D.karo.b);tex.karo0=wdh(tex2d(pot(a)));tex.karo1=wdh(tex2d(pot(b)));tex.karo2=wdh(tex2d(pot(a,true)));tex.karo3=tex.karo0}
  // Bodenkarte (welt_boden.py): einmal entpackt, dieselben Zahlen für Shader (Textur) und Spiel (typ)
  {const im=await bild(D.boden.src),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;
-  BF={w:c.width,h:c.height,s:D.boden.s,k:D.boden.k,park:D.boden.parkplatz,r:new Uint8Array(n),g:new Uint8Array(n),a:new Uint8Array(n)};for(let i=0;i<n;i++){BF.r[i]=d[i*4];BF.g[i]=d[i*4+1];BF.a[i]=d[i*4+2]}
-  tex.boden=tex2d(c,false);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)}}
+  BF={w:c.width,h:c.height,s:D.boden.s,k:D.boden.k,park:D.boden.parkplatz,pflaster:D.boden.pflaster??-1,r:new Uint8Array(n),g:new Uint8Array(n),a:new Uint8Array(n)};for(let i=0;i<n;i++){BF.r[i]=d[i*4];BF.g[i]=d[i*4+1];BF.a[i]=d[i*4+2]}
+  tex.boden=tex2d(c,false);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  if(D.boden.gruen){const ig=await bild(D.boden.gruen),cg=document.createElement('canvas');cg.width=ig.width;cg.height=ig.height;cg.getContext('2d').drawImage(ig,0,0);tex.gruen=tex2d(cg,false);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}}}
 // ---------- Geometrie ----------
 function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
@@ -246,11 +254,11 @@ function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!block
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
 const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6};
 let AL=null;
-function sprung(i){const o=D.orte[i];if(!o)return;sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
 let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
 addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig-e.movementY*.0026))}});
@@ -271,6 +279,20 @@ function devSchalten(){const d=document.getElementById('dev');d.classList.toggle
 document.getElementById('devkopf').onclick=devSchalten;window.__dev=devSchalten;
 const GRAV=11;
 // Springen, ganz einfach (Stand der Probe, 12.11., 17:26): keine Puste, keine Fitness, kein Sturz. Weitere Mechaniken werden einzeln entworfen.
+// Soll-Text am Sprungpunkt (14.11., 20:59: „eine Beschreibung wie es aussehen sollte“): was man hier sieht, was noch fehlt, dazu die Farben des Rohbaus
+var LEGENDE=[['#868482','Fahrbahn'],['#cdc6b8','Gehweg, Weg, Pflaster'],['#a6b28a','Grün'],['#d6cdb0','Bauland, Hof'],['#8ca6b4','Wasser']];
+function zeigeSoll(o){const e=document.getElementById('soll');if(!o||!(o.soll||o.fehlt)){e.style.display='none';return}
+ e.innerHTML='<span class="x" onclick="this.parentNode.style.display=\'none\'">✕</span><b class="t">'+o.n+'</b>'+(o.soll?'<div class="z"><b>Soll:</b> '+o.soll+'</div>':'')+(o.fehlt?'<div class="z"><b>Noch nicht da:</b> '+o.fehlt+'</div>':'')+'<div class="leg">'+LEGENDE.map(([f,t])=>'<i style="background:'+f+'"></i>'+t).join('')+'</div>';e.style.display='block'}
+// Karte (M, Wunsch 14.11., 21:01): Plan der Stadt mit deiner Lage und den Sprungpunkten; Klick springt dorthin
+let karteOffen=false,karteIm=null;
+function karteZeichnen(){if(!karteOffen||!karteIm)return;const c=document.getElementById('kartebild'),x=c.getContext('2d'),f=c.width/WX;x.drawImage(karteIm,0,0,c.width,c.height);
+ D.orte.forEach(o=>{if(!o.neu)return;x.fillStyle='#f2c230';x.strokeStyle='#2b2620';x.beginPath();x.arc(o.x*f,o.z*f,5,0,7);x.fill();x.stroke()});
+ const px=sp.x*f,pz=sp.z*f;x.fillStyle='#c0392b';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,pz,7,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(px,pz);x.lineTo(px+Math.sin(sp.blick)*16,pz-Math.cos(sp.blick)*16);x.stroke();x.lineWidth=1}
+function karteSchalten(an){if(!D.karte)return;karteOffen=an??!karteOffen;const k=document.getElementById('karte');k.style.display=karteOffen?'flex':'none';
+ if(karteOffen&&!karteIm){karteIm=new Image();karteIm.onload=()=>{const c=document.getElementById('kartebild');c.width=karteIm.width;c.height=karteIm.height;karteZeichnen()};karteIm.src=D.karte.src}else karteZeichnen()}
+document.getElementById('kartebild').addEventListener('click',e=>{const c=e.target,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WX,z=(e.clientY-r.top)/r.height*WZ;
+ sp.x=x;sp.z=z;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=undefined;zeigeSoll(null);if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}karteSchalten(false)});
+setInterval(karteZeichnen,250);
 function sprungTaste(){if(sp.luft||imAutoFlag())return;sp.vy=3.6;sp.luft=true;ascheAb()}
 // Automatischer Lauf entlang des Wegs Bahnhof -> Tor (nur für die Abnahme, Punkt 2 des Bauzettels): benutzt dieselbe Bewegung und Kollision wie die Tasten
 window.__autolauf=(tempo=14,welcher=0)=>{sprung(0);AL={weg:D.wege[welcher],i:0,tempo,t:0,still:0,lx:sp.x,lz:sp.z,fertig:false,haengt:false};window.__al=AL;return AL};
@@ -287,7 +309,7 @@ function schritt(dt){
  if(sp.luft){sp.vy-=GRAV*dt;sp.y+=sp.vy*dt;const nx=sp.x+sp.lvx*dt,nz=sp.z+sp.lvz*dt;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz;
   if(sp.y<=0&&sp.vy<0){sp.y=0;sp.luft=false;ascheAb()}sp.geht=0;return}
  sp.geht=l>0?1:0;
- if(l>0){const tempo=tempoAL||(schnell?32:rennt?5.6:2.3),n=Math.max(1,Math.ceil(tempo*dt/.3)),v=tempo*dt/l/n;sp.lvx=vx/l*Math.min(tempo,5.6);sp.lvz=vz/l*Math.min(tempo,5.6);
+ if(l>0){const tempo=tempoAL||(schnell?((taste.ShiftLeft||taste.ShiftRight)?120:32):rennt?5.6:2.3),n=Math.max(1,Math.ceil(tempo*dt/.3)),v=tempo*dt/l/n;sp.lvx=vx/l*Math.min(tempo,5.6);sp.lvz=vz/l*Math.min(tempo,5.6);
   for(let i=0;i<n;i++){const nx=sp.x+vx*v,nz=sp.z+vz*v;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz}
   const ziel=Math.atan2(vx,-vz);sp.blick+=winkel(ziel-sp.blick)*Math.min(1,dt*12);if(rennt&&!sp.rennt)ascheAb();sp.rennt=rennt;sp.phase+=dt*(sp.rennt?13:8);sp.steh=0;sp.rauchU=0}
  else{sp.lvx=sp.lvz=0;sp.rennt=false;sp.steh+=dt;const w=sp.steh%9;sp.rauchU=w>6?Math.min(1,(w-6)/.5,(9-w)/.5):0}
@@ -368,8 +390,8 @@ function zeichne(dt){
  const kr=p=>gl.uniform1f(gl.getUniformLocation(p,'karo'),karoModus);
  const bf=p=>{gl.uniform1f(gl.getUniformLocation(p,'fs'),BF.w);gl.uniform1f(gl.getUniformLocation(p,'fk'),BF.k)};
  if(D.kit){setz(P_GRUND);bf(P_GRUND);[['F','boden'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0);gl.activeTexture(gl.TEXTURE0)}
- else{setz(P_BODEN);kr(P_BODEN);bf(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.uniform1i(gl.getUniformLocation(P_BODEN,'F'),0)}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
- if(spiegelB){if(D.kit){gl.useProgram(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),1)}else{setz(P_FARBE);kr(P_FARBE)}gl.bindVertexArray(spiegelB.vao);gl.drawArrays(gl.TRIANGLES,0,spiegelB.n);rufe++;if(D.kit)gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0)}
+ else{setz(P_BODEN);kr(P_BODEN);bf(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.uniform1i(gl.getUniformLocation(P_BODEN,'F'),0);gl.uniform1f(gl.getUniformLocation(P_BODEN,'hatGr'),tex.gruen?1:0);if(tex.gruen){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_BODEN,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
+ if(spiegelB){if(D.kit){gl.useProgram(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),1)}else{setz(P_FARBE);kr(P_FARBE);if(tex.gruen){gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),1);gl.uniform2f(gl.getUniformLocation(P_FARBE,'welt'),WX,WZ);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_FARBE,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(spiegelB.vao);gl.drawArrays(gl.TRIANGLES,0,spiegelB.n);rufe++;if(!D.kit&&tex.gruen)gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),0);if(D.kit)gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0)}
  // Markierungen: flach auf dem Boden, gegen Flimmern nach vorn geschoben
  if(markB){setz(P_FARBE);kr(P_FARBE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);gl.bindVertexArray(markB.vao);gl.drawArrays(gl.TRIANGLES,0,markB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}
  setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;

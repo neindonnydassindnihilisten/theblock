@@ -34,6 +34,15 @@ const { chromium } = require('playwright');
       console.log('Sprungpunkt', i, n, JSON.stringify(info));
     }
   }
+  // Karte (Taste M) und Soll-Text am Sprungpunkt (14.11., 21:01 / 20:59)
+  if (await p.evaluate(() => !!D.karte)) {
+    await p.keyboard.press('KeyM'); await p.waitForTimeout(1500); await p.screenshot({ path: 'k3_karte.png' });
+    const offen = await p.evaluate(() => document.getElementById('karte').style.display); if (offen !== 'flex') f.push('Karte öffnet nicht');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    const zu = await p.evaluate(() => document.getElementById('karte').style.display); if (zu !== 'none') f.push('Karte schließt nicht');
+    const soll = await p.evaluate(() => { const i = D.orte.findIndex(o => o.soll); __sprung(i); const e = document.getElementById('soll'); return e.style.display + '|' + e.textContent.slice(0, 40) });
+    console.log('Soll-Text:', soll); if (!soll.startsWith('block')) f.push('Soll-Text fehlt');
+  }
   console.log(f.length ? 'LADETEST: FEHLER ' + JSON.stringify(f) : 'LADETEST: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
 })();

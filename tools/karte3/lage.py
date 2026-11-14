@@ -111,10 +111,10 @@ L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1412.
 # die Wallgasse innen an der alten Mauer (Häuser nur auf der Stadtseite), der Markt als Platz 60 × 80 m. Alles Übrige teilt der Generator.
 L['plaetze'].append(dict(n='Markt', art='markt', p=[[1120,1660],[1180,1660],[1180,1740],[1120,1740]], viertel='Altstadt'))
 L['feste_strassen'] = [
-  dict(n='Nordtorstraße', kl='sammel', wende=[0], p=[[1165,1660],[1170,1560],[1175,1450],[1175,1383.5]], dazu='Markt – Nordtor – Wallring/Bahnhofstraße'),
-  dict(n='Westtorstraße', kl='sammel', wende=[0], p=[[1120,1695],[960,1675],[820,1650],[757,1640]], dazu='Markt – Westtor – Meile'),
-  dict(n='Osttorstraße', kl='sammel', wende=[0], p=[[1180,1700],[1350,1680],[1470,1600],[1575,1525],[1590.3,1504.6],[1595,1493.6]], dazu='Markt – Osttor – Wallring, nördlich um den Stadtteich (14.11., 18:3x: vorher lief sie durch den Teich)'),
-  dict(n='Hafentorstraße', kl='sammel', wende=[0], p=[[1150,1740],[1145,1860],[1150,1985]], dazu='Markt – Hafentor – Kaistraße, den Südhang hinab'),
+  dict(n='Nordtorstraße', kl='sammel', p=[[1165,1660],[1170,1560],[1175,1450],[1175,1383.5]], dazu='Markt – Nordtor – Wallring/Bahnhofstraße'),
+  dict(n='Westtorstraße', kl='sammel', p=[[1120,1695],[960,1675],[820,1650],[757,1640]], dazu='Markt – Westtor – Meile'),
+  dict(n='Osttorstraße', kl='sammel', p=[[1180,1700],[1350,1680],[1470,1600],[1575,1525],[1590.3,1504.6],[1595,1493.6]], dazu='Markt – Osttor – Wallring, nördlich um den Stadtteich (14.11., 18:3x: vorher lief sie durch den Teich)'),
+  dict(n='Hafentorstraße', kl='sammel', p=[[1150,1740],[1145,1860],[1150,1985]], dazu='Markt – Hafentor – Kaistraße, den Südhang hinab'),
 ]
 _c = (1150, 1715); _w = [[850,1985],[800,1880],[790,1720],[820,1580],[930,1480],[1100,1445],[1300,1455],[1460,1520],[1530,1640],[1540,1800],[1480,1985]]
 _wg = [[round(_c[0] + (x - _c[0]) * .975, 1), round(_c[1] + (y - _c[1]) * .975, 1)] for x, y in _w]; _wg[0][1] = _wg[-1][1] = 1985

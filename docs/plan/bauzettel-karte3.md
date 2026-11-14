@@ -19,6 +19,25 @@
 
 Danach kommt das Markierwerkzeug.
 
+
+**Ergänzt 14.11., 20:59 („Glatte Ränder jetzt“):** Schritt 3b – glatte Ränder von Grün, Wegen und Wasser in der Darstellung (das Spiel zählt weiter in 3-m-Feldern). Vorher gehörte das zu keinem Schritt.
+
+### Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)
+Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig ist, was später kommt und in welchem Schritt – damit „kommt noch“ und „Fehler“ nicht verwechselt werden. Jeder Sprungpunkt zeigt dazu im Spiel einen Soll-Text („Soll“ / „Noch nicht da“) und die Farblegende; **M** öffnet die Karte.
+
+| Was du siehst | Stand | Wenn es falsch aussieht |
+|---|---|---|
+| Lage von Wasser, Bahn, Hauptstraßen, Vierteln | fertig (Schritt 1–2) | Fehler – bitte melden |
+| Höhe, Kai, Damm, Brücken, Unterführungen | fertig (Schritt 2) | Fehler – bitte melden |
+| Verlauf der Nebenstraßen, Kreuzungen, Blockgrößen, Wendekreise, Fußgängerzone am Markt | fertig (Schritt 3) – **hier lohnt dein Blick** | Fehler oder unsinnig – bitte melden |
+| Ränder von Straßen, Grün, Wegen und Wasser | glatt (seit 21:21); im Spiel zählt weiter das 3-m-Feld | Stufen = Fehler |
+| Beige Flächen ohne Häuser | kommt in Schritt 4 (Grundstücke, Häuser) | noch nichts zu beurteilen |
+| Sonderflächen (Kirche, Schule, Krankenhaus, Kaserne – Vorschlag) | nur ausgewiesen; Belegung in Schritt 5 | Vorschlag ändern geht jederzeit |
+| Leere Plätze, Parks, keine Bäume, Bänke, Laternen, Läden, Poller | kommt in Schritt 5 | noch nichts zu beurteilen |
+| Keine fahrenden Autos, keine Ampeln, keine Schilder | kommt in Schritt 6 | noch nichts zu beurteilen |
+| Flache Farben statt Bildern (Asphalt, Pflaster, Gras) | Einkleiden nach den sechs Schritten | noch nichts zu beurteilen |
+| Geländer am Kartenrand | gewollt (Grenze der Spielwelt) | – |
+
 ## Was diesmal anders ist
 1. **Erst Stadt, dann Straße, dann Haus** (Bible 23). Nichts wird auf Gelände gelegt, das nicht dafür geformt ist (`ursachen.md` 5).
 2. **Die Höhe entsteht an einem Ort.** Der Generator rechnet die fertige Höhe je Feld und alle Bauwerke, die Welt liest nur (U2). Die Formschichten der Welt (`welt_gelaende.formen`) laufen für Karte 3 nicht.

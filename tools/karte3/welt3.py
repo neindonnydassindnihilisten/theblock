@@ -46,19 +46,76 @@ _sp = np.where(np.isnan(SPIEGEL), -99, SPIEGEL); _n = ndi.grey_dilation(_sp, siz
 for _j, _i in zip(*np.nonzero(_rand)): SPIEGEL_RUNS += [int(round(float(_n[_j, _i]) * 10)), int(_j), int(_i), int(_i)]
 
 # ---------- Bodenkarte (Kodierung wie welt_boden.py: R Fahrbahnkante, G Gehweg-Außenkante, B Bodenart außen) ----------
-_kanten = [([(x / M, y / M) for x, y in s['p']], s['w'] / M, s['sw'] / M) for s in K['strassen']]
+def _verl(p, l):
+    """Linie an beiden Enden um l Meter verlängern (Fußgängerzone: überlappt Markt und Kreuzung, keine Lücke an Feldkanten)."""
+    p = [list(q) for q in p]
+    for i0, i1 in ((0, 1), (-1, -2)):
+        dx, dy = p[i0][0] - p[i1][0], p[i0][1] - p[i1][1]; d = math.hypot(dx, dy) or 1; p[i0] = [p[i0][0] + dx / d * l, p[i0][1] + dy / d * l]
+    return p
+# Fußgängerzone: nur Pflaster (Gehweg-Band), keine Fahrbahnkante – sonst malt der Shader dort einen Bordstein auf die Mittelachse (zweiter Prüfer, Runde 3)
+_kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if s['kl'] == 'fuss' else s['w'] / M), s['sw'] / M) for s in K['strassen']]
 _kanten += [([(wk['x'] / M, wk['y'] / M), (wk['x'] / M + 1e-3, wk['y'] / M)], 2 * wk['r'] / M, wk['sw'] / M) for wk in K.get('wendekreise', [])]     # Wendekreise: runde Fahrbahn mit Gehweg
 _R, _G = WB._abstand_band(_kanten, W, H)
-A = T.copy(); A[np.isin(A, (1, 2))] = 8                 # außerhalb der Bänder: Platz
+# Felder unter Straßen und Wegen: außerhalb der gezeichneten Bänder zeigen sie die Fläche daneben (Grün, Hof, Bauland) – nicht mehr „Platz“ in Feldstufen
+# (sonst erscheint z. B. der Wallweg doppelt: glatt gezeichnet und darunter stufig als Hof; Kritik 20:45, Bild 2/3)
+A = T.copy(); _st = np.isin(A, (1, 2))
+if _st.any(): _, (_jn, _in) = ndi.distance_transform_edt(_st | (A == 4), return_indices=True); A[_st] = A[_jn[_st], _in[_st]]      # nie Wasser: Straßen am Kai bleiben Land
 A2 = np.repeat(np.repeat(A, WB.S, 0), WB.S, 1)
 _cf = (np.arange(W) + .5) * M
+PFLASTER = 21                                           # Bodenart Pflaster (Markt, Fußgängerzone); im Spiel wie Gehweg
 for _pl in K.get('plaetze', []):                       # Plätze der Karte: Asphalt auf genau den Feldern des Platzes (Feldmitte im Rechteck, wie im Generator)
-    _pk = np.array(_pl['p']); _fm = np.outer((_cf >= _pk[:, 1].min()) & (_cf <= _pk[:, 1].max()), (_cf >= _pk[:, 0].min()) & (_cf <= _pk[:, 0].max())) & (T == 8)
-    _fm2 = np.repeat(np.repeat(_fm, WB.S, 0), WB.S, 1); A2[_fm2] = WB.PARKPLATZ
+    _pk = np.array(_pl['p']); _fm = np.outer((_cf >= _pk[:, 1].min()) & (_cf <= _pk[:, 1].max()), (_cf >= _pk[:, 0].min()) & (_cf <= _pk[:, 0].max())) & ((T != 4) if _pl.get('art') == 'markt' else (T == 8))   # Markt: das ganze Rechteck (auch die Felder der Fußgängerzonen darin)
+    _fm2 = np.repeat(np.repeat(_fm, WB.S, 0), WB.S, 1); A2[_fm2] = PFLASTER if _pl.get('art') == 'markt' else WB.PARKPLATZ      # Markt: Pflaster für Fußgänger
     _R[_fm2] = np.minimum(_R[_fm2], -10); _G[_fm2] = np.minimum(_G[_fm2], -10)      # auf dem Platz keine Bordsteinkappe der einmündenden Straße: der Platz ist eine Fläche
+def _treppen(R_, G_, B_, gruen=None):
+    """Messung „Stufen an Grünrändern“ (vor dem Bau geschrieben, Auftrag 20:59): Die Bodenart wird wie im Shader auf einem 0,5-m-Raster ausgewertet
+    (Fahrbahn, wenn R > 0; Gehweg, wenn G > 0; sonst Grün bzw. Bodenart), in 300 festen Ausschnitten zu 24 × 24 Feldern. Gezählt werden die Grenzpunkte
+    zwischen Grün und Nicht-Grün; Ergebnis: Anteil, der genau auf einer Feldgrenze liegt (±0,25 m). Stufen aus Feldern: fast 100 %; glatte Linien: etwa ein Drittel."""
+    from scipy.ndimage import map_coordinates
+    rng_ = np.random.default_rng(7); auf = 0; alle = 0; f = 6
+    for _ in range(300):
+        i0_, j0_ = rng_.integers(0, W - 24), rng_.integers(0, H - 24)
+        u = (i0_ + (np.arange(24 * f) + .5) / f); v = (j0_ + (np.arange(24 * f) + .5) / f); UU, VV = np.meshgrid(u, v)
+        c = np.array([(VV * WB.S - .5).ravel(), (UU * WB.S - .5).ravel()])
+        r = map_coordinates(R_, c, order=1, mode='nearest'); g = map_coordinates(G_, c, order=1, mode='nearest'); b = map_coordinates(B_.astype(float), c, order=0, mode='nearest')
+        if gruen is None: gr = (b == 3)
+        else: gr = map_coordinates(gruen, c, order=1, mode='nearest') > 0
+        st = ((r > 0) | (g > 0) | (b == 4)).reshape(UU.shape); gr = gr.reshape(UU.shape)
+        k = np.where(st, 0, np.where(gr, 1, 2))                                # nur Grenzen Grün | Bauland/Hof zählen, nicht die glatten Straßenkanten
+        kv = (k[:, 1:] * k[:, :-1] == 2); kh = (k[1:, :] * k[:-1, :] == 2)      # 1·2 = 2: Grün neben Nicht-Grün
+        lx = UU[:, 1:] - .5 / f; ly = VV[1:, :] - .5 / f                         # Lage der Grenze zwischen den beiden Bildpunkten (in Feldern)
+        auf += int((kv & (np.abs(lx - np.round(lx)) < .01)).sum() + (kh & (np.abs(ly - np.round(ly)) < .01)).sum()); alle += int(kv.sum() + kh.sum())
+    return round(100.0 * auf / max(alle, 1), 1)
+
+
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
-BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
+# Glatte Grünränder (Auftrag 20:59): Grünanteil je Bildpunkt aus den Feldern, weich gezeichnet (Gauß 0,7 Feld, Wasser zählt nicht mit), Kante bei 0,5.
+# Nur Darstellung – das Spiel liest weiter die Felder (B). Zweites Bild: R = Grün (128 ± 127), G = Bodenart, falls hier kein Grün ist (nächste Nicht-Grün-Fläche).
+_land = (A2 != 4).astype(float); _gi = ((A2 == 3) & (A2 != 4)).astype(float)
+_sig = .7 * WB.S
+_gf = np.where(_land > 0, ndi.gaussian_filter(_gi * _land, _sig) / np.maximum(ndi.gaussian_filter(_land, _sig), 1e-6) - .5, -.5)
+_ng = A2 == 3
+_, (_jn, _in) = ndi.distance_transform_edt(_ng, return_indices=True); _bng = A2.copy(); _bng[_ng] = A2[_jn[_ng], _in[_ng]]
+print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_treppen(_R, _G, A2, _gf), _treppen(_R, _G, A2)))
+# Glatte Ufer (Kritik 20:52: „stufige Randlinien … oder die Gewässer“): B = Wasseranteil weich (Gauß 0,7 Feld); die Wasserfläche wird dort, wo er unter 0,5 ist, nicht gezeichnet.
+# An geraden Kaimauern liegt die Kante genau auf der Mauer; an schrägen Ufern wird sie glatt statt treppig. Nur Darstellung.
+_wm = ~np.isnan(SPIEGEL)                               # Wasser, wo die Karte einen Spiegel hat (auch unter Brücken, Feldart 9); der Streifen unter der Böschung zählt nicht – mit ihm wird das Ufer wieder treppig
+_wf = ndi.gaussian_filter(np.repeat(np.repeat(_wm, WB.S, 0), WB.S, 1).astype(float), _sig) - .5
+_gb = io.BytesIO(); Image.fromarray(np.dstack([np.clip(np.round(128 + _gf * 254), 0, 255).astype(np.uint8), _bng.astype(np.uint8), np.clip(np.round(128 + _wf * 254), 0, 255).astype(np.uint8)])).save(_gb, 'PNG', optimize=True)
+BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER,
+             gruen='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
+# Karte im Spiel (Taste M, Wunsch 21:01): Felder in den Farben des Planbilds, Pflaster am Markt, Viertelnamen; 2 Bildpunkte je Feld
+from PIL import ImageDraw, ImageFont
+_KF = {0: (240, 236, 226), 1: (95, 95, 98), 2: (200, 196, 188), 3: (160, 196, 135), 4: (120, 165, 200), 5: (120, 90, 70), 8: (232, 214, 182), 9: (150, 150, 150)}
+_kr = np.zeros((H, W, 3), np.uint8)
+for _t, _f in _KF.items(): _kr[T == _t] = _f
+_ki = Image.fromarray(_kr).resize((W * 2, H * 2), Image.NEAREST); _kd = ImageDraw.Draw(_ki)
+_kfont = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
+for _v in json.load(open('art/karte3/lage.json'))['viertel']:
+    _c = np.array(_v['p'], float).mean(0); _kd.text((_c[0] / M * 2, _c[1] / M * 2), _v['n'], font=_kfont, fill=(43, 38, 32), anchor='mm', stroke_width=3, stroke_fill=(240, 236, 226))
+_kb = io.BytesIO(); _ki.save(_kb, 'PNG', optimize=True)
+KARTE = dict(src='data:image/png;base64,' + base64.b64encode(_kb.getvalue()).decode())
 # Markierung: gestrichelte Mittellinie auf Haupt- und Sammelstraßen ohne Straßenbahn, durchgezogener Mittelstreifen der Schnellstraße.
 # Wohnstraßen, Gassen, Wege und Einbahnstraßen bleiben ohne Mittellinie (in echt sind sie nicht markiert).
 ML = []
@@ -168,7 +225,7 @@ GEL_BILD = dict(w=W, h=H, r=1, off=10000, q=100, png='data:image/png;base64,' + 
 PRUEF = dict(koerper=len(HAUS), **K.get('info', {}))
 D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
-         tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, karte=KARTE, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 3 · Nebenstraßen und Blöcke</small>')

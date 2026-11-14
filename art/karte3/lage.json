@@ -1552,9 +1552,6 @@
   {
    "n": "Nordtorstraße",
    "kl": "sammel",
-   "wende": [
-    0
-   ],
    "p": [
     [
      1165,
@@ -1578,9 +1575,6 @@
   {
    "n": "Westtorstraße",
    "kl": "sammel",
-   "wende": [
-    0
-   ],
    "p": [
     [
      1120,
@@ -1604,9 +1598,6 @@
   {
    "n": "Osttorstraße",
    "kl": "sammel",
-   "wende": [
-    0
-   ],
    "p": [
     [
      1180,
@@ -1638,9 +1629,6 @@
   {
    "n": "Hafentorstraße",
    "kl": "sammel",
-   "wende": [
-    0
-   ],
    "p": [
     [
      1150,

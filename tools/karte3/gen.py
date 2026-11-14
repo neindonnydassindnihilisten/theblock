@@ -96,6 +96,22 @@ for _v in L['viertel']:                                       # je Viertel getre
     _lab, _n = ndi.label((T == 8) & _vm & ~_pl); _gr = np.bincount(_lab.ravel()); _klein = (_gr * M * M < (3000 if _v['n'] == 'Bahnhofsviertel' else 1000)); _klein[0] = False     # Bahnhofsviertel (Wiederaufbau der 50er, Zeilen im Grün): Reste unter 0,3 ha werden Grünanlage
     T[_klein[_lab]] = 3; NETZ_INFO['restflaechen_gruen'] += int(_klein.sum())
 
+# Sonderflächen: Großblöcke (über 2 × Obergrenze) bekommen einen Vorschlag zur Nutzung; belegt werden sie in Schritt 5. Gleiche Messung wie K5b im Prüfer.
+SONDER = []
+for _v in L['viertel']:
+    if _v['n'] not in NETZ.ZIEL: continue
+    _vm = flaeche(_v['p'])
+    for _o in _v.get('ohne', []): _vm &= ~flaeche(next(w['p'] for w in L['viertel'] if w['n'] == _o))
+    _lab, _n = ndi.label((T == 8) & _vm & ~_pl); _gr = np.bincount(_lab.ravel()) * M * M / 1e4; _gr[0] = 0
+    _gross = [k for k in np.argsort(-_gr) if _gr[k] > 2 * NETZ.ZIEL[_v['n']][1]]
+    for _r, _k in enumerate(_gross):
+        _jj, _ii = np.nonzero(_lab == _k); _cx, _cy = _ii.mean() * M, _jj.mean() * M
+        _q = int(np.argmin((_ii * M - _cx) ** 2 + (_jj * M - _cy) ** 2))         # Sprungpunkt: Feld des Blocks am nächsten zur Mitte
+        _nutz = NETZ.SONDER_NUTZUNG.get(_v['n'], [])
+        SONDER.append(dict(viertel=_v['n'], x=round(_cx, 1), y=round(_cy, 1), ha=round(float(_gr[_k]), 2), nutzung=_nutz[_r] if _r < len(_nutz) else 'Betrieb', vorschlag=1,
+                           sprung=[round((_ii[_q] + .5) * M, 1), round((_jj[_q] + .5) * M, 1)]))
+NETZ_INFO['sonderflaechen'] = len(SONDER)
+
 # ---------------- Höhe ----------------
 Z = Z0.copy()
 GRUND = 1.5                                            # Wassertiefe am Ufer (Grund unter dem Spiegel)
@@ -250,15 +266,51 @@ TEST = [('Test: Kai Stadthafen (Kaimauer 2,5 m)', 1300, 2032, 0, 1, 0), ('Test: 
         ('Test: Blick von der Platte', 1175, 545, 0, 1, 0), ('Test: Wallring am Teich', 1715, 1600, 0, 1, 0),
         ('Test: Bahnhof von der Bahnparallele', 1060, 1120, 0, -1, 0),
         # Schritt 3: Nebenstraßen und Blöcke
-        ('Test: Markt (nur Fußgänger)', 1150, 1700, 0, -1, 0), ('Test: Wendekreis vor dem Markt (Hafentorstraße)', 1150, 1772, 0, -1, 0),
+        ('Test: Markt (nur Fußgänger)', 1150, 1700, 0, -1, 0), ('Test: Fußgängerzone Hafentorstraße', 1149, 1778, 0, -1, 0),
         ('Test: Gasse in der Altstadt (Einbahn)', 1407, 1945, -1, 0, 0), ('Test: Nordtor durch den Wall', 1175, 1425, 0, 1, 0),
         ('Test: Seitenstraße der Meile', 565, 1666, 0, 1, 0), ('Test: Raster Ostvorstadt', 2092, 1817, 0, 1, 0),
         ('Test: Wendekreis am Güterbahnhof', 1930, 1014, 0, 1, 0), ('Test: Ringstraße Platte West', 1088, 420, 0, -1, 0),
         ('Test: Gartenstraße am Stadtrand', 10, 850, 0, -1, 0), ('Test: Ladestraße am Fischhafen', 413, 1875, 0, 1, 0),
         ('Test: Kaiweg West', 658, 2041.5, -1, 0, 0)]
-NEU = {n for n, *_ in TEST[-11:]}          # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
+NEU = {n for n, *_ in TEST[-11:]}
+# Soll-Texte (Auftrag 20:59: „eine Beschreibung wie es aussehen sollte“): was man am Sprungpunkt sieht – und was dort noch fehlt, mit dem Schritt, der es bringt
+_F4 = 'Häuser auf dem Bauland (Schritt 4)'; _F5 = 'Bäume, Bänke, Laternen, Läden (Schritt 5)'; _F6 = 'Autos und Ampeln (Schritt 6)'
+SOLL = {
+ 'Test: Markt (nur Fußgänger)': ('Markt als gepflasterte Fläche für Fußgänger; die Straßen dorthin sind auf dem letzten Stück Fußgängerzone (Pflaster über die ganze Breite). Keine Sackgassen, keine Wendekreise.', 'Marktstände, Brunnen, Rathaus, Häuser rundum (Schritte 4–5)'),
+ 'Test: Fußgängerzone Hafentorstraße': ('Vor dir: die Fahrbahn der Hafentorstraße endet an dieser Kreuzung, danach Pflaster (Fußgängerzone) bis zum Markt.', 'Poller am Beginn der Fußgängerzone (Schritt 5); ' + _F4),
+ 'Test: Gasse in der Altstadt (Einbahn)': ('Schmale Gasse (4 m Fahrbahn, schmale Gehwege), ohne Mittellinie, Einbahn.', 'Einbahn-Schilder (Schritt 6); ' + _F4),
+ 'Test: Nordtor durch den Wall': ('Nordtorstraße quer durch den Grünring der Wallanlagen; links und rechts Grün mit dem Wallweg.', _F5),
+ 'Test: Seitenstraße der Meile': ('Wohnstraße quer zur Meile, Blöcke etwa 60–90 × 100 m.', _F4),
+ 'Test: Raster Ostvorstadt': ('Gründerzeit-Raster: gerade Wohnstraßen, Blöcke etwa 70 × 120 m.', _F4),
+ 'Test: Wendekreis am Güterbahnhof': ('Sackgasse vor dem Bahndamm mit rundem Wendekreis (25 m, für Lastwagen).', 'Lagerhallen und Zäune (Schritte 4–5)'),
+ 'Test: Ringstraße Platte West': ('Ringstraße um die Großsiedlung, Ecken als Bögen; innen Wege zwischen den Höfen.', 'Plattenbauten (Schritt 4), Parkplätze (Schritt 5)'),
+ 'Test: Gartenstraße am Stadtrand': ('Wohnstraße am westlichen Kartenrand, statt Sackgassen am Rand.', 'Häuser (Schritt 4); der Kartenrand selbst bleibt eine Grenze mit Geländer'),
+ 'Test: Ladestraße am Fischhafen': ('Ladestraße direkt an der Kaikante des Beckens; ihr Gehweg ist der Kai.', 'Kräne, Schuppen, Poller an der Kante (Schritt 5)'),
+ 'Test: Kaiweg West': ('Fußweg an der Kaikante zwischen den Beckeneinfahrten.', 'Geländer oder Poller an der Kante (Schritt 5)'),
+}
+_ALT = 'Gelände, Wasser, Bahn und Hauptstraßen (Schritt 2, abgenommen).'
+SOLL.update({
+ 'Test: Kai Stadthafen (Kaimauer 2,5 m)': ('Kaimauer: gerade Kante 2,5 m über dem Wasser, oben der Kai.', 'Poller, Kräne, Schiffe (Schritt 5)'),
+ 'Test: Hafenbecken Fischhafen': ('Rechteckiges Becken mit Kaimauern; daneben die Ladestraßen.', 'Schuppen, Kräne (Schritte 4–5)'),
+ 'Test: Unterführung Magistrale (lichte Höhe)': ('Die Straße geht eben unter dem Bahndamm durch (mindestens 4,5 m frei).', 'Licht, Graffiti (Schritt 5 und Einkleiden)'),
+ 'Test: Bahnviadukt West': ('Bahn auf Stützen, darunter frei begehbar.', 'Bögen und Mauerwerk erst beim Einkleiden'),
+ 'Test: Platz der Korbfreunde (Wallanlagen)': ('Basketballplatz (Asphalt, eben) im Grünring.', 'Körbe, Linien, Zaun (Schritt 5)'),
+ 'Test: Altstadt-Südhang (Gasse zum Markt)': ('Der einzige Hang der Stadt (höchstens 3,3 %), zum Hafen hin.', _F4),
+ 'Test: Teich mit Wehr': ('Teich mit eigenem Wasserstand, Ufer weich gezeichnet; das Wehr zum Graben.', 'Bäume, Bänke, Enten (Schritt 5)'),
+ 'Test: Teichgrabenbrücke (Kaistraße)': ('Brücke der Kaistraße über den Teichgraben, darunter Wasser.', 'Geländer-Bilder beim Einkleiden'),
+ 'Test: Ufer Ost (Böschung)': ('Flaches Ufer: Wiese läuft ins Wasser (keine Mauer).', 'Schilf, Weg am Wasser (Schritt 5)'),
+ 'Test: Blick von der Platte': ('Blick nach Süden über die Magistrale zur Stadt.', 'Plattenbauten (Schritt 4)'),
+ 'Test: Wallring am Teich': ('Wallring (Hauptstraße) zwischen Altstadt und Teich.', _F4 + '; ' + _F6),
+ 'Test: Bahnhof von der Bahnparallele': ('Bahnhof als Körper am Damm, davor die Bahnparallele.', 'Bahnhofsgebäude im Stil (Einkleiden)'),
+})
+          # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
+for sf in SONDER:                                          # Sonderflächen (Vorschlag) als Sprungpunkte
+    _n = 'Test: Sonderfläche %s – %s (Vorschlag)' % (sf['viertel'], sf['nutzung']); TEST.append((_n, sf['sprung'][0], sf['sprung'][1], 0, -1, 0)); NEU.add(_n)
+    SOLL[_n] = ('Großer Block (%.1f ha), den das Teilen nicht kleiner bekommt. Vorschlag: %s. Hier steht noch nichts Besonderes – nur die Fläche.' % (sf['ha'], sf['nutzung']), 'die Belegung selbst (Schritt 5) – oder du entscheidest anders')
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
+    _st = SOLL.get(n, (_ALT, _F4 + '; ' + _F5))
+    o['soll'], o['fehlt'] = _st
     if unten: o['unten'] = 1
     ORTE.append(o)
 for o in L['orte']:
@@ -284,7 +336,7 @@ def rle(a):
         out += [int(f[i]), k - i + 1]; i = k + 1
     return out
 Z[WASSER] = SP[WASSER] - GRUND
-K = dict(name='Karte 3 – Schritt 3 (Nebenstraßen und Blöcke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
+K = dict(name='Karte 3 – Schritt 3 (Nebenstraßen und Blöcke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, sonderflaechen=SONDER, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
          orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), plaetze=PLAETZE, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
          info=dict(gelaender_ufermauer=GEL_N, damm_stuecke=DAMM_N, bahnbruecken_stuecke=BRUECKE_N, viadukt_stuetzen=STUETZ_N, boeschung_felder=int(BOESCH.sum()), bruchkanten=int(((BR & 1) > 0).sum() + ((BR & 2) > 0).sum())))
 json.dump(K, open('art/karte3/karte.json', 'w'), ensure_ascii=False, separators=(',', ':'))

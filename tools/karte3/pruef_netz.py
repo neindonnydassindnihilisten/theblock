@@ -107,6 +107,14 @@ for n, arme in ARME.items():
     kls = {ST[k]['kl'] for _, k in arme}
     if 'schnell' in kls and any(NEU[k] for _, k in arme): s2.append('(%.0f, %.0f) %s' % (*KN[n], ', '.join(sorted({ST[k]['n'] for _, k in arme if NEU[k]}))))
 melde(not s2, 'S2 neue Straßen an der Schnellstraße: %d%s' % (len(s2), (' – ' + '; '.join(s2[:4])) if s2 else ''))
+# Markt nur für Fußgänger (Entscheidung 20:52, Variante A): Fußgängerzonen verbinden den Markt mit einer Fahrstraße; kein Wendekreis am Markt
+FZ = [x for x in K['strassen'] if x['kl'] == 'fuss']; fz_fehl = []
+for z in FZ:
+    am_platz = any(p.contains_point(e, radius=6) or p.contains_point(e, radius=-6) for e in (z['p'][0], z['p'][-1]) for p in PL)
+    am_netz = any(any(fuss(e, a_, b_)[1] <= 2.5 for k_, x_ in enumerate(ST) for a_, b_ in seg(x_)) for e in (z['p'][0], z['p'][-1]))
+    if not (am_platz and am_netz): fz_fehl.append(z['n'])
+wk_markt = [w_['strasse'] for w_ in K.get('wendekreise', []) for p in PL if p.contains_point((w_['x'], w_['y']), radius=-2 * (w_['r'] + w_['sw'] + 3)) or p.contains_point((w_['x'], w_['y']), radius=2 * (w_['r'] + w_['sw'] + 3))]
+melde(len(FZ) > 0 and not fz_fehl and not wk_markt, 'Markt für Fußgänger: %d Fußgängerzonen, ohne Verbindung %d%s, Wendekreise am Markt %d' % (len(FZ), len(fz_fehl), (' – ' + '; '.join(fz_fehl[:4])) if fz_fehl else '', len(wk_markt)))
 # S3, S4
 s3 = s4 = 0; s3_ort = []
 for n, arme in ARME.items():
@@ -212,6 +220,19 @@ zus = erreichbar(start, und) if start is not None else set()
 melde(len(zus) == len(alle), 'S17 Netz zusammenhängend: %d von %d Knoten%s' % (len(zus), len(alle), ('' if len(zus) == len(alle) else ' – getrennt: ' + '; '.join('(%.0f, %.0f) %s' % (*KN[n], ', '.join(sorted({ST[k]['n'] for _, k in ARME.get(n, [])}))) for n in list(alle - zus)[:4]))))
 vor = erreichbar(start, adj); rueck = erreichbar(start, radj); stark = vor & rueck
 melde(len(stark) == len(zus), 'S11 Einbahnstraßen: %d von %d Knoten in beide Richtungen erreichbar%s' % (len(stark), len(zus), ('' if len(stark) == len(zus) else ' – nicht: ' + '; '.join('(%.0f, %.0f) %s' % (*KN[n], ', '.join(sorted({ST[k]['n'] for _, k in ARME.get(n, [])}))) for n in list(zus - stark)[:4]))))
+# S11b Wendefalle (zweiter Prüfer, Runde 3): Wer über eine Kante an einen Knoten fährt, muss ihn über eine ANDERE Kante wieder verlassen können
+# (ausgenommen echte Enden mit Wendekreis oder am Kartenrand); S11 allein merkt das nicht, weil der Graph das Wenden am Knoten erlaubt.
+aus_k = collections.defaultdict(list); ein_k = collections.defaultdict(list)
+for idx_, (a, b, k, l, r, s0, s1) in enumerate(KANTEN):
+    if r >= 0: aus_k[a].append(idx_); ein_k[b].append(idx_)
+    if r <= 0: aus_k[b].append(idx_); ein_k[a].append(idx_)
+falle = []
+for n in alle:
+    if len(ARME.get(n, [])) < 2: continue                                 # Ende (Wendekreis, Kartenrand): S1
+    for e_ in ein_k[n]:
+        if not any(o_ != e_ for o_ in aus_k[n]):
+            falle.append('(%.0f, %.0f) %s' % (*KN[n], ', '.join(sorted({ST[k]['n'] for _, k in ARME.get(n, [])})))); break
+melde(not falle, 'S11b Knoten, an denen man nur wenden kann (Einbahn): %d%s' % (len(falle), (' – ' + '; '.join(falle[:4])) if falle else ''))
 # Anschlüsse je Viertel: Knoten, an denen eine neue Straße auf eine Hauptstraße trifft
 VP = {v['n']: Path(v['p']) for v in LG['viertel']}; ansch = collections.Counter()
 for n, arme in ARME.items():
@@ -240,8 +261,8 @@ for n in ARME:
 melde(s22 == 0, 'S22 Kreuzungen steiler als 4 %%: %d (steilste %.1f %%)' % (s22, s22_max))
 # K5 Blockgrößen (Zielbereiche aus dem Bauzettel, Fläche je Block in ha) und Restflächen
 # Altstadt: Bauzettel „Abstand 40–70 m“ → Blöcke etwa 0,06–0,5 ha; möglich, seit Knoten in der Altstadt 30 m auseinander liegen dürfen (Entscheidung 14.11., 19:23).
-ZIEL = {'Altstadt': (.06, .5), 'Hafenvorstadt mit der Meile': (.2, .9), 'Ostvorstadt': (.3, 1.1), 'Nordvorstadt': (.3, 1.1),
-        'Bahnhofsviertel': (.4, 1.4), 'Platte West': (1.5, 9), 'Platte Ost': (1.5, 9), 'Hafen West': (.6, 3.0), 'Gewerbe am Güterbahnhof': (.5, 3.0)}
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'karte3')); import netz as _NETZ
+ZIEL = _NETZ.ZIEL                                                       # eine Tabelle für Generator und Prüfer (netz.py)
 cx = (np.arange(N) + .5) * M; X, Y = np.meshgrid(cx, cx); PTS = np.c_[X.ravel(), Y.ravel()]
 rest = 0; k5 = []; gross = []
 for vn, (lo, hi) in ZIEL.items():
@@ -262,6 +283,7 @@ melde(rest == 0, 'K5 Restflächen unter 0,1 ha als Bauland: %d' % rest)
 # K5b Großblöcke: über das Doppelte der Obergrenze (Hinweis des zweiten Prüfers 18:55). Sie bleiben gemeldet, bis sie geteilt oder als Sonderfläche (Schule, Kirche, Betrieb) ausgewiesen sind.
 SONDER = K.get('sonderflaechen', [])
 offen_gross = [g for g in gross if not any(g.startswith(sf['viertel']) and abs(float(g.split('(')[1].split(',')[0]) - sf['x']) < 30 and abs(float(g.split(', ')[-1].rstrip(')')) - sf['y']) < 30 for sf in SONDER)]
+zeilen.append('       Sonderflächen (Vorschlag): ' + ('; '.join('%s %.1f ha – %s' % (sf['viertel'], sf['ha'], sf['nutzung']) for sf in SONDER) or 'keine'))
 melde(not offen_gross, 'K5b Großblöcke über 2 × Obergrenze ohne Ausweisung: %d%s' % (len(offen_gross), (' – ' + '; '.join(offen_gross)) if offen_gross else ''))
 print('Netz: %d Straßen (%d neu), %d Knoten, %d Kanten' % (len(ST), sum(NEU), len(KN), len(KANTEN)))
 print('\n'.join(zeilen))

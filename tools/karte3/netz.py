@@ -10,7 +10,7 @@ DEBUG_AT = tuple(float(v) for v in os.environ['NETZ_AT'].split(',')) if os.envir
 import numpy as np
 from scipy import ndimage as ndi
 
-BREITE = dict(sammel=(7.5, 3.0), wohn=(6.0, 2.5), gasse=(4.0, 1.5), weg=(0.0, 1.5))
+BREITE = dict(sammel=(7.5, 3.0), wohn=(6.0, 2.5), gasse=(4.0, 1.5), weg=(0.0, 1.5), fuss=(0.0, 4.0))     # fuss: Fußgängerzone, gepflastert über die ganze Breite (Breite je Straße)
 MUSTER = {   # Abstand der Straßen (lang × kurz, Meter), Klasse, Winkelstreuung (Grad); Werte aus dem Bauzettel, Tabelle „Was gebaut wird“
     'Altstadt': dict(tl=50, ts=38, kl='gasse', streu=4, einbahn=True, ausrichten=True, richtung=(1.0, 0.0)),   # Hansestadt: Gassen parallel und quer zum Hafen (Rostock, Stralsund, Wismar)
     'Hafenvorstadt mit der Meile': dict(tl=75, ts=62, kl='wohn', streu=0, ausrichten=True),
@@ -25,6 +25,12 @@ MUSTER = {   # Abstand der Straßen (lang × kurz, Meter), Klasse, Winkelstreuun
     'Platte West': dict(tl=260, ts=200, kl='weg', streu=0),          # Wohnwege zwischen den Höfen innerhalb der Ringstraße
     'Platte Ost': dict(tl=260, ts=200, kl='weg', streu=0),
 }
+# Zielgrößen der Blöcke je Viertel (ha), aus dem Bauzettel; Altstadt seit 19:23 mit 30 m Knotenabstand. Prüfer (K5) und Sonderflächen lesen diese Tabelle.
+ZIEL = {'Altstadt': (.06, .5), 'Hafenvorstadt mit der Meile': (.2, .9), 'Ostvorstadt': (.3, 1.1), 'Nordvorstadt': (.3, 1.1),
+        'Bahnhofsviertel': (.4, 1.4), 'Platte West': (1.5, 9), 'Platte Ost': (1.5, 9), 'Hafen West': (.6, 3.0), 'Gewerbe am Güterbahnhof': (.5, 3.0)}
+# Sonderflächen (Vorschlag, „Lass probieren“ 20:45): Blöcke über das Doppelte der Obergrenze, die das Teilen nicht kleiner bekommt, je Viertel der Größe nach
+SONDER_NUTZUNG = {'Altstadt': ['Kirche mit Kirchhof', 'Schule', 'Hospital (Stift)'], 'Nordvorstadt': ['Krankenhaus', 'Schule mit Sportplatz', 'Friedhof'],
+                  'Ostvorstadt': ['ehemalige Kaserne', 'Schule'], 'Bahnhofsviertel': ['Post'], 'Hafenvorstadt mit der Meile': ['Markthalle']}
 PLATTE = ('Platte West', 'Platte Ost'); RING_ABSTAND = 52.0
 RADIUS = dict(sammel=18.0, wohn=18.0, gasse=18.0)          # S16: Kurven außer Schnell- und Hauptstraße mindestens 6 Felder (18 m) Radius
 WENDE_R = dict(sammel=12.5, wohn=11.0, gasse=11.0)         # Wendekreis (Fahrbahn, Radius): 22 m Durchmesser für Müllwagen (Halle), 25 m für Lastzug/Wendeschleife (Landkreis Potsdam-Mittelmark)
@@ -344,7 +350,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                   if min(x, y, G - x, G - y) <= 3:
                                       # Kartenrand: offen sind nur die Hauptstraßen der Lage (Meile, Hafenstraße); eine neue Fahrstraße endet davor mit Wendestelle
                                       treffer = ('rand', (x, y), -1) if kl == 'weg' else ('wende', tuple(np.array((x, y)) - lin * sg * (w / 2 + sw + WENDE_R.get(kl, 0) + 2)), -1); break
-                                  if PLM[j_, i_]: treffer = ('platz', (x, y), -1) if kl == 'weg' else ('wende', tuple(np.array((x, y)) - lin * sg * (w / 2 + sw + WENDE_R.get(kl, 0) + 2)), -1); break   # Markt nur für Fußgänger (Entscheidung 19:23): davor Wendekreis
+                                  if PLM[j_, i_]: treffer = ('platz', (x, y), -1); break   # endet am Markt; das letzte Stück wird danach Fußgängerzone (Entscheidung 20:52, Variante A)
                                   if DAMM[j_, i_] and not (stufe == 1 and 'gleis' in cfg.get('enden', ())): break   # nie durch den Bahndamm (Unterführungen gibt es nur an Hauptstraßen)
                                   if kl != 'weg' and NOAUTO[j_, i_]:
                                       im_gruen += 1
@@ -437,6 +443,67 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             if rest.sum() >= m.sum() - 2: stopp += 1; continue        # die Teilung hat die Fläche nicht geteilt
             lab2, n2 = ndi.label(rest)
             for k in range(1, n2 + 1): stapel.append((lab2 == k, richt if cfg.get('ausrichten') else None))
+    # 4b. Markt nur für Fußgänger (Entscheidung 20:52, Variante A): jede Fahrstraße, die am Markt endet, wird an ihrer letzten Kreuzung davor geteilt;
+    #     das Stück bis zum Markt wird Fußgängerzone (Pflaster über die ganze Straßenbreite). Autos biegen an der Kreuzung ab – keine Sackgasse, kein Wendekreis.
+    def _bogen_pkt(p, f):
+        acc = 0.0
+        for a_, b_ in zip(p, p[1:]):
+            l_ = math.dist(a_, b_)
+            if acc + l_ >= f: t_ = (f - acc) / l_; return [a_[0] + t_ * (b_[0] - a_[0]), a_[1] + t_ * (b_[1] - a_[1])]
+            acc += l_
+        return list(p[-1])
+    def _teil(p, f0, f1):
+        out = [_bogen_pkt(p, f0)]; acc = 0.0
+        for q_, (a_, b_) in zip(p[1:], zip(p, p[1:])):
+            acc += math.dist(a_, b_)
+            if f0 < acc < f1: out.append(list(q_))
+        out.append(_bogen_pkt(p, f1)); return out
+    def _bogen_von(p, q):
+        best_ = (1e9, 0.0); acc = 0.0
+        for a_, b_ in zip(p, p[1:]):
+            dx_, dy_ = b_[0] - a_[0], b_[1] - a_[1]; l2_ = dx_ * dx_ + dy_ * dy_ or 1e-9; t_ = max(0, min(1, ((q[0] - a_[0]) * dx_ + (q[1] - a_[1]) * dy_) / l2_))
+            d_ = math.hypot(q[0] - a_[0] - t_ * dx_, q[1] - a_[1] - t_ * dy_)
+            if d_ < best_[0]: best_ = (d_, acc + t_ * math.sqrt(l2_))
+            acc += math.sqrt(l2_)
+        return best_
+    fz_neu = []; teil_kn = []
+    for s_ in [x_ for x_ in neu if x_['kl'] in FAHR]:
+        p_ = s_['p']; lg_ = sum(math.dist(a_, b_) for a_, b_ in zip(p_, p_[1:]))
+        for ie in (0, 1):
+            e_ = p_[0] if ie == 0 else p_[-1]; j_, i_ = min(int(e_[1] / M), T.shape[0] - 1), min(int(e_[0] / M), T.shape[1] - 1)
+            if not ndi.binary_dilation(PLM, iterations=3)[j_, i_]: continue
+            # Knoten auf dieser Straße: Enden anderer Fahrstraßen auf ihr, Schnitte mit ihnen (Bogenlänge vom Markt-Ende aus)
+            kn_ = []
+            for o_ in haupt + neu:
+                if o_ is s_ or o_['kl'] not in FAHR: continue
+                for q_ in (o_['p'][0], o_['p'][-1]):
+                    d_, f_ = _bogen_von(p_, q_)
+                    if d_ < 1.5: kn_.append(f_)
+                for q_ in schnitte(p_, o_['p']): kn_.append(_bogen_von(p_, q_)[1])
+            kn_ = sorted((f_ if ie == 0 else lg_ - f_) for f_ in kn_)
+            kn_ = [f_ for f_ in kn_ if f_ > 3]
+            f_kn = kn_[0] if kn_ else lg_                                   # letzte Kreuzung vor dem Markt (vom Markt aus die erste)
+            f0, f1 = (0.0, f_kn) if ie == 0 else (lg_ - f_kn, lg_)
+            fz_neu.append(dict(n=s_['n'] + ' (Fußgängerzone)', kl='fuss', p=[[round(a_, 2), round(b_, 2)] for a_, b_ in _teil(p_, f0, f1)], w=0.0, sw=round(s_['w'] / 2 + s_['sw'], 2), viertel=s_['viertel'], neu=1))
+            rest_ = (_teil(p_, f_kn, lg_) if ie == 0 else _teil(p_, 0.0, lg_ - f_kn)) if f_kn < lg_ - 1 else None
+            s_['_weg'] = True if rest_ is None else False
+            if rest_ is not None: s_['p'] = [[round(a_, 2), round(b_, 2)] for a_, b_ in rest_]; p_ = s_['p']; lg_ = sum(math.dist(a_, b_) for a_, b_ in zip(p_, p_[1:]))
+            if s_.get('wende'): s_['wende'] = [x__ for x__ in s_['wende'] if x__ != ie] or None
+            if not s_.get('wende'): s_.pop('wende', None)
+            if rest_ is None: s_.pop('einbahn', None)
+            teil_kn.append(_bogen_pkt(p_, 0.0 if ie == 0 else lg_) if rest_ is not None else None)
+            if rest_ is None: break
+    if fz_neu:
+        neu[:] = [x_ for x_ in neu if not x_.get('_weg')]
+        for x_ in neu: x_.pop('_weg', None)
+        for z_ in fz_neu: d_ = band(z_); T[(d_ <= z_['sw']) & (T == 1)] = 2; neu.append(z_)
+        for x_ in neu:                                                       # Fahrbahnen wieder herstellen, wo eine Kreuzung im Pflaster lag
+            if x_['kl'] in FAHR: d_ = band(x_); T[(d_ <= x_['w'] / 2) & ~WASSER] = 1
+        # An der Kreuzung vor der Fußgängerzone darf keine Einbahnstraße die einzige Abzweigung sein (zweiter Prüfer, Runde 3: sonst bleibt nur Wenden) –
+        # Einbahn auf allen Straßen, die diese Kreuzungen berühren, aufheben
+        for q_ in [q for q in teil_kn if q is not None]:
+            for x_ in neu:
+                if x_.get('einbahn') and _bogen_von(x_['p'], q_)[0] < 2.0: x_.pop('einbahn')
     # 5. Wendekreise an allen Wendestellen (Fahrbahn rund, Gehweg drumherum). Mitte so nah am Ende wie möglich, notfalls zur Seite oder zurück versetzt,
     #    damit der Kreis samt Gehweg nicht ins Wasser, auf den Damm, auf einen Körper oder einen Platz reicht.
     schlecht = WASSER | DAMM | np.isin(T, (5, 9)) | PLM
@@ -460,4 +527,4 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             cx_, cy_ = best_[1]; d = np.hypot(X - cx_, Y - cy_)
             T[(d <= R + s_['sw']) & np.isin(T, (3, 8))] = 2; T[(d <= R) & np.isin(T, (2, 3, 8))] = 1
             WK.append(dict(x=round(float(cx_), 1), y=round(float(cy_), 1), r=R, sw=s_['sw'], strasse=s_['n'], ende=ie))
-    return neu, dict(gestoppt=stopp, gruen_a5=gruen_a5[0], wendestellen=wenden, wendekreise=len(WK), ohne_platz=ohne_platz), WK
+    return neu, dict(gestoppt=stopp, gruen_a5=gruen_a5[0], fussgaengerzonen=len(fz_neu), wendestellen=wenden, wendekreise=len(WK), ohne_platz=ohne_platz), WK

@@ -64,6 +64,29 @@ Zwischen den 17 Hauptstraßen entsteht das übrige Netz. Es teilt die Viertel in
 3. **Wallanlagen:** vier Tore (Nord, West, Ost, Hafen)?
 4. **Okay für Schritt 3?**
 
+## Runde 3 – nach der Kritik 20:45 (14.11.2026, 21:43)
+- **Markt als Fußgängerzone (Variante A):** Sieben Straßen, die am Markt endeten, sind an ihrer letzten Kreuzung davor geteilt: die vier Torstraßen und drei Gassen. Das Stück bis zum Markt ist Pflaster über die ganze Breite, der Markt ein sauberes Rechteck. Am Markt gibt es keine Sackgasse und keinen Wendekreis mehr; der Prüfer misst „Markt für Fußgänger“.
+- **Glatte Ränder (3b):**
+  - Felder unter Straßen zeigen die Fläche daneben. Damit ist der doppelte, stufige Wallweg weg.
+  - Grün und Wasser werden weich gezeichnet (Gauß 0,7 Feld, Kante bei 0,5). Gemessen am Anteil der Grünränder, die genau auf Feldgrenzen liegen: vorher 100 %, jetzt 54 % (gerade, achsparallele Ränder bleiben zu Recht auf der Grenze).
+  - Die Spiellogik zählt weiter in 3-m-Feldern.
+- **Soll-Texte und Legende** an jedem Sprungpunkt; **Karte** mit Taste M (Klick springt dorthin); **Umschalt + X** 120 m/s.
+- **Sonderflächen (Vorschlag):** sechs Großblöcke.
+  - Altstadt: Kirche mit Kirchhof (2,0 ha), Schule (1,4 ha), Hospital/Stift (1,0 ha)
+  - Ostvorstadt: ehemalige Kaserne (7,8 ha)
+  - Nordvorstadt: Krankenhaus (4,8 ha), Schule mit Sportplatz (2,6 ha)
+  - Belegung in Schritt 5. Prüfer K5b: alle ausgewiesen.
+- **Zweiter Prüfer (Runde 3), behoben:**
+  - Zwei Wendefallen vor der Fußgängerzone (Hafentor-, Osttorstraße: einzige Abzweigung war eine Einbahn in Gegenrichtung). Einbahn an diesen Kreuzungen aufgehoben; neue Prüfung S11b „Knoten, an denen man nur wenden kann“.
+  - Kein Wasser unter der Teichgrabenbrücke: Die Wassermaske kommt jetzt aus dem Spiegel der Karte statt aus der Feldart.
+  - Bordsteinstrich auf der Mittelachse der Fußgängerzonen.
+  - Lücke zwischen Fußgängerzone und Markt: Der Markt ist jetzt das ganze Rechteck, die Zonen überlappen 2 m.
+  - Wendestelle wird nur am geteilten Ende gelöscht.
+- **Bekannt, bleibt (kann):**
+  - Etwa 26 kleine Grüninseln (2–3 Felder) verschwinden im Bild, im Spiel bleiben sie Wiese.
+  - Am Böschungsufer folgt die Wasserkante der geglätteten Feldkante, nicht der Schnittlinie des Geländes; das sieht ruhiger aus als die Schnittlinie.
+- **Prüfer:** `pruef_netz.py` (mit S11b), `pruef.py` und Sturzkarte ohne Befund. Karte 2 lädt mit dem geänderten Motor ohne Fehler; dist-Dateien von Karte 2 bleiben auf dem eingefrorenen Stand.
+
 ## Quellen
 | Quelle | Was übernommen | Stand |
 |---|---|---|
