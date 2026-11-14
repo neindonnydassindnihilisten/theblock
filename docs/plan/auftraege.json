@@ -9999,10 +9999,10 @@
    "vorab": {
     "f1": "Flächen zwischen Hauptstraßen je Viertel gemessen (karte.json, 18:01): Altstadt 1 × 34,9 ha, Nordvorstadt 3 große, Ostvorstadt 6, Platte je 1, Bahngelände 5 Splitter.",
     "f2": "Annahmen A1–A4 im Bauzettel; A3/A4 nicht geprüft, gekennzeichnet.",
-    "f3": "Keine Fehlerbehebung; nächster Schritt.",
+    "f3": "Keine Fehlerbehebung, sondern der nächste Schritt. Bezug zu früheren Ursachen: U2 (Höhe an zwei Orten) bleibt ausgeschlossen, weil die Nebenstraßen im Generator auf das fertige Gelände gelegt werden und die Welt nur liest; Kreuzungen eben nach S22 im Generator, nicht in der Welt.",
     "f4": "Netz-Prüfer pruef_netz.py wird vor dem Generator geschrieben (S1–S22, K5).",
     "f5": "Plan der Nebenstraßen zuerst für mich und den zweiten Prüfer, dann Spieldatei mit 7 Sprungpunkten.",
-    "f6": "Nur Bauzettel; nichts gebaut."
+    "f6": "Kleinster Schritt: nur dieser Bauzettel, danach zuerst der Plan der Nebenstraßen (Bild für mich und den zweiten Prüfer), erst dann die Spieldatei. Nicht angefasst: Karte 2, Hauptstraßen und Lage von Karte 3, Welt-Werkzeug außer dem Lesen neuer Straßen; keine Häuser, kein Verkehr."
    },
    "anforderungen": [
     {
