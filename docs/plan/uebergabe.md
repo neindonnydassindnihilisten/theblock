@@ -1,38 +1,66 @@
-# THE BLOCK – Übergabe für den neuen Chat (14.11.2026, 14:00)
+# THE BLOCK – Übergabe (Fassung 2, 14.11.2026, 16:16)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
 ## Was passiert ist
-Zwei Tage Arbeit an der Höhe der Karte haben die Welt nicht besser gemacht, sondern schlechter: zuerst Ebenen mit Kanten im Nirgendwo, dann schwebende Haustüren. Die Ursache: starke Höhenunterschiede (1 bis 37 m) in einer Stadt aus 3-m-Feldern, und Behebung auf Behebung, statt die Grundlage zu ändern. Der Projektinhaber hat am 14.11. um 13:56 den harten Reset entschieden.
+- **Harter Reset am 14.11. um 13:56.** Vorher hatten zwei Tage Arbeit an der Höhe der Karte die Welt verschlechtert: erst Ebenen mit Kanten im Nirgendwo, dann schwebende Haustüren.
+  - Ursache waren starke Höhenunterschiede (1 bis 37 m) in einer Stadt aus 3-m-Feldern.
+  - Dazu kam, dass Behebung auf Behebung folgte, statt die Grundlage zu ändern (`ursachen.md`).
+- **Seit 15:12:** Karte 3 wird ganz neu gebaut, nach `bauzettel-karte3.md` in sechs Schritten.
 
-## Was jetzt gilt (Entscheidung 14.11., 13:59)
-- **Leitbild: REALISTISCHE MINISIMULATION.** Ostdeutsche Hafenstadt 1996, lebendig, glaubwürdig.
-- **Neue Karte, fast flach.** Steigende und fallende Straßen sind gut, übertriebene Höhenunterschiede nicht. Höhen nur dort, wo sie in echt nötig sind: Ufer und Kai, Bahndamm, Brückenrampen, höchstens ein sanfter Hang.
-- **Danach:** Markierwerkzeug im Spiel (markieren, einzeichnen, beschreiben, in jeder Sicht; Datei an Claude; Korrekturen als eigene Datei, die der Generator bei jedem Lauf anwendet), dann erste Spielmechanik.
+## Was jetzt gilt
+- **Leitbild: realistische Minisimulation.** Ostdeutsche Hafenstadt 1996.
+- **Karte 3, fast flach:**
+  - Kai 2–3 m über dem Wasser, Stadt höchstens 10 m.
+  - Der einzige Hang ist der Altstadt-Südhang (höchstens 3,3 %).
+  - Die Bahn liegt auf einem Damm von 5,5 m, alle Straßen gehen eben darunter durch.
+  - Maßstab wie Karte 2: 768 × 768 Felder zu 3 m.
+- **Die Höhe entsteht nur im Generator, die Welt liest nur.** Jede gewollte Kante ist ein eigener Körper (F39). Antwort zu den 3-m-Feldern: Bauzettel, Abschnitt „3-m-Felder und Höhe“.
+- **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter dem Bahnviadukt West.
+- **Danach:** Markierwerkzeug im Spiel, dann erste Spielmechanik.
+
+## Stand der sechs Schritte (`bauzettel-karte3.md`)
+| Schritt | Stand |
+|---|---|
+| 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
+| 2 Generator, Grundstufe: Gelände, Wasser, Kai, Bahn, Hauptstraßen, Brücken, erste Spieldatei | **als Nächstes**, kurzer Bauzettel zum Okay |
+| 3–6 | offen |
 
 ## Ablauf (schlank)
 1. Kurzer Bauzettel (eine halbe Seite: was, woran fertig) → Okay → bauen.
-2. Kleine Schritte. Nach jedem Schritt eine Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“), je ein Satz, worauf zu achten ist. Jede Teststelle vorher selbst anspringen und ansehen.
-3. Bildkontrolle mit der Frage: **Sieht das in echt so aus?** Nicht: Passt es zur Regel?
-4. Regel braucht Bauwerk: Stufe, Treppe, Mauer zählen erst, wenn sie als Körper in der Welt stehen (F39).
-5. Zweiter Prüfer nur vor einer Lieferung, kurz.
-6. Uhrzeiten nur mit `date` (F25). Auftrag in `auftraege.json`, `abnahme.py` am Ende.
+2. Kleine Schritte. Nach jedem Schritt eine Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“). Jede Teststelle vorher selbst anspringen.
+3. Bildkontrolle mit der Frage: **Sieht das in echt so aus?**
+4. Regel braucht Bauwerk (F39).
+5. Zweiter Prüfer (eigener Agent) nur vor einer Lieferung, kurz.
+6. Uhrzeiten nur mit `date` (F25). Auftrag in `auftraege.json`, `python3 tools/start.py generator <id>`, am Ende `python3 tools/abnahme.py`.
 7. Unverändert: Privatsphäre, nichts geht online, Design, Sprüche und Namen immer fragen, vor jedem fal-Bild fragen, fremde Daten nur lesen (CLAUDE.md 2, 10–13).
 
 ## Wo das Projekt liegt
-- **GitHub, privat:** `neindonnydassindnihilisten/theblock`, Zweig `claude/stand-vor-reset` (hochgeladen 14.11., 96 Commits). Der neue Chat bindet das Repository ein und klont es nach `/home/claude/theblock`.
-- **Stand vor dem Reset:** Commit `678e6cd` (die Marke `vor-reset-14-11` gibt es nur in der alten Sitzung).
-- **Hochladen geht nur auf Zweige `claude/…`.** Der direkte Upload auf `main` wurde mit HTTP 403 abgelehnt.
+- **GitHub, privat:** `neindonnydassindnihilisten/theblock`, Zweig `claude/stand-vor-reset`. Dort liegt der Stand vor diesem Chat (Commit `f09f41d`). Den Code-Stand vor dem Reset hat Commit `678e6cd`.
+- **In diesem Chat entstanden, nur lokal in `/home/claude/theblock`, nicht hochgeladen** (Entscheidung 16:14: „einfach dokumentieren damit später hochladen möglich ist“). Die Commits liegen auf `f09f41d`:
+  - Bauzettel Karte 3
+  - Abnahme-Prüfung `tools/alt_pruef.sh`
+  - Lageplan Entwurf 2
+  - dieser Abschluss
+- Die Git-Marken `vor-reset-14-11` und `alt-getrennt-1113` gibt es nur in der alten Sitzung. Die Abnahme braucht sie nicht mehr; `alt/` wird über Baum-Prüfsummen geprüft.
+
+## Hochladen (wenn der Projektinhaber es will)
+- **Nur auf Zweige `claude/…`.** Ein Upload auf `main` wurde mit HTTP 403 abgelehnt.
+- **Befehl im Projektordner dieser Sitzung:** `git -c push.negotiate=true push -u origin HEAD:claude/karte3`. Mit `HEAD:claude/stand-vor-reset` geht es auch, dann wandert der alte Zweig mit.
+- **Prüfen danach:** `git ls-remote origin claude/karte3` zeigt denselben Commit wie `git rev-parse HEAD`.
+- **Risiko:** Die lokalen Commits gibt es nur, solange diese Sitzung lebt. Geht sie verloren, lässt sich Karte 3 aus den Docs im Projekt nachbauen: Bauzettel `claude/the-block-bauzettel-karte3.md` und diese Übergabe. Den Lageplan erzeugt `tools/karte3/lage.py` neu; eine Kopie davon liegt nur hier.
 
 ## Was es gibt
-- **Generator** `tools/stadtgen.py` (Karte 2, 768 × 768 Felder zu 3 m); das Rohgelände kommt aus `tools/karte2_stufe1.py` → `art/karte2/hoehe.npy`. Dort setzt die neue, flache Karte an.
-- **Welt** `tools/welt_bau.py` → `dist/der-block-welt.html`. Ohne `ERDBAU` unverändert wie vor dem 14.11.
+- **Karte 3:** `tools/karte3/lage.py` → `art/karte3/lage.json`, `lageplan.png`, `lage_hoehe_plan.npy`. Die Höhe darin ist nur für Plan und Prüfung; das eine Rasterwerkzeug kommt in Schritt 2.
+- **Karte 2, eingefroren als Erfahrung:**
+  - Generator `tools/stadtgen.py`, Rohgelände `tools/karte2_stufe1.py` → `art/karte2/hoehe.npy`
+  - Welt `tools/welt_bau.py` → `dist/der-block-welt.html`; mit `ERDBAU=1` liest die Welt fertige Höhe (`hoehe_fertig.npy`, `bauwerke.json`). Das ist die Schnittstelle für Schritt 2.
+  - `karte_arten.py`, `karte_grundstuecke.py`, `karte_erdbau.py`
+  - Bauzettel „Generator mit Erdbau“, „zwei Schichten“, „flaches Gelände“
 - **Prüfungen:** Sturzkarte, Bauprüfung, Wege (`docs/plan/pruefungen.md`); Sammellauf `tools/welt_tests.sh`.
-- **Eingefroren, nur als Erfahrung:** `karte_arten.py`, `karte_grundstuecke.py` (Grundstücke, brauchbar für Zäune später), `karte_erdbau.py`, Bauzettel „Generator mit Erdbau“, „zwei Schichten“, „flaches Gelände“. Git-Marke `vor-reset-14-11`.
-- **Ideen und Pläne bleiben alle:** Gameplay, Bewegung und Klettern (`bewegung.md`), Figurwerte, Drogen, NPCs, Zäune (`zaeune-durchgaenge.md`), Läden (`ladenliste-v1.md`), Viertel, Geschichte.
-
-## Erster Schritt im neuen Chat
-Bauzettel „Karte 3, fast flach“ zum Okay. Vorher fragen:
-- Wie hoch höchstens über dem Wasser?
-- Welche Straßen dürfen steigen?
-- Behalten wir Straßennetz und Viertel von Karte 2 (gleiche Stadt, nur flacher), oder ganz neu?
+- **Ideen und Pläne bleiben alle:**
+  - Gameplay, Bewegung und Klettern (`bewegung.md`)
+  - Figurwerte, Drogen, NPCs
+  - Zäune (`zaeune-durchgaenge.md`)
+  - Läden (`ladenliste-v1.md`)
+  - Viertel, Geschichte

@@ -55,7 +55,7 @@ Danach kommt das Markierwerkzeug.
   - „Kante ohne Bauwerk“
 - **Wenn das scheitert:** Ein feineres Höhenraster (1 m) ginge, wäre aber ein Umbau am Motor und würde vorher gefragt.
 
-## Schritt 1 – Ergebnis: Lageplan Entwurf 2 (16:01, zur Abnahme)
+## Schritt 1 – Ergebnis: Lageplan Entwurf 2, abgenommen (16:01, zur Abnahme)
 **Dateien:**
 - `art/karte3/lage.json`: die Lage in Metern; der Generator liest sie in Schritt 2
 - `art/karte3/lageplan.png`: das Planbild
@@ -95,10 +95,10 @@ Danach kommt das Markierwerkzeug.
 
 Neu in der Selbstprüfung als Regeln: Straßenende, Straße im Wasser, Straße durch Bahnanlagen, Weglängen.
 
-**Offene Fragen an den Projektinhaber:**
-- Die Hochbahn aus Karte 2 entfällt. In einer kleinen ostdeutschen Hafenstadt ist sie unüblich, dafür fährt eine Straßenbahn. Damit fehlt der Platz der Korbfreunde unter der Hochbahn.
-- Das Kesselhaus liegt 620 m westlich der Kartenmitte, mitten zwischen Bahnhof, Meile, Hafen und Brache.
-- Alle Namen sind Platzhalter.
+**Abgenommen 14.11., 16:14** („Passt so, hauptsache wir haben mal eine Version“):
+- **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter der Eisenbahnbrücke: Der Damm wird an der Werkstraße auf 160 m zur Stahlbrücke auf Stützen (Bahnviadukt West).
+- **Kesselhaus:** Die Lage ist in Ordnung.
+- **Namen:** Alle Namen bleiben Platzhalter.
 
 **Quellen der Recherche (14.11.2026):**
 - [Lernhelfer: Hansestadt Rostock](https://www.lernhelfer.de/schuelerlexikon/geografie/artikel/hansestadt-rostock): Stadthafen an der Altstadt, Industrie westlich der Warnow, neuer Hafen außerhalb

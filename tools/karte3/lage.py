@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GROESSE, FELD = 2304, 3.0
 
 # ---------------- Die Lage ----------------
-L = {'name': 'Karte 3 – Lageplan, Entwurf 2', 'massstab_m': FELD, 'groesse_m': GROESSE,
+L = {'name': 'Karte 3 – Lageplan, Entwurf 2 (abgenommen 14.11., 16:14)', 'massstab_m': FELD, 'groesse_m': GROESSE,
      'achsen': 'x nach Osten, y nach Süden, Meter; Höhe in Metern über dem Spiegel von Strom und Hafen (0)'}
 
 # Wasser: Strom im Süden mit geradem Kai, zwei Hafenbecken als Finger im Westen (A21), Stadtteich in den Wallanlagen (wie die Teiche in Stralsund).
@@ -39,6 +39,7 @@ L['bahn'] = dict(
   gueterbahnhof=dict(n='Güterbahnhof', p=[[1690,1062],[1800,1050],[2000,970],[2060,995],[1830,1100],[1690,1108]]),
   hafenbahn=dict(art='ebenerdig', p=[[0,1180],[230,1260],[290,1470],[330,1600],[360,1760]],
                  dazu='zweigt westlich der Karte ab; Gleise im Pflaster, quert Meile und Kaistraße ebenerdig'),
+  viadukt=dict(n='Bahnviadukt West', p=[[290,1075],[450,1075]], art='Damm als Stahlbrücke auf Stützen, darunter frei (lichte Höhe 4,5 m)', dazu='darunter der Platz der Korbfreunde (Entscheidung 14.11., 16:14: Straßenbahn statt Hochbahn, Korbfreunde unter die Eisenbahnbrücke)'),
   werksgleis=dict(art='ebenerdig, stillgelegt', p=[[262,1300],[400,1300]], dazu='altes Anschlussgleis, endet zugemauert an der Werksmauer'),
   unterfuehrungen=[[350,1075],[700,1075],[1175,1075],[1640,1062],[2240,860]], unterfuehrung='eben, lichte Höhe 4,5 m')
 
@@ -116,6 +117,7 @@ L['orte'] = [
   dict(n='Fischhafen', p=[465,1790], viertel='Hafen West', lab=[-70,8]),
   dict(n='Markt mit Rathaus', p=[1150,1700], viertel='Altstadt'),
   dict(n='Wache', p=[980,1180], viertel='Bahnhofsviertel'),
+  dict(n='Platz der Korbfreunde', p=[400,1078], viertel='Bahngelände', dazu='Basketballkorb unter dem Bahnviadukt, fester Stamm von etwa 10', lab=[9,8]),
   dict(n='Hochbunker', p=[150,1200], viertel='Brache'),
   dict(n='Festplatz', p=[160,1390], viertel='Brache'),
   dict(n='Fähre', p=[1300,2045], viertel='Stadthafen'),
@@ -228,6 +230,8 @@ for a, b in (('Bahnhof', 'Tor des Werks'), ('Tor des Werks', 'Baumarkt')):
     if w is None: fehl.append('kein Weg %s → %s' % (a, b)); continue
     info.append('Weg %s → %s: %.0f m über die Hauptstraßen (Luftlinie %.0f m, Umweg × %.2f)' % (a, b, w, lu, w / lu))
     if w / lu > 1.5: fehl.append('Umweg %s → %s über × 1,5' % (a, b))
+_kv = L['bahn']['viadukt']['p']; _kf = ort('Platz der Korbfreunde')
+if not (_kv[0][0] <= _kf[0] <= _kv[1][0] and abs(_kf[1] - _kv[0][1]) < 15): fehl.append('Platz der Korbfreunde nicht unter dem Viadukt')
 ke = ort('Kesselhaus'); info.append('Kesselhaus von der Kartenmitte %.0f m' % math.dist(ke, (GROESSE / 2, GROESSE / 2)))
 for o in L['orte']:
     fi, fj = min(N - 1, int(o['p'][0] / FELD)), min(N - 1, int(o['p'][1] / FELD))
@@ -262,6 +266,7 @@ im.paste(Image.fromarray(_w).resize((B, B), Image.NEAREST), (0, 0), Image.fromar
 for s in L['hauptstrassen']:
     d.line(P(s['p']), fill=(255, 252, 245), width={'schnell': 11, 'haupt': 8, 'sammel': 5}[s['kl']], joint='curve')
 fb = L['bahn']['fernbahn']['p']; d.line(P(fb), fill=(90, 80, 70), width=9); d.line(P(fb), fill=(235, 235, 235), width=3)
+d.line(P(L['bahn']['viadukt']['p']), fill=(60, 50, 45), width=15); d.line(P(L['bahn']['viadukt']['p']), fill=(235, 235, 235), width=3)
 d.line(P(L['bahn']['hafenbahn']['p']), fill=(90, 80, 70), width=3); d.line(P(L['bahn']['werksgleis']['p']), fill=(140, 120, 100), width=2)
 x0, y0, x1, y1 = L['bahn']['bahnhof']['p']; d.rectangle([x0 * S, y0 * S, x1 * S, y1 * S], fill=(120, 60, 50))
 d.polygon(P(L['bahn']['gueterbahnhof']['p']), outline=(90, 80, 70), width=2)
@@ -294,7 +299,7 @@ for v in L['viertel']:
     d.rectangle([x, y, x + 18, y + 14], fill=FARBE[v['n']]); d.text((x + 26, y - 1), '%s (%.0f ha)' % (v['n'], v['flaeche_ha']), font=F(13), fill=(30, 30, 30)); y += 20
 y += 8
 for farbe, t in [((150, 185, 205), 'Wasser: Strom und Hafen 0 m, Teich 2,5 m'), ((255, 252, 245), 'Hauptstraße (Nebenstraßen: Schritt 3)'),
-                 ((90, 80, 70), 'Fernbahn auf Damm +%.1f m · Hafenbahn ebenerdig' % L['bahn']['fernbahn']['ueber_gelaende_m']),
+                 ((90, 80, 70), 'Fernbahn auf Damm +%.1f m (dick: Viadukt) · Hafenbahn ebenerdig' % L['bahn']['fernbahn']['ueber_gelaende_m']),
                  ((80, 70, 60), 'Kaimauer · Wehr am Teich'), ((110, 40, 30), 'Werksmauer mit einem Tor'), ((200, 40, 40), 'Pflichtort · Kreis: Unterführung (eben)')]:
     d.rectangle([x, y, x + 18, y + 14], fill=farbe, outline=(120, 120, 120)); d.text((x + 26, y - 1), t, font=F(13), fill=(30, 30, 30)); y += 20
 y += 8; d.text((x, y), 'Höhe (dünne Linien je 1 m), aus dem Raster:', font=F(13, True), fill=(30, 30, 30)); y += 20

@@ -9753,8 +9753,83 @@
     {
      "nr": 5,
      "text": "Lageplan vom Projektinhaber abgenommen",
-     "status": "offen",
-     "fehlt": "Entscheidung des Projektinhabers zum Plan"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Lageplan Karte 3 abgenommen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1614",
+   "zeit": "2026-11-14 16:14",
+   "system": "generator",
+   "wortlaut": "1. Passt so, hauptsache wir haben mal eine Version. 2. Straßenbahn ist gut, mach die Korbfreunde unter die Eisenbahnbrücke 3. ist ok 4. nein, einfach dokumentieren damit später hochladen möglich ist",
+   "bezug": "Lageplan passt?; Hochbahn oder Straßenbahn, Platz der Korbfreunde; Lage Kesselhaus; hochladen?",
+   "vorab": {
+    "f1": "Daten: art/karte3/lage.json (Entwurf 2). Fernbahn auf Damm y 1075; Unterführungen bei x 350, 700, 1175, 1640, 2240; am Hafen gibt es keine Bahnbrücke (Hafenbahn ebenerdig).",
+    "f2": "Annahme: ‚Eisenbahnbrücke‘ = ein Stück des Fernbahndamms als Brücke; gewählt an der Werkstraße neben der Brache (x 290–450). In der Antwort genannt, leicht zu ändern.",
+    "f3": "Keine Fehlerbehebung; Entscheidung umsetzen.",
+    "f4": "Selbstprüfung lage.py: neue Regel ‚Platz der Korbfreunde unter dem Viadukt‘, Gegenprobe mit verschobenem Ort (in /tmp) schlägt an.",
+    "f5": "Planbild neu; keine Spieldatei (Schritt 1).",
+    "f6": "Nur Lage, Doku. Nicht angefasst: Karte 2, Welt, Generator. Kein Upload."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Korbfreunde unter der Bahnbrücke"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Korbfreunde unter die Eisenbahnbrücke, Straßenbahn statt Hochbahn",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/lage.py",
+       "erwartet": [
+        "Selbstprüfung: ohne Fehler"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/lage.json",
+       "enthaelt": [
+        "Platz der Korbfreunde",
+        "Bahnviadukt West"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hochladen dokumentieren, nicht hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "## Hochladen"
+       ]
+      }
+     ]
     }
    ]
   }

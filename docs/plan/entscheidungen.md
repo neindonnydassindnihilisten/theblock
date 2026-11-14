@@ -1266,3 +1266,10 @@ Wortlaut (15:42): „1. Ja man 2. Jap 3. Ja, SOFERN die 3-m-Felder keine Problem
 - **Größe wie Karte 2:** 2,3 × 2,3 km, 3-m-Felder, unter der Bedingung, dass die Felder keine Höhenprobleme machen. Antwort im Bauzettel, Abschnitt „3-m-Felder und Höhe“: Bei fast flachem Gelände sind sie unkritisch. Jede gewollte Kante wird ein eigener Körper. Gemessen wird das in Schritt 2.
 - **Abnahme:** Die Prüfung „altes Spiel eingefroren“ vergleicht jetzt die Baum-Prüfsummen von `alt/` mit dem Stand der Trennung (`tools/alt_pruef.sh`, Commit 933d839). Das geht auch im flachen Klon. Die Gegenprobe hat angeschlagen, sowohl bei einer Änderung im Arbeitsbaum als auch nach einem Commit.
 - Nachtrag (16:04): Die Daueranforderung „Neue Seite hängt nicht am alten Spiel“ nimmt `tools/alt_pruef.sh` aus, so wie vorher `tools/originale.py`. Das Skript nennt `alt/`, weil es `alt/` prüft. Gegenprobe mit einer Probedatei: Sie wird gefunden.
+
+## 14.11.2026, 16:15 – Lageplan Karte 3 abgenommen; Straßenbahn, Korbfreunde unter der Bahnbrücke; nicht hochladen
+Wortlaut (16:14): „1. Passt so, hauptsache wir haben mal eine Version. 2. Straßenbahn ist gut, mach die Korbfreunde unter die Eisenbahnbrücke 3. ist ok 4. nein, einfach dokumentieren damit später hochladen möglich ist“
+- **Lageplan Entwurf 2 abgenommen** (`art/karte3/lage.json`, `lageplan.png`). Schritt 1 ist fertig.
+- **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter der Eisenbahnbrücke. Im Plan gab es am Hafen keine Bahnbrücke, deshalb wird der Damm an der Werkstraße auf 160 m zur Stahlbrücke auf Stützen (Bahnviadukt West, x 290–450). Darunter liegt der Platz, an der Brache. Die Selbstprüfung prüft das, die Gegenprobe hat angeschlagen.
+- **Lage des Kesselhauses** (620 m westlich der Kartenmitte) ist in Ordnung.
+- **Nicht hochladen**, nur dokumentieren: Wie hochgeladen wird, steht in `uebergabe.md` unter „Hochladen“.

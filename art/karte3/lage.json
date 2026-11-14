@@ -1,5 +1,5 @@
 {
- "name": "Karte 3 – Lageplan, Entwurf 2",
+ "name": "Karte 3 – Lageplan, Entwurf 2 (abgenommen 14.11., 16:14)",
  "massstab_m": 3.0,
  "groesse_m": 2304,
  "achsen": "x nach Osten, y nach Süden, Meter; Höhe in Metern über dem Spiegel von Strom und Hafen (0)",
@@ -339,6 +339,21 @@
     ]
    ],
    "dazu": "zweigt westlich der Karte ab; Gleise im Pflaster, quert Meile und Kaistraße ebenerdig"
+  },
+  "viadukt": {
+   "n": "Bahnviadukt West",
+   "p": [
+    [
+     290,
+     1075
+    ],
+    [
+     450,
+     1075
+    ]
+   ],
+   "art": "Damm als Stahlbrücke auf Stützen, darunter frei (lichte Höhe 4,5 m)",
+   "dazu": "darunter der Platz der Korbfreunde (Entscheidung 14.11., 16:14: Straßenbahn statt Hochbahn, Korbfreunde unter die Eisenbahnbrücke)"
   },
   "werksgleis": {
    "art": "ebenerdig, stillgelegt",
@@ -1570,6 +1585,19 @@
     1180
    ],
    "viertel": "Bahnhofsviertel"
+  },
+  {
+   "n": "Platz der Korbfreunde",
+   "p": [
+    400,
+    1078
+   ],
+   "viertel": "Bahngelände",
+   "dazu": "Basketballkorb unter dem Bahnviadukt, fester Stamm von etwa 10",
+   "lab": [
+    9,
+    8
+   ]
   },
   {
    "n": "Hochbunker",
