@@ -9989,6 +9989,53 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1800",
+   "zeit": "2026-11-14 18:00",
+   "system": "generator",
+   "wortlaut": "Passt",
+   "bezug": "Platz der Korbfreunde in den Wallanlagen; danach Bauzettel Schritt 3 (Nebenstraßen und Blöcke)",
+   "vorab": {
+    "f1": "Flächen zwischen Hauptstraßen je Viertel gemessen (karte.json, 18:01): Altstadt 1 × 34,9 ha, Nordvorstadt 3 große, Ostvorstadt 6, Platte je 1, Bahngelände 5 Splitter.",
+    "f2": "Annahmen A1–A4 im Bauzettel; A3/A4 nicht geprüft, gekennzeichnet.",
+    "f3": "Keine Fehlerbehebung; nächster Schritt.",
+    "f4": "Netz-Prüfer pruef_netz.py wird vor dem Generator geschrieben (S1–S22, K5).",
+    "f5": "Plan der Nebenstraßen zuerst für mich und den zweiten Prüfer, dann Spieldatei mit 7 Sprungpunkten.",
+    "f6": "Nur Bauzettel; nichts gebaut."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Platz der Korbfreunde abgenommen festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Korbfreunde abgenommen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel Schritt 3 zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-schritt3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "pruef_netz.py"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

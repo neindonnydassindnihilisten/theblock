@@ -1287,3 +1287,8 @@ Wortlaut (17:53): „Es sieht glaube ich alles sauber aus, nur der Platz für di
 - Schritt 2 (Grundstufe) ist vom Projektinhaber im Spiel angesehen: „sieht alles sauber aus“.
 - **Platz der Korbfreunde** liegt jetzt mitten in den Wallanlagen, zwischen Nordtor und Bahnhof (1220, 1422). Basketballfeld 28 × 15 m mit 2 m Auslauf, eben, Asphalt, zwei Körbe. Er steht in der Lage als Platz (`lage.json`, `plaetze`), der Generator liest ihn von dort.
 - Das Bahnviadukt West bleibt als Durchgang zwischen Brache und Nordvorstadt.
+
+## 14.11.2026, 18:02 – Platz der Korbfreunde abgenommen; Bauzettel Schritt 3
+Wortlaut (18:00): „Passt“
+- Platz der Korbfreunde in den Wallanlagen: Korbfreunde abgenommen. Schritt 2 ist damit abgeschlossen.
+- Bauzettel Schritt 3 (Nebenstraßen und Blöcke) liegt zum Okay vor: `bauzettel-karte3-schritt3.md`.
