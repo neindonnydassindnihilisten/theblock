@@ -248,3 +248,20 @@ Frage des Projektinhabers: „Was lernen wir aus den Fehlern?“
    - Bauen in eine eigene Datei (`AUS=…`), während der Sammellauf die alte prüft.
    - Ursache statt Symptom: Ein Höhenprofil am Ring Ost zeigte die Dezimeter-Rundung als echten Grund für den Buckel.
 
+## Nachtrag 14.11.2026, 01:43 – Werkzeuge statt Gedächtnis
+Kritik des Projektinhabers (01:37): „…dass du dich immer wieder nicht komplett auf unsere Ressourcen verlässt und manchmal nicht gründlich durchschaust, bzw. dich manchmal nicht an die bereits erstellten Regeln hältst.“ Belegt:
+- Quellen-Check vor Bauzettel A nicht gelaufen. Die Abnahme prüfte nur „verkehr“, „weltaufbau“ war rot, ohne dass es auffiel.
+- Leseliste nicht gelesen. Die Studien hatten Vorschläge zu Kai, Treppen und Hanghäusern, die ich übergangen habe.
+- Uhrzeiten trotz `date` geschätzt (F25).
+- Den Bauzettel nicht zum Okay gezeigt.
+- Mit der Stufengrenze eine Bewegungs-Mechanik ohne eigenen Entwurf gebaut.
+
+Okay 01:40. Ab jetzt halten Werkzeuge die Regeln ein:
+1. **`python3 tools/start.py <system> <auftrag-id>` vor jedem Bauschritt.** Er zeigt Uhrzeit, Quellen-Check, Leseliste, Fehlerliste und Kurzregeln und schreibt den Stempel `docs/plan/start.json`.
+2. **Abnahme, neue Daueranforderungen (`tools/regelcheck.py`):**
+   - Start und Quellen-Check für das `system` des letzten Auftrags.
+   - Uhrzeiten der Entscheidungsliste: nicht in der Zukunft, je Tag aufsteigend.
+   - Neue Bauzettel haben „## Quellen“ und „## Annahmen“.
+3. **Jeder Auftrag mit Bau trägt `system` in `auftraege.json`.** Fragen und reine Doku tragen keins.
+4. **Neues Quellen-System „ufer“** (Bauzettel A). „weltaufbau“ ist repariert: Der Beleg Q-WA1 war seit „Boden formen“ veraltet.
+

@@ -145,6 +145,25 @@
     "docs/plan/erfahrungen.md"
    ],
    "hinweis": "angelegt 13.11.; noch nie abgeglichen. Das Welt-Kit entstand in der Nacht ohne Quellen-Abgleich. Vor weiteren Fassaden, Läden oder Einzelstücken abgleichen."
+  },
+  "ufer": {
+   "doc": "docs/plan/bauzettel-ufer-kanten.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+    "docs/plan/kartenregeln.md",
+    "docs/plan/strassenbau.md",
+    "docs/plan/zaeune-durchgaenge.md",
+    "docs/plan/weltaufbau.md"
+   ],
+   "stand": {
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": "63e37d0606f3",
+    "docs/plan/kartenregeln.md": "edcf1a657f31",
+    "docs/plan/strassenbau.md": "e655c14f4581",
+    "docs/plan/zaeune-durchgaenge.md": "a8faa1c2efb2",
+    "docs/plan/weltaufbau.md": "6b1ead95a257"
+   },
+   "abgeglichen": "2026-11-14"
   }
  },
  "eintraege": [
@@ -948,7 +967,8 @@
     "weltaufbau"
    ],
    "status": "drin",
-   "wo": "tools/welt_bau.py:GEL = B['gelaende']"
+   "wo": "tools/welt_bau.py:ROH = np.load(os.path.join(ORDNER, 'hoehe.npy'))",
+   "hinweis": "seit „Boden formen“ (13.11.) liest die Welt die Höhe aus hoehe.npy im Kartenordner statt aus B['gelaende'] (Beleg nachgezogen 14.11.)"
   },
   {
    "id": "Q-WA2",
@@ -1109,6 +1129,141 @@
    "wohin": "Bevölkerung",
    "systeme": [
     "bevoelkerung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK1",
+   "quelle": "World Creation Bible 22",
+   "inhalt": "Stadt muss als begeh- und befahrbare Spielwelt logisch funktionieren; Höhenunterschiede, Treppen, Brücken",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_motor.html:STUFE_HOCH=.6"
+  },
+  {
+   "id": "Q-UK2",
+   "quelle": "World Creation Bible 31.8",
+   "inhalt": "Wichtige Annahmen kennzeichnen",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "drin",
+   "wo": "docs/plan/bauzettel-ufer-kanten.md:## Annahmen"
+  },
+  {
+   "id": "Q-UK3",
+   "quelle": "kartenregeln K2",
+   "inhalt": "Echte Ränder, keine unsichtbare Wand",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_motor.html:k.y1<y+.35"
+  },
+  {
+   "id": "Q-UK4",
+   "quelle": "zaeune-durchgaenge 3.5 (Studie, nicht entschieden)",
+   "inhalt": "Hafen zum Wasser offen: Kaikante, Poller, Geländer nur an Treppen",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK5",
+   "quelle": "zaeune-durchgaenge 3.2 und 2.1 (Studie)",
+   "inhalt": "Kanalviertel: Treppen zum Wasser und Geländer am Kai; Geländer nur an Kai, Brücke, Treppe",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK6",
+   "quelle": "kartenregeln H3, weltaufbau 5",
+   "inhalt": "Haus am Hang: bis 0,6 m Sockel, bis 3 m Hanggeschoss (talseitig ein Geschoss mehr), darüber frei: Hanggrün, Treppe oder Stützmauer",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK7",
+   "quelle": "kartenregeln A25, K16; strassenbau S20 und Klasse „Weg, Treppe“",
+   "inhalt": "Wo es zu steil wird, übernimmt eine Treppe (ab 22 %); Treppen zwischen Mitte und Platte",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK8",
+   "quelle": "zaeune-durchgaenge 2.1 (Studie), strassenbau 3b",
+   "inhalt": "Stützmauer, wo die Fahrbahn über 1 m vom Gelände abweicht (bei uns: senkrechte Kante im Boden mit Steinfläche statt Mauerkörper)",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_kanten.py:Bruchkanten im Boden"
+  },
+  {
+   "id": "Q-UK9",
+   "quelle": "weltaufbau 5",
+   "inhalt": "Fallen, Schaden, Rutschen sind Mechaniken und werden einzeln entworfen",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK10",
+   "quelle": "kartenregeln O7",
+   "inhalt": "Basketball-, Bolz- und Sportplätze eben (höchstens 1 m Höhenunterschied), Skaterplatz am Hang bis 3 m",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "drin",
+   "wo": "tools/welt_gelaende.py:Sport- und Spielplätze: eben"
+  },
+  {
+   "id": "Q-UK11",
+   "quelle": "strassenbau S21, S22",
+   "inhalt": "Kuppen und Senken ausgerundet; Kreuzungen liegen eben (höchstens 4 %)",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK12",
+   "quelle": "zaeune-durchgaenge 7.5 (Gegenprobe San Andreas)",
+   "inhalt": "Steilhang als eigene Oberfläche: dort nicht hochrennen – Hänge sperren ohne Zaun",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-UK13",
+   "quelle": "zaeune-durchgaenge 3.1 (Studie)",
+   "inhalt": "Bolz- und Basketballplatz mit hohem Ballfang, durchsichtig, zwei offene Eingänge",
+   "wohin": "Welt: Ufer und Kanten",
+   "systeme": [
+    "ufer"
    ],
    "status": "offen"
   }

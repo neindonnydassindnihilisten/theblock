@@ -104,7 +104,7 @@ def formen(B, roh, M):
         if not o.get('n', '').startswith(PLATZ) or len(o.get('p', [])) < 3: continue
         im = _Im.new('1', (W, H), 0); _Dr.Draw(im).polygon([(q[0], q[1]) for q in o['p']], fill=1, outline=1); m = np.array(im, bool) & ~fest & (T != 4)
         if m.sum() < 2: continue
-        if o['n'].startswith(SPORT):                                                   # Sport- und Spielplätze: eben (Regel b, 13.11., 23:39); Kanten über 0,35 m bekommen unten eine Mauer
+        if o['n'].startswith(SPORT):                                                   # Sport- und Spielplätze: eben (Regel b, 13.11., 23:39); Kanten über 0,35 m werden Bruchkanten (welt_bau.py, seit 14.11.)
             hfest[m] = round(float(np.median(roh[m])), 2); sport_m |= m; st['plaetze_eben'] += 1
         else:                                                                          # Markt-, Fest-, Park-, Stell- und Lagerplätze folgen dem Hang (Regel a, 13.11., 23:39):
             rg = ndi.binary_dilation(m) & ~m & fest                                    # schiefe Ebene durch die festen Höhen am Rand (Straßen, Gehwege), sonst durch das rohe Gelände

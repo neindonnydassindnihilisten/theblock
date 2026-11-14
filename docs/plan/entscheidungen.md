@@ -1094,3 +1094,17 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   | W2 | 3 | 3 (die drei geschlossenen Höfe, Generator) |
 
   Maßvergleich 0 falsch.
+
+## 14.11.2026, 01:43 – Werkzeuge statt Gedächtnis; Bauzettel A gegen die Quellen nachgeprüft (Okay 01:40)
+- **Neu:** `tools/start.py` (vor jedem Bauschritt) und `tools/regelcheck.py` (Start, Uhrzeit, Bauzettel als Daueranforderung der Abnahme). Quellen-System „ufer“ angelegt, „weltaufbau“ repariert. Regel in CLAUDE.md 9 und Arbeitsregeln (Nachtrag 01:43).
+- **Bauzettel A gegen die Quellen** (Abschnitte „Quellen“ und „Annahmen“ in `bauzettel-ufer-kanten.md`). Gelesen: Bible, Kartenregeln, Straßenbau, Zäune und Durchgänge, Weltaufbau, jeweils ganz.
+- **Abweichungen, die zählen:**
+  1. **Hanghäuser:** Kartenregel H3 verlangt das Erdgeschoss auf der bergseitigen Höhe und talseitig ein Hanggeschoss. Seit 13.11. folgt der Fußboden aber der Tür. Liegt die Tür talseitig, steckt das Haus im Hang – das ist die eigentliche Ursache der 126 Hanghäuser. Mein Abgraben widersprach H3.
+  2. **Kai:** Die Studie zu Zäunen schlägt schon vor:
+     - im Hafen Kaikante mit Pollern, Geländer nur an Treppen;
+     - am Kanal Treppen zum Wasser und Geländer am Kai.
+
+     Ich hatte gefragt, als gäbe es keinen Vorschlag.
+  3. **Treppen** (A25, K16, S20): Wo es zu steil wird, übernimmt eine Treppe. Gebaut ist keine; Kanten über 0,6 m sperren jetzt nur.
+  4. **Stufengrenze 0,6 m:** Weltaufbau 5 sagt, Fallen und Rutschen sind Mechaniken mit eigenem Entwurf. Ich habe die Grenze ohne Entwurf eingebaut; sie gehört zur Entscheidung.
+  5. **Ballfang** an Bolz- und Basketballplätzen fehlt. Kreuzungen eben (S22) ist bei Befund G nicht untersucht.

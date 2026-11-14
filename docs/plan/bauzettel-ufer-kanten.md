@@ -86,3 +86,37 @@ Der volle Sammellauf läuft als Ausgangswert.
 | 8 Buckel Ring Ost, Kreuzungen | Buckel behoben (Ursache: Höhe in Dezimetern, jetzt Zentimeter). Kreuzungen (G) nicht untersucht |
 | 9 Höfe | gebaut (Ebene je Hof, große Höfe geglättet). F 7.463 → 4.445 |
 | Prüfungen | Sturzkarte, Wege und Bauprüfung kennen die Kanten. Selbsttest mit Kanten-Zellen. Nahtrunde neu. |
+
+## Quellen
+Nachgeprüft am 14.11., 01:50, nach dem Bau (Auftrag 01:40). Vor dem Bau waren sie nicht gelesen; das war der Fehler, siehe Nachtrag 01:36 und F35. Gelesen: `art-direction/WORLD_CREATION_BIBLE.md` (ganz), `kartenregeln.md` (ganz), `strassenbau.md` (ganz), `zaeune-durchgaenge.md` (ganz), `weltaufbau.md` (ganz). Register: `quellen.json`, System „ufer“.
+
+| Nr. | Quelle | Was dort steht | Stand im Bau | Abweichung |
+|---|---|---|---|---|
+| Q-UK1 | Bible 22 | Begeh- und befahrbar logisch; Höhenunterschiede, Treppen, Brücken | drin (Kanten, Stufengrenze, Wege W1 = 0) | – |
+| Q-UK2 | Bible 31.8 | Wichtige Annahmen kennzeichnen | drin (Abschnitt „Annahmen“, nachgetragen) | Abschnitt fehlte beim Bau |
+| Q-UK3 | Kartenregeln K2 | Keine unsichtbare Wand | drin (Kollision mit Höhe, K8 = 0) | – |
+| Q-UK4 | Zäune 3.5 (Studie) | Hafen zum Wasser offen: Kaikante, **Poller**, Geländer nur an Treppen | Kante gebaut, Poller fehlen | **Ich habe dich gefragt „Kante, Poller oder Geländer?“, obwohl unsere Studie schon einen Vorschlag hat.** |
+| Q-UK5 | Zäune 3.2, 2.1 (Studie) | Kanalviertel: **Treppen zum Wasser, Geländer am Kai**; Geländer nur an Kai, Brücke, Treppe | fehlt | wie Q-UK4 |
+| Q-UK6 | Kartenregeln H3, Weltaufbau 5 | Haus am Hang: bis 0,6 m Sockel, bis 3 m **Hanggeschoss** (talseitig ein Geschoss mehr); **Erdgeschoss auf der bergseitigen Höhe** | offen | **Mein Abgraben widersprach H3.** Die eigentliche Ursache der Hanghäuser: Seit 13.11. folgt der Fußboden der Tür; liegt die Tür talseitig, liegt der Boden bergseitig über dem Fußboden. H3 sagt das Gegenteil. |
+| Q-UK7 | Kartenregeln A25, K16; Straßenbau S20 | Wo es zu steil wird, **übernimmt eine Treppe** (ab 22 %); Treppen zwischen Mitte und Platte | offen | Kanten über 0,6 m sperren jetzt; Treppen gibt es keine. Alle Türen bleiben erreichbar (W1 = 0). |
+| Q-UK8 | Zäune 2.1, Straßenbau 3b | Stützmauer, wo die Fahrbahn über 1 m vom Gelände abweicht | drin, als Kante im Boden mit Steinfläche | Form geändert (Wunsch 00:08) |
+| Q-UK9 | Weltaufbau 5 | **Fallen, Schaden, Rutschen sind Mechaniken und werden einzeln entworfen** | offen | **Die Stufengrenze 0,6 m ist eine Bewegungs-Mechanik.** Ich habe sie ohne eigenen Entwurf eingebaut; sie gehört zur Entscheidung vorgelegt. |
+| Q-UK10 | Kartenregeln O7 | Sportplätze eben (bis 1 m), Skaterplatz am Hang bis 3 m | drin | Skaterplatz liegt bei mir eben (strenger als die Regel) |
+| Q-UK11 | Straßenbau S21, S22 | Kreuzungen eben (bis 4 %), Kuppen ausgerundet | offen | betrifft Befund G an Kreuzungen, nicht untersucht |
+| Q-UK12 | Zäune 7.5 (Gegenprobe San Andreas) | Steilhang als eigene Oberfläche: dort nicht hochrennen | offen | stetige Hänge sind bei uns ohne Grenze begehbar |
+| Q-UK13 | Zäune 3.1 (Studie) | Bolz- und Basketballplatz mit hohem Ballfang, zwei offene Eingänge | offen | – |
+
+## Annahmen
+Nachgetragen 14.11., 01:50. „Geprüft“ heißt: vor dem Bau an den Daten nachgesehen.
+
+| Punkt | Annahme | Geprüft? | Ergebnis |
+|---|---|---|---|
+| 1 Kanten | Motor und Prüfwerkzeuge rechnen die Höhe gleich | ja (Selbsttest) | gleich |
+| 1 Kanten | Wo bisher Mauerstücke standen, reicht eine Kante im Boden | nein | Brückenecken: 7 kleine Stufen neu (C) |
+| 2 Ufer | Befestigtes Land über dem Spiegel ist Kai, Wiese und Sand sind Böschung | nein | trifft zu, ohne Poller und Treppen (Q-UK4, Q-UK5) |
+| 3 Stufe | 0,6 m hinauf ist ein spielbarer Wert | nein | nicht abgestimmt (Q-UK9) |
+| 7 Hang | Die Felder eines Hauses decken sich mit seinen Wänden | **nein – falsch** (F35) | Gräben, zurückgenommen |
+| 7 Hang | Abgraben ist die richtige Lösung | **nein – falsch** | H3 verlangt Hanggeschoss und Erdgeschoss bergseitig (Q-UK6) |
+| 8 Buckel | Die Ursache liegt im Höhenprofil | ja (Profil gemessen) | Rundung auf Dezimeter; behoben |
+| 9 Höfe | Höfe sind gepflastert und eben | nein | große Höfe über Hügeln mussten geglättet statt eben werden |
+

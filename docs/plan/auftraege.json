@@ -56,6 +56,27 @@
    "erwartet": [
     "^[1-9]"
    ]
+  },
+  "Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py start",
+   "erwartet": [
+    "^ok"
+   ]
+  },
+  "Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py uhrzeit",
+   "erwartet": [
+    "^ok"
+   ]
+  },
+  "Neue Bauzettel mit „## Quellen“ und „## Annahmen“": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py bauzettel",
+   "erwartet": [
+    "^ok"
+   ]
   }
  },
  "auftraege": [
@@ -8342,6 +8363,113 @@
         "welt-lieferung2        ok",
         "welt-fahren-verkehr    ok",
         "fertig"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-0140",
+   "zeit": "2026-11-14 01:40",
+   "wortlaut": "(auf den Vorschlag: Startbefehl, strengere Abnahme, Quellen-System für Ufer und Kanten, Bauzettel A gegen die Quellen nachprüfen) Okay.",
+   "system": "ufer",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Startbefehl vor jedem Bauschritt (Uhrzeit, Quellen-Check, Leseliste, Fehlerliste, Kurzregeln, Stempel)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/start.py",
+       "enthaelt": [
+        "def main"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Abnahme prüft Startstempel und Quellen-Check für das System des Auftrags",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py start",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Abnahme prüft Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/regelcheck.py",
+       "enthaelt": [
+        "def uhrzeiten"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py uhrzeit",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Abnahme prüft, dass neue Bauzettel „Quellen“ und „Annahmen“ haben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/regelcheck.py",
+       "enthaelt": [
+        "def bauzettel"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py bauzettel",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Quellen-Check weltaufbau reparieren, Quellen-System für Ufer und Kanten anlegen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py weltaufbau ufer",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Bauzettel A gegen die Quellen nachprüfen und Abweichungen zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ufer-kanten.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
        ]
       }
      ]

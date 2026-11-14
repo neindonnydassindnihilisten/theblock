@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+# THE BLOCK – Startbefehl vor jedem Bauschritt (Auftrag 14.11.2026, 01:40; Grund: Regeln wurden im Schwung übersprungen – Quellen-Check, Fehlerliste, Uhrzeit).
+# Aufruf: python3 tools/start.py <system> [auftrag-id]
+#   1. zeigt die echte Uhrzeit (für Überschriften in Docs: genau diese Zeit, nicht schätzen – F25)
+#   2. lässt den Quellen-Check für das System laufen und zeigt die Leseliste
+#   3. zeigt die Fehlerliste (Titel F1 … Fn) und die Kurzregeln aus CLAUDE.md
+#   4. schreibt den Stempel docs/plan/start.json (System, Zeit, Auftrag) – die Abnahme verlangt ihn für jeden Auftrag mit „system“
+# Rückgabewert 1, wenn der Quellen-Check fehlschlägt (dann erst die Quellen in Ordnung bringen, nicht bauen).
+import sys, os, re, json, time, subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+
+def main():
+    arg = [a for a in sys.argv[1:] if not a.startswith('-')]
+    if not arg: print('Aufruf: python3 tools/start.py <system> [auftrag-id]'); sys.exit(2)
+    system = arg[0]; auftrag = arg[1] if len(arg) > 1 else None
+    jetzt = time.strftime('%d.%m.%Y, %H:%M')
+    print('=== Start: System „%s“ · %s ===' % (system, jetzt))
+    print('Überschrift für Docs, genau so:  ## %s – …\n' % jetzt)
+    r = subprocess.run([sys.executable, 'tools/quellencheck.py', system], capture_output=True, text=True); print(r.stdout.strip()); ok = r.returncode == 0
+    regeln = open('docs/plan/arbeitsregeln.md').read()
+    fl = re.findall(r'^\| (F\d+) \| ([^|]+)\|', regeln, re.M) + re.findall(r'\*\*(F\d+) – ([^*]+)\*\*', regeln)   # Tabelle F1–F23, danach Nachträge
+    print('\nFehlerliste (%d) – vor dem Bau lesen, was zum Schritt passt:' % len(fl))
+    for nr, t in fl: print('  %-4s %s' % (nr, t[:110]))
+    cl = open('CLAUDE.md').read(); kurz = re.findall(r'^\d+\. \*\*([^*]+)\*\*', cl.split('## 3.')[0], re.M)
+    print('\nKurzregeln (CLAUDE.md 2):'); [print('  ·', k) for k in kurz]
+    print('\nVor dem Bau: Annahmen jedes Punkts aufschreiben und an den Daten prüfen; Ausgangswerte messen; Bauzettel mit „## Quellen“ und „## Annahmen“ zum Okay.')
+    json.dump(dict(system=system, zeit=time.strftime('%Y-%m-%d %H:%M'), auftrag=auftrag, quellen_ok=ok), open('docs/plan/start.json', 'w'), ensure_ascii=False, indent=1)
+    if not ok: print('\nQUELLEN-CHECK NICHT BESTANDEN – erst die Quellen in Ordnung bringen.'); sys.exit(1)
+
+if __name__ == '__main__': main()
