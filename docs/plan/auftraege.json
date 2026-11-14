@@ -24,7 +24,7 @@
   },
   "Altes Spiel eingefroren (alt/ unverändert seit der Trennung)": {
    "art": "befehl",
-   "befehl": "git diff --quiet alt-getrennt-1113 -- alt/src alt/build.mjs alt/art alt/tools alt/CLAUDE-alt.md && [ -z \"$(git status --porcelain alt/src alt/build.mjs alt/art alt/tools)\" ] && echo \"alt unverändert\" || echo \"alt GEÄNDERT\"",
+   "befehl": "sh tools/alt_pruef.sh",
    "erwartet": [
     "alt unverändert"
    ]
