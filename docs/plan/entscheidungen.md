@@ -1146,3 +1146,9 @@ Wortlaut (02:45): „1. Wenn wir realistische Maße haben, ist 1.8m nicht ziemli
 - **Sprung:** knackig wie San Andreas (Schwerkraft etwa 20 m/s², Scheitel etwa 0,9 m).
 - **Abschnitt 2 der Erfahrungen:** Sprint, Bank, Schwimmen, Beute, gestrichene Kippe – bleiben wie vorgeschlagen. „Leben in 6 Stufen“ erklärt (in der Antwort auf diese Nachricht), bleibt offen bis zum Entwurf Kampf und Körper.
 - **Reihenfolge:** **Erst Bauzettel B (Generator)**, „die Stadt muss mal stehen“; danach Stufe 1 der Bewegungsregel.
+
+## 14.11.2026, 02:58 – Bauzettel B geschrieben, wartet auf Okay
+Wortlaut (02:55): „Los, Änderungen sind recht. fable oder nicht?“
+- Bauzettel B (`bauzettel-generator.md`, Entwurf 1): Ebenen im Abstand von 3 m mit Rampen, Treppen, Stützmauern, Hanghäusern; Ufer; Grenzlinien mit Kletterhöhen; Editor; Welt aufräumen. Fünf Lieferungen B0 bis B5. Nichts gebaut.
+- Sichtbare Änderung der Höhen ist dem Projektinhaber recht (02:55).
+- Offen: fünf Entscheidungen in Abschnitt 9 des Zettels.

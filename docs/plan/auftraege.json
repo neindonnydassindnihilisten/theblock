@@ -8885,6 +8885,85 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0253",
+   "zeit": "2026-11-14 02:53",
+   "wortlaut": "Du meintest wir können jetzt die ganze Map gleich richtig generieren, ja?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: ja, aber erst nach Bauzettel B (steht in kletter-studie, Neu statt flicken)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "Das geht erst nach Bauzettel B"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-0255",
+   "zeit": "2026-11-14 02:55",
+   "system": "generator",
+   "wortlaut": "Los, Änderungen sind recht. fable oder nicht?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel B (Generator) schreiben, mit Quellen und Annahmen, zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py generator",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ausgangswerte vor dem Bau messen und im Zettel nennen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "Ausgangswerte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Frage „fable oder nicht?“ beantworten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "Bauzettel B"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
