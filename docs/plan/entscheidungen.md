@@ -1152,3 +1152,11 @@ Wortlaut (02:55): „Los, Änderungen sind recht. fable oder nicht?“
 - Bauzettel B (`bauzettel-generator.md`, Entwurf 1): Ebenen im Abstand von 3 m mit Rampen, Treppen, Stützmauern, Hanghäusern; Ufer; Grenzlinien mit Kletterhöhen; Editor; Welt aufräumen. Fünf Lieferungen B0 bis B5. Nichts gebaut.
 - Sichtbare Änderung der Höhen ist dem Projektinhaber recht (02:55).
 - Offen: fünf Entscheidungen in Abschnitt 9 des Zettels.
+
+## 14.11.2026, 03:04 – Bauzettel B: fünf Antworten
+Wortlaut (03:03): „1. So wie du es für richtig hälst 2. Probieren wir aus 3. Realistisch 4. Yes 5. Yes“
+- **Ebenen im Abstand von 3 m** (Vorschlag Claude, „so wie du es für richtig hältst“).
+- **Stützmauern in den Höfen:** ausprobieren, Urteil am Bild.
+- **Dachkanten realistisch:** Buden und Imbisse mit echten Maßen (Kiosk etwa 2,5–2,8 m, also erreichbar), Supermärkte und Hallen nach echter Bauhöhe (ab 4 m); keine Kante im Niemandsland 2,9–3,4 m.
+- **Kai:** Kante 1,5 m über dem Wasser, Treppen und Leitern – ja.
+- **Okay für B0** (Prüfwerkzeuge, Plan der Ebenen als Bild, Annahmen prüfen).

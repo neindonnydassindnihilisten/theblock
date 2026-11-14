@@ -225,7 +225,7 @@ Das alte Spiel hatte diese Regeln für Körper und Fortbewegung. Mein Vorschlag 
 - **A1:** Die SA-Höhen passen zu unserer Figur. In SA ist die Figur etwa 1,8 m groß (nicht gemessen, nur Augenmaß aus der Kugelgeometrie), bei uns 1,8 m (`sichten-animationen.md` 3). Zu prüfen beim Bau an der Gelenkfigur.
 - **A2:** Ein Prüfraum je Schritt ist im Browser schnell genug. Er braucht nur die Felder und Körper direkt vor der Figur. Zu messen beim Bau; Grenze 0,2 ms je Figur und Schritt.
 - **A3:** Die Wegesuche für Verfolger lässt sich mit Kletterkanten erweitern, ohne dass der Verkehr leidet. Zu prüfen, wenn es Polizei gibt.
-- **A4:** Die Kaihöhe 1,77 m ist zum Boden unter dem Wasser gemessen. Zur Wasserfläche ist sie kleiner. Zu messen mit dem Spiegel der Gewässer, vor Bauzettel B.
+- **A4:** Die Kaihöhe 1,77 m ist zum Boden unter dem Wasser gemessen. **Gemessen 14.11., B0 (`tools/pruef_ebenen.py`):** zur Wasserfläche am Hafen im Median 1,31 m, am Kanal und Wallgraben 2,06 m, dort 44 % über 3 m.
 - **A5:** Ins Wasser fallen macht keinen Schaden. So aus GTA in Erinnerung; im Quelltext **nicht gelesen**. Vor dem Bau nachlesen.
 - **A6:** Die Grenzen in 3.3 für normale und schwere Figuren sind aus den SA-Kugelreihen abgeleitet, nicht aus einer SA-Zahl. Die Umrechnung von Fett und Muskel steht in einer nicht offengelegten Funktion.
 

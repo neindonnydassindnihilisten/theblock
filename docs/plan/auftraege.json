@@ -8964,6 +8964,71 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0303",
+   "zeit": "2026-11-14 03:03",
+   "system": "generator",
+   "wortlaut": "1. So wie du es für richtig hälst 2. Probieren wir aus 3. Realistisch 4. Yes 5. Yes",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fünf Entscheidungen zu Bauzettel B festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Ebenen im Abstand von 3 m",
+        "Dachkanten realistisch"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B0: Prüfwerkzeug Ebenen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_ebenen.py",
+       "erwartet": [
+        "Ebenen-Prüfung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B0: Kartenvergleich alt gegen neu",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_vergleich.py presets/der-block-v82-entwurf15/karte/block.json art/karte2/block.json",
+       "erwartet": [
+        "Kartenvergleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B0: Plan der Ebenen und Stufenlinien als Bild, Annahmen A1, A2, A4, A5 geprüft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "## 10. Ergebnis B0"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -30,6 +30,12 @@ def uhrzeiten():
         tag = t.date()
         if tag in letzte and t < letzte[tag]: fehl.append('Zeile %d: %s ist früher als der Eintrag davor (%s)' % (nr, t.strftime('%H:%M'), letzte[tag].strftime('%H:%M')))
         letzte[tag] = max(t, letzte.get(tag, t))
+    # seit 14.11., 03:08 (F25 wieder: „Ergebnis B0 (… 03:20)“ um 03:07 geschrieben): Zeitangaben „(TT.MM.JJJJ, HH:MM)“ in allen Plan-Docs von heute
+    for f in glob.glob('docs/plan/*.md'):
+        st = dt.datetime.fromtimestamp(os.path.getmtime(f))
+        for m in re.finditer(r'(\d{2})\.(\d{2})\.(\d{4}), (\d{1,2}):(\d{2})', open(f).read()):
+            t = dt.datetime(int(m[3]), int(m[2]), int(m[1]), int(m[4]), int(m[5]))
+            if t.date() == jetzt.date() and t > st + dt.timedelta(minutes=1): fehl.append('%s: %s liegt nach der letzten Änderung der Datei (%s)' % (os.path.basename(f), t.strftime('%H:%M'), st.strftime('%H:%M')))
     print('ok – Uhrzeiten stimmen' if not fehl else 'FEHLER: ' + ' · '.join(fehl[:5])); return not fehl
 
 def bauzettel():

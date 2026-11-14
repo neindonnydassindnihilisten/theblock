@@ -222,3 +222,40 @@ Dazu die feste Bildrunde und die Nahtrunde vor und nach der Lieferung.
 - **A6:** Ein Hanghaus mit Fußboden oben und einem Geschoss mehr unten braucht keine neuen Bilder: Die Wand wird nach unten verlängert, wie heute der Sockel. **Zu prüfen in B1** in der Bildrunde.
 - **A7:** Die Zahl 444 (Häuser mit 0,6 bis 3 m Hang) sinkt deutlich, weil die meisten Häuser dann ganz auf einer Ebene stehen. Erwartung, kein Ziel.
 - **A8:** Die Steigungswerte je Klasse stammen laut Straßenbau-Dokument aus dem Gedächtnis (deutsche Richtlinie). Sie gelten weiter als Setzung für das Spiel.
+
+## 10. Ergebnis B0 (14.11.2026, 03:07)
+
+Gebaut: `tools/pruef_ebenen.py` (Ebenen, Höhensprünge, Annahmen A1, A2, A4, A5, Plan als Bild `art/karte2/plan-ebenen.png`) und `tools/karte_vergleich.py` (alt gegen neu; Selbsttest: Entwurf 15 gegen 16 findet die 3 Läden der Kartenrunde 4, sonst alles gleich). An der Karte ist nichts geändert.
+
+**Ausgangswerte mit dem neuen Prüfer:**
+- **Wegknoten:** 24 % auf einer Ebene, 10 % im Hang, 12 % Platte, 54 % dazwischen.
+- **Höhensprünge** zwischen Nachbarfeldern über 0,6 m: 22.364, alle ohne Bauwerk-Art.
+
+**Annahmen geprüft:**
+
+| Annahme | Ergebnis |
+|---|---|
+| A1 Ebenen tief genug | **Großteils ja:** 16 Ebenen-Flächen, 14 davon 78 bis 432 m tief; 2 Flächen unter 60 m (17 m und 20 m am Hangfuß). **Aber:** An den Talhängen von Kanal und Wallgraben drängen sich die Stufenlinien. Dort lägen sechs und mehr 3-m-Stufen auf 100 m. Das sind keine Terrassen, das ist Hang. |
+| A2 Gerüst passt | **Nein, nicht so wie geplant.** Das Gerüst kreuzt die Stufenlinien 66-mal, 58-mal davon zu nah an einer Kreuzung. Nur 12 von 95 Hauptstraßen-Abschnitten und 8 von 78 Sammelstraßen-Abschnitten sind lang genug für eine 3-m-Rampe ihrer Klasse mit 15 m Abstand zu beiden Kreuzungen. Ebenen auch für die Straßen hießen also: entweder das Gerüst umbauen oder die Rampen an Kreuzungen heranführen. Beides widerspricht S6 bzw. S22. |
+| A4 die 13 Häuser über 3 m Hang | **Bestätigt:** alle 13 sind Stücke des Bahndamms, keine Häuser. |
+| A5 Kai über der Wasserfläche | Hafen und Strom: befestigtes Ufer im Median **1,31 m** (Hälfte zwischen 1,2 und 1,8 m) – passt schon zur Entscheidung 1,5 m. Kanal und Wallgraben: befestigt im Median 2,06 m, **44 % über 3 m** (126 Feldkanten). Dort laufen Straßen oder Gehwege hoch über dem Wasser; das wird Ufermauer mit Geländer und Treppen. Wiese am Wasser überall um 1,1 bis 1,5 m. (Die frühere Zahl 1,77 m in `bewegung.md` war zum Boden unter dem Wasser gemessen.) |
+
+**Was daraus folgt – Vorschlag zur Änderung von 3.1:**
+1. **Grundstücke auf Ebenen, Straßen gleiten.**
+   - **Ebenen für:** Höfe, Plätze, Sportplätze, Grundstücke und die Erdgeschosse der Häuser. Abstand 3 m, wie entschieden.
+   - **Straßen:** behalten ihr ausgeglichenes Gefälle nach Klasse (S20, S21). Sie werden nicht in Rampen zerlegt.
+   - **Kreuzungen:** liegen eben (S22). Die Buckel an Kreuzungen (Sturzkarte G) werden dort behoben, im Ausgleich des Generators.
+   - **Warum:**
+     - Die Messung A2 zeigt, dass das Gerüst für Straßen-Ebenen umgebaut werden müsste.
+     - So ist es in echten Hangstädten: Straßen steigen, Häuser und Höfe stufen sich (Antwort 3: „realistisch“).
+     - Netz und Verkehr bleiben unverändert. Das ist weniger Risiko.
+   - **Was bleibt vom GTA-Prinzip:** klare Kanten im Spiel. Stützmauern in den Höfen, Treppen, Hanghäuser, Kletterkanten 3 m.
+2. **Talhänge an Kanal und Wallgraben bleiben Hang:** Böschung, Ufermauer, Treppen zum Wasser, keine Terrassen.
+3. **Häuser an der Straße:** Liegt die Straße vor dem Haus höher oder tiefer als seine Ebene, gilt H3. Bis 0,6 m Sockel, bis 3 m Hanggeschoss oder Türtreppe. Darüber wählt der Generator die andere Ebene.
+
+Mit dieser Änderung fallen in B1 weg: Stufenlinien-Abstand zu Kreuzungen, Rampen im Gerüst. Neu wird gemessen:
+- Anteil der Hof- und Platzfläche auf einer Ebene (Ziel über 95 %)
+- jeder Höhensprung auf Grundstücken mit Bauwerk-Art
+- Straßen weiter nach S20 bis S22, G an Kreuzungen unter 50 Stellen
+
+**Nicht geprüft:** wie sich Häuser verteilen, wenn eine Ebenengrenze mitten durch einen Block läuft (Hanghaus oder Stützmauer im Hof). Das zeigt erst B1 an der Bildrunde. Dafür hast du „Probieren wir aus“ gesagt.
