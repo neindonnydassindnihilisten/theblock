@@ -104,3 +104,30 @@ Dazu ein Muster, das in keinem einzelnen Fehler steht: **Jede Meldung habe ich a
 - **A1:** „Am Hang“ heißt hier mehr als 4 % Gefälle des geglätteten Generator-Geländes in einem Umkreis von etwa 12 m. Ein anderer Schwellwert verschiebt die Anteile, nicht das Bild. 3 % und 6 % habe ich **nicht nachgerechnet**.
 - **A2:** Die Sturzkarte listet die Stellen mit den meisten Schritten. A, C und I sind vollständig, die übrigen Zeilen nicht unbedingt. Die Anteile gelten für die gelisteten Stellen.
 - **A3:** Dass flaches Gelände B, E, F und G großteils beseitigt, ist ein Schluss aus der Messung, kein Ergebnis. Erst die Probe zeigt es.
+
+## 5. Der Designfehler (14.11.2026, 11:13, Frage 11:11: „Wir müssen einfach irgendwo was falsch designed haben von vorne rein“)
+
+**Gemessen:**
+- **Der Generator formt das Gelände nur einmal, für das Straßen-Gerüst** (`karte2_stufe1.py`, `hoehe.npy` vom 12.11.). Danach legt `stadtgen.py` Nebenstraßen, Häuser, Höfe und Plätze auf dieses Gelände. Das Gelände formt er dafür nie an. Er prüft nur, ob es steil ist (Z. 419, 649), und verwirft dann.
+- **Die Straßen selbst passen:** Die Fahrbahn weicht in der Mitte im Median 1 bis 2 cm vom Gelände ab, 95 % liegen unter 0,3 m. Das deckt sich mit deinem Eindruck, dass die Straßen gut sind.
+- **Was keiner formt: alles neben und zwischen den Straßen.** Im Gelände des Generators selbst sind zwischen Nachbarfeldern steiler als 10 %:
+  - 4.704 Stellen Hof gegen Hof
+  - 3.002 Stellen unter Häusern
+  - 1.682 Stellen auf Gehwegen
+  - 61.042 Stellen auf Wiese
+
+  Ein Hof mit 10 bis 30 % Gefälle wäre in einer echten Stadt abgetragen oder mit Mauer und Treppe angelegt. Bei uns ist es schiefes Rohgelände.
+- **Die Welt holt das Formen nach,** in sechs Schichten mit sechs verschiedenen Regeln (U2). An den Rändern dieser Regeln entstehen die Stufen, Löcher und Kanten. Die Welt weicht dabei nur an 2 bis 4 % der Felder um mehr als 0,5 m vom Generator ab. Genau dort liegen die Fehler.
+- **Die Karte gibt das Gelände nur alle 12 m weiter,** ohne Mittelung (Z. 1636). Gegenüber dem Gelände des Generators heißt das: 95 % unter 0,74 m, größter Fehler 4,4 m.
+
+**Der Fehler im Aufbau:** Die **Nutzung** (Straße, Hof, Haus, Platz) wird auf das Gelände gelegt, ohne dass das **Gelände für die Nutzung geformt** wird. In echt passiert das immer, beim Bau jeder Straße, jedes Hofs und jedes Hauses: Erdbau. Bei uns gibt es diesen Schritt im Generator nicht. Die Welt versucht ihn hinterher, Stück für Stück.
+
+**Folgerung:** Nicht die Topografie ist falsch, sondern die Reihenfolge. Flaches Gelände würde den Fehler verstecken, weil es weniger zu formen gäbe, aber nicht beheben. Mein Vorschlag „flach“ von heute früh hat das Symptom behandelt. Ich habe deinem Satz zu schnell zugestimmt, statt nach dem Aufbau zu fragen.
+
+**Was richtig wäre:** Im Generator, nachdem alles liegt, ein einziger Schritt **„Gelände nach Nutzung formen“** mit festen Regeln:
+- Straße quer eben, der Gehweg folgt ihr.
+- Grundstück und Hof folgen dem Fußboden ihrer Häuser, höchstens wenige Prozent Gefälle.
+- Platz als Ebene.
+- Wo der Höhenunterschied zu groß wird: eine Böschung, oder eine Mauer an einer **Grenze**, also Grundstück, Straße oder Haus.
+
+Das Ergebnis geht je Feld, fertig in die Karte. Die Welt liest es nur noch. Dafür braucht der Generator vorher Grundstücke (siehe Bauzettel „zwei Schichten“, A1).

@@ -9343,6 +9343,27 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1111",
+   "zeit": "2026-11-14 11:11",
+   "wortlaut": "Sollen wir nicht die ganze höhensache nochmal überdenken? Die Straßen mit Steigung funktionieren gut und sehen gut aus, mehr braucht man doch eigentlich nicht? Wenn wir eine Karte mit realistischer Topografie haben, kann es doch eigentlich garnicht sein, dass wir so viele komische Fehler haben? Wir müssen einfach irgendwo was falsch designed haben von vorne rein",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Den Designfehler von Anfang an suchen: wie die Höhe vom Generator in die Welt kommt, gemessen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ursachen.md",
+       "enthaelt": [
+        "## 5. Der Designfehler"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1207,3 +1207,8 @@ Wortlaut (10:45): „Ich bin langsam einfach etwas ernüchtert davon, dass ich m
 Wortlaut (11:04): „Was das: https://www.skillsdirectory.com/skills/eriknomitch-create-map“
 - Nachgesehen (Seite gelesen): Ein Skill für das Spiel „Workmelt“ – er baut kleine Deathmatch-Arenen (55 × 55 bis 120 × 120 m) aus Bildern oder Grundrissen als Layout-Tabellen plus Baufunktion in dessen eigener Engine. Kein Stadt- oder Geländegenerator.
 - Einschätzung: hilft uns nicht direkt (andere Engine, Arenen statt 2,3-km-Stadt, Karte von Hand statt aus Regeln); nicht installieren. Brauchbare Gedanken, die wir schon haben: alles im Code erzeugt, fester Zufall statt `Math.random`, Selbsttests je Karte.
+
+## 14.11.2026, 11:13 – Designfehler gefunden (Frage 11:11)
+Wortlaut: „Sollen wir nicht die ganze höhensache nochmal überdenken? Die Straßen mit Steigung funktionieren gut und sehen gut aus … Wir müssen einfach irgendwo was falsch designed haben von vorne rein“
+- `ursachen.md` Abschnitt 5: Der Generator formt das Gelände nur für das Straßen-Gerüst (12.11.); Nebenstraßen, Häuser, Höfe, Plätze werden auf rohes Gelände gelegt, nie dafür geformt (Höfe mit über 10 % an 4.704 Nachbarstellen). Die Welt holt den Erdbau in sechs Schichten nach – dort die Fehler.
+- Einschätzung Claude: Topografie behalten; im Generator einen Schritt „Gelände nach Nutzung formen“ (mit Grundstücken), die Welt liest nur. Flach wäre Symptombehandlung. Nicht entschieden.
