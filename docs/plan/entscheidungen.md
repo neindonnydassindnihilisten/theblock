@@ -1181,3 +1181,9 @@ Wortlaut (10:10): „… dass die Topografie der Karte uns Probleme machen seit 
 - Einschätzung Claude: stimmt. Die meisten Befunde seit Karte 2 (Löcher an Brückenenden, Stufen an Höfen und Plätzen, Buckel an Kreuzungen, Uferkanten, Hanghäuser, zuletzt die Ebenen) kommen aus dem Gefälle von 0 bis 37 m quer durch die ganze Stadt.
 - Ersetzt, falls entschieden, „Lage, Viertel, Hang und Hafenrand bleiben“ (Kartenrunde) nur beim Gelände; Lage und Viertel bleiben.
 - Entscheidung offen (Varianten in der Antwort auf diese Nachricht).
+
+## 14.11.2026, 10:23 – Rückbau B1; Variante B; Bauzettel „Flaches Gelände“
+Wortlaut (10:17): „Zurück · B · Vielleicht hätte auch einfach alles in den Map Generator reinmüssen vorher..“
+- **Rückbau:** Karte Byte-gleich mit dem Stand vor B1; Welt ohne Ebenen. Behalten: Ausgleich der Kreuzungen (G 1.091 → 166 Schritte), Testweg beachtet Bruchkanten, Stützen der Hochbahn sitzen auf dem tiefsten Boden. `tools/karte_ebenen.py` bleibt als Werkzeug liegen, wird nicht benutzt.
+- **Variante B:** flach mit einer echten Kante (Hang zur Platte). Bauzettel `bauzettel-gelaende-flach.md` zum Okay, mit Probe vor dem Umbau.
+- Zum Satz „alles in den Generator“: B1 lag schon im Generator und ging trotzdem schief – der Ort war richtig, die Regel falsch (F37).

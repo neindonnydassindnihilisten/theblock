@@ -1,26 +1,24 @@
 {
  "pruef": {
   "haeuser": 1296,
-  "sockel_median": 0.4,
-  "sockel_max": 11.27,
-  "sockel_ueber_3m": 25,
-  "boden_ueber_fussboden_max": 5.9,
-  "boden_ueber_fussboden_ueber_1m": 268,
-  "fussboden_an_tuer": 563,
+  "sockel_median": 0.34,
+  "sockel_max": 11.46,
+  "sockel_ueber_3m": 21,
+  "boden_ueber_fussboden_max": 4.43,
+  "boden_ueber_fussboden_ueber_1m": 134,
+  "fussboden_an_tuer": 539,
   "widerlager": {
    "enden": 12,
    "hinterfuellt": 121
   },
   "kanten": {
    "kai": 652,
-   "steil": 1270,
+   "steil": 72,
    "sport": 10,
    "widerlager": 24,
-   "hofkante": 3400,
-   "stuetzmauer": 985,
    "felder_trocken": 22,
    "hinterfuellt": 121,
-   "zellen": 5598
+   "zellen": 811
   },
   "boden": {
    "png_kb": 179,
@@ -398,30 +396,6 @@
    "k": "Plätze und Hang"
   },
   {
-   "n": "Test: Ebenen – Treppe und Stützmauer im Hof",
-   "x": 1483.5,
-   "z": 724.5,
-   "blick": 0.0,
-   "fest": 1,
-   "k": "Neu zum Testen"
-  },
-  {
-   "n": "Test: Ebenen – Hoframpe zur Straße",
-   "x": 508.5,
-   "z": 835.5,
-   "blick": 1.571,
-   "fest": 1,
-   "k": "Neu zum Testen"
-  },
-  {
-   "n": "Test: Ebenen – Hof am Bahnhof (Hofkante)",
-   "x": 1687.5,
-   "z": 805.5,
-   "blick": -2.159,
-   "fest": 1,
-   "k": "Neu zum Testen"
-  },
-  {
    "n": "Test: Kreuzung eben – Wallstraße / Hinterm Damm",
    "x": 1951.5,
    "z": 571.5,
@@ -434,14 +408,6 @@
    "x": 1945.5,
    "z": 892.5,
    "blick": 1.571,
-   "fest": 1,
-   "k": "Neu zum Testen"
-  },
-  {
-   "n": "Test: Hof am Kanalhang (bleibt Hang)",
-   "x": 571.5,
-   "z": 331.5,
-   "blick": 1.326,
    "fest": 1,
    "k": "Neu zum Testen"
   },
@@ -523,7 +489,7 @@
    "z": 1749.0,
    "blick": -0.6,
    "fest": 1,
-   "k": "Neu zum Testen"
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Ufer-Kante am Kai (Kaikante)",
@@ -567,10 +533,10 @@
    "k": "Plätze und Hang"
   },
   {
-   "n": "Test: Hang, Haus im Hang (Boden 5.9 m über Fußboden)",
-   "x": 511.5,
-   "z": 1303.5,
-   "blick": -1.795,
+   "n": "Test: Hang, Haus im Hang (Boden 4.4 m über Fußboden)",
+   "x": 538.5,
+   "z": 727.5,
+   "blick": -2.369,
    "unten": 1,
    "fest": 1,
    "k": "Plätze und Hang"
@@ -848,6 +814,6 @@
  ],
  "weg_punkte": [
   149,
-  214
+  176
  ]
 }

@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel B: Generator setzt die Höhen (Entwurf 1, 14.11.2026, 02:57)
 
+> **Zurückgebaut am 14.11.2026, 10:17** (Beschwerde 10:01, Fehler F37). Ersetzt durch `bauzettel-gelaende-flach.md`. Dieser Zettel bleibt als Erfahrung.
+
 **Stand: zum Okay. Gebaut ist nichts davon.**
 
 Auftrag: „Erst Bauzettel B, die Stadt muss mal stehen“ (02:45), „Los, Änderungen sind recht“ (02:55).

@@ -22,7 +22,7 @@ if M != 3.0: sys.exit('Maßstab der Karte ist %s m je Feld – das Welt-Werkzeug
 # damit nie wieder still etwas in der Karte steht, das die Welt nicht zeigt (Befund Systemcheck 13.11.: 12 von 35 gelesen).
 FELDER_GELESEN = {
     'w': 'Breite', 'h': 'Höhe', 'massstab': 'Meter je Feld', 'name': 'Name des Stadtteils (Kopfzeile)', 't': 'Bodenart je Feld',
-    'gelaende': 'Höhe', 'ebenen': 'Ebenen der Höfe (Bauzettel B)', 'haus': 'Häuser (Vielecke, Höhe, Dach)', 'gebaeude': 'Gebäudedaten (Name, Viertel, Geschosse)', 'bahn': 'Fernbahn und Hochbahn',
+    'gelaende': 'Höhe', 'haus': 'Häuser (Vielecke, Höhe, Dach)', 'gebaeude': 'Gebäudedaten (Name, Viertel, Geschosse)', 'bahn': 'Fernbahn und Hochbahn',
     'netz': 'Knoten, Kanten (Brücken, Höhen), Übergänge', 'vec': 'Straßenlinien, Markt, Bolzplatz, Wege, Park', 'viertel': 'Viertel', 'werk': 'Kesselhaus, Schornstein, Turm, Stellplatz, Beete, Mauer mit Tor, Mauerreste',
     'orte': 'Sprungpunkte und Wege der Tests, Sportplätze, Namen', 'parkplaetze': 'Parkplätze (Boden und Markierung)', 'sonderbauten': 'Höfe der Sonderbauten (Parkplätze), Namen, Sprungpunkte',
     'obj': 'Telefone als Körper (Haltestellen kommen aus netz.haltestellen; die 25 Laden-Marker im Format des alten Spiels werden nicht gelesen)', 'orte2': 'Namen der Orte mit Art', 'wasser': 'Namen der Gewässer (das Wasser selbst kommt aus den Feldern)'}
@@ -56,8 +56,7 @@ import welt_gelaende as WG
 ROH = np.load(os.path.join(ORDNER, 'hoehe.npy')).astype(np.float32)
 Z, BRF, STUETZ, GELST = WG.formen(B, ROH, M); GW, GH, GR = W, H, 1
 Z = (np.round(Z * 100) / 100).astype(np.float32)   # so wie die Spieldatei die Höhe speichert (seit 14.11. Zentimeter; vorher Dezimeter – das gab auf jeder Straße mit Gefälle alle 3–6 m eine flache Stelle, am Ring Ost den Buckel) – alle Rechnungen hier sehen denselben Boden wie der Motor
-SPORT = GELST.pop('_sport'); WASSER4 = GELST.pop('_wasser'); SPIEGEL = GELST.pop('_spiegel'); EBENE = GELST.pop('_ebene'); RAMPE = GELST.pop('_rampe'); FEST_VOR = GELST.pop('_fest_vor')   # Ebenen der Höfe (Bauzettel B, B1)
-# # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
+SPORT = GELST.pop('_sport'); WASSER4 = GELST.pop('_wasser'); SPIEGEL = GELST.pop('_spiegel')             # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
 SPIEGEL_RUNS = []                           # je Zeile zusammenhängende Wasserfelder gleicher Spiegelhöhe: [Spiegel in dm, Zeile, erstes Feld, letztes Feld]
 for _j in range(H):
     _r = SPIEGEL[_j]; _i = 0
@@ -126,10 +125,7 @@ for bit, (A_, B__) in ((1, (np.s_[:, :-1], np.s_[:, 1:])), (2, (np.s_[:-1, :], n
     steil = ~na & ~nb_ & (d > 2.0) & ~(NATUR[A_] & NATUR[B__])
     sport = (SPORT[A_] ^ SPORT[B__]) & ~na & ~nb_ & (d > .35)
     wl = (HF[A_] ^ HF[B__]) & ~na & ~nb_ & (d > .6)                                   # d) Widerlager: Rand der Hinterfüllung über 0,6 m – Kante statt steiler Böschung
-    _wa = FEST_VOR[A_] | np.isin(T[A_], (1, 2, 8, 9, 20)); _wb = FEST_VOR[B__] | np.isin(T[B__], (1, 2, 8, 9, 20))
-    hofk = ((EBENE[A_] & EBENE[B__]) | (EBENE[A_] & _wb) | (_wa & EBENE[B__])) & ~na & ~nb_ & (d > .3)   # e) Hofkante und Stützmauer (Bauzettel B, B1): Ebene gegen Ebene oder gegen Straße über 0,3 m
-    k_ = kai | steil | sport | wl | hofk; BRUCH[A_][k_] |= bit
-    KANTEN['hofkante'] = KANTEN.get('hofkante', 0) + int((hofk & ~kai & ~steil & ~sport & ~wl & (d <= 2.0)).sum()); KANTEN['stuetzmauer'] = KANTEN.get('stuetzmauer', 0) + int((hofk & ~kai & ~sport & ~wl & (d > 2.0)).sum())
+    k_ = kai | steil | sport | wl; BRUCH[A_][k_] |= bit
     KANTEN['kai'] += int(kai.sum()); KANTEN['steil'] += int((steil & ~kai).sum()); KANTEN['sport'] += int((sport & ~kai & ~steil).sum()); KANTEN['widerlager'] += int((wl & ~kai & ~steil & ~sport).sum())
 CB = WK.zellen(BRUCH)
 KANTEN.update(felder_trocken=int(TROCKEN.sum()), hinterfuellt=HINTERFUELLT, zellen=int(CB.sum()))
@@ -453,16 +449,11 @@ _blickpunkt('Test: Plattenbau (Karo-Probe)', _px, _py, _e['ax'] * 12 + 3, _e['ay
 ORTE.append(dict(n='Test: Kanalbrücke Ostende (gemeldet 22:10)', x=round(141.5 * M, 1), z=round(426.5 * M, 1), blick=-1.9, fest=1))
 ORTE.append(dict(n='Test: Wasser Kanaltal (Spiegel)', x=round(156 * M, 1), z=round(175 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Parkplatz Platte (eben)', x=round(370 * M, 1), z=round(162 * M, 1), blick=0.0, fest=1))
-# Bauzettel B, Lieferung B1 (14.11.): Ebenen der Höfe, Kreuzungen
+# Kreuzungen ausgeglichen (Bauzettel B, 14.11.; behalten nach dem Rückbau der Ebenen 10:17)
 def _blickort(name, von, nach):
     ORTE.append(dict(n=name, x=round((von[0] + .5) * M, 1), z=round((von[1] + .5) * M, 1), blick=round(math.atan2(nach[0] - von[0], -(nach[1] - von[1])), 3), fest=1))
-_eo = GELST.get('ebenen', {}).get('orte', {})
-if 'treppe' in _eo: _blickort('Test: Ebenen – Treppe und Stützmauer im Hof', _eo['treppe'][:2], _eo['treppe'][2:])
-if 'rampe' in _eo: _blickort('Test: Ebenen – Hoframpe zur Straße', _eo['rampe'][:2], _eo['rampe'][2:])
-_blickort('Test: Ebenen – Hof am Bahnhof (Hofkante)', (562, 268), (556, 272))
 _blickort('Test: Kreuzung eben – Wallstraße / Hinterm Damm', (650, 190), (657, 195))
 _blickort('Test: Kreuzung eben – Feldstraße / Wallstraße', (648, 297), (657, 297))
-_blickort('Test: Hof am Kanalhang (bleibt Hang)', (190, 110), (198, 108))
 ORTE.append(dict(n='Test: Ring Ost Brückenanfang (Buckel, 14.11.)', x=round(672 * M, 1), z=round(33 * M, 1), blick=1.571, fest=1))
 ORTE.append(dict(n='Test: Ring West, Wasser unter der Brücke (22:38)', x=round(179 * M, 1), z=round(16 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Schräge, Brückenende (Widerlager)', x=round(137 * M, 1), z=round(316 * M, 1), blick=-1.2, fest=1))
@@ -644,7 +635,7 @@ for _n, _x, _z in [(sb['n'] + (' ' + sb['marke'] if sb.get('marke') else ''), *_
     gx, gy = naechster_gehweg(_x / M, _z / M); ORTE.append(dict(n=_n, x=round(gx * M, 1), z=round(gy * M, 1), blick=round(math.atan2(_x - gx * M, -(_z - gy * M)), 3), fest=1))
 # Entwickler-Menü in Gruppen (Wunsch 13.11., 23:57: „pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben“).
 # NEU_TESTS wird bei jeder Lieferung neu gesetzt: die Sprungpunkte, die der Projektinhaber jetzt ansehen soll (Namensanfang genügt). Sie stehen nur in „Neu zum Testen“.
-NEU_TESTS = ['Test: Ebenen – Treppe und Stützmauer im Hof', 'Test: Ebenen – Hoframpe zur Straße', 'Test: Ebenen – Hof am Bahnhof (Hofkante)', 'Test: Kreuzung eben – Wallstraße / Hinterm Damm', 'Test: Kreuzung eben – Feldstraße / Wallstraße', 'Test: Hof am Kanalhang (bleibt Hang)', 'Test: Hafen, Hof am Wasser']   # Bauzettel B, Lieferung B1
+NEU_TESTS = ['Test: Kreuzung eben – Wallstraße / Hinterm Damm', 'Test: Kreuzung eben – Feldstraße / Wallstraße']   # nach dem Rückbau der Ebenen (14.11., 10:17)
 def _gruppe(n):
     if any(n.startswith(t) for t in NEU_TESTS): return 'Neu zum Testen'
     if 'offen' in n: return 'Offene Befunde'

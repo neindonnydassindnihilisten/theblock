@@ -9159,6 +9159,43 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1017",
+   "zeit": "2026-11-14 10:17",
+   "system": "generator",
+   "wortlaut": "Zurück · B · Vielleicht hätte auch einfach alles in den Map Generator reinmüssen vorher..",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B1 zurücksetzen (Karte und Welt ohne Ebenen); Kreuzungen und Testweg behalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;print('ebenen' in json.load(open('art/karte2/block.json')))\"",
+       "erwartet": [
+        "False"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Entscheidung B festhalten (flach, eine echte Kante); Bauzettel „Flaches Gelände“ mit Probe zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-gelaende-flach.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

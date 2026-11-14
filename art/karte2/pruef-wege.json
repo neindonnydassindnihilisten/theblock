@@ -2,7 +2,7 @@
  "datei": "der-block-welt.html",
  "raster_m": 1.0,
  "begehbar_m2": 3828916,
- "erreichbar_m2": 3827989,
+ "erreichbar_m2": 3828205,
  "W1": {
   "was": "Eingänge, die man vom Start aus nicht erreicht",
   "geprueft": 1296,
@@ -11,8 +11,8 @@
  },
  "W2": {
   "was": "begehbare Flächen über 30 m², die man vom Start aus nicht erreicht",
-  "anzahl": 4,
-  "m2": 678,
+  "anzahl": 3,
+  "m2": 515,
   "liste": [
    {
     "m2": 360,
@@ -22,16 +22,6 @@
     ],
     "boden": {
      "Hof": 329
-    }
-   },
-   {
-    "m2": 163,
-    "feld": [
-     542,
-     572
-    ],
-    "boden": {
-     "Hof": 153
     }
    },
    {
