@@ -1259,3 +1259,10 @@ Wortlaut (15:12): „1. Einverstanden 2. Einverstanden 3. Ganz neu mit den neuen
 - **Steigende Straßen:** nur Brückenrampen, Straßen über oder unter dem Bahndamm und ein bis zwei Straßen am sanften Hang, höchstens 6 %.
 - **Karte 3 ganz neu:** Straßennetz und Viertel werden neu entworfen, nicht von Karte 2 übernommen. Pflichtorte aus der Geschichte bleiben.
 - Bauzettel `bauzettel-karte3.md` (Entwurf 1) zum Okay: sechs Schritte, zuerst der Lageplan.
+
+## 14.11.2026, 15:52 – Karte 3: Okay für den Weg und Schritt 1; Größe bleibt; Abnahme ohne Git-Marke
+Wortlaut (15:42): „1. Ja man 2. Jap 3. Ja, SOFERN die 3-m-Felder keine Probleme mit den Höhen verursachen 4. Ja“
+- **Okay** für den Weg in sechs Schritten (`bauzettel-karte3.md`) und für Schritt 1 (Lageplan).
+- **Größe wie Karte 2:** 2,3 × 2,3 km, 3-m-Felder, unter der Bedingung, dass die Felder keine Höhenprobleme machen. Antwort im Bauzettel, Abschnitt „3-m-Felder und Höhe“: Bei fast flachem Gelände sind sie unkritisch. Jede gewollte Kante wird ein eigener Körper. Gemessen wird das in Schritt 2.
+- **Abnahme:** Die Prüfung „altes Spiel eingefroren“ vergleicht jetzt die Baum-Prüfsummen von `alt/` mit dem Stand der Trennung (`tools/alt_pruef.sh`, Commit 933d839). Das geht auch im flachen Klon. Die Gegenprobe hat angeschlagen, sowohl bei einer Änderung im Arbeitsbaum als auch nach einem Commit.
+- Nachtrag (16:04): Die Daueranforderung „Neue Seite hängt nicht am alten Spiel“ nimmt `tools/alt_pruef.sh` aus, so wie vorher `tools/originale.py`. Das Skript nennt `alt/`, weil es `alt/` prüft. Gegenprobe mit einer Probedatei: Sie wird gefunden.

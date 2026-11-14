@@ -42,6 +42,73 @@ Danach kommt das Markierwerkzeug.
 - **Nicht dabei:** Code, Generator, Welt. Es gibt 0 fal-Bilder.
 - **Fertig, wenn:** Du hast den Plan abgenommen oder gesagt, was anders soll. Vorher gibt es einen kurzen zweiten Prüfer mit der Frage „Sieht das in echt so aus?“.
 
+## 3-m-Felder und Höhe (Frage 15:42: „SOFERN die 3-m-Felder keine Probleme mit den Höhen verursachen“)
+- **Nachgesehen in `welt_motor.html` (`hoehe()`, `kViertel()`):** Der Boden ist ein Dreiecksnetz zwischen den Feldmitten im Abstand von 3 m, die Höhe ist in Zentimetern gespeichert. Ein Höhenunterschied zwischen zwei Feldern wird deshalb zu einer 3 m langen Schräge. Senkrecht geht es nur über eine Bruchkante, und die liegt immer auf einer Feldgrenze.
+- **Bei fast flachem Gelände ist das kein Problem:** 3 % Gefälle sind 9 cm je Feld, also glatt. Probleme gab es in Karte 2 nur, weil Stufen und Kanten im Boden entstehen mussten: Bordstein, Platzrand, Kai, Hof-Ebenen.
+- **Regel für Karte 3:**
+  - Der Boden trägt nur glattes Gelände.
+  - Jede gewollte Kante ist ein eigener Körper entlang ihrer echten Linie, nicht auf dem Raster: Bordstein, Kaimauer, Rampe, Stufe, Damm.
+  - Bruchkanten im Boden gibt es nur, wo eine Kante genau auf einer Feldgrenze liegt.
+- **Gemessen in Schritt 2:**
+  - größter Höhenunterschied zwischen Nachbarfeldern abseits von Bauwerken, Ziel unter 0,2 m
+  - Sturzkarte
+  - „Kante ohne Bauwerk“
+- **Wenn das scheitert:** Ein feineres Höhenraster (1 m) ginge, wäre aber ein Umbau am Motor und würde vorher gefragt.
+
+## Schritt 1 – Ergebnis: Lageplan Entwurf 2 (16:01, zur Abnahme)
+**Dateien:**
+- `art/karte3/lage.json`: die Lage in Metern; der Generator liest sie in Schritt 2
+- `art/karte3/lageplan.png`: das Planbild
+- `tools/karte3/lage.py`: Erzeuger mit Selbstprüfung
+
+**Aufbau, je mit echtem Vorbild:**
+- **Altstadt auf einer Anhöhe direkt am Hafen**, ringsum die Wallanlagen auf dem geschleiften Wall, im Osten ein Stadtteich (Rostock, Stralsund).
+- **Der einzige Hang** ist der Altstadt-Südhang: die Gassen vom Kai zum Markt, 2,6 → 5,8 m, höchstens 3,3 %.
+- **Bahnhof vor dem Nordtor**, außerhalb des alten Kerns (Wismar: Bahnhof nördlich der Altstadt; Stralsund: zwischen Altstadt und Vorstadt).
+- **Fernbahn auf einem Damm** (+5,5 m). Alle Straßen gehen eben darunter durch, ohne Rampen.
+- **Alte Landstraßen sternförmig von den Toren.** Vor dem Westtor liegt die Meile, wie die Reeperbahn vor dem Hamburger Tor. Daneben die Brache (alte Rangiergleise, frei seit der Wende) mit Hochbunker und Festplatz, und das Werk mit dem Kesselhaus.
+- **Industrie und Hafen** an Bahn und Wasser im Westen, mit zwei Hafenbecken als Finger.
+- **Gründerzeit-Vorstädte** an den Chausseen im Norden und Osten.
+- **Gewerbe auf dem alten Güterbahnhof** mit dem Baumarkt, neu nach 1990.
+- **Kleingärten in zwei Taschen.**
+- **Zwei Plattengebiete der 70er am Stadtrand** an der Straßenbahnachse (Rostock Südstadt, Stralsund Grünhufe und Knieper West). Am Ostrand eine Schnellstraße.
+
+**Selbstprüfung** (`python3 tools/karte3/lage.py`, ohne Fehler):
+- Höhe Land 2,5–9,0 m; steilste Stelle außerhalb des Hangs 2,1 %.
+- Landkante über dem Wasser: Kai 2,5 m, Teich 1,3–2,2 m (Böschung).
+- Keine Straße endet im Nichts, keine läuft durchs Wasser ohne Brücke oder durch Bahnanlagen.
+- Bahnhof → Tor des Werks 603 m über die Hauptstraßen; Tor → Baumarkt 1.470 m (Umweg × 1,22).
+- 0,2 ha Land ohne Viertel.
+
+**Zweiter Prüfer** (Agent, Lauf 15:53–15:57): 12 Befunde, alle behoben:
+- Wallring durch den Teich
+- Teich ohne eigenen Spiegel, ohne Wehr
+- Unterführungen auf den Rampen der Parallelstraßen (jetzt Damm 5,5 m, eben darunter)
+- Umweg zum Baumarkt
+- fünf Straßen enden im Nichts
+- Straßen durch Bahnhof und Güterbahnhof
+- Kai neben der Wasserkante
+- Nordhälfte in Streifen (jetzt zwei Plattengebiete mit Volkspark, Kleingärten in Taschen)
+- Brache ohne Grund (jetzt alte Rangiergleise, Werksgleis)
+- Höhenangaben von Hand (jetzt aus dem Raster)
+- kleine Widersprüche, Beschriftungen
+
+Neu in der Selbstprüfung als Regeln: Straßenende, Straße im Wasser, Straße durch Bahnanlagen, Weglängen.
+
+**Offene Fragen an den Projektinhaber:**
+- Die Hochbahn aus Karte 2 entfällt. In einer kleinen ostdeutschen Hafenstadt ist sie unüblich, dafür fährt eine Straßenbahn. Damit fehlt der Platz der Korbfreunde unter der Hochbahn.
+- Das Kesselhaus liegt 620 m westlich der Kartenmitte, mitten zwischen Bahnhof, Meile, Hafen und Brache.
+- Alle Namen sind Platzhalter.
+
+**Quellen der Recherche (14.11.2026):**
+- [Lernhelfer: Hansestadt Rostock](https://www.lernhelfer.de/schuelerlexikon/geografie/artikel/hansestadt-rostock): Stadthafen an der Altstadt, Industrie westlich der Warnow, neuer Hafen außerhalb
+- [unser-stadtplan.de: Rostock](https://m.unser-stadtplan.de/stadtplan/rostock/kartenstartpunkt/stadtplan-rostock.map): Vorstädte des 19. Jh., Wohngebiete ab 1960 am Rand
+- [Wikivoyage: Wismar](https://de.wikivoyage.org/wiki/Wismar): Bahnhof nördlich der Altstadt
+- [Wikiwand: Stralsund Hbf](https://wikiwand.com/de/Bahnhof_Stralsund): Bahnhof zwischen Altstadt und Tribseer Vorstadt
+- [Stralsund, Statistik: Stadtgebiete](https://www.stralsund.de/export/sites/hst/buerger/rathaus/statistik/statistische_jahrbuecher_gesamt/Statistisches_Jahrbuch_2018/01.-Allgemeines.pdf): Stadtteiche, Bastionengürtel, Grünhufe, Knieper
+- [Lernhelfer: Stadtentwicklung in Mitteleuropa](https://www.lernhelfer.de/schuelerlexikon/geografie/artikel/stadtentwicklung-mitteleuropa): Wall in Straßen und Grün erkennbar, Industrie an Bahn und Flüssen, Kleingärten am Rand
+- [ISTG Münster: Stadtmauer](https://www.uni-muenster.de/Staedtegeschichte/istg_digital/EinfuehrungStaedtegeschichte/Stadtmauer.html): Schleifung der Mauern wegen Bahnhof und Erweiterung
+
 ## Risiken
 - Der neue Generator ist viel Arbeit. Die Schritte 2 bis 6 dauern mehrere Sitzungen, ehrlich geschätzt schaffen wir heute Schritt 1 und vielleicht Schritt 2.
 - Die Welt hat außer den Formschichten noch eigene Korrekturen (Hinterfüllung, Bruchkanten, Brückenenden in `welt_bau.py`). Ob sie bei Karte 3 stillhalten, zeigt erst Schritt 2 mit Ladetest, Sturzkarte und dem Vergleich Welt gegen Karte je Feld.
@@ -70,5 +137,5 @@ Danach kommt das Markierwerkzeug.
 - **A1 – Die Welt liest fertige Höhe:** Der Weg existiert. `welt_bau.py` liest mit `ERDBAU` die Dateien `hoehe_fertig.npy`, `bauwerke.json` und `erdbau_masken.npz` und ruft `formen()` nicht auf (nachgesehen 15:17). **Nicht geprüft:** ob er mit einer ganz neuen Karte durchläuft. Das zeigt Schritt 2 mit dem Ladetest (F20).
 - **A2 – 3 m je Feld fest:** nachgesehen. `welt_bau.py` bricht bei anderem Maßstab ab.
 - **A3 – Karte 2 bleibt Byte-gleich:** Karte 3 hat einen eigenen Ordner und einen eigenen Generator. Geprüft wird es am Ende jedes Schritts mit der Prüfsumme von `art/karte2`.
-- **A4 – So sehen ostdeutsche Hafenstädte aus:** Altstadt am Hafen, Wallanlagen, Bahnhof außerhalb des alten Kerns, Gründerzeit ringsum, Industrie an Bahn und Wasser, Platte am Rand. Das ist aus dem Gedächtnis und **nicht geprüft**. Schritt 1 belegt es mit Quellen, bevor es in den Plan geht.
+- **A4 – So sehen ostdeutsche Hafenstädte aus:** Altstadt am Hafen, Wallanlagen, Bahnhof außerhalb des alten Kerns, Gründerzeit ringsum, Industrie an Bahn und Wasser, Platte am Rand. **Belegt** mit den Quellen in „Schritt 1 – Ergebnis“. Nicht belegt: dass die Altstadt auf einer Anhöhe über dem Hafen liegt (gestaltet, nicht recherchiert).
 - **A5 – Fast flach braucht kaum Erdbau:** Stufen entstehen fast nur an Kai, Bahndamm, Rampen und Bordsteinen. Das ist ein Schluss, **nicht gemessen**. Schritt 2 misst es.

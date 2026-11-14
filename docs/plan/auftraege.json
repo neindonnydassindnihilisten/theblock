@@ -31,7 +31,7 @@
   },
   "Neue Seite hängt nicht am alten Spiel": {
    "art": "befehl",
-   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py ; echo ENDE",
+   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py -e tools/alt_pruef.sh ; echo ENDE",
    "erwartet": [
     "^ENDE"
    ]
@@ -9675,6 +9675,86 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1542",
+   "zeit": "2026-11-14 15:42",
+   "system": "generator",
+   "wortlaut": "1. Ja man 2. Jap 3. Ja, SOFERN die 3-m-Felder keine Probleme mit den Höhen verursachen 4. Ja",
+   "bezug": "Bauzettel Karte 3: Okay Weg; Okay Schritt 1; Größe wie Karte 2; Abnahme-Prüfung ohne Git-Marke",
+   "vorab": {
+    "f1": "Daten: Recherche (Rostock, Wismar, Stralsund: Altstadt am Hafen, Wallanlagen, Bahnhof außerhalb, Gründerzeit-Vorstädte, Industrie an Bahn und Wasser, Platte am Rand); Pflichtorte aus geschichte.md; Motor: Höhe je Feldmitte, Dreiecke, Bruchkanten nur auf Feldgrenzen (welt_motor.html hoehe(), kViertel()).",
+    "f2": "Annahmen: Lageplan-Raster ist nur für Bild und Selbstprüfung (das eine Rasterwerkzeug kommt in Schritt 2); Höhen sind Stützwerte, geglättet; Hochbahn aus Karte 2 entfällt (in kleinen ostdeutschen Hafenstädten unüblich) – Frage an den Projektinhaber.",
+    "f3": "Ursache U1 (Gefälle quer durch die Stadt): Lageplan mit 2,5–9,5 m und höchstens 2 % abseits der Ufer.",
+    "f4": "Selbstprüfung in tools/karte3/lage.py: Höchsthöhe ≤ 10 m, Gefälle ≤ 3 %, Orte im eigenen Viertel und nicht im Wasser, Land ohne Viertel; zweiter Prüfer (Agent).",
+    "f5": "Planbild art/karte3/lageplan.png zur Entscheidung; Spieldatei erst ab Schritt 2.",
+    "f6": "Kleinster Schritt: nur der Lageplan. Nicht angefasst: Karte 2, Welt, stadtgen.py."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Okay für den Weg und Schritt 1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Abnahme-Prüfung altes Spiel ohne fehlende Git-Marke, mit Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "sh tools/alt_pruef.sh",
+       "erwartet": [
+        "alt unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Frage 3-m-Felder beantwortet, mit Beleg im Motor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3.md",
+       "enthaelt": [
+        "3-m-Felder und Höhe",
+        "kViertel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Schritt 1: Lageplan als Daten und Bild mit Selbstprüfung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/lage.py",
+       "erwartet": [
+        "Selbstprüfung: ohne Fehler"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Lageplan vom Projektinhaber abgenommen",
+     "status": "offen",
+     "fehlt": "Entscheidung des Projektinhabers zum Plan"
     }
    ]
   }
