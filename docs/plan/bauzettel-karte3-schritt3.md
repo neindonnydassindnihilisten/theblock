@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritt 3 – Nebenstraßen und Blöcke (Entwurf 1, 14.11.2026, 18:02)
 
-**Stand: zum Okay. Gebaut ist nichts.** Gehört zu `bauzettel-karte3.md` (Weg in sechs Schritten).
+**Stand: gebaut, zwei Runden (Okay 18:06, Antworten 19:23); wartet auf den Blick im Spiel und eine Entscheidung zu fünf Großblöcken.** Gehört zu `bauzettel-karte3.md` (Weg in sechs Schritten).
 **Auftrag:** „Passt“ (18:00) auf den Platz der Korbfreunde; damit ist Schritt 2 abgeschlossen, und der Bauzettel für Schritt 3 ist dran.
 
 ## Was gebaut wird
@@ -79,3 +79,66 @@ Zwischen den 17 Hauptstraßen entsteht das übrige Netz. Es teilt die Viertel in
 - **A2 – Kreuzungen können eben liegen:** Das Gelände auf den Straßen ist höchstens 3,0 % steil (pruef.py D, gemessen). Kreuzungen mit höchstens 4 % sind ohne Erdbau möglich.
 - **A3 – Die Welt liest beliebig viele Straßen:** nachgesehen in `welt3.py` (Bodenkarte und Markierung kommen aus der Liste `strassen`). **Nicht geprüft:** Dateigröße und Bildrate bei etwa 300 Straßen.
 - **A4 – Teilen ergibt glaubhafte Altstadt-Gassen:** **nicht geprüft**; der Plan zeigt es vor der Spieldatei.
+
+## Schritt 3 – Ergebnis (14.11.2026, Runde 2, 19:58)
+Spieldatei `dist/der-block-karte3.html` (2,1 MB), elf neue Sprungpunkte in „Neu zum Testen“.
+
+| Viertel | neue Straßen | Blöcke (Median, außerhalb Ziel) |
+|---|---|---|
+| Altstadt | 59 (Gassen, 55 Einbahn paarweise; Wallgasse) | 63 Blöcke, 0,35 ha, 22 % |
+| Hafenvorstadt mit der Meile | 16, dazu Am Feld als Stadtrand (x 8) | 18 Blöcke, 0,60 ha, 22 % |
+| Nordvorstadt | 79, dazu Gartenstraße am Stadtrand | 84 Blöcke, 0,64 ha, 23 % |
+| Ostvorstadt | 35 | 38 Blöcke, 0,73 ha, 5 % |
+| Bahnhofsviertel | 20 (Reste unter 0,3 ha werden Grünanlage) | 21 Blöcke, 0,81 ha, 19 % |
+| Platte West / Ost | Ringstraße mit Anschlüssen, Wege | je 4 Blöcke, 3,2 / 4,5 ha |
+| Hafen West | Ladestraßen an der Kaikante (West als U am Stadtrand), Kaiweg, Querstraßen | 10 Blöcke, 1,57 ha, 10 % |
+| Gewerbe am Güterbahnhof | 7, mit Wendekreisen vor dem Gleis | 9 Blöcke, 0,92 ha, 11 % |
+| Kleingärten, Brache, Wallanlagen | nur Wege; vier Torstraßen durch den Wall | – |
+
+- **Entscheidungen 19:23:** Das Altstadt-Raster bleibt. Der Markt ist nur für Fußgänger, Torstraßen und Gassen enden davor mit Wendekreis. In der Altstadt dürfen Knoten 30 m auseinander liegen (S5, S6, S10).
+- **Nach dem zweiten Prüfer (F41) neu im Prüfer und gebaut:**
+  - S2: keine Seitenstraße am Ostring; die Blöcke liegen längs der Schnellstraße.
+  - S6/S6b nach Klasse: Einmündung an Haupt- und Sammelstraße ≥ 48 m, Kreuzungen ≥ 72 bzw. 54 m.
+  - S16: Kurven mit mindestens 18 m Radius (Bögen statt Knicke, Einschwenken auf 22 m).
+  - Keine Fahrstraße durch Kleingärten, Wall, Park, Brache oder Feld.
+  - S1: Eine Wendestelle braucht einen gebauten Wendekreis (17 Stück: 22 m Durchmesser für Müllwagen, 25 m an Lade- und Sammelstraßen). Der Kartenrand zählt nur für Hauptstraßen als Ausfahrt.
+  - K5b meldet Großblöcke über das Doppelte der Obergrenze.
+  - Generator: Teilungen rasten auf eine Einmündung gegenüber ein (bis 15 m) und verbinden Paare offener Einmündungen. Eine abgelehnte Linie gibt die Fläche nicht mehr auf.
+- **Welt:** Mittellinien nur auf Haupt-, Sammel- und Schnellstraßen ohne Einbahn; sie enden vor Kreuzungen und Wendekreisen. Auf dem Markt liegt keine Bordsteinkappe.
+- **Prüfer:**
+  - `pruef_netz.py`: alles ohne Befund außer **K5b**.
+  - `pruef.py` A–L, Sturzkarte A–J und Ladetest mit Gehtest: ohne Befund.
+- **Offen – Entscheidung des Projektinhabers (K5b), fünf Großblöcke, die der Generator nicht teilt:**
+
+  | Block | Größe | Lage |
+  |---|---|---|
+  | Altstadt | 1,4 ha | (1000, 1751) |
+  | Altstadt | 1,2 ha | (1212, 1799) |
+  | Ostvorstadt am Ostring | 7,8 ha | (2138, 1422) |
+  | Nordvorstadt | 4,8 ha | (1481, 700) |
+  | Nordvorstadt | 2,6 ha | (702, 909) |
+
+  Vorschlag: als Sonderflächen ausweisen (Kirche mit Kirchhof, Schule, Krankenhaus, Kaserne, Betrieb) und in Schritt 5 belegen. Für den Ostvorstadt-Block alternativ eine Anliegerstraße „Am Ostring“ parallel zur Schnellstraße.
+- **Noch offen, ohne Entscheidung nötig:**
+  - Stiche zu Parkplätzen in der Platte (kommt mit den Freiflächen in Schritt 5).
+  - Mittellinien an durchgehenden Kreuzungen.
+  - Einbahn-Umwege nicht neu gemessen.
+  - Bildrate mit rund 255 Straßen prüft der Projektinhaber.
+
+## Quellen
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `strassenbau.md` S1–S22, 4b | Netzregeln, Teilen statt Raster, Zielmaße | Messlatten des Netz-Prüfers |
+| `kartenregeln.md` A2, A4, A5, A6, A9, A12, A24, K5, P5, P6 | Muster je Viertel, Blockform, Platz an der Schräge | Tabelle oben |
+| `art/karte3/lage.json` (abgenommen 16:14) | Viertel, Hauptstraßen, Tore der Wallanlagen | Grundlage |
+| Recherche Schritt 1 (`bauzettel-karte3.md`) | Markt in der Mitte, Tore, Vorstädte an Landstraßen | Altstadt, Wallanlagen |
+| `ursachen.md` 5 | Straßen von Karte 2 „passen“, das Teilen hat sich bewährt | Verfahren |
+| Fehlerliste F27, F38, F39, F40, F41 | messen vor bauen, ein Raster, Bauwerk zu jeder Kante, Werkzeuge lesen die richtige Karte, Prüfer prüft, was der Bauzettel verspricht | Ablauf |
+| Stadt Halle, Flyer Standplätze für Abfallbehälter; Landkreis Potsdam-Mittelmark (APM), Informationsblatt Müllfahrzeuge 01/2024 | Wendeplatz mindestens 22 m Durchmesser; unter 25 m für große Fahrzeuge ungeeignet | Wendekreise 22 m / 25 m |
+
+## Annahmen
+- **A1 – Flächen zwischen den Hauptstraßen** (gemessen 18:02 an `karte.json`, je Viertel): Altstadt eine Fläche (34,9 ha), Nordvorstadt drei große (28,4 / 28,4 / 22,4 ha) und kleine Reste, Ostvorstadt sechs (1,1–14,4 ha), Platte je eine (22,2 und 28,7 ha), Bahngelände fünf Splitter unter 1 ha. Die Splitter am Damm werden Grün, keine Blöcke.
+- **A2 – Kreuzungen können eben liegen:** gemessen, steilste Kreuzung 3,3 % (S22).
+- **A3 – Die Welt liest beliebig viele Straßen:** geprüft mit 255 Straßen und 17 Wendekreisen (Ladetest ok, 2,1 MB). **Nicht geprüft:** Bildrate.
+- **A4 – Teilen ergibt glaubhafte Altstadt-Gassen:** Plan und Bilder angesehen; das Raster parallel zum Hafen ist abgenommen (19:23).
+- **A5 – Viertelgrenzen sind Straßen:** An zwei Stellen nicht. Die Brache reichte über Am Feld in die Hafenvorstadt, und die Kleingärten Ost reichen über die Nordost-Chaussee. Behoben: Grenze Am Feld; Fahrstraßen meiden Grün ohne Autos.

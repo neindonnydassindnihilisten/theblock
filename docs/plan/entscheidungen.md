@@ -1292,3 +1292,17 @@ Wortlaut (17:53): „Es sieht glaube ich alles sauber aus, nur der Platz für di
 Wortlaut (18:00): „Passt“
 - Platz der Korbfreunde in den Wallanlagen: Korbfreunde abgenommen. Schritt 2 ist damit abgeschlossen.
 - Bauzettel Schritt 3 (Nebenstraßen und Blöcke) liegt zum Okay vor: `bauzettel-karte3-schritt3.md`.
+
+## 14.11.2026, 18:08 – Schritt 3: vier Antworten, Okay
+Wortlaut (18:06): „1. Ja 2. Ja 3. Ja 4. Ja“
+- Gründerzeit-Blöcke etwa 60 × 125 m.
+- Altstadt: einspurige Gassen mit Einbahn, Markt etwa 60 × 80 m.
+- Wallanlagen: vier Tore (Nord, West, Ost, Hafen).
+- Okay für Schritt 3 (`bauzettel-karte3-schritt3.md`).
+
+## 14.11.2026, 19:23 – Schritt 3: Altstadt-Raster bleibt, Markt nur für Fußgänger, kleinere Abstände in der Altstadt
+Wortlaut (19:23): „1. passt so 2. nur Fußgänger 3. wir erlauben kleinere Abstände“
+- **Altstadt-Muster:** Das leicht verzogene Raster parallel zum Hafen bleibt (statt des Sterns aus dem Bauzettel).
+- **Markt nur für Fußgänger:** Keine Fahrstraße endet mehr am Markt. Die vier Torstraßen und die Gassen, die zum Markt laufen, enden davor mit einem Wendekreis; der Prüfer nimmt den Markt nicht mehr als Straßenende.
+- **Altstadt mit kleineren Abständen:** Knoten in der Altstadt dürfen 30 m auseinander liegen (10 Felder; vorher 42 m). Das gilt auch für den Versatz (S5) und Parallelstraßen (S10). Damit sind die Blöcke des Bauzettels möglich (Abstand 40–70 m, Blöcke 0,06–0,5 ha).
+- Dazu, ohne Rückfrage nach dem zweiten Prüfer (Fehler F41): Seitenstraßen münden nicht mehr in den Ostring (S2). Keine Fahrstraße fährt durch Kleingärten, Wall, Park oder Brache. Wendestellen bekommen gebaute Wendekreise (22 m, an Lade- und Sammelstraßen 25 m Durchmesser). Kurven haben mindestens 18 m Radius (S16), und Knotenabstände gelten je Klasse (S6/S6b). Am Kartenrand laufen jetzt Gartenstraße und Am Feld als Stadtrand-Straßen (x 8 m); die Ladestraße West läuft als U an der Kaikante. Die Mittellinien enden vor Kreuzungen und Wendekreisen.

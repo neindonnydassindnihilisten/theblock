@@ -82,6 +82,20 @@ for s in L['hauptstrassen']:
     T[(d <= w / 2 + sw) & (T != 1) & ~WASSER] = 2; T[(d <= w / 2) & ~WASSER] = 1
 T[WASSER] = 4
 
+# ---------------- Nebenstraßen und Blöcke (Schritt 3, tools/karte3/netz.py) ----------------
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import netz as NETZ
+NEBEN, NETZ_INFO, WENDEKREISE = NETZ.bauen(L, T, WASSER, X, Y, flaeche, STR, [flaeche(p['p']) for p in L.get('plaetze', [])], L['groesse_m'], M, np.random.default_rng(3))
+# Restflächen unter 0,1 ha (Bahnhofsviertel 0,3 ha) werden Grün (kein Bauland); Bauland bleibt 8
+_pl = np.zeros((N, N), bool)
+for _p in L.get('plaetze', []): _pl |= flaeche(_p['p'])
+NETZ_INFO['restflaechen_gruen'] = 0
+for _v in L['viertel']:                                       # je Viertel getrennt (eine Fläche über eine Viertelgrenze hat in jedem Viertel ihren Teil)
+    if _v['n'] not in NETZ.MUSTER and _v['n'] not in NETZ.PLATTE: continue
+    _vm = flaeche(_v['p'])
+    for _o in _v.get('ohne', []): _vm &= ~flaeche(next(w['p'] for w in L['viertel'] if w['n'] == _o))
+    _lab, _n = ndi.label((T == 8) & _vm & ~_pl); _gr = np.bincount(_lab.ravel()); _klein = (_gr * M * M < (3000 if _v['n'] == 'Bahnhofsviertel' else 1000)); _klein[0] = False     # Bahnhofsviertel (Wiederaufbau der 50er, Zeilen im Grün): Reste unter 0,3 ha werden Grünanlage
+    T[_klein[_lab]] = 3; NETZ_INFO['restflaechen_gruen'] += int(_klein.sum())
+
 # ---------------- Höhe ----------------
 Z = Z0.copy()
 GRUND = 1.5                                            # Wassertiefe am Ufer (Grund unter dem Spiegel)
@@ -234,16 +248,23 @@ TEST = [('Test: Kai Stadthafen (Kaimauer 2,5 m)', 1300, 2032, 0, 1, 0), ('Test: 
         ('Test: Altstadt-Südhang (Gasse zum Markt)', 1150, 1978, 0, -1, 0), ('Test: Teich mit Wehr', 1665, 1872, -1.7, -1, 0),
         ('Test: Teichgrabenbrücke (Kaistraße)', 1560, 1985, 1, 0, 0), ('Test: Ufer Ost (Böschung)', 1900, 2022, 0, 1, 0),
         ('Test: Blick von der Platte', 1175, 545, 0, 1, 0), ('Test: Wallring am Teich', 1715, 1600, 0, 1, 0),
-        ('Test: Bahnhof von der Bahnparallele', 1060, 1120, 0, -1, 0)]
-NEU = {'Test: Platz der Korbfreunde (Wallanlagen)'}          # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
+        ('Test: Bahnhof von der Bahnparallele', 1060, 1120, 0, -1, 0),
+        # Schritt 3: Nebenstraßen und Blöcke
+        ('Test: Markt (nur Fußgänger)', 1150, 1700, 0, -1, 0), ('Test: Wendekreis vor dem Markt (Hafentorstraße)', 1150, 1772, 0, -1, 0),
+        ('Test: Gasse in der Altstadt (Einbahn)', 1407, 1945, -1, 0, 0), ('Test: Nordtor durch den Wall', 1175, 1425, 0, 1, 0),
+        ('Test: Seitenstraße der Meile', 565, 1666, 0, 1, 0), ('Test: Raster Ostvorstadt', 2092, 1817, 0, 1, 0),
+        ('Test: Wendekreis am Güterbahnhof', 1930, 1014, 0, 1, 0), ('Test: Ringstraße Platte West', 1088, 420, 0, -1, 0),
+        ('Test: Gartenstraße am Stadtrand', 10, 850, 0, -1, 0), ('Test: Ladestraße am Fischhafen', 413, 1875, 0, 1, 0),
+        ('Test: Kaiweg West', 658, 2041.5, -1, 0, 0)]
+NEU = {n for n, *_ in TEST[-11:]}          # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
     if unten: o['unten'] = 1
     ORTE.append(o)
 for o in L['orte']:
     x, y = o['p']; i, j = int(x / M), int(y / M)
-    if WASSER[j, i] or T[j, i] == 5:                      # auf das nächste begehbare Feld
-        d, (jj, ii) = ndi.distance_transform_edt(np.isin(T, (4, 5)), return_indices=True); x, y = (ii[j, i] + .5) * M, (jj[j, i] + .5) * M
+    if WASSER[j, i] or T[j, i] in (1, 5):                 # auf das nächste begehbare Feld abseits der Fahrbahn
+        d, (jj, ii) = ndi.distance_transform_edt(np.isin(T, (1, 4, 5)), return_indices=True); x, y = (ii[j, i] + .5) * M, (jj[j, i] + .5) * M
     ORTE.append(dict(n='Ort: ' + o['n'], x=round(x, 1), z=round(y, 1), blick=0.0, fest=1))
 
 # ---------------- Viertel als grobes Raster für die Anzeige im Spiel ----------------
@@ -263,11 +284,11 @@ def rle(a):
         out += [int(f[i]), k - i + 1]; i = k + 1
     return out
 Z[WASSER] = SP[WASSER] - GRUND
-K = dict(name='Karte 3 – Grundstufe (Schritt 2)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
+K = dict(name='Karte 3 – Schritt 3 (Nebenstraßen und Blöcke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
          orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), plaetze=PLAETZE, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
          info=dict(gelaender_ufermauer=GEL_N, damm_stuecke=DAMM_N, bahnbruecken_stuecke=BRUECKE_N, viadukt_stuetzen=STUETZ_N, boeschung_felder=int(BOESCH.sum()), bruchkanten=int(((BR & 1) > 0).sum() + ((BR & 2) > 0).sum())))
 json.dump(K, open('art/karte3/karte.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 np.save('art/karte3/hoehe.npy', Z.astype(np.float32)); np.save('art/karte3/bruch.npy', BR); np.save('art/karte3/spiegel.npy', SP.astype(np.float32))
-print('Karte 3 Grundstufe: %d Straßen, %d Körper (Damm %d, Bahnbrücke %d, Stützen %d), %d Brücke(n), %d Orte' % (len(STR), len(KOERPER), DAMM_N, BRUECKE_N, STUETZ_N, len(BRUECKEN), len(ORTE)))
+print('Nebenstraßen: %d neu, %s' % (len(NEBEN), NETZ_INFO)); print('Karte 3: %d Hauptstraßen, %d Körper (Damm %d, Bahnbrücke %d, Stützen %d), %d Brücke(n), %d Orte' % (len(STR), len(KOERPER), DAMM_N, BRUECKE_N, STUETZ_N, len(BRUECKEN), len(ORTE)))
 print('Lücken im Damm:', ', '.join('%s %.0f m' % (n, b - a) for a, b, art, n in LUECKEN))
 print('Ufer:', ' · '.join('%s %s' % (u['n'], u.get('ueber_wasser_m', '')) for u in UFER))

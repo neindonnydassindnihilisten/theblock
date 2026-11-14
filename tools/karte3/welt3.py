@@ -3,7 +3,7 @@
 # Höhe je Feld, Bruchkanten, Wasserspiegel, Felder und Körper kommen fertig aus dem Generator (tools/karte3/gen.py). Hier wird nichts geformt, angepasst oder hinterfüllt.
 # Motor, Figur und Kameras sind dieselben wie in Karte 2 (tools/welt_motor.html); der Figur-Teil ist aus tools/welt_bau.py übernommen (Karte 2 bleibt unberührt).
 # Aufruf: python3 tools/karte3/welt3.py   → dist/der-block-karte3.html
-import os, sys, json, base64, io, math, heapq
+import math, os, sys, json, base64, io, math, heapq
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -47,21 +47,46 @@ for _j, _i in zip(*np.nonzero(_rand)): SPIEGEL_RUNS += [int(round(float(_n[_j, _
 
 # ---------- Bodenkarte (Kodierung wie welt_boden.py: R Fahrbahnkante, G Gehweg-Außenkante, B Bodenart außen) ----------
 _kanten = [([(x / M, y / M) for x, y in s['p']], s['w'] / M, s['sw'] / M) for s in K['strassen']]
+_kanten += [([(wk['x'] / M, wk['y'] / M), (wk['x'] / M + 1e-3, wk['y'] / M)], 2 * wk['r'] / M, wk['sw'] / M) for wk in K.get('wendekreise', [])]     # Wendekreise: runde Fahrbahn mit Gehweg
 _R, _G = WB._abstand_band(_kanten, W, H)
 A = T.copy(); A[np.isin(A, (1, 2))] = 8                 # außerhalb der Bänder: Platz
 A2 = np.repeat(np.repeat(A, WB.S, 0), WB.S, 1)
 _cf = (np.arange(W) + .5) * M
 for _pl in K.get('plaetze', []):                       # Plätze der Karte: Asphalt auf genau den Feldern des Platzes (Feldmitte im Rechteck, wie im Generator)
     _pk = np.array(_pl['p']); _fm = np.outer((_cf >= _pk[:, 1].min()) & (_cf <= _pk[:, 1].max()), (_cf >= _pk[:, 0].min()) & (_cf <= _pk[:, 0].max())) & (T == 8)
-    A2[np.repeat(np.repeat(_fm, WB.S, 0), WB.S, 1)] = WB.PARKPLATZ
+    _fm2 = np.repeat(np.repeat(_fm, WB.S, 0), WB.S, 1); A2[_fm2] = WB.PARKPLATZ
+    _R[_fm2] = np.minimum(_R[_fm2], -10); _G[_fm2] = np.minimum(_G[_fm2], -10)      # auf dem Platz keine Bordsteinkappe der einmündenden Straße: der Platz ist eine Fläche
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
 BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
-# Markierung: gestrichelte Mittellinie auf Haupt- und Sammelstraßen ohne Straßenbahn, durchgezogener Mittelstreifen der Schnellstraße
+# Markierung: gestrichelte Mittellinie auf Haupt- und Sammelstraßen ohne Straßenbahn, durchgezogener Mittelstreifen der Schnellstraße.
+# Wohnstraßen, Gassen, Wege und Einbahnstraßen bleiben ohne Mittellinie (in echt sind sie nicht markiert).
 ML = []
+def _abst(q, p):
+    best = 1e9
+    for a_, b_ in zip(p, p[1:]):
+        dx, dy = b_[0] - a_[0], b_[1] - a_[1]; l2 = dx * dx + dy * dy or 1e-9; t = max(0, min(1, ((q[0] - a_[0]) * dx + (q[1] - a_[1]) * dy) / l2))
+        best = min(best, math.hypot(q[0] - a_[0] - t * dx, q[1] - a_[1] - t * dy))
+    return best
+def _kuerzen(p, ende, l):
+    """Linie p um l Meter am Anfang (ende 0) oder am Ende (ende 1) kürzen."""
+    p = [list(q) for q in (p if ende == 1 else p[::-1])]
+    while l > 0 and len(p) > 1:
+        a_, b_ = p[-2], p[-1]; d = math.dist(a_, b_)
+        if d <= l: p.pop(); l -= d; continue
+        f = (d - l) / d; p[-1] = [a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f]; l = 0
+    return p if ende == 1 else p[::-1]
 for s in K['strassen']:
-    if s.get('tram'): continue
-    for (x0, z0), (x1, z1) in zip(s['p'], s['p'][1:]):
+    if s.get('tram') or s['kl'] not in ('schnell', 'haupt', 'sammel') or s.get('einbahn'): continue
+    pm = s['p']
+    for ende, e in ((0, pm[0]), (1, pm[-1])):          # Mittellinie endet vor der Querstraße, in die die Straße mündet (nicht bis in die Kreuzung)
+        quer = [o for o in K['strassen'] if o is not s and o['kl'] != 'weg' and _abst(e, o['p']) < 2]
+        if quer: pm = _kuerzen(pm, ende, max(o['w'] / 2 + o['sw'] for o in quer) + 1)
+        elif ende in (s.get('wende') or []):                 # Wendestelle: Mittellinie endet vor dem Wendekreis
+            wk_ = [w_ for w_ in K.get('wendekreise', []) if w_['strasse'] == s['n'] and w_['ende'] == ende]
+            if wk_: pm = _kuerzen(pm, ende, math.dist(e, (wk_[0]['x'], wk_[0]['y'])) + wk_[0]['r'] + 1)
+    if len(pm) < 2: continue
+    for (x0, z0), (x1, z1) in zip(pm, pm[1:]):
         ML.extend([round(x0, 2), round(z0, 2), round(x1, 2), round(z1, 2), .12, 0 if s['kl'] == 'schnell' else WB.STRICH, 0 if s['kl'] == 'schnell' else WB.LUECKE, 1])      # 1: auf einer Brückenplatte liegt die Linie auf der Platte
 MARK = dict(l=ML, z=[])
 
@@ -69,7 +94,7 @@ MARK = dict(l=ML, z=[])
 ORTE = []
 for o in K['orte']:
     o = dict(o)
-    o['k'] = 'Neu zum Testen' if o.get('neu') else 'Getestet (Schritt 2)' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
+    o['k'] = 'Neu zum Testen' if o.get('neu') else 'Getestet (Schritte 1–2)' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
     ORTE.append(o)
 START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
 def weg(von, nach):
@@ -146,7 +171,7 @@ D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daech
          tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
-html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 2 · Grundstufe: Gelände, Wasser, Kai, Bahn, Hauptstraßen</small>')
+html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 3 · Nebenstraßen und Blöcke</small>')
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

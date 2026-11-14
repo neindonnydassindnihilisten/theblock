@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 2, 14.11.2026, 16:16)
+# THE BLOCK – Übergabe (Fassung 3, 14.11.2026, 19:58)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -16,15 +16,16 @@
   - Die Bahn liegt auf einem Damm von 5,5 m, alle Straßen gehen eben darunter durch.
   - Maßstab wie Karte 2: 768 × 768 Felder zu 3 m.
 - **Die Höhe entsteht nur im Generator, die Welt liest nur.** Jede gewollte Kante ist ein eigener Körper (F39). Antwort zu den 3-m-Feldern: Bauzettel, Abschnitt „3-m-Felder und Höhe“.
-- **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter dem Bahnviadukt West.
+- **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt mitten in den Wallanlagen (18:00).
+- **Markt nur für Fußgänger, Altstadt als Raster parallel zum Hafen, Knoten in der Altstadt ab 30 m** (19:23).
 - **Danach:** Markierwerkzeug im Spiel (markieren, einzeichnen, beschreiben, in jeder Sicht; Datei an Claude; Korrekturen als eigene Datei, die der Generator bei jedem Lauf anwendet), dann erste Spielmechanik.
 
 ## Stand der sechs Schritte (`bauzettel-karte3.md`)
 | Schritt | Stand |
 |---|---|
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
-| 2 Generator, Grundstufe | **gebaut 14.11., 17:41, wartet auf den Test des Projektinhabers**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
-| 3 Nebenstraßen und Blöcke | als Nächstes, kurzer Bauzettel zum Okay |
+| 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
+| 3 Nebenstraßen und Blöcke | **gebaut, zwei Runden (19:58), wartet auf den Test und auf die Entscheidung zu fünf Großblöcken (K5b)**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
 | 4–6 | offen |
 
 ## Ablauf (schlank)

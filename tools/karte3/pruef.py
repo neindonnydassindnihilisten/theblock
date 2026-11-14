@@ -117,6 +117,18 @@ for w in K['wasser']:
     if len(werte) > 1: g_ok = False
 melde(g_ok, 'G Wasser waagerecht: je Gewässer ein Spiegel (%d Gewässer)' % len(K['wasser']))
 
+# L: keine Straße läuft durchs Wasser, außer auf einer Brücke (Feld 9) – alle Straßen der Karte, Proben alle 1,5 m (14.11., 18:3x: die Osttorstraße lief durch den Teich)
+l_n = 0; l_ort = []
+for s_ in K['strassen']:
+    for (x0, y0), (x1, y1) in zip(s_['p'], s_['p'][1:]):
+        n_ = max(1, int(math.dist((x0, y0), (x1, y1)) / 1.5))
+        for k_ in range(n_ + 1):
+            x, y = x0 + (x1 - x0) * k_ / n_, y0 + (y1 - y0) * k_ / n_; j, i_ = min(int(y / M), N - 1), min(int(x / M), N - 1)
+            if NASS[j, i_] and T[j, i_] != 9: l_n += 1; l_ort.append('%s (%.0f, %.0f)' % (s_['n'], x, y)); break
+        else: continue
+        break
+melde(l_n == 0, 'L Straßen im Wasser ohne Brücke: %d%s' % (l_n, (' – ' + '; '.join(l_ort[:4])) if l_ort else ''))
+
 # H: Rahmen – Höhe der Mauer über dem Wasser selbst gemessen an jeder Kante Land–Wasser; Ufermauer über 1 m braucht ein Geländer (Körper bis 1 m von der Kante)
 landz = Z[~NASS & ~FEST]; hoeh = {n: [] for n in MAUERART}; ohne_gel = 0
 GEL = [b for b in K['koerper'] if b['art'] == 'gelaender']

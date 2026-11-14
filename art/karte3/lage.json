@@ -560,8 +560,12 @@
      1490
     ],
     [
-     380,
-     1490
+     365.8,
+     1486.7
+    ],
+    [
+     741.6,
+     1500.5
     ],
     [
      775,
@@ -580,7 +584,7 @@
      1690
     ]
    ],
-   "flaeche_ha": 15.8
+   "flaeche_ha": 16.7
   },
   {
    "n": "Werk",
@@ -639,9 +643,10 @@
     ]
    ],
    "ohne": [
-    "Werk"
+    "Werk",
+    "Hafenvorstadt mit der Meile"
    ],
-   "flaeche_ha": 22.0
+   "flaeche_ha": 21.1
   },
   {
    "n": "Bahnhofsviertel",
@@ -1227,7 +1232,7 @@
    "p": [
     [
      1175,
-     1380
+     1383.5
     ],
     [
      1175,
@@ -1518,6 +1523,389 @@
     ]
    ],
    "viertel": "Wallanlagen"
+  },
+  {
+   "n": "Markt",
+   "art": "markt",
+   "p": [
+    [
+     1120,
+     1660
+    ],
+    [
+     1180,
+     1660
+    ],
+    [
+     1180,
+     1740
+    ],
+    [
+     1120,
+     1740
+    ]
+   ],
+   "viertel": "Altstadt"
+  }
+ ],
+ "feste_strassen": [
+  {
+   "n": "Nordtorstraße",
+   "kl": "sammel",
+   "wende": [
+    0
+   ],
+   "p": [
+    [
+     1165,
+     1660
+    ],
+    [
+     1170,
+     1560
+    ],
+    [
+     1175,
+     1450
+    ],
+    [
+     1175,
+     1383.5
+    ]
+   ],
+   "dazu": "Markt – Nordtor – Wallring/Bahnhofstraße"
+  },
+  {
+   "n": "Westtorstraße",
+   "kl": "sammel",
+   "wende": [
+    0
+   ],
+   "p": [
+    [
+     1120,
+     1695
+    ],
+    [
+     960,
+     1675
+    ],
+    [
+     820,
+     1650
+    ],
+    [
+     757,
+     1640
+    ]
+   ],
+   "dazu": "Markt – Westtor – Meile"
+  },
+  {
+   "n": "Osttorstraße",
+   "kl": "sammel",
+   "wende": [
+    0
+   ],
+   "p": [
+    [
+     1180,
+     1700
+    ],
+    [
+     1350,
+     1680
+    ],
+    [
+     1470,
+     1600
+    ],
+    [
+     1575,
+     1525
+    ],
+    [
+     1590.3,
+     1504.6
+    ],
+    [
+     1595,
+     1493.6
+    ]
+   ],
+   "dazu": "Markt – Osttor – Wallring, nördlich um den Stadtteich (14.11., 18:3x: vorher lief sie durch den Teich)"
+  },
+  {
+   "n": "Hafentorstraße",
+   "kl": "sammel",
+   "wende": [
+    0
+   ],
+   "p": [
+    [
+     1150,
+     1740
+    ],
+    [
+     1145,
+     1860
+    ],
+    [
+     1150,
+     1985
+    ]
+   ],
+   "dazu": "Markt – Hafentor – Kaistraße, den Südhang hinab"
+  },
+  {
+   "n": "Ladestraße West",
+   "kl": "sammel",
+   "p": [
+    [
+     8,
+     1690.5
+    ],
+    [
+     8,
+     2037.5
+    ],
+    [
+     143,
+     2037.5
+    ],
+    [
+     143,
+     1698.2
+    ]
+   ],
+   "dazu": "Ladestraße am Stadtrand und an der Kaikante, U zur Hafenstraße"
+  },
+  {
+   "n": "Gartenstraße",
+   "kl": "wohn",
+   "p": [
+    [
+     8,
+     1045
+    ],
+    [
+     8,
+     646
+    ],
+    [
+     435.0,
+     657.5
+    ],
+    [
+     453.7,
+     646
+    ]
+   ],
+   "dazu": "Stadtrand und Rand der Kleingärten West"
+  },
+  {
+   "n": "Ladestraße am Westbecken",
+   "kl": "sammel",
+   "p": [
+    [
+     262,
+     1705.0
+    ],
+    [
+     262,
+     2037.5
+    ]
+   ],
+   "wende": [
+    1
+   ],
+   "dazu": "Ladestraße im Hafen, endet am Kaiweg"
+  },
+  {
+   "n": "Ladestraße am Fischhafen West",
+   "kl": "sammel",
+   "p": [
+    [
+     413,
+     1713.6
+    ],
+    [
+     413,
+     2037.5
+    ]
+   ],
+   "wende": [
+    1
+   ],
+   "dazu": "Ladestraße im Hafen, endet am Kaiweg"
+  },
+  {
+   "n": "Ladestraße am Fischhafen Ost",
+   "kl": "sammel",
+   "p": [
+    [
+     517,
+     1719.5
+    ],
+    [
+     517,
+     2037.5
+    ]
+   ],
+   "wende": [
+    1
+   ],
+   "dazu": "Ladestraße im Hafen, endet am Kaiweg"
+  },
+  {
+   "n": "Ladestraße Ost",
+   "kl": "sammel",
+   "p": [
+    [
+     640,
+     1726.6
+    ],
+    [
+     640,
+     2037.5
+    ]
+   ],
+   "wende": [
+    1
+   ],
+   "dazu": "Ladestraße im Hafen, endet am Kaiweg"
+  },
+  {
+   "n": "Kaiweg West 1",
+   "kl": "weg",
+   "p": [
+    [
+     262,
+     2041.5
+    ],
+    [
+     413,
+     2041.5
+    ]
+   ],
+   "dazu": "Fußweg an der Kaikante zwischen den Becken"
+  },
+  {
+   "n": "Kaiweg West 2",
+   "kl": "weg",
+   "p": [
+    [
+     517,
+     2041.5
+    ],
+    [
+     741,
+     2041.5
+    ],
+    [
+     745,
+     2029
+    ],
+    [
+     745,
+     1985
+    ]
+   ],
+   "dazu": "Fußweg an der Kaikante zwischen den Becken"
+  },
+  {
+   "n": "Am Feld",
+   "kl": "wohn",
+   "p": [
+    [
+     8,
+     1690.5
+    ],
+    [
+     8,
+     1490.2
+    ],
+    [
+     342.8,
+     1493.3
+    ],
+    [
+     354.3,
+     1490
+    ],
+    [
+     365.8,
+     1486.7
+    ],
+    [
+     741.6,
+     1500.5
+    ],
+    [
+     752.5,
+     1495.5
+    ]
+   ],
+   "dazu": "Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher"
+  },
+  {
+   "n": "Wallgasse",
+   "kl": "wohn",
+   "p": [
+    [
+     857.5,
+     1985
+    ],
+    [
+     857.5,
+     1973.0
+    ],
+    [
+     808.8,
+     1875.9
+    ],
+    [
+     799.0,
+     1719.9
+    ],
+    [
+     828.2,
+     1583.4
+    ],
+    [
+     935.5,
+     1485.9
+    ],
+    [
+     1101.2,
+     1451.8
+    ],
+    [
+     1296.2,
+     1461.5
+    ],
+    [
+     1452.2,
+     1524.9
+    ],
+    [
+     1520.5,
+     1641.9
+    ],
+    [
+     1530.2,
+     1797.9
+    ],
+    [
+     1471.8,
+     1973.0
+    ],
+    [
+     1471.8,
+     1985
+    ]
+   ],
+   "dazu": "innen an der alten Mauer, von der Kaistraße im Westen um die Altstadt bis zur Kaistraße im Osten"
   }
  ],
  "bruecken": [
@@ -1726,11 +2114,12 @@
    "steilste Stelle außerhalb des Hangs 2.1 % (x 1530, y 558 m) · im Altstadt-Südhang 3.3 %",
    "Altstadt-Südhang: 2.6 m am Kai bis 5.8 m oben, steilste Stelle 3.3 %",
    "Ufer (Landkante über dem eigenen Wasserspiegel): Stadthafen-Kai 2.5–2.5 m · Kai Hafen West 2.5–2.5 m · Ufer Ost 2.5–2.5 m · Stadtteich 1.3–2.2 m · Teichgraben 2.5–4.3 m",
-   "Land ohne Viertel 0.2 ha · doppelt belegt 4.6 ha (Randfelder gemeinsamer Grenzen)",
-   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 16 ha · Werk 6 ha · Brache 22 ha · Bahnhofsviertel 25 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 52 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
+   "Land ohne Viertel 0.2 ha · doppelt belegt 4.4 ha (Randfelder gemeinsamer Grenzen)",
+   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 17 ha · Werk 6 ha · Brache 21 ha · Bahnhofsviertel 25 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 52 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
    "Weg Bahnhof → Tor des Werks: 603 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.47)",
    "Weg Tor des Werks → Baumarkt: 1470 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.22)",
    "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.23 m",
+   "Platz Markt: 60 × 80 m, Höhenunterschied im Gelände 0.00 m",
    "Kesselhaus von der Kartenmitte 620 m",
    "Ränder: Süd Strom · Ost Ostring (Schnellstraße) · Nord Feldrand · West Hafen, Brache, Kleingärten, Felder; nach Westen offen: Meile und Hafenstraße als Landstraßen, die Fernbahn"
   ],

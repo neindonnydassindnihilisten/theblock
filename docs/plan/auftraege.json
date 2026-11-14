@@ -10036,6 +10036,249 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1806",
+   "zeit": "2026-11-14 18:06",
+   "system": "generator",
+   "wortlaut": "1. Ja 2. Ja 3. Ja 4. Ja",
+   "bezug": "Bauzettel Schritt 3: Blockgröße Gründerzeit 60 × 125 m; Altstadt Gassen einspurig Einbahn, Markt 60 × 80 m; Wallanlagen vier Tore; Okay",
+   "vorab": {
+    "f1": "Daten: karte.json (17 Hauptstraßen als Linien mit Breite, Felder, Körper), hoehe.npy (Gelände auf Straßen höchstens 3,0 %), lage.json (Viertel als Vielecke). Flächen zwischen Hauptstraßen je Viertel gemessen 18:01 (Altstadt 1 × 34,9 ha, Nordvorstadt 3 große, Ostvorstadt 6, Platte je 1). Viertelgrenzen sind nicht überall Straßen (Altstadt gegen Wallanlagen, Hafenvorstadt gegen Brache) – dort entstehen sonst Sackgassen.",
+    "f2": "Annahmen: (a) Teilen quer zur längeren Seite ergibt Blöcke im Zielmaß – gemessen mit K5 im Netz-Prüfer; (b) Straßen enden an Straße, Platz oder Kartenrand – gemessen S1; (c) Kreuzungen sind eben, weil das Gelände flach ist – gemessen S22; (d) Restflächen unter 0,1 ha werden Grün – gezählt.",
+    "f3": "Neuer Schritt, keine Fehlerbehebung. Gegen U2: Nebenstraßen im Generator auf fertigem Gelände, Welt liest nur. Gegen F38: dieselbe Rasterregel (Feldmitte, Abstand zur Linie) für alle Straßen.",
+    "f4": "tools/karte3/pruef_netz.py wird vor dem Generator geschrieben (S1, S3, S4, S5, S6, S10, S11, S17, S22, K5, Restflächen); Ausgangswert: Hauptnetz allein. Dazu pruef.py, Sturzkarte, Ladetest.",
+    "f5": "Plan der Nebenstraßen (Bild) zuerst für mich und den zweiten Prüfer; dann Spieldatei mit Sprungpunkten Markt, Gasse, Nordtor, Seitengasse Meile, Raster Ostvorstadt, Ringstraße Platte, Ladestraße Hafen.",
+    "f6": "Kleinster Schritt: Netz-Prüfer, dann Netz im Plan, dann Spieldatei. Nicht angefasst: Karte 2, Hauptstraßen, Wasser, Bahn, Höhe; keine Häuser, kein Verkehr."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schritt 3: vier Antworten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Netz-Prüfer vor dem Generator geschrieben, Netz besteht S1–S22 und K5 (seit F41 auch S2, S6 nach Klasse, S16, Grün ohne Autos, K5b)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "code_egal": true,
+       "erwartet": [
+        "ok     S1 ",
+        "ok     S2 ",
+        "ok     S3 ",
+        "ok     S5 ",
+        "ok     S6 ",
+        "ok     S10 ",
+        "ok     S11 ",
+        "ok     S16 ",
+        "ok     S22 ",
+        "ok     K5 Blockgrößen",
+        "Netz Karte 3: 1 FEHLER"
+       ]
+      }
+     ],
+     "fehlt": "K5b: fünf Großblöcke (Altstadt 1,4 und 1,2 ha, Ostvorstadt 7,8 ha, Nordvorstadt 4,8 und 2,6 ha) sind weder geteilt noch als Sonderfläche ausgewiesen – Entscheidung des Projektinhabers offen."
+    },
+    {
+     "nr": 3,
+     "text": "Generator teilt die Viertel (Teilen statt Raster), Höhen-Prüfer bleibt sauber",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/gen.py",
+       "erwartet": [
+        "Nebenstraßen:"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Spieldatei mit Sprungpunkten in „Neu zum Testen“ (Markt, Gasse, Nordtor, Seitenstraße Meile, Raster Ostvorstadt, Ringstraße Platte, Ladestraße Hafen, Kaiweg)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/welt3.py",
+       "erwartet": [
+        "dist/der-block-karte3.html",
+        "Sprungpunkte"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/gen.py",
+       "enthaelt": [
+        "Test: Markt (nur Fußgänger)",
+        "Test: Wendekreis vor dem Markt",
+        "Test: Gasse in der Altstadt",
+        "Test: Nordtor durch den Wall",
+        "Test: Seitenstraße der Meile",
+        "Test: Raster Ostvorstadt",
+        "Test: Ringstraße Platte West",
+        "Test: Ladestraße am Fischhafen",
+        "Test: Gartenstraße am Stadtrand",
+        "Test: Wendekreis am Güterbahnhof"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Sturzkarte auf der Spieldatei ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-karte3.html /tmp/sturz-k3.png | grep -E '^[A-J] ' | grep -c ' 0 Schritte an    0 Stellen' | sed 's/^/Zeilen ohne Befund: /'",
+       "erwartet": [
+        "Zeilen ohne Befund: 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Projektinhaber testet im Spiel",
+     "status": "offen",
+     "fehlt": "Die Spieldatei ist geliefert; der Blick des Projektinhabers im Spiel steht aus.",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Netz im Spiel ansehen, Sprungpunkte „Neu zum Testen“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1923",
+   "zeit": "2026-11-14 19:23",
+   "system": "generator",
+   "wortlaut": "1. passt so 2. nur Fußgänger 3. wir erlauben kleinere Abstände",
+   "bezug": "Antworten auf die drei Fragen nach dem zweiten Prüfer (Altstadt-Muster, Markt, Abstände in der Altstadt); dazu die Befunde des zweiten Prüfers (F41)",
+   "vorab": {
+    "f1": "Daten: karte.json (Nebenstraßen, 15 Befunde des zweiten Prüfers 18:55), lage.json (Torstraßen enden am Markt), strassenbau.md S2, S6, S6b, S16; Wendekreis-Maße recherchiert (22 m Müllwagen, 25 m Lastzug).",
+    "f2": "Annahmen: (a) Mit 30 m Knotenabstand lässt sich die Altstadt auf 40–70 m teilen – gemessen K5; (b) Wendekreise passen vor Markt, Kai und Rand – gezählt (ohne_platz leer); (c) S16 mit 18 m Radius bricht keine Einmündung – gemessen S3.",
+    "f3": "Fehlerbehebung F41: Prüfer prüfte weniger als der Bauzettel versprach. Gegen U2: alles im Generator, Welt liest nur.",
+    "f4": "pruef_netz.py erweitert vor der Änderung am Generator: S1 mit Wendekreis und Kartenrand, S2, S6/S6b, S16, Grün ohne Autos, K5b; Ausgangswert: alter Stand (S6 35 Stellen, S2 5, S16 viele).",
+    "f5": "Spieldatei mit neuen Sprungpunkten (Markt, Wendekreis, Gartenstraße, Güterbahnhof), Sturzkarte, Ladetest.",
+    "f6": "Nicht angefasst: Hauptstraßen, Wasser, Bahn, Höhe, Karte 2; keine Häuser."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Markt nur für Fußgänger",
+        "kleinere Abstände in der Altstadt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Markt nur für Fußgänger: keine Fahrstraße endet am Markt, Wendekreise davor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "code_egal": true,
+       "erwartet": [
+        "ok     S1 neue Straßen, die im Nichts enden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Altstadt mit 30 m Knotenabstand, Blöcke im Bauzettel-Maß",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "code_egal": true,
+       "erwartet": [
+        "Altstadt +\\d+ Blöcke, Median 0\\.\\d+ ha \\(Ziel 0\\.06–0\\.50\\)",
+        "ok     K5 Blockgrößen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Befunde des zweiten Prüfers behoben (S2, Grün ohne Autos, Wendekreise, S6 nach Klasse, S16, Kartenrand, Mittellinien, Anzeige, Sprungpunkt Nordtor)",
+     "status": "teilweise",
+     "fehlt": "Offen: Großblöcke (K5b, Entscheidung), Stiche zu Parkplätzen in der Platte (Schritt 5), lange Einbahn-Umwege nicht neu gemessen, Mittellinien an durchgehenden Kreuzungen.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "code_egal": true,
+       "erwartet": [
+        "ok     S2 ",
+        "ok     S6 ",
+        "ok     S16 ",
+        "ok     Fahrstraßen durch Grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Höhen-Prüfer und Sturzkarte ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Projektinhaber testet im Spiel",
+     "status": "offen",
+     "fehlt": "Spieldatei geliefert, Blick im Spiel steht aus.",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Sprungpunkte „Neu zum Testen“"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

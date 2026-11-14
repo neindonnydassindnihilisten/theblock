@@ -55,11 +55,11 @@ L['viertel'] = [
   dict(n='Hafen West', art='Hallen, Werft mit Slip, Fischhalle, Lagerplätze, Tanks; Revier der Hafenleute', zeit='um 1900, DDR', schicht='Arbeit',
        p=[[0,1690],[700,1730],[745,1700],[745,2045],[0,2045]]),
   dict(n='Hafenvorstadt mit der Meile', art='Altbau, Kneipen, Spielhalle, Club an der alten Landstraße vor dem Westtor; Revier der Kiezgrößen', zeit='um 1900', schicht='einfach',
-       p=[[0,1490],[380,1490],[775,1545],[745,1700],[700,1730],[0,1690]]),
+       p=[[0,1490],[365.8,1486.7],[741.6,1500.5],[775,1545],[745,1700],[700,1730],[0,1690]]),
   dict(n='Werk', art='Kesselhaus mit Garten, Mauer, ein Tor; sonst verwildert', zeit='Gründerzeit, abgewickelt 1990', schicht='–',
        p=[[400,1145],[680,1145],[680,1370],[400,1370]]),
   dict(n='Brache', art='Ort ohne Macht: alte Rangiergleise und abgerissene Schuppen (seit der Wende frei), Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile', zeit='Hafenbahn um 1900, frei seit 1991', schicht='arm',
-       p=[[0,1105],[700,1105],[700,1380],[775,1545],[380,1490],[0,1490]], ohne=['Werk']),
+       p=[[0,1105],[700,1105],[700,1380],[775,1545],[380,1490],[0,1490]], ohne=['Werk', 'Hafenvorstadt mit der Meile']),   # Grenze zur Hafenvorstadt ist die Straße Am Feld; das Dreieck südlich davon gehört zur Hafenvorstadt
   dict(n='Bahnhofsviertel', art='Zeilen der 50er (Bahnhof im Krieg zerstört), Wache, Hotel, Post', zeit='50er', schicht='einfach',
        p=[[700,1105],[1490,1105],[1490,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[700,1380]]),
   dict(n='Gewerbe am Güterbahnhof', art='Güterbahnhof, Baumarkt (neu nach 1990), Autohändler, Getränkemarkt, Lager', zeit='nach 1990 auf altem Bahngelände', schicht='Arbeit',
@@ -91,7 +91,7 @@ L['hauptstrassen'] = [
   dict(n='Hafenstraße', kl='haupt', p=[[0,1690],[700,1730],[745,1730]], dazu='hinter den Hallen zum Wallring'),
   dict(n='Meile', kl='haupt', p=[[0,1575],[380,1580],[757,1640]], dazu='alte Landstraße vom Westtor, breit, Seitengassen (wie die Reeperbahn vor dem Hamburger Tor)'),
   dict(n='Wallring', kl='haupt', p=WALL, dazu='auf dem alten Wall um die Altstadt'),
-  dict(n='Bahnhofstraße', kl='haupt', p=[[1175,1380],[1175,1105]], dazu='Nordtor – Bahnhofsvorplatz, mit Straßenbahn'),
+  dict(n='Bahnhofstraße', kl='haupt', p=[[1175,1383.5],[1175,1105]], dazu='Nordtor – Bahnhofsvorplatz, mit Straßenbahn'),
   dict(n='Magistrale', kl='haupt', p=[[1175,1105],[1175,1045],[1175,640],[1175,560],[1175,300],[1175,0]], dazu='neben dem Empfangsgebäude unter dem Bahndamm hindurch zur Platte, mit Straßenbahn bis zur Endstelle; weiter als Landstraße nach Norden'),
   dict(n='Nordwest-Chaussee', kl='haupt', p=[[905,1420],[700,1105],[700,1045],[450,640],[297,560],[220,520],[0,430]], dazu='alte Landstraße schräg durchs Raster (K6)'),
   dict(n='Nordost-Chaussee', kl='haupt', p=[[1505,1455],[1600,1200],[1640,1062],[1850,800],[2087,560],[2240,420]], dazu='alte Landstraße nach Nordosten'),
@@ -107,6 +107,30 @@ L['hauptstrassen'] = [
 ]
 # Plätze mit eigener Fläche (der Generator legt sie eben und baut, was dazugehört). Basketballfeld 28 × 15 m, dazu 2 m Auslauf ringsum (32 × 19 m).
 L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1412.5],[1236,1412.5],[1236,1431.5],[1204,1431.5]], koerbe=[[1207.2,1422],[1232.8,1422]], viertel='Wallanlagen')]
+# Feste Nebenstraßen (Schritt 3, Antworten 14.11., 18:06): vier Torstraßen vom Markt durch die Altstadt und die Wallanlagen zum Wallring,
+# die Wallgasse innen an der alten Mauer (Häuser nur auf der Stadtseite), der Markt als Platz 60 × 80 m. Alles Übrige teilt der Generator.
+L['plaetze'].append(dict(n='Markt', art='markt', p=[[1120,1660],[1180,1660],[1180,1740],[1120,1740]], viertel='Altstadt'))
+L['feste_strassen'] = [
+  dict(n='Nordtorstraße', kl='sammel', wende=[0], p=[[1165,1660],[1170,1560],[1175,1450],[1175,1383.5]], dazu='Markt – Nordtor – Wallring/Bahnhofstraße'),
+  dict(n='Westtorstraße', kl='sammel', wende=[0], p=[[1120,1695],[960,1675],[820,1650],[757,1640]], dazu='Markt – Westtor – Meile'),
+  dict(n='Osttorstraße', kl='sammel', wende=[0], p=[[1180,1700],[1350,1680],[1470,1600],[1575,1525],[1590.3,1504.6],[1595,1493.6]], dazu='Markt – Osttor – Wallring, nördlich um den Stadtteich (14.11., 18:3x: vorher lief sie durch den Teich)'),
+  dict(n='Hafentorstraße', kl='sammel', wende=[0], p=[[1150,1740],[1145,1860],[1150,1985]], dazu='Markt – Hafentor – Kaistraße, den Südhang hinab'),
+]
+_c = (1150, 1715); _w = [[850,1985],[800,1880],[790,1720],[820,1580],[930,1480],[1100,1445],[1300,1455],[1460,1520],[1530,1640],[1540,1800],[1480,1985]]
+_wg = [[round(_c[0] + (x - _c[0]) * .975, 1), round(_c[1] + (y - _c[1]) * .975, 1)] for x, y in _w]; _wg[0][1] = _wg[-1][1] = 1985
+_wg.insert(1, [_wg[0][0], 1973.0]); _wg.insert(len(_wg) - 1, [_wg[-1][0], 1973.0])      # die letzten 12 m rechtwinklig auf die Kaistraße (S3)
+# Ladestraße West läuft als U vom Stadtrand (x 8) an der Kaikante entlang zum Westbecken und zurück zur Hafenstraße – keine Sackgasse am Kartenrand
+L['feste_strassen'].append(dict(n='Ladestraße West', kl='sammel', p=[[8, 1690.5], [8, 2037.5], [143, 2037.5], [143, 1698.2]], dazu='Ladestraße am Stadtrand und an der Kaikante, U zur Hafenstraße'))
+# Gartenstraße: Stadtrand der Nordvorstadt (x 8) von der Nordstraße nach Norden und am Rand der Kleingärten entlang zur Chaussee (schwenkt rechtwinklig ein)
+L['feste_strassen'].append(dict(n='Gartenstraße', kl='wohn', p=[[8, 1045], [8, 646], [435.0, 657.5], [453.7, 646]], dazu='Stadtrand und Rand der Kleingärten West'))
+for _n, _x in (('Ladestraße am Westbecken', 262), ('Ladestraße am Fischhafen West', 413), ('Ladestraße am Fischhafen Ost', 517), ('Ladestraße Ost', 640)):
+    # Hafen: Ladestraßen direkt an der Kaikante beiderseits der Becken (ihr Gehweg ist der Kai), von der Hafenstraße bis an den Kai (endet als Wendestelle am Kai); Hafenstraße bei x: y = 1690 + x · 40/700
+    L['feste_strassen'].append(dict(n=_n, kl='sammel', p=[[_x, round(1690 + _x * 40 / 700, 1)], [_x, 2037.5]], wende=[1], dazu='Ladestraße im Hafen, endet am Kaiweg'))
+# Kaiweg West: Fußweg an der Kaikante des Stroms (3 m), in drei Stücken zwischen den Beckeneinfahrten; trennt die Hafenblöcke vom Wasser
+for _i, _p in enumerate(([[262, 2041.5], [413, 2041.5]], [[517, 2041.5], [741, 2041.5], [745, 2029], [745, 1985]])):
+    L['feste_strassen'].append(dict(n='Kaiweg West %d' % (_i + 1), kl='weg', p=_p, dazu='Fußweg an der Kaikante zwischen den Becken'))
+L['feste_strassen'].append(dict(n='Am Feld', kl='wohn', p=[[8,1690.5],[8,1490.2],[342.8,1493.3],[354.3,1490],[365.8,1486.7],[741.6,1500.5],[752.5,1495.5]], dazu='Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher'))
+L['feste_strassen'].append(dict(n='Wallgasse', kl='wohn', p=_wg, dazu='innen an der alten Mauer, von der Kaistraße im Westen um die Altstadt bis zur Kaistraße im Osten'))
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild
 L['orte'] = [
@@ -201,10 +225,13 @@ def proben(p, a=3.0):
         for k in range(n + 1): yield x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
 def abstand(pt, p): return min(math.dist(pt, q) for q in proben(p, 1.5))
 BHF = maske([[x, y] for x, y in [(L['bahn']['bahnhof']['p'][0], L['bahn']['bahnhof']['p'][1]), (L['bahn']['bahnhof']['p'][2], L['bahn']['bahnhof']['p'][1]), (L['bahn']['bahnhof']['p'][2], L['bahn']['bahnhof']['p'][3]), (L['bahn']['bahnhof']['p'][0], L['bahn']['bahnhof']['p'][3])]]) | maske(L['bahn']['gueterbahnhof']['p'])
-for s in L['hauptstrassen']:
-    for e in (s['p'][0], s['p'][-1]):
+for s in L['hauptstrassen'] + L.get('feste_strassen', []):
+    for ie, e in enumerate((s['p'][0], s['p'][-1])):
+        if ie in s.get('wende', []): continue                                  # ausgewiesene Wendestelle (Ladestraße am Kai, Am Feld am Kartenrand)
         if min(e[0], e[1], GROESSE - e[0], GROESSE - e[1]) < 4: continue
-        if min(abstand(e, o['p']) for o in L['hauptstrassen'] if o is not s) > 6: fehl.append('Straße endet im Nichts: %s bei %s' % (s['n'], e))
+        from matplotlib.path import Path as _P
+        if any(_P(pl['p']).contains_point(e, radius=6) or _P(pl['p']).contains_point(e, radius=-6) for pl in L['plaetze']): continue   # endet an einem Platz (Markt)
+        if min(abstand(e, o['p']) for o in L['hauptstrassen'] + L.get('feste_strassen', []) if o is not s) > 6: fehl.append('Straße endet im Nichts: %s bei %s' % (s['n'], e))
     for x, y in proben(s['p']):
         fi, fj = min(N - 1, int(x / FELD)), min(N - 1, int(y / FELD))
         if WM[fj, fi] and not any(math.dist((x, y), b['p']) < 25 for b in L['bruecken']): fehl.append('Straße im Wasser ohne Brücke: %s bei (%.0f, %.0f)' % (s['n'], x, y)); break
