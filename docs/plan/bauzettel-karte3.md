@@ -55,7 +55,6 @@ Danach kommt das Markierwerkzeug.
 - 17 Hauptstraßen (Gehweg bündig, noch ohne Bordstein)
 - Wasser mit Spiegel; Kai und Ufermauer als senkrechte Mauerfläche; Böschungen laufen auf 18 m ins Wasser
 - Bahndamm mit Stützmauern (234 Stücke), 5 Unterführungen, Bahnviadukt West mit 18 Stützen
-- Platz der Korbfreunde mit zwei Körben
 - Bahnhof als Körper, Wehr am Teich, Teichgrabenbrücke mit Geländer
 - Geländer an der Ufermauer des Teichgrabens
 
@@ -81,6 +80,8 @@ Danach kommt das Markierwerkzeug.
 Bestätigt hat er: Welt gleich Karte (Höhe auf 5 mm), `welt3.py` formt nichts nach.
 
 **Dabei gefunden, F40:** Die Sturzkarte las Plätze aus Karte 2 und schrieb ihren Bericht dorthin. Behoben.
+
+**Test des Projektinhabers (17:53):** „sieht alles sauber aus“. Einzige Änderung: Der Platz der Korbfreunde liegt jetzt mitten in den Wallanlagen (17:57). Unter dem Viadukt passte kein Basketballfeld. Er ist als Platz in der Lage eingetragen, eben, aus Asphalt, mit zwei Körben.
 
 **Offen, nicht in Schritt 2:**
 - Bordstein

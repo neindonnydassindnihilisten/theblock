@@ -1281,3 +1281,9 @@ Wortlaut (17:08): „weiter gehts“
 - Zweiter Prüfer: Brücke war nicht passierbar, dazu fünf kleinere Befunde. Alles behoben, Prüfungen nachgeschärft, Gehtest neu. Einzelheiten im Bauzettel, „Schritt 2 – Ergebnis“.
 - F40: Die Sturzkarte las und schrieb in Karte 2. Behoben.
 - Wartet auf den Test im Spiel (Gruppe „Neu zum Testen“, 11 Sprungpunkte).
+
+## 14.11.2026, 17:57 – Karte 3, Schritt 2 sieht sauber aus; Platz der Korbfreunde in die Wallanlagen
+Wortlaut (17:53): „Es sieht glaube ich alles sauber aus, nur der Platz für die Korbfreunde ist nicht optimal, da passt kein Basketballplatz drunter. Mach den einfach irgendwo in die Nähe von einem Park, oder als Zentrum von einem Park“
+- Schritt 2 (Grundstufe) ist vom Projektinhaber im Spiel angesehen: „sieht alles sauber aus“.
+- **Platz der Korbfreunde** liegt jetzt mitten in den Wallanlagen, zwischen Nordtor und Bahnhof (1220, 1422). Basketballfeld 28 × 15 m mit 2 m Auslauf, eben, Asphalt, zwei Körbe. Er steht in der Lage als Platz (`lage.json`, `plaetze`), der Generator liest ihn von dort.
+- Das Bahnviadukt West bleibt als Durchgang zwischen Brache und Nordvorstadt.

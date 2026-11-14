@@ -50,8 +50,10 @@ _kanten = [([(x / M, y / M) for x, y in s['p']], s['w'] / M, s['sw'] / M) for s 
 _R, _G = WB._abstand_band(_kanten, W, H)
 A = T.copy(); A[np.isin(A, (1, 2))] = 8                 # außerhalb der Bänder: Platz
 A2 = np.repeat(np.repeat(A, WB.S, 0), WB.S, 1)
-_pk = np.array(K['platz_korbfreunde']); _yy, _xx = np.mgrid[0:H * WB.S, 0:W * WB.S]; _xm = (_xx + .5) / WB.S * M; _ym = (_yy + .5) / WB.S * M
-A2[(_xm >= _pk[:, 0].min()) & (_xm <= _pk[:, 0].max()) & (_ym >= _pk[:, 1].min()) & (_ym <= _pk[:, 1].max()) & (A2 == 8)] = WB.PARKPLATZ      # Asphalt unter dem Viadukt
+_cf = (np.arange(W) + .5) * M
+for _pl in K.get('plaetze', []):                       # Plätze der Karte: Asphalt auf genau den Feldern des Platzes (Feldmitte im Rechteck, wie im Generator)
+    _pk = np.array(_pl['p']); _fm = np.outer((_cf >= _pk[:, 1].min()) & (_cf <= _pk[:, 1].max()), (_cf >= _pk[:, 0].min()) & (_cf <= _pk[:, 0].max())) & (T == 8)
+    A2[np.repeat(np.repeat(_fm, WB.S, 0), WB.S, 1)] = WB.PARKPLATZ
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
 BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
@@ -67,7 +69,7 @@ MARK = dict(l=ML, z=[])
 ORTE = []
 for o in K['orte']:
     o = dict(o)
-    o['k'] = 'Neu zum Testen' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
+    o['k'] = 'Neu zum Testen' if o.get('neu') else 'Getestet (Schritt 2)' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
     ORTE.append(o)
 START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
 def weg(von, nach):
@@ -141,7 +143,7 @@ GEL_BILD = dict(w=W, h=H, r=1, off=10000, q=100, png='data:image/png;base64,' + 
 PRUEF = dict(koerper=len(HAUS), **K.get('info', {}))
 D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
-         tuerme=[], plaetze=[['Platz der Korbfreunde', [[x / M, y / M] for x, y in K['platz_korbfreunde']]]], boden=BODEN, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 2 · Grundstufe: Gelände, Wasser, Kai, Bahn, Hauptstraßen</small>')

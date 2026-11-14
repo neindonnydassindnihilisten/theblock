@@ -39,7 +39,7 @@ L['bahn'] = dict(
   gueterbahnhof=dict(n='Güterbahnhof', p=[[1690,1062],[1800,1050],[2000,970],[2060,995],[1830,1100],[1690,1108]]),
   hafenbahn=dict(art='ebenerdig', p=[[0,1180],[230,1260],[290,1470],[330,1600],[360,1760]],
                  dazu='zweigt westlich der Karte ab; Gleise im Pflaster, quert Meile und Kaistraße ebenerdig'),
-  viadukt=dict(n='Bahnviadukt West', p=[[290,1075],[450,1075]], art='Damm als Stahlbrücke auf Stützen, darunter frei (lichte Höhe 4,5 m)', dazu='darunter der Platz der Korbfreunde (Entscheidung 14.11., 16:14: Straßenbahn statt Hochbahn, Korbfreunde unter die Eisenbahnbrücke)'),
+  viadukt=dict(n='Bahnviadukt West', p=[[290,1075],[450,1075]], art='Damm als Stahlbrücke auf Stützen, darunter frei (lichte Höhe 4,5 m)', dazu='Durchgang zwischen Brache und Nordvorstadt (der Platz der Korbfreunde liegt seit 14.11., 17:53 in den Wallanlagen: unter dem Viadukt passte kein Basketballfeld)'),
   werksgleis=dict(art='ebenerdig, stillgelegt', p=[[262,1300],[400,1300]], dazu='altes Anschlussgleis, endet zugemauert an der Werksmauer'),
   unterfuehrungen=[[350,1075],[700,1075],[1175,1075],[1640,1062],[2240,860]], unterfuehrung='eben, lichte Höhe 4,5 m')
 
@@ -105,6 +105,8 @@ L['hauptstrassen'] = [
   dict(n='Ostring', kl='schnell', p=[[2240,0],[2240,1985]], dazu='Schnellstraße am Ostrand, Anschluss an die anderen Stadtteile'),
   dict(n='Ostvorstadt Nord-Süd', kl='sammel', p=[[1950,1200],[1950,1985]], dazu=''),
 ]
+# Plätze mit eigener Fläche (der Generator legt sie eben und baut, was dazugehört). Basketballfeld 28 × 15 m, dazu 2 m Auslauf ringsum (32 × 19 m).
+L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1412.5],[1236,1412.5],[1236,1431.5],[1204,1431.5]], koerbe=[[1207.2,1422],[1232.8,1422]], viertel='Wallanlagen')]
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild
 L['orte'] = [
@@ -117,7 +119,7 @@ L['orte'] = [
   dict(n='Fischhafen', p=[465,1790], viertel='Hafen West', lab=[-70,8]),
   dict(n='Markt mit Rathaus', p=[1150,1700], viertel='Altstadt'),
   dict(n='Wache', p=[980,1180], viertel='Bahnhofsviertel'),
-  dict(n='Platz der Korbfreunde', p=[400,1078], viertel='Bahngelände', dazu='Basketballkorb unter dem Bahnviadukt, fester Stamm von etwa 10', lab=[9,8]),
+  dict(n='Platz der Korbfreunde', p=[1220,1422], viertel='Wallanlagen', dazu='Basketballplatz mitten in den Wallanlagen zwischen Nordtor und Bahnhof, fester Stamm von etwa 10 (Wunsch 14.11., 17:53: „in die Nähe von einem Park, oder als Zentrum von einem Park“)', lab=[9,8]),
   dict(n='Hochbunker', p=[150,1200], viertel='Brache'),
   dict(n='Festplatz', p=[160,1390], viertel='Brache'),
   dict(n='Fähre', p=[1300,2045], viertel='Stadthafen'),
@@ -230,8 +232,12 @@ for a, b in (('Bahnhof', 'Tor des Werks'), ('Tor des Werks', 'Baumarkt')):
     if w is None: fehl.append('kein Weg %s → %s' % (a, b)); continue
     info.append('Weg %s → %s: %.0f m über die Hauptstraßen (Luftlinie %.0f m, Umweg × %.2f)' % (a, b, w, lu, w / lu))
     if w / lu > 1.5: fehl.append('Umweg %s → %s über × 1,5' % (a, b))
-_kv = L['bahn']['viadukt']['p']; _kf = ort('Platz der Korbfreunde')
-if not (_kv[0][0] <= _kf[0] <= _kv[1][0] and abs(_kf[1] - _kv[0][1]) < 15): fehl.append('Platz der Korbfreunde nicht unter dem Viadukt')
+for _pl in L['plaetze']:                                    # Plätze: ganz im eigenen Viertel, nicht auf einem Straßenband, Fläche fast eben
+    _m = maske(_pl['p'])
+    if (_m & ~VM[_pl['viertel']]).any(): fehl.append('Platz ragt aus seinem Viertel: ' + _pl['n'])
+    if (_m & SM).any(): fehl.append('Platz liegt auf einer Hauptstraße: ' + _pl['n'])
+    if Z[_m].max() - Z[_m].min() > 0.5: fehl.append('Platz zu schief: %s (%.2f m)' % (_pl['n'], Z[_m].max() - Z[_m].min()))
+    info.append('Platz %s: %.0f × %.0f m, Höhenunterschied im Gelände %.2f m' % (_pl['n'], _pl['p'][1][0] - _pl['p'][0][0], _pl['p'][2][1] - _pl['p'][1][1], Z[_m].max() - Z[_m].min()))
 ke = ort('Kesselhaus'); info.append('Kesselhaus von der Kartenmitte %.0f m' % math.dist(ke, (GROESSE / 2, GROESSE / 2)))
 for o in L['orte']:
     fi, fj = min(N - 1, int(o['p'][0] / FELD)), min(N - 1, int(o['p'][1] / FELD))

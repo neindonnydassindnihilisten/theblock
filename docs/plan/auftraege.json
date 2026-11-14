@@ -9917,8 +9917,76 @@
     {
      "nr": 5,
      "text": "Projektinhaber testet im Spiel",
-     "status": "offen",
-     "fehlt": "Rückmeldung des Projektinhabers"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schritt 2 sieht sauber aus"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1753",
+   "zeit": "2026-11-14 17:53",
+   "system": "generator",
+   "wortlaut": "Es sieht glaube ich alles sauber aus, nur der Platz für die Korbfreunde ist nicht optimal, da passt kein Basketballplatz drunter. Mach den einfach irgendwo in die Nähe von einem Park, oder als Zentrum von einem Park",
+   "bezug": "Test Schritt 2 im Spiel",
+   "vorab": {
+    "f1": "Gemessen an hoehe.npy/karte.json: Wallanlagen Nord (1220,1422) 32 × 19 m nur Wiese, Gelände 4,56–4,79 m; Volkspark zu schmal (Magistrale mittendurch), Wallanlagen Nordwest liegt auf Straße.",
+    "f2": "Annahme: Wallanlagen zählen als Park (Grünring); Platz eben auf Mittelwert, Rand auf 6 m angeglichen – gemessen: Platz 4,675 m überall, Prüfung A und Sturzkarte ohne Befund.",
+    "f3": "Gemeldeter Wunsch, keine Fehlerursache; Platz als Daten in der Lage statt fest im Generator (eine Quelle).",
+    "f4": "Selbstprüfung lage.py (Platz im Viertel, nicht auf Straße, unter 0,5 m schief); pruef.py; Sturzkarte H; Ladetest.",
+    "f5": "Bild oben und Schulter; Sprungpunkt ‚Test: Platz der Korbfreunde (Wallanlagen)‘ als einziger in ‚Neu zum Testen‘.",
+    "f6": "Nur der Platz. Viadukt bleibt, Rest unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antwort festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Platz der Korbfreunde in die Wallanlagen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Platz der Korbfreunde in den Park, eben, mit Körben, Sprungpunkt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/lage.py",
+       "erwartet": [
+        "Platz Platz der Korbfreunde: 32 × 19 m",
+        "Selbstprüfung: ohne Fehler"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte.json",
+       "enthaelt": [
+        "Test: Platz der Korbfreunde (Wallanlagen)"
+       ]
+      }
+     ]
     }
    ]
   }

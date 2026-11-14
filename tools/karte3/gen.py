@@ -170,11 +170,18 @@ for t in np.arange(v0 + 6, v1 - 3, 16.0):
         x, y = px - uy * o, py + ux * o; i, j = int(x / M), int(y / M)
         if sbmin[j, i] < 1.0: continue
         koerper('Stütze Viadukt', 'stuetze', [[x - .6, y - .6], [x + .6, y - .6], [x + .6, y + .6], [x - .6, y + .6]], Z[j, i] - .4, gl(t) - 1.0, 1); STUETZ_N += 1
-# Platz der Korbfreunde unter dem Viadukt: Asphaltfläche (Code 20 in der Bodenkarte) und zwei Körbe
-KORB = [[385, 1069], [440, 1081]]; PLATZ = [[380, 1067], [445, 1067], [445, 1083], [380, 1083]]
-PLATZ_M = flaeche(PLATZ) & (T != 1) & (T != 2); T[PLATZ_M] = 8
-for x, y in ([386, 1075], [439, 1075]):
-    i, j = int(x / M), int(y / M); koerper('Basketballkorb', 'stuetze', [[x - .15, y - .15], [x + .15, y - .15], [x + .15, y + .15], [x - .15, y + .15]], Z[j, i] - .2, Z[j, i] + 3.05, 1)
+# Plätze aus der Lage (seit 14.11., 17:53: Platz der Korbfreunde in den Wallanlagen): Fläche eben auf die mittlere Höhe, ringsum auf 6 m angeglichen;
+# Belag Asphalt (Code 20 in der Bodenkarte), beim Basketballplatz zwei Körbe (Mast 3,05 m)
+PLAETZE = []
+for pl in L.get('plaetze', []):
+    m = flaeche(pl['p']) & ~np.isin(T, (1, 2, 4)); z0 = float(Z[m].mean())
+    x0, y0 = np.min(pl['p'], 0); x1, y1 = np.max(pl['p'], 0)
+    rand = np.hypot(np.maximum(np.maximum(x0 - X, X - x1), 0), np.maximum(np.maximum(y0 - Y, Y - y1), 0))       # Abstand zum Rechteck (0 innen)
+    nah = (rand <= 6) & ~np.isin(T, (1, 2, 4, 5)); f = np.clip(rand[nah] / 6, 0, 1)
+    Z[nah] = z0 + (Z[nah] - z0) * f; T[m] = 8
+    for x, y in pl.get('koerbe', []):
+        koerper('Basketballkorb', 'stuetze', [[x - .15, y - .15], [x + .15, y - .15], [x + .15, y + .15], [x - .15, y + .15]], z0 - .2, z0 + 3.05, 1)
+    PLAETZE.append(dict(n=pl['n'], art=pl['art'], p=pl['p'], z=round(z0, 2)))
 # Bahnhof: Empfangsgebäude zwischen Damm und Bahnparallele
 koerper('Bahnhof', 'bahnhof', [[955, 1081], [1150, 1081], [1150, 1096], [955, 1096]], boden_unter([[955, 1081], [1150, 1081], [1150, 1096], [955, 1096]]) - .4, 0, 1, 'grau', stock=3)
 _b = KOERPER[-1]; _b['oben'] = round(_b['unten'] + .4 + 11.0, 2); T[flaeche(_b['p'])] = 5
@@ -223,13 +230,14 @@ for u in L['ufer']:
 def blick(dx, dy): return round(math.atan2(dx, -dy), 3)          # wie im Motor: 0 = nach Norden (−y)
 ORTE = [dict(n='Bahnhofsvorplatz (Start)', x=1075.0, z=1140.0, blick=blick(0, 1))]
 TEST = [('Test: Kai Stadthafen (Kaimauer 2,5 m)', 1300, 2032, 0, 1, 0), ('Test: Hafenbecken Fischhafen', 465, 1782, 0, 1, 0),
-        ('Test: Unterführung Magistrale (lichte Höhe)', 1175, 1125, 0, -1, 1), ('Test: Bahnviadukt mit Platz der Korbfreunde', 412, 1100, 0, -1, 1),
+        ('Test: Unterführung Magistrale (lichte Höhe)', 1175, 1125, 0, -1, 1), ('Test: Bahnviadukt West', 412, 1100, 0, -1, 1), ('Test: Platz der Korbfreunde (Wallanlagen)', 1220, 1442, 0, -1, 0),
         ('Test: Altstadt-Südhang (Gasse zum Markt)', 1150, 1978, 0, -1, 0), ('Test: Teich mit Wehr', 1665, 1872, -1.7, -1, 0),
         ('Test: Teichgrabenbrücke (Kaistraße)', 1560, 1985, 1, 0, 0), ('Test: Ufer Ost (Böschung)', 1900, 2022, 0, 1, 0),
         ('Test: Blick von der Platte', 1175, 545, 0, 1, 0), ('Test: Wallring am Teich', 1715, 1600, 0, 1, 0),
         ('Test: Bahnhof von der Bahnparallele', 1060, 1120, 0, -1, 0)]
+NEU = {'Test: Platz der Korbfreunde (Wallanlagen)'}          # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
 for n, x, y, dx, dy, unten in TEST:
-    o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1)
+    o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
     if unten: o['unten'] = 1
     ORTE.append(o)
 for o in L['orte']:
@@ -256,7 +264,7 @@ def rle(a):
     return out
 Z[WASSER] = SP[WASSER] - GRUND
 K = dict(name='Karte 3 – Grundstufe (Schritt 2)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
-         orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), platz_korbfreunde=PLATZ, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
+         orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), plaetze=PLAETZE, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
          info=dict(gelaender_ufermauer=GEL_N, damm_stuecke=DAMM_N, bahnbruecken_stuecke=BRUECKE_N, viadukt_stuetzen=STUETZ_N, boeschung_felder=int(BOESCH.sum()), bruchkanten=int(((BR & 1) > 0).sum() + ((BR & 2) > 0).sum())))
 json.dump(K, open('art/karte3/karte.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 np.save('art/karte3/hoehe.npy', Z.astype(np.float32)); np.save('art/karte3/bruch.npy', BR); np.save('art/karte3/spiegel.npy', SP.astype(np.float32))

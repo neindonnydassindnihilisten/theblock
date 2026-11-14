@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
     }
     const orte = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]));
     for (const [i, n, k] of orte) {
-      if (k !== 'Neu zum Testen') continue;
+      if (!n.startsWith('Test: ')) continue;                 // alle Teststellen, auch die schon getesteten (Vergleich)
       for (const m of [1, 0]) {
         await p.evaluate(([i, m]) => { __sprung(i); __sicht(m); if (m === 0) { __kam.hoehe = 90 } }, [i, m]); await p.waitForTimeout(1500);
         await p.screenshot({ path: `k3_${String(i).padStart(2, '0')}_${m ? 'schulter' : 'oben'}.png` });

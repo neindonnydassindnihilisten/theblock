@@ -353,7 +353,7 @@
     ]
    ],
    "art": "Damm als Stahlbrücke auf Stützen, darunter frei (lichte Höhe 4,5 m)",
-   "dazu": "darunter der Platz der Korbfreunde (Entscheidung 14.11., 16:14: Straßenbahn statt Hochbahn, Korbfreunde unter die Eisenbahnbrücke)"
+   "dazu": "Durchgang zwischen Brache und Nordvorstadt (der Platz der Korbfreunde liegt seit 14.11., 17:53 in den Wallanlagen: unter dem Viadukt passte kein Basketballfeld)"
   },
   "werksgleis": {
    "art": "ebenerdig, stillgelegt",
@@ -1485,6 +1485,41 @@
    "dazu": ""
   }
  ],
+ "plaetze": [
+  {
+   "n": "Platz der Korbfreunde",
+   "art": "basketball",
+   "p": [
+    [
+     1204,
+     1412.5
+    ],
+    [
+     1236,
+     1412.5
+    ],
+    [
+     1236,
+     1431.5
+    ],
+    [
+     1204,
+     1431.5
+    ]
+   ],
+   "koerbe": [
+    [
+     1207.2,
+     1422
+    ],
+    [
+     1232.8,
+     1422
+    ]
+   ],
+   "viertel": "Wallanlagen"
+  }
+ ],
  "bruecken": [
   {
    "n": "Teichgrabenbrücke",
@@ -1589,11 +1624,11 @@
   {
    "n": "Platz der Korbfreunde",
    "p": [
-    400,
-    1078
+    1220,
+    1422
    ],
-   "viertel": "Bahngelände",
-   "dazu": "Basketballkorb unter dem Bahnviadukt, fester Stamm von etwa 10",
+   "viertel": "Wallanlagen",
+   "dazu": "Basketballplatz mitten in den Wallanlagen zwischen Nordtor und Bahnhof, fester Stamm von etwa 10 (Wunsch 14.11., 17:53: „in die Nähe von einem Park, oder als Zentrum von einem Park“)",
    "lab": [
     9,
     8
@@ -1695,6 +1730,7 @@
    "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 16 ha · Werk 6 ha · Brache 22 ha · Bahnhofsviertel 25 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 52 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
    "Weg Bahnhof → Tor des Werks: 603 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.47)",
    "Weg Tor des Werks → Baumarkt: 1470 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.22)",
+   "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.23 m",
    "Kesselhaus von der Kartenmitte 620 m",
    "Ränder: Süd Strom · Ost Ostring (Schnellstraße) · Nord Feldrand · West Hafen, Brache, Kleingärten, Felder; nach Westen offen: Meile und Hafenstraße als Landstraßen, die Fernbahn"
   ],
