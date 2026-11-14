@@ -1170,3 +1170,8 @@ Wortlaut (03:12): „Einverstanden, los gehts“
 - Karte mit Feld „ebenen“ (152 Höfe, 89 % der Hoffläche, 224 Terrassen); Welt mit Hofkanten, Stützmauern, 63 Hoframpen, 48 Treppen (Rohform); 210 Kreuzungen ausgeglichen. Karte sonst unverändert (Kartenvergleich).
 - Sturzkarte: B 272 → 88, F 4.445 → 3.161, G 1.091 → 229; neue Zeile J für gebaute Kanten. Sammellauf ohne Fehler, Autoläufe kommen an (nach Korrektur des Testwegs).
 - Offen aus B1: Hanghäuser als Daten, Türrichtung, Brückenenden, Plätze, richtige Treppen. Einzelheiten: `bauzettel-generator.md` Abschnitt 11.
+
+## 14.11.2026, 10:02 – B1 erster Teil: Fehlschlag, Beschwerde des Projektinhabers
+Wortlaut (10:01): „Boah, ich habs Gefühl wir haben die komplette Map zerfickt. … mitten im Nirgendwo sind plötzlich Kanten und unterschiedlich Hohe stellen, wir haben jeglichen Realismus verloren. Was geht denn ab?“
+- Ursache (F37): Ebenen-Grenzen an Höhenlinien; „Hof“ ist das ganze Freigelände (größte Fläche 8,3 ha), nicht der Hinterhof; Bildrunde ausgelassen.
+- Vorschlag Claude: Rückbau der Ebenen (Karte und Welt auf den Stand vor B1), Ausgleich der Kreuzungen und Korrektur des Testwegs behalten. Wartet auf Okay.

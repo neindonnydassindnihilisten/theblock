@@ -9103,6 +9103,27 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1001",
+   "zeit": "2026-11-14 10:01",
+   "wortlaut": "Boah, ich habs Gefühl wir haben die komplette Map zerfickt. Ich verstehe überhaupt nicht warum alles jetzt voller scheinbar willkürlichen ebenen ist, mitten im Nirgendwo sind plötzlich Kanten und unterschiedlich Hohe stellen, wir haben jeglichen Realismus verloren. Was geht denn ab? · Nachtrag 10:02: Das hast du dir als \"kletterbare\" \"Mauern\" gedacht? Dass man einfach an irgendwelchen Grenzen Höhenunteschiede macht?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache klären und ehrlich sagen; Fehler in die Fehlerliste; Rückbau vorschlagen (nicht ohne Okay)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F37"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

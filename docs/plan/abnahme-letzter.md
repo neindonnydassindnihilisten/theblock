@@ -1,15 +1,12 @@
-# Abnahme-Bericht 2026-11-14-0312 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1001 (14.11.2026)
 
-Auftrag im Wortlaut: „Einverstanden, los gehts"
+Auftrag im Wortlaut: „Boah, ich habs Gefühl wir haben die komplette Map zerfickt. Ich verstehe überhaupt nicht warum alles jetzt voller scheinbar willkürlichen ebenen ist, mitten im Nirgendwo sind plötzlich Kanten und unterschiedlich Hohe stellen, wir haben jeglichen Realismus verloren. Was geht denn ab? · Nachtrag 10:02: Das hast du dir als "kletterbare" "Mauern" gedacht? Dass man einfach an irgendwelchen Grenzen Höhenunteschiede macht?"
 
-**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Entscheidung festhalten: Grundstücke auf Ebenen, Straßen gleiten; Okay für B1 | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 2 | B1 bauen: Ebenen für Höfe, Plätze, Häuser; Kreuzungen eben; Hanghäuser H3; Stufen mit Bauwerk-Art; Karte und Welt neu erzeugt | ◐ teilweise | Hanghäuser nach H3 als Daten je Haus, Türrichtung an 7 Läden, Brückenenden (C), Plätze auf Ebenen, Treppen als richtige Treppen – zweiter Teil von B1 |
-| 3 | B1 messen: Ebenen-Prüfung, Sturzkarte, Kartenvergleich, Sammellauf – vorher und nachher | ✔ erfüllt | docs/plan/bauzettel-generator.md vorhanden und belegt |
-| 4 | Sprungpunkte „Test: …“ für B1 und Lieferung der Spieldatei | ✔ erfüllt | tools/welt_bau.py vorhanden und belegt; tools/welt_bau.py vorhanden und belegt |
+| 1 | Ursache klären und ehrlich sagen; Fehler in die Fehlerliste; Rückbau vorschlagen (nicht ohne Okay) | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,6 +19,6 @@ Auftrag im Wortlaut: „Einverstanden, los gehts"
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 03:13, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1001 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
