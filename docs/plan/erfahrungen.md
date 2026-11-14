@@ -242,7 +242,7 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 | Abschnitt | Durchgegangen | Fällig vor |
 |---|---|---|
 | 1 Leitideen | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | allem Weiteren – am besten zuerst |
-| 2 Körper und Fortbewegung | offen | Fundament des Motors |
+| 2 Körper und Fortbewegung | **14.11., 02:45 – erledigt**, Ergebnis `bewegung.md` 8 und 10 (Leben offen bis Kampf und Körper) | Fundament des Motors |
 | 3 Autos und Fahren | offen | Fahren fertig bauen |
 | 4 Verkehr, Taxi, Bus, Bahn | offen | Verkehr nahe Stufe, Aufträge je Auto |
 | 5 Polizei und Fahndung | offen | Wahrnehmung, Zeugen, Polizei |

@@ -8794,6 +8794,41 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0245",
+   "zeit": "2026-11-14 02:45",
+   "wortlaut": "1. Wenn wir realistische Maße haben, ist 1.8m nicht ziemlich hoch für ne normale Person? Aber ist eigentlich auch nicht so deep. 2.  Knopf für hinablassen, gehen heißt entspannt runterfallen lassen und rennen heißt springen. 3. Passt 4. Knackig 5. passt alles, weiß aber nicht was du damit meinst: Leben in 6 Stufen: offen bis Kampf und Körper. 6. Erst Bauzettel B, die Stadt muss mal stehen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen zur Bewegungsregel festhalten (Grenze begrenzt, hinab mit Knopf, Fallen, knackig, Abschnitt 2, Reihenfolge)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Knopf für hinablassen",
+        "Erst Bauzettel B"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bewegung.md",
+       "enthaelt": [
+        "## 10. Entschieden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist",
+     "status": "erfüllt",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }

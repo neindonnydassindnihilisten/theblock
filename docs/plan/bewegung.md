@@ -86,7 +86,7 @@ Die Liste ist eine Tabelle neben `PREIS` (R15), keine Sonderfälle im Code.
 |---|---|---|---|---|
 | fit | 2,8 m | 3,2 m | schnell | ja |
 | normal | 2,3 m | 2,7 m | normal | ja |
-| ungesund oder schwer (begrenzt) | 1,8 m | 2,0 m | langsam, laut | nur bis 1,0 m |
+| ungesund oder schwer (begrenzt) | 1,5 m | 1,7 m | langsam, laut | nur bis 1,0 m |
 | mit Last (Beute) | eine Stufe schlechter | | | |
 
 - Die Werte kommen aus San Andreas: Dort fällt mit jeder Fett- oder Muskelstufe eine Kugelreihe weg, je etwa 0,5 m.
@@ -228,3 +228,11 @@ Das alte Spiel hatte diese Regeln für Körper und Fortbewegung. Mein Vorschlag 
 - **A4:** Die Kaihöhe 1,77 m ist zum Boden unter dem Wasser gemessen. Zur Wasserfläche ist sie kleiner. Zu messen mit dem Spiegel der Gewässer, vor Bauzettel B.
 - **A5:** Ins Wasser fallen macht keinen Schaden. So aus GTA in Erinnerung; im Quelltext **nicht gelesen**. Vor dem Bau nachlesen.
 - **A6:** Die Grenzen in 3.3 für normale und schwere Figuren sind aus den SA-Kugelreihen abgeleitet, nicht aus einer SA-Zahl. Die Umrechnung von Fett und Muskel steht in einer nicht offengelegten Funktion.
+
+## 10. Entschieden (14.11.2026, 02:45)
+- **Grenzen:** fit und normal wie in 3.3; „begrenzt“ für Ungesunde und Schwere jetzt **1,5 m aus dem Stand, 1,7 m aus dem Sprung** (vorher 1,8 / 2,0; Frage des Projektinhabers „ist 1.8m nicht ziemlich hoch“). Startwerte, nachjustierbar.
+- **Hinab:** eigener Knopf zum Hinablassen; gehen über die Kante = entspannt hinunterfallen lassen (ohne Absprung); rennen = springen.
+- **Fallen:** wie 3.4.
+- **Sprung:** knackig wie San Andreas.
+- **Abschnitt 8:** alles wie vorgeschlagen; Leben bleibt offen bis Kampf und Körper.
+- **Reihenfolge:** erst Bauzettel B (Generator), dann Stufe 1.

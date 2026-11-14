@@ -1137,3 +1137,12 @@ Wortlaut (02:24): „NPCs sollen auch klettern können, aber nur fitte. Ungesund
 ## 14.11.2026, 02:28 – Verfolger behindern
 Wortlaut (02:28) auf die Frage, ob man Verfolger selbst beeinflussen kann (Container vor den Durchgang schieben, Leiter umtreten): „Ja, super Idee, da kann man sich viel cooles einfallen lassen“
 - **Verfolger behindern** kommt in den Entwurf der Bewegungsregel: Dinge in der Welt, die Kletter- und Laufwege öffnen oder schließen. Der Entwurf sieht dafür die Grundlage vor (Wege, die sich zur Laufzeit ändern); die einzelnen Einfälle werden gesammelt (`ideen.md`) und je zum Okay vorgelegt.
+
+## 14.11.2026, 02:45 – Bewegungsregel: sechs Antworten
+Wortlaut (02:45): „1. Wenn wir realistische Maße haben, ist 1.8m nicht ziemlich hoch für ne normale Person? Aber ist eigentlich auch nicht so deep. 2. Knopf für hinablassen, gehen heißt entspannt runterfallen lassen und rennen heißt springen. 3. Passt 4. Knackig 5. passt alles, weiß aber nicht was du damit meinst: Leben in 6 Stufen: offen bis Kampf und Körper. 6. Erst Bauzettel B, die Stadt muss mal stehen.“
+- **Grenze „begrenzt“:** 1,8 m aus dem Stand ist für Ungesunde und Schwere zu hoch (eine solche Person kommt mit Mühe über eine Brust- bis Kinnhohe Mauer). Startwert jetzt **1,5 m aus dem Stand, 1,7 m aus dem Sprung**; nachjustierbar, „nicht so deep“.
+- **Hinab:** eigener **Knopf für hinablassen**; **gehen** über die Kante heißt entspannt hinunterfallen lassen (ohne Absprung); **rennen** heißt springen.
+- **Fallen:** passt (Schaden ab 4 m, Umfallen ab 10 m, Wasser ohne Schaden – Wasser noch im Quelltext nachlesen).
+- **Sprung:** knackig wie San Andreas (Schwerkraft etwa 20 m/s², Scheitel etwa 0,9 m).
+- **Abschnitt 2 der Erfahrungen:** Sprint, Bank, Schwimmen, Beute, gestrichene Kippe – bleiben wie vorgeschlagen. „Leben in 6 Stufen“ erklärt (in der Antwort auf diese Nachricht), bleibt offen bis zum Entwurf Kampf und Körper.
+- **Reihenfolge:** **Erst Bauzettel B (Generator)**, „die Stadt muss mal stehen“; danach Stufe 1 der Bewegungsregel.
