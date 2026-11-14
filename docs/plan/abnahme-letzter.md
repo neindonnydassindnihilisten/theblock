@@ -1,12 +1,13 @@
-# Abnahme-Bericht 2026-11-14-1045 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1049 (14.11.2026)
 
-Auftrag im Wortlaut: „Ich bin langsam einfach etwas ernüchtert davon, dass ich mich mittlerweile drauf verlassen kann dass du bei fast jeder Aufgabe nicht gründlich arbeitest und Dinge überspringst. Fast jedes Mal wenn ich nachgehen ob was komisch ist, sagst du :“oh, ja. Da hast du recht, da hab ich wieder nur geschätzt oder nur vermutet, nicht richtig gelesen“, obwohl wir uns die ganzen failsafes,  Checks und Regeln aufgebaut haben.."
+Auftrag im Wortlaut: „Mach. Ich will heute einfach endlich mal mit der Map als erste Version fertig werden, da sitzen wir schon viel zu lange dran.."
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Ehrliche Antwort, warum die Regeln nicht greifen, und Vorschlag, was strukturell hilft | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Arbeitsweise: kleine Schritte mit Bild, zweiter Prüfer, Pflichtfragen im Startbefehl, keine großen Entscheidungen nachts | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; tools/start.py vorhanden und belegt; tools/regelcheck.py vorhanden und belegt |
+| 2 | Ein Bauzettel für den Weg zur Karte V1 (Schicht 1 flach, Schicht 2 Details, Welt liest nur), mit Skizze, vom zweiten Prüfer durchgesehen, zum Okay | ✔ erfüllt | docs/plan/bauzettel-zwei-schichten.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +20,6 @@ Auftrag im Wortlaut: „Ich bin langsam einfach etwas ernüchtert davon, dass ic
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1045 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 10:50, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

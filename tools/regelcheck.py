@@ -13,6 +13,9 @@ def start():
     if not os.path.exists('docs/plan/start.json'): print('FEHLER: tools/start.py %s nicht gelaufen' % sy); return False
     S = json.load(open('docs/plan/start.json'))
     if S.get('system') != sy or S.get('zeit', '') < A['zeit']: print('FEHLER: kein Start für System „%s“ nach %s (letzter Start: %s %s)' % (sy, A['zeit'], S.get('system'), S.get('zeit'))); return False
+    if A['zeit'] >= '2026-11-14 10:49':                                         # Arbeitsweise 14.11., 10:49: sechs Pflichtfragen schriftlich beantwortet (Feld „vorab“)
+        v = A.get('vorab') or {}; fehlt = [k for k in ('f1', 'f2', 'f3', 'f4', 'f5', 'f6') if len(str(v.get(k, '')).strip()) < 40]
+        if fehlt: print('FEHLER: Auftrag %s – Pflichtfragen nicht (ausreichend) beantwortet: %s' % (A['id'], ', '.join(fehlt))); return False
     r = subprocess.run([sys.executable, 'tools/quellencheck.py', sy], capture_output=True, text=True)
     if r.returncode: print('FEHLER: Quellen-Check „%s“ nicht bestanden' % sy); return False
     print('ok – Start für „%s“ um %s, Quellen-Check bestanden' % (sy, S['zeit'])); return True

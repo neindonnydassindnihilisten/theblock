@@ -9261,6 +9261,66 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1049",
+   "zeit": "2026-11-14 10:49",
+   "system": "generator",
+   "wortlaut": "Mach. Ich will heute einfach endlich mal mit der Map als erste Version fertig werden, da sitzen wir schon viel zu lange dran..",
+   "vorab": {
+    "f1": "Karte block.json gemessen 10:52: Feldarten (Wiese 228.229, Wasser 103.792, Fahrbahn 69.567, Hof 68.164, Haus 57.440, Gehweg 53.309, Sand 8.406, Brücke 917 Felder); Gelände-Raster nur alle 4 Felder (12 m), in dm; 155 Blöcke zwischen Straße/Gehweg/Wasser, davon 144 mit Häusern (Median 4.522 m², 7 Häuser je Block); die größte Hof-Fläche (8,3 ha) liegt ganz in einem einzigen Block von 32 ha; Häuser kennen Eingang, Front, Tiefe, Straßenkante; keine Grundstücke je Haus, nur 6 kaufbare.",
+    "f2": "Annahmen: (a) Grundstücke lassen sich je Block aus den Häusern ableiten (Teilung des Blocks nach nächstem Haus) – geprüft: jedes Haus liegt in einem Block (0 außerhalb), 11 Blöcke ohne Haus; Form der Teilung im Bild prüfen. (b) Flacheres Gelände ändert das Straßen-Gerüst nicht – nicht geprüft, Probe mit Kartenvergleich. (c) Die Welt-Schichten tun bei flachem Gelände fast nichts mehr – nicht geprüft, je Schicht messen. (d) Heute fertig wird nur „Stadt steht“ (Gelände, Grundstücke, Grenzen), nicht Grün, Straßenleben, Licht, Kesselhaus, Autos – dem Projektinhaber so sagen.",
+    "f3": "Ursache, nicht Stelle: U1 Gefälle (69–100 % der Fundstellen am Hang) und U2 Höhe an zwei Orten (ursachen.md). Schicht 1 setzt das Gelände im Generator; Schicht 2 erzeugt Details als Daten; die Welt-Schichten werden gemessen und abgebaut statt erweitert. F37 (Stufen an Höhenlinien) vermeiden: Grenzen nur an Grundstücks-, Block- und Straßenkanten.",
+    "f4": "Werkzeuge stehen: Sturzkarte, Wege, Bauprüfung, Maßvergleich, Kartenvergleich, Kantenhöhen, Ebenen-Prüfung, Autoläufe. Neu vor dem Bau: Zähler je Welt-Schicht (wie viele Felder sie ändert) und Prüfung der Grundstücke (jedes Haus genau ein Grundstück, jede Tür zur Straße erreichbar). Ausgangswerte: Sturzkarte nach Rückbau (A 1, B 19 Stellen, C 7, E 31, F 278, G 49, I 7).",
+    "f5": "Je Schritt sechs Bilder aus Sicht der Figur, vorher und nachher nebeneinander, beschriftet (Hafen, Meile, Kanal, Bahnhof, Hang, Platte); Schicht 2 zuerst im Hafen. Der Projektinhaber sieht sie nach jedem Schritt, vor dem nächsten.",
+    "f6": "Kleinster Schritt: Gelände flach als Probe in einer Kopie, nur Bilder und Zahlen – die Arbeitskarte bleibt unberührt. Nicht angefasst: Lage, Viertel, Straßen-Gerüst, Häuser, Läden, Ladenfronten, Entwickler-Menü, Bewegungsregel."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Arbeitsweise: kleine Schritte mit Bild, zweiter Prüfer, Pflichtfragen im Startbefehl, keine großen Entscheidungen nachts",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Arbeitsweise ab 14.11., 10:49"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/start.py",
+       "enthaelt": [
+        "PFLICHTFRAGEN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/regelcheck.py",
+       "enthaelt": [
+        "vorab"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ein Bauzettel für den Weg zur Karte V1 (Schicht 1 flach, Schicht 2 Details, Welt liest nur), mit Skizze, vom zweiten Prüfer durchgesehen, zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-zwei-schichten.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

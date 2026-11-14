@@ -9,6 +9,15 @@
 import sys, os, re, json, time, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 
+PFLICHTFRAGEN = [   # verdichtet aus F1–F37; jede Antwort mit Beleg (Zahl, Datei, Bild), nicht „ja“
+    ('f1', 'Welche Daten benutzt der Schritt, und was bedeuten sie wirklich? Zahlen aus den Daten (Größe, Anzahl, Zusammenhang) – nicht aus dem Namen schließen (F17, F35, F37).'),
+    ('f2', 'Welche Annahmen stecken drin, auch die selbstverständlichen? Je Annahme: wie geprüft, Ergebnis (F35, F36, F37).'),
+    ('f3', 'Ist das die Ursache oder eine Stelle? Gab es denselben Grund schon einmal (ursachen.md, Fehlerliste)? Gehört es in den Generator statt in die Welt (U2)?'),
+    ('f4', 'Womit wird gemessen, und steht das Werkzeug vor dem Bau? Ausgangswert (F27, F30, F32).'),
+    ('f5', 'Welches Bild aus Sicht der Figur zeigt das Ergebnis, vorher und nachher? Wann sieht es der Projektinhaber (F33, F37)?'),
+    ('f6', 'Was ist der kleinste Schritt, nach dem der Projektinhaber einschreiten kann? Was wird nicht angefasst?'),
+]
+
 def main():
     arg = [a for a in sys.argv[1:] if not a.startswith('-')]
     if not arg: print('Aufruf: python3 tools/start.py <system> [auftrag-id]'); sys.exit(2)
@@ -30,6 +39,8 @@ def main():
     pr = [e for e in q['eintraege'] if system in e.get('systeme', []) and re.match(r'R\d', e['id']) and e.get('status') == 'offen']
     if pr: print('  offene R-Prinzipien für „%s“:' % system); [print('   ', e['id'], e['inhalt'][:100]) for e in pr]
     print('GTA-Originaldaten auf dem Rechner (nur lesen): $HOME/mnt/Files--data (San Andreas), Files--1350288941_data (Vice City), Files--1379268102_standartnaya_papka_data (GTA 3); Quelltexte /home/claude/quellen/re3 und /sa – Werte dort nachsehen, bevor eine Zahl gesetzt wird.')
+    print('\nPFLICHTFRAGEN (Arbeitsweise 14.11., 10:49) – schriftlich in auftraege.json, Feld „vorab“, Schlüssel f1 … f6:')
+    for k, q in PFLICHTFRAGEN: print('  %s  %s' % (k, q))
     print('\nVor dem Bau: Annahmen jedes Punkts aufschreiben und an den Daten prüfen; Ausgangswerte messen; Bauzettel mit „## Quellen“ und „## Annahmen“ zum Okay.')
     json.dump(dict(system=system, zeit=time.strftime('%Y-%m-%d %H:%M'), auftrag=auftrag, quellen_ok=ok), open('docs/plan/start.json', 'w'), ensure_ascii=False, indent=1)
     if not ok: print('\nQUELLEN-CHECK NICHT BESTANDEN – erst die Quellen in Ordnung bringen.'); sys.exit(1)
