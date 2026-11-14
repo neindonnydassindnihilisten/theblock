@@ -55,8 +55,8 @@ T = np.array(_t, np.uint8).reshape(H, W)
 import welt_gelaende as WG
 ROH = np.load(os.path.join(ORDNER, 'hoehe.npy')).astype(np.float32)
 Z, BRF, STUETZ, GELST = WG.formen(B, ROH, M); GW, GH, GR = W, H, 1
-Z = (np.round(Z * 10) / 10).astype(np.float32)   # so wie die Spieldatei die Höhe speichert (Dezimeter) – alle Rechnungen hier sehen denselben Boden wie der Motor
-SPIEGEL = GELST.pop('_spiegel')             # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
+Z = (np.round(Z * 100) / 100).astype(np.float32)   # so wie die Spieldatei die Höhe speichert (seit 14.11. Zentimeter; vorher Dezimeter – das gab auf jeder Straße mit Gefälle alle 3–6 m eine flache Stelle, am Ring Ost den Buckel) – alle Rechnungen hier sehen denselben Boden wie der Motor
+SPORT = GELST.pop('_sport'); WASSER4 = GELST.pop('_wasser'); SPIEGEL = GELST.pop('_spiegel')             # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
 SPIEGEL_RUNS = []                           # je Zeile zusammenhängende Wasserfelder gleicher Spiegelhöhe: [Spiegel in dm, Zeile, erstes Feld, letztes Feld]
 for _j in range(H):
     _r = SPIEGEL[_j]; _i = 0
@@ -71,6 +71,69 @@ def hoehe(x, z):
     u = min(max((x / M - GR / 2) / GR, 0), GW - 1.000001); v = min(max((z / M - GR / 2) / GR, 0), GH - 1.000001)
     i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = Z[j, i], Z[j, i + 1], Z[j + 1, i], Z[j + 1, i + 1]
     return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+
+# ---------- Ufer und Kanten (Bauzettel A, 14.11., Okay 00:18) ----------
+# 1. Brückenenden: Hinterfüllung nur bis zur Brückenkante (seit 23:22 reichte sie 3 m darüber hinaus und hob Wasserfelder als Sandblock an, Meldung 23:58).
+# 2. Aufgefüllte Wasserfelder (Boden über dem Spiegel) werden Land: Gehweg, begehbar, ohne Spiegel (vorher unsichtbare Wand, Meldung 00:08).
+# 3. Bruchkanten statt Mauerstücken („ziehe erstmal keine Wände an Kanten, lieber sauber lassen und richtig machen“, 00:08):
+#    a) Kai: befestigtes Land über dem Spiegel neben Wasser – senkrechte Kante, der Boden bleibt bis zur Kante eben.
+#    b) Steil: zwei Nachbarfelder (kein Wasser, nicht beide Wiese/Sand) mehr als 2 m auseinander – vorher eine 3-m-Stützmauer.
+#    c) Sportplatz: Rand über 0,35 m – vorher eine Mauer (Regel b, 13.11., 23:39).
+import welt_kanten as WK
+ENDEN = []
+for bf in BRF:
+    pts = bf['p']; hoch = bf['hoch']; bw = bf['hw']
+    for j in range(len(pts)):
+        if not hoch[j]: continue
+        for nb in (j - 1, j + 1):
+            if 0 <= nb < len(pts) and not hoch[nb] and ((nb == j - 1 and j + 1 < len(pts) and hoch[j + 1]) or (nb == j + 1 and j - 1 >= 0 and hoch[j - 1])):
+                ex, ez, ey = pts[j]; dx, dz = pts[nb][0] - ex, pts[nb][1] - ez; l = math.hypot(dx, dz) or 1
+                ENDEN.append(dict(e=(ex, ez, ey), u=(dx / l, dz / l), n=(-dz / l, dx / l), bw=bw, innen=pts[j - 1 if nb == j + 1 else j + 1]))
+HINTERFUELLT = 0; HF = np.zeros(Z.shape, bool)
+_vx = (np.arange(Z.shape[1]) + .5) * M; _vz = (np.arange(Z.shape[0]) + .5) * M; _VX, _VZ = np.meshgrid(_vx, _vz)
+for E in ENDEN:
+    (ex, ez, ey), (ux, uz), (nx, nz), bw = E['e'], E['u'], E['n'], E['bw']
+    a10 = hoehe(ex + ux * 10.5, ez + uz * 10.5)
+    s_ = (_VX - ex) * ux + (_VZ - ez) * uz; l_ = np.abs((_VX - ex) * nx + (_VZ - ez) * nz)
+    m_ = (s_ >= -4.5) & (s_ <= 10.5) & (l_ <= bw + M / 2)                 # Felder, die in die Brückenbreite ragen (Mitte bis 1,5 m außerhalb)
+    _di = max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez)); _gi = (E['innen'][2] - ey) / _di          # Steigung der Platte nach innen
+    ziel = np.where(s_ >= 0, ey + (a10 - ey) * np.clip(s_, 0, 10.5) / 10.5 - .1, ey + _gi * (-s_) - .3)            # unter der Platte: 30 cm unter ihrer Oberseite (in der Platte verborgen)
+    neu = m_ & (Z < ziel - .05); HINTERFUELLT += int(neu.sum()); Z[neu] = np.round(ziel[neu] * 100) / 100
+    HF |= neu
+TROCKEN = (T == 4) & ~np.isnan(SPIEGEL) & (Z > np.nan_to_num(SPIEGEL) + .3)          # aufgefüllt: Land
+T[TROCKEN] = 2; SPIEGEL[TROCKEN] = np.nan
+_tr = []; _flach = T.ravel()
+for _k in range(len(_flach)):
+    if _tr and _tr[-2] == _flach[_k]: _tr[-1] += 1
+    else: _tr += [int(_flach[_k]), 1]
+B['t'] = _tr                                                                          # die Welt bekommt die Felder mit den aufgefüllten Ufern (die Karte bleibt, wie sie ist)
+SPIEGEL_RUNS = []
+for _j in range(H):
+    _r = SPIEGEL[_j]; _i = 0
+    while _i < W:
+        if np.isnan(_r[_i]): _i += 1; continue
+        _k = _i
+        while _k + 1 < W and _r[_k + 1] == _r[_i]: _k += 1
+        SPIEGEL_RUNS += [int(round(float(_r[_i]) * 10)), _j, _i, _k]; _i = _k + 1
+NASS = ~np.isnan(SPIEGEL) & (Z < np.nan_to_num(SPIEGEL))                               # Wasser mit Grund unter dem Spiegel
+FEST_T = np.isin(T, (1, 2, 8, 9, 20)); NATUR = np.isin(T, (3, 14, 0))
+BRUCH = np.zeros((H, W), np.uint8); KANTEN = dict(kai=0, steil=0, sport=0, widerlager=0)
+for bit, (A_, B__) in ((1, (np.s_[:, :-1], np.s_[:, 1:])), (2, (np.s_[:-1, :], np.s_[1:, :]))):
+    za, zb = Z[A_], Z[B__]; na, nb_ = NASS[A_], NASS[B__]; d = np.abs(za - zb)
+    spa = np.nan_to_num(SPIEGEL[A_], nan=-99); spb = np.nan_to_num(SPIEGEL[B__], nan=-99)
+    kai = (na & ~nb_ & FEST_T[B__] & (zb > spa + .3)) | (nb_ & ~na & FEST_T[A_] & (za > spb + .3))
+    steil = ~na & ~nb_ & (d > 2.0) & ~(NATUR[A_] & NATUR[B__])
+    sport = (SPORT[A_] ^ SPORT[B__]) & ~na & ~nb_ & (d > .35)
+    wl = (HF[A_] ^ HF[B__]) & ~na & ~nb_ & (d > .6)                                   # d) Widerlager: Rand der Hinterfüllung über 0,6 m – Kante statt steiler Böschung
+    k_ = kai | steil | sport | wl; BRUCH[A_][k_] |= bit
+    KANTEN['kai'] += int(kai.sum()); KANTEN['steil'] += int((steil & ~kai).sum()); KANTEN['sport'] += int((sport & ~kai & ~steil).sum()); KANTEN['widerlager'] += int((wl & ~kai & ~steil & ~sport).sum())
+CB = WK.zellen(BRUCH)
+KANTEN.update(felder_trocken=int(TROCKEN.sum()), hinterfuellt=HINTERFUELLT, zellen=int(CB.sum()))
+WIDERLAGER = dict(enden=len(ENDEN), hinterfuellt=HINTERFUELLT)
+print('Ufer und Kanten:', json.dumps(KANTEN))
+def hoehe(x, z):
+    """Höhe in Metern an (x, z) – dieselbe Rechnung wie im Motor, mit Bruchkanten (tools/welt_kanten.py)."""
+    return float(WK.hoehe(Z, BRUCH, M, x, z, CB)[0])
 
 # ---------- Häuser ----------
 # Dachform (13.11., „Realistisch“): Die Karte kennt nur die Dachfarbe. Ziegeldächer (rot, braun, grau, gelb) und Blechdächer (karo) werden Sattel- oder Pultdächer,
@@ -108,6 +171,8 @@ for h in B['haus']:
     e = dict(p=P, z=round(z, 2), h=round(float(g['hoehe_m']), 2), u=round(unten, 2), s=int(g['stock']), a=ARTEN.index(h['art']), d=DAECHER.index(h.get('d') or 'flach'), nr=h['nr'])
     e.update(dachform(h, g, P)); HAUS.append(e)
 sockel, tief = np.array(sockel), np.array(tief)
+# Häuser am Hang (Bauzettel „Ufer und Kanten“, Punkt 7): versucht am 14.11. (Boden in den Hausfeldern auf den Fußboden abgegraben, Bruchkante zum Hang) und zurückgenommen –
+# die Hausfelder sind größer als die Häuser, zwischen Wand und Feldgrenze entstanden Gräben bis 1,5 m (Sturzkarte E 154 → 350). Gehört in den Generator (Bauzettel B: Häuser am Hang terrassieren).
 PRUEF = dict(haeuser=len(HAUS), sockel_median=round(float(np.median(sockel)), 2), sockel_max=round(float(sockel.max()), 2), sockel_ueber_3m=int((sockel > 3.0).sum()),
              boden_ueber_fussboden_max=round(float(tief.max()), 2), boden_ueber_fussboden_ueber_1m=int((tief > 1.0).sum()), fussboden_an_tuer=len(TUER_ANGEPASST))
 
@@ -185,76 +250,12 @@ for bf in BRF:
                 if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = sh
     n = bf['n'] + ((' (West)' if pts[len(pts) // 2][0] < W * M / 2 else ' (Ost)') if _namen[bf['n']] > 1 else '')
     BRUECKEN.append(dict(n=n, k=bf['kante'], hw=round(bw, 2), p=pts, h=[1 if q else 0 for q in hoch], hoch=int(sum(hoch)), _hm=hoch, _id=bf['kante']))
-# Widerlager (13.11., 22:43, Bestätigung 22:38): An jedem Plattenende ersetzen Flügelmauern in Richtung der Brücke die Raster-Stützmauern dort
-# (vorher: Treppe aus 3-m-Mauerblöcken auf dem Gehweg und Spalten an den Ecken, weil Brücke und Feldraster nicht parallel laufen). Dazu eine Stirnwand unter dem Plattenende.
-ENDEN = []
-for bf in BRF:
-    pts = bf['p']; hoch = bf['hoch']; bw = bf['hw']
-    for j in range(len(pts)):
-        if not hoch[j]: continue
-        for nb in (j - 1, j + 1):
-            if 0 <= nb < len(pts) and not hoch[nb] and ((nb == j - 1 and j + 1 < len(pts) and hoch[j + 1]) or (nb == j + 1 and j - 1 >= 0 and hoch[j - 1])):
-                ex, ez, ey = pts[j]; dx, dz = pts[nb][0] - ex, pts[nb][1] - ez; l = math.hypot(dx, dz) or 1
-                ENDEN.append(dict(e=(ex, ez, ey), u=(dx / l, dz / l), n=(-dz / l, dx / l), bw=bw, innen=pts[j - 1 if nb == j + 1 else j + 1]))
-# Hinterfüllung (gemeldet 13.11., 23:15, Bild Kaistraße West: Loch seitlich am Brückenanfang): Zwischen den Flügelmauern lag der Boden dort, wo Ufer- oder Wasserfelder
-# in den Bereich ragen, bis 6 m tiefer als die Platte – ein Graben, in den man hineinläuft. Ein echtes Widerlager ist hinterfüllt: Die Rasterpunkte von 3 m vor dem Plattenende
-# bis 10,5 m dahinter und quer bis eine Rasterweite (3 m) über die Flügelmauer hinaus liegen höchstens 10 cm unter der Linie von der Platte zur Straße dahinter
-# (unter der Platte: 30 cm unter ihrer Oberseite, damit der Boden nicht durch die Platte sticht).
-# (Raster 3 m: ein Punkt jenseits der Mauer muss mit, sonst schneidet das Dreieck zwischen zwei Rasterpunkten den Graben wieder auf.) Messung: pruef_welt_bau K7.
-HINTERFUELLT = 0
-_vx = (np.arange(Z.shape[1]) + .5) * M; _vz = (np.arange(Z.shape[0]) + .5) * M; _VX, _VZ = np.meshgrid(_vx, _vz)
-for E in ENDEN:
-    (ex, ez, ey), (ux, uz), (nx, nz), bw = E['e'], E['u'], E['n'], E['bw']
-    a10 = hoehe(ex + ux * 10.5, ez + uz * 10.5)
-    s_ = (_VX - ex) * ux + (_VZ - ez) * uz; l_ = np.abs((_VX - ex) * nx + (_VZ - ez) * nz)
-    m_ = (s_ >= -3.0) & (s_ <= 10.5 + M) & (l_ <= bw + M)
-    _di = max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez)); _gi = (E['innen'][2] - ey) / _di          # Steigung der Platte nach innen
-    ziel = np.where(s_ >= 0, ey + (a10 - ey) * np.clip(s_, 0, 10.5) / 10.5 - .1, ey + _gi * (-s_) - .3)            # unter der Platte: 30 cm unter ihrer Oberseite (in der Platte verborgen)
-    neu = m_ & (Z < ziel - .05); HINTERFUELLT += int(neu.sum()); Z[neu] = np.round(ziel[neu] * 10) / 10
-print('Widerlager hinterfüllt: %d Rasterpunkte angehoben' % HINTERFUELLT)
-def _im_widerlager(cx, cz):          # auf dem Land vor dem Plattenende, im Bereich der Flügelmauern: diese ersetzen die Raster-Stützmauern
-    for E in ENDEN:
-        rx, rz = cx - E['e'][0], cz - E['e'][1]; s_ = rx * E['u'][0] + rz * E['u'][1]; l_ = abs(rx * E['n'][0] + rz * E['n'][1])
-        if 0.0 <= s_ <= 9.5 and l_ <= E['bw'] - 0.3: return True     # nur Blöcke auf Fahrbahn und Gehweg; Ufermauern daneben bleiben (sonst Lücken an schrägen Brücken)
-    return False
-_st_vorher = len(STUETZ); STUETZ = [w for w in STUETZ if not _im_widerlager((w[0][0] + w[1][0]) / 2, (w[0][1] + w[1][1]) / 2)]
-def _platte_ueber(cx, cz):           # Unterkante der Platte über dieser Stelle (oder None) – Stützmauern unter der Platte enden darunter, statt durch die Platte zu ragen
-    best = None
-    for b in BRUECKEN:
-        P = b['p']; hf = b['h']
-        for k in range(len(P) - 1):
-            if not (hf[k] and hf[k + 1]): continue
-            (ax, az, ay), (bx, bz, by) = P[k], P[k + 1]; dx, dz = bx - ax, bz - az; l2 = dx * dx + dz * dz or 1; t = ((cx - ax) * dx + (cz - az) * dz) / l2
-            if 0 <= t <= 1 and math.hypot(ax + t * dx - cx, az + t * dz - cz) <= b['hw'] + .3: y = ay + t * (by - ay) - 0.9; best = y if best is None else min(best, y)
-    return best
-WIDERLAGER = dict(enden=len(ENDEN), stuetzmauern_ersetzt=_st_vorher - len(STUETZ), fluegel_stuecke=0, stirnwaende=0)
-for E in ENDEN:
-    (ex, ez, ey), (ux, uz), (nx, nz), bw = E['e'], E['u'], E['n'], E['bw']
-    for sd in (-1, 1):                                   # Flügelmauern: Fortsetzung des Geländers auf dem Land, 9 m in Stücken zu 1,5 m
-        for k in range(6):
-            s0, s1 = k * 1.5, (k + 1) * 1.5; a0, a1 = bw - .25, bw
-            q = [(ex + ux * s0 + nx * a0 * sd, ez + uz * s0 + nz * a0 * sd), (ex + ux * s1 + nx * a0 * sd, ez + uz * s1 + nz * a0 * sd), (ex + ux * s1 + nx * a1 * sd, ez + uz * s1 + nz * a1 * sd), (ex + ux * s0 + nx * a1 * sd, ez + uz * s0 + nz * a1 * sd)]
-            innen = max(hoehe(ex + ux * s + nx * (bw - 1.0) * sd, ez + uz * s + nz * (bw - 1.0) * sd) for s in (s0, s1))
-            aussen = min(hoehe(ex + ux * s + nx * (bw + o) * sd, ez + uz * s + nz * (bw + o) * sd) for s in (s0, s1) for o in (.5, 2.0))
-            koerper(q, innen + 1.1, min(aussen, innen) - .4, 'stuetzmauer', 'flach', 1); WIDERLAGER['fluegel_stuecke'] += 1
-    s_w = -1.5                                           # Stirnwand: 1,5 m unter der Platte, quer über die ganze Breite, bis unter die Platte
-    cx, cz = ex + ux * s_w, ez + uz * s_w; q = [(cx - nx * bw - ux * .3, cz - nz * bw - uz * .3), (cx + nx * bw - ux * .3, cz + nz * bw - uz * .3), (cx + nx * bw + ux * .3, cz + nz * bw + uz * .3), (cx - nx * bw + ux * .3, cz - nz * bw + uz * .3)]
-    unten = min(hoehe(cx + nx * o, cz + nz * o) for o in np.linspace(-bw, bw, 9))
-    oben = ey + (E['innen'][2] - ey) * (1.5 / max(1e-3, math.hypot(E['innen'][0] - ex, E['innen'][1] - ez))) - 0.9
-    if oben - unten > .3: koerper(q, oben, unten - .4, 'stuetzmauer', 'flach', 0); WIDERLAGER['stirnwaende'] += 1   # ohne Kollision: liegt unter der Platte (Kollision ohne Höhe)
-print('Widerlager:', json.dumps(WIDERLAGER))
-# Stützmauern: wo zwei feste Höhen zu nah beieinander liegen (Widerlager am Wasser, Straße neben Straße); Krone 1 m über der höheren Seite, mit Kollision
-for (x0, z0), (x1, z1), oben, unten in STUETZ:
-    dx, dz = x1 - x0, z1 - z0; l = math.hypot(dx, dz) or 1; ux, uz = -dz / l * .2, dx / l * .2
-    oben = max(oben, *(hoehe(x, z) for x, z in ((x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)))); unten = min(unten, *(hoehe(x, z) for x, z in ((x0, z0), (x1, z1))))
-    _pus = [p_ for p_ in (_platte_ueber(x0, z0), _platte_ueber((x0 + x1) / 2, (z0 + z1) / 2), _platte_ueber(x1, z1)) if p_ is not None]
-    _pu = min(_pus) if _pus else None; _top = oben + 1.0 if _pu is None else min(oben + 1.0, _pu)
-    # unter einer Platte ohne Kollision: die Kollision im Motor ist flach (ohne Höhe) und sperrte sonst den Weg auf der Platte darüber (unsichtbare Wand, gemeldet 14.11., 00:08)
-    if _top - (unten - .4) > .3: koerper([(x0 - ux, z0 - uz), (x1 - ux, z1 - uz), (x1 + ux, z1 + uz), (x0 + ux, z0 + uz)], _top, unten - .4, 'stuetzmauer', 'flach', 0 if _pus else 1)
+# Brückenenden (Bauzettel „Ufer und Kanten“, 14.11.): keine Flügelmauern, keine Stirnwand, keine Raster-Stützmauern mehr – die Kanten macht der Boden selbst
+# (Bruchkanten, tools/welt_kanten.py; Hinterfüllung und Kanten weiter oben gleich nach dem Formen des Bodens).
 BR_HOCH = {}
 for b in BRUECKEN:
     BR_HOCH[b['_id']] = [(q[0] / M, q[1] / M, bool(h)) for q, h in zip(b['p'], b.pop('_hm'))]; b.pop('_id')
-PRUEF.update(widerlager=WIDERLAGER, boden=GELST, gelaender_stuecke=GEL_N, stuetzmauer_stuecke=len(STUETZ), durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
+PRUEF.update(widerlager=WIDERLAGER, kanten=KANTEN, boden=GELST, gelaender_stuecke=GEL_N, stuetzmauer_stuecke=0, durchfahrten=DURCH, hochbahn=dict(stuetzen=stuetzen, weggelassen=ohne, licht_min_m=round(float(hoch_licht), 1), breite_m=round(hw * 2, 1)), bruecken=[dict(n=b['n'], laenge_m=b['hoch'] * 3) for b in BRUECKEN])
 
 # ---------- Lieferung 2 (13.11.): Mauern, Stationen, Haltestellen, Telefone, Namen – schlichte Körper am richtigen Ort, kein Design ----------
 ARTEN += ['mauer', 'pfeiler', 'bahnsteig', 'stationsdach', 'wartehaus', 'telefon']
@@ -283,13 +284,13 @@ for _m in _wk.get('mauern', []): _band([(q[0] * M, q[1] * M) for q in _m['p']], 
 STATIONEN = []
 for st in B['bahn'].get('bhf', []):
     sx, sz = st['x'] * M, st['y'] * M; k0 = min(range(len(bp)), key=lambda i: (bp[i][0] - sx) ** 2 + (bp[i][1] - sz) ** 2)
-    tx, tz = st['tx'], st['ty']; l = math.hypot(tx, tz) or 1; tx, tz = tx / l, tz / l; nx, nz = -tz, tx; gl_ = float(zb[k0]); LB, BB = 27.0, 3.6     # halbe Länge, Breite des Bahnsteigs
+    tx, tz = st['tx'], st['ty']; l = math.hypot(tx, tz) or 1; tx, tz = tx / l, tz / l; nx, nz = -tz, tx; gl_ = float(zb[k0]); LB, BBS = 27.0, 3.6     # halbe Länge, Breite des Bahnsteigs
     def _r(a0, a1, q0, q1): return [(sx + tx * a0 + nx * q0, sz + tz * a0 + nz * q0), (sx + tx * a1 + nx * q0, sz + tz * a1 + nz * q0), (sx + tx * a1 + nx * q1, sz + tz * a1 + nz * q1), (sx + tx * a0 + nx * q1, sz + tz * a0 + nz * q1)]
     for s_ in (-1, 1):
-        q0, q1 = sorted((s_ * hw, s_ * (hw + BB))); koerper(_r(-LB, LB, q0, q1), gl_ + .95, gl_ - 1.2, 'bahnsteig', 'flach', 0)
+        q0, q1 = sorted((s_ * hw, s_ * (hw + BBS))); koerper(_r(-LB, LB, q0, q1), gl_ + .95, gl_ - 1.2, 'bahnsteig', 'flach', 0)
         for a in (-20, -10, 0, 10, 20):
-            qm = s_ * (hw + BB - .5); koerper(_r(a - .2, a + .2, qm - .2, qm + .2), gl_ + 4.6, gl_ + .95, 'stuetze', 'flach', 0)
-    koerper(_r(-LB + 2, LB - 2, -(hw + BB + .4), hw + BB + .4), gl_ + 4.95, gl_ + 4.6, 'stationsdach', 'flach', 0)
+            qm = s_ * (hw + BBS - .5); koerper(_r(a - .2, a + .2, qm - .2, qm + .2), gl_ + 4.6, gl_ + .95, 'stuetze', 'flach', 0)
+    koerper(_r(-LB + 2, LB - 2, -(hw + BBS + .4), hw + BBS + .4), gl_ + 4.95, gl_ + 4.6, 'stationsdach', 'flach', 0)
     STATIONEN.append(dict(n=st['n'], x=round(sx, 1), z=round(sz, 1), y=round(gl_ + 5.6, 1), boden=round(hoehe(sx, sz), 1))); L2['stationen'] += 1
 # Haltestellen: Wartehäuschen (Rückwand mit Kollision, Dach und Seiten ohne) am hinteren Rand des Gehwegs, längs zur Straße der Linie
 _E = B['vec']['edges']
@@ -445,7 +446,7 @@ _blickpunkt('Test: Plattenbau (Karo-Probe)', _px, _py, _e['ax'] * 12 + 3, _e['ay
 ORTE.append(dict(n='Test: Kanalbrücke Ostende (gemeldet 22:10)', x=round(141.5 * M, 1), z=round(426.5 * M, 1), blick=-1.9, fest=1))
 ORTE.append(dict(n='Test: Wasser Kanaltal (Spiegel)', x=round(156 * M, 1), z=round(175 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Parkplatz Platte (eben)', x=round(370 * M, 1), z=round(162 * M, 1), blick=0.0, fest=1))
-ORTE.append(dict(n='Test: Ring Ost Brückenanfang (Buckel, offen)', x=round(672 * M, 1), z=round(33 * M, 1), blick=1.571, fest=1))
+ORTE.append(dict(n='Test: Ring Ost Brückenanfang (Buckel, 14.11.)', x=round(672 * M, 1), z=round(33 * M, 1), blick=1.571, fest=1))
 ORTE.append(dict(n='Test: Ring West, Wasser unter der Brücke (22:38)', x=round(179 * M, 1), z=round(16 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Schräge, Brückenende (Widerlager)', x=round(137 * M, 1), z=round(316 * M, 1), blick=-1.2, fest=1))
 ORTE.append(dict(n='Test: Kaistraße Ost, Brückenende (Widerlager)', x=round(716 * M, 1), z=round(556 * M, 1), blick=-1.571, fest=1))
@@ -453,10 +454,10 @@ ORTE.append(dict(n='Test: Kaistraße West, Brückenende (Widerlager)', x=round(1
 ORTE.append(dict(n='Test: Kaistraße West, Loch am Brückenanfang (23:15)', x=round(167 * M, 1), z=round(578.3 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Marktplatz (folgt dem Hang, 23:39)', x=round(385 * M, 1), z=round(491 * M, 1), blick=3.1416, fest=1))
 ORTE.append(dict(n='Test: Kaistraße West, unsichtbare Wand auf der Brücke (00:08)', x=round(165.5 * M, 1), z=round(577.5 * M, 1), blick=-1.571, fest=1))
-ORTE.append(dict(n='Test: Schräge, Hof am Ufer uneben (offen, 00:08)', x=round(136 * M, 1), z=round(299 * M, 1), blick=-2.4, fest=1))
-ORTE.append(dict(n='Test: Hafen, Hof am Wasser (gemeldet 23:58, offen)', x=round(170 * M, 1), z=round(583 * M, 1), blick=-0.6, fest=1))
-ORTE.append(dict(n='Test: Ufer-Kante am Kai (I, offen)', x=round(228 * M, 1), z=round(604 * M, 1), blick=3.1416, fest=1))
-ORTE.append(dict(n='Test: Ufer-Kante an der Schräge (I, offen)', x=round(137 * M, 1), z=round(290 * M, 1), blick=-1.571, fest=1))
+ORTE.append(dict(n='Test: Schräge, Hof am Ufer (00:08)', x=round(136 * M, 1), z=round(299 * M, 1), blick=-2.4, fest=1))
+ORTE.append(dict(n='Test: Hafen, Hof am Wasser (Kaikante, 23:58)', x=round(170 * M, 1), z=round(583 * M, 1), blick=-0.6, fest=1))
+ORTE.append(dict(n='Test: Ufer-Kante am Kai (Kaikante)', x=round(228 * M, 1), z=round(604 * M, 1), blick=3.1416, fest=1))
+ORTE.append(dict(n='Test: Ufer-Kante an der Schräge (Kaikante)', x=round(137 * M, 1), z=round(290 * M, 1), blick=-1.571, fest=1))
 ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 * M, 1), z=round(521 * M, 1), blick=0.0, fest=1))
 ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))
 # Hang (Wunsch 13.11., 22:07 „Bitte teleport zum hang“): das Haus, dessen Fußboden am weitesten der Tür gefolgt ist, und das Haus, an dem der Boden am höchsten über dem Fußboden liegt
@@ -626,7 +627,7 @@ for _n, _x, _z in [(sb['n'] + (' ' + sb['marke'] if sb.get('marke') else ''), *_
     gx, gy = naechster_gehweg(_x / M, _z / M); ORTE.append(dict(n=_n, x=round(gx * M, 1), z=round(gy * M, 1), blick=round(math.atan2(_x - gx * M, -(_z - gy * M)), 3), fest=1))
 # Entwickler-Menü in Gruppen (Wunsch 13.11., 23:57: „pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben“).
 # NEU_TESTS wird bei jeder Lieferung neu gesetzt: die Sprungpunkte, die der Projektinhaber jetzt ansehen soll (Namensanfang genügt). Sie stehen nur in „Neu zum Testen“.
-NEU_TESTS = ['Test: Kaistraße West, unsichtbare Wand auf der Brücke']
+NEU_TESTS = ['Test: Kaistraße West, Loch am Brückenanfang', 'Test: Hafen, Hof am Wasser', 'Test: Schräge, Hof am Ufer', 'Test: Ufer-Kante am Kai', 'Test: Ring Ost Brückenanfang', 'Test: Kaistraße West, unsichtbare Wand', 'Supermarkt Penner']
 def _gruppe(n):
     if any(n.startswith(t) for t in NEU_TESTS): return 'Neu zum Testen'
     if 'offen' in n: return 'Offene Befunde'
@@ -639,16 +640,16 @@ def _gruppe(n):
     return 'Sonderbauten'
 for _o in ORTE: _o['k'] = _gruppe(_o['n'])
 # Höhe als Bild: 16 bit (Dezimeter + 1000) in Rot und Grün – 99 KB statt 1,5 MB als Zahlenliste
-_v = np.round(Z * 10).astype(np.int32) + 1000; assert _v.min() >= 0 and _v.max() < 65536
-_gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v & 255).astype(np.uint8), np.zeros(_v.shape, np.uint8)])).save(_gb, 'PNG', optimize=True)
-GEL_BILD = dict(w=GW, h=GH, r=GR, off=1000, png='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
+_v = np.round(Z * 100).astype(np.int32) + 10000; assert _v.min() >= 0 and _v.max() < 65536   # Zentimeter + 10.000 (bis 555 m)
+_gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v & 255).astype(np.uint8), BRUCH])).save(_gb, 'PNG', optimize=True)
+GEL_BILD = dict(w=GW, h=GH, r=GR, off=10000, q=100, png='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
 D = dict(feld=M, w=W, h=H, t=B['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=V['xs'], ys=V['ys'], c=VC.tolist(), n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=BRUECKEN, spiegel=SPIEGEL_RUNS,
          schornstein=[round(sch['x'] * M, 2), round(sch['y'] * M, 2), sch['h_m']], tuerme=TUERME, boden=BODEN, mark=MARK, namen=NAMEN, **KITD, **({'laeden': LAEDEN, 'lfront': LFRONT} if LAEDEN else {}), autos=AUTOS, **VERKEHR, **({'karo': {k: 'data:image/webp;base64,' + base64.b64encode(open('art/probe/karo/platte_%s.webp' % k, 'rb').read()).decode() for k in 'ab'}} if os.environ.get('KARO') else {}), tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=KARTE_NAME, stand='Rohbau 1a + 1b, Welt liest die Karte (Lieferung 1)', haeuser=len(HAUS), meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', open('src/v2/verkehr2.js').read() if D.get('verkehr') else '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
-AUS = 'dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html'
+AUS = os.environ.get('AUS') or ('dist/der-block-karoprobe.html' if os.environ.get('KARO') else 'dist/der-block-welt.html' if os.environ.get('KIT') else 'dist/der-block-rohbau.html')
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
 os.makedirs('art/welt', exist_ok=True); json.dump(dict(pruef=PRUEF, orte=ORTE, weg_punkte=[len(WEG), len(WEG2)]), open('art/welt/rohbau-info.json', 'w'), indent=1, ensure_ascii=False)
 print(AUS, round(len(html.encode()) / 1e6, 2), 'MB'); print(json.dumps(PRUEF, ensure_ascii=False)); print([o['n'] for o in ORTE])

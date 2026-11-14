@@ -138,6 +138,23 @@ def formen(B, roh, M):
         m = (lab_w == k); lv = round(float(np.percentile(roh[m], 10)), 1); spiegel[m] = lv
         if m.sum() >= 20: jj, ii = np.nonzero(m); st['gewaesser'].append(dict(felder=int(m.sum()), um=[int(ii.mean()), int(jj.mean())], spiegel_m=lv, roh_m=[round(float(roh[m].min()), 1), round(float(roh[m].max()), 1)]))
     hfest[wasser] = spiegel[wasser]; fest |= wasser
+    # Höfe (Bauzettel „Ufer und Kanten“, 14.11.): gepflastert, also keine Buckel des rohen Geländes. Je zusammenhängender Hof eine schiefe Ebene durch die festen Höhen
+    # am Rand (Straßen, Gehwege, Bankett), sonst durch das rohe Gelände; höchstens 8 % Gefälle je Richtung. Höfe am Wasser bleiben mindestens 0,6 m über dem Spiegel
+    # (vorher lief der Hof bis auf Wasserhöhe aus und fiel schräg ins Wasser – Meldung 13.11., 23:58; Kaikante siehe welt_bau.py).
+    hof = (T == 8) & ~fest & ~W4; lab_h, n_h = ndi.label(hof); st['hoefe_eben'] = 0; roh = roh.copy()   # Höfe ändern das „rohe“ Gelände; die Böschungsregel unten gilt weiter (keine Sprünge zur Straße)
+    sp_nah = ndi.maximum_filter(np.nan_to_num(spiegel, nan=-99.0), size=5)
+    for k_, sl in enumerate(ndi.find_objects(lab_h), 1):
+        if sl is None: continue
+        sl2 = tuple(slice(max(0, q.start - 1), q.stop + 1) for q in sl); m = lab_h[sl2] == k_
+        rg = ndi.binary_dilation(m) & ~m & fest[sl2] & ~W4[sl2]
+        jj, ii = np.nonzero(rg if rg.sum() >= 6 else m); zz = (hfest[sl2] if rg.sum() >= 6 else roh[sl2])[jj, ii]
+        A_ = np.c_[np.ones(len(jj)), ii, jj]; kf = np.linalg.lstsq(A_, zz, rcond=None)[0]; kf[1:] = np.clip(kf[1:], -.08 * M, .08 * M)
+        mj, mi = np.nonzero(m); h_ = kf[0] + kf[1] * mi + kf[2] * mj; r_ = roh[sl2][mj, mi]
+        if np.abs(h_ - r_).max() > 1.0:                                                # großer Hof über Hügel: keine Ebene, sondern das rohe Gelände geglättet (Buckel weg, Hang bleibt)
+            w_ = ndi.gaussian_filter(m.astype(np.float64), 2.0); g_ = ndi.gaussian_filter(np.where(m, roh[sl2], 0.0), 2.0)
+            h_ = (g_ / np.maximum(w_, 1e-6))[mj, mi]; st['hoefe_geglaettet'] = st.get('hoefe_geglaettet', 0) + 1
+        h_ = np.maximum(h_, sp_nah[sl2][mj, mi] + .6)
+        roh[sl2][mj, mi] = np.round(h_, 2); st['hoefe_eben'] += 1
     # Böschungen: jedes freie Feld höchstens BOESCHUNG steil zu jedem festen Feld; sonst bleibt das rohe Gelände
     INF = 1e9; lo = np.where(fest, hfest, -INF); hi = np.where(fest, hfest, INF)
     nb = [(-1, 0, M), (1, 0, M), (0, -1, M), (0, 1, M), (-1, -1, M * 1.4142), (-1, 1, M * 1.4142), (1, -1, M * 1.4142), (1, 1, M * 1.4142)]
@@ -169,4 +186,5 @@ def formen(B, roh, M):
     w_ = W4; ufer = w_ & ndi.binary_dilation(~w_, structure=np.ones((3, 3), bool))     # Wasserfelder am Land: flacher Grund (0,35 m), sonst wird das Ufer zur Kante
     boden = np.where(w_, spiegel - np.where(ufer, UFERTIEFE, WASSERTIEFE), boden)       # Grund unter dem Spiegel
     st['_spiegel'] = spiegel
+    st['_sport'] = sport_m; st['_wasser'] = W4
     return boden.astype(np.float32), BR, mauern, st

@@ -19,7 +19,7 @@ const DATEI=process.argv[2]||path.join(__dirname,'../dist/der-block-welt.html');
  console.log('F6 Mauer',JSON.stringify(r6),'Tor',JSON.stringify(rt),'Parks offen',JSON.stringify(rp));
  // F7: Sprungpunkt und Name je Sonderbau und Station
  const soll=B.sonderbauten.map(s=>s.n).concat(B.bahn.bhf.map(s=>'Hochbahn '+s.n)).concat(['Fernbahnhof Ostkreuz','Rathaus']);
- const r7=await p.evaluate(soll=>{const o=D.orte,nm=D.namen,aus=[];for(const n of soll){const i=o.findIndex(q=>q.n===n);const name=nm.some(q=>q[0].startsWith(n));let frei=null;if(i>=0)frei=__frei(o[i].x,o[i].z,.38);if(!(name&&(i>=0?frei:true))||(i<0&&n!=='Fernbahnhof Ostkreuz'))aus.push([n,i,name,frei])}return{soll:soll.length,fehlt:aus,namen:nm.length,orte:o.length}},soll);
+ const r7=await p.evaluate(soll=>{const o=D.orte,nm=D.namen,aus=[];for(const n of soll){const i=o.findIndex(q=>q.n===n||q.n.startsWith(n+' '));const name=nm.some(q=>q[0].startsWith(n));let frei=null;if(i>=0)frei=__frei(o[i].x,o[i].z,.38);if(!(name&&(i>=0?frei:true))||(i<0&&n!=='Fernbahnhof Ostkreuz'))aus.push([n,i,name,frei])}return{soll:soll.length,fehlt:aus,namen:nm.length,orte:o.length}},soll);
  console.log('F7',JSON.stringify(r7));
  // Körper stellen kein Fahrbahn-, Gehweg- oder Brückenfeld zu? (macht welt-felder-autolauf für alle Felder; hier nur die Zahl der neuen Körper)
  console.log('Körper',JSON.stringify(await p.evaluate(()=>{const z={};for(const h of D.haus){const a=D.arten[h.a];if(['mauer','pfeiler','bahnsteig','stationsdach','wartehaus','telefon'].includes(a))z[a]=(z[a]||0)+1}return z})));

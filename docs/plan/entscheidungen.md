@@ -1054,3 +1054,43 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
 
 - Läden ohne Vorbild behalten die dunkelbraune Platzhalterschrift.
 - Im Spiel nimmt der Rechner des Spielers die nächstliegende Schrift, die bei ihm installiert ist; im Testbrowser fehlt „Arial Black“.
+
+## 14.11.2026, 00:48 – Bauzettel A „Ufer und Kanten“ gebaut (Okay 00:18)
+- **Bruchkanten im Boden** (`tools/welt_kanten.py`, gleiche Rechnung im Motor und in den Prüfwerkzeugen; Selbsttest gleich, davon 5.000 Punkte in Zellen mit Kante).
+  - Der Boden springt an der Feldgrenze senkrecht, die Seitenfläche ist Stein.
+  - Es gibt keine Raster-Stützmauern, Flügelmauern, Stirnwände und Sportplatz-Mauern mehr (vorher 274 Mauerstücke).
+  - Kanten: 652 Kai, 72 steil, 10 Sportplatz, 24 Widerlager.
+- **Ufer:** Befestigtes Land über dem Spiegel endet am Wasser mit einer Kaikante, der Boden ist bis zur Kante eben. Wiese und Sand bleiben Böschung.
+- **Höfe:** je Hof eine schiefe Ebene, höchstens 8 %. Große Höfe über Hügeln: geglättetes Gelände. Am Wasser mindestens 0,6 m über dem Spiegel.
+- **Brückenenden:**
+  - Die Hinterfüllung reicht bis zur Brückenkante (Felder, deren Mitte bis 1,5 m außerhalb liegt) und 4,5 m unter die Platte.
+  - Aufgefüllte Wasserfelder sind Land (Gehweg, begehbar, ohne Spiegel).
+  - Zum Wasser hin Kaikante, zur Böschung Widerlagerkante.
+- **Motor:**
+  - Ein Schritt geht höchstens 0,6 m hinauf.
+  - Kollision mit Höhe: Ein Körper sperrt nur, wenn er über die Füße reicht und nicht über dem Kopf endet.
+  - Passanten gehen auf der Brückenplatte und halten dieselben Stufen ein.
+- **Höhe in Zentimetern statt Dezimetern:** Das Höhenbild speichert jetzt Zentimeter. Die Dezimeter gaben auf jeder Straße mit Gefälle alle 3–6 m eine flache Stelle, am Ring Ost den spürbaren Buckel. Der Buckel ist weg; das Höhenprofil am Plattenanfang läuft gleichmäßig mit 3 %.
+- **Häuser am Hang: versucht und zurückgenommen.** Abgraben der Hausfelder machte Gräben zwischen Wand und Feldgrenze (E 154 → 350). Das gehört in den Generator (Bauzettel B).
+- **Prüfungen:**
+  - Sturzkarte, Wege-Prüfung und Bauprüfung kennen die Bruchkanten und die Stufengrenze.
+  - Neue Nahtrunde (`test/nahtrunde.cjs`, `tools/nahtrunde_blatt.py`): Bilder der fünf schlimmsten Stellen jeder Prüfart.
+  - Test welt-lieferung2 (F7) sucht Sprungpunkte jetzt auch mit Marke im Namen. Den Fehler hatte meine Umbenennung um 23:59 verursacht (F34).
+- **Gemessen (Arbeitsstand vor dem Sammellauf, gleiche Karte):**
+
+  | Prüfung | vorher | nachher |
+  |---|---|---|
+  | A | 7 | 1 |
+  | B | 278 | 272 |
+  | C | 0 | 14 an 7 Stellen (Brückenenden, 0,3–0,4 m) |
+  | E | 156 | 152 |
+  | F | 7.463 | 4.445 |
+  | G | 1.085 / 188 | 1.091 / 171 |
+  | H | 0 | 0 |
+  | I | 724 | 14 an 7 Stellen (0,4–0,6 m) |
+  | K6 | 1 | 0 |
+  | K7, K8 | 0 | 0 |
+  | W1 | 0 | 0 |
+  | W2 | 3 | 3 (die drei geschlossenen Höfe, Generator) |
+
+  Maßvergleich 0 falsch.

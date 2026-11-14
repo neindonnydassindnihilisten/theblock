@@ -54,15 +54,25 @@ function typ(x,z){if(!BF)return feldtyp(x,z);if(x<0||z<0||x>=WX||z>=WZ)return 0;
 const TYPNAME={1:'Fahrbahn',2:'Gehweg',3:'Wiese',4:'Wasser',5:'Haus',8:'Hof',9:'Brücke oder Steg',14:'Sand'};
 const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM;let GZ=D.gel.z?Float32Array.from(D.gel.z,v=>v/10):null;   // Höhe je Feld; seit „Boden formen“ (13.11.) als Bild (16 bit in Rot und Grün, Dezimeter + Versatz), gelesen in laden()
 // Höhe an der Stelle (x, z): zwei Dreiecke je Rasterfeld, genau wie das Bodennetz – Füße, Häuser und Kameras fragen nur diese Funktion
-function hoehe(x,z){let u=(x-GS/2)/GS,v=(z-GS/2)/GS;u=Math.min(Math.max(u,0),GW-1.000001);v=Math.min(Math.max(v,0),GH-1.000001);
- const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*GW+i,h00=GZ[k],h10=GZ[k+1],h01=GZ[k+GW],h11=GZ[k+GW+1];return a>=b?h00+a*(h10-h00)+b*(h11-h10):h00+b*(h01-h00)+a*(h11-h01)}
+function hoehe(x,z){let u=(x-GS/2)/GS,v=(z-GS/2)/GS;const u0=u,v0=v;u=Math.min(Math.max(u,0),GW-1.000001);v=Math.min(Math.max(v,0),GH-1.000001);
+ const i=Math.floor(u),j=Math.floor(v);if(GCB&&u0>0&&v0>0&&u0<GW-1&&v0<GH-1&&GCB[j*(GW-1)+i])return hoeheKante(x,z);
+ const a=u-i,b=v-j,k=j*GW+i,h00=GZ[k],h10=GZ[k+1],h01=GZ[k+GW],h11=GZ[k+GW+1];return a>=b?h00+a*(h10-h00)+b*(h11-h10):h00+b*(h01-h00)+a*(h11-h01)}
+// Bruchkanten (Bauzettel „Ufer und Kanten“, 14.11.): Bits je Feld im Blau des Höhenbilds (1 = Kante nach Osten, 2 = nach Süden). In einer Zelle mit Kante hat jedes Feld
+// sein Viertel: Feldmitte C, Kantenmitten Ex/Ez (an einer Kante = C), Ecke K (Mittel der verbundenen Felder); zwei Dreiecke, Diagonale C–K. Gleiche Rechnung: tools/welt_kanten.py
+let GB=null,GCB=null;
+function kViertel(fi,fj,qx,qz){const ci=Math.min(fi,fi+qx),cj=Math.min(fj,fj+qz),ni=Math.min(Math.max(fi+qx,0),GW-1),nj=Math.min(Math.max(fj+qz,0),GH-1),E=(a,b)=>(GB[b*GW+a]&1)>0,S=(a,b)=>(GB[b*GW+a]&2)>0;
+ const bx=E(ci,fj),bz=S(fi,cj),bdx=E(ci,nj),bdz=S(ni,cj),hc=GZ[fj*GW+fi],hx=GZ[fj*GW+ni],hz=GZ[nj*GW+fi],hd=GZ[nj*GW+ni];let su=hc,n=1;if(!bx){su+=hx;n++}if(!bz){su+=hz;n++}if((!bx&&!bdz)||(!bz&&!bdx)){su+=hd;n++}
+ return[hc,bx?hc:(hc+hx)/2,bz?hc:(hc+hz)/2,su/n]}
+function hoeheKante(x,z){const fi=Math.min(GW-1,Math.max(0,Math.floor(x/GS))),fj=Math.min(GH-1,Math.max(0,Math.floor(z/GS))),s=x/GS-fi,t=z/GS-fj,q=kViertel(fi,fj,s>=.5?1:-1,t>=.5?1:-1),sp=Math.abs(s-.5)*2,tp=Math.abs(t-.5)*2;
+ return sp>=tp?q[0]+sp*(q[1]-q[0])+tp*(q[3]-q[1]):q[0]+tp*(q[2]-q[0])+sp*(q[3]-q[2])}
 // Straßenbrücken (1b): auf Fahrbahn, Gehweg und Brückenfeldern gilt der Höhenverlauf der Brückenkante, wo er über dem Gelände liegt
 for(const b of D.bruecken){b.a=1e9;b.b=1e9;b.c=-1e9;b.d=-1e9;for(const q of b.p){b.a=Math.min(b.a,q[0]);b.b=Math.min(b.b,q[1]);b.c=Math.max(b.c,q[0]);b.d=Math.max(b.d,q[1])}}
 function ist(b,i){return i>=0&&i<b.p.length-1&&(!b.h||(b.h[i]&&b.h[i+1]))}
 function deck(x,z){let bd=1e9,by=null;for(const b of D.bruecken){if(x<b.a-b.hw||x>b.c+b.hw||z<b.b-b.hw||z>b.d+b.hw)continue;const P=b.p;let nd=1e9,ny=null,nok=false;for(let i=0;i<P.length-1;i++){if(!ist(b,i))continue;   /* nur wo eine Platte liegt */const a=P[i],c=P[i+1],dx=c[0]-a[0],dz=c[1]-a[1],l=dx*dx+dz*dz||1;const t0=((x-a[0])*dx+(z-a[1])*dz)/l,t=Math.max(0,Math.min(1,t0));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z,d=ex*ex+ez*ez;if(d<nd){nd=d;ny=a[2]+t*(c[2]-a[2]);nok=!((t0<0&&!ist(b,i-1))||(t0>1&&!ist(b,i+1)))}}   /* nächster Plattenabschnitt; liegt der Punkt hinter einem freien Plattenende, keine Platte (13.11., 18:30) */if(nok&&nd<b.hw*b.hw&&nd<bd){bd=nd;by=ny}}return by}
 // ref = Höhe, auf der die Figur gerade steht: wer unten im Tal läuft, bleibt unten, wer auf der Brücke läuft, bleibt oben
 function bodenY(x,z,ref){const g=hoehe(x,z),y=deck(x,z);if(y!==null&&y>g-.02&&(ref===undefined||ref>=y-1.5))return y;return g}   // Platte, wo sie liegt und nicht unter dem Boden; bis 13.11. erst ab 30 cm über dem Boden – das gab am Brückenanfang eine Kante   // Platte überall, wo sie liegt (seit „Boden formen“ so breit wie die Straße; vorher nur auf Straßenfeldern)
-let steht=undefined;function gang(x,z,r){if(!frei(x,z,r))return false;if(typ(x,z)===4){const d=deck(x,z);if(d===null||steht===undefined||steht<d-1.5)return false}   /* gezeichnetes Wasser trägt nicht – außer man steht auf der Platte darüber (13.11., 18:22) */if(r>.3&&typeof autoImWeg==='function'&&!imAutoFlag()&&!AL&&autoImWeg(x,z,r))return false;   /* der Autolauf (Entwickler-Hilfe) geht durch Autos, sonst blockieren sich Läufer und haltendes Auto */if(steht===undefined)return true;return bodenY(x,z,steht)>=steht-1.5}
+let steht=undefined;function gang(x,z,r){if(!frei(x,z,r,steht))return false;if(typ(x,z)===4){const d=deck(x,z);if(d===null||steht===undefined||steht<d-1.5)return false}   /* gezeichnetes Wasser trägt nicht – außer man steht auf der Platte darüber (13.11., 18:22) */if(r>.3&&typeof autoImWeg==='function'&&!imAutoFlag()&&!AL&&autoImWeg(x,z,r))return false;   /* der Autolauf (Entwickler-Hilfe) geht durch Autos, sonst blockieren sich Läufer und haltendes Auto */if(steht===undefined)return true;const by_=bodenY(x,z,steht);return by_>=steht-1.5&&by_<=steht+STUFE_HOCH}   /* hinauf höchstens STUFE_HOCH je Schritt (Bruchkanten, 14.11.): eine Kante ist eine Wand */
+const STUFE_HOCH=.6;
 function karrenDa(){return typeof karren!=='undefined'&&karren.length>0}
 function imAutoFlag(){return typeof imAuto!=='undefined'&&!!imAuto}
 function viertel(x,z){const fx=x/FM,fz=z/FM,xs=D.viertel.xs,ys=D.viertel.ys;let i=0,j=0;while(i<xs.length-2&&xs[i+1]<=fx)i++;while(j<ys.length-2&&ys[j+1]<=fz)j++;const c=D.viertel.c[j][i];return c<0?'–':D.viertel.n[c]}
@@ -114,7 +124,8 @@ function tex2d(img,nah){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,
 // Flächen in schlichten Papierfarben (keine Bilder): ein Bildpunkt je Feld
 
 async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
- if(D.gel.png){const im=await bild(D.gel.png),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;GZ=new Float32Array(n);for(let k=0;k<n;k++)GZ[k]=((d[4*k]<<8|d[4*k+1])-D.gel.off)/10}
+ if(D.gel.png){const im=await bild(D.gel.png),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;GZ=new Float32Array(n);for(let k=0;k<n;k++)GZ[k]=((d[4*k]<<8|d[4*k+1])-D.gel.off)/(D.gel.q||10);
+  GB=new Uint8Array(n);let hat=false;for(let k=0;k<n;k++){GB[k]=d[4*k+2];if(GB[k])hat=true}if(hat){GCB=new Uint8Array((GW-1)*(GH-1));for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){const k=j*GW+i;GCB[j*(GW-1)+i]=((GB[k]&1)|(GB[k+GW]&1)|((GB[k]&2)>>1)|((GB[k+1]&2)>>1))}}else GB=null}
  await Promise.all(Object.entries(D.tex).map(async([k,v])=>{tex[k]=tex2d(await bild(v))}));
  // Ladenfronten (Karte V1, Stück 3): Bilder je Art, Namen als Schrift aus einem Bild mit allen Namen (2 Spalten, Zeilen zu 80 Bildpunkten)
  if(D.lfront){await Promise.all(Object.entries(D.lfront).map(async([k,v])=>{tex['l_'+k]=tex2d(await bild(v))}));
@@ -138,7 +149,7 @@ async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.N
 // ---------- Geometrie ----------
 function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
-let markB=null,spiegelB=null;let kitG={},laedenG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
+let markB=null,spiegelB=null,KANTF=[];let kitG={},laedenG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
 // Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
 const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],gelaender:[96,98,100],stuetzmauer:[172,166,156],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
 const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92]};
@@ -153,9 +164,19 @@ function bauen(){
  const n=GW+2,xs=[],zs=[];for(let i=0;i<n;i++){xs.push(i===0?0:i===n-1?WX:GS/2+(i-1)*GS);zs.push(i===0?0:i===n-1?WZ:GS/2+(i-1)*GS)}
  const hz=(i,j)=>GZ[Math.min(Math.max(j-1,0),GH-1)*GW+Math.min(Math.max(i-1,0),GW-1)],L=V.norm([-.35,1,-.3]);
  const licht=(i,j)=>{const nx=(hz(i-1,j)-hz(i+1,j))/(2*GS),nz=(hz(i,j-1)-hz(i,j+1))/(2*GS),N=V.norm([nx,1,nz]);return Math.max(.55,Math.min(1.12,.62+.42*V.dot(N,L)/L[1]*.908))};
- const a=new Float32Array((n-1)*(n-1)*48);let o=0;const ecke=(i,j)=>{const l=licht(i,j);a[o++]=xs[i];a[o++]=hz(i,j);a[o++]=zs[j];a[o++]=xs[i]/WX;a[o++]=zs[j]/WZ;a[o++]=l;a[o++]=l;a[o++]=l};
- for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){ecke(i,j);ecke(i+1,j);ecke(i+1,j+1);ecke(i,j);ecke(i+1,j+1);ecke(i,j+1)}
- boden=puffer(a);dreiecke+=boden.n/3;
+ // Zellen mit Bruchkante: vier Viertel (je zwei Dreiecke) statt zwei Dreiecke, dazu die senkrechten Seitenflächen (KANTF: x,y,z,u,v,Licht)
+ const zk=(i,j)=>GCB&&i>=1&&j>=1&&i<=n-3&&j<=n-3&&GCB[(j-1)*(GW-1)+(i-1)];let nk=0;if(GCB)for(let j=1;j<=n-3;j++)for(let i=1;i<=n-3;i++)if(zk(i,j))nk++;
+ const a=new Float32Array(((n-1)*(n-1)+nk*3)*48);let o=0;const ecke=(i,j)=>{const l=licht(i,j);a[o++]=xs[i];a[o++]=hz(i,j);a[o++]=zs[j];a[o++]=xs[i]/WX;a[o++]=zs[j]/WZ;a[o++]=l;a[o++]=l;a[o++]=l};
+ const pkt=(x,y,z,l)=>{a[o++]=x;a[o++]=y;a[o++]=z;a[o++]=x/WX;a[o++]=z/WZ;a[o++]=l;a[o++]=l;a[o++]=l};KANTF=[];
+ for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){if(!zk(i,j)){ecke(i,j);ecke(i+1,j);ecke(i+1,j+1);ecke(i,j);ecke(i+1,j+1);ecke(i,j+1);continue}
+  const ci=i-1,cj=j-1,kx=(ci+1)*GS,kz=(cj+1)*GS;
+  for(const[fi,fj]of[[ci,cj],[ci+1,cj],[ci,cj+1],[ci+1,cj+1]]){const qx=fi===ci?1:-1,qz=fj===cj?1:-1,q=kViertel(fi,fj,qx,qz),cx=(fi+.5)*GS,cz=(fj+.5)*GS,l=licht(fi+1,fj+1);
+   pkt(cx,q[0],cz,l);pkt(kx,q[1],cz,l);pkt(kx,q[3],kz,l);pkt(cx,q[0],cz,l);pkt(kx,q[3],kz,l);pkt(cx,q[2],kz,l)}
+  // Seitenflächen der Bruchkanten in dieser Zelle (je halbe Feldkante)
+  const E=(a_,b_)=>(GB[b_*GW+a_]&1)>0,S=(a_,b_)=>(GB[b_*GW+a_]&2)>0,wand=(p1,p2,p3,p4,nx,nz)=>{const f=.78+.22*Math.max(0,-nx*.5+nz*.86);KANTF.push([p1,p2,p3,p1,p3,p4,f])};
+  for(const[r,qz]of[[cj,1],[cj+1,-1]])if(E(ci,r)){const zm=(r+.5)*GS,A=kViertel(ci,r,1,qz),Bq=kViertel(ci+1,r,-1,qz),nx=A[0]>Bq[0]?1:-1;wand([kx,A[0],zm],[kx,A[3],kz],[kx,Bq[3],kz],[kx,Bq[0],zm],nx,0)}
+  for(const[c,qx]of[[ci,1],[ci+1,-1]])if(S(c,cj)){const xm=(c+.5)*GS,A=kViertel(c,cj,qx,1),Bq=kViertel(c,cj+1,qx,-1),nz=A[0]>Bq[0]?1:-1;wand([xm,A[0],kz],[kx,A[3],kz],[kx,Bq[3],kz],[xm,Bq[0],kz],0,nz)}}
+ boden=puffer(a.subarray(0,o));dreiecke+=boden.n/3;
  // Wasserspiegel (Karte V1, Stück 1, 13.11.): je Gewässer eine waagerechte Fläche über dem Grund; die Uferlinie liegt dort, wo das Gelände den Spiegel schneidet
  if(D.spiegel&&D.spiegel.length){const R=D.spiegel,w=new Float32Array(R.length/4*48),kit=!!D.kit;let o2=0;
   const e2=(x,y,z)=>{w[o2++]=x;w[o2++]=y;w[o2++]=z;w[o2++]=kit?x/WX:0;w[o2++]=kit?z/WZ:-100;w[o2++]=kit?1:.42;w[o2++]=kit?1:.53;w[o2++]=kit?1:.6};
@@ -203,6 +224,7 @@ function bauen(){
  // Schornstein am Kesselhaus: steht dort, wo die Karte ihn hat (Lage ist offen, siehe Bauzettel Abschnitt 8)
  for(const[sx,sz,sh,rb,rt,zi]of D.tuerme){const g=hoehe(sx,sz)-.4,n=12;for(let i=0;i<n;i++){const w0=i*2*Math.PI/n,w1=(i+1)*2*Math.PI/n,wm=(w0+w1)/2,f=hell(Math.cos(wm),Math.sin(wm)),p=(w,r,y)=>[sx+Math.cos(w)*r,y,sz+Math.sin(w)*r],A=p(w0,rb,g),B=p(w1,rb,g),C=p(w1,rt,g+sh),E=p(w0,rt,g+sh);
    for(const q of[A,B,C,A,C,E])ve(q[0],q[1],q[2],0,-100,zi,f);for(const q of[[sx,g+sh,sz],E,C])ve(q[0],q[1],q[2],0,-100,zi,.8)}}
+ SH=null;for(const[p1,p2,p3,p1b,p3b,p4,f]of KANTF)for(const q of[p1,p2,p3,p1,p3,p4]){if(KIT)gv('w_beton',q[0],q[1],q[2],q[0]+q[2],q[1],[.95*f,.93*f,.9*f]);else ve(q[0],q[1],q[2],0,-100,[168,160,150],f)}   // Seitenflächen der Bruchkanten (Kai, Kante) als Stein
  koerper=puffer(new Float32Array(k));dreiecke+=koerper.n/3;if(kp.length){platteB=puffer(new Float32Array(kp));dreiecke+=platteB.n/3}
  for(const key in grp){grp[key]=puffer(new Float32Array(grp[key]));dreiecke+=grp[key].n/3}kitG=grp;
  laedenG={};if(D.lfront){const L={},v=(k,x,y,z,u,w,f)=>(L[k]||(L[k]=[])).push(x,y,z,u,w,f,f,f),Q=(k,x0,z0,x1,z1,y0,y1,u0,u1,v0,v1,f)=>{v(k,x0,y0,z0,u0,v1,f);v(k,x1,y0,z1,u1,v1,f);v(k,x1,y1,z1,u1,v0,f);v(k,x0,y0,z0,u0,v1,f);v(k,x1,y1,z1,u1,v0,f);v(k,x0,y1,z0,u0,v0,f)};
@@ -211,14 +233,15 @@ function bauen(){
   for(const k in L){laedenG[k]=puffer(new Float32Array(L[k]));dreiecke+=laedenG[k].n/3}}dynB=puffer(new Float32Array(8*6*200),true);dynF=puffer(new Float32Array(8*6*4),true)}
 // ---------- Kollision: Haus-Vieleck ist die eine Wahrheit für Bild und Kollision ----------
 const KZ=24,KW=Math.ceil(WX/KZ),KH=Math.ceil(WZ/KZ),KG=Array.from({length:KW*KH},()=>[]);
-for(const h of D.haus){if(h.k===0)continue;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of h.p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}const e={p:h.p,a,b,c,d};
+for(const h of D.haus){if(h.k===0)continue;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of h.p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}const e={p:h.p,a,b,c,d,y0:h.u,y1:h.z+h.h};
  for(let j=Math.max(0,Math.floor((b-1)/KZ));j<=Math.min(KH-1,Math.floor((d+1)/KZ));j++)for(let i=Math.max(0,Math.floor((a-1)/KZ));i<=Math.min(KW-1,Math.floor((c+1)/KZ));i++)KG[j*KW+i].push(e)}
 function imPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function abst2(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z;return ex*ex+ez*ez}
-function blockiert(x,z,r){const i=Math.floor(x/KZ),j=Math.floor(z/KZ);if(i<0||j<0||i>=KW||j>=KH)return true;
- for(const k of KG[j*KW+i]){if(x<k.a-r||x>k.c+r||z<k.b-r||z>k.d+r)continue;if(imPoly(x,z,k.p))return true;for(let n=0;n<k.p.length;n++)if(abst2(x,z,k.p[n],k.p[(n+1)%k.p.length])<r*r)return true}
+// Kollision mit Höhe (Bauzettel „Ufer und Kanten“, 14.11.): mit Fußhöhe y sperrt ein Körper nur, wenn er über die Füße reicht (Oberkante über y + 0,35 m) und nicht über dem Kopf endet (Unterkante unter y + 2 m)
+function blockiert(x,z,r,y){const i=Math.floor(x/KZ),j=Math.floor(z/KZ);if(i<0||j<0||i>=KW||j>=KH)return true;
+ for(const k of KG[j*KW+i]){if(x<k.a-r||x>k.c+r||z<k.b-r||z>k.d+r)continue;if(y!==undefined&&(k.y1<y+.35||k.y0>y+2))continue;if(imPoly(x,z,k.p))return true;for(let n=0;n<k.p.length;n++)if(abst2(x,z,k.p[n],k.p[(n+1)%k.p.length])<r*r)return true}
  for(const s of D.tuerme){const d=s[3]+.2+r;if((x-s[0])**2+(z-s[1])**2<d*d)return true}return false}
-function frei(x,z,r){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!blockiert(x,z,r)}   // Bauwerk: das Feld der Karte (unter einer Brücke kann der Boden Wasser sein, auf der Platte läuft man trotzdem)
+function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!blockiert(x,z,r,y)}   // Bauwerk: das Feld der Karte (unter einer Brücke kann der Boden Wasser sein, auf der Platte läuft man trotzdem)
 // ---------- Zustand ----------
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
 const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6};
@@ -409,13 +432,13 @@ function verkehrSchritt(dt){if(!VK)return;const px=sp.x/FM,pz=sp.z/FM,v=imAuto?i
 const LEUTE=[],LEUTE_MAX=+(Q.get('leute')??26);let leuteT=0,lz=7;const zuf=()=>(lz=(lz*16807)%2147483647)/2147483647;
 function gehwegBei(x,z){const t=typ(x,z);return t===2&&!blockiert(x,z,.3)}
 function leuteSchritt(dt){leuteT+=dt;
- if(LEUTE.length<LEUTE_MAX&&leuteT>.2){leuteT=0;for(let v=0;v<8;v++){const w=zuf()*6.283,d=30+zuf()*50,x=sp.x+Math.cos(w)*d,z=sp.z+Math.sin(w)*d;if(!(x>3&&z>3&&x<WX-3&&z<WZ-3&&gehwegBei(x,z)))continue;LEUTE.push({x,z,b:zuf()*6.283,ph:zuf()*4,v:1+zuf()*.6,ton:[.82+zuf()*.3,.8+zuf()*.3,.78+zuf()*.34],warte:0,y:hoehe(x,z)});break}}
+ if(LEUTE.length<LEUTE_MAX&&leuteT>.2){leuteT=0;for(let v=0;v<8;v++){const w=zuf()*6.283,d=30+zuf()*50,x=sp.x+Math.cos(w)*d,z=sp.z+Math.sin(w)*d;if(!(x>3&&z>3&&x<WX-3&&z<WZ-3&&gehwegBei(x,z)))continue;LEUTE.push({x,z,b:zuf()*6.283,ph:zuf()*4,v:1+zuf()*.6,ton:[.82+zuf()*.3,.8+zuf()*.3,.78+zuf()*.34],warte:0,y:bodenY(x,z)});break}}
  for(let i=LEUTE.length-1;i>=0;i--){const p=LEUTE[i],d=Math.hypot(p.x-sp.x,p.z-sp.z);if(d>120){LEUTE.splice(i,1);continue}
   if(p.warte>0){p.warte-=dt;p.geht=0;continue}
   let ok=false;for(const dw of[0,.5,-.5,1.1,-1.1,1.9,-1.9,3.14]){const b=p.b+dw,nx=p.x+Math.sin(b)*1.6,nz=p.z-Math.cos(b)*1.6;if(gehwegBei(nx,nz)){p.b+=winkel(b-p.b)*Math.min(1,dt*5);ok=true;break}}
   if(!ok){p.warte=1+zuf()*3;continue}if(zuf()<dt*.03){p.warte=2+zuf()*6;continue}
-  const nx=p.x+Math.sin(p.b)*p.v*dt,nz=p.z-Math.cos(p.b)*p.v*dt;if(Math.hypot(nx-sp.x,nz-sp.z)<.8){p.warte=.6;continue}if(!blockiert(nx,nz,.3)&&typ(nx,nz)!==4){p.x=nx;p.z=nz;p.y=hoehe(nx,nz)}else p.b+=1.6;p.geht=1;p.ph+=dt*7}}
+  const nx=p.x+Math.sin(p.b)*p.v*dt,nz=p.z-Math.cos(p.b)*p.v*dt;if(Math.hypot(nx-sp.x,nz-sp.z)<.8){p.warte=.6;continue}const ny=bodenY(nx,nz,p.y);if(!blockiert(nx,nz,.3,p.y)&&(typ(nx,nz)!==4||ny>hoehe(nx,nz)+.5)&&ny<=p.y+STUFE_HOCH&&ny>=p.y-1.5){p.x=nx;p.z=nz;p.y=ny}else p.b+=1.6;   /* Passanten auf der Brückenplatte (Befund D, 14.11.), dieselben Stufen wie die Figur */p.geht=1;p.ph+=dt*7}}
 window.__auto=()=>imAuto;window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)};window.__taste=taste;window.__einAus=einAus;window.__karren=karren;window.__vk=()=>VK;window.__leute=LEUTE;
-window.__frei=frei;window.__blockiert=blockiert;window.__hoehe=hoehe;window.__boden=bodenY;window.__gang=gang;window.__steht=v=>{if(v!==undefined)steht=v===null?undefined:v;return steht};window.__typ=typ;window.__feldtyp=feldtyp;window.__bodenAbstand=(x,z)=>BF?bodenAbstand(x,z):null;window.__sprung=sprung;window.__sp=sp;window.__kam=kam;window.__sicht=sicht;
+window.__kantenZellen=()=>{const r=[];if(GCB)for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++)if(GCB[j*(GW-1)+i])r.push([i,j]);return r};window.__frei=frei;window.__blockiert=blockiert;window.__hoehe=hoehe;window.__boden=bodenY;window.__gang=gang;window.__steht=v=>{if(v!==undefined)steht=v===null?undefined:v;return steht};window.__typ=typ;window.__feldtyp=feldtyp;window.__bodenAbstand=(x,z)=>BF?bodenAbstand(x,z):null;window.__sprung=sprung;window.__sp=sp;window.__kam=kam;window.__sicht=sicht;
 laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b>THE BLOCK · Welt</b><small>'+D.info.karte+' · eingekleidet mit dem Welt-Kit · Verkehr, Fahren, Passanten</small>';sicht(kam.modus);ladezeit=(performance.now()-T0)/1000;window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
 </script></body></html>

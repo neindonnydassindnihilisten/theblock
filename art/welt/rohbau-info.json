@@ -2,23 +2,30 @@
  "pruef": {
   "haeuser": 1296,
   "sockel_median": 0.34,
-  "sockel_max": 11.45,
+  "sockel_max": 11.46,
   "sockel_ueber_3m": 21,
-  "boden_ueber_fussboden_max": 4.36,
-  "boden_ueber_fussboden_ueber_1m": 128,
-  "fussboden_an_tuer": 538,
+  "boden_ueber_fussboden_max": 4.43,
+  "boden_ueber_fussboden_ueber_1m": 133,
+  "fussboden_an_tuer": 541,
   "widerlager": {
    "enden": 12,
-   "stuetzmauern_ersetzt": 11,
-   "fluegel_stuecke": 144,
-   "stirnwaende": 1
+   "hinterfuellt": 121
+  },
+  "kanten": {
+   "kai": 652,
+   "steil": 72,
+   "sport": 10,
+   "widerlager": 24,
+   "felder_trocken": 22,
+   "hinterfuellt": 121,
+   "zellen": 811
   },
   "boden": {
    "png_kb": 179,
-   "bildpunkte_anders_als_feld": 85445,
-   "stufenfelder_ersetzt": 113,
-   "stufenfelder_geprueft": 476,
-   "brueckenfelder_unter_platte": 2192,
+   "bildpunkte_anders_als_feld": 85460,
+   "stufenfelder_ersetzt": 119,
+   "stufenfelder_geprueft": 490,
+   "brueckenfelder_unter_platte": 2102,
    "flaechen": {
     "parkplaetze": 20,
     "hoefe_als_parkplatz": 7,
@@ -33,7 +40,7 @@
    }
   },
   "gelaender_stuecke": 398,
-  "stuetzmauer_stuecke": 129,
+  "stuetzmauer_stuecke": 0,
   "durchfahrten": [
    {
     "feld": [
@@ -237,7 +244,7 @@
   },
   {
    "n": "Test: auf Brücke Ring (Ost)",
-   "x": 2145.0,
+   "x": 2142.0,
    "z": 90.0,
    "blick": 1.571,
    "k": "Brücken und Wasser"
@@ -389,12 +396,12 @@
    "k": "Plätze und Hang"
   },
   {
-   "n": "Test: Ring Ost Brückenanfang (Buckel, offen)",
+   "n": "Test: Ring Ost Brückenanfang (Buckel, 14.11.)",
    "x": 2016.0,
    "z": 99.0,
    "blick": 1.571,
    "fest": 1,
-   "k": "Offene Befunde"
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Ring West, Wasser unter der Brücke (22:38)",
@@ -434,7 +441,7 @@
    "z": 1734.9,
    "blick": -1.571,
    "fest": 1,
-   "k": "Brücken und Wasser"
+   "k": "Neu zum Testen"
   },
   {
    "n": "Test: Marktplatz (folgt dem Hang, 23:39)",
@@ -453,36 +460,36 @@
    "k": "Neu zum Testen"
   },
   {
-   "n": "Test: Schräge, Hof am Ufer uneben (offen, 00:08)",
+   "n": "Test: Schräge, Hof am Ufer (00:08)",
    "x": 408.0,
    "z": 897.0,
    "blick": -2.4,
    "fest": 1,
-   "k": "Offene Befunde"
+   "k": "Neu zum Testen"
   },
   {
-   "n": "Test: Hafen, Hof am Wasser (gemeldet 23:58, offen)",
+   "n": "Test: Hafen, Hof am Wasser (Kaikante, 23:58)",
    "x": 510.0,
    "z": 1749.0,
    "blick": -0.6,
    "fest": 1,
-   "k": "Offene Befunde"
+   "k": "Neu zum Testen"
   },
   {
-   "n": "Test: Ufer-Kante am Kai (I, offen)",
+   "n": "Test: Ufer-Kante am Kai (Kaikante)",
    "x": 684.0,
    "z": 1812.0,
    "blick": 3.1416,
    "fest": 1,
-   "k": "Offene Befunde"
+   "k": "Neu zum Testen"
   },
   {
-   "n": "Test: Ufer-Kante an der Schräge (I, offen)",
+   "n": "Test: Ufer-Kante an der Schräge (Kaikante)",
    "x": 411.0,
    "z": 870.0,
    "blick": -1.571,
    "fest": 1,
-   "k": "Offene Befunde"
+   "k": "Brücken und Wasser"
   },
   {
    "n": "Test: Wartehäuschen auf der Fahrbahn (offen)",
@@ -690,7 +697,7 @@
    "z": 217.5,
    "blick": 3.142,
    "fest": 1,
-   "k": "Sonderbauten"
+   "k": "Neu zum Testen"
   },
   {
    "n": "Supermarkt SHNIDL",

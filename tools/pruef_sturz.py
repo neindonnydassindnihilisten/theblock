@@ -37,6 +37,7 @@ for dj, di in ((0, 1), (1, 0)):
     a = (slice(0, m - dj), slice(0, n - di)); b = (slice(dj, m), slice(di, n)); beide = frei[a] & frei[b]
     # Bodenebene gegen Bodenebene
     d = np.abs(G_[a] - G_[b]); fest = FEST[a] & FEST[b]
+    beide = beide & ~(W.bruch_kreuzt(X[a], Z[a], X[b], Z[b]) & (d > 1.5))      # Bruchkante über 1,5 m: der Motor sperrt (hinauf über 0,6, hinab über 1,5 m) – wie eine Wand (14.11.)
     strasse = STRASSE[a] & STRASSE[b]
     for art, maske in (('A', beide & fest & (d > 1.0)), ('B', beide & strasse & (d > .35) & (d <= 1.0)), ('F', beide & fest & ~strasse & (d > .3) & (d <= 1.0)), ('E', beide & ~fest & (d > 1.0))):
         for j, i in zip(*np.nonzero(maske)): fund.append((art, j, i, j + dj, i + di, float(d[j, i])))
@@ -72,6 +73,8 @@ PL = np.array(_pi, bool)
 for dj, di in ((0, 2), (2, 0)):                       # über 3 m (zwei Rasterschritte): der Boden zwischen zwei Höhenpunkten ist eine schiefe Fläche, keine senkrechte Stufe
     a = (slice(0, m - dj), slice(0, n - di)); b = (slice(dj, m), slice(di, n)); beide = frei[a] & frei[b] & frei[(slice(dj // 2, m - dj // 2), slice(di // 2, n - di // 2))]
     d = np.abs(G_[a] - G_[b]); mk = beide & (PL[a] | PL[b]) & (d > .5) & np.isnan(DK[a]) & np.isnan(DK[b])
+    _xm = (X[a] + X[b]) / 2; _zm = (Z[a] + Z[b]) / 2
+    mk &= ~(W.bruch_kreuzt(X[a], Z[a], _xm, _zm) | W.bruch_kreuzt(_xm, _zm, X[b], Z[b]))      # gewollte Kante (Bruchkante) – keine Schräge
     for j, i in zip(*np.nonzero(mk)): fund.append(('H', j, i, j + dj, i + di, float(d[j, i])))
 # I Steile Kante am Ufer auf befestigtem Boden (Regel 23:39; Fehler F32: Graben am Brückenanfang lag zwischen zwei Rasterpunkten zu 1,5 m):
 #   feines Raster 0,5 m in Feldern bis 2 Felder neben Wasser; zwei betretbare Nachbarn auf Straße, Gehweg, Platz oder Sand mit über 0,35 m Höhenunterschied (steiler als 70 %), ohne Wand dazwischen

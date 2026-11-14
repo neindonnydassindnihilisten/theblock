@@ -113,7 +113,7 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 ## 8. Befundliste (wird nicht sofort behoben)
 | Befund | Ort | Stand |
 |---|---|---|
-| Buckel am Anfang der Brücke Ring Ost, im Spiel spürbar; Ursache nach der Behebung vom 13.11. nicht gefunden | Feld 677,33 | offen |
+| Buckel am Anfang der Brücke Ring Ost | Feld 677,33 | behoben 14.11., 00:48 – Ursache: Höhe in Dezimetern gespeichert (jetzt Zentimeter) |
 | G: 185 Stellen mit Buckel oder Kante, 172 an Kreuzungen | ganze Karte | offen |
 | 13 Stellen G auf Strecken, größte 0,4 m (Kaistraße Ost) | 714,552 u. a. | Ursache nicht geprüft |
 | 1 Übergang | 240,352 | nächste Kartenrunde |
@@ -121,22 +121,22 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 | W2: 3 geschlossene Höfe ohne Zugang (360, 94, 61 m²) | 301,399 · 411,482 · 333,480 | mit Stück 2 (Durchgänge) |
 | W3: ein Wartehäuschen steht auf der Fahrbahn | 290,517 | mit Stück 4 |
 | Marktplatz: 1 m Stufe zur Straße im Norden und im Süden (Platz waagerecht auf 4 % Gefälle; Regel „Plätze eben“) – ebenso Basketballplatz 0,7 m, Parkplatz 0,6 m | 385,496 · 385,512 | behoben 23:45 (Plätze am Hang, Sportplätze mit Mauer; H = 0) |
-| I: Kai- und Uferkante ohne Mauer – Boden fällt auf den letzten 1,5 m zum Wasser ab (717 Schritte an 13 Stellen, bis 0,8 m auf 0,5 m) | 228,606 · 135,290 · 268,608 u. a. | offen – wartet auf Bestätigung (Vorschlag: Kaimauer an der Feldkante, Boden bis zur Kante eben) |
-| Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden (seit der Fußboden der Tür folgt; vorher 11) | ganze Karte | offen – sichtbar als Haus, das in den Hang greift |
+| I: Kai- und Uferkante ohne Mauer | 228,606 · 135,290 · 268,608 u. a. | behoben 14.11. (Kaikante); Rest 14 Schritte an 7 Stellen, 0,4–0,6 m | zur Kante eben) |
+| Hanghäuser: an 126 Häusern liegt der Boden irgendwo über 1 m über dem Fußboden | ganze Karte | offen – Abgraben versucht und zurückgenommen (Gräben); Generator, Bauzettel B |
 | E: 29 Schritte steiler als 1 : 1,5 am Ufer (vorher 7) | am Wasser | offen |
 | F: Stufe auf Hof/Platz 0,3–1 m (seit 23:45: 7.463; Plätze über 0,5 m jetzt eigene Fehlerart H) | Höfe | offen – größte Stellen noch ansehen (Regel 23:39) |
 | A: Sturz 1,6 m am Ende der Schräge (seit Widerlager 22:52) | 134,316 | behoben 23:22 (Hinterfüllung) |
 | Graben (Loch) seitlich hinter 7 Brückenenden, bis 6 m tief (gemeldet 23:15) | Kaistraße, Schräge, Kanalbrücke | behoben 23:22, Prüfung K7 = 0 |
-| Aufgefüllte Wasserfelder am Widerlager zeigen Sand, nicht begehbar | 7 Brückenenden | offen – mit dem Generator-Umbau |
+| Aufgefüllte Wasserfelder am Widerlager zeigen Sand, nicht begehbar | 7 Brückenenden | behoben 14.11. (werden Gehweg) |
 | Unsichtbare Wand auf der Brücke (Mauern unter der Platte mit Kollision) | Kaistraße West u. a., 44 Körper | behoben 00:13 (K8 = 0) |
-| Seit 00:13: Mauern unter Brückenplatten ohne Kollision, daneben am Ufer fehlt der Halt (A 5 → 7, E 47 → 156) | Brückenenden | offen – Kollision mit Höhe, Bauzettel „Ufer und Kanten“ |
-| Hof am Ufer der Schräge uneben, Treppe aus 3-m-Mauerstücken | 135,300 | offen – Bauzettel „Ufer und Kanten“ (keine Mauerstücke an Kanten) |
+| Mauern unter Brückenplatten | Brückenenden | behoben 14.11. – keine Mauerstücke mehr, Kanten im Boden, Kollision mit Höhe |
+| Hof am Ufer der Schräge uneben, Treppe aus 3-m-Mauerstücken | 135,300 | behoben 14.11. (Höfe eben, keine Mauerstücke) |
 | P1d: 468 Bildpunkte Ufer ohne Wasserspiegel an den Enden der Schräge | 134,316 u. a. | offen |
 | W2: Flächen unter Brücken als Inseln (seit 23:22: 3 Inseln, 515 m²) | unter Brücken | offen – meist gewollt (nicht begehbar), Prüfung soll sie ausnehmen |
 | Brücken schräg zum Raster (Geländer gegen gerades Ufer) | Kanalbrücke, Kaistraße, Schräge | Entscheidung 23:15: erst Generator wellenfrei umbauen (Bauzettel folgt) |
-| Passanten stecken in Brückenplatten (D) | alle Brücken | später |
+| Passanten stecken in Brückenplatten (D) | alle Brücken | behoben 14.11. |
 | Türrichtung (ax, ay) der Karte passt an 7 Läden nicht zur Wand des Türfelds (z. B. Haus 242, 249, 651, 929) – Dachfirst richtet sich nach ax, ay | Mitte, Ostkreuz, Kanalviertel | offen – Generator |
-| Ladenschrift: eine Platzhalter-Schrift für alle | alle Läden | Projektinhaber entscheidet |
+| Ladenschrift: eine Platzhalter-Schrift für alle | alle Läden | erledigt 14.11., 00:22 (angelehnt an die Vorbilder) |
 
 ## 9. Stand der Stücke
 ### Stück 1 – Boden fertig (13.11., 21:00)
@@ -147,3 +147,5 @@ Rahmen 45. Höchstens drei Versuche je Bild, Selbstprüfung vor dem Zeigen, eige
 ### Stück 3 – Eingänge und Läden (13.11., 23:02)
 - 13 Fronten erzeugt und geprüft; 86 Läden mit Front und Name, 7 Sonderbauten mit Schild (siehe entscheidungen 23:02). Prüfung M9: 0 Fehler.
 - Offen in Stück 3: Eingänge der Wohnhäuser (Treppen, Türen) – nicht Teil der 13 Bilder.
+| C: Brückenplatte endet seitlich am Ende 0,3–0,4 m über der Straße daneben (seit die Flügelmauern weg sind) | 7 Brückenenden | offen – klein |
+| G: Kanten an Kreuzungen (1.091 Schritte an 171 Stellen, bis 0,5 m) | Kreuzungen | offen – Ursache nicht gesucht |

@@ -43,3 +43,11 @@ Selbsttest gleich · Maßvergleich 13 von 13 · Sturzkarte: A 5, B 287 (Straße 
 **Geändert an den Prüfungen (mit Grund):** Sturzkarte trennt Straße (B) von Hof und Platz (F) und misst B ab 23 % (die Karte erlaubt 22 %); Geländer zählen als Halt auf der Platte (wie die Regel im Motor). P5a prüfte ein Feld zu weit (Türen in 3 m breiten Durchgängen galten als versperrt) – berichtigt. Straßenhöhe und Suchlauf messen jetzt standardmäßig die gebaute Welt (`dist/der-block-rohbau.html`, mit Brückenplatten), `KARTE_ROH=1` das rohe Gelände. Test `rohbau-1b` läuft über feste Rechenschritte statt echter Wartezeit (Lehre F21; das feinere Gelände macht das Zeichnen hier ohne Grafikkarte langsamer).
 
 **Nachtrag 13.11., 23:45:** `pruef_welt_bau.py` K7 Widerlager ohne Graben (Boden hinter jedem Plattenende, zwischen den Flügelmauern, nicht mehr als 0,6 m unter der Platte). Seit 14.11., 00:13: K8 unsichtbare Wand (Körper mit Kollision unter einer Brückenplatte; die Kollision im Motor kennt keine Höhe). `pruef_masse.py` M9 Läden (Front oder Schild an der Tür, nach außen, am Boden, Name, unverzerrt). `pruef_welt_karte.py` P4: Markt, Fest, Parken, Lager dürfen dem Hang folgen (bis 8,5 %).
+
+**Nachtrag 14.11., 00:48 (Bauzettel „Ufer und Kanten“):**
+- Bruchkanten: `welt_lesen.Welt.hoehe` rechnet wie der Motor (`tools/welt_kanten.py`). `Welt.bruch_kreuzt()` sagt, ob ein Schritt eine Kante kreuzt.
+- Sturzkarte: Ein Schritt über eine Kante von mehr als 1,5 m zählt wie eine Wand (der Motor sperrt). H rechnet über Kanten nicht als Schräge.
+- Wege: Über eine Kante geht es höchstens 0,6 m hinauf.
+- Selbsttest: jeder vierte Punkt in einer Zelle mit Kante.
+- **Nahtrunde:** `node test/nahtrunde.cjs [datei] [arten] [je art]` im Arbeitsordner, dann `python3 tools/nahtrunde_blatt.py <ordner>`. Ergebnis: Bilder der schlimmsten Stellen je Prüfart (Lehre 5 aus F32/F33). Läuft am Ende jeder Lieferung mit der Bildrunde.
+

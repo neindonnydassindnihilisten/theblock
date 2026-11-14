@@ -19,10 +19,9 @@ FM = D['feld']; W, H = D['w'], D['h']; G = D['gel']; GW, GH, GS = G['w'], G['h']
 T = np.zeros(W * H, np.uint8); i = 0
 for k in range(0, len(D['t']), 2): T[i:i + D['t'][k + 1]] = D['t'][k]; i += D['t'][k + 1]
 T = T.reshape(H, W)
-def hoehe(x, z):
-    u = min(max((x - GS / 2) / GS, 0), GW - 1.000001); v = min(max((z - GS / 2) / GS, 0), GH - 1.000001)
-    i, j = int(u), int(v); a, b = u - i, v - j; h00, h10, h01, h11 = GZ[j, i], GZ[j, i + 1], GZ[j + 1, i], GZ[j + 1, i + 1]
-    return float(h00 + a * (h10 - h00) + b * (h11 - h10) if a >= b else h00 + b * (h01 - h00) + a * (h11 - h01))
+import welt_kanten as _WK
+_BB = __import__('welt_lesen').gel_bruch(G); _CB = _WK.zellen(_BB) if _BB is not None else None
+def hoehe(x, z): return float(_WK.hoehe(GZ, _BB, GS, x, z, _CB)[0])        # wie der Motor, mit Bruchkanten (14.11.)
 def feldtyp(x, z): return int(T[min(H - 1, max(0, int(z / FM))), min(W - 1, max(0, int(x / FM)))])
 BR = D['bruecken']
 for b in BR: b['bb'] = (min(q[0] for q in b['p']), min(q[1] for q in b['p']), max(q[0] for q in b['p']), max(q[1] for q in b['p']))

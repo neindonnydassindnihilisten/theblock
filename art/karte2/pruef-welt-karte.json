@@ -9,32 +9,32 @@
  {
   "nr": "P1b",
   "was": "Wasserfelder ohne Spiegel · Grund weniger als 0,3 m unter dem Spiegel",
-  "n": 29,
+  "n": 22,
   "von": 103792,
   "bsp": [
-   "ohne Spiegel 0",
-   "Grund zu hoch 29"
+   "ohne Spiegel 22",
+   "Grund zu hoch 0"
   ]
  },
  {
   "nr": "P1c",
   "was": "Landfelder am Wasser, deren Boden unter dem Spiegel liegt (trockene Senke)",
   "n": 0,
-  "von": 3506,
+  "von": 3502,
   "bsp": []
  },
  {
   "nr": "P1d",
   "was": "Bildpunkte mit Wasser- oder Uferboden ohne Wasserspiegel (auch unter Brücken)",
-  "n": 468,
-  "von": 417136,
+  "n": 316,
+  "von": 416896,
   "bsp": [
    "bei 120,300",
    "bei 120,304",
    "bei 128,308",
    "bei 128,312",
-   "bei 128,416",
-   "bei 128,420"
+   "bei 128,420",
+   "bei 128,424"
   ]
  },
  {

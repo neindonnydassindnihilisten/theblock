@@ -1,7 +1,7 @@
 # THE BLOCK – Wege-Prüfung (13.11.2026, Bauzettel „Karte V1“, Abschnitt 3: Werkzeug vor dem Bau).
 # Fragt für die gebaute Welt: Wohin kommt man zu Fuß vom Start (Bahnhofsvorplatz)? Gerechnet wie der Motor (gang()):
 #   ein Punkt ist begehbar, wenn dort kein Körper mit Kollision steht (Radius der Figur 0,38 m) und kein gemaltes Wasser ohne Platte liegt;
-#   ein Schritt zum Nachbarn geht, wenn es höchstens 1,5 m hinuntergeht. Hinauf begrenzt der Motor nicht – außer auf eine Brückenplatte (höchstens 1,5 m).
+#   ein Schritt zum Nachbarn geht, wenn es höchstens 1,5 m hinuntergeht. Hinauf: über eine Bruchkante höchstens 0,6 m (seit 14.11.), auf eine Brückenplatte höchstens 1,5 m.
 #   Raster 1 m, Nachbarn in vier Richtungen, gerichtete Breitensuche (scipy).
 # W1  Türen: Jeder Eingang der Karte ist vom Start aus erreichbar (Punkt im Eingangsfeld oder höchstens 1,5 m davor).
 # W2  Inseln: begehbare Flächen über 30 m², die man vom Start aus nicht erreicht (Höfe ohne Zugang, abgeschnittene Ecken).
@@ -39,7 +39,8 @@ for dz, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
     A = np.s_[max(0, -dz):NZ - max(0, dz), max(0, -dx):NX - max(0, dx)]
     Bs = np.s_[max(0, dz):NZ + min(0, dz), max(0, dx):NX + min(0, dx)]
     ga, gb = geh[A], geh[Bs]; ha, hb = b[A], b[Bs]; pb = auf_platte[Bs]
-    ok = ga & gb & (hb >= ha - 1.5) & ~(pb & (hb > ha + 1.5))
+    kr = W.bruch_kreuzt(X[A], Z[A], X[Bs], Z[Bs])                      # Bruchkante: hinauf höchstens 0,6 m (Motor, 14.11.)
+    ok = ga & gb & (hb >= ha - 1.5) & ~(pb & (hb > ha + 1.5)) & ~(kr & (hb > ha + .6))
     quellen.append(idx[A][ok]); ziele.append(idx[Bs][ok])
 q = np.concatenate(quellen); z_ = np.concatenate(ziele)
 G = csr_matrix((np.ones(len(q), np.int8), (q, z_)), shape=(NX * NZ, NX * NZ))
