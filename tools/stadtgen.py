@@ -1701,6 +1701,9 @@ data = dict(
     bahn=dict(p=r2(BAHN), w=BAHN_W, h=C['bahn']['h'], nach=C['bahn'].get('nach', {}), bhf=[dict(n=b['n'], x=round(b['x'], 2), y=round(b['y'], 2), tx=round(b['tx'], 3), ty=round(b['ty'], 3), tu=b['tu']) for b in BAHNHOF]),
     viertel=dict(list=[dict(k=v['k'], n=v['n'], art=VART.get(v['n'], 'einfach'), schicht=v['schicht'], benannte=v['benannte']) for v in VT], xs=list(range(0, W + 1, G)), ys=list(range(0, H + 1, G)), c=gz),
     orte=ORTE, **(dict(orte2=ORTE2, gelaende=GELAENDE, werk=WERK, hafen=HAFEN, blockrand=BLOCKRAND, grundstuecke=GRUNDST, sonderbauten=SONDER) if HOEHE2 is not None else {}), netz=NETZ, gebaeude=GEB, ecken=[dict(n=f['n'], viertel=f['viertel'], bau=f['bau']) for f in FL], parkplaetze=[r2(p) for p in PARKPL], welt=WELT, kacheln=KACH)
+if HOEHE2 is not None:                                           # Ebenen der Grundstücke (Bauzettel B, B1, 14.11.2026): Höfe auf Ebenen im Abstand von 3 m; Straßen bleiben, wie sie sind
+    import karte_ebenen
+    data['ebenen'] = karte_ebenen.rechne(np.asarray(t).reshape(H, W), HOEHE2, FM); print('Ebenen der Grundstücke:', json.dumps(data['ebenen']['zahlen'], ensure_ascii=False))
 json.dump(data, open(ZIEL, 'w'), separators=(',', ':'), ensure_ascii=False, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 # Bauauftrag: alle Gebäude, die ein eigenes Bild brauchen (Läden, feste Bauten, kaufbare) – Vorgaben für die Bildgenerierung
 BA = [g for g in GEB if g['laden'] or g['kaufbar'] or g['name']]

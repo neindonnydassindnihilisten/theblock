@@ -55,6 +55,11 @@ def main():
     n06 = int(((dx > .6) & mx).sum() + ((dz > .6) & mz).sum())
     print('2  Höhensprünge zwischen Nachbarfeldern über 0,6 m (trocken): %d · alle heute ohne Bauwerk-Art (Ziel B1: jeder mit Art)\n' % n06)
 
+    if B.get('ebenen'):                                                   # seit B1: Ebenen der Höfe stehen in der Karte
+        z_ = B['ebenen']['zahlen']
+        print('2b Ebenen der Höfe (Karte, Feld „ebenen“): %d von %d Höfen (ab %d m²) · %.0f %% der Hoffläche auf einer Ebene · %d Terrassen · %d m Stufenkante zwischen Ebenen · Ebenen %s m' % (
+            z_['hoefe_mit_ebene'], z_['hoefe'], B['ebenen']['min_hof_m2'], 100 * z_['anteil_hofflaeche'], z_['terrassen'], z_['stufenkanten_m'], ', '.join('%g' % e for e in z_['ebenen'])))
+        print('   Ziel B1: über 85 % der Hoffläche (Talhänge und Kai bleiben, wie sie sind)\n')
     # 3 A1 Tiefe der Ebenen
     Zg = ndi.gaussian_filter(Zf, 8)
     idx = np.full(Zg.shape, -1, np.int16)

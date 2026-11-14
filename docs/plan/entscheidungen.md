@@ -1160,3 +1160,13 @@ Wortlaut (03:03): „1. So wie du es für richtig hälst 2. Probieren wir aus 3.
 - **Dachkanten realistisch:** Buden und Imbisse mit echten Maßen (Kiosk etwa 2,5–2,8 m, also erreichbar), Supermärkte und Hallen nach echter Bauhöhe (ab 4 m); keine Kante im Niemandsland 2,9–3,4 m.
 - **Kai:** Kante 1,5 m über dem Wasser, Treppen und Leitern – ja.
 - **Okay für B0** (Prüfwerkzeuge, Plan der Ebenen als Bild, Annahmen prüfen).
+
+## 14.11.2026, 03:13 – Grundstücke auf Ebenen, Straßen gleiten; Okay für B1
+Wortlaut (03:12): „Einverstanden, los gehts“
+- Nach der Messung B0 (das Gerüst hat für Rampen keinen Platz): **Grundstücke auf Ebenen, Straßen steigen gleichmäßig.** Höfe, Plätze, Sportplätze und Erdgeschosse liegen auf Ebenen im Abstand von 3 m; Straßen behalten ihr Gefälle nach Klasse, Kreuzungen eben. Talhänge an Kanal und Wallgraben bleiben Hang.
+- **Okay für B1.**
+
+## 14.11.2026, 03:59 – B1, erster Teil gebaut
+- Karte mit Feld „ebenen“ (152 Höfe, 89 % der Hoffläche, 224 Terrassen); Welt mit Hofkanten, Stützmauern, 63 Hoframpen, 48 Treppen (Rohform); 210 Kreuzungen ausgeglichen. Karte sonst unverändert (Kartenvergleich).
+- Sturzkarte: B 272 → 88, F 4.445 → 3.161, G 1.091 → 229; neue Zeile J für gebaute Kanten. Sammellauf ohne Fehler, Autoläufe kommen an (nach Korrektur des Testwegs).
+- Offen aus B1: Hanghäuser als Daten, Türrichtung, Brückenenden, Plätze, richtige Treppen. Einzelheiten: `bauzettel-generator.md` Abschnitt 11.

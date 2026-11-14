@@ -51,3 +51,11 @@ Selbsttest gleich · Maßvergleich 13 von 13 · Sturzkarte: A 5, B 287 (Straße 
 - Selbsttest: jeder vierte Punkt in einer Zelle mit Kante.
 - **Nahtrunde:** `node test/nahtrunde.cjs [datei] [arten] [je art]` im Arbeitsordner, dann `python3 tools/nahtrunde_blatt.py <ordner>`. Ergebnis: Bilder der schlimmsten Stellen je Prüfart (Lehre 5 aus F32/F33). Läuft am Ende jeder Lieferung mit der Bildrunde.
 
+
+**Nachtrag 14.11., 03:32 (Bauzettel B, Lieferungen B0 und B1; Kletter-Studie):**
+- **Neu `tools/pruef_ebenen.py`:** Anteil der Wegknoten auf einer Ebene, Höhensprünge im Raster, Ebenen der Höfe aus der Karte, Tiefe der Ebenen, Gerüst gegen Stufenlinien, Häuser über 3 m Hang, Kaikante über der Wasserfläche. Dazu der Plan `art/karte2/plan-ebenen.png`.
+- **Neu `tools/karte_vergleich.py <alt> <neu>`:** Häuser, Läden, Orte, Sonderbauten, Netz: geblieben, verschoben, weg, neu. Jeder verlorene Laden einzeln.
+- **Neu `tools/kantenhoehen.py`:** Höhe aller Kanten (Boden, Körper, Brücken) in den Stufen der Bewegungsregel.
+- **Sturzkarte, neue Zeile J:** gebaute Kante abseits der Straße (Bruchkante: Hofkante, Stützmauer, Kai, Sportplatz). Sie zählt nicht mehr in A und F. Auf der Straße selbst bleibt jede Stufe ein Fehler (B). Grund: Seit B1 sind Stufen zwischen Hof-Ebenen gewollt und haben eine Art.
+- **Sturzkarte I** zählt gebaute Kanten abseits der Straße nicht mehr (Zeile J).
+- **Uhrzeit-Prüfung** (`tools/regelcheck.py uhrzeit`): jede Zeitangabe von heute in allen Plan-Docs gegen die Dateizeit.

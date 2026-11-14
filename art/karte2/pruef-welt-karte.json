@@ -62,9 +62,11 @@
  {
   "nr": "P4",
   "was": "Plätze mit zu viel Höhenunterschied (Sport über 0,6 m; Markt, Fest, Parken, Lager steiler als 8,5 %)",
-  "n": 0,
+  "n": 1,
   "von": 42,
-  "bsp": []
+  "bsp": [
+   "Skaterplatz bei 203,516: 3.0 m auf 48 m"
+  ]
  },
  {
   "nr": "P5a",

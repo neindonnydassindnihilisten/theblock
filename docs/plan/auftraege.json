@@ -9029,6 +9029,80 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0312",
+   "zeit": "2026-11-14 03:12",
+   "system": "generator",
+   "wortlaut": "Einverstanden, los gehts",
+   "bezug": "Antwort 03:10: 1. Grundstücke auf Ebenen, Straßen steigen gleichmäßig – einverstanden? 2. Okay für B1 (ganze Karte neu erzeugen)?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festhalten: Grundstücke auf Ebenen, Straßen gleiten; Okay für B1",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Grundstücke auf Ebenen, Straßen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B1 bauen: Ebenen für Höfe, Plätze, Häuser; Kreuzungen eben; Hanghäuser H3; Stufen mit Bauwerk-Art; Karte und Welt neu erzeugt",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "## 11. Ergebnis B1"
+       ]
+      }
+     ],
+     "fehlt": "Hanghäuser nach H3 als Daten je Haus, Türrichtung an 7 Läden, Brückenenden (C), Plätze auf Ebenen, Treppen als richtige Treppen – zweiter Teil von B1"
+    },
+    {
+     "nr": 3,
+     "text": "B1 messen: Ebenen-Prüfung, Sturzkarte, Kartenvergleich, Sammellauf – vorher und nachher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator.md",
+       "enthaelt": [
+        "vorher",
+        "nachher"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sprungpunkte „Test: …“ für B1 und Lieferung der Spieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "Test: Ebenen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/welt_bau.py",
+       "enthaelt": [
+        "Test: Kreuzung eben"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

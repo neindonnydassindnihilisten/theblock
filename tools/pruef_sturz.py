@@ -39,6 +39,11 @@ for dj, di in ((0, 1), (1, 0)):
     d = np.abs(G_[a] - G_[b]); fest = FEST[a] & FEST[b]
     beide = beide & ~(W.bruch_kreuzt(X[a], Z[a], X[b], Z[b]) & (d > 1.5))      # Bruchkante über 1,5 m: der Motor sperrt (hinauf über 0,6, hinab über 1,5 m) – wie eine Wand (14.11.)
     strasse = STRASSE[a] & STRASSE[b]
+    # Kante mit Bauwerk (Bauzettel B, B1, 14.11.): Bruchkanten sind gebaute Kanten mit Art (Hofkante, Stützmauer, Kai, Sportplatz) – kein Fehler, eigene Zeile J.
+    # Auf der Straße selbst (beide Punkte Fahrbahn, Gehweg oder Brücke) bleibt jede Stufe ein Fehler.
+    kr = W.bruch_kreuzt(X[a], Z[a], X[b], Z[b]); gebaut = kr & ~strasse
+    for j, i in zip(*np.nonzero(beide & gebaut & fest & (d > .3))): fund.append(('J', j, i, j + dj, i + di, float(d[j, i])))
+    beide = beide & ~gebaut
     for art, maske in (('A', beide & fest & (d > 1.0)), ('B', beide & strasse & (d > .35) & (d <= 1.0)), ('F', beide & fest & ~strasse & (d > .3) & (d <= 1.0)), ('E', beide & ~fest & (d > 1.0))):
         for j, i in zip(*np.nonzero(maske)): fund.append((art, j, i, j + dj, i + di, float(d[j, i])))
     # Plattenebene: von der Platte zum Nachbarn
@@ -91,15 +96,16 @@ for _f0 in range(0, len(_jj), 20000):
         ok = (t0 != 4) & (t1 != 4) & np.isin(t0, (1, 2, 8, 9, 14, 20)) & np.isin(t1, (1, 2, 8, 9, 14, 20)) & (np.abs(b0 - b1) > .35)
         ok &= ~W.gesperrt(x0, z0) & ~W.gesperrt(x1, z1)
         ok &= np.isnan(k0) & np.isnan(k1)                     # Plattenränder prüft D (mit Geländer)
+        ok &= ~(W.bruch_kreuzt(x0, z0, x1, z1) & ~(np.isin(t0, (1, 2, 9)) & np.isin(t1, (1, 2, 9))))   # gebaute Kante (Bruchkante) abseits der Straße: Zeile J
         for k in np.nonzero(ok)[0]:
             if kein_hindernis(x0[k], z0[k], x1[k], z1[k]): fund.append(('I', int(z0[k] / S), int(x0[k] / S), int(z1[k] / S), int(x1[k] / S), float(abs(b0[k] - b1[k]))))
 # Wände zwischen zwei Punkten prüfen (dünne Mauern liegen zwischen den Rasterpunkten)
 fund = [f for f in fund if kein_hindernis(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]) and not (f[0] == 'D' and am_gelaender(xs[f[2]], zs[f[1]], xs[f[4]], zs[f[3]]))] if len(fund) < 400000 else fund
 NAMEN = dict(A='Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)', B='Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)', F='Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)', C='Brückenplatte endet mitten auf der Straße',
-             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)', G='Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)', H='Kante auf oder an einem Platz (über 0,5 m auf 3 m; Fehler)', I='Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)')
+             D='Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)', E='Hang steiler als 1 : 1,5 (Wiese, Ufer)', G='Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)', H='Kante auf oder an einem Platz (über 0,5 m auf 3 m; Fehler)', I='Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)', J='Gebaute Kante abseits der Straße (Hofkante, Stützmauer; kein Fehler)')
 erg = {}
 print('Sturzkarte: %s · Raster %.1f m · %d begehbare Punkte' % (DATEI, S, int(frei.sum())))
-for art in 'ABFCDEGHI':
+for art in 'ABFCDEGHIJ':
     F = [f for f in fund if f[0] == art]; M = np.zeros((m, n), bool)
     for f in F: M[f[1], f[2]] = True
     lab, k = ndi.label(M, structure=np.ones((3, 3)))
@@ -117,8 +123,8 @@ json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open('art/karte2/pruef-st
 # Übersichtsbild: Karte grau, Funde farbig
 from PIL import Image, ImageDraw
 im = np.full((m, n, 3), 236, np.uint8); im[STRASSE] = (200, 200, 200); im[T_ == 4] = (190, 210, 230); im[W.gesperrt(X, Z) & (T_ != 4)] = (150, 140, 135)
-FARBE = dict(H=(120, 0, 0), I=(0, 0, 120), A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), G=(255, 0, 160), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
-for art in 'EFDBGCAHI':
+FARBE = dict(J=(150, 150, 210), H=(120, 0, 0), I=(0, 0, 120), A=(220, 0, 0), B=(255, 140, 0), F=(230, 200, 0), G=(255, 0, 160), C=(160, 0, 200), D=(0, 120, 220), E=(70, 160, 70))
+for art in 'JEFDBGCAHI':
     for f in fund:
         if f[0] == art: im[f[1], f[2]] = FARBE[art]
 bild = Image.fromarray(im); bild = bild.resize((n // 1, m // 1)); dr = ImageDraw.Draw(bild)

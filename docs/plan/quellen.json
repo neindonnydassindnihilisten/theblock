@@ -1407,12 +1407,13 @@
   {
    "id": "Q-GB1",
    "quelle": "re3-Studie 25 und 31",
-   "inhalt": "Höhe als Plateaus mit Rampen (viele Straßen auf wenigen Stufen, Rampen dazwischen), nicht stetiges Gefälle; wenige Stufen von 5 bis 10 m",
+   "inhalt": "Höhe als Plateaus mit Rampen (viele Straßen auf wenigen Stufen, Rampen dazwischen), nicht stetiges Gefälle; wenige Stufen von 5 bis 10 m – B1 (14.11.): als Ebenen der Höfe im Abstand von 3 m; Straßen gleiten (Entscheidung 03:12 nach Messung B0)",
    "wohin": "generator",
    "systeme": [
     "generator"
    ],
-   "status": "offen"
+   "status": "drin",
+   "wo": "tools/karte_ebenen.py:def rechne"
   },
   {
    "id": "Q-GB2",
@@ -1457,12 +1458,13 @@
   {
    "id": "Q-GB6",
    "quelle": "strassenbau S21, S22",
-   "inhalt": "Kreuzungen eben (höchstens 4 %), Kuppen ausgerundet – Befund G an Kreuzungen",
+   "inhalt": "Kreuzungen eben (höchstens 4 %), Kuppen ausgerundet – Befund G an Kreuzungen – B1 (14.11.): Kreuzungsfläche als gespannte Fläche zwischen den Armen",
    "wohin": "generator",
    "systeme": [
     "generator"
    ],
-   "status": "offen"
+   "status": "drin",
+   "wo": "tools/welt_gelaende.py:kreuzungen_geglaettet"
   },
   {
    "id": "Q-GB7",

@@ -259,3 +259,50 @@ Mit dieser Änderung fallen in B1 weg: Stufenlinien-Abstand zu Kreuzungen, Rampe
 - Straßen weiter nach S20 bis S22, G an Kreuzungen unter 50 Stellen
 
 **Nicht geprüft:** wie sich Häuser verteilen, wenn eine Ebenengrenze mitten durch einen Block läuft (Hanghaus oder Stützmauer im Hof). Das zeigt erst B1 an der Bildrunde. Dafür hast du „Probieren wir aus“ gesagt.
+
+## 11. Ergebnis B1, erster Teil (14.11.2026, 03:59)
+
+**Gebaut:**
+- **Karte:** neues Feld „ebenen“ (`tools/karte_ebenen.py`, vom Generator geschrieben). Je Hof-Feld steht die Ebene (2, 5, 8 … 35 m). Ebenen bekommen 152 von 651 Höfen (alle ab 500 m²), das sind 89 % der Hoffläche, in 224 Terrassen. Ohne Ebene bleiben: Restflächen unter 500 m², Höfe an den Talhängen (über 20 % Gefälle) und am Kai unter 1,5 m.
+- **Welt:**
+  - Höfe liegen waagerecht auf ihrer Ebene.
+  - Zur Straße steht ab 0,3 m eine **Hofkante**, zwischen zwei Ebenen eine **Stützmauer** von 3 m.
+  - **Hoframpe** (9 %), wo die Kante zur Straße über 0,55 m hoch ist: 63 Stück.
+  - **Treppe** zwischen zwei Ebenen desselben Hofs, als Rohform mit 6 Stufen zu 0,5 m: 48 Stück.
+  - Terrassen ohne Zugang bekommen keine Ebene (41 Stück). Dort bleibt der Boden wie bisher.
+- **Kreuzungen:** An 210 Knoten ist die Straßenfläche zwischen den Armen ausgeglichen. Vorher stießen die Felder zweier Straßen mit bis zu 1,2 m Sprung aneinander.
+- **Karte sonst unverändert:** Der Kartenvergleich zeigt 1.296 Häuser, 93 Läden, 69 Orte und 227 Knoten an gleicher Stelle.
+
+**Messung vorher gegen nachher** (Sturzkarte, Schritte an Stellen):
+
+| Zeile | vorher | nachher | |
+|---|---|---|---|
+| A Sturz über 1 m auf befestigter Fläche | 1 an 1 | 3 an 2 | zwei Stellen am Kanalhang (173,237 und 183,323), je 1,0 m |
+| B Stufe auf der Straße | 272 an 53 | 88 an 22 | |
+| C Brückenplatte endet auf der Straße | 14 an 7 | 14 an 7 | nicht angefasst |
+| E Hang steiler als 1 : 1,5 | 152 an 67 | 131 an 47 | |
+| F Stufe auf Hof oder Platz | 4.445 an 298 | 3.161 an 256 | Rest liegt in den Höfen an den Talhängen (bleiben Hang) |
+| G Buckel auf der Straße | 1.091 an 171 | 229 an 57 | Ziel unter 50 Stellen: knapp verfehlt |
+| H Kante am Platz | 0 | 0 | |
+| I steile Uferkante | 14 an 7 | 11 an 6 | |
+| J gebaute Kante abseits der Straße (neu, kein Fehler) | – | 5.884 an 467 | Hofkanten und Stützmauern |
+| W2 nicht erreichbare Flächen | 3 Inseln, 515 m² | 4 Inseln, 678 m² | die drei geschlossenen Höfe, dazu 61 m² zwischen Häusern bei 333,480 |
+| K2 schwebende Körper, K7, K8 | 0 | 0 | |
+| Bodenkanten in Kletterhöhe (`kantenhoehen.py`) | 191 | 4.789 | davon 40 % zwischen 0,6 und 1,8 m, 21 % um 3 m |
+
+**Sammellauf:** Maßvergleich 14 von 14, Selbsttest gleich, 8 Tests ok. Die zwei Autoläufe hingen zuerst an einer neuen Hofkante am Bahnhof (Feld 610,255): Der vorberechnete Fußweg führte über eine 0,7 m hohe Kante. Der Wegfinder der Tests beachtet jetzt gebaute Kanten wie der Motor. Danach kamen beide Läufe an. Die übrigen 8 Tests habe ich nach dieser Korrektur nicht noch einmal laufen lassen; sie betrifft nur den Testweg.
+
+**Noch nicht gebaut aus B1** (zweiter Teil):
+- Hanghäuser nach H3 als Daten je Haus (Sockelart, Türtreppe). Die Häuser stehen wie bisher: Fußboden an der Tür, Wand bis zum tiefsten Boden.
+- Türrichtung an 7 Läden.
+- Brückenenden (C).
+- Plätze: bleiben wie bisher schief am Hang oder eben als Sportplatz.
+- Treppen als richtige Treppen (heute Stufen von 0,5 m Höhe und 3 m Tiefe).
+
+**Was sich im Spiel ändert und was du prüfen solltest:**
+- An vielen Höfen steht jetzt eine Kante zum Gehweg. Bis 0,55 m geht man hinauf, darüber muss man zur Rampe. Klettern gibt es noch nicht (Bewegungsregel kommt danach).
+- Ob Stützmauern, Stufen und Rampen so aussehen, wie du es willst, sieht man nur im Spiel („Probieren wir aus“).
+
+**Abweichungen vom Zettel, ehrlich:**
+- Die Art der Stufe (Hofkante, Stützmauer, Rampe, Treppe) entscheidet die Welt aus den Ebenen der Karte, nicht der Generator. In der Karte stehen nur die Ebenen.
+- 11 % der Hoffläche haben keine Ebene.
