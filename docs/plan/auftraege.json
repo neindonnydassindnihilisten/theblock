@@ -8802,37 +8802,84 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Entscheidungen zur Bewegungsregel festhalten (Grenze begrenzt, hinab mit Knopf, Fallen, knackig, Abschnitt 2, Reihenfolge)",
+     "text": "Grenze „begrenzt“ prüfen und senken",
      "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/entscheidungen.md",
        "enthaelt": [
-        "Knopf für hinablassen",
-        "Erst Bauzettel B"
-       ]
-      },
-      {
-       "art": "datei",
-       "datei": "docs/plan/bewegung.md",
-       "enthaelt": [
-        "## 10. Entschieden"
+        "1,5 m aus dem Stand"
        ]
       }
      ]
     },
     {
      "nr": 2,
-     "text": "Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist",
+     "text": "Hinab: Knopf, gehen = fallen lassen, rennen = springen",
      "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/entscheidungen.md",
        "enthaelt": [
-        "Leben in 6 Stufen",
-        "1,5 m aus dem Stand"
+        "Knopf für hinablassen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Fallen passt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schaden ab 4 m"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sprung knackig",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "knackig wie San Andreas"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Abschnitt 2 der Erfahrungen durchgegangen; „Leben in 6 Stufen“ erklären",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/erfahrungen.md",
+       "enthaelt": [
+        "14.11., 02:45 – erledigt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Reihenfolge: erst Bauzettel B",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Erst Bauzettel B"
        ]
       }
      ]

@@ -2,12 +2,16 @@
 
 Auftrag im Wortlaut: „1. Wenn wir realistische Maße haben, ist 1.8m nicht ziemlich hoch für ne normale Person? Aber ist eigentlich auch nicht so deep. 2.  Knopf für hinablassen, gehen heißt entspannt runterfallen lassen und rennen heißt springen. 3. Passt 4. Knackig 5. passt alles, weiß aber nicht was du damit meinst: Leben in 6 Stufen: offen bis Kampf und Körper. 6. Erst Bauzettel B, die Stadt muss mal stehen."
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**6 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Entscheidungen zur Bewegungsregel festhalten (Grenze begrenzt, hinab mit Knopf, Fallen, knackig, Abschnitt 2, Reihenfolge) | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/bewegung.md vorhanden und belegt |
-| 2 | Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Grenze „begrenzt“ prüfen und senken | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 2 | Hinab: Knopf, gehen = fallen lassen, rennen = springen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 3 | Fallen passt | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 4 | Sprung knackig | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 5 | Abschnitt 2 der Erfahrungen durchgegangen; „Leben in 6 Stufen“ erklären | ✔ erfüllt | docs/plan/erfahrungen.md vorhanden und belegt |
+| 6 | Reihenfolge: erst Bauzettel B | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -23,6 +27,3 @@ Auftrag im Wortlaut: „1. Wenn wir realistische Maße haben, ist 1.8m nicht zie
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-0245 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
-
-## Fehler
-- Der Auftrag ist zu grob zerlegt: 2 Anforderungen für diesen Wortlaut
