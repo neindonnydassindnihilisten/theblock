@@ -1133,3 +1133,7 @@ Wortlaut (02:24): „NPCs sollen auch klettern können, aber nur fitte. Ungesund
 - **Eine Kletterregel für alle Figuren:** Spieler, Passanten, Polizei, Gegner. Wer fit ist, klettert hoch und schnell; Ungesunde und Übergewichtige klettern **begrenzt, nicht gar nicht** (Nachtrag 02:25: „bzw begrenzt klettern können, nicht garnicht“) – niedrigere Kanten, langsamer. Die Werte kommen aus dem System „Körper“.
 - **Abweichung von San Andreas:** Dort zählen Fett und Muskel nur beim Spieler (Quelltext: nur mit Spielerdaten); Passanten klettern dort kaum. Bei uns gilt es für jede Figur.
 - **Dynamisches Entkommen:** Eine Verfolgung zu Fuß hängt davon ab, wer über Mauer, Zaun oder Container mitkommt. Die Fahndung (re3-Studie 8: Polizisten in der Verfolgung je Stufe, Ablösung des fernsten) muss deshalb Kletterwege kennen: Verfolger, die nicht mitkommen, laufen außen herum oder geben ab. Kommt in den Entwurf der Bewegungsregel (Werte, Wegesuche) und später in den Entwurf Polizei und Fahndung.
+
+## 14.11.2026, 02:28 – Verfolger behindern
+Wortlaut (02:28) auf die Frage, ob man Verfolger selbst beeinflussen kann (Container vor den Durchgang schieben, Leiter umtreten): „Ja, super Idee, da kann man sich viel cooles einfallen lassen“
+- **Verfolger behindern** kommt in den Entwurf der Bewegungsregel: Dinge in der Welt, die Kletter- und Laufwege öffnen oder schließen. Der Entwurf sieht dafür die Grundlage vor (Wege, die sich zur Laufzeit ändern); die einzelnen Einfälle werden gesammelt (`ideen.md`) und je zum Okay vorgelegt.

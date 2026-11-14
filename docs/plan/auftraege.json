@@ -8707,6 +8707,34 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0228",
+   "zeit": "2026-11-14 02:28",
+   "wortlaut": "Ja, super Idee, da kann man sich viel cooles einfallen lassen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festhalten: Verfolger selbst behindern (Container schieben, Leiter umtreten) kommt in den Entwurf; Ideen sammeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Verfolger behindern"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/ideen.md",
+       "enthaelt": [
+        "Verfolger behindern"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -16,6 +16,8 @@ Notizen des Projektinhabers und aus den Gesprächen, **noch nicht eingeplant**. 
 - **Selbermalen fürs Auto-Tuning.**
 - **Eigene Story-Kampagne;** Telefon-Aufträge in mehreren Phasen mit Wendungen.
 
+- **Verfolger behindern (14.11., 02:28, Vorschlag Claude, „Ja, super Idee, da kann man sich viel cooles einfallen lassen“):** Wege für Verfolger öffnen oder schließen. Erste Beispiele, nichts entschieden: Container oder Mülltonne vor den Durchgang schieben, Leiter oder Bauzaun umtreten, Tor hinter sich zuziehen, Feuertreppe hochziehen, Wäscheleine kappen, Paletten umwerfen, Rauch (Rauch-Angriff bricht die Sicht). Grundlage im Entwurf der Bewegungsregel: Wege, die sich zur Laufzeit ändern.
+
 ## Erledigt oder in den Plan gewandert
 - Leitlinie „alle neuen GTA-Teile mit GTA 2 verbinden": ist die Messlatte im Gesamtplan.
 - „Der Block" als neuer Stadtteil: gebaut als Karte 1 (512 Felder); Karte 2 folgt mit 768 Feldern. (Die frühe Notiz „320 × 320" ist überholt.)

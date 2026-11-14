@@ -1,12 +1,12 @@
-# Abnahme-Bericht 2026-11-14-0225 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-0228 (14.11.2026)
 
-Auftrag im Wortlaut: „bzw begrenzt klettern können, nicht garnicht"
+Auftrag im Wortlaut: „Ja, super Idee, da kann man sich viel cooles einfallen lassen"
 
 **1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Nachtrag: Ungesunde und Übergewichtige klettern begrenzt, nicht gar nicht | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/kletter-studie.md vorhanden und belegt |
+| 1 | Entscheidung festhalten: Verfolger selbst behindern (Container schieben, Leiter umtreten) kommt in den Entwurf; Ideen sammeln | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/ideen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +19,6 @@ Auftrag im Wortlaut: „bzw begrenzt klettern können, nicht garnicht"
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-0225 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-0228 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
