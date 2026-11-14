@@ -1237,3 +1237,9 @@ Wortlaut (12:30): „1. besser, sieht nach was aus jetzt 2. öffentlich 3. jetzt
 - Grundstücke (Schritt 3) sehen jetzt realistisch aus.
 - Wiese um Plattenbauten öffentlich; jedes Haus behält seinen Traufstreifen von einem Feld.
 - Die kaufbaren Grundstücke G1–G6 bekommen jetzt eine Zufahrt bis zum Gehweg.
+
+## 14.11.2026, 12:52 – Okay für Schritt 4 (Erdbau); Sprungpunkte statt Bilder
+Wortlaut (12:49): „1. wird man erst im spiel Sehen, so kann ich das nicht beurteilen weil ich nicht sehe von wo die Verbindung kommt 2. Los. Ist es nicht viel sinnvoller wenn du die visuellen Tests mir überlässt in dem du mich gleich an den Ort bringst sobald du fertig bist? Bis jetzt hat es so wie bis jetzt nicht sonderlich gut funktioniert immer, oder?“
+- Zufahrten: werden im Spiel beurteilt (sichtbar erst mit Zäunen und Toren, Schicht 2).
+- Okay für Schritt 4 (Erdbau).
+- **Neue Testregel: Sprungpunkte statt Bilder.** Der Projektinhaber prüft im Spiel: Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“) an jeder geänderten Stelle, je ein Satz, worauf zu achten ist. Pläne und Bilder sind mein Prüfwerkzeug (mit dem zweiten Prüfer); an den Projektinhaber nur bei einer echten Entscheidung vorab.

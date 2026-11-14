@@ -6,6 +6,6 @@ const DATEI=process.env.DATEI||'der-block-welt.html';
   await p.addStyleTag({content:'#hilfe,#dev{opacity:0}'});
   const names=await p.evaluate(()=>[...document.querySelectorAll('#dev button')].map(b=>b.textContent));
   const W=(process.env.ORTE||'Viertel Mitte,Viertel Kanalviertel,Viertel Platte,Viertel Hafen,Kesselhaus Rückseite,Plattenbau,Hafenkneipe (Mitte),Bahnhofsvorplatz').split(',');
-  let k=0; for(const w of W){ const i=names.findIndex(n=>n.includes(w)); await p.evaluate(i=>__sprung(i),i); await p.evaluate(()=>{__sicht(1);__kam.neig=.1}); await p.waitForTimeout(700); await p.screenshot({path:`w_${k++}.png`}) }
+  let k=0; for(const w of W){ const i=names.findIndex(n=>n.includes(w)); await p.evaluate(i=>document.querySelectorAll('#dev button')[i].click(),i);   // Knopf anklicken: die Knopfnummer ist nicht die Ortsnummer, seit das Menü gruppiert ist (Befund 14.11.) await p.evaluate(()=>{__sicht(1);__kam.neig=.1}); await p.waitForTimeout(700); await p.screenshot({path:`w_${k++}.png`}) }
   await p.evaluate(()=>{__sicht(0);__kam.hoehe=160;__sp.x=375*3;__sp.z=525*3}); await p.waitForTimeout(700); await p.screenshot({path:`w_${k++}.png`});
   console.log('Fehler',JSON.stringify(f),k); await b.close(); })();

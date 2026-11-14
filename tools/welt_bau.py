@@ -54,7 +54,19 @@ T = np.array(_t, np.uint8).reshape(H, W)
 # hohe Stücke und Wasser werden Brücken; daneben Böschungen und, wo nötig, Stützmauern (tools/welt_gelaende.py).
 import welt_gelaende as WG
 ROH = np.load(os.path.join(ORDNER, 'hoehe.npy')).astype(np.float32)
-Z, BRF, STUETZ, GELST = WG.formen(B, ROH, M); GW, GH, GR = W, H, 1
+# Erdbau-Probe (Generator mit Erdbau, Schritt 4b, 14.11.): mit ERDBAU=1 liest die Welt das fertige Gelände des Generators (karte_erdbau.py) statt es selbst zu formen
+ERDBAU = os.environ.get('ERDBAU')
+if ERDBAU:
+    BW = json.load(open(os.path.join(ORDNER, 'bauwerke.json'))); _mk = np.load(os.path.join(ORDNER, 'erdbau_masken.npz'))
+    Z = np.load(os.path.join(ORDNER, 'hoehe_fertig.npy')).astype(np.float32); BRF = BW['bruecken']; STUETZ = [(tuple(a), tuple(b), o, u) for a, b, o, u in BW['stuetzmauern']]
+    GELST = dict(BW['formen']); GELST.update(_sport=_mk['sport'], _wasser=_mk['wasser'], _spiegel=_mk['spiegel'])
+    _ek = np.zeros(W * H, np.int32); _i = 0
+    for _k in range(0, len(BW['kanten']), 2): _ek[_i:_i + BW['kanten'][_k + 1]] = BW['kanten'][_k]; _i += BW['kanten'][_k + 1]
+    ERDKANTEN = _ek.reshape(H, W)
+    for _t in BW['treppen']: ERDKANTEN[_t['j'], _t['i']] &= ~(1 if _t['r'] == 'x' else 2)          # an einer Treppe keine Kante (Rampe über ein Feld)
+else:
+    Z, BRF, STUETZ, GELST = WG.formen(B, ROH, M)
+GW, GH, GR = W, H, 1
 Z = (np.round(Z * 100) / 100).astype(np.float32)   # so wie die Spieldatei die Höhe speichert (seit 14.11. Zentimeter; vorher Dezimeter – das gab auf jeder Straße mit Gefälle alle 3–6 m eine flache Stelle, am Ring Ost den Buckel) – alle Rechnungen hier sehen denselben Boden wie der Motor
 SPORT = GELST.pop('_sport'); WASSER4 = GELST.pop('_wasser'); SPIEGEL = GELST.pop('_spiegel')             # Wasserspiegel je Feld (NaN = kein Wasser), Karte V1 Stück 1
 SPIEGEL_RUNS = []                           # je Zeile zusammenhängende Wasserfelder gleicher Spiegelhöhe: [Spiegel in dm, Zeile, erstes Feld, letztes Feld]
@@ -123,6 +135,7 @@ for bit, (A_, B__) in ((1, (np.s_[:, :-1], np.s_[:, 1:])), (2, (np.s_[:-1, :], n
     spa = np.nan_to_num(SPIEGEL[A_], nan=-99); spb = np.nan_to_num(SPIEGEL[B__], nan=-99)
     kai = (na & ~nb_ & FEST_T[B__] & (zb > spa + .3)) | (nb_ & ~na & FEST_T[A_] & (za > spb + .3))
     steil = ~na & ~nb_ & (d > 2.0) & ~(NATUR[A_] & NATUR[B__])
+    if ERDBAU: steil = ~na & ~nb_ & (((ERDKANTEN[A_] & bit) > 0) | (steil & np.isin(T[A_], (1, 2, 9)) & np.isin(T[B__], (1, 2, 9))))   # Erdbau: Kanten vom Generator; zwischen zwei Straßenfeldern wie bisher
     sport = (SPORT[A_] ^ SPORT[B__]) & ~na & ~nb_ & (d > .35)
     wl = (HF[A_] ^ HF[B__]) & ~na & ~nb_ & (d > .6)                                   # d) Widerlager: Rand der Hinterfüllung über 0,6 m – Kante statt steiler Böschung
     k_ = kai | steil | sport | wl; BRUCH[A_][k_] |= bit
@@ -163,6 +176,7 @@ for h in B['haus']:
     g = G[h['nr']]; P = [[round(p[0] * M, 2), round(p[1] * M, 2)] for p in h['p']]
     gel = [hoehe(p[0], p[1]) for p in P]; z = float(h['z'])
     _e = g.get('eingang')                                                                        # Tür ohne Stufe (Karte V1, Stück 1, 13.11.): liegt der Fußboden der Karte
+    if ERDBAU and str(h['nr']) in BW['haeuser']: z = float(BW['haeuser'][str(h['nr'])]['z']); _e = None   # Erdbau: Fußboden aus dem Generator (bergseitig, H3), keine Anpassung
     if _e and h['art'] not in ('damm', 'kran', 'tank', 'kesselhaus'):                       # mehr als TUER_STUFE über oder unter dem Boden vor der Tür, folgt er dem Boden vor der Tür
         _gd = hoehe((_e['x'] + .5) * M, (_e['y'] + .5) * M)                                        # (eine Stufe von 15 cm); die Karte bleibt, wie sie ist (Maßvergleich M1 kennt die Regel)
         if abs(z - _gd) > TUER_STUFE: z = round(_gd + .15, 2); TUER_ANGEPASST.append(h['nr'])
@@ -250,6 +264,18 @@ for bf in BRF:
                 if abs(y1 - y0) > 0.005: HAUS[-1]['sh'] = sh
     n = bf['n'] + ((' (West)' if pts[len(pts) // 2][0] < W * M / 2 else ' (Ost)') if _namen[bf['n']] > 1 else '')
     BRUECKEN.append(dict(n=n, k=bf['kante'], hw=round(bw, 2), p=pts, h=[1 if q else 0 for q in hoch], hoch=int(sum(hoch)), _hm=hoch, _id=bf['kante']))
+# Erdbau-Probe (14.11.): Geländer an Mauern des Erdbaus, wo der Gehweg oder die Straße mehr als 1 m über dem Nachbarfeld liegt (Brüstung, zum Sehen wie an den Brücken)
+if ERDBAU:
+    _gs = np.isin(T, (1, 2, 9))
+    for _bit in (1, 2):
+        for _j, _i in zip(*np.nonzero(ERDKANTEN & _bit)):
+            _j2, _i2 = _j + (_bit == 2), _i + (_bit == 1); _za, _zb = float(Z[_j, _i]), float(Z[_j2, _i2])
+            _ob = (_j, _i) if _za > _zb else (_j2, _i2)
+            if abs(_za - _zb) <= 1.0 or not _gs[_ob]: continue
+            _yo = max(_za, _zb); _s = 1 if _ob == (_j, _i) else -1                       # Geländer auf der hohen Seite, 25 cm breit
+            if _bit == 1: _x = (_i + 1) * M; _q = [(_x - _s * .25, _j * M), (_x, _j * M), (_x, (_j + 1) * M), (_x - _s * .25, (_j + 1) * M)]
+            else: _z = (_j + 1) * M; _q = [(_i * M, _z - _s * .25), ((_i + 1) * M, _z - _s * .25), ((_i + 1) * M, _z), (_i * M, _z)]
+            koerper(_q, _yo + 1.1, _yo - .9, 'gelaender', 'flach', 0); GEL_N += 1
 # Brückenenden (Bauzettel „Ufer und Kanten“, 14.11.): keine Flügelmauern, keine Stirnwand, keine Raster-Stützmauern mehr – die Kanten macht der Boden selbst
 # (Bruchkanten, tools/welt_kanten.py; Hinterfüllung und Kanten weiter oben gleich nach dem Formen des Bodens).
 BR_HOCH = {}
@@ -470,8 +496,9 @@ ORTE.append(dict(n='Test: Wartehäuschen auf der Fahrbahn (offen)', x=round(290 
 ORTE.append(dict(n='Test: Hof ohne Zugang (offen)', x=round(301 * M, 1), z=round(392 * M, 1), blick=3.1416, fest=1))
 # Hang (Wunsch 13.11., 22:07 „Bitte teleport zum hang“): das Haus, dessen Fußboden am weitesten der Tür gefolgt ist, und das Haus, an dem der Boden am höchsten über dem Fußboden liegt
 _hz = {h['nr']: h for h in B['haus']}; _wz = {e['nr']: e for e in HAUS}
-_t1 = max(TUER_ANGEPASST, key=lambda n: abs(_wz[n]['z'] - float(_hz[n]['z'])))
-_e1 = G[_t1]['eingang']; _blickpunkt('Test: Hang, Haustür (Fußboden %+.1f m)' % (_wz[_t1]['z'] - float(_hz[_t1]['z'])), _e1['x'], _e1['y'], _e1['ax'] * 5, _e1['ay'] * 5, (1, 2, 3, 8))
+if TUER_ANGEPASST:                                                                            # im Erdbau-Modus wird keine Tür angepasst (Bruchstelle aus dem Bauzettel)
+  _t1 = max(TUER_ANGEPASST, key=lambda n: abs(_wz[n]['z'] - float(_hz[n]['z'])))
+  _e1 = G[_t1]['eingang']; _blickpunkt('Test: Hang, Haustür (Fußboden %+.1f m)' % (_wz[_t1]['z'] - float(_hz[_t1]['z'])), _e1['x'], _e1['y'], _e1['ax'] * 5, _e1['ay'] * 5, (1, 2, 3, 8))
 _t2 = max((e for e in HAUS if e['nr'] < 100000 and G[e['nr']]['art'] not in ('damm', 'kesselhaus', 'kran', 'tank')), key=lambda e: max(hoehe(q[0], q[1]) for q in e['p']) - e['z'])
 _q2 = max(_t2['p'], key=lambda q: hoehe(q[0], q[1])); _c2 = (sum(q[0] for q in _t2['p']) / len(_t2['p']) / M, sum(q[1] for q in _t2['p']) / len(_t2['p']) / M)
 _blickpunkt('Test: Hang, Haus im Hang (Boden %.1f m über Fußboden)' % (hoehe(_q2[0], _q2[1]) - _t2['z']), _c2[0], _c2[1], (_q2[0] / M - _c2[0]) * 1.6, (_q2[1] / M - _c2[1]) * 1.6, (1, 2, 3, 8))
@@ -636,6 +663,9 @@ for _n, _x, _z in [(sb['n'] + (' ' + sb['marke'] if sb.get('marke') else ''), *_
 # Entwickler-Menü in Gruppen (Wunsch 13.11., 23:57: „pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben“).
 # NEU_TESTS wird bei jeder Lieferung neu gesetzt: die Sprungpunkte, die der Projektinhaber jetzt ansehen soll (Namensanfang genügt). Sie stehen nur in „Neu zum Testen“.
 NEU_TESTS = ['Test: Kreuzung eben – Wallstraße / Hinterm Damm', 'Test: Kreuzung eben – Feldstraße / Wallstraße']   # nach dem Rückbau der Ebenen (14.11., 10:17)
+if ERDBAU:                                                                                    # Erdbau-Probe: die Stellen, die der Generator ausgesucht hat (bauwerke.json, testorte)
+    for _o in BW.get('testorte', []): _blickort(_o['n'], tuple(_o['von']), tuple(_o['nach']))
+    NEU_TESTS = [_o['n'] for _o in BW.get('testorte', [])]
 def _gruppe(n):
     if any(n.startswith(t) for t in NEU_TESTS): return 'Neu zum Testen'
     if 'offen' in n: return 'Offene Befunde'

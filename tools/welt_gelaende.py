@@ -34,8 +34,10 @@ def _punkte(e, k, M):
     return out
 
 
-def formen(B, roh, M):
-    """roh: Höhe je Feld (H × W, Meter). Liefert Boden (H × W), Brücken [dict(kante, n, hw, p=[[x,z,y]], hoch=[bool])], Stützmauern [((x0,z0),(x1,z1),oben,unten)], Zahlen."""
+def formen(B, roh, M, flaechen=None, kein_bankett=None):
+    """roh: Höhe je Feld (H × W, Meter). Liefert Boden (H × W), Brücken [dict(kante, n, hw, p=[[x,z,y]], hoch=[bool])], Stützmauern [((x0,z0),(x1,z1),oben,unten)], Zahlen.
+    flaechen (Generator mit Erdbau, Schritt 4, 14.11.): Funktion, die statt der Höfe-Schicht die Flächen der Grundstücke formt. Sie bekommt die festen Höhen
+    (Straßen, Plätze, Wasser) und gibt (Höhe, Maske) zurück; diese Felder werden fest. Ohne flaechen ist alles wie vorher."""
     H, W = roh.shape; T = np.zeros(W * H, np.uint8); i = 0
     for k in range(0, len(B['t']), 2): T[i:i + B['t'][k + 1]] = B['t'][k]; i += B['t'][k + 1]
     T = T.reshape(H, W)
@@ -148,8 +150,10 @@ def formen(B, roh, M):
         _, (jj, ii) = ndi.distance_transform_edt(~fest, return_indices=True)
         nah = rest & (np.hypot(jj - np.mgrid[0:H, 0:W][0], ii - np.mgrid[0:H, 0:W][1]) <= 3)
         hfest[nah] = hfest[jj[nah], ii[nah]]; fest |= nah; st['strassenfelder_nachgezogen'] = int(nah.sum())
+    if kein_bankett is not None: fest &= ~kein_bankett                                  # Erdbau: Grundstücksfelder von Band, Plätzen und Nachzug erst jetzt freigeben – Straßen und Plätze bleiben genau wie bisher, die Grundstücke formt der Erdbau
     # Bankett: ein Feld rund um die Straße auf derselben Höhe – sonst steigt die äußere Hälfte des letzten Gehwegfeldes schon in die Böschung (Dreiecke zwischen den Feldmitten)
     ring = ndi.binary_dilation(fest, structure=np.ones((3, 3), bool)) & ~fest & ~unter & (T != 4)
+    if kein_bankett is not None: ring &= ~kein_bankett                                  # Erdbau: auf Grundstücken kein Bankett (die Kante steht auf der Grenze)
     if ring.any():
         _, (jj, ii) = ndi.distance_transform_edt(~fest, return_indices=True)
         hfest[ring] = hfest[jj[ring], ii[ring]]; fest |= ring; st['bankett_felder'] = int(ring.sum())
@@ -170,7 +174,13 @@ def formen(B, roh, M):
     # Höfe (Bauzettel „Ufer und Kanten“, 14.11.): gepflastert, also keine Buckel des rohen Geländes. Je zusammenhängender Hof eine schiefe Ebene durch die festen Höhen
     # am Rand (Straßen, Gehwege, Bankett), sonst durch das rohe Gelände; höchstens 8 % Gefälle je Richtung. Höfe am Wasser bleiben mindestens 0,6 m über dem Spiegel
     # (vorher lief der Hof bis auf Wasserhöhe aus und fiel schräg ins Wasser – Meldung 13.11., 23:58; Kaikante siehe welt_bau.py).
-    hof = (T == 8) & ~fest & ~W4; lab_h, n_h = ndi.label(hof); st['hoefe_eben'] = 0; roh = roh.copy()   # Höfe ändern das „rohe“ Gelände; die Böschungsregel unten gilt weiter (keine Sprünge zur Straße)
+    if flaechen is not None:                                                            # Erdbau des Generators statt der Höfe-Schicht
+        h_e, m_e, st_e = flaechen(dict(T=T, roh=roh, hfest=hfest, fest=fest, spiegel=spiegel, W4=W4, unter=unter, M=M))
+        m_e = m_e & ~fest & ~W4; hfest[m_e] = h_e[m_e]; fest |= m_e; st['erdbau'] = st_e; st['_erdbau_maske'] = m_e
+        n_h = 0; lab_h = np.zeros((H, W), np.int32)
+    else: hof = None
+    if flaechen is None: hof = (T == 8) & ~fest & ~W4; lab_h, n_h = ndi.label(hof)
+    st['hoefe_eben'] = 0; roh = roh.copy()   # Höfe ändern das „rohe“ Gelände; die Böschungsregel unten gilt weiter (keine Sprünge zur Straße)
     sp_nah = ndi.maximum_filter(np.nan_to_num(spiegel, nan=-99.0), size=5)
     for k_, sl in enumerate(ndi.find_objects(lab_h), 1):
         if sl is None: continue
@@ -216,4 +226,5 @@ def formen(B, roh, M):
     boden = np.where(w_, spiegel - np.where(ufer, UFERTIEFE, WASSERTIEFE), boden)       # Grund unter dem Spiegel
     st['_spiegel'] = spiegel
     st['_sport'] = sport_m; st['_wasser'] = W4
+    if flaechen is not None: st['_fest'] = fest.copy()
     return boden.astype(np.float32), BR, mauern, st

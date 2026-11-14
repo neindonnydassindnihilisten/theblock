@@ -306,3 +306,114 @@ Wortlaut: „1. besser, sieht nach was aus jetzt 2. öffentlich 3. jetzt“
   - Sonst nichts kaputt.
   - 7 öffentliche Grundstücke heißen „Wohnhof“.
 - **Urteil: „Okay für Schritt 4: ja.“**
+
+## 9. Stand Schritt 4: G7/G8 Erdbau und Probe-Spieldatei (14.11.2026, 13:24)
+**Okay:** 12:49 „Los.“ **Neue Testregel** (12:49): Der Projektinhaber testet im Spiel über Sprungpunkte; meine Bilder sind nur Selbstkontrolle.
+
+**Werkzeug:** `tools/karte_erdbau.py`. Ausgabe:
+- `art/karte2/hoehe_fertig.npy`: Höhe je Feld, fertig.
+- `art/karte2/bauwerke.json`: Brücken, Stützmauern, Kanten je Feldkante, Treppen, Häuser (Fußboden, Hang), Teststellen.
+- `art/karte2/erdbau_masken.npz`.
+- **Unverändert:** `hoehe.npy` und `block.json` (Prüfsummen vor und nach dem Lauf).
+
+**Aufbau:** Der Generator ruft dieselbe Bodenformung wie die Welt auf (`welt_gelaende.formen`) für Straßen, Brücken, Kreuzungen, Plätze und Wasser. Neu sind die Parameter `flaechen` und `kein_bankett`. Ohne sie bleibt `formen` Byte-gleich, nachgerechnet gegen den letzten Stand.
+- **Erdbau je Grundstück:** Die Höfe-Schicht ist ersetzt.
+  - Ebenen je Grundstücksfläche mit höchstem Gefälle je Art: Hof und öffentlich 4 %, Betrieb und Werk 3 %, Vorgarten 6 %.
+  - Benachbarte Flächen im Block teilen sich eine Ebene, solange sie das Rohgelände um höchstens 1,0 m verfehlt und an der Straße nicht schlechter anschließt.
+  - Ein Grundstück, das allein über 1,5 m abweicht, wird in Terrassen quer zum Hang geteilt.
+- **Kanten nur auf Grenzen:** Grundstück, Straße, Terrasse, Wasser, Absatz, Hauskante (Hanggeschoss), Platzkante, Bordstufe 0,15–0,6 m am Gehweg. Neben natürlichem Gelände steht eine Mauer erst dort, wo eine Böschung es nicht schafft.
+- **Absätze** für Mauern von 2,8–3,4 m: Das Feld auf der tiefen Seite liegt auf halber Höhe.
+- **Treppen:** für jedes Stück, das man von der Straße sonst nicht erreicht.
+- **Fußboden bergseitig** (H3). Er wird angehoben, wo der Boden vor der Tür höher liegt: 318 Häuser, meist an Straßen auf einem Damm. Das ergibt Hochparterre und Souterrain.
+- **Boden unter den Häusern** bleibt fest auf dem Rohgelände.
+- **Straßen, Plätze und Brücken** sind genau wie in der heutigen Welt: 0 Felder über 5 cm.
+
+**Ergebnis (Selbstprüfung „in Ordnung“):**
+- **Flächen:** 832 Flächen aus 1.999 Grundstücksflächen. 34 Grundstücke in Terrassen. Abweichung zum Rohgelände: Median 0,25 m, höchstens 2,7 m.
+- **Kanten:**
+  - Mauern über 0,6 m: rund 4.100, davon 2.003 am Wasser. Median 1,8 m, höchste 6,65 m.
+  - Bordstufen am Gehweg: 2.246.
+- **Treppen:** 58.
+- **Absätze:** 18.
+- **Prüfungen a bis g:**
+  - Gefälle in Flächen höchstens 6 %.
+  - Kanten im Nirgendwo 0.
+  - Mauern 2,8–3,4 m: 0. Dazu 30 am Wasser, wo der Ausstieg über eine Leiter kommt (später).
+  - Unerreichbar 0. Dazu 30 Felder in Spalten zwischen Hauswänden.
+  - Tür unter dem Boden davor 0.
+  - Brücken gleich.
+
+**Probe-Spieldatei** `dist/der-block-welt-erdbau.html` (Stand 14.11.2026, 13:44), gebaut mit `ERDBAU=1 KIT=1 AUS=…`. Die Welt liest das Gelände nur noch.
+- **Welt gegen Karte je Feld:** über 5 cm 0,0 % (heute gegen das Rohgelände: 21,4 %, Höfe 54 %). Ausnahme sind die Brücken mit 4,3 %: Die Hinterfüllung der Brückenenden macht noch die Welt (Schritt 5).
+- **Sturzkarte heute → Probe:**
+
+| Befund | heute | Probe |
+|---|---|---|
+| A Sturz über 1 m | 1 | 0 |
+| B Stufe auf der Straße | 19 | 18 |
+| C Brückenende | 7 | 5 |
+| E steiler Hang | 31 | 34 |
+| F Stufe auf Hof oder Platz | 278 | 130 |
+| G Buckel | 49 | 45 |
+| H Kante an einem Platz | 0 | 0 |
+| I Uferkante | 7 | 8 |
+| J gebaute Kanten (kein Fehler) | 1 | 308 |
+
+- **Wege:** W1 0, W2 3 Inseln wie heute.
+- **Bauprüfung:** K-Prüfungen unverändert.
+- **Teststellen:** 10 Sprungpunkte, über die Stadt verteilt, jede vorher selbst angesprungen und angesehen. Eine davon ist eine Frage an den Projektinhaber: Terrassen am Hang.
+
+**Nachgebessert nach dem zweiten Prüfer** (Bericht vor diesem Abschnitt, Lauf bis 13:28):
+- Teststellen im Wasser und zu eng beieinander.
+- Toreinfahrt 2,6 m über dem Gehweg. Jetzt wird sie Torweg auf Gehweghöhe, mit Rampe zum Hof bis 1 : 4 (22 Torwege).
+- Treppen am Gehweg: jetzt 2 von 54.
+- Platzkanten ab 0,5 m.
+- Kleinstflächen.
+- Prüfung e) war toter Code.
+- Bruchkanten zwischen zwei Straßenfeldern.
+
+**Selbst gefunden:**
+- **Unerreichbarer Hof (W2, 1.205 m²):** Er hing nur an einer Lücke von 1 Feld zwischen Häusern. Lücken zählen jetzt nicht als Weg, also setzt die Prüfung eine Treppe.
+- **Absatz im Torweg:** Er hob die Toreinfahrt wieder an.
+- **Hausfelder am Gehweg:** Sie lagen auf Straßenhöhe, daneben eine freie Rampe von 3,7 m.
+- **Zweiter Versuch: Hausfelder auf dem Rohgelände.** Der zweite Prüfer stoppte die Lieferung: An 855 Straßenfronten entstand ein Graben zwischen Hauswand und Gehweg, bis 3,25 m tief (dieselbe Art wie F35). Die Sturzkarte sieht so etwas nicht.
+- **Jetzt:** Jedes Hausfeld am Rand liegt auf der Höhe seines Nachbarn draußen, zuerst Gehweg, sonst Fläche. Innere Hausfelder bleiben auf dem Rohgelände; der Sprung liegt innen im Haus. Eckfelder auf Gehweghöhe bekommen zum Hof eine Stützmauer.
+- **Neue Prüfung h):** Hausfeld gegen Gehweg oder Fläche über 0,15 m ohne Kante. Heute sind es 4.180 solche Stufen (höchstens 1,84 m), in der Probe 489 (höchstens 1,33 m).
+
+**Auf dem Weg gefunden und behoben** (alle vor der Lieferung):
+- **Band zu breit:** Das Straßenband reichte 0,75 Feld ins Grundstück, es wirkte wie ein Bankett. Die Mauer stand dadurch 3 m hinter der Grenze.
+- **Platz-Raster:** `formen` rastert Plätze mit PIL samt Umriss, ein Feld breiter als die Grundstücke (dieselbe Art wie F38).
+- **Platzrest:** Ein Rest von 1 Feld wurde zur Ebene, beim Kappen des Gefälles ohne neue Mittelung; Ergebnis 15 m daneben.
+- **Kreuzungsausgleich:** Ohne die Bandfelder änderte er 781 Straßenfelder. Jetzt geben Band, Plätze und Nachzug die Grundstücksfelder erst nach dem Ausgleich frei, die Straßen sind identisch.
+- **Kante auf dem Gehweg:** Zwischen zwei Straßenfeldern setzte die Kantenregel eine senkrechte Kante mitten auf den Gehweg.
+- **Absinken unter Häusern:** Der Boden unter Häusern sank zum eingeebneten Hof, bis 3 m unter das Rohgelände.
+- **Testskript `test/welt-bilder.cjs`:** Es springt mit der Knopfnummer statt der Ortsnummer. Seit der Gruppierung des Menüs (13.11., 23:57) treffen die Sprünge falsche Orte (siehe Fehlerliste).
+
+**Offen (nicht in dieser Probe):**
+- Treppen, Absätze und Mauern als sichtbare Körper. Heute sind es nur Kanten im Boden; Geländer gibt es dort, wo der Gehweg über 1 m höher liegt.
+- Bahnhöhen ausdrücklich im Generator.
+- Hinterfüllung der Brückenenden im Generator.
+- Die Schichten der Welt entfernen (Schritt 5).
+- K1b, niedrige Brücken über Wasser.
+
+### Zweiter Prüfer zu Schritt 4 (eingetragen 14.11.2026, 13:50)
+**Erste Prüfung (Lauf bis 13:28).** Unabhängiger Agent, Bericht:
+- Zahlen bestätigt; ohne ERDBAU sind Welt und `formen` Byte-gleich.
+- Befunde:
+  - Treppen am Gehweg.
+  - Toreinfahrt 2,6 m über dem Gehweg.
+  - Plätze erst ab 0,6 m mit Kante.
+  - Terrassenfelder am Kanalhang: 26–34 Ebenen je Hof, 243 Kleinstflächen.
+  - Prüfung e) war toter Code.
+  - Bruchkanten zwischen zwei Straßen fehlten.
+  - Teststellen im Wasser, zu eng beieinander.
+- Urteil: „nur nach Behebung“. Alles behoben; die Terrassen am Hang sind als Frage an den Projektinhaber gestellt.
+
+**Bestätigung (Stand 13:43).** Unabhängiger Agent, Bericht:
+- Zahlen stimmen, Toreinfahrt in Ordnung.
+- Neuer schwerer Befund: An 855 Straßenfronten Gräben zwischen Hauswand und Gehweg, bis 3,25 m, weil die Hausfelder auf dem Rohgelände lagen.
+- Urteil: „nein“. Behoben: Hausfelder am Rand auf Nachbarhöhe.
+
+**Nachprüfung Hausfronten (Stand 13:48).** Unabhängiger Agent, Bericht:
+- Von 1.857 Stufen zwischen Hausfeld und Gehweg bleiben 18 Bordstufen von 15–22 cm, alle mit Kante (heute 38).
+- Urteil: **„Lieferung der Probe: ja.“**

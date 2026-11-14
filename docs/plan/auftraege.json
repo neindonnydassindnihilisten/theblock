@@ -9584,6 +9584,52 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1249",
+   "zeit": "2026-11-14 12:49",
+   "system": "generator",
+   "wortlaut": "1. wird man erst im spiel Sehen, so kann ich das nicht beurteilen weil ich nicht sehe von wo die Verbindung kommt 2. Los. Ist es nicht viel sinnvoller wenn du die visuellen Tests mir überlässt in dem du mich gleich an den Ort bringst sobald du fertig bist? Bis jetzt hat es so wie bis jetzt nicht sonderlich gut funktioniert immer, oder?",
+   "bezug": "Zufahrten passen?; Okay für Schritt 4 (Erdbau); Frage zur Bildregel",
+   "vorab": {
+    "f1": "Daten: hoehe.npy (Rohgelände je Feld, float32, 0–37,4 m, Eingabe, nie überschreiben), grundstuecke.json (1.228 Grundstücke, Art je Grundstück), arten.json (Freiflächenart je Hoffeld), block.json (netz.kanten[].z = Längsprofil je Straße, haus/gebaeude mit z_m = höchster Rohpunkt unter dem Grundriss, eingang = Feld vor der Wand, orte, werk). welt_gelaende.formen macht heute Straßen, Brücken, Kreuzungen, Plätze, Wasser, Höfe (eine schiefe Ebene je zusammenhängender Hoffläche, bis 8 %), Böschung, Stützmauern; welt_bau macht danach Hinterfüllung, Bruchkanten (Kai, steil über 2 m, Sport, Widerlager), Türanpassung.",
+    "f2": "Annahmen: (a) formen() ohne Höfe-Schicht plus Erdbau je Grundstück ergibt dieselben Straßen wie heute – gemessen: Welt ohne die neue Option bleibt Byte-gleich, Straßenfelder in hoehe_fertig gegen heute. (b) Eine Ebene je Gruppe benachbarter Grundstücke im Block, geteilt nur an Grundstücksgrenzen, Abweichung zum Rohgelände bis etwa 1 m – Zahl der Mauern und Höhen messen, nicht annehmen. (c) Stufe bis 0,6 m als Rampe, darüber senkrechte Kante (Bruchkante) – im Motor nur über die BRUCH-Maske möglich, prüfen. (d) Fußboden bergseitig = max Rohhöhe unter dem Grundriss (H3); Tür unter dem Boden davor zählt als Fehler.",
+    "f3": "Ursache U2/§5 Designfehler: Nutzung ohne Erdbau. Hier wird der Erdbau Teil des Generators; die Welt liest nur (ab Schritt 5). Dieselbe Ursache wie F33 (Platz-Stufe), F37 (Ebenen an Höhenlinien): Stufen jetzt nur an Grundstücks-, Straßen- und Terrassengrenzen.",
+    "f4": "Selbstprüfung in karte_erdbau.py: Gefälle je Fläche gegen Grenzwert, Stufen über 0,6 m ohne Grenze (soll 0), Mauern im Niemandsland 2,8–3,4 m, Erreichbarkeit jeder Tür und jedes Grundstücks von der Straße (Schritte bis 0,6 m oder Treppe), Tür unter Boden, Prüfsumme hoehe.npy vor/nach, block.json unverändert. Ausgangswerte: pruef_welt_je_feld (21,4 % > 5 cm), Sturzkarte (A 1, B 19, C 7, E 31, F 278, G 49, I 7), 4.704 Hof-Nachbarstellen über 10 %.",
+    "f5": "Neu nach Wunsch 12:49: der Projektinhaber testet im Spiel. Probe-Spieldatei (ERDBAU=1 liest hoehe_fertig.npy und bauwerke.json) mit Sprungpunkten „Test: …“ an den steilsten Grundstücken, einem Platz, einem Brückenende, Hafen, Platte; meine eigenen Bilder nur zur Selbstkontrolle.",
+    "f6": "Kleinster Schritt: 4a Generator-Stufe karte_erdbau.py mit Ausgabe und Selbstprüfung, Welt unverändert (ohne Option Byte-gleich); 4b Probe-Spieldatei. Nicht angefasst: block.json, hoehe.npy, die normale Spieldatei, Bahnhöhen (kommen später ausdrücklich)."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten und neue Testregel festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Sprungpunkte statt Bilder"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Schritt 4a: Erdbau im Generator mit Selbstprüfung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_erdbau.py",
+       "erwartet": [
+        "Erdbau",
+        "Selbstprüfung"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
