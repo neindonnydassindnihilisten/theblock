@@ -32,7 +32,7 @@ ZIEL = {'Altstadt': (.06, .5), 'Hafenvorstadt mit der Meile': (.2, .9), 'Ostvors
 SONDER_NUTZUNG = {'Altstadt': ['Kirche mit Kirchhof', 'Schule', 'Hospital (Stift)'], 'Nordvorstadt': ['Krankenhaus', 'Schule mit Sportplatz', 'Friedhof'],
                   'Ostvorstadt': ['ehemalige Kaserne', 'Schule'], 'Bahnhofsviertel': ['Post'], 'Hafenvorstadt mit der Meile': ['Markthalle']}
 PLATTE = ('Platte West', 'Platte Ost'); RING_ABSTAND = 52.0
-RADIUS = dict(sammel=18.0, wohn=18.0, gasse=18.0)          # S16: Kurven außer Schnell- und Hauptstraße mindestens 6 Felder (18 m) Radius
+RADIUS = dict(sammel=18.0, wohn=18.0, gasse=18.0, weg=8.0)          # Wege: Bogen 8 m statt Knick (Meldung 23:20)          # S16: Kurven außer Schnell- und Hauptstraße mindestens 6 Felder (18 m) Radius
 WENDE_R = dict(sammel=12.5, wohn=11.0, gasse=11.0)         # Wendekreis (Fahrbahn, Radius): 22 m Durchmesser für Müllwagen (Halle), 25 m für Lastzug/Wendeschleife (Landkreis Potsdam-Mittelmark)
 EINSCHWENK = 22.0                                          # letztes Stück rechtwinklig auf die Zielstraße (S3); lang genug für den Bogen davor (S16)
 

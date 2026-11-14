@@ -100,6 +100,14 @@ for k, s in enumerate(ST):
         if ie in wl and any(math.hypot(w_['x'] - e[0], w_['y'] - e[1]) <= 2 * w_['r'] + w_['sw'] + 5 and w_['strasse'] == s['n'] for w_ in WK): wende += 1; continue   # Wendestelle mit gebautem Wendekreis (am Ende oder kurz davor, wo das Ende an Wasser, Markt oder Rand stößt)
         if NEU[k]: s1 += 1; s1_ort.append('%s (%.0f, %.0f)%s' % (s['n'], e[0], e[1], ' Wendestelle ohne Wendekreis' if ie in wl else ''))
 melde(s1 == 0, 'S1 neue Straßen, die im Nichts enden (auch am Kartenrand, auch Wendestelle ohne Wendekreis): %d%s · Wendestellen mit Wendekreis: %d' % (s1, (' – ' + '; '.join(s1_ort[:4])) if s1_ort else '', wende))
+# Wendekreis darf nicht an einer anderen Fahrstraße liegen (Meldung 23:15: Sackgasse mit Wendekreis direkt an der Feldstraße – sie hätte einmünden müssen)
+wk_nah = []
+for w_ in WK:
+    for k, x_ in enumerate(ST):
+        if x_['n'] == w_['strasse']: continue
+        dmin = min(fuss((w_['x'], w_['y']), a_, b_)[1] for a_, b_ in seg(x_))
+        if dmin < w_['r'] + w_['sw'] + x_['w'] / 2 + x_['sw'] + 3: wk_nah.append('%s an %s (%.0f m)' % (w_['strasse'], x_['n'], dmin)); break
+melde(not wk_nah, 'Wendekreise an einer anderen Straße: %d%s' % (len(wk_nah), (' – ' + '; '.join(wk_nah[:4])) if wk_nah else ''))
 # S2 Schnellstraße nur an Hauptstraßen
 s2 = []
 for n, arme in ARME.items():

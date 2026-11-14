@@ -10564,6 +10564,78 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-2315",
+   "zeit": "2026-11-14 23:15",
+   "system": "generator",
+   "wortlaut": "Was ist hier passiert? · Kreisverkehrform innen bzw Straßenanbindung nicht sauber · Straße komisch",
+   "bezug": "Drei gemeldete Fehler nach Lieferung 0 (Wendekreis an der Feldstraße, Kreisverkehr, Fußweg in der Brache)",
+   "vorab": {
+    "f1": "Daten: karte.json Wendekreise (einer an der Feldstraße, 10 m), lage.json Viertel Brache und Bahnhofsviertel (Grenze auf der alten Feldstraße), welt3 Bodenkarte (R = Fahrbahnkante; Wege mit w = 0 haben R = 0 auf der Mitte).",
+    "f2": "Annahmen: (a) die Grenze der Brache sperrte die Einmündung – geprüft: nach der Korrektur kein Wendekreis mehr dort; (b) der Strich ist der Bordstein des Shaders an R = 0 – gemessen 4.808 Bildpunkte vorher, 0 nachher.",
+    "f3": "Ursachen: Grenze nicht mitverlegt (F43); Behebung vom 21:40 nur an einer Stelle derselben Ursache. Gegen U2: Grenzen in der Lage, Zeichnung in der Welt.",
+    "f4": "Vor der Änderung: Prüfung „Wendekreise an einer anderen Straße“ (Ausgangswert 1) und Messung „Bordstein ohne Fahrbahn“ (Ausgangswert 4.808).",
+    "f5": "Bilder von oben: Kreisverkehr, Feldstraße, Weg in der Brache, Wallweg.",
+    "f6": "Nur Grenzen, Zeichnung der Bänder und Bogen der Wege; keine neue Straße."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Wendekreis an der Feldstraße: Viertelgrenzen folgen den verlegten Straßen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     Wendekreise an einer anderen Straße: 0",
+        "Netz Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kreisverkehr: runde Insel, saubere Anschlüsse",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/welt3.py",
+       "erwartet": [
+        "Kreisverkehr am Bahndamm: Insel 14.5 m Radius"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Fußwege ohne Mittelstrich, Bogen statt Knick",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/welt3.py",
+       "erwartet": [
+        "Bordstein ohne Fahrbahn \\(Bildpunkte\\): 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Projektinhaber sieht nach",
+     "status": "offen",
+     "fehlt": "Spieldatei geliefert.",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Kreisverkehr, Feldstraße, Wege"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

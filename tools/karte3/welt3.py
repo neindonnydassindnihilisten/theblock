@@ -53,9 +53,38 @@ def _verl(p, l):
         dx, dy = p[i0][0] - p[i1][0], p[i0][1] - p[i1][1]; d = math.hypot(dx, dy) or 1; p[i0] = [p[i0][0] + dx / d * l, p[i0][1] + dy / d * l]
     return p
 # Fußgängerzone: nur Pflaster (Gehweg-Band), keine Fahrbahnkante – sonst malt der Shader dort einen Bordstein auf die Mittelachse (zweiter Prüfer, Runde 3)
-_kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if s['kl'] == 'fuss' else s['w'] / M), s['sw'] / M + (1.0 if s['kl'] == 'fuss' else 0)) for s in K['strassen']]     # + 1 Feld: gleicht die negative Fahrbahnbreite aus, sonst ist das Pflaster 3 m zu schmal je Seite (Bild 22:03: Gassen nur als dünne Linie)
+# Wege und Fußgängerzonen (keine Fahrbahn): Fahrbahnbreite −2 Felder, Gehweg +1 Feld – sonst liegt die Fahrbahnkante (R = 0) auf der Mittelachse und der Shader malt dort einen Bordstein (Meldungen 21:40 und 23:20)
+def _ohne_fb(s): return s['w'] <= 0
+_kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if _ohne_fb(s) else s['w'] / M), s['sw'] / M + (1.0 if _ohne_fb(s) else 0)) for s in K['strassen']]     # + 1 Feld: gleicht die negative Fahrbahnbreite aus, sonst ist das Pflaster 3 m zu schmal je Seite (Bild 22:03: Gassen nur als dünne Linie)
 _kanten += [([(wk['x'] / M, wk['y'] / M), (wk['x'] / M + 1e-3, wk['y'] / M)], 2 * wk['r'] / M, wk['sw'] / M) for wk in K.get('wendekreise', [])]     # Wendekreise: runde Fahrbahn mit Gehweg
-_R, _G = WB._abstand_band(_kanten, W, H)
+def _band_glatt(edges, W_, H_, k=1.2):
+    """Wie welt_boden._abstand_band, aber Straßen untereinander mit weichem Maximum verbunden (k in Feldern): an Einmündungen entsteht ein Bordsteinbogen
+    statt einer scharfen Ecke (Meldung 23:18, Kreisverkehr). Innerhalb einer Straße hartes Maximum."""
+    S_ = WB.S; R = np.full((H_ * S_, W_ * S_), -99.0, np.float32); G = R.copy()
+    def smax(a, b):
+        h = np.clip(.5 + .5 * (a - b) / k, 0, 1); return b + (a - b) * h + k * h * (1 - h)
+    for p, w, sw in edges:
+        hb = max(w / 2 + sw, sw); rand = hb + k + 1
+        xs_ = [q[0] for q in p]; ys_ = [q[1] for q in p]
+        i0 = max(int((min(xs_) - rand) * S_), 0); i1 = min(int((max(xs_) + rand) * S_) + 1, W_ * S_); j0 = max(int((min(ys_) - rand) * S_), 0); j1 = min(int((max(ys_) + rand) * S_) + 1, H_ * S_)
+        if i0 >= i1 or j0 >= j1: continue
+        X_, Y_ = np.meshgrid((np.arange(i0, i1) + .5) / S_, (np.arange(j0, j1) + .5) / S_); d = np.full(X_.shape, 1e9)
+        for (x0, y0), (x1, y1) in zip(p, p[1:]):
+            dx, dy = x1 - x0, y1 - y0; l2 = dx * dx + dy * dy or 1e-9
+            t = np.clip(((X_ - x0) * dx + (Y_ - y0) * dy) / l2, 0, 1); d = np.minimum(d, np.hypot(X_ - (x0 + t * dx), Y_ - (y0 + t * dy)))
+        R[j0:j1, i0:i1] = smax(R[j0:j1, i0:i1], w / 2 - d); G[j0:j1, i0:i1] = smax(G[j0:j1, i0:i1], w / 2 + sw - d)
+    return R, G
+_R, _G = _band_glatt(_kanten, W, H)
+# Kreisverkehr: Mittelinsel als sauberer Kreis aus Grün (kein Gehweg innen, keine Kappen der Zufahrten)
+_kx = (np.arange(W * WB.S) + .5) / WB.S * M; _KX, _KY = np.meshgrid(_kx, _kx)
+for _ks in [x_ for x_ in K['strassen'] if x_.get('kreisel')]:
+    _kc = np.array(_ks['p'][:-1]).mean(0); _kr = float(np.mean([math.dist(q, _kc) for q in _ks['p'][:-1]]))
+    _sd = (np.hypot(_KX - _kc[0], _KY - _kc[1]) - (_kr - _ks['w'] / 2)) / M - .15     # Abstand zum Inselrand in Feldern (innen negativ) – stetig, damit der Rand rund bleibt
+    _R = np.minimum(_R, np.maximum(_sd, -10)).astype(np.float32); _G = np.minimum(_G, np.maximum(_sd, -10)).astype(np.float32)
+    print('Kreisverkehr %s: Insel %.1f m Radius' % (_ks['n'], _kr - _ks['w'] / 2))
+# Messung (vor dem Bau, Meldung 23:20): Bildpunkte, an denen der Shader einen Bordstein malt, ohne dass eine Fahrbahn in der Nähe ist
+_Rf, _ = WB._abstand_band([e for i_, e in enumerate(_kanten) if i_ >= len(K['strassen']) or not _ohne_fb(K['strassen'][i_])], W, H)     # Fahrbahnen samt Wendekreisen
+print('Bordstein ohne Fahrbahn (Bildpunkte): %d' % int(((_R > -.21) & (_R <= 0) & (_G > 0) & (_Rf < -1)).sum()))
 # Felder unter Straßen und Wegen: außerhalb der gezeichneten Bänder zeigen sie die Fläche daneben (Grün, Hof, Bauland) – nicht mehr „Platz“ in Feldstufen
 # (sonst erscheint z. B. der Wallweg doppelt: glatt gezeichnet und darunter stufig als Hof; Kritik 20:45, Bild 2/3)
 A = T.copy(); _st = np.isin(A, (1, 2))

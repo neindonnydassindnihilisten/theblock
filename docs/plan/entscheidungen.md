@@ -1334,3 +1334,10 @@ Wortlaut (22:11): „1. Yes 2. Yes 3. Yes“
 - **Selbstprüfung der Lage:** Umweg Bahnhof → Tor des Werks jetzt × 1,57; die Schwelle steht auf 1,6 statt 1,5 (der Weg führt über den Kreisverkehr).
 - **Fehler F42 gefunden und behoben** (Generator): Eine neue Straße genau gegenüber einer Einmündung wurde als „parallel daneben“ abgelehnt; dadurch blieben viele Blöcke ungeteilt. Jetzt 381 Nebenstraßen statt 293, alle Viertel im Zielbereich.
 - **Folge:** Fünf der sechs Sonderflächen waren nur Reste dieses Fehlers und sind jetzt geteilt. In Lieferung A werden die bestätigten Sonderflächen (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz) bewusst als Flächen gesetzt, bevor geteilt wird.
+
+## 14.11.2026, 23:29 – Drei gemeldete Fehler nach Lieferung 0 behoben
+Wortlaut (23:15): „Was ist hier passiert?“ (Wendekreis an der Feldstraße) · (23:18): „Kreisverkehrform innen bzw Straßenanbindung nicht sauber“ · (23:20): „Straße komisch“ (Fußweg in der Brache)
+- **Wendekreis an der Feldstraße:** Beim Verlegen der Feldstraße (Lieferung 0) blieb die Grenze der Brache auf der alten Linie; ein Streifen Brache östlich der neuen Straße sperrte die Einmündung. Grenzen von Brache und Bahnhofsviertel folgen jetzt Chaussee-Südteil und Feldstraße. Neue Prüfung: kein Wendekreis an einer anderen Straße (vorher 1, jetzt 0). Fehler F43.
+- **Kreisverkehr:** Mittelinsel als sauberer Kreis ohne inneren Gehweg; Ring mit 48 statt 24 Ecken; an allen Einmündungen der Karte runden die Bordsteine die Ecken ab (weiches Maximum der Straßenbänder, nur Darstellung).
+- **Fußwege:** Auf jedem Weg ohne Fahrbahn malte der Shader einen Bordstein auf die Mittelachse (gleiche Ursache wie 21:40 bei den Fußgängerzonen, damals nur dort behoben). Gemessen „Bordstein ohne Fahrbahn“: vorher 4.808 Bildpunkte, jetzt 0. Wege biegen mit 8 m Bogen statt Knick ab.
+- Noch offen vom Projektinhaber: schiefe Kreuzung Güterstraße (70°); Sonderflächen als feste Flächen setzen.

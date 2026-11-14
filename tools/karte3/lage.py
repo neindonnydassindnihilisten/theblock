@@ -59,9 +59,9 @@ L['viertel'] = [
   dict(n='Werk', art='Kesselhaus mit Garten, Mauer, ein Tor; sonst verwildert', zeit='Gründerzeit, abgewickelt 1990', schicht='–',
        p=[[400,1145],[680,1145],[680,1370],[400,1370]]),
   dict(n='Brache', art='Ort ohne Macht: alte Rangiergleise und abgerissene Schuppen (seit der Wende frei), Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile', zeit='Hafenbahn um 1900, frei seit 1991', schicht='arm',
-       p=[[0,1105],[700,1105],[700,1380],[775,1545],[380,1490],[0,1490]], ohne=['Werk', 'Hafenvorstadt mit der Meile']),   # Grenze zur Hafenvorstadt ist die Straße Am Feld; das Dreieck südlich davon gehört zur Hafenvorstadt
+       p=[[0,1105],[700,1105],[711.7,1121.7],[744.2,1159.7],[725.2,1176],[705,1300],[742.9,1579.5],[767.4,1584.3],[380,1490],[0,1490]], ohne=['Werk', 'Hafenvorstadt mit der Meile']),   # Ostgrenze = Chaussee-Südteil und Feldstraße (seit Lieferung 0 verlegt; Meldung 23:15)   # Grenze zur Hafenvorstadt ist die Straße Am Feld; das Dreieck südlich davon gehört zur Hafenvorstadt
   dict(n='Bahnhofsviertel', art='Zeilen der 50er (Bahnhof im Krieg zerstört), Wache, Hotel, Post', zeit='50er', schicht='einfach',
-       p=[[700,1105],[1490,1105],[1490,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[700,1380]]),
+       p=[[700,1105],[1490,1105],[1490,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[767.4,1584.3],[742.9,1579.5],[705,1300],[725.2,1176],[744.2,1159.7],[711.7,1121.7]], ohne=['Hafenvorstadt mit der Meile']),   # Westgrenze = Feldstraße
   dict(n='Gewerbe am Güterbahnhof', art='Güterbahnhof, Baumarkt (neu nach 1990), Autohändler, Getränkemarkt, Lager', zeit='nach 1990 auf altem Bahngelände', schicht='Arbeit',
        p=[[1490,1105],[1490,1080],[1800,1048],[2050,948],[2240,868],[2240,1200],[1490,1200]]),
   dict(n='Ostvorstadt', art='Gründerzeit-Blockrand mit Hinterhöfen; am Teich die besseren Häuser', zeit='um 1900', schicht='einfach',
@@ -112,7 +112,7 @@ def _hs(n): return next(x for x in L['hauptstrassen'] if x['n'] == n)
 _KC = (700.0, 1108.0); _KR = 18.0                          # Kreisverkehr Bahnparallele / Nordwest-Chaussee, südlich des Bahndamms (Außenkante Gehweg bei y 1082)
 L['kreisel'] = [dict(n='Kreisverkehr am Bahndamm', x=_KC[0], y=_KC[1], r=_KR, w=7.0, sw=2.5)]
 L['hauptstrassen'].append(dict(n='Kreisverkehr am Bahndamm', kl='sammel', kreisel=1, einbahn=1, w=7.0, sw=2.5,
-    p=[[round(_KC[0] + _KR * math.cos(2 * math.pi * (k + 3) / 24), 2), round(_KC[1] - _KR * math.sin(2 * math.pi * (k + 3) / 24), 2)] for k in range(25)], dazu='gegen den Uhrzeigersinn; vier Arme; die Linie beginnt bei 45°, wo kein Arm liegt'))
+    p=[[round(_KC[0] + _KR * math.cos(2 * math.pi * (k + 6) / 48), 2), round(_KC[1] - _KR * math.sin(2 * math.pi * (k + 6) / 48), 2)] for k in range(49)], dazu='gegen den Uhrzeigersinn; vier Arme; die Linie beginnt bei 45°, wo kein Arm liegt'))
 _bp = _hs('Bahnparallele'); _bp['p'] = [[717.75, 1105], [1490, 1105], [1490, 1200]]
 L['hauptstrassen'].append(dict(n='Bahnparallele', kl='sammel', p=[[0, 1105], [682.25, 1105]], dazu='westlich des Kreisverkehrs'))
 _nw = _hs('Nordwest-Chaussee')                              # Nordteil: geradeaus über die Nordstraße, der Knick liegt 40 m dahinter; Plattenstraße und Kartenrand wie bisher
