@@ -1175,3 +1175,9 @@ Wortlaut (03:12): „Einverstanden, los gehts“
 Wortlaut (10:01): „Boah, ich habs Gefühl wir haben die komplette Map zerfickt. … mitten im Nirgendwo sind plötzlich Kanten und unterschiedlich Hohe stellen, wir haben jeglichen Realismus verloren. Was geht denn ab?“
 - Ursache (F37): Ebenen-Grenzen an Höhenlinien; „Hof“ ist das ganze Freigelände (größte Fläche 8,3 ha), nicht der Hinterhof; Bildrunde ausgelassen.
 - Vorschlag Claude: Rückbau der Ebenen (Karte und Welt auf den Stand vor B1), Ausgleich der Kreuzungen und Korrektur des Testwegs behalten. Wartet auf Okay.
+
+## 14.11.2026, 10:11 – Vorschlag des Projektinhabers: wenige Höhenunterschiede, aber realistisch
+Wortlaut (10:10): „… dass die Topografie der Karte uns Probleme machen seit wir viele Höhenunterschiede in der Stadt haben. Wir sollten vielleicht nur wenige Höhenunterschiede haben, aber diese realistisch gestalten. Das würde vielleicht diesen ganzen bullshit beheben. …“
+- Einschätzung Claude: stimmt. Die meisten Befunde seit Karte 2 (Löcher an Brückenenden, Stufen an Höfen und Plätzen, Buckel an Kreuzungen, Uferkanten, Hanghäuser, zuletzt die Ebenen) kommen aus dem Gefälle von 0 bis 37 m quer durch die ganze Stadt.
+- Ersetzt, falls entschieden, „Lage, Viertel, Hang und Hafenrand bleiben“ (Kartenrunde) nur beim Gelände; Lage und Viertel bleiben.
+- Entscheidung offen (Varianten in der Antwort auf diese Nachricht).

@@ -267,3 +267,10 @@ Okay 01:40. Ab jetzt halten Werkzeuge die Regeln ein:
 3. **Jeder Auftrag mit Bau trägt `system` in `auftraege.json`.** Fragen und reine Doku tragen keins.
 4. **Neues Quellen-System „ufer“** (Bauzettel A). „weltaufbau“ ist repariert: Der Beleg Q-WA1 war seit „Boden formen“ veraltet.
 
+
+**Nachtrag 14.11.2026, 10:11 – Bilder, die der Projektinhaber verstehen kann** (Wortlaut 10:10: „Ich kann manchmal nicht nachvollziehen was du meinst, vor allem bei den Bildern die du mir zeigst wenn du arbeitest. Sonst würde ich auch früher einschreiten.“)
+- Jedes Bild an den Projektinhaber zeigt die Welt **aus Sicht der Figur** (Schulter), nicht von oben und nicht als Plan – außer er fragt danach.
+- **Vorher und nachher nebeneinander**, an derselben Stelle, gleicher Blick.
+- **Beschriftung im Bild:** Ort, was sich geändert hat, worauf man schauen soll (Pfeil oder Kreis).
+- **Eine Frage je Bild:** „Ist das so richtig?“ – damit er einschreiten kann, bevor weitergebaut wird.
+- Bilder kommen **vor** dem großen Bau (an einer Stelle zur Probe), nicht erst mit der Lieferung.

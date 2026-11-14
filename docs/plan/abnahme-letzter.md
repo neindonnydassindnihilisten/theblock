@@ -1,12 +1,13 @@
-# Abnahme-Bericht 2026-11-14-1001 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1010 (14.11.2026)
 
-Auftrag im Wortlaut: „Boah, ich habs Gefühl wir haben die komplette Map zerfickt. Ich verstehe überhaupt nicht warum alles jetzt voller scheinbar willkürlichen ebenen ist, mitten im Nirgendwo sind plötzlich Kanten und unterschiedlich Hohe stellen, wir haben jeglichen Realismus verloren. Was geht denn ab? · Nachtrag 10:02: Das hast du dir als "kletterbare" "Mauern" gedacht? Dass man einfach an irgendwelchen Grenzen Höhenunteschiede macht?"
+Auftrag im Wortlaut: „Ich kann manchmal nicht nachvollziehen was du meinst, vor allem bei den Bildern die du mir zeigst wenn du arbeitest. Sonst würde ich auch früher einschreiten. Außerdem hab ich das Gefühl, dass die Topografie der Karte uns Probleme machen seit wir viele Höhenunterschiede in der Stadt haben. Wir sollten vielleicht nur wenige Höhenunterschiede haben, aber diese realistisch gestalten. Das würde vielleicht diesen ganzen bullshit beheben. Wir haben jetzt wieder einen ganzen Tag verloren gestern, wofür das alles?"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Ursache klären und ehrlich sagen; Fehler in die Fehlerliste; Rückbau vorschlagen (nicht ohne Okay) | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt |
+| 1 | Regel für verständliche Bilder festhalten | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt |
+| 2 | Einschätzung zur Topografie und ehrliche Bilanz von gestern; Vorschlag zur Entscheidung | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +20,6 @@ Auftrag im Wortlaut: „Boah, ich habs Gefühl wir haben die komplette Map zerfi
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1001 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1010 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

@@ -9124,6 +9124,41 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1010",
+   "zeit": "2026-11-14 10:10",
+   "wortlaut": "Ich kann manchmal nicht nachvollziehen was du meinst, vor allem bei den Bildern die du mir zeigst wenn du arbeitest. Sonst würde ich auch früher einschreiten. Außerdem hab ich das Gefühl, dass die Topografie der Karte uns Probleme machen seit wir viele Höhenunterschiede in der Stadt haben. Wir sollten vielleicht nur wenige Höhenunterschiede haben, aber diese realistisch gestalten. Das würde vielleicht diesen ganzen bullshit beheben. Wir haben jetzt wieder einen ganzen Tag verloren gestern, wofür das alles?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel für verständliche Bilder festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Bilder, die der Projektinhaber verstehen kann"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Einschätzung zur Topografie und ehrliche Bilanz von gestern; Vorschlag zur Entscheidung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "wenige Höhenunterschiede"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
