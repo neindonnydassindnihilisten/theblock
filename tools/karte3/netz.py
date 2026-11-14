@@ -171,7 +171,8 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
         else: xl = min(q[0] for q in ring[:-1]); strasse(vn + ', Anschluss Magistrale', 'sammel', [[xl, ym], [1175.0, ym]], vn)
     # 3. Wallweg: Fußweg im Grünring, Nord- und Westbogen (im Osten liegt der Teich)
     _c = (1150, 1715); _w = [[800, 1880], [790, 1720], [820, 1580], [930, 1480], [1100, 1445], [1300, 1455], [1460, 1520]]
-    strasse('Wallweg', 'weg', [[_c[0] + (x - _c[0]) * 1.07, _c[1] + (y - _c[1]) * 1.07] for x, y in _w], 'Wallanlagen')
+    _ww = [[_c[0] + (x - _c[0]) * 1.07, _c[1] + (y - _c[1]) * 1.07] for x, y in _w]
+    strasse('Wallweg', 'weg', [[776.5, 1985.0]] + _ww + [[1500.0, 1578.6]], 'Wallanlagen')      # endet an Kaistraße und Osttorstraße, nicht mitten im Grün (Meldung 00:00, Bild 4)
 
     # 4. Teilen je Viertel
     VM = {}
@@ -361,6 +362,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                       # Kartenrand: offen sind nur die Hauptstraßen der Lage (Meile, Hafenstraße); eine neue Fahrstraße endet davor mit Wendestelle
                                       treffer = ('rand', (x, y), -1) if kl == 'weg' else ('wende', tuple(np.array((x, y)) - lin * sg * (w / 2 + sw + WENDE_R.get(kl, 0) + 2)), -1); break
                                   if PLM[j_, i_]: treffer = ('platz', (x, y), -1); break   # endet am Markt; das letzte Stück wird danach Fußgängerzone (Entscheidung 20:52, Variante A)
+                                  if DAMM[j_, i_] and kl == 'weg': treffer = ('zaun', tuple(e + lin * sg * max(schritt - 2, 0)), -1); break   # Weg endet am Zaun zum Bahndamm
                                   if DAMM[j_, i_] and not (stufe == 1 and 'gleis' in cfg.get('enden', ())): break   # nie durch den Bahndamm (Unterführungen gibt es nur an Hauptstraßen)
                                   if kl != 'weg' and NOAUTO[j_, i_]:
                                       im_gruen += 1
@@ -368,7 +370,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                   d, qq, si = _naechst(S, x, y)
                                   if d <= 1.0:
                                       if SEGKL[si] == 'schnell':    # S2: an die Schnellstraße schließen nur Hauptstraßen an; keine Teilung endet dort (die Blöcke liegen längs der Schnellstraße)
-                                          treffer = None
+                                          treffer = ('zaun', tuple(np.array((x, y)) - lin * sg * 14), -1) if kl == 'weg' else None      # Weg endet am Zaun vor der Schnellstraße
                                       else: treffer = ('strasse', qq, _quer_seg(S, qq, lin))      # an einem Knoten: die quer liegende Straße, nicht die Einmündung gegenüber
                                       break
                                   if stufe == 1:
@@ -381,8 +383,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                           if treffer is None: treffer = ('wende', tuple(e + lin * sg * max(schritt - 2, 0)), -1)
                                           break
                               if treffer is None:
-                                  if kl == 'weg': treffer = ('frei', tuple(e), -1)
-                                  else: ok = False; break
+                                  ok = False; break                                      # auch Wege enden an Straße, Weg, Platz oder Rand – nicht mitten im Grün (Meldung 00:00)
                               enden.append(treffer)
                           if not ok: grund['ende'] = grund.get('ende', 0) + 1; continue
                       if kl != 'weg' and not any(e_[0] == 'strasse' for e_ in enden): grund['ohne Anschluss'] = grund.get('ohne Anschluss', 0) + 1; continue
@@ -445,6 +446,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             x = {}
             if cfg.get('einbahn') and all(e_[0] == 'strasse' for e_ in enden): x['einbahn'] = einbahn; einbahn = -einbahn
             if any(e_[0] == 'wende' for e_ in enden): x['wende'] = [i_ for i_, e_ in enumerate(enden) if e_[0] == 'wende']; wenden += len(x['wende'])
+            if any(e_[0] == 'zaun' for e_ in enden): x['zaun'] = [i_ for i_, e_ in enumerate(enden) if e_[0] == 'zaun']
             s = strasse(name(vn), kl, pfad, vn, **x)
             for art, qq, si in enden:
                 if art != 'strasse': continue

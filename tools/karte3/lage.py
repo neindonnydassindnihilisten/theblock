@@ -61,11 +61,11 @@ L['viertel'] = [
   dict(n='Brache', art='Ort ohne Macht: alte Rangiergleise und abgerissene Schuppen (seit der Wende frei), Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile', zeit='Hafenbahn um 1900, frei seit 1991', schicht='arm',
        p=[[0,1105],[700,1105],[711.7,1121.7],[744.2,1159.7],[725.2,1176],[705,1300],[742.9,1579.5],[767.4,1584.3],[380,1490],[0,1490]], ohne=['Werk', 'Hafenvorstadt mit der Meile']),   # Ostgrenze = Chaussee-Südteil und Feldstraße (seit Lieferung 0 verlegt; Meldung 23:15)   # Grenze zur Hafenvorstadt ist die Straße Am Feld; das Dreieck südlich davon gehört zur Hafenvorstadt
   dict(n='Bahnhofsviertel', art='Zeilen der 50er (Bahnhof im Krieg zerstört), Wache, Hotel, Post', zeit='50er', schicht='einfach',
-       p=[[700,1105],[1490,1105],[1490,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[767.4,1584.3],[742.9,1579.5],[705,1300],[725.2,1176],[744.2,1159.7],[711.7,1121.7]], ohne=['Hafenvorstadt mit der Meile']),   # Westgrenze = Feldstraße
+       p=[[700,1105],[1490,1105],[1490,1200],[1600,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[767.4,1584.3],[742.9,1579.5],[705,1300],[725.2,1176],[744.2,1159.7],[711.7,1121.7]], ohne=['Hafenvorstadt mit der Meile']),   # Westgrenze = Feldstraße
   dict(n='Gewerbe am Güterbahnhof', art='Güterbahnhof, Baumarkt (neu nach 1990), Autohändler, Getränkemarkt, Lager', zeit='nach 1990 auf altem Bahngelände', schicht='Arbeit',
        p=[[1490,1105],[1490,1080],[1800,1048],[2050,948],[2240,868],[2240,1200],[1490,1200]]),
   dict(n='Ostvorstadt', art='Gründerzeit-Blockrand mit Hinterhöfen; am Teich die besseren Häuser', zeit='um 1900', schicht='einfach',
-       p=[[1490,1200],[2240,1200],[2240,2038],[1625,2045],[1625,1985],[1715,1985],[1715,1545],[1505,1455]]),
+       p=[[1600,1200],[2240,1200],[2240,2038],[1625,2045],[1625,1985],[1715,1985],[1715,1545],[1505,1455]]),
   dict(n='Bahngelände', art='Bahndamm (+5,5 m) mit Stützmauern in der Stadt, Bahnhof, Stellwerk', zeit='19. Jh.', schicht='–',
        p=[[0,1068],[900,1068],[1450,1070],[1800,1040],[2050,940],[2240,860],[2240,868],[2050,948],[1800,1048],[1490,1080],[1490,1105],[0,1105]]),
   dict(n='Nordvorstadt', art='Gründerzeit an den Chausseen, Siedlung der 20er, Schule, Sportplatz', zeit='1900–1930', schicht='einfach',
@@ -129,7 +129,7 @@ _no = _hs('Nordost-Chaussee'); _no['p'] = _no['p'][:-1] + [[2215, 442.9], [2240,
 L['ausnahmen_s3'] = [[1600, 1200]]
 
 # Plätze mit eigener Fläche (der Generator legt sie eben und baut, was dazugehört). Basketballfeld 28 × 15 m, dazu 2 m Auslauf ringsum (32 × 19 m).
-L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1412.5],[1236,1412.5],[1236,1431.5],[1204,1431.5]], koerbe=[[1207.2,1422],[1232.8,1422]], viertel='Wallanlagen')]
+L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1403.5],[1236,1403.5],[1236,1422.5],[1204,1422.5]], koerbe=[[1207.2,1413],[1232.8,1413]], viertel='Wallanlagen')]
 # Feste Nebenstraßen (Schritt 3, Antworten 14.11., 18:06): vier Torstraßen vom Markt durch die Altstadt und die Wallanlagen zum Wallring,
 # die Wallgasse innen an der alten Mauer (Häuser nur auf der Stadtseite), der Markt als Platz 60 × 80 m. Alles Übrige teilt der Generator.
 L['plaetze'].append(dict(n='Markt', art='markt', p=[[1120,1660],[1180,1660],[1180,1740],[1120,1740]], viertel='Altstadt'))

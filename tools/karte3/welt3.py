@@ -57,14 +57,15 @@ def _verl(p, l):
 def _ohne_fb(s): return s['w'] <= 0
 _kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if _ohne_fb(s) else s['w'] / M), s['sw'] / M + (1.0 if _ohne_fb(s) else 0)) for s in K['strassen']]     # + 1 Feld: gleicht die negative Fahrbahnbreite aus, sonst ist das Pflaster 3 m zu schmal je Seite (Bild 22:03: Gassen nur als dünne Linie)
 _kanten += [([(wk['x'] / M, wk['y'] / M), (wk['x'] / M + 1e-3, wk['y'] / M)], 2 * wk['r'] / M, wk['sw'] / M) for wk in K.get('wendekreise', [])]     # Wendekreise: runde Fahrbahn mit Gehweg
-def _band_glatt(edges, W_, H_, k=1.2):
+def _band_glatt(edges, W_, H_, k=1.2, flach=None):
     """Wie welt_boden._abstand_band, aber Straßen untereinander mit weichem Maximum verbunden (k in Feldern): an Einmündungen entsteht ein Bordsteinbogen
     statt einer scharfen Ecke (Meldung 23:18, Kreisverkehr). Innerhalb einer Straße hartes Maximum."""
     S_ = WB.S; R = np.full((H_ * S_, W_ * S_), -99.0, np.float32); G = R.copy()
     def smax(a, b):
         h = np.clip(.5 + .5 * (a - b) / k, 0, 1); return b + (a - b) * h + k * h * (1 - h)
-    for p, w, sw in edges:
+    for ei_, (p, w, sw) in enumerate(edges):
         hb = max(w / 2 + sw, sw); rand = hb + k + 1
+        fl0, fl1 = flach[ei_] if flach else (True, True)
         xs_ = [q[0] for q in p]; ys_ = [q[1] for q in p]
         i0 = max(int((min(xs_) - rand) * S_), 0); i1 = min(int((max(xs_) + rand) * S_) + 1, W_ * S_); j0 = max(int((min(ys_) - rand) * S_), 0); j1 = min(int((max(ys_) + rand) * S_) + 1, H_ * S_)
         if i0 >= i1 or j0 >= j1: continue
@@ -74,12 +75,22 @@ def _band_glatt(edges, W_, H_, k=1.2):
             dx, dy = x1 - x0, y1 - y0; l2 = dx * dx + dy * dy or 1e-9
             tr = ((X_ - x0) * dx + (Y_ - y0) * dy) / l2; t = np.clip(tr, 0, 1); dd = np.hypot(X_ - (x0 + t * dx), Y_ - (y0 + t * dy))
             # Gerade Enden statt runder Kappen (Meldung 23:38: jede einmündende Straße machte mit ihrer Kappe eine Beule auf der anderen Seite der Querstraße)
-            if not zu and si_ == 0 and l2 > 1e-6: dd = np.where(tr < 0, 1e9, dd)
-            if not zu and si_ == nseg - 1 and l2 > 1e-6: dd = np.where(tr > 1, 1e9, dd)
+            if fl0 and not zu and si_ == 0 and l2 > 1e-6: dd = np.where(tr < 0, 1e9, dd)
+            if fl1 and not zu and si_ == nseg - 1 and l2 > 1e-6: dd = np.where(tr > 1, 1e9, dd)
             d = np.minimum(d, dd)
         R[j0:j1, i0:i1] = smax(R[j0:j1, i0:i1], w / 2 - d); G[j0:j1, i0:i1] = smax(G[j0:j1, i0:i1], w / 2 + sw - d)
     return R, G
-_R, _G = _band_glatt(_kanten, W, H)
+def _flach(e, eigen):
+    """Gerades Ende nur, wo das Ende mitten auf einer anderen Straße liegt (Einmündung). Endet dort auch die andere Straße (Ecke, Fortsetzung), rund – sonst fehlt die Außenecke (Meldung 00:00, Bild 1)."""
+    for o in K['strassen']:
+        if o is eigen or o['kl'] == 'weg' and eigen['kl'] != 'weg': continue
+        for a_, b_ in zip(o['p'], o['p'][1:]):
+            dx, dy = b_[0] - a_[0], b_[1] - a_[1]; l2 = dx * dx + dy * dy or 1e-9; t = max(0, min(1, ((e[0] - a_[0]) * dx + (e[1] - a_[1]) * dy) / l2))
+            if math.hypot(e[0] - a_[0] - t * dx, e[1] - a_[1] - t * dy) < 1.5 and min(math.dist(e, o['p'][0]), math.dist(e, o['p'][-1])) > 3: return True
+    return False
+_FL = [(_flach(x_['p'][0], x_), _flach(x_['p'][-1], x_)) for x_ in K['strassen']] + [(False, False)] * (len(_kanten) - len(K['strassen']))
+print('Straßenenden gerade (Einmündung): %d, rund: %d' % (sum(a + b for a, b in _FL), 2 * len(_FL) - sum(a + b for a, b in _FL)))
+_R, _G = _band_glatt(_kanten, W, H, flach=_FL)
 # Kreisverkehr: Mittelinsel als sauberer Kreis aus Grün (kein Gehweg innen, keine Kappen der Zufahrten)
 _kx = (np.arange(W * WB.S) + .5) / WB.S * M; _KX, _KY = np.meshgrid(_kx, _kx)
 for _ks in [x_ for x_ in K['strassen'] if x_.get('kreisel')]:
@@ -129,6 +140,7 @@ _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint
 _land = (A2 != 4).astype(float); _gi = ((A2 == 3) & (A2 != 4)).astype(float)
 _sig = .7 * WB.S
 _gf = np.where(_land > 0, ndi.gaussian_filter(_gi * _land, _sig) / np.maximum(ndi.gaussian_filter(_land, _sig), 1e-6) - .5, -.5)
+_gf[np.isin(A2, (WB.PARKPLATZ, PFLASTER))] = -.5             # Plätze bleiben rechteckig (das weiche Grün rundete ihre Ecken; Meldung 00:00, Bild 3)
 _ng = A2 == 3
 _, (_jn, _in) = ndi.distance_transform_edt(_ng, return_indices=True); _bng = A2.copy(); _bng[_ng] = A2[_jn[_ng], _in[_ng]]
 print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_treppen(_R, _G, A2, _gf), _treppen(_R, _G, A2)))

@@ -10709,6 +10709,59 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-0000",
+   "zeit": "2026-11-15 00:00",
+   "system": "generator",
+   "wortlaut": "Bild 1: Ecke der Straße fehlt … Bild 2: grüne Grenze unnatürlich … Bild 3: Schiefe Platzierung? Bild 4: Ende von einem Weg mitten im Grün?",
+   "bezug": "Vier Meldungen nach dem Hochladen",
+   "vorab": {
+    "f1": "Daten: Enden Bahnparallele/Güterstraße am selben Punkt (1490, 1200); Viertelgrenze (1490,1200)–(1505,1455) liegt auf keiner Straße; Platz der Korbfreunde Unterkante 1431,5 = Wallweg; Wallweg-Enden (776, 1892) und (1482, 1506) im Grün.",
+    "f2": "Annahmen: (a) die Ecke fehlt wegen der geraden Enden – geprüft am Bild; (b) der Zwickel ist ein Rest zwischen Viertelgrenze und Chaussee – nach Verlegen der Grenze weg.",
+    "f3": "Ecke: Folge meiner Runde 23:38. Zwickel und Wege: fehlende Regeln (Grenze = Straße; Wege enden an etwas).",
+    "f4": "Vor der Änderung: Prüfung „Wege, die im Grün enden“ (Ausgangswert 30).",
+    "f5": "Bilder von oben an den vier Stellen und in den Kleingärten Ost.",
+    "f6": "Nur diese Stellen; Höhe, Wasser, Hauptnetz unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ecke, Zwickel, Platz, Wege behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     Wege, die im Grün enden",
+        "Netz Karte 3: in Ordnung"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Neu hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "zuletzt hochgeladen 15.11."
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

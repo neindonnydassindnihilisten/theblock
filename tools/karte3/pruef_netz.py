@@ -108,6 +108,18 @@ for w_ in WK:
         dmin = min(fuss((w_['x'], w_['y']), a_, b_)[1] for a_, b_ in seg(x_))
         if dmin < w_['r'] + w_['sw'] + x_['w'] / 2 + x_['sw'] + 3: wk_nah.append('%s an %s (%.0f m)' % (w_['strasse'], x_['n'], dmin)); break
 melde(not wk_nah, 'Wendekreise an einer anderen Straße: %d%s' % (len(wk_nah), (' – ' + '; '.join(wk_nah[:4])) if wk_nah else ''))
+# Wege, die mitten im Grün enden (Meldung 00:00, Bild 4: Wallweg endete an beiden Seiten im Nichts) – ein Weg endet an Straße, Weg, Platz oder Kartenrand
+WEGE = [x for x in K['strassen'] if x['kl'] == 'weg']; ALLE_L = [x for x in K['strassen']]
+weg_frei = []
+for z in WEGE:
+    for ie_, e in enumerate((z['p'][0], z['p'][-1])):
+        if ie_ in z.get('zaun', []): continue                              # endet am Zaun zu Bahndamm oder Schnellstraße (Kleingartenanlage)
+        if min(e[0], e[1], G - e[0], G - e[1]) <= 4: continue
+        if any(p.contains_point(e, radius=6) or p.contains_point(e, radius=-6) for p in PL): continue
+        if any(o is not z and min(fuss(e, a_, b_)[1] for a_, b_ in seg(o)) <= 2.5 for o in ALLE_L if len(seg(o))): continue
+        if any(math.hypot(w_['x'] - e[0], w_['y'] - e[1]) <= w_['r'] + w_['sw'] + 1 for w_ in WK): continue     # am Wendekreis
+        weg_frei.append('%s (%.0f, %.0f)' % (z['n'], e[0], e[1]))
+melde(not weg_frei, 'Wege, die im Grün enden (außer am Zaun zu Damm/Schnellstraße: %d): %d%s' % (sum(len(z.get('zaun', [])) for z in WEGE), len(weg_frei), (' – ' + '; '.join(weg_frei[:5])) if weg_frei else ''))
 # S2 Schnellstraße nur an Hauptstraßen
 s2 = []
 for n, arme in ARME.items():

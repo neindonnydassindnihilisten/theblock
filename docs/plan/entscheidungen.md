@@ -1348,3 +1348,10 @@ Wortlaut (23:38, gekürzt): „Bild 1: ist der beige bereich an der straße rich
 - **Wege in den Kleingärten:** folgen jetzt der Richtung der Straßen am Rand; Einmündungen von Wegen mindestens 18 m auseinander oder genau gegenüber. Gemessen „Wegenden 1,5–15 m auseinander“: vorher 22, jetzt 0.
 - **Beulen:** verursacht in der Runde davor (weiches Maximum der Straßenbänder zusammen mit den runden Kappen der Straßenenden). Straßen enden jetzt gerade; die Bordsteinbögen in den Ecken bleiben.
 - **Chat:** Empfehlung, für Lieferung A einen neuen Chat zu öffnen (Übergabe ist aktuell).
+
+## 15.11.2026, 00:13 – Vier weitere Meldungen behoben (Ecke, Grünzwickel, Basketballplatz, Wege im Grün)
+Wortlaut (00:00): „Bild 1: Ecke der Straße fehlt, wurde sie übermalen? Bild 2: … grünen Grenze die etwas unnatürlich gezogen scheint. Bild 3: Schiefe Platzierung? Bild 4: Ende von einem Weg mitten im Grün? … Der gleiche Weg endet auf der anderen Seite genau so.“
+- **Ecke fehlte:** Folge der geraden Straßenenden (Runde davor) – wo zwei Straßen am selben Punkt enden (Bahnparallele/Güterstraße), fehlte die Außenecke. Gerade Enden jetzt nur an Einmündungen, an Ecken rund.
+- **Grünzwickel an der Nordost-Chaussee:** Die Grenze Bahnhofsviertel/Ostvorstadt lief schräg durch einen Block statt auf der Chaussee; der Streifen dazwischen wurde Grün. Grenze liegt jetzt auf der Chaussee.
+- **Basketballplatz:** lag mit der Unterkante auf dem Wallweg und hatte vom weichen Grün angeknabberte Ecken. 9 m nach Norden, Plätze bleiben rechteckig.
+- **Wege, die im Grün enden:** Wallweg endet jetzt an Kaistraße und Osttorstraße. Neue Regel und Prüfung: Wege enden an Straße, Weg, Platz, Kartenrand oder am Zaun zu Bahndamm/Schnellstraße (vorher 30 freie Enden, jetzt 0). Die Kleingärten Ost haben dadurch ein geordnetes Wegenetz (22 Wege).

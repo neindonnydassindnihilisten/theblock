@@ -683,6 +683,10 @@
      1200
     ],
     [
+     1600,
+     1200
+    ],
+    [
      1505,
      1455
     ],
@@ -730,7 +734,7 @@
    "ohne": [
     "Hafenvorstadt mit der Meile"
    ],
-   "flaeche_ha": 24.9
+   "flaeche_ha": 26.4
   },
   {
    "n": "Gewerbe am Güterbahnhof",
@@ -776,7 +780,7 @@
    "schicht": "einfach",
    "p": [
     [
-     1490,
+     1600,
      1200
     ],
     [
@@ -808,7 +812,7 @@
      1455
     ]
    ],
-   "flaeche_ha": 51.5
+   "flaeche_ha": 50.0
   },
   {
    "n": "Bahngelände",
@@ -1827,29 +1831,29 @@
    "p": [
     [
      1204,
-     1412.5
+     1403.5
     ],
     [
      1236,
-     1412.5
+     1403.5
     ],
     [
      1236,
-     1431.5
+     1422.5
     ],
     [
      1204,
-     1431.5
+     1422.5
     ]
    ],
    "koerbe": [
     [
      1207.2,
-     1422
+     1413
     ],
     [
      1232.8,
-     1422
+     1413
     ]
    ],
    "viertel": "Wallanlagen"
@@ -2425,10 +2429,10 @@
    "Altstadt-Südhang: 2.6 m am Kai bis 5.8 m oben, steilste Stelle 3.3 %",
    "Ufer (Landkante über dem eigenen Wasserspiegel): Stadthafen-Kai 2.5–2.5 m · Kai Hafen West 2.5–2.5 m · Ufer Ost 2.5–2.5 m · Stadtteich 1.3–2.2 m · Teichgraben 2.5–4.3 m",
    "Land ohne Viertel 0.2 ha · doppelt belegt 4.4 ha (Randfelder gemeinsamer Grenzen)",
-   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 17 ha · Werk 6 ha · Brache 21 ha · Bahnhofsviertel 25 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 52 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
+   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 17 ha · Werk 6 ha · Brache 21 ha · Bahnhofsviertel 26 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 50 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
    "Weg Bahnhof → Tor des Werks: 645 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.57)",
    "Weg Tor des Werks → Baumarkt: 1493 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.24)",
-   "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.23 m",
+   "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.22 m",
    "Platz Markt: 60 × 80 m, Höhenunterschied im Gelände 0.00 m",
    "Kesselhaus von der Kartenmitte 620 m",
    "Ränder: Süd Strom · Ost Ostring (Schnellstraße) · Nord Feldrand · West Hafen, Brache, Kleingärten, Felder; nach Westen offen: Meile und Hafenstraße als Landstraßen, die Fernbahn"
