@@ -1243,3 +1243,12 @@ Wortlaut (12:49): „1. wird man erst im spiel Sehen, so kann ich das nicht beur
 - Zufahrten: werden im Spiel beurteilt (sichtbar erst mit Zäunen und Toren, Schicht 2).
 - Okay für Schritt 4 (Erdbau).
 - **Neue Testregel: Sprungpunkte statt Bilder.** Der Projektinhaber prüft im Spiel: Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“) an jeder geänderten Stelle, je ein Satz, worauf zu achten ist. Pläne und Bilder sind mein Prüfwerkzeug (mit dem zweiten Prüfer); an den Projektinhaber nur bei einer echten Entscheidung vorab.
+
+## 14.11.2026, 14:00 – Harter Reset: neue, fast flache Karte; neuer Chat; weniger Ablauf
+Wortlaut (13:56): „so, halt stop. das reicht jetzt, du arbeitest seit zwei tagen an garnichts und machst es immer schlimmer. wir machen jetzt einen kompletten hard reset, checkst du was überhaupt los ist??“
+Wortlaut (13:59): „einvestanden mit allem. Wir generieren jetzt eine komplett neue Map, sauber, fast ohne Höhenunterschiede. Steigene und absteigende Straßen sind gut, wir brauchen aber wirklich keine übertriebenen höhenunterschiede, remembe!!!!: REALISTISCHE MINISIMULATION, wir haben so viel geplant man...“
+- **Neue Karte, fast flach.** Steigende und fallende Straßen sind gut, aber keine übertriebenen Höhenunterschiede. Leitbild: realistische Minisimulation.
+- **Eingefroren als Erfahrung:** alles zur Höhe seit 13.11. abends (Ebenen, Generator mit Erdbau, Erdbau-Probe). Stand: Git-Marke `vor-reset-14-11`.
+- **Neuer Chat** mit kurzer Übergabe: `docs/plan/uebergabe.md`.
+- **Weniger Ablauf:** kleine Schritte, nach jedem eine Spieldatei mit Sprungpunkten, kaum Papier.
+- **Danach:** Markierwerkzeug im Spiel, dann erste Spielmechanik.
