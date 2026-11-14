@@ -1355,3 +1355,7 @@ Wortlaut (00:00): „Bild 1: Ecke der Straße fehlt, wurde sie übermalen? Bild 
 - **Grünzwickel an der Nordost-Chaussee:** Die Grenze Bahnhofsviertel/Ostvorstadt lief schräg durch einen Block statt auf der Chaussee; der Streifen dazwischen wurde Grün. Grenze liegt jetzt auf der Chaussee.
 - **Basketballplatz:** lag mit der Unterkante auf dem Wallweg und hatte vom weichen Grün angeknabberte Ecken. 9 m nach Norden, Plätze bleiben rechteckig.
 - **Wege, die im Grün enden:** Wallweg endet jetzt an Kaistraße und Osttorstraße. Neue Regel und Prüfung: Wege enden an Straße, Weg, Platz, Kartenrand oder am Zaun zu Bahndamm/Schnellstraße (vorher 30 freie Enden, jetzt 0). Die Kleingärten Ost haben dadurch ein geordnetes Wegenetz (22 Wege).
+
+## 15.11.2026, 00:23 – Welliger Grünrand am Bahndamm
+Wortlaut (00:19): „Grenze unterhalb vom punkt, ‚wellig‘ ausgefüllt“
+- Der etwa 2 m breite Böschungsstreifen am Bahndamm wurde aus 3-m-Feldern weich gezeichnet und schwankte an der schrägen Bahn in der Breite. Jetzt nach der Bahnlinie gezeichnet (Kante 8,5 m von der Gleisachse, wo Bauland angrenzt); nur Darstellung.

@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 8, 15.11.2026, 00:13)
+# THE BLOCK – Übergabe (Fassung 8, 15.11.2026, 00:23)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -46,7 +46,7 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 | Geländer am Kartenrand | gewollt (Grenze der Spielwelt) | – |
 
 ## Für den nächsten Chat (Stand 14.11., 23:51)
-- **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (zuletzt hochgeladen 15.11., 00:13; erstmals 14.11., 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
+- **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (zuletzt hochgeladen 15.11., 00:23; erstmals 14.11., 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
 - **Als Nächstes:** Lieferung A (`bauzettel-karte3-schritt4-5.md`). Vorher die zwei offenen Fragen klären: schiefe Kreuzung Güterstraße (70°) und die sechs Sonderflächen als feste Flächen mit Planbild.
 - **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
 - **Fehlerliste bis F43** (`arbeitsregeln.md`). F41–F43: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück.

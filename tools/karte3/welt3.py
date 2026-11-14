@@ -140,6 +140,15 @@ _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint
 _land = (A2 != 4).astype(float); _gi = ((A2 == 3) & (A2 != 4)).astype(float)
 _sig = .7 * WB.S
 _gf = np.where(_land > 0, ndi.gaussian_filter(_gi * _land, _sig) / np.maximum(ndi.gaussian_filter(_land, _sig), 1e-6) - .5, -.5)
+# Grünstreifen am Bahndamm (Böschung, bis 7 m von der Gleisachse; netz.py DAMM) nach der Bahnlinie zeichnen statt aus den Feldern – sonst wellig (Meldung 00:19)
+_fb = json.load(open('art/karte3/lage.json'))['bahn']['fernbahn']['p']; _dd = np.full(_gf.shape, 1e9)
+_px = (np.arange(_gf.shape[1]) + .5) / WB.S * M; _PX, _PY = np.meshgrid(_px, _px)
+for (_x0, _y0), (_x1, _y1) in zip(_fb, _fb[1:]):
+    _dx, _dy = _x1 - _x0, _y1 - _y0; _t = np.clip(((_PX - _x0) * _dx + (_PY - _y0) * _dy) / (_dx * _dx + _dy * _dy), 0, 1); _dd = np.minimum(_dd, np.hypot(_PX - _x0 - _t * _dx, _PY - _y0 - _t * _dy))
+_zone = (_dd < 13) & (ndi.maximum_filter((A2 == 3).astype(np.uint8), size=3 * WB.S) > 0)       # nur wo dort auch Grün liegt (nicht an Unterführungen, Bahnhof, Wasser)
+_lin = np.clip((8.5 - _dd) / 6.0, -.5, .5); _bnah = ndi.maximum_filter((A2 == 8).astype(np.uint8), size=2 * WB.S + 1) > 0
+_gf[_zone] = np.where(_bnah[_zone], _lin[_zone], np.maximum(_lin[_zone], _gf[_zone]))     # an Bauland: Kante nach der Linie; sonst (Bahngelände, Grün) bleibt es grün
+print('Böschung am Bahndamm nach der Linie gezeichnet: %.1f ha' % (_zone.sum() * (M / WB.S) ** 2 / 1e4))
 _gf[np.isin(A2, (WB.PARKPLATZ, PFLASTER))] = -.5             # Plätze bleiben rechteckig (das weiche Grün rundete ihre Ecken; Meldung 00:00, Bild 3)
 _ng = A2 == 3
 _, (_jn, _in) = ndi.distance_transform_edt(_ng, return_indices=True); _bng = A2.copy(); _bng[_ng] = A2[_jn[_ng], _in[_ng]]
