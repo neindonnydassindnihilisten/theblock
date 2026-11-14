@@ -8679,6 +8679,34 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0225",
+   "zeit": "2026-11-14 02:25",
+   "wortlaut": "bzw begrenzt klettern können, nicht garnicht",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nachtrag: Ungesunde und Übergewichtige klettern begrenzt, nicht gar nicht",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "begrenzt, nicht gar nicht"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "nicht gar nicht"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

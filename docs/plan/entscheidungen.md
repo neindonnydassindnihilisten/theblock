@@ -1130,6 +1130,6 @@ Wortlaut (02:20): „Mach es als zweite Stufe. Figurwerte ähnlich wie San Andre
 
 ## 14.11.2026, 02:25 – Alle Figuren klettern nach ihren Werten; Entkommen über Kletterwege
 Wortlaut (02:24): „NPCs sollen auch klettern können, aber nur fitte. Ungesunde und übergewichtige nicht, bei Cops und Enemies ist das dann auch so, das ermöglicht dann zum Beispiel ein dynamisches Entkommen System und so“
-- **Eine Kletterregel für alle Figuren:** Spieler, Passanten, Polizei, Gegner. Wer fit ist, klettert; Ungesunde und Übergewichtige nicht oder weniger hoch. Die Werte kommen aus dem System „Körper“.
+- **Eine Kletterregel für alle Figuren:** Spieler, Passanten, Polizei, Gegner. Wer fit ist, klettert hoch und schnell; Ungesunde und Übergewichtige klettern **begrenzt, nicht gar nicht** (Nachtrag 02:25: „bzw begrenzt klettern können, nicht garnicht“) – niedrigere Kanten, langsamer. Die Werte kommen aus dem System „Körper“.
 - **Abweichung von San Andreas:** Dort zählen Fett und Muskel nur beim Spieler (Quelltext: nur mit Spielerdaten); Passanten klettern dort kaum. Bei uns gilt es für jede Figur.
 - **Dynamisches Entkommen:** Eine Verfolgung zu Fuß hängt davon ab, wer über Mauer, Zaun oder Container mitkommt. Die Fahndung (re3-Studie 8: Polizisten in der Verfolgung je Stufe, Ablösung des fernsten) muss deshalb Kletterwege kennen: Verfolger, die nicht mitkommen, laufen außen herum oder geben ab. Kommt in den Entwurf der Bewegungsregel (Werte, Wegesuche) und später in den Entwurf Polizei und Fahndung.
