@@ -8826,7 +8826,16 @@
      "nr": 2,
      "text": "Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist",
      "status": "erfüllt",
-     "pruefung": []
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Leben in 6 Stufen",
+        "1,5 m aus dem Stand"
+       ]
+      }
+     ]
     }
    ]
   }

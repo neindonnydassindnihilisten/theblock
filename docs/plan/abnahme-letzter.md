@@ -2,17 +2,17 @@
 
 Auftrag im Wortlaut: „1. Wenn wir realistische Maße haben, ist 1.8m nicht ziemlich hoch für ne normale Person? Aber ist eigentlich auch nicht so deep. 2.  Knopf für hinablassen, gehen heißt entspannt runterfallen lassen und rennen heißt springen. 3. Passt 4. Knackig 5. passt alles, weiß aber nicht was du damit meinst: Leben in 6 Stufen: offen bis Kampf und Körper. 6. Erst Bauzettel B, die Stadt muss mal stehen."
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 3**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
 | 1 | Entscheidungen zur Bewegungsregel festhalten (Grenze begrenzt, hinab mit Knopf, Fallen, knackig, Abschnitt 2, Reihenfolge) | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/bewegung.md vorhanden und belegt |
-| 2 | Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist | ✔ erfüllt |  |
+| 2 | Frage beantworten: was „Leben in 6 Stufen“ heißt; ob 1,8 m für Ungesunde zu hoch ist | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
 |---|---|---|
-| Quellen-Check bestanden | ✗ | FEHLER (1): (Rückgabewert 1) |
+| Quellen-Check bestanden | ✔ | Quellen-Check bestanden. |
 | Kartenprüfer Karte 2 ohne Fehler | ✔ | 48 Regeln geprüft · 0 passen nicht |
 | Spurnetz-Prüfregeln ohne Fehler | ✔ | S19  Hinweis      Spurverteilung: 55–65 % 1 + 1, 15–25 % 2 + 2, 15–25 % Einbahn (Hinweis): 1+1 58 % · 2+2 24 % · einbahn 18 % |
 | Altes Spiel eingefroren (alt/ unverändert seit der Trennung) | ✔ | alt unverändert |
@@ -26,5 +26,3 @@ Auftrag im Wortlaut: „1. Wenn wir realistische Maße haben, ist 1.8m nicht zie
 
 ## Fehler
 - Der Auftrag ist zu grob zerlegt: 2 Anforderungen für diesen Wortlaut
-- Anforderung 2 ist „erfüllt" ohne Prüfung
-- Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
