@@ -1192,3 +1192,8 @@ Wortlaut (10:17): „Zurück · B · Vielleicht hätte auch einfach alles in den
 Wortlaut: „Wir sollten erst mögliche Fehler beseitigen und rausfinden was das Problem ist“
 - `ursachen.md`: 69 bis 100 % der Fundstellen liegen auf den 30 % der Stadt mit über 4 % Gefälle (U1). Die Höhe wird an zwei Orten gemacht, die Welt korrigiert in sechs Schichten (U2). Nähte Bauwerk–Boden (U3). Arbeitsweise (U4).
 - Vorschlag: B, E, F, G jetzt nicht beheben; Türrichtung, Wartehäuschen, geschlossene Höfe im Generator; danach flaches Gelände als Probe; danach die Höhen der Welt in den Generator und die Schichten entfernen.
+
+## 14.11.2026, 10:38 – Frage: zweiter Generator für die Details? Schritte zurück?
+Wortlaut (10:36, 10:38): „Ich dachte auch, die Karte verfügt über Daten, die zeigen worauf sie besteht. Bräuchten wir nicht einfach einen zweiten Generator der auf die erste Schicht der map details generiert sowie Zäune und alles andere?“ · „Wenn du jetzt alles machen könntest um sauber weiterzuarbeiten, was würdest du tun? Sollten wir wieder ein paar Schritte zurück gehen?“
+- Nachgesehen: Die Karte kennt Feldarten, Straßennetz mit Höhen, Häuser (mit Straßenkante, Linie, Hinterhaus), Viertel, Orte, Läden, Sonderbauten, Bahn, Wasser, 6 kaufbare Grundstücke. **Sie kennt keine Grundstücke je Haus und keine Besitzgrenzen** – genau das fehlte bei F37 und fehlt für Zäune und Mauern.
+- Einschätzung und Vorschlag (zweiter Generator, Welt nur noch Leser, ein Viertel als Probe) in der Antwort; nicht entschieden.

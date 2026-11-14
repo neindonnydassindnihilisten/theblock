@@ -9219,6 +9219,27 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1036",
+   "zeit": "2026-11-14 10:36",
+   "wortlaut": "Ich dachte auch, die Karte verfügt über Daten, die zeigen worauf sie besteht. Bräuchten wir nicht einfach einen zweiten Generator der auf die erste Schicht der map details generiert sowie Zäune und alles andere? · 10:38: Wenn du jetzt alles machen könntest um sauber weiterzuarbeiten, was würdest du tun? Sollten wir wieder ein paar Schritte zurück gehen?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fragen beantworten: zweiter Generator; was ich für sauberes Weiterarbeiten tun würde; Schritte zurück",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "zweiter Generator"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

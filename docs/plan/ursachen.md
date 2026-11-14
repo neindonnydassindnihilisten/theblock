@@ -1,4 +1,4 @@
-# THE BLOCK – Woher die Fehler kommen (Ursachenanalyse, 14.11.2026, 10:44)
+# THE BLOCK – Woher die Fehler kommen (Ursachenanalyse, 14.11.2026, 10:36)
 
 Auftrag 10:35: „Wir sollten erst mögliche Fehler beseitigen und rausfinden was das Problem ist“.
 Grundlage: Fehlerliste F1 bis F37, alle Meldungen des Projektinhabers seit dem 13.11. (Entscheidungsliste), Sturzkarte der heutigen Welt, Messung des Gefälles an jeder Fundstelle.
