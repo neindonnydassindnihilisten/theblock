@@ -45,14 +45,25 @@ def ort_art(n):
     return 0
 
 
+def raster(P, wert, ziel, SS=4):
+    """Polygon in Felder wie stadtgen (poly + feld: 4-fach überabgetastet, Feldmitte entscheidet). Deckt sich mit den Hausfeldern T==5
+    (zweiter Prüfer, 14.11.2026; vorher fillPoly in einfacher Auflösung: halber Feld-Versatz, Fehler F38)."""
+    a = np.array(P, float); H, W = ziel.shape
+    x0 = max(0, int(np.floor(a[:, 0].min())) - 1); y0 = max(0, int(np.floor(a[:, 1].min())) - 1)
+    x1 = min(W, int(np.ceil(a[:, 0].max())) + 2); y1 = min(H, int(np.ceil(a[:, 1].max())) + 2)
+    if x1 <= x0 or y1 <= y0: return
+    c = np.zeros(((y1 - y0) * SS, (x1 - x0) * SS), np.uint8)
+    cv2.fillPoly(c, [np.round(a * SS).astype(np.int32) - np.array([x0 * SS, y0 * SS], np.int32)], 1)
+    m = c[SS // 2::SS, SS // 2::SS] > 0; ziel[y0:y1, x0:x1][m] = wert
+
+
 def main():
     bj = sys.argv[1] if len(sys.argv) > 1 else 'art/karte2/block.json'; aus = sys.argv[2] if len(sys.argv) > 2 else 'art/karte2/arten.json'
     B = json.load(open(bj)); W, H = B['w'], B['h']
     T = np.zeros(W * H, np.uint8); i = 0
     for k in range(0, len(B['t']), 2): T[i:i + B['t'][k + 1]] = B['t'][k]; i += B['t'][k + 1]
     T = T.reshape(H, W); hof = T == 8
-    def poly(P, wert, ziel):
-        cv2.fillPoly(ziel, [np.round(np.array(P, float)).astype(np.int32)], int(wert))
+    def poly(P, wert, ziel): raster(P, wert, ziel)
     G = {g['nr']: g for g in B['gebaeude']}
     # Bauten
     bauten = {}; geb = np.zeros((H, W), np.int32); gart = {}

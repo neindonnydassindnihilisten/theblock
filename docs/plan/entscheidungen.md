@@ -1225,3 +1225,15 @@ Wortlaut (11:32): „Passt alles“ – auf die fünf Fragen des Bauzettels `bau
 - Bis 0,6 m Böschung, darüber Mauer.
 - Tür am Hang: Stufen bis 1,2 m, darüber Eingang ins Hanggeschoss.
 - Okay für Schritt 1 (Werkzeuge) und 2 (Arten).
+
+## 14.11.2026, 11:42 – Freiflächen passen; Okay für Grundstücke
+Wortlaut (11:41): „1. passt 2. Vorgärten und innen/hinterhof 3. passt“
+- Einteilung der Freiflächen (Schritt 2) im Großen richtig.
+- Schmale Streifen am Gehweg im Kanalviertel: Vorgärten; innen Hinterhof (so wie im Plan).
+- Okay für Schritt 3 (Grundstücke).
+
+## 14.11.2026, 12:31 – Grundstücke besser; Wiese um Plattenbauten öffentlich; Zufahrt jetzt
+Wortlaut (12:30): „1. besser, sieht nach was aus jetzt 2. öffentlich 3. jetzt“
+- Grundstücke (Schritt 3) sehen jetzt realistisch aus.
+- Wiese um Plattenbauten öffentlich; jedes Haus behält seinen Traufstreifen von einem Feld.
+- Die kaufbaren Grundstücke G1–G6 bekommen jetzt eine Zufahrt bis zum Gehweg.

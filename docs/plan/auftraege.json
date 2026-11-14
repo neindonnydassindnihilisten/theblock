@@ -9492,6 +9492,98 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1141",
+   "zeit": "2026-11-14 11:41",
+   "system": "generator",
+   "wortlaut": "1. passt 2. Vorgärten und innen/hinterhof 3. passt",
+   "bezug": "Fragen zu Schritt 2: Einteilung im Großen; schmale Streifen im Kanalviertel; Okay für Schritt 3 (Grundstücke)",
+   "vorab": {
+    "f1": "Eingaben: block.json (Feldarten, haus mit Grundriss, gebaeude), arten.json aus Schritt 2 (Freiflächen je Feld: Hinterhof 22,7 ha, Vorgarten 7,5 ha, Werksgelände 11,1 ha, Brache 10,7 ha, Platz 3,7, Parkplatz 3,7, Lagerplatz 1,3, Betriebshof 0,7), Bauten-Klassen (1.206 Gebäude), Blöcke (155, davon 144 mit Häusern), vorhandene Grundstücke G1–G6 und Werksmauer (939 m, 98 Punkte).",
+    "f2": "Annahmen: (a) Hausgrundstück = Hinterhof- und Vorgartenfelder des Blocks, je Feld dem nächsten echten Gebäude zugeordnet (keine Wiese, kein Damm, keine Kräne – das war der Fehler im Zettel „zwei Schichten“); im Bild prüfen. (b) Hinterhäuser gehören zum Grundstück des nächsten Vorderhauses – nicht geprüft, im Bild. (c) Kesselhaus (3 Einträge) und Werk sind ein Grundstück – vorhandene G1 hat Vorrang. (d) Jedes Grundstück berührt Gehweg oder Straße – wird gezählt, nicht angenommen.",
+    "f3": "Ursache: Ohne Grundstücke weiß der Erdbau nicht, wo eine Mauer stehen darf (F37: Kanten im Nirgendwo). G6 legt die Grenzen auf Feldkanten, im Generator.",
+    "f4": "Selbstprüfung in karte_grundstuecke.py: jedes echte Gebäude in genau einem Grundstück; kein Grundstück über eine Blockgrenze; Zahl der Grundstücke ohne Zugang zu Gehweg/Straße; kleinste und größte Grundstücke je Art. Ausgangswert: heute 6 Grundstücke (G1–G6).",
+    "f5": "Plan der Grundstücke (Grenzen schwarz, Flächen je Grundstück eigene Farbe), ganze Stadt und dieselben drei Vergrößerungen (Ostkreuz, Hafen, Kanalviertel); der Projektinhaber prüft, bevor Schritt 4 (Erdbau) beginnt.",
+    "f6": "Kleinster Schritt: eigenes Modul, eigene Ausgabe art/karte2/grundstuecke.json; block.json, hoehe.npy, Welt unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Freiflächen passen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Schritt 3: G6 Grundstücke mit Selbstprüfung und Plan",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_grundstuecke.py",
+       "erwartet": [
+        "Grundstücke",
+        "Selbstprüfung"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1230",
+   "zeit": "2026-11-14 12:30",
+   "system": "generator",
+   "wortlaut": "1. besser, sieht nach was aus jetzt 2. öffentlich 3. jetzt",
+   "bezug": "Fragen zu Schritt 3: Grundstücke realistisch?; Wiese um Plattenbauten Grundstück oder öffentlich?; Zufahrt der kaufbaren Grundstücke G1–G6 jetzt oder später?",
+   "vorab": {
+    "f1": "Eingaben: grundstuecke.json aus Schritt 3 (1.221 Grundstücke, Selbstprüfung in Ordnung), block.json 'grundstuecke' G1–G6 mit Polygon f (keines berührt den Gehweg; G3, G4, G5 zwei Felder entfernt, G2 nur diagonal, G1 19 Felder im Werk), Plattenbauten (37 Platte-Grundstücke, Wiese bis 2,3 ha je Grundstück).",
+    "f2": "Annahmen: (a) „öffentlich“ gilt für die Wiese um die Plattenbauten (die Frage war nur dazu); Wiesenreste in Hafen und Hinterhöfen bleiben wie bisher beim Nachbargrundstück – im Bild zeigen und sagen. (b) Zufahrt in G6 statt in block.json: das Grundstück bekommt einen 2 Felder (6 m) breiten Streifen bis zum Gehweg, block.json bleibt Byte-gleich – sagen, weil ich Kartenänderung gefragt hatte. (c) Zufahrt nie durch Häuser, Sonderbau, andere kaufbare.",
+    "f3": "Ursache: Kaufbare Grundstücke ohne Straßenrand sind unbrauchbar (kein Stellplatz erreichbar); seit Schritt 3 gilt ihr Polygon genau. Platte-Wiese: uneinheitliche Grundstücke durch die Größenregel (1,35 ha) in Regel 6.",
+    "f4": "Selbstprüfung karte_grundstuecke.py: neue Zeile c2) jedes kaufbare Grundstück mit Rand an Gehweg/Straße; g) kaufbar = Polygon + Zufahrt; e) Teile je Grundstück = 1 (die Zufahrt darf kein Grundstück zerteilen); Wiesenfelder in Platte-Grundstücken zählen. Ausgangswert: 0 von 6 kaufbaren mit Straßenrand.",
+    "f5": "Planblatt Grundstücke neu, dazu eine Vergrößerung der sechs kaufbaren Grundstücke mit Zufahrt und der Plattenbauten; vorher/nachher nebeneinander, beschriftet, eine Frage.",
+    "f6": "Kleinster Schritt: zwei Regeln in karte_grundstuecke.py (Regel 1b Zufahrt, Regel 6 ohne Platte-Wiese); block.json, hoehe.npy, Welt unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Wiese um Plattenbauten öffentlich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zufahrt der kaufbaren Grundstücke und Platte-Wiese öffentlich, mit Selbstprüfung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_grundstuecke.py",
+       "erwartet": [
+        "Zufahrt",
+        "Ergebnis: in Ordnung"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

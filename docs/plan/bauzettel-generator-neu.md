@@ -159,6 +159,46 @@ Alle stimmen.
 | Türstufe 0,15 gegen 0,35 m | Widerspruch zur Welt | bewusst geändert |
 | Zeitplan | Schritt 2 heute zu optimistisch | eingeschränkt: Schritt 1 und 2 heute realistisch, 3 vielleicht |
 
+### Zweiter Prüfer zu Schritt 3, G6 Grundstücke (Lauf 11:50–11:58, eingetragen 14.11.2026, 12:05)
+Unabhängiger Agent, Bericht (gekürzt; jede Zahl hat er mit eigenem Code gemessen):
+
+| Befund | Schwere | Beleg | Behoben |
+|---|---|---|---|
+| Häuser falsch gerastert (fillPoly einfach statt stadtgen 4-fach/Feldmitte): 10.169 Felder zu viel, 1.938 fehlen | hoch | 392 Gebäude mit Feldern ohne Grundstück, 180 auf mehreren; Selbstprüfung meldete 0 und 2 | ja, `karte_arten.raster`, Deckung mit T==5 geprüft (F38) |
+| Hausgrundstücke auf dem Gehweg | hoch | 1.205 Gehwegfelder in 304 Grundstücken | ja, nur Blockfelder; Prüfung d) |
+| Sonderbau-Höfe als ein Feld schmale Betriebsstreifen vor der Tür | hoch | Wache, Rathaus, Tankstelle, Supermarkt; 22 Grundstücke nirgends dicker als ein Feld | ja, Regel 2; Prüfung h) |
+| Hallen als eigene Grundstücke im Betriebsgelände (Dilation nur 2 Felder) | mittel | 22 Hallen-Grundstücke, 7 umschlossen | ja, ganze Gebäude |
+| Grundstück mit falschem Haus beschriftet | niedrig | 1277 | ja, Beschriftung nach dem Aufräumen |
+| Mehrteilige Grundstücke (Wachsen nach Luftlinie) | mittel | 59 Grundstücke, Marktplatz 8 Inseln | ja, `wachsen()`; Prüfung e) |
+| Kaufbare wachsen über ihr Polygon | mittel | G2 130→233, G3 130→186, G5 117→240 | ja, gesperrt; Prüfung g) |
+| Schuppen als Vorderhaus | mittel | 20 eigene Grundstücke ohne Zugang | ja |
+| Türen auf fremdem Grundstück | mittel | 34 Fälle | ja, Türfeld zum Haus; Prüfung f) |
+| 21 ha Wiese in Grundstücken; Bauzettel sagt „Wiese bleibt Wiese“ | mittel (klären) | 31.458 Wiesenfelder in Grundstücken | offen: Frage an den Projektinhaber |
+| Steile Hausgrundstücke | mittel | 39 brauchen über 1 m, 7 über 3 m | für Schritt 4 vermerkt (Abschnitt 8) |
+| Ausgabe „Hausfelder ohne Grundstück“ mischte Felder und Gebäude | niedrig | 8.240 (48, 22) | ja, neu gefasst |
+| Planbild: Legende verdeckt 19 %, Werk und Betrieb fast gleich, weiße Streifen unerklärt | mittel | – | ja, Legende rechts, eigene Farbtöne, Bahndamm eigene Farbe |
+
+Urteil des Prüfers: „Okay für Schritt 4: nur nach Behebung von Hausraster, Gehweg, Sonderbau-Höfen, Hallen, mehrteiligen Grundstücken, Zuwachs G2/G3/G5.“ Nachprüfungen (eingetragen 14.11.2026, 12:11):
+
+**Erste Nachprüfung.** Unabhängiger Agent, Bericht:
+- Behoben: Raster, Gehweg, mehrteilige Grundstücke, kaufbare, Sonderbauten, Hallen, Beschriftung 1277. Löcher von 84 auf 7.
+- Neu gefunden:
+  - Ein-Feld-Ringe aus Betriebshof neben Rathaus, Tankstelle und Supermarkt.
+  - 65 Türfelder als Ausbuchtung von einem Feld.
+  - 11 Plattenbauten nur mit Grundriss.
+  - Dickeprüfung zu schwach.
+  - Schuppen als Hauptgebäude.
+- Urteil: „Okay nur nach Behebung von Ringen, Ausbuchtungen samt Platte, Dickeprüfung.“ Alle drei sind behoben (Abschnitt 8).
+
+**Zweite Nachprüfung.** Unabhängiger Agent, Bericht:
+- Ringe weg. Platte mit Ring: frei zu Gebäude mindestens 0,39.
+- Ausbuchtungen von 65 auf 24. Davon sind 21 Ecknischen am Gehweg, 3 echte auf Hof (Haus 124, 426, 1082), Schwere niedrig.
+- Traufstreifen: 0 am Ufer, 0 auf Gehweg, 8 Felder in den Wallanlagen, keine in Sport- oder Spielplätzen.
+- Vorplatz zerschneidet keine Nachbarn.
+- Betriebshof des Autohändlers teils bei den Hallen daneben (138 Felder), Schwere niedrig.
+- „Ergebnis: in Ordnung“ stimmt mit seinen Messungen.
+- **Urteil: „Okay für Schritt 4: ja.“** Offen für G7: steile Hausgrundstücke. Offen für den Projektinhaber: Zufahrt der kaufbaren Grundstücke.
+
 ## 7. Stand Schritt 1 und 2 (14.11.2026, 11:37)
 **Schritt 1, Werkzeuge:**
 - **`karte_vergleich.py` mit Lage:** Straßen, Sonderbauten und Orte, je mit Verschiebung in Metern.
@@ -181,3 +221,88 @@ Alle stimmen.
   - Betriebshof 0,7 ha
 - **Woher die Art kommt:** 12 % aus Orten der Karte, 12 % Vorgarten-Regel, 57 % nächstes Gebäude, 17 % Rest (Brache).
 - **Erste Fassung im Hafen korrigiert,** bevor sie an den Projektinhaber ging: Hafenanlagen galten als Sonderbau, rund um sie stand „Betriebshof“. Jetzt ist alles im Hafen Werks- bzw. Hafengelände.
+
+## 8. Stand Schritt 3: G6 Grundstücke (14.11.2026, 12:04, neu gefasst nach dem zweiten Prüfer)
+**Werkzeug:** `tools/karte_grundstuecke.py` → `art/karte2/grundstuecke.json` (Grundstück je Feld, Liste mit Art und Gebäuden), Plan `art/karte2/plan-grundstuecke-blatt.png`. block.json, hoehe.npy und die Welt sind unverändert.
+
+**Raster wie der Generator (F38):** Beide Werkzeuge (auch `karte_arten.py`, Schritt 2) rastern Polygone jetzt wie `stadtgen` (4-fach, Feldmitte, `karte_arten.raster`). Das deckt sich genau mit den Hausfeldern der Karte (0 zu viel, 0 fehlend). Die Arten aus Schritt 2 ändern sich dadurch an 1.723 von 68.164 Hoffeldern (2,5 %), fast nur an Rändern: Hinterhof→Parkplatz 461, Vorgarten→Hinterhof 295, Platz→Brache 243, Lagerplatz→Werksgelände 150. Die Summen bleiben fast gleich (Hinterhof 22,6 ha, Vorgarten 7,3, Werksgelände 11,2, Brache 10,8, Parkplatz 4,1, Platz 3,4).
+
+**Ergebnis:** 1.221 Grundstücke.
+- 1.126 Hausgrundstücke (Median 450 m²; die größten sind Plattenbau-Anlagen mit Abstandsgrün, bis 2,3 ha)
+- 11 Sonderbauten mit Hof (Rathaus, Wache, Tankstelle, Klinik, Club, Supermärkte, Autohändler, Fitnessstudio)
+- 30 Betrieb und Hafen (Median 7.268 m², größtes 1,3 ha): große Betriebsflächen sind je Halle geteilt
+- 1 Werk, 6 kaufbare (G1–G6, genau nach ihrem Polygon)
+- 22 öffentlich (Platz, Parkplatz), 25 Brache
+- Kein Grundstück: Fahrbahn, Gehweg, gepflasterte Plätze (Bahnhofsvorplatz, Fischmarkt, Anleger), Parks, Sportplätze, benannte Orte, Ufer (3 Felder), Wiesen ab 1,35 ha, Bahndamm.
+
+**Regeln, wie gebaut** (Reihenfolge = Vorrang):
+1. Kaufbare Grundstücke genau nach Polygon; das Kesselhaus gehört zu G1. Danach gesperrt.
+2. Sonderbau und sein Hof: ein Grundstück. Reste von Betriebshof daneben gehören dazu.
+3. Innerhalb der Werksmauer: Werk.
+4. Hausgrundstücke als **Streifen von der Straße nach hinten:** Jedes Hof- oder Vorgartenfeld gehört dem Vorderhaus, dessen Straßenfront ihm am nächsten liegt. Hinterhäuser und Schuppen gehören zum Grundstück, in dem sie stehen.
+5. Werksgelände, Lagerplatz, Betriebshof: je Fläche ein Betrieb mit allen Gebäuden, die sie berühren. Über 1,5 ha mit mehreren Gebäuden: je Gebäude ein Grundstück (Pachtfläche). Platz, Parkplatz: öffentlich. Brache: je Fläche.
+6. Wachsen, nur zusammenhängend: kleine Wiesenreste (19,9 ha) und Buden/Kräne ans Nachbargrundstück.
+7. Jedes Gebäude ganz in ein Grundstück. Dazu ein **Traufstreifen** von einem Feld um jedes Gebäude, wo frei (1.609 Felder), und ein **Vorplatz** 3 Felder breit und 2 tief vor jeder Tür, die nicht am Gehweg oder auf einen öffentlichen Platz geht (151 Felder). So setzt der Erdbau keine Mauer direkt an die Wand oder vor eine Tür.
+8. Aufräumen: Splitter, dünne Grundstücke (ohne 3×3-Kern) und abgetrennte Nebenteile gehen an den Nachbarn. Der Teil mit dem Gebäude bleibt.
+
+**Selbstprüfung** (alle gegen die Karte selbst gemessen, nicht gegen das eigene Raster): Ergebnis „in Ordnung“.
+- a) Gebäude mit Feldern ohne Grundstück: 0. Auf mehrere verteilt: 0.
+- b) über eine Blockgrenze: 0.
+- c) ohne eigenen Rand an Gehweg oder Straße: 33, keines eingeschlossen (13 über ein Nachbargrundstück, 20 über Wiese oder Sand). Das wird in Schicht 2 ein Durchgang oder Weg. Darunter alle 6 kaufbaren: Ihr Polygon reicht nicht bis zum Gehweg (Frage an den Projektinhaber).
+- d) Felder auf Fahrbahn, Gehweg, Brücke oder Wasser: 0.
+- e) Grundstücke aus mehreren Teilen: 0.
+- f) Türen: 492 auf dem Gehweg, 600 am Gehweg mit eigenem oder freiem Türfeld, 113 im eigenen Grundstück mit eigenem Vorplatz, 1 auf einen öffentlichen Platz (Bahnhof); 0 Ausbuchtungen, 0 auf fremdem Grundstück.
+- g) kaufbare anders als ihr Polygon: 0.
+- h) Hoffelder ohne Grundstück: 0 (dazu 18 Taschen am Bahndamm: Bahngelände). Dünne Grundstücke ohne 3×3-Kern: 0.
+
+**Offen, für den Projektinhaber:**
+- Wiesenreste im Block (19,9 ha) gehen an das Nachbargrundstück, große Wiesen (ab 1,35 ha) bleiben öffentlich. Bei den Plattenbauten gehört die Wiese deshalb manchmal zum Grundstück (erste Zeile), manchmal nicht (zweite Zeile: nur Haus mit Traufstreifen).
+- Die 6 kaufbaren Grundstücke reichen nicht bis zum Gehweg. Eine Zufahrt wäre eine Kartenänderung.
+
+**Für Schritt 4 (Erdbau), vom Prüfer gemessen:** Mit Hofebene ≤4 % brauchen 39 Hausgrundstücke mehr als 1 m Abtrag oder Auftrag, 7 mehr als 3 m (z. B. Feld 138,253: 15 % Gefälle; 158,306: 28 %). Dort muss der Erdbau innerhalb des Grundstücks eine Stufe mit Mauer und Treppe setzen dürfen, oder das Grundstück wird geteilt. Wiese folgt dem Gelände mit Böschung (1:2), nicht dem Grundstück.
+
+**Vor dem Zeigen behoben:**
+- **Eigene Bildrunde:** Klumpen statt Streifen. Ausgefranste Betriebe im Hafen. Zufallsfarben, die Arten verwechseln ließen. 613 „geteilte“ Häuser, die ich als Messfehler erklärt hatte. Das war der Hinweis auf F38, den ich übersehen habe.
+- **Zweiter Prüfer, alle Befunde:**
+  - Raster (F38)
+  - Felder auf dem Gehweg
+  - Sonderbau-Höfe als ein Feld schmale Streifen vor der Tür
+  - Hallen als eigene Grundstücke mitten im Betrieb
+  - mehrteilige Grundstücke
+  - kaufbare Grundstücke wuchsen
+  - Schuppen als Vorderhaus
+  - Türen auf fremdem Grundstück
+  - falsche Beschriftung
+  - Legende verdeckte die Vergrößerungen
+- **In der Neufassung gefunden:**
+  - Zwei Plattenbauten verloren ihr Grundstück beim Aufräumen, weil ihr Hofteil größer war als das Haus.
+  - Die großen Betriebe verschmolzen auf 7,7 ha.
+  - Bahndamm und Buden erschienen weiß, also wie „Fehler“.
+- **Nachprüfung des Prüfers, behoben:**
+  - Ein-Feld-Ringe aus Betriebshof um Rathaus, Tankstelle und Supermarkt
+  - 65 Türfelder als Ausbuchtung von einem Feld
+  - Plattenbauten nur mit Grundriss
+  - Dickeprüfung zu schwach (2×2 statt 3×3)
+  - Schuppen als Hauptgebäude beschriftet
+- **Dabei selbst gefunden:** Meine Türprüfung zählte 600 Türen „am Gehweg“ als richtig, ohne zu prüfen, wem das Türfeld gehört. Jetzt wird das geprüft.
+
+### Nachtrag (14.11.2026, 12:34): Entscheidungen von 12:30 umgesetzt
+Wortlaut: „1. besser, sieht nach was aus jetzt 2. öffentlich 3. jetzt“
+- **Wiese um Plattenbauten öffentlich:** Wiesenflächen, die an ein Plattenbau-Grundstück grenzen, wachsen nicht mehr an. Jedes Plattenbau-Grundstück ist jetzt das Haus mit Traufstreifen und Vorplatz. In den 37 Plattenbau-Grundstücken liegen noch 3,6 ha Wiese. Gemessen: Bis auf 111 Felder liegen sie höchstens ein Feld vom Haus entfernt, und die 111 sind genau die Vorplätze der 37 Türen. Die Höfe zwischen den Zeilen hingen vorher über die Wiese am Haus und wären frei geblieben (2.078 Hoffelder). Sie sind jetzt öffentliche Grundstücke „Wohnhof“, damit der Erdbau sie als Fläche formt. Außerhalb der Platte hat sich nichts geändert (gemessen: 2 Felder, die Zufahrt von G2).
+- **Zufahrt der kaufbaren Grundstücke:** neue Regel 1b. Ein Streifen von 2 Feldern (6 m) auf dem kürzesten Weg über freie Felder bis zum Gehweg, nie durch Gebäude, Sonderbau oder Wasser. Die Zufahrt gehört zum Grundstück. block.json bleibt unverändert; die Zufahrt steht nur in `grundstuecke.json` (gefragt hatte ich nach einer Kartenänderung; so bleibt der Generator bis G4 Byte-gleich).
+  - G1 51 m durchs Werkstor (Lücke der Werksmauer bei x 317–318), entlang der Zufahrt der Karte (x 318)
+  - G2, G3, G5 je 3 m, G4 6 m (sie lagen ein Feld vom Gehweg entfernt)
+  - G6 21 m als Durchfahrt zwischen zwei Häusern
+  - **Berichtigt nach der dritten Prüfung (14.11.2026, 12:39):** Die erste Fassung verbreiterte den Weg immer zur selben Seite, darum war G6 auf 4 Feldern nur 3 m breit. G1 ging durch die Werksmauer statt durchs Tor, und Mauer und Tor fehlten im Bild. Jetzt läuft die Suche über 2×2-Blöcke mit ganzer Seite am Grundstück und am Gehweg, Mauerlinien sind gesperrt, und beide Bilder zeigen die Mauer. Neue Prüfung g3: Zufahrt schmaler als 6 m 0, auf einer Mauer 0.
+- **Selbstprüfung:** neue Zeilen g2 (Zufahrt, 0 kaufbare ohne Straßenrand) und i (Wiese in Plattenbau-Grundstücken). Ergebnis „in Ordnung“.
+- **Bild:** `art/karte2/plan-grundstuecke-entscheidung.png` (vorher/nachher).
+
+**Dritte Prüfung und Bestätigung (14.11.2026, 12:40).** Unabhängiger Agent, Bericht:
+- Die dritte Prüfung fand: G6-Zufahrt auf 4 Feldern 3 m breit; G1 durch die Werksmauer statt durchs Tor; g2 misst weder Breite noch Mauer; Hofstreifen ohne Namen. Platte wie gewollt, außerhalb nur die Wiese an der Platte frei geworden.
+- Bestätigung nach der Behebung:
+  - G6 überall 2 Felder breit (x 306–307, y 446–453), alle Felder in einem 2×2-Block.
+  - G1 bei x 317–318 durch die Torlücke, praktisch auf `werk.zufahrt`; Werk ein Teil.
+  - G2 und G4 mit ganzer Seite angeschlossen.
+  - Sonst nichts kaputt.
+  - 7 öffentliche Grundstücke heißen „Wohnhof“.
+- **Urteil: „Okay für Schritt 4: ja.“**
