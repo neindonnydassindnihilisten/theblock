@@ -134,7 +134,7 @@ def _kuerzen(p, ende, l):
         f = (d - l) / d; p[-1] = [a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f]; l = 0
     return p if ende == 1 else p[::-1]
 for s in K['strassen']:
-    if s.get('tram') or s['kl'] not in ('schnell', 'haupt', 'sammel') or s.get('einbahn'): continue
+    if s.get('tram') or s['kl'] not in ('schnell', 'haupt', 'sammel') or s.get('einbahn') or s.get('kreisel'): continue
     pm = s['p']
     for ende, e in ((0, pm[0]), (1, pm[-1])):          # Mittellinie endet vor der Querstraße, in die die Straße mündet (nicht bis in die Kreuzung)
         quer = [o for o in K['strassen'] if o is not s and o['kl'] != 'weg' and _abst(e, o['p']) < 2]

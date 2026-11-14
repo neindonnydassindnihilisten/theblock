@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
-**Stand: zum Okay. Gebaut ist nichts.** Gehört zu `bauzettel-karte3.md`.
+**Stand: Okay 22:11 für Lieferung 0 und A. Lieferung 0 gebaut (22:37), A als Nächstes.** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 
 ## Warum zusammen
@@ -37,6 +37,15 @@ Zusammen **planen** ist richtig: Erst muss feststehen, welche Flächen frei blei
 1. **Lieferung 0 so?** Kreisverkehr an (700, 1105); die spitzen Einmündungen der Chausseen rechtwinklig einschwenken lassen (Kreisverkehr nur, wo es nicht anders geht).
 2. **Reihenfolge 0 → A → B → C** in Ordnung?
 3. **Okay für Lieferung 0 und A?** (B und C je mit kurzem Zwischenstand.)
+
+## Lieferung 0 – Ergebnis (22:37)
+- **Kreisverkehr am Bahndamm** (700, 1108), Radius 18 m, vier Arme, Mittelinsel grün. Die Feldstraße mündet 50 m dahinter rechtwinklig in die Chaussee.
+- **Rechtwinklig mit Bogen:** Feldstraße und Chaussee am Wallring (je 40 m neben dem Knick des Rings), Werkstraße an der Meile, Nordstraße an der Nordost-Chaussee, Plattenstraße an beiden Chausseen, Nordost-Chaussee am Ostring. Am Feld endet an der neuen Feldstraße.
+- **Chaussee über die Nordstraße** gerade, Knick 40 m dahinter.
+- **Ausnahme, gemeldet:** Nordost-Chaussee × Güterstraße 70°.
+- **Prüfer:** S3/S4 an allen Knoten (vorher 9 und 1 Befunde, jetzt 0 bei einer Ausnahme); Kreisverkehr im Prüfer (Richtung am Ring, nächstes Segment). Alle Prüfer, Sturzkarte, Ladetest ohne Befund.
+- **F42:** Fehler im Teilen behoben – 381 Nebenstraßen, Blöcke je Viertel 1–22 % außerhalb des Ziels (vorher bis 36 %).
+- **Für Lieferung A:** Die bestätigten Sonderflächen werden als feste Flächen gesetzt (nicht mehr Reste des Teilens); zuerst ein Planbild mit ihrer Lage.
 
 ## Quellen
 | Quelle | Was übernommen | Stand |

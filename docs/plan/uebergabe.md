@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 4, 14.11.2026, 21:43)
+# THE BLOCK – Übergabe (Fassung 5, 14.11.2026, 22:37)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -26,7 +26,7 @@
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
 | 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
 | 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), abgenommen 22:03**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
-| 4 + 5 zusammen | Bauzettel `bauzettel-karte3-schritt4-5.md` zum Okay (22:05): Lieferung 0 Kreuzungen, A Flächenplan, B Häuser, C Einrichtung |
+| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut 22:37**; als Nächstes A (Flächenplan: bestätigte Sonderflächen als feste Flächen setzen, dann Grundstücke), dann B Häuser, C Einrichtung |
 | 6 | offen |
 
 ## Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)

@@ -24,8 +24,9 @@ const { chromium } = require('playwright');
       }
     }
     const orte = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]));
+    const nurNeu = process.env.ALLE !== '1';                 // Standard: nur „Neu zum Testen“ fotografieren (spart ohne Grafikkarte rund 10 Minuten); ALLE=1 für alle Teststellen
     for (const [i, n, k] of orte) {
-      if (!n.startsWith('Test: ')) continue;                 // alle Teststellen, auch die schon getesteten (Vergleich)
+      if (!n.startsWith('Test: ') || (nurNeu && k !== 'Neu zum Testen')) continue;                 // alle Teststellen, auch die schon getesteten (Vergleich)
       for (const m of [1, 0]) {
         await p.evaluate(([i, m]) => { __sprung(i); __sicht(m); if (m === 0) { __kam.hoehe = 90 } }, [i, m]); await p.waitForTimeout(1500);
         await p.screenshot({ path: `k3_${String(i).padStart(2, '0')}_${m ? 'schulter' : 'oben'}.png` });

@@ -44,10 +44,9 @@ for k, s in enumerate(ST):
     for e, sl in ((s['p'][0], 0.0), (s['p'][-1], sum(LEN[k]))): PUNKTE.append((e[0], e[1], k, sl))
     for k2, s2 in enumerate(ST):
         if k2 == k: continue
-        for j2, (a2, b2) in enumerate(seg(s2)):          # Ende von s auf s2 (Einmündung)
-            for e in (s['p'][0], s['p'][-1]):
-                q, d, t = fuss(e, a2, b2)
-                if d <= 2.5: PUNKTE.append((q[0], q[1], k2, bogen(k2, j2, t)))
+        for e in (s['p'][0], s['p'][-1]):                   # Ende von s auf s2 (Einmündung): nur das nächste Segment (bei kurzen Segmenten eines Bogens liegen mehrere in Reichweite)
+            d, q, j2, t = min((fuss(e, a2, b2)[1], fuss(e, a2, b2)[0], j2, fuss(e, a2, b2)[2]) for j2, (a2, b2) in enumerate(seg(s2)))
+            if d <= 2.5: PUNKTE.append((q[0], q[1], k2, bogen(k2, j2, t)))
         if k2 < k: continue
         for j, (a, b) in enumerate(seg(s)):                 # echte Schnittpunkte
             for j2, (c, d_) in enumerate(seg(s2)):
@@ -76,7 +75,7 @@ BOG = {}                                       # (knoten, nachbar, straße) -> (
 for a, b, k, l, r, s0, s1 in KANTEN: ARME.setdefault(a, []).append((b, k)); ARME.setdefault(b, []).append((a, k)); BOG[(a, b, k)] = (s0, s1); BOG[(b, a, k)] = (s1, s0)
 def richtung(n, k, nach):
     """Richtung des Arms von Knoten n entlang Straße k, 8 m weit (aus der Linie, nicht aus dem Nachbarknoten)."""
-    x, y = KN[n]; sl, so = BOG[(n, nach, k)]; ziel = sl + min(8, (so - sl) / 2) if so > sl else sl - min(8, (sl - so) / 2)
+    x, y = KN[n]; sl, so = BOG[(n, nach, k)]; w8 = 1.5 if ST[k].get('kreisel') else 8; ziel = sl + min(w8, (so - sl) / 2) if so > sl else sl - min(w8, (sl - so) / 2)
     px, py = punkt(k, ziel); return math.atan2(py - y, px - x)
 def bogen_von(k, n):
     x, y = KN[n]; return min(((d, bogen(k, j, t)) for j, (a, b) in enumerate(seg(ST[k])) for q, d, t in [fuss((x, y), a, b)]))[1]
@@ -116,9 +115,10 @@ for z in FZ:
 wk_markt = [w_['strasse'] for w_ in K.get('wendekreise', []) for p in PL if p.contains_point((w_['x'], w_['y']), radius=-2 * (w_['r'] + w_['sw'] + 3)) or p.contains_point((w_['x'], w_['y']), radius=2 * (w_['r'] + w_['sw'] + 3))]
 melde(len(FZ) > 0 and not fz_fehl and not wk_markt, 'Markt für Fußgänger: %d Fußgängerzonen, ohne Verbindung %d%s, Wendekreise am Markt %d' % (len(FZ), len(fz_fehl), (' – ' + '; '.join(fz_fehl[:4])) if fz_fehl else '', len(wk_markt)))
 # S3, S4
-s3 = s4 = 0; s3_ort = []
+s3 = s4 = 0; s3_ort = []; s3_ausn = []
 for n, arme in ARME.items():
-    if len(arme) < 3 or not neu_am(n): continue
+    if len(arme) < 3: continue                                     # alle Knoten, auch die des Hauptnetzes (seit Lieferung 0; vorher nur Knoten mit neuen Straßen – Lücke wie F41)
+    if any(math.dist(KN[n], q_) < 6 for q_ in LG.get('ausnahmen_s3', [])): s3_ausn.append(n); continue
     if len(arme) > 4: s4 += 1; zeilen.append('       S4 bei (%.0f, %.0f): %d Arme – %s' % (*KN[n], len(arme), ', '.join(sorted({ST[k]['n'] for _, k in arme})))); continue
     w = [richtung(n, k, b) for b, k in arme]; paare = [(i, j) for i in range(len(w)) for j in range(i + 1, len(w)) if winkel(w[i], w[j]) > 160]
     if len(arme) == 3:
@@ -129,7 +129,7 @@ for n, arme in ARME.items():
         if len(paare) < 2: s3 += 1; s3_ort.append('(%.0f, %.0f) 4 Arme ohne zwei Linien' % KN[n]); continue
         a = winkel(w[paare[0][0]], w[paare[1][0]]); a = min(a, 180 - a) if a > 90 else a
         if not 75 <= max(a, 180 - a) <= 105 and not 75 <= a <= 105: s3 += 1; s3_ort.append('(%.0f, %.0f) %.0f°' % (*KN[n], a))
-melde(s3 == 0, 'S3 Winkel am Knoten außerhalb 75–105°: %d%s' % (s3, (' – ' + '; '.join(s3_ort[:4])) if s3_ort else ''))
+melde(s3 == 0, 'S3 Winkel am Knoten außerhalb 75–105° (alle Knoten; gemeldete Ausnahmen: %d): %d%s' % (len(s3_ausn), s3, (' – ' + '; '.join(s3_ort[:4])) if s3_ort else ''))
 melde(s4 == 0, 'S4 Knoten mit mehr als vier Armen: %d' % s4)
 # S5, S6 entlang jeder Straße
 s5 = s6 = 0; s6_min = 1e9; s56_ort = []

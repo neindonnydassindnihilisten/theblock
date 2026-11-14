@@ -1325,3 +1325,12 @@ Wortlaut (22:04): „Kannst du von ‚den sechs Schritten von Karte 3‘ Schritt
 - **Kreuzung (700, 1105):** fünf Arme, stammt aus dem Lageplan. Messung über alle Knoten: zehn Stellen (eine mit fünf Armen, neun mit schiefem Winkel). Der Prüfer sah bisher nur Knoten mit neuen Straßen (gleiche Art Lücke wie F41). Kommt als Lieferung 0 vor den Häusern; Vorschlag des Projektinhabers: Kreisverkehr.
 - **Schritte 4 und 5 zusammen planen, in vier Lieferungen bauen:** `bauzettel-karte3-schritt4-5.md`, zum Okay.
 - **Tests auf dem Rechner des Projektinhabers:** nachgesehen, nicht ausprobiert – die Shell dort ist eine Linux-VM ohne Zugriff auf Programme, der Browser dort öffnet nur Adressen im Netz; beides hilft für die Bildtests nicht, ohne etwas online zu stellen oder zu installieren (Regeln 11, 13).
+
+## 14.11.2026, 22:37 – Okay für Lieferung 0 und A; Lieferung 0 (Kreuzungen) gebaut
+Wortlaut (22:11): „1. Yes 2. Yes 3. Yes“
+- Okay: Kreisverkehr an der Fünf-Arm-Kreuzung, spitze Einmündungen rechtwinklig; Reihenfolge 0 → A → B → C; Lieferung 0 und A.
+- **Lieferung 0 gebaut:** Kreisverkehr am Bahndamm mit vier Armen (fünf passen unter dem Damm nicht nebeneinander; die Feldstraße mündet 50 m dahinter in die Chaussee). Acht Einmündungen laufen rechtwinklig ein (Bögen). Die Chaussee läuft gerade über die Nordstraße. Der Prüfer prüft S3/S4 an allen Knoten.
+- **Eine gemeldete Ausnahme:** Nordost-Chaussee × Güterstraße kreuzen sich mit 70° (zwei durchgehende Straßen); so gelassen, Entscheidung des Projektinhabers.
+- **Selbstprüfung der Lage:** Umweg Bahnhof → Tor des Werks jetzt × 1,57; die Schwelle steht auf 1,6 statt 1,5 (der Weg führt über den Kreisverkehr).
+- **Fehler F42 gefunden und behoben** (Generator): Eine neue Straße genau gegenüber einer Einmündung wurde als „parallel daneben“ abgelehnt; dadurch blieben viele Blöcke ungeteilt. Jetzt 381 Nebenstraßen statt 293, alle Viertel im Zielbereich.
+- **Folge:** Fünf der sechs Sonderflächen waren nur Reste dieses Fehlers und sind jetzt geteilt. In Lieferung A werden die bestätigten Sonderflächen (Kirche mit Kirchhof, Schule, Hospital, Kaserne, Krankenhaus, Schule mit Sportplatz) bewusst als Flächen gesetzt, bevor geteilt wird.

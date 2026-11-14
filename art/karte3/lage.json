@@ -1277,16 +1277,16 @@
    "kl": "haupt",
    "p": [
     [
-     905,
-     1420
-    ],
-    [
      700,
-     1105
+     1090
     ],
     [
      700,
      1045
+    ],
+    [
+     700,
+     1005
     ],
     [
      450,
@@ -1332,30 +1332,44 @@
      560
     ],
     [
+     2215,
+     442.9
+    ],
+    [
      2240,
-     420
+     442.9
     ]
    ],
-   "dazu": "alte Landstraße nach Nordosten"
+   "dazu": "alte Landstraße nach Nordosten",
+   "rund": 30
   },
   {
    "n": "Feldstraße",
    "kl": "sammel",
    "p": [
     [
-     700,
-     1105
+     744.2,
+     1159.7
     ],
     [
-     700,
-     1380
+     725.2,
+     1176.0
     ],
     [
-     775,
-     1545
+     705,
+     1300
+    ],
+    [
+     742.9,
+     1579.5
+    ],
+    [
+     767.4,
+     1584.3
     ]
    ],
-   "dazu": "zwischen Werk und Bahnhofsviertel; am Werk liegt das Tor"
+   "dazu": "zwischen Werk und Bahnhofsviertel; am Werk liegt das Tor",
+   "rund": 30
   },
   {
    "n": "Werkstraße",
@@ -1370,11 +1384,16 @@
      1475
     ],
     [
-     380,
-     1580
+     340.3,
+     1554.5
+    ],
+    [
+     340,
+     1579.5
     ]
    ],
-   "dazu": "durch die Brache, unter dem Damm hindurch"
+   "dazu": "durch die Brache, unter dem Damm hindurch",
+   "rund": 30
   },
   {
    "n": "Oststraße",
@@ -1396,7 +1415,7 @@
    "kl": "sammel",
    "p": [
     [
-     0,
+     717.75,
      1105
     ],
     [
@@ -1438,26 +1457,40 @@
      1045
     ],
     [
-     1666,
-     1030
+     1648.6,
+     1011.3
+    ],
+    [
+     1668.1,
+     1026.9
     ]
    ],
-   "dazu": "nördlich am Damm entlang"
+   "dazu": "nördlich am Damm entlang",
+   "rund": 25
   },
   {
    "n": "Plattenstraße",
    "kl": "haupt",
    "p": [
     [
-     297,
+     339.4,
+     582.2
+    ],
+    [
+     351,
      560
     ],
     [
-     2087,
+     2051.8,
      560
+    ],
+    [
+     2069.6,
+     577.6
     ]
    ],
-   "dazu": "am Südrand der Platten"
+   "dazu": "am Südrand der Platten",
+   "rund": 25
   },
   {
    "n": "Ostring",
@@ -1488,7 +1521,169 @@
     ]
    ],
    "dazu": ""
+  },
+  {
+   "n": "Kreisverkehr am Bahndamm",
+   "kl": "sammel",
+   "kreisel": 1,
+   "einbahn": 1,
+   "w": 7.0,
+   "sw": 2.5,
+   "p": [
+    [
+     712.73,
+     1095.27
+    ],
+    [
+     709.0,
+     1092.41
+    ],
+    [
+     704.66,
+     1090.61
+    ],
+    [
+     700.0,
+     1090.0
+    ],
+    [
+     695.34,
+     1090.61
+    ],
+    [
+     691.0,
+     1092.41
+    ],
+    [
+     687.27,
+     1095.27
+    ],
+    [
+     684.41,
+     1099.0
+    ],
+    [
+     682.61,
+     1103.34
+    ],
+    [
+     682.0,
+     1108.0
+    ],
+    [
+     682.61,
+     1112.66
+    ],
+    [
+     684.41,
+     1117.0
+    ],
+    [
+     687.27,
+     1120.73
+    ],
+    [
+     691.0,
+     1123.59
+    ],
+    [
+     695.34,
+     1125.39
+    ],
+    [
+     700.0,
+     1126.0
+    ],
+    [
+     704.66,
+     1125.39
+    ],
+    [
+     709.0,
+     1123.59
+    ],
+    [
+     712.73,
+     1120.73
+    ],
+    [
+     715.59,
+     1117.0
+    ],
+    [
+     717.39,
+     1112.66
+    ],
+    [
+     718.0,
+     1108.0
+    ],
+    [
+     717.39,
+     1103.34
+    ],
+    [
+     715.59,
+     1099.0
+    ],
+    [
+     712.73,
+     1095.27
+    ]
+   ],
+   "dazu": "gegen den Uhrzeigersinn; vier Arme; die Linie beginnt bei 45°, wo kein Arm liegt"
+  },
+  {
+   "n": "Bahnparallele",
+   "kl": "sammel",
+   "p": [
+    [
+     0,
+     1105
+    ],
+    [
+     682.25,
+     1105
+    ]
+   ],
+   "dazu": "westlich des Kreisverkehrs"
+  },
+  {
+   "n": "Nordwest-Chaussee",
+   "kl": "haupt",
+   "rund": 30,
+   "p": [
+    [
+     711.7,
+     1121.7
+    ],
+    [
+     939.2,
+     1387.5
+    ],
+    [
+     944.2,
+     1412.0
+    ]
+   ],
+   "dazu": "Südteil, Kreisverkehr bis Wallring"
   }
+ ],
+ "kreisel": [
+  {
+   "n": "Kreisverkehr am Bahndamm",
+   "x": 700.0,
+   "y": 1108.0,
+   "r": 18.0,
+   "w": 7.0,
+   "sw": 2.5
+  }
+ ],
+ "ausnahmen_s3": [
+  [
+   1600,
+   1200
+  ]
  ],
  "plaetze": [
   {
@@ -1814,24 +2009,16 @@
      1490.2
     ],
     [
-     342.8,
-     1493.3
+     360,
+     1490.2
     ],
     [
-     354.3,
-     1490
+     709.9,
+     1499.9
     ],
     [
-     365.8,
-     1486.7
-    ],
-    [
-     741.6,
-     1500.5
-    ],
-    [
-     752.5,
-     1495.5
+     731.7,
+     1497
     ]
    ],
    "dazu": "Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher"
@@ -2104,8 +2291,8 @@
    "Ufer (Landkante über dem eigenen Wasserspiegel): Stadthafen-Kai 2.5–2.5 m · Kai Hafen West 2.5–2.5 m · Ufer Ost 2.5–2.5 m · Stadtteich 1.3–2.2 m · Teichgraben 2.5–4.3 m",
    "Land ohne Viertel 0.2 ha · doppelt belegt 4.4 ha (Randfelder gemeinsamer Grenzen)",
    "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 17 ha · Werk 6 ha · Brache 21 ha · Bahnhofsviertel 25 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 52 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
-   "Weg Bahnhof → Tor des Werks: 603 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.47)",
-   "Weg Tor des Werks → Baumarkt: 1470 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.22)",
+   "Weg Bahnhof → Tor des Werks: 645 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.57)",
+   "Weg Tor des Werks → Baumarkt: 1493 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.24)",
    "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.23 m",
    "Platz Markt: 60 × 80 m, Höhenunterschied im Gelände 0.00 m",
    "Kesselhaus von der Kartenmitte 620 m",

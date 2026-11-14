@@ -97,9 +97,18 @@ def _parallel_nah(S, x, y, rl, grenze=38.0, winkel=20.0):
     """Liegt irgendein Segment von S näher als grenze und fast parallel (unter winkel Grad) zur Richtung rl? (S10, wie der Prüfer: alle Segmente, nicht nur das nächste)"""
     if not len(S): return False
     dx = S[:, 2] - S[:, 0]; dy = S[:, 3] - S[:, 1]; l2 = dx * dx + dy * dy
-    t = np.clip(((x - S[:, 0]) * dx + (y - S[:, 1]) * dy) / l2, 0, 1); d = np.hypot(S[:, 0] + t * dx - x, S[:, 1] + t * dy - y)
+    t = np.clip(((x - S[:, 0]) * dx + (y - S[:, 1]) * dy) / l2, 0, 1); vx = S[:, 0] + t * dx - x; vy = S[:, 1] + t * dy - y; d = np.hypot(vx, vy)
     c = np.abs(dx * rl[0] + dy * rl[1]) / np.sqrt(l2)
-    return bool(np.any((d < grenze) & (d >= 1) & (c > math.cos(math.radians(winkel)))))
+    seit = np.abs(vx * rl[1] - vy * rl[0])            # seitlicher Abstand: eine Straße, die genau in der Verlängerung liegt (gegenüber über die Kreuzung), läuft nicht „daneben“
+    return bool(np.any((d < grenze) & (d >= 1) & (seit > 8) & (c > math.cos(math.radians(winkel)))))
+
+
+def _quer_seg(S, q, lin):
+    """Unter den Segmenten durch q (bis 1,5 m) das, das am steilsten zur Richtung lin steht."""
+    dx = S[:, 2] - S[:, 0]; dy = S[:, 3] - S[:, 1]; l2 = dx * dx + dy * dy; t = np.clip(((q[0] - S[:, 0]) * dx + (q[1] - S[:, 1]) * dy) / l2, 0, 1)
+    d = np.hypot(S[:, 0] + t * dx - q[0], S[:, 1] + t * dy - q[1]); nah = np.nonzero(d < 1.5)[0]
+    if not len(nah): return int(np.argmin(d))
+    return int(max(nah, key=lambda i: abs(lin[0] * dy[i] - lin[1] * dx[i]) / math.sqrt(l2[i])))
 
 
 def _naechst(S, x, y):
@@ -227,14 +236,15 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             else: pfad.insert(len(pfad) - 1, knick)
         # S10 auch für die fertige Linie mit ihren Knicken: nirgends parallel und dicht neben einer anderen Straße (außer an den eigenen Enden)
         lp = sum(math.dist(a_, b_) for a_, b_ in zip(pfad, pfad[1:])); zu_nah = False
-        for (a_, b_) in zip(pfad, pfad[1:]):
+        pf_ = glaetten(pfad, 18.0) if w > 0 else pfad            # auf der fertigen, gerundeten Linie messen (der Bogen dreht Stücke parallel, die im Knick-Pfad schräg sind)
+        for (a_, b_) in zip(pf_, pf_[1:]):
             a_, b_ = np.array(a_), np.array(b_); ls = np.linalg.norm(b_ - a_)
             if ls < 1: continue
             rl = (b_ - a_) / ls
             for f_ in np.arange(0, ls, 6.0):
                 q_ = a_ + rl * f_
                 if min(np.linalg.norm(q_ - np.array(pfad[0])), np.linalg.norm(q_ - np.array(pfad[-1]))) < 6: continue
-                if _parallel_nah(S, q_[0], q_[1], rl, par): zu_nah = True; break
+                if _parallel_nah(S, q_[0], q_[1], rl, par, 25.0): zu_nah = True; break
             if zu_nah: break
         # keine Fahrbahn und kein Gehweg im Wasser oder auf der Kaikante (die Linie hält überall Abstand halbe Breite + 1 m zum Wasser)
         if not zu_nah:
@@ -332,7 +342,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                               if m[j_, i_]: drin += 1
                               elif 15 < f_ < lg_ - 15 and T[j_, i_] in (1, 2, 4, 5): quer = True; break
                           if quer or drin * 3.0 < lg_ - 40: grund['paar'] = grund.get('paar', 0) + 1; continue
-                          enden = [('strasse', tuple(A_), _naechst(S, *A_)[2]), ('strasse', tuple(B_), _naechst(S, *B_)[2])]
+                          enden = [('strasse', tuple(A_), _quer_seg(S, A_, lin_c)), ('strasse', tuple(B_), _quer_seg(S, B_, lin_c))]      # Zielstraße ist die quer liegende, nicht die Einmündung gegenüber
                       else:
                           pos = mitte + versatz; p0 = c + achse * pos
                           if min(pos - pa.min(), pa.max() - pos) < .33 * ziel: grund['klein'] = grund.get('klein', 0) + 1; continue
@@ -359,7 +369,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                   if d <= 1.0:
                                       if SEGKL[si] == 'schnell':    # S2: an die Schnellstraße schließen nur Hauptstraßen an; keine Teilung endet dort (die Blöcke liegen längs der Schnellstraße)
                                           treffer = None
-                                      else: treffer = ('strasse', qq, si)
+                                      else: treffer = ('strasse', qq, _quer_seg(S, qq, lin))      # an einem Knoten: die quer liegende Straße, nicht die Einmündung gegenüber
                                       break
                                   if stufe == 1:
                                       if 'kai' in cfg['enden'] and WASSER[j_, i_]: treffer = ('wende', tuple(e + lin * sg * (schritt - (w / 2 + sw + 2))), -1); break
@@ -382,7 +392,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                               if art != 'strasse': continue
                               arm_neu = lin_c if ie == 0 else -lin_c; S_l = _segs([dict(p=SEGSTR[si], kl='wohn')], True)
                               kand_ = [k_ for k_, z_ in OFFEN.items() if z_[0] == 1 and 1.5 < math.dist(k_, qq) <= 15 and float(np.dot(arm_neu, z_[1])) < -.7 and _naechst(S_l, *k_)[0] < 1.5]
-                              if kand_: enden[ie] = ('strasse', min(kand_, key=lambda k_: math.dist(k_, qq)), si)
+                              if kand_: _kq = min(kand_, key=lambda k_: math.dist(k_, qq)); enden[ie] = ('strasse', _kq, _quer_seg(S, _kq, lin_c))
                       # S5/S6: auf derselben Straße kein Knoten (Ende oder Kreuzung) zwischen 1,5 und 42 m; bestehende Knoten des Netzes auch nicht genau getroffen
                       konflikt = False
                       for ie, (art, qq, si) in enumerate(enden):
@@ -397,7 +407,9 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                           for e2 in KNOTEN:
                               dd = math.dist(qq, e2)
                               if dd >= max(g_ein, g_kreuz) or _naechst(S_l, *e2)[0] >= 1.5: continue
-                              if dd <= 1.5 and e2 in OFFEN and OFFEN[e2][0] == 1 and float(np.dot(arm_neu, OFFEN[e2][1])) < -.7: gegenueber = e2; continue
+                              if dd <= 1.5:      # derselbe Knoten kann mehrfach in der Liste stehen (Ende einer Straße und Schnittpunkt, um Rundung verschieden): offene Einmündung in 1,5 m Umkreis suchen
+                                  ko_ = next((k__ for k__ in OFFEN if math.dist(k__, e2) <= 1.5), None)
+                                  if ko_ is not None and OFFEN[ko_][0] == 1 and float(np.dot(arm_neu, OFFEN[ko_][1])) < -.7: gegenueber = ko_; continue
                               if dd < g_ein:
                                   konflikt = True; grund['k_ein'] = grund.get('k_ein', 0) + 1
                                   if DEBUG_AT and math.dist(c, DEBUG_AT) < 15 and grund['k_ein'] < 40: print('    k_ein', [round(v_) for v_ in qq], 'Knoten', [round(v_) for v_ in e2], round(dd), g_ein, klz, SEGSTR[si][0], 'ende', ie, 'alle', [(a__, [round(v_) for v_ in q__]) for a__, q__, _ in enden])

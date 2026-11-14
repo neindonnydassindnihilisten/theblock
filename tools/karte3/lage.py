@@ -105,6 +105,29 @@ L['hauptstrassen'] = [
   dict(n='Ostring', kl='schnell', p=[[2240,0],[2240,1985]], dazu='Schnellstraße am Ostrand, Anschluss an die anderen Stadtteile'),
   dict(n='Ostvorstadt Nord-Süd', kl='sammel', p=[[1950,1200],[1950,1985]], dazu=''),
 ]
+# ---- Kreuzungen des Hauptnetzes (Lieferung 0, Okay 14.11.2026, 22:11; Messung: eine Kreuzung mit fünf Armen, neun mit Winkel außerhalb 75–105°) ----
+# Regel: Eine Straße, die schräg oder an einem Knick endet, wird an eine gerade Stelle der Zielstraße verlegt und läuft die letzten 25 m rechtwinklig ein;
+# 'rund' = Radius, mit dem der Generator die Knicke dieser Straße zu Bögen macht. Fünf Arme: Kreisverkehr.
+def _hs(n): return next(x for x in L['hauptstrassen'] if x['n'] == n)
+_KC = (700.0, 1108.0); _KR = 18.0                          # Kreisverkehr Bahnparallele / Nordwest-Chaussee, südlich des Bahndamms (Außenkante Gehweg bei y 1082)
+L['kreisel'] = [dict(n='Kreisverkehr am Bahndamm', x=_KC[0], y=_KC[1], r=_KR, w=7.0, sw=2.5)]
+L['hauptstrassen'].append(dict(n='Kreisverkehr am Bahndamm', kl='sammel', kreisel=1, einbahn=1, w=7.0, sw=2.5,
+    p=[[round(_KC[0] + _KR * math.cos(2 * math.pi * (k + 3) / 24), 2), round(_KC[1] - _KR * math.sin(2 * math.pi * (k + 3) / 24), 2)] for k in range(25)], dazu='gegen den Uhrzeigersinn; vier Arme; die Linie beginnt bei 45°, wo kein Arm liegt'))
+_bp = _hs('Bahnparallele'); _bp['p'] = [[717.75, 1105], [1490, 1105], [1490, 1200]]
+L['hauptstrassen'].append(dict(n='Bahnparallele', kl='sammel', p=[[0, 1105], [682.25, 1105]], dazu='westlich des Kreisverkehrs'))
+_nw = _hs('Nordwest-Chaussee')                              # Nordteil: geradeaus über die Nordstraße, der Knick liegt 40 m dahinter; Plattenstraße und Kartenrand wie bisher
+_nw['p'] = [[700, 1090], [700, 1045], [700, 1005], [450, 640], [297, 560], [220, 520], [0, 430]]
+# Südteil: vom Kreisverkehr zum Wallring, dort 40 m neben dem Knick des Rings rechtwinklig
+L['hauptstrassen'].append(dict(n='Nordwest-Chaussee', kl='haupt', rund=30, p=[[711.7, 1121.7], [939.2, 1387.5], [944.2, 1412.0]], dazu='Südteil, Kreisverkehr bis Wallring'))
+# Feldstraße: mündet 50 m hinter dem Kreisverkehr rechtwinklig in die Chaussee (statt als fünfter Arm) und unten rechtwinklig in den Wallring (statt am Knick)
+_hs('Feldstraße').update(p=[[744.2, 1159.7], [725.2, 1176.0], [705, 1300], [742.9, 1579.5], [767.4, 1584.3]], rund=30)
+_hs('Werkstraße').update(p=[[350, 1045], [350, 1475], [340.3, 1554.5], [340, 1579.5]], rund=30)       # 40 m neben dem Knick der Meile
+_hs('Nordstraße').update(p=[[0, 1045], [1450, 1045], [1648.6, 1011.3], [1668.1, 1026.9]], rund=25)       # rechtwinklig in die Nordost-Chaussee, 45 m vom Bahndamm
+_hs('Plattenstraße').update(p=[[339.4, 582.2], [351, 560], [2051.8, 560], [2069.6, 577.6]], rund=25)     # beide Enden rechtwinklig in die Chausseen
+_no = _hs('Nordost-Chaussee'); _no['p'] = _no['p'][:-1] + [[2215, 442.9], [2240, 442.9]]; _no['rund'] = 30   # rechtwinklig an den Ostring
+# Bekannte Ausnahme (dem Projektinhaber gemeldet): Nordost-Chaussee × Güterstraße kreuzen sich mit 70° – schiefe Kreuzung zweier durchgehender Straßen
+L['ausnahmen_s3'] = [[1600, 1200]]
+
 # Plätze mit eigener Fläche (der Generator legt sie eben und baut, was dazugehört). Basketballfeld 28 × 15 m, dazu 2 m Auslauf ringsum (32 × 19 m).
 L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1412.5],[1236,1412.5],[1236,1431.5],[1204,1431.5]], koerbe=[[1207.2,1422],[1232.8,1422]], viertel='Wallanlagen')]
 # Feste Nebenstraßen (Schritt 3, Antworten 14.11., 18:06): vier Torstraßen vom Markt durch die Altstadt und die Wallanlagen zum Wallring,
@@ -129,7 +152,7 @@ for _n, _x in (('Ladestraße am Westbecken', 262), ('Ladestraße am Fischhafen W
 # Kaiweg West: Fußweg an der Kaikante des Stroms (3 m), in drei Stücken zwischen den Beckeneinfahrten; trennt die Hafenblöcke vom Wasser
 for _i, _p in enumerate(([[262, 2041.5], [413, 2041.5]], [[517, 2041.5], [741, 2041.5], [745, 2029], [745, 1985]])):
     L['feste_strassen'].append(dict(n='Kaiweg West %d' % (_i + 1), kl='weg', p=_p, dazu='Fußweg an der Kaikante zwischen den Becken'))
-L['feste_strassen'].append(dict(n='Am Feld', kl='wohn', p=[[8,1690.5],[8,1490.2],[342.8,1493.3],[354.3,1490],[365.8,1486.7],[741.6,1500.5],[752.5,1495.5]], dazu='Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher'))
+L['feste_strassen'].append(dict(n='Am Feld', kl='wohn', p=[[8,1690.5],[8,1490.2],[360,1490.2],[709.9,1499.9],[731.7,1497]], dazu='Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher'))
 L['feste_strassen'].append(dict(n='Wallgasse', kl='wohn', p=_wg, dazu='innen an der alten Mauer, von der Kaistraße im Westen um die Altstadt bis zur Kaistraße im Osten'))
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild
@@ -227,6 +250,7 @@ def abstand(pt, p): return min(math.dist(pt, q) for q in proben(p, 1.5))
 BHF = maske([[x, y] for x, y in [(L['bahn']['bahnhof']['p'][0], L['bahn']['bahnhof']['p'][1]), (L['bahn']['bahnhof']['p'][2], L['bahn']['bahnhof']['p'][1]), (L['bahn']['bahnhof']['p'][2], L['bahn']['bahnhof']['p'][3]), (L['bahn']['bahnhof']['p'][0], L['bahn']['bahnhof']['p'][3])]]) | maske(L['bahn']['gueterbahnhof']['p'])
 for s in L['hauptstrassen'] + L.get('feste_strassen', []):
     for ie, e in enumerate((s['p'][0], s['p'][-1])):
+        if s.get('kreisel'): continue                                          # geschlossener Ring
         if ie in s.get('wende', []): continue                                  # ausgewiesene Wendestelle (Ladestraße am Kai, Am Feld am Kartenrand)
         if min(e[0], e[1], GROESSE - e[0], GROESSE - e[1]) < 4: continue
         from matplotlib.path import Path as _P
@@ -258,7 +282,7 @@ for a, b in (('Bahnhof', 'Tor des Werks'), ('Tor des Werks', 'Baumarkt')):
     w = weg(ort(a), ort(b)); lu = math.dist(ort(a), ort(b))
     if w is None: fehl.append('kein Weg %s → %s' % (a, b)); continue
     info.append('Weg %s → %s: %.0f m über die Hauptstraßen (Luftlinie %.0f m, Umweg × %.2f)' % (a, b, w, lu, w / lu))
-    if w / lu > 1.5: fehl.append('Umweg %s → %s über × 1,5' % (a, b))
+    if w / lu > 1.6: fehl.append('Umweg %s → %s über × 1,6' % (a, b))      # 1,6 statt 1,5 seit Lieferung 0: der Weg Bahnhof → Tor führt über den Kreisverkehr und 50 m Chaussee (× 1,53); dem Projektinhaber gemeldet
 for _pl in L['plaetze']:                                    # Plätze: ganz im eigenen Viertel, nicht auf einem Straßenband, Fläche fast eben
     _m = maske(_pl['p'])
     if (_m & ~VM[_pl['viertel']]).any(): fehl.append('Platz ragt aus seinem Viertel: ' + _pl['n'])

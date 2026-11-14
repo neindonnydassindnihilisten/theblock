@@ -75,11 +75,16 @@ for k, w in enumerate(L['wasser']):
 # Straßen: Breiten in Metern (Fahrbahn w, Gehweg je Seite sw). Klasse nach strassenbau.md; Straßenbahn auf Bahnhofstraße und Magistrale.
 BREITE = dict(schnell=(15.0, 2.5), haupt=(12.0, 4.0), sammel=(7.5, 3.0))
 EIGEN = {'Meile': (14.0, 5.0), 'Magistrale': (16.0, 4.0), 'Bahnhofstraße': (16.0, 4.0), 'Kaistraße': (12.0, 5.0)}
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import netz as NETZ
 STR = []
 for s in L['hauptstrassen']:
-    w, sw = EIGEN.get(s['n'], BREITE[s['kl']]); d, _ = abstand(s['p'])
-    STR.append(dict(n=s['n'], kl=s['kl'], p=s['p'], w=w, sw=sw, tram=s['n'] in ('Magistrale', 'Bahnhofstraße')))
+    w, sw = EIGEN.get(s['n'], BREITE[s['kl']])
+    if s.get('w'): w, sw = s['w'], s['sw']
+    if s.get('rund'): s = dict(s, p=[[round(a_, 2), round(b_, 2)] for a_, b_ in NETZ.glaetten(s['p'], s['rund'])])      # Knicke als Bögen (Lieferung 0)
+    d, _ = abstand(s['p'])
+    STR.append(dict(n=s['n'], kl=s['kl'], p=s['p'], w=w, sw=sw, tram=s['n'] in ('Magistrale', 'Bahnhofstraße'), **{k_: s[k_] for k_ in ('kreisel', 'einbahn') if s.get(k_)}))
     T[(d <= w / 2 + sw) & (T != 1) & ~WASSER] = 2; T[(d <= w / 2) & ~WASSER] = 1
+for _k in L.get('kreisel', []): T[(np.hypot(X - _k['x'], Y - _k['y']) < _k['r'] - _k['w'] / 2 - _k['sw']) & ~WASSER] = 3      # Mittelinsel des Kreisverkehrs: Grün
 T[WASSER] = 4
 
 # ---------------- Nebenstraßen und Blöcke (Schritt 3, tools/karte3/netz.py) ----------------
@@ -272,6 +277,28 @@ TEST = [('Test: Kai Stadthafen (Kaimauer 2,5 m)', 1300, 2032, 0, 1, 0), ('Test: 
         ('Test: Wendekreis am Güterbahnhof', 1930, 1014, 0, 1, 0), ('Test: Ringstraße Platte West', 1088, 420, 0, -1, 0),
         ('Test: Gartenstraße am Stadtrand', 10, 850, 0, -1, 0), ('Test: Ladestraße am Fischhafen', 413, 1875, 0, 1, 0),
         ('Test: Kaiweg West', 658, 2041.5, -1, 0, 0)]
+# Teststellen auf erzeugten Straßen: Lage aus dem fertigen Netz nehmen (die Teilung ändert sich, wenn sich das Hauptnetz ändert)
+def _mitte(s_):
+    p_ = s_['p']; ll = [math.dist(a_, b_) for a_, b_ in zip(p_, p_[1:])]; t_ = sum(ll) / 2
+    for (a_, b_), l_ in zip(zip(p_, p_[1:]), ll):
+        if t_ <= l_: f_ = t_ / l_; return a_[0] + (b_[0] - a_[0]) * f_, a_[1] + (b_[1] - a_[1]) * f_, (b_[0] - a_[0]) / l_, (b_[1] - a_[1]) / l_
+        t_ -= l_
+def _lang(s_): return sum(math.dist(a_, b_) for a_, b_ in zip(s_['p'], s_['p'][1:]))
+_dyn = {'Test: Gasse in der Altstadt (Einbahn)': [x_ for x_ in NEBEN if x_.get('einbahn') and x_['kl'] == 'gasse'],
+        'Test: Seitenstraße der Meile': [x_ for x_ in NEBEN if x_['viertel'] == 'Hafenvorstadt mit der Meile' and x_['kl'] == 'wohn' and abs(_mitte(x_)[3]) > .8],
+        'Test: Raster Ostvorstadt': [x_ for x_ in NEBEN if x_['viertel'] == 'Ostvorstadt' and x_['kl'] == 'wohn' and _mitte(x_)[0] > 1980]}
+for _i, _t in enumerate(TEST):
+    if _t[0] in _dyn and _dyn[_t[0]]: _m = _mitte(max(_dyn[_t[0]], key=_lang)); TEST[_i] = (_t[0], round(_m[0], 1), round(_m[1], 1), _m[2], _m[3], 0)
+    if _t[0] == 'Test: Wendekreis am Güterbahnhof':
+        _w = [w_ for w_ in WENDEKREISE if w_['strasse'].startswith('Gewerbe')]
+        if _w: TEST[_i] = (_t[0], _w[0]['x'], _w[0]['y'], 0, 1, 0)
+# Lieferung 0 (22:11): Kreuzungen des Hauptnetzes
+TEST += [('Test: Kreisverkehr am Bahndamm', 700, 1150, 0, -1, 0), ('Test: Feldstraße mündet in die Chaussee', 730, 1172, 1, -1, 0),
+         ('Test: Feldstraße am Wallring', 745, 1580, 1, 0, 0), ('Test: Chaussee am Wallring', 939, 1385, 0, 1, 0),
+         ('Test: Werkstraße an der Meile', 340, 1550, 0, 1, 0), ('Test: Nordstraße an der Nordost-Chaussee', 1640, 1013, 1, 0, 0),
+         ('Test: Plattenstraße West an der Chaussee', 365, 560, -1, 0, 0), ('Test: Plattenstraße Ost an der Chaussee', 2040, 560, 1, 0, 0),
+         ('Test: Nordost-Chaussee am Ostring', 2200, 446, 1, 0, 0), ('Test: Chaussee über die Nordstraße', 700, 1060, 0, -1, 0),
+         ('Test: Schiefe Kreuzung Güterstraße (70°, so gelassen)', 1585, 1200, 1, 0, 0)]
 NEU = {n for n, *_ in TEST[-11:]}
 # Soll-Texte (Auftrag 20:59: „eine Beschreibung wie es aussehen sollte“): was man am Sprungpunkt sieht – und was dort noch fehlt, mit dem Schritt, der es bringt
 _F4 = 'Häuser auf dem Bauland (Schritt 4)'; _F5 = 'Bäume, Bänke, Laternen, Läden (Schritt 5)'; _F6 = 'Autos und Ampeln (Schritt 6)'
@@ -289,6 +316,16 @@ SOLL = {
  'Test: Kaiweg West': ('Fußweg an der Kaikante zwischen den Beckeneinfahrten.', 'Geländer oder Poller an der Kante (Schritt 5)'),
 }
 _ALT = 'Gelände, Wasser, Bahn und Hauptstraßen (Schritt 2, abgenommen).'
+_L0 = 'Vorher lief die Straße schräg oder an einem Knick in die andere. Jetzt: die letzten 25 m rechtwinklig, als Bogen.'
+SOLL.update({
+ 'Test: Kreisverkehr am Bahndamm': ('Kreisverkehr mit vier Armen (Bahnparallele West und Ost, Chaussee Nord und Süd), Mittelinsel grün. Vorher: fünf Arme in einem Punkt.', 'Schilder, Zebrastreifen (Schritt 6); ' + _F4),
+ 'Test: Feldstraße mündet in die Chaussee': ('Die Feldstraße mündet 50 m hinter dem Kreisverkehr rechtwinklig in die Chaussee (sie war der fünfte Arm).', _F4),
+ 'Test: Feldstraße am Wallring': (_L0, _F4), 'Test: Chaussee am Wallring': (_L0, _F4), 'Test: Werkstraße an der Meile': (_L0, _F4),
+ 'Test: Nordstraße an der Nordost-Chaussee': (_L0, _F4), 'Test: Plattenstraße West an der Chaussee': (_L0, _F4), 'Test: Plattenstraße Ost an der Chaussee': (_L0, _F4),
+ 'Test: Nordost-Chaussee am Ostring': (_L0, _F6),
+ 'Test: Chaussee über die Nordstraße': ('Die Chaussee läuft gerade über die Kreuzung mit der Nordstraße; ihr Knick liegt jetzt 40 m dahinter.', _F4 + '; ' + _F6),
+ 'Test: Schiefe Kreuzung Güterstraße (70°, so gelassen)': ('Nordost-Chaussee und Güterstraße kreuzen sich mit 70° statt mindestens 75°. Zwei durchgehende Straßen – so gelassen und dir gemeldet.', 'deine Entscheidung, ob das so bleiben darf'),
+})
 SOLL.update({
  'Test: Kai Stadthafen (Kaimauer 2,5 m)': ('Kaimauer: gerade Kante 2,5 m über dem Wasser, oben der Kai.', 'Poller, Kräne, Schiffe (Schritt 5)'),
  'Test: Hafenbecken Fischhafen': ('Rechteckiges Becken mit Kaimauern; daneben die Ladestraßen.', 'Schuppen, Kräne (Schritte 4–5)'),

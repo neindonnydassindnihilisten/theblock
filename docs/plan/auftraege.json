@@ -10486,12 +10486,80 @@
     {
      "nr": 4,
      "text": "Unlogische Kreuzungen beheben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "ok     S3 Winkel am Knoten außerhalb 75–105° \\(alle Knoten; gemeldete Ausnahmen: 1\\): 0",
+        "ok     S4 "
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-2211",
+   "zeit": "2026-11-14 22:11",
+   "system": "generator",
+   "wortlaut": "1. Yes 2. Yes 3. Yes",
+   "bezug": "Okay für Lieferung 0 (Kreuzungen) und A (Flächenplan) aus bauzettel-karte3-schritt4-5.md",
+   "vorab": {
+    "f1": "Daten: lage.json Hauptstraßen (17), zehn Knoten aus der Messung 22:05; Bahndamm bei y 1075 ± 7 m neben der Fünf-Arm-Kreuzung.",
+    "f2": "Annahmen: (a) fünf Arme passen an einen Kreisverkehr – nachgerechnet: nein (Arme Süd und Südost 33° auseinander, bei 18 m Radius 10 m), deshalb vier Arme; (b) verlegte Enden liegen auf geraden Stücken – am Prüfer S3 gemessen.",
+    "f3": "Ursache: Lageplan Schritt 1 wurde nie auf Winkel geprüft (Prüfer sah nur neue Knoten). Änderung in der Lage (Generator), Welt liest nur.",
+    "f4": "pruef_netz.py S3/S4 auf alle Knoten erweitert vor dem Umbau; Ausgangswert S4 1, S3 9.",
+    "f5": "Bilder von oben an Kreisverkehr, Wallring, Plattenstraße, Ostring, Nordstraße; Sprungpunkte mit Soll-Text.",
+    "f6": "Nur Hauptnetz-Enden und Kreisverkehr; Höhe, Wasser, Bahn unverändert. Lieferung A erst danach."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Okay festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Okay für Lieferung 0 und A"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lieferung 0: Kreisverkehr, rechtwinklige Einmündungen, Prüfer über alle Knoten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": [
+        "gemeldete Ausnahmen: 1\\): 0",
+        "Netz Karte 3: in Ordnung"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Lieferung A: Flächenplan und Grundstücke",
      "status": "offen",
-     "fehlt": "Zehn Stellen gemessen; gebaut wird nach dem Okay zum Bauzettel (Lieferung 0).",
+     "fehlt": "Noch nicht begonnen; zuerst die bestätigten Sonderflächen als feste Flächen (nach F42 sind fünf der sechs Restblöcke verschwunden).",
      "pruefung": [
       {
        "art": "blick",
-       "was": "Okay zum Bauzettel"
+       "was": "nächste Lieferung"
       }
      ]
     }
