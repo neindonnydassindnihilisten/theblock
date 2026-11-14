@@ -9404,7 +9404,7 @@
     {
      "nr": 1,
      "text": "Bauzettel neuer Generator mit Quellen, Annahmen, Bericht des zweiten Prüfers, zum Okay",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",

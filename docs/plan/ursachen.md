@@ -118,7 +118,7 @@ Dazu ein Muster, das in keinem einzelnen Fehler steht: **Jede Meldung habe ich a
 
   Ein Hof mit 10 bis 30 % Gefälle wäre in einer echten Stadt abgetragen oder mit Mauer und Treppe angelegt. Bei uns ist es schiefes Rohgelände.
 - **Die Welt holt das Formen nach,** in sechs Schichten mit sechs verschiedenen Regeln (U2). An den Rändern dieser Regeln entstehen die Stufen, Löcher und Kanten. Die Welt weicht dabei nur an 2 bis 4 % der Felder um mehr als 0,5 m vom Generator ab. Genau dort liegen die Fehler.
-- **Die Karte gibt das Gelände nur alle 12 m weiter,** ohne Mittelung (Z. 1636). Gegenüber dem Gelände des Generators heißt das: 95 % unter 0,74 m, größter Fehler 4,4 m.
+- ~~Die Karte gibt das Gelände nur alle 12 m weiter~~ – **berichtigt (zweiter Prüfer, 14.11.):** Nur das Feld `gelaende` in `block.json` hat das 12-m-Raster. Die Welt liest es nicht, sondern lädt `hoehe.npy` (je Feld) direkt (`welt_bau.py` Z. 56), und die Spieldatei enthält die Höhe schon je Feld. Das 12-m-Raster ist keine Ursache der Fehler.
 
 **Der Fehler im Aufbau:** Die **Nutzung** (Straße, Hof, Haus, Platz) wird auf das Gelände gelegt, ohne dass das **Gelände für die Nutzung geformt** wird. In echt passiert das immer, beim Bau jeder Straße, jedes Hofs und jedes Hauses: Erdbau. Bei uns gibt es diesen Schritt im Generator nicht. Die Welt versucht ihn hinterher, Stück für Stück.
 
@@ -130,4 +130,4 @@ Dazu ein Muster, das in keinem einzelnen Fehler steht: **Jede Meldung habe ich a
 - Platz als Ebene.
 - Wo der Höhenunterschied zu groß wird: eine Böschung, oder eine Mauer an einer **Grenze**, also Grundstück, Straße oder Haus.
 
-Das Ergebnis geht je Feld, fertig in die Karte. Die Welt liest es nur noch. Dafür braucht der Generator vorher Grundstücke (siehe Bauzettel „zwei Schichten“, A1).
+Das Ergebnis geht je Feld, fertig, in eine eigene Datei (nicht `hoehe.npy`, das ist die Eingabe des Generators). Die Welt liest es nur noch. Dafür braucht der Generator vorher Grundstücke (siehe Bauzettel „zwei Schichten“, A1).

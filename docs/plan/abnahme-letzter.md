@@ -1,12 +1,12 @@
-# Abnahme-Bericht 2026-11-14-1111 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1119 (14.11.2026)
 
-Auftrag im Wortlaut: „Sollen wir nicht die ganze höhensache nochmal überdenken? Die Straßen mit Steigung funktionieren gut und sehen gut aus, mehr braucht man doch eigentlich nicht? Wenn wir eine Karte mit realistischer Topografie haben, kann es doch eigentlich garnicht sein, dass wir so viele komische Fehler haben? Wir müssen einfach irgendwo was falsch designed haben von vorne rein"
+Auftrag im Wortlaut: „Weiter"
 
 **1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Den Designfehler von Anfang an suchen: wie die Höhe vom Generator in die Welt kommt, gemessen | ✔ erfüllt | docs/plan/ursachen.md vorhanden und belegt |
+| 1 | Bauzettel neuer Generator mit Quellen, Annahmen, Bericht des zweiten Prüfers, zum Okay | ✔ erfüllt | docs/plan/bauzettel-generator-neu.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +19,6 @@ Auftrag im Wortlaut: „Sollen wir nicht die ganze höhensache nochmal überdenk
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1111 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 11:20, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

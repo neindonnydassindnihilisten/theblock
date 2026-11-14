@@ -1,120 +1,160 @@
-# THE BLOCK – Bauzettel: Neuer Kartengenerator mit Erdbau (Entwurf 1, 14.11.2026, 11:20)
+# THE BLOCK – Bauzettel: Kartengenerator mit Erdbau (Entwurf 2, 14.11.2026, 11:20; nach dem zweiten Prüfer überarbeitet)
 
 **Stand: zum Okay. Gebaut ist nichts davon.**
 
-Auftrag: „Ja, lass den Generator neubauen mit neuen Erfahrungen“ (11:16), „Weiter“ (11:19).
+**Auftrag:**
+- „Ja, lass den Generator neubauen mit neuen Erfahrungen“ (11:16)
+- „Weiter“ (11:19)
 
-Grundlage:
-- `ursachen.md` Abschnitt 5: Das Gelände wird nie nach der Nutzung geformt; die Welt holt das in sechs Schichten nach.
+**Grundlage:**
+- `ursachen.md` Abschnitt 5: Das Gelände wird nie nach der Nutzung geformt. Die Welt holt das in sechs Schichten nach.
 - Entscheidung 11:16: Die Topografie bleibt.
-- Liste „was der Generator noch kennen muss“ (Antwort 11:18).
+- Entscheidung 01:52 (H3): Das Erdgeschoss liegt bergseitig, die Tür bekommt Stufen.
 
-Ersetzt `bauzettel-gelaende-flach.md` und `bauzettel-zwei-schichten.md`. Deren Schritt 1 (flach) entfällt. Ihr zweiter Generator für Details (Schicht 2) bleibt das Ziel danach.
+**Ersetzt** `bauzettel-gelaende-flach.md` und `bauzettel-zwei-schichten.md`. Der zweite Generator für die Details bleibt das Ziel danach.
 
-## 1. Der neue Ablauf
+## 1. Der Aufbau
 
-So wird eine echte Stadt gebaut: erst das Land, dann die Straßen, dann die Grundstücke, dann der Erdbau, dann die Häuser auf geformtem Grund.
+**Geändert nach dem zweiten Prüfer:** Kein neuer Generator in einer eigenen Datei. `stadtgen.py` bleibt der Generator, mit den 25 Schritten des Karteneditors. Er bekommt **neue Stufen am Ende** als eigene Module. Begründung: Ein Nachbau müsste erst dieselbe Karte erzeugen, samt Editor-Schritten. Das wäre ein eigenes großes Risiko.
 
-| Schritt | Was | Neu oder behalten |
+| Stufe | Was | Neu oder behalten |
 |---|---|---|
-| G1 Grobes Gelände | Rücken, Täler, Hang zur Platte (`gelaende.py`, `grundform`) | behalten, Topografie bleibt |
-| G2 Straßen-Gerüst mit Höhenprofil | `linienhoehe` je Gerüstlinie, Steigung je Klasse (S20, S21) | behalten |
-| G3 Nebennetz | Blöcke teilen (`nebennetz2`), Längsschnitte ausgleichen (S22) | behalten |
-| G4 Nutzung legen | Häuser, Platte, Hallen, Werk, Hafenrand, Sonderbauten, Plätze, Läden, Orte | behalten. Häuser zunächst auf dem groben Gelände; der Fußboden wird in G7 endgültig |
-| G5 Arten sauber trennen | **neu.** Gebäude, Bauwerk (Damm, Brücke, Mauer), Kleinbau (Bude, Kiosk), Anlage (Kran, Tank). Freiflächen: Hinterhof, Vorgarten, Platz, Werksgelände, Lagerplatz, Brache, Parkplatz (statt nur „Hof“) | neu |
-| G6 Grundstücke | **neu.** Je Block: Hausgrundstücke von der Straßenfront bis zur Blockmitte oder zum Hinterhaus. Werk, Hafen, Bahn, Wache und Sonderbauten aus den vorhandenen Daten (Werksmauer, `werk`, `hafen`, `grundstuecke` G1–G6, Höfe der Sonderbauten). Öffentliche Flächen: Plätze, Parks. Wiese bleibt Wiese | neu |
-| G7 Erdbau | **neu, das Herzstück.** Eine Funktion gibt jedem Feld seine endgültige Höhe nach seiner Absicht (Abschnitt 2). Wo eine Stufe nötig ist, entsteht ein **Bauwerk mit Höhe auf beiden Seiten**, an einer Grenze: Stützmauer, Treppe, Rampe, Kaimauer, Widerlager | neu |
-| G8 Ausgabe und Selbstprüfung | **neu.** Höhe je Feld in voller Auflösung (heute nur alle 12 m). Liste der Bauwerke. Der Generator prüft selbst (Abschnitt 4) und gibt nichts aus, was eine Regel verletzt | neu |
-| G9 Welt liest nur | Umbau von `welt_bau.py` und `welt_gelaende.py`: Die sechs Korrektur-Schichten fallen weg, die Bauwerke werden gezeichnet | Umbau, Schritt für Schritt (Abschnitt 5) |
+| G1–G4 | Grobes Gelände, Gerüst, Nebennetz, Nutzung (Häuser, Platte, Hallen, Werk, Hafenrand, Sonderbauten, Plätze, Läden, Orte), Ausgleich der Längsschnitte (S22; im Code nach den Häusern, Z. 1574–1636) | behalten, unverändert. `block.json` bleibt dafür Byte-gleich |
+| G5 Arten | **neu** (`tools/karte_arten.py`): Gebäude, Bauwerk (Damm, Brücke, Mauer), Kleinbau (Bude, Imbiss, Kiosk), Anlage (Kran, Tank, Tankdach). Freiflächen aufgeteilt nach Lage und Besitzer: Hinterhof, Vorgarten, Platz, Werksgelände, Lagerplatz, Brache, Parkplatz. **Das ist die größte Aufgabe:** 58 % der heutigen Hoffläche liegen in 26 Flächen über 5.000 m², das sind keine Hinterhöfe | neu |
+| G6 Grundstücke | **neu** (`tools/karte_grundstuecke.py`): Hausgrundstücke je Block von der Straßenfront. Werk, Hafen, Bahn, Wache und Sonderbauten aus vorhandenen Daten (Werksmauer, `werk`, `hafen`, G1–G6, Höfe der Sonderbauten). Öffentliche Flächen. Wiese bleibt Wiese. **Grenzen auf Feldkanten gerastert**, denn nur dort kann eine senkrechte Stufe stehen (Bruchkante) | neu |
+| G7 Erdbau | **neu** (`tools/karte_erdbau.py`): endgültige Höhe je Feld nach Absicht (Abschnitt 2); Bauwerke mit Höhe auf beiden Seiten: Stützmauer, Treppe, Rampe, Kaimauer, Widerlager. **Dazu Brücken und Bahn ausdrücklich:** Brückenstücke, Gleishöhen von Fernbahn und Hochbahn, Stützen. Heute errechnet die Welt sie selbst aus dem Rohgelände (`welt_gelaende.py` Z. 53, `welt_bau.py` Z. 180–229) | neu |
+| G8 Ausgabe und Selbstprüfung | **neu:** eigene Dateien `art/karte2/hoehe_fertig.npy` und `art/karte2/bauwerke.json`. **`hoehe.npy` bleibt Eingabe** und wird nie überschrieben, sonst plant der nächste Lauf auf schon geformtem Gelände. Aktualisiert werden `z_m`, `hang_m` und `eben_m`, denn die heutigen Werte beziehen sich auf das Rohgelände (Z. 649–653, 715, 767, 957, 1413). Danach prüft sich der Generator selbst (Abschnitt 4) | neu |
+| G9 Welt liest | Umbau `welt_bau.py`/`welt_gelaende.py`: Die Welt liest `hoehe_fertig.npy` und `bauwerke.json`. Die sechs Schichten fallen weg, Schicht für Schicht, jede gemessen. **Bekannte Bruchstellen:** `max(TUER_ANGEPASST)` (Z. 473) bricht ab, wenn keine Tür mehr angepasst wird. Die Ladenfronten (Z. 550) hängen an `h['z']`. Dazu Sprungpunkte und Bruchkanten im Motor | Umbau |
 
-## 2. Erdbau: die Absicht je Fläche (Vorschlag)
+## 2. Erdbau: Absicht je Fläche
 
 | Fläche | Höhe | höchstens | Rand |
 |---|---|---|---|
-| Fahrbahn | Längsprofil der Straße (G2, G3), quer eben | Steigung je Klasse | – |
-| Gehweg | Fahrbahn + 0,12 m Bord, quer bis 2 % | wie die Straße | – |
-| Haus | Fußboden auf der Straßenseite (Tür). Talseitig Sockel bis 0,6 m, darüber Hanggeschoss (H3) bis 3 m | H3 | Türtreppe, wenn der Gehweg mehr als 0,15 m tiefer liegt |
-| Hausgrundstück (Hinterhof, Vorgarten) | folgt dem Fußboden des Hauses | 4 % | zur Nachbarparzelle: bis 0,6 m Böschung, darüber **Mauer auf der Grundstücksgrenze**, eine Treppe je Hof |
-| Platz, Sportplatz | Ebene (Sport waagerecht) | 4 % | wie heute: Stufe oder Mauer an der Platzkante |
-| Werks-, Lager-, Hafengelände | Ebene durch die Ränder | 3 % | Mauer oder Böschung an der Grundstücksgrenze |
-| Wiese, Park, Brache | natürlich (grobes Gelände) | 1 : 2 | wo steiler: Böschung, oder Mauer an der nächsten Grenze |
-| Wasser | Spiegel je Gewässer (heute rechnet ihn die Welt) | waagerecht | Ufer nach Art: Kaimauer (Hafen 1,5 m über dem Wasser), Böschung oder Strand |
-| Brückenende | Widerlager: Boden auf Plattenhöhe bis hinter das Plattenende | – | Flügelmauer als Bauwerk |
+| Fahrbahn | Längsprofil (G2, G3), quer eben | Steigung je Klasse | – |
+| Gehweg | Fahrbahn + Bord 0,12 m (als Bruchkante, sonst verschwindet er im 3-m-Raster) | wie die Straße | – |
+| Haus | **Fußboden bergseitig (H3, = heutiges `z_m`, höchster Punkt unter dem Grundriss).** Talseitig Sockel bis 0,6 m, bis 3 m Hanggeschoss | H3 | **Tür:** Liegt der Gehweg tiefer, führen Stufen hinauf, bis 1,2 m außen. Darüber geht die Tür ins Hanggeschoss auf Höhe des Gehwegs (Souterrain). Liegt der Gehweg höher als der Fußboden (Straße bergseitig): Hof und Rückseite tiefer, der Rand nach Abschnitt „Hof“ |
+| Hinterhof (zusammenhängende Freifläche im Block) | **eine Ebene je Hof**, durch die Fußböden der angrenzenden Häuser abzüglich ihres Hanggeschosses | 4 % | Geht das nicht: Teilung **auf Grundstücksgrenzen** mit Stützmauer und einer Treppe je Teil. Eine Mauer in der Blockmitte ist erlaubt und realistisch |
+| Vorgarten | folgt Gehweg und Haus | 6 % | Mäuerchen bis 0,6 m |
+| Platz, Sportplatz | Ebene (Sport waagerecht) | 4 % | Stufe bis 0,6 m, sonst Mauer an der Platzkante |
+| Werks-, Lager-, Hafengelände | Ebene durch die Ränder | 3 % | Mauer oder Böschung auf der Grundstücksgrenze |
+| Wiese, Park, Brache | natürlich | 1 : 2 | wo steiler: Böschung, sonst Mauer an der nächsten Grenze |
+| Wasser | Spiegel je Gewässer | waagerecht | Kaimauer (Hafen 1,5 m über dem Wasser), Böschung oder Strand |
+| Brückenende | Widerlager auf Plattenhöhe | – | Flügelmauer als Bauwerk |
 
-**Grenzwerte aus der Bewegungsregel:**
-- Eine Stufe ohne Bauwerk höchstens 0,6 m.
-- Mauern nie zwischen 2,9 und 3,4 m Höhe (Kletter-Niemandsland).
-- Lichte Höhe über Straßen 4,7 m.
+**Grenzwerte:**
+- **Stufe ohne Bauwerk:** höchstens 0,6 m. Sie wird als Rampe über ein Feld gezeichnet, denn der Motor verbindet Feldmitten. Senkrecht wird sie nur als Bruchkante.
+- **Türstufen ab 0,15 m.** Heute gilt in der Welt 0,35 m; das ändere ich bewusst, so ist es realistischer.
+- **Mauern** nie zwischen **2,8 m** (wie `bewegung.md`) und 3,4 m Höhe. Wächst eine Mauer am Hang durch diesen Bereich, bekommt sie **Absätze**: Stücke unter 2,8 m oder über 3,4 m.
+- **Lichte Höhe über Straßen:** 4,7 m.
 
 ## 3. Was nicht dazugehört
-- **Zäune, Hecken, Kleinkram nach Viertel:** Das macht der zweite Generator danach (Schicht 2, Zäune-Studie). Hier entstehen nur die Mauern, die der Erdbau braucht.
-- **Bäume, Straßenleben, Licht, Kesselhaus, Autos:** Stücke 4 bis 7 der Karte V1.
-- **Neue Bilder:** Mauern, Treppen und Kaimauern entstehen als schlichte Körper in den Farben des Welt-Kits.
+- Zäune, Hecken, Kleinkram nach Viertel (zweiter Generator danach); hier nur die Mauern des Erdbaus.
+- Bäume, Straßenleben, Licht, Kesselhaus, Autos (Stücke 4 bis 7).
+- Neue Bilder. Die Bauwerke sind schlichte Körper in den Farben des Welt-Kits.
+- Neue Häuser auf bisher zu steilem Grund. G4 bleibt gleich.
 
 ## 4. Was unbemerkt falsch sein kann und womit gemessen wird
 
-Die Werkzeuge entstehen vor dem Bau.
-
 | Risiko | Messung | Ziel |
 |---|---|---|
-| Fläche zu schief | Selbstprüfung G8: Gefälle je Fläche gegen Abschnitt 2 | 0 Verstöße |
-| Stufe ohne Bauwerk | Selbstprüfung: jede Stufe über 0,6 m hat ein Bauwerk | 0 |
-| Kante im Nirgendwo (F37) | Selbstprüfung: jedes Bauwerk liegt auf einer Grundstücks-, Block-, Straßen- oder Hauskante | 0 |
-| Haus, Hof oder Grundstück nicht erreichbar | Selbstprüfung: Weg von der Straße zu jeder Tür und in jedes Grundstück (höchstens 0,6 m Stufe oder Treppe) | 0 |
-| Abgenommenes verschiebt sich | `karte_vergleich.py`, erweitert um die Lage: Gerüst, Läden mit Namen, Sonderbauten, Orte, Kesselhaus, Mauer am Werk | jede Abweichung einzeln genannt |
-| Häuser fallen weg oder kommen dazu | derselbe Vergleich | Zahl genannt, Läden einzeln |
-| Brücken und Bahn | K1 lichte Höhe (auch über Wasser), K5 bis K8, Maßvergleich M1b und M4 | wie heute oder besser |
-| Spieldatei zu groß durch volle Auflösung | Größe messen (768 × 768 Höhen) | unter 1 MB zusätzlich |
-| Welt weicht von der Karte ab | neu: Welt gegen Karte je Feld | unter 5 cm, außer an Bauwerken |
+| Fläche zu schief | Selbstprüfung: Gefälle je Fläche gegen Abschnitt 2 | 0 |
+| Stufe ohne Bauwerk | Selbstprüfung | 0 |
+| Kante im Nirgendwo (F37) | Selbstprüfung: jedes Bauwerk auf einer Grundstücks-, Block-, Straßen- oder Hauskante (gerastert) | 0 |
+| Haus, Hof, Grundstück nicht erreichbar | Selbstprüfung: Weg von der Straße zu jeder Tür und in jedes Grundstück | 0 |
+| Grundriss und Raster passen nicht (9.757 Felder halb unter einem Haus, F35) | Selbstprüfung: Boden unter jedem Grundriss gegen den Fußboden | Sockel höchstens 0,6 m, sonst Hanggeschoss |
+| `hoehe.npy` überschrieben | Prüfsumme der Eingabe vor und nach dem Lauf | gleich |
+| G1–G4 ändern sich | `block.json` Byte-gleich ohne die neuen Felder | gleich |
+| Brücken verschwinden oder wandern | Liste der Brücken vorher/nachher; Maßvergleich M2 | gleich |
+| Bahn falsch | Maßvergleich M1b, M4; K1 lichte Höhe, auch über Wasser | wie heute oder besser |
+| Welt bricht ab | Ladetest mit Fehlerausgabe nach jedem Umbau (F20); `TUER_ANGEPASST`, Ladenfronten | läuft |
+| alte Höhenwerte | `z_m`, `hang_m`, `eben_m` nach G7 gegen den Boden | unter 5 cm |
+| Welt weicht von der Karte ab | neu: Welt gegen `hoehe_fertig.npy` je Feld (heutige Prüfung nutzt das 12-m-Raster) | unter 5 cm, außer an Bauwerken |
+| abgenommene Dinge verschieben sich | `karte_vergleich.py` mit Lage | jede Abweichung einzeln |
 | sieht falsch aus | Bilder aus Sicht der Figur, vorher und nachher; Bildrunde; Nahtrunde; zweiter Prüfer | dein Urteil |
 
 **Ausgangswerte heute:**
 - Sturzkarte: A 1, B 19, C 7, E 31, F 278, G 49 und I 7 Stellen.
 - Höfe steiler als 10 %: 4.704 Nachbarstellen.
-- Welt weicht von der Karte ab: an 2 bis 4 % der Felder um mehr als 0,5 m.
+- Welt weicht von `hoehe.npy` ab: an 2 bis 4 % der Felder um mehr als 0,5 m.
 
 ## 5. Schritte, je mit Bildern für dich
 
 | Schritt | Was | Du siehst |
 |---|---|---|
-| 1 | Selbstprüfung und Vergleich erweitern (Werkzeuge zuerst) | nur Zahlen |
-| 2 | G5 und G6: Arten und Grundstücke. Neuer Generator in eigener Datei, Ausgabe in einen Probe-Ordner | Plan der Grundstücke über der Karte, an drei Stellen vergrößert |
-| 3 | G7 und G8: Erdbau, Bauwerke, Ausgabe | 6 Bilder aus Sicht der Figur, vorher und nachher: Hafen am Wasser, Höfe im Ostkreuz, Kanalhang, Meile, Bahnhof, Platte |
-| 4 | G9: Die Welt liest die neue Karte, eine Schicht nach der anderen fällt weg, jede gemessen | dieselben 6 Stellen, dazu Bildrunde und Nahtrunde |
-| 5 | Übernahme als Arbeitskarte nach deinem Okay, Stand davor gesichert | Spieldatei |
+| 1 | Werkzeuge: Selbstprüfung (Gerüst), Vergleich mit Lage, Welt gegen Karte je Feld, K1 über Wasser | Zahlen |
+| 2 | G5 Arten | Plan: Freiflächen nach Art eingefärbt, an drei Stellen vergrößert (Ostkreuz, Hafen, Altbau). Du sagst, ob die Einteilung stimmt |
+| 3 | G6 Grundstücke | Plan der Grundstücke, dieselben Stellen |
+| 4 | G7, G8 Erdbau und Ausgabe | 6 Bilder aus Sicht der Figur, vorher und nachher: Hafen am Wasser, Höfe im Ostkreuz, Kanalhang, Meile, Bahnhof, Platte |
+| 5 | G9 Welt liest, Schicht für Schicht | dieselben 6 Stellen, Bildrunde, Nahtrunde |
+| 6 | Übernahme nach deinem Okay | Spieldatei |
 
-Die Arbeitskarte bleibt bis Schritt 5 unberührt. Nach jedem Schritt kannst du einschreiten.
-
-**Ehrlich zur Zeit:** Schritt 1 und 2 sind heute realistisch, Schritt 3 vielleicht. Schritt 4 ist der größte Umbau.
+**Ehrlich zur Zeit:** Schritt 1 und 2 sind heute realistisch, 3 vielleicht. 4 und 5 sind der große Teil, das sind mehrere Sitzungen.
 
 ## 6. Was der Projektinhaber entscheidet
-1. **Arten der Freiflächen** (G5): Hinterhof, Vorgarten, Platz, Werksgelände, Lagerplatz, Brache, Parkplatz. Fehlt etwas, oder ist etwas zu viel?
-2. **Höchstes Gefälle** für Hof und Grundstück 4 %, für Werksgelände 3 %. Darüber gibt es Mauer oder Böschung an der Grenze. Passt das?
-3. **Grenze zwischen Böschung und Mauer:** bis 0,6 m Böschung, darüber Mauer. Lieber mehr Mauern (Stadt) oder mehr Böschungen (grüner)?
-4. **Okay für Schritt 1 und 2?**
+1. **Arten der Freiflächen:** Hinterhof, Vorgarten, Platz, Werksgelände, Lagerplatz, Brache, Parkplatz. Fehlt etwas, ist etwas zu viel?
+2. **Gefälle:** Hof 4 %, Vorgarten 6 %, Werksgelände 3 %. Darüber kommt eine Mauer oder Böschung an der Grenze.
+3. **Böschung oder Mauer:** bis 0,6 m Böschung, darüber Mauer. Lieber mehr Mauern (Stadt) oder mehr Böschungen (grüner)?
+4. **Tür:** Liegt der Gehweg tiefer als der Fußboden, führen außen Stufen hinauf, bis 1,2 m. Darüber kommt die Tür ins Hanggeschoss (Souterrain). Einverstanden?
+5. **Okay für Schritt 1 und 2?**
 
 ## Quellen
 
 | Quelle | Was übernommen | Stand |
 |---|---|---|
-| `ursachen.md` 5 (Designfehler), U2, U3 | Erdbau nach Nutzung im Generator; Höhe an einem Ort; Bauwerke an Nähten | Grundlage |
-| Entscheidung 11:16 | Topografie bleibt; Generator neu mit den Erfahrungen | Grundlage |
-| Kartenregeln H3, K16, A25, O7; Straßenbau S20 bis S22, Bord, Querneigung | Hanggeschoss, Treppen, ebene Sportplätze, Steigung, Kreuzungen eben | Abschnitt 2 |
-| Zäune-Studie 3, 4 (Grenzlinien als Daten), Z1 bis Z7 | Mauern an Grenzen; jede Grenze hat einen Grund; Kaimauer leitet der Generator ab | G6, G7 |
-| Bewegungsregel (`bewegung.md`) | Stufe 0,6 m; Kletterhöhen; kein Maß 2,9 bis 3,4 m | Abschnitt 2 |
-| Architektur 1, 5·1 | Geschosshöhe, Sockel, Tür, Durchfahrt | G7 Haus |
-| re3-Studie Teil D (R1), 25, 31, 37; GTA-2-Studie 2 | Höhe überall eine echte Zahl, aus einer Quelle; Rampen und Treppen als Bausteine; Zonen nach Charakter | G7, G8 |
-| World Creation Bible 23 | Makro vor Meso vor Mikro | Reihenfolge G1 bis G9 |
-| Fehlerliste F17, F35, F37; Arbeitsweise ab 10:49 | Bedeutung der Daten prüfen; Stufen nur an Grenzen; Bilder vor der Übernahme; zweiter Prüfer | Ablauf |
-| Bericht des zweiten Prüfers zum Zettel „zwei Schichten“ | Damm, Kräne und Tanks in `haus`; vorhandene Grenzdaten; Ausgabe nur alle 12 m; Nebennetz und Häuser hängen am Gelände | G5, G6, G8, Abschnitt 4 |
+| `ursachen.md` 5, U2, U3 | Erdbau im Generator; Höhe an einem Ort; Bauwerke an Nähten | Grundlage; 12-m-Satz berichtigt |
+| Entscheidungen 11:16, 01:52 (H3, Türstufen) | Topografie bleibt; Fußboden bergseitig, Tür mit Stufen | Abschnitt 2 |
+| Kartenregeln H3, K16, A25, O7; Straßenbau S20 bis S22 | Hanggeschoss, Treppen, ebene Sportplätze, Steigung, Kreuzungen | Abschnitt 2 |
+| Zäune-Studie 3, 4, Z1 bis Z7 | Grenzen als Daten; jede Grenze hat einen Grund; Kaimauer aus dem Generator | G6, G7 |
+| Bewegungsregel | Stufe 0,6 m; Kletter-Niemandsland 2,8 bis 3,4 m | Abschnitt 2 |
+| Architektur 1, 5·1 | Geschosshöhe, Sockel, Tür, Durchfahrt | Haus |
+| re3-Studie Teil D (R1), 25, 31; GTA-2-Studie 2 | eine Quelle für die Höhe; Rampen und Treppen als Bausteine | G7, G8 |
+| World Creation Bible 23 | Makro vor Meso vor Mikro | Reihenfolge |
+| Fehlerliste F17, F20, F35, F37; Arbeitsweise ab 10:49 | Datenbedeutung prüfen; Ladetest; Raster und Grundriss; Stufen nur an Grenzen; Bilder; zweiter Prüfer | Ablauf, Abschnitt 4 |
+| Berichte des zweiten Prüfers (zwei Läufe) | siehe unten | eingearbeitet |
 
 ## Annahmen
-- **A1 – Erdbau, ohne Häuser zu verschieben:** Geprüft (11:20): Die Fußböden der Häuser eines Blocks liegen im Median nur 1,0 m auseinander, bei 90 % der Blöcke unter 3,7 m. 118 von 136 Blöcken brauchen also höchstens eine Stufe. **Die 18 Blöcke mit über 3 m** (bis 15,4 m) brauchen Mauern an Grundstücksgrenzen oder mehrere Terrassen. Dort zuerst hinsehen.
-- **A2 – Grundstücke von der Straßenfront:** Geprüft: 88 % der 1.234 echten Häuser haben den Eingang bis 6 m an Gehweg oder Straße. Für den Rest (Hinterhäuser 17, Platte, Hallen) braucht es eine eigene Regel, die in Schritt 2 im Bild geprüft wird.
-- **A3 – Bewährte Teile bleiben gleich:** Gerüst, Nebennetz, Läden und Sonderbauten bleiben unverändert, wenn G1 bis G4 gleich bleiben. **Nicht geprüft.** Der neue Generator muss mit den alten Schritten G1 bis G4 zuerst dieselbe Karte erzeugen; das zeigt der Vergleich vor allem Neuen.
-- **A4 – Größe der Spieldatei:** Die volle Auflösung (589.824 Höhen) passt in die Spieldatei. **Nicht gemessen.** Wird in Schritt 1 gemessen.
-- **A5 – Kein Verlust an Häusern:** Häuser, die heute wegen Steilheit fehlen, bleiben auch weiterhin weg, weil G4 unverändert bleibt. Erst ein späterer Schritt könnte sie zulassen.
-- **A6 – Höfe sind Hausgrundstücke:** Die heutigen „Hof“-Felder (68.164) gehören überwiegend zu Hausgrundstücken. Ein Teil ist Werks- und Lagergelände, zum Beispiel die 8,3-ha-Fläche im Ostkreuz. **Nicht gemessen**, wie viel; das zeigt G5.
+- **A1 – Fußböden je Block, nachgerechnet mit der richtigen Bedeutung:**
+  - `z_m` ist der **höchste** Punkt des Rohgeländes unter dem Grundriss, also bergseitig. Es ist nicht die Höhe an der Tür, wie ich vorher angenommen hatte.
+  - Mit `z_m` liegen die Fußböden je Block im Median 0,97 m auseinander. Bei 90 % der Blöcke sind es unter 3,7 m, 19 von 136 Blöcken liegen über 3 m.
+  - **117 von 136 Blöcken haben über 0,6 m Spanne**, brauchen also mindestens ein Bauwerk (Mauer oder Treppe) im Hof oder am Haus.
+  - Mauern in Höfen werden damit eher die Regel als die Ausnahme. Das passt zu „Probieren wir aus“ (03:03), ist aber im Bild zu prüfen.
+- **A2 – Eingänge:**
+  - 88 % der echten Häuser (1.093 von 1.242) haben den Eingang bis 6 m an Gehweg oder Straße.
+  - Direkt auf dem Gehweg liegt er aber nur bei 492. Bei 676 liegt er auf Hof, bei 107 auf Wiese.
+  - Die Tür-Regel in Abschnitt 2 muss also den Weg vom Gehweg über Hof oder Vorgarten zur Tür mitdenken. Das zeigt die Erreichbarkeitsprüfung.
+- **A3 – G1 bis G4 bleiben gleich:** Gilt, weil die neuen Stufen erst nach G4 laufen und `hoehe.npy` nicht ändern. Gemessen wird es mit Byte-Gleichheit von `block.json` ohne die neuen Felder.
+- **A4 – Größe:** keine Frage mehr. Die Spieldatei enthält die Höhe schon heute je Feld (768 × 768, Zentimeter, rund 245 KB).
+- **A5 – Häuser:** Häuser, die heute wegen Steilheit fehlen, bleiben weg, weil G4 gleich bleibt.
+- **A6 – Hof sind meist keine Hausgrundstücke:** 58 % der Hoffläche liegen in 26 Flächen über 5.000 m². G5 muss sie nach Lage und Besitzer einteilen (Werk, Hafen, Lager, Brache, Platz). Das ist der Kern von Schritt 2.
+- **A7 – Raster:** Senkrechte Stufen gibt es nur auf Feldkanten (Bruchkanten). Grundstücksgrenzen und Mauern werden auf Feldkanten gerastert, also auf 3 m genau. Hauswände liegen nicht auf dem Raster (9.757 halb bedeckte Felder). Dort gilt: Boden unter dem Haus höchstens 0,6 m unter dem Fußboden, sonst Hanggeschoss.
 
 ## Zweiter Prüfer
-(Bericht folgt; erst danach geht der Zettel an den Projektinhaber)
+**Unabhängiger Agent, Bericht 14.11., zweiter Lauf** (zu Entwurf 1). Drei seiner Kernaussagen habe ich selbst nachgeprüft:
+- `z_m` ist das Maximum unter dem Grundriss (`stadtgen.py` Z. 649–653).
+- Die Welt lädt `hoehe.npy` direkt (`welt_bau.py` Z. 56).
+- Brücken erkennt die Welt aus „Profil mehr als 4 m über dem Rohgelände“ (`welt_gelaende.py` Z. 53).
+- Dazu `max(TUER_ANGEPASST)` in Z. 473.
+
+Alle stimmen.
+
+| Punkt | Befund | Folge |
+|---|---|---|
+| 1.234 echte Häuser | 1.242 | A2 berichtigt |
+| 88 % Eingang an der Straße | stimmt; davon nur 492 direkt am Gehweg | A2 |
+| 18 Blöcke über 3 m | 19 | A1 |
+| Bedeutung von `z_m` | höchster Punkt (bergseitig), nicht Tür | A1, Abschnitt 2 (Fußboden bergseitig, Tür mit Stufen) |
+| A1 „höchstens eine Stufe“ | falsch: 117 von 136 Blöcken über 0,6 m | A1 |
+| A4 Ausgabe je Feld | Spieldatei hat das schon; die Welt liest `hoehe.npy` direkt | A4; `ursachen.md` 5 berichtigt |
+| A6 Hof = Hausgrundstücke | unwahrscheinlich (58 % in 26 großen Flächen) | A6, G5 |
+| `hoehe.npy` als Eingabe und Ausgabe | Gefahr: der nächste Lauf plant auf geformtem Gelände | eigene Ausgabedatei, Prüfsumme |
+| Brückenerkennung, Bahnhöhen | hängen in der Welt am Rohgelände | in G7 ausdrücklich |
+| Absturz der Welt, Ladenfronten | `max(TUER_ANGEPASST)`, `h['z']` | G9, Risiko |
+| veraltete `eben_m`, `hang_m`, H3 | nach dem Erdbau falsch | G8 aktualisiert |
+| G3 nach G4 im Code | ja | G1–G4 |
+| Editor-Schritte | ein Nachbau müsste sie mitnehmen | kein Nachbau; neue Stufen am Ende von `stadtgen` |
+| Fußboden an der Tür gegen H3 | Widerspruch | Fußboden bergseitig |
+| Hof folgt jedem Haus | Mauer in der Blockmitte fast immer | eine Ebene je Hof, Teilung auf Grundstücksgrenzen |
+| 3-m-Raster, Bord | Stufen werden zu Rampen; Bord verschwindet | Bruchkanten; A7 |
+| Mauer 2,9–3,4 m am Hang | geht ohne Absätze nicht; `bewegung.md` sagt 2,8 m | Absätze; 2,8 m |
+| Türstufe 0,15 gegen 0,35 m | Widerspruch zur Welt | bewusst geändert |
+| Zeitplan | Schritt 2 heute zu optimistisch | eingeschränkt: Schritt 1 und 2 heute realistisch, 3 vielleicht |
