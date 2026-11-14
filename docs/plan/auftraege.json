@@ -8735,6 +8735,65 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0231",
+   "zeit": "2026-11-14 02:31",
+   "system": "bewegung",
+   "wortlaut": "Weiter gehts",
+   "bezug": "Plan 02:28: 1. Fallen und Landen im SA-Quelltext, Fett/Muskel in den Originaldaten lesen; 2. Kantenhöhen der Karte messen; 3. Entwurf der Bewegungsregel zum Okay",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "SA Fallen, Landen, Fett und Muskel im Wortlaut gelesen, festgehalten in der Studie",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "## 5. Fallen, Landen, Figurwerte"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kantenhöhen der Karte gemessen (Werkzeug, Zahlen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/kantenhoehen.py",
+       "erwartet": [
+        "Kantenhöhen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Entwurf der Bewegungsregel mit Quellen und Annahmen zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bewegung.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py bewegung",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

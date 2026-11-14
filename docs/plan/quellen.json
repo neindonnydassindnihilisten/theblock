@@ -186,8 +186,19 @@
     "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
     "docs/plan/kletter-studie.md"
    ],
-   "stand": {},
-   "abgeglichen": ""
+   "stand": {
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/gameplay-recherche.md": "b33367dea77e",
+    "docs/plan/erfahrungen.md": "4a48a7afb4cd",
+    "docs/plan/zaeune-durchgaenge.md": "a8faa1c2efb2",
+    "docs/plan/weltaufbau.md": "6b1ead95a257",
+    "docs/plan/sichten-animationen.md": "168657b66ce3",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": "63e37d0606f3",
+    "docs/plan/kletter-studie.md": "fd56a52a763c"
+   },
+   "abgeglichen": "2026-11-14"
   },
   "generator": {
    "doc": "docs/plan/bauzettel-generator.md",
@@ -1331,7 +1342,7 @@
   {
    "id": "Q-BW2",
    "quelle": "zaeune-durchgaenge 7.5 (San Andreas, Untergründe)",
-   "inhalt": "Steilhang als Oberfläche (nicht hochrennen), „nicht sprinten“ auf Zäunen und Blech, Klettern als Voreinstellung; Kletterhöhe steht im Programm, nicht gemessen – Kletterhöhe gemessen 02:04 im Quelltext: etwa 2,4 m Stand, 2,9 m Sprung",
+   "inhalt": "Steilhang als Oberfläche (nicht hochrennen), „nicht sprinten“ auf Zäunen und Blech, Klettern als Voreinstellung; Kletterhöhe steht im Programm, nicht gemessen – Kletterhöhe gemessen 02:04 im Quelltext: etwa 2,8 m Stand, 3,2 m Sprung (korrigiert 02:34)",
    "wohin": "bewegung",
    "systeme": [
     "bewegung"
@@ -1451,7 +1462,7 @@
   {
    "id": "Q-KL1",
    "quelle": "GTA SA Quelltext TaskSimpleClimb (Lesekopie)",
-   "inhalt": "Prüfgitter vor der Figur, Kletterhöhe etwa 2,4 m Stand / 2,9 m Sprung, Hängen–Hochziehen–Drüber, Platz oben prüfen",
+   "inhalt": "Prüfgitter vor der Figur; Kante bis etwa 2,8 m aus dem Stand, 3,2 m aus dem Sprung (korrigiert 02:34, vorher 2,4/2,9 zu schnell gelesen); Hängen, Hochziehen, Drüber; Platz oben prüfen",
    "wohin": "docs/plan/kletter-studie.md",
    "systeme": [
     "bewegung"
@@ -1498,7 +1509,8 @@
    "systeme": [
     "bewegung"
    ],
-   "status": "verworfen"
+   "status": "verworfen",
+   "grund": "Entscheidung 02:14: keine Ausdauer-Leiste, Grenze über Figurwerte wie San Andreas"
   },
   {
    "id": "Q-KL6",
@@ -1508,7 +1520,8 @@
    "systeme": [
     "bewegung"
    ],
-   "status": "verworfen"
+   "status": "verworfen",
+   "grund": "Entscheidung 02:14: kein Wegweiser, erstmal"
   },
   {
    "id": "Q-KL7",
@@ -1524,6 +1537,36 @@
    "id": "Q-KL8",
    "quelle": "Spider-Man 2 GDC 2024",
    "inhalt": "mehr Tempo heißt alles nachziehen",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL9",
+   "quelle": "GTA SA TaskSimpleJump, TaskSimpleInAir, TaskComplexInAirAndLand (Lesekopie)",
+   "inhalt": "Schwerkraft 20 m/s², Absprung Spieler 6,1 m/s (Scheitel 0,92 m), Passanten 3,2 m/s; Fall-Bewegung ab 5 m/s; umfallen ab 20 m/s (etwa 10 m); Landen ist hörbar (55–75 m)",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL10",
+   "quelle": "GTA 3/VC Ped.cpp (Sturzschaden)",
+   "inhalt": "Schaden ab 12,5 m/s Aufprall (etwa 3,9 m), etwa 22 bei 10 m, 47 bei 20 m, 82 bei 40 m (von 100)",
+   "wohin": "docs/plan/kletter-studie.md",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-KL11",
+   "quelle": "GTA SA ar_stats.dat, statdisp.dat, shopping.dat (Originaldaten, nur gelesen)",
+   "inhalt": "Fett, Muskel, Ausdauer 0–1000; Essen 20/40/70 Kalorien; Abbau Fett/Muskel −15 je 150 s; Muskel +10 je Training",
    "wohin": "docs/plan/kletter-studie.md",
    "systeme": [
     "bewegung"

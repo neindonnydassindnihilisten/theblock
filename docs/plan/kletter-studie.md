@@ -13,7 +13,7 @@ Gelesen in der Lesekopie: `Tasks/TaskTypes/TaskSimpleClimb.cpp` und `TaskSimpleC
   - Eine Kugel direkt über dem Kopf trifft. Dann ist kein Platz.
   - Die Fläche steht nicht zur Figur hin (Richtungsmaß unter 0,3).
   - Der Untergrund ist laut Tabelle nicht kletterbar.
-- **Kletterhöhe:** etwa 2,4 m aus dem Stand und etwa 2,9 m mit Sprung, gemessen bis zur Mitte der obersten Kugel, die noch zählt. Mit hohem Fett- oder Muskelwert der Figur fallen die oberen Kugeln weg: Dicke Figuren kommen weniger hoch.
+- **Kletterhöhe:** ~~etwa 2,4 m aus dem Stand und etwa 2,9 m mit Sprung~~ – **korrigiert 02:34 nach genauem Lesen (Abschnitt 5):** aus dem Stand bis etwa 2,8 m Kantenhöhe, aus dem Sprung (der normale Weg beim Spieler) bis etwa 3,2 m; mit Fett- oder Muskelwert ab Stufe 1 etwa 0,5 m weniger, ab Stufe 2 aus dem Stand noch einmal 0,5 m weniger.
 - **Drei Ergebnisse:**
   - **Hängen:** Die Figur greift die Kante und hängt 0,4 m vor der Wand und 1,1 m unter der Kante. Danach zieht sie sich hoch.
   - **Hochziehen und Aufstehen:** Vorher wird geprüft, ob oben Platz für den Körper ist.
@@ -53,7 +53,7 @@ Gelesen in der Lesekopie: `Tasks/TaskTypes/TaskSimpleClimb.cpp` und `TaskSimpleC
 1. **Klettern ist die Voreinstellung für alles mit Kollision.** Das gilt für Boden-Bruchkanten, Mauern, Zäune, Container, Autos, Dächer und Kaimauern. Gesperrt wird nur über eine kurze Liste nach dem Vorbild von San Andreas: Glas, Türen, Stangen und Laternen, Steilhang, Menschen. Die Liste steht als Untergrund-Tabelle neben `PREIS` (R15).
 2. **Ein Prüfgitter vor der Figur**, nach dem Prinzip von San Andreas und Dying Light, ohne gesetzte Griffe. Es ergibt eins von vier Dingen:
    - **Stufe:** bis 0,6 m, man geht einfach weiter.
-   - **Hochziehen:** etwa 0,6 bis 2,4 m aus dem Stand, bis 2,9 m mit Sprung.
+   - **Hochziehen:** etwa 0,6 bis 2,8 m aus dem Stand, bis 3,2 m mit Sprung (Werte nach Abschnitt 5, für fitte Figuren).
    - **Drüber:** dünne Hindernisse bis etwa 1,2 m.
    - **Zu hoch:** dann bleibt es eine Wand.
 3. **Runter genauso gut wie hoch:**
@@ -64,7 +64,7 @@ Gelesen in der Lesekopie: `Tasks/TaskTypes/TaskSimpleClimb.cpp` und `TaskSimpleC
 5. **Wegweiser:** offen, als Hilfe zum Einschalten wie Runner's Vision.
 
 **Was sich dadurch ändert:**
-- Viele heutige Befunde sind dann keine Fehler mehr. Stufen von 0,6 bis 2,4 m werden kletterbar, das betrifft Teile von C, E, I und Kaikanten.
+- Viele heutige Befunde sind dann keine Fehler mehr. Stufen von 0,6 bis etwa 2,8 m werden kletterbar, das betrifft Teile von C, E, I und Kaikanten.
 - Die Prüfer messen danach „zu hoch zum Klettern“ und „man kommt nicht mehr herunter“ statt „über 0,6 m“.
 - Die Stadtmaße müssen zur Figur passen, wie bei Dying Light: Kaimauer, Zaunhöhe, Containerhöhe, Vordächer.
 
@@ -100,7 +100,7 @@ Viele Korrekturen der letzten Tage sind Flicken, die nach dem Generator ansetzen
 
 | Kennung | Quelle | Was übernommen | Abweichung |
 |---|---|---|---|
-| Q-KL1 | GTA SA Quelltext, Lesekopie: `TaskSimpleClimb.cpp`, `TaskSimpleClimb_models.h` | Prüfgitter vor der Figur; Kletterhöhe etwa 2,4 m aus dem Stand und 2,9 m mit Sprung; Hängen, Hochziehen, Drüber; Platz oben prüfen | Größenordnungen, keine Code-Übernahme; Figurwerte offen |
+| Q-KL1 | GTA SA Quelltext, Lesekopie: `TaskSimpleClimb.cpp`, `TaskSimpleClimb_models.h` | Prüfgitter vor der Figur; Kletterhöhe etwa 2,8 m aus dem Stand und 3,2 m aus dem Sprung (korrigiert 02:34); Hängen, Hochziehen, Drüber; Platz oben prüfen | Größenordnungen, keine Code-Übernahme; Figurwerte offen |
 | Q-KL2 | GTA SA Originaldaten `surfinfo.dat` (nur gelesen) | 179 Untergründe, 13 nicht kletterbar; Steilhang ohne Hochrennen; Spalte „nicht sprinten“ | eigene kurze Tabelle statt 179 Arten |
 | Q-KL3 | [Game Developer: Dying Light Natural Movement](https://www.gamedeveloper.com/design/game-design-deep-dive-i-dying-light-i-s-natural-movement-system), [TechRadar: 50.000 Griffe](https://techradar.com/features/dying-light-2s-head-programmer-replaced-50000-ledges-with-a-magical-one), [Game Developer: Dying Light 2 Parkour](https://www.gamedeveloper.com/programming/climbing-to-new-heights-with-dying-light-2-s-improved-parkour-system) | Kanten errechnen statt setzen; Stadtmaße an Figurmaße | – |
 | Q-KL4 | [RPG Site: AC Shadows Parkour](https://www.rpgsite.net/news/16730-assassins-creed-shadows-parkour-detailed-by-ubisoft-in-new-system-overview), [GameSpot: AC Unity Parkour](https://www.gamespot.com/articles/assassins-creed-unity-completely-rebuilds-the-seri/1100-6421616/) | Parkour runter, sicher fallen lassen, Sperrflächen lenken Wege, laut und leise | – |
@@ -112,8 +112,8 @@ Viele Korrekturen der letzten Tage sind Flicken, die nach dem Generator ansetzen
 
 ## Annahmen
 
-- **A1:** Die Kletterhöhen von San Andreas (2,4 m und 2,9 m) passen zu unserer Figur von etwa 1,8 m. Zu prüfen an der Figurgröße im Motor.
-- **A2:** Unsere Stadt hat genug Kanten unter 2,9 m: Mauern, Zäune, Container, Vordächer. Zu messen mit einem Prüfer „Kantenhöhen“ über die Karte, bevor die Regel gebaut wird.
+- **A1:** Die Kletterhöhen von San Andreas (2,8 m und 3,2 m) passen zu unserer Figur von etwa 1,8 m. Zu prüfen an der Figurgröße im Motor.
+- **A2:** Unsere Stadt hat genug Kanten unter 3,2 m: Mauern, Zäune, Container, Vordächer. Zu messen mit einem Prüfer „Kantenhöhen“ über die Karte, bevor die Regel gebaut wird.
 - **A3:** Ein Prüfgitter je Schritt ist im Browser schnell genug. Zu messen; Dying Light brauchte dafür bessere Hardware, wir prüfen nur die Felder direkt vor der Figur.
 - **A4:** Die Webquellen geben Prinzipien, keine Zahlen, außer San Andreas. Zahlen kommen nur aus dem SA-Quelltext und den Originaldaten.
 - **A5:** Der Lesestand für Kollision allgemein in GTA 3 und SA bleibt „Überblick“. Gelesen im Wortlaut ist nur das Klettern in SA. Vor dem Bau wird noch die Fall- und Landelogik gelesen.
@@ -122,3 +122,32 @@ Viele Korrekturen der letzten Tage sind Flicken, die nach dem Generator ansetzen
 - 02:14: Kletterbar ist, was man in echt klettern könnte. Grenze über Figurwerte wie San Andreas. Kein Wegweiser vorerst.
 - 02:20: Stangen, Laternen, Regenrinnen als zweite Stufe. Figurwerte werden von Essen, Sport und Ware beeinflusst (eigenes System „Körper“); die Bewegungsregel liest sie nur.
 - 02:24: **Alle Figuren nach derselben Regel.** Passanten, Polizei und Gegner klettern nach ihren Werten: Fitte hoch und schnell, Ungesunde und Übergewichtige begrenzt (niedrigere Kanten, langsamer), nicht gar nicht (Nachtrag 02:25). Daraus folgt dynamisches Entkommen: Wer über die Mauer kommt, hängt Verfolger ab, die außen herum müssen. Dafür braucht die Wegesuche der Figuren Kletterkanten als Verbindungen mit Höhe, die jede Figur nach ihren Werten nehmen kann oder nicht (wie Dying Light: Gegner mussten klettern lernen, Q-KL3). In San Andreas zählen die Werte nur beim Spieler – hier weichen wir bewusst ab.
+
+## 5. Fallen, Landen, Figurwerte (14.11.2026, 02:34 – im Wortlaut gelesen)
+
+Gelesen: SA `TaskSimpleJump.cpp`, `TaskSimpleInAir.cpp`, `TaskComplexInAirAndLand.cpp`, `TaskSimpleClimb.cpp` (nochmals genau), `Stats.cpp`, `Ped.cpp` (Masse), `Timer.h`; GTA 3/VC `Ped.cpp` (Sturzschaden); Originaldaten SA `ar_stats.dat`, `statdisp.dat`, `shopping.dat` (nur gelesen). Umrechnung: SA rechnet in Schritten zu 1/50 s; Schwerkraft 0,008 je Schritt² = **20 m/s²** (doppelt so stark wie echt), Figur 70 kg.
+
+**Korrektur der Kletterhöhe (vorher zu schnell gelesen):**
+- Die Prüfkugeln zählen ab der Stelle, an der die Figur gerade ist. Beim Spieler startet Klettern **aus dem Sprung**: Er springt (Absprung 6,1 m/s, Scheitel 0,92 m), und während er steigt, prüft das Gitter. Zählen dürfen dann nur Kugeln bis 1,9 m → Kante bis etwa **3,2 m** über dem Boden.
+- **Aus dem Stand** (Begleiter der eigenen Gang, aus dem Wasser): Kugeln bis 2,4 m → Kante bis etwa **2,8 m**.
+- **Zu hoch:** Trifft die Reihe in 2,9 m Höhe direkt vor der Figur, geht die Wand weiter – dann kein Klettern.
+- **Fett/Muskel:** Ab Stufe 1 fällt eine Reihe weg (etwa −0,5 m), ab Stufe 2 aus dem Stand noch eine. Dazu wird der Sprung des Spielers mit einem Faktor aus Fett und Muskel kürzer (die Zahl steht in einer Funktion, die noch nicht offengelegt ist – nicht gelesen).
+- **Hängen oder gleich hoch:** Liegt die Kante weniger als 1,1 m über der Figur (aus dem Sprung) bzw. 1,4 m (aus dem Stand), zieht sie sich gleich hoch; sonst hängt sie erst.
+- **Passanten:** Absprung nur 3,2 m/s (Scheitel 0,26 m). Klettern können in SA nur Begleiter der eigenen Gang, wenn das Skript es erlaubt; Fett und Muskel zählen nur beim Spieler.
+
+**Fallen und Landen (SA):**
+- Ab 5 m/s Fallgeschwindigkeit (etwa 0,6 m Fall) spielt die Fall-Bewegung.
+- War man schneller als 20 m/s (etwa 10 m Fall), fällt man um und liegt 0,7 s; sonst landet man auf den Füßen (beim Rennen mit Abrollen).
+- **Landen macht Lärm:** Andere Figuren hören es im Umkreis von 55 m (umfallen: 60 m; mit Sturmhaube 70/75 m). Das ist für Verfolgung und Verstecken wichtig.
+
+**Sturzschaden (Vice City, im Quelltext von GTA 3 als Variante enthalten; in SA noch nicht offengelegt):**
+- Schaden ab 12,5 m/s Aufprall (bei 20 m/s² etwa 3,9 m Fall). Darüber wächst er gleichmäßig mit der Aufprallgeschwindigkeit: etwa 10 m Fall → 22 von 100, 20 m → 47, 40 m → 82. Dazu Schaden bei seitlichem Aufprall über 16,5 m/s.
+- In GTA 3 selbst wächst der Schaden mit der vierten Potenz der Geschwindigkeit: bis 4 m fast nichts, 15 m etwa 22, 30 m etwa 84.
+
+**Figurwerte (SA-Originaldaten):**
+- Fett, Muskel und Ausdauer laufen von 0 bis 1000. Anzeige-Stufen beim Fett ab 250, 400, 600, 800, 950.
+- **Essen** (`shopping.dat`): klein, mittel, groß = 20, 40, 70 „Kalorien“; das gesunde Gericht gibt stattdessen 40 Gesundheit. Kalorien gehen in die Energie; fällt die Energie unter 0, schmilzt Fett (−23).
+- **Sport** (`ar_stats.dat`): Fett −15 und Muskel −15 je Abbau-Schritt, Abstände 150 s; Muskel +10 je Trainingseinheit; Sprint-, Rad- und Schwimm-Ausdauer wachsen mit der Zeit, in der man es tut (Takt 5–15 je Sekunde, Stufen alle 180–300 s).
+- Wie die Werte genau in die Kletter- und Sprungfaktoren umgerechnet werden, steht in nicht offengelegten Funktionen – **nicht gelesen**; wir setzen eigene Werte (Entwurf).
+
+**Für uns heute:** Unser Sprung hat 3,6 m/s bei Schwerkraft 11 m/s² → Scheitel 0,59 m (SA: 0,92 m bei doppelter Schwerkraft – schneller und knackiger). Das wird im Entwurf entschieden, nicht nebenbei geändert (F8).
