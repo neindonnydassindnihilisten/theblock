@@ -9630,6 +9630,53 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1512",
+   "zeit": "2026-11-14 15:12",
+   "system": "generator",
+   "wortlaut": "1. Einverstanden 2. Einverstanden 3. Ganz neu mit den neuen Infos und Erfahrungen, es wurde viel geflickt, diesmal machen wir von vorne rein alles so richtig wie möglich",
+   "bezug": "Drei Fragen der Übergabe: Höhe über dem Wasser; welche Straßen steigen; Straßennetz und Viertel von Karte 2 behalten oder ganz neu",
+   "vorab": {
+    "f1": "Daten: Karte 2 hoehe.npy 0–37,4 m (Median 13,3 m, 90 % unter 34,2 m), gemessen 15:09; block.json mit 35 Feldern, davon liest die Welt 19 (Wächter in welt_bau.py, gezählt 15:18). Karte 3 hat noch keine Daten.",
+    "f2": "Annahmen im Bauzettel A1–A5: ERDBAU-Weg der Welt nachgesehen (welt_bau.py), 3-m-Maßstab fest nachgesehen, Lage ostdeutscher Hafenstädte nicht geprüft (Schritt 1 mit Quellen), ‚kaum Erdbau‘ nicht gemessen (Schritt 2).",
+    "f3": "Ursache U1/U2/§5: Gefälle quer durch die Stadt und Höhe an zwei Orten. Karte 3 behebt beides am Grund: fast flach, Höhe nur im Generator, Welt liest.",
+    "f4": "Für den Bauzettel keine Messung nötig. Für Schritt 2: Ladetest, Sturzkarte, Maßvergleich, Welt gegen Karte je Feld, neu ‚Kante ohne Bauwerk‘ und ‚Tür ohne Stufe‘ (F39), Prüfsumme art/karte2.",
+    "f5": "Schritt 1: Planbild zur Entscheidung (Design). Ab Schritt 2: Spieldatei mit Sprungpunkten ‚Test: …‘.",
+    "f6": "Kleinster Schritt: Bauzettel jetzt, dann nur der Lageplan. Nicht angefasst: Karte 2, Generator stadtgen.py, Welt."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Karte 3: Höhen wie vorgeschlagen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel Karte 3 zum Okay, mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Schritt 1 jetzt"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

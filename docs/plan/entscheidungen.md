@@ -1252,3 +1252,10 @@ Wortlaut (13:59): „einvestanden mit allem. Wir generieren jetzt eine komplett 
 - **Neuer Chat** mit kurzer Übergabe: `docs/plan/uebergabe.md`.
 - **Weniger Ablauf:** kleine Schritte, nach jedem eine Spieldatei mit Sprungpunkten, kaum Papier.
 - **Danach:** Markierwerkzeug im Spiel, dann erste Spielmechanik.
+
+## 14.11.2026, 15:17 – Karte 3: Höhen wie vorgeschlagen, Straßennetz und Viertel ganz neu
+Wortlaut (15:12): „1. Einverstanden 2. Einverstanden 3. Ganz neu mit den neuen Infos und Erfahrungen, es wurde viel geflickt, diesmal machen wir von vorne rein alles so richtig wie möglich“
+- **Höhe:** Kai 2–3 m über dem Wasser, Stadt höchstens 8–10 m.
+- **Steigende Straßen:** nur Brückenrampen, Straßen über oder unter dem Bahndamm und ein bis zwei Straßen am sanften Hang, höchstens 6 %.
+- **Karte 3 ganz neu:** Straßennetz und Viertel werden neu entworfen, nicht von Karte 2 übernommen. Pflichtorte aus der Geschichte bleiben.
+- Bauzettel `bauzettel-karte3.md` (Entwurf 1) zum Okay: sechs Schritte, zuerst der Lageplan.
