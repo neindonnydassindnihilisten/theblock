@@ -174,6 +174,7 @@ Entscheidung des Projektinhabers: „Alles alte ist Erfahrung, auf die man sich 
 14. Fehlerliste, neu: **F32 – Brückenloch als behoben gemeldet, ohne das Loch zu messen (13.11., 22:52).** Gemeldet war ein Loch seitlich an den Brückenanfängen. Ich habe Widerlager gebaut und „fertig“ gesagt, gemessen aber nur Sturzkarte, Bauprüfung und Wege. Die Sturzkarte zählt Stürze in Wasser- und Uferfelder nicht. Das Loch (Graben bis 6 m tief zwischen Gehweg und Flügelmauer, an 7 von 12 Brückenenden) blieb, der Projektinhaber fand es um 23:15 wieder. Lehre: Zu jedem gemeldeten Fehler zuerst eine Messung genau dieser Wirkung schreiben (hier K7) und den Ausgangswert festhalten. „Behoben“ erst, wenn diese Messung 0 zeigt und das Bild der gemeldeten Stelle aus demselben Blickwinkel vorliegt.
 15. Fehlerliste, neu: **F33 – Marktplatz mit 1 m Stufe, gesehen und weggelegt (13.11., 21:00–23:30).** Meine Regel „Plätze eben“ legte Plätze am Hang waagerecht. An den Rändern entstanden Stufen bis 1 m: Marktplatz, Basketballplatz, Parkplatz. Die Sturzkarte zählte sie im Sammelposten F, P4 meldete „Marktplatz 1,8 m“. Ich habe beides auf die Befundliste gelegt, ohne die größte Stelle anzusehen. Der Projektinhaber fand es um 23:30. Lehre: siehe Nachtrag 23:39.
 16. Fehlerliste, neu: **F34 – Sprungpunkte umbenannt, Test nicht laufen lassen (13.11., 23:59).** Für das gruppierte Entwickler-Menü bekamen die Sonderbauten ihre Marke im Namen („Supermarkt Penner“). Der Test welt-lieferung2 sucht sie nach dem alten Namen und schlug fehl. Gesehen erst im Sammellauf am 14.11., 00:45. Lehre: Wer Namen oder Daten ändert, die ein Test liest, lässt diesen Test sofort laufen (grep nach dem Namen in test/).
+17. Fehlerliste, neu: **F35 – Häuser am Hang gebaut, ohne die Grundannahme zu messen (14.11., 00:55).** Ich nahm an, die Felder eines Hauses decken sich mit seinen Wänden. Sie sind größer. Das Abgraben machte Gräben zwischen Wand und Feldgrenze (Sturzkarte E 154 → 350) und wurde zurückgenommen. Fünf Minuten Messen vorher hätten es gezeigt. Lehre: siehe Nachtrag 01:36, Punkt 1.
 
 ## Nachtrag 13.11.2026, 11:55 – Ideen-Durchgang vor Gamedesign
 
@@ -234,4 +235,16 @@ Frage des Projektinhabers: „Was lernen wir noch draus?“
 Wunsch des Projektinhabers: „Das Devmenü ist super unübersichtlich, pack bitte alles in Kategorien und pack die neuen Tests, die ich durchführen soll, immer in eine einzelne Kategorie ganz oben.“
 - Die Sprungpunkte stehen in Gruppen: Neu zum Testen, Offene Befunde, Brücken und Wasser, Plätze und Hang, Läden, Gebäude, Sonderbauten, Hochbahn und Durchfahrten, Start und Viertel. Nur „Neu zum Testen“ ist beim Öffnen aufgeklappt.
 - **Bei jeder Lieferung** setze ich `NEU_TESTS` in `tools/welt_bau.py` neu, mit den Sprungpunkten, die der Projektinhaber jetzt ansehen soll. Sie stehen nur in dieser Gruppe. Bei der nächsten Lieferung wandern sie in ihre Sachgruppe zurück. Die Antwort nennt dieselben Namen.
+
+## Nachtrag 14.11.2026, 01:36 – Was wir aus Bauzettel A lernen (F34, F35)
+Frage des Projektinhabers: „Was lernen wir aus den Fehlern?“
+1. **Erst die Annahme messen, dann den Eingriff bauen.** Jeder Punkt eines Bauzettels nennt seine Grundannahme, zum Beispiel „Hausfeld = Haus“. Ein kurzer Blick auf die Daten bestätigt sie vor dem Bau (F35).
+2. **Vor dem Entfernen messen, was das Teil geschützt hat.** Die Mauern an Brückenenden hielten Sturzstellen ab. Ohne sie kamen 7 kleine Stufen an Brückenecken dazu. Die Sturzkarte läuft deshalb einmal mit und einmal ohne das Teil, bevor es geht.
+3. **Wer Namen oder Daten ändert, die ein Test liest, lässt diesen Test sofort laufen** (F34).
+4. **Was nicht klappt, sofort sagen, nicht erst am Ende.** Ein Punkt, der scheitert oder zurückgestellt wird, geht gleich als kurze Nachricht an den Projektinhaber.
+5. **Berichte beginnen mit dem Ergebnis in Zahlen,** zum Beispiel „7 von 9 Punkten gebaut, 1 halb, 1 nicht“, danach das Offene. Eine lange Liste „nicht geschafft“ ohne diese Zeile wirkt wie ein Scheitern (Missverständnis 01:20).
+6. **Was sich bewährt hat und bleibt:**
+   - Ausgangswerte vor dem Bau.
+   - Bauen in eine eigene Datei (`AUS=…`), während der Sammellauf die alte prüft.
+   - Ursache statt Symptom: Ein Höhenprofil am Ring Ost zeigte die Dezimeter-Rundung als echten Grund für den Buckel.
 
