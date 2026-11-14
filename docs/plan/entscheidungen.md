@@ -1116,3 +1116,9 @@ Wortlaut (01:52): „1. Ja, H3 soll gelten. 2. Ja 3. eigene Bewegunsregel neu en
 - **Stufengrenze:** Die Bewegungsregel wird neu entworfen, als eigenes System „bewegung“ mit Bauzettel zum Okay. Vorher wird die Kollision und Bewegung der Figur im Quelltext (GTA 3, San Andreas) im Wortlaut gelesen. Die Werte werden in den Originaldaten nachgesehen (nur lesen).
 - **Treppen und Ballfänge** kommen in Bauzettel B.
 - **Studien:** re3-, gta2-Studie und Vorbilder stehen jetzt in den Leselisten von „ufer“, „bewegung“ und „generator“. Der Startbefehl zeigt die Studien, die offenen R-Prinzipien des Systems und die Orte der GTA-Daten. Neue Register-Einträge: Q-BW1–6 und Q-GB1–7.
+
+## 14.11.2026, 02:14 – Klettern: drei Entscheidungen
+Wortlaut (02:14): „1. Wir klettern überall, wo man in echt auch klettern könnte. 2. Figurwerte wie San Andreas, dazu überlegen wir uns noch was cooles später. 3. Erstmal nicht“
+- **Kletterbar ist, was man in echt auch klettern könnte.** Maßstab ist die Wirklichkeit, nicht die Sperrliste von San Andreas: also auch Laternen, Regenrinnen, Zäune, Container, Autos; nicht Glas und glatte hohe Wände ohne Halt. Die Tabelle der Untergründe kommt mit dem Entwurf zum Okay.
+- **Grenze über Figurwerte wie San Andreas** (keine Ausdauer-Leiste). Eine eigene Idee dazu kommt später.
+- **Kein Wegweiser**, erstmal.

@@ -1461,7 +1461,7 @@
   {
    "id": "Q-KL2",
    "quelle": "GTA SA surfinfo.dat (Originaldaten, nur gelesen)",
-   "inhalt": "179 Untergründe, 13 nicht kletterbar; Steilhang ohne Hochrennen; nicht sprinten",
+   "inhalt": "179 Untergründe, 13 nicht kletterbar; Steilhang ohne Hochrennen; nicht sprinten – entschieden 02:14: kletterbar ist, was man in echt klettern könnte (auch Laternen, Regenrinnen; Glas und glatte Flächen nicht)",
    "wohin": "docs/plan/kletter-studie.md",
    "systeme": [
     "bewegung"
@@ -1493,22 +1493,22 @@
   {
    "id": "Q-KL5",
    "quelle": "Breath of the Wild (Zelda Wiki, Zelda Dungeon)",
-   "inhalt": "Ausdauer als Grenze, Fluss ohne Stopp",
+   "inhalt": "Ausdauer als Grenze, Fluss ohne Stopp – entschieden 02:14: keine Ausdauer, Figurwerte wie San Andreas",
    "wohin": "docs/plan/kletter-studie.md",
    "systeme": [
     "bewegung"
    ],
-   "status": "offen"
+   "status": "verworfen"
   },
   {
    "id": "Q-KL6",
    "quelle": "Mirror's Edge Catalyst (EA)",
-   "inhalt": "Wegweiser in drei Stufen, Wege aus Testläufen",
+   "inhalt": "Wegweiser in drei Stufen, Wege aus Testläufen – entschieden 02:14: erstmal nicht",
    "wohin": "docs/plan/kletter-studie.md",
    "systeme": [
     "bewegung"
    ],
-   "status": "offen"
+   "status": "verworfen"
   },
   {
    "id": "Q-KL7",

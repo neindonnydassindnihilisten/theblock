@@ -8578,6 +8578,28 @@
     }
    ],
    "hinweis": "Frage und Recherche, kein Bauschritt. Startbefehl „bewegung“ lief um 02:02; der Quellen-Check „bewegung“ besteht erst mit dem Entwurf docs/plan/bewegung.md und dem Abgleich der Leseliste – vorher wird an der Bewegung nichts gebaut."
+  },
+  {
+   "id": "2026-11-14-0214",
+   "zeit": "2026-11-14 02:14",
+   "wortlaut": "1. Wir klettern überall, wo man in echt auch klettern könnte. 2. Figurwerte wie San Andreas, dazu überlegen wir uns noch was cooles später. 3. Erstmal nicht",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Drei Kletter-Entscheidungen festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "wo man in echt auch klettern könnte",
+        "Figurwerte wie San Andreas"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
