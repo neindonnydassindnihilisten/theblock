@@ -10410,12 +10410,88 @@
     {
      "nr": 7,
      "text": "Projektinhaber testet im Spiel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schritt 3 ist abgenommen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-2203",
+   "zeit": "2026-11-14 22:03",
+   "system": "generator",
+   "wortlaut": "Bild 1: graue Linien am Markt … Bild 2: Diese Kreuzung ist nicht richtig … 1. Ja 2. Vorschläge passen. 3. Auf gehts. · Schritt 4 und 5 gleichzeitig machen?",
+   "bezug": "Abnahme Schritt 3, gemeldeter Fehler (Linien), Frage zu Kreuzungen, Bauzettel Schritte 4+5",
+   "vorab": {
+    "f1": "Daten: karte.json Fußgängerzonen (sw 3,5 m), welt_boden._abstand_band (Gehwegkante = w/2 + sw); Knoten des ganzen Netzes.",
+    "f2": "Annahme: die Linien sind die zu schmal gezeichneten Zonen – geprüft am Bild nach der Korrektur.",
+    "f3": "Stelle im Weltbau (negative Fahrbahnbreite nicht ausgeglichen); Kreuzungen: Lücke im Prüfer wie F41.",
+    "f4": "Bild von oben am Markt vorher/nachher; Kreuzungen: pruef_netz über alle Knoten (S4 1, S3 9).",
+    "f5": "Bild von oben am Markt (Höhe 160 m) nach der Korrektur: die beiden Gassen südlich des Markts sind als Pflaster in voller Breite zu sehen; der Projektinhaber sieht es mit der nächsten Spieldatei.",
+    "f6": "Nur die Zeichnung der Zonen geändert; Kreuzungen und Schritte 4/5 erst nach Okay."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Schritt 3 ist abgenommen",
+        "Schritte 4 und 5 zusammen planen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Graue Linien am Markt beheben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "gleicht die negative Fahrbahnbreite aus"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel Schritte 4 und 5 zum Okay, mit Kreuzungen als Lieferung 0",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-schritt4-5.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Lieferung 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Unlogische Kreuzungen beheben",
      "status": "offen",
-     "fehlt": "Spieldatei geliefert, Blick im Spiel steht aus.",
+     "fehlt": "Zehn Stellen gemessen; gebaut wird nach dem Okay zum Bauzettel (Lieferung 0).",
      "pruefung": [
       {
        "art": "blick",
-       "was": "Markt, Wall, Teich, Karte M, Soll-Texte"
+       "was": "Okay zum Bauzettel"
       }
      ]
     }

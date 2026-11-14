@@ -53,7 +53,7 @@ def _verl(p, l):
         dx, dy = p[i0][0] - p[i1][0], p[i0][1] - p[i1][1]; d = math.hypot(dx, dy) or 1; p[i0] = [p[i0][0] + dx / d * l, p[i0][1] + dy / d * l]
     return p
 # Fußgängerzone: nur Pflaster (Gehweg-Band), keine Fahrbahnkante – sonst malt der Shader dort einen Bordstein auf die Mittelachse (zweiter Prüfer, Runde 3)
-_kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if s['kl'] == 'fuss' else s['w'] / M), s['sw'] / M) for s in K['strassen']]
+_kanten = [([(x / M, y / M) for x, y in (_verl(s['p'], 2.0) if s['kl'] == 'fuss' else s['p'])], (-2.0 if s['kl'] == 'fuss' else s['w'] / M), s['sw'] / M + (1.0 if s['kl'] == 'fuss' else 0)) for s in K['strassen']]     # + 1 Feld: gleicht die negative Fahrbahnbreite aus, sonst ist das Pflaster 3 m zu schmal je Seite (Bild 22:03: Gassen nur als dünne Linie)
 _kanten += [([(wk['x'] / M, wk['y'] / M), (wk['x'] / M + 1e-3, wk['y'] / M)], 2 * wk['r'] / M, wk['sw'] / M) for wk in K.get('wendekreise', [])]     # Wendekreise: runde Fahrbahn mit Gehweg
 _R, _G = WB._abstand_band(_kanten, W, H)
 # Felder unter Straßen und Wegen: außerhalb der gezeichneten Bänder zeigen sie die Fläche daneben (Grün, Hof, Bauland) – nicht mehr „Platz“ in Feldstufen

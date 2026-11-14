@@ -1316,3 +1316,12 @@ Wortlaut (20:59): „1. Ja, eine Beschreibung wie es aussehen sollte wäre teilw
 - **Soll-Text an jedem Sprungpunkt:** was man dort sehen soll und was noch fehlt (mit Schritt), dazu eine Farblegende. Und eine Tabelle „Was du jetzt beurteilen kannst“ in Übergabe und Bauzettel.
 - **Sonderflächen probieren:** Großblöcke als Vorschlag ausweisen (Kirche, Schule, Krankenhaus, Kaserne); belegt werden sie in Schritt 5.
 - **Kein Hochladen**, erst mit mehr Fortschritt.
+
+## 14.11.2026, 22:05 – Schritt 3 abgenommen; Sonderflächen passen; Schritte 4 und 5 zusammen
+Wortlaut (22:03, gekürzt): „Bild 1: … zwei graue linien bis zu den Straßen. Das ist glaube ich nicht gewollt. Bild 2: Diese Kreuzung ist nicht richtig, unrealistisch … Ich würde als Lösung einfach einen Kreisverkehr vorschlagen … 1. Ja 2. Vorschläge passen. 3. Auf gehts.“
+Wortlaut (22:04): „Kannst du von ‚den sechs Schritten von Karte 3‘ Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“
+- **Schritt 3 ist abgenommen** (Markt als Fußgängerzone ergibt Sinn). **Die sechs Sonderflächen passen** (Kirche mit Kirchhof, Schule, Hospital; Kaserne; Krankenhaus, Schule mit Sportplatz).
+- **Graue Linien am Markt:** behoben. Die Fußgängerzonen der Gassen waren nur 0,5 m breit gezeichnet (Rechenfehler in der Breite), jetzt volle Breite.
+- **Kreuzung (700, 1105):** fünf Arme, stammt aus dem Lageplan. Messung über alle Knoten: zehn Stellen (eine mit fünf Armen, neun mit schiefem Winkel). Der Prüfer sah bisher nur Knoten mit neuen Straßen (gleiche Art Lücke wie F41). Kommt als Lieferung 0 vor den Häusern; Vorschlag des Projektinhabers: Kreisverkehr.
+- **Schritte 4 und 5 zusammen planen, in vier Lieferungen bauen:** `bauzettel-karte3-schritt4-5.md`, zum Okay.
+- **Tests auf dem Rechner des Projektinhabers:** nachgesehen, nicht ausprobiert – die Shell dort ist eine Linux-VM ohne Zugriff auf Programme, der Browser dort öffnet nur Adressen im Netz; beides hilft für die Bildtests nicht, ohne etwas online zu stellen oder zu installieren (Regeln 11, 13).

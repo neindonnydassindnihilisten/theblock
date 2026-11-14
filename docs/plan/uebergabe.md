@@ -25,8 +25,9 @@
 |---|---|
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
 | 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
-| 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), wartet auf den Test und auf die Entscheidung zu fünf Großblöcken (K5b)**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
-| 4–6 | offen |
+| 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), abgenommen 22:03**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
+| 4 + 5 zusammen | Bauzettel `bauzettel-karte3-schritt4-5.md` zum Okay (22:05): Lieferung 0 Kreuzungen, A Flächenplan, B Häuser, C Einrichtung |
+| 6 | offen |
 
 ## Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)
 Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig ist, was später kommt und in welchem Schritt – damit „kommt noch“ und „Fehler“ nicht verwechselt werden. Jeder Sprungpunkt zeigt dazu im Spiel einen Soll-Text („Soll“ / „Noch nicht da“) und die Farblegende; **M** öffnet die Karte.
