@@ -1212,3 +1212,8 @@ Wortlaut (11:04): „Was das: https://www.skillsdirectory.com/skills/eriknomitch
 Wortlaut: „Sollen wir nicht die ganze höhensache nochmal überdenken? Die Straßen mit Steigung funktionieren gut und sehen gut aus … Wir müssen einfach irgendwo was falsch designed haben von vorne rein“
 - `ursachen.md` Abschnitt 5: Der Generator formt das Gelände nur für das Straßen-Gerüst (12.11.); Nebenstraßen, Häuser, Höfe, Plätze werden auf rohes Gelände gelegt, nie dafür geformt (Höfe mit über 10 % an 4.704 Nachbarstellen). Die Welt holt den Erdbau in sechs Schichten nach – dort die Fehler.
 - Einschätzung Claude: Topografie behalten; im Generator einen Schritt „Gelände nach Nutzung formen“ (mit Grundstücken), die Welt liest nur. Flach wäre Symptombehandlung. Nicht entschieden.
+
+## 14.11.2026, 11:17 – Generator neu bauen, Topografie bleibt
+Wortlaut (11:16): „Ja, lass den Generator neubauen mit neuen Erfahrungen, worauf könnten wir noch achten?“
+- **Entschieden:** Topografie bleibt; der Generator wird mit den Erfahrungen neu gebaut, mit dem Schritt „Gelände nach Nutzung formen“ (Erdbau) und Grundstücken. Die Welt liest nur noch. Ersetzt die Variante „flach“ (Bauzettel „Flaches Gelände“ und Schritt 1 des Zettels „zwei Schichten“ entfallen).
+- Liste „worauf achten“ und offene Fragen in der Antwort; Bauzettel folgt, mit zweitem Prüfer.

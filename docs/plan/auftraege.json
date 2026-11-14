@@ -9364,6 +9364,61 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1116",
+   "zeit": "2026-11-14 11:16",
+   "wortlaut": "Ja, lass den Generator neubauen mit neuen Erfahrungen, worauf könnten wir noch achten?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festhalten (Topografie bleibt, Generator neu mit Erdbau); Liste, worauf beim Neubau zu achten ist; offene Fragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Generator neu bauen"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-14-1119",
+   "zeit": "2026-11-14 11:19",
+   "system": "generator",
+   "wortlaut": "Weiter",
+   "bezug": "11:18: Bauzettel für den neuen Generator schreiben, zweiter Prüfer sieht ihn durch (Entscheidung 11:16: Generator neu, Topografie bleibt)",
+   "vorab": {
+    "f1": "Gemessen 11:20: 1.234 echte Häuser (ohne 48 Damm-Stücke, 3 Kräne, 2 Tanks, Tankdach); 88 % haben den Eingang bis 6 m an Gehweg oder Straße; Spanne der Fußböden je Block im Median 1,0 m, 90 % unter 3,7 m, 18 von 136 Blöcken über 3 m (max 15,4 m); 430 Häuser mit 0,6–3 m Hang. Generator-Gelände: Höfe an 4.704 Nachbarstellen steiler als 10 %; Straßenmitte passt (Median 1–2 cm). Karte gibt Gelände nur alle 12 m aus (Z. 1636).",
+    "f2": "Annahmen: (a) Erdbau ohne Häuser zu verschieben möglich – 118 von 136 Blöcken haben unter 3 m Fußboden-Spanne, also höchstens eine Stufe; die 18 übrigen brauchen Mauern an Grundstücksgrenzen – Bild prüfen. (b) Grundstücke entlang der Straßenfront ableitbar – 88 % Eingang an der Straße; Hinterhäuser (17) und Häuser ohne Straßenzugang brauchen eine Regel. (c) Bewährte Teile (Gerüst, Nebennetz, Läden, Sonderbauten) lassen sich unverändert behalten – nicht geprüft: Kartenvergleich. (d) Volle Auflösung (768² Höhen) passt in die Spieldatei – Größe vor dem Bau messen.",
+    "f3": "Ursache, nicht Stelle: Der Generator formt das Gelände nie nach der Nutzung (ursachen.md 5); die Welt holt es in sechs Schichten nach (U2); Nähte Bauwerk–Boden (U3). Der neue Generator macht den Erdbau einmal, an einem Ort; die Welt liest nur.",
+    "f4": "Werkzeuge vor dem Bau: Generator-eigene Prüfung (Gefälle je Fläche, Stufen nur an Grenzen, Erreichbarkeit jeder Tür und jedes Grundstücks, Bauwerk an jeder Stufe über 0,6 m); Kartenvergleich mit Lage statt Länge; K1 über Wasser; Sturzkarte, Wege, Maßvergleich, Autoläufe. Ausgangswerte: Sturzkarte A 1, B 19, C 7, E 31, F 278, G 49, I 7 Stellen; Hof-Gefälle über 10 % an 4.704 Nachbarstellen.",
+    "f5": "Probe an drei Stellen, wo die Fehler waren (Hafen am Wasser, Ostkreuz-Höfe, Kanalhang), dazu Meile, Bahnhof, Platte: je Bild aus Sicht der Figur, vorher und nachher, beschriftet; der Projektinhaber sieht sie vor der Übernahme.",
+    "f6": "Kleinster Schritt: neuer Generator in eigener Datei, schreibt in einen Probe-Ordner; Arbeitskarte und Welt bleiben unberührt bis zum Okay. Nicht angefasst: Lage, Viertel, Gerüst, Läden, Sonderbauten, Ladenfronten, Entwickler-Menü, Bewegungsregel."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel neuer Generator mit Quellen, Annahmen, Bericht des zweiten Prüfers, zum Okay",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-generator-neu.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer",
+        "Unabhängiger Agent, Bericht"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
