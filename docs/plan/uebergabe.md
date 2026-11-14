@@ -19,6 +19,11 @@ Zwei Tage Arbeit an der Höhe der Karte haben die Welt nicht besser gemacht, son
 6. Uhrzeiten nur mit `date` (F25). Auftrag in `auftraege.json`, `abnahme.py` am Ende.
 7. Unverändert: Privatsphäre, nichts geht online, Design, Sprüche und Namen immer fragen, vor jedem fal-Bild fragen, fremde Daten nur lesen (CLAUDE.md 2, 10–13).
 
+## Wo das Projekt liegt
+- **GitHub, privat:** `neindonnydassindnihilisten/theblock`, Zweig `claude/stand-vor-reset` (hochgeladen 14.11., 96 Commits). Der neue Chat bindet das Repository ein und klont es nach `/home/claude/theblock`.
+- **Stand vor dem Reset:** Commit `678e6cd` (die Marke `vor-reset-14-11` gibt es nur in der alten Sitzung).
+- **Hochladen geht nur auf Zweige `claude/…`.** Der direkte Upload auf `main` wurde mit HTTP 403 abgelehnt.
+
 ## Was es gibt
 - **Generator** `tools/stadtgen.py` (Karte 2, 768 × 768 Felder zu 3 m); das Rohgelände kommt aus `tools/karte2_stufe1.py` → `art/karte2/hoehe.npy`. Dort setzt die neue, flache Karte an.
 - **Welt** `tools/welt_bau.py` → `dist/der-block-welt.html`. Ohne `ERDBAU` unverändert wie vor dem 14.11.
