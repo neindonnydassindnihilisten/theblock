@@ -9240,6 +9240,27 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1045",
+   "zeit": "2026-11-14 10:45",
+   "wortlaut": "Ich bin langsam einfach etwas ernüchtert davon, dass ich mich mittlerweile drauf verlassen kann dass du bei fast jeder Aufgabe nicht gründlich arbeitest und Dinge überspringst. Fast jedes Mal wenn ich nachgehen ob was komisch ist, sagst du :“oh, ja. Da hast du recht, da hab ich wieder nur geschätzt oder nur vermutet, nicht richtig gelesen“, obwohl wir uns die ganzen failsafes,  Checks und Regeln aufgebaut haben..",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ehrliche Antwort, warum die Regeln nicht greifen, und Vorschlag, was strukturell hilft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Regeln greifen nicht"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

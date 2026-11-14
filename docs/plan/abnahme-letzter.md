@@ -1,12 +1,12 @@
-# Abnahme-Bericht 2026-11-14-1036 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1045 (14.11.2026)
 
-Auftrag im Wortlaut: „Ich dachte auch, die Karte verfügt über Daten, die zeigen worauf sie besteht. Bräuchten wir nicht einfach einen zweiten Generator der auf die erste Schicht der map details generiert sowie Zäune und alles andere? · 10:38: Wenn du jetzt alles machen könntest um sauber weiterzuarbeiten, was würdest du tun? Sollten wir wieder ein paar Schritte zurück gehen?"
+Auftrag im Wortlaut: „Ich bin langsam einfach etwas ernüchtert davon, dass ich mich mittlerweile drauf verlassen kann dass du bei fast jeder Aufgabe nicht gründlich arbeitest und Dinge überspringst. Fast jedes Mal wenn ich nachgehen ob was komisch ist, sagst du :“oh, ja. Da hast du recht, da hab ich wieder nur geschätzt oder nur vermutet, nicht richtig gelesen“, obwohl wir uns die ganzen failsafes,  Checks und Regeln aufgebaut haben.."
 
 **1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Fragen beantworten: zweiter Generator; was ich für sauberes Weiterarbeiten tun würde; Schritte zurück | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Ehrliche Antwort, warum die Regeln nicht greifen, und Vorschlag, was strukturell hilft | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +19,6 @@ Auftrag im Wortlaut: „Ich dachte auch, die Karte verfügt über Daten, die zei
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1036 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1045 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
