@@ -1187,3 +1187,8 @@ Wortlaut (10:17): „Zurück · B · Vielleicht hätte auch einfach alles in den
 - **Rückbau:** Karte Byte-gleich mit dem Stand vor B1; Welt ohne Ebenen. Behalten: Ausgleich der Kreuzungen (G 1.091 → 166 Schritte), Testweg beachtet Bruchkanten, Stützen der Hochbahn sitzen auf dem tiefsten Boden. `tools/karte_ebenen.py` bleibt als Werkzeug liegen, wird nicht benutzt.
 - **Variante B:** flach mit einer echten Kante (Hang zur Platte). Bauzettel `bauzettel-gelaende-flach.md` zum Okay, mit Probe vor dem Umbau.
 - Zum Satz „alles in den Generator“: B1 lag schon im Generator und ging trotzdem schief – der Ort war richtig, die Regel falsch (F37).
+
+## 14.11.2026, 10:36 – Ursachenanalyse (Auftrag 10:35)
+Wortlaut: „Wir sollten erst mögliche Fehler beseitigen und rausfinden was das Problem ist“
+- `ursachen.md`: 69 bis 100 % der Fundstellen liegen auf den 30 % der Stadt mit über 4 % Gefälle (U1). Die Höhe wird an zwei Orten gemacht, die Welt korrigiert in sechs Schichten (U2). Nähte Bauwerk–Boden (U3). Arbeitsweise (U4).
+- Vorschlag: B, E, F, G jetzt nicht beheben; Türrichtung, Wartehäuschen, geschlossene Höfe im Generator; danach flaches Gelände als Probe; danach die Höhen der Welt in den Generator und die Schichten entfernen.

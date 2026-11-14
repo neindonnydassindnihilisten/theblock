@@ -9196,6 +9196,29 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1035",
+   "zeit": "2026-11-14 10:35",
+   "wortlaut": "Wir sollten erst mögliche Fehler beseitigen und rausfinden was das Problem ist",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursachenanalyse: alle Befunde seit Karte 2 nach Ursache ordnen, mit Daten; was flaches Gelände löst und was nicht; was vor der Probe zu beheben ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ursachen.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Ursache"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

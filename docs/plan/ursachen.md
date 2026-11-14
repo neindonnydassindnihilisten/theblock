@@ -1,0 +1,106 @@
+# THE BLOCK – Woher die Fehler kommen (Ursachenanalyse, 14.11.2026, 10:44)
+
+Auftrag 10:35: „Wir sollten erst mögliche Fehler beseitigen und rausfinden was das Problem ist“.
+Grundlage: Fehlerliste F1 bis F37, alle Meldungen des Projektinhabers seit dem 13.11. (Entscheidungsliste), Sturzkarte der heutigen Welt, Messung des Gefälles an jeder Fundstelle.
+
+## 1. Die Messung
+
+Für jede Fundstelle der Sturzkarte (heutige Welt, nach dem Rückbau) habe ich gemessen:
+- **Gefälle:** wie steil das Gelände des Generators dort ist (geglättet)
+- **Nähe zu Wasser:** ob die Stelle bis 18 m an Wasser oder an einer Brücke liegt
+
+| Befund | Stellen | Gefälle dort (Median) | am Hang (über 4 %) | an Wasser oder Brücke |
+|---|---|---|---|---|
+| A Sturz über 1 m | 1 | 11 % | 100 % | 0 % |
+| B Stufe auf der Straße | 19 | 8 % | 89 % | 31 % |
+| C Brückenplatte endet auf der Straße | 7 | 7,5 % | 71 % | 100 % |
+| E Hang zu steil | 31 | 8 % | 100 % | 80 % |
+| F Stufe auf Hof oder Platz | 278 | 7,4 % | 75 % | 18 % |
+| G Buckel auf der Straße | 49 | 5,6 % | 69 % | 34 % |
+| I steile Uferkante | 7 | 7,7 % | 100 % | 100 % |
+
+**Zum Vergleich: die ganze Stadt.** Gefälle im Median 1,7 %. Nur **30 %** der Fläche sind steiler als 4 %. Auf diesen 30 % liegen **69 bis 100 %** der Fundstellen.
+
+## 2. Die Ursachen
+
+### U1 – Gefälle quer durch die ganze Stadt (Gelände)
+Die Stadt steigt von 1 m am Strom auf 37 m auf der Platte. Kanal und Wallgraben liegen in Tälern von 174 m Breite. Dazu kommen Buckel mit 1,6 m Hub. Jede Fläche, die eben sein muss (Straße quer, Kreuzung, Platz, Sportplatz, Hof, Hausgrund, Brückenende), stößt dort an schiefes Gelände.
+
+**Dazu gehören:**
+- die stürzende Ringstraße
+- treppenförmige Steigungen
+- der Buckel am Ring Ost
+- die Stufe am Marktplatz (F33)
+- die Hof-Stufen (F)
+- die Hanghäuser (F35)
+- die Ebenen (F37)
+- die Buckel an Kreuzungen (G)
+- die steilen Böschungen (E)
+
+Die Messung in Abschnitt 1 bestätigt das.
+
+### U2 – Die Höhe wird an zwei Orten gemacht
+- **Der Generator** (`gelaende.py`) rechnet ein grobes Gelände. Jede Straße bekommt ihr eigenes Höhenprofil, unabhängig von den Straßen, die sie kreuzt.
+- **Die Welt korrigiert danach in sechs Schichten** (`welt_gelaende.py`): Straßenband, Kreuzungen, Plätze, Wasserspiegel, Wasser unter Brücken, Höfe. Dazu kommen Hinterfüllung, Bruchkanten und Brückenenden (`welt_bau.py`).
+- **Jede Schicht ist eine Antwort auf eine Meldung.** Jede erzeugt an ihrem Rand eine neue Naht, die die nächste Meldung wird.
+  - Beispiel Plätze: eben gemacht, dann Stufe am Rand (F33), dann schiefe Ebene.
+  - Beispiel Höfe: dann die Ebenen, dann F37.
+
+Der Generator weiß von all dem nichts. Eine neue Karte hebt die Korrekturen nicht auf, sie stapeln sich weiter.
+
+### U3 – Nähte zwischen Bauwerk und Boden
+Brückenplatte, Kaimauer und Bahndamm haben eigene Höhen. Der Boden daneben hat ein Raster von 3 m und kennt keine senkrechte Kante.
+
+**Dazu gehören:**
+- der Streifen Uferboden auf der Kanalbrücke
+- das Loch am Brückenanfang (F32)
+- die unsichtbare Wand
+- die Ufer-Schräge statt Kaimauer
+- C und I
+
+Flaches Gelände macht diese Fälle seltener, beseitigt sie aber nicht. Brücken und Kai bleiben.
+
+### U4 – Wie ich gearbeitet habe
+- **Messwerkzeug nach dem Fehler (F27, F30):** Ich habe erst gebaut und danach gemessen.
+- **Behoben gemeldet, ohne zu messen (F32).**
+- **Gesehen und weggelegt (F33).**
+- **Grundannahme nicht gemessen (F35, F36, F37).**
+- **Bildrunde ausgelassen (F37).**
+- **Zahlen ohne Bild als Abnahme genommen (F37).**
+
+Dazu ein Muster, das in keinem einzelnen Fehler steht: **Jede Meldung habe ich an der Stelle behoben, statt zu fragen, warum es dort passiert.** So entstanden die sechs Schichten aus U2.
+
+## 3. Was hilft wogegen
+
+| Ursache | Was hilft | Was nicht hilft |
+|---|---|---|
+| U1 Gefälle | flaches Gelände mit einer Kante (Bauzettel „Flaches Gelände“) | weitere Korrekturen in der Welt |
+| U2 zwei Orte | **Die endgültige Höhe jeder Fläche rechnet der Generator:** Kreuzungen, Plätze, Höfe, Wasserspiegel, Ufer, Brückenenden. Die Welt liest nur noch. Danach die Schichten in der Welt entfernen, eine nach der anderen, jede gemessen | eine siebte Schicht |
+| U3 Nähte | Im Generator ein Bauwerk je Naht mit fester Höhe auf beiden Seiten: Widerlager am Brückenende, Kaimauer am Ufer. Im Boden die Bruchkante, die es schon gibt | breitere Flügelmauern, Hinterfüllung |
+| U4 Arbeitsweise | Regeln seit F37 und 10:10: Annahmen prüfen, Stufen nur an Grenzen, Bildrunde vor jeder Lieferung, Bilder aus Sicht der Figur mit vorher/nachher, Probe vor dem Umbau. Neu: **bei jeder Meldung zuerst die Ursache und ob es dieselbe ist wie bei einer früheren** | – |
+
+## 4. Was jetzt zu beheben ist und was nicht
+
+- **Jetzt nicht beheben:** B, E, F und G. Sie liegen zu 69 bis 100 % am Hang. Mit flachem Gelände fallen die meisten weg. Sie jetzt zu beheben hieße, eine siebte Schicht zu bauen.
+- **Unabhängig vom Gelände, im Generator zu beheben:**
+  - Türrichtung an 7 Läden
+  - Wartehäuschen auf der Fahrbahn (1 Körper, W3)
+  - die 3 geschlossenen Höfe ohne Zugang (W2)
+
+  Sie bleiben auch mit flachem Gelände, und eine neue Karte nimmt die Korrektur mit.
+- **Brückenenden (C) und Uferkanten (I):** erst nach dem flachen Gelände neu messen. Sie liegen heute auch am Hang (71 % und 100 %).
+
+## Quellen
+| Quelle | Was übernommen |
+|---|---|
+| Fehlerliste F1 bis F37 (`arbeitsregeln.md` 8) | U4 |
+| Entscheidungsliste 13.11. und 14.11. (Meldungen und Ursachen) | U1, U3, Beispiele |
+| Sturzkarte (`pruef_sturz.py`), heutige Welt | Abschnitt 1 |
+| Gelände des Generators (`block.json` Feld „gelaende“, geglättet) | Gefälle je Fundstelle |
+| `welt_gelaende.py`, `welt_bau.py` (Abschnitte mit Datum) | U2: die Schichten |
+| re3-Studie Teil D, R1 | „Höhe ist überall eine echte Zahl“: eine Quelle für die Höhe |
+
+## Annahmen
+- **A1:** „Am Hang“ heißt hier mehr als 4 % Gefälle des geglätteten Generator-Geländes in einem Umkreis von etwa 12 m. Ein anderer Schwellwert verschiebt die Anteile, nicht das Bild. 3 % und 6 % habe ich **nicht nachgerechnet**.
+- **A2:** Die Sturzkarte listet die Stellen mit den meisten Schritten. A, C und I sind vollständig, die übrigen Zeilen nicht unbedingt. Die Anteile gelten für die gelisteten Stellen.
+- **A3:** Dass flaches Gelände B, E, F und G großteils beseitigt, ist ein Schluss aus der Messung, kein Ergebnis. Erst die Probe zeigt es.
