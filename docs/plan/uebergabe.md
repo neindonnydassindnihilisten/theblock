@@ -23,8 +23,9 @@
 | Schritt | Stand |
 |---|---|
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
-| 2 Generator, Grundstufe: Gelände, Wasser, Kai, Bahn, Hauptstraßen, Brücken, erste Spieldatei | **als Nächstes**, kurzer Bauzettel zum Okay |
-| 3–6 | offen |
+| 2 Generator, Grundstufe | **gebaut 14.11., 17:41, wartet auf den Test des Projektinhabers**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
+| 3 Nebenstraßen und Blöcke | als Nächstes, kurzer Bauzettel zum Okay |
+| 4–6 | offen |
 
 ## Ablauf (schlank)
 1. Kurzer Bauzettel (eine halbe Seite: was, woran fertig) → Okay → bauen.

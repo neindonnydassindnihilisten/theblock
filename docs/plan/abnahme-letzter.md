@@ -1,14 +1,16 @@
-# Abnahme-Bericht 2026-11-14-1614 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1708 (14.11.2026)
 
-Auftrag im Wortlaut: „1. Passt so, hauptsache wir haben mal eine Version. 2. Straßenbahn ist gut, mach die Korbfreunde unter die Eisenbahnbrücke 3. ist ok 4. nein, einfach dokumentieren damit später hochladen möglich ist"
+Auftrag im Wortlaut: „weiter gehts"
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Antworten festhalten | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
-| 2 | Korbfreunde unter die Eisenbahnbrücke, Straßenbahn statt Hochbahn | ✔ erfüllt | Selbstprüfung: ohne Fehler; art/karte3/lage.json vorhanden und belegt |
-| 3 | Hochladen dokumentieren, nicht hochladen | ✔ erfüllt | docs/plan/uebergabe.md vorhanden und belegt |
+| 1 | Prüfung vor dem Bau, mit Gegenprobe | ✔ erfüllt | Prüfung Karte 3: in Ordnung |
+| 2 | Generator Grundstufe schreibt die fertige Karte | ✔ erfüllt | Ufer: Stadthafen-Kai [2.5, 2.5] · Kai Hafen West [2.5, 2.5] · Ufer Ost [0.15, 1.72] · Stadtteich [0.15, 0.15] · Teichgraben [0.15, 4.3] · Wehr am Teich |
+| 3 | Welt liest nur, Spieldatei mit Sprungpunkten „Neu zum Testen“ | ✔ erfüllt | dist/der-block-karte3.html 1.67 MB · 422 Körper · 27 Sprungpunkte · Weg Bahnhof → Tor 566 m; tools/karte3/gen.py vorhanden und belegt |
+| 4 | Sturzkarte auf der Spieldatei | ✔ erfüllt | Zeilen ohne Befund: 10 |
+| 5 | Projektinhaber testet im Spiel | ○ offen | Rückmeldung des Projektinhabers |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,6 +23,6 @@ Auftrag im Wortlaut: „1. Passt so, hauptsache wir haben mal eine Version. 2. S
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 16:15, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 17:22, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

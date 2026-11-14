@@ -42,6 +42,52 @@ Danach kommt das Markierwerkzeug.
 - **Nicht dabei:** Code, Generator, Welt. Es gibt 0 fal-Bilder.
 - **Fertig, wenn:** Du hast den Plan abgenommen oder gesagt, was anders soll. Vorher gibt es einen kurzen zweiten Prüfer mit der Frage „Sieht das in echt so aus?“.
 
+## Schritt 2 – Ergebnis: Grundstufe (17:41, zum Testen im Spiel)
+**Dateien:**
+- `tools/karte3/gen.py`: Generator → `art/karte3/karte.json`, `hoehe.npy`, `bruch.npy`, `spiegel.npy`
+- `tools/karte3/pruef.py`: Prüfung, vor dem Generator geschrieben
+- `tools/karte3/welt3.py`: Welt, liest nur → `dist/der-block-karte3.html`
+- `test/karte3-lade.cjs`: Ladetest, Gehtest über jede Brücke, Bilder der Sprungpunkte
+
+**Abweichung vom Bauzettel (angesagt 17:1x):** eigenes schlankes Welt-Werkzeug statt `welt_bau.py`. Die alte Datei ist fest auf Karte 2 zugeschnitten und formt den Boden nach. Motor, Figur und Sturzkarte sind dieselben.
+
+**Gebaut:**
+- 17 Hauptstraßen (Gehweg bündig, noch ohne Bordstein)
+- Wasser mit Spiegel; Kai und Ufermauer als senkrechte Mauerfläche; Böschungen laufen auf 18 m ins Wasser
+- Bahndamm mit Stützmauern (234 Stücke), 5 Unterführungen, Bahnviadukt West mit 18 Stützen
+- Platz der Korbfreunde mit zwei Körben
+- Bahnhof als Körper, Wehr am Teich, Teichgrabenbrücke mit Geländer
+- Geländer an der Ufermauer des Teichgrabens
+
+**Gemessen:**
+- `pruef.py` A–K ohne Fehler:
+  - 0 Kanten ohne Bauwerk
+  - größter Sprung auf befestigter Fläche 0,10 m
+  - Straßen höchstens 3,0 %
+  - lichte Höhe mindestens 4,53 m
+  - Kai 2,5–2,6 m, Ufermauer am Graben bis 4,3 m, dort mit Geländer
+- Sturzkarte auf der Spieldatei: alle Zeilen 0.
+- Ladetest ohne Fehler; Gehtest über die Brücke auf drei Linien: durch.
+- Gegenproben mit absichtlichen Fehlern schlagen an: Stufe, Körper auf Fahrbahn und Gehweg, niedrige Brücke, Kante an der Böschung, fehlendes Geländer, Wasser unter der Brücke.
+
+**Zweiter Prüfer** (Agent, 17:2x–17:3x), Urteil „erst beheben“, alles behoben:
+- **Teichgrabenbrücke nicht passierbar** (Wasserfeld unter der Platte sperrte). Jetzt Bauwerksfeld 9, dazu der Gehtest.
+- **Böschung endete in versteckter 0,5-m-Kante.** Sie läuft jetzt ins Wasser; Prüfung B richtet sich nach der Art des Ufers aus der Lage.
+- **Ufermauer am Graben ohne Geländer.** Geländer gebaut, Prüfung H2 neu; H misst die Mauerhöhe jetzt selbst.
+- **Damm ragte an zwei schrägen Unterführungen auf den Gehweg.** Die Lücke rechnet die Dammbreite mit; Prüfung F misst mit der echten Form, auch auf dem Gehweg.
+- **Kante am Kartenrand.** Dort steht ein Geländer.
+- **Bilder älter als die Spieldatei.** Neu aufgenommen.
+
+Bestätigt hat er: Welt gleich Karte (Höhe auf 5 mm), `welt3.py` formt nichts nach.
+
+**Dabei gefunden, F40:** Die Sturzkarte las Plätze aus Karte 2 und schrieb ihren Bericht dorthin. Behoben.
+
+**Offen, nicht in Schritt 2:**
+- Bordstein
+- Nebenstraßen, Häuser, Werk
+- Das Auto über die Brücke ist nicht eigens getestet (es nutzt dieselbe Regel wie das Gehen).
+- Ufer im Grünen folgen dem 3-m-Raster, mit Wasserrand gemildert.
+
 ## 3-m-Felder und Höhe (Frage 15:42: „SOFERN die 3-m-Felder keine Probleme mit den Höhen verursachen“)
 - **Nachgesehen in `welt_motor.html` (`hoehe()`, `kViertel()`):** Der Boden ist ein Dreiecksnetz zwischen den Feldmitten im Abstand von 3 m, die Höhe ist in Zentimetern gespeichert. Ein Höhenunterschied zwischen zwei Feldern wird deshalb zu einer 3 m langen Schräge. Senkrecht geht es nur über eine Bruchkante, und die liegt immer auf einer Feldgrenze.
 - **Bei fast flachem Gelände ist das kein Problem:** 3 % Gefälle sind 9 cm je Feld, also glatt. Probleme gab es in Karte 2 nur, weil Stufen und Kanten im Boden entstehen mussten: Bordstein, Platzrand, Kai, Hof-Ebenen.

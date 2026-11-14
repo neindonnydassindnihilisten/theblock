@@ -9832,6 +9832,95 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1708",
+   "zeit": "2026-11-14 17:08",
+   "system": "generator",
+   "wortlaut": "weiter gehts",
+   "bezug": "Okay für Schritt 2 (Generator Grundstufe: Gelände, Wasser, Kaimauern, Damm mit Viadukt, Hauptstraßen, Teichgrabenbrücke; Spieldatei mit Sprungpunkten)",
+   "vorab": {
+    "f1": "Daten: lage.json (Meter, abgenommen), lage_hoehe_plan.npy (Planhöhe, Wasser im Planraster PIL eingetragen – nur Landhöhen verwenden). Welt-Schnittstelle nachgesehen: welt_bau.py ist fest auf Karte 2 (haus, gebaeude, werk, hochbahn, netz, vec) und formt nach; Motor liest D (t, gel-PNG mit Bruch im Blau, haus-Körper, bruecken, spiegel, boden-Bild R/G/B, mark).",
+    "f2": "Annahmen: (a) eigenes schlankes Welt-Werkzeug statt welt_bau.py (angesagt 17:1x); (b) Gehweg bündig ohne Bordstein in Schritt 2; (c) Böschungen sind Grün (bis 1:3 je Feld zulässig), befestigte Flächen höchstens 0,2 m je Feld; (d) Damm mit senkrechten Stützmauern, Straßen eben darunter.",
+    "f3": "Ursache U2 und F38 an der Wurzel: Höhe nur im Generator, ein Rasterwerkzeug (Feldmitte), Welt liest nur.",
+    "f4": "tools/karte3/pruef.py VOR dem Generator geschrieben (A–K), Gegenprobe mit absichtlichen Fehlern (Stufe, Körper auf Fahrbahn, niedrige Brücke) schlägt an; Sturzkarte auf der Spieldatei; Ladetest test/karte3-lade.cjs.",
+    "f5": "Bilder an jedem Sprungpunkt (Schulter und oben) aus dem Ladetest; Spieldatei mit Gruppe „Neu zum Testen“.",
+    "f6": "Nur Grundstufe. Nicht angefasst: Karte 2, welt_bau.py, stadtgen.py; keine Nebenstraßen, Häuser, Werk."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vor dem Bau, mit Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef.py",
+       "erwartet": [
+        "Prüfung Karte 3: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Generator Grundstufe schreibt die fertige Karte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/gen.py",
+       "erwartet": [
+        "Karte 3 Grundstufe",
+        "Lücken im Damm"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Welt liest nur, Spieldatei mit Sprungpunkten „Neu zum Testen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/welt3.py",
+       "erwartet": [
+        "dist/der-block-karte3.html",
+        "Sprungpunkte"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/gen.py",
+       "enthaelt": [
+        "Test: Unterführung Magistrale",
+        "Test: Teich mit Wehr"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sturzkarte auf der Spieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_sturz.py dist/der-block-karte3.html /tmp/sturz-k3.png | grep -E '^[A-J] ' | grep -c ' 0 Schritte an    0 Stellen' | sed 's/^/Zeilen ohne Befund: /'",
+       "erwartet": [
+        "Zeilen ohne Befund: 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Projektinhaber testet im Spiel",
+     "status": "offen",
+     "fehlt": "Rückmeldung des Projektinhabers"
+    }
+   ]
   }
  ]
 }

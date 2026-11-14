@@ -72,7 +72,10 @@ import json as _js
 _KB = _js.load(open('art/karte2/block.json')); _FM = W.FM
 _PLN = ('Bolzplatz', 'Basketballplatz', 'Skaterplatz', 'Platz der Korbfreunde', 'Parkplatz', 'Stellplatz', 'Festplatz', 'Marktplatz', 'Spielplatz', 'Lagerplatz')
 _pi = _PI.new('1', (n, m), 0); _pd = _PD.Draw(_pi)
-for o in _KB.get('orte', []):
+if W.D.get('plaetze') is not None:                   # Karte 3 (14.11.): die Spieldatei nennt ihre Plätze selbst [Name, Vieleck in Feldern]; vorher immer aus Karte 2 gelesen
+    for _n, _p in W.D['plaetze']: _pd.polygon([(q[0] * _FM / S, q[1] * _FM / S) for q in _p], fill=1, outline=1)
+else:
+  for o in _KB.get('orte', []):
     if str(o.get('n', '')).startswith(_PLN) and len(o.get('p', [])) >= 3: _pd.polygon([(q[0] * _FM / S, q[1] * _FM / S) for q in o['p']], fill=1, outline=1)
 PL = np.array(_pi, bool)
 for dj, di in ((0, 2), (2, 0)):                       # über 3 m (zwei Rasterschritte): der Boden zwischen zwei Höhenpunkten ist eine schiefe Fläche, keine senkrechte Stufe
@@ -119,7 +122,8 @@ for art in 'ABFCDEGHIJ':
     erg[art] = dict(was=NAMEN[art], paare=len(F), stellen=len(stellen), liste=stellen)
     print('%s  %-72s %6d Schritte an %4d Stellen' % (art, NAMEN[art], len(F), len(stellen)))
     for s in stellen[:6]: print('       Feld %4d,%-4d  %4d Punkte, %4.0f m lang, bis %.1f m' % (s['feld'][0], s['feld'][1], s['punkte'], s['laenge_m'], s['max_m']))
-json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open('art/karte2/pruef-sturz.json', 'w'), ensure_ascii=False, indent=1)
+_ZIEL = 'art/karte3/pruef-sturz.json' if str(W.D.get('info', {}).get('karte', '')).startswith('Karte 3') else 'art/karte2/pruef-sturz.json'   # 14.11.: Karte-3-Läufe schrieben sonst in Karte 2
+json.dump(dict(datei=DATEI, raster_m=S, ergebnis=erg), open(_ZIEL, 'w'), ensure_ascii=False, indent=1)
 # Übersichtsbild: Karte grau, Funde farbig
 from PIL import Image, ImageDraw
 im = np.full((m, n, 3), 236, np.uint8); im[STRASSE] = (200, 200, 200); im[T_ == 4] = (190, 210, 230); im[W.gesperrt(X, Z) & (T_ != 4)] = (150, 140, 135)

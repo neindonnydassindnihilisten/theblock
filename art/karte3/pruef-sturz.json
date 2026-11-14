@@ -1,0 +1,66 @@
+{
+ "datei": "dist/der-block-karte3.html",
+ "raster_m": 1.5,
+ "ergebnis": {
+  "A": {
+   "was": "Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "B": {
+   "was": "Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "F": {
+   "was": "Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "C": {
+   "was": "Brückenplatte endet mitten auf der Straße",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "D": {
+   "was": "Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "E": {
+   "was": "Hang steiler als 1 : 1,5 (Wiese, Ufer)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "G": {
+   "was": "Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "H": {
+   "was": "Kante auf oder an einem Platz (über 0,5 m auf 3 m; Fehler)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "I": {
+   "was": "Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  },
+  "J": {
+   "was": "Gebaute Kante abseits der Straße (Hofkante, Stützmauer; kein Fehler)",
+   "paare": 0,
+   "stellen": 0,
+   "liste": []
+  }
+ }
+}

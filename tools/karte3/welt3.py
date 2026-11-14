@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+# THE BLOCK – Karte 3: Welt bauen (Schritt 2, Bauzettel docs/plan/bauzettel-karte3.md). Die Welt LIEST NUR (U2):
+# Höhe je Feld, Bruchkanten, Wasserspiegel, Felder und Körper kommen fertig aus dem Generator (tools/karte3/gen.py). Hier wird nichts geformt, angepasst oder hinterfüllt.
+# Motor, Figur und Kameras sind dieselben wie in Karte 2 (tools/welt_motor.html); der Figur-Teil ist aus tools/welt_bau.py übernommen (Karte 2 bleibt unberührt).
+# Aufruf: python3 tools/karte3/welt3.py   → dist/der-block-karte3.html
+import os, sys, json, base64, io, math, heapq
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT); sys.path.insert(0, 'tools')
+import editor_teile as ET
+import glieder as GL
+import welt_boden as WB
+import welt_kanten as WK
+ORDNER = os.environ.get('KARTE3', 'art/karte3')
+K = json.load(open(os.path.join(ORDNER, 'karte.json'))); M = float(K['massstab_m']); W = H = int(K['w'])
+Z = np.load(os.path.join(ORDNER, 'hoehe.npy')).astype(np.float32); BRUCH = np.load(os.path.join(ORDNER, 'bruch.npy')).astype(np.uint8); SPIEGEL = np.load(os.path.join(ORDNER, 'spiegel.npy'))
+T = np.zeros(W * H, np.uint8); _i = 0
+for _k in range(0, len(K['t']), 2): T[_i:_i + K['t'][_k + 1]] = K['t'][_k]; _i += K['t'][_k + 1]
+T = T.reshape(H, W)
+Z = (np.round(Z * 100) / 100).astype(np.float32)           # so, wie die Spieldatei die Höhe speichert (Zentimeter)
+CB = WK.zellen(BRUCH)
+def hoehe(x, z): return float(WK.hoehe(Z, BRUCH, M, x, z, CB)[0])
+
+# ---------- Körper (Damm, Bahnbrücken, Bahnhof, Wehr, Stützen, Brücke, Geländer) – genau wie die Karte sie angibt ----------
+ARTEN = []; DAECHER = ['flach', 'grau', 'gleis', 'fahrbahn']
+HAUS = []
+for nr, b in enumerate(K['koerper']):
+    if b['art'] not in ARTEN: ARTEN.append(b['art'])
+    h = b['oben'] - b['unten']
+    HAUS.append(dict(p=b['p'], z=b['unten'], h=round(h, 2), u=b['unten'], s=int(b.get('stock') or max(1, round(h / 3.2))), a=ARTEN.index(b['art']), d=DAECHER.index(b.get('dach', 'flach')), nr=100001 + nr, k=int(b.get('k', 1))))
+GEBAEUDE = sum(1 for b in K['koerper'] if b['art'] == 'bahnhof')
+
+# ---------- Wasser: Spiegel je Zeile ----------
+SPIEGEL_RUNS = []
+for _j in range(H):
+    _r = SPIEGEL[_j]; _i = 0
+    while _i < W:
+        if np.isnan(_r[_i]): _i += 1; continue
+        _k = _i
+        while _k + 1 < W and _r[_k + 1] == _r[_i]: _k += 1
+        SPIEGEL_RUNS += [int(round(float(_r[_i]) * 10)), _j, _i, _k]; _i = _k + 1
+# Nur zum Zeichnen: der Spiegel reicht ein Feld unter die Böschung. Das Gelände (0,3 m über dem Spiegel an der Feldmitte) verdeckt ihn dort, wo es höher ist –
+# so liegt die Uferlinie dort, wo das Gelände den Spiegel schneidet, statt als Treppe auf den Feldgrenzen. Was Wasser IST (Laufen, Prüfungen), ändert sich nicht.
+_sp = np.where(np.isnan(SPIEGEL), -99, SPIEGEL); _n = ndi.grey_dilation(_sp, size=3); _rand = np.isnan(SPIEGEL) & (_n > -50) & (Z - _n < 1.0) & (Z > _n) & (BRUCH == 0)
+for _j, _i in zip(*np.nonzero(_rand)): SPIEGEL_RUNS += [int(round(float(_n[_j, _i]) * 10)), int(_j), int(_i), int(_i)]
+
+# ---------- Bodenkarte (Kodierung wie welt_boden.py: R Fahrbahnkante, G Gehweg-Außenkante, B Bodenart außen) ----------
+_kanten = [([(x / M, y / M) for x, y in s['p']], s['w'] / M, s['sw'] / M) for s in K['strassen']]
+_R, _G = WB._abstand_band(_kanten, W, H)
+A = T.copy(); A[np.isin(A, (1, 2))] = 8                 # außerhalb der Bänder: Platz
+A2 = np.repeat(np.repeat(A, WB.S, 0), WB.S, 1)
+_pk = np.array(K['platz_korbfreunde']); _yy, _xx = np.mgrid[0:H * WB.S, 0:W * WB.S]; _xm = (_xx + .5) / WB.S * M; _ym = (_yy + .5) / WB.S * M
+A2[(_xm >= _pk[:, 0].min()) & (_xm <= _pk[:, 0].max()) & (_ym >= _pk[:, 1].min()) & (_ym <= _pk[:, 1].max()) & (A2 == 8)] = WB.PARKPLATZ      # Asphalt unter dem Viadukt
+_q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
+_bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
+BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ)
+# Markierung: gestrichelte Mittellinie auf Haupt- und Sammelstraßen ohne Straßenbahn, durchgezogener Mittelstreifen der Schnellstraße
+ML = []
+for s in K['strassen']:
+    if s.get('tram'): continue
+    for (x0, z0), (x1, z1) in zip(s['p'], s['p'][1:]):
+        ML.extend([round(x0, 2), round(z0, 2), round(x1, 2), round(z1, 2), .12, 0 if s['kl'] == 'schnell' else WB.STRICH, 0 if s['kl'] == 'schnell' else WB.LUECKE, 1])      # 1: auf einer Brückenplatte liegt die Linie auf der Platte
+MARK = dict(l=ML, z=[])
+
+# ---------- Orte, Gruppen, Wege ----------
+ORTE = []
+for o in K['orte']:
+    o = dict(o)
+    o['k'] = 'Neu zum Testen' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
+    ORTE.append(o)
+START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
+def weg(von, nach):
+    """Kürzester Fußweg über Gehweg, Platz, Fahrbahn, Wiese (für den automatischen Lauf der Tests)."""
+    kost = np.full((H, W), np.inf, np.float32)
+    for typ, k in ((2, 1.0), (8, 1.5), (1, 3.0), (3, 2.5)): kost[T == typ] = k
+    s = (int(von[1] / M), int(von[0] / M)); e = (int(nach[1] / M), int(nach[0] / M)); D_ = np.full((H, W), np.inf, np.float32); D_[s] = 0; vor = {}; pq = [(0.0, s)]
+    while pq:
+        d, (y, x) = heapq.heappop(pq)
+        if (y, x) == e: break
+        if d > D_[y, x]: continue
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            yy, xx = y + dy, x + dx
+            if 0 <= yy < H and 0 <= xx < W and kost[yy, xx] < np.inf and not (BRUCH[min(y, yy), min(x, xx)] & (1 if dx else 2)):
+                nd = d + kost[yy, xx]
+                if nd < D_[yy, xx]: D_[yy, xx] = nd; vor[(yy, xx)] = (y, x); heapq.heappush(pq, (nd, (yy, xx)))
+    if e not in vor and e != s: return [[round(von[0], 1), round(von[1], 1)]]
+    p = [e]
+    while p[-1] != s: p.append(vor[p[-1]])
+    p = p[::-1]; return [[round((x + .5) * M, 1), round((y + .5) * M, 1)] for y, x in p[::2]] + [[round((e[1] + .5) * M, 1), round((e[0] + .5) * M, 1)]]
+_ort = lambda n: next(o for o in ORTE if o['n'].startswith(n))
+WEG = weg((START[0], START[1]), (_ort('Ort: Tor des Werks')['x'], _ort('Ort: Tor des Werks')['z']))
+WEG2 = weg((START[0], START[1]), (_ort('Ort: Endstelle')['x'], _ort('Ort: Endstelle')['z']))
+_i = min(6, len(WEG) - 1); START[2] = ORTE[0]['blick'] = round(math.atan2(WEG[_i][0] - WEG[0][0], -(WEG[_i][1] - WEG[0][1])), 3) if len(WEG) > 1 else START[2]
+# Namen (Taste N): Viertel weit sichtbar, Straßen nah
+NAMEN = []
+VN = K['viertel']['n']; _vc = np.array(K['viertel']['c'])
+for k, n in enumerate(VN):
+    jj, ii = np.nonzero(_vc == k)
+    if len(ii): x, z = (ii.mean() * 16 + 8) * M, (jj.mean() * 16 + 8) * M; NAMEN.append([n, round(x, 1), round(z, 1), round(hoehe(x, z) + 12, 1), 0])
+for s in K['strassen']:
+    a, b = s['p'][len(s['p']) // 2 - 1], s['p'][len(s['p']) // 2]; x, z = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; NAMEN.append([s['n'], round(x, 1), round(z, 1), round(hoehe(x, z) + 4, 1), 1])
+AUTOS = [[round(START[0] + 6, 1), round(START[1] + 4, 1), 1.57, 3.6, 1.5, 1.44, 'Kleinwagen']]
+# ---------- Figur (unverändert aus der Probe: Raucher als Gliederpuppe, Bild von oben, Brustkamera mit Kinn und Kippe) ----------
+TEX = {}
+def url(im, q=88):
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=4); return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+def tex(name, im): TEX[name] = url(im); return name
+def frei(path):
+    rgb = ET.lade(path); a = ET.freistellen(rgb); a = a * ndi.binary_erosion(a > 0.5, iterations=1); return rgb, a
+def rgba(rgb, a): return Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), 'RGBA')
+def bbox(a, thr=3):
+    r = np.where((a > 0.5).sum(1) > thr)[0]; c = np.where((a > 0.5).sum(0) > thr)[0]; return (c.min(), r.min(), c.max() + 1, r.max() + 1)
+RIG = dict(s=GL.bauen(), v=GL.bauen_vh('raucher_vorn'), h=GL.bauen_vh('raucher_hinten'))
+RIG['s']['tex'] = tex('rig_s', Image.open('art/probe/glieder/atlas.png')); RIG['v']['tex'] = tex('rig_v', Image.open('art/probe/glieder/atlas_vorn.png')); RIG['h']['tex'] = tex('rig_h', Image.open('art/probe/glieder/atlas_hinten.png'))
+rgo, ao = frei('art/probe/strasse/oben_kettenraucher.webp'); bb = bbox(ao, 2); im = rgba(rgo[bb[1]:bb[3], bb[0]:bb[2]], ao[bb[1]:bb[3], bb[0]:bb[2]])
+OBEN = [tex('fig_o', im), 1.4, round(1.4 * im.height / im.width, 3)]
+_k = Image.open('art/probe/ego/kinn2.webp').convert('RGBA'); _ka = np.asarray(_k).astype(np.float32) / 255
+_lab, _n = ndi.label(_ka[..., 3] > 0.5); _gr = np.bincount(_lab.ravel()); _gr[0] = 0; _m = _lab == _gr.argmax(); _ys, _xs = np.where(_m); _bx = (_xs.min(), 0, _xs.max() + 1, _ys.max() + 1)
+_ka[..., 3] = ndi.gaussian_filter(ndi.binary_fill_holes(_m).astype(np.float32), 0.7); _kinn = Image.fromarray((_ka * 255).astype(np.uint8), 'RGBA').crop(_bx); _mund = (0.38, 0.14)
+def _teile(pfad, maske, nach):
+    im = Image.open(pfad).convert('RGBA'); a = np.asarray(im).astype(np.float32) / 255; m = maske(a); lab, n = ndi.label(ndi.binary_dilation(m, iterations=6)); out = []
+    for i in range(1, n + 1):
+        ys, xs = np.where((lab == i) & m)
+        if len(ys) < 150: continue
+        b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1); t = a[b[1]:b[3], b[0]:b[2]].copy(); t[..., 3] = ndi.gaussian_filter(((lab == i) & m)[b[1]:b[3], b[0]:b[2]].astype(np.float32), 0.7)
+        out.append((b, Image.fromarray((t * 255).astype(np.uint8), 'RGBA')))
+    return [t for b, t in sorted(out, key=lambda e: e[0][nach])]
+def _nicht_schwarz(a):
+    dunkel = a[..., :3].max(-1) < 0.13; lab, n = ndi.label(dunkel); rand = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); rand.discard(0); return ~np.isin(lab, list(rand))
+_st = _teile('art/probe/ego/kippe_stufen_roh.webp', _nicht_schwarz, 1); _as = _teile('art/probe/ego/asche_roh.webp', lambda a: a[..., 3] > 0.6, 0)
+_gross = lambda t: t.resize((t.width * 2, t.height * 2), Image.LANCZOS)
+EGO = dict(kinn=url(_gross(_kinn), 90), mund=[round(1 - _mund[0], 3), round(1 - _mund[1], 3)], seiten=round(_kinn.width / _kinn.height, 3), hoehe=1.45,
+           stufen=[dict(src=url(_gross(t), 90), w=round(t.width / _st[0].width, 4), h=round(t.height / _st[0].width, 4)) for t in _st],
+           asche=[dict(src=url(_gross(t), 90), w=round(t.width / _st[0].width, 4), h=round(t.height / _st[0].width, 4)) for t in _as])
+
+# ---------- Ausgabe ----------
+_v = np.round(Z * 100).astype(np.int32) + 10000; assert _v.min() >= 0 and _v.max() < 65536
+_gb = io.BytesIO(); Image.fromarray(np.dstack([(_v >> 8).astype(np.uint8), (_v & 255).astype(np.uint8), BRUCH])).save(_gb, 'PNG', optimize=True)
+GEL_BILD = dict(w=W, h=H, r=1, off=10000, q=100, png='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
+PRUEF = dict(koerper=len(HAUS), **K.get('info', {}))
+D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
+         viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
+         tuerme=[], plaetze=[['Platz der Korbfreunde', [[x / M, y / M] for x, y in K['platz_korbfreunde']]]], boden=BODEN, mark=MARK, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
+html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 2 · Grundstufe: Gelände, Wasser, Kai, Bahn, Hauptstraßen</small>')
+html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
+AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
+os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
+print(AUS, round(len(html.encode()) / 1e6, 2), 'MB ·', len(HAUS), 'Körper ·', len(ORTE), 'Sprungpunkte · Weg Bahnhof → Tor', round(sum(math.dist(a, b) for a, b in zip(WEG, WEG[1:]))), 'm')

@@ -1273,3 +1273,11 @@ Wortlaut (16:14): „1. Passt so, hauptsache wir haben mal eine Version. 2. Stra
 - **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter der Eisenbahnbrücke. Im Plan gab es am Hafen keine Bahnbrücke, deshalb wird der Damm an der Werkstraße auf 160 m zur Stahlbrücke auf Stützen (Bahnviadukt West, x 290–450). Darunter liegt der Platz, an der Brache. Die Selbstprüfung prüft das, die Gegenprobe hat angeschlagen.
 - **Lage des Kesselhauses** (620 m westlich der Kartenmitte) ist in Ordnung.
 - **Nicht hochladen**, nur dokumentieren: Wie hochgeladen wird, steht in `uebergabe.md` unter „Hochladen“.
+
+## 14.11.2026, 17:41 – Karte 3, Schritt 2 gebaut: Grundstufe mit erster Spieldatei
+Wortlaut (17:08): „weiter gehts“
+- Generator `tools/karte3/gen.py`, Prüfung `pruef.py` (vor dem Bau geschrieben), Welt `welt3.py` (liest nur) → `dist/der-block-karte3.html`.
+- Abweichung, angesagt: eigenes Welt-Werkzeug statt `welt_bau.py`, weil das auf Karte 2 zugeschnitten ist und nachformt.
+- Zweiter Prüfer: Brücke war nicht passierbar, dazu fünf kleinere Befunde. Alles behoben, Prüfungen nachgeschärft, Gehtest neu. Einzelheiten im Bauzettel, „Schritt 2 – Ergebnis“.
+- F40: Die Sturzkarte las und schrieb in Karte 2. Behoben.
+- Wartet auf den Test im Spiel (Gruppe „Neu zum Testen“, 11 Sprungpunkte).
