@@ -1,13 +1,12 @@
-# Abnahme-Bericht 2026-11-14-1049 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1104 (14.11.2026)
 
-Auftrag im Wortlaut: „Mach. Ich will heute einfach endlich mal mit der Map als erste Version fertig werden, da sitzen wir schon viel zu lange dran.."
+Auftrag im Wortlaut: „Was das: https://www.skillsdirectory.com/skills/eriknomitch-create-map"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Arbeitsweise: kleine Schritte mit Bild, zweiter Prüfer, Pflichtfragen im Startbefehl, keine großen Entscheidungen nachts | ✔ erfüllt | docs/plan/arbeitsregeln.md vorhanden und belegt; tools/start.py vorhanden und belegt; tools/regelcheck.py vorhanden und belegt |
-| 2 | Ein Bauzettel für den Weg zur Karte V1 (Schicht 1 flach, Schicht 2 Details, Welt liest nur), mit Skizze, vom zweiten Prüfer durchgesehen, zum Okay | ✔ erfüllt | docs/plan/bauzettel-zwei-schichten.md vorhanden und belegt |
+| 1 | Frage beantworten: was der Skill „create-map“ ist und ob er uns hilft | ✔ erfüllt |  |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,6 +19,9 @@ Auftrag im Wortlaut: „Mach. Ich will heute einfach endlich mal mit der Map als
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 10:50, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-1104 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
+
+## Fehler
+- Anforderung 1 ist „erfüllt" ohne Prüfung

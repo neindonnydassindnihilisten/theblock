@@ -9322,6 +9322,19 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1104",
+   "zeit": "2026-11-14 11:04",
+   "wortlaut": "Was das: https://www.skillsdirectory.com/skills/eriknomitch-create-map",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: was der Skill „create-map“ ist und ob er uns hilft",
+     "status": "erfüllt",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
