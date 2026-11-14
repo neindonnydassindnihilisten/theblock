@@ -121,3 +121,4 @@ Viele Korrekturen der letzten Tage sind Flicken, die nach dem Generator ansetzen
 ## 4. Entschieden (14.11.2026, 02:21)
 - 02:14: Kletterbar ist, was man in echt klettern könnte. Grenze über Figurwerte wie San Andreas. Kein Wegweiser vorerst.
 - 02:20: Stangen, Laternen, Regenrinnen als zweite Stufe. Figurwerte werden von Essen, Sport und Ware beeinflusst (eigenes System „Körper“); die Bewegungsregel liest sie nur.
+- 02:24: **Alle Figuren nach derselben Regel.** Passanten, Polizei und Gegner klettern nur, wenn sie fit sind; Ungesunde und Übergewichtige nicht. Daraus folgt dynamisches Entkommen: Wer über die Mauer kommt, hängt Verfolger ab, die außen herum müssen. Dafür braucht die Wegesuche der Figuren Kletterkanten als Verbindungen mit Mindestwert (wie Dying Light: Gegner mussten klettern lernen, Q-KL3). In San Andreas zählen die Werte nur beim Spieler – hier weichen wir bewusst ab.

@@ -8651,6 +8651,34 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0224",
+   "zeit": "2026-11-14 02:24",
+   "wortlaut": "NPCs sollen auch klettern können, aber nur fitte. Ungesunde und übergewichtige nicht, bei Cops und Enemies ist das dann auch so, das ermöglicht dann zum Beispiel ein dynamisches Entkommen System und so, weißt was ich mein?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festhalten: NPCs, Polizei und Gegner klettern nach denselben Figurwerten; Entkommen über Wege, die Verfolger nicht schaffen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "dynamisches Entkommen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kletter-studie.md",
+       "enthaelt": [
+        "Alle Figuren nach derselben Regel"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

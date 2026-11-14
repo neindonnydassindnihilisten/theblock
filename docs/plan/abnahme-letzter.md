@@ -1,13 +1,12 @@
-# Abnahme-Bericht 2026-11-14-0220 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-0224 (14.11.2026)
 
-Auftrag im Wortlaut: „Mach es als zweite Stufe. Figurwerte ähnlich wie San Andreas, beeinflusst von Essen, Sport, verbunden mit unseren Drogen Mechanics. An der Stelle, hast du diese Gameplay Ideen auch alle noch drin? Das mit dem rauchen usw.?"
+Auftrag im Wortlaut: „NPCs sollen auch klettern können, aber nur fitte. Ungesunde und übergewichtige nicht, bei Cops und Enemies ist das dann auch so, das ermöglicht dann zum Beispiel ein dynamisches Entkommen System und so, weißt was ich mein?"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Entscheidungen festhalten: Stangenklettern zweite Stufe; Figurwerte wie SA aus Essen, Sport, Drogen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/kletter-studie.md vorhanden und belegt |
-| 2 | Prüfen und sagen, ob die Gameplay-Ideen (Rauchen, Ware, Sucht und Nüchternheit) noch drin sind | ✔ erfüllt | docs/plan/erfahrungen.md vorhanden und belegt; docs/plan/ideen.md vorhanden und belegt |
+| 1 | Entscheidung festhalten: NPCs, Polizei und Gegner klettern nach denselben Figurwerten; Entkommen über Wege, die Verfolger nicht schaffen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt; docs/plan/kletter-studie.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,7 +18,7 @@ Auftrag im Wortlaut: „Mach es als zweite Stufe. Figurwerte ähnlich wie San An
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-0220 ohne System (Frage oder Doku) |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-14-0224 ohne System (Frage oder Doku) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
