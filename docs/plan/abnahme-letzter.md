@@ -1,12 +1,14 @@
-# Abnahme-Bericht 2026-11-14-1119 (14.11.2026)
+# Abnahme-Bericht 2026-11-14-1132 (14.11.2026)
 
-Auftrag im Wortlaut: „Weiter"
+Auftrag im Wortlaut: „Passt alles"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Bauzettel neuer Generator mit Quellen, Annahmen, Bericht des zweiten Prüfers, zum Okay | ✔ erfüllt | docs/plan/bauzettel-generator-neu.md vorhanden und belegt |
+| 1 | Antworten festhalten (alles passt) | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 2 | Schritt 1: Werkzeuge (Vergleich mit Lage, Welt gegen Karte je Feld, K1b über Wasser, Prüfsumme Eingabe) | ✔ erfüllt |   Orte: 69 · über 3 m verschoben oder fehlend: 0;   Sand         8406 Felder · über 5 cm   5.6 % · über 0,5 m   0.0 %;       29.2 m  Ring (West) bei Feld 169,30 |
+| 3 | Schritt 2: G5 Arten (Bauten und Freiflächen) als eigenes Modul, Plan als Bild | ✔ erfüllt | geschrieben: art/karte2/arten.json |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,6 +21,6 @@ Auftrag im Wortlaut: „Weiter"
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 11:20, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-14 11:33, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

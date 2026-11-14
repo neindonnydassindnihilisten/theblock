@@ -9419,6 +9419,79 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-1132",
+   "zeit": "2026-11-14 11:32",
+   "system": "generator",
+   "wortlaut": "Passt alles",
+   "bezug": "Fünf Fragen zum Bauzettel „Generator mit Erdbau“ (Entwurf 2): Arten der Freiflächen, Gefälle 4/6/3 %, Böschung bis 0,6 m darüber Mauer, Tür Stufen bis 1,2 m darüber Hanggeschoss, Okay für Schritt 1 und 2",
+   "vorab": {
+    "f1": "Schritt 1 und 2 lesen: block.json (Feldarten, haus mit Grundriss, gebaeude mit art/viertel/eingang, orte mit Polygonen und Namen – 69 Stück: Plätze, Parkplätze, Lagerplätze, Sport, Parks, Höfe der Sonderbauten –, werk.mauer mit 98 Punkten, hafen.lagerplaetze 9, sonderbauten 11 mit hof, parkplaetze 20); die gebaute Spieldatei (Brücken, Spiegel, Höhe je Feld). Hof-Felder 68.164, davon 58 % in 26 Flächen über 5.000 m².",
+    "f2": "Annahmen: (a) Freiflächen-Art lässt sich je Feld aus Ort-Polygonen, Werksmauer, Abstand zu Gehweg und nächstem Gebäude ableiten – Ergebnis im Bild prüfen; (b) Sonderbau-Höfe (Wache, Tankstelle, Autohändler, Klinik-Vorfahrt) sind Betriebshöfe – gezeigt als Werksgelände, mit Namen im Plan, Projektinhaber entscheidet; (c) Buden und Imbisse bestimmen die Art der Fläche nicht (Kleinbauten); (d) Kartenvergleich nach Lage findet Verschiebungen über 3 m – an einem absichtlich verschobenen Testfall prüfen.",
+    "f3": "Ursache: Die Karte unterscheidet Freiflächen nicht (alles „Hof“, F37); ohne diese Arten kann der Erdbau keine Absicht je Fläche haben. G5 klärt das im Generator, nicht in der Welt (U2).",
+    "f4": "Werkzeuge in diesem Schritt selbst: Kartenvergleich mit Lage (Selbsttest: verschobener Laden und verschobene Straße werden gefunden), Welt gegen Karte je Feld, K1b lichte Höhe über Wasser, Prüfsumme der Eingabe hoehe.npy. Ausgangswerte werden gemessen und genannt.",
+    "f5": "Nach Schritt 2: Plan der Freiflächen nach Art eingefärbt, ganze Stadt und drei Vergrößerungen (Ostkreuz, Hafen, Kanalviertel), beschriftet, mit Legende; der Projektinhaber sagt, ob die Einteilung stimmt, bevor Schritt 3 beginnt.",
+    "f6": "Kleinster Schritt: Werkzeuge (nur lesen) und G5 als eigenes Modul, das in eine eigene Datei schreibt (art/karte2/arten.json); block.json, hoehe.npy und die Welt bleiben unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten (alles passt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Generator mit Erdbau: fünf Antworten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Schritt 1: Werkzeuge (Vergleich mit Lage, Welt gegen Karte je Feld, K1b über Wasser, Prüfsumme Eingabe)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_vergleich.py art/karte2/block.json art/karte2/block.json",
+       "erwartet": [
+        "Lage"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_je_feld.py",
+       "erwartet": [
+        "Welt gegen Karte"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/pruef_welt_bau.py dist/der-block-welt.html",
+       "erwartet": [
+        "K1b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Schritt 2: G5 Arten (Bauten und Freiflächen) als eigenes Modul, Plan als Bild",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte_arten.py",
+       "erwartet": [
+        "Arten"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

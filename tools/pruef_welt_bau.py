@@ -172,4 +172,23 @@ for h in D['haus']:
     dk = SPERR.deck(pts[:, 0], pts[:, 1]); n8 += 1
     if np.any(~np.isnan(dk) & (dk > top + .05)): ab8.append((D['arten'][h['a']], int(c[0] / FM), int(c[1] / FM), float(np.nanmax(dk) - top)))
 zeile('K8', 'Unsichtbare Wand: Körper mit Kollision ganz unter einer Brückenplatte (%d geprüft)' % n8, '%d Körper' % len(ab8), ['%s bei Feld %d,%d, %.1f m unter der Platte' % t for t in ab8])
+
+# ---- K1b lichte Höhe über Wasser (Bauzettel „Generator mit Erdbau“, Schritt 1, 14.11.): Unterkante jeder Brückenplatte über dem Spiegel des Gewässers darunter
+SP = np.full((H, W), np.nan); _R = D.get('spiegel', [])
+for _q in range(0, len(_R), 4): _dm, _j, _i0, _i1 = _R[_q:_q + 4]; SP[_j, _i0:_i1 + 1] = _dm / 10
+k1b = {}
+for b in BR:
+    P = b['p']; hf = b.get('h')
+    for i_ in range(len(P) - 1):
+        if hf and not (hf[i_] and hf[i_ + 1]): continue
+        a, c = P[i_], P[i_ + 1]
+        for t in np.linspace(0, 1, 6):
+            x, z, y = a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1]), a[2] + t * (c[2] - a[2])
+            fj, fi = int(z / FM), int(x / FM)
+            if 0 <= fj < H and 0 <= fi < W and T[fj, fi] in (4, 9) and not np.isnan(SP[fj, fi]):
+                l = y - 1.2 - SP[fj, fi]                                   # Unterkante: Platte 1,2 m dick (wie K1)
+                if b['n'] not in k1b or l < k1b[b['n']][0]: k1b[b['n']] = (l, fi, fj)
+e1b = sorted((v[0], k, v[1], v[2]) for k, v in k1b.items())
+zeile('K1b', 'Lichte Höhe über Wasser: Unterkante der Brückenplatte über dem Spiegel', '%d Brücken über Wasser · kleinste %.1f m · unter 3 m: %d' % (len(e1b), e1b[0][0] if e1b else 0, sum(1 for e in e1b if e[0] < 3)),
+      ['%.1f m  %s bei Feld %d,%d' % e for e in e1b])
 json.dump(ERG, open(ORD + '/pruef-welt-bau.json', 'w'), ensure_ascii=False, indent=1)

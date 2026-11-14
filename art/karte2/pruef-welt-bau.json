@@ -54,5 +54,16 @@
   "was": "Unsichtbare Wand: Körper mit Kollision ganz unter einer Brückenplatte (2198 geprüft)",
   "wert": "0 Körper",
   "bsp": []
+ },
+ "K1b": {
+  "was": "Lichte Höhe über Wasser: Unterkante der Brückenplatte über dem Spiegel",
+  "wert": "5 Brücken über Wasser · kleinste 1.4 m · unter 3 m: 3",
+  "bsp": [
+   "1.4 m  Kaistraße (West) bei Feld 154,573",
+   "1.6 m  Kaistraße (Ost) bei Feld 711,556",
+   "2.1 m  Kanalbrücke bei Feld 137,422",
+   "5.3 m  Schräge bei Feld 131,310",
+   "29.2 m  Ring (West) bei Feld 169,30"
+  ]
  }
 }

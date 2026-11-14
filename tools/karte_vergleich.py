@@ -65,4 +65,41 @@ def main():
     print('      Kanten alt %d · neu %d · Gesamtlänge alt %.1f km · neu %.1f km' % (len(A['netz']['kanten']), len(N['netz']['kanten']), sum(la_.values()) / 1000, sum(ln_.values()) / 1000))
     print('      Gerüststraßen mit über 15 m anderer Länge: %d%s' % (len(ab), (' (' + ', '.join('%s %.0f→%.0f m' % x for x in ab[:8]) + ')') if ab else ''))
 
-if __name__ == '__main__': main()
+def lage(A, N):
+    """Lage statt Länge (Bauzettel „Generator mit Erdbau“, Schritt 1): Straßen, Sonderbauten, Orte – je Stück: wie weit liegt es neben seinem Gegenstück?"""
+    FM = A.get('massstab', 3); print('\nLage (Verschiebung in m; Zeilen nur, wenn über 3 m):')
+    def punkte(B):
+        KN = {k['id']: k for k in B['netz']['knoten']}; P = []
+        for k in B['netz']['kanten']:
+            a, b = KN[k['a']], KN[k['b']]; n = max(2, int(math.hypot(b['x'] - a['x'], b['y'] - a['y'])))
+            for t in np.linspace(0, 1, n): P.append((a['x'] + (b['x'] - a['x']) * t, a['y'] + (b['y'] - a['y']) * t, k['kl'], k['n']))
+        return P
+    pa, pn = punkte(A), punkte(N); tn = cKDTree([(x, y) for x, y, _, _ in pn])
+    d, _ = tn.query([(x, y) for x, y, _, _ in pa]); d = d * FM
+    je = collections.defaultdict(float)
+    for (x, y, kl, n), dd in zip(pa, d):
+        key = (n or '(ohne Namen)', kl); je[key] = max(je[key], dd)
+    ger = {k: v for k, v in je.items() if k[1] in ('schnell', 'haupt', 'sammel')}
+    print('  Straßen: größte Verschiebung %.1f m · Gerüst-Straßen über 3 m verschoben: %d' % (float(d.max()) if len(d) else 0, sum(1 for v in ger.values() if v > 3)))
+    for (n, kl), v in sorted(ger.items(), key=lambda kv: -kv[1]):
+        if v > 3: print('    – %s (%s) bis %.0f m' % (n, kl, v))
+    def mittel(p): q = np.array(p, float); return q.mean(0)
+    for key, liste, poly in (('Sonderbauten', 'sonderbauten', 'bau'), ('Orte', 'orte', 'p')):
+        fa = collections.defaultdict(list); fn = collections.defaultdict(list)
+        for o in A.get(liste, []):
+            if o.get(poly): fa[o.get('n')].append(mittel(o[poly]))
+        for o in N.get(liste, []):
+            if o.get(poly): fn[o.get('n')].append(mittel(o[poly]))
+        ab = []
+        for n_, L in fa.items():
+            M_ = fn.get(n_, [])
+            for m in L:
+                dd = min((math.hypot(*(m - q)) for q in M_), default=None)
+                if dd is None or dd * FM > 3: ab.append((n_, None if dd is None else dd * FM))
+        print('  %s: %d · über 3 m verschoben oder fehlend: %d' % (key, sum(len(v) for v in fa.values()), len(ab)))
+        for n_, dd in ab[:12]: print('    – %s: %s' % (n_, 'fehlt' if dd is None else '%.0f m' % dd))
+
+
+if __name__ == '__main__':
+    main()
+    if len(sys.argv) >= 3: lage(*(json.load(open(f)) for f in sys.argv[1:3]))

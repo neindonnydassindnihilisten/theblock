@@ -1217,3 +1217,11 @@ Wortlaut: „Sollen wir nicht die ganze höhensache nochmal überdenken? Die Str
 Wortlaut (11:16): „Ja, lass den Generator neubauen mit neuen Erfahrungen, worauf könnten wir noch achten?“
 - **Entschieden:** Topografie bleibt; der Generator wird mit den Erfahrungen neu gebaut, mit dem Schritt „Gelände nach Nutzung formen“ (Erdbau) und Grundstücken. Die Welt liest nur noch. Ersetzt die Variante „flach“ (Bauzettel „Flaches Gelände“ und Schritt 1 des Zettels „zwei Schichten“ entfallen).
 - Liste „worauf achten“ und offene Fragen in der Antwort; Bauzettel folgt, mit zweitem Prüfer.
+
+## 14.11.2026, 11:33 – Generator mit Erdbau: fünf Antworten
+Wortlaut (11:32): „Passt alles“ – auf die fünf Fragen des Bauzettels `bauzettel-generator-neu.md` (Entwurf 2):
+- Freiflächen: Hinterhof, Vorgarten, Platz, Werksgelände, Lagerplatz, Brache, Parkplatz.
+- Gefälle: Hof 4 %, Vorgarten 6 %, Werksgelände 3 %; darüber Mauer oder Böschung an der Grenze.
+- Bis 0,6 m Böschung, darüber Mauer.
+- Tür am Hang: Stufen bis 1,2 m, darüber Eingang ins Hanggeschoss.
+- Okay für Schritt 1 (Werkzeuge) und 2 (Arten).

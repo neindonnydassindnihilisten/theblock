@@ -158,3 +158,26 @@ Alle stimmen.
 | Mauer 2,9–3,4 m am Hang | geht ohne Absätze nicht; `bewegung.md` sagt 2,8 m | Absätze; 2,8 m |
 | Türstufe 0,15 gegen 0,35 m | Widerspruch zur Welt | bewusst geändert |
 | Zeitplan | Schritt 2 heute zu optimistisch | eingeschränkt: Schritt 1 und 2 heute realistisch, 3 vielleicht |
+
+## 7. Stand Schritt 1 und 2 (14.11.2026, 11:37)
+**Schritt 1, Werkzeuge:**
+- **`karte_vergleich.py` mit Lage:** Straßen, Sonderbauten und Orte, je mit Verschiebung in Metern.
+  - Selbsttest: eine absichtlich verschobene Kreuzung der Magistrale und ein um 15 m verschobener Marktplatz werden gefunden, die Karte gegen sich selbst ergibt 0.
+- **`pruef_welt_je_feld.py`:** Welt gegen Karte je Feld, dazu die Prüfsumme der Eingabe `hoehe.npy`.
+  - Ausgangswert: Über 5 cm Abweichung haben 21,4 % der trockenen Felder (Hof 54 %, Gehweg 42 %, Fahrbahn 34 %), über 0,5 m 2,3 %.
+- **`pruef_welt_bau.py` K1b, lichte Höhe über Wasser.** Ausgangswert und **neuer Befund:** Kaistraße West 1,4 m, Kaistraße Ost 1,6 m, Kanalbrücke 2,1 m über dem Spiegel. Darunter passt kein Boot. Das gehört in G7 (Brücken).
+- **Die Selbstprüfung des Generators** (Gefälle, Stufen an Grenzen, Erreichbarkeit) kommt mit G6 und G7. Vorher hat sie nichts zu prüfen.
+
+**Schritt 2, G5 Arten:** `tools/karte_arten.py` → `art/karte2/arten.json`, Plan `art/karte2/plan-arten-blatt.png`.
+- **Bauten:** 1.206 Gebäude, 48 Bauwerke (Damm), 37 Kleinbauten, 5 Anlagen.
+- **Freiflächen** (61,3 ha):
+  - Hinterhof 22,7 ha
+  - Werksgelände 11,1 ha
+  - Brache 10,7 ha
+  - Vorgarten 7,5 ha
+  - Platz 3,7 ha
+  - Parkplatz 3,7 ha
+  - Lagerplatz 1,3 ha
+  - Betriebshof 0,7 ha
+- **Woher die Art kommt:** 12 % aus Orten der Karte, 12 % Vorgarten-Regel, 57 % nächstes Gebäude, 17 % Rest (Brache).
+- **Erste Fassung im Hafen korrigiert,** bevor sie an den Projektinhaber ging: Hafenanlagen galten als Sonderbau, rund um sie stand „Betriebshof“. Jetzt ist alles im Hafen Werks- bzw. Hafengelände.
