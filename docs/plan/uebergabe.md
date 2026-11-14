@@ -17,7 +17,7 @@
   - Maßstab wie Karte 2: 768 × 768 Felder zu 3 m.
 - **Die Höhe entsteht nur im Generator, die Welt liest nur.** Jede gewollte Kante ist ein eigener Körper (F39). Antwort zu den 3-m-Feldern: Bauzettel, Abschnitt „3-m-Felder und Höhe“.
 - **Straßenbahn statt Hochbahn.** Der Platz der Korbfreunde liegt unter dem Bahnviadukt West.
-- **Danach:** Markierwerkzeug im Spiel, dann erste Spielmechanik.
+- **Danach:** Markierwerkzeug im Spiel (markieren, einzeichnen, beschreiben, in jeder Sicht; Datei an Claude; Korrekturen als eigene Datei, die der Generator bei jedem Lauf anwendet), dann erste Spielmechanik.
 
 ## Stand der sechs Schritte (`bauzettel-karte3.md`)
 | Schritt | Stand |
