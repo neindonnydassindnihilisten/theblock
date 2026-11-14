@@ -1108,3 +1108,11 @@ Wortlaut: „Ja, mach so weiter, wie du es richtig hältst, kannst du auch ruhig
   3. **Treppen** (A25, K16, S20): Wo es zu steil wird, übernimmt eine Treppe. Gebaut ist keine; Kanten über 0,6 m sperren jetzt nur.
   4. **Stufengrenze 0,6 m:** Weltaufbau 5 sagt, Fallen und Rutschen sind Mechaniken mit eigenem Entwurf. Ich habe die Grenze ohne Entwurf eingebaut; sie gehört zur Entscheidung.
   5. **Ballfang** an Bolz- und Basketballplätzen fehlt. Kreuzungen eben (S22) ist bei Befund G nicht untersucht.
+
+## 14.11.2026, 01:56 – Ufer-Fragen entschieden; Studien und GTA-Daten wieder Grundlage
+Wortlaut (01:52): „1. Ja, H3 soll gelten. 2. Ja 3. eigene Bewegunsregel neu entwerfen 4. Bauzettel B · … Habe das Gefühl, dass du dich darauf auch nicht beruhst in letzter Zeit“
+- **H3 gilt:** Erdgeschoss auf der bergseitigen Höhe, talseitig Hanggeschoss; an der Tür Stufen statt „Boden folgt Tür“. Kommt in Bauzettel B (Generator).
+- **Kai nach der Zäune-Studie:** Hafen mit Kaikante und Pollern, Geländer nur an Treppen; Kanal mit Treppen zum Wasser und Geländer am Kai. Bauzettel B.
+- **Stufengrenze:** Die Bewegungsregel wird neu entworfen, als eigenes System „bewegung“ mit Bauzettel zum Okay. Vorher wird die Kollision und Bewegung der Figur im Quelltext (GTA 3, San Andreas) im Wortlaut gelesen. Die Werte werden in den Originaldaten nachgesehen (nur lesen).
+- **Treppen und Ballfänge** kommen in Bauzettel B.
+- **Studien:** re3-, gta2-Studie und Vorbilder stehen jetzt in den Leselisten von „ufer“, „bewegung“ und „generator“. Der Startbefehl zeigt die Studien, die offenen R-Prinzipien des Systems und die Orte der GTA-Daten. Neue Register-Einträge: Q-BW1–6 und Q-GB1–7.

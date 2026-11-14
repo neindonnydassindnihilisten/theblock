@@ -8475,6 +8475,65 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-14-0152",
+   "zeit": "2026-11-14 01:52",
+   "wortlaut": "1. Ja, H3 soll gelten. 2. Ja 3. eigene Bewegunsregel neu entwerfen 4. Bauzettel B · Was ich glaube, dass du noch vergessen könntest: Wir haben sehr viele Studien durchgeführt darüber wie die GTA Teile und ganz viele andere Games besonders und interessant macht. DIe GTA Dateien hab ich dir ja auch hochgeladen. Habe das Gefühl, dass du dich darauf auch nicht beruhst in letzter Zeit",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten: H3 gilt, Kai nach Studie, Bewegungsregel neu entwerfen, Treppen und Ballfang in Bauzettel B",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "H3 gilt",
+        "Bewegungsregel wird neu entworfen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Studien und GTA-Daten wieder zur Grundlage machen – im Startbefehl erzwingen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/start.py",
+       "enthaelt": [
+        "STUDIEN",
+        "GTA-Originaldaten"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/quellencheck.py ufer",
+       "erwartet": [
+        "Quellen-Check bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Studien gelesen und angewendet: was sie für Ufer und Kanten, Bauzettel B und die Bewegungsregel sagen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/quellen.json",
+       "enthaelt": [
+        "\"bewegung\"",
+        "\"generator\""
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

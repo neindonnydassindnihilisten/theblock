@@ -154,16 +154,60 @@
     "docs/plan/kartenregeln.md",
     "docs/plan/strassenbau.md",
     "docs/plan/zaeune-durchgaenge.md",
-    "docs/plan/weltaufbau.md"
+    "docs/plan/weltaufbau.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md"
    ],
    "stand": {
     "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": "63e37d0606f3",
     "docs/plan/kartenregeln.md": "edcf1a657f31",
     "docs/plan/strassenbau.md": "e655c14f4581",
     "docs/plan/zaeune-durchgaenge.md": "a8faa1c2efb2",
-    "docs/plan/weltaufbau.md": "6b1ead95a257"
+    "docs/plan/weltaufbau.md": "6b1ead95a257",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d"
    },
    "abgeglichen": "2026-11-14"
+  },
+  "bewegung": {
+   "doc": "docs/plan/bewegung.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/gameplay-recherche.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/zaeune-durchgaenge.md",
+    "docs/plan/weltaufbau.md",
+    "docs/plan/sichten-animationen.md",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md"
+   ],
+   "stand": {},
+   "abgeglichen": ""
+  },
+  "generator": {
+   "doc": "docs/plan/bauzettel-generator.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/gameplay-recherche.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/kartenregeln.md",
+    "docs/plan/strassenbau.md",
+    "docs/plan/zaeune-durchgaenge.md",
+    "docs/plan/weltaufbau.md",
+    "docs/plan/architektur.md",
+    "docs/plan/viertel.md",
+    "docs/plan/verbindungen-karte2.md",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md"
+   ],
+   "stand": {},
+   "abgeglichen": ""
   }
  },
  "eintraege": [
@@ -173,7 +217,10 @@
    "inhalt": "Höhe als echte Zahl überall; „höher/tiefer als etwa 5 m wird ignoriert\" statt fester Ebenen",
    "wohin": "Generator, Prüfer, Verkehr, Kollision",
    "systeme": [
+    "bewegung",
+    "generator",
     "karte",
+    "ufer",
     "verkehr"
    ],
    "status": "offen"
@@ -322,12 +369,14 @@
   {
    "id": "R15",
    "quelle": "Studie GTA 3/VC/SA, Teil D",
-   "inhalt": "Fahrwerte, Waffen, Schläge, Untergründe als Tabellen",
+   "inhalt": "Fahrwerte, Waffen, Schläge, Untergründe als Tabellen – für Ufer: Untergrund Kaikante/Beton/Sand kommt in die Bewegungsregel (01:52)",
    "wohin": "Daten neben `PREIS`",
    "systeme": [
-    "sonst"
+    "bewegung",
+    "sonst",
+    "ufer"
    ],
-   "status": "ungeprüft"
+   "status": "offen"
   },
   {
    "id": "R16",
@@ -1168,7 +1217,7 @@
   {
    "id": "Q-UK4",
    "quelle": "zaeune-durchgaenge 3.5 (Studie, nicht entschieden)",
-   "inhalt": "Hafen zum Wasser offen: Kaikante, Poller, Geländer nur an Treppen",
+   "inhalt": "Hafen zum Wasser offen: Kaikante, Poller, Geländer nur an Treppen – entschieden 14.11., 01:52: so umsetzen (Bauzettel B)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
@@ -1178,7 +1227,7 @@
   {
    "id": "Q-UK5",
    "quelle": "zaeune-durchgaenge 3.2 und 2.1 (Studie)",
-   "inhalt": "Kanalviertel: Treppen zum Wasser und Geländer am Kai; Geländer nur an Kai, Brücke, Treppe",
+   "inhalt": "Kanalviertel: Treppen zum Wasser und Geländer am Kai; Geländer nur an Kai, Brücke, Treppe – entschieden 14.11., 01:52: so umsetzen (Bauzettel B)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
@@ -1188,7 +1237,7 @@
   {
    "id": "Q-UK6",
    "quelle": "kartenregeln H3, weltaufbau 5",
-   "inhalt": "Haus am Hang: bis 0,6 m Sockel, bis 3 m Hanggeschoss (talseitig ein Geschoss mehr), darüber frei: Hanggrün, Treppe oder Stützmauer",
+   "inhalt": "Haus am Hang: bis 0,6 m Sockel, bis 3 m Hanggeschoss (talseitig ein Geschoss mehr), darüber frei: Hanggrün, Treppe oder Stützmauer – entschieden 14.11., 01:52: H3 gilt (Bauzettel B)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
@@ -1198,7 +1247,7 @@
   {
    "id": "Q-UK7",
    "quelle": "kartenregeln A25, K16; strassenbau S20 und Klasse „Weg, Treppe“",
-   "inhalt": "Wo es zu steil wird, übernimmt eine Treppe (ab 22 %); Treppen zwischen Mitte und Platte",
+   "inhalt": "Wo es zu steil wird, übernimmt eine Treppe (ab 22 %); Treppen zwischen Mitte und Platte – Bauzettel B (01:52)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
@@ -1219,7 +1268,7 @@
   {
    "id": "Q-UK9",
    "quelle": "weltaufbau 5",
-   "inhalt": "Fallen, Schaden, Rutschen sind Mechaniken und werden einzeln entworfen",
+   "inhalt": "Fallen, Schaden, Rutschen sind Mechaniken und werden einzeln entworfen – entschieden 01:52: eigene Bewegungsregel neu entwerfen (System „bewegung“)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
@@ -1260,10 +1309,140 @@
   {
    "id": "Q-UK13",
    "quelle": "zaeune-durchgaenge 3.1 (Studie)",
-   "inhalt": "Bolz- und Basketballplatz mit hohem Ballfang, durchsichtig, zwei offene Eingänge",
+   "inhalt": "Bolz- und Basketballplatz mit hohem Ballfang, durchsichtig, zwei offene Eingänge – Bauzettel B (01:52)",
    "wohin": "Welt: Ufer und Kanten",
    "systeme": [
     "ufer"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW1",
+   "quelle": "re3-Studie 24 (Lesestand) und 0",
+   "inhalt": "Vor dem Bau: Kollision und Bewegung der Figur im Quelltext von GTA 3 und San Andreas im Wortlaut lesen (bisher nur „Überblick“ bzw. „nicht gelesen“); Lesekopien /home/claude/quellen/re3 und /sa",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW2",
+   "quelle": "zaeune-durchgaenge 7.5 (San Andreas, Untergründe)",
+   "inhalt": "Steilhang als Oberfläche (nicht hochrennen), „nicht sprinten“ auf Zäunen und Blech, Klettern als Voreinstellung; Kletterhöhe steht im Programm, nicht gemessen",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW3",
+   "quelle": "re3-Studie 3 und 23",
+   "inhalt": "Kollision in bis zu sechs Durchgängen je Schritt; wer feststeckt, wird markiert und gebremst; feste Reihenfolge im Spielschritt",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW4",
+   "quelle": "re3-Studie 34, R15",
+   "inhalt": "Untergründe als Tabelle (rund 180 Arten: Haftung, weiche Landung, Geräusch, durchschießbar)",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW5",
+   "quelle": "GTA-Originaldaten (San Andreas: surfinfo.dat, ped.dat, pedstats.dat, animgrp.dat; nur lesen)",
+   "inhalt": "Werte für Gehen, Rennen, Springen, Fallen, Untergründe nachsehen, bevor eine Zahl gesetzt wird",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-BW6",
+   "quelle": "weltaufbau 5",
+   "inhalt": "Fallen, Schaden, Rutschen sind Mechaniken mit eigenem Entwurf",
+   "wohin": "bewegung",
+   "systeme": [
+    "bewegung"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB1",
+   "quelle": "re3-Studie 25 und 31",
+   "inhalt": "Höhe als Plateaus mit Rampen (viele Straßen auf wenigen Stufen, Rampen dazwischen), nicht stetiges Gefälle; wenige Stufen von 5 bis 10 m",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB2",
+   "quelle": "kartenregeln A25, K16; strassenbau S20, Klasse „Weg, Treppe“",
+   "inhalt": "Treppen, wo es zu steil wird (ab 22 %); Treppen zwischen Mitte und Platte; Treppen zum Wasser",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB3",
+   "quelle": "kartenregeln H3",
+   "inhalt": "Erdgeschoss auf der bergseitigen Höhe, talseitig Hanggeschoss; über 3 m frei (entschieden 01:52)",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB4",
+   "quelle": "zaeune-durchgaenge 3.2, 3.5, 3.1",
+   "inhalt": "Kai: Hafen Poller, Geländer nur an Treppen; Kanal Geländer und Treppen zum Wasser; Sportplätze mit Ballfang (entschieden 01:52)",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB5",
+   "quelle": "re3-Studie 37",
+   "inhalt": "Zonen nach Charakter (150–250 m); Straßen in Standardlängen (5, 10, 20, 50 m); Kleinkram nach Untergrund",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB6",
+   "quelle": "strassenbau S21, S22",
+   "inhalt": "Kreuzungen eben (höchstens 4 %), Kuppen ausgerundet – Befund G an Kreuzungen",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
+   ],
+   "status": "offen"
+  },
+  {
+   "id": "Q-GB7",
+   "quelle": "gta2-Studie 2",
+   "inhalt": "Stadtbaudetails dreidimensional: Rampen, Treppen, Vorsprünge als eigene Bausteine",
+   "wohin": "generator",
+   "systeme": [
+    "generator"
    ],
    "status": "offen"
   }

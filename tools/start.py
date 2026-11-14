@@ -23,6 +23,13 @@ def main():
     for nr, t in fl: print('  %-4s %s' % (nr, t[:110]))
     cl = open('CLAUDE.md').read(); kurz = re.findall(r'^\d+\. \*\*([^*]+)\*\*', cl.split('## 3.')[0], re.M)
     print('\nKurzregeln (CLAUDE.md 2):'); [print('  ·', k) for k in kurz]
+    STUDIEN = ['docs/plan/re3-studie.md', 'docs/plan/gta2-studie.md', 'docs/plan/vorbilder.md', 'docs/plan/gameplay-recherche.md', 'docs/plan/ideen.md']   # Auftrag 14.11., 01:52: „Habe das Gefühl, dass du dich darauf auch nicht beruhst“
+    q = json.load(open('docs/plan/quellen.json')); fehlt = [f for f in STUDIEN[:3] if f not in q['systeme'].get(system, {}).get('lesen', [])]
+    print('\nStudien (GTA und andere Spiele):', ', '.join(os.path.basename(f) for f in STUDIEN))
+    if fehlt: print('  ! nicht in der Leseliste von „%s“: %s – prüfen, ob sie dazugehören' % (system, ', '.join(os.path.basename(f) for f in fehlt)))
+    pr = [e for e in q['eintraege'] if system in e.get('systeme', []) and re.match(r'R\d', e['id']) and e.get('status') == 'offen']
+    if pr: print('  offene R-Prinzipien für „%s“:' % system); [print('   ', e['id'], e['inhalt'][:100]) for e in pr]
+    print('GTA-Originaldaten auf dem Rechner (nur lesen): $HOME/mnt/Files--data (San Andreas), Files--1350288941_data (Vice City), Files--1379268102_standartnaya_papka_data (GTA 3); Quelltexte /home/claude/quellen/re3 und /sa – Werte dort nachsehen, bevor eine Zahl gesetzt wird.')
     print('\nVor dem Bau: Annahmen jedes Punkts aufschreiben und an den Daten prüfen; Ausgangswerte messen; Bauzettel mit „## Quellen“ und „## Annahmen“ zum Okay.')
     json.dump(dict(system=system, zeit=time.strftime('%Y-%m-%d %H:%M'), auftrag=auftrag, quellen_ok=ok), open('docs/plan/start.json', 'w'), ensure_ascii=False, indent=1)
     if not ok: print('\nQUELLEN-CHECK NICHT BESTANDEN – erst die Quellen in Ordnung bringen.'); sys.exit(1)
