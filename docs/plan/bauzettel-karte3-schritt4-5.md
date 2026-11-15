@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
-**Stand: Lieferung 0 und A gebaut; A bestätigt 15.11., 12:25 („rest passt“). Lieferung B: Zwischenstand unten, wartet auf das Okay.** Gehört zu `bauzettel-karte3.md`.
+**Stand: Lieferung 0 gebaut. Lieferung A: Sonderflächen und Nutzung gebaut; Teilung der Grundstücke wird nach Vorbild neu gebaut (F45) – Probe zum Okay. Lieferung B wartet.** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 
 ## Warum zusammen
@@ -145,3 +145,27 @@ Okay zum Planbild 01:07 („Go“) mit Änderungen: Schule mit Sportplatz → eh
 - Ein Haus je Grundstück passt zu den Breiten aus Lieferung A (geprüft: Median Giebelhaus 9 m, Gründerzeit 18 m).
 - Die Hochhausgruppe gehört an die Endstelle in Platte Ost (`lage.json`, Viertelbeschreibung Platte Ost) – Lage vor dem Bau an den Daten prüfen.
 - Siedlung und Zeilen stehen hinter Vorgarten bzw. Abstandsgrün, nicht an der Gehwegkante (Vorbild; kartenregeln P9).
+
+## Lieferung A, Nachbau – Teilung der Grundstücke nach Vorbild (Probe zum Okay, 15.11.2026, 13:05)
+Meldung 12:51: „Die Häuserlinien sind nicht besser … Machst du das nach System und im Bezug auf unsere Studien oder zeichnest du irgendwas?“ – Nein: die Teilung „jedes Feld zur nächsten Straße“ war erfunden (F45). Sie wird ersetzt.
+- **Regel** (`tools/karte3/teilung.py`):
+  1. Richtung des Blocks = Richtung, in der am meisten Front auf zwei gegenüberliegenden Seiten liegt (Straßen bis 20° davon zählen mit; schiefe Vierecke, A24).
+  2. Beide Seiten an einer Straße und Block tief genug → zwei Hausreihen, Rückgrenze gerade auf der Mitte zwischen den beiden Fronten (A23). Sonst eine Reihe bis zur hinteren Grenze.
+  3. Jede Reihe in gleich breite Grundstücke quer zur Front (Breiten aus Lieferung A). Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.
+  4. Linien werden aus dieser Regel gezeichnet (F44), nicht aus den Feldern.
+- **Probe:** `art/karte3/probe-teilung.png` (`tools/karte3/probe_teilung.py`), sechs Blöcke, darunter die vier Stellen deiner Bildschirmfotos, links bisher, rechts neu. Karte und Spieldatei sind unverändert.
+- **Nach dem Okay:** `flaechen.py` nutzt `teilung.py` statt der alten Regel; Prüfer `pruef_bau.py` bekommt dazu F12 „Seitengrenzen rechtwinklig zur Front (± 10°), Rückgrenze gerade, keine Grundstücke ohne Front“ und F13 „keine Dreiecke“ (Ecken < 30°); Ausgangswert mit der alten Regel vor dem Bau messen; dann Bilder an denselben Stellen und an 20 zufälligen Blöcken.
+
+### Quellen (Teilung)
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `kartenregeln.md` A23, A4, A24 | zwei Hausreihen mit Hof, längliche Blöcke 60 × 125 m, schiefe Vierecke | ganz gelesen 15.11., 13:05 |
+| `bauzettel-generator-neu.md` Abschnitt 8 (G6, Karte 2) | dieselbe Regel „nächste Straßenfront“ gab schon dort „Klumpen statt Streifen“ | gelesen 15.11., 13:06 |
+| [Greifswald, Denkmalbereich Burgstraße](https://www.greifswald.de/de/.galleries/Amt-60-Stadtbauamt/Baurecht/Denkmalbereichsverordnungen/Verordnung-ueber-den-Denkmalbereich-Greifswald-Burgstrasse-10-23-Baustrasse-21.pdf), [An den Wurthen](https://www.greifswald.de/de/.galleries/Amt-60-Stadtbauamt/Baurecht/Denkmalbereichsverordnungen/Verordnung-ueber-den-Denkmalbereich-Greifswald-An-den-Wurthen-4-20.pdf) | Parzellen längsrechteckig, in Hausbreite, von der Straße ins Blockinnere | gelesen 15.11., 13:10 |
+| [Wolgast, Gestaltungssatzung Altstadt](https://www.wolgast.de/fileadmin/Dateien/Buergerservice/Ortsrecht/Stadt%20Wolgast/FD%20Bauen/Gestaltungssatzung%20f%C3%BCr%20die%20historische%20Altstadt%20von%20Wolgast.pdf) | Abschnitte 6–15 m (Altstadt) | gelesen 15.11., 13:10 |
+| [Magdeburg, Gründerzeit](https://magdeburg.de/media/custom/698_5221_1.PDF) | Grundstück 18 m breit, 45 m tief, Vorderhaus, Seitenflügel, Hinterhaus | gelesen 15.11., 13:10 |
+| [Wien, Gründerzeitblock (Tabelle)](https://nachhaltigwirtschaften.at/resources/sdz_pdf/Tabellenblatt_AP2.pdf) | Block 120 × 60 m, 16 Parzellen, etwa 600 m², Gebäudetiefe 14 m | gelesen 15.11., 13:10 |
+
+### Annahmen (Teilung)
+- Eckgrundstücke liegen an zwei Straßen; die Querstraße bekommt keine eigenen Grundstücke, solange der Block länglich ist (A4). Bei fast quadratischen Blöcken gilt dasselbe – an der Probe geprüft (Bahnhofsviertel, Bild 3).
+- Zeilen der 50er in großen schiefen Blöcken bleiben eine Reihe tiefer Grundstücke (ein Grundstück je Zeile, Bahnhofsviertel Bild 4) – nicht gegen ein echtes Vorbild geprüft.
