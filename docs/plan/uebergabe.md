@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 17, 15.11.2026, 16:33)
+# THE BLOCK – Übergabe (Fassung 18, 15.11.2026, 17:17)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F48), `docs/plan/entscheidungen.md`.
 
@@ -25,17 +25,16 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43).
 
-## Nächster Schritt (Stand Fassung 17: Probe der Teilung und Antwort zu den Lücken liegen beim Projektinhaber)
-**Teilung nach Vorbild, Fassung 2** (`tools/karte3/teilung.py`, Aufträge 2026-11-15-1442 und -1600): N2 Breiten streuen, N3 Grenzen rechtwinklig zur eigenen Front, N4 Blockrand rundum (Kopfzone 20 m, auch in der Altstadt), Keile an den Nachbarn; seit 16:00 **Linien schließen an** (`_anschluss`, `_knick`, Schnitt genau an der Gehwegkante; Prüfungen F14/F14b), **Wohnhof der 50er** (ein Grundstück je Block, SB8b), **Siedlung 11–20 m** (SB9, Kleinsiedlung Reutershagen). Alles nur im Probebau (`/home/claude/werk/bau`, im nächsten Chat neu anlegen: `tools/` und `art/karte3` dorthin kopieren); `art/karte3` ist noch die alte Teilung.
-1. **Okay zur Probe abwarten** (`art/karte3/probe-teilung.png` mit acht Stellen und Vorbildern Hamburg, Dresden, Reutershagen; `probe-teilung-zufall.png`; `probe-luecken-1600.png`). Wortlaut in `probe_okay` der Aufträge 1442 und 1600.
-2. **Zwei Fragen an den Projektinhaber (Auftrag 1600, zweiter Prüfer 2.1, 2.2, 3.3):** Siedlung tiefere Blöcke (für 1 : 3 und 600 m²) oder so lassen? Heißt sie „Siedlung der 20er“ oder „der 30er“ (das Vorbild ist eine Kleinsiedlung der 30er)?
-3. **Vor dem Bau beheben** (Messung am Probebau, Tabellen im Bauzettel 4+5, Abschnitte „Einbau“ und „Nachtrag 16:33“):
-   - F14: 5 offene Enden (größte 2,1 m), vier an einer Blockgrenze bei (1119, 1620–1660); F14b 0,1 %.
+## Nächster Schritt (Stand Fassung 18: Teilung nach Vorbild ist in der Stadt gebaut, Auftrag 2026-11-15-1706)
+**Gebaut 17:06–17:16** nach dem Okay zur Probe („Passt glaube ich, sehe ja“): `art/karte3/karte.json` und `dist/der-block-karte3.html` mit der neuen Teilung (`teilung.py`: N2–N4, Linien schließen an; Wohnhof der 50er; Siedlung der 30er, 11–20 m). 3 383 Grundstücke. Ladetest und Sturzkarte bestanden. Neu zum Testen: je Nutzung ein Grundstück, gemeldeter Altstadtblock, zwei Befundstellen, Siedlung.
+1. **Rückmeldung des Projektinhabers zur Spieldatei** abwarten.
+2. **Frage an den Projektinhaber:** Wohnhof der 50er – ein Grundstück je Riegel (Vorbild Leipzig Windmühlenstraße: sechs Flurstücke für einen Straßenzug; dann wäre ein Riegel kaufbar, K15) oder je Block wie heute?
+3. **Vor Lieferung B beheben** (Messung `pruef_bau.py`, Tabellen im Bauzettel 4+5):
+   - F14: 5 offene Enden (größte 2,1 m bei (702, 1595)), vier an einer Blockgrenze bei (1119, 1620–1660); F14b 0,1 %.
    - F8/F4 an schrägen Straßen (Gründerzeit 32 „Streifen“, meist Messung); F4 Gewerbe 86 %, Hafen 87 %; F12a 10; F12b Gewerbe 86 %; F12c 13 Blöcke.
-   - Offene Befunde des zweiten Prüfers: Auftrag 1442 – 1.4, 2.1, 2.3, 2.6, 3.4, 3.5; Auftrag 1600 – 1.4 (Keil bei (724, 915)), 2.3 (Platz der Siedlung), 2.4, 3.4.
-4. **Bauen:** `gen.py` (Rückgabewert lesen, F47), alle Prüfer, `welt3.py`, Ladetest, Sturzkarte, Sprungpunkte „Test: Grundstücke …“, Spieldatei per Datei, hochladen, Übergabe neu fassen (`"lieferung": true`).
-5. **Danach N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe. Dazu ein Altstadt-Vorbild für Kopf- und Eckgrundstücke suchen (Altstadt-Ecke 14 m wurde verworfen, F48).
-6. **Erledigt:** Grundstückslinien an Blöcken mit drei Fronten (15:43); Antwort „Wie sauber müssen die Linien sein?“ (16:00, `nachpruefung-1115.md`: bis 0,5 m genau, weil Häuser auf den Linien bauen).
+   - Offene Befunde des zweiten Prüfers: Auftrag 1442 – 1.4, 2.1, 2.3, 2.6, 3.4, 3.5; Auftrag 1600 – 1.4 (Keil bei (724, 915)), 2.3 (Platz der Siedlung), 3.4.
+4. **N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe. Dazu die Kopfgrundstücke an der Querstraße: Lübeck Depenau zeigt traufständige Häuser von 8 m Tiefe (`stadtbau-regeln.md`, letzter Abschnitt); Grundstückstiefe dort nicht gefunden.
+5. **Danach Lieferung B** (Häuser).
 
 **Dev-Buch** am 16.11. beim ersten Auftrag nachziehen (Logbuch 15.11. aus `entscheidungen.md`, dann `python3 tools/buch.py`).
 
@@ -64,7 +63,7 @@
 | 1 Lageplan | abgenommen 14.11., 16:14 (`tools/karte3/lage.py` → `art/karte3/lage.json`) |
 | 2 Generator, Grundstufe | abgenommen 14.11., 17:53/18:00 (`gen.py`, `pruef.py`, `welt3.py` → `dist/der-block-karte3.html`) |
 | 3 Nebenstraßen und Blöcke | abgenommen 14.11., 22:03, danach Nachbesserungen (`netz.py`, `pruef_netz.py`, `bauzettel-karte3-schritt3.md`) |
-| 4 + 5 | `bauzettel-karte3-schritt4-5.md`. **Lieferung 0** (Kreuzungen, Kreisverkehr) fertig. **Lieferung A:** acht Sonderflächen und Flächenplan gebaut; Viertelgrenzen auf den Straßen (F43). **Teilung der Grundstücke nach Vorbild:** Fassung 2 (N2–N4) als Probe beim Projektinhaber (Auftrag 1442), Stadt nach dem Okay. **Lieferung B** (Häuser) wartet auf das Okay. |
+| 4 + 5 | `bauzettel-karte3-schritt4-5.md`. **Lieferung 0** (Kreuzungen, Kreisverkehr) fertig. **Lieferung A:** acht Sonderflächen und Flächenplan gebaut; Viertelgrenzen auf den Straßen (F43). **Teilung der Grundstücke nach Vorbild:** in der Stadt gebaut 15.11., 17:16 (Aufträge 1442, 1600, 1706). **Lieferung B** (Häuser) nach den offenen Befunden. |
 | 6 | offen (Autos, Ampeln, Schilder, Markierungen) |
 
 ## Entscheidungen vom 15.11. (Einzelheiten in `entscheidungen.md`)
@@ -79,10 +78,11 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **17:06 (Auftrag 1706):** Okay zur Probe, Stadt gebaut; Siedlung heißt „der 30er“; Suche im Netz (Leipzig Windmühlenstraße, Lübeck Depenau, Gründungsviertel).
 - **16:00 (Auftrag 1600):** Linien müssen bis 0,5 m genau anschließen (F14/F14b neu, offene Enden 3 098 → 5 im Probebau); 50er als Wohnhof (SB8b); Kleinsiedlung Reutershagen als Vorbild für SB9 (Siedlung 11–20 m); Altstadt-Ecke bleibt 20 m.
 
 ## Vorbilder und Referenzen
-Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 7): Regeln SB1–SB14 und SB8b mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
+Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 8): Regeln SB1–SB14 und SB8b mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
 - `archiv-1111/`: 24 Bilder (GTA-Karten neben ihren echten Vorbildern, Luftbilder dichter Städte, Häfen, Plattenbausiedlung).
 - `karten-1115/`: Altstadtpläne Lübeck (500-m-Balken, 2,0 m je Bildpunkt), Stralsund, Wismar, dazu das Messgitter Lübeck-West.
 - `kataster-1115/`: Urkataster Iphofen, Katasterblatt Dresden Altstadt 21, Urkataster Marktbreit (ohne Maßstab).
@@ -102,7 +102,7 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 7): Regeln SB1–SB14
 |---|---|---|
 | Wasser, Bahn, Hauptstraßen, Viertel, Höhe, Kai, Damm, Brücken | fertig (Schritt 1–2) | Fehler – bitte melden |
 | Nebenstraßen, Kreuzungen, Blockgrößen, Wendekreise, Fußgängerzone am Markt | fertig (Schritt 3) | Fehler – bitte melden |
-| Farbige Flächen mit dunklen Linien (Nutzung, Grundstücke) | Nutzung fertig; **die Grundstückslinien sind noch die alte, falsche Teilung** (wird ersetzt) | Linien noch nicht beurteilen |
+| Farbige Flächen mit dunklen Linien (Nutzung, Grundstücke) | Teilung nach Vorbild gebaut (15.11., 17:16); zwei bekannte Befundstellen als Sprungpunkt | Fehler – bitte melden |
 | Acht Sonderflächen, rötlich | feste Flächen; Gebäude in Lieferung C | Lage oder Größe ändern geht jederzeit |
 | Keine Häuser | Lieferung B | – |
 | Leere Plätze und Parks, keine Bäume, Laternen, Läden | Schritt 5 | – |

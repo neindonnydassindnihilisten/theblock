@@ -46,7 +46,7 @@ for k, u in enumerate(K['nutzungen']):
 out = Image.new('RGB', (W0, H0 + leg.height), 'white'); out.paste(ganz, (0, 0)); out.paste(leg, (0, H0)); out.save('art/karte3/plan-flaechen.png')
 nah = [bild(880, 1560, 1540, 1995, 1.5, 'Altstadt: Giebelhäuser, Sonderflächen, Markt'),
        bild(1700, 1200, 2304, 1700, 1.1, 'Ostvorstadt: Gründerzeit-Blockrand, Kaserne'),
-       bild(640, 540, 1200, 900, 1.2, 'Nordvorstadt: Siedlung der 20er (Mitte) und Gründerzeit an den Straßen'),
+       bild(640, 540, 1200, 900, 1.2, 'Nordvorstadt: Siedlung der 30er (Mitte) und Gründerzeit an den Straßen'),
        bild(0, 1480, 760, 1990, .9, 'Hafenvorstadt und Hafen West')]
 Wn = max(nah[0].width, nah[2].width) + max(nah[1].width, nah[3].width) + 10; Hn = max(nah[0].height + nah[2].height, nah[1].height + nah[3].height) + 10
 sh = Image.new('RGB', (Wn, Hn), 'white'); sh.paste(nah[0], (0, 0)); sh.paste(nah[2], (0, nah[0].height + 10))

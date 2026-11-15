@@ -237,3 +237,8 @@ Meldung 12:51: „Die Häuserlinien sind nicht besser … Machst du das nach Sys
 - **Siedlung 11–20 m:** eigene Wahl aus 1 : 3 bis 1 : 5; mit den heutigen Blöcken (rund 30 m Grundstückstiefe) erreicht sie das Verhältnis nicht (Prüfer 2.1, 2.2) – zur Entscheidung.
 
 **Zweiter Prüfer (Antwort bis 16:27, 15 Befunde, Feld `pruefer_vorab` im Auftrag 1600):** behoben 1.1–1.3, 1.5, 2.5, 2.6, 3.1, 3.2; zur Entscheidung 2.1/2.2 und 3.3 (Siedlung); offen 1.4 (Keil bei (724, 915)), 1.6 (eigene Zahlen, oben als Annahmen), 2.3 (Platz der Siedlung), 2.4 (5 offene Enden), 3.4 (Wohnhof: ein Grundstück je Block ist Entscheidung, kein Flurstücksplan).
+
+## Lieferung A, Teilung in der Stadt gebaut (15.11.2026, 17:16; Auftrag 17:06 nach dem Okay zur Probe)
+- `lage.py`, `gen.py`, `pruef_netz.py`, `pruef.py` ohne Fehler (Rückgabewert 0); `pruef_bau.py` mit den bekannten offenen Befunden (F4 Gewerbe/Hafen, F8 Streifen-Messung, F12a 10, F12b Gewerbe, F12c 13 Blöcke, F14 5 Enden) – dieselben Zahlen wie der Probebau, sie stehen in der Übergabe als „vor Lieferung B beheben“.
+- `welt3.py` → `dist/der-block-karte3.html` (2,6 MB, 71 Sprungpunkte). Ladetest bestanden, die neuen Sprungpunkte fotografiert (Linien sichtbar, auch aus Sicht der Figur). Sturzkarte ohne Fehler.
+- Neu zum Testen: je Nutzung ein Grundstück, „Test: Grundstückslinien – gemeldeter Altstadtblock“, „… – offenes Ende (Befund)“, „… – Blockgrenze ohne Linie (Befund)“, „Test: Grundstücke – Siedlung der 30er“. Die Sonderflächen sind aus „Neu zum Testen“ heraus.

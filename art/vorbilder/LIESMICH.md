@@ -77,3 +77,12 @@ Nur zum Vergleichen, nie an fal (CLAUDE.md 10). Die Straßenkarte ist ein Stockb
 | SB8b Wohnhof der 50er | Flurstücksplan eines Wohnhofs (z. B. Rostock Reutershagen I) | **teilweise** (16:00, Antwort „2. Ja“: Luftbild `reutershagen-1115/luftbild-wohnhoefe-50er.jpg` trägt die Form; Flurstücke fehlen) |
 | SB9 Siedlung | Kleinsiedlung mit Flurstücken | **da** (16:00, Antwort „3. Ja“: `reutershagen-1115/bebauungsplan-kleinsiedlung-schutow-1930er.jpg`; eine Kleinsiedlung der 30er, Hufeisensiedlung fehlt weiter) |
 | SB14 Planstadt am Hafen | Bad Karlshafen, Idealplan um 1700 | fehlt |
+
+
+## Suche 17:06 (Auftrag 2026-11-15-1706, „suche selber im internet nach passendem“; Stand 17:16)
+Gesucht: ein Flurstücksplan eines Wohnhofs der 50er (SB8b) und ein Altstadtplan mit Eck- und Kopfgrundstücken (SB5, N1). **Kein Bild mit Maßstab gefunden**, das hier abgelegt werden könnte (Pläne liegen meist als Geoportal-Karte oder PDF hinter Seiten, die von hier nicht geladen werden). Gefunden wurden Texte mit Zahlen:
+| Quelle | Was sie zeigt | Für |
+|---|---|---|
+| Denkmalliste Sachsen, Wohnanlage Windmühlenstraße Leipzig (1952–1954, Nationale Bautradition): [Denkmaldokument](https://denkmalliste.denkmalpflege.sachsen.de/CardoMap/Denkmalliste_Report.aspx?HIDA_Nr=09297252) | Hausnummern 2–20 auf **sechs Flurstücken** (4545, 4546, 4548, 4550, 4579, 4882); Blöcke mit je 2 Eingängen und 20 Achsen | SB8b: ein 50er-Block hat heute mehrere Flurstücke, etwa eines je Wohnblock – nicht eines je Block (zweiter Prüfer 3.4) |
+| Lübeck, B-Plan 01.17.00 Große Petersgrube, Begründung: [PDF](https://www.luebeck.de/file/b-01-17-00-i-begr.pdf) | an der Querstraße (Depenau) traufständige Häuser, 2–3 Geschosse, **8 m tief**; das Eckhaus zu beiden Straßen traufständig; an der Grube giebelständige Vorderhäuser 6–11 m breit, 15–19 m tief, mit Seitenflügeln und großen Höfen | SB5/SB7, N1: Kopfgrundstücke der Altstadt an der Querstraße (flache Häuser) |
+| Lübeck, Gründungsviertel: [AG Historische Städte](https://www.ag-historische-staedte.de/projekte/detail/4-Das-Gruendungsviertel-), [Vorlage 2003](https://www.luebeck.de/file/ag08.pdf) | 38 Parzellen in zwei Blöcken auf rund 10 000 m² (im Mittel rund 260 m², eigene Rechnung); Breiten 5–12 m; Ecken an den Querstraßen gelten als Schlüsselgrundstücke | SB6, N1 |

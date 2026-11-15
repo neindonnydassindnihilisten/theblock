@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # THE BLOCK – Karte 3, Schritt 1: Lageplan (Makro). Bauzettel docs/plan/bauzettel-karte3.md, Okay 14.11.2026, 15:42.
-# Vorbild: SB1 (Viertelgrenzen), SB2 (Altstadt am Hafen), SB9 (Siedlung der 20er), SB10 (Dichte, Nutzung), SB11 (Sonderflächen) – docs/plan/stadtbau-regeln.md
+# Vorbild: SB1 (Viertelgrenzen), SB2 (Altstadt am Hafen), SB9 (Siedlung der 30er, bis 15.11. „der 20er“; Name nach dem Vorbild Kleinsiedlung, Auftrag 17:06), SB10 (Dichte, Nutzung), SB11 (Sonderflächen) – docs/plan/stadtbau-regeln.md
 # Schreibt art/karte3/lage.json (die Lage in Metern; der Generator liest sie in Schritt 2) und art/karte3/lageplan.png.
 # Koordinaten: x nach Osten, y nach Süden, 0 … 2304 m (768 Felder zu 3 m). Höhe in Metern über dem Wasser.
 # Alle Namen sind Platzhalter.
@@ -71,7 +71,7 @@ L['viertel'] = [
        p=[[1600,1200],[2240,1200],[2240,2038],[1625,2045],[1625,1985],[1715,1985],[1715,1545],[1505,1455]]),
   dict(n='Bahngelände', art='Bahndamm (+5,5 m) mit Stützmauern in der Stadt, Bahnhof, Stellwerk', zeit='19. Jh.', schicht='–',
        p=[[0,1068],[900,1068],[1450,1070],[1800,1040],[2050,940],[2240,860],[2240,868],[2050,948],[1800,1048],[1490,1080],[1490,1105],[0,1105]]),
-  dict(n='Nordvorstadt', art='Gründerzeit an den Chausseen, Siedlung der 20er, Schule, Sportplatz', zeit='1900–1930', schicht='einfach',
+  dict(n='Nordvorstadt', art='Gründerzeit an den Chausseen, Siedlung der 30er, Schule, Sportplatz', zeit='1900–1930', schicht='einfach',
        p=[[297,560],[1850,560],[1850,720],[2050,940],[1800,1040],[1450,1070],[900,1068],[0,1068],[0,640],[450,640]]),
   dict(n='Kleingärten West', art='Lauben, Vereinsheim, Wege; an der Chaussee', zeit='20er–DDR', schicht='–',
        p=[[0,430],[220,520],[297,560],[450,640],[0,640]]),
@@ -171,9 +171,9 @@ L['sonderflaechen'] = [
   dict(n='Krankenhaus', viertel='Nordvorstadt', ring=[1409, 560, 1604, 800], kl='wohn', vorbild='Bezirkskrankenhaus in Pavillons, Park dazwischen; Hauptzufahrt Plattenstraße'),
   dict(n='ehemalige Fabrik', viertel='Nordvorstadt', ring=[760, 900, 920, 1045], kl='wohn', vorbild='Backsteinfabrik um 1900 wie das Kesselhaus: Hallen mit Sheddach, Schornstein, Hof mit Gleisrest; seit der Wende leer'),
 ]
-# Nutzungsbereiche (Lieferung A, zweiter Teil, 15.11.2026): Teile eines Viertels mit eigener Nutzung. Siedlung der 20er als eigene Ecke der Nordvorstadt (kartenregeln P9:
+# Nutzungsbereiche (Lieferung A, zweiter Teil, 15.11.2026): Teile eines Viertels mit eigener Nutzung. Siedlung der 30er als eigene Ecke der Nordvorstadt (kartenregeln P9:
 # „niedrige Zeilen, Mietergärten“) – nur Blöcke, die nicht an Haupt- oder Sammelstraßen liegen (dort Gründerzeit). Vorschlag, Lage änderbar.
-L['nutzungsbereiche'] = [dict(n='Siedlung der 20er', viertel='Nordvorstadt', p=[[720, 620], [1120, 620], [1120, 860], [720, 860]])]
+L['nutzungsbereiche'] = [dict(n='Siedlung der 30er', viertel='Nordvorstadt', p=[[720, 620], [1120, 620], [1120, 860], [720, 860]])]
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild
 L['orte'] = [

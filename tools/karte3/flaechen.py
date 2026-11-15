@@ -4,7 +4,7 @@
 # Aufgerufen von gen.py nach dem Netz und den Sonderflächen. Ändert keine Felder (T); schreibt Nutzung und Grundstück je Feld.
 # Regeln:
 #   - Nutzung je Viertel (Tabelle VIERTEL); Nordvorstadt: Blöcke an Haupt- und Sammelstraßen Gründerzeit, Blöcke in einem Nutzungsbereich der Lage
-#     (lage.json, nutzungsbereiche: Siedlung der 20er, kartenregeln P9) Siedlung, sonst Gründerzeit. Sonderflächen je ein Grundstück.
+#     (lage.json, nutzungsbereiche: Siedlung der 30er, kartenregeln P9) Siedlung, sonst Gründerzeit. Sonderflächen je ein Grundstück.
 #   - „front“: Teilung nach Vorbild aus teilung.py (seit 15.11.2026, Auftrag 14:42; ersetzt „jedes Feld zur nächsten Straße“, F45): zwei Hausreihen mit
 #     Rückgrenze in der Mitte, Seitengrenzen rechtwinklig zur eigenen Front, Breiten streuen in min–max, kurze Seiten ab 55 m mit eigenen Grundstücken.
 #     Linien aus teilung.linien (F44); dazu nur die Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte) aus dem Umriss.
@@ -21,7 +21,7 @@ NUTZUNGEN = [
     dict(code=30, n='Giebelhäuser der Altstadt', teilung='front', min=6, ziel=8, max=11, farbe=[226, 196, 160], vorbild='Hansestadt: Giebelhäuser 6–9 m breit, tief, Hof hinten (Stralsund, Wismar)'),
     dict(code=31, n='Gründerzeit-Blockrand', teilung='front', min=12, ziel=18, max=26, farbe=[222, 205, 170], vorbild='Mietshäuser um 1900, 15–22 m Front, Seitenflügel und Hinterhof'),
     dict(code=32, n='Altbau der Hafenvorstadt', teilung='front', min=10, ziel=15, max=22, farbe=[218, 192, 168], vorbild='dichter, älterer Altbau an der Landstraße, schmaler als Gründerzeit'),
-    dict(code=33, n='Siedlung der 20er', teilung='front', min=11, ziel=15, max=20, farbe=[205, 214, 168], vorbild='Kleinsiedlung Rostock-Reutershagen (Bebauungsplan, art/vorbilder/reutershagen-1115): ein kleines Haus je Grundstück, vorn Vorgarten, hinten Nutzgarten; Grundstücke 1 : 3 bis 1 : 5; Siedlerstelle bis hinunter auf 600 m² (Wolf 1932, Vorstädtische Kleinsiedlung in Gesetz und Praxis), Freital 1 000–1 800 m²; Breite 11–20 m (eigene Wahl aus 1 : 3 bis 1 : 5)'),
+    dict(code=33, n='Siedlung der 30er', teilung='front', min=11, ziel=15, max=20, farbe=[205, 214, 168], vorbild='Kleinsiedlung Rostock-Reutershagen (Bebauungsplan, art/vorbilder/reutershagen-1115): ein kleines Haus je Grundstück, vorn Vorgarten, hinten Nutzgarten; Grundstücke 1 : 3 bis 1 : 5; Siedlerstelle bis hinunter auf 600 m² (Wolf 1932, Vorstädtische Kleinsiedlung in Gesetz und Praxis), Freital 1 000–1 800 m²; Breite 11–20 m (eigene Wahl aus 1 : 3 bis 1 : 5)'),
     dict(code=34, n='Wohnhof der 50er', teilung='ganz', min=0, ziel=0, max=0, farbe=[214, 210, 190], vorbild='Reutershagen I (1953–1957, Luftbild art/vorbilder/reutershagen-1115): Riegel am Blockrand um einen grünen Hof, Ecklücken, Eckbau mit Läden; ein Grundstück je Block (Entscheidung 15.11., 16:00)'),
     dict(code=35, n='Platte (Wohnhof)', teilung='ganz', min=0, ziel=0, max=0, farbe=[200, 200, 206], vorbild='Riegel um einen Hof; ein Grundstück je Hof'),
     dict(code=36, n='Gewerbe', teilung='front', min=35, ziel=55, max=90, farbe=[200, 190, 205], vorbild='Baumarkt, Autohändler, Lager nach 1990: große Grundstücke mit Hof und Parkplatz'),
@@ -32,7 +32,7 @@ NUTZUNGEN = [
 NUTZ = {u['code']: u for u in NUTZUNGEN}
 VIERTEL = {'Altstadt': 30, 'Ostvorstadt': 31, 'Nordvorstadt': 31, 'Hafenvorstadt mit der Meile': 32, 'Bahnhofsviertel': 34, 'Platte West': 35, 'Platte Ost': 35,
            'Gewerbe am Güterbahnhof': 36, 'Hafen West': 37, 'Stadthafen': 38}
-BEREICH_CODE = {'Siedlung der 20er': 33}
+BEREICH_CODE = {'Siedlung der 30er': 33}
 
 
 def _segs_von(p):

@@ -11,7 +11,7 @@ def rle(r, dt):
     return a.reshape(N, N)
 T = rle(K['t'], np.uint8); NU = rle(K['nutzung'], np.uint8)
 lab, n = ndi.label(T == 8)
-VN = {30: 'Altstadt (Giebel)', 31: 'Gründerzeit', 32: 'Hafenvorstadt', 33: '20er', 34: '50er', 36: 'Gewerbe', 37: 'Hafen', 38: 'Speicher'}
+VN = {30: 'Altstadt (Giebel)', 31: 'Gründerzeit', 32: 'Hafenvorstadt', 33: '30er', 34: '50er', 36: 'Gewerbe', 37: 'Hafen', 38: 'Speicher'}
 res = {}
 for sl, b in zip(ndi.find_objects(lab), range(1, n + 1)):
     m = lab[sl] == b; jj, ii = np.nonzero(m); nu = np.bincount(NU[sl][m]).argmax()
