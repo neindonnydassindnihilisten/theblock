@@ -11,6 +11,8 @@
 #              das im Doc steht, und die Regel, die daraus für den Schritt gilt.
 #   probe      Aufträge mit „neue_regel“: erst Probe, dann Stadt – Feld „probe“ (Bild existiert, mindestens 4 Stellen) und „pruefer_vorab“ (Antwort des zweiten
 #              Prüfers auf „Was davon gibt es in echt nicht?“, docs/plan/pruefer-vorlage.md) und „probe_okay“ (Wortlaut des Projektinhabers).
+#   vollstaendig  Übergabe vollständig (Auftrag 15.11., 13:52 „double check“): jeder genannte Pfad existiert, die höchste Fehlernummer F… und die höchste SB-Regel
+#              stehen drin, jeder Auftrag von heute ist mit seiner Uhrzeit erwähnt, fünf Regeln, Arbeitsstand sauber und hochgeladen (ohne --ohne-git).
 #   uebergabe  Aufträge mit „lieferung“: docs/plan/uebergabe.md ist nach dem Auftrag neu gefasst und hat „## Die fünf wichtigsten Regeln für den nächsten Schritt“ mit 5 Punkten.
 import sys, os, re, json, time, glob, subprocess, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -109,8 +111,32 @@ def uebergabe():
     if not m or len(re.findall(r'^\d\. ', m[1], re.M)) != 5: fehl.append('Abschnitt „Die fünf wichtigsten Regeln für den nächsten Schritt“ mit 5 Punkten fehlt')
     print('ok – Übergabe neu gefasst' if not fehl else 'FEHLER: ' + ' · '.join(fehl)); return not fehl
 
+def vollstaendig():
+    f = 'docs/plan/uebergabe.md'; s = open(f).read(); fehl = []
+    for p in sorted(set(re.findall(r'`([^`\s<>*]+)`', s))):
+        if p.startswith(('claude/', 'http', 'HEAD', 'origin', 'neindonnydassindnihilisten/')) or '=' in p or not re.search(r'/|\.(md|py|json|cjs|html|png|jpg|gif|sh)$', p): continue
+        kand = [p, 'docs/plan/' + p, 'tools/' + p, 'tools/karte3/' + p, 'art/vorbilder/' + p, 'art/karte3/' + p, 'test/' + p]
+        if not any(glob.glob(k) or os.path.exists(k.rstrip('/')) for k in kand): fehl.append('Pfad fehlt: %s' % p)
+    fmax = max(int(n) for n in re.findall(r'\*\*F(\d+) –', open('docs/plan/arbeitsregeln.md').read()))
+    if 'F%d' % fmax not in s: fehl.append('höchster Fehler F%d nicht erwähnt' % fmax)
+    sbmax = max(int(n) for n in re.findall(r'^\| SB(\d+) \|', open('docs/plan/stadtbau-regeln.md').read(), re.M))
+    if 'SB%d' % sbmax not in s: fehl.append('SB%d nicht erwähnt' % sbmax)
+    heute = time.strftime('%Y-%m-%d')
+    for A in json.load(open('docs/plan/auftraege.json'))['auftraege']:
+        if A['zeit'].startswith(heute) and A['zeit'][11:] >= '12:00' and A['zeit'][11:] not in s: fehl.append('Auftrag %s (%s) nicht erwähnt' % (A['id'], A['zeit'][11:]))
+    m = re.search(r'## Die fünf wichtigsten Regeln für den nächsten Schritt\n(.*?)(?:\n## |\Z)', s, re.S)
+    if not m or len(re.findall(r'^\d\. ', m[1], re.M)) != 5: fehl.append('fünf Regeln fehlen')
+    if '--ohne-git' not in sys.argv:
+        st = subprocess.run(['git', 'status', '--porcelain'], capture_output=True, text=True).stdout.strip()
+        st = '\n'.join(z for z in st.split('\n') if z and not z.endswith('docs/plan/start.json') and not z.endswith('abnahme-letzter.md'))
+        if st: fehl.append('nicht eingecheckt: ' + st.replace('\n', ', ')[:200])
+        lok = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        fern = subprocess.run(['git', 'ls-remote', 'origin', 'claude/karte3'], capture_output=True, text=True, timeout=60).stdout.split()
+        if not fern or fern[0] != lok: fehl.append('nicht hochgeladen (lokal %s, GitHub %s)' % (lok[:7], fern[0][:7] if fern else '–'))
+    print('ok – Übergabe vollständig' if not fehl else 'FEHLER: ' + ' · '.join(fehl[:10])); return not fehl
+
 if __name__ == '__main__':
     was = sys.argv[1] if len(sys.argv) > 1 else ''
-    f = dict(start=start, uhrzeit=uhrzeiten, bauzettel=bauzettel, vorbild=vorbild, gelesen=gelesen, probe=probe, uebergabe=uebergabe).get(was)
+    f = dict(start=start, uhrzeit=uhrzeiten, bauzettel=bauzettel, vorbild=vorbild, gelesen=gelesen, probe=probe, uebergabe=uebergabe, vollstaendig=vollstaendig).get(was)
     if not f: print(__doc__ or 'Aufruf: regelcheck.py start|uhrzeit|bauzettel'); sys.exit(2)
     sys.exit(0 if f() else 1)

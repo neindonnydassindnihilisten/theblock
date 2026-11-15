@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
-**Stand: Lieferung 0 gebaut. Lieferung A: Sonderflächen und Nutzung gebaut; Teilung der Grundstücke wird nach Vorbild neu gebaut (F45) – Probe zum Okay. Lieferung B wartet.** Gehört zu `bauzettel-karte3.md`.
+**Stand: Lieferung 0 gebaut. Lieferung A: Sonderflächen und Nutzung gebaut; Teilung der Grundstücke nach Vorbild (F45): Probe bestätigt 15.11., 13:12, Einbau ist der nächste Schritt (Übergabe, „Nächster Schritt“). Lieferung B wartet; neu dafür: traufständige Eckhäuser (beschlossen 13:41), Seitenflügel-Regeln (`stadtbau-regeln.md` SB7).** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 
 ## Warum zusammen

@@ -1,9 +1,9 @@
-# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 3, 15.11.2026, 13:45)
+# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 4, 15.11.2026, 13:54)
 
 **Eine Seite für alles, was Formen bestimmt:** Viertel, Straßen, Blöcke, Grundstücke, Häuser. Jede Regel hat eine Nummer (SB…), ein Vorbild und ihren Ort im Code.
 Jede Bauregel im Generator nennt im Kopf ihre SB-Nummern (`# Vorbild: SB…`); die Abnahme prüft das (`tools/regelcheck.py vorbild`). Eine Regel ohne Vorbild wird nicht gebaut (F45).
 Vorbildbilder gehören nach `art/vorbilder/` und neben jedes Probebild („Sieht das in echt so aus?“ als Vergleich, nicht als Eindruck). Stand der Bilder: `art/vorbilder/LIESMICH.md`.
-Fassung 2: Vorbildstädte Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt und Glückstadt (Abschnitt unten). Fassung 3: SB13, SB14 und die traufständigen Eckhäuser **beschlossen 15.11., 13:41** („Zu deinen Vorschlägen: Ja“); Auswertung der Altstadtkarten Lübeck, Stralsund und Wismar (letzter Abschnitt) mit Vorschlägen V1–V5 (nicht beschlossen).
+Fassung 2: Vorbildstädte Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt und Glückstadt (Abschnitt unten). Fassung 3: SB13, SB14 und die traufständigen Eckhäuser **beschlossen 15.11., 13:41** („Zu deinen Vorschlägen: Ja“); Auswertung der Altstadtkarten Lübeck, Stralsund und Wismar (letzter Abschnitt) mit Vorschlägen V1–V5: **V1–V4 beschlossen 15.11., 13:52, V5 abgelehnt** („1. Ja 2. ja 3. ja 4. Ja 5. ne“). Fassung 4: Katasterkarten Iphofen, Dresden, Marktbreit (letzter Abschnitt).
 
 | Nr. | Regel | Vorbild (Quelle) | Im Code | Prüfung |
 |---|---|---|---|---|
@@ -123,11 +123,37 @@ Unsere Altstadt ist ein Drittel bis die Hälfte so groß wie die Vorbilder. Das 
 - SB13: Gänge in tiefen Blöcken.
 - Bahnhof vor der Altstadt (wie unser Bahnhofsviertel); Wallanlagen als Grünring (wie unsere Wallanlagen).
 
-**Vorschläge aus den Karten (nicht beschlossen, Design fragen):**
-- **V1 Gassen rechtwinklig zum Wasser:** In Lübeck und Stralsund laufen die meisten Altstadtgassen hinab zum Ufer, die Längsstraßen auf dem Rücken. Bei uns zuerst prüfen, wie viele Altstadtgassen rechtwinklig zum Kai stehen; dann entscheiden.
+**Vorschläge aus den Karten – V1–V4 beschlossen 15.11., 13:52 (Bau später, je mit Bauzettel und Probe), V5 abgelehnt:**
+- **V1 Gassen rechtwinklig zum Wasser:** In Lübeck und Stralsund laufen die meisten Altstadtgassen hinab zum Ufer, die Längsstraßen auf dem Rücken. Ausgangswert 15.11., 13:52 (`karte.json`, 86 Straßen der Klassen Gasse, Wohn, Fuß und Sammel in der Altstadt): 56 % der Länge Nord-Süd, also rechtwinklig zum Kai im Süden; 44 % Ost-West; nichts schräg. Ziel und Messung kommen in den Bauzettel.
 - **V2 Pfarrkirchen verteilt:**
   - In allen drei Städten hat jedes Viertel der Altstadt seine eigene große Kirche mit Kirchhof: Lübeck 5, Stralsund 3, Wismar 3 und mehr.
   - Wir haben eine Hauptkirche. Vorschlag: eine zweite Kirche am anderen Ende der Altstadt, als Sonderfläche.
 - **V3 Hafenbahn:** In Stralsund und Wismar liegen die Gleise direkt am Kai. Vorschlag: ein Gleis vom Güterbahnhof zum Hafen West.
 - **V4 Tore und Dämme:** An den Enden der Hauptachsen stehen Tore, über das Wasser führen Dämme oder Brücken, und die Vorstädte heißen nach ihrem Tor. Namen sind Design und werden gefragt.
-- **V5 Zweiter Markt:** Stralsund hat einen Alten und einen Neuen Markt mit einer Fußgängerachse dazwischen. Das ist nur ein Gedanke, denn der Platz in unserer Altstadt ist knapp.
+- ~~**V5 Zweiter Markt**~~ – abgelehnt 15.11., 13:52.
+
+## Auswertung der Katasterkarten (15.11.2026, 13:54; Karten in `art/vorbilder/kataster-1115/`)
+Die drei Karten haben keinen Maßstab. Was hier steht, ist am Bild beobachtet und nicht gemessen.
+
+- **Iphofen (Urkataster):**
+  - **Form:** Eine ummauerte Kleinstadt, innen eine Ringgasse an der Mauer, außen Wall und Graben als Grüngürtel.
+  - **Blöcke** sind unregelmäßige Vierecke. Die Grundstücke sind klein und fast ganz bebaut, mit kleinen Höfen.
+  - **Grenzen:** Die Seitengrenzen stehen meist rechtwinklig zur Straße; in schiefen Blöcken werden die Grundstücke zu Trapezen.
+  - **Kirche** und große Höfe nehmen je einen eigenen Block ein. Zwei Tore liegen an den Enden der Hauptstraße.
+- **Dresden, Altstadt Blatt 21 (Vorstadtrand):**
+  - **Grundstücke:** lange, schmale Streifen rechtwinklig zur Straße. Das Haus steht vorn, oft mit einem Seitenflügel an einer Seitengrenze; dahinter liegen Hof und Garten.
+  - **Ungleiche Tiefen:** Die Rückgrenze liegt nicht immer genau in der Mitte. Wo ein Block tief ist, reichen die Grundstücke einer Seite weiter hinein.
+  - **Spitze Ecken:** Wo zwei Straßen schräg zusammenkommen, gibt es **Keilgrundstücke** in der spitzen Ecke. Auch dort stehen die Seitengrenzen rechtwinklig zur eigenen Straße.
+  - **Großflächen:** Große Gärten oder Lagerflächen bleiben als ein Grundstück im Blockinneren.
+- **Marktbreit (Urkataster):**
+  - **Stadt:** ein Platz mit Kirche in der Mitte, enge Grundstücke an der Straße.
+  - **Am Wasser:** Am Bach stehen die Häuser mit dem Rücken zum Wasser in einer Reihe. Außerhalb der Mauer liegen ein Zimmerplatz (Holzlagerplatz) und eine Schiffstation mit Halle.
+  - **Vor der Mauer:** Gärten und Felder in langen Streifen.
+
+**Folgen für die nächsten Schritte:**
+- **F12** (Seitengrenzen rechtwinklig zur Front ±10°) passt zu allen drei Karten.
+- **F13** (keine Dreiecke, keine Ecken unter 30°) muss eine Ausnahme bekommen: Keile und spitze Ecken sind erlaubt, wenn der Block selbst an dieser Stelle eine spitze Ecke hat (Dresden). Ein Keil mitten im Block bleibt ein Fehler.
+- **SB5:** Rückgrenze in der Mitte mit Spielraum. Ungleiche Tiefen bis etwa 1 : 2 kommen in echt vor (Dresden), Sterne und Diagonalen nicht.
+- **SB7 (Lieferung B):** Seitenflügel entlang einer Seitengrenze, wie in Dresden und Lübeck.
+- **SB13:** Die tiefen Blöcke mit Gärten innen passen zu Gängen und Höfen.
+- **Wallanlagen:** Eine Ringgasse innen an der Mauer gibt es in Iphofen und Lübeck (An der Mauer). Sie gehört in den Bauzettel zu V4.

@@ -105,6 +105,13 @@
    "erwartet": [
     "^ok"
    ]
+  },
+  "Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py vollstaendig --ohne-git",
+   "erwartet": [
+    "^ok"
+   ]
   }
  },
  "auftraege": [
@@ -11348,6 +11355,102 @@
        "enthaelt": [
         "karten-1115",
         "Auswertung"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-15-1352",
+   "zeit": "2026-11-15 13:52",
+   "wortlaut": "1. Ja 2. ja 3. ja 4. Ja 5. ne · Bereite alles für die Übergabe vor, double check ob alles vollständig ist, damit im nächsten chat neu bekannte und alt bekannte fehler vermieden werden können. Vorbilder Kataster die ich gefunden habe im Anhang [Iphofen, Dresden, Marktbreit]",
+   "bezug": "V1–V4 beschlossen, V5 abgelehnt; Katastervorbilder; Übergabe vollständig neu fassen und prüfen. Eintrag erst um 13:53 nach Beginn der Arbeit (F46, selbst gemeldet).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "V1–V4 beschlossen, V5 abgelehnt, festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "V1–V4 beschlossen 15.11., 13:52",
+        "V5 abgelehnt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Katastervorbilder abgelegt und ausgewertet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/vorbilder/kataster-1115/ | wc -l",
+       "erwartet": [
+        "^3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "kataster-1115"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "## Auswertung der Katasterkarten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Übergabe vollständig neu gefasst (Stand, nächster Schritt, Regeln, Fehler alt und neu, Ablauf, Orte)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "## Die fünf wichtigsten Regeln für den nächsten Schritt",
+        "## Fehler, die im nächsten Chat drohen",
+        "F46",
+        "## Nächster Schritt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Double check: Vollständigkeitsprüfung der Übergabe (Pfade, Fehlerliste, Entscheidungen, hochgeladen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py vollstaendig",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Neue Fehler dieses Chats in der Fehlerliste (F46)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "**F46 –"
        ]
       }
      ]

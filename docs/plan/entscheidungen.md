@@ -1417,3 +1417,9 @@ Die Abnahme prüft das mit `regelcheck.py`. Die Vorbildbilder fehlen noch, weil 
 „Zu deinen Vorschlägen: Ja“: beschlossen sind SB13 (Gänge und Höfe), SB14 (kleines Binnenbecken nach Bad Karlshafen) und traufständige Eckhäuser in Lieferung B. Gebaut wird später.
 
 Die drei Pläne Lübeck, Stralsund und Wismar sind abgelegt und vermessen; die Auswertung steht in den Stadtbau-Regeln, Fassung 3. Daraus kommen die Vorschläge V1–V5; offen.
+
+## 15.11.2026, 13:58 – V1–V4 beschlossen, V5 abgelehnt; Katastervorbilder; Übergabe Fassung 15 mit Vollständigkeitsprüfung (Auftrag 13:52)
+- „1. Ja 2. ja 3. ja 4. Ja 5. ne“: beschlossen sind V1 (Gassen rechtwinklig zum Wasser; Ausgangswert 56 %), V2 (zweite Pfarrkirche), V3 (Hafenbahn) und V4 (Tore und Dämme). V5, der zweite Markt, ist abgelehnt.
+- Katasterkarten Iphofen, Dresden und Marktbreit liegen in `art/vorbilder/kataster-1115/`. Folge daraus: Prüfung F13 erlaubt Keile in spitzen Blockecken.
+- Fehler F46 ist neu (Auftrag zu spät eingetragen, Uhrzeit geschätzt).
+- Die Übergabe ist neu gefasst, mit einem Abschnitt „Fehler, die im nächsten Chat drohen“. Neue Prüfung `regelcheck.py vollstaendig`, auch als Daueranforderung.

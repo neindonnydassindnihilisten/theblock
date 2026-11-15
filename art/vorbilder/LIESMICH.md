@@ -37,11 +37,18 @@ Ortsangaben stehen in der Bildunterschrift des Fotos; wo keine lesbar war, steht
 | `stralsund-altstadt.jpg` | Karte Stralsund Altstadt (Westermann) | über Alter Markt 60 × 80 m: etwa 1,35 m je Bildpunkt | Insel, Dämme, zwei Märkte, Hafeninsel, Hafenbahn |
 | `wismar-altstadt.jpg` | Karte Wismar Altstadt (Westermann) | über Markt 100 × 100 m: etwa 1,75 m je Bildpunkt | Markt mit Rathaus, Grube, Wallgarten, Alter Hafen, Bahnhof |
 
+## Ordner `kataster-1115/` (vom Projektinhaber, 15.11.2026, 13:52; Auswertung in `stadtbau-regeln.md`, letzter Abschnitt)
+| Datei | Was | Maßstab | Gut für |
+|---|---|---|---|
+| `iphofen-urkataster.png` | Urkataster Iphofen: ummauerte Kleinstadt mit Parzellen | keiner | SB5 (Trapeze in schiefen Blöcken), Ringgasse an der Mauer |
+| `dresden-altstadt-blatt21.jpg` | Katasterblatt „Altstadt Dresden, Blatt 21“ | keiner | SB5, F12, F13: Streifen rechtwinklig zur Straße, Keile an spitzen Ecken, Seitenflügel |
+| `marktbreit-urkataster.png` | Urkataster Marktbreit: Platz mit Kirche, Bach, Zimmerplatz | keiner | SB2, SB11, Häuser am Wasser |
+
 ## Noch fehlend
 | Regel | Bild | Stand |
 |---|---|---|
 | SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | **da** (`karten-1115/`) |
 | SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | fehlt |
-| SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | fehlt |
+| SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | **da** (`kataster-1115/`, ohne Maßstab) |
 | SB9 Siedlung der 20er | Hufeisensiedlung | fehlt |
 | SB14 Planstadt am Hafen | Bad Karlshafen, Idealplan um 1700 | fehlt |
