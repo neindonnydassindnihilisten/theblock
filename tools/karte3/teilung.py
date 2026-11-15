@@ -25,6 +25,9 @@ from scipy import ndimage as ndi
 
 KOPF_AB = 55.0          # Vorbild: SB5 (N4) – Hamburg, Turnerstraße: kurze Seite 61 m mit eigenem Grundstück; darunter nur die Ecken
 KOPF_TIEFE = 20.0       # Vorbild: SB5 (N4) – Hamburg, Karolinenviertel: Eckgrundstück etwa 19 × 16 m, Kopfgrundstück 19 m tief
+# Altstadt: Kopfzone wie N4 (20 m). Geprüft und verworfen 15.11. (16:24–16:27, zweiter Prüfer 1.5, 2.5, 3.1, 3.2): 14 m hatte keine Quelle für
+# Eckgrundstücke und ließ hinter dem 12–14 m tiefen Haupthaus keinen Hof (SB7). Eigenes Maß erst mit einem Altstadt-Vorbild für Kopfgrundstücke (N1).
+KOPF_TIEFE_JE = {}            # Nutzungscode -> Tiefe der Kopfzone, sonst KOPF_TIEFE
 BLOCKRAND = {30, 31, 32}  # Vorbild: SB5, SB7 – Blockrand (Altstadt, Gründerzeit, Hafenvorstadt); Zeilen und Gewerbe haben keine Kopfzone
 STREU = 0.3             # Vorbild: SB6 (N2) – Karolinenviertel 8–17 m um rund 12 m, also etwa ± 30 %
 
@@ -152,20 +155,21 @@ def teile(blk, X, Y, zug, segs, u_, M):
             if cmax - cmin < KOPF_AB: continue
             m_q = np.zeros_like(blk); m_q[jj[qf], ii[qf]] = True
             dq = ndi.distance_transform_edt(~m_q)[jj, ii] * M + M / 2      # Abstand zur Querstraßen-Front (Feldkante)
-            zone = (dq <= KOPF_TIEFE) & ~kopf & ((a < am) if ende == 0 else (a >= am))
+            KT = KOPF_TIEFE_JE.get(u_.get('code'), KOPF_TIEFE)
+            zone = (dq <= KT) & ~kopf & ((a < am) if ende == 0 else (a >= am))
             if zone.sum() < 3: continue
             n_e = np.array([-s_e[1], s_e[0]])
             if ((px[zone] - px[qf].mean()) * n_e[0] + (py[zone] - py[qf].mean()) * n_e[1]).mean() < 0: n_e = -n_e     # zeigt von der Straße ins Blockinnere
             c = c_all[zone]
-            mitte = (cmax - KOPF_TIEFE) - (cmin + KOPF_TIEFE)
-            wl = [KOPF_TIEFE] + (breiten(mitte, u_, rng) if mitte >= u_['min'] else []) + [cmax - cmin - KOPF_TIEFE - (mitte if mitte >= u_['min'] else 0)]
+            mitte = (cmax - KT) - (cmin + KT)
+            wl = [KT] + (breiten(mitte, u_, rng) if mitte >= u_['min'] else []) + [cmax - cmin - KT - (mitte if mitte >= u_['min'] else 0)]
             if mitte < u_['min']: wl = [(cmax - cmin) / 2, (cmax - cmin) / 2]
             sch = _schnitte(wl); idx = np.searchsorted(np.array(sch), c - cmin)
             idx, sch, wl = _zusammen(idx, sch, wl, c, front[zone], u_, M)
             n = len(wl)
             nr[zone] = n0 + 1 + idx
             reihen.append(dict(art='kopf', fseite=1, u=s_e.tolist(), v=n_e.tolist(), a0=float(cmin), schnitte=[float(cmin + x) for x in sch], breiten=wl, n=n,
-                               ids=list(range(n0 + 1, n0 + n + 1)), seite=2 + ende, zwei=False, tiefe=KOPF_TIEFE))
+                               ids=list(range(n0 + 1, n0 + n + 1)), seite=2 + ende, zwei=False, tiefe=KT))
             n0 += n; kopf |= zone
     # --- Reihen (Rest des Blocks) ---
     rest = ~kopf
@@ -269,6 +273,34 @@ def _gerade(pts):
     return c, d, t.min(), t.max()
 
 
+def _knick(Q, M):
+    """Grenze zweier Teile mit Knick (L-Form) als höchstens zwei Geraden, die sich im Knick treffen. Punkte der Reihe nach (nächster Nachbar
+    ab einem Ende), Teilung an der Stelle, an der beide Ausgleichsgeraden am wenigsten abweichen; jede höchstens 2 m (Treppe des Rasters).
+    Gibt [] zurück, wenn das nicht geht (dann bleibt die eine Gerade). Ersetzt die Kette mit Treppen (zweiter Prüfer 1.1–1.2, 15.11.)."""
+    Q = np.unique(np.round(Q, 3), axis=0)
+    if len(Q) < 8: return []
+    c = Q.mean(0); w, vv = np.linalg.eigh(np.cov((Q - c).T))
+    rest = list(range(len(Q))); k = int(np.argmin((Q - c) @ vv[:, 1])); folge = [k]; rest.remove(k)
+    while rest:
+        R = np.array(rest); dd = np.hypot(*(Q[R] - Q[k]).T); j = int(np.argmin(dd))
+        if dd[j] > 2.5 * M: return []                                      # zwei getrennte Stücke: nicht als Knick zeichnen
+        k = int(R[j]); rest.remove(k); folge.append(k)
+    P_ = Q[folge]; best = None
+    for i in range(4, len(P_) - 3):
+        A, B = P_[:i], P_[i:]; fa = _gerade(A); fb = _gerade(B)
+        ea = np.abs((A - fa[0]) @ np.array([-fa[1][1], fa[1][0]])).max(); eb = np.abs((B - fb[0]) @ np.array([-fb[1][1], fb[1][0]])).max()
+        if best is None or max(ea, eb) < best[0]: best = (max(ea, eb), fa, fb, A, B)
+    if best is None or best[0] > 2.0: return []
+    _, (ca, da, *_), (cb, db, *_), A, B = best
+    if abs(float(da @ db)) > math.cos(math.radians(5)): return []            # kein Knick (unter 5°)
+    s_ = _schnitt(ca, da, cb, db)
+    if s_ is None: return []
+    X_ = ca + s_ * da
+    a0 = ca + float((A[0] - ca) @ da) * da; b1 = cb + float((B[-1] - cb) @ db) * db
+    if min(np.linalg.norm(X_ - A[-1]), np.linalg.norm(X_ - B[0])) > 6: return []
+    return [[float(a0[0]), float(a0[1]), float(X_[0]), float(X_[1])], [float(X_[0]), float(X_[1]), float(b1[0]), float(b1[1])]]
+
+
 def _schnitt(p, d, c, e):
     """Schnittpunkt der Geraden p + s·d mit c + t·e; gibt s zurück (None bei parallel)."""
     A = np.array([[d[0], -e[0]], [d[1], -e[1]]])
@@ -305,7 +337,15 @@ def linien(nr, reihen, X, Y, M):
             Q = grenzpunkte(k1, k2)
             if len(Q) < 3: continue
             c, d, t0, t1 = _gerade(Q); rueck[(k1, k2)] = (c, d, t0 - M / 2, t1 + M / 2)
-            q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1])
+            n_ = np.array([-d[1], d[0]])
+            if np.abs((Q - c) @ n_).max() <= 2.0:
+                q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1]); continue
+            # Grenze zweier Teile mit Knick (L-Form, etwa Kopfzone neben zwei Reihen): Gerade durch alle Punkte läge bis 9 m daneben und fiel
+            # später als „zusammengelegt“ weg (offene Enden, gefunden 15.11. zwischen 16:04 und 16:18 bei (529, 1516)). Stattdessen zwei Geraden
+            # mit einem Knick; geht das nicht, bleibt die eine Gerade.
+            zwei = _knick(Q, M)
+            if zwei: out += zwei
+            else: q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1])
     for k, r in enumerate(reihen):
         m = rid == k
         if not m.any(): continue
@@ -322,4 +362,56 @@ def linien(nr, reihen, X, Y, M):
                 t_ = float((p + s_ * v - c) @ d)
                 if t0 - M <= t_ <= t1 + M: ende = min(ende, s_)
             out.append([*p, *(p + ende * v)])
-    return out
+    return _anschluss(out, nr > 0, X, Y, M)
+
+
+def _anschluss(seg, im_block, X, Y, M):
+    # Vorbild: SB12 (Linien aus der Regel), SB5; Frage 15.11., 16:00 („Lücken zwischen den Linien“ – Häuser in Lieferung B bauen auf diesen Grenzen)
+    """Jedes Ende einer Linie, das nicht am Rand des Blocks liegt, wird auf die nächste andere Linie gelegt (Schnittpunkt der Verlängerung,
+    höchstens 6 m Verschiebung) oder bis zum Rand des Blocks verlängert (höchstens 8 m). So treffen sich Seitengrenze und Rückgrenze genau in
+    einem Punkt, ohne Lücke und ohne Überstand."""
+    H_, W_ = im_block.shape
+    def rand_abstand(q):
+        # Abstand zum Rand des Blocks: zum nächsten Feld außerhalb, gemessen bis zur Feldkante (nicht zur Feldmitte – sonst endet eine Linie
+        # 1,5 m vor der Straße und gilt trotzdem als angeschlossen, gefunden 15.11. zwischen 16:04 und 16:18 bei (1828, 1791))
+        j0, i0 = int(q[1] // M), int(q[0] // M); best = 9.0
+        for dj in (-2, -1, 0, 1, 2):
+            for di in (-2, -1, 0, 1, 2):
+                jq, iq = j0 + dj, i0 + di
+                if not (0 <= jq < H_ and 0 <= iq < W_) or not im_block[jq, iq]:
+                    dx = max(iq * M - q[0], 0.0, q[0] - (iq + 1) * M); dy = max(jq * M - q[1], 0.0, q[1] - (jq + 1) * M)
+                    best = min(best, math.hypot(dx, dy))
+        return best
+    S = [np.array(g, float) for g in seg]
+    for _ in range(2):
+        for k, g in enumerate(S):
+            a, b = g[:2], g[2:]; L = np.linalg.norm(b - a)
+            if L < 1: continue
+            d = (b - a) / L
+            for ende in (0, 1):
+                e = a if ende == 0 else b; aussen = -d if ende == 0 else d       # Richtung, in der die Linie über dieses Ende hinaus weiterläuft
+                if rand_abstand(e) <= .25: continue
+                best = None
+                for kk, h in enumerate(S):
+                    if kk == k: continue
+                    c, f = h[:2], h[2:]; Lh = np.linalg.norm(f - c)
+                    if Lh < 1: continue
+                    dh = (f - c) / Lh; sx = _schnitt(e, aussen, c, dh)
+                    if sx is None or abs(sx) > 6: continue
+                    q = e + sx * aussen; th = float((q - c) @ dh)
+                    if -.3 <= th <= Lh + .3 and (best is None or abs(sx) < abs(best[0])): best = (sx, q)
+                for st in np.arange(.25, 8.01, .25):                               # bis zur Kante des Blocks verlängern
+                    q = e + st * aussen
+                    if rand_abstand(q) <= .25:
+                        if best is None or st < abs(best[0]): best = (st, q)
+                        break
+                if best is None:                                                  # sonst auf den nächsten Punkt einer anderen Linie (bis 3,5 m),
+                    for kk, h in enumerate(S):                                    # etwa an einem Knick (gefunden 15.11. zwischen 16:04 und 16:18: Lücken 1–3 m an Knicken)
+                        if kk == k: continue
+                        c, f = h[:2], h[2:]; Dh = f - c; tq = float(np.clip((e - c) @ Dh / max(Dh @ Dh, 1e-9), 0, 1)); q = c + tq * Dh
+                        dq = float(np.linalg.norm(q - e))
+                        if dq <= 3.5 and (best is None or dq < best[0]): best = (dq, q)
+                if best is not None:
+                    if ende == 0: S[k][:2] = best[1]
+                    else: S[k][2:] = best[1]
+    return [list(map(float, g)) for g in S]

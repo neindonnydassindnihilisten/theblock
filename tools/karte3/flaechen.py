@@ -21,8 +21,8 @@ NUTZUNGEN = [
     dict(code=30, n='Giebelhäuser der Altstadt', teilung='front', min=6, ziel=8, max=11, farbe=[226, 196, 160], vorbild='Hansestadt: Giebelhäuser 6–9 m breit, tief, Hof hinten (Stralsund, Wismar)'),
     dict(code=31, n='Gründerzeit-Blockrand', teilung='front', min=12, ziel=18, max=26, farbe=[222, 205, 170], vorbild='Mietshäuser um 1900, 15–22 m Front, Seitenflügel und Hinterhof'),
     dict(code=32, n='Altbau der Hafenvorstadt', teilung='front', min=10, ziel=15, max=22, farbe=[218, 192, 168], vorbild='dichter, älterer Altbau an der Landstraße, schmaler als Gründerzeit'),
-    dict(code=33, n='Siedlung der 20er', teilung='front', min=24, ziel=36, max=48, farbe=[205, 214, 168], vorbild='niedrige Zeilen mit Mietergärten; ein Grundstück je Zeilenabschnitt (3–4 Aufgänge)'),
-    dict(code=34, n='Zeilen der 50er', teilung='front', min=30, ziel=48, max=70, farbe=[214, 210, 190], vorbild='Zeilen im Abstandsgrün nach dem Krieg; ein Grundstück je Zeile'),
+    dict(code=33, n='Siedlung der 20er', teilung='front', min=11, ziel=15, max=20, farbe=[205, 214, 168], vorbild='Kleinsiedlung Rostock-Reutershagen (Bebauungsplan, art/vorbilder/reutershagen-1115): ein kleines Haus je Grundstück, vorn Vorgarten, hinten Nutzgarten; Grundstücke 1 : 3 bis 1 : 5; Siedlerstelle bis hinunter auf 600 m² (Wolf 1932, Vorstädtische Kleinsiedlung in Gesetz und Praxis), Freital 1 000–1 800 m²; Breite 11–20 m (eigene Wahl aus 1 : 3 bis 1 : 5)'),
+    dict(code=34, n='Wohnhof der 50er', teilung='ganz', min=0, ziel=0, max=0, farbe=[214, 210, 190], vorbild='Reutershagen I (1953–1957, Luftbild art/vorbilder/reutershagen-1115): Riegel am Blockrand um einen grünen Hof, Ecklücken, Eckbau mit Läden; ein Grundstück je Block (Entscheidung 15.11., 16:00)'),
     dict(code=35, n='Platte (Wohnhof)', teilung='ganz', min=0, ziel=0, max=0, farbe=[200, 200, 206], vorbild='Riegel um einen Hof; ein Grundstück je Hof'),
     dict(code=36, n='Gewerbe', teilung='front', min=35, ziel=55, max=90, farbe=[200, 190, 205], vorbild='Baumarkt, Autohändler, Lager nach 1990: große Grundstücke mit Hof und Parkplatz'),
     dict(code=37, n='Hafen', teilung='front', min=50, ziel=80, max=130, farbe=[190, 196, 205], vorbild='Hallen, Werft, Lagerplätze'),
@@ -40,7 +40,7 @@ def _segs_von(p):
 
 
 def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
-    # Vorbild: SB6, SB8, SB9, SB10; Teilung SB5 (Nachbau nach F45)
+    # Vorbild: SB6, SB8, SB9, SB10; Teilung SB5 (Nachbau nach F45); 50er als Wohnhof und Siedlung nach Reutershagen (SB8b, SB9)
     N = T.shape[0]
     PL = np.zeros_like(T, bool)
     for pm in platz_masken: PL |= pm
@@ -297,15 +297,35 @@ def grenzen(G, geo, M):
                 ander, cnt = zaehl.most_common(1)[0]
                 if ander < gid or cnt < max(2, int(l)): continue
                 roh.append([(i0 + xa - 1 + .5) * M, (j0 + ya - 1 + .5) * M, (i0 + xb - 1 + .5) * M, (j0 + yb - 1 + .5) * M])
-    # (3) im Straßenband abschneiden
+    # (3) im Straßenband abschneiden – genau an der Gehwegkante: Übergang zwischen zwei Proben (0,5 m) halbiert, Band genau gerechnet
+    #     (das feine Raster BM hat 0,75 m Bildpunkte; damit endeten Linien bis 1 m vor der Kante, Frage 15.11., 16:00 „Lücken“)
+    BS = np.array([[a_[0], a_[1], b_[0], b_[1], st['r']] for st in geo['band'] for a_, b_ in zip(st['p'], st['p'][1:])], float)
     out = []
     for x0, y0, x1, y1 in roh:
-        l = math.hypot(x1 - x0, y1 - y0); n = max(1, int(l / .5)); lauf = None
+        sel = BS[(np.minimum(BS[:, 0], BS[:, 2]) - BS[:, 4] < max(x0, x1) + 2) & (np.maximum(BS[:, 0], BS[:, 2]) + BS[:, 4] > min(x0, x1) - 2)
+                 & (np.minimum(BS[:, 1], BS[:, 3]) - BS[:, 4] < max(y0, y1) + 2) & (np.maximum(BS[:, 1], BS[:, 3]) + BS[:, 4] > min(y0, y1) - 2)] if len(BS) else BS
+        def drin(x, y):
+            if len(sel):
+                dx, dy = sel[:, 2] - sel[:, 0], sel[:, 3] - sel[:, 1]; l2 = np.maximum(dx * dx + dy * dy, 1e-9)
+                t = np.clip(((x - sel[:, 0]) * dx + (y - sel[:, 1]) * dy) / l2, 0, 1)
+                if (np.hypot(x - sel[:, 0] - t * dx, y - sel[:, 1] - t * dy) < sel[:, 4]).any(): return True
+            return any(pp.contains_point((x, y), radius=.3) for pp in PLP)
+        l = math.hypot(x1 - x0, y1 - y0); n = max(1, int(l / .5))
+        def pkt(s_): return (x0 + (x1 - x0) * s_, y0 + (y1 - y0) * s_)
+        def kante(s_a, s_b):                                             # s_a draußen, s_b drin: Übergang halbieren
+            for _ in range(12):
+                m_ = (s_a + s_b) / 2
+                if drin(*pkt(m_)): s_b = m_
+                else: s_a = m_
+            return s_a
+        zust = [drin(*pkt(kk / n)) for kk in range(n + 1)]; lauf = None
         for kk in range(n + 1):
-            x, y = x0 + (x1 - x0) * kk / n, y0 + (y1 - y0) * kk / n
-            if not im_band(x, y): lauf = [lauf[0] if lauf else (x, y), (x, y)]
+            if not zust[kk]:
+                if lauf is None: lauf = [kante(kk / n, (kk - 1) / n) if kk > 0 else 0.0, kk / n]
+                else: lauf[1] = kk / n
             elif lauf is not None:
-                if math.dist(*lauf) > .5: out.append([round(v, 2) for v in (*lauf[0], *lauf[1])])
+                lauf[1] = kante((kk - 1) / n, kk / n)
+                if (lauf[1] - lauf[0]) * l > .5: out.append([round(v, 2) for v in (*pkt(lauf[0]), *pkt(lauf[1]))])
                 lauf = None
-        if lauf is not None and math.dist(*lauf) > .5: out.append([round(v, 2) for v in (*lauf[0], *lauf[1])])
+        if lauf is not None and (lauf[1] - lauf[0]) * l > .5: out.append([round(v, 2) for v in (*pkt(lauf[0]), *pkt(lauf[1]))])
     return out

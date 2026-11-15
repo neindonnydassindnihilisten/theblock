@@ -11784,6 +11784,139 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1600",
+   "zeit": "2026-11-15 16:00",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Wie sauber müssen die Linien aneinander liegen? Es gibt teilweise noch Lücken zwischen den Linien. Das weiß ich eben nicht, vom Hausgrundstüclk her sollte das passen, weiß nicht ob das beim Häuser bauen später zu Problemen führen könnte. · 2. Ja · 3. Ja · 4. Wie du es für richtig hälst [Anhang: Bildschirmfoto der Stelle (1476, 1639), jetzt]",
+   "bezug": "Frage: Genauigkeit der Grundstückslinien und Folgen für Lieferung B (Häuser); Lücken messen (neue Prüfung), schließen. Antworten: 2 = 50er als Wohnhof (ein Grundstück je Block), 3 = Kleinsiedlung Reutershagen als Vorbild für SB9, 4 = Claude entscheidet Ecken der Altstadt und Regel für Gewerbe/Hafen/Speicher. Eintrag vor der Arbeit (F46).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantwortet: wie genau die Linien sein müssen und warum (Lieferung B), mit Messung der Lücken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "## Lücken zwischen den Linien (16:00)"
+       ]
+      }
+     ],
+     "nachweis": "nachpruefung-1115.md, Abschnitt „Lücken zwischen den Linien (16:00)“: genau, bis 0,5 m; F14 3 098 → 5 offene Enden"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung F14 (Linienenden treffen eine andere Linie oder den Blockrand) mit Gegenprobe und Ausgangswert; Lücken geschlossen",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/pruef_bau.py",
+       "enthaelt": [
+        "F14"
+       ]
+      }
+     ],
+     "fehlt": "5 offene Enden (0,1 %) bleiben, größte 2,1 m; Karte in art/karte3 erst nach dem Okay zur Probe",
+     "nachweis": "pruef_bau.py F14, F14b mit Gegenprobe (alle erkannt)"
+    },
+    {
+     "nr": 3,
+     "text": "Antworten 2–4 eingetragen und umgesetzt: 50er als Wohnhof, Kleinsiedlung als Vorbild SB9, Ecken Altstadt, Gewerbe/Hafen/Speicher",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Wohnhof der 50er"
+       ]
+      }
+     ],
+     "fehlt": "Siedlung erreicht 1 : 3 und 600 m² nicht (Blöcke zu flach) und heißt „20er“ bei einem Vorbild der 30er – Entscheidung des Projektinhabers; Altstadt-Ecke bleibt 20 m (14 m verworfen)",
+     "nachweis": "flaechen.py Code 33/34, stadtbau-regeln.md SB5, SB8b, SB9"
+    },
+    {
+     "nr": 4,
+     "text": "Probe neu, zweiter Prüfer zu den Änderungen, Bilder an den Projektinhaber",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/karte3/probe-teilung.png",
+       "erwartet": [
+        "probe-teilung"
+       ]
+      }
+     ],
+     "fehlt": "Okay des Projektinhabers zur Probe",
+     "nachweis": "probe-teilung.png (8 Stellen), probe-luecken-1600.png; zweiter Prüfer im Feld pruefer_vorab"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Eine Regel ohne Vorbild wird nicht gebaut (F45).",
+     "regel": "Altstadt-Ecke 14 m hatte kein Vorbild für Eckgrundstücke – zurückgenommen; Siedlung nach SB9 (Kleinsiedlung), Wohnhof nach SB8b, Linien nach SB12.",
+     "zeit": "15.11. zwischen 16:24 und 16:33"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Eine Siedlung der 20er als eigene Ecke:** niedrige Zeilen, Mietergärten, eine große Form als Mitte.",
+     "regel": "P9: Siedlung bleibt eigene Ecke; die große Form als Mitte (Platz mit Winkelbauten) fehlt noch (Prüfer 2.3).",
+     "zeit": "15.11. zwischen 16:27 und 16:33"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Vor dem Bau der Stadt noch zu beheben (nach dem Okay)",
+     "regel": "Nur Probebau; Karte bleibt bis zum Okay; Nachtrag 16:33 mit Quellen und Annahmen.",
+     "zeit": "15.11. zwischen 16:18 und 16:33"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Umsteigebahnhof mit Vorplatz und Taxistand; Bahn auf Damm; Wallanlagen und Abstandsgrün.",
+     "regel": "Ostkreuz: Hintergrund und Erkennungsmerkmal von „Zeilen“ auf Wohnhof umgestellt (mit Datum vermerkt); Abstandsgrün am Wall bleibt.",
+     "zeit": "15.11. zwischen 16:27 und 16:33"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "15 Befunde als Fehler behandelt: behoben, zur Entscheidung oder offen mit Grund.",
+     "zeit": "15.11. zwischen 16:21 und 16:24"
+    }
+   },
+   "gelesen_hinweis": "Startbefehl tools/start.py erst um 16:27 nachgeholt (vergessen vor dem Bau; F46-ähnlich, in der Fehlerliste als F48).",
+   "pruefer_vorab": "Zweiter Prüfer, Antwort bis 16:27, 15 Befunde (gekürzt): 1.1 Treppen an Seitengrenzen (Kette) · 1.2 45°-Stücke, Zickzack · 1.3 fünf Linien in einem Punkt · 1.4 Keil 48 × 25 m bei (724, 915) · 1.5 Altstadt-Kopfgrundstücke 7 × 14 m · 1.6 Zahlen ohne Quelle (Fanggrenzen, Toleranzen, Siedlung 11–20 m) · 2.1 Siedlung 1 : 3 bis 1 : 5 nicht erreicht (Median 1,9) · 2.2 600 m² nicht erreicht (Median 450) · 2.3 Platz der Siedlung fehlt · 2.4 7 offene Enden, 32 Kanten ohne Linie · 2.5 kein Hof hinter 14-m-Kopfgrundstück · 2.6 Probe ohne Altstadt-Kopfzone, Siedlung, Vorbild Reutershagen · 3.1 14-m-Eckgrundstück ohne Quelle · 3.2 Kopfzone ab 55 m aus Gründerzeit-Vorbild · 3.3 Siedlung der 20er mit Vorbild der 30er · 3.4 ein Grundstück je Wohnhof ohne Flurstücksplan. Behoben: 1.1–1.3, 1.5, 2.5, 2.6, 3.1, 3.2. Zur Entscheidung: 2.1/2.2, 3.3. Offen: 1.4, 1.6 (als Annahmen im Bauzettel), 2.3, 2.4 (jetzt 5 Enden), 3.4.",
+   "probe": {
+    "bild": "art/karte3/probe-teilung.png",
+    "bild_zufall": "art/karte3/probe-teilung-zufall.png",
+    "bild_luecken": "art/karte3/probe-luecken-1600.png",
+    "vorbild": [
+     "art/vorbilder/hamburg-1115/grundkarte-5000-st-pauli-2007.jpg (Karolinenviertel, gleicher Maßstab)",
+     "art/vorbilder/kataster-1115/dresden-altstadt-blatt21.jpg",
+     "art/vorbilder/reutershagen-1115/bebauungsplan-kleinsiedlung-schutow-1930er.jpg (SB9)"
+    ],
+    "stellen": [
+     "Altstadt (Bild 1) 859,1663",
+     "Hafenvorstadt (Bild 2) 700,1612",
+     "Bahnhofsviertel (Bild 3) 783,1332",
+     "Bahnhofsviertel (Bild 4) 976,1354",
+     "Ostvorstadt 1900,1450",
+     "Altstadt am Markt 1250,1880",
+     "Altstadt mit Kopfzone (Meldung 15:43) 1476,1639",
+     "Siedlung (SB9) 907,715"
+    ],
+    "zufall": 20,
+    "messung": "Probebau im Arbeitsordner, pruef_bau F11–F14b alt gegen neu: Tabellen in nachpruefung-1115.md (Lücken) und bauzettel-karte3-schritt4-5.md (Nachtrag 16:33)"
+   },
+   "vorab": {
+    "f1": "Daten: karte.json (t, grund, grundstuecke, grundstuecksgrenzen, strassen mit w und sw, plaetze). Linienenden gemessen: alte Karte 12 104 Enden, davon 3 098 ohne Anschluss bis 0,5 m; Probebau 15:33 6 536 Enden; Grenzen sind Darstellung, maßgeblich die Felder (3 m).",
+    "f2": "Annahmen: (a) Häuser bauen in Lieferung B auf den Linien, darum bis 0,5 m genau (eigene Wahl, eine Mauerstärke); (b) die Gehwegkante ist das Straßenband w/2 + sw wie in F11; (c) Lücken kommen aus Rasterrundung, nicht aus der Regel – geprüft: Median 0,9 m, 95 % unter 3 m; (d) Altstadt-Ecke 14 m – geprüft vom zweiten Prüfer: ohne Quelle, verworfen.",
+    "f3": "Ursache statt Stelle: vier Ursachen (Ende an der Feldmitte, Raster beim Abschneiden, Gerade über eine L-Grenze, Messung zur Feldmitte) an allen Stellen in teilung.py/flaechen.py behoben, nicht einzelne Linien verschoben. Gleicher Grund wie F44 (Linien aus dem Raster) und F41 (Prüfung misst weniger als versprochen).",
+    "f4": "Gemessen mit pruef_bau.py F14 (Enden) und F14b (Grenzen ohne Linie), vor dem Umbau geschrieben, mit Gegenprobe; Ausgangswert alte Karte 3 098 Enden, 1,6 %.",
+    "f5": "Bild: probe-luecken-1600.png (gemeldete Stelle vorher/nachher, offene Enden rot), probe-teilung.png (acht Stellen mit Vorbildern). Bild aus Sicht der Figur erst mit der Welt aus Karte 3 und den Häusern (Lieferung B).",
+    "f6": "Kleinster Schritt: Antwort und Probebilder, bevor die Karte neu gebaut wird. Nicht angefasst: art/karte3 (bleibt bis zum Okay), Netz, Häuser, Welt."
+   }
   }
  ]
 }

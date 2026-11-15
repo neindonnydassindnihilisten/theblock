@@ -8,7 +8,7 @@ Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die
 
 ## 0. Die Stadt in einem Bild
 - **Lage [K]:** Im Süden der Strom, im Westen der Kanal, im Osten der Wall mit Graben, im Norden der Stadtring mit Feldern. Die Stadt steigt vom Wasser (0 m) zur Platte (30–45 m) an. Am anderen Ufer der große Hafen (späterer Stadtteil, vorerst Silhouette aus Kränen).
-- **Geschichte in vier Schichten (bestätigt 13.11.; erfunden, gestützt auf T):** alte Hafen- und Handelsstadt (Kern vor 1900, Speicher, Wall) → Gründerzeit und Industrie (Hörma und Söhne, Schlachthof, Hochbahn am Kai) → Krieg und Wiederaufbau (Lücken, Hochbunker, Zeilen der 50er am Ostkreuz) → DDR (Platte der 70er oben auf freiem Feld, neuer Hafen am anderen Ufer, Altbau verfällt) → **seit 1990:** Werk abgewickelt, Hafen und Fischerei geschrumpft, Westgeld, Westautos, neue Ketten, Leerstand, erste Sanierungen.
+- **Geschichte in vier Schichten (bestätigt 13.11.; erfunden, gestützt auf T):** alte Hafen- und Handelsstadt (Kern vor 1900, Speicher, Wall) → Gründerzeit und Industrie (Hörma und Söhne, Schlachthof, Hochbahn am Kai) → Krieg und Wiederaufbau (Lücken, Hochbunker, Wohnhöfe der 50er am Ostkreuz – bis 15.11. „Zeilen“) → DDR (Platte der 70er oben auf freiem Feld, neuer Hafen am anderen Ufer, Altbau verfällt) → **seit 1990:** Werk abgewickelt, Hafen und Fischerei geschrumpft, Westgeld, Westautos, neue Ketten, Leerstand, erste Sanierungen.
 - **Tatsachen dahinter [T]:** ostdeutsche Hafenstädte bekamen ihre Großplatten-Siedlungen am Stadtrand auf freiem Feld; der neue Seehafen entstand abseits der Stadt; Werften wechselten nach 1990 mehrfach den Besitzer; die Einwohnerzahl sank (Quellen in `art-direction-abgleich.md`).
 - **1996 im Alltag [A, einzeln zu prüfen]:** D-Mark; Läden schließen früh, Kiosk und Tankstelle versorgen den Abend; kaum Handys, Telefonzellen mit Münzen und Karten; Ostautos neben gebrauchten Westwagen; Kohleöfen im Altbau; Satellitenschüsseln an der Platte; Videothek, Spielhalle, Sonnenstudio, Gebrauchtwagen auf der Brache als neue Gewerbe.
 - **Die Geschichte, um die sich alles dreht [K, Projektinhaber]:** Man kommt unschuldig in den Knast. Ein zwielichtiger Anwalt holt einen heraus und sagt, ein „anonymer Wohltäter“ überlasse einem das Kesselhaus. Man hat kein Geld und muss selbst entscheiden, wie man anfängt – legal oder illegal, freie Wahl. Im Kesselhaus liegt „zufälligerweise“ alles für einen Unterschlupf und die Anfänge einer Weedfarm; was fehlt, gibt es im Baumarkt. Irgendwann zieht man die Aufmerksamkeit einer der drei Mächte auf sich.
@@ -52,7 +52,7 @@ Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die
 
 ## 3. Ostkreuz
 1. **Lage [K]:** im Osten am Wall, um den Bahnhof, 97 ha.
-2. **Hintergrund [E]:** im Krieg zerstört, in den 50ern in Zeilen wieder aufgebaut.
+2. **Hintergrund [E]:** im Krieg zerstört, in den 50ern wieder aufgebaut – **seit 15.11., 16:00 als Wohnhöfe** (Riegel am Blockrand um grüne Höfe, Ecklücken, Eckbau mit Läden; Vorbild Rostock-Reutershagen I, `stadtbau-regeln.md` SB8b), nicht mehr als Zeilen.
 3. **Soziale Struktur [K]:** einfach; 158 Benannte.
 4. **Architektur und Zustand [K]:** 273 Nachkriegsbauten der 50er, 3–5 Geschosse, Sattel- und Flachdach; 198 abgewohnt, 104 gepflegt; 2 Hallen, Bahnhof, Wache. **[A]:** glatter Putz, Kacheln im Erdgeschoss, Loggien.
 5. **Straßenbild [K]:** Umsteigebahnhof mit Vorplatz und Taxistand; Bahn auf Damm; Wallanlagen und Abstandsgrün.
@@ -63,7 +63,7 @@ Dieses Doc ersetzt Abschnitt 3 der Zaun-Studie als Beschreibung der Viertel; die
 10. **Typische Leute [K]:** Arbeiter, Pendler, Fahrer; Streife von der Wache. **[A]:** Bahnhofstrinker, Clubgänger nachts.
 11. **Tag und Nacht [A]:** morgens und abends Pendlerströme; nachts Bahnhof zwielichtig, Club offen.
 12. **Schauplätze und Spiel [K]:** Baumarkt (Technik für das Kesselhaus), Wache (einzige echte Sperre der Stadt), Treppe Ostkreuz, Unterführungen.
-13. **Erkennungsmerkmale:** gleichförmige Zeilen mit Abstandsgrün, Bahnanlagen, Wall.
+13. **Erkennungsmerkmale:** gleichförmige Wohnhöfe der 50er mit grünen Höfen (seit 15.11., 16:00; vorher „Zeilen mit Abstandsgrün“), Bahnanlagen, Wall.
 14. **Rolle in der Geschichte:** **Der Baumarkt [K]** – alles, was dem Kesselhaus für Farm und Ausbau fehlt, wird hier gekauft; der Weg Kesselhaus–Baumarkt ist die erste feste Strecke des Spiels. **Die Wache [K]:** der Ort, an den man nicht zurück will. **Bestätigt 13.11.:** Am Bahnhof kommt man aus dem Knast an – mit nichts – und muss selbst zum Kesselhaus finden. Das ist der erste Weg des Spiels.
 
 ## 4. Kanalviertel

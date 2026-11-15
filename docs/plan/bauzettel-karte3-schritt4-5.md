@@ -207,3 +207,33 @@ Meldung 12:51: „Die Häuserlinien sind nicht besser … Machst du das nach Sys
 - **Zeilen der 50er:** weiter ohne Vorbild (N6, Suche ohne Bild, `art/vorbilder/LIESMICH.md`).
 
 **Nachtrag 15.11.2026, 15:33 – zweiter Prüfer und Nachbesserung:** 20 Befunde (Wortlaut gekürzt im Auftrag 1442, Feld `pruefer_vorab`). Behoben: Breiten über die Front der Reihe (2.2), Mindestbreite min statt 0,6 × min (1.3, 1.5, 2.7). Probebau danach: 3 393 Grundstücke; F13 0; F12b nur Gewerbe 86 %; F12c 15 Blöcke; F12a 13; F4 50er 89 %, Gewerbe 86 %, Hafen 87 %; F8 46 „Streifen“ (Messung an der falschen Straße). Offen und dem Projektinhaber vorgelegt: Ecken in der Altstadt (1.7, 3.3), Teilung für Zeilen/Siedlung/Gewerbe/Hafen/Speicher ohne Vorbild (3.1, 1.2, 1.8), Mindesttiefe für zwei Reihen (3.2, zu N1). Offen zum Beheben vor dem Bau: 1.1, 1.4, 2.1, 2.3, 2.6, 3.4; Schwellen ohne Vorbild (3.5) stehen als Annahmen: 50 % Frontlänge für zwei Reihen, Keilwinkel 30°/60°, 9 m und +15° an spitzen Blockecken, Richtungsfenster 15–45°, 15 % Rand bei der Mittellinie.
+
+## Nachtrag 15.11.2026, 16:33 – Linien schließen an; Antworten 2–4 (Auftrag 16:00, nur Probebau)
+**Was:** `teilung.py`: `_anschluss` (jedes Linienende auf die nächste Linie, an die Blockkante oder auf den nächsten Punkt einer anderen Linie), `_knick` (Grenze mit Knick als zwei Geraden). `flaechen.py`: Linien genau an der Gehwegkante abgeschnitten; Code 34 „Wohnhof der 50er“ (Teilung „ganz“, SB8b); Code 33 Siedlung 11–20 m (SB9). `pruef_bau.py`: F14, F14b mit Gegenprobe; Gegenprobe F12b zählt jetzt schiefe Paare (vorher Anteil, der gleich blieb, wenn der Umbau nebenbei eine schon schiefe Grenze wegnahm).
+**Was nicht:** keine Änderung an `art/karte3` (nur Probebau im Arbeitsordner), kein Netz, keine Häuser.
+**Verworfen:** Altstadt-Ecke 14 m (zweiter Prüfer 1.5, 2.5, 3.1, 3.2); Linienzug mit 1-m-Toleranz an Knicken (Treppen, Prüfer 1.1, 1.2).
+
+| Messung (ganze Stadt) | Karte jetzt | Probebau 15:33 | Probebau jetzt |
+|---|---|---|---|
+| F14 offene Enden | 3 098 von 12 104 | 500 von 6 536 (alte Messung zur Feldmitte) | 5 von 6 578 |
+| F14b Grenzen ohne Linie | 1,6 % | – | 0,1 % |
+| F11 Linie mitten durch ein Grundstück | 1,4 % | 0,3 % | 0,1 % |
+| F12c Blöcke mit krummer Rückgrenze | 29 | 15 | 13 |
+| Grundstücke | 4 852 | 3 393 | 3 383 |
+
+### Quellen (Nachtrag 16:00)
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `stadtbau-regeln.md` SB5, SB7, SB8b, SB9, SB12 (Fassung 7) | Kopfzone, Eckhaus, Wohnhof, Kleinsiedlung, Linien | gelesen 15.11. zwischen 16:24 und 16:33 |
+| `art/vorbilder/reutershagen-1115/` (Bebauungsplan Kleinsiedlung, Luftbild 50er) | Teilung der Siedlung, Wohnhof | angesehen 15.11., 15:47–15:53 |
+| M. Wolf 1932, Vorstädtische Kleinsiedlung in Gesetz und Praxis | Siedlerstelle bis 600 m² | gelesen 15.11. zwischen 16:24 und 16:27 (Suchergebnis) |
+| `kartenregeln.md` A23, P9 | Blockrand, Siedlung als eigene Ecke | gelesen 15.11. zwischen 16:27 und 16:33 |
+| `viertel.md` Abschnitt 3 | Ostkreuz „Zeilen“ → Wohnhof (dort vermerkt) | gelesen 15.11. zwischen 16:27 und 16:33 |
+
+### Annahmen (Nachtrag 16:00)
+- **Toleranz 0,5 m für Anschlüsse** (F14): etwa eine Mauerstärke; darunter fällt eine Lücke zwischen zwei Häusern nicht auf. Eigene Wahl, nicht gemessen im Spiel (die Welt liest Karte 3 noch nicht).
+- **Fanggrenzen in `_anschluss`** (6 m Schnitt, 8 m bis zur Kante, 3,5 m zum nächsten Punkt): so gewählt, dass nur Lücken aus Rasterrundung geschlossen werden (gemessen vorher: Median 0,9 m, 95 % unter 3 m). Geprüft: Sterne (fünf und mehr Enden in einem Punkt) 0.
+- **Knick als zwei Geraden ab 2 m Abweichung und 5°:** 2 m ist die Treppe des 3-m-Rasters an einer Schrägen. Geprüft am Probebild (Altstadt mit Kopfzone, Ostvorstadt): keine Treppen mehr.
+- **Siedlung 11–20 m:** eigene Wahl aus 1 : 3 bis 1 : 5; mit den heutigen Blöcken (rund 30 m Grundstückstiefe) erreicht sie das Verhältnis nicht (Prüfer 2.1, 2.2) – zur Entscheidung.
+
+**Zweiter Prüfer (Antwort bis 16:27, 15 Befunde, Feld `pruefer_vorab` im Auftrag 1600):** behoben 1.1–1.3, 1.5, 2.5, 2.6, 3.1, 3.2; zur Entscheidung 2.1/2.2 und 3.3 (Siedlung); offen 1.4 (Keil bei (724, 915)), 1.6 (eigene Zahlen, oben als Annahmen), 2.3 (Platz der Siedlung), 2.4 (5 offene Enden), 3.4 (Wohnhof: ein Grundstück je Block ist Entscheidung, kein Flurstücksplan).

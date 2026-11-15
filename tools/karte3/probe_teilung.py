@@ -3,13 +3,14 @@
 # Vorbild: SB5, SB6, SB12 (Probe, keine Bauregel) – oben das Vorbild im selben Maßstab (Hamburg, Grundkarte 1:5000, Karolinenviertel) und das Kataster Dresden.
 # Je Block drei Bilder: bisher (Karte), Probe 13:12 (teilung.py aus Commit bac2c87), neu (teilung.py jetzt: N2 Breiten streuen, N3 Grenzen rechtwinklig
 # zur eigenen Front, N4 Blockrand rundum).
-# Aufruf: python3 tools/karte3/probe_teilung.py → art/karte3/probe-teilung.png (sechs Stellen) und art/karte3/probe-teilung-zufall.png (20 zufällige Blöcke)
+# Aufruf: python3 tools/karte3/probe_teilung.py → art/karte3/probe-teilung.png (acht Stellen) und art/karte3/probe-teilung-zufall.png (20 zufällige Blöcke)
 import sys, json, math, os, subprocess, tempfile, importlib.util, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scipy import ndimage as ndi
 from PIL import Image, ImageDraw, ImageFont
 from matplotlib.path import Path
-import teilung
+import teilung, flaechen
+NUT_NEU = {u['code']: u for u in flaechen.NUTZUNGEN}   # „neu“ mit den Nutzungen von jetzt (50er als Wohnhof, Siedlung 11–20 m, Auftrag 16:00)
 # Probe 13:12 zum Vergleich: dieselbe Datei aus dem Stand vor dieser Fassung
 _alt = subprocess.run(['git', '-C', ROOT, 'show', 'bac2c87:tools/karte3/teilung.py'], capture_output=True, text=True).stdout
 _tmp = tempfile.NamedTemporaryFile('w', suffix='.py', delete=False); _tmp.write(_alt); _tmp.close()
@@ -29,7 +30,7 @@ ZUG = ndi.binary_dilation(np.isin(T, (1, 2)) | PL)
 lab, nlab = ndi.label(BAU)
 SEG = np.array([[a[0], a[1], b[0], b[1], s['w'] / 2 + s['sw']] for s in K['strassen'] if s['kl'] != 'schnell' for a, b in zip(s['p'], s['p'][1:])])
 NUT = {u['code']: u for u in K['nutzungen']}
-ORTE = [('Altstadt (Bild 1)', 859, 1663), ('Hafenvorstadt (Bild 2)', 700, 1612), ('Bahnhofsviertel (Bild 3)', 783, 1332), ('Bahnhofsviertel (Bild 4)', 976, 1354), ('Ostvorstadt', 1900, 1450), ('Altstadt am Markt', 1250, 1880)]
+ORTE = [('Altstadt (Bild 1)', 859, 1663), ('Hafenvorstadt (Bild 2)', 700, 1612), ('Bahnhofsviertel (Bild 3)', 783, 1332), ('Bahnhofsviertel (Bild 4)', 976, 1354), ('Ostvorstadt', 1900, 1450), ('Altstadt am Markt', 1250, 1880), ('Altstadt mit Kopfzone (Meldung 15:43)', 1476, 1639), ('Siedlung (SB9, Vorbild Reutershagen)', 907, 715)]
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15); FK = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13); S = 8
 
 
@@ -78,13 +79,17 @@ def _zusammengelegt(l, nr):
 
 def teil(blk, u_):
     segs = segs_am(blk)
-    neu, reihen = teilung.teile(blk, X, Y, ZUG, segs, u_, M); neu = teilung.keile_weg(neu, blk, X, Y, M); lin = teilung.linien(np.where(blk, neu, 0), reihen, X, Y, M)
-    lin = [l for l in lin if not _zusammengelegt(l, neu)]
+    un = NUT_NEU.get(u_['code'], u_)
+    if un['teilung'] == 'ganz': neu = blk.astype(int); reihen = []; lin = []        # Wohnhof: ein Grundstück je Block
+    else:
+        neu, reihen = teilung.teile(blk, X, Y, ZUG, segs, un, M); neu = teilung.keile_weg(neu, blk, X, Y, M); lin = teilung.linien(np.where(blk, neu, 0), reihen, X, Y, M)
+        lin = [l for l in lin if not _zusammengelegt(l, neu)]
     alt, r_alt = teilung_1312.teile(blk, X, Y, ZUG, segs, u_, M); lin_alt = teilung_1312.linien(np.where(blk, alt, 0), r_alt, X, Y, M)
     return neu, reihen, lin, alt, r_alt, lin_alt
 
 
 def beschreibung(reihen):
+    if not reihen: return 'ein Grundstück (Wohnhof)'
     k = sum(1 for r in reihen if r['art'] == 'kopf'); rr = [r for r in reihen if r['art'] == 'reihe']
     br = [round(w) for r in rr for w in r['breiten']]
     return '%s%s, Breiten %s m' % ('zwei Reihen' if rr and rr[0]['zwei'] else 'eine Reihe', (' + %d Kopf' % k) if k else '', ('%d–%d' % (min(br), max(br))) if br else '–')
@@ -98,9 +103,12 @@ dv.rectangle([0, 0, vb.width, 20], fill=(255, 255, 255)); dv.text((4, 2), 'Vorbi
 dv.line([(6, vb.height - 8), (6 + 20 / M * S, vb.height - 8)], fill=(200, 0, 0), width=3); dv.text((10 + 20 / M * S, vb.height - 22), '20 m', font=F, fill=(200, 0, 0))
 dr = Image.open(os.path.join(ROOT, 'art/vorbilder/kataster-1115/dresden-altstadt-blatt21.jpg')).convert('RGB'); dr = dr.resize((int(dr.width * vb.height / dr.height), vb.height)); dd = ImageDraw.Draw(dr)
 dd.rectangle([0, 0, dr.width, 20], fill=(255, 255, 255)); dd.text((4, 2), 'Vorbild: Kataster Dresden (ohne Maßstab)', font=F, fill=(0, 0, 0))
-kopfzeile = Image.new('RGB', (vb.width + dr.width + 10, vb.height), 'white'); kopfzeile.paste(vb, (0, 0)); kopfzeile.paste(dr, (vb.width + 10, 0))
+rs = Image.open(os.path.join(ROOT, 'art/vorbilder/reutershagen-1115/bebauungsplan-kleinsiedlung-schutow-1930er.jpg')).convert('RGB')   # SB9 (zweiter Prüfer 2.6)
+rs = rs.resize((int(rs.width * vb.height / rs.height), vb.height)); dz = ImageDraw.Draw(rs)
+dz.rectangle([0, 0, rs.width, 20], fill=(255, 255, 255)); dz.text((4, 2), 'Vorbild SB9: Kleinsiedlung Rostock-Schutow (ohne Maßstab)', font=F, fill=(0, 0, 0))
+kopfzeile = Image.new('RGB', (vb.width + dr.width + rs.width + 20, vb.height), 'white'); kopfzeile.paste(vb, (0, 0)); kopfzeile.paste(dr, (vb.width + 10, 0)); kopfzeile.paste(rs, (vb.width + dr.width + 20, 0))
 
-# ---------- sechs Stellen ----------
+# ---------- acht Stellen ----------
 tafeln = [kopfzeile]
 for name, x, y in ORTE:
     j, i = int(y / M), int(x / M); w_ = lab[max(j - 6, 0):j + 7, max(i - 6, 0):i + 7]; L_ = int(np.bincount(w_[w_ > 0]).argmax()) if (w_ > 0).any() else 0
@@ -111,7 +119,7 @@ for name, x, y in ORTE:
     a2 = bild(blk, np.where(blk, alt, 0), 'Probe 13:12: %d' % alt.max(), lin_alt)
     a3 = bild(blk, np.where(blk, neu, 0), 'neu: %d, %s' % (neu.max(), beschreibung(reihen)), lin)
     t = Image.new('RGB', (a1.width * 3 + 20, a1.height), 'white'); t.paste(a1, (0, 0)); t.paste(a2, (a1.width + 10, 0)); t.paste(a3, (2 * a1.width + 20, 0)); tafeln.append(t)
-    print('%-26s %-26s Block %3.0f × %3.0f m  13:12 %3d  neu %3d  %s' % (name, u_['n'], X[jj, ii].max() - X[jj, ii].min() + 3, Y[jj, ii].max() - Y[jj, ii].min() + 3, alt.max(), neu.max(), beschreibung(reihen)))
+    print('%-26s %-26s Block %3.0f × %3.0f m  13:12 %3d  neu %3d  %s' % (name, NUT_NEU.get(u_['code'], u_)['n'], X[jj, ii].max() - X[jj, ii].min() + 3, Y[jj, ii].max() - Y[jj, ii].min() + 3, alt.max(), neu.max(), beschreibung(reihen)))
 W = max(t.width for t in tafeln); H = sum(t.height + 10 for t in tafeln)
 out = Image.new('RGB', (W, H), 'white'); y = 0
 for t in tafeln: out.paste(t, (0, y)); y += t.height + 10
@@ -125,11 +133,11 @@ for L_ in wahl:
     blk = lab == L_; jj, ii = np.nonzero(blk); u_ = NUT[int(np.bincount(NU[blk]).argmax())]
     neu, reihen, lin, alt, r_alt, lin_alt = teil(blk, u_)
     cx, cy = X[jj, ii].mean(), Y[jj, ii].mean()
-    a1 = bild(blk, np.where(blk, G, 0), 'bisher (%.0f, %.0f)' % (cx, cy), S_=5); a2 = bild(blk, np.where(blk, neu, 0), 'neu: %s %d, %s' % (u_['n'].split()[0], neu.max(), beschreibung(reihen)), lin, S_=5)
+    a1 = bild(blk, np.where(blk, G, 0), 'bisher (%.0f, %.0f)' % (cx, cy), S_=5); a2 = bild(blk, np.where(blk, neu, 0), 'neu: %s %d, %s' % (NUT_NEU.get(u_['code'], u_)['n'].split()[0], neu.max(), beschreibung(reihen)), lin, S_=5)
     t = Image.new('RGB', (a1.width + a2.width + 10, a1.height), 'white'); t.paste(a1, (0, 0)); t.paste(a2, (a1.width + 10, 0))
     if t.width > 900: t = t.resize((900, max(1, int(t.height * 900 / t.width))), Image.LANCZOS)     # sehr lange Blöcke (Speicher am Kai) verkleinert
     tafeln.append(t)
-    print('zufällig (%4.0f, %4.0f) %-26s neu %3d  %s' % (cx, cy, u_['n'], neu.max(), beschreibung(reihen)))
+    print('zufällig (%4.0f, %4.0f) %-26s neu %3d  %s' % (cx, cy, NUT_NEU.get(u_['code'], u_)['n'], neu.max(), beschreibung(reihen)))
 spalten = 3; zeilen_ = math.ceil(len(tafeln) / spalten); bw = max(t.width for t in tafeln)
 hz = [max(t.height for t in tafeln[r * spalten:(r + 1) * spalten]) for r in range(zeilen_)]
 out = Image.new('RGB', (spalten * (bw + 20), sum(hz) + 10 * zeilen_), 'white'); y = 0

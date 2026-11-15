@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 16, 15.11.2026, 15:28)
+# THE BLOCK – Übergabe (Fassung 17, 15.11.2026, 16:33)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F47), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F48), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -25,18 +25,17 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43).
 
-## Nächster Schritt (Stand Fassung 16: Probe der Teilung liegt beim Projektinhaber)
-**Teilung nach Vorbild, Fassung 2** (`tools/karte3/teilung.py`, Auftrag 2026-11-15-1442): N2 Breiten streuen, N3 Grenzen rechtwinklig zur eigenen Front, N4 Blockrand rundum (kurze Seite ab 55 m: Kopfzone 20 m), Dreiecke und spitze Keile an den Nachbarn. `flaechen.py` nutzt sie schon. **`art/karte3/karte.json` und die Spieldatei sind noch die alte Teilung** – die Stadt wird erst nach dem Okay gebaut.
-1. **Okay zur Probe abwarten** (`art/karte3/probe-teilung.png`, `probe-teilung-zufall.png`); Wortlaut ins Feld `probe_okay` des Auftrags 1442. Antwort des zweiten Prüfers steht im Feld `pruefer_vorab`.
-2. **Vor dem Bau beheben** (Messung am Probebau, Tabelle in `bauzettel-karte3-schritt4-5.md`, Abschnitt „Einbau der Teilung nach Vorbild“):
-   - Prüfung F8/F4: Breite wird an schrägen Straßen und an Eckgrundstücken an der falschen Straße gemessen (46 „Streifen“, fast alle nur Messung); F4 50er 89 %, Gewerbe 86 %, Hafen 87 %.
-   - Prüfung F12a 13 Grundstücke mit zu kurzer Front; F12b Gewerbe 86 %; F12c 15 Blöcke mit krummer Rückgrenze (Blöcke mit mehr als zwei Fronten); F13 jetzt 0.
-   - Offene Befunde des zweiten Prüfers (Auftrag 1442, Feld `pruefer_vorab`; Liste im Bauzettel 4+5, Nachtrag): 1.4, 2.1, 2.3, 2.6, 3.4, Schwellen 3.5 (1.1 behoben 15:43).
-   - Drei Fragen an den Projektinhaber (gestellt mit der Probe): Ecken in der Altstadt; Teilung für Zeilen, Siedlung, Gewerbe, Hafen, Speicher ohne Vorbild; Mindesttiefe für zwei Reihen (gehört zu N1).
-3. **Bauen:** `gen.py` (Rückgabewert lesen, F47), alle Prüfer, `welt3.py`, Ladetest, Sturzkarte, Sprungpunkte „Test: Grundstücke …“, Spieldatei per Datei, hochladen, Übergabe neu fassen (`"lieferung": true`).
-4. **Danach N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe; das Netz der Altstadt wird teilweise neu gelegt. Grund: Grundstücke der Altstadt sind auch mit der neuen Teilung im Median nur 18 m tief (Vorbild 22–30 m), `nachpruefung-1115.md`.
-5. **N6:** Reutershagen (15:43, `art/vorbilder/reutershagen-1115/`) zeigt die 50er als Wohnhof um einen grünen Hof, nicht als Zeile. Vorschlag: ein Grundstück je Block (wie die Platte); Kleinsiedlung als Vorbild für SB9 – Entscheidung des Projektinhabers offen.
-6. **Grundstückslinien** an Blöcken mit drei Fronten behoben (Meldung 15:43, `nachpruefung-1115.md`, Abschnitt „Bild 1“).
+## Nächster Schritt (Stand Fassung 17: Probe der Teilung und Antwort zu den Lücken liegen beim Projektinhaber)
+**Teilung nach Vorbild, Fassung 2** (`tools/karte3/teilung.py`, Aufträge 2026-11-15-1442 und -1600): N2 Breiten streuen, N3 Grenzen rechtwinklig zur eigenen Front, N4 Blockrand rundum (Kopfzone 20 m, auch in der Altstadt), Keile an den Nachbarn; seit 16:00 **Linien schließen an** (`_anschluss`, `_knick`, Schnitt genau an der Gehwegkante; Prüfungen F14/F14b), **Wohnhof der 50er** (ein Grundstück je Block, SB8b), **Siedlung 11–20 m** (SB9, Kleinsiedlung Reutershagen). Alles nur im Probebau (`/home/claude/werk/bau`, im nächsten Chat neu anlegen: `tools/` und `art/karte3` dorthin kopieren); `art/karte3` ist noch die alte Teilung.
+1. **Okay zur Probe abwarten** (`art/karte3/probe-teilung.png` mit acht Stellen und Vorbildern Hamburg, Dresden, Reutershagen; `probe-teilung-zufall.png`; `probe-luecken-1600.png`). Wortlaut in `probe_okay` der Aufträge 1442 und 1600.
+2. **Zwei Fragen an den Projektinhaber (Auftrag 1600, zweiter Prüfer 2.1, 2.2, 3.3):** Siedlung tiefere Blöcke (für 1 : 3 und 600 m²) oder so lassen? Heißt sie „Siedlung der 20er“ oder „der 30er“ (das Vorbild ist eine Kleinsiedlung der 30er)?
+3. **Vor dem Bau beheben** (Messung am Probebau, Tabellen im Bauzettel 4+5, Abschnitte „Einbau“ und „Nachtrag 16:33“):
+   - F14: 5 offene Enden (größte 2,1 m), vier an einer Blockgrenze bei (1119, 1620–1660); F14b 0,1 %.
+   - F8/F4 an schrägen Straßen (Gründerzeit 32 „Streifen“, meist Messung); F4 Gewerbe 86 %, Hafen 87 %; F12a 10; F12b Gewerbe 86 %; F12c 13 Blöcke.
+   - Offene Befunde des zweiten Prüfers: Auftrag 1442 – 1.4, 2.1, 2.3, 2.6, 3.4, 3.5; Auftrag 1600 – 1.4 (Keil bei (724, 915)), 2.3 (Platz der Siedlung), 2.4, 3.4.
+4. **Bauen:** `gen.py` (Rückgabewert lesen, F47), alle Prüfer, `welt3.py`, Ladetest, Sturzkarte, Sprungpunkte „Test: Grundstücke …“, Spieldatei per Datei, hochladen, Übergabe neu fassen (`"lieferung": true`).
+5. **Danach N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe. Dazu ein Altstadt-Vorbild für Kopf- und Eckgrundstücke suchen (Altstadt-Ecke 14 m wurde verworfen, F48).
+6. **Erledigt:** Grundstückslinien an Blöcken mit drei Fronten (15:43); Antwort „Wie sauber müssen die Linien sein?“ (16:00, `nachpruefung-1115.md`: bis 0,5 m genau, weil Häuser auf den Linien bauen).
 
 **Dev-Buch** am 16.11. beim ersten Auftrag nachziehen (Logbuch 15.11. aus `entscheidungen.md`, dann `python3 tools/buch.py`).
 
@@ -45,7 +44,8 @@
 ## Fehler, die im nächsten Chat drohen (alt und neu)
 | Fehler | Was passiert ist | Wie vermeiden |
 |---|---|---|
-| F47 (neu) | Probebau brach ab, Prüfung lief auf altem Stand (gefilterte Ausgabe); erste Zackenprüfung maß das Raster | Rückgabewert jedes Laufs lesen; neue Prüfung erst an einem richtigen Fall messen |
+| F48 (neu) | Startbefehl erst nach dem Bau; Altstadt-Ecke 14 m ohne Quelle (bei „wie du es für richtig hältst“); F14 maß zur Feldmitte; Gegenprobe verglich nur eine Summe | Startbefehl gleich nach dem Eintrag; freie Entscheidungen brauchen ein Vorbild; Toleranzen an der Kante messen; Gegenproben an den Stellen |
+| F47 | Probebau brach ab, Prüfung lief auf altem Stand (gefilterte Ausgabe); erste Zackenprüfung maß das Raster | Rückgabewert jedes Laufs lesen; neue Prüfung erst an einem richtigen Fall messen |
 | F46 | Auftrag erst während der Arbeit eingetragen (viermal am 15.11.); Uhrzeit vorausgeschätzt | erster Befehl = Eintrag in `auftraege.json`; Uhrzeit nur aus `date` |
 | F45 (neu) | Grundstücksregel erfunden (Voronoi „zur nächsten Straße“), Leseliste nicht gelesen, Prüferbefund „311 Keile“ ignoriert | SB-Regeln, Lesenachweis, Prüferbefunde sind Fehler |
 | F44 | sichtbare Linien aus dem Feldraster zurückgerechnet | Linien aus der Regel (`teilung.linien`) |
@@ -79,9 +79,10 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **16:00 (Auftrag 1600):** Linien müssen bis 0,5 m genau anschließen (F14/F14b neu, offene Enden 3 098 → 5 im Probebau); 50er als Wohnhof (SB8b); Kleinsiedlung Reutershagen als Vorbild für SB9 (Siedlung 11–20 m); Altstadt-Ecke bleibt 20 m.
 
 ## Vorbilder und Referenzen
-Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 6): Regeln SB1–SB14 mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
+Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 7): Regeln SB1–SB14 und SB8b mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
 - `archiv-1111/`: 24 Bilder (GTA-Karten neben ihren echten Vorbildern, Luftbilder dichter Städte, Häfen, Plattenbausiedlung).
 - `karten-1115/`: Altstadtpläne Lübeck (500-m-Balken, 2,0 m je Bildpunkt), Stralsund, Wismar, dazu das Messgitter Lübeck-West.
 - `kataster-1115/`: Urkataster Iphofen, Katasterblatt Dresden Altstadt 21, Urkataster Marktbreit (ohne Maßstab).
@@ -94,7 +95,7 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 6): Regeln SB1–SB14
 - **Größe:** Unsere Altstadt hat 36 ha, gegenüber 80–100 ha bei den Vorbildern; sie ist gewollt verdichtet.
 - **Weitere Quellen:** Greifswald (Parzellen längsrechteckig, in Hausbreite), Wolgast (6–15 m), Magdeburg (18 × 45 m), Wien (Block 120 × 60 m), kartenregeln A- und P-Regeln.
 - **Hamburg (Grundkarte):** Karolinenviertel Blöcke 50–61 × 95–140 m netto, Grundstücke 8–17 m breit (ungleich), 22–35 m tief, Blockrand rundum; Gänge 6–8 m; Wallanlagen 200–300 m breit.
-- **Es fehlen noch:** Baustufenplan St. Pauli 1950 oder Rostock KTV (SB3, Rahlstedt nur als Ersatz), Hufeisensiedlung (SB9), Idealplan Bad Karlshafen (SB14), Zeilen der 50er mit Grundstücken (N6).
+- **Es fehlen noch:** Baustufenplan St. Pauli 1950 oder Rostock KTV (SB3, Rahlstedt nur als Ersatz), Idealplan Bad Karlshafen (SB14), Flurstücksplan eines Wohnhofs der 50er (SB8b), Altstadt-Kopfgrundstücke (N1).
 
 ## Was der Projektinhaber im Spiel sieht (Rohbau, flache Farben; **M** öffnet die Karte, jeder Sprungpunkt zeigt Soll-Text und Legende)
 | Was du siehst | Stand | Wenn es falsch aussieht |
@@ -127,7 +128,7 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 6): Regeln SB1–SB14
 
 ## Ablauf
 1. Auftrag eintragen. Danach Startbefehl, Leseliste lesen und belegen.
-2. Kurzer Bauzettel mit „## Quellen“ und „## Annahmen“, dann Okay.
+2. Startbefehl gleich danach (F48). Kurzer Bauzettel mit „## Quellen“ und „## Annahmen“, dann Okay.
 3. Prüfung schreiben, Ausgangswert messen. Probe an 4–6 Stellen mit Vorbild, zweiter Prüfer, Okay.
 4. Bauen in kleinen Schritten. Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“); jede Teststelle vorher selbst anspringen.
 5. Abnahme. Spieldatei per Datei an den Projektinhaber, nie online. Hochladen, Übergabe neu fassen.

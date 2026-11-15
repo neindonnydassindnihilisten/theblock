@@ -1,14 +1,15 @@
-# Abnahme-Bericht 2026-11-15-1543 (15.11.2026)
+# Abnahme-Bericht 2026-11-15-1600 (15.11.2026)
 
-Auftrag im Wortlaut: „Bild 1: Hier straßenbau noch fehlerhaft, check nochmal durch. Sieht viel besser aus, aber kleine unfeinheiten sind noch da in den straßenverbindungen · Bild 2:Rostock-Reutershagen. · Check mal durch [Anhang: Bildschirmfoto Probe-Block Giebelhäuser 16 (1476, 1639); Straßenkarte Reutershagen (Stockbild mit Wasserzeichen); Archiv.zip] · Klarstellung (15:47): „ich meinte nicht straßenbau sondern hausgrundstückslinien, verzeiung“"
+Auftrag im Wortlaut: „Wie sauber müssen die Linien aneinander liegen? Es gibt teilweise noch Lücken zwischen den Linien. Das weiß ich eben nicht, vom Hausgrundstüclk her sollte das passen, weiß nicht ob das beim Häuser bauen später zu Problemen führen könnte. · 2. Ja · 3. Ja · 4. Wie du es für richtig hälst [Anhang: Bildschirmfoto der Stelle (1476, 1639), jetzt]"
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Stelle aus Bild 1 untersucht: Grundstückslinien (Klarstellung 15:47), was falsch ist, mit Ursache; Regel für die Linien an allen Stellen mit demselben Grund behoben (F42) | ✔ erfüllt | docs/plan/nachpruefung-1115.md vorhanden und belegt |
-| 2 | Reutershagen als Vorbild abgelegt, beschrieben und ausgewertet (Zeilen der 50er, N6) | ✔ erfüllt | art/vorbilder/LIESMICH.md vorhanden und belegt; docs/plan/stadtbau-regeln.md vorhanden und belegt |
-| 3 | Archiv.zip gelesen und eingeordnet | ✔ erfüllt | art/vorbilder/LIESMICH.md vorhanden und belegt |
+| 1 | Frage beantwortet: wie genau die Linien sein müssen und warum (Lieferung B), mit Messung der Lücken | ✔ erfüllt | docs/plan/nachpruefung-1115.md vorhanden und belegt |
+| 2 | Prüfung F14 (Linienenden treffen eine andere Linie oder den Blockrand) mit Gegenprobe und Ausgangswert; Lücken geschlossen | ◐ teilweise | 5 offene Enden (0,1 %) bleiben, größte 2,1 m; Karte in art/karte3 erst nach dem Okay zur Probe |
+| 3 | Antworten 2–4 eingetragen und umgesetzt: 50er als Wohnhof, Kleinsiedlung als Vorbild SB9, Ecken Altstadt, Gewerbe/Hafen/Speicher | ◐ teilweise | Siedlung erreicht 1 : 3 und 600 m² nicht (Blöcke zu flach) und heißt „20er“ bei einem Vorbild der 30er – Entscheidung des Projektinhabers; Altstadt-Ecke bleibt 20 m (14 m verworfen) |
+| 4 | Probe neu, zweiter Prüfer zu den Änderungen, Bilder an den Projektinhaber | ◐ teilweise | Okay des Projektinhabers zur Probe |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,12 +21,15 @@ Auftrag im Wortlaut: „Bild 1: Hier straßenbau noch fehlerhaft, check nochmal 
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-15-1543 ohne System (Frage oder Doku) |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-15 16:32, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (14 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-15-1543 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-15-1543 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-15-1543 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✗ | FEHLER: erst Probe, dann Stadt – Okay des Projektinhabers zur Probe fehlt (Rückgabewert 1) |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-15-1600 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
+
+## Fehler
+- Daueranforderung „Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay)" nicht bestanden – FEHLER: erst Probe, dann Stadt – Okay des Projektinhabers zur Probe fehlt (Rückgabewert 1)

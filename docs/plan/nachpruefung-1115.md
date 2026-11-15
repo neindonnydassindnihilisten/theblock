@@ -45,3 +45,26 @@
 **Ursache und Behebung (an allen Stellen mit demselben Grund, F42):** Rückgrenzen werden jetzt **je Paar** gezeichnet (Reihe/Reihe, Kopfzone/Reihe), jede als eigene Gerade genau über die gemeinsame Grenze. Seitengrenzen laufen von der eigenen Front bis zur **ersten** eigenen Rückgrenze, die sie treffen. Die Felder sind unverändert.
 **Messung (Probebau, ganze Stadt):** Prüfung F11 „Linie mitten durch ein Grundstück“ 0,6 % → **0,3 %** der Proben (gleiche Felder, nur die Linien neu; Linien 3 150 → 3 270, weil geknickte Rückgrenzen jetzt aus zwei Stücken bestehen). Die übrigen Prüfungen sind unverändert. Bild: `art/karte3/probe-teilung-meldung-1543.png` (vorher/jetzt).
 **Noch so:** Das große Eckgrundstück oben rechts und der Keil unten links bleiben. An einer spitzen Blockecke ist ein Keil echt (Dresden); das große Eck oben gehört zur offenen Frage „Ecken in der Altstadt“.
+
+## Lücken zwischen den Linien (16:00) – Antwort und Messung (15.11.2026, 16:24)
+**Frage (16:00):** „Wie sauber müssen die Linien aneinander liegen? … weiß nicht ob das beim Häuser bauen später zu Problemen führen könnte.“
+**Antwort: genau, ohne Lücke (Toleranz 0,5 m).** In Lieferung B baut jedes Haus seine Wände auf den Grenzen seines Grundstücks; im Blockrand stehen die Häuser Wand an Wand. Wo zwei Linien sich nicht treffen, weiß der Bau an dieser Stelle nicht, wo das eine Haus aufhört und das nächste anfängt: Es entsteht ein Schlitz zwischen zwei Häusern, eine doppelte Wand oder eine Wand, die in den Nachbarn ragt. Die Felder (3 m) sind dafür zu grob; maßgeblich für die Wände werden die Linien. Ein halber Meter fällt im Spiel nicht auf (eine Mauer ist etwa so dick); mehr fällt auf. Darum gilt jetzt SB12 mit Zusatz „Linien schließen an“.
+**Zwei neue Prüfungen (vor dem Umbau geschrieben, mit Gegenprobe):**
+- **F14:** Jedes Linienende liegt bis 0,5 m an einer anderen Linie, an der Gehwegkante (Straßenband wie F11 nachgerechnet) oder an der Kante des Baulands. Gegenprobe: eine Linie 3 m kürzen → erkannt.
+- **F14b:** Jede Grenze zwischen zwei Grundstücken hat eine Linie (Feldkante höchstens 2 m von einer Linie, bis 0,5 %). Gegenprobe: eine Linie weglassen → erkannt.
+
+| Messung (ganze Stadt) | Karte jetzt | Probebau neu |
+|---|---|---|
+| F14 offene Enden | 3 098 von 12 104 (26 %) | **5 von 6 578 (0,1 %)**, größte Lücke 2,1 m |
+| F14b Grenzen ohne Linie | 1,6 % der Feldkanten | **0,1 %** |
+| F11 Linie mitten durch ein Grundstück | 1,4 % | 0,1 % |
+| F11 Linie auf dem Gehweg | 0,0 % | 0,0 % |
+| Bild der gemeldeten Stelle (1476, 1639) | 49 offene Enden | 0 (`art/karte3/probe-luecken-1600.png`) |
+
+**Was die Lücken machte (vier Ursachen, alle in `teilung.py` bzw. `flaechen.py` behoben):**
+1. Seitengrenzen endeten an der letzten Feldmitte, also bis 1,5 m vor der Rückgrenze oder dem Rand → `_anschluss` legt jedes Ende auf den Schnittpunkt mit der nächsten Linie oder verlängert es bis zur Kante.
+2. Die alte Prüfung hätte das als angeschlossen gezählt (Abstand zur Feldmitte statt zur Feldkante, gefunden bei (1828, 1791)) → F14 misst bis zur Kante.
+3. Linien wurden im 0,75-m-Raster an der Gehwegkante abgeschnitten → jetzt genau an der Kante (Halbierung).
+4. Grenzen mit Knick (Kopfzone neben zwei Reihen, L-Form) wurden als eine Gerade gezeichnet, lagen bis 9 m daneben und fielen dann als „zusammengelegt“ weg → als zwei Geraden mit einem Knick gezeichnet (`_knick`; ein erster Versuch als vereinfachter Linienzug gab Treppen und Zickzack, zweiter Prüfer 1.1–1.2, verworfen).
+**Noch offen:** 5 Enden (0,1 %), größte 2,1 m bei (702, 1595); vier davon an einer Grenze zwischen zwei Blöcken bei (1119, 1620–1660), an der die Linie fehlt (F14b: 27 Feldkanten ohne Linie, 0,1 %). Wird vor Lieferung B behoben.
+**Nicht geprüft:** ob der Boden der Welt die Gehwegkante genau dort zeichnet, wo das Straßenband liegt (die Welt liest Karte 3 noch nicht).

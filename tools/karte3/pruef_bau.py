@@ -33,6 +33,10 @@
 #   F13 keine Dreiecke, keine Ecken unter 30° (konvexe Hülle der Feldecken, fast gerade Ecken über 160° zusammengefasst). Ausnahme (Kataster Dresden,
 #       Hamburg Kaiser-Wilhelm-Straße): Keil oder spitze Ecke dort, wo der Block selbst eine spitze Ecke hat (Blockecke unter Winkel + 15° in 9 m Nähe).
 #       Ein Keil mitten im Block bleibt ein Fehler.
+#   F14b Gegenstück: jede Grenze zwischen zwei Grundstücken hat eine Linie (Feldkanten ohne Linie bis 0,5 %; gemessen 15.11. zwischen 16:18 und 16:20: Karte 1,6 %).
+#   F14 Linien schließen aneinander an (Frage 15.11., 16:00, „Lücken zwischen den Linien“; wichtig für Lieferung B: Häuser bauen ihre Wände auf
+#       diesen Grenzen): jedes Ende einer Grenzlinie liegt höchstens 0,5 m neben einer anderen Grenzlinie oder am Rand des Baulands (Straßenband,
+#       Grün, Platz: ein Nicht-Bauland-Feld höchstens 1,6 m entfernt). Gemeldet werden offene Enden mit ihrer Lücke zur nächsten Linie.
 #   --gegenprobe: baut absichtlich falsche Fälle in die Felder (schräge Seitengrenze, Dreieck mitten im Block, Hinterlieger, Zacken) und verlangt,
 #       dass F12 und F13 jeden davon melden (F41: jede Prüfung mit Gegenprobe).
 import os, sys, json, math, collections
@@ -196,6 +200,55 @@ else:
     melde(fb == 0 and platz_n == 0 and durch <= .03 * max(n_, 1) and gw <= .005 * max(n_, 1), 'F11 Grenzlinien (sichtbares Straßenband nachgerechnet): %d Linien, %d Proben – auf Fahrbahn %d, auf Platz %d, auf Gehweg %.1f %% (bis 0,5 %%), mitten durch ein Grundstück %.1f %% (bis 3 %%)' % (len(gl), n_, fb, platz_n, 100 * gw / max(n_, 1), 100 * durch / max(n_, 1)))
     melde(not f9, 'F9 gespeicherte Breite weicht über 3 m von der gemessenen ab (über 3 %% je Nutzung)%s' % ((' – ' + '; '.join(f9)) if f9 else ': nein'))
 
+    # ---------- F14 Linien schließen aneinander an ----------
+    SEG14 = np.array([[a[0], a[1], b[0], b[1], s_['w'] / 2 + s_['sw']] for s_ in K['strassen'] for a, b in zip(s_['p'], s_['p'][1:])], float)
+    PLP14 = [Path(pl['p']) for pl in K.get('plaetze', [])]
+    def f14(gl, BAUm):
+        L_ = np.array([g_ for g_ in gl if math.hypot(g_[2] - g_[0], g_[3] - g_[1]) >= 1.0], float)
+        if not len(L_): return [], 0
+        A_, B_ = L_[:, :2], L_[:, 2:]; D_ = B_ - A_; l2_ = np.maximum((D_ * D_).sum(1), 1e-9)
+        offen = []; n_enden = 0
+        for k_ in range(len(L_)):
+            for e_ in (A_[k_], B_[k_]):
+                n_enden += 1
+                # am Rand: bis 0,5 m an der Kante eines Felds außerhalb des Baulands (Kante, nicht Feldmitte – gefunden 15.11. zwischen 16:04 und 16:18)
+                j0_, i0_ = int(e_[1] // M), int(e_[0] // M); rd_ = 9.0
+                for dj_ in (-2, -1, 0, 1, 2):
+                    for di_ in (-2, -1, 0, 1, 2):
+                        jq, iq = j0_ + dj_, i0_ + di_
+                        if 0 <= jq < N and 0 <= iq < N and not BAUm[jq, iq]:
+                            dx_ = max(iq * M - e_[0], 0.0, e_[0] - (iq + 1) * M); dy_ = max(jq * M - e_[1], 0.0, e_[1] - (jq + 1) * M)
+                            rd_ = min(rd_, math.hypot(dx_, dy_))
+                if rd_ <= .5: continue
+                # oder bis 0,5 m an der sichtbaren Gehwegkante (Straßenband nachgerechnet wie F11) bzw. am Platz
+                if len(SEG14):
+                    dx_, dy_ = SEG14[:, 2] - SEG14[:, 0], SEG14[:, 3] - SEG14[:, 1]; l2b = np.maximum(dx_ * dx_ + dy_ * dy_, 1e-9)
+                    tb = np.clip(((e_[0] - SEG14[:, 0]) * dx_ + (e_[1] - SEG14[:, 1]) * dy_) / l2b, 0, 1)
+                    if (np.hypot(e_[0] - SEG14[:, 0] - tb * dx_, e_[1] - SEG14[:, 1] - tb * dy_) - SEG14[:, 4] <= .5).any(): continue
+                if any(pp.contains_point((float(e_[0]), float(e_[1])), radius=1.0) for pp in PLP14): continue
+                t_ = np.clip(((e_[0] - A_[:, 0]) * D_[:, 0] + (e_[1] - A_[:, 1]) * D_[:, 1]) / l2_, 0, 1)
+                dd_ = np.hypot(e_[0] - A_[:, 0] - t_ * D_[:, 0], e_[1] - A_[:, 1] - t_ * D_[:, 1]); dd_[k_] = 1e9
+                if dd_.min() > .5: offen.append((float(min(dd_.min(), rd_)), float(e_[0]), float(e_[1])))   # Lücke: zur nächsten Linie oder zur Kante
+        return offen, n_enden
+    def f14b(gl, G_):
+        # Gegenstück zu F14: Feldgrenzen zwischen zwei Grundstücken, an denen keine Linie liegt (Kantenmitte über 2 m von jeder Linie)
+        from scipy.spatial import cKDTree
+        pts = []
+        for dj, di in ((0, 1), (1, 0)):
+            a = G_[:N - dj, :N - di]; b = G_[dj:, di:]; jj, ii = np.nonzero((a > 0) & (b > 0) & (a != b))
+            pts.append(np.c_[(ii + .5 + di / 2) * M, (jj + .5 + dj / 2) * M])
+        P_ = np.vstack(pts); S_ = []
+        for g_ in gl:
+            l_ = math.hypot(g_[2] - g_[0], g_[3] - g_[1]); n_ = max(2, int(l_ / .5) + 1)
+            S_.append(np.c_[np.linspace(g_[0], g_[2], n_), np.linspace(g_[1], g_[3], n_)])
+        if not len(P_) or not S_: return 0, len(P_)
+        d_, _ = cKDTree(np.vstack(S_)).query(P_); return int((d_ > 2).sum()), len(P_)
+    off14, n14 = f14(K.get('grundstuecksgrenzen', []), B)
+    luecke = sorted(off14, key=lambda t: -t[0])
+    melde(not off14, 'F14 Linienenden ohne Anschluss (weder an einer anderen Linie noch an der Gehwegkante oder der Kante des Baulands, je bis 0,5 m): %d von %d Enden%s' % (len(off14), n14, (' – größte Lücken: ' + '; '.join('%.1f m bei (%.0f, %.0f)' % t for t in luecke[:6]) + ('; Median %.1f m' % float(np.median([t[0] for t in off14])))) if off14 else ''))
+    G14 = rle(K['grund']); oh14, nk14 = f14b(K.get('grundstuecksgrenzen', []), G14)
+    melde(oh14 <= .005 * max(nk14, 1), 'F14b Grundstücksgrenzen ohne Linie (Feldkante zwischen zwei Grundstücken über 2 m von jeder Linie, bis 0,5 %%): %d von %d (%.1f %%)' % (oh14, nk14, 100 * oh14 / max(nk14, 1)))
+
     # ---------- F12, F13 Teilung nach Vorbild (SB5) ----------
     from scipy.spatial import ConvexHull
     FRONT_T = {c_ for c_, u in NUT.items() if u['teilung'] == 'front'}
@@ -299,6 +352,8 @@ else:
                 sch = sorted(L_, key=lambda t: -t[0])[:3]
                 f12b.append('%s %.0f %% (z. B. %s)' % (NUT[nu_]['n'], ant * 100, '; '.join('%.0f° bei (%.0f, %.0f)' % (t[0], t[3], t[4]) for t in sch)))
         mw['F12b'] = float((np.array(alle_ab) <= 10).mean()) if alle_ab else None
+        mw['F12b_paare'] = {(t[1], t[2]) for L_ in seite.values() for t in L_ if t[0] > 10}   # schiefe Seitengrenzen als Paare: die Gegenprobe verlangt ein neues Paar
+        # (Anteil und Anzahl können gleich bleiben, wenn der Umbau nebenbei eine schon schiefe Grenze wegnimmt – gefunden 15.11. kurz nach 16:04)
         z_.append(('ok     ' if not f12b else 'FEHLER ') + 'F12b Seitengrenzen rechtwinklig zur eigenen Front (± 10°, je Nutzung ≥ 95 %%)%s' % ((' – zu wenig: ' + ', '.join(f12b)) if f12b else ''))
         if f12b: bf.append('F12b')
         # c) Rückgrenze gerade, Form ohne Zacken
@@ -372,7 +427,10 @@ else:
             m_ = ndi.binary_dilation(G_ == gid) & (G_ != gid) & (G_ > 0); return [int(v) for v in np.unique(G_[m_])]
         # 1) schräge Seitengrenze: zwei Nachbarn derselben Reihe bekommen eine Grenze unter 45°
         for g in kand:
-            nb_ = [n_ for n_ in nachbarn(g['id'], G) if GS.get(n_, {}).get('nutzung') == 31]
+            # Nachbar derselben Reihe: gleiche Frontstraße und nicht hinter der Rückgrenze (seit der Kopfzone, N4, ist der erste Nachbar oft
+            # das Eckgrundstück an der Querstraße – eine 45°-Grenze dorthin ist keine schräge Seitengrenze, gefunden 15.11. kurz nach 16:04)
+            nb_ = [n_ for n_ in nachbarn(g['id'], G) if GS.get(n_, {}).get('nutzung') == 31 and GS[n_].get('strasse') == g.get('strasse')
+                   and not GS[n_].get('kopf') and not g.get('kopf')]
             if not nb_: continue
             G1 = G.copy(); m_ = (G1 == g['id']) | (G1 == nb_[0]); jj, ii = np.nonzero(m_)
             c_ = np.array([X[jj, ii].mean(), Y[jj, ii].mean()]); d_ = np.array([GS[nb_[0]]['x'], GS[nb_[0]]['y']]) - np.array([g['x'], g['y']]); d_ /= max(np.linalg.norm(d_), 1e-9)
@@ -399,9 +457,23 @@ else:
         # Erkannt heißt: die Messzahl der erwarteten Prüfung wird gegenüber dem Ausgangsstand schlechter (gilt auch, wenn der Ausgangsstand schon Befunde hat)
         def schlechter(mw0, mw1, pr):
             if pr == 'F12a': return mw1['F12a'] > mw0['F12a']
-            if pr == 'F12b': return (mw1['F12b'] or 1) < (mw0['F12b'] or 1) - 1e-9
+            if pr == 'F12b': return bool(mw1['F12b_paare'] - mw0['F12b_paare']) or (mw1['F12b'] or 1) < (mw0['F12b'] or 1) - 1e-9
             if pr == 'F12c': return mw1['F12c_zacken'] > mw0['F12c_zacken'] or mw1['F12c_bloecke'] > mw0['F12c_bloecke']
             if pr == 'F13': return mw1['F13'] > mw0['F13']
+        # F14: eine innere Linie um 3 m kürzen muss ein offenes Ende ergeben
+        gl0 = K.get('grundstuecksgrenzen', []); o0, _ = f14(gl0, B)
+        for kq, g_ in enumerate(gl0):
+            l_ = math.hypot(g_[2] - g_[0], g_[3] - g_[1])
+            if l_ < 15: continue
+            g2 = list(g_); g2[2] = g_[2] - (g_[2] - g_[0]) / l_ * 3; g2[3] = g_[3] - (g_[3] - g_[1]) / l_ * 3
+            o1, _ = f14(gl0[:kq] + [g2] + gl0[kq + 1:], B)
+            if len(o1) > len(o0): print('Gegenprobe %-22s erwartet vor allem F14, schlechter geworden: F14 → ok' % 'Linie 3 m zu kurz'); break
+        else: print('Gegenprobe Linie 3 m zu kurz: NICHT ERKANNT'); sys.exit(1)
+        # F14b: eine lange Linie weglassen muss Grundstücksgrenzen ohne Linie ergeben
+        lang_ = max(range(len(gl0)), key=lambda q: math.hypot(gl0[q][2] - gl0[q][0], gl0[q][3] - gl0[q][1]) if (B[int(gl0[q][1] / M), int(gl0[q][0] / M)]) else 0)
+        b0, _ = f14b(gl0, G14); b1, _ = f14b(gl0[:lang_] + gl0[lang_ + 1:], G14)
+        print('Gegenprobe %-22s erwartet vor allem F14b, schlechter geworden: %s' % ('Linie weggelassen', 'F14b → ok' if b1 > b0 else '– → NICHT ERKANNT'))
+        if b1 <= b0: sys.exit(1)
         alle_ok = True
         for name, G_, soll in faelle:
             _, bf_, mw_ = f12_f13(G_); getroffen = [s_ for s_ in soll if schlechter(MW12, mw_, s_)]
