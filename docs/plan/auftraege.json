@@ -12119,6 +12119,108 @@
     ],
     "hinweis": "Fehlerbehebung, keine neue Regel"
    }
+  },
+  {
+   "id": "2026-11-15-1938",
+   "zeit": "2026-11-15 19:38",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Hast du die Probleme auf der ganzen karte geprüft und gefixt? Abgesehen davon, Bild 1: zeigt seltsame texturen innerhalb des grundstücks [Anhang: Bildschirmfoto 17:59:46, Feld 329, 118, Platte West] · 19:44: „Viele Stellen haben jetzt noch seltsamere überschneidungen der linien bzw. zu viele unnötige, hast du wieder irgendwas gefixed ohne die ursache zu verstehen? Sieht aus als hätte man versucht irgendwie du fläche zu zubekommen ohne zu verstehen wie und wieso“ [Anhang: Bildschirmfoto 19:43]",
+   "bezug": "Frage nach der Reichweite der Behebung von Auftrag 1758 (ehrlich mit Zahlen beantworten) und gemeldeter Fehler: Treppen und Linienstücke an den Wegen im Plattenblock. Das Bild ist von 17:59, vor der Lieferung 18:22 – zuerst prüfen, ob die neue Datei es schon behebt.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantwortet: was stadtweit geprüft und behoben ist, was nicht (Zahlen aus den Prüfungen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "## Meldung 19:37"
+       ]
+      }
+     ],
+     "nachweis": "nachpruefung „Meldung 19:37“: geprüft ja, gefixt nur die hellen Treppen; offene Flächen falsch geflickt, zurückgenommen"
+    },
+    {
+     "nr": 2,
+     "text": "Stelle aus Bild 1 in der aktuellen Datei geprüft, Ursache gefunden, stadtweit gemessen und behoben; Bild vorher/nachher",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "Platte West"
+       ]
+      }
+     ],
+     "fehlt": "Treppenlinien längs der Wege (F16, 34 Linien) erst mit Fassung 3; beige Treppen schon weg",
+     "nachweis": "Ursache gefunden (grenzen Schritt 2), F16 mit Gegenprobe"
+    },
+    {
+     "nr": 3,
+     "text": "Meldung 19:44: Flicken von 18:22 zurückgenommen, Ursache verstanden und aufgeschrieben, Behebung an der Ursache als Bauzettel zum Okay",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-fassung3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ],
+     "fehlt": "Okay zum Bauzettel Fassung 3, dann Bau",
+     "nachweis": "Rücknahme 19:45 (flaechen.py auf Stand 17:16), Bauzettel geschrieben"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Linien, die man sieht, entstehen aus der Regel,** nicht aus dem Raster der Felder zurückgerechnet (F44).",
+     "regel": "SB12 ist die Ursache: Linien werden heute doch aus den Feldern zurückgerechnet; Fassung 3 baut sie aus Flächen der Regel.",
+     "zeit": "15.11. zwischen 19:38 und 19:56"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Kaufbare Gebäude sind eingeplant | Zahl und Arten nach `the-block-immobilien.md`",
+     "regel": "Grundstücke müssen eindeutige, geschlossene Flächen sein.",
+     "zeit": "15.11. zwischen 16:27 und 16:33 (ganz gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Vor dem Bau der Stadt noch zu beheben (nach dem Okay)",
+     "regel": "Neubau der Teilung braucht eigenen Bauzettel und Okay.",
+     "zeit": "15.11. zwischen 19:38 und 19:56"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Umsteigebahnhof mit Vorplatz und Taxistand; Bahn auf Damm; Wallanlagen und Abstandsgrün.",
+     "regel": "Steckbriefe der Viertel bleiben; Platte West: Wege zwischen den Plattenblöcken sind Straßen, also ist ihre Gehwegkante die Grenze (keine eigene Linie).",
+     "zeit": "15.11. zwischen 16:27 und 16:33"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer kommt mit der Probe von Fassung 3.",
+     "zeit": "15.11. zwischen 19:38 und 19:56"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: karte.json (Linien, Felder), Zwischenstand der Teilung (geo['teilung']), weggefallene Linien in Schritt 1 (17, keine an den offenen Flächen außer zwei).",
+    "f2": "Annahme geprüft: Schritt 1 ist nicht die Ursache der offenen Flächen (Linien fehlen schon in teilung.linien); Schritt 2 zieht Treppen aus dem Feldraster (im Code gelesen).",
+    "f3": "Ursache: zwei Modelle (Felder und daraus zurückgerechnete Linien). Gleicher Grund wie F44; drei Flicken vorher (F50).",
+    "f4": "F15 und F16 messen das Ganze; F17 (Kreuzungen, Doppellinien) und F18 (Felder = Flächen) kommen vor dem Bau.",
+    "f5": "Bild nach Okay als Probe an sechs Stellen.",
+    "f6": "Kleinster Schritt jetzt: Rücknahme und Bauzettel; nichts Neues gebaut."
+   },
+   "probe": {
+    "bild": "–",
+    "stellen": [
+     "Probe kommt mit Fassung 3"
+    ],
+    "hinweis": "Rücknahme und Bauzettel, keine neue Regel gebaut"
+   }
   }
  ]
 }

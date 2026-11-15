@@ -371,7 +371,7 @@ for sf in SONDER:                                          # Sonderflächen als 
                 'die Gebäude und Höfe selbst (Lieferung C); heute nur die Fläche')
 # Meldung 17:58 (Auftrag 1758): beide gemeldeten Stellen und die offenen Befunde als Sprungpunkte (CLAUDE.md 16); 1706 bleibt als Grundstücke je Nutzung
 for _n, _x, _y, _soll, _fehlt in (
-        ('Test: Meldung 17:58 Bild 1 – Grundflächen geschlossen', 1135, 1000, 'Gemeldete Stelle: jede Grundfläche ist jetzt von Linien umschlossen (vorher mündeten einige ohne Linie in die Nachbarfläche). Prüfung F15 stadtweit: offene Flächen 236 → 3 (Befunde unten).', 'Häuser (Lieferung B)'),
+        ('Test: Meldung 17:58 Bild 1 – offene Grundfläche (Befund)', 1135, 1000, 'BEFUND, noch offen: hier mündet eine Grundfläche ohne Linie in die Nachbarfläche (Prüfung F15: 14 Stellen in der Stadt). Das Flicken von 18:22 ist zurückgenommen (19:45); behoben wird es an der Ursache mit der Teilung Fassung 3 (Bauzettel, Okay abwarten).', 'Häuser (Lieferung B)'),
         ('Test: Meldung 17:58 Bild 2 – Ecken der roten Fläche', 1435, 784, 'Gemeldete Stelle: an den runden Ecken und schrägen Straßen keine hellen Treppen mehr zwischen Fläche und Gehweg; die Fläche reicht bis an den Gehweg.', '–'),
         ('Test: Grundstückslinien – gemeldeter Altstadtblock', 1476, 1639, 'Altstadtblock mit drei Fronten und Kopfzone: Seitengrenzen rechtwinklig zur eigenen Straße, Rück- und Kopflinien treffen sich ohne Lücke.', 'Häuser (Lieferung B)'),
         ('Test: Grundflächen – offen (Befund 1)', 1775, 835, 'BEFUND, noch offen: zwei Grundstücke ohne vollständige Linie dazwischen (Prüfung F15).', 'Linie (vor Lieferung B)'),

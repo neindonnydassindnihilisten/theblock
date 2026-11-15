@@ -1471,3 +1471,8 @@ Wortlaut (17:05): „1. Passt glaube ich, sehe ja · 2. ist egal, bleibt so · 3
 ## 15.11.2026, 17:58 – Meldung: offene Grundflächen, helle Treppen an der roten Fläche (Auftrag 1758)
 Wortlaut: „Bild 1: Es gibt hier einige Grundflächen die ohne Abgrenzung in eine andere Grundfläche münden. das sollte so nicht sein. · Bild 2: Die Ecken des roten Bereichs sind nicht sauber, es gibt komische Aussparungen“
 - Gemeldete Fehler, ohne Rückfrage behoben (CLAUDE.md 3): neue Prüfung F15, Generator schließt offene Flächen (14 → 3), Welt malt unter Straßen die Nutzung der Fläche daneben (helle Treppen 15 854 → 2 Bildpunkte). Einzelheiten `nachpruefung-1115.md`, Abschnitt „Meldung 17:58“ (Stand 18:22). Fehlerliste F49.
+
+## 15.11.2026, 19:37/19:44 – Frage „ganze Karte?“, Platte West, neue Überschneidungen (Auftrag 1938)
+Wortlaut 19:37: „Hast du die Probleme auf der ganzen karte geprüft und gefixt? Abgesehen davon, Bild 1: zeigt seltsame texturen innerhalb des grundstücks“ · 19:44: „Viele Stellen haben jetzt noch seltsamere überschneidungen der linien bzw. zu viele unnötige, hast du wieder irgendwas gefixed ohne die ursache zu verstehen? …“
+- Ja, ohne die Ursache zu verstehen (F50). Das Schließen der Flächen von 18:22 ist zurückgenommen (19:45); die Spieldatei hat wieder die Linien von 17:16 und behält die Behebung der hellen Treppen.
+- Ursache: Felder und Linien sind zwei Modelle. Vorschlag zum Okay: `bauzettel-teilung-fassung3.md` (Stand 19:56).

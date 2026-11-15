@@ -33,6 +33,7 @@
 #   F13 keine Dreiecke, keine Ecken unter 30° (konvexe Hülle der Feldecken, fast gerade Ecken über 160° zusammengefasst). Ausnahme (Kataster Dresden,
 #       Hamburg Kaiser-Wilhelm-Straße): Keil oder spitze Ecke dort, wo der Block selbst eine spitze Ecke hat (Blockecke unter Winkel + 15° in 9 m Nähe).
 #       Ein Keil mitten im Block bleibt ein Fehler.
+#   F16 keine Grenzlinie am Gehweg entlang (Meldung 15.11., 19:37): ganze Linie bis 3,5 m vor der Gehwegkante, längs oder kurz = Rest einer Rastertreppe.
 #   F15 Grundflächen geschlossen (Meldung 15.11., 17:58, Bild 1): in jeder von Linien umschlossenen Fläche liegt nur ein Grundstück.
 #   F14b Gegenstück: jede Grenze zwischen zwei Grundstücken hat eine Linie (Feldkanten ohne Linie bis 0,5 %; gemessen 15.11. zwischen 16:18 und 16:20: Karte 1,6 %).
 #   F14 Linien schließen aneinander an (Frage 15.11., 16:00, „Lücken zwischen den Linien“; wichtig für Lieferung B: Häuser bauen ihre Wände auf
@@ -294,6 +295,27 @@ else:
             offen.append((float(len(yy) * px_m2), float((xx.mean() + s0[1].start + .5) * M / f), float((yy.mean() + s0[0].start + .5) * M / f), [b_ for b_, _ in sorted(L_, key=lambda t: -t[1])]))
         return offen, nlab_
     off15, nfl15 = f15(K.get('grundstuecksgrenzen', []), G14, B)
+    def f16(gl):
+        """F16 (Meldung 19:37, Platte West): keine Grenzlinie läuft am Gehweg entlang. Eine Linie, deren Punkte alle höchstens 3,5 m vor der
+        sichtbaren Gehwegkante liegen und die längs der Straße läuft (unter 35°) oder kürzer als 3,5 m ist, ist ein Rest einer Treppe aus dem Feldraster (die Straße selbst ist dort die Grenze). Gibt Liste (Länge, x, y)."""
+        lang = []
+        for g_ in gl:
+            l_ = math.hypot(g_[2] - g_[0], g_[3] - g_[1])
+            if l_ < .5: continue
+            n_ = max(2, int(l_ / .5) + 1); xs_ = np.linspace(g_[0], g_[2], n_); ys_ = np.linspace(g_[1], g_[3], n_)
+            S_ = SEG14[(np.minimum(SEG14[:, 0], SEG14[:, 2]) - SEG14[:, 4] - 3 < xs_.max()) & (np.maximum(SEG14[:, 0], SEG14[:, 2]) + SEG14[:, 4] + 3 > xs_.min())
+                       & (np.minimum(SEG14[:, 1], SEG14[:, 3]) - SEG14[:, 4] - 3 < ys_.max()) & (np.maximum(SEG14[:, 1], SEG14[:, 3]) + SEG14[:, 4] + 3 > ys_.min())]
+            if not len(S_): continue
+            dx_, dy_ = S_[:, 2] - S_[:, 0], S_[:, 3] - S_[:, 1]; l2_ = np.maximum(dx_ * dx_ + dy_ * dy_, 1e-9)
+            t_ = np.clip(((xs_[:, None] - S_[:, 0]) * dx_ + (ys_[:, None] - S_[:, 1]) * dy_) / l2_, 0, 1)
+            d_ = (np.hypot(xs_[:, None] - S_[:, 0] - t_ * dx_, ys_[:, None] - S_[:, 1] - t_ * dy_) - S_[:, 4]).min(1)
+            if d_.max() > 3.5: continue
+            k_ = int(np.argmin((np.hypot(xs_[n_ // 2] - S_[:, 0] - t_[n_ // 2] * dx_, ys_[n_ // 2] - S_[:, 1] - t_[n_ // 2] * dy_) - S_[:, 4])))
+            cw_ = abs((g_[2] - g_[0]) * dx_[k_] + (g_[3] - g_[1]) * dy_[k_]) / (l_ * math.sqrt(l2_[k_]))
+            if cw_ >= math.cos(math.radians(35)) or l_ <= 3.5: lang.append((l_, (g_[0] + g_[2]) / 2, (g_[1] + g_[3]) / 2))   # längs der Straße, oder ein kurzes Stück ganz am Band
+        return lang
+    l16 = f16(K.get('grundstuecksgrenzen', []))
+    melde(not l16, 'F16 Grenzlinien am Gehweg entlang (ganze Linie bis 3,5 m vor der Gehwegkante und längs der Straße oder kürzer als 3,5 m – Rest einer Treppe): %d Linien, zusammen %.0f m%s' % (len(l16), sum(t[0] for t in l16), (' – z. B. ' + '; '.join('(%.0f, %.0f) %.1f m' % (t[1], t[2], t[0]) for t in sorted(l16, key=lambda t: -t[0])[:6])) if l16 else ''))
     melde(not off15, 'F15 Grundflächen offen (zwei oder mehr Grundstücke ohne Linie dazwischen in einer Fläche): %d von %d Flächen%s' % (len(off15), nfl15, (' – z. B. ' + '; '.join('(%.0f, %.0f) %d Grundstücke' % (t[1], t[2], len(t[3])) for t in sorted(off15, key=lambda t: -len(t[3]))[:8])) if off15 else ''))
 
     # ---------- F12, F13 Teilung nach Vorbild (SB5) ----------
@@ -531,6 +553,13 @@ else:
         ok15 = len(o15b) > len(o15a)
         print('Gegenprobe %-22s erwartet vor allem F15, schlechter geworden: %s' % ('Grenze weggelassen', 'F15 → ok' if ok15 else '– → NICHT ERKANNT'))
         if not ok15: sys.exit(1)
+        # F16: eine Linie 1 m vor der Gehwegkante längs einer Straße muss gefunden werden
+        s0_ = K['strassen'][0]; a_, b_ = np.array(s0_['p'][0], float), np.array(s0_['p'][1], float); d_ = (b_ - a_) / max(np.linalg.norm(b_ - a_), 1e-9)
+        nn_ = np.array([-d_[1], d_[0]]); off_ = s0_['w'] / 2 + s0_['sw'] + 1.0; L_ = min(10.0, float(np.linalg.norm(b_ - a_)))
+        q0_ = a_ + nn_ * off_; q1_ = q0_ + d_ * L_
+        ok16 = len(f16(gl0 + [[*q0_, *q1_]])) > len(f16(gl0))
+        print('Gegenprobe %-22s erwartet vor allem F16, schlechter geworden: %s' % ('Linie längs Gehweg', 'F16 → ok' if ok16 else '– → NICHT ERKANNT'))
+        if not ok16: sys.exit(1)
         alle_ok = True
         for name, G_, soll in faelle:
             _, bf_, mw_ = f12_f13(G_); getroffen = [s_ for s_ in soll if schlechter(MW12, mw_, s_)]
