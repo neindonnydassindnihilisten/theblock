@@ -12863,6 +12863,129 @@
     "f5": "Probe an 13 Stellen mit Vorbild, zweiter Prüfer vor dem Zeigen.",
     "f6": "Kleinster Schritt: Bauzettel lesen, F1/F2 beantworten, Okay. Nichts gebaut."
    }
+  },
+  {
+   "id": "2026-11-15-2224",
+   "zeit": "2026-11-15 22:26",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "1. nein\n2. Passt\n\n\nlets go",
+   "bezug": "Antworten auf F1 (35-m-Grenze nicht für Gewerbe, Hafen, Speicher) und F2 (Gang 6 m zum Hof in der Gründerzeit passt) und Okay zu bauzettel-teilung-fassung4.md. Dieser Auftrag: Ablauf 1–3 des Bauzettels (Prüfungen mit Gegenprobe und Ausgangswert, Probe an 13 Stellen, zweiter Prüfer VOR dem Zeigen, Bild an den Projektinhaber). Die Stadt wird erst nach dem Okay zur Probe gebaut; Generator, Karte und Spieldatei bleiben unverändert.",
+   "okay": {
+    "wortlaut": "lets go",
+    "zeit": "22:24",
+    "fuer": "Fassung 4 in tools/karte3/geometrie.py (eigene Funktionen, der Generator ruft sie noch nicht) und probe_geometrie.py; Probebild"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfungen der Fassung 4 vor dem Bau geschrieben, mit Gegenprobe und Ausgangswert (Fassung 3) an den 13 Stellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/probe_geometrie.py --gegenprobe",
+       "erwartet": [
+        "tief, gross: ok",
+        "nicht rechtwinklig: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 4 als Probe: Tiefe höchstens 35 m im Blockrand, Reste als Hof (mit Gang) oder an den Nachbarn, Keile an den Nachbarn, Endgrundstücke höchstens max, Schnitte rechtwinklig zur Straße an der Stelle",
+     "status": "teilweise",
+     "fehlt": "Probe nicht baureif: zu groß 6, Keile 1, breiter max 19; zweiter Prüfer: durchgesteckte und zu flache Grundstücke, Riesen-Hof, Gang als Sackstreifen – befunde-1115-2224.md. Nach Ablauf Punkt 5 angehalten.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/geometrie.py",
+       "enthaelt": [
+        "def teile_block4",
+        "# Vorbild: SB5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probebild an 13 Stellen (9 der Meldung 20:07, 4 der Meldung 22:12), vorher/nachher, Hamburg daneben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geometrie-f4.png",
+       "enthaelt": []
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer vor dem Zeigen; Befunde an den Projektinhaber",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2224.md",
+       "enthaelt": [
+        "Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Generator, karte.json und Spieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet HEAD~1 -- tools/karte3/flaechen.py tools/karte3/gen.py art/karte3/karte.json dist/ && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: wie Fassung 3 (Blockraster, Band, Nutzung); übliche Fläche je Nutzung als Median der Karte (30: 135, 31: 423, 32: 360 m²).",
+    "f2": "Annahmen des Bauzettels: A2 (Reste erschließbar) in der Probe gezählt: 6 Höfe, 2 mit Gang; A3 (mehrere Vielecke je Grundstück) gemessen: Überlappung 13,5 m² in einem Block.",
+    "f3": "Ursachen aus dem Bauzettel; neu gefunden: Abstandsfunktion gab 99 m im Blockinneren (Suchrand).",
+    "f4": "messen4 vor der Teilung geschrieben, sechs Gegenproben, Ausgangswert = Fassung 3 an denselben 13 Stellen.",
+    "f5": "Probebild art/karte3/probe-geometrie-f4.png, zweiter Prüfer vor dem Zeigen.",
+    "f6": "Angehalten nach der Probe; Generator, Karte, Spieldatei nicht angefasst."
+   }
   }
  ]
 }

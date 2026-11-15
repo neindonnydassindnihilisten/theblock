@@ -1494,3 +1494,6 @@ Wortlaut: „Mach“ (auf den Vorschlag 21:31/21:33). Ursache nachgewiesen: Schr
 
 ## 15.11.2026, 22:17 – Tiefe höchstens 35 m; Reste als Hof oder an den Nachbarn (Auftrag 2026-11-15-2217)
 Wortlaut: „Einverstanden mit beidem“ (auf die zwei Fragen von 22:12). (1) Rest tiefer oder spitzer Blöcke: groß → eigenes Hof- oder Werkstattgrundstück (Hamburg Neustadt, Kohlhöfen), klein und spitz → an den Nachbarn. (2) Grundstückstiefe höchstens 35 m (Hamburger Vorbild). Eingetragen in SB5. Ursache der Meldung 22:12 Bild 4 nachgewiesen (zerlege + 40-m-Seite trägt Reihe über 172 m, Rest ans Endgrundstück). Bauzettel `bauzettel-teilung-fassung4.md` zum Okay mit Fragen F1 (35 m auch für Gewerbe, Hafen, Speicher?) und F2 (Gang 6 m zum Hof in der Gründerzeit?). Nichts gebaut.
+
+## 15.11.2026, 22:24 – F1 nein, F2 passt, Okay zum Bauzettel Fassung 4; Probe nicht baureif (Auftrag 2026-11-15-2224)
+Wortlaut: „1. nein 2. Passt lets go“. F1: 35-m-Grenze gilt nicht für Gewerbe, Hafen, Speicher. F2: Gang von 6 m zum Hof in der Gründerzeit passt. Probe der Fassung 4 an 13 Stellen gebaut und gemessen; zweiter Prüfer vor dem Zeigen: nicht baureif (`befunde-1115-2224.md`). Angehalten, Stadt nicht gebaut.

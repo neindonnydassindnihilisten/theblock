@@ -54,26 +54,60 @@ def teile_block(L_):
     P, tl = GEO.teile_block(blk, ZONE_OK, u_, M, seed)
     return P, [t for t, _ in tl], u_
 
-# ---------- Messen ----------
-def messen(P, teile_):
-    m = GEO.messen(P, [(t, None) for t in teile_]); return m['luecke'], m['doppelt'], m['streifen'], m['flaeche'], m['ohne_strasse']
-
+# ---------- Messen (Fassung 4: Prüfungen aus geometrie.messen4; vorher = Fassung 3, wie die Stadt heute) ----------
 STELLEN = [('Bild 1 – Platte West', 868, 362), ('Bild 2 – Nordvorstadt', 1496, 1004), ('Bild 3 – Nordvorstadt', 1121, 1010),
            ('Bild 4 – Nordvorstadt', 1013, 1007), ('Bild 5 – Altstadt, L-Block (rotes Oval)', 1061, 1796), ('Bild 6 – Hafenvorstadt', 320, 1532),
-           ('Bild 7 – Hafenvorstadt, schiefer Block', 476, 1547), ('Bild 8 – Hafenvorstadt', 698, 1592), ('Bild 9 – Altstadt', 868, 1625)]
+           ('Bild 7 – Hafenvorstadt, schiefer Block', 476, 1547), ('Bild 8 – Hafenvorstadt', 698, 1592), ('Bild 9 – Altstadt', 868, 1625),
+           ('Meldung 22:12 Bild 1 – Fächer', 1660, 779), ('Meldung 22:12 Bild 2 – große Grundstücke', 381, 846),
+           ('Meldung 22:12 Bild 3 – Dreiecke', 465, 779), ('Meldung 22:12 Bild 4 – 6.400 m²', 728, 928)]
 if os.environ.get('STELLEN'):                           # andere Stellen ansehen: STELLEN="x,y;x,y" (Bild nach PROBE_BILD)
     STELLEN = [('Stelle %d (%s)' % (k + 1, q), float(q.split(',')[0]), float(q.split(',')[1])) for k, q in enumerate(os.environ['STELLEN'].split(';'))]
 def block_an(x, y):
     j, i = int(y / M), int(x / M); w_ = BLK[max(j - 8, 0):j + 9, max(i - 8, 0):i + 9]
     return int(np.bincount(w_[w_ > 0]).argmax())
+def beide(L_):
+    blk = BLK == L_; nu = int(np.bincount(NU[blk]).argmax()); u_ = NUT[nu]
+    jj, ii = np.nonzero(blk); seed = int(abs(ii.mean() * M * 7.0 + jj.mean() * M * 13.0))
+    P, tl = GEO.teile_block(blk, ZONE_OK, u_, M, seed)
+    U3 = [dict(polys=[t], seite=s_, art='ganz' if u_['teilung'] == 'ganz' else 'reihe') for t, s_ in tl]
+    P4, U4 = GEO.teile_block4(blk, ZONE_OK, u_, M, seed)
+    return P, u_, U3, U4
+SP = (('luecke', 'Lücke m²'), ('doppelt', 'doppelt m²'), ('streifen', 'Streifen'), ('ohne_strasse', 'ohne Straße'), ('tief', 'tiefer 35 m'), ('gross', 'zu groß'), ('keile', 'Keile'), ('breit', 'breiter max'))
+def zeile(m): return ' · '.join('%s %g' % (t, round(m[k], 1)) for k, t in SP) + ' · rechtwinklig %d/%d' % (m['quer_ok'], m['quer'])
 
-ERG = []
+if '--gegenprobe' in sys.argv:
+    # absichtlich falsche Fälle an einem echten Block: jede Prüfung muss ihren Fall finden (F41)
+    P, u_, U3, U4 = beide(block_an(1496, 1004)); c = P.mean(0); ok = True
+    def fall(name, U, schluessel):
+        global ok
+        m = GEO.messen4(P, U, u_); gut = all(m[k] > 0 for k in schluessel); ok &= gut
+        print('Gegenprobe %-38s erwartet %s: %s' % (name, ', '.join(schluessel), 'ok' if gut else 'NICHT ERKANNT'))
+    Pt, ut, _, _ = beide(block_an(381, 846)); mt = GEO.messen4(Pt, [dict(polys=[Pt], seite=None, art='reihe')], ut); gut = mt['tief'] > 0 and mt['gross'] > 0; ok &= gut
+    print('Gegenprobe %-38s erwartet tief, gross: %s' % ('tiefer Block als ein Grundstück', 'ok' if gut else 'NICHT ERKANNT'))
+    fall('Block halb so groß in der Mitte', [dict(polys=[c + (P - c) * .5], seite=None, art='reihe')], ('luecke', 'ohne_strasse'))
+    fall('Grundstück doppelt', U4 + [dict(U4[0])], ('doppelt',))
+    n = np.array([1.0, 0.0]); d1 = GEO.schneide(P, n, n @ c); k = int(np.argmax(np.linalg.norm(P - c, axis=1)))
+    fall('Dreieck mitten im Block', U4 + [dict(polys=[np.array([c, c + [18, 3], c + [18, -3]])], seite=None, art='reihe')], ('keile',))
+    sch = dict(a=c, b=c + [1, 0], u=np.array([1.0, 0.0]), n=np.array([0.0, 1.0]))
+    fall('Grundstück 60 m breit', [dict(polys=[P], seite=sch, art='reihe')], ('breit',))
+    # Grenze schräg zur Straße: ein echtes Reihengrundstück, dessen Seitengrenze um 30° gedreht ist
+    g0 = next(g for g in U4 if g['art'] == 'reihe' and len(g['polys']) == 1); se = g0['seite']; mi = g0['polys'][0].mean(0)
+    w = math.radians(30); us = np.array([se['u'][0] * math.cos(w) - se['u'][1] * math.sin(w), se['u'][0] * math.sin(w) + se['u'][1] * math.cos(w)])
+    m = GEO.messen4(P, [dict(polys=[t], seite=se, art='reihe') for t in (GEO.schneide(P, us, us @ mi), GEO.schneide(P, -us, -(us @ mi)))], u_)
+    gut = m['quer'] > 0 and m['quer_ok'] < m['quer']; ok &= gut; print('Gegenprobe %-38s erwartet nicht rechtwinklig: %s (%d von %d rechtwinklig)' % ('Seitengrenze 30° schräg zur Straße', 'ok' if gut else 'NICHT ERKANNT', m['quer_ok'], m['quer']))
+    sys.exit(0 if ok else 1)
+
+ERG = []; SUM3 = dict.fromkeys([k for k, _ in SP] + ['quer', 'quer_ok', 'grundstuecke', 'hoefe', 'gaenge'], 0); SUM4 = dict(SUM3)
 for name, x, y in STELLEN:
-    L_ = block_an(x, y); P, teile_, u_ = teile_block(L_)
-    lu, do, st, fl, oh = messen(P, teile_); ERG.append((name, L_, P, teile_, u_, lu, do, st, fl, oh))
-    print('%-42s Block %4d %-28s %3d Grundstücke · Lücke %.1f m² · doppelt %.1f m² von %.0f m² · Streifen %d · ohne Straße %d' % (name, L_, (u_ or {}).get('n', '–'), len(teile_), lu, do, fl, st, oh))
-ok = all(e[5] <= .005 * e[8] and e[6] <= .005 * e[8] and e[7] == 0 and e[9] == 0 for e in ERG)
-print('Messung der Probe: %s (Lücke und Überlappung je höchstens 0,5 %% der Blockfläche, keine Streifen, jedes Grundstück an der Straße)' % ('lückenlos, ohne Überlappung, keine Streifen, alle an der Straße' if ok else 'NICHT ERFÜLLT'))
+    L_ = block_an(x, y); P, u_, U3, U4 = beide(L_); m3 = GEO.messen4(P, U3, u_); m4 = GEO.messen4(P, U4, u_); ERG.append((name, L_, P, u_, U3, U4, m3, m4))
+    for k in SUM3: SUM3[k] += m3[k]; SUM4[k] += m4[k]
+    print('%s · Block %d · %s (%.0f m²)' % (name, L_, u_['n'], m4['flaeche']))
+    print('   vorher  %3d Grundstücke · %s' % (len(U3), zeile(m3)))
+    print('   Probe   %3d Grundstücke (%d Hof, %d Gang) · %s' % (len(U4), m4['hoefe'], m4['gaenge'], zeile(m4)))
+print('SUMME vorher  %d Grundstücke · %s' % (SUM3['grundstuecke'], zeile(SUM3)))
+print('SUMME Probe   %d Grundstücke (%d Hof, %d Gang) · %s' % (SUM4['grundstuecke'], SUM4['hoefe'], SUM4['gaenge'], zeile(SUM4)))
+ok = all(m4['luecke'] <= .005 * m4['flaeche'] and m4['doppelt'] <= .005 * m4['flaeche'] and not any(m4[k] for k in ('streifen', 'ohne_strasse', 'tief', 'gross', 'keile')) for *_, m4 in ERG) and SUM4['quer_ok'] >= .95 * max(SUM4['quer'], 1)
+print('Messung der Probe: %s' % ('ERFÜLLT (lückenlos, keine Überlappung, keine Streifen, alle an der Straße, keines tiefer als 35 m oder zu groß, keine Keile, ≥ 95 % rechtwinklig)' if ok else 'NICHT ERFÜLLT'))
 if '--nur-messen' in sys.argv: sys.exit(0 if ok else 1)
 
 # ---------- Bild ----------
@@ -93,28 +127,21 @@ def grund(P, rand=12):
 def zeichne(im, o, linien, farbe=(40, 30, 20), breite=2):
     d = ImageDraw.Draw(im)
     for g in linien: d.line([((g[0] - o[0]) * S, (g[1] - o[1]) * S), ((g[2] - o[0]) * S, (g[3] - o[1]) * S)], fill=farbe, width=breite)
-def _kreuz(a, b): return float(a[0] * b[1] - a[1] * b[0])
-def innen_kanten(P, teile_):
-    """Kanten der Grundstücke, die nicht auf dem Umriss liegen (die Gehwegkante ist schon die Grenze)."""
-    out = []; PP = Path(P)
-    for t in teile_:
-        for k in range(len(t)):
-            a, b = t[k], t[(k + 1) % len(t)]
-            if np.linalg.norm(b - a) < .3: continue
-            m = (a + b) / 2; dmin = min(abs(_kreuz(P[(q + 1) % len(P)] - P[q], m - P[q])) / max(np.linalg.norm(P[(q + 1) % len(P)] - P[q]), 1e-9)
-                                       if 0 <= (m - P[q]) @ (P[(q + 1) % len(P)] - P[q]) <= (P[(q + 1) % len(P)] - P[q]) @ (P[(q + 1) % len(P)] - P[q]) else 99 for q in range(len(P)))
-            if dmin > .4: out.append([*a, *b])
-    return out
 tafeln = []
-for name, L_, P, teile_, u_, lu, do, st, fl, oh in ERG:
+for name, L_, P, u_, U3, U4, m3, m4 in ERG:
     links, o = grund(P); rechts = links.copy()
-    blk = BLK == L_
-    alt = [g for g in K['grundstuecksgrenzen'] if blk[min(max(int((g[1] + g[3]) / 2 / M), 0), N - 1), min(max(int((g[0] + g[2]) / 2 / M), 0), N - 1)]
-           or (P.min(0)[0] - 2 <= (g[0] + g[2]) / 2 <= P.max(0)[0] + 2 and P.min(0)[1] - 2 <= (g[1] + g[3]) / 2 <= P.max(0)[1] + 2 and Path(P).contains_point(((g[0] + g[2]) / 2, (g[1] + g[3]) / 2)))]
-    zeichne(links, o, alt); zeichne(rechts, o, innen_kanten(P, teile_))
-    w, h = links.size; tafel = Image.new('RGB', (2 * w + 12, h + 44), 'white'); tafel.paste(links, (0, 44)); tafel.paste(rechts, (w + 12, 44))
-    d = ImageDraw.Draw(tafel); d.text((4, 2), name + (' · ' + u_['n'] if u_ else ''), fill=(0, 0, 0), font=FONT)
-    d.text((4, 22), 'heute', fill=(90, 90, 90), font=FONT); d.text((w + 16, 22), 'Probe: %d Grundstücke, nur gerade Schnitte' % len(teile_), fill=(90, 90, 90), font=FONT)
+    zeichne(links, o, GEO.linien4(P, U3))
+    d = ImageDraw.Draw(rechts)
+    for g in U4:
+        if g['art'] == 'hof':
+            for t in g['polys']: d.polygon([((q[0] - o[0]) * S, (q[1] - o[1]) * S) for q in t], fill=(196, 178, 140))
+    zeichne(rechts, o, GEO.linien4(P, U4))
+    w, h = links.size; w2 = max(2 * w + 12, 620); tafel = Image.new('RGB', (w2, h + 64), 'white'); tafel.paste(links, (0, 64)); tafel.paste(rechts, (w + 12, 64))
+    d = ImageDraw.Draw(tafel); d.text((4, 2), name + ' · ' + u_['n'], fill=(0, 0, 0), font=FONT)
+    d.text((4, 22), 'heute: %d Grundstücke' % len(U3), fill=(90, 90, 90), font=FONT)
+    d.text((4, 42), 'heute: tiefer 35 m %d · zu groß %d · Keile %d' % (m3['tief'], m3['gross'], m3['keile']), fill=(150, 60, 40), font=FONT)
+    d.text((w + 16, 22), 'Probe: %d Grundstücke, davon %d Hof (dunkler)' % (len(U4), m4['hoefe']), fill=(90, 90, 90), font=FONT)
+    d.text((w + 16, 42), 'tiefer 35 m %d · zu groß %d · Keile %d' % (m4['tief'], m4['gross'], m4['keile']), fill=(150, 60, 40), font=FONT)
     tafeln.append(tafel)
 vb = Image.open(os.path.join(ROOT, 'art/vorbilder/messung-hamburg-1115/grundkarte-block-turnerstr-5m.png')).convert('RGB')
 vb.thumbnail((900, 600)); kopf = Image.new('RGB', (vb.width, vb.height + 24), 'white'); kopf.paste(vb, (0, 24))
@@ -126,4 +153,4 @@ for z in zeilen_:
     xx = 0
     for t in z: bild.paste(t, (xx, yy)); xx += t.width + 20
     yy += max(t.height for t in z) + 20
-_ziel = os.environ.get('PROBE_BILD', os.path.join(ROOT, 'art/karte3/probe-geometrie.png')); bild.save(_ziel); print('→', _ziel, bild.size)
+_ziel = os.environ.get('PROBE_BILD', os.path.join(ROOT, 'art/karte3/probe-geometrie-f4.png')); bild.save(_ziel); print('→', _ziel, bild.size)
