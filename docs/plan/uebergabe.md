@@ -8,6 +8,7 @@
   - Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`, Stand ist der letzte Commit dort (`git log -1`).
   - Im claude.ai-Projekt „DER BLOCK“ liegen diese Übergabe (`claude/the-block-uebergabe.md`) und die Stadtbau-Regeln (`claude/the-block-stadtbau-regeln.md`).
   - Die älteren Projekt-Docs liegen im Projekt „KARO“.
+  - Der Projektinhaber hat ein Übergabe-Paket als ZIP (15.11., 14:12): Docs, Vorbilder, Spieldatei und Links, beschrieben in `docs/plan/uebergabe-zip.md`. Die ZIP selbst liegt nicht im Repository.
 - **Erste Befehle im Projektordner:**
   1. `git checkout claude/karte3`
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)

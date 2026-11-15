@@ -1423,3 +1423,8 @@ Die drei Pläne Lübeck, Stralsund und Wismar sind abgelegt und vermessen; die A
 - Katasterkarten Iphofen, Dresden und Marktbreit liegen in `art/vorbilder/kataster-1115/`. Folge daraus: Prüfung F13 erlaubt Keile in spitzen Blockecken.
 - Fehler F46 ist neu (Auftrag zu spät eingetragen, Uhrzeit geschätzt).
 - Die Übergabe ist neu gefasst, mit einem Abschnitt „Fehler, die im nächsten Chat drohen“. Neue Prüfung `regelcheck.py vollstaendig`, auch als Daueranforderung.
+
+## 15.11.2026, 14:12 – Übergabe-Paket als ZIP (Auftrag 14:12)
+Auf ausdrücklichen Wunsch („pack mir bitte alles nötige für die übergabe in eine zip“) gibt es eine Ausnahme von CLAUDE.md 11 („vorerst keine ZIP“).
+
+`THE-BLOCK-Uebergabe-2026-11-15.zip` ist 12 MB groß und hat 53 Dateien: Übergabe, Regeln, Fehlerliste, Entscheidungen, Aufträge, Bauzettel Karte 3, Leselisten-Docs, alle Vorbilder, Probebild, Lageplan und die Spieldatei. Die Liste mit Links steht in `docs/plan/uebergabe-zip.md`. Die ZIP liegt nicht im Repository.

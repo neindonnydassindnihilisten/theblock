@@ -11456,6 +11456,42 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1412",
+   "zeit": "2026-11-15 14:12",
+   "wortlaut": "pack mir bitte alles nötige für die übergabe in eine zip, und den github link usw. brauche ich auch",
+   "bezug": "ZIP mit Übergabe-Unterlagen (ausdrücklicher Wunsch, Ausnahme von CLAUDE.md 11 „vorerst keine ZIP“); Links. Auftrag vor der Arbeit eingetragen (F46).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "ZIP mit allem Nötigen für die Übergabe (Docs, Vorbilder, Spieldatei, Anleitung mit Links)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import zipfile;n=zipfile.ZipFile('dist/THE-BLOCK-Uebergabe-2026-11-15.zip').namelist();print(len(n));print('LIESMICH-UEBERGABE.md' in n)\"",
+       "erwartet": [
+        "True"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "GitHub-Link und weitere Angaben (Zweig, Commit, erster Satz) in der Antwort und in der ZIP",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-zip.md",
+       "enthaelt": [
+        "https://github.com/neindonnydassindnihilisten/theblock/tree/claude/karte3"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
