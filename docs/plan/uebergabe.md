@@ -35,7 +35,8 @@
    - Drei Fragen an den Projektinhaber (gestellt mit der Probe): Ecken in der Altstadt; Teilung für Zeilen, Siedlung, Gewerbe, Hafen, Speicher ohne Vorbild; Mindesttiefe für zwei Reihen (gehört zu N1).
 3. **Bauen:** `gen.py` (Rückgabewert lesen, F47), alle Prüfer, `welt3.py`, Ladetest, Sturzkarte, Sprungpunkte „Test: Grundstücke …“, Spieldatei per Datei, hochladen, Übergabe neu fassen (`"lieferung": true`).
 4. **Danach N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe; das Netz der Altstadt wird teilweise neu gelegt. Grund: Grundstücke der Altstadt sind auch mit der neuen Teilung im Median nur 18 m tief (Vorbild 22–30 m), `nachpruefung-1115.md`.
-5. **N6 offen:** Vorbild für die Zeilen der 50er fehlt (Suche ohne Bild, `art/vorbilder/LIESMICH.md`).
+5. **N6:** Reutershagen (15:43, `art/vorbilder/reutershagen-1115/`) zeigt die 50er als Wohnhof um einen grünen Hof, nicht als Zeile. Vorschlag: ein Grundstück je Block (wie die Platte); Kleinsiedlung als Vorbild für SB9 – Entscheidung des Projektinhabers offen.
+6. **Grundstückslinien** an Blöcken mit drei Fronten behoben (Meldung 15:43, `nachpruefung-1115.md`, Abschnitt „Bild 1“).
 
 **Dev-Buch** am 16.11. beim ersten Auftrag nachziehen (Logbuch 15.11. aus `entscheidungen.md`, dann `python3 tools/buch.py`).
 
@@ -77,12 +78,14 @@
 - **13:52:** V1–V4 beschlossen, V5 abgelehnt; Katasterkarten als Vorbilder.
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
+- **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
 
 ## Vorbilder und Referenzen
 Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 6): Regeln SB1–SB14 mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
 - `archiv-1111/`: 24 Bilder (GTA-Karten neben ihren echten Vorbildern, Luftbilder dichter Städte, Häfen, Plattenbausiedlung).
 - `karten-1115/`: Altstadtpläne Lübeck (500-m-Balken, 2,0 m je Bildpunkt), Stralsund, Wismar, dazu das Messgitter Lübeck-West.
 - `kataster-1115/`: Urkataster Iphofen, Katasterblatt Dresden Altstadt 21, Urkataster Marktbreit (ohne Maßstab).
+- `reutershagen-1115/`: Rostock-Reutershagen – Kleinsiedlung mit Flurstücken (30er), Stadtplan 1938, Luftbild der Wohnhöfe der 50er, Fotos 1956.
 - `hamburg-1115/`: Grundkarte 1:5000 St. Pauli (0,579 m je Bildpunkt), Stadtplan um 1915, Planrecht Innenstadt, Baustufenplan Rahlstedt, Bebauungsplan Jenfeld; Messbilder in `messung-hamburg-1115/`.
 
 **Wichtigste Zahlen:**

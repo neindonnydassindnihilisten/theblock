@@ -1446,3 +1446,8 @@ Antworten (Auswahl in der Rückfrage): N1 „(c) gemischt (Empfehlung)“ · N2 
 - `teilung.py` Fassung 2 (N2–N4, Keile an den Nachbarn), `flaechen.py` umgestellt; Prüfungen F12/F13 mit Gegenprobe, Ausgangswert alt: F13 749 Dreiecke, F12b Gründerzeit 78 %. Probebau im Arbeitsordner: F13 0, F12b außer Gewerbe ≥ 97 %. Karte und Spieldatei unverändert.
 - Zweiter Prüfer: 20 Befunde; 5 behoben, 3 Fragen an den Projektinhaber, Rest offen vor dem Bau (Bauzettel 4+5, Nachtrag).
 - N6: kein Vorbild mit Bild gefunden (`art/vorbilder/LIESMICH.md`). Fehlerliste F47.
+
+## 15.11.2026, 15:53 – Grundstückslinien an Blöcken mit drei Fronten; Reutershagen als Vorbild (Auftrag 15:43)
+Wortlaut (15:43): „Bild 1: Hier straßenbau noch fehlerhaft, check nochmal durch. Sieht viel besser aus, aber kleine unfeinheiten sind noch da in den straßenverbindungen · Bild 2: Rostock-Reutershagen. · Check mal durch“; Klarstellung (15:47): „ich meinte nicht straßenbau sondern hausgrundstückslinien, verzeiung“.
+- **Linien:** Rück- und Kopflinien je Paar gezeichnet, Seitengrenzen enden an der ersten eigenen Rückgrenze (`teilung.linien` Fassung 2). F11 „mitten durch ein Grundstück“ 0,6 → 0,3 %. Details `nachpruefung-1115.md`, Abschnitt „Bild 1“.
+- **Reutershagen:** zehn Bilder in `art/vorbilder/reutershagen-1115/`, ausgewertet in `stadtbau-regeln.md`. Vorschlag zu N6: die 50er als Wohnhof (ein Grundstück je Block); die Kleinsiedlung als Vorbild für SB9 – zur Entscheidung.

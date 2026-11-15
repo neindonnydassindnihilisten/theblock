@@ -11727,6 +11727,63 @@
     "messung": "Probebau im Arbeitsordner, pruef_bau F12/F13 alt gegen neu: Tabelle in bauzettel-karte3-schritt4-5.md, Abschnitt „Einbau der Teilung nach Vorbild“"
    },
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, Vorlage pruefer-vorlage.md, Bericht vor 15.11.2026, 15:33), 20 Befunde, alle als Fehler gezählt. 1 In echt nicht: 1.1 Kopflinie schräg durch die Reihe mit Sternpunkt und Dreieck (1476, 1639) – offen; 1.2 Viererkreuz im fast quadratischen Siedlungsblock (907, 715) – offen, Frage N6/Siedlung; 1.3 Keile mit 3 m Front unter der Kopflinie (599, 635) – behoben (Mindestbreite min statt 0,6 × min); 1.4 Grundstück längs zur Straße 90 × 19 m (724, 915) – offen; 1.5 Eckgrundstücke 4,7/5,5 m in der Altstadt – behoben (Mindestbreite); 1.6 Front 30–35 m in der Hafenvorstadt – behoben (Breiten an der Front, 2.2); 1.7 Altstadt-Ecken 18–20 m breit – Frage an den Projektinhaber; 1.8 Zeilen von Straße zu Straße – Frage (N6). 2 Nicht umgesetzt: 2.1 Kopfzone fehlt bei kurzen Seiten über 55 m (1116, 785 jetzt mit Kopf; 431, 1009 weiter ohne) – offen, Ursache nicht geprüft; 2.2 Breiten über die Reihe statt die Front – behoben; 2.3 eine Richtung je Reihe trotz Knick – offen (F12b Gewerbe 86 %); 2.4 keine Eckregel außerhalb der Kopfzone – offen, Frage (Ecken); 2.5 Keile in (1476, 1639), (599, 635) – (599, 635) behoben, F13 jetzt 0; 2.6 Rückgrenze als Gerade, Felder weichen in 15 Blöcken bis 21 m ab – offen (F12c); 2.7 Mindestbreite 0,6 × min – behoben. 3 Erfunden: 3.1 Zwei-Reihen-Schema für Zeilen, Siedlung, Gewerbe, Hafen, Speicher ohne Flurstück-Vorbild – Frage; 3.2 zwei Reihen schon ab 24 m Blocktiefe – Frage, gehört zu N1; 3.3 Ecken 20 × 20 m für Altstadt und Hafenvorstadt aus dem Arbeiterviertel – Frage; 3.4 gleichmäßige Streuung ± 30 % statt gehäuft um die Mitte – offen; 3.5 Schwellen ohne Vorbild (50 % Frontlänge, Keilwinkel 30°/60°, 9 m, +15°, Richtungsfenster, 15 % Rand) – als Annahmen im Bauzettel, offen."
+  },
+  {
+   "id": "2026-11-15-1543",
+   "zeit": "2026-11-15 15:43",
+   "wortlaut": "Bild 1: Hier straßenbau noch fehlerhaft, check nochmal durch. Sieht viel besser aus, aber kleine unfeinheiten sind noch da in den straßenverbindungen · Bild 2:Rostock-Reutershagen. · Check mal durch [Anhang: Bildschirmfoto Probe-Block Giebelhäuser 16 (1476, 1639); Straßenkarte Reutershagen (Stockbild mit Wasserzeichen); Archiv.zip] · Klarstellung (15:47): „ich meinte nicht straßenbau sondern hausgrundstückslinien, verzeiung“",
+   "bezug": "Nachprüfung der Stelle aus Bild 1 (Straßenanschlüsse und Grundstückslinien, Befund 1.1 des zweiten Prüfers) und aller gleichartigen Stellen (F42); Reutershagen und Archiv.zip als Vorbilder ablegen und auswerten (N6). Eintrag vor der Arbeit (F46).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stelle aus Bild 1 untersucht: Grundstückslinien (Klarstellung 15:47), was falsch ist, mit Ursache; Regel für die Linien an allen Stellen mit demselben Grund behoben (F42)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "## Bild 1 (15:43)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Reutershagen als Vorbild abgelegt, beschrieben und ausgewertet (Zeilen der 50er, N6)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "reutershagen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "## Auswertung Reutershagen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Archiv.zip gelesen und eingeordnet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "Archiv.zip"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -164,7 +164,7 @@ def teile(blk, X, Y, zug, segs, u_, M):
             idx, sch, wl = _zusammen(idx, sch, wl, c, front[zone], u_, M)
             n = len(wl)
             nr[zone] = n0 + 1 + idx
-            reihen.append(dict(art='kopf', u=s_e.tolist(), v=n_e.tolist(), a0=float(cmin), schnitte=[float(cmin + x) for x in sch], breiten=wl, n=n,
+            reihen.append(dict(art='kopf', fseite=1, u=s_e.tolist(), v=n_e.tolist(), a0=float(cmin), schnitte=[float(cmin + x) for x in sch], breiten=wl, n=n,
                                ids=list(range(n0 + 1, n0 + n + 1)), seite=2 + ende, zwei=False, tiefe=KOPF_TIEFE))
             n0 += n; kopf |= zone
     # --- Reihen (Rest des Blocks) ---
@@ -207,7 +207,8 @@ def teile(blk, X, Y, zug, segs, u_, M):
         idx = np.searchsorted(np.array(sch), ar - amin)
         idx, sch, wl = _zusammen(idx, sch, wl, ar, front[m], u_, M); n = len(wl)
         nr[m] = n0 + 1 + idx
-        reihen.append(dict(art='reihe', u=u_r.tolist(), v=v_r.tolist(), a0=float(amin), schnitte=[float(amin + x) for x in sch], breiten=wl,
+        fseite = 1 if (fr.sum() == 0 or (px[fr] * v_r[0] + py[fr] * v_r[1]).mean() <= (px[m] * v_r[0] + py[m] * v_r[1]).mean()) else -1
+        reihen.append(dict(art='reihe', fseite=fseite, u=u_r.tolist(), v=v_r.tolist(), a0=float(amin), schnitte=[float(amin + x) for x in sch], breiten=wl,
                            br=float(Lf / n), n=n, ids=list(range(n0 + 1, n0 + n + 1)), seite=r, zwei=zwei))
         n0 += n
     for r in reihen: r['zwei'] = zwei
@@ -277,54 +278,48 @@ def _schnitt(p, d, c, e):
 
 def linien(nr, reihen, X, Y, M):
     # Vorbild: SB12, SB5
-    """Linien aus der Regel (nicht aus den Feldern): Seitengrenzen an den Schnittstellen jeder Reihe und Kopfzone, gerade und rechtwinklig zu ihrer
-    eigenen Front, von der Front bis zur Rückgrenze; die Rückgrenze (Mittellinie zwischen zwei Reihen) und die Kopflinie (KOPF_TIEFE hinter der
-    Querstraße) als Geraden. Die Felder bestimmen nur, wie weit eine Linie reicht (Ausdehnung des Blocks). Segmente (x0, y0, x1, y1) in Metern."""
+    """Linien aus der Regel (nicht aus den Feldern), Fassung 2 (Meldung 15.11., 15:43 „Unfeinheiten“, zweiter Prüfer 1.1 und 2.6):
+    - Rückgrenzen je Paar von Teilen (Reihe/Reihe, Kopfzone/Reihe) als eigene Gerade über genau die gemeinsame Grenze – nicht eine Gerade über den
+      ganzen Block, die bei schiefen Blöcken durch Grundstücke liefe;
+    - Seitengrenzen an den Schnittstellen jeder Reihe und Kopfzone, rechtwinklig zu ihrer eigenen Front, von der Front bis zur ersten Rückgrenze
+      dieses Teils (Mittellinie oder Kopflinie), sonst bis zum Ende der Felder.
+    Die Felder bestimmen nur, wie weit eine Linie reicht. Segmente (x0, y0, x1, y1) in Metern."""
     jj, ii = np.nonzero(nr); px = X[jj, ii]; py = Y[jj, ii]; out = []
     if not reihen: return out
     P = np.c_[px, py]; rid = np.full(len(jj), -1)
     for k, r in enumerate(reihen): rid[np.isin(nr[jj, ii], r['ids'])] = k
     G = np.zeros(nr.shape, int); G[jj, ii] = rid + 1
-    def grenzpunkte(k1, menge):
-        """Mittelpunkte der Feldkanten zwischen Teil k1 und einem Teil aus menge."""
+    def grenzpunkte(k1, k2):
+        """Mittelpunkte der Feldkanten zwischen Teil k1 und Teil k2."""
         pts = []
         for dj, di in ((0, 1), (1, 0)):
             A = G[:G.shape[0] - dj, :G.shape[1] - di]; B_ = G[dj:, di:]
-            m = ((A == k1 + 1) & np.isin(B_, [x + 1 for x in menge])) | ((B_ == k1 + 1) & np.isin(A, [x + 1 for x in menge]))
+            m = ((A == k1 + 1) & (B_ == k2 + 1)) | ((B_ == k1 + 1) & (A == k2 + 1))
             y_, x_ = np.nonzero(m)
             pts.append(np.c_[(X[y_, x_] + X[y_ + dj, x_ + di]) / 2, (Y[y_, x_] + Y[y_ + dj, x_ + di]) / 2])
         return np.vstack(pts) if pts else np.zeros((0, 2))
-    rk = [k for k, r in enumerate(reihen) if r['art'] == 'reihe']; kk = [k for k, r in enumerate(reihen) if r['art'] == 'kopf']
-    # Rückgrenze zwischen zwei Reihen (Gerade)
-    mitte = None
-    if len(rk) == 2:
-        Q = grenzpunkte(rk[0], [rk[1]])
-        if len(Q) >= 2:
-            c, d, t0, t1 = _gerade(Q); mitte = (c, d); q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1])
-    # Kopflinien (Grenze der Kopfzone zum Rest des Blocks)
-    kopflinie = {}
-    for k in kk:
-        Q = grenzpunkte(k, [x for x in range(len(reihen)) if x != k and reihen[x]['art'] == 'reihe'])
-        if len(Q) >= 2:
-            c, d, t0, t1 = _gerade(Q); kopflinie[k] = (c, d); q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1])
-    # Seitengrenzen an den Schnittstellen
+    rueck = {}                                                             # (k1, k2) -> (Mittelpunkt, Richtung, t0, t1)
+    for k1 in range(len(reihen)):
+        for k2 in range(k1 + 1, len(reihen)):
+            if reihen[k1]['art'] == 'kopf' and reihen[k2]['art'] == 'kopf': continue
+            Q = grenzpunkte(k1, k2)
+            if len(Q) < 3: continue
+            c, d, t0, t1 = _gerade(Q); rueck[(k1, k2)] = (c, d, t0 - M / 2, t1 + M / 2)
+            q0 = c + (t0 - M / 2) * d; q1 = c + (t1 + M / 2) * d; out.append([*q0, *q1])
     for k, r in enumerate(reihen):
         m = rid == k
         if not m.any(): continue
-        u = np.array(r['u']); v = np.array(r['v']); a = P[m] @ u; b = P[m] @ v
+        u = np.array(r['u']); v = np.array(r['v']) * r.get('fseite', 1); a = P[m] @ u; b = P[m] @ v
+        eigene = [g for kk_, g in rueck.items() if k in kk_]
         for ak in r['schnitte']:
             nah = np.abs(a - ak) < M
             if not nah.any(): continue
             bb = b[nah]; b0, b1 = bb.min() - M / 2, bb.max() + M / 2
-            p = ak * u + b0 * v                                            # Linie p + s·v, s in [0, b1 − b0]
-            ende = b1 - b0
-            hint = mitte if (r['art'] == 'reihe' and mitte is not None) else kopflinie.get(k) if r['art'] == 'kopf' else None
-            if hint is not None:
-                s = _schnitt(p, v, hint[0], hint[1])
-                if s is not None and 0 < s < ende + M:
-                    # nur bis zur Rück- bzw. Kopflinie, und zwar von der Seite der eigenen Front aus
-                    fr_unten = (P[m] @ v).mean() < (hint[0] @ v) if r['art'] == 'reihe' else True
-                    if r['art'] == 'reihe' and not fr_unten: p, ende = p + s * v, ende - s
-                    else: ende = s
-            q0 = p; q1 = p + ende * v; out.append([*q0, *q1])
+            p = ak * u + b0 * v; ende = b1 - b0                               # von der Front (kleines b) ins Innere
+            for c, d, t0, t1 in eigene:                                      # bis zur ersten eigenen Rückgrenze, die die Linie wirklich trifft
+                s_ = _schnitt(p, v, c, d)
+                if s_ is None or not (M < s_ < ende + M): continue
+                t_ = float((p + s_ * v - c) @ d)
+                if t0 - M <= t_ <= t1 + M: ende = min(ende, s_)
+            out.append([*p, *(p + ende * v)])
     return out

@@ -55,12 +55,25 @@ Ortsangaben stehen in der Bildunterschrift des Fotos; wo keine lesbar war, steht
 
 Messbilder mit Gitter: Ordner `messung-hamburg-1115/` (erzeugt mit `python3 tools/vorbild_gitter.py <bild> <m je Bildpunkt> x0 y0 x1 y1 <Schritt m> <ausgabe> [Zoom]`).
 
+## Ordner `reutershagen-1115/` (vom Projektinhaber, 15.11.2026, 15:43: Bild 2 und Archiv.zip; Auswertung in `stadtbau-regeln.md`, Abschnitt „Auswertung Reutershagen“)
+Nur zum Vergleichen, nie an fal (CLAUDE.md 10). Die Straßenkarte ist ein Stockbild mit Wasserzeichen (dreamstime) – nur intern ansehen, nicht weitergeben. Archiv.zip enthielt neun Bilder (die übrigen Dateien unten); `__MACOSX` wurde nicht übernommen.
+| Datei | Was | Maßstab | Gut für |
+|---|---|---|---|
+| `strassenkarte-reutershagen-stockbild.jpg` | Straßennetz des ganzen Stadtteils Rostock-Reutershagen (heute) | keiner | Lage der Teile: Kleinsiedlung, Wohnhöfe der 50er, Kleingärten, Bahn |
+| `bebauungsplan-kleinsiedlung-schutow-1930er.jpg` | Bebauungsplan der Kleinsiedlung Rostock-Schutow („Reutershagen“), rot die gebauten Häuser | Balken nicht lesbar | **SB9:** Siedlungsgrundstücke mit Flurstücksgrenzen, Platz mit Winkelbauten |
+| `kleinsiedlung-plan-beschriftet.jpg` | derselbe Plan, beschriftet (Bräsigplatz, Druwappelplatz, Hamburger Straße, Liningweg) | keiner | SB9 |
+| `stadtplan-1938-komponistenviertel.jpg` | Stadtplan 1938 („Edelweiß“): Komponistenviertel, Lübecker Straße, Güterbahnhof, Kleingärten | keiner | Zeilen der 30er zwischen Wohnstraßen; Siedlung am Bahnhof |
+| `luftbild-wohnhoefe-50er.jpg` | Schrägluftbild Reutershagen: Wohnblöcke der 50er um grüne Höfe, Eckbau mit Turm | – | **Zeilen der 50er (N6):** Wohnhof statt Zeile |
+| `foto-zeilenbau-giebel-zur-strasse.jpg` | Foto: drei- bis viergeschossige Zeilen, Giebel zur Straße, in Reihe | – | Zeilenbau, Abstandsgrün |
+| `foto-backstein-arkaden.jpg` | Foto: Backsteinbauten mit Arkaden und Durchgang | – | Architektur der 50er (Nationale Tradition), Lieferung B/C |
+| `foto-braesigplatz-konsum-1956.jpg`, `foto-braesigplatz-tankstelle-minol-1956.jpg`, `foto-hamburger-strasse-gaststaette-1956.jpg` | Fotos 1956: Konsum im Siedlungshaus, MINOL-Tankstelle, HO-Gaststätte | – | Läden und Straßenbild (Lieferung C, Einkleiden; Marken nur eigene, CLAUDE.md 10) |
+
 ## Noch fehlend
 | Regel | Bild | Stand |
 |---|---|---|
 | SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | **da** (`karten-1115/`) |
 | SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | **teilweise** (`hamburg-1115/`: Grundkarte Karolinenviertel gemessen; Baustufenplan Rahlstedt statt St. Pauli, ohne Maßstab) |
 | SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | **da** (`kataster-1115/` ohne Maßstab; **mit Maßstab:** `hamburg-1115/grundkarte-5000-st-pauli-2007.jpg`) |
-| Zeilen der 50er | Wiederaufbau-Zeilen mit Grundstücksgrenzen (z. B. Rostock Reutershagen, Hamburg Barmbek-Süd) | **fehlt weiter** (N6, Suche 15.11. nach dem Auftrag 14:42): gefunden nur Archivnachweise ohne Bild – Bundesarchiv DH 2-PLAN/1917 „Erste sozialistische Straße in Rostock: Lageplan“ (um 1954), Bauakten mit Lageplänen im Archivportal-D, Bebauungsplan Wolgast „Siedlung Belvedere“ 1:1000 (April 1949, offene Zeilenbauweise; als Abbildung in einem Workshop-Beitrag von Jörn Düwel auf db-thueringen.de, nicht angesehen). Ein Bild davon kann ich hier nicht laden; der Projektinhaber kann es als Bildschirmfoto liefern. Bis dahin bleibt die Teilung der 50er „nicht gegen ein Vorbild geprüft“. |
+| Zeilen der 50er | Wiederaufbau-Zeilen mit Grundstücksgrenzen (z. B. Rostock Reutershagen, Hamburg Barmbek-Süd) | **teilweise** (15:43, `reutershagen-1115/`: Luftbild und Fotos der 50er, aber ohne Grundstücksgrenzen; Grenzen nur für die Kleinsiedlung der 30er). Vorher (N6, Suche 15.11. nach dem Auftrag 14:42): gefunden nur Archivnachweise ohne Bild – Bundesarchiv DH 2-PLAN/1917 „Erste sozialistische Straße in Rostock: Lageplan“ (um 1954), Bauakten mit Lageplänen im Archivportal-D, Bebauungsplan Wolgast „Siedlung Belvedere“ 1:1000 (April 1949, offene Zeilenbauweise; als Abbildung in einem Workshop-Beitrag von Jörn Düwel auf db-thueringen.de, nicht angesehen). Ein Bild davon kann ich hier nicht laden; der Projektinhaber kann es als Bildschirmfoto liefern. Bis dahin bleibt die Teilung der 50er „nicht gegen ein Vorbild geprüft“. |
 | SB9 Siedlung der 20er | Hufeisensiedlung | fehlt |
 | SB14 Planstadt am Hafen | Bad Karlshafen, Idealplan um 1700 | fehlt |

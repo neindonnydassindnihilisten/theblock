@@ -216,3 +216,25 @@ Die drei Karten haben keinen Maßstab. Was hier steht, ist am Bild beobachtet un
 - V4: Tore, Torstraßen und Dämme tragen denselben Namen.
 
 **Was die Karten an unseren Schritten in Frage stellen:** steht mit Messwerten und Vorschlägen in `docs/plan/nachpruefung-1115.md` (N1–N6).
+
+## Auswertung Reutershagen (15.11.2026, 15:53; Bilder in `art/vorbilder/reutershagen-1115/`)
+Keines der Bilder hat einen lesbaren Maßstab. Was hier steht, sind Verhältnisse und Beobachtungen, **nicht gemessen in Metern**.
+- **Drei Schichten in einem Stadtteil** (Straßenkarte und Stadtplan 1938):
+  - die **Kleinsiedlung der 30er** im Westen mit langen, schmalen Grundstücken;
+  - das **Komponistenviertel** (Stadtplan 1938) mit langen Blöcken zwischen parallelen Wohnstraßen und Zeilen;
+  - in der Mitte die **Wohnblöcke der 50er** (Reutershagen I, 1953–1957) in einem Raster fast rechteckiger Blöcke.
+  - Dazu Kleingärten in schmalen Streifen an Bahn und Rand, der Güterbahnhof nebenan.
+- **Kleinsiedlung, Bebauungsplan mit Flurstücken** (das erste Vorbild mit Grenzen für SB9):
+  - Grundstücke rechtwinklig zur Straße, schmal und tief, etwa 1 : 3 bis 1 : 5 (Breite zu Tiefe).
+  - Ein kleines Haus je Grundstück, vorn mit Vorgarten; hinten der große Nutzgarten.
+  - An der gebogenen Straße stehen die Grenzen fächerförmig, aber immer rechtwinklig zur Straße (wie SB5, N3).
+  - In der Mitte ein Platz mit Winkelbauten (Druwappelplatz): die „große Form als Mitte“ aus kartenregeln P9.
+- **Wohnblöcke der 50er (Luftbild):**
+  - Vier- bis fünfgeschossige Riegel stehen am Rand des Blocks und umschließen einen großen grünen Hof mit Bäumen und Parkplätzen. An den Ecken bleiben Lücken für Durchfahrten.
+  - An der Hauptstraße steht ein Eckbau mit Turm; dort sind Läden im Erdgeschoss (laut Deutscher Fotothek ein fünfgeschossiger Wohnungsbau von 1953–1957 mit Läden im Erdgeschoss, Ernst-Thälmann-Straße 25–27, [Deutsche Digitale Bibliothek](https://www.deutsche-digitale-bibliothek.de/item/ABYBA76V56DDCSURRYRXESSJ4IPJOC7G)).
+  - Das ist **ein aufgelockerter Blockrand um einen Wohnhof**, keine Zeile im Abstandsgrün.
+- **Zeilenbau (Foto):** Gleiche drei- bis viergeschossige Zeilen stehen mit dem Giebel zur Straße in einer Reihe, dazwischen Grün. Das passt zum Komponistenviertel (30er), nicht zu den 50er-Blöcken.
+- **Folgen, zur Entscheidung (N6):**
+  - Unsere „Zeilen der 50er“ (Bahnhofsviertel, Wiederaufbau) passen nach diesem Vorbild besser als **Wohnhof**: ein Grundstück je Block, wie die Platte (Teilung „ganz“). Die Häuser kommen in Lieferung B als Riegel am Blockrand mit Ecklücken, mit Eckbau und Läden an der Hauptstraße.
+  - Die heutige Regel „Zeile parallel zur Straße, 8 m Abstandsgrün“ (Bauzettel 4+5) hat dafür kein Vorbild.
+  - Für die **Siedlung der 20er** (SB9) gibt es jetzt mit der Kleinsiedlung ein Vorbild mit Grenzen: schmale, tiefe Gartengrundstücke und ein Platz mit Winkelbauten als Mitte.
