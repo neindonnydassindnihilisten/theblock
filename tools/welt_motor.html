@@ -54,7 +54,7 @@ let BF=null;
 function bodenAbstand(x,z){const s=BF.s,u=Math.min(Math.max(x/FM*s-.5,0),BF.w-1.001),v=Math.min(Math.max(z/FM*s-.5,0),BF.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*BF.w+i,
   l=(A)=>((A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+BF.w]*(1-a)+A[k+BF.w+1]*a)*b-128)/BF.k;return[l(BF.r),l(BF.g)]}
 function typ(x,z){if(!BF)return feldtyp(x,z);if(x<0||z<0||x>=WX||z>=WZ)return 0;const a=BF.a[Math.floor(z/FM*BF.s)*BF.w+Math.floor(x/FM*BF.s)];if(a===4)return a;
- const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a===BF.pflaster?2:a}
+ const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a===BF.pflaster?2:a>=30?8:a}      /* 30–39: Nutzung des Baulands (Karte 3, Flächenplan) – im Spiel Hof */
 const TYPNAME={1:'Fahrbahn',2:'Gehweg',3:'Wiese',4:'Wasser',5:'Haus',8:'Hof',9:'Brücke oder Steg',14:'Sand'};
 const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM;let GZ=D.gel.z?Float32Array.from(D.gel.z,v=>v/10):null;   // Höhe je Feld; seit „Boden formen“ (13.11.) als Bild (16 bit in Rot und Grün, Dezimeter + Versatz), gelesen in laden()
 // Höhe an der Stelle (x, z): zwei Dreiecke je Rasterfeld, genau wie das Bodennetz – Füße, Häuser und Kameras fragen nur diese Funktion
@@ -100,9 +100,10 @@ float bordstein(float rb,float t,out float fuge){float px=fwidth(rb)+1e-4,e=-rb;
 const P_TEX=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;
 void main(){vec4 t=texture(T,vuv);if(t.a<.42)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);
+const NZF=((D.boden||{}).nutzf||[]).map(([k,r,g,b])=>`t==${k}.?vec3(${r},${g},${b}):`).join('');      /* Karte 3: Bodenfarbe je Nutzung (Flächenplan, 15.11.) */
 const P_BODEN=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}${BODENART}out vec4 o;
-vec3 farbe(float t){return(t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}
+vec3 farbe(float t){return(${NZF}t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}
 void main(){float rb,gb,fu;float t=bodenart(vuv,rb,gb);vec3 c=farbe(t);float k=bordstein(rb,t,fu);c=mix(c,vec3(.82,.81,.78),k);c*=1.-.35*fu;o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`);
 const P_WAND=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float bw;${NEBEL}${KARO}out vec4 o;
@@ -114,7 +115,7 @@ void main(){vec3 t;if(modus>.5){float g=vuv.y,v=g<0.?.99-fract(-g*.3)*.09:g<1.?1
 const P_GRUND=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D A,G,W,H,S,N;uniform float wsp;${NEBEL}${BODENART}out vec4 o;
 void main(){float rb,gb;float t=bodenart(vuv,rb,gb);vec2 q=vp.xz;vec3 a=texture(A,q/9.).rgb,g=texture(G,q/1.7).rgb,w=texture(W,q/7.).rgb,h=texture(H,q/7.).rgb,s=texture(S,q/14.).rgb,n=texture(N,q/7.).rgb;
- vec3 c=wsp>.5?s:t==1.||t==20.?a:t==2.||t==9.?g:t==4.?n:t==5.||t==8.?h:t==14.?n:w;   // Wasser: eigene Spiegelfläche (wsp); auf dem Boden unter Wasserfeldern Ufer und Grund (Karte V1, 13.11.)
+ vec3 c=wsp>.5?s:t==1.||t==20.?a:t==2.||t==9.?g:t==4.?n:t==5.||t==8.||t>=30.?h:t==14.?n:w;   // Wasser: eigene Spiegelfläche (wsp); auf dem Boden unter Wasserfeldern Ufer und Grund (Karte V1, 13.11.)
  // Bordstein entlang der Fahrbahnkante der Linien: heller Stein (21 cm) mit dunkler Fuge; auf der Fahrbahn eine dunklere Rinne (30 cm)
  if(wsp<.5&&vd<260.){float fu,k=bordstein(rb,t,fu);c=mix(c,vec3(.74,.73,.7)*(.9+.2*g.r),k*.9);c*=1.-.45*fu;if(t==1.&&rb<.3)c*=.88+.12*smoothstep(0.,.3,rb);}
  o=vec4(dunst(c*vc,vd),1.);}`);
@@ -192,9 +193,10 @@ function bauen(){
   spiegelB=puffer(w);dreiecke+=spiegelB.n/3}
  // Markierungen (welt_boden.py, markierungen): Linien [x0,z0,x1,z1,breite,strich,lücke,brücke], Übergänge [x,z,winkel,breite,tiefe,art,brücke]; Stücke ≤ 1,5 m folgen dem Boden
  {const m=[],FB=[.92,.91,.87],y=(x,z,br)=>{const g=hoehe(x,z)+.035;if(br){const d=deck(x,z);if(d!==null)return Math.max(d+.07,g)}return g};window.__markY=y;   /* für den Selbsttest: Markierung liegt knapp über der Laufhöhe (Buckel Ring Ost, 13.11., 18:22) */
-  const quad=(x0,z0,x1,z1,b,br)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz);if(l<.01)return;const nx=-dz/l*b/2,nz=dx/l*b/2,n=Math.max(1,Math.ceil(l/1.5));
+  const quad=(x0,z0,x1,z1,b,br,F=FB,st=1.5)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz);if(l<.01)return;const nx=-dz/l*b/2,nz=dx/l*b/2,n=Math.max(1,Math.ceil(l/st));
    for(let i=0;i<n;i++){const ax=x0+dx*i/n,az=z0+dz*i/n,bx=x0+dx*(i+1)/n,bz=z0+dz*(i+1)/n,P=[[ax-nx,az-nz],[bx-nx,bz-nz],[bx+nx,bz+nz],[ax+nx,az+nz]].map(q=>[q[0],y(q[0],q[1],br),q[1]]);
-    for(const k of[0,1,2,0,2,3])m.push(P[k][0],P[k][1],P[k][2],0,-100,FB[0],FB[1],FB[2])}};
+    for(const k of[0,1,2,0,2,3])m.push(P[k][0],P[k][1],P[k][2],0,-100,F[0],F[1],F[2])}};
+  {const GL=D.mark.g||[],GF=[.42,.36,.29];for(let i=0;i<GL.length;i+=4)quad(GL[i],GL[i+1],GL[i+2],GL[i+3],.14,0,GF,4)}      /* Grundstücksgrenzen (Karte 3, Flächenplan): dünn, dunkel, Stücke bis 4 m */
   const L=D.mark.l;for(let i=0;i<L.length;i+=8){const[x0,z0,x1,z1,b,st,lu,br]=L.slice(i,i+8),l=Math.hypot(x1-x0,z1-z0);if(!st){quad(x0,z0,x1,z1,b,br);continue}
    for(let s=0;s<l;s+=st+lu){const e=Math.min(s+st,l);quad(x0+(x1-x0)*s/l,z0+(z1-z0)*s/l,x0+(x1-x0)*e/l,z0+(z1-z0)*e/l,b,br)}}
   const Z=D.mark.z;for(let i=0;i<Z.length;i+=7){const[x,z,a,br_,ti,art,br]=Z.slice(i,i+7),dx=Math.cos(a),dz=Math.sin(a),nx=-dz,nz=dx;
@@ -280,7 +282,7 @@ document.getElementById('devkopf').onclick=devSchalten;window.__dev=devSchalten;
 const GRAV=11;
 // Springen, ganz einfach (Stand der Probe, 12.11., 17:26): keine Puste, keine Fitness, kein Sturz. Weitere Mechaniken werden einzeln entworfen.
 // Soll-Text am Sprungpunkt (14.11., 20:59: „eine Beschreibung wie es aussehen sollte“): was man hier sieht, was noch fehlt, dazu die Farben des Rohbaus
-var LEGENDE=[['#868482','Fahrbahn'],['#cdc6b8','Gehweg, Weg, Pflaster'],['#a6b28a','Grün'],['#d6cdb0','Bauland, Hof'],['#8ca6b4','Wasser']];
+var LEGENDE=D.legende||[['#868482','Fahrbahn'],['#cdc6b8','Gehweg, Weg, Pflaster'],['#a6b28a','Grün'],['#d6cdb0','Bauland, Hof'],['#8ca6b4','Wasser']];
 function zeigeSoll(o){const e=document.getElementById('soll');if(!o||!(o.soll||o.fehlt)){e.style.display='none';return}
  e.innerHTML='<span class="x" onclick="this.parentNode.style.display=\'none\'">✕</span><b class="t">'+o.n+'</b>'+(o.soll?'<div class="z"><b>Soll:</b> '+o.soll+'</div>':'')+(o.fehlt?'<div class="z"><b>Noch nicht da:</b> '+o.fehlt+'</div>':'')+'<div class="leg">'+LEGENDE.map(([f,t])=>'<i style="background:'+f+'"></i>'+t).join('')+'</div>';e.style.display='block'}
 // Karte (M, Wunsch 14.11., 21:01): Plan der Stadt mit deiner Lage und den Sprungpunkten; Klick springt dorthin

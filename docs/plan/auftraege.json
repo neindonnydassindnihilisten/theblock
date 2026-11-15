@@ -10910,6 +10910,68 @@
      "fehlt": "Blick des Projektinhabers auf Planbild und Spieldatei"
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1140",
+   "zeit": "2026-11-15 11:40",
+   "system": "generator",
+   "wortlaut": "1. Behalten 2. Passt 3. Passt so 4. Passt",
+   "bezug": "Lieferung A, zweiter Teil: Flächenplan (Nutzung je Baulandfläche) und Grundstücke je Block; Grenze Brache/Hafenvorstadt auf die Straßen (F43). Okay für Lieferung A 14.11., 22:11; „Passt“ zu Punkt 4 (Danach: Flächenplan und Grundstücke)",
+   "vorab": {
+    "f1": "Daten: Bauland je Viertel (karte.json, 15.11. 01:55): Altstadt 25,4 ha, Stadthafen 4,3, Hafen West 14,7, Hafenvorstadt 10,8, Bahnhofsviertel 18,6, Gewerbe 10,5, Ostvorstadt 34,2, Nordvorstadt 62,1, Platte West 12,7, Platte Ost 17,7, Wallanlagen 0,1; Brache, Werk, Kleingärten heute ganz Grün. Arten je Viertel aus lage.json (art) und kartenregeln A23/P9.",
+    "f2": "Annahmen: (1) Grundstücksbreiten nach Vorbild: Giebelhaus Altstadt 6–11 m, Gründerzeit-Blockrand 12–26 m, Zeilen 50er 30–70 m, Siedlung 20er 24–48 m (Zeilenabschnitt mit Mietergärten), Gewerbe 35–90 m, Hafen 50–130 m, Speicher 18–40 m; Platte und Sonderflächen je Block ein Grundstück. (2) Grundstück reicht von der Straße bis zur Blockmitte (nächste Straße). (3) Nordvorstadt: Blöcke an Haupt- und Sammelstraßen Gründerzeit, eine Ecke als Siedlung der 20er (P9), sonst Gründerzeit. (4) Viertelgrenzen sollen auf Straßen oder Grün liegen, nie durch Bauland (allgemeine Form von F43) – vor dem Bau gemessen.",
+    "f3": "Ursache F43: Viertelgrenzen wurden als Polygone von Hand gesetzt und beim Verlegen der Straßen nicht nachgezogen. Jetzt: Prüfung „keine Viertelgrenze durch Bauland“ für alle Viertel, nicht nur diese Stelle (F42: an allen Stellen).",
+    "f4": "Vor dem Bau: tools/karte3/pruef_bau.py (Flächenteil): F1 Nutzung überall, F2 Zugang, F3 zusammenhängend, F4 Breite im Bereich, F5 nur auf Bauland, F6 Sonderflächen je ein Grundstück, F7 keine Viertelgrenze durch Bauland. Ausgangswert vor dem Bau messen.",
+    "f5": "Karte M und Boden in Nutzungsfarben, Grundstücksgrenzen als Linien; Planbild plan-flaechen.png; Sprungpunkte „Test: Grundstücke …“ je Nutzung.",
+    "f6": "Kleinster Schritt: Nutzung und Grundstücke als Daten und Bild. Keine Häuser (Lieferung B), keine Einrichtung (C)."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Grenze Hafenvorstadt auf Am Feld und Feldstraße; keine Viertelgrenze durch Bauland",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_bau.py",
+       "erwartet": "F7 Viertelgrenzen durch Bauland: 0 Stellen"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Flächenplan und Grundstücke, Prüfung pruef_bau.py ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_bau.py",
+       "erwartet": "Flächen Karte 3: in Ordnung"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Welt zeigt Nutzungsfarben und Grundstücksgrenzen, Ladetest ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3.html",
+       "enthaelt": [
+        "nutzf",
+        "Grundstücksgrenze"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Flächenplan und Grundstücke gefallen dem Projektinhaber",
+     "status": "offen",
+     "fehlt": "Blick des Projektinhabers auf Planbild und Spieldatei"
+    }
+   ]
   }
  ]
 }

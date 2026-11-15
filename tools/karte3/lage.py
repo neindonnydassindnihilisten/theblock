@@ -53,9 +53,11 @@ L['viertel'] = [
   dict(n='Stadthafen', art='Kai, Speicher, Anleger, Fähre', zeit='vor 1900, Speicher um 1900', schicht='Arbeit',
        p=[[745,1985],[1625,1985],[1625,2045],[745,2045]]),
   dict(n='Hafen West', art='Hallen, Werft mit Slip, Fischhalle, Lagerplätze, Tanks; Revier der Hafenleute', zeit='um 1900, DDR', schicht='Arbeit',
-       p=[[0,1690],[700,1730],[745,1700],[745,2045],[0,2045]]),
+       p=[[0,1690],[700,1730],[745,1730],[745,2045],[0,2045]]),      # Grenze auf Hafenstraße und Wallring (F10, 15.11.: vorher schräg über die Blockecke)
   dict(n='Hafenvorstadt mit der Meile', art='Altbau, Kneipen, Spielhalle, Club an der alten Landstraße vor dem Westtor; Revier der Kiezgrößen', zeit='um 1900', schicht='einfach',
-       p=[[0,1490],[365.8,1486.7],[741.6,1500.5],[775,1545],[745,1700],[700,1730],[0,1690]]),
+       # Grenze auf den Straßen (F43, Lieferung A 15.11.): Am Feld bis zur Feldstraße, dann die Feldstraße bis zum Wallring – vorher lief sie 3 m neben Am Feld
+       # und dahinter schräg mitten durch die Blöcke zwischen Feldstraße und Wallring (Rest beim Bahnhofsviertel)
+       p=[[0,1490],[360,1490],[708,1500],[731.8,1497],[740,1558],[743,1567],[748,1575],[755,1580],[767,1584],[745,1700],[745,1730],[700,1730],[0,1690]]),
   dict(n='Werk', art='Kesselhaus mit Garten, Mauer, ein Tor; sonst verwildert', zeit='Gründerzeit, abgewickelt 1990', schicht='–',
        p=[[400,1145],[680,1145],[680,1370],[400,1370]]),
   dict(n='Brache', art='Ort ohne Macht: alte Rangiergleise und abgerissene Schuppen (seit der Wende frei), Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile', zeit='Hafenbahn um 1900, frei seit 1991', schicht='arm',
@@ -168,6 +170,9 @@ L['sonderflaechen'] = [
   dict(n='Krankenhaus', viertel='Nordvorstadt', ring=[1409, 560, 1604, 800], kl='wohn', vorbild='Bezirkskrankenhaus in Pavillons, Park dazwischen; Hauptzufahrt Plattenstraße'),
   dict(n='ehemalige Fabrik', viertel='Nordvorstadt', ring=[760, 900, 920, 1045], kl='wohn', vorbild='Backsteinfabrik um 1900 wie das Kesselhaus: Hallen mit Sheddach, Schornstein, Hof mit Gleisrest; seit der Wende leer'),
 ]
+# Nutzungsbereiche (Lieferung A, zweiter Teil, 15.11.2026): Teile eines Viertels mit eigener Nutzung. Siedlung der 20er als eigene Ecke der Nordvorstadt (kartenregeln P9:
+# „niedrige Zeilen, Mietergärten“) – nur Blöcke, die nicht an Haupt- oder Sammelstraßen liegen (dort Gründerzeit). Vorschlag, Lage änderbar.
+L['nutzungsbereiche'] = [dict(n='Siedlung der 20er', viertel='Nordvorstadt', p=[[720, 620], [1120, 620], [1120, 860], [720, 860]])]
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild
 L['orte'] = [

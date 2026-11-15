@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 10, 15.11.2026, 02:15)
+# THE BLOCK – Übergabe (Fassung 11, 15.11.2026, 12:03)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -26,7 +26,7 @@
 | 1 Lageplan | **abgenommen 14.11., 16:14**. Lage in `art/karte3/lage.json` (Meter), Bild `lageplan.png`, Erzeuger mit Selbstprüfung `tools/karte3/lage.py` |
 | 2 Generator, Grundstufe | **abgenommen 14.11., 17:53/18:00**. `python3 tools/karte3/gen.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Ladetest `test/karte3-lade.cjs` |
 | 3 Nebenstraßen und Blöcke (mit 3b glatte Ränder) | **gebaut, drei Runden (Markt als Fußgängerzone, glatte Ränder, Soll-Texte, Karte M, Sonderflächen 21:21); vorher: zwei Runden (19:58), abgenommen 22:03**. `bauzettel-karte3-schritt3.md`, Abschnitt „Ergebnis“. Netz `tools/karte3/netz.py`, Prüfer `tools/karte3/pruef_netz.py`, Planbilder `art/karte3/plan-netz*.png` (`tools/karte3/plan.py`); Fehlersuche im Teilen mit `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y` |
-| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut und nach sechs Meldungen nachgebessert (23:45)**. **Lieferung A, erster Teil gebaut (15.11.2026, 01:55):** acht Sonderflächen als feste Flächen (Rathaus, Kirche, Museum, Hospital, Flohmarkt; Kaserne; Krankenhaus, ehemalige Fabrik), Generator teilt drumherum, Prüfung K5c. **Als Nächstes:** Flächenplan und Grundstücke, dabei Grenze Brache/Hafenvorstadt auf Am Feld (F43). Schiefe Kreuzung Güterstraße bleibt (00:29). Offen zur Entscheidung: strenges Raster der Altstadt an den Sonderflächen, Einbahn 78 → 39, Gasse 15 m neben dem Markt (Bauzettel, Abschnitt „Lieferung A, erster Teil“). |
+| 4 + 5 zusammen | `bauzettel-karte3-schritt4-5.md`, Okay 22:11 für Lieferung 0 und A. **Lieferung 0 (Kreuzungen, Kreisverkehr) gebaut und nach sechs Meldungen nachgebessert (23:45)**. **Lieferung A gebaut:** acht Sonderflächen (01:55) und Flächenplan mit 4868 Grundstücken (12:03; `tools/karte3/flaechen.py`, Prüfung `pruef_bau.py`, Planbild `plan_flaechen.py`), Grenze Hafenvorstadt auf den Straßen (F43). **Als Nächstes:** Lieferung B (Häuser auf den Grundstücken) – vorher kurzer Zwischenstand und Leseliste `kartenregeln.md`, `viertel.md`, `architektur.md`. Schiefe Kreuzung Güterstraße bleibt (00:29). Bestätigt 15.11., 11:40: strenges Raster der Altstadt an den Sonderflächen, Einbahn 78 → 39, Gasse 15 m neben dem Markt. |
 | 6 | offen |
 
 ## Was du jetzt beurteilen kannst (Stand nach Schritt 3, neu 14.11., Wunsch 20:52/20:59)
@@ -38,7 +38,8 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 | Höhe, Kai, Damm, Brücken, Unterführungen | fertig (Schritt 2) | Fehler – bitte melden |
 | Verlauf der Nebenstraßen, Kreuzungen, Blockgrößen, Wendekreise, Fußgängerzone am Markt | fertig (Schritt 3) – **hier lohnt dein Blick** | Fehler oder unsinnig – bitte melden |
 | Ränder von Straßen, Grün, Wegen und Wasser | glatt (seit 21:21); im Spiel zählt weiter das 3-m-Feld | Stufen = Fehler |
-| Beige Flächen ohne Häuser | kommt in Schritt 4 (Grundstücke, Häuser) | noch nichts zu beurteilen |
+| Farbige Flächen mit dunklen Linien (Nutzung, Grundstücke) | fertig (Lieferung A, 15.11.) – **hier lohnt dein Blick** | unsinnige Nutzung oder Grenzen – bitte melden |
+| Keine Häuser | kommt in Lieferung B | noch nichts zu beurteilen |
 | Acht Sonderflächen (Rathaus, Kirche, Museum, Hospital, Flohmarkt, Kaserne, Krankenhaus, ehemalige Fabrik) | feste Flächen seit 15.11.; Gebäude in Lieferung C; im Spiel noch beige | Lage oder Größe ändern geht jederzeit (`lage.py`, `sonderflaechen`) |
 | Leere Plätze, Parks, keine Bäume, Bänke, Laternen, Läden, Poller | kommt in Schritt 5 | noch nichts zu beurteilen |
 | Keine fahrenden Autos, keine Ampeln, keine Schilder, Markierungen nur als Mittellinie, keine Zebrastreifen | kommt in Schritt 6 | noch nichts zu beurteilen (Beispiele für unlogische Markierungen gern sammeln) |
@@ -47,9 +48,10 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 
 ## Für den nächsten Chat (Stand 15.11.2026, 02:15)
 - **Der ganze Stand liegt auf GitHub im Zweig `claude/karte3`** (zuletzt hochgeladen 15.11.2026, 02:15; erstmals 14.11., 23:51 auf Wunsch des Projektinhabers: „Lade alles nötige hoch“). Erster Satz an Claude: „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“ Danach im Projektordner `git checkout claude/karte3` (falls nicht schon aktiv).
-- **Als Nächstes:** Lieferung A weiter (`bauzettel-karte3-schritt4-5.md`): Flächenplan und Grundstücke. **Dabei mit erledigen:** die Grenze Brache/Hafenvorstadt läuft von (380, 1490) schräg nach (775, 1545) und liegt nicht auf der Straße Am Feld – für die Flächen auf Am Feld legen (F43). Vorher die offenen Fragen zur Altstadt klären. Flohmarkt-Mechanik: `ideen.md`, später gemeinsamer Durchgang.
+- **Als Nächstes:** Lieferung B (`bauzettel-karte3-schritt4-5.md`): Häuser als schlichte Körper auf den Grundstücken, Art und Höhe je Viertel; Prüfer `pruef_bau.py` um den Häuserteil erweitern (vor dem Bau). Flohmarkt-Mechanik: `ideen.md`, später gemeinsamer Durchgang.
+- **Flächen:** `tools/karte3/flaechen.py` (Nutzungen, Breiten), Daten in karte.json (`nutzung`, `grund`, `grundstuecke`, `grundstuecksgrenzen`), Prüfung `pruef_bau.py`, Planbild `plan_flaechen.py`.
 - **Sonderflächen:** Daten `lage.py` (`sonderflaechen`), Regel `netz.sonder_seiten`, Bereiche `netz.SONDER_FLAECHE`, Planbild `tools/karte3/plan_sonder.py`, Prüfung K5c.
-- **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
+- **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef_bau.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
 - **Fehlerliste bis F43** (`arbeitsregeln.md`). F41–F43: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück.
 - **Spieldatei an den Projektinhaber** immer per Datei (SendUserFile), nie online.
 

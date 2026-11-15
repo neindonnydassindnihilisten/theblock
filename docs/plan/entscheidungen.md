@@ -1379,3 +1379,14 @@ Wortlaut (01:07): „Ist es Absicht, dass das Rathaus kein Sondergebäude ist? D
 - **Gebaut:** Generator setzt die acht Flächen vor dem Teilen; Gassen der Altstadt laufen an ihnen gerade durch. Hospital auf die Bauflucht der Kirche gerückt (y 1740–1830). Ergebnis und Prüfungen: `bauzettel-karte3-schritt4-5.md`.
 - **Hochladen** nach diesem Schritt, wenn alle Prüfungen bestehen (Antwort 2).
 - **Flohmarkt-Mechanik** (Ersteigern, Feilschen, eigener Stand, wechselndes Angebot): in `ideen.md`; vor dem Bau gemeinsamer Durchgang.
+
+## 15.11.2026, 11:41 – Altstadt an den Sonderflächen bestätigt; weiter mit Flächenplan
+Wortlaut (11:40): „1. Behalten 2. Passt 3. Passt so 4. Passt“
+- Strenges Raster der Altstadt an den Sonderflächen bleibt.
+- Einbahn in der Altstadt 39 statt 78 Gassen: passt.
+- Gasse an der Kirche 15 m neben dem Markt, Grünzwickel, Fußgängerzone der Osttorstraße 15 m: passt so.
+- Weiter mit Lieferung A, zweiter Teil: Flächenplan und Grundstücke, dabei Grenze Brache/Hafenvorstadt auf Am Feld (F43).
+
+## 15.11.2026, 12:03 – Flächenplan und Grundstücke gebaut
+- Grenze der Hafenvorstadt auf Am Feld und Feldstraße (F43), Grenze Hafen West auf die Hafenstraße; Prüfungen F7 (keine Viertelgrenze durch Bauland) und F10 (Grenze zwischen bebauten Vierteln auf der Straße) für alle Viertel.
+- 4868 Grundstücke, Nutzung je Viertel, Breiten nach Vorbild (Bauzettel 4+5, „Lieferung A, zweiter Teil“). Siedlung der 20er als Vorschlag in der Nordvorstadt.

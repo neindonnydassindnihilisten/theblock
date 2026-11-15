@@ -341,7 +341,26 @@ SOLL.update({
  'Test: Bahnhof von der Bahnparallele': ('Bahnhof als Körper am Damm, davor die Bahnparallele.', 'Bahnhofsgebäude im Stil (Einkleiden)'),
 })
           # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
-NEU = set()                                                # Lieferung A (15.11.): neu zum Testen sind die acht Sonderflächen
+# ---------------- Flächenplan und Grundstücke (Lieferung A, zweiter Teil, 15.11.2026; tools/karte3/flaechen.py) ----------------
+import flaechen as FL
+NU, GRD, GRUNDSTUECKE, FL_INFO = FL.plan(T, VI, L, STR + NEBEN, [flaeche(p['p']) for p in L.get('plaetze', [])], SONDER, X, Y, M)
+NETZ_INFO['flaechen'] = FL_INFO
+GRENZEN = FL.grenzen(GRD, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
+print('Flächenplan: %d Grundstücke in %d Blöcken; %d Stücke umgehängt, %d kleine zusammengelegt' % (FL_INFO['grundstuecke'], FL_INFO['bloecke'], FL_INFO['stuecke_umgehaengt'], FL_INFO['klein_zusammengelegt']))
+
+NEU = set()                                                # Lieferung A (15.11.): neu zum Testen sind die acht Sonderflächen und je Nutzung ein Grundstück
+# Flächenplan: je Nutzung ein Grundstück zum Ansehen – Breite nahe dem Ziel, nahe der Mitte aller Grundstücke dieser Nutzung; Sprung auf ein Feld des Grundstücks
+for _u in FL.NUTZUNGEN:
+    _gs = [g for g in GRUNDSTUECKE if g['nutzung'] == _u['code'] and not g.get('sonder')]
+    if not _gs: continue
+    _mx, _my = np.median([g['x'] for g in _gs]), np.median([g['y'] for g in _gs])
+    _g = min(_gs, key=lambda g: (abs(g['front'] - _u['ziel']) > 2 if _u['teilung'] == 'front' else 0, math.hypot(g['x'] - _mx, g['y'] - _my)))
+    _jj, _ii = np.nonzero(GRD == _g['id']); _q = int(np.argmin((_ii * M + M / 2 - _g['x']) ** 2 + (_jj * M + M / 2 - _g['y']) ** 2))
+    _n = 'Test: Grundstücke – %s' % _u['n']; TEST.append((_n, round((_ii[_q] + .5) * M, 1), round((_jj[_q] + .5) * M, 1), 0, -1, 0)); NEU.add(_n)
+    _anz = len(_gs); _ha = sum(g['flaeche'] for g in _gs) / 1e4
+    _br = ('Breite an der Straße %.1f m (Bereich %g–%g m)' % (_g['front'], _u['min'], _u['max'])) if _u['teilung'] == 'front' else 'ein Grundstück je Block'
+    SOLL[_n] = ('Bodenfarbe „%s“ (%d Grundstücke, %.1f ha). Dieses Grundstück: %s%s, %d m². Dunkle Linien sind Grundstücksgrenzen; sie reichen von der Straße bis zur Blockmitte. Vorbild: %s.' % (
+        _u['n'], _anz, _ha, _br, (' an ' + _g['strasse']) if _g.get('strasse') else '', _g['flaeche'], _u['vorbild']), 'Häuser auf den Grundstücken (Lieferung B), Einrichtung (C)')
 _SEITE = {'bestehend': 'an %s', 'platz': 'am Markt', 'nachbar': 'Nachbargrundstücke', 'neu': 'neue Straße'}
 for sf in SONDER:                                          # Sonderflächen als Sprungpunkte, mitten im Grundstück
     _n = 'Test: Sonderfläche %s – %s' % (sf['viertel'], sf['n']); TEST.append((_n, sf['sprung'][0], sf['sprung'][1], 0, -1, 0)); NEU.add(_n)
@@ -377,7 +396,7 @@ def rle(a):
         out += [int(f[i]), k - i + 1]; i = k + 1
     return out
 Z[WASSER] = SP[WASSER] - GRUND
-K = dict(name='Karte 3 – Schritt 3 (Nebenstraßen und Blöcke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, sonderflaechen=SONDER, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
+K = dict(name='Karte 3 – Schritt 4/5, Lieferung A (Flächenplan und Grundstücke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, sonderflaechen=SONDER, nutzungen=FL.NUTZUNGEN, nutzung=rle(NU), grund=rle(GRD), grundstuecke=GRUNDSTUECKE, grundstuecksgrenzen=GRENZEN, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
          orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), plaetze=PLAETZE, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
          info=dict(gelaender_ufermauer=GEL_N, damm_stuecke=DAMM_N, bahnbruecken_stuecke=BRUECKE_N, viadukt_stuetzen=STUETZ_N, boeschung_felder=int(BOESCH.sum()), bruchkanten=int(((BR & 1) > 0).sum() + ((BR & 2) > 0).sum())))
 json.dump(K, open('art/karte3/karte.json', 'w'), ensure_ascii=False, separators=(',', ':'))

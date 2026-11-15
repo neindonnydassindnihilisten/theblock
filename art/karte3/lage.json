@@ -536,7 +536,7 @@
     ],
     [
      745,
-     1700
+     1730
     ],
     [
      745,
@@ -560,20 +560,44 @@
      1490
     ],
     [
-     365.8,
-     1486.7
+     360,
+     1490
     ],
     [
-     741.6,
-     1500.5
+     708,
+     1500
     ],
     [
-     775,
-     1545
+     731.8,
+     1497
+    ],
+    [
+     740,
+     1558
+    ],
+    [
+     743,
+     1567
+    ],
+    [
+     748,
+     1575
+    ],
+    [
+     755,
+     1580
+    ],
+    [
+     767,
+     1584
     ],
     [
      745,
      1700
+    ],
+    [
+     745,
+     1730
     ],
     [
      700,
@@ -584,7 +608,7 @@
      1690
     ]
    ],
-   "flaeche_ha": 16.7
+   "flaeche_ha": 16.4
   },
   {
    "n": "Werk",
@@ -662,7 +686,7 @@
     "Werk",
     "Hafenvorstadt mit der Meile"
    ],
-   "flaeche_ha": 21.4
+   "flaeche_ha": 21.5
   },
   {
    "n": "Bahnhofsviertel",
@@ -734,7 +758,7 @@
    "ohne": [
     "Hafenvorstadt mit der Meile"
    ],
-   "flaeche_ha": 26.4
+   "flaeche_ha": 26.6
   },
   {
    "n": "Gewerbe am Güterbahnhof",
@@ -2324,6 +2348,30 @@
    "vorbild": "Backsteinfabrik um 1900 wie das Kesselhaus: Hallen mit Sheddach, Schornstein, Hof mit Gleisrest; seit der Wende leer"
   }
  ],
+ "nutzungsbereiche": [
+  {
+   "n": "Siedlung der 20er",
+   "viertel": "Nordvorstadt",
+   "p": [
+    [
+     720,
+     620
+    ],
+    [
+     1120,
+     620
+    ],
+    [
+     1120,
+     860
+    ],
+    [
+     720,
+     860
+    ]
+   ]
+  }
+ ],
  "bruecken": [
   {
    "n": "Teichgrabenbrücke",
@@ -2531,7 +2579,7 @@
    "Altstadt-Südhang: 2.6 m am Kai bis 5.8 m oben, steilste Stelle 3.3 %",
    "Ufer (Landkante über dem eigenen Wasserspiegel): Stadthafen-Kai 2.5–2.5 m · Kai Hafen West 2.5–2.5 m · Ufer Ost 2.5–2.5 m · Stadtteich 1.3–2.2 m · Teichgraben 2.5–4.3 m",
    "Land ohne Viertel 0.2 ha · doppelt belegt 4.4 ha (Randfelder gemeinsamer Grenzen)",
-   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 17 ha · Werk 6 ha · Brache 21 ha · Bahnhofsviertel 26 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 50 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
+   "Flächen: Altstadt 36 ha · Wallanlagen 13 ha · Stadthafen 5 ha · Hafen West 20 ha · Hafenvorstadt mit der Meile 16 ha · Werk 6 ha · Brache 22 ha · Bahnhofsviertel 27 ha · Gewerbe am Güterbahnhof 15 ha · Ostvorstadt 50 ha · Bahngelände 7 ha · Nordvorstadt 94 ha · Kleingärten West 5 ha · Kleingärten Ost 13 ha · Platte West 23 ha · Platte Ost 30 ha · Volkspark 3 ha · Feldrand 67 ha · Ostrand 13 ha",
    "Weg Bahnhof → Tor des Werks: 645 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.57)",
    "Weg Tor des Werks → Baumarkt: 1493 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.24)",
    "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.22 m",
