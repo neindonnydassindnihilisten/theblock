@@ -12659,6 +12659,113 @@
    },
    "probe_okay": "Wir machen jetzt weiter, es reicht. Lass die Stadt bauen. (21:05, auf das Probebild von 20:52)",
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 21:05–21:12) auf „Was davon gibt es in echt nicht?“: 25 Befunde – Keile und Dreiecke im Blockinneren (Bild 7, 8, 3), Endgrundstücke außerhalb min–max (Bild 5, 3, 7), Winkelhalbierende als Rückgrenze ohne Quelle (Bild 8), Sehne statt Straße an gebogener Straße, Kreuzpunkte auf der Rückgrenze, Zahlen ohne Quelle, Messung „an der Straße“ zu großzügig, Kopfzone an langen Querseiten. Ehrlich: Er lief PARALLEL zum Bau, nicht davor; die Stadt war gebaut, bevor seine Antwort gelesen war (F51). Volltext gekürzt in docs/plan/befunde-1115-2105.md; nichts behoben."
+  },
+  {
+   "id": "2026-11-15-2136",
+   "zeit": "2026-11-15 21:36",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Mach",
+   "bezug": "Okay auf den Vorschlag von 21:31/21:33: gestückelte Linien längs schmaler Wege (F16, Platte West, Feld 291, 120). flaechen.grenzen Schritt 2 zeichnet eine Grenze zwischen zwei Blöcken nur, wo sie sich direkt berühren (kein Weg- oder Straßenfeld dazwischen). Nur diese Stelle.",
+   "okay": {
+    "wortlaut": "Mach",
+    "zeit": "21:36",
+    "fuer": "flaechen.grenzen Schritt 2 (Nachbar nur bei direkter Berührung); Karte und Spieldatei neu"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Grenze zwischen Blöcken nur bei direkter Berührung (flaechen.grenzen Schritt 2)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/flaechen.py",
+       "enthaelt": [
+        "nur direkte Berührung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "F16 vorher 54 Linien / 981 m; nachher an den Wegen von Platte West 0 (Ausschnitt um Feld 291, 120)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 /home/claude/werk/skripte/grenz_mess.py art/karte3/karte.json",
+       "erwartet": [
+        "Ausschnitt Platte West: 0 Linien"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenprobe: Grenzen an Sonderflächen bleiben (Zahl vorher = nachher)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 /home/claude/werk/skripte/grenz_mess.py art/karte3/karte.json",
+       "erwartet": [
+        "an Sonderflächen: 9 Linien, 294 m"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Karte und Spieldatei neu, Ladetest bestanden; Stelle im Bild gezeigt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/pruef-platte-wege-2136.png",
+       "enthaelt": []
+      }
+     ]
+    }
+   ],
+   "ergebnis": "Ursache: flaechen.grenzen Schritt 2 zählte den Block jenseits eines 3-m-Weges als Nachbarn; die Feldtreppe am Weg blieb nach dem Abschneiden als Stücke stehen. Jetzt nur direkte Berührung. Ausschnitt 12 → 0 Linien; F16 54/981 m → 21/147 m; Sonderflächen 9/294 m unverändert; F14, F15 unverändert; Ladetest ok. Die übrigen 21 F16-Linien haben eine andere Ursache (nicht angefasst).",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: grundstuecksgrenzen in karte.json; Wege in Platte West sind Straßen mit w 0, sw 1,5 (3 m breit); GRP = Block-Gruppe je Feld, 0 außerhalb.",
+    "f2": "Annahme an den Daten geprüft: die Linien stehen gleich schon in der Karte von 17:16; auf einer Seite Platte, dann Gehweg, dahinter der nächste Plattenblock.",
+    "f3": "Ursache bis zur Zeile: flaechen.py Zeile 296 (Nachbar bis 1,5 Felder ohne Prüfung, was dazwischen liegt), Schnitt nur im 1,5-m-Band (ab Zeile 304).",
+    "f4": "Gemessen vorher/nachher: Ausschnitt, F16, Linien an Sonderflächen (Gegenprobe), F14, F15.",
+    "f5": "Bild der Stelle vorher/nachher (art/karte3/pruef-platte-wege-2136.png), Sprungpunkt „Test: Meldung 21:29 …“.",
+    "f6": "Nur Schritt 2 von grenzen; Teilung, Felder und die übrigen Befunde nicht angefasst."
+   }
   }
  ]
 }

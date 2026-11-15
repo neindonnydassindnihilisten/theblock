@@ -289,14 +289,17 @@ def grenzen(G, geo, M):
             for (ya, xa), (yb, xb) in zip(c, c[1:]):
                 l = math.hypot(xb - xa, yb - ya)
                 if l < 1e-6: continue
-                # je Stück entscheiden (nicht je Probe – sonst gestrichelt an schrägen Treppen): häufigste andere Gruppe 0,6–1,5 Felder neben dem Stück
+                # je Stück entscheiden (nicht je Probe – sonst gestrichelt an schrägen Treppen): häufigste andere Gruppe 0,6–1,5 Felder neben dem Stück, direkt anliegend
                 ny, nx = (xb - xa) / l, -(yb - ya) / l; zaehl = collections.Counter()
                 for kk in range(max(2, int(l * 2))):
                     fy = ya + (yb - ya) * (kk + .5) / max(2, int(l * 2)); fx = xa + (xb - xa) * (kk + .5) / max(2, int(l * 2))
-                    for off in (.6, 1.0, 1.5):
-                        for sg in (1, -1):
+                    # nur direkte Berührung (Auftrag 15.11., 21:36, F16): je Richtung von innen nach außen; ein Feld ohne Block (Weg, Straße, Grün) dazwischen
+                    # beendet die Suche – sonst galt der Block jenseits eines 3-m-Weges als Nachbar, und die Feldtreppe am Weg wurde zur gestückelten Linie
+                    for sg in (1, -1):
+                        for off in (.6, 1.0, 1.5):
                             jj, ii = j0 + int(round(fy + sg * ny * off)) - 1, i0 + int(round(fx + sg * nx * off)) - 1
-                            if 0 <= jj < H and 0 <= ii < W and GRP[jj, ii] not in (0, gid): zaehl[int(GRP[jj, ii])] += 1
+                            if not (0 <= jj < H and 0 <= ii < W) or GRP[jj, ii] == 0: break
+                            if GRP[jj, ii] != gid: zaehl[int(GRP[jj, ii])] += 1; break
                 if not zaehl: continue
                 ander, cnt = zaehl.most_common(1)[0]
                 if ander < gid or cnt < max(2, int(l)): continue

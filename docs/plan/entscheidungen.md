@@ -1488,3 +1488,6 @@ Wortlaut: „Ja mach..“ (Okay 20:40 auf den Vorschlag von 20:38). Gebaut nur `
 
 ## 15.11.2026, 21:05 – Stadt mit der Teilung als Geometrie gebaut (Auftrag 2026-11-15-2105)
 Wortlaut: „Wir machen jetzt weiter, es reicht. Lass die Stadt bauen.“ Gebaut mit genau der Regel der Probe (gemeinsames Modul `geometrie.py`). Zwei Nachbesserungen während des Baus zurückgenommen (änderten den abgenommenen Block, halfen kaum). Bauprüfung vorher/nachher und 25 Befunde des zweiten Prüfers in `befunde-1115-2105.md`; nichts behoben. Fehler F51: die Probe wurde ohne unabhängigen Prüfer gezeigt (Lücke „keine neue Regel“).
+
+## 15.11.2026, 21:36 – Gestückelte Linien an schmalen Wegen (Auftrag 2026-11-15-2136)
+Wortlaut: „Mach“ (auf den Vorschlag 21:31/21:33). Ursache nachgewiesen: Schritt 2 von `flaechen.grenzen` zählte den Block jenseits eines 3-m-Weges als Nachbarn. Jetzt nur direkte Berührung. F16 54 → 21 Linien; Ausschnitt Platte West 12 → 0; Sonderflächen unverändert.

@@ -376,6 +376,8 @@ for _k, (_x, _y) in enumerate([(868, 362), (1496, 1004), (1121, 1010), (1013, 10
     _n = 'Test: Meldung 20:07 Bild %d – Teilung als Geometrie' % (_k + 1)
     TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n)
     SOLL[_n] = ('Gemeldeter Block, jetzt geteilt wie in der Probe: Grundstücke von der Gehwegkante bis zur geraden Rückgrenze, Seitengrenzen gerade und rechtwinklig zur eigenen Straße, Eckgrundstücke an den Blockenden, alle Linien treffen sich.', 'Häuser (Lieferung B)')
+_n = 'Test: Meldung 21:29 – Weg in Platte West ohne gestückelte Linien'; TEST.append((_n, 874.0, 362.0, 0, -1, 0)); NEU.add(_n)
+SOLL[_n] = ('Gemeldete Stelle: längs der schmalen Wege keine schwarzen Linienstücke mehr; die Grenze ist die Gehwegkante. Grenzen zwischen Blöcken nur, wo sie sich direkt berühren (F16: 54 → 21 Linien in der Stadt).', '–')
 for _k, _st in enumerate(FL_INFO['geometrie']['stellen']):
     _was = ', '.join(t for t, c in (('%d Streifen' % _st['streifen'], _st['streifen']), ('Überlappung %.0f m²' % _st['doppelt'], _st['doppelt'] > .005 * _st['flaeche']),
                                        ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse'])) if c)
