@@ -1441,3 +1441,8 @@ Antworten (Auswahl in der Rückfrage): N1 „(c) gemischt (Empfehlung)“ · N2 
 - **N4:** Blockrand rundum: Kurze Blockseiten ab etwa 55 m bekommen eigene Grundstücke zur Querstraße; Eckgrundstücke etwa so tief wie breit.
 - **N6:** Claude sucht ein Vorbild für die Zeilen der 50er mit Grundstücksgrenzen.
 - N2 und N4 gehen in die Probe der Teilung (mit Vorbild daneben), vor dem Okay für die Stadt.
+
+## 15.11.2026, 15:33 – Einbau der Teilung bis zur Probe (Auftrag 14:42)
+- `teilung.py` Fassung 2 (N2–N4, Keile an den Nachbarn), `flaechen.py` umgestellt; Prüfungen F12/F13 mit Gegenprobe, Ausgangswert alt: F13 749 Dreiecke, F12b Gründerzeit 78 %. Probebau im Arbeitsordner: F13 0, F12b außer Gewerbe ≥ 97 %. Karte und Spieldatei unverändert.
+- Zweiter Prüfer: 20 Befunde; 5 behoben, 3 Fragen an den Projektinhaber, Rest offen vor dem Bau (Bauzettel 4+5, Nachtrag).
+- N6: kein Vorbild mit Bild gefunden (`art/vorbilder/LIESMICH.md`). Fehlerliste F47.

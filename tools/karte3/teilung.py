@@ -90,7 +90,7 @@ def _schnitte(wl):
 
 def _zusammen(idx, sch, wl, coord, front, u_, M):
     # Vorbild: SB5 (Keil nur an spitzer Blockecke, sonst Trapez wie im Kataster Iphofen/Dresden), SB6 (Breite mindestens min)
-    """Streifen einer Reihe, die zu klein ausfallen, gehen im selben Streifen-Raster an den Nachbarn: Front unter 0,6 × min (Rest am verjüngten Ende
+    """Streifen einer Reihe, die zu klein ausfallen, gehen im selben Streifen-Raster an den Nachbarn: Front unter min (bis auf ein halbes Feld; zweiter Prüfer 15.11., Befund 1.5) (Rest am verjüngten Ende
     eines Keilblocks) oder weniger als die Hälfte der Felder eines gleich breiten Streifens (Dreieck zwischen Kopflinie und Reihe). Dabei fällt nur die
     Schnittlinie weg; die übrigen Grenzen bleiben gerade. idx: Streifen je Feld; sch: Schnittstellen; wl: Breiten; coord: Lage entlang der Reihe."""
     sch = list(sch); wl = list(wl)
@@ -102,11 +102,11 @@ def _zusammen(idx, sch, wl, coord, front, u_, M):
         for k in range(n):
             m = front & (idx == k)
             fe[k] = (np.ptp(coord[m]) + M) if m.any() else 0.0
-        schlecht = [k for k in range(n) if fe[k] < .6 * u_['min'] or cnt[k] < .5 * soll[k]]
+        schlecht = [k for k in range(n) if fe[k] < u_['min'] - .5 * M or cnt[k] < .5 * soll[k]]
         paare = []
         for k in schlecht:                                        # Nachbar wählen; zusammen höchstens die größte Breite der Nutzung (SB6)
             for j in ([k + 1] if k == 0 else [k - 1] if k == n - 1 else sorted([k - 1, k + 1], key=lambda q: cnt[q])):
-                if wl[k] + wl[j] <= u_['max'] + 1e-6: paare.append((cnt[k], k, j)); break
+                if wl[k] + wl[j] <= u_['max'] + .5 * u_['min'] + 1e-6: paare.append((cnt[k], k, j)); break
         if not paare: break
         _, k, j = min(paare)
         lo, hi = min(k, j), max(k, j)
@@ -198,7 +198,11 @@ def teile(blk, X, Y, zug, segs, u_, M):
         u_r = _mittel_richtung(np.degrees(np.arctan2(dv_f[fr, 1], dv_f[fr, 0])) % 180) if fr.sum() >= 3 else u.copy()
         if u_r @ u < 0: u_r = -u_r
         v_r = np.array([-u_r[1], u_r[0]])
-        ar = px[m] * u_r[0] + py[m] * u_r[1]; amin, amax = ar.min() - M / 2, ar.max() + M / 2; Lf = amax - amin
+        ar = px[m] * u_r[0] + py[m] * u_r[1]
+        # Länge der FRONT dieser Reihe (zweiter Prüfer 15.11., Befund 2.2: nicht die Ausdehnung aller Felder – sonst werden Ecken an Trapezen zu
+        # schmal oder zu breit); Felder vor oder hinter der Front gehören zum ersten bzw. letzten Grundstück
+        fa = px[fr] * u_r[0] + py[fr] * u_r[1] if fr.sum() >= 2 else ar
+        amin, amax = fa.min() - M / 2, fa.max() + M / 2; Lf = amax - amin
         wl = breiten(Lf, u_, rng); sch = _schnitte(wl)
         idx = np.searchsorted(np.array(sch), ar - amin)
         idx, sch, wl = _zusammen(idx, sch, wl, ar, front[m], u_, M); n = len(wl)
