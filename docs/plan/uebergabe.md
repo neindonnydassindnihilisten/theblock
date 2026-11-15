@@ -31,7 +31,7 @@
 2. **Vor dem Bau beheben** (Messung am Probebau, Tabelle in `bauzettel-karte3-schritt4-5.md`, Abschnitt „Einbau der Teilung nach Vorbild“):
    - Prüfung F8/F4: Breite wird an schrägen Straßen und an Eckgrundstücken an der falschen Straße gemessen (46 „Streifen“, fast alle nur Messung); F4 50er 89 %, Gewerbe 86 %, Hafen 87 %.
    - Prüfung F12a 13 Grundstücke mit zu kurzer Front; F12b Gewerbe 86 %; F12c 15 Blöcke mit krummer Rückgrenze (Blöcke mit mehr als zwei Fronten); F13 jetzt 0.
-   - Offene Befunde des zweiten Prüfers (Auftrag 1442, Feld `pruefer_vorab`; Liste im Bauzettel 4+5, Nachtrag): 1.1, 1.4, 2.1, 2.3, 2.6, 3.4, Schwellen 3.5.
+   - Offene Befunde des zweiten Prüfers (Auftrag 1442, Feld `pruefer_vorab`; Liste im Bauzettel 4+5, Nachtrag): 1.4, 2.1, 2.3, 2.6, 3.4, Schwellen 3.5 (1.1 behoben 15:43).
    - Drei Fragen an den Projektinhaber (gestellt mit der Probe): Ecken in der Altstadt; Teilung für Zeilen, Siedlung, Gewerbe, Hafen, Speicher ohne Vorbild; Mindesttiefe für zwei Reihen (gehört zu N1).
 3. **Bauen:** `gen.py` (Rückgabewert lesen, F47), alle Prüfer, `welt3.py`, Ladetest, Sturzkarte, Sprungpunkte „Test: Grundstücke …“, Spieldatei per Datei, hochladen, Übergabe neu fassen (`"lieferung": true`).
 4. **Danach N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe; das Netz der Altstadt wird teilweise neu gelegt. Grund: Grundstücke der Altstadt sind auch mit der neuen Teilung im Median nur 18 m tief (Vorbild 22–30 m), `nachpruefung-1115.md`.
