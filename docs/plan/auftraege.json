@@ -11492,6 +11492,79 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1425",
+   "zeit": "2026-11-15 14:25",
+   "wortlaut": "Zuerst die fünf Karten zu Vorbilder und messen, daraufhin schauen ob etwas verbessert werden kann, was in den letzten Schritten im letzten Chat vielleicht fehlerhaft war bzw. gebaut wurde ohne die Referenzen zu checjebm danach weiter [Anhang: Hamburg XPlan Planrecht, Baustufenplan Rahlstedt, Bebauungsplan Jenfeld, Grundkarte 1:5000 St. Pauli 2007, Stadtplan St. Pauli 1915]",
+   "bezug": "Fünf Hamburger Karten als Vorbilder ablegen und vermessen; Nachprüfung der Schritte des letzten Chats gegen die Vorbilder; danach weiter mit dem Einbau der neuen Teilung (eigener Auftrag, Ablauf laut Übergabe). Eintrag vor der Arbeit (F46), Uhrzeit aus date (F25).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fünf Karten als Vorbilder abgelegt und in LIESMICH.md beschrieben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/vorbilder/hamburg-1115/ | wc -l",
+       "erwartet": [
+        "^5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "hamburg-1115"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Karten vermessen (Maßstab, Blöcke, Grundstücke, Straßen, Plätze) und in stadtbau-regeln.md ausgewertet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "## Auswertung der Hamburger Karten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nachprüfung der Schritte des letzten Chats gegen die Vorbilder: Befunde mit Messwert, Vorbild und Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "## Befunde",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Danach weiter: Einbau der neuen Teilung nach Übergabe (eigener Auftrag mit system generator, schritt grundstuecke) bis Probe und zweiter Prüfer; Stadt erst nach Okay",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;a=json.load(open('docs/plan/auftraege.json'))['auftraege'];print(any(x.get('schritt')=='grundstuecke' and x['zeit']>'2026-11-15 14:25' for x in a))\"",
+       "erwartet": [
+        "True"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,9 +1,9 @@
-# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 4, 15.11.2026, 13:54)
+# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 5, 15.11.2026, 14:35)
 
 **Eine Seite für alles, was Formen bestimmt:** Viertel, Straßen, Blöcke, Grundstücke, Häuser. Jede Regel hat eine Nummer (SB…), ein Vorbild und ihren Ort im Code.
 Jede Bauregel im Generator nennt im Kopf ihre SB-Nummern (`# Vorbild: SB…`); die Abnahme prüft das (`tools/regelcheck.py vorbild`). Eine Regel ohne Vorbild wird nicht gebaut (F45).
 Vorbildbilder gehören nach `art/vorbilder/` und neben jedes Probebild („Sieht das in echt so aus?“ als Vergleich, nicht als Eindruck). Stand der Bilder: `art/vorbilder/LIESMICH.md`.
-Fassung 2: Vorbildstädte Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt und Glückstadt (Abschnitt unten). Fassung 3: SB13, SB14 und die traufständigen Eckhäuser **beschlossen 15.11., 13:41** („Zu deinen Vorschlägen: Ja“); Auswertung der Altstadtkarten Lübeck, Stralsund und Wismar (letzter Abschnitt) mit Vorschlägen V1–V5: **V1–V4 beschlossen 15.11., 13:52, V5 abgelehnt** („1. Ja 2. ja 3. ja 4. Ja 5. ne“). Fassung 4: Katasterkarten Iphofen, Dresden, Marktbreit (letzter Abschnitt).
+Fassung 2: Vorbildstädte Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt und Glückstadt (Abschnitt unten). Fassung 3: SB13, SB14 und die traufständigen Eckhäuser **beschlossen 15.11., 13:41** („Zu deinen Vorschlägen: Ja“); Auswertung der Altstadtkarten Lübeck, Stralsund und Wismar (letzter Abschnitt) mit Vorschlägen V1–V5: **V1–V4 beschlossen 15.11., 13:52, V5 abgelehnt** („1. Ja 2. ja 3. ja 4. Ja 5. ne“). Fassung 4: Katasterkarten Iphofen, Dresden, Marktbreit. Fassung 5: fünf Hamburger Karten, darunter die Grundkarte 1:5000 mit Maßstab (letzter Abschnitt); was daraus an unseren Schritten zu prüfen ist, steht in `nachpruefung-1115.md`.
 
 | Nr. | Regel | Vorbild (Quelle) | Im Code | Prüfung |
 |---|---|---|---|---|
@@ -157,3 +157,62 @@ Die drei Karten haben keinen Maßstab. Was hier steht, ist am Bild beobachtet un
 - **SB7 (Lieferung B):** Seitenflügel entlang einer Seitengrenze, wie in Dresden und Lübeck.
 - **SB13:** Die tiefen Blöcke mit Gärten innen passen zu Gängen und Höfen.
 - **Wallanlagen:** Eine Ringgasse innen an der Mauer gibt es in Iphofen und Lübeck (An der Mauer). Sie gehört in den Bauzettel zu V4.
+
+## Auswertung der Hamburger Karten (15.11.2026, 14:35; Karten in `art/vorbilder/hamburg-1115/`, Messbilder in `art/vorbilder/messung-hamburg-1115/`)
+**Maßstab und Genauigkeit:**
+- **Grundkarte 1:5000 (St. Pauli, 2007):** 0,579 m je Bildpunkt. Zwei unabhängige Wege geben dasselbe: der Maßstabsbalken (500 m = 864 Bildpunkte, Teilstriche alle 50 m) und das Gauß-Krüger-Gitter am Rand (200 m = 346 Bildpunkte). Die Karte zeigt Flurstücksgrenzen; gemessen wurde mit Gitter (5 und 10 m), Genauigkeit etwa ±2 m.
+- **Stadtplan um 1915:** etwa 1,3 m je Bildpunkt (±10 %), über zwei Punkte, die auf beiden Karten liegen: Hochbahnhof Feldstraße und Musikhalle (Laeiszhalle), 857 m auseinander. Gegenprobe Feldstraße – Millerntor rund 620 m. Straßen sind überbreit gezeichnet.
+- **Planrecht Innenstadt (XPlanung):** etwa 4,1 m je Bildpunkt (±5 %), über die Fläche der Binnenalster (18 ha, [hamburg-magazin.de](https://www.hamburg-magazin.de/artikel/alster-hamburg)). Anteile wurden über die Planfarben gezählt (±5 Prozentpunkte).
+- **Bebauungsplan Jenfeld 23:** etwa 0,9 m je Bildpunkt (±25 %), über die Fläche des Gebiets (35 ha ehemalige Lettow-Vorbeck-Kaserne, [hamburg.de](https://www.hamburg.de/politik-und-verwaltung/bezirke/wandsbek/themen/planen-bauen-wohnen/stadt-und-landschaftsplanung/entwicklung-jenfelder-au-76352)); der Plan ist unten abgeschnitten, deshalb nur grob.
+- **Baustufenplan Rahlstedt:** kein Maßstab, nur Verhältnisse.
+
+**Grundkarte – Karolinenviertel (Gründerzeit-Arbeiterviertel um 1870–1890), gemessen:**
+- **Block Turnerstraße/Glashüttenstraße zwischen Marktstraße und Mathildenstraße:** 98 × 61 m (Grundstücksgrenze zu Grundstücksgrenze); die Nachbarblöcke 140 × 50–55 m und 95 × 50 m. Kurze Seite also **50–61 m netto**, lange 95–140 m.
+- **Grundstücksbreiten an der Straße:** 8–17 m, meist 10–14 m (Marktstraße 7 Grundstücke auf 95 m, Mathildenstraße 8 auf 100 m). **Die Breiten sind ungleich**, auch im selben Block; kein Block hat lauter gleich breite Grundstücke.
+- **Tiefe:** Die Rückgrenze liegt etwa in der Mitte, aber nicht gerade: Die Grundstücke an der Marktstraße reichen 33–35 m tief, die an der Mathildenstraße 22–25 m (etwa 1 : 0,7, wie Dresden). Die Rückgrenze springt von Grundstück zu Grundstück um einige Meter.
+- **Blockrand rundum:** Auch die kurze Seite (61 m an der Turnerstraße) trägt außer den beiden Eckgrundstücken ein eigenes Grundstück, das zur Querstraße zeigt (Nr. 16, rund 25 m Front). Größere, fast quadratische Blöcke (Laeiszstraße/Grabenstraße, etwa 130 × 140 m) haben auf allen vier Seiten Grundstücke.
+- **Schiefe Straße:** Die Turnerstraße läuft etwa 15° schräg zum Raster. Die Grundstücke an ihr stehen rechtwinklig zur Turnerstraße, nicht zum Block; dadurch werden die Grundstücke an den Ecken zu Trapezen.
+- **Bebauung:** Vorderhaus an der Straße, dazu Seiten- und Hinterflügel; die Höfe sind klein, viele Grundstücke fast ganz überbaut.
+- **Straßenbreiten (Grenze zu Grenze):** Marktstraße, Ölmühle, Mathildenstraße, Turnerstraße 10–12 m; Feldstraße rund 25 m.
+
+**Grundkarte – Neustadt (barocke Stadterweiterung, nach dem Krieg teils neu bebaut), gemessen:**
+- **Gänge:** Breiter Gang, Kornträgergang, Bäckerbreitergang sind öffentliche Gassen von 6–8 m Breite, etwa 70 m auseinander. Das sind die Reste des Gängeviertels.
+- **Blöcke:** Zwischen Neustädter Straße und Rademachergang etwa 100–110 × 140 m. Das Innere ist heute oft Schulhof, Spielplatz oder Parkplatz (Wiederaufbau mit großen Schulbauten).
+- **Grundstücke an den alten Straßen:** 6–12 m breit (Poolstraße, Neustädter Straße).
+- **Durchbruchstraße:** Die Kaiser-Wilhelm-Straße (um 1890) schneidet schräg (etwa 35°) durch das alte Raster. An ihr entstehen **Keile und Restflächen**: dreieckige Eckgrundstücke, kleine Plätze, Parkplätze, Grün. Die Seitengrenzen der Keile stehen rechtwinklig zur jeweils eigenen Straße.
+- **Straßenbreiten:** Gänge 6–8 m, Neustädter Straße etwa 12 m, Kaiser-Wilhelm-Straße etwa 20 m, Holstenwall 30 m und mehr.
+
+**Grundkarte und Plan 1915 – Wallanlagen und Heiligengeistfeld:**
+- Die Wallanlagen liegen als Grünzug von 200–300 m Breite zwischen Glacischaussee (außen) und Holstenwall (innen), mit dem Wallgraben als Wasser. Auf dem alten Wall stehen große Einzelbauten, je auf einem eigenen Block: Ziviljustizgebäude und Strafjustizgebäude am Sievekingplatz, Untersuchungshaftanstalt, Musikhalle (Laeiszhalle), dazu Museen. Die Ringstraße läuft innen am Wall.
+- Das Heiligengeistfeld ist ein offenes Feld von rund 350 × 550 m vor dem Wall (1915: Zentralviehmarkt, Panorama; 2007: Sportplätze, Stadion, Parkplatz).
+- Verhältnis zur Stadtgröße: Hamburgs Wall ist etwa ein Achtel so breit wie die Altstadt samt Neustadt (rund 2 km). Unsere Wallanlagen sind 55–115 m breit, Median 66 m (gemessen über das Gerippe der Fläche, bei dieser Auswertung), bei 650–750 m Altstadt also etwa ein Zehntel. Das passt im Verhältnis.
+
+**Plan 1915 – Hafenrand und St. Pauli Süd, gemessen (±10 %):**
+- **Landungsbrücken:** Schwimmanleger von 250–300 m Länge, davor die Hafenstraße 30–60 m hinter der Kaikante.
+- **St. Pauli Süd:** Parallelstraßen zwischen Reeperbahn und Hafenstraße (Kastanienallee, Hopfenstraße, Erichstraße, Bernhardstraße) etwa 90–110 m auseinander; Querstraßen hinab zum Hafen (Davidstraße u. a.) 150–250 m auseinander.
+- **Hafen-Neustadt** (zwischen Michaeliskirche und Baumwall): das dichteste Netz auf dem Plan, Straßen 50–80 m auseinander, enge Höfe und Gänge.
+- **Kirchen und Tore:** Michaeliskirche mit Kirchhof auf einem eigenen Block von etwa 100 × 80 m (0,8 ha). Die Torstraßen tragen den Namen ihres Tors (Millerntor, Holstentor, Dammtor), die Wege hinaus heißen Damm (Millerntordamm, Dammtordamm); davor die Vorstadt St. Pauli.
+- **Zollgrenze:** Eine rote Linie trennt den Freihafen (Schwimmdocks, Werften, Steinwerder) vom Stadthafen.
+
+**Planrecht Innenstadt (XPlanung), gezählt:**
+- Im Kern zwischen Binnenalster und Hafenrand: Kerngebiet und Mischgebiet rund 50 %, Straßen 17,5 %, dazu Plätze und Fußwege rund 6 %, Grenzlinien rund 7 %. Verkehr und Plätze zusammen also **etwa 25–30 %**. Gemeinbedarf (Schulen, Behörden, Kirchen) **rund 6 %**, verteilt als einzelne ganze Blöcke. Grün im Kern unter 1 %; das Grün liegt im Wallring.
+- Am Ostrand trennt das Bahngelände (lila) die Innenstadt von den Vorstädten.
+
+**Baustufenplan Rahlstedt (Verhältnisse):**
+- Geschlossene Bauweise und zwei Geschosse (G2g, M2o) nur am Bahnhof. Nach außen folgen W2o und dann W1o, also Wohnen mit zwei bzw. einem Geschoss in offener Bauweise. Die Dichte fällt also vom Bahnhof nach außen (SB10).
+- **Grundstücke:** lange Streifen rechtwinklig zur Straße, zwei Reihen je Block, etwa 4- bis 5-mal so tief wie breit.
+- **Sonderflächen:** Kaserne, Schulen und Sportplätze liegen je als ein großer Block am Rand der Bebauung.
+
+**Bebauungsplan Jenfeld 23:** heutiger Städtebau (Planstraßen, Reihenhäuser WR g, Baufelder mit GRZ 0,7). Für uns zählt nur eines: Eine Kaserne der 1930er am Stadtrand hatte **35 ha** Fläche; unsere ehemalige Kaserne (Kaiserzeit, in der Stadt) hat 7 ha. Ob innerstädtische Kasernen der Kaiserzeit kleiner waren, ist **nicht geprüft**.
+
+**Was die Karten an unseren Regeln bestätigen:**
+- SB5: zwei Hausreihen, Rückgrenze etwa in der Mitte; Seitengrenzen rechtwinklig zur **eigenen** Straße, an schiefen Straßen Trapeze.
+- SB4 und die Ausnahme in Prüfung F13: Keile und Restflächen entstehen dort, wo eine schräge Straße das Raster schneidet (Kaiser-Wilhelm-Straße).
+- SB6: Altstadt- und Gangbreiten 6–12 m; Hafenvorstadt 10–22 m passt zu den Breiten im Karolinenviertel (10–14 m).
+- SB11: Gemeinbedarf als ganze Blöcke, etwa 6 % des Kerns (Karte 3: Sonderflächen der Altstadt 2,3 ha von 35,7 ha = 6,3 %); Großbauten auf dem Wallring.
+- SB13: In Hamburg waren die Gänge öffentliche Gassen von 6–8 m Breite, nicht nur Durchgänge durch Vorderhäuser.
+- Straßenbreiten von Karte 3 (Gasse 7 m, Wohnstraße 11 m, Hauptstraße 20–24 m im Band) passen zu Gängen, Wohnstraßen und Feldstraße.
+- Verkehrsanteil der Altstadt von Karte 3: 27,4 % (`mess_anteile.py`), wie im Hamburger Kern (25–30 %).
+- V4: Tore, Torstraßen und Dämme tragen denselben Namen.
+
+**Was die Karten an unseren Schritten in Frage stellen:** steht mit Messwerten und Vorschlägen in `docs/plan/nachpruefung-1115.md` (N1–N6).

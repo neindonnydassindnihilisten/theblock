@@ -1428,3 +1428,8 @@ Die drei Pläne Lübeck, Stralsund und Wismar sind abgelegt und vermessen; die A
 Auf ausdrücklichen Wunsch („pack mir bitte alles nötige für die übergabe in eine zip“) gibt es eine Ausnahme von CLAUDE.md 11 („vorerst keine ZIP“).
 
 `THE-BLOCK-Uebergabe-2026-11-15.zip` ist 12 MB groß und hat 53 Dateien: Übergabe, Regeln, Fehlerliste, Entscheidungen, Aufträge, Bauzettel Karte 3, Leselisten-Docs, alle Vorbilder, Probebild, Lageplan und die Spieldatei. Die Liste mit Links steht in `docs/plan/uebergabe-zip.md`. Die ZIP liegt nicht im Repository.
+
+## 15.11.2026, 14:39 – Fünf Hamburger Karten als Vorbilder, Nachprüfung N1–N7 (Auftrag 14:25)
+Wortlaut (14:25): „Zuerst die fünf Karten zu Vorbilder und messen, daraufhin schauen ob etwas verbessert werden kann, was in den letzten Schritten im letzten Chat vielleicht fehlerhaft war bzw. gebaut wurde ohne die Referenzen zu checken danach weiter“
+- **Vorbilder:** `art/vorbilder/hamburg-1115/`, fünf Karten. Die Grundkarte 1:5000 St. Pauli ist das erste Vorbild mit Flurstücken **und** Maßstab (0,579 m je Bildpunkt, über Maßstabsbalken und Gitter). Auswertung in `stadtbau-regeln.md` (Fassung 5), Messbilder in `art/vorbilder/messung-hamburg-1115/`, Messwerkzeuge `tools/vorbild_gitter.py`, `tools/karte3/mess_bloecke.py`, `tools/karte3/mess_anteile.py`.
+- **Nachprüfung** (`nachpruefung-1115.md`): N1 Altstadt-Blöcke zu flach (Grundstücke etwa 19 m tief, Vorbild 22–30 m), N2 gleich breite Grundstücke, N3 Seitengrenzen nicht rechtwinklig zur eigenen Straße (Fehler gegen SB5, wird beim Einbau behoben), N4 kurze Blockseiten ohne eigene Grundstücke, N5 Rückgrenze (Hinweis), N6 Zeilen der 50er ohne Vorbild, N7 Kaserne (nicht geprüft). N1, N2 und N4 entscheidet der Projektinhaber.

@@ -44,11 +44,23 @@ Ortsangaben stehen in der Bildunterschrift des Fotos; wo keine lesbar war, steht
 | `dresden-altstadt-blatt21.jpg` | Katasterblatt „Altstadt Dresden, Blatt 21“ | keiner | SB5, F12, F13: Streifen rechtwinklig zur Straße, Keile an spitzen Ecken, Seitenflügel |
 | `marktbreit-urkataster.png` | Urkataster Marktbreit: Platz mit Kirche, Bach, Zimmerplatz | keiner | SB2, SB11, Häuser am Wasser |
 
+## Ordner `hamburg-1115/` (vom Projektinhaber, 15.11.2026, 14:25; Auswertung in `stadtbau-regeln.md`, Abschnitt „Auswertung der Hamburger Karten“)
+| Datei | Was | Maßstab (gemessen) | Gut für |
+|---|---|---|---|
+| `grundkarte-5000-st-pauli-2007.jpg` | Deutsche Grundkarte 1:5000, Hamburg St. Pauli, Karolinenviertel, Wallanlagen, Neustadt (2007), mit Flurstücksgrenzen und Hausnummern | **0,579 m je Bildpunkt**: Maßstabsbalken (500 m = 864 Bildpunkte) und Gauß-Krüger-Gitter (200 m = 346 Bildpunkte) stimmen überein | SB3, SB5, SB6: Gründerzeitblöcke, Grundstücksbreiten und -tiefen, Blockrand rundum, Keile an der Durchbruchstraße; Wallanlagen |
+| `stadtplan-st-pauli-1915.jpg` | Stadtplan um 1915: Heiligengeistfeld, Wallanlagen, Neustadt, Hafenrand mit Landungsbrücken, Elbtunnel, Zollgrenze | etwa 1,3 m je Bildpunkt (±10 %), über zwei Punkte gegen die Grundkarte (Hochbahnhof Feldstraße – Musikhalle 857 m) | SB2, SB13 (Gängeviertel), SB11, V3, V4 (Tore: Millerntor, Holstentor, Dammtor) |
+| `hamburg-xplan-planrecht-innenstadt.jpg` | Planrecht Innenstadt (XPlanung): Kerngebiet, Gemeinbedarf, Straßen, Grün, Bahn, Wasser | etwa 4,1 m je Bildpunkt (±5 %), über die Binnenalster (18 ha = 10 671 Bildpunkte) | SB10, SB11: Anteile von Verkehr, Gemeinbedarf und Grün im Kern |
+| `baustufenplan-rahlstedt.jpg` | Baustufenplan Rahlstedt (W1o, W2o, M2o, G2g; Schule, Kaserne, Sportplatz) | keiner; nur Verhältnisse | SB3, SB10: Dichte am Bahnhof, offene Bauweise außen; Ersatz für den fehlenden Baustufenplan St. Pauli |
+| `bebauungsplan-jenfeld.webp` | Bebauungsplan Jenfeld 23 (Jenfelder Au, Umbau der Lettow-Vorbeck-Kaserne, 35 ha) | etwa 0,9 m je Bildpunkt (±25 %), über die Fläche; Plan unten abgeschnitten | SB11 (Kaserne als Großfläche), heutiger Städtebau – als Vorbild für 1996 nur bedingt |
+
+Messbilder mit Gitter: Ordner `messung-hamburg-1115/` (erzeugt mit `python3 tools/vorbild_gitter.py <bild> <m je Bildpunkt> x0 y0 x1 y1 <Schritt m> <ausgabe> [Zoom]`).
+
 ## Noch fehlend
 | Regel | Bild | Stand |
 |---|---|---|
 | SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | **da** (`karten-1115/`) |
-| SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | fehlt |
-| SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | **da** (`kataster-1115/`, ohne Maßstab) |
+| SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | **teilweise** (`hamburg-1115/`: Grundkarte Karolinenviertel gemessen; Baustufenplan Rahlstedt statt St. Pauli, ohne Maßstab) |
+| SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | **da** (`kataster-1115/` ohne Maßstab; **mit Maßstab:** `hamburg-1115/grundkarte-5000-st-pauli-2007.jpg`) |
+| Zeilen der 50er | Wiederaufbau-Zeilen mit Grundstücksgrenzen (z. B. Rostock Reutershagen, Hamburg Barmbek-Süd) | fehlt – die Teilung „eine Reihe tiefer Grundstücke“ ist weiter nicht gegen ein Vorbild geprüft |
 | SB9 Siedlung der 20er | Hufeisensiedlung | fehlt |
 | SB14 Planstadt am Hafen | Bad Karlshafen, Idealplan um 1700 | fehlt |
