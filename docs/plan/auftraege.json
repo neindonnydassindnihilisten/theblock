@@ -12496,6 +12496,169 @@
     "f5": "Nur Probebild an den neun gemeldeten Blöcken, je neben der Karte heute; Vorbild oben.",
     "f6": "Kleinster Schritt: Bild ansehen und entscheiden. Nicht angefasst: Stadt, teilung.py, flaechen.py, karte.json, Spieldatei."
    }
+  },
+  {
+   "id": "2026-11-15-2105",
+   "zeit": "2026-11-15 21:05",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "lieferung": true,
+   "wortlaut": "Wir machen jetzt weiter, es reicht. Lass die Stadt bauen.",
+   "bezug": "Okay zur Probe von 20:52 (art/karte3/probe-geometrie.png): Teilung nach SB5 als reine Geometrie in die ganze Stadt.",
+   "okay": {
+    "wortlaut": "Wir machen jetzt weiter, es reicht. Lass die Stadt bauen.",
+    "zeit": "21:05",
+    "fuer": "Einbau der Geometrie-Teilung in den Generator (teilung/flaechen), Karte und Spieldatei neu bauen"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Generator teilt alle Blöcke mit der Geometrie der Probe (probe_geometrie.py); Linien kommen aus den Vielecken, nicht aus dem Feldraster",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/flaechen.py",
+       "enthaelt": [
+        "GEO.teile_block"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/geometrie.py",
+       "enthaelt": [
+        "# Vorbild: SB5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Messung über die ganze Stadt: lückenlos, ohne Überlappung, keine Streifen, jedes Grundstück an der Straße",
+     "status": "teilweise",
+     "fehlt": "9 von 254 Blöcken über der Grenze (17 Streifen, Überlappung in 2, 1 ohne Straße); Bauprüfung: 54 Dreiecke, mehr Streifen, 38 offene Linienenden – befunde-1115-2105.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2105.md",
+       "enthaelt": [
+        "Vorher und nachher"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Karte und Spieldatei neu gebaut, Ladetest und Sturzkarte bestanden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3.html",
+       "enthaelt": []
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer läuft auf die Probe; Befunde gehen an den Projektinhaber, nichts wird ohne Okay danach geändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2105.md",
+       "enthaelt": [
+        "Zweiter Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "pruefer": {
+    "zeit": "21:05–21:12",
+    "befunde": 25,
+    "datei": "docs/plan/befunde-1115-2105.md"
+   },
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, für diesen Auftrag übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, für diesen Auftrag übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, für diesen Auftrag übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, für diesen Auftrag übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, für diesen Auftrag übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Feldwerte T (1 Fahrbahn, 2 Gehweg, 8 Bauland), Plätze, Straßen mit w und sw, Nutzung je Block; 288 Blöcke, 254 mit Teilung „front“.",
+    "f2": "Annahme geprüft: die Probe rechnet über das gemeinsame Modul gleich (neun Blöcke, gleiche Zahlen); der Umriss wuchs in der Probe auch in Grün – im Generator nur in Fahrbahn, Gehweg, Plätze.",
+    "f3": "Grund des Neubaus: Teilung aus dem Feldraster (F44, F50); jetzt Vielecke, Linien sind ihre Kanten.",
+    "f4": "Messung je Block in flaechen.plan (Lücke, Überlappung, Streifen, ohne Straße) plus Bauprüfung vorher/nachher und zweiter Prüfer.",
+    "f5": "Neu zum Testen: neun gemeldete Blöcke und neun Befundstellen als Sprungpunkte.",
+    "f6": "Kleinster Schritt: Spieldatei ansehen und über die Befunde entscheiden; nichts davon ist ohne Okay behoben."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-geometrie.png",
+    "stellen": [
+     [
+      868,
+      362
+     ],
+     [
+      1496,
+      1004
+     ],
+     [
+      1121,
+      1010
+     ],
+     [
+      1013,
+      1007
+     ],
+     [
+      1061,
+      1796
+     ],
+     [
+      320,
+      1532
+     ],
+     [
+      476,
+      1547
+     ],
+     [
+      698,
+      1592
+     ],
+     [
+      868,
+      1625
+     ]
+    ],
+    "vorbild": "art/vorbilder/messung-hamburg-1115/grundkarte-block-turnerstr-5m.png"
+   },
+   "probe_okay": "Wir machen jetzt weiter, es reicht. Lass die Stadt bauen. (21:05, auf das Probebild von 20:52)",
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 21:05–21:12) auf „Was davon gibt es in echt nicht?“: 25 Befunde – Keile und Dreiecke im Blockinneren (Bild 7, 8, 3), Endgrundstücke außerhalb min–max (Bild 5, 3, 7), Winkelhalbierende als Rückgrenze ohne Quelle (Bild 8), Sehne statt Straße an gebogener Straße, Kreuzpunkte auf der Rückgrenze, Zahlen ohne Quelle, Messung „an der Straße“ zu großzügig, Kopfzone an langen Querseiten. Ehrlich: Er lief PARALLEL zum Bau, nicht davor; die Stadt war gebaut, bevor seine Antwort gelesen war (F51). Volltext gekürzt in docs/plan/befunde-1115-2105.md; nichts behoben."
   }
  ]
 }

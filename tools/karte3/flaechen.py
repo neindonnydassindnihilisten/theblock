@@ -14,7 +14,9 @@
 import math, collections
 import numpy as np
 from scipy import ndimage as ndi
+from matplotlib.path import Path
 import teilung
+import geometrie as GEO
 
 # code, Name, Teilung, Breite an der Straße min / Ziel / max (m), Farbe (Karte und Boden), Vorbild
 NUTZUNGEN = [
@@ -80,6 +82,10 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
 
     ZUG0 = ndi.binary_dilation(np.isin(T, (1, 2)) | PL)                # Felder neben Fahrbahn, Gehweg oder Platz (Front)
     TLIN = []                                                          # Linien der Teilung (teilung.linien), Meter
+    TGEO = []                                                          # Linien der Teilung als Geometrie (geometrie.linien), Meter – stehen ohne Nachrechnen
+    GEOINFO = dict(bloecke=0, ohne_umriss=0, ohne_felder=0, luecke_m2=0.0, doppelt_m2=0.0, streifen=0, ohne_strasse=0, stellen=[])
+    GEO.setze(strassen, [pl['p'] for pl in L.get('plaetze', [])])
+    ZONE_OK = np.isin(T, (1, 2)) | PL                                  # Umriss wächst nur in Fahrbahn, Gehweg und Plätze (nicht in Grün oder den Nachbarblock)
     # 1. Sonderflächen: je ein Grundstück
     SMASK = np.zeros(T.shape, bool)
     for sf in sonder:
@@ -101,45 +107,38 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             u = NUTZ[code]
             if u['teilung'] == 'ganz':
                 neues(code, vn, blk, strasse='', front=0.0); continue
-            # Vorbild: SB5, SB6 – Teilung nach Vorbild (teilung.py); Straßenstücke, die wirklich am Block liegen (Abstand unter Band + 6 m zu einem Frontfeld)
-            jj, ii = np.nonzero(blk); px = X[jj, ii]; py = Y[jj, ii]
-            x0, x1, y0, y1 = px.min() - 40, px.max() + 40, py.min() - 40, py.max() + 40
-            sel = ~((np.maximum(SA[:, 0], SB[:, 0]) < x0) | (np.minimum(SA[:, 0], SB[:, 0]) > x1) | (np.maximum(SA[:, 1], SB[:, 1]) < y0) | (np.minimum(SA[:, 1], SB[:, 1]) > y1))
-            a = SA[sel]; b = SB[sel]; kk = SK[sel]
-            fr_ = blk[jj, ii] & ZUG0[jj, ii]
-            if not len(a) or not fr_.any(): neues(code, vn, blk, strasse='', front=0.0); continue
-            fx, fy = px[fr_], py[fr_]; d = b - a; l2 = np.maximum((d * d).sum(1), 1e-9)
-            t = np.clip(((fx[:, None] - a[None, :, 0]) * d[None, :, 0] + (fy[:, None] - a[None, :, 1]) * d[None, :, 1]) / l2[None, :], 0, 1)
-            dist = np.hypot(fx[:, None] - a[None, :, 0] - t * d[None, :, 0], fy[:, None] - a[None, :, 1] - t * d[None, :, 1])
-            r_k = np.array([kanten[k_]['w'] / 2 + kanten[k_]['sw'] for k_ in kk]); nah = dist.min(0) < r_k + 6
-            if not nah.any(): neues(code, vn, blk, strasse='', front=0.0); continue
-            segs = np.c_[a[nah], b[nah]]; kk_n = kk[nah]
-            nr, reihen = teilung.teile(blk, X, Y, ZUG0, segs, u, M)
-            nr = teilung.keile_weg(nr, blk, X, Y, M)
-            TLIN.extend(teilung.linien(np.where(blk, nr, 0), reihen, X, Y, M))
+            # Vorbild: SB5, SB6, SB12 – Teilung als reine Geometrie (geometrie.py, Auftrag 15.11.2026, 21:05; Probe probe-geometrie.png abgenommen):
+            # Vielecke bis zur Gehwegkante, gerade Schnitte; jedes Feld gehört zum Grundstück, das seinen Mittelpunkt enthält; Linien sind die Kanten der Vielecke.
+            jj, ii = np.nonzero(blk); seed = int(abs(ii.mean() * M * 7.0 + jj.mean() * M * 13.0))
+            P_, tl = GEO.teile_block(blk, ZONE_OK, u, M, seed)
+            if len(P_) < 3 or not tl: neues(code, vn, blk, strasse='', front=0.0); GEOINFO['ohne_umriss'] += 1; continue
+            GEOINFO['bloecke'] += 1
+            m_ = GEO.messen(P_, tl)
+            GEOINFO['luecke_m2'] += m_['luecke']; GEOINFO['doppelt_m2'] += m_['doppelt']; GEOINFO['streifen'] += m_['streifen']; GEOINFO['ohne_strasse'] += m_['ohne_strasse']
+            if m_['luecke'] > .005 * m_['flaeche'] or m_['doppelt'] > .005 * m_['flaeche'] or m_['streifen'] or m_['ohne_strasse']:
+                GEOINFO['stellen'].append(dict(x=round(float(ii.mean() * M), 1), y=round(float(jj.mean() * M), 1), **{k: round(v, 1) for k, v in m_.items()}))
+            px = X[jj, ii]; py = Y[jj, ii]; pts = np.c_[px, py]; wem = np.full(len(jj), -1)
+            for q, (poly, _) in enumerate(tl):
+                x0_, y0_ = poly.min(0); x1_, y1_ = poly.max(0); kand = (px >= x0_ - .1) & (px <= x1_ + .1) & (py >= y0_ - .1) & (py <= y1_ + .1) & (wem < 0)
+                if kand.any(): wem[np.nonzero(kand)[0][Path(poly).contains_points(pts[kand])]] = q
+            if (wem < 0).any():                                         # Felder, deren Mittelpunkt vor der Gehwegkante liegt: zum nächsten Grundstück im Block
+                lok = np.full(blk.shape, -1); lok[jj, ii] = wem; j0_, j1_, i0_, i1_ = jj.min(), jj.max() + 1, ii.min(), ii.max() + 1
+                sub = lok[j0_:j1_, i0_:i1_]; _, (nj, ni) = ndi.distance_transform_edt(sub < 0, return_indices=True)
+                wem = sub[nj, ni][jj - j0_, ii - i0_]
+            TGEO.extend(GEO.linien(P_, tl))
             GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=-1, block=True)); gr_ = len(GRUPPEN)
-            # je Grundstück: Straße der Front (häufigste nächste Kante seiner Frontfelder), Tiefe (weitester Abstand zur Straße)
-            # nächste Straße nach ihrem Band (an Ecken nicht die schmale Querstraße)
-            wn = np.argmin(dist[:, nah] - r_k[nah][None, :], 1); kan_f = kk_n[wn]; nr_f = nr[jj[fr_], ii[fr_]]
-            dvn = (segs[:, 2:] - segs[:, :2])[wn]; dvn = dvn / np.maximum(np.linalg.norm(dvn, axis=1), 1e-9)[:, None]
-            for q in range(1, int(nr.max()) + 1):
-                m_ = nr[jj, ii] == q
-                if not m_.any(): continue
-                rr = next((r for r in reihen if q in r['ids']), None)
-                # Straße des Grundstücks = die Front seiner Reihe (parallel zur Richtung der Reihe), nicht die Querstraße am Eckgrundstück
-                sel_q = nr_f == q
-                if rr is not None and sel_q.any():
-                    par_q = np.abs(dvn[sel_q] @ np.array(rr['u'])) > math.cos(math.radians(30))
-                    kf = kan_f[sel_q][par_q] if par_q.any() else kan_f[sel_q]
-                else: kf = kan_f[sel_q]
-                k_st = int(np.bincount(kf).argmax()) if len(kf) else -1
-                # liegt das Grundstück an seiner Reihenstraße nur mit einem Stück unter 0,6 × min (Eck- oder Kopfgrundstück), zählt die Straße mit der
-                # längsten Front (sonst misst F4/F8 die Breite an der falschen Straße)
-                if k_st >= 0 and (kf == k_st).sum() * M < .6 * u['min'] and sel_q.any():
-                    k_st = int(np.bincount(kan_f[sel_q]).argmax())
-                st = kanten[k_st]['n'] if k_st >= 0 else ''; br = r_br = rr['breiten'][rr['ids'].index(q)] if rr else 0.0
-                tiefe_ = float(np.hypot(px[m_][:, None] - fx[None, nr_f == q], py[m_][:, None] - fy[None, nr_f == q]).min(1).max()) + M if (nr_f == q).any() else 0.0
-                neues(code, vn, (jj[m_], ii[m_]), gruppe=gr_, strasse=st, front=round(br, 1), tiefe=round(tiefe_, 1), teilung=True)
+            for q, (poly, seite) in enumerate(tl):
+                mq = wem == q
+                if not mq.any(): GEOINFO['ohne_felder'] += 1; continue
+                st = ''; br = 0.0; tf = 0.0
+                if seite is not None:
+                    mi = (seite['a'] + seite['b']) / 2; d = SB - SA; l2 = np.maximum((d * d).sum(1), 1e-9)
+                    t = np.clip(((mi[0] - SA[:, 0]) * d[:, 0] + (mi[1] - SA[:, 1]) * d[:, 1]) / l2, 0, 1)
+                    dist = np.hypot(mi[0] - SA[:, 0] - t * d[:, 0], mi[1] - SA[:, 1] - t * d[:, 1]) - np.array([kanten[k_]['w'] / 2 + kanten[k_]['sw'] for k_ in SK])
+                    st = kanten[int(SK[int(np.argmin(dist))])]['n']
+                    a_ = poly @ seite['u']; br = float(min(a_.max(), seite['b'] @ seite['u']) - max(a_.min(), seite['a'] @ seite['u']))
+                    tf = float(np.ptp(poly @ seite['n']))
+                neues(code, vn, (jj[mq], ii[mq]), gruppe=gr_, strasse=st, front=round(max(br, 0.0), 1), tiefe=round(tf, 1), teilung=True, geo=True)
     # 3. Aufräumen: abgetrennte Stücke und zu kleine Grundstücke an den Nachbarn mit der längsten gemeinsamen Grenze (gleiche Nutzung, gleiches Viertel)
     GSd = {g['id']: g for g in GS}
     def nachbar(maske, eigen):
@@ -169,6 +168,7 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             u = NUTZ[g['nutzung']]
             if u['teilung'] != 'front' or g.get('weg') or g['id'] - 1 >= len(objs) or objs[g['id'] - 1] is None: continue
             sl = fenster(objs[g['id'] - 1]); m_ = G[sl] == g['id']; fl = m_.sum() * M * M
+            if g.get('geo'): continue                                   # Geometrie: Fläche und Zugang nach Bau richtig (geometrie.messen); Linien und Felder bleiben gleich
             if 0 < fl < u['min'] * 8:
                 z = nachbar_w(sl, m_, g['id'])
                 if z: G[sl][m_] = z; GSd[z]['front'] = round(GSd[z]['front'] + g['front'], 1); g['weg'] = True; ziel_von[g['id']] = z; klein_n += 1; continue
@@ -225,11 +225,12 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     code_von = np.zeros(nid[0] + 1, np.uint8)
     for g in GS: code_von[g['id']] = g['nutzung']
     NU = code_von[G]
+    GEOINFO['luecke_m2'] = round(GEOINFO['luecke_m2'], 1); GEOINFO['doppelt_m2'] = round(GEOINFO['doppelt_m2'], 1); info['geometrie'] = GEOINFO
     info.update(grundstuecke=len(GS), stuecke_umgehaengt=stuecke, klein_zusammengelegt=klein_n, ohne_zugang_zusammengelegt=ohne_zug, streifen_zusammengelegt=streifen)
     grp_von = np.zeros(nid[0] + 1, np.int32)
     for g in GS: grp_von[g['id']] = g['gruppe']
     GRP = grp_von[G]
-    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND, teilung=TLIN)
+    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND, teilung=TLIN, teilung_geo=TGEO)
 
 
 def _bandmaske(band, H, W, M, f=4):
@@ -274,6 +275,9 @@ def grenzen(G, geo, M):
             if a_ > 0 and b_ > 0: proben += 1; gleich += a_ == b_
         if proben and gleich > proben / 2: continue
         roh.append([float(x0), float(y0), float(x1), float(y1)])
+    # (1b) Linien der Teilung als Geometrie (geometrie.linien): stehen, wie die Regel sie schneidet
+    for x0, y0, x1, y1 in geo.get('teilung_geo', []):
+        if math.hypot(x1 - x0, y1 - y0) >= .3: roh.append([float(x0), float(y0), float(x1), float(y1)])
     # (2) Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte, Viertel): Umriss je Gruppe (eine Gruppe je Block), vereinfacht, jede gemeinsame Grenze einmal
     objs = ndi.find_objects(GRP)
     for gid, sl in enumerate(objs, start=1):

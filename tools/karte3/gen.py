@@ -348,8 +348,9 @@ NU, GRD, GRUNDSTUECKE, FL_INFO, FL_GEO = FL.plan(T, VI, L, STR + NEBEN, [flaeche
 NETZ_INFO['flaechen'] = FL_INFO
 GRENZEN = FL.grenzen(GRD, FL_GEO, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
 print('Flächenplan: %d Grundstücke in %d Blöcken; %d Stücke umgehängt, %d kleine zusammengelegt' % (FL_INFO['grundstuecke'], FL_INFO['bloecke'], FL_INFO['stuecke_umgehaengt'], FL_INFO['klein_zusammengelegt']))
+_gi = FL_INFO['geometrie']; print('Teilung als Geometrie: %d Blöcke · Lücke %.1f m² · doppelt %.1f m² · Streifen %d · ohne Straße %d · Grundstücke ohne Feld %d · Blöcke ohne Umriss %d · Stellen über der Grenze %d' % (_gi['bloecke'], _gi['luecke_m2'], _gi['doppelt_m2'], _gi['streifen'], _gi['ohne_strasse'], _gi['ohne_felder'], _gi['ohne_umriss'], len(_gi['stellen'])))
 
-NEU = set()                                                # Auftrag 1758 (15.11.): neu zum Testen sind die beiden gemeldeten Stellen (Meldung 17:58), die offenen Befunde und je Nutzung ein Grundstück
+NEU = set()                                                # Auftrag 2105 (15.11.): neu zum Testen sind die neun gemeldeten Blöcke (Meldung 20:07), die Befunde der Messung und je Nutzung ein Grundstück
 # Flächenplan: je Nutzung ein Grundstück zum Ansehen – Breite nahe dem Ziel, nahe der Mitte aller Grundstücke dieser Nutzung; Sprung auf ein Feld des Grundstücks
 for _u in FL.NUTZUNGEN:
     _gs = [g for g in GRUNDSTUECKE if g['nutzung'] == _u['code'] and not g.get('sonder')]
@@ -369,15 +370,18 @@ for sf in SONDER:                                          # Sonderflächen als 
     _s = ', '.join('%s %s' % (a, (_SEITE[b] % c) if b == 'bestehend' else _SEITE[b]) for a, b, c in sf['seiten'])
     SOLL[_n] = ('Feste Fläche „%s“ (%.2f ha, Grundstück %.0f × %.0f m), vom Teilen ausgespart. Seiten: %s. Vorbild: %s.' % (sf['n'], sf['ha'], sf['grund'][2] - sf['grund'][0], sf['grund'][3] - sf['grund'][1], _s, sf['vorbild']),
                 'die Gebäude und Höfe selbst (Lieferung C); heute nur die Fläche')
-# Meldung 17:58 (Auftrag 1758): beide gemeldeten Stellen und die offenen Befunde als Sprungpunkte (CLAUDE.md 16); 1706 bleibt als Grundstücke je Nutzung
-for _n, _x, _y, _soll, _fehlt in (
-        ('Test: Meldung 17:58 Bild 1 – offene Grundfläche (Befund)', 1135, 1000, 'BEFUND, noch offen: hier mündet eine Grundfläche ohne Linie in die Nachbarfläche (Prüfung F15: 14 Stellen in der Stadt). Das Flicken von 18:22 ist zurückgenommen (19:45); behoben wird es an der Ursache mit der Teilung Fassung 3 (Bauzettel, Okay abwarten).', 'Häuser (Lieferung B)'),
-        ('Test: Meldung 17:58 Bild 2 – Ecken der roten Fläche', 1435, 784, 'Gemeldete Stelle: an den runden Ecken und schrägen Straßen keine hellen Treppen mehr zwischen Fläche und Gehweg; die Fläche reicht bis an den Gehweg.', '–'),
-        ('Test: Grundstückslinien – gemeldeter Altstadtblock', 1476, 1639, 'Altstadtblock mit drei Fronten und Kopfzone: Seitengrenzen rechtwinklig zur eigenen Straße, Rück- und Kopflinien treffen sich ohne Lücke.', 'Häuser (Lieferung B)'),
-        ('Test: Grundflächen – offen (Befund 1)', 1775, 835, 'BEFUND, noch offen: zwei Grundstücke ohne vollständige Linie dazwischen (Prüfung F15).', 'Linie (vor Lieferung B)'),
-        ('Test: Grundflächen – offen (Befund 2, Gewerbe)', 2211, 1167, 'BEFUND, noch offen: Gewerbegrundstücke mit geknickter Grenze, Linie fehlt teilweise (F15).', 'Linie (vor Lieferung B)'),
-        ('Test: Grundstückslinien – Blockgrenze ohne Linie (Befund 3)', 1119, 1640, 'BEFUND, noch offen: an der Grenze zwischen zwei Blöcken enden drei Linien 0,6–1,3 m davor (F14).', 'Linie an der Blockgrenze (vor Lieferung B)')):
-    TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n); SOLL[_n] = (_soll, _fehlt)
+# Auftrag 2105 (15.11.): Teilung als Geometrie in der Stadt – die neun gemeldeten Blöcke (Meldung 20:07, Probe probe-geometrie.png) und die Blöcke,
+# die die Messung über der Grenze meldet (Befund, offen), als Sprungpunkte (CLAUDE.md 16); 1706 bleibt als Grundstücke je Nutzung
+for _k, (_x, _y) in enumerate([(868, 362), (1496, 1004), (1121, 1010), (1013, 1007), (1061, 1796), (320, 1532), (476, 1547), (698, 1592), (868, 1625)]):
+    _n = 'Test: Meldung 20:07 Bild %d – Teilung als Geometrie' % (_k + 1)
+    TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n)
+    SOLL[_n] = ('Gemeldeter Block, jetzt geteilt wie in der Probe: Grundstücke von der Gehwegkante bis zur geraden Rückgrenze, Seitengrenzen gerade und rechtwinklig zur eigenen Straße, Eckgrundstücke an den Blockenden, alle Linien treffen sich.', 'Häuser (Lieferung B)')
+for _k, _st in enumerate(FL_INFO['geometrie']['stellen']):
+    _was = ', '.join(t for t, c in (('%d Streifen' % _st['streifen'], _st['streifen']), ('Überlappung %.0f m²' % _st['doppelt'], _st['doppelt'] > .005 * _st['flaeche']),
+                                       ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse'])) if c)
+    _n = 'Test: Teilung – Befund %d (%s)' % (_k + 1, _was)
+    TEST.append((_n, _st['x'], _st['y'], 0, -1, 0)); NEU.add(_n)
+    SOLL[_n] = ('BEFUND, noch offen: die Messung der Teilung meldet hier %s (Grenzen: Lücke und Überlappung je 0,5 %% der Blockfläche, keine Streifen, jedes Grundstück an der Straße). Nicht behoben – Entscheidung beim Projektinhaber.' % _was, 'Behebung nach Okay')
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
     _st = SOLL.get(n, (_ALT, _F4 + '; ' + _F5))
