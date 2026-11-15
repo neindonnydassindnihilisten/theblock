@@ -1406,3 +1406,9 @@ Wortlaut (12:25): „Häuserlinien sind teilweise etwas unlogisch/willkürlich/u
 - Übergabe mit den fünf wichtigsten Regeln.
 
 Die Abnahme prüft das mit `regelcheck.py`. Die Vorbildbilder fehlen noch, weil der Chat „Der Block“ von hier nicht lesbar ist; `art/vorbilder/` steht bereit.
+
+## 15.11.2026, 13:34 – Vorbilder: Archiv, Lübeck, Bad Karlshafen und ähnliche Städte (Auftrag 13:29)
+- 24 Bilder des Projektinhabers liegen jetzt in `art/vorbilder/archiv-1111/`.
+- Stadtbau-Regeln Fassung 2 mit dem Abschnitt „Vorbildstädte“: Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt, Glückstadt.
+- SB5–SB7 haben neue Quellen. Für Lübeck heißt das: Haupthaus 12–14 m tief, Eckhäuser traufständig, Rückgrenze mit Mauer in der Blockmitte.
+- SB13 (Gänge und Höfe) und SB14 (Planstadt am Hafenbecken) stehen nur als Vorschlag. Die Übergabe hat einen eigenen Abschnitt „Vorbilder und Referenzen“.

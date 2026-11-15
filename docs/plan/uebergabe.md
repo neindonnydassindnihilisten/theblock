@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 12, 15.11.2026, 13:19)
+# THE BLOCK – Übergabe (Fassung 13, 15.11.2026, 13:34)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -12,8 +12,45 @@
 ## Stand 15.11.2026, 13:19
 - **Teilung der Grundstücke nach Vorbild:** Regel `tools/karte3/teilung.py`, Probe `art/karte3/probe-teilung.png` (sechs Blöcke, links bisher, rechts neu). Okay 13:12 („1. Passt 2. Passt“): zwei Reihen mit Rückgrenze in der Mitte; Zeilen der 50er als eine Reihe tiefer Grundstücke. **Noch nicht in der Stadt.** `karte.json` und die Spieldatei haben noch die alte Teilung (Voronoi, F45).
 - **Prozess nach F45 (Auftrag 13:14, „1. Alles 2. Umsetzen vor Stadt bauen“):** sechs Regeln (Arbeitsregeln, Nachtrag 15.11., 13:14; CLAUDE.md Regel 18). Die Abnahme prüft sie mit `regelcheck.py vorbild | gelesen | probe | uebergabe`.
-- **Vorbildbilder fehlen noch** (`art/vorbilder/LIESMICH.md`). Die Karten liegen im Chat „Der Block“; Claude kann andere Chats nicht lesen.
+- **Vorbildbilder:** 24 Bilder aus dem Archiv des Projektinhabers liegen in `art/vorbilder/archiv-1111/` (13:29). Es fehlen noch Katasterausschnitte und Altstadtgrundrisse (Liste in `art/vorbilder/LIESMICH.md`).
 - **Als Nächstes:** F12 und F13 in `pruef_bau.py`, Ausgangswert alt, `flaechen.py` auf `teilung.py` umstellen, bauen, Bilder an denselben sechs Stellen und an 20 zufälligen Blöcken, zweiter Prüfer, Spieldatei. Danach Lieferung B (Häuser, Zwischenstand im Bauzettel 4+5 wartet auf das Okay).
+
+## Vorbilder und Referenzen (Stand 15.11.2026, 13:34)
+Alles Maßgebliche steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 2): Regeln SB1–SB14 mit Quelle und Ort im Code, dazu der Abschnitt „Vorbildstädte“ mit Links.
+- **Bilder:** `art/vorbilder/archiv-1111/` (24 Bilder, Liste in `art/vorbilder/LIESMICH.md`):
+  - GTA-Karten neben ihren echten Vorbildern (Liberty City/New York, Vice City/Miami, Los Santos/Los Angeles, San Fierro/San Francisco, Las Venturas/Las Vegas);
+  - neun Luftbilder dichter Städte;
+  - zwei Häfen;
+  - ein Schrägluftbild einer Plattenbau-Großsiedlung.
+- **Lübeck** (SB5, SB6, SB7, SB13):
+  - schmale Parzellen, Haupthaus giebelständig, 12–14 m tief, geschlossen;
+  - Eckhäuser traufständig;
+  - Seitenflügel erst ab 6,50 m Breite, höchstens halbe Breite, mindestens 5 m vor der Rückgrenze;
+  - Rückgrenze mit Grenzmauer und Kloaken in der Blockmitte;
+  - im Gründungsviertel 44 Grundstücke auf rund 9 000 m²;
+  - Gänge und Höfe durch die Vorderhäuser ins Blockinnere, im 17. Jh. rund 180.
+- **Bad Karlshafen** (SB7, SB11, SB14): barocke Planstadt von 1699.
+  - Rechteckraster, symmetrisch um ein Hafenbecken in der Mitte;
+  - Häuser zweigeschossig, fünfachsig, aneinandergebaut;
+  - Ecken durch größere Eckhäuser betont;
+  - Packhaus vorgezogen an der Hafenfront;
+  - Schleuse; bis etwa 1930 eine Drehbrücke über der Einfahrt.
+- **Ähnliche Städte:**
+  - Wismar (Hafenbecken in alter Form; die Grube als Wasserlauf durch die Altstadt, ein Haus über dem Wasser);
+  - Stralsund (Dielenhaus und Kemladen);
+  - Friedrichstadt (Grachten, gerade Straßen, Planstadt 1621);
+  - Glückstadt (Radialstadt um den Markt, Fleth als Binnenhafen, 1617).
+- **Schon vorher Quellen:**
+  - Greifswald (Parzellen längsrechteckig, in Hausbreite);
+  - Wolgast (Altstadt 6–15 m);
+  - Magdeburg (Gründerzeit 18 × 45 m);
+  - Wien (Block 120 × 60 m);
+  - kartenregeln A- und P-Regeln;
+  - Rostock, Stralsund, Wismar im Bauzettel Karte 3.
+- **Offen für den Projektinhaber (Design, nicht beschlossen):**
+  - SB13 Gänge und Höfe in der Altstadt;
+  - SB14 kleines Binnenbecken nach Bad Karlshafen in der Hafenvorstadt;
+  - Eckhäuser traufständig in Lieferung B.
 
 ## Was passiert ist
 - **Harter Reset am 14.11. um 13:56.** Vorher hatten zwei Tage Arbeit an der Höhe der Karte die Welt verschlechtert: erst Ebenen mit Kanten im Nirgendwo, dann schwebende Haustüren.

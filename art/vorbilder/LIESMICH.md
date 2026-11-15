@@ -1,16 +1,38 @@
-# Vorbildbilder (Stadtbau-Regeln SB1–SB12)
+# Vorbildbilder (Stadtbau-Regeln SB1–SB14)
 
 Hierher gehören echte Kartenausschnitte, Luftbilder und Pläne, gegen die jedes Probebild verglichen wird (`docs/plan/stadtbau-regeln.md`).
-Namen: `sb<Nr>-<ort>-<was>.<endung>`, z. B. `sb5-greifswald-parzellen.png`. Fremde Bilder nur lesen und hier ablegen, nie an fal geben (CLAUDE.md 10).
+Namen: `sb<Nr>-<ort>-<was>.<endung>` oder ein Ordner je Lieferung. Fremde Bilder nur lesen und hier ablegen, nie an fal geben (CLAUDE.md 10).
 
-**Stand 15.11.2026:** noch leer. Die Karten, die wir uns angesehen haben (Baustufenplan St. Pauli 1950, Stadtplan Hamburg 2023, Luftbild Spreebogen, Plattenbau und Hufeisensiedlung,
-Hansestädte), liegen im Chat „Der Block“ auf claude.ai. Claude kann andere Chats nicht öffnen; der Projektinhaber lädt sie hier hoch (Chat oder Projekt), oder Claude legt
-öffentliche Ausschnitte nach Rückfrage ab.
+## Ordner `archiv-1111/` (vom Projektinhaber, 15.11.2026, 13:29; Bildschirmfotos vom 11.11.2026)
+24 Bilder, verkleinert auf 1800 px (die Originale hat der Projektinhaber). Die Bilder 0–20 stammen aus zwei Galerien: GTA-Karten neben ihren echten Vorbildern, Luftbilder von Städten.
+Ortsangaben stehen in der Bildunterschrift des Fotos; wo keine lesbar war, steht „nicht geprüft“.
 
+| Nr. | Datei | Was | Bildunterschrift | Gut für |
+|---|---|---|---|---|
+| 0 | `00-gta3-liberty-city.jpg` | GTA-Karte, drei Inseln | nicht lesbar – vermutlich GTA III (nicht geprüft) | Verdichtung einer echten Stadt |
+| 1 | `01-gta4-liberty-city.jpg` | GTA-Karte | „Liberty City based on New York City (GTA IV)“ | Vergleich mit Bild 2 |
+| 2 | `02-echt-new-york.jpg` | Straßenkarte | „New York City“ | Vorbild zu 1 |
+| 3 | `03-gtavc-vice-city.jpg` | GTA-Karte | „Vice City based on Miami (GTA Vice City)“ | Vergleich mit 4 |
+| 4 | `04-echt-miami.jpg` | Straßenkarte | „Miami“ | Vorbild zu 3 |
+| 5 | `05-gtasa-los-santos.jpg` | GTA-Karte | „Los Santos based on Los Angeles (GTA San Andreas)“ | Vergleich mit 7 |
+| 6 | `06-gta5-los-santos.jpg` | GTA-Karte | „Los Santos based on Los Angeles (GTA V)“ | Vergleich mit 7 |
+| 7 | `07-echt-los-angeles.jpg` | Straßenkarte | „Los Angeles“ | Vorbild zu 5, 6 |
+| 8 | `08-gtasa-san-fierro.jpg` | GTA-Karte | „San Fierro based on San Francisco (GTA San Andreas)“ | Vergleich mit 9 |
+| 9 | `09-echt-san-francisco.jpg` | Straßenkarte | „San Francisco“ | Vorbild zu 8 |
+| 10 | `10-gtasa-las-venturas.jpg` | GTA-Karte | „Las Venturas based on Las Vegas (GTA San Andreas)“ | Vergleich mit 11 |
+| 11 | `11-echt-las-vegas.jpg` | Straßenkarte | „Las Vegas“ | Vorbild zu 10 |
+| 12–20 | `12-luft-seoul.jpg` … `20-luft-bukarest.jpg` | Luftbilder dichter Städte | Seoul, Shanghai, Rio de Janeiro, „New York City, USA“, Manila, Ho-Chi-Minh-Stadt, Bangkok, Tel Aviv, Bukarest | Körnung: Blockgröße, Dichte, Raster gegen gewachsene Stadt (SB3, SB4) |
+| 21 | `21-hafen-mit-mole.jpg` | Luftbild Hafenstadt: lange Mole, Hafenbecken mit Kais, Uferstraße im Bogen, dichte Altstadt am Hang | keine – Ort nicht geprüft | SB2 (Altstadt am Hafen), Hafen |
+| 22 | `22-hafen-hongkong-kowloon.jpg` | Luftbild Hafen und Stadt | „Hong Kong …“ (teils lesbar) | Hafen, Kais, Dichte |
+| 23 | `23-platte-luftbild-grosssiedlung.jpg` | Schrägluftbild Plattenbau-Großsiedlung an einer S-Bahn-Strecke; Riegel um Höfe, Hochhausgruppen, Einfamilienhäuser am Rand | „CC BY-SA 3.0 DE“ – Ort nicht geprüft | SB8 (Platte: Höfe aus Riegeln, Hochhausgruppen an der Station) |
+
+**Beobachtung an den Bildpaaren 1–11 (nur angesehen, nicht gemessen):** Die GTA-Karten behalten die Uferlinie und die Hauptachsen ihres Vorbilds, haben aber viel weniger und größere Blöcke.
+
+## Noch fehlend
 | Regel | Bild | Stand |
 |---|---|---|
-| SB2 Altstadt | Stralsund/Wismar, Altstadtgrundriss | fehlt |
+| SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | fehlt – Links in `stadtbau-regeln.md`, Abschnitt „Vorbildstädte“ |
 | SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | fehlt |
 | SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | fehlt |
-| SB8 Platte | Luftbild Großsiedlung | fehlt |
 | SB9 Siedlung der 20er | Hufeisensiedlung | fehlt |
+| SB14 Planstadt am Hafen | Bad Karlshafen, Idealplan um 1700 | fehlt |

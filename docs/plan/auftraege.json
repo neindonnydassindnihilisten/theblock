@@ -11182,6 +11182,103 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1329",
+   "zeit": "2026-11-15 13:29",
+   "wortlaut": "[Archiv.zip mit 24 Bildschirmfotos] Zieh dir noch Bad Karlshafen, Lübeck und ähnliche Städte rein und trage alle neuen Infos und Referenzen in die Übergabe mit ein",
+   "bezug": "Vorbildbilder (Punkt 3 der Regeln nach F45) und weitere Vorbildstädte; nur Recherche und Doku, kein Bau",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Archivbilder als Vorbilder ablegen und beschreiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/vorbilder/archiv-1111/*.jpg | wc -l",
+       "erwartet": [
+        "^24"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "archiv-1111",
+        "23-platte-luftbild-grosssiedlung.jpg"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bad Karlshafen recherchiert (Grundriss, Hafenbecken, Eckhäuser, Packhaus, Quellen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Bad Karlshafen",
+        "Packhaus",
+        "eghn.org"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Lübeck recherchiert (Parzellen, Giebelständigkeit, Haustiefe, Seitenflügel, Gänge und Höfe, Quellen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Lübeck",
+        "12–14 m",
+        "Gänge",
+        "Glindmauer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Ähnliche Städte (Friedrichstadt, Glückstadt, Wismar, Stralsund)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Friedrichstadt",
+        "Glückstadt",
+        "Wismar",
+        "Stralsund"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Alle neuen Infos und Referenzen in die Übergabe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "## Vorbilder und Referenzen",
+        "Bad Karlshafen",
+        "Lübeck",
+        "archiv-1111"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
