@@ -1497,3 +1497,6 @@ Wortlaut: „Einverstanden mit beidem“ (auf die zwei Fragen von 22:12). (1) Re
 
 ## 15.11.2026, 22:24 – F1 nein, F2 passt, Okay zum Bauzettel Fassung 4; Probe nicht baureif (Auftrag 2026-11-15-2224)
 Wortlaut: „1. nein 2. Passt lets go“. F1: 35-m-Grenze gilt nicht für Gewerbe, Hafen, Speicher. F2: Gang von 6 m zum Hof in der Gründerzeit passt. Probe der Fassung 4 an 13 Stellen gebaut und gemessen; zweiter Prüfer vor dem Zeigen: nicht baureif (`befunde-1115-2224.md`). Angehalten, Stadt nicht gebaut.
+
+## 15.11.2026, 22:50 – Fassung 4 abgenommen bis auf zwei Stellen; Stand A gebaut, Stand B zum Vergleich (Auftrag 2026-11-15-2250)
+Wortlaut: „… diese zwei Stellen sind eigentlich die einzigen Stellen die mir negativ aufgefallen sind. Ansonsten finde ich alles voll in Ordnung. Bitte fixe die zwei Stellen, und speichere die Version der Karte mit diesen Fixes in aktueller Form. Anschließend setze alle 4 Vorschläge von dir so um wie du es grade vorgeschlagen hast und wir vergleichen“. Beide Stellen an der Ursache behoben; Stadt mit Fassung 4 gebaut und als Stand A gesichert; Vorschläge 1–3 als Stand B gebaut (Gasse = öffentlich und durchgehend, so gelesen aus dem Hamburger Vorbild); Vorschlag 4: kein Vorbild gefunden. Einzelheiten und Messung: `befunde-1115-2250.md`.

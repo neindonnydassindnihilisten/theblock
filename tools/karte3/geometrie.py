@@ -18,6 +18,7 @@ from skimage.measure import find_contours, approximate_polygon
 import teilung
 
 F = 2                                   # feines Raster für den Umriss: 0,5 m
+TRIMMEN = False                         # Ausrundungen von der Seite abtrennen (Versuch 15.11., 22:50; aus, siehe befunde-1115-2250.md)
 _SEG_BAND = np.zeros((0, 6)); _SEG_ZUG = np.zeros((0, 6)); _PLP = []
 _L_BAND = _SEG_BAND; _L_ZUG = _SEG_ZUG
 
@@ -147,13 +148,27 @@ def umriss(blk, zone_ok, M):
 
 
 def einspringend(P):
-    out = []
-    for k in range(len(P)):
-        a, b, c = P[k - 1], P[k], P[(k + 1) % len(P)]; u1, u2 = b - a, c - b
-        kreuz = u1[0] * u2[1] - u1[1] * u2[0]; w = math.degrees(math.atan2(kreuz, u1 @ u2))
-        if w < -20: out.append(k)
+    """Einspringende Ecken als Läufe (erster, letzter Index): aufeinanderfolgende Rechtsknicke über 5° gehören zu einer (ausgerundeten) Ecke;
+    sie zählt wie bisher, wenn ein einzelner Knick über 20° hat."""
+    m = len(P); w = []
+    for k in range(m):
+        a, b, c = P[k - 1], P[k], P[(k + 1) % m]; u1, u2 = b - a, c - b
+        w.append(math.degrees(math.atan2(u1[0] * u2[1] - u1[1] * u2[0], u1 @ u2)))
+    out = []; k0 = next((k for k in range(m) if w[k] >= -5), None)
+    if k0 is None: return out
+    j = 0
+    while j < m:
+        k = (k0 + j) % m
+        if w[k] < -5:
+            lauf = [k]
+            while j + 1 < m and w[(k0 + j + 1) % m] < -5: j += 1; lauf.append((k0 + j) % m)
+            if min(w[q] for q in lauf) < -20:
+                # ausgerundete rechte Ecke (zusammen ab 70°; gemessen 15.11.: Ecken 89–90°, gebogene Straßen 49–53°): eine Ecke.
+                # Sonst wie bisher jeder Knick über 20° für sich. Die 70° sind eigene Wahl zwischen diesen Messwerten.
+                if sum(w[q] for q in lauf) <= -70: out.append((lauf[0], lauf[-1]))
+                else: out += [(q, q) for q in lauf if w[q] < -20]
+        j += 1
     return out
-
 
 def rechteckig(Q):
     best = 0
@@ -184,8 +199,8 @@ def zerlege(P, tiefe=0):
             if np.linalg.norm(b - a) >= 6: return a, b
             j = (j + 1) % m
         return P[k], P[(k + 1) % m]
-    for k in r:
-        a1, b1 = lang_zurueck(k); a2, b2 = lang_vor(k)
+    for k1, k2 in r:                                        # Kante vor und nach der ganzen (ausgerundeten) Ecke
+        a1, b1 = lang_zurueck(k1); a2, b2 = lang_vor(k2); k = k1
         l1_, l2_ = np.linalg.norm(b1 - a1), np.linalg.norm(b2 - a2)
         if l1_ < 1e-6 or l2_ < 1e-6: continue
         d1 = (b1 - a1) / l1_; d2 = (b2 - a2) / l2_
@@ -235,6 +250,19 @@ def seiten(E, grad=25.0):
             gruppen.append(akt); akt = []
         akt.append(e)
     if akt: gruppen.append(akt)
+    # Ausrundung einer Ecke (Meldung 15.11., 22:50): viele kleine Knicke summieren sich zu einer Ecke, die Sehne läge dann schräg. Kanten am Anfang
+    # oder Ende einer Seite, die 25° oder mehr von der Sehne des Rests abweichen, werden zur eigenen (kurzen) Seite.
+    fertig = []
+    for g in gruppen:
+        if not g[0]['strasse']: fertig.append(g); continue
+        g = list(g); vorn = []; hinten = []
+        while TRIMMEN and len(g) > 1:
+            if _knick(g[0]['u'], g[-1]['b'] - g[1]['a']) >= grad and g[0]['L'] <= g[-1]['L']: vorn.append(g.pop(0))
+            elif _knick(g[-1]['u'], g[-2]['b'] - g[0]['a']) >= grad: hinten.insert(0, g.pop())
+            elif _knick(g[0]['u'], g[-1]['b'] - g[1]['a']) >= grad: vorn.append(g.pop(0))
+            else: break
+        fertig += [[e] for e in vorn] + [g] + [[e] for e in hinten]
+    gruppen = fertig
     out = []
     for g in gruppen:
         if not g[0]['strasse']: continue
@@ -385,6 +413,9 @@ from scipy.spatial import ConvexHull
 TIEFE_MAX = 35.0            # Vorbild: SB5 (Entscheidung 22:17) – Hamburg, Karolinenviertel: Grundstücke 22–35 m tief
 GANG = 6.0                  # Vorbild: SB13 – Hamburg, Gänge 6–8 m (Antwort F2, 22:24)
 UEBLICH = {30: 135.0, 31: 423.0, 32: 360.0, 33: 436.5, 36: 2664.0, 37: 4338.0, 38: 1377.0}   # übliche Fläche je Nutzung: Median der Karte, gemessen 15.11. im Auftrag 2224
+VARIANTE = 'A'              # 'A': Fassung 4 wie abgenommen (15.11., 22:50). 'B': dazu die vier Vorschläge von 22:42 zum Vergleich (Auftrag 2250):
+                            #      Mindesttiefe 12 m, Hof nur als Rest hinter den Reihen, breiter Rest durch eine öffentliche Gasse geteilt
+TIEFE_MIN = 12.0            # Vorbild: kartenregeln A23 (Häuser 12–16 m tief) – nur Variante B
 AN_STRASSE = 1.0            # Kante gilt als an der Straße bis 1 m vor der Gehwegkante (Umriss höchstens 1 m daneben, gemessen im Auftrag 2041)
 
 
@@ -508,22 +539,37 @@ def teile_stueck4(Q, u_, rng):
           and abs(e['u'] @ u) >= math.cos(math.radians(45))]
     if not TR: TR = [front]
     def bereiche(cap):
-        Rs = []; hinten = []
+        # jede Fläche geht an die nächste tragende Seite; nacheinander vergeben, damit nichts übrig bleibt (drei Seiten mit zyklischer Vorliebe
+        # ließen sonst eine Lücke – Ursache der freien Linie im Hof, Meldung 15.11., 22:50)
+        def halb(e, f):
+            ci, cj = e['n'] @ e['a'], f['n'] @ f['a']; dn = e['n'] - f['n']
+            if np.linalg.norm(dn) > .15: return dn, ci - cj
+            mi, mj = (e['a'] + e['b']) / 2, (f['a'] + f['b']) / 2; nn = mj - mi; return nn, nn @ (mi + mj) / 2
+        Rs = []; hinten = []; offen = [rest]
         for i, e in enumerate(TR):
-            R = rest; ci = e['n'] @ e['a']
+            R = rest                                             # Bereich der Seite wie bisher: näher an e als an jeder anderen tragenden Seite
             for j, f in enumerate(TR):
                 if j == i: continue
-                cj = f['n'] @ f['a']; dn = e['n'] - f['n']
-                if np.linalg.norm(dn) > .15: R = schneide(R, dn, ci - cj)
-                else:
-                    mi, mj = (e['a'] + e['b']) / 2, (f['a'] + f['b']) / 2; d = mj - mi; R = schneide(R, d, d @ (mi + mj) / 2)
+                nn, cc = halb(e, f); R = schneide(R, nn, cc)
                 if len(R) == 0: break
+            weiter = []                                          # was dabei niemandem zufällt (zyklische Vorliebe), geht als Rest weiter
+            for Q in offen:
+                for f in TR[i + 1:]:
+                    nn, cc = halb(e, f); w_ = schneide(Q, -nn, -cc); Q = schneide(Q, nn, cc)
+                    if len(w_): weiter.append(w_)
+                    if len(Q) == 0: break
+                for f in TR[:i]:
+                    if len(Q) == 0: break
+                    nn, cc = halb(e, f); x_ = schneide(Q, -nn, -cc); Q = schneide(Q, nn, cc)
+                    if len(x_) and abs(flaeche(x_)) > .5: hinten.append(x_)
+            offen = weiter
             if cap is not None and len(R):
                 for k in ([k for k in e.get('kette', []) if k['L'] >= 2] or [e]):       # höchstens cap hinter jedem Stück der Straßenseite
                     c = k['n'] @ k['a']; h_ = schneide(R, -k['n'], -(c + cap)); R = schneide(R, k['n'], c + cap)
                     if len(h_): hinten.append(h_)
                     if len(R) == 0: break
             Rs.append(R)
+        hinten += [q for q in offen if abs(flaeche(q)) > .5]
         return Rs, hinten
     cap = TIEFE_MAX if u_['code'] in teilung.BLOCKRAND else None
     Rs, hinten = bereiche(cap)
@@ -539,43 +585,108 @@ def teile_stueck4(Q, u_, rng):
     return teile_, reste
 
 
-def aufraeumen4(P, teile_, reste, u_):
+def _zug_plus(U):
+    """Gassen der Variante B zählen als Straße (Zugang, Front): ihre Achsen an die Straßenstücke hängen."""
+    global _L_ZUG
+    ach = [g['achse'] for g in U if g.get('art') == 'gasse']
+    if ach: _L_ZUG = np.vstack([_L_ZUG.reshape(-1, 6), np.array(ach, float)])
+
+
+def aufraeumen4(P, teile_, reste, u_, rng=None):
     """Reste: groß (ab zwei üblichen Grundstücken) = Hof-Grundstück, sonst an den Nachbarn. Keile, Grundstücke mit Front unter min oder
-    Fläche unter min × 8 m² gehen an den Nachbarn mit der längsten gemeinsamen Grenze. Hof ohne Straße bekommt einen Gang (6 m)."""
-    # Vorbild: SB5 (Keile nur an spitzer Blockecke; Rest groß = Hof, Hamburg Neustadt), SB6 (Front mindestens min), SB13 (Gang)
+    Fläche unter min × 8 m² gehen an den Nachbarn mit der längsten gemeinsamen Grenze. Hof ohne Straße bekommt einen Gang (6 m).
+    Variante B: ein Rest, der quer mindestens 2 × 12 m + 6 m misst, wird der Länge nach durch eine öffentliche Gasse (6 m, von Straße zu Straße)
+    geteilt, beidseits mit Reihen an der Gasse; Grundstücke unter 12 m mittlerer Tiefe gehen an den Nachbarn; spitze Zipfel gehören nicht zum Hof."""
+    # Vorbild: SB5 (Keile nur an spitzer Blockecke; Rest groß = Hof, Hamburg Neustadt), SB6 (Front mindestens min), SB13 (Gang; Hamburg: Gänge 6–8 m, durchgehend)
     bhull = _ecken(P); U = [dict(t) for t in teile_] + [dict(polys=[r], seite=None, art='rest') for r in reste if len(r) >= 3 and abs(flaeche(r)) > 1]
-    for g in U: g['polys'] = [t for t in (sauber(t) for t in g['polys']) if len(t) >= 3 and abs(flaeche(t)) > .5]
+    def putz(polys): return [t for t in (sauber(t) for t in polys) if len(t) >= 3 and abs(flaeche(t)) > .5]
+    for g in U: g['polys'] = putz(g['polys'])
     U = [g for g in U if g['polys']]
     def frisch(g):
         g['E'] = _kanten_arr(g['polys']); g['fl'] = sum(abs(flaeche(t)) for t in g['polys']); g['front'] = front_laenge(g['polys'])
         pts = np.vstack(g['polys']); g['box'] = (*pts.min(0), *pts.max(0))
     for g in U: frisch(g)
     def nah(g, h): return not (g['box'][2] < h['box'][0] - .5 or h['box'][2] < g['box'][0] - .5 or g['box'][3] < h['box'][1] - .5 or h['box'][3] < g['box'][1] - .5)
-    # Reste, die aneinander liegen, zu einem zusammenfassen; groß = Hof
-    R_ = [g for g in U if g['art'] == 'rest']; ch = True
-    while ch:
-        ch = False
-        for i, g in enumerate(R_):
-            for h in R_[i + 1:]:
-                if nah(g, h) and geteilt(g['E'], h['E']) >= 1.0:
-                    g['polys'] += h['polys']; frisch(g); R_[:] = [x for x in R_ if x is not h]; U[:] = [x for x in U if x is not h]; ch = True; break
-            if ch: break
-    for g in R_:
-        if g['fl'] >= 2 * UEBLICH.get(u_['code'], 1e9): g['art'] = 'hof'
+    def raus(h): U[:] = [x for x in U if x is not h]
+    def reste_fassen():                                      # Reste, die aneinander liegen, zu einem zusammenfassen
+        ch = True
+        while ch:
+            ch = False; R_ = [g for g in U if g['art'] == 'rest' and not g.get('nicht_hof')]
+            for i, g in enumerate(R_):
+                for h in R_[i + 1:]:
+                    if nah(g, h) and geteilt(g['E'], h['E']) >= 1.0: g['polys'] += h['polys']; frisch(g); raus(h); ch = True; break
+                if ch: break
+        return [g for g in U if g['art'] == 'rest' and not g.get('nicht_hof')]
+    gross = 2 * UEBLICH.get(u_['code'], 1e9)
+    if VARIANTE == 'B' and u_['code'] in teilung.BLOCKRAND and rng is not None:
+        for g in reste_fassen():
+            if g['fl'] < gross: continue
+            pts = np.vstack(g['polys']); best = None
+            for t in g['polys']:
+                for k in range(len(t)):
+                    d = t[(k + 1) % len(t)] - t[k]; L = np.linalg.norm(d)
+                    if L < 3: continue
+                    d = d / L; q = np.array([-d[1], d[0]]); a, b = np.ptp(pts @ d), np.ptp(pts @ q)
+                    if best is None or a * b < best[0]: best = (a * b, d, q, a, b) if a >= b else (a * b, q, d, b, a)
+            if best is None or best[4] < 2 * TIEFE_MIN + GANG: continue          # zu schmal für Gasse und zwei Reihen: bleibt Hof
+            _, ul, v, la, br = best; m = (pts @ v).min() + br / 2; h2 = GANG / 2
+            mitte = []; seiten_ = {-1: [], 1: []}
+            for h in list(U):
+                if h['art'] in ('ganz', 'gasse'): continue
+                li = putz([schneide(t, v, m - h2) for t in h['polys']]); re_ = putz([schneide(t, -v, -(m + h2)) for t in h['polys']])
+                mi = putz([schneide(schneide(t, -v, -(m - h2)), v, m + h2) for t in h['polys']])
+                if not mi: continue
+                mitte += mi
+                if h is g: seiten_[-1] = li; seiten_[1] = re_; raus(h); continue
+                teile2 = [x for x in (li, re_) if x]
+                if not teile2: raus(h); continue
+                h['polys'] = teile2[0]; frisch(h)
+                if len(teile2) > 1: n2 = dict(h); n2['polys'] = teile2[1]; frisch(n2); U.append(n2)
+            if not mitte: continue
+            mp = np.vstack(mitte); p0 = v * m + ul * (mp @ ul).min(); p1 = v * m + ul * (mp @ ul).max()
+            gs = dict(polys=mitte, seite=None, art='gasse', achse=[p0[0], p0[1], p1[0], p1[1], h2, h2]); U.append(gs); _zug_plus([gs]); frisch(gs)
+            for sg, polys in seiten_.items():                 # Reihen an der Gasse, höchstens 35 m tief; was dahinter liegt, ist wieder Rest
+                if not polys: continue
+                n = v * sg; us = np.array([n[1], -n[0]]); c = n @ (v * (m + sg * h2)); vorn = []
+                for t in polys:
+                    hin = schneide(t, -n, -(c + TIEFE_MAX)); t = schneide(t, n, c + TIEFE_MAX)
+                    if len(hin) >= 3: U.append(dict(polys=[hin], seite=None, art='rest')); frisch(U[-1])
+                    if len(t) >= 3: vorn.append(t)
+                if not vorn: continue
+                sp = np.vstack(vorn) @ us; q0 = v * (m + sg * h2); se = dict(a=q0 + us * sp.min(), b=q0 + us * sp.max(), L=float(np.ptp(sp)), u=us, n=n, strasse=True, kette=[])
+                rest_ = vorn
+                for sx in list(np.cumsum(teilung.breiten(float(np.ptp(sp)), u_, rng))[:-1]) + [None]:
+                    if sx is None: stueck, rest_ = rest_, []
+                    else:
+                        cc = sp.min() + sx; stueck = putz([schneide(t, us, cc) for t in rest_]); rest_ = putz([schneide(t, -us, -cc) for t in rest_])
+                    if stueck: U.append(dict(polys=stueck, seite=se, art='reihe')); frisch(U[-1])
+        for g in U:
+            if g['art'] in ('reihe', 'kopf'): frisch(g)          # Front neu: die Gasse zählt jetzt als Straße
+    for g in reste_fassen():
+        if g['fl'] >= gross:
+            g['art'] = 'hof'
+            if VARIANTE == 'B':                                  # spitze Zipfel gehören nicht zum Hof: an die Nachbarn
+                for t in [t for t in g['polys'] if abs(flaeche(t)) < UEBLICH[u_['code']] and keil([t], bhull)]:
+                    if len(g['polys']) > 1:
+                        g['polys'] = [x for x in g['polys'] if x is not t]; U.append(dict(polys=[t], seite=None, art='rest', nicht_hof=True)); frisch(U[-1])
+                frisch(g)
+    def flach(g):
+        if VARIANTE != 'B' or g.get('seite') is None: return False
+        return g['fl'] / max(float(np.ptp(np.vstack(g['polys']) @ g['seite']['u'])), 1.0) < TIEFE_MIN
     def schlecht(g):
         if g['art'] == 'rest': return True
         if g['art'] not in ('reihe', 'kopf'): return False
-        return g['fl'] < u_['min'] * 8 or g['front'] < u_['min'] - .5 or (not g.get('zusammen') and keil(g['polys'], bhull))
+        return g['fl'] < u_['min'] * 8 or g['front'] < u_['min'] - .5 or (not g.get('zusammen') and keil(g['polys'], bhull)) or flach(g)
     for _ in range(400):
         B = sorted([g for g in U if schlecht(g) and not g.get('fest')], key=lambda g: g['fl'])
         if not B: break
         g = B[0]; best = None
         for h in U:
-            if h is g or not nah(g, h): continue
+            if h is g or h['art'] == 'gasse' or not nah(g, h) or (g.get('nicht_hof') and h['art'] == 'hof'): continue
             l = geteilt(g['E'], h['E'])
             if l > .5 and (best is None or (h['art'] != 'rest', l) > best[0]): best = ((h['art'] != 'rest', l), h)
         if best is None: g['fest'] = True; continue          # kein Nachbar: bleibt stehen, die Messung zählt es
-        h = best[1]; h['polys'] += g['polys']; h['zusammen'] = True; frisch(h); U[:] = [x for x in U if x is not g]
+        h = best[1]; h['polys'] += g['polys']; h['zusammen'] = True; frisch(h); raus(g)
     # Gang für Höfe ohne Straße
     for g in [g for g in U if g['art'] == 'hof' and g['front'] < GANG - .5]:
         kand = sorted([h for h in U if h['art'] in ('reihe', 'kopf') and len(h['polys']) == 1 and h['seite'] is not None and nah(g, h)
@@ -587,7 +698,8 @@ def aufraeumen4(P, teile_, reste, u_):
                     h['polys'] = [re_]; frisch(h); g['polys'].append(st); g['gang'] = True; frisch(g); ok = True; break
             if ok: break
     for g in U:
-        for k in ('E', 'box', 'fest'): g.pop(k, None)
+        for k in ('E', 'box', 'fest', 'nicht_hof'): g.pop(k, None)
+        if g['art'] == 'rest': g['art'] = 'reihe'               # Rest ohne Nachbarn bleibt als eigenes Grundstück stehen; die Messung zählt es
     return U
 
 
@@ -599,7 +711,7 @@ def teile_block4(blk, zone_ok, u_, M, seed):
     rng = np.random.default_rng(seed % (2 ** 32)); teile_ = []; reste = []
     for Q in zerlege(P):
         if len(Q) >= 3: t_, r_ = teile_stueck4(Q, u_, rng); teile_ += t_; reste += r_
-    U = aufraeumen4(P, teile_, reste, u_)
+    U = aufraeumen4(P, teile_, reste, u_, rng)
     return P, U if U else [dict(polys=[P], seite=None, art='ganz', fl=abs(flaeche(P)), front=front_laenge([P]))]
 
 
@@ -619,24 +731,35 @@ def linien4(P, U, tol=.15):
                 for c, d in iv + [(L, L)]:
                     if c - pos > .3: out.append([*(a + u * pos), *(a + u * c)])
                     pos = max(pos, d)
-    return [[float(v) for v in l] for l in out]
+    fertig = []                                              # jede gemeinsame Kante einmal: Linie, die ganz auf einer gleich langen oder längeren liegt, entfällt
+    A = np.array(out, float).reshape(-1, 4); Ls = np.hypot(A[:, 2] - A[:, 0], A[:, 3] - A[:, 1]) if len(A) else np.zeros(0)
+    for i in range(len(A)):
+        a = A[i, :2]; u = (A[i, 2:] - a) / Ls[i]; n = np.array([-u[1], u[0]])
+        m = (np.abs((A[:, :2] - a) @ n) < tol) & (np.abs((A[:, 2:] - a) @ n) < tol) & ((Ls > Ls[i] + 1e-6) | ((np.abs(Ls - Ls[i]) <= 1e-6) & (np.arange(len(A)) < i)))
+        if m.any():
+            s0 = np.minimum((A[m, :2] - a) @ u, (A[m, 2:] - a) @ u); s1 = np.maximum((A[m, :2] - a) @ u, (A[m, 2:] - a) @ u)
+            if ((s0 <= tol) & (s1 >= Ls[i] - tol)).any(): continue
+        fertig.append([float(x) for x in A[i]])
+    return fertig
 
 
 def messen4(P, U, u_):
     """Prüfungen der Fassung 4 je Block (Bauzettel, Abschnitt Messen)."""
     polys = [t for g in U for t in g['polys']]
-    x0, y0 = P.min(0) - 1; x1, y1 = P.max(0) + 1; _lokal(x0, y0, x1, y1)
+    x0, y0 = P.min(0) - 1; x1, y1 = P.max(0) + 1; _lokal(x0, y0, x1, y1); _zug_plus(U)
     xs = np.arange(x0, x1, .5) + .25; ys = np.arange(y0, y1, .5) + .25; X, Y = np.meshgrid(xs, ys); pts = np.c_[X.ravel(), Y.ravel()]
     im = Path(P).contains_points(pts); zahl = np.zeros(len(pts), int)
     for t in polys: zahl += Path(t).contains_points(pts)
-    m = dict(luecke=float((im & (zahl == 0)).sum()) * .25, doppelt=float((zahl > 1).sum()) * .25, flaeche=abs(flaeche(P)), grundstuecke=len(U),
+    m = dict(flach=0, hof_keil=0, hof_max=0.0, gassen=sum(g['art'] == 'gasse' for g in U), luecke=float((im & (zahl == 0)).sum()) * .25, doppelt=float((zahl > 1).sum()) * .25, flaeche=abs(flaeche(P)), grundstuecke=len(U),
              hoefe=sum(g['art'] == 'hof' for g in U), gaenge=sum(bool(g.get('gang')) for g in U), streifen=0, ohne_strasse=0, tief=0, gross=0, keile=0, breit=0, quer=0, quer_ok=0)
     bhull = _ecken(P); blockrand = u_['code'] in teilung.BLOCKRAND; SEG = _L_ZUG; PE4 = _kanten_arr([P])
     for g in U:
-        if g['art'] == 'ganz': continue
+        if g['art'] in ('ganz', 'gasse'): continue
         alle = np.vstack(g['polys']); fl = sum(abs(flaeche(t)) for t in g['polys'])
         if front_laenge(g['polys']) < 3: m['ohne_strasse'] += 1
-        if g['art'] == 'hof': continue
+        if g['art'] == 'hof':                                    # Höfe: Größe und spitze Zipfel mitzählen (zweiter Prüfer 22:40, Befund 4.3)
+            m['hof_max'] = max(m['hof_max'], fl); m['hof_keil'] += sum(keil([t], bhull) for t in g['polys'] if abs(flaeche(t)) > 20); continue
+        if g.get('seite') is not None and fl / max(float(np.ptp(alle @ g['seite']['u'])), 1.0) < TIEFE_MIN: m['flach'] += 1
         best = None
         for t in g['polys']:
             for k in range(len(t)):

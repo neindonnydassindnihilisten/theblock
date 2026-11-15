@@ -66,18 +66,18 @@ def block_an(x, y):
     j, i = int(y / M), int(x / M); w_ = BLK[max(j - 8, 0):j + 9, max(i - 8, 0):i + 9]
     return int(np.bincount(w_[w_ > 0]).argmax())
 def beide(L_):
+    """Stand A (Fassung 4 mit den zwei Fixes von 22:50) und Stand B (dazu die vier Vorschläge) für denselben Block."""
     blk = BLK == L_; nu = int(np.bincount(NU[blk]).argmax()); u_ = NUT[nu]
     jj, ii = np.nonzero(blk); seed = int(abs(ii.mean() * M * 7.0 + jj.mean() * M * 13.0))
-    P, tl = GEO.teile_block(blk, ZONE_OK, u_, M, seed)
-    U3 = [dict(polys=[t], seite=s_, art='ganz' if u_['teilung'] == 'ganz' else 'reihe') for t, s_ in tl]
-    P4, U4 = GEO.teile_block4(blk, ZONE_OK, u_, M, seed)
-    return P, u_, U3, U4
-SP = (('luecke', 'Lücke m²'), ('doppelt', 'doppelt m²'), ('streifen', 'Streifen'), ('ohne_strasse', 'ohne Straße'), ('tief', 'tiefer 35 m'), ('gross', 'zu groß'), ('keile', 'Keile'), ('breit', 'breiter max'))
+    GEO.VARIANTE = 'A'; P, UA = GEO.teile_block4(blk, ZONE_OK, u_, M, seed)
+    GEO.VARIANTE = 'B'; P, UB = GEO.teile_block4(blk, ZONE_OK, u_, M, seed); GEO.VARIANTE = 'A'
+    return P, u_, UA, UB
+SP = (('luecke', 'Lücke m²'), ('doppelt', 'doppelt m²'), ('streifen', 'Streifen'), ('ohne_strasse', 'ohne Straße'), ('tief', 'tiefer 35 m'), ('gross', 'zu groß'), ('keile', 'Keile'), ('breit', 'breiter max'), ('flach', 'flacher 12 m'), ('hof_keil', 'Hof-Zipfel'))
 def zeile(m): return ' · '.join('%s %g' % (t, round(m[k], 1)) for k, t in SP) + ' · rechtwinklig %d/%d' % (m['quer_ok'], m['quer'])
 
 if '--gegenprobe' in sys.argv:
     # absichtlich falsche Fälle an einem echten Block: jede Prüfung muss ihren Fall finden (F41)
-    P, u_, U3, U4 = beide(block_an(1496, 1004)); c = P.mean(0); ok = True
+    P, u_, U3, U4 = beide(block_an(1496, 1004)); U4 = U3; c = P.mean(0); ok = True
     def fall(name, U, schluessel):
         global ok
         m = GEO.messen4(P, U, u_); gut = all(m[k] > 0 for k in schluessel); ok &= gut
@@ -97,17 +97,17 @@ if '--gegenprobe' in sys.argv:
     gut = m['quer'] > 0 and m['quer_ok'] < m['quer']; ok &= gut; print('Gegenprobe %-38s erwartet nicht rechtwinklig: %s (%d von %d rechtwinklig)' % ('Seitengrenze 30° schräg zur Straße', 'ok' if gut else 'NICHT ERKANNT', m['quer_ok'], m['quer']))
     sys.exit(0 if ok else 1)
 
-ERG = []; SUM3 = dict.fromkeys([k for k, _ in SP] + ['quer', 'quer_ok', 'grundstuecke', 'hoefe', 'gaenge'], 0); SUM4 = dict(SUM3)
+ERG = []; SUM3 = dict.fromkeys([k for k, _ in SP] + ['quer', 'quer_ok', 'grundstuecke', 'hoefe', 'gaenge', 'gassen'], 0); SUM4 = dict(SUM3)
 for name, x, y in STELLEN:
     L_ = block_an(x, y); P, u_, U3, U4 = beide(L_); m3 = GEO.messen4(P, U3, u_); m4 = GEO.messen4(P, U4, u_); ERG.append((name, L_, P, u_, U3, U4, m3, m4))
     for k in SUM3: SUM3[k] += m3[k]; SUM4[k] += m4[k]
     print('%s · Block %d · %s (%.0f m²)' % (name, L_, u_['n'], m4['flaeche']))
-    print('   vorher  %3d Grundstücke · %s' % (len(U3), zeile(m3)))
-    print('   Probe   %3d Grundstücke (%d Hof, %d Gang) · %s' % (len(U4), m4['hoefe'], m4['gaenge'], zeile(m4)))
-print('SUMME vorher  %d Grundstücke · %s' % (SUM3['grundstuecke'], zeile(SUM3)))
-print('SUMME Probe   %d Grundstücke (%d Hof, %d Gang) · %s' % (SUM4['grundstuecke'], SUM4['hoefe'], SUM4['gaenge'], zeile(SUM4)))
+    print('   Stand A %3d Grundstücke (%d Hof bis %.0f m², %d Gang) · %s' % (len(U3), m3['hoefe'], m3['hof_max'], m3['gaenge'], zeile(m3)))
+    print('   Stand B %3d Grundstücke (%d Hof bis %.0f m², %d Gang, %d Gasse) · %s' % (len(U4) - m4['gassen'], m4['hoefe'], m4['hof_max'], m4['gaenge'], m4['gassen'], zeile(m4)))
+print('SUMME Stand A  %d Grundstücke (%d Hof, %d Gang) · %s' % (SUM3['grundstuecke'], SUM3['hoefe'], SUM3['gaenge'], zeile(SUM3)))
+print('SUMME Stand B  %d Grundstücke (%d Hof, %d Gang, %d Gasse) · %s' % (SUM4['grundstuecke'] - SUM4['gassen'], SUM4['hoefe'], SUM4['gaenge'], SUM4['gassen'], zeile(SUM4)))
 ok = all(m4['luecke'] <= .005 * m4['flaeche'] and m4['doppelt'] <= .005 * m4['flaeche'] and not any(m4[k] for k in ('streifen', 'ohne_strasse', 'tief', 'gross', 'keile')) for *_, m4 in ERG) and SUM4['quer_ok'] >= .95 * max(SUM4['quer'], 1)
-print('Messung der Probe: %s' % ('ERFÜLLT (lückenlos, keine Überlappung, keine Streifen, alle an der Straße, keines tiefer als 35 m oder zu groß, keine Keile, ≥ 95 % rechtwinklig)' if ok else 'NICHT ERFÜLLT'))
+print('Messung Stand B: %s' % ('ERFÜLLT (lückenlos, keine Überlappung, keine Streifen, alle an der Straße, keines tiefer als 35 m oder zu groß, keine Keile, ≥ 95 % rechtwinklig)' if ok else 'NICHT ERFÜLLT'))
 if '--nur-messen' in sys.argv: sys.exit(0 if ok else 1)
 
 # ---------- Bild ----------
@@ -130,18 +130,18 @@ def zeichne(im, o, linien, farbe=(40, 30, 20), breite=2):
 tafeln = []
 for name, L_, P, u_, U3, U4, m3, m4 in ERG:
     links, o = grund(P); rechts = links.copy()
-    zeichne(links, o, GEO.linien4(P, U3))
-    d = ImageDraw.Draw(rechts)
-    for g in U4:
-        if g['art'] == 'hof':
-            for t in g['polys']: d.polygon([((q[0] - o[0]) * S, (q[1] - o[1]) * S) for q in t], fill=(196, 178, 140))
-    zeichne(rechts, o, GEO.linien4(P, U4))
-    w, h = links.size; w2 = max(2 * w + 12, 620); tafel = Image.new('RGB', (w2, h + 64), 'white'); tafel.paste(links, (0, 64)); tafel.paste(rechts, (w + 12, 64))
-    d = ImageDraw.Draw(tafel); d.text((4, 2), name + ' · ' + u_['n'], fill=(0, 0, 0), font=FONT)
-    d.text((4, 22), 'heute: %d Grundstücke' % len(U3), fill=(90, 90, 90), font=FONT)
-    d.text((4, 42), 'heute: tiefer 35 m %d · zu groß %d · Keile %d' % (m3['tief'], m3['gross'], m3['keile']), fill=(150, 60, 40), font=FONT)
-    d.text((w + 16, 22), 'Probe: %d Grundstücke, davon %d Hof (dunkler)' % (len(U4), m4['hoefe']), fill=(90, 90, 90), font=FONT)
-    d.text((w + 16, 42), 'tiefer 35 m %d · zu groß %d · Keile %d' % (m4['tief'], m4['gross'], m4['keile']), fill=(150, 60, 40), font=FONT)
+    for im_, U_ in ((links, U3), (rechts, U4)):
+        d = ImageDraw.Draw(im_)
+        for g in U_:
+            if g['art'] in ('hof', 'gasse'):
+                for t in g['polys']: d.polygon([((q[0] - o[0]) * S, (q[1] - o[1]) * S) for q in t], fill=(196, 178, 140) if g['art'] == 'hof' else (204, 198, 186))
+        zeichne(im_, o, GEO.linien4(P, [g for g in U_ if g['art'] != 'gasse']))
+    w, h = links.size; w2 = max(2 * w + 12, 760); tafel = Image.new('RGB', (w2, h + 64), 'white'); tafel.paste(links, (0, 64)); tafel.paste(rechts, (max(w + 12, 380), 64))
+    d = ImageDraw.Draw(tafel); d.text((4, 2), name + ' · ' + u_['n'], fill=(0, 0, 0), font=FONT); xr = max(w + 16, 384)
+    d.text((4, 22), 'Stand A: %d Grundstücke, %d Hof' % (len(U3), m3['hoefe']), fill=(90, 90, 90), font=FONT)
+    d.text((4, 42), 'zu groß %d · Keile %d · flacher 12 m %d' % (m3['gross'], m3['keile'], m3['flach']), fill=(150, 60, 40), font=FONT)
+    d.text((xr, 22), 'Stand B: %d Grundstücke, %d Hof, %d Gasse' % (len(U4) - m4['gassen'], m4['hoefe'], m4['gassen']), fill=(90, 90, 90), font=FONT)
+    d.text((xr, 42), 'zu groß %d · Keile %d · flacher 12 m %d' % (m4['gross'], m4['keile'], m4['flach']), fill=(150, 60, 40), font=FONT)
     tafeln.append(tafel)
 vb = Image.open(os.path.join(ROOT, 'art/vorbilder/messung-hamburg-1115/grundkarte-block-turnerstr-5m.png')).convert('RGB')
 vb.thumbnail((900, 600)); kopf = Image.new('RGB', (vb.width, vb.height + 24), 'white'); kopf.paste(vb, (0, 24))
@@ -153,4 +153,4 @@ for z in zeilen_:
     xx = 0
     for t in z: bild.paste(t, (xx, yy)); xx += t.width + 20
     yy += max(t.height for t in z) + 20
-_ziel = os.environ.get('PROBE_BILD', os.path.join(ROOT, 'art/karte3/probe-geometrie-f4.png')); bild.save(_ziel); print('→', _ziel, bild.size)
+_ziel = os.environ.get('PROBE_BILD', os.path.join(ROOT, 'art/karte3/probe-geometrie-ab.png')); bild.save(_ziel); print('→', _ziel, bild.size)

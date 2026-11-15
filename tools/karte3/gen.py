@@ -348,7 +348,7 @@ NU, GRD, GRUNDSTUECKE, FL_INFO, FL_GEO = FL.plan(T, VI, L, STR + NEBEN, [flaeche
 NETZ_INFO['flaechen'] = FL_INFO
 GRENZEN = FL.grenzen(GRD, FL_GEO, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
 print('Flächenplan: %d Grundstücke in %d Blöcken; %d Stücke umgehängt, %d kleine zusammengelegt' % (FL_INFO['grundstuecke'], FL_INFO['bloecke'], FL_INFO['stuecke_umgehaengt'], FL_INFO['klein_zusammengelegt']))
-_gi = FL_INFO['geometrie']; print('Teilung als Geometrie: %d Blöcke · Lücke %.1f m² · doppelt %.1f m² · Streifen %d · ohne Straße %d · Grundstücke ohne Feld %d · Blöcke ohne Umriss %d · Stellen über der Grenze %d' % (_gi['bloecke'], _gi['luecke_m2'], _gi['doppelt_m2'], _gi['streifen'], _gi['ohne_strasse'], _gi['ohne_felder'], _gi['ohne_umriss'], len(_gi['stellen'])))
+_gi = FL_INFO['geometrie']; print('Teilung Fassung 4, Stand %s: %d Blöcke · Lücke %.1f m² · doppelt %.1f m² · Streifen %d · ohne Straße %d · tiefer 35 m %d · zu groß %d · Keile %d · breiter max %d · flacher 12 m %d · Höfe %d (größter %.0f m², Zipfel %d) · Gänge %d · Gassen %d · rechtwinklig %d/%d · Stellen über der Grenze %d' % (_gi['variante'], _gi['bloecke'], _gi['luecke_m2'], _gi['doppelt_m2'], _gi.get('streifen', 0), _gi.get('ohne_strasse', 0), _gi.get('tief', 0), _gi.get('gross', 0), _gi.get('keile', 0), _gi.get('breit', 0), _gi.get('flach', 0), _gi.get('hoefe', 0), _gi.get('hof_max', 0), _gi.get('hof_keil', 0), _gi.get('gaenge', 0), _gi.get('gassen', 0), _gi.get('quer_ok', 0), _gi.get('quer', 0), len(_gi['stellen'])))
 
 NEU = set()                                                # Auftrag 2105 (15.11.): neu zum Testen sind die neun gemeldeten Blöcke (Meldung 20:07), die Befunde der Messung und je Nutzung ein Grundstück
 # Flächenplan: je Nutzung ein Grundstück zum Ansehen – Breite nahe dem Ziel, nahe der Mitte aller Grundstücke dieser Nutzung; Sprung auf ein Feld des Grundstücks
@@ -378,12 +378,16 @@ for _k, (_x, _y) in enumerate([(868, 362), (1496, 1004), (1121, 1010), (1013, 10
     SOLL[_n] = ('Gemeldeter Block, jetzt geteilt wie in der Probe: Grundstücke von der Gehwegkante bis zur geraden Rückgrenze, Seitengrenzen gerade und rechtwinklig zur eigenen Straße, Eckgrundstücke an den Blockenden, alle Linien treffen sich.', 'Häuser (Lieferung B)')
 _n = 'Test: Meldung 21:29 – Weg in Platte West ohne gestückelte Linien'; TEST.append((_n, 874.0, 362.0, 0, -1, 0)); NEU.add(_n)
 SOLL[_n] = ('Gemeldete Stelle: längs der schmalen Wege keine schwarzen Linienstücke mehr; die Grenze ist die Gehwegkante. Grenzen zwischen Blöcken nur, wo sie sich direkt berühren (F16: 54 → 21 Linien in der Stadt).', '–')
-for _k, _st in enumerate(FL_INFO['geometrie']['stellen']):
+for _k, (_x, _y, _t) in enumerate([(1660, 779, 'Bild 1 – Ecke an der runden Straße (gemeldet 22:50, behoben)'), (381, 846, 'Bild 2 – große Grundstücke'), (465, 779, 'Bild 3 – Dreiecke'), (728, 928, 'Bild 4 – Hof ohne freie Linie (gemeldet 22:50, behoben)')]):
+    _n = 'Test: Meldung 22:12 %s' % _t; TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n)
+    SOLL[_n] = ('Teilung Fassung 4: Grundstücke höchstens 35 m tief, großer Rest in der Blockmitte ist ein Hof-Grundstück, Keile gehören zum Nachbarn.', 'Häuser (Lieferung B)')
+for _k, _st in enumerate(FL_INFO['geometrie']['stellen'][:12]):
     _was = ', '.join(t for t, c in (('%d Streifen' % _st['streifen'], _st['streifen']), ('Überlappung %.0f m²' % _st['doppelt'], _st['doppelt'] > .005 * _st['flaeche']),
-                                       ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse'])) if c)
+                                       ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse']),
+                                       ('%d tiefer als 35 m' % _st['tief'], _st['tief']), ('%d Keile' % _st['keile'], _st['keile'])) if c)
     _n = 'Test: Teilung – Befund %d (%s)' % (_k + 1, _was)
     TEST.append((_n, _st['x'], _st['y'], 0, -1, 0)); NEU.add(_n)
-    SOLL[_n] = ('BEFUND, noch offen: die Messung der Teilung meldet hier %s (Grenzen: Lücke und Überlappung je 0,5 %% der Blockfläche, keine Streifen, jedes Grundstück an der Straße). Nicht behoben – Entscheidung beim Projektinhaber.' % _was, 'Behebung nach Okay')
+    SOLL[_n] = ('BEFUND, noch offen: die Messung der Teilung meldet hier %s. Nicht behoben – Entscheidung beim Projektinhaber.' % _was, 'Behebung nach Okay')
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
     _st = SOLL.get(n, (_ALT, _F4 + '; ' + _F5))
