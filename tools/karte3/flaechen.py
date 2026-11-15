@@ -9,7 +9,7 @@
 #   - „ganz“: der ganze Block ist ein Grundstück (Platte: Wohnhof; Sonderflächen).
 #   - Aufräumen: abgetrennte Stücke und Grundstücke unter der Mindestfläche gehen an den Nachbarn mit der längsten gemeinsamen Grenze.
 # Bauland ist T == 8 ohne Plätze (Markt, Platz der Korbfreunde liegen auch als 8 in den Feldern).
-import math
+import math, collections
 import numpy as np
 from scipy import ndimage as ndi
 
@@ -44,8 +44,9 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     NU = np.zeros(T.shape, np.uint8); G = np.zeros(T.shape, np.int32); GS = []; nid = [0]
     vnamen = [v['n'] for v in L['viertel']]
     # Kanten, an denen Grundstücke liegen: alle Straßen außer Schnellstraße (kein Zugang, S2); dazu die Kanten der Plätze (Häuser am Markt)
-    kanten = [dict(n=s['n'], kl=s['kl'], p=s['p']) for s in strassen if s['kl'] != 'schnell' and len(s['p']) >= 2]
-    for pl in L.get('plaetze', []): kanten.append(dict(n=pl['n'], kl='platz', p=list(pl['p']) + [pl['p'][0]]))
+    kanten = [dict(n=s['n'], kl=s['kl'], p=s['p'], w=s['w'], sw=s['sw']) for s in strassen if s['kl'] != 'schnell' and len(s['p']) >= 2]
+    for pl in L.get('plaetze', []): kanten.append(dict(n=pl['n'], kl='platz', p=list(pl['p']) + [pl['p'][0]], w=0.0, sw=0.0))
+    BAND = [dict(p=s['p'], r=s['w'] / 2 + s['sw']) for s in strassen if len(s['p']) >= 2]      # sichtbare Straßenbänder (auch Schnellstraße) – Grenzlinien enden davor
     seg_a = []; seg_b = []; seg_k = []; seg_s0 = []
     for k, s in enumerate(kanten):
         a, b = _segs_von(s['p']); l = np.linalg.norm(b - a, axis=1); s0 = np.concatenate([[0], np.cumsum(l)[:-1]])
@@ -66,8 +67,11 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     for b_ in L.get('nutzungsbereiche', []):
         BER.append((b_, Path(b_['p']).contains_points(np.c_[X.ravel(), Y.ravel()]).reshape(T.shape)))
 
-    def neues(code, viertel, cells, **kw):
+    GRUPPEN = []                                            # je Straßenseite eines Blocks: Kante, Seite, Anfang, Breite, Zahl der Grundstücke (für die Grenzlinien)
+    def neues(code, viertel, cells, gruppe=None, **kw):
         nid[0] += 1; i_ = nid[0]; G[cells] = i_                  # cells: Maske oder (Zeilen, Spalten)
+        if gruppe is None: GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=-1)); gruppe = len(GRUPPEN)
+        kw['gruppe'] = gruppe
         GS.append(dict(id=i_, nutzung=code, viertel=viertel, **kw)); return i_
 
     # 1. Sonderflächen: je ein Grundstück
@@ -109,10 +113,11 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
                 elif Lf < u['min']: n = 1
                 else: n = max(lo, 1)
                 br = Lf / n; idx = np.minimum(((sg - smin + M / 2) / br).astype(int), n - 1)
+                GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=key[0], seite=key[1], s0=float(smin - M / 2), br=float(br), n=n)); gr_ = len(GRUPPEN)
                 for q in range(n):
                     m_ = idx == q
                     if not m_.any(): continue
-                    neues(code, vn, (jj[g][m_], ii[g][m_]), strasse=kanten[key[0]]['n'], front=round(br, 1), tiefe=round(float(tief[g][m_].max()), 1))
+                    neues(code, vn, (jj[g][m_], ii[g][m_]), gruppe=gr_, strasse=kanten[key[0]]['n'], front=round(br, 1), tiefe=round(float(tief[g][m_].max()), 1))
     # 3. Aufräumen: abgetrennte Stücke und zu kleine Grundstücke an den Nachbarn mit der längsten gemeinsamen Grenze (gleiche Nutzung, gleiches Viertel)
     GSd = {g['id']: g for g in GS}
     def nachbar(maske, eigen):
@@ -197,39 +202,99 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     for g in GS: code_von[g['id']] = g['nutzung']
     NU = code_von[G]
     info.update(grundstuecke=len(GS), stuecke_umgehaengt=stuecke, klein_zusammengelegt=klein_n, ohne_zugang_zusammengelegt=ohne_zug, streifen_zusammengelegt=streifen)
-    return NU, G, GS, info
+    grp_von = np.zeros(nid[0] + 1, np.int32)
+    for g in GS: grp_von[g['id']] = g['gruppe']
+    GRP = grp_von[G]
+    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND)
 
 
-def grenzen(G, M, tol=0.6):
-    """Grenzen zwischen zwei Grundstücken als Linien in Metern, jede gemeinsame Grenze einmal: Umriss je Grundstück auf halber Feldbreite (find_contours),
-    vereinfacht (approximate_polygon, tol Felder); davon nur die Stücke, hinter denen ein Grundstück mit größerer Nummer liegt. Fronten zur Straße zeichnet
-    schon der Gehweg. Nur Darstellung (Karte M, Boden, Planbild); maßgeblich bleiben die Felder."""
+def _bandmaske(band, H, W, M, f=4):
+    """Sichtbare Straßenbänder auf einem feinen Raster (f Bildpunkte je Feld): Abstand zur Mittellinie unter halber Breite + Gehweg."""
+    R = np.zeros((H * f, W * f), bool); c = (np.arange(W * f) + .5) * M / f
+    for st in band:
+        r = st['r']
+        for a_, b_ in zip(st['p'], st['p'][1:]):
+            x0, x1 = min(a_[0], b_[0]) - r - 1, max(a_[0], b_[0]) + r + 1; y0, y1 = min(a_[1], b_[1]) - r - 1, max(a_[1], b_[1]) + r + 1
+            i0, i1, j0, j1 = max(int(x0 / M * f), 0), min(int(x1 / M * f) + 1, W * f), max(int(y0 / M * f), 0), min(int(y1 / M * f) + 1, H * f)
+            if i1 <= i0 or j1 <= j0: continue
+            xs, ys = np.meshgrid(c[i0:i1], c[j0:j1]); dx, dy = b_[0] - a_[0], b_[1] - a_[1]; l2 = dx * dx + dy * dy or 1e-9
+            t = np.clip(((xs - a_[0]) * dx + (ys - a_[1]) * dy) / l2, 0, 1)
+            R[j0:j1, i0:i1] |= np.hypot(xs - a_[0] - t * dx, ys - a_[1] - t * dy) < r
+    return R
+
+
+def grenzen(G, geo, M):
+    """Grenzlinien der Grundstücke in Metern (nur Darstellung: Boden, Karte M, Planbild; maßgeblich bleiben die Felder). Neu gefasst nach der Meldung 15.11., 12:25
+    („teilweise unlogisch/willkürlich/ungenau … gehen teilweise übers Grundstück raus“): statt der vereinfachten Feldumrisse jedes Grundstücks
+      (1) Seitengrenzen als gerade Linien rechtwinklig zur Straße, an den Teilungsstellen der Straßenseite, von der Straßenkante bis zum Ende der Straßenseite;
+      (2) Rückgrenzen und Eckgrenzen zwischen den Straßenseiten (Blockmitte) aus deren Umriss, stärker vereinfacht;
+      (3) alles, was im sichtbaren Straßenband liegt, fällt weg (Grenzen enden an der Gehwegkante).
+    Eine Seitengrenze wird nur gezeichnet, wo links und rechts wirklich zwei Grundstücke liegen (nach dem Zusammenlegen)."""
     from skimage.measure import find_contours, approximate_polygon
-    out = []; objs = ndi.find_objects(G); H, W = G.shape
-    for i_, sl in enumerate(objs, start=1):
+    GRP = geo['GRP']; H, W = G.shape; f = 4; BM = _bandmaske(geo['band'], H, W, M, f)
+    def zelle(A, x, y):
+        i, j = int(x / M), int(y / M)
+        return A[j, i] if 0 <= j < H and 0 <= i < W else 0
+    from matplotlib.path import Path as _Pa
+    PLP = [_Pa(k['p']) for k in geo['kanten'] if k['kl'] == 'platz']
+    def im_band(x, y):                                                 # im Straßenband oder auf einem Platz (Markt)
+        i, j = int(x / M * f), int(y / M * f)
+        return (0 <= j < H * f and 0 <= i < W * f and BM[j, i]) or any(pp.contains_point((x, y), radius=.3) for pp in PLP)
+    roh = []
+    # (1) Seitengrenzen
+    for gr in geo['gruppen']:
+        if gr['kante'] < 0 or gr['n'] < 2: continue
+        k = geo['kanten'][gr['kante']]; p = np.array(k['p'], float); seg = p[1:] - p[:-1]; ls = np.linalg.norm(seg, axis=1); cum = np.concatenate([[0], np.cumsum(ls)])
+        for q in range(1, gr['n']):
+            sk = gr['s0'] + q * gr['br']
+            if sk <= 0 or sk >= cum[-1]: continue
+            e = min(int(np.searchsorted(cum, sk, side='right')) - 1, len(seg) - 1); tt = (sk - cum[e]) / max(ls[e], 1e-9)
+            P = p[e] + seg[e] * tt; t_ = seg[e] / max(ls[e], 1e-9); n_ = gr['seite'] * np.array([t_[1], -t_[0]])
+            r0 = k['w'] / 2 + k['sw']; a = None; b = None
+            for dd in np.arange(r0, r0 + 150, .5):
+                Q = P + n_ * dd
+                if zelle(GRP, *Q) != gr['id']:
+                    if a is not None: break
+                    if dd > r0 + 6: break
+                    continue
+                if a is None: a = Q
+                b = Q
+            if a is None or b is None or np.linalg.norm(b - a) < 1: continue
+            mid = (a + b) / 2; links = zelle(G, *(mid - t_ * 1.6)); rechts = zelle(G, *(mid + t_ * 1.6))
+            if links == rechts: continue                                       # zusammengelegt: hier ist keine Grenze mehr
+            roh.append([float(a[0]), float(a[1]), float(b[0]), float(b[1])])
+    # (2) Grenzen zwischen den Straßenseiten (und zu Platte, Sonderflächen): Umriss je Gruppe, vereinfacht, jede gemeinsame Grenze einmal
+    objs = ndi.find_objects(GRP)
+    for gid, sl in enumerate(objs, start=1):
         if sl is None: continue
         j0, j1, i0, i1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
-        m = np.pad((G[j0:j1, i0:i1] == i_).astype(float), 1)                # m[r, c] gehört zu G[j0 + r − 1, i0 + c − 1]
-        def zelle(y, x):
-            jj, ii = j0 + int(round(y)) - 1, i0 + int(round(x)) - 1
-            return G[jj, ii] if 0 <= jj < H and 0 <= ii < W else 0
-        def meter(y, x): return [round((i0 + x - 1 + .5) * M, 2), round((j0 + y - 1 + .5) * M, 2)]
+        m = np.pad((GRP[j0:j1, i0:i1] == gid).astype(float), 1)
         for c in find_contours(m, .5):
-            c = approximate_polygon(c, tol)
+            c = approximate_polygon(c, .7)      # 0,7 Felder: gerade genug, und nah an der Grenze der Felder (F11)
             for (ya, xa), (yb, xb) in zip(c, c[1:]):
                 l = math.hypot(xb - xa, yb - ya)
                 if l < 1e-6: continue
-                n = max(1, int(math.ceil(l / .5))); ny, nx = (xb - xa) / l, -(yb - ya) / l        # Normale; die Seite, die nicht zum Grundstück gehört, ist außen
+                # je Stück entscheiden (nicht je Probe – sonst gestrichelt an schrägen Treppen): häufigste andere Gruppe 0,6–1,5 Felder neben dem Stück
+                ny, nx = (xb - xa) / l, -(yb - ya) / l; zaehl = collections.Counter()
+                for kk in range(max(2, int(l * 2))):
+                    fy = ya + (yb - ya) * (kk + .5) / max(2, int(l * 2)); fx = xa + (xb - xa) * (kk + .5) / max(2, int(l * 2))
+                    for off in (.6, 1.0, 1.5):
+                        for sg in (1, -1):
+                            jj, ii = j0 + int(round(fy + sg * ny * off)) - 1, i0 + int(round(fx + sg * nx * off)) - 1
+                            if 0 <= jj < H and 0 <= ii < W and GRP[jj, ii] not in (0, gid): zaehl[int(GRP[jj, ii])] += 1
+                if not zaehl: continue
+                ander, cnt = zaehl.most_common(1)[0]
+                if ander < gid or cnt < max(2, int(l)): continue
+                roh.append([(i0 + xa - 1 + .5) * M, (j0 + ya - 1 + .5) * M, (i0 + xb - 1 + .5) * M, (j0 + yb - 1 + .5) * M])
+    # (3) im Straßenband abschneiden
+    out = []
+    for x0, y0, x1, y1 in roh:
+        l = math.hypot(x1 - x0, y1 - y0); n = max(1, int(l / .5)); lauf = None
+        for kk in range(n + 1):
+            x, y = x0 + (x1 - x0) * kk / n, y0 + (y1 - y0) * kk / n
+            if not im_band(x, y): lauf = [lauf[0] if lauf else (x, y), (x, y)]
+            elif lauf is not None:
+                if math.dist(*lauf) > .5: out.append([round(v, 2) for v in (*lauf[0], *lauf[1])])
                 lauf = None
-                for k in range(n + 1):
-                    if k < n:
-                        f = (k + .5) / n; y = ya + (yb - ya) * f; x = xa + (xb - xa) * f
-                        aussen = [z for z in (zelle(y + ny * .6, x + nx * .6), zelle(y - ny * .6, x - nx * .6)) if z != i_]
-                        zeigen = bool(aussen) and aussen[0] > i_
-                    else: zeigen = False
-                    if zeigen:
-                        pa = (ya + (yb - ya) * k / n, xa + (xb - xa) * k / n); pb = (ya + (yb - ya) * (k + 1) / n, xa + (xb - xa) * (k + 1) / n)
-                        lauf = [pa, pb] if lauf is None else [lauf[0], pb]
-                    elif lauf is not None:
-                        out.append(meter(*lauf[0]) + meter(*lauf[1])); lauf = None
+        if lauf is not None and math.dist(*lauf) > .5: out.append([round(v, 2) for v in (*lauf[0], *lauf[1])])
     return out

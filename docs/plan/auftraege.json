@@ -10972,6 +10972,50 @@
      "fehlt": "Blick des Projektinhabers auf Planbild und Spieldatei"
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1225",
+   "zeit": "2026-11-15 12:25",
+   "system": "generator",
+   "wortlaut": "Häuserlinien sind teilweise etwas unlogisch/willkürlich/ungenau gesetzt wenn man genau draufschaut? gehen auch teilweise übers grunstück raus · rest passt, weiter gehts",
+   "bezug": "Gemeldeter Fehler: Grundstücksgrenzen (Darstellung); danach Lieferung B mit kurzem Zwischenstand",
+   "vorab": {
+    "f1": "Bildschirmfoto bei Feld 387, 582 (Altstadt am Markt): gestrichelte, zackige Linien, Enden im Gehweg.",
+    "f2": "Annahme: gemeint sind die dunklen Grundstückslinien (keine Häuser da). Geprüft am Bild und an den Daten.",
+    "f3": "Ursache: Linien aus vereinfachten Feldumrissen statt aus der Teilungsregel (F44).",
+    "f4": "F11 vor der Behebung geschärft: mit Enden, sichtbares Straßenband nachgerechnet – Ausgangswert alter Stand: Gehweg 0,5 %, Platz 2 (Befund).",
+    "f5": "Bilder von oben an der gemeldeten Stelle und in der Ostvorstadt, vorher und nachher.",
+    "f6": "Nur die Linien (Darstellung); Grundstücke selbst unverändert."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Grenzlinien gerade, rechtwinklig zur Straße, enden an der Gehwegkante; F11 ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_bau.py",
+       "erwartet": "Flächen Karte 3: in Ordnung"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lieferung B: kurzer Zwischenstand zum Okay",
+     "status": "teilweise",
+     "fehlt": "Okay des Projektinhabers zum Zwischenstand",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-schritt4-5.md",
+       "enthaelt": [
+        "Lieferung B – Zwischenstand"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

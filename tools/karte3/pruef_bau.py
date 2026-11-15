@@ -15,6 +15,9 @@
 #   F9  gespeicherte Breite (front) weicht höchstens 3 m von der gemessenen ab (bei mindestens 97 % je Nutzung)
 #   F10 Grenze zwischen zwei bebauten Vierteln liegt auf einer Straße (F43): Abschnitte der Grenze, auf denen 4 und mehr Felder hintereinander keine Fahrbahn
 #       oder Gehweg sind und Bauland bis 2 Felder daneben liegt, werden gemeldet (Grenzen an Wasser oder durch reines Grün zählen nicht)
+#   F11 Grenzlinien (Darstellung) passen zu den Grundstücken (Meldung 15.11., 12:25): Proben je Meter samt Enden – keine auf Fahrbahn;
+#       keine im Straßenband (Abstand zur Mittellinie wie im Bild gezeichnet, nicht nach Feldern) oder auf einem Platz; höchstens 0,5 % auf Gehweg;
+#       höchstens 3 % mit demselben Grundstück 2 m links und rechts (Linie mitten durch ein Grundstück)
 import os, sys, json, math, collections
 import numpy as np
 from scipy import ndimage as ndi
@@ -152,6 +155,27 @@ else:
         if int(((G == gi[0]) & ~r).sum()) > 0: f6.append('%s: Grundstück reicht über die Fläche hinaus' % sf['n'])
     melde(not f6 and K.get('sonderflaechen'), 'F6 Sonderflächen je genau ein Grundstück: %d von %d%s' % (len(K.get('sonderflaechen', [])) - len(f6), len(K.get('sonderflaechen', [])), (' – ' + '; '.join(f6)) if f6 else ''))
     melde(not f8, 'F8 Grundstücke unter der Mindestfläche oder Streifen%s' % ((' – ' + '; '.join(f8)) if f8 else ': 0'))
+    gl = K.get('grundstuecksgrenzen', []); n_ = 0; fb = 0; gw = 0; durch = 0; platz_n = 0
+    # sichtbares Straßenband unabhängig vom Generator nachgerechnet: Abstand zur Mittellinie unter halber Fahrbahn (Fahrbahn) bzw. + Gehweg (Gehweg)
+    SEG = np.array([[a[0], a[1], b[0], b[1], s_['w'] / 2, s_['w'] / 2 + s_['sw']] for s_ in K['strassen'] for a, b in zip(s_['p'], s_['p'][1:])])
+    PLP = [Path(pl['p']) for pl in K.get('plaetze', [])]
+    for x0, y0, x1, y1 in gl:
+        l = math.hypot(x1 - x0, y1 - y0)
+        if l < 2: continue
+        tx, ty = (x1 - x0) / l, (y1 - y0) / l
+        sel = SEG[(np.minimum(SEG[:, 0], SEG[:, 2]) < max(x0, x1) + 30) & (np.maximum(SEG[:, 0], SEG[:, 2]) > min(x0, x1) - 30) & (np.minimum(SEG[:, 1], SEG[:, 3]) < max(y0, y1) + 30) & (np.maximum(SEG[:, 1], SEG[:, 3]) > min(y0, y1) - 30)]
+        for d in list(np.arange(0, l, 1.0)) + [l]:                       # mit beiden Enden (dort ragten die alten Linien in den Gehweg)
+            x, y = x0 + tx * d, y0 + ty * d; n_ += 1; ende = d < 1 or d > l - 1
+            if len(sel):
+                dx, dy = sel[:, 2] - sel[:, 0], sel[:, 3] - sel[:, 1]; l2 = np.maximum(dx * dx + dy * dy, 1e-9); t = np.clip(((x - sel[:, 0]) * dx + (y - sel[:, 1]) * dy) / l2, 0, 1)
+                dist = np.hypot(x - sel[:, 0] - t * dx, y - sel[:, 1] - t * dy)
+                if (dist < sel[:, 4] - .1).any(): fb += 1
+                elif (dist < sel[:, 5] - .1).any(): gw += 1
+            if any(pp.contains_point((x, y)) for pp in PLP): platz_n += 1
+            if ende: continue
+            a = G[int((y - tx * 2) / M), int((x + ty * 2) / M)]; b = G[int((y + tx * 2) / M), int((x - ty * 2) / M)]
+            if a == b and a > 0: durch += 1
+    melde(fb == 0 and platz_n == 0 and durch <= .03 * max(n_, 1) and gw <= .005 * max(n_, 1), 'F11 Grenzlinien (sichtbares Straßenband nachgerechnet): %d Linien, %d Proben – auf Fahrbahn %d, auf Platz %d, auf Gehweg %.1f %% (bis 0,5 %%), mitten durch ein Grundstück %.1f %% (bis 3 %%)' % (len(gl), n_, fb, platz_n, 100 * gw / max(n_, 1), 100 * durch / max(n_, 1)))
     melde(not f9, 'F9 gespeicherte Breite weicht über 3 m von der gemessenen ab (über 3 %% je Nutzung)%s' % ((' – ' + '; '.join(f9)) if f9 else ': nein'))
 
 print('Prüfung Flächen Karte 3 (%s):' % ORDNER)

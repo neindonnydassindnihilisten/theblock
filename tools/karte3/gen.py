@@ -343,9 +343,9 @@ SOLL.update({
           # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
 # ---------------- Flächenplan und Grundstücke (Lieferung A, zweiter Teil, 15.11.2026; tools/karte3/flaechen.py) ----------------
 import flaechen as FL
-NU, GRD, GRUNDSTUECKE, FL_INFO = FL.plan(T, VI, L, STR + NEBEN, [flaeche(p['p']) for p in L.get('plaetze', [])], SONDER, X, Y, M)
+NU, GRD, GRUNDSTUECKE, FL_INFO, FL_GEO = FL.plan(T, VI, L, STR + NEBEN, [flaeche(p['p']) for p in L.get('plaetze', [])], SONDER, X, Y, M)
 NETZ_INFO['flaechen'] = FL_INFO
-GRENZEN = FL.grenzen(GRD, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
+GRENZEN = FL.grenzen(GRD, FL_GEO, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
 print('Flächenplan: %d Grundstücke in %d Blöcken; %d Stücke umgehängt, %d kleine zusammengelegt' % (FL_INFO['grundstuecke'], FL_INFO['bloecke'], FL_INFO['stuecke_umgehaengt'], FL_INFO['klein_zusammengelegt']))
 
 NEU = set()                                                # Lieferung A (15.11.): neu zum Testen sind die acht Sonderflächen und je Nutzung ein Grundstück

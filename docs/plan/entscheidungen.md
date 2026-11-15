@@ -1390,3 +1390,9 @@ Wortlaut (11:40): „1. Behalten 2. Passt 3. Passt so 4. Passt“
 ## 15.11.2026, 12:03 – Flächenplan und Grundstücke gebaut
 - Grenze der Hafenvorstadt auf Am Feld und Feldstraße (F43), Grenze Hafen West auf die Hafenstraße; Prüfungen F7 (keine Viertelgrenze durch Bauland) und F10 (Grenze zwischen bebauten Vierteln auf der Straße) für alle Viertel.
 - 4868 Grundstücke, Nutzung je Viertel, Breiten nach Vorbild (Bauzettel 4+5, „Lieferung A, zweiter Teil“). Siedlung der 20er als Vorschlag in der Nordvorstadt.
+
+## 15.11.2026, 12:41 – Grundstückslinien neu gezeichnet; Lieferung B als Zwischenstand
+Wortlaut (12:25): „Häuserlinien sind teilweise etwas unlogisch/willkürlich/ungenau gesetzt wenn man genau draufschaut? gehen auch teilweise übers grunstück raus · rest passt, weiter gehts“
+- Ursache (F44): Linien aus vereinfachten 3-m-Umrissen. Jetzt: Seitengrenzen gerade und rechtwinklig zur Straße an den Teilungsstellen, Rückgrenzen je Stück entschieden (nicht mehr gestrichelt), alles endet an der Gehwegkante und nie auf dem Markt. Prüfung F11 misst gegen das sichtbare Straßenband und prüft die Enden mit (alter Stand: Befund; neu: in Ordnung). Die Grundstücke selbst sind unverändert.
+- „Rest passt“: Flächenplan, Siedlung der 20er und Nutzungen gelten als bestätigt.
+- Lieferung B: Zwischenstand im Bauzettel 4+5 zum Okay.

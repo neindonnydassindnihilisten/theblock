@@ -1,6 +1,6 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
-**Stand: Okay 22:11 für Lieferung 0 und A. Lieferung 0 gebaut (22:37). Lieferung A gebaut: Sonderflächen (01:55), Flächenplan und Grundstücke (12:03). Als Nächstes Lieferung B (Häuser), mit kurzem Zwischenstand.** Gehört zu `bauzettel-karte3.md`.
+**Stand: Lieferung 0 und A gebaut; A bestätigt 15.11., 12:25 („rest passt“). Lieferung B: Zwischenstand unten, wartet auf das Okay.** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 
 ## Warum zusammen
@@ -111,3 +111,37 @@ Okay zum Planbild 01:07 („Go“) mit Änderungen: Schule mit Sportplatz → eh
 - **Zweiter Prüfer (eigener Agent, 15.11.2026, 12:19):** zwei Fehler, beide behoben: (1) F8 prüfte die versprochenen Großgrundstücke nicht (wie F41) – jetzt prüft F8 Mindestfläche und Streifen (gemessene Breite unter 0,6 × min oder Tiefe über 6 × Breite), wie der Kopf sagt; (2) die gespeicherte Breite stimmte nach dem Zusammenlegen bei rund 7 % nicht (Breiten addiert) – jetzt wird sie nach dem Aufräumen an den Frontfeldern gemessen; 70 Streifen gingen an den Nachbarn; neue Prüfung F9 vergleicht gespeichert und gemessen, F4 misst selbst (Bereich ± 1,5 m, weil Grundstücke aus 3-m-Feldern bestehen). Hinweis behoben: F7 fing F43 nicht (der Generator trennt Viertel immer durch Straße oder Grün) – neue Prüfung F10 „Grenze zwischen bebauten Vierteln auf der Straße“ fand auf dem alten Stand beide Stellen und dazu eine zweite: Hafen West/Hafenvorstadt schnitt schräg über eine Blockecke statt der Hafenstraße zu folgen (behoben in `lage.py`). Hinweise ohne Änderung: 311 keilförmige Grundstücke an Ecken; 6 Giebelhäuser nur vom Markt aus erschlossen; der Keil zwischen Feldstraße und Wallring (0,1 ha) ist jetzt Grün (Restfläche); die neue Grenze hat das Netz des Bahnhofsviertels neu gelegt.
 - **Vorschlag, änderbar:** Lage der Siedlung der 20er (Nordvorstadt, 720–1120 × 620–860, nur Blöcke ohne Haupt- oder Sammelstraße: 4,8 ha). Ostvorstadt „am Teich die besseren Häuser“ ist noch nicht eigens ausgewiesen.
 - **Nicht geprüft:** wie die Ecken wirken, wenn Häuser darauf stehen (die Grundstücke an Ecken sind schräg geteilt); das zeigt Lieferung B.
+- **Nachbesserung 15.11.2026, 12:41 (Meldung 12:25, F44):** Grenzlinien neu: Seitengrenzen gerade und rechtwinklig zur Straße an den Teilungsstellen (von der Gehwegkante bis zum Ende der Straßenseite), Grenzen zwischen den Straßenseiten aus deren Umriss je Stück entschieden, alles endet an der Gehwegkante und nicht auf dem Markt. F11 (neu): Linien gegen das sichtbare Straßenband und den Platz, mit Enden, und „mitten durch ein Grundstück“ höchstens 3 %: in Ordnung (alter Stand: Befund). 6057 Linien, Grundstücke unverändert.
+
+## Lieferung B – Zwischenstand: Häuser als schlichte Körper (zum Okay, 15.11.2026, 12:41)
+**Was:** Auf jedes Grundstück ein Haus (oder bewusst eine Lücke), als Kiste mit einfachem Dach, Tür zur Straße. Keine Bilder, keine Läden, keine Innenräume, keine Sonderbauten (die kommen mit C).
+
+| Nutzung | Haus | Stellung | Tiefe | Geschosse (Höhe) | Dach |
+|---|---|---|---|---|---|
+| Giebelhäuser der Altstadt | ganze Breite des Grundstücks | an der Gehwegkante | 12–16 m | 3–4 (EG 4,2 m, OG 3,6 m: 11–15 m) | Satteldach, Giebel zur Straße |
+| Gründerzeit-Blockrand | Vorderhaus ganze Breite; auf tiefen Grundstücken (über 32 m) bei etwa jedem fünften ein Seitenflügel | an der Gehwegkante | 12–14 m | 4–5 (19–22 m) | flaches Satteldach |
+| Altbau der Hafenvorstadt | ganze Breite | an der Gehwegkante | 11–13 m | 3–5 | Satteldach |
+| Siedlung der 20er | Zeile über die Breite des Grundstücks | 5 m Vorgarten | 10–11 m | 2–3 | steiles Satteldach |
+| Zeilen der 50er | Zeile parallel zur Straße | 8 m Abstandsgrün | 10–12 m | 3–5 (EG 3,3, OG 2,9) | Satteldach |
+| Platte (Wohnhof) | Riegel an den Rändern des Hofs, Durchgänge alle 60–80 m; Hochhausgruppe (10–11 Geschosse) an der Endstelle Platte Ost | 6–10 m vom Wohnweg | 12 m | 5–6 (je 2,8 m) | flach |
+| Gewerbe | Halle, dahinter Hof; vorn Parkplatz | 10–15 m zurück | halbe Grundstückstiefe | 1–2 (6–9 m) | flach |
+| Hafen | Halle | am Kai bzw. an der Straße | bis 40 m | 1 (8–12 m) | flach oder Satteldach |
+| Speicher | ganze Breite | an der Kaistraße | 20–30 m | 5–7 | Satteldach, Giebel zum Kai |
+
+- **Lücken (A23):** 2–6 % der Grundstücke in Altstadt, Gründerzeit und Hafenvorstadt bleiben leer (Baulücke, später Brache, Parkplatz, Spielplatz).
+- **Tür und Höhe (F39, H3):** Tür an der Straßenseite; Fußboden höchstens 0,15 m über dem Gehweg davor, sonst Stufe. Unterschied unter einem Haus höchstens 3 m (Hang der Altstadt: Sockel).
+- **Prüfer vor dem Bau** (`pruef_bau.py`, Teil Häuser): H1 Haus ganz auf seinem Grundstück und auf Bauland; H2 keine Überlappung; H3 Tür am Gehweg erreichbar; H4 „Tür über 0,15 m ohne Stufe“ 0; H5 Geschosse und Höhe je Nutzung im Bereich; H6 an mindestens 75 % der Straßenfront in Altstadt, Gründerzeit und Hafenvorstadt steht ein Haus, Lücken 2–6 %; H7 Abstand Haus–Gehwegkante je Nutzung. Ausgangswert vor dem Bau: keine Häuser.
+- **Welt:** Häuser als Körper mit Kollision, schlicht eingefärbt nach Nutzung; Sprungpunkte „Test: Häuser – …“ je Nutzung und am Altstadt-Hang.
+- **Grenzen, Risiken:** rund 4.900 Häuser plus Seitenflügel; Bildrate **nicht geprüft** (Karte 2 lief mit 1.296 Häusern). An Ecken mit schrägen Grundstücken (311 Keile) werden die Häuser an die Front gesetzt, der Keil bleibt Hof – wie das wirkt, zeigt erst der Bau.
+
+### Quellen (Lieferung B)
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `viertel.md` (Abschnitte Architektur) | Geschosse je Viertel: Altbau 3–6, Gründerzeit 4–5, 50er 3–5, Platte 5–6 und 10–11 | gelesen 15.11., 12:40 |
+| `architektur.md` | Geschosshöhen je Bautyp (Altbau 4,2/3,6 m, Nachkrieg 3,3/2,9 m, Platte 2,8 m) | gelesen 15.11., 12:40 |
+| `kartenregeln.md` A23, H3 | Blockrand mit Lücken 2–6 %, Häuser 12–16 m tief; Hang unter dem Haus höchstens 3 m | gelesen 15.11., 12:40 |
+
+### Annahmen (Lieferung B)
+- Ein Haus je Grundstück passt zu den Breiten aus Lieferung A (geprüft: Median Giebelhaus 9 m, Gründerzeit 18 m).
+- Die Hochhausgruppe gehört an die Endstelle in Platte Ost (`lage.json`, Viertelbeschreibung Platte Ost) – Lage vor dem Bau an den Daten prüfen.
+- Siedlung und Zeilen stehen hinter Vorgarten bzw. Abstandsgrün, nicht an der Gehwegkante (Vorbild; kartenregeln P9).

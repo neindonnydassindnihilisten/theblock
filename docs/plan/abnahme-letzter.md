@@ -1,15 +1,13 @@
-# Abnahme-Bericht 2026-11-15-1140 (15.11.2026)
+# Abnahme-Bericht 2026-11-15-1225 (15.11.2026)
 
-Auftrag im Wortlaut: „1. Behalten 2. Passt 3. Passt so 4. Passt"
+Auftrag im Wortlaut: „Häuserlinien sind teilweise etwas unlogisch/willkürlich/ungenau gesetzt wenn man genau draufschaut? gehen auch teilweise übers grunstück raus · rest passt, weiter gehts"
 
-**3 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Grenze Hafenvorstadt auf Am Feld und Feldstraße; keine Viertelgrenze durch Bauland | ✔ erfüllt | Flächen Karte 3: in Ordnung |
-| 2 | Flächenplan und Grundstücke, Prüfung pruef_bau.py ohne Befund | ✔ erfüllt | Flächen Karte 3: in Ordnung |
-| 3 | Welt zeigt Nutzungsfarben und Grundstücksgrenzen, Ladetest ok | ✔ erfüllt | dist/der-block-karte3.html vorhanden und belegt |
-| 4 | Flächenplan und Grundstücke gefallen dem Projektinhaber | ○ offen | Blick des Projektinhabers auf Planbild und Spieldatei |
+| 1 | Grenzlinien gerade, rechtwinklig zur Straße, enden an der Gehwegkante; F11 ohne Befund | ✔ erfüllt | Flächen Karte 3: in Ordnung |
+| 2 | Lieferung B: kurzer Zwischenstand zum Okay | ◐ teilweise | Okay des Projektinhabers zum Zwischenstand |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,7 +19,7 @@ Auftrag im Wortlaut: „1. Behalten 2. Passt 3. Passt so 4. Passt"
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-15 11:45, Quellen-Check bestanden |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-15 12:35, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
