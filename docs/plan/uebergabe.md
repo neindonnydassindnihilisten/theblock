@@ -80,7 +80,7 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
-- **19:37/19:44 (Auftrag 1938):** Flicken von 18:22 zurückgenommen; Bauzettel Teilung Fassung 3 zum Okay.
+- **19:38 (Auftrag 1938, Meldungen 19:37 und 19:44):** Flicken von 18:22 zurückgenommen; Bauzettel Teilung Fassung 3 zum Okay.
 - **17:58 (Auftrag 1758):** Meldung offene Grundflächen und helle Treppen – behoben (F15, `welt3.py`).
 - **17:06 (Auftrag 1706):** Okay zur Probe, Stadt gebaut; Siedlung heißt „der 30er“; Suche im Netz (Leipzig Windmühlenstraße, Lübeck Depenau, Gründungsviertel).
 - **16:00 (Auftrag 1600):** Linien müssen bis 0,5 m genau anschließen (F14/F14b neu, offene Enden 3 098 → 5 im Probebau); 50er als Wohnhof (SB8b); Kleinsiedlung Reutershagen als Vorbild für SB9 (Siedlung 11–20 m); Altstadt-Ecke bleibt 20 m.

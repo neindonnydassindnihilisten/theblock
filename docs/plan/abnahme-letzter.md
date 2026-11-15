@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Hast du die Probleme auf der ganzen karte geprüft und gefixt? Abgesehen davon, Bild 1: zeigt seltsame texturen innerhalb des grundstücks [Anhang: Bildschirmfoto 17:59:46, Feld 329, 118, Platte West] · 19:44: „Viele Stellen haben jetzt noch seltsamere überschneidungen der linien bzw. zu viele unnötige, hast du wieder irgendwas gefixed ohne die ursache zu verstehen? Sieht aus als hätte man versucht irgendwie du fläche zu zubekommen ohne zu verstehen wie und wieso“ [Anhang: Bildschirmfoto 19:43]"
 
-**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -28,7 +28,4 @@ Auftrag im Wortlaut: „Hast du die Probleme auf der ganzen karte geprüft und g
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-15-1938 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-15-1938 (19:38) nicht erwähnt (Rückgabewert 1) |
-
-## Fehler
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-15-1938 (19:38) nicht erwähnt (Rückgabewert 1)
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
