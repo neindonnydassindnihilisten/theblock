@@ -41,3 +41,9 @@ Keine neue Formregel, keine Änderung an Netz, Nutzungen, Breiten; keine Häuser
 
 ## Ablauf
 Okay zu diesem Zettel → F17/F18 schreiben (mit Gegenprobe) → Probe an sechs Stellen (die gemeldeten: Bahnhofsviertel (1135, 1000), Platte West (988, 355), Block aus Meldung 19:44, Altstadtblock (1476, 1639), Gewerbe (2186, 1051), Siedlung) mit Vorbild daneben → zweiter Prüfer → Okay → Stadt.
+
+## Ergänzung 20:28: L-förmige Blöcke (Auftrag 20:27, Befund Bild 5)
+- **Was zusätzlich:** Blöcke ohne zwei lange Fronten (L-Form, schräge Enden) werden vor der Teilung an der Innenecke in Rechtecke zerlegt; jede Straßenseite bekommt Grundstücke rechtwinklig zu ihr; Reste ohne Straße werden ein Grundstück. Regelvorschlag und Vorbild: `stadtbau-regeln.md`, Abschnitt „L-förmige Blöcke“ (Hamburg Neustadt, gemessen).
+- **Neue Prüfung F19** (vor dem Bau, mit Gegenprobe): Streifen ≥ 60 m und ≥ 5 × so lang wie breit. Ausgangswert jetzt: **9 Grundstücke in 3 Blöcken** (alle Altstadt). Ziel 0.
+- **Annahme, zu prüfen:** Die Innenecke lässt sich aus dem Umriss des Blocks finden (Ecke mit Innenwinkel über 180°). An den drei Blöcken vorher zeigen.
+- **Probe:** die drei L-Blöcke kommen zu den sechs Probestellen dazu.

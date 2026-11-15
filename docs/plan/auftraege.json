@@ -12326,6 +12326,45 @@
      "nachweis": "befunde-1115-2007.md, Abschnitt „Ursachen, nachgewiesen“ (fünf Blöcke, Codezeilen, Messungen)"
     }
    ]
+  },
+  {
+   "id": "2026-11-15-2027",
+   "zeit": "2026-11-15 20:27",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "1.",
+   "bezug": "Antwort auf die Frage von 20:23: (1) Vorbild für L-förmige Blöcke suchen (echter L-Block mit Grundstücken, etwa Lübeck oder Hamburg) und den Bauzettel Fassung 3 ergänzen. Nur Suche, Messung am Vorbild und Doku – kein Code, kein Bau.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorbild für L-förmige Blöcke gefunden (eigene Vorbildbilder zuerst, dann Netz), gemessen oder ehrlich als nicht gefunden gemeldet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "L-förmige Blöcke"
+       ]
+      }
+     ],
+     "nachweis": "kein echter L-Block mit Flurstücken gefunden (gesagt); nächstes Vorbild Hamburg Neustadt gemessen"
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel Fassung 3 um die Regel für L-förmige Blöcke ergänzt (Vorschlag, zum Okay)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-fassung3.md",
+       "enthaelt": [
+        "L-förmige Blöcke"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

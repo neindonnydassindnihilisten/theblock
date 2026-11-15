@@ -80,6 +80,7 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **20:27 (Auftrag 2026-11-15-2027):** Vorbild für L-Blöcke: kein echter L-Block mit Flurstücken gefunden; Hamburg Neustadt gemessen (Straßengrundstücke rechtwinklig je Straße, Rest ein großes Grundstück). Regelvorschlag in `stadtbau-regeln.md`, Bauzettel Fassung 3 ergänzt (F19 Streifen, Ausgangswert 9) – zum Okay.
 - **20:15 (Auftrag 2026-11-15-2015):** Regel „auch gemeldete Fehler nur mit Okay“, **Okay-Sperre** in der Abnahme, Drei-Flicken-Grenze (CLAUDE.md 3). Ursachen der Befunde nachgewiesen, nichts geändert: drei Ursachen im Code (`befunde-1115-2007.md`, „Ursachen, nachgewiesen“). Nächster Schritt: Bauzettel Fassung 3 um L-förmige Blöcke ergänzen, Okay abwarten.
 - **20:08 (Auftrag 2026-11-15-2008):** neun weitere Befunde (`befunde-1115-2007.md`), nichts behoben; Vorschlag, die Ausnahme „gemeldete Fehler ohne Rückfrage“ zu streichen und eine Okay-Sperre in die Abnahme zu bauen – zur Entscheidung.
 - **19:38 (Auftrag 1938, Meldungen 19:37 und 19:44):** Flicken von 18:22 zurückgenommen; Bauzettel Teilung Fassung 3 zum Okay.
