@@ -13162,12 +13162,12 @@
     }
    },
    "vorab": {
-    "f1": "Daten: karte.json von 21:36 (Commit f3b51f0), Stand A, Stand B; Linien und Grundstück je Stelle.",
-    "f2": "Nichts angenommen, nur gezählt.",
-    "f3": "Ursachen offen.",
-    "f4": "Vergleich der drei Karten je Stelle.",
-    "f5": "Kein Bild.",
-    "f6": "Nichts geändert; Rückfrage."
+    "f1": "Daten: karte.json von 21:36 (Commit f3b51f0), Stand A und Stand B; je Stelle Linien im Umkreis von 60 m und das Grundstück am roten Punkt.",
+    "f2": "Keine Annahme gebaut; an den Daten geprüft, dass Felder (t), Nutzung, Brücken und Körper in 21:36 und Stand A gleich sind.",
+    "f3": "Ursachen noch nicht bis zur Codezeile nachgewiesen; nur eingegrenzt, ob die Stelle aus der neuen Teilung kommt oder schon vorher so war.",
+    "f4": "Gemessen wurde nur der Vergleich der drei Karten je Stelle (Linienzahl, Linienlänge, Grundstücksfläche, Hof ja/nein).",
+    "f5": "Kein Bild in diesem Auftrag; die Bildschirmfotos des Projektinhabers sind die Grundlage.",
+    "f6": "Nichts geändert an Code, Karte oder Spieldatei; kleinster Schritt ist die Antwort mit Vorschlägen und die Frage nach dem Okay."
    },
    "nachtrag": "23:43: „habe vergessen die stellen in den Bildern zu markieren. die gemeinten stellen sind immer um den roten Punkt drum rum.“ Gesichtet und mit der Karte von 21:36 verglichen: Felder, Nutzung, Brücken und Körper sind in 21:36 und Stand A gleich (Bilder 2, 3, 4 kommen nicht aus der neuen Teilung); die schrägen Linien am Rathaus stehen gleich schon in 21:36; Hof-Streifen neben dem Rathaus (Bild 7) und Hof-Formen in Stand B (Bild 1) kommen aus Fassung 4. Nichts geändert; Vorschläge zum Okay."
   }
