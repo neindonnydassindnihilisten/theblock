@@ -1479,3 +1479,6 @@ Wortlaut 19:37: „Hast du die Probleme auf der ganzen karte geprüft und gefixt
 
 ## 15.11.2026, 20:14 – Regel: auch gemeldete Fehler nur mit Okay; Okay-Sperre; Drei-Flicken-Grenze (Auftrag 2015)
 Wortlaut: „1. Ja 2. Ja“ (auf den Vorschlag von 20:08). Eingetragen in CLAUDE.md Regel 3 und `arbeitsregeln.md` Abschnitt 3; Okay-Sperre in `tools/abnahme.py` (Gegenprobe `--gegenprobe`). Ursachen der Befunde nur gelesen und gemessen (`befunde-1115-2007.md`, Stand 20:23); nichts am Generator geändert.
+
+## 15.11.2026, Frage 20:37 – „Wieso klappt so eine simple Aufgabe nicht?“ (Auftrag 2026-11-15-2037)
+Antwort: Die Aufgabe ist einfach, wenn man sie geometrisch löst (Blockform mit geraden Schnitten teilen). Ich habe sie auf dem 3-m-Feldraster gelöst und die Linien daraus zurückgerechnet, dann geflickt – daher Treppen, Lücken, Streifen. Keine neue Regel nötig: SB5 beschreibt die Teilung schon. Der Regelvorschlag „L-förmige Blöcke“ (20:28) ist damit überflüssig und bleibt unbeschlossen. Vorschlag: SB5 als reine Geometrie an den neun gemeldeten Blöcken als Probe, zum Okay.
