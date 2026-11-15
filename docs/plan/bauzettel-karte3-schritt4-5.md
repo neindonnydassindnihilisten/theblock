@@ -169,3 +169,39 @@ Meldung 12:51: „Die Häuserlinien sind nicht besser … Machst du das nach Sys
 ### Annahmen (Teilung)
 - Eckgrundstücke liegen an zwei Straßen; die Querstraße bekommt keine eigenen Grundstücke, solange der Block länglich ist (A4). Bei fast quadratischen Blöcken gilt dasselbe – an der Probe geprüft (Bahnhofsviertel, Bild 3).
 - Zeilen der 50er in großen schiefen Blöcken bleiben eine Reihe tiefer Grundstücke (ein Grundstück je Zeile, Bahnhofsviertel Bild 4) – nicht gegen ein echtes Vorbild geprüft.
+
+## Lieferung A, Einbau der Teilung nach Vorbild – Stand 15.11.2026, 15:25 (Auftrag 14:42, bis Probe; Stadt erst nach Okay)
+**Was:** `teilung.py` Fassung 2 (N2 Breiten streuen, N3 Grenzen rechtwinklig zur eigenen Front, N4 Blockrand rundum ab 55 m, Keile an den Nachbarn), `flaechen.py` nutzt sie (Teilung aus `teilung.teile`/`keile_weg`, Linien aus `teilung.linien`). **Noch nicht in `art/karte3/karte.json` und nicht in der Spieldatei**; gemessen wurde an einem Probebau in einem Arbeitsordner.
+**Prüfung vorher geschrieben:** `pruef_bau.py` F12a–c, F13 mit Gegenprobe (`--gegenprobe`: schräge Seitengrenze, Dreieck, Keil, Hinterlieger, Zacken – alle erkannt).
+- Beim Schreiben selbst verworfen (vor dem Bau): „Fläche/Hülle ≥ 0,85“ als Zackenmaß – ein gedrehtes Rechteck im 3-m-Raster ergibt schon 0,74–0,87 (gemessen), die Prüfung hätte das Raster gemessen (F30, F41). Ersetzt durch „jede Grenze gerade (≤ 1,5 m)“. Ebenso berücksichtigt F12b den Rasterfehler kurzer Grenzen (atan(3 m / Länge)).
+- Beim Messen gefunden: Ein Probebau mit einem Fehler in `flaechen.py` brach ab, und die Prüfung lief auf dem alten Stand weiter – erst der Rückgabewert zeigte es (F23). Seitdem wird der Rückgabewert von `gen.py` je Lauf gelesen.
+
+**Ausgangswert F12/F13 (alte Teilung, `karte.json` Stand `bac2c87`) und Probebau (neu):**
+
+| Prüfung | alt | neu |
+|---|---|---|
+| F12a ohne Front | 77 | 13 |
+| F12b Seitengrenzen ± 10° (je Nutzung) | Altstadt 98 %, Gründerzeit 78 %, Hafenvorstadt 74 %, 20er 58 %, 50er 50 %, Gewerbe 53 %, Hafen 34 %, Speicher 97 % | Altstadt 98 %, Gründerzeit 98 %, Hafenvorstadt 97 %, 20er 100 %, 50er 98 %, **Gewerbe 92 %**, Hafen 100 %, Speicher 100 % |
+| F12c Rückgrenze krumm (Blöcke) / krumme Grenzen | 29 / 21 | 17 / 3 |
+| F13 Dreiecke / spitze Ecken | 749 / 11 | 1 / 1 |
+| F4 Breite im Bereich | alle ≥ 90 % | Gewerbe 80 %, Hafen 84 % |
+| F8 Streifen | 0 (wurden an Nachbarn gehängt) | 65, fast alle nur gemessen: Breite an der falschen bzw. schrägen Straße gemessen (z. B. Nordwest-Chaussee) |
+| Grundstücke | 4 852 | 3 603 |
+| Tiefe Altstadt / Gründerzeit (Median) | 14 / 21 m | 18 / 24 m |
+
+**Vor dem Bau der Stadt noch zu beheben (nach dem Okay):** F8/F4 an schrägen Straßen richtig messen oder die Zuordnung „Straße des Grundstücks“ verbessern; F12a (13 Grundstücke, meist Hafen und Gewerbe mit kurzer Front); F12b Gewerbe; F12c 17 Blöcke mit krummer Rückgrenze (unregelmäßige Blöcke mit mehr als zwei Fronten); F13 ein Dreieck bei (1491, 1889).
+**Probe:** `art/karte3/probe-teilung.png` (Vorbild Hamburg im selben Maßstab und Kataster Dresden oben; je Stelle bisher | Probe 13:12 | neu), `art/karte3/probe-teilung-zufall.png` (20 zufällige Blöcke).
+
+### Quellen (Einbau)
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `stadtbau-regeln.md` SB5, SB6, SB12 (Fassung 6) | Regel und Vorbilder; Hamburger Karten | gelesen 15.11. (Auftrag 14:42, Feld „gelesen“) |
+| `nachpruefung-1115.md` N2–N4, Antworten 14:42 | Breiten streuen, eigene Front, Blockrand rundum | 15.11. |
+| `kartenregeln.md` A23, A24 | zwei Hausreihen mit Hof, schiefe Vierecke | gelesen 15.11. |
+| `pruefer-vorlage.md` | zweiter Prüfer vor dem Bau | gelesen 15.11. |
+
+### Annahmen (Einbau)
+- **Kopfzone 20 m tief, ab 55 m kurzer Seite:** aus der Grundkarte (Kopfgrundstück 19 m, kurze Seite 61 m mit eigenem Grundstück). Geprüft am Probebau: Kopfzonen nur an Altstadt-, Gründerzeit- und Hafenvorstadt-Blöcken.
+- **Streuung ± 30 %:** aus den Breiten im Karolinenviertel (8–17 m um rund 12 m). Geprüft: F4 bleibt in Altstadt, Gründerzeit, Hafenvorstadt bei 94–95 %.
+- **Rückgrenze als Ausgleichsgerade:** Lübeck (Glindmauer auf der gemeinsamen Rückgrenze), Hamburg (Mitte, leicht versetzt). Geprüft: F12c 17 statt 29 Blöcke.
+- **Zeilen der 50er:** weiter ohne Vorbild (N6, Suche ohne Bild, `art/vorbilder/LIESMICH.md`).

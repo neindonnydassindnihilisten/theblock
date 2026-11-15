@@ -5,14 +5,16 @@
 # Regeln:
 #   - Nutzung je Viertel (Tabelle VIERTEL); Nordvorstadt: Blöcke an Haupt- und Sammelstraßen Gründerzeit, Blöcke in einem Nutzungsbereich der Lage
 #     (lage.json, nutzungsbereiche: Siedlung der 20er, kartenregeln P9) Siedlung, sonst Gründerzeit. Sonderflächen je ein Grundstück.
-#   - „front“: jedes Feld gehört zur nächsten Straße (oder Platzkante) seines Blocks; je Straßenseite wird die Front in gleich breite Grundstücke geteilt
-#     (Zielbreite, innerhalb min–max). Das Grundstück reicht von der Straße bis zur Blockmitte (Blockrand mit Hof, kartenregeln A23).
+#   - „front“: Teilung nach Vorbild aus teilung.py (seit 15.11.2026, Auftrag 14:42; ersetzt „jedes Feld zur nächsten Straße“, F45): zwei Hausreihen mit
+#     Rückgrenze in der Mitte, Seitengrenzen rechtwinklig zur eigenen Front, Breiten streuen in min–max, kurze Seiten ab 55 m mit eigenen Grundstücken.
+#     Linien aus teilung.linien (F44); dazu nur die Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte) aus dem Umriss.
 #   - „ganz“: der ganze Block ist ein Grundstück (Platte: Wohnhof; Sonderflächen).
 #   - Aufräumen: abgetrennte Stücke und Grundstücke unter der Mindestfläche gehen an den Nachbarn mit der längsten gemeinsamen Grenze.
 # Bauland ist T == 8 ohne Plätze (Markt, Platz der Korbfreunde liegen auch als 8 in den Feldern).
 import math, collections
 import numpy as np
 from scipy import ndimage as ndi
+import teilung
 
 # code, Name, Teilung, Breite an der Straße min / Ziel / max (m), Farbe (Karte und Boden), Vorbild
 NUTZUNGEN = [
@@ -76,6 +78,8 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
         kw['gruppe'] = gruppe
         GS.append(dict(id=i_, nutzung=code, viertel=viertel, **kw)); return i_
 
+    ZUG0 = ndi.binary_dilation(np.isin(T, (1, 2)) | PL)                # Felder neben Fahrbahn, Gehweg oder Platz (Front)
+    TLIN = []                                                          # Linien der Teilung (teilung.linien), Meter
     # 1. Sonderflächen: je ein Grundstück
     SMASK = np.zeros(T.shape, bool)
     for sf in sonder:
@@ -97,29 +101,45 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             u = NUTZ[code]
             if u['teilung'] == 'ganz':
                 neues(code, vn, blk, strasse='', front=0.0); continue
+            # Vorbild: SB5, SB6 – Teilung nach Vorbild (teilung.py); Straßenstücke, die wirklich am Block liegen (Abstand unter Band + 6 m zu einem Frontfeld)
             jj, ii = np.nonzero(blk); px = X[jj, ii]; py = Y[jj, ii]
             x0, x1, y0, y1 = px.min() - 40, px.max() + 40, py.min() - 40, py.max() + 40
             sel = ~((np.maximum(SA[:, 0], SB[:, 0]) < x0) | (np.minimum(SA[:, 0], SB[:, 0]) > x1) | (np.maximum(SA[:, 1], SB[:, 1]) < y0) | (np.minimum(SA[:, 1], SB[:, 1]) > y1))
-            a = SA[sel]; b = SB[sel]; kk = SK[sel]; s0 = S0[sel]
-            if not len(a): neues(code, vn, blk, strasse='', front=0.0); continue
-            d = b - a; l2 = np.maximum((d * d).sum(1), 1e-9)
-            t = np.clip(((px[:, None] - a[None, :, 0]) * d[None, :, 0] + (py[:, None] - a[None, :, 1]) * d[None, :, 1]) / l2[None, :], 0, 1)
-            qx = a[None, :, 0] + t * d[None, :, 0]; qy = a[None, :, 1] + t * d[None, :, 1]
-            dist = np.hypot(px[:, None] - qx, py[:, None] - qy); w = np.argmin(dist, 1); r_ = np.arange(len(px))
-            kant = kk[w]; s = s0[w] + t[r_, w] * np.sqrt(l2[w]); seite = np.sign((px - a[w, 0]) * d[w, 1] - (py - a[w, 1]) * d[w, 0]); tief = dist[r_, w]
-            for key in sorted(set(zip(kant.tolist(), seite.tolist()))):
-                g = (kant == key[0]) & (seite == key[1])
-                sg = s[g]; smin, smax = sg.min(), sg.max(); Lf = smax - smin + M
-                n = max(1, round(Lf / u['ziel'])); lo, hi = math.ceil(Lf / u['max']), math.floor(Lf / u['min'])
-                if lo <= hi: n = min(max(n, lo), hi)
-                elif Lf < u['min']: n = 1
-                else: n = max(lo, 1)
-                br = Lf / n; idx = np.minimum(((sg - smin + M / 2) / br).astype(int), n - 1)
-                GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=key[0], seite=key[1], s0=float(smin - M / 2), br=float(br), n=n)); gr_ = len(GRUPPEN)
-                for q in range(n):
-                    m_ = idx == q
-                    if not m_.any(): continue
-                    neues(code, vn, (jj[g][m_], ii[g][m_]), gruppe=gr_, strasse=kanten[key[0]]['n'], front=round(br, 1), tiefe=round(float(tief[g][m_].max()), 1))
+            a = SA[sel]; b = SB[sel]; kk = SK[sel]
+            fr_ = blk[jj, ii] & ZUG0[jj, ii]
+            if not len(a) or not fr_.any(): neues(code, vn, blk, strasse='', front=0.0); continue
+            fx, fy = px[fr_], py[fr_]; d = b - a; l2 = np.maximum((d * d).sum(1), 1e-9)
+            t = np.clip(((fx[:, None] - a[None, :, 0]) * d[None, :, 0] + (fy[:, None] - a[None, :, 1]) * d[None, :, 1]) / l2[None, :], 0, 1)
+            dist = np.hypot(fx[:, None] - a[None, :, 0] - t * d[None, :, 0], fy[:, None] - a[None, :, 1] - t * d[None, :, 1])
+            r_k = np.array([kanten[k_]['w'] / 2 + kanten[k_]['sw'] for k_ in kk]); nah = dist.min(0) < r_k + 6
+            if not nah.any(): neues(code, vn, blk, strasse='', front=0.0); continue
+            segs = np.c_[a[nah], b[nah]]; kk_n = kk[nah]
+            nr, reihen = teilung.teile(blk, X, Y, ZUG0, segs, u, M)
+            nr = teilung.keile_weg(nr, blk, X, Y, M)
+            TLIN.extend(teilung.linien(np.where(blk, nr, 0), reihen, X, Y, M))
+            GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=-1, block=True)); gr_ = len(GRUPPEN)
+            # je Grundstück: Straße der Front (häufigste nächste Kante seiner Frontfelder), Tiefe (weitester Abstand zur Straße)
+            # nächste Straße nach ihrem Band (an Ecken nicht die schmale Querstraße)
+            wn = np.argmin(dist[:, nah] - r_k[nah][None, :], 1); kan_f = kk_n[wn]; nr_f = nr[jj[fr_], ii[fr_]]
+            dvn = (segs[:, 2:] - segs[:, :2])[wn]; dvn = dvn / np.maximum(np.linalg.norm(dvn, axis=1), 1e-9)[:, None]
+            for q in range(1, int(nr.max()) + 1):
+                m_ = nr[jj, ii] == q
+                if not m_.any(): continue
+                rr = next((r for r in reihen if q in r['ids']), None)
+                # Straße des Grundstücks = die Front seiner Reihe (parallel zur Richtung der Reihe), nicht die Querstraße am Eckgrundstück
+                sel_q = nr_f == q
+                if rr is not None and sel_q.any():
+                    par_q = np.abs(dvn[sel_q] @ np.array(rr['u'])) > math.cos(math.radians(30))
+                    kf = kan_f[sel_q][par_q] if par_q.any() else kan_f[sel_q]
+                else: kf = kan_f[sel_q]
+                k_st = int(np.bincount(kf).argmax()) if len(kf) else -1
+                # liegt das Grundstück an seiner Reihenstraße nur mit einem Stück unter 0,6 × min (Eck- oder Kopfgrundstück), zählt die Straße mit der
+                # längsten Front (sonst misst F4/F8 die Breite an der falschen Straße)
+                if k_st >= 0 and (kf == k_st).sum() * M < .6 * u['min'] and sel_q.any():
+                    k_st = int(np.bincount(kan_f[sel_q]).argmax())
+                st = kanten[k_st]['n'] if k_st >= 0 else ''; br = r_br = rr['breiten'][rr['ids'].index(q)] if rr else 0.0
+                tiefe_ = float(np.hypot(px[m_][:, None] - fx[None, nr_f == q], py[m_][:, None] - fy[None, nr_f == q]).min(1).max()) + M if (nr_f == q).any() else 0.0
+                neues(code, vn, (jj[m_], ii[m_]), gruppe=gr_, strasse=st, front=round(br, 1), tiefe=round(tiefe_, 1), teilung=True)
     # 3. Aufräumen: abgetrennte Stücke und zu kleine Grundstücke an den Nachbarn mit der längsten gemeinsamen Grenze (gleiche Nutzung, gleiches Viertel)
     GSd = {g['id']: g for g in GS}
     def nachbar(maske, eigen):
@@ -182,7 +202,9 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             if NUTZ[g['nutzung']]['teilung'] != 'front' or g.get('weg') or g['id'] - 1 >= len(objs) or objs[g['id'] - 1] is None: continue
             sl = fenster(objs[g['id'] - 1]); f_ = miss(g, sl)
             if f_ is not None: g['front'] = round(f_, 1)
-            if runde == 0 and f_ is not None and f_ < .6 * NUTZ[g['nutzung']]['min']:
+            # Streifen an den Nachbarn: gehörte zur alten Regel; mit der Teilung nach Vorbild (Breiten in min–max) entstünden so L-förmige Grundstücke
+            # (gefunden 15.11., Probe der Teilung: Zeilen der 50er) – deshalb nur noch für Grundstücke, die die Teilung nicht kennt
+            if runde == 0 and f_ is not None and f_ < .6 * NUTZ[g['nutzung']]['min'] and not g.get('teilung'):
                 m_ = G[sl] == g['id']; z = nachbar_w(sl, m_, g['id'])
                 if z: G[sl][m_] = z; g['weg'] = True; ziel_von[g['id']] = z; streifen += 1
         GS = [g for g in GS if not g.get('weg')]
@@ -207,7 +229,7 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     grp_von = np.zeros(nid[0] + 1, np.int32)
     for g in GS: grp_von[g['id']] = g['gruppe']
     GRP = grp_von[G]
-    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND)
+    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND, teilung=TLIN)
 
 
 def _bandmaske(band, H, W, M, f=4):
@@ -227,12 +249,10 @@ def _bandmaske(band, H, W, M, f=4):
 
 def grenzen(G, geo, M):
     # Vorbild: SB12 (Linien aus der Regel)
-    """Grenzlinien der Grundstücke in Metern (nur Darstellung: Boden, Karte M, Planbild; maßgeblich bleiben die Felder). Neu gefasst nach der Meldung 15.11., 12:25
-    („teilweise unlogisch/willkürlich/ungenau … gehen teilweise übers Grundstück raus“): statt der vereinfachten Feldumrisse jedes Grundstücks
-      (1) Seitengrenzen als gerade Linien rechtwinklig zur Straße, an den Teilungsstellen der Straßenseite, von der Straßenkante bis zum Ende der Straßenseite;
-      (2) Rückgrenzen und Eckgrenzen zwischen den Straßenseiten (Blockmitte) aus deren Umriss, stärker vereinfacht;
-      (3) alles, was im sichtbaren Straßenband liegt, fällt weg (Grenzen enden an der Gehwegkante).
-    Eine Seitengrenze wird nur gezeichnet, wo links und rechts wirklich zwei Grundstücke liegen (nach dem Zusammenlegen)."""
+    """Grenzlinien der Grundstücke in Metern (nur Darstellung: Boden, Karte M, Planbild; maßgeblich bleiben die Felder). Seit 15.11.2026 (Auftrag 14:42):
+      (1) die Linien der Teilung aus der Regel (teilung.linien: Seitengrenzen, Rückgrenze, Kopflinie) – weg, wo nach dem Aufräumen zusammengelegt wurde;
+      (2) Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte, Viertel) aus dem Umriss, vereinfacht;
+      (3) alles, was im sichtbaren Straßenband liegt, fällt weg (Grenzen enden an der Gehwegkante)."""
     from skimage.measure import find_contours, approximate_polygon
     GRP = geo['GRP']; H, W = G.shape; f = 4; BM = _bandmaske(geo['band'], H, W, M, f)
     def zelle(A, x, y):
@@ -244,29 +264,17 @@ def grenzen(G, geo, M):
         i, j = int(x / M * f), int(y / M * f)
         return (0 <= j < H * f and 0 <= i < W * f and BM[j, i]) or any(pp.contains_point((x, y), radius=.3) for pp in PLP)
     roh = []
-    # (1) Seitengrenzen
-    for gr in geo['gruppen']:
-        if gr['kante'] < 0 or gr['n'] < 2: continue
-        k = geo['kanten'][gr['kante']]; p = np.array(k['p'], float); seg = p[1:] - p[:-1]; ls = np.linalg.norm(seg, axis=1); cum = np.concatenate([[0], np.cumsum(ls)])
-        for q in range(1, gr['n']):
-            sk = gr['s0'] + q * gr['br']
-            if sk <= 0 or sk >= cum[-1]: continue
-            e = min(int(np.searchsorted(cum, sk, side='right')) - 1, len(seg) - 1); tt = (sk - cum[e]) / max(ls[e], 1e-9)
-            P = p[e] + seg[e] * tt; t_ = seg[e] / max(ls[e], 1e-9); n_ = gr['seite'] * np.array([t_[1], -t_[0]])
-            r0 = k['w'] / 2 + k['sw']; a = None; b = None
-            for dd in np.arange(r0, r0 + 150, .5):
-                Q = P + n_ * dd
-                if zelle(GRP, *Q) != gr['id']:
-                    if a is not None: break
-                    if dd > r0 + 6: break
-                    continue
-                if a is None: a = Q
-                b = Q
-            if a is None or b is None or np.linalg.norm(b - a) < 1: continue
-            mid = (a + b) / 2; links = zelle(G, *(mid - t_ * 1.6)); rechts = zelle(G, *(mid + t_ * 1.6))
-            if links == rechts: continue                                       # zusammengelegt: hier ist keine Grenze mehr
-            roh.append([float(a[0]), float(a[1]), float(b[0]), float(b[1])])
-    # (2) Grenzen zwischen den Straßenseiten (und zu Platte, Sonderflächen): Umriss je Gruppe, vereinfacht, jede gemeinsame Grenze einmal
+    # (1) Linien der Teilung aus der Regel (teilung.linien, F44); weg, wo nach dem Aufräumen links und rechts dasselbe Grundstück liegt (zusammengelegt)
+    for x0, y0, x1, y1 in geo.get('teilung', []):
+        l = math.hypot(x1 - x0, y1 - y0)
+        if l < 1: continue
+        t_ = np.array([(x1 - x0) / l, (y1 - y0) / l]); n_ = np.array([-t_[1], t_[0]]); proben = 0; gleich = 0
+        for q in np.linspace(.15, .85, 5):
+            P_ = np.array([x0, y0]) + t_ * l * q; a_ = zelle(G, *(P_ + n_ * 1.6)); b_ = zelle(G, *(P_ - n_ * 1.6))
+            if a_ > 0 and b_ > 0: proben += 1; gleich += a_ == b_
+        if proben and gleich > proben / 2: continue
+        roh.append([float(x0), float(y0), float(x1), float(y1)])
+    # (2) Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte, Viertel): Umriss je Gruppe (eine Gruppe je Block), vereinfacht, jede gemeinsame Grenze einmal
     objs = ndi.find_objects(GRP)
     for gid, sl in enumerate(objs, start=1):
         if sl is None: continue

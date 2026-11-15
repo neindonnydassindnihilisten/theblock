@@ -1433,3 +1433,11 @@ Auf ausdrücklichen Wunsch („pack mir bitte alles nötige für die übergabe i
 Wortlaut (14:25): „Zuerst die fünf Karten zu Vorbilder und messen, daraufhin schauen ob etwas verbessert werden kann, was in den letzten Schritten im letzten Chat vielleicht fehlerhaft war bzw. gebaut wurde ohne die Referenzen zu checken danach weiter“
 - **Vorbilder:** `art/vorbilder/hamburg-1115/`, fünf Karten. Die Grundkarte 1:5000 St. Pauli ist das erste Vorbild mit Flurstücken **und** Maßstab (0,579 m je Bildpunkt, über Maßstabsbalken und Gitter). Auswertung in `stadtbau-regeln.md` (Fassung 5), Messbilder in `art/vorbilder/messung-hamburg-1115/`, Messwerkzeuge `tools/vorbild_gitter.py`, `tools/karte3/mess_bloecke.py`, `tools/karte3/mess_anteile.py`.
 - **Nachprüfung** (`nachpruefung-1115.md`): N1 Altstadt-Blöcke zu flach (Grundstücke etwa 19 m tief, Vorbild 22–30 m), N2 gleich breite Grundstücke, N3 Seitengrenzen nicht rechtwinklig zur eigenen Straße (Fehler gegen SB5, wird beim Einbau behoben), N4 kurze Blockseiten ohne eigene Grundstücke, N5 Rückgrenze (Hinweis), N6 Zeilen der 50er ohne Vorbild, N7 Kaserne (nicht geprüft). N1, N2 und N4 entscheidet der Projektinhaber.
+
+## 15.11.2026, 14:42 – Antworten zu N1, N2, N4, N6
+Antworten (Auswahl in der Rückfrage): N1 „(c) gemischt (Empfehlung)“ · N2 „Ja, streuen (Empfehlung)“ · N4 „Ja, Blockrand rundum (Empfehlung)“ · N6 „Ich suche selbst“
+- **N1:** Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin weiter (Gassen 55–60 m). Eigener Bauzettel und eigene Probe; das Netz der Altstadt wird dafür teilweise neu gelegt. Kommt nach dem Einbau der Teilung.
+- **N2:** Grundstücksbreiten streuen etwa ±30 % um das Ziel, innerhalb min–max, fester Zufall je Block. SB14 (Planstadt) bleibt später gleich breit.
+- **N4:** Blockrand rundum: Kurze Blockseiten ab etwa 55 m bekommen eigene Grundstücke zur Querstraße; Eckgrundstücke etwa so tief wie breit.
+- **N6:** Claude sucht ein Vorbild für die Zeilen der 50er mit Grundstücksgrenzen.
+- N2 und N4 gehen in die Probe der Teilung (mit Vorbild daneben), vor dem Okay für die Stadt.
