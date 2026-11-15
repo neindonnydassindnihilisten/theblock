@@ -12261,6 +12261,71 @@
      "nachweis": "docs/plan/befunde-1115-2007.md"
     }
    ]
+  },
+  {
+   "id": "2026-11-15-2015",
+   "zeit": "2026-11-15 20:15",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "1. Ja 2. Ja · 20:21: „habe dir mit einem roten Oval markiert welchen Bereich ich meinte“ [Anhang: Vergleichsbild Block Bild 5 mit rotem Oval um die langen Streifen]",
+   "bezug": "Antwort auf die zwei Fragen von 20:08: (1) Vorschlag 1–3 als Regel eintragen: Ausnahme „gemeldete Fehler ohne Rückfrage“ streichen, Okay-Sperre in der Abnahme (Codeänderung an tools/abnahme.py, hiermit freigegeben), Drei-Flicken-Grenze; (2) Ursachen der vier Befundgruppen nur lesend nachweisen und berichten – nichts am Generator oder an der Welt ändern. (neue_regel=false: Arbeitsregel, keine Bauregel – keine Probe nötig.)",
+   "okay": {
+    "wortlaut": "1. Ja 2. Ja",
+    "zeit": "20:15",
+    "fuer": "Regeländerung und Okay-Sperre in tools/abnahme.py (Vorschlag 20:08, Punkt 1–3)"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel eingetragen: CLAUDE.md Regel 3 ohne Ausnahme, arbeitsregeln.md, Drei-Flicken-Grenze",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "Okay-Sperre"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Okay-Sperre in der Abnahme mit Gegenprobe (Codeänderung ohne Okay muss fehlschlagen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/abnahme.py",
+       "enthaelt": [
+        "Okay-Sperre"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/abnahme.py --gegenprobe",
+       "erwartet": [
+        "Gegenprobe Okay-Sperre: .*: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ursachen der vier Gruppen (A–D) je an zwei Bildern bis zur Codezeile nachgewiesen, nur lesend; Bericht in befunde-1115-2007.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2007.md",
+       "enthaelt": [
+        "## Ursachen, nachgewiesen"
+       ]
+      }
+     ],
+     "nachweis": "befunde-1115-2007.md, Abschnitt „Ursachen, nachgewiesen“ (fünf Blöcke, Codezeilen, Messungen)"
+    }
+   ]
   }
  ]
 }

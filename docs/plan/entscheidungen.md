@@ -1476,3 +1476,6 @@ Wortlaut: „Bild 1: Es gibt hier einige Grundflächen die ohne Abgrenzung in ei
 Wortlaut 19:37: „Hast du die Probleme auf der ganzen karte geprüft und gefixt? Abgesehen davon, Bild 1: zeigt seltsame texturen innerhalb des grundstücks“ · 19:44: „Viele Stellen haben jetzt noch seltsamere überschneidungen der linien bzw. zu viele unnötige, hast du wieder irgendwas gefixed ohne die ursache zu verstehen? …“
 - Ja, ohne die Ursache zu verstehen (F50). Das Schließen der Flächen von 18:22 ist zurückgenommen (19:45); die Spieldatei hat wieder die Linien von 17:16 und behält die Behebung der hellen Treppen.
 - Ursache: Felder und Linien sind zwei Modelle. Vorschlag zum Okay: `bauzettel-teilung-fassung3.md` (Stand 19:56).
+
+## 15.11.2026, 20:14 – Regel: auch gemeldete Fehler nur mit Okay; Okay-Sperre; Drei-Flicken-Grenze (Auftrag 2015)
+Wortlaut: „1. Ja 2. Ja“ (auf den Vorschlag von 20:08). Eingetragen in CLAUDE.md Regel 3 und `arbeitsregeln.md` Abschnitt 3; Okay-Sperre in `tools/abnahme.py` (Gegenprobe `--gegenprobe`). Ursachen der Befunde nur gelesen und gemessen (`befunde-1115-2007.md`, Stand 20:23); nichts am Generator geändert.

@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 20, 15.11.2026, 19:56)
+# THE BLOCK – Übergabe (Fassung 21, 15.11.2026, 20:23)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F50), `docs/plan/entscheidungen.md`.
 
@@ -80,6 +80,7 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **20:15 (Auftrag 2026-11-15-2015):** Regel „auch gemeldete Fehler nur mit Okay“, **Okay-Sperre** in der Abnahme, Drei-Flicken-Grenze (CLAUDE.md 3). Ursachen der Befunde nachgewiesen, nichts geändert: drei Ursachen im Code (`befunde-1115-2007.md`, „Ursachen, nachgewiesen“). Nächster Schritt: Bauzettel Fassung 3 um L-förmige Blöcke ergänzen, Okay abwarten.
 - **20:08 (Auftrag 2026-11-15-2008):** neun weitere Befunde (`befunde-1115-2007.md`), nichts behoben; Vorschlag, die Ausnahme „gemeldete Fehler ohne Rückfrage“ zu streichen und eine Okay-Sperre in die Abnahme zu bauen – zur Entscheidung.
 - **19:38 (Auftrag 1938, Meldungen 19:37 und 19:44):** Flicken von 18:22 zurückgenommen; Bauzettel Teilung Fassung 3 zum Okay.
 - **17:58 (Auftrag 1758):** Meldung offene Grundflächen und helle Treppen – behoben (F15, `welt3.py`).

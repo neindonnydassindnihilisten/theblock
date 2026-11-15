@@ -41,7 +41,10 @@ Vor jeder Antwort, jedem Vorschlag und jedem Schritt prüft Claude sich selbst:
 - **Nichts bauen ohne Rückfrage.** Vor jedem Bauschritt steht ein **Bauzettel** in der Antwort, und es wird auf das Okay gewartet:
   1. Was genau gebaut wird (Liste). 2. Was ausdrücklich **nicht** dazugehört. 3. Wie viele Bilder generiert werden. 4. Grenzen und Risiken. 5. Woran man sieht, dass es fertig ist. 6. Welche Einträge der Fehlerliste gelten.
 - Klingt eine Nachricht wie ein Auftrag, ist aber nicht eindeutig: nachfragen, nicht bauen.
-- Ohne Rückfrage erlaubt: gemeldete Fehler beheben, Doku nachziehen, Fragen beantworten, Checks laufen lassen.
+- **Auch gemeldete Fehler nur mit Okay** (Regel 15.11.2026, 20:14, Wortlaut „1. Ja 2. Ja“, nach F50; ersetzt die frühere Ausnahme „gemeldete Fehler ohne Rückfrage beheben“): Auf eine Meldung folgt eine Antwort mit (a) Stelle, (b) Ursache bis zur Codezeile, an den Daten nachgewiesen, (c) Vorschlag, (d) Frage „Okay?“ – keine Änderung.
+- Ohne Rückfrage erlaubt: Doku nachziehen, Fragen beantworten, Prüfungen und Messungen laufen lassen, die nichts ändern (Hilfsskripte dafür nur im Arbeitsordner, nicht im Projekt).
+- **Okay-Sperre in der Abnahme** (`tools/abnahme.py`, Gegenprobe `--gegenprobe`): Änderungen an `tools/`, `src/`, `test/`, `dist/`, Kartendaten oder `CLAUDE.md` seit Beginn des Auftrags brauchen im Auftrag das Feld `okay` {wortlaut, zeit}; der Wortlaut muss wörtlich in einem eingetragenen Auftrag stehen.
+- **Drei-Flicken-Grenze:** Kommt dieselbe Art Fehler zum dritten Mal (gleiche Ursache oder gleiches Bild), ist Flicken verboten; nur noch Bauzettel für einen Neubau, mit Okay.
 - **Neu bauen statt flicken**, vorher ansagen, was neu gebaut wird und was wegfällt.
 - **Entfernen nur nach Rückfrage.** Aussehen ändern nur mit ausdrücklichem Okay.
 - **Abnahme-Check ist Pflicht:** Auftrag im Wortlaut vor der Arbeit in `docs/plan/auftraege.json`, am Ende `python3 tools/abnahme.py`, Bericht in die Antwort. „Erfüllt" ohne bestandene Prüfung gibt es nicht.
