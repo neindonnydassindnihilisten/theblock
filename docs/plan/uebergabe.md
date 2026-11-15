@@ -80,6 +80,7 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **20:08 (Auftrag 2026-11-15-2008):** neun weitere Befunde (`befunde-1115-2007.md`), nichts behoben; Vorschlag, die Ausnahme „gemeldete Fehler ohne Rückfrage“ zu streichen und eine Okay-Sperre in die Abnahme zu bauen – zur Entscheidung.
 - **19:38 (Auftrag 1938, Meldungen 19:37 und 19:44):** Flicken von 18:22 zurückgenommen; Bauzettel Teilung Fassung 3 zum Okay.
 - **17:58 (Auftrag 1758):** Meldung offene Grundflächen und helle Treppen – behoben (F15, `welt3.py`).
 - **17:06 (Auftrag 1706):** Okay zur Probe, Stadt gebaut; Siedlung heißt „der 30er“; Suche im Netz (Leipzig Windmühlenstraße, Lübeck Depenau, Gründungsviertel).

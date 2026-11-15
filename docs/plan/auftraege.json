@@ -12221,6 +12221,46 @@
     ],
     "hinweis": "Rücknahme und Bauzettel, keine neue Regel gebaut"
    }
+  },
+  {
+   "id": "2026-11-15-2008",
+   "zeit": "2026-11-15 20:08",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "noch eine sammlung an komischen dingen. Bild 1 immernoch was auch immer das sein soll. Rest: Nicht verbundene Grundstückslinien, offene bereiche die wahrscheinlich zu sein sollten usw. alles einfach unsauber. Ich flehe dich an, bitte hör auf einfach selbst irgendwelche Dinge zu fixen. Wir haben 5 Chats an Erfahrung in denen das oft genug passiert ist, was kann ich denn noch tun außer dir das sagen und als regel eintragen lassen. Selbst nach neuen Chats und Regeln und was weiß ich was, baust du immernoch dinge ohne zu wissen was das ist oder warum [Anhang: neun Bildschirmfotos 20:02–20:05]",
+   "bezug": "Kein Bau, keine Codeänderung. Nur: Befunde aufschreiben (Stellen aus den Bildern), die Frage ehrlich beantworten und einen Vorschlag machen, wie das Selbst-Fixen wirksam verhindert wird – zur Entscheidung des Projektinhabers.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Neun Bilder als Befundliste mit Stellen (Feld → Meter) und Beobachtung, ohne Behebung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2007.md",
+       "enthaelt": [
+        "Feld 289, 120"
+       ]
+      }
+     ],
+     "nachweis": "docs/plan/befunde-1115-2007.md"
+    },
+    {
+     "nr": 2,
+     "text": "Frage „was kann ich noch tun“ beantworten: warum die Regel nicht wirkt und ein Vorschlag, der es mechanisch verhindert – nur als Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1115-2007.md",
+       "enthaelt": [
+        "## Warum die Regel nicht wirkt"
+       ]
+      }
+     ],
+     "nachweis": "docs/plan/befunde-1115-2007.md"
+    }
+   ]
   }
  ]
 }
