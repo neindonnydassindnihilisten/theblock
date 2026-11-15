@@ -13107,6 +13107,69 @@
     "bild": "art/karte3/probe-geometrie-ab.png",
     "stellen": 13
    }
+  },
+  {
+   "id": "2026-11-15-2340",
+   "zeit": "2026-11-15 23:41",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "(sieben Bildschirmfotos ohne Text, 23:40)",
+   "bezug": "Sieben Stellen aus Stand A und Stand B ohne Text gemeldet. Nach Regel 3: nichts beheben; je Stelle nachsehen, was zu sehen ist und ob es schon vor der neuen Teilung so war; Rückfrage.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Je Stelle: was zu sehen ist, seit wann (Vergleich mit der Karte von 21:36), nichts geändert",
+     "status": "teilweise",
+     "fehlt": "Nur gesichtet und mit der Karte von 21:36 verglichen; Ursachen noch nicht bis zur Codezeile nachgewiesen, weil ohne Text unklar ist, was je Bild gemeint ist. Rückfrage gestellt.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "23:41"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: karte.json von 21:36 (Commit f3b51f0), Stand A, Stand B; Linien und Grundstück je Stelle.",
+    "f2": "Nichts angenommen, nur gezählt.",
+    "f3": "Ursachen offen.",
+    "f4": "Vergleich der drei Karten je Stelle.",
+    "f5": "Kein Bild.",
+    "f6": "Nichts geändert; Rückfrage."
+   },
+   "nachtrag": "23:43: „habe vergessen die stellen in den Bildern zu markieren. die gemeinten stellen sind immer um den roten Punkt drum rum.“ Gesichtet und mit der Karte von 21:36 verglichen: Felder, Nutzung, Brücken und Körper sind in 21:36 und Stand A gleich (Bilder 2, 3, 4 kommen nicht aus der neuen Teilung); die schrägen Linien am Rathaus stehen gleich schon in 21:36; Hof-Streifen neben dem Rathaus (Bild 7) und Hof-Formen in Stand B (Bild 1) kommen aus Fassung 4. Nichts geändert; Vorschläge zum Okay."
   }
  ]
 }
