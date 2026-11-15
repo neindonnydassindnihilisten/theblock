@@ -1500,3 +1500,6 @@ Wortlaut: „1. nein 2. Passt lets go“. F1: 35-m-Grenze gilt nicht für Gewerb
 
 ## 15.11.2026, 22:50 – Fassung 4 abgenommen bis auf zwei Stellen; Stand A gebaut, Stand B zum Vergleich (Auftrag 2026-11-15-2250)
 Wortlaut: „… diese zwei Stellen sind eigentlich die einzigen Stellen die mir negativ aufgefallen sind. Ansonsten finde ich alles voll in Ordnung. Bitte fixe die zwei Stellen, und speichere die Version der Karte mit diesen Fixes in aktueller Form. Anschließend setze alle 4 Vorschläge von dir so um wie du es grade vorgeschlagen hast und wir vergleichen“. Beide Stellen an der Ursache behoben; Stadt mit Fassung 4 gebaut und als Stand A gesichert; Vorschläge 1–3 als Stand B gebaut (Gasse = öffentlich und durchgehend, so gelesen aus dem Hamburger Vorbild); Vorschlag 4: kein Vorbild gefunden. Einzelheiten und Messung: `befunde-1115-2250.md`.
+
+## 16.11.2026, 00:06 – Stand A bleibt; Kleinigkeiten behoben (Auftrag 2026-11-16-0006)
+Wortlaut: „Wir bleiben bei A, bessern noch die kleinigkeiten aus und machen weiter.“ Stand B (Gasse, Mindesttiefe) verworfen. Behoben: Hof-Streifen neben dem Rathaus (eine Straßenseite tritt nur dort an, wo sie liegt), schräge Linien und Doppellinie am Rathaus, Kleinstlinien. Offen mit Vorschlag: Markt auf das Raster, Rand der Baufläche zum Grün, Brücke am Stadthafen. Einzelheiten: `befunde-1116-0006.md`.

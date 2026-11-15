@@ -274,6 +274,10 @@ Hier steht fortlaufend, was seit der ersten Ausgabe passiert ist.
 | 13.11., 12:15 | Auftrag: Dev-Buch anfangen, rückblickend schreiben, immer aktualisieren. Ausgabe 1 entsteht. |
 | 13.11., 12:27 | Okay für den Bauzettel „Die Welt liest die ganze Karte“. Über das Buch reden wir später. |
 | 13.11., 12:56 | Lieferung 1 der Welt gebaut: Straßenkanten aus den Linien der Karte statt aus 3-m-Feldern, Bordstein, Markierungen, 611 Zebrastreifen, Parkplätze und Sportplätze. Ein Wächter bricht den Bau ab, wenn die Karte ein Feld hat, das die Welt nicht kennt. Mauer um das Werk als Plan vorgelegt. |
+| 14.11. | Harter Reset auf Karte 3: fast flache Stadt, schlanker Ablauf. Lageplan (Schritt 1), Generator-Grundstufe (Schritt 2) und Nebenstraßen mit Blöcken (Schritt 3) gebaut und abgenommen. |
+| 15.11. | Flächenplan und Grundstücke. Vorbilder gesammelt und vermessen (Lübeck, Stralsund, Wismar, Hamburg, Reutershagen); Stadtbau-Regeln SB1–SB14. Die Teilung der Grundstücke dreimal umgebaut: erst aus dem Feldraster (Treppen, Lücken, Flicken – Fehler F44 bis F51), dann als reine Geometrie mit geraden Schnitten durch Vielecke. Abends Fassung 4: Grundstücke höchstens 35 m tief, großer Rest in der Blockmitte als Hof-Grundstück, Keile zum Nachbarn. Der Projektinhaber nimmt sie am Bild ab (Stand A); eine Vergleichsfassung mit Gassen (Stand B) wird verworfen. Neue Regel: auch gemeldete Fehler werden erst beantwortet und nur mit Okay behoben. |
+
+@bild art/karte3/probe-geometrie-ab.png | Teilung der Grundstücke an 13 Stellen: links Stand A (bleibt), rechts die verworfene Vergleichsfassung mit Gassen.
 
 @bild art/welt/pruef/lieferung1-strassen-auswahl.jpg | Zwei der fünf schrägen Straßen, links vorher (Kanten aus 3-m-Feldern), rechts nachher (Kanten aus den Linien der Karte, mit Markierung).
 

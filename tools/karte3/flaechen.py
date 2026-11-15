@@ -285,7 +285,7 @@ def grenzen(G, geo, M):
         roh.append([float(x0), float(y0), float(x1), float(y1)])
     # (1b) Linien der Teilung als Geometrie (geometrie.linien): stehen, wie die Regel sie schneidet
     for x0, y0, x1, y1 in geo.get('teilung_geo', []):
-        if math.hypot(x1 - x0, y1 - y0) >= .3: roh.append([float(x0), float(y0), float(x1), float(y1)])
+        if math.hypot(x1 - x0, y1 - y0) >= 1.5: roh.append([float(x0), float(y0), float(x1), float(y1)])   # Stücke unter 1,5 m sind Reste kleiner Kerben im Umriss (Meldung 15.11., 23:40 Bild 6)
     # (2) Grenzen zwischen verschiedenen Blöcken (Sonderfläche, Platte, Viertel): Umriss je Gruppe (eine Gruppe je Block), vereinfacht, jede gemeinsame Grenze einmal
     objs = ndi.find_objects(GRP)
     for gid, sl in enumerate(objs, start=1):
@@ -293,6 +293,19 @@ def grenzen(G, geo, M):
         j0, j1, i0, i1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
         m = np.pad((GRP[j0:j1, i0:i1] == gid).astype(float), 1)
         for c in find_contours(m, .5):
+            # Ecken herstellen (Auftrag 16.11., 00:06, Meldung 23:40 Bild 5): find_contours schneidet jede Ecke um ein halbes Feld schräg ab
+            # (zwei Punkte im Abstand 0,7 Felder); die Vereinfachung behielt je Ecke einen davon, so liefen die Seiten eines geraden Rechtecks
+            # (Rathaus) 1,5 m schräg. Jedes solche Punktpaar wird durch die echte Ecke der Felder ersetzt.
+            if len(c) > 4:
+                zu = np.allclose(c[0], c[-1]); q = list(c[:-1] if zu else c); k = 0; neu_ = []
+                if zu and abs(abs(q[-1][0] - q[0][0]) - .5) < 1e-6 and abs(abs(q[-1][1] - q[0][1]) - .5) < 1e-6: q = q[1:] + q[:1]   # nicht mitten in einer Ecke anfangen
+                while k < len(q):
+                    a_, b_ = q[k], q[(k + 1) % len(q)]
+                    if abs(abs(a_[0] - b_[0]) - .5) < 1e-6 and abs(abs(a_[1] - b_[1]) - .5) < 1e-6 and (k + 1 < len(q) or not zu):
+                        ya = a_[0] if abs(a_[0] % 1 - .5) < 1e-6 else b_[0]; xa_ = a_[1] if abs(a_[1] % 1 - .5) < 1e-6 else b_[1]
+                        neu_.append([ya, xa_]); k += 2
+                    else: neu_.append(list(a_)); k += 1
+                c = np.array(neu_ + ([neu_[0]] if zu else []))
             c = approximate_polygon(c, .7)      # 0,7 Felder: gerade genug, und nah an der Grenze der Felder (F11)
             for (ya, xa), (yb, xb) in zip(c, c[1:]):
                 l = math.hypot(xb - xa, yb - ya)

@@ -381,6 +381,8 @@ SOLL[_n] = ('Gemeldete Stelle: längs der schmalen Wege keine schwarzen Linienst
 for _k, (_x, _y, _t) in enumerate([(1660, 779, 'Bild 1 – Ecke an der runden Straße (gemeldet 22:50, behoben)'), (381, 846, 'Bild 2 – große Grundstücke'), (465, 779, 'Bild 3 – Dreiecke'), (728, 928, 'Bild 4 – Hof ohne freie Linie (gemeldet 22:50, behoben)')]):
     _n = 'Test: Meldung 22:12 %s' % _t; TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n)
     SOLL[_n] = ('Teilung Fassung 4: Grundstücke höchstens 35 m tief, großer Rest in der Blockmitte ist ein Hof-Grundstück, Keile gehören zum Nachbarn.', 'Häuser (Lieferung B)')
+_n = 'Test: Meldung 23:40 – Rathaus und Block daneben (behoben)'; TEST.append((_n, 1112.0, 1622.0, 0, -1, 0)); NEU.add(_n)
+SOLL[_n] = ('Gemeldete Stelle: neben dem Rathaus liegen Grundstücke an der Straße statt eines langen Hof-Streifens; die Linien um das Rathaus liegen gerade auf dem Rand der roten Fläche, keine Doppellinie.', 'Häuser (Lieferung B)')
 for _k, _st in enumerate(FL_INFO['geometrie']['stellen'][:12]):
     _was = ', '.join(t for t, c in (('%d Streifen' % _st['streifen'], _st['streifen']), ('Überlappung %.0f m²' % _st['doppelt'], _st['doppelt'] > .005 * _st['flaeche']),
                                        ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse']),

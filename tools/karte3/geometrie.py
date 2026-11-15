@@ -483,18 +483,18 @@ def keil(polys, bhull):
 
 def reihe4(R, front, u_, rng):
     """Reihe mit ihrer Straßenseite: Breiten der Nutzung innerhalb der Seite; jeder Schnitt rechtwinklig zum Stück der Straße, an dem er beginnt;
-    das Endgrundstück reicht höchstens bis max über die Seite hinaus, der Rest dahinter ist Rest. Gibt (Grundstücke, Reste)."""
+    das Endgrundstück reicht höchstens bis max über die Seite hinaus, der Rest dahinter ist Rest. R ist ein Vieleck oder eine Liste von Vielecken
+    (ein Bereich aus mehreren Stücken wird mit denselben Schnitten geteilt). Gibt (Grundstücke, Reste)."""
     # Vorbild: SB5 (rechtwinklig zur eigenen Front, N3), SB6 (Breiten min–max, auch am Ende), Reutershagen (gebogene Straße)
-    u = front['u']; a = R @ u; s0, s1 = front['a'] @ u, front['b'] @ u; lo, hi = max(a.min(), s0), min(a.max(), s1)
-    if hi - lo < 1: return [], [R]
+    Rl = [t for t in (R if isinstance(R, list) else [R]) if len(t) >= 3]
+    if not Rl: return [], []
+    def teil(L_, n, c): return [x for x in (schneide(t, n, c) for t in L_) if len(x) >= 3]
+    u = front['u']; a = np.vstack(Rl) @ u; s0, s1 = front['a'] @ u, front['b'] @ u; lo, hi = max(a.min(), s0), min(a.max(), s1)
+    if hi - lo < 1: return [], Rl
     wl = teilung.breiten(hi - lo, u_, rng); reste = []
     c0 = lo - max(u_['max'] - wl[0], 0); c1 = hi + max(u_['max'] - wl[-1], 0)
-    if a.min() < c0 - .5:
-        r_ = schneide(R, u, c0); R = schneide(R, -u, -c0)
-        if len(r_): reste.append(r_)
-    if a.max() > c1 + .5:
-        r_ = schneide(R, -u, -c1); R = schneide(R, u, c1)
-        if len(r_): reste.append(r_)
+    if a.min() < c0 - .5: reste += teil(Rl, u, c0); Rl = teil(Rl, -u, -c0)
+    if a.max() > c1 + .5: reste += teil(Rl, -u, -c1); Rl = teil(Rl, u, c1)
     kette = [k for k in front.get('kette', []) if k['L'] >= 2] or [front]
     def lokal(c):
         best = None
@@ -504,12 +504,12 @@ def reihe4(R, front, u_, rng):
         k = best[1]; den = k['u'] @ u
         pt = k['a'] + k['u'] * ((c - k['a'] @ u) / den) if abs(den) > 1e-6 else (k['a'] + k['b']) / 2
         return k['u'], pt
-    out = []; rest = R
+    out = []; rest = Rl
     for s in np.cumsum(wl)[:-1]:
-        ul, pt = lokal(lo + s); A = schneide(rest, ul, ul @ pt)
-        if len(A): out.append(dict(polys=[A], seite=front, art='reihe'))
-        rest = schneide(rest, -ul, -(ul @ pt))
-    if len(rest): out.append(dict(polys=[rest], seite=front, art='reihe'))
+        ul, pt = lokal(lo + s); A = teil(rest, ul, ul @ pt)
+        if A: out.append(dict(polys=A, seite=front, art='reihe'))
+        rest = teil(rest, -ul, -(ul @ pt))
+    if rest: out.append(dict(polys=rest, seite=front, art='reihe'))
     return out, reste
 
 
@@ -539,37 +539,38 @@ def teile_stueck4(Q, u_, rng):
           and abs(e['u'] @ u) >= math.cos(math.radians(45))]
     if not TR: TR = [front]
     def bereiche(cap):
-        # jede Fläche geht an die nächste tragende Seite; nacheinander vergeben, damit nichts übrig bleibt (drei Seiten mit zyklischer Vorliebe
-        # ließen sonst eine Lücke – Ursache der freien Linie im Hof, Meldung 15.11., 22:50)
+        # Jede Fläche geht an die nächste tragende Seite. Eine Seite tritt aber nur dort an, wo sie liegt (ihre Länge, dazu höchstens max an jedem
+        # Ende): sonst teilte eine kurze Gegenseite den Block über seine ganze Länge, und hinter der langen Reihe blieb ein Streifen als „Hof“
+        # (Meldung 15.11., 23:40, Bild 7 – Block neben dem Rathaus). Nacheinander vergeben, damit nichts übrig bleibt oder doppelt vergeben wird;
+        # ein Bereich kann dabei aus mehreren Stücken bestehen.
         def halb(e, f):
             ci, cj = e['n'] @ e['a'], f['n'] @ f['a']; dn = e['n'] - f['n']
             if np.linalg.norm(dn) > .15: return dn, ci - cj
             mi, mj = (e['a'] + e['b']) / 2, (f['a'] + f['b']) / 2; nn = mj - mi; return nn, nn @ (mi + mj) / 2
         Rs = []; hinten = []; offen = [rest]
         for i, e in enumerate(TR):
-            R = rest                                             # Bereich der Seite wie bisher: näher an e als an jeder anderen tragenden Seite
-            for j, f in enumerate(TR):
-                if j == i: continue
-                nn, cc = halb(e, f); R = schneide(R, nn, cc)
-                if len(R) == 0: break
-            weiter = []                                          # was dabei niemandem zufällt (zyklische Vorliebe), geht als Rest weiter
+            meins = []; weiter = []
             for Q in offen:
+                stuecke = [Q]
                 for f in TR[i + 1:]:
-                    nn, cc = halb(e, f); w_ = schneide(Q, -nn, -cc); Q = schneide(Q, nn, cc)
-                    if len(w_): weiter.append(w_)
-                    if len(Q) == 0: break
-                for f in TR[:i]:
-                    if len(Q) == 0: break
-                    nn, cc = halb(e, f); x_ = schneide(Q, -nn, -cc); Q = schneide(Q, nn, cc)
-                    if len(x_) and abs(flaeche(x_)) > .5: hinten.append(x_)
+                    nn, cc = halb(e, f); lo_ = f['a'] @ f['u'] - u_['max']; hi_ = f['b'] @ f['u'] + u_['max']; neu_ = []
+                    for t in stuecke:
+                        for x in (schneide(t, f['u'], lo_), schneide(t, -f['u'], -hi_)):
+                            if len(x) >= 3 and abs(flaeche(x)) > .5: neu_.append(x)
+                        mi_ = schneide(schneide(t, -f['u'], -lo_), f['u'], hi_)
+                        if len(mi_) < 3: continue
+                        w_ = schneide(mi_, -nn, -cc); g_ = schneide(mi_, nn, cc)
+                        if len(w_) >= 3 and abs(flaeche(w_)) > .5: weiter.append(w_)
+                        if len(g_) >= 3 and abs(flaeche(g_)) > .5: neu_.append(g_)
+                    stuecke = neu_
+                meins += stuecke
             offen = weiter
-            if cap is not None and len(R):
+            if cap is not None:
                 for k in ([k for k in e.get('kette', []) if k['L'] >= 2] or [e]):       # höchstens cap hinter jedem Stück der Straßenseite
-                    c = k['n'] @ k['a']; h_ = schneide(R, -k['n'], -(c + cap)); R = schneide(R, k['n'], c + cap)
-                    if len(h_): hinten.append(h_)
-                    if len(R) == 0: break
-            Rs.append(R)
-        hinten += [q for q in offen if abs(flaeche(q)) > .5]
+                    c = k['n'] @ k['a']; hinten += [x for x in (schneide(t, -k['n'], -(c + cap)) for t in meins) if len(x) >= 3]
+                    meins = [x for x in (schneide(t, k['n'], c + cap) for t in meins) if len(x) >= 3]
+            Rs.append(meins)
+        hinten += offen
         return Rs, hinten
     cap = TIEFE_MAX if u_['code'] in teilung.BLOCKRAND else None
     Rs, hinten = bereiche(cap)
@@ -578,10 +579,8 @@ def teile_stueck4(Q, u_, rng):
     reste += hinten
     # Flächen, die keiner tragenden Seite am nächsten liegen, gibt es nicht (Teilung nach der nächsten Seite deckt alles); Reihen schneiden
     for R, e in zip(Rs, TR):
-        if len(R):
-            R = sauber(R)
-            if len(R):
-                p_, r_ = reihe4(R, e, u_, rng); teile_ += p_; reste += r_
+        R = [t for t in (sauber(t) for t in R) if len(t) >= 3]
+        if R: p_, r_ = reihe4(R, e, u_, rng); teile_ += p_; reste += r_
     return teile_, reste
 
 
@@ -720,12 +719,17 @@ def linien4(P, U, tol=.15):
     PE = _kanten_arr([P]); out = []
     for g in U:
         for i, t in enumerate(g['polys']):
-            andere = _kanten_arr([q for j, q in enumerate(g['polys']) if j != i]); weg = np.vstack([PE, andere]) if len(andere) else PE
+            andere0 = _kanten_arr([q for j, q in enumerate(g['polys']) if j != i]); eigen = _kanten_arr([t])
             for k in range(len(t)):
+                # auch die übrigen Kanten desselben Vielecks: ein Steg (hin und zurück auf derselben Linie, Breite null) ist keine Grenze
+                andere = np.vstack([andere0.reshape(-1, 4), np.delete(eigen, k, 0)]); weg = np.vstack([PE, andere])
                 a, b = t[k], t[(k + 1) % len(t)]; v = b - a; L = np.linalg.norm(v)
                 if L < .3: continue
                 u = v / L; n = np.array([-u[1], u[0]])
-                m = (np.abs((weg[:, :2] - a) @ n) < max(tol, .4)) & (np.abs((weg[:, 2:] - a) @ n) < max(tol, .4))
+                # Umriss: bis 1 m daneben gilt als auf dem Umriss (Stücke der L-Teilung liegen bis 1 m neben der Blockkante – sonst Doppellinie
+                # neben der Grenze zur Sonderfläche, Meldung 15.11., 23:40 Bild 5); Vielecke desselben Grundstücks: deckungsgleich
+                dq = np.r_[np.full(len(PE), 1.0), np.full(len(weg) - len(PE), max(tol, .4))]
+                m = (np.abs((weg[:, :2] - a) @ n) < dq) & (np.abs((weg[:, 2:] - a) @ n) < dq)
                 iv = sorted((max(min(c, d), 0), min(max(c, d), L)) for c, d in zip((weg[m, :2] - a) @ u, (weg[m, 2:] - a) @ u) if min(max(c, d), L) - max(min(c, d), 0) > 0)
                 pos = 0.0
                 for c, d in iv + [(L, L)]:

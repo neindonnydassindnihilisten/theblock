@@ -13170,6 +13170,117 @@
     "f6": "Nichts geändert an Code, Karte oder Spieldatei; kleinster Schritt ist die Antwort mit Vorschlägen und die Frage nach dem Okay."
    },
    "nachtrag": "23:43: „habe vergessen die stellen in den Bildern zu markieren. die gemeinten stellen sind immer um den roten Punkt drum rum.“ Gesichtet und mit der Karte von 21:36 verglichen: Felder, Nutzung, Brücken und Körper sind in 21:36 und Stand A gleich (Bilder 2, 3, 4 kommen nicht aus der neuen Teilung); die schrägen Linien am Rathaus stehen gleich schon in 21:36; Hof-Streifen neben dem Rathaus (Bild 7) und Hof-Formen in Stand B (Bild 1) kommen aus Fassung 4. Nichts geändert; Vorschläge zum Okay."
+  },
+  {
+   "id": "2026-11-16-0006",
+   "zeit": "2026-11-16 00:06",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Wir bleiben bei A, bessern noch die kleinigkeiten aus und machen weiter.",
+   "bezug": "Entscheidung: Stand A bleibt. Okay zu den Vorschlägen von 23:50 zu den sieben Stellen (Meldung 23:40): (1) Hof-Streifen neben dem Rathaus, (2) schräge Linien am Rathaus und Linienenden am Markt – erst Ursache bis zur Codezeile, dann beheben; (3) Rand Gewerbe/Grün und (4) Brücke: Ursache nachsehen, nur beheben, wenn es eine Kleinigkeit ist, sonst Vorschlag.",
+   "okay": {
+    "wortlaut": "Wir bleiben bei A, bessern noch die kleinigkeiten aus und machen weiter.",
+    "zeit": "00:06",
+    "fuer": "geometrie.py, flaechen.py, gen.py (Kleinigkeiten an Stand A); Karte und Spieldatei"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Hof-Streifen neben dem Rathaus (Bild 7): Ursache, Behebung, Messung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1116-0006.md",
+       "enthaelt": [
+        "Behoben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Schräge und doppelte Linien am Rathaus, Linienenden am Markt (Bild 5, 6): Ursache bis zur Codezeile, Behebung, Messung",
+     "status": "teilweise",
+     "fehlt": "Linienenden am Markt: Ursache gefunden (Markt liegt nicht auf dem 3-m-Raster), nicht behoben – Änderung der Lage, Rückfrage.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1116-0006.md",
+       "enthaelt": [
+        "Behoben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rand Gewerbe/Grün (Bild 3, 4) und Brücke (Bild 2): Ursache nachgesehen; behoben oder Vorschlag",
+     "status": "teilweise",
+     "fehlt": "Rand Gewerbe/Grün: Ursache Feldraster, eigener Bauzettel vorgeschlagen. Brücke: Ursache nicht untersucht.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1116-0006.md",
+       "enthaelt": [
+        "Behoben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Karte und Spieldatei neu, Ladetest; die 13 abgenommenen Probestellen unverändert",
+     "status": "teilweise",
+     "fehlt": "An den 13 Probestellen ändert sich Bild 5 (Hof mit Straßenfront wird zu Reihen); F14 38 → 44, F13 16 → 17.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1116-0006.md",
+       "enthaelt": [
+        "Behoben"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Block neben dem Rathaus (ohne die Felder der Sonderfläche, wie im Generator), Linien der Karte am Rathaus und am Markt, Felder an den Gewerbe-Stellen.",
+    "f2": "An den Daten geprüft: Westreihe nur 13 m tief, Rest 1 078 m²; Linien am Rathaus genau ein halbes Feld (1,5 m) schräg; Markt-Vieleck bei x 1120 statt auf dem Raster.",
+    "f3": "Ursachen bis zur Funktion: bereiche() in teile_stueck4; find_contours und approximate_polygon in flaechen.grenzen Schritt 2; Steg in linien4.",
+    "f4": "Vergleich der Messzeilen an den 13 Probestellen vor und nach jeder Änderung; Bauprüfung Stand A vorher und jetzt; Bild vorher/nachher.",
+    "f5": "Bild art/karte3/pruef-rathaus-0006.png; Sprungpunkt „Test: Meldung 23:40 – Rathaus und Block daneben“.",
+    "f6": "Nur die genannten Stellen im Code; Markt, Gewerberand und Brücke nicht angefasst."
+   }
   }
  ]
 }
