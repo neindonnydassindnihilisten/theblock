@@ -28,9 +28,10 @@ MUSTER = {   # Abstand der Straßen (lang × kurz, Meter), Klasse, Winkelstreuun
 # Zielgrößen der Blöcke je Viertel (ha), aus dem Bauzettel; Altstadt seit 19:23 mit 30 m Knotenabstand. Prüfer (K5) und Sonderflächen lesen diese Tabelle.
 ZIEL = {'Altstadt': (.06, .5), 'Hafenvorstadt mit der Meile': (.2, .9), 'Ostvorstadt': (.3, 1.1), 'Nordvorstadt': (.3, 1.1),
         'Bahnhofsviertel': (.4, 1.4), 'Platte West': (1.5, 9), 'Platte Ost': (1.5, 9), 'Hafen West': (.6, 3.0), 'Gewerbe am Güterbahnhof': (.5, 3.0)}
-# Sonderflächen (Vorschlag, „Lass probieren“ 20:45): Blöcke über das Doppelte der Obergrenze, die das Teilen nicht kleiner bekommt, je Viertel der Größe nach
-SONDER_NUTZUNG = {'Altstadt': ['Kirche mit Kirchhof', 'Schule', 'Hospital (Stift)'], 'Nordvorstadt': ['Krankenhaus', 'Schule mit Sportplatz', 'Friedhof'],
-                  'Ostvorstadt': ['ehemalige Kaserne', 'Schule'], 'Bahnhofsviertel': ['Post'], 'Hafenvorstadt mit der Meile': ['Markthalle']}
+# Sonderflächen (Lieferung A): feste Flächen aus der Lage (lage.json, sonderflaechen). Fläche des Grundstücks nach Vorbild (ha) – Planbild, Generator und Prüfer lesen diese Tabelle.
+# Rathaus am Markt 0,15–0,4; Hauptkirche mit Kirchhof 0,5–1,2; Stadtmuseum 0,3–0,8; Hospital mit Hof 0,35–0,8; Flohmarkt-Hof 0,2–0,5; Kaserne 5–10; Bezirkskrankenhaus 3–6; Fabrik um 1900 1,2–3
+SONDER_FLAECHE = {'Rathaus': (.15, .4), 'Kirche mit Kirchhof': (.5, 1.2), 'Museum': (.3, .8), 'Hospital (Stift)': (.35, .8), 'Flohmarkt': (.2, .5),
+                  'ehemalige Kaserne': (5, 10), 'Krankenhaus': (3, 6), 'ehemalige Fabrik': (1.2, 3.0)}
 PLATTE = ('Platte West', 'Platte Ost'); RING_ABSTAND = 52.0
 RADIUS = dict(sammel=18.0, wohn=18.0, gasse=18.0, weg=8.0)          # Wege: Bogen 8 m statt Knick (Meldung 23:20)          # S16: Kurven außer Schnell- und Hauptstraße mindestens 6 Felder (18 m) Radius
 WENDE_R = dict(sammel=12.5, wohn=11.0, gasse=11.0)         # Wendekreis (Fahrbahn, Radius): 22 m Durchmesser für Müllwagen (Halle), 25 m für Lastzug/Wendeschleife (Landkreis Potsdam-Mittelmark)
@@ -103,12 +104,71 @@ def _parallel_nah(S, x, y, rl, grenze=38.0, winkel=20.0):
     return bool(np.any((d < grenze) & (d >= 1) & (seit > 8) & (c > math.cos(math.radians(winkel)))))
 
 
+def _neben(S, x, y, rl, grenze, winkel=20.0):
+    """Läuft die Richtung rl am Punkt (x, y) neben einem Segment von S her – seitlich näher als grenze, fast parallel, und der Punkt liegt NEBEN dem Segment
+    (Fußpunkt im Inneren)? Für die Seiten der Sonderflächen: anders als _parallel_nah zählt hier auch 1–8 m seitlich (eine Linie, die 4 m neben der Seite herläuft,
+    ist keine Fortsetzung). Eine Linie in gerader Verlängerung hinter dem Ende der Seite zählt nicht."""
+    if not len(S): return False
+    dx = S[:, 2] - S[:, 0]; dy = S[:, 3] - S[:, 1]; l2 = dx * dx + dy * dy; t = ((x - S[:, 0]) * dx + (y - S[:, 1]) * dy) / l2
+    seit = np.abs((x - S[:, 0]) * dy - (y - S[:, 1]) * dx) / np.sqrt(l2); c = np.abs(dx * rl[0] + dy * rl[1]) / np.sqrt(l2)
+    return bool(np.any((t > .02) & (t < .98) & (seit < grenze) & (c > math.cos(math.radians(winkel)))))
+
+
 def _quer_seg(S, q, lin):
     """Unter den Segmenten durch q (bis 1,5 m) das, das am steilsten zur Richtung lin steht."""
     dx = S[:, 2] - S[:, 0]; dy = S[:, 3] - S[:, 1]; l2 = dx * dx + dy * dy; t = np.clip(((q[0] - S[:, 0]) * dx + (q[1] - S[:, 1]) * dy) / l2, 0, 1)
     d = np.hypot(S[:, 0] + t * dx - q[0], S[:, 1] + t * dy - q[1]); nah = np.nonzero(d < 1.5)[0]
     if not len(nah): return int(np.argmin(d))
     return int(max(nah, key=lambda i: abs(lin[0] * dy[i] - lin[1] * dx[i]) / math.sqrt(l2[i])))
+
+
+def sonder_seiten(sf, strassen, plaetze):
+    """Seiten einer Sonderfläche (Lage, sonderflaechen) gegen das bleibende Netz: „bestehend“ (die ganze Seite liegt bis 3 m an einer Straße), „platz“ (am Rand eines
+    Platzes), „nachbar“ (laut Lage: grenzt an andere Grundstücke), sonst „neu“ (wird Straße der Klasse sf['kl']). Grundstück = Ring abzüglich der halben Straßenbreite.
+    Gemeinsam für Generator (bauen, Schritt 1b), Planbild (plan_sonder.py) und Prüfer – eine Regel an einer Stelle (F43)."""
+    x0, y0, x1, y1 = sf['ring']; out = []; ins = {}
+    pl = [np.array(p_['p'], float) for p_ in plaetze]
+    def am_platz(q):
+        for P in pl:
+            for a, b in zip(P, np.roll(P, -1, 0)):
+                d = b - a; t = np.clip((q - a) @ d / (d @ d), 0, 1)
+                if np.linalg.norm(q - a - t * d) <= 3.0: return True
+        return False
+    for nm, a, b in (('Nord', (x0, y0), (x1, y0)), ('Ost', (x1, y0), (x1, y1)), ('Süd', (x0, y1), (x1, y1)), ('West', (x0, y0), (x0, y1))):
+        pts = [np.array(a, float) + (np.array(b, float) - np.array(a, float)) * f for f in np.linspace(.08, .92, 12)]
+        if sf.get('seiten', {}).get(nm) == 'nachbar': out.append((nm, 'nachbar', '', a, b)); ins[nm] = 0.0; continue
+        if all(am_platz(q) for q in pts): out.append((nm, 'platz', '', a, b)); ins[nm] = 0.0; continue
+        treff = []
+        for q in pts:
+            best = (1e9, None)
+            for st in strassen:
+                for c, e in zip(st['p'], st['p'][1:]):
+                    c_, e_ = np.array(c, float), np.array(e, float); d = e_ - c_; l2 = d @ d
+                    if l2 < 1e-9: continue
+                    t = np.clip((q - c_) @ d / l2, 0, 1); dd = float(np.linalg.norm(q - c_ - t * d))
+                    if dd < best[0]: best = (dd, st)
+            treff.append(best)
+        if all(d <= 3.0 for d, _ in treff):
+            st = treff[len(treff) // 2][1]; out.append((nm, 'bestehend', st['n'], a, b)); ins[nm] = st['w'] / 2 + st['sw']
+        else:
+            w, sw = BREITE[sf['kl']]; out.append((nm, 'neu', sf['kl'], a, b)); ins[nm] = w / 2 + sw
+    return out, (x0 + ins['West'], y0 + ins['Nord'], x1 - ins['Ost'], y1 - ins['Süd'])
+
+
+def sonder_linien(seiten):
+    """Zusammenhängende neue Seiten (im Uhrzeigersinn) als je eine Linie; alle vier neu: geschlossener Ring, der in der Mitte der Nordseite beginnt (Ecken bekommen Bögen)."""
+    ecken = [seiten[0][3], seiten[1][3], seiten[2][4], seiten[2][3]]        # NW, NO, SO, SW
+    neu = [s_[1] == 'neu' for s_ in seiten]
+    if all(neu):
+        m = [(ecken[0][0] + ecken[1][0]) / 2, ecken[0][1]]
+        return [[m, list(ecken[1]), list(ecken[2]), list(ecken[3]), list(ecken[0]), m]]
+    out = []; start = next(k for k in range(4) if not neu[k])
+    k = (start + 1) % 4; lauf = []
+    for _ in range(4):
+        if neu[k]: lauf.append(k)
+        if (not neu[k] or _ == 3) and lauf: out.append([list(ecken[j]) for j in lauf] + [list(ecken[(lauf[-1] + 1) % 4])]); lauf = []
+        k = (k + 1) % 4
+    return out
 
 
 def _naechst(S, x, y):
@@ -174,6 +234,48 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
     _ww = [[_c[0] + (x - _c[0]) * 1.07, _c[1] + (y - _c[1]) * 1.07] for x, y in _w]
     strasse('Wallweg', 'weg', [[776.5, 1985.0]] + _ww + [[1500.0, 1578.6]], 'Wallanlagen')      # endet an Kaistraße und Osttorstraße, nicht mitten im Grün (Meldung 00:00, Bild 4)
 
+    # 1b. Sonderflächen (Lage, sonderflaechen; Lieferung A): neue Seiten als feste Straßen, das Grundstück spart das Teilen aus
+    RES = np.zeros(T.shape, bool); SONDER = []; plan_ = []
+    for sf in L.get('sonderflaechen', []):
+        seiten_, grund = sonder_seiten(sf, haupt + neu, L.get('plaetze', []))
+        gx0, gy0, gx1, gy1 = grund; RES |= (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1); plan_.append((sf, seiten_, grund))
+    gassen_ = []
+    for sf, seiten_, grund in plan_:
+        # Gassen (Altstadt): jede neue Seite eine eigene gerade Gasse (Altstadt-Raster, keine 18-m-Bögen um kleine Blöcke); sonst zusammenhängende Seiten als eine Linie mit Bögen (S16)
+        linien = [[list(a_), list(b_)] for _, art_, _, a_, b_ in seiten_ if art_ == 'neu'] if sf['kl'] == 'gasse' else sonder_linien(seiten_)
+        namen = []
+        for p_ in linien:
+            st_ = strasse(name(sf['viertel']), sf['kl'], p_, sf['viertel'], sonder=sf['n']); namen.append(st_['n'])
+            if sf['kl'] == 'gasse': gassen_.append(st_)
+        SONDER.append(dict(n=sf['n'], viertel=sf['viertel'], grund=[round(v, 1) for v in grund], ring=sf['ring'], seiten=[[a_, b_, c_] for a_, b_, c_, *_ in seiten_], strassen=namen, vorbild=sf.get('vorbild', '')))
+    # Gassen an Sonderflächen laufen gerade bis zur nächsten Straße durch (höchstens 160 m), wie in einer gewachsenen Altstadt: Die Ecken werden Kreuzungen, und zwischen
+    # Sonderfläche und Torstraße bleiben keine U-förmigen Restblöcke, die das Teilen nicht kleiner bekommt (gefunden 15.11.: 1,9 ha um die Kirche)
+    verlaengert = 0
+    for st_ in gassen_:
+        p_ = st_['p']
+        for ie in (0, 1):
+            e_ = np.array(p_[0] if ie == 0 else p_[-1], float); n_ = np.array(p_[1] if ie == 0 else p_[-2], float); u_ = (e_ - n_) / np.linalg.norm(e_ - n_)
+            andere_ = [x_ for x_ in haupt + neu if x_ is not st_ and x_['kl'] in FAHR]; S_ = _segs(andere_, True); STR_ = _segstr(andere_, True); ziel_ = None
+            for f_ in np.arange(2.0, 160.1, 1.0):
+                q_ = e_ + u_ * f_; j_, i_ = int(q_[1] / M), int(q_[0] / M)
+                if not (0 <= j_ < T.shape[0] and 0 <= i_ < T.shape[1]) or RES[j_, i_] or WASSER[j_, i_] or any(pm[j_, i_] for pm in plaetze_masken): break
+                if f_ > 6 and _neben(S_, q_[0], q_[1], u_, 32.0): break          # S10: nicht neben einer anderen Straße her
+                d_, qq_, si_ = _naechst(S_, *q_)
+                if d_ <= 1.0: ziel_ = (qq_, si_); break
+            if ziel_ is None: continue
+            qq_, si_ = ziel_; sg_ = S_[si_]; t_ = (sg_[2:] - sg_[:2]) / np.linalg.norm(sg_[2:] - sg_[:2])
+            if abs(float(t_ @ u_)) > math.cos(math.radians(75)): continue          # S3: rechtwinklig (75–105°) auf die Zielstraße, sonst nicht verlängern
+            S_l = _segs([dict(p=STR_[si_], kl='wohn')], True); knoten_ = [tuple(q__) for x_ in andere_ for q__ in (x_['p'][0], x_['p'][-1]) if x_['p'] is not STR_[si_] and _naechst(S_l, *q__)[0] < 1.5]
+            if any(1.5 < math.dist(qq_, k_) < 32.0 for k_ in knoten_): continue     # S6: kein Knoten 1,5–32 m daneben auf der Zielstraße
+            ziel_ = qq_
+            if ie == 0: p_.insert(0, [round(ziel_[0], 2), round(ziel_[1], 2)])
+            else: p_.append([round(ziel_[0], 2), round(ziel_[1], 2)])
+            verlaengert += 1
+        eintragen(st_)
+    SCHNELL = np.zeros(T.shape, bool)
+    for s_ in haupt:
+        if s_['kl'] == 'schnell': SCHNELL |= band(s_) <= s_['w'] / 2
+    S_SONDER = _segs([s_ for s_ in neu if s_.get('sonder')], True); SONDER_P = {id(s_['p']) for s_ in neu if s_.get('sonder')}
     # 4. Teilen je Viertel
     VM = {}
     for v in L['viertel']:
@@ -222,6 +324,16 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
     def pfad_bauen(enden, lin, S, w, sw, par=38.0):
         """Linie mit Einschwenken (S3); False, wenn sie dicht und parallel neben einer Straße läuft (S10) oder dem Wasser zu nah kommt."""
         a, b = enden[0][1], enden[1][1]
+        # Kurze Verbindung zwischen zwei parallelen Straßen (z. B. zwischen zwei Sonderflächen): gerade und rechtwinklig statt schräg (Streuung der Altstadt) –
+        # sonst bleibt zwischen den beiden Einschwenk-Stücken ein Knick, für den der Bogen nicht passt (15.11.)
+        if enden[0][0] == 'strasse' and enden[1][0] == 'strasse' and math.dist(a, b) < 90 and any(id(SEGSTR[e_[2]]) in SONDER_P for e_ in enden):
+            s0, s1 = S[enden[0][2]], S[enden[1][2]]; t0 = (s0[2:] - s0[:2]) / np.linalg.norm(s0[2:] - s0[:2]); t1 = (s1[2:] - s1[:2]) / np.linalg.norm(s1[2:] - s1[:2])
+            if abs(t0[0] * t1[1] - t0[1] * t1[0]) < math.sin(math.radians(5)):
+                A_ = np.array(a, float); fb = s1[:2] + ((A_ - s1[:2]) @ t1) * t1; tt_ = (fb - s1[:2]) @ t1
+                S_l1 = _segs([dict(p=SEGSTR[enden[1][2]], kl='wohn')], True)
+                frei_ = not any(1.5 < math.dist(fb, k_) < 32.0 and _naechst(S_l1, *k_)[0] < 1.5 for k_ in KNOTEN)       # S5/S6 auch nach dem Geradesetzen
+                if .3 < math.dist(fb, b) < 6 and 0 <= tt_ <= np.linalg.norm(s1[2:] - s1[:2]) and frei_:
+                    b = (float(fb[0]), float(fb[1])); enden[1] = ('strasse', b, enden[1][2])
         pfad = [list(a), list(b)]
         for idx, (art, qq, si) in ((0, enden[0]), (1, enden[1])):      # Einschwenken (S3): die letzten EINSCHWENK m rechtwinklig auf der Zielstraße
             if art != 'strasse': continue
@@ -264,6 +376,27 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                     q_ = a_ + (b_ - a_) * (f_ / ls); j_, i_ = min(int(q_[1] / M), T.shape[0] - 1), min(int(q_[0] / M), T.shape[1] - 1)
                     if GRUEN[j_, i_] and T[j_, i_] in (3, 8): gr_ += 1
             if gr_ > 6: zu_nah = True
+        # nicht neben einer Seite einer Sonderfläche herlaufen (gefunden 15.11.: Gassen 3–5 m neben dem Hospital, die _parallel_nah als Fortsetzung durchließ)
+        if not zu_nah and len(S_SONDER):
+            for (a_, b_) in zip(pf_, pf_[1:]):
+                a_, b_ = np.array(a_), np.array(b_); ls = np.linalg.norm(b_ - a_)
+                if ls < 1: continue
+                rl = (b_ - a_) / ls
+                for f_ in np.arange(0, ls, 3.0):
+                    q_ = a_ + rl * f_
+                    if min(np.linalg.norm(q_ - np.array(pfad[0])), np.linalg.norm(q_ - np.array(pfad[-1]))) < 6: continue
+                    if _neben(S_SONDER, q_[0], q_[1], rl, par): zu_nah = True; break
+                if zu_nah: break
+        # nie durch eine Sonderfläche (auch nicht mit dem Band der Straße)
+        if not zu_nah:
+            for (a_, b_) in zip(pfad, pfad[1:]):
+                a_, b_ = np.array(a_), np.array(b_); ls = np.linalg.norm(b_ - a_)
+                for f_ in np.arange(0, ls + .1, 1.5):
+                    q_ = a_ + (b_ - a_) * (f_ / max(ls, 1e-6)); i_, j_ = int(q_[0] / M), int(q_[1] / M)
+                    # nur das Feld der Mittellinie: eine Gasse, die an der Ringstraße endet, liegt mit dem Ende am Rand der Fläche (die erste Fassung mit
+                    # Feldern rundum verwarf genau diese Linien – 15.11., Altstadt blieb ungeteilt); neben der Seite her fängt _neben ab
+                    if 0 <= i_ < T.shape[1] and 0 <= j_ < T.shape[0] and RES[j_, i_]: zu_nah = True; break
+                if zu_nah: break
         # S16: für jeden Knick muss der Bogen mit vollem Radius auf die Schenkel passen
         for k_ in range(1, len(pfad) - 1):
             a_, b_, c_ = (np.array(q) for q in pfad[k_ - 1:k_ + 2]); u1 = b_ - a_; u2 = c_ - b_; l1 = np.linalg.norm(u1); l2 = np.linalg.norm(u2)
@@ -275,7 +408,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
     for vn, cfg in MUSTER.items():
         kl = cfg['kl']; w, sw = BREITE[kl]; einbahn = 1
         T[VM[vn] & DAMM & (T == 8)] = 3                             # Streifen am Bahndamm: Bahnböschung, kein Bauland
-        frei = VM[vn] & np.isin(T, (3, 8)) & ~PLM & ~DAMM
+        frei = VM[vn] & np.isin(T, (3, 8)) & ~PLM & ~DAMM & ~RES      # Sonderflächen teilt niemand
         if kl != 'weg': frei &= ~GRUEN                              # Viertel überlappen am Rand: Grün ohne Autos gehört nicht zur Fläche der Fahrstraßen
         lab, n = ndi.label(frei); stapel = [(lab == k, None) for k in range(1, n + 1)]
         runden = 0
@@ -341,7 +474,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                           for f_ in np.arange(0, lg_, 3.0):
                               q_ = A_ + lin_c * f_; j_, i_ = min(int(q_[1] / M), T.shape[0] - 1), min(int(q_[0] / M), T.shape[1] - 1)
                               if m[j_, i_]: drin += 1
-                              elif 15 < f_ < lg_ - 15 and T[j_, i_] in (1, 2, 4, 5): quer = True; break
+                              elif 15 < f_ < lg_ - 15 and (T[j_, i_] in (1, 2, 4, 5) or RES[j_, i_]): quer = True; break
                           if quer or drin * 3.0 < lg_ - 40: grund['paar'] = grund.get('paar', 0) + 1; continue
                           enden = [('strasse', tuple(A_), _quer_seg(S, A_, lin_c)), ('strasse', tuple(B_), _quer_seg(S, B_, lin_c))]      # Zielstraße ist die quer liegende, nicht die Einmündung gegenüber
                       else:
@@ -361,6 +494,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                                   if min(x, y, G - x, G - y) <= 3:
                                       # Kartenrand: offen sind nur die Hauptstraßen der Lage (Meile, Hafenstraße); eine neue Fahrstraße endet davor mit Wendestelle
                                       treffer = ('rand', (x, y), -1) if kl == 'weg' else ('wende', tuple(np.array((x, y)) - lin * sg * (w / 2 + sw + WENDE_R.get(kl, 0) + 2)), -1); break
+                                  if RES[j_, i_]: break                                      # an eine Sonderfläche ohne Straße stößt keine Teilung (Grundstücksgrenze)
                                   if PLM[j_, i_]: treffer = ('platz', (x, y), -1); break   # endet am Markt; das letzte Stück wird danach Fußgängerzone (Entscheidung 20:52, Variante A)
                                   if DAMM[j_, i_] and kl == 'weg': treffer = ('zaun', tuple(e + lin * sg * max(schritt - 2, 0)), -1); break   # Weg endet am Zaun zum Bahndamm
                                   if DAMM[j_, i_] and not (stufe == 1 and 'gleis' in cfg.get('enden', ())): break   # nie durch den Bahndamm (Unterführungen gibt es nur an Hauptstraßen)
@@ -437,14 +571,16 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                   if best: break
             if best is None:
                 stopp += 1
-                if kl != 'weg' and m.sum() * M * M > 10000 and set(grund) <= {'ende', 'klein', 'wenig'}:
+                an_schnell = bool((ndi.binary_dilation(m, iterations=4) & SCHNELL).any())
+                if kl != 'weg' and m.sum() * M * M > 10000 and (set(grund) <= {'ende', 'klein', 'wenig'} or (an_schnell and kl == 'wohn' and Lv < 1.25 * cfg['ts'])):     # schmaler Rest an der Schnellstraße im Wohnviertel: Lärmschutzgrün (15.11.; Gewerbe bleibt Bauland – zweiter Prüfer)
                     T[m & (T == 8)] = 3; gruen_a5[0] += 1                  # A5: Restfläche ohne jeden Anschluss (Zwickel zwischen Chaussee, Damm und Grün) wird Grün
                     continue
                 if DEBUG and m.sum() * M * M > 15000: print('  ! %s nicht geteilt %.2f ha bei' % (vn, m.sum() * M * M / 1e4), c.round(), 'Lu %.0f Lv %.0f' % (Lu, Lv), grund, flush=True)
                 continue
             enden, lin, pfad = best
             x = {}
-            if cfg.get('einbahn') and all(e_[0] == 'strasse' for e_ in enden): x['einbahn'] = einbahn; einbahn = -einbahn
+            an_sonder = any(e_[0] == 'strasse' and id(SEGSTR[e_[2]]) in SONDER_P for e_ in enden)      # an einer Sonderfläche: in beide Richtungen (sonst kommt man dort nicht wieder heraus, S11)
+            if cfg.get('einbahn') and all(e_[0] == 'strasse' for e_ in enden) and not an_sonder: x['einbahn'] = einbahn; einbahn = -einbahn
             if any(e_[0] == 'wende' for e_ in enden): x['wende'] = [i_ for i_, e_ in enumerate(enden) if e_[0] == 'wende']; wenden += len(x['wende'])
             if any(e_[0] == 'zaun' for e_ in enden): x['zaun'] = [i_ for i_, e_ in enumerate(enden) if e_[0] == 'zaun']
             s = strasse(name(vn), kl, pfad, vn, **x)
@@ -521,7 +657,7 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
                 if x_.get('einbahn') and _bogen_von(x_['p'], q_)[0] < 2.0: x_.pop('einbahn')
     # 5. Wendekreise an allen Wendestellen (Fahrbahn rund, Gehweg drumherum). Mitte so nah am Ende wie möglich, notfalls zur Seite oder zurück versetzt,
     #    damit der Kreis samt Gehweg nicht ins Wasser, auf den Damm, auf einen Körper oder einen Platz reicht.
-    schlecht = WASSER | DAMM | np.isin(T, (5, 9)) | PLM
+    schlecht = WASSER | DAMM | np.isin(T, (5, 9)) | PLM | RES
     schlecht[0, :] = schlecht[-1, :] = schlecht[:, 0] = schlecht[:, -1] = True     # Kartenrand (Geländer)
     DB = ndi.distance_transform_edt(~schlecht) * M
     WK = []; ohne_platz = []
@@ -542,4 +678,4 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             cx_, cy_ = best_[1]; d = np.hypot(X - cx_, Y - cy_)
             T[(d <= R + s_['sw']) & np.isin(T, (3, 8))] = 2; T[(d <= R) & np.isin(T, (2, 3, 8))] = 1
             WK.append(dict(x=round(float(cx_), 1), y=round(float(cy_), 1), r=R, sw=s_['sw'], strasse=s_['n'], ende=ie))
-    return neu, dict(gestoppt=stopp, gruen_a5=gruen_a5[0], fussgaengerzonen=len(fz_neu), wendestellen=wenden, wendekreise=len(WK), ohne_platz=ohne_platz), WK
+    return neu, dict(sonder=SONDER, sonder_verlaengert=verlaengert, gestoppt=stopp, gruen_a5=gruen_a5[0], fussgaengerzonen=len(fz_neu), wendestellen=wenden, wendekreise=len(WK), ohne_platz=ohne_platz), WK

@@ -285,11 +285,14 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'karte3')); import netz as _NETZ
 ZIEL = _NETZ.ZIEL                                                       # eine Tabelle für Generator und Prüfer (netz.py)
 cx = (np.arange(N) + .5) * M; X, Y = np.meshgrid(cx, cx); PTS = np.c_[X.ravel(), Y.ravel()]
 rest = 0; k5 = []; gross = []
+SONDER = K.get('sonderflaechen', []); SMASKE = np.zeros((N, N), bool)          # Sonderflächen sind keine gewöhnlichen Blöcke: aus K5/K5b heraus, eigene Prüfung K5c
+SONDER = [sf for sf in SONDER if 'grund' in sf]      # alte Karten: Vorschläge ohne Grundstück zählen nicht
+for sf in SONDER: gx0, gy0, gx1, gy1 = sf['grund']; SMASKE |= (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1)
 for vn, (lo, hi) in ZIEL.items():
     vm = VP[vn].contains_points(PTS).reshape(N, N)
     for o in next(v for v in LG['viertel'] if v['n'] == vn).get('ohne', []): vm &= ~VP[o].contains_points(PTS).reshape(N, N)
     for _p in K.get('plaetze', []): vm &= ~Path(_p['p']).contains_points(PTS).reshape(N, N)      # Plätze sind keine Blöcke
-    lab, n = ndi.label(vm & (T == 8)); fl = np.bincount(lab.ravel())[1:] * M * M / 1e4
+    lab, n = ndi.label(vm & (T == 8) & ~SMASKE); fl = np.bincount(lab.ravel())[1:] * M * M / 1e4
     rest += int((fl < .1).sum()); fl = fl[fl >= .1]
     if not len(fl): k5.append('%s: keine Blöcke' % vn); continue
     med = float(np.median(fl)); aus = float(((fl < lo) | (fl > hi)).mean())
@@ -300,11 +303,36 @@ for vn, (lo, hi) in ZIEL.items():
     if not ok: k5.append(vn); zeilen.append('         zu klein %d, zu groß %d (größte %.2f ha)' % ((fl < lo).sum(), (fl > hi).sum(), fl.max()))
 melde(not k5, 'K5 Blockgrößen im Zielbereich (Median im Bereich, höchstens 25 %% außerhalb)%s' % ((': nicht bei ' + ', '.join(k5)) if k5 else ''))
 melde(rest == 0, 'K5 Restflächen unter 0,1 ha als Bauland: %d' % rest)
-# K5b Großblöcke: über das Doppelte der Obergrenze (Hinweis des zweiten Prüfers 18:55). Sie bleiben gemeldet, bis sie geteilt oder als Sonderfläche (Schule, Kirche, Betrieb) ausgewiesen sind.
-SONDER = K.get('sonderflaechen', [])
-offen_gross = [g for g in gross if not any(g.startswith(sf['viertel']) and abs(float(g.split('(')[1].split(',')[0]) - sf['x']) < 30 and abs(float(g.split(', ')[-1].rstrip(')')) - sf['y']) < 30 for sf in SONDER)]
-zeilen.append('       Sonderflächen (Vorschlag): ' + ('; '.join('%s %.1f ha – %s' % (sf['viertel'], sf['ha'], sf['nutzung']) for sf in SONDER) or 'keine'))
-melde(not offen_gross, 'K5b Großblöcke über 2 × Obergrenze ohne Ausweisung: %d%s' % (len(offen_gross), (' – ' + '; '.join(offen_gross)) if offen_gross else ''))
+# K5b Großblöcke: über das Doppelte der Obergrenze (Hinweis des zweiten Prüfers 18:55). Seit Lieferung A (15.11.) werden Sonderflächen nicht mehr aus Resten ausgewiesen:
+# jeder Großblock außerhalb der festen Sonderflächen ist ein Befund.
+melde(not gross, 'K5b Großblöcke über 2 × Obergrenze außerhalb der Sonderflächen: %d%s' % (len(gross), (' – ' + '; '.join(gross)) if gross else ''))
+# K5c Sonderflächen (Lage, sonderflaechen): alle aus der Lage da; Grundstück unzerteilt und fast ganz Bauland (Bögen der Ringstraße nehmen die Ecken, bis 5 %);
+# keine Fahrbahn und kein Gehweg darin; Fläche im Bereich nach Vorbild (netz.SONDER_FLAECHE); jede neue Seite als Straße mit Kennung „sonder“ vorhanden.
+k5c = []; LS = [sf['n'] for sf in LG.get('sonderflaechen', [])]
+if sorted(LS) != sorted(sf['n'] for sf in SONDER): k5c.append('Lage %s, Karte %s' % (LS, [sf['n'] for sf in SONDER]))
+for sf in SONDER:
+    gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1); b = r & (T == 8)
+    _, nb = ndi.label(b)
+    ecke = np.zeros_like(r)
+    for ex, ey in ((gx0, gy0), (gx1, gy0), (gx0, gy1), (gx1, gy1)): ecke |= np.hypot(X - ex, Y - ey) < 20      # Ecken: dort nehmen die Bögen der Ringstraße gewollt ein paar Felder
+    innen = ndi.binary_erosion(r) & ~ecke; str_in = int((innen & np.isin(T, (1, 2))).sum())       # nur die äußerste Reihe (Gehwegkante) ausgenommen – vorher 3 Reihen, blinde Stelle (zweiter Prüfer)
+    ha = b.sum() * M * M / 1e4; lo, hi = _NETZ.SONDER_FLAECHE[sf['n']]; r1 = ndi.binary_erosion(r); anteil = (r1 & (T == 8)).sum() / max(r1.sum(), 1)      # Randfelder liegen genau auf der Kante des Gehwegs
+    neue = [st for st in K['strassen'] if st.get('sonder') == sf['n']]
+    # jede neue Seite einzeln: ihre Mitte liegt bis 2 m an einer Straße mit Kennung „sonder“ dieser Fläche (zweiter Prüfer 15.11.: vorher reichte eine Straße je Fläche)
+    x0, y0, x1, y1 = sf['ring']; mitte = {'Nord': ((x0 + x1) / 2, y0), 'Ost': (x1, (y0 + y1) / 2), 'Süd': ((x0 + x1) / 2, y1), 'West': (x0, (y0 + y1) / 2)}
+    S_n = _NETZ._segs(neue, True)
+    fehlt = sum(1 for nm, art, _ in sf['seiten'] if art == 'neu' and _NETZ._naechst(S_n, *mitte[nm])[0] > 2.0)
+    # Mittellinien aller Straßen: keine Probe im Grundstück (1 m vom Rand) – fängt auch Straßen, die innen längs am Rand liegen (blinde Stelle der Feldprüfung)
+    quer = 0
+    for st in K['strassen']:
+        for a, c in zip(st['p'], st['p'][1:]):
+            for f in np.linspace(0, 1, max(2, int(math.dist(a, c) / 1.5) + 1)):
+                qx, qy = a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f
+                if gx0 + 1 < qx < gx1 - 1 and gy0 + 1 < qy < gy1 - 1: quer += 1
+    str_in += quer
+    zeilen.append('       K5c %-22s %.2f ha (Bereich %.2g–%.2g), Bauland %.0f %%, Teile %d, Straße innen %d (Felder + Linienproben), neue Straßen %d, neue Seiten ohne Straße %d' % (sf['n'], ha, lo, hi, anteil * 100, nb, str_in, len(neue), fehlt))
+    if not (lo <= ha <= hi) or anteil < .95 or nb != 1 or str_in or fehlt: k5c.append(sf['n'])
+melde(not k5c and SONDER, 'K5c Sonderflächen unzerteilt, Bauland, Fläche nach Vorbild, Straßen da: %d von %d%s' % (sum(1 for sf in SONDER if sf['n'] not in k5c), len(LS), (' – Befund: ' + ', '.join(k5c)) if k5c else ''))
 print('Netz: %d Straßen (%d neu), %d Knoten, %d Kanten' % (len(ST), sum(NEU), len(KN), len(KANTEN)))
 print('\n'.join(zeilen))
 print('Netz Karte 3: in Ordnung' if not fehl else 'Netz Karte 3: %d FEHLER' % len(fehl))

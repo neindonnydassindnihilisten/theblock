@@ -154,16 +154,19 @@ for _i, _p in enumerate(([[262, 2041.5], [413, 2041.5]], [[517, 2041.5], [741, 2
     L['feste_strassen'].append(dict(n='Kaiweg West %d' % (_i + 1), kl='weg', p=_p, dazu='Fußweg an der Kaikante zwischen den Becken'))
 L['feste_strassen'].append(dict(n='Am Feld', kl='wohn', p=[[8,1690.5],[8,1490.2],[360,1490.2],[709.9,1499.9],[731.7,1497]], dazu='Stadtrand West (x 8) von der Hafenstraße nach Norden, dann Rand zwischen Hafenvorstadt und Brache (wie die Straßen am Heiligengeistfeld); die Seitengassen der Meile laufen bis hierher'))
 L['feste_strassen'].append(dict(n='Wallgasse', kl='wohn', p=_wg, dazu='innen an der alten Mauer, von der Kaistraße im Westen um die Altstadt bis zur Kaistraße im Osten'))
-# Sonderflächen (Lieferung A, Entwurf 15.11.2026, 00:48 – Vorschlag zum Okay): Jede ist ein eigener Block. ring = Mittellinien der Straßen ringsum (x0, y0, x1, y1).
-# Seiten auf einer bestehenden Straße bleiben; die übrigen werden neue feste Straßen der Klasse kl. Lage nach den bestätigten Vorschlägen (14.11., 22:03),
-# Größe nach Vorbild statt als Rest des Teilens (F42). Prüfung und Planbild: tools/karte3/plan_sonder.py.
+# Sonderflächen (Lieferung A, Entwurf 15.11.2026, 00:48; geändert 01:10 nach den Antworten 01:07/01:09): Jede ist ein eigenes Grundstück, das das Teilen nicht zerschneidet.
+# ring = Mittellinien der Straßen ringsum (x0, y0, x1, y1). Eine Seite auf einer bestehenden Straße oder am Rand eines Platzes bleibt; „nachbar“ grenzt an andere Grundstücke
+# (keine Straße); die übrigen werden neue Straßen der Klasse kl. Lage nach den bestätigten Vorschlägen (14.11., 22:03), Größe nach Vorbild statt als Rest des Teilens (F42).
+# Prüfung und Planbild: tools/karte3/plan_sonder.py; im Generator: netz.py (Schritt 1b), Prüfung K5c in pruef_netz.py.
 L['sonderflaechen'] = [
-  dict(n='Kirche mit Kirchhof', viertel='Altstadt', ring=[1195, 1740, 1295, 1830], kl='gasse', vorbild='Hauptkirche einer Hansestadt, Backstein, Kirchhof ringsum; einen Block vom Markt'),
-  dict(n='Schule', viertel='Altstadt', ring=[965, 1730, 1045, 1800], kl='gasse', vorbild='Stadtschule der Gründerzeit, drei Geschosse, Schulhof hinten'),
-  dict(n='Hospital (Stift)', viertel='Altstadt', ring=[1345, 1800, 1425, 1880], kl='gasse', vorbild='Heiligen-Geist-Hospital: Kirche, Wohnflügel um einen Hof; nahe Hafentor'),
+  dict(n='Rathaus', viertel='Altstadt', ring=[1120, 1612, 1166, 1660], kl='gasse', seiten=dict(Nord='nachbar', West='nachbar'), vorbild='Backstein-Rathaus der Hansestadt, Front und Laubengang zum Markt, Innenhof'),
+  dict(n='Kirche mit Kirchhof', viertel='Altstadt', ring=[1195, 1740, 1295, 1830], kl='gasse', vorbild='Hauptkirche einer Hansestadt, Backstein, Kirchhof ringsum; schräg gegenüber dem Markt'),
+  dict(n='Museum', viertel='Altstadt', ring=[965, 1730, 1045, 1800], kl='gasse', vorbild='Stadtmuseum in einem alten Klostergebäude, Hof mit Mauer'),
+  dict(n='Hospital (Stift)', viertel='Altstadt', ring=[1345, 1740, 1425, 1830], kl='gasse', vorbild='Heiligen-Geist-Hospital: Kirche, Wohnflügel um einen Hof; nahe Hafentor'),
+  dict(n='Flohmarkt', viertel='Altstadt', ring=[1030, 1925, 1095, 1985], kl='gasse', vorbild='Hof an einem alten Speicher an der Kaistraße; unter der Woche wenige Stände, am Wochenende voll'),
   dict(n='ehemalige Kaserne', viertel='Ostvorstadt', ring=[2060, 1200, 2240, 1650], kl='wohn', vorbild='Kaserne der Kaiserzeit, später Armee; Mauer, Tor an der Oststraße, Exerzierplatz'),
   dict(n='Krankenhaus', viertel='Nordvorstadt', ring=[1409, 560, 1604, 800], kl='wohn', vorbild='Bezirkskrankenhaus in Pavillons, Park dazwischen; Hauptzufahrt Plattenstraße'),
-  dict(n='Schule mit Sportplatz', viertel='Nordvorstadt', ring=[760, 900, 920, 1045], kl='wohn', vorbild='Polytechnische Oberschule (Typenbau der 70er), Schulhof, Sportplatz 100 × 60 m'),
+  dict(n='ehemalige Fabrik', viertel='Nordvorstadt', ring=[760, 900, 920, 1045], kl='wohn', vorbild='Backsteinfabrik um 1900 wie das Kesselhaus: Hallen mit Sheddach, Schornstein, Hof mit Gleisrest; seit der Wende leer'),
 ]
 L['bruecken'] = [dict(n='Teichgrabenbrücke', strasse='Kaistraße', p=[1610,1985], art='flache Brücke über den gemauerten Graben')]
 # Pflichtorte der Geschichte (geschichte.md, leitfaden.md). lab: Lage der Beschriftung im Bild

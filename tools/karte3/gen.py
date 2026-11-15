@@ -106,20 +106,15 @@ _B = T == 8; _yy, _xx = np.mgrid[-2:3, -2:3]; _thin = _B & ~ndi.binary_opening(_
 _lab, _n = ndi.label(_thin); _gr = np.bincount(_lab.ravel()); _gross = _gr >= 12; _gross[0] = False
 T[_gross[_lab]] = 3; NETZ_INFO['schmal_gruen'] = int(_gross.sum())
 
-# Sonderflächen: Großblöcke (über 2 × Obergrenze) bekommen einen Vorschlag zur Nutzung; belegt werden sie in Schritt 5. Gleiche Messung wie K5b im Prüfer.
+# Sonderflächen (Lieferung A, 15.11.2026): als feste Flächen gesetzt (lage.json → netz.py Schritt 1b). Fläche = Bauland im Grundstück nach dem Teilen;
+# Sprungpunkt am Rand des Grundstücks, mit Blick hinein. Großblöcke ohne Ausweisung meldet der Prüfer (K5b) – keine Vorschläge mehr aus Resten des Teilens (F42).
 SONDER = []
-for _v in L['viertel']:
-    if _v['n'] not in NETZ.ZIEL: continue
-    _vm = flaeche(_v['p'])
-    for _o in _v.get('ohne', []): _vm &= ~flaeche(next(w['p'] for w in L['viertel'] if w['n'] == _o))
-    _lab, _n = ndi.label((T == 8) & _vm & ~_pl); _gr = np.bincount(_lab.ravel()) * M * M / 1e4; _gr[0] = 0
-    _gross = [k for k in np.argsort(-_gr) if _gr[k] > 2 * NETZ.ZIEL[_v['n']][1]]
-    for _r, _k in enumerate(_gross):
-        _jj, _ii = np.nonzero(_lab == _k); _cx, _cy = _ii.mean() * M, _jj.mean() * M
-        _q = int(np.argmin((_ii * M - _cx) ** 2 + (_jj * M - _cy) ** 2))         # Sprungpunkt: Feld des Blocks am nächsten zur Mitte
-        _nutz = NETZ.SONDER_NUTZUNG.get(_v['n'], [])
-        SONDER.append(dict(viertel=_v['n'], x=round(_cx, 1), y=round(_cy, 1), ha=round(float(_gr[_k]), 2), nutzung=_nutz[_r] if _r < len(_nutz) else 'Betrieb', vorschlag=1,
-                           sprung=[round((_ii[_q] + .5) * M, 1), round((_jj[_q] + .5) * M, 1)]))
+for _sf in NETZ_INFO.pop('sonder'):
+    _gx0, _gy0, _gx1, _gy1 = _sf['grund']; _r = (X >= _gx0) & (X <= _gx1) & (Y >= _gy0) & (Y <= _gy1); _b = _r & (T == 8)
+    _cx, _cy = (_gx0 + _gx1) / 2, (_gy0 + _gy1) / 2; _jj, _ii = np.nonzero(_b)
+    _q = int(np.argmin((_ii * M + M / 2 - _cx) ** 2 + (_jj * M + M / 2 - _cy) ** 2))
+    SONDER.append(dict(_sf, nutzung=_sf['n'], x=round(_cx, 1), y=round(_cy, 1), ha=round(float(_b.sum()) * M * M / 1e4, 2), bauland=round(float((ndi.binary_erosion(_r) & (T == 8)).sum()) / max(int(ndi.binary_erosion(_r).sum()), 1), 3),      # wie K5c: ohne die Randreihe auf der Gehwegkante
+                       sprung=[round((_ii[_q] + .5) * M, 1), round((_jj[_q] + .5) * M, 1)]))
 NETZ_INFO['sonderflaechen'] = len(SONDER)
 
 # ---------------- Höhe ----------------
@@ -346,9 +341,13 @@ SOLL.update({
  'Test: Bahnhof von der Bahnparallele': ('Bahnhof als Körper am Damm, davor die Bahnparallele.', 'Bahnhofsgebäude im Stil (Einkleiden)'),
 })
           # was der Projektinhaber in dieser Lieferung ansehen soll (Gruppe „Neu zum Testen“)
-for sf in SONDER:                                          # Sonderflächen (Vorschlag) als Sprungpunkte
-    _n = 'Test: Sonderfläche %s – %s (Vorschlag)' % (sf['viertel'], sf['nutzung']); TEST.append((_n, sf['sprung'][0], sf['sprung'][1], 0, -1, 0)); NEU.add(_n)
-    SOLL[_n] = ('Großer Block (%.1f ha), den das Teilen nicht kleiner bekommt. Vorschlag: %s. Hier steht noch nichts Besonderes – nur die Fläche.' % (sf['ha'], sf['nutzung']), 'die Belegung selbst (Schritt 5) – oder du entscheidest anders')
+NEU = set()                                                # Lieferung A (15.11.): neu zum Testen sind die acht Sonderflächen
+_SEITE = {'bestehend': 'an %s', 'platz': 'am Markt', 'nachbar': 'Nachbargrundstücke', 'neu': 'neue Straße'}
+for sf in SONDER:                                          # Sonderflächen als Sprungpunkte, mitten im Grundstück
+    _n = 'Test: Sonderfläche %s – %s' % (sf['viertel'], sf['n']); TEST.append((_n, sf['sprung'][0], sf['sprung'][1], 0, -1, 0)); NEU.add(_n)
+    _s = ', '.join('%s %s' % (a, (_SEITE[b] % c) if b == 'bestehend' else _SEITE[b]) for a, b, c in sf['seiten'])
+    SOLL[_n] = ('Feste Fläche „%s“ (%.2f ha, Grundstück %.0f × %.0f m), vom Teilen ausgespart. Seiten: %s. Vorbild: %s.' % (sf['n'], sf['ha'], sf['grund'][2] - sf['grund'][0], sf['grund'][3] - sf['grund'][1], _s, sf['vorbild']),
+                'die Gebäude und Höfe selbst (Lieferung C); heute nur die Fläche')
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))
     _st = SOLL.get(n, (_ALT, _F4 + '; ' + _F5))

@@ -20,9 +20,9 @@ for k in range(0, len(K['t']), 2): T[i:i + K['t'][k + 1]] = K['t'][k]; i += K['t
 T = T.reshape(N, N)
 SF = L['sonderflaechen']
 FEST = [s for s in K['strassen'] if 'Nebenstraße' not in s['n'] and s['kl'] not in ('weg', 'fuss')]      # Hauptnetz, feste Straßen, Platte – bleibt beim neuen Teilen
+FEST_ALLE = [s for s in K['strassen'] if 'Nebenstraße' not in s['n'] and s['kl'] != 'weg']               # dazu die Fußgängerzonen der Torstraßen (an ihnen liegt das Rathaus)
 BAND = dict(haupt=None, sammel=None, schnell=None)
-FLAECHE = {'Kirche mit Kirchhof': (.5, 1.2), 'Schule': (.35, .8), 'Hospital (Stift)': (.35, .8), 'ehemalige Kaserne': (5, 10), 'Krankenhaus': (3, 6), 'Schule mit Sportplatz': (1.6, 2.8)}
-# Bereiche nach Vorbild: Hauptkirche mit Kirchhof 0,5–1,2 ha; Stadtschule 0,35–0,8 ha; Hospital mit Hof 0,35–0,8 ha; Kaserne 5–10 ha; Bezirkskrankenhaus 3–6 ha; POS mit Sportplatz 1,6–2,8 ha
+FLAECHE = NETZ.SONDER_FLAECHE
 
 
 def seg_dist(p, a, b):
@@ -37,11 +37,6 @@ def naechst(p, strassen):
             d, q, r = seg_dist(p, a, b)
             if d < best[0]: best = (d, q, r, s)
     return best
-
-
-def seiten(r):
-    x0, y0, x1, y1 = r
-    return [('Nord', (x0, y0), (x1, y0)), ('Ost', (x1, y0), (x1, y1)), ('Süd', (x0, y1), (x1, y1)), ('West', (x0, y0), (x0, y1))]
 
 
 def knoten(strassen):
@@ -64,16 +59,8 @@ VIER = {v['n']: v for v in L['viertel']}
 fehler = []; zeilen = []; ERG = []
 for sf in SF:
     r = sf['ring']; vn = sf['viertel']; alt = vn == 'Altstadt'; info = dict(n=sf['n'], seiten=[])
-    inset = {}
-    for nm, a, b in seiten(r):
-        pts = [np.array(a) + (np.array(b) - np.array(a)) * f for f in np.linspace(.08, .92, 12)]
-        dd = [naechst(p, FEST) for p in pts]
-        if all(d[0] <= 3.0 for d in dd):
-            s = dd[len(dd) // 2][3]; info['seiten'].append((nm, 'bestehend', s['n'], a, b)); inset[nm] = s['w'] / 2 + s['sw']
-        else:
-            w, sw = NETZ.BREITE[sf['kl']]; info['seiten'].append((nm, 'neu', sf['kl'], a, b)); inset[nm] = w / 2 + sw
-    gx0, gy0, gx1, gy1 = r[0] + inset['West'], r[1] + inset['Nord'], r[2] - inset['Ost'], r[3] - inset['Süd']
-    if sf['n'] == 'ehemalige Kaserne': gx1 = r[2] - inset['Ost']          # am Ostring: Zaun auf der Böschungskante, kein Zugang (S2)
+    _seiten, (gx0, gy0, gx1, gy1) = NETZ.sonder_seiten(sf, FEST_ALLE, L['plaetze'])      # dieselbe Regel wie im Generator
+    info['seiten'] = list(_seiten)
     info['grund'] = (gx0, gy0, gx1, gy1); ha = (gx1 - gx0) * (gy1 - gy0) / 1e4; info['ha'] = ha
     lo, hi = FLAECHE[sf['n']]
     # S-A
@@ -82,7 +69,7 @@ for sf in SF:
     for o in VIER[vn].get('ohne', []):
         if any(_P(VIER[o]['p']).contains_point(e) for e in ecken): raus.append(('ohne', o))
     j0, j1, i0, i1 = int(gy0 / M), int(gy1 / M), int(gx0 / M), int(gx1 / M); feld = T[j0:j1, i0:i1]
-    nass = int((feld == 4).sum()); platz = [p['n'] for p in L['plaetze'] if any(gx0 <= x <= gx1 and gy0 <= y <= gy1 for x, y in p['p'])]
+    nass = int((feld == 4).sum()); platz = [p['n'] for p in L['plaetze'] if (min(gx1, max(x for x, _ in p['p'])) - max(gx0, min(x for x, _ in p['p']))) > 1 and (min(gy1, max(y for _, y in p['p'])) - max(gy0, min(y for _, y in p['p']))) > 1]      # Fläche überlappt (Berühren am Rand ist erlaubt: Rathaus am Markt)
     orte = [o['n'] for o in L['orte'] if gx0 - 10 <= o['p'][0] <= gx1 + 10 and gy0 - 10 <= o['p'][1] <= gy1 + 10]
     okA = not raus and nass == 0 and not platz and not orte
     zeilen.append('%s  %-22s %s  %.2f ha (Bereich %.2g–%.2g)  Grundstück %.0f × %.0f m' % ('ok  ' if okA and lo <= ha <= hi else 'FEHL', sf['n'], vn, ha, lo, hi, gx1 - gx0, gy1 - gy0))
@@ -90,7 +77,7 @@ for sf in SF:
     if not lo <= ha <= hi: fehler.append('S-B %s: %.2f ha außerhalb %.2g–%.2g' % (sf['n'], ha, lo, hi))
     # S-C, S-D
     for nm, art, was, a, b in info['seiten']:
-        if art != 'neu': zeilen.append('        %-5s an %s' % (nm, was)); continue
+        if art != 'neu': zeilen.append('        %-5s %s' % (nm, {'bestehend': 'an ' + was, 'platz': 'am Platz', 'nachbar': 'Nachbargrundstücke'}[art])); continue
         a_, b_ = np.array(a, float), np.array(b, float); rl = (b_ - a_) / np.linalg.norm(b_ - a_); par_min = 1e9; par_von = ''
         for f in np.linspace(.15, .85, 15):
             p = a_ + (b_ - a_) * f
@@ -127,7 +114,7 @@ FARBE = {0: (240, 236, 226), 1: (95, 95, 98), 2: (200, 196, 188), 3: (160, 196, 
 rgb = np.zeros((N, N, 3), np.uint8)
 for t, f in FARBE.items(): rgb[T == t] = f
 neben = np.zeros((N, N), bool)                              # heutige Nebenstraßen blass: werden um die Sonderflächen neu gelegt
-FARB_SF = [(178, 34, 52), (40, 90, 170), (120, 60, 150), (90, 100, 40), (200, 110, 20), (20, 130, 120)]
+FARB_SF = [(150, 20, 20), (178, 34, 52), (40, 90, 170), (120, 60, 150), (200, 60, 140), (90, 100, 40), (200, 110, 20), (110, 70, 40)]
 FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 
@@ -169,13 +156,13 @@ def bild(x0, y0, x1, y1, px_m, titel, nummern_gross=False):
 
 
 G = K['w'] * M
-ganz = bild(0, 0, G, 2100, .5, 'Karte 3 – sechs Sonderflächen als feste Flächen (Vorschlag zum Okay)')
-W0, H0 = ganz.size; leg = Image.new('RGB', (W0, 300), (255, 255, 255)); d = ImageDraw.Draw(leg)
+ganz = bild(0, 0, G, 2100, .5, 'Karte 3 – acht Sonderflächen als feste Flächen')
+W0, H0 = ganz.size; leg = Image.new('RGB', (W0, 360), (255, 255, 255)); d = ImageDraw.Draw(leg)
 Fb = ImageFont.truetype(FB, 14); Fr = ImageFont.truetype(FR, 13)
 for k, (sf, info) in enumerate(zip(SF, ERG)):
     y = 10 + k * 26; c = FARB_SF[k]; gx0, gy0, gx1, gy1 = info['grund']
     d.rectangle([10, y, 30, y + 18], fill=c); d.text((20, y + 9), str(k + 1), font=Fb, fill=(255, 255, 255), anchor='mm')
-    neu = [nm for nm, art, *_ in info['seiten'] if art == 'neu']; best = ['%s: %s' % (nm, was) for nm, art, was, *_ in info['seiten'] if art == 'bestehend']
+    neu = [nm for nm, art, *_ in info['seiten'] if art == 'neu']; best = ['%s: %s' % (nm, was if art == 'bestehend' else 'Markt' if art == 'platz' else 'Nachbarn') for nm, art, was, *_ in info['seiten'] if art != 'neu']
     d.text((40, y + 1), '%s – %s, %.1f ha (%.0f × %.0f m)' % (sf['n'], sf['viertel'], info['ha'], gx1 - gx0, gy1 - gy0), font=Fb, fill=(0, 0, 0))
     d.text((520, y + 2), 'neue Straße: %s' % (', '.join(neu) or '–') + ('   ·   bleibt: ' + '; '.join(best) if best else ''), font=Fr, fill=(60, 60, 60))
 y = 10 + len(SF) * 26 + 8
@@ -183,10 +170,10 @@ d.line([(14, y + 8), (34, y + 8)], fill=(200, 20, 20), width=4); d.text((44, y),
 d.rectangle([420, y + 2, 440, y + 14], fill=(70, 70, 74)); d.text((450, y), 'bleibendes Netz (Haupt- und feste Straßen)', font=Fr, fill=(0, 0, 0))
 d.text((14, y + 24), 'Blass: heutige Nebenstraßen und Blöcke. Sie werden nach dem Okay um die Sonderflächen herum neu geteilt.', font=Fr, fill=(60, 60, 60))
 d.text((14, y + 44), 'Prüfung (tools/karte3/plan_sonder.py): %s' % ('keine Befunde' if not fehler else '%d Befunde – siehe Ausgabe' % len(fehler)), font=Fr, fill=(0, 110, 0) if not fehler else (180, 0, 0))
-out = Image.new('RGB', (W0, H0 + 300), (255, 255, 255)); out.paste(ganz, (0, 0)); out.paste(leg, (0, H0)); out.save('art/karte3/plan-sonder.png')
-nah = [bild(900, 1600, 1520, 1960, 1.4, 'Altstadt: 1 Kirche mit Kirchhof · 2 Schule · 3 Hospital (Stift)', True),
-       bild(640, 520, 1720, 1100, .82, 'Nordvorstadt: 5 Krankenhaus · 6 Schule mit Sportplatz', True),
-       bild(1880, 1160, 2304, 1700, 1.0, 'Ostvorstadt: 4 ehemalige Kaserne', True)]
+out = Image.new('RGB', (W0, H0 + 360), (255, 255, 255)); out.paste(ganz, (0, 0)); out.paste(leg, (0, H0)); out.save('art/karte3/plan-sonder.png')
+nah = [bild(900, 1580, 1520, 2000, 1.4, 'Altstadt: 1 Rathaus · 2 Kirche mit Kirchhof · 3 Museum · 4 Hospital · 5 Flohmarkt', True),
+       bild(640, 520, 1720, 1100, .82, 'Nordvorstadt: 7 Krankenhaus · 8 ehemalige Fabrik', True),
+       bild(1880, 1160, 2304, 1700, 1.0, 'Ostvorstadt: 6 ehemalige Kaserne', True)]
 Wn = max(nah[0].width, nah[1].width) + nah[2].width + 10; Hn = nah[0].height + nah[1].height + 10
 sheet = Image.new('RGB', (Wn, max(Hn, nah[2].height)), (255, 255, 255)); sheet.paste(nah[0], (0, 0)); sheet.paste(nah[1], (0, nah[0].height + 10)); sheet.paste(nah[2], (max(nah[0].width, nah[1].width) + 10, 0))
 sheet.save('art/karte3/plan-sonder-nah.png')

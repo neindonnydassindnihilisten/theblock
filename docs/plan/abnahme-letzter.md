@@ -1,13 +1,16 @@
-# Abnahme-Bericht 2026-11-15-0041 (15.11.2026)
+# Abnahme-Bericht 2026-11-15-0107 (15.11.2026)
 
-Auftrag im Wortlaut: „los"
+Auftrag im Wortlaut: „Ist es Absicht, dass das Rathaus kein Sondergebäude ist? Das wäre wichtig. 1. Mach aus der Schule mit Sportplatz ein ehemaliges Fabrikgebäude, passend zum Kesselhaus. Mach aus der Schule (2) ein Museum. 2. nach dem nächsten großen erfolgreichen Arbeitsschritt 3. Go · (01:09) Wir brauchen unbedingt einen Flohmarkt in der Altstadt, mit coolen Spielmechaniken … Man kann selbst einen Stand eröffnen usw. · Antwort Flohmarkt: Eigener Platz"
 
-**1 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Sechs Sonderflächen als Daten der Lage, Planbild und Prüfung ohne Befund | ✔ erfüllt | Bilder: art/karte3/plan-sonder.png, art/karte3/plan-sonder-nah.png |
-| 2 | Lage und Größe der Sonderflächen gefallen dem Projektinhaber | ○ offen | Okay des Projektinhabers zum Planbild |
+| 1 | Acht Sonderflächen in der Lage, Prüfung ohne Befund | ✔ erfüllt | Bilder: art/karte3/plan-sonder.png, art/karte3/plan-sonder-nah.png |
+| 2 | Generator setzt sie, teilt drumherum; Netzprüfer in Ordnung | ✔ erfüllt | Netz Karte 3: in Ordnung |
+| 3 | Flohmarkt-Idee festgehalten | ✔ erfüllt | docs/plan/ideen.md vorhanden und belegt |
+| 4 | Acht Sonderflächen im Generator unzerteilt (K5c) | ✔ erfüllt | Netz Karte 3: in Ordnung |
+| 5 | Lage und Wirkung im Spiel gefallen dem Projektinhaber | ○ offen | Blick des Projektinhabers auf Planbild und Spieldatei |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,7 +22,7 @@ Auftrag im Wortlaut: „los"
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-15 00:51, Quellen-Check bestanden |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-15 01:10, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |

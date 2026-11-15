@@ -17,6 +17,7 @@ Notizen des Projektinhabers und aus den Gesprächen, **noch nicht eingeplant**. 
 - **Eigene Story-Kampagne;** Telefon-Aufträge in mehreren Phasen mit Wendungen.
 
 - **Verfolger behindern (14.11., 02:28, Vorschlag Claude, „Ja, super Idee, da kann man sich viel cooles einfallen lassen“):** Wege für Verfolger öffnen oder schließen. Erste Beispiele, nichts entschieden: Container oder Mülltonne vor den Durchgang schieben, Leiter oder Bauzaun umtreten, Tor hinter sich zuziehen, Feuertreppe hochziehen, Wäscheleine kappen, Paletten umwerfen, Rauch (Rauch-Angriff bricht die Sicht). Grundlage im Entwurf der Bewegungsregel: Wege, die sich zur Laufzeit ändern.
+- **Flohmarkt in der Altstadt (15.11.2026, 01:09, Idee des Projektinhabers, „unbedingt“):** „Wir brauchen unbedingt einen Flohmarkt in der Altstadt, mit coolen Spielmechaniken: Immer wieder random zeug, nützliches, witziges, secrets, komisches zu ersteigern und erhandeln. Man kann selbst einen Stand eröffnen usw.“ Kern: wechselndes Angebot (nützlich, witzig, Geheimnisse, komisch), Versteigern und Feilschen, eigener Stand. Die Fläche kommt mit Lieferung A in die Karte; die Mechanik wird vor dem Bau mit dem Projektinhaber durchgegangen (Regel 13.11., 11:55) und hängt an Wirtschaft und Preisen (`daten/preise.json`, D-Mark).
 
 ## Erledigt oder in den Plan gewandert
 - Leitlinie „alle neuen GTA-Teile mit GTA 2 verbinden": ist die Messlatte im Gesamtplan.

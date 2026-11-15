@@ -10825,8 +10825,89 @@
     {
      "nr": 2,
      "text": "Lage und Größe der Sonderflächen gefallen dem Projektinhaber",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Acht Sonderflächen gebaut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-15-0107",
+   "zeit": "2026-11-15 01:07",
+   "system": "generator",
+   "wortlaut": "Ist es Absicht, dass das Rathaus kein Sondergebäude ist? Das wäre wichtig. 1. Mach aus der Schule mit Sportplatz ein ehemaliges Fabrikgebäude, passend zum Kesselhaus. Mach aus der Schule (2) ein Museum. 2. nach dem nächsten großen erfolgreichen Arbeitsschritt 3. Go · (01:09) Wir brauchen unbedingt einen Flohmarkt in der Altstadt, mit coolen Spielmechaniken … Man kann selbst einen Stand eröffnen usw. · Antwort Flohmarkt: Eigener Platz",
+   "bezug": "Lieferung A: acht Sonderflächen als feste Flächen in Lage und Generator, drumherum neu teilen; Hochladen nach Erfolg; Flohmarkt-Mechanik nur als Idee",
+   "vorab": {
+    "f1": "Daten: lage.json sonderflaechen (jetzt 8), Markt (Platz 1120–1180 × 1660–1740), Nordtorstraße (fuss bis y 1615, dann sammel), karte.json. Heute 1 Großblock-Sonderfläche (Kaserne 5,7 ha) aus dem Teilen.",
+    "f2": "Annahmen: (1) Rathaus steht am Markt, Front zum Markt, Seite an der Nordtorstraße; Norden und Westen grenzen an Nachbargrundstücke (keine neue Straße) – geprüft wird, dass das Teilen dort keinen Großblock lässt (K5b). (2) Flohmarkt als Hof am Speicher an der Kaistraße, Altstadt, 0,3 ha. (3) Ringstraßen an den Flächen bekommen Bögen mit 18 m wie alle Nebenstraßen; Grundstück bleibt rechteckig. (4) Das Teilen hält die reservierten Flächen frei, wenn freie Flächen, Linienenden und Pfade sie aussparen – geprüft mit neuer Prüfung K5c.",
+    "f3": "Ursache: Sonderflächen waren Reste des Teilens (F42). Jetzt Daten der Lage, Generator setzt sie vor dem Teilen. Gehört in Lage und Generator (U2).",
+    "f4": "Vor dem Bau: plan_sonder.py (S-A bis S-E, neu: Seiten am Platz und zu Nachbarn) und neue Prüfung K5c in pruef_netz.py (jede Fläche unzerteilt, Grundstück ganz Bauland, neue Seiten als Straße vorhanden). Ausgangswert: K5c 0 von 8 (Flächen gibt es im Generator noch nicht).",
+    "f5": "Planbild plan-sonder.png nachher, Planbilder plan-netz*, Bilder von oben an allen acht Flächen (karte3-blick.cjs), Spieldatei mit Sprungpunkten „Test: Sonderfläche …“.",
+    "f6": "Kleinster Schritt: Sonderflächen und Teilen drumherum. Nicht angefasst: Flächenplan, Grundstücke, Häuser, Grenze Brache/Hafenvorstadt (kommt mit dem Flächenplan), Flohmarkt-Mechanik."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Acht Sonderflächen in der Lage, Prüfung ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/plan_sonder.py",
+       "erwartet": "Befunde: 0"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Generator setzt sie, teilt drumherum; Netzprüfer in Ordnung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": "Netz Karte 3: in Ordnung"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Flohmarkt-Idee festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ideen.md",
+       "enthaelt": [
+        "Flohmarkt in der Altstadt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Acht Sonderflächen im Generator unzerteilt (K5c)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_netz.py",
+       "erwartet": "8 von 8"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Lage und Wirkung im Spiel gefallen dem Projektinhaber",
      "status": "offen",
-     "fehlt": "Okay des Projektinhabers zum Planbild"
+     "fehlt": "Blick des Projektinhabers auf Planbild und Spieldatei"
     }
    ]
   }

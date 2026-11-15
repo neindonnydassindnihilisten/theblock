@@ -2224,6 +2224,22 @@
  ],
  "sonderflaechen": [
   {
+   "n": "Rathaus",
+   "viertel": "Altstadt",
+   "ring": [
+    1120,
+    1612,
+    1166,
+    1660
+   ],
+   "kl": "gasse",
+   "seiten": {
+    "Nord": "nachbar",
+    "West": "nachbar"
+   },
+   "vorbild": "Backstein-Rathaus der Hansestadt, Front und Laubengang zum Markt, Innenhof"
+  },
+  {
    "n": "Kirche mit Kirchhof",
    "viertel": "Altstadt",
    "ring": [
@@ -2233,10 +2249,10 @@
     1830
    ],
    "kl": "gasse",
-   "vorbild": "Hauptkirche einer Hansestadt, Backstein, Kirchhof ringsum; einen Block vom Markt"
+   "vorbild": "Hauptkirche einer Hansestadt, Backstein, Kirchhof ringsum; schräg gegenüber dem Markt"
   },
   {
-   "n": "Schule",
+   "n": "Museum",
    "viertel": "Altstadt",
    "ring": [
     965,
@@ -2245,19 +2261,31 @@
     1800
    ],
    "kl": "gasse",
-   "vorbild": "Stadtschule der Gründerzeit, drei Geschosse, Schulhof hinten"
+   "vorbild": "Stadtmuseum in einem alten Klostergebäude, Hof mit Mauer"
   },
   {
    "n": "Hospital (Stift)",
    "viertel": "Altstadt",
    "ring": [
     1345,
-    1800,
+    1740,
     1425,
-    1880
+    1830
    ],
    "kl": "gasse",
    "vorbild": "Heiligen-Geist-Hospital: Kirche, Wohnflügel um einen Hof; nahe Hafentor"
+  },
+  {
+   "n": "Flohmarkt",
+   "viertel": "Altstadt",
+   "ring": [
+    1030,
+    1925,
+    1095,
+    1985
+   ],
+   "kl": "gasse",
+   "vorbild": "Hof an einem alten Speicher an der Kaistraße; unter der Woche wenige Stände, am Wochenende voll"
   },
   {
    "n": "ehemalige Kaserne",
@@ -2284,7 +2312,7 @@
    "vorbild": "Bezirkskrankenhaus in Pavillons, Park dazwischen; Hauptzufahrt Plattenstraße"
   },
   {
-   "n": "Schule mit Sportplatz",
+   "n": "ehemalige Fabrik",
    "viertel": "Nordvorstadt",
    "ring": [
     760,
@@ -2293,7 +2321,7 @@
     1045
    ],
    "kl": "wohn",
-   "vorbild": "Polytechnische Oberschule (Typenbau der 70er), Schulhof, Sportplatz 100 × 60 m"
+   "vorbild": "Backsteinfabrik um 1900 wie das Kesselhaus: Hallen mit Sheddach, Schornstein, Hof mit Gleisrest; seit der Wende leer"
   }
  ],
  "bruecken": [

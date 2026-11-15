@@ -1371,3 +1371,11 @@ Wortlaut (00:29): „1. Ja 2. Am besten schon, oder? Gibt's ansonsten ähnliche 
 Wortlaut (00:41): „los“
 - Sechs Sonderflächen als Daten der Lage (`lage.json`, `sonderflaechen`), je ein eigener Block mit Straßen ringsum oder an einer Hauptstraße. Lage wie am 14.11., 22:03 bestätigt; Größe nach Vorbild (Kirche 0,8 ha, Schulen 0,5 und 2,0 ha, Hospital 0,5 ha, Kaserne 7,1 ha, Krankenhaus 4,1 ha). Schule mit Sportplatz 140 m nach Osten an die Nordstraße, weil an der alten Stelle die Nordwest-Chaussee durchläuft.
 - Prüfwerkzeug `tools/karte3/plan_sonder.py`, vor dem Bau geschrieben; 0 Befunde. Generator und Karte unverändert. Wartet auf das Okay des Projektinhabers.
+
+## 15.11.2026, 01:55 – Acht Sonderflächen gebaut; Rathaus, Museum, Fabrik, Flohmarkt
+Wortlaut (01:07): „Ist es Absicht, dass das Rathaus kein Sondergebäude ist? Das wäre wichtig. 1. Mach aus der Schule mit Sportplatz ein ehemaliges Fabrikgebäude, passend zum Kesselhaus. Mach aus der Schule (2) ein Museum. 2. nach dem nächsten großen erfolgreichen Arbeitsschritt 3. Go“ · (01:09): „Wir brauchen unbedingt einen Flohmarkt in der Altstadt, mit coolen Spielmechaniken …“ · Antwort: Flohmarkt als eigener Platz.
+- **Rathaus:** keine Absicht – es war nur als Gebäude am Markt für Lieferung C geplant. Jetzt Sonderfläche am Nordrand des Markts (Front zum Markt, Seite an der Nordtorstraße, 0,19 ha).
+- **Museum** statt Schule (Altstadt), **ehemalige Fabrik** statt Schule mit Sportplatz (Nordvorstadt, Backstein wie das Kesselhaus), **Flohmarkt** als Hof an einem Speicher an der Kaistraße (0,26 ha).
+- **Gebaut:** Generator setzt die acht Flächen vor dem Teilen; Gassen der Altstadt laufen an ihnen gerade durch. Hospital auf die Bauflucht der Kirche gerückt (y 1740–1830). Ergebnis und Prüfungen: `bauzettel-karte3-schritt4-5.md`.
+- **Hochladen** nach diesem Schritt, wenn alle Prüfungen bestehen (Antwort 2).
+- **Flohmarkt-Mechanik** (Ersteigern, Feilschen, eigener Stand, wechselndes Angebot): in `ideen.md`; vor dem Bau gemeinsamer Durchgang.

@@ -61,3 +61,4 @@ Selbsttest gleich · Maßvergleich 13 von 13 · Sturzkarte: A 5, B 287 (Straße 
 - **Uhrzeit-Prüfung** (`tools/regelcheck.py uhrzeit`): jede Zeitangabe von heute in allen Plan-Docs gegen die Dateizeit.
 
 - **`tools/karte3/plan_sonder.py`** (15.11.2026, 00:52): Sonderflächen der Lage gegen das bleibende Netz – im Viertel, nicht im Wasser/auf Platz/Ort (S-A), Fläche nach Art (S-B), Abstand neuer Seiten zu parallelen Straßen (S-C), Knotenabstand an den Einmündungen (S-D), Abstand untereinander (S-E). Schreibt `art/karte3/plan-sonder.png` und `plan-sonder-nah.png`.
+- **K5c in `tools/karte3/pruef_netz.py`** (15.11.2026, 01:55): jede Sonderfläche der Lage in der Karte, Grundstück unzerteilt, Bauland (innen), keine Straße darin, Fläche nach `netz.SONDER_FLAECHE`, neue Seiten als Straßen mit Kennung `sonder`. K5/K5b zählen Sonderflächen nicht mehr als Blöcke.
