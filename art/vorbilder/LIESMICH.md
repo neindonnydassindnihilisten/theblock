@@ -28,10 +28,19 @@ Ortsangaben stehen in der Bildunterschrift des Fotos; wo keine lesbar war, steht
 
 **Beobachtung an den Bildpaaren 1–11 (nur angesehen, nicht gemessen):** Die GTA-Karten behalten die Uferlinie und die Hauptachsen ihres Vorbilds, haben aber viel weniger und größere Blöcke.
 
+
+## Ordner `karten-1115/` (vom Projektinhaber, 15.11.2026, 13:41; Stadtpläne, Auswertung in `stadtbau-regeln.md`, letzter Abschnitt)
+| Datei | Was | Maßstab | Gut für |
+|---|---|---|---|
+| `luebeck-altstadt-500m.gif` | Stadtplan Lübeck, Altstadtinsel (Quelle laut Bild: RB-DESKKART/welt-atlas.de) | 500-m-Balken, 2,0 m je Bildpunkt | SB2, SB13; Rippenmuster, Tore, Uferstraßen |
+| `luebeck-west-messgitter.png` | Ausschnitt Lübeck West (Gründungsviertel) mit 10-Bildpunkt-Gitter (= 20 m), dreifach vergrößert | wie oben | Abstände der Gruben 55–130 m |
+| `stralsund-altstadt.jpg` | Karte Stralsund Altstadt (Westermann) | über Alter Markt 60 × 80 m: etwa 1,35 m je Bildpunkt | Insel, Dämme, zwei Märkte, Hafeninsel, Hafenbahn |
+| `wismar-altstadt.jpg` | Karte Wismar Altstadt (Westermann) | über Markt 100 × 100 m: etwa 1,75 m je Bildpunkt | Markt mit Rathaus, Grube, Wallgarten, Alter Hafen, Bahnhof |
+
 ## Noch fehlend
 | Regel | Bild | Stand |
 |---|---|---|
-| SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | fehlt – Links in `stadtbau-regeln.md`, Abschnitt „Vorbildstädte“ |
+| SB2 Altstadt | Stralsund/Wismar/Lübeck, Altstadtgrundriss | **da** (`karten-1115/`) |
 | SB3 Vorstadtblöcke | Hamburg St. Pauli Baustufenplan 1950, Rostock KTV | fehlt |
 | SB5/SB6 Grundstücke | Katasterausschnitt Altstadt und Gründerzeit | fehlt |
 | SB9 Siedlung der 20er | Hufeisensiedlung | fehlt |

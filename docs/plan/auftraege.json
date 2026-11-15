@@ -11279,6 +11279,80 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-1341",
+   "zeit": "2026-11-15 13:41",
+   "wortlaut": "Zu deinen Vorschlägen: Ja. Fehlende Vorbilder: Sind im Anhang [Karten Lübeck, Stralsund, Wismar] · Können von den Karten vielleicht noch mehr nützliche Infos rausziehen",
+   "bezug": "SB13, SB14, traufständige Eckhäuser beschlossen; drei Altstadtkarten als Vorbilder; Auswertung der Karten (Maße, Muster); nur Doku, kein Bau",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorschläge beschlossen: SB13 Gänge und Höfe, SB14 Binnenbecken, Eckhäuser traufständig",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "beschlossen 15.11., 13:41"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Drei Karten als Vorbilder abgelegt und beschrieben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/vorbilder/karten-1115/ | wc -l",
+       "erwartet": [
+        "^4"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/LIESMICH.md",
+       "enthaelt": [
+        "karten-1115"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Mehr nützliche Infos aus den Karten: Maßstab, Abstände, Muster, Vergleich mit Karte 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "## Auswertung der drei Altstadtkarten",
+        "2,0 m je Bildpunkt",
+        "35,6 ha"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Übergabe nachgezogen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "karten-1115",
+        "Auswertung"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

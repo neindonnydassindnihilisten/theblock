@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 13, 15.11.2026, 13:34)
+# THE BLOCK – Übergabe (Fassung 14, 15.11.2026, 13:45)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
 
@@ -12,7 +12,7 @@
 ## Stand 15.11.2026, 13:19
 - **Teilung der Grundstücke nach Vorbild:** Regel `tools/karte3/teilung.py`, Probe `art/karte3/probe-teilung.png` (sechs Blöcke, links bisher, rechts neu). Okay 13:12 („1. Passt 2. Passt“): zwei Reihen mit Rückgrenze in der Mitte; Zeilen der 50er als eine Reihe tiefer Grundstücke. **Noch nicht in der Stadt.** `karte.json` und die Spieldatei haben noch die alte Teilung (Voronoi, F45).
 - **Prozess nach F45 (Auftrag 13:14, „1. Alles 2. Umsetzen vor Stadt bauen“):** sechs Regeln (Arbeitsregeln, Nachtrag 15.11., 13:14; CLAUDE.md Regel 18). Die Abnahme prüft sie mit `regelcheck.py vorbild | gelesen | probe | uebergabe`.
-- **Vorbildbilder:** 24 Bilder aus dem Archiv des Projektinhabers liegen in `art/vorbilder/archiv-1111/` (13:29). Es fehlen noch Katasterausschnitte und Altstadtgrundrisse (Liste in `art/vorbilder/LIESMICH.md`).
+- **Vorbildbilder:** 24 Bilder aus dem Archiv liegen in `art/vorbilder/archiv-1111/` (13:29), drei Altstadtpläne in `karten-1115/` (13:41). Es fehlen noch Katasterausschnitte, der Idealplan von Bad Karlshafen, der Baustufenplan St. Pauli und die Hufeisensiedlung.
 - **Als Nächstes:** F12 und F13 in `pruef_bau.py`, Ausgangswert alt, `flaechen.py` auf `teilung.py` umstellen, bauen, Bilder an denselben sechs Stellen und an 20 zufälligen Blöcken, zweiter Prüfer, Spieldatei. Danach Lieferung B (Häuser, Zwischenstand im Bauzettel 4+5 wartet auf das Okay).
 
 ## Vorbilder und Referenzen (Stand 15.11.2026, 13:34)
@@ -47,10 +47,17 @@ Alles Maßgebliche steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 2): Rege
   - Wien (Block 120 × 60 m);
   - kartenregeln A- und P-Regeln;
   - Rostock, Stralsund, Wismar im Bauzettel Karte 3.
-- **Offen für den Projektinhaber (Design, nicht beschlossen):**
+- **Beschlossen 15.11., 13:41 („Zu deinen Vorschlägen: Ja“), gebaut wird später:**
   - SB13 Gänge und Höfe in der Altstadt;
-  - SB14 kleines Binnenbecken nach Bad Karlshafen in der Hafenvorstadt;
+  - SB14 kleines Binnenbecken mit Packhaus, Schleuse und Drehbrücke nach Bad Karlshafen in der Hafenvorstadt;
   - Eckhäuser traufständig in Lieferung B.
+- **Altstadtkarten Lübeck, Stralsund, Wismar** liegen in `art/vorbilder/karten-1115/`. Die Auswertung steht in `stadtbau-regeln.md`, letzter Abschnitt:
+  - Maßstab je Karte;
+  - unsere Altstadt (36 ha) ist ein Drittel bis die Hälfte so groß wie die Vorbilder; der Markt mit 60 × 80 m entspricht Stralsund;
+  - Lübeck hat ein Rippenmuster: Gruben 55–130 m auseinander, Längsachsen 140 m;
+  - Stralsund hat Dämme, zwei Märkte und eine Hafenbahn;
+  - Wismar hat den Markt in der Mitte, die Grube, den Wallgarten und den Hafen außerhalb.
+- **Offen (Vorschläge V1–V5 aus den Karten, nicht beschlossen):** Gassen rechtwinklig zum Wasser, eine zweite Pfarrkirche, eine Hafenbahn, Tore und Dämme mit Vorstadtnamen, ein zweiter Markt.
 
 ## Was passiert ist
 - **Harter Reset am 14.11. um 13:56.** Vorher hatten zwei Tage Arbeit an der Höhe der Karte die Welt verschlechtert: erst Ebenen mit Kanten im Nirgendwo, dann schwebende Haustüren.

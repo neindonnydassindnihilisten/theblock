@@ -1412,3 +1412,8 @@ Die Abnahme prüft das mit `regelcheck.py`. Die Vorbildbilder fehlen noch, weil 
 - Stadtbau-Regeln Fassung 2 mit dem Abschnitt „Vorbildstädte“: Lübeck, Bad Karlshafen, Wismar, Stralsund, Friedrichstadt, Glückstadt.
 - SB5–SB7 haben neue Quellen. Für Lübeck heißt das: Haupthaus 12–14 m tief, Eckhäuser traufständig, Rückgrenze mit Mauer in der Blockmitte.
 - SB13 (Gänge und Höfe) und SB14 (Planstadt am Hafenbecken) stehen nur als Vorschlag. Die Übergabe hat einen eigenen Abschnitt „Vorbilder und Referenzen“.
+
+## 15.11.2026, 13:45 – SB13, SB14 und traufständige Eckhäuser beschlossen; Altstadtkarten ausgewertet (Auftrag 13:41)
+„Zu deinen Vorschlägen: Ja“: beschlossen sind SB13 (Gänge und Höfe), SB14 (kleines Binnenbecken nach Bad Karlshafen) und traufständige Eckhäuser in Lieferung B. Gebaut wird später.
+
+Die drei Pläne Lübeck, Stralsund und Wismar sind abgelegt und vermessen; die Auswertung steht in den Stadtbau-Regeln, Fassung 3. Daraus kommen die Vorschläge V1–V5; offen.
