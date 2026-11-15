@@ -12389,6 +12389,113 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-15-2041",
+   "zeit": "2026-11-15 20:41",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "Ja mach..",
+   "bezug": "Okay auf den Vorschlag von 20:38: SB5 als reine Geometrie (Block = Fläche bis zur Gehwegkante; gerade Linie durch die Mitte; Schnitte rechtwinklig zur Straße alle 6–20 m je nach Viertel; Eckgrundstücke) – nur als Probebild an den neun gemeldeten Blöcken, je neben einem Ausschnitt der Hamburger Karte. Stadt, teilung.py, flaechen.py, Karte und Spieldatei werden nicht angefasst. Keine neue Regel.",
+   "okay": {
+    "wortlaut": "Ja mach..",
+    "zeit": "20:40",
+    "fuer": "neues Probe-Werkzeug tools/karte3/probe_geometrie.py und Probebild; sonst kein Code"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Probe-Werkzeug: Teilung nach SB5 als reine Geometrie (Vielecke, gerade Schnitte), ohne Feldraster; Breiten und Kopfzone aus den bestehenden Werten (flaechen.NUTZUNGEN, teilung.breiten, KOPF_AB, KOPF_TIEFE)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/probe_geometrie.py",
+       "enthaelt": [
+        "# Vorbild: SB5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probebild der neun gemeldeten Blöcke: links die Karte heute, rechts die Probe; Vorbild Hamburg daneben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geometrie.png",
+       "enthaelt": []
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Messung an der Probe: Flächen lückenlos und ohne Überlappung, keine Streifen (≥ 60 m und ≥ 5 × so lang wie breit), Seitengrenzen rechtwinklig zur eigenen Straße; dazu jedes Grundstück an der Straße (mindestens 3 m Rand an der Gehwegkante)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/probe_geometrie.py --nur-messen",
+       "erwartet": [
+        "lückenlos"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Nichts an Stadt, teilung.py, flaechen.py, karte.json und Spieldatei geändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet HEAD -- tools/karte3/teilung.py tools/karte3/flaechen.py art/karte3/karte.json dist/ && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    }
+   ],
+   "ergebnis": "Probe erfüllt die Messung an allen neun Blöcken (Lücke höchstens 1,5 m², keine Überlappung, keine Streifen, alle an der Straße). Unterwegs gefunden und nur in der Probe behoben: (1) Umriss-Vereinfachung summierte kleine Knicke bis 2,8 m neben die Gehwegkante → jetzt höchstens 1 m Abweichung (gemessen max 0,6 m); (2) L-Teilung schnitt auch leicht geknickte Blöcke → nur noch bei zwei Stücken ab 20 % der Fläche; (3) Straßenseiten am Mittelpunkt erkannt → Kanten an der Grenze Straße/Schnitt geteilt; (4) Schnitte über die Straßenseite hinaus → nur innerhalb der Seite, Rest zum Endgrundstück; (5) Querseiten mit eigener Reihe ergaben schräge Gehrungslinien, die es im Vorbild nicht gibt → nur gleich laufende Seiten tragen Reihen. Stadt, teilung.py, flaechen.py, Karte, Spieldatei unverändert. Entscheidung beim Projektinhaber.",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (Stellen nachgelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (Stellen nachgelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (Stellen nachgelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (Stellen nachgelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (Stellen nachgelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Blockraster (BLK), Straßenband (w/2+sw) als Gehwegkante, Nutzung je Block (NUTZUNGEN), Breiten aus teilung.breiten. Umriss gemessen: höchstens 0,6 m neben der Gehwegkante.",
+    "f2": "Annahmen an den Daten geprüft: Bild 5 ist L-förmig (zwei Stücke 2960 und 4152 m²); die Bilder 7–9 sind keine L-Formen (Randstücke 8–14 %, nur leichter Knick).",
+    "f3": "Ursachen der Zwischenfehler je bis zur Zeile: Vereinfachung summierte Knicke (fast_gerade), Mittelpunkt-Test der Straße (kanten), Frontlänge aus Schnittkante (reihe), Querseiten als Reihe (teile_stueck).",
+    "f4": "Messung vorab erweitert um „ohne Straße“ (Ausgangswert 3 + 2), dazu Lücke, Überlappung, Streifen; Augenprüfung gegen das Hamburger Vorbild.",
+    "f5": "Nur Probebild an den neun gemeldeten Blöcken, je neben der Karte heute; Vorbild oben.",
+    "f6": "Kleinster Schritt: Bild ansehen und entscheiden. Nicht angefasst: Stadt, teilung.py, flaechen.py, karte.json, Spieldatei."
+   }
   }
  ]
 }
