@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 # THE BLOCK – Regelprüfungen für die Abnahme (Auftrag 14.11.2026, 01:40: „Werkzeuge halten die Regeln ein, nicht das Gedächtnis“).
-# Aufruf: python3 tools/regelcheck.py start | uhrzeit | bauzettel        (Rückgabewert 1 bei Fehler; die Abnahme ruft alle drei als Daueranforderung)
+# Aufruf: python3 tools/regelcheck.py start | uhrzeit | bauzettel | vorbild | gelesen | probe | uebergabe   (Rückgabewert 1 bei Fehler; die Abnahme ruft alle als Daueranforderung)
 #   start      Hat der letzte Auftrag ein „system“, muss tools/start.py für dieses System nach dem Auftrag gelaufen sein und der Quellen-Check bestehen.
 #   uhrzeit    Überschriften „## TT.MM.JJJJ, HH:MM“ in der Entscheidungsliste: keine in der Zukunft, und je Tag aufsteigend (F25: geschätzte Uhrzeiten).
 #   bauzettel  Jeder Bauzettel ab dem 14.11.2026 hat die Abschnitte „## Quellen“ und „## Annahmen“ (Bible 31.8: wichtige Annahmen kennzeichnen; F35).
+#   (Regeln 15.11.2026, 13:14 nach F45 – „1. Alles 2. Umsetzen vor Stadt bauen“:)
+#   vorbild    Jede Datei des Kartengenerators nennt im Kopf ihr Vorbild (SB-Nummern aus docs/plan/stadtbau-regeln.md); jede öffentliche Funktion der
+#              Formregel-Dateien (netz, flaechen, teilung) trägt „Vorbild: SB…“ oder „Hilfsfunktion“. Unbekannte SB-Nummern sind Fehler.
+#   gelesen    Aufträge mit „system“ ab 15.11., 13:14: Feld „gelesen“ hat für jedes Doc der Leseliste des Schritts (start.py) ein wörtliches Zitat (mind. 40 Zeichen),
+#              das im Doc steht, und die Regel, die daraus für den Schritt gilt.
+#   probe      Aufträge mit „neue_regel“: erst Probe, dann Stadt – Feld „probe“ (Bild existiert, mindestens 4 Stellen) und „pruefer_vorab“ (Antwort des zweiten
+#              Prüfers auf „Was davon gibt es in echt nicht?“, docs/plan/pruefer-vorlage.md) und „probe_okay“ (Wortlaut des Projektinhabers).
+#   uebergabe  Aufträge mit „lieferung“: docs/plan/uebergabe.md ist nach dem Auftrag neu gefasst und hat „## Die fünf wichtigsten Regeln für den nächsten Schritt“ mit 5 Punkten.
 import sys, os, re, json, time, glob, subprocess, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 
@@ -51,8 +59,58 @@ def bauzettel():
             if a not in s: fehl.append('%s ohne „%s“' % (os.path.basename(f), a))
     print('ok – neue Bauzettel haben Quellen und Annahmen' if not fehl else 'FEHLER: ' + ' · '.join(fehl)); return not fehl
 
+AB = '2026-11-15 13:14'
+GEN = ['tools/karte3/%s.py' % n for n in ('lage', 'netz', 'flaechen', 'teilung', 'gen')]; FORM = GEN[1:4]
+
+def vorbild():
+    sb = set(re.findall(r'^\| (SB\d+) \|', open('docs/plan/stadtbau-regeln.md').read(), re.M)); fehl = []
+    for f in GEN:
+        z = open(f).read().split('\n')
+        if not any('Vorbild: SB' in x for x in z[:15]): fehl.append('%s: Kopf ohne „Vorbild: SB…“' % f)
+        for n in set(re.findall(r'\bSB\d+\b', '\n'.join(z))) - sb: fehl.append('%s: %s steht nicht in stadtbau-regeln.md' % (f, n))
+        if f in FORM:
+            for k, x in enumerate(z):
+                m = re.match(r'def ([a-z]\w*)\(', x)
+                if m and not re.search(r'Vorbild: SB\d|Hilfsfunktion', '\n'.join(z[k:k + 4])): fehl.append('%s: Funktion %s ohne Vorbild' % (os.path.basename(f), m[1]))
+    print('ok – jede Bauregel nennt ihr Vorbild (%d SB-Regeln)' % len(sb) if not fehl else 'FEHLER: ' + ' · '.join(fehl[:8])); return not fehl
+
+def _auftrag(): return json.load(open('docs/plan/auftraege.json'))['auftraege'][-1]
+
+def gelesen():
+    A = _auftrag()
+    if not A.get('system') or A['zeit'] < AB: print('ok – Auftrag %s braucht keinen Lesenachweis' % A['id']); return True
+    sys.path.insert(0, 'tools'); import start as ST
+    liste = ST.leseliste(A['system'], A.get('schritt')); g = A.get('gelesen') or {}; fehl = []
+    for d in liste:
+        e = g.get(d)
+        if not e: fehl.append('%s ohne Nachweis' % d); continue
+        zit = (e.get('zitat') or '').strip(); txt = re.sub(r'\s+', ' ', open(d).read())
+        if len(zit) < 40: fehl.append('%s: Zitat zu kurz' % d)
+        elif re.sub(r'\s+', ' ', zit) not in txt: fehl.append('%s: Zitat steht nicht im Doc' % d)
+        if len((e.get('regel') or '').strip()) < 30: fehl.append('%s: keine Regel für den Schritt' % d)
+    print('ok – %d Docs gelesen und belegt' % len(liste) if not fehl else 'FEHLER: Lesenachweis – ' + ' · '.join(fehl[:6])); return not fehl
+
+def probe():
+    A = _auftrag()
+    if not A.get('neue_regel'): print('ok – Auftrag %s ohne neue Bauregel' % A['id']); return True
+    P = A.get('probe') or {}; fehl = []
+    if not P.get('bild') or not os.path.exists(P['bild']): fehl.append('Probebild fehlt')
+    if len(P.get('stellen', [])) < 4: fehl.append('weniger als 4 Probestellen')
+    if len(str(A.get('pruefer_vorab', ''))) < 100: fehl.append('zweiter Prüfer vor dem Bau fehlt („Was davon gibt es in echt nicht?“)')
+    if len(str(A.get('probe_okay', ''))) < 2: fehl.append('Okay des Projektinhabers zur Probe fehlt')
+    print('ok – Probe, Prüfer und Okay vor dem Bau' if not fehl else 'FEHLER: erst Probe, dann Stadt – ' + ' · '.join(fehl)); return not fehl
+
+def uebergabe():
+    A = _auftrag()
+    if not A.get('lieferung'): print('ok – Auftrag %s ist keine Lieferung' % A['id']); return True
+    f = 'docs/plan/uebergabe.md'; st = dt.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%Y-%m-%d %H:%M'); s = open(f).read(); fehl = []
+    if st < A['zeit']: fehl.append('uebergabe.md älter als der Auftrag')
+    m = re.search(r'## Die fünf wichtigsten Regeln für den nächsten Schritt\n(.*?)(?:\n## |\Z)', s, re.S)
+    if not m or len(re.findall(r'^\d\. ', m[1], re.M)) != 5: fehl.append('Abschnitt „Die fünf wichtigsten Regeln für den nächsten Schritt“ mit 5 Punkten fehlt')
+    print('ok – Übergabe neu gefasst' if not fehl else 'FEHLER: ' + ' · '.join(fehl)); return not fehl
+
 if __name__ == '__main__':
     was = sys.argv[1] if len(sys.argv) > 1 else ''
-    f = dict(start=start, uhrzeit=uhrzeiten, bauzettel=bauzettel).get(was)
+    f = dict(start=start, uhrzeit=uhrzeiten, bauzettel=bauzettel, vorbild=vorbild, gelesen=gelesen, probe=probe, uebergabe=uebergabe).get(was)
     if not f: print(__doc__ or 'Aufruf: regelcheck.py start|uhrzeit|bauzettel'); sys.exit(2)
     sys.exit(0 if f() else 1)

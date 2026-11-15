@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # THE BLOCK – Karte 3, Schritt 2: Generator, Grundstufe (Bauzettel docs/plan/bauzettel-karte3.md, Okay 14.11.2026, 17:08 „weiter gehts“).
+# Vorbild: SB1, SB10, SB11 (setzt Lage, Netz und Flächen zusammen; eigene Formregeln nur in netz.py, flaechen.py, teilung.py) – docs/plan/stadtbau-regeln.md
 # Liest die abgenommene Lage (art/karte3/lage.json, Höhe lage_hoehe_plan.npy) und schreibt die FERTIGE Karte, die die Welt nur liest:
 #   art/karte3/karte.json   Felder (Lauflängen), Straßen, Körper (Damm, Brücken, Bahnhof, Wehr, Stützen, Körbe), Brückenplatten, Orte, Viertel
 #   art/karte3/hoehe.npy    fertige Höhe je Feld (Meter, Feldmitte)    – die Welt formt nichts nach

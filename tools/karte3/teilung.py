@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # THE BLOCK – Karte 3: Teilung eines Blocks in Grundstücke nach echtem Vorbild (Entwurf 15.11.2026, nach F45). Ersetzt nach dem Okay die Regel „jedes Feld zur
+# Vorbild: SB5 (Teilung), SB6 (Breiten), SB12 (Linien) – docs/plan/stadtbau-regeln.md
 # nächsten Straße“ in flaechen.py. Vorbild (Bauzettel 4+5, Abschnitt „Teilung nach Vorbild“):
 #   kartenregeln A23 (Blockrand: beide Straßenseiten tragen eine Hausreihe, dazwischen der Hof), A4 (Blöcke länglich, etwa 60 × 125 m), A24 (schiefe Vierecke);
 #   Greifswald, Denkmalbereich: „längsrechteckige Parzellen, zumeist in Hausbreite“, „von der Straße in das Blockinnere reichend“;
@@ -25,6 +26,7 @@ def _front_winkel(fx, fy, segs):
 
 
 def richtung(fx, fy, segs):
+    # Vorbild: SB5, SB4 (schiefe Vierecke)
     """Richtung der Hausreihen: die Richtung, in der am meisten Front auf zwei gegenüberliegenden Seiten liegt (Straßen bis 20° davon zählen mit –
     schiefe Vierecke A24: zwei leicht schräge lange Seiten sind zusammen die Hauptfront, nicht die kurze gerade Seite). Wertung: Front beider Seiten,
     die kleinere Seite doppelt, damit zwei Reihen vor einer gewinnen."""
@@ -42,6 +44,7 @@ def richtung(fx, fy, segs):
 
 
 def teile(blk, X, Y, zug, segs, u_, M):
+    # Vorbild: SB5, SB6
     """blk: Maske des Blocks; zug: Felder an Straße oder Platz; segs: Straßenstücke (x0, y0, x1, y1) nahe dem Block; u_: Nutzung (min, ziel, max).
     Gibt (Nummer je Feld im Block, Liste der Reihen mit Geometrie für die Linien) zurück. Nummern 1..n je Block."""
     jj, ii = np.nonzero(blk); px = X[jj, ii]; py = Y[jj, ii]
@@ -83,6 +86,7 @@ def teile(blk, X, Y, zug, segs, u_, M):
 
 
 def linien(nr, reihen, X, Y, M):
+    # Vorbild: SB12, SB5
     """Linien aus der Regel (nicht aus den Feldern): je Reihe die Seitengrenzen an den Teilungsstellen – gerade, rechtwinklig zur Front, von der Front bis
     zur Rückgrenze –, und die Rückgrenze als Gerade (Ausgleich durch die Grenzpunkte zwischen den beiden Reihen). Segmente (x0, y0, x1, y1) in Metern."""
     jj, ii = np.nonzero(nr); px = X[jj, ii]; py = Y[jj, ii]; out = []

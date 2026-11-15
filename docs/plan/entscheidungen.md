@@ -1396,3 +1396,13 @@ Wortlaut (12:25): „Häuserlinien sind teilweise etwas unlogisch/willkürlich/u
 - Ursache (F44): Linien aus vereinfachten 3-m-Umrissen. Jetzt: Seitengrenzen gerade und rechtwinklig zur Straße an den Teilungsstellen, Rückgrenzen je Stück entschieden (nicht mehr gestrichelt), alles endet an der Gehwegkante und nie auf dem Markt. Prüfung F11 misst gegen das sichtbare Straßenband und prüft die Enden mit (alter Stand: Befund; neu: in Ordnung). Die Grundstücke selbst sind unverändert.
 - „Rest passt“: Flächenplan, Siedlung der 20er und Nutzungen gelten als bestätigt.
 - Lieferung B: Zwischenstand im Bauzettel 4+5 zum Okay.
+
+## 15.11.2026, 13:19 – Sechs Regeln gegen Lesen-Überspringen umgesetzt (Auftrag 13:14)
+„1. Alles 2. Umsetzen vor Stadt bauen 3. Sollte alles im chat von "Der Block" sein“. Umgesetzt vor dem Bau der Teilung:
+- Stadtbau-Regeln SB1–SB12 (`stadtbau-regeln.md`) mit Vorbild-Pflicht im Code.
+- Kurze Leseliste je Schritt mit Lesenachweis (`start.py --schritt`).
+- Erst Probe, dann Stadt.
+- Zweiter Prüfer vor dem Bau (`pruefer-vorlage.md`).
+- Übergabe mit den fünf wichtigsten Regeln.
+
+Die Abnahme prüft das mit `regelcheck.py`. Die Vorbildbilder fehlen noch, weil der Chat „Der Block“ von hier nicht lesbar ist; `art/vorbilder/` steht bereit.

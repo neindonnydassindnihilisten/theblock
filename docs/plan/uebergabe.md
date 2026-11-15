@@ -1,6 +1,19 @@
-# THE BLOCK – Übergabe (Fassung 11, 15.11.2026, 12:03)
+# THE BLOCK – Übergabe (Fassung 12, 15.11.2026, 13:19)
 
 **Lies zuerst nur diese Seite.** Alles Weitere bei Bedarf: `CLAUDE.md`, Ideen in `erfahrungen.md` und `leitfaden.md`, Fehlerliste in `arbeitsregeln.md` Abschnitt 8.
+
+## Die fünf wichtigsten Regeln für den nächsten Schritt
+1. **Vorbild zuerst.** Jede Form (Straße, Block, Grundstück, Haus) folgt einer Regel aus `stadtbau-regeln.md` (SB1–SB12) und nennt sie im Code (`# Vorbild: SB…`). Steht sie dort nicht, wird nicht gebaut, sondern gefragt (F45).
+2. **Leseliste lesen und belegen.** `python3 tools/start.py generator <id> --schritt grundstuecke` (oder `haeuser`, `netz`). Je Doc ein wörtliches Zitat und die geltende Regel im Auftrag (Feld `gelesen`).
+3. **Erst Probe, dann Stadt.** Eine neue Regel zuerst an 4–6 Stellen als Bild, vorher und nachher, mit Vorbild daneben. Erst nach dem Okay in die ganze Stadt.
+4. **Zweiter Prüfer vor dem Bau** mit der Frage „Was davon gibt es in echt nicht?“ (`pruefer-vorlage.md`). Jeder Befund ist ein Fehler.
+5. **Prüfung vor dem Bau schreiben, Ausgangswert messen** (F27). Für die Teilung: F12 (Seitengrenzen rechtwinklig ±10°, Rückgrenze gerade, jedes Grundstück mit Front) und F13 (keine Dreiecke, keine Ecken unter 30°).
+
+## Stand 15.11.2026, 13:19
+- **Teilung der Grundstücke nach Vorbild:** Regel `tools/karte3/teilung.py`, Probe `art/karte3/probe-teilung.png` (sechs Blöcke, links bisher, rechts neu). Okay 13:12 („1. Passt 2. Passt“): zwei Reihen mit Rückgrenze in der Mitte; Zeilen der 50er als eine Reihe tiefer Grundstücke. **Noch nicht in der Stadt.** `karte.json` und die Spieldatei haben noch die alte Teilung (Voronoi, F45).
+- **Prozess nach F45 (Auftrag 13:14, „1. Alles 2. Umsetzen vor Stadt bauen“):** sechs Regeln (Arbeitsregeln, Nachtrag 15.11., 13:14; CLAUDE.md Regel 18). Die Abnahme prüft sie mit `regelcheck.py vorbild | gelesen | probe | uebergabe`.
+- **Vorbildbilder fehlen noch** (`art/vorbilder/LIESMICH.md`). Die Karten liegen im Chat „Der Block“; Claude kann andere Chats nicht lesen.
+- **Als Nächstes:** F12 und F13 in `pruef_bau.py`, Ausgangswert alt, `flaechen.py` auf `teilung.py` umstellen, bauen, Bilder an denselben sechs Stellen und an 20 zufälligen Blöcken, zweiter Prüfer, Spieldatei. Danach Lieferung B (Häuser, Zwischenstand im Bauzettel 4+5 wartet auf das Okay).
 
 ## Was passiert ist
 - **Harter Reset am 14.11. um 13:56.** Vorher hatten zwei Tage Arbeit an der Höhe der Karte die Welt verschlechtert: erst Ebenen mit Kanten im Nirgendwo, dann schwebende Haustüren.
@@ -52,7 +65,7 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 - **Flächen:** `tools/karte3/flaechen.py` (Nutzungen, Breiten), Daten in karte.json (`nutzung`, `grund`, `grundstuecke`, `grundstuecksgrenzen`), Prüfung `pruef_bau.py`, Planbild `plan_flaechen.py`.
 - **Sonderflächen:** Daten `lage.py` (`sonderflaechen`), Regel `netz.sonder_seiten`, Bereiche `netz.SONDER_FLAECHE`, Planbild `tools/karte3/plan_sonder.py`, Prüfung K5c.
 - **Prüfen, bauen, ansehen:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef_bau.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`; Sturzkarte `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`; Ladetest aus einem Arbeitsordner `node test/karte3-lade.cjs` (nur „Neu zum Testen“, `ALLE=1` für alle); Bilder von oben `node test/karte3-blick.cjs <datei> name:x:z:höhe …`; Fehlersuche im Teilen `NETZ_DEBUG=1` bzw. `NETZ_AT=x,y`.
-- **Fehlerliste bis F44** (`arbeitsregeln.md`). F41–F44: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück; sichtbare Linien aus der Regel bauen, nicht aus dem Raster zurückrechnen.
+- **Fehlerliste bis F45** (`arbeitsregeln.md`). F41–F45: Prüfer prüfen weniger als versprochen; ein Fehler wird nur an einer Stelle behoben; beim Verlegen einer Linie bleiben Grenzen zurück; sichtbare Linien aus der Regel bauen, nicht aus dem Raster zurückrechnen; Regel erfunden statt aus den Studien gebaut.
 - **Spieldatei an den Projektinhaber** immer per Datei (SendUserFile), nie online.
 
 ## Ablauf (schlank)
@@ -60,8 +73,8 @@ Der Rohbau zeigt mit Absicht nur flache Farben. Diese Tabelle sagt, was fertig i
 2. Kleine Schritte. Nach jedem Schritt eine Spieldatei mit Sprungpunkten „Test: …“ (Gruppe „Neu zum Testen“). Jede Teststelle vorher selbst anspringen.
 3. Bildkontrolle mit der Frage: **Sieht das in echt so aus?**
 4. Regel braucht Bauwerk (F39).
-5. Zweiter Prüfer (eigener Agent) nur vor einer Lieferung, kurz.
-6. Uhrzeiten nur mit `date` (F25). Auftrag in `auftraege.json`, `python3 tools/start.py generator <id>`, am Ende `python3 tools/abnahme.py`.
+5. Zweiter Prüfer (eigener Agent) vor dem Bau einer neuen Regel („Was gibt es in echt nicht?“) und vor einer Lieferung, kurz.
+6. Uhrzeiten nur mit `date` (F25). Auftrag in `auftraege.json`, `python3 tools/start.py generator <id> --schritt <schritt>`, am Ende `python3 tools/abnahme.py`.
 7. Unverändert: Privatsphäre, nichts geht online, Design, Sprüche und Namen immer fragen, vor jedem fal-Bild fragen, fremde Daten nur lesen (CLAUDE.md 2, 10–13).
 
 ## Wo das Projekt liegt

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # THE BLOCK – Startbefehl vor jedem Bauschritt (Auftrag 14.11.2026, 01:40; Grund: Regeln wurden im Schwung übersprungen – Quellen-Check, Fehlerliste, Uhrzeit).
-# Aufruf: python3 tools/start.py <system> [auftrag-id]
+# Aufruf: python3 tools/start.py <system> [auftrag-id] [--schritt <schritt>]
+#   Seit 15.11.2026, 13:14 (nach F45): kurze Leseliste je Schritt (LESEN); für jedes Doc darauf steht im Auftrag (Feld „gelesen“) ein wörtliches Zitat und die
+#   Regel, die daraus für den Schritt gilt – die Abnahme prüft das (regelcheck.py gelesen). Ohne Schritt gilt die ganze Leseliste des Systems (quellen.json).
 #   1. zeigt die echte Uhrzeit (für Überschriften in Docs: genau diese Zeit, nicht schätzen – F25)
 #   2. lässt den Quellen-Check für das System laufen und zeigt die Leseliste
 #   3. zeigt die Fehlerliste (Titel F1 … Fn) und die Kurzregeln aus CLAUDE.md
@@ -18,8 +20,21 @@ PFLICHTFRAGEN = [   # verdichtet aus F1–F37; jede Antwort mit Beleg (Zahl, Dat
     ('f6', 'Was ist der kleinste Schritt, nach dem der Projektinhaber einschreiten kann? Was wird nicht angefasst?'),
 ]
 
+LESEN = {   # Schritt → Docs, die vor dem Bau ganz gelesen und belegt werden (kurz, damit sie wirklich gelesen werden)
+    'grundstuecke': ['docs/plan/stadtbau-regeln.md', 'docs/plan/kartenregeln.md', 'docs/plan/bauzettel-karte3-schritt4-5.md', 'docs/plan/viertel.md', 'docs/plan/pruefer-vorlage.md'],
+    'haeuser': ['docs/plan/stadtbau-regeln.md', 'docs/plan/kartenregeln.md', 'docs/plan/architektur.md', 'docs/plan/viertel.md', 'docs/plan/bauzettel-karte3-schritt4-5.md'],
+    'netz': ['docs/plan/stadtbau-regeln.md', 'docs/plan/kartenregeln.md', 'docs/plan/strassenbau.md', 'docs/plan/bauzettel-karte3-schritt3.md', 'docs/plan/vorbilder.md'],
+}
+
+def leseliste(system, schritt=None):
+    if schritt: return LESEN[schritt]
+    return json.load(open('docs/plan/quellen.json'))['systeme'][system]['lesen']
+
 def main():
-    arg = [a for a in sys.argv[1:] if not a.startswith('-')]
+    av = sys.argv[1:]; schritt = None
+    if '--schritt' in av: i = av.index('--schritt'); schritt = av[i + 1]; del av[i:i + 2]
+    if schritt and schritt not in LESEN: print('Schritt „%s“ unbekannt: %s' % (schritt, ', '.join(LESEN))); sys.exit(2)
+    arg = [a for a in av if not a.startswith('-')]
     if not arg: print('Aufruf: python3 tools/start.py <system> [auftrag-id]'); sys.exit(2)
     system = arg[0]; auftrag = arg[1] if len(arg) > 1 else None
     jetzt = time.strftime('%d.%m.%Y, %H:%M')
@@ -39,10 +54,13 @@ def main():
     pr = [e for e in q['eintraege'] if system in e.get('systeme', []) and re.match(r'R\d', e['id']) and e.get('status') == 'offen']
     if pr: print('  offene R-Prinzipien für „%s“:' % system); [print('   ', e['id'], e['inhalt'][:100]) for e in pr]
     print('GTA-Originaldaten auf dem Rechner (nur lesen): $HOME/mnt/Files--data (San Andreas), Files--1350288941_data (Vice City), Files--1379268102_standartnaya_papka_data (GTA 3); Quelltexte /home/claude/quellen/re3 und /sa – Werte dort nachsehen, bevor eine Zahl gesetzt wird.')
+    print('\nLESELISTE %s – ganz lesen; je Doc im Auftrag Feld „gelesen“: {"<doc>": {"zitat": "<wörtlich, mind. 40 Zeichen>", "regel": "<was daraus für den Schritt gilt>"}}:' % ('für Schritt „%s“' % schritt if schritt else '(ganzes System)'))
+    for d in leseliste(system, schritt): print('  -', d)
+    print('Neue Bauregel? Auftrag mit "neue_regel": true – erst Probe (4–6 Stellen, Vorbild daneben), zweiter Prüfer vor dem Bau (docs/plan/pruefer-vorlage.md), Okay, dann Stadt.')
     print('\nPFLICHTFRAGEN (Arbeitsweise 14.11., 10:49) – schriftlich in auftraege.json, Feld „vorab“, Schlüssel f1 … f6:')
     for k, q in PFLICHTFRAGEN: print('  %s  %s' % (k, q))
     print('\nVor dem Bau: Annahmen jedes Punkts aufschreiben und an den Daten prüfen; Ausgangswerte messen; Bauzettel mit „## Quellen“ und „## Annahmen“ zum Okay.')
-    json.dump(dict(system=system, zeit=time.strftime('%Y-%m-%d %H:%M'), auftrag=auftrag, quellen_ok=ok), open('docs/plan/start.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(dict(system=system, schritt=schritt, zeit=time.strftime('%Y-%m-%d %H:%M'), auftrag=auftrag, quellen_ok=ok), open('docs/plan/start.json', 'w'), ensure_ascii=False, indent=1)
     if not ok: print('\nQUELLEN-CHECK NICHT BESTANDEN – erst die Quellen in Ordnung bringen.'); sys.exit(1)
 
 if __name__ == '__main__': main()

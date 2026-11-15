@@ -77,6 +77,34 @@
    "erwartet": [
     "^ok"
    ]
+  },
+  "Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md)": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py vorbild",
+   "erwartet": [
+    "^ok"
+   ]
+  },
+  "Lesenachweis: Zitat und Regel je Doc der Leseliste": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py gelesen",
+   "erwartet": [
+    "^ok"
+   ]
+  },
+  "Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay)": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py probe",
+   "erwartet": [
+    "^ok"
+   ]
+  },
+  "Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln": {
+   "art": "befehl",
+   "befehl": "python3 tools/regelcheck.py uebergabe",
+   "erwartet": [
+    "^ok"
+   ]
   }
  },
  "auftraege": [
@@ -11011,6 +11039,144 @@
        "datei": "docs/plan/bauzettel-karte3-schritt4-5.md",
        "enthaelt": [
         "Lieferung B – Zwischenstand"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-15-1314",
+   "zeit": "2026-11-15 13:14",
+   "wortlaut": "1. Alles 2. Umsetzen vor Stadt bauen 3. Sollte alles im chat von \"Der Block\" sein",
+   "bezug": "Antwort auf die sechs Vorschläge gegen Lesen/Überspringen (nach F45): alle umsetzen, bevor die neue Teilung in die Stadt geht; Vorbildkarten liegen im Chat „Der Block“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorbild-Pflicht im Code: Kopf und Regelfunktionen nennen SB-Regeln, Abnahme schlägt sonst fehl",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py vorbild",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lesen nachweisen: kurze Leseliste je Schritt in start.py, Zitat und Regel je Doc im Auftrag, Abnahme prüft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/start.py",
+       "enthaelt": [
+        "LESEN = {",
+        "def leseliste"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/regelcheck.py",
+       "enthaelt": [
+        "def gelesen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Seite „Stadtbau-Regeln“ mit Vorbildbildern; Probebild zeigt Vorbild daneben",
+     "status": "teilweise",
+     "fehlt": "Seite und Ordner art/vorbilder/ stehen; die Kartenbilder aus dem Chat „Der Block“ sind von hier nicht erreichbar (anderer Chat, Projekt ohne Bilder, kein Ordner auf dem Mac freigegeben) – der Projektinhaber lädt sie hoch oder gibt einen Ordner frei",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "| SB5 |",
+        "| SB12 |"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "„Erst Probe, dann Stadt“ als feste Regel (Arbeitsregeln, CLAUDE.md, Abnahme)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "Erst Probe, dann Stadt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "CLAUDE.md",
+       "enthaelt": [
+        "Erst Probe, dann Stadt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py probe",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer vor dem Bau: „Was davon gibt es in echt nicht?“, Befunde sind Fehler",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefer-vorlage.md",
+       "enthaelt": [
+        "Was davon gibt es in echt nicht?",
+        "**Fehler**"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kürzere Chats: nach jeder Lieferung Übergabe neu fassen mit den fünf wichtigsten Regeln für den nächsten Schritt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "## Die fünf wichtigsten Regeln für den nächsten Schritt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/regelcheck.py uebergabe",
+       "erwartet": [
+        "^ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Alles vor dem Bau der Stadt (Teilung noch nicht eingebaut)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "n=$(grep -hcE 'import.*teilung|teilung\\.(teile|linien|richtung)\\(' tools/karte3/flaechen.py tools/karte3/gen.py | paste -sd+ | bc); echo \"Aufrufe der neuen Teilung in der Stadt: $n\"",
+       "erwartet": [
+        "Stadt: 0$"
        ]
       }
      ]

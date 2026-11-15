@@ -1,4 +1,5 @@
 # THE BLOCK – Karte 3, Schritt 3: Nebenstraßen und Blöcke (Bauzettel docs/plan/bauzettel-karte3-schritt3.md, Okay 14.11.2026, 18:06).
+# Vorbild: SB2, SB3, SB4 (Netz und Blöcke), SB11 (Sonderflächen) – docs/plan/stadtbau-regeln.md
 # Wird von gen.py aufgerufen, nachdem die Hauptstraßen und das Wasser in den Feldern stehen. Ergebnis: neue Straßen (Linien in Metern) mit Klasse und Breite.
 # Verfahren „Teilen statt Raster“ (strassenbau.md 4b, in Karte 2 bewährt): Jede freie Fläche eines Viertels wird quer zu ihrer längeren Seite geteilt, bis sie das
 # Zielmaß des Viertels hat. Jede Teilung ist eine Straße von Straße zu Straße (S1); das letzte Stück schwenkt rechtwinklig auf die Zielstraße ein (S3);
@@ -39,6 +40,7 @@ EINSCHWENK = 22.0                                          # letztes Stück rech
 
 
 def glaetten(p, R):
+    # Hilfsfunktion (Kurvenbögen S16, strassenbau.md)
     """Ersetzt jede Ecke über 2° durch einen Kreisbogen mit Radius R (S16); bei zu kurzen Schenkeln kleinerer Radius (der Prüfer meldet es). Geschlossene Ringe bleiben geschlossen."""
     zu = len(p) > 3 and math.dist(p[0], p[-1]) < 1e-6
     P = [np.array(q, float) for q in (p[:-1] if zu else p)]; n = len(P); out = []
@@ -123,6 +125,7 @@ def _quer_seg(S, q, lin):
 
 
 def sonder_seiten(sf, strassen, plaetze):
+    # Vorbild: SB11 (Sonderfläche ist ein Block für sich)
     """Seiten einer Sonderfläche (Lage, sonderflaechen) gegen das bleibende Netz: „bestehend“ (die ganze Seite liegt bis 3 m an einer Straße), „platz“ (am Rand eines
     Platzes), „nachbar“ (laut Lage: grenzt an andere Grundstücke), sonst „neu“ (wird Straße der Klasse sf['kl']). Grundstück = Ring abzüglich der halben Straßenbreite.
     Gemeinsam für Generator (bauen, Schritt 1b), Planbild (plan_sonder.py) und Prüfer – eine Regel an einer Stelle (F43)."""
@@ -156,6 +159,7 @@ def sonder_seiten(sf, strassen, plaetze):
 
 
 def sonder_linien(seiten):
+    # Vorbild: SB11
     """Zusammenhängende neue Seiten (im Uhrzeigersinn) als je eine Linie; alle vier neu: geschlossener Ring, der in der Mitte der Nordseite beginnt (Ecken bekommen Bögen)."""
     ecken = [seiten[0][3], seiten[1][3], seiten[2][4], seiten[2][3]]        # NW, NO, SO, SW
     neu = [s_[1] == 'neu' for s_ in seiten]
@@ -180,6 +184,7 @@ def _naechst(S, x, y):
 
 
 def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
+    # Vorbild: SB2, SB3, SB4 (Teilen statt Raster, strassenbau.md 4b), SB11
     """Gibt die neuen Straßen zurück und schreibt ihre Bänder in T (1 Fahrbahn, 2 Gehweg/Weg)."""
     neu = []; zaehler = {}
     def name(v):

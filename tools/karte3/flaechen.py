@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # THE BLOCK – Karte 3, Lieferung A, zweiter Teil: Flächenplan (Nutzung je Baulandfeld) und Grundstücke (15.11.2026).
+# Vorbild: SB6 (Breiten je Nutzung), SB8, SB9, SB10 (Nutzung je Viertel), SB5 (Teilung, ab dem Nachbau aus teilung.py), SB12 (Linien) – docs/plan/stadtbau-regeln.md
 # Aufgerufen von gen.py nach dem Netz und den Sonderflächen. Ändert keine Felder (T); schreibt Nutzung und Grundstück je Feld.
 # Regeln:
 #   - Nutzung je Viertel (Tabelle VIERTEL); Nordvorstadt: Blöcke an Haupt- und Sammelstraßen Gründerzeit, Blöcke in einem Nutzungsbereich der Lage
@@ -37,6 +38,7 @@ def _segs_von(p):
 
 
 def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
+    # Vorbild: SB6, SB8, SB9, SB10; Teilung SB5 (Nachbau nach F45)
     N = T.shape[0]
     PL = np.zeros_like(T, bool)
     for pm in platz_masken: PL |= pm
@@ -224,6 +226,7 @@ def _bandmaske(band, H, W, M, f=4):
 
 
 def grenzen(G, geo, M):
+    # Vorbild: SB12 (Linien aus der Regel)
     """Grenzlinien der Grundstücke in Metern (nur Darstellung: Boden, Karte M, Planbild; maßgeblich bleiben die Felder). Neu gefasst nach der Meldung 15.11., 12:25
     („teilweise unlogisch/willkürlich/ungenau … gehen teilweise übers Grundstück raus“): statt der vereinfachten Feldumrisse jedes Grundstücks
       (1) Seitengrenzen als gerade Linien rechtwinklig zur Straße, an den Teilungsstellen der Straßenseite, von der Straßenkante bis zum Ende der Straßenseite;

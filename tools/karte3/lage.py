@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # THE BLOCK – Karte 3, Schritt 1: Lageplan (Makro). Bauzettel docs/plan/bauzettel-karte3.md, Okay 14.11.2026, 15:42.
+# Vorbild: SB1 (Viertelgrenzen), SB2 (Altstadt am Hafen), SB9 (Siedlung der 20er), SB10 (Dichte, Nutzung), SB11 (Sonderflächen) – docs/plan/stadtbau-regeln.md
 # Schreibt art/karte3/lage.json (die Lage in Metern; der Generator liest sie in Schritt 2) und art/karte3/lageplan.png.
 # Koordinaten: x nach Osten, y nach Süden, 0 … 2304 m (768 Felder zu 3 m). Höhe in Metern über dem Wasser.
 # Alle Namen sind Platzhalter.
