@@ -12766,6 +12766,103 @@
     "f5": "Bild der Stelle vorher/nachher (art/karte3/pruef-platte-wege-2136.png), Sprungpunkt „Test: Meldung 21:29 …“.",
     "f6": "Nur Schritt 2 von grenzen; Teilung, Felder und die übrigen Befunde nicht angefasst."
    }
+  },
+  {
+   "id": "2026-11-15-2217",
+   "zeit": "2026-11-15 22:17",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "Einverstanden mit beidem",
+   "bezug": "Antwort auf die zwei Fragen von 22:12: (1) Rest tiefer oder spitzer Blöcke – eigenes Hof- oder Werkstattgrundstück wie Hamburg Neustadt, kleine spitze Reste an den Nachbarn; (2) Grundstückstiefe höchstens 35 m (Hamburger Vorbild). Folge: Bauzettel für alle offenen Befunde der Teilung zum Okay; nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Beide Entscheidungen in entscheidungen.md und stadtbau-regeln.md (SB5) eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Beschlossen 15.11., 22:17"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "22:17 – Tiefe höchstens 35 m"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ursache Bild 4 (6.400 m² bei 3 m Front) bis zur Codezeile nachgewiesen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-fassung4.md",
+       "enthaelt": [
+        "6.400 m²"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel Teilung Fassung 4 mit Quellen, Annahmen, Prüfungen und Ausgangswerten, zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-fassung4.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: grundstuecke (flaeche, front, tiefe) in karte.json; Blockrand 30–32: 1480/1638/284 Grundstücke.",
+    "f2": "Annahme 35 m an den Daten geprüft: Median 18/23/24 m im Blockrand; Gewerbe/Hafen/Speicher 50–60 m (Frage F1).",
+    "f3": "Ursache Bild 4 bis zur Funktion: zerlege → 40-m-Seite trägt Reihe über 172 m (teile_stueck) → Rest ans Endgrundstück (reihe).",
+    "f4": "Ausgangswerte im Bauzettel (Tiefe, Fläche, F13, F12a, F14); neue Prüfungen mit Gegenprobe vor dem Bau.",
+    "f5": "Probe an 13 Stellen mit Vorbild, zweiter Prüfer vor dem Zeigen.",
+    "f6": "Kleinster Schritt: Bauzettel lesen, F1/F2 beantworten, Okay. Nichts gebaut."
+   }
   }
  ]
 }
