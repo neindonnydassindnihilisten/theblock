@@ -349,7 +349,7 @@ NETZ_INFO['flaechen'] = FL_INFO
 GRENZEN = FL.grenzen(GRD, FL_GEO, M); FL_INFO['grenzen_km'] = round(sum(math.hypot(g[2] - g[0], g[3] - g[1]) for g in GRENZEN) / 1000, 1)
 print('Flächenplan: %d Grundstücke in %d Blöcken; %d Stücke umgehängt, %d kleine zusammengelegt' % (FL_INFO['grundstuecke'], FL_INFO['bloecke'], FL_INFO['stuecke_umgehaengt'], FL_INFO['klein_zusammengelegt']))
 
-NEU = set()                                                # Auftrag 1706 (15.11.): neu zum Testen sind je Nutzung ein Grundstück, die gemeldete Stelle und die offenen Linienenden
+NEU = set()                                                # Auftrag 1758 (15.11.): neu zum Testen sind die beiden gemeldeten Stellen (Meldung 17:58), die offenen Befunde und je Nutzung ein Grundstück
 # Flächenplan: je Nutzung ein Grundstück zum Ansehen – Breite nahe dem Ziel, nahe der Mitte aller Grundstücke dieser Nutzung; Sprung auf ein Feld des Grundstücks
 for _u in FL.NUTZUNGEN:
     _gs = [g for g in GRUNDSTUECKE if g['nutzung'] == _u['code'] and not g.get('sonder')]
@@ -369,12 +369,14 @@ for sf in SONDER:                                          # Sonderflächen als 
     _s = ', '.join('%s %s' % (a, (_SEITE[b] % c) if b == 'bestehend' else _SEITE[b]) for a, b, c in sf['seiten'])
     SOLL[_n] = ('Feste Fläche „%s“ (%.2f ha, Grundstück %.0f × %.0f m), vom Teilen ausgespart. Seiten: %s. Vorbild: %s.' % (sf['n'], sf['ha'], sf['grund'][2] - sf['grund'][0], sf['grund'][3] - sf['grund'][1], _s, sf['vorbild']),
                 'die Gebäude und Höfe selbst (Lieferung C); heute nur die Fläche')
-# Auftrag 1706: die gemeldete Stelle (Meldung 15:43, Frage 16:00) und die offenen Befunde als Sprungpunkte (CLAUDE.md 16)
+# Meldung 17:58 (Auftrag 1758): beide gemeldeten Stellen und die offenen Befunde als Sprungpunkte (CLAUDE.md 16); 1706 bleibt als Grundstücke je Nutzung
 for _n, _x, _y, _soll, _fehlt in (
-        ('Test: Grundstückslinien – gemeldeter Altstadtblock', 1476, 1639, 'Altstadtblock mit drei Fronten und Kopfzone: Seitengrenzen rechtwinklig zur eigenen Straße, Rück- und Kopflinien treffen sich ohne Lücke (vorher 49 offene Enden in diesem Ausschnitt, jetzt 0).', 'Häuser (Lieferung B)'),
-        ('Test: Grundstückslinien – offenes Ende (Befund)', 702, 1595, 'BEFUND, noch offen: hier endet eine Grundstückslinie 2,1 m vor der nächsten (Prüfung F14, eines von 5 Enden in der Stadt).', 'Anschluss der Linie (vor Lieferung B)'),
-        ('Test: Grundstückslinien – Blockgrenze ohne Linie (Befund)', 1119, 1640, 'BEFUND, noch offen: an der Grenze zwischen zwei Blöcken fehlt ein Stück Linie; vier Linien enden 0,6–1,5 m davor.', 'Linie an der Blockgrenze (vor Lieferung B)'),
-        ('Test: Grundstücke – Siedlung der 30er', 907, 715, 'Siedlung der 30er nach der Kleinsiedlung Reutershagen: schmale Grundstücke 11–20 m an der Straße, je ein kleines Haus mit Garten (Lieferung B). Die Blöcke bleiben so flach (Entscheidung 17:05), die Grundstücke sind daher rund 30 m tief.', 'Häuser und Gärten (Lieferung B), Platz mit Winkelbauten als Mitte (offen)')):
+        ('Test: Meldung 17:58 Bild 1 – Grundflächen geschlossen', 1135, 1000, 'Gemeldete Stelle: jede Grundfläche ist jetzt von Linien umschlossen (vorher mündeten einige ohne Linie in die Nachbarfläche). Prüfung F15 stadtweit: offene Flächen 236 → 3 (Befunde unten).', 'Häuser (Lieferung B)'),
+        ('Test: Meldung 17:58 Bild 2 – Ecken der roten Fläche', 1435, 784, 'Gemeldete Stelle: an den runden Ecken und schrägen Straßen keine hellen Treppen mehr zwischen Fläche und Gehweg; die Fläche reicht bis an den Gehweg.', '–'),
+        ('Test: Grundstückslinien – gemeldeter Altstadtblock', 1476, 1639, 'Altstadtblock mit drei Fronten und Kopfzone: Seitengrenzen rechtwinklig zur eigenen Straße, Rück- und Kopflinien treffen sich ohne Lücke.', 'Häuser (Lieferung B)'),
+        ('Test: Grundflächen – offen (Befund 1)', 1775, 835, 'BEFUND, noch offen: zwei Grundstücke ohne vollständige Linie dazwischen (Prüfung F15).', 'Linie (vor Lieferung B)'),
+        ('Test: Grundflächen – offen (Befund 2, Gewerbe)', 2211, 1167, 'BEFUND, noch offen: Gewerbegrundstücke mit geknickter Grenze, Linie fehlt teilweise (F15).', 'Linie (vor Lieferung B)'),
+        ('Test: Grundstückslinien – Blockgrenze ohne Linie (Befund 3)', 1119, 1640, 'BEFUND, noch offen: an der Grenze zwischen zwei Blöcken enden drei Linien 0,6–1,3 m davor (F14).', 'Linie an der Blockgrenze (vor Lieferung B)')):
     TEST.append((_n, float(_x), float(_y), 0, -1, 0)); NEU.add(_n); SOLL[_n] = (_soll, _fehlt)
 for n, x, y, dx, dy, unten in TEST:
     o = dict(n=n, x=float(x), z=float(y), blick=blick(dx, dy), fest=1, **({'neu': 1} if n in NEU else {}))

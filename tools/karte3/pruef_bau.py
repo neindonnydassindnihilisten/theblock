@@ -33,6 +33,7 @@
 #   F13 keine Dreiecke, keine Ecken unter 30° (konvexe Hülle der Feldecken, fast gerade Ecken über 160° zusammengefasst). Ausnahme (Kataster Dresden,
 #       Hamburg Kaiser-Wilhelm-Straße): Keil oder spitze Ecke dort, wo der Block selbst eine spitze Ecke hat (Blockecke unter Winkel + 15° in 9 m Nähe).
 #       Ein Keil mitten im Block bleibt ein Fehler.
+#   F15 Grundflächen geschlossen (Meldung 15.11., 17:58, Bild 1): in jeder von Linien umschlossenen Fläche liegt nur ein Grundstück.
 #   F14b Gegenstück: jede Grenze zwischen zwei Grundstücken hat eine Linie (Feldkanten ohne Linie bis 0,5 %; gemessen 15.11. zwischen 16:18 und 16:20: Karte 1,6 %).
 #   F14 Linien schließen aneinander an (Frage 15.11., 16:00, „Lücken zwischen den Linien“; wichtig für Lieferung B: Häuser bauen ihre Wände auf
 #       diesen Grenzen): jedes Ende einer Grenzlinie liegt höchstens 0,5 m neben einer anderen Grenzlinie oder am Rand des Baulands (Straßenband,
@@ -248,6 +249,52 @@ else:
     melde(not off14, 'F14 Linienenden ohne Anschluss (weder an einer anderen Linie noch an der Gehwegkante oder der Kante des Baulands, je bis 0,5 m): %d von %d Enden%s' % (len(off14), n14, (' – größte Lücken: ' + '; '.join('%.1f m bei (%.0f, %.0f)' % t for t in luecke[:6]) + ('; Median %.1f m' % float(np.median([t[0] for t in off14])))) if off14 else ''))
     G14 = rle(K['grund']); oh14, nk14 = f14b(K.get('grundstuecksgrenzen', []), G14)
     melde(oh14 <= .005 * max(nk14, 1), 'F14b Grundstücksgrenzen ohne Linie (Feldkante zwischen zwei Grundstücken über 2 m von jeder Linie, bis 0,5 %%): %d von %d (%.1f %%)' % (oh14, nk14, 100 * oh14 / max(nk14, 1)))
+    def f15(gl, G_, BAUm, f=6):
+        """F15 (Meldung 17:58, Bild 1): jede Grundfläche ist von Linien umschlossen. Feines Raster (f Bildpunkte je Feld, 0,5 m); Linien und
+        alles außer Bauland sind Wände (Linien 1 Bildpunkt aufgedickt, schließt Lücken bis etwa 1 m – kleinere misst F14). Freie Flächen
+        werden gefüllt (4er-Nachbarschaft). Eine Fläche ist „offen“, wenn in ihr der Kern (mehr als 2 m von jeder Grenze im Feldraster) von
+        zwei oder mehr Grundstücken liegt, je mindestens 8 m². Gibt [(Fläche in m², x, y, Grundstücke)], Anzahl der Flächen zurück."""
+        from skimage.draw import line as _line
+        H_ = N * f; W_ = barr = None
+        wand = np.zeros((H_, H_), bool)
+        for g_ in gl:
+            r0, c0, r1, c1 = int(g_[1] / M * f), int(g_[0] / M * f), int(g_[3] / M * f), int(g_[2] / M * f)
+            rr, cc = _line(min(max(r0, 0), H_ - 1), min(max(c0, 0), H_ - 1), min(max(r1, 0), H_ - 1), min(max(c1, 0), H_ - 1)); wand[rr, cc] = True
+        wand = ndi.binary_dilation(wand, np.ones((3, 3), bool))
+        # das sichtbare Straßenband ist auch Wand: Linien enden an der Gehwegkante, das Feldraster des Baulands reicht oft 1–2 m darüber hinaus;
+        # ohne das liefe die Füllung am Blockrand von Grundstück zu Grundstück (gefunden 15.11. zwischen 17:59 und 18:00)
+        cf = (np.arange(H_) + .5) * M / f
+        for a_, b_, r_ in [(a, b, s_['w'] / 2 + s_['sw']) for s_ in K['strassen'] for a, b in zip(s_['p'], s_['p'][1:])]:
+            x0_, x1_ = min(a_[0], b_[0]) - r_, max(a_[0], b_[0]) + r_; y0_, y1_ = min(a_[1], b_[1]) - r_, max(a_[1], b_[1]) + r_
+            i0_, i1_, j0_, j1_ = max(int(x0_ / M * f), 0), min(int(x1_ / M * f) + 1, H_), max(int(y0_ / M * f), 0), min(int(y1_ / M * f) + 1, H_)
+            if i1_ <= i0_ or j1_ <= j0_: continue
+            xs_, ys_ = np.meshgrid(cf[i0_:i1_], cf[j0_:j1_]); dx_, dy_ = b_[0] - a_[0], b_[1] - a_[1]; l2_ = dx_ * dx_ + dy_ * dy_ or 1e-9
+            t_ = np.clip(((xs_ - a_[0]) * dx_ + (ys_ - a_[1]) * dy_) / l2_, 0, 1)
+            wand[j0_:j1_, i0_:i1_] |= np.hypot(xs_ - a_[0] - t_ * dx_, ys_ - a_[1] - t_ * dy_) < r_
+        Gf = np.repeat(np.repeat(np.where(BAUm, G_, 0), f, 0), f, 1)
+        frei = (Gf > 0) & ~wand
+        lab_, nlab_ = ndi.label(frei)
+        rand_ = np.zeros_like(frei)
+        for dj_, di_ in ((0, 1), (1, 0)):
+            a_ = Gf[:H_ - dj_, :H_ - di_] != Gf[dj_:, di_:]; rand_[:H_ - dj_, :H_ - di_] |= a_; rand_[dj_:, di_:] |= a_
+        kern = (ndi.distance_transform_edt(~rand_) > 2.0 / M * f) & (lab_ > 0)
+        key = lab_[kern].astype(np.int64) * 10000000 + Gf[kern]
+        u_, n_ = np.unique(key, return_counts=True); fl_ = u_ // 10000000; gs_ = u_ % 10000000
+        px_m2 = (M / f) ** 2; min_px = 8.0 / px_m2
+        offen = []
+        from collections import defaultdict as _dd
+        je = _dd(list)
+        for a_, b_, c_ in zip(fl_, gs_, n_):
+            if c_ >= min_px: je[int(a_)].append((int(b_), int(c_)))
+        if not je: return [], nlab_
+        sl_ = ndi.find_objects(lab_)
+        for a_, L_ in je.items():
+            if len(L_) < 2: continue
+            s0 = sl_[a_ - 1]; yy, xx = np.nonzero(lab_[s0] == a_)
+            offen.append((float(len(yy) * px_m2), float((xx.mean() + s0[1].start + .5) * M / f), float((yy.mean() + s0[0].start + .5) * M / f), [b_ for b_, _ in sorted(L_, key=lambda t: -t[1])]))
+        return offen, nlab_
+    off15, nfl15 = f15(K.get('grundstuecksgrenzen', []), G14, B)
+    melde(not off15, 'F15 Grundflächen offen (zwei oder mehr Grundstücke ohne Linie dazwischen in einer Fläche): %d von %d Flächen%s' % (len(off15), nfl15, (' – z. B. ' + '; '.join('(%.0f, %.0f) %d Grundstücke' % (t[1], t[2], len(t[3])) for t in sorted(off15, key=lambda t: -len(t[3]))[:8])) if off15 else ''))
 
     # ---------- F12, F13 Teilung nach Vorbild (SB5) ----------
     from scipy.spatial import ConvexHull
@@ -474,6 +521,16 @@ else:
         b0, _ = f14b(gl0, G14); b1, _ = f14b(gl0[:lang_] + gl0[lang_ + 1:], G14)
         print('Gegenprobe %-22s erwartet vor allem F14b, schlechter geworden: %s' % ('Linie weggelassen', 'F14b → ok' if b1 > b0 else '– → NICHT ERKANNT'))
         if b1 <= b0: sys.exit(1)
+        # F15: eine Seitengrenze mitten im Block weglassen muss eine offene Fläche ergeben
+        o15a, _ = f15(gl0, G14, B)
+        for kq, g_ in enumerate(gl0):
+            if math.hypot(g_[2] - g_[0], g_[3] - g_[1]) < 15: continue
+            mx_, my_ = (g_[0] + g_[2]) / 2, (g_[1] + g_[3]) / 2
+            if G14[int(my_ / M), int(mx_ / M)] == 0: continue
+            o15b, _ = f15(gl0[:kq] + gl0[kq + 1:], G14, B); break
+        ok15 = len(o15b) > len(o15a)
+        print('Gegenprobe %-22s erwartet vor allem F15, schlechter geworden: %s' % ('Grenze weggelassen', 'F15 → ok' if ok15 else '– → NICHT ERKANNT'))
+        if not ok15: sys.exit(1)
         alle_ok = True
         for name, G_, soll in faelle:
             _, bf_, mw_ = f12_f13(G_); getroffen = [s_ for s_ in soll if schlechter(MW12, mw_, s_)]

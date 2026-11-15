@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 18, 15.11.2026, 17:17)
+# THE BLOCK – Übergabe (Fassung 19, 15.11.2026, 18:22)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F48), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F49), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -27,10 +27,10 @@
 
 ## Nächster Schritt (Stand Fassung 18: Teilung nach Vorbild ist in der Stadt gebaut, Auftrag 2026-11-15-1706)
 **Gebaut 17:06–17:16** nach dem Okay zur Probe („Passt glaube ich, sehe ja“): `art/karte3/karte.json` und `dist/der-block-karte3.html` mit der neuen Teilung (`teilung.py`: N2–N4, Linien schließen an; Wohnhof der 50er; Siedlung der 30er, 11–20 m). 3 383 Grundstücke. Ladetest und Sturzkarte bestanden. Neu zum Testen: je Nutzung ein Grundstück, gemeldeter Altstadtblock, zwei Befundstellen, Siedlung.
-1. **Rückmeldung des Projektinhabers zur Spieldatei** abwarten.
+1. **Meldung 17:58 behoben** (Auftrag 1758, 18:22): offene Grundflächen geschlossen (neue Prüfung F15, 14 → 3), helle Treppen an runden Ecken weg (`welt3.py`). Rückmeldung zur neuen Spieldatei abwarten.
 2. **Frage an den Projektinhaber:** Wohnhof der 50er – ein Grundstück je Riegel (Vorbild Leipzig Windmühlenstraße: sechs Flurstücke für einen Straßenzug; dann wäre ein Riegel kaufbar, K15) oder je Block wie heute?
 3. **Vor Lieferung B beheben** (Messung `pruef_bau.py`, Tabellen im Bauzettel 4+5):
-   - F14: 5 offene Enden (größte 2,1 m bei (702, 1595)), vier an einer Blockgrenze bei (1119, 1620–1660); F14b 0,1 %.
+   - F15: 3 offene Grundflächen bei (1775, 835), (2211, 1167) Gewerbe, (1186, 1679); F14: 3 offene Enden an einer Blockgrenze bei (1119, 1618–1635); F14b 0,0 %.
    - F8/F4 an schrägen Straßen (Gründerzeit 32 „Streifen“, meist Messung); F4 Gewerbe 86 %, Hafen 87 %; F12a 10; F12b Gewerbe 86 %; F12c 13 Blöcke.
    - Offene Befunde des zweiten Prüfers: Auftrag 1442 – 1.4, 2.1, 2.3, 2.6, 3.4, 3.5; Auftrag 1600 – 1.4 (Keil bei (724, 915)), 2.3 (Platz der Siedlung), 3.4.
 4. **N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe. Dazu die Kopfgrundstücke an der Querstraße: Lübeck Depenau zeigt traufständige Häuser von 8 m Tiefe (`stadtbau-regeln.md`, letzter Abschnitt); Grundstückstiefe dort nicht gefunden.
@@ -43,7 +43,8 @@
 ## Fehler, die im nächsten Chat drohen (alt und neu)
 | Fehler | Was passiert ist | Wie vermeiden |
 |---|---|---|
-| F48 (neu) | Startbefehl erst nach dem Bau; Altstadt-Ecke 14 m ohne Quelle (bei „wie du es für richtig hältst“); F14 maß zur Feldmitte; Gegenprobe verglich nur eine Summe | Startbefehl gleich nach dem Eintrag; freie Entscheidungen brauchen ein Vorbild; Toleranzen an der Kante messen; Gegenproben an den Stellen |
+| F49 (neu) | Teilprüfungen (Enden, Feldkanten) statt „jede Fläche geschlossen“; Farbe unter Straßen nie gemessen | das Gemeinte als Ganzes messen, was der Spieler sieht |
+| F48 | Startbefehl erst nach dem Bau; Altstadt-Ecke 14 m ohne Quelle (bei „wie du es für richtig hältst“); F14 maß zur Feldmitte; Gegenprobe verglich nur eine Summe | Startbefehl gleich nach dem Eintrag; freie Entscheidungen brauchen ein Vorbild; Toleranzen an der Kante messen; Gegenproben an den Stellen |
 | F47 | Probebau brach ab, Prüfung lief auf altem Stand (gefilterte Ausgabe); erste Zackenprüfung maß das Raster | Rückgabewert jedes Laufs lesen; neue Prüfung erst an einem richtigen Fall messen |
 | F46 | Auftrag erst während der Arbeit eingetragen (viermal am 15.11.); Uhrzeit vorausgeschätzt | erster Befehl = Eintrag in `auftraege.json`; Uhrzeit nur aus `date` |
 | F45 (neu) | Grundstücksregel erfunden (Voronoi „zur nächsten Straße“), Leseliste nicht gelesen, Prüferbefund „311 Keile“ ignoriert | SB-Regeln, Lesenachweis, Prüferbefunde sind Fehler |
@@ -78,6 +79,7 @@
 - **14:25:** fünf Hamburger Karten als Vorbilder (Grundkarte 1:5000 mit Maßstab), vermessen; Nachprüfung N1–N7 (`nachpruefung-1115.md`).
 - **14:42:** N1 (c) gemischt, N2 Breiten streuen, N4 Blockrand rundum, N6 Claude sucht; Einbau der Teilung bis zur Probe (Auftrag 1442).
 - **15:43:** Grundstückslinien an Blöcken mit drei Fronten (Meldung mit Bild); Reutershagen als Vorbild (zehn Bilder).
+- **17:58 (Auftrag 1758):** Meldung offene Grundflächen und helle Treppen – behoben (F15, `welt3.py`).
 - **17:06 (Auftrag 1706):** Okay zur Probe, Stadt gebaut; Siedlung heißt „der 30er“; Suche im Netz (Leipzig Windmühlenstraße, Lübeck Depenau, Gründungsviertel).
 - **16:00 (Auftrag 1600):** Linien müssen bis 0,5 m genau anschließen (F14/F14b neu, offene Enden 3 098 → 5 im Probebau); 50er als Wohnhof (SB8b); Kleinsiedlung Reutershagen als Vorbild für SB9 (Siedlung 11–20 m); Altstadt-Ecke bleibt 20 m.
 

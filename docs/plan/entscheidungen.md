@@ -1467,3 +1467,7 @@ Wortlaut (17:05): „1. Passt glaube ich, sehe ja · 2. ist egal, bleibt so · 3
 - **2. Siedlungsblöcke bleiben so** (Grundstücke rund 30 m tief, Median 450 m²).
 - **3. Name (Claude entscheidet):** „Siedlung der 30er“ statt „der 20er“, weil die Form jetzt der Kleinsiedlung der frühen 30er folgt (ein kleines Haus je Grundstück mit Garten), nicht einer Zeilensiedlung der 20er. Geändert in `lage.py`, `flaechen.py`, `plan_flaechen.py`, `mess_bloecke.py`, SB9.
 - **4. Suche im Netz:** kein Plan mit Maßstab; Leipzig Windmühlenstraße (50er, sechs Flurstücke für einen Straßenzug) spricht für ein Grundstück je Riegel statt je Block – zur Entscheidung. Lübeck Depenau: Häuser an der Querstraße traufständig, 8 m tief. Einzelheiten `stadtbau-regeln.md`, letzter Abschnitt (Stand 17:16).
+
+## 15.11.2026, 17:58 – Meldung: offene Grundflächen, helle Treppen an der roten Fläche (Auftrag 1758)
+Wortlaut: „Bild 1: Es gibt hier einige Grundflächen die ohne Abgrenzung in eine andere Grundfläche münden. das sollte so nicht sein. · Bild 2: Die Ecken des roten Bereichs sind nicht sauber, es gibt komische Aussparungen“
+- Gemeldete Fehler, ohne Rückfrage behoben (CLAUDE.md 3): neue Prüfung F15, Generator schließt offene Flächen (14 → 3), Welt malt unter Straßen die Nutzung der Fläche daneben (helle Treppen 15 854 → 2 Bildpunkte). Einzelheiten `nachpruefung-1115.md`, Abschnitt „Meldung 17:58“ (Stand 18:22). Fehlerliste F49.

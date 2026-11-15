@@ -297,6 +297,9 @@ def grenzen(G, geo, M):
                 ander, cnt = zaehl.most_common(1)[0]
                 if ander < gid or cnt < max(2, int(l)): continue
                 roh.append([(i0 + xa - 1 + .5) * M, (j0 + ya - 1 + .5) * M, (i0 + xb - 1 + .5) * M, (j0 + yb - 1 + .5) * M])
+    # (2b) offene Grundflächen schließen (Meldung 17:58, Bild 1), vor dem Abschneiden – ergänzte Linien enden dann auch genau an der Gehwegkante
+    roh, n_neu = _schliessen(roh, G, geo, M)
+    print('Grenzlinien: %d Linien für offene Grundflächen ergänzt' % n_neu)
     # (3) im Straßenband abschneiden – genau an der Gehwegkante: Übergang zwischen zwei Proben (0,5 m) halbiert, Band genau gerechnet
     #     (das feine Raster BM hat 0,75 m Bildpunkte; damit endeten Linien bis 1 m vor der Kante, Frage 15.11., 16:00 „Lücken“)
     BS = np.array([[a_[0], a_[1], b_[0], b_[1], st['r']] for st in geo['band'] for a_, b_ in zip(st['p'], st['p'][1:])], float)
@@ -329,3 +332,114 @@ def grenzen(G, geo, M):
                 lauf = None
         if lauf is not None and (lauf[1] - lauf[0]) * l > .5: out.append([round(v, 2) for v in (*pkt(lauf[0]), *pkt(lauf[1]))])
     return out
+
+
+def _offen(seg, G, band, M, f=6):
+    """Offene Grundflächen (wie Prüfung F15, aber hier im Generator): feines Raster 0,5 m, Wände = Linien (aufgedickt) und das sichtbare
+    Straßenband; gefüllt wird nur Bauland. Gibt (Flächennummern je Bildpunkt, Grundstück je Bildpunkt, Liste offener Flächen) zurück."""
+    from skimage.draw import line as _line
+    H, W = G.shape; Hf, Wf = H * f, W * f
+    wand = np.zeros((Hf, Wf), bool)
+    for g in seg:
+        r0, c0, r1, c1 = [int(v / M * f) for v in (g[1], g[0], g[3], g[2])]
+        rr, cc = _line(min(max(r0, 0), Hf - 1), min(max(c0, 0), Wf - 1), min(max(r1, 0), Hf - 1), min(max(c1, 0), Wf - 1)); wand[rr, cc] = True
+    wand = ndi.binary_dilation(wand, np.ones((3, 3), bool))
+    cf = (np.arange(max(Hf, Wf)) + .5) * M / f
+    for st in band:
+        r = st['r']
+        for a, b in zip(st['p'], st['p'][1:]):
+            i0, i1 = max(int((min(a[0], b[0]) - r) / M * f), 0), min(int((max(a[0], b[0]) + r) / M * f) + 1, Wf)
+            j0, j1 = max(int((min(a[1], b[1]) - r) / M * f), 0), min(int((max(a[1], b[1]) + r) / M * f) + 1, Hf)
+            if i1 <= i0 or j1 <= j0: continue
+            xs, ys = np.meshgrid(cf[i0:i1], cf[j0:j1]); dx, dy = b[0] - a[0], b[1] - a[1]; l2 = dx * dx + dy * dy or 1e-9
+            t = np.clip(((xs - a[0]) * dx + (ys - a[1]) * dy) / l2, 0, 1)
+            wand[j0:j1, i0:i1] |= np.hypot(xs - a[0] - t * dx, ys - a[1] - t * dy) < r
+    Gf = np.repeat(np.repeat(G, f, 0), f, 1)
+    lab, n = ndi.label((Gf > 0) & ~wand)
+    rand = np.zeros((Hf, Wf), bool)
+    for dj, di in ((0, 1), (1, 0)):
+        a_ = Gf[:Hf - dj, :Wf - di] != Gf[dj:, di:]; rand[:Hf - dj, :Wf - di] |= a_; rand[dj:, di:] |= a_
+    kern = (ndi.distance_transform_edt(~rand) > 2.0 / M * f) & (lab > 0)
+    key = lab[kern].astype(np.int64) * 10000000 + Gf[kern]
+    u, c = np.unique(key, return_counts=True); je = collections.defaultdict(list)
+    for k_, n_ in zip(u, c):
+        if n_ >= 8.0 / (M / f) ** 2: je[int(k_ // 10000000)].append(int(k_ % 10000000))
+    return lab, Gf, {k_: L_ for k_, L_ in je.items() if len(L_) >= 2}
+
+
+def _schliessen(out, G, geo, M, f=6):
+    # Vorbild: SB12 (Linien schließen an), SB5 – Meldung 15.11., 17:58, Bild 1: „Grundflächen, die ohne Abgrenzung in eine andere Grundfläche münden“
+    """Schließt offene Grundflächen: Wo zwei Grundstücke in einer von Linien umschlossenen Fläche liegen, fehlt zwischen ihnen ein Stück Grenze.
+    Dieses Stück wird wie die Rückgrenzen in teilung.linien als Ausgleichsgerade über ihre gemeinsame Feldgrenze gelegt (bei Knick zwei Geraden)
+    und an beiden Enden auf die nächste Linie gezogen (Schnitt der Verlängerung bis 4 m, sonst nächster Punkt bis 3 m). Höchstens drei Runden."""
+    out = [list(g) for g in out]; neu_n = 0
+    for _runde in range(3):
+        lab, Gf, offen = _offen(out, G, geo['band'], M, f)
+        if not offen: break
+        # je offene Fläche: alle Grundstücke mit Kern darin; zwischen je zwei davon, die aneinandergrenzen, die ganze gemeinsame Feldgrenze
+        # (auch die Stücke, an denen schon eine Linie liegt – die Lücke ist oft nur 1–2 m breit, zu wenig für eine Gerade; gefunden 15.11. nach 18:02)
+        Hf, Wf = Gf.shape; paare = collections.defaultdict(list); sl = ndi.find_objects(lab)
+        for k_, gs_ in offen.items():
+            s0 = sl[k_ - 1]; pad = int(10 / M * f)
+            j0, j1, i0, i1 = max(s0[0].start - pad, 0), min(s0[0].stop + pad, Hf), max(s0[1].start - pad, 0), min(s0[1].stop + pad, Wf)
+            sub = Gf[j0:j1, i0:i1]; gs_ = set(gs_) | {int(v) for v, n_ in zip(*np.unique(Gf[s0][lab[s0] == k_], return_counts=True)) if v > 0 and n_ >= 4}   # auch kleine Grundstücke ohne Kern: durch sie läuft die Lücke oft
+            for dj, di in ((0, 1), (1, 0)):
+                A_, B_ = sub[:sub.shape[0] - dj, :sub.shape[1] - di], sub[dj:, di:]
+                m = (A_ != B_) & np.isin(A_, list(gs_)) & np.isin(B_, list(gs_))
+                yy, xx = np.nonzero(m)
+                for a, b, y_, x_ in zip(A_[yy, xx], B_[yy, xx], yy, xx):
+                    paare[(min(a, b), max(a, b))].append(((x_ + i0 + .5 + di / 2) * M / f, (y_ + j0 + .5 + dj / 2) * M / f))
+        neu = []
+        for (a, b), pts in paare.items():
+            Q = np.unique(np.round(np.array(pts), 3), axis=0)
+            if len(Q) < 6 or np.ptp(Q[:, 0]) + np.ptp(Q[:, 1]) < 2: continue
+            c, d, t0, t1 = teilung._gerade(Q)
+            if np.abs((Q - c) @ np.array([-d[1], d[0]])).max() <= 2.0: neu.append(([*(c + (t0 - .5) * d), *(c + (t1 + .5) * d)], (int(a), int(b))))
+            else: neu += [(g_, (int(a), int(b))) for g_ in (teilung._knick(Q, M) or [])]
+        if not neu: break
+        def trennt(g, a, b):                                   # liegt die Linie wirklich zwischen a und b? (Proben 1,6 m links und rechts)
+            g = np.array(g, float); L = np.linalg.norm(g[2:] - g[:2])
+            if L < 1: return False
+            t = (g[2:] - g[:2]) / L; n = np.array([-t[1], t[0]]); ok = 0; k = 0
+            for q in np.linspace(.15, .85, 7):
+                P = g[:2] + t * L * q; u = [G[int(np.clip((P + sg * n * 1.6)[1] / M, 0, G.shape[0] - 1)), int(np.clip((P + sg * n * 1.6)[0] / M, 0, G.shape[1] - 1))] for sg in (1, -1)]
+                k += 1; ok += {int(u[0]), int(u[1])} == {a, b}
+            return ok >= .6 * k
+        neu = [(g, a, b) for g, (a, b) in neu if trennt(g, a, b)]
+        if not neu: break
+        alt = np.array(out, float)
+        rest = []
+        for g, a, b in neu:                                    # liegt eine bestehende Linie fast genau darauf, wird sie verlängert statt verdoppelt
+            g = np.array(g, float); d = g[2:] - g[:2]; d /= max(np.linalg.norm(d), 1e-9); verl = False
+            for k_, h in enumerate(out):
+                h = np.array(h, float); Lh = np.linalg.norm(h[2:] - h[:2])
+                if Lh < 1: continue
+                dh = (h[2:] - h[:2]) / Lh; nh = np.array([-dh[1], dh[0]])
+                if abs(float(d @ dh)) < math.cos(math.radians(10)) or max(abs(float((g[:2] - h[:2]) @ nh)), abs(float((g[2:] - h[:2]) @ nh))) > 1.5: continue
+                t_ = sorted([float((g[:2] - h[:2]) @ dh), float((g[2:] - h[:2]) @ dh)])
+                if t_[0] > Lh + 8 or t_[1] < -8: continue
+                g = np.array([*(h[:2] + t_[0] * dh), *(h[:2] + t_[1] * dh)]); break      # genau auf die Gerade der bestehenden Linie legen (keine Doppellinie)
+            rest.append(g)
+        alt = np.array(out, float)
+        for g in rest:
+            g = np.array(g, float)
+            for e in (0, 1):
+                p_ = g[:2] if e == 0 else g[2:]; q_ = g[2:] if e == 0 else g[:2]; d_ = (p_ - q_) / max(np.linalg.norm(p_ - q_), 1e-9)
+                best = None
+                for h in alt:
+                    hc, hf = h[:2], h[2:]; Lh = np.linalg.norm(hf - hc)
+                    if Lh < 1 or min(np.linalg.norm(hc - p_), np.linalg.norm(hf - p_)) > Lh + 6: continue
+                    dh = (hf - hc) / Lh; s_ = teilung._schnitt(p_, d_, hc, dh)
+                    if s_ is not None and -4 <= s_ <= 4:
+                        th = float((p_ + s_ * d_ - hc) @ dh)
+                        if -.3 <= th <= Lh + .3 and (best is None or abs(s_) < best[0]): best = (abs(s_), p_ + s_ * d_)
+                if best is None:
+                    for h in alt:
+                        hc, hf = h[:2], h[2:]; Dh = hf - hc; tq = float(np.clip((p_ - hc) @ Dh / max(Dh @ Dh, 1e-9), 0, 1)); q = hc + tq * Dh
+                        dq = float(np.linalg.norm(q - p_))
+                        if dq <= 3 and (best is None or dq < best[0]): best = (dq, q)
+                if best is not None:
+                    if e == 0: g[:2] = best[1]
+                    else: g[2:] = best[1]
+            out.append([round(float(v), 2) for v in g]); neu_n += 1
+    return out, neu_n

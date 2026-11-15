@@ -137,7 +137,16 @@ def _treppen(R_, G_, B_, gruen=None):
 _NN = K['w']; _NU = np.zeros(_NN * _NN, np.uint8); _i = 0
 for _k in range(0, len(K.get('nutzung', [])), 2): _NU[_i:_i + K['nutzung'][_k + 1]] = K['nutzung'][_k]; _i += K['nutzung'][_k + 1]
 _NU = _NU.reshape(_NN, _NN)
-A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NU, WB.S, 0), WB.S, 1); A2N[(A2 == 8) & (_nu2 > 0)] = _nu2[(A2 == 8) & (_nu2 > 0)]
+# Felder unter Straßen bekommen außerhalb des gezeichneten Bands auch die Nutzung der Fläche daneben (wie oben die Bodenart), nicht die Farbe
+# „Bauland ohne Nutzung“ – sonst stehen an runden Ecken und schrägen Straßen helle Treppen neben der Fläche (Meldung 15.11., 17:58, Bild 2)
+_NUf = _NU.copy()
+if _st.any():
+    _, (_jn2, _in2) = ndi.distance_transform_edt(_st | (T == 4), return_indices=True); _NUf[_st] = _NU[_jn2[_st], _in2[_st]]
+def _hell(nu_):                                          # Messung: Bildpunkte außerhalb der Bänder, die als Bauland ohne Nutzung gezeichnet werden
+    a_ = A2.copy(); n2_ = np.repeat(np.repeat(nu_, WB.S, 0), WB.S, 1); a_[(A2 == 8) & (n2_ > 0)] = n2_[(A2 == 8) & (n2_ > 0)]
+    return int(((a_ == 8) & (_G <= 0) & (_R <= 0) & (np.repeat(np.repeat(_NU > 0, WB.S, 0), WB.S, 1) | np.repeat(np.repeat(_st, WB.S, 0), WB.S, 1))).sum())
+print('Helle Treppen (Bauland ohne Nutzung außerhalb der Bänder, Bildpunkte zu %.2f m): vorher %d, jetzt %d' % (M / WB.S, _hell(_NU), _hell(_NUf)))
+A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NUf, WB.S, 0), WB.S, 1); A2N[(A2 == 8) & (_nu2 > 0)] = _nu2[(A2 == 8) & (_nu2 > 0)]
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2N.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
 # Glatte Grünränder (Auftrag 20:59): Grünanteil je Bildpunkt aus den Feldern, weich gezeichnet (Gauß 0,7 Feld, Wasser zählt nicht mit), Kante bei 0,5.

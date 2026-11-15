@@ -12019,6 +12019,106 @@
     "hinweis": "Bau der in 1442/1600 abgenommenen Probe"
    },
    "probe_okay": "15.11., 17:05: „1. Passt glaube ich, sehe ja“"
+  },
+  {
+   "id": "2026-11-15-1758",
+   "zeit": "2026-11-15 17:58",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Bild 1: Es gibt hier einige Grundflächen die ohne Abgrenzung in eine andere Grundfläche münden. das sollte so nicht sein. · Bild 2: Die Ecken des roten Bereichs sind nicht sauber, es gibt komische Aussparungen [Anhang: zwei Bildschirmfotos aus der Spieldatei, Bild 2 bei Feld 478, 261, Nordvorstadt]",
+   "bezug": "Gemeldete Fehler (ohne Rückfrage erlaubt, CLAUDE.md 3): (1) Grundflächen ohne Grenzlinie zur Nachbarfläche; (2) Treppen und Aussparungen am Rand der roten Sonderfläche und am Gehweg. Erst messen (neue Prüfung), dann Ursache an allen Stellen beheben. Eintrag vor der Arbeit (F46).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung „jede Grundfläche ist von Linien umschlossen“ mit Gegenprobe und Ausgangswert; Ursache behoben; Stelle aus Bild 1 gefunden und vorher/nachher gezeigt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/pruef_bau.py",
+       "enthaelt": [
+        "F15"
+       ]
+      }
+     ],
+     "nachweis": "F15 mit Gegenprobe; 14 → 3 offene Flächen (Rest als Sprungpunkte); Bild vorher/nachher"
+    },
+    {
+     "nr": 2,
+     "text": "Ursache der Aussparungen an der roten Fläche (Bild 2) gefunden, gemessen und behoben; Bild vorher/nachher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/nachpruefung-1115.md",
+       "enthaelt": [
+        "## Meldung 17:58"
+       ]
+      }
+     ],
+     "nachweis": "welt3.py Messung 15 854 → 2; nachpruefung „Meldung 17:58“"
+    },
+    {
+     "nr": 3,
+     "text": "Stadt neu gebaut, Ladetest, Sprungpunkte zu beiden Stellen, Spieldatei per Datei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/gen.py",
+       "enthaelt": [
+        "Meldung 17:58"
+       ]
+      }
+     ],
+     "nachweis": "gen/pruef/welt3 0, Ladetest ok, Sturzkarte ok, Sprungpunkte in gen.py"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Linien, die man sieht, entstehen aus der Regel,** nicht aus dem Raster der Felder zurückgerechnet (F44).",
+     "regel": "SB12: ergänzte Linien als Ausgleichsgerade wie die Rückgrenzen der Teilung, nicht als Treppe aus dem Raster.",
+     "zeit": "15.11. zwischen 17:58 und 18:02"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Kaufbare Gebäude sind eingeplant | Zahl und Arten nach `the-block-immobilien.md`",
+     "regel": "Grundstücke müssen geschlossen sein, damit Häuser und Käufe darauf passen.",
+     "zeit": "15.11. zwischen 16:27 und 16:33 (ganz gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Vor dem Bau der Stadt noch zu beheben (nach dem Okay)",
+     "regel": "Offene Befunde bleiben bis vor Lieferung B; gemeldete Fehler sofort.",
+     "zeit": "15.11. zwischen 17:58 und 18:02"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Umsteigebahnhof mit Vorplatz und Taxistand; Bahn auf Damm; Wallanlagen und Abstandsgrün.",
+     "regel": "keine Änderung an den Steckbriefen nötig.",
+     "zeit": "15.11. zwischen 16:27 und 16:33"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Kein Prüferlauf: keine neue Formregel, Fehlerbehebung (Linien schließen, Farbe unter Straßen).",
+     "zeit": "15.11. zwischen 17:58 und 18:02"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: karte.json grundstuecksgrenzen (3 305 Linien), grund (Feldraster), strassen (Band w/2+sw); Welt: Bodenart- und Nutzungsbild in welt3.py (1,5 m je Bildpunkt).",
+    "f2": "Annahmen: (a) Lücken unter 1 m schließt die Aufdickung, größere sind Fehler – geprüft an der gemeldeten Stelle (Lücke etwa 2–4 m); (b) die helle Farbe ist „Bauland ohne Nutzung“ – geprüft im Code (A2N nur für Felder mit Nutzung).",
+    "f3": "Ursache statt Stelle: Linien als Paare ohne Prüfung der Fläche; Welt füllte unter Straßen nur die Bodenart. Beides stadtweit behoben. Gleicher Grund wie F41 (Teilprüfung).",
+    "f4": "F15 (vor dem Umbau, Gegenprobe), Messung „helle Treppen“ in welt3.py; Ausgangswerte 14 Flächen, 15 854 Bildpunkte.",
+    "f5": "Bilder von oben vorher/nachher an beiden Stellen (art/karte3/meldung-1758-vorher-nachher.png); Sprungpunkte „Test: Meldung 17:58 …“.",
+    "f6": "Kleinster Schritt: Spieldatei ansehen. Nicht angefasst: Teilung (teilung.py), Netz, Häuser."
+   },
+   "probe": {
+    "bild": "art/karte3/meldung-1758-vorher-nachher.png",
+    "stellen": [
+     "Bild 1 (1135, 1000)",
+     "Bild 2 (1440, 790)"
+    ],
+    "hinweis": "Fehlerbehebung, keine neue Regel"
+   }
   }
  ]
 }

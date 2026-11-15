@@ -68,3 +68,17 @@
 4. Grenzen mit Knick (Kopfzone neben zwei Reihen, L-Form) wurden als eine Gerade gezeichnet, lagen bis 9 m daneben und fielen dann als „zusammengelegt“ weg → als zwei Geraden mit einem Knick gezeichnet (`_knick`; ein erster Versuch als vereinfachter Linienzug gab Treppen und Zickzack, zweiter Prüfer 1.1–1.2, verworfen).
 **Noch offen:** 5 Enden (0,1 %), größte 2,1 m bei (702, 1595); vier davon an einer Grenze zwischen zwei Blöcken bei (1119, 1620–1660), an der die Linie fehlt (F14b: 27 Feldkanten ohne Linie, 0,1 %). Wird vor Lieferung B behoben.
 **Nicht geprüft:** ob der Boden der Welt die Gehwegkante genau dort zeichnet, wo das Straßenband liegt (die Welt liest Karte 3 noch nicht).
+
+## Meldung 17:58 – offene Grundflächen und helle Treppen an der roten Fläche (15.11.2026, 18:22)
+**Bild 1** („Grundflächen, die ohne Abgrenzung in eine andere Grundfläche münden“), Stelle im Bahnhofsviertel bei (1135, 1000):
+- **Warum die Prüfungen es nicht fanden:** F14 prüft nur, ob jedes Linien*ende* an etwas anschließt, F14b nur, ob jede Feldgrenze eine Linie in 2 m Nähe hat. Eine Lücke zwischen zwei Linien, deren Enden beide irgendwo anschließen, fällt durch beide (z. B. zwei Rückgrenzen, die 2–4 m versetzt enden).
+- **Neue Prüfung F15** (vor dem Umbau geschrieben, mit Gegenprobe „Grenze weggelassen“): feines Raster 0,5 m; Linien und das sichtbare Straßenband sind Wände; jede umschlossene Fläche darf nur ein Grundstück enthalten. Erste Fassung ohne Straßenband maß 236 offene Flächen – die Füllung lief zwischen Linienende und Feldkante am Blockrand entlang; mit Band: **Ausgangswert 14 offene Flächen**.
+- **Behebung** (`flaechen.py`, `_schliessen`, Schritt 2b vor dem Abschneiden an der Gehwegkante): Für jede offene Fläche wird zwischen den Grundstücken darin die ganze gemeinsame Feldgrenze als Ausgleichsgerade gelegt (wie die Rückgrenzen in `teilung.linien`, bei Knick zwei Geraden), nur wenn sie die beiden wirklich trennt (Proben links und rechts); liegt eine bestehende Linie fast genau darauf, wird die neue genau auf deren Gerade gelegt (keine Doppellinie); die Enden werden auf die nächste Linie gezogen. Zwei erste Fassungen gaben Kreuzlinien und Doppellinien (am Bild verworfen).
+- **Ergebnis:** F15 14 → **3** offene Flächen (Befunde, als Sprungpunkte), F14 5 → 3 offene Enden, F14b 0,1 % → 0,0 %, F11 „mitten durch ein Grundstück“ 0,1 % (unverändert).
+
+**Bild 2** („Ecken des roten Bereichs nicht sauber, komische Aussparungen“), Feld 478, 261, Nordvorstadt:
+- **Ursache:** in `welt3.py`. Felder unter Straßen (Feldraster) bekommen außerhalb des gezeichneten, runden Straßenbands die Bodenart der Fläche daneben, aber nicht deren Nutzung – sie wurden als „Bauland ohne Nutzung“ (helles Beige) gemalt. An runden Ecken und schrägen Straßen entstanden so helle Treppen zwischen Fläche und Gehweg, überall in der Stadt.
+- **Messung** (in `welt3.py`, Bildpunkte zu 1,5 m außerhalb der Bänder, die als Bauland ohne Nutzung gemalt werden): **vorher 15 854, jetzt 2**.
+- **Behebung:** Diese Felder übernehmen die Nutzung der nächsten Fläche (wie schon die Bodenart).
+
+Bild vorher/nachher von oben: `art/karte3/meldung-1758-vorher-nachher.png`. Ladetest und Sturzkarte bestanden.
