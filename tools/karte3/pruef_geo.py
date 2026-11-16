@@ -14,7 +14,7 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
       Geändert 16.11., Auftrag 2158 (zweiter Prüfer L2, Befund 9): vorher ab 0,5 × min.
   P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°); auch an Plätzen (Auftrag 2158, vorher nur am Straßenraum)
   P5  Breite außerhalb min–max (SB6, ± 30 % N2; Eckgrundstück: kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m N4); Tiefe über 35 m (Nutzungen 30–33);
-      Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt). SB16 (Auftrag 2158): Eckgrundstück „bis zur Tiefe beider Reihen“ (art „eck“) – längere Front ≤ max(2 × max, 35 m);
+      Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt). Tiefe = größter Abstand eines Eckpunkts zur Frontlinie (Auftrag 2253). Eckgrundstück im Blockrand: längere Front ≤ 61 m (Reihen bis 35 m, Ecke ab 60°: 35·(1 + cos 60°)/sin 60°), höchstens zwei Fronten. SB16 (Auftrag 2158): Eckgrundstück „bis zur Tiefe beider Reihen“ (art „eck“) – längere Front ≤ max(2 × max, 35 m);
       zusammengelegt (art „zus“) – Front ≤ 2 × max (SB16 c); Hof-Grundstück (art „hof“) ohne Breite und Tiefe, nur gezählt; ein Grundstück je Block
       (art „eins“, SB16 b) wie Nutzungen „ganz“, nur gezählt
   P6  lose Enden: Ende einer Linie, das weder auf einer anderen Linie noch am Straßenraum, Wasser oder Bahn liegt (0,5 m)
@@ -28,7 +28,9 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
   P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
       IoU ≥ 0,8), in beide Richtungen; Flächen je Art im Vergleich (Info)
 Gegenprobe (--gegenprobe): verfälscht den Stand an sieben Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
-kurze Kante eingefügt, Front weggeschnitten, drei Grundstücke zusammengelegt) – P2, P3, P4, P5, P6, P10, P12 müssen anschlagen.
+kurze Kante eingefügt, Front weggeschnitten, drei Grundstücke zusammengelegt) – P2, P3, P4, P5, P6, P10, P12 müssen anschlagen (verglichen werden nur die Werte
+mit Grenze, Auftrag 2253). Dazu je einzeln für die Arten aus SB16, wo es sie gibt: Eckgrundstück mit dem Nachbarn zusammengelegt (P5), zusammengelegtes Grundstück mit
+allen Nachbarn (P5), Hof ohne Gang (P3).
 --nur <stand.json>: nur die Grundstücke, Blöcke und Linien, die in einem geteilten Block dieses Stands liegen (Ausgangswert am Stand A an den Blöcken einer Probe).
 Aufruf: python3 tools/karte3/pruef_geo.py (--stand-a | <stand.json>) [--nur <stand.json>] [--gegenprobe] [--bildstellen] [--gegen <stand.json>] [--json <ausgabe>]
 Rückgabewert 1, wenn eine Grenze nicht hält (der Ausgangswert --stand-a darf scheitern; er wird nur gemessen)."""
@@ -167,6 +169,7 @@ def pruefe(St, bildstellen=False):
     for g in St['grundstuecke']:
         P = g['P']; u = nz.get(g['nutzung'], {}); ganz = u.get('teilung') == 'ganz' or g.get('art') == 'eins'   # art „eins“: der Block bleibt ein Grundstück (SB16 b)
         eins_n += g.get('art') == 'eins'
+        p4_plot = []; fronten_ = []
         for q in BFo._teile(P):
             front = q.exterior.intersection(S5).length
             mn = 3.0 if ganz else max(u.get('min', 0), 3.0)
@@ -179,7 +182,26 @@ def pruefe(St, bildstellen=False):
                 if w_ < 30 and not an_spitze(b_): p10w.append((g['id'], b_))
                 # Seitengrenze an der Front: Kante a-b liegt an der Straße, b-c nicht (oder umgekehrt) → Winkel 90 ± 10
                 fa = LineString([a_, b_]).within(S5); fc = LineString([b_, c_]).within(S5)
-                if fa != fc and w_ < 170 and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(randP) < 0.5: p4.append((g['id'], b_))   # über 170°: keine Ecke, die Front läuft weiter (ergänzt L2)
+                if fa and math.hypot(b_[0] - a_[0], b_[1] - a_[1]) >= 3: fronten_.append(math.atan2(b_[1] - a_[1], b_[0] - a_[0]))
+                if fa != fc and w_ < 170 and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(randP) < 0.5:   # über 170°: keine Ecke (ergänzt L2)
+                    fk = (a_, b_) if fa else (b_, c_); p4_plot.append((g['id'], b_, math.atan2(fk[1][1] - fk[0][1], fk[1][0] - fk[0][0])))
+            # Durchgehendes Grundstück (zwei gegenüberliegende Fronten, Richtung ± 45° entgegengesetzt): rechtwinklig nur zur eigenen Front (N3) – gezählt
+            # wird die Front mit weniger schiefen Ecken; eine gerade Grenze kann bei nicht parallelen Straßen nicht zu beiden rechtwinklig stehen (Auftrag 2253)
+            dw = lambda x, y: abs((x - y + math.pi) % (2 * math.pi) - math.pi)
+            gr_ = []                                                       # Fronten nach Richtung (± 45°), je mit ihren schiefen Ecken
+            for f_ in fronten_:
+                for gg in gr_:
+                    if dw(f_, gg[0]) < math.radians(45): break
+                else: gr_.append([f_, []])
+            for h in p4_plot:
+                gg = min(gr_, key=lambda x: dw(h[2], x[0])) if gr_ else None
+                if gg is not None and dw(h[2], gg[0]) < math.radians(45): gg[1].append(h)
+                else: p4.append((h[0], h[1]))
+            gegen_ = [(x, y) for i, x in enumerate(gr_) for y in gr_[i + 1:] if abs(dw(x[0], y[0]) - math.pi) < math.radians(45)]
+            weg = []
+            if gegen_:
+                x, y = gegen_[0]; weg = x[1] if len(x[1]) > len(y[1]) else y[1]
+            p4 += [(h[0], h[1]) for gg in gr_ for h in gg[1] if not any(h is z for z in weg)]; p4_plot = []; fronten_ = []
             if not ganz:                                                          # P12 Ecken je Grundstück (SB16 a)
                 k12 = 0
                 for i in range(n_):
@@ -192,8 +214,14 @@ def pruefe(St, bildstellen=False):
                 breite, tiefe = min(s1, s2), max(s1, s2)
                 # Breite = Front an der eigenen Straße. Ein Eckgrundstück liegt an zwei Straßen (SB5); seine Breite ist die kürzere der beiden
                 # Fronten (Läufe von Frontkanten, Knick unter 25°). Vorher zählte die Summe beider (geändert L2, 16.11.).
+                # Frontläufe: jede Kante genau einmal, beginnend nach einer Unterbrechung (Auftrag 2253: vorher zählte die erste Kante doppelt und ein
+                # Lauf über den Startpunkt des Rings wurde in zwei geteilt)
+                ist_f = [math.hypot(xy[(i + 1) % n_][0] - xy[i][0], xy[(i + 1) % n_][1] - xy[i][1]) >= .5 and LineString([xy[i], xy[(i + 1) % n_]]).within(S5) for i in range(n_)]
+                def _r(i): return math.atan2(xy[(i + 1) % n_][1] - xy[i][1], xy[(i + 1) % n_][0] - xy[i][0])
+                st_ = next((i for i in range(n_) if not ist_f[i - 1] or not ist_f[i] or abs((_r(i) - _r(i - 1) + math.pi) % (2 * math.pi) - math.pi) >= math.radians(25)), 0)
+                kanten_ = [(xy[(st_ + i) % n_], xy[(st_ + i + 1) % n_]) for i in range(n_)]
                 laeufe = []; vor = None
-                for a_, b_ in zip(xy + xy[:1], xy[1:] + xy[:2]):
+                for a_, b_ in kanten_:
                     if math.hypot(b_[0] - a_[0], b_[1] - a_[1]) < .5 or not LineString([a_, b_]).within(S5): vor = None; continue
                     r_ = math.atan2(b_[1] - a_[1], b_[0] - a_[0])
                     if vor is not None and abs((r_ - vor + math.pi) % (2 * math.pi) - math.pi) < math.radians(25): laeufe[-1] += math.hypot(b_[0] - a_[0], b_[1] - a_[1])
@@ -206,8 +234,12 @@ def pruefe(St, bildstellen=False):
                 if art == 'hof':
                     hof_n += 1; laeufe = None
                 if laeufe is None: ok_b = True
+                elif art == 'eck' and len(laeufe) > 2 and g['nutzung'] in (30, 31, 32, 33):
+                    # SB16 b: Eckgrundstück an der Ecke zweier Reihen – drei Fronten sind keins; außer am Ende eines schmalen Blocks, durch den das Grundstück
+                    # durchgeht (Querfront höchstens 36 m = zwei Mindestreihen; Auftrag 2253)
+                    ok_b = len(laeufe) == 3 and sorted(laeufe)[1] <= 36.0 and min(laeufe) >= u['min'] * .7 and max(laeufe) <= 36.0
                 elif art == 'eck' and len(laeufe) >= 2:                          # SB16 b: Eckgrundstück bis zur Tiefe beider Reihen
-                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= max(2 * u['max'], 35.5)
+                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= (61.0 if g['nutzung'] in (30, 31, 32, 33) else max(2 * u['max'], 61.0))   # SB16 b: bis zur Tiefe beider Reihen – Front (d2 + d1·cos α) / sin α, mit 35 m und α ≥ 60° höchstens ≈ 60,6 m
                 elif art == 'zus':                                                # SB16 c: zusammengelegt bis 2 × max
                     ok_b = (min(laeufe) if laeufe else front) >= u['min'] * .7 and (max(laeufe) if laeufe else front) <= 2 * u['max']
                 elif len(laeufe) >= 2:
@@ -215,7 +247,11 @@ def pruefe(St, bildstellen=False):
                 else:
                     ok_b = u['min'] * .7 <= front <= u['max'] * 1.3
                 if front >= mn and not ok_b: p5b.append(g['id'])
-                if g['nutzung'] in (30, 31, 32, 33) and tiefe > 35.5 and front >= mn and g.get('art') != 'hof': p5t.append(g['id'])
+                # Tiefe ab der Front: größter Abstand eines Eckpunkts zur Frontlinie (Auftrag 2253, zweiter Prüfer L2b Befund 15: vorher die lange Seite
+                # des umschließenden Rechtecks – breite Eckgrundstücke zählten als „tief“, tiefe schmale nur zufällig)
+                fl_ = q.exterior.intersection(S5)
+                tiefe_f = max(Point(p_).distance(fl_) for p_ in xy) if not fl_.is_empty else tiefe
+                if g['nutzung'] in (30, 31, 32, 33) and tiefe_f > 35.5 and front >= mn and g.get('art') != 'hof': p5t.append(g['id'])
                 if tiefe >= 60 and tiefe / max(breite, 1e-6) >= 5: p5s.append(g['id'])
                 if g['nutzung'] == 31:
                     p7['n'] += 1; p7['innen'] += int(q.area / r.area >= .90 and 1.0 <= tiefe / max(breite, 1e-6) <= 3.0)
@@ -275,6 +311,36 @@ GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .0
                P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0,
                P12=lambda e: e['zu_viele_ecken'] == 0)
 
+GRENZ_WERTE = dict(P2=('luecke_m2', 'ueberlappung_m2'), P3=('ohne_front',), P4=('schief',), P5=('breite_ausserhalb', 'tiefer_35m'), P6=('lose_enden',),
+                   P10=('kurze_grenzkanten', 'spitze_winkel'), P12=('zu_viele_ecken',))
+
+def arten_faelle(St):
+    """Gegenprobe für die Arten aus SB16 (Auftrag 2253), je einzeln und am betroffenen Grundstück allein gemessen (die Summe kann gleich bleiben, wenn
+    beim Zusammenlegen schon gezählte Nachbarn wegfallen): Eckgrundstück mit den Nachbarn der Reihe zusammengelegt (P5 Breite), zusammengelegtes Grundstück
+    mit allen Nachbarn (P5 Breite), Hof ohne Gang (P3). Gewählt wird ein Grundstück, das vorher bestand. Rückgabe je Fall: (Prüfung, Wert, vorher, nachher, angeschlagen)."""
+    out = {}
+    def allein(g): return pruefe(dict(St, grundstuecke=[g]))
+    def nachbarn(g): return [h for h in St['grundstuecke'] if h is not g and h['block'] == g['block'] and h['P'].boundary.intersection(g['P'].buffer(.05)).length > 1.0]
+    for fall, art, pr, wert in (('eck', 'eck', 'P5', 'breite_ausserhalb'), ('zus', 'zus', 'P5', 'breite_ausserhalb'), ('hof', 'hof', 'P3', 'ohne_front')):
+        erg = 'nicht anwendbar'
+        S5_ = St['strassenraum'].buffer(.5); nz_ = {u['code']: u for u in St['nutzungen']}
+        for g in [g for g in St['grundstuecke'] if g.get('art') == art and (art != 'hof' or g.get('gang'))][:40]:
+            v0 = allein(g)[pr][wert]
+            if v0: continue
+            g2 = dict(g)
+            if art == 'hof':
+                if g['P'].exterior.intersection(S5_).length >= nz_[g['nutzung']]['min']: continue      # nur ein Hof, dessen Front ohne Gang zu kurz ist
+                g2['gang'] = False
+            else:
+                nb = [h for h in nachbarn(g) if h.get('art') in ('reihe', 'kopf', 'eck', 'zus')]
+                if not nb: continue
+                g2['P'] = _union([g['P']] + [h['P'] for h in nb])
+                fr = g2['P'].exterior.intersection(S5_).length if g2['P'].geom_type == 'Polygon' else 0
+                if fr <= (75 if art == 'eck' else 2 * nz_[g['nutzung']]['max'] + 5): continue    # die Verfälschung muss die Regel sicher verletzen
+            v1 = allein(g2)[pr][wert]; erg = (pr, wert, v0, v1, v1 > v0); break
+        out[fall] = erg
+    return out
+
 def zuordnung(A, Bs):
     """Blöcke über die größte Überlappung zuordnen, in beide Richtungen; 1 : 1 nur bei gegenseitiger Wahl und Überdeckung (IoU) ≥ 0,8.
     Dazu die Flächen je Art gegen den zweiten Stand (Straßenraum, Wasser, Bahn, Grün, Blöcke)."""
@@ -315,8 +381,14 @@ if __name__ == '__main__':
     ok = {k: bool(f(E[k])) for k, f in GRENZEN.items() if k in E}
     erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
     if '--gegenprobe' in a:
-        schlaegt = {k: {kk: vv for kk, vv in E[k].items() if kk != 'bildstellen'} != {kk: vv for kk, vv in E0[k].items() if kk != 'bildstellen'} for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12')}
+        # nur die Werte mit Grenze vergleichen (Auftrag 2253, zweiter Prüfer L2b Befund 16: vorher schlug P12 über die gezählte Zahl der Grundstücke immer an)
+        schlaegt = {k: any(E[k][kk] != E0[k][kk] for kk in GRENZ_WERTE[k]) for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12')}
         erg['gegenprobe'] = dict(verfaelscht=ids, schlaegt_an=schlaegt)
+        St_ = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--') and x != nur_][0])
+        af = arten_faelle(St_) if any(g.get('art') for g in St_['grundstuecke']) else {}
+        erg['gegenprobe']['arten'] = af
+        for k_, v_ in af.items():
+            if v_ != 'nicht anwendbar': schlaegt['art_' + k_] = v_[4]
     if '--bildstellen' in a:
         erg['bildstellen_teilung_angeschlagen'] = all(E['P10']['bildstellen'][k]['kurze'] + E['P10']['bildstellen'][k]['spitz'] > 0 for k in GEGEN_BILD)
     txt = json.dumps(erg, ensure_ascii=False, indent=1, default=str); print(txt)

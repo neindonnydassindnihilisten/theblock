@@ -15508,6 +15508,150 @@
    },
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, rund 4 Minuten): nicht baureif. Fehler: (1) große Hof-Grundstücke mitten in Gründerzeitblöcken (11, bis 4 248 m²); (2) Gründerzeitreihen oft 20 m (Ring); (3) Altstadt 15 m aus der Stufe, Quelle 18–30 m; (4) Eckgrundstücke weit über 19 × 16 m (bis 68 m tief, 54 Ecken); (5) 1 ohne Front; (6) 46 mit mehr als 5 Ecken; (7) Ring statt zwei Reihen in normalen Blöcken, Wahl über die Fehlerzahl; (8) Stufen 10 m in der Reihe widersprechen SB16 a, Sprung kann sich umkehren; (9) 35 m nicht überall (Eck 68 m, Höfe ausgenommen); (10) Eckgrundstück erlaubt bis 52 m Front im Prüfer, 104 m in der Teilung; (11–14) eigene Zahlen ohne Quelle; (15) P5-Tiefe misst das umschließende Rechteck, nicht ab der Front; (16) Gegenprobe vergleicht auch Info-Werte, neue P5-Fälle nie verfälscht; (17) P3, P4, P5, P10, P12 nicht eingehalten. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
    "probe_okay": "„Lets go“ (21:58) – Okay zur neuen Probe L2 nach SB16; Okay zum Ergebnis steht aus (Probe nicht baureif, Fragen gestellt)"
+  },
+  {
+   "id": "2026-11-16-2253",
+   "zeit": "2026-11-16 22:53",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "1. Ja\n2. Hof-Grundstück\n3. Siehe Bilder\n\nAnsonsten besser glaube ich [Bild: Probe 2-befund1, rote Ellipse um 1340–1430/1500–1555, roter Kreis um 1290–1335/1555–1625]",
+   "okay": {
+    "wortlaut": "1. Ja",
+    "zeit": "22:53",
+    "auf": "„1. Normal große Blöcke: immer zwei Reihen … Ring oder ein Grundstück nur bei Blöcken, die messbar zu klein oder zu schief sind. Mein Vorschlag: ja. … Mit deinen Antworten bessere ich zuerst den Prüfer nach, dann folgt die nächste Probe mit zweitem Prüfer“"
+   },
+   "fuer": "Entscheidungen festhalten: normal große Blöcke im Blockrand immer zwei Reihen, gerade Rückgrenze je Reihe, Gegenseite rund 10 m flacher, keine Reihe unter 18 m; Ring/ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Blöcke tiefer als 70 m: Hof-Grundstück. Prüfer nachbessern (P5-Tiefe ab der Front, Gegenprobe nur über Grenzwerte, Fälle eck/zus/hof). Markierte Stellen bis zur Ursache erklären. Neue Probe L2, zweiter Prüfer vor dem Zeigen. Stadt erst nach Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten (entscheidungen.md, stadtbau-regeln.md)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Zwei Reihen in normalen Blöcken, Hof bei tiefen Blöcken"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Präzisiert 22:53"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfer: P5-Tiefe ab der Front, Gegenprobe nur über Grenzwerte, Fälle eck/zus/hof; Ausgangswerte neu",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_geo.py art/karte3/geo/stand-l2-probe.json --gegenprobe",
+       "erwartet": [
+        "GEGENPROBE: ok"
+       ]
+      }
+     ],
+     "fehlt": "umgesetzt und Gegenprobe ok, aber zweiter Prüfer L2c Befunde 12–17: Eckgrenze 61 m an jedem Winkel, P4 wählt die Front mit weniger Fehlern statt der eigenen, Ausnahme für drei Fronten prüft das Durchgehen nicht, Tiefe bis zur nächsten Front, Hof-Gegenprobe nur über den Merker, Ausgabe bei --gegenprobe."
+    },
+    {
+     "nr": 3,
+     "text": "Markierte Stellen: Ursache bis zur Codezeile",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "teile_block Z. 573–577"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Teilung nach den Entscheidungen als neue Probe mit Bildern",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l2c/2-befund1.png"
+      }
+     ],
+     "fehlt": "Probe gebaut (keine Stufen, 18 m, Wahl nach festem Maß, flache Blöcke durchgehend), aber nicht baureif: Befunde L2c 1–11 (große Eckgrundstücke, falsch markierte Eckgrundstücke, 70-m-Hof nicht geprüft, Sprung nur in flachen Blöcken, „zu schief“ nicht gemessen); misst schlechter als die zweite Probe."
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer vor dem Zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "Zweiter Prüfer L2c"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen rechtwinklig zur eigenen Straße, Rückgrenze gerade. Keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke.",
+     "regel": "SB16 (a)–(c) jetzt beschlossen: einfache Formen; an Problemstellen zusammenlegen statt flicken (Eckgrundstück bis zur Tiefe beider Reihen, Hof mit Gang, wenige breite Grundstücke); zusammengelegt bis 2 × max. Dazu SB5: 35 m im Blockrand immer, Sprung rund 10 m (21:14)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: zwei Reihen je Block mit Hof dazwischen; 12 m als Mindesttiefe einer Reihe (Haustiefe), darunter keine eigene Reihe",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Seitengrenze rechtwinklig zum Straßenstück, an dem sie beginnt (keine gemittelte Richtung, Befund 7); Endgrundstücke sind Eckgrundstücke",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen; die frühere Anmerkung „Höfe zu klein“ war falsch.",
+     "regel": "Innenhof als eigenes Hof-Grundstück passt zum Kanalviertel/Gründerzeit (SB16 b); Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; jeder Befund ist ein Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    }
+   },
+   "ursache": "Markierte Stellen (Probe L2b, Commit e249170): alle drei Blöcke wurden über die Fehlerzahl zum Ring (geo_teilung.py, teile_block Z. 573–577: f0 = fehlerzahl(...), Wahl der Fassung mit den wenigsten Formfehlern). Block 211 (Ellipse, links; 70 × 90 m, vier Straßen) und Block 226 (Kreis; 34 × 56 m) sind normale Vierecke und bekamen Ringe mit 20 m Tiefe und Eckgrundstücken an allen vier Ecken (Fünfecke, Hof in der Mitte). Block 212 (Ellipse, rechts) ist ein Dreieck; dort nahm das Eckgrundstück an der spitzen Ecke 108 m Front (Eckwinkel ab 30° erlaubt, Fußpunkt bis 87,5 m). Behoben an der Ursache: Wahl nach festem Maß (gegenüberliegende Straßenseite → Reihen), Eckgrundstück erst ab 60° Eckwinkel.",
+   "vorab": {
+    "f1": "Daten wie Auftrag 2158: Blöcke aus stand-l1.json, Straßenraum, Plätze, Straßenlinien, Breiten je Nutzung; dieselben Probe-Blöcke (Umkreis 110 m um sechs Stellen). Keine Felder.",
+    "f2": "Annahmen: Strahlen der längsten Seite finden die Gegenseite (geprüft an Block 211, 277, 8); 18 m Mindesttiefe aus SB5-Zusatz a und Entscheidung 22:53; Eckgrundstück ab 60° (Grenze der spitzen Blockecke in P4/P10); Hof ≥ 12 m eigene Wahl.",
+    "f3": "Ursache statt Stelle: die markierten Stellen kamen aus der Wahl über die Fehlerzahl (Ring in normalen Blöcken) – ersetzt durch festes Maß; Splitter in flachen Blöcken aus der Tiefe an der schmalsten Stelle – jetzt durchgehend; Eckgrenze aus der Geometrie hergeleitet.",
+    "f4": "Prüfer vor der Probe nachgebessert (P5-Tiefe ab Front, Gegenprobe nur über Grenzwerte, Einzelfälle eck/zus/hof) und dabei zwei weitere Lücken gefunden (erste Kante doppelt gezählt, Lauf über den Ringanfang geteilt); Ausgangswerte l2c für Stand A, erste und zweite Probe mit demselben Prüfer.",
+    "f5": "Bilder art/karte3/probe-geo-l2c (sieben Stellen, Vorbild rechts); die markierten Stellen nachgezeichnet. Spielansicht erst mit L3.",
+    "f6": "Kleinster Schritt: nur Probe-Stand und Prüfer; Generator, karte.json, Spieldatei unverändert; Stadt erst nach Okay zur Probe."
+   },
+   "zwischenantwort": "22:57 „Aber es war eigentlich alles wirklich viel besser, wir können weiter zur Stadt finde ich, oder?“ – Rückfrage, Antwort: „Erst Runde fertig (Empfohlen)“",
+   "probe": {
+    "bild": "art/karte3/probe-geo-l2c/2-befund1.png",
+    "stellen": [
+     "Ostvorstadt",
+     "Befund 1",
+     "Altstadt-Gassen",
+     "Bahnhofsviertel",
+     "Wendekreis Nordvorstadt",
+     "Rathaus",
+     "Dreieck Nordvorstadt"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer L2c (eigener Agent): nicht baureif; folgt den Entscheidungen besser, misst schlechter als die zweite Probe. (1) Eckgrundstück 28 × 57 m an der Ellipse; (2) 128 durchgehende Grundstücke als Eckgrundstück markiert; (3) 50 Eckgrundstücke über 600 m²; (4) große zus-Grundstücke in tiefen Blöcken; (5) 70-m-Regel für den Hof nicht geprüft; (6) Sprung 10 m nur in flachen Blöcken; (7) „zu schief“ nicht gemessen; (8–9) Eckgrundstücke zu groß, 7 über 35 m; (10–11) eigene Zahlen, Dateikopf 30°; (12–17) Prüfer-Lücken. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
+   "probe_okay": "„1. Ja“ (22:53) und „Erst Runde fertig“ (22:57) – Okay zur dritten Probe; Okay zum Ergebnis steht aus (nicht baureif)"
   }
  ]
 }

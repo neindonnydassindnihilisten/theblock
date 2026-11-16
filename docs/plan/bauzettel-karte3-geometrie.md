@@ -252,6 +252,40 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
   17. Der Prüfer selbst meldet P3, P4, P5, P10, P12 nicht eingehalten.
 - **Vorschlag für die nächste Runde (zur Entscheidung):** Gründerzeit-, Altstadt- und Hafenvorstadtblöcke immer zwei Reihen mit je gerader Rückgrenze, die Gegenseite rund 10 m weniger tief (Hamburg 33–35 gegen 22–25 m), Altstadt mindestens 18 m; keine Stufen in der Reihe. Ring und „ein Grundstück“ nur bei zu kleinen oder schiefen Blöcken mit festem Maß (z. B. kürzer als zwei Reihen oder Eckwinkel unter 60°), nicht über die Fehlerzahl. Blöcke tiefer als 70 m: Hof-Grundstück (SB16 b) oder Blocktiefe im Netz prüfen – Frage. Prüfer: P5-Tiefe ab der Front, Gegenprobe nur über die Grenzwerte und mit Fällen für „eck“, „zus“, „hof“.
 
+## L2 – dritte Probe nach den Antworten von 22:53 (Auftrag 2026-11-16-2253, „1. Ja 2. Hof-Grundstück“; gebaut zwischen 22:55 und 23:15)
+- **Zwischenfrage 22:57** („wir können weiter zur Stadt, oder?“): Antwort „Erst Runde fertig“ – die Stadt kommt nach dieser Probe.
+- **Prüfer zuerst** (Befunde 15, 16 der Probe L2b): P5-Tiefe ab der Front; Gegenprobe vergleicht nur Werte mit Grenze und prüft die Arten einzeln am betroffenen Grundstück (Eckgrundstück über 75 m Front → P5, zusammengelegt über 2 × max → P5, Hof ohne Gang → P3). Dabei gefunden und behoben: Die Frontläufe zählten die erste Kante doppelt und teilten einen Lauf über den Ringanfang; ein „Eckgrundstück“ mit drei Fronten galt als in Ordnung. Präzisiert: Eckgrundstück im Blockrand bis 61 m Front (Reihen bis 35 m, Ecke ab 60°: 35·(1 + cos 60°)/sin 60°); drei Fronten nur bei durchgehenden Grundstücken schmaler Blöcke (Querfront ≤ 36 m); P4 bei zwei gegenüberliegenden Fronten nur an der eigenen Front (N3: „rechtwinklig zur eigenen Front“; eine gerade Grenze kann bei nicht parallelen Gassen nicht zu beiden rechtwinklig stehen). Gegenprobe am Stand A und an der Probe: alle Fälle schlagen an.
+- **Teilung** (`geo_teilung.py` Fassung 2b): Wahl je Block nach festem Maß statt nach Fehlerzahl (gegenüberliegende Straßenseite → Reihen; sonst im Blockrand Ring; unter zwei üblichen Grundstücken ein Grundstück); keine Stufen, eine gerade Rückgrenze je Reihe; Reihe im Blockrand mindestens 18 m; flacher als 36 m → durchgehende Grundstücke bis zur Gegenstraße; Gegenseite füllt bis zur Rückgrenze, über 35 m eine Tiefe für die ganze Reihe mit Hof ≥ 12 m dahinter; Eckgrundstück nur ab 60° Eckwinkel, Fußpunkt bis 60,6 m (vorher 36 und 41 m: an schiefen Ecken entstand gar keins); Fassung „ohne Eckgrundstücke“ und die Wahl über die Fehlerzahl entfallen.
+- **Markierte Stellen** (Ursache im Auftrag, Feld `ursache`): Block 211 und 226 bekommen jetzt Reihen (226 durchgehend, 34 m breit), Block 212 (Dreieck) Reihen an der langen Seite; Bild `probe-geo-l2c/2-befund1.png`.
+- **Messung an denselben Blöcken, alle mit dem jetzigen Prüfer** (`ausgangswerte-l2c-*.json`, `pruefung-l2c-probe.json`):
+
+| Prüfung | Stand A | erste Probe | zweite Probe | dritte Probe | Ziel |
+|---|---|---|---|---|---|
+| P3 ohne Front | 45 | 5 | 1 | 3 | 0 |
+| P4 schiefe Seitengrenzen | 71 | 33 | 18 | 18 | 0 |
+| P5 Breite außerhalb | 145 | 129 | 16 | 28 | 0 |
+| P5 tiefer 35 m (ab Front) | 19 | 34 | 2 | 7 | 0 |
+| P5 Höfe (gezählt) | 0 | 5 | 13 | 6 | – |
+| P6 lose Enden | 4 | 0 | 0 | 0 | 0 |
+| P7 Gründerzeit wie Vorbild | 73,6 % | 78,3 % | 86,4 % | 80,6 % | ≥ 80 % |
+| P10 kurze Kanten / spitze Winkel | 23 / 11 | 35 / 6 | 29 / 1 | 40 / 3 | 0 / 0 |
+| P12 mehr als 5 Ecken | 20 | 91 | 46 | 47 | 0 |
+| Grundstücke | 923 | 919 | 866 | 674 | darf sinken |
+
+- **Nicht erreicht:** Gegenüber der zweiten Probe mehr kurze Kanten und Breiten außerhalb – der Ring hatte dort Fehler der Reihen verdeckt. Offen sichtbar: große Eckgrundstücke in der Altstadt (bis 35 × 40 m), kurze zweite Fronten an Gassenknicken, Fünf- und Sechsecke an gebogenen Gassen.
+- **Bilder:** `art/karte3/probe-geo-l2c/` (sieben Stellen).
+- **Zweiter Prüfer L2c** (eigener Agent, fertig vor 23:18, rund 4 Minuten): **nicht baureif**; folgt den Entscheidungen besser (keine Stufen, 18 m, keine Wahl über die Fehlerzahl), misst aber schlechter als die zweite Probe. Fehler, alle offen:
+  1. An der Ellipse ein Eckgrundstück 28 × 57 m (1379/1526), daneben 25 × 37 m (1346/1546).
+  2. Im Kreis sieben durchgehende Grundstücke als „Eckgrundstück“ markiert (`eckgrundstuecke()`: jede zweite Front über 3 m); 128 von 302 „Eckgrundstücken“ liegen an keiner Blockecke.
+  3. 50 Eckgrundstücke im Blockrand über 600 m² (bis 1 336 m²).
+  4. Tiefe Blöcke ohne Hof bekommen große „zus“-Grundstücke bis ins Blockinnere (Block 278, 44).
+  5. Blöcke über 70 m ohne Hof: die 70 m werden nirgends geprüft (Blöcke 16, 44, 45, 144, 145, 249, 277, 278); Block 18 (65 m) hat einen.
+  6. Sprung rund 10 m nur in flachen Blöcken: 60 m → 35/25, 70 m → 35/35, ab 82 m beide 35 m.
+  7. „Zu schief“ nicht gemessen: ein Block mit Rückseite an Grün oder Bahn wird Ring statt eine Reihe von 35 m.
+  8.–9. Eckgrundstücke zu groß; 7 Grundstücke über 35 m.
+  10.–11. Eigene Zahlen ohne Quelle (unteres Fünftel, 50 %, Hof ab 2 × üblich und 12 m, 60–150°, Ring 20 m, L-Zerlegung, 15 %, G + 1 m); Dateikopf Regel 5 nennt noch 30°.
+  12.–17. Prüfer: Eckgrenze 61 m gilt auch an rechten Winkeln (feine Fälle fallen nicht auf); P4 zählt die Front mit weniger Fehlern statt der eigenen; die Ausnahme für drei Fronten prüft nicht, ob das Grundstück durchgeht; Tiefe ab der Front misst bis zur nächsten Front; Hof-Gegenprobe schaltet nur den Merker aus; mit `--gegenprobe` zeigt die Ausgabe Werte des verfälschten Stands.
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.
