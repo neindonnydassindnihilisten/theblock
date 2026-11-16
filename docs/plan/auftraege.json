@@ -14466,6 +14466,66 @@
    "probe_okay": "„Einverstanden mit allem“ (14:39) – Okay zum zweiten Probeschritt; die Stadt kommt erst nach Abnahme der Probe",
    "status": "teilweise",
    "fehlt": "Grünfaden am Markt behoben; zwei Reste (Rathaus-Südostecke 0,4 × 0,8 m, Grundstücksecke an der Einmündung bis 0,9 m) offen – Grenze des 1,5-m-Gehwegfelds, Lösung braucht Shader-Änderung (eigener Bauzettel, Okay)"
+  },
+  {
+   "id": "2026-11-16-1556",
+   "zeit": "2026-11-16 15:56",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "Warum gehen die zipfel nicht weg? Du müsstest doch einfach noch mal die form fresh dahin machen oder nicht? Vorallem mit dem neuen shape tool, hast du wieder rückwärts gearbeitet?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: warum die zwei Zipfel bleiben, ob rückwärts gearbeitet wurde, ob die Form direkt gezeichnet werden kann – nachgesehen, nicht vermutet; nichts bauen (Regel 3)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Auftrag 2026-11-16-1556"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Nur Antwort, nichts gebaut: Daten: welt_motor.html Zeilen 94–97 (Boden aus Textur F, Bodenart per texelFetch je 1,5-m-Bildpunkt), boden_fein.py, Suche nach shapely im Code (kein Treffer).",
+    "f2": "Nur Antwort, nichts gebaut: Annahme geprüft: Die Vielecke sind genau, kommen aber nicht in die Spieldatei; der Shader sieht nur 1,5-m-Bildpunkte.",
+    "f3": "Nur Antwort, nichts gebaut: Ursache statt Stelle: Umweg Vieleck → 0,5-m-Raster → 1,5-m-Textur → Shader; Vorschlag: Flächen als eigene flache Körper aus den Vielecken.",
+    "f4": "Nur Antwort, nichts gebaut: Messung für den Vorschlag: Abstand der sichtbaren Kante zur Vieleckkante (Ziel unter 0,05 m), vor dem Bau zu schreiben.",
+    "f5": "Nur Antwort, nichts gebaut: Bilder vorher/nachher an Rathaus-Südostecke und Einmündung, wenn der Bauzettel ein Okay hat.",
+    "f6": "Nur Antwort, nichts gebaut: Kleinster Schritt: Bauzettel zum Okay; nichts angefasst."
+   },
+   "antwort": "Ja, wieder rückwärts: Die genauen Vielecke werden zu einem 0,5-m-Raster, dann zu einer Textur mit 1,5-m-Bildpunkten, aus der der Shader die Kante zurückrät; an Ecken geht das schief. shapely ist installiert, aber nirgends benutzt. Richtig wäre: jede Fläche als eigener flacher Körper aus ihrem Vieleck (Ecke exakt), Gehweg und Fahrbahn ebenso aus den Straßenlinien. Bauzettel zum Okay.",
+   "status": "erfüllt"
   }
  ]
 }

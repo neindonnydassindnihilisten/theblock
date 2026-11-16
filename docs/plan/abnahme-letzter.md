@@ -1,15 +1,12 @@
-# Abnahme-Bericht 2026-11-16-1439 (16.11.2026)
+# Abnahme-Bericht 2026-11-16-1556 (16.11.2026)
 
-Auftrag im Wortlaut: „Gut, bitte sorg dafür dass wir ab jetzt nötige Pakete installieren wenn du denkst dass sie sinnvoll wären. Einverstanden mit allem, bei 3: realistisch"
+Auftrag im Wortlaut: „Warum gehen die zipfel nicht weg? Du müsstest doch einfach noch mal die form fresh dahin machen oder nicht? Vorallem mit dem neuen shape tool, hast du wieder rückwärts gearbeitet?"
 
-**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Ab jetzt nötige Pakete installieren: festhalten (Regel), requirements.txt, Startbefehl installiert fehlende | ✔ erfüllt | requirements.txt vorhanden und belegt; tools/start.py vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
-| 2 | Drei Zipfel (Rathaus-Südostecke, Grundstücksecke an der Einmündung, Grünstreifen am Markt oben/unten) bis zur Codezeile nachweisen und im zweiten Probeschritt beheben; Messung vorher/nachher; zweiter Prüfer vor dem Zeigen | ◐ teilweise | Grünfaden am Markt behoben; zwei Reste (Rathaus-Südostecke 0,4 × 0,8 m, Grundstücksecke an der Einmündung bis 0,9 m) offen – Grenze des 1,5-m-Gehwegfelds, Lösung braucht Shader-Änderung (eigener Bauzettel, Okay) |
-| 3 | Vorbild für den Streifen zwischen Kaikante und Ladestraße suchen (Maße), Bauzettel zum Okay – nicht bauen | ✔ erfüllt | docs/plan/bauzettel-kai-ecken.md vorhanden und belegt |
-| 4 | Grundstücksecken an Kreuzungen „realistisch“: Vorbild suchen (Altstadt, Gründerzeit), Vorschlag im Bauzettel | ✔ erfüllt | docs/plan/bauzettel-kai-ecken.md vorhanden und belegt |
+| 1 | Frage beantworten: warum die zwei Zipfel bleiben, ob rückwärts gearbeitet wurde, ob die Form direkt gezeichnet werden kann – nachgesehen, nicht vermutet; nichts bauen (Regel 3) | ✔ erfüllt | docs/plan/uebergabe.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,12 +19,12 @@ Auftrag im Wortlaut: „Gut, bitte sorg dafür dass wir ab jetzt nötige Pakete 
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 15:15, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 15:57, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (15 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Probe, Prüfer und Okay vor dem Bau |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1439 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-16-1556 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1556 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Einverstanden mit allem, bei 3: realistisch“ (14:39) für 4 gesperrte Dateien |
+| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
