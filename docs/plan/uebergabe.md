@@ -16,7 +16,7 @@
 
 ## Die fünf wichtigsten Regeln für den nächsten Schritt
 1. **Auftrag zuerst eintragen (F46).** Der erste Befehl jedes Auftrags ist sein Eintrag in `docs/plan/auftraege.json`, mit Wortlaut und Anforderungen. Erst danach wird gearbeitet. Uhrzeiten kommen nur aus `date`, im selben Befehl, der den Text schreibt (F25).
-2. **Vorbild zuerst (F45).** Jede Form (Straße, Block, Grundstück, Haus) folgt einer Regel aus `stadtbau-regeln.md` (SB1–SB14) und nennt sie im Code (`# Vorbild: SB…`). Steht sie dort nicht, wird nicht gebaut, sondern gefragt. Verglichen wird mit den Bildern in `art/vorbilder/`, nicht mit dem Eindruck „plausibel“.
+2. **Vorbild zuerst (F45).** Jede Form (Straße, Block, Grundstück, Haus) folgt einer Regel aus `stadtbau-regeln.md` (SB1–SB15) und nennt sie im Code (`# Vorbild: SB…`). Steht sie dort nicht, wird nicht gebaut, sondern gefragt. Verglichen wird mit den Bildern in `art/vorbilder/`, nicht mit dem Eindruck „plausibel“.
 3. **Leseliste lesen und belegen.** `python3 tools/start.py generator <id> --schritt grundstuecke` (oder `haeuser`, `netz`); je Doc ein wörtliches Zitat und die geltende Regel im Auftrag (Feld `gelesen`).
 4. **Erst messen, dann Probe, dann Stadt (F27).**
    - Die Prüfung wird vor dem Bau geschrieben, der Ausgangswert gemessen.
