@@ -13458,7 +13458,7 @@
     "f3": "Grund des Bauzettels: Läden vor den Häusern festlegen, sonst Umbau der Häuser in Lieferung C; Wunsch nach eigenen Bauformen.",
     "f4": "Prüfungen im Bauzettel (Abschnitt Messen) vor dem Bau, mit Gegenprobe.",
     "f5": "Planbild und Nahbilder als Probe nach dem Okay; zweiter Prüfer vor dem Zeigen.",
-    "f6": "Nur der Bauzettel; nichts gebaut."
+    "f6": "Kleinster Schritt: Bauzettel lesen und die vier Fragen beantworten (Zuordnung, Bauformen, Dichte, leere Läden). Nicht angefasst: Code, Karte, Spieldatei, Namen der Läden."
    }
   }
  ]
