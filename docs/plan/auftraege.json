@@ -13711,6 +13711,123 @@
     "f5": "Lieferung: Spieldatei an den Projektinhaber, Befund-Doc mit Messung, Frage zum Hof-Grundstück nördlich des Rathauses.",
     "f6": "Kleinster Schritt: Sprungpunkt „Test: Meldung 01:50 – Rathaus bis an die Fußgängerzone (behoben)“ ansehen. Nicht angefasst: die Teilung Fassung 4 selbst (geometrie.py), Straßen, Lageplan, andere Sonderflächen außer über die gemeinsame Regel; die Nebenwirkung im Block nördlich des Rathauses (Hof-Grundstück) bleibt als Frage, nicht als Flicken."
    }
+  },
+  {
+   "id": "2026-11-16-1231",
+   "zeit": "2026-11-16 12:31",
+   "system": "generator",
+   "wortlaut": "Ich habe dir hier noch stellen markiert, du hast es etwas verbessert aber das grundproblem nicht verstanden. es gibt lücken zwischen den bereichen, die sind nicht richtig verbunden. Beim letzten Bild ist die eigentlich grade Rathaus seite \"eingebeult\" (drei Bildschirmfotos: Rathaus Südostecke am Markt, Markt mit vier markierten Rändern, Rathaus Ostseite an der Einmündung) · Nachtrag 12:31: „beim ersten bild ist unten rechts noch ein roter zipfel des rathauses“",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gemeldeter Fehler: Stelle und Ursache je markierter Stelle bis zur Codezeile nachweisen (Lücken zwischen Bereichen am Markt und am Rathaus; eingebeulte Rathausseite)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-flaechen.md",
+       "enthaelt": [
+        "Das Grundproblem",
+        "roter Zipfel",
+        "eingebeulte Ostseite",
+        "Drei-Flicken-Grenze",
+        "Okay"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Roter Zipfel unten rechts am Rathaus (Bild 1): Stelle und Ursache",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-flaechen.md",
+       "enthaelt": [
+        "Das Grundproblem",
+        "roter Zipfel",
+        "eingebeulte Ostseite",
+        "Drei-Flicken-Grenze",
+        "Okay"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Das Grundproblem benennen (warum Bereiche nicht lückenlos verbunden sind), nicht nur die Stellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-flaechen.md",
+       "enthaelt": [
+        "Das Grundproblem",
+        "roter Zipfel",
+        "eingebeulte Ostseite",
+        "Drei-Flicken-Grenze",
+        "Okay"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Vorschlag mit Frage „Okay?“; nichts ändern (Regel 3). Drei-Flicken-Grenze prüfen: dritte Meldung derselben Art → Bauzettel für einen Neubau statt Flicken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-flaechen.md",
+       "enthaelt": [
+        "Das Grundproblem",
+        "roter Zipfel",
+        "eingebeulte Ostseite",
+        "Drei-Flicken-Grenze",
+        "Okay"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Bodenkarte wie im Shader (R, G bilinear; Bodenart hart, 1,5 m), Felder T und Nutzung, Rechtecke von Markt und Rathaus, Grundstückslinien; nachgerechnet mit zipfel.py und boden_diag.py.",
+    "f2": "Annahme „der Shader liest alles im selben Raster“ geprüft: falsch – R/G mit texture (bilinear), Bodenart mit texelFetch (welt_motor.html 95). Annahme „Markt hat eine harte Kante“: falsch, G = −10 wird weich gelesen (welt3.py 114).",
+    "f3": "Ursache, nicht Stelle: drei Geometrien ohne gemeinsame Kante; dieselbe Art Fehler zum vierten Mal (17:58, 00:39, 01:24, 01:56) – Drei-Flicken-Grenze: Bauzettel für einen Neubau statt Flicken.",
+    "f4": "Gemessen ohne Änderung: 59 321 m² Straßenfläche in fremder Farbe; Rathauskante 1158,5–1160,1 (Zipfel bis 1161,1); Marktsüdkante 1,25 m beige. Prüfungen N1–N3 stehen im Bauzettel, vor dem Bau zu schreiben.",
+    "f5": "Bilder aus der Diagnose (werk/a1231); Probe an 5 Stellen vorher/nachher erst nach Okay.",
+    "f6": "Kleinster Schritt: Okay zum Bauzettel und Antwort auf drei Fragen. Nicht angefasst: Code, Karte, Spieldatei."
+   },
+   "status": "erfüllt",
+   "schritt": "grundstuecke"
   }
  ]
 }
