@@ -13460,6 +13460,69 @@
     "f5": "Planbild und Nahbilder als Probe nach dem Okay; zweiter Prüfer vor dem Zeigen.",
     "f6": "Kleinster Schritt: Bauzettel lesen und die vier Fragen beantworten (Zuordnung, Bauformen, Dichte, leere Läden). Nicht angefasst: Code, Karte, Spieldatei, Namen der Läden."
    }
+  },
+  {
+   "id": "2026-11-16-0117",
+   "zeit": "2026-11-16 01:17",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "ich schau mir alles durch, währenddessen hier noch eine hoffentlich letzte sache bei der karte: die flächenverteilung ist nicht sauber, vielleicht noch wo anders?",
+   "bezug": "Meldung mit Bild (Feld 390, 550: Ecke Rathaus, Nordtorstraße, Markt). Regel 3: beantworten, nicht beheben – Stelle, Ursache bis zur Codezeile, wie oft in der Stadt, Vorschlag, Okay?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stelle und Ursache bis zur Codezeile nachgewiesen; gezählt, wo es in der Stadt noch vorkommt; Vorschlag; nichts geändert",
+     "status": "teilweise",
+     "fehlt": "Heller Strich zwischen Fußgängerzone und Markt nicht geklärt (Messung findet dort keine Fläche „Bauland ohne Nutzung“). Behebung wartet auf Okay.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "01:17"
+       ]
+      }
+     ]
+    }
+   ],
+   "ergebnis": "Roter Keil: Gehwegfelder außerhalb des gezeichneten Bands bekommen die Farbe des nächsten Feldes (welt3.py Z. 106–107, 142–144); neben dem Rathaus rot, weil die Fußgängerzone 2,2 m schräg läuft, die Rathauskante gerade. Heller Streifen: Grundstück 299 (180 m², 3 m breit, L-förmig um das Rathaus), weil die Grundfläche des Rathauses nicht auf dem 3-m-Raster liegt (x bis 1159,2; netz.py Z. 255). Stadt: roter Überlauf an 7 Sonderflächen, 14 Stücke, 2 081 m²; alle 8 Sonderflächen mit Rändern neben dem Raster; 3 Reststreifen von 1 Feld Breite, alle am Rathaus.",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Feldart und Nutzung je Feld an der Stelle, Grundfläche der Sonderflächen, Straßen dort (Fußgängerzone Nordtorstraße w 0, sw 6,75), Bandwerte des Bodens aus welt3 (R, G).",
+    "f2": "An den Daten geprüft: Gehwegfelder x 1158–1161, y 1635–1659 bekommen Nutzung 39; Felder x 1158–1161, y 1614–1635 sind Grundstück 299 (Nutzung 30).",
+    "f3": "Ursachen bis zur Zeile: welt3.py 106–107 und 142–144 (Farbe des nächsten Feldes für Straßenfelder außerhalb des Bands); netz.py 255 (Grundfläche nicht auf dem Raster).",
+    "f4": "Gemessen in der ganzen Stadt: roter Überlauf 14 Stücke, 2 081 m²; Reststreifen 1 Feld breit: 3. Erste Messung hatte das Vorzeichen der Bandwerte falsch und ist verworfen.",
+    "f5": "Kein Bild; Vorschlag mit Messung vorher/nachher.",
+    "f6": "Nichts geändert; Antwort mit Vorschlag und Frage nach dem Okay."
+   }
   }
  ]
 }
