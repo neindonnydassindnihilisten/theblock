@@ -15308,7 +15308,7 @@
   {
    "id": "2026-11-16-2130",
    "zeit": "2026-11-16 21:30",
-   "system": "doku",
+   "system": "generator",
    "wortlaut": "pack mir alles was ich brauche für die übergabe in eine zip bitte",
    "fuer": "Übergabe-Paket als ZIP wie am 15.11., 14:12 (uebergabe-zip.md), Stand Fassung 22; ausdrücklicher Wunsch des Projektinhabers (Ausnahme zu CLAUDE.md 11 „vorerst keine ZIP“).",
    "anforderungen": [
@@ -15327,7 +15327,43 @@
      ]
     }
    ],
-   "status": "erfüllt"
+   "status": "erfüllt",
+   "schritt": "grundstuecke",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "springend wie in Hamburg: jede Reihe parallel zu ihrer eigenen Front, höchstens 35 m tief (geändert 16.11., 19:04",
+     "regel": "SB5: Rückgrenze springend, ≤ 35 m im Blockrand; Seitengrenzen rechtwinklig zur eigenen Front; L-Block-Zusatz (a)–(d): jede Straßenseite eigene Grundstücke, Rest ein Hof-Grundstück",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für diesen Auftrag gelesen) (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: Reihen an beiden Seiten; 12 m als Mindesttiefe hinter einem Wendekreis (Halsteilung)",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke reichen bis zur Querseite (Eckgrundstück); P5 misst beim Eckgrundstück die kürzere Front",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; Befunde sind Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: die Docs, Code und Bilder des Repositorys, Stand nach Commit der Übergabe Fassung 22.",
+    "f2": "Annahme: keine Zugangsdaten oder E-Mail in den Docs – geprüft mit grep (0 Treffer).",
+    "f3": "Ursache statt Stelle: hier wird nichts behoben, nur verpackt; der Fehler beim ersten Lauf (System „doku“ unbekannt, Abnahme brach ab) ist an der Ursache behoben (System generator).",
+    "f4": "Prüfung: unzip -l (219 Dateien), Abnahme ohne Fehler.",
+    "f5": "Kein Bild; die ZIP enthält die Probebilder.",
+    "f6": "Kleinster Schritt: nur Paket und Paket-Doc; kein Code geändert."
+   }
   }
  ]
 }
