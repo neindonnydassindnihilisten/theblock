@@ -10,6 +10,9 @@
 #       zweiter Prüfer 15.11.). Bereich mit ± 1,5 m (halbes Feld), weil die Grundstücke aus 3-m-Feldern bestehen: gemessen werden nur Vielfache von 3 m.
 #   F5  Grundstücke nur auf Bauland (kein Feld auf Straße, Gehweg, Grün, Wasser, Damm)
 #   F6  jede Sonderfläche ist genau ein Grundstück mit ihrem Namen, ganz in ihrem Grundstück aus dem Netz
+#   F6c keine Sonderfläche reicht mehr als 4,5 m über ihre Grundfläche hinaus (ein halbes Feld über die 3 m der Regel; unabhängig von netz.sonder_maske)
+#   F6b keine Zunge zwischen Sonderfläche und Straße (Auftrag 16.11., 01:56): kein Grundstück mit 3 und mehr Feldern, die auf der einen Seite an die
+#       Sonderfläche und auf der gegenüberliegenden an Fahrbahn, Gehweg oder Platz grenzen (Rathaus, Nr. 299: 8 Felder)
 #   F7  keine Viertelgrenze durch Bauland: kein Baulandfeld grenzt an Bauland eines anderen Viertels; keine Überlappung der Viertel
 #   F8  Fläche je Grundstück nicht unter der Mindestfläche der Nutzung (min × 8 m²); keine Streifen (gemessene Breite unter 0,6 × min oder Tiefe über 6 × Breite)
 #   F9  gespeicherte Breite (front) weicht höchstens 3 m von der gemessenen ab (bei mindestens 97 % je Nutzung)
@@ -171,13 +174,23 @@ else:
     melde(not f4, 'F4 Breite an der Straße im Bereich (je Nutzung ≥ 90 %%)%s' % ((' – zu wenig: ' + ', '.join(f4)) if f4 else ''))
     falsch = int(((G > 0) & ~B).sum())
     melde(falsch == 0, 'F5 Grundstücksfelder nicht auf Bauland: %d' % falsch)
-    f6 = []
+    f6 = []; f6c = []
     for sf in K.get('sonderflaechen', []):
-        gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1) & B
+        gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1) & B      # Rechteck der Grundfläche, nicht die Maske des Generators (zweiter Prüfer 02:30)
         gi = np.unique(G[r]); gi = gi[gi > 0]
         if len(gi) != 1 or GS[int(gi[0])].get('sonder') != sf['n']: f6.append('%s: %d Grundstücke' % (sf['n'], len(gi))); continue
-        if int(((G == gi[0]) & ~r).sum()) > 0: f6.append('%s: Grundstück reicht über die Fläche hinaus' % sf['n'])
+        ab = np.maximum.reduce([gx0 - X, X - gx1, gy0 - Y, Y - gy1]); weit = int(((G == gi[0]) & (ab > 4.5)).sum())
+        if weit: f6c.append('%s: %d Felder' % (sf['n'], weit))
     melde(not f6 and K.get('sonderflaechen'), 'F6 Sonderflächen je genau ein Grundstück: %d von %d%s' % (len(K.get('sonderflaechen', [])) - len(f6), len(K.get('sonderflaechen', [])), (' – ' + '; '.join(f6)) if f6 else ''))
+    melde(not f6c, 'F6c Sonderflächen höchstens 4,5 m über ihre Grundfläche hinaus%s' % ((': ' + '; '.join(f6c)) if f6c else ': ja'))
+    # F6b Zungen: Felder eines gewöhnlichen Grundstücks zwischen Sonderfläche (eine Seite) und Straße oder Platz (gegenüber)
+    _SF = np.isin(G, [g['id'] for g in K['grundstuecke'] if g.get('sonder')]); _ST = np.isin(T, (1, 2))
+    for pl in K.get('plaetze', []): _ST |= Path(pl['p']).contains_points(P).reshape(N, N)
+    def _sh(A, dx, dy):
+        Z_ = np.zeros_like(A); Z_[max(dy, 0):N + min(dy, 0), max(dx, 0):N + min(dx, 0)] = A[max(-dy, 0):N + min(-dy, 0), max(-dx, 0):N + min(-dx, 0)]; return Z_
+    _zw = ((_sh(_SF, 1, 0) & _sh(_ST, -1, 0)) | (_sh(_SF, -1, 0) & _sh(_ST, 1, 0)) | (_sh(_SF, 0, 1) & _sh(_ST, 0, -1)) | (_sh(_SF, 0, -1) & _sh(_ST, 0, 1))) & (G > 0) & ~_SF
+    _ids, _cnt = np.unique(G[_zw], return_counts=True); f6b = ['Nr. %d (%d Felder)' % (i_, c_) for i_, c_ in zip(_ids, _cnt) if c_ >= 3]
+    melde(not f6b, 'F6b Zungen zwischen Sonderfläche und Straße: %d%s' % (len(f6b), (' – ' + ', '.join(f6b[:8])) if f6b else ''))
     melde(not f8, 'F8 Grundstücke unter der Mindestfläche oder Streifen%s' % ((' – ' + '; '.join(f8)) if f8 else ': 0'))
     gl = K.get('grundstuecksgrenzen', []); n_ = 0; fb = 0; gw = 0; durch = 0; platz_n = 0
     # sichtbares Straßenband unabhängig vom Generator nachgerechnet: Abstand zur Mittellinie unter halber Fahrbahn (Fahrbahn) bzw. + Gehweg (Gehweg)

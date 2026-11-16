@@ -13598,6 +13598,119 @@
     "f5": "Spieldatei an den Projektinhaber zum Nachsehen.",
     "f6": "Kleinster Schritt: Spieldatei ansehen. Nicht angefasst: Teilung, Linien, Straßen, Lageplan – nur die zwei Stellen in flaechen.py und welt3.py."
    }
+  },
+  {
+   "id": "2026-11-16-0156",
+   "zeit": "2026-11-16 01:57",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Einverstanden. Mach es ruhig richtig, auch mit messen usw.",
+   "bezug": "Okay zum Vorschlag 01:53: (1) Regel 4b in flaechen.py zurücknehmen (rote Arme am Rathaus); (2) Reststreifen Nr. 299 an der Ursache beheben (Grundfläche der Sonderfläche nicht auf dem Raster), so dass Felder und Linien zusammenpassen – richtig, mit Messung vorher/nachher.",
+   "okay": {
+    "wortlaut": "Einverstanden. Mach es ruhig richtig, auch mit messen usw.",
+    "zeit": "01:56",
+    "fuer": "flaechen.py (4b zurück), Grundfläche der Sonderflächen (netz.py/gen.py), Karte und Spieldatei"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "4b zurückgenommen; Grundstücke 306 und 309 wieder wie vor 01:24",
+     "status": "erfüllt",
+     "beleg": "4b entfernt; F6c 0 (am Stand 01:24: 26); westlich des Rathauses wieder Grundstücke an der Straße (Nebenstraße 81), Block neu geteilt, daher andere Breiten als 306/309",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "! grep -q \"4b. Reststreifen\" tools/karte3/flaechen.py && echo \"Regel 4b nicht mehr im Code\""
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_bau.py",
+       "code_egal": true,
+       "erwartet": [
+        "ok\\s+F6c",
+        "ok\\s+F6 "
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ursache des Reststreifens am Rathaus an den Daten bestimmt; behoben an der Grundfläche; Reststreifen an Sonderflächen 3 → 0 (nur echte Reste, keine Grundstücke mit Straßenfront), keine Linie über einer Sonderfläche",
+     "status": "teilweise",
+     "fehlt": "Nichts an der Ursache; offen ist nur die Nebenwirkung: Hof-Grundstück nördlich des Rathauses (945 m², Straße zu Straße), vom zweiten Prüfer als „gibt es in echt nicht“ gewertet – Frage an den Projektinhaber (befunde-1116-0156.md).",
+     "beleg": "netz.sonder_maske; F6b 0 (vorher Nr. 299), Linien über Sonderflächen 0, F6 8/8"
+    },
+    {
+     "nr": 3,
+     "text": "Messung vorher/nachher: roter Überlauf, Reststreifen, Linien über Sonderflächen, Bauprüfung; die 13 abgenommenen Stellen unverändert; Ladetest; Bild der Stelle",
+     "status": "erfüllt",
+     "beleg": "befunde-1116-0156.md: Tabelle vorher/01:24/jetzt; 13 Probestellen gleich; Ladetest ok; Bilder; zweiter Prüfer 02:30",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/befunde-1116-0156.md",
+       "enthaelt": [
+        "Messung vorher / nachher",
+        "13 Probestellen",
+        "Ladetest bestanden",
+        "Zweiter Prüfer"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_bau.py",
+       "code_egal": true,
+       "erwartet": [
+        "ok\\s+F6b"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Sprungpunkt „Test: Meldung 01:50 – Rathaus bis an die Fußgängerzone (behoben)“"
+      }
+     ]
+    }
+   ],
+   "auch_geaendert": "welt3.py (Rot nur in den Feldern der Sonderfläche), pruef_bau.py (F6 unabhängig, F6b, F6c), pruef_netz.py (gleiche Maske), gen.py (Fläche, Sprungpunkt) – Teil von „richtig … mit messen“",
+   "status": "teilweise",
+   "fehlt": "Nichts an der Ursache; offen ist nur die Nebenwirkung: Hof-Grundstück nördlich des Rathauses (945 m², Straße zu Straße), vom zweiten Prüfer als „gibt es in echt nicht“ gewertet – Frage an den Projektinhaber (befunde-1116-0156.md).",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Felder um das Rathaus (karte.json vor 01:24 und 01:24), Grundfläche und Ring der acht Sonderflächen, Lage der Fußgängerzone; Bauprüfung, Probe der 13 Stellen, Rot je Sonderfläche (fremdfarbe.py, rot_je_sf.py).",
+    "f2": "Ursache an den Feldern nachgewiesen: Spalte x 1158–1161 (Mitte 1159,5) lag weder im Rechteck des Rathauses (bis 1159,2) noch im Gehweg (Kante 1160,5 bei y 1614) – Bauland des Nachbarblocks, daher Nr. 299.",
+    "f3": "Unbemerkt falsch sein kann: die neue Maske nimmt fremde Felder (Ecken, getrennte Stücke) – gemessen mit F6c und M4; Rot vor der Grundfläche – gemessen je Sonderfläche; die Teilung anderswo ändert sich – 13 Probestellen und Bauprüfung im Vergleich.",
+    "f4": "Ausgangswerte vorher gemessen (Zungen 1, F6c 0 bzw. 26 am Stand 01:24, Linien 0/1, Probe, Bauprüfung 9 Befunde); Selbsttest der neuen Prüfungen an beiden Fehlerständen.",
+    "f5": "Lieferung: Spieldatei an den Projektinhaber, Befund-Doc mit Messung, Frage zum Hof-Grundstück nördlich des Rathauses.",
+    "f6": "Kleinster Schritt: Sprungpunkt „Test: Meldung 01:50 – Rathaus bis an die Fußgängerzone (behoben)“ ansehen. Nicht angefasst: die Teilung Fassung 4 selbst (geometrie.py), Straßen, Lageplan, andere Sonderflächen außer über die gemeinsame Regel; die Nebenwirkung im Block nördlich des Rathauses (Hof-Grundstück) bleibt als Frage, nicht als Flicken."
+   }
   }
  ]
 }

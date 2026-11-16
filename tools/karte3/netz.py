@@ -158,6 +158,23 @@ def sonder_seiten(sf, strassen, plaetze):
     return out, (x0 + ins['West'], y0 + ins['Nord'], x1 - ins['Ost'], y1 - ins['Süd'])
 
 
+def sonder_maske(sf, X, Y, B):
+    # Vorbild: SB11 (Sonderfläche ist ein Block für sich; ihr Grundstück reicht wie jedes andere bis an den Gehweg oder den Platz)
+    """Felder einer Sonderfläche: das Grundstück (sf['grund']) und dazu an jeder Seite an einer bestehenden Straße das Bauland zwischen Grundstück und Ring
+    (Mitte der Straße), dessen Feldmitte höchstens 3 m vor der Grundfläche liegt (auch seitlich) und das an der Fläche hängt. Das Grundstück ist ein Rechteck, eine schräge Straße läuft daneben – der Keil dazwischen ist schmaler als ein Feld und wurde sonst zu
+    einem Streifen des Nachbarblocks (Rathaus, Nr. 299; Auftrag 16.11., 01:56). B: Bauland. Gemeinsam für Generator, Flächenplan und Prüfer (F43)."""
+    gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1)
+    rx0, ry0, rx1, ry1 = sf.get('ring', sf['grund']); im_ring = (X >= rx0) & (X <= rx1) & (Y >= ry0) & (Y <= ry1)
+    art = {s_[0]: s_[1] for s_ in sf.get('seiten', [])}
+    r = r & B; dazu = np.zeros_like(r); d = 3.0                        # Feldmitte höchstens 3 m über die Grundfläche hinaus (das Feld also bis 4,5 m)
+    quer_x = (X >= gx0 - d) & (X <= gx1 + d); quer_y = (Y >= gy0 - d) & (Y <= gy1 + d)      # auch seitlich nur bis 3 m: an Ecken kein Griff bis an die Ringecke (zweiter Prüfer 02:30)
+    for nm, streifen in (('Nord', (Y < gy0) & (Y >= gy0 - d) & quer_x), ('Ost', (X > gx1) & (X <= gx1 + d) & quer_y), ('Süd', (Y > gy1) & (Y <= gy1 + d) & quer_x), ('West', (X < gx0) & (X >= gx0 - d) & quer_y)):
+        if art.get(nm) == 'bestehend': dazu |= streifen & im_ring & B      # nur an bestehender Straße: bei „neu“ liegt die Straße genau an der Grundfläche, am Platz ist Ring = Grundfläche
+    lab, n = ndi.label(dazu)
+    if n: an = np.unique(lab[ndi.binary_dilation(r) & dazu]); r = r | np.isin(lab, an[an > 0])      # nur Felder, die an der Sonderfläche hängen
+    return r
+
+
 def sonder_linien(seiten):
     # Vorbild: SB11
     """Zusammenhängende neue Seiten (im Uhrzeigersinn) als je eine Linie; alle vier neu: geschlossener Ring, der in der Mitte der Nordseite beginnt (Ecken bekommen Bögen)."""

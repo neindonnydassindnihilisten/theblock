@@ -17,6 +17,7 @@ from scipy import ndimage as ndi
 from matplotlib.path import Path
 import teilung
 import geometrie as GEO
+import netz as NETZ
 
 # code, Name, Teilung, Breite an der Straße min / Ziel / max (m), Farbe (Karte und Boden), Vorbild
 NUTZUNGEN = [
@@ -89,7 +90,7 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     # 1. Sonderflächen: je ein Grundstück
     SMASK = np.zeros(T.shape, bool)
     for sf in sonder:
-        gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1) & BAU
+        r = NETZ.sonder_maske(sf, X, Y, BAU)                         # Grundstück bis an Gehweg und Platz (Auftrag 16.11., 01:56)
         SMASK |= r; neues(39, sf['viertel'], r, sonder=sf['n'], strasse='', front=0.0)
     # 2. Blöcke je Viertel
     info = dict(bloecke=0)
@@ -218,16 +219,6 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             while z in ziel_von: z = ziel_von[z]
             abb[a_] = z
         G[:] = abb[G]
-    # 4b. Reststreifen an Sonderflächen (Auftrag 16.11., 01:24): Ein Grundstück, das neben einer Sonderfläche nur ein Feld breit ist (deren Grundfläche
-    #     liegt nicht auf dem 3-m-Raster; Rathaus: Nr. 299, 180 m²), gehört zur Sonderfläche – sonst bleibt ein heller Streifen am Rand.
-    SFm = np.isin(G, [g['id'] for g in GS if g.get('sonder')])
-    for g in GS:
-        if g.get('sonder') or g.get('weg'): continue
-        m_ = G == g['id']
-        if not m_.any() or ndi.distance_transform_cdt(np.pad(m_, 1)).max() > 1: continue
-        nb = G[ndi.binary_dilation(m_) & ~m_ & SFm]
-        if len(nb): G[m_] = int(np.bincount(nb).argmax()); g['weg'] = True
-    GS = [g for g in GS if not g.get('weg')]
     # 5. Kennzahlen je Grundstück
     ids = np.array([g['id'] for g in GS]); cnt = ndi.sum(np.ones(T.shape), G, ids); cx = ndi.mean(X, G, ids); cy = ndi.mean(Y, G, ids)
     leer = []

@@ -111,7 +111,7 @@ T[_gross[_lab]] = 3; NETZ_INFO['schmal_gruen'] = int(_gross.sum())
 # Sprungpunkt am Rand des Grundstücks, mit Blick hinein. Großblöcke ohne Ausweisung meldet der Prüfer (K5b) – keine Vorschläge mehr aus Resten des Teilens (F42).
 SONDER = []
 for _sf in NETZ_INFO.pop('sonder'):
-    _gx0, _gy0, _gx1, _gy1 = _sf['grund']; _r = (X >= _gx0) & (X <= _gx1) & (Y >= _gy0) & (Y <= _gy1); _b = _r & (T == 8)
+    _gx0, _gy0, _gx1, _gy1 = _sf['grund']; _r = (X >= _gx0) & (X <= _gx1) & (Y >= _gy0) & (Y <= _gy1); _b = NETZ.sonder_maske(_sf, X, Y, T == 8)      # Fläche wie im Flächenplan (Auftrag 16.11., 01:56)
     _cx, _cy = (_gx0 + _gx1) / 2, (_gy0 + _gy1) / 2; _jj, _ii = np.nonzero(_b)
     _q = int(np.argmin((_ii * M + M / 2 - _cx) ** 2 + (_jj * M + M / 2 - _cy) ** 2))
     SONDER.append(dict(_sf, nutzung=_sf['n'], x=round(_cx, 1), y=round(_cy, 1), ha=round(float(_b.sum()) * M * M / 1e4, 2), bauland=round(float((ndi.binary_erosion(_r) & (T == 8)).sum()) / max(int(ndi.binary_erosion(_r).sum()), 1), 3),      # wie K5c: ohne die Randreihe auf der Gehwegkante
@@ -385,6 +385,8 @@ _n = 'Test: Meldung 23:40 Bild 6 – Markt auf dem Raster'; TEST.append((_n, 115
 SOLL[_n] = ('Markt liegt jetzt auf dem 3-m-Raster (1119–1179 × 1659–1740 m, 60 × 81 m); die Grundstückslinien enden an der Kante des Pflasters.', 'Marktstände, Brunnen (Lieferung C)')
 _n = 'Test: Meldung 23:40 – Rathaus und Block daneben (behoben)'; TEST.append((_n, 1112.0, 1622.0, 0, -1, 0)); NEU.add(_n)
 SOLL[_n] = ('Gemeldete Stelle: neben dem Rathaus liegen Grundstücke an der Straße statt eines langen Hof-Streifens; die Linien um das Rathaus liegen gerade auf dem Rand der roten Fläche, keine Doppellinie.', 'Häuser (Lieferung B)')
+_n = 'Test: Meldung 01:50 – Rathaus bis an die Fußgängerzone (behoben)'; TEST.append((_n, 1150.0, 1625.0, 0, -1, 0)); NEU.add(_n)
+SOLL[_n] = ('Das Rathaus reicht an der Ostseite bis an den Gehweg der Fußgängerzone: kein heller Streifen, keine roten Arme, kein Absatz. Ursache war die rechteckige Grundfläche neben der schrägen Straße (netz.sonder_maske, Auftrag 16.11., 01:56).', 'Häuser (Lieferung B)')
 for _k, _st in enumerate(FL_INFO['geometrie']['stellen'][:12]):
     _was = ', '.join(t for t, c in (('%d Streifen' % _st['streifen'], _st['streifen']), ('Überlappung %.0f m²' % _st['doppelt'], _st['doppelt'] > .005 * _st['flaeche']),
                                        ('Lücke %.0f m²' % _st['luecke'], _st['luecke'] > .005 * _st['flaeche']), ('%d ohne Straße' % _st['ohne_strasse'], _st['ohne_strasse']),

@@ -1506,3 +1506,6 @@ Wortlaut: „Wir bleiben bei A, bessern noch die kleinigkeiten aus und machen we
 
 ## 16.11.2026, 01:09 – Läden vor den Häusern; manche Läden mit eigener Bauform (Auftrag 2026-11-16-0109)
 Wortlaut: „Ja zum Vorschlag. Das ist auch sinnvoll, weil ich es cool fände wenn manche Läden einzigartige passende Architektur hätten, deshalb lieber diese zuerst generieren bevor man später gezwungen ist Läden in normale Gebäude zu platzieren.“ Reihenfolge: Läden (nur Lage) vor Lieferung B; Läden mit eigener Bauform werden zuerst platziert. Bauzettel `bauzettel-laeden-karte3.md` zum Okay.
+
+## 16.11.2026, 01:56 – Sonderflächen reichen bis an den Gehweg (Auftrag 2026-11-16-0156)
+Wortlaut: „Einverstanden. Mach es ruhig richtig, auch mit messen usw.“ Regel 4b (Grundstücke ein Feld breit gehen in der Sonderfläche auf) ist zurückgenommen. Neu: Eine Sonderfläche reicht an jeder Seite an einer bestehenden Straße bis an den Gehweg – das Bauland zwischen ihrer rechteckigen Grundfläche und der Straße gehört ihr, höchstens 3 m (Feldmitte), auch seitlich, nur wenn es an der Fläche hängt (`netz.sonder_maske`, eine Regel für Generator, Flächenplan, Boden und Netzprüfung; Vorbild SB11). Im Boden zeigen Sonderflächen ihre Farbe wie jedes Grundstück bis an die Gehwegkante, aber nie vor ihrer Grundfläche. Offen: Hof-Grundstück nördlich des Rathauses (Frage, `befunde-1116-0156.md`).

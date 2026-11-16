@@ -287,7 +287,7 @@ cx = (np.arange(N) + .5) * M; X, Y = np.meshgrid(cx, cx); PTS = np.c_[X.ravel(),
 rest = 0; k5 = []; gross = []
 SONDER = K.get('sonderflaechen', []); SMASKE = np.zeros((N, N), bool)          # Sonderflächen sind keine gewöhnlichen Blöcke: aus K5/K5b heraus, eigene Prüfung K5c
 SONDER = [sf for sf in SONDER if 'grund' in sf]      # alte Karten: Vorschläge ohne Grundstück zählen nicht
-for sf in SONDER: gx0, gy0, gx1, gy1 = sf['grund']; SMASKE |= (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1)
+for sf in SONDER: SMASKE |= _NETZ.sonder_maske(sf, X, Y, np.ones((N, N), bool))      # Grundstück bis an Gehweg und Platz (Auftrag 16.11., 01:56)
 for vn, (lo, hi) in ZIEL.items():
     vm = VP[vn].contains_points(PTS).reshape(N, N)
     for o in next(v for v in LG['viertel'] if v['n'] == vn).get('ohne', []): vm &= ~VP[o].contains_points(PTS).reshape(N, N)
@@ -311,7 +311,7 @@ melde(not gross, 'K5b Großblöcke über 2 × Obergrenze außerhalb der Sonderfl
 k5c = []; LS = [sf['n'] for sf in LG.get('sonderflaechen', [])]
 if sorted(LS) != sorted(sf['n'] for sf in SONDER): k5c.append('Lage %s, Karte %s' % (LS, [sf['n'] for sf in SONDER]))
 for sf in SONDER:
-    gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1); b = r & (T == 8)
+    gx0, gy0, gx1, gy1 = sf['grund']; r = (X >= gx0) & (X <= gx1) & (Y >= gy0) & (Y <= gy1); b = _NETZ.sonder_maske(sf, X, Y, T == 8)
     _, nb = ndi.label(b)
     ecke = np.zeros_like(r)
     for ex, ey in ((gx0, gy0), (gx1, gy0), (gx0, gy1), (gx1, gy1)): ecke |= np.hypot(X - ex, Y - ey) < 20      # Ecken: dort nehmen die Bögen der Ringstraße gewollt ein paar Felder
