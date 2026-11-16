@@ -13368,6 +13368,98 @@
     "f5": "Sprungpunkt „Test: Meldung 23:40 Bild 6 – Markt auf dem Raster“.",
     "f6": "Nur Markt und drei Straßenanfänge; zu den Läden nichts gebaut, nur geantwortet."
    }
+  },
+  {
+   "id": "2026-11-16-0109",
+   "zeit": "2026-11-16 01:10",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": false,
+   "wortlaut": "Ja zum Vorschlag. Das ist auch sinnvoll, weil ich es cool fände wenn manche Läden einzigartige passende Architektur hätten, deshalb lieber diese zuerst generieren bevor man später gezwungen ist Läden in normale Gebäude zu platzieren.",
+   "bezug": "Okay zum Vorschlag 00:45: kurzer Bauzettel „Läden und Betriebe für Karte 3“ (Zuordnung alte → neue Viertel, Regel welches Grundstück einen Laden bekommt, Vorbild für die Dichte, nur als Lage, ohne Bilder) vor Lieferung B. Neu: manche Läden mit eigener, passender Architektur – diese zuerst platzieren. Dieser Auftrag: nur der Bauzettel zum Okay, nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bestand gesichtet: Ladenliste, Viertel-Listen (Karte 2), Viertel von Karte 3, Grundstücke an Haupt- und Sammelstraßen und Ecken (gezählt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-laeden-karte3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Vorbilder recherchiert: Dichte der Läden im Erdgeschoss; eigene Bauformen für Läden um 1996 in Ostdeutschland",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-laeden-karte3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel mit Quellen, Annahmen, Prüfungen und Fragen zu Design und Namen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-laeden-karte3.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Grundstücke von Stand A je Viertel und Straßenklasse (gezählt); Viertel und Orte aus lage.py; Ladenliste und viertel.md (Karte 2).",
+    "f2": "Geprüft: Ladenplätze der Ladenliste beziehen sich auf Viertel von Karte 2; Karte 3 hat keine Einwohnerzahl (bevoelkerung.md nur Berliner Vergleichszahlen).",
+    "f3": "Grund des Bauzettels: Läden vor den Häusern festlegen, sonst Umbau der Häuser in Lieferung C; Wunsch nach eigenen Bauformen.",
+    "f4": "Prüfungen im Bauzettel (Abschnitt Messen) vor dem Bau, mit Gegenprobe.",
+    "f5": "Planbild und Nahbilder als Probe nach dem Okay; zweiter Prüfer vor dem Zeigen.",
+    "f6": "Nur der Bauzettel; nichts gebaut."
+   }
   }
  ]
 }

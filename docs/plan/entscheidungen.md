@@ -1503,3 +1503,6 @@ Wortlaut: „… diese zwei Stellen sind eigentlich die einzigen Stellen die mir
 
 ## 16.11.2026, 00:06 – Stand A bleibt; Kleinigkeiten behoben (Auftrag 2026-11-16-0006)
 Wortlaut: „Wir bleiben bei A, bessern noch die kleinigkeiten aus und machen weiter.“ Stand B (Gasse, Mindesttiefe) verworfen. Behoben: Hof-Streifen neben dem Rathaus (eine Straßenseite tritt nur dort an, wo sie liegt), schräge Linien und Doppellinie am Rathaus, Kleinstlinien. Offen mit Vorschlag: Markt auf das Raster, Rand der Baufläche zum Grün, Brücke am Stadthafen. Einzelheiten: `befunde-1116-0006.md`.
+
+## 16.11.2026, 01:09 – Läden vor den Häusern; manche Läden mit eigener Bauform (Auftrag 2026-11-16-0109)
+Wortlaut: „Ja zum Vorschlag. Das ist auch sinnvoll, weil ich es cool fände wenn manche Läden einzigartige passende Architektur hätten, deshalb lieber diese zuerst generieren bevor man später gezwungen ist Läden in normale Gebäude zu platzieren.“ Reihenfolge: Läden (nur Lage) vor Lieferung B; Läden mit eigener Bauform werden zuerst platziert. Bauzettel `bauzettel-laeden-karte3.md` zum Okay.
