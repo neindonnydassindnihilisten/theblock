@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 22, 16.11.2026, 21:19)
+# THE BLOCK – Übergabe (Fassung 23, 16.11.2026, 22:37)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F53), `docs/plan/entscheidungen.md`.
 
@@ -11,6 +11,7 @@
   - Der Projektinhaber hat ein Übergabe-Paket als ZIP (15.11., 14:12): Docs, Vorbilder, Spieldatei und Links, beschrieben in `docs/plan/uebergabe-zip.md`. Die ZIP selbst liegt nicht im Repository.
 - **Erste Befehle im Projektordner:**
   1. `git checkout claude/karte3`
+  1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
@@ -25,16 +26,18 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43).
 
-## Nächster Schritt (Fassung 22, 16.11. abends): Karte 3 als Geometrie, Lieferung L2 (Teilung)
-**Wo wir stehen:** Bauzettel `docs/plan/bauzettel-karte3-geometrie.md` (Fassung 2, Okay 18:47; Abschnitte L0, L1, L2). Richtung nur noch Linien → Vielecke → Formen und Felder.
-- **L0** (Prüfungen `tools/karte3/pruef_geo.py`, Ausgangswerte) und **L1** (Straßenraum, Blöcke, Nutzung: `geo_raum.py`, `geo_bloecke.py` → `art/karte3/geo/stand-l1.json`) sind **abgenommen** (20:13, „1. Passt.“).
-- **L2 Teilung** (`tools/karte3/geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/`): erste Probe an sechs Stellen gebaut; zweiter Prüfer: **nicht baureif** (Befunde im Bauzettel, Abschnitt L2).
-- **Generator, `art/karte3/karte.json` und `dist/der-block-karte3.html` sind noch Stand A** (alte Teilung). Rückweg gesichert.
+## Nächster Schritt (Fassung 23, 16.11. abends): Karte 3 als Geometrie, Lieferung L2 (Teilung)
+**Wo wir stehen:** Bauzettel `docs/plan/bauzettel-karte3-geometrie.md` (Fassung 2, Okay 18:47; Abschnitte L0, L1, L2, „L2 – zweite Probe nach SB16“). Richtung nur noch Linien → Vielecke → Formen und Felder.
+- **L0** (Prüfungen `tools/karte3/pruef_geo.py`) und **L1** (Straßenraum, Blöcke, Nutzung → `art/karte3/geo/stand-l1.json`) sind **abgenommen** (20:13).
+- **SB16 „Ordnung vor Dichte“ beschlossen** (21:58, „Lets go“), mit (c) bis 2 × max.
+- **L2 Teilung, zweite Probe** (`tools/karte3/geo_teilung.py` Fassung 2, neu gebaut nach SB16 → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2b/`, Messung `art/karte3/geo/pruefung-l2b-probe.json`): besser als Stand A bei P3 (1 statt 45), P4 (18 statt 74), P5 (33 statt 150 Breiten, 10 statt 30 Tiefen), P7 (86 statt 74 %); schlechter bei P10 (29 statt 23 kurze Kanten) und P12 (46 statt 20 Grundstücke mit mehr als 5 Ecken). Zweiter Prüfer: **nicht baureif** (17 Befunde im Bauzettel).
+- Prüfer ergänzt: P3 ab min, P4 an Plätzen, P5 nach SB16, neu P12, `--nur`, Gegenprobe mit sieben Fällen.
+- **Generator, `art/karte3/karte.json` und `dist/der-block-karte3.html` sind noch Stand A.** Rückweg gesichert.
 
 **Als Nächstes:**
-1. **Okay zu SB16 „Ordnung vor Dichte“** abwarten (`stadtbau-regeln.md`, letzter Abschnitt; Wunsch des Projektinhabers 21:14: lieber weniger Häuser mit Innenhof als unlogischer Stadtbau).
-2. Dann L2 neu als Probe mit den Entscheidungen von 21:14: **35 m im Blockrand immer** (keine Ausnahme bei kleinem Rest), **Sprung der Rückgrenze nach Hamburg (rund 10 m)**, SB16. Die Prüferbefunde der ersten Probe an der Ursache beheben (Ursachen: Kopfzonen an zwei Querseiten Z. 278, Reihe an jeder Seite ab 24 m Z. 300, `runde(None)` Z. 320, gemittelte Schnittrichtung, Zipfel um die Ecke, Höfe aus zwei Stücken ohne Gang). Prüfer-Lücken schließen: Gegenprobe für P3 und P5, P3 ab min, P4 auch an Plätzen.
-3. Zweiter Prüfer vor dem Zeigen, Okay, dann die ganze Stadt (L2), danach **L3** (Boden als Formen und Felder aus den Vielecken, neue Hauptspieldatei, Sprungpunkte „Test: Geometrie – …“).
+1. **Antworten des Projektinhabers** auf die Fragen der Antwort von 22:37: (a) normal große Blöcke im Blockrand immer zwei Reihen mit gerader Rückgrenze je Reihe, Gegenseite rund 10 m weniger; Ring und „ein Grundstück“ nur bei zu kleinen oder schiefen Blöcken mit festem Maß; (b) Blöcke tiefer als 70 m: Hof-Grundstück behalten oder Blocktiefe im Netz prüfen.
+2. Prüfer zuerst nachbessern (Befunde 15, 16): P5-Tiefe ab der Front, Gegenprobe nur über die Grenzwerte und mit Fällen „eck“, „zus“, „hof“.
+3. Dann neue Probe (Altstadt mindestens 18 m nach SB5-Zusatz a; Eckgrundstück höchstens bis zur Tiefe beider Reihen, 35 m), zweiter Prüfer, Okay, Stadt; danach **L3**.
 
 **Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
 
@@ -56,7 +59,7 @@
 ## Fehler, die im nächsten Chat drohen (alt und neu)
 | Fehler | Was passiert ist | Wie vermeiden |
 |---|---|---|
-| F53 (neu) | Prüfer meldete „0“, sah aber den Rand nicht (GeometryCollection → Abstand nan) | „0“ erst glauben, wenn die Gegenprobe am selben Stand anschlägt; Eingabeart prüfen |
+| F53 | Prüfer meldete „0“, sah aber den Rand nicht (GeometryCollection → Abstand nan) | „0“ erst glauben, wenn die Gegenprobe am selben Stand anschlägt; Eingabeart prüfen |
 | F50 | offene Flächen mit neuen Linien „zugemacht“ ohne die Ursache; Kreuz- und Doppellinien nicht gemessen | Ursache bis zum Code verfolgen; messen, was die Behebung kaputt machen kann; nach drei Flicken neu bauen |
 | F49 | Teilprüfungen (Enden, Feldkanten) statt „jede Fläche geschlossen“; Farbe unter Straßen nie gemessen | das Gemeinte als Ganzes messen, was der Spieler sieht |
 | F48 | Startbefehl erst nach dem Bau; Altstadt-Ecke 14 m ohne Quelle (bei „wie du es für richtig hältst“); F14 maß zur Feldmitte; Gegenprobe verglich nur eine Summe | Startbefehl gleich nach dem Eintrag; freie Entscheidungen brauchen ein Vorbild; Toleranzen an der Kante messen; Gegenproben an den Stellen |
@@ -97,6 +100,7 @@
 - **16.11., 19:04–19:41 (Auftrag 2026-11-16-1904, „1. Grünblock ist gut 2. Ja 3. Passt“):** Entscheidungen festgehalten: Mischblöcke → Grünblock, L-Blöcke beschlossen, Rückgrenze springend (SB5 geändert, `stadtbau-regeln.md` Fassung 10), Ecken eckig. **L1 gebaut** (nur Stand-Datei, Generator und Spieldatei unverändert): `geo_raum.py`, `geo_bloecke.py`, `geo_bild.py` → `art/karte3/geo/stand-l1.json`, Bilder `art/karte3/probe-geo-l1/`. P1 = 0, 297 Blöcke (heute 296), Flächen je Art fast gleich. Abweichungen (Nutzung abgelesen, Güterbahnhof bleibt Gewerbe, Keile unter 6 m → Straßenraum) im Bauzettel. Zweiter Prüfer zwei Runden, alles behoben. **Nächster Schritt: Okay zu L1, dann L2 (Teilung).** Offen: Dammbreite (3,61 statt 2,24 ha), Kaistraße und Wallring übereinander bei 745/1985.
 - **16.11., 20:17–20:58 (Auftrag 2026-11-16-2017, Wortlaut 20:13: „1. Passt. 2. Wie du meinst 3. So wie es passender wäre 4. …“):** L1 abgenommen. Böschung = Bahn (als Gras gezeichnet); Block am Güterbahnhof an der Sackgasse geteilt (`geo_bloecke.hals_teilung`, Hals unter 12 m; jetzt alle Blöcke 1 : 1 zu heute außer den Plätzen); Kaistraße/Wallring kein Fehler (mein Hinweis war ungeprüft). **L2 als Probe** (`geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/` mit Vorbild): besser als Stand A bei P3 (2 statt 33), P4 (33 statt 74), P6 (0 statt 3), P7 (78 statt 74 %), spitze Winkel (6 statt 11); schlechter bei Stufen unter 2 m (35 statt 23) und Tiefe über 35 m (46 statt 33). Prüferfehler **F53** gefunden und behoben (Loader: GeometryCollection → P4/P6/P10 sahen den Straßenrand nicht). Zweiter Prüfer: **nicht baureif**, Befunde im Bauzettel (Abschnitt L2). **Nächster Schritt:** Antworten auf die Fragen (35 m bei kleinem Rest, Sprunghöhe), dann die Befunde an der Ursache beheben, neue Probe, Prüfer, Okay, Stadt.
 - **16.11., 21:14 (Auftrag 2026-11-16-2114):** 35 m gilt im Blockrand immer; Sprung der Rückgrenze nach Hamburg (rund 10 m). Neue Regel **SB16 „Ordnung vor Dichte“** als Vorschlag (`stadtbau-regeln.md`, letzter Abschnitt): einfache Formen, an Problemstellen weniger und größere Grundstücke (Eck, Hof, Innenhof). Ursache der markierten Stelle nachgewiesen (Auftrag, Feld `ursache`). Nichts gebaut. **Nächster Schritt: Okay zu SB16, dann neue Probe L2.**
+- **16.11., 21:58 (Auftrag 2026-11-16-2158, „Lets go“):** SB16 beschlossen; Hinweis zum flachen Klon in der Übergabe. Prüfer ergänzt (P3, P4, P5, P12, Gegenprobe), Ausgangswerte an denselben Blöcken. **L2 neu gebaut nach SB16 als Probe** (Reihen mit gerader Rückgrenze, Eckgrundstück bis zur Tiefe beider Reihen, Hof mit Gang, zusammenlegen statt flicken, Wahl je Block). Zweiter Prüfer: nicht baureif. Nichts in Karte oder Spieldatei.
 - **16.11., 21:30 (Auftrag 2026-11-16-2130, „pack mir alles was ich brauche für die übergabe in eine zip bitte“):** Übergabe-Paket als ZIP (Inhalt in `docs/plan/uebergabe-zip.md`), ausdrücklicher Wunsch – Ausnahme zu CLAUDE.md 11.
 - **16.11., 18:47–18:53 (Auftrag 2026-11-16-1847, „okay“ zu Fassung 2):** **L0 erledigt:** momepy/geopandas installiert; `pruef_geo.py` (P1–P7, P9–P11, Gegenprobe ok, Bildstellen 1/3/4 schlagen an, Bild 3 oben rechts nicht); Vorbild `art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json` (7 Grundstücke); Ausgangswerte Stand A in `art/karte3/geo/ausgangswerte-stand-a.json` (u. a. P6 147 lose Enden, P10 157 kurze Kanten / 51 spitze Winkel, P7 73 %). Versatz bei P10 nur Info (Hamburg). **Nächster Schritt: L1** (Straßenraum, Blöcke, Nutzung); vorher Antworten auf Frage 3 (Mischblöcke), vor L2 Frage 4 (L-Blöcke); Fragen 1, 2, 5 gelten nach Vorschlag, solange nichts anderes kommt.
 - **16.11., 18:11–18:28 (Auftrag 2026-11-16-1811, „Einverstnaden“):** **Bauzettel `bauzettel-karte3-geometrie.md`, Fassung 2, zum Okay** (nicht gebaut). Richtung nur noch Linien → Vielecke → Formen und Felder. Straßenraum aus den Mittellinien, Außenkante eckig, Bogen nur an der Fahrbahn. Blöcke = Stadt − Straßenraum − Wasser − Damm. Grün- und Viertelregeln ziehen von den Feldern auf Vielecke um. Teilung nach Fassung 4 auf genauen Blöcken mit `split`. Prüfungen P1–P11 (neu P10: sichtbare Splitter, Versätze, Winkel; P11: Zuordnung alt/neu). Lieferungen L0–L3. Zweiter Prüfer fand in Fassung 1 elf Fehler, alle eingearbeitet. **Nächster Schritt: Okay und fünf Fragen** (Rückgrenze springend oder gerade, eckige Blockecken, Mischblöcke, L-Blöcke, Probestellen).

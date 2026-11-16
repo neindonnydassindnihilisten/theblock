@@ -15364,6 +15364,150 @@
     "f5": "Kein Bild; die ZIP enthält die Probebilder.",
     "f6": "Kleinster Schritt: nur Paket und Paket-Doc; kein Code geändert."
    }
+  },
+  {
+   "id": "2026-11-16-2158",
+   "zeit": "2026-11-16 21:58",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Lets go",
+   "okay": {
+    "wortlaut": "Lets go",
+    "zeit": "21:58",
+    "auf": "„Was du beitragen kannst: 1. Okay zu SB16 (oder Änderung, vor allem zu (c) doppelte Breite ohne Altstadt-Vorbild). 2. Okay, ob ich den Hinweis zum Nachholen des Verlaufs in die Übergabe aufnehme.“"
+   },
+   "fuer": "Gelesen als Okay zu beiden Punkten: SB16 beschlossen wie vorgeschlagen, mit (c); Hinweis „git fetch --depth=50“ in die Übergabe. Dann L2 neu als Probe an den sechs Stellen mit den Entscheidungen von 21:14 (35 m immer, Sprung rund 10 m nach Hamburg, SB16); Prüferbefunde der ersten Probe an der Ursache beheben; Prüfer-Lücken schließen (Gegenprobe P3, P5; P3 ab min; P4 an Plätzen); zweiter Prüfer vor dem Zeigen. Generator, Karte, Spieldatei unverändert; Stadt erst nach Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "SB16 als beschlossen eintragen (stadtbau-regeln.md, entscheidungen.md)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "| SB16 |",
+        "beschlossen 21:58"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "SB16 beschlossen; L2 neu als Probe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Hinweis Verlauf nachholen (flacher Klon) in die Übergabe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "git fetch --depth=50 origin claude/karte3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfer-Lücken schließen: Gegenprobe P3 und P5, P3 ab min, P4 an Plätzen, P12 (SB16); Ausgangswerte Stand A und erste Probe an denselben Blöcken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_geo.py --stand-a --nur art/karte3/geo/stand-l2-probe.json --gegenprobe",
+       "erwartet": [
+        "GEGENPROBE: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-l2b-stand-a.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-l2b-probe1.json"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "L2 neu als Probe: 35 m immer, Sprung rund 10 m, SB16; Befunde der ersten Probe an der Ursache behoben; Bilder mit Vorbild",
+     "status": "teilweise",
+     "fehlt": "Probe gebaut und gemessen (besser als Stand A bei P3, P4, P5, P7; schlechter bei P10 29 statt 23 und P12 46 statt 20), aber nicht baureif: zweiter Prüfer 17 Befunde (Ring und große Höfe in normalen Gründerzeitblöcken, Stufen 35/25/15 in der Reihe, Altstadt 15 m, große Eckgrundstücke, P5-Tiefe misst nicht ab der Front, Gegenprobe zählt Info-Werte). Entscheidungen des Projektinhabers nötig, dann neue Runde."
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer vor dem Zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "Zweiter Prüfer L2b"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen rechtwinklig zur eigenen Straße, Rückgrenze gerade. Keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke.",
+     "regel": "SB16 (a)–(c) jetzt beschlossen: einfache Formen; an Problemstellen zusammenlegen statt flicken (Eckgrundstück bis zur Tiefe beider Reihen, Hof mit Gang, wenige breite Grundstücke); zusammengelegt bis 2 × max. Dazu SB5: 35 m im Blockrand immer, Sprung rund 10 m (21:14)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: zwei Reihen je Block mit Hof dazwischen; 12 m als Mindesttiefe einer Reihe (Haustiefe), darunter keine eigene Reihe",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Seitengrenze rechtwinklig zum Straßenstück, an dem sie beginnt (keine gemittelte Richtung, Befund 7); Endgrundstücke sind Eckgrundstücke",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen; die frühere Anmerkung „Höfe zu klein“ war falsch.",
+     "regel": "Innenhof als eigenes Hof-Grundstück passt zum Kanalviertel/Gründerzeit (SB16 b); Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; jeder Befund ist ein Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Blöcke als Vielecke aus stand-l1.json (Nutzung je Block, Straßenraum, Plätze), Straßenlinien aus karte.json (Schnellstraße ohne Zugang), Breiten min/Ziel/max je Nutzung. Keine Felder. Probe = Blöcke im Umkreis 110 m um die sechs Stellen wie in der ersten Probe.",
+    "f2": "Annahmen: Blöcke enden genau am Straßenraum (L1 P1 = 0, geprüft); gegenüberliegende Seiten werden über Strahlen von der Front gefunden (an der Probe nachzumessen); 12 m Mindesttiefe einer Reihe aus A23 (Haus 12–16 m); Sprung 10 m nur im Blockrand 30–32 (Hamburg ist Gründerzeit), Siedlung 33 mit 35 m, aber ohne Sprung; Gewerbe/Hafen/Speicher ohne 35 m (F1 22:24).",
+    "f3": "Ursache statt Stelle: Die erste Probe flickte Folgen (Ausweichen 2,1 m, gemittelte Richtung, Zwickel-Regeln). Neu gebaut statt geflickt (Drei-Flicken-Grenze, SB16): Reihen mit gerader Rückgrenze, Ecken als ein Grundstück, Rest als ein Hof; Ursachen der Befunde (Z. 278 Kopfzonen, Z. 300 Reihen ab 24 m, Z. 320 runde(None), gemittelte Richtung) entfallen mit dem Code.",
+    "f4": "pruef_geo.py vorher erweitert: P3 ab min (Hof mit Gang ab 6 m), P4 auch an Plätzen, Gegenprobe P3/P5, P12 Ecken je Grundstück (SB16); Ausgangswerte am Stand A und an der ersten Probe mit dem erweiterten Prüfer, an denselben Blöcken.",
+    "f5": "Bilder art/karte3/probe-geo-l2b (Stand A | neu | Vorbild Hamburg/Reutershagen) an den sechs Stellen und am Dreieck Nordvorstadt. Spielansicht erst mit L3; der Projektinhaber sieht die Bilder nach dem zweiten Prüfer.",
+    "f6": "Kleinster Schritt: nur Probe-Stand stand-l2-probe.json und Prüfer; Generator, karte.json und Spieldatei unverändert; Stadt erst nach Okay zur Probe."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-geo-l2b/2-befund1.png",
+    "stellen": [
+     "Ostvorstadt",
+     "Befund 1",
+     "Altstadt-Gassen",
+     "Bahnhofsviertel",
+     "Wendekreis Nordvorstadt",
+     "Rathaus",
+     "Dreieck Nordvorstadt"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, rund 4 Minuten): nicht baureif. Fehler: (1) große Hof-Grundstücke mitten in Gründerzeitblöcken (11, bis 4 248 m²); (2) Gründerzeitreihen oft 20 m (Ring); (3) Altstadt 15 m aus der Stufe, Quelle 18–30 m; (4) Eckgrundstücke weit über 19 × 16 m (bis 68 m tief, 54 Ecken); (5) 1 ohne Front; (6) 46 mit mehr als 5 Ecken; (7) Ring statt zwei Reihen in normalen Blöcken, Wahl über die Fehlerzahl; (8) Stufen 10 m in der Reihe widersprechen SB16 a, Sprung kann sich umkehren; (9) 35 m nicht überall (Eck 68 m, Höfe ausgenommen); (10) Eckgrundstück erlaubt bis 52 m Front im Prüfer, 104 m in der Teilung; (11–14) eigene Zahlen ohne Quelle; (15) P5-Tiefe misst das umschließende Rechteck, nicht ab der Front; (16) Gegenprobe vergleicht auch Info-Werte, neue P5-Fälle nie verfälscht; (17) P3, P4, P5, P10, P12 nicht eingehalten. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
+   "probe_okay": "„Lets go“ (21:58) – Okay zur neuen Probe L2 nach SB16; Okay zum Ergebnis steht aus (Probe nicht baureif, Fragen gestellt)"
   }
  ]
 }

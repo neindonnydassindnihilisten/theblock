@@ -206,6 +206,52 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
   8. Eigene Zahlen ohne Quelle: Sprung 2,2 m (Hamburg zeigt eher 10 m), Ausweichen 2,1 m, Verlängerung 30 m, Vereinfachung 0,5 m.
   9. Prüfer: P5-Eckregel versteckte Fehler (nachgebessert), Gegenprobe fehlt für P3 und P5, P3 misst ab 0,5 × min statt min, P4 prüft nicht an Plätzen. Berechtigt: P10-Knickregel, P6 mit Blockrand, Loader (F53), P2 ab 1 cm.
 
+## L2 – zweite Probe nach SB16 (Auftrag 2026-11-16-2158, Okay „Lets go“ 21:58; Prüfer und Bau zwischen 22:05 und 22:34)
+- **Neu gebaut statt geflickt** (Drei-Flicken-Grenze; die erste Probe hatte Ausweichen 2,1 m, gemittelte Richtung, Zwickel-Regeln): `tools/karte3/geo_teilung.py` Fassung 2. Stand `art/karte3/geo/stand-l2-probe.json` (dieselben Blöcke wie die erste Probe); erste Probe im Verlauf (Commit 8ec33e3). Generator, Karte und Spieldatei unverändert.
+- **Regeln** (Einzelheiten im Kopf der Datei):
+  - Längsseiten (unter 45° zur längsten Seite, ab 24 m bzw. 2 × min) tragen Reihen; Querseiten ab 55 m im Blockrand eine Kopfreihe von 20 m (N4); kürzere Querseiten keine eigene Reihe – die Endgrundstücke reichen bis an sie (Eckgrundstück an zwei Straßen).
+  - Tiefe: Die längste Seite misst die Blocktiefe H mit Strahlen; gegenüber eine Reihe → H/2 + 5 m (Sprung rund 10 m, nur 30–32), höchstens 35 m und höchstens H − 12 m; im Blockrand nur in Stufen 35/25/15 m. Die Gegenseite füllt bis zu dieser Rückgrenze, höchstens 35 m; was dahinter bleibt, ist mindestens 12 m tief und wird **ein** Hof-Grundstück mit Gang 6 m.
+  - **Eckgrundstück (SB16 b):** Ecke, Fußpunkt auf der einen Front, Schnittpunkt der beiden Rückgrenzen, Fußpunkt auf der anderen Front; beide Seitengrenzen rechtwinklig zur eigenen Straße. Nur bei Eckwinkeln von 30–150°.
+  - Seitengrenzen rechtwinklig zum Straßenstück, an dem sie beginnen (keine gemittelte Richtung). Kreuzen sich zwei vor der Rückgrenze, entfällt eine. Springt die Rückgrenze, setzt die Gegenseite eine Grenze genau durch die Sprungecke.
+  - **Zusammenlegen statt flicken:** Stücke ohne Front, Keile, zu kleine Grundstücke gehen an den Nachbarn, mit dem die einfachste Form entsteht (wenigste Ecken, rechteckig, höchstens 2 × max breit); nur wenn das Ergebnis selbst sauber ist.
+  - **Wahl je Block (SB16 b):** Reihen; wenn sie Formfehler haben, auch „Reihen ohne Eckgrundstücke“ und im Blockrand „Ring um einen Innenhof“ (jede Straßenseite ab min, 20 m tief); genommen wird die Fassung mit den wenigsten Formfehlern (gezählt wie P3, P5, P10, P12). Ein Block bis 4 × die übliche Grundstücksfläche mit Formfehlern bleibt **ein** Grundstück (in der Probe: keiner).
+- **Beim Bau gefundene Ursachen** (je an der Ursache behoben, nicht an der Stelle): Mitte der Streifen auf der Richtung des Straßenstücks statt der Achse der Seite gemessen (60 m daneben); Rundungskanten unter 1 m zerschnitten gerade Seiten (16 + 47 + 16 statt 79 m); Ecken nahmen für die Gegenseite 35 m an, gebaut wurden 25 m; einseitiger Puffer von GEOS verliert an Versätzen der Straßenkante (1 m) einen Streifen; Eckfläche aus der geraden Endkante, Reihen aus der geknickten Linie (Versätze unter 1 m); Dornen ohne Fläche aus den Schnitten lösten Ketten von Zusammenlegungen aus.
+- **Prüfer ergänzt vor dem Bau** (Befund 9 der ersten Probe): P3 ab min (Hof mit Gang ab 6 m), P4 auch an Plätzen, P5 nach SB16 (Eckgrundstück ≤ max(2 × max, 35 m), zusammengelegt ≤ 2 × max, Hof und „eins“ nur gezählt), neu **P12** Ecken je Grundstück (Knick ab 20°: höchstens 5, mit Gang 7), `--nur` für Ausgangswerte an den Blöcken einer Probe. Gegenprobe jetzt mit sieben Fällen (P2, P3, P4, P5, P6, P10, P12 schlagen an; am Stand A und an beiden Proben); die P6-Gegenprobe wählt eine Linie, deren neues Ende frei liegt.
+- **Messung an denselben Blöcken** (`pruefung-l2b-probe.json`; Ausgangswerte `ausgangswerte-l2b-stand-a.json`, `ausgangswerte-l2b-probe1.json`, alle mit dem ergänzten Prüfer):
+
+| Prüfung | Stand A | erste Probe | neue Probe | Ziel |
+|---|---|---|---|---|
+| P2 Lücke/Überlappung m² | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| P3 ohne Front | 45 | 5 | 1 | 0 |
+| P4 schiefe Seitengrenzen | 74 | 33 | 18 | 0 |
+| P5 Breite außerhalb | 150 | 145 | 33 | 0 |
+| P5 tiefer 35 m | 30 | 45 | 10 | 0 |
+| P5 Höfe (gezählt) | 0 | 5 | 13 | – |
+| P6 lose Enden | 4 | 0 | 0 | 0 |
+| P7 Gründerzeit wie Vorbild | 73,6 % | 78,3 % | 86,4 % | ≥ 80 % |
+| P10 kurze Kanten / spitze Winkel | 23 / 11 | 35 / 6 | 29 / 1 | 0 / 0 |
+| P12 mehr als 5 Ecken | 20 | 91 | 46 | 0 |
+| Grundstücke | 923 | 919 | 866 | darf sinken |
+
+- **Nicht erreicht:** P10 und P12 sind schlechter als Stand A (Altstadt an gebogenen Gassen: Grundstücke über einem Knick der Gasse, Fünf- und Sechsecke; Blöcke 167–175, 225, 268). P5 Breite: meist Grundstücke über einem Knick derselben Gasse, die P5 als Eckgrundstück mit kurzer zweiter Front misst (z. B. 1080/1744: 7,9 + 4,0 m), und Eckgrundstücke der Altstadt mit Fronten bis 50 m (887/1558). P5 Tiefe: Eckgrundstücke an spitzen Ecken (bis 66 m, 1839/778).
+- **Bilder:** `art/karte3/probe-geo-l2b/` (sieben Stellen, Vorbild Hamburg und Lübeck rechts).
+- **Zweiter Prüfer L2b** (eigener Agent, fertig vor 22:36, rund 4 Minuten): **nicht baureif.** Fehler, alle offen (Stadt nicht gebaut):
+  1. Große Hof-Grundstücke mitten in Gründerzeitblöcken (11 Höfe mit 1 177–4 248 m², z. B. 1576/1414 48 × 110 m); im Karolinenviertel ist das Innere durch die Rückgrenzen geteilt, die Kohlhöfen-Flächen sind Nachkriegsnutzung.
+  2. Gründerzeitreihen oft nur 20 m tief (96 von 159), Ursache: Ring mit 20 m an allen Seiten; Hamburg 22–35 m.
+  3. Altstadtreihen 15 m tief (110 von 421) aus der Stufe 15 m; der SB5-Zusatz (a) nennt 18–30 m.
+  4. Eckgrundstücke weit über dem Vorbild (1439/1549 40 × 48 m; 1831/785; 1778/824 68 m tief; 1830/615 mit 54 Ecken).
+  5. Ein Grundstück ohne Front (1117/1632).
+  6. 46 Grundstücke mit mehr als 5 Ecken (Höfe 12–32).
+  7. Ring statt zwei Reihen auch in normal großen Blöcken (SB16 b erlaubt ihn nur bei zu kleinen oder schiefen); Auslöser ist die Fehlerzahl, nicht die Blockform.
+  8. Stufen von 10 m zwischen Nachbarn derselben Reihe widersprechen SB16 a („Rückgrenze gerade“); Hamburg zeigt den Unterschied zwischen den beiden Reihen. Die Stufe kann den Sprung umkehren (55 m: 25 gegen 30 m).
+  9. 35 m nicht überall: Eckgrundstück 68 m tief; Höfe ausgenommen.
+  10. Eckgrundstück im Prüfer bis max(2 × max, 35,5 m), in der Teilung Gesamtfront bis 104 m; SB16 sagt „bis zur Tiefe beider Reihen“ (höchstens 35 m).
+  11.–14. Eigene Zahlen ohne Quelle: Stufen 35/25/15, 12 m Reihe und Hof, Eckwinkel 30–150°, Ring 20 m an allen Seiten, Wahl über die Fehlerzahl, Fassung „ohne Eckgrundstücke“, Hof ab 2 × üblich, Eckgrundstück bis 2,5 × 35 m von der Ecke, Strahlen ohne äußere 15 %, L-Zerlegung ab 20 % und 150 m².
+  15. **Prüfer:** P5 „tiefer 35 m“ misst die lange Seite des umschließenden Rechtecks, nicht die Tiefe ab der Front (8 von 10 Treffern sind breite Eckgrundstücke, 18–27 m tief).
+  16. **Prüfer:** Die Gegenprobe vergleicht auch die nur gezählten Werte (P12 schlägt immer an); die neuen P5-Fälle „eck“, „zus“, „hof“ verfälscht sie nie.
+  17. Der Prüfer selbst meldet P3, P4, P5, P10, P12 nicht eingehalten.
+- **Vorschlag für die nächste Runde (zur Entscheidung):** Gründerzeit-, Altstadt- und Hafenvorstadtblöcke immer zwei Reihen mit je gerader Rückgrenze, die Gegenseite rund 10 m weniger tief (Hamburg 33–35 gegen 22–25 m), Altstadt mindestens 18 m; keine Stufen in der Reihe. Ring und „ein Grundstück“ nur bei zu kleinen oder schiefen Blöcken mit festem Maß (z. B. kürzer als zwei Reihen oder Eckwinkel unter 60°), nicht über die Fehlerzahl. Blöcke tiefer als 70 m: Hof-Grundstück (SB16 b) oder Blocktiefe im Netz prüfen – Frage. Prüfer: P5-Tiefe ab der Front, Gegenprobe nur über die Grenzwerte und mit Fällen für „eck“, „zus“, „hof“.
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.

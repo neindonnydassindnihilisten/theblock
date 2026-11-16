@@ -1534,3 +1534,10 @@ Wortlaut: „1. 35m grenze sollte immer gelten, oder was meinst du? 2. Ja 3. Im 
 - **Sprung der Rückgrenze:** nach dem Hamburger Maß (Karolinenviertel 33–35 gegen 22–25 m, also rund 10 m), nicht 2,2 m.
 - **Neue Regel „Ordnung vor Dichte“:** als Vorschlag in `stadtbau-regeln.md` (SB16), noch nicht beschlossen – wartet auf Okay.
 (eingetragen 16.11.2026, 21:15)
+
+## 16.11.2026, 21:58 – SB16 beschlossen; L2 neu als Probe (Auftrag 2026-11-16-2158)
+Wortlaut: „Lets go“ – Antwort auf „1. Okay zu SB16 (oder Änderung, vor allem zu (c) doppelte Breite ohne Altstadt-Vorbild). 2. Okay, ob ich den Hinweis zum Nachholen des Verlaufs in die Übergabe aufnehme.“
+- **SB16 „Ordnung vor Dichte“ beschlossen**, wie vorgeschlagen und mit (c): zusammengelegte Grundstücke bis 2 × max der Nutzung (eigene Wahl, kein Altstadt-Vorbild). Eingetragen in `stadtbau-regeln.md`, Fassung 11.
+- **Übergabe:** Nach dem Klonen `git fetch --depth=50 origin claude/karte3`; sonst zählt die Okay-Sperre der Abnahme im flachen Klon alle Dateien als geändert (`tools/abnahme.py` Z. 49).
+- **Weiter:** L2 als neue Probe an den sechs Stellen mit 35 m immer, Sprung rund 10 m, SB16; zweiter Prüfer vor dem Zeigen; Stadt erst nach Okay.
+(eingetragen 16.11.2026, 22:04)

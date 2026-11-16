@@ -10,9 +10,13 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
 
   P1  Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Grün ∪ Blöcke: Lücke und Überlappung breiter als 1 cm (m²; Haarstreifen aus der Rundung auf 1 cm zählen nicht)
   P2  Block = Summe seiner Grundstücke: Lücke und Überlappung breiter als 1 cm (m²)
-  P3  Grundstück ohne Front (Kante am Straßenraum kürzer als min der Nutzung; Nutzungen „ganz“ brauchen 3 m)
-  P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°)
-  P5  Breite außerhalb min–max (SB6; Eckgrundstück: kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m N4); Tiefe über 35 m (Nutzungen 30–33); Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt bis Frage 4 entschieden)
+  P3  Grundstück ohne Front (Kante am Straßenraum kürzer als min der Nutzung; Nutzungen „ganz“ brauchen 3 m; Hof-Grundstück mit Gang (SB13, SB16) 6 m).
+      Geändert 16.11., Auftrag 2158 (zweiter Prüfer L2, Befund 9): vorher ab 0,5 × min.
+  P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°); auch an Plätzen (Auftrag 2158, vorher nur am Straßenraum)
+  P5  Breite außerhalb min–max (SB6, ± 30 % N2; Eckgrundstück: kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m N4); Tiefe über 35 m (Nutzungen 30–33);
+      Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt). SB16 (Auftrag 2158): Eckgrundstück „bis zur Tiefe beider Reihen“ (art „eck“) – längere Front ≤ max(2 × max, 35 m);
+      zusammengelegt (art „zus“) – Front ≤ 2 × max (SB16 c); Hof-Grundstück (art „hof“) ohne Breite und Tiefe, nur gezählt; ein Grundstück je Block
+      (art „eins“, SB16 b) wie Nutzungen „ganz“, nur gezählt
   P6  lose Enden: Ende einer Linie, das weder auf einer anderen Linie noch am Straßenraum, Wasser oder Bahn liegt (0,5 m)
   P7  Formmaße Gründerzeit (31) gegen Hamburg Karolinenviertel (art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json):
       Rechteckigkeit ≥ 0,90 und Länge : Breite 1,0–3,0; Anteil innerhalb
@@ -20,11 +24,13 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
   P10 sichtbare Fehler: Grenzkanten zwischen zwei Grundstücken unter 2 m, an beiden Enden mit Knick ab 20° (Splitter, Stufe); Innenwinkel unter 30° (außer an spitzen Blockecken).
       Versatz zweier Ecken 0,2–3 m nur zur Info: In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der
       Rückgrenze (karoviertel-grundstuecke.json) – das ist echt; Splitter zeigen sich als kurze Kante oder spitzer Winkel. Mit --bildstellen: Zahl je Bildstelle von 18:05 (Gegenprobe am Stand A: jede muss anschlagen)
+  P12 Form (SB16 a, Auftrag 2158): Ecken je Grundstück (Knick ab 20°) höchstens 5, mit Gang 7; Nutzungen „ganz“ ausgenommen (Blockform). Grundstücke je Block nur gezählt.
   P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
       IoU ≥ 0,8), in beide Richtungen; Flächen je Art im Vergleich (Info)
-Gegenprobe (--gegenprobe): verfälscht den Stand an fünf Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
-kurze Kante eingefügt) – P2, P4, P6, P10 müssen anschlagen.
-Aufruf: python3 tools/karte3/pruef_geo.py (--stand-a | <stand.json>) [--gegenprobe] [--bildstellen] [--gegen <stand.json>] [--json <ausgabe>]
+Gegenprobe (--gegenprobe): verfälscht den Stand an sieben Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
+kurze Kante eingefügt, Front weggeschnitten, drei Grundstücke zusammengelegt) – P2, P3, P4, P5, P6, P10, P12 müssen anschlagen.
+--nur <stand.json>: nur die Grundstücke, Blöcke und Linien, die in einem geteilten Block dieses Stands liegen (Ausgangswert am Stand A an den Blöcken einer Probe).
+Aufruf: python3 tools/karte3/pruef_geo.py (--stand-a | <stand.json>) [--nur <stand.json>] [--gegenprobe] [--bildstellen] [--gegen <stand.json>] [--json <ausgabe>]
 Rückgabewert 1, wenn eine Grenze nicht hält (der Ausgangswert --stand-a darf scheitern; er wird nur gemessen)."""
 import sys, os, io, json, math, contextlib
 import numpy as np, shapely, shapely.affinity
@@ -78,8 +84,8 @@ def verfaelsche(St):
     """Gegenprobe: fünf bekannte Fehler einbauen (an Grundstücken der Nutzung 31 mitten in der Stadt)."""
     # einfache Vierecke (ein Hof mit Gang ist ein Vieleck mit vielen Ecken und taugt nicht für den P4-Fall; geändert L2, 16.11.)
     gs = [g for g in St['grundstuecke'] if g['nutzung'] == 31 and isinstance(g['P'], Polygon) and len(g['P'].exterior.coords) == 5]
-    gs = gs[len(gs) // 2:len(gs) // 2 + 5]
-    a, b, c, d, e = gs
+    gs = gs[len(gs) // 2:len(gs) // 2 + 12]
+    a, b, c, d, e = gs[:5]
     a['P'] = shapely.affinity.translate(a['P'], 1.5, 0)                                     # P2: Lücke und Überlappung
     # P4: schiefe Seitengrenze – die Ecke an der Straße, an der eine Seitengrenze beginnt, an der Front entlang verschoben (12 m, höchstens 70 % der Frontkante) (geändert L2,
     # 16.11.: vorher Punkt 0 um 3 m schräg; der lag bei Grundstücken aus Vielecken oft im Block und traf P4 nicht)
@@ -91,10 +97,25 @@ def verfaelsche(St):
     xy = list(d['P'].exterior.coords)[:-1]; m = ((xy[0][0] + xy[1][0]) / 2 + 0.6, (xy[0][1] + xy[1][1]) / 2 + 0.6)
     d['P'] = shapely.make_valid(Polygon([xy[0], m, (m[0] + 1.0, m[1]), xy[1]] + xy[2:]))   # P10: kurze Kante, Winkel
     if St['linien']:
-        k = max(range(len(St['linien'])), key=lambda i: math.hypot(St['linien'][i][2] - St['linien'][i][0], St['linien'][i][3] - St['linien'][i][1]))   # die längste (eine kurze hätte nach 3 m kein Ende mehr)
-        x0, y0, x1, y1 = St['linien'][k]; l = math.hypot(x1 - x0, y1 - y0) or 1
-        St['linien'][k] = [x0, y0, x1 - (x1 - x0) / l * 3, y1 - (y1 - y0) / l * 3]           # P6: loses Ende
-    return [a['id'], b['id'], c['id'], d['id'], e['id']]
+        # P6: loses Ende – die längste Linie, deren um 3 m gekürztes Ende frei liegt (nicht an einer anderen Linie, nicht an einem Rand); vorher einfach
+        # die längste, deren neues Ende im eingeschränkten Stand A zufällig wieder an einer Linie lag (Auftrag 2158)
+        ziel = _union([St['strassenraum'].boundary] + [b_['P'].boundary for b_ in St['bloecke']]).buffer(1.0); Ls_ = [LineString([(l[0], l[1]), (l[2], l[3])]) for l in St['linien']]
+        for k in sorted(range(len(St['linien'])), key=lambda i: -Ls_[i].length):
+            x0, y0, x1, y1 = St['linien'][k]; l = math.hypot(x1 - x0, y1 - y0) or 1
+            if l < 6: break
+            e_ = Point(x1 - (x1 - x0) / l * 3, y1 - (y1 - y0) / l * 3)
+            if ziel.contains(e_) or any(j != k and Ls_[j].distance(e_) < 1.0 for j in range(len(Ls_))): continue
+            St['linien'][k] = [x0, y0, e_.x, e_.y]; break
+    # P3: Front weggeschnitten (4 m entlang des Straßenraums) – ein Grundstück, das an keiner Seite eines anderen Falls liegt (ergänzt Auftrag 2158)
+    benutzt = [a, b, d, e]
+    f = next(g for g in gs[5:] if all(g['P'].distance(x['P']) > 1 for x in benutzt))
+    f['P'] = shapely.make_valid(f['P'].difference(St['strassenraum'].buffer(4.0))); f['art'] = 'reihe'
+    # P5: ein Grundstück mit allen Nachbarn im selben Block zusammengelegt (Front weit über max, SB16 c erlaubt höchstens 2 × max)
+    g0 = next(g for g in gs[5:] if g is not f and g['P'].distance(f['P']) > 1 and all(g['P'].distance(x['P']) > 1 for x in benutzt))
+    nb = [h for h in St['grundstuecke'] if h is not g0 and h['block'] == g0['block'] and h['P'].boundary.intersection(g0['P'].buffer(.05)).length > 1.0]
+    g0['P'] = _union([g0['P']] + [h['P'] for h in nb]); g0['art'] = 'reihe'
+    St['grundstuecke'] = [g for g in St['grundstuecke'] if not any(g is h for h in nb)]
+    return [a['id'], b['id'], c['id'], d['id'], e['id'], f['id'], g0['id']]
 
 def winkel(a, b, c):
     v1 = np.subtract(a, b); v2 = np.subtract(c, b); n = np.linalg.norm(v1) * np.linalg.norm(v2) or 1e-9
@@ -141,13 +162,16 @@ def pruefe(St, bildstellen=False):
     spitz = STRtree([Point(p) for p in blockecke]) if blockecke else None
     an_spitze = lambda p: spitz is not None and len(spitz.query(Point(p).buffer(6.0))) > 0
     # Front: Straße oder Platz (Häuser am Markt, wie flaechen.py; ergänzt L2, 16.11.)
-    S5 = _union([S] + [b['P'] for b in St['bloecke'] if b.get('platz')]).buffer(0.5); shapely.prepare(S5); shapely.prepare(rand); p3 = []; p4 = []; p5b = []; p5t = []; p5s = []; p7 = dict(n=0, innen=0); p10w = []
+    SP = _union([S] + [b['P'] for b in St['bloecke'] if b.get('platz')]); S5 = SP.buffer(0.5); shapely.prepare(S5); shapely.prepare(rand)
+    randP = SP.boundary; shapely.prepare(randP); eins_n = 0; p12 = []; p12n = {}; hof_n = 0; p3 = []; p4 = []; p5b = []; p5t = []; p5s = []; p7 = dict(n=0, innen=0); p10w = []
     for g in St['grundstuecke']:
-        P = g['P']; u = nz.get(g['nutzung'], {}); ganz = u.get('teilung') == 'ganz'
+        P = g['P']; u = nz.get(g['nutzung'], {}); ganz = u.get('teilung') == 'ganz' or g.get('art') == 'eins'   # art „eins“: der Block bleibt ein Grundstück (SB16 b)
+        eins_n += g.get('art') == 'eins'
         for q in BFo._teile(P):
             front = q.exterior.intersection(S5).length
-            mn = 3.0 if ganz else max(u.get('min', 0) * 0.5, 3.0)
-            if front < mn: p3.append(g['id'])
+            mn = 3.0 if ganz else max(u.get('min', 0), 3.0)
+            if g.get('art') == 'hof' and g.get('gang'): mn = 6.0                 # Hof-Grundstück mit Gang (SB13, SB16 b; Gang 6 m)
+            if front < mn - .05: p3.append(g['id'])
             xy = list(q.exterior.coords)[:-1]; n_ = len(xy)
             for i in range(n_):
                 a_, b_, c_ = xy[i - 1], xy[i], xy[(i + 1) % n_]
@@ -155,7 +179,14 @@ def pruefe(St, bildstellen=False):
                 if w_ < 30 and not an_spitze(b_): p10w.append((g['id'], b_))
                 # Seitengrenze an der Front: Kante a-b liegt an der Straße, b-c nicht (oder umgekehrt) → Winkel 90 ± 10
                 fa = LineString([a_, b_]).within(S5); fc = LineString([b_, c_]).within(S5)
-                if fa != fc and w_ < 170 and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(rand) < 0.5: p4.append((g['id'], b_))   # über 170°: keine Ecke, die Front läuft weiter (ergänzt L2)
+                if fa != fc and w_ < 170 and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(randP) < 0.5: p4.append((g['id'], b_))   # über 170°: keine Ecke, die Front läuft weiter (ergänzt L2)
+            if not ganz:                                                          # P12 Ecken je Grundstück (SB16 a)
+                k12 = 0
+                for i in range(n_):
+                    a_, b_, c_ = xy[i - 1], xy[i], xy[(i + 1) % n_]
+                    if math.hypot(b_[0] - a_[0], b_[1] - a_[1]) > 1e-6 and math.hypot(c_[0] - b_[0], c_[1] - b_[1]) > 1e-6 and 180 - winkel(a_, b_, c_) >= 20: k12 += 1
+                if k12 > (7 if g.get('gang') else 5): p12.append((g['id'], k12, xy[0]))
+                p12n[g['block']] = p12n.get(g['block'], 0) + 1
             if not ganz and u:
                 r = q.minimum_rotated_rectangle; rx = np.array(r.exterior.coords); s1 = np.hypot(*(rx[1] - rx[0])); s2 = np.hypot(*(rx[2] - rx[1]))
                 breite, tiefe = min(s1, s2), max(s1, s2)
@@ -171,17 +202,27 @@ def pruefe(St, bildstellen=False):
                 # Eckgrundstück (zwei Fronten): kürzere Front ≥ min (× 0,7), längere ≤ max (× 1,3), an der Kopfzone bis 20 m (N4). Nachgebessert
                 # nach dem zweiten Prüfer L2 (Befund 4.2: nur die kürzere zu messen versteckte Grundstücke über die ganze Blockbreite)
                 laeufe = [x for x in laeufe if x >= 3.0]
-                if len(laeufe) >= 2:
+                art = g.get('art')
+                if art == 'hof':
+                    hof_n += 1; laeufe = None
+                if laeufe is None: ok_b = True
+                elif art == 'eck' and len(laeufe) >= 2:                          # SB16 b: Eckgrundstück bis zur Tiefe beider Reihen
+                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= max(2 * u['max'], 35.5)
+                elif art == 'zus':                                                # SB16 c: zusammengelegt bis 2 × max
+                    ok_b = (min(laeufe) if laeufe else front) >= u['min'] * .7 and (max(laeufe) if laeufe else front) <= 2 * u['max']
+                elif len(laeufe) >= 2:
                     ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= max(u['max'] * 1.3, 20.5 if g.get('art') == 'kopf' else 0)
                 else:
                     ok_b = u['min'] * .7 <= front <= u['max'] * 1.3
                 if front >= mn and not ok_b: p5b.append(g['id'])
-                if g['nutzung'] in (30, 31, 32, 33) and tiefe > 35.5 and front >= mn: p5t.append(g['id'])
+                if g['nutzung'] in (30, 31, 32, 33) and tiefe > 35.5 and front >= mn and g.get('art') != 'hof': p5t.append(g['id'])
                 if tiefe >= 60 and tiefe / max(breite, 1e-6) >= 5: p5s.append(g['id'])
                 if g['nutzung'] == 31:
                     p7['n'] += 1; p7['innen'] += int(q.area / r.area >= .90 and 1.0 <= tiefe / max(breite, 1e-6) <= 3.0)
     E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]])
-    E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s))
+    E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s), hof_nur_gezaehlt=hof_n, ein_grundstueck_je_block_nur_gezaehlt=eins_n)
+    E['P12'] = dict(zu_viele_ecken=len(p12), beispiele=[[i, k, round(p[0]), round(p[1])] for i, k, p in p12[:6]],
+                    je_block_median=float(np.median(list(p12n.values()))) if p12n else 0, bloecke=len(p12n), grundstuecke=sum(p12n.values()))
     E['P7'] = dict(gruenderzeit=p7['n'], anteil_wie_vorbild=round(p7['innen'] / max(p7['n'], 1), 3))
     # P6 lose Enden
     Ls = [LineString([(l[0], l[1]), (l[2], l[3])]) for l in St['linien'] if math.hypot(l[2] - l[0], l[3] - l[1]) > 1e-6]
@@ -231,7 +272,8 @@ def pruefe(St, bildstellen=False):
 GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .01, P2=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .01,
                P3=lambda e: e['ohne_front'] == 0, P4=lambda e: e['schief'] == 0, P5=lambda e: e['breite_ausserhalb'] == 0 and e['tiefer_35m'] == 0,
                P6=lambda e: e['lose_enden'] == 0, P7=lambda e: e['anteil_wie_vorbild'] >= .8,
-               P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0)
+               P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0,
+               P12=lambda e: e['zu_viele_ecken'] == 0)
 
 def zuordnung(A, Bs):
     """Blöcke über die größte Überlappung zuordnen, in beide Richtungen; 1 : 1 nur bei gegenseitiger Wahl und Überdeckung (IoU) ≥ 0,8.
@@ -259,14 +301,21 @@ def zuordnung(A, Bs):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    St = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--')][0])
+    nur_ = a[a.index('--nur') + 1] if '--nur' in a else None
+    St = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--') and x != nur_][0])
+    if '--nur' in a:                                                            # nur die geteilten Blöcke eines Probe-Stands (ergänzt Auftrag 2158)
+        Pr = lade(a[a.index('--nur') + 1]); ids_ = {g['block'] for g in Pr['grundstuecke']}
+        Z_ = _union([b['P'] for b in Pr['bloecke'] if b['id'] in ids_]); shapely.prepare(Z_)
+        St['grundstuecke'] = [g for g in St['grundstuecke'] if not g['P'].is_empty and Z_.contains(g['P'].representative_point())]
+        bl_ = {g['block'] for g in St['grundstuecke']}; St['bloecke'] = [b for b in St['bloecke'] if b['id'] in bl_]
+        Zb = Z_.buffer(.5); St['linien'] = [l for l in St['linien'] if Zb.contains(Point(l[0], l[1])) and Zb.contains(Point(l[2], l[3]))]; St['probe'] = True; St['name'] += ' (nur Blöcke von %s)' % a[a.index('--nur') + 1]
     if '--gegenprobe' in a: E0 = pruefe(St); ids = verfaelsche(St)
     E = pruefe(St, bildstellen='--bildstellen' in a)
     if '--gegen' in a: E['P11'] = zuordnung(St, stand_a() if a[a.index('--gegen') + 1] == 'stand-a' else lade(a[a.index('--gegen') + 1]))
     ok = {k: bool(f(E[k])) for k, f in GRENZEN.items() if k in E}
     erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
     if '--gegenprobe' in a:
-        schlaegt = {k: {kk: vv for kk, vv in E[k].items() if kk != 'bildstellen'} != {kk: vv for kk, vv in E0[k].items() if kk != 'bildstellen'} for k in ('P2', 'P4', 'P6', 'P10')}
+        schlaegt = {k: {kk: vv for kk, vv in E[k].items() if kk != 'bildstellen'} != {kk: vv for kk, vv in E0[k].items() if kk != 'bildstellen'} for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12')}
         erg['gegenprobe'] = dict(verfaelscht=ids, schlaegt_an=schlaegt)
     if '--bildstellen' in a:
         erg['bildstellen_teilung_angeschlagen'] = all(E['P10']['bildstellen'][k]['kurze'] + E['P10']['bildstellen'][k]['spitz'] > 0 for k in GEGEN_BILD)

@@ -1,0 +1,171 @@
+{
+ "stand": "Stand A (nur Blöcke von art/karte3/geo/stand-l2-probe.json)",
+ "P1": {
+  "luecke_m2": 1860236.92,
+  "ueberlappung_m2": 10070.47,
+  "luecke_gesamt_m2": 1861009.3,
+  "ueberlappung_gesamt_m2": 10275.6,
+  "luecke_stuecke_ueber_1m2": 2348,
+  "stellen": [
+   [
+    2148,
+    1423,
+    71258.2
+   ],
+   [
+    1386,
+    401,
+    47055.6
+   ],
+   [
+    1396,
+    208,
+    45432.3
+   ],
+   [
+    1633,
+    227,
+    43149.0
+   ],
+   [
+    1627,
+    412,
+    42939.4
+   ],
+   [
+    1170,
+    2021,
+    41597.6
+   ]
+  ]
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P3": {
+  "ohne_front": 45
+ },
+ "P4": {
+  "schief": 74,
+  "beispiele": [
+   [
+    1297,
+    1490
+   ],
+   [
+    1360,
+    1515
+   ],
+   [
+    1297,
+    1490
+   ],
+   [
+    1360,
+    1515
+   ],
+   [
+    1461,
+    1561
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 150,
+  "tiefer_35m": 30,
+  "streifen_nur_gezaehlt": 4,
+  "hof_nur_gezaehlt": 0
+ },
+ "P12": {
+  "zu_viele_ecken": 20,
+  "beispiele": [
+   [
+    217,
+    6,
+    875,
+    1549
+   ],
+   [
+    297,
+    6,
+    1119,
+    1644
+   ],
+   [
+    365,
+    9,
+    1374,
+    1582
+   ],
+   [
+    369,
+    6,
+    1334,
+    1579
+   ],
+   [
+    383,
+    7,
+    1446,
+    1572
+   ],
+   [
+    617,
+    8,
+    926,
+    1676
+   ]
+  ],
+  "je_block_median": 16.0,
+  "bloecke": 54,
+  "grundstuecke": 923
+ },
+ "P7": {
+  "gruenderzeit": 235,
+  "anteil_wie_vorbild": 0.736
+ },
+ "P6": {
+  "lose_enden": 4,
+  "beispiele": [
+   [
+    1411,
+    1619
+   ],
+   [
+    1351,
+    1581
+   ],
+   [
+    1335,
+    1650
+   ],
+   [
+    1844,
+    659
+   ]
+  ]
+ },
+ "P10": {
+  "kurze_grenzkanten": 23,
+  "spitze_winkel": 11,
+  "versatz_ecken_info": 1185
+ },
+ "P9": {
+  "felder_falsch": 614,
+  "von": 589824
+ },
+ "grenzen_eingehalten": {
+  "P1": false,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false,
+  "P6": false,
+  "P7": false,
+  "P9": false,
+  "P10": false,
+  "P12": false
+ }
+}

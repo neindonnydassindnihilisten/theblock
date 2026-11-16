@@ -1,53 +1,83 @@
-# Vorbild: SB5, SB6, SB12, SB13, SB15 – Karte 3 als Geometrie, Lieferung L2: Teilung der genauen Blöcke (bauzettel-karte3-geometrie.md, Teil 3;
-# Okay zu L2 16.11.2026, 20:13 „1. Passt.“ auf „Dann teile ich in Schritt 2 die Blöcke in Grundstücke, erst an den sechs Probestellen“).
+# Vorbild: SB5, SB6, SB12, SB13, SB15, SB16 – Karte 3 als Geometrie, Lieferung L2: Teilung der genauen Blöcke (bauzettel-karte3-geometrie.md, Teil 3).
+# Fassung 2 (16.11.2026, Auftrag 2026-11-16-2158, „Lets go“ = Okay zu SB16): neu gebaut nach SB16 „Ordnung vor Dichte“ statt die erste Probe zu flicken
+# (Drei-Flicken-Grenze; zweiter Prüfer L2 20:56: nicht baureif). Die erste Fassung liegt im Verlauf (Commit 8ec33e3).
 """Teilt die Blöcke aus stand-l1.json in Grundstücke. Nur Vielecke (shapely), kein Feld wird gelesen.
 
-Regeln (Fassung 4 vom 15.11., Entscheidungen 22:17, 22:24, 16.11. 19:04):
+Regeln (SB5 mit den Entscheidungen 15.11. 22:17, 22:24, 16.11. 19:04, 21:14; SB16 beschlossen 21:58):
   1. Fronten: Blockkanten am Straßenraum mit Zugang (alle Straßen außer der Schnellstraße, S2) oder an einem Platz (Häuser am Markt).
-     Kante = an der Front, wo sie höchstens 0,3 m neben diesem Raum liegt (die Blöcke enden genau an ihm, L1).
-  2. L-Blöcke (SB5-Zusatz, beschlossen 16.11., 19:04): an der einspringenden Ecke an der Verlängerung einer Kante in zwei Stücke zerlegt,
-     wenn beide mindestens 20 % der Fläche haben; jedes Stück für sich.
-  3. Straßenseiten: Frontkanten mit Knick unter 25° bilden eine Seite; die längste ist die Front des Stücks.
-  4. Kopfzone (N4, nur Blockrand 30–32): eine Querseite (≥ 45° zur Front) ab 55 m, kürzer als die Front, bekommt 20 m Tiefe mit Eckgrundstücken
-     von 20 m und Grundstücken zur Querstraße dazwischen.
-  5. Reihen an allen Straßenseiten ohne Kopfzone ab 24 m bzw. 2 × min (SB5-Zusatz (a)), die längste zuerst. Breiten nach SB6 (± 30 %); jede Seitengrenze steht
-     rechtwinklig zum Stück der Straße, an dem sie beginnt (N3, Reutershagen); die Endgrundstücke reichen höchstens bis max über die Seite hinaus.
-  6. **Rückgrenze springend** (SB5, geändert 16.11., 19:04): Jedes Grundstück reicht von seiner Front so weit, wie es die Hälfte der Blocktiefe an
-     seiner Stelle erlaubt (gegenüber liegt eine tragende Seite) bzw. die ganze Tiefe (gegenüber keine Reihe), im Blockrand höchstens 35 m.
-     Die Rückgrenze läuft parallel zur eigenen Front (versetzte Kurve der Straßenseite). Benachbarte Grundstücke behalten dieselbe Tiefe, solange
-     die halbe Blocktiefe bis 4,4 m darunter liegt – dann springt sie um mindestens 2,2 m (kein Sprung unter 2 m, Prüfung P10). Die längere Seite wird zuerst geteilt; die Gegenseite
-     bekommt, was bis zu ihren 35 m übrig ist. Ist der Rest hinter allen Reihen kleiner als zwei übliche Grundstücke, fällt die 35-m-Grenze in
-     diesem Stück weg (Entscheidung 22:17: kleiner Rest an die Nachbarn).
-  7. Rest: groß (ab zwei üblichen Grundstücken) → Hof-Grundstück, ohne Straße mit einem Gang von 6 m (SB13, Antwort F2 22:24); klein → an den
-     Nachbarn mit der längsten gemeinsamen Grenze. Keile (Ecke unter 30° außerhalb einer spitzen Blockecke), Front unter min, Fläche unter
-     min × 8 m² → ebenso an den Nachbarn.
+  2. L-Blöcke (SB5-Zusatz b, 16.11., 19:04): an der einspringenden Ecke in zwei Stücke zerlegt; jedes Stück für sich.
+  3. Straßenseiten: Frontkanten mit Knick unter 25° bilden eine Seite. Längsseiten = Seiten unter 45° zur längsten Seite ab 24 m bzw. 2 × min
+     (SB5-Zusatz a). Kopfseiten (nur Blockrand 30–32, N4) = Querseiten ab 55 m, kürzer als die längste Seite. Kürzere Querseiten tragen keine
+     eigene Reihe: die Endgrundstücke der Längsreihen reichen bis an sie (Eckgrundstücke an zwei Straßen; N4 „darunter nur die Ecken“).
+  4. Tiefe (SB5, 35 m im Blockrand 30–33 immer, Entscheidung 21:14): Die längste Längsseite misst mit Strahlen rechtwinklig zur Front die Blocktiefe H.
+     Liegt gegenüber eine andere Längsseite, nimmt sie H/2 + 5 m (Sprung der Rückgrenze rund 10 m wie in Hamburg, 33–35 gegen 22–25 m; nur Blockrand
+     30–32), höchstens 35 m und höchstens H − 12 m (die Gegenseite behält eine Reihe von mindestens 12 m, Haustiefe A23); unter 24 m geht ein Grundstück
+     durch. Im Blockrand springt die Rückgrenze nur in ganzen Stufen von 10 m (35, 25, 15 m), sonst ist sie gerade (SB16 a): kein Sprung unter 10 m.
+     Ohne Gegenseite: ganze Tiefe, höchstens 35 m. Gewerbe, Hafen, Speicher ohne 35 m (F1 22:24), Siedlung 33 mit 35 m, ohne Sprung.
+     Die Gegenseite füllt bis zur Rückgrenze der ersten Reihe, höchstens 35 m. Was dahinter bleibt, ist mindestens 12 m tief (sonst nimmt die Reihe
+     die nächste kleinere Stufe) und wird **ein** Hof-Grundstück (SB16 b, Hamburg Kohlhöfen).
+  5. Eckgrundstück (SB16 b): wo zwei Reihen an einer Blockecke zusammentreffen (Längsreihe und Kopfreihe, oder zwei Längsreihen), **ein** Grundstück
+     bis zur Tiefe beider Reihen: Ecke, Fußpunkt auf der einen Front, Schnittpunkt der beiden Rückgrenzen, Fußpunkt auf der anderen Front – beide
+     Seitengrenzen rechtwinklig zur eigenen Straße (N3). Spitze Ecken (unter 30°) und fast gerade (über 150°) bekommen keins.
+  6. Reihen: Breiten nach SB6 (± 30 %, N2); jede Seitengrenze rechtwinklig zum Straßenstück, an dem sie beginnt (N3; keine gemittelte Richtung).
+     Kreuzen sich zwei Seitengrenzen vor der Rückgrenze (enge Bögen), entfällt eine – das Grundstück wird breiter statt keilförmig (SB16 b).
+     Springt die Rückgrenze der ersten Reihe, setzt die Gegenseite eine Seitengrenze genau an den Sprung (keine Kerbe, SB16 a).
+  7. Zusammenlegen statt flicken (SB16 b, c): Stücke ohne Front, Keile (außer an spitzer Blockecke), Grundstücke unter min × 8 m² oder mit Front
+     unter min gehen an den Nachbarn, mit dem die einfachste Form entsteht (größte Rechteckigkeit); zusammengelegte bis 2 × max breit (art „zus“).
+     Rest ab zwei üblichen Grundstücken → Hof-Grundstück mit Gang von 6 m (SB13, Antwort F2 22:24).
   8. Linien = gemeinsame Kanten der Grundstücke (SB12); Grundstücke sind Teilstücke des Blocks (lückenlos, ohne Überlappung).
+Eigene Zahlen ohne eigenes Vorbild (zum Okay mit der Probe): Mindesttiefe einer Reihe und eines Hofs 12 m (aus A23, Haus 12–16 m); Stufen 35/25/15 m
+(aus „Sprung rund 10 m“); Eckgrundstück nur zwischen 30° und 150°.
 Aufruf: python3 tools/karte3/geo_teilung.py [--probe] [--aus <datei>]   (--probe: nur die Blöcke an den sechs Probestellen)"""
 import os, sys, json, math
 import numpy as np, shapely, shapely.ops
-from shapely.geometry import Polygon, LineString, Point, MultiLineString, box
-from shapely.strtree import STRtree
+from shapely.geometry import Polygon, LineString, Point
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import teilung as TE
 
-TIEFE_MAX = 35.0     # Vorbild: SB5 (Entscheidung 15.11., 22:17) – Hamburg, Karolinenviertel 22–35 m; nur Blockrand (F1 22:24: nicht Gewerbe, Hafen, Speicher)
+TIEFE_MAX = 35.0     # Vorbild: SB5 (15.11., 22:17; 16.11., 21:14 „35m grenze sollte immer gelten“) – Hamburg, Karolinenviertel 22–35 m
+MIT_TIEFE_MAX = {30, 31, 32, 33}    # Blockrand und Siedlung (Prüfung P5); nicht Gewerbe, Hafen, Speicher (F1, 15.11., 22:24)
+SPRUNG = 10.0        # Vorbild: SB5 (16.11., 21:14 „Ja“ zum Hamburger Maß): Karolinenviertel 33–35 gegen 22–25 m
+MIT_SPRUNG = {30, 31, 32}           # Blockrand (Hamburg ist Gründerzeit-Blockrand); Siedlung 33 ohne Vorbild für einen Sprung
+STUFEN = (35.0, 25.0, 15.0)         # Vorbild: SB16 a (Rückgrenze gerade) mit SB5 (Sprung rund 10 m): nur ganze Stufen
+REIHE_MIN = 12.0     # Vorbild: kartenregeln A23 (Häuser 12–16 m tief) – eine Reihe ist mindestens so tief wie ein Haus; eigene Wahl
+HOF_MIN = 12.0       # eigene Wahl: ein Hof hinter den Reihen ist mindestens so tief wie eine Reihe (sonst ein Streifen, SB16 a)
 GANG = 6.0           # Vorbild: SB13 – Hamburg, Gänge 6–8 m (Antwort F2, 15.11., 22:24)
-SPRUNG = 2.2         # Vorbild: SB5 springend (Hamburg 33–35 gegen 22–25 m); ein Sprung unter 2 m wäre ein Splitter (P10) – eigene Wahl knapp darüber.
-                     # Eine Tiefe gilt weiter, solange die halbe Blocktiefe zwischen ihr − 2 × SPRUNG und ihr liegt; dann neu: halbe Tiefe + SPRUNG.
-                     # Die zuerst geteilte Seite nimmt so nie weniger als die Hälfte – die Gegenseite bleibt unter ihren 35 m (kein Streifen dazwischen).
-UEBLICH = {30: 135.0, 31: 423.0, 32: 360.0, 33: 436.5, 36: 2664.0, 37: 4338.0, 38: 1377.0}   # Median der Karte (Auftrag 15.11., 2224), wie geometrie.py
+LANG_AB = 24.0       # Vorbild: SB5-Zusatz (a) wie Fassung 1 (Seite mit Reihe ab 24 m bzw. 2 × min)
+ECK_WINKEL = (30.0, 150.0)          # Eckgrundstück nur, wenn die Ecke so viel Platz lässt (sonst Keil oder fast gerade); eigene Wahl
+UEBLICH = {30: 135.0, 31: 423.0, 32: 360.0, 33: 436.5, 36: 2664.0, 37: 4338.0, 38: 1377.0}   # Median der Karte (Auftrag 15.11., 2224)
 AN = 0.3             # Kante an der Front: höchstens 0,3 m neben dem Raum mit Zugang (L1: Blöcke enden genau daran)
 KNICK = 25.0         # Seiten: Knick unter 25° gehört zur selben Seite (wie geometrie.seiten)
 PROBE = {'ostvorstadt': (1716, 1359), 'befund1': (1326, 1515), 'gassen': (888, 1677), 'bahnhof': (1086, 1134), 'wendekreis': (1850, 683), 'rathaus': (1160, 1650)}
 PROBE_R = 110.0
 BIG = 5000.0
-DUENN = 0.0          # m – Splitter-Abgabe; in der Probe 16.11. aus (0), weil sie neue Stufen machte; die Schnitte weichen den Ecken aus (reihe)
-VEREINFACHT = 0.3    # m – Zacken und Splitter unter einem halben Meter aus Schnitt und versetzter Kurve verschwinden; eigene Wahl (Probe 16.11.)
+VEREINFACHT = 0.3    # m – Zacken unter einem halben Meter aus Schnitten verschwinden (gemeinsam vereinfacht, Blockrand bleibt genau); eigene Wahl
+DBG = bool(os.environ.get('GT_DEBUG'))
 
 def _teile(g):
     if g is None or g.is_empty: return []
     if g.geom_type == 'Polygon': return [g]
     return [t for x in getattr(g, 'geoms', []) for t in _teile(x)]
+
+def _ohne_dorn(t):
+    """Dornen ohne Fläche aus einem Vieleck (Hin und Zurück auf derselben Linie, Winkel unter 1°) – Rechenreste der Schnitte (Probe 16.11., Block 46)."""
+    def ring(c):
+        xy = [np.array(q) for q in c.coords[:-1]]; ch = True
+        while ch and len(xy) > 3:
+            ch = False
+            for k in range(len(xy)):
+                a, b, c_ = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = a - b, c_ - b; l = np.linalg.norm(u1) * np.linalg.norm(u2)
+                if l < 1e-12 or math.degrees(math.acos(np.clip(u1 @ u2 / l, -1, 1))) < 1.0: xy.pop(k); ch = True; break
+        return xy
+    a = ring(t.exterior)
+    if len(a) < 3: return Polygon()
+    q = shapely.make_valid(Polygon(a, [r for r in (ring(i) for i in t.interiors) if len(r) >= 3]))
+    return shapely.union_all([x for x in _teile(q) if x.area > .01]) if not q.is_empty else q
+
+def _poly(g):
+    t = [_ohne_dorn(x) for x in _teile(g) if x.area > .01]
+    t = [x for y in t for x in _teile(y) if x.area > .01]
+    return shapely.union_all(t) if t else Polygon()
 
 def halb(n, c):
     """Halbebene n·p ≤ c als großes Vieleck."""
@@ -63,12 +93,12 @@ def _ring(c):
     out = []
     for x, y in c.coords:
         q = [round(x, 2), round(y, 2)]
-        if not out or q != out[-1]: out.append(q)                    # nach dem Runden doppelte Punkte weg (P10 zählte sie als Kanten von 0 m)
+        if not out or q != out[-1]: out.append(q)
     return out
 
 def _vl(g): return [[_ring(t.exterior)] + [_ring(i) for i in t.interiors] for t in _teile(g)]
 
-# ---------------------------------------------------------------- Fronten
+# ---------------------------------------------------------------- Fronten (wie Fassung 1)
 def zugang(K, D):
     """Raum mit Zugang: Straßenraum ohne die Teile, die nur zur Schnellstraße gehören (S2), dazu die Plätze."""
     S = vv(D['strassenraum'])
@@ -81,7 +111,7 @@ def zugang(K, D):
     return Z, S
 
 def kanten(Q, ZB):
-    """Kanten des Außenrings; teils an der Front liegende Kanten an der Grenze geteilt (Abtastung 0,25 m)."""
+    """Kanten des Außenrings (gegen den Uhrzeigersinn, n zeigt ins Innere); teils an der Front liegende Kanten an der Grenze geteilt."""
     xy = np.array(Q.exterior.coords)[:-1]
     if Polygon(xy).exterior.is_ccw is False: xy = xy[::-1]
     E = []
@@ -93,9 +123,11 @@ def kanten(Q, ZB):
         gz = [0] + [j for j in range(1, nq) if st[j] != st[j - 1]] + [nq]
         for g0, g1 in zip(gz[:-1], gz[1:]):
             pa, pb = a + (b - a) * (g0 / nq), a + (b - a) * (g1 / nq); Lt = float(np.linalg.norm(pb - pa))
-            if Lt > 1e-6: E.append(dict(a=pa, b=pb, L=Lt, u=u, n=np.array([-u[1], u[0]]), strasse=bool(st[g0])))   # ccw: n zeigt ins Innere
-    for e in E:
-        if e['L'] < 1.0: e['strasse'] = False
+            if Lt > 1e-6: E.append(dict(a=pa, b=pb, L=Lt, u=u, n=np.array([-u[1], u[0]]), strasse=bool(st[g0])))
+    # Kanten unter 1 m: Straße nur, wenn beide Nachbarn Straße sind (Rundungspunkte zerschnitten sonst eine gerade Straßenseite; Probe 16.11., Block 277)
+    st0 = [e['strasse'] for e in E]
+    for k, e in enumerate(E):
+        if e['L'] < 1.0: e['strasse'] = bool(st0[k - 1] and st0[(k + 1) % len(E)])
     return E
 
 def _knick(u1, u2): return abs(math.degrees(math.atan2(u1[0] * u2[1] - u1[1] * u2[0], u1 @ u2)))
@@ -120,7 +152,7 @@ def seiten(E):
                         linie=LineString([g[0]['a']] + [e['b'] for e in g])))
     return out
 
-# ---------------------------------------------------------------- L-Blöcke
+# ---------------------------------------------------------------- L-Blöcke (wie Fassung 1)
 def einspringend(Q):
     xy = np.array(Q.exterior.coords)[:-1]
     if not Q.exterior.is_ccw: xy = xy[::-1]
@@ -150,198 +182,232 @@ def zerlege(Q, tiefe=0):
     if best is None or best[0] <= rechteckig(Q) + .05: return [Q]
     return zerlege(best[1], tiefe + 1) + zerlege(best[2], tiefe + 1)
 
-# ---------------------------------------------------------------- Teilung eines Stücks
+# ---------------------------------------------------------------- Hilfen an einer Seite
 def _lokal(seite, c):
-    """Straßenstück der Seite an der Stelle c (entlang seite['u']): Richtung und Punkt auf der Straße."""
+    """Straßenstück der Seite an der Stelle c (entlang seite['u']): Stück und Punkt auf der Straße."""
     u = seite['u']; best = None
     for k in seite['kette']:
-        if k['L'] < .5: continue
+        if k['L'] < 2.0 and any(x['L'] >= 2.0 for x in seite['kette']): continue
         k0, k1 = sorted((k['a'] @ u, k['b'] @ u)); d = 0 if k0 <= c <= k1 else min(abs(c - k0), abs(c - k1))
         if best is None or d < best[0]: best = (d, k)
-    k = best[1]; den = k['u'] @ u
+    k = best[1] if best else seite['kette'][0]; den = k['u'] @ u
     pt = k['a'] + k['u'] * ((c - k['a'] @ u) / den) if abs(den) > 1e-6 else (k['a'] + k['b']) / 2
-    return k['u'], pt, k
+    return k, pt
+
+def _endkante(seite, ende):
+    """Erste (ende 0) bzw. letzte (ende −1) Kante der Seite ab 2 m: Rundungskanten unter 1 m haben eine zufällige Richtung (Probe 16.11., Block 277)."""
+    k = seite['kette'] if ende == 0 else seite['kette'][::-1]
+    return next((x for x in k if x['L'] >= 2.0), max(k, key=lambda x: x['L']))
+
+def _tangente(L, p):
+    """Richtung der Linie L im Punkt p (Stück, auf dem p liegt)."""
+    xy = np.array(L.coords); best = None
+    for a, b in zip(xy[:-1], xy[1:]):
+        d = LineString([a, b]).distance(Point(p))
+        if np.linalg.norm(b - a) > 1e-6 and (best is None or d < best[0]): best = (d, (b - a) / np.linalg.norm(b - a))
+    return best[1]
 
 def _verlaengert(seite, um):
-    """Linie der Straßenseite, an beiden Enden in Richtung der Endkanten um 'um' verlängert (für die versetzte Rückgrenze der Endgrundstücke)."""
+    """Linie der Straßenseite, an beiden Enden in Richtung der Endkanten um 'um' verlängert."""
     xy = [np.array(p) for p in seite['linie'].coords]
-    a0 = xy[0] - seite['kette'][0]['u'] * um; a1 = xy[-1] + seite['kette'][-1]['u'] * um
+    a0 = xy[0] - _endkante(seite, 0)['u'] * um; a1 = xy[-1] + _endkante(seite, -1)['u'] * um
     return LineString([a0] + xy + [a1])
 
-def tiefe_an(Q, p, n, seiten_alle, eigen):
-    """Tiefe an Punkt p (auf der Front) in Richtung n. Liegt eine andere tragende Seite gegenüber (der Strahl trifft ihre um 30 m verlängerte
-    Linie), ist das der Abstand bis zu ihr und 'gegen' wahr – auch wenn der Strahl den Block vorher über eine Querseite verlässt (sonst bekäme
-    ein Grundstück an einer Ecke die ganze Tiefe, Probe 16.11., Block 173). Sonst der Abstand bis zum Blockrand."""
-    ray = LineString([p + n * .05, p + n * 600]); best = None
-    for s in seiten_alle:
-        if s is eigen: continue
-        L_ = _verlaengert(s, 30.0); h = L_.intersection(ray)
-        if h.is_empty: continue
-        for g in getattr(h, 'geoms', [h]):
-            d = Point(p).distance(g)
-            if best is None or d < best: best = d
-    if best is not None: return float(best), True
-    h = Q.intersection(ray)
-    if h.is_empty: return 0.0, False
-    seg = min([g for g in getattr(h, 'geoms', [h]) if g.length > 0] or [h], key=lambda g: Point(p).distance(g))
-    return float(np.linalg.norm(np.array(seg.coords[-1]) - p)), False
+def band(seite, d):
+    """Fläche bis zur Tiefe d hinter der Front, parallel zur Front (links der Seite = im Block)."""
+    # beidseitig: der einseitige Puffer von GEOS verliert an Versätzen der Straßenkante (1 m) einen Streifen an der Linie (Probe 16.11., Block 277);
+    # die Straßenseite fällt beim Schnitt mit dem Block weg
+    return _verlaengert(seite, 60.0).buffer(d, cap_style='flat', join_style='mitre')
 
-def reihe(R, Q, seite, u_, rng, TR, cap, fremd_ecken=None):
-    """Grundstücke einer Reihe in R (Vieleck oder Liste) an ihrer Seite. Gibt Liste dict(P, seite, art) und Reste zurück."""
-    # Vorbild: SB5 (N3 rechtwinklig zur eigenen Front, springende Rückgrenze), SB6 (Breiten, auch am Ende)
-    G = shapely.union_all(R) if isinstance(R, list) else R
-    if G.is_empty: return [], []
-    u = seite['u']; a = np.array([p for t in _teile(G) for p in t.exterior.coords]) @ u
-    s0, s1 = seite['a'] @ u, seite['b'] @ u; lo, hi = max(a.min(), min(s0, s1)), min(a.max(), max(s0, s1))
-    if hi - lo < 1: return [], [G]
-    wl = TE.breiten(hi - lo, u_, rng)
-    c0 = lo - max(u_['max'] - wl[0], 0); c1 = hi + max(u_['max'] - wl[-1], 0)
-    reste = []
-    # Was hinter dem Endgrundstück übrig bliebe und kleiner als min × 8 m² ist (Zwickel an einer schrägen Querseite), gehört zum Endgrundstück –
-    # sonst ginge es beim Aufräumen als Zipfel an irgendeinen Nachbarn (Probe 16.11., Block 173)
-    if a.min() < c0 - .5 and sum(t.area for t in schnitt(G, u, c0)) >= u_['min'] * 8: reste += schnitt(G, u, c0); G = shapely.union_all(schnitt(G, -u, -c0))
-    if a.max() > c1 + .5 and sum(t.area for t in schnitt(G, -u, -c1)) >= u_['min'] * 8: reste += schnitt(G, -u, -c1); G = shapely.union_all(schnitt(G, u, c1))
-    # Schnitte: rechtwinklig zur Straße an der Stelle (N3), die Richtung der Straße über ± eine übliche Breite gemittelt (an engen Bögen
-    # stünden die Grenzen sonst so schief zueinander, dass sie sich im Grundstück kreuzen – Keil, Bild 4 von 18:05). Kreuzen sich zwei
-    # benachbarte Schnitte trotzdem vor der größten Tiefe, bekommen beide die mittlere Richtung (Reutershagen: fächerförmig, nie gekreuzt).
-    pos = [lo + s for s in np.cumsum(wl)[:-1]]
-    sch = []
-    for c in pos:
-        _, pt, _ = _lokal(seite, c); _, p1, _ = _lokal(seite, c - u_['ziel']); _, p2, _ = _lokal(seite, c + u_['ziel'])
-        d = p2 - p1; d = d / (np.linalg.norm(d) or 1)
-        if d @ u < 0: d = -d
-        sch.append([d, pt])
-    reichweite = (cap or 200.0) + 10
-    for _ in range(6):
-        ok = True
-        for i in range(len(sch) - 1):
-            (d1, p1), (d2, p2) = sch[i], sch[i + 1]
-            A_ = np.array([[-d1[1], d2[1]], [d1[0], -d2[0]]])          # p1 + s·n1 = p2 + t·n2, n = Normale der Straße (Richtung des Schnitts)
-            if abs(np.linalg.det(A_)) < 1e-9: continue
-            st = np.linalg.solve(A_, p2 - p1)
-            if 0 < st[0] < reichweite or 0 < -st[0] < reichweite:
-                q = p1 + st[0] * np.array([-d1[1], d1[0]])
-                if G.distance(Point(q)) < 1.0:
-                    m = d1 + d2; m = m / np.linalg.norm(m); sch[i][0] = m; sch[i + 1][0] = m; ok = False
-        if ok: break
-    # Schnitte an Ecken einer schon geteilten Gegenseite ausrichten (springende Rückgrenze): liegt eine Ecke der fremden Rückgrenze näher als
-    # 2,5 m am Schnitt, läuft der Schnitt durch diese Ecke – sonst entstünde ein Stück unter 2 m (P10)
-    # Gegen Stufen unter 2 m an der springenden Rückgrenze: trifft ein Schnitt die schon geteilte Gegenseite näher als 2,1 m neben einer ihrer
-    # Ecken, wird er (gleiche Richtung) so weit verschoben, dass die Ecke 2,1 m daneben liegt – die Breite ändert sich um höchstens 2,1 m (SB6 ± 30 %)
-    if fremd_ecken is not None and len(fremd_ecken):
-        for k_, (d, pt) in enumerate(sch):
-            nn = np.array([-d[1], d[0]]); tief_ = (fremd_ecken - pt) @ nn
-            nahe = [float(x) for x in (fremd_ecken @ d - d @ pt)[np.abs(tief_) < reichweite]]
-            for _ in range(3):
-                schlecht_ = [x for x in nahe if abs(x) < 2.1]
-                if not schlecht_: break
-                x = min(schlecht_, key=abs); t_ = min((x - 2.1, x + 2.1), key=abs)
-                pt = pt + d * t_; nahe = [y - t_ for y in nahe]
-            sch[k_][1] = pt
-    streifen = []; rest = G
-    for d, pt in sch:
-        A = shapely.union_all(schnitt(rest, d, d @ pt)); streifen.append(A); rest = shapely.union_all(schnitt(rest, -d, -(d @ pt)))
-    streifen.append(rest)
-    # Tiefe je Streifen: Hälfte (Gegenseite trägt eine Reihe) oder ganz, im Blockrand höchstens cap; Sprung erst ab SPRUNG
-    mitten = [lo + sum(wl[:i]) + wl[i] / 2 for i in range(len(wl))]
-    tiefen = []
-    for c in mitten:
-        ul, pt, k = _lokal(seite, c); n = k['n']; D, gegen = tiefe_an(Q, pt, n, TR, seite)
-        d = D / 2 if gegen else D
-        if cap is not None: d = min(d, cap)
-        tiefen.append(d)
-    t_q = []; cur = None
-    for d in tiefen:
-        if cur is None or d > cur + 1e-6 or d <= cur - 2 * SPRUNG: cur = d + SPRUNG
-        t_q.append(cur if cap is None else min(cur, cap))
-    linie = _verlaengert(seite, u_['max'] + 5)
-    out = []
-    for A, d in zip(streifen, t_q):
-        if A.is_empty: continue
-        band = linie.buffer(d, cap_style='flat', join_style='mitre')
-        vorn = A.intersection(band); hinten = A.difference(band)
-        vt = [t for t in _teile(vorn) if t.area > .5]
-        if vt:
-            # nur das Stück an der eigenen Front; andere Stücke (hinter einem Hals) sind Rest
-            haupt = max(vt, key=lambda t: t.exterior.distance(seite['linie']) * -1e6 + t.area)
-            out.append(dict(P=haupt, seite=seite, art='reihe', tiefe=d)); reste += [t for t in vt if t is not haupt]
-        reste += [t for t in _teile(hinten) if t.area > .05]
-    return out, reste
+def strahl(Q, p, n, laenge=600.0):
+    """Erster Abschnitt eines Strahls von p in Richtung n im Block: Länge und Endpunkt."""
+    h = Q.intersection(LineString([p + n * .05, p + n * laenge]))
+    teile = [g for g in getattr(h, 'geoms', [h]) if not g.is_empty and g.length > 0]
+    if not teile: return 0.0, p
+    seg = min(teile, key=lambda g: Point(p).distance(g)); e = np.array(seg.coords[-1]); s0 = np.array(seg.coords[0])
+    if np.linalg.norm(e - p) < np.linalg.norm(s0 - p): e = s0
+    return float(np.linalg.norm(e - p)), e
 
-def teile_stueck(Q, u_, rng, ZB):
-    # Vorbild: SB5 (Reihen, Kopfzone N4, springende Rückgrenze, 35 m), SB6
+def stufe(d, mit_sprung):
+    """Rückgrenze nur in ganzen Stufen (SB16 a mit SB5 „Sprung rund 10 m“); unter der kleinsten Stufe bleibt die Tiefe selbst."""
+    if not mit_sprung: return d
+    for s in STUFEN:
+        if d >= s - .01: return s
+    return d
+
+# ---------------------------------------------------------------- Teilung eines Stücks
+def teile_stueck(Q, u_, rng, ZB, ring=False, ecken=True):
+    # Vorbild: SB5 (Reihen, N3, N4, 35 m, Sprung), SB6 (Breiten), SB16 (Eckgrundstück bis zur Tiefe beider Reihen, Hof, gerade Rückgrenze;
+    # ring: „wenige breite Grundstücke rund um einen Innenhof“, Blockrand rundum N4 mit der Tiefe der Kopfzone)
+    code = u_['code']; cap = TIEFE_MAX if code in MIT_TIEFE_MAX else None; spr = code in MIT_SPRUNG
     S = [e for e in seiten(kanten(Q, ZB)) if e['L'] >= 3]
     if not S: return [], [Q]
-    front = max(S, key=lambda e: e['L']); u = front['u']; rest = Q; teile_ = []; reste = []; blockrand = u_['code'] in TE.BLOCKRAND; kopf_ids = set(); kopf_info = []
-    if blockrand:
-        for e in S:
-            if abs(e['u'] @ u) < math.cos(math.radians(45)) and e['L'] >= TE.KOPF_AB and e['L'] < front['L']:
-                KT = TE.KOPF_TIEFE_JE.get(u_['code'], TE.KOPF_TIEFE); c0 = e['n'] @ e['a']
-                Z = shapely.union_all(schnitt(rest, e['n'], c0 + KT)); rest = shapely.union_all(schnitt(rest, -e['n'], -(c0 + KT)))
-                if Z.is_empty: continue
-                kopf_ids.add(id(e))
-                a = np.array([p for t in _teile(Z) for p in t.exterior.coords]) @ e['u']; amin, amax = a.min(), a.max(); mitte = (amax - KT) - (amin + KT)
-                wl = [KT] + (TE.breiten(mitte, u_, rng) if mitte >= u_['min'] else []) + [amax - amin - KT - (mitte if mitte >= u_['min'] else 0)]
-                if mitte < u_['min']: wl = [(amax - amin) / 2] * 2
-                r_ = Z; kz = []
-                for s in np.cumsum(wl)[:-1]:
-                    # Schnitt rechtwinklig zur Querstraße an der Stelle (N3, wie die Reihen; vorher zur Sehne der Seite – an leicht gebogenen
-                    # Querstraßen bis 10° schief, P4)
-                    c = amin + s; _, pt, _ = _lokal(e, c); _, q1, _ = _lokal(e, c - u_['ziel'] / 2); _, q2, _ = _lokal(e, c + u_['ziel'] / 2)
-                    d = q2 - q1; d = d / (np.linalg.norm(d) or 1); d = d if d @ e['u'] >= 0 else -d
-                    A = shapely.union_all(schnitt(r_, d, d @ pt))
-                    if not A.is_empty: kz.append(dict(P=A, seite=e, art='kopf'))
-                    r_ = shapely.union_all(schnitt(r_, -d, -(d @ pt)))
-                if not r_.is_empty: kz.append(dict(P=r_, seite=e, art='kopf'))
-                teile_ += kz; kopf_info.append((e, c0 + KT, kz))
-    if rest.is_empty: return teile_, reste
-    # Tragende Seiten: jede Straßenseite ab 24 m bzw. 2 × min, die keine Kopfzone hat (SB5-Zusatz (a), beschlossen 16.11., 19:04: „Jede Straßenseite
-    # eines Blocks bekommt Grundstücke rechtwinklig zu ihr“) – auch schräge Seiten dreieckiger Blöcke; die längste zuerst
-    TR = sorted([e for e in S if e['L'] >= max(24.0, 2 * u_['min']) and rest.distance(e['linie']) < 1.0 and id(e) not in kopf_ids],
-                key=lambda e: -e['L']) or [front]
-    def runde(cap):
-        frei = rest; out = []; rr = []
-        for e in TR:
-            # Bereich der Seite: nur dort, wo sie liegt (Länge ± max), wie Fassung 4
-            lo_ = e['a'] @ e['u'] - u_['max']; hi_ = e['b'] @ e['u'] + u_['max']
-            lo_, hi_ = min(lo_, hi_), max(lo_, hi_)
-            bereich = shapely.union_all([t for t in _teile(frei.intersection(halb(e['u'], hi_)).intersection(halb(-e['u'], -lo_)))])
-            if bereich.is_empty: continue
-            vergeben = rest.difference(frei)
-            fe = np.array([q for t in _teile(vergeben) for q in t.exterior.coords[:-1] if Q.exterior.distance(Point(q)) > 1.0]) if not vergeben.is_empty else np.zeros((0, 2))
-            p_, r_ = reihe(bereich, rest, e, u_, rng, TR, cap, fe)
-            out += p_; frei = frei.difference(shapely.union_all([g['P'] for g in p_])) if p_ else frei
-        rr = [t for t in _teile(frei) if t.area > .05]
-        return out, rr
-    cap = TIEFE_MAX if blockrand else None
-    zustand = rng.bit_generator.state
-    p_, r_ = runde(cap)
-    if cap is not None and r_ and sum(t.area for t in r_) < 2 * UEBLICH[u_['code']]:
-        rng.bit_generator.state = zustand; p_, r_ = runde(None)        # kleiner Rest: die Reihen reichen bis zur Mitte (Entscheidung 22:17)
-    # Eckgrundstück an der Kopfzone (N4 mit N3): Die Kopflinie läuft parallel zur Querstraße und träfe die lange Straße an einem schiefen Block
-    # schräg – die Seitengrenze zwischen Eckgrundstück und erstem Reihengrundstück stünde dann nicht rechtwinklig zur eigenen Front (Bild 3 von
-    # 18:05, „Zickzack an schiefen Ecken“). Diese eine Grenze wird rechtwinklig zur langen Straße gestellt, durch den Punkt, an dem die Kopflinie
-    # die Straße trifft; Eckgrundstück und Reihengrundstück tauschen das Dreieck dazwischen.
-    for e, ck, kz in kopf_info:
-        kl = LineString([e['a'] + e['n'] * (ck - e['n'] @ e['a']) - e['u'] * 500, e['a'] + e['n'] * (ck - e['n'] @ e['a']) + e['u'] * 500])
-        for f in TR:
-            h = kl.intersection(_verlaengert(f, 5.0))
-            if h.is_empty or h.geom_type != 'Point': continue
-            P_ = np.array(h.coords[0]); Pp = Point(P_)
-            K = min(kz, key=lambda g: g['P'].distance(Pp)) if kz else None
-            R = [g for g in p_ if g['seite'] is f and g['P'].distance(Pp) < 1.0]
-            if K is None or K['P'].distance(Pp) > 1.0 or not R: continue
-            R = max(R, key=lambda g: gemeinsam(g['P'], K['P']))
-            if gemeinsam(R['P'], K['P']) < 1.0: continue
-            c = f['u'] @ P_; _, q1, _ = _lokal(f, c - u_['ziel'] / 2); _, q2, _ = _lokal(f, c + u_['ziel'] / 2)
-            d = q2 - q1; d = d / (np.linalg.norm(d) or 1)
-            U2 = K['P'].union(R['P']); A = shapely.union_all(schnitt(U2, d, d @ P_)); B = shapely.union_all(schnitt(U2, -d, -(d @ P_)))
-            if A.geom_type != 'Polygon' or B.geom_type != 'Polygon' or min(A.area, B.area) < .3 * min(K['P'].area, R['P'].area): continue
-            if A.intersection(K['P']).area < B.intersection(K['P']).area: A, B = B, A
-            K['P'], R['P'] = A, B
-    return teile_ + p_, reste + r_
+    front = max(S, key=lambda e: e['L'])
+    KT = TE.KOPF_TIEFE_JE.get(code, TE.KOPF_TIEFE)
+    if ring:                                                           # jede Straßenseite ab min trägt eine Reihe der Tiefe KT, innen ein Hof
+        lang = sorted([e for e in S if e['L'] >= u_['min']], key=lambda e: -e['L']) or [front]; kopf = []
+    else:
+        lang = sorted([e for e in S if abs(e['u'] @ front['u']) >= math.cos(math.radians(45)) and e['L'] >= max(LANG_AB, 2 * u_['min'])], key=lambda e: -e['L']) or [front]
+        kopf = [e for e in S if code in TE.BLOCKRAND and abs(e['u'] @ front['u']) < math.cos(math.radians(45)) and e['L'] >= TE.KOPF_AB and e['L'] < front['L']]
+    # --- Tiefen der Längsseiten: Strahlen rechtwinklig zur Front (jeden Meter, ohne die äußeren 15 %)
+    info = {}
+    for e in (lang if not ring else []):
+        cs = np.arange(e['a'] @ e['u'], e['b'] @ e['u'], 1.0); m_ = len(cs); cs = cs[int(m_ * .15):max(int(m_ * .85), int(m_ * .15) + 1)] if m_ > 4 else cs
+        H = []; geg = []
+        for c in cs:
+            k, pt = _lokal(e, c); h, ende = strahl(Q, pt, k['n']); H.append(h)
+            g_ = None
+            for f in lang:
+                if f is not e and f['linie'].distance(Point(ende)) < 1.5: g_ = f
+            geg.append(g_)
+        info[id(e)] = dict(cs=cs, H=np.array(H), geg=geg)
+    if ring:
+        for e in lang: info[id(e)] = dict(tiefe=KT, fuellt=None, geg=[])
+    erst = []                                                          # Seiten, die ihre Tiefe selbst wählen; die Gegenseiten füllen
+    for e in (lang if not ring else []):
+        gegen_von = [f for f in erst if any(g is f for g in info[id(e)]['geg'])]
+        info[id(e)]['fuellt'] = gegen_von[0] if gegen_von else None
+        if not gegen_von: erst.append(e)
+    def wunsch(e, H, gegen):
+        if gegen:
+            if H < 2 * REIHE_MIN: return H                                 # zu flach für zwei Reihen: ein Grundstück durch
+            d = H / 2 + (SPRUNG / 2 if spr else 0)
+            d = min(d, H - REIHE_MIN)
+        else:
+            d = H
+        if cap is not None:
+            if d > cap + .5: d = cap if H - cap >= HOF_MIN or gegen else max(REIHE_MIN, H - HOF_MIN)
+        return d
+    for e in (lang if not ring else []):
+        I = info[id(e)]
+        if I['fuellt'] is not None: continue
+        w = [wunsch(e, h, g is not None) for h, g in zip(I['H'], I['geg'])] or [cap or 20.0]
+        if spr: I['stufe_fn'] = (I['cs'], np.array([stufe(x, True) for x in w]))       # je Meter die Stufe; das Grundstück nimmt die an seiner Mitte
+        else: I['tiefe'] = float(min(w))                                                # gerade Rückgrenze über die ganze Reihe
+    def fuell_tiefe(G):
+        # Gegenseite: bis zur Rückgrenze der ersten Reihe, höchstens 35 m; was dahinter bleibt, ist ein Hof von mindestens 12 m (SB16 b)
+        if cap is None or G <= cap + .5: return G
+        return cap if G - cap >= HOF_MIN else stufe(max(REIHE_MIN, G - HOF_MIN), spr)
+    def tiefe_bei(e, c):
+        I = info[id(e)]
+        if 'tiefe' in I: return I['tiefe']
+        if 'stufe_fn' in I:
+            cs, st = I['stufe_fn']
+            return float(st[int(np.argmin(np.abs(cs - c)))]) if len(cs) else (cap or 20.0)
+        return None                                                    # füllt bis zur Gegenseite
+    # --- Reihen in Reihenfolge: Ecken, Kopfreihen, erste Längsreihen, füllende Längsreihen
+    reihen = [dict(s=e, art='lang') for e in lang] + [dict(s=e, art='kopf') for e in kopf]
+    for r in reihen: r['lo'] = r['s']['a'] @ r['s']['u'] - BIG; r['hi'] = r['s']['b'] @ r['s']['u'] + BIG
+    frei = Q; teile_ = []
+    def end_tiefe(r, am_ende):
+        e = r['s']
+        if r['art'] == 'kopf': return KT
+        c = (e['b'] @ e['u'] - 5) if am_ende else (e['a'] @ e['u'] + 5)
+        d = tiefe_bei(e, c)
+        if d is None:                                                  # füllend: Abstand bis zur Rückgrenze der Gegenseite an dieser Stelle
+            f = info[id(e)]['fuellt']; k, pt = _lokal(e, c)
+            df = tiefe_bei(f, f['u'] @ pt) or 0
+            hh = LineString([pt + k['n'] * .05, pt + k['n'] * 600]).intersection(_verlaengert(f, 60).offset_curve(df, join_style='mitre'))
+            d = fuell_tiefe(min((Point(pt).distance(g) for g in getattr(hh, 'geoms', [hh]) if not hh.is_empty), default=cap or 30.0))
+        return d
+    # Ecken (SB16 b): je zwei Reihen, deren Seiten an einer Blockecke aneinanderstoßen
+    for r1 in (reihen if ecken else []):
+        for r2 in reihen:
+            if r1 is r2 or np.linalg.norm(r1['s']['b'] - r2['s']['a']) > 6.0: continue
+            k1 = _endkante(r1['s'], -1); k2 = _endkante(r2['s'], 0)
+            A_ = np.array([k1['u'], -k2['u']]).T
+            if abs(np.linalg.det(A_)) < 1e-6: continue
+            t = np.linalg.solve(A_, k2['a'] - k1['a']); C = k1['a'] + k1['u'] * t[0]
+            alpha = math.degrees(math.acos(np.clip(-k1['u'] @ k2['u'], -1, 1)))
+            if not ECK_WINKEL[0] <= alpha <= ECK_WINKEL[1]: continue
+            d1 = end_tiefe(r1, True); d2 = end_tiefe(r2, False)
+            # Schnittpunkt X der beiden Rückgrenzen – aus denselben Linien wie die Reihen (versetzte Straßenlinie), sonst Versätze unter 1 m (P10)
+            L1 = _verlaengert(r1['s'], 60.0); L2 = _verlaengert(r2['s'], 60.0)
+            h = L1.offset_curve(d1, join_style='mitre').intersection(L2.offset_curve(d2, join_style='mitre'))
+            pts = [np.array(q) for g in getattr(h, 'geoms', [h]) if not g.is_empty for q in getattr(g, 'coords', [])]
+            if not pts: continue
+            X = min(pts, key=lambda q: np.linalg.norm(q - C))
+            PA = np.array(L1.interpolate(L1.project(Point(X))).coords[0]); PB = np.array(L2.interpolate(L2.project(Point(X))).coords[0])
+            t1 = _tangente(L1, PA); t2 = _tangente(L2, PB)
+            if (X - C) @ k1['u'] > 0 or (X - C) @ k2['u'] < 0: continue      # X muss im Winkel liegen
+            if np.linalg.norm(PA - C) > 2.5 * TIEFE_MAX or np.linalg.norm(PB - C) > 2.5 * TIEFE_MAX: continue
+            # Eckgrundstück: zwischen den beiden Seitengrenzen (rechtwinklig zur Straße in PA bzw. PB) und innerhalb der Tiefe einer der beiden Reihen
+            E_ = _poly(frei.intersection(halb(-t1, -(t1 @ PA))).intersection(halb(t2, t2 @ PB)).intersection(band(r1['s'], d1).union(band(r2['s'], d2))))
+            if E_.is_empty or E_.area < 20: continue
+            teile_.append(dict(P=E_, seite=r1['s'], art='eck')); frei = _poly(frei.difference(E_))
+            r1['hi'] = min(r1['hi'], PA @ r1['s']['u']); r2['lo'] = max(r2['lo'], PB @ r2['s']['u'])
+            r1['hi_schnitt'] = (t1, PA); r2['lo_schnitt'] = (t2, PB)        # genau auf der Seitengrenze des Eckgrundstücks (rechtwinklig zur Endkante)
+    # Reihen
+    schritte = {}                                                       # Sprünge der ersten Reihen: Punkte, an denen die Gegenseite eine Grenze setzt
+    for r in sorted(reihen, key=lambda r: (r['art'] != 'kopf', info.get(id(r['s']), {}).get('fuellt') is not None)):
+        e = r['s']; u = e['u']
+        lo = r['lo'] if r['lo'] > -BIG / 2 else e['a'] @ u; hi = r['hi'] if r['hi'] < BIG / 2 else e['b'] @ u
+        if DBG: print('Reihe', r['art'], 'L=%.0f' % e['L'], 'lo/hi %.1f %.1f' % (lo, hi), 'füllt' if r['art'] == 'lang' and info[id(e)]['fuellt'] is not None else '')
+        if hi - lo < 1.0: continue
+        wl = TE.breiten(hi - lo, u_, rng); pos = list(lo + np.cumsum(wl)[:-1])
+        fuellt = r['art'] == 'lang' and info[id(e)]['fuellt'] is not None
+        if fuellt:                                                      # an die Sprünge der Gegenseite anschließen (SB16 a: keine Kerbe)
+            for sp in schritte.get(id(info[id(e)]['fuellt']), []):
+                k_, _ = _lokal(e, sp @ u); s = (k_['a'] + k_['u'] * ((sp - k_['a']) @ k_['u'])) @ u      # Fußpunkt der Ecke auf dem Straßenstück: der Schnitt geht durch sie
+                if not lo + 1 < s < hi - 1: continue
+                if pos:
+                    j = int(np.argmin([abs(p - s) for p in pos])); neu = sorted(pos[:j] + [s] + pos[j + 1:])
+                    br = np.diff([lo] + neu + [hi])
+                    if br.min() >= u_['min'] * .7 and br.max() <= u_['max'] * 1.3: pos = neu; continue
+                neu = sorted(pos + [s]); br = np.diff([lo] + neu + [hi])
+                if br.min() >= u_['min'] * .7: pos = neu
+        # Schnitte: rechtwinklig zum Straßenstück, an dem sie beginnen (N3)
+        sch = []
+        for c in pos:
+            k, pt = _lokal(e, c); sch.append((k['u'], pt, k['n']))
+        tief_r = KT if r['art'] == 'kopf' else (cap or 400.0)
+        weg = True
+        while weg and len(sch) > 1:                                     # kreuzen sich zwei Grenzen vor der Rückgrenze: eine entfällt (SB16 b)
+            weg = False
+            for i in range(len(sch) - 1):
+                (u1, p1, n1), (u2, p2, n2) = sch[i], sch[i + 1]
+                A_ = np.array([n1, -n2]).T
+                if abs(np.linalg.det(A_)) < 1e-9: continue
+                st = np.linalg.solve(A_, p2 - p1)
+                if 0 < st[0] < tief_r + 5 and 0 < st[1] < tief_r + 5:
+                    sch.pop(i + 1 if i + 1 < len(sch) - 1 or i == 0 else i); weg = True; break
+        # Streifen zwischen den Schnitten, dann je Streifen die Tiefe
+        rest = frei
+        if 'lo_schnitt' in r: uu, pp = r['lo_schnitt']; rest = rest.intersection(halb(-uu, -(uu @ pp)))
+        if 'hi_schnitt' in r: uu, pp = r['hi_schnitt']; rest = rest.intersection(halb(uu, uu @ pp))
+        streifen = []
+        for uu, pt, _ in sch:
+            streifen.append(_poly(rest.intersection(halb(uu, uu @ pt)))); rest = _poly(rest.intersection(halb(-uu, -(uu @ pt))))
+        streifen.append(rest)
+        grenzen = [lo] + [pt @ u for uu, pt, _ in sch] + [hi]                 # Lage auf der Achse der Seite (nicht des Straßenstücks)
+        vor = None; neue = []
+        for i, A in enumerate(streifen):
+            if A.is_empty: continue
+            cm = (grenzen[i] + grenzen[i + 1]) / 2
+            if r['art'] == 'kopf': d = KT
+            else:
+                d = tiefe_bei(e, cm)
+                if d is None:                                           # füllend bis zur Gegenseite, höchstens 35 m, Hof dahinter ≥ 12 m
+                    k, pt = _lokal(e, cm); G, _ = strahl(_poly(frei), pt, k['n'])
+                    if DBG: print('   füllen: pt', np.round(pt, 1), 'n', np.round(k['n'], 2), 'G %.1f' % G, 'frei enthält', _poly(frei).contains(Point(pt + k['n'] * 1.0)), round(_poly(frei).area))
+                    d = fuell_tiefe(G); d = d + 1.0 if d >= G - .01 else d     # bis zur Rückgrenze: 1 m Zugabe, der Rest liegt dort ohnehin nicht mehr frei
+            P = _poly(A.intersection(band(e, d)))
+            if DBG: print('   Streifen', round(A.area), 'Tiefe %.1f' % d, 'Grundstück', round(P.area), 'Abstand', round(min([t.distance(e['linie']) for t in _teile(P)] or [-1]), 2))
+            vt = sorted(_teile(P), key=lambda t: t.distance(e['linie']))
+            if not vt or vt[0].distance(e['linie']) > 1.0: continue
+            neue.append(dict(P=vt[0], seite=e, art='kopf' if r['art'] == 'kopf' else 'reihe', tiefe=d, c=cm))
+        # Sprünge merken (Ecke der Rückgrenze an der Grenze zweier Grundstücke mit verschiedener Tiefe)
+        for g, h in zip(neue, neue[1:]):
+            if abs(g['tiefe'] - h['tiefe']) > 1.0:
+                gr_ = g['P'].boundary.intersection(h['P'].boundary)
+                if not gr_.is_empty:
+                    pts = [np.array(q) for x in getattr(gr_, 'geoms', [gr_]) for q in getattr(x, 'coords', [])]
+                    if pts: schritte.setdefault(id(e), []).append(max(pts, key=lambda q: (q - e['a']) @ e['n']))
+        for g in neue:
+            teile_.append(g); frei = _poly(frei.difference(g['P']))
+    return teile_, [t for t in _teile(frei) if t.area > .05]
 
-# ---------------------------------------------------------------- Aufräumen
+# ---------------------------------------------------------------- Aufräumen: zusammenlegen statt flicken (SB16 b, c)
 def _ecken(P):
     """Ecken (Winkel, Punkt) der konvexen Hülle wie Prüfung F13: fast gerade über 160° entfallen, Kanten unter 1,5 m werden ein Punkt."""
     pts = [np.array(q) for q in np.array(P.convex_hull.exterior.coords)[:-1]] if P.convex_hull.geom_type == 'Polygon' else []
@@ -365,7 +431,7 @@ def _innen_spitz(P, bl_ecken):
         xy = np.array(t.exterior.coords)[:-1]
         for k in range(len(xy)):
             a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = a - b, c - b; l = np.linalg.norm(u1) * np.linalg.norm(u2)
-            if l < 1e-9: continue
+            if l < 1e-9 or np.linalg.norm(u1) < .05 or np.linalg.norm(u2) < .05: continue
             w = math.degrees(math.acos(np.clip(u1 @ u2 / l, -1, 1)))
             if w < 30 and not any(np.linalg.norm(b - q) < 6 for q in bl_ecken): out.append(b)
     return out
@@ -376,7 +442,7 @@ def keil(P, bhull, bl_ecken):
     if not ek: return False
     erlaubt = lambda w, b: any(np.linalg.norm(b - bb) < 9 and bw < w + 15 for bw, bb in bhull)
     if len(ek) == 3 and not any(erlaubt(w, b) for w, b in ek if w < 60): return True
-    return any(w < 30 and not erlaubt(w, b) for w, b in ek)
+    return any(w < 30 and not erlaubt(w, b) for w, b in ek) or bool(_innen_spitz(P, bl_ecken))
 
 def gemeinsam(A, B):
     return A.boundary.intersection(B.buffer(.05)).length
@@ -384,18 +450,27 @@ def gemeinsam(A, B):
 def front_laenge(P, ZB):
     return P.boundary.intersection(ZB).length
 
-def aufraeumen(Pblock, U, reste, u_, ZB, rng):
-    # Vorbild: SB5 (Keile nur an spitzer Blockecke; Rest groß = Hof, Hamburg Neustadt Kohlhöfen; klein → Nachbar), SB6 (Front ≥ min), SB13 (Gang 6 m)
-    bhull = _ecken(Pblock)
-    bl_ecken = []
+def _ecken_zahl(P):
+    """Ecken mit Knick ab 20° (wie Prüfung P12)."""
+    n = 0
+    for t in _teile(P):
+        xy = np.array(t.exterior.coords)[:-1]
+        for k in range(len(xy)):
+            a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = b - a, c - b
+            if np.linalg.norm(u1) > 1e-6 and np.linalg.norm(u2) > 1e-6 and _knick(u1 / np.linalg.norm(u1), u2 / np.linalg.norm(u2)) >= 20: n += 1
+    return n
+
+def aufraeumen(Pblock, U, reste, u_, ZB):
+    # Vorbild: SB16 b, c (zusammenlegen zu weniger, größeren Grundstücken; bis 2 × max), SB5 (Keile nur an spitzer Blockecke; Rest groß = Hof,
+    # Hamburg Kohlhöfen), SB13 (Gang 6 m)
+    bhull = _ecken(Pblock); bl_ecken = []
     for t in _teile(Pblock):
         xy = np.array(t.exterior.coords)[:-1]
         for k in range(len(xy)):
             a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = a - b, c - b; l = np.linalg.norm(u1) * np.linalg.norm(u2)
             if l > 1e-9 and math.degrees(math.acos(np.clip(u1 @ u2 / l, -1, 1))) < 60: bl_ecken.append(b)
     U = [dict(g) for g in U] + [dict(P=r, seite=None, art='rest') for r in reste if r.area > .5]
-    # Reste, die aneinander liegen, zusammenfassen
-    ch = True
+    ch = True                                                           # Reste, die aneinander liegen, sind ein Rest
     while ch:
         ch = False; R_ = [g for g in U if g['art'] == 'rest']
         for i, g in enumerate(R_):
@@ -404,10 +479,10 @@ def aufraeumen(Pblock, U, reste, u_, ZB, rng):
             if ch: break
     gross = 2 * UEBLICH.get(u_['code'], 1e9)
     for g in U:
-        if g['art'] == 'rest' and g['P'].area >= gross: g['art'] = 'hof'
+        if g['art'] == 'rest' and g['P'].area >= gross and min(g['P'].minimum_rotated_rectangle.exterior.length / 4, 1e9) >= HOF_MIN / 2: g['art'] = 'hof'
     def schlecht(g):
         if g['art'] == 'rest': return True
-        if g['art'] not in ('reihe', 'kopf'): return False
+        if g['art'] not in ('reihe', 'kopf', 'eck', 'zus'): return False
         return g['P'].area < u_['min'] * 8 or front_laenge(g['P'], ZB) < u_['min'] - .5 or keil(g['P'], bhull, bl_ecken)
     fest = set()
     for _ in range(500):
@@ -417,15 +492,23 @@ def aufraeumen(Pblock, U, reste, u_, ZB, rng):
         for h in U:
             if h is g: continue
             l = gemeinsam(g['P'], h['P'])
-            if l > .5 and (best is None or (h['art'] != 'rest', l) > best[0]): best = ((h['art'] != 'rest', l), h)
+            if l <= .5: continue
+            neu = _poly(shapely.union_all([h['P'], g['P']]).buffer(.01, join_style='mitre').buffer(-.01, join_style='mitre'))
+            if neu.geom_type != 'Polygon': continue
+            fl = front_laenge(neu, ZB)
+            if g['art'] != 'rest' and h['art'] != 'hof' and keil(neu, bhull, bl_ecken): continue     # nur zusammenlegen, wenn das Ergebnis selbst sauber ist
+            # einfachste Form zuerst (SB16 a): wenige Ecken, rechteckig; zusammengelegt höchstens 2 × max breit (SB16 c); Höfe nehmen Reste
+            wert = (h['art'] != 'rest', fl <= 2 * u_['max'] + .5 or h['art'] == 'hof', -_ecken_zahl(neu), round(rechteckig(neu), 2), l)
+            if best is None or wert > best[0]: best = (wert, h, neu)
         if best is None: fest.add(id(g)); continue
-        h = best[1]; neu = shapely.union_all([h['P'], g['P']]).buffer(0)
-        if os.environ.get('GT_DEBUG'): print('merge', g['art'], round(g['P'].area), 'front', round(front_laenge(g['P'], ZB), 1), 'keil', keil(g['P'], bhull, bl_ecken), [round(w) for w, _ in _ecken(g['P'])], [(round(q[0],2),round(q[1],2)) for q in _innen_spitz(g['P'], bl_ecken)][:3], list(g['P'].exterior.coords)[:8] if g['P'].area < 100 else '', '→', round(h['P'].area))
-        if neu.geom_type != 'Polygon': neu = neu.buffer(.01, join_style='mitre').buffer(-.01, join_style='mitre')
+        h, neu = best[1], best[2]
+        if DBG: print('zusammen', g['art'], round(g['P'].area), 'Front %.1f' % front_laenge(g['P'], ZB), 'Keil', keil(g['P'], bhull, bl_ecken), 'spitz', [np.round(q) for q in _innen_spitz(g['P'], bl_ecken)][:2], '→', h['art'], round(h['P'].area), 'Ecken', _ecken_zahl(neu))
+        if h['art'] in ('reihe', 'kopf') and g['P'].area > .1 * h['P'].area: h['art'] = 'zus'
         h['P'] = neu; U.remove(g)
+    for g in U: g['P'] = _poly(g['P']) or g['P']
     # Gang für Höfe ohne Straße: 6 m vom breitesten Nachbarn an der Straße, der danach noch min breit ist
     for g in [g for g in U if g['art'] == 'hof' and front_laenge(g['P'], ZB) < GANG - .5]:
-        kand = sorted([h for h in U if h['art'] in ('reihe', 'kopf') and h['seite'] is not None and gemeinsam(g['P'], h['P']) > 1], key=lambda h: -front_laenge(h['P'], ZB))
+        kand = sorted([h for h in U if h['art'] in ('reihe', 'kopf', 'zus') and h['seite'] is not None and gemeinsam(g['P'], h['P']) > 1], key=lambda h: -front_laenge(h['P'], ZB))
         for h in kand:
             u = h['seite']['u']; xs = np.array(h['P'].exterior.coords) @ u
             for st in (shapely.union_all(schnitt(h['P'], u, xs.min() + GANG)), shapely.union_all(schnitt(h['P'], -u, -(xs.max() - GANG)))):
@@ -439,40 +522,74 @@ def aufraeumen(Pblock, U, reste, u_, ZB, rng):
     return U
 
 # ---------------------------------------------------------------- Block, Stadt
-def teile_block(Pb, u_, ZB, seed):
-    rng = np.random.default_rng(seed % (2 ** 32))
-    if u_.get('teilung') != 'front': return [dict(P=Pb, seite=None, art='ganz')]
-    teile_ = []; reste = []
+def eckgrundstuecke(U, ZB):
+    """Endgrundstücke einer Reihe, die auch an einer zweiten Straße liegen, sind Eckgrundstücke (SB5: „die äußeren sind Eckgrundstücke an zwei Straßen“)."""
+    for g in U:
+        if g['art'] in ('reihe', 'zus', 'kopf') and g.get('seite') is not None:
+            eigen = g['P'].boundary.intersection(g['seite']['linie'].buffer(AN + .3)).length
+            if front_laenge(g['P'], ZB) - eigen > 3.0: g['art'] = 'eck'
+    return U
+
+def fehlerzahl(U, Pb, u_, ZB):
+    """Formfehler eines geteilten Blocks wie die Prüfung (P3, P5, P10, P12): Grundlage der Wahl zwischen Reihen, Ring und einem Grundstück (SB16 b)."""
+    cap = TIEFE_MAX if u_['code'] in MIT_TIEFE_MAX else None; bl_ecken = []
+    for t in _teile(Pb):
+        xy = np.array(t.exterior.coords)[:-1]
+        for k in range(len(xy)):
+            a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = a - b, c - b; l = np.linalg.norm(u1) * np.linalg.norm(u2)
+            if l > 1e-9 and math.degrees(math.acos(np.clip(u1 @ u2 / l, -1, 1))) < 60: bl_ecken.append(b)
+    rand = Pb.boundary; f = 0
+    for g in U:
+        P = g['P']; fl = front_laenge(P, ZB)
+        if g['art'] == 'hof':
+            f += fl < GANG - .5; continue
+        f += fl < u_['min'] - .5
+        f += _ecken_zahl(P) > (7 if g.get('gang') else 5)
+        f += len(_innen_spitz(P, bl_ecken))
+        r = P.minimum_rotated_rectangle; rx = np.array(r.exterior.coords); tiefe = max(np.hypot(*(rx[1] - rx[0])), np.hypot(*(rx[2] - rx[1])))
+        if cap is not None and tiefe > cap + .5: f += 1
+        if g['art'] == 'zus' and fl > 2 * u_['max'] + .5: f += 1
+        if g['art'] == 'eck' and fl > 2 * max(2 * u_['max'], TIEFE_MAX) + .5: f += 1
+        for t in _teile(P):                                             # kurze Kanten zwischen zwei Grundstücken mit Knick an beiden Enden (P10)
+            xy = np.array(t.exterior.coords)[:-1]; n = len(xy)
+            for k in range(n):
+                a, b = xy[k], xy[(k + 1) % n]; L = np.linalg.norm(b - a)
+                if L >= 2.0 or L < 1e-6 or Point((a + b) / 2).distance(rand) < .5: continue
+                v0 = a - xy[k - 1]; v2 = xy[(k + 2) % n] - b
+                if np.linalg.norm(v0) > 1e-6 and np.linalg.norm(v2) > 1e-6 and _knick(v0 / np.linalg.norm(v0), (b - a) / L) >= 20 and _knick((b - a) / L, v2 / np.linalg.norm(v2)) >= 20: f += 1
+    return f
+
+def _teile_mit(Pb, u_, ZB, seed, ring, ecken=True):
+    rng = np.random.default_rng(seed % (2 ** 32)); teile_ = []; reste = []
     for Q0 in _teile(Pb):
-        for Q in zerlege(Q0):
-            t_, r_ = teile_stueck(Q, u_, rng, ZB); teile_ += t_; reste += r_
-    U = aufraeumen(Pb, teile_, reste, u_, ZB, rng)
-    # Lückenlos (P2): was zwischen den Teilen fehlt (Rundung), geht an den Nachbarn mit der längsten Grenze
-    fehlt = [t for t in _teile(Pb.difference(shapely.union_all([g['P'] for g in U]))) if t.area > 1e-4]
+        for Q in (zerlege(Q0) if not ring else [Q0]):
+            t_, r_ = teile_stueck(Q, u_, rng, ZB, ring, ecken); teile_ += t_; reste += r_
+    return _fertig(Pb, eckgrundstuecke(aufraeumen(Pb, teile_, reste, u_, ZB), ZB))
+
+def teile_block(Pb, u_, ZB, seed):
+    # Vorbild: SB16 b – Reihen, wo sie gehen; sonst wenige breite Grundstücke um einen Innenhof; ein kleiner Block bleibt ein Grundstück
+    if u_.get('teilung') != 'front': return [dict(P=Pb, seite=None, art='ganz')]
+    kand = [('reihen', _teile_mit(Pb, u_, ZB, seed, False))]
+    f0 = fehlerzahl(kand[0][1], Pb, u_, ZB)
+    if f0: kand.append(('ohne Eckgrundstücke', _teile_mit(Pb, u_, ZB, seed, False, False)))
+    if f0 and u_['code'] in TE.BLOCKRAND: kand.append(('ring', _teile_mit(Pb, u_, ZB, seed, True)))
+    werte = [(fehlerzahl(U, Pb, u_, ZB), i) for i, (n, U) in enumerate(kand)]
+    f, i = min(werte)
+    if f and Pb.area <= 4 * UEBLICH.get(u_['code'], 0): return [dict(P=Pb, seite=None, art='eins')]     # zu klein für Reihen ohne Fehler
+    if DBG: print('Wahl', kand[i][0], 'Fehler', [w for w, _ in werte])
+    return kand[i][1]
+
+def _fertig(Pb, U):
+    if not U: return [dict(P=Pb, seite=None, art='eins')]
+    fehlt = [t for t in _teile(Pb.difference(shapely.union_all([g['P'] for g in U]))) if t.area > 1e-4]   # lückenlos (P2)
     for t in fehlt:
         h = max(U, key=lambda g: gemeinsam(t, g['P'])); h['P'] = h['P'].union(t)
-    if os.environ.get('GT_DEBUG'): print('nach fehlt', round(Pb.difference(shapely.union_all([g['P'] for g in U])).area, 4), [round(t.area, 4) for t in fehlt])
     for g in U: g['P'] = shapely.union_all(_teile(g['P'].intersection(Pb)))
     U = [g for g in U if not g['P'].is_empty]
-    if os.environ.get('GT_DEBUG'): print('nach schnitt', round(Pb.difference(shapely.union_all([g['P'] for g in U])).area, 4))
-    # Splitter weg (SB5: keine Keile; P10): was an einem Grundstück schmaler als DUENN ist (Zipfel zwischen zwei Reihen, deren Grenzen sich
-    # spitz treffen), geht an den Nachbarn mit der längsten gemeinsamen Grenze – wie die Keile im Aufräumen, nur für Teile eines Grundstücks
-    for _ in range(2 if DUENN > 0 else 0):
-        for g in U:
-            Q = g['P'].buffer(-DUENN / 2, join_style='mitre').buffer(DUENN / 2, join_style='mitre').intersection(g['P'])
-            for t in _teile(g['P'].difference(Q)):
-                if t.area < .01: continue
-                kand = [(gemeinsam(t, h['P']), h) for h in U if h is not g]
-                l, h = max(kand, key=lambda x: x[0]) if kand else (0, None)
-                if h is None or l < .3: continue
-                g['P'] = shapely.union_all(_teile(g['P'].difference(t))); h['P'] = shapely.union_all(_teile(h['P'].union(t)))
-    U = [g for g in U if not g['P'].is_empty]
-    # Kleinstformen weg (SB12 – Linien wie gezeichnet, nicht aus Rechenresten): gemeinsame Kanten gemeinsam vereinfacht (Abweichung höchstens
-    # VEREINFACHT), der Blockrand bleibt genau; so verschwinden Zwischenpunkte aus Schnitten und versetzten Kurven, ohne Lücken zwischen Nachbarn
-    if len(U) > 1:
+    if len(U) > 1:                                                      # gemeinsame Kanten gemeinsam vereinfacht, Blockrand genau (SB12)
         neu = shapely.coverage_simplify([shapely.set_precision(g['P'], .001) for g in U], VEREINFACHT, simplify_boundary=False)
         for g, q in zip(U, neu): g['P'] = shapely.union_all(_teile(shapely.make_valid(q)))
-        for g in U:                                              # abgetrennte Kleinstteile (unter 1 m²) an den Nachbarn mit der längsten Grenze
+        for g in U:                                                     # abgetrennte Kleinstteile (unter 1 m²) an den Nachbarn
             t = _teile(g['P'])
             if len(t) < 2: continue
             gross_ = max(t, key=lambda x: x.area)
@@ -486,7 +603,6 @@ def teile_block(Pb, u_, ZB, seed):
 def linien(U, Pb):
     """Gemeinsame Kanten der Grundstücke (SB12): Ränder ohne den Blockrand."""
     rand = Pb.boundary.buffer(.05)
-    # auf 5 cm gerastert: fast deckungsgleiche Ränder zweier Nachbarn (Abweichung um 1 cm) werden eine Linie, nicht zwei übereinander
     L = shapely.set_precision(shapely.union_all([g['P'].boundary for g in U]), .05).difference(rand)
     L = shapely.ops.linemerge(L) if not L.is_empty and L.geom_type != 'LineString' else L
     out = []
@@ -518,4 +634,5 @@ if __name__ == '__main__':
     D['grundstuecke'] = gs; D['linien'] = li
     if '--probe' in a: D['probe'] = dict(stellen=PROBE, r=PROBE_R)
     json.dump(D, open(aus, 'w'), separators=(',', ':'))
-    print(json.dumps(dict(grundstuecke=len(gs), linien=len(li), hoefe=sum(g['art'] == 'hof' for g in gs), gaenge=sum(bool(g.get('gang')) for g in gs), aus=aus)))
+    print(json.dumps(dict(grundstuecke=len(gs), linien=len(li), hoefe=sum(g['art'] == 'hof' for g in gs), gaenge=sum(bool(g.get('gang')) for g in gs),
+                          ecken=sum(g['art'] == 'eck' for g in gs), zusammengelegt=sum(g['art'] == 'zus' for g in gs), aus=aus)))

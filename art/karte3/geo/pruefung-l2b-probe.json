@@ -1,0 +1,189 @@
+{
+ "stand": "art/karte3/geo/stand-l2-probe.json",
+ "P1": {
+  "luecke_m2": 0,
+  "ueberlappung_m2": 0,
+  "luecke_gesamt_m2": 6.4,
+  "ueberlappung_gesamt_m2": 12.3,
+  "luecke_stuecke_ueber_1m2": 1,
+  "stellen": [
+   [
+    1722,
+    975,
+    1.3
+   ],
+   [
+    76,
+    450,
+    1.2
+   ],
+   [
+    1946,
+    989,
+    0.7
+   ],
+   [
+    488,
+    713,
+    0.4
+   ],
+   [
+    82,
+    1300,
+    0.4
+   ],
+   [
+    793,
+    1201,
+    0.4
+   ]
+  ]
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P3": {
+  "ohne_front": 1
+ },
+ "P4": {
+  "schief": 18,
+  "beispiele": [
+   [
+    839,
+    1676
+   ],
+   [
+    1202,
+    1616
+   ],
+   [
+    1202,
+    1616
+   ],
+   [
+    1060,
+    1022
+   ],
+   [
+    912,
+    1673
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 33,
+  "tiefer_35m": 10,
+  "streifen_nur_gezaehlt": 1,
+  "hof_nur_gezaehlt": 13,
+  "ein_grundstueck_je_block_nur_gezaehlt": 0
+ },
+ "P12": {
+  "zu_viele_ecken": 46,
+  "beispiele": [
+   [
+    57,
+    6,
+    986,
+    1824
+   ],
+   [
+    62,
+    6,
+    981,
+    1818
+   ],
+   [
+    63,
+    6,
+    986,
+    1818
+   ],
+   [
+    97,
+    6,
+    1089,
+    1713
+   ],
+   [
+    103,
+    6,
+    1107,
+    1725
+   ],
+   [
+    113,
+    6,
+    1113,
+    1666
+   ]
+  ],
+  "je_block_median": 16.0,
+  "bloecke": 54,
+  "grundstuecke": 866
+ },
+ "P7": {
+  "gruenderzeit": 236,
+  "anteil_wie_vorbild": 0.864
+ },
+ "P6": {
+  "lose_enden": 0,
+  "beispiele": []
+ },
+ "P10": {
+  "kurze_grenzkanten": 29,
+  "spitze_winkel": 1,
+  "versatz_ecken_info": 1735,
+  "bildstellen": {
+   "bild1_teilung_befund1": {
+    "kurze": 0,
+    "versatz": 85,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild2_bahnhofsviertel": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_unten_rechts": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_klein": {
+    "kurze": 0,
+    "versatz": 6,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_oben_rechts": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild4_altstadt_gassen": {
+    "kurze": 4,
+    "versatz": 194,
+    "spitz": 0,
+    "lose": 0
+   }
+  }
+ },
+ "grenzen_eingehalten": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false,
+  "P6": true,
+  "P7": true,
+  "P10": false,
+  "P12": false
+ },
+ "bildstellen_teilung_angeschlagen": false
+}
