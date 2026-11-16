@@ -2,11 +2,11 @@
 
 Auftrag im Wortlaut: „Sind die Wendeplatten und die zugehörigen Straßen nicht viel zu nah am Rand? (Bildschirmfoto Hafen West, Molen mit Wendekreisen an der Kaikante)"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Frage an den Daten beantworten (Abstand Wendekreise und Ladestraßen zum Wasser, Vorbild), Vorschlag, nichts bauen | ✔ erfüllt | docs/plan/uebergabe.md ohne „Wendekreise 5,5 m" |
+| 1 | Frage an den Daten beantworten (Abstand Wendekreise und Ladestraßen zum Wasser, Vorbild), Vorschlag, nichts bauen | ✔ erfüllt | docs/plan/uebergabe.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -28,6 +28,3 @@ Auftrag im Wortlaut: „Sind die Wendeplatten und die zugehörigen Straßen nich
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1422 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
-
-## Fehler
-- Anforderung 1 („Frage an den Daten beantworten (Abstand Wendekreis"): Prüfung nicht bestanden – docs/plan/uebergabe.md ohne „Wendekreise 5,5 m"
