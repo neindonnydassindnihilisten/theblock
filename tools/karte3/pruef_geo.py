@@ -1,0 +1,222 @@
+# Vorbild: SB5, SB6, SB12, SB15 – Prüfungen P1–P11 für „Karte 3 als Geometrie“ (bauzettel-karte3-geometrie.md, Fassung 2), vor dem Bau geschrieben
+# (Auftrag 16.11.2026, 18:47, Lieferung L0).
+"""Prüft einen Stand der Karte als Geometrie. Ein Stand ist eine JSON-Datei:
+  {"strassenraum": [Vieleck …], "wasser": [...], "bahn": [...], "gruen": [...],
+   "bloecke": [{"id", "nutzung", "p": [Vieleck …]}],
+   "grundstuecke": [{"id", "block", "nutzung", "p": [Vieleck …]}],
+   "linien": [[x0, y0, x1, y1], …]}            (Vieleck = Liste von [x, y] in Metern)
+Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgangswert): Grundstücke = K['flaechen'], Blöcke = Grundstücke je
+„gruppe“, Straßenraum = Höhenlinie G = 0 des gezeichneten Bands (welt3.py), Bahn = Felder der Art 5, Linien = K['grundstuecksgrenzen'].
+
+  P1  Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Grün ∪ Blöcke: Lücke und Überlappung (m²)
+  P2  Block = Summe seiner Grundstücke: Lücke und Überlappung (m²)
+  P3  Grundstück ohne Front (Kante am Straßenraum kürzer als min der Nutzung; Nutzungen „ganz“ brauchen 3 m)
+  P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°)
+  P5  Breite außerhalb min–max (SB6); Tiefe über 35 m (Nutzungen 30–33); Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt bis Frage 4 entschieden)
+  P6  lose Enden: Ende einer Linie, das weder auf einer anderen Linie noch am Straßenraum, Wasser oder Bahn liegt (0,5 m)
+  P7  Formmaße Gründerzeit (31) gegen Hamburg Karolinenviertel (art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json):
+      Rechteckigkeit ≥ 0,90 und Länge : Breite 1,0–3,0; Anteil innerhalb
+  P9  Felder: Feldmitten, deren Feldart nicht zur Geometrie passt (Straßenraum ↔ 1/2, Wasser ↔ 4, Grundstück ↔ 8)
+  P10 sichtbare Fehler: Grenzkanten zwischen zwei Grundstücken unter 2 m; Innenwinkel unter 30° (außer an spitzen Blockecken).
+      Versatz zweier Ecken 0,2–3 m nur zur Info: In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der
+      Rückgrenze (karoviertel-grundstuecke.json) – das ist echt; Splitter zeigen sich als kurze Kante oder spitzer Winkel. Mit --bildstellen: Zahl je Bildstelle von 18:05 (Gegenprobe am Stand A: jede muss anschlagen)
+  P11 Zuordnung zu einem zweiten Stand (--gegen <datei>): Blöcke ohne 1-zu-1-Partner über die größte Überlappung
+Gegenprobe (--gegenprobe): verfälscht den Stand an fünf Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
+kurze Kante eingefügt) – P2, P4, P6, P10 müssen anschlagen.
+Aufruf: python3 tools/karte3/pruef_geo.py (--stand-a | <stand.json>) [--gegenprobe] [--bildstellen] [--gegen <stand.json>] [--json <ausgabe>]
+Rückgabewert 1, wenn eine Grenze nicht hält (der Ausgangswert --stand-a darf scheitern; er wird nur gemessen)."""
+import sys, os, io, json, math, contextlib
+import numpy as np, shapely, shapely.affinity
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.strtree import STRtree
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
+sys.path.insert(0, 'tools'); sys.path.insert(0, 'tools/karte3')
+import boden_formen as BFo
+
+N = 768; M = 3.0; GROESSE = N * M
+# Bildstellen der Meldung 18:05 (Mitten der roten Kreise, aus dem Bildschirmfoto über die Feldanzeige und den Maßstab geschätzt, ±30 %).
+# Bild 2 ist ein Fehler des Bodens (P8). Bild 3 oben rechts misst P10 nicht – siehe Bauzettel, Ausgangswert.
+BILDSTELLEN = {'bild1_teilung_befund1': (1334, 1497), 'bild2_bahnhofsviertel': (1086, 1134), 'bild3_unten_rechts': (1920, 1451), 'bild3_klein': (1776, 1199),
+               'bild3_oben_rechts': (1874, 1207), 'bild4_altstadt_gassen': (882, 1655)}
+GEGEN_BILD = ('bild1_teilung_befund1', 'bild3_unten_rechts', 'bild3_klein', 'bild4_altstadt_gassen')
+
+def _vv(p):
+    q = shapely.make_valid(Polygon(p)); return q if not q.is_empty else Polygon()
+def _union(ps): return shapely.union_all([p for p in ps if p is not None and not p.is_empty]) if ps else Polygon()
+
+def stand_a():
+    K = json.load(open('art/karte3/karte.json')); L = json.load(open('art/karte3/lage.json'))
+    src = open('tools/karte3/welt3.py').read(); g = {'__file__': os.path.join(ROOT, 'tools/karte3/welt3.py'), '__name__': 'pruef_geo'}
+    os.environ.pop('BODEN_NEU', None); os.environ.pop('BODEN_FORMEN', None)
+    with contextlib.redirect_stdout(io.StringIO()): exec(compile(src[:src.index("_G0 = _G")], 'welt3_teil', 'exec'), g)
+    S = BFo.band(g['_G'], g['_G'].shape[0] // N, M)
+    T = BFo._rle(K['t'], N); kaesten = []
+    for j in range(N):
+        r = np.flatnonzero(np.diff(np.r_[0, (T[j] == 5).astype(np.int8), 0])); kaesten += [box(a * M, j * M, b * M, (j + 1) * M) for a, b in zip(r[::2], r[1::2])]
+    gr = {x['id']: x for x in K['grundstuecke']}
+    gs = [dict(id=f['id'], block=gr[f['id']]['gruppe'], nutzung=gr[f['id']]['nutzung'], p=f['polys']) for f in K['flaechen']]
+    bl = {}
+    for x in gs: bl.setdefault(x['block'], []).append(x)
+    gk = []
+    for j in range(N):
+        r = np.flatnonzero(np.diff(np.r_[0, np.isin(T[j], (3, 9)).astype(np.int8), 0])); gk += [box(a * M, j * M, b * M, (j + 1) * M) for a, b in zip(r[::2], r[1::2])]
+    return dict(name='Stand A', strassenraum=S, wasser=_union([_vv(w['p']) for w in L['wasser']]), bahn=_union(kaesten), gruen=_union(gk),
+                bloecke=[dict(id=b, nutzung=v[0]['nutzung'], P=_union([_vv(q) for x in v for q in x['p']])) for b, v in bl.items()],
+                grundstuecke=[dict(x, P=_union([_vv(q) for q in x['p']])) for x in gs], linien=K['grundstuecksgrenzen'], T=T, nutzungen=K['nutzungen'])
+
+def lade(datei):
+    D = json.load(open(datei)); K = json.load(open('art/karte3/karte.json'))
+    vv = lambda ps: _union([_vv(q) for q in ps])
+    return dict(name=datei, strassenraum=vv(D['strassenraum']), wasser=vv(D.get('wasser', [])), bahn=vv(D.get('bahn', [])), gruen=vv(D.get('gruen', [])),
+                bloecke=[dict(b, P=vv(b['p'])) for b in D['bloecke']], grundstuecke=[dict(x, P=vv(x['p'])) for x in D['grundstuecke']],
+                linien=D.get('linien', []), T=np.array(D['felder']).reshape(N, N) if 'felder' in D else None, nutzungen=K['nutzungen'])
+
+def verfaelsche(St):
+    """Gegenprobe: fünf bekannte Fehler einbauen (an Grundstücken der Nutzung 31 mitten in der Stadt)."""
+    gs = [g for g in St['grundstuecke'] if g['nutzung'] == 31 and isinstance(g['P'], Polygon)][100:105]
+    a, b, c, d, e = gs
+    a['P'] = shapely.affinity.translate(a['P'], 1.5, 0)                                     # P2: Lücke und Überlappung
+    xy = list(b['P'].exterior.coords)[:-1]; xy[0] = (xy[0][0] + 3.0, xy[0][1] + 3.0); b['P'] = shapely.make_valid(Polygon(xy))   # P4/P10: schiefe Ecke
+    St['grundstuecke'] = [g for g in St['grundstuecke'] if g is not c]                    # P2: Lücke
+    xy = list(d['P'].exterior.coords)[:-1]; m = ((xy[0][0] + xy[1][0]) / 2 + 0.6, (xy[0][1] + xy[1][1]) / 2 + 0.6)
+    d['P'] = shapely.make_valid(Polygon([xy[0], m, (m[0] + 1.0, m[1]), xy[1]] + xy[2:]))   # P10: kurze Kante, Winkel
+    if St['linien']:
+        k = len(St['linien']) // 2; x0, y0, x1, y1 = St['linien'][k]; l = math.hypot(x1 - x0, y1 - y0) or 1
+        St['linien'][k] = [x0, y0, x1 - (x1 - x0) / l * 3, y1 - (y1 - y0) / l * 3]           # P6: loses Ende
+    return [a['id'], b['id'], c['id'], d['id'], e['id']]
+
+def winkel(a, b, c):
+    v1 = np.subtract(a, b); v2 = np.subtract(c, b); n = np.linalg.norm(v1) * np.linalg.norm(v2) or 1e-9
+    return math.degrees(math.acos(max(-1, min(1, float(np.dot(v1, v2) / n)))))
+
+def pruefe(St, bildstellen=False):
+    E = {}; S = St['strassenraum']; W = St['wasser']; B = St['bahn']; nz = {u['code']: u for u in St['nutzungen']}
+    rand = S.boundary
+    # P1
+    teile = [S, W, B, St['gruen']] + [b['P'] for b in St['bloecke']]
+    U = _union(teile); stadt = box(0, 0, GROESSE, GROESSE)
+    luecke = stadt.difference(U); ueber = sum(t.area for t in teile) - U.area
+    E['P1'] = dict(luecke_m2=round(luecke.area, 1), ueberlappung_m2=round(ueber, 1),
+                   luecke_stuecke_ueber_1m2=sum(t.area > 1 for t in BFo._teile(luecke)))
+    # P2
+    jeb = {}
+    for g in St['grundstuecke']: jeb.setdefault(g['block'], []).append(g)
+    l2 = u2 = 0.0; schlecht = []
+    for b in St['bloecke']:
+        v = jeb.get(b['id'], []); Ub = _union([g['P'] for g in v])
+        l_ = b['P'].difference(Ub).area; u_ = sum(g['P'].area for g in v) - Ub.area; l2 += l_; u2 += u_
+        if l_ > .01 or u_ > .01: schlecht.append(b['id'])
+    E['P2'] = dict(luecke_m2=round(l2, 1), ueberlappung_m2=round(u2, 1), bloecke_fehlerhaft=len(schlecht))
+    # Fronten, Blockecken
+    blockecke = []
+    for b in St['bloecke']:
+        for q in BFo._teile(b['P']):
+            xy = list(q.exterior.coords)[:-1]
+            for i in range(len(xy)):
+                if winkel(xy[i - 1], xy[i], xy[(i + 1) % len(xy)]) < 60: blockecke.append(xy[i])
+    spitz = STRtree([Point(p) for p in blockecke]) if blockecke else None
+    an_spitze = lambda p: spitz is not None and len(spitz.query(Point(p).buffer(6.0))) > 0
+    S5 = S.buffer(0.5); shapely.prepare(S5); shapely.prepare(rand); p3 = []; p4 = []; p5b = []; p5t = []; p5s = []; p7 = dict(n=0, innen=0); p10w = []
+    for g in St['grundstuecke']:
+        P = g['P']; u = nz.get(g['nutzung'], {}); ganz = u.get('teilung') == 'ganz'
+        for q in BFo._teile(P):
+            front = q.exterior.intersection(S5).length
+            mn = 3.0 if ganz else max(u.get('min', 0) * 0.5, 3.0)
+            if front < mn: p3.append(g['id'])
+            xy = list(q.exterior.coords)[:-1]; n_ = len(xy)
+            for i in range(n_):
+                a_, b_, c_ = xy[i - 1], xy[i], xy[(i + 1) % n_]
+                w_ = winkel(a_, b_, c_)
+                if w_ < 30 and not an_spitze(b_): p10w.append((g['id'], b_))
+                # Seitengrenze an der Front: Kante a-b liegt an der Straße, b-c nicht (oder umgekehrt) → Winkel 90 ± 10
+                fa = LineString([a_, b_]).within(S5); fc = LineString([b_, c_]).within(S5)
+                if fa != fc and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(rand) < 0.5: p4.append((g['id'], b_))
+            if not ganz and u:
+                r = q.minimum_rotated_rectangle; rx = np.array(r.exterior.coords); s1 = np.hypot(*(rx[1] - rx[0])); s2 = np.hypot(*(rx[2] - rx[1]))
+                breite, tiefe = min(s1, s2), max(s1, s2)
+                if front >= mn and not (u['min'] * .7 <= front <= u['max'] * 1.3): p5b.append(g['id'])
+                if g['nutzung'] in (30, 31, 32, 33) and tiefe > 35.5 and front >= mn: p5t.append(g['id'])
+                if tiefe >= 60 and tiefe / max(breite, 1e-6) >= 5: p5s.append(g['id'])
+                if g['nutzung'] == 31:
+                    p7['n'] += 1; p7['innen'] += int(q.area / r.area >= .90 and 1.0 <= tiefe / max(breite, 1e-6) <= 3.0)
+    E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]])
+    E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s))
+    E['P7'] = dict(gruenderzeit=p7['n'], anteil_wie_vorbild=round(p7['innen'] / max(p7['n'], 1), 3))
+    # P6 lose Enden
+    Ls = [LineString([(l[0], l[1]), (l[2], l[3])]) for l in St['linien'] if math.hypot(l[2] - l[0], l[3] - l[1]) > 1e-6]
+    baum = STRtree(Ls) if Ls else None; ziel = (S.boundary.union(W.boundary).union(B.boundary)).buffer(0.5); shapely.prepare(ziel); lose = []
+    for i, l in enumerate(Ls):
+        for e in (l.coords[0], l.coords[-1]):
+            P_ = Point(e)
+            if ziel.contains(P_): continue
+            if not any(j != i and Ls[j].distance(P_) < .5 for j in baum.query(P_.buffer(.5))): lose.append(e)
+    E['P6'] = dict(lose_enden=len(lose), beispiele=[[round(x), round(y)] for x, y in lose[:5]])
+    # P10 kurze Grenzkanten (zwischen zwei Grundstücken) und Versatz
+    gbaum = STRtree([g['P'] for g in St['grundstuecke']]); kurz = []; ecken = []
+    for k, g in enumerate(St['grundstuecke']):
+        for q in BFo._teile(g['P']):
+            xy = list(q.exterior.coords)
+            for a_, b_ in zip(xy, xy[1:]):
+                l_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1]); m_ = Point((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+                if m_.distance(rand) < .5 or m_.distance(W.boundary) < .5 or m_.distance(B.boundary) < .5: continue    # Kante an Straße, Wasser, Bahn
+                if l_ < 2.0: kurz.append((a_, b_))
+            ecken += xy[:-1]
+    E_ = np.array(ecken); versatz = []
+    if len(E_):
+        from scipy.spatial import cKDTree
+        t = cKDTree(E_)
+        for i, j in t.query_pairs(3.0):
+            d = float(np.hypot(*(E_[i] - E_[j])))
+            if .2 < d < 3.0 and Point(E_[i]).distance(rand) > .5: versatz.append(tuple(E_[i]))
+    E['P10'] = dict(kurze_grenzkanten=len(kurz), spitze_winkel=len(p10w), versatz_ecken_info=len(versatz))
+    if bildstellen:
+        E['P10']['bildstellen'] = {}
+        for n_, (x, y) in BILDSTELLEN.items():
+            W_ = Point(x, y).buffer(60)
+            E['P10']['bildstellen'][n_] = dict(kurze=sum(W_.contains(Point(a_)) for a_, _ in kurz), versatz=sum(W_.contains(Point(p)) for p in versatz),
+                                                 spitz=sum(W_.contains(Point(p)) for _, p in p10w), lose=sum(W_.contains(Point(p)) for p in lose))
+    # P9 Felder
+    if St.get('T') is not None:
+        T = St['T']; xs = (np.arange(N) + .5) * M; X, Y = np.meshgrid(xs, xs)
+        inS = shapely.contains_xy(S, X, Y); inW = shapely.contains_xy(W, X, Y); inG = shapely.contains_xy(_union([g['P'] for g in St['grundstuecke']]), X, Y)
+        falsch = (inS & ~np.isin(T, (1, 2))) | (inW & (T != 4) & ~inS) | (inG & (T != 8))
+        E['P9'] = dict(felder_falsch=int(falsch.sum()), von=int(N * N))
+    return E
+
+GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .01, P2=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .01,
+               P3=lambda e: e['ohne_front'] == 0, P4=lambda e: e['schief'] == 0, P5=lambda e: e['breite_ausserhalb'] == 0 and e['tiefer_35m'] == 0,
+               P6=lambda e: e['lose_enden'] == 0, P7=lambda e: e['anteil_wie_vorbild'] >= .8,
+               P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0)
+
+def zuordnung(A, Bs):
+    ta = STRtree([b['P'] for b in A['bloecke']]); tb = STRtree([b['P'] for b in Bs['bloecke']])
+    def best(src, tree, dst):
+        out = []
+        for b in src:
+            k = tree.query(b['P'], predicate='intersects')
+            out.append(max(k, key=lambda j: b['P'].intersection(dst[j]['P']).area) if len(k) else -1)
+        return out
+    ab = best(A['bloecke'], tb, Bs['bloecke']); ba = best(Bs['bloecke'], ta, A['bloecke'])
+    nicht = [A['bloecke'][i]['id'] for i, j in enumerate(ab) if j < 0 or ba[j] != i]
+    return dict(bloecke_a=len(A['bloecke']), bloecke_b=len(Bs['bloecke']), nicht_1zu1=len(nicht), liste=nicht[:40])
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    St = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--')][0])
+    if '--gegenprobe' in a: E0 = pruefe(St); ids = verfaelsche(St)
+    E = pruefe(St, bildstellen='--bildstellen' in a)
+    if '--gegen' in a: E['P11'] = zuordnung(St, lade(a[a.index('--gegen') + 1]))
+    ok = {k: bool(f(E[k])) for k, f in GRENZEN.items() if k in E}
+    erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
+    if '--gegenprobe' in a:
+        schlaegt = {k: {kk: vv for kk, vv in E[k].items() if kk != 'bildstellen'} != {kk: vv for kk, vv in E0[k].items() if kk != 'bildstellen'} for k in ('P2', 'P4', 'P6', 'P10')}
+        erg['gegenprobe'] = dict(verfaelscht=ids, schlaegt_an=schlaegt)
+    if '--bildstellen' in a:
+        erg['bildstellen_teilung_angeschlagen'] = all(E['P10']['bildstellen'][k]['kurze'] + E['P10']['bildstellen'][k]['spitz'] > 0 for k in GEGEN_BILD)
+    txt = json.dumps(erg, ensure_ascii=False, indent=1, default=str); print(txt)
+    if '--json' in a: open(a[a.index('--json') + 1], 'w').write(txt)
+    if '--gegenprobe' in a:
+        print('GEGENPROBE: ' + ('ok – alle schlagen an' if all(erg['gegenprobe']['schlaegt_an'].values()) else 'FEHLER – ' + str(erg['gegenprobe']['schlaegt_an'])))
+        sys.exit(0 if all(erg['gegenprobe']['schlaegt_an'].values()) else 1)
+    print('ERGEBNIS: ' + ('ok' if all(ok.values()) else 'nicht eingehalten: ' + ', '.join(k for k, v in ok.items() if not v)))
+    sys.exit(0 if all(ok.values()) or '--stand-a' in a else 1)

@@ -1,0 +1,14 @@
+{
+ "quelle": "Hamburg, Grundkarte 1 : 5000 (St. Pauli, 2007), Ausschnitt Karolinenviertel, Messbild grundkarte-block-turnerstr-5m.png (5-m-Gitter, Meter im Bild); abgelesen 16.11.2026 nach Augenmaß am Gitter, Genauigkeit etwa ±1 m",
+ "nutzung": "Gründerzeit-Blockrand (Code 31)",
+ "grundstuecke": [
+  {"n": "Mathildenstraße Nordseite, Nr. 1", "front": "Mathildenstraße", "p": [[34.6, 67.3], [47.5, 67.1], [47.5, 90.0], [34.6, 89.7]]},
+  {"n": "Mathildenstraße Nordseite, 2.", "front": "Mathildenstraße", "p": [[47.5, 67.1], [60.7, 66.9], [60.7, 90.3], [47.5, 90.0]]},
+  {"n": "Mathildenstraße Nordseite, 3.", "front": "Mathildenstraße", "p": [[60.7, 66.9], [73.6, 66.6], [73.6, 90.5], [60.7, 90.3]]},
+  {"n": "Mathildenstraße Nordseite, Eckgrundstück an der Glashüttenstraße", "front": "Mathildenstraße", "ecke": true, "p": [[73.6, 66.6], [95.5, 66.2], [96.0, 90.8], [73.6, 90.5]]},
+  {"n": "Mathildenstraße Südseite, 1.", "front": "Mathildenstraße", "p": [[44.6, 101.6], [55.7, 101.9], [55.7, 122.3], [44.6, 121.0]]},
+  {"n": "Mathildenstraße Südseite, 2.", "front": "Mathildenstraße", "p": [[55.7, 101.9], [65.4, 102.3], [65.4, 123.4], [55.7, 122.3]]},
+  {"n": "Mathildenstraße Südseite, 3.", "front": "Mathildenstraße", "p": [[65.4, 102.3], [75.0, 102.6], [75.0, 124.5], [65.4, 123.4]]}
+ ],
+ "grenzen": "Nur 7 Grundstücke: Mehr ließ sich am Gitter nicht eindeutig von Gebäudekanten trennen (Flurstücks- und Gebäudelinien sind in der Karte ähnlich gezeichnet). Die Südseite hat eine schräge Rückgrenze (Trapeze)."
+}

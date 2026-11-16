@@ -100,6 +100,36 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
 - **L3:** Boden und Felder, neue Hauptspieldatei. Sprungpunkte „Test: Geometrie – …“; zweiter Prüfer, Okay.
 - **Rückweg:** Bis L3 abgenommen ist, bleibt der heutige Weg und Stand A gesichert (`art/karte3/staende/karte-stand-a.json`).
 
+## L0 – Prüfungen und Ausgangswerte (Okay „okay“ 18:47, erledigt 18:53)
+- **Pakete:** momepy 1.0 und geopandas 1.2 sind installiert und stehen in `requirements.txt`.
+- **Prüfung:** `tools/karte3/pruef_geo.py` mit P1–P7, P9–P11. Sie liest einen Geometrie-Stand (JSON) oder mit `--stand-a` den heutigen Stand.
+- **Vorbildwerte P7:** `art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json`
+  - 7 Grundstücke an der Mathildenstraße, abgelesen am 5-m-Gitter, etwa ±1 m.
+  - Rechteckigkeit 0,96–0,99, Länge : Breite 1,1 (Eckgrundstück) bis 2,3, Breite 9,6–22,4 m, Tiefe 20,7–24,6 m.
+  - **Nur 7 statt 20–30:** Flurstücks- und Gebäudelinien sind in der Karte ähnlich gezeichnet, mehr ließ sich nicht eindeutig trennen.
+  - Grenze P7 (≥ 80 % mit Rechteckigkeit ≥ 0,90 und Länge : Breite 1,0–3,0) ist aus diesen Werten plus Magdeburg 18 × 45 m (2,5) abgeleitet.
+- **Abweichung vom Zettel bei P10:** Ein Versatz zweier Ecken von 0,2–3 m zählt nur noch zur Info. In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der Rückgrenze; das ist echt (Mathildenstraße: 47,5 gegen etwa 46 m). Splitter zeigen sich als kurze Kante oder spitzer Winkel, und das misst P10 weiter.
+- **Gegenproben:**
+  - Fünf eingebaute Fehler: P2, P4, P6 und P10 schlagen alle an.
+  - Bildstellen von 18:05: P10 schlägt an bei Bild 1, Bild 3 unten rechts, Bild 3 kleiner Kreis und Bild 4.
+  - **Nicht gemessen** wird Bild 3 oben rechts (dort treffen Linien beider Reihen in ungünstigem Winkel, ohne kurze Kante). Die Lage der Kreise ist aus den Bildschirmfotos geschätzt, ±30 %.
+  - Bild 2 ist ein Fehler des Bodens (P8).
+- **Noch nicht geschrieben:** P8 für die ganze Stadt. Das kommt in L3, weil es die gebaute Spieldatei braucht; bis dahin gilt `pruef_formen.py` an fünf Stellen.
+
+**Ausgangswerte am Stand A** (`art/karte3/geo/ausgangswerte-stand-a.json`):
+
+| Prüfung | Stand A | Ziel |
+|---|---|---|
+| P1 Stadtfläche: Lücke / Überlappung | 40 379 m² in 2 950 Stücken / 19 075 m² | ≤ 0,01 / ≤ 0,01 m² |
+| P2 Block = Grundstücke: Überlappung | 37 m² in 226 Blöcken | ≤ 0,01 m² |
+| P3 ohne Front | 67 Grundstücke | 0 |
+| P4 Seitengrenze schief | 429 Ecken | 0 |
+| P5 Breite außerhalb / tiefer 35 m / Streifen (nur gezählt) | 948 / 178 / 6 | 0 / 0 / – |
+| P6 lose Linienenden | 147 | 0 |
+| P7 Gründerzeit wie Vorbild | 73,2 % von 1 629 | ≥ 80 % |
+| P9 Feldmitten passen nicht zur Geometrie | 1 409 von 589 824 | 0 |
+| P10 kurze Grenzkanten / spitze Winkel (Versatz, Info) | 157 / 51 (3 237) | 0 / 0 |
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.

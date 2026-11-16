@@ -14838,6 +14838,128 @@
    "pruefer_vorab": "Zweiter Prüfer (fertig 18:27): Fassung 1 nicht baureif – Rückgrenze „gerade Mitte“ widerspricht Hamburg/Fassung 4; Vanegas = Gerippe wie F45; Bogen 3,6 m hätte Blockecken gerundet; Sonderfläche „ein Block“ widerspricht Daten; Bahn als Band zerschneidet Blöcke; Fußgängerzone +2 m war Feld-Ausgleich; Fronten ohne Schnellstraße/Wasser/Bahn; P1 an Brücken unerfüllbar; P5 an nicht beschlossene Regel gebunden; Grün-Regeln und Viertel-Überlappung fehlten; P2/P6 immer erfüllt; P10 für sichtbare Fehler fehlte; P8 nur fünf Stellen; P9 ohne Grenze; Bilder 1, 3, 4 teils aus den Regeln. Alles in Fassung 2 eingearbeitet, offene Punkte als Fragen 1–5.",
    "probe_okay": "„Einverstnaden“ (18:11) – Okay zum Bauzettel; Bau erst nach Okay zu Fassung 2",
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-1847",
+   "zeit": "2026-11-16 18:47",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "okay",
+   "okay": {
+    "wortlaut": "okay",
+    "zeit": "18:47"
+   },
+   "fuer": "Okay zu bauzettel-karte3-geometrie.md Fassung 2 → Lieferung L0: Prüfungen P1–P11 schreiben (pruef_geo.py), Ausgangswerte am Stand A, Gegenprobe P10 an den vier Bildstellen, Vorbildwerte P7 (Hamburg Karolinenviertel), Pakete momepy/geopandas. Fragen 1–5 unbeantwortet: Vorschläge gelten vorläufig (Rückgrenze springend, Ecken eckig, sechs Probestellen); Fragen 3 (Mischblöcke) und 4 (L-Blöcke) bleiben offen, gebraucht ab L1 bzw. L2.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Pakete momepy und geopandas installieren, requirements.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "requirements.txt",
+       "enthaelt": [
+        "momepy",
+        "geopandas"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 2,
+     "text": "pruef_geo.py mit P1–P11 (Gegenproben), lauffähig auf einem Geometrie-Stand und auf Stand A (Ausgangswert)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_geo.py --stand-a --gegenprobe",
+       "erwartet": [
+        "GEGENPROBE: ok"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 3,
+     "text": "Ausgangswerte am Stand A messen; P10 muss an den vier Bildstellen anschlagen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-stand-a.json",
+       "enthaelt": [
+        "\"bildstellen_teilung_angeschlagen\": true"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 4,
+     "text": "Vorbildwerte P7 aus der Hamburger Grundkarte (Karolinenviertel) messen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json",
+       "enthaelt": [
+        "Mathildenstraße"
+       ]
+      }
+     ],
+     "status": "teilweise",
+     "fehlt": "nur 7 statt 20–30 Grundstücke vermessen (Linien in der Karte nicht eindeutig trennbar)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: karte.json (flaechen, grundstuecke mit gruppe = Block, grundstuecksgrenzen, nutzungen min/max), Band G aus welt3, Felder T, lage.json Wasser; Vorbild Hamburg Grundkarte (Messbild 5 m).",
+    "f2": "Annahmen: gruppe = Block (296 Gruppen = 288 Blöcke + 8 Sonderflächen); Grün gehört in P1 (sonst 1,65 km² Lücke – nachgemessen, ergänzt); Versatz 0,2–3 m ist in Hamburg echt (nachgemessen) – nur Info.",
+    "f3": "Ursache: Prüfungen messen das Sichtbare (kurze Kanten, spitze Winkel, lose Enden) statt Raster-Hilfsgrößen; Gegenprobe an den Bildstellen.",
+    "f4": "pruef_geo.py vor dem Bau; Ausgangswerte am Stand A gemessen; Gegenprobe mit fünf eingebauten Fehlern und an den Bildstellen.",
+    "f5": "Keine Bilder in L0 (nur Messung); Bildstellen-Gegenprobe statt Bild.",
+    "f6": "Kleinster Schritt: nur neue Prüfdatei, Vorbild-JSON, Pakete; Generator, Karte, Spieldatei nicht angefasst."
+   },
+   "probe": {
+    "bild": "art/vorbilder/messung-hamburg-1115/grundkarte-block-turnerstr-5m.png",
+    "stellen": [
+     "Bild 1 (1334/1497)",
+     "Bild 3 unten rechts (1920/1451)",
+     "Bild 3 klein (1776/1199)",
+     "Bild 4 (882/1655)",
+     "Bild 3 oben rechts (1874/1207, nicht gemessen)"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer zum Bauzettel (Fassung 1, fertig 18:27) hat P10 und die Gegenprobe an den Bildstellen gefordert; beides umgesetzt. Eigene Abweichung: Versatz nur Info (Hamburg). L0 ändert nichts am Generator; kein eigener Prüferlauf für L0 – der kommt vor L1 mit dem ersten gebauten Stand.",
+   "probe_okay": "„okay“ (18:47) – Okay zu Fassung 2",
+   "status": "teilweise",
+   "fehlt": "P7 nur 7 Vorbild-Grundstücke; P8 für die ganze Stadt erst in L3; Bild 3 oben rechts misst P10 nicht"
   }
  ]
 }

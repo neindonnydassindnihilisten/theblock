@@ -7,3 +7,5 @@ scikit-image
 opencv-python-headless
 Pillow
 shapely>=2.0
+momepy>=0.9
+geopandas>=1.0

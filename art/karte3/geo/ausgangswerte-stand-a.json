@@ -1,0 +1,134 @@
+{
+ "stand": "Stand A",
+ "P1": {
+  "luecke_m2": 40379.3,
+  "ueberlappung_m2": 19075.4,
+  "luecke_stuecke_ueber_1m2": 2950
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 37.1,
+  "bloecke_fehlerhaft": 226
+ },
+ "P3": {
+  "ohne_front": 67
+ },
+ "P4": {
+  "schief": 429,
+  "beispiele": [
+   [
+    1053,
+    1481
+   ],
+   [
+    1053,
+    1481
+   ],
+   [
+    1027,
+    1473
+   ],
+   [
+    1297,
+    1490
+   ],
+   [
+    1360,
+    1515
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 948,
+  "tiefer_35m": 178,
+  "streifen_nur_gezaehlt": 6
+ },
+ "P7": {
+  "gruenderzeit": 1629,
+  "anteil_wie_vorbild": 0.732
+ },
+ "P6": {
+  "lose_enden": 147,
+  "beispiele": [
+   [
+    1275,
+    1509
+   ],
+   [
+    939,
+    1554
+   ],
+   [
+    1369,
+    1528
+   ],
+   [
+    1388,
+    1505
+   ],
+   [
+    1396,
+    1509
+   ]
+  ]
+ },
+ "P10": {
+  "kurze_grenzkanten": 157,
+  "spitze_winkel": 51,
+  "versatz_ecken_info": 3237,
+  "bildstellen": {
+   "bild1_teilung_befund1": {
+    "kurze": 1,
+    "versatz": 44,
+    "spitz": 2,
+    "lose": 2
+   },
+   "bild2_bahnhofsviertel": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_unten_rechts": {
+    "kurze": 2,
+    "versatz": 6,
+    "spitz": 1,
+    "lose": 1
+   },
+   "bild3_klein": {
+    "kurze": 1,
+    "versatz": 4,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_oben_rechts": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild4_altstadt_gassen": {
+    "kurze": 4,
+    "versatz": 75,
+    "spitz": 1,
+    "lose": 2
+   }
+  }
+ },
+ "P9": {
+  "felder_falsch": 1409,
+  "von": 589824
+ },
+ "grenzen_eingehalten": {
+  "P1": false,
+  "P2": false,
+  "P3": false,
+  "P4": false,
+  "P5": false,
+  "P6": false,
+  "P7": false,
+  "P9": false,
+  "P10": false
+ },
+ "bildstellen_teilung_angeschlagen": true
+}
