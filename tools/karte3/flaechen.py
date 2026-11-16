@@ -75,8 +75,15 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
         BER.append((b_, Path(b_['p']).contains_points(np.c_[X.ravel(), Y.ravel()]).reshape(T.shape)))
 
     GRUPPEN = []                                            # je Straßenseite eines Blocks: Kante, Seite, Anfang, Breite, Zahl der Grundstücke (für die Grenzlinien)
-    def neues(code, viertel, cells, gruppe=None, **kw):
+    POLY = []                                               # SB15 (Auftrag 16.11., 12:51): Flächen als Vielecke – (vorläufige Nummer, Felder, Vielecke); am Ende der endgültigen Nummer zugeordnet
+    def _feld_umriss(cells):
+        from skimage.measure import find_contours, approximate_polygon
+        m_ = np.zeros(T.shape, float); m_[cells] = 1
+        cs = find_contours(np.pad(m_, 1), .5)                          # Stufe 0,5 zwischen Feldmitten = Feldkante; nur Rückfall, wo kein Umriss bis zur Gehwegkante gelingt
+        return [np.c_[(approximate_polygon(c, .05)[:, 1] - .5) * M, (approximate_polygon(c, .05)[:, 0] - .5) * M] for c in cs if len(c) >= 4]
+    def neues(code, viertel, cells, gruppe=None, polys=None, **kw):
         nid[0] += 1; i_ = nid[0]; G[cells] = i_                  # cells: Maske oder (Zeilen, Spalten)
+        if polys is not None: POLY.append((i_, np.nonzero(G == i_) if not isinstance(cells, tuple) else cells, [np.asarray(q, float) for q in polys if len(q) >= 3]))
         if gruppe is None: GRUPPEN.append(dict(id=len(GRUPPEN) + 1, kante=-1)); gruppe = len(GRUPPEN)
         kw['gruppe'] = gruppe
         GS.append(dict(id=i_, nutzung=code, viertel=viertel, **kw)); return i_
@@ -91,7 +98,13 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     SMASK = np.zeros(T.shape, bool)
     for sf in sonder:
         r = NETZ.sonder_maske(sf, X, Y, BAU)                         # Grundstück bis an Gehweg und Platz (Auftrag 16.11., 01:56)
-        SMASK |= r; neues(39, sf['viertel'], r, sonder=sf['n'], strasse='', front=0.0)
+        SMASK |= r
+        # SB15: Vieleck der Sonderfläche – an Straßenseiten die gerade Kante der Grundfläche (der Keil bis zum Bordstein ist Gehweg), an Nachbar- und Platzseiten
+        # die Kante der Felder (dort grenzt der Nachbarblock bzw. der Markt auf dem Raster an)
+        jr, ir = np.nonzero(r); fx0, fx1, fy0, fy1 = ir.min() * M, (ir.max() + 1) * M, jr.min() * M, (jr.max() + 1) * M
+        gx0, gy0, gx1, gy1 = sf['grund']; art = {s_[0]: s_[1] for s_ in sf.get('seiten', [])}; strasse_ = lambda nm: art.get(nm) in ('bestehend', 'neu')
+        qx0 = gx0 if strasse_('West') else fx0; qx1 = gx1 if strasse_('Ost') else fx1; qy0 = gy0 if strasse_('Nord') else fy0; qy1 = gy1 if strasse_('Süd') else fy1
+        neues(39, sf['viertel'], r, sonder=sf['n'], strasse='', front=0.0, polys=[[[qx0, qy0], [qx1, qy0], [qx1, qy1], [qx0, qy1]]])
     # 2. Blöcke je Viertel
     info = dict(bloecke=0)
     for vk, vn in enumerate(vnamen):
@@ -107,14 +120,15 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
                     if b_['viertel'] == vn and bm[cj, ci]: code = BEREICH_CODE[b_['n']]
             u = NUTZ[code]
             if u['teilung'] == 'ganz':
-                neues(code, vn, blk, strasse='', front=0.0); continue
+                Pg, _ = GEO.umriss(blk, ZONE_OK, M)                      # SB15: Umriss bis zur Gehwegkante wie bei der Teilung
+                neues(code, vn, blk, strasse='', front=0.0, polys=[Pg] if len(Pg) >= 3 else _feld_umriss(blk)); continue
             # Vorbild: SB5, SB6, SB12 – Teilung als reine Geometrie (geometrie.py, Auftrag 15.11.2026, 21:05; Probe probe-geometrie.png abgenommen):
             # Vielecke bis zur Gehwegkante, gerade Schnitte; jedes Feld gehört zum Grundstück, das seinen Mittelpunkt enthält; Linien sind die Kanten der Vielecke.
             # Fassung 4 (Auftrag 15.11., 22:50): Tiefe höchstens 35 m im Blockrand, Reste als Hof oder an den Nachbarn, Keile an den Nachbarn.
             # Ein Grundstück kann aus mehreren Vielecken bestehen. TEILUNG=B (Umgebung) baut die Vergleichsfassung mit Gasse und Mindesttiefe.
             jj, ii = np.nonzero(blk); seed = int(abs(ii.mean() * M * 7.0 + jj.mean() * M * 13.0))
             P_, tl = GEO.teile_block4(blk, ZONE_OK, u, M, seed)
-            if len(P_) < 3 or not tl: neues(code, vn, blk, strasse='', front=0.0); GEOINFO['ohne_umriss'] += 1; continue
+            if len(P_) < 3 or not tl: neues(code, vn, blk, strasse='', front=0.0, polys=_feld_umriss(blk)); GEOINFO['ohne_umriss'] += 1; continue
             GEOINFO['bloecke'] += 1
             m_ = GEO.messen4(P_, tl, u)
             for k_ in ('luecke', 'doppelt', 'streifen', 'ohne_strasse', 'tief', 'gross', 'keile', 'breit', 'flach', 'hoefe', 'gaenge', 'gassen', 'hof_keil', 'quer', 'quer_ok'): GEOINFO[k_] = GEOINFO.get(k_, 0) + m_[k_]
@@ -143,7 +157,7 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
                     t = np.clip(((mi[0] - SA[:, 0]) * d[:, 0] + (mi[1] - SA[:, 1]) * d[:, 1]) / l2, 0, 1)
                     dist = np.hypot(mi[0] - SA[:, 0] - t * d[:, 0], mi[1] - SA[:, 1] - t * d[:, 1]) - np.array([kanten[k_]['w'] / 2 + kanten[k_]['sw'] for k_ in SK])
                     st = kanten[int(SK[int(np.argmin(dist))])]['n']; tf = float(np.ptp(alle_ @ seite['n']))
-                neues(code, vn, (jj[mq], ii[mq]), gruppe=gr_, strasse=st, front=round(float(g_.get('front', 0.0)), 1), tiefe=round(tf, 1), teilung=True, geo=True,
+                neues(code, vn, (jj[mq], ii[mq]), gruppe=gr_, polys=g_['polys'], strasse=st, front=round(float(g_.get('front', 0.0)), 1), tiefe=round(tf, 1), teilung=True, geo=True,
                       **({'hof': True} if g_['art'] == 'hof' else {}), **({'gang': True} if g_.get('gang') else {}))
     # 3. Aufräumen: abgetrennte Stücke und zu kleine Grundstücke an den Nachbarn mit der längsten gemeinsamen Grenze (gleiche Nutzung, gleiches Viertel)
     GSd = {g['id']: g for g in GS}
@@ -239,7 +253,16 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
     grp_von = np.zeros(nid[0] + 1, np.int32)
     for g in GS: grp_von[g['id']] = g['gruppe']
     GRP = grp_von[G]
-    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND, teilung=TLIN, teilung_geo=TGEO)
+    # SB15: Vielecke der endgültigen Grundstücke – jedes vorläufige Grundstück geht an das, in dem die meisten seiner Felder gelandet sind
+    gueltig = {g['id'] for g in GS}; vk = {}
+    for i_, cells, polys in POLY:
+        z = G[cells]; z = z[z > 0]
+        if not len(z) or not polys: continue
+        f = int(np.bincount(z).argmax())
+        if f in gueltig: vk.setdefault(f, []).extend(polys)
+    FL_POLY = [dict(id=f, polys=[[[round(float(x), 2), round(float(y), 2)] for x, y in q] for q in ps]) for f, ps in sorted(vk.items())]
+    info['vielecke'] = dict(grundstuecke=len(FL_POLY), ohne=len(gueltig - set(vk)))
+    return NU, G, GS, info, dict(GRP=GRP, gruppen=GRUPPEN, kanten=kanten, band=BAND, teilung=TLIN, teilung_geo=TGEO, vielecke=FL_POLY)
 
 
 def _bandmaske(band, H, W, M, f=4):

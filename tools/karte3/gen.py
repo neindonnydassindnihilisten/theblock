@@ -423,7 +423,7 @@ def rle(a):
         out += [int(f[i]), k - i + 1]; i = k + 1
     return out
 Z[WASSER] = SP[WASSER] - GRUND
-K = dict(name='Karte 3 – Schritt 4/5, Lieferung A (Flächenplan und Grundstücke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, sonderflaechen=SONDER, nutzungen=FL.NUTZUNGEN, nutzung=rle(NU), grund=rle(GRD), grundstuecke=GRUNDSTUECKE, grundstuecksgrenzen=GRENZEN, koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
+K = dict(name='Karte 3 – Schritt 4/5, Lieferung A (Flächenplan und Grundstücke)', massstab_m=M, w=N, h=N, t=rle(T), strassen=STR + NEBEN, netz_info=NETZ_INFO, wendekreise=WENDEKREISE, sonderflaechen=SONDER, nutzungen=FL.NUTZUNGEN, nutzung=rle(NU), grund=rle(GRD), grundstuecke=GRUNDSTUECKE, grundstuecksgrenzen=GRENZEN, flaechen=FL_GEO['vielecke'], koerper=KOERPER, bruecken=BRUECKEN, wasser=L['wasser'], ufer=UFER,
          orte=ORTE, viertel=dict(n=[v['n'] for v in L['viertel']], xs=xs, ys=xs, c=VC), plaetze=PLAETZE, luecken=[[round(a, 1), round(b, 1), art, n] for a, b, art, n in LUECKEN],
          info=dict(gelaender_ufermauer=GEL_N, damm_stuecke=DAMM_N, bahnbruecken_stuecke=BRUECKE_N, viadukt_stuetzen=STUETZ_N, boeschung_felder=int(BOESCH.sum()), bruchkanten=int(((BR & 1) > 0).sum() + ((BR & 2) > 0).sum())))
 json.dump(K, open('art/karte3/karte.json', 'w'), ensure_ascii=False, separators=(',', ':'))

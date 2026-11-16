@@ -1,12 +1,12 @@
-# Abnahme-Bericht 2026-11-16-1253 (16.11.2026)
+# Abnahme-Bericht 2026-11-16-1300 (16.11.2026)
 
-Auftrag im Wortlaut: „Ganz kurz: wenn wir wieder Karos drunterlegen würde das fast alles lösen oder?"
+Auftrag im Wortlaut: „mach ruhig weiter mit dem neubau"
 
 **1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Frage beantworten (was „Karos“ hier sind, ob sie die Nähte lösen, was es kostet); nichts bauen | ✔ erfüllt | docs/plan/entscheidungen.md vorhanden und belegt |
+| 1 | Neubau weiterführen wie in Auftrag 2026-11-16-1251 (Anforderungen 1–6 dort) | ✔ erfüllt | docs/plan/probe-boden-1116.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,12 +19,12 @@ Auftrag im Wortlaut: „Ganz kurz: wenn wir wieder Karos drunterlegen würde das
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 12:56, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 14:14, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (15 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-16-1253 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1253 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-16-1300 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1300 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „mach ruhig weiter mit dem neubau“ (13:00) für 7 gesperrte Dateien |

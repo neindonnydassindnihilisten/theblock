@@ -154,6 +154,14 @@ _CX, _CY = np.meshgrid(_cf, _cf); _sfz = np.zeros_like(_st)
 for _sf in K.get('sonderflaechen', []): _sfz |= _NZ.sonder_maske(_sf, _CX, _CY, np.ones_like(_st))
 _sfs = _st & (_NUf == 39) & ~_sfz; _NUf[_sfs] = 0; A2[np.repeat(np.repeat(_sfs, WB.S, 0), WB.S, 1) & (A2 == 8)] = 2
 A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NUf, WB.S, 0), WB.S, 1); A2N[(A2 == 8) & (_nu2 > 0)] = _nu2[(A2 == 8) & (_nu2 > 0)]
+# SB15, Neubau des Bodens (Auftrag 16.11., 12:51, bauzettel-boden-flaechen.md): feine Karte (0,5 m) aus den Vielecken der Flächen; daraus das Gehwegband G
+# (Gehweg ist, was nicht Fläche ist – Kante auf der Grundstücksgrenze, glatt gelesen) und die Bodenart an Flächenrändern. Vorerst nur mit BODEN_NEU=1 (Probe).
+if os.environ.get('BODEN_NEU') == '1' and K.get('flaechen'):
+    import boden_fein as _BF
+    _FL, _, _flz = _BF.baue(K, T, A, _R, _G, PFLASTER, WB.PARKPLATZ)
+    _G, A2N = _BF.glaetten(_FL, _R, _G, A2N, K=K, ueber0=_flz['ueber0'], ueber_codes=_flz['ueber_codes'])
+    print('Boden aus Flächen (SB15): Lücken gefüllt %.1f m², doppelt %.1f m², Keil zu Gehweg %.1f m², Straßenfelder zu Gehweg %.1f m², Spalt zum Grundstück %.1f m², Sonderfläche/Platz aus dem Band %.1f m²' % (
+        _flz['m2']['luecke_px'], _flz['m2']['doppelt'], _flz['m2']['keil_px'], _flz['m2']['strasse_px'], _flz['m2']['spalt_px'], _flz['m2']['ueber_im_band_px']))
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2N.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
 # Glatte Grünränder (Auftrag 20:59): Grünanteil je Bildpunkt aus den Feldern, weich gezeichnet (Gauß 0,7 Feld, Wasser zählt nicht mit), Kante bei 0,5.
