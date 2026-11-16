@@ -256,3 +256,15 @@ Kein Plan mit Maßstab gefunden; Texte mit Zahlen (Liste mit Links in `art/vorbi
 - **Was hinter den Straßengrundstücken übrig bleibt, ist ein großes Grundstück** (Spielplatz etwa 58 × 62 m, Parkplatz etwa 40 × 73 m) – **keine langen Streifen**.
 - Einschränkung: Die Karte zeigt den Stand 2007 nach dem Wiederaufbau; die großen Grundstücke innen sind dort öffentliche Nutzungen. Für die Altstadt 1996 hieße das: Hof, Garten, Werkstatt oder Lager als ein Grundstück.
 **Vorschlag einer Regel (SB5-Zusatz):** (a) Jede Straßenseite eines Blocks bekommt Grundstücke rechtwinklig zu ihr, bis zur üblichen Tiefe der Nutzung (Altstadt 18–30 m, Vorbild Lübeck/Hamburg); (b) ein L-Block wird dafür an der Innenecke in zwei Rechtecke zerlegt, jedes mit eigener Richtung und, wo es zwei Straßen hat, zwei Reihen; (c) bleibt innen etwas übrig, das keine Straße hat, wird es **ein** Grundstück (Hof/Werkstatt) oder den Nachbarn zugeschlagen, bis es so tief wie die Nachbarn ist; (d) kein Grundstück länger als die doppelte übliche Tiefe der Nutzung (Prüfung: Streifen ≥ 60 m und ≥ 5 × so lang wie breit = 0; heute 9).
+
+## Vorschlag SB16 – Ordnung vor Dichte (16.11.2026, 21:15, Auftrag 2026-11-16-2114; **nicht beschlossen**, wartet auf Okay)
+**Anlass:** Wunsch des Projektinhabers 21:14 („lieber weniger Häuser mit Innenhof oder anderen logischen Designs als unlogischer Stadtbau“) zur Probe L2, Befund 1 (Blöcke um 1330/1515 und 1415/1530).
+**Regel (Vorschlag):**
+- (a) Jedes Grundstück hat eine einfache Form: ein Viereck an seiner Straße, an der Ecke ein Fünfeck, mit Gang zum Hof ein Viereck mit Stiel. Seitengrenzen rechtwinklig zur eigenen Straße, Rückgrenze gerade. Keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke.
+- (b) Wo die Teilung das nicht schafft, werden Stücke zu **weniger, größeren Grundstücken** zusammengelegt statt geflickt:
+  - an der Ecke zweier Reihen **ein** Eckgrundstück bis zur Tiefe beider Reihen (Hamburg, Karolinenviertel: Eckgrundstück etwa 19 × 16 m);
+  - hinter den Reihen **ein** Hof-Grundstück mit Gang (Hamburg Neustadt, Kohlhöfen; SB13);
+  - ist ein Block zu klein oder zu schief für Reihen an allen Seiten, bekommt er wenige breite Grundstücke rund um **einen Innenhof** (Blockrand rundum, N4) oder bleibt **ein** Grundstück (wie der Wohnhof der 50er, SB8b).
+- (c) Die Breiten nach SB6 gelten weiter an geraden Straßenstücken; zusammengelegte Grundstücke dürfen bis zu doppelt so breit sein wie max der Nutzung (eigene Wahl, zum Okay).
+**Messung:** P10 Stufen und spitze Winkel = 0; Ecken je Grundstück (Knick ab 20°) höchstens 5, mit Gang 7; Zahl der Grundstücke je Block nur gezählt (darf sinken).
+**Grenze:** Ein Vorbild für „Grundstück doppelt so breit“ in der Altstadt habe ich nicht; Hamburg zeigt große Eck- und Hofgrundstücke nur in Gründerzeit und Neustadt.

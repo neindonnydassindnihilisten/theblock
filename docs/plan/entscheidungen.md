@@ -1527,3 +1527,10 @@ Wortlaut: „Sieht viel besser aus. 1. Passt. 2. Wie du meinst 3. So wie es pass
 - **Block an der Sackgasse am Güterbahnhof (mir überlassen):** geteilt wie heute an der verlängerten Achse der Sackgasse. Regel: Bleibt hinter einem Wendekreis weniger als 12 m bis zur Blockkante (Häuser 12–16 m tief, A23), wird der Block dort geteilt; der schmale Hals trägt kein Grundstück. Trifft nur diese eine Stelle (Nebenstraße 7, 8,2 m), nachgemessen an allen 9 Wendekreisen. Danach passen alle Blöcke 1 : 1 zu heute außer den zwei Plätzen (P11).
 - **Kaistraße und Wallring (Frage 4):** nachgesehen – sie liegen nicht übereinander. Der Wallring endet bei 745/1985, die Kaistraße beginnt dort; das ist eine gewöhnliche Ecke (Bild `art/karte3/probe-geo-l1/kai-wallring.png`). Mein Hinweis von 19:41 war ungeprüft und falsch.
 (eingetragen 16.11.2026, 20:21)
+
+## 16.11.2026, 21:14 – 35 m gilt immer; Sprung wie in Hamburg (Auftrag 2026-11-16-2114)
+Wortlaut: „1. 35m grenze sollte immer gelten, oder was meinst du? 2. Ja 3. Im Bild ist ein markierter Bereich …“ sowie der Wunsch „lieber weniger Häuser mit Innenhof oder anderen logischen Designs als unlogischer Stadtbau“ und „Wenn es insgesamt pro Block weniger Häuser werden, lassen die sich leichter realistisch an eine Straße platzieren, oder?“
+- **Tiefe:** Im Blockrand (Altstadt, Gründerzeit, Hafenvorstadt) gilt höchstens 35 m **immer**. Die Ausnahme „kleiner Rest → Reihen bis zur Mitte“ (meine Auslegung von 22:17 in der Probe L2) entfällt.
+- **Sprung der Rückgrenze:** nach dem Hamburger Maß (Karolinenviertel 33–35 gegen 22–25 m, also rund 10 m), nicht 2,2 m.
+- **Neue Regel „Ordnung vor Dichte“:** als Vorschlag in `stadtbau-regeln.md` (SB16), noch nicht beschlossen – wartet auf Okay.
+(eingetragen 16.11.2026, 21:15)

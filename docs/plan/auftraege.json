@@ -15215,6 +15215,95 @@
    },
    "pruefer_vorab": "Zweiter Prüfer (fertig 20:56, rund 3,5 Minuten): nicht baureif. Fehler: (1) zwei Hof-Grundstücke aus zwei getrennten Stücken ohne Straße und ohne Gang (614, 855); (2) 23 Grundstücke greifen 3–5 m um die Ecke an die Querstraße; (3) Grundstücke über 35 m tief im Blockrand (kleiner Rest → 35-m-Grenze entfällt, eigene Erfindung); (4) Grundstücke über die ganze Blockbreite an zwei Querstraßen (899, 912, 130); (5) L-Zerlegung trifft einen fast rechteckigen Block (21), Schwellen ohne Quelle; (6) 6 spitze Winkel, 35 Stufen unter 2 m (Stand A 23); (7) Front 3,1 m (523); (8) gemittelte Schnittrichtung widerspricht N3 (33 schiefe Ecken); (9) Sprung 2,2 m eigene Wahl (Hamburg etwa 10 m); (10) Prüfer: P5-Eckregel versteckte Fehler (nachgebessert: 149 statt 44, Stand A 156), Gegenprobe fehlt für P3/P5, P3 misst ab 0,5 × min, P4 nicht an Plätzen. Berechtigt: P10-Knickregel, P6 Blockrand, Loader (F53), P2 ab 1 cm. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
    "probe_okay": "„1. Passt.“ (20:13) – Okay zu L2 als Probe an den sechs Stellen; Okay zum Ergebnis steht aus (Probe nicht baureif, Fragen gestellt)"
+  },
+  {
+   "id": "2026-11-16-2114",
+   "zeit": "2026-11-16 21:14",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "1. 35m grenze sollte immer gelten, oder was meinst du? \n2. Ja\n3. Im Bild ist ein markierter Bereich, da ist die Haus Grundstücksverteilung noch etwas seltsam. \n\nGenerell würde ich dir gerne eine neue Regel geben, lieber weniger Häuser mit Innenhof oder anderen logischen Designs als unlogischer Stadtbau, weißt du was ich meine? [Bild: Befund 1, roter Kreis um 1300–1415/1470–1560] — Nachtrag 21:14: „Wenn es insgesamt pro Block weniger Häuser werden, lassen die sich leichter realistisch an eine Straße platzieren, oder?“",
+   "fuer": "Antworten festhalten (35 m gilt immer; Sprung nach Hamburg), markierte Stelle bis zur Codezeile erklären, neue Regel „Ordnung vor Dichte“ als Vorschlag formulieren und Okay erfragen. Nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen 1 und 2 festhalten (entscheidungen.md)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "35 m gilt immer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Markierte Stelle: Ursache bis zur Codezeile, nachgewiesen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -n \"runde(None)\" tools/karte3/geo_teilung.py",
+       "erwartet": [
+        "kleiner Rest"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Neue Regel als Vorschlag (stadtbau-regeln.md), Frage Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "Vorschlag SB16"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ursache": "Block 211 (1297–1366/1469–1558): Front ist die schräge Straße (71,6 m); West- (70 m) und Ostseite (62 m) bekommen beide eine Kopfzone (geo_teilung.py Z. 278); in der 28 m breiten Mitte reichen die Reihen 36–43 m tief (Z. 320, runde(None) bei kleinem Rest). Block 212 (1367–1466/1498–1566): Seiten 84, 78, 42, 30 m tragen alle eine Reihe (Z. 300, seit heute jede Straßenseite ab 24 m); an den Ecken entstehen Stücke von 12, 20 und 48 m², die das Aufräumen an Nachbarn gibt – Kerben und Stufen (z. B. 1378/1520).",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "springend wie in Hamburg: jede Reihe parallel zu ihrer eigenen Front, höchstens 35 m tief (geändert 16.11., 19:04",
+     "regel": "SB5: Rückgrenze springend, ≤ 35 m im Blockrand; Seitengrenzen rechtwinklig zur eigenen Front; L-Block-Zusatz (a)–(d): jede Straßenseite eigene Grundstücke, Rest ein Hof-Grundstück",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für diesen Auftrag gelesen) (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: Reihen an beiden Seiten; 12 m als Mindesttiefe hinter einem Wendekreis (Halsteilung)",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke reichen bis zur Querseite (Eckgrundstück); P5 misst beim Eckgrundstück die kürzere Front",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; Befunde sind Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für Auftrag 2017 gelesen, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Probe-Stand stand-l2-probe.json, Blöcke 211 und 212 (Seitenlängen, Tiefen je Reihe aus geo_teilung, gemessen 21:14).",
+    "f2": "Annahme: die seltsame Verteilung kommt aus der Regel, nicht aus den Daten – geprüft: Seiten und Tiefen je Block ausgegeben (Kopfzonen an zwei Seiten, Reihen 36–43 m, Eckstücke 12–48 m²).",
+    "f3": "Ursache: Kopfzonen an beiden Querseiten (Z. 278), Reihen ohne 35-m-Grenze bei kleinem Rest (Z. 320), Reihen an jeder Seite ab 24 m (Z. 300). Gleicher Grund wie Prüferbefunde 2, 4, 6 der L2-Probe.",
+    "f4": "Gemessen wird bei der nächsten Probe mit pruef_geo (P10 = 0) und neuer Eckenzahl je Grundstück; Ausgangswert ist die L2-Probe (pruefung-l2-probe.json).",
+    "f5": "Bild: neue Probe art/karte3/probe-geo-l2 an denselben Stellen nach dem Okay zu SB16.",
+    "f6": "Kleinster Schritt: nur Doku (Entscheidungen, Vorschlag SB16); kein Code geändert."
+   }
   }
  ]
 }
