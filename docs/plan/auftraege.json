@@ -13930,6 +13930,105 @@
     "f6": "Kleinster Schritt: Risiken lesen; danach Prüfungen N0–N3 schreiben und Ausgangswerte messen, bevor gebaut wird. Nicht angefasst: Code, Karte, Spieldatei."
    },
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-1251",
+   "zeit": "2026-11-16 12:51",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Lets try, wir können ja immer zurück",
+   "okay": {
+    "wortlaut": "Lets try, wir können ja immer zurück",
+    "zeit": "12:51"
+   },
+   "fuer": "Neubau des Bodens nach bauzettel-boden-flaechen.md (SB15): Prüfungen N0–N3, Flächen lückenlos als Polygone, Bodenkarte aus Polygonen, Shader-Zusatz nur für Karte 3; zuerst als Probe in eigener Datei, Hauptspieldatei bleibt bis zum Okay",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfungen N0 (Polygone lückenlos), N1 (Nähte), N2 (Kanten), N3 (gerade Sonderflächen) vor dem Bau schreiben, Gegenprobe, Ausgangswerte messen"
+    },
+    {
+     "nr": 2,
+     "text": "Offene Messungen: Abweichung Blockrand–Bordkante je Block, Größe der feinen Bodenkarte"
+    },
+    {
+     "nr": 3,
+     "text": "Flächen lückenlos als Polygone (auch die 34 Blöcke ohne Umriss), in der Karte gespeichert"
+    },
+    {
+     "nr": 4,
+     "text": "Boden aus den Polygonen zeichnen (Straßenraum = Rest, Gehweg bis zur Grundstücksgrenze), Karte 2 unverändert"
+    },
+    {
+     "nr": 5,
+     "text": "Probe an 5 Stellen (Rathaus, Markt, Einmündung Gründerzeit, Grünrand, Kasernenecke) vorher/nachher mit Vorbild, als eigene Spieldatei; Ladetest; zweiter Prüfer vor dem Zeigen"
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und Stand A bleiben bis zum Okay unverändert („wir können ja immer zurück“)"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-16-1253",
+   "zeit": "2026-11-16 12:54",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "Ganz kurz: wenn wir wieder Karos drunterlegen würde das fast alles lösen oder?",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten (was „Karos“ hier sind, ob sie die Nähte lösen, was es kostet); nichts bauen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Karoblock"
+       ]
+      }
+     ]
+    }
+   ],
+   "antwort": "Karo als Muster (Stil, entscheidungen 12.11., 23:38) verdeckt Nähte nur, die falschen Farben bleiben. Karos als Raster für alles (jede Zelle genau eine Art) löst die Nähte, gibt aber Treppen an schrägen und runden Kanten (Meldungen 17:58, 20:59, 23:18); der Neubau ist im Kern genau das mit sehr feinen Karos (0,5 m) aus den Linien. Karo-Stil kann später obendrauf.",
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Frage, nichts gebaut: Daten: Ausgabe von gen.py (Teilung Fassung 4: Lücke 63 m², doppelt 86 m², 254 von 288 Blöcken geometrisch), Nahtmessung 59 321 m² (23 594 m² an Grün), Nutzer des Shaders (grep).",
+    "f2": "Frage, nichts gebaut: Annahme „alle Blöcke haben Polygone“ geprüft: nein, 34 ohne. Annahme „Polygone lückenlos“: nein, 63 m² Lücke und 86 m² doppelt. Annahme „Shader nur für Karte 3“: nein, Karte 2 benutzt ihn auch.",
+    "f3": "Frage, nichts gebaut: Keine Änderung, nur Risiken und Entscheidungen festgehalten; der Neubau folgt dem Bauzettel.",
+    "f4": "Frage, nichts gebaut: Gemessen nur aus vorhandenen Ausgaben; nicht gemessen: Gehwegabweichung je Block, Größe der 0,5-m-Karte – im Bauzettel als „nicht gemessen“ vermerkt.",
+    "f5": "Frage, nichts gebaut: Bilder kommen mit der Probe an 5 Stellen.",
+    "f6": "Frage, nichts gebaut: Kleinster Schritt: Risiken lesen; danach Prüfungen N0–N3 schreiben und Ausgangswerte messen, bevor gebaut wird. Nicht angefasst: Code, Karte, Spieldatei."
+   }
   }
  ]
 }
