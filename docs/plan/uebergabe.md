@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 21, 15.11.2026, 20:23)
+# THE BLOCK – Übergabe (Fassung 22, 16.11.2026, 21:19)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F52), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F53), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -16,7 +16,7 @@
 
 ## Die fünf wichtigsten Regeln für den nächsten Schritt
 1. **Auftrag zuerst eintragen (F46).** Der erste Befehl jedes Auftrags ist sein Eintrag in `docs/plan/auftraege.json`, mit Wortlaut und Anforderungen. Erst danach wird gearbeitet. Uhrzeiten kommen nur aus `date`, im selben Befehl, der den Text schreibt (F25).
-2. **Vorbild zuerst (F45).** Jede Form (Straße, Block, Grundstück, Haus) folgt einer Regel aus `stadtbau-regeln.md` (SB1–SB15) und nennt sie im Code (`# Vorbild: SB…`). Steht sie dort nicht, wird nicht gebaut, sondern gefragt. Verglichen wird mit den Bildern in `art/vorbilder/`, nicht mit dem Eindruck „plausibel“.
+2. **Vorbild zuerst (F45).** Jede Form (Straße, Block, Grundstück, Haus) folgt einer Regel aus `stadtbau-regeln.md` (SB1–SB15; SB16 als Vorschlag) und nennt sie im Code (`# Vorbild: SB…`). Steht sie dort nicht, wird nicht gebaut, sondern gefragt. Verglichen wird mit den Bildern in `art/vorbilder/`, nicht mit dem Eindruck „plausibel“.
 3. **Leseliste lesen und belegen.** `python3 tools/start.py generator <id> --schritt grundstuecke` (oder `haeuser`, `netz`); je Doc ein wörtliches Zitat und die geltende Regel im Auftrag (Feld `gelesen`).
 4. **Erst messen, dann Probe, dann Stadt (F27).**
    - Die Prüfung wird vor dem Bau geschrieben, der Ausgangswert gemessen.
@@ -25,7 +25,20 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43).
 
-## Nächster Schritt (Stand Fassung 18: Teilung nach Vorbild ist in der Stadt gebaut, Auftrag 2026-11-15-1706)
+## Nächster Schritt (Fassung 22, 16.11. abends): Karte 3 als Geometrie, Lieferung L2 (Teilung)
+**Wo wir stehen:** Bauzettel `docs/plan/bauzettel-karte3-geometrie.md` (Fassung 2, Okay 18:47; Abschnitte L0, L1, L2). Richtung nur noch Linien → Vielecke → Formen und Felder.
+- **L0** (Prüfungen `tools/karte3/pruef_geo.py`, Ausgangswerte) und **L1** (Straßenraum, Blöcke, Nutzung: `geo_raum.py`, `geo_bloecke.py` → `art/karte3/geo/stand-l1.json`) sind **abgenommen** (20:13, „1. Passt.“).
+- **L2 Teilung** (`tools/karte3/geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/`): erste Probe an sechs Stellen gebaut; zweiter Prüfer: **nicht baureif** (Befunde im Bauzettel, Abschnitt L2).
+- **Generator, `art/karte3/karte.json` und `dist/der-block-karte3.html` sind noch Stand A** (alte Teilung). Rückweg gesichert.
+
+**Als Nächstes:**
+1. **Okay zu SB16 „Ordnung vor Dichte“** abwarten (`stadtbau-regeln.md`, letzter Abschnitt; Wunsch des Projektinhabers 21:14: lieber weniger Häuser mit Innenhof als unlogischer Stadtbau).
+2. Dann L2 neu als Probe mit den Entscheidungen von 21:14: **35 m im Blockrand immer** (keine Ausnahme bei kleinem Rest), **Sprung der Rückgrenze nach Hamburg (rund 10 m)**, SB16. Die Prüferbefunde der ersten Probe an der Ursache beheben (Ursachen: Kopfzonen an zwei Querseiten Z. 278, Reihe an jeder Seite ab 24 m Z. 300, `runde(None)` Z. 320, gemittelte Schnittrichtung, Zipfel um die Ecke, Höfe aus zwei Stücken ohne Gang). Prüfer-Lücken schließen: Gegenprobe für P3 und P5, P3 ab min, P4 auch an Plätzen.
+3. Zweiter Prüfer vor dem Zeigen, Okay, dann die ganze Stadt (L2), danach **L3** (Boden als Formen und Felder aus den Vielecken, neue Hauptspieldatei, Sprungpunkte „Test: Geometrie – …“).
+
+**Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
+
+## Stand vor dem Geometrie-Neubau (Fassung 18, Auftrag 2026-11-15-1706)
 **Gebaut 17:06–17:16** nach dem Okay zur Probe („Passt glaube ich, sehe ja“): `art/karte3/karte.json` und `dist/der-block-karte3.html` mit der neuen Teilung (`teilung.py`: N2–N4, Linien schließen an; Wohnhof der 50er; Siedlung der 30er, 11–20 m). 3 383 Grundstücke. Ladetest und Sturzkarte bestanden. Neu zum Testen: je Nutzung ein Grundstück, gemeldeter Altstadtblock, zwei Befundstellen, Siedlung.
 1. **Stand 19:56 (Auftrag 2026-11-15-1938):** Das Schließen offener Flächen von 18:22 war ein Flicken ohne Verständnis der Ursache (F50) und ist **zurückgenommen** (Linien wie 17:16; die Behebung der hellen Treppen in `welt3.py` bleibt). **Als Nächstes: Okay zu `bauzettel-teilung-fassung3.md`** abwarten – Grundstücke zuerst als Flächen aus der Regel, Linien und Felder daraus (behebt F15 14 Stellen, F16 34 Treppenlinien, F14). Erst F17/F18 schreiben, dann Probe, zweiter Prüfer, Okay, Stadt.
 2. **Frage an den Projektinhaber:** Wohnhof der 50er – ein Grundstück je Riegel (Vorbild Leipzig Windmühlenstraße: sechs Flurstücke für einen Straßenzug; dann wäre ein Riegel kaufbar, K15) oder je Block wie heute?
@@ -36,7 +49,7 @@
 4. **N1** (beschlossen 14:42, „(c) gemischt“): Altstadt am Hafen dicht wie das Lübecker Gründungsviertel, zum Wall hin Gassen 55–60 m. Eigener Bauzettel und Probe. Dazu die Kopfgrundstücke an der Querstraße: Lübeck Depenau zeigt traufständige Häuser von 8 m Tiefe (`stadtbau-regeln.md`, letzter Abschnitt); Grundstückstiefe dort nicht gefunden.
 5. **Danach Lieferung B** (Häuser).
 
-**Dev-Buch** am 16.11. beim ersten Auftrag nachziehen (Logbuch 15.11. aus `entscheidungen.md`, dann `python3 tools/buch.py`).
+**Dev-Buch** für den 16.11. beim ersten Auftrag des nächsten Tags nachziehen (Logbuch 15.11. aus `entscheidungen.md`, dann `python3 tools/buch.py`).
 
 **Danach wie bisher:** Lieferung B (Häuser, `bauzettel-karte3-schritt4-5.md`; Eckhäuser traufständig; Haupthaus 12–14 m; Seitenflügel SB7 – braucht N1); später SB13, SB14, V1–V4 je mit Bauzettel und Probe; V5 abgelehnt.
 
