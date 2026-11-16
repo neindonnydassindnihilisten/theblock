@@ -14195,6 +14195,72 @@
     "f6": "Kleinster Schritt: Probe-Datei ansehen; Hauptspieldatei unverändert. Nicht angefasst: Teilung, Straßen, Shader, Felder."
    },
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-1421",
+   "zeit": "2026-11-16 14:21",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "Lass uns einrichten, dass du Pakete installieren kannst, wenn du meinst, dass es hilft. Sieht langsam schon besser aus bis auf paar kleine Zipfel, die du selbst glaube ich schon entdeckt hast. (zwei Bildschirmfotos der Probe: Grünstreifen am Markt oben und unten, Rathaus-Südostecke, Grundstücksecke an der Einmündung der Fußgängerzone)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Sagen, wie Paket-Installationen eingerichtet werden (Einstellung liegt beim Projektinhaber) und welche Pakete helfen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Netzwerk-Egress"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Gemeldete Zipfel: Stellen benennen, Ursache soweit nachgewiesen, Vorschlag, Okay? – nichts ändern (Regel 3)",
+     "status": "teilweise",
+     "fehlt": "Ursachen der drei Zipfel nur vermutet, nicht bis zur Codezeile nachgewiesen – kommt mit dem nächsten Probeschritt (nach Okay)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Nur Antwort, nichts gebaut: Daten: Vielecke der Teilung (neu in karte.json), Felder T, Bodenart, Abstandsbilder R/G wie im Shader; Messung pruef_boden.py.",
+    "f2": "Nur Antwort, nichts gebaut: Annahmen geprüft: Polygone nicht lückenlos (70 → 18 m² nach Spalt), 34 Blöcke ohne Polygon (Umriss ergänzt), Shader mit Karte 2 geteilt (nicht geändert), cv2.fillPoly zählt Kanten doppelt (ersetzt).",
+    "f3": "Nur Antwort, nichts gebaut: Ursache (drei Geometrien ohne gemeinsame Kante) statt Stelle: Boden aus den Vielecken, Felder unverändert.",
+    "f4": "Nur Antwort, nichts gebaut: Prüfung pruef_boden.py vor dem Bau, Ausgangswerte am Stand heute, Gegenproben 2 m und 0,3 m.",
+    "f5": "Nur Antwort, nichts gebaut: Bilder von oben an sieben Stellen vorher/nachher und zwei Nahbilder, in art/karte3/probe-boden-1116.",
+    "f6": "Nur Antwort, nichts gebaut: Kleinster Schritt: Probe-Datei ansehen; Hauptspieldatei unverändert. Nicht angefasst: Teilung, Straßen, Shader, Felder."
+   },
+   "status": "teilweise",
+   "fehlt": "Ursachen der drei Zipfel nur vermutet, nicht bis zur Codezeile nachgewiesen – kommt mit dem nächsten Probeschritt (nach Okay)"
   }
  ]
 }
