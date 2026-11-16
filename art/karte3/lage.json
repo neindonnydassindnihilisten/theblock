@@ -1887,19 +1887,19 @@
    "art": "markt",
    "p": [
     [
-     1120,
-     1660
+     1119,
+     1659
     ],
     [
-     1180,
-     1660
+     1179,
+     1659
     ],
     [
-     1180,
+     1179,
      1740
     ],
     [
-     1120,
+     1119,
      1740
     ]
    ],
@@ -1913,7 +1913,7 @@
    "p": [
     [
      1165,
-     1660
+     1659
     ],
     [
      1170,
@@ -1935,7 +1935,7 @@
    "kl": "sammel",
    "p": [
     [
-     1120,
+     1119,
      1695
     ],
     [
@@ -1958,7 +1958,7 @@
    "kl": "sammel",
    "p": [
     [
-     1180,
+     1179,
      1700
     ],
     [
@@ -2583,7 +2583,7 @@
    "Weg Bahnhof → Tor des Werks: 645 m über die Hauptstraßen (Luftlinie 411 m, Umweg × 1.57)",
    "Weg Tor des Werks → Baumarkt: 1493 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.24)",
    "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.22 m",
-   "Platz Markt: 60 × 80 m, Höhenunterschied im Gelände 0.00 m",
+   "Platz Markt: 60 × 81 m, Höhenunterschied im Gelände 0.00 m",
    "Kesselhaus von der Kartenmitte 620 m",
    "Ränder: Süd Strom · Ost Ostring (Schnellstraße) · Nord Feldrand · West Hafen, Brache, Kleingärten, Felder; nach Westen offen: Meile und Hafenstraße als Landstraßen, die Fernbahn"
   ],

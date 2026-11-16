@@ -13281,6 +13281,93 @@
     "f5": "Bild art/karte3/pruef-rathaus-0006.png; Sprungpunkt „Test: Meldung 23:40 – Rathaus und Block daneben“.",
     "f6": "Nur die genannten Stellen im Code; Markt, Gewerberand und Brücke nicht angefasst."
    }
+  },
+  {
+   "id": "2026-11-16-0038",
+   "zeit": "2026-11-16 00:39",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "ja ist okay, weiter. Du hast schon aber eine Platzierung im Sinn für die ganze Läden und Betriebe und so oder?",
+   "bezug": "Okay zum Vorschlag 00:30: Markt um 1 m auf das 3-m-Raster legen (Linienenden am Markt, Meldung 23:40 Bild 6). Dazu Frage: Plan für die Platzierung der Läden und Betriebe? – beantworten aus den Docs, nichts bauen.",
+   "okay": {
+    "wortlaut": "ja ist okay, weiter. Du hast schon aber eine Platzierung im Sinn für die ganze Läden und Betriebe und so oder?",
+    "zeit": "00:38",
+    "fuer": "Markt in lage.json auf das Raster; Karte und Spieldatei neu"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Markt auf dem 3-m-Raster; Linien enden an der gezeichneten Platzkante (gemessen); Karte, Spieldatei, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/lage.py",
+       "enthaelt": [
+        "[[1119,1659],[1179,1659],[1179,1740],[1119,1740]]"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "cmp art/karte3/karte.json art/karte3/staende/karte-stand-a.json && echo gleich",
+       "erwartet": [
+        "gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Frage beantwortet: was zur Platzierung der Läden und Betriebe schon geplant und beschlossen ist (aus den Docs, mit Quelle), was fehlt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ladenliste-v1.md",
+       "enthaelt": [
+        "Entschieden vom Projektinhaber"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Markt-Vieleck in lage.py/lage.json, Pflaster aus den Feldern (Platzmaske), Linienenden der Karte am Markt; zur Frage: ladenliste-v1.md, kartenregeln A4/A26/O7, viertel.md, immobilien.md, bauzettel-karte3-schritt4-5.md.",
+    "f2": "Geprüft: Pflaster aus Feldern reicht 1119–1179 × 1659–1740, das Vieleck lag 1 m daneben; die Ladenplätze in ladenliste-v1.md beziehen sich auf Karte 2 (andere Viertelnamen).",
+    "f3": "Ursache der Linienenden: Markt-Vieleck nicht auf dem 3-m-Raster.",
+    "f4": "Linienenden am Markt vorher/nachher, Bauprüfung, Ladetest.",
+    "f5": "Sprungpunkt „Test: Meldung 23:40 Bild 6 – Markt auf dem Raster“.",
+    "f6": "Nur Markt und drei Straßenanfänge; zu den Läden nichts gebaut, nur geantwortet."
+   }
   }
  ]
 }
