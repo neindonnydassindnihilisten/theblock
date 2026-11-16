@@ -30,7 +30,24 @@ def leseliste(system, schritt=None):
     if schritt: return LESEN[schritt]
     return json.load(open('docs/plan/quellen.json'))['systeme'][system]['lesen']
 
+def pakete():
+    """Fehlende Python-Pakete aus requirements.txt installieren (Regel 16.11.2026, 14:39). Ohne Netz: nur melden."""
+    import importlib.util
+    namen = {'scikit-image': 'skimage', 'opencv-python-headless': 'cv2', 'Pillow': 'PIL'}
+    datei = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'requirements.txt')
+    if not os.path.exists(datei): return
+    fehlt = []
+    for z in open(datei):
+        z = z.split('#')[0].strip()
+        if not z: continue
+        paket = re.split(r'[<>=!~ ]', z)[0]; modul = namen.get(paket, paket)
+        if importlib.util.find_spec(modul) is None: fehlt.append(z)
+    if not fehlt: print('Pakete: alle da (requirements.txt)'); return
+    r = subprocess.run([sys.executable, '-m', 'pip', 'install', '--break-system-packages', '-q'] + fehlt, capture_output=True, text=True)
+    print('Pakete installiert: %s' % ', '.join(fehlt) if r.returncode == 0 else 'Pakete FEHLEN (Installation nicht möglich – Netzwerkzugriff?): %s' % ', '.join(fehlt))
+
 def main():
+    pakete()
     av = sys.argv[1:]; schritt = None
     if '--schritt' in av: i = av.index('--schritt'); schritt = av[i + 1]; del av[i:i + 2]
     if schritt and schritt not in LESEN: print('Schritt „%s“ unbekannt: %s' % (schritt, ', '.join(LESEN))); sys.exit(2)

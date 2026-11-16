@@ -65,6 +65,10 @@ def baue(K, T, A_erbe, R, G, pflaster, parkplatz):
     FL = look[lab]; FL[strasse | keil] = 2
     ueber = np.isin(FL, ueber_codes)
     imband = (FL > 2) & ~ueber & (Gf > 0); z['grundstueck_im_band_px'] = int(imband.sum()); FL[imband] = 2      # Grundstücke enden am Gehwegband
+    # Schmaler Rest einer anderen Art (Grün, Bahn …) zwischen Gehweg und einer Fläche mit gerader Kante (Markt, Sonderfläche): Gehweg – sonst ein grüner Faden am Markt (Meldung 14:19)
+    gw = (FL == 2) | ((FL == 0) & (Gf > 0)); d_gw = ndi.distance_transform_edt(~gw) * px; d_ue = ndi.distance_transform_edt(~ueber) * px
+    faden = (FL == 0) & ~(Gf > 0) & (d_gw <= SPALT) & (d_ue <= SPALT) & np.isin(Tf, (1, 2));   # nur Straßenfelder mit geerbter Art – echtes Grün, Bahn, Wasser bleiben (zweiter Prüfer 15:05)
+    z['faden_px'] = int(faden.sum()); FL[faden] = 2
     z['ueber0'] = ueber.copy(); z['ueber_codes'] = ueber_codes
     raus = ueber & (Gf > 0) & (Rf > -FREI_UEBER / M)            # an Straßen mit Fahrbahn bestimmt die Straße die Gehwegbreite, auch vor Sonderflächen (zweiter Prüfer 13:5x)
     z['ueber_im_band_px'] = int(raus.sum()); FL[raus] = 2

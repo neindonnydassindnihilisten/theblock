@@ -1,0 +1,9 @@
+# Python-Pakete der Werkzeuge (Regel 16.11.2026, 14:39: „ab jetzt nötige Pakete installieren, wenn sinnvoll“).
+# tools/start.py installiert fehlende Pakete aus dieser Liste beim Start (pip, nur Paketmanager-Zugriff nötig).
+numpy
+scipy
+matplotlib
+scikit-image
+opencv-python-headless
+Pillow
+shapely>=2.0

@@ -73,3 +73,31 @@ Aufträge 2026-11-16-1251 („Lets try, wir können ja immer zurück“) und 130
 6. **Kleinigkeiten im Code:**
    - Die harte Bodenart kommt aus 9 Teilpunkten; bis 1,5 m Farbe an Rändern ist möglich, aber nur, wo G ≤ 0.
    - Plätze sind in `_kanten_abstand` immer dabei. Das ist gewollt, weil auch Plätze eigene Kanten haben.
+
+## Schritt 2 (Auftrag 2026-11-16-1439, Okay 14:39 „Einverstanden mit allem“; Stand 15:13)
+Gemeldet am 14:21: drei Zipfel (Grünstreifen am Markt oben und unten, Rathaus-Südostecke, Grundstücksecke an der Einmündung der Fußgängerzone).
+
+| Stelle | Ursache (nachgewiesen) | Stand |
+|---|---|---|
+| **Grünstreifen am Markt** (x ≈ 1179–1181, y 1700–1706) | Zwischen Sonderfläche und Gehweg blieb ein Faden bis 0,8 m ohne Fläche; er erbte die Grünfarbe der Straßenfelder (T = 2). | **behoben:** neue Regel „Faden“ in `boden_fein.baue` (Zeile 70): Fäden ≤ 0,8 m zwischen Gehweg und Sonderfläche werden Gehweg – **nur auf Straßenfeldern** (T 1 oder 2). Echtes Grün (T = 3, z. B. 1179/1736), Bahn und Wasser bleiben (Bild `schritt2_echtes_gruen_bleibt.png`). |
+| **Rathaus-Südostecke** | Rot ragt 0,4 × 0,8 m über das Vieleck (x bis 1159,5, y 1658,2–1659). Das Gehwegfeld G liegt auf 1,5-m-Bildpunkten und wird im Shader linear gemischt; an einer Ecke rundet es dadurch ab. Die harte Bodenart nimmt die Farbe aus 9 Teilpunkten (`boden_fein.glaetten`, Zeilen 118–121). | **offen:** Grenze der 1,5-m-Auflösung. |
+| **Grundstück an der Einmündung** (1179/1662) | Das Gehwegfeld wird an der Marktkante abgeschnitten (`glaetten`, Zeilen 115–116, `aussen`). Den Keil füllt die harte Bodenart mit der Grundstücksfarbe bis 0,9 m über die Kante (y 1663,0). In der feinen Karte ist er Gehweg. | **offen:** dieselbe Grenze. |
+
+**Warum die zwei Reste nicht geflickt sind:**
+- Beide kommen aus derselben Ursache: Das Gehwegfeld ist 1,5 m fein, die Flächen sind 0,5 m fein.
+- Ein weiterer Flicken an `glaetten` wäre der dritte an dieser Stelle (Drei-Flicken-Grenze).
+- Die saubere Lösung ist ein feineres Gehwegfeld (0,75 m oder 0,5 m). Dafür muss der Shader geändert werden, den Karte 2 mitbenutzt. Das geht nur mit einem eigenen Bauzettel und deinem Okay.
+
+**Messung nach Schritt 2:**
+- `pruef_boden.py`: ERGEBNIS ok. Nähte 1 m² (heute 1 265 m²).
+- Ladetest ok.
+- Hauptspieldatei unverändert.
+
+**Bilder** (`art/karte3/probe-boden-1116/`):
+- `schritt2_vorher_drei_stellen.png`: die drei Stellen vor der Einschränkung.
+- `schritt2_markt_faden_weg.png`: der Markt danach.
+- `schritt2_echtes_gruen_bleibt.png`: echtes Grün an der Ecke bleibt.
+
+**Zweiter Prüfer, Runde 3 (15:05):**
+- Er fand die Faden-Regel zu breit. Sie hätte auch echtes Grün, Bahn und Wasser bis 1,6 m in Gehweg verwandelt. Das ist behoben: Die Regel gilt jetzt nur auf Straßenfeldern.
+- Die beiden Reste hat er bis zur Zeile nachgewiesen (siehe Tabelle).

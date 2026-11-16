@@ -317,3 +317,9 @@ Grund: Seit Tagen wurden Leselisten nicht gelesen, Regeln erfunden und Prüferbe
 4. **Erst Probe, dann Stadt.** Eine neue Bauregel geht erst an 4–6 Stellen als Probebild (vorher/nachher, Vorbild daneben) an den Projektinhaber, und erst nach seinem Okay in die ganze Stadt. Auftrag mit `"neue_regel": true`, Felder `probe` (Bild, Stellen), `pruefer_vorab`, `probe_okay` (`regelcheck.py probe`).
 5. **Zweiter Prüfer vor dem Bau** mit der Frage „Was davon gibt es in echt nicht?“ (Vorlage `docs/plan/pruefer-vorlage.md`). Jeder solche Befund ist ein Fehler, kein Hinweis.
 6. **Kürzere Chats.** Nach jeder Lieferung wird `docs/plan/uebergabe.md` neu gefasst, mit dem Abschnitt „## Die fünf wichtigsten Regeln für den nächsten Schritt“; danach lohnt ein neuer Chat. Auftrag mit `"lieferung": true` (`regelcheck.py uebergabe`).
+
+## Nachtrag 16.11.2026, 14:39 – Pakete installieren
+- Wortlaut: „bitte sorg dafür dass wir ab jetzt nötige Pakete installieren wenn du denkst dass sie sinnvoll wären“.
+- Netz in der Arbeitsumgebung: nur Paketmanager (Einstellung des Projektinhabers). Nützliche Python-Pakete werden installiert, ohne eigene Rückfrage; jedes steht in `requirements.txt`.
+- `tools/start.py` installiert fehlende Pakete aus `requirements.txt` vor jedem Bauschritt (pip, `--break-system-packages`).
+- Fremde Pakete nie auf den Rechner des Projektinhabers. Ein Paket ersetzt keine Prüfung: Ergebnisse mit Paket werden gemessen wie ohne.
