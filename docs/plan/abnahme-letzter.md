@@ -1,13 +1,12 @@
-# Abnahme-Bericht 2026-11-16-1421 (16.11.2026)
+# Abnahme-Bericht 2026-11-16-1422 (16.11.2026)
 
-Auftrag im Wortlaut: „Lass uns einrichten, dass du Pakete installieren kannst, wenn du meinst, dass es hilft. Sieht langsam schon besser aus bis auf paar kleine Zipfel, die du selbst glaube ich schon entdeckt hast. (zwei Bildschirmfotos der Probe: Grünstreifen am Markt oben und unten, Rathaus-Südostecke, Grundstücksecke an der Einmündung der Fußgängerzone)"
+Auftrag im Wortlaut: „Sind die Wendeplatten und die zugehörigen Straßen nicht viel zu nah am Rand? (Bildschirmfoto Hafen West, Molen mit Wendekreisen an der Kaikante)"
 
-**1 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Sagen, wie Paket-Installationen eingerichtet werden (Einstellung liegt beim Projektinhaber) und welche Pakete helfen | ✔ erfüllt | docs/plan/uebergabe.md vorhanden und belegt |
-| 2 | Gemeldete Zipfel: Stellen benennen, Ursache soweit nachgewiesen, Vorschlag, Okay? – nichts ändern (Regel 3) | ◐ teilweise | Ursachen der drei Zipfel nur vermutet, nicht bis zur Codezeile nachgewiesen – kommt mit dem nächsten Probeschritt (nach Okay) |
+| 1 | Frage an den Daten beantworten (Abstand Wendekreise und Ladestraßen zum Wasser, Vorbild), Vorschlag, nichts bauen | ✔ erfüllt | docs/plan/uebergabe.md ohne „Wendekreise 5,5 m" |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,12 +19,15 @@ Auftrag im Wortlaut: „Lass uns einrichten, dass du Pakete installieren kannst,
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 14:22, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 14:24, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (15 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-16-1421 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1421 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-16-1422 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-16-1422 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+
+## Fehler
+- Anforderung 1 („Frage an den Daten beantworten (Abstand Wendekreis"): Prüfung nicht bestanden – docs/plan/uebergabe.md ohne „Wendekreise 5,5 m"
