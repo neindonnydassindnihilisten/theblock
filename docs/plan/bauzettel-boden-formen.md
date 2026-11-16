@@ -1,158 +1,100 @@
-# THE BLOCK – Bauzettel: Boden formen (13.11.2026, 15:08) – Lieferung 1 gebaut 13.11., 17:41 (Abschnitt 10); Okay 15:16 (Sprache: „Beim Rest hast du mein Okay. Aber du darfst erst anfangen loszulegen, wenn du dir sicher bist, dass alle Werkzeuge und Tools am Start sind“); Lieferung 0 fertig, Bau wartet auf deinen Blick auf die Probe
+# Bauzettel: Boden als Formen (Karte 3)
 
-Anlass: Höhenprüfung und Suchlauf (`systemcheck.md`, Abschnitte 8 und 9), Auftrag 15:06 („1. Ja“). **Nichts davon ist gebaut.**
-Der erste Bauzettel nach der Regel „Erst messen, dann bauen“ (13.11., 14:42): Abschnitt 3 nennt die Werkzeuge, die **vor** dem Bau stehen müssen.
+Stand 16.11.2026, 16:05, Auftrag 2026-11-16-1605. Okay: „Los“ auf das Angebot von 15:58 (Bauzettel, Messung, zuerst Probe an fünf Stellen). Die Probe liegt in einer eigenen Datei: `dist/der-block-karte3-probe-formen.html`. Die Hauptspieldatei und Karte 2 sind unverändert.
 
-## 1. Ziel
-Die Welt legt heute alles auf das rohe Gelände (ein Höhenpunkt alle 12 m). Die Karte weiß es besser: Jede Straße hat ein ausgeglichenes Höhenprofil, Wasser ist waagerecht, Häuser haben eine Fußbodenhöhe. Nach diesem Schritt formt die Welt den Boden danach. Behebt H1–H3 und P1, P4, P5b, P7, P8.
+## Warum
+- Die Zipfel kamen aus einem Umweg (Antwort 15:56, Auftrag 2026-11-16-1556): Vieleck → Raster mit 0,5 m → Bild mit 1,5-m-Bildpunkten → Shader rät die Kante zurück. An Ecken rät er falsch.
+- Jetzt wird die Form selbst gezeichnet. Jede Fläche ist ein eigener flacher Körper aus ihrem Vieleck. Die Kante im Spiel ist die Kante im Vieleck.
 
-## 2. Was gebaut wird
-| Nr. | Was | Aus der Karte | Wie |
-|---|---|---|---|
-| 1 | **Feineres Gelände** | Höhe je Feld (3 m) liegt beim Generator schon vor (`hoehe.npy`), die Welt bekommt bisher nur jeden vierten Punkt | Die Welt rechnet mit einem Höhenpunkt je Feld. Eine Höhenfunktion für alles (Bild, Laufen, Fahren, Verkehr, Häuser) – wie heute, nur feiner |
-| 2 | **Straßen nach Profil** | Höhenprofil je Straße, Höhe je Kreuzung, Breite von Fahrbahn und Gehweg | Unter Fahrbahn und Gehweg gilt das Profil: längs wie in der Karte, quer waagerecht. Daneben läuft der Boden über eine Böschung ins Gelände aus; wo sie steiler als 1 : 1,5 würde, steht eine schlichte Stützmauer |
-| 3 | **Ring im Osten als Brücke** | Kante 3 ist als Bauwerk markiert, Profil 27–35 m über einem Tal von 3 m | wird wie die fünf anderen Brücken gebaut (Platte, darunter durchgehen). Regel statt Einzelfall: jede Straße, deren Profil mehr als 2 m über dem Gelände liegt, wird Brücke |
-| 4 | **Brückenenden ohne Stufe, Brücken in voller Breite** (neu 16:30: Platte heute nur 12 m breit, siehe Systemcheck H4) | Profil der Brücken | Die Platte beginnt dort, wo sie den Boden verlässt (heute erst 30 cm darüber); die Rampe davor folgt dem Profil (Punkt 2) |
-| 5 | **Wasser waagerecht** | 6 Gewässer | je Gewässer ein Wasserspiegel (tiefster Uferpunkt minus 0,3 m); das Ufer fällt als Böschung oder Kaimauer zum Spiegel |
-| 6 | **Plätze eben** | 11 Sportplätze und Spielplätze, Stellplatz am Kesselhaus | auf die mittlere Höhe gelegt, Rand als Böschung. Parkplätze und Festplatz: höchstens 3 % Gefälle |
-| 7 | **Boden an der Tür** | 1.248 Eingänge mit Fußbodenhöhe | Der Fußboden jedes Hauses richtet sich nach dem Boden vor seiner Tür (15 cm Schwelle); der Sockel gleicht zum Hang aus. Die Fußbodenhöhe der Karte (`z_m`) wird dafür nicht mehr gebraucht – sie stammt aus dem ungeformten Gelände |
-
-## 3. Was kann unbemerkt falsch sein – und womit messen wir es? (Werkzeuge vor dem Bau)
-| Frage | Werkzeug | Stand |
+## Was gebaut ist (nur Probe)
+| Teil | Datei | Was |
 |---|---|---|
-| Folgt der Boden dem Profil, längs und quer? Knicke? Stufen an Brücken? | `tools/pruef_strassenhoehe.py` | steht, Ausgangswert gemessen (Abschnitt 7) |
-| Wasser, Plätze, Türen, Kreuzungen, Häuser auf Straßen, Spuren, Übergänge | `tools/pruef_welt_karte.py` | steht, Ausgangswert gemessen |
-| Schweben oder versinken Häuser? | Sockel-Messung im Welt-Werkzeug | steht |
-| Kann man unter Brücken und durch die drei Unterführungen? Lichte Höhe? | **neu vor dem Bau:** Prüfung „lichte Höhe“ für Brücken, Unterführungen, Hochbahn, Fernbahn über jeder Straße | fehlt |
-| Wie steil ist der Boden neben der Straße (Böschung, Stützmauer)? Löcher oder Zacken im Gelände? | **neu vor dem Bau:** Prüfung „Böschungen“ (größtes Gefälle je Stelle außerhalb der Straßen, Sprünge zwischen Nachbarpunkten) | fehlt |
-| Stehen Mauer, Stationen, Stützen, Wartehäuschen, Telefone nach dem Formen noch auf dem Boden? | **neu vor dem Bau:** Prüfung „Körper auf dem Boden“ (Unterkante gegen Boden, für alle Körper) | fehlt |
-| Fahren die Autos auf der neuen Höhe (nicht darunter, nicht darüber)? | **neu vor dem Bau:** Messung Autohöhe gegen Boden im Verkehrstest | fehlt |
-| Alles, was nur das Auge sieht | **neu vor dem Bau:** feste Bildrunde – rund 40 feste Standorte über die ganze Karte (alle Viertel, alle Brücken, Hang, Ufer, Werk), je ein Bild auf Augenhöhe und von oben, vorher und nachher nebeneinander | fehlt |
-| Wird es zu langsam? | **vor dem Bau:** eine Probe-Datei nur mit dem feineren Gelände (16-mal so viele Dreiecke im Boden) – du prüfst, ob es flüssig bleibt, bevor irgendetwas geformt wird | fehlt |
+| Formen | `tools/karte3/boden_formen.py` | Vielecke (shapely) zuschneiden, Lücken füllen, in Dreiecke zerlegen, auf das Gelände legen |
+| Einbau | `tools/karte3/welt3.py` | nur mit `BODEN_FORMEN=1` (dazu `BODEN_NEU=1`); fünf Sprungpunkte „Test: Formen – …“ |
+| Motor | `tools/welt_motor.html` | Programm `P_FORM` und Puffer `formB`, nur wenn die Datei Formen enthält; `P_BODEN` unverändert (Farbtabelle nur als gemeinsamer Text herausgezogen) |
+| Prüfung | `tools/karte3/pruef_formen.py` | vor dem Bau geschrieben; Ausgangswert, Gegenprobe |
 
-## 4. Was nicht gebaut wird
-- Keine Änderung an der Karte. (Kleinigkeiten aus dem Suchlauf, die in die Karte gehören – 3 versperrte Eingänge, 1 Haus auf dem Gehweg, 1 Übergang – kommen in die nächste Kartenrunde.)
-- Keine neuen Bilder; Stützmauern und Kaimauern im vorhandenen Betonbild.
-- Keine Treppen, Geländer, Leitplanken, keine gerundeten Kreuzungsecken.
-- Kein Nachladen in Kacheln (Fundament des Motors, eigener Schritt).
+## Regeln (Vorbild SB15, SB12)
+1. Plätze zuerst, dann Grundstücke und Sonderflächen. Wo sich zwei überlappen, gilt die frühere (40 m² in der Stadt).
+2. Grundstücke enden am Straßenband, so wie der Shader es zeichnet (Höhenlinie G = 0, auf 2 cm vereinfacht).
+   - Überlappungen, die nirgends dicker als 0,3 m sind, bleiben. Dort gilt die gerade Grundstückskante, sonst gäbe es kleine Kerben.
+   - Das betrifft 1 610 m²; der Gehweg ist dort bis 0,3 m schmaler.
+3. Sonderflächen und Plätze dürfen ins Band nur weiter als 5 m von einer Fahrbahn (Fußgängerzone, Markt), wie bisher.
+4. Lücken:
+   - Ein schmaler Spalt unter 0,8 m zwischen zwei Flächen geht an die Nachbarfläche mit der längsten gemeinsamen Kante.
+   - Ebenso eine breite Lücke auf Bauland, die weiter als 2 m vom Band liegt.
+   - Was an den Markt (Pflaster) grenzt, ist Straßenraum und bleibt Gehweg (17,5 m²). Der Basketballplatz zählt wie eine Fläche.
+5. Der Shader zeichnet den Boden unter den Formen als Gehweg (`boden.formcodes`, `FMAP` in `P_BODEN`). Die Spiellogik liest die Bodenart unverändert.
+6. Höhe:
+   - Jedes Stück liegt auf einer Ausgleichsebene des Geländes, höchstens 2,5 cm darüber.
+   - Wo das Gelände unter einer Fläche mehr streut, wird sie halbiert, bis jedes Stück eben genug ist.
+   - Stücke unter zwei Feldern und an Bruchkanten werden an den Dreiecken des Geländenetzes geschnitten. Dort liest das Spiel die Höhe je Ecke.
+   - Grundstücksgrenzen und Markierungen liegen 3,5 cm über dem Gelände, also über den Formen.
 
-## 5. Bilder
-0 fal-Bilder.
-
-## 6. Grenzen und Risiken
-- **Geschwindigkeit:** Das feinere Gelände hat rund 1,2 Millionen Dreiecke statt 74.000. Ob dein Rechner das flüssig schafft, weiß ich nicht – deshalb die Probe-Datei zuerst. Wenn nicht: feines Gelände nur nahe am Spieler (eigener Umbau, dann neuer Bauzettel).
-- **Dateigröße:** Die Höhenkarte wird 16-mal so groß. Erwartet: plus 0,3 bis 1 MB; nicht gemessen.
-- **Ladezeit** steigt (hier ohne Grafikkarte heute 1,2 s); nicht gemessen.
-- **Häuser am Hang:** Wenn der Fußboden der Tür folgt, werden Sockel auf der Talseite höher. Die Sockel-Messung zeigt, wie hoch.
-- **Stützmauern** entstehen automatisch und sehen schlicht aus. Wo sie stören, braucht es deine Entscheidung (Mauer, Böschung oder Kartenänderung).
-- **Verkehr und Passanten** nutzen dieselbe Höhenfunktion und sollten mitgehen; genau das messen die Werkzeuge.
-- Hier ohne Grafikkarte: Ich prüfe Maße und Standbilder, flüssiges Laufen und Fahren prüfst du.
-
-## 7. Fertig, wenn
-| Nr. | Messlatte | Heute | Ziel |
-|---|---|---|---|
-| B1 | Boden gegen Profil der Straße | Median 3 cm, 1,3 % über 1 m, größte Abweichung 27,9 m | 99 % unter 15 cm, keine über 50 cm |
-| B2 | Querneigung der Fahrbahn | 0,7 % der Proben über 10 %, größte 20,5 % | 99 % unter 3 %, keine über 6 % |
-| B3 | Knick längs je 3 m | größter 48 Prozentpunkte | keiner über 8 |
-| B4 | Stufe an Brückenenden | 12 Enden mit 30 cm | alle unter 5 cm |
-| B5 | Ring im Osten | Gefälle 54 % | Brücke; Gefälle wie in der Karte (höchstens 3 %); darunter durchgehen möglich |
-| B6 | Wasser | 6 von 6 Gewässern schief, bis 2,1 m | 0 cm Unterschied je Gewässer |
-| B7 | Plätze | 8 von 42 uneben | Sport unter 15 cm; Parken unter 3 % |
-| B8 | Stufe an der Tür | 111 von 1.248 über 1 m | 99 % unter 30 cm, keine über 1 m |
-| B9 | Neue Prüfungen aus Abschnitt 3 (lichte Höhe, Böschungen, Körper auf dem Boden, Autohöhe) | noch kein Wert | Ausgangswert vor dem Bau; Ziele trage ich nach dem Messen hier ein und lege sie dir vor |
-| B10 | Nichts geht kaputt | Sammellauf 10 von 10 | Sammellauf besteht; Autos auf Fahrbahn mindestens 99 %; alle Felder frei |
-| B11 | Bildrunde vorher und nachher | – | du nimmst ab |
-| B12 | Flüssig | – | du prüfst an der Probe-Datei (vor dem Bau) und an der Lieferung |
-
-## 8. Ablauf
-Okay → **Lieferung 0:** die fehlenden Werkzeuge, Ausgangswerte, Bildrunde „vorher“, Probe-Datei mit feinem Gelände → dein Blick auf die Probe und die Ziele für B9 → **Lieferung 1:** Straßen, Brücken, Ring (Punkte 1–4) → **Lieferung 2:** Wasser, Plätze, Türen (Punkte 5–7) → je eine Spieldatei.
-
-## 9. Ergebnis Lieferung 0 (13.11., 16:00) – Werkzeuge stehen, Ausgangswerte gemessen, **noch nichts geformt**
-
-**Werkzeuge (alle im Sammellauf `tools/welt_tests.sh`):**
-| Werkzeug | prüft |
-|---|---|
-| `tools/pruef_strassenhoehe.py` | B1–B5 (Boden gegen Profil, quer, Knicke, Brückenenden) |
-| `tools/pruef_welt_karte.py` | B6–B8 und mehr: Wasser, Plätze, Türen, Kreuzungen, Häuser auf Straßen, Spuren, Übergänge |
-| `tools/pruef_welt_bau.py` (neu) | liest die **gebaute Spieldatei**: K1 lichte Höhe über jeder Straße, K2 Körper auf dem Boden, K3 Böschungen, K4 würde der Motor ein Auto unter einer Brücke auf die Platte heben |
-| `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` (neu) | feste Bildrunde: 51 Standorte (alle Viertel, Brücken, Durchfahrten, Stationen, Sonderbauten, Hang, Ufer, Werk, Parks), je Augenhöhe und von oben; Blätter und Vergleich vorher/nachher unter `art/welt/pruef/bildrunde/<stand>/` |
-| beide Prüfskripte mit `WELT=<spieldatei>` | messen die Höhe einer gebauten Datei statt der Karte (für die Probe und später für den Umbau) |
-
-**Ausgangswerte (Entwurf 15, heutige Welt):**
-| Nr. | Wert |
-|---|---|
-| B1 | Median 3 cm, 1,3 % über 1 m, größte 27,9 m |
-| B2 | 0,7 % über 10 %, größte 20,5 % |
-| B3 | größter Knick 48 Prozentpunkte |
-| B4 | 12 Brückenenden mit 30 cm bis 1,8 m |
-| B6 | 6 von 6 Gewässern schief, bis 2,1 m |
-| B7 | 8 von 42 Plätzen uneben |
-| B8 | 111 von 1.248 Eingängen über 1 m |
-| K1 | 15 Kreuzungen Straße/Bauwerk, kleinste lichte Höhe **4,0 m** (Bahnbrücke über der Westachse), 2 unter 4,5 m – **neuer Befund**: Regel H5 der Karte verlangt 4,7 m unter der Fernbahn |
-| K2 | 0 Körper schweben, 0 versinken |
-| K3 | Böschungen bis 66 %, keine über 1 : 1,5 |
-| K4 | 0 von 5.427 Spurpunkten würden auf eine Brücke gehoben |
-
-**Vorgeschlagene Ziele für B9:** K1 überall mindestens 4,5 m (Fernbahn 4,7 m); K2 bleibt 0/0; K3 keine Stelle über 1 : 1 ohne Stützmauer; K4 bleibt 0.
-
-**Probe-Datei** `dist/der-block-probe-fein.html` (Höhe je Feld statt alle 4 Felder, sonst nichts geändert):
-| | heute | Probe |
+## Messung (`pruef_formen.py`, Ausgangswert = Probe Schritt 2)
+| Stelle / Prüfung | vorher | nachher |
 |---|---|---|
-| Dateigröße | 6,8 MB | 8,7 MB (+1,9 MB; im Bau würde die Höhe als Bild gespeichert, erwartet deutlich weniger – nicht gemessen) |
-| Dreiecke | 242.000 | 1.350.000 |
-| Zeit je Bild hier ohne Grafikkarte | 0,69 s | 1,60 s (2,3-mal so lang) |
-| Speicher (JavaScript) | 123 MB | 239 MB |
-| B1 / B2 / B3 | wie oben | praktisch gleich; **Knicke über 12 % steigen von 0,04 % auf 0,13 %** |
+| S1 Rathaus-Südostecke: Flächenfarbe mehr als 5 cm außerhalb des Vielecks | 0,16 m², bis 0,27 m | 0 |
+| S1 Einmündung Fußgängerzone | 1,79 m², bis 0,23 m | 0 |
+| S1 Markt (Grünfaden) | 2,94 m², bis 0,47 m | 0 |
+| S1 steilste Fläche (7,1 %) | 0 | 0 |
+| S1 Wendekreis (Nordvorstadt) | 12,21 m², bis 2,58 m | 0 |
+| S2 im Vieleck eine andere Farbe (an den fünf Stellen) | bis 1,08 m² | 0 |
+| G1 Dreiecke gegen Flächen: Abweichung breiter als 1 cm | – | 0 |
+| G2 Flächen auf der Fahrbahn / G3 Grundstücke im Gehwegband dicker als 0,3 m | – | 0 / 0 |
+| G4 Bauland ohne Fläche weiter als 2 m vom Band | – | 17,5 m², alles am Markt (Straßenraum) |
+| L1 Spiellogik (Bodenart, die `typ()` liest) wie ohne Formen | – | 0 Bildpunkte anders |
+| H1 Höhe der Formen über dem Gelände | – | 0,004 … 0,024 m |
+| Gegenprobe: Formen des Rathauses 0,3 m verschoben, ein Bildpunkt der Bodenart geändert | – | schlägt an (S1 2,49 m², G1 81 m², L1 1) |
+| Ladetest | – | bestanden |
 
-**Was die Probe zeigt:** Feineres Gelände allein behebt nichts – es macht die Straße sogar unruhiger, weil man die rohen Hügel jetzt genauer sieht. Das Formen (Punkte 2–7) ist der eigentliche Schritt. Ob 1,35 Millionen Dreiecke auf deinem Rechner flüssig laufen, kann ich hier nicht messen.
-**Dabei aufgefallen, nicht geprüft:** Das Höhenraster der Welt liegt möglicherweise um ein halbes Feld (1,5 m) versetzt gegen die Höhe der Karte (der Generator nimmt Feld 4i+2, die Welt setzt den Punkt auf die Feldgrenze). Wird vor Lieferung 1 geklärt.
-**Kartenrunde 3** (Grundstück halb, Westpark, Ostpark, Mauer 3,5 m) ist mit diesen Werkzeugen gebaut und gemessen – Bildrunde vorher (`entwurf14-vorher`) und nachher (`entwurf15`) mit Vergleichsblättern.
+Die Zahl „vorher“ am Wendekreis kommt vor allem aus Spalt und Lücken, die im alten Raster bis 2,6 m über das Vieleck hinaus gefüllt wurden.
 
-**Blick auf die Probe (13.11., 16:24):** „Kein Unterschied“ – auf dem Rechner des Projektinhabers zeigen heutige Welt und Probe beide 60 Bilder/s, 16,7 ms (Bildschirmfoto, Gehweg vor dem Werk-Tor). Einschränkung: 60 ist die Grenze des Bildschirms (Bildwiederholrate); wie viel Luft darunter bleibt, zeigt die Anzeige nicht. Für den Bau heißt das: Das feine Gelände ist auf diesem Rechner tragbar. **Ziele für B9 noch nicht bestätigt.**
+## Grenzen und Risiken
+- **Größe:**
+  - 35 182 Dreiecke mehr (der Boden hat 1,27 Millionen).
+  - Die Datei wächst von 2,7 auf 4,5 MB. Später lässt sie sich verkleinern, wenn die Dreiecke als Binärdaten gespeichert werden.
+- **Flüssiges Laufen** ist hier nicht prüfbar (ohne Grafikkarte etwa 2 Bilder je Sekunde).
+- **Haarrisse:** An Kanten zwischen zwei halbierten Stücken liegen die Ecken nicht immer aufeinander. Dort sind Haarrisse möglich (Gehweg scheint durch). Gesehen habe ich keine, geprüft nur an den fünf Stellen.
+- **Farbe des Gehwegs:** Wo eine Fläche dünn ins Band ragt (bis 0,3 m), ist der Gehweg schmaler. Bordstein und Fahrbahn bleiben unberührt (G2 = 0).
+- **Spiellogik:** Die Felder (Spiellogik, Karte mit M) sind unverändert und kommen weiter aus dem Flächenplan.
+- **Kit-Modus:** Der eingekleidete Modus kennt die Formen noch nicht. Karte 3 läuft im Rohbau.
 
-## 10. Ergebnis Lieferung 1 (13.11., 17:41; Okay 17:05 „Los“) – Straßen, Brücken, Ring
-**Gebaut:** `tools/welt_gelaende.py` (neu: Boden formen), `tools/welt_bau.py` (Höhe je Feld als Bild, Brücken aus dem geformten Boden in voller Breite mit Geländer, Stützmauern, lichte Höhe der Fernbahn über der ganzen Fläche), `tools/welt_motor.html` (Höhe aus dem Bild; Brückenplatte überall, wo sie liegt), `tools/welt_boden.py` (unter neuen Brücken Gelände statt Straße).
+## Quellen
+- `stadtbau-regeln.md` Fassung 9: SB15 (Straßenraum und Flächen, 16.11., 12:42), SB12 (Linien und Kanten aus der Regel), gelesen 16.11.
+- `bauzettel-boden-flaechen.md` (Okay 12:42) und `probe-boden-1116.md` (Schritt 1 und 2, Messungen, Prüferrunden 1–3), Stand 16.11., 15:13.
+- `welt_motor.html` Zeilen 61–71 (Höhe: zwei Dreiecke je Feld, Viertel an Bruchkanten), 94–99 (bodenart), 194–205 (Markierungen 0,035 m über dem Gelände), gelesen 16.11., 16:10.
+- shapely 2.2 (`constrained_delaunay_triangles`, Puffern mit Gehrung), installiert nach der Paketregel vom 16.11., 14:39.
 
-**Wie:** Höhe je Feld (Punkt in der Feldmitte – damit ist auch der Versatz um ein halbes Feld weg). Fahrbahn, Gehweg und ein Feld Bankett folgen dem Profil der Karte, quer waagerecht. Wo das Profil mehr als 4 m über dem Gelände liegt oder über Wasser, wird die Straße Brücke – so wurde der Ring im Osten (225 m) zur sechsten Brücke. Die Platte beginnt genau dort, wo der Boden aufhört, dem Profil zu folgen. Daneben Böschungen höchstens 1 : 1,67; wo das nicht reicht, 82 Stücke Stützmauer (Krone 1 m über der höheren Seite). 422 Geländerstücke.
+## Annahmen (vor dem Bau an den Daten geprüft)
+1. **Das Gelände unter fast allen Flächen ist eben genug für ebene Stücke.**
+   - Geprüft: Bei 3 579 von 3 668 Teilflächen liegt es höchstens 5 cm über der Ausgleichsebene.
+   - Die übrigen werden halbiert oder am Netz geschnitten (531 Stücke).
+2. **R > 0 liegt immer in G > 0** (die Fahrbahn liegt im Band). Geprüft: 0 Bildpunkte mit R > 0 und G ≤ 0.
+3. **Jede Fläche hat ein Vieleck.** Geprüft: 3 582 Flächen, 3 582 Grundstücke; dazu 2 Plätze.
+4. **Pflaster (21) sieht aus wie Gehweg.** Die Lücke zwischen Markt und Grundstück darf darum Gehweg bleiben. Geprüft in der Farbtabelle des Shaders (t == 21 gleich t == 2). Für den Basketballplatz (Code 20, asphaltgrau) gilt das nicht – vom Prüfer gefunden, behoben.
+5. **Die Höhe in Python ist dieselbe wie im Spiel.** `welt3.hoehe` rechnet wie `hoehe()` im Motor (`welt_kanten.py`). Geprüft mit H1: die Formen liegen 0,4–2,4 cm über dem Gelände.
 
-| Messung | vorher | nachher | Ziel |
-|---|---|---|---|
-| B1 Boden gegen Profil | größte 27,9 m, 1,3 % über 1 m | größte 0,09 m, Median 2 cm | 99 % unter 15 cm ✔ |
-| B2 Querneigung | größte 20,5 %, 0,7 % über 10 % | größte 4,0 %, 95 % unter 1,3 % | keine über 6 % ✔ |
-| B3 Knick längs | 48 Prozentpunkte | 9,1 (eine Wohnstraße, Profil der Karte) | keiner über 8 – **knapp verfehlt** |
-| B4/B5 Brückenenden, Ring | 12 Stufen, Ring stürzt 28 m | Sturzkarte C: 1 Schritt (0,3 m) | ✔ |
-| Sturzkarte A Sturz | 270 Schritte | 5 (3 Stellen, je 1 m, am Kanal bei 135,290) | |
-| Sturzkarte B Stufe auf Straße (über 23 %) | 11.094* | 287 an 53 Stellen (meist Damm-Durchlässe und Hangstraßen nahe 22 %) | |
-| Sturzkarte D Brückenrand ohne Geländer | 0 (Brücken zu schmal) | 0 | ✔ |
-| K1 lichte Höhe | 4,0 m (Fernbahn über Westachse) | 4,9 m | 4,7 m ✔ |
-| K5 / M2 Brückenbreite | 12 m statt 29–37 m | volle Breite, 0 Proben neben der Platte | ✔ |
-| K2 Körper | 0 schweben | 0 schweben | ✔ |
-| K4 Autos unter Brücken | 0 | 0 | ✔ |
-| Maßvergleich | 12 von 13 | 13 von 13 | ✔ |
-| Spieldatei | 6,83 MB | 6,89 MB (Höhe als Bild, 99 KB) | ✔ |
-*vorher zählte B auch Höfe und Plätze; jetzt eigene Art F.
+## Zweiter Prüfer (16.11., 17:05–17:25, vor dem Zeigen)
+Ergebnis: **so nicht baureif.**
 
-**Tests:** 10 von 10 – 8 im Sammellauf, die beiden Autolauf-Tests nach einer Änderung an den Tests einzeln wiederholt: alle vier Läufe kommen an (57 s und 67 s), alle 123.793 Fahrbahn-, Gehweg- und Brückenfelder frei. Autos auf der Fahrbahn 99,9 %, Passanten 0 auf der Fahrbahn, 0 im Haus. Dabei Fehler F29 gefunden: Der Sammellauf hatte nicht angekommene Autoläufe als „ok“ gezählt – behoben.
-
-**Was das feinere Gelände sichtbar gemacht hat (Lieferung 2, nicht behoben):** Wasser liegt in 5 von 6 Gewässern schief, im Kanaltal bis 7,7 m (im groben Raster sah es nach 1,7 m aus); 157 statt 111 Eingänge mit über 1 m Stufe; 11 Häuser, an denen der Boden über 1 m über dem Fußboden liegt (Damm neben der Straße); 10 statt 8 unebene Plätze; Sturzkarte F: Höfe und Plätze am Hang (232 Stellen, z. B. ein 228 m langer Hof bei 672,152 – das ist die Karte).
-**Kleinigkeiten der Karte:** Die „3 versperrten Eingänge“ waren ein Messfehler meiner Prüfung (sie prüfte ein Feld zu weit; die Türen gehen in 3 m breite Durchgänge) – berichtigt, 0. Das Haus auf dem Gehweg: die Bodenkarte malt 14 m² Gehweg unter ein Haus, unsichtbar, kein Fehler im Spiel. Offen: 1 Übergang endet auf der Fahrbahn (240,352) – nächste Kartenrunde.
-
-## 11. Nachbesserung 13.11., 18:22 – Buckel am Anfang der Brücke Ring Ost (gemeldeter Fehler, Video)
-**Was war:** Auf den Übergangsstücken (ein Ende hoch, eins am Boden) lag eine Brückenplatte. Die Figur ging dort auf dem Boden, solange die Platte weniger als 0,3 m darüber lag (Schwelle im Motor) – sie sank bis 0,3 m in die Platte, die Randlinie verschwand unter der Platte und tauchte wieder auf. Die Sturzkarte sah es nicht: Sie misst nur die Laufhöhe, und die war stetig (Fehler F30).
 **Behoben:**
-- Brückenplatte nur, wo beide Enden eines Stücks hoch liegen (`h` je Punkt in `D.bruecken`); im Motor, in `welt_lesen.py` und `pruef_welt_bau.py` gleich.
-- Laufhöhe und Markierung nehmen die Platte, sobald sie nicht unter dem Boden liegt (Schwelle −2 cm statt +30 cm); die Markierung liegt immer knapp über dem, worauf man geht.
-- Keine Platte hinter einem freien Plattenende (beim ersten Versuch reichte sie dort als unsichtbare Kappe bis 6 m weiter – Sturzkarte C stieg von 1 auf 26, so gefunden).
-- Am Plattenende trägt ein Feld Boden auf der Höhe der Platte (Widerlager), sonst lag zwischen Plattenende und Straße eine Mulde von 0,9 m.
-- Geländer an allen Plattenstücken; gemaltes Wasser ist nur von der Platte aus begehbar (vorher stand man unter der neuen Brücke im Bach).
-**Neu gemessen:** K6 Oberseite jedes Brückenstücks gegen die Laufhöhe (13 × 13 Proben je Stück), G Buckel oder Kante beim Gehen (Sturzkarte), Selbsttest: Markierung gegen Laufhöhe im Motor. K6 auf dem Stand vor der Behebung: 298 Proben daneben, am Ring Ost das Ostende (0,29 m) – den Anfang aus dem Video traf sie knapp nicht (Stelle schmaler als 25 cm).
+1. **Spiellogik verändert** (schwerster Befund): Die Bodenart, die `typ()` liest, war an 962 391 Bildpunkten auf Gehweg gesetzt. Damit hätten Höfe als Gehweg gegolten, und Passanten wären in die Höfe gelaufen. Jetzt bleibt die Bodenart unverändert, nur der Shader zeichnet diese Codes als Gehweg. Neue Prüfung L1 mit Gegenprobe; die Anzeige zeigt wieder „Hof“.
+2. **Basketballplatz:** Die Ausnahme „am Platz bleibt Gehweg“ gilt jetzt nur für den Markt.
+3. **Prüfung:** L1 ist neu, H1 hat jetzt die versprochene Grenze 0,025 m, und die Datenbefunde D1 und D2 werden mitgemessen.
 
-| Messung | vorher (Lieferung 1) | nachher |
-|---|---|---|
-| Sturzkarte C Plattenende auf der Straße | 1 | 0 |
-| K6 Platte ≠ Laufhöhe (über 5 cm) | 298 Proben (bis 0,30 m) | 1 Probe (0,05 m, Schräge) |
-| Sturzkarte A / B / D / E | 5 / 287 / 0 / 7 | 5 / 290 / 0 / 6 |
-| G Buckel oder Kante (neu, Ausgangswert) | – | 185 Stellen, 172 davon an Kreuzungen (Kreuzungshöhe gegen Straßengefälle, Lieferung 2), 13 auf Strecken, größte 0,5 m |
-| K1 / K2 / K4 / K5 | 4,9 m / 0 / 0 / 0 | 4,9 m / 0 / 0 / 0 |
-| Stützmauerstücke | 82 | 97 (Widerlager) |
+**Offen. Sie liegen in den Daten, nicht im Zeichnen, und waren vorher von den Feldern verdeckt:**
+1. **Vielecke über Straßenfeldern:** Grundstück 2623 am Wendekreis reicht als Höcker 3 m um die Grünecke (Bild `wendekreis_hoecker_2623.png`). Gleiche Art bei (1860–1872, 744), (1845–1854, 615), (1490–1494, 1098), (742–744, 2037).
+2. **Basketballplatz:** Das Rechteck liegt nicht auf seinen Feldern. Es ragt oben und unten 0,5 m ins Grün, und links und rechts bleibt ein heller Streifen von 0,5 m (`vgl_basket.png`).
+3. **Feldtreppen an Grünrändern:** An Grünrändern folgen die Vielecke den 3-m-Feldern. Der weiche Grünrand ist dort jetzt eine harte Treppe, zum Beispiel bei x 1567–1743, y 1053–1071 (693 m Kante am Grün, 537 m davon achsparallel).
+4. **Spalt bis 0,8 m:** Der Spalt zwischen Grundstück und Band ist jetzt Gehweg (etwa 12 000 m², meist 0,2–0,5 m breit). Das folgt SB15, aber die Breite des Gehwegs schwankt so mit der Vereinfachung der Vielecke (bis 0,75 m).
+5. **Grundstück gegen Band:** Wo sich beide mehr als 0,3 m überlappen, wird am Band geschnitten (7 268 m²). Dort folgt die Kante dem Bordsteinbogen statt der geraden Grundstücksgrenze. 11 Enden von Grundstücksgrenzen liegen bis 1,31 m im Gehweg.
+6. **Grenzwerte ohne Quelle:** 0,3 m (DUENN), 0,8 m (SPALT) und 2 m (STRASSE_NAH) sind übernommen oder technisch, ein Vorbild haben sie nicht.
 
+**Ursache von 1–5:** Die Vielecke in `flaechen.py` sind aus den 3-m-Feldern zurückgerechnet und bis 0,75 m vereinfacht. Das ist derselbe Rückwärtsweg wie beim Zeichnen, nur eine Stufe früher.
+**Vorschlag:** ein eigener Bauzettel „Vielecke aus der Geometrie“. Der Block ist genau die Fläche zwischen den Straßenbändern (shapely), Grün- und Wasserränder sind Linien, Plätze liegen auf ihren Feldern, und die Teilung schneidet diese Vielecke. Danach passen Formen und Band ohne Regeln wie DUENN und SPALT zusammen.
+
+## Nach der Abnahme (nicht Teil der Probe)
+- Schalter dauerhaft und Hauptspieldatei neu bauen.
+- Felder der Spiellogik aus den Vielecken ableiten.
+- Den alten Weg über das feine Raster (`boden_fein.glaetten`) entfernen, nur nach Rückfrage.

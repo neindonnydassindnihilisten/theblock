@@ -14526,6 +14526,134 @@
    },
    "antwort": "Ja, wieder rückwärts: Die genauen Vielecke werden zu einem 0,5-m-Raster, dann zu einer Textur mit 1,5-m-Bildpunkten, aus der der Shader die Kante zurückrät; an Ecken geht das schief. shapely ist installiert, aber nirgends benutzt. Richtig wäre: jede Fläche als eigener flacher Körper aus ihrem Vieleck (Ecke exakt), Gehweg und Fahrbahn ebenso aus den Straßenlinien. Bauzettel zum Okay.",
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-1605",
+   "zeit": "2026-11-16 16:05",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Los",
+   "okay": {
+    "wortlaut": "Los",
+    "zeit": "16:05"
+   },
+   "fuer": "Angebot 15:58: Bauzettel „Boden als Formen“ (Flächen als eigene flache Körper aus den Vielecken, Gehweg/Fahrbahn aus den Straßenlinien mit shapely, nur Karte 3) mit Quellen, Annahmen, Messung; zuerst Probe an Rathaus, Einmündung, Markt, Südhang, Wendekreis",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel „Boden als Formen“ mit Quellen, Annahmen (an den Daten geprüft), Messung vor dem Bau",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 2,
+     "text": "Messung schreiben und Ausgangswert messen: Abstand der sichtbaren Kante zur Vieleckkante (Ziel unter 0,05 m)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_formen.py",
+       "erwartet": [
+        "ERGEBNIS: ok"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 3,
+     "text": "Probe in eigener Datei (Hauptspieldatei und Karte 2 unverändert) an Rathaus-Südostecke, Einmündung, Markt, Südhang, Wendekreis; Bilder vorher/nachher",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-formen.html",
+       "enthaelt": [
+        "Test: Formen – Rathaus-Südostecke"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-formen-1116/vgl_rathaus.png"
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer vor dem Zeigen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-formen.md",
+       "enthaelt": [
+        "so nicht baureif",
+        "Vielecke aus der Geometrie"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Vielecke K[\"flaechen\"] (3 582) und K[\"plaetze\"] (2), Straßenband G/R wie im Shader, Höhe Z und Bruchkanten (hoehe.npy, bruch.npy), Bodenart A2N (liest auch die Spiellogik typ()).",
+    "f2": "Annahmen geprüft: R>0 liegt in G>0 (0 Bildpunkte außerhalb); Gelände unter 3 579 von 3 668 Teilflächen höchstens 5 cm über der Ausgleichsebene; jede Fläche hat ein Vieleck; Pflaster 21 = Gehwegfarbe; Höhe Python = Motor. Nicht geprüft und vom Prüfer gefunden: A2N steuert auch die Spiellogik (behoben).",
+    "f3": "Ursache statt Stelle: Formen direkt aus den Vielecken statt Rückrechnung aus dem 1,5-m-Bild. Neue Ursache gefunden: die Vielecke selbst sind aus Feldern zurückgerechnet (flaechen.py) – Vorschlag Bauzettel „Vielecke aus der Geometrie“.",
+    "f4": "pruef_formen.py vor dem Bau geschrieben; Ausgangswert --ohne-formen (Probe Schritt 2); Gegenprobe 0,3 m und ein Bildpunkt der Bodenart.",
+    "f5": "Bilder aus dem Spiel vorher/nachher an Rathaus, Einmündung, Markt, Wendekreis, Hang, Basketballplatz (art/karte3/probe-formen-1116); Nachrechnung auf 0,05 m mit Vielecken.",
+    "f6": "Kleinster Schritt: eigene Probedatei; Hauptspieldatei, Karte 2 und Spiellogik unverändert; Daten (karte.json, flaechen.py) nicht angefasst."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-formen-1116/vgl_rathaus.png",
+    "stellen": [
+     "Rathaus-Südostecke (1159/1659)",
+     "Einmündung Fußgängerzone (1179/1662)",
+     "Markt, Grünfaden (1180/1702)",
+     "steilste Fläche (1584/2020)",
+     "Wendekreis Nordvorstadt (1850/683)",
+     "Basketballplatz (1220/1413)"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer 17:05–17:25 („Was davon gibt es in echt nicht?“): 1. Spiellogik verändert (A2N auf Gehweg, Höfe als Gehweg) – behoben, nur Shader, Prüfung L1; 2. Höcker Grundstück 2623 am Wendekreis aus den Daten (Vieleck über Straßenfeld) – offen; 3. Prüfung sah Datenfehler nicht, prüfte sich teils selbst – L1, D1/D2 ergänzt, H1 auf 0,025 m; 4. Basketballplatz: Rechteck nicht auf den Feldern, Platz-Ausnahme falsch – Ausnahme nur Markt, Rechteck offen; 5. Grundstücke am Band geschnitten statt gerader Grenze (SB15), 11 Grenzenden im Gehweg – offen, Frage; 6. Spalt bis 0,8 m jetzt Gehweg (~12 000 m²) – offen, Frage; 7. Grenzwerte ohne Quelle (DUENN, SPALT, STRASSE_NAH) – offen; 8. Kleinigkeiten (Stufen bis 1,9 cm, Licht an Bruchkanten, KIT-Modus ohne Schutz); 9. Feldtreppen an Grünrändern jetzt hart sichtbar – offen. Ursache von 2, 4, 5, 6, 9: Vielecke aus Feldern zurückgerechnet (flaechen.py).",
+   "probe_okay": "„Los“ (16:05) – Okay zur Probe in eigener Datei; die Stadt erst nach Abnahme",
+   "status": "teilweise",
+   "fehlt": "Probe zeigt die gemeldeten Zipfel behoben, ist aber laut zweitem Prüfer nicht baureif: Datenfehler der Vielecke (Höcker am Wendekreis, Basketballplatz, Feldtreppen am Grün, Spalt/Band-Konflikte) – Bauzettel „Vielecke aus der Geometrie“ zum Okay; Abnahme durch den Projektinhaber"
   }
  ]
 }

@@ -101,10 +101,16 @@ const P_TEX=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;
 void main(){vec4 t=texture(T,vuv);if(t.a<.42)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);
 const NZF=((D.boden||{}).nutzf||[]).map(([k,r,g,b])=>`t==${k}.?vec3(${r},${g},${b}):`).join('');      /* Karte 3: Bodenfarbe je Nutzung (Flächenplan, 15.11.) */
+const FARBE=`vec3 farbe(float t){return(${NZF}t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}`;
+const FMAP=D.formen&&D.boden&&D.boden.formcodes?'if('+D.boden.formcodes.map(k=>`t==${k}.`).join('||')+')t=2.;':'';   /* Boden als Formen: unter den Formen zeichnet der Boden Gehweg; die Spiellogik liest weiter die Bodenart */
 const P_BODEN=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}${BODENART}out vec4 o;
-vec3 farbe(float t){return(${NZF}t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}
-void main(){float rb,gb,fu;float t=bodenart(vuv,rb,gb);vec3 c=farbe(t);float k=bordstein(rb,t,fu);c=mix(c,vec3(.82,.81,.78),k);c*=1.-.35*fu;o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`);
+${FARBE}
+void main(){float rb,gb,fu;float t=bodenart(vuv,rb,gb);${FMAP}vec3 c=farbe(t);float k=bordstein(rb,t,fu);c=mix(c,vec3(.82,.81,.78),k);c*=1.-.35*fu;o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`);
+// Boden als Formen (Karte 3, Auftrag 16.11., 16:05): Flächen als eigene flache Körper aus ihren Vielecken; Art der Fläche in uv.x, Licht in c
+const P_FORM=D.formen?prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}out vec4 o;${FARBE}
+void main(){vec3 c=farbe(floor(vuv.x+.5));o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`):null;
 const P_WAND=prog(VS,`#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float bw;${NEBEL}${KARO}out vec4 o;
 void main(){o=vec4(dunst(raster(texture(T,vuv).rgb*vc,vec2(vuv.x*bw,vp.y),vd),vd),1.);}`);
@@ -158,7 +164,7 @@ async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.N
 // ---------- Geometrie ----------
 function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
-let markB=null,spiegelB=null,KANTF=[];let kitG={},laedenG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
+let markB=null,spiegelB=null,formB=null,KANTF=[];let kitG={},laedenG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,platteB=null,dynB,dynF,dreiecke=0;const BW=10.8;let karoModus=D.karo?+(Q.get('karo')??0):-1;const KARONAME=['A · glattes Papier','B · auf Karopapier gezeichnet','C1 · Karo vom Motor, klebt am Bild','C2 · Karo als Raster der Welt (0,5 m)'];
 // Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
 const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],gelaender:[96,98,100],stuetzmauer:[172,166,156],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60]};
 const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92]};
@@ -186,6 +192,12 @@ function bauen(){
   for(const[r,qz]of[[cj,1],[cj+1,-1]])if(E(ci,r)){const zm=(r+.5)*GS,A=kViertel(ci,r,1,qz),Bq=kViertel(ci+1,r,-1,qz),nx=A[0]>Bq[0]?1:-1;wand([kx,A[0],zm],[kx,A[3],kz],[kx,Bq[3],kz],[kx,Bq[0],zm],nx,0)}
   for(const[c,qx]of[[ci,1],[ci+1,-1]])if(S(c,cj)){const xm=(c+.5)*GS,A=kViertel(c,cj,qx,1),Bq=kViertel(c,cj+1,qx,-1),nz=A[0]>Bq[0]?1:-1;wand([xm,A[0],kz],[kx,A[3],kz],[kx,Bq[3],kz],[xm,Bq[0],kz],0,nz)}}
  boden=puffer(a.subarray(0,o));dreiecke+=boden.n/3;
+ // Boden als Formen: je Stück [Art, Ebene (a,b,c: y = a·x + b·z + c) oder 0, Dreiecke x,z …]; ohne Ebene liest jede Ecke das Gelände (knapp zur Dreiecksmitte hin, wegen Bruchkanten); Licht wie das Bodennetz
+ if(D.formen){let nv=0;for(const f of D.formen)nv+=f[2].length/2;const w=new Float32Array(nv*8);let o3=0;
+  const lichtAn=(x,z)=>{const u=Math.min(Math.max((x-GS/2)/GS+1,0),n-1.001),v=Math.min(Math.max((z-GS/2)/GS+1,0),n-1.001),i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j;return(licht(i,j)*(1-fu)+licht(i+1,j)*fu)*(1-fv)+(licht(i,j+1)*(1-fu)+licht(i+1,j+1)*fu)*fv};
+  for(const[t,e,T]of D.formen)for(let k=0;k<T.length;k+=6){const mx=(T[k]+T[k+2]+T[k+4])/3,mz=(T[k+1]+T[k+3]+T[k+5])/3;
+   for(let q=0;q<6;q+=2){const x=T[k+q],z=T[k+q+1],y=e?e[0]*x+e[1]*z+e[2]:hoehe(x+(mx-x)*.002,z+(mz-z)*.002)+.005,l=lichtAn(x,z);w[o3++]=x;w[o3++]=y;w[o3++]=z;w[o3++]=t;w[o3++]=0;w[o3++]=l;w[o3++]=l;w[o3++]=l}}
+  formB=puffer(w);dreiecke+=formB.n/3;window.__formen={stuecke:D.formen.length,dreiecke:formB.n/3}}
  // Wasserspiegel (Karte V1, Stück 1, 13.11.): je Gewässer eine waagerechte Fläche über dem Grund; die Uferlinie liegt dort, wo das Gelände den Spiegel schneidet
  if(D.spiegel&&D.spiegel.length){const R=D.spiegel,w=new Float32Array(R.length/4*48),kit=!!D.kit;let o2=0;
   const e2=(x,y,z)=>{w[o2++]=x;w[o2++]=y;w[o2++]=z;w[o2++]=kit?x/WX:0;w[o2++]=kit?z/WZ:-100;w[o2++]=kit?1:.42;w[o2++]=kit?1:.53;w[o2++]=kit?1:.6};
@@ -393,6 +405,7 @@ function zeichne(dt){
  const bf=p=>{gl.uniform1f(gl.getUniformLocation(p,'fs'),BF.w);gl.uniform1f(gl.getUniformLocation(p,'fk'),BF.k)};
  if(D.kit){setz(P_GRUND);bf(P_GRUND);[['F','boden'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0);gl.activeTexture(gl.TEXTURE0)}
  else{setz(P_BODEN);kr(P_BODEN);bf(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.uniform1i(gl.getUniformLocation(P_BODEN,'F'),0);gl.uniform1f(gl.getUniformLocation(P_BODEN,'hatGr'),tex.gruen?1:0);if(tex.gruen){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_BODEN,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
+ if(formB&&P_FORM){setz(P_FORM);kr(P_FORM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-2);gl.bindVertexArray(formB.vao);gl.drawArrays(gl.TRIANGLES,0,formB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}
  if(spiegelB){if(D.kit){gl.useProgram(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),1)}else{setz(P_FARBE);kr(P_FARBE);if(tex.gruen){gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),1);gl.uniform2f(gl.getUniformLocation(P_FARBE,'welt'),WX,WZ);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_FARBE,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(spiegelB.vao);gl.drawArrays(gl.TRIANGLES,0,spiegelB.n);rufe++;if(!D.kit&&tex.gruen)gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),0);if(D.kit)gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0)}
  // Markierungen: flach auf dem Boden, gegen Flimmern nach vorn geschoben
  if(markB){setz(P_FARBE);kr(P_FARBE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);gl.bindVertexArray(markB.vao);gl.drawArrays(gl.TRIANGLES,0,markB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}

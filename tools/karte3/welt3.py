@@ -156,12 +156,24 @@ _sfs = _st & (_NUf == 39) & ~_sfz; _NUf[_sfs] = 0; A2[np.repeat(np.repeat(_sfs, 
 A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NUf, WB.S, 0), WB.S, 1); A2N[(A2 == 8) & (_nu2 > 0)] = _nu2[(A2 == 8) & (_nu2 > 0)]
 # SB15, Neubau des Bodens (Auftrag 16.11., 12:51, bauzettel-boden-flaechen.md): feine Karte (0,5 m) aus den Vielecken der Flächen; daraus das Gehwegband G
 # (Gehweg ist, was nicht Fläche ist – Kante auf der Grundstücksgrenze, glatt gelesen) und die Bodenart an Flächenrändern. Vorerst nur mit BODEN_NEU=1 (Probe).
+_G0 = _G                                                  # Straßenband wie gezeichnet, vor dem Glätten (für Boden als Formen)
 if os.environ.get('BODEN_NEU') == '1' and K.get('flaechen'):
     import boden_fein as _BF
     _FL, _, _flz = _BF.baue(K, T, A, _R, _G, PFLASTER, WB.PARKPLATZ)
     _G, A2N = _BF.glaetten(_FL, _R, _G, A2N, K=K, ueber0=_flz['ueber0'], ueber_codes=_flz['ueber_codes'])
     print('Boden aus Flächen (SB15): Lücken gefüllt %.1f m², doppelt %.1f m², Keil zu Gehweg %.1f m², Straßenfelder zu Gehweg %.1f m², Spalt zum Grundstück %.1f m², Sonderfläche/Platz aus dem Band %.1f m²' % (
         _flz['m2']['luecke_px'], _flz['m2']['doppelt'], _flz['m2']['keil_px'], _flz['m2']['strasse_px'], _flz['m2']['spalt_px'], _flz['m2']['ueber_im_band_px']))
+# Boden als Formen (Auftrag 16.11., 16:05, bauzettel-boden-formen.md): Flächen als eigene flache Körper aus ihren Vielecken; der Boden darunter zeigt dort Gehweg.
+# Vorerst nur mit BODEN_FORMEN=1 (Probe, zusammen mit BODEN_NEU=1).
+FORMEN = None
+if os.environ.get('BODEN_FORMEN') == '1' and K.get('flaechen'):
+    import boden_formen as _BFo
+    _fl, _flz2 = _BFo.formen(K, _R, _G0, PFLASTER, WB.PARKPLATZ)
+    FORMEN, _drz = _BFo.dreiecke(_fl, Z, BRUCH, M)
+    _fcodes = sorted({u['code'] for u in K.get('nutzungen', [])} | {PFLASTER, WB.PARKPLATZ})
+    _vor = np.isin(A2N, _fcodes)                          # nur gezählt: die Bodenart bleibt (Spiellogik typ() liest sie), der Shader zeichnet diese Codes als Gehweg (zweiter Prüfer 17:2x)
+    print('Boden als Formen: %d Stücke, %d Dreiecke (eben %d, am Netz %d), höchstens %.2f m über dem Gelände; Lücken gefüllt %.1f m² (ohne Nachbar %.1f m²), im Band %.1f m², doppelt %.1f m²; im Shader Gehweg statt Fläche: %d Bildpunkte (Spiellogik unverändert)' % (
+        len(FORMEN), _drz['dreiecke'], _drz['stuecke_eben'], _drz['netz'], _drz['gehoben_max'], _flz2['luecke_m2'], _flz2['luecke_ohne_nachbar_m2'], _flz2['im_band_m2'], _flz2['doppelt_m2'], int(_vor.sum())))
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2N.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)
 # Glatte Grünränder (Auftrag 20:59): Grünanteil je Bildpunkt aus den Feldern, weich gezeichnet (Gauß 0,7 Feld, Wasser zählt nicht mit), Kante bei 0,5.
@@ -187,7 +199,7 @@ print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_trepp
 _wm = ~np.isnan(SPIEGEL)                               # Wasser, wo die Karte einen Spiegel hat (auch unter Brücken, Feldart 9); der Streifen unter der Böschung zählt nicht – mit ihm wird das Ufer wieder treppig
 _wf = ndi.gaussian_filter(np.repeat(np.repeat(_wm, WB.S, 0), WB.S, 1).astype(float), _sig) - .5
 _gb = io.BytesIO(); Image.fromarray(np.dstack([np.clip(np.round(128 + _gf * 254), 0, 255).astype(np.uint8), _bng.astype(np.uint8), np.clip(np.round(128 + _wf * 254), 0, 255).astype(np.uint8)])).save(_gb, 'PNG', optimize=True)
-BODEN = dict(src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER, nutzf=[[u['code']] + u['farbe'] for u in K.get('nutzungen', [])],
+BODEN = dict(**({'formcodes': _fcodes} if FORMEN else {}), src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER, nutzf=[[u['code']] + u['farbe'] for u in K.get('nutzungen', [])],
              gruen='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
 # Karte im Spiel (Taste M, Wunsch 21:01): Felder in den Farben des Planbilds, Pflaster am Markt, Viertelnamen; 2 Bildpunkte je Feld
 from PIL import ImageDraw, ImageFont
@@ -241,6 +253,16 @@ for o in K['orte']:
     o = dict(o)
     o['k'] = 'Neu zum Testen' if o.get('neu') else 'Getestet (Schritte 1–2)' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
     ORTE.append(o)
+if FORMEN:                                               # Sprungpunkte der Probe „Boden als Formen“ (Auftrag 16.11., 16:05), vorn in „Neu zum Testen“
+    _ST, _GEF = _BFo.teststellen(K, _fl, Z, BRUCH, M)
+    _SOLL = {'rathaus_suedost': ('Rathaus-Südostecke', 'Die rote Fläche endet genau an der Ecke, kein roter Zipfel auf dem Gehweg.'),
+             'einmuendung': ('Einmündung Fußgängerzone', 'Die Grundstücksecke ist eine gerade Ecke, keine Grundstücksfarbe auf dem Gehweg.'),
+             'markt_faden': ('Markt, Grünstreifen', 'Zwischen Markt, Sonderfläche und Gehweg kein grüner oder heller Faden.'),
+             'steilste_flaeche': ('Steilste Fläche (%.1f %%)' % _GEF, 'Die Fläche liegt am Hang auf dem Boden: nicht schwebend, nicht im Boden versunken, keine Risse.'),
+             'wendekreis': ('Wendekreis', 'Grundstücke enden am Gehwegring, der Ring bleibt gleich breit.')}
+    _PO = [dict(n='Test: Formen – ' + _SOLL[k][0], x=round(x, 1), z=round(y, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                 soll=_SOLL[k][1] + ' Flächen sind jetzt eigene Körper aus ihren Vielecken (Probe, nur diese Datei).', fehlt='–') for k, (x, y) in _ST.items()]
+    ORTE = ORTE[:1] + _PO + ORTE[1:]                     # der Start bleibt vorn
 START = [ORTE[0]['x'], ORTE[0]['z'], ORTE[0]['blick']]
 def weg(von, nach):
     """Kürzester Fußweg über Gehweg, Platz, Fahrbahn, Wiese (für den automatischen Lauf der Tests)."""
@@ -313,7 +335,7 @@ GEL_BILD = dict(w=W, h=H, r=1, off=10000, q=100, png='data:image/png;base64,' + 
 PRUEF = dict(koerper=len(HAUS), **K.get('info', {}))
 D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
-         tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, karte=KARTE, mark=MARK, legende=LEGENDE, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
+         tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, **({'formen': FORMEN} if FORMEN else {}), karte=KARTE, mark=MARK, legende=LEGENDE, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 4/5 · Flächen und Grundstücke</small>')
