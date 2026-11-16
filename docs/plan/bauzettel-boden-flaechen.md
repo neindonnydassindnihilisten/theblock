@@ -1,6 +1,6 @@
 # Bauzettel: Boden aus einer lückenlosen Flächenaufteilung (Neubau statt Flicken)
 
-Stand 16.11.2026, 12:34, Auftrag 2026-11-16-1231. **Zum Okay. Nichts gebaut.**
+Stand 16.11.2026, 12:34, Auftrag 2026-11-16-1231. **Okay 12:42** („1. Ja 2. Ja 3. lass es, wir bauen eh neu.“): SB15 beschlossen, Neubau mit Probe zuerst, 01:56 bleibt bis dahin.
 
 ## Warum jetzt
 Meldung 12:31 mit drei Bildern:
@@ -94,3 +94,14 @@ Schätzung: Probe in einem Arbeitsgang; Bilder nur aus dem Spiel, keine fal-Bild
 1. **Grundsatz:** „Der Gehweg reicht bis an die Grundstücksgrenze, die Flächen haben gerade Kanten“ als neue Regel SB15? Damit wäre zum Beispiel der Keil am Rathaus Gehweg, und die Rathauskante bliebe gerade.
 2. **Okay zum Neubau** in der Reihenfolge oben (zuerst Probe an 5 Stellen)?
 3. Bis zum Neubau: Soll ich meine Änderung von 01:56 am Boden (Rot bis zur Bordkante) zurücknehmen? Dann sind Zipfel und Beule weg, und es kommt dafür ein schmaler grauer Keil. Oder lassen wir alles bis zum Neubau, wie es ist?
+
+## Risiken, nachgesehen 12:43 (Auftrag 2026-11-16-1242)
+1. **Die Polygone sind heute nicht lückenlos.** Gemessen beim Bau der Karte (`gen.py`, Teilung Fassung 4): Lücke 63 m², doppelt belegt 86 m² in der ganzen Stadt. Heute verdecken das die Felder. Wird der Boden aus den Polygonen gezeichnet, sieht man es. Das muss zuerst auf 0 (Prüfung N0, vor N1).
+2. **34 von 288 Blöcken haben keine Polygone:** Nutzungen mit „ein Grundstück je Block“ (Platte, Wohnhof der 50er u. a.) entstehen heute nur aus Feldern. Sie brauchen einen Umriss wie die übrigen 254.
+3. **Grün und Wasser** haben heute weiche Ränder aus den Feldern (`welt3.py` 159–173). Von den 59 321 m² Nähten liegen 23 594 m² an Grün. Bleibt Grün außen vor, ist das Problem nur halb gelöst. Deshalb steht ein Grünrand in der Probe.
+4. **Der Shader `welt_motor.html` ist mit Karte 2 geteilt** (`welt_bau.py`, `welt_lesen.py`, `welt_kanten.py`). Die neue Bodenkarte kommt als Zusatz, der nur greift, wenn Karte 3 sie liefert. Karte 2 muss gleich bleiben; vorher und nachher wird sie gebaut und verglichen.
+5. **Felder ändern sich leicht,** wenn sie aus den Polygonen abgeleitet werden. Dann können sich Bauprüfung, die 13 Probestellen und Stellen verschieben, die du schon abgenommen hast. Das wird je Stelle verglichen und vor dem Zeigen gemeldet.
+6. **Die Grundstückslinien** entstehen heute zum Teil aus Feldkanten (`flaechen.grenzen` Schritt 2, Grenzen zu Sonderflächen und anderen Blöcken). Sie kommen künftig aus den Polygonen. Hier lagen die Fehler F14–F16; diese Prüfungen laufen mit.
+7. **Gehwegbreiten ändern sich** sichtbar, wo der Blockrand von der Bordkante abweicht (am Rathaus bis 1,6 m). Die größte Abweichung je Block ist noch **nicht gemessen**.
+8. **Größe und Ladezeit:** Eine Bodenkarte mit 0,5 m hat 4 608 × 4 608 Bildpunkte. **Nicht gemessen.** Auf einem PC mit Grafikkarte ist das üblich; heute ist die Datei 2,7 MB groß und lädt in 0,3 s. Falls nötig, gibt es die Karte nur für die Kanten oder in Kacheln.
+9. **Aufwand:** Es ist ein Umbau an Flächenplan, Linien, Boden und Shader. Lieferung B (Häuser) und die Läden warten so lange. Die Probe zeigt früh, ob der Weg trägt.

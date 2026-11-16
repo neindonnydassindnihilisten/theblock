@@ -1509,3 +1509,6 @@ Wortlaut: „Ja zum Vorschlag. Das ist auch sinnvoll, weil ich es cool fände we
 
 ## 16.11.2026, 01:56 – Sonderflächen reichen bis an den Gehweg (Auftrag 2026-11-16-0156)
 Wortlaut: „Einverstanden. Mach es ruhig richtig, auch mit messen usw.“ Regel 4b (Grundstücke ein Feld breit gehen in der Sonderfläche auf) ist zurückgenommen. Neu: Eine Sonderfläche reicht an jeder Seite an einer bestehenden Straße bis an den Gehweg – das Bauland zwischen ihrer rechteckigen Grundfläche und der Straße gehört ihr, höchstens 3 m (Feldmitte), auch seitlich, nur wenn es an der Fläche hängt (`netz.sonder_maske`, eine Regel für Generator, Flächenplan, Boden und Netzprüfung; Vorbild SB11). Im Boden zeigen Sonderflächen ihre Farbe wie jedes Grundstück bis an die Gehwegkante, aber nie vor ihrer Grundfläche. Offen: Hof-Grundstück nördlich des Rathauses (Frage, `befunde-1116-0156.md`).
+
+## 16.11.2026, 12:42 – SB15 und Neubau des Bodens (Auftrag 2026-11-16-1242)
+Wortlaut: „1. Ja 2. Ja 3. lass es, wir bauen eh neu. gibt es risiken?“ – SB15 beschlossen (Gehweg bis zur Grundstücksgrenze, Flächen als lückenlose Polygone mit geraden Kanten). Okay zum Neubau nach `bauzettel-boden-flaechen.md`, zuerst Probe an 5 Stellen. Die Änderung von 01:56 (Rot bis zur Bordkante) bleibt bis zum Neubau. Risiken siehe Bauzettel, Abschnitt „Risiken, nachgesehen 12:43“.
