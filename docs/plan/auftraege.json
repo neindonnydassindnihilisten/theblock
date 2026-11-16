@@ -13523,6 +13523,81 @@
     "f5": "Kein Bild; Vorschlag mit Messung vorher/nachher.",
     "f6": "Nichts geändert; Antwort mit Vorschlag und Frage nach dem Okay."
    }
+  },
+  {
+   "id": "2026-11-16-0124",
+   "zeit": "2026-11-16 01:24",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": false,
+   "lieferung": true,
+   "wortlaut": "Lets go, aber mach einfach schnell die änderung und lass mich nachsehen dai",
+   "bezug": "Okay zum Vorschlag 01:22: (1) Grundflächen der Sonderflächen auf das 3-m-Raster, (2) Straßenfelder außerhalb des Bands nie in der Farbe einer Sonderfläche. Schnell, dann nachsehen lassen.",
+   "okay": {
+    "wortlaut": "Lets go, aber mach einfach schnell die änderung und lass mich nachsehen dai",
+    "zeit": "01:24",
+    "fuer": "netz.py (Grundfläche der Sonderflächen), welt3.py (Farbe der Straßenfelder); Karte und Spieldatei"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Roter Überlauf 2 081 m² → 0; Reststreifen am Rathaus 3 → 0; Ladetest; Stand A neu gesichert",
+     "status": "teilweise",
+     "fehlt": "Auf Wunsch („schnell … lass mich nachsehen“) nur gebaut und Ladetest; die Messung vorher/nachher ist nicht gelaufen – der Projektinhaber sieht nach.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "nie die Farbe einer Sonderfläche"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/flaechen.py",
+       "enthaelt": [
+        "Reststreifen an Sonderflächen"
+       ]
+      }
+     ]
+    }
+   ],
+   "nachtrag": "01:25: „damit das schneller geht und du nichts extra machen muss“",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: wie Auftrag 0117 (Felder am Rathaus, Grundfläche der Sonderflächen).",
+    "f2": "Ursachen in Auftrag 0117 an den Daten nachgewiesen.",
+    "f3": "welt3.py 142–144 (Farbe des nächsten Feldes), Grundfläche nicht auf dem Raster.",
+    "f4": "Nicht gemessen – auf Wunsch nur gebaut; Ladetest bestanden.",
+    "f5": "Spieldatei an den Projektinhaber zum Nachsehen.",
+    "f6": "Nur diese zwei Stellen im Code."
+   }
   }
  ]
 }

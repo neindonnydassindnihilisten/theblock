@@ -146,6 +146,8 @@ def _hell(nu_):                                          # Messung: Bildpunkte a
     a_ = A2.copy(); n2_ = np.repeat(np.repeat(nu_, WB.S, 0), WB.S, 1); a_[(A2 == 8) & (n2_ > 0)] = n2_[(A2 == 8) & (n2_ > 0)]
     return int(((a_ == 8) & (_G <= 0) & (_R <= 0) & (np.repeat(np.repeat(_NU > 0, WB.S, 0), WB.S, 1) | np.repeat(np.repeat(_st, WB.S, 0), WB.S, 1))).sum())
 print('Helle Treppen (Bauland ohne Nutzung außerhalb der Bänder, Bildpunkte zu %.2f m): vorher %d, jetzt %d' % (M / WB.S, _hell(_NU), _hell(_NUf)))
+# Straßenfelder außerhalb des Bands nehmen nie die Farbe einer Sonderfläche an (Auftrag 16.11., 01:24): sonst roter Keil, wo die Straße schräg zur geraden Kante läuft
+_sfs = _st & (_NUf == 39); _NUf[_sfs] = 0; A2[np.repeat(np.repeat(_sfs, WB.S, 0), WB.S, 1) & (A2 == 8)] = 2
 A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NUf, WB.S, 0), WB.S, 1); A2N[(A2 == 8) & (_nu2 > 0)] = _nu2[(A2 == 8) & (_nu2 > 0)]
 _q = lambda D_: np.clip(np.round(128 + D_ * 3.0 * WB.K), 0, 255).astype(np.uint8)
 _bb = io.BytesIO(); Image.fromarray(np.dstack([_q(_R), _q(_G), A2N.astype(np.uint8)])).save(_bb, 'PNG', optimize=True)

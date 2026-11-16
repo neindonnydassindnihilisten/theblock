@@ -218,6 +218,16 @@ def plan(T, VI, L, strassen, platz_masken, sonder, X, Y, M):
             while z in ziel_von: z = ziel_von[z]
             abb[a_] = z
         G[:] = abb[G]
+    # 4b. Reststreifen an Sonderflächen (Auftrag 16.11., 01:24): Ein Grundstück, das neben einer Sonderfläche nur ein Feld breit ist (deren Grundfläche
+    #     liegt nicht auf dem 3-m-Raster; Rathaus: Nr. 299, 180 m²), gehört zur Sonderfläche – sonst bleibt ein heller Streifen am Rand.
+    SFm = np.isin(G, [g['id'] for g in GS if g.get('sonder')])
+    for g in GS:
+        if g.get('sonder') or g.get('weg'): continue
+        m_ = G == g['id']
+        if not m_.any() or ndi.distance_transform_cdt(np.pad(m_, 1)).max() > 1: continue
+        nb = G[ndi.binary_dilation(m_) & ~m_ & SFm]
+        if len(nb): G[m_] = int(np.bincount(nb).argmax()); g['weg'] = True
+    GS = [g for g in GS if not g.get('weg')]
     # 5. Kennzahlen je Grundstück
     ids = np.array([g['id'] for g in GS]); cnt = ndi.sum(np.ones(T.shape), G, ids); cx = ndi.mean(X, G, ids); cy = ndi.mean(Y, G, ids)
     leer = []
