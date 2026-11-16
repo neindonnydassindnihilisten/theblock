@@ -286,6 +286,44 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
   10.–11. Eigene Zahlen ohne Quelle (unteres Fünftel, 50 %, Hof ab 2 × üblich und 12 m, 60–150°, Ring 20 m, L-Zerlegung, 15 %, G + 1 m); Dateikopf Regel 5 nennt noch 30°.
   12.–17. Prüfer: Eckgrenze 61 m gilt auch an rechten Winkeln (feine Fälle fallen nicht auf); P4 zählt die Front mit weniger Fehlern statt der eigenen; die Ausnahme für drei Fronten prüft nicht, ob das Grundstück durchgeht; Tiefe ab der Front misst bis zur nächsten Front; Hof-Gegenprobe schaltet nur den Merker aus; mit `--gegenprobe` zeigt die Ausgabe Werte des verfälschten Stands.
 
+## L2 – ganze Stadt mit der Teilung der zweiten Probe (Auftrag 2026-11-16-2323, „1. Weiter zur stadt“; gebaut zwischen 23:23 und 23:38)
+- **Entscheidung:** Die zweite Probe geht in die Stadt (sie misst besser und sah für den Projektinhaber besser aus), nicht die dritte. `geo_teilung.py` ist aus Commit e249170 wiederhergestellt (Probe damit byte-gleich nachgerechnet); die dritte Fassung liegt im Verlauf (Commit ca1e001). Die Befunde L2b gelten als bekannt und bleiben offen.
+- **Ergebnis:** `art/karte3/geo/stand-l2.json` – 3 459 Grundstücke in 296 Blöcken (Reihe 2 129, Eckgrundstück 993, Kopf 166, zusammengelegt 65, Hof 60, ganz 42, ein Grundstück 4), 7 058 Linien; Rechenzeit rund 40 s. Generator, `karte.json` und Spieldatei unverändert (kommen mit L3).
+- **Prüfer** (bei der Messung der Stadt gefunden und behoben): P2 zählte die zwei Plätze (keine Grundstücke, kein Bauland) als Lücke von 5 466 m² – Plätze sind jetzt ausgenommen. Die Eck-Gegenprobe verfälschte Fälle, die die Regel nicht sicher verletzen (Speicher: 110 m Front bei 80 m Grenze je Seite) – jetzt über 2 × (Blockrand) bzw. 3 × der Grenze. Gegenprobe an Stadt, Probe und Stand A: alle Fälle schlagen an.
+- **Messung ganze Stadt** (`pruefung-l2-stadt.json` gegen `ausgangswerte-l2-stadt-stand-a.json`, gleicher Prüfer):
+
+| Prüfung | Stand A | L2 Stadt | Ziel |
+|---|---|---|---|
+| P1 Lücke / Überlappung m² | 39 532 / 17 954 | 0 / 0 | 0 / 0 |
+| P2 Lücke / Überlappung m² | 0 / 0 | 0 / 0 | 0 / 0 |
+| P3 ohne Front | 107 | 6 | 0 |
+| P4 schiefe Seitengrenzen | 392 | 115 | 0 |
+| P5 Breite außerhalb | 426 | 65 | 0 |
+| P5 tiefer 35 m (ab Front) | 99 | 12 | 0 |
+| P6 lose Enden | 3 | 0 | 0 |
+| P7 Gründerzeit wie Vorbild | 73,2 % | 82,5 % | ≥ 80 % |
+| P10 kurze Kanten / spitze Winkel | 89 / 51 | 66 / 9 | 0 / 0 |
+| P12 mehr als 5 Ecken | 82 | 138 | 0 |
+| Grundstücke | 3 579 | 3 413 (ohne Plätze und „ganz“ gezählt) | darf sinken |
+
+- P11: 298 Blöcke gegen 296, nicht 1 : 1 nur die zwei Plätze (wie L1).
+- **Schlechter als Stand A:** P12 (Fünf- und Sechsecke an gebogenen Gassen, Höfe mit vielen Ecken).
+- **Bilder:** `art/karte3/probe-geo-l2-stadt/` (ganze Stadt, vier Zufallsstellen außerhalb der Probe).
+- **Gegenprobe der Stadt** als Datei: `art/karte3/geo/gegenprobe-l2-stadt.json` (Werte des verfälschten Stands; alle Fälle schlagen an).
+- **Zweiter Prüfer L2 Stadt** (eigener Agent, fertig vor 23:44): **als Geometrie-Stand brauchbar** (P1, P2, P6 = 0, unabhängig nachgerechnet; P11 nur die zwei Plätze). Fehler, die es an den Probestellen nicht gab (dort nur Nutzungen 30, 31, 34, 39), alle offen:
+  1. Hafen 37: 26 von 27 Grundstücken „eck“, auch mitten im Block; P5 erlaubt dort 260 m Front und beliebig viele Fronten (Block 138 bei 76/1949: zwei Grundstücke je rund 9 600 m², 155 m tief, 4 und 6 Fronten).
+  2. Ganze Blöcke als „eck“ statt „eins“ (Hafen West, Block 1 und 2).
+  3. Ungleiche Wahl bei gleich großen Blöcken (Hafen Block 4 ganz, Block 5 in 4 Teilen; Gewerbe 254, 256 ganz).
+  4. Gewerbe 36: 24 von 34 „eck“, Grenze 180 m; durchgehende Eckgrundstücke mit 3 Fronten; 10 schiefe Seitengrenzen.
+  5. Hof-Grundstück an der Straße im Gewerbe (Block 255, 72 × 294 m, 295 m Front) – „hof“ ist von P5 ausgenommen.
+  6. Spitze Winkel an Höfen in der Nordvorstadt (601/628, 1617/956, 718/961, 1213/624, 846/607) und bei 703/1567, 2196/1061.
+  7. Nordvorstadt: 95 der 113 schiefen Seitengrenzen außerhalb der Probe, meist an „zus“ und „eck“ (Blöcke 79, 37, 41, 87, 91).
+  8. Kai: auch Hafen West Block 1 und 2 reichen ans Wasser (Annahme 7 nannte nur den Speicher).
+  12. Prüfer: P5 prüft Hafen und Gewerbe praktisch nicht (Eckgrenze max(2 × max, 61), Fronten unbegrenzt); „hof“ ohne Maß.
+  13. P11 lässt Änderungen eines Blocks bis 20 % zu.
+  14. Gegenprobe der Stadt stand nicht in der Messdatei (jetzt eigene Datei, s. o.).
+- **Nächster Schritt:** L3 – Boden und Felder aus den Vielecken, neue Hauptspieldatei, Sprungpunkte „Test: Geometrie – …“; zweiter Prüfer, Okay.
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.

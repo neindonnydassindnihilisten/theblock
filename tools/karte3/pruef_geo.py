@@ -148,6 +148,7 @@ def pruefe(St, bildstellen=False):
     l2 = u2 = 0.0; schlecht = []; baum_g = {k: STRtree([g['P'] for g in v]) for k, v in jeb.items()}
     for b in St['bloecke']:
         if St.get('probe') and b['id'] not in jeb: continue                 # Probe (L2): nur die geteilten Blöcke
+        if b.get('platz'): continue                                        # Plätze sind kein Bauland, die Teilung lässt sie aus (Auftrag 2323)
         v = jeb.get(b['id'], []); Ub = _union([g['P'] for g in v])
         # wie P1: gezählt wird, was breiter als 1 cm ist (die Rundung der Koordinaten auf 1 cm erzeugt Haarstreifen; geändert L2, 16.11.)
         ueb_ = _union([v[i]['P'].intersection(v[j]['P']) for i in range(len(v)) for j in baum_g[b['id']].query(v[i]['P']) if j > i]) if len(v) > 1 else Polygon()
@@ -335,8 +336,18 @@ def arten_faelle(St):
                 nb = [h for h in nachbarn(g) if h.get('art') in ('reihe', 'kopf', 'eck', 'zus')]
                 if not nb: continue
                 g2['P'] = _union([g['P']] + [h['P'] for h in nb])
+                for _ in range(3 if art == 'eck' else 0):                 # Eckgrundstück: weiter mit den Nachbarn der Nachbarn, bis die Front sicher zu lang ist
+                    fr = g2['P'].exterior.intersection(S5_).length if g2['P'].geom_type == 'Polygon' else 0
+                    if fr > (2 if g['nutzung'] in (30, 31, 32, 33) else 3) * (61.0 if g['nutzung'] in (30, 31, 32, 33) else max(2 * nz_[g['nutzung']]['max'], 61.0)): break
+                    nb2 = [h for h in St['grundstuecke'] if h['block'] == g['block'] and not any(h is x for x in nb) and h is not g and h.get('art') in ('reihe', 'kopf', 'eck', 'zus')
+                           and h['P'].boundary.intersection(g2['P'].buffer(.05)).length > 1.0]
+                    if not nb2: break
+                    nb += nb2; g2['P'] = _union([g2['P']] + [h['P'] for h in nb2])
                 fr = g2['P'].exterior.intersection(S5_).length if g2['P'].geom_type == 'Polygon' else 0
-                if fr <= (75 if art == 'eck' else 2 * nz_[g['nutzung']]['max'] + 5): continue    # die Verfälschung muss die Regel sicher verletzen
+                gz_ = 61.0 if g['nutzung'] in (30, 31, 32, 33) else max(2 * nz_[g['nutzung']]['max'], 61.0)
+                # die Verfälschung muss die Regel sicher verletzen: Eckgrundstück mit mehr als 2 × (Blockrand) bzw. 3 × (sonst) der Eckgrenze an Front – dann
+                # liegt eine Front über der Grenze, oder es sind mehr Fronten als erlaubt (Auftrag 2323: 75 m reichten beim Speicher mit 80 m Grenze nicht)
+                if fr <= ((2 if g['nutzung'] in (30, 31, 32, 33) else 3) * gz_ if art == 'eck' else 2 * nz_[g['nutzung']]['max'] + 5): continue
             v1 = allein(g2)[pr][wert]; erg = (pr, wert, v0, v1, v1 > v0); break
         out[fall] = erg
     return out

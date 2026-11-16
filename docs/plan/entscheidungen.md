@@ -1548,3 +1548,9 @@ Wortlaut: „1. Ja 2. Hof-Grundstück 3. Siehe Bilder – Ansonsten besser glaub
 - **Ring um einen Innenhof oder ein Grundstück** nur bei Blöcken, die messbar zu klein oder zu schief sind (festes Maß, nicht über die Zahl der Formfehler).
 - **Blöcke tiefer als 70 m:** was hinter den beiden Reihen bleibt, ist ein Hof-Grundstück mit Gang (SB16 b).
 (eingetragen 16.11.2026, 22:54)
+
+## 16.11.2026, 23:23 – L2 in der Stadt mit der zweiten Probe (Auftrag 2026-11-16-2323)
+Wortlaut: „1. Weiter zur stadt“ – auf die Wahl zwischen „Stadt mit der zweiten Probe (e249170)“ und „noch eine Runde“.
+- Die Teilung der zweiten Probe geht in die ganze Stadt (`art/karte3/geo/stand-l2.json`); die dritte Probe bleibt im Verlauf (Commit ca1e001). Bekannte Befunde L2b bleiben offen.
+- Damit gelten die Präzisierungen von 22:53 (immer zwei Reihen, keine Stufen, 18 m) in der Stadt **noch nicht**; sie stehen als offene Arbeit im Bauzettel.
+(eingetragen 16.11.2026, 23:38)

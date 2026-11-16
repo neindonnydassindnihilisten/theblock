@@ -15652,6 +15652,138 @@
    },
    "pruefer_vorab": "Zweiter Prüfer L2c (eigener Agent): nicht baureif; folgt den Entscheidungen besser, misst schlechter als die zweite Probe. (1) Eckgrundstück 28 × 57 m an der Ellipse; (2) 128 durchgehende Grundstücke als Eckgrundstück markiert; (3) 50 Eckgrundstücke über 600 m²; (4) große zus-Grundstücke in tiefen Blöcken; (5) 70-m-Regel für den Hof nicht geprüft; (6) Sprung 10 m nur in flachen Blöcken; (7) „zu schief“ nicht gemessen; (8–9) Eckgrundstücke zu groß, 7 über 35 m; (10–11) eigene Zahlen, Dateikopf 30°; (12–17) Prüfer-Lücken. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
    "probe_okay": "„1. Ja“ (22:53) und „Erst Runde fertig“ (22:57) – Okay zur dritten Probe; Okay zum Ergebnis steht aus (nicht baureif)"
+  },
+  {
+   "id": "2026-11-16-2323",
+   "zeit": "2026-11-16 23:23",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "L2 Stadt",
+   "wortlaut": "1. Weiter zur stadt",
+   "okay": {
+    "wortlaut": "1. Weiter zur stadt",
+    "zeit": "23:23",
+    "auf": "„1. Weiter zur Stadt: Dafür würde ich die zweite Probe nehmen (e249170). Sie misst besser und sah für dich besser aus, enthält aber noch die Ringe in normalen Blöcken …“"
+   },
+   "fuer": "L2 in der ganzen Stadt mit der Teilung der zweiten Probe (geo_teilung.py Stand e249170): art/karte3/geo/stand-l2.json. Prüfer (heutiger Stand) über die ganze Stadt mit Gegenprobe, Ausgangswert Stand A ganze Stadt, Zuordnung P11. Bilder Stadt und Stellen. Generator, karte.json, Spieldatei unverändert (kommt mit L3). Bekannte Befunde bleiben offen und stehen im Bauzettel.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Teilung der zweiten Probe wiederherstellen (geo_teilung.py aus e249170)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet e249170 -- tools/karte3/geo_teilung.py && echo gleich",
+       "erwartet": [
+        "gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ganze Stadt teilen → art/karte3/geo/stand-l2.json",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/stand-l2.json"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Messung ganze Stadt mit Gegenprobe gegen Ausgangswert Stand A (ganze Stadt, heutiger Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/pruefung-l2-stadt.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-l2-stadt-stand-a.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/gegenprobe-l2-stadt.json",
+       "enthaelt": [
+        "schlaegt_an"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Bilder: ganze Stadt und Stellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l2-stadt/0-stadt.png"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer über die Stadt, Doku, Übergabe neu, Hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "Zweiter Prüfer L2 Stadt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Fassung 25"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen rechtwinklig zur eigenen Straße, Rückgrenze gerade. Keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke.",
+     "regel": "SB16 (a)–(c) jetzt beschlossen: einfache Formen; an Problemstellen zusammenlegen statt flicken (Eckgrundstück bis zur Tiefe beider Reihen, Hof mit Gang, wenige breite Grundstücke); zusammengelegt bis 2 × max. Dazu SB5: 35 m im Blockrand immer, Sprung rund 10 m (21:14)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: zwei Reihen je Block mit Hof dazwischen; 12 m als Mindesttiefe einer Reihe (Haustiefe), darunter keine eigene Reihe",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Seitengrenze rechtwinklig zum Straßenstück, an dem sie beginnt (keine gemittelte Richtung, Befund 7); Endgrundstücke sind Eckgrundstücke",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen; die frühere Anmerkung „Höfe zu klein“ war falsch.",
+     "regel": "Innenhof als eigenes Hof-Grundstück passt zum Kanalviertel/Gründerzeit (SB16 b); Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; jeder Befund ist ein Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: alle 298 Blöcke aus stand-l1.json (Nutzung je Block), Straßenraum, Plätze, Straßenlinien; Breiten je Nutzung aus karte.json. Keine Felder.",
+    "f2": "Annahmen: Die Teilung der zweiten Probe verhält sich in den übrigen Blöcken wie an den Probestellen – geprüft durch die Messung der ganzen Stadt und Bilder an Stellen außerhalb der Probe.",
+    "f3": "Keine neue Regel; Wahl des Projektinhabers zwischen zwei geprüften Fassungen (zweite Probe). Bekannte Befunde L2b und L2c bleiben offen und sind benannt.",
+    "f4": "pruef_geo.py (heutiger Stand, Gegenprobe ok) über die ganze Stadt; Ausgangswert Stand A ganze Stadt mit demselben Prüfer; P11 Zuordnung gegen Stand A.",
+    "f5": "Bild der ganzen Stadt und Stellen außerhalb der Probe; Spielansicht erst mit L3 (neue Hauptspieldatei).",
+    "f6": "Kleinster Schritt: nur stand-l2.json und die Teilungsdatei; Generator, karte.json, Spieldatei, Netz unverändert."
+   },
+   "pruefer_nachher": "Zweiter Prüfer L2 Stadt: als Geometrie-Stand brauchbar; Hafen und Gewerbe nicht abnahmefähig (eck überall, P5 dort wirkungslos), Hof an der Straße im Gewerbe, spitze Winkel an Höfen, schiefe Grenzen in der Nordvorstadt, Kai Hafen West – Bauzettel."
   }
  ]
 }
