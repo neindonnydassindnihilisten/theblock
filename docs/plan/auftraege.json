@@ -14654,6 +14654,80 @@
    "probe_okay": "„Los“ (16:05) – Okay zur Probe in eigener Datei; die Stadt erst nach Abnahme",
    "status": "teilweise",
    "fehlt": "Probe zeigt die gemeldeten Zipfel behoben, ist aber laut zweitem Prüfer nicht baureif: Datenfehler der Vielecke (Höcker am Wendekreis, Basketballplatz, Feldtreppen am Grün, Spalt/Band-Konflikte) – Bauzettel „Vielecke aus der Geometrie“ zum Okay; Abnahme durch den Projektinhaber"
+  },
+  {
+   "id": "2026-11-16-1806",
+   "zeit": "2026-11-16 18:06",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "Sollen wir nicht dann die ganze Map mit den neuen Tools einfach kurz neu bauen? Und noch nach anderen tools schauen die sinnvoll wären? Wir patchen wieder ewig rum, der letzte auftrag hat 1 1/2 stunden gedauert und es sind immernoch fehler da wie du sagst. Die häusergrundstücke sind auch noch echt weird manchmal, siehe Bilder. Mit shapely und noch weiteren tools die dafür hilfreich wären, wäre es wahrscheinlich möglich nach unseren neuen Erkenntnissen die Map beim ersten Versuch gleich richtig aufzubauen, oder? (4 Bildschirmfotos)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Frage beantworten: Neubau der Karte mit Geometrie-Werkzeugen sinnvoll? Welche weiteren Werkzeuge? Geht es beim ersten Versuch richtig? – nachgesehen, nicht vermutet; nichts bauen (Regel 3)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Auftrag 2026-11-16-1806"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Die vier Bilder ansehen und sagen, was zu sehen ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Auftrag 2026-11-16-1806"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Nur Antwort, nichts gebaut: gezählt: Raster-Stellen in lage.py 8, netz.py 12, gen.py 11, flaechen.py 20, teilung.py 4, geometrie.py 6; shapely in keinem Generator-Modul.",
+    "f2": "Nur Antwort, nichts gebaut: geprüft per pip index: networkx, momepy, geopandas, trimesh, triangle, mapbox-earcut, rtree installierbar; scikit-geometry und polyskel nicht verfügbar.",
+    "f3": "Nur Antwort, nichts gebaut: Ursache: der Generator rechnet Raster und Vielecke hin und zurück; Vorschlag Neubau als reine Geometrie, Felder zuletzt aus den Vielecken.",
+    "f4": "Nur Antwort, nichts gebaut: Prüfungen für den Neubau vorab: Topologie exakt (Lücke/Überlappung 0), Straßenanschluss, Winkel, Breite/Tiefe, Formmaße gegen Vorbild.",
+    "f5": "Nur Antwort, nichts gebaut: Bilder des Projektinhabers gesichtet: Teilungsfehler (Keile, schräge Rückgrenzen, Fächer), Treppen an der Gehwegkante (Schritt-2-Datei).",
+    "f6": "Nur Antwort, nichts gebaut: Kleinster Schritt: Bauzettel zum Okay; nichts angefasst."
+   },
+   "antwort": "Ja zum Neubau als Geometrie, aber nicht „kurz“ und ohne Garantie für den ersten Versuch: Die Fehlerart Raster hin und zurück verschwindet ganz, die Regeln der Teilung bleiben Gestaltungsarbeit mit Probe. Werkzeuge: shapely (da), networkx (da), momepy/geopandas (Formmaße), Vanegas 2012 als Vorbild für die Teilung. Bauzettel „Karte 3 als Geometrie“ nach Okay.",
+   "status": "erfüllt"
   }
  ]
 }
