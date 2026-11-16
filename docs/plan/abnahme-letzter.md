@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Lets go, aber mach einfach schnell die änderung und lass mich nachsehen dai"
 
-**0 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**0 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Auftrag im Wortlaut: „Lets go, aber mach einfach schnell die änderung und las
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 2 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Auftrag 2026-11-16-0124 – Pflichtfragen nicht (ausreichend) beantwortet: f6 (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-16 01:37, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (14 SB-Regeln) |
@@ -28,6 +28,3 @@ Auftrag im Wortlaut: „Lets go, aber mach einfach schnell die änderung und las
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | Okay belegt: „Lets go, aber mach einfach schnell die änderung und lass mic“ (01:24) für 5 gesperrte Dateien |
-
-## Fehler
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Auftrag 2026-11-16-0124 – Pflichtfragen nicht (ausreichend) beantwortet: f6 (Rückgabewert 1)

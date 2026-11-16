@@ -13596,7 +13596,7 @@
     "f3": "welt3.py 142–144 (Farbe des nächsten Feldes), Grundfläche nicht auf dem Raster.",
     "f4": "Nicht gemessen – auf Wunsch nur gebaut; Ladetest bestanden.",
     "f5": "Spieldatei an den Projektinhaber zum Nachsehen.",
-    "f6": "Nur diese zwei Stellen im Code."
+    "f6": "Kleinster Schritt: Spieldatei ansehen. Nicht angefasst: Teilung, Linien, Straßen, Lageplan – nur die zwei Stellen in flaechen.py und welt3.py."
    }
   }
  ]
