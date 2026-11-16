@@ -130,6 +130,46 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
 | P9 Feldmitten passen nicht zur Geometrie | 1 409 von 589 824 | 0 |
 | P10 kurze Grenzkanten / spitze Winkel (Versatz, Info) | 157 / 51 (3 237) | 0 / 0 |
 
+## L1 – Straßenraum, Blöcke, Nutzung (Antworten 19:04; gebaut 19:05–19:32)
+- **Code:** `tools/karte3/geo_raum.py` (Straßenraum, Wasser, Bahn, Plätze), `tools/karte3/geo_bloecke.py` (Blöcke, Nutzung, Grün), Bilder mit `tools/karte3/geo_bild.py`. Stand: `art/karte3/geo/stand-l1.json`.
+- Generator, Karte und Spieldatei sind **nicht** verändert.
+- **Abweichungen vom Zettel** (Vorschlag, zum Okay):
+  1. **Nutzung je Block abgelesen statt umgezogen.** Welche Nutzung ein Block hat (Bauland mit Code oder Grün), wird aus dem heutigen Flächenplan abgelesen: die Mehrheit der Feldmitten im Block. Keine Form entsteht aus Feldern; der abgenommene Flächenplan bleibt. Die Grün-Regeln aus `netz.py` und `gen.py` umzuziehen hätte dasselbe Ergebnis viel teurer erreicht.
+  2. **Mischblöcke** werden an der Grenze der Grün-Viertel des Lageplans geteilt, sonst an der verlängerten Achse einer Sackgasse (so ist es heute am Güterbahnhof). Keine Gerade aus Feldern. Ergebnis: 2 Mischblöcke, beide geteilt.
+  3. **Güterbahnhof** bleibt Gewerbe wie heute (508 Baulandfelder). Das Bahngelände bleibt Grün (Böschung). Bahn ist nur der Damm (7 m beidseits der Gleisachse, ohne Viadukt) und der Bahnhof.
+  4. **Keile:** Was schmaler als 6 m ist, wird Straßenraum (425 m² in 131 Stücken, SB15). Schmale Grünstreifen bleiben Grün (2 765 m²).
+- **Messung:**
+  - P1: Lücke und Überlappung breiter als 1 cm: 0.
+  - P11:
+    - 297 neue Blöcke gegen 296 heute.
+    - Nicht 1 : 1 sind die 2 Plätze (heute keine eigenen Gruppen) und Block 254.
+    - Block 254 an der Sackgasse am Güterbahnhof (2190/1022) umschließt die Sackgasse. Heute waren es zwei Gruppen (156 und 254, Überdeckung 0,66).
+  - Flächen in ha (heute → neu):
+
+| Art | heute | neu | Anmerkung |
+|---|---|---|---|
+| Straßenraum | 85,42 | 85,11 | |
+| Wasser | 68,61 | 68,54 | |
+| Grün | 162,30 | 162,23 | |
+| Bahn | 2,24 | 3,61 | Die Böschung des Damms zählt jetzt zur Bahn |
+| Blöcke | 210,13 | 211,36 | |
+
+- **Prüfung geändert:** P1 zählt Lücken und Überlappungen erst ab 1 cm Breite, weil die Rundung der Koordinaten auf 1 cm Haarstreifen erzeugt. P11 zählt in beide Richtungen und verlangt IoU ≥ 0,8. Ohne Grundstücke entfallen P2–P10.
+- **Zweiter Prüfer, Runde 1** (nach 19:09, rund 6 Minuten laut Bericht): 7 Fehler, alle behoben:
+  - Die Bahn hatte das Bahngelände und den Raum unter dem Viadukt geschluckt.
+  - Sonderflächen hinterließen 6 Splitter.
+  - An L-Ecken blieben Kerben.
+  - 2 Mischblöcke waren nicht geteilt.
+  - Eine Teilungsgerade kam aus Feldern.
+  - Am Markt blieb ein Keil.
+  - Mehrere Blöcke hatten Dorne (Ecken mit fast 0° Innenwinkel); die Rathausfläche hatte eine 3°-Spitze.
+  - Dazu war P11 schwach (nur eine Richtung, ohne Überdeckungsmaß).
+- **Bilder:** `art/karte3/probe-geo-l1/` (links heute aus Feldern, rechts Vielecke): Stadt, Ostvorstadt, Befund 1, Altstadt-Gassen, Bahnhofsviertel, Wendekreis, Rathaus, Güterbahnhof.
+- **Zweiter Prüfer, Runde 2** (fertig vor 19:41): Befunde 1–5 aus Runde 1 bestätigt behoben. Neu gefunden und behoben:
+  - Die Verlängerung an Straßenenden machte Zähne an Ringstraßen (713/1095, 667/226, 1262/130) und einen Klotz von 115 m² an der Kaistraße (745/1985). Jetzt werden nur Ecken aus genau zwei Fahrstraßen (30–150°) zu einer Linie verbunden und mit Gehrung gepuffert; Bild nach der Behebung geprüft.
+  - P11 prüfte die IoU nur in einer Richtung und hatte vertauschte Namen. Behoben; P11 bleibt ohne Grenze (Info), jede Abweichung steht oben.
+  - **Offen als Frage:** Der Damm ist mit 7 m je Seite breiter als die Bahnfelder von heute (3,61 statt 2,24 ha). Kaistraße und Wallring liegen an der Kaikante bei 745/1985 auf derselben Linie übereinander (Datenbefund, nicht untersucht).
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.

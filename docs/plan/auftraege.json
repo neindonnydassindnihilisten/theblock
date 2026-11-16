@@ -14960,6 +14960,138 @@
    "probe_okay": "„okay“ (18:47) – Okay zu Fassung 2",
    "status": "teilweise",
    "fehlt": "P7 nur 7 Vorbild-Grundstücke; P8 für die ganze Stadt erst in L3; Bild 3 oben rechts misst P10 nicht"
+  },
+  {
+   "id": "2026-11-16-1904",
+   "zeit": "2026-11-16 19:04",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "1. Grünblock ist gut 2. Ja 3. Passt",
+   "okay": {
+    "wortlaut": "1. Grünblock ist gut 2. Ja 3. Passt",
+    "zeit": "19:04"
+   },
+   "fuer": "Antworten: Frage 3 Mischblöcke → Grünteil eigener Grünblock (gerade Grenze); Frage 4 L-Blöcke → Vorschlag gilt; Rückgrenze springend, Ecken eckig, sechs Probestellen. Damit L1 nach bauzettel-karte3-geometrie.md: Straßenraum, Blöcke, Nutzung als Geometrie; Probe, zweiter Prüfer, Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten (Mischblöcke → Grünblock, L-Blöcke beschlossen, Rückgrenze springend, Ecken eckig) in stadtbau-regeln/entscheidungen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Grünteil wird ein eigener Grünblock"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/stadtbau-regeln.md",
+       "enthaelt": [
+        "beschlossen 16.11.2026, 19:04"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 2,
+     "text": "L1 bauen: Straßenraum, Wasser, Bahn, Plätze, Blöcke mit Nutzung und Grün als Vielecke (Stand-Datei), Generator und Spieldatei unverändert",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/geo_bloecke.py",
+       "erwartet": [
+        "\"misch_bleibt\": \\[\\]"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfen: P1 und P11 gegen Stand A, Bilder der ganzen Stadt und der sechs Stellen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_geo.py art/karte3/geo/stand-l1.json",
+       "erwartet": [
+        "ERGEBNIS: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l1/stadt.png"
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer vor dem Zeigen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "Zweiter Prüfer, Runde 2"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Straßenlinien (357, w/sw), Wendekreise, Kreisel, Lageplan (Wasser, Bahn, Viertel, Plätze, Sonderflächen); Flächenplan nur zum Ablesen der Nutzung je Block.",
+    "f2": "Annahmen geprüft: Band aus Linien ≈ gezeichnet; Grün blockweise; Güterbahnhof heute Gewerbe (508 Felder, nachgemessen); Bahngelände heute Grün (4 080 Felder, Prüfer).",
+    "f3": "Ursache statt Stelle: Formen nur aus Linien; Nutzung abgelesen (Abweichung, erklärt); Kerben/Zähne an der Ursache (Verbindung der Linien) behoben.",
+    "f4": "pruef_geo.py P1, P11 (beide Richtungen, IoU), Flächenvergleich; Ausgangswert Stand A aus L0.",
+    "f5": "Bilder art/karte3/probe-geo-l1 (acht Stellen, links Stand A, rechts neu), Nahbilder an den gemeldeten Ecken.",
+    "f6": "Kleinster Schritt: nur Stand-Datei und neue Module; Generator, Karte, Spieldatei unverändert."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-geo-l1/stadt.png",
+    "stellen": [
+     "Ostvorstadt",
+     "Befund 1",
+     "Altstadt-Gassen",
+     "Bahnhofsviertel",
+     "Wendekreis",
+     "Rathaus",
+     "Güterbahnhof"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer Runde 1 (7 Fehler: Bahn schluckt Bahngelände/Viadukt, Sonder-Splitter, Kerben an L-Ecken, Mischblöcke ungeteilt, Gerade aus Feldern, Markt-Keil, Dorne; P11 schwach) – alle behoben; Runde 2 (Zähne an Ringstraßen, Klotz an der Kaistraße, P11 einseitig) – behoben; offen als Frage: Dammbreite, Kaistraße/Wallring übereinander.",
+   "probe_okay": "„1. Grünblock ist gut 2. Ja 3. Passt“ (19:04) – Okay zu L1 nach Fassung 2; Okay zum Ergebnis steht aus",
+   "status": "erfüllt"
   }
  ]
 }

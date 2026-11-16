@@ -1512,3 +1512,10 @@ Wortlaut: „Einverstanden. Mach es ruhig richtig, auch mit messen usw.“ Regel
 
 ## 16.11.2026, 12:42 – SB15 und Neubau des Bodens (Auftrag 2026-11-16-1242)
 Wortlaut: „1. Ja 2. Ja 3. lass es, wir bauen eh neu. gibt es risiken?“ – SB15 beschlossen (Gehweg bis zur Grundstücksgrenze, Flächen als lückenlose Polygone mit geraden Kanten). Okay zum Neubau nach `bauzettel-boden-flaechen.md`, zuerst Probe an 5 Stellen. Die Änderung von 01:56 (Rot bis zur Bordkante) bleibt bis zum Neubau. Risiken siehe Bauzettel, Abschnitt „Risiken, nachgesehen 12:43“.
+
+## 16.11.2026, 19:04 – Karte 3 als Geometrie: vier Entscheidungen (Auftrag 2026-11-16-1904)
+Wortlaut: „1. Grünblock ist gut 2. Ja 3. Passt“ – auf die Fragen von 18:53 (und 18:28):
+- **Mischblöcke:** Der Grünteil wird ein eigener Grünblock mit gerader Grenze.
+- **L-Blöcke:** Der Vorschlag vom 15.11., 20:28 gilt. Jede Straßenseite bekommt eigene Grundstücke rechtwinklig zu ihr, ein Rest ohne Straße wird **ein** Hof-Grundstück, und kein Grundstück wird länger als die doppelte übliche Tiefe. Die Prüfung „Streifen ≥ 60 m und ≥ 5 : 1 = 0“ gilt ab jetzt (P5).
+- **Vorschläge, die nach „Passt“ gelten:** Die Rückgrenze springt wie in Hamburg (jede Reihe parallel zu ihrer Front, höchstens 35 m tief; SB5 entsprechend geändert). Blockecken und Eckgrundstücke bleiben eckig, rund ist nur der Bordstein. Es gilt die Probe an sechs Stellen.
+(eingetragen 16.11.2026, 19:09)

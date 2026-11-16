@@ -1,14 +1,14 @@
 # Vorbild: SB5, SB6, SB12, SB15 – Prüfungen P1–P11 für „Karte 3 als Geometrie“ (bauzettel-karte3-geometrie.md, Fassung 2), vor dem Bau geschrieben
 # (Auftrag 16.11.2026, 18:47, Lieferung L0).
 """Prüft einen Stand der Karte als Geometrie. Ein Stand ist eine JSON-Datei:
-  {"strassenraum": [Vieleck …], "wasser": [...], "bahn": [...], "gruen": [...],
+  {"strassenraum": [Vieleck …], "wasser": [...], "bahn": [...], "gruen": [...],   (Vieleck = [Außenring, Loch …] oder ein Ring)
    "bloecke": [{"id", "nutzung", "p": [Vieleck …]}],
    "grundstuecke": [{"id", "block", "nutzung", "p": [Vieleck …]}],
    "linien": [[x0, y0, x1, y1], …]}            (Vieleck = Liste von [x, y] in Metern)
 Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgangswert): Grundstücke = K['flaechen'], Blöcke = Grundstücke je
 „gruppe“, Straßenraum = Höhenlinie G = 0 des gezeichneten Bands (welt3.py), Bahn = Felder der Art 5, Linien = K['grundstuecksgrenzen'].
 
-  P1  Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Grün ∪ Blöcke: Lücke und Überlappung (m²)
+  P1  Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Grün ∪ Blöcke: Lücke und Überlappung breiter als 1 cm (m²; Haarstreifen aus der Rundung auf 1 cm zählen nicht)
   P2  Block = Summe seiner Grundstücke: Lücke und Überlappung (m²)
   P3  Grundstück ohne Front (Kante am Straßenraum kürzer als min der Nutzung; Nutzungen „ganz“ brauchen 3 m)
   P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°)
@@ -20,7 +20,8 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
   P10 sichtbare Fehler: Grenzkanten zwischen zwei Grundstücken unter 2 m; Innenwinkel unter 30° (außer an spitzen Blockecken).
       Versatz zweier Ecken 0,2–3 m nur zur Info: In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der
       Rückgrenze (karoviertel-grundstuecke.json) – das ist echt; Splitter zeigen sich als kurze Kante oder spitzer Winkel. Mit --bildstellen: Zahl je Bildstelle von 18:05 (Gegenprobe am Stand A: jede muss anschlagen)
-  P11 Zuordnung zu einem zweiten Stand (--gegen <datei>): Blöcke ohne 1-zu-1-Partner über die größte Überlappung
+  P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
+      IoU ≥ 0,8), in beide Richtungen; Flächen je Art im Vergleich (Info)
 Gegenprobe (--gegenprobe): verfälscht den Stand an fünf Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
 kurze Kante eingefügt) – P2, P4, P6, P10 müssen anschlagen.
 Aufruf: python3 tools/karte3/pruef_geo.py (--stand-a | <stand.json>) [--gegenprobe] [--bildstellen] [--gegen <stand.json>] [--json <ausgabe>]
@@ -66,7 +67,7 @@ def stand_a():
 
 def lade(datei):
     D = json.load(open(datei)); K = json.load(open('art/karte3/karte.json'))
-    vv = lambda ps: _union([_vv(q) for q in ps])
+    vv = lambda ps: _union([shapely.make_valid(Polygon(q[0], q[1:])) if q and isinstance(q[0][0], list) else _vv(q) for q in ps])     # Vieleck: [Außenring, Löcher …] oder nur ein Ring
     return dict(name=datei, strassenraum=vv(D['strassenraum']), wasser=vv(D.get('wasser', [])), bahn=vv(D.get('bahn', [])), gruen=vv(D.get('gruen', [])),
                 bloecke=[dict(b, P=vv(b['p'])) for b in D['bloecke']], grundstuecke=[dict(x, P=vv(x['p'])) for x in D['grundstuecke']],
                 linien=D.get('linien', []), T=np.array(D['felder']).reshape(N, N) if 'felder' in D else None, nutzungen=K['nutzungen'])
@@ -95,9 +96,19 @@ def pruefe(St, bildstellen=False):
     # P1
     teile = [S, W, B, St['gruen']] + [b['P'] for b in St['bloecke']]
     U = _union(teile); stadt = box(0, 0, GROESSE, GROESSE)
-    luecke = stadt.difference(U); ueber = sum(t.area for t in teile) - U.area
-    E['P1'] = dict(luecke_m2=round(luecke.area, 1), ueberlappung_m2=round(ueber, 1),
-                   luecke_stuecke_ueber_1m2=sum(t.area > 1 for t in BFo._teile(luecke)))
+    luecke = stadt.difference(U)
+    ueb = []
+    baum_t = STRtree(teile)
+    for i, t in enumerate(teile):
+        for j in baum_t.query(t, predicate='intersects'):
+            if j > i: ueb.append(t.intersection(teile[j]))
+    ueber = _union([u for u in ueb if u.area > 0])
+    breit = lambda g: sum(x.area for x in BFo._teile(g.buffer(-.005, join_style='mitre')))     # Rundung auf 1 cm erzeugt Haarstreifen; gezählt wird, was breiter als 1 cm ist
+    E['P1'] = dict(luecke_m2=round(breit(luecke), 2), ueberlappung_m2=round(breit(ueber), 2), luecke_gesamt_m2=round(luecke.area, 1), ueberlappung_gesamt_m2=round(ueber.area, 1),
+                   luecke_stuecke_ueber_1m2=sum(t.area > 1 for t in BFo._teile(luecke)), stellen=[[round(t.centroid.x), round(t.centroid.y), round(t.area, 1)] for t in sorted(BFo._teile(luecke) + BFo._teile(ueber), key=lambda t: -t.area)[:6]])
+    if not St['grundstuecke']:                                              # Stand ohne Teilung (L1): P2–P7, P10 entfallen
+        E['nur_bloecke'] = True
+        return E
     # P2
     jeb = {}
     for g in St['grundstuecke']: jeb.setdefault(g['block'], []).append(g)
@@ -189,6 +200,8 @@ GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .0
                P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0)
 
 def zuordnung(A, Bs):
+    """Blöcke über die größte Überlappung zuordnen, in beide Richtungen; 1 : 1 nur bei gegenseitiger Wahl und Überdeckung (IoU) ≥ 0,8.
+    Dazu die Flächen je Art gegen den zweiten Stand (Straßenraum, Wasser, Bahn, Grün, Blöcke)."""
     ta = STRtree([b['P'] for b in A['bloecke']]); tb = STRtree([b['P'] for b in Bs['bloecke']])
     def best(src, tree, dst):
         out = []
@@ -197,15 +210,25 @@ def zuordnung(A, Bs):
             out.append(max(k, key=lambda j: b['P'].intersection(dst[j]['P']).area) if len(k) else -1)
         return out
     ab = best(A['bloecke'], tb, Bs['bloecke']); ba = best(Bs['bloecke'], ta, A['bloecke'])
-    nicht = [A['bloecke'][i]['id'] for i, j in enumerate(ab) if j < 0 or ba[j] != i]
-    return dict(bloecke_a=len(A['bloecke']), bloecke_b=len(Bs['bloecke']), nicht_1zu1=len(nicht), liste=nicht[:40])
+    iou = lambda p, q: p.intersection(q).area / (p.union(q).area or 1)
+    nicht_a = []; nicht_b = []
+    for i, j in enumerate(ab):
+        if j < 0 or ba[j] != i or iou(A['bloecke'][i]['P'], Bs['bloecke'][j]['P']) < .8:
+            nicht_a.append([A['bloecke'][i]['id'], round(A['bloecke'][i]['P'].representative_point().x), round(A['bloecke'][i]['P'].representative_point().y), round(iou(A['bloecke'][i]['P'], Bs['bloecke'][j]['P']), 2) if j >= 0 else 0])
+    for j, i in enumerate(ba):
+        if i < 0 or ab[i] != j or iou(Bs['bloecke'][j]['P'], A['bloecke'][i]['P']) < .8:
+            nicht_b.append([Bs['bloecke'][j]['id'], round(Bs['bloecke'][j]['P'].representative_point().x), round(Bs['bloecke'][j]['P'].representative_point().y), round(iou(Bs['bloecke'][j]['P'], A['bloecke'][i]['P']), 2) if i >= 0 else 0])
+    fl = {k: [round(A[k].area / 1e4, 2), round(Bs[k].area / 1e4, 2)] for k in ('strassenraum', 'wasser', 'bahn', 'gruen')}
+    fl['bloecke'] = [round(sum(b['P'].area for b in A['bloecke']) / 1e4, 2), round(sum(b['P'].area for b in Bs['bloecke']) / 1e4, 2)]
+    return dict(info='ohne Grenze: jede Abweichung muss im Bauzettel erklärt sein', bloecke_dieser=len(A['bloecke']), bloecke_vergleich=len(Bs['bloecke']),
+                nicht_1zu1_dieser=len(nicht_a), nicht_1zu1_vergleich=len(nicht_b), liste_dieser=nicht_a[:40], liste_vergleich=nicht_b[:40], flaechen_ha_dieser_vergleich=fl)
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     St = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--')][0])
     if '--gegenprobe' in a: E0 = pruefe(St); ids = verfaelsche(St)
     E = pruefe(St, bildstellen='--bildstellen' in a)
-    if '--gegen' in a: E['P11'] = zuordnung(St, lade(a[a.index('--gegen') + 1]))
+    if '--gegen' in a: E['P11'] = zuordnung(St, stand_a() if a[a.index('--gegen') + 1] == 'stand-a' else lade(a[a.index('--gegen') + 1]))
     ok = {k: bool(f(E[k])) for k, f in GRENZEN.items() if k in E}
     erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
     if '--gegenprobe' in a:

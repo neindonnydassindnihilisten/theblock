@@ -1,0 +1,109 @@
+{
+ "stand": "/home/claude/theblock/art/karte3/geo/stand-l1.json",
+ "P1": {
+  "luecke_m2": 0,
+  "ueberlappung_m2": 0,
+  "luecke_gesamt_m2": 6.4,
+  "ueberlappung_gesamt_m2": 12.1,
+  "luecke_stuecke_ueber_1m2": 1,
+  "stellen": [
+   [
+    1722,
+    975,
+    1.3
+   ],
+   [
+    76,
+    450,
+    1.2
+   ],
+   [
+    1946,
+    989,
+    0.7
+   ],
+   [
+    1872,
+    639,
+    0.5
+   ],
+   [
+    488,
+    713,
+    0.4
+   ],
+   [
+    82,
+    1300,
+    0.4
+   ]
+  ]
+ },
+ "nur_bloecke": true,
+ "P11": {
+  "info": "ohne Grenze: jede Abweichung muss im Bauzettel erklärt sein",
+  "bloecke_dieser": 297,
+  "bloecke_vergleich": 296,
+  "nicht_1zu1_dieser": 3,
+  "nicht_1zu1_vergleich": 2,
+  "liste_dieser": [
+   [
+    254,
+    2190,
+    1022,
+    0.66
+   ],
+   [
+    296,
+    1220,
+    1413,
+    0
+   ],
+   [
+    297,
+    1149,
+    1700,
+    0.0
+   ]
+  ],
+  "liste_vergleich": [
+   [
+    155,
+    2192,
+    1037,
+    0.66
+   ],
+   [
+    156,
+    2067,
+    978,
+    0.26
+   ]
+  ],
+  "flaechen_ha_dieser_vergleich": {
+   "strassenraum": [
+    85.1,
+    85.42
+   ],
+   "wasser": [
+    68.54,
+    68.61
+   ],
+   "bahn": [
+    3.61,
+    2.24
+   ],
+   "gruen": [
+    162.23,
+    162.3
+   ],
+   "bloecke": [
+    211.36,
+    210.13
+   ]
+  }
+ },
+ "grenzen_eingehalten": {
+  "P1": true
+ }
+}
