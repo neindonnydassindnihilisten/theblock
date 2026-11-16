@@ -1,0 +1,70 @@
+{
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P3": {
+  "ohne_front": 33
+ },
+ "P4": {
+  "schief": 74,
+  "beispiele": [
+   [
+    1297,
+    1490
+   ],
+   [
+    1360,
+    1515
+   ],
+   [
+    1297,
+    1490
+   ],
+   [
+    1360,
+    1515
+   ],
+   [
+    1461,
+    1561
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 156,
+  "tiefer_35m": 33,
+  "streifen_nur_gezaehlt": 4
+ },
+ "P7": {
+  "gruenderzeit": 235,
+  "anteil_wie_vorbild": 0.736
+ },
+ "P6": {
+  "lose_enden": 3,
+  "beispiele": [
+   [
+    1411,
+    1619
+   ],
+   [
+    1351,
+    1581
+   ],
+   [
+    1335,
+    1650
+   ]
+  ]
+ },
+ "P10": {
+  "kurze_grenzkanten": 23,
+  "spitze_winkel": 11,
+  "versatz_ecken_info": 1185
+ },
+ "P9": {
+  "felder_falsch": 614,
+  "von": 589824
+ }
+}

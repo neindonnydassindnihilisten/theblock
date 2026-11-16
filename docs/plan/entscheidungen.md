@@ -1519,3 +1519,11 @@ Wortlaut: „1. Grünblock ist gut 2. Ja 3. Passt“ – auf die Fragen von 18:5
 - **L-Blöcke:** Der Vorschlag vom 15.11., 20:28 gilt. Jede Straßenseite bekommt eigene Grundstücke rechtwinklig zu ihr, ein Rest ohne Straße wird **ein** Hof-Grundstück, und kein Grundstück wird länger als die doppelte übliche Tiefe. Die Prüfung „Streifen ≥ 60 m und ≥ 5 : 1 = 0“ gilt ab jetzt (P5).
 - **Vorschläge, die nach „Passt“ gelten:** Die Rückgrenze springt wie in Hamburg (jede Reihe parallel zu ihrer Front, höchstens 35 m tief; SB5 entsprechend geändert). Blockecken und Eckgrundstücke bleiben eckig, rund ist nur der Bordstein. Es gilt die Probe an sechs Stellen.
 (eingetragen 16.11.2026, 19:09)
+
+## 16.11.2026, 20:13 – Schritt 1 (L1) abgenommen; Bahnböschung, Block an der Sackgasse (Auftrag 2026-11-16-2017)
+Wortlaut: „Sieht viel besser aus. 1. Passt. 2. Wie du meinst 3. So wie es passender wäre 4. Weiß nicht was du meinst damit, kann das schlecht sehen so“.
+- **L1 abgenommen**, Okay zu L2 (Teilung, erst Probe an sechs Stellen).
+- **Bahnböschung (mir überlassen):** Die Böschung des Damms gehört zur Bahn (Bahngrund, kein Bauland, keine Grünfläche der Stadt) und wird als Gras gezeichnet. Grund: In echt ist die Böschung Teil des Bahngrundstücks; gezeichnet sieht sie aus wie heute.
+- **Block an der Sackgasse am Güterbahnhof (mir überlassen):** geteilt wie heute an der verlängerten Achse der Sackgasse. Regel: Bleibt hinter einem Wendekreis weniger als 12 m bis zur Blockkante (Häuser 12–16 m tief, A23), wird der Block dort geteilt; der schmale Hals trägt kein Grundstück. Trifft nur diese eine Stelle (Nebenstraße 7, 8,2 m), nachgemessen an allen 9 Wendekreisen. Danach passen alle Blöcke 1 : 1 zu heute außer den zwei Plätzen (P11).
+- **Kaistraße und Wallring (Frage 4):** nachgesehen – sie liegen nicht übereinander. Der Wallring endet bei 745/1985, die Kaistraße beginnt dort; das ist eine gewöhnliche Ecke (Bild `art/karte3/probe-geo-l1/kai-wallring.png`). Mein Hinweis von 19:41 war ungeprüft und falsch.
+(eingetragen 16.11.2026, 20:21)

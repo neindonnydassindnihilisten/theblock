@@ -1,0 +1,142 @@
+{
+ "stand": "art/karte3/geo/stand-l2-probe.json",
+ "P1": {
+  "luecke_m2": 0,
+  "ueberlappung_m2": 0,
+  "luecke_gesamt_m2": 6.4,
+  "ueberlappung_gesamt_m2": 12.3,
+  "luecke_stuecke_ueber_1m2": 1,
+  "stellen": [
+   [
+    1722,
+    975,
+    1.3
+   ],
+   [
+    76,
+    450,
+    1.2
+   ],
+   [
+    1946,
+    989,
+    0.7
+   ],
+   [
+    488,
+    713,
+    0.4
+   ],
+   [
+    82,
+    1300,
+    0.4
+   ],
+   [
+    793,
+    1201,
+    0.4
+   ]
+  ]
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P3": {
+  "ohne_front": 2
+ },
+ "P4": {
+  "schief": 33,
+  "beispiele": [
+   [
+    1748,
+    590
+   ],
+   [
+    1748,
+    590
+   ],
+   [
+    1841,
+    673
+   ],
+   [
+    1841,
+    673
+   ],
+   [
+    834,
+    1587
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 149,
+  "tiefer_35m": 46,
+  "streifen_nur_gezaehlt": 1
+ },
+ "P7": {
+  "gruenderzeit": 230,
+  "anteil_wie_vorbild": 0.783
+ },
+ "P6": {
+  "lose_enden": 0,
+  "beispiele": []
+ },
+ "P10": {
+  "kurze_grenzkanten": 35,
+  "spitze_winkel": 6,
+  "versatz_ecken_info": 1994,
+  "bildstellen": {
+   "bild1_teilung_befund1": {
+    "kurze": 1,
+    "versatz": 93,
+    "spitz": 2,
+    "lose": 0
+   },
+   "bild2_bahnhofsviertel": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_unten_rechts": {
+    "kurze": 0,
+    "versatz": 3,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild3_klein": {
+    "kurze": 0,
+    "versatz": 6,
+    "spitz": 1,
+    "lose": 0
+   },
+   "bild3_oben_rechts": {
+    "kurze": 0,
+    "versatz": 0,
+    "spitz": 0,
+    "lose": 0
+   },
+   "bild4_altstadt_gassen": {
+    "kurze": 1,
+    "versatz": 163,
+    "spitz": 0,
+    "lose": 0
+   }
+  }
+ },
+ "grenzen_eingehalten": {
+  "P1": true,
+  "P2": true,
+  "P3": false,
+  "P4": false,
+  "P5": false,
+  "P6": true,
+  "P7": false,
+  "P10": false
+ },
+ "bildstellen_teilung_angeschlagen": false
+}

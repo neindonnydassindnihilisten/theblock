@@ -54,6 +54,24 @@ def sackgassen_teilung(P, K):
         if len(t) >= 2: out.append(t)
     return out
 
+HALS = 12.0   # Vorbild: kartenregeln A23 (Häuser 12–16 m tief) – schmaler bleibt hinter einem Wendekreis kein Grundstück
+
+def hals_teilung(P, K):
+    # Vorbild: SB5, A23; Entscheidung 16.11.2026, 20:13 („3. So wie es passender wäre“ – Block am Güterbahnhof wie heute an der Sackgasse geteilt)
+    """Liegt hinter dem Wendekreis einer Sackgasse weniger als HALS bis zur Blockkante (der Block umschließt die Sackgasse nur mit einem schmalen
+    Hals), wird P an der verlängerten Achse der Sackgasse geteilt. Gibt die Teile zurück oder [P]."""
+    S = {s['n']: s for s in K['strassen']}
+    for w in K.get('wendekreise', []):
+        p = S[w['strasse']]['p']; a, b = (np.array(p[-1], float), np.array(p[-2], float)) if w['ende'] == 1 else (np.array(p[0], float), np.array(p[1], float))
+        if P.distance(Point(w['x'], w['y'])) > w['r'] + w['sw'] + 1: continue
+        r = (a - b) / (np.hypot(*(a - b)) or 1); hit = P.intersection(LineString([a, a + r * 400]))
+        if hit.is_empty: continue
+        seg = min(getattr(hit, 'geoms', [hit]), key=lambda g: Point(a).distance(g))
+        if seg.length >= HALS: continue
+        t = [u for g in shapely.ops.split(P, LineString([a, a + r * 3000])).geoms for u in _teile(g) if u.area > 1]
+        if len(t) >= 2: return [u for q in t for u in hals_teilung(q, K)]
+    return [P]
+
 def sonderflaechen(K, Blk):
     """Rechteck je Sonderfläche, an Straßenseiten bis SONDER_VERL verlängert, im Block."""
     out = []
@@ -113,9 +131,11 @@ def baue(K, L):
                 return
         z['misch_bleibt'].append([round(P.representative_point().x), round(P.representative_point().y), int(k[o[0]]), round(float(f[o[0]]), 2), int(k[o[1]]), round(float(f[o[1]]), 2)])
         bl.append(dict(P=P, klasse=int(k[o[0]]), anteil=round(float(f[o[0]]), 3)))
+    z['hals_geteilt'] = 0
     for P in sauber:
         if P.area < 1.0: continue
-        ordne(P)
+        t_ = hals_teilung(P, K); z['hals_geteilt'] += len(t_) > 1
+        for q in t_: ordne(q)
     st = dict(strassenraum=R['strassenraum'], wasser=R['wasser'], bahn=R['bahn'], gruen=[], bloecke=[])
     gruen = [b['P'] for b in bl if b['klasse'] == GRUEN] + [R['kreisel_gruen']] + gruen_schmal
     nid = 1

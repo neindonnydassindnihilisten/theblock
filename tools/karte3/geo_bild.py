@@ -1,6 +1,7 @@
 # Vorbild: SB12, SB15 – Probebilder für „Karte 3 als Geometrie“ (Hilfswerkzeug, keine Formregel)
 """Bilder von oben: links Stand A (Felder in den Farben des Flächenplans, Grundstücksgrenzen), rechts ein Geometrie-Stand (Vielecke).
-Aufruf: python3 tools/karte3/geo_bild.py <stand.json> <ordner> name:x:y:halbe_breite …   (ohne Stellen: ganze Stadt)"""
+Aufruf: python3 tools/karte3/geo_bild.py <stand.json> <ordner> name:x:y:halbe_breite[:vorbild.png[:Text]] …   (ohne Stellen: ganze Stadt)
+Blöcke ohne Grundstücke werden schraffiert, wenn der Stand Grundstücke hat (Probe)."""
 import os, sys, json
 import numpy as np, shapely
 from shapely.geometry import Polygon
@@ -36,16 +37,27 @@ def neu(ax, D):
     for b in D['bloecke']: zeichne(b['p'], FARBE.get(b['nutzung'], (1, 0, 1)), (.15, .1, .05), .6)
     for x0, y0, x1, y1 in D.get('linien', []): ax.plot([x0, x1], [y0, y1], color=(.25, .2, .15), lw=.5)
 
-def bild(D, datei, x0, y0, x1, y1, titel=''):
-    fig, axs = plt.subplots(1, 2, figsize=(16, 8 * (y1 - y0) / (x1 - x0) + .6), dpi=110)
+def bild(D, datei, x0, y0, x1, y1, titel='', vorbild=None):
+    n = 3 if vorbild else 2
+    fig, axs = plt.subplots(1, n, figsize=(8 * n, 8 * (y1 - y0) / (x1 - x0) + .6), dpi=110)
     alt(axs[0], x0, y0, x1, y1); neu(axs[1], D)
+    if D.get('grundstuecke'):                                              # Blöcke ohne Teilung (außerhalb der Probe) schraffiert
+        ids = {g['block'] for g in D['grundstuecke']}
+        for b in D['bloecke']:
+            if b['id'] in ids or b.get('platz') or b['nutzung'] in (34, 35, 39): continue
+            for q in b['p']:
+                axs[1].add_patch(MP(np.array(q[0]), closed=True, fc='none', ec=(.5, .5, .5), hatch='///', lw=0))
     for ax, t in zip(axs, ('Stand A (Felder)', 'Geometrie (Vielecke)')):
         ax.set_xlim(x0, x1); ax.set_ylim(y1, y0); ax.set_aspect('equal'); ax.set_title(t + ' ' + titel, fontsize=10); ax.tick_params(labelsize=6)
+    if vorbild:
+        datei_v, text = vorbild
+        axs[2].imshow(plt.imread(datei_v)); axs[2].set_title('Vorbild: ' + text, fontsize=10); axs[2].axis('off')
     fig.tight_layout(); fig.savefig(datei); plt.close(fig)
 
 if __name__ == '__main__':
     D = json.load(open(sys.argv[1])); aus = sys.argv[2]; os.makedirs(aus, exist_ok=True)
     stellen = sys.argv[3:] or ['stadt:1152:1152:1152']
     for s in stellen:
-        n, x, y, h = s.split(':'); x, y, h = float(x), float(y), float(h)
-        bild(D, os.path.join(aus, n + '.png'), x - h, y - h, x + h, y + h, n); print(n)
+        teile = s.split(':'); n, x, y, h = teile[:4]; x, y, h = float(x), float(y), float(h)
+        vb = (teile[4], teile[5] if len(teile) > 5 else os.path.basename(teile[4])) if len(teile) > 4 else None     # name:x:y:h[:vorbild.png[:Text]]
+        bild(D, os.path.join(aus, n + '.png'), x - h, y - h, x + h, y + h, n, vb); print(n)

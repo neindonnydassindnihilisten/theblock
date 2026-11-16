@@ -9,15 +9,15 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
 „gruppe“, Straßenraum = Höhenlinie G = 0 des gezeichneten Bands (welt3.py), Bahn = Felder der Art 5, Linien = K['grundstuecksgrenzen'].
 
   P1  Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Grün ∪ Blöcke: Lücke und Überlappung breiter als 1 cm (m²; Haarstreifen aus der Rundung auf 1 cm zählen nicht)
-  P2  Block = Summe seiner Grundstücke: Lücke und Überlappung (m²)
+  P2  Block = Summe seiner Grundstücke: Lücke und Überlappung breiter als 1 cm (m²)
   P3  Grundstück ohne Front (Kante am Straßenraum kürzer als min der Nutzung; Nutzungen „ganz“ brauchen 3 m)
   P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°)
-  P5  Breite außerhalb min–max (SB6); Tiefe über 35 m (Nutzungen 30–33); Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt bis Frage 4 entschieden)
+  P5  Breite außerhalb min–max (SB6; Eckgrundstück: kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m N4); Tiefe über 35 m (Nutzungen 30–33); Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt bis Frage 4 entschieden)
   P6  lose Enden: Ende einer Linie, das weder auf einer anderen Linie noch am Straßenraum, Wasser oder Bahn liegt (0,5 m)
   P7  Formmaße Gründerzeit (31) gegen Hamburg Karolinenviertel (art/vorbilder/messung-hamburg-1115/karoviertel-grundstuecke.json):
       Rechteckigkeit ≥ 0,90 und Länge : Breite 1,0–3,0; Anteil innerhalb
   P9  Felder: Feldmitten, deren Feldart nicht zur Geometrie passt (Straßenraum ↔ 1/2, Wasser ↔ 4, Grundstück ↔ 8)
-  P10 sichtbare Fehler: Grenzkanten zwischen zwei Grundstücken unter 2 m; Innenwinkel unter 30° (außer an spitzen Blockecken).
+  P10 sichtbare Fehler: Grenzkanten zwischen zwei Grundstücken unter 2 m, an beiden Enden mit Knick ab 20° (Splitter, Stufe); Innenwinkel unter 30° (außer an spitzen Blockecken).
       Versatz zweier Ecken 0,2–3 m nur zur Info: In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der
       Rückgrenze (karoviertel-grundstuecke.json) – das ist echt; Splitter zeigen sich als kurze Kante oder spitzer Winkel. Mit --bildstellen: Zahl je Bildstelle von 18:05 (Gegenprobe am Stand A: jede muss anschlagen)
   P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
@@ -67,22 +67,32 @@ def stand_a():
 
 def lade(datei):
     D = json.load(open(datei)); K = json.load(open('art/karte3/karte.json'))
-    vv = lambda ps: _union([shapely.make_valid(Polygon(q[0], q[1:])) if q and isinstance(q[0][0], list) else _vv(q) for q in ps])     # Vieleck: [Außenring, Löcher …] oder nur ein Ring
+    # Vieleck: [Außenring, Löcher …] oder nur ein Ring. Nur die Flächenteile: make_valid kann Linien abspalten, und die Vereinigung wäre dann eine
+    # GeometryCollection ohne Rand (boundary None → Abstand nan; dadurch prüften P4, P6, P10 am Rand des Straßenraums nichts – gefunden L2, 16.11.)
+    vv = lambda ps: _union([t for q in ps for t in BFo._teile(shapely.make_valid(Polygon(q[0], q[1:])) if q and isinstance(q[0][0], list) else _vv(q))])
     return dict(name=datei, strassenraum=vv(D['strassenraum']), wasser=vv(D.get('wasser', [])), bahn=vv(D.get('bahn', [])), gruen=vv(D.get('gruen', [])),
                 bloecke=[dict(b, P=vv(b['p'])) for b in D['bloecke']], grundstuecke=[dict(x, P=vv(x['p'])) for x in D['grundstuecke']],
-                linien=D.get('linien', []), T=np.array(D['felder']).reshape(N, N) if 'felder' in D else None, nutzungen=K['nutzungen'])
+                linien=D.get('linien', []), T=np.array(D['felder']).reshape(N, N) if 'felder' in D else None, nutzungen=K['nutzungen'], probe=D.get('probe'))
 
 def verfaelsche(St):
     """Gegenprobe: fünf bekannte Fehler einbauen (an Grundstücken der Nutzung 31 mitten in der Stadt)."""
-    gs = [g for g in St['grundstuecke'] if g['nutzung'] == 31 and isinstance(g['P'], Polygon)][100:105]
+    # einfache Vierecke (ein Hof mit Gang ist ein Vieleck mit vielen Ecken und taugt nicht für den P4-Fall; geändert L2, 16.11.)
+    gs = [g for g in St['grundstuecke'] if g['nutzung'] == 31 and isinstance(g['P'], Polygon) and len(g['P'].exterior.coords) == 5]
+    gs = gs[len(gs) // 2:len(gs) // 2 + 5]
     a, b, c, d, e = gs
     a['P'] = shapely.affinity.translate(a['P'], 1.5, 0)                                     # P2: Lücke und Überlappung
-    xy = list(b['P'].exterior.coords)[:-1]; xy[0] = (xy[0][0] + 3.0, xy[0][1] + 3.0); b['P'] = shapely.make_valid(Polygon(xy))   # P4/P10: schiefe Ecke
+    # P4: schiefe Seitengrenze – die Ecke an der Straße, an der eine Seitengrenze beginnt, an der Front entlang verschoben (12 m, höchstens 70 % der Frontkante) (geändert L2,
+    # 16.11.: vorher Punkt 0 um 3 m schräg; der lag bei Grundstücken aus Vielecken oft im Block und traf P4 nicht)
+    xy = list(b['P'].exterior.coords)[:-1]; S5_ = St['strassenraum'].buffer(.5); n_ = len(xy)
+    k = next((i for i in range(n_) if LineString([xy[i - 1], xy[i]]).within(S5_) != LineString([xy[i], xy[(i + 1) % n_]]).within(S5_)), 0)
+    j = k - 1 if LineString([xy[k - 1], xy[k]]).within(S5_) else (k + 1) % n_
+    v = np.subtract(xy[j], xy[k]); lv = float(np.linalg.norm(v)) or 1; v = v / lv; st = min(12.0, .7 * lv); xy[k] = (xy[k][0] + st * v[0], xy[k][1] + st * v[1]); b['P'] = shapely.make_valid(Polygon(xy))
     St['grundstuecke'] = [g for g in St['grundstuecke'] if g is not c]                    # P2: Lücke
     xy = list(d['P'].exterior.coords)[:-1]; m = ((xy[0][0] + xy[1][0]) / 2 + 0.6, (xy[0][1] + xy[1][1]) / 2 + 0.6)
     d['P'] = shapely.make_valid(Polygon([xy[0], m, (m[0] + 1.0, m[1]), xy[1]] + xy[2:]))   # P10: kurze Kante, Winkel
     if St['linien']:
-        k = len(St['linien']) // 2; x0, y0, x1, y1 = St['linien'][k]; l = math.hypot(x1 - x0, y1 - y0) or 1
+        k = max(range(len(St['linien'])), key=lambda i: math.hypot(St['linien'][i][2] - St['linien'][i][0], St['linien'][i][3] - St['linien'][i][1]))   # die längste (eine kurze hätte nach 3 m kein Ende mehr)
+        x0, y0, x1, y1 = St['linien'][k]; l = math.hypot(x1 - x0, y1 - y0) or 1
         St['linien'][k] = [x0, y0, x1 - (x1 - x0) / l * 3, y1 - (y1 - y0) / l * 3]           # P6: loses Ende
     return [a['id'], b['id'], c['id'], d['id'], e['id']]
 
@@ -112,10 +122,13 @@ def pruefe(St, bildstellen=False):
     # P2
     jeb = {}
     for g in St['grundstuecke']: jeb.setdefault(g['block'], []).append(g)
-    l2 = u2 = 0.0; schlecht = []
+    l2 = u2 = 0.0; schlecht = []; baum_g = {k: STRtree([g['P'] for g in v]) for k, v in jeb.items()}
     for b in St['bloecke']:
+        if St.get('probe') and b['id'] not in jeb: continue                 # Probe (L2): nur die geteilten Blöcke
         v = jeb.get(b['id'], []); Ub = _union([g['P'] for g in v])
-        l_ = b['P'].difference(Ub).area; u_ = sum(g['P'].area for g in v) - Ub.area; l2 += l_; u2 += u_
+        # wie P1: gezählt wird, was breiter als 1 cm ist (die Rundung der Koordinaten auf 1 cm erzeugt Haarstreifen; geändert L2, 16.11.)
+        ueb_ = _union([v[i]['P'].intersection(v[j]['P']) for i in range(len(v)) for j in baum_g[b['id']].query(v[i]['P']) if j > i]) if len(v) > 1 else Polygon()
+        l_ = breit(b['P'].difference(Ub)); u_ = breit(ueb_); l2 += l_; u2 += u_
         if l_ > .01 or u_ > .01: schlecht.append(b['id'])
     E['P2'] = dict(luecke_m2=round(l2, 1), ueberlappung_m2=round(u2, 1), bloecke_fehlerhaft=len(schlecht))
     # Fronten, Blockecken
@@ -127,7 +140,8 @@ def pruefe(St, bildstellen=False):
                 if winkel(xy[i - 1], xy[i], xy[(i + 1) % len(xy)]) < 60: blockecke.append(xy[i])
     spitz = STRtree([Point(p) for p in blockecke]) if blockecke else None
     an_spitze = lambda p: spitz is not None and len(spitz.query(Point(p).buffer(6.0))) > 0
-    S5 = S.buffer(0.5); shapely.prepare(S5); shapely.prepare(rand); p3 = []; p4 = []; p5b = []; p5t = []; p5s = []; p7 = dict(n=0, innen=0); p10w = []
+    # Front: Straße oder Platz (Häuser am Markt, wie flaechen.py; ergänzt L2, 16.11.)
+    S5 = _union([S] + [b['P'] for b in St['bloecke'] if b.get('platz')]).buffer(0.5); shapely.prepare(S5); shapely.prepare(rand); p3 = []; p4 = []; p5b = []; p5t = []; p5s = []; p7 = dict(n=0, innen=0); p10w = []
     for g in St['grundstuecke']:
         P = g['P']; u = nz.get(g['nutzung'], {}); ganz = u.get('teilung') == 'ganz'
         for q in BFo._teile(P):
@@ -141,11 +155,27 @@ def pruefe(St, bildstellen=False):
                 if w_ < 30 and not an_spitze(b_): p10w.append((g['id'], b_))
                 # Seitengrenze an der Front: Kante a-b liegt an der Straße, b-c nicht (oder umgekehrt) → Winkel 90 ± 10
                 fa = LineString([a_, b_]).within(S5); fc = LineString([b_, c_]).within(S5)
-                if fa != fc and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(rand) < 0.5: p4.append((g['id'], b_))
+                if fa != fc and w_ < 170 and not an_spitze(b_) and abs(w_ - 90) > 10 and Point(b_).distance(rand) < 0.5: p4.append((g['id'], b_))   # über 170°: keine Ecke, die Front läuft weiter (ergänzt L2)
             if not ganz and u:
                 r = q.minimum_rotated_rectangle; rx = np.array(r.exterior.coords); s1 = np.hypot(*(rx[1] - rx[0])); s2 = np.hypot(*(rx[2] - rx[1]))
                 breite, tiefe = min(s1, s2), max(s1, s2)
-                if front >= mn and not (u['min'] * .7 <= front <= u['max'] * 1.3): p5b.append(g['id'])
+                # Breite = Front an der eigenen Straße. Ein Eckgrundstück liegt an zwei Straßen (SB5); seine Breite ist die kürzere der beiden
+                # Fronten (Läufe von Frontkanten, Knick unter 25°). Vorher zählte die Summe beider (geändert L2, 16.11.).
+                laeufe = []; vor = None
+                for a_, b_ in zip(xy + xy[:1], xy[1:] + xy[:2]):
+                    if math.hypot(b_[0] - a_[0], b_[1] - a_[1]) < .5 or not LineString([a_, b_]).within(S5): vor = None; continue
+                    r_ = math.atan2(b_[1] - a_[1], b_[0] - a_[0])
+                    if vor is not None and abs((r_ - vor + math.pi) % (2 * math.pi) - math.pi) < math.radians(25): laeufe[-1] += math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+                    else: laeufe.append(math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+                    vor = r_
+                # Eckgrundstück (zwei Fronten): kürzere Front ≥ min (× 0,7), längere ≤ max (× 1,3), an der Kopfzone bis 20 m (N4). Nachgebessert
+                # nach dem zweiten Prüfer L2 (Befund 4.2: nur die kürzere zu messen versteckte Grundstücke über die ganze Blockbreite)
+                laeufe = [x for x in laeufe if x >= 3.0]
+                if len(laeufe) >= 2:
+                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= max(u['max'] * 1.3, 20.5 if g.get('art') == 'kopf' else 0)
+                else:
+                    ok_b = u['min'] * .7 <= front <= u['max'] * 1.3
+                if front >= mn and not ok_b: p5b.append(g['id'])
                 if g['nutzung'] in (30, 31, 32, 33) and tiefe > 35.5 and front >= mn: p5t.append(g['id'])
                 if tiefe >= 60 and tiefe / max(breite, 1e-6) >= 5: p5s.append(g['id'])
                 if g['nutzung'] == 31:
@@ -155,7 +185,8 @@ def pruefe(St, bildstellen=False):
     E['P7'] = dict(gruenderzeit=p7['n'], anteil_wie_vorbild=round(p7['innen'] / max(p7['n'], 1), 3))
     # P6 lose Enden
     Ls = [LineString([(l[0], l[1]), (l[2], l[3])]) for l in St['linien'] if math.hypot(l[2] - l[0], l[3] - l[1]) > 1e-6]
-    baum = STRtree(Ls) if Ls else None; ziel = (S.boundary.union(W.boundary).union(B.boundary)).buffer(0.5); shapely.prepare(ziel); lose = []
+    # Ziel eines Linienendes: Rand von Straßenraum, Wasser, Bahn – und jeder Blockrand (Grenze zu Grün, Sonderfläche, Nachbarblock; ergänzt L2, 16.11.)
+    baum = STRtree(Ls) if Ls else None; ziel = _union([S.boundary, W.boundary, B.boundary] + [b['P'].boundary for b in St['bloecke']]).buffer(0.5); shapely.prepare(ziel); lose = []
     for i, l in enumerate(Ls):
         for e in (l.coords[0], l.coords[-1]):
             P_ = Point(e)
@@ -166,11 +197,14 @@ def pruefe(St, bildstellen=False):
     gbaum = STRtree([g['P'] for g in St['grundstuecke']]); kurz = []; ecken = []
     for k, g in enumerate(St['grundstuecke']):
         for q in BFo._teile(g['P']):
-            xy = list(q.exterior.coords)
-            for a_, b_ in zip(xy, xy[1:]):
+            xy = list(q.exterior.coords); n_ = len(xy) - 1
+            for i_ in range(n_):
+                a_, b_ = xy[i_], xy[i_ + 1]
                 l_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1]); m_ = Point((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
                 if m_.distance(rand) < .5 or m_.distance(W.boundary) < .5 or m_.distance(B.boundary) < .5: continue    # Kante an Straße, Wasser, Bahn
-                if l_ < 2.0: kurz.append((a_, b_))
+                # Splitter = kurze Kante, an der die Grenze an beiden Enden abknickt (je mindestens 20°). Ein Zwischenpunkt einer gebogenen
+                # oder fast geraden Linie (ein Ende unter 20° Knick) ist kein Splitter (geändert L2, 16.11.: Grenzen parallel zu gebogenen Straßen)
+                if l_ < 2.0 and winkel(xy[i_ - 1] if i_ > 0 else xy[n_ - 1], a_, b_) <= 160 and winkel(a_, b_, xy[(i_ + 2) % n_]) <= 160: kurz.append((a_, b_))
             ecken += xy[:-1]
     E_ = np.array(ecken); versatz = []
     if len(E_):

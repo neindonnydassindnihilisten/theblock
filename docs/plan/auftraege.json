@@ -15092,6 +15092,129 @@
    "pruefer_vorab": "Zweiter Prüfer Runde 1 (7 Fehler: Bahn schluckt Bahngelände/Viadukt, Sonder-Splitter, Kerben an L-Ecken, Mischblöcke ungeteilt, Gerade aus Feldern, Markt-Keil, Dorne; P11 schwach) – alle behoben; Runde 2 (Zähne an Ringstraßen, Klotz an der Kaistraße, P11 einseitig) – behoben; offen als Frage: Dammbreite, Kaistraße/Wallring übereinander.",
    "probe_okay": "„1. Grünblock ist gut 2. Ja 3. Passt“ (19:04) – Okay zu L1 nach Fassung 2; Okay zum Ergebnis steht aus",
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-2017",
+   "zeit": "2026-11-16 20:17",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Sieht viel besser aus. \n\n1. Passt.\n2. Wie du meinst\n3. So wie es passender wäre\n4. Weiß nicht was du meinst damit, kann das schlecht sehen so",
+   "okay": {
+    "wortlaut": "1. Passt.",
+    "zeit": "20:17",
+    "auf": "„Okay zu Schritt 1? Dann teile ich in Schritt 2 die Blöcke in Grundstücke, erst an den sechs Probestellen.“"
+   },
+   "fuer": "L1 abgenommen. Frage 2 und 3 mir überlassen: Böschung des Damms gehört zur Bahn (als Gras gezeichnet); Block am Güterbahnhof an der Sackgasse teilen wie heute. Frage 4: deutliches Bild der Stelle 745/1985. Dann L2 Teilung als Probe an den sechs Stellen mit Vorbild, zweiter Prüfer vor dem Zeigen; Stadt erst nach Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten: Böschung = Bahn (Gras), Block am Güterbahnhof an der Sackgasse geteilt (entscheidungen.md)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Bahnböschung (mir überlassen)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Stelle 745/1985 (Kaistraße/Wallring) als deutliches Bild mit Erklärung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l1/kai-wallring.png"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "L2 Probe: geo_teilung.py teilt die genauen Blöcke nach Fassung 4, springender Rückgrenze und L-Block-Regel; Probe an den sechs Stellen mit Vorbild daneben; P2–P10 an diesen Stellen gemessen; Generator, Karte, Spieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_geo.py art/karte3/geo/stand-l2-probe.json --gegenprobe",
+       "erwartet": [
+        "GEGENPROBE: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l2/1-ostvorstadt.png"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer vor dem Zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "Zweiter Prüfer L2"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "springend wie in Hamburg: jede Reihe parallel zu ihrer eigenen Front, höchstens 35 m tief (geändert 16.11., 19:04",
+     "regel": "SB5: Rückgrenze springend, ≤ 35 m im Blockrand; Seitengrenzen rechtwinklig zur eigenen Front; L-Block-Zusatz (a)–(d): jede Straßenseite eigene Grundstücke, Rest ein Hof-Grundstück",
+     "zeit": "16.11., zwischen 20:17 und 20:20 (für diesen Auftrag gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: Reihen an beiden Seiten; 12 m als Mindesttiefe hinter einem Wendekreis (Halsteilung)",
+     "zeit": "16.11., zwischen 20:17 und 20:20"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke reichen bis zur Querseite (Eckgrundstück); P5 misst beim Eckgrundstück die kürzere Front",
+     "zeit": "16.11., zwischen 20:17 und 20:20"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 20:17 und 20:20"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; Befunde sind Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 20:17 und 20:20"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Blöcke als Vielecke aus stand-l1.json (298, Nutzung je Block), Straßenraum, Plätze, Straßenlinien (Schnellstraße ohne Zugang); Breiten min/Ziel/max je Nutzung aus karte.json. Keine Felder.",
+    "f2": "Annahmen geprüft: Blöcke enden genau am Straßenraum (Front-Abstand 0,3 m reicht; L1 P1 = 0); Wendekreise: nur einer mit Hals unter 12 m (alle 9 gemessen); Kaistraße/Wallring kein Fehler (Bild).",
+    "f3": "Ursache statt Stelle: Teilung neu auf genauen Vielecken statt auf Umrissen aus Feldern; Keile an Bögen an der Ursache (Schnittrichtung, Tiefe zur Gegenseite) behoben; Prüferfehler F53 an der Ursache (Loader).",
+    "f4": "pruef_geo.py P2–P7, P10 an denselben Blöcken gegen Stand A (ausgangswerte-l2-probe-stand-a.json); Gegenprobe am Probe-Stand und an Stand A.",
+    "f5": "Bilder art/karte3/probe-geo-l2 (sieben Stellen, Stand A, neu, Vorbild). Spielansicht erst mit L3.",
+    "f6": "Kleinster Schritt: Probe-Stand, Generator/Karte/Spieldatei unverändert; Stadt erst nach Okay."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-geo-l2/3-gassen.png",
+    "stellen": [
+     "Ostvorstadt",
+     "Befund 1",
+     "Altstadt-Gassen",
+     "Bahnhofsviertel",
+     "Wendekreis Nordvorstadt",
+     "Rathaus",
+     "Dreieck Nordvorstadt"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer (fertig 20:56, rund 3,5 Minuten): nicht baureif. Fehler: (1) zwei Hof-Grundstücke aus zwei getrennten Stücken ohne Straße und ohne Gang (614, 855); (2) 23 Grundstücke greifen 3–5 m um die Ecke an die Querstraße; (3) Grundstücke über 35 m tief im Blockrand (kleiner Rest → 35-m-Grenze entfällt, eigene Erfindung); (4) Grundstücke über die ganze Blockbreite an zwei Querstraßen (899, 912, 130); (5) L-Zerlegung trifft einen fast rechteckigen Block (21), Schwellen ohne Quelle; (6) 6 spitze Winkel, 35 Stufen unter 2 m (Stand A 23); (7) Front 3,1 m (523); (8) gemittelte Schnittrichtung widerspricht N3 (33 schiefe Ecken); (9) Sprung 2,2 m eigene Wahl (Hamburg etwa 10 m); (10) Prüfer: P5-Eckregel versteckte Fehler (nachgebessert: 149 statt 44, Stand A 156), Gegenprobe fehlt für P3/P5, P3 misst ab 0,5 × min, P4 nicht an Plätzen. Berechtigt: P10-Knickregel, P6 Blockrand, Loader (F53), P2 ab 1 cm. Dem Projektinhaber vorgelegt, Stadt nicht gebaut.",
+   "probe_okay": "„1. Passt.“ (20:13) – Okay zu L2 als Probe an den sechs Stellen; Okay zum Ergebnis steht aus (Probe nicht baureif, Fragen gestellt)"
   }
  ]
 }

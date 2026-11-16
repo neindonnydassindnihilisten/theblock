@@ -170,6 +170,42 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
   - P11 prüfte die IoU nur in einer Richtung und hatte vertauschte Namen. Behoben; P11 bleibt ohne Grenze (Info), jede Abweichung steht oben.
   - **Offen als Frage:** Der Damm ist mit 7 m je Seite breiter als die Bahnfelder von heute (3,61 statt 2,24 ha). Kaistraße und Wallring liegen an der Kaikante bei 745/1985 auf derselben Linie übereinander (Datenbefund, nicht untersucht).
 
+## L2 – Teilung, Probe an sechs Stellen (Okay „1. Passt.“ 20:13; gebaut 20:21–20:48)
+- **Vorher (Antworten 20:13):** Bahnböschung gehört zur Bahn (als Gras gezeichnet). Der Block am Güterbahnhof wird an der Sackgasse geteilt: Bleibt hinter einem Wendekreis weniger als 12 m bis zur Blockkante, teilt die verlängerte Achse den Block (`geo_bloecke.hals_teilung`; trifft nur Nebenstraße 7). Danach passen alle 298 Blöcke 1 : 1 zu heute außer den zwei Plätzen. Kaistraße/Wallring: nachgesehen, kein Fehler (Bild `probe-geo-l1/kai-wallring.png`).
+- **Code:** `tools/karte3/geo_teilung.py` (nur Vielecke), Stand `art/karte3/geo/stand-l2-probe.json` (alle Blöcke im Umkreis von 110 m um die sechs Stellen; 925 Grundstücke). Generator, Karte und Spieldatei unverändert.
+- **Regeln** (Fassung 4 auf genauen Blöcken; Einzelheiten im Kopf der Datei): Fronten aus dem Straßenraum mit Zugang und den Plätzen; L-Blöcke an der Innenecke zerlegt; Kopfzone 20 m an Querseiten ab 55 m (Blockrand); **jede Straßenseite ab 24 m trägt eine Reihe** (SB5-Zusatz (a)); Seitengrenzen rechtwinklig zur Straße an der Stelle, über ± eine übliche Breite gemittelt, und nie gekreuzt; **Rückgrenze springend** (je Grundstück halbe Blocktiefe bzw. ganze, im Blockrand höchstens 35 m, parallel zur eigenen Front; gleiche Tiefe, bis die halbe Tiefe 4,4 m darunter liegt, dann Sprung um mindestens 2,2 m); Schnitte der Gegenseite weichen den Ecken der springenden Rückgrenze um 2,1 m aus; Eckgrundstück an der Kopfzone mit einer Grenze rechtwinklig zur langen Straße; Rest groß → Hof mit Gang 6 m, klein → Nachbar; Zwickel unter min × 8 m² am Reihenende gehören zum Endgrundstück; gemeinsame Kanten gemeinsam vereinfacht (0,5 m).
+- **Messung an denselben Blöcken** (`pruefung-l2-probe.json` gegen `ausgangswerte-l2-probe-stand-a.json`):
+
+| Prüfung | Stand A | neu | Ziel |
+|---|---|---|---|
+| P2 Block = Grundstücke (breiter als 1 cm) | 0 | 0 | 0 |
+| P3 ohne Front | 33 | 2 (zwei Höfe ohne Gang) | 0 |
+| P4 Seitengrenze schief | 74 | 33 | 0 |
+| P5 Breite außerhalb / tiefer 35 m / Streifen | 156 / 33 / 4 | 149 / 46 / 1 | 0 / 0 / 0 |
+| P6 lose Enden | 3 | 0 | 0 |
+| P7 Gründerzeit wie Vorbild | 73,6 % | 78,3 % | ≥ 80 % |
+| P10 Stufen unter 2 m / spitze Winkel | 23 / 11 | 35 / 6 | 0 / 0 |
+
+- **Nicht erreicht** (Ursachen, nachgewiesen an den Stellen):
+  - P5 tiefer 35 m: kleiner Rest hinter den Reihen geht nach der Entscheidung 22:17 an die Nachbarn, die Reihen reichen dann bis zur Mitte (Blöcke 70–85 m tief, z. B. Dreieck Nordvorstadt 1715/615, Befund 1). Die Regel widerspricht hier der 35-m-Grenze → Frage.
+  - P4: Reihen an engen Gassenbögen (die gemittelte Richtung weicht dort mehr als 10° vom Straßenstück ab, z. B. 931/1690) und Kopfgrundstücke an schiefen Ecken.
+  - P10: Stufen dort, wo die Kopfzone und zwei schräg zueinander liegende Reihen zusammentreffen (z. B. 1270/1590, 875/1548). Die Eckgrenze rechtwinklig zur Straße halbiert P4 (59 → 33), macht aber Stufen (17 → 35).
+- **Prüfung geändert** (jede Änderung mit Gegenprobe, Stand A und Probe schlagen an):
+  - **Fehler F53:** Der Loader las den Straßenraum als GeometryCollection; P4, P6 und P10 maßen am Straßenrand nichts (`nan`). Behoben: nur Flächenteile.
+  - P2 wie P1 erst ab 1 cm Breite (Rundung auf 1 cm). P3: Plätze sind Front (Häuser am Markt). P4: gerade Fortsetzung (über 170°) ist keine Ecke. P5: Eckgrundstück – kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m (zuerst nur die kürzere gemessen; der zweite Prüfer fand, dass das 126 Fehler versteckte – nachgebessert). P6: Blockrand ist ein gültiges Ende. P10: Stufe = kurze Kante mit Knick an beiden Enden (Zwischenpunkte gebogener Linien zählen nicht). Gegenprobe: P4 verschiebt eine Straßenecke eines einfachen Vierecks, P6 kürzt die längste Linie.
+  - Ausgangswert Stand A (ganze Stadt) nach den Änderungen: P10 89 / 51 (vorher 157 / 51).
+- **Bilder:** `art/karte3/probe-geo-l2/` – links Stand A, Mitte neu, rechts Vorbild (Hamburg Grundkarte, Reutershagen); schraffiert = außerhalb der Probe.
+- **Zweiter Prüfer L2** (fertig 20:56, vor dem Zeigen): **nicht baureif.** Fehler, alle offen (Stadt nicht gebaut):
+  1. Zwei Hof-Grundstücke bestehen aus zwei getrennten Stücken, ohne Straße und ohne Gang (bei 1581/1404 und 1634/1270).
+  2. 23 Grundstücke greifen mit einem Zipfel von 3–5 m um die Ecke an die Querstraße (z. B. 1212/1575, 1551/1453).
+  3. Grundstücke tiefer als 35 m im Blockrand: Das Entfallen der Grenze bei kleinem Rest ist meine Auslegung von 22:17, nicht beschlossen.
+  4. Einzelne Grundstücke reichen über die ganze Blockbreite an zwei Querstraßen (1718/1370, 1757/1276, 1116/1565).
+  5. Die L-Zerlegung teilt auch einen fast rechteckigen Block (1119/1782); ihre Schwellen (20 %, 150 m², 20°) haben keine Quelle.
+  6. 6 spitze Winkel, 35 Stufen unter 2 m (Stand A 23); eine Front von 3,1 m (918/1708).
+  7. Die gemittelte Schnittrichtung widerspricht N3 („rechtwinklig zum Stück, an dem sie beginnt“); daher die 33 schiefen Ecken.
+  8. Eigene Zahlen ohne Quelle: Sprung 2,2 m (Hamburg zeigt eher 10 m), Ausweichen 2,1 m, Verlängerung 30 m, Vereinfachung 0,5 m.
+  9. Prüfer: P5-Eckregel versteckte Fehler (nachgebessert), Gegenprobe fehlt für P3 und P5, P3 misst ab 0,5 × min statt min, P4 prüft nicht an Plätzen. Berechtigt: P10-Knickregel, P6 mit Blockrand, Loader (F53), P2 ab 1 cm.
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.
