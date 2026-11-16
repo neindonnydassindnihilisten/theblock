@@ -15304,6 +15304,30 @@
     "f5": "Bild: neue Probe art/karte3/probe-geo-l2 an denselben Stellen nach dem Okay zu SB16.",
     "f6": "Kleinster Schritt: nur Doku (Entscheidungen, Vorschlag SB16); kein Code geändert."
    }
+  },
+  {
+   "id": "2026-11-16-2130",
+   "zeit": "2026-11-16 21:30",
+   "system": "doku",
+   "wortlaut": "pack mir alles was ich brauche für die übergabe in eine zip bitte",
+   "fuer": "Übergabe-Paket als ZIP wie am 15.11., 14:12 (uebergabe-zip.md), Stand Fassung 22; ausdrücklicher Wunsch des Projektinhabers (Ausnahme zu CLAUDE.md 11 „vorerst keine ZIP“).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "ZIP mit Übergabe, Regeln, Bauzettel, Entscheidungen, Probebildern, Vorbildern, Spieldatei; Inhaltsliste in uebergabe-zip.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-zip.md",
+       "enthaelt": [
+        "Fassung 22"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
