@@ -1,0 +1,166 @@
+# Bauzettel: Karte 3 als Geometrie
+
+Stand 16.11.2026, 18:11, Auftrag 2026-11-16-1811; **Fassung 2 (18:28) nach dem zweiten Prüfer**. Okay zum Schreiben: „Einverstnaden“ auf das Angebot von 18:09. **Gebaut wird erst nach Okay zu diesem Zettel.**
+
+## Warum
+- **Raster und Vielecke:** Alle sechs Teile des Generators rechnen zwischen dem 3-m-Raster und Vielecken hin und her. Nachgezählt am 16.11. um 18:06 (Stellen mit Rasterrechnung): lage 8, netz 12, gen 11, flaechen 20, teilung 4, geometrie 6. shapely kommt in keinem vor.
+- **Folgen:** Daraus entstehen Treppen, Höcker, Spalten und Zipfel. Die Probe „Boden als Formen“ hat die Zipfel behoben und genau diese Datenfehler sichtbar gemacht (`bauzettel-boden-formen.md`, zweiter Prüfer).
+- **Teilung:** Die Fehler auf deinen Bildern von 18:05 sitzen in `teilung.py` und `geometrie.py`: Keile, schräge Rückgrenzen, Fächer, Linien ins Nichts. Die Block-Umrisse, die die Teilung bekommt, sind aus Feldern zurückgerechnet und bis 1 m vereinfacht (`geometrie.umriss`). **Sicher aus dem Raster** kommen nur die Stufen in Bild 2. Bild 1, 3 und 4 kommen teils aus den Regeln selbst (Teil 3, zweiter Prüfer).
+
+**Grundsatz des Neubaus:** Es geht nur noch eine Richtung: **Linien → Vielecke → Formen und Felder.** Kein Schritt rechnet eine Form aus Feldern zurück. Die Felder für die Spiellogik entstehen zuletzt aus den Vielecken.
+
+## Was bleibt
+| Was | Datei | Warum |
+|---|---|---|
+| Lageplan: Viertel, Wasser, Ufer, Bahn, Hauptstraßen, Kreisverkehr, Plätze, Sonderflächen, Nutzungsbereiche, Höhe | `lage.py` → `lage.json` | abgenommen 14.11.; schon als Linien und Vielecke |
+| Straßennetz als Mittellinien: 357 Straßen mit Fahrbahn- und Gehwegbreite, Wendekreise | `netz.py` → `karte.json` (`strassen`, `wendekreise`) | schon Linien; abgenommen 14.11. mit Nachbesserungen. **Die Grün-Regeln in `netz.py` arbeiten auf Feldern und ziehen um (Teil 2)** |
+| Höhe des Geländes je Feld | `hoehe.npy`, `bruch.npy` | Die Formen legen sich darauf, wie in der Probe |
+| Alle SB-Regeln und Entscheidungen, Teilungsregeln Fassung 4 (Stand A) | `stadtbau-regeln.md`, `entscheidungen.md` | Die Regeln bleiben, nur ihre Eingabe wird genau |
+| Motor, Verkehr (Spurnetz aus den Straßenlinien), Figur | `welt_motor.html`, `spurnetz` | unberührt |
+
+## Was neu kommt (in dieser Reihenfolge)
+**1. Straßenraum als Vieleck** (`geo_raum.py`). Vorbild SB15; Maße wie heute in `welt3.py`.
+- Je Straße ein Band aus ihrer Mittellinie: Fahrbahn w/2, Gehweg w/2 + sw.
+- Wege und Fußgängerzonen bekommen nur ihre Gehwegbreite. Die Fußgängerzonen enden genau an Platz oder Straße (die 2 m Verlängerung von heute war ein Ausgleich für Feldkanten).
+- Dazu kommen die Wendekreise und der Kreisverkehr; seine Insel wird Grün, kein Block.
+- **Die Außenkante des Straßenraums bleibt eckig.** Sie ist die Grundstücksgrenze, also bleiben Blockecken und Eckgrundstücke eckig (SB15, Hamburg Eckgrundstück 19 × 16 m).
+- **Rund ist nur die Fahrbahnkante** an Einmündungen. Den Bordsteinbogen zeichnet wie heute der Shader (weiches Maximum, auf der Diagonale etwa 0,9 m, ohne Vorbild; Frage 2). Der Keil zwischen eckiger Grenze und rundem Bordstein ist Gehweg (SB15).
+- An Brücken hat der Straßenraum Vorrang vor dem Wasser (Teichgrabenbrücke 660 m², vier Kaiwege mit je 7 m²).
+- **Wasser** kommt aus dem Lageplan.
+- **Bahn:** Abgezogen wird nur der Fuß des Damms und seine Böschung als Vieleck (heute nur als Felder aus der Höhe, `gen.py` Z. 141), dazu Bahnhof und Güterbahnhof (schon Vielecke im Lageplan). Unter dem Viadukt bleibt der Durchgang frei. Hafenbahn und Werksgleis bleiben Linien auf der Fläche, ebenerdig im Pflaster.
+- **Plätze** als Vielecke.
+
+**2. Blöcke als Vieleck** (`geo_bloecke.py`). Vorbild SB1–SB4, SB10, SB11.
+- Block = Stadtfläche − Straßenraum − Wasser − Bahn.
+- **Nutzung je Block** nach denselben Regeln wie heute (`flaechen.plan`).
+  - Heute ist ein Block eine Feldgruppe je Viertel, und die Viertel-Vielecke überlappen sich: Die Altstadt liegt ganz in den Wallanlagen, Werk und Brache teilen 6,3 ha. Bisher entscheidet die Reihenfolge je Feld (`gen.py` Z. 72).
+  - Neu: dieselbe Reihenfolge, aber für Vielecke. Ein Block in zwei Vierteln wird an der Viertelgrenze geteilt; das betrifft 5 Stücke, darunter 1804/684, 707/1574, 493/1541.
+- **Sonderflächen:** Das Rechteck `grund` wird aus dem Block geschnitten, der Rest geteilt wie jeder Block. Ein Block für sich sind sie nur, wo alle Seiten an der Straße liegen (das Rathaus hat im Norden und Westen Nachbarn).
+- **Grün:** Die heutigen Regeln aus `netz.py` und `gen.py` werden auf Vielecke umgestellt, mit denselben Grenzwerten. Heute arbeiten sie auf Feldern:
+  - Restflächen unter 0,3 bzw. 0,1 ha (`gen.py` Z. 102–103, heute 94 Stück)
+  - schmale Reste (Z. 106–108)
+  - Zwickel A5 (`netz.py` Z. 597)
+  - Streifen an Damm und Wasser (Z. 432, 460)
+  - Abstandsgrün der Platte (Z. 245)
+  - Böschungen (`gen.py` Z. 141)
+  - Insel des Kreisverkehrs (Z. 88)
+- **Mischblöcke:** Heute gibt es 2 Baulandstücke mit über 10 % Grün und 2 Grünstücke mit viel Bauland (1476/1096 mit 3 ha, 2003/900 mit 15 ha). Frage 3.
+
+**3. Teilung auf den genauen Blöcken** (`geo_teilung.py`). Vorbild SB5, SB6, SB8b, SB9, SB12; Hamburg Karolinenviertel und Kohlhöfen; Reutershagen.
+- **Fronten** wie heute (`flaechen.py` Z. 53–54): die Blockkanten an Straßen mit Zugang. Nicht die Schnellstraße, nicht Wasser oder Bahn. Die Kanten sind jetzt genau bekannt und nicht mehr aus Feldern geschätzt.
+- Die Breiten nach Nutzung (min, Ziel, max, ± 30 %) gelten wie in Fassung 4 (SB6, N2).
+- **Rückgrenze nach Fassung 4:**
+  - Jede Reihe wird parallel zu ihrer eigenen Front geschnitten, höchstens 35 m tief.
+  - Die Rückgrenze darf springen wie in Hamburg (33–35 m gegen 22–25 m). Splitter und Keile sind nicht erlaubt.
+  - Das widerspricht dem Wortlaut von SB5 („Rückgrenze gerade in der Blockmitte“). **Frage 1.**
+  - Eine „Mitte“ zwischen nicht parallelen Langseiten wäre eine Winkelhalbierende. Genau die hat Fassung 4 als Ursache der Keile abgeschafft.
+- Die Seitengrenzen stehen rechtwinklig zur **eigenen** Front. An gebogenen Fronten gilt das zum Frontstück, an dem die Grenze beginnt.
+- Eckgrundstücke liegen an zwei Straßen; kurze Seiten ab 55 m bekommen eine Kopfzone von 20 m (SB5, N4).
+- Ein großer Rest wird ein Hof-Grundstück, ein kleiner geht an den Nachbarn (SB5, 15.11., 22:17).
+- **Die Grundstücke sind Teilstücke des Block-Vielecks** (shapely `split`): lückenlos, ohne Überlappung. Die Linien sind die gemeinsamen Kanten (SB12).
+- **Was das nicht von selbst löst** (laut Prüfer): Die Keile in Bild 1 entstehen aus der Regel, nicht aus dem Raster. Zickzack und Versätze an schiefen Ecken in Bild 3 entstehen aus Kopfzone, Eckgrundstück und „rechtwinklig zur eigenen Front“. Die Fächer in schmalen gebogenen Blöcken in Bild 4 bleiben, solange es dort keine Regel gibt. Dafür kommt die neue Prüfung P10, und die Probe zeigt genau diese Stellen.
+- **Kein Verfahren nach Vanegas u. a.:** Das dort beschriebene Teilen über das Gerippe ordnet jeden Punkt der nächsten Straßenkante zu. Das ist die Regel, die F45 verworfen hat.
+
+**4. Boden und Felder** (`boden_formen.py` aus der Probe, `welt3.py`).
+- Formen aus den Grundstücken. Die Hilfsregeln der Probe (DUENN, SPALT, Lückenfüllung) entfallen, weil die Grundstücke genau am Straßenraum enden.
+- Fahrbahn- und Gehwegkante für den Shader werden als Abstand zum Straßenraum-Vieleck berechnet. Es gibt dann nur noch eine Quelle für die Kante.
+- **Zuletzt:** Die Felder (Feldart, Grundstück, Nutzung) werden aus den Vielecken gerastert, je Feldmitte. Die Spiellogik liest sie wie heute.
+
+## Prüfungen (vorher geschrieben, `pruef_geo.py`, je mit Gegenprobe)
+| Nr. | Was | Grenze |
+|---|---|---|
+| P1 | Stadtfläche = Straßenraum ∪ Wasser ∪ Bahn ∪ Blöcke, je Ebene; an Brücken gilt der Straßenraum | Lücke und Überlappung je ≤ 0,01 m² |
+| P2 | Jeder Block = Summe seiner Grundstücke | ≤ 0,01 m². Bei `split` von selbst erfüllt; zählt nur als Wächter gegen Programmfehler |
+| P3 | Jedes Grundstück liegt an einer Front | Front ≥ min der Nutzung; sonst Hof mit Gang (6 m) |
+| P4 | Seitengrenzen zur eigenen Front | 90° ± 10°; Ausnahme nur an spitzen Blockecken |
+| P5 | Breite und Tiefe je Nutzung | Breite in min–max (SB6); Tiefe ≤ 35 m, wo beschlossen; keine Keile außer an spitzen Blockecken. Die Streifen-Grenze (≥ 60 m und ≥ 5 : 1) gilt erst, wenn Frage 4 beschlossen ist |
+| P6 | Linien = gemeinsame Kanten (SB12) | 0 lose Enden; bei `split` von selbst erfüllt, nur Wächter |
+| **P10** | **Was man auf den Bildern sieht** | Kanten kürzer als 2 m: 0. Versatz zweier Linienenden 0,2–3 m: 0. Kleinster Innenwinkel je Grundstück ≥ 30° (außer an spitzen Blockecken). Zickzack der Rückgrenze: kein Sprung unter 2 m. **Gegenprobe:** die vier Bildstellen von 18:05 im heutigen Stand müssen anschlagen |
+| P7 | Formmaße der Grundstücke (Rechteckigkeit, Länge zu Breite, Abweichung zur Front) gegen Vorbildwerte | vor dem Bau 20–30 Grundstücke im Karolinenviertel vermessen (Grundkarte 1 : 5000); Grenze aus der Streuung |
+| P8 | Boden: Flächenfarbe außerhalb der Vielecke und andere Farbe darin, **in der ganzen Stadt** (0,25 m), nicht nur an fünf Stellen | S1, S2 = 0 |
+| P9 | Spiellogik | Feldart an jeder Feldmitte = Vieleck an dieser Stelle. Gehwegfelder an 2,5-m-Gehwegen dürfen nicht wegfallen (Gehweg-Erreichbarkeit wie heute). Ladetest, Sturzkarte. Änderung der Feldarten gegen heute: Grenze vorab festlegen und begründen |
+| P11 | Zuordnung neu gegen alt | Jeder alte Block hat genau einen neuen mit der größten Überlappung und umgekehrt; was nicht 1 : 1 passt, steht in einer Liste |
+
+Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas gebaut wird.
+
+## Probe (je Lieferung 1–3, mit Vorbild daneben)
+1. Ostvorstadt, Blockecken (dein Bild 3, um 1716/1359)
+2. Altstadt, Teilungsbefund 1 (dein Bild 1, um 1326/1515)
+3. Altstadt mit gebogenen Gassen (dein Bild 4, um 888/1677)
+4. Bahnhofsviertel, schräge Straße (dein Bild 2, um 1086/1134)
+5. Wendekreis Nordvorstadt (1850/683)
+6. Rathaus und Markt (1160/1650)
+
+## Lieferungen
+- **L0:** Prüfungen schreiben, Ausgangswerte messen, Vorbildwerte für P7 vermessen. Pakete: momepy und geopandas installieren.
+- **Vor L1:** die Grün-Regeln aus `netz.py` und `gen.py` sowie die Reihenfolge der Viertel auf Vielecke umstellen, mit gleichen Ergebnissen wie heute (P11).
+- **L1:** Straßenraum, Blöcke und Nutzung. Bild der ganzen Stadt und der sechs Stellen; zweiter Prüfer, Okay.
+- **Vor L2:** Antworten auf die Fragen 1 und 4.
+- **L2:** Teilung. Erst die sechs Stellen, zweiter Prüfer, Okay, dann die Stadt.
+- **L3:** Boden und Felder, neue Hauptspieldatei. Sprungpunkte „Test: Geometrie – …“; zweiter Prüfer, Okay.
+- **Rückweg:** Bis L3 abgenommen ist, bleibt der heutige Weg und Stand A gesichert (`art/karte3/staende/karte-stand-a.json`).
+
+## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
+1. **Das Band aus den Linien ist das Band von heute.**
+   - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.
+   - Das größte Stück liegt am Kreisverkehr (251 m²), weil er in der Nachrechnung fehlte.
+   - **Ergebnis:** trägt.
+2. **Blöcke:**
+   - Meine Rechnung: 348 Stücke über 50 m², davon 287 überwiegend Bauland. Die Nachrechnung des Prüfers (ohne Bogen, mit Damm) ergibt 339 Stücke, davon 285 überwiegend Bauland. Heute sind es 288 Blöcke, aber als Feldgruppen je Viertel und ohne die rund 7 Sonderblöcke.
+   - **Ergebnis:** Die Zahlen sind nicht vergleichbar; die Gleichheit war Zufall. Nötig ist die Zuordnung über die Überlappung (P11).
+3. **Grün:**
+   - Meine Rechnung: 3 Mischblöcke, jeder über 10 % Bauland und über 10 % Grün.
+   - Der Prüfer zählt anders (wer überwiegt): 2 Baulandstücke mit über 10 % Grün und 2 Grünstücke mit viel Bauland.
+   - Grün entsteht heute auf Feldern in `netz.py` und `gen.py`, nicht in `flaechen.plan`. **Ergebnis:** Diese Regeln müssen umgezogen werden (Teil 2). An den Grenzwerten können einzelne Flächen kippen.
+4. **Netz:**
+   - 32 Straßenenden liegen weder auf einer Straße noch an einem Wendekreis: 5 Hauptstraßen und 1 Schnellstraße am Kartenrand, 8 Sammelstraßen, 13 Wege, 5 Fußgängerzonen.
+   - **Nicht einzeln geprüft.** Lose Enden in der Stadt würden Blöcke offen lassen; das zeigt P1.
+5. **Pakete:** shapely 2.2 ist installiert. momepy und geopandas sind installierbar (geprüft mit `pip index`, noch nicht installiert).
+6. **Höhe:** Sie bleibt das Feldraster.
+   - Die Formen liegen auf Ausgleichsebenen, 0,4–2,4 cm über dem Gelände (gemessen in der Probe Formen, H1).
+   - **Risiko:** Bruchkanten, Stützmauern und Böschungen bleiben auf Feldkanten. Dort bleibt eine Treppe gegen die genaue Blockkante.
+7. **Kai:**
+   - Die Speichergrundstücke reichen heute bis an die Kaimauer (Nutzung 38, x 900/1200/1450, y 1996–2045). Für Hafenbahn und Kaistreifen ist dort kein Platz.
+   - Das hängt am offenen Bauzettel `bauzettel-kai-ecken.md`.
+
+## Quellen
+- `stadtbau-regeln.md` Fassung 9 (SB1–SB15, Hamburger Auswertung, Vorschlag L-Blöcke), gelesen 16.11., 18:12.
+- `bauzettel-boden-formen.md` mit den Befunden des zweiten Prüfers, 16.11., 17:50.
+- `bauzettel-teilung-fassung4.md` und die Entscheidungen vom 15.11. (22:17, 22:51, Stand A), laut Übergabe Fassung 21; nicht neu gelesen.
+- Vanegas u. a., *Procedural Generation of Parcels in Urban Modeling*, Eurographics 2012 ([PDF](https://www.cs.purdue.edu/cgvlab/papers/aliaga/eg2012.pdf)): geprüft und **nicht** übernommen (Teil 3).
+- Code: `gen.py` Z. 72, 88, 102–108, 141; `netz.py` Z. 245, 432, 460, 597; `flaechen.py` Z. 53–54, 104–115. Nachgewiesen vom zweiten Prüfer am 16.11. bis 18:27.
+- Code am Stand von Commit 370aaa0: `welt3.py` Zeilen 50–90 (Band aus den Linien, weiches Maximum), `geometrie.py` (`umriss`, `teile_block4`, `aufraeumen4`), `flaechen.py` (`plan`), gelesen 16.11., 18:12–18:20.
+
+## Grenzen und Risiken
+- **Die Teilung bleibt Gestaltungsarbeit.** Der Neubau beseitigt die Fehlerart „Raster hin und zurück“. Ob Ecken, Kopfzonen und gebogene Gassen gut aussehen, zeigt erst die Probe.
+- **Dauer:** vier Lieferungen, jede mit Probe und Prüfer. Das ist keine Sache von einer Stunde.
+- **Spiellogik:** Die Felder ändern sich dort, wo heute Rasterfehler liegen. Passanten und Wege lesen die neuen Felder. Die Änderung wird gemessen (P9).
+- **Häuser** (Lieferung B) kommen erst danach, dann auf den Grundstücks-Vielecken.
+- **Flüssiges Laufen** ist hier nicht prüfbar (ohne Grafikkarte etwa 2 Bilder je Sekunde).
+
+## Fragen an dich
+1. **Rückgrenze:** SB5 sagt „gerade in der Blockmitte“, die Hamburger Grundkarte zeigt, dass sie um einige Meter springt (33–35 m gegen 22–25 m). Vorschlag: springen lassen, wie in Fassung 4 (jede Reihe parallel zu ihrer Front, höchstens 35 m tief).
+2. **Bordsteinbogen:** Blockecken und Eckgrundstücke bleiben eckig, rund ist nur der Bordstein. Okay? Ein Maß aus einer Quelle für den Bogen habe ich noch nicht, heute sind es etwa 0,9 m auf der Diagonale.
+3. **Mischblöcke** (um 1967/954, 1476/1096, 1802/712): Soll der Grünteil ein eigener Grünblock mit gerader Grenze werden, oder bekommt jeder Block nur eine Nutzung?
+4. **L-Blöcke:** Der Vorschlag vom 15.11., 20:28 (jede Straßenseite eigene Grundstücke, Rest ein Hof-Grundstück, keine langen Streifen) ist noch nicht beschlossen. Soll er gelten?
+5. **Probestellen:** Passen die sechs?
+
+## Zweiter Prüfer (16.11., fertig 18:27 nach rund 6 Minuten, vor dem Okay)
+Ergebnis von Fassung 1: **so nicht baureif.** Alle Befunde sind in Fassung 2 eingearbeitet:
+1. Rückgrenze „gerade in der Mitte“ widersprach Hamburg und Fassung 4 → Fassung 4, dazu Frage 1.
+2. Vanegas trägt die Regel nicht, er teilt über das Gerippe (wie F45) → gestrichen.
+3. Ein Bogen von 3,6 m am Rand des Straßenraums hätte alle Blockecken gerundet → eckig, Bogen nur an der Fahrbahn, Frage 2.
+4. Sonderfläche „ein Block für sich“ widersprach den Daten (Rathaus hat Nachbarn) → Rechteck ausschneiden.
+5. Bahn als Band hätte vier Blöcke zerschnitten → nur Damm und Böschung abziehen.
+6. Die Verlängerung der Fußgängerzonen um 2 m war ein Feld-Ausgleich → gestrichen.
+7. Fronten ohne Schnellstraße, Wasser und Bahn → wie heute.
+8. P1 war unerfüllbar (Brücken) → Vorrang des Straßenraums.
+9. P5 hing an einer nicht beschlossenen Regel → an Frage 4 gebunden.
+10. Weitere Punkte:
+    - Die Grün-Regeln und die Überlappung der Viertel fehlten → Teil 2, vor L1.
+    - P2 und P6 sind beim Teilen mit `split` immer erfüllt → nur noch Wächter.
+    - Es fehlte eine Prüfung für das, was man auf den Bildern sieht → neue Prüfung P10.
+    - P8 maß nur an fünf Stellen → ganze Stadt.
+    - P9 hatte keine Grenze → mit Grenze, Gehweg-Erreichbarkeit.
+    - Neue und alte Blöcke waren nicht zugeordnet → P11.
+11. Die Erklärung der Bilder war zu einfach: Nur Bild 2 kommt sicher aus dem Raster. Bild 1, 3 und 4 kommen teils aus den Regeln → steht jetzt in Teil 3.

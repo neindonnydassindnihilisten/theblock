@@ -14728,6 +14728,116 @@
    },
    "antwort": "Ja zum Neubau als Geometrie, aber nicht „kurz“ und ohne Garantie für den ersten Versuch: Die Fehlerart Raster hin und zurück verschwindet ganz, die Regeln der Teilung bleiben Gestaltungsarbeit mit Probe. Werkzeuge: shapely (da), networkx (da), momepy/geopandas (Formmaße), Vanegas 2012 als Vorbild für die Teilung. Bauzettel „Karte 3 als Geometrie“ nach Okay.",
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-16-1811",
+   "zeit": "2026-11-16 18:11",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "neue_regel": true,
+   "wortlaut": "Einverstnaden",
+   "okay": {
+    "wortlaut": "Einverstnaden",
+    "zeit": "18:11"
+   },
+   "fuer": "Angebot 18:09, Punkt 1: Bauzettel „Karte 3 als Geometrie“ (Quellen, Annahmen, Prüfungen vorab, was bleibt und was neu kommt, Probe an 4–6 Blöcken). Punkt 2 (Probeblöcke) unbeantwortet – Vorschlag gilt: Stellen aus den Bildern 18:05, Wendekreis, Rathaus.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel „Karte 3 als Geometrie“ mit Quellen, Annahmen (an den Daten geprüft), Prüfungen vorab, was bleibt / was neu, Lieferungen, Risiken – zum Okay, nicht bauen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Prüfungen",
+        "Fassung 2"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 2,
+     "text": "Probe an 4–6 Blöcken benennen (Stellen aus den Bildern 18:05, Wendekreis, Rathaus)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "## Probe",
+        "1326/1515"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer vor dem Okay",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte3-geometrie.md",
+       "enthaelt": [
+        "## Zweiter Prüfer (16.11."
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur **eigenen** Front (N3); Eckgrundstücke liegen an zwei Straßen; schiefe Blöcke ergeben Trapeze. Keine Diagonalen, keine Sterne.",
+     "regel": "SB5: Rückgrenze gerade in der Mitte nur zwischen Front und Gegenseite; Querseiten bekommen keine eigene Reihe (die Gehrungslinien der Zwischenfassung waren Diagonalen und sind wieder weg).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen je Block; jedes Grundstück liegt an einer Straße (neue Messung „ohne Straße“ in der Probe).",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Endgrundstücke einer Reihe reichen bis zur Querseite (Eckgrundstück); Schnitte nur innerhalb der eigenen Straßenseite.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Gründerzeit-Wohnviertel der Hafen- und Werkarbeiter; die besseren Häuser am Wasser.",
+     "regel": "Hafenvorstadt bleibt Blockrand-Altbau: Breiten und Kopfzone aus den bestehenden Nutzungswerten, keine neuen Maße.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Diese Probe ist noch kein Bau; der zweite Prüfer kommt erst, wenn der Projektinhaber den Weg wählt.",
+     "zeit": "15.11. zwischen 20:52 und 20:54 (gelesen für Auftrag 2041, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Nur Bauzettel, nichts gebaut: Daten: lage.json (Vektoren), karte.json strassen (357 Mittellinien mit w/sw), wendekreise, sonderflaechen, plaetze; Felder T nur zum Vergleich.",
+    "f2": "Nur Bauzettel, nichts gebaut: Annahmen gemessen: Band aus Linien vs. gezeichnet 2 090 m² Abweichung; Blöcke 348/287 (Prüfer 339/285, Vergleich nur über Zuordnung P11); Grün blockweise bis auf Mischblöcke; 32 lose Straßenenden (nicht einzeln geprüft).",
+    "f3": "Nur Bauzettel, nichts gebaut: Ursache: Raster hin und zurück in allen Generator-Modulen; Teilungsfehler teils aus den Regeln selbst (Prüfer) – Fragen 1 und 4.",
+    "f4": "Nur Bauzettel, nichts gebaut: Prüfungen P1–P11 vor dem Bau, Ausgangswerte in L0, Gegenprobe P10 an den vier Bildstellen.",
+    "f5": "Nur Bauzettel, nichts gebaut: Probe an sechs Stellen (vier Bildstellen, Wendekreis, Rathaus) mit Vorbild Hamburg daneben.",
+    "f6": "Nur Bauzettel, nichts gebaut: Kleinster Schritt: L0 (nur Prüfungen und Messungen); Stand A bleibt bis L3 abgenommen."
+   },
+   "probe": {
+    "bild": "docs/plan/bauzettel-karte3-geometrie.md",
+    "stellen": [
+     "Ostvorstadt Blockecken (1716/1359)",
+     "Altstadt Teilungsbefund 1 (1326/1515)",
+     "Altstadt gebogene Gassen (888/1677)",
+     "Bahnhofsviertel schräge Straße (1086/1134)",
+     "Wendekreis Nordvorstadt (1850/683)",
+     "Rathaus und Markt (1160/1650)"
+    ]
+   },
+   "pruefer_vorab": "Zweiter Prüfer (fertig 18:27): Fassung 1 nicht baureif – Rückgrenze „gerade Mitte“ widerspricht Hamburg/Fassung 4; Vanegas = Gerippe wie F45; Bogen 3,6 m hätte Blockecken gerundet; Sonderfläche „ein Block“ widerspricht Daten; Bahn als Band zerschneidet Blöcke; Fußgängerzone +2 m war Feld-Ausgleich; Fronten ohne Schnellstraße/Wasser/Bahn; P1 an Brücken unerfüllbar; P5 an nicht beschlossene Regel gebunden; Grün-Regeln und Viertel-Überlappung fehlten; P2/P6 immer erfüllt; P10 für sichtbare Fehler fehlte; P8 nur fünf Stellen; P9 ohne Grenze; Bilder 1, 3, 4 teils aus den Regeln. Alles in Fassung 2 eingearbeitet, offene Punkte als Fragen 1–5.",
+   "probe_okay": "„Einverstnaden“ (18:11) – Okay zum Bauzettel; Bau erst nach Okay zu Fassung 2",
+   "status": "erfüllt"
   }
  ]
 }
