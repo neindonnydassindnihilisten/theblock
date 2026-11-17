@@ -17324,6 +17324,125 @@
    "status": "erfüllt",
    "ursache": "Kreuzung Bild 2 bei (1146, 1830): dort enden vier Linien in einem Punkt (Hafentorstraße 7,5 m Fahrbahn, Nebenstraßen 3 und 38 je 4 m, Fußgängerzone). welt3.py Z. 83–90 (_flach): gerades Ende nur, wenn das Ende mitten auf einer anderen Straße liegt (> 3 m von deren Enden); hier enden alle im selben Punkt → rundes Ende. Z. 79–80/_band_glatt: die runde Kappe der Hafentorstraße (Radius 3,75 m) ragt 1,75 m über die 4-m-Fahrbahn der Querstraße hinaus = Beule. Ufer Ost (Bild 1): gleiche Ursache wie am Stadtteich (Maske aus 3-m-Feldern, welt3.py Z. 213–214).",
    "vorschlag": "_flach: Ende auch gerade, wenn am selben Punkt eine andere Straße gerade durchläuft (zwei andere Enden fast gegenüber); rund nur an echten Ecken. Vorher/nachher messen (Fahrbahn über die Querstraße hinaus, Ecken unverändert), Bild der Kreuzung, Okay."
+  },
+  {
+   "id": "2026-11-17-1136",
+   "zeit": "2026-11-17 11:37",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Kreuzungen ohne Beule; Teich und Ufer Ost glatt (Rand aus dem Vieleck, Gelände nicht unter dem Spiegel)",
+   "wortlaut": "Setzt die Korrektur den Gehweg dann auch richtig?   \n\nJa zu allem",
+   "okay": {
+    "wortlaut": "Setzt die Korrektur den Gehweg dann auch richtig?   \n\nJa zu allem",
+    "zeit": "11:36",
+    "auf": "Antwort 11:34: Kreuzungs-Regel (_flach: gerade, wo eine Straße durchläuft), Teich (Maske aus dem Vieleck + Gelände am Teich nicht unter Spiegel + 0,3 m), Ufer Ost mit derselben Regel; je vorher messen und Bild zeigen."
+   },
+   "fuer": "Messen vorher, bauen, messen nachher, Bilder, zweiter Prüfer, Probe zeigen; Spieldatei erst nach Okay zum Bild.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung Kreuzungen (Fahrbahn/Gehweg über die Querstraße), Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/probe-1136-vorher-nachher.png"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kreuzungs-Regel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Kreuzung, an der alle Linien im selben Punkt enden' tools/karte3/welt3.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Teich und Ufer Ost: Maske aus dem Vieleck, Gelände im Generator",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'def ufer_glatt' tools/karte3/geo_karte.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Messung, Bilder, zweiter Prüfer, Probe zeigen",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/pruefung-1136-zone.json"
+      }
+     ],
+     "fehlt": "Probe gezeigt; Spieldatei erst nach Okay zum Bild und Entscheidung zur unsichtbaren Wand."
+    },
+    {
+     "nr": 5,
+     "text": "Doku, Hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 35'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Wasser-Vieleck stand-l2.json (3 Teile, 68,5 ha), Spiegel je Feld (0 m und 2,5 m), Wassermaske im Bild boden.gruen (Blau), Gelände aus den Feldern; lage.json: Kai Stadthafen z 2045, Hafen West 1760.",
+    "f2": "Annahme „Gelände linear zum Vieleck wird bilinear genau wiedergegeben“ – an geraden Ufern bestätigt (Land im Vieleck 291→3 m²).",
+    "f3": "Ursache des welligen Rands: Gauß-Maske aus Feldern (welt3.py); tiefere Ursache: Lageplan-Ufer nicht auf dem 3-m-Raster des Generators.",
+    "f4": "pruef_wasser.py vor dem Bau, Ausgangswert 1 835 / 409 m², Gegenprobe schlägt an.",
+    "f5": "Bilder von oben vorher/nachher art/karte3/wasser/vorher-nachher.png; aus Sicht der Figur nicht gemacht (Gruben fand der Prüfer per Messung).",
+    "f6": "Code geändert, Spieldatei und Kartendaten erst nach Okay zum Bild."
+   },
+   "pruefer_vorab": "Zweiter Prüfer: baureif mit Befunden – Zahlen bestätigt; Befund 1 unsichtbare Wand/Waten bis 1,8 m (Laufen nach Feldern), 2 Kartenrand als Ufer (behoben), 5 drei Felder ohne Spiegel (behoben), 3/4/6/7 klein.",
+   "pruefer_nachher": "Nach Behebung: Zone Land im Vieleck 3,4 m², weitester Punkt 0,57 m; Ladetest ok, Sturzkarte 0. Befund 1 zur Entscheidung."
   }
  ]
 }

@@ -78,7 +78,8 @@ def _band_glatt(edges, W_, H_, k=1.2, flach=None):
             if fl0 and not zu and si_ == 0 and l2 > 1e-6: dd = np.where(tr < 0, 1e9, dd)
             if fl1 and not zu and si_ == nseg - 1 and l2 > 1e-6: dd = np.where(tr > 1, 1e9, dd)
             d = np.minimum(d, dd)
-        R[j0:j1, i0:i1] = smax(R[j0:j1, i0:i1], w / 2 - d); G[j0:j1, i0:i1] = smax(G[j0:j1, i0:i1], w / 2 + sw - d)
+        if w > 0: R[j0:j1, i0:i1] = smax(R[j0:j1, i0:i1], w / 2 - d)   # ohne Fahrbahn (Fußgängerzone) kein Beitrag zur Fahrbahnkante: im weichen Maximum hob sie die
+        G[j0:j1, i0:i1] = smax(G[j0:j1, i0:i1], w / 2 + sw - d)      # Kante der Querstraße um bis 0,7 m an (Meldung 17.11., 11:33, Auftrag 2026-11-17-1136)
     return R, G
 def _flach(e, eigen):
     """Gerades Ende nur, wo das Ende mitten auf einer anderen Straße liegt (Einmündung). Endet dort auch die andere Straße (Ecke, Fortsetzung), rund – sonst fehlt die Außenecke (Meldung 00:00, Bild 1)."""
@@ -87,7 +88,18 @@ def _flach(e, eigen):
         for a_, b_ in zip(o['p'], o['p'][1:]):
             dx, dy = b_[0] - a_[0], b_[1] - a_[1]; l2 = dx * dx + dy * dy or 1e-9; t = max(0, min(1, ((e[0] - a_[0]) * dx + (e[1] - a_[1]) * dy) / l2))
             if math.hypot(e[0] - a_[0] - t * dx, e[1] - a_[1] - t * dy) < 1.5 and min(math.dist(e, o['p'][0]), math.dist(e, o['p'][-1])) > 3: return True
-    return False
+    # Kreuzung, an der alle Linien im selben Punkt enden (Meldung 17.11., 11:33, Auftrag 2026-11-17-1136): gerade, wenn dort eine andere Fahrbahn gerade durchläuft
+    # (zwei andere Enden mit Fahrbahn fast gegenüber) und die eigene Straße nicht selbst Teil einer durchlaufenden Fahrbahn ist; Straßen ohne Fahrbahn zählen nicht.
+    if eigen.get('w', 0) <= 0: return False
+    def _r(o, q):
+        p_ = o['p'] if math.dist(o['p'][-1], q) < 1.5 else o['p'][::-1]
+        b_ = next((v for v in reversed(p_[:-1]) if math.dist(v, p_[-1]) > 1), p_[0]); d_ = math.dist(b_, p_[-1]) or 1
+        return ((b_[0] - p_[-1][0]) / d_, (b_[1] - p_[-1][1]) / d_)
+    an = [o for o in K['strassen'] if o is not eigen and o.get('w', 0) > 0 and o['kl'] != 'weg' and min(math.dist(e, o['p'][0]), math.dist(e, o['p'][-1])) < 1.5]
+    if len(an) < 2: return False
+    r0 = _r(eigen, e); rs = [_r(o, e) for o in an]
+    if any(r0[0] * r[0] + r0[1] * r[1] < -.85 for r in rs): return False
+    return any(rs[i][0] * rs[j][0] + rs[i][1] * rs[j][1] < -.85 for i in range(len(rs)) for j in range(i + 1, len(rs)))
 _FL = [(_flach(x_['p'][0], x_), _flach(x_['p'][-1], x_)) for x_ in K['strassen']] + [(False, False)] * (len(_kanten) - len(K['strassen']))
 print('Straßenenden gerade (Einmündung): %d, rund: %d' % (sum(a + b for a, b in _FL), 2 * len(_FL) - sum(a + b for a, b in _FL)))
 _R, _G = _band_glatt(_kanten, W, H, flach=_FL)
@@ -161,7 +173,7 @@ _G0 = _G                                                  # Straßenband wie gez
 # Gehweg-Außenkante G = Abstand zum Straßenraum-Vieleck (eine Quelle); Plätze, Grundstücke und Grün als Formen genau aus ihren Vielecken.
 GEO_FL = None
 if os.environ.get('GEO') == '1' and K.get('geo'):
-    import geo_boden as _GB
+    import geo_boden as _GB, shapely
     _GD = json.load(open(K['geo']['stand']))
     _G = _GB.gehweg_abstand(_GB.vv(_GD['strassenraum']), W, M, WB.S)
     GEO_FL = _GB.formen(_GD, PFLASTER, WB.PARKPLATZ)
@@ -212,6 +224,12 @@ print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_trepp
 # An geraden Kaimauern liegt die Kante genau auf der Mauer; an schrägen Ufern wird sie glatt statt treppig. Nur Darstellung.
 _wm = ~np.isnan(SPIEGEL)                               # Wasser, wo die Karte einen Spiegel hat (auch unter Brücken, Feldart 9); der Streifen unter der Böschung zählt nicht – mit ihm wird das Ufer wieder treppig
 _wf = ndi.gaussian_filter(np.repeat(np.repeat(_wm, WB.S, 0), WB.S, 1).astype(float), _sig) - .5
+if GEO_FL is not None and K.get('ufer_glatt'):           # Teich und Ufer Ost (Auftrag 2026-11-17-1136): Rand aus dem Wasser-Vieleck; das Gelände trifft dort genau
+    _UZ = _GB.vv(K['ufer_glatt']['zone']); _UW = _GB.vv(_GD['wasser'])   # am Vieleck auf den Spiegel (geo_karte.ufer_glatt). Sonst bleibt die Maske aus den Feldern.
+    _wv = np.clip(_GB.gehweg_abstand(_UW, W, M, WB.S, grenze=1.0) * M * 60 / 254, -.5, .5)
+    _sx = (np.arange(W * WB.S) + .5) * M / WB.S; _zx, _xx = np.meshgrid(_sx, _sx, indexing='ij')
+    _iz = shapely.contains_xy(_UZ, _xx, _zx); _wf = np.where(_iz, _wv, _wf)
+    print('Wasser: Rand aus dem Vieleck in %.0f m² (Teich, Ufer Ost)' % (_iz.sum() * (M / WB.S) ** 2))
 _gb = io.BytesIO(); Image.fromarray(np.dstack([np.clip(np.round(128 + _gf * 254), 0, 255).astype(np.uint8), _bng.astype(np.uint8), np.clip(np.round(128 + _wf * 254), 0, 255).astype(np.uint8)])).save(_gb, 'PNG', optimize=True)
 BODEN = dict(**({'formcodes': _fcodes} if FORMEN else {}), src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER, nutzf=[[u['code']] + u['farbe'] for u in K.get('nutzungen', [])],
              gruen='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())

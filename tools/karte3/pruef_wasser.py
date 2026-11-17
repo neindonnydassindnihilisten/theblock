@@ -7,7 +7,7 @@
   abstand_max_m: weitester falscher Punkt vom Rand. Grenze (Bauzettel): 0 m² außerhalb von 0,1 m.
   gruben_m2 (Auftrag 2026-11-17-1115, zweiter Prüfer 0901): im Streifen kein Wasser zu sehen, obwohl das Gelände mehr als 0,2 m unter dem Spiegel des
   nächsten Wasserfelds liegt (trockene Grube am Ufer). wasser_auf_land_m2: Wasser zu sehen auf einem Feld, das kein Wasserfeld ist (dort läuft man).
-Aufruf: python3 tools/karte3/pruef_wasser.py [<spieldatei>] [--gegenprobe] [--json <aus>]
+Aufruf: python3 tools/karte3/pruef_wasser.py [<spieldatei>] [--gegenprobe] [--json <aus>] [--zone <karte.json>]   (--zone: nur in der Zone ufer_glatt dieser Kartendaten)
   --gegenprobe: das Vieleck um 1 m nach Osten verschoben – muss anschlagen."""
 import sys, os, json, base64, io
 import numpy as np, shapely
@@ -56,7 +56,9 @@ for k in D.get('haus', []) or []:                               # Körper (Mauer
     if p and len(p) > 2: aus.append(shapely.make_valid(Polygon(p)).buffer(.5))
 AUSG = shapely.union_all(aus) if aus else Polygon(); shapely.prepare(AUSG)
 
-rand = W.boundary; streifen = rand.buffer(BAND); kern = rand.buffer(TOL); shapely.prepare(streifen); shapely.prepare(kern)
+rand = W.boundary; streifen = rand.buffer(BAND)
+if '--zone' in a: streifen = streifen.intersection(GB.vv(json.load(open(a[a.index('--zone') + 1]))['ufer_glatt']['zone']))
+_ = 0; kern = rand.buffer(TOL); shapely.prepare(streifen); shapely.prepare(kern)
 x0, z0, x1, z1 = streifen.bounds
 erg = dict(gruben=0, wasser_auf_land=0, falsch_land=0, falsch_wasser=0, land_ohne_spiegel=0, land_maske=0, land_gelaende=0); stellen = []; dmax = 0.0
 KA = 96.0
@@ -74,6 +76,7 @@ for zz in np.arange(z0, z1, KA):
         erg['gruben'] += int((~sicht & (WE.hoehe(X, Z) < nachbarspiegel(X, Z) - .2)).sum())
         erg['wasser_auf_land'] += int((sicht & (WE.feldtyp(X, Z) != 4)).sum())
         fl = soll & ~sicht; fw = ~soll & sicht
+        erg['wasser_auf_land_im_vieleck'] = erg.get('wasser_auf_land_im_vieleck', 0) + int((sicht & soll & (WE.feldtyp(X, Z) != 4)).sum())
         erg['falsch_land'] += int(fl.sum()); erg['falsch_wasser'] += int(fw.sum())
         erg['land_ohne_spiegel'] += int((fl & (hy < -1e8)).sum()); erg['land_maske'] += int((fl & (hy > -1e8) & (maske(X, Z) < 128)).sum())   # nur zum Verstehen: warum fehlt Wasser
         erg['land_gelaende'] += int((fl & (hy > -1e8) & (maske(X, Z) >= 128)).sum())
@@ -83,7 +86,7 @@ for zz in np.arange(z0, z1, KA):
             if len(stellen) < 400:
                 for i_ in np.argsort(-d)[:8]: stellen.append([round(float(X[f][i_]), 1), round(float(Z[f][i_]), 1), 'land' if fl[f][i_] else 'wasser', round(float(d[i_]), 2)])
 m2 = {k: round(v * ST * ST, 1) for k, v in erg.items()}
-E = dict(datei=DATEI, gegenprobe=GEGEN, falsch_land_m2=m2['falsch_land'], falsch_wasser_m2=m2['falsch_wasser'], abstand_max_m=round(dmax, 2), gruben_m2=m2['gruben'], wasser_auf_land_m2=m2['wasser_auf_land'], gruende_land_m2=dict(ohne_spiegel=m2['land_ohne_spiegel'], maske=m2['land_maske'], gelaende=m2['land_gelaende']),
+E = dict(datei=DATEI, gegenprobe=GEGEN, falsch_land_m2=m2['falsch_land'], falsch_wasser_m2=m2['falsch_wasser'], abstand_max_m=round(dmax, 2), gruben_m2=m2['gruben'], wasser_auf_land_m2=m2['wasser_auf_land'], davon_im_vieleck_m2=m2.get('wasser_auf_land_im_vieleck', 0), gruende_land_m2=dict(ohne_spiegel=m2['land_ohne_spiegel'], maske=m2['land_maske'], gelaende=m2['land_gelaende']),
          stellen=sorted(stellen, key=lambda s: -s[3])[:40], spiegelflaechen=len(spf))
 print(json.dumps({k: v for k, v in E.items() if k != 'stellen'}, ensure_ascii=False)); print('weiteste Stellen:', E['stellen'][:10])
 if AUS: json.dump(E, open(AUS, 'w'), ensure_ascii=False, indent=1)

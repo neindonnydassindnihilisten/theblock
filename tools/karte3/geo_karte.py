@@ -108,6 +108,33 @@ TESTS = [  # (Name, x, y, Soll) – Sprungpunkte „Test: Teilung – …“ (CL
     ('Hafen West (Befund)', 300, 1900, 'Bekannt: Hafengrundstücke zu groß, viele Fronten – kommt mit Hafen/Gewerbe „realistisch“.'),
 ]
 
+UFER_NEIGUNG = .10     # m je m: Gelände am Böschungsufer (Teich, Ufer Ost) = Spiegel + 0,1 × Abstand zum Wasser-Vieleck (Auftrag 2026-11-17-1136, Antwort 11:36 „Ja zu allem“)
+UFER_BAND = 4.5        # m beiderseits des Ufers; darüber hinaus bleibt die Höhe des Generators (gen.py: Grund 1,5 m, Böschung auf 18 m)
+
+def ufer_glatt(L, D, T, aus):
+    """Böschungsufer (Stadtteich; Strom östlich x 1630 = Ufer Ost): Feldhöhe aus dem Abstand der Feldmitte zum Wasser-Vieleck. Eine lineare Höhe wird von der
+    Geländefläche des Motors (bilinear zwischen Feldmitten) genau wiedergegeben, so liegt die Uferlinie auf dem Vieleck statt auf den Feldern. Straßen, Mauern
+    (Bruchkanten) und der Teichgraben bleiben. Gibt die Zone für die Wassermaske (welt3.py) und die Zahl der geänderten Felder zurück."""
+    M = L['massstab_m']; Z = np.load(os.path.join(aus, 'hoehe.npy')); BR = np.load(os.path.join(aus, 'bruch.npy')); N = Z.shape[0]
+    Wn = {w['n']: w for w in L['wasser']}; zonen = []; n = 0
+    graben = Polygon(Wn['Teichgraben']['p']).buffer(9)
+    jj, ii = np.nonzero(np.ones((N, N), bool)); X = (ii + .5) * M; Y = (jj + .5) * M
+    for name, wo in (('Stadtteich', None), ('Strom', 1630)):
+        sp = Wn[name]['spiegel']; P = Polygon(Wn[name]['p']); rand = P.boundary
+        rand = rand.intersection(shapely.box(1, 1, N * M - 1, N * M - 1))       # der Kartenrand ist kein Ufer (zweiter Prüfer 1136, Befund 2)
+        if wo is not None: rand = rand.intersection(shapely.box(wo, 0, 1e5, 1e5))
+        band = rand.buffer(UFER_BAND + M).difference(graben); zonen.append(rand.buffer(UFER_BAND).difference(graben))
+        m = shapely.contains_xy(band, X, Y) & ~np.isin(T[jj, ii], (1, 2)) & (BR[jj, ii] == 0)
+        if not m.any(): continue
+        x, y, j, i = X[m], Y[m], jj[m], ii[m]
+        s = shapely.distance(P.boundary, shapely.points(x, y)) * np.where(shapely.contains_xy(P, x, y), -1, 1)
+        z = np.clip(sp + UFER_NEIGUNG * s, sp - 1.5, None)
+        z = np.where(s > 0, np.maximum(z, sp + .02), z)   # Land mindestens 2 cm über dem Spiegel: sonst rundet die Spieldatei auf den Spiegel und das Feld verliert den Randspiegel (Befund 5)
+        alt = Z[j, i]; neu = np.where(s > 0, np.minimum(alt, z), np.maximum(alt, z))   # Land höchstens so hoch, Wassergrund höchstens so tief wie die Neigung
+        n += int((np.abs(neu - alt) > .005).sum()); Z[j, i] = neu
+    np.save(os.path.join(aus, 'hoehe.npy'), Z.astype(np.float32))
+    return shapely.union_all(zonen), n
+
 def orte(K, D, T, M):
     neu = []
     gs = [(vv(x['p']), x) for x in D['grundstuecke'] if x['nutzung'] != 39]
@@ -130,5 +157,8 @@ if __name__ == '__main__':
     os.makedirs(aus, exist_ok=True)
     json.dump(K2, open(os.path.join(aus, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     for f in ('hoehe.npy', 'bruch.npy', 'spiegel.npy'): shutil.copy(os.path.join('art/karte3', f), os.path.join(aus, f))
+    uz, un = ufer_glatt(L, D, T, aus)
+    K2['ufer_glatt'] = dict(zone=[[[[round(x, 2), round(y, 2)] for x, y in r.coords] for r in [g.exterior, *g.interiors]] for g in getattr(uz, 'geoms', [uz])], felder=un)
+    json.dump(K2, open(os.path.join(aus, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     TA = BFo._rle(K['t'], K['w'])
     print(json.dumps(dict(aus=aus, grundstuecke=len(gl), linien=len(D['linien']), felder_geaendert=int((T != TA).sum()), **z)))

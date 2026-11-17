@@ -48,6 +48,15 @@ Stand 17.11.2026, 02:38 · Auftrag 2026-11-17-0225 (Antwort „4. Ja“: eigener
 - **Variante** (Schalter, Diff `art/karte3/wasser/probe-gelaende-1115.diff`): keine Maske, Rand auch für tiefe Felder. Gemessen: Gruben 1 037 → 9 m², aber **Wasser auf Land 87 → 1 637 m²** und außerhalb 409 → 1 766 m² (bis 3 m, Teich Ost). Nicht brauchbar, zurückgenommen.
 - **Ergebnis beider Proben:** Mit 3-m-Feldern liegt das Gelände-Ufer bis 3 m neben dem Vieleck; Maske genau → Gruben, Maske weg → Wasser auf Land. Lösbar nur im Gelände (Generator) – nicht ohne neuen Bauzettel.
 
+## Probe 3: Teich und Ufer Ost glatt, Kreuzung ohne Beule (Auftrag 2026-11-17-1136, „Ja zu allem“; bis 12:02)
+- **Gemeint war** (11:27): der wellige Rand am Stadtteich (Foto 013343), dazu Ufer Ost (Foto 11:31) und eine Beule an der Kreuzung (1146, 1830).
+- **Gelände** (`geo_karte.ufer_glatt`, L3-Schritt des Generators): an Böschungsufern (Stadtteich; Strom östlich x 1630, ohne Kartenrand, ohne 9 m um den Teichgraben) Feldhöhe = Spiegel + 0,1 × Abstand der Feldmitte zum Vieleck, Band ± 4,5 m; Land nur absenken (mindestens Spiegel + 2 cm), Grund nur anheben; Straßen und Mauern bleiben. 1 629 Felder. **Wassermaske** dort aus dem Vieleck (`welt3.py`), sonst wie bisher.
+- **Gemessen in der Zone** (`pruef_wasser.py --zone`), 06:49 → Probe: Land im Vieleck 291 → 3 m², Wasser außerhalb 306 → 0,1, Gruben 999 → 2, weitester Punkt 1,9 → 0,6 m. Wasser sichtbar auf Landfeldern 83 → 355 m², alles im Vieleck (flacher Uferstreifen).
+- **Kreuzung:** zwei Ursachen nachgewiesen und behoben: runde Kappe der Hafentorstraße an einem Knoten, an dem alle Linien enden (`_flach`), und die Fußgängerzone (ohne Fahrbahn) im weichen Maximum der Fahrbahnkante (`_band_glatt`). Gemessen: Fahrbahn weg nur an dieser Kreuzung (≈ 16 m²) und 1 Bildpunkt am Wendekreis Hafen West, nichts dazu; Gehweg unverändert.
+- Sturzkarte 0, Ladetest ok. Bilder `art/karte3/wasser/probe-1136-vorher-nachher.png`.
+- **Zweiter Prüfer: baureif mit Befunden.** Behoben: Kartenrand zählte als Ufer, drei Felder ohne Spiegel. **Offen, zur Entscheidung:** Laufen folgt weiter den 3-m-Feldern, der sichtbare Rand jetzt dem Vieleck – bis 1,8 m unsichtbare Wand bzw. Waten im flachen Wasser (Prüfer: 455 m² trocken aussehend, aber gesperrt; 413 m² Wasser, aber begehbar). Klein: Knick der Neigung an der Bandgrenze (bis 0,7 m auf 3 m), Stufe im Grund unter Wasser, Versatz am Zonenende am Teichgraben, Bordsteinkanten an 29 Stellen um bis 0,11 m.
+- **Code geändert, Spieldatei noch nicht** (wartet auf das Bild-Okay). Probe-Datei für den Projektinhaber.
+
 ## Grenzen und Risiken
 - Unter dem Wasser liegt heute das Gelände aus Feldern. Wo das Vieleck über ein Landfeld ragt, könnte man auf Wasser stehen. Das wird mit der Sturzkarte und P9 gemessen.
 - **Nicht geprüft:** wie hoch die Brücken in Karte 3 über dem Wasser liegen. In `karte.json` gibt es eine Brücke (Teichgrabenbrücke); Kaistraße und Wallring liegen am Wasser. Messen vor dem Plan für Boote.
