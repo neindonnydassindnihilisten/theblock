@@ -17235,6 +17235,29 @@
    },
    "pruefer_vorab": "Kein zweiter Prüfer: die eigene Messung schloss die Variante schon aus (Wasser auf Land 87→1 637 m²); nichts wird gezeigt oder übernommen.",
    "pruefer_nachher": "Kein zweiter Prüfer: die eigene Messung schloss die Variante schon aus (Wasser auf Land 87→1 637 m²); nichts wird gezeigt oder übernommen."
+  },
+  {
+   "id": "2026-11-17-1123",
+   "zeit": "2026-11-17 11:23",
+   "wortlaut": "dann müssen wir in der karte in der tiefsten schicht gebiete für wasser machen?",
+   "fuer": "Frage beantworten, nichts bauen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "am Lageplan und gen.py prüfen und beantworten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"_d.polygon\" tools/karte3/gen.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
