@@ -1,0 +1,75 @@
+diff --git a/tools/karte3/geo_karte.py b/tools/karte3/geo_karte.py
+index 91baaac..9131996 100644
+--- a/tools/karte3/geo_karte.py
++++ b/tools/karte3/geo_karte.py
+@@ -12,6 +12,7 @@ Feldart je Feldmitte (wie gen.py die Arten meint):
+   Feldmitte genau auf einer Grenze → Klasse mit dem größten Anteil am Feld; bei Gleichstand der Straßenraum (gen.py „≤“, SB15).
+ Nutzung und „grund“ je Feldmitte aus dem Grundstück, in dem sie liegt.
+ Aufruf: python3 tools/karte3/geo_karte.py [--aus art/karte3/l3]"""
++import shapely.ops
+ import os, sys, json, math, shutil
+ import numpy as np, shapely
+ from shapely.geometry import Polygon, LineString, Point
+@@ -108,6 +109,13 @@ TESTS = [  # (Name, x, y, Soll) – Sprungpunkte „Test: Teilung – …“ (CL
+     ('Hafen West (Befund)', 300, 1900, 'Bekannt: Hafengrundstücke zu groß, viele Fronten – kommt mit Hafen/Gewerbe „realistisch“.'),
+ ]
+ 
++WASSER_TESTS = [  # Sprungpunkte „Test: Wasser – …“ (CLAUDE.md 16), Auftrag 2026-11-17-0901, bauzettel-wasser-form.md Punkt 5
++    ('Stadtteich (Böschung)', 1552, 1700, 'Wasserrand glatt und genau auf dem Wasser-Vieleck (vorher wellig aus den Feldern).'),
++    ('Ufer Ost (Böschung)', 1900, 2030, 'Ufer als gerade Linie, keine Stufen mehr.'),
++    ('Kai Stadthafen (Befund)', 1000, 2038, 'Kaimauer gerade; bekannt: sie steht 1 m weiter im Wasser als im Lageplan (Feldgrenze 2046 statt 2045) – Frage an den Projektinhaber.'),
++    ('Teichgraben und Wehr', 1640, 1860, 'Graben mit Ufermauern, oben das Wehr am Teich; Rand auf dem Vieleck.'),
++]
++
+ def orte(K, D, T, M):
+     neu = []
+     gs = [(vv(x['p']), x) for x in D['grundstuecke'] if x['nutzung'] != 39]
+@@ -116,6 +124,11 @@ def orte(K, D, T, M):
+         r = P.representative_point(); j, i = int(r.y / M), int(r.x / M)
+         neu.append(dict(n='Test: Teilung – ' + n, x=round(r.x, 1), z=round(r.y, 1), blick=0.0, fest=1, neu=1, soll=soll + ' Boden aus den Vielecken (L3): Grundstücke, Plätze und Grün sind eigene Formen; der Gehweg reicht bis an die Grundstücksgrenze.',
+                         fehlt='Häuser (Lieferung B); offene Teilungsbefunde im Bauzettel'))
++    W = vv(D['wasser']); shapely.prepare(W)
++    for n, x, y, soll in WASSER_TESTS:                    # am Ufer auf Land: vom Punkt aus der nächste Ort mindestens 4 m vom Wasser, Feld kein Wasser
++        q = Point(x, y)
++        if W.buffer(4).contains(q): q = shapely.ops.nearest_points(W.buffer(4.5).exterior if W.buffer(4.5).geom_type == 'Polygon' else W.buffer(4.5).boundary, q)[0]
++        neu.insert(0, dict(n='Test: Wasser – ' + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=soll, fehlt='Boote, Liegeplätze (Hafen/Gewerbe), Wellen'))
+     alt = [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte']]
+     return alt[:1] + neu + alt[1:]
+ 
+diff --git a/tools/karte3/welt3.py b/tools/karte3/welt3.py
+index c4195a8..040e469 100644
+--- a/tools/karte3/welt3.py
++++ b/tools/karte3/welt3.py
+@@ -161,11 +161,22 @@ _G0 = _G                                                  # Straßenband wie gez
+ # Gehweg-Außenkante G = Abstand zum Straßenraum-Vieleck (eine Quelle); Plätze, Grundstücke und Grün als Formen genau aus ihren Vielecken.
+ GEO_FL = None
+ if os.environ.get('GEO') == '1' and K.get('geo'):
+-    import geo_boden as _GB
++    import geo_boden as _GB, shapely
+     _GD = json.load(open(K['geo']['stand']))
+     _G = _GB.gehweg_abstand(_GB.vv(_GD['strassenraum']), W, M, WB.S)
+     GEO_FL = _GB.formen(_GD, PFLASTER, WB.PARKPLATZ)
+     print('L3: Gehwegkante aus dem Straßenraum-Vieleck; %d Formen (Grün, Plätze, Grundstücke)' % len(GEO_FL))
++    # Wasser als eigene Fläche (Auftrag 2026-11-17-0901, bauzettel-wasser-form.md): die Spiegelfläche liegt auch über Feldern, die das Wasser-Vieleck berührt,
++    # aber keinen Spiegel haben (Prüfung pruef_wasser.py: 1 525 m² im Vieleck ohne Spiegel); Höhe = nächstes Feld mit Spiegel. Die Feldart bleibt (Spiellogik).
++    _WV = _GB.vv(_GD['wasser']); shapely.prepare(_WV)
++    _ii, _jj = np.meshgrid(np.arange(W), np.arange(H))
++    _fb = shapely.box(_ii.ravel() * M, _jj.ravel() * M, (_ii.ravel() + 1) * M, (_jj.ravel() + 1) * M)
++    _beruehrt = shapely.intersects(_WV, _fb).reshape(H, W)
++    _schon = ~np.isnan(SPIEGEL); _schon[_rand] = True
++    _, (_sj, _si) = ndi.distance_transform_edt(np.isnan(SPIEGEL), return_indices=True)
++    _neu = _beruehrt & ~_schon
++    for _j, _i in zip(*np.nonzero(_neu)): SPIEGEL_RUNS += [int(round(float(SPIEGEL[_sj[_j, _i], _si[_j, _i]]) * 10)), int(_j), int(_i), int(_i)]
++    print('Wasser: %d Felder mit Spiegel ergänzt (vom Vieleck berührt)' % int(_neu.sum()))
+ if os.environ.get('BODEN_NEU') == '1' and K.get('flaechen'):
+     import boden_fein as _BF
+     _FL, _, _flz = _BF.baue(K, T, A, _R, _G, PFLASTER, WB.PARKPLATZ)
+@@ -212,6 +223,8 @@ print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_trepp
+ # An geraden Kaimauern liegt die Kante genau auf der Mauer; an schrägen Ufern wird sie glatt statt treppig. Nur Darstellung.
+ _wm = ~np.isnan(SPIEGEL)                               # Wasser, wo die Karte einen Spiegel hat (auch unter Brücken, Feldart 9); der Streifen unter der Böschung zählt nicht – mit ihm wird das Ufer wieder treppig
+ _wf = ndi.gaussian_filter(np.repeat(np.repeat(_wm, WB.S, 0), WB.S, 1).astype(float), _sig) - .5
++if GEO_FL is not None:                                 # Wasser als eigene Fläche (Auftrag 2026-11-17-0901): Maske = Abstand zum Wasser-Vieleck, Kante genau auf dem Rand (128 bei 0 m)
++    _wf = np.clip(_GB.gehweg_abstand(_WV, W, M, WB.S, grenze=1.0) * M * 60 / 254, -.5, .5)
+ _gb = io.BytesIO(); Image.fromarray(np.dstack([np.clip(np.round(128 + _gf * 254), 0, 255).astype(np.uint8), _bng.astype(np.uint8), np.clip(np.round(128 + _wf * 254), 0, 255).astype(np.uint8)])).save(_gb, 'PNG', optimize=True)
+ BODEN = dict(**({'formcodes': _fcodes} if FORMEN else {}), src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER, nutzf=[[u['code']] + u['farbe'] for u in K.get('nutzungen', [])],
+              gruen='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
