@@ -1595,3 +1595,9 @@ Wortlaut: „machs nicht zu kompliziert, auf den bildern sieht alles viel besser
 - **Schwierige Blöcke wie L2:** Nur Blöcke mit Front-Teilung, deren Stücke alle „einfach“ sind (regelmäßig, Fronten parallel), bekommen den Neubau (`geo_teilung2.block_einfach`); alle anderen behalten ihre Grundstücke aus L2 (`staende/stand-l3/stand-l2.json`). „Wenige große Grundstücke“ (05:36) entfällt.
 - **Hof vor 35 m:** Reihen höchstens 35 m, dahinter ein Hof ab 12 m (ersetzt 30 m von 05:36); keine Flächenbedingung mehr für den Hof. Schräge Rückgrenzen: Hof wird ab 9 m erkannt (`HOF_SPANNE`).
 - „sieht viel besser aus“ = Okay zur Probe; Stadt und Spieldatei danach.
+
+## 17.11.2026, 13:51 – Karte reicht vorerst, weiter zum Gamedesign
+Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einige seltsame Hausgrundstücksplatzierungen. Aber das kann man doch jederzeit ändern oder? Ich würde sogar vorschlagen, ein Tool zu bauen, mit dem ich die Häuser selbst einmalen kann, solange wir keinen vollkommen funktionierenden Generator haben. Wir müssen unbedingt weiter gehen jetzt und das Gamedesign machen. Map ändern oder neue Map machen geht immer, Häuserblöcke ändern auch, oder?“
+- Die seltsamen Grundstücke (Bilder 13:45 Altstadt, Fächer; 13:50 Dreiecksblöcke am Park) bleiben vorerst.
+- Vorschlag Malwerkzeug für Grundstücke: als Idee aufgenommen, kein Okay zum Bau.
+- Antworten zum Schwimmen: siehe `bauzettel-wasser-laufen-schwimmen.md`.

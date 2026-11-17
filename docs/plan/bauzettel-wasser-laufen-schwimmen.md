@@ -14,6 +14,13 @@ Aus dem alten Spiel steht dort nur: „Schwimmen: 45 s gefahrlos“ und „im Wa
 4. **Tempo:** Waten langsamer als Gehen (Vorschlag 60 %), Schwimmen Vorschlag 1,2 m/s, kein Sprint.
 5. **Sachen:** Was passiert mit Telefon/Geld/Waffe beim Schwimmen (später)?
 
+**Antworten des Projektinhabers (17.11., 13:51):** „1. Untergehen 2. Ja 3. Nur Treppen und Leitern 4. Passt erstmal“
+- Nach 45 s geht die Figur unter (was danach kommt – Tod, Krankenhaus – hängt an Leben/Kampf, `bewegung.md` 10, offen).
+- Schwimmen überall, auch im Teichgraben.
+- Kaimauern nur an Treppen und Leitern. **Folge:** In Karte 3 gibt es noch keine (geprüft 17.11., 13:55: `orte`, `koerper` ohne Treppe/Leiter). Sie müssen gesetzt werden – wo und wie viele, ist eine eigene Frage vor dem Bau. Ohne sie kommt man aus dem Graben und den Hafenbecken nicht heraus.
+- Tempo wie vorgeschlagen, vorerst.
+- Noch kein Okay zum Bau; Reihenfolge gegenüber dem Gamedesign offen.
+
 ## Was gebaut wird (nach Okay)
 1. **Prüfung zuerst** (`tools/karte3/pruef_wasser.py` erweitert, Ausgangswert heute):
    - „Wand“: Stellen, an denen das Laufen sperrt, obwohl kein Wasser zu sehen ist (heute 455 m² laut Prüfer 1136) → Ziel 0.
