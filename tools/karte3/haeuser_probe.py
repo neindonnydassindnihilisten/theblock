@@ -4,12 +4,12 @@
 import json, os, sys, shutil, subprocess
 from shapely.geometry import Point, Polygon, MultiPolygon
 import shapely.ops
-SOLL = {'altstadt': 'Altstadt mit deinen Höfen (Block 224): Giebelhäuser an der Front, dahinter 3 m Hof; Eckhäuser an beiden Straßen; grüne Höfe ohne Haus.',
-        'markt': 'Altstadt am Markt: Eckhäuser, Platzhalter-Körper auf der Rathaus-Fläche.',
-        'gruender': 'Gründerzeit: Vorderhäuser 4–5 Geschosse, Seitenflügel nur auf Grundstücken ab 30 m Tiefe.',
+SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn): Giebelhäuser bis 11,5 m Front, breitere und Eckhäuser mit First längs; kein Resthof unter 5 m – flache Grundstücke ganz bebaut; jeder Block hat einen Zugang (Hof, Lücke oder Durchfahrt).',
+        'markt': 'Altstadt am Markt: Eckhäuser ganz bebaut mit Dach, Platzhalter-Körper auf der Rathaus-Fläche; Blockkopf ohne T-förmigen Resthof (Meldung 19:35).',
+        'gruender': 'Gründerzeit: Vorderhäuser 4–5 Geschosse; Seitenflügel ab 30 m Grundstückstiefe, 5 m vor der Rückgrenze; Durchfahrt in den Hof.',
         'hand249': 'Block 249 von Hand: Hof ohne Haus; Durchfahrt 3 × 3,6 m im Erdgeschoss, darüber geht das Haus weiter – hindurchgehen.',
-        'wohnhof': 'Wohnhof der 50er: Riegel am Blockrand, Lücken an den Ecken, je Riegel ein Grundstück (Probe an 2 Blöcken).',
-        'platte': 'Platte Ost an der Endstelle: Riegel 5–6 Geschosse am Rand, Hochhausgruppe 10–11 Geschosse und eines mit 18.'}
+        'wohnhof': 'Bahnhofsviertel als Blockrand wie Gründerzeit (Antwort 19:33): normale Grundstücke, geschlossene Häuser der 50er, 4–5 Geschosse, Durchfahrt in den Hof. Probe an 2 Blöcken.',
+        'platte': 'Platte Ost an der Endstelle: Höfe aus je drei Riegeln (U-Form, 5–6 Geschosse); im Hof an der Endstelle vier Hochhäuser mit 10–11 Geschossen und eines mit 18.'}
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
     a = sys.argv[1:]; H = json.load(open(a[0])); ord_ = a[1]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-karte3-probe-haeuser.html'

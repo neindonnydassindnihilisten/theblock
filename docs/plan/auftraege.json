@@ -18707,6 +18707,113 @@
    ],
    "status": "erfüllt",
    "ergebnis": "Festgehalten; Ursache Bild 2 nachgewiesen (Block 226); Plan für Probe 2 im Bauzettel. Nichts gebaut."
+  },
+  {
+   "id": "2026-11-17-1941",
+   "zeit": "2026-11-17 19:41",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Häuser-Probe 2: Prüfung erweitert, Bahnhofsviertel als Blockrand (Arbeitsstand), automatische Durchfahrt, kein Resthof unter 5 m, Platte nach Vorbild – nur Probe",
+   "wortlaut": "1. Okay | 2. weiter | 19:54: ich würde btw sehr gerne noch eine isometrische kameraansicht ins spiel einfügen. da gibts auch ein cooles artwork in unseren stil referenzen",
+   "okay": {
+    "wortlaut": "1. Okay",
+    "zeit": "19:41",
+    "auf": "Vorschlag 19:38: kein Resthof unter 5 m (Grundstück ganz bebaut); dazu „2. weiter“ = Probe 2 nach dem Plan im Bauzettel Häuser bauen."
+   },
+   "fuer": "Probe 2 an denselben sechs Stellen in eigener Datei; Stadt, stand-l2.json und Hauptspieldatei bleiben unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung erweitert (Zugang, Tiefe/Resthof, Dach, Flügel, Lücken) mit Gegenprobe, vor der Regel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-2/haeuser.json --gegenprobe | grep -c \"'H16': True\"",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe 2 gebaut, Bilder",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -n 2 art/karte3/probe-haeuser-2/ladetest.txt",
+       "erwartet": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Zweiter Prüfer (Probe 2): baureif mit Befunden' docs/plan/bauzettel-haeuser-b.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitenflügel höchstens halb so breit wie das Grundstück und mindestens 5 m vor der Rückgrenze; dahinter Hof",
+     "regel": "SB7: Haus an der Front 12–16 m, Eckhäuser der Altstadt traufständig, Seitenflügel-Maße, Hof mit Zugang; SB12 Wände auf den Linien",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt 3 × 3,6 m frei",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz ist ein Vorschlag; Altstadt braucht einen neuen Bausatz Giebelhaus, Entscheidung beim Projektinhaber",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Wände genau auf den Grundstückslinien (SB12), mit Kollision.",
+     "regel": "Lieferung B: Prüfung H1–H9 vor dem Bau, Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    }
+   },
+   "vorab": {
+    "f1": "stand-l2.json (3 288 Grundstücke mit Nutzung, Art, Vieleck; durchfahrten 38; Straßenraum), l3/hoehe.npy; gemessen im Bauzettel A1–A5.",
+    "f2": "Annahmen A1–A6 im Bauzettel; A6 (Durchfahrt: Körper über Kopfhöhe sperrt nicht) prüft die Probe im Spiel.",
+    "f3": "Neues System, keine Fehlerbehebung; Häuser entstehen im Generator aus den Grundstücken, die Welt liest nur (U2).",
+    "f4": "pruef_haeuser.py um H12–H16 erweitert, vor den Änderungen an haeuser.py; Ausgangswert = Probe 1 mit der neuen Prüfung gemessen.",
+    "f5": "Je Probestelle ein Bild von oben und eines aus Sicht der Figur (Ladetest der Probedatei); der Projektinhaber sieht sie vor der Stadt.",
+    "f6": "Kleinster Schritt: Probe in eigener Datei und eigenem Ordner; stand-l2.json, art/karte3/l3 und dist/der-block-karte3.html werden nicht angefasst."
+   },
+   "pruefer_vorab": "Urteil: baureif mit Befunden (Bericht 17.11., vor 19:55; nachgemessen). Behoben: Altstadt-Ecken leer (0 von 35), Lücken 2,7 %, Zugang in allen 13 Blockrand-Blöcken (5 automatische Durchfahrten), Seitenflügel 5,0 m vor der Rückgrenze, Hochhäuser gerade, Riesengiebel bis auf 4 Reste (bis 17,3 m). Offen: (1) Platte entspricht dem Vorbildbild nicht – 7 Riegel als lose L-Paare statt fast geschlossener Vierecke, Ecklücken 4,2 m, zwei Riegel 16 m Rücken an Rücken, freier Kreis Ø 91 m; (2) Hochhausgruppe 12–15 m dicht und 128–164 m von der Endstelle; (3) „ganz bebaut“: Blöcke 20 und 226 zu 100 % bebaut ohne Hof, 18 Reihenhäuser 16,6–19,7 m tief ohne Hof, 10 Eckhäuser nur 4,7–7,9 m tief; (4) Eckhäuser sehr groß (bis 672 m², 74,9 m Front), 25 von 50 mit Flachdach, im Bahnhofsviertel 7 von 8; Durchfahrt mittig in schmalen Häusern (Reststreifen 2,8 m); (5) Prüfung misst Platte, Hausgröße, nicht viereckige Ecken und Hand-Durchfahrten nicht; H10 und H6 ohne Gegenprobe; H13 nimmt ganz bebaute Grundstücke aus; H16 lässt Streifen an breiteren Höfen durch; H6 mischt die Viertel (Gründerzeit 3 von 28 leer). Hinweis: In Block 249 sind die Hand-Punkte Hoftore, keine Durchfahrt durch ein Haus.",
+   "probe": {
+    "bild": "art/karte3/probe-haeuser-2/probe-bilder.png",
+    "stellen": [
+     "altstadt",
+     "markt",
+     "gruender",
+     "hand249",
+     "wohnhof",
+     "platte"
+    ]
+   },
+   "ergebnis": "Probe 2 gebaut und gezeigt; zweiter Prüfer: baureif mit Befunden. Stadt, stand-l2.json und Hauptspieldatei unverändert."
   }
  ]
 }

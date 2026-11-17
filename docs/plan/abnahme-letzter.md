@@ -1,12 +1,14 @@
-# Abnahme-Bericht 2026-11-17-1933 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-1941 (17.11.2026)
 
-Auftrag im Wortlaut: „Bild 1: Riegelhäuser doch schlechte Idee, lass wie geplant normale Häuser blockweise aufbauen | Bild 2: Geschlossener Hausring ohne Zugang | 1. Ganz bebaut | 3. Wir haben realistische Referenzen dafür, orientiere dich daran | 4. siehe bilder | Antworten: Blockrand wie Gründerzeit (Recommended) | Automatische Durchfahrt (Recommended) | 19:35: Solche komischen Formen entstehen oft an solchen Stellen"
+Auftrag im Wortlaut: „1. Okay | 2. weiter | 19:54: ich würde btw sehr gerne noch eine isometrische kameraansicht ins spiel einfügen. da gibts auch ein cooles artwork in unseren stil referenzen"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Antworten festgehalten, Ursache Bild 2 nachgewiesen, Vorschlag mit Frage | ✔ erfüllt | 1 |
+| 1 | Prüfung erweitert (Zugang, Tiefe/Resthof, Dach, Flügel, Lücken) mit Gegenprobe, vor der Regel | ✔ erfüllt | 1 |
+| 2 | Probe 2 gebaut, Bilder | ✔ erfüllt | RC 0 |
+| 3 | Zweiter Prüfer | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,12 +21,12 @@ Auftrag im Wortlaut: „Bild 1: Riegelhäuser doch schlechte Idee, lass wie gepl
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-17-1933 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 19:41, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-17-1933 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1933 ohne neue Bauregel |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1941 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „1. Okay“ (19:41) für 4 gesperrte Dateien |

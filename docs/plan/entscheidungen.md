@@ -1653,3 +1653,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Altstadt-Ecken:** „1. Ganz bebaut“ – flache Eckgrundstücke werden ganz bebaut, ohne Hof.
 - **Platte:** „3. Wir haben realistische Referenzen dafür, orientiere dich daran“ – nach den Vorbildbildern (`art/vorbilder/archiv-1111/`, Plattenbausiedlung) und P1–P4, nicht nach eigener Regel.
 - **Bild 3 (19:35):** „Solche komischen Formen entstehen oft an solchen Stellen“ – T-förmiger Resthof am Blockkopf (Block 209, Grundstücke 2385–2388 bei 1204/1720). Nachgewiesen: Die vier Kopf- und Eckgrundstücke sind 16,4–16,9 m tief; `haeuser.py` baut 13 m Haus und lässt 3 m Hof (21–34 m² je Grundstück), an der Ecke läuft der Streifen um die Ecke. Vorschlag (zum Okay): Bleibt hinter dem Haus weniger als 5 m, wird das Grundstück ganz bebaut – an Ecken und Blockköpfen immer („1. Ganz bebaut“).
+
+## 17.11.2026, 19:41 – Probe 2 der Häuser (Auftrag 2026-11-17-1941)
+- „1. Okay“ – kein Resthof unter 5 m: Grundstück sonst ganz bebaut. „2. weiter“ – Probe 2 gebaut; zweiter Prüfer: baureif mit Befunden (Bauzettel Häuser).
+- **Wunsch 19:54:** „ich würde btw sehr gerne noch eine isometrische kameraansicht ins spiel einfügen. da gibts auch ein cooles artwork in unseren stil referenzen“ – vierte Sicht (isometrisch) neben oben, Schulter, Brust; nicht gebaut, eigener Bauzettel (Änderung am Motor). In `ideen.md` vermerkt.

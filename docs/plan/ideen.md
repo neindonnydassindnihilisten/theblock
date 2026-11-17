@@ -30,3 +30,5 @@ Notizen des Projektinhabers und aus den Gesprächen, **noch nicht eingeplant**. 
 
 ## Nachtrag 17.11.2026, 02:25 (Auftrag 2026-11-17-0225, „4. Ja und Ja“)
 - **Eigene Boote [W]:** „Vor allem soll man ja auch Boote haben können später bzw. Gebäude am Hafen kaufen“. Wunsch, **nicht beschlossen** – vor dem Plan gemeinsamer Durchgang (Regel 13.11., 11:55). Was die Karte dafür schon jetzt braucht: Wasser als genaue Fläche (Bauzettel `bauzettel-wasser-form.md`), Hafen-Grundstücke mit Kaikante und Liegeplatz (nächste Teilungsrunde Hafen/Gewerbe), Durchfahrtshöhe unter Brücken (in Karte 3 nicht geprüft; in Karte 2 lagen Kaistraßen und Kanalbrücke nur 1,4–2,1 m über dem Wasser). Kaufbar am Hafenrand bleiben Speicher, Hallen, Werkstätten; die Anlagen der Hafenleute nicht (Entscheidung 12.11.).
+
+- **Isometrische Kamera (Wunsch 17.11.2026, 19:54):** vierte Sicht neben oben, Schulter und Brust, nach dem Artwork in den Stil-Referenzen (`art/stil/final/`). Braucht einen Bauzettel für den Motor (Kamera ohne Fluchtpunkt, fester Winkel, was verdecken Häuser?).
