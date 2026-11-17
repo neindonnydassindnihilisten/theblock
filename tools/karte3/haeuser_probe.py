@@ -4,12 +4,12 @@
 import json, os, sys, shutil, subprocess
 from shapely.geometry import Point, Polygon, MultiPolygon
 import shapely.ops
-SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn), Probe 5: kein Haus tiefer als 16 m, jeder Block mit Hof; Durchgang 1,5 m an der Hausseite, alte Einfahrt von Hand 2,5 m; Eckhäuser: Dach-Vierecke direkt an der Frontlinie, flacher Zwickel nur zum Hof; Durchgang 1,5 × 2,4 m.',
-        'markt': 'Altstadt am Markt, Probe 5: Eckhäuser ab 200 m² in zwei Flügeln, kleine als ein Körper; Platzhalter auf der Rathaus-Fläche.',
-        'gruender': 'Gründerzeit, Probe 5: Vorderhäuser 4–5 Geschosse, höchstens 16 m tief; Seitenflügel ab 30 m Grundstückstiefe; Eckhäuser in zwei Flügeln.',
-        'hand249': 'Block 249 von Hand, Probe 5: die Punkte von Hand sind Hoftore (kein Haus davor); Hof ohne Haus.',
-        'wohnhof': 'Bahnhofsviertel als Blockrand, Probe 5: Einfahrt für Autos 3,5 × 3,6 m an der Hausseite (Quelle: Richtlinie Flächen für die Feuerwehr) – hindurchfahren bzw. -gehen.',
-        'platte': 'Platte Ost, Probe 5: zwei Höfe aus je vier Riegeln (5–6 Geschosse, Ecklücken 8 m), 24 m zwischen den Höfen; Hochhausgruppe zur Endstelle: drei vorn (das mit 18 Geschossen der Endstelle am nächsten), zwei dahinter, 22–25 m Abstand. Parkplätze als Taschen mit Zufahrt (zwischen Hochhäusern und Höfen, in der Gasse zwischen den Höfen), Spielplatz und Kiosk stehen nur im Planbild.'}
+SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn), Probe 6: kein Haus tiefer als 16 m, jeder Block mit Hof; Durchgang 1,5 m an der Hausseite, alte Einfahrt von Hand 2,5 m; Eckhäuser: Dach als Band entlang der Front, an der Ecke auf Gehrung geschnitten, flacher Anbau nur zum Hof; Durchgang 1,5 × 2,4 m.',
+        'markt': 'Altstadt am Markt, Probe 6: Eckhäuser ab 200 m² in zwei Flügeln, kleine als ein Körper; Platzhalter auf der Rathaus-Fläche.',
+        'gruender': 'Gründerzeit, Probe 6: Vorderhäuser 4–5 Geschosse, höchstens 16 m tief; Seitenflügel ab 30 m Grundstückstiefe; Eckhäuser in zwei Flügeln.',
+        'hand249': 'Block 249 von Hand, Probe 6: die Punkte von Hand sind Hoftore (kein Haus davor); Hof ohne Haus.',
+        'wohnhof': 'Bahnhofsviertel als Blockrand, Probe 6: Einfahrt für Autos 3,5 × 3,6 m an der Hausseite (Quelle: Richtlinie Flächen für die Feuerwehr) – hindurchfahren bzw. -gehen.',
+        'platte': 'Platte Ost, Probe 6: zwei Höfe aus je vier Riegeln (5–6 Geschosse, Ecklücken 8 m), 24 m zwischen den Höfen; Hochhausgruppe zur Endstelle: drei vorn (das mit 18 Geschossen der Endstelle am nächsten), zwei dahinter, 22–25 m Abstand. kurze Parktaschen mit je eigener Zufahrt, Spielplatz und Kiosk stehen nur im Planbild.'}
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
     a = sys.argv[1:]; H = json.load(open(a[0])); ord_ = a[1]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-karte3-probe-haeuser.html'
@@ -17,7 +17,10 @@ if __name__ == '__main__':
     K = json.load(open(os.path.join(ord_, 'karte.json'))); D = json.load(open('art/karte3/geo/stand-l2.json'))
     SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(-2.5)          # Sprungpunkt mitten auf dem Gehweg oder der Fahrbahn
     for k in H['koerper']:
-        K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1, **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn']} if k.get('f') else {})))
+        K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1,
+                                 **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn']} if k.get('f') and len(k['p']) == 4 else {})))
+        if k.get('f') and len(k['p']) != 4 and k.get('dachp'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
+            K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['dachp'], unten=round(k['oben'] - 0.05, 2), oben=k['oben'], stock=1, dach=k['dach'], k=0, f=k['f'], fr=k['fr'], fn=k['fn']))
     neu = []
     for n, x, y, r in H['stellen']:
         if n not in SOLL: continue

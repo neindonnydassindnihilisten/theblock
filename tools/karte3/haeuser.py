@@ -37,7 +37,9 @@ Regeln (Maße: bauzettel-haeuser-b.md, architektur.md Abschnitt 1):
     Einfahrt: lichte Höhe = Erdgeschoss-Höhe, höchstens 3,6 m (Bahnhofsviertel 3,3 m); alte Einfahrt der Altstadt 2,5 × 2,8 m; Durchgang 1,5 × 2,4 m;
       das Erdgeschoss daneben bleibt geschosshoch. Keine Laden-Arbeitsplätze (21:27), nur laden_moeglich.
     Platte: Hochhausgruppe drei vorn, zwei dahinter (22–25 m Abstand); Parkplätze als Taschen, 16 m breit (Fahrgasse und zwei Reihen), mit Zufahrt am Blockrand:
-      eine zwischen Hochhausgruppe und Höfen, eine in jeder Gasse zwischen zwei Höfen; Ziel mindestens 0,25 Plätze je Wohnung, der Rest parkt am Bordstein."""
+      eine zwischen Hochhausgruppe und Höfen, eine in jeder Gasse zwischen zwei Höfen; Ziel mindestens 0,25 Plätze je Wohnung, der Rest parkt am Bordstein.
+  Probe 6 (Auftrag 2026-11-17-2210, Bauzettel „Gehrungs-Streifen“, Okay „Los“): Eckdach = Band entlang der ganzen Front, an Ecken und Knicken auf Gehrung (gehrung);
+    eckdach (Probe 5) wird nicht mehr benutzt. Parktaschen höchstens 50 m, jede mit eigener Zufahrt; Reste neben dem Durchgang zugemauert."""
 import json, sys, os, math, zlib, numpy as np, shapely, shapely.ops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pruef_haeuser as PH
@@ -138,6 +140,10 @@ def baue(D, Z, L, stellen=None, M=3.0):
     def lauf(auto):
         K = []; DFK = []; FL.clear()
         def koerper(haus, g, teil, P, unten, oben, stock, **kw):
+            if kw.get('f'):                                               # der Motor baut das Satteldach nur auf genau vier Punkten (Prüfer Probe 6, Nr. 1)
+                P4 = vier_punkte(P)                                       # Wände bleiben genau; das Dach sitzt als Viereck (dachp) darauf – haeuser_probe.py macht daraus einen eigenen Körper
+                if P4 is not None: kw['dachp'] = ring(P4)
+                else: [kw.pop(x) for x in ('f', 'fr', 'fn')]; kw['dach'] = 'flach'
             K.append(dict(haus=haus, grund=g['id'], block=g['block'], nutzung=g['nutzung'], teil=teil, p=ring(P), unten=round(unten, 2), oben=round(oben, 2), stock=stock,
                           art=ART[g['nutzung']], dach=kw.pop('dach', DACH[g['nutzung']]), viertel=BL[g['block']].get('viertel'), bausatz=BAUSATZ[g['nutzung']], k=1, **kw))
         for g in GR:
@@ -217,12 +223,12 @@ def baue(D, Z, L, stellen=None, M=3.0):
                         s0 = best_[1]
                     kq = Polygon([pt(s0 - w / 2, -.5), pt(s0 + w / 2, -.5), pt(s0 + w / 2, tk), pt(s0 - w / 2, tk)]); kasten.append(kq); hd = EG[n]                                   # Erdgeschoss bleibt geschosshoch; die lichte Höhe steht in der Durchfahrt
                     DFK.append(dict(block=g['block'], haus=haus, z=round(z, 2), kasten=ring(kq), automatisch=au, nutzung=n, breite=w, hoehe=2.4 if w == 1.5 else 2.8 if w == 2.5 else min(DF_H, EG[n])))
-                for q in teile(V.difference(shapely.union_all(kasten))):
-                    if PH._breite(q.minimum_rotated_rectangle) >= 2.5: koerper(haus, g, 'eg', q.simplify(0.05), z, z + hd, 1, dach='flach', **info)   # schmale Reste bleiben offen
+                for q in [x for x in getattr(V.difference(shapely.union_all(kasten)), 'geoms', [V.difference(shapely.union_all(kasten))]) if x.geom_type == 'Polygon' and x.area > 0.5]:
+                    koerper(haus, g, 'eg', q.simplify(0.02), z, z + hd, 1, dach='flach', **info)                                # auch schmale Reste: zugemauert (Runde 6)
                 koerper(haus, g, 'og', V, z + hd, z + H, st, **info, **dach)
             else:
                 if eck and not (dach and PH._fronten(front) and len(PH._fronten(front)) < 2):     # Eckhaus (Runde 5): Dächer von der Frontlinie aus, Rest flacher Zwickel zum Hof
-                    ed = eckdach(V, front)
+                    ed = gehrung(V, front, T if voll else t)
                     if not any(t_ == 'vorder' for _, t_, _ in ed): ed = [(V, 'vorder', d)]        # Eckgrundstück fast ohne Front: ein Körper wie ein Reihenhaus
                     for nr_, (Qv, teil_, dd) in enumerate(ed, 1):
                         koerper(haus, g, teil_, Qv, z, z + H, st, **(dict(fluegel=nr_) if teil_ == 'vorder' else {}), **info, **(satteldach(Qv, laengs=dd, neigung=35 if n == 30 else 30) if teil_ == 'vorder' else {'dach': 'flach'}))
@@ -275,6 +281,102 @@ def baue(D, Z, L, stellen=None, M=3.0):
     felder(K, DFK, BP)
     return dict(stand='art/karte3/geo/stand-l2.json', bloecke=sorted(wahl), koerper=K, ersatz_grund=ERS, durchfahrten=DFK, auto_durchfahrten=sum(len(v) for v in auto.values()),
                 hof_gekuerzt=sorted(hofnot), flaechen=FL, block_info=BINFO)
+
+def vier_punkte(Q):
+    """Viereck mit genau vier Punkten innerhalb von Q (für das Satteldach im Motor): vereinfachen und so weit nach innen rücken, bis es in Q liegt. None, wenn es nicht geht."""
+    Qb = Q.buffer(0.02)
+    for tol in (0.02, 0.1, 0.3, 0.6):
+        S = Q.simplify(tol)
+        if len(S.exterior.coords) - 1 != 4: continue
+        for e in (0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6):
+            R = S.buffer(-e, join_style=2) if e else S
+            if R.geom_type == 'Polygon' and len(R.exterior.coords) - 1 == 4 and Qb.contains(R) and R.area > 0.8 * Q.area: return R
+    return None
+
+def _halb(p0, r, innen_pt, G_=20000):
+    """Halbebene: Seite der Geraden durch p0 mit Richtung r, auf der innen_pt liegt."""
+    n = (-r[1], r[0])
+    if (innen_pt[0] - p0[0]) * n[0] + (innen_pt[1] - p0[1]) * n[1] < 0: n = (-n[0], -n[1])
+    return Polygon([(p0[0] + r[0] * G_, p0[1] + r[1] * G_), (p0[0] - r[0] * G_, p0[1] - r[1] * G_), (p0[0] - r[0] * G_ + n[0] * G_, p0[1] - r[1] * G_ + n[1] * G_), (p0[0] + r[0] * G_ + n[0] * G_, p0[1] + r[1] * G_ + n[1] * G_)])
+
+def _viereck_innen(Q, V):
+    """Macht aus einem Fast-Viereck (kleine Fase, flacher Knick) ein Viereck im Haus: Ecken, die außerhalb liegen, rücken zur Mitte."""
+    S = Q.simplify(0.3)
+    if len(S.exterior.coords) - 1 == 4: return Q
+    for tol in (0.6, 1.0, 1.5):
+        S = Q.simplify(tol)
+        if len(S.exterior.coords) - 1 != 4: continue
+        Vb = V.buffer(0.01); c = S.centroid; pts = []
+        for x, y in S.exterior.coords[:-1]:
+            f = 0.0
+            while f < 0.3 and not Vb.contains(Point(x + (c.x - x) * f, y + (c.y - y) * f)): f += 0.01
+            pts.append((x + (c.x - x) * f, y + (c.y - y) * f))
+        R = Polygon(pts)
+        if R.is_valid and R.difference(V.buffer(0.02)).area < 0.04 and R.area > 0.9 * Q.area: return R
+    return Q
+
+def gehrung(V, front, tiefe_):
+    """Eckdach als Gehrungs-Streifen (Bauzettel 17.11., Okay „Los“ 22:10; Drei-Flicken-Grenze nach Probe 3–5): ein Band entlang der ganzen Front, überall gleich tief;
+    an jeder Ecke und jedem Knick auf der Winkelhalbierenden geschnitten. Jedes Frontstück ab 3 m ist ein Viereck (Trapez) mit First längs seiner Front; kürzere Stücke
+    gehen in den Nachbarn auf; Stücke über 26 m werden gleich geteilt. Reste liegen hinter dem Band (flacher Anbau zum Hof).
+    Gibt [(Körper, 'vorder' | 'zwickel', Firstrichtung)]."""
+    V = V.buffer(-0.004, join_style=2); aus = []; belegt = []; c = V.representative_point()
+    lin = shapely.ops.linemerge(front) if front.geom_type == 'MultiLineString' else front
+    for l in getattr(lin, 'geoms', [lin]):
+        if l.geom_type != 'LineString' or l.length < 3: continue
+        co = list(l.simplify(0.1).coords); seg = [(a, b) for a, b in zip(co, co[1:]) if math.dist(a, b) >= 3]
+        if not seg: seg = [(co[0], co[-1])]
+        stuecke = []                                                      # (a, b, Richtung, Normale nach innen)
+        for a, b in seg:
+            L_ = math.dist(a, b); d = ((b[0] - a[0]) / L_, (b[1] - a[1]) / L_); n = (-d[1], d[0]); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            if not V.buffer(0.05).contains(Point(m[0] + n[0] * 1.0, m[1] + n[1] * 1.0)): n = (-n[0], -n[1])
+            stuecke.append((a, b, d, n))
+        D_ = max(min(tiefe_, 13.0), 4.5); mehr = {}                       # Bandtiefe wie das Haus (Bauzettel)
+        istecke = lambda i, j: 0 <= j < len(stuecke) and abs(stuecke[i][2][0] * stuecke[j][2][0] + stuecke[i][2][1] * stuecke[j][2][1]) < 0.87
+        geaendert = True
+        while len(stuecke) > 1 and geaendert:                             # kurze Seitenfront am Ende der Kette: wird zur Giebelseite des Nachbarstücks, das dafür so tief wird wie sie lang ist
+            geaendert = False
+            for i, j in ((0, 1), (len(stuecke) - 1, len(stuecke) - 2)):
+                L_ = math.dist(stuecke[i][0], stuecke[i][1])
+                if istecke(i, j) and L_ < D_ + 3.0 and math.dist(stuecke[j][0], stuecke[j][1]) >= L_:
+                    mehr[stuecke[j][:2]] = min(16.0, max(D_, L_, mehr.get(stuecke[j][:2], 0))); stuecke.pop(i); geaendert = True; break
+        for i in range(1, len(stuecke) - 1):                              # Mittelstück mit zwei Ecken: die Gehrungen dürfen sich nicht treffen
+            if istecke(i, i - 1) and istecke(i, i + 1): D_ = min(D_, (math.dist(stuecke[i][0], stuecke[i][1]) - 3.0) / 2)
+        D_ = max(D_, 6.0); tiefe0 = D_
+        for i, (a, b, d, n) in enumerate(stuecke):
+            tiefe_ = mehr.get((a, b), tiefe0) if len(stuecke) == 1 or not (istecke(i, i - 1) or istecke(i, i + 1)) else tiefe0
+            L_ = math.dist(a, b); mi = ((a[0] + b[0]) / 2 + n[0] * 0.5, (a[1] + b[1]) / 2 + n[1] * 0.5)
+            band = Polygon([(a[0] - d[0] * 500 - n[0] * 0.5, a[1] - d[1] * 500 - n[1] * 0.5), (b[0] + d[0] * 500 - n[0] * 0.5, b[1] + d[1] * 500 - n[1] * 0.5),
+                            (b[0] + d[0] * 500 + n[0] * tiefe_, b[1] + d[1] * 500 + n[1] * tiefe_), (a[0] - d[0] * 500 + n[0] * tiefe_, a[1] - d[1] * 500 + n[1] * tiefe_)])
+            Q = V.intersection(band)
+            for j, ende in ((i - 1, a), (i + 1, b)):                      # Gehrung zum Nachbarstück: Winkelhalbierende durch den Schnittpunkt der beiden Frontgeraden
+                if not 0 <= j < len(stuecke): continue
+                a2, b2, d2, n2 = stuecke[j]; bis = (n[0] + n2[0], n[1] + n2[1]); lb = math.hypot(*bis)
+                if lb < 1e-6: continue
+                bis = (bis[0] / lb, bis[1] / lb); den = d[0] * d2[1] - d[1] * d2[0]
+                if abs(den) > 1e-6: u_ = ((a2[0] - a[0]) * d2[1] - (a2[1] - a[1]) * d2[0]) / den; p0 = (a[0] + d[0] * u_, a[1] + d[1] * u_)
+                else: p0 = ende
+                Q = Q.intersection(_halb(p0, bis, mi))
+            Q = next((q for q in teile(Q) if q.buffer(0.05).contains(Point(mi))), None)
+            if Q is None: continue
+            k = max(1, math.ceil(L_ / 26.0))                              # lange Fronten gleich teilen (rechtwinklig zur Front)
+            for t_ in range(k):
+                Qt = Q
+                if k > 1:
+                    if t_ > 0: p_ = (a[0] + (b[0] - a[0]) * t_ / k, a[1] + (b[1] - a[1]) * t_ / k); Qt = Qt.intersection(_halb(p_, n, (p_[0] + d[0], p_[1] + d[1])))
+                    if t_ < k - 1: p_ = (a[0] + (b[0] - a[0]) * (t_ + 1) / k, a[1] + (b[1] - a[1]) * (t_ + 1) / k); Qt = Qt.intersection(_halb(p_, n, (p_[0] - d[0], p_[1] - d[1])))
+                for q in teile(Qt):
+                    if any(q.intersection(x).area > 0.05 for x in belegt): q = q.difference(shapely.union_all(belegt).buffer(0.01)); q = max(teile(q), key=lambda x: x.area) if teile(q) else None
+                    if q is None or q.area < 8: continue
+                    q = _viereck_innen(q, V); aus.append((q, 'vorder', d)); belegt.append(q)
+    rest = V.difference(shapely.union_all(belegt).buffer(0.01)) if belegt else V
+    for q in getattr(rest, 'geoms', [rest]):
+        if q.geom_type != 'Polygon' or q.area < 1: continue
+        if q.interiors:
+            x0, y0, x1, y1 = q.bounds; xm = (x0 + x1) / 2
+            aus += [(t_, 'zwickel', None) for h_ in (box(x0 - 1, y0 - 1, xm, y1 + 1), box(xm, y0 - 1, x1 + 1, y1 + 1)) for t_ in teile(q.intersection(h_))]
+        else: aus.append((q, 'zwickel', None))
+    return aus
 
 def eckdach(V, front, tmax=16.0):
     """Eckhaus neu (Runde 5, nach zwei Prüfer-Runden): je gerades Frontstück ab 5 m ein Viereck, das an der Frontlinie anliegt (SB7: Haus an der Front).
@@ -333,7 +435,7 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
     W = math.dist(o, e1); Hh = math.dist(e1, e2); u = ((e1[0] - o[0]) / W, (e1[1] - o[1]) / W); v = ((e2[0] - e1[0]) / Hh, (e2[1] - e1[1]) / Hh)
     pt = lambda x, y: (o[0] + u[0] * x + v[0] * y, o[1] + u[1] * x + v[1] * y)
     rect = lambda xa, ya, xb, yb: Polygon([pt(xa, ya), pt(xb, ya), pt(xb, yb), pt(xa, yb)])
-    innen = P.buffer(-4); y_start = 0.0; gebaut = []
+    innen = P.buffer(-4); y_start = 0.0; gebaut = []; xg = (0, 0)
     if tuerme:                                                     # Zeile: 4 × 18 m und 1 × 24 m, 25 m Abstand, in der Mitte der Kante das Hohe
         y0 = 10.0; L1 = 18 + 24 + 18 + 2 * 25                        # Gruppe: vorn 18, 24, 18 m; dahinter zwei mit 18 m in den Lücken; 25 m Abstand
         xs = LineString([o, e1]).project(endstelle); x = min(max(xs - L1 / 2, 10.0), W - 10.0 - L1); y1 = y0 + 24 + 22
@@ -348,7 +450,7 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
             if not innen.contains(Q): continue
             cc = Q.centroid; t = Q.exterior.interpolate(Q.exterior.project(endstelle)); z = hoehe(cc.x, cc.y)
             koerper('T%d_%d' % (g['id'], k_), g, 'hochhaus', Q, z, z + st_ * 2.8, st_, tuer=[round(t.x, 2), round(t.y, 2)]); gebaut.append(Q)
-        xm = x + 55
+        xm = x + 55; xg = (x, x + L1)
         ki = rect(xm + 20, 1, xm + 24, 4); FL.append(dict(art='kiosk', block=g['block'], p=ring(ki))); gebaut.append(ki)
         y_start = y1 + 18 + 14                                     # Streifen der Gruppe, dahinter die Höfe
     nx = max(1, round(W / 105)); ny = max(1, round((Hh - y_start) / 105)); cw = W / nx; ch = (Hh - y_start) / ny
@@ -370,14 +472,21 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
                 koerper('L%d_%d' % (g['id'], nr), g, 'riegel', Q, z, z + st * 2.8, st, tuer=[round(t[0], 2), round(t[1], 2)], hof=hof)
                 gebaut.append(Q)
             sp = rect(x0 + cw_ / 2 - 12, y0 + ch_ / 2 - 10, x0 + cw_ / 2 + 12, y0 + ch_ / 2 + 10); FL.append(dict(art='spielplatz', block=g['block'], hof=hof, p=ring(sp)))
-    _parken(g, P, W, Hh, rect, pt, gebaut, FL, (y_start - 10) if tuerme else None, gassen, y_start)
+    _parken(g, P, W, Hh, rect, pt, gebaut, FL, (y_start - 10) if tuerme else None, gassen, y_start, xg)
 
-def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start):
+def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start, xg=(0, 0)):
     """Parkplätze als Taschen (Runde 5; Wunschbild 20:06: Parkplatz zwischen den Blöcken; kartenregeln P6): 16 m breit = Fahrgasse und zwei Reihen,
     Zufahrt am Blockrand an der Straße; 3 m von jeder Hauswand. y_band: Streifen zwischen Hochhausgruppe und Höfen; x_gassen: Mitten der Gassen zwischen den Höfen."""
     zu = shapely.union_all(gebaut).buffer(3.0) if gebaut else Polygon(); innen = P.buffer(-1.0); rand = P.boundary
-    kand = [(rect(3, y_band, W - 3, y_band + 16), pt(0, y_band + 8))] if y_band is not None else []
-    kand += [(rect(x - 8, y_start + (9 if y_band is not None else 3), x + 8, Hh - 3), pt(x, Hh)) for x in x_gassen]
+    kand = []                                                              # kurze Taschen (höchstens 50 m), jede mit eigener Zufahrt am Blockrand (Runde 6)
+    if y_band is not None:
+        kand += [(rect(1, y_band, 51, y_band + 16), pt(0, y_band + 8)), (rect(W - 51, y_band, W - 1, y_band + 16), pt(W, y_band + 8))]
+        kand += [(rect(xg[0] + 18 + 4.5, 1, xg[0] + 18 + 20.5, min(51, y_band - 28)), pt(xg[0] + 30, 0)), (rect(xg[1] - 18 - 20.5, 1, xg[1] - 18 - 4.5, min(51, y_band - 28)), pt(xg[1] - 30, 0))]   # zwischen den vorderen Hochhäusern
+        x = xg[0] - 3 - 16                                                 # neben der Hochhausgruppe, quer zur Straße
+        while x >= 12: kand.append((rect(x, 1, x + 16, min(51, y_band - 3)), pt(x + 8, 0))); x -= 22
+        x = xg[1] + 3
+        while x + 16 <= W - 12: kand.append((rect(x, 1, x + 16, min(51, y_band - 3)), pt(x + 8, 0))); x += 22
+    kand += [(rect(x - 8, Hh - 51, x + 8, Hh - 1), pt(x, Hh)) for x in x_gassen]
     for q, zf in kand:
         q = q.intersection(innen).difference(zu); q = max(teile(q), key=lambda t_: t_.area) if teile(q) else None
         if q is None or q.interiors: continue

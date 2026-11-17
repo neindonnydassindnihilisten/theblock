@@ -19378,6 +19378,161 @@
     ]
    },
    "ergebnis": "Probe 5 gebaut und gezeigt; zweiter Prüfer: nicht baureif (knapp)."
+  },
+  {
+   "id": "2026-11-17-2210",
+   "zeit": "2026-11-17 22:10",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Häuser-Probe 6: Eckdächer neu als Gehrungs-Streifen, kurze Parktaschen, Schlitze neben dem Durchgang zu – nur Probe",
+   "wortlaut": "Los",
+   "okay": {
+    "wortlaut": "Los",
+    "zeit": "22:10",
+    "auf": "Bauzettel „Eckdächer neu als Gehrungs-Streifen“ (bauzettel-haeuser-b.md, 22:0x) mit kurzen Parktaschen und zugemauerten Schlitzen."
+   },
+   "fuer": "Probe 6 an denselben Stellen; Stadt, stand-l2.json und Hauptspieldatei bleiben unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst (H20 flach an der Straße, Dachtiefe, Dachlänge; H17 Tasche und Tür; H21 Schlitz; H14 vier Punkte), Gegenproben schlagen an",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-6/haeuser.json --gegenprobe > /dev/null; echo $?",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Eckdächer als Gehrungs-Streifen: kein flacher Körper an der Straße, Dachstücke gleich tief",
+     "status": "teilweise",
+     "fehlt": "36 von 50 Eckhäusern ohne Befund; 14 mit Befund (große, gebogene oder Blockkopf-Grundstücke: Stücke werden kein Viereck und bleiben flach an der Straße).",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-6/haeuser.json | grep -c '^H20   49'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurze Parktaschen mit eigener Zufahrt; Schlitze neben dem Durchgang zu",
+     "status": "teilweise",
+     "fehlt": "Zwei Riegel-Türen 70–71 m von der nächsten Tasche (Ziel 60 m); bei G342 und G378 liegt der Durchgang nicht am Hausende.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-6/haeuser.json | grep -c '^H17    2\\|^H21    2'",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Dächer erscheinen im Spiel (Motor: nur auf vier Punkten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-6/haeuser.json | grep -c '^H14    0'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer; Befunde behoben oder vorgelegt",
+     "status": "teilweise",
+     "fehlt": "Urteil nicht baureif (knapp) zum Stand vor den Korrekturen; die Korrekturen danach hat der zweite Prüfer nicht gesehen.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Zweiter Prüfer (Probe 6)' docs/plan/bauzettel-haeuser-b.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Stadt, stand-l2.json und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short art/karte3/geo art/karte3/l3 dist/der-block-karte3.html | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
+     "regel": "SB8 Platte (mit Entscheidung 20:06: vier Riegel, fast geschlossen), SB7 Blockrand 12–16 m tief, Hof mit Zugang, Eckhäuser traufständig",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch | Figuren sind 1,8 m, Autos 1,9 m breit",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt-Höhe 3,6 m bleibt, Breite jetzt 3,5 m nach Quelle (Entscheidung 20:32)",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz (Vorschlag, „passt erstmal so“ 19:04)",
+     "zeit": "17.11., 18:00–18:30 selbst geschrieben, seitdem unverändert"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Runde 3: zuerst Prüfung (Platte: Riegel je Hof, Abstände, Hochhäuser zur Endstelle; Haustiefe höchstens 16 m; Hof je Block;",
+     "regel": "Plan Runde 3: Prüfung zuerst, dann Regel, Probe an denselben Stellen, zweiter Prüfer, Okay",
+     "zeit": "17.11., 20:45 Abschnitt Runde 3 erneut gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach Probe 3, Antwort in pruefer_vorab",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    }
+   },
+   "vorab": {
+    "f1": "Wie Probe 5; Ausgangswert art/karte3/probe-haeuser-5/haeuser.json.",
+    "f2": "Annahmen im Bauzettel-Abschnitt Runde 3 (Platte-Maße ohne Maßstab im Vorbild, Wohnungsgröße, Bewohner je Wohnung) – vor dem Bau an den Daten gemessen.",
+    "f3": "Neubau des Eckdachs nach der Drei-Flicken-Grenze (Probe 3, 4, 5): Ursache ist, dass der Motor ein Satteldach nur auf Vierecken baut.",
+    "f4": "pruef_haeuser.py zuerst: H20 kein flacher Körper an der Straße, gleiche Dachtiefe, Dachlänge, Giebelseite zählt nicht; H17 Tasche höchstens 50 m, Haustür höchstens 60 m; H21 kein offener Schlitz.",
+    "f5": "Planbild der Stellen von oben und Bilder aus der Probedatei (Ladetest), Sprungpunkte „Test: Häuser – …“.",
+    "f6": "Kleinster Schritt: Probe in art/karte3/probe-haeuser-6/."
+   },
+   "fehlt": "14 von 50 Eckhäusern mit Befund; zweiter Prüfer hat den letzten Stand nicht gesehen.",
+   "neue_regel": false,
+   "hinweis": "Nur Probe.",
+   "pruefer_vorab": "Urteil zum Stand vor den letzten Korrekturen: nicht baureif, knapp – „kleine Korrekturen an der Regel, kein Neubau“ (Bericht 17.11., 22:22; nachgemessen, nichts geändert). Behoben gegenüber Probe 5: kein Zwickel mehr an der Straße (0 von 32), keine Splitter vor dem Dach, Dachstücke je Haus gleich tief, Teilung über 26 m greift, 6 Taschen von 45–50 m mit je eigener Zufahrt, Schlitze zu. Fehler der Regel: (1) der Motor baut das Satteldach nur auf genau vier Punkten – 148 von 219 Dachkörpern der Probe (auch Reihenhäuser, schon in Probe 5: 130) hatten mehr Punkte und wären im Spiel flach; (2) Band bei 21 von 50 Eckhäusern flacher als nötig (bis 4,5 m), weil die Tiefe auf kürzestes Frontstück − 3 m gekürzt wurde; (3) Firsthöhe springt an der Gehrung bei 6 Häusern um 0,3–0,9 m (Formel des Motors); (4) winzige oder quer stehende Dachstücke (G369, G337, G2824, G1726, G900020); (5) flache Körper an der Straße bei G2564, G2567, G2571, G2816 (gebogene oder große Fronten). Grenze der Grundstücke: G343, G344 fast ohne Front; Altstadt-Eckgrundstücke 7,5–9,4 m tief; G2816 gebogene Front 74,9 m. Eigene Wahl ohne Quelle: Mindesttiefe, Teilung bei 26 m, Zwickel-Grenze 50 %, Tasche 16 × 50 m, Tür höchstens 60 m, 0,25 Plätze je Wohnung; die Gehrung selbst ist nicht belegt. Lücken der Prüfung: H20 lockerer als der Bauzettel (1,5 statt 0,5 m, ± 0,6 statt ± 0,5, 27,5 statt 27 m), prüfte flach an der Straße nur für Zwickel, zählte Ecken nach Vereinfachung; Gegenproben für Dachtiefe, Dachlänge, Tasche, Tür fehlen. Nach Messung des Prüfers 24 von 50 Eckhäusern ohne Befund. NACH dem Bericht geändert (nicht erneut vom zweiten Prüfer gesehen): Dach-Viereck dachp je Dachkörper (187 Dächer, H14 = 0; im Spielbild sichtbar), kurze Seitenfront am Kettenende wird Giebelseite, Mindesttiefe 6 m, H20 auf die Werte des Bauzettels gestellt und für flache Vorderkörper erweitert, Taschen zwischen den vorderen Hochhäusern (298 Plätze). Eigene Prüfung danach: 36 von 50 Eckhäusern ohne Befund, 14 mit Befund (G337, G369, G381, G1726, G1729, G1730, G2545, G2564, G2567, G2571, G2816, G2821, G2824, G900020).",
+   "probe": {
+    "bild": "art/karte3/probe-haeuser-6/plan.png",
+    "stellen": [
+     "altstadt",
+     "markt",
+     "gruender",
+     "hand249",
+     "wohnhof",
+     "platte"
+    ]
+   },
+   "ergebnis": "Probe 6 gebaut und gezeigt; Dächer erstmals im Spiel sichtbar; 36 von 50 Eckhäusern ohne Befund."
   }
  ]
 }

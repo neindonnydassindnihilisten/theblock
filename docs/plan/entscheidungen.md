@@ -1697,3 +1697,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Eigene Entscheidungen von Claude nach den Quellen (jederzeit änderbar):** Eckdach direkt an der Frontlinie; Parkplatz der Platte als Taschen mit Zufahrt, mindestens 0,25 Plätze je Wohnung, Rest am Bordstein; lichte Höhe der Einfahrt = Erdgeschoss-Höhe, höchstens 3,6 m; alte Einfahrt Altstadt 2,5 × 2,8 m; Durchgang 1,5 × 2,4 m.
 - Probe 5 gebaut; zweiter Prüfer 22:03: nicht baureif, allein weil 22 von 29 Zwickeln die Straße berühren. Dritte Runde an den Eckdächern → kein Flicken mehr: Bauzettel „Eckdächer als Gehrungs-Streifen“ am Ende von `bauzettel-haeuser-b.md`, zum Okay.
 - `stadtbau-regeln.md` Fassung 16 (Einfahrt 3,5 m, Höhe, Hof, Eckdach, Platte).
+
+## 17.11.2026, 22:10 – „Los“: Eckdächer als Gehrungs-Streifen (Auftrag 2026-11-17-2210)
+- Okay zum Bauzettel „Eckdächer neu als Gehrungs-Streifen“ (Band entlang der Front, Gehrung an der Ecke, Reste nur zum Hof; kurze Parktaschen; Schlitze zu).
+- Probe 6 gebaut. Fund: Der Motor baut ein Satteldach nur auf genau vier Punkten; bis Probe 5 wären die meisten Dächer im Spiel flach gewesen. Jetzt trägt jeder Dachkörper ein Dach-Viereck (`dachp`).
+- Eigene Entscheidung nach dem Hinweis des zweiten Prüfers: eine kurze Seitenfront am Ende wird Giebelseite, das Band behält seine Tiefe (mindestens 6 m).
+- Stand: 36 von 50 Eckhäusern ohne Befund; zweiter Prüfer 22:22 „nicht baureif, knapp – kleine Korrekturen, kein Neubau“ (zum Stand davor).
