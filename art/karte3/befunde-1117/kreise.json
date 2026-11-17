@@ -1,0 +1,3351 @@
+{
+ "011703": [
+  {
+   "mitte": [
+    1363,
+    1641
+   ],
+   "groesse": [
+    16,
+    10
+   ],
+   "grundstuecke": [
+    {
+     "id": 2685,
+     "block": 225,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.22,
+     "flaeche": 102,
+     "breite": 6.2,
+     "laenge": 20.6,
+     "ecken": 8,
+     "kurz": 2.3,
+     "winkel": 63,
+     "fuell": 0.8
+    },
+    {
+     "id": 2686,
+     "block": 225,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.21,
+     "flaeche": 209,
+     "breite": 8.3,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 8.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2696,
+     "block": 225,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.15,
+     "flaeche": 88,
+     "breite": 6.1,
+     "laenge": 16.0,
+     "ecken": 7,
+     "kurz": 1.8,
+     "winkel": 63,
+     "fuell": 0.9
+    },
+    {
+     "id": 2697,
+     "block": 225,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.2,
+     "flaeche": 196,
+     "breite": 11.7,
+     "laenge": 19.2,
+     "ecken": 8,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 0.87
+    }
+   ]
+  }
+ ],
+ "011730": [
+  {
+   "mitte": [
+    1424,
+    1592
+   ],
+   "groesse": [
+    32,
+    15
+   ],
+   "grundstuecke": [
+    {
+     "id": 2558,
+     "block": 213,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.22,
+     "flaeche": 599,
+     "breite": 25.3,
+     "laenge": 29.1,
+     "ecken": 7,
+     "kurz": 3.6,
+     "winkel": 90,
+     "fuell": 0.81
+    },
+    {
+     "id": 2559,
+     "block": 213,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.25,
+     "flaeche": 500,
+     "breite": 21.8,
+     "laenge": 26.3,
+     "ecken": 6,
+     "kurz": 5.2,
+     "winkel": 90,
+     "fuell": 0.87
+    },
+    {
+     "id": 2563,
+     "block": 213,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.19,
+     "flaeche": 145,
+     "breite": 7.3,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 4.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2564,
+     "block": 213,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.27,
+     "flaeche": 184,
+     "breite": 14.8,
+     "laenge": 38.3,
+     "ecken": 11,
+     "kurz": 1.8,
+     "winkel": 90,
+     "fuell": 0.32
+    }
+   ]
+  }
+ ],
+ "011846": [
+  {
+   "mitte": [
+    1054,
+    1860
+   ],
+   "groesse": [
+    31,
+    13
+   ],
+   "grundstuecke": [
+    {
+     "id": 242,
+     "block": 15,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.25,
+     "flaeche": 440,
+     "breite": 24.4,
+     "laenge": 38.2,
+     "ecken": 20,
+     "kurz": 0.0,
+     "winkel": 90,
+     "fuell": 0.47
+    },
+    {
+     "id": 243,
+     "block": 15,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.41,
+     "flaeche": 134,
+     "breite": 6.7,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 244,
+     "block": 15,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.41,
+     "flaeche": 143,
+     "breite": 7.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 245,
+     "block": 15,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.34,
+     "flaeche": 126,
+     "breite": 6.3,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.3,
+     "winkel": 90,
+     "fuell": 1.0
+    }
+   ]
+  }
+ ],
+ "011926": [
+  {
+   "mitte": [
+    989,
+    1822
+   ],
+   "groesse": [
+    28,
+    24
+   ],
+   "grundstuecke": [
+    {
+     "id": 252,
+     "block": 16,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.43,
+     "flaeche": 152,
+     "breite": 9.6,
+     "laenge": 19.0,
+     "ecken": 8,
+     "kurz": 2.5,
+     "winkel": 83,
+     "fuell": 0.84
+    },
+    {
+     "id": 253,
+     "block": 16,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.52,
+     "flaeche": 168,
+     "breite": 8.9,
+     "laenge": 25.2,
+     "ecken": 7,
+     "kurz": 1.3,
+     "winkel": 90,
+     "fuell": 0.75
+    },
+    {
+     "id": 257,
+     "block": 16,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.52,
+     "flaeche": 127,
+     "breite": 6.3,
+     "laenge": 24.9,
+     "ecken": 6,
+     "kurz": 2.6,
+     "winkel": 87,
+     "fuell": 0.82
+    },
+    {
+     "id": 258,
+     "block": 16,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.59,
+     "flaeche": 95,
+     "breite": 5.2,
+     "laenge": 20.9,
+     "ecken": 7,
+     "kurz": 0.7,
+     "winkel": 90,
+     "fuell": 0.87
+    },
+    {
+     "id": 259,
+     "block": 16,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.62,
+     "flaeche": 305,
+     "breite": 12.9,
+     "laenge": 24.6,
+     "ecken": 5,
+     "kurz": 5.4,
+     "winkel": 83,
+     "fuell": 0.97
+    }
+   ]
+  },
+  {
+   "mitte": [
+    834,
+    1858
+   ],
+   "groesse": [
+    69,
+    44
+   ],
+   "grundstuecke": [
+    {
+     "id": 127,
+     "block": 11,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.5,
+     "flaeche": 472,
+     "breite": 22.9,
+     "laenge": 26.6,
+     "ecken": 9,
+     "kurz": 0.4,
+     "winkel": 90,
+     "fuell": 0.78
+    },
+    {
+     "id": 128,
+     "block": 11,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 436,
+     "breite": 20.6,
+     "laenge": 22.5,
+     "ecken": 6,
+     "kurz": 2.0,
+     "winkel": 90,
+     "fuell": 0.94
+    },
+    {
+     "id": 130,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 185,
+     "breite": 9.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 131,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 120,
+     "breite": 6.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 132,
+     "block": 11,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 280,
+     "breite": 21.1,
+     "laenge": 46.8,
+     "ecken": 14,
+     "kurz": 0.5,
+     "winkel": 84,
+     "fuell": 0.28
+    },
+    {
+     "id": 133,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.99,
+     "flaeche": 122,
+     "breite": 6.1,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.1,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 134,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.37,
+     "flaeche": 150,
+     "breite": 7.5,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 7.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 136,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.34,
+     "flaeche": 173,
+     "breite": 8.8,
+     "laenge": 20.0,
+     "ecken": 7,
+     "kurz": 1.2,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 137,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.52,
+     "flaeche": 125,
+     "breite": 6.2,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 138,
+     "block": 11,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.63,
+     "flaeche": 194,
+     "breite": 10.7,
+     "laenge": 20.2,
+     "ecken": 7,
+     "kurz": 1.3,
+     "winkel": 90,
+     "fuell": 0.9
+    }
+   ]
+  },
+  {
+   "mitte": [
+    1003,
+    1923
+   ],
+   "groesse": [
+    104,
+    49
+   ],
+   "grundstuecke": [
+    {
+     "id": 176,
+     "block": 14,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.2,
+     "flaeche": 373,
+     "breite": 10.6,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 10.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 177,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.23,
+     "flaeche": 246,
+     "breite": 7.0,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 7.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 178,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.24,
+     "flaeche": 214,
+     "breite": 6.1,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 6.1,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 179,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.24,
+     "flaeche": 251,
+     "breite": 7.2,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 7.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 180,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.23,
+     "flaeche": 216,
+     "breite": 6.2,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 6.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 181,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.2,
+     "flaeche": 333,
+     "breite": 9.5,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 9.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 184,
+     "block": 14,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.44,
+     "flaeche": 169,
+     "breite": 6.8,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 6.8,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 185,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.57,
+     "flaeche": 221,
+     "breite": 8.8,
+     "laenge": 25.0,
+     "ecken": 5,
+     "kurz": 0.8,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 186,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.67,
+     "flaeche": 217,
+     "breite": 9.3,
+     "laenge": 25.1,
+     "ecken": 8,
+     "kurz": 0.4,
+     "winkel": 90,
+     "fuell": 0.93
+    },
+    {
+     "id": 187,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.7,
+     "flaeche": 234,
+     "breite": 9.4,
+     "laenge": 25.0,
+     "ecken": 5,
+     "kurz": 1.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 188,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.71,
+     "flaeche": 196,
+     "breite": 7.8,
+     "laenge": 25.0,
+     "ecken": 5,
+     "kurz": 2.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 189,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.7,
+     "flaeche": 235,
+     "breite": 9.4,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 9.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 190,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.66,
+     "flaeche": 150,
+     "breite": 6.0,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 6.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 191,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.33,
+     "flaeche": 145,
+     "breite": 9.7,
+     "laenge": 15.0,
+     "ecken": 4,
+     "kurz": 9.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 216,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.48,
+     "flaeche": 130,
+     "breite": 8.4,
+     "laenge": 15.4,
+     "ecken": 7,
+     "kurz": 0.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 217,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.89,
+     "flaeche": 93,
+     "breite": 6.0,
+     "laenge": 15.4,
+     "ecken": 5,
+     "kurz": 0.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 218,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 99,
+     "breite": 6.4,
+     "laenge": 15.3,
+     "ecken": 4,
+     "kurz": 6.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 219,
+     "block": 14,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 475,
+     "breite": 15.3,
+     "laenge": 67.3,
+     "ecken": 16,
+     "kurz": 2.4,
+     "winkel": 88,
+     "fuell": 0.46
+    },
+    {
+     "id": 220,
+     "block": 14,
+     "art": "hof",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 1112,
+     "breite": 23.4,
+     "laenge": 63.2,
+     "ecken": 15,
+     "kurz": 2.1,
+     "winkel": 87,
+     "fuell": 0.75
+    },
+    {
+     "id": 2069,
+     "block": 178,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.47,
+     "flaeche": 190,
+     "breite": 7.7,
+     "laenge": 24.7,
+     "ecken": 4,
+     "kurz": 7.7,
+     "winkel": 90,
+     "fuell": 1.0
+    }
+   ]
+  }
+ ],
+ "012105": [
+  {
+   "mitte": [
+    947,
+    1706
+   ],
+   "groesse": [
+    31,
+    21
+   ],
+   "grundstuecke": [
+    {
+     "id": 2024,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.27,
+     "flaeche": 602,
+     "breite": 26.0,
+     "laenge": 28.3,
+     "ecken": 9,
+     "kurz": 2.6,
+     "winkel": 90,
+     "fuell": 0.82
+    },
+    {
+     "id": 2025,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.4,
+     "flaeche": 413,
+     "breite": 20.1,
+     "laenge": 21.0,
+     "ecken": 6,
+     "kurz": 0.9,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 2026,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.35,
+     "flaeche": 129,
+     "breite": 6.8,
+     "laenge": 24.8,
+     "ecken": 10,
+     "kurz": 0.2,
+     "winkel": 89,
+     "fuell": 0.77
+    },
+    {
+     "id": 2027,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.6,
+     "flaeche": 163,
+     "breite": 20.2,
+     "laenge": 25.4,
+     "ecken": 12,
+     "kurz": 0.5,
+     "winkel": 87,
+     "fuell": 0.32
+    }
+   ]
+  }
+ ],
+ "012149": [
+  {
+   "mitte": [
+    1124,
+    1628
+   ],
+   "groesse": [
+    49,
+    90
+   ],
+   "grundstuecke": [
+    {
+     "id": 308,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.18,
+     "flaeche": 101,
+     "breite": 6.0,
+     "laenge": 20.0,
+     "ecken": 6,
+     "kurz": 0.9,
+     "winkel": 90,
+     "fuell": 0.84
+    },
+    {
+     "id": 309,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.44,
+     "flaeche": 193,
+     "breite": 9.6,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 310,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.61,
+     "flaeche": 126,
+     "breite": 6.3,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 0.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 311,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.71,
+     "flaeche": 160,
+     "breite": 8.0,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 312,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.78,
+     "flaeche": 198,
+     "breite": 9.9,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 3.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 313,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.81,
+     "flaeche": 120,
+     "breite": 6.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 314,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.8,
+     "flaeche": 120,
+     "breite": 6.0,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 3.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 315,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.76,
+     "flaeche": 162,
+     "breite": 8.1,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 8.1,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 316,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.66,
+     "flaeche": 176,
+     "breite": 8.8,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 4.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 317,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.46,
+     "flaeche": 172,
+     "breite": 8.6,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 3.8,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 325,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.25,
+     "flaeche": 200,
+     "breite": 10.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.5,
+     "winkel": 87,
+     "fuell": 0.95
+    },
+    {
+     "id": 326,
+     "block": 18,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 549,
+     "breite": 22.3,
+     "laenge": 68.0,
+     "ecken": 16,
+     "kurz": 1.0,
+     "winkel": 86,
+     "fuell": 0.36
+    },
+    {
+     "id": 327,
+     "block": 18,
+     "art": "hof",
+     "nutzung": 30,
+     "anteil": 0.55,
+     "flaeche": 587,
+     "breite": 23.7,
+     "laenge": 51.3,
+     "ecken": 17,
+     "kurz": 0.2,
+     "winkel": 86,
+     "fuell": 0.48
+    },
+    {
+     "id": 3452,
+     "block": 289,
+     "art": "ganz",
+     "nutzung": 39,
+     "anteil": 0.69,
+     "flaeche": 1853,
+     "breite": 40.6,
+     "laenge": 47.0,
+     "ecken": 6,
+     "kurz": 0.3,
+     "winkel": 87,
+     "fuell": 0.97
+    }
+   ]
+  }
+ ],
+ "012227": [
+  {
+   "mitte": [
+    1417,
+    1659
+   ],
+   "groesse": [
+    58,
+    54
+   ],
+   "grundstuecke": [
+    {
+     "id": 2290,
+     "block": 194,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.28,
+     "flaeche": 351,
+     "breite": 20.0,
+     "laenge": 20.9,
+     "ecken": 8,
+     "kurz": 1.6,
+     "winkel": 83,
+     "fuell": 0.84
+    },
+    {
+     "id": 2634,
+     "block": 222,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 341,
+     "breite": 19.1,
+     "laenge": 22.9,
+     "ecken": 8,
+     "kurz": 1.3,
+     "winkel": 90,
+     "fuell": 0.78
+    },
+    {
+     "id": 2635,
+     "block": 222,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 534,
+     "breite": 22.8,
+     "laenge": 37.4,
+     "ecken": 14,
+     "kurz": 0.2,
+     "winkel": 64,
+     "fuell": 0.63
+    },
+    {
+     "id": 2637,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 147,
+     "breite": 7.4,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2638,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.31,
+     "flaeche": 210,
+     "breite": 10.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 10.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2644,
+     "block": 222,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.21,
+     "flaeche": 107,
+     "breite": 7.7,
+     "laenge": 17.0,
+     "ecken": 9,
+     "kurz": 0.9,
+     "winkel": 80,
+     "fuell": 0.81
+    },
+    {
+     "id": 2645,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 48,
+     "breite": 6.3,
+     "laenge": 9.8,
+     "ecken": 8,
+     "kurz": 0.0,
+     "winkel": 86,
+     "fuell": 0.78
+    }
+   ]
+  },
+  {
+   "mitte": [
+    1383,
+    1707
+   ],
+   "groesse": [
+    67,
+    42
+   ],
+   "grundstuecke": [
+    {
+     "id": 2622,
+     "block": 221,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.29,
+     "flaeche": 732,
+     "breite": 28.3,
+     "laenge": 35.9,
+     "ecken": 17,
+     "kurz": 0.0,
+     "winkel": 90,
+     "fuell": 0.72
+    },
+    {
+     "id": 2623,
+     "block": 221,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 196,
+     "breite": 7.8,
+     "laenge": 25.4,
+     "ecken": 7,
+     "kurz": 0.4,
+     "winkel": 90,
+     "fuell": 0.99
+    },
+    {
+     "id": 2624,
+     "block": 221,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 108,
+     "breite": 6.2,
+     "laenge": 23.9,
+     "ecken": 7,
+     "kurz": 3.3,
+     "winkel": 71,
+     "fuell": 0.73
+    },
+    {
+     "id": 2625,
+     "block": 221,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.97,
+     "flaeche": 197,
+     "breite": 15.5,
+     "laenge": 15.7,
+     "ecken": 10,
+     "kurz": 1.5,
+     "winkel": 90,
+     "fuell": 0.81
+    },
+    {
+     "id": 2630,
+     "block": 221,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.75,
+     "flaeche": 336,
+     "breite": 16.5,
+     "laenge": 23.0,
+     "ecken": 10,
+     "kurz": 0.9,
+     "winkel": 71,
+     "fuell": 0.89
+    },
+    {
+     "id": 2631,
+     "block": 221,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.75,
+     "flaeche": 116,
+     "breite": 7.9,
+     "laenge": 14.8,
+     "ecken": 8,
+     "kurz": 0.9,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 2632,
+     "block": 221,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.32,
+     "flaeche": 182,
+     "breite": 16.2,
+     "laenge": 17.4,
+     "ecken": 8,
+     "kurz": 3.3,
+     "winkel": 56,
+     "fuell": 0.65
+    },
+    {
+     "id": 2633,
+     "block": 222,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.27,
+     "flaeche": 380,
+     "breite": 19.9,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.2,
+     "winkel": 85,
+     "fuell": 0.95
+    },
+    {
+     "id": 2636,
+     "block": 222,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.57,
+     "flaeche": 328,
+     "breite": 20.3,
+     "laenge": 26.1,
+     "ecken": 9,
+     "kurz": 0.8,
+     "winkel": 85,
+     "fuell": 0.62
+    },
+    {
+     "id": 2640,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.44,
+     "flaeche": 172,
+     "breite": 8.6,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 8.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2641,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.76,
+     "flaeche": 159,
+     "breite": 8.9,
+     "laenge": 20.2,
+     "ecken": 8,
+     "kurz": 0.8,
+     "winkel": 90,
+     "fuell": 0.89
+    },
+    {
+     "id": 2642,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 70,
+     "breite": 7.0,
+     "laenge": 10.6,
+     "ecken": 6,
+     "kurz": 0.6,
+     "winkel": 80,
+     "fuell": 0.94
+    },
+    {
+     "id": 2643,
+     "block": 222,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.82,
+     "flaeche": 87,
+     "breite": 9.4,
+     "laenge": 10.2,
+     "ecken": 5,
+     "kurz": 2.3,
+     "winkel": 80,
+     "fuell": 0.91
+    }
+   ]
+  },
+  {
+   "mitte": [
+    1449,
+    1744
+   ],
+   "groesse": [
+    31,
+    76
+   ],
+   "grundstuecke": [
+    {
+     "id": 2256,
+     "block": 192,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.73,
+     "flaeche": 400,
+     "breite": 20.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 20.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2258,
+     "block": 192,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.65,
+     "flaeche": 420,
+     "breite": 20.2,
+     "laenge": 21.6,
+     "ecken": 7,
+     "kurz": 0.4,
+     "winkel": 90,
+     "fuell": 0.96
+    },
+    {
+     "id": 2267,
+     "block": 192,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.33,
+     "flaeche": 269,
+     "breite": 20.7,
+     "laenge": 45.0,
+     "ecken": 12,
+     "kurz": 1.7,
+     "winkel": 90,
+     "fuell": 0.29
+    },
+    {
+     "id": 2268,
+     "block": 192,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.5,
+     "flaeche": 125,
+     "breite": 6.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2269,
+     "block": 192,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.62,
+     "flaeche": 130,
+     "breite": 6.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2270,
+     "block": 192,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.55,
+     "flaeche": 161,
+     "breite": 8.1,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 4.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2271,
+     "block": 192,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.39,
+     "flaeche": 177,
+     "breite": 8.9,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 8.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2281,
+     "block": 193,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.57,
+     "flaeche": 445,
+     "breite": 20.6,
+     "laenge": 23.3,
+     "ecken": 7,
+     "kurz": 1.3,
+     "winkel": 90,
+     "fuell": 0.93
+    },
+    {
+     "id": 2282,
+     "block": 193,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.64,
+     "flaeche": 446,
+     "breite": 20.6,
+     "laenge": 23.4,
+     "ecken": 6,
+     "kurz": 2.7,
+     "winkel": 90,
+     "fuell": 0.93
+    },
+    {
+     "id": 2284,
+     "block": 193,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.45,
+     "flaeche": 126,
+     "breite": 6.3,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 6.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2289,
+     "block": 193,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.38,
+     "flaeche": 178,
+     "breite": 20.4,
+     "laenge": 31.7,
+     "ecken": 12,
+     "kurz": 0.5,
+     "winkel": 90,
+     "fuell": 0.27
+    }
+   ]
+  }
+ ],
+ "012359": [
+  {
+   "mitte": [
+    1137,
+    1479
+   ],
+   "groesse": [
+    76,
+    16
+   ],
+   "grundstuecke": [
+    {
+     "id": 826,
+     "block": 66,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.41,
+     "flaeche": 398,
+     "breite": 20.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 19.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 828,
+     "block": 66,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.2,
+     "flaeche": 414,
+     "breite": 20.2,
+     "laenge": 20.9,
+     "ecken": 7,
+     "kurz": 0.7,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 834,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.26,
+     "flaeche": 158,
+     "breite": 7.9,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 2.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 835,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.34,
+     "flaeche": 146,
+     "breite": 7.3,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 836,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.39,
+     "flaeche": 168,
+     "breite": 8.4,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 8.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 837,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.42,
+     "flaeche": 199,
+     "breite": 10.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 10.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 838,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.44,
+     "flaeche": 134,
+     "breite": 6.7,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 839,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.31,
+     "flaeche": 165,
+     "breite": 8.3,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 8.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 840,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.35,
+     "flaeche": 179,
+     "breite": 9.0,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 841,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.37,
+     "flaeche": 151,
+     "breite": 7.6,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 842,
+     "block": 66,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.37,
+     "flaeche": 150,
+     "breite": 7.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 843,
+     "block": 66,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.49,
+     "flaeche": 266,
+     "breite": 20.2,
+     "laenge": 63.5,
+     "ecken": 18,
+     "kurz": 0.5,
+     "winkel": 90,
+     "fuell": 0.21
+    }
+   ]
+  }
+ ],
+ "012501": [
+  {
+   "mitte": [
+    1741,
+    1546
+   ],
+   "groesse": [
+    114,
+    74
+   ],
+   "grundstuecke": [
+    {
+     "id": 2378,
+     "block": 200,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 0.83,
+     "flaeche": 377,
+     "breite": 18.8,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 18.8,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2379,
+     "block": 200,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 263,
+     "breite": 13.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 13.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2380,
+     "block": 200,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 217,
+     "breite": 15.1,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.6,
+     "winkel": 67,
+     "fuell": 0.72
+    },
+    {
+     "id": 2387,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.53,
+     "flaeche": 235,
+     "breite": 15.0,
+     "laenge": 15.7,
+     "ecken": 5,
+     "kurz": 0.1,
+     "winkel": 89,
+     "fuell": 1.0
+    },
+    {
+     "id": 2388,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.99,
+     "flaeche": 216,
+     "breite": 14.4,
+     "laenge": 15.0,
+     "ecken": 4,
+     "kurz": 14.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2389,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 340,
+     "breite": 13.6,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 13.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2390,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 524,
+     "breite": 21.0,
+     "laenge": 25.0,
+     "ecken": 5,
+     "kurz": 6.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2391,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 358,
+     "breite": 14.3,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 14.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2392,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.67,
+     "flaeche": 527,
+     "breite": 21.1,
+     "laenge": 25.0,
+     "ecken": 5,
+     "kurz": 2.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2395,
+     "block": 200,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 652,
+     "breite": 14.6,
+     "laenge": 80.9,
+     "ecken": 11,
+     "kurz": 3.7,
+     "winkel": 90,
+     "fuell": 0.55
+    },
+    {
+     "id": 2396,
+     "block": 200,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.46,
+     "flaeche": 262,
+     "breite": 14.6,
+     "laenge": 18.1,
+     "ecken": 6,
+     "kurz": 1.7,
+     "winkel": 90,
+     "fuell": 0.99
+    },
+    {
+     "id": 2397,
+     "block": 200,
+     "art": "hof",
+     "nutzung": 31,
+     "anteil": 0.25,
+     "flaeche": 3815,
+     "breite": 58.0,
+     "laenge": 95.5,
+     "ecken": 16,
+     "kurz": 4.6,
+     "winkel": 67,
+     "fuell": 0.69
+    }
+   ]
+  }
+ ],
+ "012638": [
+  {
+   "mitte": [
+    945,
+    1706
+   ],
+   "groesse": [
+    34,
+    20
+   ],
+   "grundstuecke": [
+    {
+     "id": 2024,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.23,
+     "flaeche": 602,
+     "breite": 26.0,
+     "laenge": 28.3,
+     "ecken": 9,
+     "kurz": 2.6,
+     "winkel": 90,
+     "fuell": 0.82
+    },
+    {
+     "id": 2025,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.42,
+     "flaeche": 413,
+     "breite": 20.1,
+     "laenge": 21.0,
+     "ecken": 6,
+     "kurz": 0.9,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 2026,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.3,
+     "flaeche": 129,
+     "breite": 6.8,
+     "laenge": 24.8,
+     "ecken": 10,
+     "kurz": 0.2,
+     "winkel": 89,
+     "fuell": 0.77
+    },
+    {
+     "id": 2027,
+     "block": 175,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.64,
+     "flaeche": 163,
+     "breite": 20.2,
+     "laenge": 25.4,
+     "ecken": 12,
+     "kurz": 0.5,
+     "winkel": 87,
+     "fuell": 0.32
+    }
+   ]
+  }
+ ],
+ "012736": [
+  {
+   "mitte": [
+    1643,
+    989
+   ],
+   "groesse": [
+    50,
+    50
+   ],
+   "grundstuecke": [
+    {
+     "id": 447,
+     "block": 32,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.19,
+     "flaeche": 463,
+     "breite": 21.5,
+     "laenge": 28.5,
+     "ecken": 12,
+     "kurz": 1.5,
+     "winkel": 90,
+     "fuell": 0.76
+    },
+    {
+     "id": 453,
+     "block": 32,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.66,
+     "flaeche": 480,
+     "breite": 24.1,
+     "laenge": 37.2,
+     "ecken": 15,
+     "kurz": 0.1,
+     "winkel": 32,
+     "fuell": 0.54
+    },
+    {
+     "id": 454,
+     "block": 32,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 741,
+     "breite": 27.9,
+     "laenge": 35.9,
+     "ecken": 12,
+     "kurz": 0.8,
+     "winkel": 90,
+     "fuell": 0.74
+    },
+    {
+     "id": 455,
+     "block": 32,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.47,
+     "flaeche": 473,
+     "breite": 20.8,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 17.0,
+     "winkel": 81,
+     "fuell": 0.91
+    },
+    {
+     "id": 457,
+     "block": 32,
+     "art": "hof",
+     "nutzung": 31,
+     "anteil": 0.28,
+     "flaeche": 1443,
+     "breite": 53.7,
+     "laenge": 76.1,
+     "ecken": 21,
+     "kurz": 2.3,
+     "winkel": 3,
+     "fuell": 0.35
+    }
+   ]
+  }
+ ],
+ "012806": [
+  {
+   "mitte": [
+    1434,
+    783
+   ],
+   "groesse": [
+    20,
+    6
+   ],
+   "grundstuecke": [
+    {
+     "id": 3458,
+     "block": 295,
+     "art": "ganz",
+     "nutzung": 39,
+     "anteil": 0.0,
+     "flaeche": 41239,
+     "breite": 184.0,
+     "laenge": 224.5,
+     "ecken": 28,
+     "kurz": 0.2,
+     "winkel": 90,
+     "fuell": 1.0
+    }
+   ]
+  },
+  {
+   "mitte": [
+    1417,
+    818
+   ],
+   "groesse": [
+    39,
+    58
+   ],
+   "grundstuecke": [
+    {
+     "id": 2856,
+     "block": 238,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.39,
+     "flaeche": 614,
+     "breite": 22.7,
+     "laenge": 35.0,
+     "ecken": 7,
+     "kurz": 2.8,
+     "winkel": 65,
+     "fuell": 0.77
+    },
+    {
+     "id": 2861,
+     "block": 238,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.28,
+     "flaeche": 731,
+     "breite": 20.9,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 20.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2862,
+     "block": 238,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.24,
+     "flaeche": 821,
+     "breite": 23.5,
+     "laenge": 35.0,
+     "ecken": 5,
+     "kurz": 10.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2868,
+     "block": 238,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 575,
+     "breite": 22.1,
+     "laenge": 34.2,
+     "ecken": 12,
+     "kurz": 1.2,
+     "winkel": 90,
+     "fuell": 0.76
+    }
+   ]
+  }
+ ],
+ "012857": [
+  {
+   "mitte": [
+    1604,
+    801
+   ],
+   "groesse": [
+    82,
+    61
+   ],
+   "grundstuecke": [
+    {
+     "id": 2878,
+     "block": 240,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.65,
+     "flaeche": 346,
+     "breite": 19.7,
+     "laenge": 19.9,
+     "ecken": 6,
+     "kurz": 1.8,
+     "winkel": 79,
+     "fuell": 0.88
+    },
+    {
+     "id": 2885,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.46,
+     "flaeche": 419,
+     "breite": 20.0,
+     "laenge": 21.0,
+     "ecken": 4,
+     "kurz": 20.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2886,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.89,
+     "flaeche": 440,
+     "breite": 20.0,
+     "laenge": 22.0,
+     "ecken": 4,
+     "kurz": 20.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2887,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.74,
+     "flaeche": 374,
+     "breite": 18.7,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 18.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2888,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.2,
+     "flaeche": 369,
+     "breite": 18.5,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 4.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2893,
+     "block": 240,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.25,
+     "flaeche": 1036,
+     "breite": 24.3,
+     "laenge": 75.4,
+     "ecken": 12,
+     "kurz": 0.3,
+     "winkel": 90,
+     "fuell": 0.56
+    },
+    {
+     "id": 2894,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 399,
+     "breite": 16.6,
+     "laenge": 33.0,
+     "ecken": 11,
+     "kurz": 0.3,
+     "winkel": 65,
+     "fuell": 0.73
+    },
+    {
+     "id": 2895,
+     "block": 240,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 496,
+     "breite": 21.8,
+     "laenge": 30.6,
+     "ecken": 13,
+     "kurz": 2.1,
+     "winkel": 90,
+     "fuell": 0.74
+    },
+    {
+     "id": 2900,
+     "block": 240,
+     "art": "hof",
+     "nutzung": 31,
+     "anteil": 0.21,
+     "flaeche": 1616,
+     "breite": 22.9,
+     "laenge": 104.3,
+     "ecken": 18,
+     "kurz": 1.9,
+     "winkel": 35,
+     "fuell": 0.68
+    }
+   ]
+  }
+ ],
+ "012925": [
+  {
+   "mitte": [
+    1630,
+    580
+   ],
+   "groesse": [
+    12,
+    30
+   ],
+   "grundstuecke": [
+    {
+     "id": 590,
+     "block": 43,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.26,
+     "flaeche": 400,
+     "breite": 20.0,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 20.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 593,
+     "block": 43,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.26,
+     "flaeche": 321,
+     "breite": 19.2,
+     "laenge": 20.0,
+     "ecken": 6,
+     "kurz": 1.5,
+     "winkel": 74,
+     "fuell": 0.83
+    }
+   ]
+  }
+ ],
+ "013214": [
+  {
+   "mitte": [
+    482,
+    607
+   ],
+   "groesse": [
+    148,
+    140
+   ],
+   "grundstuecke": [
+    {
+     "id": 1189,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 0.55,
+     "flaeche": 267,
+     "breite": 13.3,
+     "laenge": 20.3,
+     "ecken": 5,
+     "kurz": 0.8,
+     "winkel": 68,
+     "fuell": 0.99
+    },
+    {
+     "id": 1190,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 0.97,
+     "flaeche": 443,
+     "breite": 20.0,
+     "laenge": 22.1,
+     "ecken": 5,
+     "kurz": 8.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1191,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 398,
+     "breite": 19.9,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 19.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1192,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 413,
+     "breite": 20.0,
+     "laenge": 20.7,
+     "ecken": 4,
+     "kurz": 20.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1193,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 0.89,
+     "flaeche": 282,
+     "breite": 14.4,
+     "laenge": 20.1,
+     "ecken": 6,
+     "kurz": 2.4,
+     "winkel": 90,
+     "fuell": 0.98
+    },
+    {
+     "id": 1194,
+     "block": 91,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.37,
+     "flaeche": 285,
+     "breite": 15.2,
+     "laenge": 20.0,
+     "ecken": 7,
+     "kurz": 1.0,
+     "winkel": 74,
+     "fuell": 0.94
+    },
+    {
+     "id": 1195,
+     "block": 91,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.98,
+     "flaeche": 461,
+     "breite": 20.0,
+     "laenge": 26.4,
+     "ecken": 10,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 0.87
+    },
+    {
+     "id": 1196,
+     "block": 91,
+     "art": "kopf",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 299,
+     "breite": 14.9,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 14.9,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1197,
+     "block": 91,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 1845,
+     "breite": 39.3,
+     "laenge": 75.9,
+     "ecken": 11,
+     "kurz": 4.0,
+     "winkel": 90,
+     "fuell": 0.62
+    },
+    {
+     "id": 1198,
+     "block": 91,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 134,
+     "breite": 15.8,
+     "laenge": 19.0,
+     "ecken": 5,
+     "kurz": 4.1,
+     "winkel": 34,
+     "fuell": 0.44
+    },
+    {
+     "id": 1199,
+     "block": 91,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 669,
+     "breite": 21.6,
+     "laenge": 35.0,
+     "ecken": 5,
+     "kurz": 10.7,
+     "winkel": 90,
+     "fuell": 0.88
+    },
+    {
+     "id": 1200,
+     "block": 91,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 680,
+     "breite": 19.4,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 19.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1201,
+     "block": 91,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 501,
+     "breite": 14.3,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 14.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1202,
+     "block": 91,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 513,
+     "breite": 14.7,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 14.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1203,
+     "block": 91,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 675,
+     "breite": 23.7,
+     "laenge": 35.0,
+     "ecken": 7,
+     "kurz": 0.8,
+     "winkel": 90,
+     "fuell": 0.81
+    },
+    {
+     "id": 1204,
+     "block": 91,
+     "art": "hof",
+     "nutzung": 31,
+     "anteil": 1.0,
+     "flaeche": 2488,
+     "breite": 66.7,
+     "laenge": 71.4,
+     "ecken": 19,
+     "kurz": 1.9,
+     "winkel": 54,
+     "fuell": 0.52
+    },
+    {
+     "id": 1205,
+     "block": 92,
+     "art": "eins",
+     "nutzung": 31,
+     "anteil": 0.18,
+     "flaeche": 1642,
+     "breite": 40.3,
+     "laenge": 65.2,
+     "ecken": 14,
+     "kurz": 2.2,
+     "winkel": 86,
+     "fuell": 0.63
+    },
+    {
+     "id": 1527,
+     "block": 121,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.58,
+     "flaeche": 300,
+     "breite": 18.9,
+     "laenge": 20.0,
+     "ecken": 8,
+     "kurz": 0.9,
+     "winkel": 71,
+     "fuell": 0.8
+    }
+   ]
+  }
+ ],
+ "013259": [
+  {
+   "mitte": [
+    1106,
+    713
+   ],
+   "groesse": [
+    50,
+    35
+   ],
+   "grundstuecke": [
+    {
+     "id": 1839,
+     "block": 151,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.81,
+     "flaeche": 403,
+     "breite": 20.0,
+     "laenge": 20.2,
+     "ecken": 5,
+     "kurz": 3.8,
+     "winkel": 90,
+     "fuell": 0.99
+    },
+    {
+     "id": 1841,
+     "block": 151,
+     "art": "eck",
+     "nutzung": 31,
+     "anteil": 0.62,
+     "flaeche": 437,
+     "breite": 20.6,
+     "laenge": 22.5,
+     "ecken": 7,
+     "kurz": 0.2,
+     "winkel": 90,
+     "fuell": 0.94
+    },
+    {
+     "id": 1844,
+     "block": 151,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.66,
+     "flaeche": 374,
+     "breite": 18.7,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 18.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1845,
+     "block": 151,
+     "art": "reihe",
+     "nutzung": 31,
+     "anteil": 0.85,
+     "flaeche": 345,
+     "breite": 17.3,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 17.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 1846,
+     "block": 151,
+     "art": "zus",
+     "nutzung": 31,
+     "anteil": 0.31,
+     "flaeche": 483,
+     "breite": 20.1,
+     "laenge": 60.3,
+     "ecken": 13,
+     "kurz": 0.3,
+     "winkel": 90,
+     "fuell": 0.4
+    }
+   ]
+  }
+ ],
+ "013343": [],
+ "013352": [
+  {
+   "mitte": [
+    1496,
+    1629
+   ],
+   "groesse": [
+    34,
+    20
+   ],
+   "grundstuecke": [
+    {
+     "id": 2298,
+     "block": 194,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.9,
+     "flaeche": 193,
+     "breite": 9.6,
+     "laenge": 20.0,
+     "ecken": 6,
+     "kurz": 4.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2299,
+     "block": 194,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.9,
+     "flaeche": 80,
+     "breite": 5.3,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 2.7,
+     "winkel": 83,
+     "fuell": 0.75
+    },
+    {
+     "id": 2300,
+     "block": 194,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.38,
+     "flaeche": 130,
+     "breite": 6.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2305,
+     "block": 194,
+     "art": "hof",
+     "nutzung": 30,
+     "anteil": 0.22,
+     "flaeche": 621,
+     "breite": 22.4,
+     "laenge": 68.9,
+     "ecken": 19,
+     "kurz": 0.3,
+     "winkel": 59,
+     "fuell": 0.4
+    }
+   ]
+  },
+  {
+   "mitte": [
+    1368,
+    1640
+   ],
+   "groesse": [
+    32,
+    24
+   ],
+   "grundstuecke": [
+    {
+     "id": 2684,
+     "block": 225,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.78,
+     "flaeche": 98,
+     "breite": 6.9,
+     "laenge": 15.0,
+     "ecken": 5,
+     "kurz": 3.9,
+     "winkel": 83,
+     "fuell": 0.94
+    },
+    {
+     "id": 2685,
+     "block": 225,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.72,
+     "flaeche": 102,
+     "breite": 6.2,
+     "laenge": 20.6,
+     "ecken": 8,
+     "kurz": 2.3,
+     "winkel": 63,
+     "fuell": 0.8
+    },
+    {
+     "id": 2686,
+     "block": 225,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.6,
+     "flaeche": 209,
+     "breite": 8.3,
+     "laenge": 25.0,
+     "ecken": 4,
+     "kurz": 8.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2696,
+     "block": 225,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.55,
+     "flaeche": 88,
+     "breite": 6.1,
+     "laenge": 16.0,
+     "ecken": 7,
+     "kurz": 1.8,
+     "winkel": 63,
+     "fuell": 0.9
+    },
+    {
+     "id": 2697,
+     "block": 225,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.7,
+     "flaeche": 196,
+     "breite": 11.7,
+     "laenge": 19.2,
+     "ecken": 8,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 0.87
+    }
+   ]
+  }
+ ],
+ "013530": [
+  {
+   "mitte": [
+    1462,
+    1584
+   ],
+   "groesse": [
+    54,
+    38
+   ],
+   "grundstuecke": [
+    {
+     "id": 2560,
+     "block": 213,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 325,
+     "breite": 19.3,
+     "laenge": 20.0,
+     "ecken": 6,
+     "kurz": 1.1,
+     "winkel": 74,
+     "fuell": 0.84
+    },
+    {
+     "id": 2561,
+     "block": 213,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 260,
+     "breite": 20.0,
+     "laenge": 26.6,
+     "ecken": 11,
+     "kurz": 0.9,
+     "winkel": 74,
+     "fuell": 0.49
+    },
+    {
+     "id": 2562,
+     "block": 213,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.95,
+     "flaeche": 189,
+     "breite": 9.5,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2563,
+     "block": 213,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.31,
+     "flaeche": 145,
+     "breite": 7.3,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 4.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2564,
+     "block": 213,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.68,
+     "flaeche": 184,
+     "breite": 14.8,
+     "laenge": 38.3,
+     "ecken": 11,
+     "kurz": 1.8,
+     "winkel": 90,
+     "fuell": 0.32
+    },
+    {
+     "id": 2565,
+     "block": 213,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 105,
+     "breite": 9.9,
+     "laenge": 18.9,
+     "ecken": 9,
+     "kurz": 0.1,
+     "winkel": 45,
+     "fuell": 0.56
+    }
+   ]
+  }
+ ],
+ "013557": [
+  {
+   "mitte": [
+    1443,
+    1543
+   ],
+   "groesse": [
+    88,
+    61
+   ],
+   "grundstuecke": [
+    {
+     "id": 2547,
+     "block": 212,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 1393,
+     "breite": 39.7,
+     "laenge": 48.5,
+     "ecken": 17,
+     "kurz": 0.1,
+     "winkel": 90,
+     "fuell": 0.72
+    },
+    {
+     "id": 2552,
+     "block": 212,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.76,
+     "flaeche": 151,
+     "breite": 7.5,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 0.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2553,
+     "block": 212,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 183,
+     "breite": 9.2,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 0.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2554,
+     "block": 212,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.47,
+     "flaeche": 421,
+     "breite": 21.1,
+     "laenge": 55.9,
+     "ecken": 15,
+     "kurz": 2.4,
+     "winkel": 90,
+     "fuell": 0.36
+    },
+    {
+     "id": 2555,
+     "block": 212,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.98,
+     "flaeche": 152,
+     "breite": 7.6,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2556,
+     "block": 212,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 0.46,
+     "flaeche": 138,
+     "breite": 6.9,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 1.9,
+     "winkel": 90,
+     "fuell": 1.0
+    }
+   ]
+  }
+ ],
+ "013637": [
+  {
+   "mitte": [
+    1323,
+    1510
+   ],
+   "groesse": [
+    77,
+    63
+   ],
+   "grundstuecke": [
+    {
+     "id": 410,
+     "block": 23,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.15,
+     "flaeche": 197,
+     "breite": 9.2,
+     "laenge": 21.5,
+     "ecken": 5,
+     "kurz": 1.5,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2522,
+     "block": 210,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.36,
+     "flaeche": 152,
+     "breite": 9.9,
+     "laenge": 15.8,
+     "ecken": 5,
+     "kurz": 1.3,
+     "winkel": 86,
+     "fuell": 0.98
+    },
+    {
+     "id": 2527,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.23,
+     "flaeche": 213,
+     "breite": 10.7,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 0.3,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2528,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.35,
+     "flaeche": 132,
+     "breite": 6.6,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 6.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2529,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.38,
+     "flaeche": 241,
+     "breite": 13.5,
+     "laenge": 20.2,
+     "ecken": 8,
+     "kurz": 1.0,
+     "winkel": 90,
+     "fuell": 0.88
+    },
+    {
+     "id": 2530,
+     "block": 211,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.16,
+     "flaeche": 212,
+     "breite": 10.6,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 10.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2531,
+     "block": 211,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.17,
+     "flaeche": 118,
+     "breite": 8.6,
+     "laenge": 20.0,
+     "ecken": 7,
+     "kurz": 0.7,
+     "winkel": 76,
+     "fuell": 0.69
+    },
+    {
+     "id": 2532,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.61,
+     "flaeche": 182,
+     "breite": 11.7,
+     "laenge": 21.3,
+     "ecken": 7,
+     "kurz": 1.4,
+     "winkel": 68,
+     "fuell": 0.73
+    },
+    {
+     "id": 2533,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.88,
+     "flaeche": 143,
+     "breite": 7.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2534,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 154,
+     "breite": 7.7,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 7.7,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2535,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 176,
+     "breite": 8.8,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 3.4,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2536,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 185,
+     "breite": 9.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2537,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 120,
+     "breite": 6.0,
+     "laenge": 20.0,
+     "ecken": 5,
+     "kurz": 2.6,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2538,
+     "block": 211,
+     "art": "kopf",
+     "nutzung": 30,
+     "anteil": 0.9,
+     "flaeche": 183,
+     "breite": 9.2,
+     "laenge": 20.0,
+     "ecken": 4,
+     "kurz": 9.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2539,
+     "block": 211,
+     "art": "eck",
+     "nutzung": 30,
+     "anteil": 0.6,
+     "flaeche": 125,
+     "breite": 7.6,
+     "laenge": 20.0,
+     "ecken": 7,
+     "kurz": 1.2,
+     "winkel": 66,
+     "fuell": 0.81
+    },
+    {
+     "id": 2540,
+     "block": 211,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 208,
+     "breite": 7.6,
+     "laenge": 35.0,
+     "ecken": 9,
+     "kurz": 1.7,
+     "winkel": 82,
+     "fuell": 0.78
+    },
+    {
+     "id": 2541,
+     "block": 211,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 308,
+     "breite": 8.8,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 8.8,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2542,
+     "block": 211,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 210,
+     "breite": 6.0,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 6.0,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2543,
+     "block": 211,
+     "art": "reihe",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 218,
+     "breite": 6.2,
+     "laenge": 35.0,
+     "ecken": 4,
+     "kurz": 6.2,
+     "winkel": 90,
+     "fuell": 1.0
+    },
+    {
+     "id": 2544,
+     "block": 211,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 1.0,
+     "flaeche": 374,
+     "breite": 16.4,
+     "laenge": 35.0,
+     "ecken": 12,
+     "kurz": 2.3,
+     "winkel": 90,
+     "fuell": 0.65
+    },
+    {
+     "id": 2545,
+     "block": 211,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.96,
+     "flaeche": 532,
+     "breite": 26.2,
+     "laenge": 28.9,
+     "ecken": 17,
+     "kurz": 0.3,
+     "winkel": 68,
+     "fuell": 0.7
+    },
+    {
+     "id": 2546,
+     "block": 211,
+     "art": "zus",
+     "nutzung": 30,
+     "anteil": 0.53,
+     "flaeche": 272,
+     "breite": 10.1,
+     "laenge": 29.8,
+     "ecken": 15,
+     "kurz": 0.0,
+     "winkel": 84,
+     "fuell": 0.9
+    }
+   ]
+  }
+ ],
+ "013725": [
+  {
+   "mitte": [
+    2204,
+    1131
+   ],
+   "groesse": [
+    75,
+    43
+   ],
+   "grundstuecke": [
+    {
+     "id": 3008,
+     "block": 255,
+     "art": "eck",
+     "nutzung": 36,
+     "anteil": 0.29,
+     "flaeche": 2262,
+     "breite": 44.4,
+     "laenge": 62.2,
+     "ecken": 7,
+     "kurz": 5.9,
+     "winkel": 89,
+     "fuell": 0.82
+    },
+    {
+     "id": 3009,
+     "block": 255,
+     "art": "reihe",
+     "nutzung": 36,
+     "anteil": 0.47,
+     "flaeche": 1944,
+     "breite": 43.3,
+     "laenge": 44.9,
+     "ecken": 5,
+     "kurz": 13.0,
+     "winkel": 90,
+     "fuell": 1.0
+    }
+   ]
+  }
+ ]
+}

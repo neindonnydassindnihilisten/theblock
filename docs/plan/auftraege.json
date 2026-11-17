@@ -15926,6 +15926,103 @@
     "Gegenprobe": "schlägt bei P8, P8g, P9a, P9b, P9c an"
    },
    "pruefer_nachher": "Zweiter Prüfer L3 (17.11., 01:03–01:10): baureif mit Befunden. P8 Wasser und P9b verfehlt (P9b-Ursache im Prüfer: Wege-Ausnahme zählt Berührung); Streifen am Rathaus (Grundstück 326, L2); P9a nicht unabhängig; 2,5-m-Gehwegfelder nicht gemessen (8 weg, 10 dazu); Fahrbahnkante noch aus Stand A; Gleichstand an der Fahrbahnkante uneinheitlich (5 Felder Hafen West); Körper und Plätze aus Stand A. Alles im Bauzettel, Abschnitt „Zweiter Prüfer L3“, nichts behoben."
+  },
+  {
+   "id": "2026-11-17-0141",
+   "zeit": "2026-11-17 01:41",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "1. An sich ja, aber es gibt ein paar komische bzw nicht ganz logische Stellen. Wenn man diese ausbessert kann man weiter machen\n2. Was wäre besser? Vor allem soll man ja auch Boote haben können später bzw. Gebäude am Hafen kaufen usw. das weißt du alles noch, oder? \n3. Inwiefern?\n(dazu Archiv_2.zip mit 22 Bildschirmfotos, 01:17–01:37)",
+   "fuer": "Antwort auf die Fragen zu L3; gemeldete Stellen in den 22 Bildern sichten, je Stelle Ursache bis zur Codezeile nachweisen und Vorschlag machen (CLAUDE.md 3: gemeldete Fehler beantworten, nicht beheben); Frage 2 mit Boote/Hafen-Gebäude aus erfahrungen.md und leitfaden.md beantworten; Frage 3 (Prüfer-Änderung) erklären. Nichts bauen ohne Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Die 22 Bilder sichten, Stellen benennen (mit Koordinaten)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/befunde-1117/kreise.json"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ursache je Stelle bis zur Codezeile, Vorschlag, Frage „Okay?“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-l3b.md"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Frage 2: Wasser als Form – was besser ist, mit Boote und Hafen-Gebäude aus den Docs",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'Wasser als Form' docs/plan/uebergabe.md && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Frage 3: Prüfer-Änderung erklären",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'Wege-Ausnahme' docs/plan/uebergabe.md && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "vorab": {
+    "f1": "Daten: 22 Bildschirmfotos (Archiv_2.zip), stand-l2.json (Grundstücke, Straßenraum), stand-l1.json und karte.json für die Teilung mit GT_DEBUG; nichts geändert.",
+    "f2": "Annahmen: Fotos zeigen die L3-Spieldatei (Titel in jedem Foto); Zuordnung Foto → Karte über den Straßenraum (Überdeckung 0,51–0,68, Stichprobe 012149 deckungsgleich).",
+    "f3": "Keine neue Regel gebaut; der Bauzettel setzt SB16 in der Präzisierung von 22:53 um (Ring nur bei zu kleinen oder schiefen Blöcken) und schlägt zwei neue Prüfungen vor (P13 Arm, P14 Füllung).",
+    "f4": "Gemessen: Arme schmaler als 6 m 75, Füllung unter 0,5 42, Winkel unter 30° 10 (davon 8 Höfe), kurze Grenzkanten 66 (P10 aus L2) – Ausgangswerte für den Bau.",
+    "f5": "Nachweis je Ursache mit GT_DEBUG an den gemeldeten Blöcken (15, 16, 18, 66, 151, 175, 192, 213, 225); Kreise der Fotos als Weltvielecke in kreise.json.",
+    "f6": "Kleinster Schritt: nur Doku und Auswertung (Bauzettel, Auftrag, Übergabe, Befund-Ordner); Code, Karte und Spieldatei unverändert."
+   },
+   "ursache": "U1 Ring-Reihen mit fester Tiefe lassen einen schmalen Rest, aufraeumen hängt ihn als Arm an einen Nachbarn, fehlerzahl zählt keine Arme (geo_teilung.py Z. 247–248, 269, 487–506, 533–560; GT_DEBUG in den Blöcken 15, 18, 66, 151, 175, 192, 213). U2 Kleinstreste 3–9 m² werden vereinigt statt Grenzen verschoben (Z. 487–506; Block 225, 16). U3 Höfe werden in schlecht() nie geprüft (Z. 485), keil() erlaubt Keile an Blockecken unter 60° (Z. 439–446). U4 große Eck- und Hofgrundstücke nach SB16 c (Z. 552, 510–523). Wasser: Rand aus 3-m-Feldern. Gewerbe: nächste Runde.",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
+    }
+   }
   }
  ]
 }
