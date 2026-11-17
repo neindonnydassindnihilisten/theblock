@@ -14,19 +14,75 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
   H10 Ersatz-Grundstücke (Bahnhofsviertel: Probe-Teilung als Blockrand, Antwort 19:33): jedes liegt an der Straße
   H11 Platzhalter liegen ganz auf ihrer Sonderfläche
   H12 Zugang (Probe 2, Meldung 19:33 Bild 2): jede freie Fläche ab 60 m² im Inneren eines Blockrand-Blocks (30, 31, 32, 34) berührt den Straßenraum mit
-      mindestens 2,5 m – über einen Hof an der Straße, ein Hoftor, eine Baulücke oder eine Durchfahrt (Erdgeschoss offen)
+      mindestens 2,5 m (Altstadt 1,2 m: Durchgang 1,5 m, Entscheidung 20:32) – über einen Hof an der Straße, ein Hoftor, eine Baulücke oder eine Durchfahrt (Erdgeschoss offen)
   H13 Haustiefe im Blockrand: mindestens 8 m, außer das Grundstück ist flacher und ganz bebaut (zweiter Prüfer 1.2)
   H14 Dach: viereckiges Eckhaus hat ein Satteldach mit First längs der Straße (traufständig, SB7); giebelständig nur bis 11,5 m Front (SB6: Altstadt 6–11 m)
   H15 Seitenflügel mindestens 4,9 m vor der Rückgrenze (Grenzstücke, die nicht Front sind und etwa parallel zur Front laufen), höchstens halbe Frontbreite
   H16 kein Resthof unter 5 m (Okay 19:41): jede freie Teilfläche eines bebauten Grundstücks über 2 m² hat eine Stelle mit 4,9 m Breite
+  Runde 3 (Auftrag 2026-11-17-2044, geschrieben vor der Regel; Plan im Bauzettel, Entscheidungen 20:06, 20:17, 20:32):
+  H17 Platte: je Hof genau vier Riegel, Ecklücken zwischen benachbarten Riegeln 6–10 m (fast geschlossen), Riegel verschiedener Höfe mindestens 20 m auseinander;
+      Hochhäuser in Gruppen von 3–5 (SB8), untereinander mindestens 20 m, alle im 70-m-Streifen des Blocks zur Endstelle (eigene Wahl), das mit 18 Geschossen am nächsten
+  H18 Haustiefe im Blockrand höchstens 16,3 m ab der Front (Seitenflügel ausgenommen; 20:06 „kein Haus tiefer als 16 m“)
+  H19 jeder Blockrand-Block behält einen Hof: freie Fläche ab 50 m², die an einer Stelle 6 m breit ist (20:06)
+  H20 Eckhaus ab 200 m² mit zwei Fronten ab je 12 m: zwei Flügel mit eigenem Körper; ein viereckiger Flügel hat ein Satteldach längs seiner eigenen Front; kein Flügel über 450 m² (Eckhäuser in einem Körper über 450 m² werden nur gemeldet)
+  H21 Einfahrt: automatische Durchfahrt außerhalb der Altstadt 3,5 m breit, an der Hausseite (höchstens 0,6 m von der Seitengrenze); Altstadt 1,5 m (Durchgang);
+      Durchfahrt von Hand außerhalb der Altstadt 3,5 m, in der Altstadt 2,5 m (Quellen: verbindungen-karte3-haeuser.md Abschnitt 4)
+  H22 Felder je Haus: wohnungen, bewohner, arbeitsplaetze, stellplaetze als Zahl ≥ 0; Wohnhaus (30–35) mit mindestens einer Wohnung; Summen je Gebiet werden gemeldet
+  H23 Durchfahrt von Hand: liegt in einem Durchfahrt-Kasten oder ist ein Hoftor (kein Erdgeschoss-Körper näher als die halbe Breite)
+  H24 Einfahrt für Autos je Block außerhalb der Altstadt (31, 32, 34): ein 3,4 m breites Auto kommt von der Straße in den größten Hof (Entscheidung 20:32, Gründerzeit)
   H6 ist ab 100 Blockrand-Grundstücken ein Fehler: Front bebaut unter 75 % oder leer nicht in 1,5–6,5 %.
-Rückgabewert 1 bei Befund in H1–H5, H7–H16. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
-import json, sys, copy, numpy as np, shapely, shapely.ops
+Rückgabewert 1 bei Befund in H1–H5, H7–H24. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
+import json, sys, copy, math, numpy as np, shapely, shapely.ops, shapely.affinity
+from shapely.affinity import translate as _tr
+def affinity_translate(q, dx, dy): return _tr(q, dx, dy)
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
 
 BEREICH = {30: (3, 4, 10.5, 16), 31: (4, 5, 14.5, 19.5), 32: (3, 5, 11, 19.5), 33: (1, 2, 3.5, 8), 34: (4, 5, 11.5, 16), 35: (5, 18, 13.5, 51), 36: (1, 2, 5, 10), 37: (1, 1, 7, 13), 38: (5, 7, 18, 27), 39: (1, 6, 4, 25)}
 BLOCKRAND = (30, 31, 32, 34)
 PLATTE_STOCK = {'riegel': (5, 6), 'hochhaus': (10, 11, 18)}
+TIEFE_MAX = 16.3; HOF_MIN = 50.0; HOF_BREIT = 6.0; FLUEGEL_MAX = 450.0
+FELDER = ('wohnungen', 'bewohner', 'arbeitsplaetze', 'stellplaetze')
+
+def _richtung(a, b):
+    L_ = math.dist(a, b); return ((b[0] - a[0]) / L_, (b[1] - a[1]) / L_)
+
+def _fronten(fr, mind=8.0):
+    """Straßenfronten eines Grundstücks nach Richtung zusammengefasst (Knick ab 35°): [(länge, richtung, linie)]."""
+    seg = sorted(_segs(fr), key=lambda ab: -math.dist(*ab)); grp = []
+    for a, b in seg:
+        d = _richtung(a, b)
+        for g in grp:
+            if abs(g[1][0] * d[0] + g[1][1] * d[1]) > math.cos(math.radians(35)): g[0] += math.dist(a, b); g[2].append(LineString([a, b])); break
+        else: grp.append([math.dist(a, b), d, [LineString([a, b])]])
+    return [(g[0], g[1], shapely.union_all(g[2])) for g in grp if g[0] >= mind]
+
+def tiefe(Q, front, schritt=1.0):
+    """Größter Abstand eines Punkts der Fläche zur Front (Rand fein abgetastet und ein Raster im Inneren; an Ecken liegt der tiefste Punkt oft innen)."""
+    if Q.is_empty: return 0.0
+    pts = [Point(c) for q in getattr(Q, 'geoms', [Q]) if q.geom_type == 'Polygon' for c in q.segmentize(0.5).exterior.coords]
+    x0, y0, x1, y1 = Q.bounds; shapely.prepare(Q)
+    pts += [p for p in (Point(x, y) for x in np.arange(x0, x1, schritt) for y in np.arange(y0, y1, schritt)) if Q.contains(p)]
+    return max(front.distance(p) for p in pts) if pts else 0.0
+
+def streif_radius(Pg, T):
+    """Halbe Mindestbreite eines Hofs: 2,45 m; auf Grundstücken schmaler als 5 m die halbe Grundstücksbreite (dort ist jeder Hof so schmal wie das Grundstück)."""
+    return max(0.5, min(2.45, Pg.area / max(T, 1) / 2 - 0.15))
+
+def autozugang(Bp, eg, SR, halb=1.7):
+    """Kommt ein Auto (3,4 m breit) von der Straße in den größten Hof des Blocks? Freie Fläche (Block ohne Erdgeschoss-Körper) plus Straße davor,
+    um die halbe Breite geschrumpft: der Hof muss im selben Stück liegen wie die Straße."""
+    frei = Bp.difference(shapely.union_all(eg).buffer(0.05)) if eg else Bp
+    hof = max(getattr(frei, 'geoms', [frei]), key=lambda q: q.area, default=None)
+    if hof is None or hof.is_empty or hof.buffer(-halb).is_empty: return True
+    strasse = SR.intersection(Bp.buffer(12)).difference(Bp)
+    Z = frei.union(strasse).buffer(0.1).buffer(-halb - 0.1)
+    kern = hof.buffer(-halb)
+    for q in getattr(Z, 'geoms', [Z]):
+        if q.intersects(kern) and q.intersects(strasse.buffer(-halb)): return True
+    return False
+
+def _breite(Q):
+    c = list(Q.exterior.coords); return min(math.dist(c[i], c[i + 1]) for i in range(len(c) - 1))
 
 def _front(P, SR, art):
     fr = P.boundary.intersection(SR)
@@ -46,7 +102,7 @@ def _segs(L):
 
 def mp(p): return shapely.make_valid(MultiPolygon([Polygon(r[0], r[1:]) for r in p]))
 
-def pruefe(H, D, Z, M=3.0):
+def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
     SR = mp(D['strassenraum']).buffer(0.3); shapely.prepare(SR)
     G = {g['id']: g for g in D['grundstuecke']}; GP = {i: mp(g['p']) for i, g in G.items()}
     for r in H.get('ersatz_grund', []): GP[r['id']] = mp(r['p']); G[r['id']] = dict(id=r['id'], nutzung=r['nutzung'], art=r['art'], block=r['block'])
@@ -54,8 +110,8 @@ def pruefe(H, D, Z, M=3.0):
     for i in [i for i, g in G.items() if g['block'] in ersetzt and i < 900000]: del G[i]      # Bahnhofsviertel: die Probe-Teilung ersetzt das eine Grundstück je Block
     K = H['koerper']; P = [shapely.make_valid(Polygon(k['p'])) for k in K]
     def hoehe(x, y): return float(Z[min(Z.shape[0] - 1, max(0, int(y / M))), min(Z.shape[1] - 1, max(0, int(x / M)))])
-    E = {k: [] for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16')}
-    haeuser = {}
+    E = {k: [] for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24')}
+    haeuser = {}; summen = {}; gross = []
     for i, k in enumerate(K):
         haeuser.setdefault(k['haus'], []).append(i)
         g = GP.get(k['grund'])
@@ -69,6 +125,10 @@ def pruefe(H, D, Z, M=3.0):
     for hid, ii in haeuser.items():
         k = K[ii[0]]; n = k['nutzung']; U = shapely.union_all([P[i] for i in ii])
         if k['teil'] == 'platzhalter': continue
+        if any(not isinstance(k.get(f), (int, float)) or k.get(f) < 0 for f in FELDER) or (n in (30, 31, 32, 33, 34, 35) and not k.get('wohnungen')): E['H22'].append((hid, 'Felder fehlen'))
+        else:
+            sm = summen.setdefault(k.get('viertel') or str(n), dict.fromkeys(FELDER, 0))
+            for f in FELDER: sm[f] += k[f]
         t = k.get('tuer')
         if not t or U.boundary.distance(Point(t)) > 0.3: E['H3'].append((hid, 'keine Tür an der Wand'))
         elif SR.distance(Point(t)) > (0.5 if n in BLOCKRAND else 100 if n == 35 else 12): E['H3'].append((hid, round(SR.distance(Point(t)), 1)))   # Platte: Wohnwege stehen noch nicht in den Daten
@@ -80,19 +140,35 @@ def pruefe(H, D, Z, M=3.0):
         if n in BLOCKRAND:
             Pg = GP[k['grund']]; art = G[k['grund']]['art']; fr = _front(Pg, SR, art)     # von Straße zu Straße: nur die längere Front trägt das Haus
             if fr.length > 2:
-                Hk = shapely.union_all([P[i] for i in ii if K[i]['teil'] in ('vorder', 'og')]); T = max(fr.distance(Point(q)) for q in _ko(Pg))
-                voll = Hk.area >= 0.97 * Pg.area; tH = max(fr.distance(Point(q)) for q in _ko(Hk))
-                if tH < 7.9 and not voll: E['H13'].append((hid, round(tH, 1), round(T, 1)))
+                Hk = shapely.union_all([P[i] for i in ii if K[i]['teil'] in ('vorder', 'og')]); T = tiefe(Pg, fr)
+                voll = Hk.area >= 0.97 * Pg.area; tH = tiefe(Hk, fr); rr = streif_radius(Pg, T)
+                if tH < 7.9 and not (voll and T < 8.5): E['H13'].append((hid, round(tH, 1), round(T, 1)))
+                if tH > TIEFE_MAX: E['H18'].append((hid, round(tH, 1)))
+                if art == 'eck':
+                    fs = _fronten(fr); dach_k = [i for i in ii if K[i]['teil'] in ('vorder', 'og')]
+                    for i in dach_k:
+                        if K[i].get('fluegel') and P[i].area > FLUEGEL_MAX: E['H20'].append((hid, 'Flügel %d m²' % P[i].area))
+                        if not K[i].get('fluegel') and P[i].area > FLUEGEL_MAX: gross.append((hid, round(P[i].area)))
+                    if len(fs) >= 2 and min(f[0] for f in fs[:2]) >= 12 and Hk.area >= 200:                                  # große Eckhäuser (20:06); kleine bleiben ein Körper
+                        if len({K[i].get('fluegel', 0) for i in dach_k}) < 2: E['H20'].append((hid, 'ein Körper an zwei Fronten'))
+                        for i in dach_k:
+                            Q = P[i]
+                            if Q.geom_type != 'Polygon' or len(Q.simplify(0.3).exterior.coords) - 1 != 4: continue
+                            eigene = max(fs, key=lambda f: f[2].intersection(Q.buffer(0.3)).length)
+                            if not K[i].get('f') or abs(K[i]['fr'][0] * eigene[1][0] + K[i]['fr'][1] * eigene[1][1]) < 0.9: E['H20'].append((hid, 'Flügel ohne Dach längs seiner Front'))
                 frei = Pg.difference(U.buffer(0.05))
                 for q in getattr(frei, 'geoms', [frei]):
-                    if q.area > 2 and q.buffer(-2.45).is_empty: E['H16'].append((hid, round(q.area, 1))); break
+                    if q.area > 2 and q.buffer(-rr).is_empty: E['H16'].append((hid, round(q.area, 1))); break
+                    st_ = q.difference(q.buffer(-rr, join_style=2).buffer(rr, join_style=2))      # Streifen an einem breiteren Hof (zweiter Prüfer 2)
+                    if any(x.area > 8 for x in getattr(st_, 'geoms', [st_])): E['H16'].append((hid, 'Streifen %.1f m²' % max(x.area for x in getattr(st_, 'geoms', [st_])))); break
                 seg = max(_segs(fr), key=lambda ab: (ab[0][0] - ab[1][0]) ** 2 + (ab[0][1] - ab[1][1]) ** 2, default=None); ko = K[next(i for i in ii if K[i]['teil'] in ('vorder', 'og'))]
                 if seg:
                     (ax, ay), (bx, by) = seg; L_ = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5; d = ((bx - ax) / L_, (by - ay) / L_)
                     viereck = Hk.geom_type == 'Polygon' and len(Hk.simplify(0.3).exterior.coords) - 1 == 4
                     quer = bool(ko.get('f')) and abs(ko['fr'][0] * d[0] + ko['fr'][1] * d[1]) < 0.3
-                    if art == 'eck' and viereck and (not ko.get('f') or quer): E['H14'].append((hid, 'Eckhaus ohne Dach längs der Straße'))
-                    if quer and fr.length > 11.5: E['H14'].append((hid, 'Giebel auf %.1f m Front' % fr.length))
+                    if any(K[i].get('fluegel') for i in ii): pass                       # Flügel: Dach je Flügel prüft H20
+                    elif art == 'eck' and viereck and (not ko.get('f') or quer): E['H14'].append((hid, 'Eckhaus ohne Dach längs der Straße'))
+                    if quer and fr.length > 11.5 and not any(K[i].get('fluegel') for i in ii): E['H14'].append((hid, 'Giebel auf %.1f m Front' % fr.length))
                     hinten = [LineString(ab) for ab in _segs(Pg.boundary.difference(fr.buffer(1))) if abs((ab[1][0] - ab[0][0]) * d[0] + (ab[1][1] - ab[0][1]) * d[1]) > 0.7 * ((ab[1][0] - ab[0][0]) ** 2 + (ab[1][1] - ab[0][1]) ** 2) ** .5 and fr.distance(LineString(ab)) > 8]
                     for i in ii:
                         if K[i]['teil'] == 'fluegel':
@@ -112,19 +188,67 @@ def pruefe(H, D, Z, M=3.0):
             if K[i].get('k', 1) and K[i]['unten'] < d['z'] + 3.55 and P[i].intersection(q).area > 0.3: E['H8'].append((d['block'], K[i]['haus'])); break
     BP = {b['id']: mp(b['p']) for b in D['bloecke']}                                     # H12: Zugang ins Blockinnere
     for bid in H['bloecke']:
-        if next(b for b in D['bloecke'] if b['id'] == bid)['nutzung'] not in BLOCKRAND: continue
+        nb = next(b for b in D['bloecke'] if b['id'] == bid)['nutzung']
+        if nb not in BLOCKRAND: continue
         eg = [P[i] for i, k in enumerate(K) if k['block'] == bid and k['teil'] != 'og']
         if not eg: continue
         frei = BP[bid].difference(shapely.union_all(eg).buffer(0.05))
         for q in getattr(frei, 'geoms', [frei]):
-            if q.area >= 60 and q.boundary.intersection(SR).length < 2.5: E['H12'].append((bid, round(q.area)))
+            if q.area >= 60 and q.boundary.intersection(SR).length < (1.2 if nb == 30 else 2.5): E['H12'].append((bid, round(q.area)))   # Altstadt: Durchgang 1,5 m (20:32)
+        if nb != 30 and not autozugang(BP[bid], eg, SR): E['H24'].append(bid)
+        alle = shapely.union_all([P[i] for i, k in enumerate(K) if k['block'] == bid])
+        frei2 = BP[bid].difference(alle.buffer(0.05))
+        if not any(q.area >= HOF_MIN and not q.buffer(-HOF_BREIT / 2).is_empty for q in getattr(frei2, 'geoms', [frei2])): E['H19'].append(bid)
+    for d in H.get('durchfahrten', []):                                                    # H21: Breite und Lage der Einfahrt
+        q = Polygon(d['kasten']); b = _breite(q); n = d.get('nutzung')
+        soll = (1.5 if n == 30 else 3.5) if d.get('auto') else (2.5 if n == 30 else 3.5)
+        if abs(b - soll) > 0.1: E['H21'].append((d['block'], d['haus'], 'Breite %.2f statt %.1f' % (b, soll)))
+        if d.get('auto') and n != 30 and d.get('seite', 99) > 0.6: E['H21'].append((d['block'], d['haus'], 'nicht an der Hausseite (%.1f m)' % d.get('seite', 99)))
+    kaesten = [Polygon(d['kasten']) for d in H.get('durchfahrten', [])]                    # H23: Durchfahrten von Hand
+    egk = [P[i] for i, k in enumerate(K) if k['teil'] in ('vorder', 'eg', 'fluegel') and k['unten'] < 3]
+    egt = shapely.STRtree(egk) if egk else None
+    for d0 in D.get('durchfahrten', []):
+        if d0['block'] not in H['bloecke']: continue
+        q = Point(d0['p'])
+        if any(k_.buffer(0.3).contains(q) for k_ in kaesten): continue
+        nah = [egk[i] for i in egt.query(q.buffer(d0.get('b', 3) / 2 - 0.1))] if egt else []
+        if any(x.distance(q) < d0.get('b', 3) / 2 - 0.1 for x in nah): E['H23'].append((d0['block'], [round(v, 1) for v in d0['p']]))
+    pl = [i for i, k in enumerate(K) if k['nutzung'] == 35]                                 # H17: Platte
+    if pl:
+        endstelle = Point(next(o['p'] for o in (L or json.load(open('art/karte3/lage.json')))['orte'] if 'Endstelle' in o['n']))
+        hoefe = {}
+        for i in pl:
+            if K[i]['teil'] == 'riegel': hoefe.setdefault(K[i].get('hof'), []).append(i)
+        for h, ii in hoefe.items():
+            if h is None or len(ii) != 4: E['H17'].append((h, '%d Riegel statt 4' % len(ii))); continue
+            for i in ii:
+                nb = sorted(P[i].distance(P[j]) for j in ii if j != i)[:2]
+                if not all(6 - 0.2 <= x <= 10 + 0.2 for x in nb): E['H17'].append((h, 'Ecklücken %s' % [round(x, 1) for x in nb]))
+        ri = [i for i in pl if K[i]['teil'] == 'riegel']
+        for a_ in ri:
+            for b_ in ri:
+                if a_ < b_ and K[a_].get('hof') != K[b_].get('hof') and P[a_].distance(P[b_]) < 20 - 0.2: E['H17'].append((K[a_]['hof'], K[b_]['hof'], 'Höfe %.1f m' % P[a_].distance(P[b_])))
+        gruppen = {}
+        for i in pl:
+            if K[i]['teil'] == 'hochhaus': gruppen.setdefault(K[i]['block'], []).append(i)
+        for bid, ii in gruppen.items():
+            if not 3 <= len(ii) <= 5: E['H17'].append((bid, '%d Hochhäuser' % len(ii)))
+            for a_ in ii:
+                for b_ in ii:
+                    if a_ < b_ and P[a_].distance(P[b_]) < 20 - 0.2: E['H17'].append((bid, 'Hochhäuser %.1f m' % P[a_].distance(P[b_])))
+            db = BP[bid].distance(endstelle)
+            for i in ii:
+                if P[i].distance(endstelle) > db + 70: E['H17'].append((bid, K[i]['haus'], 'Hochhaus %.0f m von der Endstelle' % P[i].distance(endstelle)))
+            hoch = max(ii, key=lambda i: K[i]['stock'])
+            if K[hoch]['stock'] != 18 or P[hoch].distance(endstelle) > min(P[i].distance(endstelle) for i in ii) + 0.5: E['H17'].append((bid, 'Hochhaus mit 18 nicht am nächsten zur Endstelle'))
     hof = {h['block']: Polygon(h['p']) if isinstance(h['p'][0][0], (int, float)) else mp(h['p']) for h in H.get('riegel_hof', [])}
     for r in H.get('ersatz_grund', []):
         if r['art'] != 'hof' and GP[r['id']].boundary.intersection(SR).length < 2: E['H10'].append((r['id'], 'Grundstück ohne Front'))
     for b, h in hof.items():
         if h.boundary.intersection(SR).length < 3: E['H10'].append((b, 'Hof ohne Zugang'))
     n_gr = sum(1 for g in G.values() if g['nutzung'] in BLOCKRAND and g['art'] != 'hof' and g['block'] in H['bloecke'])
-    if n_gr >= 100 and (front_haus / front_ges < 0.75 or not 0.015 <= leer / n_gr <= 0.065): E['H6f'] = [(round(100 * front_haus / front_ges), round(100 * leer / n_gr, 1))]
+    if n_gr >= h6_min and (front_haus / front_ges < 0.75 or not 0.015 <= leer / n_gr <= 0.065): E['H6f'] = [(round(100 * front_haus / front_ges), round(100 * leer / n_gr, 1))]
+    E['summen'] = summen; E['gross'] = gross
     E['H6'] = dict(front_bebaut_prozent=round(100 * front_haus / front_ges, 1) if front_ges else None, leer=leer, grundstuecke=n_gr, leer_prozent=round(100 * leer / n_gr, 1) if n_gr else None)
     return E
 
@@ -174,7 +298,7 @@ def gegenprobe(H, D, Z):
             k = h['koerper'][tief[0]]; g = mp(next(x for x in D['grundstuecke'] if x['id'] == k['grund'])['p']) if k['grund'] < 900000 else mp(next(x for x in h['ersatz_grund'] if x['id'] == k['grund'])['p'])
             fr = g.boundary.intersection(mp(D['strassenraum']).buffer(0.3)); q = max(getattr(fr.buffer(5).intersection(g), 'geoms', [fr.buffer(5).intersection(g)]), key=lambda x: x.area); k['p'] = [list(c) for c in q.exterior.coords[:-1]]
         lauf('H13', flach)
-    eckd = keys(lambda k: k.get('eck') and k.get('f'))
+    eckd = keys(lambda k: k.get('eck') and k.get('f') and not k.get('fluegel'))
     if eckd: lauf('H14', lambda h: [h['koerper'][eckd[0]].pop(x) for x in ('f', 'fr', 'fn')])
     fl = keys(lambda k: k['teil'] == 'fluegel')
     if fl:
@@ -182,6 +306,42 @@ def gegenprobe(H, D, Z):
             k = h['koerper'][fl[0]]; v = next(x for x in h['koerper'] if x['haus'] == k['haus'] and x['teil'] in ('vorder', 'og')); c = Polygon(k['p']).centroid; t = v['tuer']
             L_ = ((c.x - t[0]) ** 2 + (c.y - t[1]) ** 2) ** .5; k['p'] = [[x + (c.x - t[0]) / L_ * 4.5, y + (c.y - t[1]) / L_ * 4.5] for x, y in k['p']]
         lauf('H15', nach_hinten)
+    if H.get('ersatz_grund'):                                   # H10 (zweiter Prüfer 5): ein Ersatz-Grundstück von der Straße weg schieben
+        def weg(h): r = h['ersatz_grund'][0]; r['p'] = [[[[x + 1000, y + 1000] for x, y in ring_] for ring_ in teil] for teil in r['p']]
+        h = copy.deepcopy(H); weg(h); erg['H10'] = len(pruefe(h, D, Z)['H10']) > len(basis['H10'])
+    def halb(h): h['koerper'] = [k for k in h['koerper'] if k['nutzung'] not in BLOCKRAND or hash(k['haus']) % 2]
+    h = copy.deepcopy(H); halb(h); erg['H6f'] = 'H6f' in pruefe(h, D, Z, h6_min=0)          # H6 (zweiter Prüfer 5)
+    tf = keys(lambda k: k['teil'] == 'vorder' and k['nutzung'] in BLOCKRAND and not k.get('eck') and not k.get('voll'))
+    if tf:
+        def tiefer(h):
+            k = h['koerper'][tf[0]]; q = Polygon(k['p']); c = q.centroid; t = k['tuer']; L_ = math.dist((c.x, c.y), t) or 1
+            k['p'] = [list(x) for x in q.union(affinity_translate(q, (c.x - t[0]) / L_ * 6, (c.y - t[1]) / L_ * 6)).convex_hull.exterior.coords[:-1]]
+        lauf('H18', tiefer)
+    bl = [b for b in H['bloecke'] if next(x for x in D['bloecke'] if x['id'] == b)['nutzung'] in BLOCKRAND]
+    if bl:
+        def zubauen(h): b = next(x for x in D['bloecke'] if x['id'] == bl[0]); q = mp(b['p']).buffer(-0.5); q = max(getattr(q, 'geoms', [q]), key=lambda x: x.area); h['koerper'].append(dict(h['koerper'][br], p=[list(c) for c in q.exterior.coords[:-1]], haus='w', block=bl[0], teil='platzhalter'))
+        lauf('H19', zubauen)
+    ek = keys(lambda k: k.get('eck') and k.get('fluegel'))
+    if ek: lauf('H20', lambda h: [k.update(fluegel=0) for k in h['koerper'] if k['haus'] == h['koerper'][ek[0]]['haus']])
+    au = [i for i, d in enumerate(H.get('durchfahrten', [])) if d.get('auto')]
+    if au:
+        def schmal(h): d = h['durchfahrten'][au[0]]; q = Polygon(d['kasten']); d['kasten'] = [list(c) for c in shapely.affinity.scale(q, 0.6, 0.6).exterior.coords[:-1]]
+        lauf('H21', schmal)
+    lauf('H22', lambda h: h['koerper'][br].pop('wohnungen', None))
+    if any(d['block'] in H['bloecke'] for d in D.get('durchfahrten', [])):
+        def zumauern(h):
+            d0 = next(d for d in D['durchfahrten'] if d['block'] in H['bloecke']); q = Point(d0['p']).buffer(2.5, cap_style=3)
+            h['durchfahrten'] = []; h['koerper'].append(dict(h['koerper'][br], p=[list(c) for c in q.exterior.coords[:-1]], haus='v', unten=0.0))
+        h = copy.deepcopy(H); zumauern(h); erg['H23'] = len(pruefe(h, D, Z)['H23']) > len(basis['H23'])
+    b24 = [b for b in bl if next(x for x in D['bloecke'] if x['id'] == b)['nutzung'] != 30]
+    if b24:                                                   # H24: alle Durchfahrten und Lücken des Blocks zu
+        def zu24(h):
+            q = mp(next(x for x in D['bloecke'] if x['id'] == b24[0])['p']).buffer(-0.2); r_ = q.difference(q.buffer(-9)); x0, y0, x1, y1 = q.bounds; xm = (x0 + x1) / 2
+            r_ = [r_.intersection(box(x0 - 1, y0 - 1, xm - 0.01, y1 + 1)), r_.intersection(box(xm + 0.01, y0 - 1, x1 + 1, y1 + 1))]   # Ring in zwei Hälften (Körper ohne Loch)
+            for t_ in [g_ for x_ in r_ for g_ in getattr(x_, 'geoms', [x_]) if g_.geom_type == 'Polygon']: h['koerper'].append(dict(h['koerper'][br], p=[list(c) for c in t_.exterior.coords[:-1]], haus='u', block=b24[0], teil='platzhalter', unten=0.0))
+        lauf('H24', zu24)
+    rg = keys(lambda k: k['teil'] == 'riegel')
+    if rg: lauf('H17', lambda h: h['koerper'].pop(rg[0]))
     pl35 = keys(lambda k: k['teil'] == 'hochhaus')
     if pl35: erg['H5 Hochhaus'] = len(pruefe(dict(H, koerper=[dict(k, stock=14) if i == pl35[0] else k for i, k in enumerate(H['koerper'])]), D, Z)['H5']) > len(basis['H5'])
     return erg
@@ -193,6 +353,8 @@ if __name__ == '__main__':
         g = gegenprobe(H, D, Z); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(H, D, Z); fehl = 0
     print('Häuser %d, Körper %d, Blöcke %d' % (len({k['haus'] for k in H['koerper']}), len(H['koerper']), len(H['bloecke'])))
-    for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16') + (('H6f',) if 'H6f' in E else ()):
+    for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24') + (('H6f',) if 'H6f' in E else ()):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:6] if E[k] else '')); fehl += len(E[k])
-    print('H6  ', E['H6']); sys.exit(1 if fehl else 0)
+    print('H6  ', E['H6']); print('gross', len(E['gross']), 'Eckhäuser in einem Körper über 450 m² (nur gemeldet):', E['gross'][:6])
+    for v, sm in sorted(E['summen'].items()): print('     %-16s %s' % (v, sm))
+    sys.exit(1 if fehl else 0)

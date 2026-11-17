@@ -1679,3 +1679,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „4. Wächst mit der Karte“ – die Zahl der benannten Personen wächst mit der Karte (Zahl offen).
 - „5. Ja“ – Felder je Haus (Wohnungen, Bewohner, Arbeitsplätze, Stellplätze) schon in Runde 3.
 - Frage „Wann kommen Läden?“ „und andere betriebe?“ beantwortet; Reihenfolge Läden/Betriebe vor oder nach den Häusern offen (Vorschlag im Verbindungsplan Abschnitt 8).
+
+## 17.11.2026, 20:44 – Runde 3 der Häuser als Probe (Auftrag 2026-11-17-2044)
+- „Passt alles so, weiter gehts“ – Okay zur Reihenfolge (Probe 3 → Lage der Läden und Betriebe → Häuser in die Stadt → Fahren → Sonderbauten) und zu Probe 3 mit Einfahrt 3,5 × 3,6 m, Altstadt 1,5 m / 2,5 m.
+- Probe 3 gebaut (nur Probe): Prüfung H17–H24, alle H1–H24 = 0; zweiter Prüfer 21:17: **nicht baureif, knapp** – fünf Fragen offen (Endstelle, Eckdächer, Parkplatz der Platte, Läden in Eckhäusern, Breite der Hand-Durchfahrten); `bauzettel-haeuser-b.md`.
+- Eigene Wahl in der Probe (keine Quelle, zum Bestätigen): Eckhaus „groß“ ab 200 m² und zwei Fronten ab 12 m; Platte-Maße; 65 m² je Wohnung, 1,9 Bewohner; 1 Arbeitsplatz je 40 m² Laden; Hof-Stellplätze = halbe Hoffläche ÷ 25 m².

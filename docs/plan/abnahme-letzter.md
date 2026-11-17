@@ -1,15 +1,16 @@
-# Abnahme-Bericht 2026-11-17-2032 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-2044 (17.11.2026)
 
-Auftrag im Wortlaut: „1. schau erst nach quelle, dann mach | 2. Okay, auch recherchieren zuerst | 3. Probieren wir so, aber etwas voller. GTA style und realistisch | 4. Wächst mit der Karte | 5. Ja | Wann kommen Läden? | und andere betriebe?"
+Auftrag im Wortlaut: „Passt alles so, weiter gehts"
 
-**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Quelle für Einfahrt-Maße gesucht und im Verbindungsplan eingetragen | ✔ erfüllt | 1 |
-| 2 | Parken je Gebiet recherchiert, Quellen und Lücken eingetragen | ◐ teilweise | Für Gründerzeit-Höfe und Altstadt 1996 keine Zahl gefunden (nur Richtwert DDR-Neubaugebiet und Pkw-Dichte 1990); im Doc als Lücke benannt. |
-| 3 | Antworten 3–5 festgehalten (etwas voller, Benannte wachsen mit der Karte, Felder je Haus in Runde 3) | ✔ erfüllt | 1 |
-| 4 | Frage nach Läden und anderen Betrieben beantwortet (Stand der Pläne nachgesehen) | ✔ erfüllt | 1 |
+| 1 | Prüfung vor der Regel erweitert (H17–H24), mit Gegenprobe | ✔ erfüllt | 0 |
+| 2 | Probe 3 an denselben Stellen: Prüfung H1–H24 ohne Befund | ✔ erfüllt | 0 |
+| 3 | Probedatei mit Sprungpunkten, Planbild und Spielbilder | ✔ erfüllt | 2 |
+| 4 | Zweiter Prüfer vor dem Zeigen; Befunde behoben oder vorgelegt | ◐ teilweise | Urteil nicht baureif: Befunde nicht behoben, sondern dem Projektinhaber mit fünf Fragen vorgelegt (Bauzettel Häuser, Abschnitt Zweiter Prüfer Probe 3). |
+| 5 | Stadt, stand-l2.json und Hauptspieldatei unverändert | ✔ erfüllt | 0 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,12 +23,12 @@ Auftrag im Wortlaut: „1. schau erst nach quelle, dann mach | 2. Okay, auch rec
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-17-2032 ohne System (Frage oder Doku) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 20:47, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-17-2032 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-2032 ohne neue Bauregel |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-2044 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „Passt alles so, weiter gehts“ (20:44) für 5 gesperrte Dateien |
