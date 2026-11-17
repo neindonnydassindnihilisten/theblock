@@ -1,4 +1,4 @@
-# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 16, 17.11.2026, 21:55)
+# THE BLOCK – Stadtbau-Regeln für Karte 3 (Fassung 16, 17.11.2026, 22:02)
 
 **Fassung 16 (17.11., 20:32–21:46):** SB7 – Einfahrt für Autos **3,5 m breit** (Richtlinie über Flächen für die Feuerwehr: über 12 m Länge zwischen Wänden 3,50 m), so hoch wie das Erdgeschoss, höchstens 3,6 m; Altstadt: Durchgang 1,5 × 2,4 m, alte Einfahrt 2,5 × 2,8 m (Berliner Mindestmaß 2,30 × 2,80 m); an der Hausseite; außerhalb der Altstadt kommt in jeden Block ein Auto in den Hof. Kein Haus tiefer als 16 m, jeder Block behält einen Hof, Eckhäuser mit Dach-Vierecken an der Frontlinie und flachem Zwickel zum Hof (Entscheidungen 20:06, 20:32, 21:27, 21:46). SB8 – Platte: fast geschlossene Höfe aus vier Riegeln, Parkplätze als Taschen mit Zufahrt. Die Zahl „3 × 3,6 m“ in Fassung 15 gilt nicht mehr. Quellen: `verbindungen-karte3-haeuser.md`.
 

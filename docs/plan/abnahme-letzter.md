@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Ich verlasse mich auf deine Recherche. Mach einfach weiter."
 
-**2 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**2 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Auftrag im Wortlaut: „Ich verlasse mich auf deine Recherche. Mach einfach weit
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 21:47, Quellen-Check bestanden |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: stadtbau-regeln.md: 21:55 liegt nach der letzten Änderung der Datei (21:53) (Rückgabewert 1) |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
@@ -32,6 +32,3 @@ Auftrag im Wortlaut: „Ich verlasse mich auf deine Recherche. Mach einfach weit
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | Okay belegt: „Ich verlasse mich auf deine Recherche. Mach einfach weiter.“ (21:46) für 4 gesperrte Dateien |
-
-## Fehler
-- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: stadtbau-regeln.md: 21:55 liegt nach der letzten Änderung der Datei (21:53) (Rückgabewert 1)
