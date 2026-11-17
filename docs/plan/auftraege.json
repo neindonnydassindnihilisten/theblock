@@ -17132,6 +17132,109 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-17-1115",
+   "zeit": "2026-11-17 11:15",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Wasser einfach: Wasser endet, wo das Gelände steigt (nur Probe, Schalter)",
+   "wortlaut": "Vielleicht doch zuerst wasser",
+   "okay": {
+    "wortlaut": "Vielleicht doch zuerst wasser",
+    "zeit": "11:15",
+    "auf": "Angebot 11:05: „eine einzelne kleine Änderung: Das Wasser hört dort auf, wo das Gelände steigt … Vor dem Bau würde ich es nur messen und dir zeigen.“"
+   },
+   "fuer": "Variante hinter Schalter WASSER_GELAENDE=1 bauen (Spieldatei bleibt), messen (Rand, Gruben, Wasser über Land), Bilder, zweiter Prüfer, zeigen, Okay abwarten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung um Gruben und Wasser über Land erweitern, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/ausgangswert-1115.json"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Variante hinter Schalter",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/probe-gelaende-1115.diff"
+      }
+     ],
+     "fehlt": "Variante nicht brauchbar, zurückgenommen."
+    },
+    {
+     "nr": 3,
+     "text": "Messung, Bilder, zweiter Prüfer",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/pruefung-1115-variante.json"
+      }
+     ],
+     "fehlt": "Kein zweiter Prüfer und keine Bilder: Messung schloss die Variante aus."
+    },
+    {
+     "nr": 4,
+     "text": "Doku, Hochladen, zeigen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Probe 2 „Wasser endet' docs/plan/bauzettel-wasser-form.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Wasser-Vieleck stand-l2.json (3 Teile, 68,5 ha), Spiegel je Feld (0 m und 2,5 m), Wassermaske im Bild boden.gruen (Blau), Gelände aus den Feldern; lage.json: Kai Stadthafen z 2045, Hafen West 1760.",
+    "f2": "Annahme „Gelände als Ufer reicht“ – widerlegt: Wasser läuft bis 3 m auf Land (1 637 m²).",
+    "f3": "Ursache des welligen Rands: Gauß-Maske aus Feldern (welt3.py); tiefere Ursache: Lageplan-Ufer nicht auf dem 3-m-Raster des Generators.",
+    "f4": "pruef_wasser.py vor dem Bau, Ausgangswert 1 835 / 409 m², Gegenprobe schlägt an.",
+    "f5": "Bilder von oben vorher/nachher art/karte3/wasser/vorher-nachher.png; aus Sicht der Figur nicht gemacht (Gruben fand der Prüfer per Messung).",
+    "f6": "Nur Schalter, Spieldatei nie geändert; zurückgenommen."
+   },
+   "pruefer_vorab": "Kein zweiter Prüfer: die eigene Messung schloss die Variante schon aus (Wasser auf Land 87→1 637 m²); nichts wird gezeigt oder übernommen.",
+   "pruefer_nachher": "Kein zweiter Prüfer: die eigene Messung schloss die Variante schon aus (Wasser auf Land 87→1 637 m²); nichts wird gezeigt oder übernommen."
   }
  ]
 }

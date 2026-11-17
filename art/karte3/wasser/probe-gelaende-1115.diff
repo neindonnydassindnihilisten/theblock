@@ -1,0 +1,27 @@
+diff --git a/tools/karte3/welt3.py b/tools/karte3/welt3.py
+index c4195a8..d43fe79 100644
+--- a/tools/karte3/welt3.py
++++ b/tools/karte3/welt3.py
+@@ -44,6 +44,14 @@ for _j in range(H):
+ # so liegt die Uferlinie dort, wo das Gelände den Spiegel schneidet, statt als Treppe auf den Feldgrenzen. Was Wasser IST (Laufen, Prüfungen), ändert sich nicht.
+ _sp = np.where(np.isnan(SPIEGEL), -99, SPIEGEL); _n = ndi.grey_dilation(_sp, size=3); _rand = np.isnan(SPIEGEL) & (_n > -50) & (Z - _n < 1.0) & (Z > _n) & (BRUCH == 0)
+ for _j, _i in zip(*np.nonzero(_rand)): SPIEGEL_RUNS += [int(round(float(_n[_j, _i]) * 10)), int(_j), int(_i), int(_i)]
++# Probe „Wasser endet, wo das Gelände steigt“ (Auftrag 2026-11-17-1115, nur mit WASSER_GELAENDE=1): Spiegel auch auf Randfeldern, die tiefer als das Wasser
++# liegen oder an einer Mauerkante (heute trockene Gruben, pruef_wasser.py: 1 037 m²); Höhe = niedrigster Nachbarspiegel (am Wehr nicht der Teich über dem Graben).
++WASSER_GELAENDE = os.environ.get('WASSER_GELAENDE') == '1'
++if WASSER_GELAENDE:
++    _nmin = ndi.grey_erosion(np.where(np.isnan(SPIEGEL), 99, SPIEGEL), size=3)
++    _rand2 = np.isnan(SPIEGEL) & (_nmin < 50) & (Z - _nmin < 1.0) & ~_rand
++    for _j, _i in zip(*np.nonzero(_rand2)): SPIEGEL_RUNS += [int(round(float(_nmin[_j, _i]) * 10)), int(_j), int(_i), int(_i)]
++    print('Wasser (Probe): %d Randfelder dazu' % int(_rand2.sum()))
+ 
+ # ---------- Bodenkarte (Kodierung wie welt_boden.py: R Fahrbahnkante, G Gehweg-Außenkante, B Bodenart außen) ----------
+ def _verl(p, l):
+@@ -212,6 +220,7 @@ print('Grünränder auf Feldgrenzen: %.1f %% (ohne Glätten: %.1f %%)' % (_trepp
+ # An geraden Kaimauern liegt die Kante genau auf der Mauer; an schrägen Ufern wird sie glatt statt treppig. Nur Darstellung.
+ _wm = ~np.isnan(SPIEGEL)                               # Wasser, wo die Karte einen Spiegel hat (auch unter Brücken, Feldart 9); der Streifen unter der Böschung zählt nicht – mit ihm wird das Ufer wieder treppig
+ _wf = ndi.gaussian_filter(np.repeat(np.repeat(_wm, WB.S, 0), WB.S, 1).astype(float), _sig) - .5
++if WASSER_GELAENDE: _wf = np.full_like(_wf, .5)      # Probe 1115: keine Maske, das Gelände verdeckt das Wasser
+ _gb = io.BytesIO(); Image.fromarray(np.dstack([np.clip(np.round(128 + _gf * 254), 0, 255).astype(np.uint8), _bng.astype(np.uint8), np.clip(np.round(128 + _wf * 254), 0, 255).astype(np.uint8)])).save(_gb, 'PNG', optimize=True)
+ BODEN = dict(**({'formcodes': _fcodes} if FORMEN else {}), src='data:image/png;base64,' + base64.b64encode(_bb.getvalue()).decode(), s=WB.S, k=WB.K, parkplatz=WB.PARKPLATZ, pflaster=PFLASTER, nutzf=[[u['code']] + u['farbe'] for u in K.get('nutzungen', [])],
+              gruen='data:image/png;base64,' + base64.b64encode(_gb.getvalue()).decode())
