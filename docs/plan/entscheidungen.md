@@ -1575,3 +1575,11 @@ Wortlaut: „1. Okay 2. Meinte das kleine dreieck innerhalb des roten kreises 3.
 - **Wasser** als eigene Fläche mit Uferkante – eigener kleiner Bauzettel nach der Teilung (`bauzettel-wasser-form.md`, zum Okay).
 - **Eigene Boote** als Wunsch in die Pläne (`ideen.md`, nicht beschlossen).
 - **Prüfer `pruef_l3.py`:** Wege-Ausnahme nur für Felder, deren Inneres die Mittellinie schneidet.
+
+## 17.11.2026, 03:05 – Stand L3 gesichert; gerade Rückgrenze; Neubau der Teilung; Wasser (Auftrag 2026-11-17-0304)
+Wortlaut: „Speichere diese Version ab, damit wir hier immer zurückkehren können. Dann okay zu allem“.
+- **Gesichert:** Zweig `claude/karte3-stand-l3` und Ordner `art/karte3/staende/stand-l3/` (Spieldatei L3, Kartendaten, Geometrie L1/L2, beide Fassungen der Teilung, Anleitung zum Zurückkehren).
+- **„okay zu allem“ auf die drei Fragen der Antwort von 03:00:**
+  1. **Gerade Rückgrenze in der Blockmitte statt Sprung von rund 10 m** – SB5 und SB16 geändert (`stadtbau-regeln.md` Fassung 14). Die Entscheidung von 16.11., 21:14 (Sprung nach Hamburg) und 19:04 (springend) ist damit ersetzt; 35 m Tiefe gilt weiter.
+  2. **Neubau der Teilung** statt weiter flicken: Bauzettel `bauzettel-teilung-neubau.md` zum Okay (Bau erst nach Okay zum Bauzettel).
+  3. **Wasser-Bauzettel** (`bauzettel-wasser-form.md`) angenommen; gebaut wird nach der Teilung.

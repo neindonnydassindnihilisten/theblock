@@ -8,7 +8,7 @@
 | `karte.json` | Kartenordner L3 (`art/karte3/l3/karte.json`): Felder, Nutzung, Grundstücke aus der Geometrie |
 | `stand-l1.json`, `stand-l2.json` | Geometrie: Straßenraum, Blöcke, Wasser, Grün (L1) und Teilung der Stadt (L2, zweite Probe) |
 | `geo_teilung-l2.py.txt` | Teilung, mit der `stand-l2.json` gebaut ist (Commit bcca57c) |
-| `geo_teilung-probe-l2d.py.txt` | Teilung der Probe L2d (17.11., 02:58; zweiter Prüfer: nicht zeigbar) |
+| `geo_teilung-probe-l2d.py.txt` | Teilung der Probe L2d (Datei zuletzt geändert 17.11., 02:43; zweiter Prüfer: nicht zeigbar) |
 
 **Zurückkehren:**
 - ganzer Stand: Zweig `claude/karte3-stand-l3` (`git checkout claude/karte3-stand-l3`);

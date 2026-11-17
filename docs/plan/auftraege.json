@@ -16151,29 +16151,102 @@
     {
      "nr": 1,
      "text": "Stand sichern: Zweig claude/karte3-stand-l3 und Kopie in art/karte3/staende/",
-     "status": "offen",
-     "fehlt": "noch nicht begonnen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/staende/stand-l3/der-block-karte3-l3.html"
+      },
+      {
+       "art": "befehl",
+       "befehl": "cmp -s art/karte3/staende/stand-l3/der-block-karte3-l3.html dist/der-block-karte3.html && echo gleich",
+       "erwartet": [
+        "gleich"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Entscheidungen festhalten (ohne Sprung, Neubau, Wasser), SB5 ändern",
-     "status": "offen",
-     "fehlt": "noch nicht begonnen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'Fassung 14' docs/plan/stadtbau-regeln.md && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Bauzettel Neubau der Teilung zum Okay (Quellen, Annahmen, Prüfungen)",
-     "status": "offen",
-     "fehlt": "noch nicht begonnen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-neubau.md"
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Übergabe, Hochladen",
-     "status": "offen",
-     "fehlt": "noch nicht begonnen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 29'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
     }
    ],
-   "status": "offen"
+   "status": "erfüllt",
+   "okay": {
+    "wortlaut": "Dann okay zu allem",
+    "zeit": "03:04",
+    "auf": "Fragen 1–3 der Antwort von 03:00: gerade Rückgrenze statt Sprung; Neubau der Teilung mit eigenem Bauzettel; Wasser-Bauzettel (Bau nach der Teilung)"
+   },
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 beim Ändern um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 beim Ändern um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 beim Ändern um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 beim Ändern um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 beim Ändern um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: aktueller Stand (Commit bab96b1) zum Sichern; stand-l1.json und karte.json für die Annahmen des Neubaus (Zahl regelmäßiger Stücke, Tiefen).",
+    "f2": "Annahmen: 228 regelmäßige und 12 schiefe Stücke, Tiefen unter 36 m 41, über 70 m 35 – an den Daten gemessen; polygonize per Import geprüft, Geschwindigkeit nicht geprüft.",
+    "f3": "Regeländerung SB5/SB16: gerade Rückgrenze in der Blockmitte ohne Sprung (Entscheidung 03:04); Neubau nur als Bauzettel, kein Code geändert.",
+    "f4": "Prüfung P15 (Rückgrenze gerade) wird vor dem Bau geschrieben; Ausgangswerte liegen vor (ausgangswerte-l2d-stadt.json, ausgangswerte-l2d-probe.json).",
+    "f5": "Sicherung geprüft: Zweig claude/karte3-stand-l3 auf GitHub zeigt denselben Commit; Ordner staende/stand-l3 mit Spieldatei, byte-gleich zu dist.",
+    "f6": "Kleinster Schritt: nur Sicherung und Doku (Entscheidungen, Stadtbau-Regeln, Bauzettel, Übergabe); Code, Karte und Spieldatei unverändert."
+   }
   }
  ]
 }
