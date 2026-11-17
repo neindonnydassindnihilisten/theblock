@@ -1,8 +1,8 @@
 # Abnahme-Bericht 2026-11-17-1933 (17.11.2026)
 
-Auftrag im Wortlaut: „Bild 1: Riegelhäuser doch schlechte Idee, lass wie geplant normale Häuser blockweise aufbauen | Bild 2: Geschlossener Hausring ohne Zugang | 1. Ganz bebaut | 3. Wir haben realistische Referenzen dafür, orientiere dich daran | 4. siehe bilder | Antworten: Blockrand wie Gründerzeit (Recommended) | Automatische Durchfahrt (Recommended)"
+Auftrag im Wortlaut: „Bild 1: Riegelhäuser doch schlechte Idee, lass wie geplant normale Häuser blockweise aufbauen | Bild 2: Geschlossener Hausring ohne Zugang | 1. Ganz bebaut | 3. Wir haben realistische Referenzen dafür, orientiere dich daran | 4. siehe bilder | Antworten: Blockrand wie Gründerzeit (Recommended) | Automatische Durchfahrt (Recommended) | 19:35: Solche komischen Formen entstehen oft an solchen Stellen"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -26,8 +26,5 @@ Auftrag im Wortlaut: „Bild 1: Riegelhäuser doch schlechte Idee, lass wie gepl
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-17-1933 braucht keinen Lesenachweis |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1933 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-17-1933 (19:34) nicht erwähnt (Rückgabewert 1) |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
-
-## Fehler
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-17-1933 (19:34) nicht erwähnt (Rückgabewert 1)

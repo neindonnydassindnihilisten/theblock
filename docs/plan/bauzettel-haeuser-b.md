@@ -86,3 +86,4 @@ Entschieden (Wortlaut in `entscheidungen.md`): Bahnhofsviertel **Blockrand wie G
 3. Platte: zuerst die Vorbildbilder ansehen und messen (Riegel je Hof, Abstände, Stellung der Hochhäuser), dann die Regel.
 4. Altstadt: Eckhaus ganz bebaut und mit Dach; breite Fronten traufständig; Lücken auf 2–6 % (die „zu flach“-Fälle entfallen).
 5. Probe an denselben sechs Stellen, zweiter Prüfer, Bilder, Okay – erst dann die Stadt.
+6. (Bild 3, 19:35) Kein Resthof unter 5 m Tiefe: Eck- und Kopfgrundstücke ganz bebaut, Reihenhäuser bis zur Rückgrenze, wenn sonst nur ein Streifen bliebe – **Vorschlag, Okay offen**; neue Prüfung H16 „kein freier Streifen unter 5 m hinter einem Haus“.
