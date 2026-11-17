@@ -17,7 +17,7 @@
 | `test/grund-editor.cjs <html> <block>` | Editor: löschen, zeichnen, rückgängig, Hof, Durchfahrt, speichern | nach Änderungen am Editor |
 | `tools/karte3/mess_faecher.py`, `mess_bloecke.py`, `mess_anteile.py`, `mess_knicke.py` | Messungen: Fächer und große Ecken, Blockmaße, Flächenanteile je Gebiet, Knicke der Straßen | bei Bedarf |
 | `tools/karte3/pruef_bau.py`, `pruef_boden.py`, `pruef_formen.py` | Prüfer der Feld-Teilung (Stand A) und der Boden-Proben vom 16.11. | **Verlauf** – der Stand aus der Geometrie wird mit `pruef_geo.py` und `pruef_l3.py` gemessen |
-| **geplant:** pruef_haeuser.py | H1–H9 für Lieferung B (`bauzettel-haeuser-b.md`) | vor dem Bau der Häuser zu schreiben |
+| `tools/karte3/pruef_haeuser.py <haeuser.json> [--gegenprobe]` (17.11.) | Häuser: H1 auf dem Grundstück, H2 keine Überlappung, H3 Tür, H4 Fußboden an der Tür, H5 Geschosse und Höhe, H6 Front bebaut und Lücken (nur gemeldet), H7 Wand auf der Grundstückslinie, H8 Durchfahrt frei, H9 Hof ohne Haus, H10 Riegel-Grundstücke, H11 Platzhalter | nach jedem Lauf von `haeuser.py` |
 | `tools/abnahme.py`, `tools/regelcheck.py`, `tools/quellencheck.py`, `tools/start.py` | Regeln: Auftrag, Okay-Sperre, Startbefehl, Leseliste, Bauzettel, Probe, Übergabe, Quellen | bei jedem Auftrag |
 
 **Was keine Prüfung abdeckt:** wie es aussieht (Bilder, dein Blick); ob es flüssig läuft (nur auf deinem Rechner); Verhalten, das in keinem Lauf vorkommt.

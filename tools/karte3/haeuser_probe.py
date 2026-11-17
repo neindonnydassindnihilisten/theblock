@@ -1,0 +1,29 @@
+# Vorbild: SB7, SB8, SB8b – Probedatei der Häuser (Auftrag 2026-11-17-1858): setzt die Körper aus haeuser.json in eine Kopie der Karte (art/karte3/l3) und baut
+# eine eigene Spieldatei. art/karte3/l3 und dist/der-block-karte3.html bleiben unverändert.
+"""Aufruf: python3 tools/karte3/haeuser_probe.py <haeuser.json> <arbeitsordner> [--aus dist/der-block-karte3-probe-haeuser.html]"""
+import json, os, sys, shutil, subprocess
+from shapely.geometry import Point, Polygon, MultiPolygon
+import shapely.ops
+SOLL = {'altstadt': 'Altstadt mit deinen Höfen (Block 224): Giebelhäuser an der Front, dahinter 3 m Hof; Eckhäuser an beiden Straßen; grüne Höfe ohne Haus.',
+        'markt': 'Altstadt am Markt: Eckhäuser, Platzhalter-Körper auf der Rathaus-Fläche.',
+        'gruender': 'Gründerzeit: Vorderhäuser 4–5 Geschosse, Seitenflügel nur auf Grundstücken ab 30 m Tiefe.',
+        'hand249': 'Block 249 von Hand: Hof ohne Haus; Durchfahrt 3 × 3,6 m im Erdgeschoss, darüber geht das Haus weiter – hindurchgehen.',
+        'wohnhof': 'Wohnhof der 50er: Riegel am Blockrand, Lücken an den Ecken, je Riegel ein Grundstück (Probe an 2 Blöcken).',
+        'platte': 'Platte Ost an der Endstelle: Riegel 5–6 Geschosse am Rand, Hochhausgruppe 10–11 Geschosse und eines mit 18.'}
+if __name__ == '__main__':
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
+    a = sys.argv[1:]; H = json.load(open(a[0])); ord_ = a[1]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-karte3-probe-haeuser.html'
+    shutil.rmtree(ord_, ignore_errors=True); shutil.copytree('art/karte3/l3', ord_)
+    K = json.load(open(os.path.join(ord_, 'karte.json'))); D = json.load(open('art/karte3/geo/stand-l2.json'))
+    SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(-2.5)          # Sprungpunkt mitten auf dem Gehweg oder der Fahrbahn
+    for k in H['koerper']:
+        K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1, **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn']} if k.get('f') else {})))
+    neu = []
+    for n, x, y, r in H['stellen']:
+        if n not in SOLL: continue
+        q = shapely.ops.nearest_points(SR, Point(x, y))[0]
+        neu.append(dict(n='Test: Häuser – ' + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=SOLL[n] + ' Probe: nur an sechs Stellen stehen Häuser.', fehlt='Bilder auf den Häusern, Läden, Sonderbauten; der Rest der Stadt'))
+    K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
+    json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)
+    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:]); sys.exit(r.returncode)

@@ -1,6 +1,6 @@
-# THE BLOCK – Gebiete und Bausätze für Karte 3 (Fassung 2, 17.11.2026; Antworten der Fragerunde 18:45)
+# THE BLOCK – Gebiete und Bausätze für Karte 3 (Fassung 3, 17.11.2026; Antworten 18:45 und 18:59)
 
-**Status:** Zuordnung der Gebiete weiter Vorschlag (nicht gefragt). **Entschieden 17.11., 18:45:** Altstadt gemischt (Backstein und Putz, dazu einzelne Fachwerkhäuser); Siedlungshaus als eigener Bausatz; Bahnhofsviertel je Riegel ein Grundstück; Platte Ost mit einem 18-Geschosser; Hafenleute wohnen in der Hafenvorstadt; Hafenkneipen am Stadthafen und in Hafen West; Bäckerei-Filialen je Wohngebiet. Ersetzt für Karte 3 die Zuordnung „Bausatz → Viertel“ in `architektur.md` Abschnitt 3 und die Steckbriefe in `viertel.md`, die beide Karte 2 beschreiben. **Weiter gültig aus `architektur.md`:** Grundmaße (Abschnitt 1: Geschosshöhen, Türen, Durchfahrt 3 × 3,6 m, Sockel), Aufbau eines Hauses (Abschnitt 2: Baukörper, Haut, Aufkleber), Prüfregeln (Abschnitt 7).
+**Status:** Zuordnung der Gebiete angenommen 17.11., 19:04 („viertel-karte3.md passt erstmal so“). **Entschieden 17.11., 18:45:** Altstadt gemischt (Backstein und Putz, dazu einzelne Fachwerkhäuser); Siedlungshaus als eigener Bausatz; Bahnhofsviertel je Riegel ein Grundstück; Platte Ost mit einem 18-Geschosser; Hafenleute wohnen in der Hafenvorstadt; Hafenkneipen am Stadthafen und in Hafen West; Bäckerei-Filialen je Wohngebiet. Ersetzt für Karte 3 die Zuordnung „Bausatz → Viertel“ in `architektur.md` Abschnitt 3 und die Steckbriefe in `viertel.md`, die beide Karte 2 beschreiben. **Weiter gültig aus `architektur.md`:** Grundmaße (Abschnitt 1: Geschosshöhen, Türen, Durchfahrt 3 × 3,6 m, Sockel), Aufbau eines Hauses (Abschnitt 2: Baukörper, Haut, Aufkleber), Prüfregeln (Abschnitt 7).
 
 Grundlage: die 19 Gebiete in `art/karte3/lage.json` (Name, Beschreibung, Zeit) und die Nutzungen der Grundstücke in `art/karte3/geo/stand-l2.json` (gezählt 17.11.).
 
@@ -20,12 +20,13 @@ Grundlage: die 19 Gebiete in `art/karte3/lage.json` (Name, Beschreibung, Zeit) u
 ## Gebiete ohne Hausgrundstücke (Lieferung C oder später)
 Werk (Kesselhaus, Einzelstück), Brache (Hochbunker, besetzte Zeile, Buden), Bahngelände (Bahnhof, Stellwerk), Kleingärten West/Ost (Lauben: Bausatz Hinterhof), Wallanlagen, Volkspark, Feldrand (Garagenhof), Ostrand.
 
+## Entschieden 17.11., 18:59
+- **Altstadt:** „fast die hälfte der altstadthäuser sind fachwerkhäuser“ – knapp die Hälfte Fachwerk, der Rest Backstein und Putz. Der Bausatz „Fachwerk und Giebelhaus“ aus `architektur.md` gilt wieder; dazu kommt ein Giebelhaus aus Backstein und Putz. Im Rohbau trägt jedes Altstadthaus das Merkmal (fest je Haus, rund 45 %); zu sehen ist es erst mit dem Einkleiden.
+- **Zustand:** „Zustand von allem passt zum jeweiligen Viertel“ und „alles insgesamt ist ‚leicht abgefuckt-runtergekommen‘, siehe artstyle“ – Grundton überall leicht heruntergekommen (`stil.md`), je Gebiet nach seinem Charakter abgestuft. Stufen je Gebiet: Vorschlag von Claude vor dem Einkleiden (im Rohbau unsichtbar).
+
 ## Was neu wäre
-- **Giebelhaus der Altstadt:** `architektur.md` hat nur „Fachwerk und Giebelhaus“, und das ruht seit 11.11., 21:20 („erst mit späteren Altstadt-Bezirken“). Karte 3 hat aber eine Altstadt mit 1 331 Giebelhausgrundstücken. Vorschlag: eigener Bausatz Backstein/Putz nach den Hansestädten, kein Fachwerk.
-- **Siedlungshaus** (Siedlung der 30er, SB9): fehlt in `architektur.md`.
-- Die Zustände (gepflegt, abgewohnt, verfallen) je Gebiet stehen in Karte 2 als Zahlen (`viertel.md`); für Karte 3 noch offen – im Rohbau unsichtbar.
+- **Giebelhaus aus Backstein und Putz** (Altstadt, neben dem Fachwerk) und **Siedlungshaus** (Siedlung der 30er, SB9): fehlen in `architektur.md`.
 
 ## Noch offen
-1. Passt die Zuordnung je Gebiet (Tabelle oben)?
-2. Altstadt: Anteil und Lage der Fachwerkhäuser.
-3. Zustand der Häuser je Gebiet (gepflegt, abgewohnt, verfallen).
+1. Wo in der Altstadt das Fachwerk liegt (gleichmäßig gemischt oder eher in den Gassen als am Markt).
+2. Zustands-Stufen je Gebiet (Vorschlag folgt).

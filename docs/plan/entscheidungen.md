@@ -1640,3 +1640,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Sonderflächen bis Lieferung C:** „Platzhalter-Körper“.
 - **Probe:** „Ja, Probe bauen“ – Bauzettel anpassen, Prüfung schreiben, Probe an 6 Stellen, zweiter Prüfer; vor der ganzen Stadt wieder fragen.
 - **Parken:** „Am Straßenrand parken“ – keine Änderung am Netz. **Fahren, erste Fassung:** „Ein Auto, gutes Gefühl“ (kein Verkehr, kein Schaden).
+
+## 17.11.2026, 18:59 – Altstadt und Zustand (Auftrag 2026-11-17-1858, drei Nachrichten 18:59)
+- „fast die hälfte der altstadthäuser sind fachwerkhäuser“ – Altstadt: knapp die Hälfte Fachwerk, der Rest Backstein und Putz (präzisiert „Gemischt“ von 18:45). Der Bausatz Fachwerk ruht damit nicht mehr.
+- „Zustand von allem passt zum jeweiligen Viertel“ – der Zustand der Häuser folgt dem Charakter des Gebiets.
+- „Aber alles insgesamt ist ‚leicht abgefuckt-runtergekommen‘, siehe artstyle“ – Grundton der ganzen Stadt: leicht heruntergekommen (`stil.md`); kein Gebiet ist geleckt.
+- 19:04 „viertel-karte3.md passt erstmal so“ – die Zuordnung Gebiet → Bausatz gilt vorerst.

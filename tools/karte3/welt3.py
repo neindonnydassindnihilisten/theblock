@@ -28,8 +28,10 @@ HAUS = []
 for nr, b in enumerate(K['koerper']):
     if b['art'] not in ARTEN: ARTEN.append(b['art'])
     h = b['oben'] - b['unten']
-    HAUS.append(dict(p=b['p'], z=b['unten'], h=round(h, 2), u=b['unten'], s=int(b.get('stock') or max(1, round(h / 3.2))), a=ARTEN.index(b['art']), d=DAECHER.index(b.get('dach', 'flach')), nr=100001 + nr, k=int(b.get('k', 1))))
-GEBAEUDE = sum(1 for b in K['koerper'] if b['art'] == 'bahnhof')
+    if b.get('dach', 'flach') not in DAECHER: DAECHER.append(b['dach'])      # Häuser (Lieferung B, Probe 17.11.2026) bringen Dachfarben mit (rot, braun)
+    HAUS.append(dict(p=b['p'], z=b['unten'], h=round(h, 2), u=b['unten'], s=int(b.get('stock') or max(1, round(h / 3.2))), a=ARTEN.index(b['art']), d=DAECHER.index(b.get('dach', 'flach')), nr=100001 + nr, k=int(b.get('k', 1)),
+                     **({'f': b['f'], 'fr': b['fr'], 'fn': b['fn']} if b.get('f') else {})))   # Satteldach (nur Vierecke): First längs fr, Neigung fn – wie der Motor es für Karte 2 zeichnet
+GEBAEUDE = sum(1 for b in K['koerper'] if b['art'] == 'bahnhof' or b.get('haus'))
 
 # ---------- Wasser: Spiegel je Zeile ----------
 SPIEGEL_RUNS = []

@@ -18559,6 +18559,129 @@
    ],
    "status": "erfüllt",
    "ergebnis": "16 Antworten festgehalten (entscheidungen.md, bauzettel-haeuser-b.md Entwurf 2, viertel-karte3.md Fassung 2, Übergabe). Nichts gebaut."
+  },
+  {
+   "id": "2026-11-17-1858",
+   "zeit": "2026-11-17 18:59",
+   "system": "generator",
+   "schritt": "haeuser",
+   "neue_regel": false,
+   "lieferung": "Häuser (Lieferung B): Prüfung und Probe an 6 Stellen, Riegel-Regel an 2 Blöcken – nur Probe, Stadt unverändert",
+   "wortlaut": "Weiter. ich finde die \"viertel-karte3.md\" nicht | 18:59: fast die hälfte der altstadthäuser sind fachwerkhäuser | 18:59: Zustand von allem passt zum jeweiligen Viertel | 18:59: Aber alles insgesamt ist \"leicht abgefuckt-runtergekommen\", siehe artstyle | 19:04: viertel-karte3.md passt erstmal so",
+   "okay": {
+    "wortlaut": "Weiter.",
+    "zeit": "18:58",
+    "auf": "Vorschlag 18:53: Probe der Häuser bauen (Prüfung zuerst, Riegel-Regel an 2 Blöcken, Probe an 6 Stellen in eigener Datei, zweiter Prüfer, Bilder zeigen); zuvor in der Fragerunde „Ja, Probe bauen (Recommended)“."
+   },
+   "fuer": "Prüfung pruef_haeuser.py, Häuser-Regel als Probe, eigene Probedatei; viertel-karte3.md dem Projektinhaber geben.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "viertel-karte3.md für den Projektinhaber auffindbar (Datei und Projekt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'passt erstmal so' docs/plan/viertel-karte3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung pruef_haeuser.py mit Gegenprobe, vor dem Bau",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser/haeuser.json --gegenprobe | grep -c \"'H11': True\"",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probe an 6 Stellen in eigener Datei, Bilder",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -n 1 art/karte3/probe-haeuser/ladetest.txt",
+       "erwartet": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer, Befunde festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Zweiter Prüfer (Probe 1): nicht baureif' docs/plan/bauzettel-haeuser-b.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitenflügel höchstens halb so breit wie das Grundstück und mindestens 5 m vor der Rückgrenze; dahinter Hof",
+     "regel": "SB7: Haus an der Front 12–16 m, Eckhäuser der Altstadt traufständig, Seitenflügel-Maße, Hof mit Zugang; SB12 Wände auf den Linien",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt 3 × 3,6 m frei",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz ist ein Vorschlag; Altstadt braucht einen neuen Bausatz Giebelhaus, Entscheidung beim Projektinhaber",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Wände genau auf den Grundstückslinien (SB12), mit Kollision.",
+     "regel": "Lieferung B: Prüfung H1–H9 vor dem Bau, Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    }
+   },
+   "vorab": {
+    "f1": "stand-l2.json (3 288 Grundstücke mit Nutzung, Art, Vieleck; durchfahrten 38; Straßenraum), l3/hoehe.npy; gemessen im Bauzettel A1–A5.",
+    "f2": "Annahmen A1–A6 im Bauzettel; A6 (Durchfahrt: Körper über Kopfhöhe sperrt nicht) prüft die Probe im Spiel.",
+    "f3": "Neues System, keine Fehlerbehebung; Häuser entstehen im Generator aus den Grundstücken, die Welt liest nur (U2).",
+    "f4": "tools/karte3/pruef_haeuser.py H1–H11 mit Gegenprobe, vor der Häuser-Regel geschrieben; Ausgangswert: keine Häuser.",
+    "f5": "Je Probestelle ein Bild von oben und eines aus Sicht der Figur (Ladetest der Probedatei); der Projektinhaber sieht sie vor der Stadt.",
+    "f6": "Kleinster Schritt: Probe in eigener Datei und eigenem Ordner; stand-l2.json, art/karte3/l3 und dist/der-block-karte3.html werden nicht angefasst."
+   },
+   "pruefer_vorab": "Urteil: nicht baureif (Bericht 17.11., nach 19:10; 41 Befunde). Tragend: Altstadt-Ecken – 10 von 35 Eckgrundstücken ohne Haus (Tiefe − 3 m unter 5 m), 17 Häuser unter 8 m tief, alle Eckhäuser mit Flachdach statt traufständig (1.1–1.3, 2.1, 2.2); Riesengiebel auf breiten Fronten bis 29 m (1.4, 2.10); ein Eckhaus mit 57 m Front (1.6); Lücken 9,2 % statt 2–6 % (2.3); Wohnhof Block 28 nur zwei parallele Riegel = Zeilenbau (1.10), kein Eckbau mit Läden (2.6), Riegel 0 m von der Straße ohne Beleg (1.11); Platte: 9 Riegel um einen Hof von 200 × 190 m statt 3–6 je Hof (2.4), nur 3 von 5 Hochhäusern, 45° verdreht, 133–182 m von der Endstelle (1.8, 2.5); Seitenflügel bei 3 von 10 nur 4,2–4,4 m vor der Rückgrenze (2.8); Hofzugang nicht geprüft (2.9); viele Maße ohne Quelle (3.1–3.7, 3.9); die Prüfung misst keinen dieser Punkte (4.1–4.10: Haustiefe, Resthof, Firstrichtung, Flügelmaße, Riegel je Hof; H6 nur gemeldet; H5 zu weit; Gegenprobe dünn). Befund 3.8 (Fachwerk 45 %) ist kein Fehler: Antwort 18:59 „fast die hälfte“.",
+   "ergebnis": "Probe 1 gebaut und gezeigt; zweiter Prüfer: nicht baureif. Stadt, stand-l2.json und Hauptspieldatei unverändert. Nächster Schritt: Entscheidungen des Projektinhabers, dann Probe 2.",
+   "neue_regel_hinweis": "Dieser Auftrag baut nur die Probe; die Regel geht nicht in die Stadt. Der Auftrag für die Stadt trägt neue_regel und braucht das Okay zur Probe (probe_okay). Zweiter Prüfer: nicht baureif.",
+   "probe": {
+    "bild": "art/karte3/probe-haeuser/probe-bilder.png",
+    "stellen": [
+     "altstadt",
+     "markt",
+     "gruender",
+     "hand249",
+     "wohnhof",
+     "platte"
+    ]
+   }
   }
  ]
 }
