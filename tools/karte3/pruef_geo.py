@@ -298,7 +298,8 @@ def pruefe(St, bildstellen=False):
         if u.get('teilung') == 'ganz' or g.get('art') == 'eins' or g['P'].is_empty: continue
         P = g['P']; o = P.buffer(-2.9, join_style='mitre').buffer(2.9, join_style='mitre').intersection(P); arm = P.area - o.area
         if arm > 20 and arm > .10 * P.area: p13.append((g['id'], round(arm), P.representative_point()))
-        Q_ = o if g.get('gang') and not o.is_empty else P                          # Hof mit Gang: ohne den Gang
+        og = P.buffer(-3.2, join_style='mitre').buffer(3.2, join_style='mitre').intersection(P) if g.get('gang') else o   # Gang ist 6 m breit: 2,9 m schnitt
+        Q_ = og if g.get('gang') and not og.is_empty else P                        # ihn nicht ab (zweiter Prüfer, Auftrag 2026-11-17-0558); Hof mit Gang: ohne den Gang
         Q_ = max(BFo._teile(Q_), key=lambda x: x.area) if BFo._teile(Q_) else P
         f_ = Q_.area / max(Q_.minimum_rotated_rectangle.area, 1e-9)
         if f_ < .5: p14.append((g['id'], round(f_, 2), P.representative_point()))
@@ -323,7 +324,7 @@ def pruefe(St, bildstellen=False):
             if 180 - w_ > 5: p15.append((v_, round(180 - w_)))
     E['P15'] = dict(knicke=len(p15), beispiele=[[round(v_[0]), round(v_[1]), w_] for v_, w_ in p15[:8]])
     E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]], stellen=[[g_, round(x, 1), round(y, 1)] for g_, (x, y) in p4])
-    E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s), hof_nur_gezaehlt=hof_n, ein_grundstueck_je_block_nur_gezaehlt=eins_n)
+    E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s), hof_nur_gezaehlt=hof_n, ein_grundstueck_je_block_nur_gezaehlt=eins_n, tief_ids=p5t, breit_ids=p5b)
     E['P12'] = dict(zu_viele_ecken=len(p12), beispiele=[[i, k, round(p[0]), round(p[1])] for i, k, p in p12[:6]],
                     je_block_median=float(np.median(list(p12n.values()))) if p12n else 0, bloecke=len(p12n), grundstuecke=sum(p12n.values()))
     E['P7'] = dict(gruenderzeit=p7['n'], anteil_wie_vorbild=round(p7['innen'] / max(p7['n'], 1), 3))

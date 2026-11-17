@@ -1589,3 +1589,9 @@ Wortlaut: „los“ auf die drei Fragen der Antwort von 05:30 (keine Auswahl gen
 1. **Neubau nur für einfache Blöcke** (regelmäßig, mit Gegenseite, Fronten höchstens 25° zueinander, nicht gebogen); gebogene, keilförmige und unregelmäßige nach SB16 b als **wenige große Grundstücke** (die Zonen aus Rückgrenze und Kopfzone).
 2. **Hof mindestens 30 m breit** (eigene Wahl: rund halbe Seite von Hamburg Kohlhöfen, 58 × 62 m) statt eines 12-m-Streifens.
 3. **Grundstück mindestens 12 m tief** (A23, Haus 12–16 m).
+
+## 17.11.2026, 06:05 – Mischung und Hof (Auftrag 2026-11-17-0558)
+Wortlaut: „machs nicht zu kompliziert, auf den bildern sieht alles viel besser aus. 1. wie in L2 lassen, 2. Hof“
+- **Schwierige Blöcke wie L2:** Nur Blöcke mit Front-Teilung, deren Stücke alle „einfach“ sind (regelmäßig, Fronten parallel), bekommen den Neubau (`geo_teilung2.block_einfach`); alle anderen behalten ihre Grundstücke aus L2 (`staende/stand-l3/stand-l2.json`). „Wenige große Grundstücke“ (05:36) entfällt.
+- **Hof vor 35 m:** Reihen höchstens 35 m, dahinter ein Hof ab 12 m (ersetzt 30 m von 05:36); keine Flächenbedingung mehr für den Hof. Schräge Rückgrenzen: Hof wird ab 9 m erkannt (`HOF_SPANNE`).
+- „sieht viel besser aus“ = Okay zur Probe; Stadt und Spieldatei danach.

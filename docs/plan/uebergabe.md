@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 31, 17.11.2026, 05:46)
+# THE BLOCK – Übergabe (Fassung 32, 17.11.2026, 06:49)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -48,10 +48,12 @@
 
 **Probe 2, 17.11., 05:36 (Auftrag 2026-11-17-0536, „los“ auf drei Vorschläge):** einfache Blöcke mit dem Neubau, schwierige als „wenige große Grundstücke“, Hof ≥ 30 m, Mindesttiefe 12 m. **Zweiter Prüfer: nicht zeigbar** (Riesengrundstücke bis 33 × 117 m; Hof ≥ 30 m gegen 35 m Tiefe: Reihen bis 64 m). Nur gemessen: Mischung „einfache Blöcke neu, schwierige wie L2“ ist bei Kerben, Ecken, Armen, Füllung besser als L2, bei Tiefe (Hof-Regel) und spitzen Winkeln schlechter. Karte und Spieldatei unverändert (Stand L3).
 
-**Als Nächstes (Fragen an den Projektinhaber):**
-1. **Schwierige Blöcke** (gebogen, Keil, unregelmäßig; 87 von 296): wie L2 lassen (Mischung) oder erst ein Vorbild für Bogen- und Keilblöcke suchen?
-2. **Hof gegen 35 m:** bei Blöcken 70–100 m tief entweder ein schmaler Hof (12–30 m) oder Reihen tiefer als 35 m – was gilt?
-3. Danach Wasser (`bauzettel-wasser-form.md`, Okay liegt vor) und Hafen/Gewerbe.
+**Stadt gebaut 17.11., 05:58–06:49 (Auftrag 2026-11-17-0558, „machs nicht zu kompliziert … 1. wie in L2 lassen, 2. Hof“):** `art/karte3/geo/stand-l2.json` ist jetzt die **Mischung** – einfache Blöcke (209 von 296) mit dem Neubau (`geo_teilung2.py`, gerade Rückgrenze), alle anderen wie L2 (aus `staende/stand-l3/stand-l2.json`); Hof vor 35 m (Reihen ≤ 35 m, Hof ab 12 m mit Gang). **`dist/der-block-karte3.html` neu** (L3-Weg wie bisher). Besser als L2 bei Schiefe, Kerben, Ecken, Armen, Füllung; schlechter: 31 Grundstücke tiefer als 35 m (24 davon 35,5–37,9 m). Zweiter Prüfer: baureif mit Befunden (Haarstreifen und P14-Messfehler behoben). Ladetest aller Sprungpunkte, Sturzkarte 0, P8/P9 wie L3. Neun Sprungpunkte „Test: Teilung – …“. Zurück zu L3: Zweig `claude/karte3-stand-l3`.
+
+**Als Nächstes:**
+1. Rückmeldung des Projektinhabers zur Spieldatei; Frage: Reihen bis 38 m dulden oder Rückgrenze knapp vor 35 m?
+2. Wasser (`bauzettel-wasser-form.md`, Okay liegt vor), dabei die 2 Marktfelder (P9a) im L3-Bau.
+3. Hafen/Gewerbe „realistisch“ mit Vorbild.
 
 **Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
 
@@ -114,6 +116,7 @@
 - **16.11., 19:04–19:41 (Auftrag 2026-11-16-1904, „1. Grünblock ist gut 2. Ja 3. Passt“):** Entscheidungen festgehalten: Mischblöcke → Grünblock, L-Blöcke beschlossen, Rückgrenze springend (SB5 geändert, `stadtbau-regeln.md` Fassung 10), Ecken eckig. **L1 gebaut** (nur Stand-Datei, Generator und Spieldatei unverändert): `geo_raum.py`, `geo_bloecke.py`, `geo_bild.py` → `art/karte3/geo/stand-l1.json`, Bilder `art/karte3/probe-geo-l1/`. P1 = 0, 297 Blöcke (heute 296), Flächen je Art fast gleich. Abweichungen (Nutzung abgelesen, Güterbahnhof bleibt Gewerbe, Keile unter 6 m → Straßenraum) im Bauzettel. Zweiter Prüfer zwei Runden, alles behoben. **Nächster Schritt: Okay zu L1, dann L2 (Teilung).** Offen: Dammbreite (3,61 statt 2,24 ha), Kaistraße und Wallring übereinander bei 745/1985.
 - **16.11., 20:17–20:58 (Auftrag 2026-11-16-2017, Wortlaut 20:13: „1. Passt. 2. Wie du meinst 3. So wie es passender wäre 4. …“):** L1 abgenommen. Böschung = Bahn (als Gras gezeichnet); Block am Güterbahnhof an der Sackgasse geteilt (`geo_bloecke.hals_teilung`, Hals unter 12 m; jetzt alle Blöcke 1 : 1 zu heute außer den Plätzen); Kaistraße/Wallring kein Fehler (mein Hinweis war ungeprüft). **L2 als Probe** (`geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/` mit Vorbild): besser als Stand A bei P3 (2 statt 33), P4 (33 statt 74), P6 (0 statt 3), P7 (78 statt 74 %), spitze Winkel (6 statt 11); schlechter bei Stufen unter 2 m (35 statt 23) und Tiefe über 35 m (46 statt 33). Prüferfehler **F53** gefunden und behoben (Loader: GeometryCollection → P4/P6/P10 sahen den Straßenrand nicht). Zweiter Prüfer: **nicht baureif**, Befunde im Bauzettel (Abschnitt L2). **Nächster Schritt:** Antworten auf die Fragen (35 m bei kleinem Rest, Sprunghöhe), dann die Befunde an der Ursache beheben, neue Probe, Prüfer, Okay, Stadt.
 - **16.11., 21:14 (Auftrag 2026-11-16-2114):** 35 m gilt im Blockrand immer; Sprung der Rückgrenze nach Hamburg (rund 10 m). Neue Regel **SB16 „Ordnung vor Dichte“** als Vorschlag (`stadtbau-regeln.md`, letzter Abschnitt): einfache Formen, an Problemstellen weniger und größere Grundstücke (Eck, Hof, Innenhof). Ursache der markierten Stelle nachgewiesen (Auftrag, Feld `ursache`). Nichts gebaut. **Nächster Schritt: Okay zu SB16, dann neue Probe L2.**
+- **17.11., 05:58 (Auftrag 2026-11-17-0558, „1. wie in L2 lassen, 2. Hof“):** Mischung in der Stadt, Spieldatei neu; Hof ab 12 m; Haarstreifen und P14 behoben; offen: Reihen bis 37,9 m.
 - **17.11., 05:36 (Auftrag 2026-11-17-0536, „los“):** Probe 2 des Neubaus mit drei Entscheidungen; zweiter Prüfer: nicht zeigbar; Mischung nur gemessen. Karte und Spieldatei unverändert.
 - **17.11., 05:01 (Auftrag 2026-11-17-0501, „los“):** Probe Neubau der Teilung gebaut und gemessen, zweiter Prüfer: nicht zeigbar; P15 neu; F55. Karte und Spieldatei unverändert.
 - **17.11., 03:04 (Auftrag 2026-11-17-0304, „Speichere diese Version ab … Dann okay zu allem“):** Stand L3 gesichert (Zweig `claude/karte3-stand-l3`); gerade Rückgrenze ohne Sprung; Bauzettel Neubau der Teilung zum Okay; Wasser angenommen.

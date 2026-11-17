@@ -96,16 +96,16 @@ def grundstuecke(K, D):
         fl.append(dict(id=x['id'], polys=[q[0] for q in x['p']], loecher=[q[1:] for q in x['p']]))
     return out, fl
 
-TESTS = [  # (Name, x, y, Soll) – Sprungpunkte „Test: Geometrie – …“ (CLAUDE.md 16); die sechs Probestellen und die Befunde des zweiten Prüfers L2 Stadt
-    ('Ostvorstadt, Blockecken', 1716, 1359, 'Grundstücke an der schrägen Straße: Seitengrenzen rechtwinklig zur eigenen Straße, Eckgrundstücke an zwei Straßen.'),
-    ('Altstadt, markierter Block (Befund 1)', 1326, 1515, 'Die Stelle aus deinem Bild: Reihen an der schrägen Straße, Kopf- und Eckgrundstücke; bekannt: hier noch ein Ring mit Hof (Befund L2b).'),
-    ('Altstadt, gebogene Gassen', 888, 1677, 'Schmale Grundstücke an gebogenen Gassen; Grenzen rechtwinklig zum Gassenstück; bekannt: einige Fünfecke.'),
-    ('Bahnhofsviertel, schräge Straße', 1086, 1134, 'Kanten des Bodens: Gehweg reicht genau bis zur Grundstücksgrenze, keine Treppen, keine Zipfel.'),
-    ('Wendekreis Nordvorstadt', 1850, 683, 'Grundstücke enden am Gehwegring; Ring gleich breit; keine Keile.'),
-    ('Rathaus und Markt', 1160, 1650, 'Rathaus (rot) als eigene Fläche, Markt gepflastert, keine Streifen oder Fäden zwischen Markt, Rathaus und Gehweg.'),
-    ('Hafen West (Befund)', 300, 1900, 'Bekannt (zweiter Prüfer L2 Stadt): Hafengrundstücke zu groß, viele Fronten – wird in der nächsten Teilungsrunde realistisch gemacht.'),
-    ('Gewerbe am Güterbahnhof (Befund)', 2196, 1061, 'Bekannt: ein Hof-Grundstück liegt mit fast 300 m an der Straße – nächste Teilungsrunde.'),
-    ('Grünrand am Wall', 1290, 1450, 'Grün als eigene Fläche: glatte Kante zum Gehweg, keine Stufen aus Feldern.'),
+TESTS = [  # (Name, x, y, Soll) – Sprungpunkte „Test: Teilung – …“ (CLAUDE.md 16), Auftrag 2026-11-17-0558: Mischung (einfache Blöcke neu, schwierige wie L2), Hof vor 35 m
+    ('Zahn weg (Meldung 011926)', 989, 1822, 'Neubau: gerade Rückgrenze in der Blockmitte, der Zahn aus L2 ist weg.'),
+    ('Stufe weg (Meldung 011846)', 1054, 1860, 'Neubau: eine gerade Rückgrenze ohne Sprung.'),
+    ('Block mit Hof (Block 6)', 686, 1680, 'Reihen höchstens 35 m, dahinter ein schmaler Hof (rund 12 m) mit Gang zur Straße.'),
+    ('Langer schmaler Hof', 246, 1552, 'Hof rund 12 m breit und lang (Hinweis des zweiten Prüfers, kein Fehler) – so gewollt?'),
+    ('Reihe knapp über 35 m (Befund)', 858, 634, 'Bekannt: Rückgrenze leicht schräg, hinten bis 37,9 m tief (24 solche Grundstücke, alle 35,5–37,9 m).'),
+    ('Schwieriger Block wie L2 (Meldung 012806)', 1417, 818, 'Wie entschieden unverändert aus L2, auch das Dreieck.'),
+    ('Haarstreifen behoben', 1108, 893, 'Hier lag ein 1 cm breites Grundstück (Programmfehler) – jetzt nicht mehr.'),
+    ('Rathaus und Markt', 1160, 1650, 'Rathaus (rot) als eigene Fläche, Markt gepflastert; der Block daneben ist wie L2.'),
+    ('Hafen West (Befund)', 300, 1900, 'Bekannt: Hafengrundstücke zu groß, viele Fronten – kommt mit Hafen/Gewerbe „realistisch“.'),
 ]
 
 def orte(K, D, T, M):
@@ -114,7 +114,7 @@ def orte(K, D, T, M):
     for n, x, y, soll in TESTS:
         P, g_ = min(gs, key=lambda t: t[0].distance(Point(x, y)))
         r = P.representative_point(); j, i = int(r.y / M), int(r.x / M)
-        neu.append(dict(n='Test: Geometrie – ' + n, x=round(r.x, 1), z=round(r.y, 1), blick=0.0, fest=1, neu=1, soll=soll + ' Boden aus den Vielecken (L3): Grundstücke, Plätze und Grün sind eigene Formen; der Gehweg reicht bis an die Grundstücksgrenze.',
+        neu.append(dict(n='Test: Teilung – ' + n, x=round(r.x, 1), z=round(r.y, 1), blick=0.0, fest=1, neu=1, soll=soll + ' Boden aus den Vielecken (L3): Grundstücke, Plätze und Grün sind eigene Formen; der Gehweg reicht bis an die Grundstücksgrenze.',
                         fehlt='Häuser (Lieferung B); offene Teilungsbefunde im Bauzettel'))
     alt = [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte']]
     return alt[:1] + neu + alt[1:]

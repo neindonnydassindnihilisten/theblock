@@ -22,7 +22,7 @@ Je Block (Stücke wie geo_teilung.zerlege an der Innenecke von L-Blöcken):
   7. Alle Linien werden gemeinsam genodet; Grundstücke = polygonize (lückenlos, ohne Überlappung, SB12).
 Eigene Wahl (zum Okay mit der Probe): 25° für „parallel“, 36 m/70 m aus „keine Reihe unter 18 m“ und 35 m, Hof ab zwei üblichen Grundstücken
 und 12 m Breite, 2 m fürs Zusammenrücken, Gang in der Mitte der längsten Front der Nachbarzone.
-Aufruf: python3 tools/karte3/geo_teilung2.py [--aus <datei>]"""
+Aufruf: python3 tools/karte3/geo_teilung2.py [--aus <datei>] [--nur-neubau]   (ohne --nur-neubau: Mischung, schwierige Blöcke wie L2)"""
 import os, sys, json, math
 import numpy as np, shapely, shapely.ops
 from shapely.geometry import Polygon, LineString, Point, MultiLineString
@@ -35,7 +35,9 @@ ZULAUF = 90.0        # abgeschaltet (Probe 17.11. früh: mit 10° mehr spitze Wi
 TIEFE_MAX = GT.TIEFE_MAX                 # Vorbild: SB5 – 35 m (Hamburg Karolinenviertel 22–35 m)
 DURCH_BIS = 2 * 18.0                     # Vorbild: SB16 22:53 – keine Reihe unter 18 m: unter 36 m Grundstücke von Straße zu Straße
 HOF_AB = 2 * TIEFE_MAX                   # Vorbild: SB16 22:53 – Blöcke tiefer als 70 m bekommen hinter den Reihen ein Hof-Grundstück
-HOF_MIN_BREITE = 30.0                    # Antwort 17.11., 05:36 („los“ auf „Hof-Mindestgröße nach Kohlhöfen, rund 58 × 62 m“): mindestens 30 m breit
+HOF_SPANNE = 3.0                         # Rückgrenzen laufen in der gemittelten Richtung beider Fronten bis rund 5° schräg: der 12-m-Hof ist an einem Ende schmaler
+#                                          (Block 6, Auftrag 2026-11-17-0558); erkannt wird ein Hof deshalb ab HOF_MIN_BREITE − 3 m
+HOF_MIN_BREITE = 12.0                    # Antwort 17.11., 05:58 („2. Hof“): Hof vor 35 m – Reihen höchstens 35 m, der Rest ist Hof, mindestens 12 m (ersetzt 30 m von 05:36)
 #                                          (eigene Wahl: rund die halbe Seite von Kohlhöfen); vorher 12 m (eigene Wahl aus A23)
 GANG = GT.GANG                           # Vorbild: SB13 – Gänge 6–8 m
 MIN_TIEFE = 12.0                         # Antwort 17.11., 05:36: Grundstück mindestens 12 m tief (A23, Haus 12–16 m)
@@ -247,7 +249,7 @@ def teile_stueck(Q, u_, ZB, rng):
     for z in sorted(Z, key=lambda z: z['P'].area):
         r = z['P'].minimum_rotated_rectangle; xy = np.array(r.exterior.coords); a_, b_ = np.linalg.norm(xy[1] - xy[0]), np.linalg.norm(xy[2] - xy[1])
         if sum(z['fr'].values()) > .5 * max(a_, b_) or len(Z) < 2: continue
-        if min(a_, b_) >= HOF_MIN_BREITE and z['P'].area >= 2 * GT.UEBLICH.get(u_['code'], 400): z['hof'] = True; continue   # Hof zwischen zwei Rückgrenzen,
+        if min(a_, b_) >= HOF_MIN_BREITE - HOF_SPANNE and z['P'].area >= HOF_MIN_BREITE ** 2: z['hof'] = True; continue   # Antwort 05:58 „2. Hof“: Hof vor 35 m, keine Flächenbedingung mehr   # Hof zwischen zwei Rückgrenzen,
         #                                                                                       der an den Querstraßen endet (Zugang ohne Gang)
         nb = [y for y in Z if y is not z and not y.get('weg') and y['P'].boundary.intersection(z['P'].boundary).length > .5]
         if not nb: continue
@@ -257,7 +259,7 @@ def teile_stueck(Q, u_, ZB, rng):
     # Zonen ohne Front: Hof (mit Gang) oder zur Nachbarzone
     for z in sorted([z for z in Z if max(z['fr'].values(), default=0) < 2 and not z.get('hof')], key=lambda z: z['P'].area):
         r = z['P'].minimum_rotated_rectangle; xy = np.array(r.exterior.coords); kurz = min(np.linalg.norm(xy[1] - xy[0]), np.linalg.norm(xy[2] - xy[1]))
-        if z['P'].area >= 2 * GT.UEBLICH.get(u_['code'], 400) and kurz >= HOF_MIN_BREITE: z['hof'] = True; continue
+        if z['P'].area >= HOF_MIN_BREITE ** 2 and kurz >= HOF_MIN_BREITE - HOF_SPANNE: z['hof'] = True; continue   # Antwort 05:58 „2. Hof“
         nb = [y for y in Z if y is not z and not y.get('weg') and y['P'].boundary.intersection(z['P'].boundary).length > .5]
         if not nb: z['hof'] = True; continue
         y = max(nb, key=lambda y: y['P'].boundary.intersection(z['P'].boundary).length)
@@ -390,15 +392,40 @@ def teile_block(Pb, u_, ZB):
             U += teile_stueck(Q, u_, ZB, rng) if einfach(Q, u_, ZB) else teile_gross(Q, u_, ZB)
     return U
 
-def baue(K, D, nur=None, r=GT.PROBE_R):
+L2_ALT = 'art/karte3/staende/stand-l3/stand-l2.json'   # die Teilung L2, eingefroren mit Stand L3
+
+def block_einfach(Pb, u_, ZB):
+    # Antwort 17.11., 05:58 („1. wie in L2 lassen“): nur Blöcke mit Front-Teilung, deren Stücke alle einfach sind, bekommen den Neubau
+    return u_.get('teilung') == 'front' and all(einfach(Q, u_, ZB) for Q0 in GT._teile(Pb) for Q in GT.zerlege(Q0))
+
+def haare_weg(U, unter=1.0):
+    # Programmfehler, kein Regelpunkt (zweiter Prüfer, Auftrag 2026-11-17-0558): Teile unter 1 m² (Haarstreifen 1 cm × 18–37 m aus dem Zusammenfügen
+    # der Linien) gehen an das Grundstück mit der längsten gemeinsamen Grenze; ganze Grundstücke aus nur solchen Teilen fallen weg
+    klein = []
+    for g in U:
+        tl = list(getattr(g['P'], 'geoms', [g['P']]))
+        gross = [q for q in tl if q.area >= unter]; klein += [q for q in tl if q.area < unter]
+        g['P'] = shapely.union_all(gross) if gross else Polygon()
+    U = [g for g in U if not g['P'].is_empty]
+    for q in klein:
+        nb = max(U, key=lambda g: g['P'].boundary.intersection(q.buffer(.02)).length, default=None)
+        if nb is not None: nb['P'] = shapely.union_all([nb['P'], q])
+    return U
+
+def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
+    # alt: Grundstücke der Teilung L2; ist sie gegeben, behalten alle nicht einfachen Blöcke ihre L2-Grundstücke (Mischung)
     NZ = {u['code']: u for u in K['nutzungen']}; Z, S = GT.zugang(K, D); ZB = Z.buffer(GT.AN); shapely.prepare(ZB)
+    AB = {}
+    for g in (alt or []): AB.setdefault(g['block'], []).append(g)
     gs = []; li = []; gid = 1
     for b in D['bloecke']:
         Pb = GT.vv(b['p'])
         if nur is not None and not any(Pb.distance(Point(x, y)) < r for x, y in nur): continue
         if b.get('platz'): continue
         u_ = dict(NZ.get(b['nutzung'], dict(teilung='ganz', min=0, ziel=0, max=0)), code=b['nutzung'])
-        U = teile_block(Pb, u_, ZB)
+        if alt is not None and b['id'] in AB and not block_einfach(Pb, u_, ZB):
+            U = [dict(P=GT.vv(g['p']), art=g['art'], gang=g.get('gang'), l2=True) for g in AB[b['id']]]
+        else: U = haare_weg(teile_block(Pb, u_, ZB))
         for g in U:
             gs.append(dict(id=gid, block=b['id'], nutzung=b['nutzung'], art=g['art'], p=GT._vl(g['P']), **({'gang': True} if g.get('gang') else {}))); gid += 1
         li += GT.linien(U, Pb)
@@ -409,7 +436,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     K = json.load(open('art/karte3/karte.json')); D = json.load(open('art/karte3/geo/stand-l1.json'))
     aus = a[a.index('--aus') + 1] if '--aus' in a else 'art/karte3/geo/stand-l2-neu.json'
-    gs, li = baue(K, D)
+    alt = None if '--nur-neubau' in a else json.load(open(L2_ALT))['grundstuecke']
+    gs, li = baue(K, D, alt=alt)
     D['grundstuecke'] = gs; D['linien'] = li
     json.dump(D, open(aus, 'w'), separators=(',', ':'))
     print(json.dumps(dict(grundstuecke=len(gs), linien=len(li), hoefe=sum(g['art'] == 'hof' for g in gs), eck=sum(g['art'] == 'eck' for g in gs), aus=aus)))

@@ -84,6 +84,13 @@ Nicht mehr im neuen Code:
 - **Nur gemessen: Mischung** (einfache Blöcke aus Probe 2, schwierige aus L2; 209 von 296 Blöcken einfach; `art/karte3/geo/pruefung-mischung-stadt-nur-messung.json`) gegen L2 Stadt: kurze Kanten 66 → 28, zu viele Ecken 138 → 67, schief 115 → 75, Arme 29 → 21, Füllung 39 → 16, Breite 137 → 122; schlechter Tiefe über 35 m 12 → 54 (Hof-Entscheidung), spitze Winkel 9 → 18, Anteil wie Vorbild 0,83 → 0,78.
 - Keine weiteren Regeln eingebaut; nach dem Bauzettel wird gefragt.
 
+## In der Stadt: Mischung mit Hof (Auftrag 2026-11-17-0558, „1. wie in L2 lassen, 2. Hof“; bis 06:40)
+- **Regel:** Blöcke mit Front-Teilung, deren Stücke alle einfach sind (209 von 296), bekommen den Neubau, alle anderen behalten L2 (`block_einfach`, `L2_ALT`). Hof vor 35 m: Reihen höchstens 35 m, dahinter Hof ab 12 m, ohne Flächenbedingung; erkannt ab 9 m, weil die Rückgrenzen bis rund 5° schräg laufen (`HOF_SPANNE`).
+- **Ursachen unterwegs** (gemessen, nicht geraten): Tiefe über 35 m stieg erst auf 73, weil kleine Höfe an die Reihe gingen (Flächenbedingung) und schräge 12-m-Höfe knapp unter 12 m maßen (Block 6: Reihen 46 m). Zweiter Prüfer „baureif mit Befunden“: zwei Haarstreifen-Grundstücke (1 cm × 18–37 m) → `haare_weg` (Teile unter 1 m² zum Nachbarn); P14 schnitt den 6-m-Gang nicht ab → Prüfer mit 3,2 m.
+- **Gemessen, ganze Stadt, L2 → jetzt:** schief 115 → 74, Breite außerhalb 137 → 121, kurze Kanten 66 → 26, spitze Winkel 9 → 8, zu viele Ecken 138 → 81, Arme 29 → 21, Füllung (neuer Prüfer) 23 → 12, ohne Front 6 → 5, Lücke/Überlappung 0, Haarstreifen und mehrteilige Grundstücke 0; **schlechter:** Tiefe über 35 m 12 → 31 (24 davon im Neubau, alle 35,5–37,9 m: Rückgrenze leicht schräg), Anteil wie Vorbild 0,83 → 0,80. Höfe 47, alle mit Gang.
+- **Spieldatei** neu (`stand-l2.json` = Mischung, L3 neu gebaut): Sturzkarte 0, Gegenprobe ok, P8 wie L3 (Wasser 1 367,5 m², offen bis Wasser-Bauzettel), P8g 0, P9a 2 (Markt, bekannt), P9b 0, P9c 0. Sprungpunkte „Test: Teilung – …“ (9).
+- **Offen:** Reihen bis 37,9 m (Frage), die bekannten Stellen der schwierigen Blöcke (bewusst wie L2).
+
 ## Grenzen und Risiken
 - Die gerade Rückgrenze in der Mitte ist an **schräg zueinander laufenden Fronten** ein Kompromiss. Die Reihen werden zu einer Seite hin tiefer, aber nie über 35 m. Wo der Winkel zwischen den Fronten über 25° liegt, wird das Stück wie ein schiefes behandelt (Schritt 8; eigene Wahl, in der Probe zu prüfen).
 - Ohne Sprung sind die Gründerzeit-Blöcke gleichförmiger als in Hamburg. Das ist so entschieden (17.11., 03:04).
