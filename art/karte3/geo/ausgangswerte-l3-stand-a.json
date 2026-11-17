@@ -1,0 +1,265 @@
+{
+ "ordner": "art/karte3",
+ "geo": false,
+ "gegenprobe": false,
+ "P9a": {
+  "felder_anders": 1048,
+  "ohne_klasse": 0,
+  "wegfelder_ausnahme": 505,
+  "beispiele": [
+   [
+    1525,
+    148,
+    2,
+    8
+   ],
+   [
+    1525,
+    151,
+    2,
+    8
+   ],
+   [
+    1528,
+    157,
+    2,
+    8
+   ],
+   [
+    1528,
+    160,
+    2,
+    8
+   ],
+   [
+    1522,
+    178,
+    2,
+    8
+   ],
+   [
+    1522,
+    181,
+    2,
+    8
+   ],
+   [
+    1228,
+    184,
+    2,
+    3
+   ],
+   [
+    1234,
+    184,
+    2,
+    3
+   ]
+  ]
+ },
+ "P9b": {
+  "geaendert": 0,
+  "grenze_stand_a_falsch": 1048,
+  "ausserhalb_der_grenze": 0,
+  "ausserhalb_beispiele": [],
+  "tabelle": {}
+ },
+ "P9c": {
+  "grundstuecke_ohne_weg": 0,
+  "beispiele": [],
+  "wegenetze_ab_10_feldern": 1
+ },
+ "P8": {
+  "m2": {
+   "strassenraum": 287.8,
+   "gruen": 1063.9,
+   "wasser": 1366.9,
+   "grundstueck": 4007.9,
+   "platz": 0.1
+  },
+  "summe_m2": 6726.6,
+  "stellen": [
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    839,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    837,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    837,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    837,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    184,
+    "grundstueck",
+    2
+   ],
+   [
+    833,
+    185,
+    "grundstueck",
+    2
+   ],
+   [
+    834,
+    185,
+    "grundstueck",
+    2
+   ],
+   [
+    837,
+    185,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    185,
+    "grundstueck",
+    2
+   ],
+   [
+    838,
+    185,
+    "grundstueck",
+    2
+   ],
+   [
+    1187,
+    145,
+    "gruen",
+    2
+   ],
+   [
+    1187,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1187,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1188,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1187,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1188,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1188,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1187,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1188,
+    146,
+    "gruen",
+    2
+   ],
+   [
+    1188,
+    146,
+    "gruen",
+    2
+   ]
+  ]
+ },
+ "P8g": null
+}

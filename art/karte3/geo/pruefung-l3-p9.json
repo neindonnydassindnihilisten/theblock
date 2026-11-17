@@ -1,0 +1,134 @@
+{
+ "ordner": "art/karte3/l3",
+ "geo": true,
+ "gegenprobe": false,
+ "P9a": {
+  "felder_anders": 0,
+  "ohne_klasse": 0,
+  "wegfelder_ausnahme": 493,
+  "beispiele": []
+ },
+ "P9b": {
+  "geaendert": 1060,
+  "grenze_stand_a_falsch": 1048,
+  "ausserhalb_der_grenze": 12,
+  "ausserhalb_beispiele": [
+   [
+    1120,
+    1693,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1177,
+    1699,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1150,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1153,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1156,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1159,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1162,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1165,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1168,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1171,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1174,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ],
+   [
+    1177,
+    1738,
+    2,
+    8,
+    8,
+    true
+   ]
+  ],
+  "tabelle": {
+   "2→3": 471,
+   "3→8": 284,
+   "2→8": 266,
+   "1→2": 22,
+   "8→2": 12,
+   "3→2": 4,
+   "8→3": 1
+  }
+ },
+ "P9c": {
+  "grundstuecke_ohne_weg": 0,
+  "beispiele": [],
+  "wegenetze_ab_10_feldern": 1
+ },
+ "P8": {
+  "m2": {},
+  "summe_m2": 0,
+  "stellen": []
+ },
+ "P8g": null
+}

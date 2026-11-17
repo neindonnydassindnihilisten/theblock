@@ -157,6 +157,15 @@ A2N = A2.copy(); _nu2 = np.repeat(np.repeat(_NUf, WB.S, 0), WB.S, 1); A2N[(A2 ==
 # SB15, Neubau des Bodens (Auftrag 16.11., 12:51, bauzettel-boden-flaechen.md): feine Karte (0,5 m) aus den Vielecken der Flächen; daraus das Gehwegband G
 # (Gehweg ist, was nicht Fläche ist – Kante auf der Grundstücksgrenze, glatt gelesen) und die Bodenart an Flächenrändern. Vorerst nur mit BODEN_NEU=1 (Probe).
 _G0 = _G                                                  # Straßenband wie gezeichnet, vor dem Glätten (für Boden als Formen)
+# L3 (Auftrag 16.11., 23:54, bauzettel-karte3-geometrie.md Teil 4): Boden aus der Geometrie – mit GEO=1 und einem Kartenordner aus geo_karte.py (KARTE3=art/karte3/l3).
+# Gehweg-Außenkante G = Abstand zum Straßenraum-Vieleck (eine Quelle); Plätze, Grundstücke und Grün als Formen genau aus ihren Vielecken.
+GEO_FL = None
+if os.environ.get('GEO') == '1' and K.get('geo'):
+    import geo_boden as _GB
+    _GD = json.load(open(K['geo']['stand']))
+    _G = _GB.gehweg_abstand(_GB.vv(_GD['strassenraum']), W, M, WB.S)
+    GEO_FL = _GB.formen(_GD, PFLASTER, WB.PARKPLATZ)
+    print('L3: Gehwegkante aus dem Straßenraum-Vieleck; %d Formen (Grün, Plätze, Grundstücke)' % len(GEO_FL))
 if os.environ.get('BODEN_NEU') == '1' and K.get('flaechen'):
     import boden_fein as _BF
     _FL, _, _flz = _BF.baue(K, T, A, _R, _G, PFLASTER, WB.PARKPLATZ)
@@ -166,7 +175,12 @@ if os.environ.get('BODEN_NEU') == '1' and K.get('flaechen'):
 # Boden als Formen (Auftrag 16.11., 16:05, bauzettel-boden-formen.md): Flächen als eigene flache Körper aus ihren Vielecken; der Boden darunter zeigt dort Gehweg.
 # Vorerst nur mit BODEN_FORMEN=1 (Probe, zusammen mit BODEN_NEU=1).
 FORMEN = None
-if os.environ.get('BODEN_FORMEN') == '1' and K.get('flaechen'):
+if GEO_FL is not None:
+    import boden_formen as _BFo
+    FORMEN, _drz = _BFo.dreiecke(GEO_FL, Z, BRUCH, M)
+    _fcodes = sorted({u['code'] for u in K.get('nutzungen', [])} | {PFLASTER, WB.PARKPLATZ})
+    print('L3 Formen: %d Stücke, %d Dreiecke (eben %d, am Netz %d), höchstens %.2f m über dem Gelände' % (len(FORMEN), _drz['dreiecke'], _drz['stuecke_eben'], _drz['netz'], _drz['gehoben_max']))
+elif os.environ.get('BODEN_FORMEN') == '1' and K.get('flaechen'):
     import boden_formen as _BFo
     _fl, _flz2 = _BFo.formen(K, _R, _G0, PFLASTER, WB.PARKPLATZ)
     FORMEN, _drz = _BFo.dreiecke(_fl, Z, BRUCH, M)
@@ -253,7 +267,7 @@ for o in K['orte']:
     o = dict(o)
     o['k'] = 'Neu zum Testen' if o.get('neu') else 'Getestet (Schritte 1–2)' if o['n'].startswith('Test: ') else 'Pflichtorte (Lage)' if o['n'].startswith('Ort: ') else 'Start'
     ORTE.append(o)
-if FORMEN:                                               # Sprungpunkte der Probe „Boden als Formen“ (Auftrag 16.11., 16:05), vorn in „Neu zum Testen“
+if FORMEN and GEO_FL is None:                            # Sprungpunkte der Probe „Boden als Formen“ (Auftrag 16.11., 16:05), vorn in „Neu zum Testen“
     _ST, _GEF = _BFo.teststellen(K, _fl, Z, BRUCH, M)
     _SOLL = {'rathaus_suedost': ('Rathaus-Südostecke', 'Die rote Fläche endet genau an der Ecke, kein roter Zipfel auf dem Gehweg.'),
              'einmuendung': ('Einmündung Fußgängerzone', 'Die Grundstücksecke ist eine gerade Ecke, keine Grundstücksfarbe auf dem Gehweg.'),
@@ -336,9 +350,9 @@ PRUEF = dict(koerper=len(HAUS), **K.get('info', {}))
 D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daecher=DAECHER,
          viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
          tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, **({'formen': FORMEN} if FORMEN else {}), karte=KARTE, mark=MARK, legende=LEGENDE, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
-         info=dict(karte=K['name'], stand='Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
+         info=dict(karte=K['name'], stand='Karte 3, L3: Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
-html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>Schritt 4/5 · Flächen und Grundstücke</small>')
+html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

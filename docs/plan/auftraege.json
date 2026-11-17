@@ -15784,6 +15784,148 @@
     "f6": "Kleinster Schritt: nur stand-l2.json und die Teilungsdatei; Generator, karte.json, Spieldatei, Netz unverändert."
    },
    "pruefer_nachher": "Zweiter Prüfer L2 Stadt: als Geometrie-Stand brauchbar; Hafen und Gewerbe nicht abnahmefähig (eck überall, P5 dort wirkungslos), Hof an der Straße im Gewerbe, spitze Winkel an Höfen, schiefe Grenzen in der Nordvorstadt, Kai Hafen West – Bauzettel."
+  },
+  {
+   "id": "2026-11-16-2354",
+   "zeit": "2026-11-16 23:55",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "L3",
+   "wortlaut": "1. Weiter gehts mit L3 \n2. Realistisch",
+   "okay": {
+    "wortlaut": "1. Weiter gehts mit L3",
+    "zeit": "23:54",
+    "auf": "„Nächster Schritt: L3 (Boden und Felder aus den Vielecken, neue Spieldatei mit Sprungpunkten zum Ansehen) … Mein Vorschlag: L3.“ – Bauzettel bauzettel-karte3-geometrie.md, Teil 4 und Lieferung L3 (Okay zum Zettel 18:47)"
+   },
+   "fuer": "L3 nach Bauzettel Teil 4: Boden als Formen aus den Grundstücks- und Flächen-Vielecken, Kante für den Shader aus dem Straßenraum, Felder zuletzt aus den Vielecken; P8 (Boden ganze Stadt) und P9 (Felder) vor dem Bau, Ausgangswert; neue Hauptspieldatei mit Sprungpunkten „Test: Geometrie – …“; Ladetest, Sturzkarte; zweiter Prüfer; Okay. Frage 2 („Realistisch“): Hafen und Gewerbe bekommen Grenzen nach Vorbild, Höfe außerhalb des Blockrands nur mit Vorbild – kommt in die nächste Teilungsrunde, Vorbild suchen (F48: freie Entscheidung braucht ein Vorbild).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antwort 2 festhalten (Hafen/Gewerbe realistisch, Vorbild nötig)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Hafen und Gewerbe:\\*\\* Grenzen' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfungen P8/P9 für L3 vor dem Bau, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/pruef_l3.py"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-l3-stand-a.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/gegenprobe-l3.json"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Boden und Felder aus den Vielecken, neue Hauptspieldatei mit Sprungpunkten",
+     "status": "teilweise",
+     "fehlt": "Zwei Grenzen nicht eingehalten, offen und nicht behoben: P8 Wasser 1 367,5 m² (Wasserrand weiter aus Feldern, wie Stand A); P9b 12 Felder am Markt geändert, wo Stand A passte (Fußgängerzone halb im Markt). Frage an den Projektinhaber."
+    },
+    {
+     "nr": 4,
+     "text": "Ladetest, Sturzkarte, Messung, Bilder aus Sicht der Figur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/pruefung-l3.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l3/sturz-l3.png"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l3/k3_06_schulter.png"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer, Doku, Übergabe, Hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Zweiter Prüfer L3' docs/plan/bauzettel-karte3-geometrie.md",
+       "erwartet": [
+        "1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 26'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitengrenzen rechtwinklig zur eigenen Straße, Rückgrenze gerade. Keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke.",
+     "regel": "SB16 (a)–(c) jetzt beschlossen: einfache Formen; an Problemstellen zusammenlegen statt flicken (Eckgrundstück bis zur Tiefe beider Reihen, Hof mit Gang, wenige breite Grundstücke); zusammengelegt bis 2 × max. Dazu SB5: 35 m im Blockrand immer, Sprung rund 10 m (21:14)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof. Häuser 12–16 m tief",
+     "regel": "A23: zwei Reihen je Block mit Hof dazwischen; 12 m als Mindesttiefe einer Reihe (Haustiefe), darunter keine eigene Reihe",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Seitengrenze rechtwinklig zum Straßenstück, an dem sie beginnt (keine gemittelte Richtung, Befund 7); Endgrundstücke sind Eckgrundstücke",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen; die frühere Anmerkung „Höfe zu klein“ war falsch.",
+     "regel": "Innenhof als eigenes Hof-Grundstück passt zum Kanalviertel/Gründerzeit (SB16 b); Nutzungen und Breiten unverändert aus dem Flächenplan (SB6)",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer vor dem Zeigen der Probe; jeder Befund ist ein Fehler; Antwort ins Feld pruefer_vorab",
+     "zeit": "16.11., zwischen 22:00 und 16.11., 22:03 (für diesen Auftrag ganz gelesen) (für Auftrag 2158 gelesen, übernommen, nicht neu gelesen)"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: stand-l2.json (Straßenraum, Wasser, Bahn, Grün, Blöcke, 3 459 Grundstücke, Linien) und Stand A art/karte3/karte.json (Höhe, Straßen, Körper, Felder zum Vergleich). Felder entstehen zuletzt aus den Vielecken, nie umgekehrt.",
+    "f2": "Annahmen: Straßenkanten liegen auf halben Feldern (986 Grenzfelder, gemessen); Wege ohne Fahrbahn haben kein eigenes Vieleck im Straßenraum, sobald sie im Block liegen – daher Feldregel entlang der Mittellinie; Wasserrand bleibt aus Feldern (nicht Teil von L3).",
+    "f3": "Keine neue Stadtbauregel; Übertragung der beschlossenen Geometrie (L1, L2) in Boden und Felder nach Bauzettel Teil 4. Neue Feldregeln (Grenzfeld nach größtem Anteil, Wege entlang der Mittellinie) stehen im Bauzettel und in den Entscheidungen.",
+    "f4": "pruef_l3.py vor dem Bau geschrieben: P8 ganze Stadt 0,25 m, P8g 1 cm, P9a/P9b/P9c; Ausgangswert an Stand A; Gegenprobe mit drei eingebauten Fehlern schlägt bei jeder Prüfung an.",
+    "f5": "Ladetest mit neun Sprungpunkten „Test: Geometrie – …“ (Bilder von oben und hinter der Figur), Sturzkarte der ganzen Stadt; Bilder in art/karte3/probe-geo-l3/.",
+    "f6": "Kleinster Schritt: neue Dateien geo_karte.py, geo_boden.py, pruef_l3.py, GEO-Zweig in welt3.py; Generator, Karte 2, Netz und Stand A unverändert; Hauptspieldatei wird ersetzt, Stand A bleibt in git."
+   },
+   "pruefungen": {
+    "P8": "Grundstücke, Grün, Plätze 0 m² (Stand A 4 007,9 / 1 063,9 / 0,1); Straßenraum 1,4 (287,8); Wasser 1 367,5 (1 366,9) – nicht eingehalten",
+    "P8g": "0 m² über 1 cm",
+    "P9a": "0 (Stand A 1 048)",
+    "P9b": "1 060 geändert, 12 außerhalb der Grenze – nicht eingehalten",
+    "P9c": "0 Grundstücke ohne Weg, 1 Wegenetz (wie Stand A)",
+    "Ladetest": "bestanden",
+    "Sturzkarte": "alle Klassen 0",
+    "Gegenprobe": "schlägt bei P8, P8g, P9a, P9b, P9c an"
+   },
+   "pruefer_nachher": "Zweiter Prüfer L3 (17.11., 01:03–01:10): baureif mit Befunden. P8 Wasser und P9b verfehlt (P9b-Ursache im Prüfer: Wege-Ausnahme zählt Berührung); Streifen am Rathaus (Grundstück 326, L2); P9a nicht unabhängig; 2,5-m-Gehwegfelder nicht gemessen (8 weg, 10 dazu); Fahrbahnkante noch aus Stand A; Gleichstand an der Fahrbahnkante uneinheitlich (5 Felder Hafen West); Körper und Plätze aus Stand A. Alles im Bauzettel, Abschnitt „Zweiter Prüfer L3“, nichts behoben."
   }
  ]
 }

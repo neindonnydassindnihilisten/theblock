@@ -324,6 +324,50 @@ Ausgangswerte am heutigen Stand A werden in Lieferung 0 gemessen, bevor etwas ge
   14. Gegenprobe der Stadt stand nicht in der Messdatei (jetzt eigene Datei, s. o.).
 - **Nächster Schritt:** L3 – Boden und Felder aus den Vielecken, neue Hauptspieldatei, Sprungpunkte „Test: Geometrie – …“; zweiter Prüfer, Okay.
 
+## L3 – Boden und Felder aus der Geometrie (Auftrag 2026-11-16-2354, „1. Weiter gehts mit L3“; gebaut 16.11., 23:55 bis 17.11., 01:02)
+- **Prüfung vorher** (`tools/karte3/pruef_l3.py`, geschrieben vor dem Bau): P8 Boden der ganzen Stadt (Raster 0,25 m, Farbe wie das Spiel sie zeichnet, gegen die Klasse des Vielecks; ohne Bahn und Körper, Grenzen ± 0,25 m), P8g Formen = Vielecke (1 cm, innerhalb des Geländenetzes), P9a Feldart je Feldmitte gegen die Geometrie, P9b Änderung gegen Stand A (Grenze vorab: nur wo Stand A nicht zur Geometrie passt), P9c Erreichbarkeit (Grundstücke ohne Weg, getrennte Wegenetze; nicht mehr als Stand A). Gegenprobe: Form verschoben, 40 Feldarten falsch, ein Grundstück vom Gehweg getrennt. Jede Messung braucht rund 3,5 GB Speicher – nur nacheinander laufen lassen.
+- **Code:** `tools/karte3/geo_karte.py` → Kartenordner `art/karte3/l3/` (karte.json mit Feldern, Nutzung, „grund“, Grundstücken, Flächen und Linien aus `stand-l2.json`; Höhe, Straßen, Körper wie Stand A; neun Sprungpunkte „Test: Geometrie – …“ in „Neu zum Testen“). `tools/karte3/geo_boden.py`: Formen (Grün, Plätze, Grundstücke) genau aus den Vielecken; Gehweg-Außenkante als Abstand zum Straßenraum-Vieleck. `welt3.py` mit `KARTE3=art/karte3/l3 GEO=1`. Generator unverändert.
+- **Feldart je Feldmitte:** Straßenraum (über Lagewasser 9, in der Fahrbahn 1, sonst 2), Wasser 4, Damm- und Bahnhofskörper 5, Böschung 3, Grün 3, Block 8. Mitte genau auf einer Grenze (Straßenkanten liegen auf halben Feldern, 986 Felder) → Klasse mit dem größten Anteil am Feld, Gleichstand zum Straßenraum (gen.py „≤“, SB15). **Wege ohne Fahrbahn:** jedes Feld, das die Mittellinie schneidet (Abtastung alle 0,25 m, an Diagonalsprüngen das Kantenfeld mit dem längeren Schnitt), wird Gehweg, wenn seine Mitte im Grün oder Block liegt – so bleibt jeder Weg ein durchgehendes Band von Feldern (493 Felder).
+- **Beim Bau gefunden und behoben:** (1) Der Straßenraum wurde beim Einlesen eine GeometryCollection (Fläche plus Linie); `contains_xy` lieferte darauf falsche Werte – derselbe Fehler wie F53; jetzt in allen drei neuen Dateien nur Flächenteile. (2) Gleichstand an Grenzfeldern fiel durch die Tupel-Reihenfolge an das Bauland (1 272 Gehwegfelder zu Bauland). (3) Wege: erst ein Viertel des Felds (1 755 Grünfelder zu Gehweg), dann die Hälfte (44 getrennte Wegenetze, weil schräge Wege nur über Eck verbunden waren), dann die Mittellinie (13 Netze durch Diagonalsprünge der Abtastung), jetzt mit Kantenfeld: 1 Netz. (4) P8g maß 8 m² am linken Kartenrand, wo das Geländenetz endet (1,5 m ohne Boden) – jetzt nur innerhalb des Netzes. (5) Drei Messungen gleichzeitig brachen am Speicher ab – jetzt nacheinander.
+- **Gemessen** (17.11., 00:40–00:53; `art/karte3/geo/pruefung-l3.json`, `pruefung-l3-p9.json`, Ausgangswert `ausgangswerte-l3-stand-a.json`, Gegenprobe `gegenprobe-l3.json`):
+
+| Prüfung | Stand A | L3 | Grenze | Gegenprobe schlägt an |
+|---|---|---|---|---|
+| P8 Grundstücke falsch gezeichnet | 4 007,9 m² | 0 | 0 | ja (12,8 m²) |
+| P8 Grün | 1 063,9 m² | 0 | 0 | – |
+| P8 Plätze | 0,1 m² | 0 | 0 | – |
+| P8 Straßenraum | 287,8 m² | 1,4 m² | 0 | ja (12,8 m²) |
+| P8 Wasser | 1 366,9 m² | 1 367,5 m² | 0 | – |
+| P8g Formen ≠ Vielecke (über 1 cm) | – | 0 | ≤ 0,01 m² | ja (15,8 m²) |
+| P9a Feldmitten passen nicht zur Geometrie | 1 048 | 0 | 0 | ja (40) |
+| P9b geändert / davon außerhalb der Grenze | – | 1 060 / 12 | 0 außerhalb | ja (52) |
+| P9c Grundstücke ohne Weg / Wegenetze | 0 / 1 | 0 / 1 | ≤ Stand A | ja (1 Grundstück) |
+| Ladetest, Sturzkarte | bestanden, 0 | bestanden, alle Klassen 0 | 0 | – |
+
+- **Nicht eingehalten, offen (nicht behoben, Frage an den Projektinhaber):**
+  1. **P8 Wasser 1 367,5 m²:** Der Wasserrand wird weiter aus den Feldern gezeichnet (Bodenkarte), nicht aus dem Wasser-Vieleck – wie in Stand A. Wasser als eigene Form gehört nicht zu L3 (Teil 4 nennt Grundstücke, Plätze, Grün und die Gehwegkante); Vorschlag: Wasserkante wie die Gehwegkante als Abstand zum Vieleck, eigener kleiner Bauzettel.
+  2. **P9b 12 Felder außerhalb der Grenze:** 10 Felder in Zeile y 1738 (x 1150–1177) und 2 bei (1120, 1693) und (1177, 1699). Alle 12 Feldmitten liegen im Markt (Block 298, Pflaster); L3 setzt dort 8, das ist nach der Geometrie richtig (Plätze gehen dem Straßenraum vor, L1). Stand A hatte dort Gehweg und galt im Prüfer nur als „passend“, weil die Wege-Ausnahme in `pruef_l3.py` mit `intersects` schon eine Berührung zählt: Die Fußgängerzone „Altstadt, Nebenstraße 1“ läuft genau auf der Feldkante y = 1740, West- und Osttorstraße berühren die zwei anderen Felder nur mit ihrem Endpunkt (zweiter Prüfer, Befund 5). Der Fehler sitzt also im Prüfer. Die vorab festgelegte Grenze ist trotzdem verfehlt und wird nicht nachträglich geändert; Vorschlag: Wege-Ausnahme im Prüfer auf „schneidet das Feld innen“ (wie die Abtastung im Code), dann neu messen.
+  3. **P8 Straßenraum 1,4 m²:** zwei Stellen am Kartenrand (x 0–2; P8 nimmt den Rand anders als P8g nicht aus) und Stellen 0,1–0,5 m innerhalb der 3-m-Wege in Kleingärten Ost (Nebenstraßen 5, 7, 8, 9, 11; z. B. 2001/951, 2057/925, 2170/865, 2226/724): dort wird Gras auf den Weg gezeichnet. Ursache nicht nachgewiesen (Vermutung des Prüfers: Glättung der Gehwegkante an schmalen Wegen).
+- **Gebaut:** 3 462 Formen, 63 496 Dreiecke, höchstens 3 cm über dem Gelände; **`dist/der-block-karte3.html` ist jetzt L3** (5,95 MB, Stand A 2,6 MB; byte-gleich mit der geprüften Datei). Stand A bleibt in git (Zweig `claude/karte3-stand-a`). Bilder: `art/karte3/probe-geo-l3/` (neun Sprungpunkte von oben und hinter der Figur, Übersicht, Sturzkarte).
+
+### Zweiter Prüfer L3 (17.11., 01:03–01:10, eigener Agent, nichts geändert): „baureif mit Befunden“
+Bestätigt: P8g 0/0 nachgerechnet; 16 Feldmitten (8 zufällig, 8 geändert) gegen die rohen Vielecke stimmen bei Feldart, Nutzung und „grund“; Gegenprobe schlägt bei P8, P8g, P9a, P9c an. Befunde (alle offen, nicht behoben):
+1. **Streifen am Rathaus** (Sprungpunkt 6): Grundstück 326 (Block 18) hat einen Arm von 4–6 m Breite und rund 54 m Länge entlang des Rathauses (x 1113–1120, y 1612–1665) mit einer Stufe von 1 m bei (1119–1120, 1659). Ursache in der Teilung (L2), sichtbar in L3.
+2. **Wasser** (P8, oben Punkt 1): echter Fehlschlag; z. B. (1631, 1574) liegt im Wasser-Vieleck, das Feld ist 3 → Gras.
+3. **P8 Straßenraum** (oben Punkt 3): meine erste Erklärung (nur Kartenrand) war unvollständig.
+4./5. **P9b** (oben Punkt 2): meine erste Zahl (12 + 2) und Ursache („Abtastung setzt Zeile 580“) waren falsch.
+6. **P9a ist nicht unabhängig:** Der Prüfer rechnet die Feldklasse fast wie `geo_karte.py` (gleiche Reihenfolge, gleicher Gleichstand). Die 0 zeigt nur Übereinstimmung; unabhängig ist erst die Stichprobe des Prüfers.
+7. **P8 misst Grundstück, Platz und Grün an denselben Vielecken**, aus denen die Formen entstehen; dass das Spiel richtig zeichnet, trägt P8g. Im Straßenraum unterscheidet P8 nicht Fahrbahn und Gehweg; Brücken und Körper sind ausgenommen.
+8. Keine Gegenprobe für die Wege-Ausnahme und für Wasser.
+9. **„Gehwegfelder an 2,5-m-Gehwegen dürfen nicht wegfallen“ wird nicht gemessen.** Zählung des Prüfers: 8 fallen weg, 10 kommen dazu – u. a. 4 Eckfelder an Wohnstraßen (256/697, 943/772, 1609/781, 1585/805) und 3 Gehweg→Gras an den Ladestraßen am Kai (256/418/511, y 2038; dort ist das Straßenraum-Vieleck schmaler als halbe Fahrbahn plus Gehweg).
+10. **Teil 4 nur zum Teil:** Die Fahrbahnkante (Kanal R) kommt weiter aus den Straßenlinien von Stand A, nur die Gehweg-Außenkante aus dem Vieleck.
+11. Code (Abtastung, abgerundet) und Prüfer (jede Berührung) nutzen zwei Fassungen der Wege-Regel – daraus Befund 5.
+12. Eine frühere Fassung dieses Abschnitts nannte noch die Halbe-Feld-Regel; sie gibt es im Code nicht mehr (jetzt korrigiert).
+13. **Gleichstand uneinheitlich:** am Straßenraum-Rand „≤“ (zum Straßenraum), an der Fahrbahnkante strenges `contains` – 5 Felder in Hafen West (Nebenstraße 1, x 646–658, y 1894,5) von 1 zu 2, obwohl Stand A nach „≤“ richtig war.
+14. **Damm- und Bahnhofskörper (5) und Plätze als 8** kommen aus Stand A (`K['koerper']`, `K['plaetze']`), nicht aus `stand-l2.json`. P9c zählt Plätze über das Vieleck als Weg. Ob die Spiellogik Markt-Felder (8) als begehbar liest, ist nicht geprüft.
+15. Kartenrand uneinheitlich: P8g nimmt die äußeren 1,5 m aus, P8 nicht.
+16. `welt3.py` setzt das Markt-Pflaster weiter auf die Feld-Rechtecke von Stand A (`K['plaetze']`); die Unterdrückung des Bordsteins dort wird im GEO-Zweig überschrieben. Unsichtbar, weil die Form darüber liegt.
+
 ## Annahmen (vor dem Bau an den Daten geprüft, 16.11. zwischen 18:11 und 18:20, Uhrzeit nicht einzeln erfasst; vom zweiten Prüfer nachgemessen)
 1. **Das Band aus den Linien ist das Band von heute.**
    - Mit der Regel von `welt3.py` weicht es um 2 090 m² von 85 ha ab. Davon sind 1 294 m² breiter als 0,5 m, in 80 Stücken.

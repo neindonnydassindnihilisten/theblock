@@ -1554,3 +1554,15 @@ Wortlaut: „1. Weiter zur stadt“ – auf die Wahl zwischen „Stadt mit der z
 - Die Teilung der zweiten Probe geht in die ganze Stadt (`art/karte3/geo/stand-l2.json`); die dritte Probe bleibt im Verlauf (Commit ca1e001). Bekannte Befunde L2b bleiben offen.
 - Damit gelten die Präzisierungen von 22:53 (immer zwei Reihen, keine Stufen, 18 m) in der Stadt **noch nicht**; sie stehen als offene Arbeit im Bauzettel.
 (eingetragen 16.11.2026, 23:38)
+
+## 16.11.2026, 23:54 – L3 als Nächstes; Hafen und Gewerbe „realistisch“ (Auftrag 2026-11-16-2354)
+Wortlaut: „1. Weiter gehts mit L3 2. Realistisch“.
+- **L3** (Boden und Felder aus den Vielecken, neue Hauptspieldatei) nach Bauzettel `bauzettel-karte3-geometrie.md`, Teil 4.
+- **Hafen und Gewerbe:** Grenzen für Fronten und Tiefe und die Frage „Hof-Grundstück außerhalb des Blockrands“ werden so gesetzt, wie es in echt ist – dafür wird ein Vorbild gesucht (F48: eine freie Entscheidung braucht ein Vorbild). Kommt in die nächste Teilungsrunde, nicht in L3.
+(eingetragen 16.11.2026, 23:58)
+
+## 17.11.2026, 01:02 – L3 gebaut: Hauptspieldatei aus der Geometrie (Auftrag 2026-11-16-2354)
+- `dist/der-block-karte3.html` ist jetzt L3: Grundstücke, Plätze und Grün als Formen genau aus `stand-l2.json`, Feldarten je Feldmitte aus den Vielecken (`geo_karte.py`, Kartenordner `art/karte3/l3/`). Stand A bleibt in git.
+- **Wege ohne Fahrbahn** sind Felder entlang ihrer Mittellinie (jedes Feld, das die Linie schneidet, mit Mitte im Grün oder Block) – eine Feldregel ohne Vieleck, damit Wege durchgehend bleiben (P9c: 1 Wegenetz wie Stand A).
+- **Grenzfelder** (Mitte genau auf einer Kante): größter Anteil, Gleichstand zum Straßenraum.
+- Offen, nicht behoben: Wasserrand weiter aus Feldern (P8 Wasser wie Stand A); 12 Felder am Markt geändert, wo Stand A passte (P9b). Beides im Bauzettel, Abschnitt L3.
