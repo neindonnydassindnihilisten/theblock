@@ -1,5 +1,7 @@
 # Bauzettel: Neubau der Teilung (Grundstücke) – zum Okay
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Neubau der Teilung (`geo_teilung2.py`), in der Stadt seit 17.11., 06:49. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 17.11.2026, 05:29 · Auftrag 2026-11-17-0304 (Bauzettel), Okay 05:01 „los“ (Auftrag 2026-11-17-0501) · **Probe gebaut, zweiter Prüfer: nicht zeigbar – nichts in Karte oder Spieldatei**
 
 ## Warum

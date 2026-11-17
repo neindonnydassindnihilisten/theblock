@@ -1,5 +1,7 @@
 # Bauzettel: Boden aus einer lückenlosen Flächenaufteilung (Neubau statt Flicken)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Vorstufe zur Geometrie (16.11.), ersetzt durch `bauzettel-karte3-geometrie.md`. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 16.11.2026, 12:34, Auftrag 2026-11-16-1231. **Okay 12:42** („1. Ja 2. Ja 3. lass es, wir bauen eh neu.“): SB15 beschlossen, Neubau mit Probe zuerst, 01:56 bleibt bis dahin.
 
 ## Warum jetzt

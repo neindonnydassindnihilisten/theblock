@@ -52,58 +52,66 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | Figur, Charaktereditor, Probe-Straße | ruhen (vor dem finalen Stil gezeichnet) |
 | Fester Spielschritt, Datenschicht, Ereignisse, alle Spielsysteme | fehlen bzw. nur als Erfahrung und Plan |
 
-## 5. Aufbau des Projekts
+## 5. Aufbau des Projekts (Stand 17.11.2026, Karte 3; neu gefasst nach Okay „Ja, beides (Recommended)“)
 ```
 theblock/
   CLAUDE.md            diese Datei
-  VERSION              Zähler für die Namen der Karten-Stände
-  src/v2/verkehr2.js   Rechenkern des Verkehrs (läuft im Browser und in Node)
-  tools/               Werkzeuge der neuen Seite
-    stadtgen.py, stadt_derblock2.py, stadt_derblock2_basis.py   Kartengenerator und Einstellung von Karte 2
-    stadt_pruef.py, karte2_abnahme.py                            Prüfer
-    kartenedit.py, kartenops.py, preset.py                       Editor, Karten-Stände (sichern, sperren)
-    spurnetz.py, belegung.py, fahrzeuge.py, verkehr_zuschauen.py Verkehr: Spuren, Belegung, Fahrzeugdaten, Zuschau-Bild
-    welt_bau.py, welt_gelaende.py, welt_boden.py, welt_motor.html, welt_tests.sh, welt_schnell.sh   die Welt: Werkzeug, Boden formen, Bodenkarte und Markierungen, Motor, Sammellauf, Schnellprüfung
-    welt_lesen.py, pruef_*.py, bildrunde_blatt.py                Prüfwerkzeuge (Katalog: docs/plan/pruefungen.md)
-    abnahme.py, quellencheck.py, originale.py                    Pflicht-Checks, Liste der fal-Originale
-    probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py   ruhend (Probe-Straße, Figur, Editor, Bildaufträge)
-  daten/               Tabellen: fahrzeuge.json, belegung-sa.json, typen.json, bildplan.json, preise.json, erfahrung-altes-spiel.json
+  docs/plan/           alle Pläne, Regeln, Bauzettel, Entscheidungen – Verzeichnis mit Einordnung: docs/plan/LIESMICH.md
+  tools/karte3/        Karte 3: Generator, Geometrie, Welt, Prüfer
+    lage.py, gen.py, netz.py                        Lageplan, Generator (Höhe, Hauptnetz), Nebenstraßen und Blöcke
+    geo_raum.py, geo_bloecke.py                     L1: Straßenraum und Blöcke als Vielecke
+    geo_teilung2.py (geo_teilung.py für schwierige Blöcke)   L2: Grundstücke; liest art/karte3/geo/hand.json (Blöcke von Hand)
+    geo_karte.py, geo_boden.py                      L3: Karte und Boden aus der Geometrie → art/karte3/l3/
+    welt3.py                                        Spieldatei (mit KARTE3=art/karte3/l3 GEO=1) → dist/der-block-karte3.html
+    hand_editor.py, hand_uebernehmen.py             Grundstücks-Editor → dist/grundstuecke-editor.html; Hand-Datei prüfen und einbauen
+    pruef*.py, mess_*.py, plan*.py                  Prüfer, Messungen, Planbilder (Katalog: docs/plan/pruefungen.md)
+    flaechen.py, teilung.py, geometrie.py, boden_*.py, probe_*.py   Verlauf (Teilung auf Feldern, Boden-Proben)
+  tools/               gemeinsam: welt_motor.html (Motor, auch für Karte 3), welt_lesen.py, pruef_sturz.py,
+                       abnahme.py, regelcheck.py, quellencheck.py, start.py, buch.py, originale.py
+                       Karte 2 (eingefroren, nur Erfahrung): stadtgen.py, stadt_*.py, kartenedit.py, preset.py, spurnetz.py, belegung.py,
+                       fahrzeuge.py, verkehr_zuschauen.py, welt_bau.py, welt_gelaende.py, welt_boden.py, welt_tests.sh, welt_schnell.sh, übrige pruef_*.py
+                       ruhend: probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py
+  src/v2/verkehr2.js   Rechenkern des Verkehrs (gemessen auf Karte 2; Karte 3 hat noch kein Spurnetz)
+  daten/               Tabellen: fahrzeuge.json, preise.json, typen.json, erfahrung-altes-spiel.json, belegung-sa.json, bildplan.json
   art/
-    karte2/            Arbeitskarte (block.json), Spurnetz, Belegung, Pläne
-    welt/kit/          die 15 Bilder des Welt-Kits; welt/pruef/ Prüfbilder
+    karte3/            lage.json, karte.json, hoehe.npy; geo/ (stand-l1.json, stand-l2.json, hand.json, hand-sicherung/); l3/ (Karte für die Welt);
+                       hand-eingang/ (Dateien des Projektinhabers); staende/ (gesicherte Stände); Probe- und Planbilder
+    vorbilder/         echte Karten und Luftbilder zu den Stadtbau-Regeln (Liste: art/vorbilder/LIESMICH.md)
     stil/final/        die neun Referenzbilder des finalen Stils
-    probe/, editor/    Figur, Hände, Probe-Straße, Editor-Teile (ruhend)
-  presets/             alle Stände von Karte 2; gesperrt: Entwurf 12, 13 und 15
-  test/                Tests der neuen Seite (Welt, Rohbau, Verkehr 2)
-  dist/                gebaute Dateien: der-block-welt.html, der-block-rohbau.html, der-block-karoprobe.html, verkehr-zuschauen.html, probe-strasse.html, editor-probe.html; dazu die Sprüche-Tabelle
-  docs/plan/           alle Pläne, Regeln, Bauzettel, Entscheidungen
-  alt/                 das alte Spiel, eingefroren (Code, Bilder, Tests, Werkzeuge, Docs, Karte 1)
+    karte2/, welt/kit/ Karte 2 und Welt-Kit (Erfahrung); probe/, editor/ ruhend
+  presets/             Stände von Karte 2 (eingefroren)
+  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs (Karte 3); übrige Tests gehören zu Karte 2
+  dist/                der-block-karte3.html (Spieldatei), grundstuecke-editor.html; ältere Stände und Proben; Dev-Buch; Sprüche-Tabelle
+  alt/                 das alte Spiel, eingefroren
 ```
 
-## 6. Bauen und prüfen
+## 6. Bauen und prüfen (Karte 3)
 | Was | Befehl |
 |---|---|
-| Welt (eingekleidet, mit Verkehr) | `KIT=1 python3 tools/welt_bau.py` → `dist/der-block-welt.html` |
-| Rohbau (ohne Bilder) | `python3 tools/welt_bau.py` → `dist/der-block-rohbau.html` |
-| Karte ändern | `python3 tools/kartenedit.py tu "<befehl>" -m "Notiz"`, dann `bauen --voll`, dann `python3 tools/preset.py lock <name>` nach Abnahme |
-| Karte neu erzeugen (muss Byte-gleich bleiben, wenn nichts geändert wurde) | `python3 tools/stadtgen.py derblock2` |
-| Karte prüfen | `python3 tools/stadt_pruef.py art/karte2/block.json` |
-| Verkehr messen | `node test/verkehr2-blase.cjs art/karte2 10 8,12,18,22 1,2,3` |
-| Tests der Welt | `node test/rohbau-1b.cjs`, `rohbau-bruecke.cjs`, `rohbau-kesselhaus.cjs`, `welt-felder-autolauf.cjs`, `welt-fahren-verkehr.cjs`, `welt-bilder.cjs` (die beiden mit Autolauf brauchen ohne Grafikkarte viele Minuten) |
-| Abnahme | `python3 tools/abnahme.py` |
-| Quellen | `python3 tools/quellencheck.py <system>` |
+| Hand-Datei des Projektinhabers einbauen (Teilung → L3 → Spieldatei → Editor) | `python3 tools/karte3/hand_uebernehmen.py <datei>` |
+| Nur die Spieldatei neu | `KARTE3=art/karte3/l3 GEO=1 python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html` |
+| Karte und Boden aus der Geometrie (L3) | `python3 tools/karte3/geo_karte.py` → `art/karte3/l3/` |
+| Ganze Kette (Netz neu) | `lage.py`, `gen.py`, `geo_raum.py`, `geo_bloecke.py`, `geo_teilung2.py`, `geo_karte.py`, `welt3.py` – Reihenfolge und Einzelheiten in `docs/plan/uebergabe.md`, Abschnitt „Befehle“ |
+| Sturzkarte (Soll: alle Arten 0) | `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild.png>` |
+| Ladetest (aus einem Arbeitsordner, nicht aus dem Projektordner) | `node /home/claude/theblock/test/karte3-lade.cjs` (`ALLE=1` für alle Sprungpunkte, rund 25 Minuten) |
+| Netz, Geometrie, Boden, Wasser prüfen | `tools/karte3/pruef_netz.py`, `pruef_geo.py`, `pruef_l3.py`, `pruef_wasser.py` (Katalog: `docs/plan/pruefungen.md`) |
+| Startbefehl vor jedem Bauschritt | `python3 tools/start.py generator <auftrag-id> --schritt grundstuecke` (oder `haeuser`, `netz`) |
+| Abnahme, Regeln, Quellen | `python3 tools/abnahme.py`, `python3 tools/regelcheck.py vollstaendig`, `python3 tools/quellencheck.py generator` |
+| Hochladen | `git -c push.negotiate=true push origin HEAD:claude/karte3`, danach `git ls-remote origin claude/karte3` gegen `git rev-parse HEAD` |
 
-Die Tests der Welt legen ihre Prüfbilder ins aktuelle Verzeichnis – aus einem Arbeitsordner starten (`cd <arbeitsordner> && node /home/claude/theblock/test/<name>.cjs`), nicht aus dem Projektordner. Nach jedem Umbau am Motor zuerst ein Ladetest mit Fehlerausgabe (Fehler F20). Hintergrund-Tests nur als bestanden lesen, wenn der Rückgabewert stimmt (F23).
+Nach jedem Umbau am Motor zuerst ein Ladetest mit Fehlerausgabe (F20). Hintergrund-Tests nur als bestanden lesen, wenn der Rückgabewert stimmt (F23). Die Befehle für Karte 2 (`welt_bau.py`, `stadtgen.py`, `kartenedit.py`, Sammellauf) stehen in der git-Fassung dieser Datei vor dem Auftrag 2026-11-17-1823.
 
-## 7. Die wichtigsten Docs (`docs/plan/`)
+## 7. Die wichtigsten Docs (`docs/plan/`) – vollständiges Verzeichnis: `docs/plan/LIESMICH.md`
 | Frage | Doc |
 |---|---|
+| Wo stehen wir, was kommt? | `uebergabe.md` (zuerst), `systeme.md`, `fahrplan.md`, `gesamtplan.md` |
 | Was gilt? Was wurde entschieden? | `arbeitsregeln.md`, `entscheidungen.md`, `leitfaden.md` |
-| Wo stehen wir, was kommt? | `systeme.md`, `fahrplan.md`, `gesamtplan.md`, `systemcheck.md` |
-| Was war im alten Spiel, worauf bauen wir auf? | `erfahrungen.md` |
-| Wie sieht es aus? | `stil.md`, `art-direction/WORLD_CREATION_BIBLE.md`, `viertel.md`, `marken.md`, `architektur.md` |
-| Die Stadt und ihre Geschichte | `geschichte.md`, `kartenregeln.md`, `strassenbau.md`, `zaeune-durchgaenge.md`, `karten-logbuch.md` |
-| Die Welt bauen | `weltaufbau.md`, `bauzettel-*.md` |
-| Systeme | `verbindungen.md`, `verbindungen-karte2.md`, `verkehr.md`, `bevoelkerung.md`, `npc-system.md`, `typen.md`, `immobilien.md`, `bausystem.md`, `mehrspieler.md` |
-| Vorbilder und Studien | `vorbilder.md`, `re3-studie.md`, `gta2-studie.md`, `gameplay-recherche.md`, `ideen.md` |
-| Bilder | `bildpipeline.md`, `bildplan.md`, `prompts.md`, `bauauftrag.md`, `sichten-animationen.md`, `figuren.md`, `charaktereditor.md`, `probe-strasse.md` (alle ruhend) |
+| Wie wird die Stadt gebaut? | `stadtbau-regeln.md` (SB1–SB16 mit Vorbild), `viertel-karte3.md` (Gebiete und Bausätze, Vorschlag), `architektur.md` (nur Maße: Abschnitte 1, 2, 7), `strassenbau.md` (S-Regeln) |
+| Laufende Bauzettel | `bauzettel-haeuser-b.md`, `bauzettel-hand-editor.md`, `bauzettel-wasser-laufen-schwimmen.md`; offen: `bauzettel-kai-ecken.md`, `bauzettel-laeden-karte3.md` |
+| Prüfen | `pruefungen.md`, `pruefer-vorlage.md` |
+| Geschichte und Spielideen | `geschichte.md`, `erfahrungen.md`, `ideen.md`, `marken.md` |
+| Wie sieht es aus? | `stil.md`, `art-direction/WORLD_CREATION_BIBLE.md` |
+| Systeme (Entwürfe; Orte und Zahlen darin stammen aus Karte 2, Kopf jeder Datei) | `verbindungen.md`, `verkehr.md`, `bevoelkerung.md`, `npc-system.md`, `typen.md`, `immobilien.md`, `bausystem.md`, `zaeune-durchgaenge.md`, `weltaufbau.md`, `bewegung.md`, `mehrspieler.md` |
+| Vorbilder und Studien | `vorbilder.md`, `re3-studie.md`, `gta2-studie.md`, `gameplay-recherche.md`, `kletter-studie.md` |
+| Karte 2 – nur Erfahrung | `kartenregeln.md`, `viertel.md`, `verbindungen-karte2.md`, `karten-logbuch.md`, `systemcheck.md`, ältere `bauzettel-*.md` |
+| Bilder (alle ruhend) | `bildpipeline.md`, `bildplan.md`, `prompts.md`, `bauauftrag.md`, `sichten-animationen.md`, `figuren.md`, `charaktereditor.md`, `probe-strasse.md` |

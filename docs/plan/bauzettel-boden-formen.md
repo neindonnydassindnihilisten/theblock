@@ -1,5 +1,7 @@
 # Bauzettel: Boden als Formen (Karte 3)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Probe „Boden als Formen“ (16.11.), aufgegangen in L3. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 16.11.2026, 16:05, Auftrag 2026-11-16-1605. Okay: „Los“ auf das Angebot von 15:58 (Bauzettel, Messung, zuerst Probe an fünf Stellen). Die Probe liegt in einer eigenen Datei: `dist/der-block-karte3-probe-formen.html`. Die Hauptspieldatei und Karte 2 sind unverändert.
 
 ## Warum

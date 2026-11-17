@@ -1,5 +1,7 @@
 # THE BLOCK – Nachtschicht 13.11.2026 (Auto-Modus): Welt-Kit, Fahren, Verkehr, Passanten
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Nachtschicht 13.11.: Welt-Kit, Fahren, Verkehr, Passanten auf Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Auftrag (2:51): „Wir machen erstmal ohne [Karo] weiter. bitte refresh alles und check den plan durch. … Mach bitte bis morgen früh alles fertig was geht im auto modus. Speicher jetzt den Stand, damit morgen nichts verloren ist und man schrittweise zurück kann. Ist unser Plan detailliert genug?“
 Rückfragen (2:55), Antworten: Bilder „so viel wie du brauchst …, aber mit reused assets sodass du erstmal so wenig wie möglich generieren musst“ · Mechanik „alles in voller und bester, wenn nicht sogar überarbeiteter Form“ · Ziel „alles“ · Entwurf 13 sperren: „Wir können später ja immer noch anpassen durch Editor, oder?“ (ja).
 Die Regel „nichts bauen ohne Rückfrage“ war für diese Nacht ausdrücklich ausgesetzt; dieser Zettel hält fest, was gebaut wurde, was nicht, und wo die Grenzen liegen.

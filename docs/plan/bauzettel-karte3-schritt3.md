@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritt 3 – Nebenstraßen und Blöcke (Entwurf 1, 14.11.2026, 18:02)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Nebenstraßen und Blöcke, gebaut und abgenommen 14.11. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 **Stand: gebaut, zwei Runden (Okay 18:06, Antworten 19:23); wartet auf den Blick im Spiel und eine Entscheidung zu fünf Großblöcken.** Gehört zu `bauzettel-karte3.md` (Weg in sechs Schritten).
 **Auftrag:** „Passt“ (18:00) auf den Platz der Korbfreunde; damit ist Schritt 2 abgeschlossen, und der Bauzettel für Schritt 3 ist dran.
 

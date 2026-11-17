@@ -1,5 +1,7 @@
 # Probe: Boden aus den Flächen (SB15), 16.11.2026, 12:51–14:13
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Probe vom 16.11., aufgegangen in L3. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Aufträge 2026-11-16-1251 („Lets try, wir können ja immer zurück“) und 1300 („mach ruhig weiter mit dem neubau“). Bauzettel: `bauzettel-boden-flaechen.md`.
 
 **Probe-Datei:** `dist/der-block-karte3-probe-boden.html` (2,7 MB).

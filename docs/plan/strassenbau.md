@@ -1,5 +1,7 @@
 # THE BLOCK – Straßenbau-Regeln für den Kartengenerator (Fassung 4, 12.11.2026)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Die Klassen und die Regeln S1–S22 gelten weiter; der Netz-Prüfer von Karte 3 (`tools/karte3/pruef_netz.py`) misst S1, S3–S6 und S10 mit eigenen Maßen in Metern. **An Karte 2 hängen:** Abschnitte 3b und 4b (Stand und Entstehung des Nebennetzes im alten Generator), die Steigungsregeln für den Hang (Karte 3 ist fast flach), Werkzeugnamen `stadtgen.py`/`stadt_pruef.py`. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Fassung 4 fasst S8 genau (Ampeln nur an echten Hauptkreuzungen, Regelung und Grünzeit stehen in der Karte) und trägt N1 als umgesetzt ein. Fassung 3 ergänzte S5b, S6b und Abschnitt 4b (Nebennetz durch Teilen). Fassung 2 ersetzte Entwurf 1 vollständig. Neu darin: echte Höhe, Steigung nach Klasse, Wegknoten (N1), Messwerte aus den Original-Kartendaten, Werkzeugnamen. Gehört zu `the-block-kartenregeln.md` (K13), `the-block-verbindungen-karte2.md`, `the-block-verkehr.md`.
 
 Regel: **Lagepläne kommen aus dem Generator (`tools/stadtgen.py`) und laufen durch Prüfer (`tools/stadt_pruef.py`) und Verkehrssimulation, bevor sie gezeigt werden.**

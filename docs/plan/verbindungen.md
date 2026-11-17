@@ -1,5 +1,7 @@
 # THE BLOCK – Verbindungsplan: was mit was reden muss (Fassung 3, 11.11.2026; nachgeführt 23:40; **13.11., 11:05: Abschnitt 9 – Stand im neuen Motor**)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Die Grundsätze und Grundbausteine (Wege, Plätze, Ereignisse, Rollen, Stufen) gelten. **An Karte 2 hängen:** Abschnitt 9 (Stand im neuen Motor) und alle Verweise auf Spurnetz und Kartenfelder. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 > **Wichtig seit 13.11.:** „Haben wir“ in den Abschnitten 3 bis 5 meint das alte Spiel (Verkehr V76). Was davon in der neuen Welt da ist, steht in Abschnitt 9. Der Plan selbst – die sechs gemeinsamen Dinge, die Verbindungskarte, die Reihenfolge – gilt unverändert.
 
 **Nachgeführt:** Grenzen auf 900 benannte Personen, Abschnitt 7 mit den inzwischen gefallenen Entscheidungen, Verweis auf den Teil für Karte 2 (`the-block-verbindungen-karte2.md`, Abschnitt 9). Noch offen und vor Phase 3 fällig: Fassung 4 für die Systeme (Aufgaben in fünf Rängen, Entscheidungstabellen je Auslöser, Gruppen, Fähigkeiten als Daten; Studie R1–R40).

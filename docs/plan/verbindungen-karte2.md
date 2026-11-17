@@ -1,4 +1,6 @@
 # THE BLOCK – Verbindungsplan, Teil Karte 2
+
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Was Karte 2 liefern musste. Als Wunschliste für Karte 3 brauchbar (Boden, Zonen, Wege, Häuser, Plätze, besondere Orte); Zahlen (Höhe bis 45 m, 900 Benannte je Viertel, Hochbahn, Kacheln) sind Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
 ## 9. Fassung 4 (11.11.2026, 23:10): Was Karte 2 liefern muss
 
 Grundsatz 1 gilt: Jede Tatsache steht einmal, und zwar in der Karte. Kein System errät etwas, das die Karte wissen kann. Karte 2 ist 768 × 768 Felder (2,3 km), ein Feld 3 m, Kacheln zu 64 Feldern. Jede Zeile hat eine Prüfregel im Prüfer (`tools/stadt_pruef.py`); was dort Fehler meldet, wird nicht abgenommen.

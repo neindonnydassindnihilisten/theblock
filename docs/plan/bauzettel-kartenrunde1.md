@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel Kartenrunde 1 und Karo-Probe (13.11.2026, 2:15) – wartet auf Okay
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Kartenrunde 1 und Karo-Probe für Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Auftrag (13.11., 2:04): „zuerst 2. währenddessen 1.? Kesselhaus Form ist immer noch nicht ganz richtig, da ist obendrauf ein dreieckiges Dach noch“.
 Gelesen als: zuerst die Kartenrunde, währenddessen die Bildbeschreibung der Karo-Probe abstimmen.
 

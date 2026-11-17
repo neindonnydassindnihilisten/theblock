@@ -1,5 +1,7 @@
 # Bauzettel: Rohbau der ganzen Karte (13.11.2026; Lieferung 1a gebaut 1:40)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Rohbau der Welt auf Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 **Status: Lieferung 1a freigegeben am 13.11., 0:49 („Ja“) und gebaut – Ergebnis in Abschnitt 9. Lieferung 1b steht aus.** Grundlage: `weltaufbau.md` Fassung 2, E1–E7 angenommen am 13.11., 0:43 („Bin mit allem einverstanden“, Rohbau zuerst: „Ja“).
 
 ## 1. Was ich vorher nachgesehen habe

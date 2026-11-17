@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel „Ufer und Kanten“ (Bauzettel A) – 14.11.2026, 00:30 – Okay 00:18 („Ok, hau rein“)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Ufer und Kanten auf Karte 2; die Kollision mit Höhe im Motor stammt von hier und gilt weiter. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Grundlage: Vorschlag vom 14.11., 00:17 (entscheidungen.md), Meldungen vom 13.11. (22:10, 23:15, 23:30, 23:58, 00:08), Lehren F32 und F33 (Nachtrag 23:39).
 Wunsch dazu (00:08): „ziehe erstmal keine Wände an Kanten, lieber sauber lassen und richtig machen“.
 

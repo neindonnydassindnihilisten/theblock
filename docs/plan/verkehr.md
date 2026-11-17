@@ -1,5 +1,7 @@
 # THE BLOCK – Verkehr: Regeln und Aufbau (Fassung 4, 12.11.2026, nach 2:29)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Regeln und Aufbau des Verkehrs (zwei Stufen, Vorfahrt, Ampel-Uhr) gelten als Entwurf. **An Karte 2 hängen:** Spurnetz und Belegung (`art/karte2/`), alle Messwerte, Einbahnstraßen, Straßennamen (Meile, Feldstraße), Hochbahn. Karte 3 hat noch kein Spurnetz und Straßenbahn statt Hochbahn. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Fassung 4 ersetzt Fassung 3: Die Belegung um den Spieler nach den Regeln aus der Studie ist eingebaut und gemessen (Abschnitt „Belegung um den Spieler"). Der Abgleich mit den GTA-Daten ist auf Stand. Fassung 3 ersetzte Fassung 2 vollständig. Neu: **Verkehr 2** hat begonnen (Entscheidung des Projektinhabers vom 12.11., 1:51: „Fang schon mal direkt mit dem neuen Verkehr an"). Die Regeln 1–20 gelten weiter; 21–27 kommen aus den Messungen vom 12.11. dazu. Zum Netz selbst siehe `the-block-strassenbau.md` (S1–S22, N1).
 
 Auftrag des Projektinhabers: „ein komplett neues, realistisches, reaktives Verkehrssystem", Vorbild GTA 2 (Code des Nachbaus) und moderne Verkehrssimulationen; vorher Regeln festlegen, damit Fehler gar nicht erst entstehen.

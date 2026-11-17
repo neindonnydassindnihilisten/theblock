@@ -1,5 +1,7 @@
 # Bauzettel: Teilung der Grundstücke, Fassung 4 – Tiefe, Reste, Keile (15.11.2026, 22:19; zum Okay)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Teilung auf Feldern (15.11.), überholt; die Entscheidungen (35 m Tiefe, Hof-Grundstück) stehen in `stadtbau-regeln.md`. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Gehört zu `geometrie.py` (Fassung 3, gebaut 21:05). Grundlage sind die Entscheidungen von 22:17 („Einverstanden mit beidem“), die 25 Befunde des zweiten Prüfers (`befunde-1115-2105.md`) und die Meldungen 22:12 (vier Stellen in der Nordvorstadt). Wird erst nach dem Okay gebaut.
 
 ## Warum (Ursachen, nachgewiesen in `tools/karte3/geometrie.py`)

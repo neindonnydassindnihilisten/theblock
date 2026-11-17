@@ -1,6 +1,8 @@
-# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20; **nachgeführt 13.11., 11:05:** Stand je Phase, Abschnitte 2, 4 und 6)
+# THE BLOCK – Gesamtplan (Fassung 3, 11.11.2026, 22 Uhr; aufgefrischt 23:20; nachgeführt 13.11., 11:05; **nachgeführt 17.11.2026 für Karte 3:** Stand, Abschnitte 2, 5 und 6)
 
-> **Stand 13.11.:** Die Phasen und ihre Reihenfolge gelten weiter. Nachgeführt ist, was seit dem 11.11. gebaut und entschieden wurde. Den Überblick über alle Systeme (neu, alt, nur Plan) gibt `systeme.md`; die nächsten Schritte im Kleinen `fahrplan.md`. Eine Fassung 4 mit neuer Reihenfolge entsteht erst, wenn der Projektinhaber die Reihenfolge aus `systeme.md` Abschnitt 6 bestätigt hat.
+> **Stand 17.11.2026 (Auftrag 2026-11-17-1823, Fresh Start mit Karte 3):** Ziel, Messlatte, die sechs Schichten und die Phasen gelten weiter. **Die Welt ist jetzt Karte 3** (fast flach, 19 Gebiete, Straßenbahn statt Hochbahn); Karte 2 und alles, was auf ihr lief (Welt-Kit, Verkehr, Fahren, Passanten), ist Erfahrung. Wo unten „Stand 13.11.“ steht, ist das der Stand auf Karte 2. Überblick: `systeme.md` (Fassung 2), nächste Schritte: `fahrplan.md` (Fassung 2), genauer Stand: `uebergabe.md`. Orte in Abschnitt 11 (Meile, Platte, Hochbahn, „Hörma und Söhne“) sind Wünsche des Projektinhabers; ihre Lage auf Karte 3 wird im Ideen-Durchgang neu gesetzt.
+>
+> **Stand 13.11. (Karte 2):** Die Phasen und ihre Reihenfolge gelten weiter. Nachgeführt ist, was seit dem 11.11. gebaut und entschieden wurde. Den Überblick über alle Systeme (neu, alt, nur Plan) gibt `systeme.md`; die nächsten Schritte im Kleinen `fahrplan.md`. Eine Fassung 4 mit neuer Reihenfolge entsteht erst, wenn der Projektinhaber die Reihenfolge aus `systeme.md` Abschnitt 6 bestätigt hat.
 
 Auftrag des Projektinhabers (11.11., Fragerunde): „Erst den Gesamtplan neu schreiben", bevor weitergebaut wird.
 Diese Fassung ersetzt Fassung 2 (Auftrag 21:23: „erstmal Plan auffrischen, dann Rest"). Neu eingearbeitet: Stil-Leitbild, Architektur-Baukasten, Höhe und Skyline, Bausatz statt Karten-Gemälde, frische Karte vor allen Bildern, Auswertung der Original-Daten. Abschnitt 10 listet, was sich gegenüber Fassung 2 geändert hat. Sie fasst alle Entscheidungen bis heute, die Studie der drei GTA-Teile (`the-block-re3-studie.md`, Prinzipien R1 bis R40) und die Auswertung der Original-Datendateien zu **einem Bauplan mit Reihenfolge** zusammen.
@@ -32,9 +34,9 @@ Jede Phase unten hat eine Abnahme, die sich an diesen Sätzen misst.
 | Gebäude | **Bausatz je Viertel plus Formbausteine plus Einzelstücke**, in festen Maßen (Fassadenfeld 3 m, Geschosshöhe je Bautyp). Bilder überleben jede neue Karte. Keine am Stück gemalten Kartenstücke. Fachwerk erst mit späteren Altstadt-Bezirken. (`the-block-architektur.md`) |
 | Sichten | **Frei umschaltbar:** von oben, Third Person, Ego. Alle drei gleichwertig. |
 | Figuren | **Papierfiguren:** flache, gezeichnete Figuren in der 3D-Welt (Ausschneidebogen, Daumenkino). |
-| Welt | Der Block ist der erste, raue Stadtteil: eine **erfundene ostdeutsche Hafenstadt nach der Wende, 1996** (Entscheidung 12.11., 23:38; Hamburg gilt nur noch für den Grundriss). 1 Feld = 3 m, 768 × 768 Felder (2,3 km), mit echter Höhe. Weitere Stadtteile später, großer Hafen am anderen Ufer, erst Fähre, dann Tunnel. |
-| Höhe | **Stärker, mit Steilstücken.** Echte Höhe an jeder Stelle (R1), nicht feste Ebenen. **Hohe Häuser und Skyline, später auch Wolkenkratzer.** Von oben darf man nur die eigene Straße sehen; Regler für die Kamerahöhe. Ferne Stadtteile stehen als Skyline am Horizont (gemischt: Bankentürme, Büro-Hochhäuser, überzeichnete Wolkenkratzer). |
-| Karte | Kommt aus dem Generator, läuft durch Prüfer und Verkehrssimulation. Keine Handskizzen. **Stand: Karte 2, Entwurf 13, gesperrt** (768 × 768 Felder, 1.296 Häuser, 107 Kacheln). Änderungen nur über den Editor als neuer Entwurf. |
+| Welt | Der Block ist der erste, raue Stadtteil: eine **erfundene ostdeutsche Hafenstadt nach der Wende, 1996** (Entscheidung 12.11., 23:38). 1 Feld = 3 m, 768 × 768 Felder (2,3 km). **Seit 14.11. Karte 3:** Altstadt mit Markt, Wallanlagen, Stadthafen, Hafen West, Hafenvorstadt mit der Meile, Bahnhofsviertel, Ost- und Nordvorstadt, Platte West und Ost, Werk, Brache (`art/karte3/lage.json`, 19 Gebiete). Weitere Stadtteile später. |
+| Höhe | **Seit dem harten Reset (14.11., 13:59) fast flach:** Kai 2–3 m über dem Wasser, Stadt höchstens 10 m, nur der Altstadt-Südhang (höchstens 3,3 %), Bahndamm 5,5 m; die Höhe entsteht nur im Generator. Davor (überholt): Stärker, mit Steilstücken. Echte Höhe an jeder Stelle (R1), nicht feste Ebenen. **Hohe Häuser und Skyline, später auch Wolkenkratzer.** Von oben darf man nur die eigene Straße sehen; Regler für die Kamerahöhe. Ferne Stadtteile stehen als Skyline am Horizont (gemischt: Bankentürme, Büro-Hochhäuser, überzeichnete Wolkenkratzer). |
+| Karte | Kommt aus dem Generator und läuft durch Prüfer. **Stand: Karte 3** – Netz und Blöcke aus `tools/karte3/`, Grundstücke als Geometrie (rund 3 300), davon 72 Blöcke vom Projektinhaber von Hand gezeichnet (Editor, seit 17.11.: Handarbeit an Grundstücken ist ausdrücklich gewollt). Häuser: Lieferung B. Karte 2 (Entwurf 13–16) ist eingefroren. |
 | Karo | Vorerst ohne (Entscheidung 13.11., 2:51). Die Probe liegt vor; später als Einstellung des Motors möglich, ohne neue Bilder. |
 | Bevölkerung | Mischform: 900 benannte Personen (Bevölkerungsplan Fassung 3) mit echtem Leben, dazu namenlose Passanten nach Ort und Uhrzeit. Kinder nur Kulisse. Fahrräder richtig. |
 | Polizei | Nur mit Zeugen oder wenn ein Polizist es selbst sieht. |
@@ -93,7 +95,8 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - Dev-Log anfangen (Büchlein), danach mit jeder Fassung fortführen.
 - **Abnahme:** Projektinhaber sagt „passt" oder korrigiert.
 
-### Phase 1 – Karte 2: frisch erzeugt, mit Höhe, Zonen, Architektur und allem Nötigen für die Systeme
+### Phase 1 – Karte: frisch erzeugt, mit Höhe, Zonen, Architektur und allem Nötigen für die Systeme
+- **Stand 17.11. (Karte 3):** Lage, Netz, Blöcke, Grundstücke, Wasser gebaut (`bauzettel-karte3.md`, Schritte 1–3 und Geometrie L1–L3). **Offen:** Häuser (Lieferung B, Bauzettel zum Okay), Sonderbauten und Läden (C), Spurnetz, Ampeln, Haltestellen, Parkplätze (Schritt 6), Zonen, Bewohner, kaufbare Grundstücke, Orte der Mächte. Die Liste unten beschreibt, was Karte 2 lieferte, und bleibt die Wunschliste.
 - **Stand 13.11.: erledigt.** Entwurf 13 gesperrt, Prüfer 48 Regeln ohne Fehler, Verkehr voll gemessen. Offen als Ergänzung: geschlossene Mauer am Werk (Kartenrunde 2), Grün und Zäune, Art der Orte, Läden für 1996.
 - **Maßgeblich ist `the-block-verbindungen-karte2.md`** (Prüfregeln H, Z, S, G, A, P, O). Karte: 768 × 768 Felder (2,3 km), Kacheln zu 64 Feldern.
 - **Reihenfolge innerhalb der Phase:** Verbindungsplan ergänzen (erledigt) → Generator und Prüfer umbauen → dem Projektinhaber nur Pläne zeigen (Höhe, Zonen, Netz, Gebäude als Höhenmodell, in einfachen Farben) → Abnahme der Karte → erst dann Bilder (Phase 1b).
@@ -115,6 +118,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Die Anker treffen den Stil; ein Probe-Straßenzug aus Bausatz-Teilen sieht nicht nach Wiederholung aus.
 
 ### Phase 2 – Neuer Motor und Darstellung
+- **Stand 17.11. (Karte 3):** Der Motor (`tools/welt_motor.html`) zeichnet Karte 3 als Rohbau: Gelände, Boden aus Vielecken, Körper mit Kollision, Brücken, drei Kameras, Figur. Fehlt wie am 13.11.: fester Spielschritt, Vorräte, Detailstufen, Grenzen gemessen (für Karte 3 gar nicht).
 - **Stand 13.11.: zum Teil erledigt.** Steht und ist abgenommen: ganze Karte in 3D aus den Kartendaten, Höhe, Kollision, drei Kameras, Figur, Brücken und zwei Ebenen. **Fehlt:** fester Spielschritt, feste Vorräte, Sektoren, Fallen mit Schaden, Detailstufen und Skyline, Grenzen an der ganzen Welt gemessen; die Welt liest erst 12 von 35 Feldern der Karte (`systemcheck.md`).
 - Welt in 3D aus den Kartendaten, im gezeichneten Stil mit Karos; Gebäude als Körper aus Formbausteinen mit den Bausatz-Bildern (bis die da sind: einfache Farben).
 - Drei Detailstufen je Gebäude (nah, mittel, fern) und Skyline am Horizont; Regler für die Kamerahöhe.
@@ -134,6 +138,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** je Baustein ein Test, der ohne Bild viele Minuten rechnet und zählt.
 
 ### Phase 4 – Verkehr
+- **Stand 17.11. (Karte 3): nichts.** Karte 3 hat kein Spurnetz; Rechenkern und Fahr-Grundform von Karte 2 sind Erfahrung. Fahren ist als Nächstes nach den Häusern gewünscht (17.11., 17:59).
 - **Stand 13.11.: ferne Stufe erledigt** (Rechenkern `src/v2/verkehr2.js`, gemessen). In der Welt läuft sie als Grundform (Autos als Kästen), dazu Fahren als Grundform – beides vorgezogen in der Nacht zum 13.11., ohne Phase 3. Fehlt: nahe Stufe, Aufträge je Auto, Parken, Räder, Bus, Taxi, Bahn.
 - Zwei Stufen (Schiene, echte Physik) mit klaren Auslösern (R2); Fahrphysik auf Federn mit Höhe (R18); Fahrwerte als Tabelle.
 - Erzeugen und Entfernen nach Blick und Tempo, je Kamera (R3, R4); Menge aus Zone × Straßendichte.
@@ -142,6 +147,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 - **Abnahme:** Messlatte 1 für den Verkehr: 10 Minuten an fünf Stellen, Zähler für alles Dumme ist null. Taxifahrt quer durch die Stadt ohne Sprung.
 
 ### Phase 5 – Bevölkerung
+- **Stand 17.11. (Karte 3): nichts.**
 - **Stand 13.11.: nicht begonnen.** In der Welt laufen 26 Passanten als Platzhalter ohne Ziel; sie ersetzen diese Phase nicht.
 - Namenlose Passanten nach Zonenart, Wochentag und Uhrzeit (R31), acht Typen je Zone, nachts andere.
 - Benannte Personen mit Wohnung, Arbeit, Tagesablauf; als Daten, die in der Nähe zu Figuren werden.
@@ -189,7 +195,7 @@ Jede Phase endet mit etwas, das der Projektinhaber ansehen oder spielen kann, un
 
 **Was sich früh lohnt und nicht warten muss:** Sprüche, Namen, Marken, Crew-Namen und Bild-Proben können jederzeit nebenher entstehen. Die Phasen 7 bis 10 lassen sich in der Reihenfolge tauschen, wenn der Projektinhaber etwas früher spielen will.
 
-## 6. Übersicht aller Systeme (Stand 13.11., 11:05)
+## 6. Übersicht aller Systeme (Stand 13.11., 11:05 – **Karte 2**; für Karte 3 gilt `systeme.md`, Fassung 2)
 
 ✔ für die neue Welt gebaut · ◐ Grundform oder Platzhalter in der neuen Welt · alt = nur im alten Spiel · ○ fehlt
 Die ausführliche Tabelle mit Dateien und Bemerkungen steht in `systeme.md`.

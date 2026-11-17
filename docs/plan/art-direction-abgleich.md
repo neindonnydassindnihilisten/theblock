@@ -1,5 +1,7 @@
 # THE BLOCK – World Creation Bible: Abgleich mit unserem Stand (Fassung 2, 12.11.2026, 23:55)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Abgleich der World Creation Bible mit dem Stand vom 12.11. (Karte 2); die Recherche in Abschnitt 4 gilt weiter. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 **Anlass:** Der Projektinhaber hat um 23:25 die „World Creation Bible“ (13 Seiten) und neun Referenzbilder geschickt: Stil-Reset, die Bilder sind das finale Design; die Bible ist Leitfaden für das grundsätzliche World Design; Recherche zu Hafenstädten erwünscht.
 **Abgelegt:** Wortlaut in `docs/plan/art-direction/WORLD_CREATION_BIBLE.md` (PDF daneben), Bilder in `art/stil/final/`, Stil neu gefasst in `stil.md` (Fassung 2). Das ältere Paket vom 12.11., 13:00 (`ART_DIRECTION_MASTER.md` usw.) bleibt liegen; bei Widerspruch gilt die Bible.
 **Nichts gebaut, keine Bilder erzeugt.**

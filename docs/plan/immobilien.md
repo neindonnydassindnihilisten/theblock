@@ -1,5 +1,7 @@
 # THE BLOCK – Immobilien, Läden und Verdienst-Gebäude (Fassung 2, 11.11.2026, 23:40)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Arten, Preise und Verdienst sind Ideen ohne Kartenbezug. **An Karte 2 hängen:** Lage und Zahl der kaufbaren Gebäude je Viertel. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Ersetzt Entwurf 1 vollständig. Neu: alle Entscheidungen vom 11.11. (Kesselhaus als erste Basis, Einrichten, Geld abholen, Banken, Growhaus zuerst, Ketten nicht kaufbar), Zahlen für Karte 2, sieben Viertel. Vorbilder: **San Andreas gemischt mit Fable**, Weed Firm, fürs Einrichten Die Sims.
 
 Gehört zu: `the-block-gesamtplan.md` (Phase 8), `the-block-kartenregeln.md` (K15), `the-block-verbindungen-karte2.md` (A6), `the-block-architektur.md` (5a), `the-block-bevoelkerung.md`, `the-block-geschichte.md`.

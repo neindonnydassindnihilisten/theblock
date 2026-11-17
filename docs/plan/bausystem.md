@@ -1,5 +1,7 @@
 # THE BLOCK – Bausystem auf Grundstücken (Entwurf 2, 12.11.2026, 2:23)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Das Prinzip (feste Bauplätze auf eigenen Grundstücken) gilt als Entwurf. **An Karte 2 hängen:** die sechs Grundstücke G1–G6 mit ihrer Lage (Kesselhaus, Brache am Bunkerfeld, Lagerplatz, Hof am Schlachthof, Garagenhof, Baulücke im Kanalviertel). Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Entwurf 2 ersetzt Entwurf 1: Die acht Fragen sind beantwortet (Abschnitt 3), die Abschnitte 4 und 5 sind danach neu gefasst.
 
 Entscheidung des Projektinhabers vom 12.11., 1:17: Auf dem eigenen Grundstück kann man bauen. Später kann man auf größeren Karten Grundstücke kaufen und bebauen. Der erste Fall ist das Kesselhaus: Stellplatz für 2 Autos, erweiterbar.

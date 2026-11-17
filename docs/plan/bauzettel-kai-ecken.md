@@ -1,5 +1,7 @@
 # Bauzettel: Kaistreifen in Hafen West und Grundstücksecken (zum Okay)
 
+> **Offen für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Kaistreifen in Hafen West – zum Okay, zwei Fragen offen. Stand: `uebergabe.md`.
+
 Stand 16.11.2026, 14:39, Auftrag 2026-11-16-1439. Okay zur Vorbildsuche: „Einverstanden mit allem, bei 3: realistisch“. **Gebaut wird erst nach Okay zu diesem Zettel.**
 
 ## 1. Kaistreifen

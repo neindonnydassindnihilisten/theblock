@@ -1,5 +1,7 @@
 # THE BLOCK – Bildplan: alle nötigen Zeichnungen und Bewegungen (Entwurf 1, 12.11.2026, 5:16)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Liste der nötigen Zeichnungen (vor dem finalen Stil, ruht). **An Karte 2 hängen:** Mengen je Viertel, Einzelstücke mit Maßen, Hochbahn. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Erzeugt von `python3 tools/bildplan.py` aus Karte 2 (gesperrter Stand `der-block-v82-entwurf12`) und dem Fahrzeugkatalog. **Nichts davon ist generiert; vor jedem Generieren wird gefragt.**
 Gehört zu `the-block-sichten-animationen.md` (Sichten, Bewegungen, Probe), `the-block-bauauftrag.md`, `the-block-architektur.md`, `the-block-stil.md`.
 

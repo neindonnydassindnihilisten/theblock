@@ -1,5 +1,7 @@
 # Probe-Straße am Kesselhaus – neuer Motor (Fassung 6, Stand 12.11.2026, 18:05)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Probe-Straße am Kesselhaus (Karte 2, vor dem finalen Stil). Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Neu gefasst: Diese Fassung ersetzt die Fassungen 1–4 mit ihren Nachträgen. Die Geschichte der Aufträge steht in `entscheidungen.md` und `auftraege.json`.
 Gehört zu Bildplan Stufe 2 (Einbau-Probe) und Gesamtplan Phase 2 („zuerst eine Probe-Straße“). **Eigene Datei `dist/probe-strasse.html`; das alte Spiel (V55) ist unberührt.**
 Bau: `python3 tools/probe_strasse.py` (Daten und Bilder) + `tools/probe_motor.html` (Motor, WebGL2 ohne Bibliothek).

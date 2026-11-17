@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Die Welt liest die ganze Karte (13.11.2026, 11:10) – Okay 12:27; Lieferung 1 abgenommen (Abschnitt 9), Lieferung 2 gebaut (Abschnitt 10)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Die Welt liest Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Anlass: Systemcheck (`systemcheck.md`), Auftrag 10:51 („doc nachziehen, dann schreiben“). Okay 13.11., 12:27: „Einverstanden mit allem“.
 Vorher nachgesehen (alle Zahlen aus Karte 2, Entwurf 13, heute gelesen): Felder der Karte, Linien der Straßen gegen die Felder gemessen, Werk, Objekte, Stationen, Sonderbauten. Quellen-Check „weltaufbau“ besteht; offen dort: Q-WA6, Q-WA7, Q-WA10.
 

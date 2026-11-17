@@ -1,5 +1,7 @@
 # Bauzettel: Läden und Betriebe für Karte 3 (16.11.2026, 01:12; zum Okay)
 
+> **Offen für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Läden und Betriebe auf Karte 3 – zum Okay, vier Fragen offen; die Zuordnung alte → neue Viertel darin gegen `viertel-karte3.md` prüfen. Stand: `uebergabe.md`.
+
 Auftrag 2026-11-16-0109: „Ja zum Vorschlag. Das ist auch sinnvoll, weil ich es cool fände wenn manche Läden einzigartige passende Architektur hätten, deshalb lieber diese zuerst generieren bevor man später gezwungen ist Läden in normale Gebäude zu platzieren.“
 Kommt **vor** Lieferung B (Häuser). Ergebnis ist nur die **Lage**: welcher Laden auf welchem Grundstück steht und ob er ein eigenes Gebäude bekommt. Keine Bilder, keine Häuser, keine Innenräume.
 

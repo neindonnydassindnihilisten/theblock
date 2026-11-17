@@ -1,4 +1,31 @@
-# THE BLOCK – Alle Prüfungen der neuen Seite (13.11.2026, 16:41; Auftrag 16:37 „schreibe bitte jetzt alle nötigen Prüfungen“)
+# THE BLOCK – Alle Prüfungen (Fassung 2, 17.11.2026: Karte 3 zuerst; Auftrag 2026-11-17-1823)
+
+**Regel:** Prüfung und Ausgangswert vor dem Bau (F27); jede Prüfung mit Gegenprobe (F41, F53); „0“ erst glauben, wenn die Gegenprobe am selben Stand anschlägt.
+
+## A. Prüfungen für Karte 3 (gelten jetzt)
+| Werkzeug | misst | wann |
+|---|---|---|
+| `tools/pruef_sturz.py dist/der-block-karte3.html <bild>` | Sturzkarte: jeder Schritt (1,5 m) in der ganzen Welt, Arten A–J (Sturz, Stufe, Brückenende, Rand ohne Geländer, Hang, Buckel, Platzkante, Uferkante, gebaute Kante) | nach jedem Bau der Spieldatei; Soll: alle 0 |
+| `test/karte3-lade.cjs` (aus einem Arbeitsordner) | Ladetest mit Fehlerausgabe, Bild an jedem Sprungpunkt „Neu zum Testen“; `ALLE=1` für alle Sprungpunkte (rund 25 Minuten ohne Grafikkarte) | nach jedem Bau; `ALLE=1` nur, wenn sich der Motor ändert |
+| `test/karte3-blick.cjs` | Bilder von oben an beliebigen Stellen, vorher/nachher | Proben |
+| `tools/karte3/pruef.py` | Generator-Ausgabe: Kanten ohne Bauwerk, Bruchkanten, Höhensprünge | nach `gen.py` |
+| `tools/karte3/pruef_netz.py` | Netz: S1, S3–S6, S10, Kreisverkehr, K5 Blöcke, K5c Sonderflächen | nach `gen.py` |
+| `tools/karte3/pruef_geo.py` | Geometrie eines Stands (stand-l1/l2): P1–P15 – lückenlos, Fronten, Breiten und Tiefen, Ecken, Stufen und spitze Winkel, Arme, Füllung, Knicke | nach jeder Teilung |
+| `tools/karte3/pruef_l3.py` | P8 Boden gegen Vielecke (ganze Stadt, braucht 3,5 GB – nur einzeln), P9 Felder gegen Vielecke | nach `geo_karte.py`, wenn sich Flächen ändern |
+| `tools/karte3/pruef_wasser.py` | sichtbares Wasser gegen Wasser-Vieleck, Gruben | nach Änderungen an Ufer und Gelände |
+| `tools/karte3/hand_uebernehmen.py <datei> [--nur-pruefen]` | Hand-Datei: Block verändert, Grundstück ohne Front, Hof ohne Zugang, lose Durchfahrt, unter 30 m², Linien ohne Fläche. **Achtung:** `--nur-pruefen` schreibt hand.json und stand-l2-neu.json mit (Hinweis 17.11., nicht behoben) | bei jeder Hand-Datei |
+| `test/grund-editor.cjs <html> <block>` | Editor: löschen, zeichnen, rückgängig, Hof, Durchfahrt, speichern | nach Änderungen am Editor |
+| `tools/karte3/mess_faecher.py`, `mess_bloecke.py`, `mess_anteile.py`, `mess_knicke.py` | Messungen: Fächer und große Ecken, Blockmaße, Flächenanteile je Gebiet, Knicke der Straßen | bei Bedarf |
+| `tools/karte3/pruef_bau.py`, `pruef_boden.py`, `pruef_formen.py` | Prüfer der Feld-Teilung (Stand A) und der Boden-Proben vom 16.11. | **Verlauf** – der Stand aus der Geometrie wird mit `pruef_geo.py` und `pruef_l3.py` gemessen |
+| **geplant:** pruef_haeuser.py | H1–H9 für Lieferung B (`bauzettel-haeuser-b.md`) | vor dem Bau der Häuser zu schreiben |
+| `tools/abnahme.py`, `tools/regelcheck.py`, `tools/quellencheck.py`, `tools/start.py` | Regeln: Auftrag, Okay-Sperre, Startbefehl, Leseliste, Bauzettel, Probe, Übergabe, Quellen | bei jedem Auftrag |
+
+**Was keine Prüfung abdeckt:** wie es aussieht (Bilder, dein Blick); ob es flüssig läuft (nur auf deinem Rechner); Verhalten, das in keinem Lauf vorkommt.
+
+## B. Prüfungen der Welt auf Karte 2 (Verlauf, 13.–15.11.2026)
+Die folgenden Abschnitte beschreiben den Sammellauf `tools/welt_tests.sh` und die Prüfer für Karte 2 (`pruef_masse.py`, `pruef_strassenhoehe.py`, `pruef_welt_karte.py`, `pruef_welt_bau.py`, `stadt_pruef.py`, Bildrunde). Sie laufen nicht auf Karte 3. Die Sturzkarte und die Regelprüfungen stammen von hier und gelten weiter (oben).
+
+### Ursprünglicher Kopf (13.11.2026, 16:41; Auftrag 16:37 „schreibe bitte jetzt alle nötigen Prüfungen“)
 
 **Wozu:** Bis heute fragte jedes Werkzeug nach einem Einzelfall; was keins fragte, blieb unbemerkt (Fehler F27). Jetzt gibt es zwei Prüfungen, die nicht nach Ursachen fragen, sondern **alles** abdecken: die **Sturzkarte** (jeder Schritt in der ganzen Welt) und den **Maßvergleich** (jedes Bauwerk gegen die Karte). Die Einzelprüfungen bleiben als genaue Messlatten.
 **Wann:** alle laufen im Sammellauf `sh tools/welt_tests.sh <arbeitsordner>`; Zusammenfassung in `<arbeitsordner>/pruefungen.txt`. Vor jeder Lieferung ein Lauf als Ausgangswert, am Ende der Lieferung ein Lauf zum Vergleich, dazu die Bildrunde. **Nach einem kleinen Fehler nur die Schnellprüfung** `sh tools/welt_schnell.sh <arbeitsordner>` (Welt bauen, Sturzkarte, Bauprüfung; gemessen 13.11.: 19 Sekunden) und ein gezielter Blick auf die Stelle (Regel 13.11., 19:21).

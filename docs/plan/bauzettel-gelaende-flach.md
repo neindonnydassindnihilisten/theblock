@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Flaches Gelände mit einer echten Kante (Entwurf 1, 14.11.2026, 10:22)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Flaches Gelände mit einer Kante (14.11.) – Vorstufe von Karte 3. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 **Stand: zum Okay. Gebaut ist nichts davon.**
 
 ## Auftrag

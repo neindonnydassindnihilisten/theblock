@@ -1,5 +1,7 @@
 # Bauzettel: Teilung der Grundstücke, Fassung 3 – Grundstücke als Flächen aus der Regel (15.11.2026, 19:56; zum Okay)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Teilung auf Feldern (15.11.), überholt. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 ## Warum (Ursache, nicht Stelle)
 Heute gibt es zwei Modelle derselben Grundstücke, die auseinanderlaufen:
 1. **Felder** (3-m-Raster): `teilung.teile` ordnet jedes Feld einem Grundstück zu; danach verschieben `keile_weg`, `_zusammen` und `flaechen` („Stücke umgehängt“, „kleine zusammengelegt“) Felder zwischen Grundstücken.

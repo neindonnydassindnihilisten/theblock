@@ -1,5 +1,7 @@
 # Zäune, Sperren, Durchgänge, Dekoration – Studie (Fassung 2, 12.11.2026, 20:45; berichtigt 13.11., 0:30)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Die vier Klassen, „wer vergibt die Klasse“ und die Regeln für Durchgänge (Abschnitt 4) gelten als Vorschlag; Durchfahrten gibt es auf Karte 3 schon als Daten (`durchfahrten` in stand-l2.json). **An Karte 2 hängen:** Abschnitt 2.1 (Schichten und Hang), Abschnitt 3 (Viertel für Viertel mit allen Zahlen), Abschnitt 5 (Felder der Karte 2). Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 **Status: Studie und Regelvorschlag von Claude. Nichts davon ist gebaut oder entschieden.**
 Aufträge: per Sprache (18:02 bestätigt) „… wie die Logik funktioniert, wo Zäune sein müssen, wo Durchgänge sind, wo Dekoration …“ und 20:18: „Dann sollten wir nicht nur auf GTA aufbauen, sondern die Logik und das System unseres Map-Designs verstehen. GTA ist die Inspiration, wir bauen ja trotzdem unser eigenes Spiel und müssen unsere eigene Welt immersiv aufbauen.“
 **Was sich gegenüber Fassung 1 geändert hat:** Die Regeln folgen jetzt aus unserer eigenen Karte, den Kartenregeln, der Geschichte und der Bevölkerung. Die GTA-Befunde stehen nur noch als Gegenprobe in Abschnitt 7.

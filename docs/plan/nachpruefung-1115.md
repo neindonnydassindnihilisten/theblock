@@ -1,5 +1,7 @@
 # THE BLOCK – Nachprüfung der Schritte vom 14./15.11. gegen die Vorbilder (15.11.2026, 14:35)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Nachprüfung N1–N7 vom 15.11.; offen daraus nur N1 (Altstadt am Hafen). Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 **Auftrag 14:25:** „… daraufhin schauen ob etwas verbessert werden kann, was in den letzten Schritten im letzten Chat vielleicht fehlerhaft war bzw. gebaut wurde ohne die Referenzen zu checken“.
 **Geprüft:** Netz der Altstadt (Schritt 3), Flächenplan und Breiten (Lieferung A), die neue Teilung (`tools/karte3/teilung.py`, Probe 13:12) und ihre Annahmen, Sonderflächen. **Maßstab:** die Hamburger Grundkarte 1:5000 (0,579 m je Bildpunkt) und die übrigen Vorbilder in `art/vorbilder/`. Die Messwerte der Vorbilder stehen in `stadtbau-regeln.md`, Abschnitt „Auswertung der Hamburger Karten“.
 **Messwerkzeuge Karte 3:** `python3 tools/karte3/mess_bloecke.py art/karte3/karte.json` (Blockmaße, Grundstückstiefen) und `python3 tools/karte3/mess_anteile.py art/karte3/karte.json art/karte3/lage.json` (Flächenanteile je Viertel). Gemessen am Stand `bac2c87` (alte Teilung).

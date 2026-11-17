@@ -1,5 +1,7 @@
 # THE BLOCK – Typenliste der Figuren (Vorschlag 3, 12.11.2026, 5:56)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Die Typen selbst hängen an keiner Karte. **An Karte 2 hängt:** in welchem Viertel welcher Typ vorkommt. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 **Neu in Vorschlag 3:** Temperament je Typ und Ausdrucksblatt. **Seit Vorschlag 2:** Looks an die Hauptinspirationen und die 90er angepasst (Auftrag 5:47: „Passe die Looks an die Inspirationen und an die 90er an“). Jeder Typ hat jetzt ein lautes Erkennungszeichen, Farben und eine Haltung. Erzeugt aus `daten/typen.json` mit `python3 tools/prompt.py doc`.
 **Alles hier ist Vorschlag von Claude; der Projektinhaber streicht, ändert und ergänzt.** Namen sind Arbeitstitel. Keine echten Personen, keine Marken.
 

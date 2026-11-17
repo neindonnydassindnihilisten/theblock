@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel B: Generator setzt die Höhen (Entwurf 1, 14.11.2026, 02:57)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Generator setzt die Höhen (Karte 2, 14.11.). Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 > **Zurückgebaut am 14.11.2026, 10:17** (Beschwerde 10:01, Fehler F37). Ersetzt durch `bauzettel-gelaende-flach.md`. Dieser Zettel bleibt als Erfahrung.
 
 **Stand: zum Okay. Gebaut ist nichts davon.**

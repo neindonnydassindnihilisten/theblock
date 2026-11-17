@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Karte 3, Schritte 4 und 5 zusammen – Flächen, Grundstücke, Häuser, Einrichtung (Entwurf 1, 14.11.2026, 22:05)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Lieferungen 0 und A sind gebaut; die Teilung dort (Felder, `teilung.py`) ist durch die Geometrie ersetzt, der Häuser-Plan durch `bauzettel-haeuser-b.md`. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 **Stand: Lieferung 0 gebaut. Lieferung A: Sonderflächen und Nutzung gebaut; Teilung der Grundstücke nach Vorbild (F45): Probe bestätigt 15.11., 13:12, Einbau ist der nächste Schritt (Übergabe, „Nächster Schritt“). Lieferung B wartet; neu dafür: traufständige Eckhäuser (beschlossen 13:41), Seitenflügel-Regeln (`stadtbau-regeln.md` SB7).** Gehört zu `bauzettel-karte3.md`.
 **Auftrag:** „Auf gehts“ (22:03) und „Kannst du … Schritt 4 und 5 gleichzeitig machen? Würde glaube ich Sinn ergeben“ (22:04).
 

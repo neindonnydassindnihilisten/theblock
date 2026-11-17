@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Karte 3, fast flach (Entwurf 1, 14.11.2026, 15:17)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Der Plan in sechs Schritten vom 14.11.; Schritte 1–3 sind gebaut, die Grundstücke entstehen seit 17.11. aus der Geometrie. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 **Stand: zum Okay. Gebaut ist nichts.**
 
 ## Auftrag

@@ -1,5 +1,7 @@
 # Bauzettel: Teilung ausbessern nach den Bildern vom 17.11. (L2d) – zum Okay
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Ausbesserung L2d (17.11.), nicht zeigbar – ersetzt durch den Neubau. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 17.11.2026, 02:50 · Auftrag 2026-11-17-0141, Okay 02:25 (Auftrag 2026-11-17-0225) · **Probe gebaut, zweiter Prüfer: nicht zeigbar – nichts in Karte oder Spieldatei**
 
 ## Warum

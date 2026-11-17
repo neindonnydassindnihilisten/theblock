@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel „Karte V1“ (13.11.2026, 19:50) – zum Okay, noch nichts gebaut
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Erste komplette Fassung der Welt auf Karte 2 (13.11.), nicht gebaut. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 **Auftrag (19:37):** „Deshalb würde ich jetzt einfach eine erste Version der kompletten Map fertigstellen, damit man langsam testen kann.“ Antworten des Projektinhabers auf die Rückfragen (19:38–19:45) stehen in Abschnitt 1.
 **Ziel:** Eine erste komplette Fassung der Welt, in der man herumlaufen und fahren kann und merkt, was der Karte fürs Spiel fehlt. Kein Feinschliff.
 

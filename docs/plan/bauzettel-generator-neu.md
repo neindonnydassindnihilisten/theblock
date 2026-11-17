@@ -1,5 +1,7 @@
 # THE BLOCK – Bauzettel: Kartengenerator mit Erdbau (Entwurf 2, 14.11.2026, 11:20; nach dem zweiten Prüfer überarbeitet)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Kartengenerator mit Erdbau (14.11.), vor dem harten Reset. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 **Stand: zum Okay. Gebaut ist nichts davon.**
 
 **Auftrag:**

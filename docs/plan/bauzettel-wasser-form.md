@@ -1,5 +1,7 @@
 # Bauzettel: Wasser als eigene Fläche mit Uferkante – zum Okay
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Proben 1–3 zum Ufer; Probe 3 ist in der Spieldatei. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 17.11.2026, 02:38 · Auftrag 2026-11-17-0225 (Antwort „4. Ja“: eigener kleiner Bauzettel nach der Teilung) · **nichts gebaut**
 
 ## Warum

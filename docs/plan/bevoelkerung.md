@@ -1,5 +1,7 @@
 # THE BLOCK – Bevölkerungsplan für Der Block (Fassung 3, 11.11.2026, 23:50)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823):** Der Aufbau (900 Benannte, Schichten, „wenig sperren“, Aufmerksamkeit) ist eine Idee ohne Kartenbezug. **An Karte 2 hängen:** die Verteilung auf sieben Viertel (Platte, Mitte, Ostkreuz, Kanalviertel, Feld, Werk, Hafen), Wohnorte und Reviere der Mächte, Orte an der Hochbahn. Wird beim Bau des Systems mit dem Projektinhaber neu gefasst (Ideen-Durchgang); Überblick: `systeme.md`, Verzeichnis: `LIESMICH.md`.
+
 Ersetzt Fassung 2 vollständig. Neu: 900 statt 400 benannte Personen (Karte 2 ist 2,25-mal so groß), zwei Crews und die Bäckerei-Kette, Viertel nach `the-block-kartenregeln.md` Fassung 4. Die Recherche-Zahlen (Abschnitt 2) sind unverändert. Typen-Namen sind Arbeitstitel; alle Namen sind Platzhalter.
 
 ## 1. Entscheidungen des Projektinhabers

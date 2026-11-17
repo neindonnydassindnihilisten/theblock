@@ -1,5 +1,7 @@
 # THE BLOCK – Karten-Logbuch
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Logbuch der Stände von Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Wird von `tools/preset.py` geschrieben, nicht von Hand. Jede gesicherte Karte steht hier mit Stadtteil, Spielversion, Kennzahlen, Prüfergebnis und den Fassungen der Plan-Dokumente, nach denen sie erzeugt wurde. So lässt sich jede Karte zurückverfolgen. Die Karte selbst liegt in `presets/<name>/`, samt Kopie aller Plan-Dokumente (`doku/`) und des Generator-Stands (`generator/`).
 
 Name eines Presets: `<stadtteil>-v<spielversion>[-<zusatz>]`.

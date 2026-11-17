@@ -37,3 +37,14 @@ Alles hier stammt vom Projektinhaber. Namen sind Platzhalter, „weitere Story f
 - Name der Bäckerei-Kette, des Anwalts, der Plattenbaugang.
 - Wer der „anonyme Wohltäter" ist und was er will.
 - Geklärt: Der Knast ist ein eigener, abgelegener Ort ohne Verbindung zur Stadt, vorerst ein Ladebild; später vielleicht spielbar mit verschiedenen Wegen hinaus.
+
+## Nachtrag von Claude: die Orte auf Karte 3 (17.11.2026, Auftrag 2026-11-17-1823)
+Die Geschichte oben bleibt, wie der Projektinhaber sie notiert hat. Seit dem 14.11. ist die Stadt Karte 3; was das für die genannten Orte heißt (nachgesehen in `art/karte3/lage.json`):
+- **Ankunft am Bahnhof:** Der Bahnhof liegt im Bahngelände am **Bahnhofsviertel** (das „Ostkreuz“ gab es nur auf Karte 2).
+- **Kesselhaus:** im Gebiet **Werk** (6 ha, mit Garten, Mauer, einem Tor).
+- **Das Feld:** heißt auf Karte 3 **Brache** (alte Rangiergleise, Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile) und ist weiter der Ort ohne Macht.
+- **Die Meile:** liegt in der **Hafenvorstadt** (Revier der Kiezgrößen); die Kiezgrößen wohnen in **Platte Ost**.
+- **Hafenleute:** **Hafen West** (Hallen, Werft, Fischhalle).
+- **Baumarkt:** im **Gewerbe am Güterbahnhof**.
+- **Hochbahn:** gibt es nicht mehr; Karte 3 hat eine Straßenbahn. Der **Platz der Korbfreunde** liegt in den Wallanlagen.
+- **Offen (Design, du entscheidest):** wo die Bäckerei-Filialen liegen, wo die Hafenkneipen stehen, wo die Hafenleute wohnen (auf Karte 2: Kanalviertel).

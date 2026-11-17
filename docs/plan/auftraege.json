@@ -18411,6 +18411,129 @@
     "f6": "je Punkt einzeln; keine Spieldatei, keine Grundstücke."
    },
    "ergebnis": "Docs aufgeräumt; lage.json nur Text Bahnhofsviertel (über lage.py Z. 66, Rest Byte-gleich); CLAUDE.md Abschnitt 4 neu; Stadtbau-Regeln im Projekt (SB7-Zusatz 14:03 fehlte dort)."
+  },
+  {
+   "id": "2026-11-17-1823",
+   "zeit": "2026-11-17 18:25",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Fresh Start Karte 3: alle .md-Dateien durchgesehen und angepasst",
+   "wortlaut": "Schau alle .md files durch, wir müssen ab jetzt einen fresh start machen mit der neuen map. alles muss angepasst sein, die neuen blöcke usw. | Antworten: Ordner bleiben, Kopfzeile (Recommended) | Grundlagen jetzt, Systeme später (Recommended) | Ja, beides (Recommended)",
+   "okay": {
+    "wortlaut": "Ja, beides (Recommended)",
+    "zeit": "18:24",
+    "auf": "CLAUDE.md Abschnitte 5–7 auf Karte 3; Leselisten in tools/start.py auf stadtbau-regeln.md und viertel-karte3.md."
+   },
+   "fuer": "Jede .md-Datei (ohne alt/, presets/) eingeordnet: gilt / Verlauf / Karte 2 / System mit Karte-2-Orten; Grundlagen neu gefasst; Verzeichnis aller Docs.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verzeichnis aller Docs mit Einordnung (docs/plan/LIESMICH.md)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import glob,os;os.chdir('docs/plan');s=open('LIESMICH.md').read();print(len([f for f in glob.glob('*.md')+glob.glob('art-direction/*.md') if '`'+f+'`' not in s]))\"",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kopfzeile in jeder Verlauf- und Karte-2-Datei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823' docs/plan/*.md | grep -c ':1'",
+       "erwartet": [
+        "49"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Grundlagen neu gefasst: systeme, fahrplan, gesamtplan, weltaufbau, geschichte, pruefungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fassung 2, 17.11.2026' docs/plan/systeme.md docs/plan/fahrplan.md docs/plan/pruefungen.md | grep -c ':1'",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "System-Docs: Liste, was an Karte 2 hängt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -l 'An Karte 2 hängen\\|An Karte 2 hängt' docs/plan/*.md | wc -l",
+       "erwartet": [
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "CLAUDE.md 5–7 und Leselisten in tools/start.py",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'viertel-karte3.md' tools/start.py",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitenflügel höchstens halb so breit wie das Grundstück und mindestens 5 m vor der Rückgrenze; dahinter Hof",
+     "regel": "SB7: Haus an der Front 12–16 m, Eckhäuser der Altstadt traufständig, Seitenflügel-Maße, Hof mit Zugang; SB12 Wände auf den Linien",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt 3 × 3,6 m frei",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Backstein und Putz, giebelständig, Treppen- oder Spitzgiebel (Lübeck, Stralsund, Wismar)",
+     "regel": "Gebiet → Bausatz ist ein Vorschlag; Altstadt braucht einen neuen Bausatz Giebelhaus, Entscheidung beim Projektinhaber",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Wände genau auf den Grundstückslinien (SB12), mit Kollision.",
+     "regel": "Lieferung B: Prüfung H1–H9 vor dem Bau, Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt",
+     "zeit": "17.11., zwischen 18:00 und 18:30 ganz gelesen bzw. selbst geschrieben (Aufträge 1759–1823)"
+    }
+   },
+   "vorab": {
+    "f1": "106 .md-Dateien unter docs/, art/, tools/ usw. (ohne alt/, presets/), 1,9 MB; Kartendaten Karte 3 (lage.json, stand-l2.json) als Bezug.",
+    "f2": "Annahme: Kopfzeilen ändern keine Werkzeuge – Pfade bleiben; Quellen-Register (quellencheck) prüft Hashes: geänderte Quellen nur nach echtem Lesen abgleichen.",
+    "f3": "Keine Fehlerbehebung im Spiel, sondern der Doku-Stand: Ursache der veralteten Infos ist, dass Karte 3 am 14.11. neben die Docs von Karte 2 gestellt wurde, ohne diese zu kennzeichnen (dieselbe Art Fehler wie G5 in systeme.md Fassung 1: Plan und Bau laufen auseinander). Deshalb alle Dateien auf einmal und ein Verzeichnis, nicht einzelne Stellen.",
+    "f4": "abnahme, regelcheck, quellencheck; Gegenprobe: grep nach Dateien ohne Einordnung = 0.",
+    "f5": "Kein Bild: nur Text, Spieldatei unverändert.",
+    "f6": "Kleinster Schritt: Verzeichnis zuerst, dann Kopfzeilen, dann Neufassungen; Spieldatei und Kartendaten werden nicht angefasst."
+   },
+   "ergebnis": "92 Dateien in docs/plan eingeordnet (LIESMICH.md); 49 Köpfe gesetzt; systeme, fahrplan, pruefungen neu gefasst, gesamtplan und geschichte nachgeführt; CLAUDE.md 5–7 und Leselisten auf Karte 3. Nicht durchgesehen: .up/, presets/, alt/. System-Docs nur gekennzeichnet (Antwort „Grundlagen jetzt, Systeme später“); ganz gelesen wurden dafür strassenbau, zaeune-durchgaenge, verbindungen-karte2, weltaufbau, gesamtplan, die übrigen System-Docs nur per Stichwort-Suche eingeordnet. Quellen-Register: generator und verkehr neu gestempelt – geändert wurden an den Quellen nur die Kopfzeilen; strassenbau.md und verbindungen-karte2.md dafür ganz gelesen."
   }
  ]
 }

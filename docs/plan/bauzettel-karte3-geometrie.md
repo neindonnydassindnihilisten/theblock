@@ -1,5 +1,7 @@
 # Bauzettel: Karte 3 als Geometrie
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** L0–L3 sind gebaut; daraus stammt der heutige Boden. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Stand 16.11.2026, 18:11, Auftrag 2026-11-16-1811; **Fassung 2 (18:28) nach dem zweiten Prüfer**. Okay zum Schreiben: „Einverstnaden“ auf das Angebot von 18:09. **Gebaut wird erst nach Okay zu diesem Zettel.**
 
 ## Warum

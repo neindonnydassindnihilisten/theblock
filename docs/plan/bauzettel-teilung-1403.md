@@ -1,5 +1,7 @@
 # Bauzettel: Gerade Grenzen und je Block das Bessere (Auftrag 2026-11-17-1403)
 
+> **Verlauf Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Gerade Grenzen und je Block das Bessere, gebaut 17.11. Gültiger Stand: `uebergabe.md`, Abschnitt „Jetzt“; Verzeichnis aller Docs: `LIESMICH.md`.
+
 Anlass: drei Bilder des Projektinhabers (17.11., 13:45, 13:50, 13:55) mit seltsamen Grundstücken. Antwort mit Ursachen 13:5x, Okay 14:03
 („okay, höfe in der skizze sind gut, achte auf einen zugang. prüfe, ist das realistisch?“), Vorschlag 2 nach Messung geändert: „Je Block das Bessere“.
 

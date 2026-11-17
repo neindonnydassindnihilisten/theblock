@@ -1,5 +1,7 @@
 # THE BLOCK – Systemcheck (13.11.2026, 10:30): Sind die Systeme richtig gebaut und aktuell?
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823).** Systemcheck vom 13.11. an Karte 2. Für Karte 3 gilt: `uebergabe.md`, `stadtbau-regeln.md`, `viertel-karte3.md`; Verzeichnis: `LIESMICH.md`.
+
 Anlass (10:11): „Lass uns nochmal checken ob die Systeme richtig gebaut sind und aktuell sind“ – dazu der erste Blick des Projektinhabers auf die Welt: läuft stabil; es stören große offene Flächen; kein Bahnhof?; manche Straßen leicht stufenförmig; Innenhof der Platte leer; das Kesselhaus-Grundstück hat Durchgänge zur Platte und keine Grenzen.
 Es wurde **nichts gebaut**, nur nachgesehen. Jede Zeile nennt, womit geprüft wurde.
 
