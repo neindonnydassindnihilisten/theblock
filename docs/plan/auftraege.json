@@ -18859,6 +18859,34 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 2,
+     "text": "Antworten 1–4 festgehalten (Runde 3 später, Rohbau noch nicht, Durchfahrt Seite und breiter, Sicht später)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Parken, Bevölkerung, Sicht' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hinweise zur isometrischen Sicht (Project Zomboid) und zum Plattendistrikt festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Project Zomboid' docs/plan/ideen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
     }
    ],
    "status": "erfüllt"

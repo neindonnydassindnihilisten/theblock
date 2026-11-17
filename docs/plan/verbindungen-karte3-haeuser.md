@@ -1,7 +1,7 @@
 # THE BLOCK – Verbindungsplan Karte 3: Häuser ↔ Bevölkerung und NPC ↔ Parken (Vorschlag, Fassung 1, 17.11.2026, 20:18; Auftrag 2026-11-17-2017)
 
 **Status: Vorschlag von Claude zum Durchgehen, nichts gebaut, nichts beschlossen außer den Antworten unten.** Anlass (20:17): „Parkplätze!! Vor allem für die Bewohner und Arbeiter … Jetzt wäre der richtige Schritt unter anderem, ans Bevölkerungs und NPC System zu denken“ und „1. Weiter, nach durchdenken bzw verbinden des npc systems“. Regel 7: erst der Verbindungsplan, dann das System.
-Gelesen dafür: `bevoelkerung.md` (ganz), `npc-system.md` (ganz), `verbindungen-karte2.md` (ganz, 18:2x), `bauzettel-haeuser-b.md`. **Nicht neu gelesen:** `verbindungen.md`, `verkehr.md`, `typen.md`, `immobilien.md`.
+Gelesen dafür: `bevoelkerung.md` (ganz), `npc-system.md` (ganz), `verbindungen-karte2.md` (ganz, beim Auftrag 2026-11-17-1823), `bauzettel-haeuser-b.md`. **Nicht neu gelesen:** `verbindungen.md`, `verkehr.md`, `typen.md`, `immobilien.md`.
 
 ## 1. Antwort: Ja – aber nur das, was die Häuser festlegt
 Die Häuser sind die Stelle, an der Bevölkerung, Arbeit und Parken an die Karte andocken. Was jetzt nicht mitgedacht wird, kostet später einen Umbau der Häuser: **Wohnungen und Bewohner je Haus, Arbeitsplätze je Haus, Stellplätze und Zufahrten je Grundstück.** Das Verhalten der Leute (Tageslauf, Wahrnehmung, Stufen) hängt nicht an der Form der Häuser und kann später kommen.
