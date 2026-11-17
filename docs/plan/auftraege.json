@@ -17281,6 +17281,49 @@
    "nachtrag_1127": "Projektinhaber 11:27: „Was meinst du denn sonst? Das mit dem gewellten Rand beim Damm war das was ich die ganze Zeit gemeint habe.“ – gemeint ist Foto 013343 (Stadtteich).",
    "ursache": "Stadtteich, Foto 013343 (um 1566/1615): welt3.py Z. 213–214 – Wassermaske = Gauß (0,7 Feld) über den 3-m-Wasserfeldern (gen.py Z. 74–75: Vieleck → Felder), Schwelle 0,5 → Rand folgt den Feldern, wellig. Probe 0901 (Maske aus dem Vieleck) machte genau diesen Rand glatt; Nebenwirkung am Teich-Ostufer: Gelände unter dem Teichspiegel außerhalb des Vielecks wird als trockene Mulde sichtbar.",
    "vorschlag": "Maske aus dem Vieleck (wie 0901) und im Generator: Gelände direkt am Teich außerhalb des Vielecks nicht tiefer als Teichspiegel + 0,3 m. Erst messen (pruef_wasser: Rand, Gruben, Wasser auf Land), Bild zeigen, Okay."
+  },
+  {
+   "id": "2026-11-17-1133",
+   "zeit": "2026-11-17 11:33",
+   "wortlaut": "Hier noch zwei Bilder, beim ersten unsauberer Rand des Ufers, aber ich finde das stört garnicht so krass. Beim zweiten Bild immernoch ausbeulung bei kreuzungen",
+   "bilder": [
+    "Bildschirmfoto_2026-11-17_um_11.31.45.png (Ufer Ost, Feld 635,672)",
+    "Bildschirmfoto_2026-11-17_um_11.31.15.png (Altstadt, Feld 379,613, Kreuzung)"
+   ],
+   "fuer": "gemeldete Fehler beantworten: Stelle, Ursache bis zur Codezeile, Vorschlag, Frage Okay – nichts ändern",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ausbeulung an Kreuzungen: Stelle, Ursache, Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'def _flach' tools/karte3/welt3.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ufer Ost: einordnen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '_wf = ndi.gaussian_filter' tools/karte3/welt3.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ursache": "Kreuzung Bild 2 bei (1146, 1830): dort enden vier Linien in einem Punkt (Hafentorstraße 7,5 m Fahrbahn, Nebenstraßen 3 und 38 je 4 m, Fußgängerzone). welt3.py Z. 83–90 (_flach): gerades Ende nur, wenn das Ende mitten auf einer anderen Straße liegt (> 3 m von deren Enden); hier enden alle im selben Punkt → rundes Ende. Z. 79–80/_band_glatt: die runde Kappe der Hafentorstraße (Radius 3,75 m) ragt 1,75 m über die 4-m-Fahrbahn der Querstraße hinaus = Beule. Ufer Ost (Bild 1): gleiche Ursache wie am Stadtteich (Maske aus 3-m-Feldern, welt3.py Z. 213–214).",
+   "vorschlag": "_flach: Ende auch gerade, wenn am selben Punkt eine andere Straße gerade durchläuft (zwei andere Enden fast gegenüber); rund nur an echten Ecken. Vorher/nachher messen (Fahrbahn über die Querstraße hinaus, Ecken unverändert), Bild der Kreuzung, Okay."
   }
  ]
 }
