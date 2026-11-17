@@ -18240,6 +18240,68 @@
     "f6": "nur Linien je Block; Straßen, Blöcke, Nutzung nicht"
    },
    "pruefer": "kein zweiter Prüfer: nur Daten des Projektinhabers übernommen, kein Code der Teilung geändert (Sprungpunkte ergänzt)."
+  },
+  {
+   "id": "2026-11-17-1759",
+   "zeit": "2026-11-17 18:00",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Lieferung B – Häuser (Architektur) auf den Grundstücken; danach Fahren",
+   "wortlaut": "Lass uns erstmal die Architektur generieren, dann Fahren",
+   "fuer": "Bauzettel Lieferung B (Häuser aus Grundstücken, Höfen, Durchfahrten) mit Quellen, Annahmen, Prüfungen, Probe – zum Okay. Fahren danach.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel Lieferung B zum Okay (Quellen, Annahmen, Prüfungen, Probe, Fragen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '^## Annahmen' docs/plan/bauzettel-haeuser-b.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Seitenflügel höchstens halb so breit wie das Grundstück und mindestens 5 m vor der Rückgrenze; dahinter Hof",
+     "regel": "SB7: Haus an der Front 12–16 m, Eckhäuser der Altstadt traufständig, Seitenflügel-Maße, Hof mit Zugang; SB12 Wände auf den Linien",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Höhenunterschied unter jedem Haus höchstens 3 m.** Bis 0,6 m trägt der Sockel, bis 3 m ein Hanggeschoss",
+     "regel": "H3 Sockel/Hanggeschoss; A23 Lücken 2–6 %, 75 % Front bebaut; P1 Riegel um offene Höfe",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt 3 × 3,6 m frei",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Riegel am Blockrand um grüne Höfe, Ecklücken, Eckbau mit Läden; Vorbild Rostock-Reutershagen I",
+     "regel": "Ostkreuz als Wohnhof der 50er (SB8b); Geschosse je Viertel",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Tür und Höhe (F39, H3):** Tür an der Straßenseite; Fußboden höchstens 0,15 m über dem Gehweg davor, sonst Stufe",
+     "regel": "Tabelle Lieferung B (Haus, Tiefe, Geschosse, Dach je Nutzung) und Prüfer H1–H7 vor dem Bau",
+     "zeit": "17.11., zwischen 18:01 und 18:03 ganz gelesen (Auftrag 1759)"
+    }
+   },
+   "vorab": {
+    "f1": "stand-l2.json: 3 288 Grundstücke (Nutzung, Art eck/reihe/hof/ganz, Vieleck), durchfahrten (38), Straßenraum; l3/hoehe.npy (3-m-Felder). Zahlen gemessen, Bauzettel ## Annahmen A1–A5.",
+    "f2": "Annahmen A1–A6 im Bauzettel, je gemessen; A6 (Durchfahrt im Motor) nur im Code nachgesehen, Probe prüft es.",
+    "f3": "Neues System (Häuser), keine Fehlerbehebung; Häuser entstehen im Generator aus den Grundstücken (U2), die Welt liest nur.",
+    "f4": "tools/karte3/pruef_haeuser.py H1–H9 mit Gegenprobe vor dem Bau; Ausgangswert: keine Häuser.",
+    "f5": "Probe an 6 Stellen, Bilder von oben und aus Sicht der Figur, Vorbild daneben; Projektinhaber sieht die Probe vor der Stadt.",
+    "f6": "Kleinster Schritt: Probe in eigener Datei; Hauptspieldatei, Grundstücke und Kartendaten werden nicht angefasst."
+   },
+   "ergebnis": "Bauzettel docs/plan/bauzettel-haeuser-b.md zum Okay (18:02), nichts gebaut."
   }
  ]
 }

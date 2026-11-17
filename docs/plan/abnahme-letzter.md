@@ -1,13 +1,12 @@
-# Abnahme-Bericht 2026-11-17-1750 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-1759 (17.11.2026)
 
-Auftrag im Wortlaut: „@grundstuecke-hand.json Wird der umbau jetzt wieder so lange dauern? | 17:50: Okay"
+Auftrag im Wortlaut: „Lass uns erstmal die Architektur generieren, dann Fahren"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Datei geprüft und übernommen (72 Blöcke) | ✔ erfüllt | 72 |
-| 2 | Sturzkarte, Ladetest an den Stellen, Spieldatei, Editor | ✔ erfüllt | RC 0 |
+| 1 | Bauzettel Lieferung B zum Okay (Quellen, Annahmen, Prüfungen, Probe, Fragen) | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,12 +19,15 @@ Auftrag im Wortlaut: „@grundstuecke-hand.json Wird der umbau jetzt wieder so l
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 17:50, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 18:00, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1750 ohne neue Bauregel |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1759 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Okay“ (17:50) für 3 gesperrte Dateien |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: pruef_haeuser.py (Rückgabewert 1) |
+| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+
+## Fehler
+- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: pruef_haeuser.py (Rückgabewert 1)

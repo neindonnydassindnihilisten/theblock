@@ -1,0 +1,55 @@
+# THE BLOCK – Bauzettel Lieferung B: Häuser auf den Grundstücken (Entwurf 1, 17.11.2026; Auftrag 2026-11-17-1759)
+
+**Auftrag:** „Lass uns erstmal die Architektur generieren, dann Fahren“ (17:59). Gehört zu `bauzettel-karte3-schritt4-5.md` (Lieferung B, Tabelle vom 15.11., 12:41) und ersetzt deren Annahmen, weil sich die Grundstücke seitdem geändert haben (Geometrie L2/L3, Hand-Blöcke).
+
+## Was gebaut wird
+Auf jedes Grundstück ein Haus als **schlichter Körper** (Rohbau, Farben je Nutzung, **0 fal-Bilder**). Wände genau auf den Grundstückslinien (SB12), mit Kollision.
+
+| Nutzung (Code) | Grundstücke | Haus | Tiefe | Geschosse | Dach |
+|---|---|---|---|---|---|
+| Giebelhäuser der Altstadt (30) | 1 331 | ganze Breite an der Front, geschlossen; **Eckhaus traufständig** (SB7) | 12–14 m, höchstens Grundstückstiefe − 3 m (Hof) – siehe Frage 2 | 3–4 (EG 4,2, OG 3,6) | Satteldach, Giebel zur Straße; Eckhaus First längs |
+| Gründerzeit-Blockrand (31) | 1 463 | Vorderhaus ganze Breite; Seitenflügel an einer Seitengrenze auf tiefen Grundstücken (SB7, Lübeck/Dresden) | 12–14 m | 4–5 | flaches Satteldach |
+| Altbau der Hafenvorstadt (32) | 268 | ganze Breite | 11–13 m | 3–5 | Satteldach |
+| Siedlung der 30er (33) | 110 | kleines Haus mit Vorgarten 5 m (SB9) | 9–10 m | 1–2 | steiles Satteldach |
+| Wohnhof der 50er (34) | 26 Blöcke | Riegel am Blockrand um den grünen Hof, Lücken an den Ecken (SB8b) | 10–12 m | 4–5 (EG 3,3, OG 2,9) | Satteldach |
+| Platte (35) | 8 Blöcke | Riegel in U-/L-Form um offene Höfe (SB8, P1) | 12 m | 5–6 (2,8) | flach |
+| Gewerbe (36), Hafen (37), Speicher (38) | 25 / 19 / 30 | Halle bzw. Speicher wie Tabelle 15.11. (ohne Flurstück-Vorbild, SB5) | – | 1–2 / 1 / 5–7 | flach / Satteldach |
+| Höfe (Art „hof“, 62) | – | **kein Haus**, Boden bleibt Hof | – | – | – |
+| Sonderflächen (39) | 8 | **leer** – kommen mit Lieferung C | – | – | – |
+
+- **Durchfahrten (38 aus deinen Hand-Blöcken, `durchfahrten` in stand-l2.json):** Liegt der Punkt am Haus, bleibt im Erdgeschoss eine Lücke 3 m breit, 3,6 m hoch, darüber geht das Haus weiter (der Motor sperrt nur Körper, die unter Kopfhöhe beginnen – nachgesehen in `welt_motor.html`, Kollision mit Höhe). Liegt er am Hof (Hoftor), steht dort kein Haus.
+- **Lücken:** 2–6 % in Altstadt, Gründerzeit, Hafenvorstadt (A23, SB7) – zufällig, aber fest (gleiche Karte = gleiche Lücken).
+- **Tür:** an der Front, Fußboden höchstens 0,15 m über dem Gehweg, sonst Stufe (F39).
+
+## Was nicht dazugehört
+Bilder auf den Häusern, Läden, Innenräume, Sonderbauten, Seitenflügel-Feinheiten wie Querhaus, Gänge (SB13), Bäume, Autos. **Fahren** kommt danach mit eigenem Bauzettel.
+
+## Ablauf (Regel 18)
+1. **Prüfung zuerst** (`tools/karte3/pruef_haeuser.py`, mit Gegenprobe): H1 Haus ganz im eigenen Grundstück; H2 keine Überlappung; H3 Tür am Gehweg erreichbar; H4 Tür über 0,15 m ohne Stufe = 0; H5 Geschosse/Höhe je Nutzung im Bereich; H6 Front bebaut ≥ 75 % in 30/31/32, Lücken 2–6 %; H7 Wand an der Front liegt auf der Grundstückslinie (± 0,1 m); H8 Durchfahrt frei (3 m × 3,6 m); H9 Hof-Grundstücke ohne Haus. Ausgangswert: keine Häuser.
+2. **Probe an 6 Stellen** in eigener Datei, je mit Vorbild daneben: Altstadt mit deinen Höfen (Block 224), Altstadt-Ecke (traufständig), Gründerzeit mit Seitenflügel, Hand-Block mit Durchfahrt (249), Wohnhof der 50er, Platte. Bilder von oben und aus Sicht der Figur.
+3. **Zweiter Prüfer** („Was davon gibt es in echt nicht?“), dann **dein Okay**, dann die ganze Stadt, Sturzkarte, Ladetest, Sprungpunkte „Test: Häuser – …“.
+
+## Grenzen und Risiken
+- **Rund 3 200 Häuser** (Karte 2: 1 296). Dateigröße und Bildrate **nicht geprüft**; ich messe Dreiecke und MB, flüssig laufen prüfst du.
+- **Dächer:** Der Motor kann Sattel- und Pultdach nur auf Vierecken (nachgesehen, `welt_motor.html` „if(h.f&&P.length===4)“). 85 % der Grundstücke sind Vierecke (gemessen, unten); die übrigen bekommen ein flaches Dach oder werden in Vierecke zerlegt – zeigt die Probe.
+- **Keile und schiefe Grundstücke:** Haus folgt der Linie; wie es wirkt, zeigt erst die Probe.
+- Platte und Wohnhof: Lage der Riegel im Block ist neu (Generator), nicht aus Linien – höchstes Risiko, deshalb in der Probe.
+
+## Quellen
+| Quelle | Was übernommen | Stand |
+|---|---|---|
+| `bauzettel-karte3-schritt4-5.md`, Lieferung B (15.11., 12:41) | Tabelle Haus/Tiefe/Geschosse/Dach je Nutzung, Prüfer H1–H7 | ganz gelesen 17.11., zwischen 18:00 und 18:02 |
+| `stadtbau-regeln.md` SB5–SB9, SB12, SB16 (Fassung 14) | Eckhaus traufständig, Seitenflügel ≤ halbe Breite und ≥ 5 m vor der Rückgrenze, Höfe mit Zugang, Wände auf den Linien, Wohnhof, Siedlung | ganz gelesen 17.11., zwischen 18:00 und 18:02 |
+| `architektur.md` Abschnitte 1, 2, 7 | Geschosshöhen (Altbau 4,2/3,6, Nachkrieg 3,3/2,9, Platte 2,8), Durchfahrt 3 × 3,6 m, Sockel | ganz gelesen 17.11., zwischen 18:00 und 18:02 |
+| `kartenregeln.md` A23, H3, P1–P4 | Lücken 2–6 %, 75 % Front, Hang unter dem Haus ≤ 3 m, Platte-Riegel | ganz gelesen 17.11., zwischen 18:00 und 18:02 |
+| `viertel.md` Abschnitte 1–4 | Geschosse je Viertel, Zustand; Ostkreuz als Wohnhof | ganz gelesen 17.11., zwischen 18:00 und 18:02 |
+| `welt_motor.html` (Häuser, Kollision) | Vielecke mit Kollision; Satteldach nur auf Vierecken; Kollision mit Höhe | nachgesehen 17.11., vor 18:02 |
+
+## Annahmen
+Alle am Stand von `art/karte3/geo/stand-l2.json` (Auftrag 1750) gemessen, 17.11. vor 18:02:
+- **A1 – Mengen:** 3 288 Grundstücke; ohne Höfe und Sonderflächen rund 3 200 Häuser (Altstadt 1 331, Gründerzeit 1 463, Hafenvorstadt 268, Siedlung 110, Gewerbe 25, Hafen 19, Speicher 30, Wohnhof 26 und Platte 8 Blöcke). Gemessen.
+- **A2 – Jedes Hausgrundstück hat Front:** 0 ohne Front (Grenze am Straßenraum unter 2 m) in allen Nutzungen. Gemessen.
+- **A3 – Gelände flach genug:** Höhenunterschied unter einem Grundstück über 0,6 m bei 44 Grundstücken (27 Altstadt-Südhang, 14 Gründerzeit, 3 Hafen), über 3 m bei 1 (Hafen). Sockel und Hanggeschoss nach H3 reichen. Gemessen (Feldhöhe an den Ecken).
+- **A4 – Tiefe reicht:** Median der Tiefe (Fläche durch Front) Altstadt 15,3 m, Gründerzeit 22,8, Hafenvorstadt 19,9, Siedlung 25,4. **Altstadt knapp:** Bei 12–14 m Haus bleiben im Median 1–3 m Hof; 292 Altstadt-Grundstücke sind flacher als 12 m (grob gemessen, Eckgrundstücke nur geschätzt). → Frage 2.
+- **A5 – Vierecke:** 85 % der Hausgrundstücke sind nach Vereinfachung auf 0,5 m Vierecke (Altstadt 1 265 von 1 317, Gründerzeit 1 154 von 1 422). Gemessen.
+- **A6 – Durchfahrt im Motor möglich:** ein Körper, dessen Unterkante über Kopfhöhe liegt, sperrt nicht (Kollision mit Höhe). Nachgesehen im Code, **nicht im Spiel getestet** – die Probe prüft es (H8).
