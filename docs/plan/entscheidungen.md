@@ -1566,3 +1566,12 @@ Wortlaut: „1. Weiter gehts mit L3 2. Realistisch“.
 - **Wege ohne Fahrbahn** sind Felder entlang ihrer Mittellinie (jedes Feld, das die Linie schneidet, mit Mitte im Grün oder Block) – eine Feldregel ohne Vieleck, damit Wege durchgehend bleiben (P9c: 1 Wegenetz wie Stand A).
 - **Grenzfelder** (Mitte genau auf einer Kante): größter Anteil, Gleichstand zum Straßenraum.
 - Offen, nicht behoben: Wasserrand weiter aus Feldern (P8 Wasser wie Stand A); 12 Felder am Markt geändert, wo Stand A passte (P9b). Beides im Bauzettel, Abschnitt L3.
+
+## 17.11.2026, 02:38 – Okay zur Ausbesserung der Teilung, Eckgrundstücke, Wasser, Boote, Prüfer (Auftrag 2026-11-17-0225)
+Wortlaut: „1. Okay 2. Meinte das kleine dreieck innerhalb des roten kreises 3.Ja 4. Ja und Ja 5. Ja“.
+- **Okay** zu `bauzettel-teilung-l3b.md` (bis zur Probe; Stadt erst nach dem Okay zur Probe).
+- **Foto 012806:** „Kann weg“ meint das kleine Dreieck im roten Kreis (Ecke der Grundstücke an der runden Ecke vor dem Krankenhaus), nicht das Krankenhaus.
+- **Eckgrundstück** je Straßenfront höchstens zwei normale Breiten (2 × max, Altstadt 22 m) – SB16 b, `stadtbau-regeln.md` Fassung 13; Prüfung P5 entsprechend.
+- **Wasser** als eigene Fläche mit Uferkante – eigener kleiner Bauzettel nach der Teilung (`bauzettel-wasser-form.md`, zum Okay).
+- **Eigene Boote** als Wunsch in die Pläne (`ideen.md`, nicht beschlossen).
+- **Prüfer `pruef_l3.py`:** Wege-Ausnahme nur für Felder, deren Inneres die Mittellinie schneidet.

@@ -16023,6 +16023,122 @@
      "zeit": "17.11., zwischen 02:15 und 17.11., 02:17 (für diesen Auftrag die Stellen zur Teilung nachgelesen)"
     }
    }
+  },
+  {
+   "id": "2026-11-17-0225",
+   "zeit": "2026-11-17 02:25",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "L2d Probe",
+   "wortlaut": "1. Okay\n2. Meinte das kleine dreieck innerhalb des roten kreises\n 3.Ja\n4. Ja und Ja\n5. Ja",
+   "okay": {
+    "wortlaut": "1. Okay",
+    "zeit": "02:25",
+    "auf": "„Okay zum Bauzettel für die Teilung?“ – docs/plan/bauzettel-teilung-l3b.md (Prüfungen P13/P14, SB16 wie 22:53, Grenzen verschieben statt Reste anhängen, Höfe prüfen, Probe an den 22 Stellen, zweiter Prüfer, Okay, Stadt); dazu 5. Ja: Wege-Ausnahme im Prüfer pruef_l3.py"
+   },
+   "fuer": "Bauzettel bauzettel-teilung-l3b.md bis zur Probe: Prüfungen P13 Arm, P14 Füllung, P10 auch für Höfe (vorher, Ausgangswert, Gegenprobe); Teilung nach SB16 (22:53) ohne Ring in normalen Blöcken, Reste durch Grenzverschiebung, Höfe geprüft, Eckgrundstück höchstens zwei normale Breiten (Antwort 3); Dreieck in 012806 weg (Antwort 2); Probe an den 22 Stellen mit Vorbild, zweiter Prüfer, dann Okay zur Stadt. Wege-Ausnahme in pruef_l3.py auf Schnitt im Feldinneren, P9b neu messen (Antwort 5). Antwort 4: Wasser als eigene Fläche mit Uferkante als eigener kleiner Bauzettel nach der Teilung; eigene Boote als Wunsch in die Pläne (nicht beschlossen, Ideen-Durchgang).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festhalten (Entscheidungen, SB16 Eckgrundstück, Boote als Wunsch)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'Fassung 13' docs/plan/stadtbau-regeln.md && grep -q 'Eigene Boote' docs/plan/ideen.md && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfungen P13, P14, P10 für Höfe mit Gegenprobe; Ausgangswert L2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/gegenprobe-l2d-probe.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-l2d-stadt.json"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "pruef_l3.py Wege-Ausnahme: Schnitt im Feldinneren; P9b neu messen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/pruefung-l3-p9-innen.json"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Teilung L2d nach Bauzettel, Probe an den 22 Stellen mit Vorbild und Bildern vorher/nachher",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-l2d/blatt1-streifen.png"
+      }
+     ],
+     "fehlt": "Probe gebaut und gemessen, zweiter Prüfer zweimal „nicht zeigbar“: 012149 Streifen und 012806 Dreieck nicht behoben, kurze Kanten 17→43, Breite 30→42, Tiefe über 35 m 3→9. Nach Bauzettel wird nicht weiter geflickt; Frage an den Projektinhaber."
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer, Doku, Übergabe, Hochladen; Bauzettel Wasser zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wasser-form.md"
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (für Auftrag 0141 gelesen, übernommen, nicht neu gelesen); SB16 und Reutershagen (stadtbau-regeln Z. 230–236) um 02:50 nachgelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (für Auftrag 0141 gelesen, übernommen, nicht neu gelesen); SB16 und Reutershagen (stadtbau-regeln Z. 230–236) um 02:50 nachgelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (für Auftrag 0141 gelesen, übernommen, nicht neu gelesen); SB16 und Reutershagen (stadtbau-regeln Z. 230–236) um 02:50 nachgelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (für Auftrag 0141 gelesen, übernommen, nicht neu gelesen); SB16 und Reutershagen (stadtbau-regeln Z. 230–236) um 02:50 nachgelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (für Auftrag 0141 gelesen, übernommen, nicht neu gelesen); SB16 und Reutershagen (stadtbau-regeln Z. 230–236) um 02:50 nachgelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: stand-l1.json (Blöcke), stand-l2.json (heutige Teilung als Ausgangswert), karte.json (Breiten je Nutzung), Mitten der 26 Kreise aus art/karte3/befunde-1117/kreise.json als Probestellen.",
+    "f2": "Annahmen: Die Streifen kommen aus der Ring-Wahl (in 7 Blöcken nachgewiesen); Kerben aus angehängten Kleinstresten (Block 225, 16); Höfe wurden im Generator nie geprüft (Z. 485) – vor dem Bau an den Daten geprüft.",
+    "f3": "Regeländerung der Teilung nach SB16 (Präzisierung 22:53) und Antwort 3 (Eckgrundstück je Front höchstens 2 × max); neue Prüfungen P13 Arm und P14 Füllung; Schwellen als eigene Wahl markiert.",
+    "f4": "pruef_geo.py mit P13/P14 vor dem Bau, Gegenprobe (Arm 4 × 63 m) schlägt an; Ausgangswert Stadt und an denselben Probe-Blöcken; pruef_l3.py P9 nach der Änderung der Wege-Ausnahme neu gemessen.",
+    "f5": "Probe an 26 Stellen mit Bildern Meldung | vorher | Probe | ohne Sprung; zweiter Prüfer zweimal vor dem Zeigen (Runde 1 und 2: nicht zeigbar).",
+    "f6": "Kleinster Schritt: nur Probe-Datei und Prüfer; stand-l2.json, karte.json, L3-Karte und dist/der-block-karte3.html unverändert; Stadt erst nach Okay zur Probe."
+   },
+   "pruefer_nachher": "Zweiter Prüfer L2d Runde 1: nicht zeigbar (Sprung je Stück statt je Reihe, rest_teilen verlängert Rückgrenzen, Ring bei einem schiefen Stück, Eck-Grenze nur Blockrand, Probe schlechter: kurze Kanten 17→74). Runde 2 nach Behebung: nicht zeigbar – 012149 Querstreifen 63 × 17 m bleibt, 012806 Dreieck nur verschoben, kurze Kanten 17→43, Breite 30→42, Tiefe>35 m 3→9; behoben 012359, 011846, 011703, 011926, 012857. Nach Bauzettel: nicht weiter flicken, fragen."
   }
  ]
 }

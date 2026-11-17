@@ -1,6 +1,6 @@
 # Bauzettel: Teilung ausbessern nach den Bildern vom 17.11. (L2d) – zum Okay
 
-Stand 17.11.2026, 02:14 · Auftrag 2026-11-17-0141 · **nichts gebaut**
+Stand 17.11.2026, 02:50 · Auftrag 2026-11-17-0141, Okay 02:25 (Auftrag 2026-11-17-0225) · **Probe gebaut, zweiter Prüfer: nicht zeigbar – nichts in Karte oder Spieldatei**
 
 ## Warum
 Der Projektinhaber hat L3 an sich abgenommen („An sich ja“), aber 22 Bildschirmfotos mit komischen Stellen geschickt („Archiv 2“; Wortlaut im Auftrag). Erst wenn sie ausgebessert sind, geht es weiter. Alle Stellen liegen in der **Teilung (L2)**, nicht im Boden (L3). Ausnahmen: das Bild „Wasserrand wellig“ (Frage 2 im Auftrag) und das Gewerbe (nächste Runde Hafen/Gewerbe).
@@ -27,7 +27,7 @@ Der Projektinhaber hat L3 an sich abgenommen („An sich ja“), aber 22 Bildsch
 1. **Prüfungen zuerst** (`pruef_geo.py`, je mit Gegenprobe):
    - **P13 Arm:** Teil eines Grundstücks, der schmaler als 6 m ist (Öffnung mit 3 m), über 20 m² und über 10 % der Fläche. Ausgangswert L2: 75 Grundstücke.
    - **P14 Füllung:** Fläche geteilt durch das kleinste umschließende Rechteck unter 0,5, außer bei Eckgrundstücken in L-Form. Ausgangswert: 42.
-   - **P10 gilt auch für Höfe** (Winkel unter 30°: 10, davon 8 Höfe).
+   - P10 zählte Höfe schon (Winkel unter 30°: 10, davon 8 Höfe); die Lücke war im Generator (`schlecht()` prüfte Höfe nie).
    - P10 kurze Grenzkanten: Ausgangswert 66.
    - Alle neuen Zahlen gehen auch in `fehlerzahl` (die Wahl je Block).
 2. **U1: SB16 wie am 22:53 präzisiert.** In normal großen Blöcken kein Ring, sondern zwei Reihen (keine unter 18 m), Tiefe aus dem Block: Ist der Hof dahinter schmaler als 12 m, reichen beide Reihen bis zur Mitte (`fuell_tiefe`). Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken. Es bleibt kein Streifen. (Die Präzisierung steckt schon in der dritten Fassung, Commit ca1e001, die schlechter maß – deshalb diesmal mit P13/P14 in der Wahl.)
@@ -41,6 +41,26 @@ Der Projektinhaber hat L3 an sich abgenommen („An sich ja“), aber 22 Bildsch
 **Bilder:** keine fal-Bilder. Prüfbilder aus dem Plan und dem Spiel.
 
 **Fertig, wenn:** P13, P14 und kurze Grenzkanten an den 22 Stellen 0, in der Stadt besser als der Ausgangswert und nirgends schlechter (P1–P12); der zweite Prüfer findet an den 22 Stellen nichts mehr; Ladetest und Sturzkarte bestanden.
+
+## Probe 17.11. (Auftrag 2026-11-17-0225, zwei Runden zwischen 02:26 und 02:50)
+- **Prüfungen vorher:** P13 Arm und P14 Füllung in `pruef_geo.py`, Eck-Grenze P5 je Front ≤ 2 × max (Antwort 3). Gegenprobe (Arm von 4 × 63 m an einem achten Grundstück) schlägt bei allen an. Ausgangswert Stadt `art/karte3/geo/ausgangswerte-l2d-stadt.json`: P13 29 Arme, P14 39, P5 Breite 137 (mit der neuen Eck-Grenze), P10 66 kurze Kanten.
+- **Gebaut (nur Probe, 26 Stellen, 31 Blöcke):** `art/karte3/geo/stand-l2d-probe.json`; Vergleich ohne Sprung `stand-l2d-probe-ohne-sprung.json`; Bilder `art/karte3/probe-geo-l2d/` (je Stelle Meldung | vorher | Probe | ohne Sprung; Übersichten `blatt1-streifen.png`, `blatt2-kerben.png`, `blatt3-rest.png`).
+- **Code (`geo_teilung.py`):** Ring nur, wenn unregelmäßige Stücke mehr als die Hälfte des Blocks ausmachen (`regelmaessig`, Maß der dritten Probe); Tiefe je Reihe als Stufe des Medians (Sprung nur zwischen den Reihen); Arme, Füllung, spitze Höfe und Eck-Grenze in `fehlerzahl`; Höfe mit Zipfel gelten als schlecht; Eckgrundstück nicht über 2 × max zusammenlegen; kleine Reste an der Verlängerung einer Seitengrenze teilen (`rest_teilen`). Schwellen als „eigene Wahl“ markiert.
+- **Runde 1:** Sprung je Stück statt je Reihe (Befund des zweiten Prüfers) – kurze Kanten 17 → 74. **Runde 2** (Sprung je Reihe, `rest_teilen` nur an Seitengrenzen):
+
+| Prüfung (dieselben Blöcke) | vorher (L2) | Probe | ohne Sprung |
+|---|---|---|---|
+| P13 Arme | 18 | 7 | 3 |
+| P14 Füllung unter 0,5 | 15 | 6 | 3 |
+| P3 ohne Front | 3 | 0 | 0 |
+| P12 zu viele Ecken | 40 | 35 | 30 |
+| P10 kurze Grenzkanten | 17 | **43** | 45 |
+| P5 Breite außerhalb | 30 | **42** | 33 |
+| P5 Tiefe über 35 m | 3 | **9** | 8 |
+| P4 schief | 22 | 23 | 24 |
+
+- **Zweiter Prüfer Runde 2: „nicht zeigbar“.** Behoben: 012359, 011846, 011703, 011926, 012857 (Bogen); teilweise: 011730, 013557, 012227, 013352, 013530. **Nicht behoben: 012149** (Querstreifen etwa 63 × 17 m hinter der Reihe, nur eine Front) und **012806** (das Dreieck ist nur etwa 10 m verschoben). Neu: große Einzelstücke (013352: 31 × 45 m), Zickzack-Naht zweier Fächer (011730). Die 43 kurzen Kanten liegen fast alle an der gemeinsamen Rückgrenze zweier Reihen (Versatz 0,02–0,5 m), gehäuft in den Blöcken 175, 66, 151, 221, 225. Die Ursache ist nicht nachgewiesen. Die Restteilung ist es nicht: Ohne sie waren es in Runde 1 69 statt 74.
+- **Nach dem Bauzettel (Grenzen und Risiken) wird nicht weiter geflickt, sondern gefragt.**
 
 ## Grenzen und Risiken
 - **Drei-Flicken-Grenze:** Die Teilung wurde schon mehrmals nachgebessert. Schritte 2 und 3 ändern deshalb die Regel (Tiefe aus dem Block, Grenzen verschieben statt Reste anhängen) und sind kein Flicken einzelner Stellen. Schlägt die Probe fehl, wird nicht weiter geflickt, sondern gefragt.

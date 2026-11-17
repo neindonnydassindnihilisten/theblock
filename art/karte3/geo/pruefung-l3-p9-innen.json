@@ -1,0 +1,50 @@
+{
+ "ordner": "art/karte3/l3",
+ "geo": true,
+ "gegenprobe": false,
+ "P9a": {
+  "felder_anders": 2,
+  "ohne_klasse": 0,
+  "wegfelder_ausnahme": 491,
+  "beispiele": [
+   [
+    1165,
+    1660,
+    2,
+    8
+   ],
+   [
+    1120,
+    1696,
+    2,
+    8
+   ]
+  ]
+ },
+ "P9b": {
+  "geaendert": 1060,
+  "grenze_stand_a_falsch": 1062,
+  "ausserhalb_der_grenze": 0,
+  "ausserhalb_beispiele": [],
+  "tabelle": {
+   "2→3": 471,
+   "3→8": 284,
+   "2→8": 266,
+   "1→2": 22,
+   "8→2": 12,
+   "3→2": 4,
+   "8→3": 1
+  }
+ },
+ "P9c": {
+  "grundstuecke_ohne_weg": 0,
+  "beispiele": [],
+  "wegenetze_ab_10_feldern": 1
+ },
+ "P8": {
+  "m2": {},
+  "summe_m2": 0,
+  "stellen": []
+ },
+ "P8g": null
+}

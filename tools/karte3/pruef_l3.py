@@ -137,14 +137,16 @@ def klasse():
         f = box(i * M, j * M, (i + 1) * M, (j + 1) * M); fs = f.intersection(S)
         e[j, i] = max([(fs.area + 1e-6, 1 if fs.intersection(FB).area > fs.area / 2 else 2), (f.intersection(W).area, 4), (f.intersection(B).area, 3), (f.intersection(GR).area, 3), (f.intersection(BL).area, 8)])[1]
     inS = inS | (e == 1) | (e == 2)
-    # Ausnahme Wege: Felder, die die Mittellinie eines Wegs ohne Fahrbahn schneidet (eigene Rechnung: Schnitt Feld × Linie), Mitte im Grün oder Block → 2 erlaubt
+    # Ausnahme Wege: Felder, deren Inneres die Mittellinie eines Wegs ohne Fahrbahn schneidet (eigene Rechnung: Schnitt Feld × Linie), Mitte im Grün oder Block → 2 erlaubt
     zellen = []
     for s in K['strassen']:
         if s['w'] > 0 or len(s['p']) < 2: continue
         l_ = LineString(s['p']); x0, y0, x1, y1 = l_.bounds
         for j in range(max(int(y0 // M) - 1, 0), min(int(y1 // M) + 2, N)):
             for i in range(max(int(x0 // M) - 1, 0), min(int(x1 // M) + 2, N)):
-                if np.isin(e[j, i], (3, 8)) and l_.intersects(box(i * M, j * M, (i + 1) * M, (j + 1) * M)): zellen.append((j, i))
+                # nur Felder, deren Inneres die Linie schneidet (Antwort 17.11., 02:25 „5. Ja“): vorher zählte schon eine Berührung der Kante oder ein
+                # Endpunkt auf dem Rand – so galt Gehweg am Markt in Stand A als passend (zweiter Prüfer L3, Befund 5)
+                if np.isin(e[j, i], (3, 8)) and l_.intersects(box(i * M + 1e-6, j * M + 1e-6, (i + 1) * M - 1e-6, (j + 1) * M - 1e-6)): zellen.append((j, i))
     erlaubt = np.zeros((N, N), bool)
     for j, i in zellen: erlaubt[j, i] = True
     return e, erlaubt

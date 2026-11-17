@@ -1,0 +1,199 @@
+{
+ "stand": "art/karte3/geo/stand-l2d-probe-ohne-sprung.json",
+ "P1": {
+  "luecke_m2": 0,
+  "ueberlappung_m2": 0,
+  "luecke_gesamt_m2": 6.4,
+  "ueberlappung_gesamt_m2": 12.3,
+  "luecke_stuecke_ueber_1m2": 1,
+  "stellen": [
+   [
+    1722,
+    975,
+    1.3
+   ],
+   [
+    76,
+    450,
+    1.2
+   ],
+   [
+    1946,
+    989,
+    0.7
+   ],
+   [
+    488,
+    713,
+    0.4
+   ],
+   [
+    82,
+    1300,
+    0.4
+   ],
+   [
+    793,
+    1201,
+    0.4
+   ]
+  ]
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P13": {
+  "arme": 3,
+  "flaeche_m2": 327,
+  "beispiele": [
+   [
+    369,
+    184,
+    1478,
+    1624
+   ],
+   [
+    357,
+    87,
+    1494,
+    1653
+   ],
+   [
+    408,
+    56,
+    1312,
+    1531
+   ]
+  ]
+ },
+ "P14": {
+  "fuellung_unter_05": 3,
+  "beispiele": [
+   [
+    188,
+    0.4,
+    1640,
+    960
+   ],
+   [
+    249,
+    0.44,
+    449,
+    582
+   ],
+   [
+    207,
+    0.47,
+    1637,
+    652
+   ]
+  ]
+ },
+ "P3": {
+  "ohne_front": 0
+ },
+ "P4": {
+  "schief": 24,
+  "beispiele": [
+   [
+    507,
+    675
+   ],
+   [
+    507,
+    675
+   ],
+   [
+    436,
+    574
+   ],
+   [
+    436,
+    574
+   ],
+   [
+    911,
+    1673
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 33,
+  "tiefer_35m": 8,
+  "streifen_nur_gezaehlt": 1,
+  "hof_nur_gezaehlt": 5,
+  "ein_grundstueck_je_block_nur_gezaehlt": 0
+ },
+ "P12": {
+  "zu_viele_ecken": 30,
+  "beispiele": [
+   [
+    21,
+    7,
+    818,
+    1865
+   ],
+   [
+    83,
+    6,
+    989,
+    1939
+   ],
+   [
+    166,
+    6,
+    1109,
+    1622
+   ],
+   [
+    188,
+    10,
+    1585,
+    974
+   ],
+   [
+    207,
+    8,
+    1637,
+    697
+   ],
+   [
+    211,
+    6,
+    1058,
+    1466
+   ]
+  ],
+  "je_block_median": 18.0,
+  "bloecke": 29,
+  "grundstuecke": 565
+ },
+ "P7": {
+  "gruenderzeit": 118,
+  "anteil_wie_vorbild": 0.72
+ },
+ "P6": {
+  "lose_enden": 0,
+  "beispiele": []
+ },
+ "P10": {
+  "kurze_grenzkanten": 45,
+  "spitze_winkel": 2,
+  "versatz_ecken_info": 1722
+ },
+ "grenzen_eingehalten": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": false,
+  "P6": true,
+  "P7": false,
+  "P10": false,
+  "P12": false,
+  "P13": false,
+  "P14": false
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "stand": "art/karte3/geo/stand-l2d-probe.json",
+ "P1": {
+  "luecke_m2": 0,
+  "ueberlappung_m2": 0,
+  "luecke_gesamt_m2": 6.4,
+  "ueberlappung_gesamt_m2": 12.3,
+  "luecke_stuecke_ueber_1m2": 1,
+  "stellen": [
+   [
+    1722,
+    975,
+    1.3
+   ],
+   [
+    76,
+    450,
+    1.2
+   ],
+   [
+    1946,
+    989,
+    0.7
+   ],
+   [
+    488,
+    713,
+    0.4
+   ],
+   [
+    82,
+    1300,
+    0.4
+   ],
+   [
+    793,
+    1201,
+    0.4
+   ]
+  ]
+ },
+ "P2": {
+  "luecke_m2": 0.0,
+  "ueberlappung_m2": 0.0,
+  "bloecke_fehlerhaft": 0
+ },
+ "P13": {
+  "arme": 7,
+  "flaeche_m2": 828,
+  "beispiele": [
+   [
+    379,
+    451,
+    1736,
+    1540
+   ],
+   [
+    354,
+    160,
+    1460,
+    1649
+   ],
+   [
+    431,
+    71,
+    1437,
+    1575
+   ],
+   [
+    397,
+    56,
+    1315,
+    1531
+   ],
+   [
+    359,
+    48,
+    1472,
+    1620
+   ],
+   [
+    22,
+    21,
+    826,
+    1857
+   ],
+   [
+    207,
+    21,
+    1647,
+    581
+   ]
+  ]
+ },
+ "P14": {
+  "fuellung_unter_05": 6,
+  "beispiele": [
+   [
+    359,
+    0.32,
+    1472,
+    1620
+   ],
+   [
+    529,
+    0.37,
+    1425,
+    850
+   ],
+   [
+    355,
+    0.43,
+    1454,
+    1648
+   ],
+   [
+    188,
+    0.44,
+    1633,
+    966
+   ],
+   [
+    248,
+    0.44,
+    449,
+    582
+   ],
+   [
+    433,
+    0.48,
+    1450,
+    1574
+   ]
+  ]
+ },
+ "P3": {
+  "ohne_front": 0
+ },
+ "P4": {
+  "schief": 23,
+  "beispiele": [
+   [
+    507,
+    675
+   ],
+   [
+    507,
+    675
+   ],
+   [
+    436,
+    574
+   ],
+   [
+    436,
+    574
+   ],
+   [
+    912,
+    1673
+   ]
+  ]
+ },
+ "P5": {
+  "breite_ausserhalb": 42,
+  "tiefer_35m": 9,
+  "streifen_nur_gezaehlt": 1,
+  "hof_nur_gezaehlt": 5,
+  "ein_grundstueck_je_block_nur_gezaehlt": 0
+ },
+ "P12": {
+  "zu_viele_ecken": 35,
+  "beispiele": [
+   [
+    21,
+    7,
+    821,
+    1871
+   ],
+   [
+    83,
+    6,
+    989,
+    1939
+   ],
+   [
+    166,
+    6,
+    1111,
+    1622
+   ],
+   [
+    188,
+    8,
+    1585,
+    974
+   ],
+   [
+    204,
+    6,
+    1646,
+    607
+   ],
+   [
+    211,
+    6,
+    1063,
+    1491
+   ]
+  ],
+  "je_block_median": 18.0,
+  "bloecke": 29,
+  "grundstuecke": 556
+ },
+ "P7": {
+  "gruenderzeit": 116,
+  "anteil_wie_vorbild": 0.69
+ },
+ "P6": {
+  "lose_enden": 0,
+  "beispiele": []
+ },
+ "P10": {
+  "kurze_grenzkanten": 43,
+  "spitze_winkel": 4,
+  "versatz_ecken_info": 1692
+ },
+ "grenzen_eingehalten": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": false,
+  "P5": false,
+  "P6": true,
+  "P7": false,
+  "P10": false,
+  "P12": false,
+  "P13": false,
+  "P14": false
+ }
+}

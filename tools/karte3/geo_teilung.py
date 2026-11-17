@@ -53,6 +53,7 @@ PROBE_R = 110.0
 BIG = 5000.0
 VEREINFACHT = 0.3    # m – Zacken unter einem halben Meter aus Schnitten verschwinden (gemeinsam vereinfacht, Blockrand bleibt genau); eigene Wahl
 DBG = bool(os.environ.get('GT_DEBUG'))
+REST_TEILEN = os.environ.get('GT_REST_TEILEN', '1') == '1'   # Schalter nur für den Vergleich in der Probe (Auftrag 2026-11-17-0225)
 
 def _teile(g):
     if g is None or g.is_empty: return []
@@ -235,6 +236,23 @@ def stufe(d, mit_sprung):
         if d >= s - .01: return s
     return d
 
+def regelmaessig(Q, u_, ZB):
+    # Vorbild: SB16 b mit der Präzisierung 16.11., 22:53 („Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken“): ein Stück ist
+    # regelmäßig, wenn die Strahlen der längsten Seite (rechtwinklig, 15–85 % der Länge, je Meter) zu mindestens der Hälfte eine andere Längsseite treffen
+    # (gleiches Maß wie die dritte Probe, Commit ca1e001; Schwellen 15–85 %, Hälfte, 45°, 1,5 m eigene Wahl)
+    S = [e for e in seiten(kanten(Q, ZB)) if e['L'] >= 3]
+    if not S: return False
+    front = max(S, key=lambda e: e['L'])
+    lang = [e for e in S if abs(e['u'] @ front['u']) >= math.cos(math.radians(45)) and e['L'] >= max(LANG_AB, 2 * u_['min'])]
+    if len(lang) < 2: return False
+    e = front; cs = np.arange(e['a'] @ e['u'], e['b'] @ e['u'], 1.0); m_ = len(cs)
+    cs = cs[int(m_ * .15):max(int(m_ * .85), int(m_ * .15) + 1)] if m_ > 4 else cs
+    tr = []
+    for c in cs:
+        k, pt = _lokal(e, c); h, ende = strahl(Q, pt, k['n'])
+        tr.append(any(f is not e and f['linie'].distance(Point(ende)) < 1.5 for f in lang))
+    return bool(tr) and float(np.mean(tr)) >= .5
+
 # ---------------------------------------------------------------- Teilung eines Stücks
 def teile_stueck(Q, u_, rng, ZB, ring=False, ecken=True):
     # Vorbild: SB5 (Reihen, N3, N4, 35 m, Sprung), SB6 (Breiten), SB16 (Eckgrundstück bis zur Tiefe beider Reihen, Hof, gerade Rückgrenze;
@@ -282,7 +300,9 @@ def teile_stueck(Q, u_, rng, ZB, ring=False, ecken=True):
         I = info[id(e)]
         if I['fuellt'] is not None: continue
         w = [wunsch(e, h, g is not None) for h, g in zip(I['H'], I['geg'])] or [cap or 20.0]
-        if spr: I['stufe_fn'] = (I['cs'], np.array([stufe(x, True) for x in w]))       # je Meter die Stufe; das Grundstück nimmt die an seiner Mitte
+        # SB16 a mit der Präzisierung 22:53: gerade Rückgrenze je Reihe, die Gegenseite rund 10 m flacher – der Sprung liegt zwischen den Reihen, nicht in
+        # der Reihe (zweiter Prüfer L2d, Befund 18; vorher je Meter eine Stufe, das Grundstück nahm die an seiner Mitte → Sprünge mitten in der Reihe)
+        if spr: I['tiefe'] = float(stufe(float(np.median(w)), True)) if len(w) else (cap or 20.0)   # eigene Wahl: Median der Wunschtiefen der Reihe
         else: I['tiefe'] = float(min(w))                                                # gerade Rückgrenze über die ganze Reihe
     def fuell_tiefe(G):
         # Gegenseite: bis zur Rückgrenze der ersten Reihe, höchstens 35 m; was dahinter bleibt, ist ein Hof von mindestens 12 m (SB16 b)
@@ -450,6 +470,38 @@ def gemeinsam(A, B):
 def front_laenge(P, ZB):
     return P.boundary.intersection(ZB).length
 
+def front_laeufe(P, ZB):
+    # Vorbild: SB16 b mit der Antwort 17.11., 02:25 („3.Ja“): Fronten je Straße (Läufe von Frontkanten, Knick unter 25°) wie Prüfung P5
+    out = []
+    for q in _teile(P):
+        xy = np.array(q.exterior.coords)[:-1]; n = len(xy)
+        ist = [np.linalg.norm(xy[(i + 1) % n] - xy[i]) >= .5 and ZB.contains(Point((xy[i] + xy[(i + 1) % n]) / 2)) for i in range(n)]
+        if all(ist): return [P.exterior.length]
+        st = next((i for i in range(n) if not ist[i - 1]), 0); vor = None
+        for j in range(n):
+            i = (st + j) % n
+            if not ist[i]: vor = None; continue
+            d = xy[(i + 1) % n] - xy[i]; r = math.atan2(d[1], d[0]); L = float(np.linalg.norm(d))
+            if vor is not None and abs((r - vor + math.pi) % (2 * math.pi) - math.pi) < math.radians(25): out[-1] += L
+            else: out.append(L)
+            vor = r
+    return [x for x in out if x >= 3.0]
+
+def arm_flaeche(P):
+    # Vorbild: SB16 a (einfache Form, keine Zipfel) – Hilfsfunktion wie Prüfung P13: Fläche der Teile schmaler als 5,8 m (ein Gang von 6 m bleibt); 5,8 m eigene Wahl
+    o = P.buffer(-2.9, join_style='mitre').buffer(2.9, join_style='mitre').intersection(P)
+    return P.area - o.area, o
+
+def hat_arm(P):
+    # Vorbild: SB16 a – Hilfsfunktion: Arm über 20 m² und über 10 % der Fläche (Prüfung P13); beide Schwellen eigene Wahl (Bauzettel teilung-l3b)
+    a, _ = arm_flaeche(P); return a > 20 and a > .10 * P.area
+
+def fuellung(P, gang=False):
+    # Vorbild: SB16 a – Hilfsfunktion wie Prüfung P14: Fläche durch kleinstes umschließendes Rechteck; Hof mit Gang ohne den Gang; Grenze 0,5 eigene Wahl
+    Q = arm_flaeche(P)[1] if gang else P
+    t_ = _teile(Q); Q = max(t_, key=lambda x: x.area) if t_ else P
+    return Q.area / max(Q.minimum_rotated_rectangle.area, 1e-9)
+
 def _ecken_zahl(P):
     """Ecken mit Knick ab 20° (wie Prüfung P12)."""
     n = 0
@@ -459,6 +511,31 @@ def _ecken_zahl(P):
             a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = b - a, c - b
             if np.linalg.norm(u1) > 1e-6 and np.linalg.norm(u2) > 1e-6 and _knick(u1 / np.linalg.norm(u1), u2 / np.linalg.norm(u2)) >= 20: n += 1
     return n
+
+def rest_teilen(R, nachbarn, seiten_u=None):
+    # Vorbild: SB16 a („Seitengrenzen gerade … keine Kerben, keine Stufen unter 2 m“) mit N3: ein kleiner Rest wird an der geraden Verlängerung der Grenze
+    # zwischen zwei Nachbarn geteilt, statt als Ganzes an einen angehängt zu werden (Auftrag 2026-11-17-0225, U2)
+    stuecke = [R]
+    for i, A in enumerate(nachbarn):
+        for B in nachbarn[i + 1:]:
+            gr = A.boundary.intersection(B.boundary)
+            for l in [x for x in getattr(gr, 'geoms', [gr]) if x.geom_type == 'LineString' and x.length > .5]:
+                c = np.array(l.coords)
+                for ende, vor in ((c[-1], c[-2]), (c[0], c[1])):
+                    if Point(ende).distance(R) > .3: continue
+                    d = ende - vor; n = np.linalg.norm(d)
+                    if n < 1e-6: continue
+                    d = d / n
+                    # nur Seitengrenzen (rechtwinklig zur Front ± 30°, N3) verlängern, keine Rückgrenzen (zweiter Prüfer L2d, Befund 19); eigene Wahl: 30°
+                    if seiten_u is not None and not any(abs(d @ u) < math.sin(math.radians(30)) for u in seiten_u): continue
+                    L = LineString([ende - d * .5, ende + d * 200])
+                    neu = []
+                    for s in stuecke:
+                        try: teile_ = list(shapely.ops.split(s, L).geoms)
+                        except Exception: teile_ = [s]
+                        neu += [x for x in teile_ if x.area > .05] if all(x.area > .5 for x in teile_) else [s]
+                    stuecke = neu
+    return stuecke
 
 def aufraeumen(Pblock, U, reste, u_, ZB):
     # Vorbild: SB16 b, c (zusammenlegen zu weniger, größeren Grundstücken; bis 2 × max), SB5 (Keile nur an spitzer Blockecke; Rest groß = Hof,
@@ -482,6 +559,7 @@ def aufraeumen(Pblock, U, reste, u_, ZB):
         if g['art'] == 'rest' and g['P'].area >= gross and min(g['P'].minimum_rotated_rectangle.exterior.length / 4, 1e9) >= HOF_MIN / 2: g['art'] = 'hof'
     def schlecht(g):
         if g['art'] == 'rest': return True
+        if g['art'] == 'hof': return bool(_innen_spitz(g['P'], bl_ecken))     # Höfe mit spitzem Zipfel (U3; vorher nie geprüft)
         if g['art'] not in ('reihe', 'kopf', 'eck', 'zus'): return False
         return g['P'].area < u_['min'] * 8 or front_laenge(g['P'], ZB) < u_['min'] - .5 or keil(g['P'], bhull, bl_ecken)
     fest = set()
@@ -489,6 +567,12 @@ def aufraeumen(Pblock, U, reste, u_, ZB):
         B = sorted([g for g in U if id(g) not in fest and schlecht(g)], key=lambda g: g['P'].area)
         if not B: break
         g = B[0]; best = None
+        if REST_TEILEN and g['art'] == 'rest' and not g.get('geteilt') and g['P'].area < u_['min'] * 8:
+            nb_ = [h for h in U if h is not g and gemeinsam(g['P'], h['P']) > .5]
+            stuecke = rest_teilen(g['P'], [h['P'] for h in nb_], [h['seite']['u'] for h in nb_ if h.get('seite') is not None])
+            if len(stuecke) > 1:
+                U.remove(g); U += [dict(P=s, seite=None, art='rest', geteilt=True) for s in stuecke]; continue
+            g['geteilt'] = True
         for h in U:
             if h is g: continue
             l = gemeinsam(g['P'], h['P'])
@@ -497,6 +581,9 @@ def aufraeumen(Pblock, U, reste, u_, ZB):
             if neu.geom_type != 'Polygon': continue
             fl = front_laenge(neu, ZB)
             if g['art'] != 'rest' and h['art'] != 'hof' and keil(neu, bhull, bl_ecken): continue     # nur zusammenlegen, wenn das Ergebnis selbst sauber ist
+            if 'eck' in (h['art'], g['art']):                                  # Antwort 17.11., 02:25: Eckgrundstück je Front höchstens zwei normale Breiten (alle Nutzungen)
+                lf = front_laeufe(neu, ZB)
+                if lf and max(lf) > 2 * u_['max'] + .5: continue
             # einfachste Form zuerst (SB16 a): wenige Ecken, rechteckig; zusammengelegt höchstens 2 × max breit (SB16 c); Höfe nehmen Reste
             wert = (h['art'] != 'rest', fl <= 2 * u_['max'] + .5 or h['art'] == 'hof', -_ecken_zahl(neu), round(rechteckig(neu), 2), l)
             if best is None or wert > best[0]: best = (wert, h, neu)
@@ -541,15 +628,18 @@ def fehlerzahl(U, Pb, u_, ZB):
     rand = Pb.boundary; f = 0
     for g in U:
         P = g['P']; fl = front_laenge(P, ZB)
-        if g['art'] == 'hof':
-            f += fl < GANG - .5; continue
+        if g['art'] == 'hof':                                           # Höfe: Gang, spitze Winkel, Arme, Füllung (Auftrag 2026-11-17-0225, U3)
+            f += fl < GANG - .5; f += len(_innen_spitz(P, bl_ecken)); f += hat_arm(P); f += fuellung(P, bool(g.get('gang'))) < .5; continue
+        f += hat_arm(P); f += fuellung(P) < .5                          # P13, P14 (U1: Streifen als Arm)
         f += fl < u_['min'] - .5
         f += _ecken_zahl(P) > (7 if g.get('gang') else 5)
         f += len(_innen_spitz(P, bl_ecken))
         r = P.minimum_rotated_rectangle; rx = np.array(r.exterior.coords); tiefe = max(np.hypot(*(rx[1] - rx[0])), np.hypot(*(rx[2] - rx[1])))
         if cap is not None and tiefe > cap + .5: f += 1
         if g['art'] == 'zus' and fl > 2 * u_['max'] + .5: f += 1
-        if g['art'] == 'eck' and fl > 2 * max(2 * u_['max'], TIEFE_MAX) + .5: f += 1
+        if g['art'] == 'eck':                                           # Antwort 17.11., 02:25 („3.Ja“): je Front höchstens zwei normale Breiten im Blockrand
+            lf = front_laeufe(P, ZB)
+            if lf and max(lf) > 2 * u_['max'] + .5: f += 1
         for t in _teile(P):                                             # kurze Kanten zwischen zwei Grundstücken mit Knick an beiden Enden (P10)
             xy = np.array(t.exterior.coords)[:-1]; n = len(xy)
             for k in range(n):
@@ -572,7 +662,10 @@ def teile_block(Pb, u_, ZB, seed):
     kand = [('reihen', _teile_mit(Pb, u_, ZB, seed, False))]
     f0 = fehlerzahl(kand[0][1], Pb, u_, ZB)
     if f0: kand.append(('ohne Eckgrundstücke', _teile_mit(Pb, u_, ZB, seed, False, False)))
-    if f0 and u_['code'] in TE.BLOCKRAND: kand.append(('ring', _teile_mit(Pb, u_, ZB, seed, True)))
+    # Ring nur, wenn ein Stück messbar schief ist (Präzisierung 22:53; vorher gewann der Ring auch in normalen Blöcken und ließ Streifen, Auftrag 2026-11-17-0225 U1)
+    # eigene Wahl: schief, wenn unregelmäßige Stücke mehr als die Hälfte der Blockfläche haben (zweiter Prüfer L2d, Befund 26: vorher reichte ein Stück)
+    schief = sum(Q.area for Q0 in _teile(Pb) for Q in zerlege(Q0) if not regelmaessig(Q, u_, ZB)) > .5 * Pb.area
+    if f0 and u_['code'] in TE.BLOCKRAND and schief: kand.append(('ring', _teile_mit(Pb, u_, ZB, seed, True)))
     werte = [(fehlerzahl(U, Pb, u_, ZB), i) for i, (n, U) in enumerate(kand)]
     f, i = min(werte)
     if f and Pb.area <= 4 * UEBLICH.get(u_['code'], 0): return [dict(P=Pb, seite=None, art='eins')]     # zu klein für Reihen ohne Fehler

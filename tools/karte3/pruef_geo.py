@@ -14,7 +14,7 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
       Geändert 16.11., Auftrag 2158 (zweiter Prüfer L2, Befund 9): vorher ab 0,5 × min.
   P4  Seitengrenze nicht rechtwinklig zur eigenen Front (90° ± 10°), außer an spitzen Blockecken (unter 60°); auch an Plätzen (Auftrag 2158, vorher nur am Straßenraum)
   P5  Breite außerhalb min–max (SB6, ± 30 % N2; Eckgrundstück: kürzere Front ≥ min, längere ≤ max, an der Kopfzone ≤ 20 m N4); Tiefe über 35 m (Nutzungen 30–33);
-      Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt). Tiefe = größter Abstand eines Eckpunkts zur Frontlinie (Auftrag 2253). Eckgrundstück im Blockrand: längere Front ≤ 61 m (Reihen bis 35 m, Ecke ab 60°: 35·(1 + cos 60°)/sin 60°), höchstens zwei Fronten. SB16 (Auftrag 2158): Eckgrundstück „bis zur Tiefe beider Reihen“ (art „eck“) – längere Front ≤ max(2 × max, 35 m);
+      Streifen (≥ 60 m und ≥ 5 : 1, nur gezählt). Tiefe = größter Abstand eines Eckpunkts zur Frontlinie (Auftrag 2253). Eckgrundstück im Blockrand: jede Front ≤ 2 × max (Antwort 17.11., 02:25 „3.Ja“; vorher längere Front ≤ 61 m: 35·(1 + cos 60°)/sin 60°), höchstens zwei Fronten. SB16 (Auftrag 2158): Eckgrundstück „bis zur Tiefe beider Reihen“ (art „eck“) – längere Front ≤ max(2 × max, 35 m);
       zusammengelegt (art „zus“) – Front ≤ 2 × max (SB16 c); Hof-Grundstück (art „hof“) ohne Breite und Tiefe, nur gezählt; ein Grundstück je Block
       (art „eins“, SB16 b) wie Nutzungen „ganz“, nur gezählt
   P6  lose Enden: Ende einer Linie, das weder auf einer anderen Linie noch am Straßenraum, Wasser oder Bahn liegt (0,5 m)
@@ -25,10 +25,14 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
       Versatz zweier Ecken 0,2–3 m nur zur Info: In Hamburg enden die Seitengrenzen der beiden Reihen um einige Meter versetzt auf der
       Rückgrenze (karoviertel-grundstuecke.json) – das ist echt; Splitter zeigen sich als kurze Kante oder spitzer Winkel. Mit --bildstellen: Zahl je Bildstelle von 18:05 (Gegenprobe am Stand A: jede muss anschlagen)
   P12 Form (SB16 a, Auftrag 2158): Ecken je Grundstück (Knick ab 20°) höchstens 5, mit Gang 7; Nutzungen „ganz“ ausgenommen (Blockform). Grundstücke je Block nur gezählt.
+  P13 Arm (Auftrag 2026-11-17-0225, Bauzettel teilung-l3b): Teil eines Grundstücks schmaler als 5,8 m (Öffnung mit 2,9 m; ein Gang von 6 m bleibt),
+      über 20 m² und über 10 % der Fläche. Nutzungen „ganz“ und art „eins“ ausgenommen (Blockform).
+  P14 Füllung (ebenda): Fläche geteilt durch das kleinste umschließende Rechteck unter 0,5 (L-Eckgrundstücke liegen bei rund 0,75); Höfe mit Gang ohne den Gang
+      gemessen (Öffnung wie P13); „ganz“ und „eins“ ausgenommen.
   P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
       IoU ≥ 0,8), in beide Richtungen; Flächen je Art im Vergleich (Info)
 Gegenprobe (--gegenprobe): verfälscht den Stand an sieben Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
-kurze Kante eingefügt, Front weggeschnitten, drei Grundstücke zusammengelegt) – P2, P3, P4, P5, P6, P10, P12 müssen anschlagen (verglichen werden nur die Werte
+kurze Kante eingefügt, Front weggeschnitten, drei Grundstücke zusammengelegt) – P2, P3, P4, P5, P6, P10, P12, P13, P14 müssen anschlagen (Arm an einem achten Grundstück, Auftrag 2026-11-17-0225) (verglichen werden nur die Werte
 mit Grenze, Auftrag 2253). Dazu je einzeln für die Arten aus SB16, wo es sie gibt: Eckgrundstück mit dem Nachbarn zusammengelegt (P5), zusammengelegtes Grundstück mit
 allen Nachbarn (P5), Hof ohne Gang (P3).
 --nur <stand.json>: nur die Grundstücke, Blöcke und Linien, die in einem geteilten Block dieses Stands liegen (Ausgangswert am Stand A an den Blöcken einer Probe).
@@ -117,6 +121,12 @@ def verfaelsche(St):
     nb = [h for h in St['grundstuecke'] if h is not g0 and h['block'] == g0['block'] and h['P'].boundary.intersection(g0['P'].buffer(.05)).length > 1.0]
     g0['P'] = _union([g0['P']] + [h['P'] for h in nb]); g0['art'] = 'reihe'
     St['grundstuecke'] = [g for g in St['grundstuecke'] if not any(g is h for h in nb)]
+    # P13, P14 (Auftrag 2026-11-17-0225): ein 4 m breiter, 60 m langer Arm an Grundstück e, entlang seiner längsten Kante nach außen
+    xy = list(e['P'].exterior.coords)[:-1]; n_ = len(xy); k = max(range(n_), key=lambda i: math.dist(xy[i], xy[(i + 1) % n_]))
+    p0 = np.array(xy[k]); v = np.subtract(xy[(k + 1) % n_], xy[k]); v = v / (np.linalg.norm(v) or 1); w = np.array([-v[1], v[0]])
+    if e['P'].contains(Point(*(p0 + v * 1 + w * 1))): w = -w
+    a0 = p0 + v * 3 - w * .5; arm = Polygon([a0, a0 + w * 4, a0 + w * 4 - v * 63, a0 - v * 63])        # 0,5 m überlappend, damit der Arm anhängt
+    e['P'] = shapely.make_valid(e['P'].union(arm))
     return [a['id'], b['id'], c['id'], d['id'], e['id'], f['id'], g0['id']]
 
 def winkel(a, b, c):
@@ -240,7 +250,8 @@ def pruefe(St, bildstellen=False):
                     # durchgeht (Querfront höchstens 36 m = zwei Mindestreihen; Auftrag 2253)
                     ok_b = len(laeufe) == 3 and sorted(laeufe)[1] <= 36.0 and min(laeufe) >= u['min'] * .7 and max(laeufe) <= 36.0
                 elif art == 'eck' and len(laeufe) >= 2:                          # SB16 b: Eckgrundstück bis zur Tiefe beider Reihen
-                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= (61.0 if g['nutzung'] in (30, 31, 32, 33) else max(2 * u['max'], 61.0))   # SB16 b: bis zur Tiefe beider Reihen – Front (d2 + d1·cos α) / sin α, mit 35 m und α ≥ 60° höchstens ≈ 60,6 m
+                    # SB16 b mit der Antwort 17.11., 02:25 („3.Ja“): Eckgrundstück je Front höchstens zwei normale Breiten (2 × max); vorher bis 61 m (Tiefe beider Reihen)
+                    ok_b = min(laeufe) >= u['min'] * .7 and max(laeufe) <= 2 * u['max'] + .5
                 elif art == 'zus':                                                # SB16 c: zusammengelegt bis 2 × max
                     ok_b = (min(laeufe) if laeufe else front) >= u['min'] * .7 and (max(laeufe) if laeufe else front) <= 2 * u['max']
                 elif len(laeufe) >= 2:
@@ -256,6 +267,19 @@ def pruefe(St, bildstellen=False):
                 if tiefe >= 60 and tiefe / max(breite, 1e-6) >= 5: p5s.append(g['id'])
                 if g['nutzung'] == 31:
                     p7['n'] += 1; p7['innen'] += int(q.area / r.area >= .90 and 1.0 <= tiefe / max(breite, 1e-6) <= 3.0)
+    # P13 Arm, P14 Füllung (Auftrag 2026-11-17-0225): je Grundstück als Ganzes
+    p13 = []; p14 = []
+    for g in St['grundstuecke']:
+        u = nz.get(g['nutzung'], {})
+        if u.get('teilung') == 'ganz' or g.get('art') == 'eins' or g['P'].is_empty: continue
+        P = g['P']; o = P.buffer(-2.9, join_style='mitre').buffer(2.9, join_style='mitre').intersection(P); arm = P.area - o.area
+        if arm > 20 and arm > .10 * P.area: p13.append((g['id'], round(arm), P.representative_point()))
+        Q_ = o if g.get('gang') and not o.is_empty else P                          # Hof mit Gang: ohne den Gang
+        Q_ = max(BFo._teile(Q_), key=lambda x: x.area) if BFo._teile(Q_) else P
+        f_ = Q_.area / max(Q_.minimum_rotated_rectangle.area, 1e-9)
+        if f_ < .5: p14.append((g['id'], round(f_, 2), P.representative_point()))
+    E['P13'] = dict(arme=len(p13), flaeche_m2=sum(x[1] for x in p13), beispiele=[[i, a_, round(q.x), round(q.y)] for i, a_, q in sorted(p13, key=lambda z: -z[1])[:8]])
+    E['P14'] = dict(fuellung_unter_05=len(p14), beispiele=[[i, f_, round(q.x), round(q.y)] for i, f_, q in sorted(p14, key=lambda z: z[1])[:8]])
     E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]])
     E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s), hof_nur_gezaehlt=hof_n, ein_grundstueck_je_block_nur_gezaehlt=eins_n)
     E['P12'] = dict(zu_viele_ecken=len(p12), beispiele=[[i, k, round(p[0]), round(p[1])] for i, k, p in p12[:6]],
@@ -310,10 +334,10 @@ GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .0
                P3=lambda e: e['ohne_front'] == 0, P4=lambda e: e['schief'] == 0, P5=lambda e: e['breite_ausserhalb'] == 0 and e['tiefer_35m'] == 0,
                P6=lambda e: e['lose_enden'] == 0, P7=lambda e: e['anteil_wie_vorbild'] >= .8,
                P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0,
-               P12=lambda e: e['zu_viele_ecken'] == 0)
+               P12=lambda e: e['zu_viele_ecken'] == 0, P13=lambda e: e['arme'] == 0, P14=lambda e: e['fuellung_unter_05'] == 0)
 
 GRENZ_WERTE = dict(P2=('luecke_m2', 'ueberlappung_m2'), P3=('ohne_front',), P4=('schief',), P5=('breite_ausserhalb', 'tiefer_35m'), P6=('lose_enden',),
-                   P10=('kurze_grenzkanten', 'spitze_winkel'), P12=('zu_viele_ecken',))
+                   P10=('kurze_grenzkanten', 'spitze_winkel'), P12=('zu_viele_ecken',), P13=('arme',), P14=('fuellung_unter_05',))
 
 def arten_faelle(St):
     """Gegenprobe für die Arten aus SB16 (Auftrag 2253), je einzeln und am betroffenen Grundstück allein gemessen (die Summe kann gleich bleiben, wenn
@@ -393,7 +417,7 @@ if __name__ == '__main__':
     erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
     if '--gegenprobe' in a:
         # nur die Werte mit Grenze vergleichen (Auftrag 2253, zweiter Prüfer L2b Befund 16: vorher schlug P12 über die gezählte Zahl der Grundstücke immer an)
-        schlaegt = {k: any(E[k][kk] != E0[k][kk] for kk in GRENZ_WERTE[k]) for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12')}
+        schlaegt = {k: any(E[k][kk] != E0[k][kk] for kk in GRENZ_WERTE[k]) for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12', 'P13', 'P14')}
         erg['gegenprobe'] = dict(verfaelscht=ids, schlaegt_an=schlaegt)
         St_ = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--') and x != nur_][0])
         af = arten_faelle(St_) if any(g.get('art') for g in St_['grundstuecke']) else {}
