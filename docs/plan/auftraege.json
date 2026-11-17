@@ -18682,6 +18682,31 @@
      "platte"
     ]
    }
+  },
+  {
+   "id": "2026-11-17-1933",
+   "zeit": "2026-11-17 19:34",
+   "lieferung": "Rückmeldung zur Häuser-Probe 1 (zwei Bilder, drei Antworten) – festhalten, Ursachen nachweisen, Vorschlag",
+   "wortlaut": "Bild 1: Riegelhäuser doch schlechte Idee, lass wie geplant normale Häuser blockweise aufbauen | Bild 2: Geschlossener Hausring ohne Zugang | 1. Ganz bebaut | 3. Wir haben realistische Referenzen dafür, orientiere dich daran | 4. siehe bilder | Antworten: Blockrand wie Gründerzeit (Recommended) | Automatische Durchfahrt (Recommended)",
+   "fuer": "Antworten festhalten; Ursache zu Bild 2 nachweisen; nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festgehalten, Ursache Bild 2 nachgewiesen, Vorschlag mit Frage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Rückmeldung zur Häuser-Probe 1' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ergebnis": "Festgehalten; Ursache Bild 2 nachgewiesen (Block 226); Plan für Probe 2 im Bauzettel. Nichts gebaut."
   }
  ]
 }

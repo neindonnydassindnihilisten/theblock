@@ -1646,3 +1646,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „Zustand von allem passt zum jeweiligen Viertel“ – der Zustand der Häuser folgt dem Charakter des Gebiets.
 - „Aber alles insgesamt ist ‚leicht abgefuckt-runtergekommen‘, siehe artstyle“ – Grundton der ganzen Stadt: leicht heruntergekommen (`stil.md`); kein Gebiet ist geleckt.
 - 19:04 „viertel-karte3.md passt erstmal so“ – die Zuordnung Gebiet → Bausatz gilt vorerst.
+
+## 17.11.2026, 19:33 – Rückmeldung zur Häuser-Probe 1 (Auftrag 2026-11-17-1933; Bilder in `art/karte3/probe-haeuser/meldung-1933/`)
+- **Bild 1:** „Riegelhäuser doch schlechte Idee, lass wie geplant normale Häuser blockweise aufbauen“ – Bahnhofsviertel ohne Riegel. Antwort auf die Rückfrage: „Blockrand wie Gründerzeit“ – der Generator teilt die 26 Blöcke in normale Grundstücke (zwei Reihen, Hof innen), darauf geschlossene Häuser der 50er, 4–5 Geschosse. **Ersetzt SB8b (Wohnhof, 15.11., 16:00) und „Je Riegel“ (18:45).**
+- **Bild 2:** „Geschlossener Hausring ohne Zugang“ – nachgewiesen: Block 226 (von Hand, 14 Grundstücke, kein Hof-Grundstück, keine Durchfahrt); alle Grundstücke sind bebaut, hinter den Häusern bleiben nur die 3-m-Streifen ohne Weg zur Straße (`haeuser.py` baut jedes Grundstück an der Front zu und kennt keinen Zugang; die Prüfung maß es nicht – Befund 2.9 des zweiten Prüfers). Antwort: „Automatische Durchfahrt“ – jeder Block ohne Zugang bekommt eine Durchfahrt 3 × 3,6 m durch ein Haus an der längsten Seite; eigene Durchfahrten und Hoftore des Projektinhabers gehen vor.
+- **Altstadt-Ecken:** „1. Ganz bebaut“ – flache Eckgrundstücke werden ganz bebaut, ohne Hof.
+- **Platte:** „3. Wir haben realistische Referenzen dafür, orientiere dich daran“ – nach den Vorbildbildern (`art/vorbilder/archiv-1111/`, Plattenbausiedlung) und P1–P4, nicht nach eigener Regel.
