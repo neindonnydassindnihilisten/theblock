@@ -18890,6 +18890,74 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-17-2032",
+   "zeit": "2026-11-17 20:32",
+   "lieferung": "Quellen zu Einfahrt und Parken, Antworten festhalten, Frage nach Läden und Betrieben beantworten (nur Doku)",
+   "wortlaut": "1. schau erst nach quelle, dann mach | 2. Okay, auch recherchieren zuerst | 3. Probieren wir so, aber etwas voller. GTA style und realistisch | 4. Wächst mit der Karte | 5. Ja | Wann kommen Läden? | und andere betriebe?",
+   "fuer": "Recherche und Doku; nichts bauen. Maße gehen in Runde 3 der Häuser ein.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Quelle für Einfahrt-Maße gesucht und im Verbindungsplan eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'bravors.brandenburg.de' docs/plan/verbindungen-karte3-haeuser.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Parken je Gebiet recherchiert, Quellen und Lücken eingetragen",
+     "status": "teilweise",
+     "fehlt": "Für Gründerzeit-Höfe und Altstadt 1996 keine Zahl gefunden (nur Richtwert DDR-Neubaugebiet und Pkw-Dichte 1990); im Doc als Lücke benannt.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Stellplatz je Wohnung' docs/plan/verbindungen-karte3-haeuser.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Antworten 3–5 festgehalten (etwas voller, Benannte wachsen mit der Karte, Felder je Haus in Runde 3)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Quellen zu Einfahrt und Parken' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Frage nach Läden und anderen Betrieben beantwortet (Stand der Pläne nachgesehen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Läden und Betriebe: Reihenfolge' docs/plan/verbindungen-karte3-haeuser.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "Zahlen zum Parken in Gründerzeit und Altstadt 1996 nicht gefunden."
   }
  ]
 }

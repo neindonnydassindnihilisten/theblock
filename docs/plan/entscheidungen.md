@@ -1671,3 +1671,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „2. Noch nicht“ – Häuser im Rohbau noch nicht einzeln erkennbar machen.
 - „3. Ja … Einfahrten wo Autos durchkommen sollen müssen breiter sein, Altstadt ist davon natürlich ausgenommen teilweise“ – Durchfahrt an die Hausseite; Einfahrten für Autos breiter (Maß: Vorschlag 3,5 m, offen).
 - „4. später, nachdem fahren oder so“ – schräge bzw. isometrische Sicht nach dem Fahren. Vorbild für die isometrische Sicht: Project Zomboid; das Bild von 20:06 ist Inspiration, und „Der Plattendistrikt sollte auch solche Gebite enthalten“ (Parkplatz zwischen den Blöcken, Kiosk, Spielplatz, Spielhalle, Tankstelle, Garagenhof).
+
+## 17.11.2026, 20:32 – Quellen zu Einfahrt und Parken, Antworten (Auftrag 2026-11-17-2032)
+- „1. schau erst nach quelle, dann mach“ – Quelle gefunden: Durchfahrt 3,50 m breit, wenn über 12 m lang zwischen Wänden (Richtlinie Flächen für die Feuerwehr), alte Hofdurchfahrt 2,30 × 2,80 m (Berliner Bauordnung). **Einfahrt für Autos 3,5 × 3,6 m; Altstadt: Durchgang 1,5 m, alte Einfahrt 2,5 m** (`verbindungen-karte3-haeuser.md` Abschnitt 4).
+- „2. Okay, auch recherchieren zuerst“ – Parken je Gebiet wie vorgeschlagen; Quellen: 1 Stellplatz je Wohnung im DDR-Neubaugebiet (Richtlinie 1982), rund 300 Pkw je 1 000 Einwohner 1990; für Gründerzeit und Altstadt 1996 keine Zahl gefunden.
+- „3. Probieren wir so, aber etwas voller. GTA style und realistisch“ – sichtbare Autos am Bordstein rund die Hälfte der Plätze (Vorschlag, wird mit dem Fahren ausprobiert).
+- „4. Wächst mit der Karte“ – die Zahl der benannten Personen wächst mit der Karte (Zahl offen).
+- „5. Ja“ – Felder je Haus (Wohnungen, Bewohner, Arbeitsplätze, Stellplätze) schon in Runde 3.
+- Frage „Wann kommen Läden?“ „und andere betriebe?“ beantwortet; Reihenfolge Läden/Betriebe vor oder nach den Häusern offen (Vorschlag im Verbindungsplan Abschnitt 8).

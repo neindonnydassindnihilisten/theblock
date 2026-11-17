@@ -1,4 +1,4 @@
-# THE BLOCK – Verbindungsplan Karte 3: Häuser ↔ Bevölkerung und NPC ↔ Parken (Vorschlag, Fassung 1, 17.11.2026, 20:18; Auftrag 2026-11-17-2017)
+# THE BLOCK – Verbindungsplan Karte 3: Häuser ↔ Bevölkerung und NPC ↔ Parken (Fassung 2, 17.11.2026, 20:33; Aufträge 2026-11-17-2017 und -2032)
 
 **Status: Vorschlag von Claude zum Durchgehen, nichts gebaut, nichts beschlossen außer den Antworten unten.** Anlass (20:17): „Parkplätze!! Vor allem für die Bewohner und Arbeiter … Jetzt wäre der richtige Schritt unter anderem, ans Bevölkerungs und NPC System zu denken“ und „1. Weiter, nach durchdenken bzw verbinden des npc systems“. Regel 7: erst der Verbindungsplan, dann das System.
 Gelesen dafür: `bevoelkerung.md` (ganz), `npc-system.md` (ganz), `verbindungen-karte2.md` (ganz, beim Auftrag 2026-11-17-1823), `bauzettel-haeuser-b.md`. **Nicht neu gelesen:** `verbindungen.md`, `verkehr.md`, `typen.md`, `immobilien.md`.
@@ -42,16 +42,30 @@ Annahmen: Haus 12–13 m tief, mittlere Geschosszahl je Nutzung, 80 % Wohnen, 65
 | Gewerbe, Hafen | – | großer Parkplatz vor der Halle, Hof für Lkw | Halle zurückgesetzt, Zufahrt mit Tor |
 | Sonderflächen (Krankenhaus, Rathaus, Kaserne, Bahnhof) | – | eigener Parkplatz, Taxistand am Bahnhof | mit Lieferung C |
 
-**Einfahrt für Autos (Antwort 20:17 „müssen breiter sein“):** Vorschlag 3,5 m breit und 3,6 m hoch (statt 3,0 m; ein Pkw der Zeit ist rund 1,7 m breit, ein Lieferwagen 2,0 m), an der **Seite** des Hauses, davor abgesenkter Bordstein; Fußdurchgang in der Altstadt 1,5 m. Maß ohne Quelle – `architektur.md` nennt 3 m.
+**Einfahrt für Autos – Maß mit Quelle (recherchiert 20:33, Antwort 20:32 „schau erst nach quelle, dann mach“):**
+| Was | Maß | Quelle |
+|---|---|---|
+| Alte Hofdurchfahrt der Mietskaserne | 2,30 m breit, 2,80 m hoch (gesetzliches Mindestmaß, oft genau so gebaut) | Berliner Mieterverein, [„Die Bauordnung von 1887“](https://www.berliner-mieterverein.de/?p=11417) |
+| Durchfahrt für die Feuerwehr | mindestens 3 m breit, 3,50 m hoch; **3,50 m breit**, wenn sie auf mehr als 12 m Länge beidseitig von Wänden begrenzt ist | Brandenburg, Richtlinie über Flächen für die Feuerwehr ([bravors.brandenburg.de](https://bravors.brandenburg.de/verwaltungsvorschriften/feuerwehrflaechen_2002)); gleich in der Muster-Richtlinie und DIN 14090 |
+| Durchgang für Leute | mindestens 1,25 m breit, 2 m hoch | dieselbe Richtlinie und Brandenburgische Bauordnung |
+
+**Daraus für Runde 3:** Unsere Häuser sind 12–13 m tief, die Durchfahrt ist also 12–13 m lang → **Einfahrt für Autos 3,5 m breit, 3,6 m hoch** (die Höhe 3,6 m aus `architektur.md` bleibt). **Altstadt:** Durchgang für Leute 1,5 m breit (über dem Mindestmaß 1,25 m); wo ein Altstadtblock doch eine Einfahrt bekommt, die schmale alte Form 2,5 m (über dem historischen Mindestmaß 2,30 m – Autos passen knapp, Lieferwagen nicht). Die 2,5 m und 1,5 m sind eigene Wahl innerhalb der Quellen. An der Hausseite, davor abgesenkter Bordstein.
+
+**Parken – was die Quellen sagen (und was nicht):**
+- **Platte:** Richtlinie für die Planung der Anlagen des ruhenden Verkehrs (DDR, 30.6.1982): Richtwert **1 Stellplatz je Wohnung** in Neubaugebieten (zitiert in Neue Justiz 1983, S. 72, [gvoon.de](https://www.gvoon.de/art/dokumente/1983/zeitschrift-neue-justiz-nj-ddr-1983/pdf/zeitschrift-neue-justiz-nj-ddr-1983-seite_072.pdf)). Das ist der Planwert, nicht der gebaute Zustand – gebaut nicht geprüft. Für die Platte-Runde: Parkplätze und Garagenzeilen für rund 1 Platz je Wohnung als Obergrenze, belegt nach Autodichte.
+- **Autodichte:** 1990 im Osten etwa 300 Pkw je 1 000 Einwohner, im Westen 500 (Statistisches Bundesamt 1992, über [German History in Documents and Images](https://germanhistorydocs.org/de/zwei-deutsche-staaten-1961-1989/motorisierung-in-der-brd-und-in-der-ddr-1960-1990)); bis 1996 gestiegen (DIW: „enormer Nachholbedarf in Ostdeutschland“) – die 350 aus `bevoelkerung.md` passen dazu, ein genauer Wert für 1996 je Stadt wurde nicht gefunden.
+- **Gründerzeit und Altstadt:** **keine Zahl für 1996 gefunden.** Belegt ist nur (für Leipzig, heutige Berichte), dass in Gründerzeitvierteln öffentliche und private Stellplätze schon für die Anwohner nicht reichen und abends alles voll ist, mit Parken auf Gehwegen und in Zufahrten. Die Regel „Bordstein plus Höfe und Garagen“ bleibt deshalb eigene Wahl; Garagen und Remisen im Hinterhof stehen in `architektur.md` (Bausatz Hinterhof).
+
+**Entschieden 20:32:** Parken je Gebiet wie in der Tabelle („2. Okay“). Sichtbare Autos: **„Probieren wir so, aber etwas voller. GTA style und realistisch“** → Vorschlag: am Bordstein rund die Hälfte der Plätze belegt (statt ein Drittel), nachts mehr, tags weniger; die Zahl wird mit dem Fahren ausprobiert.
 
 ## 5. Was am NPC-System jetzt entschieden werden sollte (nur was Häuser und Karte festlegt)
-1. **Wie viele Leute zeigt die Stadt?** 900 Benannte bei rund 87 000 rechnerischen Bewohnern – bleibt es bei 900, oder wächst die Zahl mit der Karte?
+1. **Wie viele Leute zeigt die Stadt?** Entschieden 20:32: die Zahl der Benannten **„Wächst mit der Karte“** (bisher 900 für rund 30 000 Bewohner von Karte 2; im selben Verhältnis wären es rund 2 600 – die Zahl selbst ist offen und kommt mit dem Bevölkerungs-System).
 2. **Anteil sichtbarer Autos:** Vorschlag: am Bordstein rund ein Drittel der Plätze belegt (tags weniger, nachts mehr), Höfe und Parkplätze je nach Uhrzeit; jedes geparkte Auto hat ein Halter-Haus.
 3. **Wo wird gearbeitet?** Auf Karte 2 arbeiteten 204 von 484 auf der Karte, der Rest pendelte zur Hochbahn. Auf Karte 3: Hafen West, Gewerbe am Güterbahnhof, Läden, Krankenhaus, Rathaus, Bahnhof – und Pendler zur Straßenbahn und zum Bahnhof.
 4. **Verteilung der Mächte:** Kiezgrößen wohnen in Platte Ost, Hafenleute in der Hafenvorstadt (entschieden 18:45) – Treffpunkte und Reviere als Flächen mit Lieferung C.
 
 ## 6. Was das für die Häuser-Runde 3 heißt
-- Jedes Haus bekommt die Felder aus Abschnitt 2 (gerechnet, im Rohbau unsichtbar); neue Prüfung: Bewohner, Autos und Stellplätze je Gebiet als Tabelle.
+- Jedes Haus bekommt die Felder aus Abschnitt 2 (gerechnet, im Rohbau unsichtbar; entschieden 20:32 „5. Ja“); neue Prüfung: Bewohner, Autos und Stellplätze je Gebiet als Tabelle.
 - Einfahrten: je Blockrand-Block (außer Altstadt) mindestens eine Einfahrt für Autos an der Hausseite; in der Altstadt reicht ein Durchgang.
 - Platte-Runde mit Parkplätzen, Garagenhof, Kaufhalle, Kiosk, Spielplatz als Flächen (Vorbild: dein Bild und `art/vorbilder/archiv-1111/23`).
 - Nicht in Runde 3: Parkstreifen-Markierung, parkende Autos selbst (kommen mit Fahren), Läden.
@@ -61,3 +75,9 @@ Annahmen: Haus 12–13 m tief, mittlere Geschosszahl je Nutzung, 80 % Wohnen, 65
 - Häuser im Rohbau einzeln erkennbar machen: **„2. Noch nicht“.**
 - Durchfahrt an die Hausseite: **„3. Ja“**; Einfahrten für Autos breiter, Altstadt teilweise ausgenommen.
 - Schräge Sicht: **„4. später, nachdem fahren oder so“**; Vorbild für eine echte isometrische Sicht: Project Zomboid. Das Bild von 20:06 ist Inspiration für das Aussehen – und dafür, was der Plattendistrikt enthalten soll.
+
+## 8. Läden und Betriebe: Reihenfolge (Frage 20:32 „Wann kommen Läden?“ „und andere betriebe?“)
+Nachgesehen in `fahrplan.md`, `bauzettel-laeden-karte3.md`, `bauzettel-haeuser-b.md`:
+- **Läden:** Der Bauzettel `bauzettel-laeden-karte3.md` (16.11.) liegt zum Okay, vier Fragen offen (Zuordnung der Viertel, eigene Bauformen, Dichte, leere Läden). Er legt nur die **Lage** fest. Dein Wunsch vom 16.11., 01:09: Läden mit eigener Bauform (Kaufhalle, Tankstelle, Baumarkt, Kiosk, Fischhalle) **vor** den Häusern platzieren, damit sie nicht später in normale Häuser gezwängt werden. Der Fahrplan führt Läden dagegen bei Lieferung C nach den Häusern – das passt nicht zusammen und ist zu entscheiden.
+- **Andere Betriebe:** Hallen im Gewerbe (25 Grundstücke), Hafen (19) und Speicher (30) stehen im Bauzettel Häuser als einfache Körper, waren aber in keiner Probe. Werkstätten, Garagenhöfe, Kneipen, Büros, Praxen, Ämter haben für Karte 3 noch **keinen Plan**; die großen Arbeitgeber (Krankenhaus, Rathaus, Kaserne, Bahnhof, Werk) sind Sonderflächen der Lieferung C.
+- **Vorschlag:** (1) Runde 3 der Häuser als Probe wie geplant, mit den Feldern je Haus; (2) **vor** den Häusern in der ganzen Stadt: Lage der Läden und Betriebe (Bauzettel Läden um Betriebe erweitert, deine vier Antworten, Probe als Planbild) – dann wissen die Häuser, wo ein eigener Bau steht und wo ein Laden ins Erdgeschoss kommt; (3) Häuser in die Stadt; (4) Fahren; (5) Sonderbauten und das Aussehen der Läden (Lieferung C).
