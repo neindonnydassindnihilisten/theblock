@@ -57,6 +57,10 @@ Stand 17.11.2026, 02:38 · Auftrag 2026-11-17-0225 (Antwort „4. Ja“: eigener
 - **Zweiter Prüfer: baureif mit Befunden.** Behoben: Kartenrand zählte als Ufer, drei Felder ohne Spiegel. **Offen, zur Entscheidung:** Laufen folgt weiter den 3-m-Feldern, der sichtbare Rand jetzt dem Vieleck – bis 1,8 m unsichtbare Wand bzw. Waten im flachen Wasser (Prüfer: 455 m² trocken aussehend, aber gesperrt; 413 m² Wasser, aber begehbar). Klein: Knick der Neigung an der Bandgrenze (bis 0,7 m auf 3 m), Stufe im Grund unter Wasser, Versatz am Zonenende am Teichgraben, Bordsteinkanten an 29 Stellen um bis 0,11 m.
 - **Code geändert, Spieldatei noch nicht** (wartet auf das Bild-Okay). Probe-Datei für den Projektinhaber.
 
+## In der Spieldatei (Auftrag 2026-11-17-1210, „Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts.“; 12:20)
+- Probe 3 übernommen: `art/karte3/l3` und `dist/der-block-karte3.html` neu (Byte-gleich mit der geprüften Probe; Ladetest, Sturzkarte 0; P8/P9 wie vorher).
+- Offen: Schwimmen gibt es im Motor nicht (Wasserfelder gesperrt, `welt_motor.html` Z. 266) → Bauzettel flaches Wasser / Schwimmen. Teichufer am Wehr noch wellig (Zone ohne 9 m um den Teichgraben). Brücke und Wendeplatten: Ursachen im Auftrag 1210.
+
 ## Grenzen und Risiken
 - Unter dem Wasser liegt heute das Gelände aus Feldern. Wo das Vieleck über ein Landfeld ragt, könnte man auf Wasser stehen. Das wird mit der Sturzkarte und P9 gemessen.
 - **Nicht geprüft:** wie hoch die Brücken in Karte 3 über dem Wasser liegen. In `karte.json` gibt es eine Brücke (Teichgrabenbrücke); Kaistraße und Wallring liegen am Wasser. Messen vor dem Plan für Boote.

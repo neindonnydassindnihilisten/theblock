@@ -1,18 +1,18 @@
-# Abnahme-Bericht 2026-11-17-1136 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-1210 (17.11.2026)
 
-Auftrag im Wortlaut: „Setzt die Korrektur den Gehweg dann auch richtig?   
+Auftrag im Wortlaut: „Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts. 
 
-Ja zu allem"
+was ist mit den brückentexturen los?"
 
-**4 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**5 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung Kreuzungen (Fahrbahn/Gehweg über die Querstraße), Ausgangswert | ✔ erfüllt | art/karte3/wasser/probe-1136-vorher-nachher.png vorhanden und belegt |
-| 2 | Kreuzungs-Regel | ✔ erfüllt | 1 |
-| 3 | Teich und Ufer Ost: Maske aus dem Vieleck, Gelände im Generator | ✔ erfüllt | 1 |
-| 4 | Messung, Bilder, zweiter Prüfer, Probe zeigen | ◐ teilweise | Probe gezeigt; Spieldatei erst nach Okay zum Bild und Entscheidung zur unsichtbaren Wand. |
-| 5 | Doku, Hochladen | ✔ erfüllt | 1 |
+| 1 | Spieldatei mit Probe 1136 | ✔ erfüllt | 1 |
+| 2 | Laufen im flachen Wasser / Schwimmen: Stand im Motor, Vorschlag | ✔ erfüllt | 1 |
+| 3 | Brücke: Ursache, Vorschlag | ✔ erfüllt | 1 |
+| 4 | Doku, Hochladen | ✔ erfüllt | 1 |
+| 5 | Frage Abrunden am Wehr beantworten; Wendeplatte: Ursache, Vorschlag | ✔ erfüllt | 3 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -25,14 +25,12 @@ Ja zu allem"
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 11:37, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 12:10, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1136 ohne neue Bauregel |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1210 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Setzt die Korrektur den Gehweg dann auch richtig?   
-
-Ja zu “ (11:36) für 3 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts.“ (12:10) für 1 gesperrte Dateien |

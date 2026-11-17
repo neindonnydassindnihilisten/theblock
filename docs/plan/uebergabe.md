@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 35, 17.11.2026, 12:02)
+# THE BLOCK – Übergabe (Fassung 36, 17.11.2026, 12:20)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -56,10 +56,14 @@
 
 **Probe 3, 17.11., 11:36–12:02 (Auftrag 2026-11-17-1136, „Ja zu allem“):** Teich und Ufer Ost glatt (`geo_karte.ufer_glatt`: Gelände linear zum Wasser-Vieleck; Wassermaske dort aus dem Vieleck), Kreuzung (1146, 1830) ohne Beule (`welt3._flach`, `_band_glatt` ohne Fahrbahn-Beitrag von w = 0). Gemessen und vom zweiten Prüfer bestätigt (baureif mit Befunden). **Code geändert, Spieldatei und `art/karte3/l3` noch nicht neu gebaut** – Probe in `bauzettel-wasser-form.md`, Abschnitt „Probe 3“.
 
-**Als Nächstes:**
-1. **Entscheidung unsichtbare Wand:** Laufen folgt den 3-m-Feldern, der Rand jetzt dem Vieleck (bis 1,8 m). So übernehmen, oder Laufen am Ufer auch nach dem Vieleck (Motor, eigener Schritt)? Danach `geo_karte.py` + `welt3.py` (GEO=1) bauen, Ladetest, Spieldatei.
-2. Rückmeldung zur Mischung (06:49); offen: Reihen bis 38 m.
-3. Hafen/Gewerbe „realistisch“ mit Vorbild.
+**In der Spieldatei 17.11., 12:10 (Auftrag 2026-11-17-1210, „Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts.“):** Probe 3 übernommen (Kreuzung, Teich, Ufer Ost). Ursachen nachgewiesen, nicht behoben (Auftrag 1210, Feld `ursachen`): Brücke (Platte 50 m statt 30, eben gegen schräge Straße, ein grauer Körper, zwei Helligkeiten), Teichufer am Wehr (Zone ohne 9 m um den Graben), Wendeplatten Hafen West (Kreis versetzt, Straße läuft weiter), Schwimmen fehlt.
+
+**Als Nächstes (Okay je Punkt):**
+1. Teichufer am Wehr glatt (Ausnahme nur noch der Graben selbst).
+2. Brücke neu: nur über dem Graben, Fahrbahn + Gehweg, eine Helligkeit, Höhe wie die Straße.
+3. Wendeplatten Hafen West: Straße endet am versetzten Kreis (netz.py, Kette neu) – oder mit dem Bauzettel Kai/Ecken.
+4. Bauzettel flaches Wasser begehbar / Schwimmen (Motor, gilt auch für Karte 2; vorher Ideen-Durchgang Schwimmen).
+5. Offen: Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
 
 **Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
 
@@ -122,6 +126,7 @@
 - **16.11., 19:04–19:41 (Auftrag 2026-11-16-1904, „1. Grünblock ist gut 2. Ja 3. Passt“):** Entscheidungen festgehalten: Mischblöcke → Grünblock, L-Blöcke beschlossen, Rückgrenze springend (SB5 geändert, `stadtbau-regeln.md` Fassung 10), Ecken eckig. **L1 gebaut** (nur Stand-Datei, Generator und Spieldatei unverändert): `geo_raum.py`, `geo_bloecke.py`, `geo_bild.py` → `art/karte3/geo/stand-l1.json`, Bilder `art/karte3/probe-geo-l1/`. P1 = 0, 297 Blöcke (heute 296), Flächen je Art fast gleich. Abweichungen (Nutzung abgelesen, Güterbahnhof bleibt Gewerbe, Keile unter 6 m → Straßenraum) im Bauzettel. Zweiter Prüfer zwei Runden, alles behoben. **Nächster Schritt: Okay zu L1, dann L2 (Teilung).** Offen: Dammbreite (3,61 statt 2,24 ha), Kaistraße und Wallring übereinander bei 745/1985.
 - **16.11., 20:17–20:58 (Auftrag 2026-11-16-2017, Wortlaut 20:13: „1. Passt. 2. Wie du meinst 3. So wie es passender wäre 4. …“):** L1 abgenommen. Böschung = Bahn (als Gras gezeichnet); Block am Güterbahnhof an der Sackgasse geteilt (`geo_bloecke.hals_teilung`, Hals unter 12 m; jetzt alle Blöcke 1 : 1 zu heute außer den Plätzen); Kaistraße/Wallring kein Fehler (mein Hinweis war ungeprüft). **L2 als Probe** (`geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/` mit Vorbild): besser als Stand A bei P3 (2 statt 33), P4 (33 statt 74), P6 (0 statt 3), P7 (78 statt 74 %), spitze Winkel (6 statt 11); schlechter bei Stufen unter 2 m (35 statt 23) und Tiefe über 35 m (46 statt 33). Prüferfehler **F53** gefunden und behoben (Loader: GeometryCollection → P4/P6/P10 sahen den Straßenrand nicht). Zweiter Prüfer: **nicht baureif**, Befunde im Bauzettel (Abschnitt L2). **Nächster Schritt:** Antworten auf die Fragen (35 m bei kleinem Rest, Sprunghöhe), dann die Befunde an der Ursache beheben, neue Probe, Prüfer, Okay, Stadt.
 - **16.11., 21:14 (Auftrag 2026-11-16-2114):** 35 m gilt im Blockrand immer; Sprung der Rückgrenze nach Hamburg (rund 10 m). Neue Regel **SB16 „Ordnung vor Dichte“** als Vorschlag (`stadtbau-regeln.md`, letzter Abschnitt): einfache Formen, an Problemstellen weniger und größere Grundstücke (Eck, Hof, Innenhof). Ursache der markierten Stelle nachgewiesen (Auftrag, Feld `ursache`). Nichts gebaut. **Nächster Schritt: Okay zu SB16, dann neue Probe L2.**
+- **17.11., 12:10 (Auftrag 2026-11-17-1210, „… weiter gehts. was ist mit den brückentexturen los?“; 12:15 Wehr, Wendeplatte):** Probe 3 in der Spieldatei; Ursachen Brücke, Wehr-Ufer, Wendeplatten, Schwimmen nachgewiesen, Vorschläge zum Okay.
 - **17.11., 11:36 (Auftrag 2026-11-17-1136, „Ja zu allem“):** Probe Teich/Ufer Ost glatt und Kreuzung ohne Beule; Code geändert, Spieldatei wartet auf Okay zum Bild.
 - **17.11., 11:15 (Auftrag 2026-11-17-1115, „Vielleicht doch zuerst wasser“):** zweite Wasser-Probe gemessen, nicht brauchbar (Wasser auf Land), zurückgenommen; Prüfung um Gruben erweitert.
 - **17.11., 09:01 (Auftrag 2026-11-17-0901, „WEITER“):** Wasser-Probe gebaut, gemessen, nicht baureif (trockene Gruben, Versatz Gelände/Vieleck), zurückgenommen; `pruef_wasser.py` neu.

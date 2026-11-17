@@ -17443,6 +17443,144 @@
    },
    "pruefer_vorab": "Zweiter Prüfer: baureif mit Befunden – Zahlen bestätigt; Befund 1 unsichtbare Wand/Waten bis 1,8 m (Laufen nach Feldern), 2 Kartenrand als Ufer (behoben), 5 drei Felder ohne Spiegel (behoben), 3/4/6/7 klein.",
    "pruefer_nachher": "Nach Behebung: Zone Land im Vieleck 3,4 m², weitester Punkt 0,57 m; Ladetest ok, Sturzkarte 0. Befund 1 zur Entscheidung."
+  },
+  {
+   "id": "2026-11-17-1210",
+   "zeit": "2026-11-17 12:10",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Probe 1136 in die Spieldatei; Wasser laufen/schwimmen klären; Brücke beantworten",
+   "wortlaut": "Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts. \n\nwas ist mit den brückentexturen los?",
+   "bilder": [
+    "Bildschirmfoto_2026-11-17_um_12.09.49.png (Brücke Kaistraße über den Teichgraben, Feld 531,659)"
+   ],
+   "okay": {
+    "wortlaut": "Laufen im flachen Wasser, ansonsten schwimmen, weiter gehts. \n\nwas ist mit den brückentexturen los?",
+    "zeit": "12:10",
+    "auf": "Probe 1136 (Kreuzung, Teich, Ufer Ost) übernehmen; Laufen im flachen Wasser, sonst schwimmen."
+   },
+   "fuer": "Kartendaten und Spieldatei aus dem Code von 1136 bauen, Ladetest, Sturzkarte, P8/P9; Schwimmen im Motor prüfen (fehlt es: Vorschlag, nicht bauen); Brücke: Stelle, Ursache, Vorschlag.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Spieldatei mit Probe 1136",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Rand aus dem Vieleck' tools/karte3/welt3.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Laufen im flachen Wasser / Schwimmen: Stand im Motor, Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'function frei' tools/welt_motor.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Brücke: Ursache, Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"koerper(br\\['n'\\], 'bruecke'\" tools/karte3/gen.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Doku, Hochladen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 36'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Frage Abrunden am Wehr beantworten; Wendeplatte: Ursache, Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'WENDE_R' tools/karte3/netz.py",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Wasser-Vieleck stand-l2.json (3 Teile, 68,5 ha), Spiegel je Feld (0 m und 2,5 m), Wassermaske im Bild boden.gruen (Blau), Gelände aus den Feldern; lage.json: Kai Stadthafen z 2045, Hafen West 1760.",
+    "f2": "Annahme „Gelände linear zum Vieleck wird bilinear genau wiedergegeben“ – an geraden Ufern bestätigt (Land im Vieleck 291→3 m²).",
+    "f3": "Ursache des welligen Rands: Gauß-Maske aus Feldern (welt3.py); tiefere Ursache: Lageplan-Ufer nicht auf dem 3-m-Raster des Generators.",
+    "f4": "pruef_wasser.py vor dem Bau, Ausgangswert 1 835 / 409 m², Gegenprobe schlägt an.",
+    "f5": "Bilder von oben vorher/nachher art/karte3/wasser/vorher-nachher.png; aus Sicht der Figur nicht gemacht (Gruben fand der Prüfer per Messung).",
+    "f6": "Code geändert, Spieldatei und Kartendaten erst nach Okay zum Bild."
+   },
+   "nachtrag_1215": "Projektinhaber 12:15: „kannst du die ränder des gewässers am staudamm nicht einfach abrunden? Gibt das probleme? Ein wendeplatte auf deinen pngs vorhin war auch komisch geformt“",
+   "ursachen": {
+    "wasser_laufen": "welt_motor.html Z. 266 frei(): Wasserfelder (Feldart 4) sind gesperrt; Schwimmen gibt es nicht. Erfahrung altes Spiel (erfahrungen.md Z. 29): „Schwimmen: 45 s gefahrlos“.",
+    "bruecke": "gen.py Z. 228–235: Platte ±25 m um die Brückenmitte = 50 m, der Graben ist 30 m breit (x 1595–1625) → 10 m je Seite liegt die Platte auf der Straße; Platte eben auf 2,54 m, die Straße fällt quer von 2,66 auf 2,50 m → nördlich deckt die Straße die Platte, südlich die Platte den Gehweg (Flickenteppich); Platte ist ein grauer Körper (Dach „fahrbahn“) ohne Gehweg; zwei Körper je Hälfte, welt_motor.html Z. 223 gibt jedem Körper eine eigene Helligkeit (ton aus nr) → zwei Grautöne.",
+    "wehr": "geo_karte.ufer_glatt: Zone ohne 9 m um den Teichgraben – das schließt das Teichufer direkt neben dem Wehr aus, dort bleibt der Rand aus den Feldern (wellig).",
+    "wendeplatte": "netz.py Z. 680–700: Wendekreis bis R − w/2 zur Seite und zurück versetzt, damit er nicht ins Wasser ragt; die Straße läuft bis zu ihrem alten Ende weiter → Ausbuchtung. Betrifft 3 Wendekreise in Hafen West (Ladestraßen am Westbecken, Fischhafen West und Ost: 8,2–8,8 m seitlich, 7 m zurück)."
+   },
+   "vorschlaege": {
+    "wasser": "Bauzettel: flaches Wasser begehbar (Grund bis 0,5 m unter dem Spiegel), tieferes Wasser schwimmen (Ideen-Durchgang Schwimmen vorher).",
+    "bruecke": "Platte nur über dem Graben (+1 m Auflager), Oberfläche Fahrbahn + Gehwegstreifen wie die Straße, eine Helligkeit, Höhe an die Straße angeglichen.",
+    "wehr": "Ausnahme nur noch der Graben selbst (seine Mauern), Teichufer bis ans Wehr glatt; Ecken runden ginge über das Teich-Vieleck im Lageplan (ganze Kette neu).",
+    "wendeplatte": "Straße endet, wo sie in den versetzten Kreis mündet (netz.py), Kette neu; gehört zum offenen Bauzettel Kai/Ecken."
+   }
   }
  ]
 }
