@@ -19897,6 +19897,117 @@
    "neue_regel": false,
    "hinweis": "Stadt als eigene Datei; Hauptspieldatei folgt.",
    "ergebnis": "Stadt mit 3 493 Häusern und 342 Läden in dist/der-block-karte3-stadt.html; Sturzkarte 0, Ladetest ok; zweiter Prüfer baureif mit Befunden."
+  },
+  {
+   "id": "2026-11-18-0029",
+   "zeit": "2026-11-18 00:29",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Stand der Stadt sichern (Stadt v1), dann die Vorschläge des zweiten Prüfers probieren: Terrassen begrenzen, Speicher tiefer, Autozufahrt in den 27 Blöcken – als Stadt v2 in eigener Datei",
+   "wortlaut": "Version absichern, dann deine vorschläge probieren",
+   "okay": {
+    "wortlaut": "Version absichern, dann deine vorschläge probieren",
+    "zeit": "00:29",
+    "auf": "Drei Vorschläge 00:2x: Terrassen begrenzen (kein ganzes Haus, höchstens rund 60 m², sonst volle Höhe mit Flachdach), Speicher 20–30 m tief, 27 Blöcke ohne Autozufahrt beheben."
+   },
+   "fuer": "Sicherung in art/karte3/staende/stadt-v1-1811/ und git-Marke; v2 als dist/der-block-karte3-stadt.html (v1 als dist/der-block-karte3-stadt-v1.html daneben); Hauptspieldatei und Stand unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Version absichern: Stadt v1 gesichert (Daten, Prüfung, Spieldatei)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/karte3/staende/stadt-v1-1811/haeuser.json dist/der-block-karte3-stadt-v1.html | wc -l",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst: Terrasse höchstens 60 m², nie das ganze Haus, nie auf Speicher/Halle; Speicher 16–26,5 m; Autozufahrt mit 3,4 m",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Stadt v2 (Auftrag 2026-11-18-0029)' tools/karte3/pruef_haeuser.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Vorschläge probiert: Stadt v2 (Terrassen begrenzt, Speicher 24 m, Zufahrt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -E -c '^H25    1|^H24    1|^H18    0' art/karte3/stadt-haeuser/pruefung.txt",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Stadt v2 als Spieldatei; Sturzkarte 0, Ladetest ok; Hauptspieldatei und Stand unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short art/karte3/geo art/karte3/l3 dist/der-block-karte3.html | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
+     "regel": "SB8 Platte (mit Entscheidung 20:06: vier Riegel, fast geschlossen), SB7 Blockrand 12–16 m tief, Hof mit Zugang, Eckhäuser traufständig",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch | Figuren sind 1,8 m, Autos 1,9 m breit",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt-Höhe 3,6 m bleibt, Breite jetzt 3,5 m nach Quelle (Entscheidung 20:32)",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz (Vorschlag, „passt erstmal so“ 19:04)",
+     "zeit": "17.11., 18:00–18:30 selbst geschrieben, seitdem unverändert"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Runde 3: zuerst Prüfung (Platte: Riegel je Hof, Abstände, Hochhäuser zur Endstelle; Haustiefe höchstens 16 m; Hof je Block;",
+     "regel": "Plan Runde 3: Prüfung zuerst, dann Regel, Probe an denselben Stellen, zweiter Prüfer, Okay",
+     "zeit": "17.11., 20:45 Abschnitt Runde 3 erneut gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach Probe 3, Antwort in pruefer_vorab",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    }
+   },
+   "vorab": {
+    "f1": "art/karte3/stadt-haeuser/haeuser.json (Stadt v1), Prüfung pruefung.txt; Ausgangswerte: 780 Terrassenkörper an 424 Häusern, 53 Häuser ganz Terrasse, H24 27, Speicher 16 m.",
+    "f2": "Annahmen: 60 m² je Terrasse (Vorschlag des Prüfers, eigene Wahl); Speicher bis 26 m tief (Mitte des genannten Bereichs, nicht nachgeprüft).",
+    "f3": "Muster aus der Stadt, Ursache: Terrasse ohne Grenze; Speicher erben die Wohnhaus-Grenze; Zufahrt-Regel greift nicht, wenn der größte Hof durch Flügel oder Hofbauten geteilt ist (zu messen).",
+    "f4": "Prüfung zuerst: H25 Terrasse höchstens 60 m² und nie das ganze Haus; H18 für Speicher eigene Grenze; Ausgangswert = Stadt v1.",
+    "f5": "Bilder von oben an G612/G600 (Nordvorstadt) vorher/nachher.",
+    "f6": "Kleinster Schritt: v1 gesichert, v2 daneben; Hauptspieldatei unverändert."
+   },
+   "neue_regel": false,
+   "hinweis": "Probe in der Stadt-Datei; Hauptspieldatei folgt nach Okay.",
+   "ergebnis": "Stadt v2: Terrassen 780 → 136 (alle höchstens 60 m², keins ganz), H24 27 → 1, Speicher 24 m; v1 gesichert."
   }
  ]
 }

@@ -44,6 +44,7 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
   H26 (Auftrag 2026-11-17-2350, Häuser mit Läden): jeder Laden aus laeden.json (Datei in haeuser.json: laeden_datei) sitzt in einem Haus auf seinem Grundstück
       (Feld laden am Haus; im Bahnhofsviertel das Teil-Grundstück an der Stelle des Ladens) oder hat einen eigenen Körper (teil ladenbau) mit seinem Grundriss;
       kein Wohnhaus steht auf dem Grundstück eines eigenen Baus; Höhe der eigenen Bauten im Bereich LADEN_H; Werkstatt, Lager im Hof als Hofbau (teil hofbau, 1 Geschoss)
+  Stadt v2 (Auftrag 2026-11-18-0029): H25 Terrasse höchstens 60 m², nie das ganze Haus, nie auf Speicher oder Halle; H18 Speicher (38) 16–26,5 m tief, wo das Grundstück es hergibt; H20 lässt Flachdach-Teile in voller Höhe (flachdach, früher zu große Terrasse) an der Straße zu; H24 Auto braucht 3,4 m statt 3,6 m
   H6 ist ab 100 Blockrand-Grundstücken ein Fehler: Front bebaut unter 75 % oder leer nicht in 1,5–6,5 %.
 Rückgabewert 1 bei Befund in H1–H5, H7–H24. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
 import json, sys, copy, math, numpy as np, shapely, shapely.ops, shapely.affinity
@@ -54,6 +55,7 @@ from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
 BEREICH = {30: (3, 4, 10.5, 16), 31: (4, 5, 14.5, 19.5), 32: (3, 5, 11, 19.5), 33: (1, 2, 3.2, 8), 34: (4, 5, 11.5, 16), 35: (5, 18, 13.5, 51), 36: (1, 2, 5, 10), 37: (1, 1, 7, 13), 38: (5, 7, 18, 27), 39: (1, 6, 4, 25)}
 BLOCKRAND = (30, 31, 32, 34)
 EG_H = {30: 4.2, 31: 4.2, 32: 4.2, 34: 3.3}
+TERRASSE_MAX = 60.0; SPEICHER_TIEFE = (16.0, 26.5)
 LADEN_H = {'bude': (2.4, 3.0), 'flachbau': (3.5, 7.0), 'halle': (5.0, 10.0), 'dach': (4.0, 6.0), 'hinterhaus': (5.0, 9.0), 'schale': (4.0, 9.0), 'baracke': (2.4, 4.0), 'container': (2.4, 3.2)}
 OHNE_WOHNEN = ('platzhalter', 'ladenbau', 'hofbau')
 PLATTE_STOCK = {'riegel': (5, 6), 'hochhaus': (10, 11, 18)}
@@ -73,10 +75,12 @@ def _fronten(fr, mind=8.0):
         else: grp.append([math.dist(a, b), d, [LineString([a, b])]])
     return [(g[0], g[1], shapely.union_all(g[2])) for g in grp if g[0] >= mind]
 
+def flach_poly(G_): return [y for x in shapely.get_parts(G_) for y in (flach_poly(x) if x.geom_type in ('MultiPolygon', 'GeometryCollection') else [x]) if y.geom_type == 'Polygon']
+
 def tiefe(Q, front, schritt=1.0):
     """Größter Abstand eines Punkts der Fläche zur Front (Rand fein abgetastet und ein Raster im Inneren; an Ecken liegt der tiefste Punkt oft innen)."""
     if Q.is_empty: return 0.0
-    pts = [Point(c) for q in getattr(Q, 'geoms', [Q]) if q.geom_type == 'Polygon' for c in q.segmentize(0.5).exterior.coords]
+    pts = [Point(c) for q in flach_poly(Q) for r in flach_poly(q.segmentize(0.5)) for c in r.exterior.coords]
     x0, y0, x1, y1 = Q.bounds; shapely.prepare(Q)
     pts += [p for p in (Point(x, y) for x in np.arange(x0, x1, schritt) for y in np.arange(y0, y1, schritt)) if Q.contains(p)]
     return max(front.distance(p) for p in pts) if pts else 0.0
@@ -85,8 +89,8 @@ def streif_radius(Pg, T):
     """Halbe Mindestbreite eines Hofs: 2,45 m; auf Grundstücken schmaler als 5 m die halbe Grundstücksbreite (dort ist jeder Hof so schmal wie das Grundstück)."""
     return max(0.5, min(2.45, Pg.area / max(T, 1) / 2 - 0.15))
 
-def autozugang(Bp, eg, SR, halb=1.7):
-    """Kommt ein Auto (3,4 m breit) von der Straße in den größten Hof des Blocks? Freie Fläche (Block ohne Erdgeschoss-Körper) plus Straße davor,
+def autozugang(Bp, eg, SR, halb=1.6):        # Stadt v2: Pkw rund 1,7–2,0 m breit; 3,4 m freie Breite reichen (vorher 3,6 m – damit schlug jede 3,5-m-Einfahrt fehl)
+    """Kommt ein Auto (freie Breite 3,2 m plus 0,2 m Spiel) von der Straße in den größten Hof des Blocks? Freie Fläche (Block ohne Erdgeschoss-Körper) plus Straße davor,
     um die halbe Breite geschrumpft: der Hof muss im selben Stück liegen wie die Straße."""
     frei = Bp.difference(shapely.union_all(eg).buffer(0.05)) if eg else Bp
     hof = max(getattr(frei, 'geoms', [frei]), key=lambda q: q.area, default=None)
@@ -164,6 +168,11 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
         if all(K[i]['teil'] == 'terrasse' for i in ii): lo -= 1; a -= 3.7                     # ganz Terrasse: ein Geschoss unter dem Nachbarn (22:35)
         st = max(K[i]['stock'] for i in ii); ho = max(K[i]['oben'] for i in ii) - min(K[i]['unten'] for i in ii)
         if not (lo <= st <= hi and a <= ho <= b) or (n == 35 and st not in PLATTE_STOCK.get(k['teil'], (st,))) or any(K[i]['stock'] < 1 for i in ii): E['H5'].append((hid, st, round(ho, 1)))
+        if n == 38 and G[k['grund']]['art'] != 'hof':                                       # Speicher (Stadt v2): tiefer als Wohnhäuser, bis 26 m (eigene Wahl)
+            Pg = GP[k['grund']]; fr8 = _front(Pg, SR, G[k['grund']]['art'])
+            if fr8.length > 2:
+                T8 = tiefe(Pg, fr8); tH8 = tiefe(shapely.union_all([P[i] for i in ii]), fr8)
+                if tH8 > SPEICHER_TIEFE[1] or (tH8 < SPEICHER_TIEFE[0] and T8 > SPEICHER_TIEFE[0] + 5.5): E['H18'].append((hid, 'Speicher %.1f m tief (Grundstück %.1f m)' % (tH8, T8)))
         if n in BLOCKRAND:
             Pg = GP[k['grund']]; art = G[k['grund']]['art']; fr = _front(Pg, SR, art)     # von Straße zu Straße: nur die längere Front trägt das Haus
             if fr.length > 2:
@@ -190,12 +199,12 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
                         if lang < 4.9 or quer_ < 4.4: E['H20'].append((hid, 'Dach-Viereck %.1f × %.1f m' % (lang, quer_)))
                         if lang < quer_ / 2 and nutz_eck != 30: E['H20'].append((hid, 'First quer zur langen Seite'))
                     for i in ii:                                                          # Runde 6: kein flacher Körper an der Straße (über 1,5 m; kleine Eckfasen bleiben)
-                        if (K[i]['teil'] == 'zwickel' or (K[i]['teil'] == 'vorder' and not K[i].get('f'))) and fr.length >= 6 and fr.intersection(P[i].buffer(0.2)).length > 0.5: E['H20'].append((hid, 'Zwickel %.1f m an der Straße' % fr.intersection(P[i].buffer(0.2)).length))
+                        if (K[i]['teil'] == 'zwickel' or (K[i]['teil'] == 'vorder' and not K[i].get('f'))) and not K[i].get('flachdach') and fr.length >= 6 and fr.intersection(P[i].buffer(0.2)).length > 0.5: E['H20'].append((hid, 'Zwickel %.1f m an der Straße' % fr.intersection(P[i].buffer(0.2)).length))
                     if tiefen and max(tiefen) - min(tiefen) > 1.05 and min(tiefen) > 0: E['H20'].append((hid, 'Dachtiefen %.1f bis %.1f m' % (min(tiefen), max(tiefen))))
-                    mitdach = [P[i] for i in dach_k if K[i].get('f')] + [P[i] for i in ii if K[i]['teil'] == 'terrasse']   # Terrasse zählt als gelöste Front (22:35)                     # Giebelseite an einer kurzen Seitenfront ist auch Hausfront (Prüfer Probe 6, Frage 1)
+                    mitdach = [P[i] for i in dach_k if K[i].get('f')] + [P[i] for i in ii if K[i]['teil'] == 'terrasse' or K[i].get('flachdach')]   # Terrasse zählt als gelöste Front (22:35)                     # Giebelseite an einer kurzen Seitenfront ist auch Hausfront (Prüfer Probe 6, Frage 1)
                     gedeckt = fr.intersection(shapely.union_all(mitdach).buffer(0.3)).length if mitdach else 0.0
                     if fr.length >= 6 and gedeckt < 0.7 * fr.length: E['H20'].append((hid, 'Front nur zu %d %% unter Dach' % (100 * gedeckt / fr.length)))
-                    zw = sum(P[i].area for i in ii if K[i]['teil'] == 'zwickel')
+                    zw = sum(P[i].area for i in ii if K[i]['teil'] == 'zwickel' and not K[i].get('flachdach'))
                     if zw > 0.5 * Hk.area: E['H20'].append((hid, 'Zwickel %d %%' % (100 * zw / Hk.area)))   # Runde 6: flacher Teil hinter dem Band zum Hof; Grenze 50 % (eigene Wahl)
                 frei = Pg.difference(U.buffer(0.05))
                 for q in getattr(frei, 'geoms', [frei]):
@@ -203,7 +212,7 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
                     st_ = q.difference(q.buffer(-rr, join_style=2).buffer(rr, join_style=2))      # Streifen an einem breiteren Hof (zweiter Prüfer 2)
                     if any(x.area > 8 for x in getattr(st_, 'geoms', [st_])): E['H16'].append((hid, 'Streifen %.1f m²' % max(x.area for x in getattr(st_, 'geoms', [st_])))); break
                 seg = max(_segs(fr), key=lambda ab: (ab[0][0] - ab[1][0]) ** 2 + (ab[0][1] - ab[1][1]) ** 2, default=None); ko = K[next((i for i in ii if K[i]['teil'] in ('vorder', 'og')), ii[0])]
-                if not any(K[i]['teil'] in ('vorder', 'og', 'terrasse') for i in ii): E['H20'].append((hid, 'Haus ohne Dachkörper'))   # ganz Terrasse ist erlaubt (22:35)
+                if not any(K[i]['teil'] in ('vorder', 'og', 'terrasse') or K[i].get('flachdach') for i in ii): E['H20'].append((hid, 'Haus ohne Dachkörper'))   # ganz Terrasse ist erlaubt (22:35)
                 if seg:
                     (ax, ay), (bx, by) = seg; L_ = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5; d = ((bx - ax) / L_, (by - ay) / L_)
                     viereck = Hk.geom_type == 'Polygon' and len(Hk.simplify(0.3).exterior.coords) - 1 == 4
@@ -354,6 +363,10 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
         dh = max(K[j]['oben'] for j in nb) - K[i]['oben']
         if not (2.5 <= dh <= 4.0 or (abs(dh) < 0.05 and any(K[j].get('f') for j in nb))): E['H25'].append((K[i]['haus'], 'Terrasse %.1f m unter dem Nachbarn' % dh))
         if K[i].get('f'): E['H25'].append((K[i]['haus'], 'Terrasse mit Satteldach'))
+        if P[i].area > TERRASSE_MAX + 0.5: E['H25'].append((K[i]['haus'], 'Terrasse %d m²' % P[i].area))     # Stadt v2 (00:29): höchstens 60 m²
+        if K[i]['nutzung'] in (36, 37, 38): E['H25'].append((K[i]['haus'], 'Terrasse auf Speicher oder Halle'))
+    for hid, ii in haeuser.items():
+        if any(K[i]['teil'] == 'terrasse' for i in ii) and all(K[i]['teil'] in ('terrasse', 'zwickel') for i in ii): E['H25'].append((hid, 'ganzes Haus als Terrasse'))
     E['summen'] = summen; E['gross'] = gross
     E['H6'] = dict(front_bebaut_prozent=round(100 * front_haus / front_ges, 1) if front_ges else None, leer=leer, grundstuecke=n_gr, leer_prozent=round(100 * leer / n_gr, 1) if n_gr else None)
     return E

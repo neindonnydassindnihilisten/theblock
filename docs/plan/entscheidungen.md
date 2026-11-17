@@ -1720,3 +1720,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 18.11.2026, 00:22 – Häuser in der ganzen Stadt (Auftrag 2026-11-17-2350)
 - Stadt gebaut als eigene Datei `dist/der-block-karte3-stadt.html` (3 493 Häuser, 342 Läden und Betriebe); zweiter Prüfer: baureif mit Befunden. Hauptspieldatei erst nach drei Antworten (Terrassen begrenzen, Speichertiefe, 27 Blöcke ohne Autozufahrt).
+
+## 18.11.2026, 00:29 – Version gesichert, Vorschläge probiert (Auftrag 2026-11-18-0029)
+- „Version absichern, dann deine vorschläge probieren“ – Stadt v1 gesichert; Stadt v2: Terrasse höchstens 60 m² am Nachbarhaus, sonst volle Höhe mit Flachdach; Speicher 24 m tief; Zufahrt-Prüfung berichtigt (3,4 m). Hauptspieldatei noch unverändert.

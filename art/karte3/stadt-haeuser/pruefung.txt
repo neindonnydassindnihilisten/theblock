@@ -1,11 +1,11 @@
-Häuser 3493, Körper 5604, Blöcke 298
+Häuser 3493, Körper 5648, Blöcke 298
 H1     0 
 H2     2 [('G1944', 'G1945'), ('G2017', 'G2018')]
 H3     0 
 H4     0 
 H5     0 
 H7     3 [('G289', 21.2, 31.1), ('G900071', 32.9, 58.3), ('G900100', 19.5, 27.1)]
-H8     2 [(93, 'G1123'), (77, 'G900108')]
+H8     0 
 H9     0 
 H10    0 
 H11    0 
@@ -13,26 +13,26 @@ H12    1 [(125, 241)]
 H13    0 
 H14    1 [('G2444', 'Eckhaus ohne Dach längs der Straße')]
 H15    0 
-H16   15 [('G460', 'Streifen 27.4 m²'), ('G491', 5.4), ('G556', 5.6), ('G656', 'Streifen 9.9 m²'), ('G1032', 'Streifen 17.2 m²'), ('G1078', 'Streifen 42.0 m²')]
+H16   14 [('G460', 'Streifen 27.4 m²'), ('G556', 5.6), ('G656', 'Streifen 9.9 m²'), ('G1032', 'Streifen 17.2 m²'), ('G1078', 'Streifen 42.0 m²'), ('G1251', 5.4)]
 H17    8 [(245, '144 Parkplätze für 617 Wohnungen'), (246, '146 Parkplätze für 806 Wohnungen'), (247, 'L2813_3', 'Tür 71 m von der nächsten Tasche'), (157, 'L1760_3', 'Tür 87 m von der nächsten Tasche'), (157, 'L1760_8', 'Tür 71 m von der nächsten Tasche'), (157, '64 Parkplätze für 447 Wohnungen')]
 H18    0 
 H19    1 [92]
-H20   71 [('G45', 'Dachtiefen 10.0 bis 12.0 m'), ('G50', 'Dachtiefen 6.2 bis 8.3 m'), ('G176', 'Dachstück 35.3 m lang'), ('G289', 'Front nur zu 68 % unter Dach'), ('G290', 'Dachtiefen 8.0 bis 9.9 m'), ('G475', 'Dachtiefen 11.9 bis 13.0 m')]
-H21   28 [(9, 'G101', 'nicht an der Hausseite'), (20, 'G342', 'nicht an der Hausseite'), (22, 'G378', 'nicht an der Hausseite'), (24, 'G412', 'nicht an der Hausseite'), (41, 'G556', 'nicht an der Hausseite'), (53, 'G690', 'nicht an der Hausseite')]
+H20   72 [('G45', 'Dachtiefen 10.0 bis 12.0 m'), ('G50', 'Dachtiefen 6.2 bis 8.3 m'), ('G176', 'Dachstück 35.3 m lang'), ('G289', 'Front nur zu 68 % unter Dach'), ('G290', 'Dachtiefen 8.0 bis 9.9 m'), ('G475', 'Dachtiefen 11.9 bis 13.0 m')]
+H21   21 [(9, 'G101', 'nicht an der Hausseite'), (20, 'G342', 'nicht an der Hausseite'), (22, 'G378', 'nicht an der Hausseite'), (24, 'G412', 'nicht an der Hausseite'), (41, 'G556', 'nicht an der Hausseite'), (53, 'G690', 'nicht an der Hausseite')]
 H22    0 
 H23    0 
-H24   27 [63, 64, 77, 86, 93, 98]
-H25    0 
+H24    1 [125]
+H25    1 [('G494', 'Terrasse ohne Nachbarhaus')]
 H26    0 
 H6   {'front_bebaut_prozent': 98.0, 'leer': 95, 'grundstuecke': 3269, 'leer_prozent': 2.9}
 gross 1 Eckhäuser in einem Körper über 450 m² (nur gemeldet): [('G948', 697)]
-     Altstadt         {'wohnungen': 6796, 'bewohner': 13164, 'arbeitsplaetze': 272, 'stellplaetze': 0}
-     Bahnhofsviertel  {'wohnungen': 4722, 'bewohner': 8965, 'arbeitsplaetze': 146, 'stellplaetze': 0}
+     Altstadt         {'wohnungen': 6849, 'bewohner': 13260, 'arbeitsplaetze': 272, 'stellplaetze': 0}
+     Bahnhofsviertel  {'wohnungen': 4797, 'bewohner': 9110, 'arbeitsplaetze': 146, 'stellplaetze': 0}
      Gewerbe am Güterbahnhof {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 506, 'stellplaetze': 0}
      Hafen West       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 1032, 'stellplaetze': 0}
-     Hafenvorstadt mit der Meile {'wohnungen': 2914, 'bewohner': 5520, 'arbeitsplaetze': 215, 'stellplaetze': 0}
-     Nordvorstadt     {'wohnungen': 16112, 'bewohner': 30613, 'arbeitsplaetze': 586, 'stellplaetze': 110}
-     Ostvorstadt      {'wohnungen': 7489, 'bewohner': 14226, 'arbeitsplaetze': 330, 'stellplaetze': 0}
+     Hafenvorstadt mit der Meile {'wohnungen': 2989, 'bewohner': 5663, 'arbeitsplaetze': 215, 'stellplaetze': 0}
+     Nordvorstadt     {'wohnungen': 16596, 'bewohner': 31530, 'arbeitsplaetze': 586, 'stellplaetze': 110}
+     Ostvorstadt      {'wohnungen': 7584, 'bewohner': 14406, 'arbeitsplaetze': 330, 'stellplaetze': 0}
      Platte Ost       {'wohnungen': 2888, 'bewohner': 5491, 'arbeitsplaetze': 5, 'stellplaetze': 0}
      Platte West      {'wohnungen': 1846, 'bewohner': 3509, 'arbeitsplaetze': 4, 'stellplaetze': 0}
-     Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 141, 'stellplaetze': 0}
+     Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}

@@ -50,7 +50,7 @@ from shapely import affinity
 
 EG = {30: 4.2, 31: 4.2, 32: 4.2, 33: 3.3, 34: 3.3, 35: 2.8, 38: 4.5}; OG = {30: 3.6, 31: 3.6, 32: 3.6, 33: 2.9, 34: 2.9, 35: 2.8, 38: 3.5}   # 38 Speicher: eigene Wahl (Speicher 5–7 Geschosse, 18–27 m)
 STOCK = {30: (3, 4), 31: (4, 5), 32: (3, 5), 33: (1, 2), 34: (4, 5), 35: (5, 6), 38: (5, 7)}
-TIEFE = {30: 13.0, 31: 13.0, 32: 12.0, 34: 12.0, 38: 16.0}
+TIEFE = {30: 13.0, 31: 13.0, 32: 12.0, 34: 12.0, 38: 24.0}      # Speicher 24 m (Stadt v2, eigene Wahl im Bereich 20–30 m)
 BLOCKRAND = (30, 31, 32, 34); REST_MIN = 5.0; GIEBEL_MAX = 11.5
 ART = {30: 'kern', 31: 'altbau', 32: 'mitte', 33: 'einfach', 34: 'einfach', 35: 'platte', 36: 'halle', 37: 'halle', 38: 'hinterhaus', 39: 'kesselhaus'}
 BAUSATZ = {30: 'Giebelhaus', 31: 'Gründerzeit', 32: 'Gründerzeit einfach', 33: 'Siedlungshaus', 34: 'Nachkriegsbau', 35: 'Platte', 36: 'Halle', 37: 'Halle', 38: 'Speicher/Hafen', 39: 'Einzelstück'}
@@ -211,7 +211,7 @@ def baue(D, Z, L, stellen=None, M=3.0, LD=None):
                 t_ = Q.exterior.interpolate(Q.exterior.project(Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))); z = hoehe(t_.x, t_.y)
                 koerper(haus, g, 'vorder', Q, z, z + hoehe_haus(n, st), st, tuer=[round(t_.x, 2), round(t_.y, 2)], **satteldach(Q, laengs=d, neigung=45)); continue
             if not eck and wuerfel(g['id'], 'luecke') < 0.04 and not LADEN_AUF.get(g['id']): continue   # Baulücke (A23: 2–6 %), nie auf einem Ladengrundstück
-            voll = T <= (12.95 if g['block'] in hofnot and not eck else T_MAX)     # ganz bebaut nur bis 16 m (20:06); im Block ohne Hof bis 13 m
+            voll = T <= (12.95 if g['block'] in hofnot and not eck else T_MAX if n != 38 else 26.0)     # ganz bebaut nur bis 16 m (20:06; Speicher bis 26 m); im Block ohne Hof bis 13 m
             t = TIEFE[n] if voll else max(8.0, min(TIEFE[n], T - REST_MIN - 0.5))  # sonst Resthof mindestens 5 m (Okay 19:41), 0,5 m Reserve für schräge Rückgrenzen
             V = P if voll else front.buffer(t).intersection(P)
             V = max(teile(V), key=lambda q: q.area) if teile(V) else None
@@ -356,6 +356,7 @@ def terrassen(K):
     grenzt = lambda i, j: PH._lg(PP[i].buffer(0.2).intersection(PP[j].boundary)) >= 1.5
     for i, k in enumerate(K):
         if k['teil'] != 'terrasse': continue
+        k['oben_voll'] = k['oben']; k['stock_voll'] = k['stock']
         nb = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse', 'eg', 'platzhalter', 'zwickel') and grenzt(i, j)]
         if not nb: offen_.append(i); continue
         j = max(nb, key=lambda j: K[j]['oben']); og = OG.get(k['nutzung'], 3.6)
@@ -373,7 +374,9 @@ def terrassen(K):
         d_ = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j].get('f') and grenzt(i, j)]
         if d_: j = max(d_, key=lambda j: K[j]['oben']); K[i].update(oben=K[j]['oben'], stock=K[j]['stock'], terrasse_fuer=K[j]['haus'], dach='flach')
         else: K[i].update(terrasse_fuer=K[i]['haus'], dach='flach')       # kein Nachbar: Dachterrasse des eigenen Hauses (Zugang über das eigene Treppenhaus)
-    for i, k in enumerate(K):                                             # flacher Rest an der Straße, der nur an Terrassen grenzt: gehört zur Terrasse
+    terrassen_begrenzen(K)
+    return
+    for i, k in enumerate(K):                                             # (alt, bis Stadt v1) flacher Rest an der Straße, der nur an Terrassen grenzt: gehört zur Terrasse
         if k['teil'] == 'zwickel' and k.get('eck'):
             t_ = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] == 'terrasse' and K[j]['haus'] == k['haus'] and grenzt(i, j)]
             andere = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse',) and grenzt(i, j)]
@@ -415,6 +418,41 @@ def ladenbauten(LL, hoehe, BL, G0, meide=None):
         if l['lage'] == 'eigener_bau' and Q.area > 2500 and l['art'] != 'baumarkt': Q = affinity.scale(Q, (2500 / Q.area) ** .5, (2500 / Q.area) ** .5)   # Halle nicht größer als 2 500 m² (eigene Wahl)
         K.append(k_(Q, ba, h, art))
     return K
+
+TERRASSE_MAX = 60.0
+
+def terrassen_begrenzen(K):
+    """Stadt v2 (Auftrag 2026-11-18-0029, Vorschlag des zweiten Prüfers): eine Terrasse ist höchstens 60 m² groß und liegt an ihrem Nachbarhaus; der Rest bekommt
+    wieder die volle Höhe mit Flachdach (Teil zwickel). Ein Haus wird nie ganz Terrasse; Speicher und Hallen bekommen keine."""
+    hs = {}
+    for i, k in enumerate(K): hs.setdefault(k['haus'], []).append(i)
+    def voll(k): k.update(teil='zwickel', flachdach=True, oben=k.get('oben_voll', k['oben']), stock=k.get('stock_voll', k['stock'])); [k.pop(x, None) for x in ('terrasse_fuer', 'terrasse_ueber')]
+    for hid, ii in hs.items():
+        if any(K[i]['teil'] == 'terrasse' for i in ii) and (all(K[i]['teil'] in ('terrasse', 'zwickel') for i in ii) or K[ii[0]]['nutzung'] in (36, 37, 38)):
+            for i in ii:
+                if K[i]['teil'] == 'terrasse': voll(K[i])
+    for k in K:                                                           # nur für die Wohnungen am Nebenhaus (22:35): eigene oder angehängte Terrassen werden Flachdach
+        if k['teil'] == 'terrasse' and (k.get('terrasse_fuer') in (None, k['haus']) or k.get('terrasse_ueber')): voll(k)
+    PP = {i: Polygon(k['p']) for i, k in enumerate(K)}; neu = []
+    for i, k in enumerate(list(K)):
+        if k['teil'] != 'terrasse' or PP[i].area <= TERRASSE_MAX: continue
+        nb = [j for j, x in enumerate(K) if x['haus'] == k.get('terrasse_fuer') and j != i and PP[j].distance(PP[i]) < 0.3]
+        if not nb: voll(k); continue
+        an = shapely.union_all([PP[j].boundary for j in nb]).intersection(PP[i].buffer(0.3))
+        if an.is_empty: voll(k); continue
+        lo, hi = 0.5, 30.0
+        for _ in range(25):                                                   # Streifen am Nachbarhaus, bis er 60 m² hat
+            m_ = (lo + hi) / 2; T_ = PP[i].intersection(an.buffer(m_, cap_style=2))
+            if T_.area > TERRASSE_MAX: hi = m_
+            else: lo = m_
+        T_ = PP[i].intersection(an.buffer(lo, cap_style=2)); T_ = max(teile(T_), key=lambda q: q.area) if teile(T_) else None
+        if T_ is None or T_.area < 8: voll(k); continue
+        rest = PP[i].difference(T_.buffer(0.01))
+        k['p'] = ring(T_.simplify(0.05))
+        for q in teile(rest):
+            if q.area < 1: continue
+            r_ = dict(k, p=ring(q.simplify(0.05))); voll(r_); neu.append(r_)
+    K += neu
 
 def vier_punkte(Q):
     """Viereck mit genau vier Punkten innerhalb von Q (für das Satteldach im Motor): vereinfachen und so weit nach innen rücken, bis es in Q liegt. None, wenn es nicht geht."""
