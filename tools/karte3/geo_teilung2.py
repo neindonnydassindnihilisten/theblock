@@ -35,8 +35,10 @@ ZULAUF = 90.0        # abgeschaltet (Probe 17.11. früh: mit 10° mehr spitze Wi
 TIEFE_MAX = GT.TIEFE_MAX                 # Vorbild: SB5 – 35 m (Hamburg Karolinenviertel 22–35 m)
 DURCH_BIS = 2 * 18.0                     # Vorbild: SB16 22:53 – keine Reihe unter 18 m: unter 36 m Grundstücke von Straße zu Straße
 HOF_AB = 2 * TIEFE_MAX                   # Vorbild: SB16 22:53 – Blöcke tiefer als 70 m bekommen hinter den Reihen ein Hof-Grundstück
-HOF_MIN_BREITE = 12.0                    # eigene Wahl wie GT.HOF_MIN: ein Hof ist mindestens so breit wie ein Haus tief (A23)
+HOF_MIN_BREITE = 30.0                    # Antwort 17.11., 05:36 („los“ auf „Hof-Mindestgröße nach Kohlhöfen, rund 58 × 62 m“): mindestens 30 m breit
+#                                          (eigene Wahl: rund die halbe Seite von Kohlhöfen); vorher 12 m (eigene Wahl aus A23)
 GANG = GT.GANG                           # Vorbild: SB13 – Gänge 6–8 m
+MIN_TIEFE = 12.0                         # Antwort 17.11., 05:36: Grundstück mindestens 12 m tief (A23, Haus 12–16 m)
 RUECK = 2.0                              # Vorbild: SB16 a – keine Stufen unter 2 m
 NETZ = 0.01                              # m – Raster für gemeinsame Knoten
 
@@ -218,7 +220,7 @@ def teile_stueck(Q, u_, ZB, rng):
     # Vorbild: SB5, SB13, SB16 – Zonen aus den geraden Linien, dann Seitengrenzen, dann polygonize
     S, zl = zonenlinien(Q, u_, ZB)
     if not S: return [dict(P=Q, art='eins')]
-    zonen = _poly([Q.boundary] + zl) if zl else [Q]
+    zonen = [z for z in _poly([Q.boundary] + zl) if Q.contains(z.representative_point())] if zl else [Q]
     # Zonen mit zwei gegenüberliegenden Fronten, die weiter als 36 m auseinander liegen (z. B. der Mittelstreifen zwischen zwei Rückgrenzen, der an
     # beiden Querstraßen endet), bekommen ihre eigene Mittellinie (Blockrand rundum, N4; Probe 17.11. früh: Streifen von 63 × 17 m am Rathaus)
     cosG = math.cos(math.radians(45))
@@ -285,7 +287,9 @@ def teile_stueck(Q, u_, ZB, rng):
     inner = Q.boundary.buffer(.05)
     kn = [k for k in knoten if not inner.contains(Point(k))]
     cuts = zusammenruecken(cuts, kn)
-    teile = _poly([Q.boundary] + [z['P'].boundary for z in Z] + cuts)
+    # nur Flächen im Block: die 5 cm über den Rand verlängerten Linien schließen an einspringenden Ecken winzige Dreiecke außerhalb ein
+    # (zweiter Prüfer Probe 1 und 2: Grundstücke unter 1 m² mit 0°-Ecken; Programmfehler, keine neue Regel)
+    teile = [P for P in _poly([Q.boundary] + [z['P'].boundary for z in Z] + cuts) if Q.contains(P.representative_point())]
     U = []
     for P in teile:
         z = next((z for z in Z if z['P'].contains(P.representative_point())), None)
@@ -308,6 +312,10 @@ def teile_stueck(Q, u_, ZB, rng):
             grenze = (2 if len(fr) >= 2 else 1) * u_['max'] + .5
             i = max(fr, key=fr.get)
             if fr[i] <= grenze: neu.append(g); continue
+            # Mindesttiefe 12 m (Antwort 05:36 „los“ auf „Mindesttiefe eines Altstadt-Grundstücks 12 m, A23 Haus 12–16 m“): nicht nachteilen, wenn
+            # die neuen Grundstücke an S[i] weniger tief wären – das Eckgrundstück behält dann seine lange Front (P5 zählt es)
+            tief_i, _ = GT.strahl(g['P'], np.array(S[i]['linie'].interpolate(.5, normalized=True).coords[0]), S[i]['n'])
+            if tief_i < MIN_TIEFE: neu.append(g); continue
             c_ = schnitte(g['P'], S[i], u_, rng)
             if not c_: neu.append(g); continue
             for P in _poly([g['P'].boundary] + c_):
@@ -344,6 +352,33 @@ def teile_stueck(Q, u_, ZB, rng):
         if g['art'] == 'gang': g['art'] = 'reihe'
     return U
 
+def einfach(Q, u_, ZB):
+    # Vorbild: SB16 b („bei zu kleinen oder schiefen Blöcken wenige breite Grundstücke … oder ein Grundstück“) mit der Antwort 17.11., 05:36 („los“ auf
+    # „Neubau nur für regelmäßige Blöcke“): einfach = regelmäßig (Maß der dritten Probe), mit Gegenseite, Fronten höchstens 25° zueinander (PARALLEL),
+    # keine Seite ab 20 m stärker gebogen als Sehne/Länge 0,97 (eigene Wahl)
+    if not GT.regelmaessig(Q, u_, ZB): return False
+    Ss = [e for e in GT.seiten(GT.kanten(Q, ZB)) if e['L'] >= 3]
+    if not Ss: return False
+    F1 = max(Ss, key=lambda e: e['L'])
+    G2 = [e for e in Ss if e['u'] @ F1['u'] <= -math.cos(math.radians(45)) and e['L'] >= max(GT.LANG_AB, 2 * u_['min'])]
+    if not G2: return False
+    F2 = max(G2, key=lambda e: e['L'])
+    if math.degrees(math.acos(min(1, -(F1['u'] @ F2['u'])))) > PARALLEL: return False
+    return not any(e['L'] >= 20 and e['sehne'] / e['L'] < .97 for e in Ss)
+
+def teile_gross(Q, u_, ZB):
+    # Vorbild: SB16 b – schwierige Stücke (gebogen, Keil, unregelmäßig) bekommen wenige große Grundstücke: die Zonen aus den geraden Linien
+    # (Rückgrenze, Kopfzone) ohne Seitengrenzen; Zonen ohne Front zum Nachbarn (Antwort 05:36)
+    S, zl = zonenlinien(Q, u_, ZB)
+    if not S: return [dict(P=Q, art='eins')]
+    zonen = [z for z in _poly([Q.boundary] + zl) if Q.contains(z.representative_point())] if zl else [Q]
+    U = [dict(P=z, fr=fronten(z, S)) for z in zonen]
+    for z in sorted([z for z in U if max(z['fr'].values(), default=0) < 2], key=lambda z: z['P'].area):
+        nb = [y for y in U if y is not z and not y.get('weg') and y['P'].boundary.intersection(z['P'].boundary).length > .5]
+        if not nb: continue
+        y = max(nb, key=lambda y: y['P'].boundary.intersection(z['P'].boundary).length); y['P'] = shapely.union_all([y['P'], z['P']]); z['weg'] = True
+    return [dict(P=z['P'], art='gross') for z in U if not z.get('weg')]
+
 def teile_block(Pb, u_, ZB):
     # Vorbild: SB16 b – kleine Blöcke bleiben ein Grundstück; sonst je Stück Linien zuerst
     if u_.get('teilung') != 'front': return [dict(P=Pb, art='ganz')]
@@ -352,7 +387,7 @@ def teile_block(Pb, u_, ZB):
     for Q0 in GT._teile(Pb):
         for Q in GT.zerlege(Q0):
             if Q.area <= 2 * GT.UEBLICH.get(u_['code'], 0): U.append(dict(P=Q, art='eins')); continue
-            U += teile_stueck(Q, u_, ZB, rng)
+            U += teile_stueck(Q, u_, ZB, rng) if einfach(Q, u_, ZB) else teile_gross(Q, u_, ZB)
     return U
 
 def baue(K, D, nur=None, r=GT.PROBE_R):

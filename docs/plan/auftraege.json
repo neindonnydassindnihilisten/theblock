@@ -16492,6 +16492,252 @@
      ]
     }
    }
+  },
+  {
+   "id": "2026-11-17-0536",
+   "zeit": "2026-11-17 05:37",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Neubau Teilung Probe 2",
+   "wortlaut": "los",
+   "okay": {
+    "wortlaut": "los",
+    "zeit": "05:36",
+    "auf": "Drei Fragen der Antwort von 05:30: 1. Neubau nur für regelmäßige Blöcke, gebogene/schiefe/Keilblöcke nach SB16 b als wenige große Grundstücke oder ein Grundstück; 2. Hof-Mindestgröße nach Kohlhöfen statt 12-m-Streifen; 3. Mindesttiefe Altstadt-Grundstück 12 m. „los“ ohne Auswahl – genommen wie vorgeschlagen (jeweils die erste Möglichkeit)."
+   },
+   "fuer": "Probe 2 des Neubaus mit genau diesen drei Entscheidungen, ohne weitere Zusatzregeln (Lehre F55); Messung, Bilder, zweiter Prüfer, dann Okay zur Probe erfragen. Zielkonflikte offen nennen, nicht still lösen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festhalten (SB16 b für schwierige Blöcke, Hof-Mindestgröße, Mindesttiefe 12 m)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'Drei Entscheidungen zur Probe Neubau' docs/plan/entscheidungen.md && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "geo_teilung2.py: nur die drei Entscheidungen umsetzen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'def teile_gross' tools/karte3/geo_teilung2.py && echo ja",
+       "erwartet": [
+        "ja"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probe an denselben 32 Stellen, Messung gegen L2 und Probe 1, Bilder",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/pruefung-neubau-probe2.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-neubau/blatt2-schwierig.png"
+      }
+     ],
+     "fehlt": "Probe nicht zeigbar: Riesengrundstücke, Zielkonflikt Hof ≥ 30 m gegen 35 m, Stern 013352."
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer, Doku, Übergabe, Hochladen; Okay zur Probe erfragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 31'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: stand-l1.json (Blöcke, Straßenraum), karte.json (Breiten je Nutzung), Probestellen aus kreise.json (26) und geo_teilung.PROBE (6); Ausgangswert stand-l2.json an denselben Blöcken.",
+    "f2": "Annahmen aus dem Bauzettel an den Daten geprüft (228 regelmäßige, 12 schiefe Stücke; Tiefen); polygonize vorhanden. Während der Probe: Linien, die genau auf dem Rand enden, wurden nicht genodet (nachgewiesen an Block 10).",
+    "f3": "Nur die drei Entscheidungen der Antwort 05:36 umgesetzt (einfach/gross, Hof ≥ 30 m, Mindesttiefe 12 m); dazu ein Programmfehler (Flächen außerhalb des Blocks), keine neuen Regeln.",
+    "f4": "P15 vor dem Bau geschrieben, Gegenprobe schlägt an (dabei P10-Gegenprobe ortsunabhängig gemacht); Ausgangswert Stadt 595 Knicke und an den 55 Probe-Blöcken 135.",
+    "f5": "Probe an denselben 32 Stellen mit Bildern; zweiter Prüfer vor dem Zeigen: nicht zeigbar; Stadt und eine Mischung nur gemessen, nicht gebaut.",
+    "f6": "Kleinster Schritt: neue Datei geo_teilung2.py, P15 in pruef_geo.py; stand-l2.json, karte.json, Spieldatei unverändert."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-geo-neubau/blatt2-schwierig.png",
+    "stellen": {
+     "1363_1641": [
+      1363,
+      1641
+     ],
+     "1424_1592": [
+      1424,
+      1592
+     ],
+     "1054_1860": [
+      1054,
+      1860
+     ],
+     "989_1822": [
+      989,
+      1822
+     ],
+     "834_1858": [
+      834,
+      1858
+     ],
+     "1003_1923": [
+      1003,
+      1923
+     ],
+     "947_1706": [
+      947,
+      1706
+     ],
+     "1124_1628": [
+      1124,
+      1628
+     ],
+     "1417_1659": [
+      1417,
+      1659
+     ],
+     "1383_1707": [
+      1383,
+      1707
+     ],
+     "1449_1744": [
+      1449,
+      1744
+     ],
+     "1137_1479": [
+      1137,
+      1479
+     ],
+     "1741_1546": [
+      1741,
+      1546
+     ],
+     "945_1706": [
+      945,
+      1706
+     ],
+     "1643_989": [
+      1643,
+      989
+     ],
+     "1417_818": [
+      1417,
+      818
+     ],
+     "1604_801": [
+      1604,
+      801
+     ],
+     "1630_580": [
+      1630,
+      580
+     ],
+     "482_607": [
+      482,
+      607
+     ],
+     "1106_713": [
+      1106,
+      713
+     ],
+     "1496_1629": [
+      1496,
+      1629
+     ],
+     "1368_1640": [
+      1368,
+      1640
+     ],
+     "1462_1584": [
+      1462,
+      1584
+     ],
+     "1443_1543": [
+      1443,
+      1543
+     ],
+     "1323_1510": [
+      1323,
+      1510
+     ],
+     "2204_1131": [
+      2204,
+      1131
+     ],
+     "1716_1359": [
+      1716,
+      1359
+     ],
+     "1326_1515": [
+      1326,
+      1515
+     ],
+     "888_1677": [
+      888,
+      1677
+     ],
+     "1086_1134": [
+      1086,
+      1134
+     ],
+     "1850_683": [
+      1850,
+      683
+     ],
+     "1160_1650": [
+      1160,
+      1650
+     ]
+    }
+   },
+   "neue_regel_nur_probe": "Probe 2 der neuen Teilung – nur Probe, Okay zur Probe steht aus",
+   "pruefer_vorab": "Zweiter Prüfer Probe 2: nicht zeigbar – „wenige große Grundstücke“ werden Riesengrundstücke bis 33 × 117 m (Stadt 147, größtes 4,2 ha), Stern 013352 bleibt, Zielkonflikt Hof ≥ 30 m gegen 35 m (Reihen bis 64 m, Tiefe über 35 m Stadt 12→61), Höfe 60→20, winzige Grundstücke nicht geklärt; Anteil wie Vorbild fällt.",
+   "pruefer_nachher": "Zweiter Prüfer Probe 2: nicht zeigbar – „wenige große Grundstücke“ werden Riesengrundstücke bis 33 × 117 m (Stadt 147, größtes 4,2 ha), Stern 013352 bleibt, Zielkonflikt Hof ≥ 30 m gegen 35 m (Reihen bis 64 m, Tiefe über 35 m Stadt 12→61), Höfe 60→20, winzige Grundstücke nicht geklärt; Anteil wie Vorbild fällt."
   }
  ]
 }

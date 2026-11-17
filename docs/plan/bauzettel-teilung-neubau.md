@@ -77,6 +77,13 @@ Nicht mehr im neuen Code:
 - **Schlecht:** gebogene, schiefe, keilförmige und sehr tiefe Blöcke.
 - **Nach dem Bauzettel wird nicht weiter geflickt, sondern gefragt.** Eigener Fehler: die Zusatzregeln während der Probe waren wieder Flicken (F55).
 
+## Probe 2 (Auftrag 2026-11-17-0536, „los“ auf drei Vorschläge; zwischen 05:37 und 05:46)
+- **Nur die drei Entscheidungen** (Entscheidungen 17.11.): einfache Stücke mit dem Neubau, schwierige (gebogen, Keil, unregelmäßig) als „wenige große Grundstücke“ (`teile_gross`: die Zonen ohne Seitengrenzen); Hof mindestens 30 m breit; Grundstück beim Nachteilen mindestens 12 m tief. Dazu ein Programmfehler behoben: Flächen außerhalb des Blocks (aus den 5 cm verlängerten Linien) werden verworfen – winzige Grundstücke in der Stadt 15 → 6.
+- **Gemessen** (Probe 55 Blöcke L2 → Probe 2): ohne Front 3 → 0, schief 25 → 14, kurze Kanten 27 → 3, spitze Winkel 2 → 1, zu viele Ecken 54 → 14, Arme 23 → 7, Füllung 16 → 0, Knicke 135 → 97; **schlechter:** Breite außerhalb 48 → 78, Tiefe über 35 m 3 → 12, Anteil wie Vorbild 0,80 → 0,71.
+- **Zweiter Prüfer: nicht zeigbar.** Die schwierigen Blöcke werden zu Riesengrundstücken (012806: 24–33 × 117 m; 012149: drei Grundstücke bis 30 × 120 m; in der Stadt 147 „gross“, das größte 4,2 ha) – so etwas zeigt kein Vorbild. Stern in 013352 bleibt. **Zielkonflikt:** Hof ≥ 30 m gegen 35 m Tiefe – schmalere Mittelzonen gehen an die Reihen, Reihen bis rund 64 m (Tiefe über 35 m in der Stadt 12 → 61). Höfe in der Stadt 60 → 20. Die 6 übrigen winzigen Grundstücke sind nicht geklärt.
+- **Nur gemessen: Mischung** (einfache Blöcke aus Probe 2, schwierige aus L2; 209 von 296 Blöcken einfach; `art/karte3/geo/pruefung-mischung-stadt-nur-messung.json`) gegen L2 Stadt: kurze Kanten 66 → 28, zu viele Ecken 138 → 67, schief 115 → 75, Arme 29 → 21, Füllung 39 → 16, Breite 137 → 122; schlechter Tiefe über 35 m 12 → 54 (Hof-Entscheidung), spitze Winkel 9 → 18, Anteil wie Vorbild 0,83 → 0,78.
+- Keine weiteren Regeln eingebaut; nach dem Bauzettel wird gefragt.
+
 ## Grenzen und Risiken
 - Die gerade Rückgrenze in der Mitte ist an **schräg zueinander laufenden Fronten** ein Kompromiss. Die Reihen werden zu einer Seite hin tiefer, aber nie über 35 m. Wo der Winkel zwischen den Fronten über 25° liegt, wird das Stück wie ein schiefes behandelt (Schritt 8; eigene Wahl, in der Probe zu prüfen).
 - Ohne Sprung sind die Gründerzeit-Blöcke gleichförmiger als in Hamburg. Das ist so entschieden (17.11., 03:04).

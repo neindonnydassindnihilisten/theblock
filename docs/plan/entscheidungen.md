@@ -1583,3 +1583,9 @@ Wortlaut: „Speichere diese Version ab, damit wir hier immer zurückkehren kön
   1. **Gerade Rückgrenze in der Blockmitte statt Sprung von rund 10 m** – SB5 und SB16 geändert (`stadtbau-regeln.md` Fassung 14). Die Entscheidung von 16.11., 21:14 (Sprung nach Hamburg) und 19:04 (springend) ist damit ersetzt; 35 m Tiefe gilt weiter.
   2. **Neubau der Teilung** statt weiter flicken: Bauzettel `bauzettel-teilung-neubau.md` zum Okay (Bau erst nach Okay zum Bauzettel).
   3. **Wasser-Bauzettel** (`bauzettel-wasser-form.md`) angenommen; gebaut wird nach der Teilung.
+
+## 17.11.2026, 05:39 – Drei Entscheidungen zur Probe Neubau (Auftrag 2026-11-17-0536)
+Wortlaut: „los“ auf die drei Fragen der Antwort von 05:30 (keine Auswahl genannt; genommen wie vorgeschlagen, jeweils die erste Möglichkeit):
+1. **Neubau nur für einfache Blöcke** (regelmäßig, mit Gegenseite, Fronten höchstens 25° zueinander, nicht gebogen); gebogene, keilförmige und unregelmäßige nach SB16 b als **wenige große Grundstücke** (die Zonen aus Rückgrenze und Kopfzone).
+2. **Hof mindestens 30 m breit** (eigene Wahl: rund halbe Seite von Hamburg Kohlhöfen, 58 × 62 m) statt eines 12-m-Streifens.
+3. **Grundstück mindestens 12 m tief** (A23, Haus 12–16 m).
