@@ -19097,6 +19097,146 @@
     ]
    },
    "ergebnis": "Probe 3 gebaut und gezeigt; Prüfung H1–H24 = 0, zweiter Prüfer: nicht baureif (knapp)."
+  },
+  {
+   "id": "2026-11-17-2127",
+   "zeit": "2026-11-17 21:27",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Häuser-Probe 4: Prüfung geschärft (Lücken des zweiten Prüfers), Eckflügel zu Vierecken, Parkplatz der Platte an der Straße, Läden offen, Durchgang 2,4 m hoch – nur Probe",
+   "wortlaut": "1. Reicht, sonst realistisch | 2. Flügel zu Vierecken schneiden | 3. Passt so | 4. Mit Läden Bauzettel entscheiden | 5. 3,5 m ,  Altstadt 2,5",
+   "okay": {
+    "wortlaut": "2. Flügel zu Vierecken schneiden",
+    "zeit": "21:27",
+    "auf": "Fünf Fragen 21:2x nach dem zweiten Prüfer zu Probe 3, mit der Ansage „dann baue ich Runde 4 der Probe (Prüfung zuerst)“."
+   },
+   "fuer": "Probe 4 an denselben Stellen in eigener Datei; stand-l2.json, art/karte3/l3 und dist/der-block-karte3.html bleiben unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst geschärft (H17, H19, H20, H21, H24), Gegenprobe schlägt überall an",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-4/haeuser.json --gegenprobe > /dev/null; echo $?",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Antworten 1–5 eingebaut (Vierecke, Parkplatz an der Straße, Läden offen, Breiten von Hand)",
+     "status": "teilweise",
+     "fehlt": "Eigene Prüfung: 3 Befunde an 2 Häusern (G2564 H20, G342 H21). Zweiter Prüfer: Dach-Vierecke liegen oft nicht an der Front, Parkplätze als Ring ohne Zufahrt.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-4/haeuser.json | grep -c 'G2564\\|G342'",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei, Planbild, Spielbilder",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/karte3/probe-haeuser-4/plan.png art/karte3/probe-haeuser-4/probe-bilder.png | wc -l",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer; Befunde behoben oder vorgelegt",
+     "status": "teilweise",
+     "fehlt": "Urteil nicht baureif; vorgelegt mit drei Fragen.",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Zweiter Prüfer (Probe 4)' docs/plan/bauzettel-haeuser-b.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Stadt, stand-l2.json und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short art/karte3/geo art/karte3/l3 dist/der-block-karte3.html | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
+     "regel": "SB8 Platte (mit Entscheidung 20:06: vier Riegel, fast geschlossen), SB7 Blockrand 12–16 m tief, Hof mit Zugang, Eckhäuser traufständig",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch | Figuren sind 1,8 m, Autos 1,9 m breit",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt-Höhe 3,6 m bleibt, Breite jetzt 3,5 m nach Quelle (Entscheidung 20:32)",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz (Vorschlag, „passt erstmal so“ 19:04)",
+     "zeit": "17.11., 18:00–18:30 selbst geschrieben, seitdem unverändert"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Runde 3: zuerst Prüfung (Platte: Riegel je Hof, Abstände, Hochhäuser zur Endstelle; Haustiefe höchstens 16 m; Hof je Block;",
+     "regel": "Plan Runde 3: Prüfung zuerst, dann Regel, Probe an denselben Stellen, zweiter Prüfer, Okay",
+     "zeit": "17.11., 20:45 Abschnitt Runde 3 erneut gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach Probe 3, Antwort in pruefer_vorab",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    }
+   },
+   "vorab": {
+    "f1": "Wie Probe 3; Ausgangswert art/karte3/probe-haeuser-3/haeuser.json.",
+    "f2": "Annahmen im Bauzettel-Abschnitt Runde 3 (Platte-Maße ohne Maßstab im Vorbild, Wohnungsgröße, Bewohner je Wohnung) – vor dem Bau an den Daten gemessen.",
+    "f3": "Weiterbau der Probe nach Rückmeldung und zweitem Prüfer; keine Fehlerbehebung am Spiel.",
+    "f4": "pruef_haeuser.py zuerst geschärft (H17 Parkflächen, H19 Hof innen, H20 Vierecke, H21 misst selbst, H24 ohne Ausnahme), Ausgangswert = Probe 3 mit der neuen Prüfung.",
+    "f5": "Planbild der Stellen von oben und Bilder aus der Probedatei (Ladetest), Sprungpunkte „Test: Häuser – …“.",
+    "f6": "Kleinster Schritt: Probe in art/karte3/probe-haeuser-4/, Stadt und Hauptspieldatei unverändert."
+   },
+   "fehlt": "Zweiter Prüfer: nicht baureif; drei Fragen offen.",
+   "neue_regel": false,
+   "hinweis": "Nur Probe.",
+   "pruefer_vorab": "Urteil: nicht baureif, knapp (Bericht 17.11., 21:42; nachgemessen, nichts geändert). Behoben gegenüber Probe 3: alle 50 Eckhäuser haben ein Satteldach; Durchgang 2,4 m hoch; keine Laden-Arbeitsplätze mehr; 358 Parkplätze statt 152, jeder Riegel höchstens 18 m entfernt; H21, H19, H24, H17 messen mehr. Offen: (1) das Dach-Viereck liegt bei 13 von 18 Eckhäusern mit Zwickel nicht an der Front (G2564: 0 von 57 m), davor ein flacher Streifen von 0,2–2 m – viereck() sucht im 1-m-Raster statt an der Frontlinie; (2) Zwickel als Streifen unter 2 m mit 9–19 Ecken; G2816 20 m Dach und 56 m flach; zu kleine Vierecke (G318 6 × 6 m), First quer bei G343, G344; G2564, G2566, G2824 mit Front ab 12 m ohne First längs; (3) Parkplätze als Ring an 88 % des Blockumfangs statt Taschen, ohne Zufahrt in den Daten, Ecken nicht frei (Kopftext sagt 15 m), 2,27 m je Platz, eine Fläche 0,8 m² im Straßenraum; Zahl 231 je 1 000 Bewohner ohne klare Vorgabe (200 aus Karte 2, 350 Berlin 1995, 1 je Wohnung Richtwert); (4) Einfahrt 3,6 m hoch bei 3,3 m Erdgeschoss im Bahnhofsviertel; Erdgeschoss neben dem Durchgang nur 2,4 m hoch; Hand-Durchfahrt 2,5 × 3,6 m (Quelle 2,30 × 2,80 m); G342 2,0 m offen neben dem Durchgang; (5) unverändert: neun Altstadt-Eckhäuser 6,0–7,6 m tief, neun Reihenhäuser 8–10,3 m, elf Eckhäuser 437–671 m², nur eine Einfahrt für Autos in der Probe, Hof-Stellplätze ohne Quelle, ein Eingang je Riegel, Kiosk-Lage ohne Quelle; (6) Prüfung: H20 misst nicht, ob das Dach an der Front liegt, erlaubt 50 % Zwickel (Regel 40 %), Flügel Pflicht ab 16 m (gebaut ab 12 m); H17 ohne Zufahrt, Ecken, Tiefe, lässt Hochhäuser bis 164 m durch; Gegenproben decken die neuen Teile nicht; Flächen ohne H1/H2; H8/H21 ohne Vergleich mit der Erdgeschoss-Höhe; (7) Docs veraltet (SB7 3 × 3,6 m, Kopf von haeuser.py). Fragen: Eckdach an der Frontlinie und lange Fronten teilen; Parkplatz als Taschen und welche Zahl; Höhe der Einfahrt.",
+   "probe": {
+    "bild": "art/karte3/probe-haeuser-4/plan.png",
+    "stellen": [
+     "altstadt",
+     "markt",
+     "gruender",
+     "hand249",
+     "wohnhof",
+     "platte"
+    ]
+   },
+   "ergebnis": "Probe 4 gebaut und gezeigt; zweiter Prüfer: nicht baureif (knapp)."
   }
  ]
 }

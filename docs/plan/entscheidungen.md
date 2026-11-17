@@ -1684,3 +1684,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „Passt alles so, weiter gehts“ – Okay zur Reihenfolge (Probe 3 → Lage der Läden und Betriebe → Häuser in die Stadt → Fahren → Sonderbauten) und zu Probe 3 mit Einfahrt 3,5 × 3,6 m, Altstadt 1,5 m / 2,5 m.
 - Probe 3 gebaut (nur Probe): Prüfung H17–H24, alle H1–H24 = 0; zweiter Prüfer 21:17: **nicht baureif, knapp** – fünf Fragen offen (Endstelle, Eckdächer, Parkplatz der Platte, Läden in Eckhäusern, Breite der Hand-Durchfahrten); `bauzettel-haeuser-b.md`.
 - Eigene Wahl in der Probe (keine Quelle, zum Bestätigen): Eckhaus „groß“ ab 200 m² und zwei Fronten ab 12 m; Platte-Maße; 65 m² je Wohnung, 1,9 Bewohner; 1 Arbeitsplatz je 40 m² Laden; Hof-Stellplätze = halbe Hoffläche ÷ 25 m².
+
+## 17.11.2026, 21:27 – Antworten nach Probe 3 (Auftrag 2026-11-17-2127)
+- „1. Reicht, sonst realistisch“ – Hochhäuser rund 100 m von der Endstelle reichen.
+- „2. Flügel zu Vierecken schneiden“ – jeder Dachkörper ein Viereck, Rest flacher Zwickel.
+- „3. Passt so“ – Parkplatz der Platte an die Straße (Zahl je Wohnung nicht genannt – offen).
+- „4. Mit Läden Bauzettel entscheiden“ – keine Läden in Eckhäusern vorab; Häuser tragen nur `laden_moeglich`.
+- „5. 3,5 m , Altstadt 2,5“ – Durchfahrten von Hand: 3,5 m, Altstadt 2,5 m (statt 3,0 m aus dem Editor).
+- Probe 4 gebaut; zweiter Prüfer 21:42: nicht baureif (Eckdächer nicht an der Front, Parkplätze als Ring ohne Zufahrt); drei Fragen offen.

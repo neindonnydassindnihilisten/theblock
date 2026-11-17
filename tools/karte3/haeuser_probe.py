@@ -4,12 +4,12 @@
 import json, os, sys, shutil, subprocess
 from shapely.geometry import Point, Polygon, MultiPolygon
 import shapely.ops
-SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn), Probe 3: kein Haus tiefer als 16 m, jeder Block mit Hof; Durchgang 1,5 m an der Hausseite, alte Einfahrt von Hand 2,5 m; große Eckhäuser in zwei Flügeln mit eigenem Dach.',
-        'markt': 'Altstadt am Markt, Probe 3: Eckhäuser ab 200 m² in zwei Flügeln, kleine als ein Körper; Platzhalter auf der Rathaus-Fläche.',
-        'gruender': 'Gründerzeit, Probe 3: Vorderhäuser 4–5 Geschosse, höchstens 16 m tief; Seitenflügel ab 30 m Grundstückstiefe; Eckhäuser in zwei Flügeln.',
-        'hand249': 'Block 249 von Hand, Probe 3: die Punkte von Hand sind Hoftore (kein Haus davor); Hof ohne Haus.',
-        'wohnhof': 'Bahnhofsviertel als Blockrand, Probe 3: Einfahrt für Autos 3,5 × 3,6 m an der Hausseite (Quelle: Richtlinie Flächen für die Feuerwehr) – hindurchfahren bzw. -gehen.',
-        'platte': 'Platte Ost, Probe 3: zwei Höfe aus je vier Riegeln (5–6 Geschosse, Ecklücken 8 m), 24 m zwischen den Höfen; Hochhausgruppe zur Endstelle: drei vorn (das mit 18 Geschossen der Endstelle am nächsten), zwei dahinter, 22–25 m Abstand. Parkplätze, Spielplatz und Kiosk stehen nur im Planbild.'}
+SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn), Probe 4: kein Haus tiefer als 16 m, jeder Block mit Hof; Durchgang 1,5 m an der Hausseite, alte Einfahrt von Hand 2,5 m; große Eckhäuser in Flügeln, jeder Dachkörper ein Viereck, Rest flach; Durchgang 2,4 m hoch.',
+        'markt': 'Altstadt am Markt, Probe 4: Eckhäuser ab 200 m² in zwei Flügeln, kleine als ein Körper; Platzhalter auf der Rathaus-Fläche.',
+        'gruender': 'Gründerzeit, Probe 4: Vorderhäuser 4–5 Geschosse, höchstens 16 m tief; Seitenflügel ab 30 m Grundstückstiefe; Eckhäuser in zwei Flügeln.',
+        'hand249': 'Block 249 von Hand, Probe 4: die Punkte von Hand sind Hoftore (kein Haus davor); Hof ohne Haus.',
+        'wohnhof': 'Bahnhofsviertel als Blockrand, Probe 4: Einfahrt für Autos 3,5 × 3,6 m an der Hausseite (Quelle: Richtlinie Flächen für die Feuerwehr) – hindurchfahren bzw. -gehen.',
+        'platte': 'Platte Ost, Probe 4: zwei Höfe aus je vier Riegeln (5–6 Geschosse, Ecklücken 8 m), 24 m zwischen den Höfen; Hochhausgruppe zur Endstelle: drei vorn (das mit 18 Geschossen der Endstelle am nächsten), zwei dahinter, 22–25 m Abstand. Parkplätze am Blockrand an der Straße, Spielplatz und Kiosk stehen nur im Planbild.'}
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
     a = sys.argv[1:]; H = json.load(open(a[0])); ord_ = a[1]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-karte3-probe-haeuser.html'
