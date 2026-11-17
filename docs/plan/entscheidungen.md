@@ -1616,3 +1616,8 @@ Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einig
 ## 17.11.2026, 15:39 – Höfe markieren (Auftrag 2026-11-17-1539)
 - Wortlaut: „Es wäre super wenn ich direkt innenhöfe/höfe markieren könnte.“ Antworten: Hof = eigenes Grundstück; Zugang „Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt als beides“.
 - Editor: Hof-Marken (Taste 3), Durchfahrten 3 m (Taste 4); Prüfung „Hof ohne Zugang“. Nachtrag in `bauzettel-hand-editor.md`.
+
+## 17.11.2026, 16:33 – Erste Grundstücke von Hand übernommen (Auftrag 2026-11-17-1633)
+- 70 von 72 Blöcken übernommen; 249 (Punkte ohne Hof) und 255 (Grundstücke ohne Straße) bleiben zum Korrigieren im Editor.
+- Begriffe: Punkt am Hof selbst = Hoftor (Tor in der Mauer, kein Haus darüber); Punkt im Nachbarhaus = Durchfahrt durchs Haus.
+- Editor warnt jetzt beim Zeichnen; Generator zieht Linienenden bis 12 cm an Ecken wie der Editor.

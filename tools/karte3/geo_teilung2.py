@@ -481,6 +481,22 @@ def von_hand(Pb, linien, ZB, hoefe=()):
     """Grundstücke eines Blocks aus den Linien von Hand: Blockrand und Linien → Flächen (polygonize). Jede Linie wird an beiden Enden um 20 cm
     verlängert, damit sie den Rand oder die andere Linie sicher trifft: die Linien des Generators enden 5 cm vor dem Blockrand (GT.linien schneidet
     den Rand mit 5 cm Puffer ab; erster Test: 97 m Linien schlossen keine Fläche); Überstände sind lose Enden und fallen beim polygonize weg."""
+    # Enden bis 12 cm an eine Ecke (Blockecke, anderes Linienende) ziehen, sonst an die nächste Linie oder den Rand – wie der Editor (flaechen(),
+    # Knoten mit 0,12 m), damit Spiel und Editor dieselben Grundstücke zeigen (Auftrag 2026-11-17-1633, Block 200: Linie 1 cm neben der Blockecke,
+    # gleich gerichtet wie die Blockkante – die Verlängerung lief am Rand entlang und schloss die Fläche nicht; Editor 20, Karte 19 Grundstücke)
+    roh = [l for l in linien if math.hypot(l[2] - l[0], l[3] - l[1]) >= .05]
+    ecken = [c for Q in GT._teile(Pb) for c in Q.exterior.coords] + [(l[0], l[1]) for l in roh] + [(l[2], l[3]) for l in roh]
+    segs = [LineString([(l[0], l[1]), (l[2], l[3])]) for l in roh]
+    linien = []
+    for i, l in enumerate(roh):
+        pts = [(l[0], l[1]), (l[2], l[3])]
+        for k, (x, y) in enumerate(pts):
+            nah = [c for c in ecken if 1e-6 < math.hypot(c[0] - x, c[1] - y) < .12 and c != pts[1 - k]]
+            if nah: pts[k] = min(nah, key=lambda c: math.hypot(c[0] - x, c[1] - y)); continue
+            q = Point(x, y); kand = [Pb.boundary] + [s_ for j, s_ in enumerate(segs) if j != i]
+            z = min(kand, key=lambda o: o.distance(q))
+            if 1e-6 < z.distance(q) < .12: r = shapely.ops.nearest_points(z, q)[0]; pts[k] = (r.x, r.y)
+        linien.append([pts[0][0], pts[0][1], pts[1][0], pts[1][1]])
     L = []
     for x1, y1, x2, y2 in linien:
         a = np.array([x1, y1], float); b = np.array([x2, y2], float); d = b - a; n = np.linalg.norm(d)

@@ -1,0 +1,98 @@
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Teilung – Zahn weg (Meldung 011926) {"y":5.949999809265137,"typ":8}
+Sprungpunkt 2 Test: Teilung – Stufe weg (Meldung 011846) {"y":5.869999885559082,"typ":8}
+Sprungpunkt 3 Test: Teilung – Block mit Hof (Block 6) {"y":3.207666707038879,"typ":8}
+Sprungpunkt 4 Test: Teilung – Langer schmaler Hof {"y":3.0899999141693115,"typ":8}
+Sprungpunkt 5 Test: Teilung – Reihe knapp über 35 m (Befund) {"y":5.551999950408935,"typ":8}
+Sprungpunkt 6 Test: Teilung – Gerade Grenzen (Block 177, Bild 13:45) {"y":5.698666508992512,"typ":8}
+Sprungpunkt 7 Test: Teilung – Höfe wie Skizze (Block 224, Bild 13:55) {"y":5.980666669209799,"typ":8}
+Sprungpunkt 8 Test: Teilung – Je Block das Bessere (Block 14) {"y":3.433333396911625,"typ":8}
+Sprungpunkt 9 Test: Teilung – Schwieriger Block wie L2 (Meldung 012806) {"y":5,"typ":8}
+Sprungpunkt 10 Test: Teilung – Haarstreifen behoben {"y":5,"typ":8}
+Sprungpunkt 11 Test: Teilung – Rathaus und Markt {"y":5.989999771118164,"typ":8}
+Sprungpunkt 12 Test: Teilung – Hafen West (Befund) {"y":2.5,"typ":8}
+Sprungpunkt 13 Test: Kai Stadthafen (Kaimauer 2,5 m) {"y":2.5,"typ":8}
+Sprungpunkt 14 Test: Hafenbecken Fischhafen {"y":2.59499990940094,"typ":8}
+Sprungpunkt 15 Test: Unterführung Magistrale (lichte Höhe) {"y":4.315000057220459,"typ":1}
+Sprungpunkt 16 Test: Bahnviadukt West {"y":4.165000041325887,"typ":2}
+Sprungpunkt 17 Test: Platz der Korbfreunde (Wallanlagen) {"y":4.874999920527141,"typ":3}
+Sprungpunkt 18 Test: Altstadt-Südhang (Gasse zum Markt) {"y":2.745000004768368,"typ":1}
+Sprungpunkt 19 Test: Teich mit Wehr {"y":3.8850001096725464,"typ":3}
+Sprungpunkt 20 Test: Teichgrabenbrücke (Kaistraße) {"y":2.546666622161866,"typ":1}
+Sprungpunkt 21 Test: Ufer Ost (Böschung) {"y":2.5,"typ":3}
+Sprungpunkt 22 Test: Blick von der Platte {"y":7.081666787465415,"typ":1}
+Sprungpunkt 23 Test: Wallring am Teich {"y":3.7200000286102295,"typ":1}
+Sprungpunkt 24 Test: Bahnhof von der Bahnparallele {"y":4.341666777928671,"typ":8}
+Sprungpunkt 25 Test: Markt (nur Fußgänger) {"y":6,"typ":2}
+Sprungpunkt 26 Test: Fußgängerzone Hafentorstraße {"y":5.989999771118164,"typ":2}
+Sprungpunkt 27 Test: Gasse in der Altstadt (Einbahn) {"y":5.839000018437704,"typ":1}
+Sprungpunkt 28 Test: Nordtor durch den Wall {"y":4.724999904632568,"typ":1}
+Sprungpunkt 29 Test: Seitenstraße der Meile {"y":3.2636666536331176,"typ":1}
+Sprungpunkt 30 Test: Raster Ostvorstadt {"y":3.5,"typ":1}
+Sprungpunkt 31 Test: Wendekreis am Güterbahnhof {"y":4.755000114440918,"typ":1}
+Sprungpunkt 32 Test: Ringstraße Platte West {"y":8.40666643778483,"typ":1}
+Sprungpunkt 33 Test: Gartenstraße am Stadtrand {"y":5,"typ":1}
+Sprungpunkt 34 Test: Ladestraße am Fischhafen {"y":2.509999990463257,"typ":1}
+Sprungpunkt 35 Test: Kaiweg West {"y":2.5,"typ":2}
+Sprungpunkt 36 Test: Kreisverkehr am Bahndamm {"y":3.9700000286102295,"typ":3}
+Sprungpunkt 37 Test: Feldstraße mündet in die Chaussee {"y":3.93666672706604,"typ":1}
+Sprungpunkt 38 Test: Feldstraße am Wallring {"y":3.7766666412353516,"typ":2}
+Sprungpunkt 39 Test: Chaussee am Wallring {"y":4.186666568120321,"typ":1}
+Sprungpunkt 40 Test: Werkstraße an der Meile {"y":3.0983332395553593,"typ":1}
+Sprungpunkt 41 Test: Nordstraße an der Nordost-Chaussee {"y":4.858333428700765,"typ":1}
+Sprungpunkt 42 Test: Plattenstraße West an der Chaussee {"y":7.080000162124635,"typ":1}
+Sprungpunkt 43 Test: Plattenstraße Ost an der Chaussee {"y":7.036666711171469,"typ":1}
+Sprungpunkt 44 Test: Nordost-Chaussee am Ostring {"y":7.554999987284342,"typ":2}
+Sprungpunkt 45 Test: Chaussee über die Nordstraße {"y":4.543333292007446,"typ":1}
+Sprungpunkt 46 Test: Schiefe Kreuzung Güterstraße (70°, so gelassen) {"y":4.120000123977661,"typ":1}
+Sprungpunkt 47 Test: Grundstücke – Giebelhäuser der Altstadt {"y":6,"typ":8}
+Sprungpunkt 48 Test: Grundstücke – Gründerzeit-Blockrand {"y":4.989999771118164,"typ":8}
+Sprungpunkt 49 Test: Grundstücke – Altbau der Hafenvorstadt {"y":2.990000009536743,"typ":8}
+Sprungpunkt 50 Test: Grundstücke – Siedlung der 30er {"y":5.019999980926514,"typ":8}
+Sprungpunkt 51 Test: Grundstücke – Wohnhof der 50er {"y":4.03000020980835,"typ":8}
+Sprungpunkt 52 Test: Grundstücke – Platte (Wohnhof) {"y":8.920000076293945,"typ":8}
+Sprungpunkt 53 Test: Grundstücke – Gewerbe {"y":4.429999828338623,"typ":8}
+Sprungpunkt 54 Test: Grundstücke – Hafen {"y":2.630000114440918,"typ":8}
+Sprungpunkt 55 Test: Grundstücke – Speicher {"y":2.5,"typ":8}
+Sprungpunkt 56 Test: Sonderfläche Altstadt – Rathaus {"y":5.989999771118164,"typ":8}
+Sprungpunkt 57 Test: Sonderfläche Altstadt – Kirche mit Kirchhof {"y":5.989999771118164,"typ":8}
+Sprungpunkt 58 Test: Sonderfläche Altstadt – Museum {"y":5.989999771118164,"typ":8}
+Sprungpunkt 59 Test: Sonderfläche Altstadt – Hospital (Stift) {"y":5.940000057220459,"typ":8}
+Sprungpunkt 60 Test: Sonderfläche Altstadt – Flohmarkt {"y":3.609999895095825,"typ":8}
+Sprungpunkt 61 Test: Sonderfläche Ostvorstadt – ehemalige Kaserne {"y":3.5,"typ":8}
+Sprungpunkt 62 Test: Sonderfläche Nordvorstadt – Krankenhaus {"y":5.199999809265137,"typ":8}
+Sprungpunkt 63 Test: Sonderfläche Nordvorstadt – ehemalige Fabrik {"y":4.940000057220459,"typ":8}
+Sprungpunkt 64 Test: Meldung 20:07 Bild 1 – Teilung als Geometrie {"y":8.479999542236328,"typ":2}
+Sprungpunkt 65 Test: Meldung 20:07 Bild 2 – Teilung als Geometrie {"y":4.880000114440918,"typ":8}
+Sprungpunkt 66 Test: Meldung 20:07 Bild 3 – Teilung als Geometrie {"y":4.849999904632568,"typ":8}
+Sprungpunkt 67 Test: Meldung 20:07 Bild 4 – Teilung als Geometrie {"y":4.858333428700765,"typ":8}
+Sprungpunkt 68 Test: Meldung 20:07 Bild 5 – Teilung als Geometrie {"y":5.980000019073486,"typ":8}
+Sprungpunkt 69 Test: Meldung 20:07 Bild 6 – Teilung als Geometrie {"y":3.1383334398269653,"typ":8}
+Sprungpunkt 70 Test: Meldung 20:07 Bild 7 – Teilung als Geometrie {"y":3.109999895095825,"typ":8}
+Sprungpunkt 71 Test: Meldung 20:07 Bild 8 – Teilung als Geometrie {"y":3.383333444595337,"typ":8}
+Sprungpunkt 72 Test: Meldung 20:07 Bild 9 – Teilung als Geometrie {"y":5.376666704813639,"typ":8}
+Sprungpunkt 73 Test: Meldung 21:29 – Weg in Platte West ohne gestückelte Linien {"y":8.479999542236328,"typ":2}
+Sprungpunkt 74 Test: Meldung 22:12 Bild 1 – Ecke an der runden Straße (gemeldet 22:50, behoben) {"y":5.010000228881836,"typ":8}
+Sprungpunkt 75 Test: Meldung 22:12 Bild 2 – große Grundstücke {"y":5,"typ":8}
+Sprungpunkt 76 Test: Meldung 22:12 Bild 3 – Dreiecke {"y":5.010000228881836,"typ":8}
+Sprungpunkt 77 Test: Meldung 22:12 Bild 4 – Hof ohne freie Linie (gemeldet 22:50, behoben) {"y":4.980000019073486,"typ":8}
+Sprungpunkt 78 Test: Meldung 23:40 Bild 6 – Markt auf dem Raster {"y":6,"typ":2}
+Sprungpunkt 79 Test: Meldung 23:40 – Rathaus und Block daneben (behoben) {"y":5.971666495005289,"typ":8}
+Sprungpunkt 80 Test: Meldung 01:50 – Rathaus bis an die Fußgängerzone (behoben) {"y":5.980000019073486,"typ":8}
+Sprungpunkt 81 Test: Teilung – Befund 1 (1 Keile) {"y":5.417333300908406,"typ":8}
+Sprungpunkt 82 Test: Teilung – Befund 2 (1 Keile) {"y":5.137666686375937,"typ":8}
+Sprungpunkt 83 Test: Teilung – Befund 3 (1 Keile) {"y":5.372999938329059,"typ":8}
+Sprungpunkt 84 Test: Teilung – Befund 4 (1 Keile) {"y":5.865333334604899,"typ":8}
+Sprungpunkt 85 Test: Teilung – Befund 5 (1 Streifen) {"y":2.5,"typ":8}
+Sprungpunkt 86 Test: Teilung – Befund 6 (5 tiefer als 35 m) {"y":3.263333320617676,"typ":8}
+Sprungpunkt 87 Test: Teilung – Befund 7 (5 tiefer als 35 m) {"y":3.559999942779541,"typ":8}
+Sprungpunkt 88 Test: Teilung – Befund 8 (12 tiefer als 35 m) {"y":3.5,"typ":8}
+Sprungpunkt 89 Test: Teilung – Befund 9 (11 tiefer als 35 m) {"y":3.430000066757202,"typ":8}
+Sprungpunkt 90 Test: Teilung – Befund 10 (Überlappung 66 m²) {"y":5.476999998092651,"typ":8}
+Sprungpunkt 91 Test: Teilung – Befund 11 (1 Keile) {"y":5.010000228881836,"typ":8}
+Sprungpunkt 92 Test: Teilung – Befund 12 (2 tiefer als 35 m) {"y":5,"typ":8}
+Soll-Text: block|✕Test: Teilung – Zahn weg (Meldung 01192
+LADETEST: ok
+RC 0

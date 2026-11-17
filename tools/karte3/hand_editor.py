@@ -65,8 +65,8 @@ html,body{margin:0;height:100%;overflow:hidden;font:14px/1.35 Georgia,serif;back
 #leiste button{font:inherit;padding:4px 9px;border:2px solid #333;background:#fff;cursor:pointer}
 #leiste button.an{background:#222;color:#fff}
 #leiste input{font:inherit;width:120px;padding:3px}
-#info{right:10px;top:10px;width:300px}
-#hilfe{left:10px;bottom:10px;max-width:620px;font-size:13px}
+#info{right:10px;top:10px;width:300px;pointer-events:none}
+#hilfe{left:10px;bottom:10px;max-width:620px;font-size:13px;pointer-events:none}
 #meldung{left:50%;top:60px;transform:translateX(-50%);display:none;background:#fff3b0}
 b{font-weight:bold}.warn{color:#a00}
 </style></head><body>
@@ -90,7 +90,7 @@ b{font-weight:bold}.warn{color:#a00}
  <b>Auswählen (1):</b> Linie anklicken → <b>Entf</b> löscht sie bis zur nächsten Abzweigung (an Kreuzungen mehrmals klicken). Klick in einen Block zeigt ihn rechts.
  <b>Zeichnen (2):</b> Punkte anklicken; die Linie endet von selbst, wenn sie auf eine andere Linie oder den Blockrand trifft (<b>Enter</b> beendet frei, <b>Esc</b> bricht ab).
  Fangen an Ecken, Linien und Blockrand (orange Punkt); <b>Shift</b> = rechtwinklig zur Kante, an der die Linie beginnt; <b>Alt</b> = ohne Fangen.
- <b>Hof (3):</b> in ein Grundstück klicken → es wird Hof (grüner Punkt, kein Haus); nochmal klicken entfernt. <b>Durchfahrt (4):</b> auf den Blockrand an der Straße klicken → 3 m breite Tordurchfahrt (braun) durchs Haus in den Hof. Jeder Hof braucht Front ab 6 m an der Straße oder eine Durchfahrt im Nachbarhaus.
+ <b>Hof (3):</b> in ein Grundstück klicken → es wird Hof (grüner Punkt, kein Haus); nochmal klicken entfernt. <b>Durchfahrt (4):</b> auf den Blockrand an der Straße klicken. <b>Blau</b> = Hoftor (der Hof liegt selbst an der Straße, Tor in der Mauer), <b>braun</b> = Durchfahrt durchs Nachbarhaus in den Hof, <b>rot</b> = führt zu keinem Hof. Höfe sind grün; <b>rote Fläche</b> = Grundstück ohne Straße (als Hof markieren oder Linie löschen). Ein Hof braucht Front ab 6 m an der Straße oder eine Durchfahrt.
  <b>Mausrad</b> zoomt, <b>ziehen</b> verschiebt. <b>Strg+Z</b> rückgängig. Bläulich = von Hand geändert. Rote Punkte = Linienende, das nirgends anschließt.
  <b>H</b> blendet diese Hilfe aus. Fertig? <b>Speichern</b> lädt <i>grundstuecke-hand.json</i> herunter – die Datei an Claude schicken.
 </div>
@@ -135,9 +135,49 @@ const gleichP = (a, b) => JSON.stringify(a.map(p => p.map(v => Math.round(v * 10
 function istHand(b) { return !gleich(b.lin, b.gen) || !gleichP(b.hof, b.hofgen) || b.df.length > 0 }
 const gleich = (a, b) => JSON.stringify(a.map(s => s.map(v => Math.round(v * 100))).sort()) === JSON.stringify(b.map(s => s.map(v => Math.round(v * 100))).sort());
 
+// ---------- Grundstücke als Flächen (für Farben und Warnungen; Auftrag 2026-11-17-1633): Blockrand und Linien → ebener Graph → Flächen
+function flaechen(b) {
+  if (b._f) return b._f;
+  const segs = b.rand.concat(b.lin), N = [], TOL = .12;
+  const knoten = (x, y) => { for (let i = 0; i < N.length; i++) if (Math.hypot(N[i][0] - x, N[i][1] - y) < TOL) return i; N.push([x, y]); return N.length - 1 };
+  const teil = segs.map(() => []);
+  const pts = []; for (const s of segs) pts.push([s[0], s[1]], [s[2], s[3]]);
+  pts.forEach(p => segs.forEach((s, i) => { const [qx, qy, t] = nahPunktSeg(p[0], p[1], s); if (t > 1e-3 && t < 1 - 1e-3 && Math.hypot(qx - p[0], qy - p[1]) < TOL) teil[i].push([t, qx, qy]) }));
+  for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) { const r = schnitt(segs[i], segs[j]); if (r && r[0] > 1e-3 && r[0] < 1 - 1e-3 && r[1] > 1e-3 && r[1] < 1 - 1e-3) { teil[i].push([r[0], r[2], r[3]]); teil[j].push([r[1], r[2], r[3]]) } }
+  const kanten = new Map();
+  segs.forEach((s, i) => { const ps = [[0, s[0], s[1]], ...teil[i].sort((a, c) => a[0] - c[0]), [1, s[2], s[3]]].map(p => knoten(p[1], p[2]));
+    for (let k = 0; k + 1 < ps.length; k++) { const a = ps[k], c = ps[k + 1]; if (a !== c) kanten.set(Math.min(a, c) + ',' + Math.max(a, c), [a, c]) } });
+  const nb = N.map(() => []); for (const [a, c] of kanten.values()) { nb[a].push(c); nb[c].push(a) }
+  nb.forEach((l, i) => l.sort((p, q) => Math.atan2(N[p][1] - N[i][1], N[p][0] - N[i][0]) - Math.atan2(N[q][1] - N[i][1], N[q][0] - N[i][0])));
+  const besucht = new Set(), F = [];
+  for (const [a0, c0] of kanten.values()) for (const [u0, v0] of [[a0, c0], [c0, a0]]) {
+    if (besucht.has(u0 + '>' + v0)) continue; const ring = []; let u = u0, v = v0, n = 0;
+    while (!besucht.has(u + '>' + v) && n++ < 5000) { besucht.add(u + '>' + v); ring.push(u); const l = nb[v], k = l.indexOf(u); const w = l[(k - 1 + l.length) % l.length]; u = v; v = w }
+    let A = 0; for (let k = 0; k < ring.length; k++) { const p = N[ring[k]], q = N[ring[(k + 1) % ring.length]]; A += p[0] * q[1] - q[0] * p[1] } F.push({ ring, A: A / 2 }) }
+  // die Außenfläche hat das andere Vorzeichen und den größten Betrag; Flächen mit Vorzeichen der Mehrheit innen behalten
+  const aussen = F.reduce((m, f) => Math.abs(f.A) > Math.abs(m.A) ? f : m, F[0] || { A: 0 }), sg = -Math.sign(aussen.A);
+  const fl = F.filter(f => Math.sign(f.A) === sg && Math.abs(f.A) >= 1)   /* wie haare_weg: unter 1 m² kein Grundstück (Prüfer 1633, Befund 3) */.map(f => ({ p: f.ring.map(i => N[i]), ring: f.ring, A: Math.abs(f.A) }));
+  // Front: Rand der Fläche auf dem Straßenrand des Blocks (b.strasse), Summe ab 2 m; Höfe: Fläche mit einer Hof-Marke
+  for (const f of fl) { let front = 0; for (let k = 0; k < f.p.length; k++) { const p = f.p[k], q = f.p[(k + 1) % f.p.length], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      if (b.strasse.some(s => { const [qx, qy] = nahPunktSeg(mx, my, s); return Math.hypot(qx - mx, qy - my) < .3 })) front += Math.hypot(q[0] - p[0], q[1] - p[1]) } f.front = front;
+    f.hof = b.hof.some(([x, y]) => imRing(f.p, x, y)) }
+  for (const [x, y] of b.hof) if (!fl.some(f => imRing(f.p, x, y))) { const f = fl.reduce((m, f) => randAbst(f.p, x, y) < randAbst(m.p, x, y) ? f : m, fl[0]); if (f && randAbst(f.p, x, y) < 1) f.hof = true }
+  // Marken einordnen: am Hof selbst = Hoftor, im Nachbargrundstück mit ≥ 3 m gemeinsamer Grenze zum Hof = Durchfahrt, sonst ohne Hof
+  const gemeinsam = (f, g) => { let L = 0; const ef = new Set(f.ring.map((u, k) => { const v = f.ring[(k + 1) % f.ring.length]; return Math.min(u, v) + ',' + Math.max(u, v) }));
+    g.ring.forEach((u, k) => { const v = g.ring[(k + 1) % g.ring.length]; if (ef.has(Math.min(u, v) + ',' + Math.max(u, v))) L += Math.hypot(N[u][0] - N[v][0], N[u][1] - N[v][1]) }); return L };
+  const anStr = (x, y) => b.strasse.some(s => { const [qx, qy] = nahPunktSeg(x, y, s); return Math.hypot(qx - x, qy - y) < .6 });   // wie die Prüfung: nur an der Straße (Prüfer 1633, Befund 6)
+  const df = b.df.map(([x, y]) => { if (!anStr(x, y)) return 'lose'; const an = fl.filter(f => randAbst(f.p, x, y) < .5);
+    if (an.some(f => f.hof)) return 'tor'; if (an.some(f => fl.some(h => h.hof && gemeinsam(f, h) >= 3))) return 'haus'; return 'lose' });
+  // Hof ohne Zugang: Front unter 5,5 m (Gang 6 m − 0,5 m wie die Prüfung) und kein Hoftor am Hof, keine Durchfahrt in einem Nachbarhaus
+  for (const f of fl) if (f.hof) f.zugang = f.front >= 5.5 || b.df.some(([x, y], i) => df[i] !== 'lose' && (randAbst(f.p, x, y) < .5 || fl.some(g => !g.hof && randAbst(g.p, x, y) < .5 && gemeinsam(g, f) >= 3)));
+  return b._f = { fl, df } }
+function imRing(p, x, y) { let n = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) n++ } return n % 2 === 1 }
+function randAbst(p, x, y) { let m = 1e9; for (let k = 0; k < p.length; k++) { const q = p[(k + 1) % p.length], [qx, qy] = nahPunktSeg(x, y, [p[k][0], p[k][1], q[0], q[1]]); m = Math.min(m, Math.hypot(qx - x, qy - y)) } return m }
+function warnungen(b) { if (b.platz || !b.strasse.length) return { ohne: 0, lose: 0, hofz: 0 }; const F = flaechen(b); return { ohne: F.fl.filter(f => !f.hof && f.front < 2).length, lose: F.df.filter(d => d === 'lose').length, hofz: F.fl.filter(f => f.hof && !f.zugang).length } }
+
 // ---------- Bearbeiten (mit Rückgängig)
 const schnapp = b => ({ id: b.id, lin: b.lin.map(s => s.slice()), hof: b.hof.map(p => p.slice()), df: b.df.map(p => p.slice()), hand: b.hand });
-const zurueck = (b, r) => { b.lin = r.lin; b.hof = r.hof; b.df = r.df; b.hand = r.hand };
+const zurueck = (b, r) => { b.lin = r.lin; b.hof = r.hof; b.df = r.df; b.hand = r.hand; b._f = null };
 function merke(b) { rueck.push(schnapp(b)); vor.length = 0; if (rueck.length > 500) rueck.shift() }
 const r1 = v => Math.round(v * 100) / 100;
 function teileAn(b, x, y) {                                // Linie, auf deren Mitte (x, y) liegt, dort teilen
@@ -160,7 +200,7 @@ function zeichnenFertig(frei) {
     neu.splice(i, 1, [s[0], s[1], x, y], [x, y, s[2], s[3]]); b.lin.splice(j, 1, [t[0], t[1], x, y], [x, y, t[2], t[3]]) }
   b.lin.push(...neu.map(s => s.map(v => Math.round(v * 100) / 100))); b.hand = true; zug = [];
   nachAenderung(b, frei ? 'Linie frei beendet (ein Ende schließt nicht an).' : 'Linie eingezeichnet') }
-function nachAenderung(b, txt) { schwebe = null; b.hand = istHand(b); blockWahl = b; sichern(); info(); zeichne(); if (txt) melde(txt) }
+function nachAenderung(b, txt) { schwebe = null; b._f = null; b.hand = istHand(b); blockWahl = b; sichern(); info(); zeichne(); if (txt) melde(txt) }
 function undo() { const r = rueck.pop(); if (!r) return; const b = BI[r.id]; vor.push(schnapp(b)); zurueck(b, r); wahl = null; blockWahl = b; sichern(); info(); zeichne() }
 function redo() { const r = vor.pop(); if (!r) return; const b = BI[r.id]; rueck.push(schnapp(b)); zurueck(b, r); wahl = null; blockWahl = b; sichern(); info(); zeichne() }
 function zuruecksetzen() { const b = blockWahl; if (!b) { melde('Erst einen Block anklicken.'); return } merke(b); b.lin = b.gen.map(s => s.slice()); b.hof = b.hofgen.map(p => p.slice()); b.df = []; b.hand = false; wahl = null; nachAenderung(b, 'Block ' + b.id + ' wie vom Generator') }
@@ -184,10 +224,10 @@ function speichern() { const s = stand(), n = Object.keys(s.bloecke).length; con
   a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 1)], { type: 'application/json' })); a.download = 'grundstuecke-hand.json'; document.body.appendChild(a); a.click(); a.remove();
   melde('Gespeichert: grundstuecke-hand.json mit ' + n + ' Block' + (n === 1 ? '' : 'en') + ' von Hand. Die Datei an Claude schicken.') }
 function laden(s, quelle) { let n = 0, falsch = [];
-  for (const b of B) { b.lin = b.gen.map(l => l.slice()); b.hof = b.hofgen.map(p => p.slice()); b.df = []; b.hand = false }   // die Datei ist der ganze Stand von Hand (Speichern schreibt alle Blöcke von Hand)
+  for (const b of B) { b.lin = b.gen.map(l => l.slice()); b.hof = b.hofgen.map(p => p.slice()); b.df = []; b.hand = false; b._f = null }   // die Datei ist der ganze Stand von Hand (Speichern schreibt alle Blöcke von Hand)
   for (const [id, h] of Object.entries(s.bloecke || {})) { const b = BI[id]; if (!b) { falsch.push(id); continue }
     if (Math.abs(b.flaeche - h.flaeche) > Math.max(1, b.flaeche * .005)) falsch.push(id);
-    b.lin = h.linien.map(l => l.slice()); b.hof = (h.hoefe || []).map(p => p.slice()); b.df = (h.durchfahrten || []).map(p => p.slice()); b.hand = true; n++ }
+    b.lin = h.linien.map(l => l.slice()); b.hof = (h.hoefe || []).map(p => p.slice()); b.df = (h.durchfahrten || []).map(p => p.slice()); b.hand = true; b._f = null; n++ }
   rueck.length = 0; vor.length = 0; wahl = null; info(); zeichne();
   melde(quelle + ': ' + n + ' Blöcke von Hand geladen (Rückgängig beginnt neu).' + (falsch.length ? ' Achtung, Block hat sich seitdem verändert: ' + falsch.join(', ') : '')) }
 document.getElementById('datei').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { laden(JSON.parse(t), f.name); sichern() }) };
@@ -227,11 +267,14 @@ function zeichne() {
   cx.fillStyle = '#8c8c8c'; cx.fill(HG.strasse, 'evenodd'); cx.fillStyle = '#a8b78f'; cx.fill(HG.gruen, 'evenodd'); cx.fillStyle = '#7f98ad'; cx.fill(HG.wasser, 'evenodd'); cx.fillStyle = '#9d8f7f'; cx.fill(HG.bahn, 'evenodd');
   for (const b of B) { if (!sichtbar(b)) continue; cx.fillStyle = b.platz ? '#cfc8b8' : b.hand ? '#cfe0ef' : '#e8d6b3'; cx.fill(b.pfad, 'evenodd');
     cx.lineWidth = (b === blockWahl ? 3 : 1.6) * px; cx.strokeStyle = b === blockWahl ? '#1b4f8a' : '#333'; cx.stroke(b.pfad);
+    if (V.s > .5 && !b.platz && b.strasse.length) { const F = flaechen(b); for (const f of F.fl) { if (!f.hof && f.front >= 2) continue; cx.fillStyle = f.hof ? 'rgba(110,170,90,.75)' : 'rgba(220,60,60,.6)'; cx.beginPath(); f.p.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); cx.fill();
+      if (f.hof && !f.zugang) { cx.lineWidth = 3 * px; cx.strokeStyle = '#f2c200'; cx.stroke() } } }
     cx.lineWidth = 1.1 * px; cx.strokeStyle = '#222'; cx.beginPath(); for (const s of b.lin) { cx.moveTo(s[0], s[1]); cx.lineTo(s[2], s[3]) } cx.stroke();
     if (V.s > .8) { cx.fillStyle = '#c00'; for (const [x, y] of offeneEnden(b)) { cx.beginPath(); cx.arc(x, y, 4 * px, 0, 7); cx.fill() } }
     for (const [x, y] of b.df) { let s0 = null, m = 1e9; for (const s of b.rand) { const [qx, qy] = nahPunktSeg(x, y, s), dd = Math.hypot(qx - x, qy - y); if (dd < m) { m = dd; s0 = s } }
       const l = Math.hypot(s0[2] - s0[0], s0[3] - s0[1]) || 1, ux = (s0[2] - s0[0]) / l, uy = (s0[3] - s0[1]) / l; let nx = -uy, ny = ux; if (!innen(b, x + nx * .5, y + ny * .5)) { nx = -nx; ny = -ny }
-      cx.fillStyle = '#6b3b12'; cx.beginPath(); cx.moveTo(x - ux * 1.5, y - uy * 1.5); cx.lineTo(x + ux * 1.5, y + uy * 1.5); cx.lineTo(x + ux * 1.5 + nx * 4, y + uy * 1.5 + ny * 4); cx.lineTo(x - ux * 1.5 + nx * 4, y - uy * 1.5 + ny * 4); cx.closePath(); cx.fill() } }
+      const art_ = (b.platz || !b.strasse.length) ? 'lose' : flaechen(b).df[b.df.findIndex(p => p[0] === x && p[1] === y)];
+      cx.fillStyle = art_ === 'tor' ? '#1a5fd0' : art_ === 'haus' ? '#6b3b12' : '#ff1a1a'; cx.beginPath(); cx.moveTo(x - ux * 1.5, y - uy * 1.5); cx.lineTo(x + ux * 1.5, y + uy * 1.5); cx.lineTo(x + ux * 1.5 + nx * 4, y + uy * 1.5 + ny * 4); cx.lineTo(x - ux * 1.5 + nx * 4, y - uy * 1.5 + ny * 4); cx.closePath(); cx.fill() } }
   for (const b of B) { if (!sichtbar(b)) continue; for (const [x, y] of b.hof) { cx.fillStyle = 'rgba(70,140,60,.9)'; cx.beginPath(); cx.arc(x, y, 9 * px, 0, 7); cx.fill(); cx.lineWidth = 2 * px; cx.strokeStyle = '#fff'; cx.stroke() } }
   for (const [w, farbe, dick] of [[schwebe, '#e07b00', 3], [wahl, '#d00', 4]]) { if (!w) continue; cx.lineWidth = dick * px; cx.strokeStyle = farbe; cx.beginPath(); for (const i of w.idx) { const s = w.b.lin[i]; cx.moveTo(s[0], s[1]); cx.lineTo(s[2], s[3]) } cx.stroke() }
   if (zug.length) { const pts = zug.concat(fang ? [fang] : []); cx.lineWidth = 2 * px; cx.strokeStyle = '#0a5ad0'; cx.setLineDash([6 * px, 4 * px]); cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.stroke(); cx.setLineDash([]) }
@@ -250,8 +293,14 @@ function zeichne() {
 
 function info() { const el = document.getElementById('info'), n = B.filter(b => b.hand && istHand(b)).length;
   let t = '<b>Feld ' + Math.floor(maus.wx / 3) + ', ' + Math.floor(maus.wy / 3) + '</b> · ' + maus.wx.toFixed(1).replace('.', ',') + ' / ' + maus.wy.toFixed(1).replace('.', ',') + ' m<br>';
+  const wb = B.filter(b => b.hand && (warnungen(b).ohne || warnungen(b).lose || warnungen(b).hofz)).map(b => b.id);
+  if (wb.length) t += '<span class="warn"><b>Warnungen in Block ' + wb.join(', ') + '</b> (Block-Nr. oben eingeben)</span><br>';
   t += 'Modus: <b>' + ({ aus: 'Auswählen / Löschen', zei: 'Zeichnen', hof: 'Hof markieren', df: 'Durchfahrt setzen' })[modus] + '</b><br>Blöcke von Hand: <b>' + n + '</b><hr>';
-  const b = blockWahl; if (b) { const oe = offeneEnden(b).length; t += '<b>Block ' + b.id + '</b> · ' + b.viertel + '<br>' + b.nn + '<br>' + Math.round(b.flaeche).toLocaleString('de') + ' m² · ' + b.lin.length + ' Linienstücke · ' + b.hof.length + ' Hof · ' + b.df.length + ' Durchfahrt<br>' + (b.platz ? '<span class="warn">Platz – kein Bauland</span>' : b.hand ? '<b>von Hand</b>' : 'vom Generator') + (oe ? '<br><span class="warn">' + oe + ' Linienende(n) schließen nicht an</span>' : '') }
+  const b = blockWahl; if (b) { const oe = offeneEnden(b).length; t += '<b>Block ' + b.id + '</b> · ' + b.viertel + '<br>' + b.nn + '<br>' + Math.round(b.flaeche).toLocaleString('de') + ' m² · ' + b.lin.length + ' Linienstücke · ' + b.hof.length + ' Hof · ' + b.df.length + ' Durchfahrt<br>' + (b.platz ? '<span class="warn">Platz – kein Bauland</span>' : b.hand ? '<b>von Hand</b>' : 'vom Generator') + (oe ? '<br><span class="warn">' + oe + ' Linienende(n) schließen nicht an</span>' : '');
+    const w = warnungen(b), F = flaechen(b); t += '<br>' + F.fl.length + ' Grundstücke · Punkte: ' + F.df.filter(d => d === 'tor').length + ' Hoftor, ' + F.df.filter(d => d === 'haus').length + ' Durchfahrt';
+    if (w.ohne) t += '<br><span class="warn">' + w.ohne + ' Grundstück(e) ohne Straße (rot) – als Hof markieren oder Linie löschen</span>';
+    if (w.lose) t += '<br><span class="warn">' + w.lose + ' Punkt(e) ohne Hof (rot) – Hof markieren oder Punkt entfernen</span>';
+    if (w.hofz) t += '<br><span class="warn">' + w.hofz + ' Hof ohne Zugang (gelb umrandet) – Hoftor oder Durchfahrt setzen</span>' }
   else t += 'Block anklicken für Angaben.';
   el.innerHTML = t }
 let meldT = 0; function melde(t) { const el = document.getElementById('meldung'); el.textContent = t; el.style.display = 'block'; clearTimeout(meldT); meldT = setTimeout(() => el.style.display = 'none', 4000) }
@@ -303,7 +352,7 @@ try { const alt_ = localStorage.getItem('theblock-grundstuecke-hand'); if (alt_)
   if (n && !gleichStand) { const z = new Date(s.erzeugt || 0).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
     if (confirm('Im Browser liegt Arbeit, die nicht in dieser Datei steckt (' + n + ' Blöcke von Hand, ' + z + '). Laden?')) laden(s, 'Browser');
     else localStorage.setItem('theblock-grundstuecke-hand-alt', alt_) } } } catch (e) { }
-window.__ed = { B, BI, V, laden, stand, setzeModus, zuBlock, linieUnter, fangen, offeneEnden, blockAn }; window.__fertig = true;
+window.__ed = { B, BI, V, laden, stand, setzeModus, zuBlock, linieUnter, fangen, offeneEnden, blockAn, flaechen, warnungen }; window.__fertig = true;
 </script></body></html>'''
 
 if __name__ == '__main__':

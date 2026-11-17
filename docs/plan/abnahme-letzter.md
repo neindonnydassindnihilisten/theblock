@@ -1,15 +1,14 @@
-# Abnahme-Bericht 2026-11-17-1539 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-1633 (17.11.2026)
 
-Auftrag im Wortlaut: „Es wäre super wenn ich direkt innenhöfe/höfe markieren könnte. | Antworten vor 15:41: Eigenes Grundstück (Recommended) | Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt als beides"
+Auftrag im Wortlaut: „@grundstuecke-hand.json ziehs dir mal rein | 16:33: Ich habe nichts ganz gecheckt wie die durchfahrten funktionieren, deshalb habe ich diese manchmal an häuser, manchmal an den hofeingang gesetzt. manche höfe liegen direkt an straßen, da müssten wir insgesamt nochmal durchgucken damit es da keine unstimmigkeiten gibt | Antworten: 70 Blöcke bauen (Recommended) | Ja, mit Warnung (Recommended)"
 
-**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Hof markieren (Grundstück wird Hof) | ✔ erfüllt | 1 |
-| 2 | Tordurchfahrt setzen | ✔ erfüllt | 1 |
-| 3 | Prüfung Zugang (Front ab 6 m oder Durchfahrt) | ✔ erfüllt | 6 |
-| 4 | Test, Prüfer, Doku | ✔ erfüllt | 1 |
+| 1 | Datei geprüft und übernommen | ✔ erfüllt | 70 |
+| 2 | Ladetest, Sturzkarte, Spieldatei, Editor | ✔ erfüllt | RC 0 |
+| 3 | Editor zeigt Hoftor/Durchfahrt verschieden und warnt live | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,12 +21,12 @@ Auftrag im Wortlaut: „Es wäre super wenn ich direkt innenhöfe/höfe markiere
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 15:41, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 16:33, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1539 ohne neue Bauregel |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1633 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss d“ (vor 15:41) für 5 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „@grundstuecke-hand.json ziehs dir mal rein“ (16:33) für 5 gesperrte Dateien |

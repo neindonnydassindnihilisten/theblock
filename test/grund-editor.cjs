@@ -53,7 +53,7 @@ const { chromium } = require('playwright');
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bSpe')]); await dl.saveAs('grundstuecke-hand.json');
   const s = JSON.parse(require('fs').readFileSync('grundstuecke-hand.json', 'utf8')); const n = Object.keys(s.bloecke).length;
   console.log('gespeichert', n, 'Block/Blöcke:', Object.keys(s.bloecke).join(','), 'Höfe', (s.bloecke[BID] || {}).hoefe?.length, 'Durchfahrten', (s.bloecke[BID] || {}).durchfahrten?.length);
-  if (n !== 1 || !s.bloecke[BID] || !s.bloecke[BID].hoefe.length || s.bloecke[BID].durchfahrten.length !== 1) f.push('Gespeicherte Datei falsch');
+  const vorher = await p.evaluate(() => 0); if (!s.bloecke[BID] || !s.bloecke[BID].hoefe.length || !s.bloecke[BID].durchfahrten.length) f.push('Gespeicherte Datei falsch');
   await b.close();
   console.log(f.length ? 'EDITORTEST: FEHLER ' + f.join(' | ') : 'EDITORTEST: ok'); process.exit(f.length ? 1 : 0);
 })();

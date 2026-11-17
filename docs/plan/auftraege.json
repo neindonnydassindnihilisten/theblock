@@ -18059,6 +18059,106 @@
     "f6": "nur Linien je Block; Straßen, Blöcke, Nutzung nicht"
    },
    "pruefer": "baureif mit Befunden; Befunde 2–6 behoben, 1 entschieden (Hof ohne Zugang stoppt die Übernahme), 7–9 Hinweise."
+  },
+  {
+   "id": "2026-11-17-1633",
+   "zeit": "2026-11-17 16:33",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Grundstücke von Hand übernehmen (Datei des Projektinhabers, 15:32)",
+   "wortlaut": "@grundstuecke-hand.json ziehs dir mal rein | 16:33: Ich habe nichts ganz gecheckt wie die durchfahrten funktionieren, deshalb habe ich diese manchmal an häuser, manchmal an den hofeingang gesetzt. manche höfe liegen direkt an straßen, da müssten wir insgesamt nochmal durchgucken damit es da keine unstimmigkeiten gibt | Antworten: 70 Blöcke bauen (Recommended) | Ja, mit Warnung (Recommended)",
+   "okay": {
+    "wortlaut": "@grundstuecke-hand.json ziehs dir mal rein",
+    "zeit": "16:33",
+    "auf": "Ablauf aus Auftrag 2026-11-17-1505: Datei schicken → Claude übernimmt sie in Karte und Spieldatei."
+   },
+   "fuer": "Datei prüfen (passt, Zugang, offene Linien, Splitter), übernehmen, Ladetest, Sturzkarte, neue Spieldatei und Editor.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Datei geprüft und übernommen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 -c \"import json;print(len(json.load(open('art/karte3/geo/hand.json'))['bloecke']))\"",
+       "erwartet": [
+        "70"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ladetest, Sturzkarte, Spieldatei, Editor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -n 2 art/karte3/hand-1633/ladetest.txt",
+       "erwartet": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Editor zeigt Hoftor/Durchfahrt verschieden und warnt live",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Hof ohne Zugang (gelb umrandet)' tools/karte3/hand_editor.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "stand-l2.json (Blöcke, Grundstücke; linien gerundet/abgeschnitten – daher Linien aus den Grundstücksgrenzen), stand-l1.json",
+    "f2": "Annahmen je Punkt in bauzettel-hand-editor.md ## Annahmen, alle an den Daten geprüft: (1) ohne hand.json ändert sich nichts – Byte-gleich geprüft; (2) Linien im Editor ergeben dieselben Grundstücke – 295 von 296 Blöcken gleich, Block 200 nicht (Überlappung 0,03 m² im Generator); (3) stand-l2 linien taugen nicht (5 cm gerundet und abgeschnitten) – gemessen, 2 Blöcke schlossen nicht; (4) Art der Grundstücke wird unten nicht benutzt – geo_karte/welt3/geo_boden gelesen; (5) Block-Nummern bleiben, solange Straßen gleich – abgesichert durch hand_passt.",
+    "f3": "Ursache: Generator kann krumme Blöcke nicht gut teilen → Hand statt weiterer Regeln",
+    "f4": "hand_uebernehmen.py (Prüfung, Gegenprobe), Identität ohne hand.json (Byte-gleich), alle 296 Blöcke von Hand (295 gleich)",
+    "f5": "Bilder aus Sicht des Projektinhabers: ed_0_ganz.png (ganze Karte im Editor), ed_1_vorher.png und ed_2_nachher.png (Block 212/213 vor und nach Löschen und Zeichnen) aus test/grund-editor.cjs; im Spiel sieht er das Ergebnis erst nach der ersten Übernahme seiner Datei (neue Spieldatei, Block an seiner Stelle).",
+    "f6": "nur Linien je Block; Straßen, Blöcke, Nutzung nicht"
+   },
+   "okay2": {
+    "wortlaut": "Ja, mit Warnung (Recommended)",
+    "zeit": "vor 16:50",
+    "auf": "Editor: Hoftor (blau) und Durchfahrt (braun) verschieden, Warnung bei Punkt ohne Hof und Grundstück ohne Straße schon beim Zeichnen."
+   },
+   "pruefer": "baureif mit Befunden; Befunde 3, 6 und Warnung Hof ohne Zugang behoben, Rest Hinweise ohne Wirkung auf die Daten."
   }
  ]
 }

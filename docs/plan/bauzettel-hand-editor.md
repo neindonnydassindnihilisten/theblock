@@ -95,3 +95,19 @@ Urteil **baureif mit Befunden**. Behoben: lose Durchfahrten zählen nicht mehr a
 doppelt; Fangweite für Marken höchstens 4 m; Marke auf einer Linie geht an das Grundstück mit dem größeren Anteil um die Marke. **Neu: Hof ohne Zugang
 oder lose Durchfahrt stoppt die Übernahme** („eins von beidem muss da sein“). Offen (Hinweis): ob die Durchfahrt gerade durchs Haus in den Hof führt,
 wird nicht geprüft (tiefe Eckhäuser); alte Dateien ohne `hoefe` machen Grundstücke ohne Front zu `innen`.
+
+## Nachtrag: erste Datei des Projektinhabers (Auftrag 2026-11-17-1633)
+- Datei 15:32 (72 Blöcke) in `art/karte3/hand-eingang/grundstuecke-hand-1633.json`. Prüfung: alle 37 Höfe liegen selbst an der Straße (Front ab
+  5,5 m, Zugang da); 32 Punkte am Hof selbst (= **Hoftor**), 5 im Nachbarhaus (= **Durchfahrt**); Block 249: 2 Punkte ohne Hof; Block 255:
+  3 Grundstücke ohne Straße. Bild `art/karte3/hand-1633/pruefung.png`.
+- Antwort „70 Blöcke bauen“: übernommen ohne 249 und 255 (`grundstuecke-hand-1633-70.json` → `art/karte3/geo/hand.json`); im Editor bleiben alle 72.
+- Antwort „Ja, mit Warnung“: Editor rechnet die Grundstücke selbst (ebener Graph, Knoten 0,12 m), färbt Höfe grün und Grundstücke ohne Straße rot,
+  Punkte blau (Hoftor) / braun (Durchfahrt) / rot (ohne Hof), Warnungen im Infokasten; Info- und Hilfekasten lassen Klicks durch.
+- Dabei gefunden: Block 200 – eine Linie endete 1 cm neben einer Blockecke und lief gleich gerichtet wie die Blockkante; der Editor schloss die Fläche,
+  die Karte nicht (20 gegen 19 Grundstücke). Behoben im Generator: Linienenden bis 12 cm an Ecken, sonst an Linie/Rand ziehen (wie der Editor).
+  Gemessen danach: Editor = Karte in allen Blöcken; Generator-Blöcke mit unveränderten Linien: Anzahl gleich, höchstens 1,5 m² anders.
+- Zweiter Prüfer (1633, „baureif mit Befunden“): Editor rechnet Flächen erst ab 1 m² als Grundstück (wie `haare_weg`); Punkte weg von der Straße gelten als
+  lose (wie die Prüfung); neue Warnung **Hof ohne Zugang** (gelb umrandet). Hinweise ohne Wirkung auf die jetzigen Daten: Löcher in Blöcken, Schleifen
+  außerhalb, Linien unter 12 cm nebeneinander, vertauschte Ecken.
+- Warnungen im Editor jetzt: Block 116 (Hof des Generators, Front unter 5,5 m, nicht von Hand), 249 (2 Punkte ohne Hof), 255 (3 Grundstücke ohne Straße).
+  Die Übernahme meldet 9,1 m Linien ohne Wirkung (nicht untersucht).
