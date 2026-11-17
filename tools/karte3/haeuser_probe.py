@@ -22,10 +22,16 @@ if __name__ == '__main__':
         if k.get('f') and len(k['p']) != 4 and k.get('dachp'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
             K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['dachp'], unten=round(k['oben'] - 0.05, 2), oben=k['oben'], stock=1, dach=k['dach'], k=0, f=k['f'], fr=k['fr'], fn=k['fn']))
     neu = []
+    if not H.get('stellen'):                                              # ganze Stadt (Auftrag 2026-11-17-2350): Sprungpunkte an typischen Stellen
+        H['stellen'] = [('altstadt', 1262, 1644, 0), ('markt', 1160, 1650, 0), ('gruender', 1062, 642, 0), ('wohnhof', 1319, 1225, 0), ('platte', 1386, 401, 0),
+                        ('meile', 500, 1615, 0), ('gewerbe', 1880, 1160, 0), ('hafen', 600, 1780, 0), ('ostvorstadt', 1615, 1491, 0)]
+        SOLL.update({'meile': 'Meile: Kneipen, Spielhalle, Wettbüro, Club im Hinterhaus (nur Lage, Rohbau).', 'gewerbe': 'Gewerbe: Baumarkt, Autohändler, Getränkemarkt, Tankstelle, Hallen.',
+                     'hafen': 'Hafen West: Hallen, Fischhalle, Hafenkneipe Klabautermann.', 'ostvorstadt': 'Ostvorstadt: Blockrand, Alda, Läden an der Hauptstraße.'})
+        for k_ in SOLL: SOLL[k_] = SOLL[k_].replace('Probe 7', 'Stadt').replace('Probe 6', 'Stadt')
     for n, x, y, r in H['stellen']:
         if n not in SOLL: continue
         q = shapely.ops.nearest_points(SR, Point(x, y))[0]
-        neu.append(dict(n='Test: Häuser – ' + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=SOLL[n] + ' Probe: nur an sechs Stellen stehen Häuser.', fehlt='Bilder auf den Häusern, Läden, Sonderbauten; der Rest der Stadt'))
+        neu.append(dict(n=('Test: Stadt – ' if r == 0 else 'Test: Häuser – ') + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=SOLL[n] + (' Ganze Stadt mit Häusern und Läden (18.11.).' if r == 0 else ' Probe: nur an sechs Stellen stehen Häuser.'), fehlt='Bilder auf den Häusern und Läden, Sonderbauten' + ('' if r == 0 else '; der Rest der Stadt')))
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)

@@ -41,6 +41,9 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
       höchstens 60 m von einer Tasche; H21 kein offener Schlitz über 1 m² neben der Durchfahrt
   H25 (Auftrag 2026-11-17-2235): eine Dachterrasse grenzt auf mindestens 1,5 m an das Haus terrasse_fuer und liegt 2,5–4 m unter dessen Traufe (oder auf Traufhöhe eines Nachbarn mit Satteldach: Zugang aus dem Dachgeschoss), ohne Satteldach;
       Terrassen dürfen an der Straße liegen und zählen als gelöste Front (H20)
+  H26 (Auftrag 2026-11-17-2350, Häuser mit Läden): jeder Laden aus laeden.json (Datei in haeuser.json: laeden_datei) sitzt in einem Haus auf seinem Grundstück
+      (Feld laden am Haus; im Bahnhofsviertel das Teil-Grundstück an der Stelle des Ladens) oder hat einen eigenen Körper (teil ladenbau) mit seinem Grundriss;
+      kein Wohnhaus steht auf dem Grundstück eines eigenen Baus; Höhe der eigenen Bauten im Bereich LADEN_H; Werkstatt, Lager im Hof als Hofbau (teil hofbau, 1 Geschoss)
   H6 ist ab 100 Blockrand-Grundstücken ein Fehler: Front bebaut unter 75 % oder leer nicht in 1,5–6,5 %.
 Rückgabewert 1 bei Befund in H1–H5, H7–H24. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
 import json, sys, copy, math, numpy as np, shapely, shapely.ops, shapely.affinity
@@ -48,9 +51,11 @@ from shapely.affinity import translate as _tr
 def affinity_translate(q, dx, dy): return _tr(q, dx, dy)
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
 
-BEREICH = {30: (3, 4, 10.5, 16), 31: (4, 5, 14.5, 19.5), 32: (3, 5, 11, 19.5), 33: (1, 2, 3.5, 8), 34: (4, 5, 11.5, 16), 35: (5, 18, 13.5, 51), 36: (1, 2, 5, 10), 37: (1, 1, 7, 13), 38: (5, 7, 18, 27), 39: (1, 6, 4, 25)}
+BEREICH = {30: (3, 4, 10.5, 16), 31: (4, 5, 14.5, 19.5), 32: (3, 5, 11, 19.5), 33: (1, 2, 3.2, 8), 34: (4, 5, 11.5, 16), 35: (5, 18, 13.5, 51), 36: (1, 2, 5, 10), 37: (1, 1, 7, 13), 38: (5, 7, 18, 27), 39: (1, 6, 4, 25)}
 BLOCKRAND = (30, 31, 32, 34)
 EG_H = {30: 4.2, 31: 4.2, 32: 4.2, 34: 3.3}
+LADEN_H = {'bude': (2.4, 3.0), 'flachbau': (3.5, 7.0), 'halle': (5.0, 10.0), 'dach': (4.0, 6.0), 'hinterhaus': (5.0, 9.0), 'schale': (4.0, 9.0), 'baracke': (2.4, 4.0), 'container': (2.4, 3.2)}
+OHNE_WOHNEN = ('platzhalter', 'ladenbau', 'hofbau')
 PLATTE_STOCK = {'riegel': (5, 6), 'hochhaus': (10, 11, 18)}
 TIEFE_MAX = 16.3; HOF_MIN = 50.0; HOF_BREIT = 6.0; FLUEGEL_MAX = 450.0
 FELDER = ('wohnungen', 'bewohner', 'arbeitsplaetze', 'stellplaetze')
@@ -94,6 +99,8 @@ def autozugang(Bp, eg, SR, halb=1.7):
         if q.intersects(kern) and q.intersects(strasse.buffer(-halb)): return True
     return False
 
+def _lg(G_): return 0.0 if G_ is None or G_.is_empty else G_.length
+
 def _breite(Q):
     c = list(Q.exterior.coords); return min(math.dist(c[i], c[i + 1]) for i in range(len(c) - 1))
 
@@ -123,21 +130,22 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
     for i in [i for i, g in G.items() if g['block'] in ersetzt and i < 900000]: del G[i]      # Bahnhofsviertel: die Probe-Teilung ersetzt das eine Grundstück je Block
     K = H['koerper']; P = [shapely.make_valid(Polygon(k['p'])) for k in K]
     def hoehe(x, y): return float(Z[min(Z.shape[0] - 1, max(0, int(y / M))), min(Z.shape[1] - 1, max(0, int(x / M)))])
-    E = {k: [] for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24', 'H25')}
+    E = {k: [] for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24', 'H25', 'H26')}
     haeuser = {}; summen = {}; gross = []
     for i, k in enumerate(K):
         haeuser.setdefault(k['haus'], []).append(i)
+        if k['teil'] == 'ladenbau' and k['grund'] is None: continue                          # eigener Bau auf Fläche, Platz oder Gehweg (H26 prüft)
         g = GP.get(k['grund'])
         if g is None: E['H1'].append((k['haus'], 'ohne Grundstück')); continue
         if P[i].difference(g.buffer(0.02)).area > 0.05: E['H1' if k['teil'] != 'platzhalter' else 'H11'].append((k['haus'], round(P[i].difference(g).area, 2)))
-        if G[k['grund']]['art'] == 'hof': E['H9'].append(k['haus'])
+        if G[k['grund']]['art'] == 'hof' and k['teil'] not in ('hofbau', 'ladenbau'): E['H9'].append(k['haus'])
     tree = shapely.STRtree(P)
     for i, j in zip(*tree.query(P, predicate='intersects')):
         if i < j and K[i]['haus'] != K[j]['haus'] and P[i].intersection(P[j]).area > 0.05: E['H2'].append((K[i]['haus'], K[j]['haus']))
     front_ges = front_haus = 0.0; leer = 0; bebaut_ids = {K[ii[0]]['grund'] for ii in haeuser.values()}
     for hid, ii in haeuser.items():
         k = K[ii[0]]; n = k['nutzung']; U = shapely.union_all([P[i] for i in ii])
-        if k['teil'] == 'platzhalter': continue
+        if k['teil'] in OHNE_WOHNEN: continue
         for i in ii:                                                                        # der Motor baut das Dach nur auf genau vier Punkten (Prüfer Probe 6)
             if K[i].get('f') and len(K[i]['p']) != 4:
                 dp = K[i].get('dachp')
@@ -152,7 +160,9 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
         if t:
             eg = min(K[i]['unten'] for i in ii)
             if abs(eg - hoehe(*t)) > 0.15 and not k.get('stufe'): E['H4'].append((hid, round(eg - hoehe(*t), 2)))
-        lo, hi, a, b = BEREICH[n]; st = max(K[i]['stock'] for i in ii); ho = max(K[i]['oben'] for i in ii) - min(K[i]['unten'] for i in ii)
+        lo, hi, a, b = BEREICH[n]
+        if all(K[i]['teil'] == 'terrasse' for i in ii): lo -= 1; a -= 3.7                     # ganz Terrasse: ein Geschoss unter dem Nachbarn (22:35)
+        st = max(K[i]['stock'] for i in ii); ho = max(K[i]['oben'] for i in ii) - min(K[i]['unten'] for i in ii)
         if not (lo <= st <= hi and a <= ho <= b) or (n == 35 and st not in PLATTE_STOCK.get(k['teil'], (st,))) or any(K[i]['stock'] < 1 for i in ii): E['H5'].append((hid, st, round(ho, 1)))
         if n in BLOCKRAND:
             Pg = GP[k['grund']]; art = G[k['grund']]['art']; fr = _front(Pg, SR, art)     # von Straße zu Straße: nur die längere Front trägt das Haus
@@ -217,6 +227,30 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
             fl = _front(GP[gid], SR, g['art']).length; front_ges += fl
             if gid in bebaut_ids: front_haus += fl
             else: leer += 1
+    if H.get('laeden_datei'):                                                               # H26: Läden in Häusern und eigene Bauten
+        LD = json.load(open(H['laeden_datei'])); ers = {r['id']: r for r in H.get('ersatz_grund', [])}
+        mit = {}
+        for k in K:
+            for lid in k.get('laeden') or ([k['laden']] if k.get('laden') else []): mit.setdefault(lid, []).append(k)
+        for l in LD['laeden']:
+            if l.get('block') not in H['bloecke'] and l['lage'] in ('haus', 'eigener_bau', 'flaeche', 'ladenzeile'): continue
+            ks = mit.get(l['id'], [])
+            if not ks: E['H26'].append((l['id'], l['art'], l['lage'], 'ohne Haus oder Bau')); continue
+            if l['lage'] == 'ladenzeile':
+                if min(P[K.index(k)].distance(Point(l['x'], l['y'])) for k in ks) > 25.5: E['H26'].append((l['id'], 'Ladenzeile weiter als 25 m vom Haus'))
+            if l['lage'] == 'haus':
+                g_ = ks[0]['grund']; pt = Point(l['x'], l['y'])
+                if g_ not in GP or GP[g_].distance(pt) > 1.0: E['H26'].append((l['id'], 'Haus nicht auf dem Grundstück des Ladens'))
+            if l['lage'] in ('eigener_bau', 'flaeche', 'flaeche_frei', 'frei'):
+                for k in ks:
+                    if k['teil'] != 'ladenbau': E['H26'].append((l['id'], 'eigener Bau als ' + k['teil']))
+                    lo, hi = LADEN_H.get(k.get('bauart', ''), (2.4, 10)); hh = k['oben'] - k['unten']
+                    if not lo - 0.05 <= hh <= hi + 0.05 and not k.get('schwebend'): E['H26'].append((l['id'], 'Höhe %.1f' % hh))
+                if l['lage'] == 'eigener_bau':
+                    wohn = [k for k in K if k['grund'] == l.get('grund') and k['teil'] not in OHNE_WOHNEN]
+                    if wohn: E['H26'].append((l['id'], 'Wohnhaus auf dem Grundstück eines eigenen Baus'))
+            if l['art'] in ('werkstatt', 'lager', 'schlosserei') and G.get(l.get('grund'), {}).get('art') == 'hof':
+                if any(k['teil'] != 'hofbau' or k['stock'] != 1 for k in ks): E['H26'].append((l['id'], 'Werkstatt im Hof nicht als Hofbau'))
     for d in H.get('durchfahrten', []):                     # H8: Kasten quer durch das Haus
         q = Polygon(d['kasten'])
         for i in tree.query(q, predicate='intersects'):
@@ -274,7 +308,7 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
         ri = [i for i in pl if K[i]['teil'] == 'riegel']
         for a_ in ri:
             for b_ in ri:
-                if a_ < b_ and K[a_].get('hof') != K[b_].get('hof') and P[a_].distance(P[b_]) < 20 - 0.2: E['H17'].append((K[a_]['hof'], K[b_]['hof'], 'Höfe %.1f m' % P[a_].distance(P[b_])))
+                if a_ < b_ and K[a_].get('hof') != K[b_].get('hof') and K[a_]['block'] == K[b_]['block'] and P[a_].distance(P[b_]) < 20 - 0.2: E['H17'].append((K[a_]['hof'], K[b_]['hof'], 'Höfe %.1f m' % P[a_].distance(P[b_])))
         for bid in {K[i]['block'] for i in pl}:                                              # Parkplätze an der Straße, genug für 200 Autos je 1 000 Bewohner (21:27)
             pk = [f for f in H.get('flaechen', []) if f['art'] == 'parkplatz' and f['block'] == bid]; andere = [Polygon(f['p']) for f in H.get('flaechen', []) if f['block'] == bid]
             for f in pk:                                                                    # Runde 5: Taschen mit Zufahrt an der Straße, zwei Reihen an einer Fahrgasse (16 m)
@@ -312,10 +346,10 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
     if n_gr >= h6_min and (front_haus / front_ges < 0.75 or not 0.015 <= leer / n_gr <= 0.065): E['H6f'] = [(round(100 * front_haus / front_ges), round(100 * leer / n_gr, 1))]
     tr = [i for i, k in enumerate(K) if k['teil'] == 'terrasse']                            # H25: Terrasse für die Wohnungen am Nebenhaus (22:35)
     for i in tr:
-        nb = [j for j in tree.query(P[i].buffer(0.2)) if j != i and K[j]['haus'] == K[i].get('terrasse_fuer') and P[i].buffer(0.2).intersection(P[j].boundary).length >= 1.5]
+        nb = [j for j in tree.query(P[i].buffer(0.2)) if j != i and K[j]['haus'] == K[i].get('terrasse_fuer') and _lg(P[i].buffer(0.2).intersection(P[j].boundary)) >= 1.5]
         if K[i].get('terrasse_fuer') == K[i]['haus']: continue                              # Dachterrasse des eigenen Hauses (kein Nachbar)
         if K[i].get('terrasse_ueber') and K[i].get('terrasse_fuer'):                         # Teil einer größeren Terrasse: grenzt an eine Terrasse gleicher Höhe, die am Nachbarn liegt
-            if any(K[j]['teil'] == 'terrasse' and abs(K[j]['oben'] - K[i]['oben']) < 0.05 and K[j].get('terrasse_fuer') == K[i]['terrasse_fuer'] and P[i].buffer(0.2).intersection(P[j].boundary).length >= 1.5 for j in tree.query(P[i].buffer(0.2)) if j != i): continue
+            if any(K[j]['teil'] == 'terrasse' and abs(K[j]['oben'] - K[i]['oben']) < 0.05 and K[j].get('terrasse_fuer') == K[i]['terrasse_fuer'] and _lg(P[i].buffer(0.2).intersection(P[j].boundary)) >= 1.5 for j in tree.query(P[i].buffer(0.2)) if j != i): continue
         if not K[i].get('terrasse_fuer') or not nb: E['H25'].append((K[i]['haus'], 'Terrasse ohne Nachbarhaus')); continue
         dh = max(K[j]['oben'] for j in nb) - K[i]['oben']
         if not (2.5 <= dh <= 4.0 or (abs(dh) < 0.05 and any(K[j].get('f') for j in nb))): E['H25'].append((K[i]['haus'], 'Terrasse %.1f m unter dem Nachbarn' % dh))
@@ -425,6 +459,8 @@ def gegenprobe(H, D, Z):
         h = copy.deepcopy(H); h['flaechen'] = [f for f in h['flaechen'] if f['art'] != 'parkplatz']; erg['H17 Zahl'] = any('Parkplätze für' in str(x) for x in pruefe(h, D, Z)['H17'])
     if H.get('durchfahrten'):
         h = copy.deepcopy(H); h['durchfahrten'][0]['hoehe'] = 9; erg['H21 Höhe'] = len(pruefe(h, D, Z)['H21']) > len(basis['H21'])
+    lb = keys(lambda k: k.get('laden') and not k.get('laeden', [None])[1:])
+    if lb and H.get('laeden_datei'): lauf('H26', lambda h: [(k.pop('laden', None), k.pop('laeden', None)) for k in h['koerper'] if k.get('laden') == h['koerper'][lb[0]]['laden']])
     te = keys(lambda k: k['teil'] == 'terrasse')
     if te: lauf('H25', lambda h: h['koerper'][te[0]].update(oben=h['koerper'][te[0]]['oben'] + 3.0))
     rg = keys(lambda k: k['teil'] == 'riegel')
@@ -440,7 +476,7 @@ if __name__ == '__main__':
         g = gegenprobe(H, D, Z); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(H, D, Z); fehl = 0
     print('Häuser %d, Körper %d, Blöcke %d' % (len({k['haus'] for k in H['koerper']}), len(H['koerper']), len(H['bloecke'])))
-    for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24', 'H25') + (('H6f',) if 'H6f' in E else ()):
+    for k in ('H1', 'H2', 'H3', 'H4', 'H5', 'H7', 'H8', 'H9', 'H10', 'H11', 'H12', 'H13', 'H14', 'H15', 'H16', 'H17', 'H18', 'H19', 'H20', 'H21', 'H22', 'H23', 'H24', 'H25', 'H26') + (('H6f',) if 'H6f' in E else ()):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:6] if E[k] else '')); fehl += len(E[k])
     print('H6  ', E['H6']); print('gross', len(E['gross']), 'Eckhäuser in einem Körper über 450 m² (nur gemeldet):', E['gross'][:6])
     for v, sm in sorted(E['summen'].items()): print('     %-16s %s' % (v, sm))

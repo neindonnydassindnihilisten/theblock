@@ -19783,6 +19783,120 @@
     ]
    },
    "ergebnis": "342 Läden und Betriebe, 15 leer; Prüfung L1–L21 ohne Befund."
+  },
+  {
+   "id": "2026-11-17-2350",
+   "zeit": "2026-11-17 23:50",
+   "system": "generator",
+   "schritt": "laeden",
+   "lieferung": "Namensvorschläge (Platzhalter) für die Läden ohne Namen; danach Häuser in die ganze Stadt mit Läden, zweiter Prüfer",
+   "wortlaut": "1. passt erstmal | 2. finde ich gut | 3. schlag welche vor basierend auf echte läden passend zu den anderen als platzhalter | 4. Sehr gut",
+   "okay": {
+    "wortlaut": "3. schlag welche vor basierend auf echte läden passend zu den anderen als platzhalter",
+    "zeit": "23:50",
+    "auf": "Fragen 23:4x: Dichte, neue Bauformen, Namen, dann Häuser in die ganze Stadt (4. „Sehr gut“)."
+   },
+   "fuer": "Namen als Platzhalter in laeden.json; Häuser-Stadt folgt als eigener Schritt.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Namensvorschläge als Platzhalter für jeden offenen Laden, an echte Läden angelehnt, keiner doppelt, keine echte Marke (Prüfung L22 vorher)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/probe-laeden/laeden.json > /dev/null; echo $?",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Namensliste als Doc",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Platzhalter' docs/plan/ladennamen-karte3.md",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Häuser in die ganze Stadt mit den Läden (eigene Spieldatei), zweiter Prüfer",
+     "status": "teilweise",
+     "fehlt": "Stadt gebaut als dist/der-block-karte3-stadt.html; Hauptspieldatei noch nicht ersetzt – zweiter Prüfer „baureif mit Befunden“, drei Fragen offen (Terrassen begrenzen, Speichertiefe, 27 Blöcke ohne Autozufahrt).",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Stand und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short art/karte3/geo art/karte3/l3 dist/der-block-karte3.html | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10: Läden an Haupt-/Sammelstraßen und Ecken; Betriebe an Gleis und Wasser",
+     "zeit": "17.11., 22:50 – Abschnitte gelesen bzw. erneut gelesen (bauzettel-laeden-karte3 und ladenliste-v1 ganz, stadtbau-regeln Tabelle SB1–SB16, viertel-karte3 ganz um 18:30 selbst geschrieben, pruefer-vorlage ganz)"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiete und Nutzungen von Karte 3; Läden nur im Erdgeschoss der Bausätze oder als eigener Bau",
+     "zeit": "17.11., 22:50 – Abschnitte gelesen bzw. erneut gelesen (bauzettel-laeden-karte3 und ladenliste-v1 ganz, stadtbau-regeln Tabelle SB1–SB16, viertel-karte3 ganz um 18:30 selbst geschrieben, pruefer-vorlage ganz)"
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "Sie bekommen ein ganzes Grundstück und später ein eigenes Gebäude statt eines Erdgeschosses. Platziert werden sie vor allen anderen",
+     "regel": "Eigene Bauformen zuerst, dann Läden in normalen Häusern an Ecke/Haupt-/Sammelstraße; Ergebnis je Grundstück laden = {art, name, marke, eigener_bau, leer}; Prüfungen aus der Tabelle „Messen“",
+     "zeit": "17.11., 22:50 – Abschnitte gelesen bzw. erneut gelesen (bauzettel-laeden-karte3 und ladenliste-v1 ganz, stadtbau-regeln Tabelle SB1–SB16, viertel-karte3 ganz um 18:30 selbst geschrieben, pruefer-vorlage ganz)"
+    },
+    "docs/plan/ladenliste-v1.md": {
+     "zitat": "an Echtes angelehnt, satirisch, Denglisch erlaubt (`marken.md` 1); Ketten überall gleiches Schild; Einzelläden mit eigenem Namen",
+     "regel": "Ketten und Namen aus Abschnitt 0 (entschieden) und 2 (vorläufig); neue Arten ohne Namen (Namen fragen, CLAUDE.md 10)",
+     "zeit": "17.11., 22:50 – Abschnitte gelesen bzw. erneut gelesen (bauzettel-laeden-karte3 und ladenliste-v1 ganz, stadtbau-regeln Tabelle SB1–SB16, viertel-karte3 ganz um 18:30 selbst geschrieben, pruefer-vorlage ganz)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach dem Planbild",
+     "zeit": "17.11., 22:50 – Abschnitte gelesen bzw. erneut gelesen (bauzettel-laeden-karte3 und ladenliste-v1 ganz, stadtbau-regeln Tabelle SB1–SB16, viertel-karte3 ganz um 18:30 selbst geschrieben, pruefer-vorlage ganz)"
+    }
+   },
+   "vorab": {
+    "f1": "art/karte3/probe-laeden/laeden.json; marken.md Abschnitt 1–2 (Ton: an echte Marken angelehnt, satirisch, Denglisch; keine echten Personen).",
+    "f2": "Annahmen: rund 3 Läden und Betriebe je 1 000 geschätzte Bewohner (Leipzig 1972: rund 6 Verkaufsstellen je 1 000, nach 1990 weniger kleine Läden); Altstadt und Meile dichter; leer rund 5 %; Maße der eigenen Bauten – im Bauzettel, eigene Wahl.",
+    "f3": "Neues System nach Bauzettel; liegt im Generator (Daten), die Welt liest später nur.",
+    "f4": "tools/karte3/pruef_laeden.py vor dem Generator, mit Gegenprobe; Ausgangswert: leere Datei.",
+    "f5": "Planbild der ganzen Stadt plus Nahbilder an fünf Stellen; Spielbild erst mit den Häusern.",
+    "f6": "Kleinster Schritt: nur Namen in laeden.json und eine Namensliste als Doc."
+   },
+   "fehlt": "Hauptspieldatei erst nach den drei Antworten.",
+   "pruefer_vorab": "Urteil: baureif mit Befunden (Bericht 18.11., 00:22) – die Stadt kann als Rohbau Hauptspieldatei werden; nichts grundsätzlich falsch (keine Überlappung verschiedener Häuser über 0,5 m², nichts im Wasser, auf der Bahn oder auf der Fahrbahn, Ladetest ok). Muster: (1) Dachterrasse als Massenlösung – 780 Terrassenkörper an 424 Häusern, 261 über 100 m², 53 Häuser nur aus Terrasse und Zwickel (vor allem Nordvorstadt, G612, G600), 11 % der bebauten Fläche in Nord- und Hafenvorstadt; (2) Splitter: 23 Erdgeschoss-Körper 0,25–1,5 m breit neben Durchfahrten (H21), 81 Terrassen unter 2 m; (3) Speicher mit Terrasse/Zwickel; (4) 27 von 169 Blöcken ohne Autozufahrt in den Hof (H24); (5) stellplaetze nur in der Nordvorstadt gezählt, Platte 0; 3 237 Arbeitsplätze bei rund 81 500 Bewohnern. Eigene Prüfung: H20 71, H21 28, H24 27, H16 15 (Nordvorstadt), H17 8, Einzelfälle H2, H7, H8, H12, H14, H19. Lücken: Terrassen-Anteil und ganzes Haus als Terrasse ungeprüft; keine Mindestbreite für Körper; Überlappung im selben Haus ungeprüft; Buden gegen Gehweg; Größe von Speicher und Halle; H22 ohne Plausibilität. Hallen (36, 37), Ladenbauten, Hofbauten, Hochhäuser plausibel; Speicher 16 m tief eher knapp (echte 20–30 m, nicht nachgeprüft). Fragen: Terrassen begrenzen (kein ganzes Haus, höchstens rund 60 m²), Speichertiefe, die 27 Blöcke vorher beheben?",
+   "neue_regel": false,
+   "hinweis": "Stadt als eigene Datei; Hauptspieldatei folgt.",
+   "ergebnis": "Stadt mit 3 493 Häusern und 342 Läden in dist/der-block-karte3-stadt.html; Sturzkarte 0, Ladetest ok; zweiter Prüfer baureif mit Befunden."
   }
  ]
 }

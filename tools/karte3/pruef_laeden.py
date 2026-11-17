@@ -20,6 +20,8 @@ Aufruf: python3 tools/karte3/pruef_laeden.py <laeden.json> [--gegenprobe]
       Abschnitt 0 und Zuordnung Bauzettel Schritt 1); L17 Werkstatt, Lager, Schlosserei im Wohnviertel nur auf einem Hof-Grundstück; L18 Bude nicht an Fußweg, Weg oder Gasse
       (nächste Straße, unter 6 m breit) und nur an Gehwegen ab 4 m oder in der Fußgängerzone (Runde 3); L19 (Runde 3, ersetzt „20 m vom Blockrand“): Märkte, Hallen, Tankstellen höchstens 25 m von einer befahrbaren Straße und nicht auf Fahrbahn oder Weg – die Häuser der Platte weichen ihnen aus; L20 Schalenbau höchstens 40 m
       vom Wasser (Bauzettel: „am Wasser“); L21 jeder eigene Bau hat einen Grundriss p
+  L22 (23:50, Namensvorschläge): jeder offene Laden (nicht leer) trägt einen Namen; Namen außerhalb der Ketten kommen nur einmal vor; kein Name enthält einen
+      Kettennamen oder einen gesperrten echten Markennamen (ECHT)
   L11 Namen: Ketten tragen ihren beschlossenen Namen; Einzelläden ohne beschlossenen Namen tragen name = None (Namen werden gefragt, CLAUDE.md 10)
 Rückgabewert 1 bei Befund."""
 import json, sys, copy, math, collections
@@ -27,6 +29,7 @@ import shapely
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString
 
 ZUFAHRT = {'supermarkt', 'kaufhalle', 'discounter', 'baumarkt', 'getraenkemarkt', 'autohaendler', 'tankstelle', 'fischhalle'}
+ECHT = ['Aldi', 'Lidl', 'Penny', 'Netto', 'Edeka', 'Kaufland', 'KiK', 'C&A', 'Schlecker', 'Rossmann', 'Fielmann', 'Deichmann', 'Neckermann', 'TUI', 'MediaMarkt', 'Media Markt', 'Beate Uhse', 'Trinkgut', 'Getränke Quelle', 'Videoland', 'McDonald', 'Burger King', 'H&M', 'Esprit', 'New Yorker']
 MIN_HAUS = {'discounter': 400, 'supermarkt': 400, 'amt': 200, 'bank': 150, 'hotel': 300, 'post': 150}
 SOLL = {'Alda': 'Ostvorstadt', "E'DICKER": 'Altstadt', 'SHNIDL': 'Brache', 'Halbe Sachen': 'Gewerbe am Güterbahnhof', 'Fast wie neu': 'Gewerbe am Güterbahnhof',
         'Deutsch & Blank': 'Bahnhofsviertel', 'Pisser': 'Platte Ost', 'Saufland': 'Platte West', 'Speckschüttler': 'Hafenvorstadt mit der Meile', 'Glückssträhne': 'Hafenvorstadt mit der Meile',
@@ -69,7 +72,7 @@ class Strassen:
         return self.c[gid]
 
 def pruefe(LD, D, K, L):
-    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21')}
+    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22')}
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])
     G = {g['id']: g for g in D['grundstuecke']}; GP = {}
@@ -174,6 +177,10 @@ def pruefe(LD, D, K, L):
     for n, v in SOLL.items():
         da = [l for l in LL if l.get('name') == n]
         if not da or any(l['viertel'] != v for l in da): E['L16'].append((n, v, [l['viertel'] for l in da]))
+    nz = collections.Counter(l['name'] for l in LL if l.get('name') and not l.get('marke'))
+    E['L22'] = [(l['id'], l['art'], 'ohne Namen') for l in LL if not l.get('name') and not l.get('leer')] + [(n, k) for n, k in nz.items() if k > 1 and n not in KETTEN]
+    E['L22'] += [(l['id'], l['name'], 'Kettenname im Einzelladen') for l in LL if l.get('name') and not l.get('marke') and any(k in l['name'] for k in KETTEN - {'Fast wie neu'})]
+    E['L22'] += [(l['id'], l['name'], 'echte Marke') for l in LL if l.get('name') and l['name'] not in KETTEN and any(e.lower() in l['name'].lower() for e in ECHT)]
     E['summe'] = dict(gesamt=len(LL), je_lage=dict(collections.Counter(l['lage'] for l in LL)), leer=len(leer), im_haus=len(im_haus), gut_gelegen=gut,
                       ketten=len([l for l in LL if l.get('marke')]), ohne_namen=len([l for l in LL if not l.get('name')]))
     return E
@@ -223,6 +230,8 @@ def gegenprobe(LD, D, K, L):
     if sb: lauf('L20', lambda h: h['laeden'][sb[0]].update(x=1175, y=320))
     ebp = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('flaeche', 'flaeche_frei') and l.get('p')]
     if ebp: lauf('L21', lambda h: h['laeden'][ebp[0]].pop('p'))
+    nn = [i for i, l in enumerate(LD['laeden']) if l.get('name') and not l.get('marke')]
+    if len(nn) > 1: lauf('L22', lambda h: h['laeden'][nn[1]].update(name=h['laeden'][nn[0]]['name']))
     fr = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('frei', 'ladenzeile')]
     if len(fr) > 1: lauf('L12', lambda h: h['laeden'][fr[1]].update(x=h['laeden'][fr[0]]['x'] + 1, y=h['laeden'][fr[0]]['y']))
     return erg
@@ -235,6 +244,6 @@ if __name__ == '__main__':
     if '--gegenprobe' in a:
         g = gegenprobe(LD, D, K, L); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(LD, D, K, L); fehl = 0
-    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21'):
+    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22'):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:5] if E[k] else '')); fehl += len(E[k])
     print('Summe', E['summe']); sys.exit(1 if fehl else 0)

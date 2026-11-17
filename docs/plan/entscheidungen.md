@@ -1712,3 +1712,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „1. Ja 2. Alle wo es sinn macht 3. Realistisch gesehen bzw auch GTA style. Mindestens 90 wäre cool 4. Ein paar am Anfang nur“ – Zuordnung der Viertel bestätigt; eigene Bauformen wo sinnvoll; mindestens 90; wenige leere Läden.
 - Probe gebaut: 342 Läden und Betriebe (15 leer), nur Lage. Eigene Wahl zur Bestätigung: 3 je 1 000 Bewohner, 5 % leer, zwei Tankstellen, Mischung der Arten, neue Bauformen (`bauzettel-laeden-karte3.md`). Goldene Kruste bleibt die einzige Bäckerei (13 Filialen).
 - Neuer Schritt „laeden“ in `tools/start.py` (Leseliste).
+
+## 17.11.2026, 23:50 – Läden bestätigt, Namen als Platzhalter, Häuser in die Stadt (Auftrag 2026-11-17-2350)
+- „1. passt erstmal“ – 342 Läden und Betriebe bleiben. „2. finde ich gut“ – neue Bauformen (Getränkemarkt, Jugendtreff-Baracke, Fitness-Wellblechhalle, Schrottplatz, Discounter-Flachbau) bestätigt.
+- „3. schlag welche vor basierend auf echte läden passend zu den anderen als platzhalter“ – 257 Namensvorschläge, `ladennamen-karte3.md`.
+- „4. Sehr gut“ – Häuser in die ganze Stadt mit den Läden, davor zweiter Prüfer.
+
+## 18.11.2026, 00:22 – Häuser in der ganzen Stadt (Auftrag 2026-11-17-2350)
+- Stadt gebaut als eigene Datei `dist/der-block-karte3-stadt.html` (3 493 Häuser, 342 Läden und Betriebe); zweiter Prüfer: baureif mit Befunden. Hauptspieldatei erst nach drei Antworten (Terrassen begrenzen, Speichertiefe, 27 Blöcke ohne Autozufahrt).

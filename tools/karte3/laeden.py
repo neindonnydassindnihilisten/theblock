@@ -58,6 +58,63 @@ MIN_HAUS = {'discounter': 400, 'supermarkt': 400, 'amt': 200, 'bank': 150, 'hote
 BEZUG = {'Kiosk Am Anleger': 'Stadthafen', 'Bahnhofskiosk Gute Reise': 'Bahnhofsviertel', 'Kiosk Giebelblick': 'Platte', 'Plattenkrug': 'Platte', 'Hafenpelle': 'Hafen',
          'Zum Blauen Peter': 'Stadthafen', 'Klabautermann': 'Hafen West'}
 
+
+# Namensvorschläge als Platzhalter (Antwort 17.11., 23:50: „schlag welche vor basierend auf echte läden passend zu den anderen als platzhalter“; Ton nach marken.md 1:
+# an echte Läden angelehnt, satirisch, Denglisch; keine echten Personen). Vergabe der Reihe nach je Art; alles änderbar.
+VORSCHLAG = {
+ 'kneipe': ['Zum Durstigen Eck', 'Bierbrunnen', 'Zur Alten Pumpe', 'Tresenkönig', 'Pils-Oase', 'Zum Hopfenbrecher', 'Kneipe Kopfweh', 'Zum Schwarzen Kater', 'Zur Feuchten Ecke',
+            'Stammtisch-Eck', 'Zum Abgesang', 'Glas & Elend', 'Bierkutscher', 'Zum Lustigen Witwer', 'Zur Letzten Runde', 'Bierstübl Prost', 'Zum Kurzen', 'Zapfstelle',
+            'Bei Uschi', 'Bei Kalle', 'Zum Grauen Elefanten', 'Pilsbar Tiefgang', 'Zur Leberwurst', 'Gaststätte Volltreffer', 'Zum Goldenen Humpen', 'Schwemme',
+            'Zum Ewigen Deckel', 'Kneipe Anschreiben', 'Zum Gelben Hund', 'Zur Schaumkrone', 'Kumpelkneipe', 'Treffpunkt Tresen', 'Zum Kater danach', 'Bierquelle Ost',
+            'Bei Rosi', 'Zum Seebären', 'Klönstube', 'Nachtschoppen', 'Zum Wackeldackel', 'Zur Fahne', 'Gaststätte Wendepunkt', 'Zum Blauen Montag'],
+ 'imbiss': ['Döner King-Kong', 'Pizza Pronto Presto', 'Grill-Stübchen', 'Asia Wok & Roll', 'Broiler-Bude', 'Pommes-Palast', 'Kebap-Kaiser', 'Bratwurst-Baron',
+            'Fischbrötchen Hein', 'Schnitzel-Express', 'Imbiss Zum Fettnapf', 'Burger Kong', 'McDöner', 'Grillhütte Glut', 'Pizzeria Mamma Mia-Mia', 'Thai-Tanic',
+            'Bistro Halbe Portion', 'Soljanka-Stube', 'Ketwurst-Eck', 'Grilletta-Bude', 'Hähnchen-Hölle', 'Wok-Wunder', 'Falafel-Fritz', 'Frittenwerk Ost',
+            'Pfannen-Paule', 'Rostbratwurst Rudi', 'Bockwurst-Bahnhof', 'Gyros-Grotte', 'Snackbar Sättigung'],
+ 'friseur': ['Haarscharf', 'Schnittpunkt', 'Kamm & Schere', 'Salon Locke', 'Haarlekin', 'Vokuhila', 'Schnittstelle', 'Mähnen-Manufaktur', 'Haar-Atelier Dauerwelle',
+             'Kopfsache', 'Fönix', 'Haargenau', 'Schopf & Hopf', 'Frisierstube Strähnchen', 'Salon Pony', 'Coiffeur Chic-Chic', 'Spitzen-Schnitt', 'Haarige Zeiten',
+             'Kopfkino', 'Salon Kurz & Knapp', 'Waschen Schneiden Legen', 'Haar-Ruck', 'Locken-Lotte', 'Herrensalon Bartwuchs', 'Hairspray-Eck', 'Salon Föhnsturm', 'Kopf & Kragen'],
+ 'kiosk': ['Kiosk Kiezblick', 'Trinkhalle Feierabend', 'Kiosk Zur Haltestelle', 'Zigaretten & Zeitung Kruse', 'Büdchen Glück', 'Späti Sternschnuppe', 'Kiosk Kurz vor Acht',
+           'Lotto-Toto-Eck', 'Zeitungsbude Neueste Nachricht', 'Kiosk Pfandflasche', 'Trinkhalle Durstlöscher', 'Kiosk Ecke Eins', 'Kiosk Nachteule', 'Tabak & Tratsch',
+           'Kiosk Bunte Tüte', 'Kiosk Schnapsidee', 'Kiosk Zur Pumpe', 'Kiosk Halbe Stunde', 'Kiosk Brause-Bernd', 'Kiosk Kleingeld', 'Kiosk Lose & Lakritz', 'Kiosk Wechselgeld', 'Kiosk Endstation'],
+ 'cafe': ['Café Kaffeesatz', 'Eiscafé Venezia-Ost', 'Café Kuchenblech', 'Café Filterkaffee', 'Konditorei Sahneschnitte', 'Café Schwarzer Peter', 'Café Milchbart',
+          'Eiscafé Dolce Vita', 'Café Plausch', 'Café Bohnenstange', 'Café Zuckerstück', 'Café Kaffeeklatsch', 'Café Herrentorte'],
+ 'fleischer': ['Fleischerei Knorpel', 'Metzgerei Hackepeter', 'Fleisch & Wurst Krause', 'Fleischerei Speckseite', 'Wurstküche Wolle', 'Fleischerei Eisbein',
+               'Schlachterei Kotelett', 'Fleischerei Leberwurst-Lorenz', 'Wurst-Willi', 'Fleischerei Sülze', 'Fleischerei Schweinsohr'],
+ 'klamotten': ['Hä & Mmh', 'Neu Yorker', 'Esbrit', 'Jeans-Hölle', 'Boutique Bügelfalte', 'Zweite Hand', 'Mode-Eck Wendehals', 'Textil-Tempel', 'Mieder & Mehr', 'Jacken-Jochen'],
+ 'apotheke': ['Pillen-Paradies', 'Rezept-Apotheke', 'Adler-Apotheke Ost', 'Stern-Apotheke', 'Apotheke Zur Linderung', 'Brücken-Apotheke', 'Hafen-Apotheke',
+              'Apotheke Beipackzettel', 'Tor-Apotheke', 'Apotheke Nebenwirkung'],
+ 'troedel': ['An- & Verkauf Alles Muss Raus', 'Trödel-Oase', 'Gebraucht & Gut', 'Trödelkönig', 'Ramsch & Rarität', 'Zweitbesitz', 'Flohkiste', 'Krempel-Kalle',
+             'Trödelstube Omas Erbe', 'Fundgrube Ost'],
+ 'blumen': ['Blumen-Eck', 'Blütenzauber', 'Blumen Strauß', 'Grünzeug', 'Blumen-Bude Rosi', 'Floristik Vergissmeinnicht', 'Blumen Lieschen', 'Kranz & Gebinde', 'Blumen Welkner'],
+ 'lager': ['Lagerhaus Nord', 'Kistenlager Hansen', 'Großhandel Billig-Bau', 'Getränkelager Durst', 'Lagerhalle Paletten-Paul', 'Import-Export Schnell & Weg',
+           'Kühlhaus Frostbeule', 'Lager Kran & Kiste'],
+ 'elektro': ['Mediamaus', 'Elektro-Blitz', 'Radio Röhre', 'TV-Eck Bildstörung', 'Kabelsalat', 'Satelliten-Sepp', 'Elektro Kurzschluss'],
+ 'sonnenstudio': ['Sonnenbank Malibu-Ost', 'Bräunungsstudio Toaster', 'Solarium Sonnenbrand', 'Sun & Fun Studio', 'Sonnenstudio Karibik-Eck', 'Sonnenstudio Krebsrot', 'Solarium Südsee'],
+ 'videothek': ['Video-Welt', 'Film-Kiste', 'Videothek Rückspultaste', 'Video-Eck Kassettenkönig', 'Video-Insel', 'Videothek Spätvorstellung', 'Videothek Bandsalat-Verleih'],
+ 'werkstatt': ['Kfz-Werkstatt Ölwechsel', 'Autoschrauber Mike', 'Kfz-Schrauber & Söhne', 'Werkstatt Rostlaube', 'Reifen & Bremsen Kalle', 'Karosserie Beule', 'Kfz-Meister Kolben'],
+ 'reisebuero': ['Pfui Reisen', 'Neckmann Reisen', 'Reisebüro Fernweh', 'Reisestudio Weit Weg', 'Busreisen Kaffeefahrt', 'Reisebüro Malle-Ost'],
+ 'buchladen': ['Bücherwurm', 'Buchhandlung Eselsohr', 'Leseratte', 'Antiquariat Staubfänger', 'Buchladen Seitensprung'],
+ 'spaeti': ['Späti Mitternacht', 'Spätkauf Nachtfalter', 'Späti Zur Letzten Flasche', 'Spätkauf Rund um die Uhr', 'Späti Schlaflos'],
+ 'waschsalon': ['Waschsalon Feinwäsche', 'Waschcenter Trommelwirbel', 'Waschsalon Schaumschläger', 'Waschbar', 'Waschsalon Schonwaschgang'],
+ 'getraenke': ['Getränke-Pfütze', 'Durst-Express', 'Getränkeland Kiste', 'Flaschen-Fritz', 'Getränke Leergut'],
+ 'getraenkemarkt': ['Trinkschlecht'], 'optiker': ['Apolle Optik', 'Optik Durchblick', 'Brillen-Eck Kurzsicht', 'Optik Weitblick'],
+ 'uhren': ['Uhren & Schmuck Tick-Tack', 'Juwelier Glitzer', 'Goldschmiede Klunker'], 'drogerie': ['Rossfrau', 'Drogerie Dumm', 'Drogerie Duftmarke'],
+ 'schuhe': ['Teichmann Schuhe', 'Schuh-Eck Plattfuß', 'Schuhhaus Hühnerauge'], 'sexshop': ['Lust-Laden Rotlicht', 'Erotik-Eck Pikant'], 'tattoo': ['Tinte & Narbe', 'Tattoo Stichfest'],
+ 'schuhreparatur': ['Schuster Absatz', 'Schlüssel & Schuh Flink'], 'fahrschule': ['Fahrschule Vollgas', 'Fahrschule Anfahren', 'Fahrschule Kupplung'],
+ 'fischhalle': ['Fischhalle Frischer Fang'], 'gaststaette_schale': ['Gaststätte Teichrose'], 'pfandhaus': ['Pfandhaus Gold & Gier'], 'hotel': ['Hotel Zur Durchreise'],
+ 'post': ['Postamt'], 'schlosserei': ['Schlosserei Funkenflug'], 'reifen': ['Reifen-Ruck'], 'bootswerft': ['Bootsbau Leck'], 'schrottplatz': ['Schrott-Gott'],
+ 'currywurst': ['Curry-Uwe', 'Zur fetten Pelle', 'Darm & Charme', 'Curry 96', 'Pommes Schranke', 'Hafenpelle', 'Wurst-Case', 'Zum scharfen Eck', 'Fettfleck', 'Curry-Kalle', 'Wurstbude Mutti', 'Wurstwasser'],
+}
+
+def namen_vergeben(LL):
+    """Platzhalter-Namen für jeden offenen Laden ohne Namen (nicht leer, keine Kette); keiner doppelt."""
+    vergeben = {l['name'] for l in LL if l.get('name')}
+    for l in LL:
+        if l.get('name') or l.get('leer'): continue
+        for n in VORSCHLAG.get(l['art'], []):
+            if n not in vergeben: l.update(name=n, name_quelle='Vorschlag 17.11., 23:5x (Platzhalter)'); vergeben.add(n); break
+
 def baue(D, K, L):
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])   # Grundstücksrand = Hinterkante des Gehwegs
@@ -281,6 +338,7 @@ def baue(D, K, L):
     im_haus = [l for l in LL if l['lage'] == 'haus']
     for l in sorted(einzel, key=lambda l: wuerfel(l['grund'], 'leer'))[:max(2, round(0.05 * len(im_haus)))]:
         l.update(leer=True, art_vorher=l['art'], art='leer')
+    namen_vergeben(LL)
     return dict(stand='art/karte3/geo/stand-l2.json', ziel=ziel,
                 ziel_rechnung=dict(je_1000=JE_1000, faktor=FAKTOR, bewohner=BEWOHNER, betriebe=BETRIEBE), laeden=LL)
 

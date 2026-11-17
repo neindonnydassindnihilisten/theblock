@@ -1,0 +1,14 @@
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Stadt – altstadt {"y":5.960000038146973,"typ":1}
+Sprungpunkt 2 Test: Stadt – markt {"y":5.989999771118164,"typ":2}
+Sprungpunkt 3 Test: Stadt – gruender {"y":5.357000001271566,"typ":2}
+Sprungpunkt 4 Test: Stadt – wohnhof {"y":4.03000020980835,"typ":1}
+Sprungpunkt 5 Test: Stadt – platte {"y":8.053333059946695,"typ":2}
+Sprungpunkt 6 Test: Stadt – meile {"y":2.992000007629394,"typ":2}
+Sprungpunkt 7 Test: Stadt – gewerbe {"y":4.03899998664856,"typ":2}
+Sprungpunkt 8 Test: Stadt – hafen {"y":2.7543333292007444,"typ":2}
+Sprungpunkt 9 Test: Stadt – ostvorstadt {"y":3.778666639328003,"typ":2}
+Soll-Text: block|✕Test: Stadt – altstadtSoll: Altstadt (B
+LADETEST: ok

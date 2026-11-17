@@ -33,6 +33,7 @@ Aktuell. Hier steht, was gilt.
 | `uebergabe-zip.md` | Inhalt des Übergabe-Pakets vom 16.11. |
 | `uebergabe.md` | zuerst lesen: Stand, nächster Schritt, Befehle |
 | `ursachen.md` | Ursachenanalyse 14.11. – Lehren gelten, Beispiele sind Karte 2 |
+| `ladennamen-karte3.md` | Namensvorschläge (Platzhalter) für die Läden auf Karte 3 (17.11.) |
 | `verbindungen-karte3-haeuser.md` | Verbindungsplan Häuser ↔ Bevölkerung/NPC ↔ Parken (Vorschlag, 17.11.) |
 | `viertel-karte3.md` | Vorschlag: Gebiet → Bausatz |
 

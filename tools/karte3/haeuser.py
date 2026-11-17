@@ -1,7 +1,7 @@
 # Vorbild: SB7, SB8, SB9, SB12 – Häuser auf den Grundstücken (Lieferung B, bauzettel-haeuser-b.md); Probe 1 (Auftrag 2026-11-17-1858), Probe 2 (-1941), Probe 3 (-2044).
 """Baut Häuser als schlichte Körper aus den Grundstücken eines Stands (art/karte3/geo/stand-l2.json). Ändert den Stand nicht.
 
-Aufruf: python3 tools/karte3/haeuser.py --aus <ordner> [--stellen name:x:y:r,…]   (ohne --stellen: ganze Stadt – erst nach Okay)
+Aufruf: python3 tools/karte3/haeuser.py --aus <ordner> [--stellen name:x:y:r,…] [--laeden art/karte3/probe-laeden/laeden.json]   (ohne --stellen: ganze Stadt – Okay 17.11., 23:50 „4. Sehr gut“)
 Schreibt <ordner>/haeuser.json: koerper (je Körper: haus, grund, block, nutzung, teil, p, unten, oben, stock, dach, f/fr/fn, tuer, viertel, bausatz, fachwerk,
 wohnungen, bewohner, arbeitsplaetze, stellplaetze, laden_moeglich), ersatz_grund (Bahnhofsviertel), durchfahrten (Kasten, breite, hoehe, automatisch),
 flaechen (Platte: parkplatz mit zufahrt, spielplatz, kiosk), block_info, bloecke.
@@ -48,13 +48,13 @@ import pruef_haeuser as PH
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
 from shapely import affinity
 
-EG = {30: 4.2, 31: 4.2, 32: 4.2, 33: 3.3, 34: 3.3, 35: 2.8}; OG = {30: 3.6, 31: 3.6, 32: 3.6, 33: 2.9, 34: 2.9, 35: 2.8}
-STOCK = {30: (3, 4), 31: (4, 5), 32: (3, 5), 33: (1, 2), 34: (4, 5), 35: (5, 6)}
-TIEFE = {30: 13.0, 31: 13.0, 32: 12.0, 34: 12.0}
+EG = {30: 4.2, 31: 4.2, 32: 4.2, 33: 3.3, 34: 3.3, 35: 2.8, 38: 4.5}; OG = {30: 3.6, 31: 3.6, 32: 3.6, 33: 2.9, 34: 2.9, 35: 2.8, 38: 3.5}   # 38 Speicher: eigene Wahl (Speicher 5–7 Geschosse, 18–27 m)
+STOCK = {30: (3, 4), 31: (4, 5), 32: (3, 5), 33: (1, 2), 34: (4, 5), 35: (5, 6), 38: (5, 7)}
+TIEFE = {30: 13.0, 31: 13.0, 32: 12.0, 34: 12.0, 38: 16.0}
 BLOCKRAND = (30, 31, 32, 34); REST_MIN = 5.0; GIEBEL_MAX = 11.5
-ART = {30: 'kern', 31: 'altbau', 32: 'mitte', 33: 'einfach', 34: 'einfach', 35: 'platte', 39: 'kesselhaus'}
-BAUSATZ = {30: 'Giebelhaus', 31: 'Gründerzeit', 32: 'Gründerzeit einfach', 33: 'Siedlungshaus', 34: 'Nachkriegsbau', 35: 'Platte', 39: 'Einzelstück'}
-DACH = {30: 'rot', 31: 'braun', 32: 'braun', 33: 'rot', 34: 'rot', 35: 'flach', 39: 'grau'}
+ART = {30: 'kern', 31: 'altbau', 32: 'mitte', 33: 'einfach', 34: 'einfach', 35: 'platte', 36: 'halle', 37: 'halle', 38: 'hinterhaus', 39: 'kesselhaus'}
+BAUSATZ = {30: 'Giebelhaus', 31: 'Gründerzeit', 32: 'Gründerzeit einfach', 33: 'Siedlungshaus', 34: 'Nachkriegsbau', 35: 'Platte', 36: 'Halle', 37: 'Halle', 38: 'Speicher/Hafen', 39: 'Einzelstück'}
+DACH = {30: 'rot', 31: 'braun', 32: 'braun', 33: 'rot', 34: 'rot', 35: 'flach', 36: 'grau', 37: 'grau', 38: 'rot', 39: 'grau'}
 DF_H = 3.6; T_MAX = 16.0; HOF_MIN = 50.0; HOF_BREIT = 6.0
 def df_breite(n, auto): return (1.5 if n == 30 else 3.5) if auto else (2.5 if n == 30 else 3.5)
 WOHNUNG_M2 = 65.0; WOHN_ANTEIL = 0.8; PERSONEN = 1.9; LADEN_M2 = 40.0
@@ -103,12 +103,24 @@ def bahnhof_teilung(D, bloecke):
             gid += 1; aus.append(dict(id=gid, block=b['id'], nutzung=34, art=g['art'], p=GT._vl(g['P'])))
     return aus
 
-def baue(D, Z, L, stellen=None, M=3.0):
-    SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
+def baue(D, Z, L, stellen=None, M=3.0, LD=None):
+    SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb); G0 = {g['id']: g for g in D['grundstuecke']}
     def hoehe(x, y): return float(Z[min(Z.shape[0] - 1, max(0, int(y / M))), min(Z.shape[1] - 1, max(0, int(x / M)))])
     BL = {b['id']: b for b in D['bloecke']}; BP = {i: mp(b['p']) for i, b in BL.items()}
     wahl = {i for i, P in BP.items() if any(P.distance(Point(x, y)) < r for _, x, y, r in stellen)} if stellen else set(BP)
     ERS = bahnhof_teilung(D, wahl); ersetzt = {g['block'] for g in ERS}
+    LL = (LD or {}).get('laeden', []); EIGEN = {l['grund'] for l in LL if l['lage'] == 'eigener_bau'}       # Läden (Auftrag 2026-11-17-2350): eigene Bauten statt Wohnhaus
+    LADEN_AUF = {}
+    for l in LL:
+        if l['lage'] != 'haus': continue
+        gid = l['grund']
+        if G0.get(gid, {}).get('block') in ersetzt:                       # Bahnhofsviertel: Teil-Grundstück an der Stelle des Ladens
+            pt = Point(l['x'], l['y']); kand_ = [r for r in ERS if r['block'] == G0[gid]['block'] and r['art'] != 'hof']
+            if kand_: gid = min(kand_, key=lambda r: mp(r['p']).distance(pt))['id']
+        LADEN_AUF.setdefault(gid, []).append(l)
+    MEIDEN = {}                                                            # Grundrisse der Läden auf Platte-Blöcken: Riegel und Türme weichen aus
+    for l in LL:
+        if l.get('p') and l['lage'] == 'flaeche': MEIDEN.setdefault(l['block'], []).append(Polygon(l['p']))
     GR = [g for g in D['grundstuecke'] if g['block'] in wahl and g['block'] not in ersetzt] + ERS
     endstelle = Point(next(o['p'] for o in L['orte'] if 'Endstelle' in o['n']))
     FL = []; BINFO = {}
@@ -121,11 +133,17 @@ def baue(D, Z, L, stellen=None, M=3.0):
             if kk[0]['teil'] == 'platzhalter':
                 for k in kk: k.update(wohnungen=0, bewohner=0, arbeitsplaetze=0, stellplaetze=0)
                 continue
-            laden = False                                                          # Läden erst mit dem Bauzettel Läden (21:27 „4.“); Eckhäuser tragen nur laden_moeglich
+            laden = bool(kk[0].get('laden')) and not kk[0].get('laden_leer')       # Laden im Erdgeschoss (laeden.json, Auftrag 2026-11-17-2350)
+            if kk[0]['teil'] in ('ladenbau', 'hofbau'):
+                for k in kk: k.update(wohnungen=0, bewohner=0, arbeitsplaetze=max(1, round(sum(Polygon(x['p']).area for x in kk) / 40)) if k['teil'] != 'ladenbau' or k.get('bauart') != 'dach' else 2, stellplaetze=0)
+                continue
             gf = sum(Polygon(k['p']).area * k['stock'] for k in kk if k['teil'] != 'og') + sum(Polygon(k['p']).area * (k['stock'] - 1) for k in kk if k['teil'] == 'og')
             eg = sum(Polygon(k['p']).area for k in kk if k['teil'] in ('vorder', 'eg'))
+            if n in (36, 37, 38):                                              # Halle, Hafen, Speicher: keine Wohnungen, 1 Arbeitsplatz je 100 m² Grundfläche (eigene Wahl)
+                for k in kk: k.update(wohnungen=0, bewohner=0, arbeitsplaetze=max(1, round(sum(Polygon(x['p']).area for x in kk if x['teil'] != 'og') / 100)), stellplaetze=0)
+                continue
             wo = 1 if n == 33 else max(1, round(WOHN_ANTEIL * (gf - (eg if laden else 0)) / WOHNUNG_M2))
-            ap = max(1, round(eg / LADEN_M2)) if laden else 0
+            ap = max(1, round(min(eg, 400) / LADEN_M2)) if laden else 0    # 1 je 40 m² Laden (eigene Wahl), höchstens das Erdgeschoss bis 400 m²
             for k in kk: k.update(laden_moeglich=bool(kk[0].get('eck') and n in BLOCKRAND), wohnungen=wo, bewohner=round(wo * PERSONEN), arbeitsplaetze=ap, stellplaetze=1 if n == 33 else 0)
         for bid in wahl:
             if BL[bid]['nutzung'] not in BLOCKRAND: continue
@@ -150,14 +168,31 @@ def baue(D, Z, L, stellen=None, M=3.0):
             K.append(dict(haus=haus, grund=g['id'], block=g['block'], nutzung=g['nutzung'], teil=teil, p=ring(P), unten=round(unten, 2), oben=round(oben, 2), stock=stock,
                           art=ART[g['nutzung']], dach=kw.pop('dach', DACH[g['nutzung']]), viertel=BL[g['block']].get('viertel'), bausatz=BAUSATZ[g['nutzung']], k=1, **kw))
         for g in GR:
-            if g['art'] == 'hof': continue
+            if g['art'] == 'hof' and not LADEN_AUF.get(g['id']): continue
             n = g['nutzung']; P = mp(g['p']); P = max(teile(P), key=lambda q: q.area) if teile(P) else None
-            if P is None or n in (36, 37, 38): continue
+            if P is None: continue
+            if g['id'] in EIGEN: continue                                      # eigener Bau eines Ladens (ladenbauten)
+            if n in (36, 37):                                                  # Halle (Bauzettel Häuser: Gewerbe 1–2, Hafen 1 Geschoss, flach; 6 m vom Rand, eigene Wahl)
+                Q = P.buffer(-6, join_style=2); Q = max(teile(Q), key=lambda q: q.area) if teile(Q) else None
+                if Q is None or Q.area < 60: continue
+                Q = Q.simplify(1.0); st = 1 if n == 37 else 1 + (wuerfel(g['id'], 'h') < .4); hh = (9.0 if n == 37 else 6.0 if st == 1 else 9.0)
+                t_ = Q.exterior.interpolate(Q.exterior.project(shapely.ops.nearest_points(SR, Q.centroid)[0])); z = hoehe(t_.x, t_.y)
+                koerper('H%d' % g['id'], g, 'vorder', Q, z, z + hh, st, tuer=[round(t_.x, 2), round(t_.y, 2)], dach='grau'); continue
+            if g['art'] == 'hof' and LADEN_AUF.get(g['id']):                   # Werkstatt oder Lager im Hof: Hofbau (Schuppen), 1 Geschoss
+                Q = P.buffer(-1.5, join_style=2); Q = max(teile(Q), key=lambda q: q.area) if teile(Q) else None
+                if Q is not None and Q.area > 30:
+                    Q = Q.minimum_rotated_rectangle.intersection(Q); Q = max(teile(Q), key=lambda q: q.area); Q = vier_punkte(Q) or Q
+                    if Q.area > 400: Q = affinity.scale(Q, (400 / Q.area) ** .5, (400 / Q.area) ** .5)
+                    if Q.difference(P.buffer(-0.5)).area > 0.05: Q = max(teile(Q.intersection(P.buffer(-0.5, join_style=2))), key=lambda q: q.area)   # im eigenen Hof bleiben
+                    c_ = Q.centroid; z = hoehe(c_.x, c_.y); t_ = Q.exterior.interpolate(Q.exterior.project(shapely.ops.nearest_points(SR, c_)[0]))
+                    K.append(dict(haus='W%d' % g['id'], grund=g['id'], block=g['block'], nutzung=g['nutzung'], teil='hofbau', p=ring(Q), unten=round(z, 2), oben=round(z + 4.0, 2), stock=1,
+                                  art='schuppen', dach='flach', viertel=BL[g['block']].get('viertel'), bausatz='Hofbau', k=1, tuer=[round(t_.x, 2), round(t_.y, 2)]))
+                continue
             if n == 39:                                                   # Platzhalter: schlichter Körper in ungefährer Größe (Antwort 18:45)
                 for q in teile(P.buffer(-6, join_style=2))[:1]:
                     c = q.representative_point(); z = hoehe(c.x, c.y); koerper('P%d' % g['id'], g, 'platzhalter', q.simplify(0.5), z, z + 12, 3, dach='grau')
                 continue
-            if n == 35: _platte(g, P, hoehe, koerper, endstelle, BL[g['block']].get('viertel') == 'Platte Ost' and P.distance(endstelle) < 100, FL); continue
+            if n == 35: _platte(g, P, hoehe, koerper, endstelle, BL[g['block']].get('viertel') == 'Platte Ost' and P.distance(endstelle) < 100, FL, MEIDEN.get(g['block'], [])); continue
             front = P.boundary.intersection(SRb)
             if g['art'] == 'durch':                                           # von Straße zu Straße: Haus an der längeren Front, hinten Hof mit Tor zur zweiten Straße
                 fs = [l for l in getattr(shapely.ops.linemerge(front) if front.geom_type == 'MultiLineString' else front, 'geoms', [front]) if l.geom_type == 'LineString']
@@ -175,7 +210,7 @@ def baue(D, Z, L, stellen=None, M=3.0):
                 Q = Q.minimum_rotated_rectangle.intersection(Q).simplify(0.2); st = 1 + (wuerfel(g['id'], 's') < .5)
                 t_ = Q.exterior.interpolate(Q.exterior.project(Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))); z = hoehe(t_.x, t_.y)
                 koerper(haus, g, 'vorder', Q, z, z + hoehe_haus(n, st), st, tuer=[round(t_.x, 2), round(t_.y, 2)], **satteldach(Q, laengs=d, neigung=45)); continue
-            if not eck and wuerfel(g['id'], 'luecke') < 0.04: continue            # Baulücke (A23: 2–6 %)
+            if not eck and wuerfel(g['id'], 'luecke') < 0.04 and not LADEN_AUF.get(g['id']): continue   # Baulücke (A23: 2–6 %), nie auf einem Ladengrundstück
             voll = T <= (12.95 if g['block'] in hofnot and not eck else T_MAX)     # ganz bebaut nur bis 16 m (20:06); im Block ohne Hof bis 13 m
             t = TIEFE[n] if voll else max(8.0, min(TIEFE[n], T - REST_MIN - 0.5))  # sonst Resthof mindestens 5 m (Okay 19:41), 0,5 m Reserve für schräge Rückgrenzen
             V = P if voll else front.buffer(t).intersection(P)
@@ -245,6 +280,7 @@ def baue(D, Z, L, stellen=None, M=3.0):
                     hinten = [LineString(ab) for ab in _segs(P.boundary.difference(front.buffer(1))) if abs((ab[1][0] - ab[0][0]) * d[0] + (ab[1][1] - ab[0][1]) * d[1]) > 0.7 * math.dist(*ab) and front.distance(LineString(ab)) > 8]
                     F = Polygon([pt(s0, t), pt(s0 + w, t), pt(s0 + w, T), pt(s0, T)]).intersection(P).difference(V.buffer(0.01))
                     if hinten: F = F.difference(shapely.union_all(hinten).buffer(5.0))
+                    if dfs: F = F.difference(shapely.union_all(kasten).buffer(0.6))     # nicht in die Durchfahrt (Stadt 18.11.: H8)
                     for q in sorted(teile(F), key=lambda q: -q.area)[:1]:
                         if q.area > 30 and q.distance(V) < 0.1: koerper(haus, g, 'fluegel', q.simplify(0.05), z, z + hoehe_haus(n, st - 1), st - 1, dach='flach')
         return K, DFK
@@ -284,6 +320,18 @@ def baue(D, Z, L, stellen=None, M=3.0):
         K, DFK = lauf(auto)
         if zugang(K, auto): K, DFK = lauf(auto)
     terrassen(K)
+    for k in K:                                                            # Läden im Erdgeschoss (Feld laden am Haus)
+        ls = LADEN_AUF.get(k['grund'], [])
+        if ls and k['teil'] in ('vorder', 'og', 'eg', 'terrasse', 'zwickel', 'hofbau'): k.update(laden=ls[0]['id'], laeden=[x['id'] for x in ls], laden_art=ls[0]['art'], laden_name=ls[0].get('name'), laden_leer=ls[0].get('leer', False))
+    PB = [(i, Polygon(k['p'])) for i, k in enumerate(K) if k['teil'] in ('riegel', 'hochhaus')]
+    for l in LL:                                                           # Ladenzeile der Platte: im Erdgeschoss des nächsten Riegels oder Hochhauses (höchstens 25 m)
+        if l['lage'] != 'ladenzeile' or l.get('block') not in wahl: continue
+        pt = Point(l['x'], l['y']); kand_ = [(q.distance(pt), i) for i, q in PB if K[i]['block'] == l['block']]
+        if kand_ and min(kand_)[0] <= 25:
+            k = K[min(kand_)[1]]; k.setdefault('laeden', []).append(l['id']); k.setdefault('laden', l['id']); k.setdefault('laden_art', l['art']); k.setdefault('laden_name', l.get('name'))
+        else:                                                              # kein Haus in der Nähe (Riegel weichen aus): eigener kleiner Pavillon an der Stelle
+            K += ladenbauten([dict(l, lage='frei')], hoehe, BL, G0)
+    K += ladenbauten(LL, hoehe, BL, G0, meide=shapely.union_all([shapely.make_valid(Polygon(k['p'])).buffer(0) for k in K]))
     felder(K, DFK, BP)
     return dict(stand='art/karte3/geo/stand-l2.json', bloecke=sorted(wahl), koerper=K, ersatz_grund=ERS, durchfahrten=DFK, auto_durchfahrten=sum(len(v) for v in auto.values()),
                 hof_gekuerzt=sorted(hofnot), flaechen=FL, block_info=BINFO)
@@ -305,7 +353,7 @@ def terrassen(K):
     """Terrasse ein Geschoss unter dem höchsten Nachbarkörper, an den sie auf mindestens 3 m grenzt (eigene Wahl: so treten die Wohnungen dort hinaus);
     terrasse_fuer = Haus dieses Nachbarn; geht das nicht, auf dessen Traufhöhe (Zugang aus dem Dachgeschoss). Ohne solchen Nachbarn bleibt der Teil ein flacher Anbau (zwickel)."""
     PP = [Polygon(k['p']) for k in K]; tree = shapely.STRtree(PP); offen_ = []
-    grenzt = lambda i, j: PP[i].buffer(0.2).intersection(PP[j].boundary).length >= 1.5
+    grenzt = lambda i, j: PH._lg(PP[i].buffer(0.2).intersection(PP[j].boundary)) >= 1.5
     for i, k in enumerate(K):
         if k['teil'] != 'terrasse': continue
         nb = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse', 'eg', 'platzhalter', 'zwickel') and grenzt(i, j)]
@@ -330,6 +378,43 @@ def terrassen(K):
             t_ = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] == 'terrasse' and K[j]['haus'] == k['haus'] and grenzt(i, j)]
             andere = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse',) and grenzt(i, j)]
             if t_ and not andere: j = t_[0]; k.update(teil='terrasse', oben=K[j]['oben'], stock=K[j]['stock'], terrasse_fuer=K[j]['terrasse_fuer'], terrasse_ueber=K[j]['haus'], dach='flach')
+
+BAUART = {'baumarkt': ('halle', 7.5, 'halle'), 'getraenkemarkt': ('flachbau', 5.0, 'halle'), 'fischhalle': ('halle', 7.0, 'halle'), 'club': ('hinterhaus', 7.0, 'hinterhaus'),
+          'kaufhalle': ('flachbau', 5.0, 'einfach'), 'discounter': ('flachbau', 5.0, 'einfach'), 'supermarkt': ('flachbau', 5.0, 'einfach'), 'jugendtreff': ('baracke', 3.0, 'schuppen'),
+          'gaststaette_schale': ('schale', 6.0, 'kesselhaus'), 'fitness': ('halle', 6.0, 'halle'), 'currywurst': ('bude', 2.7, 'bude'), 'kiosk': ('bude', 2.7, 'bude')}
+
+def ladenbauten(LL, hoehe, BL, G0, meide=None):
+    """Eigene Bauten der Läden als schlichte Körper (Rohbau): Grundriss aus laeden.json, Höhe nach Bauart (eigene Wahl; Kiosk 2,7 m nach Entscheidung „Dachkanten
+    realistisch“). Tankstelle: Kassenhaus und ein Dach über den Säulen (schwebend, 4,5–5,2 m); Autohändler und Schrottplatz: Container auf offenem Platz."""
+    K = []
+    for l in LL:
+        if l['lage'] not in ('eigener_bau', 'flaeche', 'flaeche_frei', 'frei') or l['lage'] == 'haus': continue
+        g = G0.get(l.get('grund')); blk = l.get('block'); hid = 'B' + l['id']
+        if l['lage'] == 'frei':
+            x, y = l['x'], l['y']; Q = box(x - 1.5, y - 1.25, x + 1.5, y + 1.25)
+            if meide is not None and Q.buffer(0.3).intersects(meide):           # Bude nicht an der Hauswand: vom nächsten Haus wegrücken (bis 3 m)
+                q_ = shapely.ops.nearest_points(meide, Point(x, y))[0]; d_ = max(Point(x, y).distance(q_), 0.01); ux, uy = (x - q_.x) / d_, (y - q_.y) / d_
+                for f_ in (0.5, 1, 1.5, 2, 2.5, 3):
+                    Q2 = affinity.translate(Q, ux * f_, uy * f_)
+                    if not Q2.buffer(0.3).intersects(meide): Q = Q2; break
+        else: Q = Polygon(l['p']).buffer(-1.0, join_style=2) if l['lage'] == 'eigener_bau' else Polygon(l['p'])
+        Q = max(teile(Q), key=lambda q: q.area) if teile(Q) else None
+        if Q is None: continue
+        c = Q.centroid; z = hoehe(c.x, c.y)
+        def k_(P_, bauart, h, art, **kw):
+            return dict(haus=hid, grund=g['id'] if g else None, block=blk, nutzung=0, teil='ladenbau', p=ring(P_), unten=round(z + kw.pop('ab', 0), 2), oben=round(z + h, 2),
+                        stock=1, art=art, dach='flach', viertel=l['viertel'], bausatz='Laden: ' + l['art'], k=1, laden=l['id'], laden_art=l['art'], laden_name=l.get('name'), bauart=bauart, **kw)
+        if l['art'] == 'tankstelle':
+            kh = box(c.x - 4, c.y - 3, c.x + 4, c.y + 3); dach = box(c.x - 12, c.y - 8, c.x + 12, c.y + 8).intersection(Q)
+            K.append(k_(kh.intersection(Q) if Q.contains(kh) else Q.buffer(-2), 'flachbau', 3.6, 'imbiss'))
+            if dach.area > 50: K.append(k_(dach.difference(kh.buffer(0.5)) if False else dach, 'dach', 5.2, 'imbiss', ab=4.5, schwebend=True))
+            continue
+        if l['art'] in ('autohaendler', 'schrottplatz'):
+            K.append(k_(box(c.x - 6, c.y - 1.25, c.x + 6, c.y + 1.25).intersection(Q), 'container', 2.6, 'schuppen')); continue
+        ba, h, art = BAUART.get(l['art'], ('flachbau', 5.0, 'einfach'))
+        if l['lage'] == 'eigener_bau' and Q.area > 2500 and l['art'] != 'baumarkt': Q = affinity.scale(Q, (2500 / Q.area) ** .5, (2500 / Q.area) ** .5)   # Halle nicht größer als 2 500 m² (eigene Wahl)
+        K.append(k_(Q, ba, h, art))
+    return K
 
 def vier_punkte(Q):
     """Viereck mit genau vier Punkten innerhalb von Q (für das Satteldach im Motor): vereinfachen und so weit nach innen rücken, bis es in Q liegt. None, wenn es nicht geht."""
@@ -370,7 +455,7 @@ def gehrung(V, front, tiefe_):
     an jeder Ecke und jedem Knick auf der Winkelhalbierenden geschnitten. Jedes Frontstück ab 3 m ist ein Viereck (Trapez) mit First längs seiner Front; kürzere Stücke
     gehen in den Nachbarn auf; Stücke über 26 m werden gleich geteilt. Reste liegen hinter dem Band (flacher Anbau zum Hof).
     Gibt [(Körper, 'vorder' | 'zwickel', Firstrichtung)]."""
-    V = V.buffer(-0.004, join_style=2); aus = []; belegt = []; c = V.representative_point()
+    V = V.buffer(-0.012, join_style=2); aus = []; belegt = []; c = V.representative_point()
     lin = shapely.ops.linemerge(front) if front.geom_type == 'MultiLineString' else front
     for l in getattr(lin, 'geoms', [lin]):
         if l.geom_type != 'LineString' or l.length < 3: continue
@@ -473,7 +558,7 @@ def eckdach(V, front, tmax=16.0):
         else: aus.append((q, 'zwickel', None))
     return aus
 
-def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
+def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL, meiden=()):
     """Platte nach Entscheidung 20:06 und kartenregeln P1, P3, P6 (Vorbild archiv-1111/23, ohne Maßstab – Maße sind Annahmen):
     Block in Höfe von rund 105 m; je Hof vier Riegel (12 m tief, 8 m Ecklücken), 12 m vom Hofrand, also 24 m zwischen Höfen für Wohnweg und Parkplatz.
     Platte Ost an der Endstelle: Hochhauszeile im 50-m-Streifen zur Endstelle, 25 m auseinander, das mit 18 Geschossen der Endstelle am nächsten."""
@@ -485,7 +570,7 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
     W = math.dist(o, e1); Hh = math.dist(e1, e2); u = ((e1[0] - o[0]) / W, (e1[1] - o[1]) / W); v = ((e2[0] - e1[0]) / Hh, (e2[1] - e1[1]) / Hh)
     pt = lambda x, y: (o[0] + u[0] * x + v[0] * y, o[1] + u[1] * x + v[1] * y)
     rect = lambda xa, ya, xb, yb: Polygon([pt(xa, ya), pt(xb, ya), pt(xb, yb), pt(xa, yb)])
-    innen = P.buffer(-4); y_start = 0.0; gebaut = []; xg = (0, 0)
+    innen = P.buffer(-4).difference(shapely.union_all(list(meiden)).buffer(8)) if meiden else P.buffer(-4); y_start = 0.0; gebaut = list(meiden); xg = (0, 0)
     if tuerme:                                                     # Zeile: 4 × 18 m und 1 × 24 m, 25 m Abstand, in der Mitte der Kante das Hohe
         y0 = 10.0; L1 = 18 + 24 + 18 + 2 * 25                        # Gruppe: vorn 18, 24, 18 m; dahinter zwei mit 18 m in den Lücken; 25 m Abstand
         xs = LineString([o, e1]).project(endstelle); x = min(max(xs - L1 / 2, 10.0), W - 10.0 - L1); y1 = y0 + 24 + 22
@@ -522,9 +607,9 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
                 koerper('L%d_%d' % (g['id'], nr), g, 'riegel', Q, z, z + st * 2.8, st, tuer=[round(t[0], 2), round(t[1], 2)], hof=hof)
                 gebaut.append(Q)
             sp = rect(x0 + cw_ / 2 - 12, y0 + ch_ / 2 - 10, x0 + cw_ / 2 + 12, y0 + ch_ / 2 + 10); FL.append(dict(art='spielplatz', block=g['block'], hof=hof, p=ring(sp)))
-    _parken(g, P, W, Hh, rect, pt, gebaut, FL, (y_start - 10) if tuerme else None, gassen, y_start, xg)
+    _parken(g, P, W, Hh, rect, pt, gebaut, FL, (y_start - 10) if tuerme else None, gassen, y_start, xg, [y_start + j * ch for j in range(1, ny)])
 
-def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start, xg=(0, 0)):
+def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start, xg=(0, 0), y_gassen=()):
     """Parkplätze als Taschen (Runde 5; Wunschbild 20:06: Parkplatz zwischen den Blöcken; kartenregeln P6): 16 m breit = Fahrgasse und zwei Reihen,
     Zufahrt am Blockrand an der Straße; 3 m von jeder Hauswand. y_band: Streifen zwischen Hochhausgruppe und Höfen; x_gassen: Mitten der Gassen zwischen den Höfen."""
     zu = shapely.union_all(gebaut).buffer(3.0) if gebaut else Polygon(); innen = P.buffer(-1.0); rand = P.boundary
@@ -537,6 +622,8 @@ def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start, xg=(0,
         x = xg[1] + 3
         while x + 16 <= W - 12: kand.append((rect(x, 1, x + 16, min(51, y_band - 3)), pt(x + 8, 0))); x += 22
     kand += [(rect(x - 8, Hh - 51, x + 8, Hh - 1), pt(x, Hh)) for x in x_gassen]
+    kand += [(rect(x - 8, 1, x + 8, 51), pt(x, 0)) for x in x_gassen] if y_band is None else []        # Gasse auch vom anderen Ende (Blöcke ohne Hochhäuser)
+    kand += [(rect(1, y - 8, 51, y + 8), pt(0, y)) for y in y_gassen] + [(rect(W - 51, y - 8, W - 1, y + 8), pt(W, y)) for y in y_gassen]
     for q, zf in kand:
         q = q.intersection(innen).difference(zu); q = max(teile(q), key=lambda t_: t_.area) if teile(q) else None
         if q is None or q.interiors: continue
@@ -556,7 +643,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]; aus = a[a.index('--aus') + 1]; os.makedirs(aus, exist_ok=True)
     stellen = [(s.split(':')[0], float(s.split(':')[1]), float(s.split(':')[2]), float(s.split(':')[3])) for s in a[a.index('--stellen') + 1].split(',')] if '--stellen' in a else None
     D = json.load(open('art/karte3/geo/stand-l2.json')); Z = np.load('art/karte3/l3/hoehe.npy'); L = json.load(open('art/karte3/lage.json'))
-    H = baue(D, Z, L, stellen); H['stellen'] = stellen
+    ld = a[a.index('--laeden') + 1] if '--laeden' in a else None
+    H = baue(D, Z, L, stellen, LD=json.load(open(ld)) if ld else None); H['stellen'] = stellen; H['laeden_datei'] = ld
     json.dump(H, open(os.path.join(aus, 'haeuser.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     from collections import Counter
     print(json.dumps(dict(bloecke=len(H['bloecke']), haeuser=len({k['haus'] for k in H['koerper']}), koerper=len(H['koerper']), teile=dict(Counter(k['teil'] for k in H['koerper'])), satteldach=sum(1 for k in H['koerper'] if k.get('f')),
