@@ -23,7 +23,7 @@ CB = WK.zellen(BRUCH)
 def hoehe(x, z): return float(WK.hoehe(Z, BRUCH, M, x, z, CB)[0])
 
 # ---------- Körper (Damm, Bahnbrücken, Bahnhof, Wehr, Stützen, Brücke, Geländer) – genau wie die Karte sie angibt ----------
-ARTEN = []; DAECHER = ['flach', 'grau', 'gleis', 'fahrbahn']
+ARTEN = []; DAECHER = ['flach', 'grau', 'gleis', 'fahrbahn', 'gehweg']
 HAUS = []
 for nr, b in enumerate(K['koerper']):
     if b['art'] not in ARTEN: ARTEN.append(b['art'])

@@ -412,6 +412,17 @@ def haare_weg(U, unter=1.0):
         if nb is not None: nb['P'] = shapely.union_all([nb['P'], q])
     return U
 
+def anpassen(U, Pb):
+    """L2-Grundstücke an einen leicht veränderten Block anpassen: auf den Block zuschneiden, neue Reststücke an das Grundstück mit der längsten gemeinsamen Grenze."""
+    for g in U: g['P'] = g['P'].intersection(Pb)
+    U = [g for g in U if g['P'].area > .01]
+    rest = Pb.difference(shapely.union_all([g['P'] for g in U]))
+    for q in getattr(rest, 'geoms', [rest]):
+        if q.is_empty or q.area < 1e-4: continue
+        nb = max(U, key=lambda g: g['P'].boundary.intersection(q.buffer(.05)).length)
+        nb['P'] = shapely.union_all([nb['P'], q])
+    return U
+
 def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
     # alt: Grundstücke der Teilung L2; ist sie gegeben, behalten alle nicht einfachen Blöcke ihre L2-Grundstücke (Mischung)
     NZ = {u['code']: u for u in K['nutzungen']}; Z, S = GT.zugang(K, D); ZB = Z.buffer(GT.AN); shapely.prepare(ZB)
@@ -423,8 +434,14 @@ def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
         if nur is not None and not any(Pb.distance(Point(x, y)) < r for x, y in nur): continue
         if b.get('platz'): continue
         u_ = dict(NZ.get(b['nutzung'], dict(teilung='ganz', min=0, ziel=0, max=0)), code=b['nutzung'])
+        U = None
         if alt is not None and b['id'] in AB and not block_einfach(Pb, u_, ZB):
             U = [dict(P=GT.vv(g['p']), art=g['art'], gang=g.get('gang'), l2=True) for g in AB[b['id']]]
+            dif = shapely.union_all([g['P'] for g in U]).symmetric_difference(Pb).area
+            if dif >= 100: U = None                                  # Block stark verändert: neu teilen
+            elif dif >= 1.0: U = anpassen(U, Pb)                     # leicht verändert (Straßenende gekürzt, Auftrag 2026-11-17-1231): L2-Grundstücke an die neue Blockform
+            # unter 1 m²: Rundung der L2-Grundstücke, unverändert übernehmen (erster Versuch mit 0,01 m²: Lücken 336 m², spitze Winkel 8 → 215)
+        if U is not None: pass
         else: U = haare_weg(teile_block(Pb, u_, ZB))
         for g in U:
             gs.append(dict(id=gid, block=b['id'], nutzung=b['nutzung'], art=g['art'], p=GT._vl(g['P']), **({'gang': True} if g.get('gang') else {}))); gid += 1

@@ -116,23 +116,27 @@ def ufer_glatt(L, D, T, aus):
     Geländefläche des Motors (bilinear zwischen Feldmitten) genau wiedergegeben, so liegt die Uferlinie auf dem Vieleck statt auf den Feldern. Straßen, Mauern
     (Bruchkanten) und der Teichgraben bleiben. Gibt die Zone für die Wassermaske (welt3.py) und die Zahl der geänderten Felder zurück."""
     M = L['massstab_m']; Z = np.load(os.path.join(aus, 'hoehe.npy')); BR = np.load(os.path.join(aus, 'bruch.npy')); N = Z.shape[0]
+    SP = np.load(os.path.join(aus, 'spiegel.npy'))   # Spiegel im Uferband nach dem Vieleck (am Wehr fehlte er auf Wasserfeldern, die im alten Raster Land waren)
     Wn = {w['n']: w for w in L['wasser']}; zonen = []; n = 0
-    graben = Polygon(Wn['Teichgraben']['p']).buffer(9)
+    graben = Polygon(Wn['Teichgraben']['p']).buffer(1.5)   # nur der Graben selbst (Ufermauern); vorher 9 m – das ließ das Teichufer am Wehr wellig (Auftrag 2026-11-17-1231)
     jj, ii = np.nonzero(np.ones((N, N), bool)); X = (ii + .5) * M; Y = (jj + .5) * M
     for name, wo in (('Stadtteich', None), ('Strom', 1630)):
         sp = Wn[name]['spiegel']; P = Polygon(Wn[name]['p']); rand = P.boundary
         rand = rand.intersection(shapely.box(1, 1, N * M - 1, N * M - 1))       # der Kartenrand ist kein Ufer (zweiter Prüfer 1136, Befund 2)
         if wo is not None: rand = rand.intersection(shapely.box(wo, 0, 1e5, 1e5))
-        band = rand.buffer(UFER_BAND + M).difference(graben); zonen.append(rand.buffer(UFER_BAND).difference(graben))
-        m = shapely.contains_xy(band, X, Y) & ~np.isin(T[jj, ii], (1, 2)) & (BR[jj, ii] == 0)
+        band = rand.buffer(UFER_BAND + M).difference(graben); zo = rand.buffer(UFER_BAND).difference(graben)
+        if wo is not None: band = band.intersection(shapely.box(wo, 0, 1e5, 1e5)); zo = zo.intersection(shapely.box(wo, 0, 1e5, 1e5))   # nicht in die Grabenmündung (flache Bank, Prüfer 1231)
+        zonen.append(zo)
+        m = shapely.contains_xy(band, X, Y) & ~np.isin(T[jj, ii], (1, 2)) & ((BR[jj, ii] == 0) | shapely.contains_xy(P.buffer(M / 2), X, Y))   # Mauerfelder nur bis ein halbes Feld vom Ufer (Krone vor dem Wehr); die Mauer zum Graben bleibt
         if not m.any(): continue
         x, y, j, i = X[m], Y[m], jj[m], ii[m]
         s = shapely.distance(P.boundary, shapely.points(x, y)) * np.where(shapely.contains_xy(P, x, y), -1, 1)
         z = np.clip(sp + UFER_NEIGUNG * s, sp - 1.5, None)
         z = np.where(s > 0, np.maximum(z, sp + .02), z)   # Land mindestens 2 cm über dem Spiegel: sonst rundet die Spieldatei auf den Spiegel und das Feld verliert den Randspiegel (Befund 5)
-        alt = Z[j, i]; neu = np.where(s > 0, np.minimum(alt, z), np.maximum(alt, z))   # Land höchstens so hoch, Wassergrund höchstens so tief wie die Neigung
+        alt = Z[j, i]; neu = np.where(s > 0, np.maximum(np.minimum(alt, z), sp + .02), z)   # Land nur senken (nie anheben: sonst Kamm am Bandrand, Prüfer 1231), Wasserfelder in beide Richtungen (am Wehr lagen sie noch auf Land-Höhe 2,65 m)
         n += int((np.abs(neu - alt) > .005).sum()); Z[j, i] = neu
-    np.save(os.path.join(aus, 'hoehe.npy'), Z.astype(np.float32))
+        SP[j[s < M], i[s < M]] = sp   # Spiegel bis ein Feld außerhalb; die Wassermaske (welt3) schneidet ihn genau am Vieleck
+    np.save(os.path.join(aus, 'hoehe.npy'), Z.astype(np.float32)); np.save(os.path.join(aus, 'spiegel.npy'), SP)
     return shapely.union_all(zonen), n
 
 def orte(K, D, T, M):

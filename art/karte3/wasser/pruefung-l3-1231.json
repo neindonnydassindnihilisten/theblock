@@ -1,0 +1,240 @@
+{
+ "ordner": "art/karte3/l3",
+ "geo": true,
+ "gegenprobe": false,
+ "P9a": {
+  "felder_anders": 2,
+  "ohne_klasse": 0,
+  "wegfelder_ausnahme": 491,
+  "beispiele": [
+   [
+    1165,
+    1660,
+    2,
+    8
+   ],
+   [
+    1120,
+    1696,
+    2,
+    8
+   ]
+  ]
+ },
+ "P9b": {
+  "geaendert": 1060,
+  "grenze_stand_a_falsch": 1062,
+  "ausserhalb_der_grenze": 0,
+  "ausserhalb_beispiele": [],
+  "tabelle": {
+   "2→3": 471,
+   "3→8": 284,
+   "2→8": 266,
+   "1→2": 22,
+   "8→2": 12,
+   "3→2": 4,
+   "8→3": 1
+  }
+ },
+ "P9c": {
+  "grundstuecke_ohne_weg": 0,
+  "beispiele": [],
+  "wegenetze_ab_10_feldern": 1
+ },
+ "P8": {
+  "m2": {
+   "strassenraum": 1.2,
+   "gruen": 0.0,
+   "wasser": 1366.5,
+   "grundstueck": 0.0,
+   "platz": 0.0
+  },
+  "summe_m2": 1367.7,
+  "stellen": [
+   [
+    0,
+    420,
+    "strassenraum",
+    3
+   ],
+   [
+    2,
+    619,
+    "strassenraum",
+    3
+   ],
+   [
+    1,
+    619,
+    "strassenraum",
+    3
+   ],
+   [
+    2226,
+    724,
+    "strassenraum",
+    3
+   ],
+   [
+    2226,
+    724,
+    "strassenraum",
+    3
+   ],
+   [
+    2001,
+    951,
+    "strassenraum",
+    3
+   ],
+   [
+    2001,
+    951,
+    "strassenraum",
+    3
+   ],
+   [
+    2001,
+    952,
+    "strassenraum",
+    3
+   ],
+   [
+    2001,
+    952,
+    "strassenraum",
+    3
+   ],
+   [
+    2057,
+    925,
+    "strassenraum",
+    3
+   ],
+   [
+    2170,
+    865,
+    "strassenraum",
+    3
+   ],
+   [
+    2170,
+    866,
+    "strassenraum",
+    3
+   ],
+   [
+    2172,
+    866,
+    "strassenraum",
+    3
+   ],
+   [
+    2172,
+    866,
+    "strassenraum",
+    3
+   ],
+   [
+    2113,
+    896,
+    "strassenraum",
+    3
+   ],
+   [
+    2113,
+    896,
+    "strassenraum",
+    3
+   ],
+   [
+    2113,
+    897,
+    "strassenraum",
+    3
+   ],
+   [
+    2114,
+    897,
+    "strassenraum",
+    3
+   ],
+   [
+    2113,
+    897,
+    "strassenraum",
+    3
+   ],
+   [
+    1631,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1631,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1632,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1632,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1629,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1629,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1630,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1630,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1630,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1630,
+    1574,
+    "wasser",
+    3
+   ],
+   [
+    1631,
+    1574,
+    "wasser",
+    3
+   ]
+  ]
+ },
+ "P8g": {
+  "abweichung_breiter_1cm_m2": 0.0,
+  "auf_strassenraum_breiter_1cm_m2": 0.0
+ }
+}

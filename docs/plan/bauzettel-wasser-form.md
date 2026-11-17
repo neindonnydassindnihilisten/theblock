@@ -61,6 +61,14 @@ Stand 17.11.2026, 02:38 · Auftrag 2026-11-17-0225 (Antwort „4. Ja“: eigener
 - Probe 3 übernommen: `art/karte3/l3` und `dist/der-block-karte3.html` neu (Byte-gleich mit der geprüften Probe; Ladetest, Sturzkarte 0; P8/P9 wie vorher).
 - Offen: Schwimmen gibt es im Motor nicht (Wasserfelder gesperrt, `welt_motor.html` Z. 266) → Bauzettel flaches Wasser / Schwimmen. Teichufer am Wehr noch wellig (Zone ohne 9 m um den Teichgraben). Brücke und Wendeplatten: Ursachen im Auftrag 1210.
 
+## Wehr, Brücke, Wendeplatten (Auftrag 2026-11-17-1231, „einverstanden mit allem“; bis 13:14)
+- **Vorher geprüft:** Generator, L1 und L2 erzeugen den Stand Byte-gleich (ganze Kette reproduzierbar).
+- **Teichufer am Wehr** (`geo_karte.ufer_glatt`): Ausnahme nur noch der Graben selbst (1,5 m statt 9 m); Wasserfelder im Uferband auf die Neigung (am Wehr lagen sie noch auf Land-Höhe 2,65 m), Land nur senken (mind. Spiegel + 2 cm); Mauerfelder bis ein halbes Feld vom Ufer; Spiegel im Band bis ein Feld außerhalb; Strom-Band nur östlich x 1630. Zone Teich/Ufer Ost: Land im Vieleck 3,2 m², weitester Punkt 0,57 m, Gruben 0.
+- **Brücke** (`gen.py`): Platte nur über den Wasserfeldern + 1 m je Seite, drei Streifen (Gehweg, Fahrbahn, Gehweg), eine Höhe (Mittel der Straße + 2 cm) auch für `deck()`; Motor: Dach „gehweg“ und eine Helligkeit für Brücken (nur Ergänzung).
+- **Wendeplatten** (`netz.py`): Straße endet auf der Achse dort, wo sie dem Kreismittelpunkt am nächsten ist (ungerundet). L1: kein Block geändert, Straßenraum nur an den drei Wendeplatten Hafen West (7,45 m²); L2 gleich, nur Nummerntausch 3013/3014 in Block 279 (Umriss beginnt an anderer Ecke).
+- **Zweiter Prüfer Runde 1: nicht baureif** (Rundung drehte Straßen → Nadel 85 m; Kamm 17 cm; Streifen auf drei Höhen; Auflager ungleich; Bank an der Mündung) – alles an der Ursache behoben. Sturzkarte 0. Bilder `art/karte3/wasser/1231-vorher-nachher.png`.
+- Offen: Grünzwickel an den Wendeplatten zur Kaimauer (Pflaster? – Bauzettel Kai/Ecken); Landkeil 0–1,1 m vor dem Wehr (Ufer läuft schräg zur Wehrwand).
+
 ## Grenzen und Risiken
 - Unter dem Wasser liegt heute das Gelände aus Feldern. Wo das Vieleck über ein Landfeld ragt, könnte man auf Wasser stehen. Das wird mit der Sturzkarte und P9 gemessen.
 - **Nicht geprüft:** wie hoch die Brücken in Karte 3 über dem Wasser liegen. In `karte.json` gibt es eine Brücke (Teichgrabenbrücke); Kaistraße und Wallring liegen am Wasser. Messen vor dem Plan für Boote.

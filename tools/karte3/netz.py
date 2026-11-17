@@ -700,4 +700,11 @@ def bauen(L, T, WASSER, X, Y, flaeche, haupt, plaetze_masken, G, M, rng):
             cx_, cy_ = best_[1]; d = np.hypot(X - cx_, Y - cy_)
             T[(d <= R + s_['sw']) & np.isin(T, (3, 8))] = 2; T[(d <= R) & np.isin(T, (2, 3, 8))] = 1
             WK.append(dict(x=round(float(cx_), 1), y=round(float(cy_), 1), r=R, sw=s_['sw'], strasse=s_['n'], ende=ie))
+            # Die Straße endet, wo ihre Achse dem Kreismittelpunkt am nächsten ist (Meldung 17.11., 12:15, Auftrag 2026-11-17-1231): sonst ragt sie bei einem
+            # zur Seite versetzten Kreis aus ihm heraus (Ausbuchtung, Hafen West). Nur kürzen, nie verlängern; die Felder T bleiben (L3 rechnet sie aus der Geometrie).
+            zur_ = float(np.dot(np.array([cx_, cy_]) - e, r_in))
+            if zur_ > 0.01:
+                q_ = e + r_in * zur_; q_ = [float(q_[0]), float(q_[1])]   # genau auf der Achse, nicht gerundet (gerundet drehte sich die Straße um Zentimeter: Nadel 85 m, zweiter Prüfer 1231)
+                if ie == 1: s_['p'][-1] = q_
+                else: s_['p'][0] = q_
     return neu, dict(sonder=SONDER, sonder_verlaengert=verlaengert, gestoppt=stopp, gruen_a5=gruen_a5[0], fussgaengerzonen=len(fz_neu), wendestellen=wenden, wendekreise=len(WK), ohne_platz=ohne_platz), WK

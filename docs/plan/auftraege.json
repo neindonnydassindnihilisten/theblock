@@ -17581,6 +17581,124 @@
     "wehr": "Ausnahme nur noch der Graben selbst (seine Mauern), Teichufer bis ans Wehr glatt; Ecken runden ginge über das Teich-Vieleck im Lageplan (ganze Kette neu).",
     "wendeplatte": "Straße endet, wo sie in den versetzten Kreis mündet (netz.py), Kette neu; gehört zum offenen Bauzettel Kai/Ecken."
    }
+  },
+  {
+   "id": "2026-11-17-1231",
+   "zeit": "2026-11-17 12:31",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Teichufer am Wehr, Brücke neu, Wendeplatten Hafen West, Bauzettel Wasser/Schwimmen",
+   "wortlaut": "einverstanden mit allem",
+   "okay": {
+    "wortlaut": "einverstanden mit allem",
+    "zeit": "12:31",
+    "auf": "Antwort 12:2x: 1. Teichufer am Wehr glatt, 2. Brücke neu (nur über dem Graben, Fahrbahn + Gehweg, eine Helligkeit, Höhe wie die Straße), 3. Wendeplatten (Straße endet am versetzten Kreis, Kette neu), 4. Bauzettel flaches Wasser / Schwimmen."
+   },
+   "fuer": "je Punkt messen vorher/nachher, bauen, Ladetest, Sturzkarte, zweiter Prüfer, Spieldatei; Schwimmen nur Bauzettel.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Teichufer am Wehr glatt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/pruefung-1231-zone.json"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Brücke neu",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"'gehweg'\" tools/karte3/gen.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Wendeplatten Hafen West",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'genau auf der Achse' tools/karte3/netz.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Bauzettel flaches Wasser / Schwimmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wasser-laufen-schwimmen.md"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Messung, Prüfer, Spieldatei, Doku",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 37'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Wasser-Vieleck stand-l2.json (3 Teile, 68,5 ha), Spiegel je Feld (0 m und 2,5 m), Wassermaske im Bild boden.gruen (Blau), Gelände aus den Feldern; lage.json: Kai Stadthafen z 2045, Hafen West 1760.",
+    "f2": "Annahme „Kette reproduzierbar“ vor dem Bau geprüft (gen, L1, L2 Byte-gleich).",
+    "f3": "Ursachen: gen.py Brücke ±25 m; netz.py Kreis versetzt, Straße läuft weiter; ufer_glatt 9 m um den Graben; dazu Wehr-Felder auf Land-Höhe, ohne Spiegel.",
+    "f4": "pruef_wasser.py vor dem Bau, Ausgangswert 1 835 / 409 m², Gegenprobe schlägt an.",
+    "f5": "Bilder art/karte3/wasser/1231-vorher-nachher.png (Brücke, Wehr, 3 Wendeplatten, Gewerbe, Teich Ost, Mündung).",
+    "f6": "Motor nur ergänzt (Dach gehweg, eine Helligkeit für art bruecke); Karte 2 bekommt beim nächsten Bau ebenfalls einheitliche Brückentöne."
+   },
+   "pruefer_vorab": "Zweiter Prüfer Runde 1: nicht baureif – Rundung drehte Straßen (Nadel 85 m, Lücke 0,42 m²), Kamm 17 cm am Teich, Brückenstreifen auf drei Höhen, Auflager ungleich, Bank an der Grabenmündung, Nummerntausch 3013/3014.",
+   "pruefer_nachher": "Nachprüfung: baureif mit Befunden – alle fünf behoben; Rest: Kante an den Brückenenden bis 13 cm (vorher 15), Geländerlücke Ufermauer z 1996–1998 (alt), Sprünge nur unter Wasser, Nummerntausch 3013/3014, altes Raster grund am Güterbahnhof anders (wirkt nicht auf L3)."
   }
  ]
 }

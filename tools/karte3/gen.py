@@ -10,7 +10,7 @@
 # jede Höhenstufe hat einen Körper (F39): Kai und Ufermauer als Bruchkante, Damm, Brücken, Wehr als Körper.
 # NICHT in Schritt 2: Nebenstraßen, Häuser, Läden, Werk mit Mauer, Verkehr, Bordstein (Gehweg liegt bündig mit der Fahrbahn).
 import os, json, math
-import numpy as np
+import numpy as np, shapely
 from matplotlib.path import Path
 from scipy import ndimage as ndi
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
@@ -228,11 +228,21 @@ BRUECKEN = []
 for br in L['bruecken']:
     s = next(q for q in STR if q['n'] == br['strasse']); x, y = br['p']; hw = s['w'] / 2 + s['sw']
     d_, sl = abstand(s['p']); s0 = float(sl[int(y / M), int(x / M)]); (_, _), (ux, uy) = punkt(s['p'], s0)   # Richtung der Straße an der Brücke
-    a, b = punkt(s['p'], max(0, s0 - 25))[0], punkt(s['p'], min(laenge(s['p']), s0 + 25))[0]; ya, yb = zh(*a), zh(*b)
-    BRUECKEN.append(dict(n=br['n'], hw=hw, p=[[a[0], a[1], round(ya, 2)], [x, y, round((ya + yb) / 2, 2)], [b[0], b[1], round(yb, 2)]], h=[1, 1, 1]))
-    for (p0, y0), (p1, y1) in (((a, ya), ((x, y), (ya + yb) / 2)), (((x, y), (ya + yb) / 2), (b, yb))):
-        koerper(br['n'], 'bruecke', quad(p0, p1, hw), (y0 + y1) / 2 - .9, (y0 + y1) / 2, 0, 'fahrbahn')
-        for sd in (-1, 1): koerper('Geländer', 'gelaender', quad(p0, p1, .12, sd * (hw - .12)), (y0 + y1) / 2 - .9, (y0 + y1) / 2 + 1.1, 0)
+    # Platte nur über dem Gewässer (Meldung 17.11., 12:10, Auftrag 2026-11-17-1231; vorher ±25 m = 50 m über einem 30 m breiten Graben,
+    # die Platte lag 10 m je Seite auf der schrägen Straße und überdeckte sie fleckig)
+    # Ende aus den Wasserfeldern (dort steht die Mauer, bis 1 m neben dem Vieleck) + 1 m Auflager je Seite (Prüfer 1231: Auflager vorher 4,5 / 1,5 m ungleich)
+    _ds = np.arange(-40, 40.01, .25); _w = []
+    for _d in _ds:
+        (_px, _py), _ = punkt(s['p'], min(max(s0 + _d, 0), laenge(s['p'])))
+        if WASSER[int(_py / M), int(_px / M)]: _w.append(_d)
+    _lo, _hi = (min(_w) - .25, max(_w) + .25) if _w else (-12.0, 12.0)
+    a, b = punkt(s['p'], max(0, s0 + _lo - 1))[0], punkt(s['p'], min(laenge(s['p']), s0 + _hi + 1))[0]; ya, yb = zh(*a), zh(*b)
+    # drei Streifen wie die Straße: Gehweg, Fahrbahn, Gehweg; eine Höhe für die ganze Platte, 2 cm über der Straßenmitte – dieselbe Höhe auch für deck() im Motor
+    y_ = (ya + yb) / 2 + .02
+    BRUECKEN.append(dict(n=br['n'], hw=hw, p=[[a[0], a[1], round(y_, 2)], [x, y, round(y_, 2)], [b[0], b[1], round(y_, 2)]], h=[1, 1, 1]))
+    for ofs, hb_, dach_ in ((0.0, s['w'] / 2, 'fahrbahn'), (-(s['w'] / 2 + s['sw'] / 2), s['sw'] / 2, 'gehweg'), (s['w'] / 2 + s['sw'] / 2, s['sw'] / 2, 'gehweg')):
+        koerper(br['n'], 'bruecke', quad(a, b, hb_, ofs), y_ - .9, y_, 0, dach_)
+    for sd in (-1, 1): koerper('Geländer', 'gelaender', quad(a, b, .12, sd * (hw - .12)), y_ - .9, y_ + 1.1, 0)
     # Felder unter der Platte sind Bauwerk (9): Wasser darunter, darüber läuft und fährt man (der Motor sperrt Wasser nur, wo kein Bauwerk ist; zweiter Prüfer 17:3x)
     dd, _ = abstand([list(a), list(b)]); T[(dd <= hw) & WASSER] = 9
 # Geländer an der Ufermauer des Teichgrabens (Mauer über 1 m neben Wiese): Stücke je Feldkante auf der Landseite, nicht unter der Brücke
