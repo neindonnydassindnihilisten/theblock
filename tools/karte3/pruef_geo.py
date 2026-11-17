@@ -29,6 +29,9 @@ Mit --stand-a wird der heutige Stand A aus art/karte3/karte.json gelesen (Ausgan
       über 20 m² und über 10 % der Fläche. Nutzungen „ganz“ und art „eins“ ausgenommen (Blockform).
   P14 Füllung (ebenda): Fläche geteilt durch das kleinste umschließende Rechteck unter 0,5 (L-Eckgrundstücke liegen bei rund 0,75); Höfe mit Gang ohne den Gang
       gemessen (Öffnung wie P13); „ganz“ und „eins“ ausgenommen.
+  P15 Grenzlinien ohne Knick (Auftrag 2026-11-17-0501, Bauzettel teilung-neubau, SB5 Fassung 14 „Rückgrenze gerade in der Blockmitte“):
+      Punkte im Blockinneren, an denen genau zwei Grenzkanten zusammentreffen (kein Abzweig), mit einer Richtungsänderung über 5° –
+      also Sprünge, Kerben, Stufen und geknickte Rück- oder Seitengrenzen. Abzweige (drei und mehr Kanten) und der Blockrand zählen nicht.
   P11 Zuordnung zu einem zweiten Stand (--gegen <datei> oder --gegen stand-a): Blöcke ohne 1-zu-1-Partner (gegenseitig größte Überlappung,
       IoU ≥ 0,8), in beide Richtungen; Flächen je Art im Vergleich (Info)
 Gegenprobe (--gegenprobe): verfälscht den Stand an sieben Stellen (Grundstück verschoben, Ecke verschoben, Linie gekürzt, Grundstück entfernt,
@@ -100,8 +103,12 @@ def verfaelsche(St):
     j = k - 1 if LineString([xy[k - 1], xy[k]]).within(S5_) else (k + 1) % n_
     v = np.subtract(xy[j], xy[k]); lv = float(np.linalg.norm(v)) or 1; v = v / lv; st = min(12.0, .7 * lv); xy[k] = (xy[k][0] + st * v[0], xy[k][1] + st * v[1]); b['P'] = shapely.make_valid(Polygon(xy))
     St['grundstuecke'] = [g for g in St['grundstuecke'] if g is not c]                    # P2: Lücke
-    xy = list(d['P'].exterior.coords)[:-1]; m = ((xy[0][0] + xy[1][0]) / 2 + 0.6, (xy[0][1] + xy[1][1]) / 2 + 0.6)
-    d['P'] = shapely.make_valid(Polygon([xy[0], m, (m[0] + 1.0, m[1]), xy[1]] + xy[2:]))   # P10: kurze Kante, Winkel
+    # P10: kurze Kante, Winkel – an einer Kante, die nicht an der Straße liegt (eine Grenze zum Nachbarn); vorher immer die erste Kante, die bei
+    # Grundstücken aus polygonize oft die Front war – dann zählte P10 nichts (Gegenprobe Neubau, 17.11.)
+    xy = list(d['P'].exterior.coords)[:-1]; n_d = len(xy)
+    i_ = next((i for i in range(n_d) if math.dist(xy[i], xy[(i + 1) % n_d]) > 3 and St['strassenraum'].distance(Point((xy[i][0] + xy[(i + 1) % n_d][0]) / 2, (xy[i][1] + xy[(i + 1) % n_d][1]) / 2)) > 1.0), 0)
+    xy = xy[i_:] + xy[:i_]; m = ((xy[0][0] + xy[1][0]) / 2 + 0.6, (xy[0][1] + xy[1][1]) / 2 + 0.6)
+    d['P'] = shapely.make_valid(Polygon([xy[0], m, (m[0] + 1.0, m[1]), xy[1]] + xy[2:]))
     if St['linien']:
         # P6: loses Ende – die längste Linie, deren um 3 m gekürztes Ende frei liegt (nicht an einer anderen Linie, nicht an einem Rand); vorher einfach
         # die längste, deren neues Ende im eingeschränkten Stand A zufällig wieder an einer Linie lag (Auftrag 2158)
@@ -127,6 +134,23 @@ def verfaelsche(St):
     if e['P'].contains(Point(*(p0 + v * 1 + w * 1))): w = -w
     a0 = p0 + v * 3 - w * .5; arm = Polygon([a0, a0 + w * 4, a0 + w * 4 - v * 63, a0 - v * 63])        # 0,5 m überlappend, damit der Arm anhängt
     e['P'] = shapely.make_valid(e['P'].union(arm))
+    # P15 (Auftrag 2026-11-17-0501): in eine gemeinsame Grenze zweier Grundstücke (nicht am Blockrand) einen Knick von 1 m einsetzen
+    benutzt_ = {id(x) for x in (a, b, c, d, e, f, g0)}
+    for h1 in St['grundstuecke']:
+        if id(h1) in benutzt_ or not isinstance(h1['P'], Polygon): continue
+        nb_ = [h2 for h2 in St['grundstuecke'] if h2 is not h1 and id(h2) not in benutzt_ and h2['block'] == h1['block'] and isinstance(h2['P'], Polygon)
+               and h2['P'].boundary.intersection(h1['P'].buffer(.05)).length > 6]
+        if not nb_: continue
+        h2 = nb_[0]; gr_ = h1['P'].intersection(h2['P'].buffer(.05)).boundary.intersection(h2['P'].boundary.buffer(.05))
+        xy1 = list(h1['P'].exterior.coords)[:-1]; n1 = len(xy1)
+        k_ = next((i for i in range(n1) if math.dist(xy1[i], xy1[(i + 1) % n1]) > 6 and h2['P'].boundary.distance(Point(xy1[i])) < .05
+                   and h2['P'].boundary.distance(Point(xy1[(i + 1) % n1])) < .05), None)
+        if k_ is None: continue
+        A_, B_ = np.array(xy1[k_]), np.array(xy1[(k_ + 1) % n1]); m_ = (A_ + B_) / 2; v_ = (B_ - A_) / np.linalg.norm(B_ - A_); M_ = m_ + np.array([-v_[1], v_[0]]) * 1.0
+        dreieck = Polygon([A_, M_, B_])
+        h1['P'] = shapely.make_valid(h1['P'].union(dreieck)) if not h1['P'].contains(Point(M_)) else shapely.make_valid(h1['P'].difference(dreieck))
+        h2['P'] = shapely.make_valid(h2['P'].difference(dreieck)) if not h2['P'].contains(Point(M_)) and h1['P'].contains(Point(M_)) else shapely.make_valid(h2['P'].union(dreieck))
+        break
     return [a['id'], b['id'], c['id'], d['id'], e['id'], f['id'], g0['id']]
 
 def winkel(a, b, c):
@@ -280,7 +304,25 @@ def pruefe(St, bildstellen=False):
         if f_ < .5: p14.append((g['id'], round(f_, 2), P.representative_point()))
     E['P13'] = dict(arme=len(p13), flaeche_m2=sum(x[1] for x in p13), beispiele=[[i, a_, round(q.x), round(q.y)] for i, a_, q in sorted(p13, key=lambda z: -z[1])[:8]])
     E['P14'] = dict(fuellung_unter_05=len(p14), beispiele=[[i, f_, round(q.x), round(q.y)] for i, f_, q in sorted(p14, key=lambda z: z[1])[:8]])
-    E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]])
+    # P15 Grenzlinien ohne Knick (Auftrag 2026-11-17-0501)
+    jeb_ = {}
+    for g in St['grundstuecke']: jeb_.setdefault(g['block'], []).append(g)
+    p15 = []
+    for bid_, gl in jeb_.items():
+        rand_ = _union([g['P'] for g in gl]).boundary.buffer(.05); kn = {}
+        for g in gl:
+            for q in BFo._teile(g['P']):
+                for ring_ in [q.exterior] + list(q.interiors):
+                    c_ = [(round(x, 1), round(y, 1)) for x, y in ring_.coords]
+                    for a_, b_ in zip(c_[:-1], c_[1:]):
+                        if a_ == b_ or rand_.contains(LineString([a_, b_])): continue
+                        kn.setdefault(a_, set()).add(b_); kn.setdefault(b_, set()).add(a_)
+        for v_, nb_ in kn.items():
+            if len(nb_) != 2 or rand_.contains(Point(v_)): continue
+            a_, b_ = list(nb_); w_ = winkel(a_, v_, b_)
+            if 180 - w_ > 5: p15.append((v_, round(180 - w_)))
+    E['P15'] = dict(knicke=len(p15), beispiele=[[round(v_[0]), round(v_[1]), w_] for v_, w_ in p15[:8]])
+    E['P3'] = dict(ohne_front=len(p3)); E['P4'] = dict(schief=len(p4), beispiele=[[round(x), round(y)] for _, (x, y) in p4[:5]], stellen=[[g_, round(x, 1), round(y, 1)] for g_, (x, y) in p4])
     E['P5'] = dict(breite_ausserhalb=len(p5b), tiefer_35m=len(p5t), streifen_nur_gezaehlt=len(p5s), hof_nur_gezaehlt=hof_n, ein_grundstueck_je_block_nur_gezaehlt=eins_n)
     E['P12'] = dict(zu_viele_ecken=len(p12), beispiele=[[i, k, round(p[0]), round(p[1])] for i, k, p in p12[:6]],
                     je_block_median=float(np.median(list(p12n.values()))) if p12n else 0, bloecke=len(p12n), grundstuecke=sum(p12n.values()))
@@ -334,10 +376,10 @@ GRENZEN = dict(P1=lambda e: e['luecke_m2'] <= .01 and e['ueberlappung_m2'] <= .0
                P3=lambda e: e['ohne_front'] == 0, P4=lambda e: e['schief'] == 0, P5=lambda e: e['breite_ausserhalb'] == 0 and e['tiefer_35m'] == 0,
                P6=lambda e: e['lose_enden'] == 0, P7=lambda e: e['anteil_wie_vorbild'] >= .8,
                P9=lambda e: e['felder_falsch'] == 0, P10=lambda e: e['kurze_grenzkanten'] == 0 and e['spitze_winkel'] == 0,
-               P12=lambda e: e['zu_viele_ecken'] == 0, P13=lambda e: e['arme'] == 0, P14=lambda e: e['fuellung_unter_05'] == 0)
+               P12=lambda e: e['zu_viele_ecken'] == 0, P13=lambda e: e['arme'] == 0, P14=lambda e: e['fuellung_unter_05'] == 0, P15=lambda e: e['knicke'] == 0)
 
 GRENZ_WERTE = dict(P2=('luecke_m2', 'ueberlappung_m2'), P3=('ohne_front',), P4=('schief',), P5=('breite_ausserhalb', 'tiefer_35m'), P6=('lose_enden',),
-                   P10=('kurze_grenzkanten', 'spitze_winkel'), P12=('zu_viele_ecken',), P13=('arme',), P14=('fuellung_unter_05',))
+                   P10=('kurze_grenzkanten', 'spitze_winkel'), P12=('zu_viele_ecken',), P13=('arme',), P14=('fuellung_unter_05',), P15=('knicke',))
 
 def arten_faelle(St):
     """Gegenprobe für die Arten aus SB16 (Auftrag 2253), je einzeln und am betroffenen Grundstück allein gemessen (die Summe kann gleich bleiben, wenn
@@ -417,7 +459,7 @@ if __name__ == '__main__':
     erg = dict(stand=St['name'], **E, grenzen_eingehalten=ok)
     if '--gegenprobe' in a:
         # nur die Werte mit Grenze vergleichen (Auftrag 2253, zweiter Prüfer L2b Befund 16: vorher schlug P12 über die gezählte Zahl der Grundstücke immer an)
-        schlaegt = {k: any(E[k][kk] != E0[k][kk] for kk in GRENZ_WERTE[k]) for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12', 'P13', 'P14')}
+        schlaegt = {k: any(E[k][kk] != E0[k][kk] for kk in GRENZ_WERTE[k]) for k in ('P2', 'P3', 'P4', 'P5', 'P6', 'P10', 'P12', 'P13', 'P14', 'P15')}
         erg['gegenprobe'] = dict(verfaelscht=ids, schlaegt_an=schlaegt)
         St_ = stand_a() if '--stand-a' in a else lade([x for x in a if x.endswith('.json') and not x.startswith('--') and x != nur_][0])
         af = arten_faelle(St_) if any(g.get('art') for g in St_['grundstuecke']) else {}

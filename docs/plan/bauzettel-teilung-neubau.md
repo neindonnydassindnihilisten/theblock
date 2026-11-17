@@ -1,6 +1,6 @@
 # Bauzettel: Neubau der Teilung (Grundstücke) – zum Okay
 
-Stand 17.11.2026, 03:05 · Auftrag 2026-11-17-0304 („okay zu allem“ auf „Okay zu einem Neubau der Teilung mit eigenem Bauzettel?“) · **nichts gebaut**
+Stand 17.11.2026, 05:29 · Auftrag 2026-11-17-0304 (Bauzettel), Okay 05:01 „los“ (Auftrag 2026-11-17-0501) · **Probe gebaut, zweiter Prüfer: nicht zeigbar – nichts in Karte oder Spieldatei**
 
 ## Warum
 - Die Teilung (`tools/karte3/geo_teilung.py`) wurde seit dem 16.11. mehrfach nachgebessert: zweite Probe, dritte Probe, L2 Stadt, Probe L2d in zwei Runden. Die Drei-Flicken-Grenze ist erreicht (CLAUDE.md 3).
@@ -52,6 +52,30 @@ Nicht mehr im neuen Code:
 7. Danach `bauzettel-wasser-form.md`.
 
 **Bilder:** keine fal-Bilder. **Was nicht in diesem Zettel steht:** Hafen und Gewerbe „realistisch“ (eigene Runde mit Vorbild), Häuser.
+
+## Probe 17.11. (Auftrag 2026-11-17-0501, zwischen 05:01 und 05:29)
+- **P15 vorher geschrieben:** Knicke in Grenzlinien (Punkte im Blockinneren mit genau zwei Grenzkanten und über 5° Richtungsänderung). Ausgangswert Stadt L2: 595. Gegenprobe (1 m Knick in einer gemeinsamen Grenze) schlägt an. Dabei die P10-Gegenprobe ortsunabhängig gemacht (sie setzte die kurze Kante immer an die erste Kante – bei Grundstücken aus polygonize oft die Front, dann zählte P10 nichts).
+- **Code:** `tools/karte3/geo_teilung2.py` (neu). Probe an 32 Stellen (55 Blöcke): `art/karte3/geo/stand-neubau-probe.json`, Bilder `art/karte3/probe-geo-neubau/` (Meldung | vorher | Neubau; `blatt0-vorbild.png` mit Hamburg). **Während der Probe kamen rund zehn Zusatzregeln dazu** (Linien 5 cm über den Rand, Kopflinie rechtwinklig zu F1, zu lange Fronten nachteilen, Mittellinie in tiefen Zonen, Knick 6 m vor schräg getroffener Straße, Hof mindestens 12 m, schmale Zonen als Hof oder zum Nachbarn, Fächer hinten mindestens halb so breit wie min, spitze Stücke vereinigt; ein Keil-Zweig abgeschaltet).
+
+| Prüfung (dieselben 55 Blöcke) | L2 | Neubau | Stadt L2 | Stadt Neubau (nur gemessen) |
+|---|---|---|---|---|
+| Lücke, Überlappung | 0 | 0 | 0 | 0 |
+| ohne Front | 3 | 1 | 6 | 1 |
+| P4 schief | 25 | 23 | 115 | 114 |
+| P5 Breite außerhalb | 48 | 22 | 137 | 87 |
+| **P5 Tiefe über 35 m** | 3 | **14** | 12 | **92** |
+| P10 kurze Grenzkanten | 27 | 8 | 66 | 24 |
+| **P10 spitze Winkel** | 2 | **9** | 9 | **21** |
+| P12 zu viele Ecken | 54 | 17 | 138 | 59 |
+| **P13 Arme** | 23 | **27** | 29 | **43** |
+| P14 Füllung unter 0,5 | 16 | 4 | 39 | 24 |
+| P15 Knicke | 135 | 103 | 595 | 540 |
+| P7 Anteil wie Vorbild | 0,80 | 0,74 | 0,83 | 0,75 |
+
+- **Zweiter Prüfer (eigener Agent, gestartet 05:20): nicht zeigbar.** Behoben 11 von 26 Stellen, teilweise 8, nicht 7. **012806:** das Dreieck ist noch da (Nr. 583, 18 m², 18°), dazu ein Hof als Streifen 12 × 117 m (Nr. 582). **012149:** der Streifen am Rathaus ist weg, aber neu eine Reihe 6 × 6 m (Nr. 172–175). Weitere Befunde: Grundstücke ohne Fläche (unter 0,5 m², 5 Stück); Sterne (mehrere Grenzen in einem Punkt: 013530, 011730, 013557, 013352); diagonaler Keil (012105/012638); Kleinstgrundstücke von 5–7 m Tiefe aus dem Nachteilen (rund 60, gegen A23 Haus 12–16 m); der Knick an den Enden widerspricht „Rückgrenze gerade“; Rest wird wieder mit dem Nachbarn vereinigt (das Aufräumen, das abgeschafft werden sollte); mehrere Schwellen ohne Vermerk „eigene Wahl“. Tiefe über 35 m: Blöcke 201, 277 (Hof bei knapp 12 m nicht erkannt, Streifen an die Reihe → 46 m) und 32.
+- **Gut:** regelmäßige Blöcke (228 von 240 Stücken) – gerade Rückgrenze, rechtwinklige Seitengrenzen, keine Kerben (011846, 012359, 013259, 011926, 011703).
+- **Schlecht:** gebogene, schiefe, keilförmige und sehr tiefe Blöcke.
+- **Nach dem Bauzettel wird nicht weiter geflickt, sondern gefragt.** Eigener Fehler: die Zusatzregeln während der Probe waren wieder Flicken (F55).
 
 ## Grenzen und Risiken
 - Die gerade Rückgrenze in der Mitte ist an **schräg zueinander laufenden Fronten** ein Kompromiss. Die Reihen werden zu einer Seite hin tiefer, aber nie über 35 m. Wo der Winkel zwischen den Fronten über 25° liegt, wird das Stück wie ein schiefes behandelt (Schritt 8; eigene Wahl, in der Probe zu prüfen).

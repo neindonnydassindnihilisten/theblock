@@ -1,17 +1,15 @@
-# Abnahme-Bericht 2026-11-17-0304 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-0501 (17.11.2026)
 
-Auftrag im Wortlaut: „Speichere diese Version ab, damit wir hier immer zurückkehren können. 
+Auftrag im Wortlaut: „los"
 
-Dann okay zu allem"
-
-**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Stand sichern: Zweig claude/karte3-stand-l3 und Kopie in art/karte3/staende/ | ✔ erfüllt | art/karte3/staende/stand-l3/der-block-karte3-l3.html vorhanden und belegt; gleich |
-| 2 | Entscheidungen festhalten (ohne Sprung, Neubau, Wasser), SB5 ändern | ✔ erfüllt | ja |
-| 3 | Bauzettel Neubau der Teilung zum Okay (Quellen, Annahmen, Prüfungen) | ✔ erfüllt | docs/plan/bauzettel-teilung-neubau.md vorhanden und belegt |
-| 4 | Übergabe, Hochladen | ✔ erfüllt | 1 |
+| 1 | P15 Rückgrenze gerade in pruef_geo.py, Gegenprobe, Ausgangswert | ✔ erfüllt | art/karte3/geo/gegenprobe-neubau.json vorhanden und belegt; art/karte3/geo/ausgangswerte-neubau-stadt.json vorhanden und belegt |
+| 2 | geo_teilung2.py nach Bauzettel (Linien zuerst, polygonize, Schritte 1–9) | ◐ teilweise | Gebaut, aber mit rund zehn Zusatzregeln während der Probe (F55); gebogene, schiefe und Keilblöcke nicht gelöst. |
+| 3 | Probe an 32 Stellen, Messung gegen Ausgangswert, Bilder mit Vorbild | ◐ teilweise | Fertig-Bedingung verfehlt: P13 27, P15 103, P10 8/9, Tiefe über 35 m 14; 012806 nicht behoben. |
+| 4 | Zweiter Prüfer, Doku, Übergabe, Hochladen; Okay zur Probe erfragen | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -24,12 +22,12 @@ Dann okay zu allem"
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 3 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 03:04, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 05:01, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-0304 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-17-0304 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-0501 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „los“ (05:01) für 2 gesperrte Dateien |

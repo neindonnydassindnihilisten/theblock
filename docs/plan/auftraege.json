@@ -16247,6 +16247,251 @@
     "f5": "Sicherung geprüft: Zweig claude/karte3-stand-l3 auf GitHub zeigt denselben Commit; Ordner staende/stand-l3 mit Spieldatei, byte-gleich zu dist.",
     "f6": "Kleinster Schritt: nur Sicherung und Doku (Entscheidungen, Stadtbau-Regeln, Bauzettel, Übergabe); Code, Karte und Spieldatei unverändert."
    }
+  },
+  {
+   "id": "2026-11-17-0501",
+   "zeit": "2026-11-17 05:01",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Neubau Teilung Probe",
+   "wortlaut": "los",
+   "okay": {
+    "wortlaut": "los",
+    "zeit": "05:01",
+    "auf": "„Okay zum Bauzettel bauzettel-teilung-neubau.md? Dann fange ich mit der Prüfung und der Probe an.“"
+   },
+   "fuer": "Bauzettel bauzettel-teilung-neubau.md bis zur Probe: P15 (Rückgrenze gerade) vor dem Bau mit Gegenprobe und Ausgangswert; neue Datei tools/karte3/geo_teilung2.py; Probe an den 26 gemeldeten und 6 alten Probestellen mit Bildern (Meldung | L2 | Neubau | Vorbild); zweiter Prüfer; dann Okay zur Probe abwarten (Stadt erst danach).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "P15 Rückgrenze gerade in pruef_geo.py, Gegenprobe, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/gegenprobe-neubau.json"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/ausgangswerte-neubau-stadt.json"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "geo_teilung2.py nach Bauzettel (Linien zuerst, polygonize, Schritte 1–9)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/geo_teilung2.py"
+      }
+     ],
+     "fehlt": "Gebaut, aber mit rund zehn Zusatzregeln während der Probe (F55); gebogene, schiefe und Keilblöcke nicht gelöst."
+    },
+    {
+     "nr": 3,
+     "text": "Probe an 32 Stellen, Messung gegen Ausgangswert, Bilder mit Vorbild",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-geo-neubau/blatt1-regelmaessig.png"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geo/pruefung-neubau-probe.json"
+      }
+     ],
+     "fehlt": "Fertig-Bedingung verfehlt: P13 27, P15 103, P10 8/9, Tiefe über 35 m 14; 012806 nicht behoben."
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer, Doku, Übergabe, Hochladen; Okay zur Probe erfragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 30'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: stand-l1.json (Blöcke, Straßenraum), karte.json (Breiten je Nutzung), Probestellen aus kreise.json (26) und geo_teilung.PROBE (6); Ausgangswert stand-l2.json an denselben Blöcken.",
+    "f2": "Annahmen aus dem Bauzettel an den Daten geprüft (228 regelmäßige, 12 schiefe Stücke; Tiefen); polygonize vorhanden. Während der Probe: Linien, die genau auf dem Rand enden, wurden nicht genodet (nachgewiesen an Block 10).",
+    "f3": "Neue Regel nach Bauzettel (Linien zuerst, polygonize, gerade Rückgrenze); während der Probe rund zehn Zusatzregeln – als Fehler F55 vermerkt, nicht in die Stadt.",
+    "f4": "P15 vor dem Bau geschrieben, Gegenprobe schlägt an (dabei P10-Gegenprobe ortsunabhängig gemacht); Ausgangswert Stadt 595 Knicke und an den 55 Probe-Blöcken 135.",
+    "f5": "Probe an 32 Stellen mit Bildern Meldung | vorher | Neubau und Vorbild-Blatt; zweiter Prüfer vor dem Zeigen: nicht zeigbar; Stadt nur gemessen, nicht gebaut.",
+    "f6": "Kleinster Schritt: neue Datei geo_teilung2.py, P15 in pruef_geo.py; stand-l2.json, karte.json, Spieldatei unverändert."
+   },
+   "pruefer_vorab": "Zweiter Prüfer zur Probe (gestartet 05:20): nicht zeigbar – Fertig-Bedingung verfehlt, 012806-Dreieck noch da, Grundstücke ohne Fläche, Sterne und Keile, Kleinstgrundstücke 5–7 m tief, Hof-Streifen 12 × 117 m, Tiefe über 35 m 3→14, spitze Winkel 2→9, Arme 23→27; regelmäßige Blöcke näher am Vorbild, insgesamt nicht.",
+   "pruefer_nachher": "Zweiter Prüfer zur Probe (gestartet 05:20): nicht zeigbar – Fertig-Bedingung verfehlt, 012806-Dreieck noch da, Grundstücke ohne Fläche, Sterne und Keile, Kleinstgrundstücke 5–7 m tief, Hof-Streifen 12 × 117 m, Tiefe über 35 m 3→14, spitze Winkel 2→9, Arme 23→27; regelmäßige Blöcke näher am Vorbild, insgesamt nicht.",
+   "neue_regel_nur_probe": "Teilung als Linien je Block, Flächen per polygonize, gerade Rückgrenze in der Blockmitte (SB5/SB16 Fassung 14) – nur als Probe gebaut, nicht in der Stadt; das Okay zur Probe steht aus (deshalb hier nicht als „neue_regel“ geführt, die regelcheck.probe für den Stadtbau prüft)",
+   "probe": {
+    "bild": "art/karte3/probe-geo-neubau/blatt1-regelmaessig.png",
+    "stellen": {
+     "1363_1641": [
+      1363,
+      1641
+     ],
+     "1424_1592": [
+      1424,
+      1592
+     ],
+     "1054_1860": [
+      1054,
+      1860
+     ],
+     "989_1822": [
+      989,
+      1822
+     ],
+     "834_1858": [
+      834,
+      1858
+     ],
+     "1003_1923": [
+      1003,
+      1923
+     ],
+     "947_1706": [
+      947,
+      1706
+     ],
+     "1124_1628": [
+      1124,
+      1628
+     ],
+     "1417_1659": [
+      1417,
+      1659
+     ],
+     "1383_1707": [
+      1383,
+      1707
+     ],
+     "1449_1744": [
+      1449,
+      1744
+     ],
+     "1137_1479": [
+      1137,
+      1479
+     ],
+     "1741_1546": [
+      1741,
+      1546
+     ],
+     "945_1706": [
+      945,
+      1706
+     ],
+     "1643_989": [
+      1643,
+      989
+     ],
+     "1417_818": [
+      1417,
+      818
+     ],
+     "1604_801": [
+      1604,
+      801
+     ],
+     "1630_580": [
+      1630,
+      580
+     ],
+     "482_607": [
+      482,
+      607
+     ],
+     "1106_713": [
+      1106,
+      713
+     ],
+     "1496_1629": [
+      1496,
+      1629
+     ],
+     "1368_1640": [
+      1368,
+      1640
+     ],
+     "1462_1584": [
+      1462,
+      1584
+     ],
+     "1443_1543": [
+      1443,
+      1543
+     ],
+     "1323_1510": [
+      1323,
+      1510
+     ],
+     "2204_1131": [
+      2204,
+      1131
+     ],
+     "1716_1359": [
+      1716,
+      1359
+     ],
+     "1326_1515": [
+      1326,
+      1515
+     ],
+     "888_1677": [
+      888,
+      1677
+     ],
+     "1086_1134": [
+      1086,
+      1134
+     ],
+     "1850_683": [
+      1850,
+      683
+     ],
+     "1160_1650": [
+      1160,
+      1650
+     ]
+    }
+   }
   }
  ]
 }
