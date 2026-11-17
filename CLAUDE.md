@@ -36,22 +36,21 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 - **Dev-Buch** (Auftrag 13.11., 12:15): `docs/buch/dev-buch.md` → `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`. **Nur einmal am Tag nachziehen** (Regel 13.11., 13:21: „nicht jedes mal Dev-Buch update, sondern nur einmal am Tag“ – spart Ressourcen und Antwortzeit): am Ende des Arbeitstags oder beim ersten Auftrag des nächsten Tags das Logbuch aus der Entscheidungsliste nachtragen und das PDF einmal bauen.
 - **Die Leitideen des neuen Spiels: `docs/plan/leitfaden.md`** (erster Ideen-Durchgang, 13.11.). Kern: klarkommen und aufsteigen in einer lebendigen Stadt.
 
-## 4. Wo wir stehen (13.11.2026)
+## 4. Wo wir stehen (17.11.2026, Karte 3; neu gefasst nach Okay 18:14 „Okay mit punkt 4“)
+**Genauer Stand und nächster Schritt: immer `docs/plan/uebergabe.md`.** Diese Tabelle ist nur der Überblick.
+
 | Baustein | Stand |
 |---|---|
-| Karte 2 (768 × 768 Felder zu 3 m, 1.296 Häuser, echte Höhe) | Entwurf 15 gesperrt (19:45); **Arbeitskarte = Entwurf 16** (Kartenrunde 4, 20:36: Läden mit Namen und Klassen, `ladenliste-v1.md`; nicht gesperrt); Generator, Prüfer (48 Regeln), Editor |
-| Welt in 3D aus der Karte: Höhe, Kollision, drei Kameras, Figur, Brücken, zwei Ebenen | abgenommen (Rohbau 1a, 1b); seit Lieferung 1 (13.11., abgenommen 13:21): Boden aus den Straßenlinien, Markierungen, Zebrastreifen, Parkplätze, Sportplätze; liest 16 von 35 Feldern, Wächter für den Rest; Sammellauf `sh tools/welt_tests.sh <arbeitsordner>` |
-| Welt-Kit (15 Bilder, ganze Stadt eingekleidet), Dächer | „zum Testen passt es“ |
-| Verkehr, ferne Stufe (Rechenkern) | gemessen |
-| Fahren, Verkehr in der Welt, Passanten | Grundform und Platzhalter – werden beim richtigen Bau ersetzt, nicht erweitert |
+| **Karte 3** (768 × 768 Felder zu 3 m, fast flach, 19 Gebiete in `art/karte3/lage.json`) | Lageplan, Hauptstraßen, Nebenstraßen und Blöcke gebaut; Geometrie L1–L3 (`tools/karte3/geo_*.py` → `art/karte3/geo/stand-l2.json` → `art/karte3/l3/`); Spieldatei `dist/der-block-karte3.html` (Rohbau, flache Farben, Sprungpunkte „Test: …“) |
+| Grundstücke | rund 3 300; Teilung `geo_teilung2.py` (gerade Rückgrenze, je Block das Bessere); **72 Blöcke von Hand** (Editor `dist/grundstuecke-editor.html`, Übernahme `tools/karte3/hand_uebernehmen.py`, Höfe und Durchfahrten) |
+| Wasser | Ufer an Teich und Ufer Ost glatt; Laufen im flachen Wasser, Schwimmen geplant (`bauzettel-wasser-laufen-schwimmen.md`, Treppen/Leitern fehlen) |
+| **Häuser (Lieferung B)** | Bauzettel `docs/plan/bauzettel-haeuser-b.md` zum Okay; Zuordnung Gebiet → Bausatz: `docs/plan/viertel-karte3.md` (Vorschlag) |
+| Sonderbauten, Läden, Bäume (Lieferung C); Autos, Ampeln, Schilder (Schritt 6) | Plan |
+| Fahren | nach den Häusern, eigener Bauzettel |
+| Gamedesign | Ideen-Durchgang `erfahrungen.md` Abschnitt 23 steht aus |
+| Karte 2 mit Welt, Kit, Verkehr, Fahren-Grundform | eingefroren als Erfahrung (`tools/stadtgen.py`, `tools/welt_bau.py`); Docs zu Karte 2 (`viertel.md`, `architektur.md`, `kartenregeln.md`) sind oben so gekennzeichnet |
 | Figur, Charaktereditor, Probe-Straße | ruhen (vor dem finalen Stil gezeichnet) |
-| Fester Spielschritt, Datenschicht, Ereignisse, Plätze, Übergänge, Stufen | fehlen – das Fundament vor allen weiteren Systemen |
-| Alle übrigen Spielsysteme | nur als Erfahrung (`erfahrungen.md`) und als Plan |
-
-- **Nächster Bauzettel, zum Okay:** `docs/plan/bauzettel-karte-v1.md` – erste komplette Fassung der Welt zum Probieren (Boden fertig, Grün und Grenzen, Läden, Straßenleben, Licht und Nacht, Kesselhaus, Autos; rund 45 Bilder; nur Blocker sofort, Rest auf die Befundliste dort).
-- **Davor:** `docs/plan/bauzettel-boden-formen.md` – Lieferung 0 (Werkzeuge) und Lieferung 1 (Straßen nach Profil, Brücken in voller Breite mit Geländer, Ring Ost als Brücke, Böschungen, Stützmauern; `tools/welt_gelaende.py`) fertig, dazu die Nachbesserung „Buckel am Ring Ost“ (18:22, Abschnitt 11, Fehler F30); als Nächstes Lieferung 2 (Wasser, Plätze, Türen). Vorher abgeschlossen: `bauzettel-welt-liest-karte.md` (Lieferungen 1 und 2).
-- Kanaltal im Norden bleibt vorerst. Karo vorerst ohne.
-- **Vorgeschlagene Reihenfolge (nicht beschlossen):** Karte fertig lesen → Fundament des Motors → Grundbausteine → Systeme einzeln; Einkleiden nebenher (`systeme.md` Abschnitt 6, `fahrplan.md`).
+| Fester Spielschritt, Datenschicht, Ereignisse, alle Spielsysteme | fehlen bzw. nur als Erfahrung und Plan |
 
 ## 5. Aufbau des Projekts
 ```

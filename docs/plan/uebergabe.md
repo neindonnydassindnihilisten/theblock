@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 43, 17.11.2026, 18:03)
+# THE BLOCK – Übergabe (Fassung 44, 17.11.2026, 18:15)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,14 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43).
 
-## Nächster Schritt (Fassung 26, 17.11. früh): Entscheidungen zu L3, dann Teilungsrunde
+## Jetzt (Stand 17.11., 18:15)
+1. **Häuser (Lieferung B):** Bauzettel `bauzettel-haeuser-b.md` und Vorschlag `viertel-karte3.md` (Gebiet → Bausatz) warten auf Okay und Antworten (Altstadt-Tiefe, Bahnhofsviertel je Riegel oder je Block, Giebelhaus aus Backstein statt Fachwerk, Siedlungshaus). Dann Prüfung pruef_haeuser.py (neu), Probe an 6 Stellen, zweiter Prüfer, Okay, Stadt.
+2. **Danach Fahren** (eigener Bauzettel), dann **Gamedesign** (Ideen-Durchgang `erfahrungen.md` Abschnitt 23).
+3. Grundstücke von Hand: jede neue Datei mit `python3 tools/karte3/hand_uebernehmen.py <datei>` (kurzer Weg: Sturzkarte und Ladetest „Neu zum Testen“, rund 5 Minuten).
+4. Später: Schwimmen (Treppen/Leitern an Kaimauern: Frage), Kleinigkeiten (Kante an den Brückenenden bis 13 cm, Grünzwickel an den Wendeplatten, Reihen bis 38 m, Hafen/Gewerbe „realistisch“).
+5. **Aufgeräumt 17.11., 18:14–18:15 (Auftrag 2026-11-17-1814, „Okay mit punkt 4“):** `viertel.md`, `architektur.md`, `kartenregeln.md` oben als Karte 2 gekennzeichnet (Maße aus `architektur.md` gelten weiter); alter Häuser-Plan in `bauzettel-karte3-schritt4-5.md` verweist auf den neuen; `CLAUDE.md` Abschnitt 4 auf Karte 3; `lage.json` Bahnhofsviertel „Wohnhöfe der 50er“ (über `lage.py` Zeile 66, sonst Byte-gleich).
+
+## Verlauf 17.11. (L3, Teilung, Wasser, Grundstücke von Hand, Häuser)
 **Wo wir stehen:** Bauzettel `docs/plan/bauzettel-karte3-geometrie.md`. L0, L1 abgenommen, L2 in der Stadt (23:23). **L3 gebaut** (Auftrag 2026-11-16-2354, „1. Weiter gehts mit L3“): **`dist/der-block-karte3.html` ist jetzt die Stadt aus der Geometrie** – Grundstücke, Plätze und Grün als Formen genau aus `art/karte3/geo/stand-l2.json`, Gehweg-Außenkante aus dem Straßenraum-Vieleck, Feldarten je Feldmitte aus den Vielecken (`tools/karte3/geo_karte.py` → `art/karte3/l3/`, `geo_boden.py`, `welt3.py` mit `KARTE3=art/karte3/l3 GEO=1`). Stand A bleibt in git (`art/karte3/karte.json` unverändert, Zweig `claude/karte3-stand-a`).
 - **Gemessen** (`tools/karte3/pruef_l3.py`; Messung braucht 3,5 GB, nur einzeln): P8 Grundstücke/Grün/Plätze 0 m² (Stand A 4 008 / 1 064 / 0,1), Straßenraum 1,4 (288), **Wasser 1 367,5 (wie Stand A – nicht eingehalten)**; P8g 0; P9a 0 (Stand A 1 048); **P9b 12 Felder am Markt außerhalb der Grenze (nicht eingehalten; Ursache im Prüfer)**; P9c wie Stand A; Ladetest bestanden, Sturzkarte 0; Gegenprobe schlägt an.
 - **Zweiter Prüfer: „baureif mit Befunden“** (16 Befunde, Bauzettel „Zweiter Prüfer L3“), darunter: Streifen am Rathaus (Grundstück 326, aus L2), 2,5-m-Gehwegfelder nicht gemessen (8 weg, 10 dazu), Fahrbahnkante noch aus Stand A, Gleichstand an der Fahrbahnkante uneinheitlich (5 Felder Hafen West), Körper und Plätze aus Stand A, P9a nicht unabhängig.
@@ -82,15 +89,11 @@
 **Auftrag 2026-11-17-1759 („Lass uns erstmal die Architektur generieren, dann Fahren“, 18:00–18:03):** **Bauzettel `bauzettel-haeuser-b.md` zum Okay** (Lieferung B, Häuser als Rohbau-Körper; Prüfung pruef_haeuser.py (neu, H1–H9) vorher; Probe an 6 Stellen; Fragen: Altstadt-Tiefe, Bahnhofsviertel je Riegel oder je Block). Nichts gebaut. Danach Fahren (eigener Bauzettel).
 - Frage 18:02 Bahnhofsviertel beantwortet: 26 Blöcke, je Block **ein** Grundstück (Wohnhof der 50er, SB8b, 15.11., 16:00) – deshalb keine Linien; Häuser kommen als Riegel am Blockrand in Lieferung B. `lage.json` beschreibt das Viertel noch als „Zeilen der 50er“ (veraltet).
 
-**Als Nächstes:**
-1. **Okay zum Bauzettel Häuser**, dann Probe; danach Fahren. Gamedesign danach: Ideen-Durchgang `erfahrungen.md` Abschnitt 23 (vorgeschlagen: 8 Geld und Aufstieg, 12 Aufträge, 7 Crews) – Reihenfolge vom Projektinhaber.
-2. Grundstücke von Hand: jede neue Datei mit `python3 tools/karte3/hand_uebernehmen.py <datei>` übernehmen.
-3. Schwimmen bauen (nach dem Gamedesign; vorher Treppen/Leitern an Kaimauern setzen – wo, wie viele: Frage).
-4. Kleinigkeiten: Kante an den Brückenenden bis 13 cm; Grünzwickel an den Wendeplatten; Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
+**Als Nächstes:** siehe Abschnitt „Jetzt“ oben.
 
-**Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
+**Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage, jetzt im Bauzettel Häuser); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
 
-## Stand vor dem Geometrie-Neubau (Fassung 18, Auftrag 2026-11-15-1706)
+## Stand vor dem Geometrie-Neubau (Fassung 18, Auftrag 2026-11-15-1706) – Verlauf, überholt durch L1–L3
 **Gebaut 17:06–17:16** nach dem Okay zur Probe („Passt glaube ich, sehe ja“): `art/karte3/karte.json` und `dist/der-block-karte3.html` mit der neuen Teilung (`teilung.py`: N2–N4, Linien schließen an; Wohnhof der 50er; Siedlung der 30er, 11–20 m). 3 383 Grundstücke. Ladetest und Sturzkarte bestanden. Neu zum Testen: je Nutzung ein Grundstück, gemeldeter Altstadtblock, zwei Befundstellen, Siedlung.
 1. **Stand 19:56 (Auftrag 2026-11-15-1938):** Das Schließen offener Flächen von 18:22 war ein Flicken ohne Verständnis der Ursache (F50) und ist **zurückgenommen** (Linien wie 17:16; die Behebung der hellen Treppen in `welt3.py` bleibt). **Als Nächstes: Okay zu `bauzettel-teilung-fassung3.md`** abwarten – Grundstücke zuerst als Flächen aus der Regel, Linien und Felder daraus (behebt F15 14 Stellen, F16 34 Treppenlinien, F14). Erst F17/F18 schreiben, dann Probe, zweiter Prüfer, Okay, Stadt.
 2. **Frage an den Projektinhaber:** Wohnhof der 50er – ein Grundstück je Riegel (Vorbild Leipzig Windmühlenstraße: sechs Flurstücke für einen Straßenzug; dann wäre ein Riegel kaufbar, K15) oder je Block wie heute?
@@ -131,7 +134,7 @@
 | 1 Lageplan | abgenommen 14.11., 16:14 (`tools/karte3/lage.py` → `art/karte3/lage.json`) |
 | 2 Generator, Grundstufe | abgenommen 14.11., 17:53/18:00 (`gen.py`, `pruef.py`, `welt3.py` → `dist/der-block-karte3.html`) |
 | 3 Nebenstraßen und Blöcke | abgenommen 14.11., 22:03, danach Nachbesserungen (`netz.py`, `pruef_netz.py`, `bauzettel-karte3-schritt3.md`) |
-| 4 + 5 | `bauzettel-karte3-schritt4-5.md`. **Lieferung 0** (Kreuzungen, Kreisverkehr) fertig. **Lieferung A:** acht Sonderflächen und Flächenplan gebaut; Viertelgrenzen auf den Straßen (F43). **Teilung der Grundstücke nach Vorbild:** in der Stadt gebaut 15.11., 17:16 (Aufträge 1442, 1600, 1706). **Lieferung B** (Häuser) nach den offenen Befunden. |
+| 4 + 5 | `bauzettel-karte3-schritt4-5.md`. **Lieferung 0** (Kreuzungen, Kreisverkehr) fertig. **Lieferung A:** acht Sonderflächen und Flächenplan gebaut; Viertelgrenzen auf den Straßen (F43). **Grundstücke:** seit 17.11. aus der Geometrie (L1–L3, `geo_teilung2.py`), 72 Blöcke von Hand. **Lieferung B** (Häuser): `bauzettel-haeuser-b.md` zum Okay. |
 | 6 | offen (Autos, Ampeln, Schilder, Markierungen) |
 
 ## Entscheidungen vom 15.11. (Einzelheiten in `entscheidungen.md`)
@@ -207,7 +210,7 @@
 - **16:00 (Auftrag 1600):** Linien müssen bis 0,5 m genau anschließen (F14/F14b neu, offene Enden 3 098 → 5 im Probebau); 50er als Wohnhof (SB8b); Kleinsiedlung Reutershagen als Vorbild für SB9 (Siedlung 11–20 m); Altstadt-Ecke bleibt 20 m.
 
 ## Vorbilder und Referenzen
-Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 8): Regeln SB1–SB14 und SB8b mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
+Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 14): Regeln SB1–SB16 und SB8b mit Quelle, Ort im Code und Prüfung. Dazu die Abschnitte „Vorbildstädte“, „Auswertung der drei Altstadtkarten“ und „Auswertung der Katasterkarten“. Die Bilder liegen in `art/vorbilder/` (Liste in `art/vorbilder/LIESMICH.md`):
 - `archiv-1111/`: 24 Bilder (GTA-Karten neben ihren echten Vorbildern, Luftbilder dichter Städte, Häfen, Plattenbausiedlung).
 - `karten-1115/`: Altstadtpläne Lübeck (500-m-Balken, 2,0 m je Bildpunkt), Stralsund, Wismar, dazu das Messgitter Lübeck-West.
 - `kataster-1115/`: Urkataster Iphofen, Katasterblatt Dresden Altstadt 21, Urkataster Marktbreit (ohne Maßstab).
@@ -227,7 +230,7 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 8): Regeln SB1–SB14
 |---|---|---|
 | Wasser, Bahn, Hauptstraßen, Viertel, Höhe, Kai, Damm, Brücken | fertig (Schritt 1–2) | Fehler – bitte melden |
 | Nebenstraßen, Kreuzungen, Blockgrößen, Wendekreise, Fußgängerzone am Markt | fertig (Schritt 3) | Fehler – bitte melden |
-| Farbige Flächen mit dunklen Linien (Nutzung, Grundstücke) | Teilung nach Vorbild gebaut (15.11., 17:16); zwei bekannte Befundstellen als Sprungpunkt | Fehler – bitte melden |
+| Farbige Flächen mit dunklen Linien (Nutzung, Grundstücke) | Grundstücke aus der Geometrie (L3, 17.11.), 72 Blöcke von Hand; Höfe grün im Editor | Fehler melden oder im Editor selbst ändern |
 | Acht Sonderflächen, rötlich | feste Flächen; Gebäude in Lieferung C | Lage oder Größe ändern geht jederzeit |
 | Keine Häuser | Lieferung B | – |
 | Leere Plätze und Parks, keine Bäume, Laternen, Läden | Schritt 5 | – |
@@ -242,7 +245,8 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 8): Regeln SB1–SB14
 - **Später:** Markierwerkzeug im Spiel (markieren, beschreiben, Korrekturdatei für den Generator), dann die erste Spielmechanik.
 
 ## Befehle
-- **Ganze Kette:** `python3 tools/karte3/lage.py && python3 tools/karte3/gen.py && python3 tools/karte3/pruef_netz.py && python3 tools/karte3/pruef_bau.py && python3 tools/karte3/pruef.py && python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html`
+- **Grundstücke von Hand → Spieldatei:** `python3 tools/karte3/hand_uebernehmen.py <datei>` (Teilung `geo_teilung2.py` → `geo_karte.py` → `welt3.py` mit `KARTE3=art/karte3/l3 GEO=1` → Editor).
+- **Ganze Kette** (Netz neu): `lage.py`, `gen.py`, dann L1 (`geo_raum.py`, `geo_bloecke.py`), L2 (`geo_teilung2.py`), L3 (`geo_karte.py`), `welt3.py` – so zuletzt gelaufen in Auftrag 2026-11-17-1231. Ohne `GEO=1` nimmt `welt3.py` den Boden nicht aus der Geometrie (`welt3.py` Zeile 175).
 - **Ladetest** aus einem Arbeitsordner (nicht aus dem Projektordner): `node /home/claude/theblock/test/karte3-lade.cjs` (`ALLE=1` für alle Sprungpunkte)
 - **Bilder von oben:** `node test/karte3-blick.cjs <datei> name:x:z:höhe …`
 - **Sturzkarte:** `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild>`

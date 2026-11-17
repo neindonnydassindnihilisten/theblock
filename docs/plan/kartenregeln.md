@@ -1,5 +1,7 @@
 # THE BLOCK – Kartenregeln für Karte 2 (Fassung 5, 12.11.2026)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1814).** Für Karte 3 gilt `stadtbau-regeln.md`; dort werden die hier noch gültigen Regeln (A1, A4, A23, A24, H3, P1–P10) mit Nummer zitiert. Lage, Höhen und Viertel unten sind Karte 2.
+
 Ersetzt Fassung 4 vollständig. Neu in Fassung 5 (Stufe 3 der Karte): A23 mit Maß, A27 genauer, A28 (Hafenrand), Abschnitt 4b (Bebauung und Höhe: H3, H7, O7). K1 gilt in der Fassung vom ersten vollen Lauf. Gilt zusammen mit `the-block-verbindungen-karte2.md` (was die Karte liefert, Prüfregeln H, Z, G, A, P, O, N), `the-block-strassenbau.md` (S1–S18, N1), `the-block-architektur.md`, `the-block-bevoelkerung.md`, `the-block-immobilien.md`. Bei Widerspruch gilt die Entscheidungsliste.
 
 Karten entstehen nur aus Generator (`tools/stadtgen.py`), Prüfer (`tools/stadt_pruef.py`) und Verkehrssimulation. Die Skizzen `lage-entwurf1–3.png` sind überholt.

@@ -1,5 +1,7 @@
 # THE BLOCK – Architektur-Baukasten (Entwurf 1, 11.11.2026, 21:30; aufgefrischt 23:20)
 
+> **Stand für Karte 3 (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1814):** Abschnitte 1, 2 und 7 (Maße, Aufbau eines Hauses, Prüfregeln) gelten weiter. Die Zuordnung der Bausätze zu Vierteln (Abschnitt 3) und die Größen der Einzelstücke (Abschnitte 5, 5·1) beziehen sich auf Karte 2; Für Karte 3 gilt `viertel-karte3.md` (Vorschlag).
+
 Anstoß des Projektinhabers (21:10): „Sollten wir nicht erst die Architektur vorbereiten und mit den Maßen direkt und Infos generieren?" – Ja. Dieses Dokument legt fest, **in welchen Maßen und aus welchen Teilen Gebäude bestehen**, bevor ein Bild entsteht. Karte, Motor und Bilder halten sich an dieselben Zahlen. So passen Bilder auf jede Karte, auch auf eine neu erzeugte und auf spätere Stadtteile.
 
 Gehört zu: `the-block-stil.md` (wie es aussieht), `the-block-bauauftrag.md` (welche Angaben ein Bild bekommt; wird mit diesem Dokument zu Fassung 2), `the-block-kartenregeln.md`, `the-block-gesamtplan.md` (Phase 1 und 12).

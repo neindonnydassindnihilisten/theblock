@@ -114,6 +114,7 @@ Okay zum Planbild 01:07 („Go“) mit Änderungen: Schule mit Sportplatz → eh
 - **Nachbesserung 15.11.2026, 12:41 (Meldung 12:25, F44):** Grenzlinien neu: Seitengrenzen gerade und rechtwinklig zur Straße an den Teilungsstellen (von der Gehwegkante bis zum Ende der Straßenseite), Grenzen zwischen den Straßenseiten aus deren Umriss je Stück entschieden, alles endet an der Gehwegkante und nicht auf dem Markt. F11 (neu): Linien gegen das sichtbare Straßenband und den Platz, mit Enden, und „mitten durch ein Grundstück“ höchstens 3 %: in Ordnung (alter Stand: Befund). 6057 Linien, Grundstücke unverändert.
 
 ## Lieferung B – Zwischenstand: Häuser als schlichte Körper (zum Okay, 15.11.2026, 12:41)
+> **Ersetzt (17.11.2026):** Der Plan für die Häuser steht jetzt in `bauzettel-haeuser-b.md` (Grundstücke aus der Geometrie, Hand-Blöcke, Wohnhof statt Zeilen, Siedlung der 30er). Diese Tabelle bleibt als Verlauf.
 **Was:** Auf jedes Grundstück ein Haus (oder bewusst eine Lücke), als Kiste mit einfachem Dach, Tür zur Straße. Keine Bilder, keine Läden, keine Innenräume, keine Sonderbauten (die kommen mit C).
 
 | Nutzung | Haus | Stellung | Tiefe | Geschosse (Höhe) | Dach |

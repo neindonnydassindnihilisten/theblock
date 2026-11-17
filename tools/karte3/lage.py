@@ -63,7 +63,7 @@ L['viertel'] = [
        p=[[400,1145],[680,1145],[680,1370],[400,1370]]),
   dict(n='Brache', art='Ort ohne Macht: alte Rangiergleise und abgerissene Schuppen (seit der Wende frei), Hochbunker, Festplatz, Schwarzmarkt, besetzte Zeile', zeit='Hafenbahn um 1900, frei seit 1991', schicht='arm',
        p=[[0,1105],[700,1105],[711.7,1121.7],[744.2,1159.7],[725.2,1176],[705,1300],[742.9,1579.5],[767.4,1584.3],[380,1490],[0,1490]], ohne=['Werk', 'Hafenvorstadt mit der Meile']),   # Ostgrenze = Chaussee-Südteil und Feldstraße (seit Lieferung 0 verlegt; Meldung 23:15)   # Grenze zur Hafenvorstadt ist die Straße Am Feld; das Dreieck südlich davon gehört zur Hafenvorstadt
-  dict(n='Bahnhofsviertel', art='Zeilen der 50er (Bahnhof im Krieg zerstört), Wache, Hotel, Post', zeit='50er', schicht='einfach',
+  dict(n='Bahnhofsviertel', art='Wohnhöfe der 50er (Bahnhof im Krieg zerstört), Wache, Hotel, Post', zeit='50er', schicht='einfach',
        p=[[700,1105],[1490,1105],[1490,1200],[1600,1200],[1505,1455],[1315,1390],[1100,1380],[905,1420],[775,1545],[767.4,1584.3],[742.9,1579.5],[705,1300],[725.2,1176],[744.2,1159.7],[711.7,1121.7]], ohne=['Hafenvorstadt mit der Meile']),   # Westgrenze = Feldstraße
   dict(n='Gewerbe am Güterbahnhof', art='Güterbahnhof, Baumarkt (neu nach 1990), Autohändler, Getränkemarkt, Lager', zeit='nach 1990 auf altem Bahngelände', schicht='Arbeit',
        p=[[1490,1105],[1490,1080],[1800,1048],[2050,948],[2240,868],[2240,1200],[1490,1200]]),

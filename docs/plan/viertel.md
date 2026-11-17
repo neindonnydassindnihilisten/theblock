@@ -1,5 +1,7 @@
 # THE BLOCK – Die sieben Viertel: Steckbriefe (Fassung 2, 13.11.2026, 0:20; Antworten vom 0:03 eingetragen)
 
+> **Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1814).** Für Karte 3 gilt `viertel-karte3.md` (19 Gebiete aus `art/karte3/lage.json`); Geschichte, Mächte und Rollen der Viertel hier bleiben als Ideen gültig.
+
 **Status: Entwurf von Claude nach den 13 Punkten der World Creation Bible (Abschnitt 13), in Fassung 2 an unsere Geschichte angepasst (Auftrag 12.11., 23:57): Jedes Viertel hat einen Punkt 14 „Rolle in der Geschichte“, Punkt 10 folgt der Bevölkerung. Nichts gebaut, keine Bilder. Wartet auf Abnahme je Viertel.**
 **Rahmen (entschieden 12.11., 23:38):** Der Block ist eine **erfundene ostdeutsche Hafenstadt nach der Wende, im Jahr 1996.** Karte 2 bleibt (beim Schreiben Entwurf 12, seit 13.11. Entwurf 13: Kesselhaus als Einzelstück, zweite Hafenkneipe).
 
