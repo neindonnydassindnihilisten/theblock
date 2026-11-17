@@ -19,6 +19,7 @@ Auf jedes Grundstück ein Haus als **schlichter Körper** (Rohbau, Farben je Nut
 
 - **Durchfahrten (38 aus deinen Hand-Blöcken, `durchfahrten` in stand-l2.json):** Liegt der Punkt am Haus, bleibt im Erdgeschoss eine Lücke 3 m breit, 3,6 m hoch, darüber geht das Haus weiter (der Motor sperrt nur Körper, die unter Kopfhöhe beginnen – nachgesehen in `welt_motor.html`, Kollision mit Höhe). Liegt er am Hof (Hoftor), steht dort kein Haus.
 - **Lücken:** 2–6 % in Altstadt, Gründerzeit, Hafenvorstadt (A23, SB7) – zufällig, aber fest (gleiche Karte = gleiche Lücken).
+- **Für später gleich mit in den Daten (Frage 18:03):** Jedes Haus trägt Viertel, Bausatz (`architektur.md` Abschnitt 3: Giebelhaus, Gründerzeit, Nachkriegsbau, Platte, Speicher/Hafen, Halle), Bauzeit, Geschosse, Dach, Eck/Reihe und eine feste Nummer. Damit bekommt später jedes Viertel seine eigene Haut, und ein Haus kann zum Einzelstück werden, ohne die Karte neu zu bauen. Die Sonderflächen bleiben frei für eigene Architektur (Lieferung C). Im Rohbau sieht man davon nur die Farbe je Nutzung.
 - **Tür:** an der Front, Fußboden höchstens 0,15 m über dem Gehweg, sonst Stufe (F39).
 
 ## Was nicht dazugehört

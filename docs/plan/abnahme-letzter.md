@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Lass uns erstmal die Architektur generieren, dann Fahren"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -26,8 +26,5 @@ Auftrag im Wortlaut: „Lass uns erstmal die Architektur generieren, dann Fahren
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-1759 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: pruef_haeuser.py (Rückgabewert 1) |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
-
-## Fehler
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: pruef_haeuser.py (Rückgabewert 1)

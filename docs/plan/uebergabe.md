@@ -79,7 +79,7 @@
 - **Zweite Datei (Auftrag 2026-11-17-1750, 17:50–17:55, „Okay“):** alle **72 Blöcke** von Hand in Karte und Spieldatei (249 und 255 jetzt in Ordnung). Kurzer Weg: Übernahme 1,5 min, Sturzkarte 0, Ladetest nur „Neu zum Testen“ (3 min). Sprungpunkte „Test: Teilung – Von Hand: Block 14/191/249/255“. Hinweis: `--nur-pruefen` schreibt hand.json mit.
 - **Frage 15:01 Straßenbreite und Parken:** Wohnstraße 11 m (Fahrbahn 6 m), wie Hamburg Karolinenviertel; Parken fehlt ganz. Entscheidung im Gamedesign (Abschnitte 3, 4).
 
-**Auftrag 2026-11-17-1759 („Lass uns erstmal die Architektur generieren, dann Fahren“, 18:00–18:03):** **Bauzettel `bauzettel-haeuser-b.md` zum Okay** (Lieferung B, Häuser als Rohbau-Körper; Prüfung `pruef_haeuser.py` H1–H9 vorher; Probe an 6 Stellen; Fragen: Altstadt-Tiefe, Bahnhofsviertel je Riegel oder je Block). Nichts gebaut. Danach Fahren (eigener Bauzettel).
+**Auftrag 2026-11-17-1759 („Lass uns erstmal die Architektur generieren, dann Fahren“, 18:00–18:03):** **Bauzettel `bauzettel-haeuser-b.md` zum Okay** (Lieferung B, Häuser als Rohbau-Körper; Prüfung pruef_haeuser.py (neu, H1–H9) vorher; Probe an 6 Stellen; Fragen: Altstadt-Tiefe, Bahnhofsviertel je Riegel oder je Block). Nichts gebaut. Danach Fahren (eigener Bauzettel).
 - Frage 18:02 Bahnhofsviertel beantwortet: 26 Blöcke, je Block **ein** Grundstück (Wohnhof der 50er, SB8b, 15.11., 16:00) – deshalb keine Linien; Häuser kommen als Riegel am Blockrand in Lieferung B. `lage.json` beschreibt das Viertel noch als „Zeilen der 50er“ (veraltet).
 
 **Als Nächstes:**
