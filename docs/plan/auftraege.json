@@ -18838,6 +18838,30 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-17-2017",
+   "zeit": "2026-11-17 20:17",
+   "lieferung": "Verbindungsplan Häuser ↔ Bevölkerung/NPC ↔ Parken für Karte 3 (nur Plan), Antworten festhalten",
+   "wortlaut": "Ich weiß, dass das keine isometrische Sicht ist, das war nur eine Inspiration dafür wie es aussehen könnte. Der Plattendistrikt sollte auch solche Gebite enthalten nämlich. Besseres Beispiel für isometrische Sicht ist evtl Project Zomboid. | Wichtig, müssen wir jetzt bedenken: Parkplätze!! Vor allem für die Bewohner und Arbeiter und so. Jetzt wäre der richtige Schritt unter anderem, ans Bevölkerungs und NPC System zu denken oder nicht? | 1. Weiter, nach durchdenken bzw verbinden des npc systems | 2. Noch nicht | 3. Ja, deshalb habe ich auch an Parkplätze gedacht, Einfahrten wo Autos durchkommen sollen müssen breiter sein, Altstadt ist davon natürlich ausgenommen teilweise | 4. später, nachdem fahren oder so",
+   "fuer": "Frage beantworten; Verbindungsplan als Doc (Regel 7), nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan Häuser–Bevölkerung–Parken für Karte 3 als Vorschlag mit Fragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Was jedes Haus tragen muss' docs/plan/verbindungen-karte3-haeuser.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

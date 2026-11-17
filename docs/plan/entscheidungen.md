@@ -1664,3 +1664,10 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „3. Ja“ – **große Eckhäuser** in zwei Flügel mit je eigenem Dach zerlegen.
 - „4. Siehe Bildanhang“ – Vorlage für die gewünschte vierte Sicht: `art/stil/wunsch/schraege-draufsicht-1117.png` (Draufsicht von schräg oben nach Norden, ohne Fluchtpunkt: Straßen bleiben gerade, von jedem Haus sieht man Dach und Südfassade). Wann sie gebaut wird (vor oder nach dem Fahren): offen.
 - „5. Sieht ok aus, werden die Häuser später als einzelne Häuser erkennbar sein? Grade wirkt es eher wie häuserwände“ – beantwortet: Jedes Haus ist ein eigener Körper mit eigener Nummer; im Rohbau unterscheiden sie sich nur um wenige Prozent Helligkeit (Motor: `ton`) und um ein Geschoss. Einzeln erkennbar werden sie mit dem Einkleiden (eigene Fassade, Farbe, Fenster je Haus). Vorschlag für den Rohbau (Okay offen): Traufhöhen je Haus leicht versetzen, je Haus eine von mehreren Wand- und Dachfarben, Brandwand-Linie zwischen Nachbarn.
+
+## 17.11.2026, 20:17 – Parken, Bevölkerung, Sicht (Auftrag 2026-11-17-2017)
+- „Parkplätze!! Vor allem für die Bewohner und Arbeiter“ – Parken wird jetzt mitgedacht; Verbindungsplan `verbindungen-karte3-haeuser.md` (Vorschlag).
+- „1. Weiter, nach durchdenken bzw verbinden des npc systems“ – Runde 3 der Häuser erst nach diesem Durchdenken.
+- „2. Noch nicht“ – Häuser im Rohbau noch nicht einzeln erkennbar machen.
+- „3. Ja … Einfahrten wo Autos durchkommen sollen müssen breiter sein, Altstadt ist davon natürlich ausgenommen teilweise“ – Durchfahrt an die Hausseite; Einfahrten für Autos breiter (Maß: Vorschlag 3,5 m, offen).
+- „4. später, nachdem fahren oder so“ – schräge bzw. isometrische Sicht nach dem Fahren. Vorbild für die isometrische Sicht: Project Zomboid; das Bild von 20:06 ist Inspiration, und „Der Plattendistrikt sollte auch solche Gebite enthalten“ (Parkplatz zwischen den Blöcken, Kiosk, Spielplatz, Spielhalle, Tankstelle, Garagenhof).
