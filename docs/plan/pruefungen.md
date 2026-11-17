@@ -18,6 +18,8 @@
 | `tools/pruef_welt_bau.py` | K1 lichte Höhe über Straßen, K2 Körper auf dem Boden, K3 Böschungen, K4 Autos unter Brücken, K5 Brückenplatte über die ganze Breite, K6 Oberseite der Brückenstücke = Laufhöhe (seit 18:22, F30: was man sieht gegen das, worauf man geht) |
 | `tools/stadt_pruef.py` | 48 Regeln der Karte (Prüfer des Generators) |
 | Tests `test/*.cjs` im Sammellauf | Felder frei, Autoläufe, Autos auf Fahrbahn (F3), Passanten (F4), Mauer sperrt (F6), Sprungpunkte und Namen (F7), Brücken, Kesselhaus, Bilder, Fahren, Verkehr |
+| `tools/karte3/mess_faecher.py` (17.11.) | Karte 3: fächerförmige Grenzen durchgehender Grundstücke, Altstadt-Ecken über 880 m² (Gegenprobe) |
+| `tools/karte3/hand_uebernehmen.py` (17.11.) | Karte 3, Blöcke von Hand: Block verändert, Grundstück ohne Front, unter 30 m², Linien ohne Fläche (Gegenprobe); Test `test/grund-editor.cjs` (Editor: löschen, zeichnen, rückgängig, speichern) |
 | Feste Bildrunde `test/welt-bildrunde.cjs` + `tools/bildrunde_blatt.py` | 55 Standorte, vorher und nachher – für alles, was nur das Auge sieht |
 
 ## 3. Was keine Prüfung abdeckt

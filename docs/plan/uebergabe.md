@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 38, 17.11.2026, 14:50)
+# THE BLOCK – Übergabe (Fassung 39, 17.11.2026, 15:34)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -67,9 +67,15 @@
 - Höfe wie `art/karte3/skizze-hoefe-block224.png` (Haus vorn 12–16 m, dahinter je Grundstück ein Hof). Zugang: jedes Grundstück hat Front, jeder Hof ≥ 6 m; Hinterhöfe mit Lieferung B über Hausflur/Durchgang; Tordurchfahrten je Block als Vorschlag offen (SB7).
 - Neue Messung `tools/karte3/mess_faecher.py`. Zweiter Prüfer: Runde 1 nicht baureif (122, 191, 213, 18 schlechter) → behoben → baureif mit Befunden. Sturzkarte 0, L3 wie vorher, Ladetest aller Sprungpunkte.
 
+**Gebaut 17.11., 15:05–15:34 (Auftrag 2026-11-17-1505, „Mach mir bitte jetzt sofort das tool … grundstückslinien löschen und selbst einzeichnen“):** Bauzettel `bauzettel-hand-editor.md`.
+- **Grundstücks-Editor** `dist/grundstuecke-editor.html` (aus `tools/karte3/hand_editor.py`): Linien löschen, einzeichnen (Fangen, Shift rechtwinklig), rückgängig, Block zurücksetzen, Speichern → Datei grundstuecke-hand.json (Download im Browser).
+- **Ablauf:** Datei vom Projektinhaber → `python3 tools/karte3/hand_uebernehmen.py <datei>` (prüft, schreibt sie als hand.json in art/karte3/geo/ – entsteht erst bei der ersten Übernahme –, sichert die alte, baut Teilung, L3, Spieldatei, Editor neu) → Ladetest, Sturzkarte → Spieldatei und Editor zurück. Der Generator teilt Blöcke aus hand.json nicht selbst (`geo_teilung2.von_hand`); ohne hand.json Byte-gleich wie vorher.
+- Test `test/grund-editor.cjs`; zweiter Prüfer: baureif mit Befunden, Fehler behoben. Offen: Grundstück verschmelzen, Flächenanzeige im Editor.
+- **Frage 15:01 Straßenbreite und Parken:** Wohnstraße 11 m (Fahrbahn 6 m), wie Hamburg Karolinenviertel; Parken fehlt ganz. Entscheidung im Gamedesign (Abschnitte 3, 4).
+
 **Als Nächstes:**
 1. **Gamedesign:** Ideen-Durchgang `erfahrungen.md` Abschnitt 23 (vorgeschlagen: 8 Geld und Aufstieg, 12 Aufträge, 7 Crews) – Reihenfolge vom Projektinhaber.
-2. Malwerkzeug für Grundstücke (Bauzettel auf Wunsch; Marke „von Hand“, die der Generator stehen lässt).
+2. Grundstücke von Hand: Datei des Projektinhabers übernehmen (siehe oben).
 3. Schwimmen bauen (nach dem Gamedesign; vorher Treppen/Leitern an Kaimauern setzen – wo, wie viele: Frage).
 4. Kleinigkeiten: Kante an den Brückenenden bis 13 cm; Grünzwickel an den Wendeplatten; Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
 

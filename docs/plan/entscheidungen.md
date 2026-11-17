@@ -1607,3 +1607,8 @@ Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einig
 - Durchgehende Grundstücke: Seitengrenzen von der geraderen Front (Block 177).
 - Schwierige Blöcke: je Block die L2-Fassung mit weniger Formfehlern (eingefroren oder heutiger Code); 212 bleibt vorerst.
 - Höfe wie Skizze; Zugang je Hof Pflicht für Lieferung B; Tordurchfahrten: Vorschlag offen. Bauzettel `bauzettel-teilung-1403.md`.
+
+## 17.11.2026, 15:05 – Grundstücks-Editor (Auftrag 2026-11-17-1505)
+- Wortlaut: „ne, wir haben immernoch grundstücke die komplett krumm, schief und unlogisch sind. Mach mir bitte jetzt sofort das tool mit allen nötigen änderungen, sodass ich einfach grundstückslinien löschen und selbst einzeichnen kann.“
+- Krumme Blöcke richtet der Projektinhaber von Hand; der Generator lässt Blöcke in `art/karte3/geo/hand.json` stehen. Bauzettel `bauzettel-hand-editor.md`.
+- Straßenbreiten und Parken (Frage 15:01): offen, im Gamedesign (Abschnitte 3 und 4) mit entscheiden.

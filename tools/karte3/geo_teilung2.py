@@ -459,7 +459,38 @@ def anpassen(U, Pb):
         nb['P'] = shapely.union_all([nb['P'], q])
     return U
 
-def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
+HAND_GENUTZT = []; HAND_PASST_NICHT = []; HAND_GEN = {}   # HAND_GEN: Teilung des Generators je Block von Hand (für „Block zurücksetzen“ im Editor)
+HAND = 'art/karte3/geo/hand.json'   # Grundstücke von Hand (Grundstücks-Editor, Auftrag 2026-11-17-1505): Linien je Block, der Generator teilt diese Blöcke nicht selbst
+
+def hand_passt(Pb, h):
+    """Der Block ist noch derselbe wie beim Zeichnen: Fläche höchstens 0,5 % (mindestens 1 m²) anders, Schwerpunkt höchstens 1 m verschoben."""
+    c = Pb.centroid
+    return abs(Pb.area - h['flaeche']) <= max(1.0, .005 * Pb.area) and math.hypot(c.x - h['mitte'][0], c.y - h['mitte'][1]) <= 1.0
+
+def hand_art(P, Ss):
+    """Art eines Grundstücks von Hand aus seinen Fronten (wie die Teilung: Front = Rand an einer Straßenseite, SB5): keine → hof, zwei nicht
+    parallele → eck, zwei gegenüber → durch, sonst reihe."""
+    fr = [i for i, l in fronten(P, Ss).items() if l >= 2]
+    if not fr: return 'hof'
+    if any(abs(Ss[i]['u'] @ Ss[j]['u']) < math.cos(math.radians(PARALLEL)) for i in fr for j in fr if i < j): return 'eck'
+    return 'durch' if len(fr) >= 2 else 'reihe'
+
+def von_hand(Pb, linien, ZB):
+    """Grundstücke eines Blocks aus den Linien von Hand: Blockrand und Linien → Flächen (polygonize). Jede Linie wird an beiden Enden um 20 cm
+    verlängert, damit sie den Rand oder die andere Linie sicher trifft: die Linien des Generators enden 5 cm vor dem Blockrand (GT.linien schneidet
+    den Rand mit 5 cm Puffer ab; erster Test: 97 m Linien schlossen keine Fläche); Überstände sind lose Enden und fallen beim polygonize weg."""
+    L = []
+    for x1, y1, x2, y2 in linien:
+        a = np.array([x1, y1], float); b = np.array([x2, y2], float); d = b - a; n = np.linalg.norm(d)
+        if n < .05: continue
+        d = d / n; L.append(LineString([a - d * .2, b + d * .2]))
+    teile = [P for P in _poly([Pb.boundary] + L) if Pb.contains(P.representative_point())]
+    U = haare_weg([dict(P=P, art='reihe') for P in teile]) if teile else [dict(P=Pb, art='eins')]
+    Ss = [e for Q in GT._teile(Pb) for e in GT.seiten(GT.kanten(Q, ZB)) if e['L'] >= 3]
+    for g in U: g['art'] = hand_art(g['P'], Ss) if Ss else 'hof'
+    return U
+
+def baue(K, D, nur=None, r=GT.PROBE_R, alt=None, hand=None):
     # alt: Grundstücke der Teilung L2; ist sie gegeben, behalten alle nicht einfachen Blöcke ihre L2-Grundstücke (Mischung)
     NZ = {u['code']: u for u in K['nutzungen']}; Z, S = GT.zugang(K, D); ZB = Z.buffer(GT.AN); shapely.prepare(ZB)
     AB = {}
@@ -490,6 +521,10 @@ def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
             GERADE_FRONT = True; U = haare_weg(teile_block(Pb, u_, ZB))
             GERADE_FRONT = False; U0 = haare_weg(teile_block(Pb, u_, ZB)); GERADE_FRONT = True
             if GT.fehlerzahl(U, Pb, u_, ZB) > GT.fehlerzahl(U0, Pb, u_, ZB) or verschlechtert(U, U0, Pb, ZB): U = U0
+        h = (hand or {}).get(str(b['id']))
+        if h is not None:                                               # Blöcke von Hand (Auftrag 2026-11-17-1505); die Teilung des Generators bleibt für den Editor
+            if hand_passt(Pb, h): HAND_GEN[str(b['id'])] = [GT._vl(g['P']) for g in U]; U = von_hand(Pb, h['linien'], ZB); HAND_GENUTZT.append(b['id'])
+            else: HAND_PASST_NICHT.append(b['id'])                    # Block hat sich verändert (Straße verlegt): Generator teilt, Meldung im Lauf
         for g in U:
             gs.append(dict(id=gid, block=b['id'], nutzung=b['nutzung'], art=g['art'], p=GT._vl(g['P']), **({'gang': True} if g.get('gang') else {}))); gid += 1
         li += GT.linien(U, Pb)
@@ -501,7 +536,11 @@ if __name__ == '__main__':
     K = json.load(open('art/karte3/karte.json')); D = json.load(open('art/karte3/geo/stand-l1.json'))
     aus = a[a.index('--aus') + 1] if '--aus' in a else 'art/karte3/geo/stand-l2-neu.json'
     alt = None if '--nur-neubau' in a else json.load(open(L2_ALT))['grundstuecke']
-    gs, li = baue(K, D, alt=alt)
+    hd = a[a.index('--hand') + 1] if '--hand' in a else HAND
+    hand = json.load(open(hd))['bloecke'] if os.path.exists(hd) else None
+    gs, li = baue(K, D, alt=alt, hand=hand)
+    if hand: print(json.dumps(dict(hand_datei=hd, hand_bloecke=len(hand), uebernommen=HAND_GENUTZT, passt_nicht=HAND_PASST_NICHT)), file=sys.stderr)
     D['grundstuecke'] = gs; D['linien'] = li
+    if HAND_GEN: D['hand_generator'] = HAND_GEN
     json.dump(D, open(aus, 'w'), separators=(',', ':'))
     print(json.dumps(dict(grundstuecke=len(gs), linien=len(li), hoefe=sum(g['art'] == 'hof' for g in gs), eck=sum(g['art'] == 'eck' for g in gs), aus=aus)))
