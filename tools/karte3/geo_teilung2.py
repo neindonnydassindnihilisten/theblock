@@ -459,7 +459,9 @@ def anpassen(U, Pb):
         nb['P'] = shapely.union_all([nb['P'], q])
     return U
 
-HAND_GENUTZT = []; HAND_PASST_NICHT = []; HAND_GEN = {}   # HAND_GEN: Teilung des Generators je Block von Hand (für „Block zurücksetzen“ im Editor)
+HAND_GENUTZT = []; HAND_PASST_NICHT = []; HAND_GEN = {}; DURCHFAHRTEN = []
+DURCHFAHRT_B = 3.0   # m – Tordurchfahrt im Haus an der Straße (Vorschlag 14:0x „3 m breit, Erdgeschoss“; Antwort vor 15:41 „Durchfahrt oder Gang“)
+   # HAND_GEN: Teilung des Generators je Block von Hand (für „Block zurücksetzen“ im Editor)
 HAND = 'art/karte3/geo/hand.json'   # Grundstücke von Hand (Grundstücks-Editor, Auftrag 2026-11-17-1505): Linien je Block, der Generator teilt diese Blöcke nicht selbst
 
 def hand_passt(Pb, h):
@@ -468,14 +470,14 @@ def hand_passt(Pb, h):
     return abs(Pb.area - h['flaeche']) <= max(1.0, .005 * Pb.area) and math.hypot(c.x - h['mitte'][0], c.y - h['mitte'][1]) <= 1.0
 
 def hand_art(P, Ss):
-    """Art eines Grundstücks von Hand aus seinen Fronten (wie die Teilung: Front = Rand an einer Straßenseite, SB5): keine → hof, zwei nicht
-    parallele → eck, zwei gegenüber → durch, sonst reihe."""
+    """Art eines Grundstücks von Hand aus seinen Fronten (wie die Teilung: Front = Rand an einer Straßenseite, SB5): keine → innen (ohne Zugang,
+    die Prüfung meldet es; Höfe werden im Editor markiert, Auftrag 2026-11-17-1539), zwei nicht parallele → eck, zwei gegenüber → durch, sonst reihe."""
     fr = [i for i, l in fronten(P, Ss).items() if l >= 2]
-    if not fr: return 'hof'
+    if not fr: return 'innen'
     if any(abs(Ss[i]['u'] @ Ss[j]['u']) < math.cos(math.radians(PARALLEL)) for i in fr for j in fr if i < j): return 'eck'
     return 'durch' if len(fr) >= 2 else 'reihe'
 
-def von_hand(Pb, linien, ZB):
+def von_hand(Pb, linien, ZB, hoefe=()):
     """Grundstücke eines Blocks aus den Linien von Hand: Blockrand und Linien → Flächen (polygonize). Jede Linie wird an beiden Enden um 20 cm
     verlängert, damit sie den Rand oder die andere Linie sicher trifft: die Linien des Generators enden 5 cm vor dem Blockrand (GT.linien schneidet
     den Rand mit 5 cm Puffer ab; erster Test: 97 m Linien schlossen keine Fläche); Überstände sind lose Enden und fallen beim polygonize weg."""
@@ -487,7 +489,12 @@ def von_hand(Pb, linien, ZB):
     teile = [P for P in _poly([Pb.boundary] + L) if Pb.contains(P.representative_point())]
     U = haare_weg([dict(P=P, art='reihe') for P in teile]) if teile else [dict(P=Pb, art='eins')]
     Ss = [e for Q in GT._teile(Pb) for e in GT.seiten(GT.kanten(Q, ZB)) if e['L'] >= 3]
-    for g in U: g['art'] = hand_art(g['P'], Ss) if Ss else 'hof'
+    for g in U: g['art'] = hand_art(g['P'], Ss) if Ss else 'innen'
+    # Höfe von Hand (Auftrag 2026-11-17-1539, Antwort „Eigenes Grundstück“): das Grundstück, in dem eine Hof-Marke liegt, ist ein Hof (kein Haus);
+    # liegt die Marke auf einer Linie, das nächste Grundstück
+    for x, y in hoefe:                                                  # bei Gleichstand (Marke auf der Linie) das Grundstück mit dem größeren Anteil an 1 m um die Marke
+        q = Point(x, y); g = min(U, key=lambda g: (round(g['P'].distance(q), 3), -g['P'].intersection(q.buffer(1.0)).area)) if U else None
+        if g is not None and g['P'].distance(q) < 1.0: g['art'] = 'hof'
     return U
 
 def baue(K, D, nur=None, r=GT.PROBE_R, alt=None, hand=None):
@@ -523,7 +530,10 @@ def baue(K, D, nur=None, r=GT.PROBE_R, alt=None, hand=None):
             if GT.fehlerzahl(U, Pb, u_, ZB) > GT.fehlerzahl(U0, Pb, u_, ZB) or verschlechtert(U, U0, Pb, ZB): U = U0
         h = (hand or {}).get(str(b['id']))
         if h is not None:                                               # Blöcke von Hand (Auftrag 2026-11-17-1505); die Teilung des Generators bleibt für den Editor
-            if hand_passt(Pb, h): HAND_GEN[str(b['id'])] = [GT._vl(g['P']) for g in U]; U = von_hand(Pb, h['linien'], ZB); HAND_GENUTZT.append(b['id'])
+            if hand_passt(Pb, h):
+                HAND_GEN[str(b['id'])] = [dict(p=GT._vl(g['P']), art=g['art']) for g in U]
+                U = von_hand(Pb, h['linien'], ZB, h.get('hoefe', ())); HAND_GENUTZT.append(b['id'])
+                DURCHFAHRTEN.extend(dict(block=b['id'], p=[round(x, 2), round(y, 2)], b=DURCHFAHRT_B) for x, y in h.get('durchfahrten', ()))
             else: HAND_PASST_NICHT.append(b['id'])                    # Block hat sich verändert (Straße verlegt): Generator teilt, Meldung im Lauf
         for g in U:
             gs.append(dict(id=gid, block=b['id'], nutzung=b['nutzung'], art=g['art'], p=GT._vl(g['P']), **({'gang': True} if g.get('gang') else {}))); gid += 1
@@ -542,5 +552,6 @@ if __name__ == '__main__':
     if hand: print(json.dumps(dict(hand_datei=hd, hand_bloecke=len(hand), uebernommen=HAND_GENUTZT, passt_nicht=HAND_PASST_NICHT)), file=sys.stderr)
     D['grundstuecke'] = gs; D['linien'] = li
     if HAND_GEN: D['hand_generator'] = HAND_GEN
+    if DURCHFAHRTEN: D['durchfahrten'] = DURCHFAHRTEN                 # für Lieferung B (Häuser): hier bleibt das Erdgeschoss offen
     json.dump(D, open(aus, 'w'), separators=(',', ':'))
     print(json.dumps(dict(grundstuecke=len(gs), linien=len(li), hoefe=sum(g['art'] == 'hof' for g in gs), eck=sum(g['art'] == 'eck' for g in gs), aus=aus)))

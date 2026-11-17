@@ -67,3 +67,31 @@ Urteil **baureif mit Befunden**. Behoben:
    (`art/karte3/geo/hand-sicherung/`); passt ein Block nicht mehr, wird nichts gebaut. 9. Test meldet Blöcke ohne Linien.
 Offen (Hinweise): Grundstück als Ganzes löschen (verschmelzen) gibt es nicht – nur Linien; Fläche der neuen Grundstücke und Warnungen (unter 30 m²,
 ohne Front) zeigt erst die Übernahme, nicht der Editor; Hilfe- und Info-Kasten liegen über der Karte (H blendet die Hilfe aus).
+
+## Nachtrag: Höfe und Durchfahrten (Auftrag 2026-11-17-1539)
+Wunsch 15:39: „Es wäre super wenn ich direkt innenhöfe/höfe markieren könnte.“ Antworten auf die Rückfrage: Hof = **eigenes Grundstück**
+(kein Haus); Zugang: „Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt
+als beides“.
+- Editor: **Taste 3 Hof** – Klick in ein Grundstück setzt eine Hof-Marke (grüner Punkt), erneuter Klick entfernt sie. **Taste 4 Durchfahrt** – Klick
+  auf den Blockrand setzt eine 3 m breite Tordurchfahrt (braun) im Haus an der Straße. Höfe des Generators erscheinen als Marken. Gespeichert je Block
+  als `hoefe` und `durchfahrten`; Rückgängig, Zurücksetzen, Laden und Speichern schließen sie ein.
+- Generator: das Grundstück mit der Marke wird `hof`; Grundstücke ohne Front und ohne Marke heißen `innen` (die Prüfung meldet sie als ohne Zugang).
+  Durchfahrten stehen in `stand-l2.json` unter `durchfahrten` für Lieferung B (dort bleibt das Erdgeschoss offen).
+- Prüfung: `hof_ohne_zugang` – Hof ohne Front ab 6 m (Gang, SB13) und ohne Durchfahrt am Hof oder im Nachbargrundstück mit mindestens 3 m
+  gemeinsamer Grenze zum Hof; `durchfahrt_lose` – Durchfahrt nicht an der Straße oder zu keinem Hof. Gemessen: innerer Hof in Block 224 ohne
+  Durchfahrt → 1 Meldung, mit Durchfahrt am nächsten Rand → 0; ohne `hand.json` Byte-gleich.
+- Im Spiel ist ein Hof erst mit den Häusern sichtbar (Lieferung B): bis dahin sehen Hof und Grundstück gleich aus.
+
+### Quellen
+- Antworten des Projektinhabers vor 15:41 (oben); `stadtbau-regeln.md` SB7 (17.11., 14:03: Höfe mit Zugang), SB13 (Gänge 6–8 m), SB16 (Hof-Grundstück).
+
+### Annahmen
+- Hof-Art wird unten noch nicht gezeichnet: geprüft (`geo_karte.py`, `welt3.py` lesen `art` nicht) – deshalb der Hinweis oben.
+- Eine Marke auf einer Grenzlinie gehört zum nächsten Grundstück (bis 1 m): so gebaut, im Test mit einer Marke auf der Linie geprüft (Block 224).
+
+### Zweiter Prüfer (Höfe)
+Urteil **baureif mit Befunden**. Behoben: lose Durchfahrten zählen nicht mehr als Zugang; Gang-Grenze wie der Generator (6 m − 0,5 m, sonst wären
+3 Generator-Höfe mit 5,5–5,8 m Front als ohne Zugang gemeldet worden); Durchfahrten fangen nur am Blockrand an einer Straße; Doppelklick setzt nicht
+doppelt; Fangweite für Marken höchstens 4 m; Marke auf einer Linie geht an das Grundstück mit dem größeren Anteil um die Marke. **Neu: Hof ohne Zugang
+oder lose Durchfahrt stoppt die Übernahme** („eins von beidem muss da sein“). Offen (Hinweis): ob die Durchfahrt gerade durchs Haus in den Hof führt,
+wird nicht geprüft (tiefe Eckhäuser); alte Dateien ohne `hoefe` machen Grundstücke ohne Front zu `innen`.

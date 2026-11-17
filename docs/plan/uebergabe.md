@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 39, 17.11.2026, 15:34)
+# THE BLOCK – Übergabe (Fassung 40, 17.11.2026, 15:56)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -71,6 +71,7 @@
 - **Grundstücks-Editor** `dist/grundstuecke-editor.html` (aus `tools/karte3/hand_editor.py`): Linien löschen, einzeichnen (Fangen, Shift rechtwinklig), rückgängig, Block zurücksetzen, Speichern → Datei grundstuecke-hand.json (Download im Browser).
 - **Ablauf:** Datei vom Projektinhaber → `python3 tools/karte3/hand_uebernehmen.py <datei>` (prüft, schreibt sie als hand.json in art/karte3/geo/ – entsteht erst bei der ersten Übernahme –, sichert die alte, baut Teilung, L3, Spieldatei, Editor neu) → Ladetest, Sturzkarte → Spieldatei und Editor zurück. Der Generator teilt Blöcke aus hand.json nicht selbst (`geo_teilung2.von_hand`); ohne hand.json Byte-gleich wie vorher.
 - Test `test/grund-editor.cjs`; zweiter Prüfer: baureif mit Befunden, Fehler behoben. Offen: Grundstück verschmelzen, Flächenanzeige im Editor.
+- **Höfe (Auftrag 2026-11-17-1539, 15:39–15:56):** im Editor Taste 3 Hof-Marke (Grundstück wird Hof, kein Haus), Taste 4 Tordurchfahrt 3 m am Straßenrand; Zugang Pflicht (Front ab 6 m = Gang oder Durchfahrt), sonst stoppt die Übernahme. Durchfahrten stehen für Lieferung B in `art/karte3/geo/stand-l2.json` unter `durchfahrten`.
 - **Frage 15:01 Straßenbreite und Parken:** Wohnstraße 11 m (Fahrbahn 6 m), wie Hamburg Karolinenviertel; Parken fehlt ganz. Entscheidung im Gamedesign (Abschnitte 3, 4).
 
 **Als Nächstes:**

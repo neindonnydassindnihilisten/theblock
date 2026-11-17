@@ -17950,6 +17950,115 @@
     "f5": "Bilder aus Sicht des Projektinhabers: ed_0_ganz.png (ganze Karte im Editor), ed_1_vorher.png und ed_2_nachher.png (Block 212/213 vor und nach Löschen und Zeichnen) aus test/grund-editor.cjs; im Spiel sieht er das Ergebnis erst nach der ersten Übernahme seiner Datei (neue Spieldatei, Block an seiner Stelle).",
     "f6": "nur Linien je Block; Straßen, Blöcke, Nutzung nicht"
    }
+  },
+  {
+   "id": "2026-11-17-1539",
+   "zeit": "2026-11-17 15:39",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Grundstücks-Editor: Höfe markieren (eigenes Grundstück) und Tordurchfahrten setzen; Prüfung Zugang",
+   "wortlaut": "Es wäre super wenn ich direkt innenhöfe/höfe markieren könnte. | Antworten vor 15:41: Eigenes Grundstück (Recommended) | Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt als beides",
+   "okay": {
+    "wortlaut": "Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt als beides",
+    "zeit": "vor 15:41",
+    "auf": "Rückfrage vor 15:41: Hof = eigenes Grundstück? Zugang über Durchfahrt oder Gang?"
+   },
+   "fuer": "Editor Modus Hof und Durchfahrt, Generator übernimmt Hof-Marken, Prüfung „Hof ohne Zugang“, Test, zweiter Prüfer.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Hof markieren (Grundstück wird Hof)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'function hofKlick' tools/karte3/hand_editor.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Tordurchfahrt setzen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'function dfKlick' tools/karte3/hand_editor.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung Zugang (Front ab 6 m oder Durchfahrt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'hof_ohne_zugang' tools/karte3/hand_uebernehmen.py",
+       "erwartet": [
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Test, Prüfer, Doku",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Nachtrag: Höfe und Durchfahrten' docs/plan/bauzettel-hand-editor.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "vorab": {
+    "f1": "stand-l2.json (Blöcke, Grundstücke; linien gerundet/abgeschnitten – daher Linien aus den Grundstücksgrenzen), stand-l1.json",
+    "f2": "Annahmen je Punkt in bauzettel-hand-editor.md ## Annahmen, alle an den Daten geprüft: (1) ohne hand.json ändert sich nichts – Byte-gleich geprüft; (2) Linien im Editor ergeben dieselben Grundstücke – 295 von 296 Blöcken gleich, Block 200 nicht (Überlappung 0,03 m² im Generator); (3) stand-l2 linien taugen nicht (5 cm gerundet und abgeschnitten) – gemessen, 2 Blöcke schlossen nicht; (4) Art der Grundstücke wird unten nicht benutzt – geo_karte/welt3/geo_boden gelesen; (5) Block-Nummern bleiben, solange Straßen gleich – abgesichert durch hand_passt.",
+    "f3": "Ursache: Generator kann krumme Blöcke nicht gut teilen → Hand statt weiterer Regeln",
+    "f4": "hand_uebernehmen.py (Prüfung, Gegenprobe), Identität ohne hand.json (Byte-gleich), alle 296 Blöcke von Hand (295 gleich)",
+    "f5": "Bilder aus Sicht des Projektinhabers: ed_0_ganz.png (ganze Karte im Editor), ed_1_vorher.png und ed_2_nachher.png (Block 212/213 vor und nach Löschen und Zeichnen) aus test/grund-editor.cjs; im Spiel sieht er das Ergebnis erst nach der ersten Übernahme seiner Datei (neue Spieldatei, Block an seiner Stelle).",
+    "f6": "nur Linien je Block; Straßen, Blöcke, Nutzung nicht"
+   },
+   "pruefer": "baureif mit Befunden; Befunde 2–6 behoben, 1 entschieden (Hof ohne Zugang stoppt die Übernahme), 7–9 Hinweise."
   }
  ]
 }

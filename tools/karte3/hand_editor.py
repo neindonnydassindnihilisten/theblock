@@ -29,7 +29,12 @@ def daten(stand='art/karte3/geo/stand-l2.json', hand='art/karte3/geo/hand.json',
     # Messung 17.11.: in 2 von 296 Blöcken schlossen sie zwei Grundstücke nicht voneinander ab)
     gs = {}
     for g in D['grundstuecke']: gs.setdefault(g['block'], []).append(GT.vv(g['p']))
-    for bid, ps in D.get('hand_generator', {}).items(): gs[int(bid)] = [GT.vv(q) for q in ps]   # Blöcke von Hand: Linien des Generators (Prüfer 1505, Befund 1)
+    hofgen = {}
+    for g in D['grundstuecke']:
+        if g['art'] == 'hof': q = GT.vv(g['p']).representative_point(); hofgen.setdefault(g['block'], []).append([round(q.x, 2), round(q.y, 2)])
+    for bid, ps in D.get('hand_generator', {}).items():   # Blöcke von Hand: Teilung des Generators (Prüfer 1505, Befund 1); alte Form nur Vielecke
+        gs[int(bid)] = [GT.vv(q['p'] if isinstance(q, dict) else q) for q in ps]
+        hofgen[int(bid)] = [[round(r.x, 2), round(r.y, 2)] for q in ps if isinstance(q, dict) and q.get('art') == 'hof' for r in [GT.vv(q['p']).representative_point()]]
     for b, P in zip(BL, polys):
         G = gs.get(b['id'], [])
         if len(G) < 2: continue
@@ -38,10 +43,14 @@ def daten(stand='art/karte3/geo/stand-l2.json', hand='art/karte3/geo/hand.json',
         for l in ([L] if L.geom_type == 'LineString' else [g for g in getattr(L, 'geoms', []) if g.geom_type == 'LineString']):
             c = list(l.coords)
             b['linien'] += [[round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2)] for (x1, y1), (x2, y2) in zip(c, c[1:]) if ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5 > .02]
+    Z, _ = GT.zugang(K, D); ZB = Z.buffer(GT.AN); shapely.prepare(ZB)
+    for b, P in zip(BL, polys):                                  # Blockrand an der Straße: nur dort gibt es Durchfahrten (Prüfer 1539, Befund 4)
+        b['strasse'] = [[round(e['a'][0], 2), round(e['a'][1], 2), round(e['b'][0], 2), round(e['b'][1], 2)] for Q in GT._teile(P) for e in GT.kanten(Q, ZB) if e['strasse'] and e['L'] > .3]
     for b in BL:
         b['gen'] = b['linien']                                   # Stand des Generators (für „Block zurücksetzen“)
+        b['hofgen'] = hofgen.get(b['id'], []); b['hoefe'] = [p[:] for p in b['hofgen']]; b['durchfahrten'] = []
         h = H.get(str(b['id']))
-        if h is not None: b['linien'] = h['linien']; b['hand'] = True
+        if h is not None: b['linien'] = h['linien']; b['hand'] = True; b['hoefe'] = h.get('hoefe', []); b['durchfahrten'] = h.get('durchfahrten', [])
     strassen = [dict(n=s['n'], p=s['p'], kl=s['kl']) for s in K['strassen'] if s.get('n') and len(s['p']) >= 2 and s['kl'] not in ('weg',)]
     return dict(bloecke=BL, strassenraum=r2(D['strassenraum']), wasser=r2(D.get('wasser', [])), bahn=r2(D.get('bahn', [])), gruen=r2(D.get('gruen', [])),
                 strassen=strassen, groesse=2304)
@@ -66,6 +75,8 @@ b{font-weight:bold}.warn{color:#a00}
  <b>Grundstücke</b>
  <button id="mAus" class="an" title="Taste 1">1 · Auswählen / Löschen</button>
  <button id="mZei" title="Taste 2">2 · Zeichnen</button>
+ <button id="mHof" title="Taste 3">3 · Hof</button>
+ <button id="mDf" title="Taste 4">4 · Durchfahrt</button>
  <button id="bLoe" title="Entf">Linie löschen</button>
  <button id="bUnd" title="Strg+Z">↶ Rückgängig</button>
  <button id="bWie" title="Strg+Y">↷ Wieder</button>
@@ -79,6 +90,7 @@ b{font-weight:bold}.warn{color:#a00}
  <b>Auswählen (1):</b> Linie anklicken → <b>Entf</b> löscht sie bis zur nächsten Abzweigung (an Kreuzungen mehrmals klicken). Klick in einen Block zeigt ihn rechts.
  <b>Zeichnen (2):</b> Punkte anklicken; die Linie endet von selbst, wenn sie auf eine andere Linie oder den Blockrand trifft (<b>Enter</b> beendet frei, <b>Esc</b> bricht ab).
  Fangen an Ecken, Linien und Blockrand (orange Punkt); <b>Shift</b> = rechtwinklig zur Kante, an der die Linie beginnt; <b>Alt</b> = ohne Fangen.
+ <b>Hof (3):</b> in ein Grundstück klicken → es wird Hof (grüner Punkt, kein Haus); nochmal klicken entfernt. <b>Durchfahrt (4):</b> auf den Blockrand an der Straße klicken → 3 m breite Tordurchfahrt (braun) durchs Haus in den Hof. Jeder Hof braucht Front ab 6 m an der Straße oder eine Durchfahrt im Nachbarhaus.
  <b>Mausrad</b> zoomt, <b>ziehen</b> verschiebt. <b>Strg+Z</b> rückgängig. Bläulich = von Hand geändert. Rote Punkte = Linienende, das nirgends anschließt.
  <b>H</b> blendet diese Hilfe aus. Fertig? <b>Speichern</b> lädt <i>grundstuecke-hand.json</i> herunter – die Datei an Claude schicken.
 </div>
@@ -89,6 +101,7 @@ const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let W = 0, H = 0, dpr = window.devicePixelRatio || 1;
 const V = { s: 0.35, ox: 0, oy: 0 };                       // Bildpunkte je Meter, Welt-Ecke oben links
 const B = D.bloecke; const BI = {}; B.forEach(b => { BI[b.id] = b; b.lin = b.linien.map(l => l.slice()); b.gen = b.gen.map(l => l.slice());
+  b.hof = b.hoefe.map(p => p.slice()); b.df = b.durchfahrten.map(p => p.slice());
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const poly of b.p) for (const ring of poly) for (const [x, y] of ring) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
   b.bb = [x0, y0, x1, y1]; b.rand = []; for (const poly of b.p) for (const ring of poly) for (let i = 0; i + 1 < ring.length; i++) b.rand.push([ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1]]);
   b.pfad = pfad(b.p) });
@@ -118,10 +131,14 @@ function offeneEnden(b) {                                  // Linienenden, die w
   const grad = {}; b.lin.forEach(s => { for (const k of [key(s[0], s[1]), key(s[2], s[3])]) grad[k] = (grad[k] || 0) + 1 }); const out = [];
   b.lin.forEach(s => { for (const [x, y] of [[s[0], s[1]], [s[2], s[3]]]) { if (grad[key(x, y)] > 1) continue; if (randAbstand(b, x, y) < .1) continue;
     if (b.lin.some(t => t !== s && (() => { const [qx, qy] = nahPunktSeg(x, y, t); return Math.hypot(qx - x, qy - y) < .1 })())) continue; out.push([x, y]) } }); return out }
+const gleichP = (a, b) => JSON.stringify(a.map(p => p.map(v => Math.round(v * 10))).sort()) === JSON.stringify(b.map(p => p.map(v => Math.round(v * 10))).sort());
+function istHand(b) { return !gleich(b.lin, b.gen) || !gleichP(b.hof, b.hofgen) || b.df.length > 0 }
 const gleich = (a, b) => JSON.stringify(a.map(s => s.map(v => Math.round(v * 100))).sort()) === JSON.stringify(b.map(s => s.map(v => Math.round(v * 100))).sort());
 
 // ---------- Bearbeiten (mit Rückgängig)
-function merke(b) { rueck.push({ id: b.id, lin: b.lin.map(s => s.slice()), hand: b.hand }); vor.length = 0; if (rueck.length > 500) rueck.shift() }
+const schnapp = b => ({ id: b.id, lin: b.lin.map(s => s.slice()), hof: b.hof.map(p => p.slice()), df: b.df.map(p => p.slice()), hand: b.hand });
+const zurueck = (b, r) => { b.lin = r.lin; b.hof = r.hof; b.df = r.df; b.hand = r.hand };
+function merke(b) { rueck.push(schnapp(b)); vor.length = 0; if (rueck.length > 500) rueck.shift() }
 const r1 = v => Math.round(v * 100) / 100;
 function teileAn(b, x, y) {                                // Linie, auf deren Mitte (x, y) liegt, dort teilen
   x = r1(x); y = r1(y);
@@ -143,23 +160,34 @@ function zeichnenFertig(frei) {
     neu.splice(i, 1, [s[0], s[1], x, y], [x, y, s[2], s[3]]); b.lin.splice(j, 1, [t[0], t[1], x, y], [x, y, t[2], t[3]]) }
   b.lin.push(...neu.map(s => s.map(v => Math.round(v * 100) / 100))); b.hand = true; zug = [];
   nachAenderung(b, frei ? 'Linie frei beendet (ein Ende schließt nicht an).' : 'Linie eingezeichnet') }
-function nachAenderung(b, txt) { schwebe = null; if (gleich(b.lin, b.gen)) b.hand = false; blockWahl = b; sichern(); info(); zeichne(); if (txt) melde(txt) }
-function undo() { const r = rueck.pop(); if (!r) return; const b = BI[r.id]; vor.push({ id: b.id, lin: b.lin.map(s => s.slice()), hand: b.hand }); b.lin = r.lin; b.hand = r.hand; wahl = null; blockWahl = b; sichern(); info(); zeichne() }
-function redo() { const r = vor.pop(); if (!r) return; const b = BI[r.id]; rueck.push({ id: b.id, lin: b.lin.map(s => s.slice()), hand: b.hand }); b.lin = r.lin; b.hand = r.hand; wahl = null; blockWahl = b; sichern(); info(); zeichne() }
-function zuruecksetzen() { const b = blockWahl; if (!b) { melde('Erst einen Block anklicken.'); return } merke(b); b.lin = b.gen.map(s => s.slice()); b.hand = false; wahl = null; nachAenderung(b, 'Block ' + b.id + ' wie vom Generator') }
+function nachAenderung(b, txt) { schwebe = null; b.hand = istHand(b); blockWahl = b; sichern(); info(); zeichne(); if (txt) melde(txt) }
+function undo() { const r = rueck.pop(); if (!r) return; const b = BI[r.id]; vor.push(schnapp(b)); zurueck(b, r); wahl = null; blockWahl = b; sichern(); info(); zeichne() }
+function redo() { const r = vor.pop(); if (!r) return; const b = BI[r.id]; rueck.push(schnapp(b)); zurueck(b, r); wahl = null; blockWahl = b; sichern(); info(); zeichne() }
+function zuruecksetzen() { const b = blockWahl; if (!b) { melde('Erst einen Block anklicken.'); return } merke(b); b.lin = b.gen.map(s => s.slice()); b.hof = b.hofgen.map(p => p.slice()); b.df = []; b.hand = false; wahl = null; nachAenderung(b, 'Block ' + b.id + ' wie vom Generator') }
+// Höfe (Taste 3) und Durchfahrten (Taste 4), Auftrag 2026-11-17-1539
+function hofKlick(wx, wy) { const b = blockAn(wx, wy); if (!b || b.platz) { melde('Hof: in einen Block klicken.'); return }
+  merke(b); const tol = Math.min(12 / V.s, 4), i = b.hof.findIndex(p => Math.hypot(p[0] - wx, p[1] - wy) < tol);
+  if (i >= 0) { b.hof.splice(i, 1); nachAenderung(b, 'Hof-Marke entfernt') } else { b.hof.push([r1(wx), r1(wy)]); nachAenderung(b, 'Grundstück als Hof markiert (kein Haus). Zugang: Front ab 6 m an der Straße oder eine Durchfahrt (Taste 4).') } }
+function randFang(wx, wy) { const tol = 12 / V.s; let best = null;
+  for (const b of B) { if (!sichtbar(b) || b.platz) continue; for (const s of b.strasse) { const [qx, qy] = nahPunktSeg(wx, wy, s), dd = Math.hypot(qx - wx, qy - wy); if (dd < tol && (!best || dd < best.dd)) best = { b, x: qx, y: qy, s, dd } } }
+  return best }
+function dfKlick(wx, wy) { const tol = Math.min(12 / V.s, 4);
+  for (const b of B) { const i = b.df.findIndex(p => Math.hypot(p[0] - wx, p[1] - wy) < tol); if (i >= 0) { merke(b); b.df.splice(i, 1); nachAenderung(b, 'Durchfahrt entfernt'); return } }
+  const f = randFang(wx, wy); if (!f) { melde('Durchfahrt: auf den Blockrand an einer Straße klicken (nicht an Grün, Wasser oder Nachbarblock).'); return }
+  merke(f.b); f.b.df.push([r1(f.x), r1(f.y)]); nachAenderung(f.b, 'Durchfahrt gesetzt (3 m, Erdgeschoss offen) – führt vom Haus an der Straße in den Hof dahinter.') }
 
 // ---------- Speichern, Laden
-function stand() { const out = {}; for (const b of B) if (b.hand && !gleich(b.lin, b.gen)) out[b.id] = { flaeche: b.flaeche, mitte: b.mitte, linien: b.lin.map(s => s.map(v => Math.round(v * 100) / 100)) };
+function stand() { const out = {}; for (const b of B) if (b.hand && istHand(b)) out[b.id] = { flaeche: b.flaeche, mitte: b.mitte, linien: b.lin.map(s => s.map(v => Math.round(v * 100) / 100)), hoefe: b.hof.map(p => p.slice()), durchfahrten: b.df.map(p => p.slice()) };
   return { version: 1, karte: 'karte3', erzeugt: new Date().toISOString(), bloecke: out } }
 function sichern() { try { localStorage.setItem('theblock-grundstuecke-hand', JSON.stringify(stand())) } catch (e) { } }
 function speichern() { const s = stand(), n = Object.keys(s.bloecke).length; const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 1)], { type: 'application/json' })); a.download = 'grundstuecke-hand.json'; document.body.appendChild(a); a.click(); a.remove();
   melde('Gespeichert: grundstuecke-hand.json mit ' + n + ' Block' + (n === 1 ? '' : 'en') + ' von Hand. Die Datei an Claude schicken.') }
 function laden(s, quelle) { let n = 0, falsch = [];
-  for (const b of B) { b.lin = b.gen.map(l => l.slice()); b.hand = false }   // die Datei ist der ganze Stand von Hand (Speichern schreibt alle Blöcke von Hand)
+  for (const b of B) { b.lin = b.gen.map(l => l.slice()); b.hof = b.hofgen.map(p => p.slice()); b.df = []; b.hand = false }   // die Datei ist der ganze Stand von Hand (Speichern schreibt alle Blöcke von Hand)
   for (const [id, h] of Object.entries(s.bloecke || {})) { const b = BI[id]; if (!b) { falsch.push(id); continue }
     if (Math.abs(b.flaeche - h.flaeche) > Math.max(1, b.flaeche * .005)) falsch.push(id);
-    b.lin = h.linien.map(l => l.slice()); b.hand = true; n++ }
+    b.lin = h.linien.map(l => l.slice()); b.hof = (h.hoefe || []).map(p => p.slice()); b.df = (h.durchfahrten || []).map(p => p.slice()); b.hand = true; n++ }
   rueck.length = 0; vor.length = 0; wahl = null; info(); zeichne();
   melde(quelle + ': ' + n + ' Blöcke von Hand geladen (Rückgängig beginnt neu).' + (falsch.length ? ' Achtung, Block hat sich seitdem verändert: ' + falsch.join(', ') : '')) }
 document.getElementById('datei').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { laden(JSON.parse(t), f.name); sichern() }) };
@@ -200,12 +228,18 @@ function zeichne() {
   for (const b of B) { if (!sichtbar(b)) continue; cx.fillStyle = b.platz ? '#cfc8b8' : b.hand ? '#cfe0ef' : '#e8d6b3'; cx.fill(b.pfad, 'evenodd');
     cx.lineWidth = (b === blockWahl ? 3 : 1.6) * px; cx.strokeStyle = b === blockWahl ? '#1b4f8a' : '#333'; cx.stroke(b.pfad);
     cx.lineWidth = 1.1 * px; cx.strokeStyle = '#222'; cx.beginPath(); for (const s of b.lin) { cx.moveTo(s[0], s[1]); cx.lineTo(s[2], s[3]) } cx.stroke();
-    if (V.s > .8) { cx.fillStyle = '#c00'; for (const [x, y] of offeneEnden(b)) { cx.beginPath(); cx.arc(x, y, 4 * px, 0, 7); cx.fill() } } }
+    if (V.s > .8) { cx.fillStyle = '#c00'; for (const [x, y] of offeneEnden(b)) { cx.beginPath(); cx.arc(x, y, 4 * px, 0, 7); cx.fill() } }
+    for (const [x, y] of b.df) { let s0 = null, m = 1e9; for (const s of b.rand) { const [qx, qy] = nahPunktSeg(x, y, s), dd = Math.hypot(qx - x, qy - y); if (dd < m) { m = dd; s0 = s } }
+      const l = Math.hypot(s0[2] - s0[0], s0[3] - s0[1]) || 1, ux = (s0[2] - s0[0]) / l, uy = (s0[3] - s0[1]) / l; let nx = -uy, ny = ux; if (!innen(b, x + nx * .5, y + ny * .5)) { nx = -nx; ny = -ny }
+      cx.fillStyle = '#6b3b12'; cx.beginPath(); cx.moveTo(x - ux * 1.5, y - uy * 1.5); cx.lineTo(x + ux * 1.5, y + uy * 1.5); cx.lineTo(x + ux * 1.5 + nx * 4, y + uy * 1.5 + ny * 4); cx.lineTo(x - ux * 1.5 + nx * 4, y - uy * 1.5 + ny * 4); cx.closePath(); cx.fill() } }
+  for (const b of B) { if (!sichtbar(b)) continue; for (const [x, y] of b.hof) { cx.fillStyle = 'rgba(70,140,60,.9)'; cx.beginPath(); cx.arc(x, y, 9 * px, 0, 7); cx.fill(); cx.lineWidth = 2 * px; cx.strokeStyle = '#fff'; cx.stroke() } }
   for (const [w, farbe, dick] of [[schwebe, '#e07b00', 3], [wahl, '#d00', 4]]) { if (!w) continue; cx.lineWidth = dick * px; cx.strokeStyle = farbe; cx.beginPath(); for (const i of w.idx) { const s = w.b.lin[i]; cx.moveTo(s[0], s[1]); cx.lineTo(s[2], s[3]) } cx.stroke() }
   if (zug.length) { const pts = zug.concat(fang ? [fang] : []); cx.lineWidth = 2 * px; cx.strokeStyle = '#0a5ad0'; cx.setLineDash([6 * px, 4 * px]); cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.stroke(); cx.setLineDash([]) }
   if (modus === 'zei' && fang && fang.art !== 'frei') { cx.fillStyle = '#e07b00'; cx.beginPath(); cx.arc(fang.x, fang.y, 5 * px, 0, 7); cx.fill() }
+  if (modus === 'df' && fang) { cx.fillStyle = '#e07b00'; cx.beginPath(); cx.arc(fang.x, fang.y, 5 * px, 0, 7); cx.fill() }
   // Straßennamen und Maße in Bildpunkten
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (V.s > .6) { cx.font = 'bold 11px Georgia'; cx.fillStyle = '#fff'; for (const b of B) { if (!sichtbar(b)) continue; for (const [x, y] of b.hof) cx.fillText('Hof', (x - V.ox) * V.s - 9, (y - V.oy) * V.s + 4) } }
   if (V.s > 1.2) { cx.font = '12px Georgia'; cx.fillStyle = '#fff'; cx.strokeStyle = 'rgba(0,0,0,.6)'; cx.lineWidth = 3; const schon = new Set();
     for (const s of D.strassen) { if (schon.has(s.n)) continue; const k = Math.floor(s.p.length / 2) - 1 < 0 ? 0 : Math.floor(s.p.length / 2) - 1, a = s.p[k], c = s.p[k + 1] || a, x = ((a[0] + c[0]) / 2 - V.ox) * V.s, y = ((a[1] + c[1]) / 2 - V.oy) * V.s;
       if (x < 0 || y < 0 || x > W || y > H) continue; schon.add(s.n); cx.strokeText(s.n, x + 4, y - 4); cx.fillText(s.n, x + 4, y - 4) } }
@@ -214,14 +248,14 @@ function zeichne() {
   // Maßstab
   const m = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(v => v * V.s > 80) || 500; cx.fillStyle = '#222'; cx.fillRect(W - 30 - m * V.s, H - 24, m * V.s, 4); cx.font = '12px Georgia'; cx.fillText(m + ' m', W - 30 - m * V.s, H - 30) }
 
-function info() { const el = document.getElementById('info'), n = B.filter(b => b.hand && !gleich(b.lin, b.gen)).length;
+function info() { const el = document.getElementById('info'), n = B.filter(b => b.hand && istHand(b)).length;
   let t = '<b>Feld ' + Math.floor(maus.wx / 3) + ', ' + Math.floor(maus.wy / 3) + '</b> · ' + maus.wx.toFixed(1).replace('.', ',') + ' / ' + maus.wy.toFixed(1).replace('.', ',') + ' m<br>';
-  t += 'Modus: <b>' + (modus === 'aus' ? 'Auswählen / Löschen' : 'Zeichnen') + '</b><br>Blöcke von Hand: <b>' + n + '</b><hr>';
-  const b = blockWahl; if (b) { const oe = offeneEnden(b).length; t += '<b>Block ' + b.id + '</b> · ' + b.viertel + '<br>' + b.nn + '<br>' + Math.round(b.flaeche).toLocaleString('de') + ' m² · ' + b.lin.length + ' Linienstücke<br>' + (b.platz ? '<span class="warn">Platz – kein Bauland</span>' : b.hand ? '<b>von Hand</b>' : 'vom Generator') + (oe ? '<br><span class="warn">' + oe + ' Linienende(n) schließen nicht an</span>' : '') }
+  t += 'Modus: <b>' + ({ aus: 'Auswählen / Löschen', zei: 'Zeichnen', hof: 'Hof markieren', df: 'Durchfahrt setzen' })[modus] + '</b><br>Blöcke von Hand: <b>' + n + '</b><hr>';
+  const b = blockWahl; if (b) { const oe = offeneEnden(b).length; t += '<b>Block ' + b.id + '</b> · ' + b.viertel + '<br>' + b.nn + '<br>' + Math.round(b.flaeche).toLocaleString('de') + ' m² · ' + b.lin.length + ' Linienstücke · ' + b.hof.length + ' Hof · ' + b.df.length + ' Durchfahrt<br>' + (b.platz ? '<span class="warn">Platz – kein Bauland</span>' : b.hand ? '<b>von Hand</b>' : 'vom Generator') + (oe ? '<br><span class="warn">' + oe + ' Linienende(n) schließen nicht an</span>' : '') }
   else t += 'Block anklicken für Angaben.';
   el.innerHTML = t }
 let meldT = 0; function melde(t) { const el = document.getElementById('meldung'); el.textContent = t; el.style.display = 'block'; clearTimeout(meldT); meldT = setTimeout(() => el.style.display = 'none', 4000) }
-function setzeModus(m) { modus = m; zug = []; fang = null; wahl = null; schwebe = null; document.getElementById('mAus').classList.toggle('an', m === 'aus'); document.getElementById('mZei').classList.toggle('an', m === 'zei'); info(); zeichne() }
+function setzeModus(m) { modus = m; zug = []; fang = null; wahl = null; schwebe = null; for (const [id, k] of [['mAus', 'aus'], ['mZei', 'zei'], ['mHof', 'hof'], ['mDf', 'df']]) document.getElementById(id).classList.toggle('an', m === k); info(); zeichne() }
 function zuBlock(b) { const [x0, y0, x1, y1] = b.bb; V.s = Math.min(W / (x1 - x0 + 60), H / (y1 - y0 + 60)); V.ox = (x0 + x1) / 2 - W / 2 / V.s; V.oy = (y0 + y1) / 2 - H / 2 / V.s; blockWahl = b; info(); zeichne() }
 
 // ---------- Bedienung
@@ -229,11 +263,14 @@ let drag = null;
 cv.addEventListener('mousedown', e => { drag = { x: e.clientX, y: e.clientY, ox: V.ox, oy: V.oy, bewegt: false, knopf: e.button } });
 addEventListener('mousemove', e => { shift = e.shiftKey; alt = e.altKey; maus.x = e.clientX; maus.y = e.clientY; maus.wx = V.ox + e.clientX / V.s; maus.wy = V.oy + e.clientY / V.s;
   if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 4) drag.bewegt = true; if (drag.bewegt) { V.ox = drag.ox - dx / V.s; V.oy = drag.oy - dy / V.s } }
-  if (modus === 'aus') schwebe = drag && drag.bewegt ? null : linieUnter(maus.wx, maus.wy); else fang = fangen(maus.wx, maus.wy);
+  if (modus === 'aus') schwebe = drag && drag.bewegt ? null : linieUnter(maus.wx, maus.wy); else if (modus === 'zei') fang = fangen(maus.wx, maus.wy); else if (modus === 'df') fang = randFang(maus.wx, maus.wy); else fang = null;
   info(); zeichne() });
 addEventListener('mouseup', e => { const d = drag; drag = null; if (!d || d.bewegt || d.knopf !== 0 || e.target !== cv) return;
   const wx = V.ox + e.clientX / V.s, wy = V.oy + e.clientY / V.s;
   if (modus === 'aus') { wahl = linieUnter(wx, wy); const b = wahl ? wahl.b : blockAn(wx, wy); if (b) blockWahl = b; info(); zeichne(); return }
+  if ((modus === 'hof' || modus === 'df') && e.detail > 1) return;     // Doppelklick setzt nicht doppelt (Prüfer 1539, Befund 6)
+  if (modus === 'hof') { hofKlick(wx, wy); return }
+  if (modus === 'df') { dfKlick(wx, wy); return }
   if (e.detail > 1 && !zug.length) return;                  // zweiter Klick eines Doppelklicks beginnt keine neue Linie (Prüfer 1505, Befund 6)
   const p = fangen(wx, wy); if (zug.length && Math.hypot(p.x - zug[zug.length - 1].x, p.y - zug[zug.length - 1].y) < .2) return;
   zug.push(p); if (zug.length >= 2 && p.art !== 'frei') zeichnenFertig(false); zeichne() });
@@ -245,12 +282,13 @@ addEventListener('keydown', e => { shift = e.shiftKey; alt = e.altKey; if (e.tar
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); speichern(); return }
   if (e.key === 'h' || e.key === 'H') { const el = document.getElementById('hilfe'); el.style.display = el.style.display === 'none' ? '' : 'none'; return }
-  if (e.key === '1') setzeModus('aus'); else if (e.key === '2') setzeModus('zei');
+  if (e.key === '1') setzeModus('aus'); else if (e.key === '2') setzeModus('zei'); else if (e.key === '3') setzeModus('hof'); else if (e.key === '4') setzeModus('df');
   else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); loeschen() }
   else if (e.key === 'Escape') { zug = []; wahl = null; zeichne() }
   else if (e.key === 'Enter' && modus === 'zei') zeichnenFertig(true);
   if (modus === 'zei') { fang = fangen(maus.wx, maus.wy); zeichne() } });
 addEventListener('keyup', e => { shift = e.shiftKey; alt = e.altKey; if (modus === 'zei') { fang = fangen(maus.wx, maus.wy); zeichne() } });
+document.getElementById('mHof').onclick = () => setzeModus('hof'); document.getElementById('mDf').onclick = () => setzeModus('df');
 document.getElementById('mAus').onclick = () => setzeModus('aus'); document.getElementById('mZei').onclick = () => setzeModus('zei');
 document.getElementById('bLoe').onclick = loeschen; document.getElementById('bUnd').onclick = undo; document.getElementById('bWie').onclick = redo;
 document.getElementById('bRes').onclick = zuruecksetzen; document.getElementById('bSpe').onclick = speichern; document.getElementById('bLad').onclick = () => document.getElementById('datei').click();
@@ -260,11 +298,12 @@ document.getElementById('suche').addEventListener('keydown', e => { if (e.key !=
 addEventListener('resize', groesse);
 groesse(); V.s = Math.min(W, H) / D.groesse; V.ox = -(W / V.s - D.groesse) / 2; V.oy = -(H / V.s - D.groesse) / 2; info(); zeichne();
 try { const alt_ = localStorage.getItem('theblock-grundstuecke-hand'); if (alt_) { const s = JSON.parse(alt_), jetzt = stand(), n = Object.keys(s.bloecke || {}).length;
-  const gleichStand = JSON.stringify(Object.keys(s.bloecke || {}).sort().map(k => [k, s.bloecke[k].linien.map(l => l.join()).sort()])) === JSON.stringify(Object.keys(jetzt.bloecke).sort().map(k => [k, jetzt.bloecke[k].linien.map(l => l.join()).sort()]));
+  const fp = st => JSON.stringify(Object.keys(st.bloecke || {}).sort().map(k => [k, st.bloecke[k].linien.map(l => l.join()).sort(), (st.bloecke[k].hoefe || []).map(p => p.join()).sort(), (st.bloecke[k].durchfahrten || []).map(p => p.join()).sort()]));
+  const gleichStand = fp(s) === fp(jetzt);
   if (n && !gleichStand) { const z = new Date(s.erzeugt || 0).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
     if (confirm('Im Browser liegt Arbeit, die nicht in dieser Datei steckt (' + n + ' Blöcke von Hand, ' + z + '). Laden?')) laden(s, 'Browser');
     else localStorage.setItem('theblock-grundstuecke-hand-alt', alt_) } } } catch (e) { }
-window.__ed = { B, BI, V, laden, stand, setzeModus, zuBlock, linieUnter, fangen, offeneEnden }; window.__fertig = true;
+window.__ed = { B, BI, V, laden, stand, setzeModus, zuBlock, linieUnter, fangen, offeneEnden, blockAn }; window.__fertig = true;
 </script></body></html>'''
 
 if __name__ == '__main__':

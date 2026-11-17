@@ -1612,3 +1612,7 @@ Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einig
 - Wortlaut: „ne, wir haben immernoch grundstücke die komplett krumm, schief und unlogisch sind. Mach mir bitte jetzt sofort das tool mit allen nötigen änderungen, sodass ich einfach grundstückslinien löschen und selbst einzeichnen kann.“
 - Krumme Blöcke richtet der Projektinhaber von Hand; der Generator lässt Blöcke in `art/karte3/geo/hand.json` stehen. Bauzettel `bauzettel-hand-editor.md`.
 - Straßenbreiten und Parken (Frage 15:01): offen, im Gamedesign (Abschnitte 3 und 4) mit entscheiden.
+
+## 17.11.2026, 15:39 – Höfe markieren (Auftrag 2026-11-17-1539)
+- Wortlaut: „Es wäre super wenn ich direkt innenhöfe/höfe markieren könnte.“ Antworten: Hof = eigenes Grundstück; Zugang „Beides erlaubt, Durchfahrt oder Gang, eins von beidem muss da sein. Wenn ein hof zugänge zu straßen hat, zählt das direkt als beides“.
+- Editor: Hof-Marken (Taste 3), Durchfahrten 3 m (Taste 4); Prüfung „Hof ohne Zugang“. Nachtrag in `bauzettel-hand-editor.md`.
