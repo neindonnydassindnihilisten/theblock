@@ -111,3 +111,9 @@ wird nicht geprüft (tiefe Eckhäuser); alte Dateien ohne `hoefe` machen Grundst
   außerhalb, Linien unter 12 cm nebeneinander, vertauschte Ecken.
 - Warnungen im Editor jetzt: Block 116 (Hof des Generators, Front unter 5,5 m, nicht von Hand), 249 (2 Punkte ohne Hof), 255 (3 Grundstücke ohne Straße).
   Die Übernahme meldet 9,1 m Linien ohne Wirkung (nicht untersucht).
+
+## Nachtrag: zweite Datei (Auftrag 2026-11-17-1750, 17:50–17:55)
+- Datei 17:47 (72 Blöcke, geändert 14, 191, 249, 255) in `art/karte3/hand-eingang/grundstuecke-hand-1747.json`; Prüfung ohne Befund, **alle 72 Blöcke gebaut**.
+- Kurzer Weg (Okay 17:50): Übernahme 1 min 25 s, Sturzkarte 0 und Ladetest der Punkte „Neu zum Testen“ zusammen gut 3 min. Voller Ladetest nur bei Änderungen am Spiel-Code.
+- Sprungpunkte „Test: Teilung – Von Hand: Block 14 / 191 / 249 / 255“ (ersetzt „Je Block das Bessere (Block 14)“). Editor = Karte in allen Blöcken; Warnung nur noch Block 116.
+- Gefunden: `hand_uebernehmen.py --nur-pruefen` schreibt hand.json und stand-l2-neu.json mit (Karte und Spieldatei nicht) – beim Prüfen um 17:48 zurückgesetzt; Hinweis, nicht behoben.

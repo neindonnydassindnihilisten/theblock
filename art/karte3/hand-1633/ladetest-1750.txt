@@ -1,0 +1,21 @@
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Teilung – Zahn weg (Meldung 011926) {"y":5.949999809265137,"typ":8}
+Sprungpunkt 2 Test: Teilung – Stufe weg (Meldung 011846) {"y":5.869999885559082,"typ":8}
+Sprungpunkt 3 Test: Teilung – Block mit Hof (Block 6) {"y":3.207666707038879,"typ":8}
+Sprungpunkt 4 Test: Teilung – Langer schmaler Hof {"y":3.0899999141693115,"typ":8}
+Sprungpunkt 5 Test: Teilung – Reihe knapp über 35 m (Befund) {"y":5.551999950408935,"typ":8}
+Sprungpunkt 6 Test: Teilung – Gerade Grenzen (Block 177, Bild 13:45) {"y":5.698666508992512,"typ":8}
+Sprungpunkt 7 Test: Teilung – Höfe wie Skizze (Block 224, Bild 13:55) {"y":5.980666669209799,"typ":8}
+Sprungpunkt 8 Test: Teilung – Von Hand: Block 14 {"y":4.53333326975504,"typ":8}
+Sprungpunkt 9 Test: Teilung – Von Hand: Block 191 {"y":5.317333269119263,"typ":8}
+Sprungpunkt 10 Test: Teilung – Von Hand: Block 249 {"y":5.019999980926514,"typ":8}
+Sprungpunkt 11 Test: Teilung – Von Hand: Block 255 {"y":4.5496668497721355,"typ":8}
+Sprungpunkt 12 Test: Teilung – Schwieriger Block wie L2 (Meldung 012806) {"y":5,"typ":8}
+Sprungpunkt 13 Test: Teilung – Haarstreifen behoben {"y":5,"typ":8}
+Sprungpunkt 14 Test: Teilung – Rathaus und Markt {"y":5.989999771118164,"typ":8}
+Sprungpunkt 15 Test: Teilung – Hafen West (Befund) {"y":2.5,"typ":8}
+Soll-Text: block|✕Test: Teilung – Zahn weg (Meldung 01192
+LADETEST: ok
+RC 0

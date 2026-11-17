@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 41, 17.11.2026, 17:32)
+# THE BLOCK – Übergabe (Fassung 42, 17.11.2026, 17:55)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -76,11 +76,12 @@
   - Editor rechnet die Grundstücke jetzt selbst und warnt beim Zeichnen: Höfe grün, Grundstück ohne Straße rot, Hof ohne Zugang gelb umrandet. Editor = Karte in allen Blöcken.
   - Block 200: Linie 1 cm neben einer Blockecke schloss im Editor, nicht in der Karte → Generator zieht Linienenden bis 12 cm an Ecken (`geo_teilung2.von_hand`).
   - Sturzkarte 0, Ladetest aller Sprungpunkte ok (`art/karte3/hand-1633/ladetest.txt`), zweiter Prüfer baureif mit Befunden (behoben). Offen: Warnung Block 116 (Hof des Generators, Front unter 5,5 m), 9,1 m Linien ohne Wirkung (nicht untersucht).
+- **Zweite Datei (Auftrag 2026-11-17-1750, 17:50–17:55, „Okay“):** alle **72 Blöcke** von Hand in Karte und Spieldatei (249 und 255 jetzt in Ordnung). Kurzer Weg: Übernahme 1,5 min, Sturzkarte 0, Ladetest nur „Neu zum Testen“ (3 min). Sprungpunkte „Test: Teilung – Von Hand: Block 14/191/249/255“. Hinweis: `--nur-pruefen` schreibt hand.json mit.
 - **Frage 15:01 Straßenbreite und Parken:** Wohnstraße 11 m (Fahrbahn 6 m), wie Hamburg Karolinenviertel; Parken fehlt ganz. Entscheidung im Gamedesign (Abschnitte 3, 4).
 
 **Als Nächstes:**
 1. **Gamedesign:** Ideen-Durchgang `erfahrungen.md` Abschnitt 23 (vorgeschlagen: 8 Geld und Aufstieg, 12 Aufträge, 7 Crews) – Reihenfolge vom Projektinhaber.
-2. Grundstücke von Hand: 249 und 255 im Editor nachbessern; jede neue Datei mit `python3 tools/karte3/hand_uebernehmen.py <datei>` übernehmen.
+2. Grundstücke von Hand: jede neue Datei mit `python3 tools/karte3/hand_uebernehmen.py <datei>` übernehmen.
 3. Schwimmen bauen (nach dem Gamedesign; vorher Treppen/Leitern an Kaimauern setzen – wo, wie viele: Frage).
 4. Kleinigkeiten: Kante an den Brückenenden bis 13 cm; Grünzwickel an den Wendeplatten; Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
 
@@ -145,6 +146,7 @@
 - **16.11., 19:04–19:41 (Auftrag 2026-11-16-1904, „1. Grünblock ist gut 2. Ja 3. Passt“):** Entscheidungen festgehalten: Mischblöcke → Grünblock, L-Blöcke beschlossen, Rückgrenze springend (SB5 geändert, `stadtbau-regeln.md` Fassung 10), Ecken eckig. **L1 gebaut** (nur Stand-Datei, Generator und Spieldatei unverändert): `geo_raum.py`, `geo_bloecke.py`, `geo_bild.py` → `art/karte3/geo/stand-l1.json`, Bilder `art/karte3/probe-geo-l1/`. P1 = 0, 297 Blöcke (heute 296), Flächen je Art fast gleich. Abweichungen (Nutzung abgelesen, Güterbahnhof bleibt Gewerbe, Keile unter 6 m → Straßenraum) im Bauzettel. Zweiter Prüfer zwei Runden, alles behoben. **Nächster Schritt: Okay zu L1, dann L2 (Teilung).** Offen: Dammbreite (3,61 statt 2,24 ha), Kaistraße und Wallring übereinander bei 745/1985.
 - **16.11., 20:17–20:58 (Auftrag 2026-11-16-2017, Wortlaut 20:13: „1. Passt. 2. Wie du meinst 3. So wie es passender wäre 4. …“):** L1 abgenommen. Böschung = Bahn (als Gras gezeichnet); Block am Güterbahnhof an der Sackgasse geteilt (`geo_bloecke.hals_teilung`, Hals unter 12 m; jetzt alle Blöcke 1 : 1 zu heute außer den Plätzen); Kaistraße/Wallring kein Fehler (mein Hinweis war ungeprüft). **L2 als Probe** (`geo_teilung.py` → `art/karte3/geo/stand-l2-probe.json`, Bilder `art/karte3/probe-geo-l2/` mit Vorbild): besser als Stand A bei P3 (2 statt 33), P4 (33 statt 74), P6 (0 statt 3), P7 (78 statt 74 %), spitze Winkel (6 statt 11); schlechter bei Stufen unter 2 m (35 statt 23) und Tiefe über 35 m (46 statt 33). Prüferfehler **F53** gefunden und behoben (Loader: GeometryCollection → P4/P6/P10 sahen den Straßenrand nicht). Zweiter Prüfer: **nicht baureif**, Befunde im Bauzettel (Abschnitt L2). **Nächster Schritt:** Antworten auf die Fragen (35 m bei kleinem Rest, Sprunghöhe), dann die Befunde an der Ursache beheben, neue Probe, Prüfer, Okay, Stadt.
 - **16.11., 21:14 (Auftrag 2026-11-16-2114):** 35 m gilt im Blockrand immer; Sprung der Rückgrenze nach Hamburg (rund 10 m). Neue Regel **SB16 „Ordnung vor Dichte“** als Vorschlag (`stadtbau-regeln.md`, letzter Abschnitt): einfache Formen, an Problemstellen weniger und größere Grundstücke (Eck, Hof, Innenhof). Ursache der markierten Stelle nachgewiesen (Auftrag, Feld `ursache`). Nichts gebaut. **Nächster Schritt: Okay zu SB16, dann neue Probe L2.**
+- **17.11., 17:50 (Auftrag 2026-11-17-1750, „Okay“):** zweite Hand-Datei, alle 72 Blöcke gebaut, kurzer Prüfweg.
 - **17.11., 16:33 (Auftrag 2026-11-17-1633, „ziehs dir mal rein“):** erste Hand-Datei übernommen (70 Blöcke), Editor warnt live; Block-200-Fehler im Generator behoben.
 - **17.11., 12:31 (Auftrag 2026-11-17-1231, „einverstanden mit allem“):** Wehr-Ufer, Brücke, Wendeplatten gebaut, ganze Kette neu; Bauzettel Wasser laufen/schwimmen zum Okay.
 - **17.11., 12:10 (Auftrag 2026-11-17-1210, „… weiter gehts. was ist mit den brückentexturen los?“; 12:15 Wehr, Wendeplatte):** Probe 3 in der Spieldatei; Ursachen Brücke, Wehr-Ufer, Wendeplatten, Schwimmen nachgewiesen, Vorschläge zum Okay.
