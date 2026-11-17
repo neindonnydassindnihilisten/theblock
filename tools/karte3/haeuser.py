@@ -39,7 +39,9 @@ Regeln (Maße: bauzettel-haeuser-b.md, architektur.md Abschnitt 1):
     Platte: Hochhausgruppe drei vorn, zwei dahinter (22–25 m Abstand); Parkplätze als Taschen, 16 m breit (Fahrgasse und zwei Reihen), mit Zufahrt am Blockrand:
       eine zwischen Hochhausgruppe und Höfen, eine in jeder Gasse zwischen zwei Höfen; Ziel mindestens 0,25 Plätze je Wohnung, der Rest parkt am Bordstein.
   Probe 6 (Auftrag 2026-11-17-2210, Bauzettel „Gehrungs-Streifen“, Okay „Los“): Eckdach = Band entlang der ganzen Front, an Ecken und Knicken auf Gehrung (gehrung);
-    eckdach (Probe 5) wird nicht mehr benutzt. Parktaschen höchstens 50 m, jede mit eigener Zufahrt; Reste neben dem Durchgang zugemauert."""
+    eckdach (Probe 5) wird nicht mehr benutzt. Parktaschen höchstens 50 m, jede mit eigener Zufahrt; Reste neben dem Durchgang zugemauert.
+  Probe 7 (Auftrag 2026-11-17-2235, „Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden“): Stücke eines Eckhauses ohne sauberes Dach und
+    flache Reste an der Straße werden Dachterrassen (terrasse_oder, terrassen): ein Geschoss unter dem höchsten Nachbarkörper, terrasse_fuer = dessen Haus."""
 import json, sys, os, math, zlib, numpy as np, shapely, shapely.ops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pruef_haeuser as PH
@@ -77,8 +79,7 @@ def laengstes(front):
 
 def satteldach(P, quer_zu=None, laengs=None, neigung=40):
     """Satteldach nur auf Vierecken (der Motor kann es nur dort). First längs der gegebenen Richtung."""
-    S = P.simplify(0.3)
-    if len(S.exterior.coords) - 1 != 4: return {}
+    if vier_punkte(P) is None: return {}                                 # gleiches Maß wie das Dach-Viereck (Probe 7)
     d = laengs if laengs else (-quer_zu[1], quer_zu[0])
     return dict(f=1, fr=[round(d[0], 3), round(d[1], 3)], fn=neigung)
 
@@ -143,7 +144,9 @@ def baue(D, Z, L, stellen=None, M=3.0):
             if kw.get('f'):                                               # der Motor baut das Satteldach nur auf genau vier Punkten (Prüfer Probe 6, Nr. 1)
                 P4 = vier_punkte(P)                                       # Wände bleiben genau; das Dach sitzt als Viereck (dachp) darauf – haeuser_probe.py macht daraus einen eigenen Körper
                 if P4 is not None: kw['dachp'] = ring(P4)
-                else: [kw.pop(x) for x in ('f', 'fr', 'fn')]; kw['dach'] = 'flach'
+                else:
+                    [kw.pop(x) for x in ('f', 'fr', 'fn')]; kw['dach'] = 'flach'
+                    if kw.get('eck') and teil == 'vorder': teil = 'terrasse'                  # Eckstück ohne Dach-Viereck: Terrasse (22:35)
             K.append(dict(haus=haus, grund=g['id'], block=g['block'], nutzung=g['nutzung'], teil=teil, p=ring(P), unten=round(unten, 2), oben=round(oben, 2), stock=stock,
                           art=ART[g['nutzung']], dach=kw.pop('dach', DACH[g['nutzung']]), viertel=BL[g['block']].get('viertel'), bausatz=BAUSATZ[g['nutzung']], k=1, **kw))
         for g in GR:
@@ -230,6 +233,8 @@ def baue(D, Z, L, stellen=None, M=3.0):
                 if eck and not (dach and PH._fronten(front) and len(PH._fronten(front)) < 2):     # Eckhaus (Runde 5): Dächer von der Frontlinie aus, Rest flacher Zwickel zum Hof
                     ed = gehrung(V, front, T if voll else t)
                     if not any(t_ == 'vorder' for _, t_, _ in ed): ed = [(V, 'vorder', d)]        # Eckgrundstück fast ohne Front: ein Körper wie ein Reihenhaus
+                    if front.length >= 6: ed = [(Qv, terrasse_oder(Qv, teil_, dd, front, n), dd) for Qv, teil_, dd in ed]   # 22:35: was kein sauberes Dach wird, wird Terrasse
+                    ed = [(Qv, 'terrasse' if t_ == 'vorder' and front.length >= 6 and vier_punkte(Qv) is None else t_, dd) for Qv, t_, dd in ed]
                     for nr_, (Qv, teil_, dd) in enumerate(ed, 1):
                         koerper(haus, g, teil_, Qv, z, z + H, st, **(dict(fluegel=nr_) if teil_ == 'vorder' else {}), **info, **(satteldach(Qv, laengs=dd, neigung=35 if n == 30 else 30) if teil_ == 'vorder' else {'dach': 'flach'}))
                 else: koerper(haus, g, 'vorder', V, z, z + H, st, **info, **dach)
@@ -278,9 +283,53 @@ def baue(D, Z, L, stellen=None, M=3.0):
     if hofnot:
         K, DFK = lauf(auto)
         if zugang(K, auto): K, DFK = lauf(auto)
+    terrassen(K)
     felder(K, DFK, BP)
     return dict(stand='art/karte3/geo/stand-l2.json', bloecke=sorted(wahl), koerper=K, ersatz_grund=ERS, durchfahrten=DFK, auto_durchfahrten=sum(len(v) for v in auto.values()),
                 hof_gekuerzt=sorted(hofnot), flaechen=FL, block_info=BINFO)
+
+def terrasse_oder(Q, teil, d, front, n):
+    """Entscheidung 17.11., 22:35 („Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden“): ein Stück eines Eckhauses, das kein sauberes
+    Satteldach trägt (kein Viereck mit vier Punkten, kürzer als 5 m, flacher als 4,5 m, First quer, liegt nicht an der Front), oder ein flacher Rest an der Straße
+    wird Dachterrasse. Gibt den Teil-Namen zurück ('vorder', 'zwickel' oder 'terrasse')."""
+    an_strasse = front.intersection(Q.buffer(0.2)).length
+    if teil == 'zwickel': return 'terrasse' if an_strasse > 0.5 else 'zwickel'
+    if vier_punkte(Q) is None: return 'terrasse'
+    nq = (-d[1], d[0]); pa = [x * d[0] + y * d[1] for x, y in Q.exterior.coords]; pq = [x * nq[0] + y * nq[1] for x, y in Q.exterior.coords]
+    lang, tief = max(pa) - min(pa), max(pq) - min(pq)
+    an = sum(math.dist(*ab) for ab in PH._segs(front.intersection(Q.buffer(0.3))) if abs(PH._richtung(*ab)[0] * d[0] + PH._richtung(*ab)[1] * d[1]) > 0.9)
+    if lang < 4.9 or tief < 4.4 or (lang < tief / 2 and n != 30) or an < 0.8 * lang: return 'terrasse'
+    return 'vorder'
+
+def terrassen(K):
+    """Terrasse ein Geschoss unter dem höchsten Nachbarkörper, an den sie auf mindestens 3 m grenzt (eigene Wahl: so treten die Wohnungen dort hinaus);
+    terrasse_fuer = Haus dieses Nachbarn; geht das nicht, auf dessen Traufhöhe (Zugang aus dem Dachgeschoss). Ohne solchen Nachbarn bleibt der Teil ein flacher Anbau (zwickel)."""
+    PP = [Polygon(k['p']) for k in K]; tree = shapely.STRtree(PP); offen_ = []
+    grenzt = lambda i, j: PP[i].buffer(0.2).intersection(PP[j].boundary).length >= 1.5
+    for i, k in enumerate(K):
+        if k['teil'] != 'terrasse': continue
+        nb = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse', 'eg', 'platzhalter', 'zwickel') and grenzt(i, j)]
+        if not nb: offen_.append(i); continue
+        j = max(nb, key=lambda j: K[j]['oben']); og = OG.get(k['nutzung'], 3.6)
+        if K[j]['oben'] - og >= k['unten'] + EG.get(k['nutzung'], 3.6): k['oben'] = round(K[j]['oben'] - og, 2); k['stock'] = max(1, K[j]['stock'] - 1)   # ein Geschoss tiefer
+        elif K[j].get('f'): k['oben'] = K[j]['oben']; k['stock'] = K[j]['stock']   # sonst auf Traufhöhe: Zugang aus dem Dachgeschoss des Nachbarn
+        else: offen_.append(i); continue
+        k['terrasse_fuer'] = K[j]['haus']; k['dach'] = 'flach'
+    while offen_:                                                         # Terrasse ohne eigenen Nachbarn: gleiche Höhe wie die angrenzende Terrasse (eine Fläche)
+        neu = [i for i in offen_ if any(K[j]['teil'] == 'terrasse' and K[j].get('terrasse_fuer') and grenzt(i, j) for j in tree.query(PP[i].buffer(0.2)) if j != i)]
+        if not neu: break
+        for i in neu:
+            j = next(j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] == 'terrasse' and K[j].get('terrasse_fuer') and grenzt(i, j))
+            K[i].update(oben=K[j]['oben'], stock=K[j]['stock'], terrasse_fuer=K[j]['terrasse_fuer'], terrasse_ueber=K[j]['haus'], dach='flach'); offen_.remove(i)
+    for i in offen_:                                                      # letzter Ausweg: auf Traufhöhe eines angrenzenden Dachs (Zugang aus dessen Dachgeschoss)
+        d_ = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j].get('f') and grenzt(i, j)]
+        if d_: j = max(d_, key=lambda j: K[j]['oben']); K[i].update(oben=K[j]['oben'], stock=K[j]['stock'], terrasse_fuer=K[j]['haus'], dach='flach')
+        else: K[i].update(terrasse_fuer=K[i]['haus'], dach='flach')       # kein Nachbar: Dachterrasse des eigenen Hauses (Zugang über das eigene Treppenhaus)
+    for i, k in enumerate(K):                                             # flacher Rest an der Straße, der nur an Terrassen grenzt: gehört zur Terrasse
+        if k['teil'] == 'zwickel' and k.get('eck'):
+            t_ = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] == 'terrasse' and K[j]['haus'] == k['haus'] and grenzt(i, j)]
+            andere = [j for j in tree.query(PP[i].buffer(0.2)) if j != i and K[j]['teil'] not in ('terrasse',) and grenzt(i, j)]
+            if t_ and not andere: j = t_[0]; k.update(teil='terrasse', oben=K[j]['oben'], stock=K[j]['stock'], terrasse_fuer=K[j]['terrasse_fuer'], terrasse_ueber=K[j]['haus'], dach='flach')
 
 def vier_punkte(Q):
     """Viereck mit genau vier Punkten innerhalb von Q (für das Satteldach im Motor): vereinfachen und so weit nach innen rücken, bis es in Q liegt. None, wenn es nicht geht."""
@@ -290,7 +339,8 @@ def vier_punkte(Q):
         if len(S.exterior.coords) - 1 != 4: continue
         for e in (0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6):
             R = S.buffer(-e, join_style=2) if e else S
-            if R.geom_type == 'Polygon' and len(R.exterior.coords) - 1 == 4 and Qb.contains(R) and R.area > 0.8 * Q.area: return R
+            c_ = list(R.exterior.coords) if R.geom_type == 'Polygon' else []
+            if len(c_) - 1 == 4 and min(math.dist(a, b) for a, b in zip(c_, c_[1:])) >= 0.5 and Qb.contains(R) and R.area > 0.8 * Q.area: return R
     return None
 
 def _halb(p0, r, innen_pt, G_=20000):
@@ -359,7 +409,7 @@ def gehrung(V, front, tiefe_):
                 Q = Q.intersection(_halb(p0, bis, mi))
             Q = next((q for q in teile(Q) if q.buffer(0.05).contains(Point(mi))), None)
             if Q is None: continue
-            k = max(1, math.ceil(L_ / 26.0))                              # lange Fronten gleich teilen (rechtwinklig zur Front)
+            k = max(1, math.ceil(L_ / 24.0))                              # lange Fronten gleich teilen (24 m, damit Gehrung + Teil unter 27 m bleibt) (rechtwinklig zur Front)
             for t_ in range(k):
                 Qt = Q
                 if k > 1:

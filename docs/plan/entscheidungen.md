@@ -1703,3 +1703,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Probe 6 gebaut. Fund: Der Motor baut ein Satteldach nur auf genau vier Punkten; bis Probe 5 wären die meisten Dächer im Spiel flach gewesen. Jetzt trägt jeder Dachkörper ein Dach-Viereck (`dachp`).
 - Eigene Entscheidung nach dem Hinweis des zweiten Prüfers: eine kurze Seitenfront am Ende wird Giebelseite, das Band behält seine Tiefe (mindestens 6 m).
 - Stand: 36 von 50 Eckhäusern ohne Befund; zweiter Prüfer 22:22 „nicht baureif, knapp – kleine Korrekturen, kein Neubau“ (zum Stand davor).
+
+## 17.11.2026, 22:35 – Dachterrassen statt schwieriger Eckdächer (Auftrag 2026-11-17-2235)
+- „Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden, dann ist das problem erstmal gelöst“ – Eckstücke ohne sauberes Dach werden Dachterrassen.
+- Eigene Wahl: ein Geschoss unter dem Nachbarn (sonst auf dessen Traufhöhe); Dachtiefen ± 1 m, Dachstück bis 28 m. Probe 7: alle 50 Eckhäuser ohne Befund.

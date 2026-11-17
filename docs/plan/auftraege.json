@@ -19533,6 +19533,117 @@
     ]
    },
    "ergebnis": "Probe 6 gebaut und gezeigt; Dächer erstmals im Spiel sichtbar; 36 von 50 Eckhäusern ohne Befund."
+  },
+  {
+   "id": "2026-11-17-2235",
+   "zeit": "2026-11-17 22:35",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Häuser-Probe 7: flache Teile schwieriger Eckhäuser werden Dachterrassen für die Wohnungen am Nebenhaus – nur Probe",
+   "wortlaut": "Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden, dann ist das problem erstmal gelöst",
+   "okay": {
+    "wortlaut": "Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden",
+    "zeit": "22:35",
+    "auf": "Frage 2 nach Probe 6: die 14 schwierigen Eckhäuser."
+   },
+   "fuer": "Probe 7 an denselben Stellen; Stadt, stand-l2.json und Hauptspieldatei unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: H25 Terrasse am Nebenhaus, H20 lässt Terrassen an der Straße zu; Gegenproben schlagen an",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-7/haeuser.json --gegenprobe > /dev/null; echo $?",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Flache Teile schwieriger Eckhäuser werden Dachterrassen für die Wohnungen am Nebenhaus; alle 50 Eckhäuser ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_haeuser.py art/karte3/probe-haeuser-7/haeuser.json | grep -c '^H20    0\\|^H25    0'",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei, Planbild, Spielbilder; Sturzkarte 0, Ladetest ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/probe-haeuser-7/ladetest.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Stadt, stand-l2.json und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short art/karte3/geo art/karte3/l3 dist/der-block-karte3.html | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
+     "regel": "SB8 Platte (mit Entscheidung 20:06: vier Riegel, fast geschlossen), SB7 Blockrand 12–16 m tief, Hof mit Zugang, Eckhäuser traufständig",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch | Figuren sind 1,8 m, Autos 1,9 m breit",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt-Höhe 3,6 m bleibt, Breite jetzt 3,5 m nach Quelle (Entscheidung 20:32)",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz (Vorschlag, „passt erstmal so“ 19:04)",
+     "zeit": "17.11., 18:00–18:30 selbst geschrieben, seitdem unverändert"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Runde 3: zuerst Prüfung (Platte: Riegel je Hof, Abstände, Hochhäuser zur Endstelle; Haustiefe höchstens 16 m; Hof je Block;",
+     "regel": "Plan Runde 3: Prüfung zuerst, dann Regel, Probe an denselben Stellen, zweiter Prüfer, Okay",
+     "zeit": "17.11., 20:45 Abschnitt Runde 3 erneut gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach Probe 3, Antwort in pruefer_vorab",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    }
+   },
+   "vorab": {
+    "f1": "Wie Probe 6; Ausgangswert art/karte3/probe-haeuser-6/haeuser.json.",
+    "f2": "Annahme: eine Terrasse liegt ein Geschoss unter dem Nachbarkörper, damit die Wohnungen dort hinaustreten können (eigene Wahl, Wortlaut nennt keine Höhe).",
+    "f3": "Entscheidung des Projektinhabers für die Einzelfälle; kein Flicken an der Gehrungs-Regel.",
+    "f4": "Prüfung zuerst: H25 Terrasse (Nachbarkörper mindestens ein Geschoss höher, berührt ihn auf 3 m, terrasse_fuer gesetzt); H20 lässt Terrassen an der Straße zu.",
+    "f5": "Planbild der Stellen von oben und Bilder aus der Probedatei (Ladetest), Sprungpunkte „Test: Häuser – …“.",
+    "f6": "Kleinster Schritt: Probe in art/karte3/probe-haeuser-7/."
+   },
+   "neue_regel": false,
+   "hinweis": "Nur Probe; zweiter Prüfer kommt vor der Stadt (nach Läden und Betrieben).",
+   "ergebnis": "Probe 7: 23 Terrassenteile an 13 Eckhäusern, alle 50 Eckhäuser ohne Befund; offen H17 (2 Türen 70 m) und H21 (2 Durchgänge)."
   }
  ]
 }

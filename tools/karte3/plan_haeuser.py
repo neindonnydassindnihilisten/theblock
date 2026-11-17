@@ -9,7 +9,7 @@ from matplotlib.patches import Polygon as MPoly
 from shapely.geometry import Polygon, MultiPolygon, Point, box
 import shapely
 
-FARBE = {'zwickel': '#e0cdb4', 'vorder': '#c9a27a', 'og': '#c9a27a', 'eg': '#b08560', 'fluegel': '#a9825c', 'riegel': '#9aa3ad', 'hochhaus': '#6f7f8f', 'platzhalter': '#d9b3b3'}
+FARBE = {'terrasse': '#9fc3d6', 'zwickel': '#e0cdb4', 'vorder': '#c9a27a', 'og': '#c9a27a', 'eg': '#b08560', 'fluegel': '#a9825c', 'riegel': '#9aa3ad', 'hochhaus': '#6f7f8f', 'platzhalter': '#d9b3b3'}
 FL = {'parkplatz': '#8c8c8c', 'spielplatz': '#7fbf6a', 'kiosk': '#9a5fc0'}
 
 def mp(p): return shapely.make_valid(MultiPolygon([Polygon(r[0], r[1:]) for r in p]))
@@ -58,6 +58,6 @@ if __name__ == '__main__':
         ax.set_xlim(x - R, x + R); ax.set_ylim(y + R, y - R)
         ax.set_title('%s – %d Häuser, %d Wohnungen, %d Bewohner (Ausschnitt %d m)' % (n, len(gesehen), wo, be, 2 * R), fontsize=9)
     for ax in axs[len(st):]: ax.axis('off')
-    fig.suptitle('Häuser-Probe: Flügel schwarz umrandet, hell = flacher Zwickel, Strich = Firstrichtung; rot Einfahrt 3,5 m, orange Durchgang/Altstadt; blau Punkte von Hand; '
+    fig.suptitle('Häuser-Probe: Flügel schwarz umrandet, hell = flacher Anbau, hellblau = Dachterrasse, Strich = Firstrichtung; rot Einfahrt 3,5 m, orange Durchgang/Altstadt; blau Punkte von Hand; '
                  'grau Parkplatz, grün Spielplatz, violett Kiosk; Zahlen = Geschosse', fontsize=10)
     plt.tight_layout(); plt.savefig(aus, dpi=90); print(aus)
