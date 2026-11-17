@@ -33,6 +33,9 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
   Runde 4 (Auftrag 2026-11-17-2127, Lücken des zweiten Prüfers): H19 zählt nur Fläche, die 4 m von der Straße liegt; H20 jeder Dachkörper eines Eckhauses ist ein
       Viereck mit Satteldach längs der eigenen Front, flache Zwickel höchstens 50 % (eigene Wahl); zwei Flügel Pflicht ab zwei Fronten von je 16 m; H21 misst Breite, Höhe (Durchgang 2,4 m), Lage und Erdgeschoss-Reste selbst;
       H17 Parkplätze der Platte an der Straße, 3 m von der Hauswand, mindestens 0,2 je Bewohner; H24 Hof schmaler als ein Auto ist ein Fehler
+  Runde 5 (Auftrag 2026-11-17-2146, eigene Entscheidung nach den Quellen, „Ich verlasse mich auf deine Recherche“): H20 jeder Dachkörper eines Eckhauses liegt mit
+      mindestens 80 % seiner Länge an der Front, ist mindestens 5 m lang und 4,5 m tief, zusammen decken die Dächer 70 % der Front, Zwickel höchstens 40 %; H17 Parkplätze als Taschen
+      (16 m breit: Fahrgasse und zwei Reihen) mit Zufahrt an der Straße, mindestens 0,25 Plätze je Wohnung; H21 Höhe: Durchgang 2,4 m, alte Einfahrt 2,8 m, sonst Erdgeschoss-Höhe
   H6 ist ab 100 Blockrand-Grundstücken ein Fehler: Front bebaut unter 75 % oder leer nicht in 1,5–6,5 %.
 Rückgabewert 1 bei Befund in H1–H5, H7–H24. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
 import json, sys, copy, math, numpy as np, shapely, shapely.ops, shapely.affinity
@@ -42,6 +45,7 @@ from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
 
 BEREICH = {30: (3, 4, 10.5, 16), 31: (4, 5, 14.5, 19.5), 32: (3, 5, 11, 19.5), 33: (1, 2, 3.5, 8), 34: (4, 5, 11.5, 16), 35: (5, 18, 13.5, 51), 36: (1, 2, 5, 10), 37: (1, 1, 7, 13), 38: (5, 7, 18, 27), 39: (1, 6, 4, 25)}
 BLOCKRAND = (30, 31, 32, 34)
+EG_H = {30: 4.2, 31: 4.2, 32: 4.2, 34: 3.3}
 PLATTE_STOCK = {'riegel': (5, 6), 'hochhaus': (10, 11, 18)}
 TIEFE_MAX = 16.3; HOF_MIN = 50.0; HOF_BREIT = 6.0; FLUEGEL_MAX = 450.0
 FELDER = ('wohnungen', 'bewohner', 'arbeitsplaetze', 'stellplaetze')
@@ -149,25 +153,30 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
                 if tH < 7.9 and not (voll and T < 8.5): E['H13'].append((hid, round(tH, 1), round(T, 1)))
                 if tH > TIEFE_MAX: E['H18'].append((hid, round(tH, 1)))
                 if art == 'eck':
-                    fs = _fronten(fr); dach_k = [i for i in ii if K[i]['teil'] in ('vorder', 'og')]
+                    fs = _fronten(fr); dach_k = [i for i in ii if K[i]['teil'] in ('vorder', 'og')]; nutz_eck = n
                     for i in dach_k:
                         if K[i].get('fluegel') and P[i].area > FLUEGEL_MAX: E['H20'].append((hid, 'Flügel %d m²' % P[i].area))
                         if not K[i].get('fluegel') and P[i].area > FLUEGEL_MAX: gross.append((hid, round(P[i].area)))
-                    if len(fs) >= 2 and min(f[0] for f in fs[:2]) >= 16 and Hk.area >= 200 and len({K[i].get('fluegel', 0) for i in dach_k}) < 2: E['H20'].append((hid, 'ein Körper an zwei Fronten'))
-                    for i in dach_k:                                                      # Runde 4 (21:27 „Flügel zu Vierecken schneiden“): jeder Dachkörper ein Viereck mit Satteldach
+                    gedeckt = 0.0                                                         # Runde 5 (Auftrag 2026-11-17-2146): Dach von der Frontlinie aus
+                    for i in dach_k:
                         Q = P[i]
+                        if fr.length < 6: continue                                           # Eckgrundstück fast ohne Front: wie ein Reihenhaus (Nicht-Viereck flach)
                         if Q.geom_type != 'Polygon' or len(Q.simplify(0.3).exterior.coords) - 1 != 4 or not K[i].get('f'): E['H20'].append((hid, 'Körper ohne Viereck-Dach')); continue
-                        if fs:
-                            fsl = sorted(fs, key=lambda f: -f[0]); eigene = fsl[min(K[i].get('fluegel', 1), len(fsl)) - 1]     # Flügel n gehört zur n-längsten Front
-                            if abs(K[i]['fr'][0] * eigene[1][0] + K[i]['fr'][1] * eigene[1][1]) < 0.9: E['H20'].append((hid, 'Dach nicht längs der eigenen Front'))
+                        f_ = K[i]['fr']; qn = (-f_[1], f_[0]); pa = [x * f_[0] + y * f_[1] for x, y in _ko(Q)]; pq = [x * qn[0] + y * qn[1] for x, y in _ko(Q)]
+                        lang, quer_ = max(pa) - min(pa), max(pq) - min(pq); an = fr.intersection(Q.buffer(0.2)).length; gedeckt += an
+                        if K[i]['teil'] == 'vorder' and an < 0.8 * lang: E['H20'].append((hid, 'Dach nicht an der Front (%.1f von %.1f m)' % (an, lang)))
+                        if lang < 4.9 or quer_ < 4.4: E['H20'].append((hid, 'Dach-Viereck %.1f × %.1f m' % (lang, quer_)))
+                        if lang < quer_ - 0.5 and lang < 11.5 and nutz_eck != 30: E['H20'].append((hid, 'First quer zur langen Seite'))
+                    if fr.length >= 6 and gedeckt < 0.7 * fr.length: E['H20'].append((hid, 'Front nur zu %d %% unter Dach' % (100 * gedeckt / fr.length)))
                     zw = sum(P[i].area for i in ii if K[i]['teil'] == 'zwickel')
-                    if zw > 0.5 * Hk.area: E['H20'].append((hid, 'Zwickel %d %%' % (100 * zw / Hk.area)))
+                    if zw > 0.4 * Hk.area: E['H20'].append((hid, 'Zwickel %d %%' % (100 * zw / Hk.area)))
                 frei = Pg.difference(U.buffer(0.05))
                 for q in getattr(frei, 'geoms', [frei]):
                     if q.area > 2 and q.buffer(-rr).is_empty: E['H16'].append((hid, round(q.area, 1))); break
                     st_ = q.difference(q.buffer(-rr, join_style=2).buffer(rr, join_style=2))      # Streifen an einem breiteren Hof (zweiter Prüfer 2)
                     if any(x.area > 8 for x in getattr(st_, 'geoms', [st_])): E['H16'].append((hid, 'Streifen %.1f m²' % max(x.area for x in getattr(st_, 'geoms', [st_])))); break
-                seg = max(_segs(fr), key=lambda ab: (ab[0][0] - ab[1][0]) ** 2 + (ab[0][1] - ab[1][1]) ** 2, default=None); ko = K[next(i for i in ii if K[i]['teil'] in ('vorder', 'og'))]
+                seg = max(_segs(fr), key=lambda ab: (ab[0][0] - ab[1][0]) ** 2 + (ab[0][1] - ab[1][1]) ** 2, default=None); ko = K[next((i for i in ii if K[i]['teil'] in ('vorder', 'og')), ii[0])]
+                if not any(K[i]['teil'] in ('vorder', 'og') for i in ii): E['H20'].append((hid, 'Haus ohne Dachkörper'))
                 if seg:
                     (ax, ay), (bx, by) = seg; L_ = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5; d = ((bx - ax) / L_, (by - ay) / L_)
                     viereck = Hk.geom_type == 'Polygon' and len(Hk.simplify(0.3).exterior.coords) - 1 == 4
@@ -211,15 +220,17 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
     for d in H.get('durchfahrten', []):                                                    # H21: Breite und Lage der Einfahrt
         q = Polygon(d['kasten']); b = _breite(q); n = next(x for x in D['bloecke'] if x['id'] == d['block'])['nutzung']      # misst selbst (Prüfer 22)
         hand = any(q.buffer(0.3).contains(Point(d0['p'])) for d0 in D.get('durchfahrten', []) if d0['block'] == d['block'])
-        soll = (2.5 if n == 30 else 3.5) if hand else (1.5 if n == 30 else 3.5); hs = 2.4 if soll == 1.5 else 3.6
+        soll = (2.5 if n == 30 else 3.5) if hand else (1.5 if n == 30 else 3.5); hs = 2.4 if soll == 1.5 else 2.8 if soll == 2.5 else min(3.6, EG_H.get(n, 3.6))      # Durchgang 2,4; alte Einfahrt 2,8; sonst Erdgeschoss-Höhe, höchstens 3,6
         if abs(b - soll) > 0.1: E['H21'].append((d['block'], d['haus'], 'Breite %.2f statt %.1f' % (b, soll)))
         if abs(d.get('hoehe', 3.6) - hs) > 0.05: E['H21'].append((d['block'], d['haus'], 'Höhe %.1f statt %.1f' % (d.get('hoehe', 3.6), hs)))
         ii = haeuser.get(d['haus'], []); eg_ = [P[i] for i in ii if K[i]['teil'] == 'eg']
         if any(_breite(x.minimum_rotated_rectangle) < 2.5 for x in eg_): E['H21'].append((d['block'], d['haus'], 'Erdgeschoss-Rest schmaler als 2,5 m'))
+        if any(abs(K[i]['oben'] - K[i]['unten'] - EG_H.get(n, 0)) > 0.05 for i in ii if K[i]['teil'] == 'eg'): E['H21'].append((d['block'], d['haus'], 'Erdgeschoss neben der Durchfahrt nicht geschosshoch'))
         if not hand and ii:                                                                 # an der Hausseite: Kasten höchstens 0,6 m vom Ende des Hauses längs der Front
             U = shapely.union_all([P[i] for i in ii]); c = list(q.exterior.coords); e = max(((c[i], c[i + 1]) for i in range(4)), key=lambda ab: math.dist(*ab)); dl = _richtung(*e); dq = (-dl[1], dl[0])
-            pr = lambda pts: [x * dq[0] + y * dq[1] for x, y in pts]; hu = pr(_ko(U)); ku = pr(c)
-            if min(min(ku) - min(hu), max(hu) - max(ku)) > 0.6: E['H21'].append((d['block'], d['haus'], 'nicht an der Hausseite (%.1f m)' % min(min(ku) - min(hu), max(hu) - max(ku))))
+            pr = lambda pts: [x * dq[0] + y * dq[1] for x, y in pts]; ku = pr(c); km = (min(ku) + max(ku)) / 2
+            seiten_ = {(sum(pr(_ko(x))) / len(_ko(x))) > km for x in eg_}                       # Erdgeschoss-Körper nur auf einer Seite des Kastens = Kasten am Hausende
+            if len(seiten_) > 1: E['H21'].append((d['block'], d['haus'], 'nicht an der Hausseite'))
     kaesten = [Polygon(d['kasten']) for d in H.get('durchfahrten', [])]                    # H23: Durchfahrten von Hand
     egk = [P[i] for i, k in enumerate(K) if k['teil'] in ('vorder', 'eg', 'fluegel') and k['unten'] < 3]
     egt = shapely.STRtree(egk) if egk else None
@@ -245,12 +256,16 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
             for b_ in ri:
                 if a_ < b_ and K[a_].get('hof') != K[b_].get('hof') and P[a_].distance(P[b_]) < 20 - 0.2: E['H17'].append((K[a_]['hof'], K[b_]['hof'], 'Höfe %.1f m' % P[a_].distance(P[b_])))
         for bid in {K[i]['block'] for i in pl}:                                              # Parkplätze an der Straße, genug für 200 Autos je 1 000 Bewohner (21:27)
-            pk = [f for f in H.get('flaechen', []) if f['art'] == 'parkplatz' and f['block'] == bid]
-            for f in pk:
-                if Polygon(f['p']).distance(SR) > 1.5: E['H17'].append((bid, 'Parkplatz %.0f m von der Straße' % Polygon(f['p']).distance(SR)))
-                if any(P[i].distance(Polygon(f['p'])) < 2.9 for i in pl): E['H17'].append((bid, 'Parkplatz an der Hauswand'))
-            bew = sum(K[i].get('bewohner', 0) for i in {min(j for j in pl if K[j]['haus'] == K[i]['haus']) for i in pl if K[i]['block'] == bid})
-            if sum(f.get('plaetze', 0) for f in pk) < 0.2 * bew: E['H17'].append((bid, '%d Parkplätze für %d Bewohner' % (sum(f.get('plaetze', 0) for f in pk), bew)))
+            pk = [f for f in H.get('flaechen', []) if f['art'] == 'parkplatz' and f['block'] == bid]; andere = [Polygon(f['p']) for f in H.get('flaechen', []) if f['block'] == bid]
+            for f in pk:                                                                    # Runde 5: Taschen mit Zufahrt an der Straße, zwei Reihen an einer Fahrgasse (16 m)
+                q = Polygon(f['p']); zf = f.get('zufahrt')
+                if not zf or SR.distance(Point(zf)) > 1.5 or q.distance(Point(zf)) > 1.5: E['H17'].append((bid, 'Parkplatz ohne Zufahrt an der Straße'))
+                if any(P[i].distance(q) < 2.9 for i in pl): E['H17'].append((bid, 'Parkplatz an der Hauswand'))
+                if q.difference(BP[bid]).area > 0.5: E['H17'].append((bid, 'Parkplatz außerhalb des Blocks'))
+                if sum(q.intersection(x).area for x in andere) > q.area + 0.5: E['H17'].append((bid, 'Parkplatz überlappt eine andere Fläche'))
+                if f.get('plaetze', 0) > q.area / 20 + 1 or not 15 <= _breite(q.minimum_rotated_rectangle) <= 17: E['H17'].append((bid, 'Parkplatz: %d Plätze auf %d m², %.1f m breit' % (f.get('plaetze', 0), q.area, _breite(q.minimum_rotated_rectangle))))
+            wo = sum(K[i].get('wohnungen', 0) for i in {min(j for j in pl if K[j]['haus'] == K[i]['haus']) for i in pl if K[i]['block'] == bid})
+            if sum(f.get('plaetze', 0) for f in pk) < 0.25 * wo: E['H17'].append((bid, '%d Parkplätze für %d Wohnungen' % (sum(f.get('plaetze', 0) for f in pk), wo)))
         gruppen = {}
         for i in pl:
             if K[i]['teil'] == 'hochhaus': gruppen.setdefault(K[i]['block'], []).append(i)
@@ -345,7 +360,6 @@ def gegenprobe(H, D, Z):
         def zubauen(h): b = next(x for x in D['bloecke'] if x['id'] == bl[0]); q = mp(b['p']).buffer(-0.5); q = max(getattr(q, 'geoms', [q]), key=lambda x: x.area); h['koerper'].append(dict(h['koerper'][br], p=[list(c) for c in q.exterior.coords[:-1]], haus='w', block=bl[0], teil='platzhalter'))
         lauf('H19', zubauen)
     ek = keys(lambda k: k.get('eck') and k.get('fluegel'))
-    if ek: lauf('H20', lambda h: [k.update(fluegel=0) for k in h['koerper'] if k['haus'] == h['koerper'][ek[0]]['haus']])
     au = [i for i, d in enumerate(H.get('durchfahrten', [])) if d.get('automatisch')]
     if au:
         def schmal(h): d = h['durchfahrten'][au[0]]; q = Polygon(d['kasten']); d['kasten'] = [list(c) for c in shapely.affinity.scale(q, 0.6, 0.6).exterior.coords[:-1]]
@@ -363,6 +377,16 @@ def gegenprobe(H, D, Z):
             r_ = [r_.intersection(box(x0 - 1, y0 - 1, xm - 0.01, y1 + 1)), r_.intersection(box(xm + 0.01, y0 - 1, x1 + 1, y1 + 1))]   # Ring in zwei Hälften (Körper ohne Loch)
             for t_ in [g_ for x_ in r_ for g_ in getattr(x_, 'geoms', [x_]) if g_.geom_type == 'Polygon']: h['koerper'].append(dict(h['koerper'][br], p=[list(c) for c in t_.exterior.coords[:-1]], haus='u', block=b24[0], teil='platzhalter', unten=0.0))
         lauf('H24', zu24)
+    ed = keys(lambda k: k.get('eck') and k.get('f') and k['teil'] == 'vorder')
+    if ed:                                                    # H20: Dach von der Front wegrücken
+        def weg_von_front(h): k = h['koerper'][ed[0]]; q = Polygon(k['p']).buffer(-1.5, join_style=2); k['p'] = [list(c) for c in q.exterior.coords[:-1]]
+        h = copy.deepcopy(H); weg_von_front(h); erg['H20 Front'] = len(pruefe(h, D, Z)['H20']) > len(basis['H20'])
+    pk = [i for i, f in enumerate(H.get('flaechen', [])) if f['art'] == 'parkplatz']
+    if pk:                                                    # H17: Zufahrt weg; Parkplatz an die Hauswand
+        h = copy.deepcopy(H); h['flaechen'][pk[0]].pop('zufahrt', None); erg['H17 Zufahrt'] = len(pruefe(h, D, Z)['H17']) > len(basis['H17'])
+        h = copy.deepcopy(H); h['flaechen'] = [f for f in h['flaechen'] if f['art'] != 'parkplatz']; erg['H17 Zahl'] = len(pruefe(h, D, Z)['H17']) > len(basis['H17'])
+    if H.get('durchfahrten'):
+        h = copy.deepcopy(H); h['durchfahrten'][0]['hoehe'] = 9; erg['H21 Höhe'] = len(pruefe(h, D, Z)['H21']) > len(basis['H21'])
     rg = keys(lambda k: k['teil'] == 'riegel')
     if rg: lauf('H17', lambda h: h['koerper'].pop(rg[0]))
     pl35 = keys(lambda k: k['teil'] == 'hochhaus')

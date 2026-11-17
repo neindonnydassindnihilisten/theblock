@@ -1,15 +1,15 @@
-# Abnahme-Bericht 2026-11-17-2127 (17.11.2026)
+# Abnahme-Bericht 2026-11-17-2146 (17.11.2026)
 
-Auftrag im Wortlaut: „1. Reicht, sonst realistisch | 2. Flügel zu Vierecken schneiden | 3. Passt so | 4. Mit Läden Bauzettel entscheiden | 5. 3,5 m ,  Altstadt 2,5"
+Auftrag im Wortlaut: „Ich verlasse mich auf deine Recherche. Mach einfach weiter."
 
-**3 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 3 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst geschärft (H17, H19, H20, H21, H24), Gegenprobe schlägt überall an | ✔ erfüllt | 0 |
-| 2 | Antworten 1–5 eingebaut (Vierecke, Parkplatz an der Straße, Läden offen, Breiten von Hand) | ◐ teilweise | Eigene Prüfung: 3 Befunde an 2 Häusern (G2564 H20, G342 H21). Zweiter Prüfer: Dach-Vierecke liegen oft nicht an der Front, Parkplätze als Ring ohne Zufahrt. |
-| 3 | Probedatei, Planbild, Spielbilder | ✔ erfüllt | 2 |
-| 4 | Zweiter Prüfer; Befunde behoben oder vorgelegt | ◐ teilweise | Urteil nicht baureif; vorgelegt mit drei Fragen. |
+| 1 | Prüfung zuerst (H20 Dach an der Front, H17 Taschen mit Zufahrt, H21 Höhe), Gegenproben schlagen an | ✔ erfüllt | 0 |
+| 2 | Eckhaus-Teil neu: jedes Dach an der Frontlinie, Zwickel nur zum Hof | ◐ teilweise | Dächer liegen an der Front (68 von 68), aber 22 von 29 Zwickeln berühren die Straße; eigene Prüfung: 3 Befunde (G2564, G2571, G2824). |
+| 3 | Parkplatz der Platte als Taschen mit Zufahrt; Einfahrt so hoch wie das Erdgeschoss | ◐ teilweise | Zwei lange Streifen statt kurzer Taschen; lichte Höhe nur als Zahl in den Daten. |
+| 4 | Zweiter Prüfer; Befunde behoben oder vorgelegt | ◐ teilweise | Urteil nicht baureif (allein Zwickel an der Straße); dritte Runde an den Eckdächern, deshalb Bauzettel für einen Neubau statt Flicken. |
 | 5 | Stadt, stand-l2.json und Hauptspieldatei unverändert | ✔ erfüllt | 0 |
 
 ## Daueranforderungen
@@ -23,12 +23,15 @@ Auftrag im Wortlaut: „1. Reicht, sonst realistisch | 2. Flügel zu Vierecken s
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 21:28, Quellen-Check bestanden |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-17 21:47, Quellen-Check bestanden |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: stadtbau-regeln.md: 21:55 liegt nach der letzten Änderung der Datei (21:53) (Rückgabewert 1) |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-2127 ohne neue Bauregel |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-17-2146 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „2. Flügel zu Vierecken schneiden“ (21:27) für 5 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ich verlasse mich auf deine Recherche. Mach einfach weiter.“ (21:46) für 4 gesperrte Dateien |
+
+## Fehler
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: stadtbau-regeln.md: 21:55 liegt nach der letzten Änderung der Datei (21:53) (Rückgabewert 1)

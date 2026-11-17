@@ -2,8 +2,10 @@
 """Baut Häuser als schlichte Körper aus den Grundstücken eines Stands (art/karte3/geo/stand-l2.json). Ändert den Stand nicht.
 
 Aufruf: python3 tools/karte3/haeuser.py --aus <ordner> [--stellen name:x:y:r,…]   (ohne --stellen: ganze Stadt – erst nach Okay)
-Schreibt <ordner>/haeuser.json: koerper (je Körper: haus, grund, block, nutzung, teil, p, unten, oben, stock, dach, f/fr/fn, tuer, viertel, bausatz, fachwerk),
-riegel_grund und riegel_hof (Wohnhof der 50er: je Riegel ein Grundstück, Antwort 17.11., 18:45), durchfahrten (Kasten für Prüfung H8), bloecke.
+Schreibt <ordner>/haeuser.json: koerper (je Körper: haus, grund, block, nutzung, teil, p, unten, oben, stock, dach, f/fr/fn, tuer, viertel, bausatz, fachwerk,
+wohnungen, bewohner, arbeitsplaetze, stellplaetze, laden_moeglich), ersatz_grund (Bahnhofsviertel), durchfahrten (Kasten, breite, hoehe, automatisch),
+flaechen (Platte: parkplatz mit zufahrt, spielplatz, kiosk), block_info, bloecke.
+**Es gilt der Stand Probe 5 am Ende dieses Kopfs; ältere Absätze sind Verlauf.**
 Regeln (Maße: bauzettel-haeuser-b.md, architektur.md Abschnitt 1):
   Probe 2 (Auftrag 2026-11-17-1941, nach der Rückmeldung 19:33 und dem zweiten Prüfer):
   Blockrand (30 Altstadt, 31 Gründerzeit, 32 Hafenvorstadt, 34 Bahnhofsviertel): Haus = Grundstück ∩ Streifen hinter der Front (SB7, SB12: Wände auf den Linien),
@@ -29,7 +31,13 @@ Regeln (Maße: bauzettel-haeuser-b.md, architektur.md Abschnitt 1):
       arbeitsplaetze = Laden-Erdgeschoss im Eckhaus ÷ 40 m², stellplaetze auf dem Grundstück (Siedlung 1); Hof-Stellplätze je Block mit Einfahrt für Autos.
     Platte (20:06: „fast geschlossene Vierecke aus vier Riegeln“, kartenregeln P3, P6): Höfe von rund 105 m, je Hof vier Riegel 12 m tief, Ecklücken 8 m,
       24 m zwischen den Höfen (Wohnweg und Parkplatz); Platte Ost: Hochhauszeile im Streifen zur Endstelle (vier mit 10–11, eins mit 18 am nächsten),
-      25 m auseinander; Flächen (nur Daten und Planbild): Parkplätze an den Riegeln, Spielplatz im Hof, Kiosk an der Hochhauszeile."""
+      25 m auseinander; Flächen (nur Daten und Planbild): Parkplätze an den Riegeln, Spielplatz im Hof, Kiosk an der Hochhauszeile.
+  Probe 5 (Auftrag 2026-11-17-2146, „Ich verlasse mich auf deine Recherche“ – eigene Entscheidungen nach den Quellen):
+    Eckhaus: je gerades Frontstück ein Dach-Viereck direkt an der Frontlinie (eckdach), Rest flacher Zwickel zum Hof; Frontstücke über 26 m geteilt.
+    Einfahrt: lichte Höhe = Erdgeschoss-Höhe, höchstens 3,6 m (Bahnhofsviertel 3,3 m); alte Einfahrt der Altstadt 2,5 × 2,8 m; Durchgang 1,5 × 2,4 m;
+      das Erdgeschoss daneben bleibt geschosshoch. Keine Laden-Arbeitsplätze (21:27), nur laden_moeglich.
+    Platte: Hochhausgruppe drei vorn, zwei dahinter (22–25 m Abstand); Parkplätze als Taschen, 16 m breit (Fahrgasse und zwei Reihen), mit Zufahrt am Blockrand:
+      eine zwischen Hochhausgruppe und Höfen, eine in jeder Gasse zwischen zwei Höfen; Ziel mindestens 0,25 Plätze je Wohnung, der Rest parkt am Bordstein."""
 import json, sys, os, math, zlib, numpy as np, shapely, shapely.ops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pruef_haeuser as PH
@@ -207,21 +215,17 @@ def baue(D, Z, L, stellen=None, M=3.0):
                                 if Pb_.contains(Polygon([pt(sx - w / 2, 0.2), pt(sx + w / 2, 0.2), pt(sx + w / 2, min(T, tk) - 0.3), pt(sx - w / 2, min(T, tk) - 0.3)])): break
                             if best_ is None or k_ < best_[0]: best_ = (k_, sx)
                         s0 = best_[1]
-                    kq = Polygon([pt(s0 - w / 2, -.5), pt(s0 + w / 2, -.5), pt(s0 + w / 2, tk), pt(s0 - w / 2, tk)]); kasten.append(kq); hd = max(hd, 2.4 if w == 1.5 else DF_H)
-                    DFK.append(dict(block=g['block'], haus=haus, z=round(z, 2), kasten=ring(kq), automatisch=au, nutzung=n, breite=w, hoehe=2.4 if w == 1.5 else DF_H))
+                    kq = Polygon([pt(s0 - w / 2, -.5), pt(s0 + w / 2, -.5), pt(s0 + w / 2, tk), pt(s0 - w / 2, tk)]); kasten.append(kq); hd = EG[n]                                   # Erdgeschoss bleibt geschosshoch; die lichte Höhe steht in der Durchfahrt
+                    DFK.append(dict(block=g['block'], haus=haus, z=round(z, 2), kasten=ring(kq), automatisch=au, nutzung=n, breite=w, hoehe=2.4 if w == 1.5 else 2.8 if w == 2.5 else min(DF_H, EG[n])))
                 for q in teile(V.difference(shapely.union_all(kasten))):
                     if PH._breite(q.minimum_rotated_rectangle) >= 2.5: koerper(haus, g, 'eg', q.simplify(0.05), z, z + hd, 1, dach='flach', **info)   # schmale Reste bleiben offen
                 koerper(haus, g, 'og', V, z + hd, z + H, st, **info, **dach)
             else:
-                fl = fluegel(V, P, front, n) if eck and V.area >= 200 else None     # große Eckhäuser in zwei Flügel (20:06)
-                if fl and sum(q.area for Q, dd in fl for q, t_ in viereck(Q, dd) if t_ == 'zwickel') > 0.4 * V.area and \
-                   sum(q.area for q, t_ in viereck(V, d) if t_ == 'zwickel') <= 0.4 * V.area: fl = None      # Flügel zu schief: ein Körper mit Viereck
-                if fl:
-                    for nr_, (Q, dd) in enumerate(fl, 1):
-                        for Qv, teil_ in viereck(Q, dd):                           # 21:27 „Flügel zu Vierecken schneiden“: Viereck mit Dach, Rest flacher Zwickel
-                            koerper(haus, g, teil_, Qv, z, z + H, st, fluegel=nr_, **info, **(satteldach(Qv, laengs=dd, neigung=35 if n == 30 else 30) if teil_ == 'vorder' else {'dach': 'flach'}))
-                elif eck and not dach:
-                    for Qv, teil_ in viereck(V, d): koerper(haus, g, teil_, Qv, z, z + H, st, **info, **(satteldach(Qv, laengs=d, neigung=35 if n == 30 else 30) if teil_ == 'vorder' else {'dach': 'flach'}))
+                if eck and not (dach and PH._fronten(front) and len(PH._fronten(front)) < 2):     # Eckhaus (Runde 5): Dächer von der Frontlinie aus, Rest flacher Zwickel zum Hof
+                    ed = eckdach(V, front)
+                    if not any(t_ == 'vorder' for _, t_, _ in ed): ed = [(V, 'vorder', d)]        # Eckgrundstück fast ohne Front: ein Körper wie ein Reihenhaus
+                    for nr_, (Qv, teil_, dd) in enumerate(ed, 1):
+                        koerper(haus, g, teil_, Qv, z, z + H, st, **(dict(fluegel=nr_) if teil_ == 'vorder' else {}), **info, **(satteldach(Qv, laengs=dd, neigung=35 if n == 30 else 30) if teil_ == 'vorder' else {'dach': 'flach'}))
                 else: koerper(haus, g, 'vorder', V, z, z + H, st, **info, **dach)
             if n == 31 and not eck and not voll and T >= 30 and L_ >= 12:        # Seitenflügel: halbe Front (höchstens 6 m), 5 m vor der Rückgrenze
                 w = min(L_ / 2, 6.0); s0 = 0 if wuerfel(g['id'], 'fl') < .5 else L_ - w
@@ -272,59 +276,49 @@ def baue(D, Z, L, stellen=None, M=3.0):
     return dict(stand='art/karte3/geo/stand-l2.json', bloecke=sorted(wahl), koerper=K, ersatz_grund=ERS, durchfahrten=DFK, auto_durchfahrten=sum(len(v) for v in auto.values()),
                 hof_gekuerzt=sorted(hofnot), flaechen=FL, block_info=BINFO)
 
-def viereck(Q, d):
-    """Größtes Rechteck längs der Front (Richtung d) in Q, auf 1 m genau; gibt [(Rechteck, 'vorder'), (Rest, 'zwickel'), …]. Ist Q schon ein Viereck: nur Q."""
-    if len(Q.simplify(0.3).exterior.coords) - 1 == 4: return [(Q, 'vorder')]
-    import itertools
-    n = (-d[1], d[0]); c = Q.centroid; sv = [((x - c.x) * d[0] + (y - c.y) * d[1], (x - c.x) * n[0] + (y - c.y) * n[1]) for x, y in Q.exterior.coords]
-    s0, s1 = min(a for a, _ in sv), max(a for a, _ in sv); u0, u1 = min(b for _, b in sv), max(b for _, b in sv); Qb = Q.buffer(0.08); shapely.prepare(Qb)
-    pt = lambda a, b: (c.x + d[0] * a + n[0] * b, c.y + d[1] * a + n[1] * b); best = None
-    ds, du = max(1.0, (s1 - s0) / 16), max(1.0, (u1 - u0) / 16)                  # Schnitte bis zur halben Ausdehnung je Seite
-    for a, b, e, f in itertools.product(range(0, 9), repeat=4):
-        a, b, e, f = a * ds, b * ds, e * du, f * du
-        if s1 - b - (s0 + a) < 4 or u1 - f - (u0 + e) < 4: continue
-        fl_ = (s1 - b - s0 - a) * (u1 - f - u0 - e)
-        if best and fl_ <= best[0]: continue
-        R = Polygon([pt(s0 + a, u0 + e), pt(s1 - b, u0 + e), pt(s1 - b, u1 - f), pt(s0 + a, u1 - f)])
-        if Qb.contains(R): best = (fl_, R)
-    if not best or best[0] < 0.4 * Q.area: return [(Q, 'zwickel')]                # kein brauchbares Rechteck: ganz flach (die Prüfung begrenzt den Anteil)
-    R = max(teile(best[1].intersection(Q)), key=lambda q: q.area).simplify(0.2)
-    if len(R.exterior.coords) - 1 != 4: R = best[1].buffer(-0.1, join_style=2)       # Rechteck ragt 8 cm über: etwas kleiner, dann bleibt es ein Viereck
-    aus = [(R, 'vorder')]
-    for q in teile(Q.difference(R.buffer(0.01))):
-        if q.interiors:                                                   # Rest umschließt das Rechteck: an dessen Mitte teilen (Körper haben keine Löcher)
-            x0, y0, x1, y1 = q.bounds; xm = R.centroid.x
-            aus += [(t_, 'zwickel') for h_ in (box(x0 - 1, y0 - 1, xm, y1 + 1), box(xm, y0 - 1, x1 + 1, y1 + 1)) for t_ in teile(q.intersection(h_))]
-        else: aus.append((q, 'zwickel'))
-    return aus
-
-def fluegel(V, P, front, n):
-    """Eckhaus in Flügel (20:06): je Front ab 12 m ein Flügel (zwei, am Blockkopf drei); jeder Punkt gehört zur nächsten Front (als Gerade gerechnet).
-    Gibt [(Körper, Firstrichtung)] in der Reihenfolge der Frontlängen oder None."""
-    fs = [f for f in sorted(PH._fronten(front), key=lambda f: -f[0]) if f[0] >= 12][:3]
-    if len(fs) < 2: return None
-    c = P.centroid; nn = []
-    for _, d, l in fs:
-        l1 = max(getattr(l, 'geoms', [l]), key=lambda x: x.length); nrm = (-d[1], d[0]); q = l1.interpolate(0.5, normalized=True)
-        if (c.x - q.x) * nrm[0] + (c.y - q.y) * nrm[1] < 0: nrm = (-nrm[0], -nrm[1])
-        nn.append((nrm, (q.x, q.y)))
-    def halb(i, j):                                                    # Halbebene: näher an Front i als an Front j
-        (n1, a1), (n2, a2) = nn[i], nn[j]; w = (n1[0] - n2[0], n1[1] - n2[1]); lw = math.hypot(*w)
-        if lw < 1e-6: return None
-        w = (w[0] / lw, w[1] / lw); r = (n1[0] * a1[0] + n1[1] * a1[1] - n2[0] * a2[0] - n2[1] * a2[1]) / lw
-        tq = (-w[1], w[0]); m = (w[0] * r, w[1] * r); G_ = 20000
-        return Polygon([(m[0] + tq[0] * G_, m[1] + tq[1] * G_), (m[0] - tq[0] * G_, m[1] - tq[1] * G_), (m[0] - tq[0] * G_ - w[0] * G_, m[1] - tq[1] * G_ - w[1] * G_), (m[0] + tq[0] * G_ - w[0] * G_, m[1] + tq[1] * G_ - w[1] * G_)])
-    aus = []
-    for i in range(len(fs)):
-        Q = V
-        for j in range(len(fs)):
-            if j != i:
-                Hh = halb(i, j)
-                if Hh is not None: Q = Q.intersection(Hh)
-        tl = teile(Q)
-        if not tl or max(q.area for q in tl) < 30: return None
-        aus.append((max(tl, key=lambda q: q.area), fs[i][1]))
-    if sum(q.area for q, _ in aus) < 0.97 * V.area: return None          # Splitter gingen verloren: lieber ein Körper
+def eckdach(V, front, tmax=16.0):
+    """Eckhaus neu (Runde 5, nach zwei Prüfer-Runden): je gerades Frontstück ab 5 m ein Viereck, das an der Frontlinie anliegt (SB7: Haus an der Front).
+    Zuerst als Streifen hinter der Frontlinie, dessen Seiten den Hauskanten folgen (auch schiefe Ecken werden gefüllt); geht das nicht als Viereck, das größte
+    Rechteck an der Frontlinie. Frontstücke über 26 m werden gleich geteilt; das längste zuerst, die nächsten nehmen, was übrig ist. Rest: flacher Zwickel zum Hof.
+    Gibt [(Körper, 'vorder' | 'zwickel', Firstrichtung)]."""
+    segs = []
+    for l in getattr(front, 'geoms', [front]):
+        if l.geom_type != 'LineString': continue
+        c = list(l.simplify(0.1).coords)
+        for a, b in zip(c, c[1:]):
+            L_ = math.dist(a, b)
+            if L_ < 5: continue
+            k = max(1, math.ceil(L_ / 26.0))
+            for i in range(k): segs.append(((a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k), (a[0] + (b[0] - a[0]) * (i + 1) / k, a[1] + (b[1] - a[1]) * (i + 1) / k), k > 1))
+    segs.sort(key=lambda ab: -math.dist(ab[0], ab[1])); aus = []; belegt = []; V = V.buffer(-0.004, join_style=2); rest = V     # 4 mm Luft zu den Nachbarn
+    for a, b, geteilt in segs:
+        L_ = math.dist(a, b); d = ((b[0] - a[0]) / L_, (b[1] - a[1]) / L_); n = (-d[1], d[0]); m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        if not V.buffer(0.01).contains(Point(m[0] + n[0] * 1.0, m[1] + n[1] * 1.0)): n = (-n[0], -n[1])
+        pt = lambda s_, u: (a[0] + d[0] * s_ + n[0] * u, a[1] + d[1] * s_ + n[1] * u); best = None; mp_ = Point(m[0] + n[0] * 0.5, m[1] + n[1] * 0.5)
+        sa, sb = (0, L_) if geteilt else (-500, L_ + 500)
+        for D in [tmax - 0.5 * i for i in range(int((tmax - 4.5) * 2) + 1)]:          # 1. Streifen hinter der Frontlinie, Seiten folgen dem Haus
+            Q = rest.intersection(Polygon([pt(sa, -0.5), pt(sb, -0.5), pt(sb, D), pt(sa, D)]))
+            Q = next((q for q in teile(Q) if q.buffer(0.05).contains(mp_)), None)
+            if Q is not None and len(Q.simplify(0.3).exterior.coords) - 1 == 4 and not Q.interiors: best = Q.simplify(0.01); break
+        if best is None:                                                           # 2. größtes Rechteck an der Frontlinie
+            Rb = rest.buffer(0.005); shapely.prepare(Rb); bf = 0
+            for D in [tmax - 0.5 * i for i in range(int((tmax - 4.5) * 2) + 1)]:
+                for e0 in range(0, 13):
+                    for e1 in range(0, 13):
+                        if L_ - e0 - e1 < 5: break
+                        fl_ = (L_ - e0 - e1) * D
+                        if fl_ <= bf: continue
+                        R = Polygon([pt(e0, 0.004), pt(L_ - e1, 0.004), pt(L_ - e1, D), pt(e0, D)])
+                        if Rb.contains(R): best = R; bf = fl_
+        if best is not None:
+            aus.append((best, 'vorder', d)); rest = rest.difference(best.buffer(0.01))
+            if rest.is_empty: break
+    for q in getattr(rest, 'geoms', [rest]):
+        if q.geom_type != 'Polygon' or q.area < 1: continue
+        if q.interiors:
+            x0, y0, x1, y1 = q.bounds; xm = (x0 + x1) / 2
+            aus += [(t_, 'zwickel', None) for h_ in (box(x0 - 1, y0 - 1, xm, y1 + 1), box(xm, y0 - 1, x1 + 1, y1 + 1)) for t_ in teile(q.intersection(h_))]
+        else: aus.append((q, 'zwickel', None))
     return aus
 
 def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
@@ -358,7 +352,7 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
         ki = rect(xm + 20, 1, xm + 24, 4); FL.append(dict(art='kiosk', block=g['block'], p=ring(ki))); gebaut.append(ki)
         y_start = y1 + 18 + 14                                     # Streifen der Gruppe, dahinter die Höfe
     nx = max(1, round(W / 105)); ny = max(1, round((Hh - y_start) / 105)); cw = W / nx; ch = (Hh - y_start) / ny
-    m, tf, ek = 12.0, 12.0, 8.0; nr = 0
+    m, tf, ek = 12.0, 12.0, 8.0; nr = 0; gassen = [i * cw for i in range(1, nx)]
     for i in range(nx):
         for j in range(ny):
             x0, y0 = i * cw, y_start + j * ch; hof = 'H%d_%d_%d' % (g['id'], i, j)
@@ -376,20 +370,22 @@ def _platte(g, P, hoehe, koerper, endstelle, tuerme, FL):
                 koerper('L%d_%d' % (g['id'], nr), g, 'riegel', Q, z, z + st * 2.8, st, tuer=[round(t[0], 2), round(t[1], 2)], hof=hof)
                 gebaut.append(Q)
             sp = rect(x0 + cw_ / 2 - 12, y0 + ch_ / 2 - 10, x0 + cw_ / 2 + 12, y0 + ch_ / 2 + 10); FL.append(dict(art='spielplatz', block=g['block'], hof=hof, p=ring(sp)))
-    _parken(g, P, W, Hh, rect, gebaut, FL)
+    _parken(g, P, W, Hh, rect, pt, gebaut, FL, (y_start - 10) if tuerme else None, gassen, y_start)
 
-def _parken(g, P, W, Hh, rect, gebaut, FL):
-    """Parkplätze an der Straße (Wunschbild 20:06, Antwort 21:27): Senkrechtparken 5 m tief am Blockrand, 15 m vor den Ecken Schluss, 3 m von jeder Hauswand."""
-    zu = shapely.union_all(gebaut).buffer(3.0) if gebaut else Polygon()
-    zone = P.buffer(-1.0).difference(P.buffer(-17.0)).difference(zu); x0, y0, x1, y1 = P.bounds; rand = P.boundary
-    for i in range(int((x1 - x0) // 25) + 1):                              # in Stücken von 25 m; 16 m tief = Fahrgasse und zwei Reihen (20 m² je Platz), schmaler = eine Reihe (12,5 m²)
-        for j in range(int((y1 - y0) // 25) + 1):
-            for q in teile(zone.intersection(box(x0 + i * 25, y0 + j * 25, x0 + i * 25 + 25, y0 + j * 25 + 25))):
-                q = q.buffer(-2.4, join_style=2).buffer(2.4, join_style=2)       # Zipfel unter 4,8 m weg
-                for t_ in teile(q):
-                    if t_.area < 60 or t_.interiors or t_.distance(rand) > 1.2: continue
-                    br = PH._breite(t_.minimum_rotated_rectangle); zwei = br >= 15
-                    FL.append(dict(art='parkplatz', block=g['block'], p=ring(t_.simplify(0.1)), plaetze=int(t_.area / (20 if zwei else 12.5)) if zwei or br <= 6.5 else int(t_.area / 20), reihen=2 if zwei else 1))
+def _parken(g, P, W, Hh, rect, pt, gebaut, FL, y_band, x_gassen, y_start):
+    """Parkplätze als Taschen (Runde 5; Wunschbild 20:06: Parkplatz zwischen den Blöcken; kartenregeln P6): 16 m breit = Fahrgasse und zwei Reihen,
+    Zufahrt am Blockrand an der Straße; 3 m von jeder Hauswand. y_band: Streifen zwischen Hochhausgruppe und Höfen; x_gassen: Mitten der Gassen zwischen den Höfen."""
+    zu = shapely.union_all(gebaut).buffer(3.0) if gebaut else Polygon(); innen = P.buffer(-1.0); rand = P.boundary
+    kand = [(rect(3, y_band, W - 3, y_band + 16), pt(0, y_band + 8))] if y_band is not None else []
+    kand += [(rect(x - 8, y_start + (9 if y_band is not None else 3), x + 8, Hh - 3), pt(x, Hh)) for x in x_gassen]
+    for q, zf in kand:
+        q = q.intersection(innen).difference(zu); q = max(teile(q), key=lambda t_: t_.area) if teile(q) else None
+        if q is None or q.interiors: continue
+        q = q.minimum_rotated_rectangle.intersection(q).simplify(0.2); lang = q.area / 16.0
+        if lang < 20 or not 15 <= PH._breite(q.minimum_rotated_rectangle) <= 17: continue
+        z_ = shapely.ops.nearest_points(rand, Point(zf))[0]
+        if q.distance(z_) > 1.5: z_ = shapely.ops.nearest_points(rand, q)[0]
+        FL.append(dict(art='parkplatz', block=g['block'], p=ring(q), plaetze=2 * int(lang / 2.5), reihen=2, zufahrt=[round(z_.x, 2), round(z_.y, 2)]))
 
 def _seiten(x0, y0, cw, ch, m, tf, ek):
     return [(x0 + m, y0 + m, x0 + cw - m, y0 + m + tf), (x0 + m, y0 + ch - m - tf, x0 + cw - m, y0 + ch - m),

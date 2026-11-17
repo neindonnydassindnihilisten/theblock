@@ -1692,3 +1692,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „4. Mit Läden Bauzettel entscheiden“ – keine Läden in Eckhäusern vorab; Häuser tragen nur `laden_moeglich`.
 - „5. 3,5 m , Altstadt 2,5“ – Durchfahrten von Hand: 3,5 m, Altstadt 2,5 m (statt 3,0 m aus dem Editor).
 - Probe 4 gebaut; zweiter Prüfer 21:42: nicht baureif (Eckdächer nicht an der Front, Parkplätze als Ring ohne Zufahrt); drei Fragen offen.
+
+## 17.11.2026, 21:46 – „Ich verlasse mich auf deine Recherche. Mach einfach weiter.“ (Auftrag 2026-11-17-2146)
+- **Eigene Entscheidungen von Claude nach den Quellen (jederzeit änderbar):** Eckdach direkt an der Frontlinie; Parkplatz der Platte als Taschen mit Zufahrt, mindestens 0,25 Plätze je Wohnung, Rest am Bordstein; lichte Höhe der Einfahrt = Erdgeschoss-Höhe, höchstens 3,6 m; alte Einfahrt Altstadt 2,5 × 2,8 m; Durchgang 1,5 × 2,4 m.
+- Probe 5 gebaut; zweiter Prüfer 22:03: nicht baureif, allein weil 22 von 29 Zwickeln die Straße berühren. Dritte Runde an den Eckdächern → kein Flicken mehr: Bauzettel „Eckdächer als Gehrungs-Streifen“ am Ende von `bauzettel-haeuser-b.md`, zum Okay.
+- `stadtbau-regeln.md` Fassung 16 (Einfahrt 3,5 m, Höhe, Hof, Eckdach, Platte).
