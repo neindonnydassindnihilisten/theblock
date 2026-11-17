@@ -1,6 +1,16 @@
-# THE BLOCK – Bauzettel Lieferung B: Häuser auf den Grundstücken (Entwurf 1, 17.11.2026; Auftrag 2026-11-17-1759)
+# THE BLOCK – Bauzettel Lieferung B: Häuser auf den Grundstücken (Entwurf 2, 17.11.2026; Auftrag 2026-11-17-1759; Antworten der Fragerunde 18:45 eingearbeitet)
 
 **Auftrag:** „Lass uns erstmal die Architektur generieren, dann Fahren“ (17:59). Gehört zu `bauzettel-karte3-schritt4-5.md` (Lieferung B, Tabelle vom 15.11., 12:41) und ersetzt deren Annahmen, weil sich die Grundstücke seitdem geändert haben (Geometrie L2/L3, Hand-Blöcke).
+
+## Entschieden in der Fragerunde 17.11., 18:45 (Auftrag 2026-11-17-1845) – geht den Tabellen unten vor
+- **Okay zur Probe:** „Ja, Probe bauen“. Die ganze Stadt erst nach neuem Okay.
+- **Altstadt:** Haus höchstens Grundstückstiefe − 3 m („3 m Hof bleibt“); Baustil gemischt (Backstein/Putz, einzelne Fachwerkhäuser) – im Rohbau nur als Datum am Haus.
+- **Bahnhofsviertel:** je Riegel ein Grundstück, Hof gemeinsam; Regel im Generator, **erst Probe an 2 Blöcken**, dann alle 26 (ändert stand-l2.json).
+- **Gründerzeit:** Seitenflügel auf tiefen Grundstücken. **Lücken:** 2–6 %. **Nicht-Vierecke:** vorerst Flachdach.
+- **Platte Ost:** Hochhausgruppe 10–11 Geschosse, dazu ein Hochhaus mit 18 Geschossen (rund 50 m).
+- **Sonderflächen:** schlichter Platzhalter-Körper in ungefährer Größe (neu gegenüber Entwurf 1: nicht mehr leer).
+- **Siedlung der 30er:** eigener Bausatz (im Rohbau: kleines Haus, steiles Dach, Vorgarten 5 m).
+- Neu für die Prüfung: H10 Riegel-Grundstücke (jeder Riegel an der Straße, Hof erreichbar durch die Ecklücken), H11 Platzhalter ganz auf der Sonderfläche.
 
 ## Was gebaut wird
 Auf jedes Grundstück ein Haus als **schlichter Körper** (Rohbau, Farben je Nutzung, **0 fal-Bilder**). Wände genau auf den Grundstückslinien (SB12), mit Kollision.

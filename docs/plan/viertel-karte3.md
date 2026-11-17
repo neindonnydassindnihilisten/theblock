@@ -1,6 +1,6 @@
-# THE BLOCK – Gebiete und Bausätze für Karte 3 (Vorschlag, Fassung 1, 17.11.2026; Auftrag 2026-11-17-1814)
+# THE BLOCK – Gebiete und Bausätze für Karte 3 (Fassung 2, 17.11.2026; Antworten der Fragerunde 18:45)
 
-**Status: Vorschlag von Claude, nichts beschlossen** (Design: CLAUDE.md Regel 10 – du entscheidest). Ersetzt für Karte 3 die Zuordnung „Bausatz → Viertel“ in `architektur.md` Abschnitt 3 und die Steckbriefe in `viertel.md`, die beide Karte 2 beschreiben. **Weiter gültig aus `architektur.md`:** Grundmaße (Abschnitt 1: Geschosshöhen, Türen, Durchfahrt 3 × 3,6 m, Sockel), Aufbau eines Hauses (Abschnitt 2: Baukörper, Haut, Aufkleber), Prüfregeln (Abschnitt 7).
+**Status:** Zuordnung der Gebiete weiter Vorschlag (nicht gefragt). **Entschieden 17.11., 18:45:** Altstadt gemischt (Backstein und Putz, dazu einzelne Fachwerkhäuser); Siedlungshaus als eigener Bausatz; Bahnhofsviertel je Riegel ein Grundstück; Platte Ost mit einem 18-Geschosser; Hafenleute wohnen in der Hafenvorstadt; Hafenkneipen am Stadthafen und in Hafen West; Bäckerei-Filialen je Wohngebiet. Ersetzt für Karte 3 die Zuordnung „Bausatz → Viertel“ in `architektur.md` Abschnitt 3 und die Steckbriefe in `viertel.md`, die beide Karte 2 beschreiben. **Weiter gültig aus `architektur.md`:** Grundmaße (Abschnitt 1: Geschosshöhen, Türen, Durchfahrt 3 × 3,6 m, Sockel), Aufbau eines Hauses (Abschnitt 2: Baukörper, Haut, Aufkleber), Prüfregeln (Abschnitt 7).
 
 Grundlage: die 19 Gebiete in `art/karte3/lage.json` (Name, Beschreibung, Zeit) und die Nutzungen der Grundstücke in `art/karte3/geo/stand-l2.json` (gezählt 17.11.).
 
@@ -25,7 +25,7 @@ Werk (Kesselhaus, Einzelstück), Brache (Hochbunker, besetzte Zeile, Buden), Bah
 - **Siedlungshaus** (Siedlung der 30er, SB9): fehlt in `architektur.md`.
 - Die Zustände (gepflegt, abgewohnt, verfallen) je Gebiet stehen in Karte 2 als Zahlen (`viertel.md`); für Karte 3 noch offen – im Rohbau unsichtbar.
 
-## Fragen an dich
-1. Passt die Zuordnung je Gebiet?
-2. Altstadt: neuer Bausatz „Giebelhaus aus Backstein und Putz“ statt Fachwerk?
-3. Siedlungshaus als eigener Bausatz?
+## Noch offen
+1. Passt die Zuordnung je Gebiet (Tabelle oben)?
+2. Altstadt: Anteil und Lage der Fachwerkhäuser.
+3. Zustand der Häuser je Gebiet (gepflegt, abgewohnt, verfallen).

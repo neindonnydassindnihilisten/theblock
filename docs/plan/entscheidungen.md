@@ -1621,3 +1621,22 @@ Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einig
 - 70 von 72 Blöcken übernommen; 249 (Punkte ohne Hof) und 255 (Grundstücke ohne Straße) bleiben zum Korrigieren im Editor.
 - Begriffe: Punkt am Hof selbst = Hoftor (Tor in der Mauer, kein Haus darüber); Punkt im Nachbarhaus = Durchfahrt durchs Haus.
 - Editor warnt jetzt beim Zeichnen; Generator zieht Linienenden bis 12 cm an Ecken wie der Editor.
+
+## 17.11.2026, 17:50–18:30 – Zweite Hand-Datei, Reihenfolge, Fresh Start (Aufträge 2026-11-17-1750, -1759, -1814, -1823)
+- 17:50 „Okay“: zweite Hand-Datei, alle 72 Blöcke gebaut; kurzer Prüfweg (Sturzkarte, Ladetest „Neu zum Testen“).
+- 17:59 „Lass uns erstmal die Architektur generieren, dann Fahren“: Reihenfolge Häuser → Fahren; Gamedesign danach.
+- 18:14 „Okay mit punkt 4“: `viertel-karte3.md` (Vorschlag), Karte-2-Docs gekennzeichnet, `CLAUDE.md` Abschnitt 4, `lage.json` Bahnhofsviertel „Wohnhöfe der 50er“.
+- 18:23 „fresh start … mit der neuen map“: Verzeichnis `LIESMICH.md`, Kopfzeilen (Ordner bleiben), Grundlagen neu gefasst, System-Docs später; `CLAUDE.md` 5–7 und Leselisten.
+
+## 17.11.2026, 18:45 – Frage-Antwort-Runde: Häuser, Gebiete, Orte, Fahren (Auftrag 2026-11-17-1845)
+Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in vier Runden):
+- **Altstadt-Tiefe:** „3 m Hof bleibt“ – Haus höchstens Grundstückstiefe minus 3 m.
+- **Bahnhofsviertel:** „Je Riegel“ – jeder Riegel ein eigenes Grundstück, Hof gemeinsam (ersetzt „je Block“, 15.11., 16:00; SB8b). Entstehung: „Generator, erst Probe“ (erst 2 Blöcke, dann alle).
+- **Baustil Altstadt:** „Gemischt“ – überwiegend Backstein und Putz, dazu einzelne Fachwerkhäuser als Rest der ältesten Stadt (Anteil und Lage: offen, Vorschlag folgt mit dem Einkleiden).
+- **Siedlung der 30er:** „Eigener Bausatz“ (kleines Siedlungshaus, steiles Dach, Vorgarten).
+- **Baulücken:** „2–6 %“. **Seitenflügel Gründerzeit:** „Ja, auf tiefen“. **Dächer auf Nicht-Vierecken:** „Vorerst Flachdach“.
+- **Platte Ost:** „Dazu eines mit 18“ – Hochhausgruppe 10–11 Geschosse und ein Hochhaus mit 18 Geschossen als Landmarke.
+- **Hafenleute wohnen:** „Hafenvorstadt“. **Hafenkneipen:** „Stadthafen + Hafen West“. **Bäckerei-Filialen:** „Je Wohngebiet“ (höchstens rund 350 m, Regel O4).
+- **Sonderflächen bis Lieferung C:** „Platzhalter-Körper“.
+- **Probe:** „Ja, Probe bauen“ – Bauzettel anpassen, Prüfung schreiben, Probe an 6 Stellen, zweiter Prüfer; vor der ganzen Stadt wieder fragen.
+- **Parken:** „Am Straßenrand parken“ – keine Änderung am Netz. **Fahren, erste Fassung:** „Ein Auto, gutes Gefühl“ (kein Verkehr, kein Schaden).

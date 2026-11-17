@@ -18534,6 +18534,31 @@
     "f6": "Kleinster Schritt: Verzeichnis zuerst, dann Kopfzeilen, dann Neufassungen; Spieldatei und Kartendaten werden nicht angefasst."
    },
    "ergebnis": "92 Dateien in docs/plan eingeordnet (LIESMICH.md); 49 Köpfe gesetzt; systeme, fahrplan, pruefungen neu gefasst, gesamtplan und geschichte nachgeführt; CLAUDE.md 5–7 und Leselisten auf Karte 3. Nicht durchgesehen: .up/, presets/, alt/. System-Docs nur gekennzeichnet (Antwort „Grundlagen jetzt, Systeme später“); ganz gelesen wurden dafür strassenbau, zaeune-durchgaenge, verbindungen-karte2, weltaufbau, gesamtplan, die übrigen System-Docs nur per Stichwort-Suche eingeordnet. Quellen-Register: generator und verkehr neu gestempelt – geändert wurden an den Quellen nur die Kopfzeilen; strassenbau.md und verbindungen-karte2.md dafür ganz gelesen."
+  },
+  {
+   "id": "2026-11-17-1845",
+   "zeit": "2026-11-17 18:45",
+   "lieferung": "Frage-Antwort-Runde zu Häusern, Gebieten und offenen Design-Fragen von Karte 3",
+   "wortlaut": "Stell mir bitte eine detaillierte Frage-Antwort runde",
+   "fuer": "Offene Fragen stellen, Antworten im Wortlaut festhalten (entscheidungen.md, Bauzettel, viertel-karte3.md). Nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fragen gestellt, Antworten festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Frage-Antwort-Runde: Häuser, Gebiete, Orte, Fahren' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ergebnis": "16 Antworten festgehalten (entscheidungen.md, bauzettel-haeuser-b.md Entwurf 2, viertel-karte3.md Fassung 2, Übergabe). Nichts gebaut."
   }
  ]
 }
