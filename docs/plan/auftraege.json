@@ -17258,6 +17258,29 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-17-1126",
+   "zeit": "2026-11-17 11:27",
+   "wortlaut": "Ich sehe auf der Map halt garnicht was du meinst was das wasser angeht, das einzige was mich da stört ist der gewellte rand beim damm.",
+   "fuer": "gemeldeten Fehler beantworten: Stelle, Ursache bis zur Codezeile, Vorschlag, Frage Okay – nichts ändern",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stelle finden, Ursache nachweisen, Vorschlag",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wasser/vorher-nachher.png"
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "nachtrag_1127": "Projektinhaber 11:27: „Was meinst du denn sonst? Das mit dem gewellten Rand beim Damm war das was ich die ganze Zeit gemeint habe.“ – gemeint ist Foto 013343 (Stadtteich).",
+   "ursache": "Stadtteich, Foto 013343 (um 1566/1615): welt3.py Z. 213–214 – Wassermaske = Gauß (0,7 Feld) über den 3-m-Wasserfeldern (gen.py Z. 74–75: Vieleck → Felder), Schwelle 0,5 → Rand folgt den Feldern, wellig. Probe 0901 (Maske aus dem Vieleck) machte genau diesen Rand glatt; Nebenwirkung am Teich-Ostufer: Gelände unter dem Teichspiegel außerhalb des Vielecks wird als trockene Mulde sichtbar.",
+   "vorschlag": "Maske aus dem Vieleck (wie 0901) und im Generator: Gelände direkt am Teich außerhalb des Vielecks nicht tiefer als Teichspiegel + 0,3 m. Erst messen (pruef_wasser: Rand, Gruben, Wasser auf Land), Bild zeigen, Okay."
   }
  ]
 }
