@@ -17699,6 +17699,146 @@
    },
    "pruefer_vorab": "Zweiter Prüfer Runde 1: nicht baureif – Rundung drehte Straßen (Nadel 85 m, Lücke 0,42 m²), Kamm 17 cm am Teich, Brückenstreifen auf drei Höhen, Auflager ungleich, Bank an der Grabenmündung, Nummerntausch 3013/3014.",
    "pruefer_nachher": "Nachprüfung: baureif mit Befunden – alle fünf behoben; Rest: Kante an den Brückenenden bis 13 cm (vorher 15), Geländerlücke Ufermauer z 1996–1998 (alt), Sprünge nur unter Wasser, Nummerntausch 3013/3014, altes Raster grund am Güterbahnhof anders (wirkt nicht auf L3)."
+  },
+  {
+   "id": "2026-11-17-1403",
+   "zeit": "2026-11-17 14:03",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "lieferung": "Teilung: geradere Front bei durchgehenden Grundstücken (Block 177), die 45 L2-Blöcke mit heutigem Code neu (Block 212); Höfe wie Skizze mit Zugang; Prüfung Realismus",
+   "wortlaut": "okay, höfe in der skizze sind gut, achte auf einen zugang. prüfe, ist das realistisch?",
+   "okay": {
+    "wortlaut": "okay, höfe in der skizze sind gut, achte auf einen zugang. prüfe, ist das realistisch?",
+    "zeit": "14:03",
+    "auf": "Antwort 14:0x: Vorschlag 1 – bei durchgehenden Grundstücken die geradere Front nehmen (Block 177); Vorschlag 2 – die 45 Blöcke, die L2 behalten, mit dem heutigen Code der alten Teilung neu teilen statt mit dem eingefrorenen Stand (Block 212)."
+   },
+   "fuer": "messen vorher/nachher (P-Prüfungen, Eckfronten, Schräge der Grenzen), bauen, Kette L3 und Spieldatei, Ladetest, Sturzkarte, zweiter Prüfer; Zugang zu den Höfen prüfen; Realismus mit Quellen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Geradere Front bei durchgehenden Grundstücken",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'def knick' tools/karte3/geo_teilung2.py",
+       "erwartet": [
+        "1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/teilung-1403/nachher-faecher.json"
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "45 L2-Blöcke: je Block das Bessere",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'def verschlechtert' tools/karte3/geo_teilung2.py",
+       "erwartet": [
+        "1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/teilung-1403/geaenderte-bloecke.json"
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zugang zu den Höfen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'achte auf einen zugang' docs/plan/stadtbau-regeln.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Realismus prüfen (Quellen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-teilung-1403.md"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Messung, Prüfer, Spieldatei, Doku",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/teilung-1403/ladetest.log",
+       "erwartet": [
+        "1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "head -1 docs/plan/uebergabe.md | grep -c 'Fassung 38'",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "keine Kerben, keine Stufen unter 2 m, keine Zipfel um die Ecke",
+     "regel": "SB16, präzisiert 22:53: im Blockrand normal große Blöcke immer zwei Reihen, keine Reihe unter 18 m; Ring oder ein Grundstück nur bei messbar zu kleinen oder schiefen Blöcken; Hof-Grundstück erst bei Blöcken über 70 m. Die Streifen (U1) entstehen, weil die Teilung der zweiten Probe den Ring auch in normalen Blöcken wählt",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/kartenregeln.md": {
+     "zitat": "Beide Straßenseiten eines Blocks tragen eine Hausreihe, dazwischen liegt der Hof.",
+     "regel": "A23: zwei Reihen mit Hof dazwischen, Häuser 12–16 m tief – ein Streifen unter 12 m hinter einer Reihe ist kein Hof",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/bauzettel-karte3-schritt4-5.md": {
+     "zitat": "Seitengrenzen gerade und rechtwinklig zur Front; die äußeren sind Eckgrundstücke an zwei Straßen.",
+     "regel": "Reste nicht vereinigen, sondern die Seitengrenze gerade verlängern (U2); Eckgrundstücke an zwei Straßen",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Die Blöcke haben große Innenhöfe mit Hinterhäusern und Schuppen",
+     "regel": "Höfe gibt es, aber als große Innenhöfe hinter den Reihen, nicht als Streifen oder Zipfel (U1, U3)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach der Probe, vor dem Bau der Stadt (Bauzettel Schritt 6)",
+     "zeit": "17.11., zwischen 02:15 und 02:24 (Auftrag 0141 gelesen, übernommen); SB5/SB16 Fassung 14 um 03:04 neu gelesen"
+    }
+   },
+   "okay2": {
+    "wortlaut": "Je Block das Bessere (Recommended)",
+    "zeit": "14:1x",
+    "auf": "Frage nach Messung: Vorschlag 2 wie besprochen machte 15 Blöcke schlechter; je Block die Fassung mit weniger Formfehlern."
+   },
+   "vorab": {
+    "f1": "stand-l1.json (Blöcke), eingefrorene L2 stand-l3/stand-l2.json (Grundstücke vom 16.11., 23:46), stand-l2.json; Block 177: Fronten 62,2/61,8 m, Süd mit 21-m-Stück bei 10–12°.",
+    "f2": "siehe bauzettel-teilung-1403.md ## Annahmen, je Punkt an den Daten geprüft.",
+    "f3": "Ursache 1: Wahl der Hauptfront nach Länge (Zeile 279) plus Normalen am örtlichen Stück; Ursache 2: eingefrorener Stand aus älterem Code. Generator, nicht Welt.",
+    "f4": "mess_faecher.py (vor dem Bau, Gegenprobe), pruef_geo.py; Ausgangswerte art/karte3/teilung-1403/ausgangswert-*.json.",
+    "f5": "vorher-nachher.png je Block; Sprungpunkte Test: Teilung – Gerade Grenzen (Block 177), Höfe wie Skizze (Block 224), Je Block das Bessere (Block 9).",
+    "f6": "nur Teilung; Netz, Blöcke, Wasser, Häuser nicht angefasst."
+   },
+   "pruefer": "Runde 1: nicht baureif (122, 191, 213, 18 schlechter; fehlerzahl allein reicht nicht). Behoben mit verschlechtert(). Runde 2: baureif mit Befunden (P4 +1 Block 175; Block 124 unruhiger; verschlechtert je Block statt je Grundstück)."
   }
  ]
 }

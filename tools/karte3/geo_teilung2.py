@@ -158,6 +158,37 @@ def breiten(L, u_, rng):
         if w.min() >= mn - .01 and w.max() <= mx + .01: break
     return list(w)
 
+GERADE_FRONT = True   # Auftrag 2026-11-17-1403: in baue() je Block mit und ohne gerechnet, das Bessere bleibt (zweiter Prüfer: Block 191 wurde schlechter)
+
+def knick(l):
+    """Größte Abweichung (Grad) eines Kantenstücks ab 1 m von der Richtung der ganzen Linie (Sehne); 0 = gerade."""
+    ls = [g for g in getattr(l, 'geoms', [l]) if g.geom_type == 'LineString' and not g.is_empty]
+    if not ls: return 0.0
+    g = max(ls, key=lambda g: g.length); c = np.array(g.coords); ch = c[-1] - c[0]
+    if np.linalg.norm(ch) < 1e-6: return 0.0
+    ch = ch / np.linalg.norm(ch); w = 0.0
+    for a, b in zip(c[:-1], c[1:]):
+        v = b - a; L = np.linalg.norm(v)
+        if L >= 1: w = max(w, math.degrees(math.acos(min(1.0, abs(v @ ch) / L))))
+    return w
+
+def verschlechtert(neu, alt, Pb, ZB):
+    """Zweiter Prüfer, Auftrag 2026-11-17-1403: GT.fehlerzahl zählt nur, ob ein Fehler da ist, nicht wie groß, und kennt keine Splitter. Eine neue
+    Fassung ist schlechter, wenn sie eine längere Front hat (Block 122: Eck 75 → 89 m; Block 191: 26,5 → 41,8 m), mehr Ecken unter 30°
+    (Block 122: Keil 5,7°) oder mehr Grundstücke unter 20 m² (Block 213: Splitter 6,8 m²)."""
+    def werte(U):
+        lauf = max([max(GT.front_laeufe(g['P'], ZB), default=0) for g in U], default=0)
+        spitz = 0
+        for g in U:
+            for q in GT._teile(g['P']):
+                xy = np.array(q.exterior.coords)[:-1]
+                for k in range(len(xy)):
+                    a, b, c = xy[k - 1], xy[k], xy[(k + 1) % len(xy)]; u1, u2 = a - b, c - b; l = np.linalg.norm(u1) * np.linalg.norm(u2)
+                    if l > 1e-9 and math.degrees(math.acos(np.clip(u1 @ u2 / l, -1, 1))) < 30: spitz += 1
+        return lauf, spitz, sum(g['P'].area < 20 for g in U)
+    ln, sn, kn = werte(neu); la, sa, ka = werte(alt)
+    return ln > la + 1.0 or sn > sa or kn > ka
+
 def schnitte(Z, s, u_, rng, frei=None):
     # Vorbild: SB5 N3 – Seitengrenzen rechtwinklig zum eigenen Straßenstück, von der Front bis zum Ende der Zone; kreuzende entfallen (SB16 b)
     fl = s['linie'].intersection(Z.buffer(.3)); fl = max(getattr(fl, 'geoms', [fl]), key=lambda g: g.length) if not fl.is_empty else None
@@ -276,7 +307,12 @@ def teile_stueck(Q, u_, ZB, rng):
         if z.get('hof'): continue
         fr = {i: l for i, l in z['fr'].items() if l >= 2}
         if not fr: continue
-        i0 = max(fr, key=fr.get); s = S[i0]
+        i0 = max(fr, key=fr.get)
+        # Durchgehende Zone (zwei gegenüberliegende Fronten): die Seitengrenzen gehen von der geraderen Front aus, nicht von der um wenige cm längeren
+        # (Block 177: Süd 62,2 m mit 10°-Knick, Nord 61,8 m gerade → Fächer bis 12°; Okay 17.11., 14:03, Auftrag 2026-11-17-1403; Vorbild SB5 N3)
+        geg = [i for i in fr if i != i0 and S[i]['u'] @ S[i0]['u'] <= -math.cos(math.radians(PARALLEL)) and fr[i] >= .8 * fr[i0]]
+        if geg and GERADE_FRONT: i0 = min([i0] + geg, key=lambda i: (knick(S[i]['linie'].intersection(z['P'].buffer(.3))), -fr[i]))
+        s = S[i0]
         andere = [i for i in fr if i != i0 and abs(S[i]['u'] @ s['u']) < math.cos(math.radians(PARALLEL))]
         eck = bool(andere)
         if eck and all(fr[i] <= 2 * u_['max'] + .5 for i in fr): z['art'] = 'eck'; continue           # ein Eckgrundstück (Antwort 02:25)
@@ -435,14 +471,25 @@ def baue(K, D, nur=None, r=GT.PROBE_R, alt=None):
         if b.get('platz'): continue
         u_ = dict(NZ.get(b['nutzung'], dict(teilung='ganz', min=0, ziel=0, max=0)), code=b['nutzung'])
         U = None
-        if alt is not None and b['id'] in AB and not block_einfach(Pb, u_, ZB):
-            U = [dict(P=GT.vv(g['p']), art=g['art'], gang=g.get('gang'), l2=True) for g in AB[b['id']]]
-            dif = shapely.union_all([g['P'] for g in U]).symmetric_difference(Pb).area
-            if dif >= 100: U = None                                  # Block stark verändert: neu teilen
-            elif dif >= 1.0: U = anpassen(U, Pb)                     # leicht verändert (Straßenende gekürzt, Auftrag 2026-11-17-1231): L2-Grundstücke an die neue Blockform
-            # unter 1 m²: Rundung der L2-Grundstücke, unverändert übernehmen (erster Versuch mit 0,01 m²: Lücken 336 m², spitze Winkel 8 → 215)
-        if U is not None: pass
-        else: U = haare_weg(teile_block(Pb, u_, ZB))
+        if alt is not None and not block_einfach(Pb, u_, ZB) and u_.get('teilung') == 'front':
+            # „wie in L2 lassen“ (Antwort 05:58): je Block die Teilung L2 mit weniger Formfehlern (GT.fehlerzahl, wie P3, P5, P10, P12–P14) – der
+            # eingefrorene Stand vom 16.11., 23:46 oder dieselbe Teilung mit ihrem heutigen Code; gleich viele oder neu schlechter nach verschlechtert()
+            # → eingefroren (Okay 17.11., „Je Block das Bessere“, Auftrag 2026-11-17-1403)
+            c_ = Pb.representative_point()
+            U = [dict(P=g['P'], art=g['art'], gang=g.get('gang'), l2=True) for g in GT.teile_block(Pb, u_, ZB, int(abs(c_.x * 7 + c_.y * 13)))]
+            if b['id'] in AB:
+                E = [dict(P=GT.vv(g['p']), art=g['art'], gang=g.get('gang'), l2=True) for g in AB[b['id']]]
+                dif = shapely.union_all([g['P'] for g in E]).symmetric_difference(Pb).area
+                if dif >= 100: E = None                                  # Block stark verändert: der eingefrorene Stand passt nicht mehr, nur der heutige Code der Teilung L2
+                elif dif >= 1.0: E = anpassen(E, Pb)                     # leicht verändert (Straßenende gekürzt, Auftrag 2026-11-17-1231)
+                # unter 1 m²: Rundung der L2-Grundstücke, unverändert übernehmen (erster Versuch mit 0,01 m²: Lücken 336 m², spitze Winkel 8 → 215)
+                if E is not None and (GT.fehlerzahl(E, Pb, u_, ZB) <= GT.fehlerzahl(U, Pb, u_, ZB) or verschlechtert(U, E, Pb, ZB)): U = E
+        if U is None:
+            # Gerade Front (Auftrag 2026-11-17-1403) nur, wo der Block dadurch nicht schlechter wird (zweiter Prüfer: Block 191, Eck 26,5 → 41,8 m)
+            global GERADE_FRONT
+            GERADE_FRONT = True; U = haare_weg(teile_block(Pb, u_, ZB))
+            GERADE_FRONT = False; U0 = haare_weg(teile_block(Pb, u_, ZB)); GERADE_FRONT = True
+            if GT.fehlerzahl(U, Pb, u_, ZB) > GT.fehlerzahl(U0, Pb, u_, ZB) or verschlechtert(U, U0, Pb, ZB): U = U0
         for g in U:
             gs.append(dict(id=gid, block=b['id'], nutzung=b['nutzung'], art=g['art'], p=GT._vl(g['P']), **({'gang': True} if g.get('gang') else {}))); gid += 1
         li += GT.linien(U, Pb)

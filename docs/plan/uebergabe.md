@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 37, 17.11.2026, 13:42)
+# THE BLOCK – Übergabe (Fassung 38, 17.11.2026, 14:50)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F55), `docs/plan/entscheidungen.md`.
 
@@ -60,10 +60,18 @@
 
 **Gebaut 17.11., 12:31–13:42 (Auftrag 2026-11-17-1231, „einverstanden mit allem“):** Teichufer am Wehr glatt, Brücke nur über dem Graben mit Fahrbahn und Gehwegen in einer Höhe und einem Ton, Wendeplatten Hafen West rund (Straße endet am Kreis). Ganze Kette neu (gen → L1 → L2 → L3 → Spieldatei); L1 ohne geänderten Block, L2 gleich (Nummerntausch 3013/3014). Sturzkarte 0, Ladetest aller Sprungpunkte ok, P8/P9 wie vorher. Zweiter Prüfer: Runde 1 nicht baureif → behoben → baureif mit Befunden. **Bauzettel `bauzettel-wasser-laufen-schwimmen.md` zum Okay** (vorher Ideen-Durchgang Schwimmen, fünf Fragen).
 
+**13:51 – Richtungswechsel:** Schwimmen beantwortet („1. Untergehen 2. Ja 3. Nur Treppen und Leitern 4. Passt erstmal“; Treppen/Leitern fehlen noch auf der Karte). Projektinhaber: Karte reicht vorerst, **weiter zum Gamedesign**; seltsame Grundstücke später von Hand mit einem **Malwerkzeug** (Idee, kein Okay).
+
+**Gebaut 17.11., 14:03–14:50 (Auftrag 2026-11-17-1403, „okay, höfe in der skizze sind gut, achte auf einen zugang. prüfe, ist das realistisch?“; zu Vorschlag 2 „Je Block das Bessere“):** Bauzettel `bauzettel-teilung-1403.md`.
+- Durchgehende Grundstücke: Grenzen von der geraderen Front (Block 177, Fächer 33 → 15); schwierige Blöcke: je Block die L2-Fassung mit weniger Formfehlern (eingefroren oder heutiger Code). Beides nur, wo `verschlechtert()` nichts findet. 21 Blöcke geändert; 212 (Eck 1 393 m²) bleibt.
+- Höfe wie `art/karte3/skizze-hoefe-block224.png` (Haus vorn 12–16 m, dahinter je Grundstück ein Hof). Zugang: jedes Grundstück hat Front, jeder Hof ≥ 6 m; Hinterhöfe mit Lieferung B über Hausflur/Durchgang; Tordurchfahrten je Block als Vorschlag offen (SB7).
+- Neue Messung `tools/karte3/mess_faecher.py`. Zweiter Prüfer: Runde 1 nicht baureif (122, 191, 213, 18 schlechter) → behoben → baureif mit Befunden. Sturzkarte 0, L3 wie vorher, Ladetest aller Sprungpunkte.
+
 **Als Nächstes:**
-1. Ideen-Durchgang Schwimmen (fünf Fragen im Bauzettel), dann Okay und Bau.
-2. Kleinigkeiten zur Entscheidung: Kante an den Brückenenden bis 13 cm (Brücke eben, Straße fällt quer); Grünzwickel an den Wendeplatten zur Kaimauer (Pflaster?) – mit Bauzettel Kai/Ecken.
-3. Offen: Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
+1. **Gamedesign:** Ideen-Durchgang `erfahrungen.md` Abschnitt 23 (vorgeschlagen: 8 Geld und Aufstieg, 12 Aufträge, 7 Crews) – Reihenfolge vom Projektinhaber.
+2. Malwerkzeug für Grundstücke (Bauzettel auf Wunsch; Marke „von Hand“, die der Generator stehen lässt).
+3. Schwimmen bauen (nach dem Gamedesign; vorher Treppen/Leitern an Kaimauern setzen – wo, wie viele: Frage).
+4. Kleinigkeiten: Kante an den Brückenenden bis 13 cm; Grünzwickel an den Wendeplatten; Reihen bis 38 m; Hafen/Gewerbe „realistisch“.
 
 **Ältere offene Punkte** (vor dem Geometrie-Neubau; prüfen, ob sie mit L2/L3 erledigt sind): Wohnhof der 50er je Riegel oder je Block (Frage); N1 Altstadt am Hafen (eigener Bauzettel); Bauzettel Kai/Ecken und Läden (Fragen offen); Hof-Grundstück nördlich des Rathauses; danach **Lieferung B** (Häuser).
 

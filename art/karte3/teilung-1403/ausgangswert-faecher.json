@@ -1,0 +1,29 @@
+{
+ "faecher": 33,
+ "faecher_max_grad": 20.1,
+ "faecher_bloecke": [
+  9,
+  19,
+  70,
+  71,
+  72,
+  168,
+  169,
+  170,
+  171,
+  174,
+  175,
+  177,
+  183,
+  189,
+  190,
+  191,
+  227
+ ],
+ "ecken_zu_gross": 1,
+ "ecke_groesste_m2": 1393,
+ "ecken_bloecke": [
+  212
+ ],
+ "gegenprobe_schlaegt_an": true
+}

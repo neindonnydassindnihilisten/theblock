@@ -1601,3 +1601,9 @@ Wortlaut: „Das einzige was mir jetzt noch aufgefallen ist sind immernoch einig
 - Die seltsamen Grundstücke (Bilder 13:45 Altstadt, Fächer; 13:50 Dreiecksblöcke am Park) bleiben vorerst.
 - Vorschlag Malwerkzeug für Grundstücke: als Idee aufgenommen, kein Okay zum Bau.
 - Antworten zum Schwimmen: siehe `bauzettel-wasser-laufen-schwimmen.md`.
+
+## 17.11.2026, 14:03 – Gerade Grenzen, je Block das Bessere, Höfe mit Zugang (Auftrag 2026-11-17-1403)
+- Wortlaut: „okay, höfe in der skizze sind gut, achte auf einen zugang. prüfe, ist das realistisch?“; nach Messung zu Vorschlag 2: „Je Block das Bessere“.
+- Durchgehende Grundstücke: Seitengrenzen von der geraderen Front (Block 177).
+- Schwierige Blöcke: je Block die L2-Fassung mit weniger Formfehlern (eingefroren oder heutiger Code); 212 bleibt vorerst.
+- Höfe wie Skizze; Zugang je Hof Pflicht für Lieferung B; Tordurchfahrten: Vorschlag offen. Bauzettel `bauzettel-teilung-1403.md`.
