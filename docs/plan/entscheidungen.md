@@ -1707,3 +1707,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 17.11.2026, 22:35 – Dachterrassen statt schwieriger Eckdächer (Auftrag 2026-11-17-2235)
 - „Mach ein Flachdach, dieses soll eine Terasse für Wohnungen am nebenhaus werden, dann ist das problem erstmal gelöst“ – Eckstücke ohne sauberes Dach werden Dachterrassen.
 - Eigene Wahl: ein Geschoss unter dem Nachbarn (sonst auf dessen Traufhöhe); Dachtiefen ± 1 m, Dachstück bis 28 m. Probe 7: alle 50 Eckhäuser ohne Befund.
+
+## 17.11.2026, 22:48 – Läden und Betriebe (Auftrag 2026-11-17-2248)
+- „1. Ja 2. Alle wo es sinn macht 3. Realistisch gesehen bzw auch GTA style. Mindestens 90 wäre cool 4. Ein paar am Anfang nur“ – Zuordnung der Viertel bestätigt; eigene Bauformen wo sinnvoll; mindestens 90; wenige leere Läden.
+- Probe gebaut: 342 Läden und Betriebe (15 leer), nur Lage. Eigene Wahl zur Bestätigung: 3 je 1 000 Bewohner, 5 % leer, zwei Tankstellen, Mischung der Arten, neue Bauformen (`bauzettel-laeden-karte3.md`). Goldene Kruste bleibt die einzige Bäckerei (13 Filialen).
+- Neuer Schritt „laeden“ in `tools/start.py` (Leseliste).

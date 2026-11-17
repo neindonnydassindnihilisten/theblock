@@ -124,3 +124,26 @@ Sie bekommen ein ganzes Grundstück und später ein eigenes Gebäude statt eines
 2. **Eigene Bauformen:** Welche aus der Tabelle willst du? Fehlt eine (zum Beispiel Bahnhofskiosk, Videothek, Imbiss im Bauwagen)?
 3. **Dichte:** bei rund 90 Läden bleiben, oder deutlich mehr (zum Beispiel ein Laden an jeder zweiten Ecke der Hauptstraßen)?
 4. **Leere Läden:** ja oder nein? Wenn ja, ungefähr wie viele?
+
+## Antworten 17.11., 22:48 und Probe 1 (Auftrag 2026-11-17-2248, 22:48–23:38)
+**Antworten:** „1. Ja“ (Zuordnung Schritt 1), „2. Alle wo es sinn macht“ (eigene Bauformen), „3. Realistisch gesehen bzw auch GTA style. Mindestens 90 wäre cool“, „4. Ein paar am Anfang nur“.
+**Gebaut (nur Lage, Daten und Planbild):** `tools/karte3/laeden.py` → `art/karte3/probe-laeden/laeden.json`, Prüfung `tools/karte3/pruef_laeden.py` (L1–L21, vor dem Generator geschrieben, mit Gegenprobe), Planbild `tools/karte3/plan_laeden.py` → `art/karte3/probe-laeden/plan.png`.
+**Ergebnis:** 342 Läden und Betriebe, davon 15 leer; je Viertel: Nordvorstadt 101, Altstadt 83, Ostvorstadt 46, Hafenvorstadt mit der Meile 38, Bahnhofsviertel 20, Gewerbe am Güterbahnhof 12, Platte Ost 11, Hafen West 9, Stadthafen 8, Platte West 8, Brache 4, Wallanlagen 1, Volkspark 1.
+- **Eigene Bauten:** Baumarkt Halbe Sachen, Autohändler Fast wie neu, Getränkemarkt (Gewerbe); zwei Tankstellen Deutsche Wüste; Fischhalle (Hafen West); Kaufhalle Saufland (Platte West, am Rand zur Endstelle); Discounter Fetto und Penner als Flachbau (Platte Ost); SHNIDL als Flachbau am Festplatz (Brache); Club Speckschüttler im Hinterhaus an der Meile; Gaststätte im Schalenbau am Stadtteich; Fitness Alles Natur Bruder und Schrottplatz auf der Brache; Jugendtreff Pisser als Baracke (Platte Ost); 11 freistehende Buden (Currywurst, Kiosk).
+- **Ketten:** E'DICKER (Altstadt), Alda (Ostvorstadt), FIK, Deutsch & Blank, Schweinspart, Zeh & Haar und Arschlecker (Ladenzeile Platte Ost), 13 Filialen Goldene Kruste (einzige Bäckerei, mindestens 300 m auseinander, fast jeder Wohnblock höchstens 350 m von einer).
+- **Läden in normalen Häusern:** 302, alle an Ecke, Haupt-/Sammelstraße oder um Markt und Meile; höchstens 12 je Straße; gleiche Art mindestens 50 m auseinander (Kneipen an der Meile ausgenommen); Werkstätten im Wohnviertel nur im Hof.
+- **Namen:** beschlossene Ketten und Namen aus der Ladenliste; die meisten Läden (272) haben **noch keinen Namen** – Namen werden gefragt.
+
+## Zweiter Prüfer (Läden-Probe)
+Runde 1 (Bericht 23:04): nicht baureif – fremde Bäckereien neben der Kette (Monopol O7), Supermarkt auf 109 m², gleiche Arten Wand an Wand (7 Kleiderläden), Werkstätten im Eckladen, Buden auf schmalen Wegen, Kaufhalle in der Riegelzone, Schalenbau fern vom Wasser, Autohändler ohne „Fast wie neu“, Supermärkte entgegen der Zuordnung, Jugendtreff in der falschen Platte, Ziel aus dem Ergebnis; dazu eigene Wahl ohne Quelle (3 je 1 000, Faktoren, 5 % leer, zwei Tankstellen, Mischung der Arten, neue Bauformen). Runde 2 (Nachprüfung 23:22): nicht baureif – die Punkte behoben bis auf: SHNIDL über einem Weg ohne Zufahrt, Kaufhalle ohne Zufahrt, Discounter im Erdgeschoss zu klein, Buden auf 2,5–3 m Gehweg; Doppelungen in Platte West knapp über 50 m. Danach behoben (nicht erneut vom Prüfer gesehen): SHNIDL am Festplatz neben einer Straße, Kaufhalle am Rand zur Endstelle (die Riegel weichen beim Hausbau aus), Fetto und Penner als Flachbau an der Straße, Buden nur an Gehwegen ab 4 m bzw. in der Fußgängerzone ab 6 m. Prüfung L1–L21: 0, Gegenproben schlagen alle an.
+
+### Quellen
+- `ladenliste-v1.md` Abschnitt 0 (entschieden 13.11., 20:21, 20:29) und 2 (vorläufig, 20:45); `kartenregeln.md` A4, A26, O4, O7 (über `stadtbau-regeln.md` SB10); Entscheidungen 17.11., 18:45 (Bäckerei je Wohngebiet, Hafenkneipen Stadthafen + Hafen West).
+- Dichte: Leipzig 1972 3 383 Verkaufsstellen, im Mittel 46,2 m² (Erdkunde, Uni Bonn); 1989 0,3 m² Verkaufsfläche je Einwohner in der DDR gegen 1,5 m² im Westen, bis 1995 fast angeglichen (START-Forschungsbericht 5, Thüringen).
+- Bewohner je Viertel: Schätzung in `verbindungen-karte3-haeuser.md` (dort als zu hoch markiert).
+
+### Annahmen (eigene Wahl, zur Bestätigung)
+- Rund 3 Läden und Betriebe je 1 000 geschätzte Bewohner (Quelle: rund 6 Verkaufsstellen je 1 000 in Leipzig 1972, Einwohnerzahl von mir nicht geprüft; nach 1990 weniger, größere Läden – ohne Quelle); Altstadt und Meile ×2, Bahnhofsviertel ×0,6 (gleicht die zu hohe Bewohnerschätzung aus).
+- 5 % leer; zwei Tankstellen; Betriebe in Gewerbe und Hafen rund ein Drittel der Grundstücke; Mindestgrößen (Supermarkt 400 m², Baumarkt 3 000 m² …); 50 m Abstand gleicher Arten; 12 je Straße; Mischung der Arten je Viertel (Sexshop, Tattoo, Pfandhaus, Sonnenstudio, Fahrschule, Reisebüro … ohne Quelle).
+- Neue Bauformen (Design, zu bestätigen): Getränkemarkt als Flachbau mit Rampe, Jugendtreff als Baracke, Fitness als Wellblechhalle, Schrottplatz mit Zaun und Presse, Discounter als Flachbau mit Parkplatz.
+- **Grenze:** Das Bahnhofsviertel hat noch ein Grundstück je Block; seine Läden stehen als Punkte an den Blockecken, bis es geteilt ist. Die Kaufhalle und die Discounter stehen am Rand der Platte-Blöcke; die Riegel müssen ihnen beim Hausbau ausweichen.

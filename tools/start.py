@@ -23,6 +23,7 @@ PFLICHTFRAGEN = [   # verdichtet aus F1–F37; jede Antwort mit Beleg (Zahl, Dat
 LESEN = {   # Schritt → Docs, die vor dem Bau ganz gelesen und belegt werden (kurz, damit sie wirklich gelesen werden)
     'grundstuecke': ['docs/plan/stadtbau-regeln.md', 'docs/plan/viertel-karte3.md', 'docs/plan/bauzettel-hand-editor.md', 'docs/plan/pruefungen.md', 'docs/plan/pruefer-vorlage.md'],   # seit 17.11.2026 (Fresh Start Karte 3, Okay „Ja, beides“): keine Karte-2-Docs mehr
     'haeuser': ['docs/plan/stadtbau-regeln.md', 'docs/plan/viertel-karte3.md', 'docs/plan/architektur.md', 'docs/plan/bauzettel-haeuser-b.md', 'docs/plan/pruefer-vorlage.md'],
+    'laeden': ['docs/plan/stadtbau-regeln.md', 'docs/plan/viertel-karte3.md', 'docs/plan/bauzettel-laeden-karte3.md', 'docs/plan/ladenliste-v1.md', 'docs/plan/pruefer-vorlage.md'],
     'netz': ['docs/plan/stadtbau-regeln.md', 'docs/plan/strassenbau.md', 'docs/plan/bauzettel-karte3-schritt3.md', 'docs/plan/viertel-karte3.md', 'docs/plan/vorbilder.md'],
 }
 

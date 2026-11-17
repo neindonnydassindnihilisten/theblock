@@ -1,0 +1,240 @@
+# Vorbild: SB10 – Prüfung der Läden und Betriebe (bauzettel-laeden-karte3.md, Abschnitt „Messen“), geschrieben vor dem Generator (Auftrag 2026-11-17-2248).
+"""Prüft eine Läden-Datei (laeden.py) gegen den Stand.
+
+Aufruf: python3 tools/karte3/pruef_laeden.py <laeden.json> [--gegenprobe]
+  L1  jeder Laden im Haus oder mit eigenem Bau liegt auf einem Grundstück mit Front zur Straße (mindestens 3 m); freistehende Buden liegen im Straßenraum
+      oder auf einem Platz, höchstens 4 m vom Grundstücksrand (Gehweg)
+  L2  Zahl je Viertel genau wie das Ziel in der Datei (ziel); insgesamt mindestens 90 (Antwort 22:48 „Mindestens 90“)
+  L3  Läden in normalen Häusern: mindestens 90 % an Ecke, Haupt-, Sammel- oder Schnellstraße oder 150 m um Markt oder Meile (A4, A26, SB10)
+  L4  Filialen der Bäckereikette mindestens 300 m auseinander (O7) und jede Wohn-Baufläche höchstens rund 350 m von einer Bäckerei (O4, Entscheidung 18:45):
+      geprüft an den Mittelpunkten der Wohnblöcke (30–35), höchstens 5 % weiter als 350 m
+  L5  eigener Bau: Grundstück bzw. Fläche groß genug für die Bauform (MIN_M2), Grundriss liegt im Grundstück bzw. Block
+  L6  keine Kette zweimal im selben Block
+  L7  leere Läden: 2–8 % der Läden in normalen Häusern (Antwort 22:48 „Ein paar am Anfang nur“), nie Ketten oder eigene Bauten
+  L8  höchstens 12 Läden an derselben Straße (Bauzettel: Obergrenze je Straße), Meile und Markt sowie Betriebe in Gewerbe, Hafen, Speicher ausgenommen
+  L9  kein Laden auf einem Hof-Grundstück (außer Club im Hinterhaus und Werkstatt, Lager, Schlosserei im Hof) und keiner auf einer Sonderfläche (39)
+  L10 jedes Grundstück trägt höchstens einen Laden (Bahnhofsviertel: höchstens zwei je Block, bis es geteilt ist)
+  L12 Läden ohne eigenes Grundstück (Buden, Ladenzeile, Ecken im Bahnhofsviertel) mindestens 8 m auseinander und nicht im Grundriss eines anderen Baus
+  Runde 2 (zweiter Prüfer 23:04): L13 einzige Bäckerei ist die Kette (O7, Monopol); L14 gleiche Art (ohne Ketten, ohne leer, Kneipen an der Meile ausgenommen)
+      mindestens 50 m auseinander (eigene Wahl); L15 Mindestgröße des Grundstücks für Laden im Haus (MIN_HAUS); L16 entschiedene Namen und Viertel (SOLL, Ladenliste
+      Abschnitt 0 und Zuordnung Bauzettel Schritt 1); L17 Werkstatt, Lager, Schlosserei im Wohnviertel nur auf einem Hof-Grundstück; L18 Bude nicht an Fußweg, Weg oder Gasse
+      (nächste Straße, unter 6 m breit) und nur an Gehwegen ab 4 m oder in der Fußgängerzone (Runde 3); L19 (Runde 3, ersetzt „20 m vom Blockrand“): Märkte, Hallen, Tankstellen höchstens 25 m von einer befahrbaren Straße und nicht auf Fahrbahn oder Weg – die Häuser der Platte weichen ihnen aus; L20 Schalenbau höchstens 40 m
+      vom Wasser (Bauzettel: „am Wasser“); L21 jeder eigene Bau hat einen Grundriss p
+  L11 Namen: Ketten tragen ihren beschlossenen Namen; Einzelläden ohne beschlossenen Namen tragen name = None (Namen werden gefragt, CLAUDE.md 10)
+Rückgabewert 1 bei Befund."""
+import json, sys, copy, math, collections
+import shapely
+from shapely.geometry import Polygon, MultiPolygon, Point, LineString
+
+ZUFAHRT = {'supermarkt', 'kaufhalle', 'discounter', 'baumarkt', 'getraenkemarkt', 'autohaendler', 'tankstelle', 'fischhalle'}
+MIN_HAUS = {'discounter': 400, 'supermarkt': 400, 'amt': 200, 'bank': 150, 'hotel': 300, 'post': 150}
+SOLL = {'Alda': 'Ostvorstadt', "E'DICKER": 'Altstadt', 'SHNIDL': 'Brache', 'Halbe Sachen': 'Gewerbe am Güterbahnhof', 'Fast wie neu': 'Gewerbe am Güterbahnhof',
+        'Deutsch & Blank': 'Bahnhofsviertel', 'Pisser': 'Platte Ost', 'Saufland': 'Platte West', 'Speckschüttler': 'Hafenvorstadt mit der Meile', 'Glückssträhne': 'Hafenvorstadt mit der Meile',
+        'Glückspilz': 'Hafenvorstadt mit der Meile', 'Unsicher': 'Altstadt', 'Fetto': 'Platte Ost', 'Penner': 'Platte Ost', 'Zeh & Haar': 'Platte Ost', 'Arschlecker': 'Platte Ost',
+        'Zum Blauen Peter': 'Stadthafen', 'Klabautermann': 'Hafen West', 'Alles Natur Bruder': 'Brache'}
+MIN_M2 = {'baumarkt': 3000, 'autohaendler': 1200, 'getraenkemarkt': 900, 'tankstelle': 600, 'fischhalle': 600, 'kaufhalle': 1000, 'gaststaette_schale': 300, 'club': 150}
+KETTEN = {'Fast wie neu', 'Saufland', 'Fetto', 'Penner', 'SHNIDL', "E'DICKER", 'Alda', 'Zeh & Haar', 'Arschlecker', 'FIK', 'Goldene Kruste', 'Halbe Sachen', 'Deutsch & Blank', 'Schweinspart', 'Deutsche Wüste'}
+FREI_STRASSE = ('Meile', 'Markt')
+
+def flach(G_): return [y for x in shapely.get_parts(G_) for y in (flach(x) if x.geom_type in ('MultiPolygon', 'GeometryCollection', 'MultiLineString') else [x])]
+
+def mp(p):
+    G_ = shapely.make_valid(MultiPolygon([Polygon(r[0], r[1:]) for r in p])); q = [x for x in flach(G_) if x.geom_type == 'Polygon']
+    return MultiPolygon(q) if len(q) > 1 else q[0]
+
+class Strassen:
+    """Straße je Grundstück aus der Geometrie: die Mittellinie (karte.json, strassen) am nächsten zur Mitte der längsten Front. karte.json/grundstuecke ist eine
+    ältere Teilung mit anderen Nummern und darf nicht benutzt werden (gemessen 17.11., 22:5x: 3 287 von 3 288 Nummern zeigen woanders hin)."""
+    def __init__(self, K, SRb):
+        self.S = [s for s in K['strassen'] if len(s['p']) > 1]; self.LS = [LineString([(q[0], q[1]) for q in s['p']]) for s in self.S]; self.T = shapely.STRtree(self.LS); self.SRb = SRb; self.c = {}
+    def bude_ok(self, p):
+        """Bude nur an Gehwegen ab 4 m oder in einer Fußgängerzone ab 6 m; nie an Weg oder Gasse (der Weg bleibt frei)."""
+        s_ = self.S[self.T.nearest(p)]
+        if s_['kl'] in ('weg', 'gasse'): return False
+        if s_['kl'] == 'fuss': return s_.get('sw', 0) >= 6
+        return s_.get('sw', 0) >= 4
+    def zufahrt(self, Q):
+        """Abstand eines Grundrisses zur Fahrbahn der nächsten befahrbaren Straße; und ob er auf einer Fahrbahn oder einem Weg liegt."""
+        dz = min(Q.distance(self.LS[j]) - self.S[j].get('w', 0) / 2 for j in range(len(self.S)) if self.S[j]['kl'] in ('wohn', 'sammel', 'haupt', 'schnell'))
+        drauf = any(Q.intersects(self.LS[j].buffer(max(self.S[j].get('w', 0), 2) / 2)) for j in self.T.query(Q.buffer(10)))
+        return dz, drauf
+    def frontmitte(self, P):
+        fr = P.boundary.intersection(self.SRb); ls = [l for l in flach(fr) if l.geom_type == 'LineString']
+        return max(ls, key=lambda l: l.length).interpolate(0.5, normalized=True) if ls else None
+    def von(self, gid, P):
+        if gid not in self.c:
+            q = self.frontmitte(P)
+            if q is None: self.c[gid] = ('', '?')
+            else: i = self.T.nearest(q); self.c[gid] = (self.S[i]['n'], self.S[i]['kl'])
+        return self.c[gid]
+
+def pruefe(LD, D, K, L):
+    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21')}
+    SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
+    RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])
+    G = {g['id']: g for g in D['grundstuecke']}; GP = {}
+    gp = lambda i: GP.setdefault(i, mp(G[i]['p']))
+    BL = {b['id']: b for b in D['bloecke']}
+    ST = Strassen(K, SRb)
+    orte = {o['n']: Point(o['p']) for o in L['orte']}
+    zentren = [orte['Markt mit Rathaus'], orte['Meile (Kneipen)']]
+    plaetze = shapely.union_all([Polygon(p['p']) for p in K.get('plaetze', [])])
+    LL = LD['laeden']; zaehl = collections.Counter(l['viertel'] for l in LL)
+    for v, z in LD['ziel'].items():
+        if zaehl.get(v, 0) != z: E['L2'].append((v, zaehl.get(v, 0), z))
+    if len(LL) < 90: E['L2'].append(('gesamt', len(LL), 90))
+    im_haus = [l for l in LL if l['lage'] == 'haus']; gut = 0; je_str = collections.Counter(); je_grund = collections.Counter(); je_block = collections.Counter()
+    for l in LL:
+        pt = Point(l['x'], l['y'])
+        if l['lage'] in ('haus', 'eigener_bau'):
+            g = G.get(l.get('grund'))
+            if g is None: E['L1'].append((l['id'], 'ohne Grundstück')); continue
+            P = gp(g['id'])
+            if P.boundary.intersection(SRb).length < 3: E['L1'].append((l['id'], 'Grundstück ohne Front'))
+            if P.distance(pt) > 0.5: E['L1'].append((l['id'], 'Punkt nicht auf dem Grundstück'))
+            if (g['art'] == 'hof' and l['art'] not in ('club', 'werkstatt', 'lager', 'schlosserei')) or g['nutzung'] == 39: E['L9'].append((l['id'], g['art'], g['nutzung']))
+            if l['lage'] == 'haus':
+                if g['nutzung'] == 34: je_block[g['block']] += 1
+                else: je_grund[g['id']] += 1
+            else: je_grund[g['id']] += 1
+            if l['lage'] == 'eigener_bau':
+                Q = Polygon(l['p']) if l.get('p') else P
+                if Q.area < MIN_M2.get(l['art'], 0): E['L5'].append((l['id'], l['art'], round(Q.area)))
+                if Q.difference(P.buffer(0.1)).area > 1: E['L5'].append((l['id'], 'Grundriss ragt aus dem Grundstück'))
+        elif l['lage'] == 'frei':
+            ok = SR.buffer(0.05).contains(pt) or (plaetze is not None and plaetze.buffer(0.05).contains(pt))
+            if not ok or RAND.distance(pt) > 4.0: E['L1'].append((l['id'], 'Bude nicht am Gehweg'))
+        elif l['lage'] in ('flaeche', 'ladenzeile'):
+            B = mp(BL[l['block']]['p']) if l.get('block') in BL else None
+            Q = Polygon(l['p']) if l.get('p') else None
+            if B is None: E['L1'].append((l['id'], 'ohne Block')); continue
+            if Q is not None:
+                if Q.difference(B.buffer(0.1)).area > 1: E['L5'].append((l['id'], 'Grundriss ragt aus dem Block'))
+                if Q.area < MIN_M2.get(l['art'], 0): E['L5'].append((l['id'], l['art'], round(Q.area)))
+                if Q.distance(SR) > 25: E['L1'].append((l['id'], 'Bau %.0f m von der Straße' % Q.distance(SR)))
+            elif B.distance(pt) > 0.5: E['L1'].append((l['id'], 'Punkt nicht im Block'))
+        elif l['lage'] == 'flaeche_frei':                                                   # eigener Bau auf einer freien Fläche (Park, Brache): im Viertel, nicht auf einem Grundstück
+            V = next((Polygon(v['p']) for v in L['viertel'] if v['n'] == l['viertel'] and v.get('p') and len(v['p']) > 2), None)
+            if V is None or not V.buffer(1).contains(pt): E['L1'].append((l['id'], 'Fläche nicht im Viertel'))
+            if any(gp(i).contains(pt) for i in G if G[i]['nutzung'] != 39 and gp(i).distance(pt) < 1): E['L1'].append((l['id'], 'Fläche auf einem Grundstück'))
+            if l.get('p') and l['viertel'] == 'Volkspark' and not shapely.union_all([shapely.make_valid(Polygon(r[0], r[1:])) for r in D['gruen']]).contains(Polygon(l['p'])): E['L1'].append((l['id'], 'Bau im Park nicht ganz im Grün'))
+        else: E['L1'].append((l['id'], 'unbekannte Lage ' + str(l['lage'])))
+        if l.get('strasse') and not any(z in l['strasse'] for z in FREI_STRASSE) and l['lage'] == 'haus' and G.get(l.get('grund'), {}).get('nutzung') not in (36, 37, 38): je_str[l['strasse']] += 1
+        if l.get('marke') and l.get('name') not in KETTEN: E['L11'].append((l['id'], l.get('name'), 'Kette ohne beschlossenen Namen'))
+        if not l.get('marke') and l.get('name') and not l.get('name_quelle'): E['L11'].append((l['id'], l.get('name'), 'Name ohne Quelle'))
+    for l in im_haus:
+        g = G.get(l.get('grund'))
+        if g is None: continue
+        s, k_ = ST.von(g['id'], gp(g['id']))
+        if g['art'] == 'eck' or k_ in ('haupt', 'sammel', 'schnell') or min(z.distance(Point(l['x'], l['y'])) for z in zentren) <= 150 or g['nutzung'] == 34: gut += 1
+    if im_haus and gut < 0.9 * len(im_haus): E['L3'].append((gut, len(im_haus)))
+    bk = [l for l in LL if l.get('name') == 'Goldene Kruste']
+    for i, a in enumerate(bk):
+        for b in bk[i + 1:]:
+            d = math.dist((a['x'], a['y']), (b['x'], b['y']))
+            if d < 300: E['L4'].append((a['id'], b['id'], round(d)))
+    baeck = [Point(l['x'], l['y']) for l in LL if l['art'] == 'baeckerei' and not l.get('leer')]
+    wohn = [mp(b['p']).centroid for b in D['bloecke'] if b['nutzung'] in (30, 31, 32, 33, 34, 35)]
+    if baeck:
+        weit = [w for w in wohn if min(w.distance(p) for p in baeck) > 350]
+        if len(weit) > 0.05 * len(wohn): E['L4'].append(('Wohnblöcke weiter als 350 m von einer Bäckerei', len(weit), len(wohn)))
+    else: E['L4'].append(('keine Bäckerei',))
+    kb = collections.Counter((l['name'], l.get('block')) for l in LL if l.get('marke'))
+    E['L6'] = [k for k, n in kb.items() if n > 1]
+    leer = [l for l in im_haus if l.get('leer')]
+    if im_haus and not 0.02 <= len(leer) / len(im_haus) <= 0.08: E['L7'].append((len(leer), len(im_haus)))
+    E['L7'] += [(l['id'], 'leer, aber Kette oder eigener Bau') for l in LL if l.get('leer') and (l.get('marke') or l['lage'] != 'haus')]
+    E['L8'] = [(s, n) for s, n in je_str.items() if n > 12]
+    E['L10'] = [('Grundstück', g, n) for g, n in je_grund.items() if n > 1] + [('Block', b, n) for b, n in je_block.items() if n > 2]
+    pk = [l for l in LL if l['lage'] in ('frei', 'ladenzeile') or (l['lage'] == 'haus' and G.get(l.get('grund'), {}).get('nutzung') == 34)]
+    for i, a in enumerate(pk):
+        for b in pk[i + 1:]:
+            if math.dist((a['x'], a['y']), (b['x'], b['y'])) < 8: E['L12'].append((a['id'], b['id'], round(math.dist((a['x'], a['y']), (b['x'], b['y'])), 1)))
+    bauten = [(l['id'], Polygon(l['p'])) for l in LL if l.get('p') and l['lage'] in ('flaeche', 'flaeche_frei')]
+    for l in LL:
+        for i_, Q in bauten:
+            if i_ != l['id'] and Q.buffer(2).contains(Point(l['x'], l['y'])): E['L12'].append((l['id'], 'im Bau ' + i_))
+    E['L13'] = [(l['id'], l.get('name')) for l in LL if l['art'] == 'baeckerei' and l.get('name') != 'Goldene Kruste']
+    gleich = [l for l in LL if not l.get('marke') and not l.get('leer') and not (l['art'] == 'kneipe' and l['viertel'] == 'Hafenvorstadt mit der Meile')]
+    for i, a in enumerate(gleich):
+        for b in gleich[i + 1:]:
+            if a['art'] == b['art'] and math.dist((a['x'], a['y']), (b['x'], b['y'])) < 50: E['L14'].append((a['id'], b['id'], a['art'], round(math.dist((a['x'], a['y']), (b['x'], b['y'])))))
+    for l in LL:
+        if l['lage'] == 'haus' and l['art'] in MIN_HAUS and G.get(l.get('grund')) and gp(l['grund']).area < MIN_HAUS[l['art']] and G[l['grund']]['nutzung'] != 34: E['L15'].append((l['id'], l['art'], round(gp(l['grund']).area)))
+        if l['lage'] == 'haus' and l['art'] in ('werkstatt', 'lager', 'schlosserei') and G.get(l.get('grund'), {}).get('nutzung') in (30, 31, 32, 34) and G[l['grund']]['art'] != 'hof': E['L17'].append((l['id'], l['art']))
+        if l['lage'] == 'frei' and not ST.bude_ok(Point(l['x'], l['y'])): E['L18'].append((l['id'], ST.S[ST.T.nearest(Point(l['x'], l['y']))]['n']))
+        if l['art'] in ZUFAHRT and l.get('p'):                                              # L19 (Runde 3): Zufahrt höchstens 25 m von einer befahrbaren Straße, nicht auf Fahrbahn oder Weg
+            dz, drauf = ST.zufahrt(Polygon(l['p']))
+            if dz > 25: E['L19'].append((l['id'], l['art'], 'Zufahrt %.0f m' % dz))
+            if l['lage'] != 'eigener_bau' and drauf: E['L19'].append((l['id'], l['art'], 'auf Fahrbahn oder Weg'))
+        if l['art'] == 'gaststaette_schale':
+            W = shapely.union_all([Polygon(w['p']) for w in L['wasser'] if w.get('p') and len(w['p']) > 2])
+            if Point(l['x'], l['y']).distance(W) > 40: E['L20'].append((l['id'], round(Point(l['x'], l['y']).distance(W))))
+        if l['lage'] in ('eigener_bau', 'flaeche', 'flaeche_frei') and not l.get('p'): E['L21'].append((l['id'], l['art']))
+    for n, v in SOLL.items():
+        da = [l for l in LL if l.get('name') == n]
+        if not da or any(l['viertel'] != v for l in da): E['L16'].append((n, v, [l['viertel'] for l in da]))
+    E['summe'] = dict(gesamt=len(LL), je_lage=dict(collections.Counter(l['lage'] for l in LL)), leer=len(leer), im_haus=len(im_haus), gut_gelegen=gut,
+                      ketten=len([l for l in LL if l.get('marke')]), ohne_namen=len([l for l in LL if not l.get('name')]))
+    return E
+
+def gegenprobe(LD, D, K, L):
+    GG = {g['id']: g for g in D['grundstuecke']}
+    G_klein = lambda l: l.get('grund') in GG and mp(GG[l['grund']]['p']).area < 400
+    basis = pruefe(LD, D, K, L); erg = {}
+    def lauf(name, f):
+        h = copy.deepcopy(LD); f(h); erg[name] = len(pruefe(h, D, K, L)[name]) > len(basis[name])
+    i_h = next(i for i, l in enumerate(LD['laeden']) if l['lage'] == 'haus')
+    lauf('L1', lambda h: h['laeden'][i_h].update(x=h['laeden'][i_h]['x'] + 200))
+    lauf('L2', lambda h: h['laeden'].pop(i_h))
+    def weg_von_ecke(h):
+        for l in h['laeden']:
+            if l['lage'] == 'haus': l['x'] += 0; l['grund'] = next(g['id'] for g in D['grundstuecke'] if g['art'] == 'reihe' and g['nutzung'] == 31); g = next(g for g in D['grundstuecke'] if g['id'] == l['grund']); c = mp(g['p']).representative_point(); l['x'], l['y'] = c.x, c.y
+    lauf('L3', weg_von_ecke)
+    bk = [i for i, l in enumerate(LD['laeden']) if l.get('name') == 'Goldene Kruste']
+    if len(bk) > 1: lauf('L4', lambda h: h['laeden'][bk[1]].update(x=h['laeden'][bk[0]]['x'] + 10, y=h['laeden'][bk[0]]['y']))
+    eb = [i for i, l in enumerate(LD['laeden']) if l['lage'] == 'eigener_bau' and l.get('p')]
+    if eb: lauf('L5', lambda h: h['laeden'][eb[0]].update(p=[[x + 500, y] for x, y in h['laeden'][eb[0]]['p']]))
+    kt = [i for i, l in enumerate(LD['laeden']) if l.get('marke') and l['lage'] == 'haus']
+    if kt: lauf('L6', lambda h: h['laeden'].append(dict(h['laeden'][kt[0]], id='x')))
+    lauf('L7', lambda h: [l.update(leer=True) for l in h['laeden'] if l['lage'] == 'haus'])
+    def strasse(h):
+        for l in h['laeden']:
+            if l['lage'] == 'haus': l['strasse'] = 'Prüfstraße'
+    lauf('L8', strasse)
+    hof = next((g for g in D['grundstuecke'] if g['art'] == 'hof'), None)
+    if hof: lauf('L9', lambda h: h['laeden'][i_h].update(grund=hof['id'], x=mp(hof['p']).representative_point().x, y=mp(hof['p']).representative_point().y))
+    lauf('L10', lambda h: h['laeden'].append(dict(h['laeden'][i_h], id='y', marke=False, name=None)))
+    lauf('L11', lambda h: h['laeden'][i_h].update(name='Erfundener Name', marke=False, name_quelle=None))
+    gk = [i for i, l in enumerate(LD['laeden']) if l.get('name') == 'Goldene Kruste' and l['lage'] == 'haus']
+    if gk: lauf('L13', lambda h: h['laeden'][gk[0]].update(name=None, marke=False))
+    ei = [i for i, l in enumerate(LD['laeden']) if l['lage'] == 'haus' and not l.get('marke') and not l.get('leer') and l['art'] != 'kneipe']
+    if len(ei) > 1: lauf('L14', lambda h: h['laeden'][ei[1]].update(art=h['laeden'][ei[0]]['art'], x=h['laeden'][ei[0]]['x'] + 5, y=h['laeden'][ei[0]]['y']))
+    lauf('L15', lambda h: h['laeden'][ei[0]].update(art='supermarkt') if G_klein(h['laeden'][ei[0]]) else h['laeden'].append(dict(h['laeden'][ei[0]], id='z', art='supermarkt', grund=min((g for g in D['grundstuecke'] if g['art'] == 'reihe' and g['nutzung'] == 30), key=lambda g: mp(g['p']).area)['id'])))
+    lauf('L16', lambda h: [l.update(viertel='Altstadt') for l in h['laeden'] if l.get('name') == 'Alda'])
+    ew = [i for i in ei if GG.get(LD['laeden'][i].get('grund'), {}).get('nutzung') in (30, 31, 32) and GG[LD['laeden'][i]['grund']]['art'] != 'hof']
+    if ew: lauf('L17', lambda h: h['laeden'][ew[0]].update(art='werkstatt'))
+    fr0 = [i for i, l in enumerate(LD['laeden']) if l['lage'] == 'frei']
+    wege = [s_ for s_ in K['strassen'] if s_['kl'] in ('weg', 'fuss') and len(s_['p']) > 1]
+    if fr0 and wege: lauf('L18', lambda h: h['laeden'][fr0[0]].update(x=wege[0]['p'][0][0], y=wege[0]['p'][0][1]))
+    kh = [i for i, l in enumerate(LD['laeden']) if l['art'] == 'kaufhalle']
+    if kh: lauf('L19', lambda h: h['laeden'][kh[0]].update(p=[[x + 3000, y] for x, y in h['laeden'][kh[0]]['p']]))
+    sb = [i for i, l in enumerate(LD['laeden']) if l['art'] == 'gaststaette_schale']
+    if sb: lauf('L20', lambda h: h['laeden'][sb[0]].update(x=1175, y=320))
+    ebp = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('flaeche', 'flaeche_frei') and l.get('p')]
+    if ebp: lauf('L21', lambda h: h['laeden'][ebp[0]].pop('p'))
+    fr = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('frei', 'ladenzeile')]
+    if len(fr) > 1: lauf('L12', lambda h: h['laeden'][fr[1]].update(x=h['laeden'][fr[0]]['x'] + 1, y=h['laeden'][fr[0]]['y']))
+    return erg
+
+if __name__ == '__main__':
+    import os
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
+    a = sys.argv[1:]; LD = json.load(open(a[0]))
+    D = json.load(open('art/karte3/geo/stand-l2.json')); K = json.load(open('art/karte3/karte.json')); L = json.load(open('art/karte3/lage.json'))
+    if '--gegenprobe' in a:
+        g = gegenprobe(LD, D, K, L); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
+    E = pruefe(LD, D, K, L); fehl = 0
+    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21'):
+        print('%-4s %3d %s' % (k, len(E[k]), E[k][:5] if E[k] else '')); fehl += len(E[k])
+    print('Summe', E['summe']); sys.exit(1 if fehl else 0)
