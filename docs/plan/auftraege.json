@@ -18814,6 +18814,30 @@
     ]
    },
    "ergebnis": "Probe 2 gebaut und gezeigt; zweiter Prüfer: baureif mit Befunden. Stadt, stand-l2.json und Hauptspieldatei unverändert."
+  },
+  {
+   "id": "2026-11-17-2006",
+   "zeit": "2026-11-17 20:07",
+   "lieferung": "Antworten zur Häuser-Probe 2 und zur isometrischen Sicht festhalten; Frage 5 beantworten",
+   "wortlaut": "1. Ja | 2. Einverstanden | 3. Ja | 4. Siehe Bildanhang | 5. Sieht ok aus, werden die Häuser später als einzelne Häuser erkennbar sein? Grade wirkt es eher wie häuserwände",
+   "fuer": "Festhalten, Frage beantworten, nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten festgehalten, Frage 5 beantwortet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Antworten zur Häuser-Probe 2' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

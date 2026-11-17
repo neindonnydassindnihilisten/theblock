@@ -1657,3 +1657,10 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 17.11.2026, 19:41 – Probe 2 der Häuser (Auftrag 2026-11-17-1941)
 - „1. Okay“ – kein Resthof unter 5 m: Grundstück sonst ganz bebaut. „2. weiter“ – Probe 2 gebaut; zweiter Prüfer: baureif mit Befunden (Bauzettel Häuser).
 - **Wunsch 19:54:** „ich würde btw sehr gerne noch eine isometrische kameraansicht ins spiel einfügen. da gibts auch ein cooles artwork in unseren stil referenzen“ – vierte Sicht (isometrisch) neben oben, Schulter, Brust; nicht gebaut, eigener Bauzettel (Änderung am Motor). In `ideen.md` vermerkt.
+
+## 17.11.2026, 20:06 – Antworten zur Häuser-Probe 2 (Auftrag 2026-11-17-2006)
+- „1. Ja“ – **Platte als eigene Runde:** je Hof ein fast geschlossenes Viereck aus vier Riegeln wie im Vorbildbild, Hochhäuser direkt an der Endstelle.
+- „2. Einverstanden“ – **Grenze für „ganz bebaut“:** jeder Block behält mindestens einen Hof; kein Haus tiefer als 16 m.
+- „3. Ja“ – **große Eckhäuser** in zwei Flügel mit je eigenem Dach zerlegen.
+- „4. Siehe Bildanhang“ – Vorlage für die gewünschte vierte Sicht: `art/stil/wunsch/schraege-draufsicht-1117.png` (Draufsicht von schräg oben nach Norden, ohne Fluchtpunkt: Straßen bleiben gerade, von jedem Haus sieht man Dach und Südfassade). Wann sie gebaut wird (vor oder nach dem Fahren): offen.
+- „5. Sieht ok aus, werden die Häuser später als einzelne Häuser erkennbar sein? Grade wirkt es eher wie häuserwände“ – beantwortet: Jedes Haus ist ein eigener Körper mit eigener Nummer; im Rohbau unterscheiden sie sich nur um wenige Prozent Helligkeit (Motor: `ton`) und um ein Geschoss. Einzeln erkennbar werden sie mit dem Einkleiden (eigene Fassade, Farbe, Fenster je Haus). Vorschlag für den Rohbau (Okay offen): Traufhöhen je Haus leicht versetzen, je Haus eine von mehreren Wand- und Dachfarben, Brandwand-Linie zwischen Nachbarn.
