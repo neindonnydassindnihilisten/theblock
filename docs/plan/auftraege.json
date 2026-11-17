@@ -16139,6 +16139,41 @@
     "f6": "Kleinster Schritt: nur Probe-Datei und Prüfer; stand-l2.json, karte.json, L3-Karte und dist/der-block-karte3.html unverändert; Stadt erst nach Okay zur Probe."
    },
    "pruefer_nachher": "Zweiter Prüfer L2d Runde 1: nicht zeigbar (Sprung je Stück statt je Reihe, rest_teilen verlängert Rückgrenzen, Ring bei einem schiefen Stück, Eck-Grenze nur Blockrand, Probe schlechter: kurze Kanten 17→74). Runde 2 nach Behebung: nicht zeigbar – 012149 Querstreifen 63 × 17 m bleibt, 012806 Dreieck nur verschoben, kurze Kanten 17→43, Breite 30→42, Tiefe>35 m 3→9; behoben 012359, 011846, 011703, 011926, 012857. Nach Bauzettel: nicht weiter flicken, fragen."
+  },
+  {
+   "id": "2026-11-17-0304",
+   "zeit": "2026-11-17 03:04",
+   "system": "generator",
+   "schritt": "grundstuecke",
+   "wortlaut": "Speichere diese Version ab, damit wir hier immer zurückkehren können. \n\nDann okay zu allem",
+   "fuer": "1. Heutigen Stand sichern (Zweig und Kopie der Kartendaten), damit man jederzeit zurück kann. 2. „okay zu allem“ auf die drei Fragen: gerade Rückgrenze in der Blockmitte statt Sprung (SB5 ändern); Neubau der Teilung – Bauzettel schreiben (Bau erst nach Okay zum Bauzettel); Wasser-Bauzettel angenommen, Bau nach der Teilung.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stand sichern: Zweig claude/karte3-stand-l3 und Kopie in art/karte3/staende/",
+     "status": "offen",
+     "fehlt": "noch nicht begonnen"
+    },
+    {
+     "nr": 2,
+     "text": "Entscheidungen festhalten (ohne Sprung, Neubau, Wasser), SB5 ändern",
+     "status": "offen",
+     "fehlt": "noch nicht begonnen"
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel Neubau der Teilung zum Okay (Quellen, Annahmen, Prüfungen)",
+     "status": "offen",
+     "fehlt": "noch nicht begonnen"
+    },
+    {
+     "nr": 4,
+     "text": "Übergabe, Hochladen",
+     "status": "offen",
+     "fehlt": "noch nicht begonnen"
+    }
+   ],
+   "status": "offen"
   }
  ]
 }
