@@ -21744,6 +21744,45 @@
    ],
    "status": "erfüllt",
    "ergebnis": "Wagenwahl (17), Start Turbo GT, Drift GT geprüft; Wagenwahl-, Welt-, Cockpit- und Ladetest grün (aus Arbeitsordner)"
+  },
+  {
+   "id": "2026-11-18-2120",
+   "zeit": "18.11.2026, 21:20",
+   "eingetragen": "18.11.2026, 21:20",
+   "wortlaut": "ok, ist schon viel besser, aber die kurve in der man driftet ist viel zu groß für die engenwikel und straßen, es lenkt sich auch ein bisschen zu schwerfällig. es darf unrealistischer sein, aber muss gut zu kontrollieren sein. geh das mit mir durch, damit wir auf einer wellenlänge sind",
+   "deutung": "Kein Bau: Driftkreis und Lenkgefühl messen, mit Straßenmaßen vergleichen, Fragerunde (Auswahlfenster) zu Zielwerten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Driftkreis, Grip-Kreis und Lenkreaktion gemessen, mit Straßenbreiten verglichen (ohne Änderung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Gemessen 21:20 (Fassung 6' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fragerunde als Auswahlfenster",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '## 15. Fassung 7 – Entwurf zum Okay' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "antworten": "1. Sehr eng: 6–8 m 2. Beides etwas 3. Ja, deutlich enger 4. Schneller und mehr bei Tempo 5. Bei 40–50 km/h 6. Kaum 7. Tastatur 8. Sprungpunkte enge Ecken"
   }
  ]
 }

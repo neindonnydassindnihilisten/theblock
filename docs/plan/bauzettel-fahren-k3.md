@@ -196,6 +196,23 @@ Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen 
 - **Motor** (`tools/welt_motor.html`): Auswahlliste oben im Entwickler-Menü (17 Wagen mit Spitze), Wahl stellt den Wagen neben dich und setzt dich hinein; Start mit dem Turbo GT. Spieldatei per `fahren_tausch.py` (jetzt auch geänderte Motorzeilen). `test/k3-cockpit-welt.cjs` wählt ausdrücklich die Rostlaube (seine Grenzen – Kamera-Abstand 5,5–6,3 m, Fahrt von 10 s Vollgas an der Geraden – gelten für sie; mit dem Turbo GT fuhr der Lauf mit 160 km/h gegen eine Wand). Neuer Test `test/k3-wagenwahl.cjs`: alle 17 fahren.
 - **Nicht geprüft:** Drift der übrigen 15 Wagen (nur Grundwerte und Losfahren); Bus, Laster, Panzer fahren als Kasten mit Pkw-Physik.
 
+## 15. Fassung 7 – Entwurf zum Okay: enge Drifts, schnellere Lenkung (Auftrag 2026-11-18-2120, „die kurve in der man driftet ist viel zu groß für die engenwikel und straßen, es lenkt sich auch ein bisschen zu schwerfällig. es darf unrealistischer sein, aber muss gut zu kontrollieren sein“)
+**Gemessen 21:20 (Fassung 6, freie Fläche):** Driftkreis Turbo GT bei 50 km/h rund 16 m, bei 75 km/h rund 36 m; Grip-Kurve voll eingelenkt Turbo GT 50 km/h 36 m, 75 km/h 70 m, Rostlaube 50 km/h 21 m. Lenkung 0,23 s bis 90 % Einschlag, Einschlag 35° / 31° / 25° bei 30 / 50 / 80 km/h. Wohnstraße: Fahrbahn 6 m (Hamburg Karolinenviertel) – eine 90°-Ecke braucht 8–12 m Radius.
+
+**Antworten 21:20–21:25 (Auswahlfenster):** 1. Driftkreis sehr eng, 6–8 m 2. Weg: beides etwas (mehr Haftung im Drift und Fahrtrichtung folgt der Nase) 3. Grip-Kurven deutlich enger 4. Lenkung schneller und mehr Einschlag bei Tempo 5. enger Drift bei 40–50 km/h 6. Drift kostet kaum Tempo 7. Tastatur 8. Sprungpunkte an engen Ecken mit Prüfung in der Welt.
+
+**Zielwerte (Prüfung vorher, `test/k3-drift.cjs` neu gefasst, für Rostlaube und Turbo GT):**
+- E1 Enger Drift: Einleiten bei 40–50 km/h, gehalten mit der Tastatur – Radius der Bahn 6–8 m; bei 75 km/h höchstens 15 m.
+- E2 Tempo im Drift „kaum“: nach 2 s gehaltenem Drift noch mindestens 85 % des Tempos (heute rund 75 %).
+- E3 Grip-Kurve ohne Handbremse: voll eingelenkt bei 50 km/h höchstens 15 m Radius (Turbo GT heute 36 m), kein Ausbrechen (D4 bleibt).
+- E4 Lenkung: 90 % Einschlag nach höchstens 0,1 s; Einschlag 35° bis 30 km/h, rund 30° bei 80 km/h (D7 neu nach Antwort 4).
+- Bleiben: D1 halten (Winkel 25–50°), D2 abfangen, D3 Dreher ohne Gegenlenken, D4 nur Handbremse, D6 Einleiten mittel, Grundwerte (Spitze, Anzug, Bremsweg).
+- E5 Welt: neue Sprungpunkte „Test: Fahren – enge Ecke“ an echten 90°-Ecken von Wohnstraßen; Testfahrer driftet mit 45 km/h durch die Ecke und bleibt auf der Fahrbahn (kein Stoß, Wagen danach in der neuen Straße).
+
+**Vorschlag Weg (Simcade-Schicht, kippbar):** im Drift-Zustand zieht die Fahrtrichtung mit einstellbarer Rate zur Wagennase (Arcade-Anteil) und die Seitenhaftung im Drift steigt (Physik-Anteil); Grip-Kurven über mehr Seitenhaftung und weniger Untersteuern (Haftung vorn); Lenkrate 25/s statt 10/s. Abstimmung mit Suchläufen gegen die Prüfung, Gegenprobe Fassung 6.
+
+**Grenzen:** 6–8 m bei 45 km/h entspricht rund 2,5 g – gewollt unrealistisch. Wie es sich anfühlt, prüft nur der Projektinhaber.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
