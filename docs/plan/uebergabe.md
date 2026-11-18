@@ -1,6 +1,6 @@
 # THE BLOCK – Übergabe (Fassung 88, 18.11.2026, 23:18)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -30,7 +30,7 @@
 - Okay „Okay, los (Vorschlag)“ zum Bauzettel `docs/plan/bauzettel-daecher.md` (Dach aus dem Grundriss, Pultdach für Flügel, Terrassen mit Geländer, Hallen flach mit Oberlichtern).
 - Gebaut als **Probe an 6 Stellen**, Stadt und Hauptspieldatei unverändert: `tools/karte3/daecher.py` (Wellenfront in 5-cm-Schritten, danach genaue Schnitte), Prüfung `tools/karte3/pruef_daecher.py` D1–D5 (Ausgangswert `art/karte3/daecher-ausgangswert.txt`: 1 302 Befunde), Motor-Zweig `r3` in `tools/welt_motor.html` (beliebige Dachflächen und Giebel; `welt3.py`, `haeuser_probe.py` reichen `r3` und `fh` durch). Probe: `art/karte3/probe-daecher/` (Bilder `d_*.png`), Spieldatei `dist/der-block-karte3-probe-daecher.html`. D1–D5 ohne Befund, Gegenprobe schlägt an, Ladetest ok.
 - **Zweiter Prüfer: nicht baureif** (`art/karte3/probe-daecher/pruefer2.txt`): Spitzen im Giebel bis 1,8 m über dem First, Haarspalten 3–14 cm zwischen Dachflächen, kein Giebel zum Nachbarn mit Terrasse, rundes Eckhaus mit Zeltdach, viele Splitterflächen, Körper tiefer als 16 m unter einem Dach; D1–D5 sehen das nicht (Naht- und Giebelprüfung fehlen). Dazu für die Stadt gemessen: 28 min Rechenzeit, rund 16 MB mehr in der Spieldatei.
-- **Nächster Schritt:** Wahl des Projektinhabers zum Weg (Fragerunde 23:2x); dann zuerst die Prüfung ergänzen (Nähte, Giebelprofil, Terrasse als Nachbar), neue Probe mit einem Haus über 16,7 m Tiefe, zweiter Prüfer, Okay, Stadt. Probe-Spieldatei enthält noch Fahren Fassung 6/7 (vor dem Zusammenführen gebaut).
+- **Nächster Schritt:** Wahl des Projektinhabers zum Weg (Fragerunde nach 23:18); Sprungpunkte „Test: Dächer – …“ fehlen noch (F64); dann zuerst die Prüfung ergänzen (Nähte, Giebelprofil, Terrasse als Nachbar), neue Probe mit einem Haus über 16,7 m Tiefe, zweiter Prüfer, Okay, Stadt. Probe-Spieldatei enthält noch Fahren Fassung 6/7 (vor dem Zusammenführen gebaut).
 
 ## Jetzt: Fahren Fassung 8 als Probe – Drift neu gebaut (18.11., 22:23–22:34, Auftrag 2026-11-18-2223-fahren)
 - Drift als eigener, direkt gesteuerter Zustand (`driftSchritt` in `src/k3/fahren.js`): einlenken = Kreis rund 4,5 m, los = Winkel bleibt, gegenlenken = Nase schnell zurück; Grip-Fahren dreht direkter ein (rund 9–10 m bei 50 km/h). Alle Prüfungen grün für Rostlaube und Turbo GT, beide schaffen die engen Ecken in der Welt.
