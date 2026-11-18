@@ -229,7 +229,14 @@ function bauen(){
     gv(fk,A[0],h.u,A[1],u0,a0,c);gv(fk,B[0],h.u,B[1],u1,a0,c);gv(fk,B[0],top,B[1],u1,a1,c);gv(fk,A[0],h.u,A[1],u0,a0,c);gv(fk,B[0],top,B[1],u1,a1,c);gv(fk,A[0],top,A[1],u0,a1,c);lauf+=l;continue}
    if(D.karo&&art==='platte'){const n=Math.max(1,Math.round(l/BW)),fk=f*1.12,ta=-v0/2,tb=-v1/2;vp_(A[0],h.u,A[1],0,ta,fk);vp_(B[0],h.u,B[1],n,ta,fk);vp_(B[0],top,B[1],n,tb,fk);vp_(A[0],h.u,A[1],0,ta,fk);vp_(B[0],top,B[1],n,tb,fk);vp_(A[0],top,A[1],0,tb,fk);lauf+=l;continue}
    ve(A[0],h.u,A[1],lauf,v0,w,f);ve(B[0],h.u,B[1],lauf+l,v0,w,f);ve(B[0],top,B[1],lauf+l,v1,w,f);ve(A[0],h.u,A[1],lauf,v0,w,f);ve(B[0],top,B[1],lauf+l,v1,w,f);ve(A[0],top,A[1],lauf,v1,w,f);lauf+=l}
-  if(h.f&&P.length===4){ // Satteldach (1) oder Pultdach (2): First längs fr, Neigung fn; Giebel in der Wandfarbe
+  if(h.r3){ // Dachflächen für jeden Grundriss (bauzettel-daecher.md, Auftrag 2026-11-18-2128): Flächen [x,z,Höhe über Traufe], Giebel senkrecht in der Wandfarbe
+   for(const Fq of h.r3.f){const t3=dreiecken(Fq).d;if(t3.length<3)continue;const A=t3[0],B=t3[1],C=t3[2],ux=B[0]-A[0],uy=B[2]-A[2],uz=B[1]-A[1],vx=C[0]-A[0],vy=C[2]-A[2],vz=C[1]-A[1];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(ny<0){nx=-nx;ny=-ny;nz=-nz}const nl=Math.hypot(nx,nz)||1,fa=ny>.999*Math.hypot(nx,ny,nz)?1:.86+.2*Math.max(0,-nx/nl*.5+nz/nl*.86),cc=dtv.map(c=>c*fa);
+    for(const q of t3){if(KIT)gv(dk,q[0],top+q[2],q[1],q[0],q[1],cc);else ve(q[0],top+q[2],q[1],0,-100,dc,ton*fa)}}
+   for(const G of h.r3.g){const x0=G[0][0],z0=G[0][1],L=G[G.length-1],dl=Math.hypot(L[0]-x0,L[1]-z0)||1,ux=(L[0]-x0)/dl,uz=(L[1]-z0)/dl,f=hell(uz,-ux)*ton;
+    const Q=G.map(p=>{const q=[(p[0]-x0)*ux+(p[1]-z0)*uz,p[2]];q.p=p;return q}),t3=dreiecken(Q).d;
+    for(const q of t3){const p=q.p;if(KIT){const c=F[1].map((v,j)=>v*f*hue[j]*1.08);gv(fk,p[0],top+p[2],p[1],q[0],(top+p[2])/g,c)}else ve(p[0],top+p[2],p[1],0,-100,w,f)}}}
+  else if(h.f&&P.length===4){ // Satteldach (1) oder Pultdach (2): First längs fr, Neigung fn; Giebel in der Wandfarbe
    const E=i=>[P[(i+1)%4][0]-P[i%4][0],P[(i+1)%4][1]-P[i%4][1]],ln=v=>Math.hypot(v[0],v[1])||1,pa=i=>Math.abs((E(i)[0]*h.fr[0]+E(i)[1]*h.fr[1])/ln(E(i)));
    let i0=pa(0)>=pa(1)?0:1;const tn=Math.tan(h.fn*Math.PI/180),Q=n=>P[(i0+n)%4],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],tiefe=(ln(E(i0+1))+ln(E(i0+3)))/2;
    const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),flaeche=(a,b,c,e,fa)=>{if(KIT){const L=d3(a,b),S=d3(b,c),cc=dtv.map(q=>q*fa);gv(dk,a[0],a[1],a[2],0,0,cc);gv(dk,b[0],b[1],b[2],L,0,cc);gv(dk,c[0],c[1],c[2],L,S,cc);gv(dk,a[0],a[1],a[2],0,0,cc);gv(dk,c[0],c[1],c[2],L,S,cc);gv(dk,e[0],e[1],e[2],0,S,cc);return}for(const q of[a,b,c,a,c,e])ve(q[0],q[1],q[2],0,-100,dc,ton*fa)},

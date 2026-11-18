@@ -21883,6 +21883,152 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2300",
+   "zeit": "18.11.2026, nach 21:31 (Uhrzeit des Okays nicht festgehalten, nicht geschätzt – F63)",
+   "eingetragen": "18.11.2026, 23:00",
+   "system": "generator",
+   "wortlaut": "Auswahl zum Bauzettel Dächer: Okay, los (Vorschlag)",
+   "okay": {
+    "wortlaut": "Okay, los (Vorschlag)",
+    "zeit": "18.11.2026, nach 21:31"
+   },
+   "bezug": "Auftrag 2026-11-18-2128, Bauzettel docs/plan/bauzettel-daecher.md",
+   "deutung": "Erst Prüfung (pruef_daecher.py, Ausgangswert), dann Probe an 6 Stellen, zweiter Prüfer, Projektinhaber sieht die Probe an; Stadt erst nach neuem Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert am heutigen Stand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/daecher-ausgangswert.txt",
+       "erwartet": [
+        "DÄCHER: 1302 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe an 6 Stellen ohne Befund (D1–D5)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/probe-daecher/pruefung.txt",
+       "erwartet": [
+        "DÄCHER: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenprobe schlägt an",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "timeout 600 python3 tools/karte3/pruef_daecher.py art/karte3/probe-daecher/haeuser.json --nur \"940,1150,1110,1260;1630,940,1720,1030;1400,960,1480,1030;780,1680,860,1750;1720,1580,1800,1660;660,1780,740,1840\" --gegenprobe | tail -1",
+       "erwartet": [
+        "GEGENPROBE: schlägt an"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe-Spieldatei mit Bildern an den 6 Stellen; Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "ls art/karte3/probe-daecher/ | grep -c 'd_.*png'",
+       "erwartet": [
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer vor der Stadt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"baureif\" art/karte3/probe-daecher/pruefer2.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Ganze Stadt (erst nach Okay zur Probe)",
+     "status": "offen",
+     "fehlt": "Probe nicht baureif (zweiter Prüfer): Neubau des Skeletts nach Wahl des Projektinhabers, dann neue Probe; erst danach die Stadt"
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "Probe nicht baureif (Spitzen, Spalten, Giebel zur Terrasse); Weg zum Neubau wählt der Projektinhaber; Stadt offen",
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Eckhäuser mit Dach-Vierecken an der Frontlinie und flachem Zwickel zum Hof",
+     "regel": "Diese Regel (SB7, Fassung 16) wird durch das Dach aus dem Grundriss ersetzt; nach Okay zur Probe SB7 neu fassen."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "**Siedlungshaus – neu** (kleines Haus, steiles Dach, Vorgarten)",
+     "regel": "Neigung kommt je Haus aus fn; die Regel ändert keine Neigung, nur die Form."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Satteldach, Walmdach, Mansarddach, Flachdach, Pultdach, Sheddach | Neigung, Firstrichtung, Überstand | alle |",
+     "regel": "Sattel, Walm und Pult sind vorgesehene Dachformen; Mansard und Shed nicht in diesem Schritt."
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Der Motor kann Sattel- und Pultdach nur auf Vierecken (nachgesehen, `welt_motor.html`",
+     "regel": "Motor bekommt den neuen Zweig r3 (beliebige Dachflächen); alter Viereck-Zweig bleibt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "1. Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer an den 6 Probebildern; Befunde sind Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json, Körper mit teil/rolle (vorder, og, zwickel, fluegel, terrasse, halle), p (Grundriss), traufe, f/fr/fn, dachp. Gemessen 21:31: 915 von 3 340 Häusern mit flachem Teil.",
+    "f2": "Ein Haus = Körper mit gleichem (haus, oben) – an den Daten geprüft (Gruppen 82 in der Probe, 63 schon mit Dach). Brandwand = Kante mit Nachbarhaus ≤ 0,3 m – an den 6 Stellen geprüft (D4).",
+    "f3": "Ursache: Motor nur Vierecke (Z. 232) und Zwickel-Notlösung in haeuser.py. Vierter Flicken an Eckdächern → Neubau (Drei-Flicken-Grenze).",
+    "f4": "tools/karte3/pruef_daecher.py D1–D5, vor dem Bau geschrieben; Ausgangswert art/karte3/daecher-ausgangswert.txt (1302 Befunde).",
+    "f5": "Bilder d_*.png an den 6 Stellen (Flug-Sicht), vorher: meldung-flachdach-1118.png. Projektinhaber sieht die Probe vor der Stadt.",
+    "f6": "Probe an 6 Stellen; nicht angefasst: Platte, Hochhäuser, Läden, Sonderbauten, Häuser mit schon gutem Dach, Fahren-Dateien."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-daecher/d_vorplatz.png",
+    "bilder": [
+     "art/karte3/probe-daecher/d_vorplatz.png",
+     "art/karte3/probe-daecher/d_nord_ecke.png",
+     "art/karte3/probe-daecher/d_nord_flach.png",
+     "art/karte3/probe-daecher/d_altstadt.png",
+     "art/karte3/probe-daecher/d_ost_fluegel.png",
+     "art/karte3/probe-daecher/d_halle.png"
+    ],
+    "stellen": [
+     "Vorplatz Bahnhof (940–1110/1150–1260)",
+     "Nordvorstadt Ecke (1630–1720/940–1030)",
+     "Nordvorstadt flach (1400–1480/960–1030)",
+     "Altstadt (780–860/1680–1750)",
+     "Ostvorstadt Seitenflügel (1720–1800/1580–1660)",
+     "Hafen West Halle (660–740/1780–1840)"
+    ],
+    "vorbild": "Meldungsbild art/karte3/meldung-flachdach-1118.png (vorher); ein Luftbild echter Dächer liegt nicht vor (Lücke, gesagt)"
+   },
+   "probe_okay": "„Okay, los (Vorschlag)“ – Okay zur Probe; die Stadt kommt erst nach Ansicht der Probe",
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, fertig 23:08, art/karte3/probe-daecher/pruefer2.txt), Frage „Was davon gibt es in echt nicht?“: NICHT BAUREIF. Hoch: (1) Spitzen im Giebel 1,3–1,8 m über dem First (G900143, G900144, G2827; zu tiefe zusammengelegte Körper bis 35 × 41 m, Kappe 7 m); (2) Haarspalten 3–14 cm zwischen Dachflächen (Treppen der 5-cm-Wellenfront), rund 3 000 Stellen. Mittel: (3) Dach fällt zum Nachbarn mit Terrasse statt Giebel (daecher.py schließt Terrassen als Nachbarn aus; G455, G900189); (4) rundes Eckhaus G439 mit Zeltdach statt traufständig; (5) 282 von 498 Flächen Splitter unter 0,05 m²; (6) Körper tiefer als 16 m (SB7) unter einem Dach; (7) pruef_daecher.py erkennt 1–3 nicht; (8) Plateau über 7 m in der Probe nicht vorhanden, ungeprüft. Gering: Rand der Probe halb umgebaut (G455, G466, G900188), Hallen um 1900 eher Shed/Sattel (beschlossen flach), Zacke Traufe, Walm zur Baulücke, SB7 nicht nachgeführt, kein Vorbildbild. Ohne Befund: 7 Pultdächer, Altstadt G53."
   }
  ]
 }

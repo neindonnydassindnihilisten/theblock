@@ -1,0 +1,85 @@
+Zweiter Prüfer – Probe Dächer (Bauzettel docs/plan/bauzettel-daecher.md, Auftrag 2026-11-18-2128)
+Stand 18.11.2026, nach den Bildern d_*.png von 22:52/22:53 und art/karte3/probe-daecher/haeuser.json (22:51)
+Vorgehen: docs/plan/pruefer-vorlage.md. Ich habe die sechs Bilder und das Meldungsbild angesehen (vergrößerte Ausschnitte) und dazu die
+Probedaten nachgemessen (19 Häuser mit neuem Dach r3, 7 Seitenflügel mit Pultdach; eigene Skripte nur in /tmp, keine Projektdatei geändert).
+Bildstellen in Pixeln des 960×600-Bilds (x, y). Wo ich ein Haus einer Bildstelle zuordne, ist die Zuordnung über Feld und Viertel im Bild
+geschätzt, nicht pixelgenau nachgewiesen.
+
+1. Was davon gibt es in echt nicht?
+- Spitze („Horn“) im Giebel: Die Brandwand-Giebel von G900143 und G900144 (Bahnhofsviertel) haben das Profil 0 → 5,16 m (First) → 7,00 m → 0.
+  Der höchste Punkt liegt also 2,2 m neben dem First und 1,8 m über ihm. Dazu klettert eine Splitterfläche (0,07 bzw. 0,69 m²) auf 7,0 m.
+  Bei G2827 (Nordvorstadt, Zwickel) ist es genauso: 5,70 → 7,00 m. Im Bild: d_vorplatz oben Mitte (x≈400–430, y≈100–115), ein Höcker über
+  dem First; d_nord_ecke Mitte rechts (x≈755–790, y≈120–165), ein spitzes helles Dreieck ragt über das graue Dach (Zuordnung vermutet).
+  An echten Häusern kommt der Giebel immer genau am First zu einer Spitze.
+- Haarspalten zwischen den Dachflächen: Nebeneinander liegende Flächen treffen sich nicht. An rund 3 000 Eckpunkten liegt die
+  Nachbarfläche 3–7 cm höher oder tiefer, bei G900170 bis 14 cm (gemessen in 18 von 19 Dächern, Splitter nicht mitgezählt). Im Bild sieht man
+  das als helle, gepunktete Linien entlang der Grate und Kehlen: d_vorplatz unten links (x≈30–200, y≈410–480), d_vorplatz oben links/Mitte
+  (x≈290–380, y≈60–90), d_altstadt links (x≈205–235, y≈200–255).
+- Splitterflächen: 282 der 498 Dachflächen sind kleiner als 0,05 m² (bis zu 55 je Haus: G900142 55, G900143 48, G900170 44). Das sind die Stufen der
+  Wellenfront aus Schritten von 5 cm. Sie bringen Zacken und mehr Dreiecke.
+- Das Dach fällt zum Nachbarhaus statt einen Giebel zu haben: G455 liegt auf 13,7 m am Nachbarn an, hat aber nur 5,8 m Giebel. Daneben liegen G459 und
+  dessen Terrasse, und G455 steht 3,5 m höher. G900189 liegt auf 25,9 m an, hat aber nur 13,7 m Giebel; daneben liegt die Terrasse von G900190.
+  Dort steht eine Traufe direkt auf der Grundstücksgrenze und das Wasser läuft auf die Terrasse des Nachbarn. Im geschlossenen Blockrand gibt es
+  das nicht, dort steht eine Brandwand mit Giebel. Ursache: In daecher.py Z. 196 zählt eine Nachbar-„terrasse“ nicht als Nachbar.
+- Rundes Eckhaus G439 (Nordvorstadt; 17 Ecken, 19,7 × 21,6 m, kein Giebel, 42 Flächen, davon 26 Splitter): Es bekommt ein spitzes Zelt- oder
+  Kegeldach über einem 20 m tiefen Grundriss, ohne First entlang der Straßen. Im Bild: d_nord_ecke rechts (x≈640–870, y≈140–250), grau.
+  Ein Eckhaus im Blockrand trägt Firste entlang beider Straßen (traufständig, SB7) und an der Ecke einen Walm, Kegel oder Turm. Dazu kommt:
+  G439 steht 4,5 m vom nächsten Haus G440 entfernt, das ist eine Lücke im geschlossenen Blockrand (Datenbefund, kein Dachbefund).
+- Höhere Spitze in der Ecke tiefer Grundrisse: Das Skelett über zusammengelegten tiefen Körpern (bis 35 × 41 m) hebt den First über der Ecke
+  höher als über den Flügeln (G900143/144: 7,0 m gegen 5,2 m; G2827: 7,0 m gegen 5,7 m). Bei echten Eckhäusern liegt der First durchgehend
+  auf einer Höhe; an der Ecke treffen sich Grat und Kehle.
+- Hallen (d_halle): Die Oberlichter sind flache, undurchsichtige Kästen (2 m breit, 0,6 m hoch, alle 8 m, quer). Die Hallen haben flache Dächer
+  über Ziegelwänden. Hafenhallen und Schuppen um 1900 hatten Sattel- oder Sheddächer mit Satteloberlicht. Flachdach mit Lichtbändern ist
+  DDR-Industriebau der 60er bis 80er. Das hat der Projektinhaber so beschlossen, deshalb hier nur als geringer Befund. Die Kästen ragen nicht über die Halle
+  hinaus und schweben nicht.
+- d_nord_flach, Traufe am Hof (x≈232–250, y≈282–305): Zacke oder Stufe in der Traufkante. Nur im Bild gesehen, nicht an den Daten geprüft.
+- d_vorplatz Mitte rechts (x≈660–780, y≈265–360): Walm an der Stirnseite zum Hof oder zur Baulücke. Im Blockrand steht an einer Baulücke
+  üblich eine Brandwand mit Giebel. Nicht an den Daten geprüft, ob dort ein Nachbar liegt.
+- d_nord_ecke unten rechts (x≈645–700, y≈450–510): ein schräg stehender Kasten auf dem Grünstreifen, kein Dach. Liegt außerhalb der Probe; ich weiß nicht, was er ist.
+- Außerhalb oder am Rand der Probe (nicht umgebaut, nur genannt): G455 behält einen flachen Zwickel von 5,4 m² und alte
+  Viereck-Satteldächer. Das neue Dach fällt zu den eigenen alten Teilen, weil eigene Teile nicht als Nachbar zählen (Z. 196 `!= haus`).
+  G466 hat einen flachen Zwickel von 1,3 m² direkt am neuen Dach. G900188 (Nachkriegsbau, vorder, 209 m²) ist flach und liegt direkt an G900189.
+  Weitere flache Zwickel und Flügel in den Probeblöcken: G443, G446, G447, G460–G462, G2702, G2831–G2833, G900184–G900187.
+  In d_nord_ecke oben links (x≈300–440, y≈85–170) stehen zwei schmale Körper mit Flachdach (vermutlich außerhalb).
+  Ob ein Lauf über die ganze Stadt (ohne --nur) die halb umgebauten Häuser richtig zusammenlegt, habe ich nicht geprüft.
+- Ohne Befund: Pultdächer der 7 Seitenflügel. Bei allen liegt die hohe Seite an der Grundstücksgrenze (0,00–0,11 m) und fällt zum Hof. Das Doppel
+  G2270/G2271 steht Rücken an Rücken mit 3,6 m Höhenversatz; das gibt es so. Neigung 25°, Höhe 2,5–2,8 m. Altstadt G53: Giebel an beiden
+  Brandwänden (27,4 m Giebel auf 28,7 m Anlage).
+
+2. Welche Regel aus den Quellen setzt die Regel nicht um?
+- SB7 „Eckhäuser traufständig“: G439 bekommt ein Zelt- oder Kegeldach ohne First an den Straßen.
+- SB7 „Kein Haus tiefer als 16 m“: Zusammengelegte Körper bis 35 × 41 m (G900142), 30 × 30 m (G900174), 19 × 36 m (G900143) werden als ein Dach
+  gedeckt. Daraus kommen die überhöhten Ecken und die Spitzen.
+- Bauzettel, Abschnitt „Was unbemerkt falsch sein kann“: „Löcher oder Spalten (D2)“. D2 misst nur Fläche und Höchstmaß, keine Höhen an den
+  Nahtstellen; die Spalten von 3–14 cm bleiben unentdeckt. „Schräge Spitzen (D2 Höchstmaß)“: Die Spitzen liegen genau auf dem Höchstmaß
+  (Traufe + 7 m) und gelten deshalb als erlaubt. D4 lässt Nachbarterrassen aus. pruefung.txt meldet „DÄCHER: ok“, obwohl alle obigen
+  Befunde in den Daten stehen.
+- stadtbau-regeln.md SB7 (Fassung 16) sagt noch „Eckhäuser mit Dach-Vierecken … und flachem Zwickel zum Hof“; das widerspricht dem neuen Bauzettel
+  und ist nicht nachgeführt.
+
+3. Wo erfindet die Regel etwas, das keine Quelle trägt?
+- Die Verlängerung des Grundrisses über die Brandwand hinaus (daecher.py Z. 43–46) ist ein eigenes Verfahren. Das Skelett-Verfahren selbst ist
+  laut Bauzettel „aus dem Gedächtnis, nicht nachgelesen“. Ob die Spitzen daher kommen, ist nicht nachgewiesen, nur vermutet.
+- KAPPE 7 m und das flache Plateau darüber: Sie stammen aus dem Motor, nicht aus einem Vorbild. In der Probe gibt es 0 Plateaus, die Regel ist
+  also ungeprüft. Ab rund 16,7 m Tiefe (40°) bzw. 24,2 m (30°) entsteht in der Stadt wieder ein Flachstück, also genau das gemeldete
+  „komische Flachdach“. Wie viele das in der Stadt sind, ist nicht gemessen.
+- FN_STANDARD 40°, Pultdach 25°, die Oberlicht-Maße (2 m, 8 m, 0,6 m, 3 m Rand) und das Geländer von 1 m sind eigene Zahlen ohne Quelle.
+- Es gibt keine Vorbildbilder neben den Probebildern; die Vorlage (Regel 18) verlangt sie.
+
+Befunde
+1. d_vorplatz oben Mitte (x≈400–430, y≈100–115) und d_nord_ecke Mitte rechts (x≈755–790, y≈120–165): Spitze im Giebel und auf dem Dach, 1,3–1,8 m über dem First (G900143, G900144, G2827). – hoch
+2. Alle Bilder, sichtbar in d_vorplatz unten links (x≈30–200, y≈410–480) und d_altstadt links (x≈205–235, y≈200–255): Haarspalten von 3–14 cm zwischen Dachflächen, rund 3 000 Stellen in 18 von 19 Dächern. – hoch
+3. Daten (G455 in d_nord_flach/d_nord_ecke, G900189 in d_vorplatz): Das Dach fällt auf 8–12 m zum Nachbarn mit Terrasse statt einen Giebel zu haben (Z. 196 schließt Terrassen aus). – mittel
+4. d_nord_ecke rechts (x≈640–870, y≈140–250): Rundes Eckhaus G439 mit Zelt- oder Kegeldach statt traufständig, dazu 4,5 m Lücke zum Nachbarn. – mittel
+5. Daten: 282 von 498 Flächen sind Splitter unter 0,05 m², bis zu 55 je Haus (Zacken, mehr Dreiecke). – mittel
+6. Tiefe zusammengelegte Körper über 16 m (SB7) als ein Dach: überhöhte Ecken, Grund für Befund 1. – mittel
+7. Prüfer pruef_daecher.py: D2 sieht keine Spalten, Spitzen auf dem Höchstmaß gelten als erlaubt, D4 lässt Terrassen aus; „ok“ trotz Befunden 1–3. – mittel
+8. Kappen-Plateau bei 7 m kommt in der Probe nicht vor: das flache Stück in der Stadt ist ungeprüft. – mittel
+9. Rand der Probe: G455 (flacher Zwickel 5,4 m², alte Viereckdächer, neues Dach fällt zum eigenen Teil), G466 (Zwickel 1,3 m² flach), G900188 (209 m² flach) – außerhalb/Rand. – gering
+10. d_halle: Oberlichter als flache, undurchsichtige Kästen auf Flachdach über Ziegelhalle; um 1900 hätten die Hallen Sattel- oder Sheddach gehabt (Entscheidung des Projektinhabers). – gering
+11. d_nord_flach Hof-Traufe (x≈232–250, y≈282–305): Zacke in der Traufkante (nur im Bild gesehen). – gering
+12. d_vorplatz Mitte rechts (x≈660–780, y≈265–360): Walm zur Baulücke oder zum Hof statt Brandwand mit Giebel (nicht an Daten geprüft). – gering
+13. SB7 in stadtbau-regeln.md widerspricht dem Bauzettel (flacher Zwickel); keine Vorbildbilder neben den Proben. – gering
+14. d_nord_ecke unten rechts (x≈645–700, y≈450–510): schräger Kasten auf dem Grünstreifen, außerhalb. – gering
+
+Urteil: baureif für die Stadt: nein. Zuerst müssen Befund 1 (Spitzen), Befund 2 (Spalten) und Befund 3 (Walm zum Nachbarn mit Terrasse) behoben sein, und der Prüfer muss sie erkennen (Befund 7). Danach braucht es eine neue Probe mit einem Haus über 16,7 m Tiefe (Befund 8).

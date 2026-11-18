@@ -1,0 +1,7 @@
+Ausgangswert Dächer (Auftrag 2026-11-18-2128), gemessen 18.11.2026, 21:37 an art/karte3/stadt-haeuser/haeuser.json vor dem Bau, pruef_daecher.py vor dem Bau geschrieben:
+D1 Befunde 859: G1011 · G1027 · G1028 · G1029 · G1030
+D2 ok
+D3 ok
+D4 ok
+D5 Befunde 443: ('H1', 'Halle ohne Oberlicht') · ('H33', 'Halle ohne Oberlicht') · ('H34', 'Halle ohne Oberlicht') · ('H35', 'Halle ohne Oberlicht') · ('G79', 'Terrasse ohne Geländer')
+DÄCHER: 1302 Befunde

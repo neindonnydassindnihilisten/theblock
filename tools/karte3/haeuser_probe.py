@@ -19,8 +19,8 @@ if __name__ == '__main__':
     if H.get('ersetzt'): K['koerper'] = [b for b in K['koerper'] if b.get('n') not in H['ersetzt']]     # Platzhalter, die ein Sonderbau ersetzt (Bahnhof, Auftrag 2026-11-18-1847)
     for k in H['koerper']:
         K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1,
-                                 **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn'], **({'fh': k['fh']} if k.get('fh') else {})} if k.get('f') and len(k['p']) == 4 else {})))
-        if k.get('f') and len(k['p']) != 4 and k.get('dachp'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
+                                 **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn'], **({'fh': k['fh']} if k.get('fh') else {})} if k.get('f') and len(k['p']) == 4 and not k.get('r3') else {}), **({'r3': k['r3']} if k.get('r3') else {})))
+        if k.get('f') and len(k['p']) != 4 and k.get('dachp') and not k.get('r3'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
             K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['dachp'], unten=round(k['oben'] - 0.05, 2), oben=k['oben'], stock=1, dach=k['dach'], k=0, f=k['f'], fr=k['fr'], fn=k['fn']))
     neu = []
     if not H.get('stellen'):                                              # ganze Stadt (Auftrag 2026-11-17-2350): Sprungpunkte an typischen Stellen
