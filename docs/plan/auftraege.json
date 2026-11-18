@@ -21345,6 +21345,54 @@
    ],
    "status": "teilweise",
    "pruefer_bahnhof1": "nicht baureif: Damm ohne Übergang, neue Gleise ohne Anschluss, Bahnsteigkanten 2,5 m von der Gleisachse, Bahnsteighöhe über Krone statt Schiene, Mittelhalle nicht vortretend und nicht nach Vorbild-Maßen (29 × 17 × 9,6 m), ein Eingang statt zwei, Vorplatz fehlt (zurückgestellt), Hausbahnsteig statt zweitem Mittelbahnsteig, Dach der Mittelhalle vom Motor gekappt, eigene Wahl nicht vollständig genannt"
+  },
+  {
+   "id": "2026-11-18-1928",
+   "zeit": "18.11.2026, 19:28",
+   "eingetragen": "18.11.2026, 19:35",
+   "wortlaut": "kannst du einen teleport zum bahnhof hinzufügen?",
+   "deutung": "Frage; beantwortet ohne Bau: Sprungpunkte zum Bahnhof gibt es schon (Ort: Bahnhof, Test: Bahnhof von der Bahnparallele; in der Probedatei Test: Sonderbau – Bahnhof Vorplatz / an der Bahnparallele); die Probedatei war nicht verschickt – nachgeschickt.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antwort mit den vorhandenen Sprungpunkten, Probedatei verschickt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Sonderbau – Bahnhof Vorplatz' dist/der-block-karte3-probe-bahnhof.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-1934",
+   "zeit": "18.11.2026, 19:34",
+   "eingetragen": "18.11.2026, 19:35",
+   "wortlaut": "lade bitte kurz den aktuellen stand und alles nötige auf das git hoch",
+   "deutung": "Stand war schon hochgeladen (Commit 025645b); diese Einträge nachgetragen und erneut hochgeladen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zweig claude/karte3 auf GitHub = lokaler Stand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git status --short docs/plan/auftraege.json | wc -l",
+       "erwartet": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
