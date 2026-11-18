@@ -1,0 +1,9 @@
+Bahnhof 8 Uhr      Autos im Mittel  19  Schritt 0.174 ms, 99 % 1.679 ms, höchstens 8.7 ms  ok
+Bahnhof 17 Uhr     Autos im Mittel  17  Schritt 0.094 ms, 99 % 0.816 ms, höchstens 3.6 ms  ok
+Markt 8 Uhr        Autos im Mittel  14  Schritt 0.060 ms, 99 % 0.391 ms, höchstens 2.1 ms  ok
+Markt 17 Uhr       Autos im Mittel  12  Schritt 0.056 ms, 99 % 0.398 ms, höchstens 2.0 ms  ok
+Meile 8 Uhr        Autos im Mittel  22  Schritt 0.114 ms, 99 % 0.928 ms, höchstens 1.9 ms  ok
+Meile 17 Uhr       Autos im Mittel  20  Schritt 0.129 ms, 99 % 1.038 ms, höchstens 2.2 ms  ok
+Endstelle 8 Uhr    Autos im Mittel   5  Schritt 0.098 ms, 99 % 0.784 ms, höchstens 4.7 ms  ok
+Endstelle 17 Uhr   Autos im Mittel   5  Schritt 0.044 ms, 99 % 0.223 ms, höchstens 1.9 ms  ok
+LEISTUNG: ok

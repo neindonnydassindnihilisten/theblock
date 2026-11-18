@@ -20195,6 +20195,34 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 13,
+     "text": "Rechenzeit des Verkehrs gemessen (ohne Grafik)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/verkehr-leistung-messung.txt",
+       "erwartet": [
+        "LEISTUNG: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 14,
+     "text": "Bauzettel Fahren als Entwurf (nicht gebaut, zum Okay)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '^## Quellen\\|^## Annahmen' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
     }
    ],
    "status": "teilweise",

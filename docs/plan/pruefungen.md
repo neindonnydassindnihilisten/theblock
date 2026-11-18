@@ -27,6 +27,7 @@
 | `node test/k3-fundament.cjs` (18.11.) | Fundament F1–F9: Gleichlauf, Bildrate egal, keine Todesspirale, Uhr, Ereignisse, Plätze, Datenschicht, Reihenfolge, Tempo | nach Änderungen an `src/k3/fundament.js` |
 | `node test/k3-blase.cjs [minuten] [saaten]` (18.11.) | Verkehr um den Spieler: 6 Stellen × 3 Uhrzeiten + Fahrt quer durch die Stadt; Zusammenstöße, im Bild erzeugt/verschwunden, über 2 min, Soll/Ist | nach Änderungen am Verkehr |
 | `node test/k3-verkehr.cjs [autos] [minuten] [saat]` (18.11.) | ganze Stadt als geschlossenes System (Belastung): Zusammenstöße, Hänger, Knoten mit langen Wartezeiten | bei Änderungen an Vorfahrt und Freigabe |
+| `node test/k3-leistung.cjs [minuten]` (18.11.) | Rechenzeit eines Spielschritts mit Verkehr und Blase an vier Stellen, 8 und 17 Uhr; Grenze Mittel < 1 ms, 99 % < 4 ms (gemessen 0,04–0,14 ms, 99 % bis 1,3 ms; `art/karte3/verkehr-leistung-messung.txt`) | nach Änderungen am Verkehr |
 | `node test/k3-verkehr-motor.cjs [datei]` (aus einem Arbeitsordner, 18.11.) | Verkehr in der Spieldatei: an den Sprungpunkten „Test: Verkehr – …“ 60 s, Fehler, Autos in der Nähe, Bilder | nach jedem Bau der Spieldatei mit Verkehr |
 | `tools/abnahme.py`, `tools/regelcheck.py`, `tools/quellencheck.py`, `tools/start.py` | Regeln: Auftrag, Okay-Sperre, Startbefehl, Leseliste, Bauzettel, Probe, Übergabe, Quellen | bei jedem Auftrag |
 

@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht"
 
-**9 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**11 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -18,6 +18,8 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | 10 | Zweiter Prüfer Simulation (02:00): Befunde behoben oder als Frage offen; Fehler F56 in die Fehlerliste | ✔ erfüllt | 1 |
 | 11 | Ladetest der Hauptspieldatei | ✔ erfüllt | LADETEST: ok |
 | 12 | Dev-Buch | ○ offen | auf Wunsch des Projektinhabers später (00:52: „Devbuch usw. später“) |
+| 13 | Rechenzeit des Verkehrs gemessen (ohne Grafik) | ✔ erfüllt | LEISTUNG: ok |
+| 14 | Bauzettel Fahren als Entwurf (nicht gebaut, zum Okay) | ✔ erfüllt | 2 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -38,4 +40,4 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-0048 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 25 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 26 gesperrte Dateien |

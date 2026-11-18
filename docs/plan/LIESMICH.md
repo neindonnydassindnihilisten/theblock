@@ -45,6 +45,7 @@ Bauzettel für Karte 3, die auf Antworten warten.
 | `bauzettel-kai-ecken.md` | zum Okay |
 | `bauzettel-laeden-karte3.md` | zum Okay |
 | `bauzettel-simulation-k3.md` | Fundament, Spurnetz, Bevölkerung, Verkehr für Karte 3 – gebaut in der Nacht 18.11. ohne Okay im Einzelnen, Wahlen zum Abnehmen |
+| `bauzettel-fahren-k3.md` | Fahren auf Karte 3, erste Fassung – Entwurf 18.11. nachts, **nicht gebaut, zum Okay** (vier Fragen) |
 
 ## Teils gültig
 Ein Teil gilt weiter, der Kopf der Datei sagt welcher.
