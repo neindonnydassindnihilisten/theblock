@@ -1,4 +1,4 @@
-Häuser 3493, Körper 5648, Blöcke 298
+Häuser 3493, Körper 5647, Blöcke 298
 H1     0 
 H2     2 [('G1944', 'G1945'), ('G2017', 'G2018')]
 H3     0 
@@ -17,8 +17,8 @@ H16   14 [('G460', 'Streifen 27.4 m²'), ('G556', 5.6), ('G656', 'Streifen 9.9 m
 H17    8 [(245, '144 Parkplätze für 617 Wohnungen'), (246, '146 Parkplätze für 806 Wohnungen'), (247, 'L2813_3', 'Tür 71 m von der nächsten Tasche'), (157, 'L1760_3', 'Tür 87 m von der nächsten Tasche'), (157, 'L1760_8', 'Tür 71 m von der nächsten Tasche'), (157, '64 Parkplätze für 447 Wohnungen')]
 H18    0 
 H19    1 [92]
-H20   72 [('G45', 'Dachtiefen 10.0 bis 12.0 m'), ('G50', 'Dachtiefen 6.2 bis 8.3 m'), ('G176', 'Dachstück 35.3 m lang'), ('G289', 'Front nur zu 68 % unter Dach'), ('G290', 'Dachtiefen 8.0 bis 9.9 m'), ('G475', 'Dachtiefen 11.9 bis 13.0 m')]
-H21   21 [(9, 'G101', 'nicht an der Hausseite'), (20, 'G342', 'nicht an der Hausseite'), (22, 'G378', 'nicht an der Hausseite'), (24, 'G412', 'nicht an der Hausseite'), (41, 'G556', 'nicht an der Hausseite'), (53, 'G690', 'nicht an der Hausseite')]
+H20   45 [('G45', 'Dachtiefen 10.0 bis 12.0 m'), ('G50', 'Dachtiefen 6.2 bis 8.3 m'), ('G176', 'Dachstück 35.3 m lang'), ('G289', 'Front nur zu 68 % unter Dach'), ('G290', 'Dachtiefen 8.0 bis 9.9 m'), ('G475', 'Dachtiefen 11.9 bis 13.0 m')]
+H21    7 [(9, 'G101', 'nicht an der Hausseite'), (20, 'G342', 'nicht an der Hausseite'), (67, 'G818', 'nicht an der Hausseite'), (75, 'G936', 'nicht an der Hausseite'), (122, 'G1448', 'nicht an der Hausseite'), (169, 'G1841', 'nicht an der Hausseite')]
 H22    0 
 H23    0 
 H24    1 [125]
@@ -27,12 +27,12 @@ H26    0
 H6   {'front_bebaut_prozent': 98.0, 'leer': 95, 'grundstuecke': 3269, 'leer_prozent': 2.9}
 gross 1 Eckhäuser in einem Körper über 450 m² (nur gemeldet): [('G948', 697)]
      Altstadt         {'wohnungen': 6849, 'bewohner': 13260, 'arbeitsplaetze': 272, 'stellplaetze': 0}
-     Bahnhofsviertel  {'wohnungen': 4797, 'bewohner': 9110, 'arbeitsplaetze': 146, 'stellplaetze': 0}
+     Bahnhofsviertel  {'wohnungen': 4798, 'bewohner': 9112, 'arbeitsplaetze': 146, 'stellplaetze': 0}
      Gewerbe am Güterbahnhof {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 506, 'stellplaetze': 0}
      Hafen West       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 1032, 'stellplaetze': 0}
-     Hafenvorstadt mit der Meile {'wohnungen': 2989, 'bewohner': 5663, 'arbeitsplaetze': 215, 'stellplaetze': 0}
-     Nordvorstadt     {'wohnungen': 16596, 'bewohner': 31530, 'arbeitsplaetze': 586, 'stellplaetze': 110}
-     Ostvorstadt      {'wohnungen': 7584, 'bewohner': 14406, 'arbeitsplaetze': 330, 'stellplaetze': 0}
+     Hafenvorstadt mit der Meile {'wohnungen': 2990, 'bewohner': 5665, 'arbeitsplaetze': 211, 'stellplaetze': 0}
+     Nordvorstadt     {'wohnungen': 16601, 'bewohner': 31540, 'arbeitsplaetze': 577, 'stellplaetze': 110}
+     Ostvorstadt      {'wohnungen': 7586, 'bewohner': 14410, 'arbeitsplaetze': 330, 'stellplaetze': 0}
      Platte Ost       {'wohnungen': 2888, 'bewohner': 5491, 'arbeitsplaetze': 5, 'stellplaetze': 0}
      Platte West      {'wohnungen': 1846, 'bewohner': 3509, 'arbeitsplaetze': 4, 'stellplaetze': 0}
      Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}

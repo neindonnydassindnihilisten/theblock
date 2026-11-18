@@ -1,7 +1,7 @@
 """Grundstücke von Hand in die Karte übernehmen (Auftrag 2026-11-17-1505).
 
 Ablauf: Datei aus dem Grundstücks-Editor (grundstuecke-hand.json) prüfen → art/karte3/geo/hand.json → Teilung (geo_teilung2, Blöcke von Hand
-werden nicht selbst geteilt) → Prüfung der Hand-Blöcke → stand-l2.json → L3 (geo_karte) → Spieldatei (welt3) → Editor neu.
+werden nicht selbst geteilt) → Prüfung der Hand-Blöcke → stand-l2.json → L3 (geo_karte) → Stadt mit Läden und Häusern (stadt.py, darin welt3) → Editor neu.
 Prüfung je Block von Hand (vor dem Bau geschrieben, mit Gegenprobe):
   passt_nicht   Block hat sich seit dem Zeichnen verändert (Straße verlegt) – der Generator teilt ihn dann selbst
   ohne_front    Grundstück ohne Straßenfront, das kein Hof ist (kein Zugang)
@@ -110,6 +110,6 @@ if __name__ == '__main__':
     shutil.copyfile(neu, stand)
     if ordner: print('Arbeitsordner: Karte und Spieldatei nicht gebaut (nur im Projekt).'); sys.exit(0)
     lauf([sys.executable, 'tools/karte3/geo_karte.py'])
-    r = lauf([sys.executable, 'tools/karte3/welt3.py'], env=dict(KARTE3='art/karte3/l3', GEO='1')); print(r.stdout.strip().splitlines()[-1])
+    r = lauf([sys.executable, 'tools/karte3/stadt.py']); print(r.stdout.strip().splitlines()[-1])     # Nacht 18.11.: Spieldatei mit Häusern und Läden (stadt.py)
     r = lauf([sys.executable, 'tools/karte3/hand_editor.py']); print(r.stdout.strip())
     sys.exit(0)

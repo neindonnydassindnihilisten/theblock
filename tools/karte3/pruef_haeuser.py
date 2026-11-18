@@ -25,7 +25,7 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
   H18 Haustiefe im Blockrand höchstens 16,3 m ab der Front (Seitenflügel ausgenommen; 20:06 „kein Haus tiefer als 16 m“)
   H19 jeder Blockrand-Block behält einen Hof: freie Fläche ab 50 m², die an einer Stelle 6 m breit ist (20:06)
   H20 Eckhaus ab 200 m² mit zwei Fronten ab je 12 m: zwei Flügel mit eigenem Körper; ein viereckiger Flügel hat ein Satteldach längs seiner eigenen Front; kein Flügel über 450 m² (Eckhäuser in einem Körper über 450 m² werden nur gemeldet)
-  H21 Einfahrt: automatische Durchfahrt außerhalb der Altstadt 3,5 m breit, an der Hausseite (höchstens 0,6 m von der Seitengrenze); Altstadt 1,5 m (Durchgang);
+  H21 Einfahrt: automatische Durchfahrt außerhalb der Altstadt 3,5 m breit, an der Hausseite (höchstens 0,6 m von der Seitengrenze; ein Keil bis 0,6 m an schräger Grenze zählt nicht, Nacht 18.11.); Altstadt 1,5 m (Durchgang);
       Durchfahrt von Hand außerhalb der Altstadt 3,5 m, in der Altstadt 2,5 m (Quellen: verbindungen-karte3-haeuser.md Abschnitt 4)
   H22 Felder je Haus: wohnungen, bewohner, arbeitsplaetze, stellplaetze als Zahl ≥ 0; Wohnhaus (30–35) mit mindestens einer Wohnung; Summen je Gebiet werden gemeldet
   H23 Durchfahrt von Hand: liegt in einem Durchfahrt-Kasten oder ist ein Hoftor (kein Erdgeschoss-Körper näher als die halbe Breite)
@@ -45,6 +45,7 @@ Aufruf: python3 tools/karte3/pruef_haeuser.py <haeuser.json> [--stand art/karte3
       (Feld laden am Haus; im Bahnhofsviertel das Teil-Grundstück an der Stelle des Ladens) oder hat einen eigenen Körper (teil ladenbau) mit seinem Grundriss;
       kein Wohnhaus steht auf dem Grundstück eines eigenen Baus; Höhe der eigenen Bauten im Bereich LADEN_H; Werkstatt, Lager im Hof als Hofbau (teil hofbau, 1 Geschoss)
   Stadt v2 (Auftrag 2026-11-18-0029): H25 Terrasse höchstens 60 m², nie das ganze Haus, nie auf Speicher oder Halle; H18 Speicher (38) 16–26,5 m tief, wo das Grundstück es hergibt; H20 lässt Flachdach-Teile in voller Höhe (flachdach, früher zu große Terrasse) an der Straße zu; H24 Auto braucht 3,4 m statt 3,6 m
+  Nacht 18.11. (Auftrag 2026-11-18-0048, nach zweitem Prüfer 01:40): H20 unverändert streng; H21 lässt nur einen Keil bis 0,6 m neben der Durchfahrt zu
   H6 ist ab 100 Blockrand-Grundstücken ein Fehler: Front bebaut unter 75 % oder leer nicht in 1,5–6,5 %.
 Rückgabewert 1 bei Befund in H1–H5, H7–H24. Die Gegenprobe verfälscht je Prüfung ein Haus und verlangt, dass die Prüfung anschlägt."""
 import json, sys, copy, math, numpy as np, shapely, shapely.ops, shapely.affinity
@@ -292,7 +293,9 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
         if not hand and ii:                                                                 # an der Hausseite: Kasten höchstens 0,6 m vom Ende des Hauses längs der Front
             U = shapely.union_all([P[i] for i in ii]); c = list(q.exterior.coords); e = max(((c[i], c[i + 1]) for i in range(4)), key=lambda ab: math.dist(*ab)); dl = _richtung(*e); dq = (-dl[1], dl[0])
             pr = lambda pts: [x * dq[0] + y * dq[1] for x, y in pts]; ku = pr(c); km = (min(ku) + max(ku)) / 2
-            seiten_ = {(sum(pr(_ko(x))) / len(_ko(x))) > km for x in eg_}                       # Erdgeschoss-Körper nur auf einer Seite des Kastens = Kasten am Hausende
+            def _kurz(x):
+                r = list(x.minimum_rotated_rectangle.exterior.coords); return min(math.dist(r[0], r[1]), math.dist(r[1], r[2]))
+            seiten_ = {(sum(pr(_ko(x))) / len(_ko(x))) > km for x in eg_ if _kurz(x) > 0.6}      # Nacht 18.11. (zweiter Prüfer 01:40): Keil bis 0,6 m an schräger Grenze zählt nicht                       # Erdgeschoss-Körper nur auf einer Seite des Kastens = Kasten am Hausende
             if len(seiten_) > 1: E['H21'].append((d['block'], d['haus'], 'nicht an der Hausseite'))
     kaesten = [Polygon(d['kasten']) for d in H.get('durchfahrten', [])]                    # H23: Durchfahrten von Hand
     egk = [P[i] for i, k in enumerate(K) if k['teil'] in ('vorder', 'eg', 'fluegel', 'terrasse', 'zwickel') and k['unten'] < 3]

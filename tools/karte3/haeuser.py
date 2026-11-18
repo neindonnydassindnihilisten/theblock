@@ -463,7 +463,8 @@ def vier_punkte(Q):
         for e in (0, 0.05, 0.1, 0.2, 0.3, 0.45, 0.6):
             R = S.buffer(-e, join_style=2) if e else S
             c_ = list(R.exterior.coords) if R.geom_type == 'Polygon' else []
-            if len(c_) - 1 == 4 and min(math.dist(a, b) for a, b in zip(c_, c_[1:])) >= 0.5 and Qb.contains(R) and R.area > 0.8 * Q.area: return R
+            if len(c_) - 1 == 4 and min(math.dist(a, b) for a, b in zip(c_, c_[1:])) >= 0.5 and Qb.contains(R) and R.area > 0.8 * Q.area \
+               and len(R.simplify(0.3).exterior.coords) - 1 == 4: return R                 # kein Fast-Dreieck (Nacht 18.11.: H20 „ohne Viereck-Dach“)
     return None
 
 def _halb(p0, r, innen_pt, G_=20000):

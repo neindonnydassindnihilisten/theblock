@@ -20008,6 +20008,72 @@
    "neue_regel": false,
    "hinweis": "Probe in der Stadt-Datei; Hauptspieldatei folgt nach Okay.",
    "ergebnis": "Stadt v2: Terrassen 780 → 136 (alle höchstens 60 m², keins ganz), H24 27 → 1, Speicher 24 m; v1 gesichert."
+  },
+  {
+   "id": "2026-11-18-0048",
+   "zeit": "2026-11-18 00:48",
+   "system": "generator",
+   "schritt": "haeuser",
+   "lieferung": "Nachtarbeit ohne Rückfrage: restliche Häuser-Befunde der Stadt beheben, zweiter Prüfer, Stadt als Hauptspieldatei, voller Fehlertest, Dev-Buch, Übergabe; Bauzettel Fahren als Entwurf",
+   "wortlaut": "Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht",
+   "okay": {
+    "wortlaut": "mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht",
+    "zeit": "00:48",
+    "auf": "Stadt v2 und die Frage, sie zur Hauptspieldatei zu machen; Weiterarbeit ohne Entscheidungen des Projektinhabers."
+   },
+   "fuer": "Entscheidungen trifft Claude nach Quellen und Regeln und schreibt jede auf; nichts Unumkehrbares; alles in git; Stand (stand-l2.json) bleibt.",
+   "anforderungen": [],
+   "status": "offen",
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
+     "regel": "SB8 Platte (mit Entscheidung 20:06: vier Riegel, fast geschlossen), SB7 Blockrand 12–16 m tief, Hof mit Zugang, Eckhäuser traufständig",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch | Figuren sind 1,8 m, Autos 1,9 m breit",
+     "regel": "Geschosshöhen je Bautyp; Durchfahrt-Höhe 3,6 m bleibt, Breite jetzt 3,5 m nach Quelle (Entscheidung 20:32)",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Giebelhäuser 1 331, Sonderflächen 5 | **Giebelhaus der Altstadt – neu**: Backstein und Putz, giebelständig",
+     "regel": "Gebiet → Bausatz (Vorschlag, „passt erstmal so“ 19:04)",
+     "zeit": "17.11., 18:00–18:30 selbst geschrieben, seitdem unverändert"
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Runde 3: zuerst Prüfung (Platte: Riegel je Hof, Abstände, Hochhäuser zur Endstelle; Haustiefe höchstens 16 m; Hof je Block;",
+     "regel": "Plan Runde 3: Prüfung zuerst, dann Regel, Probe an denselben Stellen, zweiter Prüfer, Okay",
+     "zeit": "17.11., 20:45 Abschnitt Runde 3 erneut gelesen"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Zweiter Prüfer nach Probe 3, Antwort in pruefer_vorab",
+     "zeit": "17.11., 20:47–20:50 erneut gelesen (Opus 5.5 nach Modellwechsel; Tabelle SB1–SB16, Abschnitte 1–2, Prüfer-Vorlage ganz), vorher ganz 18:01–18:03"
+    }
+   },
+   "vorab": {
+    "f1": "Stadt v2 (art/karte3/stadt-haeuser/haeuser.json), Prüfung pruefung.txt: H20 72, H21 21, H16 14, H17 8, H2 2, H7 3, H12 1, H14 1, H19 1, H24 1, H25 1.",
+    "f2": "Annahmen: 60 m² je Terrasse (Vorschlag des Prüfers, eigene Wahl); Speicher bis 26 m tief (Mitte des genannten Bereichs, nicht nachgeprüft).",
+    "f3": "Muster aus der Stadt, Ursache: Terrasse ohne Grenze; Speicher erben die Wohnhaus-Grenze; Zufahrt-Regel greift nicht, wenn der größte Hof durch Flügel oder Hofbauten geteilt ist (zu messen).",
+    "f4": "Prüfung zuerst: H25 Terrasse höchstens 60 m² und nie das ganze Haus; H18 für Speicher eigene Grenze; Ausgangswert = Stadt v1.",
+    "f5": "Bilder von oben an G612/G600 (Nordvorstadt) vorher/nachher.",
+    "f6": "Je Befundart ein Schritt mit Messung; Hauptspieldatei erst nach Prüfer und Tests."
+   },
+   "nachtrag": [
+    {
+     "zeit": "00:52",
+     "wortlaut": "Arbeite bitte am Spiel weiter, Devbuch usw. später. Mach bitte danach mit Verkehr, Bevölkerungssimulation und so weiter, was bräuchte noch zeit und automatische tests und ausarbeitung was jetzt in der nacht gemacht werden könnte?"
+    },
+    {
+     "zeit": "00:55",
+     "wortlaut": "Perfekt, das ist ein guter Plan. Viel Erfolg und danke dir!"
+    },
+    {
+     "zeit": "00:57",
+     "wortlaut": "Falls du spotan Entscheidungen von mir brauchst: Entscheide nach deinen Vorschlägen"
+    }
+   ],
+   "plan": "1 Häuser fertig, Hauptspieldatei, voller Test; 2 Fundament (fester Spielschritt, Spieluhr, Datenschicht, Ereignisse); 3 Spurnetz Karte 3; 4 Bevölkerung als Daten; 5 Verkehr; danach Leistung messen, Sammellauf Karte 3, Fußgänger-Rohbau, Bus/Straßenbahn, Bauzettel Fahren, offene Bauzettel; zuletzt Dev-Buch, Übergabe, Morgenbericht"
   }
  ]
 }
