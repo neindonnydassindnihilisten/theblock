@@ -30,9 +30,9 @@ def liste(schnell, motor):
         ('Verkehr um den Spieler', ['node', 'test/k3-blase.cjs'] + (['3', '1'] if schnell else []), 'test'),
         ('Fußgänger mit Verkehr', ['node', 'test/k3-fuss.cjs'] + (['2', '1'] if schnell else ['10', '2']), 'test'),
         ('Fußgänger Gegenprobe', ['node', 'test/k3-fuss.cjs', '2', '1', '--gegenprobe'], 'test'),
-        ('Fahrphysik (Treue zum alten Spiel, Bildrate, Gänge, Handbremse)', ['node', 'test/k3-fahren.cjs'], 'test'),
-        ('Fahrphysik Gegenprobe (Haftung verstellt)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
-        ('Fahren rundum (Ego am Steuer, Armaturen, Ton, Neigen, Spuren gleich dem alten Spiel)', ['node', 'test/k3-cockpit.cjs'], 'test'),
+        ('Fahrphysik Fassung 5 (Zielwerte, Bildrate, Gänge, Automatik, Drift, Federung)', ['node', 'test/k3-fahren.cjs'], 'test'),
+        ('Fahrphysik Gegenprobe (Bremse halbiert, Haftung hinten ×3)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
+        ('Fahren rundum (Ego am Steuer, Armaturen, Ton gleich dem alten Spiel)', ['node', 'test/k3-cockpit.cjs'], 'test'),
         ('Fahren rundum Gegenprobe (Lenkung verstellt)', ['node', 'test/k3-cockpit.cjs', '--gegenprobe'], 'test'),
         ('Rechenzeit Verkehr', ['node', 'test/k3-leistung.cjs', '1' if schnell else '2'], 'test'),
         ('Sturzkarte der Spieldatei', [py, 'tools/pruef_sturz.py', 'dist/der-block-karte3.html', os.path.join(tempfile.gettempdir(), 'k3-sturz.png')], 'sturz'),
@@ -41,7 +41,7 @@ def liste(schnell, motor):
         S += [('Verkehr und Fußgänger im Motor', ['node', ROOT + '/test/k3-verkehr-motor.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren in der Spieldatei', ['node', ROOT + '/test/k3-fahren-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren Gegenprobe (ohne Wände)', ['node', ROOT + '/test/k3-fahren-welt.cjs', '--gegenprobe', ROOT + '/dist/der-block-karte3.html'], 'browser'),
-              ('Fahren rundum in der Spieldatei (Ego, Armaturen, Kamera, Spuren, Ton, Aufprall)', ['node', ROOT + '/test/k3-cockpit-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
+              ('Fahren rundum in der Spieldatei (Ego, Armaturen, Automatik, Kamera, Spuren, Ton, Aufprall)', ['node', ROOT + '/test/k3-cockpit-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Flug-Sicht', ['node', ROOT + '/test/k3-flug.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Ladetest „Neu zum Testen“', ['node', ROOT + '/test/karte3-lade.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser')]
     return S

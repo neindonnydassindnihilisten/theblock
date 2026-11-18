@@ -56,7 +56,7 @@
       const B = F.B, M_ = B.meta; if (!B.has('dash') || !B.has('lenkrad')) return; const S = min(W, H), skin = F.haut || HAUT, sl = F.aermel || AERMEL;
       if (c.gear !== F.cGear) { if (F.cGear !== undefined) F.shT = .7; F.cGear = c.gear; } F.shT = max(0, (F.shT || 0) - dt);
       if (F.sender !== F.cSt) { if (F.cSt !== undefined) F.tipT = .8; F.cSt = F.sender; } F.tipT = max(0, (F.tipT || 0) - dt);
-      const sp = hypot(c.vx || 0, c.vy || 0), gt = (GEARS[c.gear] || GEARS[1]).top, top = c.d.top || 9;
+      const sp = hypot(c.vx || 0, c.vy || 0), gt = c.gangAnteil !== undefined ? c.gangAnteil : (GEARS[c.gear] || GEARS[1]).top, top = c.d.top || 9;   /* gangAnteil: Fahren Fassung 5 (Gänge 1–4) */
       F.speedN = lerp(F.speedN || 0, clamp(sp / (top * 1.15), 0, 1), min(1, dt * 6));
       F.rpmN = lerp(F.rpmN || 0, clamp(.12 + sp / (top * gt) * .78 + (c.thr > 0 ? .08 : 0) + sin(t * 31) * .006, 0, 1), min(1, dt * 5));
       const bump = sin(t * 13) * S * .002 * min(1, sp / 3);
@@ -102,10 +102,14 @@
     },
   };
 
+  // Kulissen: alt (1 oben links, 2 unten links, 3 oben rechts, R unten rechts) und vier Gänge (1/2 links, 3/4 Mitte, R rechts unten; eigene Wahl 18.11.)
+  const SCHALTUNG3 = { pos: { 1: [70, 268], 2: [70, 428], 3: [190, 268], R: [190, 428] }, gassen: (P, m) => [[P[1], P[2]], [P[3], P.R], [[70, m], [190, m]]], schrift: (k, x) => (x < 130 ? -34 : 34) };
+  const SCHALTUNG4 = { pos: { 1: [68, 280], 2: [68, 418], 3: [130, 280], 4: [130, 418], R: [192, 418] }, gassen: (P, m) => [[P[1], P[2]], [P[3], P[4]], [[192, m], P.R], [[68, m], [192, m]]], schrift: (k, x) => (x < 100 ? -32 : 30) };
   // ---------- Armaturen am rechten Rand (Dash): Lenkrad dreht mit, Schaltknüppel fährt durch die H-Kulisse ----------
   class Armaturen {
     // Kulisse: 1 oben links, 2 unten links, 3 oben rechts, R unten rechts; Leerlaufgasse in der Mitte
-    constructor(zufall) { this.wa = 0; this.pos = { 1: [70, 268], 2: [70, 428], 3: [190, 268], R: [190, 428] }; this.mid = 348; [this.kx, this.ky] = this.pos[1]; this.rnd = zufall || ((a, b) => a + random() * (b - a)); }
+    // schaltung: Lage der Gänge, Gassen und Beschriftung; ohne Angabe die Kulisse des alten Spiels (1 2 3 R), mit SCHALTUNG4 vier Gänge und R (Fahren Fassung 5)
+    constructor(zufall, schaltung) { const S = schaltung || SCHALTUNG3; this.wa = 0; this.pos = Object.assign({}, S.pos); this.mid = 348; this.S = S; [this.kx, this.ky] = this.pos[1]; this.rnd = zufall || ((a, b) => a + random() * (b - a)); }
     // Antippen: Lage im Bild (0–260 × 0–470) → Gang oder null (oben ist das Lenkrad)
     klick(x, y) { if (y < 200) return null; let best = null, bd = 1e9; for (const k in this.pos) { const [px, py] = this.pos[k], d = hypot(px - x, py - y); if (d < bd) { bd = d; best = k; } } return best ? (best === 'R' ? 'R' : +best) : null; }
     wob(g, f, n = 2) { for (let i = 0; i < n; i++) { g.save(); g.translate(this.rnd(-.8, .8), this.rnd(-.8, .8)); f(i); g.restore(); } }
@@ -130,9 +134,10 @@
       g.save(); g.fillStyle = paper; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.roundRect ? g.roundRect(18, 222, 224, 236, 22) : g.rect(18, 222, 224, 236); g.fill(); g.stroke();
       g.strokeStyle = 'rgba(42,120,214,.18)'; g.lineWidth = 1.5; for (let x = 30; x < 240; x += 18) { g.beginPath(); g.moveTo(x, 226); g.lineTo(x, 454); g.stroke(); } for (let y = 234; y < 456; y += 18) { g.beginPath(); g.moveTo(22, y); g.lineTo(238, y); g.stroke(); }
       const P = this.pos, slot = (a, b) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
-      this.wob(g, i => { g.strokeStyle = ink; g.lineWidth = i ? 2 : 15; g.globalAlpha = i ? .5 : .85; slot(P[1], P[2]); slot(P[3], P.R); slot([70, this.mid], [190, this.mid]); });
+      this.wob(g, i => { g.strokeStyle = ink; g.lineWidth = i ? 2 : 15; g.globalAlpha = i ? .5 : .85; for (const [a, b] of this.S.gassen(P, this.mid)) slot(a, b); });
       g.fillStyle = ink; g.font = 'bold 34px "Permanent Marker","Caveat",cursive'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      for (const k in P) { const [x, y] = P[k], on = String(c.gear || 1) === k; g.fillStyle = on ? (k === 'R' ? '#d12f2b' : col) : 'rgba(38,38,42,.55)'; g.fillText(k, x + (x < 130 ? -34 : 34), y); }
+      for (const k in P) { const [x, y] = P[k], on = String(c.gear || 1) === k; g.fillStyle = on ? (k === 'R' ? '#d12f2b' : col) : 'rgba(38,38,42,.55)'; g.fillText(k, x + this.S.schrift(k, x), y); }
+      if (c.auto) { g.save(); g.font = 'bold 22px "Permanent Marker","Caveat",cursive'; g.fillStyle = col; g.fillText('AUTOMATIK', 130, 240); g.restore(); }
       // Knüppel: Stange von der Mitte, Kugel mit Gang
       const bx = 130, by = this.mid; g.strokeStyle = '#555'; g.lineWidth = 10; g.beginPath(); g.moveTo(bx + (this.kx - bx) * .35, by + (this.ky - by) * .35); g.lineTo(this.kx, this.ky); g.stroke();
       g.fillStyle = 'rgba(30,32,40,.25)'; g.beginPath(); g.ellipse(this.kx + 4, this.ky + 6, 26, 22, 0, 0, TAU); g.fill();
@@ -211,13 +216,13 @@
       if (this.nextT < c.currentTime) this.nextT = c.currentTime + .02;
       while (this.nextT < c.currentTime + .18) { st.step(this, this.step % 16, (this.step / 16 | 0) % st.loop, this.nextT, d); this.nextT += d; this.step++; } },
     // Game.audio am Steuer: Drehzahl aus Tempo und Gang, Tonhöhe je Wagen und Gang, Quietschen ab 2,4 Kacheln/s Querschlupf
-    fahrt(c) { const sp = hypot(c.vx, c.vy), gr = c.gear ? GEARS[c.gear] : null; let gear, rpm;
-      if (gr) { gear = c.gear === 'R' ? 0 : c.gear; rpm = clamp(sp / (c.d.top * (c.gear === 'R' ? .42 : gr.top)), 0, 1.05); } else { gear = 0; rpm = 0; }
+    fahrt(c) { const sp = hypot(c.vx, c.vy), gr = c.gear ? (c.gangAnteil !== undefined ? { top: c.gangAnteil } : GEARS[c.gear]) : null; let gear, rpm;   /* gangAnteil: Fahren Fassung 5 (Gänge 1–4) */
+      if (gr) { gear = c.gear === 'R' ? 0 : c.gear; rpm = clamp(sp / (c.d.top * (c.gear === 'R' && c.gangAnteil === undefined ? .42 : gr.top)), 0, 1.05); } else { gear = 0; rpm = 0; }
       const pitch = (c.d.mass > 2 ? .6 : c.d.sport ? 1.3 : 1) * (1 + gear * .09);
       this.setEngine(true, rpm, abs(c.thr), pitch); this.setScreech(c.slip > 2.4 && !(c.z > .05) ? (c.slip - 2.4) * .035 : 0); return { gear, rpm }; },
     still() { this.setEngine(false, 0, 0); this.setScreech(0); },
   };
 
-  const api = { Bilder, Ego, Armaturen, Ton, STATIONS, GEARS, HAUT, AERMEL, CREW, RNG, hatch };
+  const api = { Bilder, Ego, Armaturen, Ton, STATIONS, GEARS, SCHALTUNG3, SCHALTUNG4, HAUT, AERMEL, CREW, RNG, hatch };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Cockpit: api });
 })(typeof window !== 'undefined' ? window : globalThis);

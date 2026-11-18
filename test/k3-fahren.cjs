@@ -1,71 +1,99 @@
-// THE BLOCK – Fahrphysik Karte 3 ohne Welt (Fassung 3: Physik des alten Spiels; Auftrag 2026-11-18-1404, Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 8).
+// THE BLOCK – Fahrphysik Karte 3 ohne Welt, Fassung 5 (Auftrag 2026-11-18-1544, Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitte 10 und 11).
 // Aufruf: node test/k3-fahren.cjs [--gegenprobe]
-// Vergleich ist die echte Formel aus alt/src/40-world.js (stepCar, CARS, GEARS – aus der Datei gelesen und mit Platzhaltern ausgeführt, ohne Welt);
-// die Eingabe wie in alt/src/60-game.js (Lenkung weich mit dt·12, im R-Gang Gas rückwärts). 1 Kachel = 2,5 m.
-// Prüft: (1) gleich bei jeder Bildrate; (2) Treue: Bahn auf Karte 3 höchstens 5 cm neben der alten Formel; (3) Spitze je Gang 42/70/100 %, S bremst nur, R fährt rückwärts;
-// (4) Handbremse erzeugt Querschlupf über 2 m/s. --gegenprobe: Haftung um 10 % verstellt – dann muss die Treue verletzt sein.
-const fs = require('fs'), path = require('path');
+// Ziel seit 15:37: „bisschen realistisch und spaß machen wie in gta“ – Zielwerte angelehnt (Abschnitt 10), nicht mehr die Formel des alten Spiels.
+// Prüft:
+//  1 gleich bei jeder Bildrate (20 / 60 / 144 Bilder/s, Lage nach 20 s höchstens 0,1 m auseinander)
+//  2 Gänge 1–4 von Hand: Spitze je Gang steigt, Spitze im 4. Gang 110–130 km/h; R fährt rückwärts (höchstens 40 km/h); S im Stand bewegt nichts
+//  3 0–50 km/h mit Hochschalten in 3,5–4,5 s; mit Automatik in 3,5–5 s, Automatik schaltet hoch bis Gang 4
+//  4 Bremsweg aus 50 km/h 10–13 m
+//  5 Kurve: Vollausschlag bei 60 km/h – Querbeschleunigung 0,7–1,1 g, Schwimmwinkel unter 30° (kein Dreher ohne Handbremse)
+//  6 Drift: aus 50 km/h Handbremse und Lenken 0,6 s → Drehung über 60° in 1,5 s; dann Gegenlenken mit Gas → nach höchstens 4 s wieder geradeaus (Schwimmwinkel < 10°), insgesamt unter 180°
+//  7 Handbremse aus 70 km/h: Querschlupf über 2 m/s
+//  8 Verzögerung: Lenken wirkt im nächsten Bild auf die gezeichnete Lage (60 Bilder/s, höchstens 1 Bild)
+//  9 Werte in echten Einheiten: Masse in kg, Lenkeinschlag 30–35° (re3-studie.md Abschnitt 28)
+// 10 Federung: Nicken beim Bremsen, Überschwingen danach, Rollen in der Kurve
+// 11 Spuren: Rutschen beim Drift, nicht beim ruhigen Fahren
+// --gegenprobe: Bremse halbiert und Haftung hinten verdreifacht – dann müssen Bremsweg und Drift anschlagen.
 const GEGEN = process.argv.includes('--gegenprobe');
-const F = require('../src/k3/fahren.js'), M = F.KACHEL;
-
-// --- die alte Formel, gelesen aus alt/src/40-world.js ---
-function alteFormel() {
-  const src = fs.readFileSync(path.join(__dirname, '../alt/src/40-world.js'), 'utf8'), L = src.split('\n');
-  const kopf = L.slice(L.findIndex(z => z.startsWith('const CARS={')), L.findIndex(z => z.startsWith('const GEARS=')) + 1).join('\n');
-  const i = src.indexOf('function stepCar(c,dt){'), j = src.indexOf('\nfunction ', i + 10), step = src.slice(i, j);
-  const { cos, sin, hypot, abs, exp, min, max, sqrt, atan2 } = Math; const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
-  const GANGS = [0, 1, 2, 3].map(() => ({ color: '#000', dark: '#000' })), PREIS = { schrott: {} };
-  const Game = { car: null, seat: 'drive', t: 0, onLand() {}, onJump() {}, slowmo() {} }, World = { L: { w: 1e9, h: 1e9 }, chunks: { mark() {} } }, Fx = {}, Snd = { play() {} }, T = { WATER: -99, RAMPN: -50, RAMPW: -49 };
-  const tileAt = () => 0, surfaceAt = () => 1, isOnScreen = () => false, collideTiles = () => {}, carStatus = () => {}, sinkCar = () => {}, damageCar = () => {}, angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), DIRS = [], rnd = () => 0, random = () => 1;
-  return eval(kopf.replace(/^const /gm, 'var ') + '\n' + step + '\n;({ CARS, GEARS, stepCar, Game })');
-}
-const A = alteFormel();
-
-// Eingabefolge (Spielzeit t): Gänge hoch, Lenken, Handbremse, Bremsen, Runterschalten (Motorbremse), R-Gang
-const folge = t => {
-  const gang = t < 3 ? 1 : t < 6 ? 2 : t < 12 ? 3 : t < 15 ? 1 : 'R';
-  return { gang, gas: (t < 11 || (t > 12.5 && t < 14) || t > 15.5) ? 1 : 0, brems: t >= 11 && t < 12 ? 1 : 0, lenk: t > 7 ? Math.sin(t * 0.9) : 0, hand: t > 9 && t < 9.7 };
-};
-// alte Formel mit derselben Eingabe, Schritt 1/120 s; Lage alle 1/30 s
-function alteFahrt(dauer) {
-  const c = { d: A.CARS.klammer, x: 1000, y: 1000, a: -Math.PI / 2, vx: 0, vy: 0, av: 0, z: 0, gear: 1, thr: 0, brk: 0, steer: 0, hb: false, driver: 1 }; A.Game.car = c;
-  const bahn = [], h = 1 / 120;
-  for (let n = 0; n < Math.round(dauer * 120); n++) { const e = folge(Math.floor(n / 4) / 30); c.gear = e.gang; c.thr = c.gear === 'R' ? -e.gas : e.gas; c.brk = e.brems; c.steer += (e.lenk - c.steer) * Math.min(1, h * 12); c.hb = e.hand;
-    A.stepCar(c, h); if (n % 4 === 3) bahn.push([c.x * M, c.y * M]); }
-  return bahn;
-}
+const F = require('../src/k3/fahren.js');
+const W0 = F.WAGEN.klammer, W = GEGEN ? Object.assign({}, W0, { bremse: (W0.bremse || 0) * .5, haftung_hinten: (W0.haftung_hinten || 1) * 3 }) : W0;
 const frei = { frei: () => true, punktFrei: () => true };
-function fahrt(dauer, bild, werte) { const k = F.neuesAuto(werte || F.WAGEN.klammer, 1000 * M, 1000 * M, 0), L = new F.Lenker(k); let t = 0; while (t < dauer - 1e-9) { L.vorlauf(bild, folge, frei); t += bild; } return k; }
-const f = [], z = [];
-// (2) Treue: Schritt für Schritt (1/30 s) vergleichen
-{ const alt = alteFahrt(20), werte = GEGEN ? Object.assign({}, F.WAGEN.klammer, { grip: F.WAGEN.klammer.grip * 1.1 }) : F.WAGEN.klammer;
-  const k = F.neuesAuto(werte, 1000 * M, 1000 * M, 0), L = new F.Lenker(k); let ab = 0;
-  for (let i = 0; i < alt.length; i++) { L.vorlauf(1 / 30, folge, frei); ab = Math.max(ab, Math.hypot(k.x - alt[i][0], k.y - alt[i][1])); }
-  z.push(`Treue zur alten Formel über 20 s (Gänge, Lenken, Handbremse, Bremse, Runterschalten, R): höchstens ${ab.toFixed(3)} m auseinander (Soll ≤ 0,05)`);
-  if (!(ab <= 0.05)) f.push('Treue'); }
-if (GEGEN) { const ok = f.includes('Treue'); console.log(z.join('\n')); console.log(ok ? 'GEGENPROBE: schlägt an' : 'GEGENPROBE: schlägt NICHT an'); process.exit(ok ? 0 : 1); }
-// (1) Bildrate
-{ const a = fahrt(20, 1 / 20), b = fahrt(20, 1 / 60), c = fahrt(20, 1 / 144);
-  const ab = Math.max(Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(c.x - b.x, c.y - b.y));
-  z.push(`Bildrate: Lage nach 20 s bei 20 / 60 / 144 Bildern je Sekunde bis ${ab.toFixed(3)} m auseinander (Soll ≤ 0,1)`); if (!(ab <= 0.1)) f.push('Bildrate'); }
-// (3) Gänge: Spitze je Gang, S bremst nur, R rückwärts
-{ const W = F.WAGEN.klammer, spitze = W.top * M; const v = [], va = [];
-  for (const g of [1, 2, 3]) { const k = F.neuesAuto(W, 0, 0, 0), L = new F.Lenker(k); for (let i = 0; i < 30 * 25; i++) L.vorlauf(1 / 30, { gang: g, gas: 1 }, frei); v.push(F.laengs(k));
-    const c = { d: A.CARS.klammer, x: 1000, y: 1000, a: 0, vx: 0, vy: 0, av: 0, z: 0, gear: g, thr: 1, brk: 0, steer: 0, hb: false, driver: 1 }; A.Game.car = c; for (let n = 0; n < 120 * 25; n++) A.stepCar(c, 1 / 120); va.push(Math.hypot(c.vx, c.vy) * M); }
-  // Soll: wie die alte Formel (± 1 %); dort bremst der Luftwiderstand vor der Spitze, darum nicht ganz 42/70/100 %
-  z.push(`Spitze je Gang: ${v.map((x, i) => (i + 1) + ': ' + Math.round(x * 3.6) + ' km/h (' + Math.round(x / spitze * 100) + ' %; alte Formel ' + Math.round(va[i] * 3.6) + ')').join(', ')}`);
-  if (v.some((x, i) => Math.abs(x - va[i]) > va[i] * .01)) f.push('Gänge');
-  const k = F.neuesAuto(W, 0, 0, 0), L = new F.Lenker(k); for (let i = 0; i < 90; i++) L.vorlauf(1 / 30, { gang: 1, brems: 1 }, frei);
-  const sNur = F.laengs(k); for (let i = 0; i < 90; i++) L.vorlauf(1 / 30, { gang: 'R', gas: 1 }, frei); const r = F.laengs(k);
-  z.push(`S im Stand: ${sNur.toFixed(2)} m/s (Soll 0), R-Gang mit Gas: ${r.toFixed(1)} m/s (Soll < −1)`); if (Math.abs(sNur) > 0.01 || !(r < -1)) f.push('Bremse/Rückwärts'); }
-// (4) Handbremse: Querschlupf
-{ const k = F.neuesAuto(F.WAGEN.klammer, 0, 0, 0), L = new F.Lenker(k); for (let i = 0; i < 30 * 8; i++) L.vorlauf(1 / 30, { gang: 3, gas: 1 }, frei);
-  const v0 = F.laengs(k); let schlupf = 0; for (let i = 0; i < 30; i++) { L.vorlauf(1 / 30, { gang: 3, gas: 0, lenk: 1, hand: true }, frei); schlupf = Math.max(schlupf, Math.abs(F.seit(k))); }
-  z.push(`Handbremse aus ${Math.round(v0 * 3.6)} km/h: Querschlupf bis ${schlupf.toFixed(1)} m/s (Soll > 2)`); if (!(schlupf > 2)) f.push('Handbremse'); }
-// zur Auskunft: Werte der Rostlaube in Metern
-{ const W = F.WAGEN.klammer; const k = F.neuesAuto(W, 0, 0, 0), L = new F.Lenker(k); let t = 0, g = 1;
-  while (F.laengs(k) < 50 / 3.6 && t < 20) { g = F.laengs(k) > W.top * M * .4 ? (F.laengs(k) > W.top * M * .68 ? 3 : 2) : 1; L.vorlauf(1 / 30, { gang: g, gas: 1 }, frei); t += 1 / 30; }
-  const x0 = k.x, y0 = k.y; let n = 0; while (F.laengs(k) > 0.05 && n++ < 900) L.vorlauf(1 / 30, { gang: g, brems: 1 }, frei);
-  z.push(`Auskunft Rostlaube: 0–50 km/h in ${t.toFixed(1)} s (mit Hochschalten), Bremsweg aus 50 km/h ${Math.hypot(k.x - x0, k.y - y0).toFixed(1)} m`); }
-console.log(z.join('\n')); console.log(f.length ? 'FAHREN: ' + f.length + ' Befunde (' + f.join(', ') + ')' : 'FAHREN: ok');
+const kmh = v => v * 3.6, f = [], z = [];
+const neu = (b = 0) => { const k = F.neuesAuto(W, 0, 0, b); return { k, L: new F.Lenker(k) }; };
+const tempo = k => Math.hypot(k.vx, k.vy), schwimm = k => Math.atan2(F.seit(k), Math.max(.5, Math.abs(F.laengs(k))));
+const fahre = (A, sek, ein, bild = 1 / 60, je) => { for (let t = 0; t < sek - 1e-9; t += bild) { A.L.vorlauf(bild, ein, frei); if (je && je(t + bild) === false) break; } };
+const auto = (k, an) => typeof F.automatik === 'function' && F.automatik(k, an);
+// Anfahren mit Hochschalten bei 92 % der Gangspitze (aus Prüfung 2), bis Tempo v; gibt die Zeit zurück
+function anfahren(A, v, spitzen) { let g = 1, t = 0; const zeit = 30;
+  while (t < zeit && tempo(A.k) < v) { if (spitzen[g] && g < 4 && tempo(A.k) > spitzen[g] * .92) g++; fahre(A, 1 / 60, { gas: 1, gang: g }); t += 1 / 60; }
+  return { t, g }; }
+
+// 1 Bildrate
+{ const folge = t => ({ gang: t < 3 ? 1 : t < 6 ? 2 : t < 10 ? 3 : t < 13 ? 4 : t < 16 ? 2 : 'R', gas: (t < 11 || t > 12.5) ? 1 : 0, brems: t >= 11 && t < 12 ? 1 : 0, lenk: t > 7 ? Math.sin(t * .9) : 0, hand: t > 9 && t < 9.7 });
+  const lage = bild => { const A = neu(); for (let t = 0; t < 20 - 1e-9; t += bild) A.L.vorlauf(bild, folge, frei); return A.k; };
+  const a = lage(1 / 20), b = lage(1 / 60), c = lage(1 / 144), ab = Math.max(Math.hypot(a.x - b.x, a.y - b.y), Math.hypot(c.x - b.x, c.y - b.y));
+  z.push(`1 Bildrate: Lage nach 20 s bei 20 / 60 / 144 Bildern/s bis ${ab.toFixed(3)} m auseinander (Soll ≤ 0,1)`); if (!(ab <= .1)) f.push('Bildrate'); }
+// 2 Gänge
+const spitzen = {};
+{ for (const g of [1, 2, 3, 4]) { const A = neu(); fahre(A, 40, { gas: 1, gang: g }); spitzen[g] = tempo(A.k); }
+  const A = neu(); let g = 1; for (let t = 0; t < 45; t += 1 / 60) { if (g < 4 && tempo(A.k) > spitzen[g] * .92) g++; fahre(A, 1 / 60, { gas: 1, gang: g }); } const spitze = tempo(A.k);
+  const steigt = spitzen[1] < spitzen[2] && spitzen[2] < spitzen[3] && spitzen[3] < spitzen[4];
+  z.push(`2 Gänge von Hand: Spitze je Gang ${[1, 2, 3, 4].map(g => g + ': ' + kmh(spitzen[g]).toFixed(0)).join(', ')} km/h (Soll steigend), mit Hochschalten ${kmh(spitze).toFixed(0)} km/h (Soll 110–130)`);
+  if (!steigt) f.push('Gänge steigen nicht'); if (!(kmh(spitze) >= 110 && kmh(spitze) <= 130)) f.push('Spitze');
+  const B = neu(); fahre(B, 3, { gang: 1, brems: 1 }); const sNur = F.laengs(B.k); fahre(B, 20, { gang: 'R', gas: 1 }); const r = F.laengs(B.k);
+  z.push(`  S im Stand ${sNur.toFixed(3)} m/s (Soll 0), R-Gang mit Gas ${kmh(r).toFixed(0)} km/h (Soll rückwärts, höchstens 40)`); if (Math.abs(sNur) > .01 || !(r < -1) || kmh(-r) > 40) f.push('Stand/Rückwärts'); }
+// 3 Anfahren
+{ const A = neu(), r = anfahren(A, 50 / 3.6, spitzen);
+  const B = neu(); let t = 0, gmax = 1, ok = auto(B.k, true) !== false && typeof F.automatik === 'function';
+  if (ok) { while (t < 20 && tempo(B.k) < 50 / 3.6) { fahre(B, 1 / 60, { gas: 1 }); t += 1 / 60; } fahre(B, 25, { gas: 1 }, 1 / 60, () => { gmax = Math.max(gmax, +B.k.c.gear || 0); }); }
+  z.push(`3 0–50 km/h von Hand ${r.t.toFixed(1)} s (Soll 3,5–4,5), mit Automatik ${ok ? t.toFixed(1) + ' s, schaltet bis Gang ' + gmax : 'FEHLT'} (Soll 3,5–5, bis 4)`);
+  if (!(r.t >= 3.5 && r.t <= 4.5)) f.push('0–50 von Hand'); if (!ok || !(t >= 3.5 && t <= 5) || gmax !== 4) f.push('Automatik'); }
+// 4 Bremsweg
+{ const A = neu(); anfahren(A, 50 / 3.6, spitzen); const x0 = A.k.x, y0 = A.k.y; let g = A.k.c && A.k.c.gear || 3;
+  fahre(A, 8, { brems: 1, gang: g }, 1 / 60, () => tempo(A.k) > .05); const s = Math.hypot(A.k.x - x0, A.k.y - y0);
+  z.push(`4 Bremsweg aus 50 km/h: ${s.toFixed(1)} m (Soll 10–13)`); if (!(s >= 10 && s <= 13)) f.push('Bremsweg'); }
+// 5 Kurve
+// Querbeschleunigung aus der Drehung der Bewegungsrichtung (nicht der Wagennase – beim Rutschen dreht die Nase schneller als die Bahn)
+{ const A = neu(); anfahren(A, 60 / 3.6, spitzen); let qmax = 0, smax = 0, vor = Math.atan2(A.k.vy, A.k.vx); const g = A.k.c && A.k.c.gear || 3;
+  fahre(A, 3, { lenk: 1, gas: .5, gang: g }, 1 / 60, () => { const th = Math.atan2(A.k.vy, A.k.vx); let db = th - vor; db = Math.atan2(Math.sin(db), Math.cos(db)); vor = th; qmax = Math.max(qmax, Math.abs(db * 60) * tempo(A.k) / 9.81); smax = Math.max(smax, Math.abs(schwimm(A.k))); });
+  z.push(`5 Kurve bei 60 km/h, Vollausschlag: bis ${qmax.toFixed(2)} g quer (Soll 0,7–1,1), Schwimmwinkel bis ${(smax * 57.3).toFixed(0)}° (Soll < 30)`);
+  if (!(qmax >= .7 && qmax <= 1.1)) f.push('Kurve'); if (!(smax < 30 / 57.3)) f.push('Kurve dreht sich'); }
+// 6 Drift
+{ const A = neu(); anfahren(A, 50 / 3.6, spitzen); const g = A.k.c && A.k.c.gear || 3, b0 = A.k.b; let dreh = 0, vor = b0, t = 0, d15 = 0, zurueck = null;
+  fahre(A, 6, () => (t < .6 ? { lenk: 1, hand: 1, gang: g } : { lenk: Math.max(-1, Math.min(1, 2.5 * schwimm(A.k))), gas: .6, gang: g }), 1 / 60, () => {
+    t += 1 / 60; let db = A.k.b - vor; db = Math.atan2(Math.sin(db), Math.cos(db)); vor = A.k.b; dreh += db; if (t <= 1.5) d15 = Math.max(d15, Math.abs(dreh));
+    if (t > 1 && zurueck === null && Math.abs(schwimm(A.k)) < 10 / 57.3 && Math.abs(db * 60) < .3) zurueck = t; });
+  z.push(`6 Drift aus 50 km/h: Drehung in 1,5 s ${(d15 * 57.3).toFixed(0)}° (Soll > 60), wieder geradeaus nach ${zurueck === null ? 'NIE' : zurueck.toFixed(1) + ' s'} (Soll ≤ 4,6), insgesamt ${(Math.abs(dreh) * 57.3).toFixed(0)}° (Soll < 180)`);
+  if (!(d15 > 60 / 57.3) || zurueck === null || zurueck > 4.6 || !(Math.abs(dreh) < Math.PI)) f.push('Drift'); }
+// 7 Handbremse
+{ const A = neu(); anfahren(A, 70 / 3.6, spitzen); const g = A.k.c && A.k.c.gear || 3; let q = 0;
+  fahre(A, 1.5, { hand: 1, lenk: .6, gang: g }, 1 / 60, () => { q = Math.max(q, Math.abs(F.seit(A.k))); });
+  z.push(`7 Handbremse aus 70 km/h: Querschlupf bis ${q.toFixed(1)} m/s (Soll > 2)`); if (!(q > 2)) f.push('Handbremse'); }
+// 8 Verzögerung: zwei gleiche Fahrten, in einer wird bei Bild 120 gelenkt; ab welchem Bild unterscheidet sich die gezeichnete Lage?
+{ let maxB = 0; const auskunft = [];
+  for (const versatz of [0, 1, 2, 3, 4, 5]) {
+    const A = neu(), B = neu(); let erst = null;
+    for (let n = 0; n < 240; n++) { const ein = { gas: 1, gang: 2 }; A.L.vorlauf(1 / 60, ein, frei); B.L.vorlauf(1 / 60, n >= 120 + versatz / 6 ? Object.assign({ lenk: 1 }, ein) : ein, frei);
+      if (n >= 120 && erst === null && Math.abs(A.L.lage().b - B.L.lage().b) > 1e-9) erst = n - 120; }
+    maxB = Math.max(maxB, erst === null ? 99 : erst); auskunft.push(erst); }
+  const A = neu(); fahre(A, 2, { gas: 1, gang: 2 }); const b0 = A.L.lage().b; let ms = null; for (let n = 1; n < 60 && ms === null; n++) { A.L.vorlauf(1 / 60, { gas: 1, gang: 2, lenk: 1 }, frei); if (Math.abs(A.L.lage().b - b0) > .05) ms = n * 1000 / 60; }
+  z.push(`8 Verzögerung: Lenken sichtbar nach ${maxB} Bild(ern) (Soll ≤ 1); Auskunft: 0,05 rad Drehung nach ${ms === null ? '–' : ms.toFixed(0)} ms (altes Spiel 100 ms)`); if (!(maxB <= 1)) f.push('Verzögerung'); }
+// 10 Federung: Bremsen nickt nach vorn, Kurve rollt, nach dem Loslassen schwingt der Aufbau einmal über (Federbeine, re3-studie.md Abschnitt 6)
+{ const A = neu(); anfahren(A, 50 / 3.6, spitzen); const g = A.k.c && A.k.c.gear || 3; let pmin = 0, pnach = 0, rmax = 0;
+  fahre(A, 1, { brems: 1, gang: g }, 1 / 60, () => { pmin = Math.min(pmin, A.k.c.pitch || 0); });
+  fahre(A, 1, { gang: g }, 1 / 60, () => { pnach = Math.max(pnach, A.k.c.pitch || 0); });
+  const B = neu(); anfahren(B, 50 / 3.6, spitzen); fahre(B, 2, { lenk: .5, gas: .4, gang: g }, 1 / 60, () => { rmax = Math.max(rmax, Math.abs(B.k.c.roll || 0)); });
+  z.push(`10 Federung: Bremsen nickt bis ${pmin.toFixed(2)} (Soll < −0,5), danach schwingt es über bis ${pnach.toFixed(2)} (Soll > 0,02), Kurve rollt bis ${rmax.toFixed(2)} (Soll > 0,3)`);
+  if (!(pmin < -.5) || !(pnach > .02) || !(rmax > .3)) f.push('Federung'); }
+// 11 Spuren: beim Drift meldet der Wagen Rutschen (für Reifenspuren und Quietschen), beim ruhigen Fahren nicht
+{ const A = neu(); anfahren(A, 50 / 3.6, spitzen); const g = A.k.c.gear; A.k.c.rutschte = false; fahre(A, 3, { gas: .3, gang: g }); const ruhig = !!A.k.c.rutschte;
+  fahre(A, .6, { lenk: 1, hand: 1, gang: g }); const drift = !!A.k.c.rutschte;
+  z.push(`11 Spuren: ruhig geradeaus ${ruhig ? 'rutscht (FALSCH)' : 'kein Rutschen'}, Handbremse in der Kurve ${drift ? 'rutscht' : 'KEIN Rutschen'}`); if (ruhig || !drift) f.push('Spuren'); }
+// 9 Einheiten
+{ const ok = W0.masse > 300 && W0.masse < 3000 && W0.lenk_grad >= 30 && W0.lenk_grad <= 35;
+  z.push(`9 Werte: Masse ${W0.masse ?? '–'} kg, Lenkeinschlag ${W0.lenk_grad ?? '–'}° (Soll 30–35), Spitze ${W0.spitze_kmh ?? '–'} km/h`); if (!ok) f.push('Werte in echten Einheiten'); }
+
+if (GEGEN) { const ok = f.includes('Bremsweg') && f.includes('Drift'); console.log(z.join('\n')); console.log(ok ? 'GEGENPROBE: schlägt an' : 'GEGENPROBE: schlägt NICHT an (' + f.join(', ') + ')'); process.exit(ok ? 0 : 1); }
+console.log(z.join('\n'));
+console.log(f.length ? 'FAHREN: FEHLER ' + f.join(', ') : 'FAHREN: ok');
 process.exit(f.length ? 1 : 0);

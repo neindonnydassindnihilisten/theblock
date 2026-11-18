@@ -1,128 +1,157 @@
-// THE BLOCK – Fahren Karte 3, Fassung 4 (Neigen und Rutschen dazu, Auftrag 2026-11-18-1432); Fassung 3: Fahrphysik des alten Spiels (Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“;
-// Ausnahme von der Regel 13.11. nur für das Fahren – Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 8).
-// Übertragen aus alt/src/40-world.js (CARS mit Zuschlägen, GEARS, stepCar ohne Turbo/Luft/Rampen; Neigen und Rutschen seit Fassung 4, collideTiles ohne Schaden)
-// und alt/src/60-game.js (Eingabe: Gas, Bremse, Gänge 1/2/3/R, Lenkung weich mit dt·12, Handbremse). Nitro weggelassen (Wunsch 14:04).
-// Gerechnet wird intern in Kacheln mit den alten Zahlen, nach außen in Metern: 1 Kachel = 2,5 m (Rostlaube 1,408 Kacheln ↔ Kleinwagen 3,6 m).
-// Lage außen wie im Motor: x nach rechts, y = Welt-z nach unten; Richtung b mit vorwärts (sin b, −cos b). Intern wie im alten Spiel: Winkel a = b − π/2, vorwärts (cos a, sin a).
+// THE BLOCK – Fahren Karte 3, Fassung 5 (Auftrag 2026-11-18-1544; Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitte 10 und 11).
+// Ziel (Projektinhaber 15:37): „bisschen realistisch sein und spaß machen wie in gta“ – Werte angelehnt, nicht genau echt.
+// Vorbild GTA 3 (re3-studie.md Abschnitte 6 und 28): Wagen mit zwei Achsen und Reifen, Gewicht wandert beim Bremsen nach vorn und beim Gasgeben
+// nach hinten, Handbremse lässt das Heck kommen, Federung für Nicken und Rollen, Fahrwerte als Tabelle in echten Einheiten.
+// Gänge 1–4 von Hand und R (Wunsch 15:44), Automatik als Wahl. Eingabe wirkt in jedem Teilschritt (1/120 s) – keine Verzögerung durch den Spielschritt.
+// Handbremse: bremst hinten stark und nimmt Seitenhaftung (nicht ganz gesperrt). Fassung 3/4 (Physik des alten Spiels) steht in git vor diesem Auftrag.
+// Lage außen wie im Motor: x nach rechts, y = Welt-z nach unten; Richtung b mit vorwärts (sin b, −cos b), rechts (cos b, sin b); Drehrate r = db/dt (positiv = nach rechts).
 // Welt von außen (in Metern): welt.frei(x, y, b) – steht der Wagen so frei?; welt.punktFrei(x, y) – Punkt frei?; welt.boden(x, y) – Haftung des Untergrunds (1 Straße, 0,8 Gras).
+// Für Ego am Steuer, Armaturen, Ton und Spuren (src/k3/cockpit.js, Motor) gibt es k.c in den Einheiten des alten Spiels (1 Kachel = 2,5 m).
 (function (wurzel) {
   'use strict';
-  const KACHEL = 2.5, SCHRITT = 1 / 30, TEILE = 4;
-  const { cos, sin, hypot, abs, exp, min, max, sqrt, atan2 } = Math;
+  const KACHEL = 2.5, SCHRITT = 1 / 120, G = 9.81;
+  const { cos, sin, hypot, abs, min, max, sqrt, atan, atan2, tanh, sign } = Math;
   const clamp = (v, a, b) => max(a, min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
-  // Wagen des alten Spiels (alt/src/40-world.js CARS; Namen vom Projektinhaber), in Kacheln; Zuschläge wie dort: Länge, Breite × 1,6; Spitze × 1,18; Anzug × 1,14; Bremse × 1,15; Rutschgrenze nach Masse
-  const ROH = {
-    klammer: ['Rostlaube', .88, .46, .7, 5.4, 7, 3.5, 8, 16], kritz: ['Kiste', 1.06, .52, 1, 7.2, 9.4, 3.2, 7.5, 16], limo: ['Dicker Schlitten', 1.46, .56, 1.5, 7, 11.4, 2.6, 7, 15],
-    sport: ['Turbo GT', 1.08, .54, .95, 15, 16.5, 3.4, 7.6, 19], van: ['Boombox Van', 1.26, .6, 1.6, 5.6, 8, 2.6, 6.8, 13], taxi: ['Nachttaxi', 1.08, .53, 1.1, 8.6, 11.2, 3.1, 7.5, 16],
-    bus: ['Linie 9', 2.2, .7, 3, 3.4, 6.2, 1.9, 6.5, 11], truck: ['Betonlaster', 2, .7, 3.4, 3.2, 6, 1.9, 6.4, 10], moped: ['Mofa', .74, .28, .35, 10, 9.6, 4.2, 9, 18],
-    eis: ['Eiswagen', 1.24, .6, 1.4, 5, 7, 2.7, 7, 13], sani: ['Krankenwagen', 1.3, .6, 1.5, 8.4, 11, 2.8, 7.2, 15], cop: ['Streifenwagen', 1.12, .54, 1.25, 6.6, 9.2, 3.2, 8, 18],
-    panzer: ['Räumpanzer', 1.55, .86, 7, 3.4, 5, 1.8, 11, 14], kuli: ['Kings Coupé', 1.14, .54, 1.1, 11, 13.6, 3.2, 7.8, 17], filz: ['Yard Pickup', 1.22, .58, 1.4, 8.4, 10.8, 2.9, 7.2, 15],
-    leucht: ['Bomber Buggy', .98, .56, .9, 12.5, 14.2, 3.5, 7.2, 16], crew: ['Crew-Schlitten', 1.2, .56, 1.2, 12, 14, 3.2, 8, 18] };
-  const WAGEN = {};
-  for (const k in ROH) { const [name, len, wid, mass, acc, top, turn, grip, brake] = ROH[k];
-    WAGEN[k] = { name, len: +(len * 1.6).toFixed(3), wid: +(wid * 1.6).toFixed(3), mass, acc: acc * 1.14, top: top * 1.18, turn, grip, brake: brake * 1.15,
-      slide: k === 'panzer' ? 9 : mass > 2.5 ? 3 : mass > 1.45 ? 3.6 : k === 'moped' ? 3.2 : k === 'sport' ? 4.6 : 4.2 }; }
-  // Gänge (alt GEARS): Anteil der Spitze, Anzug, Anzug aus dem Stand
-  const GAENGE = { R: { top: 1, acc: 1 }, 1: { top: .42, acc: 1.2 }, 2: { top: .7, acc: 1, lug: .75 }, 3: { top: 1, acc: .95, lug: .5 } };
+  // Fahrwerte in echten Einheiten (angelehnt; eigene Wahl im Bauzettel Abschnitt 11). gaenge: Anteil der Spitze, bei dem der Gang ausgeht; zug: Anzug im Gang (m/s²)
+  const GANG_ANTEIL = { 1: .36, 2: .6, 3: .84, 4: 1.06, R: .32 }, GANG_ZUG = { 1: 4.4, 2: 3.1, 3: 2.3, 4: 1.85, R: 2.6 };
+  const WAGEN = {
+    klammer: { name: 'Rostlaube', masse: 850, laenge: 3.6, breite: 1.5, radstand: 2.4, last_vorn: .56, schwerpunkt: .55, spitze_kmh: 120, bremse: 8.6,
+      lenk_grad: 33, haftung: 1.0, haftung_hinten: 1.1, handbremse_laengs: .6, handbremse_quer: .6, antrieb: 'hinten', luft: .3, rollen: .015, steif_vorn: 9, steif_hinten: 14 },
+  };
+  const GAENGE = { 1: 1, 2: 1, 3: 1, 4: 1, R: 1 };
+  function vtop(d) { return d.spitze_kmh / 3.6; }
+  function gangSpitze(d, g) { return vtop(d) * (GANG_ANTEIL[g] || 1); }
 
-  // Auto: c = Zustand in Kacheln (wie im alten Spiel), außen x, y, b, vx, vy in Metern; L, B: Kasten in Metern (Karte 3)
   function neuesAuto(d, x, y, b, L, B) {
-    const c = { d, x: x / KACHEL, y: y / KACHEL, a: b - Math.PI / 2, vx: 0, vy: 0, av: 0, gear: 1, thr: 0, brk: 0, steer: 0, hb: false, hb0: false, slip: 0 };
-    return { d, c, L: L || d.len * KACHEL, B: B || d.wid * KACHEL, x, y, b, vx: 0, vy: 0, stoss: 0, stoesse: 0 };
+    const k = { d, L: L || d.laenge, B: B || d.breite, x, y, b, vx: 0, vy: 0, r: 0, stoss: 0, stoesse: 0, auto: false,
+      steer: 0, gear: 1, gas: 0, brk: 0, hb: false, nick: 0, nickV: 0, roll: 0, rollV: 0, ax: 0, ay: 0,
+      c: { d: { top: vtop(d) / KACHEL, mass: d.masse / 1000 }, gear: 1, thr: 0, steer: 0, slip: 0, z: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, av: 0, pitch: 0, roll: 0, rutscht: false, rutschte: false, hb: false, gangAnteil: GANG_ANTEIL[1] } };
+    aussen(k); return k;
   }
-  function aussen(k) { const c = k.c; k.x = c.x * KACHEL; k.y = c.y * KACHEL; k.b = c.a + Math.PI / 2; k.vx = c.vx * KACHEL; k.vy = c.vy * KACHEL; }
-  function setze(k, x, y, b) { Object.assign(k.c, { x: x / KACHEL, y: y / KACHEL, a: b - Math.PI / 2, vx: 0, vy: 0, av: 0, steer: 0, slip: 0 }); aussen(k); }
-  function laengs(k) { const c = k.c; return (c.vx * cos(c.a) + c.vy * sin(c.a)) * KACHEL; }
-  function seit(k) { const c = k.c; return (-c.vx * sin(c.a) + c.vy * cos(c.a)) * KACHEL; }
-  function schalte(k, g) { if (GAENGE[g]) k.c.gear = g; }
+  // k.c: Sicht für Ego, Armaturen, Ton und Spuren (Kacheln wie im alten Spiel)
+  function aussen(k) { const c = k.c; c.x = k.x / KACHEL; c.y = k.y / KACHEL; c.a = k.b - Math.PI / 2; c.vx = k.vx / KACHEL; c.vy = k.vy / KACHEL; c.av = k.r;
+    c.gear = k.gear; c.thr = k.gear === 'R' ? -k.gas : k.gas; c.steer = k.steer; c.slip = abs(seit(k)) / KACHEL; c.pitch = k.nick; c.roll = k.roll; c.hb = k.hb; c.gangAnteil = GANG_ANTEIL[k.gear]; c.auto = k.auto; }
+  function setze(k, x, y, b) { Object.assign(k, { x, y, b, vx: 0, vy: 0, r: 0, steer: 0, nick: 0, nickV: 0, roll: 0, rollV: 0, ax: 0, ay: 0 }); aussen(k); }
+  function setzeTempo(k, vx, vy) { k.vx = vx; k.vy = vy; aussen(k); }
+  function laengs(k) { return k.vx * sin(k.b) - k.vy * cos(k.b); }
+  function seit(k) { return k.vx * cos(k.b) + k.vy * sin(k.b); }
+  function schalte(k, g) { if (GAENGE[g]) { k.gear = g; aussen(k); } }
+  function automatik(k, an) { if (an !== undefined) k.auto = !!an; aussen(k); return k.auto; }
 
-  // stepCar des alten Spiels, Boden-Teil, für das eigene Auto (isP), ohne Turbo
-  function bodenSchritt(c, dt, surf) {
-    const d = c.d, ca = cos(c.a), sa = sin(c.a);
-    let vf = c.vx * ca + c.vy * sa, vr = -c.vx * sa + c.vy * ca;
-    const vf0 = vf;
-    const gr = GAENGE[c.gear] || null, top = d.top * surf * (gr ? gr.top : 1);
-    if (c.brk) { const b = d.brake * c.brk * dt; vf = vf > 0 ? max(0, vf - b) : min(0, vf + b); }
-    else if (c.thr > 0) { if (vf < -.4) vf += d.brake * c.thr * dt; else { const k = clamp(vf / top, 0, 1.3), ga = gr ? gr.acc * (gr.lug ? lerp(gr.lug, 1, clamp(vf / (d.top * .42), 0, 1)) : 1) : 1; vf += d.acc * ga * c.thr * (1 - k * k) * dt * (c.hb ? .4 : 1); } }
-    else if (c.thr < 0) { if (vf > .4) vf += d.brake * c.thr * dt; else vf += d.acc * .7 * c.thr * (1 - clamp(-vf / (top * .42), 0, 1)) * dt; }
-    vf *= exp(-(c.thr === 0 ? .34 : .06) * dt);
-    if (gr && gr.top < 1 && vf > top) vf -= (vf - top) * 1.6 * dt;
-    const sp = hypot(vf, vr);
-    let grip = d.grip * (surf < 1 ? .58 : 1);
-    { const s = abs(vr) / d.slide; grip /= 1 + s * s * 1.1; if (c.thr > 0 && sp > 8) grip *= 1 - .14 * abs(c.steer); }
-    if (c.hb) grip = min(grip, d.grip * .13);
-    const vr1 = vr * exp(-grip * dt);
-    if (vf > 2 && vf < d.top * 1.05) vf += abs(vr - vr1) * .2;
-    vr = vr1;
-    if (c.hb) vf *= exp(-.42 * dt);
-    const dir = vf < -.2 ? -1 : 1, auth = clamp(sp / 2.4, 0, 1) / (1 + sp * .03);
-    let want = c.steer * d.turn * auth * dir * (c.hb ? 1.6 : 1);
-    if (sp > 3 && vf > 0) want += atan2(vr, vf) * (c.hb ? .5 : 1.7);
-    if (c.hb && !c.hb0 && sp > 4) c.av += c.steer * 1.7;
-    c.hb0 = c.hb;
-    c.av += (want - c.av) * min(1, dt * (c.hb ? 6 : 10) / sqrt(d.mass));
-    c.vx = vf * ca - vr * sa; c.vy = vf * sa + vr * ca; c.slip = abs(vr);
-    c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.av * dt;
-    // Fassung 4 (Auftrag 2026-11-18-1432): Karosserie neigt sich (Nicken aus der Längsbeschleunigung, Rollen aus Drehung mal Tempo)
-    const ax = clamp((vf - vf0) / dt / 22, -1, 1), ay = clamp(c.av * abs(vf) / 26, -1, 1), kk = min(1, dt * 9);
-    c.pitch = (c.pitch || 0) + (ax - (c.pitch || 0)) * kk; c.roll = (c.roll || 0) + (ay - (c.roll || 0)) * kk;
-    // Fassung 4: Rutschen für Reifenspuren (Querschlupf, Handbremse, durchdrehende Räder) – rutschte bleibt stehen, bis der Motor es abholt
-    c.rutscht = c.slip > 2.1 || (c.hb && abs(vf) > 3) || (abs(c.thr) > .9 && abs(vf) < 1.6 && abs(vf) > .1); if (c.rutscht) c.rutschte = true;
-  }
-  // Ecken des Kastens (Karte 3) in Kacheln
-  function ecken(k) { const c = k.c, ca = cos(c.a), sa = sin(c.a), l = k.L / 2 / KACHEL, w = k.B / 2 / KACHEL;
-    return [[l, w], [l, -w], [-l, w], [-l, -w]].map(([u, v]) => [c.x + ca * u - sa * v, c.y + sa * u + ca * v]); }
-  // Wand an einer Ecke (in Metern gemessen): Richtung aus freien Proben ringsum, Tiefe bis zum ersten freien Punkt – zurück in Kacheln
-  function wand(welt, px, py) {
-    const X = px * KACHEL, Y = py * KACHEL; let nx = 0, ny = 0;
-    for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; if (welt.punktFrei(X + cos(a) * .7, Y + sin(a) * .7)) { nx += cos(a); ny += sin(a); } }
-    const l = hypot(nx, ny); if (l < .5) return null; nx /= l; ny /= l;
-    let d = .05; while (d < 1.5 && !welt.punktFrei(X + nx * d, Y + ny * d)) d += .05;
-    return { d: d / KACHEL, nx, ny };
-  }
-  // collideTiles des alten Spiels ohne Zäune und Schaden: je Ecke herausschieben, Stoß mit Rückprall 0,35 über Masse und Drehträgheit
-  function stoss(k, welt) {
-    const c = k.c, d = c.d, I = d.mass * (d.len * d.len + d.wid * d.wid) / 12; let hits = 0;
-    for (const [px, py] of ecken(k)) {
-      if (welt.punktFrei(px * KACHEL, py * KACHEL)) continue;
-      const b = wand(welt, px, py); if (!b) continue;
-      c.x += b.nx * (b.d + .004); c.y += b.ny * (b.d + .004);
-      const rx = px - c.x, ry = py - c.y, vx = c.vx - c.av * ry, vy = c.vy + c.av * rx, vn = vx * b.nx + vy * b.ny;
-      if (vn < 0) {
-        const rn = rx * b.ny - ry * b.nx, j = -(1.35) * vn / (1 / d.mass + rn * rn / I);
-        c.vx += j * b.nx / d.mass; c.vy += j * b.ny / d.mass; c.av += clamp(rn * j / I, -9, 9) * .45;
-        c.vx *= .985; c.vy *= .985; k.stoss = max(k.stoss, -vn * KACHEL); k.stoesse++;
-      }
-      if (++hits > 4) break;
-    }
-  }
+  // Reifen: Seitenkraft aus dem Schräglaufwinkel, gesättigt bei Haftung × Last (vereinfachte Formel nach Pacejka, Spitze bei rund 9°)
+  const reifen = (alpha, grenze, steif) => -grenze * sin(1.6 * atan(steif * alpha));
+
   function teilSchritt(k, e, h, welt) {
-    const c = k.c, vor = { x: c.x, y: c.y, a: c.a };
+    const d = k.d, vor = { x: k.x, y: k.y, b: k.b, vx: k.vx, vy: k.vy, r: k.r };
     if (e.gang !== undefined) schalte(k, e.gang);
-    const gas = e.gas || 0; c.thr = c.gear === 'R' ? -gas : gas; c.brk = e.brems || 0;
-    c.steer += ((e.lenk || 0) - c.steer) * min(1, h * 12); c.hb = !!e.hand;
-    const surf = welt.boden ? welt.boden(c.x * KACHEL, c.y * KACHEL) : 1;
-    bodenSchritt(c, h, surf);
+    k.gas = e.gas || 0; k.brk = e.brems || 0; k.hb = !!e.hand;
+    k.steer += ((e.lenk || 0) - k.steer) * min(1, h * 10);
+    const surf = welt.boden ? welt.boden(k.x, k.y) : 1;
+    const m = d.masse, L = d.radstand, a = L * (1 - d.last_vorn), bb = L * d.last_vorn, I = m * (k.L * k.L + k.B * k.B) / 12 * (d.traegheit || 1.2);
+    const fx = sin(k.b), fy = -cos(k.b), qx = cos(k.b), qy = sin(k.b);
+    let u = k.vx * fx + k.vy * fy, w = k.vx * qx + k.vy * qy;
+    const sp = hypot(u, w);
+    // Automatik: hoch bei 92 % der Gangspitze, runter unter 50 % der Spitze des Gangs darunter (R bleibt von Hand)
+    if (k.auto && k.gear !== 'R') { const g = +k.gear;
+      if (g < 4 && u > gangSpitze(d, g) * .92 && k.gas > 0) k.gear = g + 1; else if (g > 1 && u < gangSpitze(d, g - 1) * .5) k.gear = g - 1; }
+    // Last je Achse mit Gewichtsverlagerung (über die Federung geglättet)
+    const mu = d.haftung * surf, muR = mu * (d.haftung_hinten || 1);
+    const fzF = max(.15 * m * G, m * G * d.last_vorn - m * k.ax * d.schwerpunkt / L), fzR = max(.15 * m * G, m * G * (1 - d.last_vorn) + m * k.ax * d.schwerpunkt / L);
+    // Lenkeinschlag nimmt mit dem Tempo ab (wie in GTA leichter zu fahren als echt)
+    const delta = k.steer * d.lenk_grad * Math.PI / 180 / (1 + (abs(u) / (d.lenk_tempo || 14)) ** 2);
+    // Antrieb: Gang zieht bis 70 % seiner Spitze voll, dann weniger bis 0 an der Spitze
+    const gs = gangSpitze(d, k.gear), rueck = k.gear === 'R';
+    let antrieb = 0;
+    if (k.gas > 0) { const v = rueck ? -u : u; const auslauf = clamp((gs - v) / (.3 * gs), 0, 1); antrieb = (rueck ? -1 : 1) * k.gas * GANG_ZUG[k.gear] * m * (v < 0 ? 1 : auslauf); }
+    // Bremse 65 % vorn, 35 % hinten, je Achse höchstens Haftung × Last
+    const bremsF = k.brk * d.bremse * m, sgn = u >= 0 ? 1 : -1;
+    let bF = -sgn * min(bremsF * .65, mu * fzF), bR = -sgn * min(bremsF * .35, muR * fzR);
+    if (abs(u) < .3) { bF *= abs(u) / .3; bR *= abs(u) / .3; }
+    // Motorbremse ohne Gas und über der Gangspitze (nach dem Runterschalten)
+    let motor = 0; if (!k.gas && !k.brk) motor = -sgn * min(abs(u) / h * .5, .6 * m);
+    if (!rueck && u > gs) motor -= (u - gs) * 1.6 * m; if (rueck && -u > gs) motor += (-u - gs) * 1.6 * m;
+    // Kräfte am Wagen (längs Fx, quer Fy, Drehmoment Mz)
+    let Fx = 0, Fy = 0, Mz = 0, rutscht = false;
+    const ue = max(abs(u), 1.5);   /* Schräglauf erst ab 1,5 m/s voll gerechnet, darunter fährt der Wagen wie auf Schienen (unten) */
+    // vorn: Seitenkraft gegen den Schräglauf, Bremskraft entlang des Rads
+    { const wv = w + a * k.r, vn = -u * sin(delta) + wv * cos(delta), vl = u * cos(delta) + wv * sin(delta), alpha = atan2(vn, max(abs(vl), 1.5)), fyw = reifen(alpha, mu * fzF, d.steif_vorn);
+      Fx += bF * cos(delta) - fyw * sin(delta); Fy += bF * sin(delta) + fyw * cos(delta); Mz += a * (bF * sin(delta) + fyw * cos(delta));
+      if (abs(alpha) > .25 && sp > 4) rutscht = true; }
+    // hinten: gesperrt (Handbremse) – Gleitreibung gegen die Bewegung des Radaufstands; sonst Antrieb und Seitenkraft im Reibkreis
+    { const vrx = u, vry = w - bb * k.r, vr = hypot(vrx, vry);
+      /* Handbremse: bremst hinten mit 60 % der Haftung und lässt 60 % Seitenhaftung (ganz gesperrt drehte sich der Wagen aus 50 km/h über 180°, Bauzettel Abschnitt 11) */
+      if (k.hb && vr > .3) { const grenze = muR * fzR, zx = -sgn * grenze * d.handbremse_laengs, alpha = atan2(w - bb * k.r, ue), fyw = reifen(alpha, grenze * d.handbremse_quer, d.steif_hinten);
+        Fx += zx; Fy += fyw; Mz += -bb * fyw; if (abs(u) > 3) rutscht = true; }
+      else { const zug = (d.antrieb === 'hinten' ? antrieb : 0) + bR, grenze = muR * fzR, zx = clamp(zug, -grenze, grenze);
+        const rest = sqrt(max(0, grenze * grenze - zx * zx)), alpha = atan2(w - bb * k.r, ue), fyw = reifen(alpha, max(rest, .05 * grenze), d.steif_hinten);
+        Fx += zx; Fy += fyw; Mz += -bb * fyw; if (abs(alpha) > .2 && sp > 4) rutscht = true; if (abs(zug) > grenze * 1.02 && k.gas > .9 && abs(u) < 6) rutscht = true; } }
+    if (d.antrieb !== 'hinten') Fx += clamp(antrieb, -mu * fzF, mu * fzF);
+    Fx += motor;
+    // Luft und Rollen gegen die Fahrt
+    if (sp > .01) { const wid = (d.luft * sp * sp + d.rollen * m * G * min(1, sp)) / sp; Fx -= wid * u; Fy -= wid * w; }
+    // Schritt (Welt), dann Drehung
+    k.vx += (Fx * fx + Fy * qx) / m * h; k.vy += (Fx * fy + Fy * qy) / m * h; k.r += Mz / I * h;
+    // langsam: wie auf Schienen (Hinterachse rutscht nicht), damit Anfahren, Rangieren und Stehen ruhig bleiben
+    { let u2 = k.vx * fx + k.vy * fy, w2 = k.vx * qx + k.vy * qy; const kb = clamp((hypot(u2, w2) - 1.5) / 2.5, 0, 1);
+      if (kb < 1 && !(k.hb && abs(u2) > .3)) { const rk = u2 * Math.tan(delta) / L; k.r = lerp(rk, k.r, kb); w2 = lerp(rk * bb, w2, kb); }
+      if (k.brk && !k.gas && abs(u2) < .05) { u2 = 0; w2 *= .5; }
+      k.vx = u2 * fx + w2 * qx; k.vy = u2 * fy + w2 * qy; }
+    k.x += k.vx * h; k.y += k.vy * h; k.b += k.r * h;
+    // Federung: Nicken und Rollen folgen Längs- und Querbeschleunigung über eine Feder mit Dämpfung (schwingt einmal nach)
+    { const dvx = (k.vx - vor.vx) / h, dvy = (k.vy - vor.vy) / h, ax = dvx * fx + dvy * fy, ay = dvx * qx + dvy * qy;   /* Beschleunigung in der Welt, längs und quer zum Wagen (nicht die Änderung von u: die enthält die Drehung) */
+      k.ax = lerp(k.ax, clamp(ax, -12, 12), min(1, h * 12));
+      const om = 9, ze = .3, zn = clamp(k.ax / G, -1.2, 1.2), zr = clamp(ay / G, -1.4, 1.4);
+      k.nickV += (om * om * (zn - k.nick) - 2 * ze * om * k.nickV) * h; k.nick += k.nickV * h;
+      k.rollV += (om * om * (zr - k.roll) - 2 * ze * om * k.rollV) * h; k.roll += k.rollV * h; }
     stoss(k, welt);
-    // Sicherung (Karte 3): steht der Wagen danach nicht frei (Ecke zwischen zwei Wänden), zurück auf die letzte freie Lage
-    if (!welt.frei(c.x * KACHEL, c.y * KACHEL, c.a + Math.PI / 2)) { c.x = vor.x; c.y = vor.y; c.a = vor.a; c.vx *= -.3; c.vy *= -.3; c.av = 0; k.stoesse++; }
+    // Sicherung: steht der Wagen danach nicht frei (Ecke zwischen zwei Wänden), zurück auf die letzte freie Lage
+    if (!welt.frei(k.x, k.y, k.b)) { k.x = vor.x; k.y = vor.y; k.b = vor.b; k.vx = -vor.vx * .3; k.vy = -vor.vy * .3; k.r = 0; k.stoesse++; }
+    k.c.rutscht = rutscht; if (rutscht) k.c.rutschte = true;
     aussen(k);
   }
-  // Lenker: fester Schritt mit Rest; ein = { gas, brems, lenk, hand, gang } oder Funktion der Spielzeit (für Tests)
+  // Ecken des Kastens in Metern
+  // dazu die Prüfpunkte der Welt (welt.proben, längs/quer in Metern): sonst kann welt.frei einen Punkt sperren, den der Stoß nicht sieht – der Wagen bliebe dann mit Gas stehen
+  function ecken(k, welt) { const fx = sin(k.b), fy = -cos(k.b), qx = cos(k.b), qy = sin(k.b), l = k.L / 2, w = k.B / 2;
+    return [[l, w], [l, -w], [-l, w], [-l, -w], ...((welt && welt.proben) || [])].map(([p, q]) => [k.x + fx * p + qx * q, k.y + fy * p + qy * q]); }
+  // Wand an einer Ecke: Richtung aus freien Proben ringsum, Tiefe bis zum ersten freien Punkt
+  function wand(welt, X, Y) {
+    let nx = 0, ny = 0;
+    for (let i = 0; i < 16; i++) { const t = i * Math.PI / 8; if (welt.punktFrei(X + cos(t) * .7, Y + sin(t) * .7)) { nx += cos(t); ny += sin(t); } }
+    const l = hypot(nx, ny); if (l < .5) return null; nx /= l; ny /= l;
+    let dd = .05; while (dd < 1.5 && !welt.punktFrei(X + nx * dd, Y + ny * dd)) dd += .05;
+    return { d: dd, nx, ny };
+  }
+  // Stoß an Wänden (wie Fassung 3: je Ecke herausschieben, Rückprall 0,35 über Masse und Drehträgheit), jetzt in Metern und Kilogramm
+  function stoss(k, welt) {
+    const m = k.d.masse, I = m * (k.L * k.L + k.B * k.B) / 12 * (k.d.traegheit || 1.2); let hits = 0;
+    for (const [px, py] of ecken(k, welt)) {
+      if (welt.punktFrei(px, py)) continue;
+      const bw = wand(welt, px, py); if (!bw) continue;
+      k.x += bw.nx * (bw.d + .01); k.y += bw.ny * (bw.d + .01);
+      const rx = px - k.x, ry = py - k.y, vx = k.vx - k.r * ry, vy = k.vy + k.r * rx, vn = vx * bw.nx + vy * bw.ny;
+      if (vn < 0) {
+        const rn = rx * bw.ny - ry * bw.nx, j = -(1.35) * vn / (1 / m + rn * rn / I);
+        k.vx += j * bw.nx / m; k.vy += j * bw.ny / m; k.r += clamp(rn * j / I, -9, 9) * .45;
+        k.vx *= .985; k.vy *= .985; k.stoss = max(k.stoss, -vn); k.stoesse++;
+      }
+      if (++hits > 8) break;
+    }
+  }
+  // Lenker: fester Teilschritt 1/120 s mit Rest, Eingabe wirkt im selben Bild; ein = { gas, brems, lenk, hand, gang } oder Funktion der Spielzeit (für Tests)
   class Lenker {
     constructor(k) { this.k = k; this.rest = 0; this.t = 0; this.n = 0; this.vorher = { x: k.x, y: k.y, b: k.b }; }
     vorlauf(dt, ein, welt) {
       this.rest += min(dt, .25); let n = 0;
       while (this.rest >= SCHRITT - 1e-9) {
         const e = typeof ein === 'function' ? ein(this.t) : ein; this.vorher = { x: this.k.x, y: this.k.y, b: this.k.b };
-        for (let i = 0; i < TEILE; i++) teilSchritt(this.k, e, SCHRITT / TEILE, welt);
-        this.rest -= SCHRITT; this.t = ++this.n * SCHRITT; if (++n >= 8) { this.rest = 0; break; }   // Spielzeit aus dem Zähler, nicht aufaddiert (sonst 2,99999… statt 3)
+        teilSchritt(this.k, e, SCHRITT, welt);
+        this.rest -= SCHRITT; this.t = ++this.n * SCHRITT; if (++n >= 60) { this.rest = 0; break; }   // Spielzeit aus dem Zähler, nicht aufaddiert
       }
       return this.rest / SCHRITT;
     }
     lage() { const a = this.rest / SCHRITT, v = this.vorher, k = this.k; let db = k.b - v.b; db = atan2(sin(db), cos(db));
       return { x: v.x + (k.x - v.x) * a, y: v.y + (k.y - v.y) * a, b: v.b + db * a }; }
   }
-  const api = { KACHEL, SCHRITT, WAGEN, GAENGE, neuesAuto, setze, laengs, seit, schalte, teilSchritt, Lenker };
+  const api = { KACHEL, SCHRITT, WAGEN, GAENGE, GANG_ANTEIL, neuesAuto, setze, setzeTempo, laengs, seit, schalte, automatik, gangSpitze, teilSchritt, Lenker };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Fahren: api });
 })(typeof window !== 'undefined' ? window : globalThis);

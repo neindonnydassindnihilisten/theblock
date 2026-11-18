@@ -5,11 +5,11 @@
 //       zwei Bildgrößen, mit und ohne Innenraum-Bild
 //   (2) Armaturen am Rand: Zeichenprotokoll von Dash.frame() aus alt/src/80-ui.js gleich; Antippen wählt denselben Gang
 //   (3) Ton: Motor (Frequenz, Filter, Lautstärke) und Quietschen wie Game.audio + Snd.setEngine (alt/src/60-game.js, 30-audio.js); Noten der vier Sender gleich
-//   (4) Neigen und Rutschen (Reifenspuren) wie stepCar (alt/src/40-world.js)
+//   (4) entfällt seit Fahren Fassung 5 (Neigen und Rutschen prüft test/k3-fahren.cjs)
 // --gegenprobe: Lenkung im neuen Code um 1 % verstellt – dann muss (1) anschlagen.
 const fs = require('fs'), path = require('path');
 const GEGEN = process.argv.includes('--gegenprobe');
-const C = require('../src/k3/cockpit.js'), F = require('../src/k3/fahren.js');
+const C = require('../src/k3/cockpit.js');
 const ALT = f => fs.readFileSync(path.join(__dirname, '../alt/src/' + f), 'utf8');
 const zeilen = (src, von, bis) => { const L = src.split('\n'), a = L.findIndex(z => z.startsWith(von)), b = L.findIndex((z, i) => i > a && z.startsWith(bis)); if (a < 0 || b < 0) throw new Error('nicht gefunden: ' + von); return L.slice(a, b).join('\n'); };
 const { cos, sin, hypot, abs, exp, min, max, sqrt, atan2, round, floor, ceil, PI } = Math, TAU = PI * 2;
@@ -37,7 +37,7 @@ function alteEgo(mitInnen) {
 }
 function egoFahrt(neu, mitInnen, W, H) {
   const A = alteEgo(mitInnen), B = { meta: META, has: k => !!META[k] && (mitInnen || k !== 'innen'), get: k => bild(k), mk: () => ({ getContext: () => protokoll() }) };
-  const Fz = { B, SENDER: C.STATIONS.map(s => s.name), sender: -1, nacht: 0 }, d = { top: F.WAGEN.klammer.top };
+  const Fz = { B, SENDER: C.STATIONS.map(s => s.name), sender: -1, nacht: 0 }, d = { top: 7 * 1.18 };   /* Spitze der Rostlaube im alten Spiel (Kacheln/s) */
   const g1 = protokoll(), g2 = protokoll(); let erst = -1;
   for (let i = 0; i < 180; i++) {
     const t = i / 30, dt = 1 / 30, sp = Math.min(8, t * 2), gear = t < 2 ? 1 : t < 4 ? 2 : t < 5 ? 3 : 'R', steer = Math.sin(t * 1.7), look = t > 3.5 && t < 4.5 ? .6 : 0, sender = t < 3 ? 0 : 1;
@@ -85,7 +85,7 @@ if (GEGEN) { const ok = f.includes('Ego'); console.log(z.join('\n')); console.lo
   const neu = []; const T = Object.assign(Object.create(C.Ton), { setEngine(on, rpm, thr, p) { neu.push(['m', on, rpm, thr, p]); }, setScreech(v) { neu.push(['q', v]); } });
   let n = 0, ab = 0;
   for (const gear of [1, 2, 3, 'R']) for (const sp of [0, 1, 3, 5, 8, 10]) for (const thr of [0, 1, -1]) for (const slip of [0, 2, 3, 6]) {
-    const c = { vx: sp * .6, vy: sp * .8, gear, thr, slip, z: 0, d: { top: F.WAGEN.klammer.top, mass: F.WAGEN.klammer.mass }, type: 'klammer' }; G.car = c; rec.length = 0; neu.length = 0;
+    const c = { vx: sp * .6, vy: sp * .8, gear, thr, slip, z: 0, d: { top: 7 * 1.18, mass: .7 }, type: 'klammer' }; G.car = c; rec.length = 0; neu.length = 0;
     G.audio(1 / 30); T.fahrt(c); n++;
     for (let i = 0; i < 2; i++) for (let j = 1; j < rec[i].length; j++) ab = max(ab, abs((+rec[i][j]) - (+neu[i][j])));
   }
@@ -103,28 +103,7 @@ if (GEGEN) { const ok = f.includes('Ego'); console.log(z.join('\n')); console.lo
   z.push(`Sender: ${C.STATIONS.map((s, i) => s.name + (gl[i] ? ' gleich' : ' ANDERS')).join(', ')} (64 Schritte je Sender)`); if (gl.some(x => !x)) f.push('Sender');
 }
 
-// ---------- (4) Neigen und Rutschen ----------
-{
-  const src = ALT('40-world.js'), L = src.split('\n');
-  const kopf = L.slice(L.findIndex(z => z.startsWith('const CARS={')), L.findIndex(z => z.startsWith('const GEARS=')) + 1).join('\n');
-  const i = src.indexOf('function stepCar(c,dt){'), j = src.indexOf('\nfunction ', i + 10), step = src.slice(i, j);
-  let reifen = 0;
-  const GANGS = [0, 1, 2, 3].map(() => ({ color: '#000', dark: '#000' })), PREIS = { schrott: {} };
-  const Game = { car: null, seat: 'drive', t: 0, onLand() {}, onJump() {}, slowmo() {} }, World = { L: { w: 1e9, h: 1e9 }, chunks: { mark() {} } }, Fx = { tyre() { reifen++; }, smoke() {}, flame() {}, streak() {} }, Snd = { play() {} }, T = { WATER: -99, RAMPN: -50, RAMPW: -49 };
-  const tileAt = () => 0, surfaceAt = () => 1, isOnScreen = () => true, collideTiles = () => {}, carStatus = () => {}, sinkCar = () => {}, damageCar = () => {}, angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), DIRS = [], rnd = () => 0, random = () => 0;
-  const A = eval(kopf.replace(/^const /gm, 'var ') + '\n' + step + '\n;({ CARS, GEARS, stepCar, Game })');
-  const folge = t => ({ gang: t < 3 ? 1 : t < 6 ? 2 : t < 12 ? 3 : t < 15 ? 1 : 'R', gas: (t < 11 || (t > 12.5 && t < 14) || t > 15.5) ? 1 : 0, brems: t >= 11 && t < 12 ? 1 : 0, lenk: t > 7 ? Math.sin(t * 0.9) : 0, hand: t > 9 && t < 9.7 });
-  const c = { d: A.CARS.klammer, x: 1000, y: 1000, a: -Math.PI / 2, vx: 0, vy: 0, av: 0, z: 0, gear: 1, thr: 0, brk: 0, steer: 0, hb: false, driver: 1 }; A.Game.car = c;
-  const k = F.neuesAuto(F.WAGEN.klammer, 1000 * F.KACHEL, 1000 * F.KACHEL, 0), Lk = new F.Lenker(k), frei = { frei: () => true, punktFrei: () => true };
-  let ab = 0, gleich = 0, n = 0, rutschBilder = 0, pmax = 0, rmax = 0;
-  for (let b = 0; b < 600; b++) { const r0 = reifen;
-    for (let s = 0; s < 4; s++) { const e = folge(b / 30), h = 1 / 120; c.gear = e.gang; c.thr = c.gear === 'R' ? -e.gas : e.gas; c.brk = e.brems; c.steer += (e.lenk - c.steer) * Math.min(1, h * 12); c.hb = e.hand; A.stepCar(c, h); }
-    k.c.rutschte = false; Lk.vorlauf(1 / 30, folge, frei);
-    ab = max(ab, abs(c.pitch - k.c.pitch), abs(c.roll - k.c.roll)); pmax = max(pmax, abs(c.pitch)); rmax = max(rmax, abs(c.roll));
-    const ra = reifen > r0, rn = !!k.c.rutschte; n++; if (ra === rn) gleich++; if (ra) rutschBilder++; }
-  z.push(`Neigen über 20 s: Nicken und Rollen höchstens ${ab.toExponential(1)} neben stepCar (Ausschlag bis ${pmax.toFixed(2)} / ${rmax.toFixed(2)}); Rutschen in ${gleich} von ${n} Bildern gleich (gerutscht in ${rutschBilder})`);
-  if (!(ab < 1e-6) || gleich !== n || !(rutschBilder > 0)) f.push('Neigen/Rutschen');
-}
+// (4) Neigen und Rutschen gegen stepCar entfällt seit Fahren Fassung 5 (Auftrag 2026-11-18-1544: nicht mehr die Physik des alten Spiels); geprüft in test/k3-fahren.cjs (10 Federung, 11 Spuren)
 console.log(z.join('\n'));
 console.log(f.length ? 'COCKPIT: FEHLER ' + f.join(', ') : 'COCKPIT: ok');
 process.exit(f.length ? 1 : 0);

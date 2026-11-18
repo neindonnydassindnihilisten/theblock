@@ -1740,3 +1740,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Die sechs Bilder am Steuer des alten Spiels werden unverändert nach `art/fahren/cockpit/` kopiert (Platzhalter, vor dem finalen Stil gezeichnet); die neue Seite liest nichts aus `alt/`, nur die zwei Vergleichstests.
 - Eigene Wahl (kippbar): Hupe auf G statt H (H ist das Entwickler-Menü); Neigen in 3D 0,05/0,08 rad; Rütteln nur in Sicht 1 und 2. Bauzettel: `bauzettel-fahren-k3.md` Abschnitt 9.
 
+## 18.11.2026, 15:37 und 15:44 – Fahren: angelehnt an GTA statt wie damals (Aufträge 2026-11-18-1536 und 1544)
+- 15:37: „es muss sich nicht direkt wie damals anfühlen. es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt“. Die Physik des alten Spiels ist damit nicht mehr das Ziel.
+- 15:44: Okay zum Neubau (`bauzettel-fahren-k3.md` Abschnitt 10); **Gänge 1–4 von Hand und eigener R-Gang, Automatik einschaltbar**; Werte „angelehnt“, nicht sehr realistisch; Kamera „studienorientiert“ (GTA 3, `sichten-animationen.md` 2a). Gebaut: Abschnitt 11. Automatik auf Taste T, im Auto ist 4 der 4. Gang (Flug nur zu Fuß).
+

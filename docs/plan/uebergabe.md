@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 74, 18.11.2026, 15:39)
+# THE BLOCK – Übergabe (Fassung 75, 18.11.2026, 16:14)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F60), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,15 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: alles ums Fahren aus dem alten Spiel (18.11., 14:32–15:01, Auftrag 2026-11-18-1432, „Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals“)
+## Jetzt: Fahren Fassung 5 – angelehnt an GTA (18.11., 15:44–16:14, Auftrag 2026-11-18-1544, „1. Okay 2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option. 3. Es muss nicht sehr realistisch sein, angelehnt ist gut. 4. Studienorientiert“)
+- **Ziel seit 15:37** (Auftrag 1536): nicht mehr „wie damals“, sondern „bisschen realistisch … und spaß machen wie in gta“. Die Physik des alten Spiels ist ersetzt (`src/k3/fahren.js` Fassung 5; Fassung 3/4 in git). Alles in `bauzettel-fahren-k3.md` **Abschnitt 11**.
+- **Modell nach `re3-studie.md`:** zwei Achsen mit Reifen, Gewichtsverlagerung, Antrieb hinten, Federung (Nicken, Rollen, schwingt nach), Werte in echten Einheiten (Rostlaube 850 kg, Spitze 120 km/h). Handbremse lässt das Heck kommen, Gegenlenken fängt es. Die anderen 16 Wagen fehlen noch.
+- **Bedienung:** Gänge **1 2 3 4** von Hand, **R** rückwärts, **T** Automatik an/aus; Kulisse rechts mit vier Gängen (antippen). Im Auto ist 4 der 4. Gang, Flug nur zu Fuß.
+- **Kamera nach GTA 3** (`sichten-animationen.md` 2a): hinter dem Auto an der Schnur (5,9 m, Mausrad 3 Stufen), folgt der Fahrtrichtung; von oben steigt sie mit dem Tempo bis Höhe × 2,3 und schaut voraus.
+- **Gemessen:** 0–50 km/h 4,1 s, Bremsweg aus 50 km/h 11,3 m, Kurve 0,99 g, Drift 96° und mit Gegenlenken nach 3,1 s gefangen, Lenken im nächsten Bild sichtbar; Autopilot 10,2 km ohne Hänger; Sammellauf grün.
+- **Nächster Schritt:** Der Projektinhaber fährt und sagt, ob es Spaß macht; die Werte sind in der Tabelle `WAGEN` schnell geändert. Danach die anderen Wagen.
+
+## Alles ums Fahren aus dem alten Spiel (18.11., 14:32–15:01, Auftrag 2026-11-18-1432, „Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals“)
 - **Die Ausnahme von 14:04 gilt jetzt für alles ums Fahren** (`entscheidungen.md`, 14:32). Bestandsaufnahme, Übernommenes, Weggelassenes und Abweichungen: `bauzettel-fahren-k3.md` **Abschnitt 9**. Neues Modul `src/k3/cockpit.js`, Fahrphysik Fassung 4 (Neigen, Rutschen), Einbau im Motor.
 - **Im Spiel:** Sicht **3** im Auto = am Steuer (Innenraum, Tacho, Drehzahl, Gang, Radio mit Sendername, Lenkrad dreht mit, Schalthand, Finger am Radio; **Maus** schaut um, der Blick kehrt nach 2,5 s zurück). Sicht **1** und **2**: rechts Lenkrad und H-Kulisse, **Antippen schaltet**. Ton: Motor nach Drehzahl, Quietschen, Schalten, Knall, Tür, **B** Radio (vier Sender), **G** Hupe. Von oben zoomt die Kamera mit dem Tempo heraus und schaut voraus. Karosserie nickt und rollt, Reifenspuren, Fahrtwind-Striche, Rütteln beim Aufprall.
 - **Gemessen:** Zeichenprotokolle am Steuer und am Rand gleich dem alten Code, Ton, Sender, Neigen und Rutschen gleich (`test/k3-cockpit.cjs`, Gegenprobe schlägt an); in der Spieldatei alles vorhanden (`test/k3-cockpit-welt.cjs`); Fahrphysik weiter 0,000 m neben der alten Formel. Ausgangswert: nichts da.

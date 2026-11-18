@@ -20885,6 +20885,101 @@
     "eingetragen": "18.11.2026, 15:38",
     "wortlaut": "aber das ist nicht schlimm, es muss sich nicht direkt wie damals anfühlen. es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt"
    }
+  },
+  {
+   "id": "2026-11-18-1544",
+   "zeit": "18.11.2026, 15:44",
+   "eingetragen": "18.11.2026, 15:46",
+   "system": "generator",
+   "wortlaut": "1. Okay\n2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option.\n3. Es muss nicht sehr realistisch sein, angelehnt ist gut.\n4. Studienorientiert",
+   "okay": {
+    "wortlaut": "1. Okay\n2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option.\n3. Es muss nicht sehr realistisch sein, angelehnt ist gut.\n4. Studienorientiert",
+    "zeit": "18.11.2026, 15:44"
+   },
+   "bezug": "Entwurf Fassung 5, bauzettel-fahren-k3.md Abschnitt 10 (Auftrag 2026-11-18-1536)",
+   "deutung": "Neubau der Fahrphysik nach Abschnitt 10: zwei Achsen mit Reifen, Gewichtsverlagerung, Federung, Werte in echten Einheiten; Gänge 1–4 von Hand plus R, Automatik als Option; Zielwerte angelehnt (GTA-schnell); Kamera nach den Studien (GTA 3, sichten-animationen.md 2a).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vor dem Bau mit Ausgangswert: Zielwerte, Gänge 1–4, Automatik, Drift, Verzögerung, Federung (Physik des alten Spiels fiel in 8 Prüfungen durch)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Bremsweg aus 50 km/h: 1.9 m' art/karte3/fahren-ausgangswert-f5.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fahrphysik neu nach Abschnitt 10: zwei Achsen, Reifen, Gewichtsverlagerung, Federung, Werte in echten Einheiten; Gänge 1–4 von Hand und R, Automatik als Wahl; Zielwerte angelehnt; Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-test.txt",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "In der Spieldatei: Tasten 1–4, R, T; Kulisse mit vier Gängen; Kamera nach GTA 3 (an der Schnur hinter dem Auto, von oben mit Tempo); Ego, Ton, Spuren bleiben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/cockpit-welt-test.txt",
+       "erwartet": [
+        "COCKPIT WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Welttest Fahren (kein Durchfahren, Stoß, Autopilot ohne Hänger) und Sammellauf mit Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-welt-test.txt; grep -c 'LADETEST: ok' art/karte3/pruefungen.txt",
+       "erwartet": [
+        "FAHREN WELT: ok\n1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Die anderen 16 Wagen des alten Spiels in echten Einheiten",
+     "status": "offen",
+     "fehlt": "nicht Teil des Okays; bisher nur die Rostlaube",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: re3-studie.md Abschnitte 6 und 28, sichten-animationen.md 2a (Kamerawerte GTA 3), gta2-studie.md; Fahrwerte selbst gewählt in echten Einheiten, Spannweiten aus der Studie.",
+    "f2": "Annahmen: die Zielwerte sind eigene Wahl (angelehnt, Okay 15:44); die Studie nennt keine Kamerahöhe hinter dem Auto und lässt offen, ob 70° waagrecht oder senkrecht sind – beides im Bauzettel als eigene Wahl.",
+    "f3": "Neubau statt Flicken (Abschnitt 10): neue Fahrphysik, die alte Formel ist nicht mehr das Ziel; der Grund für das falsche Gefühl war das Modell, nicht eine Stelle.",
+    "f4": "test/k3-fahren.cjs vor dem Bau neu gefasst (Zielwerte, Gegenprobe), Ausgangswert mit Fassung 4 gemessen; Welttests, Sammellauf mit Ladetest.",
+    "f5": "Der Projektinhaber fährt an „Test: Fahren – …“ oder mit „Auto hierher“: Gänge 1–4, R, T Automatik, Handbremse und Gegenlenken, Sicht 1 von oben und 2 hinter dem Auto.",
+    "f6": "Nur Fahren und Kamera im Auto; Verkehr, Fußgänger, Häuser, Karte 2 und alt/ nicht angefasst; nur die Rostlaube, die anderen Wagen später."
+   }
   }
  ]
 }

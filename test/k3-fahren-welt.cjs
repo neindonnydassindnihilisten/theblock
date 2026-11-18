@@ -54,12 +54,12 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
       if (d < 12 || d >= 30) continue; let gerade = true; for (const q of [-3, 3, 7, 11, 15, 19, 23]) { const qx = x + Math.cos(bb) * q, qy = y + Math.sin(bb) * q; let e = 0; for (; e < 34; e += 0.25) if (!__gangP(qx + fx * e, qy + fy * e, 0.05)) break; if (Math.abs(e - d) > 0.6) gerade = false; }
       if (gerade) wand.push({ x, y, b: bb, d });
     }
-    // Anfahren mit 50 km/h im 3. Gang; die Geschwindigkeit liegt intern in Kacheln (1 Kachel = 2,5 m)
+    // Anfahren mit 50 km/h im 3. Gang (Tempo in m/s über K3.Fahren.setzeTempo, seit Fassung 5)
     let frontalSchlecht = 0, schraegSchlecht = 0, frontalN = 0, schraegN = 0; const werte = [];
     for (const w of wand) for (const winkel of [0, 70]) {
       const b = w.b + winkel * Math.PI / 180, bx = w.x + Math.sin(w.b) * (w.d - 4.5), by = w.y - Math.cos(w.b) * (w.d - 4.5);   // Wagenmitte 4,5 m vor der Wand
       __stehtAuf(bx, by); if (!__autoFrei(K, bx, by, b)) continue; __autoSetzen(K, bx, by, b); if (!einsteigen()) continue; los(); T.KeyW = 1;
-      __schalte(3); K.fz.c.vx = Math.sin(b) * 13.9 / 2.5; K.fz.c.vy = -Math.cos(b) * 13.9 / 2.5; const n0 = K.fz.stoesse; let nach = null, dreh = null, drinnen = false;
+      __schalte(3); K3.Fahren.setzeTempo(K.fz, Math.sin(b) * 13.9, -Math.cos(b) * 13.9); const n0 = K.fz.stoesse; let nach = null, dreh = null, drinnen = false;
       // gemessen: Tempo direkt vor dem ersten Stoß gegen Tempo danach; Drehung 0,5 s nach dem Stoß (Anteil der Fahrtrichtung in die Wand)
       let vVor = tempo(), vStoss = null, sStoss = -1;
       for (let s = 0; s < 90; s++) { const v0 = tempo(); ohneVerkehr(); __schritt(1 / 30, 1); if (!__gangP(K.fz.x, K.fz.y, 0.05)) drinnen = true;

@@ -3,8 +3,9 @@
 // Prüft in der Spieldatei (ohne Verkehr, Logik über Rechenschritte; flüssiges Laufen prüft der Projektinhaber):
 //  1 Ego im Auto: Armaturenbrett gezeichnet (unteres Drittel des Ego-Bilds zu mindestens 30 % gedeckt), Auge links vom Wagen (Fahrersitz), eigener Wagen unsichtbar
 //  2 Lenkrad dreht mit (Ego und rechter Rand), Umschauen mit der Maus kehrt nach 2,5 s zurück
-//  3 Armaturen am rechten Rand: sichtbar von oben und hinter der Figur, nicht in Ego; Antippen von R und 1 schaltet
-//  4 Kamera von oben: steigt beim schnellen Fahren (Zoom unter 0,8) und schaut voraus
+//  3 Armaturen am rechten Rand: sichtbar von oben und hinter der Figur, nicht in Ego; Antippen von R, 4 und 1 schaltet (Kulisse mit vier Gängen)
+//  4 Kamera von oben: steigt beim schnellen Fahren (Zoom unter 0,8) und schaut voraus (GTA 3)
+//  4b Automatik mit Taste T schaltet selbst hoch; Kamera hinter dem Auto hängt an der Schnur (Abstand Wagendiagonale + 2 m) und folgt der Fahrtrichtung
 //  5 Reifenspuren bei Handbremse, Fahrtwind-Striche bei Vollgas, Karosserie nickt beim Bremsen
 //  6 Ton: angelegt nach dem ersten Tastendruck, Motor höher bei Tempo, Radio mit Sendername, B wechselt den Sender
 //  7 Aufprall frontal aus 50 km/h: Kamera rüttelt
@@ -25,7 +26,8 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/cla
     const los = () => { for (const k in T) T[k] = 0; };
     const lauf = (n, mitBild) => { for (let i = 0; i < n; i++) { ohneVerkehr(); __schritt(1 / 30, 1); if (mitBild) __bild(1 / 30); } };
     const iG = D.orte.findIndex(o => o.n === 'Test: Fahren – Gerade');
-    const hin = () => { los(); __sprung(iG); __stehtAuf(K.x, K.z); __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); return __auto() === K; };
+    const hin = () => { los(); __sprung(iG); lauf(1, false); __stehtAuf(K.x, K.z);   /* ein Spielschritt nach dem Sprung: das Aussteigen wird bemerkt (Tür, Radio aus), wie im Spiel */
+      __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); return __auto() === K; };
     if (iG < 0) return { f: ['Sprungpunkt „Test: Fahren – Gerade“ fehlt'], z };
     // 1 Ego im Auto
     if (!hin()) f.push('Einsteigen am Sprungpunkt Gerade geht nicht');
@@ -44,13 +46,13 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/cla
     if (!(l1 > .5 && Math.abs(g1 - l1) < .02 && Math.abs(l2) < .05)) f.push('Ego: Umschauen');
     // 3 Armaturen am Rand
     const sichtbar = m => { __sicht(m); __bild(1 / 30); return __ck().arm; }; const vis = [0, 1, 2].map(sichtbar);
-    __sicht(1); __bild(1 / 30); __armKlick(190, 428); lauf(20, true); const gR = __ck().gang, kR = __ck().knopf; __armKlick(70, 268); lauf(20, true); const g1b = __ck().gang;
+    __sicht(1); __bild(1 / 30); __armKlick(192, 418); lauf(20, true); const gR = __ck().gang, kR = __ck().knopf; __armKlick(130, 418); lauf(20, true); const g4 = __ck().gang; __armKlick(68, 280); lauf(20, true); const g1b = __ck().gang;
     T.KeyD = 1; lauf(15, true); const armWa = __ck().armWa; los();
-    z.push(`Armaturen am Rand: sichtbar oben ${vis[0]}, hinter der Figur ${vis[1]}, Ego ${vis[2]}; Antippen R → Gang ${gR} (Knüppel bei ${kR.map(Math.round)}), Antippen 1 → Gang ${g1b}; Lenkrad dort ${armWa.toFixed(2)} rad`);
-    if (!vis[0] || !vis[1] || vis[2]) f.push('Armaturen: Sichtbarkeit'); if (gR !== 'R' || g1b !== 1 || Math.hypot(kR[0] - 190, kR[1] - 428) > 2) f.push('Armaturen: Antippen'); if (!(armWa > .5)) f.push('Armaturen: Lenkrad');
+    z.push(`Armaturen am Rand: sichtbar oben ${vis[0]}, hinter der Figur ${vis[1]}, Ego ${vis[2]}; Antippen R → Gang ${gR} (Knüppel bei ${kR.map(Math.round)}), Antippen 4 → Gang ${g4}, Antippen 1 → Gang ${g1b}; Lenkrad dort ${armWa.toFixed(2)} rad`);
+    if (!vis[0] || !vis[1] || vis[2]) f.push('Armaturen: Sichtbarkeit'); if (gR !== 'R' || g4 !== 4 || g1b !== 1 || Math.hypot(kR[0] - 192, kR[1] - 418) > 2) f.push('Armaturen: Antippen'); if (!(armWa > .5)) f.push('Armaturen: Lenkrad');
     // 4 Kamera von oben, 5 Fahrtwind, Spuren, Nicken
     hin(); __sicht(0); __schalte(1); T.KeyW = 1; let zmin = 1, voraus = 0, strichMax = 0;
-    for (let i = 0; i < 300; i++) { const t = i / 30; if (t > 2) __schalte(2); if (t > 4.5) __schalte(3); lauf(1, false); __bild(1 / 30); c = __ck(); zmin = Math.min(zmin, c.zf); strichMax = Math.max(strichMax, c.striche);
+    for (let i = 0; i < 300; i++) { const t = i / 30; if (t > 2.5) __schalte(2); if (t > 4.5) __schalte(3); if (t > 7) __schalte(4); lauf(1, false); __bild(1 / 30); c = __ck(); zmin = Math.min(zmin, c.zf); strichMax = Math.max(strichMax, c.striche);
       if (c.cam) voraus = Math.max(voraus, (c.cam.x - K.x) * Math.sin(K.b) + (c.cam.z - K.z) * -Math.cos(K.b)); }
     const kmh = Math.hypot(K.fz.vx, K.fz.vy) * 3.6;
     z.push(`Kamera von oben bei ${kmh.toFixed(0)} km/h: Zoom bis ${zmin.toFixed(2)} (Höhe × ${(1 / zmin).toFixed(2)}; Soll < 0,8), schaut bis ${voraus.toFixed(1)} m voraus; Fahrtwind-Striche bis ${strichMax} gleichzeitig`);
@@ -59,6 +61,12 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/cla
     z.push(`Bremsen: Karosserie nickt bis ${pmin.toFixed(2)} (Soll < −0,2)`); if (!(pmin < -.2)) f.push('Nicken');
     hin(); __schalte(2); T.KeyW = 1; lauf(60, false); const s0 = __ck().spuren; T.Space = 1; T.KeyA = 1; let rmax = 0; for (let i = 0; i < 30; i++) { lauf(1, false); rmax = Math.max(rmax, Math.abs(__ck().roll)); } los(); lauf(10, false); const s1 = __ck().spuren;
     z.push(`Handbremse in der Kurve: ${s1 - s0} Spurstücke dazu (Soll > 10), Karosserie rollt bis ${rmax.toFixed(2)} (Soll > 0,2)`); if (!(s1 - s0 > 10)) f.push('Reifenspuren'); if (!(rmax > .2)) f.push('Rollen');
+    // 4b Automatik (Taste T) und Kamera hinter dem Auto an der Schnur (GTA 3)
+    hin(); __sicht(1); __schalte(1); dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyT' })); const autoAn = __ck().auto; T.KeyW = 1; let gmax = 1; for (let i = 0; i < 240; i++) { lauf(1, true); gmax = Math.max(gmax, +__ck().gang || 0); }
+    T.KeyD = 1; lauf(45, true); T.KeyD = 0; lauf(30, true); c = __ck(); const vr = Math.atan2(K.fz.vx, -K.fz.vy); let dw = c.gier - vr; dw = Math.atan2(Math.sin(dw), Math.cos(dw));
+    const ab = Math.hypot(c.schnur.x - K.x, c.schnur.z - K.z); los(); dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyT' })); const autoAus = !__ck().auto;
+    z.push(`Automatik: Taste T ${autoAn ? 'an' : 'NICHT an'}, schaltet in 8 s bis Gang ${gmax}, wieder aus ${autoAus}; Kamera hinter dem Auto ${ab.toFixed(2)} m an der Schnur (Soll Diagonale + 2 m = ${c.abst.toFixed(2)}), ${(Math.abs(dw) * 57.3).toFixed(0)}° neben der Fahrtrichtung nach der Kurve (Soll < 12)`);
+    if (!autoAn || gmax < 3 || !autoAus) f.push('Automatik'); if (Math.abs(ab - c.abst) > .05 || !(c.abst > 5.5 && c.abst < 6.3) || !(Math.abs(dw) < 12 / 57.3)) f.push('Kamera an der Schnur');
     // 6 Ton
     hin(); lauf(5, false); let t = __ck().ton; const radio = __ck().radio, st0 = t.station, f0 = t.motor && t.motor.f; T.KeyW = 1; lauf(60, false); t = __ck().ton; const f1 = t.motor && t.motor.f; los();
     dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyB' })); const st1 = __ck().ton.station; dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyG' }));
@@ -72,7 +80,7 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/cla
         const [a, b] = stellen[Math.floor(zuf() * stellen.length)], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, bb = Math.atan2(b[0] - a[0], -(b[1] - a[1])) + Math.PI / 2;
         __stehtAuf(x, y); const fx = Math.sin(bb), fy = -Math.cos(bb); let d = 0; for (; d < 30; d += .25) if (!__gangP(x + fx * d, y + fy * d, .05)) break; if (d < 12 || d >= 30) continue;
         const bx = x + fx * (d - 4.5), by = y + fy * (d - 4.5); __stehtAuf(bx, by); if (!__autoFrei(K, bx, by, bb)) continue; __autoSetzen(K, bx, by, bb); __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); if (__auto() !== K) continue;
-        versuche++; __sicht(0); los(); T.KeyW = 1; __schalte(3); K.fz.c.vx = fx * 13.9 / 2.5; K.fz.c.vy = fy * 13.9 / 2.5;
+        versuche++; __sicht(0); los(); T.KeyW = 1; __schalte(3); K3.Fahren.setzeTempo(K.fz, fx * 13.9, fy * 13.9);
         for (let s = 0; s < 40; s++) { lauf(1, false); wmax = Math.max(wmax, __ck().wackel); } los(); }
       z.push(`Aufprall frontal aus 50 km/h (${versuche} Wände): Kamera rüttelt bis ${wmax.toFixed(2)} (Soll > 0,1)`); if (!(wmax > .1)) f.push('Rütteln beim Aufprall'); }
     if (__auto()) { los(); lauf(30, false); __einAus(); }

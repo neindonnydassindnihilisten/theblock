@@ -5,5 +5,4 @@ Armaturen am Rand: 38100 Zeichenbefehle in 5 s (1 → 2 → 3 → R → 1), alle
 Antippen der Kulisse: 1296 von 1296 Stellen wählen denselben Gang wie im alten Spiel
 Ton am Steuer: 288 Lagen (Gang × Tempo × Gas × Querschlupf), Drehzahl, Gas, Tonhöhe und Quietschen höchstens 0.0e+0 neben Game.audio; Motor bei Drehzahl ½, Vollgas, Gang 1: 97.0 Hz, Filter 1150 Hz, Lautstärke 0.135 (alt 97.01 / 1150 / 0.135)
 Sender: Boom Bap FM gleich, Rave 94 gleich, Yard Riddim gleich, Electro 83 gleich (64 Schritte je Sender)
-Neigen über 20 s: Nicken und Rollen höchstens 2.0e-15 neben stepCar (Ausschlag bis 0.69 / 0.75); Rutschen in 600 von 600 Bildern gleich (gerutscht in 97)
 COCKPIT: ok

@@ -117,6 +117,25 @@
 2. Zielwerte oben – passen sie, oder lieber näher an echt (Trabant/Wartburg 1996: deutlich langsamer)?
 3. Kamera hinter dem Auto: der Fahrtrichtung folgen oder der Wagennase (heute)?
 
+## 11. Fassung 5 gebaut (Auftrag 2026-11-18-1544, „1. Okay 2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option. 3. Es muss nicht sehr realistisch sein, angelehnt ist gut. 4. Studienorientiert“)
+**Entscheidungen 15:44:** Neubau nach Abschnitt 10; Gänge 1–4 von Hand und R, Automatik als Wahl; Zielwerte „angelehnt“ wie vorgeschlagen; Kamera nach den Studien.
+
+**Gebaut:**
+- `src/k3/fahren.js` Fassung 5 (Fassung 3/4 in git): Wagen mit zwei Achsen, Reifen-Seitenkraft aus dem Schräglauf (gesättigt bei Haftung × Last), Last je Achse mit Gewichtsverlagerung, Antrieb hinten im Reibkreis, Bremse 65/35, Lenkeinschlag 33° und mit dem Tempo kleiner, unter 1,5–4 m/s wie auf Schienen, Federung (Feder mit Dämpfung, schwingt einmal nach) für Nicken und Rollen, Stoß an Wänden in kg und m. Teilschritt 1/120 s, Eingabe wirkt im selben Bild. `k.c` liefert Ego, Armaturen, Ton und Spuren die Werte wie bisher (Kacheln).
+- **Fahrwerte Rostlaube** (Tabelle `WAGEN`, eigene Wahl, kippbar): 850 kg, 3,6 × 1,5 m, Radstand 2,4 m, 56 % vorn, Schwerpunkt 0,55 m, Spitze 120 km/h, Bremse 8,6 m/s², Haftung 1,0 vorn / 1,1 hinten, Antrieb hinten. Gänge gehen bei 36/60/84/106 % der Spitze aus, R bei 32 %. Die anderen 16 Wagen des alten Spiels sind (noch) nicht übertragen.
+- **Automatik** (Taste **T**): schaltet hoch bei 92 % der Gangspitze, runter unter 50 % des Gangs darunter; R bleibt von Hand.
+- **Armaturen:** Kulisse mit vier Gängen (1/2 links, 3/4 Mitte, R rechts unten – eigene Wahl), „AUTOMATIK“ im Kasten, wenn an. Taste **4** im Auto = 4. Gang (Flug nur zu Fuß).
+- **Kamera nach GTA 3** (`sichten-animationen.md` 2a): hinter dem Auto an der Schnur, Abstand Wagendiagonale + 0,1 m + Zoom (0,05 · 1,9 · 3,9 m, Mausrad; Start mittel = 5,9 m), Ziel Dachhöhe − 0,1 m; der Wagen zieht die Kamera hinter sich her, darum folgt sie der Fahrtrichtung. Von oben: Höhe × (1 + 40/30 × Tempo-Anteil), wie 24 → 56 m in GTA 3, mit unserem Regler; Blick bis 18 m × Tempo-Anteil voraus. **Eigene Wahl:** Blick hinter dem Auto 0,2 rad steiler als zu Fuß (die Studie nennt keine Höhe für das Auto); Bildwinkel unverändert (ob die 70° von GTA 3 waagrecht oder senkrecht gemeint sind, ist nicht geklärt).
+- **Abweichung vom Entwurf:** Die Handbremse sperrt die Hinterräder **nicht ganz**: sie bremst hinten mit 60 % der Haftung und lässt 60 % Seitenhaftung. Ganz gesperrt drehte sich der Wagen aus 50 km/h in 1,5 s um über 180° und war nicht zu fangen.
+
+**Unterwegs gefunden und behoben:**
+- Gewichtsverlagerung rechnete mit der Änderung der Längsgeschwindigkeit im drehenden Wagen (enthält die Drehung) – im Drift wanderte fast alles Gewicht nach vorn, das Heck verlor den Halt, der Wagen drehte sich mehrfach. Jetzt aus der Beschleunigung in der Welt.
+- Die Prüfung der Kurve maß die Querbeschleunigung aus der Drehung der Wagennase (beim Rutschen viel schneller als die Bahn, „4,5 g“); jetzt aus der Drehung der Bewegungsrichtung (F41: messen, was gemeint ist).
+- Autopilot im Welttest blieb dreimal mit Gas stehen: `welt.frei` sperrte einen Prüfpunkt des Motors, den der Stoß nicht prüfte – kein Herausschieben, jeder Schritt wurde zurückgesetzt. Jetzt prüft der Stoß auch die Punkte der Welt (`welt.proben`). Stöße unterwegs 631 → 72.
+- Die Treue-Prüfungen gegen die Formel des alten Spiels (Bahn, Neigen, Rutschen) entfallen mit der Entscheidung 15:37 – das Ziel ist ein anderes, keine Lockerung. Ego am Steuer, Armaturen (alte Kulisse) und Ton werden weiter gegen den alten Code geprüft.
+
+**Gemessen** (`art/karte3/fahren-test.txt`, Ausgangswert `fahren-ausgangswert-f5.txt`): Spitze je Gang 43/70/96/116 km/h (vorher 31/51/71/–); 0–50 km/h in 4,1 s von Hand und mit Automatik (vorher 1,8 s); Bremsweg aus 50 km/h 11,3 m (vorher 1,9 m); Kurve bei 60 km/h bis 0,99 g, Schwimmwinkel 2°; Drift 96° in 1,5 s, nach 3,1 s mit Gegenlenken wieder geradeaus, insgesamt 113°; Lenken sichtbar im nächsten Bild (vorher 2 Bilder); Federung nickt −1,2 und schwingt auf +0,18 nach; Rechenzeit 6,5 µs je Teilschritt. Gegenprobe (Bremse halbiert, Haftung hinten × 3) schlägt an. Welt (`fahren-welt-test.txt`, `cockpit-welt-test.txt`): kein Durchfahren, Stoß frontal 13–16 %, schräg 88–96 %, Autopilot 10,2 km ohne Hänger, Kamera 5,90 m an der Schnur und 1° neben der Fahrtrichtung, Automatik schaltet selbst.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
@@ -135,3 +154,4 @@
 - Werte des alten Spiels (`acc`, `top`, `turn`) lassen sich nicht direkt übernehmen (andere Einheiten) – geprüft: `top` 7–16,5, `len` 0,88–1,46, also Maßstab des alten Spiels.
 - Fassung 4: Die Spieldatei hat ein Ego-Bild über der Welt (`#ego`, 2D) – geprüft im Code (`egoBild`), dort zeichnet jetzt auch das Steuer. Karte 3 hat keine Nacht – geprüft (kein Tageslicht im Motor), darum `nacht = 0`. Die Hupe des alten Spiels lag auf H; H ist im Motor das Entwickler-Menü – geprüft (`devSchalten`), darum G (frei, geprüft mit grep).
 - Fassung 5: Die Zielwerte sind eigene Wahl („GTA-schnell“), nicht aus GTA-Daten gemessen – die Studie nennt nur Spannweiten (Spitze 110–240 km/h, Lenkeinschlag 30–35°). Ob ein Modell mit zwei Achsen hier flüssig genug rechnet, ist **nicht geprüft** (Messung im Bau, Ziel unter 0,1 ms je Schritt).
+- Fassung 5 (gebaut): Wie sich das Fahren anfühlt, kann hier niemand prüfen – nur der Projektinhaber. Gemessen ist nur, ob die Zielwerte stimmen.

@@ -1,30 +1,30 @@
-Sammellauf Karte 3, 18.11.2026 15:24 (740 s)
-Netz (S-Regeln, Blöcke, Sonderflächen)                     ok                                    30 s   Netz Karte 3: in Ordnung
-Geometrie Stand L2 (P1–P15)                                Befunde     8 (letzter Lauf 8)        10 s   ERGEBNIS: nicht eingehalten: P3, P4, P5, P10, P12, P13, P14, P15
+Sammellauf Karte 3, 18.11.2026 16:13 (712 s)
+Netz (S-Regeln, Blöcke, Sonderflächen)                     ok                                    29 s   Netz Karte 3: in Ordnung
+Geometrie Stand L2 (P1–P15)                                Befunde     8 (letzter Lauf 8)         9 s   ERGEBNIS: nicht eingehalten: P3, P4, P5, P10, P12, P13, P14, P15
 Wasser in der Spieldatei (m² falsch)                       Befunde  1610 (letzter Lauf 1610)     13 s   weiteste Stellen: [[253.4, 1761.6, 'land', 1.63], [151.6, 1761.6, 'land', 1.62], [1626.6, 2043.4, 'wasser', 1.
 Häuser H1–H26                                              Befunde    84 (letzter Lauf 84)       32 s        Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}
 Läden L1–L22                                               ok                                     1 s   Summe {'gesamt': 342, 'je_lage': {'eigener_bau': 7, 'haus': 302, 'flaeche': 4, 'ladenzeile': 14, 'flaeche_frei
 Spurnetz V1–V15                                            Befunde   101 (letzter Lauf 101)       5 s   Spurnetz: 101 Befunde
-Spurnetz Gegenprobe                                        ok                                    45 s   Gegenprobe (jede Prüfung muss anschlagen): {'V1': True, 'V3': True, 'V2': True, 'V6': True, 'V11': True, 'V4':
-Gehwege G1–G7                                              ok                                    15 s   Gehwege: in Ordnung
-Gehwege Gegenprobe                                         ok                                    98 s   Gegenprobe (jede Prüfung muss anschlagen): {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': 
-Bevölkerung B1–B12                                         ok                                     1 s   Bevölkerung: in Ordnung
-Bevölkerung Gegenprobe                                     ok                                     8 s   Gegenprobe (jede Prüfung muss anschlagen): {'B1': True, 'B2': True, 'B3': True, 'B4': True, 'B5': True, 'B6': 
+Spurnetz Gegenprobe                                        ok                                    44 s   Gegenprobe (jede Prüfung muss anschlagen): {'V1': True, 'V3': True, 'V2': True, 'V6': True, 'V11': True, 'V4':
+Gehwege G1–G7                                              ok                                    14 s   Gehwege: in Ordnung
+Gehwege Gegenprobe                                         ok                                    94 s   Gegenprobe (jede Prüfung muss anschlagen): {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': 
+Bevölkerung B1–B12                                         ok                                     0 s   Bevölkerung: in Ordnung
+Bevölkerung Gegenprobe                                     ok                                     7 s   Gegenprobe (jede Prüfung muss anschlagen): {'B1': True, 'B2': True, 'B3': True, 'B4': True, 'B5': True, 'B6': 
 Fundament F1–F9                                            ok                                     0 s   Fundament: alle Prüfungen bestanden
-Benannte, eine Spielwoche                                  ok                                     1 s   Woche gerechnet in 0.7 s; Werktag je Stunde unterwegs: 0:1 1:6 2:0 3:0 4:0 5:119 6:186 7:255 8:89 9:41 10:51 1
+Benannte, eine Spielwoche                                  ok                                     1 s   Woche gerechnet in 0.8 s; Werktag je Stunde unterwegs: 0:1 1:6 2:0 3:0 4:0 5:119 6:186 7:255 8:89 9:41 10:51 1
 Verkehr um den Spieler                                     ok                                     9 s   ok     unmögliche Bremsung (über 9,5 m/s²) 0
 Fußgänger mit Verkehr                                      ok                                    13 s   FUSS: ok
-Fußgänger Gegenprobe                                       ok                                    14 s   GEGENPROBE: schlägt an
-Fahrphysik (Treue zum alten Spiel, Bildrate, Gänge, Handbremse) ok                                     0 s   FAHREN: ok
-Fahrphysik Gegenprobe (Haftung verstellt)                  ok                                     0 s   GEGENPROBE: schlägt an
-Fahren rundum (Ego am Steuer, Armaturen, Ton, Neigen, Spuren gleich dem alten Spiel) ok                                     0 s   COCKPIT: ok
+Fußgänger Gegenprobe                                       ok                                    13 s   GEGENPROBE: schlägt an
+Fahrphysik Fassung 5 (Zielwerte, Bildrate, Gänge, Automatik, Drift, Federung) ok                                     0 s   FAHREN: ok
+Fahrphysik Gegenprobe (Bremse halbiert, Haftung hinten ×3) ok                                     0 s   GEGENPROBE: schlägt an
+Fahren rundum (Ego am Steuer, Armaturen, Ton gleich dem alten Spiel) ok                                     0 s   COCKPIT: ok
 Fahren rundum Gegenprobe (Lenkung verstellt)               ok                                     0 s   GEGENPROBE: schlägt an
 Rechenzeit Verkehr                                         ok                                     4 s   LEISTUNG: ok
 Sturzkarte der Spieldatei                                  ok                                     4 s   Bild: /tmp/k3-sturz.png
-Verkehr und Fußgänger im Motor                             ok                                    57 s   VERKEHR MOTOR: ok
+Verkehr und Fußgänger im Motor                             ok                                    52 s   VERKEHR MOTOR: ok
 Fahren in der Spieldatei                                   ok                                    12 s   FAHREN WELT: ok
 Fahren Gegenprobe (ohne Wände)                             ok                                    11 s   GEGENPROBE: schlägt an
-Fahren rundum in der Spieldatei (Ego, Armaturen, Kamera, Spuren, Ton, Aufprall) ok                                    13 s   COCKPIT WELT: ok
-Flug-Sicht                                                 ok                                    46 s   FLUG: ok
-Ladetest „Neu zum Testen“                                  ok                                   298 s   LADETEST: ok
+Fahren rundum in der Spieldatei (Ego, Armaturen, Automatik, Kamera, Spuren, Ton, Aufprall) ok                                    15 s   COCKPIT WELT: ok
+Flug-Sicht                                                 ok                                    50 s   FLUG: ok
+Ladetest „Neu zum Testen“                                  ok                                   279 s   LADETEST: ok
 SAMMELLAUF: ok (Befunde siehe oben, keine mehr als im letzten Lauf)

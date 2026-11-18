@@ -1,0 +1,13 @@
+Ausgangswert Fassung 5 (Auftrag 2026-11-18-1544), gemessen 18.11.2026, 15:49 mit src/k3/fahren.js Fassung 4 (Physik des alten Spiels), Prüfer test/k3-fahren.cjs Fassung 5 vor dem Bau:
+1 Bildrate: Lage nach 20 s bei 20 / 60 / 144 Bildern/s bis 0.000 m auseinander (Soll ≤ 0,1)
+2 Gänge von Hand: Spitze je Gang 1: 31, 2: 51, 3: 71, 4: 31 km/h (Soll steigend), mit Hochschalten 71 km/h (Soll 110–130)
+  S im Stand 0.000 m/s (Soll 0), R-Gang mit Gas -30 km/h (Soll rückwärts, höchstens 40)
+3 0–50 km/h von Hand 1.8 s (Soll 3,5–4,5), mit Automatik FEHLT (Soll 3,5–5, bis 4)
+4 Bremsweg aus 50 km/h: 1.9 m (Soll 10–13)
+5 Kurve bei 60 km/h, Vollausschlag: bis 4.24 g quer (Soll 0,7–1,1), Schwimmwinkel bis 23° (Soll < 30)
+6 Drift aus 50 km/h: Drehung in 1,5 s 121° (Soll > 60), wieder geradeaus nach 1.2 s (Soll ≤ 4,6), insgesamt 115° (Soll < 180)
+7 Handbremse aus 70 km/h: Querschlupf bis 10.6 m/s (Soll > 2)
+8 Verzögerung: Lenken sichtbar nach 2 Bild(ern) (Soll ≤ 1); Auskunft: 0,05 rad Drehung nach 133 ms (altes Spiel 100 ms)
+10 Federung: Bremsen nickt bis -0.79 (Soll < −0,5), danach schwingt es über bis 0.00 (Soll > 0,02), Kurve rollt bis 0.32 (Soll > 0,3)
+9 Werte: Masse – kg, Lenkeinschlag –° (Soll 30–35), Spitze – km/h
+FAHREN: FEHLER Gänge steigen nicht, Spitze, 0–50 von Hand, Automatik, Bremsweg, Kurve, Verzögerung, Federung, Werte in echten Einheiten
