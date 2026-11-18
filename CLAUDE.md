@@ -69,7 +69,7 @@ theblock/
     hand_editor.py, hand_uebernehmen.py             Grundstücks-Editor → dist/grundstuecke-editor.html; Hand-Datei prüfen und einbauen
     laeden.py, haeuser.py, haeuser_probe.py, stadt.py  Läden, Häuser, Stadt-Spieldatei (stadt.py: ganze Kette → dist/der-block-karte3.html)
     spurnetz3.py, gehwege3.py, bevoelkerung3.py     Spurnetz (art/karte3/spurnetz.json), Gehwege (gehwege.json), Bevölkerung als Daten (bevoelkerung.json), je mit pruef_*3.py
-    pruef*.py, mess_*.py, plan*.py                  Prüfer, Messungen, Planbilder (Katalog: docs/plan/pruefungen.md)
+    pruef*.py, mess_*.py, plan*.py, sammellauf.py   Prüfer, Messungen, Planbilder, Sammellauf (Katalog: docs/plan/pruefungen.md)
     flaechen.py, teilung.py, geometrie.py, boden_*.py, probe_*.py   Verlauf (Teilung auf Feldern, Boden-Proben)
   tools/               gemeinsam: welt_motor.html (Motor, auch für Karte 3), welt_lesen.py, pruef_sturz.py,
                        abnahme.py, regelcheck.py, quellencheck.py, start.py, buch.py, originale.py
@@ -103,6 +103,7 @@ theblock/
 | Ladetest (aus einem Arbeitsordner, nicht aus dem Projektordner) | `node /home/claude/theblock/test/karte3-lade.cjs` (`ALLE=1` für alle Sprungpunkte, rund 25 Minuten) |
 | Netz, Geometrie, Boden, Wasser prüfen | `tools/karte3/pruef_netz.py`, `pruef_geo.py`, `pruef_l3.py`, `pruef_wasser.py` (Katalog: `docs/plan/pruefungen.md`) |
 | Tests der Simulation | `node test/k3-fundament.cjs`, `node test/k3-blase.cjs`, `node test/k3-verkehr.cjs`, `node test/k3-leute.cjs`, `node test/k3-fuss.cjs`, aus einem Arbeitsordner `node /home/claude/theblock/test/k3-verkehr-motor.cjs` |
+| **Sammellauf Karte 3** (alle Prüfer und Tests, Zusammenfassung `art/karte3/pruefungen.txt`) | `python3 tools/karte3/sammellauf.py` (`--schnell` rund 6 min; `--motor` mit Browser-Tests) |
 | Startbefehl vor jedem Bauschritt | `python3 tools/start.py generator <auftrag-id> --schritt grundstuecke` (oder `haeuser`, `netz`) |
 | Abnahme, Regeln, Quellen | `python3 tools/abnahme.py`, `python3 tools/regelcheck.py vollstaendig`, `python3 tools/quellencheck.py generator` |
 | Hochladen | `git -c push.negotiate=true push origin HEAD:claude/karte3`, danach `git ls-remote origin claude/karte3` gegen `git rev-parse HEAD` |

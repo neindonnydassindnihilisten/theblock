@@ -20025,7 +20025,7 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Restliche Häuser-Befunde der Stadt: Fast-Dreiecke bekommen kein Satteldach (Flachdach wie 17.11., 18:45), H21-Keil bis 0,6 m; Befunde 133 → 89",
+     "text": "Restliche Häuser-Befunde der Stadt: Fast-Dreiecke bekommen kein Satteldach (Flachdach wie 17.11., 18:45), H21-Keil bis 0,6 m; Befunde jetzt 84 (nachgezählt im Sammellauf)",
      "status": "teilweise",
      "fehlt": "H20 45 (37 Eckhäuser mit verschieden tiefen Dachstücken – Frage an den Projektinhaber), H16 14, H17 8, H21 7 und Einzelfälle; Prüfbericht art/karte3/stadt-haeuser/pruefung.txt",
      "pruefung": [
@@ -20276,6 +20276,20 @@
        "befehl": "grep -c \"'G13'\" src/k3/verkehr.js",
        "erwartet": [
         "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 19,
+     "text": "Sammellauf Karte 3 (alle Prüfer und Tests in einem Befehl, Vergleich mit dem letzten Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/pruefungen.txt",
+       "erwartet": [
+        "SAMMELLAUF: ok"
        ]
       }
      ]

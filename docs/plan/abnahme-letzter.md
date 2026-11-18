@@ -2,11 +2,11 @@
 
 Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht"
 
-**15 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**16 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Restliche Häuser-Befunde der Stadt: Fast-Dreiecke bekommen kein Satteldach (Flachdach wie 17.11., 18:45), H21-Keil bis 0,6 m; Befunde 133 → 89 | ◐ teilweise | H20 45 (37 Eckhäuser mit verschieden tiefen Dachstücken – Frage an den Projektinhaber), H16 14, H17 8, H21 7 und Einzelfälle; Prüfbericht art/karte3/stadt-haeuser/pruefung.txt |
+| 1 | Restliche Häuser-Befunde der Stadt: Fast-Dreiecke bekommen kein Satteldach (Flachdach wie 17.11., 18:45), H21-Keil bis 0,6 m; Befunde jetzt 84 (nachgezählt im Sammellauf) | ◐ teilweise | H20 45 (37 Eckhäuser mit verschieden tiefen Dachstücken – Frage an den Projektinhaber), H16 14, H17 8, H21 7 und Einzelfälle; Prüfbericht art/karte3/stadt-haeuser/pruefung.txt |
 | 2 | Zweiter Prüfer Häuser (01:40): nicht baureif → eck_flach zurückgenommen, H20 nicht gelockert | ✔ erfüllt | weg |
 | 3 | Stadt ist Hauptspieldatei mit Verkehr; Kette stadt.py, hand_uebernehmen.py ruft sie auf; alter Rohbau gesichert | ✔ erfüllt | 1 |
 | 4 | Fundament: fester Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Datenschicht – Test F1–F9 | ✔ erfüllt | Fundament: alle Prüfungen bestanden |
@@ -24,6 +24,7 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | 16 | Fußwege queren Fahrbahnen nur über Übergänge (79 Wege geteilt); Prüfer G3 misst auch Fußwege (F57) | ✔ erfüllt | 1 |
 | 17 | Spieldatei bekommt das volle Spurnetz (F58); Motor-Test vergleicht Netz in der Datei mit dem vollen | ✔ erfüllt | 1 |
 | 18 | Freigaberegel G13 für lange Fahrzeuge an nahen Bögen | ✔ erfüllt | 2 |
+| 19 | Sammellauf Karte 3 (alle Prüfer und Tests in einem Befehl, Vergleich mit dem letzten Lauf) | ✔ erfüllt | SAMMELLAUF: ok (Befunde siehe oben, keine mehr als im letzten Lauf) |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -44,4 +45,4 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-0048 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 28 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 29 gesperrte Dateien |
