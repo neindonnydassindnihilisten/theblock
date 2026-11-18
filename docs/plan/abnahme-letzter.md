@@ -1,13 +1,17 @@
-# Abnahme-Bericht 2026-11-18-1017 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-1155 (18.11.2026)
 
-Auftrag im Wortlaut: „bau mir bitte kurz eine "Flug" perspektive, freie kamera oder so, damit ich nacher alles von oben anschauen kann usw."
+Auftrag im Wortlaut: „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären"
 
-**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**5 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Vierte Sicht „Flug“: freie Kamera (Maus schauen, W/S in Blickrichtung, A/D seitwärts, E/Q hoch/runter, Shift 4×, Mausrad Grundtempo), Taste 4 und Knopf; nie unter den Boden; Figur bleibt stehen; Verkehr und Fußgänger folgen dem Punkt unter der Kamera; Sprungpunkte nehmen die Kamera mit | ✔ erfüllt | 1 |
-| 2 | Ladetest nach dem Umbau am Motor (F20) | ✔ erfüllt | 1 |
+| 1 | Prüfung vor dem Bau mit Ausgangswert: test/k3-fahren.cjs, altes Modell verfehlt alle fünf Werte | ✔ erfüllt | FAHREN: 5 Befunde (Bildrate, Beschleunigung, Bremsweg, Wendekreis, Handbremse) |
+| 2 | Fahrphysik nach Bauzettel Abschnitt 6 (fester Schritt, zwei Achsen, Handbremse, Stoß ohne Schaden) erfüllt Bildrate, 0–50, Bremsweg, Wendekreis, Handbremse | ✔ erfüllt | FAHREN: ok |
+| 3 | In der Spieldatei: Startwagen und Sprungpunkte frei, kein Durchfahren, Stoß, Fahrt ohne Hänger; Gegenprobe | ✔ erfüllt | 1 |
+| 4 | Vier Sprungpunkte „Test: Fahren – …“ in „Neu zum Testen“ | ✔ erfüllt | 4 |
+| 5 | Ladetest nach dem Umbau am Motor (F20); Verkehr im Motor weiter ok | ✔ erfüllt | 1 |
+| 6 | Gänge, Schaden, weitere Wagen | ○ offen | nach Entscheidung 2 (zuerst Automatik) eigener Schritt nach dem Gefühl-Test des Projektinhabers |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,12 +24,12 @@ Auftrag im Wortlaut: „bau mir bitte kurz eine "Flug" perspektive, freie kamera
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 3 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 10:17, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 11:56, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1017 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1017 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1017 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1155 braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1155 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1155 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „bau mir bitte kurz eine "Flug" perspektive, freie kamera ode“ (18.11.2026, 10:17) für 4 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „lass weitermachen. Fast alles von deinen Fragen kann man spä“ (18.11.2026, 11:55) für 9 gesperrte Dateien |

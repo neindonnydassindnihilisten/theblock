@@ -20426,6 +20426,114 @@
     "f5": "Bilder art/karte3/flug-oben.png, flug-schraeg.png.",
     "f6": "Eine Sicht mehr, nichts anderes angefasst; Taste 4 und Knopf."
    }
+  },
+  {
+   "id": "2026-11-18-1155",
+   "zeit": "18.11.2026, 11:55",
+   "eingetragen": "18.11.2026, 11:56",
+   "system": "generator",
+   "wortlaut": "lass weitermachen. Fast alles von deinen Fragen kann man später noch klären",
+   "okay": {
+    "wortlaut": "lass weitermachen. Fast alles von deinen Fragen kann man später noch klären",
+    "zeit": "18.11.2026, 11:55"
+   },
+   "deutung": "Nächster Schritt laut Übergabe: Fahren nach docs/plan/bauzettel-fahren-k3.md. Die vier Fragen dort werden nach Vorschlag entschieden und bleiben kippbar: 1 Verkehr fährt mit; 2 zuerst Automatik, Gänge als eigener Schritt; 3 abgestelltes Auto bleibt, wo es steht; 4 Kleinwagen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vor dem Bau mit Ausgangswert: test/k3-fahren.cjs, altes Modell verfehlt alle fünf Werte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-ausgangswert.txt",
+       "erwartet": [
+        "FAHREN: 5 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fahrphysik nach Bauzettel Abschnitt 6 (fester Schritt, zwei Achsen, Handbremse, Stoß ohne Schaden) erfüllt Bildrate, 0–50, Bremsweg, Wendekreis, Handbremse",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-test.txt",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "In der Spieldatei: Startwagen und Sprungpunkte frei, kein Durchfahren, Stoß, Fahrt ohne Hänger; Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'FAHREN WELT: ok' art/karte3/fahren-welt-test.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Vier Sprungpunkte „Test: Fahren – …“ in „Neu zum Testen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -o 'Test: Fahren – [A-Za-zä]*' dist/der-block-karte3.html | sort -u | wc -l",
+       "erwartet": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Ladetest nach dem Umbau am Motor (F20); Verkehr im Motor weiter ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt; grep -c 'VERKEHR MOTOR: ok' art/karte3/verkehr-motor-messung.txt",
+       "erwartet": [
+        "1\n1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gänge, Schaden, weitere Wagen",
+     "status": "offen",
+     "fehlt": "nach Entscheidung 2 (zuerst Automatik) eigener Schritt nach dem Gefühl-Test des Projektinhabers",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: Wagenmaße aus D.autos (3,6 × 1,5 m), Spurnetz art/karte3/spurnetz.json für Startplatz und Sprungpunkte, gang() und autoImWeg() der Spieldatei als Wände.",
+    "f2": "Annahmen: Startwagen steht frei – geprüft, war falsch (Hof), behoben; Bildrate hängt am alten Modell – gemessen 0,85 m; Karte 2 bleibt unberührt – nur Zweig, wenn das Modul fehlt.",
+    "f3": "Neues System nach Bauzettel, kein gemeldeter Fehler; die gefundene Abhängigkeit von der Standhöhe (gang/steht) ist eine Ursache im Motor und dort behoben.",
+    "f4": "Gemessen mit test/k3-fahren.cjs (vor dem Bau, Ausgangswert --alt) und test/k3-fahren-welt.cjs mit Gegenprobe ohne Wände; Ladetest.",
+    "f5": "Bild beim Fahren mit Handbremse auf der Hauptstraße (Arbeitsordner); das Gefühl sieht der Projektinhaber an vier Sprungpunkten „Test: Fahren“.",
+    "f6": "Kleinster Schritt: nur der Kleinwagen in Automatik; Verkehr, Fußgänger, Häuser und Karte 2 nicht angefasst."
+   }
   }
  ]
 }

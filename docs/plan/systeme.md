@@ -1,15 +1,15 @@
-# THE BLOCK – Überblick aller Systeme auf Karte 3 (Fassung 2, 17.11.2026; Auftrag 2026-11-17-1823; Tabellen nachgeführt 18.11. nachts, Auftrag 2026-11-18-0048)
+# THE BLOCK – Überblick aller Systeme auf Karte 3 (Fassung 3, 18.11.2026; Auftrag 2026-11-18-1155)
 
-Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-11-17-1823). Anlass: „wir müssen ab jetzt einen fresh start machen mit der neuen map. alles muss angepasst sein“ (17.11., 18:23).
+Ersetzt Fassung 2 vom 17.11. (steht in git). Fassung 2 sagte „kein Spielsystem läuft auf Karte 3“ – seit der Nacht zum 18.11. laufen die ersten als Rohbau.
 
-**Grundlage ist Karte 3.** Karte 2 mit ihrer Welt, dem Welt-Kit, dem Verkehr und der Fahr-Grundform ist eingefroren und nur noch Erfahrung – so wie das alte Spiel in `alt/`. Nachgesehen am 17.11.: Karte 3 hat **kein Spurnetz, keinen Verkehr, kein Fahren, keine Passanten, keine Häuser** (`tools/karte3/welt3.py`, `art/karte3/`).
+**Grundlage ist Karte 3.** Karte 2 mit ihrer Welt, dem Welt-Kit, dem Verkehr und der Fahr-Grundform ist eingefroren und nur noch Erfahrung – so wie das alte Spiel in `alt/`.
 
 ## 1. Das Bild in fünf Sätzen
 1. **Karte 3** ist eine fast flache ostdeutsche Hafenstadt aus dem Generator: 768 × 768 Felder zu 3 m, 19 Gebiete, Straßen als Linien, Blöcke und Grundstücke als genaue Vielecke.
-2. Gebaut und spielbar ist der **Rohbau**: Gelände, Wasser mit Kai und Ufer, Bahn, Straßen, Plätze, rund 3 300 Grundstücke in Nutzungsfarben, 72 Blöcke davon von Hand gezeichnet; Figur, drei Kameras, Kollision.
-3. **Als Nächstes kommen die Häuser** (Lieferung B, `bauzettel-haeuser-b.md`), danach das Fahren.
-4. **Kein Spielsystem läuft auf Karte 3.** Alles, was es an Systemen gibt, ist Erfahrung: aus Karte 2 (Verkehr-Rechenkern, Fahren-Grundform, Passanten-Platzhalter) und aus dem alten Spiel (`erfahrungen.md`).
-5. Das **Fundament** (fester Spielschritt, Datenschicht, Ereignisse, Plätze, Stufen) fehlt weiter; es steht vor den Systemen.
+2. Gebaut und spielbar ist der **Rohbau mit Häusern**: Gelände, Wasser, Bahn, Straßen, Plätze, rund 3 300 Grundstücke, 3 493 Häuser, 342 Läden und Betriebe; Figur, vier Sichten (oben, Schulter, Brust, Flug), Kollision.
+3. **Seit dem 18.11. laufen als Rohbau:** das Fundament (fester Spielschritt, Uhr, Zufall, Ereignisse, Plätze), Verkehr mit Ampeln (als Platzhalter) und Parken, Fußgänger auf dem Gehwegnetz, Fahren eines Kleinwagens; 2 490 Benannte mit Tagesplan rechnen, sind aber noch nicht zu sehen. Alle Wahlen dazu sind „nach Vorschlag“ und kippbar (`bauzettel-simulation-k3.md`, `bauzettel-fahren-k3.md`).
+4. **Noch Erfahrung und Plan:** Rollen, Erinnerung, Polizei, Wirtschaft, Immobilien, Bausystem, Gänge und Schaden beim Fahren, Bus und Straßenbahn.
+5. **Als Nächstes:** das Gefühl beim Fahren prüft der Projektinhaber; danach Gamedesign (Ideen-Durchgang `erfahrungen.md` Abschnitt 23) oder Sonderbauten (Lieferung C).
 
 ## 2. Zeichen
 | Zeichen | Bedeutung |
@@ -63,7 +63,7 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 ### Schicht 4 – Systeme
 | System | Karte 3 | Erfahrung | Plan-Doc (Orte und Zahlen darin: Karte 2) |
 |---|---|---|---|
-| Fahren (Spieler) | **–** | K2 Grundform; ALT Gänge, Schaden | `verkehr.md`, Studie R18 |
+| Fahren (Spieler) | **K3 ◐** (18.11.): Kleinwagen, fester Schritt, zwei Achsen, Handbremse, Stoß ohne Schaden | `src/k3/fahren.js`, `bauzettel-fahren-k3.md`; Tests `k3-fahren.cjs`, `k3-fahren-welt.cjs` – offen: Gänge, Schaden, weitere Wagen (ALT, Studie R18) |
 | Verkehr | **K3 ◐** (18.11. nachts: Rechenkern neu, Blase um den Spieler, in der Spieldatei als Kästen) | K2 Rechenkern `src/v2/verkehr2.js` (Erfahrung) | `bauzettel-simulation-k3.md`, `verkehr.md` |
 | Straßenbahn, Bus, Taxi | **–** | ALT | `verkehr.md` (dort noch Hochbahn) |
 | Passanten, benannte Personen | **–** | K2 Platzhalter; ALT | `bevoelkerung.md`, `npc-system.md`, `typen.md` |
@@ -108,4 +108,4 @@ Alles **–** auf Karte 3; Erfahrung im alten Spiel (`erfahrungen.md`). Spielanf
 | G4 | Design ohne Entscheidung | Orte der Mächte, kaufbare Grundstücke, Läden: je System mit dem Projektinhaber neu setzen (Ideen-Durchgang) |
 
 ## 6. Reihenfolge
-Beschlossen (17.11., 17:59): **erst Architektur (Häuser), dann Fahren.** Danach nach `fahrplan.md` (Vorschlag).
+Beschlossen (17.11., 17:59): **erst Architektur (Häuser), dann Fahren** – beides steht seit dem 18.11. als Rohbau. Danach nach `fahrplan.md` (Vorschlag).

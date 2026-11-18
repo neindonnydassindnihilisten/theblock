@@ -403,6 +403,47 @@ if os.environ.get('VERKEHR3'):
             _fw[_art] = dict(n='Test: Fußgänger – ' + _art, x=round(_sx, 1), z=round(_sy, 1), blick=round(math.atan2(_bx - _sx, -(_by - _sy)), 2), fest=1, neu=1, k='Neu zum Testen',
                              soll='Fußgänger (Rohbau, Puppen): laufen auf dem Gehweg rechts, warten am Bordstein und queren ' + {'Ampel-Übergang': 'nur bei Fußgänger-Grün (Fußgänger-Ampel noch unsichtbar)', 'Übergang ohne Ampel': 'nur mit Lücke; Autos halten vor dem Übergang, solange einer darauf ist', 'Fußweg über die Straße': 'den Fußweg über die Fahrbahn wie einen Übergang'}[_art] + '; niemand erscheint im Bild, Leute gehen auch in Häuser. ?leute=0 schaltet sie ab, ?leute=2 doppelt so viele.', fehlt='Zebrastreifen, Ampelmasten, Ausweichen untereinander und vor dem Spieler')
         D['orte'][1:1] = list(_fw.values())
+    if os.environ.get('FAHREN3', '1') == '1':                             # Fahren (Auftrag 2026-11-18-1155): Modul src/k3/fahren.js und vier Sprungpunkte mit hingestelltem Wagen
+        KERN += '\n' + open('src/k3/fahren.js').read()
+        _bhf = next(o['p'] for o in _LG['orte'] if o['n'].startswith('Bahnhof'))
+        _kn = {k['id']: k for k in _N['knoten']}
+        def _spur(r): return max(r['spuren'], key=lambda q: q['d'])         # rechte Spur
+        def _laenge(P): return sum(math.dist(P[i], P[i + 1]) for i in range(len(P) - 1))
+        def _gerade(P):                                                   # Abweichung der Polylinie von der Sehne
+            (ax, ay), (bx, by) = P[0], P[-1]; L = math.hypot(bx - ax, by - ay) or 1
+            return max(abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / L for x, y in P)
+        def _punkt(P, s):                                                 # Lage und Richtung s Meter nach dem Anfang
+            for i in range(len(P) - 1):
+                l = math.dist(P[i], P[i + 1])
+                if s <= l or i == len(P) - 2:
+                    t = min(1, s / l) if l else 0; x = P[i][0] + (P[i + 1][0] - P[i][0]) * t; y = P[i][1] + (P[i + 1][1] - P[i][1]) * t
+                    return x, y, math.atan2(P[i + 1][0] - P[i][0], -(P[i + 1][1] - P[i][1]))
+                s -= l
+        def _nah(r): return math.dist(_spur(r)['p'][0], _bhf)
+        _wahl_f = {}
+        _R = sorted(_N['richtungen'], key=_nah)
+        for r in _R:
+            P = _spur(r)['p']; L = _laenge(P)
+            if 'Gerade' not in _wahl_f and r['kl'] == 'haupt' and L > 120 and _gerade(P) < 1.5: _wahl_f['Gerade'] = (r, 15)
+            if 'Kreuzung' not in _wahl_f and str(r['nach']) in _N['phasen'] and L > 40 and not r['kreisel']: _wahl_f['Kreuzung'] = (r, L - 30)
+            if 'Gasse' not in _wahl_f and r['kl'] == 'gasse' and L > 50: _wahl_f['Gasse'] = (r, 6)
+            if 'Kreisel' not in _wahl_f and _kn[r['nach']]['art'] == 'kreisel' and not r['kreisel'] and L > 40: _wahl_f['Kreisel'] = (r, L - 30)
+        # Startwagen auf die nächste rechte Spur einer Wohn-, Sammel- oder Hauptstraße neben dem Start (bis 18.11. stand er 6 m neben dem Start – in einem Hof, nicht frei)
+        _best = None
+        for r in _N['richtungen']:
+            if r['kl'] not in ('wohn', 'sammel', 'haupt') or r['einspurig']: continue
+            P = _spur(r)['p']; L = _laenge(P)
+            if L < 30: continue
+            for s_ in range(10, int(L) - 10, 3):
+                x, y, b = _punkt(P, s_); d = math.dist((x, y), START[:2])
+                if _best is None or d < _best[0]: _best = (d, x, y, b)
+        if _best: D['autos'] = [[round(_best[1], 1), round(_best[2], 1), round(_best[3], 3), 3.6, 1.5, 1.44, 'Kleinwagen']]
+        for _art, (r, s0) in _wahl_f.items():
+            x, y, b = _punkt(_spur(r)['p'], s0); fx, fy = math.sin(b), -math.cos(b)   # du stehst 4 m hinter dem Wagen auf der Spur
+            D['orte'].insert(1, dict(n='Test: Fahren – ' + _art, x=round(x - fx * 4, 1), z=round(y - fy * 4, 1), blick=round(b, 2), auto=[round(x, 1), round(y, 1), round(b, 3)], fest=1, neu=1, k='Neu zum Testen',
+                soll='Der Kleinwagen steht vor dir auf der Spur (hingehen, F einsteigen). W Gas, S Bremse und rückwärts, A D lenken, Leertaste Handbremse (das Heck kommt). Fester Spielschritt: fährt sich bei jeder Bildrate gleich. Stoß an Wänden und Autos ohne Schaden: frontal fast stehen, streifen kostet wenig. ' +
+                     {'Gerade': 'Hier: lange gerade Hauptstraße – Beschleunigung (0–50 in rund 6 s), Bremsweg rund 13 m.', 'Kreuzung': 'Hier: vor einer Ampel-Kreuzung – Abbiegen, Ampel und Verkehr.', 'Gasse': 'Hier: enge Gasse – Wendekreis rund 10 m.', 'Kreisel': 'Hier: vor einem Kreisverkehr.'}[_art],
+                fehlt='Gänge (zuerst Automatik), Schaden, Geräusche, Bremslichter; Fußgänger weichen dem Wagen nicht aus'))
     _wahl = {}                                                           # Sprungpunkte „Test: Verkehr – …“: je eine Ampel, ein Kreisel, eine Vorfahrt, rechts vor links (am Bordstein daneben)
     for _k in _N['knoten']:
         _a = {'ampel': 'Ampel', 'kreisel': 'Kreisel', 'vorfahrt': 'Vorfahrt', 'rvl': 'rechts vor links'}.get(_k['regel'])

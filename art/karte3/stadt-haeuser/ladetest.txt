@@ -5,18 +5,22 @@ Sprungpunkt 1 Test: Verkehr – Ampel {"y":4.339999961853027,"typ":2}
 Sprungpunkt 2 Test: Verkehr – Vorfahrt {"y":4.159333181381226,"typ":3}
 Sprungpunkt 3 Test: Verkehr – Kreisel {"y":4.264000145594279,"typ":2}
 Sprungpunkt 4 Test: Verkehr – rechts vor links {"y":4.051999950408935,"typ":2}
-Sprungpunkt 5 Test: Fußgänger – Übergang ohne Ampel {"y":4.691000032424927,"typ":2}
-Sprungpunkt 6 Test: Fußgänger – Ampel-Übergang {"y":4.503333409627279,"typ":2}
-Sprungpunkt 7 Test: Fußgänger – Fußweg über die Straße {"y":4.782000192006429,"typ":2}
-Sprungpunkt 8 Test: Stadt – altstadt {"y":5.960000038146973,"typ":1}
-Sprungpunkt 9 Test: Stadt – markt {"y":5.989999771118164,"typ":2}
-Sprungpunkt 10 Test: Stadt – gruender {"y":5.357000001271566,"typ":2}
-Sprungpunkt 11 Test: Stadt – wohnhof {"y":4.03000020980835,"typ":1}
-Sprungpunkt 12 Test: Stadt – platte {"y":8.053333059946695,"typ":2}
-Sprungpunkt 13 Test: Stadt – meile {"y":2.992000007629394,"typ":2}
-Sprungpunkt 14 Test: Stadt – gewerbe {"y":4.03899998664856,"typ":2}
-Sprungpunkt 15 Test: Stadt – hafen {"y":2.7543333292007444,"typ":2}
-Sprungpunkt 16 Test: Stadt – ostvorstadt {"y":3.778666639328003,"typ":2}
+Sprungpunkt 5 Test: Fahren – Kreisel {"y":4.143666728337605,"typ":1}
+Sprungpunkt 6 Test: Fahren – Gerade {"y":7.269999980926514,"typ":1}
+Sprungpunkt 7 Test: Fahren – Gasse {"y":5.138666725158691,"typ":1}
+Sprungpunkt 8 Test: Fahren – Kreuzung {"y":4.711999797821044,"typ":1}
+Sprungpunkt 9 Test: Fußgänger – Übergang ohne Ampel {"y":4.691000032424927,"typ":2}
+Sprungpunkt 10 Test: Fußgänger – Ampel-Übergang {"y":4.503333409627279,"typ":2}
+Sprungpunkt 11 Test: Fußgänger – Fußweg über die Straße {"y":4.782000192006429,"typ":2}
+Sprungpunkt 12 Test: Stadt – altstadt {"y":5.960000038146973,"typ":1}
+Sprungpunkt 13 Test: Stadt – markt {"y":5.989999771118164,"typ":2}
+Sprungpunkt 14 Test: Stadt – gruender {"y":5.357000001271566,"typ":2}
+Sprungpunkt 15 Test: Stadt – wohnhof {"y":4.03000020980835,"typ":1}
+Sprungpunkt 16 Test: Stadt – platte {"y":8.053333059946695,"typ":2}
+Sprungpunkt 17 Test: Stadt – meile {"y":2.992000007629394,"typ":2}
+Sprungpunkt 18 Test: Stadt – gewerbe {"y":4.03899998664856,"typ":2}
+Sprungpunkt 19 Test: Stadt – hafen {"y":2.7543333292007444,"typ":2}
+Sprungpunkt 20 Test: Stadt – ostvorstadt {"y":3.778666639328003,"typ":2}
 Soll-Text: block|✕Test: Verkehr – AmpelSoll: Verkehr (Roh
 LADETEST: ok
 rc 0

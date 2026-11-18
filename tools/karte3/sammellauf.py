@@ -30,11 +30,16 @@ def liste(schnell, motor):
         ('Verkehr um den Spieler', ['node', 'test/k3-blase.cjs'] + (['3', '1'] if schnell else []), 'test'),
         ('Fußgänger mit Verkehr', ['node', 'test/k3-fuss.cjs'] + (['2', '1'] if schnell else ['10', '2']), 'test'),
         ('Fußgänger Gegenprobe', ['node', 'test/k3-fuss.cjs', '2', '1', '--gegenprobe'], 'test'),
+        ('Fahrphysik (Bildrate, 0–50, Bremsweg, Wendekreis, Handbremse)', ['node', 'test/k3-fahren.cjs'], 'test'),
+        ('Fahrphysik altes Modell (muss rot sein)', ['node', 'test/k3-fahren.cjs', '--alt'], 'rot'),
         ('Rechenzeit Verkehr', ['node', 'test/k3-leistung.cjs', '1' if schnell else '2'], 'test'),
         ('Sturzkarte der Spieldatei', [py, 'tools/pruef_sturz.py', 'dist/der-block-karte3.html', os.path.join(tempfile.gettempdir(), 'k3-sturz.png')], 'sturz'),
     ]
     if motor:
         S += [('Verkehr und Fußgänger im Motor', ['node', ROOT + '/test/k3-verkehr-motor.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
+              ('Fahren in der Spieldatei', ['node', ROOT + '/test/k3-fahren-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
+              ('Fahren Gegenprobe (ohne Wände)', ['node', ROOT + '/test/k3-fahren-welt.cjs', '--gegenprobe', ROOT + '/dist/der-block-karte3.html'], 'browser'),
+              ('Flug-Sicht', ['node', ROOT + '/test/k3-flug.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Ladetest „Neu zum Testen“', ['node', ROOT + '/test/karte3-lade.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser')]
     return S
 
@@ -54,7 +59,7 @@ def vorher():
     w = {}
     if os.path.exists(AUS):
         for z in open(AUS, encoding='utf-8'):
-            m = re.match(r'(.{44}) Befunde +(\d+)', z)
+            m = re.match(r'(.{58}) Befunde +(\d+)', z)
             if m: w[m.group(1).strip()] = int(m.group(2))
     return w
 
@@ -67,6 +72,7 @@ if __name__ == '__main__':
         out = (r.stdout or '') + (r.stderr or ''); letzte = (out.strip().splitlines() or [''])[-1][:110]; dt = time.time() - t
         if art == 'gegen': st = 'ok' if r.returncode == 0 and 'False' not in out.split('Gegenprobe')[-1] else 'FEHLER'
         elif art in ('test', 'browser'): st = 'ok' if r.returncode == 0 else 'FEHLER'
+        elif art == 'rot': st = 'ok (rot wie erwartet)' if r.returncode == 1 and 'Traceback' not in out else 'FEHLER (Gegenprobe schlägt nicht an)'
         elif art == 'sturz': st = 'ok' if r.returncode == 0 and not re.search(r'\s[1-9]\d* Schritte an', out) else 'FEHLER'
         else:
             n = befunde(out, art)
@@ -75,7 +81,7 @@ if __name__ == '__main__':
             if n and name in alt and n > alt[name]: rot += 1; st += ' – MEHR'
         if 'Traceback' in out: st = 'FEHLER'
         if st.startswith('FEHLER'): rot += 1
-        zeilen.append('%-44s %-34s %5.0f s   %s' % (name, st, dt, letzte)); print(zeilen[-1], flush=True)
+        zeilen.append('%-58s %-34s %5.0f s   %s' % (name, st, dt, letzte)); print(zeilen[-1], flush=True)
     kopf = 'Sammellauf Karte 3, %s (%.0f s)%s' % (time.strftime('%d.%m.%Y %H:%M'), time.time() - t0, '' if '--motor' in a else ' – ohne Browser-Tests (--motor)')
     open(AUS, 'w', encoding='utf-8').write(kopf + '\n' + '\n'.join(zeilen) + '\n' + ('SAMMELLAUF: %d rot' % rot if rot else 'SAMMELLAUF: ok (Befunde siehe oben, keine mehr als im letzten Lauf)') + '\n')
     print(open(AUS, encoding='utf-8').read().splitlines()[-1]); sys.exit(1 if rot else 0)

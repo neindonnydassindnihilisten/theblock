@@ -1,10 +1,11 @@
 Ampel-Platzhalter {"zahl":66,"knoten":19}
 Netz in der Datei {"gegen":1218,"einspurig":26,"nahLang":1412,"segmente":4907,"parken":6974} voll {"gegen":1218,"einspurig":26,"nahLang":1412,"segmente":4907,"parken":6974}
 Test: Verkehr – Ampel {"autos":17,"nah":11,"zus":0,"ohne":0,"imBild":0,"runde":1816,"uhr":"08:30","haengt":0,"leute":16,"gezeichnet":16,"angefahren":0,"beiRot":0}
-Test: Verkehr – Vorfahrt {"autos":18,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":3627,"uhr":"09:00","haengt":0,"leute":20,"gezeichnet":18,"angefahren":0,"beiRot":0}
-Test: Verkehr – Kreisel {"autos":18,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":5437,"uhr":"09:30","haengt":0,"leute":20,"gezeichnet":17,"angefahren":0,"beiRot":0}
-Test: Verkehr – rechts vor links {"autos":12,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":7248,"uhr":"10:00","haengt":0,"leute":40,"gezeichnet":37,"angefahren":0,"beiRot":0}
-Test: Fußgänger – Übergang ohne Ampel {"autos":14,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":9058,"uhr":"10:30","haengt":0,"leute":24,"gezeichnet":23,"angefahren":0,"beiRot":0}
-Test: Fußgänger – Ampel-Übergang {"autos":17,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":10869,"uhr":"11:01","haengt":0,"leute":30,"gezeichnet":28,"angefahren":0,"beiRot":0}
-Test: Fußgänger – Fußweg über die Straße {"autos":17,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":12678,"uhr":"11:31","haengt":0,"leute":16,"gezeichnet":16,"angefahren":0,"beiRot":0}
+Test: Verkehr – Vorfahrt {"autos":18,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":3628,"uhr":"09:00","haengt":0,"leute":20,"gezeichnet":18,"angefahren":0,"beiRot":0}
+Test: Verkehr – Kreisel {"autos":18,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":5439,"uhr":"09:30","haengt":0,"leute":20,"gezeichnet":17,"angefahren":0,"beiRot":0}
+Test: Verkehr – rechts vor links {"autos":12,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":7249,"uhr":"10:00","haengt":0,"leute":40,"gezeichnet":37,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Übergang ohne Ampel {"autos":14,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":9060,"uhr":"10:31","haengt":0,"leute":24,"gezeichnet":23,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Ampel-Übergang {"autos":17,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":10870,"uhr":"11:01","haengt":0,"leute":30,"gezeichnet":27,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Fußweg über die Straße {"autos":17,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":12681,"uhr":"11:31","haengt":0,"leute":16,"gezeichnet":16,"angefahren":0,"beiRot":0}
 VERKEHR MOTOR: ok
+rc 0

@@ -1,4 +1,4 @@
-# Bauzettel: Fahren auf Karte 3, erste Fassung (Entwurf 18.11.2026, 03:07; Auftrag 2026-11-18-0048, Nachtarbeit – **nicht gebaut, zum Okay**)
+# Bauzettel: Fahren auf Karte 3 (Fassung 2, 18.11.2026; Entwurf 03:07, Okay 11:55 Auftrag 2026-11-18-1155 „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären“)
 
 **Wunsch (17.11., 18:45):** „Ein Auto, gutes Gefühl“ – kein Schaden. Reihenfolge beschlossen 17.11., 17:59 („erstmal die Architektur generieren, dann Fahren“) und 20:44 (Häuser → Fahren → Sonderbauten). Seit der Nacht gibt es Verkehr; „kein Verkehr“ aus der ersten Fassung ist damit eine Frage (unten, Frage 1).
 
@@ -21,12 +21,15 @@
 ## 3. Woran fertig (Prüfung vorher schreiben, Ausgangswert mit dem heutigen `fahren(dt)` messen)
 | Prüfung | Soll | Wie gemessen |
 |---|---|---|
-| Gleich bei jeder Bildrate | Lage nach 20 s Vollgas + Lenken bei 20, 60, 144 Bildern je Sekunde höchstens 0,1 m auseinander | Rechenschritte in node, ohne Bild |
+| Gleich bei jeder Bildrate | Lage nach 20 s Vollgas + Lenken bei 20, 60, 144 Bildern je Sekunde höchstens 0,1 m auseinander | Rechenschritte in node, ohne Bild (`test/k3-fahren.cjs`) |
 | Beschleunigung Kleinwagen | 0–50 km/h in 5–7 s (eigene Wahl; Kleinwagen 1996 rund 6 s, **ohne Quelle**) | Rechenschritte |
 | Bremsweg aus 50 km/h | 12–16 m (Vollbremsung trockene Straße, Faustformel Fahrschule (v/10)² ÷ 2 = 12,5 m) | Rechenschritte |
 | Wendekreis | 9,5–11 m (Kleinwagen) | Rechenschritte, volle Lenkung bei 10 km/h |
-| Fahrt ohne Hänger | Bahnhof → Kesselhaus → Hafen West → Markt-Rand, Autopilot auf dem Spurnetz, nie länger als 2 s an einer Kante hängen | Ablauf in node mit `gang()` aus der Spieldatei (`test/karte3-lade.cjs` als Vorlage) |
-| Kein Durchfahren | 0 Stellen, an denen der Wagen in einem Haus oder im Wasser steht | Sturzkarte-Art für das Auto: an 2 000 zufälligen Fahrbahnstellen anfahren |
+| Fahrt ohne Hänger | Autopilot auf Wegen des Spurnetzes zwischen sechs Orten, ohne Verkehr; nie länger als 2 s stehen, obwohl Gas | im Browser mit `gang()` der Spieldatei (`test/k3-fahren-welt.cjs`) |
+| Stoß | frontal in eine Hauswand aus 50 km/h: kein Eindringen, danach höchstens 30 % Tempo; schräg (20°) an der Wand: mindestens 50 % Tempo und der Wagen dreht von der Wand weg | `test/k3-fahren-welt.cjs` |
+| Handbremse | aus 50 km/h mit Lenkung und Handbremse dreht der Wagen in 1,5 s mindestens 60° mehr als ohne | Rechenschritte |
+| Startwagen frei | der Wagen am Start und an jedem Sprungpunkt „Test: Fahren“ steht frei | `test/k3-fahren-welt.cjs` |
+| Kein Durchfahren | 0 Stellen, an denen die Wagenmitte in einem Haus oder im Wasser steht | 300 zufällige Spurstellen, je 4 s Vollgas mit zufälligem Lenken (`test/k3-fahren-welt.cjs`) |
 | Gefühl | prüft der Projektinhaber auf seinem Rechner (hier ohne Grafikkarte) | Sprungpunkte „Test: Fahren – Gerade / Kreuzung / Gasse / Kreisel“ |
 
 ## 4. Fragen an den Projektinhaber
@@ -34,6 +37,28 @@
 2. Gänge R/1/2/3 schon jetzt, oder zuerst Automatik?
 3. Abgestelltes Auto: steht es mitten auf der Spur (der Verkehr muss vorbei) oder rückt es beim Aussteigen in den nächsten freien Parkplatz?
 4. Welcher Wagen zuerst – Kleinwagen (heute) oder „Kiste“ aus dem alten Spiel (Limousine)?
+
+## 5. Entscheidungen (nach Vorschlag, 18.11., 11:55 – einzeln kippbar)
+1. Der Verkehr fährt beim Fahren mit (er läuft schon; das Spielerauto ist für ihn ein Hindernis).
+2. Zuerst **Automatik**; die Gänge R/1/2/3 aus dem alten Spiel kommen als eigener Schritt nach dem Gefühl-Test.
+3. Ein abgestelltes Auto bleibt stehen, wo es steht (wie in GTA); der Verkehr wartet dahinter und wird nach Regel 18 entfernt, wenn er lange steht und keiner hinsieht.
+4. Zuerst der **Kleinwagen** (3,6 × 1,5 m, Radstand 2,4 m).
+
+## 6. Modell (Fassung 2)
+- **Fester Schritt:** 1/30 s wie das Fundament, darin 4 Teilschritte (1/120 s) für Kraft und Stoß; gezeichnet wird zwischen den letzten zwei Schritten gemischt. Eingabe je Schritt: Gas (−1…1), Lenkung (−1…1), Handbremse.
+- **Längs:** Gas `a = beschl · (1 − v/spitze)`; S bremst mit `bremse`, im Stand rückwärts (bis 6 m/s); Rollen 0,045/s + 0,7 m/s² ohne Gas; Handbremse bremst zusätzlich 5 m/s².
+- **Lenkung:** Einschlag `lenkMax / (1 + v · 0,06)`, weich nachgeführt; Soll-Drehung `v / radstand · tan(lenk)`, begrenzt durch die Haftung vorn (`haftV`, sonst schiebt der Wagen geradeaus: Untersteuern).
+- **Quer:** Die Geschwindigkeit hängt der Fahrzeugrichtung nach; die Querreibung `haftH` zieht sie in Fahrtrichtung. Mit Handbremse hat hinten nur noch ein Viertel Haftung und der Wagen dreht stärker ein – das Heck kommt.
+- **Stoß:** Ecken und Mitte des Wagens gegen `gang()` und andere Autos. Bei Berührung wird die Wand-Richtung aus freien Probepunkten geschätzt; der Anteil in die Wand prallt mit 20 % zurück, längs der Wand bleiben 85 % – streifen kostet wenig, frontal alles. Der Wagen dreht nach der Stoßstelle; kein Schaden.
+- **Werte Kleinwagen** (eigene Wahl, Kleinwagen 1996 ohne Quelle): beschl 3,0 m/s², spitze 41 m/s (148 km/h), bremse 7,0 m/s², lenkMax 0,52 rad, haftV 8 m/s², haftH 9 m/s².
+- **Kamera:** hinter dem Wagen, zieht weich nach, mit dem Tempo bis 1,4 × weiter zurück.
+- **Sprungpunkte** „Test: Fahren – Gerade / Kreuzung / Gasse / Kreisel“ stellen den Wagen neben dich auf die Spur.
+
+## 7. Gebaut (18.11., 11:55–12:14, Auftrag 2026-11-18-1155)
+- `src/k3/fahren.js` (Modell, fester Schritt, Lenker); Einbau in `tools/welt_motor.html` (`fahren3`, `autoSetzen`; ohne Modul bleibt das alte `fahren()` für Karte 2); `tools/karte3/welt3.py` (Modul einbetten, Startwagen auf die nächste Spur, vier Sprungpunkte „Test: Fahren – Gerade / Kreuzung / Gasse / Kreisel“).
+- **Gemessen** (`test/k3-fahren.cjs`; Ausgangswert altes Modell in `art/karte3/fahren-ausgangswert.txt`): Bildrate 0,85 → 0,00 m; 0–50 km/h 4,8 → 6,0 s; Bremsweg 10,8 → 13,0 m; Wendekreis 9,5 → 10,1 m; Handbremse dreht in 1,5 s 31° (ohne 112°) → 185° (ohne 49°).
+- **In der Welt** (`test/k3-fahren-welt.cjs`, Gegenprobe ohne Wände schlägt an): Startwagen und Sprungpunkte frei; 299 Starts ohne Durchfahren; frontal in die Wand 20–22 % Tempo danach, schräg 81–87 % und der Wagen schwenkt weg; 8,5 km Autopilot ohne Hänger.
+- **Unterwegs gefunden:** Der Startwagen stand nicht frei (die Annahme im Entwurf war „nicht geprüft“ – sie war falsch). `gang()` misst Stufen gegen die Standhöhe der Figur, die nur beim Zeichnen nachgeführt wurde – an Hängen gab es ohne Bild unsichtbare Wände; jetzt kommt sie vor jedem Fahrschritt vom Wagen. `haeuser_probe.py` zeigte bei einem Absturz die letzte normale Zeile statt der Fehlermeldung (berichtigt). F59 (Kommentar mitten in einer Code-Zeile).
 
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).

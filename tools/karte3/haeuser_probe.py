@@ -35,4 +35,4 @@ if __name__ == '__main__':
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)
-    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:]); sys.exit(r.returncode)
+    print(r.stderr[-1500:] if r.returncode else r.stdout.strip().splitlines()[-1]); sys.exit(r.returncode)   # bei Fehler die Fehlermeldung, nicht die letzte normale Zeile (18.11.: ein Absturz sah aus wie Erfolg)

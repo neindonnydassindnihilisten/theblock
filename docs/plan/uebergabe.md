@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 68, 18.11.2026, 10:31)
+# THE BLOCK – Übergabe (Fassung 69, 18.11.2026, 12:27)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F58), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F59), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -25,6 +25,13 @@
    - Vor dem Bau läuft der zweite Prüfer („Was davon gibt es in echt nicht?“, `pruefer-vorlage.md`). Jeder Befund ist ein Fehler.
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
+
+## Jetzt: Fahren (18.11., 11:55–12:14, Auftrag 2026-11-18-1155, „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären“)
+- **Gebaut nach `bauzettel-fahren-k3.md` (Fassung 2):** Kleinwagen mit fester Physik (1/30 s, fährt sich bei jeder Bildrate gleich), zwei Achsen, Untersteuern im Tempo, Handbremse lässt das Heck kommen, Stoß an Wänden und Autos ohne Schaden (frontal fast stehen, streifen kostet wenig und schwenkt ein), Kamera zieht mit dem Tempo weiter zurück. Modul `src/k3/fahren.js`; Karte 2 behält das alte Fahren.
+- **Vier Fragen nach Vorschlag entschieden** (Bauzettel Abschnitt 5, kippbar): Verkehr fährt mit; zuerst Automatik; abgestelltes Auto bleibt stehen; Kleinwagen.
+- **Startwagen** steht jetzt auf der nächsten Spur neben dem Start (vorher in einem Hof, nicht frei). **Sprungpunkte** „Test: Fahren – Gerade / Kreuzung / Gasse / Kreisel“: der Wagen steht 4 m vor dir.
+- **Tests:** `test/k3-fahren.cjs` (Werte, Ausgangswert `--alt`), `test/k3-fahren-welt.cjs` (Welt, Gegenprobe); beide im Sammellauf (`--motor`). Neuer Fehler **F59** (Kommentar mitten in einer Code-Zeile, dreimal am 18.11.).
+- **Offen:** Gänge, Schaden, Geräusche, Bremslichter, weitere Wagen; Fußgänger weichen dem Wagen nicht aus (sie gehen hindurch); das Gefühl prüfst du.
 
 ## Flug-Sicht (18.11., 10:17–10:21, Auftrag 2026-11-18-1017, „bau mir bitte kurz eine "Flug" perspektive, freie kamera“)
 Vierte Sicht **„4 · Flug“** im Motor (`tools/welt_motor.html`, Taste **4** oder Knopf): **Maus** schauen (Klick fängt die Maus), **W S** in Blickrichtung, **A D** seitwärts, **E Q** (oder Leertaste) hoch/runter, **Shift** 4× schneller, **Mausrad** Grundtempo (3–400 m/s). Nie unter den Boden, höchstens 3 000 m hoch, bis 300 m über den Stadtrand hinaus. Die Figur bleibt stehen; Verkehr und Fußgänger folgen dem Punkt unter der Kamera (unter der Kamera gilt 1,2 × Flughöhe als „im Bild“, darüber entsteht also nichts sichtbar). Ein Sprungpunkt setzt die Kamera 35 m über den Punkt. Test `test/k3-flug.cjs`, Bilder `art/karte3/flug-oben.png`, `flug-schraeg.png`. Die Anzeige oben links (Feld, Viertel) zeigt im Flug weiter die Figur.

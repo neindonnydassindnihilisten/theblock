@@ -270,7 +270,7 @@ const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??
 // Sicht 4 „Flug“ (Auftrag 2026-11-18-1017): freie Kamera; die Figur bleibt stehen, Verkehr und Fußgänger folgen dem Punkt unter der Kamera
 const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;function flugMitte(){return kam.modus===3?{x:flug.x,z:flug.z}:{x:sp.x,z:sp.z}}
 let AL=null;
-function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;k3sprung();if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);if(o.auto&&typeof karren!=='undefined'&&karren[0]){imAuto=null;autoSetzen(karren[0],o.auto[0],o.auto[1],o.auto[2])}sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;k3sprung();if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
@@ -402,7 +402,7 @@ function zeichne(dt){
  else if(kam.modus===3){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];eye=[flug.x,flug.y,flug.z];ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];fov=1.1;nebel=flug.y-bodenY(flug.x,flug.z)>80?0:2500;if(Math.abs(r[1])>.999)auf=[Math.sin(kam.gier),0,-Math.cos(kam.gier)]}
  else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
   if(kam.modus===2){eye=[sp.x,gy+(imAuto?1.12:D.ego.hoehe+huepf*.6+sp.y),sp.z];fov=1.25}
-  else{let sv=kam.seite;for(;Math.abs(sv)>.05&&blockiert(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);if(imAuto)sv=0;const A=imAuto?kam.abst*2.9:kam.abst,tp=[sp.x+rechts[0]*sv,gy+(imAuto?kam.hoch+1.2:kam.hoch)+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){if(!blockiert(tp[0]-r[0]*A*k,tp[2]-r[2]*A*k,.22))break}
+  else{let sv=kam.seite;for(;Math.abs(sv)>.05&&blockiert(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);if(imAuto)sv=0;const A=imAuto?kam.abst*2.9*(1+Math.min(.4,Math.abs(imAuto.v)/50)):kam.abst,tp=[sp.x+rechts[0]*sv,gy+(imAuto?kam.hoch+1.2:kam.hoch)+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){if(!blockiert(tp[0]-r[0]*A*k,tp[2]-r[2]*A*k,.22))break}
    const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}
   ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}
  VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,kam.hoehe*.02):.3,kam.modus===0?kam.hoehe+400:7000),lookAt(eye,ziel,auf));
@@ -480,19 +480,27 @@ if(D.k3v&&window.K3&&window.K3.Verkehr3){const{Verkehr,Blase}=window.K3.Verkehr3
 // eigene Autos (stehen am Bahnhof und auf dem Stellplatz am Kesselhaus)
 const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||3.6,B:a[4]||1.5,H:a[5]||1.44,f:AFARBE[(i*3+1)%AFARBE.length],n:a[6]||'Auto'}));
 let imAuto=null,fTaste=false;
+// Karte 3: Fahrphysik aus src/k3/fahren.js (Auftrag 2026-11-18-1155) – fester Schritt 1/30 s, zwei Achsen, Handbremse, Stoß ohne Schaden; ohne Modul (Karte 2) bleibt das alte fahren()
+const FZ=(window.K3&&window.K3.Fahren)||null;if(FZ)for(const k of karren){k.fz=FZ.neuesAuto(Object.assign({},FZ.KLEINWAGEN,{L:k.L,B:k.B,H:k.H}),k.x,k.z,k.b);k.lenker=new FZ.Lenker(k.fz)}
+function autoSetzen(k,x,z,b){k.x=x;k.z=z;k.b=b;k.v=0;if(k.fz){Object.assign(k.fz,{x,y:z,b,vx:0,vy:0,w:0,lenk:0});k.lenker.vorher={x,y:z,b};k.lenker.rest=0}}   // Sprungpunkte „Test: Fahren“ stellen den Wagen hin
 function autoImWeg(x,z,r,ausser){for(const k of karren){if(k===ausser)continue;const d=k.L*.42+r;if((x-k.x)**2+(z-k.z)**2<d*d)return true}
  if(VK)for(const c of VK.sim.autos){if(c.dist>12)continue;const q=VK.sim.lage(c),d=1.7+r;if((x-q.x*FM)**2+(z-q.y*FM)**2<d*d)return true}
  if(K3V){for(const c of K3V.autos){const q=K3V.lage(c),d=1.6+r;if(Math.abs(x-q.x)<9&&Math.abs(z-q.y)<9){const k=K3V.koerper(c);if((x-k.x)**2+(z-k.y)**2<d*d)return true}}}
  return false}
 function autoFrei(k,x,z,b){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx;for(const[l,q]of[[k.L*.46,k.B*.4],[k.L*.46,-k.B*.4],[-k.L*.46,k.B*.4],[-k.L*.46,-k.B*.4],[0,0]]){const px=x+fx*l+rx*q,pz=z+fz*l+rz*q;if(!gang(px,pz,.22)||autoImWeg(px,pz,.2,k))return false}return true}
-function fahren(dt){const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),lk=(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hb=!!taste.Space;
+function fahren(dt){if(FZ&&imAuto.fz)return fahren3(dt);const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),lk=(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hb=!!taste.Space;
  if(gas>0)k.v+=(k.v<0?9:4.4*(1-Math.max(0,k.v)/31))*dt;else if(gas<0)k.v-=(k.v>0?8.5:2.4)*dt;
  k.v-=k.v*(.045+(hb?2.6:0))*dt;if(!gas)k.v-=Math.sign(k.v)*Math.min(Math.abs(k.v),.7*dt);k.v=Math.max(-6,Math.min(31,k.v));
  const zl=lk*(.6/(1+Math.abs(k.v)*.1));k.lenk+=(zl-k.lenk)*Math.min(1,dt*7);const n=Math.max(1,Math.ceil(Math.abs(k.v)*dt/.35));
  for(let i=0;i<n;i++){const d=dt/n,nb=k.b+k.v/2.4*Math.tan(k.lenk)*d,nx=k.x+Math.sin(nb)*k.v*d,nz=k.z-Math.cos(nb)*k.v*d;
   if(autoFrei(k,nx,nz,nb)){k.x=nx;k.z=nz;k.b=nb}else if(autoFrei(k,nx,nz,k.b)){k.x=nx;k.z=nz}else{k.stoss=Math.abs(k.v);k.v*=-.28;break}}
  sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;if(Math.abs(k.v)>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}
-function einAus(){if(imAuto){const k=imAuto;if(Math.abs(k.v)>2)return;const rx=Math.cos(k.b),rz=Math.sin(k.b);for(const s of[-1,1]){const x=k.x+rx*s*(k.B/2+.75),z=k.z+rz*s*(k.B/2+.75);if(gang(x,z,.38)&&!autoImWeg(x,z,.38,k)){sp.x=x;sp.z=z;k.v=0;imAuto=null;return}}return}
+function fahren3(dt){const k=imAuto,ein={gas:(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),lenk:(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hand:!!taste.Space};
+ steht=bodenY(k.fz.x,k.fz.y,steht);   /* Standhöhe vom Wagen, nicht erst beim Zeichnen: gang() misst Stufen dagegen (sonst an Hängen unsichtbare Wände, wenn ohne Bild gerechnet wird) */
+ const welt=Q.get('gegenprobe')==='fahren'?{frei:()=>true,punktFrei:()=>true}:{frei:(x,y,b)=>autoFrei(k,x,y,b),punktFrei:(x,y)=>gang(x,y,.22)&&!autoImWeg(x,y,.2,k)};   /* ?gegenprobe=fahren: ohne Wände (nur für test/k3-fahren-welt.cjs --gegenprobe) */
+ k.lenker.vorlauf(dt,ein,welt);const q=k.lenker.lage();k.x=q.x;k.z=q.y;k.b=q.b;k.v=FZ.laengs(k.fz);k.lenk=k.fz.lenk;if(k.fz.stoss){k.stoss=k.fz.stoss;k.fz.stoss=0}
+ sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;const sv=Math.hypot(k.fz.vx,k.fz.vy);if(sv>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}
+function einAus(){if(imAuto){const k=imAuto;if(Math.abs(k.v)>2||(k.fz&&Math.hypot(k.fz.vx,k.fz.vy)>2))return;const rx=Math.cos(k.b),rz=Math.sin(k.b);for(const s of[-1,1]){const x=k.x+rx*s*(k.B/2+.75),z=k.z+rz*s*(k.B/2+.75);if(gang(x,z,.38)&&!autoImWeg(x,z,.38,k)){sp.x=x;sp.z=z;k.v=0;if(k.fz)autoSetzen(k,k.x,k.z,k.b);imAuto=null;return}}return}
  let best=null,bd=3.4;for(const k of karren){const d=Math.hypot(k.x-sp.x,k.z-sp.z);if(d<bd){bd=d;best=k}}if(best&&!sp.luft){imAuto=best;AL=null}}
 function verkehrSchritt(dt){if(K3W){const fm=flugMitte();K3W.spieler.x=fm.x;K3W.spieler.y=fm.z;K3W.spieler.blick=(kam.modus===0?sp.blick:kam.gier)-Math.PI/2;K3V.hindernisse=[{x:sp.x,y:sp.z,r:imAuto?2.4:.5}];K3W.vorlauf(dt)}
  if(!VK)return;const px=sp.x/FM,pz=sp.z/FM,v=imAuto?imAuto.v/FM:0;VK.bl.setze(px,pz,Math.sin(sp.blick)*v,-Math.cos(sp.blick)*v);vkRest+=dt;let n=0;
@@ -513,7 +521,7 @@ function leuteSchritt(dt){if(K3F){LEUTE.length=0;for(const m of K3F.leute){const
   let ok=false;for(const dw of[0,.5,-.5,1.1,-1.1,1.9,-1.9,3.14]){const b=p.b+dw,nx=p.x+Math.sin(b)*1.6,nz=p.z-Math.cos(b)*1.6;if(gehwegBei(nx,nz)){p.b+=winkel(b-p.b)*Math.min(1,dt*5);ok=true;break}}
   if(!ok){p.warte=1+zuf()*3;continue}if(zuf()<dt*.03){p.warte=2+zuf()*6;continue}
   const nx=p.x+Math.sin(p.b)*p.v*dt,nz=p.z-Math.cos(p.b)*p.v*dt;if(Math.hypot(nx-sp.x,nz-sp.z)<.8){p.warte=.6;continue}const ny=bodenY(nx,nz,p.y);if(!blockiert(nx,nz,.3,p.y)&&(typ(nx,nz)!==4||ny>hoehe(nx,nz)+.5)&&ny<=p.y+STUFE_HOCH&&ny>=p.y-1.5){p.x=nx;p.z=nz;p.y=ny}else p.b+=1.6;   /* Passanten auf der Brückenplatte (Befund D, 14.11.), dieselben Stufen wie die Figur */p.geht=1;p.ph+=dt*7}}
-window.__auto=()=>imAuto;window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)};window.__taste=taste;window.__einAus=einAus;window.__karren=karren;window.__vk=()=>VK;window.__leute=LEUTE;
+window.__auto=()=>imAuto;window.__autoFrei=(k,x,z,b)=>autoFrei(k,x,z,b);window.__gangP=(x,z,r)=>gang(x,z,r);window.__autoSetzen=(k,x,z,b)=>{steht=bodenY(x,z);autoSetzen(k,x,z,b)};window.__stehtAuf=(x,z)=>{steht=bodenY(x,z)};window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)};window.__taste=taste;window.__einAus=einAus;window.__karren=karren;window.__vk=()=>VK;window.__leute=LEUTE;
 window.__kantenZellen=()=>{const r=[];if(GCB)for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++)if(GCB[j*(GW-1)+i])r.push([i,j]);return r};window.__frei=frei;window.__blockiert=blockiert;window.__hoehe=hoehe;window.__boden=bodenY;window.__gang=gang;window.__steht=v=>{if(v!==undefined)steht=v===null?undefined:v;return steht};window.__typ=typ;window.__feldtyp=feldtyp;window.__bodenAbstand=(x,z)=>BF?bodenAbstand(x,z):null;window.__sprung=sprung;window.__sp=sp;window.__kam=kam;window.__sicht=sicht;
 laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b>THE BLOCK · Welt</b><small>'+D.info.karte+' · eingekleidet mit dem Welt-Kit · Verkehr, Fahren, Passanten</small>';sicht(kam.modus);ladezeit=(performance.now()-T0)/1000;window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
 </script></body></html>

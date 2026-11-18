@@ -1,0 +1,6 @@
+Bildrate: Lage nach 20 s bei 20 / 60 / 144 Bildern je Sekunde bis 0.00 m auseinander (Soll ≤ 0,1)
+0–50 km/h in 6.0 s (Soll 5–7)
+Bremsweg aus 50 km/h: 13.0 m (Soll 12–16)
+Wendekreis bei 10 km/h: 10.1 m (Soll 9,5–11)
+Handbremse: Drehung in 1,5 s mit 185°, ohne 49° (Soll: mit ≥ ohne + 60°)
+FAHREN: ok
