@@ -22,7 +22,11 @@
 //  E4 Lenkung: 90 % Einschlag nach höchstens 0,1 s
 //  E6 (nachgetragen nach dem ersten Welttest, strenger als vorher): 90°-Drift-Ecke wie in test/k3-ecke-welt.cjs auf freier Fläche (45 km/h, Handbremse bis 15° quer, Kurs halten, danach
 //     geradeaus mit Gas bis 45 km/h) – die Nase überschießt die neue Richtung höchstens um 25°, nach 3 s geradeaus (unter 10° neben der Richtung), Platz voraus höchstens 12 m
-//  D7 neu nach Antwort 4: Einschlag 33–35° bei 30 km/h, 28–32° bei 80 km/h, 20–26° bei 150 km/h; gegenlenken im Drift bei 80 km/h über 30°
+// Fassung 8 (Auftrag 2026-11-18-2210-fahren, „lenkung … arcadiger … drift … enger … fängt den wagen nicht so gut ab“; Auswahl: direkter eindrehen, 4–5 m, Gegenlenken fängt schnell):
+//  E1 jetzt 4–5 m bei 45 km/h, höchstens 12 m bei 75 km/h; E3 jetzt 8–10,5 m; D7 jetzt 30–34° bei 80 km/h, 24–29° bei 150 km/h
+//  E7 Ansprechen: voll einlenken bei 50 km/h aus der Geraden – Drehrate erreicht 63 % ihres Werts nach 1 s in höchstens 0,25 s
+//  R1 Abfangen aus fast quer: Drift mit gehaltener Handbremse auf mindestens 65° treiben, dann Tastatur-Gegenlenken (mit und ohne Gas) – Driftwinkel unter 10° nach höchstens 1 s, kein Pendeln über 15° zur anderen Seite
+//  D7 (Fassung 7) nach Antwort 4: Einschlag 33–35° bei 30 km/h, 28–32° bei 80 km/h, 20–26° bei 150 km/h; gegenlenken im Drift bei 80 km/h über 30°
 // Die Grip-Werte (Kurve, Bremsweg, Anzug, Bildrate) prüft weiter test/k3-fahren.cjs.
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const pfad = arg('--datei') ? require('path').resolve(arg('--datei')) : '../src/k3/fahren.js';
@@ -78,20 +82,29 @@ let haelt = null;
 { const ein = F.einschlag || ((k, d, u) => k.steer * d.lenk_grad / (1 + (Math.abs(u) / (d.lenk_tempo || 14)) ** 2) * Math.PI / 180);
   const e = (kmh, steer, drift) => { const k = F.neuesAuto(W, 0, 0, 0); k.steer = steer; const u = kmh / 3.6; F.setzeTempo(k, drift ? u * Math.sin(drift) : 0, -u * Math.cos(drift || 0)); return Math.abs(grad(ein(k, W, F.laengs(k)))); };
   const a = e(30, -1), b = e(80, -1), c = e(150, -1), d = e(80, 1, 30 * Math.PI / 180);   /* Grenzen seit Fassung 7: 35° / rund 30° / 20–26° */
-  z.push(`D7 Einschlag einlenken 30/80/150 km/h: ${a.toFixed(1)}° / ${b.toFixed(1)}° / ${c.toFixed(1)}° (Soll 33–35 / 28–32 / 20–26); gegenlenken im Drift 30° bei 80 km/h: ${d.toFixed(1)}° (Soll > 30)`);
-  if (!(a >= 33 && a <= 35 && b >= 28 && b <= 32 && c >= 20 && c <= 26 && d > 30)) f.push('D7 Lenkeinschlag'); }
+  z.push(`D7 Einschlag einlenken 30/80/150 km/h: ${a.toFixed(1)}° / ${b.toFixed(1)}° / ${c.toFixed(1)}° (Soll 33–35 / 30–34 / 24–29); gegenlenken im Drift 30° bei 80 km/h: ${d.toFixed(1)}° (Soll > 30)`);
+  if (!(a >= 33 && a <= 35 && b >= 30 && b <= 34 && c >= 24 && c <= 29 && d > 30)) f.push('D7 Lenkeinschlag'); }   /* Fassung 7: 28–32 / 20–26 */
 // E1, E2 enger Drift und Tempo
 const bahn = (A, sek, ein) => { let s = 0, dth = 0, vor = null, px = A.k.x, py = A.k.y; fahre(A, sek, ein, k => { const th = Math.atan2(k.vx, -k.vy); if (vor !== null) { let d = th - vor; d = Math.atan2(Math.sin(d), Math.cos(d)); dth += d; } vor = th; s += Math.hypot(k.x - px, k.y - py); px = k.x; py = k.y; }); return Math.abs(dth) > .05 ? s / Math.abs(dth) : Infinity; };
 { const r = {};
   for (const [kmh, g] of [[45, 2], [75, WN === 'klammer' ? 3 : 2]]) { const A = start(kmh, g); einleiten(A, g); fahre(A, .5, fahrer(35, g)); r[kmh] = { R: bahn(A, 1.5, fahrer(35, g)), v: tempo(A.k) * 3.6 }; }
-  z.push(`E1 enger Drift: Radius bei 45 km/h ${r[45].R.toFixed(1)} m (Soll 6–8), bei 75 km/h ${r[75].R.toFixed(1)} m (Soll ≤ 15)`); if (!(r[45].R >= 6 && r[45].R <= 8 && r[75].R <= 15)) f.push('E1 enger Drift');
+  z.push(`E1 enger Drift: Radius bei 45 km/h ${r[45].R.toFixed(1)} m (Soll 4–5), bei 75 km/h ${r[75].R.toFixed(1)} m (Soll ≤ 12)`); if (!(r[45].R >= 4 && r[45].R <= 5 && r[75].R <= 12)) f.push('E1 enger Drift');   /* Fassung 7: 6–8 und ≤ 15 */
   z.push(`E2 Tempo 2 s nach dem Einleiten aus 45 km/h: ${r[45].v.toFixed(0)} km/h = ${(r[45].v / 45 * 100).toFixed(0)} % (Soll ≥ 85 %)`); if (!(r[45].v / 45 >= .85)) f.push('E2 Tempo im Drift'); }
 // E3 Grip-Kurve
 { const A = start(50, 2); let bm = 0; fahre(A, 1, { gas: .6, lenk: -1, gang: 2 }, k => { bm = Math.max(bm, Math.abs(beta(k))); }); let bm2 = 0; const R = bahn(A, 2, { gas: .6, lenk: -1, gang: 2 }); bm = Math.max(bm, Math.abs(beta(A.k)));
-  z.push(`E3 Grip-Kurve 50 km/h voll eingelenkt: Radius ${R.toFixed(1)} m (Soll ≤ 15), Schwimmwinkel bis ${bm.toFixed(0)}° (Soll < 15), Tempo ${(tempo(A.k) * 3.6).toFixed(0)} km/h`); if (!(R <= 15 && bm < 15)) f.push('E3 Grip-Kurve'); }
+  z.push(`E3 Grip-Kurve 50 km/h voll eingelenkt: Radius ${R.toFixed(1)} m (Soll 8–10,5), Schwimmwinkel bis ${bm.toFixed(0)}° (Soll < 15), Tempo ${(tempo(A.k) * 3.6).toFixed(0)} km/h`); if (!(R >= 8 && R <= 10.5 && bm < 15)) f.push('E3 Grip-Kurve'); }   /* Fassung 7: ≤ 15 */
 // E4 Lenkreaktion
 { const k = F.neuesAuto(W, 0, 0, 0); F.setzeTempo(k, 0, -50 / 3.6); let t90 = null; for (let i = 0; i < 120; i++) { F.teilSchritt(k, { lenk: 1, gang: 2 }, F.SCHRITT, frei); if (t90 === null && k.steer > .9) t90 = (i + 1) * F.SCHRITT; }
   z.push(`E4 Lenkung: 90 % Einschlag nach ${(t90 * 1000).toFixed(0)} ms (Soll ≤ 100)`); if (!(t90 <= .1 + 1e-9)) f.push('E4 Lenkung'); }
+// E7 Ansprechen der Lenkung
+{ const A = start(50, 2), w = []; fahre(A, 1, { gas: .4, lenk: 1, gang: 2 }, k => w.push(Math.abs(k.r))); const ziel = w[w.length - 1] * .63, i = w.findIndex(x => x >= ziel);
+  z.push(`E7 Ansprechen: 63 % der Drehrate nach ${((i + 1) * H).toFixed(2)} s (Soll ≤ 0,25)`); if (!((i + 1) * H <= .25)) f.push('E7 Ansprechen'); }
+// R1 Abfangen aus fast quer (65–80°): Drift einleiten, eingelenkt lassen bis mindestens 65°, dann Tastatur-Gegenlenken nach dem Driftwinkel
+for (const gas of [1, 0]) { const A = start(45, 2); einleiten(A, 2); let t = 0; while (Math.abs(beta(A.k)) < 65 && t < 2) { fahre(A, H, { gas: 1, lenk: -1, hand: true, gang: 2 }); t += H; }   /* zu lange Handbremse: so steht man fast quer */
+  const b0 = Math.abs(beta(A.k)); let t10 = null, gegen = 0, tt = 0;
+  fahre(A, 2, (t, k) => { const b = beta(k); return { gas, gang: 2, lenk: b > 8 ? 1 : b < -8 ? -1 : 0 }; }, (k, t) => { const b = beta(k); if (t10 === null && Math.abs(b) < 10) t10 = t; if (b < 0) gegen = Math.max(gegen, -b); });
+  z.push(`R1 Abfangen aus ${b0.toFixed(0)}° (Gas ${gas ? 'voll' : 'weg'}): unter 10° nach ${t10 === null ? '–' : t10.toFixed(2) + ' s'} (Soll ≤ 1), Pendeln zur anderen Seite bis ${gegen.toFixed(0)}° (Soll ≤ 15)`);
+  if (!(b0 >= 60 && t10 !== null && t10 <= 1 && gegen <= 15)) f.push('R1 Abfangen (Gas ' + (gas ? 'voll' : 'weg') + ')'); }
 // E6 90°-Ecke frei: wie der Fahrer im Welttest (Tastatur), Ziel: Fahrtrichtung 90° nach rechts
 { const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), A = start(45, 2), k = A.k; let ph = 1, th = 0, ueber = 0, voraus = 0, zeit = 0;
   for (let i = 0; i < 300; i++) { const vb = Math.atan2(k.vx, -k.vy), bt = wrap(vb - k.b), v = tempo(k), bo = Math.PI / 2; let e;

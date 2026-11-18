@@ -21965,6 +21965,67 @@
    ],
    "status": "teilweise",
    "fehlt": "E6 und Ecken-Welttest Turbo GT; Entscheidung des Projektinhabers nach der Probe"
+  },
+  {
+   "id": "2026-11-18-2210-fahren",
+   "zeit": "18.11.2026, 22:10",
+   "eingetragen": "18.11.2026, 22:15",
+   "system": "generator",
+   "wortlaut": "also ist besser, aber noch nicht optimal. die lenkung darf noch ein bisschen arcadiger sein, nicht zu viel aber spürbar. der drift könnte noch ein bisschen enger gehen. man fängt den wagen nicht so gut ab, wenn man einmal fast quer steht dann kommt man nicht so gut wieder in die spur. – Auswahl: 1. Wagen dreht direkter ein 2. Drift 4–5 m 3. Gegenlenken fängt schnell",
+   "okay": {
+    "wortlaut": "also ist besser, aber noch nicht optimal. die lenkung darf noch ein bisschen arcadiger sein, nicht zu viel aber spürbar. der drift könnte noch ein bisschen enger gehen. man fängt den wagen nicht so gut ab, wenn man einmal fast quer steht dann kommt man nicht so gut wieder in die spur. – Auswahl: 1. Wagen dreht direkter ein 2. Drift 4–5 m 3. Gegenlenken fängt schnell",
+    "zeit": "18.11.2026, 22:12"
+   },
+   "bezug": "Probe Fahren Fassung 7 (Auftrag 2026-11-18-2128-fahren); Antwort auf „Rückmeldung reicht, dann stimme ich gezielt nach“",
+   "deutung": "Fassung 8: Grip-Kurve bei 50 km/h 8–10,5 m und Drehung spricht schnell an (≤ 0,25 s), Einschlag bei 80 km/h 30–34°; Drift-Kreis bei 45 km/h 4–5 m; Abfangen aus 70° quer mit Gegenlenken in höchstens 1 s unter 10°, ohne Pendeln über 15°; E6 und Ecken-Welttest weiter als Ziel.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: E1 4–5 m, E3 8–10,5 m, E7 Ansprechen ≤ 0,25 s, D7 neu, R1 Abfangen aus 70°; Ausgangswert Fassung 7",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'R1 Abfangen aus 66° (Gas voll): unter 10° nach 1.4' art/karte3/drift-ausgangswert-f7-klammer.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 8 besteht k3-drift (Rostlaube, Turbo GT) und k3-fahren",
+     "status": "teilweise",
+     "fehlt": "Drei-Flicken-Grenze: Neubau der Drift-Schicht als Bauzettel zum Okay (Abschnitt 16)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '## 16. Fassung 8 – Neubau der Drift-Schicht zum Okay' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei mit Fassung 8; Ecken-, Welt-, Wagenwahl-, Cockpit- und Ladetest",
+     "status": "teilweise",
+     "fehlt": "erst nach dem Neubau",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "test -f dist/der-block-karte3-probe-fahren7.html && echo da",
+       "erwartet": [
+        "da"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "Okay zum Neubau der Drift-Schicht"
   }
  ]
 }

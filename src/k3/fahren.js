@@ -24,11 +24,11 @@
   // drift_gas: Seitenhalt, den Vollgas einem schon rutschenden Heck nimmt (Drift halten); drift_gier: Dämpfung der Drehung im Drift (1/s);
   // gegen_halt: Anteil von drift_gas, den volles Gegenlenken zurücknimmt; drift_verlust: zusätzliche Verzögerung im Drift (m/s² bei 45°);
   // Fassung 7: lenk_rate Lenkgeschwindigkeit (1/s); quer Faktor auf die Seitenhaftung beider Achsen; drift_quer dazu hinten im Drift; nase Zug der Fahrtrichtung zur Nase im Drift (rad/s bei 45 km/h, wächst mit dem Tempo bis nase_max-fach); drift_erhalt Anteil der bremsenden Reifenkraft, der im Drift wegfällt; gegen_gier Dämpfung der Drehung beim Gegenlenken im Drift (1/s);
-  // drift_lenk: wie schnell die Drehrate im Drift dem Ziel aus der Taste folgt (1/s); drift_r_min: Kreis bei eingelenkt (m); drift_zurueck: Anteil der Drehrate beim Gegenlenken.
+  // drift_lenk: wie schnell die Drehrate im Drift dem Ziel aus der Taste folgt (1/s); drift_r_min: Kreis bei eingelenkt (m); drift_zurueck: Anteil der Drehrate beim Gegenlenken; grip_lenk: Zug der Drehrate zur geometrischen Drehrate außerhalb des Drifts (1/s, Fassung 8).
   // asr: Anteil der Haftung hinten, den der Antrieb außerhalb des Drifts höchstens nutzt (Antriebsschlupfregelung, Fassung 6b).
-  const GRUND = { masse: 1200, laenge: 4.4, breite: 1.75, radstand: 2.6, last_vorn: .55, schwerpunkt: .55, spitze_kmh: 150, bremse: 8.6, lenk_grad: 35, lenk_schnell: 23,
+  const GRUND = { masse: 1200, laenge: 4.4, breite: 1.75, radstand: 2.6, last_vorn: .55, schwerpunkt: .55, spitze_kmh: 150, bremse: 8.6, lenk_grad: 35, lenk_schnell: 27,
     haftung: 1.0, haftung_hinten: 1.1, handbremse_laengs: .75, handbremse_quer: 0, antrieb: 'hinten', luft: .3, rollen: .015, steif_vorn: 9, steif_hinten: 14,
-    hoehe: 1.44, lenk_rate: 25, quer: 1.3, drift_quer: .7, nase: .9, drift_erhalt: .8, gegen_gier: 0, drift_lenk: 0, drift_r_min: 6.5, drift_zurueck: 1, form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 1.5, gegen_halt: .3, drift_verlust: 0, asr: .85 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (Fassung 6: 18.11., 20:45–21:15; Fassung 7: 21:40–22:20) */
+    hoehe: 1.44, lenk_rate: 25, quer: 1.3, drift_quer: .7, nase: .9, drift_erhalt: .8, gegen_gier: 0, drift_lenk: 0, drift_r_min: 6.5, drift_zurueck: 1, grip_lenk: 0, grip_g: 2, form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 1.5, gegen_halt: .3, drift_verlust: 0, asr: .85 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (Fassung 6: 18.11., 20:45–21:15; Fassung 7: 21:40–22:20) */
   const W = (name, o) => Object.assign({ name }, GRUND, o);
   const WAGEN = {
     klammer: W('Rostlaube', { masse: 850, laenge: 3.6, breite: 1.5, radstand: 2.4, last_vorn: .56, spitze_kmh: 120 }),
@@ -153,6 +153,8 @@
       if (!k.hb) Mz -= I * ((d.gier || 0) * an + (k.drift ? d.drift_gier || 0 : 0) * dr + gg) * k.r;
       // Fassung 7 – Drift-Lenkung (Arcade-Anteil, Wunsch 21:22 „es darf unrealistischer sein, aber muss gut zu kontrollieren sein“): im Drift-Zustand folgt die Drehrate mit drift_lenk (1/s)
       // einem Ziel aus der Taste: einlenken → Kreis drift_r_min, los → keine Drehung (der Wagen fährt in Richtung der Nase weiter), gegenlenken → Nase dreht mit drift_zurueck zurück
+      // Fassung 8 – direkteres Eindrehen außerhalb des Drifts (Wunsch 22:10 „lenkung … arcadiger“): die Drehrate zieht mit grip_lenk (1/s) zur Drehrate, die der Einschlag geometrisch vorgibt
+      if (!k.drift && !k.hb && d.grip_lenk && sp > 3) { const gr = (d.grip_g || 2) * G / sp, rk = clamp(u * Math.tan(delta) / L, -gr, gr); Mz += I * d.grip_lenk * (rk - k.r); }   /* höchstens grip_g × g quer */
       if (k.drift && !k.hb && d.drift_lenk && sp > 2) { const dreh = -sign(atan2(w, max(abs(u), .5))) || sign(k.r), ein = k.steer * dreh;
         const ziel = dreh * sp / (d.drift_r_min || 6.5) * clamp(ein, -(d.drift_zurueck || 1), 1);   /* dreht nur, solange gelenkt wird: los → hört auf zu drehen, gegen → Nase dreht zurück zur Fahrtrichtung */
         Mz += I * d.drift_lenk * (ziel - k.r); } }

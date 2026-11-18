@@ -222,6 +222,22 @@ Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen 
 - **Probedatei** `dist/der-block-karte3-probe-fahren7.html` (per `fahren_tausch.py` aus der Hauptspieldatei; Sprungpunkte „Test: Fahren – enge Ecke rechts/links“). Hauptspieldatei unverändert (Fassung 6 mit Turbo GT). Welt-, Wagenwahl-, Cockpit- und Ladetest der Probe grün.
 - Testfahrer im Welttest (vor dem Abstimmen geändert, Bedingungen gleich): hält beim Anlauf 45 km/h und die Spur, Handbremse bis 15° quer (höchstens 0,8 s), Einlenkpunkt gemessen zur Ausfahrtsspur, nach dem Drift zur Straßenmitte, 8 s Laufzeit.
 
+## 16. Fassung 8 – Neubau der Drift-Schicht zum Okay (Auftrag 2026-11-18-2210-fahren, Rückmeldung 22:10 zur Probe 7)
+Wortlaut: „lenkung … arcadiger, nicht zu viel aber spürbar. der drift könnte noch ein bisschen enger gehen. man fängt den wagen nicht so gut ab, wenn man einmal fast quer steht“. Auswahl: Wagen dreht direkter ein; Drift 4–5 m; Gegenlenken fängt schnell.
+
+**Prüfung zuerst (gebaut, `test/k3-drift.cjs`):** E1 4–5 m bei 45 km/h (≤ 12 m bei 75), E3 Grip-Kurve 8–10,5 m bei 50 km/h, E7 Ansprechen ≤ 0,25 s, D7 30–34° bei 80 km/h, R1 Abfangen aus mindestens 65° mit Gegenlenken in ≤ 1 s unter 10° ohne Pendeln (mit und ohne Gas); `k3-fahren` Kurve bis 2,5 g (vorher 1,1 g – Wunsch). Ausgangswert Fassung 7: `art/karte3/drift-ausgangswert-f7-klammer.txt` / `-sport.txt` – R1 mit Gas 1,4 s (bestätigt die Rückmeldung), E1 7,7 / 6,3 m, E3 12,4 / 11,7 m, E6 offen.
+
+**Drei-Flicken-Grenze erreicht (CLAUDE.md 3).** Seit Fassung 6 sitzt die Drift-Schicht auf der Reifenphysik und wurde mit immer neuen Stellschrauben geflickt (drift_gas, drift_gier, gegen_halt, drift_quer, nase, drift_erhalt, gegen_gier, drift_lenk, grip_lenk). Suchläufe 22:15–22:20 (Gitter und Zufallssuche über 16 Werte): jeder Hebel verschiebt die anderen Ziele – Gegenlenk-Dämpfung fängt schneller (R1 1,1 s), macht das Halten unruhig (D1 22–43°); mehr Zug zur Nase macht den Kreis enger (5,3 m), schwächt das Einleiten (D6); mehr Haftung macht die Grip-Kurve enger (9 m), lässt den Wagen ohne Handbremse ausbrechen (D4). Kein Satz erfüllt alles.
+
+**Vorschlag Neubau (Arcade-Drift als eigener Zustand, Grip-Fahren bleibt Physik):**
+1. **Drift-Zustand** wie bisher nur über die Handbremse (ab rund 10° quer und 15 km/h), endet unter 5° oder 10 km/h.
+2. **Im Drift rechnet der Wagen nicht mehr über Reifen, sondern direkt** (kinematisch): Drehrate aus der Taste mit kurzer Verzögerung (rund 0,1 s): **einlenken** → enger Kreis (4–5 m bei 45 km/h, wächst mit dem Tempo); **los** → der Winkel bleibt, wie er ist (Drift halten ohne Antippen); **gegenlenken** → die Nase dreht schnell zurück zur Fahrtrichtung (aus 70° in unter 1 s), ohne Pendeln.
+3. **Fahrtrichtung** zieht mit fester Rate zur Nase; **Tempo** sinkt im Drift nur leicht (kaum), Gas hält es.
+4. **Grip-Fahren** bleibt die Reifenphysik von Fassung 7, dazu „direkter eindrehen“ (Drehrate folgt dem Einschlag, begrenzt auf rund 2 g) – getrennt abgestimmt, ohne dass es den Drift berührt.
+5. Übergänge weich (Wagen springt nicht beim Wechsel Drift ↔ Grip).
+- **Prüfung:** alle D- und E-Prüfungen, R1, E6, Welttest enge Ecken (beide Wagen), Gegenprobe; D1b neu gefasst (mit „los hält den Winkel“ hält fast jede Einstellung – Prüfung dann: Winkel wählbar 20–60°).
+- **Grenzen:** Im Drift fühlt es sich wie ein Arcade-Spiel an (berechenbar, aber nicht mehr physikalisch); Stöße und Federung bleiben. Wie es sich anfühlt, prüft nur der Projektinhaber.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).

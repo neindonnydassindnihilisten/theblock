@@ -26,7 +26,11 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahren Fassung 7 als Probe – enge Drifts, schnellere Lenkung (18.11., 21:20–21:59, Aufträge 2026-11-18-2120 und -2128-fahren)
+## Jetzt: Fahren Fassung 8 – Neubau der Drift-Schicht zum Okay (18.11., 22:10–22:20, Auftrag 2026-11-18-2210-fahren)
+- Rückmeldung zur Probe 7: Lenkung arcadiger, Drift enger (4–5 m), aus fast quer schnell abfangen. Prüfung zuerst gebaut (E1, E3, E7, D7, R1), Ausgangswert bestätigt die Rückmeldung (Abfangen 1,4 s).
+- Drei-Flicken-Grenze: Abstimmung auf der Reifenphysik erreicht die Ziele nicht gleichzeitig. **Bauzettel `bauzettel-fahren-k3.md` Abschnitt 16 zum Okay** (Drift als eigener, direkt gesteuerter Zustand; Grip-Fahren bleibt Physik). Probe 7 und Hauptspieldatei unverändert; in `fahren.js` nur `lenk_schnell` 27 und ein ausgeschalteter Wert `grip_lenk`.
+
+## Davor: Fahren Fassung 7 als Probe – enge Drifts, schnellere Lenkung (18.11., 21:20–21:59, Aufträge 2026-11-18-2120 und -2128-fahren)
 - Fragerunde und Okay („Passt, los“): Drift 6–8 m bei 40–50 km/h, kaum Tempoverlust, Grip-Kurven enger, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Sprungpunkte an engen Ecken.
 - **Probe** `dist/der-block-karte3-probe-fahren7.html` (Hauptspieldatei bleibt Fassung 6 mit Turbo GT). Alle Drift-Prüfungen grün **außer E6** (Nase überschießt nach einer 90°-Ecke: Rostlaube 45°, Turbo GT 105°); in der Welt schafft die Rostlaube beide engen Ecken, der Turbo GT keine. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 15, „Zwischenstand“.
 - **Nächster Schritt:** Projektinhaber fährt die Probe („Test: Fahren – enge Ecke rechts/links“) und entscheidet: Drift-Lenkung („dreht nur, solange gelenkt wird“) ausbauen oder Abstimmung nach Gefühl.

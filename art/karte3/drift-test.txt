@@ -1,15 +1,18 @@
 Wagen: Rostlaube (klammer)
-D1 Drift halten (Tastatur): hält – 28–48° über 3 s (Gang 2, 45 km/h; Soll 25–50°, Schwankung ≤ 20°)
-D2 Abfangen (Gas weg, Lenkung gerade): Driftwinkel unter 5° nach 0.37 s, Drehung danach 10° (Soll ≤ 1,5 s, < 120°)
+D1 Drift halten (Tastatur): hält – 28–47° über 3 s (Gang 3, 50 km/h; Soll 25–50°, Schwankung ≤ 20°)
+D2 Abfangen (Gas weg, Lenkung gerade): Driftwinkel unter 5° nach 0.40 s, Drehung danach 14° (Soll ≤ 1,5 s, < 120°)
 D1b feste Einstellungen, die 15–55° über 3 s halten: 7 von 70 (Soll ≥ 6)
-D3 ohne Gegenlenken: Drehung 199° (Soll > 90°)
+D3 ohne Gegenlenken: Drehung 198° (Soll > 90°)
 D4 Vollgas und voll eingelenkt ohne Handbremse (Gang 1/2, 30/50 km/h): Schwimmwinkel bis 6.7° (Soll < 15°)
 D6 Handbremse 0,5 s: bei 20 km/h 15° (Soll < 25), bei 50 km/h 26° (Soll > 25)
-D7 Einschlag einlenken 30/80/150 km/h: 35.0° / 30.0° / 23.0° (Soll 33–35 / 28–32 / 20–26); gegenlenken im Drift 30° bei 80 km/h: 35.0° (Soll > 30)
-E1 enger Drift: Radius bei 45 km/h 7.7 m (Soll 6–8), bei 75 km/h 12.2 m (Soll ≤ 15)
-E2 Tempo 2 s nach dem Einleiten aus 45 km/h: 39 km/h = 88 % (Soll ≥ 85 %)
-E3 Grip-Kurve 50 km/h voll eingelenkt: Radius 12.4 m (Soll ≤ 15), Schwimmwinkel bis 5° (Soll < 15), Tempo 34 km/h
+D7 Einschlag einlenken 30/80/150 km/h: 35.0° / 31.7° / 27.0° (Soll 33–35 / 30–34 / 24–29); gegenlenken im Drift 30° bei 80 km/h: 35.0° (Soll > 30)
+E1 enger Drift: Radius bei 45 km/h 7.7 m (Soll 4–5), bei 75 km/h 12.2 m (Soll ≤ 12)
+E2 Tempo 2 s nach dem Einleiten aus 45 km/h: 40 km/h = 88 % (Soll ≥ 85 %)
+E3 Grip-Kurve 50 km/h voll eingelenkt: Radius 12.3 m (Soll 8–10,5), Schwimmwinkel bis 5° (Soll < 15), Tempo 34 km/h
 E4 Lenkung: 90 % Einschlag nach 83 ms (Soll ≤ 100)
-E6 90°-Ecke: Nase überschießt bis 45° (Soll ≤ 25), danach 65° neben der Richtung (Soll < 10), Platz voraus 17.0 m (Soll ≤ 12)
+E7 Ansprechen: 63 % der Drehrate nach 0.18 s (Soll ≤ 0,25)
+R1 Abfangen aus 65° (Gas voll): unter 10° nach 1.42 s (Soll ≤ 1), Pendeln zur anderen Seite bis 2° (Soll ≤ 15)
+R1 Abfangen aus 65° (Gas weg): unter 10° nach 0.92 s (Soll ≤ 1), Pendeln zur anderen Seite bis 2° (Soll ≤ 15)
+E6 90°-Ecke: Nase überschießt bis 47° (Soll ≤ 25), danach 64° neben der Richtung (Soll < 10), Platz voraus 16.0 m (Soll ≤ 12)
 D8 Wagen: 17 von 17 in der Tabelle; Rangfolge der Spitze verletzt: 0; Befunde: keine
-DRIFT: 1 nicht bestanden – E6 Ecke
+DRIFT: 4 nicht bestanden – E1 enger Drift, E3 Grip-Kurve, R1 Abfangen (Gas voll), E6 Ecke
