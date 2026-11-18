@@ -1,17 +1,26 @@
-# Fahren Fassung 6 in die bestehende Spieldatei (Auftrag 2026-11-18-2018): shapely fehlt in dieser Arbeitsumgebung, darum kein Neubau mit stadt.py.
-# Tauscht genau den eingebetteten Text von src/k3/fahren.js (Fassung 5, Commit 34e7f27) gegen Fassung 6, setzt die Soll-Texte der Sprungpunkte „Test: Fahren – …“
-# wie welt3.py (neu) und fügt „Test: Fahren – Drift Ecke“ nach derselben Regel wie welt3.py ein. Bricht ab, wenn ein Text nicht genau so oft vorkommt wie erwartet.
-import json, math, sys
+# Fahren in die bestehende Spieldatei (Aufträge 2026-11-18-2018 und -2050): shapely fehlt in dieser Arbeitsumgebung, darum kein Neubau mit stadt.py.
+# Aufruf: python3 tools/karte3/fahren_tausch.py <spieldatei> <alte fahren.js> [<alte welt_motor.html>]
+# Tauscht genau den eingebetteten Text der alten src/k3/fahren.js gegen die heutige; mit alter welt_motor.html auch jede geänderte Zeilengruppe des Motors
+# (jede alte Gruppe muss genau einmal in der Spieldatei stehen). Setzt die Soll-Texte der Sprungpunkte „Test: Fahren – …“ wie welt3.py und fügt
+# „Test: Fahren – Drift Ecke“ nach derselben Regel ein; schon erledigte Schritte werden übersprungen. Bricht ab, wenn ein Text nicht so oft vorkommt wie erwartet.
+import json, math, sys, difflib
 H, ALT, NEU = sys.argv[1], sys.argv[2], 'src/k3/fahren.js'
 h = open(H, encoding='utf-8').read(); alt = open(ALT, encoding='utf-8').read(); neu = open(NEU, encoding='utf-8').read()
 def tausch(a, b, n):
     global h
     if h.count(a) != n: sys.exit(f'FEHLER: {a[:60]!r} {h.count(a)}× statt {n}×')
     h = h.replace(a, b)
-tausch(alt, neu, 1)
-tausch("Fahrphysik Fassung 5 (18.11., 15:44, angelehnt an GTA): W Gas, S Bremse, A D lenken, Leertaste Handbremse (Heck kommt, Gegenlenken fängt),",
+if alt != neu: tausch(alt, neu, 1)
+if len(sys.argv) > 3:                                   # Motor: geänderte Zeilengruppen
+    ma = open(sys.argv[3], encoding='utf-8').read().split('\n'); mn = open('tools/welt_motor.html', encoding='utf-8').read().split('\n')
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ma, mn, autojunk=False).get_opcodes():
+        if op == 'equal': continue
+        if i1 == i2: sys.exit('FEHLER: reine Einfügung im Motor ohne alte Zeile – nicht eindeutig')
+        tausch('\n'.join(ma[i1:i2]), '\n'.join(mn[j1:j2]), 1)
+if 'Fahrphysik Fassung 5 (18.11., 15:44' in h: tausch("Fahrphysik Fassung 5 (18.11., 15:44, angelehnt an GTA): W Gas, S Bremse, A D lenken, Leertaste Handbremse (Heck kommt, Gegenlenken fängt),",
        "Fahrphysik Fassung 6 (18.11., 20:18): W Gas, S Bremse, A D lenken, Leertaste Handbremse – das Heck bricht nur mit der Handbremse aus; dann hält Gas den Drift, Gegenlenken (bis zum vollen Einschlag, mit leichter Hilfe) nimmt Winkel heraus, Gas weg fängt den Wagen; wer nicht gegenlenkt, dreht sich. Lenkeinschlag 35° langsam bis 12° bei 150 km/h;", 4)
-tausch("fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen,", "fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen im Spiel (Werte für alle 17 stehen in der Tabelle),", 4)
+if 'weitere Wagen im Spiel' not in h: tausch("fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen,", "fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen im Spiel (Werte für alle 17 stehen in der Tabelle),", 4)
+if 'Test: Fahren – Drift Ecke' in h: open(H, 'w', encoding='utf-8').write(h); print('ok: Fahren getauscht (Drift Ecke schon da)'); sys.exit(0)
 # Drift Ecke: dieselbe Wahl wie welt3.py (rechte Spur, nach Nähe zum Bahnhof sortiert)
 N = json.load(open('art/karte3/spurnetz.json')); LG = json.load(open('art/karte3/lage.json'))
 bhf = next(o['p'] for o in LG['orte'] if o['n'].startswith('Bahnhof'))

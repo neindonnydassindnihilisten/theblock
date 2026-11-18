@@ -1785,3 +1785,5 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Drift nur mit der Handbremse; Gas hält ihn, Gegenlenken nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt. Lenkung 35° → 12° (PDF). Werte für alle 17 Wagen. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13.
 - 20:18: Fragen ab jetzt als Auswahlfenster zum Anklicken („stell mir die fragen wie sonst auch als auswahlfenster“).
 
+## 18.11.2026, 20:50 – Turbo GT als Referenz (Auftrag 2026-11-18-2050)
+- „ok, das auto ist viel zu langsam, ich will den turbo gt als referenz.“ Auswahl: Wagen wählbar im Entwickler-Menü (Start mit dem Turbo GT), Werte Turbo GT passen, Drift beim Turbo GT eigens geprüft, Rostlaube bleibt langsam. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.

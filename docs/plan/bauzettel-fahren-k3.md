@@ -188,6 +188,14 @@ Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen 
 - **Nicht geprüft, Auskunft:** bei 70–90 km/h wird der Winkel mit dem einfachen Testfahrer größer (bis 66°) und das Tempo fällt stärker (90 → 30 km/h); abfangen geht jedes Mal.
 - **Spieldatei:** `shapely` fehlt in dieser Arbeitsumgebung (kein Netz für Pakete), `stadt.py`/`welt3.py` laufen nicht. Darum `tools/karte3/fahren_tausch.py`: tauscht in `dist/der-block-karte3.html` genau den eingebetteten Text von `fahren.js` (Fassung 5, einmal vorhanden) und die Soll-Texte, fügt „Test: Fahren – Drift Ecke“ nach derselben Regel wie `welt3.py` ein. `welt3.py` ist mitgeändert – der nächste volle Bau ergibt dasselbe. Welttest Fahren ok (Gegenprobe schlägt an), Ladetest „Neu zum Testen“ ok. Sturzkarte nicht neu (Welt unverändert).
 
+## 14. Turbo GT als Referenz, Wagen wählbar (Auftrag 2026-11-18-2050, „ok, das auto ist viel zu langsam, ich will den turbo gt als referenz.“)
+**Auswahl 20:52:** 1. Wagen wählbar im Entwickler-Menü 2. Werte Turbo GT passen (220 km/h, 0–100 in 4,6 s) 3. Drift beim Turbo GT eigens prüfen 4. Rostlaube bleibt langsam.
+- **Prüfung zuerst:** `test/k3-drift.cjs --wagen sport` (Proben mit 70–80 km/h, D5 41–62 km/h aus 70 nach 3 s, D4 bei 40/80 km/h, dazu D9 Spitze 200–240, 0–100 4–5,5 s, Bremsweg 8–14 m). Ausgangswert `art/karte3/drift-ausgangswert-gt.txt`: D1 (Schwankung 21°), D5 (wurde im Drift schneller: 75 → 82 km/h), D4 (brach ohne Handbremse aus, 75°) nicht bestanden.
+- **Gebaut:** sanfte Antriebsschlupfregelung `asr` 0,85 für alle Wagen (außerhalb des Drifts höchstens 85 % der Haftung hinten als Zug; PDF 4 „sanftes ESP“) – D4 Turbo GT 2°, Rostlaube unverändert (0–50 in 4,1 s). Turbo GT eigene Drift-Werte `drift_verlust` 3,5, `drift_gier` 3,5 (Suchlauf). Höhe je Wagen (`hoehe`) für den Kasten im Spiel.
+- **Gemessen** (`art/karte3/drift-test-gt.txt`): Turbo GT hält 27–43°, D1b 8 von 60, 75 → 55 km/h nach 3 s Drift, abfangen nach 0,7 s, D9 221 km/h / 4,9 s / 9,9 m. Rostlaube: `k3-drift` und `k3-fahren` weiter grün. Ohne Handbremse bis 180 km/h unter 5° Schwimmwinkel.
+- **Motor** (`tools/welt_motor.html`): Auswahlliste oben im Entwickler-Menü (17 Wagen mit Spitze), Wahl stellt den Wagen neben dich und setzt dich hinein; Start mit dem Turbo GT. Spieldatei per `fahren_tausch.py` (jetzt auch geänderte Motorzeilen). `test/k3-cockpit-welt.cjs` wählt ausdrücklich die Rostlaube (seine Grenzen – Kamera-Abstand 5,5–6,3 m, Fahrt von 10 s Vollgas an der Geraden – gelten für sie; mit dem Turbo GT fuhr der Lauf mit 160 km/h gegen eine Wand). Neuer Test `test/k3-wagenwahl.cjs`: alle 17 fahren.
+- **Nicht geprüft:** Drift der übrigen 15 Wagen (nur Grundwerte und Losfahren); Bus, Laster, Panzer fahren als Kasten mit Pkw-Physik.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).

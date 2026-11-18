@@ -22,27 +22,29 @@
   // lenk_grad: Einschlag bis 30 km/h, lenk_schnell: bei 150 km/h (PDF 35° → 12°); gegenhilfe: Anteil des Driftwinkels, um den sich die Vorderräder von selbst ausrichten (Lenkung los oder gegen; „mittel“ = 0,15 zusammen mit gegen_halt und vollem Gegenlenken);
   // gier: Gierdämpfung (1/s) über 45° Driftwinkel; form_*: Formfaktor der Reifenkurve (kleiner = fällt nach der Spitze weniger ab; form_drift hinten nur im Drift-Zustand und mit Handbremse); zug: Faktor auf den Anzug je Gang;
   // drift_gas: Seitenhalt, den Vollgas einem schon rutschenden Heck nimmt (Drift halten); drift_gier: Dämpfung der Drehung im Drift (1/s);
-  // gegen_halt: Anteil von drift_gas, den volles Gegenlenken zurücknimmt; drift_verlust: zusätzliche Verzögerung im Drift (m/s² bei 45°).
+  // gegen_halt: Anteil von drift_gas, den volles Gegenlenken zurücknimmt; drift_verlust: zusätzliche Verzögerung im Drift (m/s² bei 45°);
+  // asr: Anteil der Haftung hinten, den der Antrieb außerhalb des Drifts höchstens nutzt (Antriebsschlupfregelung, Fassung 6b).
   const GRUND = { masse: 1200, laenge: 4.4, breite: 1.75, radstand: 2.6, last_vorn: .55, schwerpunkt: .55, spitze_kmh: 150, bremse: 8.6, lenk_grad: 35, lenk_schnell: 12,
     haftung: 1.0, haftung_hinten: 1.1, handbremse_laengs: .7, handbremse_quer: 0, antrieb: 'hinten', luft: .3, rollen: .015, steif_vorn: 9, steif_hinten: 14,
-    form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 3, gegen_halt: .15, drift_verlust: .4 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (18.11., 20:45–21:15) */
+    hoehe: 1.44, form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 3, gegen_halt: .15, drift_verlust: .4, asr: .85 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (18.11., 20:45–21:15) */
   const W = (name, o) => Object.assign({ name }, GRUND, o);
   const WAGEN = {
     klammer: W('Rostlaube', { masse: 850, laenge: 3.6, breite: 1.5, radstand: 2.4, last_vorn: .56, spitze_kmh: 120 }),
     kritz: W('Kiste', { masse: 1150, laenge: 4.3, breite: 1.7, radstand: 2.55, last_vorn: .6, spitze_kmh: 152, antrieb: 'vorn', zug: 1.2 }),
-    limo: W('Dicker Schlitten', { masse: 1750, laenge: 5.3, breite: 1.85, radstand: 3.1, spitze_kmh: 172, bremse: 8.1, zug: 1.2, steif_hinten: 13 }),
-    sport: W('Turbo GT', { masse: 1250, laenge: 4.4, breite: 1.8, radstand: 2.5, last_vorn: .5, schwerpunkt: .48, spitze_kmh: 230, bremse: 9.5, zug: 1.8, haftung: 1.1, haftung_hinten: 1.2 }),
-    van: W('Boombox Van', { masse: 1900, laenge: 4.9, breite: 1.9, radstand: 2.9, schwerpunkt: .75, spitze_kmh: 130, bremse: 7.2, zug: 1.05, haftung: .95, haftung_hinten: 1.05 }),
+    limo: W('Dicker Schlitten', { hoehe: 1.45, masse: 1750, laenge: 5.3, breite: 1.85, radstand: 3.1, spitze_kmh: 172, bremse: 8.1, zug: 1.2, steif_hinten: 13 }),
+    sport: W('Turbo GT', { hoehe: 1.25, drift_verlust: 3.5, drift_gier: 3.5,   /* Drift abgestimmt gegen test/k3-drift.cjs --wagen sport (Auftrag 2026-11-18-2050) */
+      masse: 1250, laenge: 4.4, breite: 1.8, radstand: 2.5, last_vorn: .5, schwerpunkt: .48, spitze_kmh: 230, bremse: 9.5, zug: 1.8, haftung: 1.1, haftung_hinten: 1.2 }),
+    van: W('Boombox Van', { hoehe: 2.0, masse: 1900, laenge: 4.9, breite: 1.9, radstand: 2.9, schwerpunkt: .75, spitze_kmh: 130, bremse: 7.2, zug: 1.05, haftung: .95, haftung_hinten: 1.05 }),
     taxi: W('Nachttaxi', { masse: 1350, laenge: 4.6, breite: 1.75, radstand: 2.8, spitze_kmh: 170, zug: 1.4 }),
-    bus: W('Linie 9', { masse: 10500, laenge: 11.5, breite: 2.5, radstand: 6, last_vorn: .45, schwerpunkt: 1.1, spitze_kmh: 100, bremse: 6.2, lenk_grad: 30, lenk_schnell: 10, zug: .6, haftung: .9, haftung_hinten: 1.0 }),
-    truck: W('Betonlaster', { masse: 12000, laenge: 9, breite: 2.5, radstand: 4.8, last_vorn: .45, schwerpunkt: 1.3, spitze_kmh: 95, bremse: 5.8, lenk_grad: 30, lenk_schnell: 10, zug: .6, haftung: .9, haftung_hinten: 1.0 }),
-    moped: W('Mofa', { masse: 210,   /* mit Fahrer */ laenge: 1.8, breite: .7, radstand: 1.25, last_vorn: .45, schwerpunkt: .7, spitze_kmh: 155, bremse: 9, zug: 1.8, gegenhilfe: .6 }),   /* zweirädrig – eigenes Modell fehlt noch, fährt vorerst wie ein Wagen; Masse mit Fahrer */
-    eis: W('Eiswagen', { masse: 1700, laenge: 5, breite: 2, radstand: 3, schwerpunkt: .8, spitze_kmh: 120, bremse: 7.2, zug: .95, haftung: .95, haftung_hinten: 1.05 }),
-    sani: W('Krankenwagen', { masse: 2100, laenge: 5.4, breite: 2, radstand: 3.3, schwerpunkt: .8, spitze_kmh: 168, bremse: 8.1, zug: 1.4, haftung: .95, haftung_hinten: 1.05 }),
+    bus: W('Linie 9', { hoehe: 3.0, masse: 10500, laenge: 11.5, breite: 2.5, radstand: 6, last_vorn: .45, schwerpunkt: 1.1, spitze_kmh: 100, bremse: 6.2, lenk_grad: 30, lenk_schnell: 10, zug: .6, haftung: .9, haftung_hinten: 1.0 }),
+    truck: W('Betonlaster', { hoehe: 3.2, masse: 12000, laenge: 9, breite: 2.5, radstand: 4.8, last_vorn: .45, schwerpunkt: 1.3, spitze_kmh: 95, bremse: 5.8, lenk_grad: 30, lenk_schnell: 10, zug: .6, haftung: .9, haftung_hinten: 1.0 }),
+    moped: W('Mofa', { hoehe: 1.3, masse: 210,   /* mit Fahrer */ laenge: 1.8, breite: .7, radstand: 1.25, last_vorn: .45, schwerpunkt: .7, spitze_kmh: 155, bremse: 9, zug: 1.8, gegenhilfe: .6 }),   /* zweirädrig – eigenes Modell fehlt noch, fährt vorerst wie ein Wagen; Masse mit Fahrer */
+    eis: W('Eiswagen', { hoehe: 2.4, masse: 1700, laenge: 5, breite: 2, radstand: 3, schwerpunkt: .8, spitze_kmh: 120, bremse: 7.2, zug: .95, haftung: .95, haftung_hinten: 1.05 }),
+    sani: W('Krankenwagen', { hoehe: 2.3, masse: 2100, laenge: 5.4, breite: 2, radstand: 3.3, schwerpunkt: .8, spitze_kmh: 168, bremse: 8.1, zug: 1.4, haftung: .95, haftung_hinten: 1.05 }),
     cop: W('Streifenwagen', { masse: 1400, laenge: 4.6, breite: 1.75, radstand: 2.7, spitze_kmh: 150, bremse: 9.5, zug: 1.2, haftung: 1.05, haftung_hinten: 1.15 }),
-    panzer: W('Räumpanzer', { masse: 20000, laenge: 6.5, breite: 3, radstand: 4, last_vorn: .5, schwerpunkt: 1.2, spitze_kmh: 70, bremse: 7.6, lenk_grad: 30, lenk_schnell: 14, zug: .6, haftung: 1.3, haftung_hinten: 1.4 }),
+    panzer: W('Räumpanzer', { hoehe: 2.4, masse: 20000, laenge: 6.5, breite: 3, radstand: 4, last_vorn: .5, schwerpunkt: 1.2, spitze_kmh: 70, bremse: 7.6, lenk_grad: 30, lenk_schnell: 14, zug: .6, haftung: 1.3, haftung_hinten: 1.4 }),
     kuli: W('Kings Coupé', { masse: 1300, laenge: 4.7, breite: 1.8, radstand: 2.7, spitze_kmh: 195, bremse: 9, zug: 1.8, haftung: 1.05, haftung_hinten: 1.12 }),
-    filz: W('Yard Pickup', { masse: 1600, laenge: 5, breite: 1.9, radstand: 3, schwerpunkt: .7, spitze_kmh: 165, bremse: 8.1, zug: 1.4, haftung: .95, haftung_hinten: 1.0 }),
+    filz: W('Yard Pickup', { hoehe: 1.8, masse: 1600, laenge: 5, breite: 1.9, radstand: 3, schwerpunkt: .7, spitze_kmh: 165, bremse: 8.1, zug: 1.4, haftung: .95, haftung_hinten: 1.0 }),
     leucht: W('Bomber Buggy', { masse: 900, laenge: 4, breite: 1.8, radstand: 2.5, last_vorn: .45, spitze_kmh: 205, zug: 1.8, haftung: 1.0, haftung_hinten: 1.05 }),
     crew: W('Crew-Schlitten', { masse: 1450, laenge: 4.9, breite: 1.85, radstand: 2.85, spitze_kmh: 200, bremse: 9.5, zug: 1.8, haftung: 1.05, haftung_hinten: 1.12 }),
   };
@@ -123,7 +125,9 @@
       /* Handbremse: bremst hinten mit 60 % der Haftung und lässt 60 % Seitenhaftung (ganz gesperrt drehte sich der Wagen aus 50 km/h über 180°, Bauzettel Abschnitt 11) */
       if (k.hb && vr > .3) { const grenze = muR * fzR, zx = -sgn * grenze * d.handbremse_laengs, alpha = atan2(w - bb * k.r, ue), fyw = reifen(alpha, grenze * d.handbremse_quer, d.steif_hinten, d.form_drift || d.form_hinten);
         Fx += zx; Fy += fyw; Mz += -bb * fyw; if (abs(u) > 3) rutscht = true; }
-      else { const zug = (d.antrieb === 'hinten' ? antrieb : 0) + bR, grenze = muR * fzR, zx = clamp(zug, -grenze, grenze);
+      else { const grenze = muR * fzR, roh = d.antrieb === 'hinten' ? antrieb : 0;
+        /* Fassung 6b – sanfte Antriebsschlupfregelung (PDF 4: „sanftes ESP“): außerhalb des Drifts höchstens asr × Haftung als Zug, damit starke Wagen nicht ohne Handbremse ausbrechen (Wunsch 20:18 „Nur Handbremse“) */
+        const zug = (k.drift ? roh : clamp(roh, -(d.asr || 1) * grenze, (d.asr || 1) * grenze)) + bR, zx = clamp(zug, -grenze, grenze);
         const alpha = atan2(w - bb * k.r, ue);
         /* Fassung 6 – Drift halten: rutscht das Heck schon (Schräglauf hinten über 6°, ab 15° voll) und liegt Gas an, nimmt das Gas dem Heck bis drift_gas Seitenhalt.
            Aus dem Haften heraus wirkt das nicht (Schräglauf klein) – ausbrechen nur mit der Handbremse (Wunsch 1); Gas weg → das Heck greift wieder (Abfangen). Gegenlenken gibt dem Heck einen Teil (gegen_halt) zurück: voll gegenlenken nimmt Winkel heraus. */
