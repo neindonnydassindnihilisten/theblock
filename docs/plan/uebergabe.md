@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 77, 18.11.2026, 17:33)
+# THE BLOCK – Übergabe (Fassung 78, 18.11.2026, 18:15)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
 
@@ -26,11 +26,18 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Sonderbauten, Probe Kesselhaus – vier Fragen offen (18.11., 17:05–17:33, Auftrag 2026-11-18-1705, „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“; 17:07 „Trossinger Rathaus, vorbild“)
+## Jetzt: Kesselhaus Probe Runde 3 nach den Fotos – zwei Fragen offen; Bahnhof-Vorschlag (18.11., 17:41–18:15, Auftrag 2026-11-18-1741, „Fürs Kesselhaus habe ich Fotos … 1. Ja 2. Ja 3. Ja, wie auf dem Foto 4. ne, recherchiere …“; 17:42 Foto innen; 17:47 Spruch „Taubtrüber Ginst am Musenhain“)
+- **Kesselhaus Runde 3** (`sonderbauten.py` neu, Prüfung `pruef_sonder.py` Fassung 2 vor dem Bau, Ausgangswert `art/karte3/sonder-ausgangswert-r3.txt`): Halle mit Giebel zum Tor, von vorn links Rundturm, rechts Flügel, Schornstein in der Ecke zum Kopfbau und Außentreppe; hinten Kopfbau mit Spruchband, Torbogen 1925, gelber Nebenbau; Tor 12 m in der Mitte der Front, Mauer 3,5 m an der Gehwegkante; halbes Werk, Rest Park. Eigene Prüfung ohne Befund, Gegenprobe schlägt an. Zweiter Prüfer Runde 3 und 3b umgesetzt; **offen nur zwei Fragen:** Größe (Bau 51 × 39 m mit 32 m Kopfbau, oder näher an „30 × 20 m“?) und Torbogen mit „Hörma und Söhne“ am 12-m-Tor oder nur Pfeiler. Probedatei `dist/der-block-karte3-probe-sonderbauten.html`, Bilder `art/karte3/probe-sonder/k3_*.png`; Hauptspieldatei unverändert.
+- Innenraum (Dampfmaschine, Empore, Schalttafeln; Fotos `kesselhaus-innen*.jpg`) als Vorgabe eingetragen – der Motor kann noch keine begehbaren Häuser.
+- Motor: Farbe `gelbklinker`; Pultdach (`fh`) wird jetzt aus den Häuserdaten durchgereicht (`welt3.py`, `haeuser_probe.py`). `spurnetz3.py` sperrt Parken über die ganze Torbreite.
+- **Bahnhof:** Vorschlag Dresden-Neustadt (Empfangsgebäude am Fuß der hoch liegenden Gleise, Bahnsteighalle oben, Vorplatz) – Antwort offen; Vorplatz hieße, den Block vor dem Damm wegzulassen.
+- **Nächster Schritt:** Antworten auf die zwei Kesselhaus-Fragen und den Bahnhof, dann Okay, dann in die Stadt (`stadt.py` muss `sonderbauten.py` aufrufen; Ladetest und Sturzkarte).
+
+## Vorher: Sonderbauten, Probe Kesselhaus Runde 1–2 (18.11., 17:05–17:33, Auftrag 2026-11-18-1705, „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“; 17:07 „Trossinger Rathaus, vorbild“)
 - Okay zu Runde 1 (`bauzettel-sonderbauten-k3.md`), zuerst Bahnhof und Kesselhaus. Vorbild Rathaus: **Rathaus Trossingen** (Foto in `art/vorbilder/sonderbauten-1118/`).
 - **Probe Kesselhaus** in eigener Datei `dist/der-block-karte3-probe-sonderbauten.html` (Hauptspieldatei unverändert): `tools/karte3/sonderbauten.py`, Prüfung `pruef_sonder.py` (vor dem Bau, Gegenprobe), Bilder `art/karte3/probe-sonder/`. Zweiter Prüfer zweimal **nicht baureif** (Runde 1: Vorbild aus dem Netz statt der Festlegungen des Projektinhabers, F62; Runde 2: Maße und Teile gegen seine Fotos, Festlegungen vom 13.11. zu Tor und Mauer). Einzelheiten und **vier Fragen** am Ende von `bauzettel-sonderbauten-k3.md`. Bahnhof: keine Festlegung gefunden, Frage nach Vorbild.
 - Berichtigt: Auf den acht Sonderflächen stehen Platzhalter-Kästen, der Bahnhof ist ein Platzhalter-Kasten vor dem Damm (F61). Neu: SB17 als Vorschlag in `stadtbau-regeln.md`; `spurnetz3.py` sperrt Parkplätze vor Torbögen.
-- **Nächster Schritt:** Antworten auf die vier Fragen, dann Runde 3 der Probe (Prüfung zuerst erweitern: Seitenlage, Flügel, Tor, Mauer), zweiter Prüfer, Okay, dann in die Stadt (`stadt.py` muss `sonderbauten.py` aufrufen).
+- Erledigt mit Runde 3 (oben).
 
 ## Welt ausbauen – Bauzettel Sonderbauten zum Okay (18.11., 16:54, Auftrag 2026-11-18-1654, „Fahren ist noch zu realistisch … das können wir aber später machen. lass mal weiter generieren und welt ausbauen“)
 - **Fahren:** zu realistisch, harte Kurven sollen driftbar sein – **später** (`bauzettel-fahren-k3.md` Abschnitt 12). Fassung 5 bleibt solange im Spiel.
