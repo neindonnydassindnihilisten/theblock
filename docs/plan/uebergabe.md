@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 69, 18.11.2026, 12:27)
+# THE BLOCK – Übergabe (Fassung 70, 18.11.2026, 14:01)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F59), `docs/plan/entscheidungen.md`.
 
@@ -34,6 +34,7 @@
 - **Offen:** Gänge, Schaden, Geräusche, Bremslichter, weitere Wagen; Fußgänger weichen dem Wagen nicht aus (sie gehen hindurch); das Gefühl prüfst du.
 - **12:51 (Auftrag 2026-11-18-1251, „kann in kein auto einsteigen“):** Ursache nachgewiesen – F nimmt nur den einen Kleinwagen (`welt_motor.html` Z. 504, `welt3.py` Z. 440); parkende und fahrende Autos sind nur Kästen. **Vorschlag zum Okay:** in jedes parkende und jedes stehende oder langsame Verkehrsauto einsteigen (Auftrag, Feld `vorschlag`).
 - **13:48 (Auftrag 2026-11-18-1348, „man kann grundsätzlich nicht in autos einsteigen … auch wenn man direkt daneben steht“):** nicht nachgestellt – neben dem Kleinwagen wirkt F immer (auch kurzer Tipp, 1,7 Bilder/s). Wirkungslos nur bei allen anderen Autos und in der Flug-Sicht. Rückfrage an den Projektinhaber; Vorschlag erweitert (Hinweis „F – einsteigen“, F vormerken, F im Flug zurück zur Figur).
+- **13:53 (Auftrag 2026-11-18-1353, „gib mir einfach eine auto spawn option im dev menü“):** Knopf **„Auto hierher und einsteigen“** oben im Entwickler-Menü (H): der Kleinwagen kommt auf die erste freie Stelle neben dir (sonst nächste Fahrspur bis 150 m), du sitzt sofort drin; geht auch aus der Flug-Sicht. Geprüft an allen 115 Sprungpunkten (`test/k3-fahren-welt.cjs`).
 
 ## Flug-Sicht (18.11., 10:17–10:21, Auftrag 2026-11-18-1017, „bau mir bitte kurz eine "Flug" perspektive, freie kamera“)
 Vierte Sicht **„4 · Flug“** im Motor (`tools/welt_motor.html`, Taste **4** oder Knopf): **Maus** schauen (Klick fängt die Maus), **W S** in Blickrichtung, **A D** seitwärts, **E Q** (oder Leertaste) hoch/runter, **Shift** 4× schneller, **Mausrad** Grundtempo (3–400 m/s). Nie unter den Boden, höchstens 3 000 m hoch, bis 300 m über den Stadtrand hinaus. Die Figur bleibt stehen; Verkehr und Fußgänger folgen dem Punkt unter der Kamera (unter der Kamera gilt 1,2 × Flughöhe als „im Bild“, darüber entsteht also nichts sichtbar). Ein Sprungpunkt setzt die Kamera 35 m über den Punkt. Test `test/k3-flug.cjs`, Bilder `art/karte3/flug-oben.png`, `flug-schraeg.png`. Die Anzeige oben links (Feld, Viertel) zeigt im Flug weiter die Figur.

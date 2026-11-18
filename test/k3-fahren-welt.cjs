@@ -27,6 +27,12 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
     if (orte.length < 4) f.push('nur ' + orte.length + ' Sprungpunkte „Test: Fahren“');
     for (const [o, i] of orte) { __sprung(i); __stehtAuf(K.x, K.z); if (!__autoFrei(K, K.x, K.z, K.b)) f.push(o.n + ': Wagen steht nicht frei'); if (!__gangP(__sp.x, __sp.z, .38)) f.push(o.n + ': du stehst nicht begehbar'); }
     z.push('Sprungpunkte Fahren: ' + orte.map(([o]) => o.n.replace('Test: Fahren – ', '')).join(', '));
+    // 0 Knopf „Auto hierher und einsteigen“ im Entwickler-Menü (Auftrag 2026-11-18-1353): an jedem Sprungpunkt „Test: …“ klicken – du sitzt im Wagen, der Wagen steht frei
+    { let n = 0, ok = 0; const nicht = [];
+      D.orte.forEach((o, i) => { if (!o.n.startsWith('Test:')) return; n++; __sprung(i); const knopf = document.getElementById('autoher'); if (!knopf) return; knopf.click();
+        if (__auto() === K && __autoFrei(K, K.x, K.z, K.b) && Math.hypot(K.x - o.x, K.z - o.z) < 150) ok++; else nicht.push(o.n); if (__auto()) __einAus(); });
+      z.push(`Knopf „Auto hierher“: an ${ok} von ${n} Sprungpunkten im Wagen${nicht.length ? ' – nicht bei: ' + nicht.slice(0, 6).join(', ') : ''}`);
+      if (!document.getElementById('autoher')) f.push('Knopf „Auto hierher“ fehlt'); else if (ok < n * 0.95) f.push('Knopf „Auto hierher“ nur ' + ok + '/' + n); }
     // Spurstellen
     const stellen = []; let saat = 7; const zuf = () => (saat = (saat * 16807) % 2147483647) / 2147483647;
     for (const ri of N.richtungen) for (const q of ri.spuren) for (let i = 0; i + 1 < q.p.length; i++) stellen.push([q.p[i], q.p[i + 1]]);

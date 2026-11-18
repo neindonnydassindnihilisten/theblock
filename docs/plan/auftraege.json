@@ -20587,6 +20587,56 @@
    "status": "teilweise",
    "befund": "Nicht nachgestellt: im Browser mit echten Bildern neben dem Kleinwagen (2,2 m) wirkt F bei Tipp 80 ms, Tipp 150 ms und gehalten, auch bei 1,7 Bildern/s. Verdacht „Tipp zwischen zwei Bildern geht verloren“ (F nur in schritt() abgefragt, welt_motor.html Z. 317) damit widerlegt. Gefundene Fälle ohne Wirkung: (1) jedes Auto außer dem einen Kleinwagen – F sucht nur in karren (Z. 504), parkende und fahrende Autos sind Kästen; (2) Flug-Sicht: schritt() kehrt vor der F-Abfrage zurück (Z. 317). Ursache für „grundsätzlich, auch direkt daneben“ nicht bewiesen – Rückfrage.",
    "vorschlag": "Wie Auftrag 2026-11-18-1251 (in jedes parkende und jedes stehende oder langsame Verkehrsauto einsteigen), dazu: Hinweis „F – einsteigen“ am Bildschirm, sobald ein Auto in Reichweite ist; F wird beim Tastendruck vorgemerkt statt nur je Bild abgefragt; in der Flug-Sicht führt F zur Figur zurück."
+  },
+  {
+   "id": "2026-11-18-1353",
+   "zeit": "18.11.2026, 13:53",
+   "eingetragen": "18.11.2026, 13:53",
+   "system": "generator",
+   "wortlaut": "gib mir einfach eine auto spawn option im dev menü",
+   "okay": {
+    "wortlaut": "gib mir einfach eine auto spawn option im dev menü",
+    "zeit": "18.11.2026, 13:53"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Knopf „Auto hierher und einsteigen“ im Entwickler-Menü: Wagen auf die erste freie Stelle neben dir (sonst nächste Fahrspur bis 150 m), du sitzt sofort drin",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Knopf „Auto hierher“: an 115 von 115' art/karte3/fahren-welt-test.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ladetest nach der Änderung am Motor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "vorab": {
+    "f1": "Daten: der eine Kleinwagen (karren[0]), Spurnetz in der Datei (D.k3v.netz) für die Ausweichstelle, gang/autoFrei für freie Lage.",
+    "f2": "Annahme: neben dem Spieler ist meist Platz – an 2 von 115 Sprungpunkten nicht (Sonderflächen); deshalb Spur-Suche bis 150 m, geprüft.",
+    "f3": "Wunsch des Projektinhabers als Abkürzung, kein Fehlerfix; die Ursache „nur ein Auto“ bleibt beim Vorschlag zu Auftrag 1251.",
+    "f4": "Gemessen im Welttest test/k3-fahren-welt.cjs (Abschnitt 0, Knopf an allen 115 Sprungpunkten) und Ladetest.",
+    "f5": "Der Projektinhaber klickt im Entwickler-Menü (H) oben „Auto hierher und einsteigen“.",
+    "f6": "Nur ein Knopf; Verkehr, Fahrphysik, Einsteigen mit F nicht angefasst."
+   }
   }
  ]
 }
