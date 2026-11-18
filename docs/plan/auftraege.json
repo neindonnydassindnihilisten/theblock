@@ -20183,15 +20183,14 @@
     },
     {
      "nr": 12,
-     "text": "Dev-Buch",
-     "status": "offen",
-     "fehlt": "auf Wunsch des Projektinhabers später (00:52: „Devbuch usw. später“)",
+     "text": "Dev-Buch einmal am Tag nachgezogen (Logbuch 16.–18.11., Bild der Nacht), zum Schluss der Nacht",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
-       "befehl": "echo später",
+       "befehl": "grep -c '^| 18.11., Nacht |' docs/buch/dev-buch.md; ls dist/THE-BLOCK-Dev-Buch.pdf | wc -l",
        "erwartet": [
-        "später"
+        "1\\n1"
        ]
       }
      ]

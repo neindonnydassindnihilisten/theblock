@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht"
 
-**18 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**19 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | 9 | Verkehr und Fußgänger in der Spieldatei an sieben Sprungpunkten „Test: Verkehr – …“ und „Test: Fußgänger – …“ | ✔ erfüllt | 1 |
 | 10 | Zweiter Prüfer Simulation (02:00): Befunde behoben oder als Frage offen; Fehler F56 in die Fehlerliste | ✔ erfüllt | 1 |
 | 11 | Ladetest der Hauptspieldatei | ✔ erfüllt | LADETEST: ok |
-| 12 | Dev-Buch | ○ offen | auf Wunsch des Projektinhabers später (00:52: „Devbuch usw. später“) |
+| 12 | Dev-Buch einmal am Tag nachgezogen (Logbuch 16.–18.11., Bild der Nacht), zum Schluss der Nacht | ✔ erfüllt | 1 |
 | 13 | Rechenzeit des Verkehrs gemessen (ohne Grafik) | ✔ erfüllt | LEISTUNG: ok |
 | 14 | Bauzettel Fahren als Entwurf (nicht gebaut, zum Okay) | ✔ erfüllt | 2 |
 | 15 | Fußgänger-Rohbau auf dem Gehwegnetz (src/k3/fuss.js) mit Test: 36 Läufe zu 10 min ohne Anfahren, ohne Losgehen bei Rot, ohne Auftauchen oder Verschwinden im Bild; Gegenprobe schlägt an | ✔ erfüllt | FUSS: ok |
@@ -47,4 +47,4 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-0048 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 29 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 30 gesperrte Dateien |
