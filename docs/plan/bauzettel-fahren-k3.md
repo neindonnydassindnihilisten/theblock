@@ -92,6 +92,31 @@
 
 **Gebaut (14:32–15:01):** gemessen `art/karte3/cockpit-test.txt`, `art/karte3/cockpit-welt-test.txt`: Zeichenprotokolle (24 512 / 10 167 / 72 087 Befehle am Steuer, 38 100 am Rand) gleich dem alten Spiel; Ton, Sender, Neigen und Rutschen gleich (Abweichung 0 bzw. 2·10⁻¹⁵); in der Spieldatei Armaturenbrett zu 96 % im unteren Drittel, Auge 0,30 m links und 0,88 m hoch, Kamera oben bis Höhe × 1,4 bei 71 km/h und 5 m voraus, Nicken −0,85 beim Bremsen, Rollen 0,51 und 60 Spurstücke bei Handbremse, Motor 48 → 136 Hz, Rütteln 0,21 beim Aufprall. Unterwegs: F60 (Modul vor dem Prüfer geschrieben).
 
+## 10. Fassung 5 – Entwurf zum Okay: realistisch und spaßig wie GTA (Auftrag 2026-11-18-1536, „Fühlt sich nicht ganz wie damals an, auch das driften nicht“ / „es muss sich nicht direkt wie damals anfühlen. es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt“)
+**Nicht gebaut.** Ziel ab 15:37 nicht mehr „wie das alte Spiel“, sondern etwas realistisch und spaßig nach den GTA-Studien.
+
+**Was heute anders ist als gewollt (nachgewiesen, 18.11., 15:40):**
+1. **Die Physik ist die des alten Spiels – und die ist nicht realistisch.** Rostlaube: Spitze 71 km/h, 0–50 km/h in 2,7 s, **Bremsweg aus 50 km/h 1,9 m** (`art/karte3/fahren-test.txt`). Gefahrenbremsung nach Fahrschul-Faustformel: rund 12 m. Drift entsteht aus einer Formel (`src/k3/fahren.js` `bodenSchritt`: Querschlupf wird mit `exp(−grip·dt)` gedämpft, die Nase wird zur Fahrtrichtung gezogen), nicht aus Reifen und Achsen.
+2. **Verzögerung:** Lenken wird erst 133 ms später sichtbar statt 100 ms im alten Spiel (gemessen bei 60 und 144 Bildern/s, `/tmp`-Messung mit der alten Formel). Ursache: fester Schritt 1/30 s – die Eingabe wirkt erst beim nächsten Schritt (`fahren.js` Z. 115–117), gezeichnet wird zwischen dem vorletzten und letzten Schritt (Z. 123).
+3. **Kamera hinter dem Auto** folgt der Wagennase mit 2,6/s (`welt_motor.html` Z. 517) und steht 7–9,7 m hinter dem Wagen, 2,8 m hoch (Z. 409). Beschlossen waren die GTA-3-Werte (`sichten-animationen.md` 2a: Diagonale + 0,1 + Zoom, also rund 5,9 m bei mittlerem Zoom; Ziel Dachhöhe − 0,1 m) – nie eingebaut. Von oben nutzt der Motor seit 14:32 den Zoom des alten Spiels statt GTA 3 (24 m im Stand bis 56 m bei voller Fahrt, Blick voraus).
+4. Geprüft und **kein** Unterschied: Bildausschnitt von oben (altes Spiel 45 m hoch sichtbar bei 1080 Zeilen, Karte 3 46 m), Untergrund (Gras 0,8 wie alt).
+
+**Vorschlag (Neubau der Fahrphysik, nicht Flicken):**
+- **Wagen mit zwei Achsen und Reifen** (Vorbild GTA 3, `re3-studie.md` Abschnitt 6): Haftung je Achse aus dem Schräglaufwinkel, Gewicht wandert beim Bremsen nach vorn und beim Gasgeben nach hinten, Handbremse sperrt die Hinterräder. Drift entsteht dann von selbst (Heck bricht aus, Gegenlenken fängt ihn), statt aus einer Formel.
+- **Federung** für Nicken und Rollen (GTA 3: vier Federbeine) statt der Neige-Formel von 14:32.
+- **Fahrwerte als Tabelle in echten Einheiten** je Wagen (Masse, Spitze, Anzug, Bremse, Lenkeinschlag 30–35°, Haftung, Antrieb vorn/hinten; Spannweiten aus `re3-studie.md` Abschnitt 28). Die 17 Wagen des alten Spiels bleiben als Namen und Rangfolge (schwach bis stark).
+- **Zielwerte Kleinwagen (Vorschlag, GTA-schnell statt echt-langsam):** Spitze 120 km/h, 0–50 km/h in 3,5–4,5 s, Bremsweg aus 50 km/h 10–13 m, Kurve bis rund 0,9 g Querbeschleunigung, Handbremse bei 50 km/h dreht den Wagen kontrollierbar, Gegenlenken fängt ihn.
+- **Eingabe je Bild, fester Teilschritt 1/120 s:** Verzögerung höchstens so groß wie im alten Spiel.
+- **Kamera nach GTA 3** (`sichten-animationen.md` 2a, beschlossen „übernehmen“): hinter dem Auto Abstand aus der Wagendiagonale, drei Zoomstufen; von oben 24–56 m mit Blick voraus.
+- **Bleibt:** Ego am Steuer, Armaturen, Ton, Radio, Spuren, Rütteln (Auftrag 1432), Stoß an Wänden (neu gerechnet mit den echten Massen).
+
+**Prüfung vorher** (`test/k3-fahren.cjs` neu gefasst): Messfahrten mit den Zielwerten oben (je Wert eine Grenze), Bildrate egal (20/60/144), Verzögerung ≤ 100 ms, Drift-Probe (Handbremse bei 50 km/h: Drehung über 60° in 1,5 s, mit Gegenlenken wieder geradeaus ohne Dreher), Gegenprobe je Prüfung. Ausgangswert: Physik von heute. Welttest wie bisher (kein Durchfahren, Stoß).
+
+**Fragen an den Projektinhaber:**
+1. Schaltung: Gänge von Hand wie im alten Spiel (1/2/3/R) behalten, oder Automatik wie in GTA mit Schalten als Wahl?
+2. Zielwerte oben – passen sie, oder lieber näher an echt (Trabant/Wartburg 1996: deutlich langsamer)?
+3. Kamera hinter dem Auto: der Fahrtrichtung folgen oder der Wagennase (heute)?
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
@@ -101,6 +126,7 @@
 - Bremsweg: Faustformel der Fahrschule, **aus dem Gedächtnis**.
 - Fassung 4: `alt/src/72-fp.js` (FPH, FP.frame, cockpit), `alt/src/80-ui.js` (Dash), `alt/src/30-audio.js` (Snd, STATIONS), `alt/src/60-game.js` (audio, shift, enterCar), `alt/src/70-render.js` (camera, streak), `alt/src/40-world.js` (stepCar Z. 108–131, collideTiles Z. 171), `alt/src/template.html` (#hDrive); `alt/art/fp/out/meta.json` (Stand 16.11., gelesen 18.11., 14:35–14:45).
 - Wünsche zu Armaturen und Innenraum: `erfahrungen.md` Abschnitt 3 (Stand 13.11.).
+- Fassung 5: `re3-studie.md` Abschnitte 6 und 28 (Stand 11.11., Fahrphysik über Kommentare gelesen, nicht im Wortlaut); `sichten-animationen.md` Abschnitt 2a (Kamerawerte GTA 3, gelesen im nachgebauten Quelltext 12.11.); `gta2-studie.md` (Kamera steigt beim Fahren). Bremsweg-Faustformel aus dem Gedächtnis.
 
 ## Annahmen
 - Das heutige Modell hängt an der Bildrate – geprüft am Code (Zeile 314 ruft `fahren(dt)` mit der Bildzeit; die Schrittzahl `n` teilt nur die Bewegung, Tempo und Lenkung rechnen mit dem ganzen `dt`). Die Größe der Abweichung ist nicht gemessen.
@@ -108,3 +134,4 @@
 - Die Verkehrsautos halten vor dem Spielerauto – geprüft im Code (`verkehrSchritt`, `K3V.hindernisse` mit Radius 2,4 m im Auto); im Fahren selbst nicht gemessen.
 - Werte des alten Spiels (`acc`, `top`, `turn`) lassen sich nicht direkt übernehmen (andere Einheiten) – geprüft: `top` 7–16,5, `len` 0,88–1,46, also Maßstab des alten Spiels.
 - Fassung 4: Die Spieldatei hat ein Ego-Bild über der Welt (`#ego`, 2D) – geprüft im Code (`egoBild`), dort zeichnet jetzt auch das Steuer. Karte 3 hat keine Nacht – geprüft (kein Tageslicht im Motor), darum `nacht = 0`. Die Hupe des alten Spiels lag auf H; H ist im Motor das Entwickler-Menü – geprüft (`devSchalten`), darum G (frei, geprüft mit grep).
+- Fassung 5: Die Zielwerte sind eigene Wahl („GTA-schnell“), nicht aus GTA-Daten gemessen – die Studie nennt nur Spannweiten (Spitze 110–240 km/h, Lenkeinschlag 30–35°). Ob ein Modell mit zwei Achsen hier flüssig genug rechnet, ist **nicht geprüft** (Messung im Bau, Ziel unter 0,1 ms je Schritt).

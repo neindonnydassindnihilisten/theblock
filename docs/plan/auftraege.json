@@ -20855,6 +20855,36 @@
     "f5": "Der Projektinhaber fährt an „Test: Fahren – …“ oder mit „Auto hierher“, schaltet Sicht 3 (Ego am Steuer), 1 und 2 (Armaturen rechts), hört Motor und Radio (B), Hupe (G).",
     "f6": "Nur das Fahren: Verkehr, Fußgänger, Häuser, Karte 2 und alt/ nicht angefasst; Nitro weggelassen; keine neuen Bilder erzeugt."
    }
+  },
+  {
+   "id": "2026-11-18-1536",
+   "zeit": "18.11.2026, 15:36",
+   "eingetragen": "18.11.2026, 15:37",
+   "system": "generator",
+   "wortlaut": "Fühlt sich nicht ganz wie damals an, auch das driften nicht und so",
+   "deutung": "Gemeldeter Mangel zu Auftrag 1432: beantworten, nicht beheben (Regel 15.11., 20:14) – Unterschiede zum alten Spiel bis zur Codezeile nachweisen, Vorschlag, Okay? Nachtrag 15:37: Ziel ist nicht mehr „wie damals“, sondern realistisch und spaßig wie GTA, auf Grundlage der Studien – Vorschlag als Bauzettel zum Okay, nichts bauen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursachen nachweisen, warum Fahren und Driften sich anders anfühlen (bis zur Codezeile), mit Vorschlag nach den GTA-Studien zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fassung 5 – Entwurf zum Okay' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "nachtrag": {
+    "zeit": "18.11.2026, 15:37",
+    "eingetragen": "18.11.2026, 15:38",
+    "wortlaut": "aber das ist nicht schlimm, es muss sich nicht direkt wie damals anfühlen. es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt"
+   }
   }
  ]
 }

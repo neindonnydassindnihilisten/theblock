@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 73, 18.11.2026, 15:01)
+# THE BLOCK – Übergabe (Fassung 74, 18.11.2026, 15:39)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F60), `docs/plan/entscheidungen.md`.
 
@@ -33,7 +33,8 @@
 - **Bilder am Steuer** sind die des alten Spiels, unverändert nach `art/fahren/cockpit/` kopiert (vor dem finalen Stil gezeichnet). Die neue Seite liest nichts aus `alt/`; nur die zwei Vergleichstests lesen dort (Ausnahme in der Daueranforderung).
 - **Eigene Wahl, kippbar:** Hupe auf G (H ist das Entwickler-Menü); Neigen in 3D 0,05/0,08 rad; Rütteln nur in Sicht 1 und 2. **Nicht übernommen:** Nitro, Schaden, Rauch, Funken, Reifenstaub, Zeitlupe, „KRACH!“-Wörter, Nacht im Innenraum, Bonus-Sender.
 - Neuer Fehler **F60** (Modul vor dem Prüfer geschrieben).
-- **Nächster Schritt:** Der Projektinhaber fährt und sagt, ob es sich jetzt wie damals anfühlt. Offen bleiben die vier Fragen in `alt-verwertung.md` und der Vorschlag „in alle Autos einsteigen“.
+- **15:36 (Auftrag 2026-11-18-1536, „Fühlt sich nicht ganz wie damals an, auch das driften nicht“; 15:37 „es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt“):** nur beantwortet, nichts gebaut. Nachgewiesen: die Physik des alten Spiels ist unrealistisch (Bremsweg aus 50 km/h 1,9 m), Lenken wirkt 33 ms später als im alten Spiel (fester Schritt 1/30 s), die GTA-3-Kamerawerte (`sichten-animationen.md` 2a) sind nie eingebaut. **Entwurf Fassung 5 zum Okay:** `bauzettel-fahren-k3.md` Abschnitt 10 (zwei Achsen mit Reifen und Gewichtsverlagerung, Federung, Fahrwerte in echten Einheiten, Kamera nach GTA 3; drei Fragen).
+- **Nächster Schritt:** Der Projektinhaber fährt und sagt, ob es sich jetzt wie damals anfühlt. **Neu: zuerst Okay und drei Antworten zu Abschnitt 10.** Offen bleiben die vier Fragen in `alt-verwertung.md` und der Vorschlag „in alle Autos einsteigen“.
 
 ## Fahrphysik des alten Spiels (18.11., 14:04–14:15, Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“)
 - **Ausnahme von der Regel 13.11. nur für das Fahren** (`entscheidungen.md`, 14:04): die Fahrphysik aus `alt/src/40-world.js` und die Eingabe aus `alt/src/60-game.js` sind auf Karte 3 übertragen (`src/k3/fahren.js`, Fassung 3), **ohne Nitro**. Intern in Kacheln mit den alten Zahlen, außen Meter: 1 Kachel = 2,5 m. Der Wagen ist die **Rostlaube**; alle 17 Wagen des alten Spiels stehen in der Tabelle.
