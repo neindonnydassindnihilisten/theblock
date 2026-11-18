@@ -1780,6 +1780,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Erster Innenraum:** Kesselhaus. **Sichten innen:** alle drei wie draußen **und isometrisch („wichtig“)** (Wunsch 17.11., 19:54, Vorbild Project Zomboid, `ideen.md`).
 - **Danach:** die acht Sonderflächen; Vorbilder sucht Claude, der Projektinhaber wählt.
 
+## 18.11.2026, 20:18 – Fahren Fassung 6: Drift halten (Auftrag 2026-11-18-2018)
+- Wortlaut (Auswahlfenster): „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“; davor 20:10 „… bricht schnell aus und fängt sich dann nicht mehr richtig … man den drift aber gut halten kann“ mit PDF.
+- Drift nur mit der Handbremse; Gas hält ihn, Gegenlenken nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt. Lenkung 35° → 12° (PDF). Werte für alle 17 Wagen. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13.
+- 20:18: Fragen ab jetzt als Auswahlfenster zum Anklicken („stell mir die fragen wie sonst auch als auswahlfenster“).
+
 ## 18.11.2026, 20:36 – Vorplatz und Läden (Fragerunde als Auswahl, Auftrag 2026-11-18-2036; Uhrzeit = Eintrag, die Antworten kamen kurz davor)
 - Leere Grundstücke am Vorplatz: **Häuser mit Front zum Platz** (die Häuser-Regel und die Prüfung H10 zählen die Kante zum Bahnhofsvorplatz als Front).
 - Straßen durch den Vorplatz: **bleiben für Busse und Taxis**.

@@ -28,4 +28,4 @@ Auftrag im Wortlaut: „Antworten (Auswahl): Häuser mit Front zum Platz (Vorsch
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2036 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2036 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Häuser mit Front zum Platz (Vorschlag)“ (18.11.2026, 20:36) für 5 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Häuser mit Front zum Platz (Vorschlag)“ (18.11.2026, 20:36) für 10 gesperrte Dateien |

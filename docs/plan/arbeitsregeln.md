@@ -341,3 +341,4 @@ Grund: Seit Tagen wurden Leselisten nicht gelesen, Regeln erfunden und Prüferbe
 - Wortlaut: „Stell mir ab jetzt bitte immer detaillierte Fragerunden“.
 - **Als Auswahl zum Anklicken (Multiple Choice, 19:52: „dass ich das als "multiple choice" auswählen kann, das haben wir früher auch immer so gemacht“):** Fragen über das Auswahl-Werkzeug (AskUserQuestion), höchstens vier je Runde, je zwei bis vier Möglichkeiten mit kurzer Folge, Vorschlag zuerst und mit „(Vorschlag)“ markiert; Hintergrund steht in der Frage selbst. Mehr Fragen → mehrere Runden nacheinander.
 - Vor jedem Bau und bei jeder Gestaltungs-, Spiel- oder Systemfrage: lieber eine Fragerunde mehr als eine Annahme. Offene Fragen früherer Runden kommen wieder, bis sie beantwortet sind.
+- Ergänzung 18.11., 20:18: Fragerunden als Auswahlfenster zum Anklicken stellen (Wortlaut: „stell mir die fragen wie sonst auch als auswahlfenster, sodass ich nur draufklicken muss“), nicht als Text.
