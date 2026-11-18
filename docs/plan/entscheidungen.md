@@ -1797,3 +1797,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 18.11.2026, 21:24 – Bahnhof erst ansehen; zwei Chats getrennt (Auftrag 2026-11-18-2124)
 - Bahnhof Runde 2: **„Erst ansehen“** – bleibt Probe (`dist/der-block-karte3-probe-bahnhof.html`), nicht in der Stadt.
 - Zwei Chats gleichzeitig: **„Fahren nur dort, Welt nur hier“** – dieser Chat ändert keine Fahr-Dateien (`src/k3/fahren.js`, `src/k3/cockpit.js`, `test/k3-fahren*.cjs`, `test/k3-drift.cjs`, `test/k3-cockpit*.cjs`, `test/k3-wagenwahl.cjs`, `tools/karte3/fahren_tausch.py`, `bauzettel-fahren-k3.md`); gemeinsame Dateien (Spieldatei, Aufträge, Entscheidungen, Übergabe) werden vor jedem Hochladen zusammengeführt, die Spieldatei danach neu gebaut.
+
+## 18.11.2026, 21:31 – Dächer: Neubau für jeden Grundriss (Auftrag 2026-11-18-2128, Meldung 21:28 mit Bild)
+- Meldung: „viele häuser haben noch ein komisches flachdach?“ – Ursache gemessen (Auftrag, Feld `deutung`): Satteldach nur auf Vierecken (`welt_motor.html` Z. 232), 915 von 3 340 Häusern mit flachem Teil.
+- Auswahl: **Walm-/Satteldach für jeden Grundriss** (Neubau, Dachflächen aus dem Grundriss gerechnet); **Seitenflügel mit Pultdach**; **Dachterrassen bleiben, mit Geländer**; **Hallen flach mit Oberlichtern**.
+- Bauzettel `docs/plan/bauzettel-daecher.md` zum Okay.

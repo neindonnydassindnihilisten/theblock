@@ -21819,6 +21819,31 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2128",
+   "zeit": "18.11.2026, 21:28",
+   "eingetragen": "18.11.2026, 21:29",
+   "system": "generator",
+   "wortlaut": "Sieht gut aus, aber viele häuser haben noch ein komisches flachdach? (Bild art/karte3/meldung-flachdach-1118.png)",
+   "deutung": "Gemeldeter Fehler: beantworten, nicht beheben (CLAUDE.md 3). Ursache gemessen: Motor baut Satteldach nur auf Vierecken (welt_motor.html Z. 232); Eckhäuser: Rest-Zwickel flach (haeuser.py Z. 268–272, 912 Stücke an 432 Häusern); vorder mit vielen Ecken ohne Viereck-Dach flach (187, davon 39 Hallen); Seitenflügel flach (278); Dachterrassen (126, gewollt). Zusammen 915 von 3 340 Häusern. Eckdächer wurden schon in Probe 4–7 geflickt → Drei-Flicken-Grenze: Neubau-Vorschlag, Fragerunde.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache bis zur Codezeile, Zahlen, Vorschlag, Fragerunde",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'P.length===4' tools/welt_motor.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
