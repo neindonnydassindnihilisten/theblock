@@ -20534,6 +20534,32 @@
     "f5": "Bild beim Fahren mit Handbremse auf der Hauptstraße (Arbeitsordner); das Gefühl sieht der Projektinhaber an vier Sprungpunkten „Test: Fahren“.",
     "f6": "Kleinster Schritt: nur der Kleinwagen in Automatik; Verkehr, Fußgänger, Häuser und Karte 2 nicht angefasst."
    }
+  },
+  {
+   "id": "2026-11-18-1251",
+   "zeit": "18.11.2026, 12:51",
+   "eingetragen": "18.11.2026, 12:51",
+   "wortlaut": "kann in kein auto einsteigen",
+   "art": "Fehlermeldung – beantworten, nicht beheben (CLAUDE.md Regel 3): Stelle, Ursache bis zur Codezeile, Vorschlag, Frage Okay",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache nachgewiesen (welt_motor.html Z. 504, nur karren; welt3.py Z. 440 ein Wagen), Vorschlag zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'let best=null,bd=3.4;for(const k of karren)' tools/welt_motor.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ursache": "Nachgewiesen im Browser (echte Tastendrücke): Einsteigen mit F geht, aber nur in den einen Kleinwagen. tools/welt_motor.html Z. 504 (einAus): Kandidaten sind nur `karren`; karren kommt aus D.autos (Z. 481), und welt3.py Z. 440 legt genau einen Wagen an. Die parkenden Autos (K3V.belegt 'fest', Z. 469) und die fahrenden Verkehrsautos (K3V.autos) sind nur gezeichnete Kästen und keine Kandidaten. Der eine Kleinwagen steht 12,6 m vom Start entfernt und sieht aus wie die parkenden Autos; am Sprungpunkt „Test: Fahren“ steht er 4 m vor dir, F wirkt erst ab 3,4 m.",
+   "vorschlag": "F nimmt das nächste Auto bis 3,4 m: den Kleinwagen, jedes parkende Auto und Verkehrsautos, die stehen oder langsamer als 15 km/h fahren. Das Auto verlässt Verkehr bzw. Parkplatz und wird dein Wagen mit seinen Maßen; beim Aussteigen bleibt es stehen. Höchstens 8 solche Wagen, der älteste ungesehene verschwindet. Der Fahrer eines Verkehrsautos verschwindet vorerst (es gibt noch keine Figuren)."
   }
  ]
 }
