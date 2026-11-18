@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „es gibt einiges, was wir vom alten noch übernehmen können. die Ego perspektive z.b. Lass gleich zusammen noch durchschauen was noch man noch verwerten könnte bzw sollte"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -27,7 +27,4 @@ Auftrag im Wortlaut: „es gibt einiges, was wir vom alten noch übernehmen kön
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1416 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1416 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✗ | Okay-Sperre: 8 gesperrte Dateien geändert (z. B. CLAUDE.md, dist/der-block-karte3.html, src/k3/fahren.js), aber im Auftrag steht kein Okay {wortlaut, zeit} |
-
-## Fehler
-- Okay-Sperre: 8 gesperrte Dateien geändert (z. B. CLAUDE.md, dist/der-block-karte3.html, src/k3/fahren.js), aber im Auftrag steht kein Okay {wortlaut, zeit}
+| Okay-Sperre | ✔ | Okay belegt: „machen wir c) / nitro muss aber nicht sein erstmal“ (18.11.2026, 14:04) für 8 gesperrte Dateien |

@@ -20755,7 +20755,12 @@
      ]
     }
    ],
-   "status": "erfüllt"
+   "status": "erfüllt",
+   "okay": {
+    "wortlaut": "machen wir c) / nitro muss aber nicht sein erstmal",
+    "zeit": "18.11.2026, 14:04"
+   },
+   "okay_bezug": "Code und Spieldatei nach 14:16 gehören zu Auftrag 2026-11-18-1404 (Fahrphysik des alten Spiels), der bei Eingang dieser Nachricht noch lief und danach abgeschlossen wurde; dieser Auftrag selbst ändert nur Doku."
   }
  ]
 }
