@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 87, 18.11.2026, 23:02)
+# THE BLOCK – Übergabe (Fassung 88, 18.11.2026, 23:18)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
 
@@ -25,6 +25,12 @@
    - Vor dem Bau läuft der zweite Prüfer („Was davon gibt es in echt nicht?“, `pruefer-vorlage.md`). Jeder Befund ist ein Fehler.
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
+
+## Jetzt (Welt-Chat): Dächer-Probe – zweiter Prüfer „nicht baureif“ (18.11., 22:59–23:09, Auftrag 2026-11-18-2300)
+- Okay „Okay, los (Vorschlag)“ zum Bauzettel `docs/plan/bauzettel-daecher.md` (Dach aus dem Grundriss, Pultdach für Flügel, Terrassen mit Geländer, Hallen flach mit Oberlichtern).
+- Gebaut als **Probe an 6 Stellen**, Stadt und Hauptspieldatei unverändert: `tools/karte3/daecher.py` (Wellenfront in 5-cm-Schritten, danach genaue Schnitte), Prüfung `tools/karte3/pruef_daecher.py` D1–D5 (Ausgangswert `art/karte3/daecher-ausgangswert.txt`: 1 302 Befunde), Motor-Zweig `r3` in `tools/welt_motor.html` (beliebige Dachflächen und Giebel; `welt3.py`, `haeuser_probe.py` reichen `r3` und `fh` durch). Probe: `art/karte3/probe-daecher/` (Bilder `d_*.png`), Spieldatei `dist/der-block-karte3-probe-daecher.html`. D1–D5 ohne Befund, Gegenprobe schlägt an, Ladetest ok.
+- **Zweiter Prüfer: nicht baureif** (`art/karte3/probe-daecher/pruefer2.txt`): Spitzen im Giebel bis 1,8 m über dem First, Haarspalten 3–14 cm zwischen Dachflächen, kein Giebel zum Nachbarn mit Terrasse, rundes Eckhaus mit Zeltdach, viele Splitterflächen, Körper tiefer als 16 m unter einem Dach; D1–D5 sehen das nicht (Naht- und Giebelprüfung fehlen). Dazu für die Stadt gemessen: 28 min Rechenzeit, rund 16 MB mehr in der Spieldatei.
+- **Nächster Schritt:** Wahl des Projektinhabers zum Weg (Fragerunde 23:2x); dann zuerst die Prüfung ergänzen (Nähte, Giebelprofil, Terrasse als Nachbar), neue Probe mit einem Haus über 16,7 m Tiefe, zweiter Prüfer, Okay, Stadt. Probe-Spieldatei enthält noch Fahren Fassung 6/7 (vor dem Zusammenführen gebaut).
 
 ## Jetzt: Fahren Fassung 8 als Probe – Drift neu gebaut (18.11., 22:23–22:34, Auftrag 2026-11-18-2223-fahren)
 - Drift als eigener, direkt gesteuerter Zustand (`driftSchritt` in `src/k3/fahren.js`): einlenken = Kreis rund 4,5 m, los = Winkel bleibt, gegenlenken = Nase schnell zurück; Grip-Fahren dreht direkter ein (rund 9–10 m bei 50 km/h). Alle Prüfungen grün für Rostlaube und Turbo GT, beide schaffen die engen Ecken in der Welt.
