@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Antworten (Auswahl): Erst ansehen; Fahren nur dort, Welt nur hier"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -27,7 +27,4 @@ Auftrag im Wortlaut: „Antworten (Auswahl): Erst ansehen; Fahren nur dort, Welt
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2124 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2124 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✗ | Okay-Sperre: 5 gesperrte Dateien geändert (z. B. dist/der-block-karte3-probe-bahnhof.html, dist/der-block-karte3.html, tools/karte3/haeuser.py), aber im Auftrag steht kein Okay {wortlaut, zeit} |
-
-## Fehler
-- Okay-Sperre: 5 gesperrte Dateien geändert (z. B. dist/der-block-karte3-probe-bahnhof.html, dist/der-block-karte3.html, tools/karte3/haeuser.py), aber im Auftrag steht kein Okay {wortlaut, zeit}
+| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
