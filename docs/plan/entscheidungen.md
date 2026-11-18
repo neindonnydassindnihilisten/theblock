@@ -1767,3 +1767,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „Sieht gut aus. Weiter geht's. 1. Passt“ – Kesselhaus Runde 4 abgenommen, die rechte Seite (Fassade und Torbogen 1925 von vorn verdeckt) darf so bleiben; Kesselhaus geht in die Stadt.
 - „2. Wie du meinst“ – Bahnhof etwa 100 m Front (halb so groß wie Dresden-Neustadt). „3. Passt“ – Damm am Bahnhof auf etwa 30 m mit zwei Bahnsteigen.
 - „4. Was passt eher in das setting?“ – Vorschlag Backstein-Sichtmauerwerk wie die Bahnhöfe der Ostseestädte (Stralsund Hbf 1905); mit einem Wort änderbar.
+
+## 18.11.2026, 19:51 – Immer detaillierte Fragerunden (Auftrag 2026-11-18-1951)
+- „Stell mir ab jetzt bitte immer detaillierte Fragerunden“ – Regel in `arbeitsregeln.md` (Nachtrag 18.11., 19:51).

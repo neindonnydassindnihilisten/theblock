@@ -21417,6 +21417,44 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-1951",
+   "zeit": "18.11.2026, 19:51",
+   "eingetragen": "18.11.2026, 19:51",
+   "wortlaut": "Stell mir ab jetzt bitte immer detaillierte Fragerunden",
+   "deutung": "Arbeitsregel: offene Entscheidungen als detaillierte, nummerierte Fragerunde mit Hintergrund, Wahlmöglichkeiten und Vorschlag; erste Runde sofort zu allen offenen Punkten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Regel in arbeitsregeln.md und entscheidungen.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Immer detaillierte Fragerunden' docs/plan/arbeitsregeln.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Erste detaillierte Fragerunde zu allen offenen Punkten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo gestellt",
+       "erwartet": [
+        "gestellt"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

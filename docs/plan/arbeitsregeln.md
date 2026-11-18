@@ -335,3 +335,8 @@ Grund: Seit Tagen wurden Leselisten nicht gelesen, Regeln erfunden und Prüferbe
 - Netz in der Arbeitsumgebung: nur Paketmanager (Einstellung des Projektinhabers). Nützliche Python-Pakete werden installiert, ohne eigene Rückfrage; jedes steht in `requirements.txt`.
 - `tools/start.py` installiert fehlende Pakete aus `requirements.txt` vor jedem Bauschritt (pip, `--break-system-packages`).
 - Fremde Pakete nie auf den Rechner des Projektinhabers. Ein Paket ersetzt keine Prüfung: Ergebnisse mit Paket werden gemessen wie ohne.
+
+## Nachtrag 18.11.2026, 19:51 – Immer detaillierte Fragerunden
+- Wortlaut: „Stell mir ab jetzt bitte immer detaillierte Fragerunden“.
+- Jede offene Entscheidung kommt als nummerierte Frage mit kurzem Hintergrund (was steht schon fest, Quelle), zwei bis vier Wahlmöglichkeiten mit Folgen und einem Vorschlag. Fragen nach Themen gruppiert; der Projektinhaber antwortet mit „1. … 2. …“.
+- Vor jedem Bau und bei jeder Gestaltungs-, Spiel- oder Systemfrage: lieber eine Fragerunde mehr als eine Annahme. Offene Fragen früherer Runden kommen wieder, bis sie beantwortet sind.
