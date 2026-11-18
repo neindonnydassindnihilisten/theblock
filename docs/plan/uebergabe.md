@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 75, 18.11.2026, 16:14)
+# THE BLOCK – Übergabe (Fassung 76, 18.11.2026, 16:55)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F60), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,11 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahren Fassung 5 – angelehnt an GTA (18.11., 15:44–16:14, Auftrag 2026-11-18-1544, „1. Okay 2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option. 3. Es muss nicht sehr realistisch sein, angelehnt ist gut. 4. Studienorientiert“)
+## Jetzt: Welt ausbauen – Bauzettel Sonderbauten zum Okay (18.11., 16:54, Auftrag 2026-11-18-1654, „Fahren ist noch zu realistisch … das können wir aber später machen. lass mal weiter generieren und welt ausbauen“)
+- **Fahren:** zu realistisch, harte Kurven sollen driftbar sein – **später** (`bauzettel-fahren-k3.md` Abschnitt 12). Fassung 5 bleibt solange im Spiel.
+- **Welt:** Entwurf **`bauzettel-sonderbauten-k3.md`** (Runde 1: Rathaus, Kirche, Museum, Hospital, Flohmarkt, Kaserne, Krankenhaus, Fabrik, dazu Bahnhof – Vorbilder recherchieren, neue Regel SB17, Prüfung S1–S5, Probe aller neun, zweiter Prüfer, Okay). Danach Runde 2 Straßenraum, Runde 3 Grün und Straßenmöbel. Nichts gebaut. **Nächster Schritt: Okay und zwei Fragen dort.**
+
+## Fahren Fassung 5 – angelehnt an GTA (18.11., 15:44–16:14, Auftrag 2026-11-18-1544, „1. Okay 2. Gänge von hand wie bis her bis 4 Gänge, mit eigenem Rückewärtsgang wie jetzt. Automatik einschaltbar als Option. 3. Es muss nicht sehr realistisch sein, angelehnt ist gut. 4. Studienorientiert“)
 - **Ziel seit 15:37** (Auftrag 1536): nicht mehr „wie damals“, sondern „bisschen realistisch … und spaß machen wie in gta“. Die Physik des alten Spiels ist ersetzt (`src/k3/fahren.js` Fassung 5; Fassung 3/4 in git). Alles in `bauzettel-fahren-k3.md` **Abschnitt 11**.
 - **Modell nach `re3-studie.md`:** zwei Achsen mit Reifen, Gewichtsverlagerung, Antrieb hinten, Federung (Nicken, Rollen, schwingt nach), Werte in echten Einheiten (Rostlaube 850 kg, Spitze 120 km/h). Handbremse lässt das Heck kommen, Gegenlenken fängt es. Die anderen 16 Wagen fehlen noch.
 - **Bedienung:** Gänge **1 2 3 4** von Hand, **R** rückwärts, **T** Automatik an/aus; Kulisse rechts mit vier Gängen (antippen). Im Auto ist 4 der 4. Gang, Flug nur zu Fuß.

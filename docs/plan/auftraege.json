@@ -20980,6 +20980,31 @@
     "f5": "Der Projektinhaber fährt an „Test: Fahren – …“ oder mit „Auto hierher“: Gänge 1–4, R, T Automatik, Handbremse und Gegenlenken, Sicht 1 von oben und 2 hinter dem Auto.",
     "f6": "Nur Fahren und Kamera im Auto; Verkehr, Fußgänger, Häuser, Karte 2 und alt/ nicht angefasst; nur die Rostlaube, die anderen Wagen später."
    }
+  },
+  {
+   "id": "2026-11-18-1654",
+   "zeit": "18.11.2026, 16:54",
+   "eingetragen": "18.11.2026, 16:54",
+   "system": "generator",
+   "wortlaut": "Fahren ist noch zu realistisch, man sollte schon noch spaß haben und harte kurven driften können. so geht das nicht, das können wir aber später machen. lass mal weiter generieren und welt ausbauen",
+   "deutung": "Zwei Teile: (1) Rückmeldung Fahren Fassung 5 – zu realistisch, harte Kurven sollen driftbar sein; später (festhalten, nicht bauen). (2) Weiter mit der Welt: nächsten Schritt aus Fahrplan und Übergabe als Bauzettel zum Okay vorlegen (Regel: nichts bauen ohne Okay).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Rückmeldung Fahren festgehalten (Bauzettel Fahren Abschnitt 12) und nächster Weltschritt als Bauzettel zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Entwurf zum Okay' docs/plan/bauzettel-sonderbauten-k3.md; grep -c '^## 12. Rückmeldung' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1\n1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

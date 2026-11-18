@@ -46,7 +46,8 @@ Bauzettel für Karte 3, die auf Antworten warten.
 | `bauzettel-laeden-karte3.md` | zum Okay |
 | `bauzettel-simulation-k3.md` | Fundament, Spurnetz, Bevölkerung, Verkehr für Karte 3 – gebaut in der Nacht 18.11. ohne Okay im Einzelnen, Wahlen zum Abnehmen |
 | `alt-verwertung.md` | Was aus dem alten Spiel noch verwertbar ist – Vorschlag zum gemeinsamen Durchgang (18.11.) |
-| `bauzettel-fahren-k3.md` | Fahren auf Karte 3 – Fassung 2, **gebaut 18.11.** (Auftrag 2026-11-18-1155); vier Fragen nach Vorschlag entschieden |
+| `bauzettel-fahren-k3.md` | Fahren auf Karte 3 – Fassung 5 **gebaut 18.11.** (zwei Achsen, Gänge 1–4, Automatik, Kamera nach GTA 3; Auftrag 2026-11-18-1544); Abschnitt 12: Rückmeldung „zu realistisch“, später |
+| `bauzettel-sonderbauten-k3.md` | Welt ausbauen, Runde 1: Sonderbauten (Lieferung C) – **Entwurf zum Okay** (Auftrag 2026-11-18-1654) |
 
 ## Teils gültig
 Ein Teil gilt weiter, der Kopf der Datei sagt welcher.

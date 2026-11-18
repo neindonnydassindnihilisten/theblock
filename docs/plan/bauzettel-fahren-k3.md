@@ -136,6 +136,9 @@
 
 **Gemessen** (`art/karte3/fahren-test.txt`, Ausgangswert `fahren-ausgangswert-f5.txt`): Spitze je Gang 43/70/96/116 km/h (vorher 31/51/71/–); 0–50 km/h in 4,1 s von Hand und mit Automatik (vorher 1,8 s); Bremsweg aus 50 km/h 11,3 m (vorher 1,9 m); Kurve bei 60 km/h bis 0,99 g, Schwimmwinkel 2°; Drift 96° in 1,5 s, nach 3,1 s mit Gegenlenken wieder geradeaus, insgesamt 113°; Lenken sichtbar im nächsten Bild (vorher 2 Bilder); Federung nickt −1,2 und schwingt auf +0,18 nach; Rechenzeit 6,5 µs je Teilschritt. Gegenprobe (Bremse halbiert, Haftung hinten × 3) schlägt an. Welt (`fahren-welt-test.txt`, `cockpit-welt-test.txt`): kein Durchfahren, Stoß frontal 13–16 %, schräg 88–96 %, Autopilot 10,2 km ohne Hänger, Kamera 5,90 m an der Schnur und 1° neben der Fahrtrichtung, Automatik schaltet selbst.
 
+## 12. Rückmeldung zu Fassung 5 (18.11., 16:54, Auftrag 2026-11-18-1654)
+„Fahren ist noch zu realistisch, man sollte schon noch spaß haben und harte kurven driften können. so geht das nicht, das können wir aber später machen.“ **Offen für später:** Fahrgefühl arcadiger – harte Kurven driftbar (z. B. mehr Lenkeinschlag bei Tempo, Heck lässt mit Gas und Lenken kommen, Drift hält länger, weniger Tempoverlust im Drift). Vor dem Bau: neue Zielwerte für den Drift mit dem Projektinhaber, dann Prüfung zuerst.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
