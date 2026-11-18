@@ -21795,6 +21795,30 @@
    ],
    "status": "erfüllt",
    "ergebnis": "Wagenwahl (17), Start Turbo GT, Drift GT geprüft; Wagenwahl-, Welt-, Cockpit- und Ladetest grün (aus Arbeitsordner)"
+  },
+  {
+   "id": "2026-11-18-2124",
+   "zeit": "18.11.2026, 21:24",
+   "eingetragen": "18.11.2026, 21:24",
+   "wortlaut": "Antworten (Auswahl): Erst ansehen; Fahren nur dort, Welt nur hier",
+   "deutung": "Bahnhof bleibt Probe bis zur Ansicht; Aufteilung der zwei Chats festgehalten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fahren nur dort, Welt nur hier' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

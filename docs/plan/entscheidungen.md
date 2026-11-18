@@ -1793,3 +1793,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 18.11.2026, 20:50 – Turbo GT als Referenz (Auftrag 2026-11-18-2050)
 - „ok, das auto ist viel zu langsam, ich will den turbo gt als referenz.“ Auswahl: Wagen wählbar im Entwickler-Menü (Start mit dem Turbo GT), Werte Turbo GT passen, Drift beim Turbo GT eigens geprüft, Rostlaube bleibt langsam. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.
+
+## 18.11.2026, 21:24 – Bahnhof erst ansehen; zwei Chats getrennt (Auftrag 2026-11-18-2124)
+- Bahnhof Runde 2: **„Erst ansehen“** – bleibt Probe (`dist/der-block-karte3-probe-bahnhof.html`), nicht in der Stadt.
+- Zwei Chats gleichzeitig: **„Fahren nur dort, Welt nur hier“** – dieser Chat ändert keine Fahr-Dateien (`src/k3/fahren.js`, `src/k3/cockpit.js`, `test/k3-fahren*.cjs`, `test/k3-drift.cjs`, `test/k3-cockpit*.cjs`, `test/k3-wagenwahl.cjs`, `tools/karte3/fahren_tausch.py`, `bauzettel-fahren-k3.md`); gemeinsame Dateien (Spieldatei, Aufträge, Entscheidungen, Übergabe) werden vor jedem Hochladen zusammengeführt, die Spieldatei danach neu gebaut.

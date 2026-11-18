@@ -43,6 +43,7 @@
 - **Vorplatz in der Hauptspieldatei** (ganze Kette neu, Läden neu verteilt, Sturzkarte 0, Ladetest ok). Offen: 4 leere Grundstücke am Vorplatz (H10), 3 Läden ohne Namen (L22).
 - **Bahnhof Runde 2** (`dist/der-block-karte3-probe-bahnhof.html`): Prüfung Fassung 2 vorher, ohne Befund; zweiter Prüfer Runde 2 nicht baureif, zwei Befunde behoben, Rest als Fragen (Bauzettel, Abschnitt „Vorplatz in der Stadt; Bahnhof Runde 2“).
 - **20:36 (Auftrag 2026-11-18-2036, Fragerunde):** Häuser mit Front zum Vorplatz gebaut (H3/H10/H18 0), Straßen durch den Vorplatz bleiben, kurze Weichenstraßen bleiben, Ladennamen Kaputtheke, Salon Dauerwelle Doris, Nordfracht (L22 0). Stadt neu, Sturzkarte 0, Ladetest ok. Neuer Fehler **F63** (Uhrzeit nach Fragerunde geschätzt, berichtigt).
+- **Zwei Chats (Entscheidung nach 21:00):** „Fahren nur dort, Welt nur hier“ – der Welt-Chat ändert keine Fahr-Dateien; gemeinsame Dateien vor jedem Hochladen zusammenführen, Spieldatei neu bauen. Bahnhof: „Erst ansehen“.
 - **Nächster Schritt:** Okay zum Bahnhof (Probe Runde 2, `dist/der-block-karte3-probe-bahnhof.html`) → Bahnhof in die Stadt (`stadt.py` mit `--bahnhof` an `sonderbauten.py`) → acht Sonderflächen (Vorbilder sucht Claude, Auswahl per Fragerunde).
 - Fahren Fassung 6 lief parallel in einem anderen Chat (Abschnitt oben); beim Hochladen zusammengeführt, Spieldateien danach mit dem neuen Fahrmodul neu gebaut.
 
