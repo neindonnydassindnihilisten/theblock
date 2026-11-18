@@ -12,6 +12,7 @@ Einheiten: Meter und Sekunden. Rechtsverkehr. Koordinaten wie die Karte: x nach 
 """
 import json, math, os, sys, collections
 import shapely
+import shapely.ops
 from shapely.geometry import LineString, Point, Polygon, MultiPolygon
 from shapely.strtree import STRtree
 
@@ -34,12 +35,14 @@ def spuren_von(s):
     if kl in ('schnell', 'haupt'): n = 2
     else: n = 1
     if ein: return dict(n=n if kl in ('schnell', 'haupt') else 1, lw=min(3.5, w / max(1, n)), mitte=0.0, ein=True)
-    if kl == 'gasse': return dict(n=1, lw=w / 2, mitte=0.0, ein=False)          # schmale Gasse in beide Richtungen: 2 m je Spur, langsam (eigene Wahl)
+    if kl == 'gasse': return dict(n=1, lw=w, mitte=0.0, ein=False, einspurig=True)   # Gasse in beide Richtungen: eine gemeinsame Spur, Gegenverkehr wartet (zweiter Prüfer 18.11.: 2 × 2 m passt nicht)
     lw = min(3.75, w / (2 * n)); return dict(n=n, lw=lw, mitte=max(0.0, w - 2 * n * lw), ein=False)
 
 
 def versatz(info, i):
     """Abstand der Spurmitte i (0 = innen, links) von der Straßenmitte nach rechts."""
+    if info.get('einspurig'): return 0.0
+    if info.get('d') is not None: return info['d']
     if info['ein']: return -info['n'] * info['lw'] / 2 + (i + .5) * info['lw']
     return info['mitte'] / 2 + (i + .5) * info['lw']
 
@@ -98,8 +101,9 @@ def stueck(pts, s0, s1):
 def kreuz(a, b): return a[0] * b[1] - a[1] * b[0]
 
 
-def baue(K, H=None, D=None):
-    ST = [s for s in K['strassen'] if s['kl'] in FAHR]
+def graph(K, klassen=FAHR):
+    """Straßengraph aus den Linien (Hilfsfunktion, auch für gehwege3.py): Straßen, Knoten, Kanten mit Linie, Arme je Knoten."""
+    ST = [s for s in K['strassen'] if s['kl'] in klassen]
     G = K['w'] * K['massstab_m']
     # ---------- Graph (wie der Netz-Prüfer: Knoten an Enden, Einmündungen und Schnittpunkten, zusammengefasst bis 4 m) ----------
     LS = [LineString(s['p']) for s in ST]
@@ -144,6 +148,13 @@ def baue(K, H=None, D=None):
     ARME = collections.defaultdict(list)                     # knoten -> [(kante, 'a'|'b')]
     for i, e in enumerate(KANTEN): ARME[e['a']].append((i, 'a')); ARME[e['b']].append((i, 'b'))
 
+    return ST, KN, KANTEN, ARME
+
+
+def baue(K, H=None, D=None):
+    G = K['w'] * K['massstab_m']
+    ST, KN, KANTEN, ARME = graph(K)
+
     def arm_richtung(n, ki, seite):
         p = KANTEN[ki]['p']; q = p if seite == 'a' else p[::-1]; L = LineString(q); t = L.interpolate(min(8.0, L.length / 2)); x, y = KN[n]
         l = math.hypot(t.x - x, t.y - y) or 1.0; return ((t.x - x) / l, (t.y - y) / l)
@@ -170,7 +181,7 @@ def baue(K, H=None, D=None):
             r = 3.0 if knick < 30 else max(ST[KANTEN[ki]['k']]['w'] for ki, _ in arme) / 2 + 5.5
         elif art in ('rand',): r = 0.0
         elif art == 'wende': r = 2.0
-        elif art == 'kreisel': r = 6.0                     # Ein- und Ausfahrt im Bogen (Radius ≥ 4,5 m)
+        elif art == 'kreisel': r = 8.0                     # Ein- und Ausfahrt im Bogen (Radius ≥ 4,5 m)
         else: r = max(ST[KANTEN[ki]['k']]['w'] for ki, _ in arme) / 2 + 5.5      # halbe Fahrbahn + Furt und Eckausrundung: Rechtsabbieger fährt einen Bogen ≥ 5 m (eigene Wahl, gemessen V4)
         knoten.append(dict(id=n, x=round(x, 2), y=round(y, 2), art=art, regel=regel, r=r, arme=[[ki, sd] for ki, sd in arme]))
     for kn in knoten:                                         # Wendestelle mit Wendekreis der Karte: größerer Bogen
@@ -178,75 +189,132 @@ def baue(K, H=None, D=None):
             w = min(K.get('wendekreise', []), key=lambda q: math.hypot(q['x'] - kn['x'], q['y'] - kn['y']), default=None)
             kn['wendekreis'] = round(w['r'], 1) if w and math.hypot(w['x'] - kn['x'], w['y'] - kn['y']) < 20 else None
 
-    # ---------- Richtungen und Spuren ----------
-    richtungen = []
+    # Gassen in beiden Richtungen werden Einbahnstraßen, wo das Netz in beide Richtungen zusammenhängend bleibt (zweiter Prüfer 18.11.: 4 m reichen nicht für Begegnung;
+    # gemessen: Ketten einspuriger Gassen verklemmten sich). Richtung abwechselnd nach Kantennummer (wie Karte 2: Nachbarzüge gegenläufig); sonst bleibt sie einspurig mit Warten.
+    import networkx as nx
+    G_ = K['w'] * K['massstab_m']
+    dirs = set()
     for i, e in enumerate(KANTEN):
-        s = ST[e['k']]; info = spuren_von(s); ein = info['ein']
-        for vor in ((True,) if ein else (True, False)):
-            pts = e['p'] if vor else e['p'][::-1]; von, nach = (e['a'], e['b']) if vor else (e['b'], e['a'])
-            zu = lambda kn_: 6.0 if knoten[kn_]['art'] == 'kreisel' and not s.get('kreisel') else 0.0      # Zufahrt zum Kreisel: Haltelinie weiter vorn, damit der Bogen in den Ring passt
-            ra, rb = knoten[von]['r'] + zu(von), knoten[nach]['r'] + zu(nach); L = laenge(pts)
-            if ra + rb > L - 2.0:                             # Stummelspur zwischen dicht liegenden Knoten (Regel 14): Haltelinien zurücknehmen, mindestens 2 m Spur
-                f = max(0.0, (L - 2.0) / (ra + rb)) if ra + rb > 0 else 0; ra, rb = ra * f, rb * f
-            sp = []
-            for j in range(info['n']):
-                d = versatz(info, j); q = parallel(pts, d); Lq = laenge(q)
-                q = stueck(q, ra, Lq - rb); sp.append(dict(i=j, p=[[round(a, 2), round(b, 2)] for a, b in q], l=round(laenge(q), 2), d=round(d, 2)))
-            tempo = KREISEL_TEMPO if s.get('kreisel') else TEMPO[s['kl']]
-            richtungen.append(dict(id=len(richtungen), kante=i, strasse=s['n'], kl=s['kl'], von=von, nach=nach, tempo=round(tempo, 2), spuren=sp, kreisel=bool(s.get('kreisel')), ein=ein, w=s['w'], tram=bool(s.get('tram'))))
-    REIN = collections.defaultdict(list); RAUS = collections.defaultdict(list)
-    for r in richtungen: REIN[r['nach']].append(r['id']); RAUS[r['von']].append(r['id'])
+        dirs.add((i, True))
+        if not ST[e['k']].get('einbahn'): dirs.add((i, False))
+    def ende(d_): e = KANTEN[d_[0]]; return e['b'] if d_[1] else e['a']
+    def anfang(d_): e = KANTEN[d_[0]]; return e['a'] if d_[1] else e['b']
+    def rand(n): x, y = KN[n]; return min(x, y, G_ - x, G_ - y) < 5
+    def zusammen(D_):                                                    # Abbiegegraph über Richtungen (keine Wende außer an Wendestellen, Kartenrand als Ein- und Ausgang)
+        g = nx.DiGraph(); aus = collections.defaultdict(list)
+        for d_ in D_: aus[anfang(d_)].append(d_); g.add_node(d_)
+        for d_ in D_:
+            n = ende(d_)
+            if rand(n): g.add_edge(d_, 'rand'); continue
+            for o in aus[n]:
+                if o[0] != d_[0] or len(ARME[n]) == 1: g.add_edge(d_, o)
+            if rand(anfang(d_)): g.add_edge('rand', d_)
+        return nx.is_strongly_connected(g) if 'rand' in g else nx.is_strongly_connected(g)
+    basis = zusammen(dirs)
+    einbahn_gasse = {}
+    if basis:
+        for i, e in enumerate(KANTEN):
+            s_ = ST[e['k']]
+            if s_['kl'] != 'gasse' or s_.get('einbahn') or e['a'] == e['b']: continue
+            for vor in ((True, False) if i % 2 == 0 else (False, True)):
+                weg_ = (i, not vor)
+                if weg_ not in dirs: continue
+                dirs.discard(weg_)
+                if zusammen(dirs): einbahn_gasse[i] = vor; break
+                dirs.add(weg_)
+    extra = {}                                                    # Haltelinie je Spur weiter zurück, wo ein Abbiegebogen eines anderen Arms zu nah am wartenden Auto vorbeiführt
+    for durchgang in (0, 1):
+        # ---------- Richtungen und Spuren ----------
+        richtungen = []
+        for i, e in enumerate(KANTEN):
+            s = ST[e['k']]
+            if i in einbahn_gasse: s = dict(s, einbahn=1)                # neue Einbahn-Gasse (Richtung über vor_einbahn)
+            info0 = spuren_von(s); ein = info0['ein']
+            for vor in (((einbahn_gasse.get(i, True),)) if ein else (True, False)):
+                info = dict(info0); park = False
+                # Parken (zweiter Prüfer 18.11.: geparkte und fahrende Autos überlappten): Pkw halb auf dem Gehweg, ragt 0,9 m in die Fahrbahn;
+                # Wohnstraße nur auf einer Seite (die rechte der Richtung a → b bei gerader Kante, sonst die andere), Sammelstraße auf beiden; die Spur daneben rückt zur Mitte
+                if not ein and not s.get('kreisel') and s['kl'] in ('wohn', 'sammel'):
+                    park = s['kl'] == 'sammel' or (i % 2 == 0) == vor
+                    if park: info['d'] = round(s['w'] / 2 - 0.9 - 0.875 - (0.25 if s['kl'] == 'sammel' else 0.2), 2)
+                pts = e['p'] if vor else e['p'][::-1]; von, nach = (e['a'], e['b']) if vor else (e['b'], e['a'])
+                zu = lambda kn_: 10.0 if knoten[kn_]['art'] == 'kreisel' and not s.get('kreisel') else 0.0      # Zufahrt zum Kreisel: Haltelinie weiter vorn, damit der Bogen in den Ring passt
+                ra, rb = knoten[von]['r'] + zu(von), knoten[nach]['r'] + zu(nach); L = laenge(pts)
+                if ra + rb > L - 2.0:                             # Stummelspur zwischen dicht liegenden Knoten (Regel 14): Haltelinien zurücknehmen, mindestens 2 m Spur
+                    f = max(0.0, (L - 2.0) / (ra + rb)) if ra + rb > 0 else 0; ra, rb = ra * f, rb * f
+                sp = []
+                for j in range(info['n']):
+                    d = versatz(info, j); q = parallel(pts, d); Lq = laenge(q)
+                    q = stueck(q, ra, Lq - rb - extra.get((len(richtungen), j), 0.0)); sp.append(dict(i=j, p=[[round(a, 2), round(b, 2)] for a, b in q], l=round(laenge(q), 2), d=round(d, 2)))
+                tempo = KREISEL_TEMPO if s.get('kreisel') else TEMPO[s['kl']]
+                richtungen.append(dict(id=len(richtungen), kante=i, strasse=s['n'], kl=s['kl'], von=von, nach=nach, tempo=round(tempo, 2), spuren=sp, kreisel=bool(s.get('kreisel')), ein=ein, w=s['w'], tram=bool(s.get('tram')),
+                                       park=park, einspurig=bool(info0.get('einspurig'))))
+        REIN = collections.defaultdict(list); RAUS = collections.defaultdict(list)
+        for r in richtungen: REIN[r['nach']].append(r['id']); RAUS[r['von']].append(r['id'])
 
-    # ---------- Bögen ----------
-    boegen = []
-    def arm_von(r_id, am_knoten):                           # Arm-Richtung (vom Knoten weg) der Richtung r am Knoten
-        r = richtungen[r_id]; e = KANTEN[r['kante']]; seite = 'a' if e['a'] == am_knoten and not (e['a'] == e['b']) else 'b'
-        if r['von'] == am_knoten: seite = 'a' if e['a'] == am_knoten and r['spuren'][0]['p'][0] is not None and math.dist(KN[am_knoten], e['p'][0]) <= math.dist(KN[am_knoten], e['p'][-1]) else 'b'
-        else: seite = 'a' if math.dist(KN[am_knoten], e['p'][0]) <= math.dist(KN[am_knoten], e['p'][-1]) else 'b'
-        return arm_richtung(am_knoten, r['kante'], seite)
-    for kn in knoten:
-        n = kn['id']
-        for ri in REIN[n]:
-            rin = richtungen[ri]; hin = arm_von(ri, n); h = (-hin[0], -hin[1])          # Fahrtrichtung beim Ankommen
-            for ro in RAUS[n]:
-                rout = richtungen[ro]
-                if rout['kante'] == rin['kante'] and kn['art'] not in ('wende',): continue      # Wenden nur an Wendestellen
-                if kn['art'] == 'rand': continue
-                ha = arm_von(ro, n); dw = math.degrees(math.atan2(kreuz(h, ha), h[0] * ha[0] + h[1] * ha[1]))
-                if rout['kante'] == rin['kante']: art = 'wende'
-                elif abs(dw) < 35: art = 'gerade'
-                elif dw > 0: art = 'rechts'
-                else: art = 'links'
-                if kn['art'] == 'kreisel' and rin['kreisel'] and rout['kreisel']: art = 'gerade'
-                nin, nout = len(rin['spuren']), len(rout['spuren'])
-                for si in range(nin):
-                    durch = kn['art'] == 'durch'                                 # Knick ohne Kreuzung: Spur bleibt Spur
-                    if not durch and nin == 2 and art == 'links' and si == 1: continue        # innen links und geradeaus, außen rechts und geradeaus (Studie R8); Spurwechsel davor im Rechenkern
-                    if not durch and nin == 2 and art == 'rechts' and si == 0: continue
-                    so = min(si, nout - 1) if durch else 0 if art in ('links', 'wende') else nout - 1 if art == 'rechts' else min(si, nout - 1)
-                    a = rin['spuren'][si]['p']; b = rout['spuren'][so]['p']; p0, p3 = tuple(a[-1]), tuple(b[0])
-                    t0 = richtung_bei(a, True); t1 = richtung_bei(b, False)
-                    if art == 'wende':
-                        R = max(4.5, (kn.get('wendekreis') or 0) - 3.0); m = (p0[0] + t0[0] * R, p0[1] + t0[1] * R)
-                        rechts_ = (-t0[1], t0[0]); c = ((p0[0] + p3[0]) / 2 + t0[0] * R, (p0[1] + p3[1]) / 2 + t0[1] * R)
-                        pts = bezier(p0, t0, c, (-rechts_[0], -rechts_[1]), 6)[:-1] + bezier(c, (-rechts_[0], -rechts_[1]), p3, t1, 6)
-                    else: pts = bezier(p0, t0, p3, t1, 10 if art != 'gerade' else 4)
-                    R = radius(pts); v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
-                    boegen.append(dict(id=len(boegen), knoten=n, von=[ri, si], nach=[ro, so], art=art, p=[[round(x, 2), round(y, 2)] for x, y in pts],
-                                       l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[]))
-    # Spuren ohne eigenen Bogen (zweispurige Zufahrt auf einspurigen Kreisel o. ä.): dieselben Bewegungen wie die Nachbarspur, Einfädeln regelt die Vorfahrt
-    hat = {tuple(b['von']) for b in boegen}
-    for r in richtungen:
-        if knoten[r['nach']]['art'] == 'rand' or len(r['spuren']) < 2: continue
-        for s_ in r['spuren']:
-            if (r['id'], s_['i']) in hat: continue
-            for b0 in [b for b in boegen if b['von'][0] == r['id']]:
-                if any(b['von'] == [r['id'], s_['i']] and b['nach'] == b0['nach'] for b in boegen): continue
-                a_ = s_['p']; p0 = tuple(a_[-1]); t0 = richtung_bei(a_, True); bp = b0['p']; p3 = tuple(bp[-1]); t1 = richtung_bei(bp, True)
-                pts = bezier(p0, t0, p3, t1, 10); R = radius(pts); rin = richtungen[r['id']]; rout = richtungen[b0['nach'][0]]
-                v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
-                boegen.append(dict(id=len(boegen), knoten=b0['knoten'], von=[r['id'], s_['i']], nach=list(b0['nach']), art=b0['art'], p=[[round(x, 2), round(y, 2)] for x, y in pts],
-                                   l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[], ersatz=True))
+        # ---------- Bögen ----------
+        boegen = []
+        def arm_von(r_id, am_knoten):                           # Arm-Richtung (vom Knoten weg) der Richtung r am Knoten
+            r = richtungen[r_id]; e = KANTEN[r['kante']]; seite = 'a' if e['a'] == am_knoten and not (e['a'] == e['b']) else 'b'
+            if r['von'] == am_knoten: seite = 'a' if e['a'] == am_knoten and r['spuren'][0]['p'][0] is not None and math.dist(KN[am_knoten], e['p'][0]) <= math.dist(KN[am_knoten], e['p'][-1]) else 'b'
+            else: seite = 'a' if math.dist(KN[am_knoten], e['p'][0]) <= math.dist(KN[am_knoten], e['p'][-1]) else 'b'
+            return arm_richtung(am_knoten, r['kante'], seite)
+        for kn in knoten:
+            n = kn['id']
+            for ri in REIN[n]:
+                rin = richtungen[ri]; hin = arm_von(ri, n); h = (-hin[0], -hin[1])          # Fahrtrichtung beim Ankommen
+                for ro in RAUS[n]:
+                    rout = richtungen[ro]
+                    if rout['kante'] == rin['kante'] and kn['art'] not in ('wende',): continue      # Wenden nur an Wendestellen
+                    if kn['art'] == 'rand': continue
+                    ha = arm_von(ro, n); dw = math.degrees(math.atan2(kreuz(h, ha), h[0] * ha[0] + h[1] * ha[1]))
+                    if rout['kante'] == rin['kante']: art = 'wende'
+                    elif abs(dw) < 35: art = 'gerade'
+                    elif dw > 0: art = 'rechts'
+                    else: art = 'links'
+                    if kn['art'] == 'kreisel' and rin['kreisel'] and rout['kreisel']: art = 'gerade'
+                    nin, nout = len(rin['spuren']), len(rout['spuren'])
+                    for si in range(nin):
+                        durch = kn['art'] == 'durch'                                 # Knick ohne Kreuzung: Spur bleibt Spur
+                        if not durch and nin == 2 and art == 'links' and si == 1: continue        # innen links und geradeaus, außen rechts und geradeaus (Studie R8); Spurwechsel davor im Rechenkern
+                        if not durch and nin == 2 and art == 'rechts' and si == 0: continue
+                        so = min(si, nout - 1) if durch else 0 if art in ('links', 'wende') else nout - 1 if art == 'rechts' else min(si, nout - 1)
+                        a = rin['spuren'][si]['p']; b = rout['spuren'][so]['p']; p0, p3 = tuple(a[-1]), tuple(b[0])
+                        t0 = richtung_bei(a, True); t1 = richtung_bei(b, False)
+                        if art == 'wende':
+                            R = max(4.5, (kn.get('wendekreis') or 0) - 3.0); m = (p0[0] + t0[0] * R, p0[1] + t0[1] * R)
+                            rechts_ = (-t0[1], t0[0]); c = ((p0[0] + p3[0]) / 2 + t0[0] * R, (p0[1] + p3[1]) / 2 + t0[1] * R)
+                            pts = bezier(p0, t0, c, (-rechts_[0], -rechts_[1]), 6)[:-1] + bezier(c, (-rechts_[0], -rechts_[1]), p3, t1, 6)
+                        else: pts = bezier(p0, t0, p3, t1, 10 if art != 'gerade' else 4)
+                        R = radius(pts); v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
+                        boegen.append(dict(id=len(boegen), knoten=n, von=[ri, si], nach=[ro, so], art=art, p=[[round(x, 2), round(y, 2)] for x, y in pts],
+                                           l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[]))
+        # Spuren ohne eigenen Bogen (zweispurige Zufahrt auf einspurigen Kreisel o. ä.): dieselben Bewegungen wie die Nachbarspur, Einfädeln regelt die Vorfahrt
+        hat = {tuple(b['von']) for b in boegen}
+        for r in richtungen:
+            if knoten[r['nach']]['art'] == 'rand' or len(r['spuren']) < 2: continue
+            for s_ in r['spuren']:
+                if (r['id'], s_['i']) in hat: continue
+                for b0 in [b for b in boegen if b['von'][0] == r['id']]:
+                    if any(b['von'] == [r['id'], s_['i']] and b['nach'] == b0['nach'] for b in boegen): continue
+                    a_ = s_['p']; p0 = tuple(a_[-1]); t0 = richtung_bei(a_, True); bp = b0['p']; p3 = tuple(bp[-1]); t1 = richtung_bei(bp, True)
+                    pts = bezier(p0, t0, p3, t1, 10); R = radius(pts); rin = richtungen[r['id']]; rout = richtungen[b0['nach'][0]]
+                    v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
+                    boegen.append(dict(id=len(boegen), knoten=b0['knoten'], von=[r['id'], s_['i']], nach=list(b0['nach']), art=b0['art'], p=[[round(x, 2), round(y, 2)] for x, y in pts],
+                                       l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[], ersatz=True))
+        if durchgang: break
+        # zweiter Prüfer 18.11.: Rechtsabbieger streiften Autos, die am Nachbararm an der Haltelinie stehen. Abstand der Mittellinien mindestens 2,2 m (zwei halbe Pkw-Breiten und 0,45 m Luft)
+        for r in richtungen:
+            for sp_ in r['spuren']:
+                q = sp_['p']
+                if len(q) < 2: continue
+                ende = LineString(stueck(q, max(0.0, sp_['l'] - 5.0), sp_['l']))
+                fehl_ = 0.0
+                for b in boegen:
+                    if b['knoten'] != r['nach'] or b['von'] == [r['id'], sp_['i']] or b['von'][0] == r['id']: continue
+                    d = LineString(b['p']).distance(ende)
+                    if d < 2.2: fehl_ = max(fehl_, 2.2 - d + 0.3)
+                if fehl_ > 0: extra[(r['id'], sp_['i'])] = min(8.0, fehl_ * 2.0)
     BK = collections.defaultdict(list)
     for b in boegen: BK[b['knoten']].append(b['id'])
 
@@ -254,7 +322,7 @@ def baue(K, H=None, D=None):
     def arm_zu_bogen(b): return arm_von(b['von'][0], b['knoten'])
     def ist_rechts_von(b1, b2):                             # kommt b2 von rechts (aus Sicht des Fahrers auf b1)?
         h = arm_zu_bogen(b1); h = (-h[0], -h[1]); a2 = arm_zu_bogen(b2); c = kreuz(h, a2); d = h[0] * a2[0] + h[1] * a2[1]
-        return c > 0 and abs(d) < .8
+        return c > 0 and d > -.9                              # von rechts: jede Seite rechts der Fahrtrichtung, nur nicht genau von vorn (zweiter Prüfer 18.11.: spitze Winkel fielen sonst auf die Nummer)
     def gegen(b1, b2):
         a1, a2 = arm_zu_bogen(b1), arm_zu_bogen(b2); return a1[0] * a2[0] + a1[1] * a2[1] < -.7
     for kn in knoten:
@@ -265,14 +333,17 @@ def baue(K, H=None, D=None):
                 if b1['von'] == b2['von']: continue                       # aus derselben Spur: hintereinander, kein Feind
                 gleich_ende = b1['nach'] == b2['nach']
                 X = L[i].intersection(L[j]) if not gleich_ende else Point(b1['p'][-1])
-                if X.is_empty: continue
+                if X.is_empty:                                                   # kreuzen sich nicht, kommen sich aber näher als zwei Wagenbreiten (zweiter Prüfer 18.11.): auch Feinde
+                    if L[i].distance(L[j]) >= 2.8: continue                      # 2,8 m: zwei Wagenbreiten plus Ausschwenken im Bogen
+                    pa, pb = shapely.ops.nearest_points(L[i], L[j]); s1, s2 = L[i].project(pa), L[j].project(pb)
+                    b1['feinde'].append([j, round(s1, 2), round(s2, 2)]); b2['feinde'].append([i, round(s2, 2), round(s1, 2)]); continue
                 q = X if X.geom_type == 'Point' else (X.geoms[0] if hasattr(X, 'geoms') else X.representative_point())
                 if q.geom_type != 'Point': q = q.representative_point()
                 s1, s2 = L[i].project(q), L[j].project(q)
                 b1['feinde'].append([j, round(s1, 2), round(s2, 2)]); b2['feinde'].append([i, round(s2, 2), round(s1, 2)])
     # Rang der Arme und Achsen
     for kn in knoten:
-        if kn['regel'] not in ('ampel', 'vorfahrt', 'rvl', 'kreisel'): continue
+        if kn['regel'] not in ('ampel', 'vorfahrt', 'rvl', 'kreisel', 'frei'): continue
         ids = BK[kn['id']]; arme = sorted({(boegen[i]['von'][0]) for i in ids})
         rang_r = {r: RANG[richtungen[r]['kl']] for r in arme}
         if kn['regel'] == 'vorfahrt':
@@ -289,7 +360,7 @@ def baue(K, H=None, D=None):
                     h1, h2 = b1['von'][0] in haupt, b2['von'][0] in haupt
                     if h1 != h2: weicht = h2
                     elif b1['art'] == 'links' and b2['art'] != 'links' and gegen(b1, b2): weicht = True
-                    elif not h1 and ist_rechts_von(b1, b2): weicht = True
+                    elif ist_rechts_von(b1, b2) and not (b1['art'] == 'rechts' and b2['art'] == 'rechts'): weicht = True      # gleicher Rang: rechts vor links
                     elif h1 and h2 and b1['art'] in ('rechts', 'links') and b2['art'] == 'gerade' and b1['nach'] == b2['nach']: weicht = True
                 elif kn['regel'] == 'rvl':
                     if ist_rechts_von(b1, b2): weicht = True
@@ -306,7 +377,7 @@ def baue(K, H=None, D=None):
                 if j < i: continue
                 b2 = boegen[j]; w12, w21 = j in b1['weicht'], i in b2['weicht']
                 if w12 and w21: b2['weicht'].remove(i)
-                if not w12 and not w21 and kn['regel'] != 'ampel': b2['weicht'].append(i)
+                if not w12 and not w21 and kn['regel'] != 'ampel': b2['weicht'].append(i); b2.setdefault('nach_nummer', []).append(i)      # keine StVO-Regel greift (spitzer Winkel): gezählt in V5b
     # Ampel-Phasen: zwei Achsen (stärkster Arm und sein Gegenüber; der Rest), Grün nach S8, Räumen 3 s, Versatz fest je Knoten
     phasen = {}
     for kn in knoten:
@@ -324,16 +395,25 @@ def baue(K, H=None, D=None):
         # weichen nur gegenüber Feinden derselben Phase, sonst trennt die Ampel
         ph = {i: 0 for i in pa}; ph.update({i: 1 for i in pb})
         for i in ids: boegen[i]['weicht'] = [j for j in boegen[i]['weicht'] if ph.get(j) == ph.get(i)]
-    # Bögen, die bei Rot über die Haltelinie ragen, gibt es nicht: die Ampel steht an der Haltelinie (Spurende)
+    # Gelb 3 s am Ende jedes Grüns (in der Grünzeit enthalten; wer noch halten kann, hält). Nahe Ampeln (unter 150 m) laufen versetzt um die Fahrzeit bei 50 km/h (einfache Grüne Welle)
+    amp = sorted(phasen)
+    for x in range(len(amp)):
+        for y in range(x + 1, len(amp)):
+            a_, b_ = knoten[amp[x]], knoten[amp[y]]; d = math.hypot(a_['x'] - b_['x'], a_['y'] - b_['y'])
+            if d < 150 and phasen[amp[y]]['umlauf'] == phasen[amp[x]]['umlauf']: phasen[amp[y]]['versatz'] = round((phasen[amp[x]]['versatz'] + d / (50 / 3.6)) % phasen[amp[y]]['umlauf'], 2); phasen[amp[y]]['welle'] = amp[x]
+    for P_ in phasen.values(): P_['gelb'] = 3.0
 
     # ---------- Parken am Bordstein ----------
     parken = []
     sperr = []
     if H:
         for d in H.get('durchfahrten', []): sperr.append(Polygon(d['kasten']).buffer(2.0))
+    for kn in knoten:                                                    # StVO § 12 (1): nicht 10 m vor Lichtzeichen (hier rund um den Ampelknoten)
+        if kn['regel'] == 'ampel': sperr.append(Point(kn['x'], kn['y']).buffer(kn['r'] + 10.0))
     sperr_baum = STRtree(sperr) if sperr else None
+    bogen_linien = [LineString(b['p']) for b in boegen if len(b['p']) >= 2]; bogen_baum = STRtree(bogen_linien)     # kein Parkplatz, an dem ein Abbieger vorbeistreift
     for r in richtungen:
-        if r['kl'] not in ('wohn', 'sammel') or r['kreisel'] or r['ein'] and r['kl'] == 'gasse': continue
+        if not r['park']: continue
         sp = r['spuren'][-1]; pts = sp['p']
         if len(pts) < 2: continue
         info_w = r['w']; aussen = info_w / 2 + 0.2 - sp['d']          # Mitte des Autos 0,2 m außerhalb der Fahrbahnkante: halb auf dem Gehweg
@@ -342,7 +422,11 @@ def baue(K, H=None, D=None):
         while s + 2.75 <= Lq - PARK_KNOTEN:
             P = LineString(q).interpolate(s); t = LineString(q).interpolate(min(Lq, s + 1)); dx, dy = t.x - P.x, t.y - P.y; l = math.hypot(dx, dy) or 1
             pt = Point(P.x, P.y)
-            if not (sperr_baum and any(sperr[int(i)].contains(pt) for i in sperr_baum.query(pt))):
+            nah_bogen = any(bogen_linien[int(i)].distance(pt) < 2.6 for i in bogen_baum.query(pt.buffer(2.7)))     # 2,6 m: halbe Breiten und Ausschwenken im Bogen
+            L_ = LineString(q); h1 = L_.interpolate(max(0, s - 6)); h2 = L_.interpolate(s); h3 = L_.interpolate(min(Lq, s + 6))     # nicht in Kurven: dort schneidet der fahrende Wagen die Ecke
+            w1, w2 = math.atan2(h2.y - h1.y, h2.x - h1.x), math.atan2(h3.y - h2.y, h3.x - h2.x); knick = abs(math.degrees(math.atan2(math.sin(w2 - w1), math.cos(w2 - w1))))
+            nah_bogen = nah_bogen or knick > 8
+            if not nah_bogen and not (sperr_baum and any(sperr[int(i)].contains(pt) for i in sperr_baum.query(pt))):
                 parken.append(dict(id='B%d' % len(parken), art='parken', x=round(P.x, 2), y=round(P.y, 2), a=round(math.atan2(dy / l, dx / l), 3), richtung=r['id'], s=round(s, 1), kl=r['kl']))
             s += PARK_LANG
     return dict(version=1, einheit='m', knoten=knoten, richtungen=richtungen, boegen=boegen, phasen={str(k): v for k, v in phasen.items()}, parken=parken,

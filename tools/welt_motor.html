@@ -417,7 +417,7 @@ function zeichne(dt){
  // Autos (eigene und Verkehr) als Kästen
  autoV=[];for(const k of karren){if(imAuto===k&&kam.modus===2)continue;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f)}
  if(VK)for(const c of VK.sim.autos){const q=VK.sim.lage(c),m=MASS[c.typ]||{laenge_m:4.3,breite_m:1.7,hoehe_m:1.45},x=q.x*FM,z=q.y*FM;if(Math.abs(x-eye[0])+Math.abs(z-eye[2])>900)continue;kasten(x,bodenY(x,z),z,q.a+Math.PI/2,m.laenge_m,m.breite_m,m.hoehe_m,c.fraktion==='Polizei'?[.2,.5,.3]:AFARBE[c.id%AFARBE.length])}
- if(K3V){for(const c of K3V.autos){const q=K3V.lage(c);if(Math.abs(q.x-eye[0])+Math.abs(q.y-eye[2])>700)continue;const L=c.l,B=L>6?2.4:L<2.5?.8:1.75,Hh=L>6?2.9:L<2.5?1.2:1.45,cx=q.x-Math.cos(q.a)*L/2,cz=q.y-Math.sin(q.a)*L/2;kasten(cx,bodenY(cx,cz),cz,q.a+Math.PI/2,L,B,Hh,AFARBE[c.nr%AFARBE.length])}
+ if(K3V){for(const c of K3V.autos){const q=K3V.koerper(c);if(Math.abs(q.x-eye[0])+Math.abs(q.y-eye[2])>700)continue;const L=c.l,B=L>6?2.4:L<2.5?.8:1.75,Hh=L>6?2.9:L<2.5?1.2:1.45;kasten(q.x,bodenY(q.x,q.y),q.y,q.a+Math.PI/2,L,B,Hh,AFARBE[c.nr%AFARBE.length])}
   for(const p of D.k3v.netz.parken){if(Math.abs(p.x-eye[0])+Math.abs(p.y-eye[2])>230||K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}
  if(autoV.length){if(!autoB)autoB=puffer(new Float32Array(8*6),true);const f=new Float32Array(autoV);setz(P_FARBE);gl.uniform1f(gl.getUniformLocation(P_FARBE,'karo'),0);gl.bindVertexArray(autoB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,autoB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++}
  // Passanten
@@ -460,7 +460,7 @@ const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||
 let imAuto=null,fTaste=false;
 function autoImWeg(x,z,r,ausser){for(const k of karren){if(k===ausser)continue;const d=k.L*.42+r;if((x-k.x)**2+(z-k.z)**2<d*d)return true}
  if(VK)for(const c of VK.sim.autos){if(c.dist>12)continue;const q=VK.sim.lage(c),d=1.7+r;if((x-q.x*FM)**2+(z-q.y*FM)**2<d*d)return true}
- if(K3V){for(const c of K3V.autos){const q=K3V.lage(c),d=1.6+r;if(Math.abs(x-q.x)<9&&Math.abs(z-q.y)<9){const cx=q.x-Math.cos(q.a)*c.l/2,cz=q.y-Math.sin(q.a)*c.l/2;if((x-cx)**2+(z-cz)**2<d*d)return true}}}
+ if(K3V){for(const c of K3V.autos){const q=K3V.lage(c),d=1.6+r;if(Math.abs(x-q.x)<9&&Math.abs(z-q.y)<9){const k=K3V.koerper(c);if((x-k.x)**2+(z-k.y)**2<d*d)return true}}}
  return false}
 function autoFrei(k,x,z,b){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx;for(const[l,q]of[[k.L*.46,k.B*.4],[k.L*.46,-k.B*.4],[-k.L*.46,k.B*.4],[-k.L*.46,-k.B*.4],[0,0]]){const px=x+fx*l+rx*q,pz=z+fz*l+rz*q;if(!gang(px,pz,.22)||autoImWeg(px,pz,.2,k))return false}return true}
 function fahren(dt){const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),lk=(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hb=!!taste.Space;

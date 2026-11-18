@@ -18,7 +18,8 @@ function ausparken() {
     let ziel = null; for (let k = 0; k < 30 && ziel === null; k++) { const q = P[z.ganz(P.length)]; const d = Math.hypot(q.x - p.x, q.y - p.y); if (d > 450 && d < 2000 && !V.belegt.has(q.id)) ziel = q.richtung; }
     if (ziel === null) continue;
     V.belegt.delete(p.id);
-    const a = V.neu(seg, p.s, { klasse: z.gewichtet([['arm', 25], ['normal', 25], ['gehoben', 19], ['chef', 8], ['arbeiter', 5], ['taxi', 8], ['gross', 3], ['zweirad', 4]]) });
+    let kl = z.gewichtet([['arm', 25], ['normal', 25], ['gehoben', 19], ['chef', 8], ['arbeiter', 5], ['taxi', 8], ['gross', 3], ['zweirad', 4]]); if (kl === 'gross') kl = 'arbeiter';   // Laster parken nicht am Bordstein der Wohnstraßen
+    const a = V.neu(seg, p.s, { klasse: kl });
     if (!V.fahrt(a, ziel)) { V.entferne(a); continue; }
     return a;
   }
@@ -42,6 +43,6 @@ console.log(`Zähler: ${JSON.stringify(Z)}`);
 console.log(`steht im Mittel ${(100 * mittel(stehen)).toFixed(0)} %, Tempo im Mittel ${(3.6 * mittel(tempo)).toFixed(1)} km/h, warten jetzt über 45 s: ${ueber45}, über 2 min: ${lang}`);
 console.log('Knoten mit langen Wartezeiten (Knoten: Zahl):', JSON.stringify([...wo.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, c]) => [k, N.knoten[k].regel, c])));
 if (process.env.STOSS) console.log(JSON.stringify((V.stoesse || []).slice(0, 12)));
-const grenzen = [['zusammenstoss', Z.zusammenstoss === 0], ['ohne_freigabe', Z.ohne_freigabe === 0], ['wartet über 2 min (entfernt + jetzt)', Z.entfernt_haengt + lang <= ANZ * 0.01], ['angekommen', Z.angekommen > ANZ * MIN / 10]];
+const grenzen = [['zusammenstoss', Z.zusammenstoss === 0], ['streift_geparkt', !Z.streift_geparkt], ['rot_gefahren', Z.rot_gefahren === 0], ['harte_bremsung', Z.harte_bremsung === 0], ['wartet über 2 min (entfernt + jetzt)', Z.entfernt_haengt + lang <= ANZ * 0.01], ['angekommen', Z.angekommen > ANZ * MIN / 10]];
 let fehl = 0; for (const [n, ok] of grenzen) { console.log((ok ? 'ok     ' : 'FEHLER ') + n); if (!ok) fehl++; }
 process.exit(fehl ? 1 : 0);

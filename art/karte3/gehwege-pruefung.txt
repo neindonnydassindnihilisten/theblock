@@ -1,0 +1,10 @@
+Gehwege Karte 3: 14002 Punkte, 18967 Kanten, 3455 Türen
+G1      0 
+G2      0 
+G3      0 
+G4      0 
+G5      0 
+G6      0 
+G7      0 
+Zahlen: {"umweg_median": 1.29, "umweg_95": 1.52}
+Gehwege: in Ordnung
