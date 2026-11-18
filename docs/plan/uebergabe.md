@@ -32,6 +32,7 @@
 - **Vorplatz in der Hauptspieldatei** (ganze Kette neu, Läden neu verteilt, Sturzkarte 0, Ladetest ok). Offen: 4 leere Grundstücke am Vorplatz (H10), 3 Läden ohne Namen (L22).
 - **Bahnhof Runde 2** (`dist/der-block-karte3-probe-bahnhof.html`): Prüfung Fassung 2 vorher, ohne Befund; zweiter Prüfer Runde 2 nicht baureif, zwei Befunde behoben, Rest als Fragen (Bauzettel, Abschnitt „Vorplatz in der Stadt; Bahnhof Runde 2“).
 - **Nächster Schritt:** Fragerunde (leere Grundstücke, Straßen durch den Vorplatz, kurze Verjüngung, Namen) → Bahnhof in die Stadt → acht Sonderflächen.
+- **Parallel in einem anderen Chat (20:10–20:16, Auftrag 2026-11-18-2010, „lass uns mal die fahrdynamik bearbeiten … man den drift aber gut halten kann“):** Fahren Fassung 6 – Ursachen nachgewiesen, Entwurf zum Okay in `bauzettel-fahren-k3.md`; nichts gebaut. Beim Hochladen zusammengeführt (Merge, Aufträge vereinigt).
 
 ## Vorher: Kesselhaus in der Stadt; Bahnhof Probe 1 (18.11., 18:47–19:25, Auftrag 2026-11-18-1847)
 - **Kesselhaus ist in der Hauptspieldatei** `dist/der-block-karte3.html`: `stadt.py` ruft `sonderbauten.py` und `pruef_sonder.py` (ohne Befund). Häuser und Läden unverändert, Sturzkarte 0, Ladetest ok.

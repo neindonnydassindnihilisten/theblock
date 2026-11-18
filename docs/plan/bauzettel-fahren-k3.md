@@ -139,6 +139,41 @@
 ## 12. Rückmeldung zu Fassung 5 (18.11., 16:54, Auftrag 2026-11-18-1654)
 „Fahren ist noch zu realistisch, man sollte schon noch spaß haben und harte kurven driften können. so geht das nicht, das können wir aber später machen.“ **Offen für später:** Fahrgefühl arcadiger – harte Kurven driftbar (z. B. mehr Lenkeinschlag bei Tempo, Heck lässt mit Gas und Lenken kommen, Drift hält länger, weniger Tempoverlust im Drift). Vor dem Bau: neue Zielwerte für den Drift mit dem Projektinhaber, dann Prüfung zuerst.
 
+## 13. Fassung 6 – Entwurf zum Okay: Drift ausbrechen lassen und halten (Auftrag 2026-11-18-2010)
+Wortlaut: „an sich ist die fahrphysik cool, aber das auto bricht schnell aus und fängt sich dann nicht mehr richtig. wenn man schneller um eine kurve driften will wäre es cool, wenn er zwar ausbrechen würde, man den drift aber gut halten kann.“ Dazu die PDF „Stadtverkehr – Fahrphysik, KI-Spezifikation“ des Projektinhabers als Hilfe. **Nicht gebaut.**
+
+**Gemessen (18.11., 20:15, Rostlaube Fassung 5, freie Fläche, Skript `/tmp/mess/drift.cjs`, nichts geändert):**
+| Was | Heute | Ursache im Code (`src/k3/fahren.js`) |
+|---|---|---|
+| Drift halten: 60 Einstellungen (Gang 2/3, Gas 0,3–1, Gegenlenken 0–1) nach Einleiten mit Handbremse bei 45 km/h | **0 von 60** halten 15–60° über 3 s: entweder Dreher (80–180°) oder sofort gerade (≤ 6°) | kein Zustand dazwischen – siehe die nächsten drei Zeilen |
+| Gegenlenken möglich | voll links bei 40 km/h 20°, 60 km/h 14°, 80 km/h 9° | Z. 61: Lenkeinschlag ÷ (1 + (u/14)²) gilt auch fürs Gegenlenken; ein Drift von 30° lässt sich mit 14° nicht ausrichten |
+| Heck im Rutschen | Seitenhaftung hinten fällt nach der Spitze (6°) auf 0,81 bei 20°, 0,71 bei 40°, 0,65 bei 80° | Z. 42: Reifenkurve `sin(1,6·atan(…))` fällt stark ab – einmal drüber, kommt das Heck nicht zurück |
+| Gas und Lenken lassen das Heck kommen | **nein**: Vollgas Gang 2/3 und voll eingelenkt bei 50 km/h – Schwimmwinkel 2° | Z. 19: Haftung hinten 1,1 > vorn 1,0 und Reifen hinten steifer (14 gegen 9) – der Wagen schiebt über die Vorderräder; ausbrechen nur mit Handbremse |
+| Tempo im Drift | 45 km/h → 3–24 km/h nach 4 s | quer stehende Vorderräder bremsen voll (Seitenkraft zeigt nach hinten), keine Hilfe |
+| Grip-Kurve (zum Vergleich) | 50 km/h voll eingelenkt, Gas 0,6: Schwimmwinkel 1,4°, Tempo gehalten | soll so bleiben |
+
+Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen Zustand, aus dem ihn zu wenig Lenkeinschlag und ein zu stark abfallendes Heck nicht mehr zurückholen.
+
+**Vorschlag Fassung 6 (Umbau der Abstimmung, kein Neubau des Modells; Vorbild die PDF Abschnitte 1, 3.4, 4, 5 und Driver: San Francisco / Forza als Spielgefühl):**
+1. **Gegenlenken immer voll:** die Kürzung des Lenkeinschlags mit dem Tempo gilt nur zur Kurveninnenseite; gegen die Drehrichtung bis 35° (PDF: 35° → 12° nur beim Einlenken).
+2. **Gegenlenk-Hilfe** (PDF: „Countersteer-Assist“): im Drift richten sich die Vorderräder von selbst ein Stück zur Fahrtrichtung aus; Stärke einstellbar.
+3. **Heck rutscht gutmütig:** Reifenkurve hinten mit flacherem Abfall (Pacejka mit E-Wert, PDF 3.4) – im Rutschen bleiben rund 85–90 % Seitenhaftung, damit Gas den Winkel steuert.
+4. **Balance:** Haftung hinten knapp unter vorn (PDF Tabelle: 1,05 vorn / 1,00 hinten) – Gas und Lenken in Gang 1–2 lassen das Heck kommen.
+5. **Gierdämpfung** (PDF 5: Stabilitäts-Assistent) erst über einem Driftwinkel von rund 50°: fängt den Dreher ab, lässt den Drift darunter frei.
+6. **Weniger Tempoverlust im Drift** (je nach Antwort auf Frage 3).
+7. Bleibt: Modell mit zwei Achsen, Federung, Gänge, Automatik, Bremsweg, Grip-Kurve, Kamera, Ego, Ton.
+
+**Prüfung vorher** (`test/k3-fahren.cjs` erweitert, Ausgangswert = Tabelle oben):
+- D1 Drift halten: aus 50 km/h mindestens eine feste Einstellung von Gas und Gegenlenken hält 20–45° über 3 s (heute 0 von 60), und es gibt einen breiten Bereich dafür (mindestens 6 der 60).
+- D2 Abfangen: Gas weg und Lenkung gerade → nach höchstens 1,5 s Driftwinkel unter 5°, ohne Dreher.
+- D3 Dreher bleibt möglich: Handbremse und voll eingelenkt ohne Gegenlenken dreht über 90°.
+- D4 Gas und Lenken in Gang 1–2 bei 30–50 km/h bringen das Heck über 15° (heute 2°).
+- D5 Tempo nach 3 s Drift: Grenze nach Antwort auf Frage 3 (heute 15–24 km/h aus 45).
+- D6 Grip unverändert: Kurve bei 60 km/h 0,9–1,0 g, Bremsweg aus 50 km/h 10–13 m, 0–50 km/h 3,5–4,5 s.
+- Gegenprobe je Prüfung (Fassung 5 muss D1, D4 nicht bestehen).
+
+**Fragen an den Projektinhaber:** in der Antwort zum Auftrag 2026-11-18-2010 (Fragerunde nach Regel 19:51).
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
@@ -150,6 +185,8 @@
 - Wünsche zu Armaturen und Innenraum: `erfahrungen.md` Abschnitt 3 (Stand 13.11.).
 - Fassung 5: `re3-studie.md` Abschnitte 6 und 28 (Stand 11.11., Fahrphysik über Kommentare gelesen, nicht im Wortlaut); `sichten-animationen.md` Abschnitt 2a (Kamerawerte GTA 3, gelesen im nachgebauten Quelltext 12.11.); `gta2-studie.md` (Kamera steigt beim Fahren). Bremsweg-Faustformel aus dem Gedächtnis.
 
+- Fassung 6: PDF „Stadtverkehr_Fahrphysik_KI_Spezifikation“ des Projektinhabers (18.11., 20:10; 5 Seiten, gelesen ganz): Pacejka mit E-Wert (3.4), Kammscher Kreis (3.5), Haftung 1,05/1,00, Lenkwinkel 35° → 12°, Countersteer-Assist und Gierdämpfung (Abschnitte 1, 4, 5). Spieltitel darin nur als Gefühlsvorbild, nicht gemessen.
+
 ## Annahmen
 - Das heutige Modell hängt an der Bildrate – geprüft am Code (Zeile 314 ruft `fahren(dt)` mit der Bildzeit; die Schrittzahl `n` teilt nur die Bewegung, Tempo und Lenkung rechnen mit dem ganzen `dt`). Die Größe der Abweichung ist nicht gemessen.
 - Der Startwagen steht frei – **nicht geprüft**, vor dem Bau ansehen.
@@ -158,3 +195,4 @@
 - Fassung 4: Die Spieldatei hat ein Ego-Bild über der Welt (`#ego`, 2D) – geprüft im Code (`egoBild`), dort zeichnet jetzt auch das Steuer. Karte 3 hat keine Nacht – geprüft (kein Tageslicht im Motor), darum `nacht = 0`. Die Hupe des alten Spiels lag auf H; H ist im Motor das Entwickler-Menü – geprüft (`devSchalten`), darum G (frei, geprüft mit grep).
 - Fassung 5: Die Zielwerte sind eigene Wahl („GTA-schnell“), nicht aus GTA-Daten gemessen – die Studie nennt nur Spannweiten (Spitze 110–240 km/h, Lenkeinschlag 30–35°). Ob ein Modell mit zwei Achsen hier flüssig genug rechnet, ist **nicht geprüft** (Messung im Bau, Ziel unter 0,1 ms je Schritt).
 - Fassung 5 (gebaut): Wie sich das Fahren anfühlt, kann hier niemand prüfen – nur der Projektinhaber. Gemessen ist nur, ob die Zielwerte stimmen.
+- Fassung 6: Gemessen auf freier Fläche ohne Welt, ohne Spieler am Steuer; die Tastatur gibt nur −1/0/1 – feste Einstellungen zwischen 0 und 1 entsprechen Antippen. Ob sich der Drift gut anfühlt, prüft nur der Projektinhaber.
