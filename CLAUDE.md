@@ -5,7 +5,7 @@
 Diese Datei beschreibt **nur das neue Spiel**. Alles vor dem neuen Motor liegt eingefroren im Ordner `alt/` (dort auch die alte, lange Fassung dieser Datei: `alt/CLAUDE-alt.md`). Lies diese Datei ganz, dann `docs/plan/arbeitsregeln.md`.
 
 ## 1. Was THE BLOCK ist
-Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafenstadt nach der Wende, 1996, in eigenem gezeichnetem Stil („German 90s Underground – Hand-drawn Gross-Up Realism“). Messlatte: GTA 2, GTA 3, San Andreas und die neueren GTA, dazu die lebendige Welt von Red Dead Redemption. Zielgerät PC. Web-Technik, 3D, eine HTML-Datei je Bau. Drei Sichten frei umschaltbar (oben, hinter der Figur, Ego als Brustkamera).
+Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafenstadt nach der Wende, 1996, in eigenem gezeichnetem Stil („German 90s Underground – Hand-drawn Gross-Up Realism“). Messlatte: GTA 2, GTA 3, San Andreas und die neueren GTA, dazu die lebendige Welt von Red Dead Redemption. Zielgerät PC. Web-Technik, 3D, eine HTML-Datei je Bau. Drei Sichten frei umschaltbar (oben, hinter der Figur, Ego als Brustkamera), dazu seit 18.11. die freie Kamera „Flug“ zum Ansehen.
 
 ## 2. Die Regeln (Kurzform – maßgeblich ist `docs/plan/arbeitsregeln.md`, Fassung 3)
 1. **Wichtigste Regel: aus Fehlern lernen.** Fehlerliste (Arbeitsregeln Abschnitt 8) vor jedem Bauschritt lesen und fortschreiben.
@@ -86,7 +86,7 @@ theblock/
     stil/final/        die neun Referenzbilder des finalen Stils
     karte2/, welt/kit/ Karte 2 und Welt-Kit (Erfahrung); probe/, editor/ ruhend
   presets/             Stände von Karte 2 (eingefroren)
-  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs, k3-fundament.cjs, k3-blase.cjs, k3-verkehr.cjs, k3-verkehr-motor.cjs, k3-leute.cjs, k3-fuss.cjs, k3-leistung.cjs (Karte 3); übrige Tests gehören zu Karte 2
+  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs, k3-fundament.cjs, k3-blase.cjs, k3-verkehr.cjs, k3-verkehr-motor.cjs, k3-leute.cjs, k3-fuss.cjs, k3-leistung.cjs, k3-flug.cjs (Karte 3); übrige Tests gehören zu Karte 2
   dist/                der-block-karte3.html (Spieldatei), grundstuecke-editor.html; ältere Stände und Proben; Dev-Buch; Sprüche-Tabelle
   alt/                 das alte Spiel, eingefroren
 ```

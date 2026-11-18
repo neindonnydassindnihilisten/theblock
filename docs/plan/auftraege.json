@@ -20376,6 +20376,53 @@
    "neue_regel": false,
    "hinweis": "Neue Bauregeln (Spurnetz, Gehwege, Bevölkerung, Verkehr) ohne Probe und Okay im Einzelnen – vom Projektinhaber freigegeben (00:48 „Du brauchst meine Entscheidungen nicht“, 00:57 „Entscheide nach deinen Vorschlägen“); zweite Prüfer liefen (01:40 Häuser, 02:00 Simulation).",
    "pruefer_vorab": "Häuser 01:40: nicht baureif (eck_flach) – zurückgenommen. Simulation 02:00: Fundament und Bevölkerung baureif mit Befunden, Spurnetz und Verkehr nicht baureif (35 Befunde) – Behebung und offene Fragen in docs/plan/bauzettel-simulation-k3.md, Abschnitt 5."
+  },
+  {
+   "id": "2026-11-18-1017",
+   "zeit": "18.11.2026, 10:17",
+   "eingetragen": "18.11.2026, 10:17",
+   "system": "generator",
+   "wortlaut": "bau mir bitte kurz eine \"Flug\" perspektive, freie kamera oder so, damit ich nacher alles von oben anschauen kann usw.",
+   "okay": "bau mir bitte kurz eine \"Flug\" perspektive, freie kamera oder so",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vierte Sicht „Flug“: freie Kamera (Maus schauen, W/S in Blickrichtung, A/D seitwärts, E/Q hoch/runter, Shift 4×, Mausrad Grundtempo), Taste 4 und Knopf; nie unter den Boden; Figur bleibt stehen; Verkehr und Fußgänger folgen dem Punkt unter der Kamera; Sprungpunkte nehmen die Kamera mit",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'FLUG: ok' art/karte3/flug-test.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ladetest nach dem Umbau am Motor (F20)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "vorab": {
+    "f1": "Daten: Kamera-Zustand kam (gier, neig), Spielerlage sp, Höhe bodenY; Weltgröße WX/WZ aus D.w·D.feld.",
+    "f2": "Annahmen: Sicht 0–2 bleiben unverändert (nur neue Zweige für modus 3) – geprüft am Code; Verkehrs-Blase darf dem Flugpunkt folgen (sonst leere Stadt beim Überfliegen) – Wahl.",
+    "f3": "Neues Stück, kein Fehler.",
+    "f4": "Test test/k3-flug.cjs vor der Abgabe; Ladetest.",
+    "f5": "Bilder art/karte3/flug-oben.png, flug-schraeg.png.",
+    "f6": "Eine Sicht mehr, nichts anderes angefasst; Taste 4 und Knopf."
+   }
   }
  ]
 }

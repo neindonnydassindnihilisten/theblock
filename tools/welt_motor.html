@@ -23,7 +23,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 <canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
 <div class="zettel" id="kopf"><b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small></div>
 <div class="zettel" id="ort"></div>
-<div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button></div>
+<div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button><button data-m="3">4 · Flug</button></div>
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
 <div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
@@ -267,18 +267,21 @@ function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!block
 // ---------- Zustand ----------
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
 const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6};
+// Sicht 4 „Flug“ (Auftrag 2026-11-18-1017): freie Kamera; die Figur bleibt stehen, Verkehr und Fußgänger folgen dem Punkt unter der Kamera
+const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;function flugMitte(){return kam.modus===3?{x:flug.x,z:flug.z}:{x:sp.x,z:sp.z}}
 let AL=null;
-function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;k3sprung();if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;k3sprung();if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='KeyV')sicht((kam.modus+1)%3);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='Digit4')sicht(3);if(e.code==='KeyV')sicht((kam.modus+1)%4);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
 let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
-addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig-e.movementY*.0026))}});
-addEventListener('wheel',e=>{if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
-const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen'];
-function sicht(m){if(m!==0&&kam.modus===0)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
+addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
+addEventListener('wheel',e=>{if(kam.modus===3)flug.tempo=Math.max(3,Math.min(400,flug.tempo*(e.deltaY>0?1/1.2:1.2)));else if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
+const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen','<b>Flug:</b> <b>Maus</b> schauen (Klick fängt die Maus, Esc gibt sie frei) · <b>W S</b> vor/zurück in Blickrichtung · <b>A D</b> seitwärts · <b>E Q</b> hoch/runter · <b>Shift</b> 4× schneller · <b>Mausrad</b> Grundtempo · <b>4</b> Flug, <b>1 2 3</b> zurück zur Figur'];
+function sicht(m){if(m===3&&kam.modus!==3){if(kam.modus===0){flug.x=sp.x;flug.z=sp.z+kam.hoehe*.35;flug.y=steht+kam.hoehe*.8;kam.gier=0;kam.neig=-.9}else{flug.x=eye[0];flug.y=eye[1]+2;flug.z=eye[2];kam.neig=Math.min(kam.neig,-.2)}}
+ if(m!==0&&m!==3&&kam.modus===3)kam.neig=Math.max(-1.1,Math.min(.75,kam.neig));if(m!==0&&kam.modus===0&&m!==3)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
  document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W S</b> Gas und Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse':'');document.getElementById('ego').style.display=m===2?'block':'none'}
 document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
 // Sprungpunkte in Gruppen (13.11., 23:57): „Neu zum Testen“ ganz oben und offen, die übrigen Gruppen zugeklappt; Klick auf eine Gruppe klappt sie auf
@@ -311,7 +314,7 @@ function sprungTaste(){if(sp.luft||imAutoFlag())return;sp.vy=3.6;sp.luft=true;as
 // Automatischer Lauf entlang des Wegs Bahnhof -> Tor (nur für die Abnahme, Punkt 2 des Bauzettels): benutzt dieselbe Bewegung und Kollision wie die Tasten
 window.__autolauf=(tempo=14,welcher=0)=>{sprung(0);AL={weg:D.wege[welcher],i:0,tempo,t:0,still:0,lx:sp.x,lz:sp.z,fertig:false,haengt:false};window.__al=AL;return AL};
 function schritt(dt){
- verkehrSchritt(dt);leuteSchritt(dt);if(taste.KeyF&&!fTaste)einAus();fTaste=!!taste.KeyF;if(imAuto){kippeSchritt(dt);fahren(dt);return}
+ verkehrSchritt(dt);leuteSchritt(dt);if(kam.modus===3){flugSchritt(dt);return}if(taste.KeyF&&!fTaste)einAus();fTaste=!!taste.KeyF;if(imAuto){kippeSchritt(dt);fahren(dt);return}
  if(kam.modus!==0)kam.gier+=((taste.KeyE||taste.ArrowRight?1:0)-(taste.KeyQ||taste.ArrowLeft?1:0))*dt*2.2;
  kippeSchritt(dt);
  const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0);
@@ -328,6 +331,11 @@ function schritt(dt){
   const ziel=Math.atan2(vx,-vz);sp.blick+=winkel(ziel-sp.blick)*Math.min(1,dt*12);if(rennt&&!sp.rennt)ascheAb();sp.rennt=rennt;sp.phase+=dt*(sp.rennt?13:8);sp.steh=0;sp.rauchU=0}
  else{sp.lvx=sp.lvz=0;sp.rennt=false;sp.steh+=dt;const w=sp.steh%9;sp.rauchU=w>6?Math.min(1,(w-6)/.5,(9-w)/.5):0}
  if(kam.modus===2&&!AL)sp.blick=kam.gier}
+function flugSchritt(dt){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs],re=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
+ const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0),hoch=(taste.KeyE||taste.Space?1:0)-(taste.KeyQ?1:0);
+ const v=flug.tempo*((taste.ShiftLeft||taste.ShiftRight)?4:1)*dt;flug.x+=(r[0]*vor+re[0]*quer)*v;flug.z+=(r[2]*vor+re[2]*quer)*v;flug.y+=(r[1]*vor+hoch)*v;
+ if(taste.ArrowLeft)kam.gier-=dt*1.6;if(taste.ArrowRight)kam.gier+=dt*1.6;
+ flug.x=Math.max(-300,Math.min(WX+300,flug.x));flug.z=Math.max(-300,Math.min(WZ+300,flug.z));flug.y=Math.max(bodenY(flug.x,flug.z)+1.5,Math.min(3000,flug.y))}   // nicht unter den Boden, nicht weit aus der Stadt
 // Kippe in der Brustkamera (unverändert aus der Probe): gezeichnete Stufen, Asche fällt bei jedem Ruck
 const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[];let gierAlt=0;
 function ascheAb(){if(kip.pause>0||kip.ruhe<1.2)return;kip.ruhe=0;kip.seit=0;const letzte=kip.stufe>=D.ego.stufen.length-1;flocken.push({t:0,x:0,y:0,vx:(Math.random()-.5)*30,vy:20,stummel:letzte,von:kip.stufe,neu:true});if(letzte)kip.pause=3;else kip.stufe++}
@@ -391,6 +399,7 @@ function zeichne(dt){
  const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
  const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);steht=gy;
  if(kam.modus===0){eye=[sp.x,gy+kam.hoehe,sp.z+.01];ziel=[sp.x,gy,sp.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
+ else if(kam.modus===3){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];eye=[flug.x,flug.y,flug.z];ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];fov=1.1;nebel=flug.y-bodenY(flug.x,flug.z)>80?0:2500;if(Math.abs(r[1])>.999)auf=[Math.sin(kam.gier),0,-Math.cos(kam.gier)]}
  else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
   if(kam.modus===2){eye=[sp.x,gy+(imAuto?1.12:D.ego.hoehe+huepf*.6+sp.y),sp.z];fov=1.25}
   else{let sv=kam.seite;for(;Math.abs(sv)>.05&&blockiert(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);if(imAuto)sv=0;const A=imAuto?kam.abst*2.9:kam.abst,tp=[sp.x+rechts[0]*sv,gy+(imAuto?kam.hoch+1.2:kam.hoch)+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){if(!blockiert(tp[0]-r[0]*A*k,tp[2]-r[2]*A*k,.22))break}
@@ -452,8 +461,8 @@ const MASS={};let VK=null,vkRest=0;
 if(D.verkehr&&window.Verkehr2){for(const f of D.verkehr.fz.fahrzeuge)MASS[f.id]=f;const{Sim,Blase}=window.Verkehr2;VK={sim:new Sim(D.verkehr.netz,{saat:1})};VK.bl=new Blase(VK.sim,D.verkehr.beleg,{stunde:+(Q.get('uhr')??14),sicht:+(Q.get('vsicht')??60),fahrzeuge:D.verkehr.fz});VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}
 // Verkehr Karte 3 (18.11., Auftrag 2026-11-18-0048): Fundament mit festem Spielschritt, Rechenkern src/k3/verkehr.js, Blase um den Spieler; nur wenn die Datei ihn mitbringt
 let K3W=null,K3V=null,K3F=null,k3sprung=()=>{};const K3AMP=[];
-function k3kegel(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}   // nur der Blickkegel (Fußgänger: rundum zählt dort 30 m)
-function k3sicht(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d<60)return true;if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}
+function k3kegel(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===3&&d<Math.max(60,(flug.y-steht)*1.2))return true;if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}   // nur der Blickkegel (Fußgänger: rundum zählt dort 30 m)
+function k3sicht(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===3&&d<Math.max(60,(flug.y-steht)*1.2))return true;if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d<60)return true;if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}
 if(D.k3v&&window.K3&&window.K3.Verkehr3){const{Verkehr,Blase}=window.K3.Verkehr3;K3W=new window.K3.Welt({saat:+(Q.get('saat')??1)});K3W.uhr.stelle(+(Q.get('uhr')??14));K3W.spieler={x:sp.x,y:sp.z,blick:0};
  K3V=new Verkehr(D.k3v.netz,{sichtbar:p=>k3sicht(p,K3W.spieler),neuesZiel:a=>{a.weg=[];a.ziel=null}});const BL3=new Blase(K3V,{beleg:D.k3v.beleg,viertel:D.k3v.viertel,sichtbar:k3sicht,faktor:+(Q.get('dichte')??1)});
  K3W.melde_an('blase','stadt',BL3);K3W.melde_an('verkehr','verkehr',K3V);K3V.zufall=K3W.zufall.strang('wunsch');
@@ -485,7 +494,7 @@ function fahren(dt){const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.Ke
  sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;if(Math.abs(k.v)>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}
 function einAus(){if(imAuto){const k=imAuto;if(Math.abs(k.v)>2)return;const rx=Math.cos(k.b),rz=Math.sin(k.b);for(const s of[-1,1]){const x=k.x+rx*s*(k.B/2+.75),z=k.z+rz*s*(k.B/2+.75);if(gang(x,z,.38)&&!autoImWeg(x,z,.38,k)){sp.x=x;sp.z=z;k.v=0;imAuto=null;return}}return}
  let best=null,bd=3.4;for(const k of karren){const d=Math.hypot(k.x-sp.x,k.z-sp.z);if(d<bd){bd=d;best=k}}if(best&&!sp.luft){imAuto=best;AL=null}}
-function verkehrSchritt(dt){if(K3W){K3W.spieler.x=sp.x;K3W.spieler.y=sp.z;K3W.spieler.blick=(kam.modus===0?sp.blick:kam.gier)-Math.PI/2;K3V.hindernisse=[{x:sp.x,y:sp.z,r:imAuto?2.4:.5}];K3W.vorlauf(dt)}
+function verkehrSchritt(dt){if(K3W){const fm=flugMitte();K3W.spieler.x=fm.x;K3W.spieler.y=fm.z;K3W.spieler.blick=(kam.modus===0?sp.blick:kam.gier)-Math.PI/2;K3V.hindernisse=[{x:sp.x,y:sp.z,r:imAuto?2.4:.5}];K3W.vorlauf(dt)}
  if(!VK)return;const px=sp.x/FM,pz=sp.z/FM,v=imAuto?imAuto.v/FM:0;VK.bl.setze(px,pz,Math.sin(sp.blick)*v,-Math.cos(sp.blick)*v);vkRest+=dt;let n=0;
  while(vkRest>=.1&&n++<3){vkRest-=.1;
   // Verkehr sieht den Spieler und dessen Auto nicht von selbst: wer ihn dicht vor sich hat, bleibt stehen
@@ -496,7 +505,7 @@ const LEUTE=[],LEUTE_MAX=+(Q.get('leute')??26);let leuteT=0,lz=7;const zuf=()=>(
 function gehwegBei(x,z){const t=typ(x,z);return t===2&&!blockiert(x,z,.3)}
 const K3TON=[[.95,.86,.8],[.8,.82,.9],[.9,.9,.78],[.75,.86,.8],[1,.8,.78],[.86,.8,.95],[.8,.78,.74],[.96,.94,.9]];
 function leuteSchritt(dt){if(K3F){LEUTE.length=0;for(const m of K3F.leute){const q=K3F.lage(m),geht=!(K3F.K[m.e][2]==='uebergang'&&m.s===0&&!m.quert);if(geht)m.ph=(m.ph||0)+dt*7*m.v/1.3;
-   if(Math.abs(q.x-sp.x)+Math.abs(q.y-sp.z)>170)continue;LEUTE.push({x:q.x,z:q.y,b:Math.atan2(Math.cos(q.a),-Math.sin(q.a)),ph:m.ph||0,geht:geht?1:0,ton:K3TON[m.farbe%8],y:bodenY(q.x,q.y)})}return}   // Karte 3: Läufer aus dem Rechenkern, nur gezeichnet
+   {const fm=flugMitte();if(Math.abs(q.x-fm.x)+Math.abs(q.y-fm.z)>170)continue}LEUTE.push({x:q.x,z:q.y,b:Math.atan2(Math.cos(q.a),-Math.sin(q.a)),ph:m.ph||0,geht:geht?1:0,ton:K3TON[m.farbe%8],y:bodenY(q.x,q.y)})}return}   // Karte 3: Läufer aus dem Rechenkern, nur gezeichnet
  leuteT+=dt;
  if(LEUTE.length<LEUTE_MAX&&leuteT>.2){leuteT=0;for(let v=0;v<8;v++){const w=zuf()*6.283,d=30+zuf()*50,x=sp.x+Math.cos(w)*d,z=sp.z+Math.sin(w)*d;if(!(x>3&&z>3&&x<WX-3&&z<WZ-3&&gehwegBei(x,z)))continue;LEUTE.push({x,z,b:zuf()*6.283,ph:zuf()*4,v:1+zuf()*.6,ton:[.82+zuf()*.3,.8+zuf()*.3,.78+zuf()*.34],warte:0,y:bodenY(x,z)});break}}
  for(let i=LEUTE.length-1;i>=0;i--){const p=LEUTE[i],d=Math.hypot(p.x-sp.x,p.z-sp.z);if(d>120){LEUTE.splice(i,1);continue}
