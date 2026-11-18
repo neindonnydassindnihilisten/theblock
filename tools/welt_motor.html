@@ -418,6 +418,7 @@ function zeichne(dt){
  autoV=[];for(const k of karren){if(imAuto===k&&kam.modus===2)continue;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f)}
  if(VK)for(const c of VK.sim.autos){const q=VK.sim.lage(c),m=MASS[c.typ]||{laenge_m:4.3,breite_m:1.7,hoehe_m:1.45},x=q.x*FM,z=q.y*FM;if(Math.abs(x-eye[0])+Math.abs(z-eye[2])>900)continue;kasten(x,bodenY(x,z),z,q.a+Math.PI/2,m.laenge_m,m.breite_m,m.hoehe_m,c.fraktion==='Polizei'?[.2,.5,.3]:AFARBE[c.id%AFARBE.length])}
  if(K3V){for(const c of K3V.autos){const q=K3V.koerper(c);if(Math.abs(q.x-eye[0])+Math.abs(q.y-eye[2])>700)continue;const L=c.l,B=L>6?2.4:L<2.5?.8:1.75,Hh=L>6?2.9:L<2.5?1.2:1.45;kasten(q.x,bodenY(q.x,q.y),q.y,q.a+Math.PI/2,L,B,Hh,AFARBE[c.nr%AFARBE.length])}
+  for(const m of K3AMP){if(Math.abs(m.x-eye[0])+Math.abs(m.y-eye[2])>300)continue;const li=K3V.licht(m.bogen),y0=bodenY(m.x,m.y);klotz(m.x,y0,m.y,m.b,.16,.16,0,3.1,[.36,.37,.38]);klotz(m.x,y0,m.y,m.b,.34,.34,2.2,3.1,li==='gruen'?[.2,.85,.3]:li==='gelb'?[1,.78,.15]:[.95,.18,.15])}
   for(const p of D.k3v.netz.parken){if(Math.abs(p.x-eye[0])+Math.abs(p.y-eye[2])>230||K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}
  if(autoV.length){if(!autoB)autoB=puffer(new Float32Array(8*6),true);const f=new Float32Array(autoV);setz(P_FARBE);gl.uniform1f(gl.getUniformLocation(P_FARBE,'karo'),0);gl.bindVertexArray(autoB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,autoB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++}
  // Passanten
@@ -440,6 +441,8 @@ function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;schri
 // Autos sind vorerst Kästen (Karosserie + Kabine) in Maßen aus daten/fahrzeuge.json. Vorwärts = (sin b, -cos b).
 const AFARBE=[[.56,.6,.63],[.8,.76,.64],[.42,.5,.45],[.68,.36,.3],[.3,.37,.5],[.84,.82,.78],[.5,.42,.35],[.37,.39,.41],[.72,.66,.4],[.5,.56,.36]];
 let autoB=null,autoV=[];
+function klotz(x,y,z,b,L,B,y0,y1,c){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx,P=(l,q,yy)=>[x+fx*l+rx*q,yy,z+fz*l+rz*q],w=B/2,e=[P(-L/2,-w,y+y0),P(L/2,-w,y+y0),P(L/2,w,y+y0),P(-L/2,w,y+y0),P(-L/2,-w,y+y1),P(L/2,-w,y+y1),P(L/2,w,y+y1),P(-L/2,w,y+y1)],   /* schlichter Quader (Ampel-Platzhalter) */
+ fl=(a,b2,c2,d,h)=>{for(const q of[a,b2,c2,a,c2,d])autoV.push(q[0],q[1],q[2],0,-100,c[0]*h,c[1]*h,c[2]*h)};fl(e[4],e[5],e[6],e[7],1.05);fl(e[0],e[1],e[5],e[4],.78);fl(e[3],e[2],e[6],e[7],.92);fl(e[1],e[2],e[6],e[5],.86);fl(e[0],e[3],e[7],e[4],.7)}
 function kasten(x,y,z,b,L,B,H,f){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx,
  box=(l0,l1,w,y0,y1,c)=>{const P=(l,q,yy)=>[x+fx*l+rx*q,yy,z+fz*l+rz*q],e=[P(l0,-w,y0),P(l1,-w,y0),P(l1,w,y0),P(l0,w,y0),P(l0,-w,y1),P(l1,-w,y1),P(l1,w,y1),P(l0,w,y1)],
   fl=(a,b2,c2,d,h)=>{for(const q of[a,b2,c2,a,c2,d])autoV.push(q[0],q[1],q[2],0,-100,c[0]*h,c[1]*h,c[2]*h)};
@@ -448,16 +451,23 @@ function kasten(x,y,z,b,L,B,H,f){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=
 const MASS={};let VK=null,vkRest=0;
 if(D.verkehr&&window.Verkehr2){for(const f of D.verkehr.fz.fahrzeuge)MASS[f.id]=f;const{Sim,Blase}=window.Verkehr2;VK={sim:new Sim(D.verkehr.netz,{saat:1})};VK.bl=new Blase(VK.sim,D.verkehr.beleg,{stunde:+(Q.get('uhr')??14),sicht:+(Q.get('vsicht')??60),fahrzeuge:D.verkehr.fz});VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}
 // Verkehr Karte 3 (18.11., Auftrag 2026-11-18-0048): Fundament mit festem Spielschritt, Rechenkern src/k3/verkehr.js, Blase um den Spieler; nur wenn die Datei ihn mitbringt
-let K3W=null,K3V=null,K3F=null,k3sprung=()=>{};
+let K3W=null,K3V=null,K3F=null,k3sprung=()=>{};const K3AMP=[];
+function k3kegel(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}   // nur der Blickkegel (Fußgänger: rundum zählt dort 30 m)
 function k3sicht(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d<60)return true;if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}
 if(D.k3v&&window.K3&&window.K3.Verkehr3){const{Verkehr,Blase}=window.K3.Verkehr3;K3W=new window.K3.Welt({saat:+(Q.get('saat')??1)});K3W.uhr.stelle(+(Q.get('uhr')??14));K3W.spieler={x:sp.x,y:sp.z,blick:0};
  K3V=new Verkehr(D.k3v.netz,{sichtbar:p=>k3sicht(p,K3W.spieler),neuesZiel:a=>{a.weg=[];a.ziel=null}});const BL3=new Blase(K3V,{beleg:D.k3v.beleg,viertel:D.k3v.viertel,sichtbar:k3sicht,faktor:+(Q.get('dichte')??1)});
  K3W.melde_an('blase','stadt',BL3);K3W.melde_an('verkehr','verkehr',K3V);K3V.zufall=K3W.zufall.strang('wunsch');
  for(const p of D.k3v.netz.parken)if(window.K3.wuerfel(p.id,K3W.uhr.tag)<.5)K3V.belegt.set(p.id,'fest');   // rund die Hälfte der Bordsteinplätze belegt (20:32 „etwas voller“), fest je Platz und Tag
  // Fußgänger auf dem Gehwegnetz (src/k3/fuss.js), Stufe 'leute' vor dem Verkehr; ?leute=0 schaltet sie ab, ?leute=2 doppelt so viele
- if(D.k3f&&window.K3.Fuss){K3F=new window.K3.Fuss(D.k3f,K3V,{zufall:K3W.zufall.strang('fuss'),sichtbar:k3sicht,blase:BL3,faktor:+(Q.get('leute')??1)});K3W.melde_an('fuss','leute',K3F)}
+ if(D.k3f&&window.K3.Fuss){K3F=new window.K3.Fuss(D.k3f,K3V,{zufall:K3W.zufall.strang('fuss'),sichtbar:k3sicht,kegel:k3kegel,blase:BL3,faktor:+(Q.get('leute')??1)});K3W.melde_an('fuss','leute',K3F)}
  k3sprung=()=>{for(const a of [...K3V.autos])K3V.entferne(a);BL3.z.n=0;if(K3F){K3F.leute.length=0;K3F.z.n=0}};   // nach einem Sprung die Umgebung auf einen Schlag füllen (außer Sicht, wie beim Start)
- window.__k3=()=>({W:K3W,V:K3V,B:BL3,F:K3F,sprung:k3sprung})}
+ // Ampeln als Rohbau-Platzhalter (18.11. nachts): je Zufahrt einer Ampel-Kreuzung eine Säule am nächsten Gehweg-Punkt der Haltelinie, Kopf in der Farbe des Lichts (Gerade, sonst erster Bogen der rechten Spur)
+ K3AMP.length=0;if(D.k3f){const GP=D.k3f.punkte,gitter=new Map();GP.forEach((p,i)=>{const k=Math.floor(p[0]/10)+','+Math.floor(p[1]/10);(gitter.get(k)||gitter.set(k,[]).get(k)).push(p)});
+  for(const r of D.k3v.netz.richtungen){if(!K3V.phasen[r.nach])continue;const sp_=r.spuren[r.spuren.length-1],P=sp_.p,e=P[P.length-1],v=P[P.length-2]||P[0];
+   const bo=D.k3v.netz.boegen.filter(b=>b.von[0]===r.id&&b.von[1]===sp_.i),bg=bo.find(b=>b.art==='gerade')||bo[0];if(!bg)continue;
+   let best=null,bd=9;const gx=Math.floor(e[0]/10),gy=Math.floor(e[1]/10);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const q of gitter.get((gx+dx)+','+(gy+dy))||[]){const d=Math.hypot(q[0]-e[0],q[1]-e[1]);if(d<bd&&d>1.8){bd=d;best=q}}
+   if(best)K3AMP.push({x:best[0],y:best[1],b:Math.atan2(v[0]-e[0],-(v[1]-e[1])),bogen:bg.id})}}
+ window.__k3=()=>({W:K3W,V:K3V,B:BL3,F:K3F,sprung:k3sprung,ampeln:K3AMP})}
 // eigene Autos (stehen am Bahnhof und auf dem Stellplatz am Kesselhaus)
 const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||3.6,B:a[4]||1.5,H:a[5]||1.44,f:AFARBE[(i*3+1)%AFARBE.length],n:a[6]||'Auto'}));
 let imAuto=null,fTaste=false;

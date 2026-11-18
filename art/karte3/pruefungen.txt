@@ -1,20 +1,20 @@
-Sammellauf Karte 3, 18.11.2026 04:10 (312 s) – ohne Browser-Tests (--motor)
-Netz (S-Regeln, Blöcke, Sonderflächen)       ok                                    30 s   Netz Karte 3: in Ordnung
-Geometrie Stand L2 (P1–P15)                  Befunde     8                         10 s   ERGEBNIS: nicht eingehalten: P3, P4, P5, P10, P12, P13, P14, P15
-Wasser in der Spieldatei (m² falsch)         Befunde  1610                         13 s   weiteste Stellen: [[253.4, 1761.6, 'land', 1.63], [151.6, 1761.6, 'land', 1.62], [1626.6, 2043.4, 'wasser', 1.
-Häuser H1–H26                                Befunde    84                         34 s        Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}
+Sammellauf Karte 3, 18.11.2026 04:43 (316 s) – ohne Browser-Tests (--motor)
+Netz (S-Regeln, Blöcke, Sonderflächen)       ok                                    32 s   Netz Karte 3: in Ordnung
+Geometrie Stand L2 (P1–P15)                  Befunde     8 (letzter Lauf 8)        10 s   ERGEBNIS: nicht eingehalten: P3, P4, P5, P10, P12, P13, P14, P15
+Wasser in der Spieldatei (m² falsch)         Befunde  1610 (letzter Lauf 1610)     14 s   weiteste Stellen: [[253.4, 1761.6, 'land', 1.63], [151.6, 1761.6, 'land', 1.62], [1626.6, 2043.4, 'wasser', 1.
+Häuser H1–H26                                Befunde    84 (letzter Lauf 84)       35 s        Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}
 Läden L1–L22                                 ok                                     1 s   Summe {'gesamt': 342, 'je_lage': {'eigener_bau': 7, 'haus': 302, 'flaeche': 4, 'ladenzeile': 14, 'flaeche_frei
 Spurnetz V1–V15                              Befunde   101 (letzter Lauf 101)       5 s   Spurnetz: 101 Befunde
-Spurnetz Gegenprobe                          ok                                    48 s   Gegenprobe (jede Prüfung muss anschlagen): {'V1': True, 'V3': True, 'V2': True, 'V6': True, 'V11': True, 'V4':
+Spurnetz Gegenprobe                          ok                                    49 s   Gegenprobe (jede Prüfung muss anschlagen): {'V1': True, 'V3': True, 'V2': True, 'V6': True, 'V11': True, 'V4':
 Gehwege G1–G7                                ok                                    15 s   Gehwege: in Ordnung
-Gehwege Gegenprobe                           ok                                   100 s   Gegenprobe (jede Prüfung muss anschlagen): {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': 
+Gehwege Gegenprobe                           ok                                   102 s   Gegenprobe (jede Prüfung muss anschlagen): {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': 
 Bevölkerung B1–B12                           ok                                     1 s   Bevölkerung: in Ordnung
-Bevölkerung Gegenprobe                       ok                                     8 s   Gegenprobe (jede Prüfung muss anschlagen): {'B1': True, 'B2': True, 'B3': True, 'B4': True, 'B5': True, 'B6': 
+Bevölkerung Gegenprobe                       ok                                     7 s   Gegenprobe (jede Prüfung muss anschlagen): {'B1': True, 'B2': True, 'B3': True, 'B4': True, 'B5': True, 'B6': 
 Fundament F1–F9                              ok                                     0 s   Fundament: alle Prüfungen bestanden
 Benannte, eine Spielwoche                    ok                                     1 s   Woche gerechnet in 0.8 s; Werktag je Stunde unterwegs: 0:1 1:6 2:0 3:0 4:0 5:119 6:186 7:255 8:89 9:41 10:51 1
 Verkehr um den Spieler                       ok                                     9 s   ok     unmögliche Bremsung (über 9,5 m/s²) 0
 Fußgänger mit Verkehr                        ok                                    14 s   FUSS: ok
-Fußgänger Gegenprobe                         ok                                    14 s   GEGENPROBE: schlägt an
-Rechenzeit Verkehr                           ok                                     4 s   LEISTUNG: ok
-Sturzkarte der Spieldatei                    ok                                     5 s   Bild: /tmp/k3-sturz.png
+Fußgänger Gegenprobe                         ok                                    13 s   GEGENPROBE: schlägt an
+Rechenzeit Verkehr                           ok                                     3 s   LEISTUNG: ok
+Sturzkarte der Spieldatei                    ok                                     4 s   Bild: /tmp/k3-sturz.png
 SAMMELLAUF: ok (Befunde siehe oben, keine mehr als im letzten Lauf)

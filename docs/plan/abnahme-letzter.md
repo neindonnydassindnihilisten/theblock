@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht"
 
-**16 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**18 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -25,6 +25,8 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | 17 | Spieldatei bekommt das volle Spurnetz (F58); Motor-Test vergleicht Netz in der Datei mit dem vollen | ✔ erfüllt | 1 |
 | 18 | Freigaberegel G13 für lange Fahrzeuge an nahen Bögen | ✔ erfüllt | 2 |
 | 19 | Sammellauf Karte 3 (alle Prüfer und Tests in einem Befehl, Vergleich mit dem letzten Lauf) | ✔ erfüllt | SAMMELLAUF: ok (Befunde siehe oben, keine mehr als im letzten Lauf) |
+| 20 | Ampeln als Platzhalter (Säule mit farbigem Kopf) an allen 19 Ampel-Kreuzungen | ✔ erfüllt | 1 |
+| 21 | Spurwechsel beachtet das Heck eines eingebogenen Wagens; Fußgänger starten nur mit 3 s Rest-Grün | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |

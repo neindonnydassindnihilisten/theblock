@@ -14,6 +14,8 @@ const { chromium } = require('playwright');
   if (hat) { const { Verkehr } = require('../src/k3/verkehr.js'); const N = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../art/karte3/spurnetz.json')));
     const voll = new Verkehr(N, {}); const soll = { gegen: voll.gegen.size, einspurig: N.richtungen.filter(r => r.einspurig).length, nahLang: voll.nahLang.size, segmente: voll.seg.size, parken: N.parken.length };
     const ist = await p.evaluate(() => { const { V } = __k3(); return { gegen: V.gegen.size, einspurig: V.N.richtungen.filter(r => r.einspurig).length, nahLang: V.nahLang.size, segmente: V.seg.size, parken: V.N.parken.length }; });
+    const amp = await p.evaluate(() => { const A = __k3().ampeln || []; return { zahl: A.length, knoten: new Set(A.map(m => __k3().V.N.boegen[m.bogen].knoten)).size }; });
+    console.log('Ampel-Platzhalter', JSON.stringify(amp)); if (amp.knoten < Object.keys(N.phasen).length) f.push('Ampel-Platzhalter nicht an jeder Ampel: ' + JSON.stringify(amp) + ' von ' + Object.keys(N.phasen).length + ' Ampeln');
     console.log('Netz in der Datei', JSON.stringify(ist), 'voll', JSON.stringify(soll)); if (JSON.stringify(ist) !== JSON.stringify(soll)) f.push('Netz in der Datei weicht vom Spurnetz ab: ' + JSON.stringify(ist) + ' statt ' + JSON.stringify(soll)); }
   const erg = [];
   if (hat && !f.length) {

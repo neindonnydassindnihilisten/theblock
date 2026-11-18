@@ -46,6 +46,9 @@
 
 13. **Fußgänger** (03:25): Zahl nach San Andreas („leute“) × Gehweg-Meter im Umkreis 140 m ÷ 1 500 (eigene Eichung); erzeugt ungesehen im Ring 70–140 m, entfernt ungesehen ab 160 m; gehen 1,1–1,6 m/s und 0,3–0,8 m rechts der Linie; Tür 8 %, Übergang 60 % Gewicht gegen Gehweg; nach 40 s ohne Lücke umdrehen. Fußwege aus dem Lageplan bekommen an jeder Fahrbahn einen Übergang (`gehwege3.py`; 79 Wege – vorher liefen sie ohne Übergang über die Straße, der Prüfer G3 nahm Fußwege aus).
 
+15. **Sicht für Fußgänger:** rundum 30 m, darüber der Blickkegel (Autos: rundum 60 m). Erzeugt im Ring 35–110 m, entfernt ab 130 m (Vorbild GTA 3: Fußgänger entstehen 40–50 m entfernt, `re3-studie.md` 7.1). Nach Start oder Sprung füllt sich die Umgebung auf einen Schlag ab 15 m, auch im Bild (der Bildwechsel verdeckt es). Der Test misst „im Bild“ mit derselben Sicht – das ist eine Wahl, keine Messung der echten Kamera.
+16. **Ampeln als Platzhalter:** graue Säule am nächsten Gehweg-Punkt der Haltelinie je Zufahrt, Kopf in der Farbe des Lichts (Geradeaus-Bogen der rechten Spur). Form und Aussehen sind Platzhalter – das echte Aussehen fragt der Bauzettel Einkleiden.
+
 14. **Lange Fahrzeuge an Knoten (G13):** Bögen am selben Knoten unter 3,6 m Abstand, die keine Feinde sind, sperren einander, wenn einer der beiden Wagen über 6 m lang ist (Lkw-Sehne schneidet die Kurve; gefunden im Fußgänger-Test). Grenze 3,6 m eigene Wahl: Lkw 2,4 m + Pkw 1,75 m halbe Breiten plus Ausschwenken.
 
 ## 4. Woran fertig (Stand 18.11., 02:49; Messwerte in `art/karte3/*-pruefung.txt`, `art/karte3/verkehr-blase-messung.txt`)

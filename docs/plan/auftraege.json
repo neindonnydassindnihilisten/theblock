@@ -20293,6 +20293,34 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 20,
+     "text": "Ampeln als Platzhalter (Säule mit farbigem Kopf) an allen 19 Ampel-Kreuzungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Ampel-Platzhalter {\"zahl\":66,\"knoten\":19}' art/karte3/verkehr-motor-messung.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 21,
+     "text": "Spurwechsel beachtet das Heck eines eingebogenen Wagens; Fußgänger starten nur mit 3 s Rest-Grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'let heck = Infinity' src/k3/verkehr.js; grep -c 'fussGruen(e\\[4\\], 3)' src/k3/fuss.js",
+       "erwartet": [
+        "1\\n1"
+       ]
+      }
+     ]
     }
    ],
    "status": "teilweise",
