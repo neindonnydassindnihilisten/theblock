@@ -16,6 +16,7 @@ if __name__ == '__main__':
     shutil.rmtree(ord_, ignore_errors=True); shutil.copytree('art/karte3/l3', ord_)
     K = json.load(open(os.path.join(ord_, 'karte.json'))); D = json.load(open('art/karte3/geo/stand-l2.json'))
     SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(-2.5)          # Sprungpunkt mitten auf dem Gehweg oder der Fahrbahn
+    if H.get('ersetzt'): K['koerper'] = [b for b in K['koerper'] if b.get('n') not in H['ersetzt']]     # Platzhalter, die ein Sonderbau ersetzt (Bahnhof, Auftrag 2026-11-18-1847)
     for k in H['koerper']:
         K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1,
                                  **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn'], **({'fh': k['fh']} if k.get('fh') else {})} if k.get('f') and len(k['p']) == 4 else {})))
@@ -40,6 +41,11 @@ if __name__ == '__main__':
         for o in (H.get('sonder_orte') or {}).get('Kesselhaus', []):
             neu.append(dict(n='Test: Sonderbau – Kesselhaus ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SB + ' Hier: ' + o['was'] + '.',
                             fehlt='Bilder, Fenster, Schrift, Walmdach, Garten (Bäume, Beete), Innenraum (Dampfmaschine, Empore), Bahnhof und die acht Sonderflächen'))
+        SBB = ('Bahnhof (Probe, Rohbau nach Dresden-Neustadt, halb so groß): Empfangsgebäude aus Backstein 100 m an der Bahnparallele, Mittelhalle mit Giebel zum Vorplatz, '
+               'Damm am Bahnhof 34 m breit mit Mittel- und Hausbahnsteig (120 m) unter einer Halle; Bahnhofsvorplatz. Flache Farben, keine Fenster, keine Treppen oder Tunnel zu den Bahnsteigen.')
+        for o in (H.get('sonder_orte') or {}).get('Bahnhof', []):
+            neu.append(dict(n='Test: Sonderbau – Bahnhof ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SBB + ' Hier: ' + o['was'] + '.',
+                            fehlt='Bilder, Fenster, Uhr, Treppen und Tunnel, Züge, Straßenbahn am Vorplatz, die acht Sonderflächen'))
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)

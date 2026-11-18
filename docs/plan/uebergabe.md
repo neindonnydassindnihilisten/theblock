@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 79, 18.11.2026, 18:42)
+# THE BLOCK – Übergabe (Fassung 80, 18.11.2026, 19:20)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,13 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Kesselhaus Runde 4 zum Ansehen; Bahnhof-Entwurf mit drei Fragen (18.11., 18:32–18:42, Auftrag 2026-11-18-1832, „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch. 2. Ja, auf jeden Fall mit Torbogen und Name. 3. Ja und ja 4. egal“)
+## Jetzt: Kesselhaus in der Stadt; Bahnhof Probe 1 nicht baureif; Vorplatz zurückgestellt (18.11., 18:47–19:20, Auftrag 2026-11-18-1847, „Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?“)
+- **Kesselhaus ist in der Hauptspieldatei** `dist/der-block-karte3.html`: `stadt.py` ruft `sonderbauten.py` und `pruef_sonder.py` (ohne Befund). Häuser und Läden unverändert, Sturzkarte 0, Ladetest ok.
+- **Vorplatz zurückgestellt:** im Generator gebaut und gemessen (Vorplatz 9 464 m², alle 72 Hand-Blöcke passen dank stabiler Block-Nummern in `geo_bloecke.py`), aber `laeden.py` verteilt dann alle Läden der Stadt neu (rund 120 umgezogen, 124 Namen getauscht). Zeile in `lage.py` auskommentiert, Daten wie vorher. **Frage:** Läden zuerst stabil machen (Vorschlag) oder Umverteilung einmal hinnehmen.
+- **Bahnhof Probe 1** (`sonderbauten.py --bahnhof`, `dist/der-block-karte3-probe-bahnhof.html`, Bilder `art/karte3/probe-bahnhof/`): Prüfung B1–B5 vorher, ohne Befund; zweiter Prüfer nicht baureif (Liste im Bauzettel, Abschnitt „Kesselhaus in der Stadt; Vorplatz zurückgestellt; Probe Bahnhof Runde 1“). Farbe Backstein als Vorschlag (Stralsund Hbf 1905).
+- **Nächster Schritt:** Antwort zu den Läden; dann Bahnhof Runde 2 (Mittelhalle nach Vorbild skaliert, zwei Mittelbahnsteige, zwei Eingänge, Übergang des Damms), zweiter Prüfer, Okay, Stadt.
+
+## Vorher: Kesselhaus Runde 4 (18.11., 18:32–18:42, Auftrag 2026-11-18-1832)
 - **Kesselhaus Runde 4:** Kopfbau 22 × 30 m, 9 m (vorher 32 × 39 m, 15 m); gelber Nebenbau darunter (First 8,2 m); Werkstor 12 m mit Torbogen „Hörma und Söhne“ (4,5 m licht). Prüfung `pruef_sonder.py` Fassung 3 vorher (Ausgangswert `sonder-ausgangswert-r4.txt`), ohne Befund, Gegenprobe acht Fassungen. Zweiter Prüfer Runde 4: nicht baureif nur wegen B – Fassade und Torbogen 1925 zwischen Schornstein und gelbem Bau sind von vorn nicht zu sehen (Frage, ob wichtig). Probedatei `dist/der-block-karte3-probe-sonderbauten.html`; Hauptspieldatei unverändert.
 - **Bahnhof:** Entwurf in `bauzettel-sonderbauten-k3.md` („Bahnhof – Entwurf zum Okay“): Empfangsgebäude 100 m nach Dresden-Neustadt (177 m), Damm am Bahnhof auf 30 m mit zwei Bahnsteigen und Halle, Vorplatz aus `lage.json` als Platz im Generator (Block 181 weg, Block 165 bis 1180; ganze Kette neu). Drei Fragen: Größe, Damm-Verbreiterung, Farbe.
 - **Nächster Schritt:** Projektinhaber sieht Runde 4 an (Okay → `stadt.py` ruft `sonderbauten.py`, Ladetest, Sturzkarte) und beantwortet die drei Bahnhof-Fragen; dann Prüfung B1–B5 vor dem Bau, Probe, zweiter Prüfer.

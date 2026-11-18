@@ -152,6 +152,29 @@ def baue(K, L):
 def _ring(c): return [[round(x, 2), round(y, 2)] for x, y in c.coords]
 def _vl(g): return [[_ring(t.exterior)] + [_ring(i) for i in t.interiors] for t in _teile(g)]     # je Vieleck: Außenring, dann Löcher
 
+def stabile_nummern(st, alt):
+    """Block-Nummern bleiben, wenn sich nur einzelne Blöcke ändern (Auftrag 2026-11-18-1847: der Bahnhofsvorplatz verschob alle Nummern; hand.json, Teilung und
+    Häuser verweisen auf sie): gleicher Block (Unterschied ≤ 1 m²) behält seine Nummer; ein geänderter Block die des alten mit der größten Überdeckung
+    (≥ 50 % des neuen, nur einmal vergeben); neue Blöcke bekommen Nummern hinter der höchsten alten."""
+    A = {}
+    for b in alt['bloecke']:
+        p = b['p']; A[b['id']] = shapely.make_valid(shapely.MultiPolygon([Polygon(r[0], r[1:]) for r in p]) if isinstance(p[0][0][0], list) else Polygon(p[0], p[1:]))
+    baum = shapely.STRtree(list(A.values())); ids = list(A.keys()); vergeben = set(); neu = []; z = dict(gleich=0, geaendert=0, neu=0, weg=0)
+    for b in st['bloecke']:
+        kand = [ids[i] for i in baum.query(b['P'])]
+        gl = [i for i in kand if i not in vergeben and A[i].symmetric_difference(b['P']).area <= 1.0]
+        if gl: b['id'] = gl[0]; vergeben.add(gl[0]); z['gleich'] += 1
+        else: neu.append((b, kand))
+    rest = []
+    for b, kand in neu:
+        ue = sorted(((A[i].intersection(b['P']).area, i) for i in kand if i not in vergeben), reverse=True)
+        if ue and ue[0][0] >= .5 * b['P'].area: b['id'] = ue[0][1]; vergeben.add(ue[0][1]); z['geaendert'] += 1
+        else: rest.append(b)
+    nid = max(ids) + 1
+    for b in rest: b['id'] = nid; nid += 1; z['neu'] += 1
+    z['weg'] = len(set(ids) - vergeben); st['bloecke'].sort(key=lambda b: b['id'])
+    return z
+
 def schreibe(st, datei):
     D = dict(strassenraum=_vl(st['strassenraum']), wasser=_vl(st['wasser']), bahn=_vl(st['bahn']), gruen=_vl(st['gruen']),
              bloecke=[dict(id=b['id'], nutzung=b['nutzung'], viertel=b['viertel'], p=_vl(b['P']), **{k: b[k] for k in ('sonder', 'platz', 'anteil') if b.get(k) is not None})
@@ -162,4 +185,6 @@ if __name__ == '__main__':
     import shapely.ops
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
     K = json.load(open('art/karte3/karte.json')); L = json.load(open('art/karte3/lage.json'))
-    st, z = baue(K, L); schreibe(st, 'art/karte3/geo/stand-l1.json'); print(json.dumps(z))
+    st, z = baue(K, L)
+    if os.path.exists('art/karte3/geo/stand-l1.json'): z['nummern'] = stabile_nummern(st, json.load(open('art/karte3/geo/stand-l1.json')))
+    schreibe(st, 'art/karte3/geo/stand-l1.json'); print(json.dumps(z))

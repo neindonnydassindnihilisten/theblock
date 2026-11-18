@@ -21263,6 +21263,88 @@
    ],
    "status": "teilweise",
    "pruefer_runde4": "nicht baureif: A, C behoben; B rechte Seite (Fassade und Torbogen 1925 von vorn verdeckt) offen als Frage; E Nebenbau überragt Kopfbau – behoben (Traufe 5 m, First 8,2 m, Prüfung S3 misst es)"
+  },
+  {
+   "id": "2026-11-18-1847",
+   "zeit": "18.11.2026, 18:47",
+   "eingetragen": "18.11.2026, 18:49",
+   "system": "generator",
+   "wortlaut": "Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?",
+   "okay": {
+    "wortlaut": "Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?",
+    "zeit": "18.11.2026, 18:47"
+   },
+   "bezug": "Kesselhaus Runde 4 (Auftrag 2026-11-18-1832) und Bahnhof-Entwurf, Fragen 1–4",
+   "deutung": "Okay Kesselhaus Runde 4 („Sieht gut aus“, „1. Passt“: rechte Seite darf so bleiben) → in die Stadt. Bahnhof: 100 m Front (2. „Wie du meinst“), Damm am Bahnhof 30 m mit zwei Bahnsteigen (3. „Passt“); Farbe (4.) beantwortet mit Vorschlag Backstein (Hansestadt-Ostsee, Vorbild Stralsund Hbf 1905), mit einem Wort änderbar. Vorplatz aus lage.json im Generator. Bahnhof erst als Probe mit zweitem Prüfer.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung Vorplatz vor dem Bau (pruef_sonder.py S5, mit --vorplatz), Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -2 art/karte3/sonder-ausgangswert-vorplatz.txt | head -1",
+       "erwartet": [
+        "S5 Befunde 1: Bahnhofsvorplatz fehlt im Stand"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus in der Stadt (stadt.py ruft sonderbauten.py), Häuser und Läden sonst unverändert, Sturzkarte 0, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/stadt-haeuser/pruefung-sonder.txt",
+       "erwartet": [
+        "SONDERBAUTEN: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c sonderbauten.py tools/karte3/stadt.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bahnhof als Probe (Prüfung B vor dem Bau, zweiter Prüfer)",
+     "status": "teilweise",
+     "fehlt": "Probe gebaut (B ohne Befund, Gegenprobe), zweiter Prüfer: nicht baureif (Mittelhalle nicht nach Vorbild-Maßen, zwei Mittelbahnsteige statt Haus- und Mittelbahnsteig, zwei Eingänge, Übergang Damm, Bahnsteigkanten); Vorplatz zurückgestellt: er verschiebt die Läden der ganzen Stadt (Frage)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -2 art/karte3/sonder-ausgangswert-bahnhof.txt | head -1",
+       "erwartet": [
+        "B Befunde 1: Bahnhof fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Vorplatz im Generator (lage.py, geo_raum.py; Block-Nummern stabil in geo_bloecke.py)",
+     "status": "teilweise",
+     "fehlt": "gebaut und gemessen (Vorplatz 9 464 m², S5 ok, 72 Hand-Blöcke übernommen), dann zurückgestellt: laeden.py verteilt bei jeder Blockänderung alle Läden neu (124 Namen getauscht, rund 120 umgezogen) – Frage an den Projektinhaber",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"# L\\['plaetze'\\].append(dict(n='Bahnhofsvorplatz'\" tools/karte3/lage.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "pruefer_bahnhof1": "nicht baureif: Damm ohne Übergang, neue Gleise ohne Anschluss, Bahnsteigkanten 2,5 m von der Gleisachse, Bahnsteighöhe über Krone statt Schiene, Mittelhalle nicht vortretend und nicht nach Vorbild-Maßen (29 × 17 × 9,6 m), ein Eingang statt zwei, Vorplatz fehlt (zurückgestellt), Hausbahnsteig statt zweitem Mittelbahnsteig, Dach der Mittelhalle vom Motor gekappt, eigene Wahl nicht vollständig genannt"
   }
  ]
 }

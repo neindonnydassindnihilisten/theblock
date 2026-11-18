@@ -52,7 +52,9 @@ def raum(K, L):
     insel = kreisel_inseln(L); S = S.difference(insel)
     PL = []
     for p in L.get('plaetze', []):
-        PL.append((p.get('art'), _vv(p['p']), p['n']))
+        q = _vv(p['p'])
+        if p.get('art') == 'vorplatz': q = q.difference(S)                   # Vorplatz (Auftrag 2026-11-18-1847): endet am Straßenraum, schneidet keine Straße (anders als der Markt)
+        PL.append((p.get('art'), q, p['n']))
     Pu = shapely.union_all([q for _, q, _ in PL]); S = S.difference(Pu)
     W = shapely.union_all([_vv(w['p']) for w in L['wasser']]).difference(S)
     b = L['bahn']; fern = LineString(b['fernbahn']['p']).buffer(DAMM_M, cap_style='flat')

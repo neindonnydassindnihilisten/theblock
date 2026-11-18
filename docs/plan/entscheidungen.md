@@ -1762,3 +1762,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „2. Ja, auf jeden Fall mit Torbogen und Name.“ – Werkstor 12 m mit Torbogen „Hörma und Söhne“.
 - „3. Ja und ja“ – Bahnhof nach Vorbild Dresden-Neustadt; der Block vor dem Damm weicht für einen Vorplatz.
 - „4. egal“ – Überstand des Kopfbaus rechts bleibt geschätzt.
+
+## 18.11.2026, 18:47 – Kesselhaus abgenommen; Bahnhof 100 m, Damm 30 m; Farbe: Vorschlag Backstein (Auftrag 2026-11-18-1847)
+- „Sieht gut aus. Weiter geht's. 1. Passt“ – Kesselhaus Runde 4 abgenommen, die rechte Seite (Fassade und Torbogen 1925 von vorn verdeckt) darf so bleiben; Kesselhaus geht in die Stadt.
+- „2. Wie du meinst“ – Bahnhof etwa 100 m Front (halb so groß wie Dresden-Neustadt). „3. Passt“ – Damm am Bahnhof auf etwa 30 m mit zwei Bahnsteigen.
+- „4. Was passt eher in das setting?“ – Vorschlag Backstein-Sichtmauerwerk wie die Bahnhöfe der Ostseestädte (Stralsund Hbf 1905); mit einem Wort änderbar.

@@ -1,14 +1,15 @@
-# Abnahme-Bericht 2026-11-18-1832 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-1847 (18.11.2026)
 
-Auftrag im Wortlaut: „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch. 2. Ja, auf jeden Fall mit Torbogen und Name. 3. Ja und ja 4. egal"
+Auftrag im Wortlaut: „Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?"
 
-**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung vorher angepasst (pruef_sonder.py Fassung 3), Ausgangswert an Runde 3 | ✔ erfüllt | SONDERBAUTEN: 3 Befunde; GEGENPROBE: schlägt an |
-| 2 | Kesselhaus Runde 4: Kopfbau kleiner und niedriger, Torbogen am Werkstor | ◐ teilweise | zweiter Prüfer Runde 4 nicht baureif: E (Nebenbau überragte den Kopfbau) behoben, nicht nachgeprüft; B (Fassade und Torbogen zwischen Schornstein und gelbem Bau von vorn nicht zu sehen) als Frage an den Projektinhaber; sein Blick auf die Bilder steht aus |
-| 3 | Bahnhof nach Dresden-Neustadt mit Vorplatz: Bauzettel mit Quellen und Annahmen | ◐ teilweise | Entwurf im Bauzettel mit drei Fragen (Größe, Damm-Verbreiterung, Farbe); Prüfung und Probe nach dem Okay |
+| 1 | Prüfung Vorplatz vor dem Bau (pruef_sonder.py S5, mit --vorplatz), Ausgangswert | ✔ erfüllt | S5 Befunde 1: Bahnhofsvorplatz fehlt im Stand |
+| 2 | Kesselhaus in der Stadt (stadt.py ruft sonderbauten.py), Häuser und Läden sonst unverändert, Sturzkarte 0, Ladetest | ✔ erfüllt | SONDERBAUTEN: ok; 1 |
+| 3 | Bahnhof als Probe (Prüfung B vor dem Bau, zweiter Prüfer) | ◐ teilweise | Probe gebaut (B ohne Befund, Gegenprobe), zweiter Prüfer: nicht baureif (Mittelhalle nicht nach Vorbild-Maßen, zwei Mittelbahnsteige statt Haus- und Mittelbahnsteig, zwei Eingänge, Übergang Damm, Bahnsteigkanten); Vorplatz zurückgestellt: er verschiebt die Läden der ganzen Stadt (Frage) |
+| 4 | Vorplatz im Generator (lage.py, geo_raum.py; Block-Nummern stabil in geo_bloecke.py) | ◐ teilweise | gebaut und gemessen (Vorplatz 9 464 m², S5 ok, 72 Hand-Blöcke übernommen), dann zurückgestellt: laeden.py verteilt bei jeder Blockänderung alle Läden neu (124 Namen getauscht, rund 120 umgezogen) – Frage an den Projektinhaber |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,12 +22,12 @@ Auftrag im Wortlaut: „1. Das Hauptgebäude ist gut, aber die Halle dahinter is
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 18:33, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 18:49, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1832 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1832 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1832 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1847 braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1847 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1847 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist vie“ (18.11.2026, 18:32) für 3 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. P“ (18.11.2026, 18:47) für 9 gesperrte Dateien |

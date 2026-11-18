@@ -30,6 +30,10 @@ if __name__ == '__main__':
         print('\n'.join(r.stdout.strip().splitlines()[-3:]))
         r = lauf([py, 'tools/karte3/pruef_laeden.py', ORD + '/laeden.json'], ausgabe=ORD + '/pruefung-laeden.txt', pflicht=False)
         print('\n'.join(r.stdout.strip().splitlines()[-2:]))
+    # Sonderbauten (Auftrag 2026-11-18-1847, Kesselhaus abgenommen 18:47): nach den Häusern, mit eigener Prüfung (Befunde brechen nicht ab)
+    lauf([py, 'tools/karte3/sonderbauten.py', ORD + '/haeuser.json', '--aus', ORD])
+    if '--ohne-pruefung' not in a:
+        r = lauf([py, 'tools/karte3/pruef_sonder.py', ORD + '/haeuser.json'], ausgabe=ORD + '/pruefung-sonder.txt', pflicht=False); print(r.stdout.strip().splitlines()[-1])
     # Verkehr (Nacht 18.11.): Spurnetz aus den Straßen, Parkplätze nicht vor Einfahrten; Bevölkerung als Daten; beides mit Prüfung
     lauf([py, 'tools/karte3/spurnetz3.py', '--haeuser', ORD + '/haeuser.json'])
     if '--ohne-pruefung' not in a:

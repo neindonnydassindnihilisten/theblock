@@ -1,0 +1,14 @@
+Kesselhaus: Grundstück 34739 m² = 50 % des Werks (69479 m²), Rest Park
+Kesselhaus: Tor 11.9 m breit bei 50 % der Front (237 m) an der Feldstraße
+Kesselhaus: Torbogen „Hörma und Söhne“ über dem Tor, 4.5 m licht
+Kesselhaus: Mauer an der Gehwegkante auf 100 % der Werkfront
+Kesselhaus: Halle 14.5 m breit, Traufe 13.0 m, First 17.2 m, Neigung 30°
+Kesselhaus: Schornstein 25.4 m, 16.3 m rechts; Turm 11.0 m links
+Kesselhaus: Kopfbau 9.0 m hoch, 5883 m³ (Hauptgebäude 5246 m³)
+Kesselhaus: Gebäude 41 m lang, 33 m breit
+Kesselhaus: Garten 94.6 % frei (Soll ≥ 90)
+S1 ok
+S2 ok
+S3 ok
+S4 ok
+SONDERBAUTEN: ok

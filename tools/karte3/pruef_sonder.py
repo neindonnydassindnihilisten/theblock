@@ -2,7 +2,8 @@
 # Fassung 3 (Auftrag 2026-11-18-1832, vor Runde 4): Kopfbau kleiner und niedriger, Torbogen am Werkstor. Fassung 2 (Auftrag 2026-11-18-1741, vor Runde 3 geschrieben): Kesselhaus nach den Fotos und den Antworten des Projektinhabers 17:41.
 """Prüft die Sonderbauten in einer Häuser-Datei (Körper mit teil = 'sonderbau', Feld 'sonder' = Name; Grundstück in H['sonder_gelaende'][Name]).
 
-Aufruf: python3 tools/karte3/pruef_sonder.py <haeuser.json> [--stand art/karte3/geo/stand-l2.json] [--gegenprobe]
+Aufruf: python3 tools/karte3/pruef_sonder.py <haeuser.json> [--stand art/karte3/geo/stand-l2.json] [--vorplatz] [--bahnhof [--karte art/karte3/l3/karte.json]] [--gegenprobe]
+  B   Bahnhof (mit --bahnhof): pruefe_bahnhof B1–B5 (Lage, Form, Bahnsteige und Halle, Eingang, Bahnsteigdamm) – Vorbild Dresden-Neustadt
   S1  Gelände: das Grundstück liegt im Werk (Gebiet aus lage.json bis an die Straßen, ohne Straßenraum) und ist halb so groß (45–55 %; Festlegung 13.11.,
       bestätigt 17:41 „2. Ja“); der Rest des Werks bleibt Park (kein Körper); jeder Körper steht nur auf dem Grundstück, nicht im Straßenraum, Wasser, Bahn, Grundstücken.
   S2  Tor und Mauer: Mauer 3,5 m ± 0,2 hoch („1. Ja“: Mauer 3,5 m direkt an der Gehwegkante) und geschlossen bis auf genau ein Tor 12 m ± 1 („großes Tor in der Mitte“),
@@ -15,7 +16,7 @@ Aufruf: python3 tools/karte3/pruef_sonder.py <haeuser.json> [--stand art/karte3/
       Schornstein 25 m ± 20 %, rund (≥ 12 Ecken), direkt am Gebäude (≤ 0,3 m); hinten ein flach gedeckter Kopfbau mit Spruchband;
       der gelbe Nebenbau bleibt unter dem Kopfbau (Foto andere-seite-FREMD.jpg); dazu laut Festlegungen (11.–13.11.) Flügel, Außentreppe, gelber Nebenbau, Werkstatt und Mauerreste.
   S4  Garten: mindestens 90 % des Grundstücks frei (geschichte.md: „schöner, alter, geräumiger Garten“; 90 % eigene Wahl).
-  S5  (eigene Werkzeuge) Sturzkarte 0 und Ladetest – laufen über tools/pruef_sturz.py und test/karte3-lade.cjs.
+  S5  Bahnhofsvorplatz aus lage.json als Platz im Stand (pruefe_vorplatz); Sturzkarte 0 und Ladetest laufen über tools/pruef_sturz.py und test/karte3-lade.cjs.
 Links und rechts wie im Motor (welt_motor.html): Blick b → vorn (sin b, −cos b), rechts (cos b, sin b); also rechts = (−vorn_y, vorn_x).
 --gegenprobe: acht verdorbene Fassungen (auf die Straße geschoben, Tor zugemauert, Mauer 2,5 m, Torbogen am Tor weg, Turm und Schornstein vertauscht, First 14 m, Kopfbau 15 m, Garten zugebaut) – jede muss ihre Prüfung verletzen.
 """
@@ -172,6 +173,99 @@ def pruefe(H, D):
     return f, z
 
 
+VORPLATZ = dict(box=(990, 1110, 1160, 1180), start=(1075.0, 1140.0))   # lage.json bahn.bahnhof.vorplatz; Startpunkt „Bahnhofsvorplatz (Start)“ (gen.py ORTE)
+
+
+def pruefe_vorplatz(D):
+    """S5 Vorplatz (Auftrag 2026-11-18-1847, „3. Ja und ja“ 18:32): Platz „Bahnhofsvorplatz“ im Stand, deckt die Fläche aus lage.json ohne Straßenraum zu ≥ 95 %;
+    kein Grundstück und kein Baublock darauf (je ≤ 1 m²); Startpunkt auf dem Platz; der Platz schneidet keine Straße (≤ 1 m² Straßenraum verloren gegenüber
+    dem Straßenraum ohne Platz – gemessen als Überlappung Platz/Straßenraum, die nach geo_raum nie sein darf)."""
+    f, z = [], []
+    SR = mp(D['strassenraum']); Z = box(*VORPLATZ['box']).difference(SR)
+    pl = [b for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']
+    if not pl: return ['Bahnhofsvorplatz fehlt im Stand'], z
+    P = shapely.union_all([mp(b['p']) if isinstance(b['p'][0][0][0], list) else shapely.make_valid(Polygon(b['p'][0], b['p'][1:])) for b in pl])
+    dk = P.intersection(Z).area / Z.area
+    if dk < .95: f.append('Vorplatz deckt nur %.0f %% der Fläche aus lage.json' % (dk * 100))
+    g = shapely.union_all([mp(x['p']) for x in D['grundstuecke']]).intersection(P).area
+    if g > 1: f.append('%.0f m² Grundstücke auf dem Vorplatz' % g)
+    bl = sum(mp(b['p']).intersection(P).area if isinstance(b['p'][0][0][0], list) else shapely.make_valid(Polygon(b['p'][0], b['p'][1:])).intersection(P).area for b in D['bloecke'] if not b.get('platz'))
+    if bl > 1: f.append('%.0f m² Baublock auf dem Vorplatz' % bl)
+    if not P.contains(Point(VORPLATZ['start'])): f.append('Startpunkt nicht auf dem Vorplatz')
+    if P.intersection(SR).area > 1: f.append('Vorplatz schneidet %.0f m² Straßenraum' % P.intersection(SR).area)
+    z.append('Vorplatz %.0f m², deckt %.0f %% der Fläche aus lage.json' % (P.area, dk * 100))
+    return f, z
+
+
+BAHNHOF = dict(box=(950, 1052, 1155, 1098), front=100.0, damm_breite=30.0, bahnsteig_hoch=.76, licht=4.0)
+# Auftrag 2026-11-18-1847: Vorbild Dresden-Neustadt (Empfangsgebäude am Fuß der hoch liegenden Gleise, Bahnsteighalle oben), halb so groß („2. Wie du meinst“: 100 m Front),
+# Damm am Bahnhof etwa 30 m mit zwei Bahnsteigen („3. Passt“); Bahngelände aus lage.json (bahn.bahnhof.p).
+
+
+def pruefe_bahnhof(H, D, krone):
+    """B1–B5 (vor dem Bau geschrieben): B1 Lage – Empfangsgebäude im Bahngelände, nicht auf Straße, Grundstück, Wasser, Südseite ≤ 1,5 m vom Straßenraum,
+    Nordseite ≤ 0,5 m am Bahnsteigdamm; B2 Form – Front 100 m ± 20 %, Mittelhalle höher als die Flügel, in der Mitte (± 5 m), Flügel gleich lang (± 1 m);
+    B3 Bahnsteige – zwei, je ≥ 100 m lang, Oberkante Dammkrone + 0,76 m ± 0,3, Halle über jedem Bahnsteig (≥ 80 % überdeckt), ≥ 4 m frei; B4 Eingang an der
+    Südwand, ≤ 20 m vom Bahnhofsvorplatz; B5 Bahnsteigdamm 30 m ± 20 % breit, Oberkante = Dammkrone ± 0,3."""
+    K = [k for k in H['koerper'] if k.get('sonder') == 'Bahnhof']; f = []; z = []
+    if not K: return ['Bahnhof fehlt'], z
+    R = lambda r: [k for k in K if k['rolle'] == r]
+    SR = mp(D['strassenraum']); WA = mp(D['wasser']); GR = shapely.union_all([mp(g['p']) for g in D['grundstuecke']]); BX = box(*BAHNHOF['box'])
+    emp = R('empfang') + R('mittelhalle'); dm = R('bahnsteigdamm')
+    if not emp or not dm: return ['Empfangsgebäude oder Bahnsteigdamm fehlt'], z
+    E = shapely.union_all([Polygon(k['p']) for k in emp]); DM = shapely.union_all([Polygon(k['p']) for k in dm])
+    # B1
+    for nm, F_ in (('Straßenraum', SR), ('Wasser', WA), ('Grundstück', GR)):
+        a = shapely.union_all([Polygon(k['p']) for k in K if not k.get('schwebend')]).intersection(F_).area
+        if a > .5: f.append('B1: %.1f m² auf %s' % (a, nm))
+    if E.difference(BX.buffer(.05)).area > .5: f.append('B1: Empfangsgebäude ragt aus dem Bahngelände')
+    x0, y0, x1, y1 = E.bounds
+    ds = SR.distance(box(x0, y1 - .1, x1, y1)); dn = DM.distance(box(x0, y0, x1, y0 + .1))
+    if ds > 1.5: f.append('B1: Südseite %.1f m vom Straßenraum' % ds)
+    if dn > .5: f.append('B1: Nordseite %.1f m vom Bahnsteigdamm' % dn)
+    # B2
+    fr = x1 - x0
+    if abs(fr - BAHNHOF['front']) > .2 * BAHNHOF['front']: f.append('B2: Front %.0f m (Soll 100 ± 20 %%)' % fr)
+    mh = R('mittelhalle'); fl = R('empfang')
+    if not mh or not fl: f.append('B2: Mittelhalle oder Flügel fehlen')
+    else:
+        hoch = lambda k: k['oben'] + (min(7, min(math.dist(k['p'][i], k['p'][(i + 1) % 4]) for i in range(4)) / 2 * math.tan(math.radians(k['fn']))) if k.get('f') == 1 else 0)
+        if max(hoch(k) for k in mh) <= max(hoch(k) for k in fl): f.append('B2: Mittelhalle nicht höher als die Flügel')
+        cm = Polygon(mh[0]['p']).centroid.x
+        if abs(cm - (x0 + x1) / 2) > 5: f.append('B2: Mittelhalle nicht in der Mitte (%.1f m daneben)' % (cm - (x0 + x1) / 2))
+        lw = [Polygon(k['p']).bounds[2] - Polygon(k['p']).bounds[0] for k in sorted(fl, key=lambda k: Polygon(k['p']).centroid.x)]
+        if len(lw) != 2 or abs(lw[0] - lw[1]) > 1: f.append('B2: Flügel nicht gleich lang (%s)' % ', '.join('%.1f' % v for v in lw))
+        z.append('Bahnhof: Front %.0f m, Mittelhalle %.1f m, Flügel %.1f m hoch' % (fr, max(hoch(k) for k in mh), max(hoch(k) for k in fl)))
+    # B3
+    bs = R('bahnsteig'); ha = R('halle')
+    if len(bs) != 2: f.append('B3: %d Bahnsteige (Soll 2)' % len(bs))
+    HA = shapely.union_all([Polygon(k['p']) for k in ha]) if ha else Polygon()
+    for k in bs:
+        P = Polygon(k['p']); b_ = P.bounds
+        if b_[2] - b_[0] < 100: f.append('B3: Bahnsteig %.0f m lang' % (b_[2] - b_[0]))
+        if abs(k['oben'] - (krone + BAHNHOF['bahnsteig_hoch'])) > .3: f.append('B3: Bahnsteig-Oberkante %.2f m (Soll %.2f)' % (k['oben'], krone + BAHNHOF['bahnsteig_hoch']))
+        if not ha or P.intersection(HA).area < .8 * P.area: f.append('B3: Bahnsteig nicht überdacht')
+        elif min(h_['unten'] for h_ in ha) - k['oben'] < BAHNHOF['licht']: f.append('B3: unter der Halle nur %.1f m frei' % (min(h_['unten'] for h_ in ha) - k['oben']))
+    # B4
+    tu = [k['tuer'] for k in emp if k.get('tuer')]; vp = [b for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']
+    if not tu: f.append('B4: kein Eingang')
+    else:
+        for t in tu:
+            if Point(t).distance(box(x0, y1 - .5, x1, y1 + .5)) > .5: f.append('B4: Eingang nicht an der Südwand')
+            if vp and shapely.union_all([mp(b['p']) for b in vp]).distance(Point(t)) > 20: f.append('B4: Eingang %.0f m vom Vorplatz' % shapely.union_all([mp(b['p']) for b in vp]).distance(Point(t)))
+    # B5
+    b_ = DM.bounds; br = b_[3] - b_[1]
+    if abs(br - BAHNHOF['damm_breite']) > .2 * BAHNHOF['damm_breite']: f.append('B5: Bahnsteigdamm %.1f m breit (Soll 30 ± 20 %%)' % br)
+    if any(abs(k['oben'] - krone) > .3 for k in dm): f.append('B5: Bahnsteigdamm-Oberkante nicht auf der Dammkrone (%.2f m)' % krone)
+    z.append('Bahnhof: Damm %.1f m breit, %d Bahnsteige, Dammkrone %.2f m' % (br, len(bs), krone))
+    return f, z
+
+
+def dammkrone(karte):
+    K = json.load(open(karte))['koerper']; d = [k for k in K if k.get('art') == 'damm' and 950 <= Polygon(k['p']).centroid.x <= 1155]
+    return sum(k['oben'] for k in d) / len(d) if d else 0.0
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]; st = a[a.index('--stand') + 1] if '--stand' in a else 'art/karte3/geo/stand-l2.json'
     H = json.load(open(a[0])); D = json.load(open(st))
@@ -210,8 +304,25 @@ if __name__ == '__main__':
         for art in ('S1', 'S2', 'S2-Höhe', 'S2-Torbogen', 'S3', 'S3-First', 'S3-Kopfbau', 'S4'):
             f, _ = pruefe(verdorben(art), D); an = art[:2] in f; ok &= an
             print('Gegenprobe %s: %s' % (art, 'schlägt an' if an else 'schlägt NICHT an'))
+        if '--bahnhof' in a:                                                                           # B: Empfangsgebäude auf die Straße, Mittelhalle niedrig, Halle weg, Damm 10 m
+            kr = dammkrone(a[a.index('--karte') + 1] if '--karte' in a else 'art/karte3/l3/karte.json')
+            for art in ('B1', 'B2', 'B3', 'B5'):
+                H2 = copy.deepcopy(H); s_ = [k for k in H2['koerper'] if k.get('sonder') == 'Bahnhof']
+                for k in s_:
+                    if art == 'B1' and k['rolle'] in ('empfang', 'mittelhalle'): k['p'] = [[x, y + 15] for x, y in k['p']]
+                    if art == 'B2' and k['rolle'] == 'mittelhalle': k['oben'] = k['unten'] + 4
+                    if art == 'B5' and k['rolle'] == 'bahnsteigdamm': k['p'] = [[x, 1070 if y < 1070 else min(y, 1080)] for x, y in k['p']]
+                if art == 'B3': H2['koerper'] = [k for k in H2['koerper'] if not (k.get('sonder') == 'Bahnhof' and k['rolle'] == 'halle')]
+                fb, _ = pruefe_bahnhof(H2, D, kr); an = any(x.startswith(art) for x in fb); ok &= an
+                print('Gegenprobe %s: %s' % (art, 'schlägt an' if an else 'schlägt NICHT an'))
         print('GEGENPROBE: schlägt an' if ok else 'GEGENPROBE: schlägt NICHT an'); sys.exit(0 if ok else 1)
     f, z = pruefe(H, D)
+    if '--vorplatz' in a or '--bahnhof' in a:                                                       # S5 erst, wenn der Vorplatz eingeschaltet ist (lage.py, Frage an den Projektinhaber)
+        fv, zv = pruefe_vorplatz(D); z += zv
+        if fv: f['S5'] = fv
+    if '--bahnhof' in a:
+        fb, zb = pruefe_bahnhof(H, D, dammkrone(a[a.index('--karte') + 1] if '--karte' in a else 'art/karte3/l3/karte.json')); z += zb
+        if fb: f['B'] = fb
     for s in z: print(s)
-    for p in ('S1', 'S2', 'S3', 'S4'): print('%s %s' % (p, 'ok' if p not in f else 'Befunde %d: %s' % (len(f[p]), ' · '.join(f[p][:5]))))
+    for p in ('S1', 'S2', 'S3', 'S4') + (('S5',) if '--vorplatz' in a or '--bahnhof' in a else ()) + (('B',) if '--bahnhof' in a else ()): print('%s %s' % (p, 'ok' if p not in f else 'Befunde %d: %s' % (len(f[p]), ' · '.join(f[p][:5]))))
     print('SONDERBAUTEN: ok' if not f else 'SONDERBAUTEN: %d Befunde' % sum(len(v) for v in f.values())); sys.exit(1 if f else 0)

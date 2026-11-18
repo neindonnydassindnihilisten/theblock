@@ -1,7 +1,7 @@
 # Vorbild: SB17 (Vorschlag, Auftrag 2026-11-18-1705, bauzettel-sonderbauten-k3.md) – Sonderbauten als Rohbau-Körper, je nach einem echten Vorbild.
 """Setzt Sonderbauten in eine Häuser-Datei (Rohbau: Körper mit Satteldach, Schornstein, Mauer). Erste Probe: das Kesselhaus im Werk (Runde 3 nach den Fotos und Antworten des Projektinhabers 18.11., 17:41; Auftrag 2026-11-18-1741).
 
-Aufruf: python3 tools/karte3/sonderbauten.py <haeuser.json> --aus <ordner>
+Aufruf: python3 tools/karte3/sonderbauten.py <haeuser.json> --aus <ordner> [--bahnhof]
 Schreibt <ordner>/haeuser.json = Eingabe + Sonderbauten (teil 'sonderbau', Feld 'sonder', 'rolle': haupt, schornstein, mauer, torpfeiler).
 
 Kesselhaus: Vorbild des Projektinhabers (Funktion kesselhaus); Grundstück = östliche Hälfte des Werks (lage.json) mit Tor zur Feldstraße.
@@ -154,6 +154,36 @@ def kesselhaus(hoehe, SR):
     return S, [[round(x, 2), round(y, 2)] for x, y in G.exterior.coords[:-1]], orte
 
 
+def bahnhof(hoehe, krone):
+    """Vorbild: SB17 – Bahnhof nach Dresden-Neustadt (Empfangsgebäude an der Straße am Fuß der hoch liegenden Gleise, Mittelhalle zwischen zwei Flügeln,
+    Bahnsteighalle oben; en.wikipedia.org, Dresden-Neustadt station): halb so groß (18:47 „2. Wie du meinst“: Front 100 m statt 177 m), Damm am Bahnhof
+    34 m breit mit zwei Bahnsteigen und vier Gleisen (18:47 „3. Passt“), Backstein wie die Bahnhöfe der Ostseestädte (Vorschlag 18:47, Stralsund Hbf 1905).
+    Gleise von Norden: 1055 (neu), 1068 (neu), 1072,5 und 1077,5 (Fernbahn, Damm 1070–1080); Mittelbahnsteig 1057,5–1065,5 an den neuen Gleisen,
+    Hausbahnsteig 1080–1086 an der Fernbahn. Eigene Wahl (keine Quelle): Flügel Traufe 9 m, 35°; Mittelhalle Traufe 12 m, 40°, Giebel zum Vorplatz;
+    Bahnsteige 120 m, Halle 6 m über dem Bahnsteig, 20°; Stützen alle 20 m. Rohbau: keine Tunnel, keine Treppen zu den Bahnsteigen."""
+    S = []
+    def k(rolle, p, unten, oben, art, **kw):
+        S.append(dict(haus='S-Bahnhof', sonder='Bahnhof', teil='sonderbau', rolle=rolle, p=[[round(x, 2), round(y, 2)] for x, y in p], unten=round(unten, 2), oben=round(oben, 2),
+                      stock=kw.pop('stock', 1), art=art, dach=kw.pop('dach', 'flach'), viertel='Bahngelände', bausatz='Einzelstück: Bahnhof', k=1, nutzung=0, grund=None, block=None, **kw))
+    R = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    zb = min(hoehe(x, y) for x in range(980, 1131, 10) for y in (1052, 1086)) - .3
+    k('bahnsteigdamm', R(980, 1052, 1130, 1086), zb, krone, 'stuetzmauer')
+    bk = krone + .76
+    k('bahnsteig', R(995, 1057.5, 1115, 1065.5), krone, bk, 'bahnsteig')
+    k('bahnsteig', R(995, 1080, 1115, 1086), krone, bk, 'bahnsteig')
+    k('halle', R(995, 1052.5, 1115, 1085.5), bk + 6.0, bk + 6.4, 'stationsdach', dach='grau', schwebend=True, f=1, fr=[1.0, 0.0], fn=20.0)
+    for x in range(1000, 1111, 20):
+        for y in (1061.3, 1082.8):
+            k('stuetze', R(x - .2, y - .2, x + .2, y + .2), bk, bk + 6.0, 'stuetze')
+    zs = hoehe(1053, 1092)
+    k('empfang', R(1003, 1086, 1037, 1098), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=35.0, stock=2)
+    k('empfang', R(1069, 1086, 1103, 1098), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=35.0, stock=2)
+    k('mittelhalle', R(1037, 1086, 1069, 1098), zs, zs + 12.0, 'backstein', dach='grau', f=1, fr=[0.0, 1.0], fn=40.0, tuer=[1053.0, 1098.0])
+    orte = [dict(n='Vorplatz', x=1053.0, z=1150.0, blick=0.0, was='Blick vom Vorplatz auf Empfangsgebäude, Damm und Bahnsteighalle'),
+            dict(n='an der Bahnparallele', x=965.0, z=1106.0, blick=round(math.atan2(1, -.25), 4), was='Blick die Front entlang nach Osten')]
+    return S, orte
+
+
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
     a = sys.argv[1:]; aus = a[a.index('--aus') + 1]; os.makedirs(aus, exist_ok=True)
@@ -165,5 +195,9 @@ if __name__ == '__main__':
     S_, gel, orte = kesselhaus(hoehe, SR)
     H['koerper'] = [k for k in H['koerper'] if k.get('teil') != 'sonderbau'] + S_
     H['sonder_gelaende'] = {'Kesselhaus': gel}; H['sonder_orte'] = {'Kesselhaus': orte}
+    if '--bahnhof' in a:                                                                         # Probe Bahnhof (Auftrag 2026-11-18-1847), noch nicht in der Stadt
+        import pruef_sonder as PS_
+        SB, ob = bahnhof(hoehe, PS_.dammkrone('art/karte3/l3/karte.json'))
+        H['koerper'] += SB; H['sonder_orte']['Bahnhof'] = ob; H['ersetzt'] = ['Bahnhof']     # der Platzhalter-Kasten „Bahnhof“ aus gen.py fällt in der Spieldatei weg
     json.dump(H, open(os.path.join(aus, 'haeuser.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('Sonderbauten: %d Körper (Kesselhaus)' % sum(1 for k in H['koerper'] if k.get('teil') == 'sonderbau'))
+    print('Sonderbauten: %d Körper (%s)' % (sum(1 for k in H['koerper'] if k.get('teil') == 'sonderbau'), ', '.join(sorted({k['sonder'] for k in H['koerper'] if k.get('teil') == 'sonderbau'}))))

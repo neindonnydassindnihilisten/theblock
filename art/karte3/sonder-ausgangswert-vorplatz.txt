@@ -1,0 +1,3 @@
+Ausgangswert Vorplatz (Auftrag 2026-11-18-1847), gemessen 18.11.2026, 18:49 am Stand vor dem Bau, pruef_sonder.py S5 vor dem Bau:
+S5 Befunde 1: Bahnhofsvorplatz fehlt im Stand
+SONDERBAUTEN: 1 Befunde
