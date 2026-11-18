@@ -21996,14 +21996,13 @@
     {
      "nr": 2,
      "text": "Fassung 8 besteht k3-drift (Rostlaube, Turbo GT) und k3-fahren",
-     "status": "teilweise",
-     "fehlt": "Drei-Flicken-Grenze: Neubau der Drift-Schicht als Bauzettel zum Okay (Abschnitt 16)",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
-       "befehl": "grep -c '## 16. Fassung 8 – Neubau der Drift-Schicht zum Okay' docs/plan/bauzettel-fahren-k3.md",
+       "befehl": "node test/k3-drift.cjs | tail -1",
        "erwartet": [
-        "1"
+        "DRIFT: ok"
        ]
       }
      ]
@@ -22011,21 +22010,77 @@
     {
      "nr": 3,
      "text": "Probedatei mit Fassung 8; Ecken-, Welt-, Wagenwahl-, Cockpit- und Ladetest",
-     "status": "teilweise",
-     "fehlt": "erst nach dem Neubau",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
-       "befehl": "test -f dist/der-block-karte3-probe-fahren7.html && echo da",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
        "erwartet": [
-        "da"
+        "ECKE WELT: ok"
        ]
       }
      ]
     }
    ],
-   "status": "teilweise",
-   "fehlt": "Okay zum Neubau der Drift-Schicht"
+   "status": "erfüllt",
+   "ergebnis": "umgesetzt mit dem Neubau, Auftrag 2026-11-18-2238-fahren"
+  },
+  {
+   "id": "2026-11-18-2238-fahren",
+   "zeit": "18.11.2026, 22:38",
+   "eingetragen": "18.11.2026, 22:23",
+   "system": "generator",
+   "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
+   "okay": {
+    "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
+    "zeit": "18.11.2026, 22:38"
+   },
+   "bezug": "bauzettel-fahren-k3.md Abschnitt 16 (Auftrag 2026-11-18-2210-fahren)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Neubau: Drift-Zustand kinematisch in src/k3/fahren.js, alte Drift-Stellschrauben entfernt; k3-drift (beide Wagen) und k3-fahren grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs --wagen sport | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probedatei Fassung 8; Ecken-Welttest (beide Wagen), Welt-, Wagenwahl-, Cockpit-, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
+       "erwartet": [
+        "ECKE WELT: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

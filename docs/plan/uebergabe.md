@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 85, 18.11.2026, 21:59)
+# THE BLOCK – Übergabe (Fassung 86, 18.11.2026, 22:34)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,12 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahren Fassung 8 – Neubau der Drift-Schicht zum Okay (18.11., 22:10–22:20, Auftrag 2026-11-18-2210-fahren)
+## Jetzt: Fahren Fassung 8 als Probe – Drift neu gebaut (18.11., 22:38–22:34, Auftrag 2026-11-18-2238-fahren)
+- Drift als eigener, direkt gesteuerter Zustand (`driftSchritt` in `src/k3/fahren.js`): einlenken = Kreis rund 4,5 m, los = Winkel bleibt, gegenlenken = Nase schnell zurück; Grip-Fahren dreht direkter ein (rund 9–10 m bei 50 km/h). Alle Prüfungen grün für Rostlaube und Turbo GT, beide schaffen die engen Ecken in der Welt.
+- **Probe** `dist/der-block-karte3-probe-fahren8.html`; Hauptspieldatei bleibt Fassung 6 mit Turbo GT, bis der Projektinhaber die Probe abnimmt. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 16.
+- **Nächster Schritt:** Projektinhaber fährt die Probe; bei Okay Fassung 8 in die Hauptspieldatei (`fahren_tausch.py`, Welttests).
+
+## Davor: Fahren Fassung 8 – Neubau der Drift-Schicht zum Okay (18.11., 22:10–22:20, Auftrag 2026-11-18-2210-fahren)
 - Rückmeldung zur Probe 7: Lenkung arcadiger, Drift enger (4–5 m), aus fast quer schnell abfangen. Prüfung zuerst gebaut (E1, E3, E7, D7, R1), Ausgangswert bestätigt die Rückmeldung (Abfangen 1,4 s).
 - Drei-Flicken-Grenze: Abstimmung auf der Reifenphysik erreicht die Ziele nicht gleichzeitig. **Bauzettel `bauzettel-fahren-k3.md` Abschnitt 16 zum Okay** (Drift als eigener, direkt gesteuerter Zustand; Grip-Fahren bleibt Physik). Probe 7 und Hauptspieldatei unverändert; in `fahren.js` nur `lenk_schnell` 27 und ein ausgeschalteter Wert `grip_lenk`.
 

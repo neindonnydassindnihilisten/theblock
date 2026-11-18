@@ -2,12 +2,12 @@
 2 Gänge von Hand: Spitze je Gang 1: 43, 2: 70, 3: 96, 4: 116 km/h (Soll steigend), mit Hochschalten 116 km/h (Soll 110–130)
   S im Stand 0.000 m/s (Soll 0), R-Gang mit Gas -38 km/h (Soll rückwärts, höchstens 40)
 3 0–50 km/h von Hand 4.1 s (Soll 3,5–4,5), mit Automatik 4.1 s, schaltet bis Gang 4 (Soll 3,5–5, bis 4)
-4 Bremsweg aus 50 km/h: 11.3 m (Soll 10–13)
-5 Kurve bei 60 km/h, Vollausschlag: bis 1.00 g quer (Soll 0,7–2,5), Schwimmwinkel bis 4° (Soll < 30)
-6 Drift aus 50 km/h: Drehung in 1,5 s 74° (Soll > 60), wieder geradeaus nach 1.6 s (Soll ≤ 4,6), insgesamt 48° (Soll < 180)
-7 Handbremse aus 70 km/h: Querschlupf bis 16.4 m/s (Soll > 2)
-8 Verzögerung: Lenken sichtbar nach 1 Bild(ern) (Soll ≤ 1); Auskunft: 0,05 rad Drehung nach 183 ms (altes Spiel 100 ms)
-10 Federung: Bremsen nickt bis -1.20 (Soll < −0,5), danach schwingt es über bis 0.18 (Soll > 0,02), Kurve rollt bis 1.46 (Soll > 0,3)
+4 Bremsweg aus 50 km/h: 11.1 m (Soll 10–13)
+5 Kurve bei 60 km/h, Vollausschlag: bis 1.18 g quer (Soll 0,7–2,5), Schwimmwinkel bis 6° (Soll < 30)
+6 Drift aus 50 km/h: Drehung in 1,5 s 63° (Soll > 60), wieder geradeaus nach 1.2 s (Soll ≤ 4,6), insgesamt 48° (Soll < 180)
+7 Handbremse aus 70 km/h: Querschlupf bis 13.4 m/s (Soll > 2)
+8 Verzögerung: Lenken sichtbar nach 1 Bild(ern) (Soll ≤ 1); Auskunft: 0,05 rad Drehung nach 167 ms (altes Spiel 100 ms)
+10 Federung: Bremsen nickt bis -1.23 (Soll < −0,5), danach schwingt es über bis 0.19 (Soll > 0,02), Kurve rollt bis 1.66 (Soll > 0,3)
 11 Spuren: ruhig geradeaus kein Rutschen, Handbremse in der Kurve rutscht
 9 Werte: Masse 850 kg, Lenkeinschlag 35° (Soll 30–35), Spitze 120 km/h
 FAHREN: ok

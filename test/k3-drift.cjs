@@ -106,11 +106,11 @@ for (const gas of [1, 0]) { const A = start(45, 2); einleiten(A, 2); let t = 0; 
   z.push(`R1 Abfangen aus ${b0.toFixed(0)}° (Gas ${gas ? 'voll' : 'weg'}): unter 10° nach ${t10 === null ? '–' : t10.toFixed(2) + ' s'} (Soll ≤ 1), Pendeln zur anderen Seite bis ${gegen.toFixed(0)}° (Soll ≤ 15)`);
   if (!(b0 >= 60 && t10 !== null && t10 <= 1 && gegen <= 15)) f.push('R1 Abfangen (Gas ' + (gas ? 'voll' : 'weg') + ')'); }
 // E6 90°-Ecke frei: wie der Fahrer im Welttest (Tastatur), Ziel: Fahrtrichtung 90° nach rechts
-{ const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), A = start(45, 2), k = A.k; let ph = 1, th = 0, ueber = 0, voraus = 0, zeit = 0;
+{ const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), A = start(45, 2), k = A.k; let ph = 1, th = 0, ueber = 0, voraus = 0, zeit = 0, y3 = null;
   for (let i = 0; i < 300; i++) { const vb = Math.atan2(k.vx, -k.vy), bt = wrap(vb - k.b), v = tempo(k), bo = Math.PI / 2; let e;
     if (ph === 1) { e = { gas: 1, lenk: 1, hand: 1, gang: 2 }; th += H; if (Math.abs(bt) > 15 / 57.3 || th >= .8) ph = 2; }
     else if (ph === 2) { e = { gas: 1, gang: 2, lenk: -bt > 40 / 57.3 ? -1 : wrap(bo - k.b) > 0 ? 1 : 0 }; if (wrap(bo - vb) < 12 / 57.3) ph = 3; }
-    else { const q = -k.y, eh = wrap(bo - k.b) + Math.atan(-q / Math.max(4, v * .5)); e = { gas: v < 12.5 ? 1 : 0, gang: 2, lenk: eh > .06 ? 1 : eh < -.06 ? -1 : 0 }; ueber = Math.max(ueber, -wrap(bo - k.b)); zeit += H; if (zeit > 3) break; }
+    else { if (y3 === null) y3 = k.y; const q = k.y - y3, eh = wrap(bo - k.b) + Math.atan(-q / Math.max(4, v * .5));   /* Linie, auf der der Wagen die Ecke verlässt (freie Fläche, keine Straße); rechts davon positiv – bis 22:50 falsch herum (q = −y), der Fahrer lenkte von der Linie weg */ e = { gas: v < 12.5 ? 1 : 0, gang: 2, lenk: eh > .06 ? 1 : eh < -.06 ? -1 : 0 }; ueber = Math.max(ueber, -wrap(bo - k.b)); zeit += H; if (zeit > 3) break; }
     fahre(A, H, e); voraus = Math.max(voraus, -k.y); }
   const rest = Math.abs(wrap(Math.PI / 2 - k.b)) * 57.3;
   z.push(`E6 90°-Ecke: Nase überschießt bis ${(ueber * 57.3).toFixed(0)}° (Soll ≤ 25), danach ${rest.toFixed(0)}° neben der Richtung (Soll < 10), Platz voraus ${voraus.toFixed(1)} m (Soll ≤ 12)`);

@@ -6,7 +6,7 @@
 //   Bestanden, wenn für mindestens einen Einlenkpunkt (2–20 m, in 1-m-Schritten) gilt: Wagenmitte in jedem Bild auf der Fahrbahn (Bodenart 1), kein Stoß,
 //   nach 8 s (rund 4–5 s Anlauf mit 45 km/h, Handbremse bis 15° quer, höchstens 0,8 s) mindestens 10 m in der neuen Straße, höchstens 2,5 m neben ihrer Spur und höchstens 20° neben ihrer Richtung.
 //   Berichtet wird, wie viele Einlenkpunkte gehen (je mehr, desto verzeihender) und das Tempo am Ausgang.
-// --gegenprobe: Drift-Mittel aus (drift_gas 0, nase 0, handbremse_quer 1) – dann darf es höchstens an weniger Punkten gehen; erwartet: an keiner Ecke mit allen Wagen.
+// --gegenprobe: Wagen lenkt kaum (4°) und driftet nicht – dann darf es an keiner Ecke gehen – dann darf es höchstens an weniger Punkten gehen; erwartet: an keiner Ecke mit allen Wagen.
 const { chromium } = require('playwright');
 const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/claude/theblock/dist/der-block-karte3.html';
 (async () => {
@@ -14,7 +14,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
   await p.goto('file://' + datei); await p.waitForFunction(() => window.__karren && window.__karren.length && window.K3 && window.K3.Fahren, null, { timeout: 180000 });
   const r = await p.evaluate(GEGEN => {
     const FZ = K3.Fahren, K = __karren[0], T = __taste, aus = [];
-    if (GEGEN) for (const d of Object.values(FZ.WAGEN)) Object.assign(d, { drift_gas: 0, nase: 0, handbremse_quer: 1 });
+    if (GEGEN) for (const d of Object.values(FZ.WAGEN)) Object.assign(d, { handbremse_quer: 1, drift_r: 1e6, drift_zug: 0, drift_zurueck: 0, lenk_grad: 4, lenk_schnell: 4, grip_lenk: 0 });   /* seit Fassung 8: ein Wagen, der kaum lenkt und nicht driftet, muss scheitern (mit der engen Grip-Kurve von Fassung 8 kommt man auch ohne Drift durch die Ecken) */
     const orte = D.orte;   /* D: Daten der Spieldatei (globale Konstante des Motors) */
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
     const ecken = orte.filter(o => o.n.startsWith('Test: Fahren – enge Ecke'));
