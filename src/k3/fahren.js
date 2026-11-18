@@ -23,16 +23,19 @@
   // gier: Gierdämpfung (1/s) über 45° Driftwinkel; form_*: Formfaktor der Reifenkurve (kleiner = fällt nach der Spitze weniger ab; form_drift hinten nur im Drift-Zustand und mit Handbremse); zug: Faktor auf den Anzug je Gang;
   // drift_gas: Seitenhalt, den Vollgas einem schon rutschenden Heck nimmt (Drift halten); drift_gier: Dämpfung der Drehung im Drift (1/s);
   // gegen_halt: Anteil von drift_gas, den volles Gegenlenken zurücknimmt; drift_verlust: zusätzliche Verzögerung im Drift (m/s² bei 45°);
+  // Fassung 7: lenk_rate Lenkgeschwindigkeit (1/s); quer Faktor auf die Seitenhaftung beider Achsen; drift_quer dazu hinten im Drift; nase Zug der Fahrtrichtung zur Nase im Drift (rad/s bei 45 km/h, wächst mit dem Tempo bis nase_max-fach); drift_erhalt Anteil der bremsenden Reifenkraft, der im Drift wegfällt; gegen_gier Dämpfung der Drehung beim Gegenlenken im Drift (1/s);
+  // drift_lenk: wie schnell die Drehrate im Drift dem Ziel aus der Taste folgt (1/s); drift_r_min: Kreis bei eingelenkt (m); drift_zurueck: Anteil der Drehrate beim Gegenlenken.
   // asr: Anteil der Haftung hinten, den der Antrieb außerhalb des Drifts höchstens nutzt (Antriebsschlupfregelung, Fassung 6b).
-  const GRUND = { masse: 1200, laenge: 4.4, breite: 1.75, radstand: 2.6, last_vorn: .55, schwerpunkt: .55, spitze_kmh: 150, bremse: 8.6, lenk_grad: 35, lenk_schnell: 12,
-    haftung: 1.0, haftung_hinten: 1.1, handbremse_laengs: .7, handbremse_quer: 0, antrieb: 'hinten', luft: .3, rollen: .015, steif_vorn: 9, steif_hinten: 14,
-    hoehe: 1.44, form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 3, gegen_halt: .15, drift_verlust: .4, asr: .85 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (18.11., 20:45–21:15) */
+  const GRUND = { masse: 1200, laenge: 4.4, breite: 1.75, radstand: 2.6, last_vorn: .55, schwerpunkt: .55, spitze_kmh: 150, bremse: 8.6, lenk_grad: 35, lenk_schnell: 23,
+    haftung: 1.0, haftung_hinten: 1.1, handbremse_laengs: .75, handbremse_quer: 0, antrieb: 'hinten', luft: .3, rollen: .015, steif_vorn: 9, steif_hinten: 14,
+    hoehe: 1.44, lenk_rate: 25, quer: 1.3, drift_quer: .7, nase: .9, drift_erhalt: .8, gegen_gier: 0, drift_lenk: 0, drift_r_min: 6.5, drift_zurueck: 1, form_vorn: 1.6, form_hinten: 1.6, form_drift: 1.2, gegenhilfe: .45, gier: 3, zug: 1, drift_gas: 1, drift_gier: 1.5, gegen_halt: .3, drift_verlust: 0, asr: .85 };   /* Drift-Werte aus Suchläufen gegen test/k3-drift.cjs und test/k3-fahren.cjs (Fassung 6: 18.11., 20:45–21:15; Fassung 7: 21:40–22:20) */
   const W = (name, o) => Object.assign({ name }, GRUND, o);
   const WAGEN = {
     klammer: W('Rostlaube', { masse: 850, laenge: 3.6, breite: 1.5, radstand: 2.4, last_vorn: .56, spitze_kmh: 120 }),
     kritz: W('Kiste', { masse: 1150, laenge: 4.3, breite: 1.7, radstand: 2.55, last_vorn: .6, spitze_kmh: 152, antrieb: 'vorn', zug: 1.2 }),
     limo: W('Dicker Schlitten', { hoehe: 1.45, masse: 1750, laenge: 5.3, breite: 1.85, radstand: 3.1, spitze_kmh: 172, bremse: 8.1, zug: 1.2, steif_hinten: 13 }),
-    sport: W('Turbo GT', { hoehe: 1.25, drift_verlust: 3.5, drift_gier: 3.5,   /* Drift abgestimmt gegen test/k3-drift.cjs --wagen sport (Auftrag 2026-11-18-2050) */
+    sport: W('Turbo GT', { hoehe: 1.25, quer: 1.7, nase: 1.25, nase_max: 1.1, drift_quer: .45, drift_gier: .75,   /* Fassung 7: abgestimmt gegen test/k3-drift.cjs --wagen sport (Auftrag 2026-11-18-2128) */
+     
       masse: 1250, laenge: 4.4, breite: 1.8, radstand: 2.5, last_vorn: .5, schwerpunkt: .48, spitze_kmh: 230, bremse: 9.5, zug: 1.8, haftung: 1.1, haftung_hinten: 1.2 }),
     van: W('Boombox Van', { hoehe: 2.0, masse: 1900, laenge: 4.9, breite: 1.9, radstand: 2.9, schwerpunkt: .75, spitze_kmh: 130, bremse: 7.2, zug: 1.05, haftung: .95, haftung_hinten: 1.05 }),
     taxi: W('Nachttaxi', { masse: 1350, laenge: 4.6, breite: 1.75, radstand: 2.8, spitze_kmh: 170, zug: 1.4 }),
@@ -85,7 +88,7 @@
     const d = k.d, vor = { x: k.x, y: k.y, b: k.b, vx: k.vx, vy: k.vy, r: k.r };
     if (e.gang !== undefined) schalte(k, e.gang);
     k.gas = e.gas || 0; k.brk = e.brems || 0; k.hb = !!e.hand;
-    k.steer += ((e.lenk || 0) - k.steer) * min(1, h * 10);
+    k.steer += ((e.lenk || 0) - k.steer) * min(1, h * (k.d.lenk_rate || 10));   /* Fassung 7: Lenkgeschwindigkeit je Wagen (Wunsch 21:20 „zu schwerfällig“) */
     const surf = welt.boden ? welt.boden(k.x, k.y) : 1;
     const m = d.masse, L = d.radstand, a = L * (1 - d.last_vorn), bb = L * d.last_vorn, I = m * (k.L * k.L + k.B * k.B) / 12 * (d.traegheit || 1.2);
     const fx = sin(k.b), fy = -cos(k.b), qx = cos(k.b), qy = sin(k.b);
@@ -117,13 +120,13 @@
     let Fx = 0, Fy = 0, Mz = 0, rutscht = false;
     const ue = max(abs(u), 1.5);   /* Schräglauf erst ab 1,5 m/s voll gerechnet, darunter fährt der Wagen wie auf Schienen (unten) */
     // vorn: Seitenkraft gegen den Schräglauf, Bremskraft entlang des Rads
-    { const wv = w + a * k.r, vn = -u * sin(delta) + wv * cos(delta), vl = u * cos(delta) + wv * sin(delta), alpha = atan2(vn, max(abs(vl), 1.5)), fyw = reifen(alpha, mu * fzF, d.steif_vorn, d.form_vorn);
+    { const wv = w + a * k.r, vn = -u * sin(delta) + wv * cos(delta), vl = u * cos(delta) + wv * sin(delta), alpha = atan2(vn, max(abs(vl), 1.5)), fyw = reifen(alpha, mu * fzF * (d.quer || 1), d.steif_vorn, d.form_vorn);
       Fx += bF * cos(delta) - fyw * sin(delta); Fy += bF * sin(delta) + fyw * cos(delta); Mz += a * (bF * sin(delta) + fyw * cos(delta));
       if (abs(alpha) > .25 && sp > 4) rutscht = true; }
     // hinten: gesperrt (Handbremse) – Gleitreibung gegen die Bewegung des Radaufstands; sonst Antrieb und Seitenkraft im Reibkreis
     { const vrx = u, vry = w - bb * k.r, vr = hypot(vrx, vry);
       /* Handbremse: bremst hinten mit 60 % der Haftung und lässt 60 % Seitenhaftung (ganz gesperrt drehte sich der Wagen aus 50 km/h über 180°, Bauzettel Abschnitt 11) */
-      if (k.hb && vr > .3) { const grenze = muR * fzR, zx = -sgn * grenze * d.handbremse_laengs, alpha = atan2(w - bb * k.r, ue), fyw = reifen(alpha, grenze * d.handbremse_quer, d.steif_hinten, d.form_drift || d.form_hinten);
+      if (k.hb && vr > .3) { const grenze = muR * fzR, zx = -sgn * grenze * d.handbremse_laengs, alpha = atan2(w - bb * k.r, ue), fyw = reifen(alpha, grenze * d.handbremse_quer * (d.quer || 1), d.steif_hinten, d.form_drift || d.form_hinten);
         Fx += zx; Fy += fyw; Mz += -bb * fyw; if (abs(u) > 3) rutscht = true; }
       else { const grenze = muR * fzR, roh = d.antrieb === 'hinten' ? antrieb : 0;
         /* Fassung 6b – sanfte Antriebsschlupfregelung (PDF 4: „sanftes ESP“): außerhalb des Drifts höchstens asr × Haftung als Zug, damit starke Wagen nicht ohne Handbremse ausbrechen (Wunsch 20:18 „Nur Handbremse“) */
@@ -132,20 +135,30 @@
         /* Fassung 6 – Drift halten: rutscht das Heck schon (Schräglauf hinten über 6°, ab 15° voll) und liegt Gas an, nimmt das Gas dem Heck bis drift_gas Seitenhalt.
            Aus dem Haften heraus wirkt das nicht (Schräglauf klein) – ausbrechen nur mit der Handbremse (Wunsch 1); Gas weg → das Heck greift wieder (Abfangen). Gegenlenken gibt dem Heck einen Teil (gegen_halt) zurück: voll gegenlenken nimmt Winkel heraus. */
         const gegen = clamp(k.steer * sign(w), 0, 1), halt = !k.drift ? 1 : 1 - (d.drift_gas || 0) * k.gas * (1 - (d.gegen_halt || 0) * gegen) * clamp((abs(alpha) - .1) / .16, 0, 1) * clamp((sp - 5) / 3, 0, 1);
-        const rest = sqrt(max(0, grenze * grenze - zx * zx)) * halt, fyw = reifen(alpha, max(rest, .05 * grenze), d.steif_hinten, k.drift ? d.form_drift || d.form_hinten : d.form_hinten);
+        const rest = sqrt(max(0, grenze * grenze - zx * zx)) * halt * (d.quer || 1) * (k.drift ? d.drift_quer || 1 : 1), fyw = reifen(alpha, max(rest, .05 * grenze), d.steif_hinten, k.drift ? d.form_drift || d.form_hinten : d.form_hinten);
         Fx += zx; Fy += fyw; Mz += -bb * fyw; if (abs(alpha) > .2 && sp > 4) rutscht = true; if (abs(zug) > grenze * 1.02 && k.gas > .9 && abs(u) < 6) rutscht = true; } }
     if (d.antrieb !== 'hinten') Fx += clamp(antrieb, -mu * fzF, mu * fzF);
     Fx += motor;
     // Fassung 6 – Tempoverlust im Drift (Wunsch 3 „etwas“): im Drift-Zustand bremst der Wagen zusätzlich mit drift_verlust m/s² bei 45° Driftwinkel (mit dem Winkel wachsend)
     if (k.drift && sp > 1) { const bt = abs(atan2(w, max(abs(u), .5))), ab = (d.drift_verlust || 0) * m * min(1.4, sin(bt) / .707) / sp; Fx -= ab * u; Fy -= ab * w; }
+    // Fassung 7 – Tempo im Drift „kaum“ (Wunsch 21:25): im Drift-Zustand fällt der Anteil drift_erhalt der Reifenkraft weg, die gegen die Fahrtrichtung bremst (nicht beim Bremsen mit S)
+    if (k.drift && d.drift_erhalt && !k.brk && sp > 1) { const ex = u / sp, ey = w / sp, fl = Fx * ex + Fy * ey; if (fl < 0) { Fx -= d.drift_erhalt * fl * ex; Fy -= d.drift_erhalt * fl * ey; } }
     // Luft und Rollen gegen die Fahrt
     if (sp > .01) { const wid = (d.luft * sp * sp + d.rollen * m * G * min(1, sp)) / sp; Fx -= wid * u; Fy -= wid * w; }
     // Schritt (Welt), dann Drehung
     // Gierdämpfung (PDF 5, Stabilitäts-Assistent) erst über 45° Driftwinkel, voll ab 70°: fängt den Dreher nicht ab, macht ihn aber langsamer und lässt den Drift darunter frei
     // Fassung 6 – Drehung im Drift dämpfen (PDF 1: „Trägheitsmoment um die Hochachse dämpfen“): ab 8° Driftwinkel, voll ab 25°, damit Gegenlenken rechtzeitig wirkt (vorher bis 120°/s)
     { const bt = abs(atan2(w, max(abs(u), .5))), an = clamp((bt - .785) / .436, 0, 1), dr = clamp((bt - .14) / .3, 0, 1);
-      if (!k.hb) Mz -= I * ((d.gier || 0) * an + (k.drift ? d.drift_gier || 0 : 0) * dr) * k.r; }
+      const gg = k.drift && k.steer * k.r < 0 ? (d.gegen_gier || 0) * min(1, abs(k.steer)) : 0;   /* Fassung 7: Gegenlenken (Lenkung gegen die Drehung) bremst die Drehung im Drift – so fängt man den Wagen nach der Ecke */
+      if (!k.hb) Mz -= I * ((d.gier || 0) * an + (k.drift ? d.drift_gier || 0 : 0) * dr + gg) * k.r;
+      // Fassung 7 – Drift-Lenkung (Arcade-Anteil, Wunsch 21:22 „es darf unrealistischer sein, aber muss gut zu kontrollieren sein“): im Drift-Zustand folgt die Drehrate mit drift_lenk (1/s)
+      // einem Ziel aus der Taste: einlenken → Kreis drift_r_min, los → keine Drehung (der Wagen fährt in Richtung der Nase weiter), gegenlenken → Nase dreht mit drift_zurueck zurück
+      if (k.drift && !k.hb && d.drift_lenk && sp > 2) { const dreh = -sign(atan2(w, max(abs(u), .5))) || sign(k.r), ein = k.steer * dreh;
+        const ziel = dreh * sp / (d.drift_r_min || 6.5) * clamp(ein, -(d.drift_zurueck || 1), 1);   /* dreht nur, solange gelenkt wird: los → hört auf zu drehen, gegen → Nase dreht zurück zur Fahrtrichtung */
+        Mz += I * d.drift_lenk * (ziel - k.r); } }
     k.vx += (Fx * fx + Fy * qx) / m * h; k.vy += (Fx * fy + Fy * qy) / m * h; k.r += Mz / I * h;
+    // Fassung 7 – Arcade-Anteil im Drift (Wunsch 21:22 „beides etwas“): die Fahrtrichtung zieht mit nase rad/s zur Wagennase, ohne Tempo zu verlieren – so wird der Kreis eng
+    if (k.drift && d.nase && !k.hb) { const v = hypot(k.vx, k.vy); if (v > 1) { const th = atan2(k.vx, -k.vy); let df = k.b - th; df = atan2(sin(df), cos(df)); const nt = th + sign(df) * min(abs(df), d.nase * clamp(v / 12.5, .6, d.nase_max || 2) * h); k.vx = v * sin(nt); k.vy = -v * cos(nt); } }   /* wächst mit dem Tempo (45 km/h = 1), damit der Kreis bei 75 km/h nicht zu groß wird; nicht bei gezogener Handbremse (Einleiten) */
     // langsam: wie auf Schienen (Hinterachse rutscht nicht), damit Anfahren, Rangieren und Stehen ruhig bleiben
     { let u2 = k.vx * fx + k.vy * fy, w2 = k.vx * qx + k.vy * qy; const kb = clamp((hypot(u2, w2) - 1.5) / 2.5, 0, 1);
       if (kb < 1 && !(k.hb && abs(u2) > .3)) { const rk = u2 * Math.tan(delta) / L; k.r = lerp(rk, k.r, kb); w2 = lerp(rk * bb, w2, kb); }

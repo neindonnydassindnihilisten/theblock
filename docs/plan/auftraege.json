@@ -21858,6 +21858,88 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2128",
+   "zeit": "18.11.2026, 21:28",
+   "eingetragen": "18.11.2026, 21:37",
+   "system": "generator",
+   "wortlaut": "Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)",
+   "okay": {
+    "wortlaut": "Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)",
+    "zeit": "18.11.2026, 21:28"
+   },
+   "bezug": "bauzettel-fahren-k3.md Abschnitt 15 (Auftrag 2026-11-18-2120)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: E1–E4 in test/k3-drift.cjs (Rostlaube und Turbo GT), Ausgangswert Fassung 6",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/drift-ausgangswert-f6-sport.txt",
+       "erwartet": [
+        "DRIFT: 5 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 7 in src/k3/fahren.js besteht k3-drift (beide Wagen) und k3-fahren",
+     "status": "teilweise",
+     "fehlt": "E6 (Überschießen nach der 90°-Ecke) nicht bestanden, beide Wagen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: 1 nicht bestanden – E6 Ecke"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Sprungpunkte „Test: Fahren – enge Ecke“ und Welttest test/k3-ecke-welt.cjs: Drift mit 45 km/h durch eine Wohnstraßen-Ecke bleibt auf der Fahrbahn",
+     "status": "teilweise",
+     "fehlt": "Turbo GT schafft keine der beiden Ecken; Gegenprobe des Welttests schlägt nicht an",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Rostlaube: [1-9]' art/karte3/ecke-welt-probe7.txt",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Spieldatei, Welt-, Cockpit-, Wagenwahl- und Ladetest grün; hochgeladen",
+     "status": "teilweise",
+     "fehlt": "nur als Probedatei (Hauptspieldatei unverändert), weil E6 und Ecken-Welttest für den Turbo GT offen sind",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Fahren – enge Ecke rechts' dist/der-block-karte3-probe-fahren7.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "E6 und Ecken-Welttest Turbo GT; Entscheidung des Projektinhabers nach der Probe"
   }
  ]
 }

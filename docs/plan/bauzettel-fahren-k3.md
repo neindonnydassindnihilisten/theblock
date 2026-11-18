@@ -213,6 +213,15 @@ Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen 
 
 **Grenzen:** 6–8 m bei 45 km/h entspricht rund 2,5 g – gewollt unrealistisch. Wie es sich anfühlt, prüft nur der Projektinhaber.
 
+### Zwischenstand Fassung 7 als Probe (18.11., 21:28–21:59, Auftrag 2026-11-18-2128, Okay „Passt, los“)
+- **Prüfung zuerst:** E1–E4 in `test/k3-drift.cjs`, D7 neu (35° / 30° / 23°), D5 ersetzt durch E2 („kaum“). Ausgangswert Fassung 6: `art/karte3/drift-ausgangswert-f6-klammer.txt`, `…-sport.txt` (E1–E4, D7 nicht bestanden).
+- **Gebaut** (`src/k3/fahren.js`): Lenkrate 25/s (`lenk_rate`), Einschlag 35° → 23° bei 150 km/h; Seitenhaftung ×1,3 (`quer`, Turbo GT 1,7); im Drift-Zustand Zug der Fahrtrichtung zur Nase (`nase` 0,9, wächst mit dem Tempo, nicht bei gezogener Handbremse), weniger Seitenhalt hinten (`drift_quer`), bremsende Reifenkraft zu 80 % weg (`drift_erhalt`); kein Tempoverlust-Zuschlag mehr; Handbremse bremst hinten 75 %. Neu, aber **aus** (Wert 0): Gegenlenk-Dämpfung `gegen_gier` und Drift-Lenkung `drift_lenk` („der Wagen dreht nur, solange gelenkt wird“).
+- **Gemessen** (`art/karte3/drift-test.txt`, `drift-test-gt.txt`): Rostlaube Drift-Kreis 7,7 m bei 45 km/h, 12,2 m bei 75; nach 2 s noch 88 %; Grip-Kurve 12,4 m bei 50 km/h; Lenkung 83 ms; Drift halten 28–48°. Turbo GT 6,3 / 11,2 m, 97 %, Grip-Kurve 11,7 m, halten 32–49°. `k3-fahren` grün (Gegenprobe jetzt mit ausgeschalteten Drift-Mitteln, sonst schlug die Drift-Probe nicht mehr an).
+- **Nicht bestanden:** E6 (nachgetragen nach dem ersten Welttest, strenger): nach einer 90°-Drift-Ecke überschießt die Nase – Rostlaube 45°, Turbo GT 105° (dreht sich ein, wenn nach der Ecke wieder Gas kommt). Welttest `test/k3-ecke-welt.cjs` (neu, zwei Ecken zwischen Wohnstraßen in der Nordvorstadt, `tools/karte3/fahren_orte.py`): Rostlaube schafft beide (4 bzw. 2 von 19 Einlenkpunkten, 36–39 km/h am Ausgang), Turbo GT keine. Gegenprobe des Welttests schlägt nicht an (mit der engeren Grip-Kurve kommt die Rostlaube auch ohne Drift-Mittel durch) – Test unterscheidet Drift und Abbiegen noch nicht.
+- **Versucht und zurückgestellt:** reine Abstimmung (Suchläufe über `drift_gas`, `gegen_halt`, `drift_gier`, `gegen_gier`): Halten mit Vollgas und Abfangen nach der Ecke widersprechen sich. Drift-Lenkung `drift_lenk`: E6 gelöst (Überschießen 8–19°), aber Tempo nach 2 s nur 75–78 % und Halten schlechter.
+- **Probedatei** `dist/der-block-karte3-probe-fahren7.html` (per `fahren_tausch.py` aus der Hauptspieldatei; Sprungpunkte „Test: Fahren – enge Ecke rechts/links“). Hauptspieldatei unverändert (Fassung 6 mit Turbo GT). Welt-, Wagenwahl-, Cockpit- und Ladetest der Probe grün.
+- Testfahrer im Welttest (vor dem Abstimmen geändert, Bedingungen gleich): hält beim Anlauf 45 km/h und die Spur, Handbremse bis 15° quer (höchstens 0,8 s), Einlenkpunkt gemessen zur Ausfahrtsspur, nach dem Drift zur Straßenmitte, 8 s Laufzeit.
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).

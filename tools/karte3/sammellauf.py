@@ -33,7 +33,7 @@ def liste(schnell, motor):
         ('Fahrphysik Fassung 5/6 (Zielwerte, Bildrate, Gänge, Automatik, Drift, Federung)', ['node', 'test/k3-fahren.cjs'], 'test'),
         ('Fahrphysik Gegenprobe (Bremse halbiert, Haftung hinten ×3)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
         ('Drift Fassung 6 (halten, abfangen, Dreher, nur Handbremse, Lenkung, 17 Wagen)', ['node', 'test/k3-drift.cjs'], 'test'),
-        ('Drift Turbo GT (D1–D9 mit seinem Tempo)', ['node', 'test/k3-drift.cjs', '--wagen', 'sport'], 'test'),
+        ('Drift Turbo GT (D1–D9, E1–E6 mit seinem Tempo)', ['node', 'test/k3-drift.cjs', '--wagen', 'sport'], 'test'),
         ('Fahren rundum (Ego am Steuer, Armaturen, Ton gleich dem alten Spiel)', ['node', 'test/k3-cockpit.cjs'], 'test'),
         ('Fahren rundum Gegenprobe (Lenkung verstellt)', ['node', 'test/k3-cockpit.cjs', '--gegenprobe'], 'test'),
         ('Rechenzeit Verkehr', ['node', 'test/k3-leistung.cjs', '1' if schnell else '2'], 'test'),
