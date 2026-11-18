@@ -21455,6 +21455,61 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2010",
+   "zeit": "18.11.2026, 20:10",
+   "eingetragen": "18.11.2026, 20:11",
+   "system": "generator",
+   "wortlaut": "ok, gut. lass uns mal die fahrdynamik bearbeiten. da gibts wohl eine notiz irgendwo. an sich ist die fahrphysik cool, aber das auto bricht schnell aus und fängt sich dann nicht mehr richtig. wenn man schneller um eine kurve driften will wäre es cool, wenn er zwar ausbrechen würde, man den drift aber gut halten kann. nimm die pdf (falls du sie brauchst oder lass dich von ihr inspirieren) als hilfestellung um das fahrgefühl zu verbessern.",
+   "anhang": "Stadtverkehr_Fahrphysik_KI_Spezifikation.pdf (5 Seiten, Simcade-Fahrphysik: Pacejka, Kammscher Kreis, Lastwechsel, Lenkwinkel 35°→12°, Countersteer-Assist, Gierdämpfung)",
+   "bezug": "bauzettel-fahren-k3.md Abschnitt 12 (Rückmeldung 16:54: harte Kurven driftbar, später)",
+   "deutung": "Kein Okay zum Bau (Regel CLAUDE.md 3, Nachtrag 19:51 Fragerunden): Ursachen messen (ohne Änderung), Entwurf Fassung 6 mit Zielwerten für den Drift und detaillierte Fragerunde zum Okay.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursachen „bricht schnell aus, fängt sich nicht“ am Code nachgewiesen und gemessen (ohne Änderung am Code)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'heute 0 von 60' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Entwurf Fassung 6 (Drift halten) in bauzettel-fahren-k3.md Abschnitt 13 mit Quellen, Annahmen, Prüfung vorher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '## 13. Fassung 6' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Fragerunde an den Projektinhaber (nummeriert, mit Vorschlag)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fragen an den Projektinhaber:\\*\\* in der Antwort zum Auftrag 2026-11-18-2010' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
