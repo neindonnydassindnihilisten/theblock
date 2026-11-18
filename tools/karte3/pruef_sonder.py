@@ -1,23 +1,23 @@
 # Vorbild: SB17 (Vorschlag, Auftrag 2026-11-18-1705) – Prüfung der Sonderbauten (Lieferung C, bauzettel-sonderbauten-k3.md), vor dem Bau geschrieben.
-# Fassung 2 (Auftrag 2026-11-18-1741, vor Runde 3 geschrieben): Kesselhaus nach den Fotos und den Antworten des Projektinhabers 17:41.
+# Fassung 3 (Auftrag 2026-11-18-1832, vor Runde 4): Kopfbau kleiner und niedriger, Torbogen am Werkstor. Fassung 2 (Auftrag 2026-11-18-1741, vor Runde 3 geschrieben): Kesselhaus nach den Fotos und den Antworten des Projektinhabers 17:41.
 """Prüft die Sonderbauten in einer Häuser-Datei (Körper mit teil = 'sonderbau', Feld 'sonder' = Name; Grundstück in H['sonder_gelaende'][Name]).
 
 Aufruf: python3 tools/karte3/pruef_sonder.py <haeuser.json> [--stand art/karte3/geo/stand-l2.json] [--gegenprobe]
   S1  Gelände: das Grundstück liegt im Werk (Gebiet aus lage.json bis an die Straßen, ohne Straßenraum) und ist halb so groß (45–55 %; Festlegung 13.11.,
       bestätigt 17:41 „2. Ja“); der Rest des Werks bleibt Park (kein Körper); jeder Körper steht nur auf dem Grundstück, nicht im Straßenraum, Wasser, Bahn, Grundstücken.
   S2  Tor und Mauer: Mauer 3,5 m ± 0,2 hoch („1. Ja“: Mauer 3,5 m direkt an der Gehwegkante) und geschlossen bis auf genau ein Tor 12 m ± 1 („großes Tor in der Mitte“),
-      Torpfeiler an beiden Seiten; das Tor in der Mitte der Front an der Feldstraße (Mitte ± 10 % der Frontlänge), ≤ 1,5 m vom Straßenraum;
+      Torpfeiler an beiden Seiten und Torbogen mit Namen darüber, mindestens 4 m licht (18:32 „mit Torbogen und Name“); das Tor in der Mitte der Front an der Feldstraße (Mitte ± 10 % der Frontlänge), ≤ 1,5 m vom Straßenraum;
       die Front des Grundstücks liegt an der Gehwegkante (≥ 95 % der Werkfront an der Feldstraße ≤ 0,3 m vom Grundstücksrand);
       Eingang an der Wand eines Anbaus oder des Hauptbaus; die gerade Linie vom Tor zur Tür kreuzt keinen Körper.
   S3  Form nach den Fotos (art/stil/orte/kesselhaus-*; Antworten 17:41): Halle mit Satteldach, Giebel zum Tor; Traufe 13 m ± 1,5, First 17,5 m ± 1 („3. Ja, wie auf dem Foto“),
       Neigung 30° ± 5, Breite 14,5 m ± 20 % (vom Foto gemessen); Gebäude länglich (Länge : Breite ≥ 1,3, Länge längs der Achse Tor–Halle);
-      vor dem Giebel der Anbau (zwischen Halle und Tor); vom Tor aus gesehen grauer Rundturm (Beton) links in der vorderen Hälfte, Backstein-Schornstein rechts in der Ecke zwischen Flügel und Kopfbau (≤ 0,5 m zu beiden; Festlegung 13.11., 1:24);
-      Schornstein 25 m ± 20 %, rund (≥ 12 Ecken), direkt am Gebäude (≤ 0,3 m); hinten ein flach gedeckter Kopfbau mit Spruchband, mindestens so hoch wie die Traufe;
-      dazu laut Festlegungen (11.–13.11.) Flügel, Außentreppe, gelber Nebenbau, Werkstatt und Mauerreste.
+      vor dem Giebel der Anbau (zwischen Halle und Tor); Kopfbau 8 m hoch bis 1 m unter der Traufe, Rauminhalt höchstens 1,2 × Hauptgebäude (18:32 „viel zu groß, vor allem zu hoch“; Zahlen eigene Wahl); Länge : Breite ≥ 1,2 (vorher 1,3, eigene Wahl); vom Tor aus gesehen grauer Rundturm (Beton) links in der vorderen Hälfte, Backstein-Schornstein rechts in der Ecke zwischen Flügel und Kopfbau (≤ 0,5 m zu beiden; Festlegung 13.11., 1:24);
+      Schornstein 25 m ± 20 %, rund (≥ 12 Ecken), direkt am Gebäude (≤ 0,3 m); hinten ein flach gedeckter Kopfbau mit Spruchband;
+      der gelbe Nebenbau bleibt unter dem Kopfbau (Foto andere-seite-FREMD.jpg); dazu laut Festlegungen (11.–13.11.) Flügel, Außentreppe, gelber Nebenbau, Werkstatt und Mauerreste.
   S4  Garten: mindestens 90 % des Grundstücks frei (geschichte.md: „schöner, alter, geräumiger Garten“; 90 % eigene Wahl).
   S5  (eigene Werkzeuge) Sturzkarte 0 und Ladetest – laufen über tools/pruef_sturz.py und test/karte3-lade.cjs.
 Links und rechts wie im Motor (welt_motor.html): Blick b → vorn (sin b, −cos b), rechts (cos b, sin b); also rechts = (−vorn_y, vorn_x).
---gegenprobe: sechs verdorbene Fassungen (auf die Straße geschoben, Tor zugemauert, Mauer 2,5 m, Turm und Schornstein vertauscht, First 14 m, Garten zugebaut) – jede muss ihre Prüfung verletzen.
+--gegenprobe: acht verdorbene Fassungen (auf die Straße geschoben, Tor zugemauert, Mauer 2,5 m, Torbogen am Tor weg, Turm und Schornstein vertauscht, First 14 m, Kopfbau 15 m, Garten zugebaut) – jede muss ihre Prüfung verletzen.
 """
 import json, sys, math, copy
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box
@@ -26,7 +26,7 @@ import shapely
 
 WERK = {'Kesselhaus': ((400, 1145, 760, 1370), (540, 1250))}       # lage.json, Gebiet „Werk“; Gelände = Rechteck ohne Straßenraum (0,1 m), Teil mit dem Punkt
 SOLL = dict(anteil=(.45, .55), mauer=(3.3, 3.7), tor=(11.0, 13.0), traufe=(11.5, 14.5), first=(16.5, 18.5), neigung=(25, 35), breite=(14.5 * .8, 14.5 * 1.2),
-            laengs=1.3, schornstein=(20.0, 30.0))
+            laengs=1.2, schornstein=(20.0, 30.0), kopf_h=(8.0, None), kopf_v=1.2, licht=4.0)
 TEILE = ('fluegel', 'treppe', 'nebenbau', 'werkstatt', 'mauerrest')
 BAU = ('haupt', 'anbau', 'fluegel', 'kopfbau')
 
@@ -99,6 +99,10 @@ def pruefe(H, D):
             enden = [Point(luecken[0].coords[0]), Point(luecken[0].coords[-1])]
             pf = [Polygon(k['p']) for k in R('torpfeiler')]
             if not all(any(p.distance(e) <= 1.5 and q['oben'] - q['unten'] >= 4 for p, q in zip(pf, R('torpfeiler'))) for e in enden): bef('S2', '%s: Torpfeiler fehlen' % name)
+            tb = [q for q in R('torbogen') if Polygon(q['p']).distance(tor) <= 1.0 and Polygon(q['p']).distance(enden[0]) <= 1.5 and Polygon(q['p']).distance(enden[1]) <= 1.5]   # 18:32 „mit Torbogen und Name“
+            zb = min((q['unten'] for q in R('torpfeiler')), default=0)
+            if not tb or tb[0]['unten'] - zb < SOLL['licht'] or not tb[0].get('name'): bef('S2', '%s: Torbogen mit Namen über dem Tor fehlt oder unter %.1f m licht' % (name, SOLL['licht']))
+            else: z.append('%s: Torbogen „%s“ über dem Tor, %.1f m licht' % (name, tb[0]['name'], tb[0]['unten'] - zb))
         wf = front_feld(werk.exterior, SR)
         if wf is not None:
             nah = wf.intersection(ring.buffer(.3)).length / wf.length
@@ -141,8 +145,19 @@ def pruefe(H, D):
             bau = shapely.unary_union([Polygon(q['p']) for q in kk if q['rolle'] in BAU])
             if Polygon(fuss['p']).distance(bau) > .3: bef('S3', '%s: Schornstein nicht am Gebäude' % name)
             z.append('%s: Schornstein %.1f m, %.1f m rechts; Turm %s' % (name, hs, an(fuss, (rx, ry)), '%.1f m links' % -an(min(turm, key=lambda q: q['unten']), (rx, ry)) if turm else 'fehlt'))
-        if not any(not q.get('f') and q.get('spruchband') and an(q, (vx, vy)) > tiefe / 2 and q['oben'] - q['unten'] >= traufe for q in kopf):
-            bef('S3', '%s: hinten kein flacher Kopfbau mit Spruchband (≥ Traufe)' % name)
+        kb_ok = [q for q in kopf if not q.get('f') and q.get('spruchband') and an(q, (vx, vy)) > tiefe / 2]
+        if not kb_ok: bef('S3', '%s: hinten kein flacher Kopfbau mit Spruchband' % name)
+        else:                                                                                          # 18:32: „die Halle dahinter ist viel zu groß, vor allem zu hoch“
+            q = kb_ok[0]; hk = q['oben'] - q['unten']; vk = Polygon(q['p']).area * hk
+            vh = sum(Polygon(x['p']).area * (x['oben'] - x['unten'] + (x.get('first_ueber') or (min(7, tiefe / 2 * math.tan(math.radians(x['fn']))) / 2 if x.get('f') == 1 and x is h else 0)))
+                     for x in haupt + R('fluegel') + [y for y in anbau if an(y, (vx, vy)) > -tiefe / 2])
+            if not SOLL['kopf_h'][0] <= hk <= traufe - 1: bef('S3', '%s: Kopfbau %.1f m hoch (Soll %.0f m bis 1 m unter der Traufe)' % (name, hk, SOLL['kopf_h'][0]))
+            if vk > SOLL['kopf_v'] * vh: bef('S3', '%s: Kopfbau zu groß (%.0f m³, Hauptgebäude %.0f m³, Soll ≤ %.1f ×)' % (name, vk, vh, SOLL['kopf_v']))
+            z.append('%s: Kopfbau %.1f m hoch, %.0f m³ (Hauptgebäude %.0f m³)' % (name, hk, vk, vh))
+            for nb in R('nebenbau'):                                                                   # andere-seite-FREMD.jpg: der gelbe Bau bleibt unter dem Kopfbau (zweiter Prüfer Runde 4, Befund E)
+                d_ = sorted(math.dist(nb['p'][i], nb['p'][(i + 1) % 4]) for i in range(4))[0] if len(nb['p']) == 4 else 0
+                fn_ = nb['oben'] - nb['unten'] + (min(7, d_ / 2 * math.tan(math.radians(nb['fn']))) if nb.get('f') == 1 else 0)
+                if fn_ >= hk: bef('S3', '%s: Nebenbau (First %.1f m) überragt den Kopfbau (%.1f m)' % (name, fn_, hk))
         bau = [q for q in kk if q['rolle'] in BAU]; pr = [(Polygon(q['p']).exterior.coords) for q in bau]
         sl = [x * vx + y * vy for cs in pr for x, y in cs]; sq = [x * rx + y * ry for cs in pr for x, y in cs]
         lae, bre = max(sl) - min(sl), max(sq) - min(sq)
@@ -183,11 +198,16 @@ if __name__ == '__main__':
             elif art == 'S3-First':
                 for k in s:
                     if k['rolle'] == 'haupt': k['oben'] = k['unten'] + 10.0
+            elif art == 'S3-Kopfbau':
+                for k in s:
+                    if k['rolle'] == 'kopfbau': k['oben'] = k['unten'] + 15.0
+            elif art == 'S2-Torbogen':
+                for k in [k for k in s if k['rolle'] == 'torbogen' and k.get('name') == 'Hörma und Söhne']: K2.remove(k)
             elif art == 'S4':
                 g = Polygon(H2['sonder_gelaende']['Kesselhaus']).buffer(-12); K2.append(dict(haus='X', teil='hofbau', rolle='x', p=[list(c) for c in g.exterior.coords[:-1]], unten=3.5, oben=6))
             return H2
         ok = True
-        for art in ('S1', 'S2', 'S2-Höhe', 'S3', 'S3-First', 'S4'):
+        for art in ('S1', 'S2', 'S2-Höhe', 'S2-Torbogen', 'S3', 'S3-First', 'S3-Kopfbau', 'S4'):
             f, _ = pruefe(verdorben(art), D); an = art[:2] in f; ok &= an
             print('Gegenprobe %s: %s' % (art, 'schlägt an' if an else 'schlägt NICHT an'))
         print('GEGENPROBE: schlägt an' if ok else 'GEGENPROBE: schlägt NICHT an'); sys.exit(0 if ok else 1)

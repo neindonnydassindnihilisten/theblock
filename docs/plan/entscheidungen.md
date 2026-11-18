@@ -1756,3 +1756,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - 3. Ja, Höhe wie auf dem Foto (Traufe etwa 13 m, First 17–18 m, etwa 30°).
 - 4. Bahnhof: „ne, recherchiere und wir lassen uns von etwas inspirieren was reinpasst“.
 - 17:47: Spruch auf der Rückseite: „Taubtrüber Ginst am Musenhain“.
+
+## 18.11.2026, 18:32 – Kesselhaus: Kopfbau kleiner und niedriger, Torbogen am Werkstor; Bahnhof Dresden-Neustadt mit Vorplatz (Auftrag 2026-11-18-1832)
+- „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch.“ – Halle, Anbau, Flügel, Turm, Schornstein bleiben; der Kopfbau hinten wird kleiner und niedriger als die Traufe der Halle.
+- „2. Ja, auf jeden Fall mit Torbogen und Name.“ – Werkstor 12 m mit Torbogen „Hörma und Söhne“.
+- „3. Ja und ja“ – Bahnhof nach Vorbild Dresden-Neustadt; der Block vor dem Damm weicht für einen Vorplatz.
+- „4. egal“ – Überstand des Kopfbaus rechts bleibt geschätzt.

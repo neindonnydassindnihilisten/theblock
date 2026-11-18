@@ -21195,6 +21195,74 @@
    },
    "pruefer_runde3": "nicht baureif, 16 Befunde (Schornstein nicht in der Ecke, Flügel zu tief, Treppe, Turmlage, linker Teil ohne Pultdach, Torbogen 1925 mit Spalt, Kopfbau zu schmal, Torbogen am Tor, Zufahrt/Stellplätze, Oberlicht, Rücksprung, eigene Maße ohne Angabe) – umgesetzt",
    "pruefer_runde3b": "nicht baureif: A offener Schacht hinter dem Flügel, B Reihenfolge rechts (Kopfbau zu wenig über den Flügel), C Maße der Pflasterflächen nicht als eigene Wahl – umgesetzt (Flügel bis an den Kopfbau, Kopfbau rechts 9 m hinaus, Docstring); D Größe und Befund 9 Torbogen: Fragen an den Projektinhaber"
+  },
+  {
+   "id": "2026-11-18-1832",
+   "zeit": "18.11.2026, 18:32",
+   "eingetragen": "18.11.2026, 18:33",
+   "system": "generator",
+   "wortlaut": "1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch. 2. Ja, auf jeden Fall mit Torbogen und Name. 3. Ja und ja 4. egal",
+   "okay": {
+    "wortlaut": "1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch. 2. Ja, auf jeden Fall mit Torbogen und Name. 3. Ja und ja 4. egal",
+    "zeit": "18.11.2026, 18:32"
+   },
+   "bezug": "Fragen 1–4 nach der Kesselhaus-Probe Runde 3 (Auftrag 2026-11-18-1741)",
+   "deutung": "Kesselhaus: Hauptgebäude (Halle, Anbau, Flügel, Turm, Schornstein) bleibt; Kopfbau hinten deutlich kleiner und vor allem niedriger (unter der Traufe der Halle). Werkstor 12 m mit Torbogen und Namen „Hörma und Söhne“. Bahnhof nach Vorbild Dresden-Neustadt, Vorplatz statt des Blocks vor dem Damm (Okay). Maß rechts: egal (Schätzung bleibt).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vorher angepasst (pruef_sonder.py Fassung 3), Ausgangswert an Runde 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/sonder-ausgangswert-r4.txt",
+       "erwartet": [
+        "SONDERBAUTEN: 3 Befunde"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-sonder/haeuser.json --gegenprobe | tail -1",
+       "erwartet": [
+        "GEGENPROBE: schlägt an"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus Runde 4: Kopfbau kleiner und niedriger, Torbogen am Werkstor",
+     "status": "teilweise",
+     "fehlt": "zweiter Prüfer Runde 4 nicht baureif: E (Nebenbau überragte den Kopfbau) behoben, nicht nachgeprüft; B (Fassade und Torbogen zwischen Schornstein und gelbem Bau von vorn nicht zu sehen) als Frage an den Projektinhaber; sein Blick auf die Bilder steht aus",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-sonder/haeuser.json | tail -1",
+       "erwartet": [
+        "SONDERBAUTEN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bahnhof nach Dresden-Neustadt mit Vorplatz: Bauzettel mit Quellen und Annahmen",
+     "status": "teilweise",
+     "fehlt": "Entwurf im Bauzettel mit drei Fragen (Größe, Damm-Verbreiterung, Farbe); Prüfung und Probe nach dem Okay",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Bahnhof – Entwurf zum Okay' docs/plan/bauzettel-sonderbauten-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "pruefer_runde4": "nicht baureif: A, C behoben; B rechte Seite (Fassade und Torbogen 1925 von vorn verdeckt) offen als Frage; E Nebenbau überragt Kopfbau – behoben (Traufe 5 m, First 8,2 m, Prüfung S3 misst es)"
   }
  ]
 }

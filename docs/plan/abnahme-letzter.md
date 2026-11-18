@@ -1,14 +1,14 @@
-# Abnahme-Bericht 2026-11-18-1741 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-1832 (18.11.2026)
 
-Auftrag im Wortlaut: „Fürs Kesselhaus habe ich Fotos von der Front und von Hinten hochgeladen und von innen wo man die Dampfmaschine sieht und die Empore, das ist alles sehr wichtig. Das Kesselhaus hat im Spiel jetzt auch eine falsche Form. Man sieht von vorne Das Eckdach mit rundem Fenster, den Backsteinturm rechts und den grauen Turm links davon. Das Gebäude ist länglich und die Rückseite ist versehen mit den Fenstern und dem Spruch, siehe Fotos. 1. Ja 2. Ja 3. Ja, wie auf dem Foto 4. ne, recherchiere und wir lassen uns von etwas inspirieren was reinpasst | 17:42: Hier das Foto vom Innenraum mit Blick auf Dampfmaschine und Empore | 17:47: Spruch auf Rückseite: "Taubtrüber Ginst am Musenhain""
+Auftrag im Wortlaut: „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist viel zu groß, vor allem zu hoch. 2. Ja, auf jeden Fall mit Torbogen und Name. 3. Ja und ja 4. egal"
 
 **1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung erweitert vor dem Bau (pruef_sonder.py Fassung 2), Ausgangswert gegen Runde 2 | ✔ erfüllt | SONDERBAUTEN: 4 Befunde; GEGENPROBE: schlägt an |
-| 2 | Probe Kesselhaus Runde 3 nach den Fotos, eigene Prüfung ohne Befund, zweiter Prüfer baureif | ◐ teilweise | zweiter Prüfer Runde 3b: nicht baureif bis zu zwei Fragen an den Projektinhaber (Größe: Kopfbau 32 m → Bau 51 m lang oder näher an 30 × 20 m; Torbogen am 12-m-Tor oder nur Pfeiler); Befunde A–C umgesetzt, nicht nachgeprüft |
-| 3 | Bahnhof: Vorbild recherchiert und vorgeschlagen | ◐ teilweise | Vorschlag Dresden-Neustadt (Empfangsgebäude am Fuß des Damms, Bahnsteighalle oben) gemacht, Antwort des Projektinhabers offen |
+| 1 | Prüfung vorher angepasst (pruef_sonder.py Fassung 3), Ausgangswert an Runde 3 | ✔ erfüllt | SONDERBAUTEN: 3 Befunde; GEGENPROBE: schlägt an |
+| 2 | Kesselhaus Runde 4: Kopfbau kleiner und niedriger, Torbogen am Werkstor | ◐ teilweise | zweiter Prüfer Runde 4 nicht baureif: E (Nebenbau überragte den Kopfbau) behoben, nicht nachgeprüft; B (Fassade und Torbogen zwischen Schornstein und gelbem Bau von vorn nicht zu sehen) als Frage an den Projektinhaber; sein Blick auf die Bilder steht aus |
+| 3 | Bahnhof nach Dresden-Neustadt mit Vorplatz: Bauzettel mit Quellen und Annahmen | ◐ teilweise | Entwurf im Bauzettel mit drei Fragen (Größe, Damm-Verbreiterung, Farbe); Prüfung und Probe nach dem Okay |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,13 +20,13 @@ Auftrag im Wortlaut: „Fürs Kesselhaus habe ich Fotos von der Front und von Hi
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 8 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 17:47, Quellen-Check bestanden |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 18:33, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1741 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1741 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1741 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1832 braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1832 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1832 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „1. Ja 2. Ja 3. Ja, wie auf dem Foto“ (18.11.2026, 17:41) für 7 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „1. Das Hauptgebäude ist gut, aber die Halle dahinter ist vie“ (18.11.2026, 18:32) für 3 gesperrte Dateien |

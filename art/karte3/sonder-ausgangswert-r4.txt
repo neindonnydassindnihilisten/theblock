@@ -1,0 +1,14 @@
+Ausgangswert Runde 4 (Auftrag 2026-11-18-1832), gemessen 18.11.2026, 18:33 an Runde 3, pruef_sonder.py Fassung 3 vor dem Bau:
+Kesselhaus: Grundstück 34739 m² = 50 % des Werks (69479 m²), Rest Park
+Kesselhaus: Tor 11.9 m breit bei 50 % der Front (237 m) an der Feldstraße
+Kesselhaus: Mauer an der Gehwegkante auf 100 % der Werkfront
+Kesselhaus: Halle 14.5 m breit, Traufe 13.0 m, First 17.2 m, Neigung 30°
+Kesselhaus: Schornstein 25.4 m, 16.3 m rechts; Turm 11.0 m links
+Kesselhaus: Kopfbau 15.0 m hoch, 18623 m³ (Hauptgebäude 5246 m³)
+Kesselhaus: Gebäude 51 m lang, 39 m breit
+Kesselhaus: Garten 92.8 % frei (Soll ≥ 90)
+S1 ok
+S2 Befunde 1: Kesselhaus: Torbogen mit Namen über dem Tor fehlt oder unter 4.0 m licht
+S3 Befunde 2: Kesselhaus: Kopfbau 15.0 m hoch (Soll 8 m bis 1 m unter der Traufe) · Kesselhaus: Kopfbau zu groß (18623 m³, Hauptgebäude 5246 m³, Soll ≤ 1.2 ×)
+S4 ok
+SONDERBAUTEN: 3 Befunde
