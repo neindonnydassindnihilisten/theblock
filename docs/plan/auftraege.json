@@ -21005,6 +21005,97 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-1705",
+   "zeit": "18.11.2026, 17:05",
+   "eingetragen": "18.11.2026, 17:05",
+   "system": "generator",
+   "wortlaut": "Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen",
+   "okay": {
+    "wortlaut": "Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen",
+    "zeit": "18.11.2026, 17:05"
+   },
+   "bezug": "bauzettel-sonderbauten-k3.md (Entwurf 16:59), Fragen 1 und 2",
+   "deutung": "Okay zu Runde 1 Sonderbauten; Reihenfolge: zuerst Bahnhof und Kesselhaus (Vorbild, SB17, Prüfung, Probe, zweiter Prüfer, Okay vor der Stadt), danach die acht Sonderflächen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vor dem Bau mit Ausgangswert (pruef_sonder.py S1–S4, Gegenprobe)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Kesselhaus fehlt' art/karte3/sonder-ausgangswert.txt",
+       "erwartet": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe Kesselhaus nach Vorbild, zweiter Prüfer baureif",
+     "status": "teilweise",
+     "fehlt": "zweiter Prüfer Runde 1 und 2: nicht baureif; Fragen an den Projektinhaber (Karte-3-Geltung der Festlegungen vom 13.11.: großes Tor, Mauer 3,5 m am Gehweg, Gelände; Höhe nach Foto)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-sonder/haeuser.json | tail -1",
+       "erwartet": [
+        "SONDERBAUTEN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bahnhof",
+     "status": "offen",
+     "fehlt": "kein Vorbild des Projektinhabers gefunden; Frage nach Vorbild",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sonderbauten in der Hauptspieldatei",
+     "status": "offen",
+     "fehlt": "erst nach baureifer Probe und Okay",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "nachtrag": {
+    "zeit": "18.11.2026, 17:07",
+    "eingetragen": "18.11.2026, 17:07",
+    "wortlaut": "Trossinger Rathaus, vorbild",
+    "dazu": "Foto Rathaus Trossingen, abgelegt in art/vorbilder/sonderbauten-1118/rathaus-trossingen.jpg"
+   },
+   "pruefer_runde1": {
+    "zeit": "18.11.2026, 17:20",
+    "urteil": "nicht baureif",
+    "kern": "17 Befunde; Hauptgrund: Vorbild des Projektinhabers (entscheidungen.md 11.11., art/stil/orte/kesselhaus-*) übergangen (F62); Tor nicht an der Feldstraße; keine Zufahrt, keine Stellplätze; Schornstein-Form; Tor 3 m nach architektur.md; Mauer 0,25 m außerhalb; eigene Werte ohne Quelle."
+   },
+   "pruefer_runde2": {
+    "zeit": "18.11.2026, 17:33",
+    "urteil": "nicht baureif",
+    "kern": "19 Befunde: Höhe/Neigung gegen Foto (Traufe ~13 m, First 17–18 m, ~30°), Turm auf der falschen Seite, Schornstein nicht in der Ecke an der Traufseite, Flügel mit Fensterwand fehlt, Anbau zu schmal (Walmdach), großes Tor (Karte 2: 12 m), Mauer 3,5 m direkt am Gehweg (Entscheidungen 13.11.), Zufahrt/Stellplätze/Werkstatt fehlen, Außentreppe, gelber Nebenbau, Mauerreste; SB17-Text nannte noch die Konsummühle; Gelände bis Feldstraße nicht für Karte 3 entschieden."
+   }
   }
  ]
 }

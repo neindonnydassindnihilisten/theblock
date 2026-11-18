@@ -14,7 +14,7 @@ Auftrag 2026-11-18-1654: „… lass mal weiter generieren und welt ausbauen“.
 | Krankenhaus | Nordvorstadt | 195 × 240 m | Bezirkskrankenhaus in Pavillons, Park dazwischen |
 | ehemalige Fabrik | Nordvorstadt | 160 × 145 m | Backsteinfabrik um 1900, Sheddach-Hallen, Schornstein, Hof mit Gleisrest |
 
-- Auf den Sonderflächen steht heute **kein Körper**: in `art/karte3/stadt-haeuser/haeuser.json` (5 647 Körper) gibt es keinen Bausatz für Sonderbauten; im Spiel sind es rötliche Flächen. Das Kesselhaus hat 8 Körper (Art `kesselhaus`). Der Bahnhof ist nur ein Ort (Punkt) in `lage.json`; einen Bausatz „Bahnhof“ gibt es nicht.
+- **Berichtigt 17:10 (F61):** Auf jeder der acht Sonderflächen steht ein **Platzhalter-Körper** (ein grauer Kasten, 12 m hoch, Bausatz „Einzelstück“, Art `kesselhaus` – der Name steht in `haeuser.py` Z. 55 nur für die Nutzung 39, nicht für das Kesselhaus); 16:59 stand hier falsch „kein Körper“, nachgesehen war nur die Liste der Bausätze. **Kesselhaus und Bahnhof haben keinen Körper:** im Gebiet Werk und im Bahngelände steht keiner (gezählt in `haeuser.json`). Der Bahnhof ist in `lage.json` ein Rechteck auf dem Damm (205 × 46 m) mit Vorplatz (170 × 70 m), das Kesselhaus ein Punkt im Werk (6,4 ha, Tor zur Feldstraße).
 - Eine Formregel für Sonderbauten fehlt: SB11 (`stadtbau-regeln.md`) legt nur Lage und Größe der Flächen fest, nicht die Bauten.
 
 ## 2. Vorschlag
@@ -42,6 +42,19 @@ Auftrag 2026-11-18-1654: „… lass mal weiter generieren und welt ausbauen“.
 - Vorbild-Kandidaten in Abschnitt 2: **aus dem Gedächtnis**, nicht recherchiert.
 
 ## Annahmen
-- Auf den Sonderflächen steht kein Körper – geprüft an `haeuser.json` (Liste der Bausätze, kein Sonderbau). Ob dort heute Platzhalter-Körper im Spiel stehen (Entscheidung 17.11.), ist **nicht geprüft**; die Übergabe nennt rötliche Flächen.
-- Es gibt keinen Bahnhofskörper – geprüft an der Liste der Bausätze; die Bahnanlage selbst (Gleise, Bahnsteige) ist nicht angesehen.
+- ~~Auf den Sonderflächen steht kein Körper~~ – falsch, berichtigt in Abschnitt 1 (F61): je ein Platzhalter-Körper, gezählt an `haeuser.json` (Feld `teil` = `platzhalter`).
+- Es gibt keinen Bahnhofs- und keinen Kesselhaus-Körper – geprüft 17:10 an allen Körpern in `haeuser.json` (keiner im Gebiet Werk oder Bahngelände).
 - Neun Bauten als Probe sind schnell genug zu prüfen – Annahme, die Dauer ist nicht gemessen.
+
+## Okay 17:05 (Auftrag 2026-11-18-1705)
+„Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“ – Runde 1 beginnt mit **Bahnhof und Kesselhaus**, danach die acht Sonderflächen.
+
+## Vorbild Rathaus (18.11., 17:07)
+„Trossinger Rathaus, vorbild“ mit Foto (`art/vorbilder/sonderbauten-1118/rathaus-trossingen.jpg`): historischer Altbau 1904, sieben Achsen, drei Geschosse, steiles rotes Walmdach mit Gauben, Mittelgiebel mit Uhr, Dachreiter, zwei Eckerker. **Ersetzt** das gedachte Vorbild in `lage.json` (Backstein-Rathaus der Hansestadt mit Laubengang). Kommt nach Bahnhof und Kesselhaus. Offen: Die Fläche am Markt ist 46 × 48 m, das Vorbild ist kleiner (geschätzt 25–30 m breit) – Rest als Hof oder Platz, Frage beim Bau.
+
+## Probe Kesselhaus (18.11., 17:10–17:33, Auftrag 2026-11-18-1705) – nicht baureif, Fragen offen
+- **Prüfung vorher:** `tools/karte3/pruef_sonder.py` (S1 Gelände, S2 Tor und Zugang, S3 Maße und Schornstein, S4 Garten; Gegenprobe), Ausgangswert `art/karte3/sonder-ausgangswert.txt` (Kesselhaus fehlt).
+- **Runde 1** (Vorbild aus dem Netz: Konsummühle Magdeburg): zweiter Prüfer **nicht baureif** – das Kesselhaus hatte der Projektinhaber schon am 11.–13.11. mit eigenen Fotos und Maßen festgelegt (F62).
+- **Runde 2** (nach den Fotos `art/stil/orte/kesselhaus-*` und `architektur.md` Abschnitt 5: Halle 30 × 21 m mit abgeschrägten Ecken, flacher Giebel, Anbau mit rotem Dach vorn, runder Betonturm, Backstein-Schornstein 25 m am Gebäude, Mauer mit Torbogen an der Feldstraße; Parkverbot vor dem Torbogen in `spurnetz3.py`): eigene Prüfung ohne Befund, Gegenprobe schlägt an; zweiter Prüfer **nicht baureif** (19 Befunde): Halle laut Foto höher (Traufe etwa 13 m, First 17–18 m, Neigung etwa 30°), Turm auf der anderen Seite, Schornstein in die Ecke an der Traufseite (Entscheidung 13.11., 1:24), Flügel mit hoher Fensterwand fehlt, vorderer Anbau über die ganze Giebelbreite mit Walmdach, Außentreppe, gelber Nebenbau, Werkstatt, Zufahrt und zwei Stellplätze, überwachsene Mauerreste fehlen; Festlegungen vom 13.11. für Karte 2: **großes Tor in der Mitte (12 m)**, **Mauer direkt an der Gehwegkante**, **höher als 2,6 m (gebaut 3,5 m)**; außerdem 13.11.: „das Grundstück des Kesselhauses ist aber zu groß, das kann ruhig halb so groß sein, rest kann zum Park werden“.
+- Probedatei `dist/der-block-karte3-probe-sonderbauten.html` (Hauptspieldatei unverändert), Bilder `art/karte3/probe-sonder/`.
+- **Fragen an den Projektinhaber, bevor Runde 3 gebaut wird:** (1) Gelten die Festlegungen vom 13.11. auch für Karte 3 – großes Tor (12 m?), Mauer 3,5 m direkt am Gehweg? (2) Mauer um das ganze Werk (6,4 ha, `lage.json`) oder um ein halb so großes Grundstück, der Rest Park? (3) Höhe nach dem Foto (Traufe etwa 13 m, First 17–18 m) statt 12–14 m aus `architektur.md`? (4) Bahnhof: ein Vorbild (Foto) wie beim Rathaus? Für den Bahnhof gibt es keine Festlegung; heute steht vor dem Damm ein Platzhalter-Kasten 195 × 15 m.

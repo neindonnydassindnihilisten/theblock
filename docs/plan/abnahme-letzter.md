@@ -1,12 +1,15 @@
-# Abnahme-Bericht 2026-11-18-1654 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-1705 (18.11.2026)
 
-Auftrag im Wortlaut: „Fahren ist noch zu realistisch, man sollte schon noch spaß haben und harte kurven driften können. so geht das nicht, das können wir aber später machen. lass mal weiter generieren und welt ausbauen"
+Auftrag im Wortlaut: „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**1 erfüllt · 1 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Rückmeldung Fahren festgehalten (Bauzettel Fahren Abschnitt 12) und nächster Weltschritt als Bauzettel zum Okay | ✔ erfüllt | 1 |
+| 1 | Prüfung vor dem Bau mit Ausgangswert (pruef_sonder.py S1–S4, Gegenprobe) | ✔ erfüllt | 4 |
+| 2 | Probe Kesselhaus nach Vorbild, zweiter Prüfer baureif | ◐ teilweise | zweiter Prüfer Runde 1 und 2: nicht baureif; Fragen an den Projektinhaber (Karte-3-Geltung der Festlegungen vom 13.11.: großes Tor, Mauer 3,5 m am Gehweg, Gelände; Höhe nach Foto) |
+| 3 | Bahnhof | ○ offen | kein Vorbild des Projektinhabers gefunden; Frage nach Vorbild |
+| 4 | Sonderbauten in der Hauptspieldatei | ○ offen | erst nach baureifer Probe und Okay |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -18,13 +21,13 @@ Auftrag im Wortlaut: „Fahren ist noch zu realistisch, man sollte schon noch sp
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 15:46, Quellen-Check bestanden |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 17:35, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
-| Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (16 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1654 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1654 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1654 ist keine Lieferung |
+| Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-1705 braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-1705 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-1705 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes“ (18.11.2026, 17:05) für 6 gesperrte Dateien |

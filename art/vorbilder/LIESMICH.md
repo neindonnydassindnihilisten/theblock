@@ -89,3 +89,8 @@ Gesucht: ein Flurstücksplan eines Wohnhofs der 50er (SB8b) und ein Altstadtplan
 
 ## Messbild L-förmige Blöcke (20:28, Auftrag 20:27)
 `messung-hamburg-1115/grundkarte-neustadt-kohlhoefen-10m.png`: Ausschnitt der Grundkarte 1:5000 (Neustadt, Kurze Straße bis Markusstraße), vergrößert mit 10-m-Gitter (rot alle 50 m). Grundlage: 0,579 m je Bildpunkt (Maßstabsbalken). Nur intern.
+
+## Sonderbauten (18.11.2026, Aufträge 2026-11-18-1705 ff.)
+| Datei | Was | Herkunft | Maße |
+|---|---|---|---|
+| `sonderbauten-1118/rathaus-trossingen.jpg` | Rathaus Trossingen (historischer Altbau 1904, Einzeldenkmal): sieben Achsen, drei Geschosse über Sockel, steiles Walmdach mit Gauben, Mittelgiebel mit Uhr, Dachreiter mit Kupferhaube, zwei Eckerker mit spitzen Hauben | vom Projektinhaber, 18.11., 17:07 („Trossinger Rathaus, vorbild“); Baujahr 1904 laut Ausschreibung der Stadt (ted.europa.eu 550208-2023) | **nicht vermessen** – aus dem Bild geschätzt, sobald gebaut wird |

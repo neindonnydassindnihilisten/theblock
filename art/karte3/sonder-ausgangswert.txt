@@ -1,0 +1,6 @@
+Ausgangswert Sonderbauten (Auftrag 2026-11-18-1705), gemessen 18.11.2026, 17:11 an art/karte3/stadt-haeuser/haeuser.json (Stand vor dem Bau), Prüfer tools/karte3/pruef_sonder.py vor dem Bau geschrieben:
+S1 Befunde 1: Kesselhaus fehlt
+S2 Befunde 1: Kesselhaus fehlt
+S3 Befunde 1: Kesselhaus fehlt
+S4 Befunde 1: Kesselhaus fehlt
+SONDERBAUTEN: 4 Befunde

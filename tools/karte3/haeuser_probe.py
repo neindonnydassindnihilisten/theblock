@@ -32,6 +32,11 @@ if __name__ == '__main__':
         if n not in SOLL: continue
         q = shapely.ops.nearest_points(SR, Point(x, y))[0]
         neu.append(dict(n=('Test: Stadt – ' if r == 0 else 'Test: Häuser – ') + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=SOLL[n] + (' Ganze Stadt mit Häusern und Läden (18.11.).' if r == 0 else ' Probe: nur an sechs Stellen stehen Häuser.'), fehlt='Bilder auf den Häusern und Läden, Sonderbauten' + ('' if r == 0 else '; der Rest der Stadt')))
+    if any(k.get('teil') == 'sonderbau' for k in H['koerper']):           # Sonderbauten (Auftrag 2026-11-18-1705): Sprungpunkte vor dem Tor und im Garten
+        SB = ('Kesselhaus (Rohbau nach den Fotos und Maßen des Projektinhabers: Halle 30 × 21 m mit abgeschrägten Ecken, flacher Giebel, First 14 m, Anbau mit rotem Dach vorn, runder Betonturm, Backstein-Schornstein 25 m am Gebäude), Werksmauer 2,5 m mit Torbogen (3 m breit, 3,6 m licht) an der Feldstraße, '
+              'Garten frei. Flache Farben, keine Bilder.')
+        neu += [dict(n='Test: Sonderbau – Kesselhaus vor dem Tor', x=709.0, z=1255.0, blick=-1.5708, fest=1, neu=1, soll=SB + ' Hier: vor dem Tor, Blick ins Werk.', fehlt='Bilder, Garten (Bäume, Beete), Innenraum, Bahnhof und die acht Sonderflächen'),
+                dict(n='Test: Sonderbau – Kesselhaus im Garten', x=600.0, z=1300.0, blick=-0.876, fest=1, neu=1, soll=SB + ' Hier: im Garten, Blick auf Kesselhaus und Schornstein.', fehlt='Bilder, Garten (Bäume, Beete), Innenraum')]
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)

@@ -1744,3 +1744,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - 15:37: „es muss sich nicht direkt wie damals anfühlen. es sollte einfach bisschen realistisch sein und spaß machen wie in gta, wir haben auch studien durchgeführt“. Die Physik des alten Spiels ist damit nicht mehr das Ziel.
 - 15:44: Okay zum Neubau (`bauzettel-fahren-k3.md` Abschnitt 10); **Gänge 1–4 von Hand und eigener R-Gang, Automatik einschaltbar**; Werte „angelehnt“, nicht sehr realistisch; Kamera „studienorientiert“ (GTA 3, `sichten-animationen.md` 2a). Gebaut: Abschnitt 11. Automatik auf Taste T, im Auto ist 4 der 4. Gang (Flug nur zu Fuß).
 
+## 18.11.2026, 17:05 und 17:07 – Sonderbauten: Bahnhof und Kesselhaus zuerst; Vorbild Rathaus Trossingen (Auftrag 2026-11-18-1705)
+- 17:05: „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“ – Okay zu Runde 1 (`bauzettel-sonderbauten-k3.md`), Reihenfolge: Bahnhof und Kesselhaus, dann die acht Sonderflächen.
+- 17:07: „Trossinger Rathaus, vorbild“ (Foto) – Vorbild für das Rathaus am Markt (statt Backstein-Rathaus der Hansestadt).
+

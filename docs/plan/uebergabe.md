@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 76, 18.11.2026, 16:55)
+# THE BLOCK – Übergabe (Fassung 77, 18.11.2026, 17:33)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F60), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -26,7 +26,13 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Welt ausbauen – Bauzettel Sonderbauten zum Okay (18.11., 16:54, Auftrag 2026-11-18-1654, „Fahren ist noch zu realistisch … das können wir aber später machen. lass mal weiter generieren und welt ausbauen“)
+## Jetzt: Sonderbauten, Probe Kesselhaus – vier Fragen offen (18.11., 17:05–17:33, Auftrag 2026-11-18-1705, „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“; 17:07 „Trossinger Rathaus, vorbild“)
+- Okay zu Runde 1 (`bauzettel-sonderbauten-k3.md`), zuerst Bahnhof und Kesselhaus. Vorbild Rathaus: **Rathaus Trossingen** (Foto in `art/vorbilder/sonderbauten-1118/`).
+- **Probe Kesselhaus** in eigener Datei `dist/der-block-karte3-probe-sonderbauten.html` (Hauptspieldatei unverändert): `tools/karte3/sonderbauten.py`, Prüfung `pruef_sonder.py` (vor dem Bau, Gegenprobe), Bilder `art/karte3/probe-sonder/`. Zweiter Prüfer zweimal **nicht baureif** (Runde 1: Vorbild aus dem Netz statt der Festlegungen des Projektinhabers, F62; Runde 2: Maße und Teile gegen seine Fotos, Festlegungen vom 13.11. zu Tor und Mauer). Einzelheiten und **vier Fragen** am Ende von `bauzettel-sonderbauten-k3.md`. Bahnhof: keine Festlegung gefunden, Frage nach Vorbild.
+- Berichtigt: Auf den acht Sonderflächen stehen Platzhalter-Kästen, der Bahnhof ist ein Platzhalter-Kasten vor dem Damm (F61). Neu: SB17 als Vorschlag in `stadtbau-regeln.md`; `spurnetz3.py` sperrt Parkplätze vor Torbögen.
+- **Nächster Schritt:** Antworten auf die vier Fragen, dann Runde 3 der Probe (Prüfung zuerst erweitern: Seitenlage, Flügel, Tor, Mauer), zweiter Prüfer, Okay, dann in die Stadt (`stadt.py` muss `sonderbauten.py` aufrufen).
+
+## Welt ausbauen – Bauzettel Sonderbauten zum Okay (18.11., 16:54, Auftrag 2026-11-18-1654, „Fahren ist noch zu realistisch … das können wir aber später machen. lass mal weiter generieren und welt ausbauen“)
 - **Fahren:** zu realistisch, harte Kurven sollen driftbar sein – **später** (`bauzettel-fahren-k3.md` Abschnitt 12). Fassung 5 bleibt solange im Spiel.
 - **Welt:** Entwurf **`bauzettel-sonderbauten-k3.md`** (Runde 1: Rathaus, Kirche, Museum, Hospital, Flohmarkt, Kaserne, Krankenhaus, Fabrik, dazu Bahnhof – Vorbilder recherchieren, neue Regel SB17, Prüfung S1–S5, Probe aller neun, zweiter Prüfer, Okay). Danach Runde 2 Straßenraum, Runde 3 Grün und Straßenmöbel. Nichts gebaut. **Nächster Schritt: Okay und zwei Fragen dort.**
 
