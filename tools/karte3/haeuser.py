@@ -104,7 +104,9 @@ def bahnhof_teilung(D, bloecke):
     return aus
 
 def baue(D, Z, L, stellen=None, M=3.0, LD=None):
-    SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb); G0 = {g['id']: g for g in D['grundstuecke']}
+    SR = mp(D['strassenraum']); G0 = {g['id']: g for g in D['grundstuecke']}
+    VPL = [mp(b['p']) for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']             # Häuser mit Front zum Bahnhofsvorplatz (Fragerunde 18.11., 20:36: „Häuser mit Front zum Platz“)
+    SRb = (shapely.union_all([SR] + VPL) if VPL else SR).buffer(0.3); shapely.prepare(SRb)
     def hoehe(x, y): return float(Z[min(Z.shape[0] - 1, max(0, int(y / M))), min(Z.shape[1] - 1, max(0, int(x / M)))])
     BL = {b['id']: b for b in D['bloecke']}; BP = {i: mp(b['p']) for i, b in BL.items()}
     wahl = {i for i, P in BP.items() if any(P.distance(Point(x, y)) < r for _, x, y, r in stellen)} if stellen else set(BP)

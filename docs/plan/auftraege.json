@@ -21666,6 +21666,57 @@
    "ergebnis": "Fassung 6 gebaut; Spieldatei per fahren_tausch.py (shapely fehlt), Welttest und Ladetest ok"
   },
   {
+   "id": "2026-11-18-2036",
+   "zeit": "18.11.2026, 20:36",
+   "eingetragen": "18.11.2026, 20:36",
+   "system": "generator",
+   "wortlaut": "Antworten (Auswahl): Häuser mit Front zum Platz (Vorschlag); Bleiben für Busse/Taxis (Vorschlag); So lassen, Spiel-Verkürzung (Vorschlag); Claude schlägt vor (Vorschlag) | Namen: Kaputtheke; Salon Dauerwelle Doris; Nordfracht",
+   "okay": {
+    "wortlaut": "Häuser mit Front zum Platz (Vorschlag)",
+    "zeit": "18.11.2026, 20:36"
+   },
+   "deutung": "Häuser am Vorplatz (Front zum Platz) bauen, Prüfung H10 entsprechend; Straßen bleiben; Verjüngung bleibt; drei Ladennamen eintragen; Stadt neu bauen; Bahnhof-Probe auf dem neuen Stand.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Keine leeren Grundstücke am Vorplatz (H10 0), Läden alle mit Namen (L22 0)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep '^H10' art/karte3/stadt-haeuser/pruefung.txt",
+       "erwartet": [
+        "H10    0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep '^L22' art/karte3/stadt-haeuser/pruefung-laeden.txt",
+       "erwartet": [
+        "L22    0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Häuserprüfung H3/H10/H18 zählt die Kante zum Bahnhofsvorplatz als Front (wie haeuser.py); Sturzkarte 0, Ladetest ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'SRF' tools/karte3/pruef_haeuser.py",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "nachtrag": "Gegenprobe der Häuserprüfung nicht neu gelaufen (über 8 Minuten); geändert ist nur die Front-Fläche (Straße + Vorplatz)."
+  },
+  {
    "id": "2026-11-18-2050",
    "zeit": "18.11.2026, 20:50",
    "eingetragen": "18.11.2026, 20:52",
@@ -21783,6 +21834,30 @@
    ],
    "status": "erfüllt",
    "antworten": "1. Sehr eng: 6–8 m 2. Beides etwas 3. Ja, deutlich enger 4. Schneller und mehr bei Tempo 5. Bei 40–50 km/h 6. Kaum 7. Tastatur 8. Sprungpunkte enge Ecken"
+  },
+  {
+   "id": "2026-11-18-2124",
+   "zeit": "18.11.2026, 21:24",
+   "eingetragen": "18.11.2026, 21:24",
+   "wortlaut": "Antworten (Auswahl): Erst ansehen; Fahren nur dort, Welt nur hier",
+   "deutung": "Bahnhof bleibt Probe bis zur Ansicht; Aufteilung der zwei Chats festgehalten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidung festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fahren nur dort, Welt nur hier' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

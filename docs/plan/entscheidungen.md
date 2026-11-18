@@ -1785,5 +1785,15 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Drift nur mit der Handbremse; Gas hält ihn, Gegenlenken nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt. Lenkung 35° → 12° (PDF). Werte für alle 17 Wagen. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13.
 - 20:18: Fragen ab jetzt als Auswahlfenster zum Anklicken („stell mir die fragen wie sonst auch als auswahlfenster“).
 
+## 18.11.2026, 20:36 – Vorplatz und Läden (Fragerunde als Auswahl, Auftrag 2026-11-18-2036; Uhrzeit = Eintrag, die Antworten kamen kurz davor)
+- Leere Grundstücke am Vorplatz: **Häuser mit Front zum Platz** (die Häuser-Regel und die Prüfung H10 zählen die Kante zum Bahnhofsvorplatz als Front).
+- Straßen durch den Vorplatz: **bleiben für Busse und Taxis**.
+- Kurze Weichenstraßen am Bahnhof: **so lassen, Spiel-Verkürzung**.
+- Namen der drei Läden ohne Namen: Apotheke **„Kaputtheke“** (eigener Name des Projektinhabers), Friseur **„Salon Dauerwelle Doris“**, Spedition **„Nordfracht“**.
+
 ## 18.11.2026, 20:50 – Turbo GT als Referenz (Auftrag 2026-11-18-2050)
 - „ok, das auto ist viel zu langsam, ich will den turbo gt als referenz.“ Auswahl: Wagen wählbar im Entwickler-Menü (Start mit dem Turbo GT), Werte Turbo GT passen, Drift beim Turbo GT eigens geprüft, Rostlaube bleibt langsam. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.
+
+## 18.11.2026, 21:24 – Bahnhof erst ansehen; zwei Chats getrennt (Auftrag 2026-11-18-2124)
+- Bahnhof Runde 2: **„Erst ansehen“** – bleibt Probe (`dist/der-block-karte3-probe-bahnhof.html`), nicht in der Stadt.
+- Zwei Chats gleichzeitig: **„Fahren nur dort, Welt nur hier“** – dieser Chat ändert keine Fahr-Dateien (`src/k3/fahren.js`, `src/k3/cockpit.js`, `test/k3-fahren*.cjs`, `test/k3-drift.cjs`, `test/k3-cockpit*.cjs`, `test/k3-wagenwahl.cjs`, `tools/karte3/fahren_tausch.py`, `bauzettel-fahren-k3.md`); gemeinsame Dateien (Spieldatei, Aufträge, Entscheidungen, Übergabe) werden vor jedem Hochladen zusammengeführt, die Spieldatei danach neu gebaut.

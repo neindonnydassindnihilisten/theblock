@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 83, 18.11.2026, 21:06)
+# THE BLOCK – Übergabe (Fassung 84, 18.11.2026, 21:13)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -42,8 +42,10 @@
 - **Antworten der Runde** (`entscheidungen.md`, 19:52–20:05): Läden einmal neu verteilen; Bahnhof Backstein, Mittelhalle vortretend 14–15 m, zwei Mittelbahnsteige, zwei Eingänge, Damm schräg verjüngt, eine große Halle; Vorplatz später mit Haltestelle, Taxi, Kiosk; Bahnhof später für alles (Ankunft, Jobs, Zugfahren); Innenräume gemischt – Bahnhofshalle und Lagerhallen nahtlos, Kesselhaus als eigene sichere Unterkunft nach der Beschreibung vom 11.11., Kneipen und Ähnliches als eigene Räume; erster Innenraum Kesselhaus; Sichten innen alle drei **und isometrisch (wichtig)**; danach die acht Sonderflächen, Vorbilder sucht Claude.
 - **Vorplatz in der Hauptspieldatei** (ganze Kette neu, Läden neu verteilt, Sturzkarte 0, Ladetest ok). Offen: 4 leere Grundstücke am Vorplatz (H10), 3 Läden ohne Namen (L22).
 - **Bahnhof Runde 2** (`dist/der-block-karte3-probe-bahnhof.html`): Prüfung Fassung 2 vorher, ohne Befund; zweiter Prüfer Runde 2 nicht baureif, zwei Befunde behoben, Rest als Fragen (Bauzettel, Abschnitt „Vorplatz in der Stadt; Bahnhof Runde 2“).
-- **Nächster Schritt:** Fragerunde (leere Grundstücke, Straßen durch den Vorplatz, kurze Verjüngung, Namen) → Bahnhof in die Stadt → acht Sonderflächen.
-- Fahren Fassung 6 lief parallel in einem anderen Chat (Abschnitt oben).
+- **20:36 (Auftrag 2026-11-18-2036, Fragerunde):** Häuser mit Front zum Vorplatz gebaut (H3/H10/H18 0), Straßen durch den Vorplatz bleiben, kurze Weichenstraßen bleiben, Ladennamen Kaputtheke, Salon Dauerwelle Doris, Nordfracht (L22 0). Stadt neu, Sturzkarte 0, Ladetest ok. Neuer Fehler **F63** (Uhrzeit nach Fragerunde geschätzt, berichtigt).
+- **Zwei Chats (Entscheidung nach 21:00):** „Fahren nur dort, Welt nur hier“ – der Welt-Chat ändert keine Fahr-Dateien; gemeinsame Dateien vor jedem Hochladen zusammenführen, Spieldatei neu bauen. Bahnhof: „Erst ansehen“.
+- **Nächster Schritt:** Okay zum Bahnhof (Probe Runde 2, `dist/der-block-karte3-probe-bahnhof.html`) → Bahnhof in die Stadt (`stadt.py` mit `--bahnhof` an `sonderbauten.py`) → acht Sonderflächen (Vorbilder sucht Claude, Auswahl per Fragerunde).
+- Fahren Fassung 6 lief parallel in einem anderen Chat (Abschnitt oben); beim Hochladen zusammengeführt, Spieldateien danach mit dem neuen Fahrmodul neu gebaut.
 
 ## Vorher: Kesselhaus in der Stadt; Bahnhof Probe 1 (18.11., 18:47–19:25, Auftrag 2026-11-18-1847)
 - **Kesselhaus ist in der Hauptspieldatei** `dist/der-block-karte3.html`: `stadt.py` ruft `sonderbauten.py` und `pruef_sonder.py` (ohne Befund). Häuser und Läden unverändert, Sturzkarte 0, Ladetest ok.

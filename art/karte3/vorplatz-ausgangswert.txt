@@ -1,0 +1,3 @@
+Ausgangswert H10/L22 (Auftrag 2026-11-18-2036), 18.11.2026, 20:36, Stand vor dem Bau:
+H10    4 [(900135, 'Grundstück ohne Front'), (900136, 'Grundstück ohne Front'), (900137, 'Grundstück ohne Front'), (9
+L22    3 [('L286', 'apotheke', 'ohne Namen'), ('L322', 'friseur', 'ohne Namen'), ('L328', 'spedition', 'ohne Namen')]
