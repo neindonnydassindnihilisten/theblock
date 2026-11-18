@@ -45,6 +45,7 @@ Bauzettel für Karte 3, die auf Antworten warten.
 | `bauzettel-kai-ecken.md` | zum Okay |
 | `bauzettel-laeden-karte3.md` | zum Okay |
 | `bauzettel-simulation-k3.md` | Fundament, Spurnetz, Bevölkerung, Verkehr für Karte 3 – gebaut in der Nacht 18.11. ohne Okay im Einzelnen, Wahlen zum Abnehmen |
+| `alt-verwertung.md` | Was aus dem alten Spiel noch verwertbar ist – Vorschlag zum gemeinsamen Durchgang (18.11.) |
 | `bauzettel-fahren-k3.md` | Fahren auf Karte 3 – Fassung 2, **gebaut 18.11.** (Auftrag 2026-11-18-1155); vier Fragen nach Vorschlag entschieden |
 
 ## Teils gültig

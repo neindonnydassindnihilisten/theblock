@@ -20732,6 +20732,30 @@
     "f5": "Der Projektinhaber fährt an den Sprungpunkten „Test: Fahren“ oder mit dem Knopf „Auto hierher“ und schaltet mit 1/2/3/R.",
     "f6": "Nur Fahrphysik und Tasten im Auto; Verkehr, Fußgänger, Häuser, Karte 2 nicht angefasst; Nitro weggelassen."
    }
+  },
+  {
+   "id": "2026-11-18-1416",
+   "zeit": "18.11.2026, 14:16",
+   "eingetragen": "18.11.2026, 14:25",
+   "wortlaut": "es gibt einiges, was wir vom alten noch übernehmen können. die Ego perspektive z.b. Lass gleich zusammen noch durchschauen was noch man noch verwerten könnte bzw sollte",
+   "art": "Durchgang vorbereiten – nur Doku, nichts gebaut",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Liste aller Module des alten Spiels mit Vorschlag (Code / Logik und Zahlen / nur Erfahrung) und Fragen für den Durchgang",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c '^## Fragen für den Durchgang' docs/plan/alt-verwertung.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

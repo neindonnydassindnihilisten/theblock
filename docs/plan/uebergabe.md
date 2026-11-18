@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 71, 18.11.2026, 14:23)
+# THE BLOCK – Übergabe (Fassung 72, 18.11.2026, 14:26)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F59), `docs/plan/entscheidungen.md`.
 
@@ -32,6 +32,7 @@
 - **Gemessen:** Bahn deckt sich mit der alten Formel (0,000 m über 20 s); Gegenprobe schlägt an; kein Durchfahren; Stoß wie im alten Spiel (frontal 9–13 % Tempo danach, schräg 89–97 % und parallel). So hart war das alte Spiel: 0–50 km/h in 2,7 s, Bremsweg aus 50 km/h 1,9 m.
 - **Nicht übernommen:** Nitro, Schaden, Sprünge, Neigen, Reifenspuren und Rauch, Untergang im Wasser. Fehler F59 ein viertes Mal (Nachtrag in der Fehlerliste).
 - 14:02 (Frage „warum eine komplett neue Fahrphysik“): Die Entscheidung „neu statt weiterverwenden“ war meine und hätte vorgelegt werden müssen.
+- **14:16 (Auftrag 2026-11-18-1416, „Lass gleich zusammen noch durchschauen was noch man noch verwerten könnte“):** Liste aller Module des alten Spiels mit Vorschlag in **`docs/plan/alt-verwertung.md`** (A eigenständig übertragbar: Ton, Bahn, Bus, Taxi; B Spielsysteme nach dem Ideen-Durchgang; C Sichten: Ego-Hände und Innenraum im Auto; D nur Erfahrung) und vier Fragen. **Nächster Schritt: gemeinsamer Durchgang.**
 
 ## Fahren, Fassung 2 (18.11., 11:55–12:14, Auftrag 2026-11-18-1155, „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären“)
 - **Gebaut nach `bauzettel-fahren-k3.md` (Fassung 2):** Kleinwagen mit fester Physik (1/30 s, fährt sich bei jeder Bildrate gleich), zwei Achsen, Untersteuern im Tempo, Handbremse lässt das Heck kommen, Stoß an Wänden und Autos ohne Schaden (frontal fast stehen, streifen kostet wenig und schwenkt ein), Kamera zieht mit dem Tempo weiter zurück. Modul `src/k3/fahren.js`; Karte 2 behält das alte Fahren.
