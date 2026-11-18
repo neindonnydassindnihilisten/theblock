@@ -21455,6 +21455,80 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-1952",
+   "zeit": "18.11.2026, 19:52",
+   "eingetragen": "18.11.2026, 20:04",
+   "system": "generator",
+   "wortlaut": "Ich meinte so, dass ich das als \"multiple choice\" auswählen kann, das haben wir früher auch immer so gemacht | Antworten (Auswahl): Läden einmal neu verteilen; Backstein; Mittelhalle vortretend 14–15 m; zwei Mittelbahnsteige; zwei Eingänge; Damm schräg verjüngt; eine große Halle; Vorplatz Haltestelle, Taxi, Kiosk; Bahnhof alles zusammen; Durchgang erst Welt fertig; Innenräume gemischt; nahtlos Bahnhofshalle, Lagerhallen Hafen, Kesselhaus soll eigene sichere und abgegrenzte Unterkunft werden, dazu gibt es eine detaillierte Beschreibung. Kneipen und ähnliches auch. Dann kann man komplexes Innenleben designen; erster Innenraum Kesselhaus; Sichten alle drei + isometrisch(wichtig); danach acht Sonderflächen; Vorbilder Claude sucht, du wählst",
+   "okay": {
+    "wortlaut": "Läden einmal neu verteilen; Backstein; Mittelhalle vortretend 14–15 m; zwei Mittelbahnsteige; zwei Eingänge; Damm schräg verjüngt; eine große Halle",
+    "zeit": "18.11.2026, 20:04"
+   },
+   "deutung": "Vorplatz in die Stadt (Läden einmal neu), Bahnhof Runde 2 nach den Antworten; Entscheidungen zu Nutzung und Innenräumen festgehalten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fragerunde als Auswahl' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung Bahnhof Fassung 2 vor dem Bau, Ausgangswert an Probe 1",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/sonder-ausgangswert-bahnhof-r2.txt",
+       "erwartet": [
+        "SONDERBAUTEN: 7 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Vorplatz in der Stadt (Läden einmal neu verteilt), Sturzkarte 0, Ladetest",
+     "status": "teilweise",
+     "fehlt": "Vorplatz in Stand, Karte und Hauptspieldatei; 4 Ersatz-Grundstücke am Vorplatz ohne Haus (Front nur am Platz, H10), 3 Läden ohne Namen (L22) – Fragen an den Projektinhaber",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/stadt-haeuser/haeuser.json --vorplatz | grep S5",
+       "erwartet": [
+        "S5 ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Bahnhof Probe Runde 2, zweiter Prüfer",
+     "status": "teilweise",
+     "fehlt": "zweiter Prüfer Runde 2 nicht baureif: Gleis–Wand und Dammkante behoben (nicht nachgeprüft); kurze Verjüngung (Bahngelände nur 205 m lang) und leere Grundstücke am Vorplatz als Fragen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-bahnhof/haeuser.json --bahnhof | tail -1",
+       "erwartet": [
+        "SONDERBAUTEN: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "pruefer_bahnhof2": "nicht baureif: B1 Gleis 2,2 m vor der Gebäudewand, B2 Verjüngung 35 m zu kurz für Weichen, B3 Gleis 2 m vor der Dammkante ohne Geländer, B4 Feldart „Hof“ am Vorplatz (wie Markt, Plätze sind Feldart 8), C2 vier leere Grundstücke am Vorplatz, C3 zwei Straßen durch den Vorplatz – B1/B3 behoben (Gebäude 1083, Gleise 1055–1079,3, Geländer), B2 so lang wie das Bahngelände (45/40 m), Rest Fragen"
   }
  ]
 }

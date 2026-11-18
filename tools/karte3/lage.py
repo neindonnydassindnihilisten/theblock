@@ -136,8 +136,7 @@ L['plaetze'] = [dict(n='Platz der Korbfreunde', art='basketball', p=[[1204,1403.
 # Feste Nebenstraßen (Schritt 3, Antworten 14.11., 18:06): vier Torstraßen vom Markt durch die Altstadt und die Wallanlagen zum Wallring,
 # die Wallgasse innen an der alten Mauer (Häuser nur auf der Stadtseite), der Markt als Platz 60 × 80 m. Alles Übrige teilt der Generator.
 L['plaetze'].append(dict(n='Markt', art='markt', p=[[1119,1659],[1179,1659],[1179,1740],[1119,1740]], viertel='Altstadt'))   # auf dem 3-m-Raster (Auftrag 16.11., 00:38; vorher 1120–1180 × 1660–1740: Pflaster und Linien endeten an verschiedenen Kanten)
-# Bahnhofsvorplatz (Auftrag 2026-11-18-1847) vorbereitet, noch nicht eingeschaltet – er verschiebt die Läden der ganzen Stadt (laeden.py zieht neu); Frage an den Projektinhaber:
-# L['plaetze'].append(dict(n='Bahnhofsvorplatz', art='vorplatz', p=[[990,1110],[1160,1110],[1160,1180],[990,1180]], viertel='Bahnhofsviertel'))
+L['plaetze'].append(dict(n='Bahnhofsvorplatz', art='vorplatz', p=[[990,1110],[1160,1110],[1160,1180],[990,1180]], viertel='Bahnhofsviertel'))
 L['feste_strassen'] = [
   dict(n='Nordtorstraße', kl='sammel', p=[[1165,1659],[1170,1560],[1175,1450],[1175,1383.5]], dazu='Markt – Nordtor – Wallring/Bahnhofstraße'),
   dict(n='Westtorstraße', kl='sammel', p=[[1119,1695],[960,1675],[820,1650],[757,1640]], dazu='Markt – Westtor – Meile'),

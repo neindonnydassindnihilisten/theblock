@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 80, 18.11.2026, 19:20)
+# THE BLOCK – Übergabe (Fassung 81, 18.11.2026, 20:27)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,14 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Kesselhaus in der Stadt; Bahnhof Probe 1 nicht baureif; Vorplatz zurückgestellt (18.11., 18:47–19:20, Auftrag 2026-11-18-1847, „Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?“)
+## Jetzt: Vorplatz in der Stadt; Bahnhof Runde 2; Fragen als Auswahl (18.11., 19:51–20:27, Aufträge 2026-11-18-1951 und -1952)
+- **Neue Regel 19:51/19:52:** Fragerunden immer als **Auswahl zum Anklicken** (AskUserQuestion, höchstens vier Fragen je Runde, Vorschlag zuerst) – `arbeitsregeln.md`, Nachtrag 18.11., 19:51.
+- **Antworten der Runde** (`entscheidungen.md`, 19:52–20:05): Läden einmal neu verteilen; Bahnhof Backstein, Mittelhalle vortretend 14–15 m, zwei Mittelbahnsteige, zwei Eingänge, Damm schräg verjüngt, eine große Halle; Vorplatz später mit Haltestelle, Taxi, Kiosk; Bahnhof später für alles (Ankunft, Jobs, Zugfahren); Innenräume gemischt – Bahnhofshalle und Lagerhallen nahtlos, Kesselhaus als eigene sichere Unterkunft nach der Beschreibung vom 11.11., Kneipen und Ähnliches als eigene Räume; erster Innenraum Kesselhaus; Sichten innen alle drei **und isometrisch (wichtig)**; danach die acht Sonderflächen, Vorbilder sucht Claude.
+- **Vorplatz in der Hauptspieldatei** (ganze Kette neu, Läden neu verteilt, Sturzkarte 0, Ladetest ok). Offen: 4 leere Grundstücke am Vorplatz (H10), 3 Läden ohne Namen (L22).
+- **Bahnhof Runde 2** (`dist/der-block-karte3-probe-bahnhof.html`): Prüfung Fassung 2 vorher, ohne Befund; zweiter Prüfer Runde 2 nicht baureif, zwei Befunde behoben, Rest als Fragen (Bauzettel, Abschnitt „Vorplatz in der Stadt; Bahnhof Runde 2“).
+- **Nächster Schritt:** Fragerunde (leere Grundstücke, Straßen durch den Vorplatz, kurze Verjüngung, Namen) → Bahnhof in die Stadt → acht Sonderflächen.
+
+## Vorher: Kesselhaus in der Stadt; Bahnhof Probe 1 (18.11., 18:47–19:25, Auftrag 2026-11-18-1847)
 - **Kesselhaus ist in der Hauptspieldatei** `dist/der-block-karte3.html`: `stadt.py` ruft `sonderbauten.py` und `pruef_sonder.py` (ohne Befund). Häuser und Läden unverändert, Sturzkarte 0, Ladetest ok.
 - **Vorplatz zurückgestellt:** im Generator gebaut und gemessen (Vorplatz 9 464 m², alle 72 Hand-Blöcke passen dank stabiler Block-Nummern in `geo_bloecke.py`), aber `laeden.py` verteilt dann alle Läden der Stadt neu (rund 120 umgezogen, 124 Namen getauscht). Zeile in `lage.py` auskommentiert, Daten wie vorher. **Frage:** Läden zuerst stabil machen (Vorschlag) oder Umverteilung einmal hinnehmen.
 - **Bahnhof Probe 1** (`sonderbauten.py --bahnhof`, `dist/der-block-karte3-probe-bahnhof.html`, Bilder `art/karte3/probe-bahnhof/`): Prüfung B1–B5 vorher, ohne Befund; zweiter Prüfer nicht baureif (Liste im Bauzettel, Abschnitt „Kesselhaus in der Stadt; Vorplatz zurückgestellt; Probe Bahnhof Runde 1“). Farbe Backstein als Vorschlag (Stralsund Hbf 1905).

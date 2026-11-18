@@ -197,67 +197,82 @@ def pruefe_vorplatz(D):
     return f, z
 
 
-BAHNHOF = dict(box=(950, 1052, 1155, 1098), front=100.0, damm_breite=30.0, bahnsteig_hoch=.76, licht=4.0)
-# Auftrag 2026-11-18-1847: Vorbild Dresden-Neustadt (Empfangsgebäude am Fuß der hoch liegenden Gleise, Bahnsteighalle oben), halb so groß („2. Wie du meinst“: 100 m Front),
-# Damm am Bahnhof etwa 30 m mit zwei Bahnsteigen („3. Passt“); Bahngelände aus lage.json (bahn.bahnhof.p).
+BAHNHOF = dict(box=(950, 1052, 1155, 1098), front=100.0, damm_breite=38.0, bahnsteig_hoch=.76, licht=4.0, halle_lang=82.0, mittel_hoch=(13.0, 16.0), vortritt=3.0,
+               ende_breite=12.0)
+# Auftrag 2026-11-18-1847/1952: Vorbild Dresden-Neustadt (Empfangsgebäude am Fuß der hoch liegenden Gleise, Bahnsteighalle oben), halb so groß (Front 100 m;
+# Halle 146 m × 0,565 ≈ 82 m), Damm am Bahnhof etwa 38 m mit zwei Mittelbahnsteigen, Damm schräg verjüngt zur Strecke, eine große Halle über beide Bahnsteige,
+# Mittelhalle vortretend und 14–15 m hoch, zwei Eingänge in der Mittelhalle (Fragerunde 19:52–20:04); Bahngelände aus lage.json (bahn.bahnhof.p).
+
+
+def _hoehe_dach(k):
+    """Firsthöhe über Grund wie welt_motor.html (Satteldach: r = min(7, tiefe/2 · tan fn), tiefe = Mittel der beiden Kanten quer zum First)."""
+    if k.get('f') != 1 or len(k['p']) != 4: return k['oben'] - k['unten']
+    P = k['p']; fr = k['fr']; fl = math.hypot(*fr) or 1; E = [(P[(i + 1) % 4][0] - P[i][0], P[(i + 1) % 4][1] - P[i][1]) for i in range(4)]
+    par = [abs((e[0] * fr[0] + e[1] * fr[1]) / fl / (math.hypot(*e) or 1)) for e in E]; i0 = 0 if par[0] >= par[1] else 1
+    tiefe = (math.hypot(*E[(i0 + 1) % 4]) + math.hypot(*E[(i0 + 3) % 4])) / 2
+    return k['oben'] - k['unten'] + min(7, tiefe / 2 * math.tan(math.radians(k['fn'])))
 
 
 def pruefe_bahnhof(H, D, krone):
-    """B1–B5 (vor dem Bau geschrieben): B1 Lage – Empfangsgebäude im Bahngelände, nicht auf Straße, Grundstück, Wasser, Südseite ≤ 1,5 m vom Straßenraum,
-    Nordseite ≤ 0,5 m am Bahnsteigdamm; B2 Form – Front 100 m ± 20 %, Mittelhalle höher als die Flügel, in der Mitte (± 5 m), Flügel gleich lang (± 1 m);
-    B3 Bahnsteige – zwei, je ≥ 100 m lang, Oberkante Dammkrone + 0,76 m ± 0,3, Halle über jedem Bahnsteig (≥ 80 % überdeckt), ≥ 4 m frei; B4 Eingang an der
-    Südwand, ≤ 20 m vom Bahnhofsvorplatz; B5 Bahnsteigdamm 30 m ± 20 % breit, Oberkante = Dammkrone ± 0,3."""
+    """B1–B5 (Fassung 2, vor Runde 2 geschrieben): B1 Lage – Empfangsgebäude im Bahngelände, nicht auf Straße, Grundstück, Wasser, Front ≤ 1,5 m vom Straßenraum;
+    B2 Form – Front 100 m ± 20 %, Mittelhalle mittig (± 5 m), 13–16 m hoch und ≥ 3 m vor den Flügeln, höher als die Flügel, Flügel gleich lang (± 1 m), zwei Eingänge
+    an der Front der Mittelhalle; B3 Bahnsteige – zwei, je mit Gleis auf beiden Seiten (Mittelbahnsteig: Bahnsteigdamm reicht ≥ 3 m über beide Kanten hinaus),
+    je ≥ 100 m lang, Oberkante Dammkrone + 0,76 m ± 0,3, eine Halle über beiden (≥ 80 % jedes Bahnsteigs überdeckt), ≥ 4 m frei, Hallenlänge 82 m ± 20 %;
+    B4 Eingänge ≤ 20 m vom Bahnhofsvorplatz (nur mit Vorplatz im Stand); B5 Bahnsteigdamm 38 m ± 20 % breit, an beiden Enden auf ≤ 12 m verjüngt, Oberkante = Dammkrone ± 0,3."""
     K = [k for k in H['koerper'] if k.get('sonder') == 'Bahnhof']; f = []; z = []
     if not K: return ['Bahnhof fehlt'], z
     R = lambda r: [k for k in K if k['rolle'] == r]
     SR = mp(D['strassenraum']); WA = mp(D['wasser']); GR = shapely.union_all([mp(g['p']) for g in D['grundstuecke']]); BX = box(*BAHNHOF['box'])
     emp = R('empfang') + R('mittelhalle'); dm = R('bahnsteigdamm')
-    if not emp or not dm: return ['Empfangsgebäude oder Bahnsteigdamm fehlt'], z
+    if not emp or not dm: return ['B1: Empfangsgebäude oder Bahnsteigdamm fehlt'], z
     E = shapely.union_all([Polygon(k['p']) for k in emp]); DM = shapely.union_all([Polygon(k['p']) for k in dm])
-    # B1
     for nm, F_ in (('Straßenraum', SR), ('Wasser', WA), ('Grundstück', GR)):
         a = shapely.union_all([Polygon(k['p']) for k in K if not k.get('schwebend')]).intersection(F_).area
         if a > .5: f.append('B1: %.1f m² auf %s' % (a, nm))
     if E.difference(BX.buffer(.05)).area > .5: f.append('B1: Empfangsgebäude ragt aus dem Bahngelände')
     x0, y0, x1, y1 = E.bounds
-    ds = SR.distance(box(x0, y1 - .1, x1, y1)); dn = DM.distance(box(x0, y0, x1, y0 + .1))
-    if ds > 1.5: f.append('B1: Südseite %.1f m vom Straßenraum' % ds)
-    if dn > .5: f.append('B1: Nordseite %.1f m vom Bahnsteigdamm' % dn)
-    # B2
+    ds = SR.distance(box(x0, y1 - .1, x1, y1))
+    if ds > 1.5: f.append('B1: Front %.1f m vom Straßenraum' % ds)
     fr = x1 - x0
     if abs(fr - BAHNHOF['front']) > .2 * BAHNHOF['front']: f.append('B2: Front %.0f m (Soll 100 ± 20 %%)' % fr)
     mh = R('mittelhalle'); fl = R('empfang')
-    if not mh or not fl: f.append('B2: Mittelhalle oder Flügel fehlen')
+    if len(mh) != 1 or len(fl) != 2: f.append('B2: Mittelhalle und zwei Flügel erwartet')
     else:
-        hoch = lambda k: k['oben'] + (min(7, min(math.dist(k['p'][i], k['p'][(i + 1) % 4]) for i in range(4)) / 2 * math.tan(math.radians(k['fn']))) if k.get('f') == 1 else 0)
-        if max(hoch(k) for k in mh) <= max(hoch(k) for k in fl): f.append('B2: Mittelhalle nicht höher als die Flügel')
-        cm = Polygon(mh[0]['p']).centroid.x
-        if abs(cm - (x0 + x1) / 2) > 5: f.append('B2: Mittelhalle nicht in der Mitte (%.1f m daneben)' % (cm - (x0 + x1) / 2))
-        lw = [Polygon(k['p']).bounds[2] - Polygon(k['p']).bounds[0] for k in sorted(fl, key=lambda k: Polygon(k['p']).centroid.x)]
-        if len(lw) != 2 or abs(lw[0] - lw[1]) > 1: f.append('B2: Flügel nicht gleich lang (%s)' % ', '.join('%.1f' % v for v in lw))
-        z.append('Bahnhof: Front %.0f m, Mittelhalle %.1f m, Flügel %.1f m hoch' % (fr, max(hoch(k) for k in mh), max(hoch(k) for k in fl)))
-    # B3
+        m = mh[0]; hm = _hoehe_dach(m); hf = max(_hoehe_dach(k) for k in fl); M = Polygon(m['p'])
+        if not BAHNHOF['mittel_hoch'][0] <= hm <= BAHNHOF['mittel_hoch'][1]: f.append('B2: Mittelhalle %.1f m hoch (Soll 13–16)' % hm)
+        if hm <= hf: f.append('B2: Mittelhalle nicht höher als die Flügel')
+        if abs(M.centroid.x - (x0 + x1) / 2) > 5: f.append('B2: Mittelhalle nicht in der Mitte')
+        vt = M.bounds[3] - max(Polygon(k['p']).bounds[3] for k in fl)
+        if vt < BAHNHOF['vortritt']: f.append('B2: Mittelhalle tritt nur %.1f m vor' % vt)
+        lw = sorted(Polygon(k['p']).bounds[2] - Polygon(k['p']).bounds[0] for k in fl)
+        if abs(lw[0] - lw[1]) > 1: f.append('B2: Flügel nicht gleich lang')
+        tu = m.get('tueren') or []
+        if len(tu) != 2 or any(Point(t).distance(box(M.bounds[0], M.bounds[3] - .5, M.bounds[2], M.bounds[3] + .5)) > .5 for t in tu): f.append('B2: nicht zwei Eingänge an der Front der Mittelhalle')
+        z.append('Bahnhof: Front %.0f m, Mittelhalle %.1f m hoch, %.1f m vortretend, Flügel %.1f m' % (fr, hm, vt, hf))
     bs = R('bahnsteig'); ha = R('halle')
     if len(bs) != 2: f.append('B3: %d Bahnsteige (Soll 2)' % len(bs))
     HA = shapely.union_all([Polygon(k['p']) for k in ha]) if ha else Polygon()
+    if len(ha) != 1: f.append('B3: %d Hallen (Soll eine über beiden Bahnsteigen)' % len(ha))
+    elif abs((HA.bounds[2] - HA.bounds[0]) - BAHNHOF['halle_lang']) > .2 * BAHNHOF['halle_lang']: f.append('B3: Halle %.0f m lang (Soll 82 ± 20 %%)' % (HA.bounds[2] - HA.bounds[0]))
     for k in bs:
         P = Polygon(k['p']); b_ = P.bounds
         if b_[2] - b_[0] < 100: f.append('B3: Bahnsteig %.0f m lang' % (b_[2] - b_[0]))
         if abs(k['oben'] - (krone + BAHNHOF['bahnsteig_hoch'])) > .3: f.append('B3: Bahnsteig-Oberkante %.2f m (Soll %.2f)' % (k['oben'], krone + BAHNHOF['bahnsteig_hoch']))
-        if not ha or P.intersection(HA).area < .8 * P.area: f.append('B3: Bahnsteig nicht überdacht')
+        if not (DM.contains(Point((b_[0] + b_[2]) / 2, b_[1] - 3)) and DM.contains(Point((b_[0] + b_[2]) / 2, b_[3] + 3))): f.append('B3: Bahnsteig ohne Gleis auf beiden Seiten')
+        if not ha or P.intersection(HA).area < .8 * P.intersection(box(HA.bounds[0], b_[1], HA.bounds[2], b_[3])).area or P.intersection(HA).area == 0: f.append('B3: Bahnsteig nicht überdacht')
         elif min(h_['unten'] for h_ in ha) - k['oben'] < BAHNHOF['licht']: f.append('B3: unter der Halle nur %.1f m frei' % (min(h_['unten'] for h_ in ha) - k['oben']))
-    # B4
-    tu = [k['tuer'] for k in emp if k.get('tuer')]; vp = [b for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']
-    if not tu: f.append('B4: kein Eingang')
-    else:
-        for t in tu:
-            if Point(t).distance(box(x0, y1 - .5, x1, y1 + .5)) > .5: f.append('B4: Eingang nicht an der Südwand')
-            if vp and shapely.union_all([mp(b['p']) for b in vp]).distance(Point(t)) > 20: f.append('B4: Eingang %.0f m vom Vorplatz' % shapely.union_all([mp(b['p']) for b in vp]).distance(Point(t)))
-    # B5
+    vp = [b for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']
+    if vp:
+        V = shapely.union_all([mp(b['p']) for b in vp])
+        for t in [t for k in emp for t in (k.get('tueren') or ([k['tuer']] if k.get('tuer') else []))]:
+            if V.distance(Point(t)) > 20: f.append('B4: Eingang %.0f m vom Vorplatz' % V.distance(Point(t)))
     b_ = DM.bounds; br = b_[3] - b_[1]
-    if abs(br - BAHNHOF['damm_breite']) > .2 * BAHNHOF['damm_breite']: f.append('B5: Bahnsteigdamm %.1f m breit (Soll 30 ± 20 %%)' % br)
+    if abs(br - BAHNHOF['damm_breite']) > .2 * BAHNHOF['damm_breite']: f.append('B5: Bahnsteigdamm %.1f m breit (Soll 38 ± 20 %%)' % br)
+    for xe in (b_[0] + .3, b_[2] - .3):
+        q = DM.intersection(LineString([(xe, b_[1] - 1), (xe, b_[3] + 1)])).length
+        if q > BAHNHOF['ende_breite']: f.append('B5: Damm am Ende %.0f m breit (nicht verjüngt)' % q)
     if any(abs(k['oben'] - krone) > .3 for k in dm): f.append('B5: Bahnsteigdamm-Oberkante nicht auf der Dammkrone (%.2f m)' % krone)
-    z.append('Bahnhof: Damm %.1f m breit, %d Bahnsteige, Dammkrone %.2f m' % (br, len(bs), krone))
+    z.append('Bahnhof: Damm %.1f m breit, %d Bahnsteige, %d Halle(n), Dammkrone %.2f m' % (br, len(bs), len(ha), krone))
     return f, z
 
 

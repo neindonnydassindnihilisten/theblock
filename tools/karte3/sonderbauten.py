@@ -155,30 +155,36 @@ def kesselhaus(hoehe, SR):
 
 
 def bahnhof(hoehe, krone):
-    """Vorbild: SB17 – Bahnhof nach Dresden-Neustadt (Empfangsgebäude an der Straße am Fuß der hoch liegenden Gleise, Mittelhalle zwischen zwei Flügeln,
-    Bahnsteighalle oben; en.wikipedia.org, Dresden-Neustadt station): halb so groß (18:47 „2. Wie du meinst“: Front 100 m statt 177 m), Damm am Bahnhof
-    34 m breit mit zwei Bahnsteigen und vier Gleisen (18:47 „3. Passt“), Backstein wie die Bahnhöfe der Ostseestädte (Vorschlag 18:47, Stralsund Hbf 1905).
-    Gleise von Norden: 1055 (neu), 1068 (neu), 1072,5 und 1077,5 (Fernbahn, Damm 1070–1080); Mittelbahnsteig 1057,5–1065,5 an den neuen Gleisen,
-    Hausbahnsteig 1080–1086 an der Fernbahn. Eigene Wahl (keine Quelle): Flügel Traufe 9 m, 35°; Mittelhalle Traufe 12 m, 40°, Giebel zum Vorplatz;
-    Bahnsteige 120 m, Halle 6 m über dem Bahnsteig, 20°; Stützen alle 20 m. Rohbau: keine Tunnel, keine Treppen zu den Bahnsteigen."""
+    """Vorbild: SB17 – Bahnhof nach Dresden-Neustadt (Empfangsgebäude an der Straße am Fuß der hoch liegenden Gleise, Mittelhalle zwischen zwei Flügeln, zwei
+    Eingänge, eine Bahnsteighalle oben; en.wikipedia.org, Dresden-Neustadt station), halb so groß (Faktor 0,565: Front 100 m statt 177 m, Halle 82 m statt 146 m),
+    Backstein wie Stralsund Hbf 1905 (Fragerunde 18.11., 19:52–20:04: Backstein; Mittelhalle vortretend, 14–15 m; zwei Mittelbahnsteige, Damm etwa 38 m; zwei
+    Eingänge in der Mittelhalle; Damm schräg verjüngt; eine große Halle).
+    Eigene Wahl (keine Quelle, im Bauzettel): Bahnsteigdamm 1052–1090, an den Enden auf die 10 m der Fernbahn (1070–1080) verjüngt (x 950 → 995 und 1115 → 1155,
+    so lang, wie das Bahngelände reicht – echte Weichenstraßen wären rund 150 m lang); Geländer an der Nordkante;
+    Gleisachsen 1055,0 / 1064,9 / 1069,4 / 1079,3 (3 m vom Dammrand, Abstand der Gleise 4,5 m, 3,7 m vom Gleis 1079,3 zur Gebäudewand), Bahnsteigkante 1,7 m von der Achse, Bahnsteige 6,5 m breit und 120 m lang
+    (x 995–1115), 0,76 m über dem Gleisbett (Gleise im Rohbau als Gleisbett-Oberfläche des Damms); Halle 82 × 27,5 m (x 1012–1094, über beiden Bahnsteigen), 7 m
+    frei über dem Bahnsteig, 20°, Stützen alle 15 m auf den Bahnsteigen; Mittelhalle 29 × 15 m, Traufe 11 m, 15° (First 14,9 m), Giebel zum Vorplatz, Eingänge
+    bei x 1046 und 1060; Flügel 35,5 × 10 m, 5 m hinter der Front der Mittelhalle, Traufe 9 m, 30°; Empfangsgebäude steht mit 7 m im Damm (Räume unter dem
+    Gleisfeld, hinter dem südlichen Gleis; das Bahngelände ist zwischen den Straßen nur 46 m breit). Rohbau: keine Tunnel, keine Treppen zu den Bahnsteigen."""
     S = []
     def k(rolle, p, unten, oben, art, **kw):
         S.append(dict(haus='S-Bahnhof', sonder='Bahnhof', teil='sonderbau', rolle=rolle, p=[[round(x, 2), round(y, 2)] for x, y in p], unten=round(unten, 2), oben=round(oben, 2),
                       stock=kw.pop('stock', 1), art=art, dach=kw.pop('dach', 'flach'), viertel='Bahngelände', bausatz='Einzelstück: Bahnhof', k=1, nutzung=0, grund=None, block=None, **kw))
     R = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
-    zb = min(hoehe(x, y) for x in range(980, 1131, 10) for y in (1052, 1086)) - .3
-    k('bahnsteigdamm', R(980, 1052, 1130, 1086), zb, krone, 'stuetzmauer')
+    zb = min(hoehe(x, y) for x in range(960, 1151, 10) for y in (1052, 1090)) - .3
+    k('bahnsteigdamm', [[950, 1070], [995, 1052], [1115, 1052], [1155, 1070], [1155, 1080], [1115, 1090], [995, 1090], [950, 1080]], zb, krone, 'stuetzmauer', dach='gleis')
+    k('gelaender', R(995, 1052.05, 1115, 1052.15), krone, krone + 1.0, 'gelaender', schwebend=True)          # Geländer an der Nordkante (zweiter Prüfer Runde 2, Befund 3)
     bk = krone + .76
-    k('bahnsteig', R(995, 1057.5, 1115, 1065.5), krone, bk, 'bahnsteig')
-    k('bahnsteig', R(995, 1080, 1115, 1086), krone, bk, 'bahnsteig')
-    k('halle', R(995, 1052.5, 1115, 1085.5), bk + 6.0, bk + 6.4, 'stationsdach', dach='grau', schwebend=True, f=1, fr=[1.0, 0.0], fn=20.0)
-    for x in range(1000, 1111, 20):
-        for y in (1061.3, 1082.8):
-            k('stuetze', R(x - .2, y - .2, x + .2, y + .2), bk, bk + 6.0, 'stuetze')
-    zs = hoehe(1053, 1092)
-    k('empfang', R(1003, 1086, 1037, 1098), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=35.0, stock=2)
-    k('empfang', R(1069, 1086, 1103, 1098), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=35.0, stock=2)
-    k('mittelhalle', R(1037, 1086, 1069, 1098), zs, zs + 12.0, 'backstein', dach='grau', f=1, fr=[0.0, 1.0], fn=40.0, tuer=[1053.0, 1098.0])
+    k('bahnsteig', R(995, 1056.7, 1115, 1063.2), krone, bk, 'bahnsteig')
+    k('bahnsteig', R(995, 1071.1, 1115, 1077.6), krone, bk, 'bahnsteig')
+    k('halle', R(1012, 1053.0, 1094, 1081.0), bk + 7.0, bk + 7.4, 'stationsdach', dach='grau', schwebend=True, f=1, fr=[1.0, 0.0], fn=20.0)
+    for x in range(1015, 1092, 15):
+        for y in (1059.95, 1074.35):
+            k('stuetze', R(x - .2, y - .2, x + .2, y + .2), bk, bk + 7.0, 'stuetze')
+    zs = hoehe(1053, 1094)
+    k('empfang', R(1003, 1083.0, 1038.5, 1093), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=30.0, stock=2)
+    k('empfang', R(1067.5, 1083.0, 1103, 1093), zs, zs + 9.0, 'backstein', dach='grau', f=1, fr=[1.0, 0.0], fn=30.0, stock=2)
+    k('mittelhalle', R(1038.5, 1083.0, 1067.5, 1098), zs, zs + 11.0, 'backstein', dach='grau', f=1, fr=[0.0, 1.0], fn=15.0, tuer=[1046.0, 1098.0], tueren=[[1046.0, 1098.0], [1060.0, 1098.0]])
     orte = [dict(n='Vorplatz', x=1053.0, z=1150.0, blick=0.0, was='Blick vom Vorplatz auf Empfangsgebäude, Damm und Bahnsteighalle'),
             dict(n='an der Bahnparallele', x=965.0, z=1106.0, blick=round(math.atan2(1, -.25), 4), was='Blick die Front entlang nach Osten')]
     return S, orte

@@ -42,7 +42,7 @@ if __name__ == '__main__':
             neu.append(dict(n='Test: Sonderbau – Kesselhaus ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SB + ' Hier: ' + o['was'] + '.',
                             fehlt='Bilder, Fenster, Schrift, Walmdach, Garten (Bäume, Beete), Innenraum (Dampfmaschine, Empore), Bahnhof und die acht Sonderflächen'))
         SBB = ('Bahnhof (Probe, Rohbau nach Dresden-Neustadt, halb so groß): Empfangsgebäude aus Backstein 100 m an der Bahnparallele, Mittelhalle mit Giebel zum Vorplatz, '
-               'Damm am Bahnhof 34 m breit mit Mittel- und Hausbahnsteig (120 m) unter einer Halle; Bahnhofsvorplatz. Flache Farben, keine Fenster, keine Treppen oder Tunnel zu den Bahnsteigen.')
+               'Mittelhalle 14,9 m mit zwei Eingängen, 5 m vor den Flügeln; Damm am Bahnhof 38 m, zu den Enden verjüngt, zwei Mittelbahnsteige (120 m) unter einer Halle (82 m); Bahnhofsvorplatz. Flache Farben, keine Fenster, keine Treppen oder Tunnel zu den Bahnsteigen.')
         for o in (H.get('sonder_orte') or {}).get('Bahnhof', []):
             neu.append(dict(n='Test: Sonderbau – Bahnhof ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SBB + ' Hier: ' + o['was'] + '.',
                             fehlt='Bilder, Fenster, Uhr, Treppen und Tunnel, Züge, Straßenbahn am Vorplatz, die acht Sonderflächen'))
