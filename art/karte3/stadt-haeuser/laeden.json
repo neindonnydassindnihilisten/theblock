@@ -4653,13 +4653,13 @@
 "lage": "haus",
 "x": 1725.59,
 "y": 1864.75,
-"name": null,
+"name": "Kaputtheke",
 "marke": false,
 "leer": false,
 "grund": 2242,
 "block": 198,
 "strasse": "Wallring",
-"name_quelle": null
+"name_quelle": "Vorschlag 17.11., 23:5x (Platzhalter)"
 },
 {
 "id": "L287",
@@ -5187,11 +5187,11 @@
 "lage": "ladenzeile",
 "x": 1277.62,
 "y": 457.39,
-"name": null,
+"name": "Salon Dauerwelle Doris",
 "marke": false,
 "leer": false,
 "block": 247,
-"name_quelle": null,
+"name_quelle": "Vorschlag 17.11., 23:5x (Platzhalter)",
 "bauform": "Erdgeschoss eines Plattenbaus"
 },
 {
@@ -5276,13 +5276,13 @@
 "lage": "haus",
 "x": 2017.22,
 "y": 1059.59,
-"name": null,
+"name": "Nordfracht",
 "marke": false,
 "leer": false,
 "grund": 3115,
 "block": 275,
 "strasse": "Gewerbe am Güterbahnhof, Nebenstraße 1",
-"name_quelle": null
+"name_quelle": "Vorschlag 17.11., 23:5x (Platzhalter)"
 },
 {
 "id": "L329",

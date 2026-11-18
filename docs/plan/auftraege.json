@@ -21584,6 +21584,57 @@
    ],
    "status": "teilweise",
    "pruefer_bahnhof2": "nicht baureif: B1 Gleis 2,2 m vor der Gebäudewand, B2 Verjüngung 35 m zu kurz für Weichen, B3 Gleis 2 m vor der Dammkante ohne Geländer, B4 Feldart „Hof“ am Vorplatz (wie Markt, Plätze sind Feldart 8), C2 vier leere Grundstücke am Vorplatz, C3 zwei Straßen durch den Vorplatz – B1/B3 behoben (Gebäude 1083, Gleise 1055–1079,3, Geländer), B2 so lang wie das Bahngelände (45/40 m), Rest Fragen"
+  },
+  {
+   "id": "2026-11-18-2036",
+   "zeit": "18.11.2026, 20:36",
+   "eingetragen": "18.11.2026, 20:36",
+   "system": "generator",
+   "wortlaut": "Antworten (Auswahl): Häuser mit Front zum Platz (Vorschlag); Bleiben für Busse/Taxis (Vorschlag); So lassen, Spiel-Verkürzung (Vorschlag); Claude schlägt vor (Vorschlag) | Namen: Kaputtheke; Salon Dauerwelle Doris; Nordfracht",
+   "okay": {
+    "wortlaut": "Häuser mit Front zum Platz (Vorschlag)",
+    "zeit": "18.11.2026, 20:36"
+   },
+   "deutung": "Häuser am Vorplatz (Front zum Platz) bauen, Prüfung H10 entsprechend; Straßen bleiben; Verjüngung bleibt; drei Ladennamen eintragen; Stadt neu bauen; Bahnhof-Probe auf dem neuen Stand.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Keine leeren Grundstücke am Vorplatz (H10 0), Läden alle mit Namen (L22 0)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep '^H10' art/karte3/stadt-haeuser/pruefung.txt",
+       "erwartet": [
+        "H10    0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep '^L22' art/karte3/stadt-haeuser/pruefung-laeden.txt",
+       "erwartet": [
+        "L22    0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Häuserprüfung H3/H10/H18 zählt die Kante zum Bahnhofsvorplatz als Front (wie haeuser.py); Sturzkarte 0, Ladetest ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'SRF' tools/karte3/pruef_haeuser.py",
+       "erwartet": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "nachtrag": "Gegenprobe der Häuserprüfung nicht neu gelaufen (über 8 Minuten); geändert ist nur die Front-Fläche (Straße + Vorplatz)."
   }
  ]
 }

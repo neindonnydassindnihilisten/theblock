@@ -129,6 +129,7 @@ def mp(p): return shapely.make_valid(MultiPolygon([Polygon(r[0], r[1:]) for r in
 
 def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
     SR = mp(D['strassenraum']).buffer(0.3); shapely.prepare(SR)
+    SRF = shapely.union_all([SR] + [mp(b['p']).buffer(0.3) for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz']); shapely.prepare(SRF)   # Front an Straße oder Bahnhofsvorplatz (Fragerunde 18.11., 20:36) – für H3, H10, H18 wie in haeuser.py
     G = {g['id']: g for g in D['grundstuecke']}; GP = {i: mp(g['p']) for i, g in G.items()}
     for r in H.get('ersatz_grund', []): GP[r['id']] = mp(r['p']); G[r['id']] = dict(id=r['id'], nutzung=r['nutzung'], art=r['art'], block=r['block'])
     ersetzt = {r['block'] for r in H.get('ersatz_grund', [])}
@@ -161,7 +162,7 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
             for f in FELDER: sm[f] += k[f]
         t = k.get('tuer')
         if not t or U.boundary.distance(Point(t)) > 0.3: E['H3'].append((hid, 'keine Tür an der Wand'))
-        elif SR.distance(Point(t)) > (0.5 if n in BLOCKRAND else 100 if n == 35 else 12): E['H3'].append((hid, round(SR.distance(Point(t)), 1)))   # Platte: Wohnwege stehen noch nicht in den Daten
+        elif SRF.distance(Point(t)) > (0.5 if n in BLOCKRAND else 100 if n == 35 else 12): E['H3'].append((hid, round(SRF.distance(Point(t)), 1)))   # Platte: Wohnwege stehen noch nicht in den Daten
         if t:
             eg = min(K[i]['unten'] for i in ii)
             if abs(eg - hoehe(*t)) > 0.15 and not k.get('stufe'): E['H4'].append((hid, round(eg - hoehe(*t), 2)))
@@ -175,7 +176,7 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
                 T8 = tiefe(Pg, fr8); tH8 = tiefe(shapely.union_all([P[i] for i in ii]), fr8)
                 if tH8 > SPEICHER_TIEFE[1] or (tH8 < SPEICHER_TIEFE[0] and T8 > SPEICHER_TIEFE[0] + 5.5): E['H18'].append((hid, 'Speicher %.1f m tief (Grundstück %.1f m)' % (tH8, T8)))
         if n in BLOCKRAND:
-            Pg = GP[k['grund']]; art = G[k['grund']]['art']; fr = _front(Pg, SR, art)     # von Straße zu Straße: nur die längere Front trägt das Haus
+            Pg = GP[k['grund']]; art = G[k['grund']]['art']; fr = _front(Pg, SRF, art)     # von Straße zu Straße: nur die längere Front trägt das Haus
             if fr.length > 2:
                 Hk = shapely.union_all([P[i] for i in ii if K[i]['teil'] in ('vorder', 'og', 'zwickel', 'terrasse')]); T = tiefe(Pg, fr)
                 voll = Hk.area >= 0.97 * Pg.area; tH = tiefe(Hk, fr); rr = streif_radius(Pg, T)
@@ -349,9 +350,10 @@ def pruefe(H, D, Z, M=3.0, h6_min=100, L=None):
                 if P[i].distance(endstelle) > db + 70: E['H17'].append((bid, K[i]['haus'], 'Hochhaus %.0f m von der Endstelle' % P[i].distance(endstelle)))
             hoch = max(ii, key=lambda i: K[i]['stock'])
             if K[hoch]['stock'] != 18 or P[hoch].distance(endstelle) > min(P[i].distance(endstelle) for i in ii) + 0.5: E['H17'].append((bid, 'Hochhaus mit 18 nicht am nächsten zur Endstelle'))
+    SR_VP = shapely.union_all([SR] + [mp(b['p']) for b in D['bloecke'] if b.get('platz') == 'Bahnhofsvorplatz'])
     hof = {h['block']: Polygon(h['p']) if isinstance(h['p'][0][0], (int, float)) else mp(h['p']) for h in H.get('riegel_hof', [])}
     for r in H.get('ersatz_grund', []):
-        if r['art'] != 'hof' and GP[r['id']].boundary.intersection(SR).length < 2: E['H10'].append((r['id'], 'Grundstück ohne Front'))
+        if r['art'] != 'hof' and GP[r['id']].boundary.intersection(SR_VP).length < 2: E['H10'].append((r['id'], 'Grundstück ohne Front'))   # Front an Straße oder Bahnhofsvorplatz (Fragerunde 18.11., 20:36)
     for b, h in hof.items():
         if h.boundary.intersection(SR).length < 3: E['H10'].append((b, 'Hof ohne Zugang'))
     n_gr = sum(1 for g in G.values() if g['nutzung'] in BLOCKRAND and g['art'] != 'hof' and g['block'] in H['bloecke'])

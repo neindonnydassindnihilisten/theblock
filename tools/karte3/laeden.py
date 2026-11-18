@@ -73,7 +73,7 @@ VORSCHLAG = {
             'Pfannen-Paule', 'Rostbratwurst Rudi', 'Bockwurst-Bahnhof', 'Gyros-Grotte', 'Snackbar Sättigung'],
  'friseur': ['Haarscharf', 'Schnittpunkt', 'Kamm & Schere', 'Salon Locke', 'Haarlekin', 'Vokuhila', 'Schnittstelle', 'Mähnen-Manufaktur', 'Haar-Atelier Dauerwelle',
              'Kopfsache', 'Fönix', 'Haargenau', 'Schopf & Hopf', 'Frisierstube Strähnchen', 'Salon Pony', 'Coiffeur Chic-Chic', 'Spitzen-Schnitt', 'Haarige Zeiten',
-             'Kopfkino', 'Salon Kurz & Knapp', 'Waschen Schneiden Legen', 'Haar-Ruck', 'Locken-Lotte', 'Herrensalon Bartwuchs', 'Hairspray-Eck', 'Salon Föhnsturm', 'Kopf & Kragen'],
+             'Kopfkino', 'Salon Kurz & Knapp', 'Waschen Schneiden Legen', 'Haar-Ruck', 'Locken-Lotte', 'Herrensalon Bartwuchs', 'Hairspray-Eck', 'Salon Föhnsturm', 'Kopf & Kragen', 'Salon Dauerwelle Doris'],
  'kiosk': ['Kiosk Kiezblick', 'Trinkhalle Feierabend', 'Kiosk Zur Haltestelle', 'Zigaretten & Zeitung Kruse', 'Büdchen Glück', 'Späti Sternschnuppe', 'Kiosk Kurz vor Acht',
            'Lotto-Toto-Eck', 'Zeitungsbude Neueste Nachricht', 'Kiosk Pfandflasche', 'Trinkhalle Durstlöscher', 'Kiosk Ecke Eins', 'Kiosk Nachteule', 'Tabak & Tratsch',
            'Kiosk Bunte Tüte', 'Kiosk Schnapsidee', 'Kiosk Zur Pumpe', 'Kiosk Halbe Stunde', 'Kiosk Brause-Bernd', 'Kiosk Kleingeld', 'Kiosk Lose & Lakritz', 'Kiosk Wechselgeld', 'Kiosk Endstation'],
@@ -83,7 +83,7 @@ VORSCHLAG = {
                'Schlachterei Kotelett', 'Fleischerei Leberwurst-Lorenz', 'Wurst-Willi', 'Fleischerei Sülze', 'Fleischerei Schweinsohr'],
  'klamotten': ['Hä & Mmh', 'Neu Yorker', 'Esbrit', 'Jeans-Hölle', 'Boutique Bügelfalte', 'Zweite Hand', 'Mode-Eck Wendehals', 'Textil-Tempel', 'Mieder & Mehr', 'Jacken-Jochen'],
  'apotheke': ['Pillen-Paradies', 'Rezept-Apotheke', 'Adler-Apotheke Ost', 'Stern-Apotheke', 'Apotheke Zur Linderung', 'Brücken-Apotheke', 'Hafen-Apotheke',
-              'Apotheke Beipackzettel', 'Tor-Apotheke', 'Apotheke Nebenwirkung'],
+              'Apotheke Beipackzettel', 'Tor-Apotheke', 'Apotheke Nebenwirkung', 'Kaputtheke'],
  'troedel': ['An- & Verkauf Alles Muss Raus', 'Trödel-Oase', 'Gebraucht & Gut', 'Trödelkönig', 'Ramsch & Rarität', 'Zweitbesitz', 'Flohkiste', 'Krempel-Kalle',
              'Trödelstube Omas Erbe', 'Fundgrube Ost'],
  'blumen': ['Blumen-Eck', 'Blütenzauber', 'Blumen Strauß', 'Grünzeug', 'Blumen-Bude Rosi', 'Floristik Vergissmeinnicht', 'Blumen Lieschen', 'Kranz & Gebinde', 'Blumen Welkner'],
@@ -106,6 +106,9 @@ VORSCHLAG = {
  'post': ['Postamt'], 'schlosserei': ['Schlosserei Funkenflug'], 'reifen': ['Reifen-Ruck'], 'bootswerft': ['Bootsbau Leck'], 'schrottplatz': ['Schrott-Gott'],
  'currywurst': ['Curry-Uwe', 'Zur fetten Pelle', 'Darm & Charme', 'Curry 96', 'Pommes Schranke', 'Hafenpelle', 'Wurst-Case', 'Zum scharfen Eck', 'Fettfleck', 'Curry-Kalle', 'Wurstbude Mutti', 'Wurstwasser'],
 }
+
+VORSCHLAG.setdefault('spedition', []).append('Nordfracht')   # Namen des Projektinhabers (Fragerunde 18.11., 20:36): Kaputtheke, Salon Dauerwelle Doris, Nordfracht
+
 
 def namen_vergeben(LL):
     """Platzhalter-Namen für jeden offenen Laden ohne Namen (nicht leer, keine Kette); keiner doppelt."""

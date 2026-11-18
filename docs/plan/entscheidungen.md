@@ -1779,3 +1779,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Innenräume gemischt:** nahtlos in der Welt die **Bahnhofshalle** und die **Lagerhallen am Hafen**. Das **Kesselhaus** „soll eigene sichere und abgegrenzte Unterkunft werden, dazu gibt es eine detaillierte Beschreibung“ (Entscheidungen 11.11., 22:40–23:04: Halle mit umlaufender Empore, unten Dampfmaschine und freier Lagerplatz, oben Wohnbereich mit Blick in den Garten und auf den Lagerplatz, Schalttafeln). **„Kneipen und ähnliches auch. Dann kann man komplexes Innenleben designen“** – als eigene, abgegrenzte Räume.
 - **Erster Innenraum:** Kesselhaus. **Sichten innen:** alle drei wie draußen **und isometrisch („wichtig“)** (Wunsch 17.11., 19:54, Vorbild Project Zomboid, `ideen.md`).
 - **Danach:** die acht Sonderflächen; Vorbilder sucht Claude, der Projektinhaber wählt.
+
+## 18.11.2026, 20:36 – Vorplatz und Läden (Fragerunde als Auswahl, Auftrag 2026-11-18-2036; Uhrzeit = Eintrag, die Antworten kamen kurz davor)
+- Leere Grundstücke am Vorplatz: **Häuser mit Front zum Platz** (die Häuser-Regel und die Prüfung H10 zählen die Kante zum Bahnhofsvorplatz als Front).
+- Straßen durch den Vorplatz: **bleiben für Busse und Taxis**.
+- Kurze Weichenstraßen am Bahnhof: **so lassen, Spiel-Verkürzung**.
+- Namen der drei Läden ohne Namen: Apotheke **„Kaputtheke“** (eigener Name des Projektinhabers), Friseur **„Salon Dauerwelle Doris“**, Spedition **„Nordfracht“**.
