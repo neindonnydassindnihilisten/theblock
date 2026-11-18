@@ -31,11 +31,11 @@
   },
   "Neue Seite hängt nicht am alten Spiel": {
    "art": "befehl",
-   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py -e tools/alt_pruef.sh -e test/k3-fahren.cjs -e src/k3/fahren.js ; echo ENDE",
+   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py -e tools/alt_pruef.sh -e test/k3-fahren.cjs -e src/k3/fahren.js -e src/k3/cockpit.js -e test/k3-cockpit.cjs ; echo ENDE",
    "erwartet": [
     "^ENDE"
    ],
-   "ausnahme": "18.11.2026, 14:04 (Auftrag 2026-11-18-1404, „machen wir c)“, entscheidungen.md): Fahrphysik aus dem alten Spiel übertragen – src/k3/fahren.js nennt die Quelle, test/k3-fahren.cjs liest alt/src/40-world.js nur, um die Treue zu prüfen. Nur diese zwei Dateien."
+   "ausnahme": "18.11.2026, 14:04 (Auftrag 2026-11-18-1404, „machen wir c)“, entscheidungen.md): Fahrphysik aus dem alten Spiel übertragen – src/k3/fahren.js nennt die Quelle, test/k3-fahren.cjs liest alt/src/40-world.js nur, um die Treue zu prüfen. Nur diese zwei Dateien. Erweitert 18.11.2026, 14:32 (Auftrag 2026-11-18-1432, alles ums Fahren): src/k3/cockpit.js nennt die Quellen, test/k3-cockpit.cjs liest alt/src nur zum Vergleich. Die Bilder für Ego am Steuer sind nach art/fahren/cockpit kopiert; die Spieldatei liest nichts aus alt/."
   },
   "Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten)": {
    "art": "befehl",
@@ -20761,6 +20761,100 @@
     "zeit": "18.11.2026, 14:04"
    },
    "okay_bezug": "Code und Spieldatei nach 14:16 gehören zu Auftrag 2026-11-18-1404 (Fahrphysik des alten Spiels), der bei Eingang dieser Nachricht noch lief und danach abgeschlossen wurde; dieser Auftrag selbst ändert nur Doku."
+  },
+  {
+   "id": "2026-11-18-1432",
+   "zeit": "18.11.2026, 14:32",
+   "eingetragen": "18.11.2026, 14:33",
+   "system": "generator",
+   "wortlaut": "Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals",
+   "okay": {
+    "wortlaut": "Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals",
+    "zeit": "18.11.2026, 14:32"
+   },
+   "deutung": "Ausnahme von der Regel 13.11. erweitert auf alles, was im alten Spiel zum Fahren gehört (Bestandsaufnahme im Bauzettel Abschnitt 9): Ego am Steuer, Armaturen am Rand, Ton, Kamera von oben, Neigen, Spuren, Fahrtwind, Rütteln.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung mit Ausgangswert: Vergleich gegen den alten Code (Ego am Steuer, Armaturen, Ton, Neigen, Rutschen) und Welttest; vorher war nichts da",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'fehlt in der Datei' art/karte3/cockpit-ausgangswert.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ego am Steuer mit Armaturenbrett (Tacho, Drehzahl, Gang, Radio), Lenkrad und Händen; Lenkrad und H-Kulisse am Rand zum Antippen; Ton mit Radio; Neigen und Rutschen – gleich dem alten Spiel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/cockpit-test.txt",
+       "erwartet": [
+        "COCKPIT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "In der Spieldatei: Ego, Umschauen, Armaturen, Kamera oben mit Tempo-Zoom, Spuren, Fahrtwind-Striche, Nicken, Rollen, Ton, Rütteln beim Aufprall",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/cockpit-welt-test.txt",
+       "erwartet": [
+        "COCKPIT WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Fahrphysik unverändert treu zum alten Spiel; Ladetest nach Änderung am Motor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-test.txt; grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt",
+       "erwartet": [
+        "FAHREN: ok\n1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Nitro, Schaden, Rauch, Funken, Reifenstaub, Nacht im Innenraum, neue Bilder im finalen Stil",
+     "status": "offen",
+     "fehlt": "nicht Teil des Auftrags (Nitro auf Wunsch weggelassen; übrige Teile im Bauzettel Abschnitt 9 unter „Nicht übernommen“; Bilder nur nach Rückfrage)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: alt/src/72-fp.js, 80-ui.js, 30-audio.js, 60-game.js, 70-render.js, 40-world.js und alt/art/fp/out (Bilder, meta.json) – gelesen, nicht verändert; Bilder nach art/fahren/cockpit kopiert.",
+    "f2": "Annahmen: Karte 3 hat keine Nacht (geprüft im Motor), H ist das Entwickler-Menü (geprüft), Ego-Bild #ego liegt über der Welt (geprüft); Augenhöhe aus dem Verhältnis 0,34/0,56 des alten Spiels.",
+    "f3": "Neuer Wunsch des Projektinhabers (die Physik allein fühlt sich nicht wie damals an), kein Fehlerfix; neues Modul, Fahrphysik nur um Neigen und Rutschen ergänzt.",
+    "f4": "test/k3-cockpit.cjs vergleicht Zeichenprotokolle, Ton und Neigen mit dem alten Code (Gegenprobe), test/k3-cockpit-welt.cjs in der Spieldatei; Ausgangswert: nichts da (F60: Modul war vor dem Prüfer geschrieben).",
+    "f5": "Der Projektinhaber fährt an „Test: Fahren – …“ oder mit „Auto hierher“, schaltet Sicht 3 (Ego am Steuer), 1 und 2 (Armaturen rechts), hört Motor und Radio (B), Hupe (G).",
+    "f6": "Nur das Fahren: Verkehr, Fußgänger, Häuser, Karte 2 und alt/ nicht angefasst; Nitro weggelassen; keine neuen Bilder erzeugt."
+   }
   }
  ]
 }

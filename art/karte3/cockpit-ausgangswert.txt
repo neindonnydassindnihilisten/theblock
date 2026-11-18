@@ -1,0 +1,8 @@
+Ausgangswert vor dem Einbau (Auftrag 2026-11-18-1432), gemessen 18.11.2026, 14:52
+Hinweis (F60): src/k3/cockpit.js und die Neigung in src/k3/fahren.js waren schon geschrieben, bevor die Prüfer standen; gemessen wurde darum gegen den Stand aus git (HEAD) und gegen die alte Spieldatei.
+
+test/k3-cockpit.cjs mit src/k3/fahren.js aus HEAD, ohne src/k3/cockpit.js:
+  Error: Cannot find module '../src/k3/cockpit.js'
+  → nichts da: kein Ego am Steuer, keine Armaturen, kein Ton, kein Neigen, kein Rutschen.
+test/k3-cockpit-welt.cjs gegen dist/der-block-karte3.html (Stand vor dem Bau, 14:12):
+  Fahr-Ausstattung (src/k3/cockpit.js) fehlt in der Datei

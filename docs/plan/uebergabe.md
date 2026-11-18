@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe (Fassung 72, 18.11.2026, 14:26)
+# THE BLOCK – Übergabe (Fassung 73, 18.11.2026, 15:01)
 
-**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F59), `docs/plan/entscheidungen.md`.
+**Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F60), `docs/plan/entscheidungen.md`.
 
 ## Für den nächsten Chat
 - **Erster Satz an Claude:** „Lies die Übergabe und hol dir das Repository `neindonnydassindnihilisten/theblock`, Zweig `claude/karte3`.“
@@ -26,7 +26,16 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahrphysik des alten Spiels (18.11., 14:04–14:15, Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“)
+## Jetzt: alles ums Fahren aus dem alten Spiel (18.11., 14:32–15:01, Auftrag 2026-11-18-1432, „Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals“)
+- **Die Ausnahme von 14:04 gilt jetzt für alles ums Fahren** (`entscheidungen.md`, 14:32). Bestandsaufnahme, Übernommenes, Weggelassenes und Abweichungen: `bauzettel-fahren-k3.md` **Abschnitt 9**. Neues Modul `src/k3/cockpit.js`, Fahrphysik Fassung 4 (Neigen, Rutschen), Einbau im Motor.
+- **Im Spiel:** Sicht **3** im Auto = am Steuer (Innenraum, Tacho, Drehzahl, Gang, Radio mit Sendername, Lenkrad dreht mit, Schalthand, Finger am Radio; **Maus** schaut um, der Blick kehrt nach 2,5 s zurück). Sicht **1** und **2**: rechts Lenkrad und H-Kulisse, **Antippen schaltet**. Ton: Motor nach Drehzahl, Quietschen, Schalten, Knall, Tür, **B** Radio (vier Sender), **G** Hupe. Von oben zoomt die Kamera mit dem Tempo heraus und schaut voraus. Karosserie nickt und rollt, Reifenspuren, Fahrtwind-Striche, Rütteln beim Aufprall.
+- **Gemessen:** Zeichenprotokolle am Steuer und am Rand gleich dem alten Code, Ton, Sender, Neigen und Rutschen gleich (`test/k3-cockpit.cjs`, Gegenprobe schlägt an); in der Spieldatei alles vorhanden (`test/k3-cockpit-welt.cjs`); Fahrphysik weiter 0,000 m neben der alten Formel. Ausgangswert: nichts da.
+- **Bilder am Steuer** sind die des alten Spiels, unverändert nach `art/fahren/cockpit/` kopiert (vor dem finalen Stil gezeichnet). Die neue Seite liest nichts aus `alt/`; nur die zwei Vergleichstests lesen dort (Ausnahme in der Daueranforderung).
+- **Eigene Wahl, kippbar:** Hupe auf G (H ist das Entwickler-Menü); Neigen in 3D 0,05/0,08 rad; Rütteln nur in Sicht 1 und 2. **Nicht übernommen:** Nitro, Schaden, Rauch, Funken, Reifenstaub, Zeitlupe, „KRACH!“-Wörter, Nacht im Innenraum, Bonus-Sender.
+- Neuer Fehler **F60** (Modul vor dem Prüfer geschrieben).
+- **Nächster Schritt:** Der Projektinhaber fährt und sagt, ob es sich jetzt wie damals anfühlt. Offen bleiben die vier Fragen in `alt-verwertung.md` und der Vorschlag „in alle Autos einsteigen“.
+
+## Fahrphysik des alten Spiels (18.11., 14:04–14:15, Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“)
 - **Ausnahme von der Regel 13.11. nur für das Fahren** (`entscheidungen.md`, 14:04): die Fahrphysik aus `alt/src/40-world.js` und die Eingabe aus `alt/src/60-game.js` sind auf Karte 3 übertragen (`src/k3/fahren.js`, Fassung 3), **ohne Nitro**. Intern in Kacheln mit den alten Zahlen, außen Meter: 1 Kachel = 2,5 m. Der Wagen ist die **Rostlaube**; alle 17 Wagen des alten Spiels stehen in der Tabelle.
 - **Bedienung wie im alten Spiel:** W Gas, S Bremse, A D lenken, Leertaste Handbremse (Drift), **1 2 3** Gänge (bis 31/51/71 km/h), **R** rückwärts (dann W); im Auto wechselt **V** die Sicht. Gang steht oben links.
 - **Gemessen:** Bahn deckt sich mit der alten Formel (0,000 m über 20 s); Gegenprobe schlägt an; kein Durchfahren; Stoß wie im alten Spiel (frontal 9–13 % Tempo danach, schräg 89–97 % und parallel). So hart war das alte Spiel: 0–50 km/h in 2,7 s, Bremsweg aus 50 km/h 1,9 m.

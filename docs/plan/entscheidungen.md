@@ -1734,3 +1734,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 18.11.2026, 14:04 – Ausnahme: Fahrphysik aus dem alten Spiel (Auftrag 2026-11-18-1404)
 - „machen wir c)“ auf die Frage 14:02; „nitro muss aber nicht sein erstmal“. **Ausnahme von der Regel 13.11. („Aus `alt/` wird kein Code übernommen“) nur für das Fahren:** die Fahrphysik des alten Spiels (`alt/src/60-game.js` und was sie braucht) wird auf Karte 3 übertragen und in Meter umgerechnet, mit Gängen und Drift, **ohne Nitro**. `alt/` selbst bleibt eingefroren (nur lesen).
+
+## 18.11.2026, 14:32 – alles ums Fahren aus dem alten Spiel (Auftrag 2026-11-18-1432)
+- „Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals“. **Die Ausnahme von 14:04 gilt für alles, was zum Fahren gehört:** Ego am Steuer mit Armaturenbrett, Lenkrad und Händen; Lenkrad und Schaltkulisse am rechten Rand; Ton (Motor, Quietschen, Schalten, Knall, Tür, Hupe, vier Radiosender); Kamera von oben mit Tempo-Zoom; Neigen, Reifenspuren, Fahrtwind-Striche, Rütteln. Nitro bleibt draußen.
+- Die sechs Bilder am Steuer des alten Spiels werden unverändert nach `art/fahren/cockpit/` kopiert (Platzhalter, vor dem finalen Stil gezeichnet); die neue Seite liest nichts aus `alt/`, nur die zwei Vergleichstests.
+- Eigene Wahl (kippbar): Hupe auf G statt H (H ist das Entwickler-Menü); Neigen in 3D 0,05/0,08 rad; Rütteln nur in Sicht 1 und 2. Bauzettel: `bauzettel-fahren-k3.md` Abschnitt 9.
+

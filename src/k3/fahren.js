@@ -1,6 +1,6 @@
-// THE BLOCK – Fahren Karte 3, Fassung 3: Fahrphysik des alten Spiels (Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“;
+// THE BLOCK – Fahren Karte 3, Fassung 4 (Neigen und Rutschen dazu, Auftrag 2026-11-18-1432); Fassung 3: Fahrphysik des alten Spiels (Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“;
 // Ausnahme von der Regel 13.11. nur für das Fahren – Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 8).
-// Übertragen aus alt/src/40-world.js (CARS mit Zuschlägen, GEARS, stepCar ohne Turbo/Luft/Rampen/Spuren, collideTiles ohne Schaden)
+// Übertragen aus alt/src/40-world.js (CARS mit Zuschlägen, GEARS, stepCar ohne Turbo/Luft/Rampen; Neigen und Rutschen seit Fassung 4, collideTiles ohne Schaden)
 // und alt/src/60-game.js (Eingabe: Gas, Bremse, Gänge 1/2/3/R, Lenkung weich mit dt·12, Handbremse). Nitro weggelassen (Wunsch 14:04).
 // Gerechnet wird intern in Kacheln mit den alten Zahlen, nach außen in Metern: 1 Kachel = 2,5 m (Rostlaube 1,408 Kacheln ↔ Kleinwagen 3,6 m).
 // Lage außen wie im Motor: x nach rechts, y = Welt-z nach unten; Richtung b mit vorwärts (sin b, −cos b). Intern wie im alten Spiel: Winkel a = b − π/2, vorwärts (cos a, sin a).
@@ -40,6 +40,7 @@
   function bodenSchritt(c, dt, surf) {
     const d = c.d, ca = cos(c.a), sa = sin(c.a);
     let vf = c.vx * ca + c.vy * sa, vr = -c.vx * sa + c.vy * ca;
+    const vf0 = vf;
     const gr = GAENGE[c.gear] || null, top = d.top * surf * (gr ? gr.top : 1);
     if (c.brk) { const b = d.brake * c.brk * dt; vf = vf > 0 ? max(0, vf - b) : min(0, vf + b); }
     else if (c.thr > 0) { if (vf < -.4) vf += d.brake * c.thr * dt; else { const k = clamp(vf / top, 0, 1.3), ga = gr ? gr.acc * (gr.lug ? lerp(gr.lug, 1, clamp(vf / (d.top * .42), 0, 1)) : 1) : 1; vf += d.acc * ga * c.thr * (1 - k * k) * dt * (c.hb ? .4 : 1); } }
@@ -62,6 +63,11 @@
     c.av += (want - c.av) * min(1, dt * (c.hb ? 6 : 10) / sqrt(d.mass));
     c.vx = vf * ca - vr * sa; c.vy = vf * sa + vr * ca; c.slip = abs(vr);
     c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.av * dt;
+    // Fassung 4 (Auftrag 2026-11-18-1432): Karosserie neigt sich (Nicken aus der Längsbeschleunigung, Rollen aus Drehung mal Tempo)
+    const ax = clamp((vf - vf0) / dt / 22, -1, 1), ay = clamp(c.av * abs(vf) / 26, -1, 1), kk = min(1, dt * 9);
+    c.pitch = (c.pitch || 0) + (ax - (c.pitch || 0)) * kk; c.roll = (c.roll || 0) + (ay - (c.roll || 0)) * kk;
+    // Fassung 4: Rutschen für Reifenspuren (Querschlupf, Handbremse, durchdrehende Räder) – rutschte bleibt stehen, bis der Motor es abholt
+    c.rutscht = c.slip > 2.1 || (c.hb && abs(vf) > 3) || (abs(c.thr) > .9 && abs(vf) < 1.6 && abs(vf) > .1); if (c.rutscht) c.rutschte = true;
   }
   // Ecken des Kastens (Karte 3) in Kacheln
   function ecken(k) { const c = k.c, ca = cos(c.a), sa = sin(c.a), l = k.L / 2 / KACHEL, w = k.B / 2 / KACHEL;

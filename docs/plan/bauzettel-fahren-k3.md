@@ -73,6 +73,25 @@
 
 **Gebaut (14:04–14:15):** `src/k3/fahren.js` neu (Fassung 3; Fassung 2 steht in git, Commit vor Auftrag 2026-11-18-1404). Motor: Tasten 1/2/3/R im Auto, Gang in der Anzeige, Untergrund Wiese/Sand 0,8. Gemessen (`test/k3-fahren.cjs`, Ausgangswert Fassung 2 in `art/karte3/fahren-ausgangswert-f3.txt`): Treue zur alten Formel 33,8 m → **0,000 m** über 20 s; Spitze je Gang 31/51/71 km/h wie die alte Formel; S bremst nur, R fährt rückwärts; Handbremse Querschlupf 12,9 m/s; Gegenprobe (Haftung +10 %) schlägt an. Zur Auskunft: 0–50 km/h in 2,7 s, Bremsweg aus 50 km/h 1,9 m – so hart war das alte Spiel. Welt (`test/k3-fahren-welt.cjs`): kein Durchfahren in 299 Starts; frontal 9–13 % Tempo danach (Grenze 40 %, das alte Spiel prallt mit 0,35 zurück), schräg 89–97 % und der Wagen dreht in 0,5 s parallel zur Wand; Autopilot ohne Hänger (streift in Kurven Hausecken – Auskunft, kein Soll). Unterwegs: F59 ein viertes Mal (Kommentar in einer ersetzten Zeile).
 
+## 9. Fassung 4: alles ums Fahren (Auftrag 2026-11-18-1432, „Kannst du das gesamte Fahrverhalten, mit Egoperspektive, schalt und lenkrad ui und armaturenbrett und allem was dazugehört porten? Fühlt sich noch nicht an wie damals“)
+**Entscheidung 14:32:** Die Ausnahme von 14:04 gilt für alles, was im alten Spiel zum Fahren gehört. `alt/` bleibt eingefroren (nur gelesen). Nitro bleibt draußen (Wunsch 14:04).
+
+**Bestandsaufnahme (gelesen in `alt/src`, 18.11., 14:35–14:45):**
+- Ego im Auto (`72-fp.js` Z. 618–619, 634): Auge am Fahrersitz links (0,2 Wagenbreiten neben der Mitte, 4 % der Länge vor der Mitte), Augenhöhe 0,34 Kacheln (61 % der Lauf-Augenhöhe 0,56), Blick fest an der Fahrtrichtung, Umschauen mit der Maus bis 1,7 rad, kehrt nach 2,5 s zurück, Neigen nur 40 %; Bildwinkel senkrecht 2·atan(tan 50°/Seitenverhältnis), 60–95°.
+- Am Steuer (`72-fp.js` Z. 1011–1059): gezeichneter Innenraum, Tacho- und Drehzahlzeiger, Ganganzeige, Radio mit Sendername (Lauftext), Lenkrad dreht mit (beim Schalten nur eine Hand), Schalthand 0,7 s, Finger am Radio 0,8 s, Rütteln mit dem Tempo; Haut und Ärmel eingefärbt.
+- Armaturen am rechten Rand (`80-ui.js` Z. 18–56): Lenkrad und H-Kulisse, Knüppel fährt durch die Leerlaufgasse, Antippen schaltet; nur außerhalb der Ego-Sicht.
+- Ton (`30-audio.js`, `60-game.js` Z. 633–637): Motor (Säge und Rechteck durch Tiefpass, Tonhöhe nach Drehzahl und Gang), Reifenquietschen, Schalten, Knall, Tür, Hupe, vier Radiosender synthetisch (Taste B).
+- Kamera von oben (`70-render.js` Z. 17–24): zoomt mit dem Tempo heraus, schaut 0,5 s voraus, folgt weich.
+- Wagen (`40-world.js` Z. 108–131, 171): Karosserie neigt sich, Reifenspuren bei Rutschen, Handbremse und durchdrehenden Rädern, Fahrtwind-Striche über 72 % der Spitze, Rütteln beim Aufprall.
+
+**Übernommen:** alles oben, Code nahe am Wortlaut in `src/k3/cockpit.js` (Bilder, Ego am Steuer, Armaturen, Ton) und `src/k3/fahren.js` Fassung 4 (Neigen, Rutschen); Einbau in `tools/welt_motor.html` (Kamera, Spuren, Striche, Rütteln, Tasten). Die sechs Bilder am Steuer mit Masken (18 Dateien, 660 kB) sind unverändert nach `art/fahren/cockpit/` kopiert – **vor dem finalen Stil gezeichnet**, Platzhalter bis zu neuen Bildern.
+**Nicht übernommen:** Nitro; Schaden, Rauch und Funken; Reifenstaub; Zeitlupe; „KRACH!“-Wörter; Rückbank im Taxi; Verwahrlosung der Hand; Abdunkeln bei Nacht (Karte 3 hat keine Nacht – der Code ist da, `nacht` steht auf 0); Bonus-Sender der Tauschbörse; Sirene; Gamepad und Touch.
+**Abweichungen (eigene Wahl, einzeln kippbar):** Hupe auf **G** (H ist das Entwickler-Menü); Haut und Ärmel in den Standardfarben des alten Spiels (die Figur von Karte 3 ruht); Neigung in 3D 0,05 rad Nicken und 0,08 rad Rollen je Einheit (im alten Spiel ein Versatz im 2D-Bild); Rütteln nur in Sicht 1 und 2 (Ego rüttelte im alten Spiel nicht), 0,67 m je Einheit; Augenhöhe 1,45 m × 0,34/0,56 = 0,88 m; Spuren am Kasten 3,6 × 1,5 m; Ton erst nach dem ersten Tastendruck (Regel der Browser); Schriften „Permanent Marker“ und „Patrick Hand“ nicht eingebettet (Ersatzschrift).
+
+**Prüfung** (`test/k3-cockpit.cjs`, ohne Welt): (1) Zeichenprotokoll am Steuer gleich dem alten `cockpit()` (aus der Datei gelesen) – 6 s mit Schalten, Lenken, Senderwechsel, Umschauen, drei Bildgrößen bzw. mit und ohne Innenraum; (2) Armaturen am Rand gleich `Dash.frame()`, Antippen an 1 296 Stellen derselbe Gang; (3) Ton gleich `Game.audio` + `Snd.setEngine` in 288 Lagen, Noten der vier Sender gleich; (4) Neigen und Rutschen gleich `stepCar` über 20 s. Gegenprobe: Lenkung 1 % verstellt → (1) schlägt an. Welt (`test/k3-cockpit-welt.cjs`): Ego zeichnet das Armaturenbrett, Auge am Fahrersitz; Lenkrad dreht; Umschauen kehrt zurück; Armaturen sichtbar in Sicht 1/2, nicht in Ego, Antippen schaltet; Kamera oben steigt und schaut voraus; Nicken beim Bremsen, Rollen und Spuren bei Handbremse, Fahrtwind-Striche; Ton angelegt, Motor steigt, Radio, B; Rütteln beim Aufprall. Ausgangswert: `art/karte3/cockpit-ausgangswert.txt` (nichts da).
+
+**Gebaut (14:32–15:01):** gemessen `art/karte3/cockpit-test.txt`, `art/karte3/cockpit-welt-test.txt`: Zeichenprotokolle (24 512 / 10 167 / 72 087 Befehle am Steuer, 38 100 am Rand) gleich dem alten Spiel; Ton, Sender, Neigen und Rutschen gleich (Abweichung 0 bzw. 2·10⁻¹⁵); in der Spieldatei Armaturenbrett zu 96 % im unteren Drittel, Auge 0,30 m links und 0,88 m hoch, Kamera oben bis Höhe × 1,4 bei 71 km/h und 5 m voraus, Nicken −0,85 beim Bremsen, Rollen 0,51 und 60 Spurstücke bei Handbremse, Motor 48 → 136 Hz, Rütteln 0,21 beim Aufprall. Unterwegs: F60 (Modul vor dem Prüfer geschrieben).
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).
@@ -80,9 +99,12 @@
 - Heutiger Code: `tools/welt_motor.html` Zeilen 459–475 und 314, `tools/karte3/welt3.py` Zeile 331 (gelesen 18.11., 03:05).
 - Fester Spielschritt: `src/k3/fundament.js`, Test `test/k3-fundament.cjs` (18.11. nachts).
 - Bremsweg: Faustformel der Fahrschule, **aus dem Gedächtnis**.
+- Fassung 4: `alt/src/72-fp.js` (FPH, FP.frame, cockpit), `alt/src/80-ui.js` (Dash), `alt/src/30-audio.js` (Snd, STATIONS), `alt/src/60-game.js` (audio, shift, enterCar), `alt/src/70-render.js` (camera, streak), `alt/src/40-world.js` (stepCar Z. 108–131, collideTiles Z. 171), `alt/src/template.html` (#hDrive); `alt/art/fp/out/meta.json` (Stand 16.11., gelesen 18.11., 14:35–14:45).
+- Wünsche zu Armaturen und Innenraum: `erfahrungen.md` Abschnitt 3 (Stand 13.11.).
 
 ## Annahmen
 - Das heutige Modell hängt an der Bildrate – geprüft am Code (Zeile 314 ruft `fahren(dt)` mit der Bildzeit; die Schrittzahl `n` teilt nur die Bewegung, Tempo und Lenkung rechnen mit dem ganzen `dt`). Die Größe der Abweichung ist nicht gemessen.
 - Der Startwagen steht frei – **nicht geprüft**, vor dem Bau ansehen.
 - Die Verkehrsautos halten vor dem Spielerauto – geprüft im Code (`verkehrSchritt`, `K3V.hindernisse` mit Radius 2,4 m im Auto); im Fahren selbst nicht gemessen.
 - Werte des alten Spiels (`acc`, `top`, `turn`) lassen sich nicht direkt übernehmen (andere Einheiten) – geprüft: `top` 7–16,5, `len` 0,88–1,46, also Maßstab des alten Spiels.
+- Fassung 4: Die Spieldatei hat ein Ego-Bild über der Welt (`#ego`, 2D) – geprüft im Code (`egoBild`), dort zeichnet jetzt auch das Steuer. Karte 3 hat keine Nacht – geprüft (kein Tageslicht im Motor), darum `nacht = 0`. Die Hupe des alten Spiels lag auf H; H ist im Motor das Entwickler-Menü – geprüft (`devSchalten`), darum G (frei, geprüft mit grep).

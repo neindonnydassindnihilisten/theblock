@@ -23,4 +23,3 @@ Sprungpunkt 19 Test: Stadt – hafen {"y":2.7543333292007444,"typ":2}
 Sprungpunkt 20 Test: Stadt – ostvorstadt {"y":3.778666639328003,"typ":2}
 Soll-Text: block|✕Test: Verkehr – AmpelSoll: Verkehr (Roh
 LADETEST: ok
-rc 0

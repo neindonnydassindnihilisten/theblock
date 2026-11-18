@@ -14,13 +14,15 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 #dev{right:12px;bottom:12px;width:220px}#dev>b{display:block;cursor:pointer;user-select:none}#dev small{display:block;color:#6d6457;margin:2px 0 6px}#dev button{display:block;width:100%;text-align:left;margin-top:3px;padding:3px 8px;background:#f6f1e6}
 #devliste{max-height:calc(100vh - 210px);overflow-y:auto;padding-right:2px}#devliste details{margin-top:5px}#devliste summary{cursor:pointer;font-weight:bold;padding:2px 0;user-select:none}#devliste details.neu{background:#fff3c4;padding:2px 4px 4px;border:1px solid #c9a227}#devliste details button{margin-left:6px;width:calc(100% - 6px)}#dev.zu #devliste,#dev.zu small{display:none}
 #ego{position:fixed;inset:0;pointer-events:none;display:none}
+#armaturen{position:fixed;right:12px;top:50%;transform:translateY(-58%);width:128px;height:auto;display:none;cursor:pointer;touch-action:none}
+#radio{right:244px;bottom:12px;display:none;white-space:nowrap}
 #rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.2) 100%)}
 #namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
 #soll{left:50%;top:64px;transform:translateX(-50%);max-width:560px;display:none}#soll b.t{display:block;margin-bottom:3px}#soll .z{margin:2px 0}#soll .leg{margin-top:6px;font-size:12px;color:#3c352c}#soll .leg i{display:inline-block;width:11px;height:11px;border:1px solid #2b2620;vertical-align:-1px;margin:0 3px 0 8px}#soll .x{position:absolute;right:6px;top:2px;cursor:pointer}
 #karte{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(43,38,32,.55)}#karte canvas{width:auto;height:auto;max-width:94vw;max-height:94vh;border:2px solid #2b2620;cursor:crosshair;background:#efe9dc}#karte .zettel{left:12px;top:12px}
 #fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
 </style></head><body>
-<canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
+<canvas id="c"></canvas><canvas id="ego"></canvas><canvas id="armaturen" width="260" height="470" aria-label="Lenkrad und Schaltknüppel"></canvas><div class="zettel" id="radio"></div><div id="rand"></div>
 <div class="zettel" id="kopf"><b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small></div>
 <div class="zettel" id="ort"></div>
 <div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button><button data-m="3">4 · Flug</button></div>
@@ -266,7 +268,7 @@ function blockiert(x,z,r,y){const i=Math.floor(x/KZ),j=Math.floor(z/KZ);if(i<0||
 function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!blockiert(x,z,r,y)}   // Bauwerk: das Feld der Karte (unter einer Brücke kann der Boden Wasser sein, auf der Platte läuft man trotzdem)
 // ---------- Zustand ----------
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
-const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6};
+const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6,look:0,lookT:9};
 // Sicht 4 „Flug“ (Auftrag 2026-11-18-1017): freie Kamera; die Figur bleibt stehen, Verkehr und Fußgänger folgen dem Punkt unter der Kamera
 const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;function flugMitte(){return kam.modus===3?{x:flug.x,z:flug.z}:{x:sp.x,z:sp.z}}
 let AL=null;
@@ -274,16 +276,16 @@ function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);if(o.auto&&typeof
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;const gaenge=FZ&&imAuto&&imAuto.fz;if(gaenge&&!e.repeat){const g={Digit1:1,Digit2:2,Digit3:3,KeyR:'R'}[e.code];if(g!==undefined)FZ.schalte(imAuto.fz,g)}   /* im Auto: Gänge wie im alten Spiel (Tasten 1 2 3 R), Sicht mit V */
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;const gaenge=FZ&&imAuto&&imAuto.fz;if(gaenge&&!e.repeat){const g={Digit1:1,Digit2:2,Digit3:3,KeyR:'R'}[e.code];if(g!==undefined)schalten(g);if(e.code==='KeyB')radioWeiter();if(e.code==='KeyG'&&CKT)CKT.play('horn',1)}   /* im Auto: Gänge wie im alten Spiel (Tasten 1 2 3 R), Sicht mit V */
  if(!gaenge){if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2)}if(e.code==='Digit4')sicht(3);if(e.code==='KeyV')sicht((kam.modus+1)%4);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyK'&&D.karo){karoModus=(karoModus+1)%4;karoZeig()}if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
 let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
-addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
+addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){if(kam.modus===2&&imAuto&&CK){kam.look=Math.max(-1.7,Math.min(1.7,kam.look+e.movementX*.0032));kam.lookT=0}else kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
 addEventListener('wheel',e=>{if(kam.modus===3)flug.tempo=Math.max(3,Math.min(400,flug.tempo*(e.deltaY>0?1/1.2:1.2)));else if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
 const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen','<b>Flug:</b> <b>Maus</b> schauen (Klick fängt die Maus, Esc gibt sie frei) · <b>W S</b> vor/zurück in Blickrichtung · <b>A D</b> seitwärts · <b>E Q</b> hoch/runter · <b>Shift</b> 4× schneller · <b>Mausrad</b> Grundtempo · <b>4</b> Flug, <b>1 2 3</b> zurück zur Figur'];
 function sicht(m){if(m===3&&kam.modus!==3){if(kam.modus===0){flug.x=sp.x;flug.z=sp.z+kam.hoehe*.35;flug.y=steht+kam.hoehe*.8;kam.gier=0;kam.neig=-.9}else{flug.x=eye[0];flug.y=eye[1]+2;flug.z=eye[2];kam.neig=Math.min(kam.neig,-.2)}}
  if(m!==0&&m!==3&&kam.modus===3)kam.neig=Math.max(-1.1,Math.min(.75,kam.neig));if(m!==0&&kam.modus===0&&m!==3)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
- document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W</b> Gas, <b>S</b> Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse'+(window.K3&&window.K3.Fahren?', <b>1 2 3</b> Gänge, <b>R</b> rückwärts (dann W), <b>V</b> Sicht':''):'');document.getElementById('ego').style.display=m===2?'block':'none'}
+ document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+(karrenDa()?'<br><b>F</b> ein- und aussteigen · im Auto: <b>W</b> Gas, <b>S</b> Bremse, <b>A D</b> lenken, <b>Leertaste</b> Handbremse'+(window.K3&&window.K3.Fahren?', <b>1 2 3</b> Gänge (oder rechts antippen), <b>R</b> rückwärts (dann W), <b>V</b> Sicht, <b>B</b> Radio, <b>G</b> Hupe, Ego: <b>Maus</b> umschauen':''):'');document.getElementById('ego').style.display=m===2?'block':'none'}
 document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
 document.getElementById('autoher').onclick=e=>{e.target.blur();const ok=typeof autoHer==='function'&&autoHer();e.target.textContent=ok?'Auto hierher und einsteigen':'Kein freier Platz in der Nähe – nochmal';};
 // Sprungpunkte in Gruppen (13.11., 23:57): „Neu zum Testen“ ganz oben und offen, die übrigen Gruppen zugeklappt; Klick auf eine Gruppe klappt sie auf
@@ -316,7 +318,7 @@ function sprungTaste(){if(sp.luft||imAutoFlag())return;sp.vy=3.6;sp.luft=true;as
 // Automatischer Lauf entlang des Wegs Bahnhof -> Tor (nur für die Abnahme, Punkt 2 des Bauzettels): benutzt dieselbe Bewegung und Kollision wie die Tasten
 window.__autolauf=(tempo=14,welcher=0)=>{sprung(0);AL={weg:D.wege[welcher],i:0,tempo,t:0,still:0,lx:sp.x,lz:sp.z,fertig:false,haengt:false};window.__al=AL;return AL};
 function schritt(dt){
- verkehrSchritt(dt);leuteSchritt(dt);if(kam.modus===3){flugSchritt(dt);return}if(taste.KeyF&&!fTaste)einAus();fTaste=!!taste.KeyF;if(imAuto){kippeSchritt(dt);fahren(dt);return}
+ verkehrSchritt(dt);leuteSchritt(dt);ckSchritt(dt);if(kam.modus===3){flugSchritt(dt);return}if(taste.KeyF&&!fTaste)einAus();fTaste=!!taste.KeyF;if(imAuto){kippeSchritt(dt);fahren(dt);return}
  if(kam.modus!==0)kam.gier+=((taste.KeyE||taste.ArrowRight?1:0)-(taste.KeyQ||taste.ArrowLeft?1:0))*dt*2.2;
  kippeSchritt(dt);
  const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0);
@@ -400,14 +402,15 @@ window.__namen=namenSchalten;
 function zeichne(dt){
  const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
  const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);steht=gy;
- if(kam.modus===0){eye=[sp.x,gy+kam.hoehe,sp.z+.01];ziel=[sp.x,gy,sp.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
+ let hO=kam.hoehe;if(kam.modus===0){const co=ckOben(dt);hO=kam.hoehe/co.zf;eye=[co.x,gy+hO,co.z+.01];ziel=[co.x,gy,co.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
  else if(kam.modus===3){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];eye=[flug.x,flug.y,flug.z];ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];fov=1.1;nebel=flug.y-bodenY(flug.x,flug.z)>80?0:2500;if(Math.abs(r[1])>.999)auf=[Math.sin(kam.gier),0,-Math.cos(kam.gier)]}
- else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
-  if(kam.modus===2){eye=[sp.x,gy+(imAuto?1.12:D.ego.hoehe+huepf*.6+sp.y),sp.z];fov=1.25}
+ else{const ng=kam.modus===2&&imAuto&&CK?kam.neig*.4:kam.neig,cs=Math.cos(ng),r=[Math.sin(kam.gier)*cs,Math.sin(ng),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
+  if(kam.modus===2){if(imAuto&&CK&&imAuto.fz){const a=ckAuge();eye=[a[0],gy+a[1],a[2]];fov=ckFov(w/h)}else{eye=[sp.x,gy+(imAuto?1.12:D.ego.hoehe+huepf*.6+sp.y),sp.z];fov=1.25}}
   else{let sv=kam.seite;for(;Math.abs(sv)>.05&&blockiert(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);if(imAuto)sv=0;const A=imAuto?kam.abst*2.9*(1+Math.min(.4,Math.abs(imAuto.v)/50)):kam.abst,tp=[sp.x+rechts[0]*sv,gy+(imAuto?kam.hoch+1.2:kam.hoch)+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){if(!blockiert(tp[0]-r[0]*A*k,tp[2]-r[2]*A*k,.22))break}
    const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}
   ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}
- VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,kam.hoehe*.02):.3,kam.modus===0?kam.hoehe+400:7000),lookAt(eye,ziel,auf));
+ if(ckWackel>0&&kam.modus<2){const o=ckWackel*.67,wx=Math.sin(ckT*61)*o,wz=Math.cos(ckT*53)*o;eye[0]+=wx;eye[2]+=wz;ziel[0]+=wx;ziel[2]+=wz}   /* Rütteln beim Aufprall (alt: 16 Bildpunkte je Einheit, nur von oben) */
+ VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));
  namenZeigen(VP,eye);
  gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  const setz=p=>{gl.useProgram(p);gl.uniformMatrix4fv(gl.getUniformLocation(p,'VP'),false,VP);gl.uniform3fv(gl.getUniformLocation(p,'eye'),eye);gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863);gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};
@@ -426,12 +429,13 @@ function zeichne(dt){
  if(platteB){setz(P_WAND);kr(P_WAND);gl.uniform1f(gl.getUniformLocation(P_WAND,'bw'),BW);gl.bindTexture(gl.TEXTURE_2D,tex['karo'+Math.max(0,karoModus)]);gl.uniform1i(gl.getUniformLocation(P_WAND,'T'),0);gl.bindVertexArray(platteB.vao);gl.drawArrays(gl.TRIANGLES,0,platteB.n);rufe++}
  dyn=new Map();if(!imAuto)figur(sp.x,sp.z,sp.blick);
  // Autos (eigene und Verkehr) als Kästen
- autoV=[];for(const k of karren){if(imAuto===k&&kam.modus===2)continue;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f)}
+ autoV=[];for(const k of karren){if(imAuto===k&&kam.modus===2)continue;const i0=autoV.length;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f);if(CK&&k===imAuto&&k.fz)neige(i0,k)}
  if(VK)for(const c of VK.sim.autos){const q=VK.sim.lage(c),m=MASS[c.typ]||{laenge_m:4.3,breite_m:1.7,hoehe_m:1.45},x=q.x*FM,z=q.y*FM;if(Math.abs(x-eye[0])+Math.abs(z-eye[2])>900)continue;kasten(x,bodenY(x,z),z,q.a+Math.PI/2,m.laenge_m,m.breite_m,m.hoehe_m,c.fraktion==='Polizei'?[.2,.5,.3]:AFARBE[c.id%AFARBE.length])}
  if(K3V){for(const c of K3V.autos){const q=K3V.koerper(c);if(Math.abs(q.x-eye[0])+Math.abs(q.y-eye[2])>700)continue;const L=c.l,B=L>6?2.4:L<2.5?.8:1.75,Hh=L>6?2.9:L<2.5?1.2:1.45;kasten(q.x,bodenY(q.x,q.y),q.y,q.a+Math.PI/2,L,B,Hh,AFARBE[c.nr%AFARBE.length])}
   for(const m of K3AMP){if(Math.abs(m.x-eye[0])+Math.abs(m.y-eye[2])>300)continue;const li=K3V.licht(m.bogen),y0=bodenY(m.x,m.y);klotz(m.x,y0,m.y,m.b,.16,.16,0,3.1,[.36,.37,.38]);klotz(m.x,y0,m.y,m.b,.34,.34,2.2,3.1,li==='gruen'?[.2,.85,.3]:li==='gelb'?[1,.78,.15]:[.95,.18,.15])}
   for(const p of D.k3v.netz.parken){if(Math.abs(p.x-eye[0])+Math.abs(p.y-eye[2])>230||K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}
  if(autoV.length){if(!autoB)autoB=puffer(new Float32Array(8*6),true);const f=new Float32Array(autoV);setz(P_FARBE);gl.uniform1f(gl.getUniformLocation(P_FARBE,'karo'),0);gl.bindVertexArray(autoB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,autoB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++}
+ rufe+=spurenZeichnen(setz);
  // Passanten
  for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh};sp.geht=p.geht;sp.phase=p.ph;sp.y=0;sp.rauchU=0;sp.steh=0;gy=p.y;figurTon=p.ton;figur(p.x,p.z,p.b);figurTon=null;gy=m.g;sp.geht=m.geht;sp.phase=m.ph;sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st}
  setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);let dynD=0;
@@ -439,7 +443,7 @@ function zeichne(dt){
  // Von weit oben ist die Figur zu klein: ein roter Punkt zeigt, wo sie steht (Entwickler-Hilfe)
  if(kam.modus===0&&kam.hoehe>95){const s=kam.hoehe*.012,y=gy+2,c=[.82,.2,.16],q=[[sp.x-s,sp.z-s],[sp.x+s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z+s]],f=new Float32Array(48);q.forEach((e,i)=>f.set([e[0],y,e[1],0,-100,...c],i*8));
   setz(P_FARBE);gl.uniform1f(gl.getUniformLocation(P_FARBE,'karo'),0);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(dynF.vao);gl.bindBuffer(gl.ARRAY_BUFFER,dynF.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);rufe++}
- if(kam.modus===2&&!imAuto)egoBild(huepf,dt);
+ if(kam.modus===2&&!imAuto)egoBild(huepf,dt);else if(kam.modus===2&&imAuto&&CK&&imAuto.fz)cockpitBild(dt);armBild(dt);
  return{rufe,dreiecke:Math.round(dreiecke+dynD)}}
 let zuletzt=performance.now(),ms=[],stand={},ladezeit=0;
 function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;schritt(dt);const a=performance.now(),z=zeichne(dt);gl.flush();ms.push(echt);if(ms.length>90)ms.shift();   // echte Bildzeit messen (bis 13.11. stand hier die auf 50 ms begrenzte Spielzeit – die Anzeige zeigte nie unter 20 Bilder/s)
@@ -508,8 +512,57 @@ function fahren(dt){if(FZ&&imAuto.fz)return fahren3(dt);const k=imAuto,gas=(tast
 function fahren3(dt){const k=imAuto,ein={gas:taste.KeyW||taste.ArrowUp?1:0,brems:taste.KeyS||taste.ArrowDown?1:0,lenk:(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hand:!!taste.Space};
  steht=bodenY(k.fz.x,k.fz.y,steht);   /* Standhöhe vom Wagen, nicht erst beim Zeichnen: gang() misst Stufen dagegen (sonst an Hängen unsichtbare Wände, wenn ohne Bild gerechnet wird) */
  const welt=Q.get('gegenprobe')==='fahren'?{frei:()=>true,punktFrei:()=>true}:{frei:(x,y,b)=>autoFrei(k,x,y,b),punktFrei:(x,y)=>gang(x,y,.22)&&!autoImWeg(x,y,.2,k),boden:(x,y)=>{const t=typ(x,y);return t===3||t===14?.8:1}};   /* ?gegenprobe=fahren: ohne Wände (nur für test/k3-fahren-welt.cjs --gegenprobe) */
- k.lenker.vorlauf(dt,ein,welt);const q=k.lenker.lage();k.x=q.x;k.z=q.y;k.b=q.b;k.v=FZ.laengs(k.fz);k.lenk=k.fz.c.steer*.45;if(k.fz.stoss){k.stoss=k.fz.stoss;k.fz.stoss=0}
- sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;const sv=Math.hypot(k.fz.vx,k.fz.vy);if(sv>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}
+ k.lenker.vorlauf(dt,ein,welt);const q=k.lenker.lage();k.x=q.x;k.z=q.y;k.b=q.b;k.v=FZ.laengs(k.fz);k.lenk=k.fz.c.steer*.45;const st=k.fz.stoss;if(k.fz.stoss){k.stoss=k.fz.stoss;k.fz.stoss=0}
+ sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;const sv=Math.hypot(k.fz.vx,k.fz.vy);fahrGefuehl(k,dt,st);
+ if(kam.modus===2&&CK){kam.lookT+=dt;if(kam.lookT>2.5)kam.look*=Math.pow(.12,dt);kam.gier=k.b+kam.look}else if(sv>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}   /* Ego im Auto: Blick fest an der Fahrtrichtung, Umschauen mit der Maus kehrt nach 2,5 s zurück (alt FP) */
+// ---------- Alles ums Fahren aus dem alten Spiel (Auftrag 2026-11-18-1432; Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 9, Modul src/k3/cockpit.js) ----------
+// Ego am Steuer mit Armaturenbrett, Lenkrad und Händen; Armaturen am rechten Rand (Lenkrad, H-Kulisse zum Antippen); Ton (Motor, Quietschen, Schalten, Knall, Tür, Hupe, Radio);
+// Kamera von oben zoomt mit dem Tempo heraus und schaut 0,5 s voraus; Karosserie neigt sich; Reifenspuren; Fahrtwind-Striche; Rütteln beim Aufprall.
+const CK=FZ&&window.K3&&window.K3.Cockpit&&D.cockpit?window.K3.Cockpit:null,CKT=CK?CK.Ton:null;
+const ckF=CK?{B:new CK.Bilder(D.cockpit.src,D.cockpit.meta),SENDER:CK.STATIONS.map(s=>s.name),sender:-1,nacht:0,look:0}:null,ckA=CK?new CK.Armaturen():null;
+const armC=document.getElementById('armaturen'),armG=armC.getContext('2d'),radioEl=document.getElementById('radio');
+let ckLetzt=null,ckT=0,ckWackel=0,ckZf=1,ckCam=null,letzterSender=null,spurVor=null,radioZeit=0,spurB=null;const SPUREN=[],STRICHE=[];
+function tonAn(){if(CKT)CKT.init()}
+addEventListener('keydown',tonAn);addEventListener('pointerdown',tonAn);   /* Ton erst nach dem ersten Tastendruck oder Klick (Regel der Browser) */
+function schalten(g){const c=imAuto&&imAuto.fz&&imAuto.fz.c;if(!c||c.gear===g)return;FZ.schalte(imAuto.fz,g);if(CKT)CKT.play('shift',.7)}
+function sender(i){if(!CK)return;letzterSender=i;CKT.setStation(i);ckF.sender=i;if(i<0){radioEl.textContent='Radio aus';radioZeit=2}else{const s=CK.STATIONS[i];radioEl.innerHTML='♪ <b>'+s.name+'</b>: '+s.sub;radioZeit=4}radioEl.style.display='block'}
+function radioWeiter(){if(!CK)return;const i=CKT.station+1;sender(i>=CK.STATIONS.length?-1:i)}
+function ckSchritt(dt){if(!CK)return;ckT+=dt;
+ if(imAuto!==ckLetzt){if(imAuto&&imAuto.fz){CKT.play('door');sender(letzterSender??Math.floor(Math.random()*4));ckCam=null;spurVor=null;kam.look=0;kam.lookT=9}else if(ckLetzt){CKT.play('door');CKT.still();CKT.setStation(-1);ckF.sender=-1;radioEl.style.display='none'}ckLetzt=imAuto}
+ if(imAuto&&imAuto.fz&&kam.modus!==3)CKT.fahrt(imAuto.fz.c);else CKT.still();
+ ckWackel=Math.max(0,ckWackel-dt*1.6);
+ if(radioZeit>0){radioZeit-=dt;if(radioZeit<=0){if(imAuto&&CKT.station>=0)radioEl.textContent='♪ '+CK.STATIONS[CKT.station].name;else radioEl.style.display='none'}}
+ for(let i=STRICHE.length-1;i>=0;i--){STRICHE[i].t-=dt;if(STRICHE[i].t<=0)STRICHE.splice(i,1)}}
+/* je Bild aus fahren3: Knall und Rütteln beim Aufprall (alt collideTiles), Reifenspuren an den Hinterrädern (alt stepCar), Fahrtwind-Striche über 72 % der Spitze */
+function fahrGefuehl(k,dt,st){if(!CK)return;const c=k.fz.c,KA=FZ.KACHEL,fx=Math.sin(k.b),fz=-Math.cos(k.b),rx=-fz,rz=fx,vn=(st||0)/KA;
+ if(vn>3.2)CKT.play('crash',Math.max(.2,Math.min(1,vn/10)));if(vn>5)ckWackel=Math.max(ckWackel,Math.max(.14,Math.min(.5,vn*.035)));
+ if(c.rutschte){const bx=k.x-fx*k.L*.34,bz=k.z-fz*k.L*.34,ox=rx*k.B*.42,oz=rz*k.B*.42,y=bodenY(bx,bz,steht)+.03,a=Math.max(.14,Math.min(.4,c.slip/7));
+  if(spurVor){SPUREN.push([bx+ox,bz+oz,spurVor[0]+ox,spurVor[1]+oz,y,a],[bx-ox,bz-oz,spurVor[0]-ox,spurVor[1]-oz,y,a]);if(SPUREN.length>2400)SPUREN.splice(0,SPUREN.length-2400)}spurVor=[bx,bz]}else spurVor=null;c.rutschte=false;
+ const sp=Math.hypot(c.vx,c.vy);if(sp>c.d.top*.72&&Math.random()<.8){const r=(a,b)=>a+Math.random()*(b-a);STRICHE.push({x:(c.x+r(-1.4,1.4)-Math.sin(c.a)*r(-1.5,1.5))*KA,z:(c.y+r(-1.4,1.4)+Math.cos(c.a)*r(-1.5,1.5))*KA,dx:c.vx/sp,dz:c.vy/sp,l:r(.5,1.5)*KA,t:.16,max:.16})}}
+/* Kamera von oben im Auto (alt Render.camera): Höhe × (1 + 0,05 · Tempo in Kacheln/s), höchstens × 1/0,46; Ziel 0,5 s voraus, folgt mit 3,6/s */
+function ckOben(dt){if(!CK||!imAuto||!imAuto.fz){ckCam=null;ckZf=1;return{x:sp.x,z:sp.z,zf:1}}const c=imAuto.fz.c,s=Math.hypot(c.vx,c.vy),zt=1/(1+s*.05);
+ ckZf+=(Math.max(.46,zt)-ckZf)*Math.min(1,dt*(zt<ckZf?2.4:1.3));const tx=sp.x+imAuto.fz.vx*.5,tz=sp.z+imAuto.fz.vy*.5;
+ if(!ckCam)ckCam={x:tx,z:tz};ckCam.x+=(tx-ckCam.x)*Math.min(1,dt*3.6);ckCam.z+=(tz-ckCam.z)*Math.min(1,dt*3.6);return{x:ckCam.x,z:ckCam.z,zf:ckZf}}
+/* Ego im Auto (alt FP.frame): Auge am Fahrersitz links, 4 % vor der Mitte, Augenhöhe 0,34/0,56 der Lauf-Augenhöhe; Bildwinkel wie im alten Spiel */
+function ckAuge(){const k=imAuto,fx=Math.sin(k.b),fz=-Math.cos(k.b),rx=-fz,rz=fx;return[k.x+fx*k.L*.04-rx*k.B*.2,D.ego.hoehe*.34/.56,k.z+fz*k.L*.04-rz*k.B*.2]}
+function ckFov(asp){return Math.max(60*Math.PI/180,Math.min(95*Math.PI/180,2*Math.atan(Math.tan(50*Math.PI/180)/asp)))}
+function cockpitBild(dt){const w=egoC.width=innerWidth,h=egoC.height=innerHeight;eg.clearRect(0,0,w,h);ckF.look=kam.look;ckF.halfX=Math.atan(Math.tan(ckFov(w/h)/2)*w/h);ckF.sender=CKT.station;CK.Ego.cockpit(ckF,eg,w,h,ckT,dt,imAuto.fz.c);window.__ckGezeichnet=(window.__ckGezeichnet||0)+1}
+function armBild(dt){const zeig=!!(CK&&imAuto&&imAuto.fz&&kam.modus!==2&&kam.modus!==3);if((armC.style.display==='block')!==zeig)armC.style.display=zeig?'block':'none';if(zeig)ckA.frame(armG,dt,imAuto.fz.c,CK.CREW)}
+armC.addEventListener('pointerdown',e=>{if(!CK||!imAuto||!imAuto.fz)return;e.preventDefault();e.stopPropagation();const r=armC.getBoundingClientRect(),g=ckA.klick((e.clientX-r.left)*armC.width/r.width,(e.clientY-r.top)*armC.height/r.height);if(g!==null)schalten(g)});
+/* Karosserie neigt sich (alt stepCar): Nicken 0,05 rad und Rollen 0,08 rad je Einheit – eigene Umrechnung, im alten Spiel war es ein Versatz im Bild */
+function neige(i0,k){const c=k.fz.c;if(!c.pitch&&!c.roll)return;const pa=c.pitch*.05,ra=c.roll*.08,fx=Math.sin(k.b),fz=-Math.cos(k.b),rx=-fz,rz=fx;for(let i=i0;i<autoV.length;i+=8){const dx=autoV[i]-k.x,dz=autoV[i+2]-k.z;autoV[i+1]+=(dx*fx+dz*fz)*pa+(dx*rx+dz*rz)*ra}}
+/* Reifenspuren (Farbe und Breite wie im alten Spiel: #3a3b40, 5 von 64 Bildpunkten je Kachel = 0,2 m) und Fahrtwind-Striche (GRAPHITE, 0,055 m), durchscheinend */
+const P_SPUR=CK?prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;out vec4 o;
+void main(){o=vec4(vc,vuv.x);}`):null;
+function spurenZeichnen(setz){if(!CK||(!SPUREN.length&&!STRICHE.length))return 0;const V=[],q=(x1,z1,x2,z2,y,b,a,c)=>{const dx=x2-x1,dz=z2-z1,l=Math.hypot(dx,dz)||1,nx=-dz/l*b/2,nz=dx/l*b/2,P=[[x1+nx,z1+nz],[x2+nx,z2+nz],[x2-nx,z2-nz],[x1-nx,z1-nz]];for(const i of[0,1,2,0,2,3])V.push(P[i][0],y,P[i][1],a,0,c[0],c[1],c[2])};
+ for(const s of SPUREN){if(Math.abs(s[0]-eye[0])+Math.abs(s[1]-eye[2])>260)continue;q(s[0],s[1],s[2],s[3],s[4],.195,s[5],[.227,.231,.251])}
+ for(const s of STRICHE){q(s.x,s.z,s.x-s.dx*s.l,s.z-s.dz*s.l,bodenY(s.x,s.z,steht)+.05,.055,s.t/s.max*.55,[.369,.38,.408])}
+ if(!V.length)return 0;if(!spurB)spurB=puffer(new Float32Array(8*6),true);const f=new Float32Array(V);setz(P_SPUR);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-6);
+ gl.bindVertexArray(spurB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,spurB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);gl.disable(gl.BLEND);return 1}
+window.__ck=()=>{const c=imAuto&&imAuto.fz&&imAuto.fz.c;return{an:!!CK,look:kam.look,gier:kam.gier,eye:eye&&[...eye],arm:armC.style.display==='block',knopf:ckA&&[ckA.kx,ckA.ky],wa:ckF&&ckF.wa,armWa:ckA&&ckA.wa,gang:c&&c.gear,zf:ckZf,cam:ckCam&&{...ckCam},spuren:SPUREN.length,striche:STRICHE.length,wackel:ckWackel,pitch:c&&c.pitch,roll:c&&c.roll,
+ ton:CKT&&{ctx:!!CKT.ctx,station:CKT.station,motor:CKT.motor,quietsch:CKT.quietsch},radio:radioEl.style.display==='block'?radioEl.textContent:'',cockpit:window.__ckGezeichnet||0,boden:gy,innen:ckF&&ckF.B.has('innen'),lenkrad:ckF&&ckF.B.has('lenkrad')}};
+window.__bild=dt=>zeichne(dt||1/30);window.__armKlick=(x,y)=>{const r=armC.getBoundingClientRect();armC.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+x*r.width/260,clientY:r.top+y*r.height/470,bubbles:true}))};
 function einAus(){if(imAuto){const k=imAuto;if(Math.abs(k.v)>2||(k.fz&&Math.hypot(k.fz.vx,k.fz.vy)>2))return;const rx=Math.cos(k.b),rz=Math.sin(k.b);for(const s of[-1,1]){const x=k.x+rx*s*(k.B/2+.75),z=k.z+rz*s*(k.B/2+.75);if(gang(x,z,.38)&&!autoImWeg(x,z,.38,k)){sp.x=x;sp.z=z;k.v=0;if(k.fz)autoSetzen(k,k.x,k.z,k.b);imAuto=null;return}}return}
  let best=null,bd=3.4;for(const k of karren){const d=Math.hypot(k.x-sp.x,k.z-sp.z);if(d<bd){bd=d;best=k}}if(best&&!sp.luft){imAuto=best;AL=null;if(FZ&&best.fz)FZ.schalte(best.fz,1)}}
 function verkehrSchritt(dt){if(K3W){const fm=flugMitte();K3W.spieler.x=fm.x;K3W.spieler.y=fm.z;K3W.spieler.blick=(kam.modus===0?sp.blick:kam.gier)-Math.PI/2;K3V.hindernisse=[{x:sp.x,y:sp.z,r:imAuto?2.4:.5}];K3W.vorlauf(dt)}

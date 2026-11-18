@@ -1,0 +1,10 @@
+Ego im Auto: Bilder geladen, 3 Bilder gezeichnet, unteres Drittel zu 96 % gedeckt (Soll ≥ 30), Auge -0.30 m quer zur Wagenmitte (Soll links, −0,30), 0.88 m über dem Boden (Soll 0,8–1,0)
+Lenken nach rechts: Lenkrad im Ego-Bild 0.55 rad (Soll > 0,3)
+Umschauen: Maus 200 Punkte → Blick 0.64 rad neben der Fahrtrichtung (Kamera 0.64), nach 5 s 0.003 (Soll < 0,05)
+Armaturen am Rand: sichtbar oben true, hinter der Figur true, Ego false; Antippen R → Gang R (Knüppel bei 190,428), Antippen 1 → Gang 1; Lenkrad dort 1.88 rad
+Kamera von oben bei 71 km/h: Zoom bis 0.72 (Höhe × 1.40; Soll < 0,8), schaut bis 5.1 m voraus; Fahrtwind-Striche bis 5 gleichzeitig
+Bremsen: Karosserie nickt bis -0.85 (Soll < −0,2)
+Handbremse in der Kurve: 60 Spurstücke dazu (Soll > 10), Karosserie rollt bis 0.51 (Soll > 0,2)
+Ton: angelegt true, Sender beim Einsteigen 3 („♪ Electro 83“), B → -1; Motor 48 Hz im Stand → 136 Hz nach 2 s Gas
+Aufprall frontal aus 50 km/h (3 Wände): Kamera rüttelt bis 0.21 (Soll > 0,1)
+COCKPIT WELT: ok

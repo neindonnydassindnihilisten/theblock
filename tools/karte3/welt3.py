@@ -405,6 +405,13 @@ if os.environ.get('VERKEHR3'):
         D['orte'][1:1] = list(_fw.values())
     if os.environ.get('FAHREN3', '1') == '1':                             # Fahren (Auftrag 2026-11-18-1155): Modul src/k3/fahren.js und vier Sprungpunkte mit hingestelltem Wagen
         KERN += '\n' + open('src/k3/fahren.js').read()
+        # Alles ums Fahren (Auftrag 2026-11-18-1432): Modul src/k3/cockpit.js und die Bilder des alten Spiels für Ego am Steuer (am 18.11. unverändert nach art/fahren/cockpit kopiert, Herkunft dort in LIESMICH.md)
+        KERN += '\n' + open('src/k3/cockpit.js').read()
+        _cm = json.load(open('art/fahren/cockpit/meta.json')); _ck = {}
+        for _t in ('dash', 'innen', 'lenkrad', 'lenkrad1', 'schalt', 'tippen'):
+            for _n in (_t, _t + '_skin', _t + '_sleeve'):
+                _ck[_n] = 'data:image/webp;base64,' + base64.b64encode(open('art/fahren/cockpit/' + _n + '.webp', 'rb').read()).decode()
+        D['cockpit'] = dict(src=_ck, meta={_t: _cm[_t] for _t in ('dash', 'innen', 'lenkrad', 'lenkrad1', 'schalt', 'tippen')})
         _bhf = next(o['p'] for o in _LG['orte'] if o['n'].startswith('Bahnhof'))
         _kn = {k['id']: k for k in _N['knoten']}
         def _spur(r): return max(r['spuren'], key=lambda q: q['d'])         # rechte Spur
@@ -441,9 +448,9 @@ if os.environ.get('VERKEHR3'):
         for _art, (r, s0) in _wahl_f.items():
             x, y, b = _punkt(_spur(r)['p'], s0); fx, fy = math.sin(b), -math.cos(b)   # du stehst 4 m hinter dem Wagen auf der Spur
             D['orte'].insert(1, dict(n='Test: Fahren – ' + _art, x=round(x - fx * 4, 1), z=round(y - fy * 4, 1), blick=round(b, 2), auto=[round(x, 1), round(y, 1), round(b, 3)], fest=1, neu=1, k='Neu zum Testen',
-                soll='Die Rostlaube steht vor dir auf der Spur (hingehen, F einsteigen; oder im Entwickler-Menü „Auto hierher“). Fahrphysik des alten Spiels: W Gas, S Bremse, A D lenken, Leertaste Handbremse (Drift), Gänge 1 (bis 31 km/h), 2 (bis 51), 3 (bis 71), R rückwärts; im Auto wechselt V die Sicht. Stoß wie im alten Spiel, ohne Schaden. ' +
+                soll='Die Rostlaube steht vor dir auf der Spur (hingehen, F einsteigen; oder im Entwickler-Menü „Auto hierher“). Fahrphysik des alten Spiels: W Gas, S Bremse, A D lenken, Leertaste Handbremse (Drift), Gänge 1 (bis 31 km/h), 2 (bis 51), 3 (bis 71), R rückwärts; im Auto wechselt V die Sicht. Stoß wie im alten Spiel, ohne Schaden. Dazu alles ums Fahren aus dem alten Spiel (18.11., 14:32): Sicht 3 (Brust) am Steuer mit Armaturenbrett (Tacho, Drehzahl, Gang, Radio), Lenkrad und Händen, Maus zum Umschauen; in Sicht 1 und 2 rechts Lenkrad und Schaltkulisse (antippen schaltet); Motor, Quietschen, Radio (B), Hupe (G); von oben zoomt die Kamera mit dem Tempo heraus; Karosserie neigt sich, Reifenspuren, Fahrtwind-Striche, Rütteln beim Aufprall. ' +
                      {'Gerade': 'Hier: lange gerade Hauptstraße – hochschalten (0–50 in rund 2,7 s), Vollbremsung.', 'Kreuzung': 'Hier: vor einer Ampel-Kreuzung – Abbiegen, Ampel und Verkehr.', 'Gasse': 'Hier: enge Gasse – Handbremse und R-Gang.', 'Kreisel': 'Hier: vor einem Kreisverkehr – Drift.'}[_art],
-                fehlt='Nitro (später), Schaden, Sprünge, Reifenspuren, Neigen, Geräusche, Bremslichter, weitere Wagen; Fußgänger weichen dem Wagen nicht aus'))
+                fehlt='Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen, Reifenstaub und Funken, Nacht im Innenraum; Bilder am Steuer noch im alten Stil; Fußgänger weichen dem Wagen nicht aus'))
     _wahl = {}                                                           # Sprungpunkte „Test: Verkehr – …“: je eine Ampel, ein Kreisel, eine Vorfahrt, rechts vor links (am Bordstein daneben)
     for _k in _N['knoten']:
         _a = {'ampel': 'Ampel', 'kreisel': 'Kreisel', 'vorfahrt': 'Vorfahrt', 'rvl': 'rechts vor links'}.get(_k['regel'])
