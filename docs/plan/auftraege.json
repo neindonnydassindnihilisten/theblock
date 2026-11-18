@@ -20560,6 +20560,33 @@
    "status": "erfüllt",
    "ursache": "Nachgewiesen im Browser (echte Tastendrücke): Einsteigen mit F geht, aber nur in den einen Kleinwagen. tools/welt_motor.html Z. 504 (einAus): Kandidaten sind nur `karren`; karren kommt aus D.autos (Z. 481), und welt3.py Z. 440 legt genau einen Wagen an. Die parkenden Autos (K3V.belegt 'fest', Z. 469) und die fahrenden Verkehrsautos (K3V.autos) sind nur gezeichnete Kästen und keine Kandidaten. Der eine Kleinwagen steht 12,6 m vom Start entfernt und sieht aus wie die parkenden Autos; am Sprungpunkt „Test: Fahren“ steht er 4 m vor dir, F wirkt erst ab 3,4 m.",
    "vorschlag": "F nimmt das nächste Auto bis 3,4 m: den Kleinwagen, jedes parkende Auto und Verkehrsautos, die stehen oder langsamer als 15 km/h fahren. Das Auto verlässt Verkehr bzw. Parkplatz und wird dein Wagen mit seinen Maßen; beim Aussteigen bleibt es stehen. Höchstens 8 solche Wagen, der älteste ungesehene verschwindet. Der Fahrer eines Verkehrsautos verschwindet vorerst (es gibt noch keine Figuren)."
+  },
+  {
+   "id": "2026-11-18-1348",
+   "zeit": "18.11.2026, 13:48",
+   "eingetragen": "18.11.2026, 13:49",
+   "wortlaut": "man kann grundsätzlich nicht in autos einsteigen / auch wenn man direkt daneben steht",
+   "art": "Fehlermeldung – beantworten, nicht beheben (CLAUDE.md Regel 3)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Untersucht und gemessen; Vorschlag zum Okay",
+     "status": "teilweise",
+     "fehlt": "Ursache beim Projektinhaber nicht nachgewiesen – Rückfrage: welches Auto, welche Sicht, welche Datei",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'if(taste.KeyF&&!fTaste)einAus()' tools/welt_motor.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "befund": "Nicht nachgestellt: im Browser mit echten Bildern neben dem Kleinwagen (2,2 m) wirkt F bei Tipp 80 ms, Tipp 150 ms und gehalten, auch bei 1,7 Bildern/s. Verdacht „Tipp zwischen zwei Bildern geht verloren“ (F nur in schritt() abgefragt, welt_motor.html Z. 317) damit widerlegt. Gefundene Fälle ohne Wirkung: (1) jedes Auto außer dem einen Kleinwagen – F sucht nur in karren (Z. 504), parkende und fahrende Autos sind Kästen; (2) Flug-Sicht: schritt() kehrt vor der F-Abfrage zurück (Z. 317). Ursache für „grundsätzlich, auch direkt daneben“ nicht bewiesen – Rückfrage.",
+   "vorschlag": "Wie Auftrag 2026-11-18-1251 (in jedes parkende und jedes stehende oder langsame Verkehrsauto einsteigen), dazu: Hinweis „F – einsteigen“ am Bildschirm, sobald ein Auto in Reichweite ist; F wird beim Tastendruck vorgemerkt statt nur je Bild abgefragt; in der Flug-Sicht führt F zur Figur zurück."
   }
  ]
 }
