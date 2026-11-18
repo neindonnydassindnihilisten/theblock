@@ -1,0 +1,5 @@
+Test: Verkehr – Ampel {"autos":17,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":1813,"uhr":"08:30","haengt":0}
+Test: Verkehr – Vorfahrt {"autos":18,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":3622,"uhr":"09:00","haengt":0}
+Test: Verkehr – Kreisel {"autos":20,"nah":11,"zus":0,"ohne":0,"imBild":0,"runde":5431,"uhr":"09:30","haengt":0}
+Test: Verkehr – rechts vor links {"autos":13,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":7242,"uhr":"10:00","haengt":0}
+VERKEHR MOTOR: ok

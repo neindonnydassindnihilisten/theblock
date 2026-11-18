@@ -25,7 +25,7 @@
 
   // ---------- Spieluhr ----------
   class Uhr {
-    constructor(o = {}) { this.t = o.start ?? (1 * 86400 + 8 * 3600); this.tempo = o.tempo ?? SPIELSEK_JE_SEK; this.halt = false; }   // Tag 0 = Montag, 15.4.1996 (Geschichte: Ankunft im Frühjahr; Platzhalter)
+    constructor(o = {}) { this.t = o.start ?? (8 * 3600); this.tempo = o.tempo ?? SPIELSEK_JE_SEK; this.halt = false; }   // Tag 0 = Montag (zweiter Prüfer 18.11.: vorher Dienstag), 8 Uhr; Datum Platzhalter
     weiter(dt) { if (!this.halt) this.t += dt * this.tempo; }
     get tag() { return Math.floor(this.t / 86400); }
     get sekundeImTag() { return this.t - this.tag * 86400; }

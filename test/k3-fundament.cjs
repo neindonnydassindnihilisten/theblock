@@ -31,7 +31,8 @@ function welt(saat) { const w = new K3.Welt({ saat }); w.melde_an('leute', 'leut
 { const w = new K3.Welt(); const t0 = w.uhr.tag, h0 = w.uhr.stunde; w.laufe_echt(48 * 60);
   ok(w.uhr.tag === t0 + 1 && w.uhr.stunde === h0, 'F4 48 echte Minuten = 1 Spieltag (Tag ' + t0 + ' → ' + w.uhr.tag + ', ' + w.uhr.text() + ')');
   w.uhr.stelle(17, 30); ok(w.uhr.fenster === 8 && w.uhr.text() === '17:30', 'F4 Uhr stellen: 17:30, Zeitfenster 8');
-  const u = new K3.Uhr({ start: 5 * 86400 }); ok(u.wochentag === 5 && !u.werktag, 'F4 Tag 5 ist Samstag, kein Werktag'); }
+  const u = new K3.Uhr({ start: 5 * 86400 }); ok(u.wochentag === 5 && !u.werktag, 'F4 Tag 5 ist Samstag, kein Werktag');
+  const u0 = new K3.Uhr(); ok(u0.wochentag === 0 && u0.text() === '08:00', 'F4 Start: Montag 08:00 (' + u0.wochentag + ', ' + u0.text() + ')'); }
 // F5 Ereignisse wirken erst in der nächsten Runde; Obergrenze je Spielminute; Ablauf nach Dauer
 { const w = new K3.Welt(); let gehoert = []; w.ereignisse.hoere(e => gehoert.push([w.runde, e.art]), ['schuss']);
   const sys = { schritt(dt, w_) { if (w_.runde === 5) w_.ereignisse.melde('schuss', { x: 10, y: 10, dauer: 30, reichweite: 80 }); } };

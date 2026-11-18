@@ -12,6 +12,7 @@
   B9  Stoßzeit: 7–8 Uhr 8–16 % der Wege des Tages; 16:30–17:30 mindestens 6 %
   B10 jedes Auto hat einen Nachtparkplatz höchstens 300 m von der Wohnung; kein Platz über seine Größe belegt; 300–480 Autos je 1 000 Benannte ab 18 (350 je 1 000 Einwohner, Berlin 1995)
   B11 Mächte wohnen, wo entschieden: Kiezgrößen in Platte Ost, Hafenleute in der Hafenvorstadt (17.11., 18:45)
+  B12 kein Menschenauflauf: je Ort gleichzeitig höchstens Kneipe/Club 25, Laden 30, draußen 60 Benannte
 """
 import json, math, os, sys, copy, collections
 
@@ -20,7 +21,7 @@ ZIEL_LAGE = {'arbeit': 54, 'rente': 19, 'schule': 11, 'ohne': 10, 'zuhause': 6}
 
 
 def pruefe(B):
-    E = {k: [] for k in ('B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11')}; Z = {}
+    E = {k: [] for k in ('B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12')}; Z = {}
     O = B['orte']; P = B['personen']; n = len(P)
     je_haus = collections.Counter(p['wohnung'] for p in P)
     for h, c in je_haus.items():
@@ -81,6 +82,23 @@ def pruefe(B):
     for p in P:
         if p['gruppe'] == 'kiezgroesse' and p['viertel'] != 'Platte Ost': E['B11'].append((p['id'], p['gruppe'], p['viertel']))
         if p['gruppe'] == 'hafenleute' and p['viertel'] != 'Hafenvorstadt mit der Meile': E['B11'].append((p['id'], p['gruppe'], p['viertel']))
+    # B12: kein Menschenauflauf (zweiter Prüfer 18.11.): je Ort gleichzeitig höchstens Kneipe 25, Laden 30, draußen 60 Benannte (60 Benannte ≈ 2 000 Menschen)
+    for tag in ('werktag', 'samstag', 'sonntag'):
+        for m in range(0, 1440, 15):
+            c = collections.Counter()
+            for p in P:
+                for a, b_, was, ort, mi in p['plan'][tag]:
+                    if a <= m < b_:
+                        if was != 'unterwegs' and not ort.startswith(('H:', 'A:')): c[ort] += 1
+                        break
+            for ort, n_ in c.items():
+                art = O[ort]['art']; grenze = 25 if art in ('kneipe', 'hafenkneipe', 'gaststaette_schale', 'club') else 60 if art in ('gruen', 'ort') else 30
+                if n_ > grenze: E['B12'].append((tag, '%02d:%02d' % (m // 60, m % 60), ort, art, n_))
+    s_ = collections.Counter()                                               # Samstag: Verkehrsmittel nur berichtet (kein Soll)
+    for p in P:
+        for a, b_, was, ort, mi in p['plan']['samstag']:
+            if mi != '-' and was != 'unterwegs': s_[mi] += 1
+    Z['samstag mittel'] = {k: round(100 * v / max(1, sum(s_.values())), 1) for k, v in s_.items()}
     return E, Z
 
 
@@ -104,6 +122,10 @@ def gegenprobe(B):
         for p in a[1:4]: p['nachtparkplatz'] = q
     lauf(b10, 'B10')
     lauf(lambda M: next(p for p in M['personen'] if p['gruppe'] == 'kiezgroesse').update(viertel='Altstadt'), 'B11')
+    def b12(M):
+        o = next(i for i, x in M['orte'].items() if x['art'] == 'gruen')
+        for p in M['personen'][:100]: p['plan']['sonntag'] = [[0, 600, 'zuhause', p['wohnung'], '-'], [600, 700, 'draussen', o, 'fuss'], [700, 1440, 'zuhause', p['wohnung'], 'fuss']]
+    lauf(b12, 'B12')
     return g
 
 

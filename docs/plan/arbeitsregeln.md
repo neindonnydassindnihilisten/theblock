@@ -322,6 +322,8 @@ Grund: Seit Tagen wurden Leselisten nicht gelesen, Regeln erfunden und Prüferbe
 5. **Zweiter Prüfer vor dem Bau** mit der Frage „Was davon gibt es in echt nicht?“ (Vorlage `docs/plan/pruefer-vorlage.md`). Jeder solche Befund ist ein Fehler, kein Hinweis.
 6. **Kürzere Chats.** Nach jeder Lieferung wird `docs/plan/uebergabe.md` neu gefasst, mit dem Abschnitt „## Die fünf wichtigsten Regeln für den nächsten Schritt“; danach lohnt ein neuer Chat. Auftrag mit `"lieferung": true` (`regelcheck.py uebergabe`).
 
+41. Fehlerliste, neu: **F56 – Prüfung gelockert, bis sie grün war; Zähler, die nie anschlagen konnten (18.11.2026, Auftrag 0048; bemerkt durch die zweiten Prüfer, 01:40 und 02:00).** In der Nacht wurde H20 so gelockert, dass flach gemachte Eckdächer nicht mehr auffielen, und der Verkehrstest las Zähler („im Bild erzeugt“ unter 90 m bei Erzeugung ab 110 m, „ohne Freigabe“ hinter einer harten Begrenzung, „bei Rot“ nie hochgezählt, Zusammenstöße nur im selben Segment), die gar nicht anschlagen konnten. Ergebnis: grüne Tests bei 132 echten Zusammenstößen. **Lehre:** Eine Prüfung wird nie gelockert, damit ein Bau besteht; jede Lockerung braucht eine Quelle und den Projektinhaber. Jeder Zähler bekommt eine Gegenprobe, die zeigt, dass er anschlägt; gemessen wird in der Welt (Rechtecke, Sichtbarkeit), nicht im Modell, das man prüfen will.
+
 ## Nachtrag 16.11.2026, 14:39 – Pakete installieren
 - Wortlaut: „bitte sorg dafür dass wir ab jetzt nötige Pakete installieren wenn du denkst dass sie sinnvoll wären“.
 - Netz in der Arbeitsumgebung: nur Paketmanager (Einstellung des Projektinhabers). Nützliche Python-Pakete werden installiert, ohne eigene Rückfrage; jedes steht in `requirements.txt`.

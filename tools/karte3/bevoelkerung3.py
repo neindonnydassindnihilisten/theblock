@@ -20,8 +20,8 @@ AUTO_JE_ERWACHSENEM = {'arm': 0.30, 'einfach': 0.45}   # Nacht 18.11.: so, dass 
 ARM = ('Platte Ost', 'Platte West')
 GRUPPEN = [('kiezgroesse', 14, 'Platte Ost'), ('hafenleute', 12, 'Hafenvorstadt mit der Meile'), ('baeckerei', 5, None), ('dealer', 7, None), ('hehler', 4, None),
            ('taschendieb', 6, None), ('autoknacker', 6, None), ('schmuggler', 1, None), ('penner', 4, None), ('flaschensammler', 3, None), ('strassenmusiker', 3, None)]   # 4.4, je 900 Benannte
-# Öffnungszeiten 1996 (Ladenschlussgesetz bis 31.10.1996: Mo–Fr 7–18:30, Do bis 20:30, Sa 7–14) in Minuten; Gastwirtschaft und Kiosk eigene Zeiten (eigene Wahl)
-LADEN_AUF = {'werktag': (420, 1110), 'donnerstag': (420, 1230), 'samstag': (420, 840), 'sonntag': None}
+# Öffnungszeiten 1996 (Ladenschlussgesetz bis 31.10.1996, aus dem Gedächtnis: Mo–Fr 7–18:30, Sa 7–14) in Minuten; Gastwirtschaft und Kiosk eigene Zeiten (eigene Wahl)
+LADEN_AUF = {'werktag': (420, 1110), 'samstag': (420, 840), 'sonntag': None}      # der lange Donnerstag (bis 20:30) ist nicht abgebildet: die Pläne kennen nur Werktag, Samstag, Sonntag
 GAST = {'kneipe': (660, 1500), 'hafenkneipe': (600, 1500), 'imbiss': (600, 1320), 'currywurst': (630, 1380), 'cafe': (480, 1140), 'kiosk': (360, 1320), 'spaeti': (600, 1440),
         'club': (1320, 1740), 'spielhalle': (600, 1440), 'wettbuero': (600, 1320), 'tankstelle': (360, 1320), 'gaststaette_schale': (660, 1440), 'jugendtreff': (900, 1260),
         'fitness': (480, 1320), 'boxkeller': (960, 1320), 'hotel': (0, 1440), 'videothek': (660, 1320), 'sonnenstudio': (540, 1260)}
@@ -66,6 +66,15 @@ def baue(H, L, N, saat=1):
     for o in LG['orte']:
         orte['O:' + o['n']] = dict(art='ort', x=o['p'][0], y=o['p'][1], viertel=o.get('viertel'))
     orte['A:auswaerts'] = dict(art='auswaerts', x=None, y=None)
+    # Draußen (zweiter Prüfer 18.11.: alle Rentner auf einem Platz): Grünflächen ab 0,3 ha und die Plätze der Lage; jede Person hat drei nahe zur Wahl
+    import shapely
+    from shapely.geometry import Polygon as _P, MultiPolygon as _MP
+    D_ = json.load(open(os.path.join(ROOT, 'art/karte3/geo/stand-l2.json')))
+    for gi, g in enumerate(D_.get('gruen', [])):
+        try: P_ = shapely.make_valid(_MP([_P(r[0], r[1:]) for r in g['p']]) if isinstance(g, dict) else _P(g[0], g[1:]))
+        except Exception: continue
+        if P_.area >= 3000: c_ = P_.representative_point(); orte['G:%d' % gi] = dict(art='gruen', x=round(c_.x, 1), y=round(c_.y, 1), flaeche=round(P_.area))
+    DRAUSSEN = [i for i, o in orte.items() if o['art'] == 'gruen' or i in ('O:Platz der Korbfreunde', 'O:Markt mit Rathaus', 'O:Festplatz')]
     # Parkplätze: Bordstein (Spurnetz), Höfe mit Einfahrt (Block), Parkplätze der Platte (Flächen)
     park = [dict(id='P:' + p['id'], x=p['x'], y=p['y'], plaetze=1, art='bordstein') for p in N['parken']]
     for f in H.get('flaechen', []):
@@ -139,12 +148,17 @@ def baue(H, L, N, saat=1):
             for d, i in naechste(GP, h['x'], h['y'], 300):
                 if belegt_park[i] < orte[i]['plaetze']: belegt_park[i] += 1; nacht = i; break
             if nacht is None: auto = False                           # kein Platz in 300 m: kein Auto (ehrlicher als ein Auto ohne Platz; gezählt)
-        def stamm(arten, r=700):
+        def stamm(arten, r=700, wahl=3):
             c = naechste(GL, h['x'], h['y'], r, lambda i: orte[i]['art'] in arten)
-            return c[min(len(c) - 1, int(rng.random() ** 2 * min(3, len(c))))][1] if c else None
-        p = dict(id='P%04d' % nr, name='Person %04d' % nr, alter=alter, lage=lage, gruppe=gruppe, wohnung='H:' + h['id'], viertel=h['viertel'], schicht=schicht,
-                 arbeit=arbeit, auto=auto, nachtparkplatz=nacht, kneipe=stamm(('kneipe', 'hafenkneipe', 'gaststaette_schale')), einkauf=stamm(('kaufhalle', 'supermarkt', 'discounter'), 900),
+            return c[min(len(c) - 1, int(rng.random() ** 2 * min(wahl, len(c))))][1] if c else None
+        dr = sorted(DRAUSSEN, key=lambda i: math.hypot(orte[i]['x'] - h['x'], orte[i]['y'] - h['y']))[:3]
+        p = dict(id='P%04d' % nr, name='Person %04d' % nr, draussen=dr, alter=alter, lage=lage, gruppe=gruppe, wohnung='H:' + h['id'], viertel=h['viertel'], schicht=schicht,
+                 arbeit=arbeit, auto=auto, nachtparkplatz=nacht, kneipe=stamm(('kneipe', 'hafenkneipe', 'gaststaette_schale'), 900, 6), einkauf=stamm(('kaufhalle', 'supermarkt', 'discounter', 'fleischer', 'getraenke', 'drogerie', 'baeckerei'), 900, 6),
                  baecker=stamm(('baeckerei',), 600), kiosk=stamm(('kiosk', 'spaeti'), 500), rad=rng.random() < 0.22)
+        if arbeit and arbeit.startswith('L:') and (orte[arbeit]['art'] in GAST or gruppe == 'kiezgroesse'):     # Schicht im Gastgewerbe und auf der Meile: jeden Tag, auch über Mitternacht (zweiter Prüfer 18.11.)
+            au = orte[arbeit]['auf']['werktag']; los = au[0] - 30 + rng.randint(0, 20) if au[0] >= 300 else rng.randint(1080, 1140)
+            if gruppe == 'kiezgroesse': los = max(los, rng.randint(1080, 1200))
+            p['dienst'] = [los, min(au[1] + 30, los + rng.randint(450, 540), 1740)]
         p['plan'] = {t: tagesplan(p, t, rng, orte) for t in TAGE}
         personen.append(p)
     return dict(stand='Karte 3, 18.11.2026 (Auftrag 2026-11-18-0048)', benannte=n_ben, bewohner=summe, anteil_arbeit_karte=round(anteil_karte, 3),
@@ -161,8 +175,8 @@ def tagesplan(p, tag, rng, orte):
     def mittel(a, b):
         d = dist(a, b)
         if b == 'A:auswaerts' or a == 'A:auswaerts': return 'auto' if (p['auto'] and rng.random() < .85) or (not p['auto'] and p['alter'] >= 18 and rng.random() < .15) else 'tram'
-        if p['auto'] and d > 250 and rng.random() < .85: return 'auto'                 # wer ein Auto hat, fährt (Leipzig 1994: MIV 36 % der Wege)
-        if not p['auto'] and p['alter'] >= 18 and d > 700 and rng.random() < .12: return 'auto'       # Mitfahrer
+        if p['auto'] and d > 150 and rng.random() < .9: return 'auto'                 # wer ein Auto hat, fährt (Leipzig 1994: MIV 36 % der Wege)
+        if not p['auto'] and p['alter'] >= 18 and d > 600 and rng.random() < .2: return 'auto'        # Mitfahrer
         if d > 1000: return 'tram'
         if p['rad'] and d > 250: return 'rad'                       # Frankfurt 1998: Rad 6 % der Wege
         return 'fuss'
@@ -171,6 +185,8 @@ def tagesplan(p, tag, rng, orte):
         return max(2, int(round(d / v)) + (8 if m == 'tram' else 3 if m == 'auto' else 0)) if b != 'A:auswaerts' and a != 'A:auswaerts' else rng.randint(20, 35)
     def geh(ziel, taetigkeit, bis):
         nonlocal ort, t
+        if taetigkeit not in ('arbeit', 'zuhause'): bis = min(bis, 1405)      # vor Mitternacht nach Hause (der Plan ist ein Tag; Nachtschichten laufen über „dienst“)
+        bis = min(bis, 1440)
         if ziel is None or bis <= t: return
         if ziel == ort: plan.append([t, bis, taetigkeit, ziel, '-']); t = bis; return
         m = mittel(ort, ziel); w = dauer_weg(ort, ziel, m); an = min(bis - 1, t + w)
@@ -182,20 +198,21 @@ def tagesplan(p, tag, rng, orte):
         a = o['auf'].get('werktag' if tag == 'werktag' else tag)
         return a is not None and a[0] <= von and bis <= a[1]
     j = lambda a, b: rng.randint(a, b)
-    gast = p['arbeit'] and p['arbeit'].startswith('L:') and orte[p['arbeit']]['art'] in GAST
-    if tag == 'werktag' and (p['gruppe'] == 'kiezgroesse' or gast) and p['lage'] == 'arbeit':     # Schicht nach Öffnungszeit (Kneipe, Club, Kiosk …)
-        au = orte[p['arbeit']]['auf']['werktag']; los = max(t, au[0] - 30 + j(0, 20)) if au[0] >= 300 else j(1080, 1140)
-        if p['gruppe'] == 'kiezgroesse': los = max(los, j(1080, 1200))         # Türsteher und Schutzgeld: abends und nachts (bevoelkerung.md 4.4, 5: „22–2 Meile, Club, Türsteher“)
-        ende = min(1440, los + j(450, 540), au[1] + 30)
-        if p['einkauf'] and los > 720 and offen(p['einkauf'], 600, 640): geh(p['wohnung'], 'zuhause', 600); geh(p['einkauf'], 'einkauf', 640)
-        geh(p['wohnung'], 'zuhause', los - 15); geh(p['arbeit'], 'arbeit', ende)
-    elif tag == 'werktag':
+    sch = p.get('dienst') if p['lage'] == 'arbeit' else None
+    if sch:                                                                # Nachtschicht vom Vortag zu Ende, dann nach Hause; abends wieder hin
+        if sch[1] > 1440: plan.append([0, sch[1] - 1440, 'arbeit', p['arbeit'], '-']); ort = p['arbeit']; t = sch[1] - 1440
+        if p['einkauf'] and sch[0] > 760 and tag != 'sonntag' and offen(p['einkauf'], 600, 640): geh(p['wohnung'], 'zuhause', 600); geh(p['einkauf'], 'einkauf', 640)
+        if p['kneipe'] and sch[0] > 900 and rng.random() < .2: geh(p['wohnung'], 'zuhause', t + 60); geh(p['draussen'][0], 'draussen', min(sch[0] - 60, t + j(60, 120)))
+        geh(p['wohnung'], 'zuhause', max(t + 20, sch[0] - 15)); geh(p['arbeit'], 'arbeit', min(1440, sch[1]))
+        if t < 1440: geh(p['wohnung'], 'zuhause', 1440)
+        return plan
+    if tag == 'werktag':
         if p['lage'] == 'arbeit':
-            los = j(350, 480) if p['arbeit'] != 'A:auswaerts' else j(340, 450); ende = los + j(500, 560)
+            los = j(300, 510) if p['arbeit'] != 'A:auswaerts' else j(300, 480); ende = los + j(500, 560)
             geh(p['wohnung'], 'zuhause', los); geh(p['arbeit'], 'arbeit', ende)
             if p['einkauf'] and rng.random() < .4 and offen(p['einkauf'], ende + 25, ende + 50): geh(p['einkauf'], 'einkauf', ende + 50)
             geh(p['wohnung'], 'zuhause', max(t + 40, j(1110, 1170)))
-            if p['kneipe'] and rng.random() < .25: geh(p['kneipe'], 'kneipe', t + j(90, 180))
+            if p['kneipe'] and rng.random() < .12: geh(p['kneipe'], 'kneipe', t + j(90, 180))
         elif p['lage'] == 'schule':
             geh(p['wohnung'], 'zuhause', j(400, 430)); geh('A:auswaerts', 'schule', j(790, 900))
             geh(p['wohnung'], 'zuhause', t + j(30, 90))
@@ -205,23 +222,26 @@ def tagesplan(p, tag, rng, orte):
             geh(p['wohnung'], 'zuhause', j(450, 560))
             if p['baecker'] and offen(p['baecker'], t, t + 60): geh(p['baecker'], 'einkauf', t + j(10, 25))
             if p['einkauf'] and rng.random() < .5 and offen(p['einkauf'], t + 20, t + 60): geh(p['einkauf'], 'einkauf', t + j(20, 40))
-            geh(p['wohnung'], 'zuhause', j(840, 900)); park = 'O:Platz der Korbfreunde' if rng.random() < .3 else None
+            geh(p['wohnung'], 'zuhause', j(840, 900)); park = rng.choice(p['draussen']) if rng.random() < .3 and p['draussen'] else None
             if park: geh(park, 'draussen', t + j(60, 120))
         else:   # ohne Arbeit, zu Hause, Gruppen
             geh(p['wohnung'], 'zuhause', j(540, 660))
             if p['kiosk'] and offen(p['kiosk'], t, t + 60): geh(p['kiosk'], 'kiosk', t + j(15, 40))
             if p['einkauf'] and rng.random() < .6 and offen(p['einkauf'], t + 20, t + 60): geh(p['einkauf'], 'einkauf', t + j(20, 40))
             geh(p['wohnung'], 'zuhause', t + j(120, 240))
-            if p['kneipe'] and rng.random() < (.6 if p['lage'] == 'ohne' else .2): geh(p['kneipe'], 'kneipe', t + j(120, 240))
+            if p['kneipe'] and rng.random() < (.35 if p['lage'] == 'ohne' else .12): geh(p['kneipe'], 'kneipe', t + j(120, 240))
+    elif tag == 'samstag' and p['lage'] == 'arbeit' and p['arbeit'] and p['arbeit'].startswith('L:') and orte[p['arbeit']]['auf'].get('samstag'):   # Läden: Samstag bis 14 Uhr
+        au = orte[p['arbeit']]['auf']['samstag']; geh(p['wohnung'], 'zuhause', au[0] - 30); geh(p['arbeit'], 'arbeit', au[1] + 15)
+        if p['kneipe'] and rng.random() < .18: geh(p['wohnung'], 'zuhause', max(t + 60, j(1080, 1290))); geh(p['kneipe'], 'kneipe', t + j(120, 240))
     elif tag == 'samstag':
-        geh(p['wohnung'], 'zuhause', j(480, 600))
-        if p['einkauf'] and offen(p['einkauf'], t + 20, t + 70): geh(p['einkauf'], 'einkauf', t + j(30, 50))
+        geh(p['wohnung'], 'zuhause', j(450, 760))
+        if p['einkauf'] and offen(p['einkauf'], t + 20, t + 60): geh(p['einkauf'], 'einkauf', t + j(20, 35))
         if p['baecker'] and offen(p['baecker'], t + 20, t + 40): geh(p['baecker'], 'einkauf', t + j(5, 15))
-        geh(p['wohnung'], 'zuhause', max(t + 30, j(1080, 1200)))
-        if p['kneipe'] and rng.random() < .35: geh(p['kneipe'], 'kneipe', t + j(120, 240))
+        geh(p['wohnung'], 'zuhause', max(t + 30, j(1080, 1290)))
+        if p['kneipe'] and rng.random() < .18: geh(p['kneipe'], 'kneipe', t + j(120, 240))
     else:
         geh(p['wohnung'], 'zuhause', j(600, 840))
-        if rng.random() < .5: geh('O:Platz der Korbfreunde' if p['alter'] < 30 else 'O:Markt mit Rathaus', 'draussen', t + j(60, 150))
+        if rng.random() < .5 and p['draussen']: geh(rng.choice(p['draussen']), 'draussen', t + j(60, 150))
         geh(p['wohnung'], 'zuhause', t + j(60, 240))
     if t < 1440: geh(p['wohnung'], 'zuhause', 1440)
     return plan

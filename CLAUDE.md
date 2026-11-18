@@ -67,7 +67,7 @@ theblock/
     welt3.py                                        Spieldatei (mit KARTE3=art/karte3/l3 GEO=1) → dist/der-block-karte3.html
     hand_editor.py, hand_uebernehmen.py             Grundstücks-Editor → dist/grundstuecke-editor.html; Hand-Datei prüfen und einbauen
     laeden.py, haeuser.py, haeuser_probe.py, stadt.py  Läden, Häuser, Stadt-Spieldatei (stadt.py: ganze Kette → dist/der-block-karte3.html)
-    spurnetz3.py, bevoelkerung3.py                  Spurnetz (art/karte3/spurnetz.json) und Bevölkerung als Daten (art/karte3/bevoelkerung.json), je mit pruef_*3.py
+    spurnetz3.py, gehwege3.py, bevoelkerung3.py     Spurnetz (art/karte3/spurnetz.json), Gehwege (gehwege.json), Bevölkerung als Daten (bevoelkerung.json), je mit pruef_*3.py
     pruef*.py, mess_*.py, plan*.py                  Prüfer, Messungen, Planbilder (Katalog: docs/plan/pruefungen.md)
     flaechen.py, teilung.py, geometrie.py, boden_*.py, probe_*.py   Verlauf (Teilung auf Feldern, Boden-Proben)
   tools/               gemeinsam: welt_motor.html (Motor, auch für Karte 3), welt_lesen.py, pruef_sturz.py,
@@ -75,7 +75,7 @@ theblock/
                        Karte 2 (eingefroren, nur Erfahrung): stadtgen.py, stadt_*.py, kartenedit.py, preset.py, spurnetz.py, belegung.py,
                        fahrzeuge.py, verkehr_zuschauen.py, welt_bau.py, welt_gelaende.py, welt_boden.py, welt_tests.sh, welt_schnell.sh, übrige pruef_*.py
                        ruhend: probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py
-  src/k3/              Karte 3: fundament.js (Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Daten), verkehr.js (Rechenkern, Blase) – in welt3.py eingebettet mit VERKEHR3=
+  src/k3/              Karte 3: fundament.js (Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Daten), verkehr.js (Rechenkern, Blase), leute.js (Benannte nach Tagesplan) – in welt3.py eingebettet mit VERKEHR3=
   src/v2/verkehr2.js   Rechenkern des Verkehrs von Karte 2 (Erfahrung)
   daten/               Tabellen: fahrzeuge.json, preise.json, typen.json, erfahrung-altes-spiel.json, belegung-sa.json, bildplan.json
   art/
@@ -85,7 +85,7 @@ theblock/
     stil/final/        die neun Referenzbilder des finalen Stils
     karte2/, welt/kit/ Karte 2 und Welt-Kit (Erfahrung); probe/, editor/ ruhend
   presets/             Stände von Karte 2 (eingefroren)
-  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs, k3-fundament.cjs, k3-blase.cjs, k3-verkehr.cjs, k3-verkehr-motor.cjs (Karte 3); übrige Tests gehören zu Karte 2
+  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs, k3-fundament.cjs, k3-blase.cjs, k3-verkehr.cjs, k3-verkehr-motor.cjs, k3-leute.cjs (Karte 3); übrige Tests gehören zu Karte 2
   dist/                der-block-karte3.html (Spieldatei), grundstuecke-editor.html; ältere Stände und Proben; Dev-Buch; Sprüche-Tabelle
   alt/                 das alte Spiel, eingefroren
 ```
@@ -101,7 +101,7 @@ theblock/
 | Sturzkarte (Soll: alle Arten 0) | `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild.png>` |
 | Ladetest (aus einem Arbeitsordner, nicht aus dem Projektordner) | `node /home/claude/theblock/test/karte3-lade.cjs` (`ALLE=1` für alle Sprungpunkte, rund 25 Minuten) |
 | Netz, Geometrie, Boden, Wasser prüfen | `tools/karte3/pruef_netz.py`, `pruef_geo.py`, `pruef_l3.py`, `pruef_wasser.py` (Katalog: `docs/plan/pruefungen.md`) |
-| Tests der Simulation | `node test/k3-fundament.cjs`, `node test/k3-blase.cjs`, `node test/k3-verkehr.cjs`, aus einem Arbeitsordner `node /home/claude/theblock/test/k3-verkehr-motor.cjs` |
+| Tests der Simulation | `node test/k3-fundament.cjs`, `node test/k3-blase.cjs`, `node test/k3-verkehr.cjs`, `node test/k3-leute.cjs`, aus einem Arbeitsordner `node /home/claude/theblock/test/k3-verkehr-motor.cjs` |
 | Startbefehl vor jedem Bauschritt | `python3 tools/start.py generator <auftrag-id> --schritt grundstuecke` (oder `haeuser`, `netz`) |
 | Abnahme, Regeln, Quellen | `python3 tools/abnahme.py`, `python3 tools/regelcheck.py vollstaendig`, `python3 tools/quellencheck.py generator` |
 | Hochladen | `git -c push.negotiate=true push origin HEAD:claude/karte3`, danach `git ls-remote origin claude/karte3` gegen `git rev-parse HEAD` |

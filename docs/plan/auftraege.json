@@ -20022,8 +20022,182 @@
     "auf": "Stadt v2 und die Frage, sie zur Hauptspieldatei zu machen; Weiterarbeit ohne Entscheidungen des Projektinhabers."
    },
    "fuer": "Entscheidungen trifft Claude nach Quellen und Regeln und schreibt jede auf; nichts Unumkehrbares; alles in git; Stand (stand-l2.json) bleibt.",
-   "anforderungen": [],
-   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Restliche Häuser-Befunde der Stadt: Fast-Dreiecke bekommen kein Satteldach (Flachdach wie 17.11., 18:45), H21-Keil bis 0,6 m; Befunde 133 → 89",
+     "status": "teilweise",
+     "fehlt": "H20 45 (37 Eckhäuser mit verschieden tiefen Dachstücken – Frage an den Projektinhaber), H16 14, H17 8, H21 7 und Einzelfälle; Prüfbericht art/karte3/stadt-haeuser/pruefung.txt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'kein Fast-Dreieck' tools/karte3/haeuser.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zweiter Prüfer Häuser (01:40): nicht baureif → eck_flach zurückgenommen, H20 nicht gelockert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q 'def eck_flach' tools/karte3/haeuser.py && echo da || echo weg",
+       "erwartet": [
+        "weg"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Stadt ist Hauptspieldatei mit Verkehr; Kette stadt.py, hand_uebernehmen.py ruft sie auf; alter Rohbau gesichert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'tools/karte3/stadt.py' tools/karte3/hand_uebernehmen.py; ls dist/der-block-karte3-rohbau-1117.html | wc -l",
+       "erwartet": [
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Fundament: fester Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Datenschicht – Test F1–F9",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fundament.cjs | tail -1",
+       "erwartet": [
+        "Fundament: alle Prüfungen bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Spurnetz Karte 3 mit Prüfer V1–V15 und Gegenprobe",
+     "status": "teilweise",
+     "fehlt": "V4: 10 enge Bögen an spitzen Einmündungen; V5b: 91 Vorfahrten nach Nummer an spitzen Winkeln",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/spurnetz-pruefung.txt",
+       "erwartet": [
+        "Spurnetz: 101 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gehwegnetz mit Übergängen und Türen, Prüfer G1–G7",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/gehwege-pruefung.txt",
+       "erwartet": [
+        "Gehwege: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Bevölkerung als Daten (2 490 Benannte, Tagespläne), Prüfer B1–B12; ferne Stufe über eine Spielwoche",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/bevoelkerung-pruefung.txt",
+       "erwartet": [
+        "Bevölkerung: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Verkehr um den Spieler: 38 Läufe zu 10 min ohne Zusammenstoß, ohne Auftauchen/Verschwinden im Bild, ohne Rot, ohne unmögliche Bremsung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -q FEHLER art/karte3/verkehr-blase-messung.txt && echo FEHLER || echo sauber",
+       "erwartet": [
+        "sauber"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Verkehr in der Spieldatei an vier Sprungpunkten „Test: Verkehr – …“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/verkehr-motor-messung.txt",
+       "erwartet": [
+        "VERKEHR MOTOR: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Zweiter Prüfer Simulation (02:00): Befunde behoben oder als Frage offen; Fehler F56 in die Fehlerliste",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'F56 –' docs/plan/arbeitsregeln.md; grep -c '## 5. Zweiter Prüfer' docs/plan/bauzettel-simulation-k3.md",
+       "erwartet": [
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Ladetest der Hauptspieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -2 art/karte3/stadt-haeuser/ladetest.txt | head -1",
+       "erwartet": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "Dev-Buch",
+     "status": "offen",
+     "fehlt": "auf Wunsch des Projektinhabers später (00:52: „Devbuch usw. später“)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo später",
+       "erwartet": [
+        "später"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
    "gelesen": {
     "docs/plan/stadtbau-regeln.md": {
      "zitat": "**Platte:** Riegel bilden offene Höfe (drei bis sechs Riegel um einen grünen Hof); Hochhäuser in Gruppen von drei bis fünf an der Station.",
@@ -20073,7 +20247,10 @@
      "wortlaut": "Falls du spotan Entscheidungen von mir brauchst: Entscheide nach deinen Vorschlägen"
     }
    ],
-   "plan": "1 Häuser fertig, Hauptspieldatei, voller Test; 2 Fundament (fester Spielschritt, Spieluhr, Datenschicht, Ereignisse); 3 Spurnetz Karte 3; 4 Bevölkerung als Daten; 5 Verkehr; danach Leistung messen, Sammellauf Karte 3, Fußgänger-Rohbau, Bus/Straßenbahn, Bauzettel Fahren, offene Bauzettel; zuletzt Dev-Buch, Übergabe, Morgenbericht"
+   "plan": "1 Häuser fertig, Hauptspieldatei, voller Test; 2 Fundament (fester Spielschritt, Spieluhr, Datenschicht, Ereignisse); 3 Spurnetz Karte 3; 4 Bevölkerung als Daten; 5 Verkehr; danach Leistung messen, Sammellauf Karte 3, Fußgänger-Rohbau, Bus/Straßenbahn, Bauzettel Fahren, offene Bauzettel; zuletzt Dev-Buch, Übergabe, Morgenbericht",
+   "neue_regel": false,
+   "hinweis": "Neue Bauregeln (Spurnetz, Gehwege, Bevölkerung, Verkehr) ohne Probe und Okay im Einzelnen – vom Projektinhaber freigegeben (00:48 „Du brauchst meine Entscheidungen nicht“, 00:57 „Entscheide nach deinen Vorschlägen“); zweite Prüfer liefen (01:40 Häuser, 02:00 Simulation).",
+   "pruefer_vorab": "Häuser 01:40: nicht baureif (eck_flach) – zurückgenommen. Simulation 02:00: Fundament und Bevölkerung baureif mit Befunden, Spurnetz und Verkehr nicht baureif (35 Befunde) – Behebung und offene Fragen in docs/plan/bauzettel-simulation-k3.md, Abschnitt 5."
   }
  ]
 }
