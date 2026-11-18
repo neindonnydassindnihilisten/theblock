@@ -28,7 +28,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 <div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button><button data-m="3">4 · Flug</button></div>
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
-<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">H</b> zuklappen</small><div id="devknoepfe" style="margin:6px 0"><button id="autoher" style="font:inherit;cursor:pointer;padding:3px 8px">Auto hierher und einsteigen</button></div><div id="devliste"></div></div>
+<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">H</b> zuklappen</small><div id="devknoepfe" style="margin:6px 0"><select id="wagenwahl" title="Wagen für „Auto hierher“ (Auftrag 2026-11-18-2050)" style="font:inherit;width:100%;margin-bottom:4px"></select><button id="autoher" style="font:inherit;cursor:pointer;padding:3px 8px">Auto hierher und einsteigen</button></div><div id="devliste"></div></div>
 <div id="namen"></div>
 <div class="zettel" id="soll"></div>
 <div id="karte"><canvas id="kartebild"></canvas><div class="zettel"><b>Karte</b> (M oder Esc schließt) · Klick: dorthin springen · roter Punkt: du · gelb: Neu zum Testen</div></div>
@@ -488,7 +488,11 @@ const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||
 let imAuto=null,fTaste=false;
 // Karte 3: Fahrphysik aus src/k3/fahren.js (Auftrag 2026-11-18-1155) – fester Schritt 1/30 s, zwei Achsen, Handbremse, Stoß ohne Schaden; ohne Modul (Karte 2) bleibt das alte fahren()
 // Seit 18.11., 14:04 (Auftrag 2026-11-18-1404): Physik des alten Spiels (Rostlaube, Gänge 1/2/3/R, Drift), Kasten 3,6 × 1,5 m wie bisher
-const FZ=(window.K3&&window.K3.Fahren)||null;if(FZ)for(const k of karren){k.fz=FZ.neuesAuto(FZ.WAGEN.klammer,k.x,k.z,k.b,k.L,k.B);k.lenker=new FZ.Lenker(k.fz)}
+const FZ=(window.K3&&window.K3.Fahren)||null;let WAHL='sport';   // Wagen wählbar im Entwickler-Menü, Start mit dem Turbo GT (Auftrag 2026-11-18-2050, „turbo gt als referenz“)
+function wagenSetzen(k,id){const d=FZ.WAGEN[id];if(!d)return;const au=k.fz?k.fz.auto:false;k.L=d.laenge;k.B=d.breite;k.H=d.hoehe||1.44;k.n=d.name;k.wagen=id;k.fz=FZ.neuesAuto(d,k.x,k.z,k.b,k.L,k.B);if(au)FZ.automatik(k.fz,true);k.lenker=new FZ.Lenker(k.fz)}
+if(FZ)for(const k of karren)wagenSetzen(k,WAHL);
+{const s=document.getElementById('wagenwahl');if(s){if(!FZ)s.style.display='none';else{s.innerHTML=Object.keys(FZ.WAGEN).map(id=>'<option value="'+id+'"'+(id===WAHL?' selected':'')+'>'+FZ.WAGEN[id].name+' – '+FZ.WAGEN[id].spitze_kmh+' km/h</option>').join('');s.onchange=e=>{WAHL=e.target.value;e.target.blur();const k=karren[0];if(!k)return;wagenSetzen(k,WAHL);const ok=autoHer();document.getElementById('autoher').textContent=ok?'Auto hierher und einsteigen':'Kein freier Platz in der Nähe – nochmal'}}}}
+window.__wagen=id=>{const k=karren[0];if(!k||!FZ)return false;WAHL=id;wagenSetzen(k,id);return true};
 // Entwickler-Hilfe (Auftrag 2026-11-18-1353, „gib mir einfach eine auto spawn option im dev menü“): den Wagen neben dir hinstellen und einsteigen.
 // Gesucht wird die erste freie Lage: vor dir, links, rechts, hinter dir (3,5–6 m, in deiner Blickrichtung und quer), sonst die nächste freie Stelle auf einer Fahrspur bis 150 m.
 function autoHer(){const k=karren[0];if(!k)return false;if(kam.modus===3)sicht(1);if(imAuto)imAuto=null;steht=bodenY(sp.x,sp.z,steht);

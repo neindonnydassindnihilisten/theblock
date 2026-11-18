@@ -1,0 +1,12 @@
+Wagen: Turbo GT (sport)
+D1 Drift halten (Tastatur): hält nicht – 27–48° über 3 s (Gang 2, 75 km/h; Soll 25–50°, Schwankung ≤ 20°)
+D5 Tempo nach 3 s Drift aus 75 km/h: 82 km/h (Soll 41–62, Lauf hielt nicht)
+D2 Abfangen (Gas weg, Lenkung gerade): Driftwinkel unter 5° nach 1.05 s, Drehung danach 14° (Soll ≤ 1,5 s, < 120°)
+D1b feste Einstellungen, die 15–55° über 3 s halten: 20 von 60 (Soll ≥ 6)
+D3 ohne Gegenlenken: Drehung 112° (Soll > 90°)
+D4 Vollgas und voll eingelenkt ohne Handbremse (Gang 1/2, 40/80 km/h): Schwimmwinkel bis 75.4° (Soll < 15°)
+D6 Handbremse 0,5 s: bei 20 km/h 19° (Soll < 25), bei 75 km/h 27° (Soll > 25)
+D7 Einschlag einlenken 30/80/150 km/h: 35.0° / 25.4° / 12.0° (Soll 33–35 / 22–28 / 11–14); gegenlenken im Drift 30° bei 80 km/h: 35.0° (Soll > 30)
+D8 Wagen: 17 von 17 in der Tabelle; Rangfolge der Spitze verletzt: 0; Befunde: keine
+D9 Turbo GT: Spitze 221 km/h (Soll 200–240), 0–100 4.6 s (Soll 4–5.5), Bremsweg aus 50 km/h 9.9 m (Soll 8–14)
+DRIFT: 3 nicht bestanden – D1 Drift halten, D5 Tempo im Drift, D4 nur Handbremse

@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 83, 18.11.2026, 21:04)
+# THE BLOCK – Übergabe (Fassung 84, 18.11.2026, 21:13)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,11 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahren Fassung 6 – Drift halten (18.11., 20:10–20:40, Aufträge 2026-11-18-2010 und 2026-11-18-2018, „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“)
+## Jetzt: Turbo GT als Referenz, Wagen wählbar (18.11., 20:50–21:06, Auftrag 2026-11-18-2050)
+- Start mit dem **Turbo GT**; oben im Entwickler-Menü (H) alle 17 Wagen wählbar (Wahl setzt dich hinein). Drift des Turbo GT eigens geprüft (`k3-drift.cjs --wagen sport`), sanfte Antriebsschlupfregelung für alle; Rostlaube unverändert. Spieldatei per `fahren_tausch.py`, Tests grün (Drift, Fahren, Welt, Cockpit mit Rostlaube, Wagenwahl, Ladetest). Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.
+- **Nächster Schritt:** Projektinhaber fährt den Turbo GT. Drift der übrigen 15 Wagen nicht geprüft.
+
+## Davor: Fahren Fassung 6 – Drift halten (18.11., 20:10–20:40, Aufträge 2026-11-18-2010 und 2026-11-18-2018, „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“)
 - **Rückmeldung 20:10:** „bricht schnell aus und fängt sich dann nicht mehr richtig“ – nachgewiesen: 0 von 60 Einstellungen hielten einen Drift (Gegenlenken bei 60 km/h nur 14°, Heck fiel im Rutschen auf 65 % Halt, Gas brach das Heck nie aus). PDF des Projektinhabers („Stadtverkehr – Fahrphysik“) als Vorbild.
 - **Gebaut** (`src/k3/fahren.js` Fassung 6, Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13): Drift nur mit der Handbremse; im Drift hält Gas das Heck draußen, Gegenlenken bis zum vollen Einschlag nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt; Lenkung 35° → 12° bei 150 km/h; Werte für alle 17 Wagen (im Spiel nur die Rostlaube). Prüfung zuerst: `test/k3-drift.cjs` (D1–D8, im Sammellauf), alles grün, alte Fahrprüfung grün.
 - **Spieldatei** `dist/der-block-karte3.html`: Modul getauscht mit `tools/karte3/fahren_tausch.py`, weil `shapely` hier fehlt (kein Neubau mit `stadt.py` möglich); `welt3.py` mitgeändert. Eingesetzt in die Spieldatei mit Vorplatz (Stand 20:27 aus dem anderen Chat). Neuer Sprungpunkt **„Test: Fahren – Drift Ecke“** (150 m Anlauf auf eine Kreuzung). Welttest und Ladetest ok.

@@ -25,6 +25,7 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/cla
     const ohneVerkehr = () => { const { V } = __k3(); for (const a of [...V.autos]) V.entferne(a); };
     const los = () => { for (const k in T) T[k] = 0; };
     const lauf = (n, mitBild) => { for (let i = 0; i < n; i++) { ohneVerkehr(); __schritt(1 / 30, 1); if (mitBild) __bild(1 / 30); } };
+    if (window.__wagen) __wagen('klammer');   /* Werte dieses Tests (Tempo, Kamera-Abstand 5,5–6,3 m) gelten für die Rostlaube; seit Auftrag 2026-11-18-2050 startet das Spiel mit dem Turbo GT – andere Wagen prüft test/k3-wagenwahl.cjs */
     const iG = D.orte.findIndex(o => o.n === 'Test: Fahren – Gerade');
     const hin = () => { los(); __sprung(iG); lauf(1, false); __stehtAuf(K.x, K.z);   /* ein Spielschritt nach dem Sprung: das Aussteigen wird bemerkt (Tür, Radio aus), wie im Spiel */
       __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); return __auto() === K; };

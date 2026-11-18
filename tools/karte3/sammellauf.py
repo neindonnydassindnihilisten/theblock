@@ -33,6 +33,7 @@ def liste(schnell, motor):
         ('Fahrphysik Fassung 5/6 (Zielwerte, Bildrate, Gänge, Automatik, Drift, Federung)', ['node', 'test/k3-fahren.cjs'], 'test'),
         ('Fahrphysik Gegenprobe (Bremse halbiert, Haftung hinten ×3)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
         ('Drift Fassung 6 (halten, abfangen, Dreher, nur Handbremse, Lenkung, 17 Wagen)', ['node', 'test/k3-drift.cjs'], 'test'),
+        ('Drift Turbo GT (D1–D9 mit seinem Tempo)', ['node', 'test/k3-drift.cjs', '--wagen', 'sport'], 'test'),
         ('Fahren rundum (Ego am Steuer, Armaturen, Ton gleich dem alten Spiel)', ['node', 'test/k3-cockpit.cjs'], 'test'),
         ('Fahren rundum Gegenprobe (Lenkung verstellt)', ['node', 'test/k3-cockpit.cjs', '--gegenprobe'], 'test'),
         ('Rechenzeit Verkehr', ['node', 'test/k3-leistung.cjs', '1' if schnell else '2'], 'test'),
@@ -41,6 +42,7 @@ def liste(schnell, motor):
     if motor:
         S += [('Verkehr und Fußgänger im Motor', ['node', ROOT + '/test/k3-verkehr-motor.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren in der Spieldatei', ['node', ROOT + '/test/k3-fahren-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
+              ('Wagenwahl im Entwickler-Menü (17 Wagen, Start Turbo GT)', ['node', ROOT + '/test/k3-wagenwahl.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren Gegenprobe (ohne Wände)', ['node', ROOT + '/test/k3-fahren-welt.cjs', '--gegenprobe', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren rundum in der Spieldatei (Ego, Armaturen, Automatik, Kamera, Spuren, Ton, Aufprall)', ['node', ROOT + '/test/k3-cockpit-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Flug-Sicht', ['node', ROOT + '/test/k3-flug.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),

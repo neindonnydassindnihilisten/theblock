@@ -21715,6 +21715,86 @@
    ],
    "status": "erfüllt",
    "nachtrag": "Gegenprobe der Häuserprüfung nicht neu gelaufen (über 8 Minuten); geändert ist nur die Front-Fläche (Straße + Vorplatz)."
+  },
+  {
+   "id": "2026-11-18-2050",
+   "zeit": "18.11.2026, 20:50",
+   "eingetragen": "18.11.2026, 20:52",
+   "system": "generator",
+   "wortlaut": "ok, das auto ist viel zu langsam, ich will den turbo gt als referenz. – Auswahl: 1. Wagen wählbar im Dev-Menü 2. Passt so (Turbo GT 220 km/h, 0–100 in 4,6 s) 3. Ja, eigene Prüfung (Drift beim Turbo GT) 4. Rostlaube bleibt langsam",
+   "okay": {
+    "wortlaut": "ok, das auto ist viel zu langsam, ich will den turbo gt als referenz. – Auswahl: 1. Wagen wählbar im Dev-Menü 2. Passt so (Turbo GT 220 km/h, 0–100 in 4,6 s) 3. Ja, eigene Prüfung (Drift beim Turbo GT) 4. Rostlaube bleibt langsam",
+    "zeit": "18.11.2026, 20:52"
+   },
+   "bezug": "Fahren Fassung 6 (Auftrag 2026-11-18-2018)",
+   "deutung": "Im Entwickler-Menü den Wagen wählen (alle 17 aus der Tabelle), Start mit Turbo GT; Werte Turbo GT bleiben; Drift-Prüfung auch für den Turbo GT (Drift halten bei höherem Tempo), abstimmen falls nötig; Rostlaube unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-drift.cjs --wagen sport (D1–D7 mit Tempo des Turbo GT, dazu Grundwerte Spitze/Anzug/Bremsweg), Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/drift-ausgangswert-gt.txt",
+       "erwartet": [
+        "DRIFT: 3 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Turbo GT besteht die Drift-Prüfung; Rostlaube weiter grün (k3-drift, k3-fahren)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs --wagen sport | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Entwickler-Menü: Wagen wählen (17), „Auto hierher“ bringt den gewählten, Start mit Turbo GT; Welttest und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'id=\"wagenwahl\"' dist/der-block-karte3.html",
+       "erwartet": [
+        "1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"let WAHL='sport'\" dist/der-block-karte3.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ergebnis": "Wagenwahl (17), Start Turbo GT, Drift GT geprüft; Wagenwahl-, Welt-, Cockpit- und Ladetest grün (aus Arbeitsordner)"
   }
  ]
 }

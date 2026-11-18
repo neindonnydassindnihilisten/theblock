@@ -1790,3 +1790,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Straßen durch den Vorplatz: **bleiben für Busse und Taxis**.
 - Kurze Weichenstraßen am Bahnhof: **so lassen, Spiel-Verkürzung**.
 - Namen der drei Läden ohne Namen: Apotheke **„Kaputtheke“** (eigener Name des Projektinhabers), Friseur **„Salon Dauerwelle Doris“**, Spedition **„Nordfracht“**.
+
+## 18.11.2026, 20:50 – Turbo GT als Referenz (Auftrag 2026-11-18-2050)
+- „ok, das auto ist viel zu langsam, ich will den turbo gt als referenz.“ Auswahl: Wagen wählbar im Entwickler-Menü (Start mit dem Turbo GT), Werte Turbo GT passen, Drift beim Turbo GT eigens geprüft, Rostlaube bleibt langsam. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.
