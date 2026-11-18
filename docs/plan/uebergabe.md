@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 70, 18.11.2026, 14:01)
+# THE BLOCK – Übergabe (Fassung 71, 18.11.2026, 14:23)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F59), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,14 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Fahren (18.11., 11:55–12:14, Auftrag 2026-11-18-1155, „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären“)
+## Jetzt: Fahrphysik des alten Spiels (18.11., 14:04–14:15, Auftrag 2026-11-18-1404, „machen wir c)“ / „nitro muss aber nicht sein erstmal“)
+- **Ausnahme von der Regel 13.11. nur für das Fahren** (`entscheidungen.md`, 14:04): die Fahrphysik aus `alt/src/40-world.js` und die Eingabe aus `alt/src/60-game.js` sind auf Karte 3 übertragen (`src/k3/fahren.js`, Fassung 3), **ohne Nitro**. Intern in Kacheln mit den alten Zahlen, außen Meter: 1 Kachel = 2,5 m. Der Wagen ist die **Rostlaube**; alle 17 Wagen des alten Spiels stehen in der Tabelle.
+- **Bedienung wie im alten Spiel:** W Gas, S Bremse, A D lenken, Leertaste Handbremse (Drift), **1 2 3** Gänge (bis 31/51/71 km/h), **R** rückwärts (dann W); im Auto wechselt **V** die Sicht. Gang steht oben links.
+- **Gemessen:** Bahn deckt sich mit der alten Formel (0,000 m über 20 s); Gegenprobe schlägt an; kein Durchfahren; Stoß wie im alten Spiel (frontal 9–13 % Tempo danach, schräg 89–97 % und parallel). So hart war das alte Spiel: 0–50 km/h in 2,7 s, Bremsweg aus 50 km/h 1,9 m.
+- **Nicht übernommen:** Nitro, Schaden, Sprünge, Neigen, Reifenspuren und Rauch, Untergang im Wasser. Fehler F59 ein viertes Mal (Nachtrag in der Fehlerliste).
+- 14:02 (Frage „warum eine komplett neue Fahrphysik“): Die Entscheidung „neu statt weiterverwenden“ war meine und hätte vorgelegt werden müssen.
+
+## Fahren, Fassung 2 (18.11., 11:55–12:14, Auftrag 2026-11-18-1155, „lass weitermachen. Fast alles von deinen Fragen kann man später noch klären“)
 - **Gebaut nach `bauzettel-fahren-k3.md` (Fassung 2):** Kleinwagen mit fester Physik (1/30 s, fährt sich bei jeder Bildrate gleich), zwei Achsen, Untersteuern im Tempo, Handbremse lässt das Heck kommen, Stoß an Wänden und Autos ohne Schaden (frontal fast stehen, streifen kostet wenig und schwenkt ein), Kamera zieht mit dem Tempo weiter zurück. Modul `src/k3/fahren.js`; Karte 2 behält das alte Fahren.
 - **Vier Fragen nach Vorschlag entschieden** (Bauzettel Abschnitt 5, kippbar): Verkehr fährt mit; zuerst Automatik; abgestelltes Auto bleibt stehen; Kleinwagen.
 - **Startwagen** steht jetzt auf der nächsten Spur neben dem Start (vorher in einem Hof, nicht frei). **Sprungpunkte** „Test: Fahren – Gerade / Kreuzung / Gasse / Kreisel“: der Wagen steht 4 m vor dir.

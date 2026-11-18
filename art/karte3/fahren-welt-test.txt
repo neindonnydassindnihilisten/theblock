@@ -1,7 +1,7 @@
 Sprungpunkte Fahren: Kreisel, Gerade, Gasse, Kreuzung
 Knopf „Auto hierher“: an 115 von 115 Sprungpunkten im Wagen
 Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 0
-Stoß: 8 Wände, frontal 6 (schlecht 0), schräg 6 (schlecht 0) – frontal 20%; schräg 87%, in die Wand 0.34→0.30; frontal 20%; schräg 85%, in die Wand 0.34→0.26; frontal 20%; schräg 86%, in die Wand 0.34→0.29; frontal 20%; schräg 86%, in die Wand 0.34→0.29; frontal 20%; schräg 86%, in die Wand 0.34→0.29; frontal 22%; schräg 81%, in die Wand 0.34→0.27
-Fahrt ohne Hänger: 8.5 km gefahren, Hänger 0, Stöße unterwegs 1
+Stoß: 8 Wände, frontal 6 (schlecht 0), schräg 6 (schlecht 0) – frontal 13%; schräg 89%, in die Wand 0.34→0.03 nach 0,5 s; frontal 9%; schräg 95%, in die Wand 0.34→0.06 nach 0,5 s; frontal 11%; schräg 94%, in die Wand 0.34→0.09 nach 0,5 s; frontal 11%; schräg 94%, in die Wand 0.34→0.09 nach 0,5 s; frontal 11%; schräg 94%, in die Wand 0.34→0.09 nach 0,5 s; frontal 13%; schräg 97%, in die Wand 0.34→0.11 nach 0,5 s
+Fahrt ohne Hänger: 9.9 km gefahren, Hänger 0, Stöße unterwegs 2205
 FAHREN WELT: ok
 rc 0

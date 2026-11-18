@@ -30,8 +30,8 @@ def liste(schnell, motor):
         ('Verkehr um den Spieler', ['node', 'test/k3-blase.cjs'] + (['3', '1'] if schnell else []), 'test'),
         ('Fußgänger mit Verkehr', ['node', 'test/k3-fuss.cjs'] + (['2', '1'] if schnell else ['10', '2']), 'test'),
         ('Fußgänger Gegenprobe', ['node', 'test/k3-fuss.cjs', '2', '1', '--gegenprobe'], 'test'),
-        ('Fahrphysik (Bildrate, 0–50, Bremsweg, Wendekreis, Handbremse)', ['node', 'test/k3-fahren.cjs'], 'test'),
-        ('Fahrphysik altes Modell (muss rot sein)', ['node', 'test/k3-fahren.cjs', '--alt'], 'rot'),
+        ('Fahrphysik (Treue zum alten Spiel, Bildrate, Gänge, Handbremse)', ['node', 'test/k3-fahren.cjs'], 'test'),
+        ('Fahrphysik Gegenprobe (Haftung verstellt)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
         ('Rechenzeit Verkehr', ['node', 'test/k3-leistung.cjs', '1' if schnell else '2'], 'test'),
         ('Sturzkarte der Spieldatei', [py, 'tools/pruef_sturz.py', 'dist/der-block-karte3.html', os.path.join(tempfile.gettempdir(), 'k3-sturz.png')], 'sturz'),
     ]

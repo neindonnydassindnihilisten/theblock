@@ -29,7 +29,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 18. **Vorbild, Lesen, Erst Probe, dann Stadt** (Regel 15.11., 13:14, nach F45; maßgeblich Arbeitsregeln, Nachtrag 15.11.): jede Bauregel nennt ihr Vorbild aus `docs/plan/stadtbau-regeln.md` (SB-Nummern im Code); `start.py … --schritt <schritt>` und je Doc der kurzen Leseliste Zitat und Regel im Auftrag (Feld `gelesen`); neue Regel erst als Probe an 4–6 Stellen mit Vorbild daneben, zweiter Prüfer vor dem Bau („Was davon gibt es in echt nicht?“ – Befunde sind Fehler), Okay, dann Stadt; nach jeder Lieferung Übergabe neu fassen mit den fünf wichtigsten Regeln. Die Abnahme prüft all das (`tools/regelcheck.py`).
 
 ## 3. Alt und Neu (Entscheidung 13.11., 11:11 und 11:22)
-- **„Alles alte ist Erfahrung, auf die man sich beziehen kann.“** Die Systeme werden für den neuen Motor neu gebaut. Aus `alt/` wird **kein Code** übernommen.
+- **„Alles alte ist Erfahrung, auf die man sich beziehen kann.“** Die Systeme werden für den neuen Motor neu gebaut. Aus `alt/` wird **kein Code** übernommen – Ausnahme seit 18.11., 14:04: die Fahrphysik (`src/k3/fahren.js`).
 - **Die Gameplay-Ideen sind wichtig und dürfen nicht verloren gehen:** `docs/plan/erfahrungen.md` (je System: was es gab, was der Projektinhaber wollte, Zahlen, Lehren). **Ideen-Durchgang (Regel 13.11., 11:55):** Keine Idee dort gilt als beschlossen. Vor Gamedesign und vor dem Einbau eines Systems wird sein Abschnitt Punkt für Punkt mit dem Projektinhaber durchgegangen (noch tragfähig und aktuell? bleibt, geändert, fällt weg); Stand in Abschnitt 23 dort. Dazu `daten/preise.json` (echte Preise in D-Mark) und `daten/erfahrung-altes-spiel.json` (alle Tabellen des alten Spiels zum Nachschlagen).
 - `alt/` ist eingefroren: nichts darin ändern, nichts von der neuen Seite dorthin verweisen. Der Abnahme-Check prüft beides. Das alte Spiel baut dort weiter: `cd alt && node build.mjs` (siehe `alt/LIESMICH.md`).
 - Welches System neu, alt oder nur Plan ist: `docs/plan/systeme.md`.
@@ -49,7 +49,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | **Fundament, Spurnetz, Bevölkerung, Verkehr** | Rohbau mit Tests (18.11. nachts, ohne Okay im Einzelnen): `src/k3/`, `tools/karte3/spurnetz3.py`, `bevoelkerung3.py`; Verkehr als Kästen in der Spieldatei; Wahlen zum Abnehmen in `docs/plan/bauzettel-simulation-k3.md` |
 | Fußgänger | Rohbau 18.11. nachts: auf dem Gehwegnetz, queren an Übergängen, Autos halten (`src/k3/fuss.js`) |
 | Sonderbauten, Bäume (Lieferung C); Ampelmasten, Schilder, Zebrastreifen, Bus und Straßenbahn | Plan |
-| Fahren | Rohbau 18.11.: Kleinwagen mit fester Physik, Handbremse, Stoß ohne Schaden (`src/k3/fahren.js`, `bauzettel-fahren-k3.md`); Gänge, Schaden, weitere Wagen fehlen |
+| Fahren | 18.11.: Fahrphysik des alten Spiels übertragen (Ausnahme 14:04): Rostlaube, Gänge 1/2/3/R, Drift, Stoß (`src/k3/fahren.js`, `bauzettel-fahren-k3.md`); Nitro, Schaden, weitere Wagen fehlen |
 | Gamedesign | Ideen-Durchgang `erfahrungen.md` Abschnitt 23 steht aus |
 | Karte 2 mit Welt, Kit, Verkehr, Fahren-Grundform | eingefroren als Erfahrung (`tools/stadtgen.py`, `tools/welt_bau.py`); Docs zu Karte 2 (`viertel.md`, `architektur.md`, `kartenregeln.md`) sind oben so gekennzeichnet |
 | Figur, Charaktereditor, Probe-Straße | ruhen (vor dem finalen Stil gezeichnet) |

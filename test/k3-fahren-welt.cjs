@@ -3,7 +3,7 @@
 // Prüft mit gang() und den Häusern der Spieldatei (ohne Verkehr):
 //  1 Startwagen und jeder Sprungpunkt „Test: Fahren“: Wagen steht frei, du stehst begehbar
 //  2 Kein Durchfahren: 300 zufällige Spurstellen, je 4 s Vollgas mit wechselndem Lenken – die Wagenmitte ist nie in Haus oder Wasser
-//  3 Stoß frontal aus 50 km/h: höchstens 30 % Tempo danach, kein Eindringen; schräg (20° zur Wand): mindestens 50 % Tempo, dreht von der Wand weg
+//  3 Stoß frontal aus 50 km/h: höchstens 40 % Tempo danach (das alte Spiel prallt mit 0,35 zurück), kein Eindringen; schräg (20° zur Wand): mindestens 50 % Tempo, dreht von der Wand weg
 //  4 Fahrt ohne Hänger: Autopilot auf sechs Wegen des Spurnetzes zu je rund 1 km, nie länger als 2 s stehen, obwohl Gas
 const { chromium } = require('playwright');
 const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(2).find(a => !a.startsWith('--')) || '/home/claude/theblock/dist/der-block-karte3.html';
@@ -40,7 +40,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
     let drin = 0, drinOrt = null, probiert = 0;
     for (let n = 0; n < 300; n++) {
       const [a, b] = stellen[Math.floor(zuf() * stellen.length)], t = zuf(), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, bb = Math.atan2(b[0] - a[0], -(b[1] - a[1]));
-      __stehtAuf(x, y); if (!__autoFrei(K, x, y, bb)) continue; probiert++; __autoSetzen(K, x, y, bb); if (!einsteigen()) continue; los(); T.KeyW = 1;
+      __stehtAuf(x, y); if (!__autoFrei(K, x, y, bb)) continue; probiert++; __autoSetzen(K, x, y, bb); if (!einsteigen()) continue; __schalte(3); los(); T.KeyW = 1;
       for (let s = 0; s < 120; s++) { T.KeyD = Math.floor(s / 30) % 3 === 1 ? 1 : 0; T.KeyA = Math.floor(s / 30) % 3 === 2 ? 1 : 0; T.Space = s % 50 > 44 ? 1 : 0; ohneVerkehr(); __schritt(1 / 30, 1);
         if (!__gangP(K.fz.x, K.fz.y, 0.05)) { drin++; drinOrt = drinOrt || [Math.round(K.fz.x), Math.round(K.fz.y)]; break; } }
       los(); __schritt(1 / 30, 1);
@@ -54,17 +54,21 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
       if (d < 12 || d >= 30) continue; let gerade = true; for (const q of [-3, 3, 7, 11, 15, 19, 23]) { const qx = x + Math.cos(bb) * q, qy = y + Math.sin(bb) * q; let e = 0; for (; e < 34; e += 0.25) if (!__gangP(qx + fx * e, qy + fy * e, 0.05)) break; if (Math.abs(e - d) > 0.6) gerade = false; }
       if (gerade) wand.push({ x, y, b: bb, d });
     }
+    // Anfahren mit 50 km/h im 3. Gang; die Geschwindigkeit liegt intern in Kacheln (1 Kachel = 2,5 m)
     let frontalSchlecht = 0, schraegSchlecht = 0, frontalN = 0, schraegN = 0; const werte = [];
     for (const w of wand) for (const winkel of [0, 70]) {
       const b = w.b + winkel * Math.PI / 180, bx = w.x + Math.sin(w.b) * (w.d - 4.5), by = w.y - Math.cos(w.b) * (w.d - 4.5);   // Wagenmitte 4,5 m vor der Wand
       __stehtAuf(bx, by); if (!__autoFrei(K, bx, by, b)) continue; __autoSetzen(K, bx, by, b); if (!einsteigen()) continue; los(); T.KeyW = 1;
-      K.fz.vx = Math.sin(b) * 13.9; K.fz.vy = -Math.cos(b) * 13.9; const n0 = K.fz.stoesse; let nach = null, dreh = null, drinnen = false;
-      for (let s = 0; s < 90; s++) { ohneVerkehr(); __schritt(1 / 30, 1); if (!__gangP(K.fz.x, K.fz.y, 0.05)) drinnen = true;
-        if (K.fz.stoesse > n0 && nach === null) { nach = tempo(); const nx = -Math.sin(w.b), ny = Math.cos(w.b), fx = Math.sin(K.fz.b), fy = -Math.cos(K.fz.b); dreh = fx * -nx + fy * -ny; T.KeyW = 0; } }
-      if (nach === null) continue;
-      const vorher = Math.cos(winkel * Math.PI / 180);                // Anteil der Fahrtrichtung in die Wand vor dem Stoß
-      if (winkel === 0) { frontalN++; if (nach > 13.9 * 0.3 || drinnen) frontalSchlecht++; werte.push('frontal ' + (nach / 13.9 * 100).toFixed(0) + '%'); }
-      else { schraegN++; if (nach < 13.9 * 0.5 || drinnen || !(dreh < vorher)) schraegSchlecht++; werte.push('schräg ' + (nach / 13.9 * 100).toFixed(0) + '%, in die Wand ' + vorher.toFixed(2) + '→' + dreh.toFixed(2)); }
+      __schalte(3); K.fz.c.vx = Math.sin(b) * 13.9 / 2.5; K.fz.c.vy = -Math.cos(b) * 13.9 / 2.5; const n0 = K.fz.stoesse; let nach = null, dreh = null, drinnen = false;
+      // gemessen: Tempo direkt vor dem ersten Stoß gegen Tempo danach; Drehung 0,5 s nach dem Stoß (Anteil der Fahrtrichtung in die Wand)
+      let vVor = tempo(), vStoss = null, sStoss = -1;
+      for (let s = 0; s < 90; s++) { const v0 = tempo(); ohneVerkehr(); __schritt(1 / 30, 1); if (!__gangP(K.fz.x, K.fz.y, 0.05)) drinnen = true;
+        if (K.fz.stoesse > n0 && nach === null) { nach = tempo(); vStoss = v0; sStoss = s; T.KeyW = 0; }
+        if (s === sStoss + 15) { const fx = Math.sin(K.fz.b), fy = -Math.cos(K.fz.b); dreh = fx * Math.sin(w.b) + fy * -Math.cos(w.b); } }
+      if (nach === null || dreh === null) continue;
+      const vorher = Math.cos(winkel * Math.PI / 180), anteil = nach / vStoss;
+      if (winkel === 0) { frontalN++; if (anteil > 0.4 || drinnen) frontalSchlecht++; werte.push('frontal ' + (anteil * 100).toFixed(0) + '%'); }
+      else { schraegN++; if (anteil < 0.5 || drinnen || !(dreh < vorher)) schraegSchlecht++; werte.push('schräg ' + (anteil * 100).toFixed(0) + '%, in die Wand ' + vorher.toFixed(2) + '→' + dreh.toFixed(2) + ' nach 0,5 s'); }
       los(); __schritt(1 / 30, 1);
     }
     z.push(`Stoß: ${wand.length} Wände, frontal ${frontalN} (schlecht ${frontalSchlecht}), schräg ${schraegN} (schlecht ${schraegSchlecht}) – ${werte.join('; ')}`);
@@ -77,7 +81,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
       for (let k = 0; k < 40 && weg.length < 1200; k++) { weg.push(...q.p); const bo = N.boegen.filter(b => b.von[0] === ri.id && b.von[1] === q.i); if (!bo.length) break; const bg = bo[Math.floor(zuf() * bo.length)]; weg.push(...bg.p); ri = RI.get(bg.nach[0]); q = ri.spuren.find(x => x.i === bg.nach[1]) || rechts(ri); }
       const P = []; for (const pt of weg) if (!P.length || Math.hypot(pt[0] - P[P.length - 1][0], pt[1] - P[P.length - 1][1]) > 0.5) P.push(pt);
       if (P.length < 10) continue; const b0 = Math.atan2(P[1][0] - P[0][0], -(P[1][1] - P[0][1]));
-      __stehtAuf(P[0][0], P[0][1]); if (!__autoFrei(K, P[0][0], P[0][1], b0)) continue; __autoSetzen(K, P[0][0], P[0][1], b0); if (!einsteigen()) continue; los();
+      __stehtAuf(P[0][0], P[0][1]); if (!__autoFrei(K, P[0][0], P[0][1], b0)) continue; __autoSetzen(K, P[0][0], P[0][1], b0); if (!einsteigen()) continue; __schalte(2); los();
       let i = 0, still = 0; const n0 = K.fz.stoesse;
       for (let s = 0; s < 30 * 240 && i < P.length - 3; s++) {
         while (i < P.length - 1 && Math.hypot(P[i][0] - K.fz.x, P[i][1] - K.fz.y) < 7) i++;

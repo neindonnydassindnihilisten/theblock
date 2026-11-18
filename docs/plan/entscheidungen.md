@@ -1731,3 +1731,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - **Stadt wird Hauptspieldatei** `dist/der-block-karte3.html` (entschieden nach Vorschlag); der Rohbau vom 17.11. liegt als `dist/der-block-karte3-rohbau-1117.html`. Kette: `tools/karte3/stadt.py`; `hand_uebernehmen.py` ruft sie am Ende auf.
 - **Fundament, Spurnetz, Bevölkerung, Verkehr** gebaut, alle Wahlen in `bauzettel-simulation-k3.md`, Abschnitt 3 (Spieluhr 48 min je Tag, Spielschritt 1/30 s, 2 490 Benannte, 350 Autos je 1 000 Einwohner, Öffnungszeiten 1996, Parken halb auf dem Gehweg, Regelung nach S8, Belegung nach San Andreas).
 
+
+## 18.11.2026, 14:04 – Ausnahme: Fahrphysik aus dem alten Spiel (Auftrag 2026-11-18-1404)
+- „machen wir c)“ auf die Frage 14:02; „nitro muss aber nicht sein erstmal“. **Ausnahme von der Regel 13.11. („Aus `alt/` wird kein Code übernommen“) nur für das Fahren:** die Fahrphysik des alten Spiels (`alt/src/60-game.js` und was sie braucht) wird auf Karte 3 übertragen und in Meter umgerechnet, mit Gängen und Drift, **ohne Nitro**. `alt/` selbst bleibt eingefroren (nur lesen).

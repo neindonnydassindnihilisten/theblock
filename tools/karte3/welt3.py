@@ -441,9 +441,9 @@ if os.environ.get('VERKEHR3'):
         for _art, (r, s0) in _wahl_f.items():
             x, y, b = _punkt(_spur(r)['p'], s0); fx, fy = math.sin(b), -math.cos(b)   # du stehst 4 m hinter dem Wagen auf der Spur
             D['orte'].insert(1, dict(n='Test: Fahren – ' + _art, x=round(x - fx * 4, 1), z=round(y - fy * 4, 1), blick=round(b, 2), auto=[round(x, 1), round(y, 1), round(b, 3)], fest=1, neu=1, k='Neu zum Testen',
-                soll='Der Kleinwagen steht vor dir auf der Spur (hingehen, F einsteigen). W Gas, S Bremse und rückwärts, A D lenken, Leertaste Handbremse (das Heck kommt). Fester Spielschritt: fährt sich bei jeder Bildrate gleich. Stoß an Wänden und Autos ohne Schaden: frontal fast stehen, streifen kostet wenig. ' +
-                     {'Gerade': 'Hier: lange gerade Hauptstraße – Beschleunigung (0–50 in rund 6 s), Bremsweg rund 13 m.', 'Kreuzung': 'Hier: vor einer Ampel-Kreuzung – Abbiegen, Ampel und Verkehr.', 'Gasse': 'Hier: enge Gasse – Wendekreis rund 10 m.', 'Kreisel': 'Hier: vor einem Kreisverkehr.'}[_art],
-                fehlt='Gänge (zuerst Automatik), Schaden, Geräusche, Bremslichter; Fußgänger weichen dem Wagen nicht aus'))
+                soll='Die Rostlaube steht vor dir auf der Spur (hingehen, F einsteigen; oder im Entwickler-Menü „Auto hierher“). Fahrphysik des alten Spiels: W Gas, S Bremse, A D lenken, Leertaste Handbremse (Drift), Gänge 1 (bis 31 km/h), 2 (bis 51), 3 (bis 71), R rückwärts; im Auto wechselt V die Sicht. Stoß wie im alten Spiel, ohne Schaden. ' +
+                     {'Gerade': 'Hier: lange gerade Hauptstraße – hochschalten (0–50 in rund 2,7 s), Vollbremsung.', 'Kreuzung': 'Hier: vor einer Ampel-Kreuzung – Abbiegen, Ampel und Verkehr.', 'Gasse': 'Hier: enge Gasse – Handbremse und R-Gang.', 'Kreisel': 'Hier: vor einem Kreisverkehr – Drift.'}[_art],
+                fehlt='Nitro (später), Schaden, Sprünge, Reifenspuren, Neigen, Geräusche, Bremslichter, weitere Wagen; Fußgänger weichen dem Wagen nicht aus'))
     _wahl = {}                                                           # Sprungpunkte „Test: Verkehr – …“: je eine Ampel, ein Kreisel, eine Vorfahrt, rechts vor links (am Bordstein daneben)
     for _k in _N['knoten']:
         _a = {'ampel': 'Ampel', 'kreisel': 'Kreisel', 'vorfahrt': 'Vorfahrt', 'rvl': 'rechts vor links'}.get(_k['regel'])

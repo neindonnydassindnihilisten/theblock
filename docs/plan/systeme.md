@@ -63,7 +63,7 @@ Ersetzt Fassung 2 vom 17.11. (steht in git). Fassung 2 sagte „kein Spielsystem
 ### Schicht 4 – Systeme
 | System | Karte 3 | Erfahrung | Plan-Doc (Orte und Zahlen darin: Karte 2) |
 |---|---|---|---|
-| Fahren (Spieler) | **K3 ◐** (18.11.): Kleinwagen, fester Schritt, zwei Achsen, Handbremse, Stoß ohne Schaden | `src/k3/fahren.js`, `bauzettel-fahren-k3.md`; Tests `k3-fahren.cjs`, `k3-fahren-welt.cjs` – offen: Gänge, Schaden, weitere Wagen (ALT, Studie R18) |
+| Fahren (Spieler) | **K3 ◐** (18.11., 14:04): Fahrphysik des alten Spiels übertragen (Rostlaube, Gänge 1/2/3/R, Drift, Stoß), fester Schritt, ohne Nitro und Schaden | `src/k3/fahren.js`, `bauzettel-fahren-k3.md`; Tests `k3-fahren.cjs`, `k3-fahren-welt.cjs` – offen: Gänge, Schaden, weitere Wagen (ALT, Studie R18) |
 | Verkehr | **K3 ◐** (18.11. nachts: Rechenkern neu, Blase um den Spieler, in der Spieldatei als Kästen) | K2 Rechenkern `src/v2/verkehr2.js` (Erfahrung) | `bauzettel-simulation-k3.md`, `verkehr.md` |
 | Straßenbahn, Bus, Taxi | **–** | ALT | `verkehr.md` (dort noch Hochbahn) |
 | Passanten, benannte Personen | **–** | K2 Platzhalter; ALT | `bevoelkerung.md`, `npc-system.md`, `typen.md` |

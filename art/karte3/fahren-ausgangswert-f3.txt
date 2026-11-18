@@ -1,0 +1,7 @@
+Treue zur alten Formel über 20 s (Gänge, Lenken, Handbremse, Bremse, Runterschalten, R): höchstens 33.782 m auseinander (Soll ≤ 0,05)
+Bildrate: Lage nach 20 s bei 20 / 60 / 144 Bildern je Sekunde bis 0.000 m auseinander (Soll ≤ 0,1)
+Spitze je Gang: 1: 61 % = 91 km/h, 2: 61 % = 91 km/h, 3: 61 % = 91 km/h (Soll 42/70/100 % ± 3)
+S im Stand: -6.00 m/s (Soll 0), R-Gang mit Gas: -6.0 m/s (Soll < −1)
+Handbremse aus 60 km/h: Querschlupf bis 12.8 m/s (Soll > 2)
+Auskunft Rostlaube: 0–50 km/h in 6.0 s (mit Hochschalten), Bremsweg aus 50 km/h 13.0 m
+FAHREN: 3 Befunde (Treue, Gänge, Bremse/Rückwärts)

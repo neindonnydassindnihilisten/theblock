@@ -31,10 +31,11 @@
   },
   "Neue Seite hängt nicht am alten Spiel": {
    "art": "befehl",
-   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py -e tools/alt_pruef.sh ; echo ENDE",
+   "befehl": "grep -rlE \"alt/(src|art|tools|test|dist)|src/[0-9][0-9]-|build\\.mjs\" tools test src --include=*.py --include=*.cjs --include=*.js --include=*.html --include=*.sh | grep -v -e tools/originale.py -e tools/stadt_derblock2.py -e tools/alt_pruef.sh -e test/k3-fahren.cjs -e src/k3/fahren.js ; echo ENDE",
    "erwartet": [
     "^ENDE"
-   ]
+   ],
+   "ausnahme": "18.11.2026, 14:04 (Auftrag 2026-11-18-1404, „machen wir c)“, entscheidungen.md): Fahrphysik aus dem alten Spiel übertragen – src/k3/fahren.js nennt die Quelle, test/k3-fahren.cjs liest alt/src/40-world.js nur, um die Treue zu prüfen. Nur diese zwei Dateien."
   },
   "Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten)": {
    "art": "befehl",
@@ -20636,6 +20637,100 @@
     "f4": "Gemessen im Welttest test/k3-fahren-welt.cjs (Abschnitt 0, Knopf an allen 115 Sprungpunkten) und Ladetest.",
     "f5": "Der Projektinhaber klickt im Entwickler-Menü (H) oben „Auto hierher und einsteigen“.",
     "f6": "Nur ein Knopf; Verkehr, Fahrphysik, Einsteigen mit F nicht angefasst."
+   }
+  },
+  {
+   "id": "2026-11-18-1404",
+   "zeit": "18.11.2026, 14:04",
+   "eingetragen": "18.11.2026, 14:05",
+   "system": "generator",
+   "wortlaut": "machen wir c) / nitro muss aber nicht sein erstmal",
+   "okay": {
+    "wortlaut": "machen wir c) / nitro muss aber nicht sein erstmal",
+    "zeit": "18.11.2026, 14:04"
+   },
+   "bezug": "Antwort 14:02 Option c): „Du machst für das Fahren eine Ausnahme von der Regel vom 13.11.: Dann übertrage ich die Fahrphysik des alten Spiels mit Gängen, Drift und Nitro auf Karte 3 und rechne sie in Meter um.“ – ohne Nitro.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung vorher mit Ausgangswert: Treue zur alten Formel (Fassung 2 lag 33,8 m daneben, ohne Gänge)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'höchstens 33.782 m auseinander' art/karte3/fahren-ausgangswert-f3.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fahrphysik des alten Spiels mit Gängen und Drift auf Karte 3, in Meter umgerechnet, ohne Nitro: Treue, Bildrate, Gänge, Bremse, R, Handbremse",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/fahren-test.txt",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "In der Spieldatei: Gänge 1/2/3/R im Auto, Welttest (Durchfahren, Stoß, Fahrt, Knopf) und Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'FAHREN WELT: ok' art/karte3/fahren-welt-test.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Ladetest nach Änderung am Motor; Verkehr im Motor weiter ok",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'LADETEST: ok' art/karte3/stadt-haeuser/ladetest.txt; grep -c 'VERKEHR MOTOR: ok' art/karte3/verkehr-motor-messung.txt",
+       "erwartet": [
+        "1\n1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Nitro",
+     "status": "offen",
+     "fehlt": "auf Wunsch weggelassen („nitro muss aber nicht sein erstmal“)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "echo offen",
+       "erwartet": [
+        "offen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: alt/src/40-world.js (CARS, GEARS, stepCar, collideTiles) und alt/src/60-game.js (Eingabe) – gelesen, nicht verändert; Maßstab aus den Wagenlängen (Rostlaube 1,408 Kacheln ↔ 3,6 m).",
+    "f2": "Annahmen: 1 Kachel = 2,5 m – geprüft an Rostlaube (2,56) und Kiste (2,49); die alte Formel läuft mit Platzhaltern ohne Welt – geprüft (17 Wagen, Gang 1 = 42 %).",
+    "f3": "Neuer Wunsch des Projektinhabers (Option c), kein Fehlerfix; ersetzt Fassung 2 vollständig statt sie zu flicken.",
+    "f4": "test/k3-fahren.cjs vor dem Bau neu gefasst (Treue gegen die echte alte Formel, Gegenprobe), Ausgangswert Fassung 2: 33,8 m; Welttest und Ladetest.",
+    "f5": "Der Projektinhaber fährt an den Sprungpunkten „Test: Fahren“ oder mit dem Knopf „Auto hierher“ und schaltet mit 1/2/3/R.",
+    "f6": "Nur Fahrphysik und Tasten im Auto; Verkehr, Fußgänger, Häuser, Karte 2 nicht angefasst; Nitro weggelassen."
    }
   }
  ]
