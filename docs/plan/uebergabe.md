@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 81, 18.11.2026, 20:40)
+# THE BLOCK – Übergabe (Fassung 82, 18.11.2026, 20:42)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F62), `docs/plan/entscheidungen.md`.
 
@@ -29,11 +29,19 @@
 ## Jetzt: Fahren Fassung 6 – Drift halten (18.11., 20:10–20:40, Aufträge 2026-11-18-2010 und 2026-11-18-2018, „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“)
 - **Rückmeldung 20:10:** „bricht schnell aus und fängt sich dann nicht mehr richtig“ – nachgewiesen: 0 von 60 Einstellungen hielten einen Drift (Gegenlenken bei 60 km/h nur 14°, Heck fiel im Rutschen auf 65 % Halt, Gas brach das Heck nie aus). PDF des Projektinhabers („Stadtverkehr – Fahrphysik“) als Vorbild.
 - **Gebaut** (`src/k3/fahren.js` Fassung 6, Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13): Drift nur mit der Handbremse; im Drift hält Gas das Heck draußen, Gegenlenken bis zum vollen Einschlag nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt; Lenkung 35° → 12° bei 150 km/h; Werte für alle 17 Wagen (im Spiel nur die Rostlaube). Prüfung zuerst: `test/k3-drift.cjs` (D1–D8, im Sammellauf), alles grün, alte Fahrprüfung grün.
-- **Spieldatei** `dist/der-block-karte3.html`: Modul getauscht mit `tools/karte3/fahren_tausch.py`, weil `shapely` hier fehlt (kein Neubau mit `stadt.py` möglich); `welt3.py` mitgeändert. Neuer Sprungpunkt **„Test: Fahren – Drift Ecke“** (150 m Anlauf auf eine Kreuzung). Welttest und Ladetest ok.
-- **Nächster Schritt:** Projektinhaber fährt und sagt, ob sich der Drift gut halten lässt (Werte schnell geändert: `GRUND` in `fahren.js`). Offen weiter: Läden stabil vor dem Vorplatz (Frage), Bahnhof Runde 2.
+- **Spieldatei** `dist/der-block-karte3.html`: Modul getauscht mit `tools/karte3/fahren_tausch.py`, weil `shapely` hier fehlt (kein Neubau mit `stadt.py` möglich); `welt3.py` mitgeändert. Eingesetzt in die Spieldatei mit Vorplatz (Stand 20:27 aus dem anderen Chat). Neuer Sprungpunkt **„Test: Fahren – Drift Ecke“** (150 m Anlauf auf eine Kreuzung). Welttest und Ladetest ok.
+- **Nächster Schritt:** Projektinhaber fährt und sagt, ob sich der Drift gut halten lässt (Werte schnell geändert: `GRUND` in `fahren.js`). Danach weiter wie im Abschnitt darunter (Fragerunde Bahnhof → Bahnhof in die Stadt → acht Sonderflächen).
 - **Regel 20:18:** Fragen als Auswahlfenster zum Anklicken.
 
-## Vorher: Kesselhaus in der Stadt; Bahnhof Probe 1 nicht baureif; Vorplatz zurückgestellt (18.11., 18:47–19:20, Auftrag 2026-11-18-1847, „Sieht gut aus. Weiter geht's. 1. Passt 2. Wie du meinst 3. Passt 4. Was passt eher in das setting?“)
+## Davor (anderer Chat): Vorplatz in der Stadt; Bahnhof Runde 2; Fragen als Auswahl (18.11., 19:51–20:27, Aufträge 2026-11-18-1951 und -1952)
+- **Neue Regel 19:51/19:52:** Fragerunden immer als **Auswahl zum Anklicken** (AskUserQuestion, höchstens vier Fragen je Runde, Vorschlag zuerst) – `arbeitsregeln.md`, Nachtrag 18.11., 19:51.
+- **Antworten der Runde** (`entscheidungen.md`, 19:52–20:05): Läden einmal neu verteilen; Bahnhof Backstein, Mittelhalle vortretend 14–15 m, zwei Mittelbahnsteige, zwei Eingänge, Damm schräg verjüngt, eine große Halle; Vorplatz später mit Haltestelle, Taxi, Kiosk; Bahnhof später für alles (Ankunft, Jobs, Zugfahren); Innenräume gemischt – Bahnhofshalle und Lagerhallen nahtlos, Kesselhaus als eigene sichere Unterkunft nach der Beschreibung vom 11.11., Kneipen und Ähnliches als eigene Räume; erster Innenraum Kesselhaus; Sichten innen alle drei **und isometrisch (wichtig)**; danach die acht Sonderflächen, Vorbilder sucht Claude.
+- **Vorplatz in der Hauptspieldatei** (ganze Kette neu, Läden neu verteilt, Sturzkarte 0, Ladetest ok). Offen: 4 leere Grundstücke am Vorplatz (H10), 3 Läden ohne Namen (L22).
+- **Bahnhof Runde 2** (`dist/der-block-karte3-probe-bahnhof.html`): Prüfung Fassung 2 vorher, ohne Befund; zweiter Prüfer Runde 2 nicht baureif, zwei Befunde behoben, Rest als Fragen (Bauzettel, Abschnitt „Vorplatz in der Stadt; Bahnhof Runde 2“).
+- **Nächster Schritt:** Fragerunde (leere Grundstücke, Straßen durch den Vorplatz, kurze Verjüngung, Namen) → Bahnhof in die Stadt → acht Sonderflächen.
+- Fahren Fassung 6 lief parallel in einem anderen Chat (Abschnitt oben).
+
+## Vorher: Kesselhaus in der Stadt; Bahnhof Probe 1 (18.11., 18:47–19:25, Auftrag 2026-11-18-1847)
 - **Kesselhaus ist in der Hauptspieldatei** `dist/der-block-karte3.html`: `stadt.py` ruft `sonderbauten.py` und `pruef_sonder.py` (ohne Befund). Häuser und Läden unverändert, Sturzkarte 0, Ladetest ok.
 - **Vorplatz zurückgestellt:** im Generator gebaut und gemessen (Vorplatz 9 464 m², alle 72 Hand-Blöcke passen dank stabiler Block-Nummern in `geo_bloecke.py`), aber `laeden.py` verteilt dann alle Läden der Stadt neu (rund 120 umgezogen, 124 Namen getauscht). Zeile in `lage.py` auskommentiert, Daten wie vorher. **Frage:** Läden zuerst stabil machen (Vorschlag) oder Umverteilung einmal hinnehmen.
 - **Bahnhof Probe 1** (`sonderbauten.py --bahnhof`, `dist/der-block-karte3-probe-bahnhof.html`, Bilder `art/karte3/probe-bahnhof/`): Prüfung B1–B5 vorher, ohne Befund; zweiter Prüfer nicht baureif (Liste im Bauzettel, Abschnitt „Kesselhaus in der Stadt; Vorplatz zurückgestellt; Probe Bahnhof Runde 1“). Farbe Backstein als Vorschlag (Stralsund Hbf 1905).

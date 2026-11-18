@@ -21,7 +21,7 @@ Auftrag im Wortlaut: „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5.
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „generator“ um 2026-11-18 20:23, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
@@ -30,4 +30,4 @@ Auftrag im Wortlaut: „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5.
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2018 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2018 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mitt“ (18.11.2026, 20:18) für 6 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mitt“ (18.11.2026, 20:18) für 11 gesperrte Dateien |

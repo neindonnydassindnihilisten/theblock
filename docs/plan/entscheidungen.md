@@ -1771,6 +1771,15 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 18.11.2026, 19:51 – Immer detaillierte Fragerunden (Auftrag 2026-11-18-1951)
 - „Stell mir ab jetzt bitte immer detaillierte Fragerunden“ – Regel in `arbeitsregeln.md` (Nachtrag 18.11., 19:51).
 
+## 18.11.2026, 19:52–20:05 – Fragerunde als Auswahl: Vorplatz, Bahnhof, Nutzung, Innenräume, Reihenfolge (Auftrag 2026-11-18-1952)
+- **Fragerunden zum Anklicken** („dass ich das als "multiple choice" auswählen kann, das haben wir früher auch immer so gemacht“) – Regel in `arbeitsregeln.md`.
+- **Läden:** einmal neu verteilen, Vorplatz sofort in die Stadt.
+- **Bahnhof:** Backstein; Mittelhalle vortretend, 14–15 m hoch; zwei Mittelbahnsteige (Damm am Bahnhof etwa 38 m); zwei Eingänge in der Mittelhalle; Damm schräg verjüngt zur Strecke; eine große Halle über beide Bahnsteige; Vorplatz später mit Straßenbahn-Haltestelle, Taxistand, Kiosk, Bänken, Laternen, Bäumen.
+- **Nutzung des Bahnhofs:** alles zusammen – Ankunft in der Geschichte, Jobs und Treffpunkte (Schließfach, Taschendiebe, Schwarzhandel), Zugfahren aus der Stadt (Schnellreise, Flucht). Ideen-Durchgang „Verkehr, Taxi, Bus, Bahn“ erst, wenn die Welt fertig ist.
+- **Innenräume gemischt:** nahtlos in der Welt die **Bahnhofshalle** und die **Lagerhallen am Hafen**. Das **Kesselhaus** „soll eigene sichere und abgegrenzte Unterkunft werden, dazu gibt es eine detaillierte Beschreibung“ (Entscheidungen 11.11., 22:40–23:04: Halle mit umlaufender Empore, unten Dampfmaschine und freier Lagerplatz, oben Wohnbereich mit Blick in den Garten und auf den Lagerplatz, Schalttafeln). **„Kneipen und ähnliches auch. Dann kann man komplexes Innenleben designen“** – als eigene, abgegrenzte Räume.
+- **Erster Innenraum:** Kesselhaus. **Sichten innen:** alle drei wie draußen **und isometrisch („wichtig“)** (Wunsch 17.11., 19:54, Vorbild Project Zomboid, `ideen.md`).
+- **Danach:** die acht Sonderflächen; Vorbilder sucht Claude, der Projektinhaber wählt.
+
 ## 18.11.2026, 20:18 – Fahren Fassung 6: Drift halten (Auftrag 2026-11-18-2018)
 - Wortlaut (Auswahlfenster): „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“; davor 20:10 „… bricht schnell aus und fängt sich dann nicht mehr richtig … man den drift aber gut halten kann“ mit PDF.
 - Drift nur mit der Handbremse; Gas hält ihn, Gegenlenken nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt. Lenkung 35° → 12° (PDF). Werte für alle 17 Wagen. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13.

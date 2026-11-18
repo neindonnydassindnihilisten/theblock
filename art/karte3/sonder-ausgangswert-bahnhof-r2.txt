@@ -1,0 +1,3 @@
+Ausgangswert Bahnhof Runde 2 (Auftrag 2026-11-18-1952), gemessen 18.11.2026, 20:04 an Probe 1, pruef_sonder.py --bahnhof Fassung 2 vor dem Bau:
+B Befunde 7: B2: Mittelhalle 19.0 m hoch (Soll 13–16) · B2: Mittelhalle tritt nur 0.0 m vor · B2: nicht zwei Eingänge an der Front der Mittelhalle · B3: Halle 120 m lang (Soll 82 ± 20 %) · B3: Bahnsteig ohne Gleis auf beiden Seiten
+SONDERBAUTEN: 7 Befunde

@@ -1904,6 +1904,29 @@
     ]
    ],
    "viertel": "Altstadt"
+  },
+  {
+   "n": "Bahnhofsvorplatz",
+   "art": "vorplatz",
+   "p": [
+    [
+     990,
+     1110
+    ],
+    [
+     1160,
+     1110
+    ],
+    [
+     1160,
+     1180
+    ],
+    [
+     990,
+     1180
+    ]
+   ],
+   "viertel": "Bahnhofsviertel"
   }
  ],
  "feste_strassen": [
@@ -2584,6 +2607,7 @@
    "Weg Tor des Werks → Baumarkt: 1493 m über die Hauptstraßen (Luftlinie 1204 m, Umweg × 1.24)",
    "Platz Platz der Korbfreunde: 32 × 19 m, Höhenunterschied im Gelände 0.22 m",
    "Platz Markt: 60 × 81 m, Höhenunterschied im Gelände 0.00 m",
+   "Platz Bahnhofsvorplatz: 170 × 70 m, Höhenunterschied im Gelände 0.27 m",
    "Kesselhaus von der Kartenmitte 620 m",
    "Ränder: Süd Strom · Ost Ostring (Schnellstraße) · Nord Feldrand · West Hafen, Brache, Kleingärten, Felder; nach Westen offen: Meile und Hafenstraße als Landstraßen, die Fernbahn"
   ],
