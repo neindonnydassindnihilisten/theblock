@@ -20383,7 +20383,10 @@
    "eingetragen": "18.11.2026, 10:17",
    "system": "generator",
    "wortlaut": "bau mir bitte kurz eine \"Flug\" perspektive, freie kamera oder so, damit ich nacher alles von oben anschauen kann usw.",
-   "okay": "bau mir bitte kurz eine \"Flug\" perspektive, freie kamera oder so",
+   "okay": {
+    "wortlaut": "bau mir bitte kurz eine \"Flug\" perspektive, freie kamera oder so, damit ich nacher alles von oben anschauen kann usw.",
+    "zeit": "18.11.2026, 10:17"
+   },
    "anforderungen": [
     {
      "nr": 1,
@@ -20418,8 +20421,8 @@
    "vorab": {
     "f1": "Daten: Kamera-Zustand kam (gier, neig), Spielerlage sp, Höhe bodenY; Weltgröße WX/WZ aus D.w·D.feld.",
     "f2": "Annahmen: Sicht 0–2 bleiben unverändert (nur neue Zweige für modus 3) – geprüft am Code; Verkehrs-Blase darf dem Flugpunkt folgen (sonst leere Stadt beim Überfliegen) – Wahl.",
-    "f3": "Neues Stück, kein Fehler.",
-    "f4": "Test test/k3-flug.cjs vor der Abgabe; Ladetest.",
+    "f3": "Neues Stück auf Wunsch, kein gemeldeter Fehler; dieselbe Ursache gab es nicht. Gehört in den Motor (Kamera), nicht in den Generator.",
+    "f4": "Gemessen mit test/k3-flug.cjs (vor der Abgabe geschrieben) und dem Ladetest; Ausgangswert: Sicht 4 gab es nicht.",
     "f5": "Bilder art/karte3/flug-oben.png, flug-schraeg.png.",
     "f6": "Eine Sicht mehr, nichts anderes angefasst; Taste 4 und Knopf."
    }
