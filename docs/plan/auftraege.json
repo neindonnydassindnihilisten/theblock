@@ -22023,17 +22023,17 @@
     }
    ],
    "status": "erfüllt",
-   "ergebnis": "umgesetzt mit dem Neubau, Auftrag 2026-11-18-2238-fahren"
+   "ergebnis": "umgesetzt mit dem Neubau, Auftrag 2026-11-18-2223-fahren"
   },
   {
-   "id": "2026-11-18-2238-fahren",
-   "zeit": "18.11.2026, 22:38",
+   "id": "2026-11-18-2223-fahren",
+   "zeit": "18.11.2026, 22:23",
    "eingetragen": "18.11.2026, 22:23",
    "system": "generator",
    "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
    "okay": {
     "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
-    "zeit": "18.11.2026, 22:38"
+    "zeit": "18.11.2026, 22:23"
    },
    "bezug": "bauzettel-fahren-k3.md Abschnitt 16 (Auftrag 2026-11-18-2210-fahren)",
    "anforderungen": [
@@ -22075,6 +22075,93 @@
        "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
        "erwartet": [
         "ECKE WELT: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "hinweis": "bis 22:55 als 2026-11-18-2238-fahren mit geschätzter Uhrzeit 22:38 eingetragen (Fehler F25); berichtigt auf die Zeit des Eintrags"
+  },
+  {
+   "id": "2026-11-18-2243-fahren",
+   "zeit": "18.11.2026, 22:43",
+   "eingetragen": "18.11.2026, 22:46",
+   "system": "generator",
+   "wortlaut": "OK, INTERESSANT. ich will einen zeitlupenmodus, der sich aktiviert, wenn man die leertaste drückt. nicht zu langsam, aber doch sehr hilfreich beim driften von engen kurven, er deaktiviert sich nach 3 sekunden von alleine. ich will das rückwärtsfahren (R) im automatikmodus auf die taste S – Auswahl: 1. Halbe Geschwindigkeit 2. Ab 30 km/h, dann 3 s Pause 3. Weich + kleine Anzeige 4. Wie GTA",
+   "okay": {
+    "wortlaut": "OK, INTERESSANT. ich will einen zeitlupenmodus, der sich aktiviert, wenn man die leertaste drückt. nicht zu langsam, aber doch sehr hilfreich beim driften von engen kurven, er deaktiviert sich nach 3 sekunden von alleine. ich will das rückwärtsfahren (R) im automatikmodus auf die taste S – Auswahl: 1. Halbe Geschwindigkeit 2. Ab 30 km/h, dann 3 s Pause 3. Weich + kleine Anzeige 4. Wie GTA",
+    "zeit": "18.11.2026, 22:45"
+   },
+   "bezug": "Probe Fahren Fassung 8 (Auftrag 2026-11-18-2223-fahren)",
+   "deutung": "Zeitlupe im Auto: Leertaste ab 30 km/h → Spielzeit 50 %, weich in 0,2 s, nach 3 s (echte Zeit) von selbst aus, danach 3 s Pause; Anzeige „ZEITLUPE“ mit Restzeit. Automatik: S bremst, im Stand mit gehaltenem S rückwärts; W bremst dann und fährt vorwärts. Nur in der Probe Fassung 8 (Hauptspieldatei wartet auf das Okay zur Probe).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-automatik.cjs (S → rückwärts im Stand, W → vorwärts, Bremsen vorher) und test/k3-zeitlupe-welt.cjs (Auslösen ab 30 km/h, 50 %, weich, 3 s, Pause, Anzeige), Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/automatik-ausgangswert.txt",
+       "erwartet": [
+        "AUTOMATIK: 1 nicht bestanden"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/zeitlupe-ausgangswert.txt",
+       "erwartet": [
+        "ZEITLUPE: 3 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Automatik rückwärts in src/k3/fahren.js; Zeitlupe im Motor (tools/welt_motor.html); Prüfungen grün, übrige Fahrprüfungen grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-automatik.cjs | tail -1",
+       "erwartet": [
+        "AUTOMATIK: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/zeitlupe-test.txt",
+       "erwartet": [
+        "ZEITLUPE: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei Fassung 8 aktualisiert; Welt-, Ecken-, Wagenwahl-, Cockpit-, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
+       "erwartet": [
+        "ECKE WELT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'id=\"zeitlupe\"' dist/der-block-karte3-probe-fahren8.html",
+       "erwartet": [
+        "1"
        ]
       }
      ]

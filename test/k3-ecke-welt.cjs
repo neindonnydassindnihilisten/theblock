@@ -4,7 +4,7 @@
 //   der Wagen fährt mit 45 km/h auf die Ecke zu; ein Tastatur-Fahrer (nur −1/0/1, Leertaste, W) zieht bei einem Einlenkpunkt t Meter vor der Ausfahrtsspur (längs der Anfahrt gemessen)
 //   kurz die Handbremse, lenkt ein, hält den Drift mit Gas und Gegenlenken nach dem Kurswinkel und fährt in der neuen Straße geradeaus.
 //   Bestanden, wenn für mindestens einen Einlenkpunkt (2–20 m, in 1-m-Schritten) gilt: Wagenmitte in jedem Bild auf der Fahrbahn (Bodenart 1), kein Stoß,
-//   nach 8 s (rund 4–5 s Anlauf mit 45 km/h, Handbremse bis 15° quer, höchstens 0,8 s) mindestens 10 m in der neuen Straße, höchstens 2,5 m neben ihrer Spur und höchstens 20° neben ihrer Richtung.
+//   nach 10 s Bildzeit (mit Zeitlupe; rund 4–5 s Anlauf mit 45 km/h, Handbremse bis 15° quer, höchstens 0,8 s) mindestens 10 m in der neuen Straße, höchstens 2,5 m neben ihrer Spur und höchstens 20° neben ihrer Richtung.
 //   Berichtet wird, wie viele Einlenkpunkte gehen (je mehr, desto verzeihender) und das Tempo am Ausgang.
 // --gegenprobe: Wagen lenkt kaum (4°) und driftet nicht – dann darf es an keiner Ecke gehen – dann darf es höchstens an weniger Punkten gehen; erwartet: an keiner Ecke mit allen Wagen.
 const { chromium } = require('playwright');
@@ -25,7 +25,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
         if (__auto() !== K) { aus.push([o.n, wid, 'nicht eingestiegen']); break; }
         FZ.schalte(K.fz, 2); FZ.setzeTempo(K.fz, Math.sin(bi) * 12.5, -Math.cos(bi) * 12.5); K.lenker.rest = 0;
         const st0 = K.fz.stoesse; let phase = 0, th = 0, aufBahn = true, tz = 0;
-        for (let i = 0; i < 480; i++) {   // 8 s: rund 4–5 s Anlauf, 3–4 s Ecke
+        for (let i = 0; i < 600; i++) {   // 10 s Bildzeit: rund 4–5 s Anlauf, Ecke mit Zeitlupe (die Handbremse löst sie seit Auftrag 2026-11-18-2243-fahren aus: 3 s Bildzeit = 1,5 s Spielzeit)
           for (const k in T) T[k] = 0;
           const x = K.fz.x, y = K.fz.y, nb = K.fz.b, vb = Math.atan2(K.fz.vx, -K.fz.vy), beta = wrap(vb - nb);
           const vor = (E.aus[0] - x) * Math.sin(bi) + (E.aus[1] - y) * -Math.cos(bi);   // Meter bis zur Linie der Ausfahrtsspur (Anfang der neuen Straße), längs der Anfahrt

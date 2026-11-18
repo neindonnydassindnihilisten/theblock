@@ -1,4 +1,4 @@
-// THE BLOCK – Fahren Karte 3, Fassung 8 (Auftrag 2026-11-18-2238-fahren: Drift neu als direkt gesteuerter Zustand). Fassung 6: Auftrag 2026-11-18-2018; Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 13). Fassung 5: Auftrag 2026-11-18-1544, Abschnitte 10 und 11.
+// THE BLOCK – Fahren Karte 3, Fassung 8 (Auftrag 2026-11-18-2223-fahren: Drift neu als direkt gesteuerter Zustand). Fassung 6: Auftrag 2026-11-18-2018; Bauzettel docs/plan/bauzettel-fahren-k3.md Abschnitt 13). Fassung 5: Auftrag 2026-11-18-1544, Abschnitte 10 und 11.
 // Fassung 6 (Wünsche 20:18: Drift nur über die Handbremse, halten können, Gegenlenk-Hilfe mittel, Dreher ohne Gegenlenken bleibt, Lenkung nach der PDF 35° → 12°):
 // Gegenlenken immer bis zum vollen Einschlag, Gegenlenk-Hilfe (Vorderräder richten sich ein Stück zur Fahrtrichtung aus), Heck rutscht gutmütig (Reifenkurve hinten flacher),
 // Gierdämpfung erst über rund 45° Driftwinkel; Fahrwerte für alle 17 Wagen des alten Spiels (Grundgerüst, eigene Wahl). Vorbild: PDF des Projektinhabers „Stadtverkehr – Fahrphysik“ Abschnitte 1, 3.4, 4, 5.
@@ -86,6 +86,11 @@
     const d = k.d, vor = { x: k.x, y: k.y, b: k.b, vx: k.vx, vy: k.vy, r: k.r };
     if (e.gang !== undefined) schalte(k, e.gang);
     k.gas = e.gas || 0; k.brk = e.brems || 0; k.hb = !!e.hand;
+    // Automatik rückwärts auf S wie in GTA (Auftrag 2026-11-18-2243-fahren): S bremst; steht der Wagen und S bleibt 0,25 s gedrückt, Gang R – dann ist S das Gas rückwärts
+    // und W die Bremse; steht er wieder und W ist gedrückt, Gang 1. Ohne Automatik bleibt R auf der Taste R.
+    if (k.auto) { const u0 = laengs(k);
+      if (k.gear !== 'R') { if (k.brk > 0 && !k.gas && abs(u0) < .3) { k.rZeit = (k.rZeit || 0) + h; if (k.rZeit >= .25) { k.gear = 'R'; k.rZeit = 0; } } else k.rZeit = 0; }
+      if (k.gear === 'R') { const w_ = k.gas, s_ = k.brk; if (w_ > 0 && abs(u0) < .3) { k.gear = 1; } else { k.gas = s_; k.brk = w_; } } }
     k.steer += ((e.lenk || 0) - k.steer) * min(1, h * (k.d.lenk_rate || 10));   /* Fassung 7: Lenkgeschwindigkeit je Wagen (Wunsch 21:20 „zu schwerfällig“) */
     const surf = welt.boden ? welt.boden(k.x, k.y) : 1;
     const m = d.masse, L = d.radstand, a = L * (1 - d.last_vorn), bb = L * d.last_vorn, I = m * (k.L * k.L + k.B * k.B) / 12 * (d.traegheit || 1.2);
@@ -163,7 +168,7 @@
     k.c.rutscht = rutscht; if (rutscht) k.c.rutschte = true;
     aussen(k);
   }
-  // Fassung 8 – Drift als eigener, direkt gesteuerter Zustand (Neubau nach der Drei-Flicken-Grenze, Bauzettel Abschnitt 16; Okay 22:38 „Ja, so bauen“).
+  // Fassung 8 – Drift als eigener, direkt gesteuerter Zustand (Neubau nach der Drei-Flicken-Grenze, Bauzettel Abschnitt 16; Okay 22:23 „Ja, so bauen“).
   // Keine Reifenkräfte: Fahrtrichtung zieht mit drift_zug zur Nase; Drehrate folgt mit drift_tau dem Ziel aus der Taste –
   // einlenken: enger Kreis drift_r (wächst mit dem Tempo), los: Winkel bleibt (mit Gas) bzw. richtet sich mit drift_aufricht auf (ohne Gas),
   // gegenlenken: Nase dreht mit drift_zurueck zurück zur Fahrtrichtung, kurz vor null weich (kein Pendeln). Tempo: leichter Verlust mit dem Winkel, Gas hält.

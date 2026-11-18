@@ -15,7 +15,9 @@ if len(sys.argv) > 3:                                   # Motor: geänderte Zeil
     ma = open(sys.argv[3], encoding='utf-8').read().split('\n'); mn = open('tools/welt_motor.html', encoding='utf-8').read().split('\n')
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ma, mn, autojunk=False).get_opcodes():
         if op == 'equal': continue
-        if i1 == i2: sys.exit('FEHLER: reine Einfügung im Motor ohne alte Zeile – nicht eindeutig')
+        if i1 == i2:                                     # reine Einfügung: die alte Zeile davor als Anker (muss genau einmal vorkommen)
+            if i1 == 0: sys.exit('FEHLER: Einfügung am Anfang des Motors')
+            tausch(ma[i1 - 1], '\n'.join([ma[i1 - 1]] + mn[j1:j2]), 1); continue
         tausch('\n'.join(ma[i1:i2]), '\n'.join(mn[j1:j2]), 1)
 if 'Fahrphysik Fassung 5 (18.11., 15:44' in h: tausch("Fahrphysik Fassung 5 (18.11., 15:44, angelehnt an GTA): W Gas, S Bremse, A D lenken, Leertaste Handbremse (Heck kommt, Gegenlenken fängt),",
        "Fahrphysik Fassung 6 (18.11., 20:18): W Gas, S Bremse, A D lenken, Leertaste Handbremse – das Heck bricht nur mit der Handbremse aus; dann hält Gas den Drift, Gegenlenken (bis zum vollen Einschlag, mit leichter Hilfe) nimmt Winkel heraus, Gas weg fängt den Wagen; wer nicht gegenlenkt, dreht sich. Lenkeinschlag 35° langsam bis 12° bei 150 km/h;", 4)

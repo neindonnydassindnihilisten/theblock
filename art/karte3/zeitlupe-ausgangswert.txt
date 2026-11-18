@@ -1,0 +1,7 @@
+Z1 Spielzeit nach 0,25 s 100 %, Mitte 100 % (Soll 47–53)
+Z2 nach 3,25 s 100 % (Soll ≥ 98), größter Sprung je Bild 0.00 (Soll ≤ 0,2)
+Z3 Anzeige während false, danach aus
+Z4 Druck 1 s nach dem Ende: Spielzeit bis 100 % (Soll 100, Pause); 3,6 s nach dem Ende: bis 100 % (Soll Zeitlupe)
+Z5 Druck bei 20 km/h: Spielzeit bis 100 % (Soll 100); zu Fuß: Faktor bis 100 % (Soll 100)
+Seitenfehler: keine
+ZEITLUPE: 3 nicht bestanden – Z1 halbe Geschwindigkeit, Z3 Anzeige, Z4 Pause

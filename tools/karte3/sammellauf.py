@@ -34,6 +34,7 @@ def liste(schnell, motor):
         ('Fahrphysik Gegenprobe (Bremse halbiert, Haftung hinten ×3)', ['node', 'test/k3-fahren.cjs', '--gegenprobe'], 'test'),
         ('Drift Fassung 6 (halten, abfangen, Dreher, nur Handbremse, Lenkung, 17 Wagen)', ['node', 'test/k3-drift.cjs'], 'test'),
         ('Drift Turbo GT (D1–D9, E1–E6 mit seinem Tempo)', ['node', 'test/k3-drift.cjs', '--wagen', 'sport'], 'test'),
+        ('Automatik rückwärts mit S', ['node', 'test/k3-automatik.cjs'], 'test'),
 
         ('Fahren rundum (Ego am Steuer, Armaturen, Ton gleich dem alten Spiel)', ['node', 'test/k3-cockpit.cjs'], 'test'),
         ('Fahren rundum Gegenprobe (Lenkung verstellt)', ['node', 'test/k3-cockpit.cjs', '--gegenprobe'], 'test'),
@@ -45,6 +46,7 @@ def liste(schnell, motor):
               ('Fahren in der Spieldatei', ['node', ROOT + '/test/k3-fahren-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Wagenwahl im Entwickler-Menü (17 Wagen, Start Turbo GT)', ['node', ROOT + '/test/k3-wagenwahl.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Drift durch enge Ecken (Probe Fassung 8)', ['node', ROOT + '/test/k3-ecke-welt.cjs', ROOT + '/dist/der-block-karte3-probe-fahren8.html'], 'browser'),
+              ('Zeitlupe (Probe Fassung 8)', ['node', ROOT + '/test/k3-zeitlupe-welt.cjs', ROOT + '/dist/der-block-karte3-probe-fahren8.html'], 'browser'),
               ('Enge Ecken Gegenprobe (Wagen lenkt kaum)', ['node', ROOT + '/test/k3-ecke-welt.cjs', ROOT + '/dist/der-block-karte3-probe-fahren8.html', '--gegenprobe'], 'browser'),
               ('Fahren Gegenprobe (ohne Wände)', ['node', ROOT + '/test/k3-fahren-welt.cjs', '--gegenprobe', ROOT + '/dist/der-block-karte3.html'], 'browser'),
               ('Fahren rundum in der Spieldatei (Ego, Armaturen, Automatik, Kamera, Spuren, Ton, Aufprall)', ['node', ROOT + '/test/k3-cockpit-welt.cjs', ROOT + '/dist/der-block-karte3.html'], 'browser'),
