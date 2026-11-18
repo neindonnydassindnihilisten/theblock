@@ -1802,3 +1802,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Meldung: „viele häuser haben noch ein komisches flachdach?“ – Ursache gemessen (Auftrag, Feld `deutung`): Satteldach nur auf Vierecken (`welt_motor.html` Z. 232), 915 von 3 340 Häusern mit flachem Teil.
 - Auswahl: **Walm-/Satteldach für jeden Grundriss** (Neubau, Dachflächen aus dem Grundriss gerechnet); **Seitenflügel mit Pultdach**; **Dachterrassen bleiben, mit Geländer**; **Hallen flach mit Oberlichtern**.
 - Bauzettel `docs/plan/bauzettel-daecher.md` zum Okay.
+
+## 18.11.2026, 23:39 – Dächer: Neubau als echtes Skelett (Auftrag 2026-11-18-2339, Auswahl nach der Probe)
+- Zweiter Prüfer zur Probe (Auftrag 2026-11-18-2300): nicht baureif (Spitzen, Spalten, kein Giebel zur Terrasse, Zeltdach am runden Eckhaus).
+- Auswahl: **Echtes Skelett neu** (Verfahren mit Ereignissen, Prüfung vorher um Nähte, Giebelprofil, Terrassen); **tiefe Häuser in Flügel teilen** (bis 16 m, SB7); **Hallen bleiben flach** mit Lichtband; **rundes Eckhaus: Firste an beiden Straßen**, an der Rundung Walm.
+

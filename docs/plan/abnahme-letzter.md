@@ -1,17 +1,13 @@
-# Abnahme-Bericht 2026-11-18-2300 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-2339 (18.11.2026)
 
-Auftrag im Wortlaut: „Auswahl zum Bauzettel Dächer: Okay, los (Vorschlag)"
+Auftrag im Wortlaut: „Auswahl zur Dächer-Probe: 1. Echtes Skelett neu (Vorschlag) 2. In Flügel teilen (Vorschlag) 3. Bleibt flach (Vorschlag) 4. Firste an beiden Straßen (Vorschlag)"
 
-**5 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst mit Ausgangswert am heutigen Stand | ✔ erfüllt | DÄCHER: 1302 Befunde |
-| 2 | Probe an 6 Stellen ohne Befund (D1–D5) | ✔ erfüllt | DÄCHER: ok |
-| 3 | Gegenprobe schlägt an | ✔ erfüllt | GEGENPROBE: schlägt an |
-| 4 | Probe-Spieldatei mit Bildern an den 6 Stellen; Ladetest | ✔ erfüllt | 6 |
-| 5 | Zweiter Prüfer vor der Stadt | ✔ erfüllt | 1 |
-| 6 | Ganze Stadt (erst nach Okay zur Probe) | ○ offen | Probe nicht baureif (zweiter Prüfer): Neubau des Skeletts nach Wahl des Projektinhabers, dann neue Probe; erst danach die Stadt |
+| 1 | Entscheidungen in entscheidungen.md | ✔ erfüllt | 1 |
+| 2 | Bauzettel Neubau (Abschnitt in bauzettel-daecher.md) mit Quellen und Annahmen | ✔ erfüllt | 1 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -28,8 +24,8 @@ Auftrag im Wortlaut: „Auswahl zum Bauzettel Dächer: Okay, los (Vorschlag)"
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-2300 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Probe, Prüfer und Okay vor dem Bau |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2300 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-2339 braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2339 ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2339 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Okay, los (Vorschlag)“ (18.11.2026, nach 21:31) für 6 gesperrte Dateien |
+| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |

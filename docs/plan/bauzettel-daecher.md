@@ -38,3 +38,29 @@ Löcher oder Spalten zwischen Dachflächen (D2), schräge Spitzen an spitzen Eck
 - **Ergebnis an den 6 Stellen:** 19 Häuser neu gedeckt, 7 Pultdächer, 2 Hallen mit Oberlichtern, 3 Terrassen mit Geländer; D1–D5 ohne Befund, Gegenprobe schlägt an, Ladetest ok. Nahtmessung (nicht in D1–D5): Stufen zwischen Nachbarflächen höchstens 7 cm (Rest der 5-cm-Schritte).
 - **Grenzen für die Stadt (gemessen):** 51 s für 19 Häuser → für die 633 Häuser mit flachem Teil rund 28 min auf 2 Kernen; rund 26 KB je Haus → Spieldatei rund 16 MB schwerer (heute 11,4 MB). Gröbere Schritte (0,2–0,5 m) sind schneller und leichter, machen aber Stufen bis 1,6 m (gemessen) – verworfen. Ein Versuch, Lücken nach der unteren Hülle zu decken, gab Stufen bis 5 m – zurückgenommen.
 - **Zweiter Prüfer (fertig 23:08): nicht baureif** (`art/karte3/probe-daecher/pruefer2.txt`): Spitzen im Giebel über dem First, Haarspalten 3–14 cm, Dach zum Nachbarn mit Terrasse ohne Giebel, rundes Eckhaus mit Zeltdach, Splitterflächen, zu tiefe Körper unter einem Dach; `pruef_daecher.py` erkennt das nicht (Naht- und Giebelprüfung fehlen). Kein Paket für ein echtes gerades Skelett im Paketmanager (geprüft 18.11.: `bpypolyskel`, `polyskel`, `cgal`, `scikit-geometry`). Nächster Schritt nach Wahl des Projektinhabers.
+
+## Neubau: echtes Skelett (Entwurf 18.11.2026, Auftrag 2026-11-18-2339, zum Okay)
+**Anlass:** Probe nicht baureif (zweiter Prüfer 23:08). Auswahl des Projektinhabers: echtes Skelett neu; tiefe Häuser in Flügel bis 16 m; Hallen bleiben flach; rundes Eckhaus mit Firsten an beiden Straßen.
+**Berichtigung:** In der Fragerunde stand „ein fertiges Paket gibt es nicht“. Das stimmt nicht: `ladybug-geometry-polyskel` (Felkel und Obdržálek 1998, Python, kein Netz außer Paketmanager nötig) liegt im Paketmanager (geprüft kurz vor 23:40 mit `pip download`, Fassung 1.7.58). Geprüft hatte ich vorher nur `polyskel`, `bpypolyskel`, `cgal`, `scikit-geometry`.
+## Was
+1. **Prüfung zuerst** (`pruef_daecher.py` Fassung 2, Ausgangswert an der heutigen Probe): D6 Nähte – an jeder gemeinsamen Kante zweier Dachflächen Höhenunterschied ≤ 1 cm (heute bis 14 cm); D7 Giebelprofil – höchster Punkt jedes Giebels liegt auf dem First (±5 cm), keine Spitze daneben; D8 Splitter – keine Dachfläche unter 0,2 m²; D4 neu – Terrassen zählen als Nachbar (Brandwand); D9 Tiefe – kein gedeckter Teil tiefer als 16 m quer zum First; D10 Eckhaus traufständig – an jeder Straßenkante eine Traufe, kein Zeltdach über Ecken mit mehr als 8 Punkten. Gegenprobe je Prüfung.
+2. **Skelett:** Variante A (Vorschlag) – `ladybug-geometry-polyskel` für das gerade Skelett (Kanten und Knoten genau, Höhe = Abstand × tan Neigung), Flächen daraus je Außenkante. Variante B – eigenes Verfahren mit Ereignissen. A zuerst an den 6 Stellen gegen die Prüfung; nur wenn A dort scheitert (Felkel ist an Sonderfällen bekannt fehlerhaft, Huber/Held 2012), B als Bauzettel.
+3. **Giebel an Brandwänden:** Grundriss über die Brandwand verlängern (wie heute), Skelett der verlängerten Form, an der Wand schneiden → Giebel. Bei Flügeln bis 16 m liegt der First mittig, das Giebelprofil endet am First (D7).
+4. **Tiefe Häuser:** zusammengelegte Teile über 16 m Tiefe werden vor dem Dach in Flügel geteilt (Schnitt entlang der Hofseite des Straßenflügels, SB7), jeder Flügel bekommt sein Dach; an der Ecke Grat und Kehle.
+5. **Rundes Eckhaus:** Grundrisse mit Bogen an der Ecke werden für das Dach als zwei Flügel entlang der Straßen gedeckt, Rundung als Walm.
+6. Hallen, Pultdächer, Terrassen-Geländer bleiben wie in der Probe (ohne Befund).
+## Was nicht
+Keine Gauben, Mansard- oder Sheddächer; Altstadt-Giebelhäuser mit gutem Dach bleiben; keine Stadt vor neuem Okay zur Probe.
+## Prüfung, Probe, Abnahme
+Dieselben 6 Stellen plus ein Haus über 16,7 m Tiefe und das runde Eckhaus; D1–D10 ohne Befund, Gegenprobe, Ladetest, Sprungpunkte „Test: Dächer – …“ je Stelle (F64), zweiter Prüfer, dann Okay, dann Stadt. Für die Stadt messen: Rechenzeit und Dateigröße (Ziel: unter 5 min, unter 3 MB mehr).
+## Was unbemerkt falsch sein kann
+Paket liefert bei fast parallelen Kanten oder Bögen falsche Knoten (D6/D7/D8 messen es); Schnitt in Flügel erzeugt Kehlen mit Spalt (D6); Giebel und Wand passen nicht (Sturzkarte, Bild).
+## Quellen
+- Felkel, Obdržálek 1998, „Straight Skeleton Implementation“ (Spring Conference on Computer Graphics, S. 210–218) – Kantenereignis und Teilungsereignis; Stand: Zusammenfassung gelesen 18.11., nicht der ganze Text.
+- Huber/Held bzw. Palfrader u. a.: Felkels Verfahren an Sonderfällen fehlerhaft; CGAL (Cacciola) als erste vollständige Umsetzung – Stand 18.11., Zusammenfassung gelesen.
+- Kelly, Wonka 2011, „Interactive Architectural Modeling with Procedural Extrusions“ (gewichtetes Skelett für Dächer) – nur Titel und Zusammenfassung gelesen.
+- `stadtbau-regeln.md` SB7 (höchstens 16 m tief, Eckhaus traufständig); zweiter Prüfer `art/karte3/probe-daecher/pruefer2.txt`; Auswahl des Projektinhabers 18.11. (Entscheidungen 23:39).
+## Annahmen
+- Das Paket rechnet Vielecke mit Löchern nicht nötig: Dachteile haben keine Löcher – vor dem Bau an den Daten prüfen.
+- Bögen haben 5–17 Punkte; das Paket hält das aus – an G439 vor dem Bau prüfen.
+- Flügelschnitt bei 16 m trifft keine Treppenhäuser oder Durchfahrten (gibt es im Rohbau nicht) – an den Daten prüfen.
