@@ -155,6 +155,118 @@ def skelett(Q, brand=(), fn=FN_STANDARD, kappe=KAPPE, schritt=SCHRITT):
     return out, giebel
 
 
+def skelett_genau(Q, brand=(), fn=FN_STANDARD):
+    """Neubau (Auftrag 2026-11-18-2343): genaues gerades Skelett mit dem Paket ladybug-geometry-polyskel (Felkel und Obdržálek 1998, Ereignisse statt Schritte).
+    Jede Fläche gehört zu einer Außenkante; Höhe jedes Punkts = Abstand zur Geraden dieser Kante · tan(Neigung) – an gemeinsamen Knoten gleich, also ohne Stufen.
+    Brandwände wie bisher: Grundriss über die Wand verlängert, Skelett der verlängerten Form, an der Wand geschnitten → Giebel. Gibt (flaechen, giebel) zurück."""
+    from ladybug_geometry_polyskel.polyskel import skeleton_as_subtree_list
+    from ladybug_geometry.geometry2d import Point2D, Polygon2D
+    t = math.tan(math.radians(fn)); ausd = max(Q.bounds[2] - Q.bounds[0], Q.bounds[3] - Q.bounds[1]); L = ausd + 5
+    E = Q; aussen = {}
+    for a, b in brand:                                                           # über die Brandwand hinaus verlängern (Giebel), weiter als die halbe Hausbreite
+        l = math.dist(a, b); d = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); n = (-d[1], d[0])
+        E = E.union(Polygon([a, b, (b[0] - n[0] * L, b[1] - n[1] * L), (a[0] - n[0] * L, a[1] - n[1] * L)]).buffer(0.001, join_style=2))
+        for p_ in (a, b): aussen.setdefault((round(p_[0], 3), round(p_[1], 3)), []).append((p_[0] - n[0] * L, p_[1] - n[1] * L))
+    for (x, y), ws in aussen.items():                                            # Brandwand um eine Ecke: Keil zwischen beiden Verlängerungen füllen (sonst Kerbe → falsches Skelett)
+        if len(ws) == 2: E = E.union(Polygon([(x, y), ws[0], ws[1]]).buffer(0.001, join_style=2))
+    E = orient(max(_teile(shapely.make_valid(E.simplify(0.01))), key=lambda q: q.area), 1.0)
+    if E.interiors: E = Polygon(E.exterior)
+    K = _kanten(E); C = list(E.exterior.coords)[:-1]
+    st = skeleton_as_subtree_list(Polygon2D([Point2D(x, y) for x, y in C]), tolerance=1e-5)
+    linien = [LineString([a, b]) for a, b, *_ in K] + [LineString([(s.source.x, s.source.y), (k.x, k.y)]) for s in st for k in s.sinks if math.dist((s.source.x, s.source.y), (k.x, k.y)) > 1e-6]
+    zellen = [q for q in shapely.polygonize(list(shapely.union_all(linien).geoms) if hasattr(shapely.union_all(linien), 'geoms') else [shapely.union_all(linien)]).geoms if q.area > 1e-8]
+    ebene = collections.defaultdict(list)                                         # Zelle → Kante: Punkt knapp innen neben der Kantenmitte
+    for z_ in zellen:
+        rand = z_.exterior.buffer(1e-5); ZC = list(z_.exterior.coords)
+        laenge = [LineString([a, b]).intersection(rand).length if min(n[0] * x + n[1] * y - c for x, y in ZC) > -1e-3 else 0.0 for a, b, d, n, c in K]   # die Außenkante auf dem Rand der Zelle, vor der die ganze Zelle liegt
+        best = max(range(len(K)), key=lambda i: laenge[i])
+        if laenge[best] < 1e-4:                                                   # Zelle ohne eigene Kante = Fehler des Verfahrens: winzige weg, sonst ganz neu versuchen (gröber oder geteilt)
+            if z_.area < 0.1: FEHLER.append(('Zelle ohne Kante, weggelassen', round(z_.area, 3))); continue   # unsichtbar klein; D2 misst, was fehlt
+            raise ValueError('Zelle ohne Kante (%.2f m²)' % z_.area)
+        n, c = K[best][3], K[best][4]; ebene[(round(n[0], 6), round(n[1], 6), round(c, 4))].append((best, z_))   # gleiche Gerade (Teilpunkte an Brandwänden) → eine Fläche
+    out = []
+    for key, liste in ebene.items():
+        i = liste[0][0]; n, c = K[i][3], K[i][4]
+        g = shapely.make_valid(shapely.union_all([z_ for _, z_ in liste]).intersection(Q))
+        for q in _teile(g):
+            q = q.simplify(0.001)
+            for q2 in [x for x in _teile(shapely.make_valid(q)) if x.area > 1e-3 and not (x.area < .05 and x.area / x.length < .01)]:   # Nadeln (Breite unter 2 cm) weg   # entartete Dreiecke am Schnitt der Brandwand (Fläche 0) weg – D2 misst, dass nichts fehlt
+                P = [[round(x, 3), round(y, 3), round(max(0.0, t * (n[0] * x + n[1] * y - c)), 3)] for x, y in list(orient(q2, 1.0).exterior.coords)[:-1]]
+                if len(P) >= 3: out.append(P)
+    return out, giebel_aus(out, brand)
+
+
+def skelett_ok(out, Q, brand, fn):
+    """Selbstprüfung: Ein Dach aus dem geraden Skelett ist nirgends höher als Abstand zum Rand · tan(Neigung) (Brandwände zählen nicht als Rand, dort läuft das Dach weiter)."""
+    t = math.tan(math.radians(fn)); B = shapely.union_all([LineString([a, b]) for a, b in brand]).buffer(0.02) if brand else None
+    rand = Q.exterior if B is None else Q.exterior.difference(B)
+    if rand.is_empty: return True
+    return all(q[2] <= t * rand.distance(Point(q[0], q[1])) + 0.2 or B is not None and B.distance(Point(q[0], q[1])) < 0.05 for f in out for q in f)
+
+
+def teile_dach(Q, nb, fn):
+    """Grundriss an Engstellen in Flügel teilen (Öffnen mit 1,6 m), den Rest der Engstelle dem nächsten Flügel geben; jeder Flügel bekommt sein Skelett,
+    an der Teilung steht ein Giebel. Gibt (flaechen, giebel) oder None zurück."""
+    for r in (1.6, 2.5, 4.0):
+        kerne = _teile(Q.buffer(-r, join_style=2).buffer(r, join_style=2).intersection(Q))
+        if len(kerne) < 2: continue
+        rest = Q.difference(shapely.union_all(kerne)); lappen = [k for k in kerne]
+        for q in _teile(rest):
+            j = min(range(len(lappen)), key=lambda j: lappen[j].distance(q)); lappen[j] = lappen[j].union(q)
+        lappen = [max(_teile(shapely.make_valid(l_.buffer(0.001, join_style=2).buffer(-0.001, join_style=2))), key=lambda q: q.area) for l_ in lappen]
+        fl, gb = [], []
+        for j, l_ in enumerate(lappen):
+            andere = [x for k_, x in enumerate(lappen) if k_ != j]
+            try:
+                L2, bk = brandkanten(l_, nb + andere); f2, g2 = skelett_genau(L2, bk, fn)
+            except Exception: f2 = None
+            if not f2 or not skelett_ok(f2, L2, bk, fn): fl = None; break
+            fl += f2; gb += g2
+        if fl: return fl, gb
+    return None
+
+
+FLUEGEL = 14.0   # Flügeltiefe um einen Hof (architektur.md: Haupthaus 12–14 m; SB7 höchstens 16 m)
+
+
+def hof_fluegel(Q, nb, fn):
+    """Grundriss tiefer als 16 m: innen ein Hof, außen ein Ring aus Flügeln (Tiefe FLUEGEL), quer zur langen Seite in zwei Stücke geteilt (jedes ein einfaches Vieleck).
+    Gibt [(Vieleck, Flächen, Giebel)] oder None zurück. Die Zahlen der Bewohner und Wohnungen des Hauses bleiben, wie sie sind (nur Probe)."""
+    hof = Q.buffer(-FLUEGEL, join_style=2)
+    if hof.is_empty or hof.area < 20: return None
+    ring = Q.difference(hof); R = Q.minimum_rotated_rectangle; C = list(R.exterior.coords)[:4]
+    e = max([(C[0], C[1]), (C[1], C[2])], key=lambda e: math.dist(*e)); u = ((e[1][0] - e[0][0]) / math.dist(*e), (e[1][1] - e[0][1]) / math.dist(*e)); c = hof.centroid; v = (-u[1], u[0]); B = 1e4
+    schnitt = LineString([(c.x - v[0] * B, c.y - v[1] * B), (c.x + v[0] * B, c.y + v[1] * B)]).buffer(0.01, cap_style=2)
+    stuecke = sorted(_teile(shapely.make_valid(ring.difference(schnitt))), key=lambda q: -q.area)
+    if len(stuecke) != 2: return None
+    out = []
+    for j, L_ in enumerate(stuecke):
+        f2 = None
+        for tol in (0.01, 0.2, 0.5):
+            try:
+                L2, bk = brandkanten(orient(L_.simplify(tol), 1.0), nb + [stuecke[1 - j].buffer(0.02)]); f2, g2 = skelett_genau(L2, bk, fn)
+                if f2 and skelett_ok(f2, L2, bk, fn): break
+            except Exception: pass
+            f2 = None
+        if not f2: return None
+        out.append((L2, f2, g2))
+    return out
+
+
+def giebel_aus(out, brand):
+    """Giebel an den Brandwänden: Profil der Dachpunkte auf der Wand."""
+    giebel = []
+    for a, b in brand:
+        l = math.dist(a, b); dv = ((b[0] - a[0]) / l, (b[1] - a[1]) / l); pts = []
+        for F in out:
+            for x, y, z in F:
+                s_ = (x - a[0]) * dv[0] + (y - a[1]) * dv[1]; e = abs((x - a[0]) * dv[1] - (y - a[1]) * dv[0])
+                if e < 0.05 and -0.05 <= s_ <= l + 0.05: pts.append((s_, z))
+        pts = sorted(set((round(s_, 2), z) for s_, z in pts if z > 0.02))
+        if pts: giebel.append([[a[0], a[1], 0.0]] + [[round(a[0] + dv[0] * s_, 3), round(a[1] + dv[1] * s_, 3), z] for s_, z in pts] + [[b[0], b[1], 0.0]])
+    return giebel
+
+
 def brandkanten(Q, nachbarn):
     """Teilt die Kanten von Q dort, wo ein Nachbarhaus anfängt oder aufhört (≤ 0,3 m), und gibt (Q mit Teilpunkten, Brandwand-Kanten) zurück."""
     Q = orient(Q.simplify(0.01), 1.0)
@@ -181,8 +293,9 @@ def baue(H, nur=None, D=None):
     K = H['koerper']; Z = shapely.union_all([box(*b) for b in nur]) if nur else None
     P = [shapely.make_valid(Polygon(k['p'])) for k in K]; baum = STRtree(P)
     gruppen = collections.defaultdict(list)
+    drin = None if Z is None else {K[i]['haus'] for i in range(len(K)) if P[i].intersects(Z)}   # ganze Häuser, auch wenn nur ein Teil in der Probe liegt (Prüfer 23:08, Befund 9)
     for i, k in enumerate(K):
-        if k.get('teil') in DACH and k.get('art') != 'halle' and (Z is None or P[i].intersects(Z)):
+        if k.get('teil') in DACH and k.get('art') != 'halle' and (drin is None or k['haus'] in drin):
             gruppen[(k['haus'], round(k['oben'], 1))].append(i)
     weg = set(); neu = []; z = collections.Counter()
     for (haus, ob), ii in gruppen.items():
@@ -193,10 +306,29 @@ def baue(H, nur=None, D=None):
         Q = teile[0]
         if Q.interiors: Q = Polygon(Q.exterior)
         haupt = max(ii, key=lambda i: (K[i]['teil'] == 'vorder', P[i].area)); kk = dict(K[haupt])
-        nb = [P[j] for j in baum.query(Q.buffer(0.3)) if K[j].get('haus') != haus and K[j].get('teil') not in ('terrasse', 'sonderbau') and P[j].distance(Q) < 0.3]
-        try: Q, bk = brandkanten(Q, nb); fl, gb = skelett(Q, bk, kk.get('fn') or FN_STANDARD)
-        except Exception as e: z['fehler'] += 1; FEHLER.append((haus, str(e)[:80])); continue
+        nb = [P[j] for j in baum.query(Q.buffer(0.3)) if K[j].get('haus') != haus and K[j].get('teil') not in ('sonderbau',) and P[j].distance(Q) < 0.3]   # Fassung 2: Terrassen des Nachbarn zählen (Brandwand mit Giebel)
+        Q0 = Q; fl = None
+        for tol in (0.05, 0.2, 0.5):                                             # Felkels Verfahren scheitert an manchen Kerben: etwas gröber noch einmal (Selbstprüfung unten)
+            Q = max(_teile(shapely.make_valid(Q0.simplify(tol))), key=lambda q: q.area)
+            try:
+                Q, bk = brandkanten(Q, nb); fl, gb = skelett_genau(Q, bk, kk.get('fn') or FN_STANDARD)
+                if fl and skelett_ok(fl, Q, bk, kk.get('fn') or FN_STANDARD): break
+                FEHLER.append((haus, 'Skelett falsch bei %.2f m' % tol)); fl = None
+            except Exception as e: FEHLER.append((haus, str(e)[:80])); fl = None
+        if fl is None:                                                            # letzter Weg: an der engsten Stelle in Flügel teilen (Auswahl 23:39), jeder Flügel sein Dach, Giebel an der Teilung
+            Q = max(_teile(shapely.make_valid(Q0.simplify(0.05))), key=lambda q: q.area); fl = teile_dach(Q, nb, kk.get('fn') or FN_STANDARD)
+            if fl is None: z['fehler'] += 1; continue
+            fl, gb = fl; z['geteilt'] += 1
         if not fl: z['leer'] += 1; continue
+        fn_ = kk.get('fn') or FN_STANDARD
+        if max(q[2] for f in fl for q in f) > 8 * math.tan(math.radians(fn_)) + 0.05:   # tiefer als 16 m (SB7): in Flügel um einen Hof teilen (Auswahl 23:39 „In Flügel teilen“)
+            fluegel = hof_fluegel(Q, nb, fn_)
+            if fluegel:
+                kk['fn'] = fn_; kk['teil'] = 'vorder'; kk['unten'] = min(K[i]['unten'] for i in ii)
+                for f_ in ('f', 'fr', 'fh', 'dachp', 'first_ueber'): kk.pop(f_, None)
+                for L_, f2, g2 in fluegel:
+                    k2 = dict(kk); k2.update(p=[[round(x, 2), round(y, 2)] for x, y in list(orient(L_, 1.0).exterior.coords)[:-1]], r3=dict(f=f2, g=g2)); neu.append(k2)
+                weg.update(ii); z['dach'] += 1; z['hof_fluegel'] += 1; continue
         kk.update(p=[[round(x, 2), round(y, 2)] for x, y in list(orient(Q, 1.0).exterior.coords)[:-1]], unten=min(K[i]['unten'] for i in ii), r3=dict(f=fl, g=gb))
         for f_ in ('f', 'fr', 'fh', 'dachp', 'first_ueber'): kk.pop(f_, None)
         kk['fn'] = K[haupt].get('fn') or FN_STANDARD; kk['teil'] = 'vorder' if any(K[i]['teil'] == 'vorder' for i in ii) else K[haupt]['teil']
@@ -251,5 +383,9 @@ if __name__ == '__main__':
     nur = [[float(v) for v in t.split(',')] for t in a[a.index('--nur') + 1].split(';')] if '--nur' in a else None
     H = json.load(open(a[0])); D = json.load(open('art/karte3/geo/stand-l2.json'))
     H, z = baue(H, nur, D)
+    if nur:                                                                      # Sprungpunkte „Test: Dächer – …“ an den Probestellen (Regel 16, F64): Mitte jeder Stelle, haeuser_probe.py legt sie an die nächste Straße
+        NAMEN = {(940, 1150): 'Vorplatz Bahnhof (zwei gemeldete Ecken)', (1630, 940): 'Nordvorstadt, rundes Eckhaus', (1400, 960): 'Nordvorstadt, Eckhaus mit Terrasse',
+                 (780, 1680): 'Altstadt, Giebelhäuser', (1720, 1580): 'Ostvorstadt, Seitenflügel mit Pultdach', (660, 1780): 'Hafen West, Halle mit Oberlicht', (360, 550): 'Nordvorstadt, tiefes Haus mit Hof'}
+        H.setdefault('sonder_orte', {})['Dächer'] = [dict(n=NAMEN.get((round(b[0]), round(b[1])), 'Stelle %d' % (j + 1)), x=round((b[0] + b[2]) / 2, 1), z=round((b[1] + b[3]) / 2, 1)) for j, b in enumerate(nur)]
     json.dump(H, open(os.path.join(aus, 'haeuser.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(z)); print(FEHLER[:15])

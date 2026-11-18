@@ -1,0 +1,11 @@
+D1 ok
+D2 ok
+D3 ok
+D4 Befunde 2: ('G900189', 'Traufe an der Brandwand') · ('G900189', 'Traufe an der Brandwand')
+D5 ok
+D6 Befunde 15: ('G53', 'Stufe 0.06 m an einer Naht') · ('G439', 'Stufe 0.05 m an einer Naht') · ('G455', 'Stufe 0.05 m an einer Naht') · ('G459', 'Stufe 0.05 m an einer Naht') · ('G463', 'Stufe 0.05 m an einer Naht')
+D7 Befunde 15: ('G459', 'Giebelprofil mit Knick oder Spitze') · ('G466', 'Giebelprofil mit Knick oder Spitze') · ('G467', 'Giebelprofil mit Knick oder Spitze') · ('G470', 'Giebelprofil mit Knick oder Spitze') · ('G471', 'Giebelprofil mit Knick oder Spitze')
+D8 Befunde 15: ('G53', '2 Splitterflächen') · ('G439', '26 Splitterflächen') · ('G459', '4 Splitterflächen') · ('G463', '18 Splitterflächen') · ('G466', '30 Splitterflächen')
+D9 Befunde 3: ('G2827', 'Dach 7.00 m hoch: tiefer als 16 m') · ('G900143', 'Dach 7.00 m hoch: tiefer als 16 m') · ('G900144', 'Dach 7.00 m hoch: tiefer als 16 m')
+D10 Befunde 19: ('G53', '15 Flächen an einem Punkt (Zeltdach)') · ('G439', '14 Flächen an einem Punkt (Zeltdach)') · ('G455', '8 Flächen an einem Punkt (Zeltdach)') · ('G459', '24 Flächen an einem Punkt (Zeltdach)') · ('G463', '12 Flächen an einem Punkt (Zeltdach)')
+DÄCHER: 69 Befunde

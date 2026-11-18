@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 88, 18.11.2026, 23:18)
+# THE BLOCK – Übergabe (Fassung 89, 19.11.2026, 00:18)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,14 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt (Welt-Chat): Dächer-Probe – zweiter Prüfer „nicht baureif“ (18.11., 22:59–23:09, Auftrag 2026-11-18-2300)
+## Jetzt (Welt-Chat): Dächer Probe 2 – Neubau mit echtem Skelett (18.11., 23:43 – 19.11., 00:20, Auftrag 2026-11-18-2343)
+- Okay „Okay, los (Vorschlag)“ zum Bauzettel „Neubau: echtes Skelett“ (`bauzettel-daecher.md`, letzte Abschnitte). Paket `ladybug-geometry-polyskel` (in `requirements.txt`; **Lizenz AGPL-3.0 – Frage an den Projektinhaber offen**).
+- Prüfer `pruef_daecher.py` Fassung 2 (D1–D10, `--selbsttest`, Gegenprobe aller zehn). Probe 2 in `art/karte3/probe-daecher-2/`, Spieldatei `dist/der-block-karte3-probe-daecher.html` mit sieben Sprungpunkten „Test: Dächer – …“ (die Datei enthält das Fahrmodul, das nach dem Zusammenführen im Zweig liegt). D1–D10 ohne Befund, keine Naht über 5 cm, Ladetest ok.
+- Ganze Stadt nur gemessen: 5 s, 0,66 MB, **52 Befunde** (18 Häuser 16–28 m tief, 12 mit gescheitertem Skelett, Splitter, 1 Zeltdach). Stadt und Hauptspieldatei unverändert.
+- **Zweiter Prüfer Probe 2: nicht baureif** (`art/karte3/probe-daecher-2/pruefer2.txt`): alte schwere Fehler behoben; offen Eckhaus mit Firsten an beiden Straßen (nicht gebaut), tiefes Haus (schräger Schnitt, Höcker, Stufe, Hof ohne Zugang), Prüfer-Lücken (Giebel gegen First, Nähte über Körper, Straßenfronten, Splitter 0,2 m², Firstsenke, Hof).
+- **Nächster Schritt:** Antworten auf die Fragerunde (Lizenz, Eckhäuser, Hof), dann Runde 3: Prüfer zuerst ergänzen, dann Eckhäuser als zwei Flügel, tiefe Häuser 16–30 m, neue Probe, zweiter Prüfer. Dev-Buch für den 18.11. noch nicht nachgezogen.
+
+## Davor (Welt-Chat): Dächer-Probe – zweiter Prüfer „nicht baureif“ (18.11., 22:59–23:09, Auftrag 2026-11-18-2300)
 - Okay „Okay, los (Vorschlag)“ zum Bauzettel `docs/plan/bauzettel-daecher.md` (Dach aus dem Grundriss, Pultdach für Flügel, Terrassen mit Geländer, Hallen flach mit Oberlichtern).
 - Gebaut als **Probe an 6 Stellen**, Stadt und Hauptspieldatei unverändert: `tools/karte3/daecher.py` (Wellenfront in 5-cm-Schritten, danach genaue Schnitte), Prüfung `tools/karte3/pruef_daecher.py` D1–D5 (Ausgangswert `art/karte3/daecher-ausgangswert.txt`: 1 302 Befunde), Motor-Zweig `r3` in `tools/welt_motor.html` (beliebige Dachflächen und Giebel; `welt3.py`, `haeuser_probe.py` reichen `r3` und `fh` durch). Probe: `art/karte3/probe-daecher/` (Bilder `d_*.png`), Spieldatei `dist/der-block-karte3-probe-daecher.html`. D1–D5 ohne Befund, Gegenprobe schlägt an, Ladetest ok.
 - **Zweiter Prüfer: nicht baureif** (`art/karte3/probe-daecher/pruefer2.txt`): Spitzen im Giebel bis 1,8 m über dem First, Haarspalten 3–14 cm zwischen Dachflächen, kein Giebel zum Nachbarn mit Terrasse, rundes Eckhaus mit Zeltdach, viele Splitterflächen, Körper tiefer als 16 m unter einem Dach; D1–D5 sehen das nicht (Naht- und Giebelprüfung fehlen). Dazu für die Stadt gemessen: 28 min Rechenzeit, rund 16 MB mehr in der Spieldatei.

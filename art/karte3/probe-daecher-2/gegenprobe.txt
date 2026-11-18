@@ -1,0 +1,10 @@
+Gegenprobe D2: schlägt an
+Gegenprobe D3: schlägt an
+Gegenprobe D4: schlägt an
+Gegenprobe D5: schlägt an
+Gegenprobe D6: schlägt an
+Gegenprobe D7: schlägt an
+Gegenprobe D8: schlägt an
+Gegenprobe D9: schlägt an
+Gegenprobe D10: schlägt an
+GEGENPROBE: schlägt an

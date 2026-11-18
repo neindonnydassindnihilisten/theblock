@@ -22354,6 +22354,134 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2343",
+   "zeit": "18.11.2026, 23:43 (Eintragszeit, F63)",
+   "eingetragen": "18.11.2026, 23:43",
+   "system": "generator",
+   "wortlaut": "Auswahl zum Bauzettel „Neubau: echtes Skelett“: Okay, los (Vorschlag)",
+   "okay": {
+    "wortlaut": "Okay, los (Vorschlag)",
+    "zeit": "18.11.2026, 23:43"
+   },
+   "bezug": "Auftrag 2026-11-18-2339, bauzettel-daecher.md Abschnitt „Neubau: echtes Skelett“",
+   "deutung": "Prüfung Fassung 2 zuerst (D4 neu, D6–D10, Ausgangswert an der heutigen Probe), dann ladybug-geometry-polyskel an den 6 Stellen plus tiefes Haus und rundes Eckhaus; Sprungpunkte „Test: Dächer – …“; zweiter Prüfer; Projektinhaber sieht die Probe; Stadt erst nach neuem Okay.",
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Eckhäuser mit Dach-Vierecken an der Frontlinie und flachem Zwickel zum Hof",
+     "regel": "Diese Regel (SB7, Fassung 16) wird durch das Dach aus dem Grundriss ersetzt; nach Okay zur Probe SB7 neu fassen."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "**Siedlungshaus – neu** (kleines Haus, steiles Dach, Vorgarten)",
+     "regel": "Neigung kommt je Haus aus fn; die Regel ändert keine Neigung, nur die Form."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Satteldach, Walmdach, Mansarddach, Flachdach, Pultdach, Sheddach | Neigung, Firstrichtung, Überstand | alle |",
+     "regel": "Sattel, Walm und Pult sind vorgesehene Dachformen; Mansard und Shed nicht in diesem Schritt."
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Der Motor kann Sattel- und Pultdach nur auf Vierecken (nachgesehen, `welt_motor.html`",
+     "regel": "Motor bekommt den neuen Zweig r3 (beliebige Dachflächen); alter Viereck-Zweig bleibt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "1. Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer an den 6 Probebildern; Befunde sind Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json, Körper mit teil/rolle (vorder, og, zwickel, fluegel, terrasse, halle), p (Grundriss), traufe, f/fr/fn, dachp. Gemessen 21:31: 915 von 3 340 Häusern mit flachem Teil.",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen) – je vor dem Bau an den Daten prüfen: Dachteile ohne Löcher, Bögen 5–17 Punkte, Flügelschnitt.",
+    "f3": "Ursache der Befunde: Wellenfront in Schritten statt genauer Ereignisse; zu tiefe zusammengelegte Körper. Neubau statt vierter Flicken.",
+    "f4": "pruef_daecher.py Fassung 2 (D1–D10) vor dem Bau, Ausgangswert an art/karte3/probe-daecher (heutige Probe).",
+    "f5": "Bilder an den Probestellen und Sprungpunkte „Test: Dächer – …“; Projektinhaber sieht die Probe vor der Stadt.",
+    "f6": "Probe; nicht angefasst: Stadt, Hauptspieldatei, Fahren-Dateien, Häuser mit gutem Dach."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung Fassung 2 mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_daecher.py x --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe mit Paket, D1–D10 ohne Befund",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/probe-daecher-2/pruefung.txt",
+       "erwartet": [
+        "DÄCHER: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Sprungpunkte Test: Dächer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"Test: Dächer[^\"]*\"' dist/der-block-karte3-probe-daecher.html | sort -u | wc -l",
+       "erwartet": [
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"Baureif für die Stadt: NEIN\" art/karte3/probe-daecher-2/pruefer2.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "Zweiter Prüfer: nicht baureif (Eckhäuser mit Firsten an beiden Straßen fehlen, Hof-Schnitt im tiefen Haus, Prüfer-Lücken); Stadt offen; Lizenz AGPL des Pakets zur Entscheidung",
+   "probe": {
+    "bild": "art/karte3/probe-daecher-2/d_vorplatz.png",
+    "bilder": [
+     "art/karte3/probe-daecher-2/d_vorplatz.png",
+     "art/karte3/probe-daecher-2/d_nord_ecke.png",
+     "art/karte3/probe-daecher-2/d_nord_flach.png",
+     "art/karte3/probe-daecher-2/d_altstadt.png",
+     "art/karte3/probe-daecher-2/d_ost_fluegel.png",
+     "art/karte3/probe-daecher-2/d_halle.png",
+     "art/karte3/probe-daecher-2/d_tief.png"
+    ],
+    "stellen": [
+     "Vorplatz Bahnhof",
+     "Nordvorstadt rundes Eckhaus",
+     "Nordvorstadt Eckhaus mit Terrasse",
+     "Altstadt",
+     "Ostvorstadt Seitenflügel",
+     "Hafen West Halle",
+     "Nordvorstadt tiefes Haus G1121"
+    ],
+    "vorbild": "Erste Probe und Meldungsbild; kein Luftbild echter Dächer (Lücke)"
+   },
+   "probe_okay": "„Okay, los (Vorschlag)“ zum Bauzettel Neubau – Okay zur Probe; Stadt erst nach Ansicht",
+   "pruefer_vorab": "Zweiter Prüfer Probe 2 (eigener Agent, fertig 00:14, art/karte3/probe-daecher-2/pruefer2.txt): NICHT BAUREIF, aber die alten schweren Fehler sind behoben (Spitzen, Spalten, Walm zur Terrasse, Splitter, Tiefe; Pult, Terrassen, Hallen, Altstadt ohne Befund). Offen: hoch – Eckhäuser G439/G2827 ohne Firste an beiden Straßen (Bauzettel Punkt 5 nicht gebaut); Prüfer sieht das nicht (D7 nicht gegen den First, D6 nicht über Körper hinweg, D10 nur Punktspitzen, Hof ohne Zugang). Mittel – G1121 schräger Hof-Schnitt mit Höcker 0,36 m und Stufe 0,68 m zwischen den Hälften; Hof 31,6 m² ohne Zugang; Firstsenken um 1 m; hof_fluegel greift in der Stadt nur bei 1 von 11 tiefen Häusern. Gering – Teil-Brandwände, Loch 0,067 m², drei Splitter 0,07–0,10 m², Geländer an höherer Wand, Walm an Baulücken, T-Stellen."
   }
  ]
 }

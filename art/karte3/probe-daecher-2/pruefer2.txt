@@ -1,0 +1,138 @@
+Zweiter Prüfer – Probe Dächer 2 (Neubau mit ladybug-geometry-polyskel; Bauzettel docs/plan/bauzettel-daecher.md, Abschnitt „Neubau: echtes Skelett“)
+Stand 19.11.2026. Grundlage: art/karte3/probe-daecher-2/haeuser.json (23:51), pruefung.txt, gegenprobe.txt, sieben Bilder d_*.png, tools/karte3/daecher.py, pruef_daecher.py Fassung 2.
+Vorgehen nach docs/plan/pruefer-vorlage.md. Eigene Messungen mit Skripten nur in /tmp/p2, keine Projektdatei geändert (außer dieser). pruef_daecher.py habe ich nur lesend laufen lassen:
+D1–D10 ok, Selbsttest ok – wie im Bericht. In der Probe: 22 Dachkörper mit r3 (21 Häuser), 49 Giebel, 7 Pultdächer, 3 Terrassen, 16 Oberlichter.
+Bildstellen in Pixeln des 960×600-Bilds (x, y). Farben, Fenster, Texturen nicht bewertet.
+
+TEIL 1 – Die 14 Befunde der ersten Probe
+ 1 Spitze im Giebel über dem First (hoch) – BEHOBEN an den alten Stellen. Alle 49 Giebel haben genau einen Gipfel, keiner liegt über dem höchsten
+   Dachpunkt des Hauses (G900143 5,15/5,16 m bei First 5,16; G900144 5,28/5,16 bei 5,35; G2827 5,71 bei 5,92). Kein Punkt erreicht die Kappe.
+   Jede Dachkante über der Traufe auf einer Außenwand liegt auf einem Giebel (0 offene Kanten). Neu in kleiner Form am Hof-Schnitt von G1121 → N2.
+ 2 Haarspalten 3–14 cm (hoch) – BEHOBEN. An 1 385 Stellen, an denen ein Flächenpunkt auf dem Rand der Nachbarfläche liegt, höchstens 2 mm
+   Höhenunterschied; alle Flächen eben (≤ 1 mm). Nicht bedeckt sind nur Säume am Hausrand, höchstens 4 mm breit. Ausnahme: ein Loch innen → N7.
+ 3 Dach fällt zum Nachbarn mit Terrasse (mittel) – BEHOBEN. Eigene Messung: keine Traufkante länger als 0,3 m liegt an einem fremden Körper
+   (alle Teile außer Geländer und Oberlicht, auch Terrassen). G455 und G900189 haben jetzt je 3 Giebel.
+ 4 Rundes Eckhaus G439 mit Zeltdach (mittel) – TEILWEISE. Kein Zelt mehr (14 statt 42 Flächen, höchstens 4 Flächen an einem Knoten), aber
+   keine Firste an beiden Straßen → N1. Die „Lücke“ zu G440 ist die Terrasse von G439 (4,9–19,9 m mit Geländer) – kein Befund.
+ 5 Splitter (mittel) – BEHOBEN bis auf Rest. 0 Flächen unter 0,05 m² (vorher 282); 3 Flächen von 0,07–0,10 m² → N8.
+ 6 Körper tiefer als 16 m (mittel) – BEHOBEN. Größte Tiefe unter einem Dach 16,0 m (G470: 4,62 m Firsthöhe bei 30°). Die alten „35 × 41 m“-Körper
+   sind L- und U-Formen mit rund 12 m Tiefe (G900142 5,16 m bei 40°); die alten 7,0 m kamen vom Schrittverfahren. G1121 (32 m tief) ist in Flügel
+   von 14,85 m geteilt.
+ 7 Prüfer erkennt 1–3 nicht (mittel) – BEHOBEN für 1–3 (D4 mit Terrassen, D6, D7). Neue Lücken → Teil 3.
+ 8 Kappen-Plateau ungeprüft (mittel) – BEHOBEN. skelett_genau hat keine Kappe mehr; 0 flache Flächen über der Traufe; D7 und D9 begrenzen.
+ 9 Rand halb umgebaut (gering) – BEHOBEN in der Probe. baue() nimmt ganze Häuser; an allen Häusern, die eine Probestelle berühren, 0 flache Teile
+   (G455, G466 jetzt ganz gedeckt). Bis 15 m außerhalb noch 14 flache Teile (G900188, G1120, G446 u. a.) – Sache der Stadt.
+10 Hallen flach mit Oberlicht-Kästen (gering) – BLEIBT (beschlossen). d_halle pixelgleich mit Probe 1.
+11 Zacke in der Hof-Traufe d_nord_flach (gering) – KEIN BEFUND. Der Ausschnitt (x≈150–450, y≈220–380) sieht aus wie in Probe 1; die Linie ist der
+   Umriss von Graten dahinter. In den Daten liegen alle Traufen auf 0 m, Nähte ≤ 2 mm.
+12 Walm zur Baulücke statt Brandwand (gering) – OFFEN, eine Frage der Daten. Walme an freien Enden gibt es weiter (z. B. G459: Walm über 13 m Kante,
+   nächstes Haus 11 m entfernt). Das ist richtig, solange die Lücke gewollt ist.
+13 SB7 nicht nachgeführt, keine Vorbildbilder (gering) – OFFEN. stadtbau-regeln.md SB7 (Fassung 16) sagt noch „Dach-Vierecke … flacher Zwickel zum
+   Hof“; in art/vorbilder/ liegt kein Dachvorbild.
+14 Schräger Kasten auf dem Grünstreifen (gering) – ERKLÄRT. Das ist BL024 (ladenbau „bude“, 8 m², 4,9–7,6 m), nach Regel flach. Kein Dachbefund.
+
+TEIL 2 – Was davon gibt es in echt nicht? (neu)
+N1 Eckhäuser ohne Firste an beiden Straßen. Entscheidung des Projektinhabers: „Firste an beiden Straßen, an der Rundung Walm“.
+   – G2827 ist das eigentliche runde Eckhaus (Rundung im Südwesten, 7 Stücke). Firste: nur 6,7 m parallel zur Weststraße. An der 20 m langen
+     Südost-Straße gibt es keinen First, nur eine große Walmfläche bis zur Spitze. Die Rundung als Walmfächer stimmt.
+     Bild: d_nord_ecke rechts, graues Dach (x≈640–870, y≈135–250).
+   – G439 hat zwei Straßenfronten: Nordost, gebogen, 12,6 m in 4 Stücken; Südost, 20 m. Waagrechter First nur 0,7 m. Entlang Südost läuft ein
+     „First“, der von 3,9 m auf 2,4 m sinkt und wieder auf 3,4 m steigt; an der Nordost-Front gibt es keinen First.
+     Bild: d_nord_ecke Mitte (x≈375–575, y≈160–240), Umriss wie ein „M“ mit zwei Höckern.
+   In echt: Ein Eckhaus trägt an jeder Straße einen durchgehenden First gleicher Höhe; die Firste treffen sich an der Ecke mit Grat und Kehle.
+   Ursache (Code): Bauzettel-Punkt 5 („Bogen an der Ecke … als zwei Flügel entlang der Straßen gedeckt“) ist in daecher.py nicht umgesetzt. Der Code
+   erkennt weder Bögen noch Straßenfronten (stand-l2 strassenraum wird nicht gelesen); jedes Eckhaus bekommt nur das allgemeine Skelett.
+N2 Höcker und Stufe am Hof-Schnitt G1121 (neues tiefes Haus). hof_fluegel schneidet quer zum umschreibenden Rechteck, nicht quer zum Flügel. Der obere
+   Schnitt steht schräg (rund 62° zum Flügel), die Schnittwand ist 15,8 m lang statt 14 m. Folgen:
+   – Der Giebel steigt auf 6,23 m, der First liegt bei 5,87–5,9 m: ein Höcker von 0,33–0,36 m.
+   – Die Gipfel der beiden Hälften liegen 0,96 m auseinander, deshalb gibt es zwischen beiden Dächern am Schnitt eine Stufe von bis zu 0,68 m.
+     Am unteren Schnitt ist der Unterschied 0,00 m.
+   – An beiden Schnitten ist eine helle Linie zu sehen: die 2-cm-Fuge zwischen den Hälften.
+   Bild: d_tief oben Mitte (x≈595–610, y≈150–160) Kerbe im First; helle Linien x≈550–610, y≈150–200 und x≈350–420, y≈170–240.
+   In echt: Eine Brandwand steht rechtwinklig zur Straße. Beide Dächer stoßen an ihr in gleicher Höhe an, oder die Wand ragt sichtbar über beide hinaus.
+   Ein schräger Schnitt mitten durch den Flügel mit zwei versetzten Gipfeln kommt so nicht vor. Abweichung vom Bauzettel: Dort steht Punkt 4,
+   „Schnitt entlang der Hofseite des Straßenflügels … an der Ecke Grat und Kehle“; gebaut ist ein Ring um einen Hof, quer in zwei U-Stücke
+   geteilt, mit Giebeln. Im Bauzettel ist das nicht als Abweichung vermerkt.
+N3 Der Hof von G1121 hat keinen Zugang und ist ein Schacht. Gemessen:
+   – 31,6 m², dreieckig, größter Innenkreis 4 m;
+   – rundum 15 m hohe Wände (6,4–21,4 m), 14 m von jeder Außenwand entfernt;
+   – keine Durchfahrt und kein Durchgang; im Hof liegt kein Körper.
+   SB7 (17.11., 14:03): „jeder Hof braucht einen Zugang (Hausflur oder Durchgang im Vorderhaus)“ – nicht erfüllt. In echt ist das ein Lichtschacht,
+   kein Hof; der Berliner Mindesthof von 5,34 × 5,34 m (Bauordnung 1853) ist größer – die Zahl ist aus dem Gedächtnis, nicht nachgelesen.
+   Wände zum Hof: In den Daten sind sie da (beide Körper sind U-Formen, der Motor zieht Wände um p). Im Bild habe ich sie nicht geprüft, der Hof ist
+   in d_tief kaum zu sehen.
+   Daten: Beide Hälften tragen bewohner 154 und wohnungen 81. bevoelkerung3.py nimmt das Maximum je Haus, also wird nichts doppelt gezählt.
+   Die Grundfläche sinkt von 1 642 auf 1 606 m².
+N4 hof_fluegel greift nur bei sehr tiefen Häusern (Hinweis zur Stadt). Die Teilung braucht nach 14 m Flügeltiefe noch einen Hof von mindestens 20 m²,
+   das Haus muss also rund 30 m tief sein. Gemessen an stadt-haeuser/haeuser.json: 11 Dachgruppen sind tiefer als 16 m; 10 davon lassen sich so
+   nicht teilen (z. B. G3, G1100, G1238, G1294, G1304) und behalten ein Dach, das tiefer als 16 m ist. Nur G1121 geht – genau das Haus der Probe.
+   Den häufigen Fall (16–30 m tief) zeigt die Probe nicht.
+N5 Firstsenken um 1 m: Der First eines Hauses sinkt zwischen zwei Gipfeln ab.
+   – G1104: 1,06 m (Höcker 3,24 m am Teil-Giebel zu G1120, Sattel 2,18 m, First 3,81 m);
+   – G439: 0,99 m;
+   – G900144: 0,96 m (Halbkegel an der Rundung neben dem Giebel, 5,28 m, Sattel 4,32 m, First 5,35 m);
+   – G1121: 0,39 m.
+   Unter 0,2 m bei 9 weiteren Häusern, das ist kaum sichtbar.
+   In echt läuft der First eines Hauses ohne Sattel durch. Ursache: gleiche Neigung über unregelmäßigen Grundrissen – Kerben der Rückseite,
+   Teil-Brandwände, Rundungen.
+N6 Teil-Brandwand. Wo der Nachbar nur einen Teil einer geraden Wand deckt, entsteht eine Dachfläche ohne eigene Traufe. Sie fällt längs der Wand bis
+   zum Ende des Nachbarn: G470 23,4 m², G2827 23,1 m², G900144 17,2 m², G1104 10,6 m². Wirkt wie ein angeschnittener Walm. Nicht sicher, dass es das
+   in echt nicht gibt; zusammen mit N5 ist es auffällig.
+N7 Loch im Dach von G900175 bei (1012,9 | 1186,2): 0,067 m², bis 7 cm breit, 1 m lang, am First.
+N8 Drei Splitter von 0,07–0,10 m² (G900143, G467, G466). Der Bauzettel nennt als Grenze 0,2 m².
+N9 Die Terrasse von G439 hat ihr Geländer auch an der höheren Wand von G440 (Terrasse 19,95 m, G440 bis 23,6 m). Ein Geländer vor einer Wand gibt es
+   in echt nicht.
+N10 G2827 hat nach dem Neudecken noch dach = „flach“ – das Feld ist nicht nachgeführt. Nur als Datenfeld genannt, die Farbe ist nicht bewertet.
+N11 T-Stellen: 11 Stellen, an denen ein Flächenpunkt auf der Kante der Nachbarfläche liegt, ohne Gegenpunkt (G900163 4, G466 2, G467 2, G900143 2,
+   G459 1). Geometrisch dicht (≤ 2 mm); beim Zeichnen können Pixel-Risse entstehen – nicht gemessen.
+N12 Bildrunde: d_ost_fluegel zeigt in der Anzeige „Feld 273, 571 · Altstadt“ – das ist der Wert des Bilds davor. Das Bild selbst ist bis auf
+   30 × 12 px gleich wie in Probe 1 (die Stelle ist unverändert).
+Ohne Befund: 7 Pultdächer (unverändert), 3 Terrassen mit Geländer, Hallen mit Oberlicht, Altstadt G53 (2 Giebel, eben), Rundung als Walmfächer
+(G2827, G1121, G900144), keine Traufe zum Nachbarn, keine Fläche über 16 m Tiefe.
+
+TEIL 3 – Prüft pruef_daecher.py, was er verspricht?
+Bestätigt: D3 (eben), D4 (Terrassen zählen), D6 innerhalb eines Körpers und D9 stimmen mit meinen Messungen überein. D9 ist für ein gerades Skelett
+genau, weil die Höhe der Tiefe entspricht.
+Lücken (jede lässt einen echten Fehler der Probe durch):
+ a) D7 prüft nur die Form des Giebels: einen Gipfel und nicht steiler als das Dach. Der Bauzettel verlangt „höchster Punkt … auf dem First (±5 cm)“;
+    das prüft D7 nicht. Deshalb bleibt der Höcker von 0,36 m bei G1121 unentdeckt (N2). Die Gegenprobe zu D7 setzt nur einen Punkt auf die Kappe
+    und prüft die Logik des Profils nicht.
+ b) D6 vergleicht nur Flächen innerhalb eines Körpers. Die Stufe von 0,68 m zwischen den beiden Hälften von G1121 sieht er nicht (N2).
+ c) D10 zählt nur „≥ 5 Flächen an genau einem Punkt“. Im Skelett haben Knoten fast immer drei Flächen, Spitzen zerfallen in nahe Knoten. Deshalb
+    bestehen G439 (Walm ohne First) und G2827. Den Bauzettel-Teil „an jeder Straßenkante eine Traufe“ und die Entscheidung „Firste an beiden
+    Straßen“ prüft er gar nicht; Straßen liest der Prüfer nicht (N1).
+ d) D8 hat die Grenze 0,05 m² statt der 0,2 m² des Bauzettels (N8).
+ e) D2 lässt 0,5 m² oder 0,5 % daneben zu, bei G1121 also 4,9 m². Das Loch von G900175 (N7) bleibt unentdeckt.
+ f) Es fehlen ganz: Firstsenke und mehrere Gipfel (N5), Hofgröße und Hofzugang (N3), Stufen zwischen Körpern desselben Hauses (N2).
+ g) D1 sieht nur Körper, die die Probe schneiden; der Generator deckt aber ganze Häuser. In der Probe ohne Folge (eigene Messung: 0 flache Teile).
+
+TEIL 4 – Urteil (nur die Probestellen)
+Baureif für die Stadt: NEIN.
+Die alten schweren Fehler sind behoben: Spitzen, Spalten, Walm zur Terrasse, Splitter, Tiefe. Pultdächer, Terrassen, Hallen und Altstadt sind ohne
+Befund. Es fehlen aber:
+ – die Entscheidung „Eckhaus mit Firsten an beiden Straßen“ (N1, Bauzettel-Punkt 5 ist nicht gebaut);
+ – ein sauberes tiefes Haus: Am Schnitt gibt es Höcker und Stufe, der Hof hat keinen Zugang (N2, N3);
+ – und der Prüfer sieht N1–N3 nicht.
+Vor dem Bau der Stadt nötig:
+ – Eckhäuser als zwei Flügel entlang der Straßen;
+ – Schnitt rechtwinklig zum Flügel, Hof mit Zugang (oder kein geschlossener Ring);
+ – Prüfer: D7 gegen den First, D6 über alle Körper eines Hauses, D10 über Straßenfronten oder Firstlänge, D8 mit 0,2 m², Firstsenke;
+ – dann eine neue Probe, möglichst mit einem Haus von 16–30 m Tiefe (N4).
+
+Befunde
+ 1. N1 – d_nord_ecke rechts (x≈640–870, y≈135–250) und Mitte (x≈375–575, y≈160–240): Eckhäuser G2827 und G439 ohne Firste an beiden Straßen; G439 mit zwei Höckern. Entscheidung des Projektinhabers nicht umgesetzt (Bauzettel-Punkt 5 fehlt im Code). – hoch
+ 2. Teil 3 a–c: Der Prüfer erkennt N1, N2 und N3 nicht (D7 nicht gegen den First, D6 nicht über Körper hinweg, D10 nur bei Punktspitzen, kein Hof). „DÄCHER: ok“ trotz Befund 1, 3, 4. – hoch
+ 3. N2 – d_tief oben Mitte (x≈595–610, y≈150–160): schräger Hof-Schnitt bei G1121; Giebel 0,36 m über dem First, Stufe bis 0,68 m zwischen den Hälften, helle Fugen. – mittel
+ 4. N3 – G1121: Hof von 31,6 m², 4 m breit, 15 m hohe Wände, ohne Zugang (gegen SB7 „jeder Hof braucht einen Zugang“). – mittel
+ 5. N5 – Firstsenken um 1 m bei G1104, G439, G900144 (G1121 0,39 m). – mittel
+ 6. N4 – hof_fluegel teilt in der Stadt nur 1 von 11 tiefen Häusern; der Fall 16–30 m Tiefe ist nicht in der Probe (Hinweis zur Stadt). – mittel
+ 7. Abweichung ohne Vermerk: tiefes Haus als Ring mit Giebeln statt Bauzettel-Punkt 4 (Flügel mit Grat und Kehle); Bauzettel nicht nachgeführt. – gering
+ 8. N6 – Teil-Brandwände: Dachflächen ohne Traufe fallen längs der Wand (G470, G2827, G900144, G1104). – gering
+ 9. N7 – Loch 0,067 m² im First von G900175. – gering
+10. N8 – drei Splitter von 0,07–0,10 m²; D8 prüft 0,05 statt 0,2 m². – gering
+11. N9 – Geländer der Terrasse von G439 an der höheren Wand von G440. – gering
+12. Alt 12 und 13 – Walm an Baulücken (Datenfrage); SB7 nicht nachgeführt, kein Dachvorbild in art/vorbilder/. – gering
+13. N10–N12 – dach = „flach“ bei G2827; 11 T-Stellen; d_ost_fluegel mit der Anzeige des Bilds davor. – gering
+
+Was der Projektinhaber beitragen kann: d_nord_ecke und d_tief ansehen und entscheiden, ob (1) Eckhäuser wirklich als zwei Flügel mit Firsten an beiden
+Straßen kommen sollen, auch beim Keil G2827, und (2) ob der Hof im tiefen Haus einen Zugang (Durchgang) braucht oder als Lichtschacht genügt.

@@ -1807,3 +1807,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Zweiter Prüfer zur Probe (Auftrag 2026-11-18-2300): nicht baureif (Spitzen, Spalten, kein Giebel zur Terrasse, Zeltdach am runden Eckhaus).
 - Auswahl: **Echtes Skelett neu** (Verfahren mit Ereignissen, Prüfung vorher um Nähte, Giebelprofil, Terrassen); **tiefe Häuser in Flügel teilen** (bis 16 m, SB7); **Hallen bleiben flach** mit Lichtband; **rundes Eckhaus: Firste an beiden Straßen**, an der Rundung Walm.
 
+
+## 19.11.2026, 00:16 – Dächer Probe 2 (Neubau mit Paket) geprüft (Auftrag 2026-11-18-2343)
+- Probe 2 an 7 Stellen ohne Befund in D1–D10; ganze Stadt nur gemessen: 5 s, 0,66 MB Dachdaten, 52 Befunde.
+- Zweiter Prüfer (00:14): nicht baureif – Eckhäuser mit Firsten an beiden Straßen fehlen (Bauzettel Punkt 5 nicht gebaut), tiefes Haus mit schrägem Hof-Schnitt und Hof ohne Zugang, Prüfer-Lücken. Paket `ladybug-geometry-polyskel` steht unter AGPL-3.0 – Frage an den Projektinhaber.
