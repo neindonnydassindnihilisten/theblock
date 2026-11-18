@@ -20140,14 +20140,14 @@
     },
     {
      "nr": 9,
-     "text": "Verkehr in der Spieldatei an vier Sprungpunkten „Test: Verkehr – …“",
+     "text": "Verkehr und Fußgänger in der Spieldatei an sieben Sprungpunkten „Test: Verkehr – …“ und „Test: Fußgänger – …“",
      "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
-       "befehl": "tail -1 art/karte3/verkehr-motor-messung.txt",
+       "befehl": "grep -c 'VERKEHR MOTOR: ok' art/karte3/verkehr-motor-messung.txt",
        "erwartet": [
-        "VERKEHR MOTOR: ok"
+        "1"
        ]
       }
      ]
@@ -20218,6 +20218,62 @@
       {
        "art": "befehl",
        "befehl": "grep -c '^## Quellen\\|^## Annahmen' docs/plan/bauzettel-fahren-k3.md",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 15,
+     "text": "Fußgänger-Rohbau auf dem Gehwegnetz (src/k3/fuss.js) mit Test: 36 Läufe zu 10 min ohne Anfahren, ohne Losgehen bei Rot, ohne Auftauchen oder Verschwinden im Bild; Gegenprobe schlägt an",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -2 art/karte3/fuss-messung.txt | head -1",
+       "erwartet": [
+        "FUSS: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 16,
+     "text": "Fußwege queren Fahrbahnen nur über Übergänge (79 Wege geteilt); Prüfer G3 misst auch Fußwege (F57)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Fußwege (und kurze Gehweg-Enden) queren' tools/karte3/gehwege3.py",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 17,
+     "text": "Spieldatei bekommt das volle Spurnetz (F58); Motor-Test vergleicht Netz in der Datei mit dem vollen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Netz in der Datei' art/karte3/verkehr-motor-messung.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 18,
+     "text": "Freigaberegel G13 für lange Fahrzeuge an nahen Bögen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"'G13'\" src/k3/verkehr.js",
        "erwartet": [
         "2"
        ]

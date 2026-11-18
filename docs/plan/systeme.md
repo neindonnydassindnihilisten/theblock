@@ -45,7 +45,7 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 | Läden und Betriebe (Lage, Namen) | **K3 ◐** (342 Läden, Prüfung L1–L22 ohne Befund) | `tools/karte3/laeden.py` |
 | Sonderbauten, Läden, Orte mit Art und Besitzer, Bäume, Zäune | **PLAN** | Lieferung C; `bauzettel-laeden-karte3.md` (Fragen offen) |
 | Spurnetz, Ampeln (Phasen), Parkplätze am Bordstein | **K3 ◐** (18.11. nachts; V4: 10 enge Bögen, V5b: 91 Vorfahrten nach Nummer) | `tools/karte3/spurnetz3.py` → `art/karte3/spurnetz.json`; Prüfer `pruef_spurnetz3.py` |
-| Gehwegnetz mit Übergängen (Ampel-Übergänge mit Phase) und Türen | **K3 ◐** (18.11. nachts, nur Daten) | `tools/karte3/gehwege3.py` → `art/karte3/gehwege.json`; Prüfer `pruef_gehwege3.py` ohne Befund | Fußgänger laufen noch nicht |
+| Gehwegnetz mit Übergängen (Ampel-Übergänge mit Phase) und Türen | **K3 ◐** (18.11. nachts, nur Daten) | `tools/karte3/gehwege3.py` → `art/karte3/gehwege.json`; Prüfer `pruef_gehwege3.py` ohne Befund | Fußgänger laufen darauf (`src/k3/fuss.js`, Test `k3-fuss.cjs`), als Puppen in der Spieldatei |
 | Haltestellen, Straßenbahn | **–** für Karte 3 | |
 | Kaufbare Grundstücke, Reviere, Treffpunkte, Bewohner je Haus | **–** für Karte 3 | Orte und Zahlen in den System-Docs sind Karte 2 |
 | Karte 2 (Entwürfe 12–16, Generator, Prüfer, Editor) | **K2** eingefroren | `presets/`, `tools/stadtgen.py` |

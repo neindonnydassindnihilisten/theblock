@@ -1,5 +1,10 @@
-Test: Verkehr – Ampel {"autos":17,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":1813,"uhr":"08:30","haengt":0}
-Test: Verkehr – Vorfahrt {"autos":18,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":3622,"uhr":"09:00","haengt":0}
-Test: Verkehr – Kreisel {"autos":20,"nah":11,"zus":0,"ohne":0,"imBild":0,"runde":5431,"uhr":"09:30","haengt":0}
-Test: Verkehr – rechts vor links {"autos":13,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":7242,"uhr":"10:00","haengt":0}
+Netz in der Datei {"gegen":1218,"einspurig":26,"nahLang":1412,"segmente":4907,"parken":6974} voll {"gegen":1218,"einspurig":26,"nahLang":1412,"segmente":4907,"parken":6974}
+Test: Verkehr – Ampel {"autos":17,"nah":12,"zus":0,"ohne":0,"imBild":0,"runde":1813,"uhr":"08:30","haengt":0,"leute":16,"gezeichnet":10,"angefahren":0,"beiRot":0}
+Test: Verkehr – Vorfahrt {"autos":18,"nah":14,"zus":0,"ohne":0,"imBild":0,"runde":3625,"uhr":"09:00","haengt":0,"leute":20,"gezeichnet":16,"angefahren":0,"beiRot":0}
+Test: Verkehr – Kreisel {"autos":19,"nah":11,"zus":0,"ohne":0,"imBild":0,"runde":5436,"uhr":"09:30","haengt":0,"leute":19,"gezeichnet":18,"angefahren":0,"beiRot":0}
+Test: Verkehr – rechts vor links {"autos":14,"nah":5,"zus":0,"ohne":0,"imBild":0,"runde":7246,"uhr":"10:00","haengt":0,"leute":38,"gezeichnet":28,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Übergang ohne Ampel {"autos":14,"nah":5,"zus":0,"ohne":0,"imBild":0,"runde":9057,"uhr":"10:30","haengt":0,"leute":24,"gezeichnet":17,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Ampel-Übergang {"autos":17,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":10867,"uhr":"11:01","haengt":0,"leute":29,"gezeichnet":22,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Fußweg über die Straße {"autos":18,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":12675,"uhr":"11:31","haengt":0,"leute":16,"gezeichnet":15,"angefahren":0,"beiRot":0}
 VERKEHR MOTOR: ok
+rc 0

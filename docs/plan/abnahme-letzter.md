@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht"
 
-**11 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**15 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -14,12 +14,16 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | 6 | Gehwegnetz mit Übergängen und Türen, Prüfer G1–G7 | ✔ erfüllt | Gehwege: in Ordnung |
 | 7 | Bevölkerung als Daten (2 490 Benannte, Tagespläne), Prüfer B1–B12; ferne Stufe über eine Spielwoche | ✔ erfüllt | Bevölkerung: in Ordnung |
 | 8 | Verkehr um den Spieler: 38 Läufe zu 10 min ohne Zusammenstoß, ohne Auftauchen/Verschwinden im Bild, ohne Rot, ohne unmögliche Bremsung | ✔ erfüllt | sauber |
-| 9 | Verkehr in der Spieldatei an vier Sprungpunkten „Test: Verkehr – …“ | ✔ erfüllt | VERKEHR MOTOR: ok |
+| 9 | Verkehr und Fußgänger in der Spieldatei an sieben Sprungpunkten „Test: Verkehr – …“ und „Test: Fußgänger – …“ | ✔ erfüllt | 1 |
 | 10 | Zweiter Prüfer Simulation (02:00): Befunde behoben oder als Frage offen; Fehler F56 in die Fehlerliste | ✔ erfüllt | 1 |
 | 11 | Ladetest der Hauptspieldatei | ✔ erfüllt | LADETEST: ok |
 | 12 | Dev-Buch | ○ offen | auf Wunsch des Projektinhabers später (00:52: „Devbuch usw. später“) |
 | 13 | Rechenzeit des Verkehrs gemessen (ohne Grafik) | ✔ erfüllt | LEISTUNG: ok |
 | 14 | Bauzettel Fahren als Entwurf (nicht gebaut, zum Okay) | ✔ erfüllt | 2 |
+| 15 | Fußgänger-Rohbau auf dem Gehwegnetz (src/k3/fuss.js) mit Test: 36 Läufe zu 10 min ohne Anfahren, ohne Losgehen bei Rot, ohne Auftauchen oder Verschwinden im Bild; Gegenprobe schlägt an | ✔ erfüllt | FUSS: ok |
+| 16 | Fußwege queren Fahrbahnen nur über Übergänge (79 Wege geteilt); Prüfer G3 misst auch Fußwege (F57) | ✔ erfüllt | 1 |
+| 17 | Spieldatei bekommt das volle Spurnetz (F58); Motor-Test vergleicht Netz in der Datei mit dem vollen | ✔ erfüllt | 1 |
+| 18 | Freigaberegel G13 für lange Fahrzeuge an nahen Bögen | ✔ erfüllt | 2 |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -40,4 +44,4 @@ Auftrag im Wortlaut: „Ich mache erstmal Feierabend, mach du aber ruhig weiter.
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-0048 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 26 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „mach du aber ruhig weiter. Auch mit Fehlertests usw. bis mor“ (00:48) für 28 gesperrte Dateien |

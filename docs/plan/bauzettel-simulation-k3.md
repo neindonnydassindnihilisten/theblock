@@ -12,9 +12,10 @@
 | **Bevölkerung** | `tools/karte3/bevoelkerung3.py` → `art/karte3/bevoelkerung.json` | Zahlen je Haus (82 987 Bewohner, Arbeitsplätze) und 2 490 Benannte mit Alter, Lage, Wohnung, Arbeit, Dienst (auch über Mitternacht), Auto mit Nachtparkplatz, Gruppe, Stammorten, drei nahen Orten im Freien und Tagesplan für Werktag, Samstag, Sonntag | `python3 tools/karte3/pruef_bevoelkerung3.py` (B1–B12, `--gegenprobe`) |
 | **Benannte, ferne Stufe** | `src/k3/leute.js` | Lage und Tätigkeit jeder Person zu jeder Spielzeit aus dem Plan; Zähler je Ort | `node test/k3-leute.cjs` (eine Spielwoche) |
 | **Verkehr** | `src/k3/verkehr.js` | Autos auf Spuren und Bögen, Abstand nach IDM, Freigabe am Knoten (Ampel mit Gelb, Vorfahrt, Lücke mit Anfahrzeit, Kreuzung freihalten, Freiraum in der Welt, Gasse einspurig), Freigabe verfällt, Stau-Löser, Spurwechsel gleitet 1,5 s, Fahrten mit Ein- und Ausparken, Laster meiden Wohnstraßen; Blase um den Spieler (San Andreas, Wagenklasse nach Gegend); Spieler als Hindernis im Kern | `node test/k3-blase.cjs`, `node test/k3-verkehr.cjs`, `node test/k3-verkehr-motor.cjs` |
+| **Fußgänger** (neu 03:25) | `src/k3/fuss.js` | Läufer auf dem Gehwegnetz um den Spieler (Spalte „leute“ aus San Andreas × Gehweg-Meter), rechts halten, gehen auch in Häuser; Ampel-Übergang nur bei Fußgänger-Grün, ohne Ampel nur, wenn jedes nahende Auto mit 2,5 m/s² halten kann; auf dem Übergang sind sie für Autos ein Hindernis (Autos halten vor dem Rest ihres Wegs) | `node test/k3-fuss.cjs` (6 Stellen × 3 Uhrzeiten × 2 Saaten zu 10 min, `--gegenprobe`) |
 | **Einbau ins Spiel** | `tools/welt_motor.html` (nur mit `D.k3v`), `tools/karte3/welt3.py` (`VERKEHR3=`), `tools/karte3/stadt.py` | Verkehr als Kästen, geparkte Autos am Bordstein, Sprungpunkte „Test: Verkehr – Ampel / Kreisel / Vorfahrt / rechts vor links“; `?uhr=8`, `?dichte=1.5` | Ladetest, Verkehr im Motor |
 
-**Nicht gebaut:** Ampelmasten und Lichter, Blinker, Bremslichter; Fußgänger auf dem Gehwegnetz (die Passanten aus Karte 2 laufen weiter ohne Netz); Benannte im Spiel sichtbar; nahe Stufe mit Fahrphysik; Bus, Straßenbahn, Lieferwagen, Polizei; Schulen (Schüler gehen „auswärts“).
+**Nicht gebaut:** Ampelmasten und Lichter, Blinker, Bremslichter; Zebrastreifen; Ausweichen der Fußgänger untereinander und vor dem Spieler; Benannte im Spiel sichtbar; nahe Stufe mit Fahrphysik; Bus, Straßenbahn, Lieferwagen, Polizei; Schulen (Schüler gehen „auswärts“).
 
 ## 2. Verbindungen (Regel 7; ergänzt `verbindungen.md`, Abschnitt 10)
 | Ding | verbunden mit | darf nie passieren | gemessen |
@@ -26,6 +27,7 @@
 | Bevölkerung → Verkehr | Auto und Nachtparkplatz je Person | Auto ohne Platz; Platz doppelt | B10 (die Fahrten der Benannten fahren noch nicht als Autos) |
 | Häuser → Spurnetz, Gehwege | Einfahrten sperren Parkplätze; Türen am Gehweg | Spur oder Gehweg durch ein Haus; Parken vor der Einfahrt | V10, V12, G4, G1 |
 | Spurnetz ↔ Gehwege | Übergänge an jedem Arm, an Ampeln mit der Phase, in der der Arm Rot hat | Gehweg über die Fahrbahn außerhalb eines Übergangs | G3, G5 |
+| Fußgänger ↔ Verkehr | Läufer auf einem Übergang als Strecken-Hindernis (Blick 50 m voraus über Spur → Bogen → Ausfahrt); `querFrei` vor dem Losgehen | angefahren; Losgehen bei Rot; Läufer neben dem Übergang auf der Fahrbahn | `k3-fuss.cjs` |
 | Spieler ↔ Verkehr | Spieler als Hindernis im Kern (auch im Bogen voraus); Verkehrsautos versperren dem Spielerauto den Weg | Auto fährt durch den Spieler; Auto entsteht oder verschwindet im Bild | `k3-blase.cjs`, `k3-verkehr-motor.cjs` |
 
 ## 3. Entschieden nach Vorschlag (18.11. nachts) – einzeln kippbar
@@ -41,6 +43,10 @@
 10. **Ampeln:** Grünzeiten aus S8 (10/6/8 s), Gelb 3 s am Ende des Grüns, Räumen 3 s, Umlauf 22 s; Ampeln unter 150 m laufen versetzt um die Fahrzeit (einfache Grüne Welle). Der Umlauf ist **spielgerecht kurz**; echte Umläufe liegen bei 60–90 s (zweiter Prüfer) – Frage an dich.
 11. **Belegung um den Spieler:** San Andreas popcycle je Gegendart × Straßendichte (Spurmeter im Umkreis 120 m ÷ 1 200, eigene Eichung); Wagenklasse nach den Leuten der Gegend (cargrp), dazu Taxi 8 %, Zweirad 4 %, groß 3 %. Erzeugt im Ring 110–230 m außer Sicht (ein Drittel parkt aus), nicht vor einer Kreuzung; entfernt ab 260 m oder stehend über 5 s ab 120 m, nie an der roten Ampel, beides nur ungesehen.
 12. **Draußen:** jede Person hat drei nahe Orte im Freien (Grünflächen ab 0,3 ha, Platz der Korbfreunde, Markt, Festplatz).
+
+13. **Fußgänger** (03:25): Zahl nach San Andreas („leute“) × Gehweg-Meter im Umkreis 140 m ÷ 1 500 (eigene Eichung); erzeugt ungesehen im Ring 70–140 m, entfernt ungesehen ab 160 m; gehen 1,1–1,6 m/s und 0,3–0,8 m rechts der Linie; Tür 8 %, Übergang 60 % Gewicht gegen Gehweg; nach 40 s ohne Lücke umdrehen. Fußwege aus dem Lageplan bekommen an jeder Fahrbahn einen Übergang (`gehwege3.py`; 79 Wege – vorher liefen sie ohne Übergang über die Straße, der Prüfer G3 nahm Fußwege aus).
+
+14. **Lange Fahrzeuge an Knoten (G13):** Bögen am selben Knoten unter 3,6 m Abstand, die keine Feinde sind, sperren einander, wenn einer der beiden Wagen über 6 m lang ist (Lkw-Sehne schneidet die Kurve; gefunden im Fußgänger-Test). Grenze 3,6 m eigene Wahl: Lkw 2,4 m + Pkw 1,75 m halbe Breiten plus Ausschwenken.
 
 ## 4. Woran fertig (Stand 18.11., 02:49; Messwerte in `art/karte3/*-pruefung.txt`, `art/karte3/verkehr-blase-messung.txt`)
 | Prüfung | Soll | Ist |

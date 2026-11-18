@@ -37,7 +37,7 @@ Gewerbe                22 Uhr Saat 2: Soll 12.0 Ist 11.3 Autos, Zusammenstöße 
 Fahrt Nordwest-Chaussee → Kaistraße, Saat 1: Soll 8.3 Ist 7.2, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0
 Fahrt Nordwest-Chaussee → Kaistraße, Saat 2: Soll 8.3 Ist 7.2, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0
 
-38 Läufe zu 10 min in 49 s. Summe: {"zusammenstoss":0,"streift_geparkt":0,"im_bild_erzeugt":0,"im_bild_weg":0,"im_bild_eingeparkt":0,"lang":0,"laeufe":38,"rot_gefahren":0,"harte_bremsung":0,"ueber45":7}
+38 Läufe zu 10 min in 53 s. Summe: {"zusammenstoss":0,"streift_geparkt":0,"im_bild_erzeugt":0,"im_bild_weg":0,"im_bild_eingeparkt":0,"lang":0,"laeufe":38,"rot_gefahren":0,"harte_bremsung":0,"ueber45":7}
 ok     Zusammenstöße 0 (Rechtecke in der Welt)
 ok     kein fahrendes Auto streift ein geparktes
 ok     im Bild erzeugt 0 (selbst gemessen)
@@ -45,3 +45,4 @@ ok     im Bild verschwunden 0
 ok     kein Auto wartet über 2 min
 ok     bei Rot in die Kreuzung 0
 ok     unmögliche Bremsung (über 9,5 m/s²) 0
+rc 0

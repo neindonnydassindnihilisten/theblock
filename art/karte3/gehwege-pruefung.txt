@@ -1,4 +1,4 @@
-Gehwege Karte 3: 14002 Punkte, 18967 Kanten, 3455 Türen
+Gehwege Karte 3: 14062 Punkte, 19052 Kanten, 3455 Türen
 G1      0 
 G2      0 
 G3      0 

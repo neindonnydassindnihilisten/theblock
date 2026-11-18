@@ -26,14 +26,15 @@ def pruefe(G, SR, HAUS, LANES, N):
     for a, b, art, l, *z in G['kanten']:
         if art not in ('gehweg', 'ecke', 'weg'): continue
         L = LineString([P[a], P[b]])
-        if art == 'weg':                                                   # Fußwege: nur G4 (durch kein Haus)
+        if art == 'weg':                                                   # Fußwege: G4 (durch kein Haus) und G3 (keine Fahrbahn, auch nicht berühren: Abstand zur Spurmitte ab 1,2 m; Auftrag 2026-11-18-0048)
             for i in hb.query(L):
                 x = L.intersection(HAUS[int(i)]).length
                 if x > 0.3: E['G4'].append((a, b, art, round(x, 1))); break
+            if any(L.distance(LANES[int(i)]) < 1.2 for i in lb.query(L.buffer(1.2))): E['G3'].append((a, b, art, P[a]))
             continue
         aus = L.difference(SRb).length
         if aus > 0.5: E['G2'].append((a, b, art, round(aus, 1)))
-        if any(L.crosses(LANES[int(i)]) for i in lb.query(L)): E['G3'].append((a, b, art, P[a]))
+        if any(L.crosses(LANES[int(i)]) or L.distance(LANES[int(i)]) < 1.2 for i in lb.query(L.buffer(1.2))): E['G3'].append((a, b, art, P[a]))   # kreuzt oder liegt in der Spur (seit Auftrag 2026-11-18-0048 auch „liegt darin“)
         for i in hb.query(L):
             x = L.intersection(HAUS[int(i)]).length
             if x > 0.3: E['G4'].append((a, b, art, round(x, 1))); break

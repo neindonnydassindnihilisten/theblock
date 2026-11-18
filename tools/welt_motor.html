@@ -268,7 +268,7 @@ function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!block
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
 const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6};
 let AL=null;
-function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(typeof imAuto!=='undefined'){imAuto=null;LEUTE.length=0;k3sprung();if(VK){VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}}}
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
 function karoZeig(){let e=document.getElementById('karo');if(!e){e=document.createElement('div');e.id='karo';e.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#efe9dc;border:1.5px solid #222;padding:6px 12px;font:15px Georgia,serif;z-index:9';document.body.appendChild(e)}e.textContent='Karo-Probe (Taste K): '+KARONAME[karoModus]}
 window.__karo=m=>{karoModus=m;karoZeig()};
@@ -448,13 +448,16 @@ function kasten(x,y,z,b,L,B,H,f){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=
 const MASS={};let VK=null,vkRest=0;
 if(D.verkehr&&window.Verkehr2){for(const f of D.verkehr.fz.fahrzeuge)MASS[f.id]=f;const{Sim,Blase}=window.Verkehr2;VK={sim:new Sim(D.verkehr.netz,{saat:1})};VK.bl=new Blase(VK.sim,D.verkehr.beleg,{stunde:+(Q.get('uhr')??14),sicht:+(Q.get('vsicht')??60),fahrzeuge:D.verkehr.fz});VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}
 // Verkehr Karte 3 (18.11., Auftrag 2026-11-18-0048): Fundament mit festem Spielschritt, Rechenkern src/k3/verkehr.js, Blase um den Spieler; nur wenn die Datei ihn mitbringt
-let K3W=null,K3V=null;
+let K3W=null,K3V=null,K3F=null,k3sprung=()=>{};
 function k3sicht(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d<60)return true;if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}
 if(D.k3v&&window.K3&&window.K3.Verkehr3){const{Verkehr,Blase}=window.K3.Verkehr3;K3W=new window.K3.Welt({saat:+(Q.get('saat')??1)});K3W.uhr.stelle(+(Q.get('uhr')??14));K3W.spieler={x:sp.x,y:sp.z,blick:0};
  K3V=new Verkehr(D.k3v.netz,{sichtbar:p=>k3sicht(p,K3W.spieler),neuesZiel:a=>{a.weg=[];a.ziel=null}});const BL3=new Blase(K3V,{beleg:D.k3v.beleg,viertel:D.k3v.viertel,sichtbar:k3sicht,faktor:+(Q.get('dichte')??1)});
  K3W.melde_an('blase','stadt',BL3);K3W.melde_an('verkehr','verkehr',K3V);K3V.zufall=K3W.zufall.strang('wunsch');
  for(const p of D.k3v.netz.parken)if(window.K3.wuerfel(p.id,K3W.uhr.tag)<.5)K3V.belegt.set(p.id,'fest');   // rund die Hälfte der Bordsteinplätze belegt (20:32 „etwas voller“), fest je Platz und Tag
- window.__k3=()=>({W:K3W,V:K3V,B:BL3})}
+ // Fußgänger auf dem Gehwegnetz (src/k3/fuss.js), Stufe 'leute' vor dem Verkehr; ?leute=0 schaltet sie ab, ?leute=2 doppelt so viele
+ if(D.k3f&&window.K3.Fuss){K3F=new window.K3.Fuss(D.k3f,K3V,{zufall:K3W.zufall.strang('fuss'),sichtbar:k3sicht,blase:BL3,faktor:+(Q.get('leute')??1)});K3W.melde_an('fuss','leute',K3F)}
+ k3sprung=()=>{for(const a of [...K3V.autos])K3V.entferne(a);BL3.z.n=0;if(K3F){K3F.leute.length=0;K3F.z.n=0}};   // nach einem Sprung die Umgebung auf einen Schlag füllen (außer Sicht, wie beim Start)
+ window.__k3=()=>({W:K3W,V:K3V,B:BL3,F:K3F,sprung:k3sprung})}
 // eigene Autos (stehen am Bahnhof und auf dem Stellplatz am Kesselhaus)
 const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||3.6,B:a[4]||1.5,H:a[5]||1.44,f:AFARBE[(i*3+1)%AFARBE.length],n:a[6]||'Auto'}));
 let imAuto=null,fTaste=false;
@@ -481,7 +484,10 @@ function verkehrSchritt(dt){if(K3W){K3W.spieler.x=sp.x;K3W.spieler.y=sp.z;K3W.sp
 // Passanten: einfache Geher auf dem Gehweg um den Spieler (dieselbe Figur, abgetönt). Ziel: nächste freie Gehwegzelle in Laufrichtung, an Kanten abbiegen.
 const LEUTE=[],LEUTE_MAX=+(Q.get('leute')??26);let leuteT=0,lz=7;const zuf=()=>(lz=(lz*16807)%2147483647)/2147483647;
 function gehwegBei(x,z){const t=typ(x,z);return t===2&&!blockiert(x,z,.3)}
-function leuteSchritt(dt){leuteT+=dt;
+const K3TON=[[.95,.86,.8],[.8,.82,.9],[.9,.9,.78],[.75,.86,.8],[1,.8,.78],[.86,.8,.95],[.8,.78,.74],[.96,.94,.9]];
+function leuteSchritt(dt){if(K3F){LEUTE.length=0;for(const m of K3F.leute){const q=K3F.lage(m),geht=!(K3F.K[m.e][2]==='uebergang'&&m.s===0&&!m.quert);if(geht)m.ph=(m.ph||0)+dt*7*m.v/1.3;
+   if(Math.abs(q.x-sp.x)+Math.abs(q.y-sp.z)>170)continue;LEUTE.push({x:q.x,z:q.y,b:Math.atan2(Math.cos(q.a),-Math.sin(q.a)),ph:m.ph||0,geht:geht?1:0,ton:K3TON[m.farbe%8],y:bodenY(q.x,q.y)})}return}   // Karte 3: Läufer aus dem Rechenkern, nur gezeichnet
+ leuteT+=dt;
  if(LEUTE.length<LEUTE_MAX&&leuteT>.2){leuteT=0;for(let v=0;v<8;v++){const w=zuf()*6.283,d=30+zuf()*50,x=sp.x+Math.cos(w)*d,z=sp.z+Math.sin(w)*d;if(!(x>3&&z>3&&x<WX-3&&z<WZ-3&&gehwegBei(x,z)))continue;LEUTE.push({x,z,b:zuf()*6.283,ph:zuf()*4,v:1+zuf()*.6,ton:[.82+zuf()*.3,.8+zuf()*.3,.78+zuf()*.34],warte:0,y:bodenY(x,z)});break}}
  for(let i=LEUTE.length-1;i>=0;i--){const p=LEUTE[i],d=Math.hypot(p.x-sp.x,p.z-sp.z);if(d>120){LEUTE.splice(i,1);continue}
   if(p.warte>0){p.warte-=dt;p.geht=0;continue}

@@ -376,13 +376,33 @@ KERN = ''
 if os.environ.get('VERKEHR3'):
     _N = json.load(open(os.environ['VERKEHR3'])); _r = lambda P: [[round(x, 1), round(y, 1)] for x, y in P]
     _netz = dict(knoten=[dict(id=k['id'], art=k['art'], regel=k['regel']) for k in _N['knoten']],
-                 richtungen=[dict(id=r['id'], von=r['von'], nach=r['nach'], tempo=r['tempo'], kreisel=r['kreisel'], ein=r['ein'], w=r['w'], kl=r['kl'],
-                                  spuren=[dict(i=q['i'], p=_r(q['p']), l=q['l'], d=q['d']) for q in r['spuren']]) for r in _N['richtungen']],
+                 # alle Felder der Richtung außer dem Straßennamen (18.11. nachts: hier fehlten 'kante' und 'einspurig' – im Spiel galten die Regeln der einspurigen Gassen nicht, Gegenverkehr stieß zusammen)
+                 richtungen=[dict({k: v for k, v in r.items() if k not in ('strasse', 'spuren')}, spuren=[dict(i=q['i'], p=_r(q['p']), l=q['l'], d=q['d']) for q in r['spuren']]) for r in _N['richtungen']],
                  boegen=[dict(id=b['id'], knoten=b['knoten'], von=b['von'], nach=b['nach'], art=b['art'], p=_r(b['p']), l=b['l'], tempo=b['tempo'], feinde=b['feinde'], weicht=b['weicht']) for b in _N['boegen']],
                  phasen=_N['phasen'], parken=[dict(id=q['id'], x=round(q['x'], 1), y=round(q['y'], 1), a=q['a'], richtung=q['richtung'], s=q['s']) for q in _N['parken']])
     _LG = json.load(open('art/karte3/lage.json'))
     D['k3v'] = dict(netz=_netz, beleg=json.load(open('daten/belegung-sa.json')), viertel=[dict(n=v['n'], p=v['p']) for v in _LG['viertel']])
     KERN = open('src/k3/fundament.js').read() + '\n' + open('src/k3/verkehr.js').read()
+    if os.path.exists('art/karte3/gehwege.json') and os.environ.get('FUSS3', '1') == '1':   # Fußgänger (Auftrag 2026-11-18-0048): Gehwegnetz schlank (Punkte, Kanten mit Art und Ampel-Phase)
+        _G = json.load(open('art/karte3/gehwege.json'))
+        D['k3f'] = dict(punkte=[[round(x, 1), round(y, 1)] for x, y in _G['punkte']],
+                        kanten=[e[:4] + ([dict(knoten=e[4]['knoten'], art=e[4]['art'], phase=e[4].get('phase'))] if e[2] == 'uebergang' else []) for e in _G['kanten']])
+        KERN += '\n' + open('src/k3/fuss.js').read()
+        _fw = {}
+        _bhf = next(o['p'] for o in _LG['orte'] if o['n'].startswith('Bahnhof'))   # belebte Stelle: je Art der Übergang, der dem Bahnhof am nächsten liegt
+        for _e in sorted(_G['kanten'], key=lambda e: math.dist(_G['punkte'][e[0]], _bhf)):   # Sprungpunkte: ein Ampel-Übergang, ein Übergang ohne Ampel an einem Knoten, ein Fußweg über die Straße
+            if _e[2] != 'uebergang' or _e[3] < (5 if _e[4].get('weg') else 8): continue
+            _m = _e[4]; _art = 'Ampel-Übergang' if _m['art'] == 'ampel' else 'Fußweg über die Straße' if _m.get('weg') else 'Übergang ohne Ampel'
+            if _art in _fw: continue
+            (_ax, _ay), (_bx, _by) = _G['punkte'][_e[0]], _G['punkte'][_e[1]]
+            _nb = [f for f in _G['kanten'] if f is not _e and f[2] in ('gehweg', 'weg') and f[3] >= 6 and _e[0] in (f[0], f[1])]   # 4 m auf dem anschließenden Gehweg stehen, nicht auf der Fahrbahn
+            if not _nb: continue
+            _o = _G['punkte'][_nb[0][1] if _nb[0][0] == _e[0] else _nb[0][0]]; _l = math.hypot(_o[0] - _ax, _o[1] - _ay)
+            _sx, _sy = _ax + (_o[0] - _ax) / _l * 4, _ay + (_o[1] - _ay) / _l * 4
+            _bx, _by = (_ax + _bx) / 2, (_ay + _by) / 2
+            _fw[_art] = dict(n='Test: Fußgänger – ' + _art, x=round(_sx, 1), z=round(_sy, 1), blick=round(math.atan2(_bx - _sx, -(_by - _sy)), 2), fest=1, neu=1, k='Neu zum Testen',
+                             soll='Fußgänger (Rohbau, Puppen): laufen auf dem Gehweg rechts, warten am Bordstein und queren ' + {'Ampel-Übergang': 'nur bei Fußgänger-Grün (Ampel noch unsichtbar)', 'Übergang ohne Ampel': 'nur mit Lücke; Autos halten vor dem Übergang, solange einer darauf ist', 'Fußweg über die Straße': 'den Fußweg über die Fahrbahn wie einen Übergang'}[_art] + '; niemand erscheint im Bild, Leute gehen auch in Häuser. ?leute=0 schaltet sie ab, ?leute=2 doppelt so viele.', fehlt='Zebrastreifen, Ampelmasten, Ausweichen untereinander und vor dem Spieler')
+        D['orte'][1:1] = list(_fw.values())
     _wahl = {}                                                           # Sprungpunkte „Test: Verkehr – …“: je eine Ampel, ein Kreisel, eine Vorfahrt, rechts vor links (am Bordstein daneben)
     for _k in _N['knoten']:
         _a = {'ampel': 'Ampel', 'kreisel': 'Kreisel', 'vorfahrt': 'Vorfahrt', 'rvl': 'rechts vor links'}.get(_k['regel'])

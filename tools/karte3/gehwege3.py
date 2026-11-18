@@ -11,6 +11,7 @@ Ohne Ampel ist ein Übergang frei: wer geht, wartet auf eine Lücke (wie SUMO: n
 """
 import json, math, os, sys, collections
 from shapely.geometry import LineString, Point
+from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -131,6 +132,31 @@ def baue(K, H, N):
             r = anschluss(t[0], t[1], 'tuer', 160.0)                 # Platte: Wohnweg quer über den Hof zum nächsten Gehweg (eigene Wahl, bis die Platte eigene Wege hat)
             if r: kante(punkt(*t), r[0], 'weg', dict(haus=h, wohnweg=True))
             else: ohne.append(h)
+    # Fußwege (und kurze Gehweg-Enden) queren Fahrbahnen nur über einen Übergang (Auftrag 2026-11-18-0048, Befund des Fußgänger-Tests: 76 Fußwege liefen ohne Übergang über die Fahrbahn).
+    # Fahrbahn = jede Spur-Mittellinie ± 1,6 m; das Stück des Wegs darin (+ 0,3 m je Seite) wird eine Kante 'uebergang' (art 'frei'), der Rest bleibt 'weg'.
+    fahr = unary_union([LineString(q['p']).buffer(1.6) for r in N['richtungen'] for q in r['spuren']])
+    neuE = []; geteilt = 0
+    for e in E:
+        if e[2] not in ('weg', 'gehweg', 'ecke'): neuE.append(e); continue
+        L = LineString([P[e[0]], P[e[1]]]); x = L.intersection(fahr)
+        if x.is_empty or x.length < 0.3: neuE.append(e); continue
+        if e[2] != 'weg' and x.length > 6: neuE.append(e); continue     # Gehweg-Enden in der Fahrbahn (Fußgängerzone, die mitten auf eine Gasse trifft) ja; lange Gehwege neben einer fremden Spur nicht (Kaistraße/Wallring bei 745/1975 – Befund G3)
+        teile = sorted([sorted((L.project(Point(g.coords[0])), L.project(Point(g.coords[-1])))) for g in getattr(x, 'geoms', [x]) if g.length > 0.05])
+        zus = []
+        for a_, b_ in teile:
+            if zus and a_ - zus[-1][1] < 1.0: zus[-1][1] = max(zus[-1][1], b_)
+            else: zus.append([a_, b_])
+        cut = [(0.0, None)]
+        for a_, b_ in zus: cut += [(max(0.0, a_ - 0.3), 'weg'), (min(L.length, b_ + 0.3), 'uebergang')]
+        cut.append((L.length, 'weg'))
+        ids = [punkt(*L.interpolate(t).coords[0]) if 0 < t < L.length else (e[0] if t == 0 else e[1]) for t, _ in cut]
+        z = e[4] if len(e) > 4 else None
+        for (t0, _), (t1, art), i0, i1 in zip(cut, cut[1:], ids, ids[1:]):
+            if i0 == i1: continue
+            if art == 'uebergang': neuE.append([i0, i1, 'uebergang', round(math.dist(P[i0], P[i1]), 2), dict(knoten=None, art='frei', weg=True)]); uebergaenge += 1
+            else: neuE.append([i0, i1, e[2], round(math.dist(P[i0], P[i1]), 2)] + ([z] if z is not None else []))
+        geteilt += 1
+    E[:] = neuE; print('Fußwege an Fahrbahnen geteilt:', geteilt)
     return dict(version=1, einheit='m', punkte=P, kanten=E, tueren={h: idx.get((round(t[0], 1), round(t[1], 1))) for h, t in tueren.items()}, ohne_anschluss=ohne, uebergaenge=uebergaenge)
 
 

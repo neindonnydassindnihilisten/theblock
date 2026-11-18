@@ -43,6 +43,14 @@
       this.belegt = new Map(); this.geparkt = new Set();
       this.parkGitter = new Map(); for (const p of netz.parken) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const k = (Math.floor(p.x / 12) + dx) + ',' + (Math.floor(p.y / 12) + dy); (this.parkGitter.get(k) || this.parkGitter.set(k, []).get(k)).push(p); }                       // Parkplatz-ID → Auto-Nr. oder 'fest' (geparkt, nicht im Verkehr)
       this.rand = netz.knoten.filter(k => k.art === 'rand').map(k => k.id);
+      // Bögen am selben Knoten unter 3,6 m Abstand, die keine Feinde sind (Feinde erst unter 2,8 m: zwei Pkw-Breiten). Für Lange (über 6 m) zählen sie wie Feinde – G13.
+      // Gefunden 18.11. nachts im Fußgänger-Test: Lkw im Linksbogen und Pkw im Rechtsbogen 3,44 m daneben stießen zusammen (Sehne des langen Wagens schneidet die Kurve).
+      this.nahLang = new Map(); { const jeK = new Map(); for (const b of netz.boegen) (jeK.get(b.knoten) || jeK.set(b.knoten, []).get(b.knoten)).push(b);
+        const dPS = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+        const dLL = (P, Q) => { let m = Infinity; for (const p of P) for (let i = 1; i < Q.length; i++) m = Math.min(m, dPS(p, Q[i - 1], Q[i])); for (const q of Q) for (let i = 1; i < P.length; i++) m = Math.min(m, dPS(q, P[i - 1], P[i])); return m; };
+        for (const L of jeK.values()) for (const a of L) for (const b of L) { if (a.id >= b.id || (a.von[0] === b.von[0] && a.von[1] === b.von[1]) || (a.nach[0] === b.nach[0] && a.nach[1] === b.nach[1])) continue;
+          if (a.feinde.some(f => f[0] === b.id) || b.feinde.some(f => f[0] === a.id)) continue;
+          if (dLL(a.p, b.p) < 3.6) { (this.nahLang.get(a.id) || this.nahLang.set(a.id, []).get(a.id)).push(b.id); (this.nahLang.get(b.id) || this.nahLang.set(b.id, []).get(b.id)).push(a.id); } } }
     }
 
     // ---------- Ampel ----------
@@ -117,16 +125,40 @@
     }
 
     // ---------- Vordermann und Haltelinie auf dem eigenen Weg ----------
-    voraus(a) { const f = this.voraus0(a); if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a); if (h < f.gap) { f.gap = h; f.vv = 0; } } return f; }
+    voraus(a) { const f = this.voraus0(a);
+      if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a, this.hindernisse, 25); if (h < f.gap) { f.gap = h; f.vv = 0; } }
+      if (this.fussHindernisse && this.fussHindernisse.length) { const h = this.hindernis(a, this.fussHindernisse, 50); if (h < f.gap) { f.gap = h; f.vv = 0; } }   // Läufer auf dem Übergang (src/k3/fuss.js): 50 m, damit aus 50 km/h ruhig gebremst wird
+      return f; }
+    // Punkt auf dem geplanten Weg des Autos, s Meter ab dem Anfang des eigenen Segments; über bis zu drei Segmente (Spur → Bogen → Ausfahrt-Spur).
+    // 18.11. nachts (Auftrag 2026-11-18-0048): Fußgänger-Test fand Läufer auf dem Übergang der Ausfahrt, den Hindernis-Suche und querFrei mit nur einem Folgesegment nicht sahen.
+    bahn(a) {
+      const s0 = this.seg.get(a.seg), L = [s0]; let cur = s0;
+      for (let k = 0; k < 2; k++) { const nId = this.naechstes(a, cur); const n = nId ? this.seg.get(nId) : null; if (!n || L.includes(n)) break; L.push(n); cur = n; }
+      return (s) => { if (s < 0) return lage(s0.L, 0); for (const g of L) { if (s <= g.L.l) return lage(g.L, s); s -= g.L.l; } return null; };
+    }
+    // Kann jedes nahende Auto mit höchstens bmax (m/s²) vor der Linie A–B halten? Steht oder fährt eines darauf: nein. (Läufer vor dem Queren, src/k3/fuss.js)
+    querFrei(ax, ay, bx, by, bmax) {
+      const mx = (ax + bx) / 2, my = (ay + by) / 2, L = Math.hypot(bx - ax, by - ay) || 1;
+      const nahe = (p) => { const t = Math.max(0, Math.min(1, ((p.x - ax) * (bx - ax) + (p.y - ay) * (by - ay)) / (L * L))); return Math.hypot(p.x - ax - t * (bx - ax), p.y - ay - t * (by - ay)) < 1.6; };
+      for (const a of this.autos) {
+        const seg = this.seg.get(a.seg), q = lage(seg.L, a.d); if (Math.abs(q.x - mx) > 60 + L || Math.abs(q.y - my) > 60 + L) continue;
+        const bahn = this.bahn(a);
+        for (let s = a.d - a.l; s <= a.d + 55; s += 1.0) {
+          const p = bahn(s); if (!p) break;
+          if (nahe(p)) { const weg = s - a.d; if (weg <= 1 || a.v * a.v / (2 * bmax) + 2 > weg) return false; break; }
+        }
+      }
+      return true;
+    }
     // Spieler und sein Auto als Hindernis auf der Spur (verbindungen.md 9.2: gehört in den Kern, nicht in den Motor)
-    hindernis(a) {                                                        // sucht 25 m voraus, auch im nächsten Segment (Bogen über die Kreuzung)
-      const seg = this.seg.get(a.seg), q = lage(seg.L, a.d); let best = Infinity;
-      const nId = this.naechstes(a, seg), n = nId ? this.seg.get(nId) : null;
-      for (const h of this.hindernisse) {
-        if (Math.abs(h.x - q.x) > 35 || Math.abs(h.y - q.y) > 35) continue;
-        for (let s = a.d + 0.5; s <= a.d + 25; s += 1.0) {
-          const p = s <= seg.L.l ? lage(seg.L, s) : n ? lage(n.L, s - seg.L.l) : null; if (!p) break;
-          if (Math.hypot(p.x - h.x, p.y - h.y) < 1.1 + h.r) { best = Math.min(best, s - a.d - h.r * 0.5); break; }
+    hindernis(a, liste, weit) {                                           // sucht weit (m) voraus, auch im nächsten Segment (Bogen über die Kreuzung)
+      const seg = this.seg.get(a.seg), q = lage(seg.L, a.d); let best = Infinity, bahn = null;
+      for (const h of liste) {
+        if (Math.abs(h.x - q.x) > weit + 10 || Math.abs(h.y - q.y) > weit + 10) continue;
+        bahn = bahn || this.bahn(a);
+        for (let s = a.d + 0.5; s <= a.d + weit; s += 1.0) {
+          const p = bahn(s); if (!p) break;
+          if (h.bx !== undefined ? abstandStrecke(p, h) < 1.5 : Math.hypot(p.x - h.x, p.y - h.y) < 1.1 + h.r) { best = Math.min(best, h.bx !== undefined ? s - a.d - 0.5 : s - a.d - h.r * 0.5); break; }   // Strecke: Läufer auf dem Übergang – halten vor dem Rest seines Wegs
         }
       }
       return best;
@@ -193,6 +225,10 @@
           const r_ = this.rechteck((f.x + h.x) / 2, (f.y + h.y) / 2, Math.atan2(f.y - h.y, f.x - h.x), a.l, B_);
           if (andere.some(k => this.ueberlappen(r_, k))) { this.grund = 'G12'; return false; }
         } }
+      for (const j of this.nahLang.get(bid) || []) {                           // G13: Bogen daneben unter 3,6 m – sperrt, wenn einer von beiden lang ist (über 6 m)
+        if (this.seg.get('B' + j).autos.some(x => a.l > 6 || x.l > 6)) { this.grund = 'G13'; return false; }
+        const fb = this.N.boegen[j], fs = this.seg.get('S' + fb.von[0] + '_' + fb.von[1]);
+        if (fs.autos.some(x => x.frei === j && (a.l > 6 || x.l > 6))) { this.grund = 'G13'; return false; } }
       const geduld = a.warten > 25 ? 0.6 : 1.0;                              // Ungeduld (Regel 8)
       // Zeit bis wir den Konfliktpunkt geräumt haben, aus dem Stand oder rollend (Regel 23)
       const zeitBis = (strecke, v, vm = b.tempo) => { let t = 0, s = 0, vv = v; while (s < strecke && t < 30) { vv = Math.min(vm, vv + IDM.a * 0.25); s += vv * 0.25; t += 0.25; } return t; };
@@ -407,6 +443,7 @@
     }
     pruefe() { return { im_bild_erzeugt: this.z.im_bild_erzeugt, im_bild_entfernt: this.z.im_bild_entfernt }; }
   }
+  function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
   const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE };
