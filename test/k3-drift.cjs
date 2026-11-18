@@ -15,7 +15,7 @@
 //  D6 Einleiten „mittel“: Handbremse 0,5 s mit voll eingelenkt bei 20 km/h → unter 25° (kein Drift im Schritttempo); bei 50 km/h → über 25°
 //  D7 Lenkeinschlag nach der PDF: einlenken bei 30 km/h 33–35°, bei 80 km/h 22–28°, bei 150 km/h 11–14°; Gegenlenken im Drift bei 80 km/h über 30°
 //  D8 Alle 17 Wagen des alten Spiels in der Tabelle, Werte in echten Einheiten, Spitze in der Rangfolge des alten Spiels, jeder fährt 15 s ohne NaN, Bremsweg aus 50 km/h 8–22 m
-// Fassung 7 (Auftrag 2026-11-18-2128, Wünsche 21:20–21:28: Drift sehr eng, kaum Tempoverlust, Grip-Kurven enger, Lenkung schneller und mehr bei Tempo, Tastatur):
+// Fassung 7 (Auftrag 2026-11-18-2128-fahren, Wünsche 21:20–21:28: Drift sehr eng, kaum Tempoverlust, Grip-Kurven enger, Lenkung schneller und mehr bei Tempo, Tastatur):
 //  E1 Enger Drift: Handbremse bei 45 km/h, Tastatur-Fahrer hält den Winkel – Radius der Bahn 6–8 m; bei 75 km/h höchstens 15 m
 //  E2 Tempo im Drift „kaum“ (ersetzt D5 „etwas“): 2 s nach dem Einleiten aus 45 km/h noch mindestens 85 % des Tempos
 //  E3 Grip-Kurve: 50 km/h, voll eingelenkt, Gas 0,6, ohne Handbremse – Radius höchstens 15 m, Schwimmwinkel unter 15°

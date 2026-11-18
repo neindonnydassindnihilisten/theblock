@@ -1,4 +1,4 @@
-// THE BLOCK – Drift durch enge Ecken in der Spieldatei (Auftrag 2026-11-18-2128, Fassung 7, Prüfung E5). Geschrieben vor dem Abstimmen in der Welt.
+// THE BLOCK – Drift durch enge Ecken in der Spieldatei (Auftrag 2026-11-18-2128-fahren, Fassung 7, Prüfung E5). Geschrieben vor dem Abstimmen in der Welt.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-ecke-welt.cjs [datei] [--gegenprobe]
 // Je Sprungpunkt „Test: Fahren – enge Ecke …“ (90° zwischen Wohnstraßen, Fahrbahn rund 6 m) und je Wagen (Turbo GT, Rostlaube):
 //   der Wagen fährt mit 45 km/h auf die Ecke zu; ein Tastatur-Fahrer (nur −1/0/1, Leertaste, W) zieht bei einem Einlenkpunkt t Meter vor der Ausfahrtsspur (längs der Anfahrt gemessen)

@@ -21862,6 +21862,31 @@
   {
    "id": "2026-11-18-2128",
    "zeit": "18.11.2026, 21:28",
+   "eingetragen": "18.11.2026, 21:29",
+   "system": "generator",
+   "wortlaut": "Sieht gut aus, aber viele häuser haben noch ein komisches flachdach? (Bild art/karte3/meldung-flachdach-1118.png)",
+   "deutung": "Gemeldeter Fehler: beantworten, nicht beheben (CLAUDE.md 3). Ursache gemessen: Motor baut Satteldach nur auf Vierecken (welt_motor.html Z. 232); Eckhäuser: Rest-Zwickel flach (haeuser.py Z. 268–272, 912 Stücke an 432 Häusern); vorder mit vielen Ecken ohne Viereck-Dach flach (187, davon 39 Hallen); Seitenflügel flach (278); Dachterrassen (126, gewollt). Zusammen 915 von 3 340 Häusern. Eckdächer wurden schon in Probe 4–7 geflickt → Drei-Flicken-Grenze: Neubau-Vorschlag, Fragerunde.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache bis zur Codezeile, Zahlen, Vorschlag, Fragerunde",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'P.length===4' tools/welt_motor.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2128-fahren",
+   "zeit": "18.11.2026, 21:28",
    "eingetragen": "18.11.2026, 21:37",
    "system": "generator",
    "wortlaut": "Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)",

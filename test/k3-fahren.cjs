@@ -16,7 +16,7 @@
 // --gegenprobe: Bremse halbiert, Haftung hinten verdreifacht und (seit Fassung 7) die Drift-Mittel aus – dann müssen Bremsweg und Drift anschlagen.
 const GEGEN = process.argv.includes('--gegenprobe');
 const F = require('../src/k3/fahren.js');
-const W0 = F.WAGEN.klammer, W = GEGEN ? Object.assign({}, W0, { bremse: (W0.bremse || 0) * .5, haftung_hinten: (W0.haftung_hinten || 1) * 3, handbremse_quer: 1, drift_gas: 0, nase: 0 }) : W0;   /* seit Fassung 7 (Auftrag 2026-11-18-2128) entsteht der Drift über den Drift-Zustand: die Gegenprobe schaltet dessen Mittel ab (Handbremse lässt Seitenhalt, Gas hält das Heck nicht), sonst schlägt die Drift-Probe nicht an */
+const W0 = F.WAGEN.klammer, W = GEGEN ? Object.assign({}, W0, { bremse: (W0.bremse || 0) * .5, haftung_hinten: (W0.haftung_hinten || 1) * 3, handbremse_quer: 1, drift_gas: 0, nase: 0 }) : W0;   /* seit Fassung 7 (Auftrag 2026-11-18-2128-fahren) entsteht der Drift über den Drift-Zustand: die Gegenprobe schaltet dessen Mittel ab (Handbremse lässt Seitenhalt, Gas hält das Heck nicht), sonst schlägt die Drift-Probe nicht an */
 const frei = { frei: () => true, punktFrei: () => true };
 const kmh = v => v * 3.6, f = [], z = [];
 const neu = (b = 0) => { const k = F.neuesAuto(W, 0, 0, b); return { k, L: new F.Lenker(k) }; };

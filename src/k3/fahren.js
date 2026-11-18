@@ -34,7 +34,7 @@
     klammer: W('Rostlaube', { masse: 850, laenge: 3.6, breite: 1.5, radstand: 2.4, last_vorn: .56, spitze_kmh: 120 }),
     kritz: W('Kiste', { masse: 1150, laenge: 4.3, breite: 1.7, radstand: 2.55, last_vorn: .6, spitze_kmh: 152, antrieb: 'vorn', zug: 1.2 }),
     limo: W('Dicker Schlitten', { hoehe: 1.45, masse: 1750, laenge: 5.3, breite: 1.85, radstand: 3.1, spitze_kmh: 172, bremse: 8.1, zug: 1.2, steif_hinten: 13 }),
-    sport: W('Turbo GT', { hoehe: 1.25, quer: 1.7, nase: 1.25, nase_max: 1.1, drift_quer: .45, drift_gier: .75,   /* Fassung 7: abgestimmt gegen test/k3-drift.cjs --wagen sport (Auftrag 2026-11-18-2128) */
+    sport: W('Turbo GT', { hoehe: 1.25, quer: 1.7, nase: 1.25, nase_max: 1.1, drift_quer: .45, drift_gier: .75,   /* Fassung 7: abgestimmt gegen test/k3-drift.cjs --wagen sport (Auftrag 2026-11-18-2128-fahren) */
      
       masse: 1250, laenge: 4.4, breite: 1.8, radstand: 2.5, last_vorn: .5, schwerpunkt: .48, spitze_kmh: 230, bremse: 9.5, zug: 1.8, haftung: 1.1, haftung_hinten: 1.2 }),
     van: W('Boombox Van', { hoehe: 2.0, masse: 1900, laenge: 4.9, breite: 1.9, radstand: 2.9, schwerpunkt: .75, spitze_kmh: 130, bremse: 7.2, zug: 1.05, haftung: .95, haftung_hinten: 1.05 }),

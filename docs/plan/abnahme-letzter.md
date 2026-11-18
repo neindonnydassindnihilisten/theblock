@@ -1,4 +1,4 @@
-# Abnahme-Bericht 2026-11-18-2128 (18.11.2026)
+# Abnahme-Bericht 2026-11-18-2128-fahren (18.11.2026)
 
 Auftrag im Wortlaut: „Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)"
 
@@ -26,8 +26,8 @@ Auftrag im Wortlaut: „Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-2128 braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2128 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2128 ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-18-2128-fahren braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-18-2128-fahren ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-18-2128-fahren ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8“ (18.11.2026, 21:28) für 8 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8“ (18.11.2026, 21:28) für 9 gesperrte Dateien |

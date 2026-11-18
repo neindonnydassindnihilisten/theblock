@@ -1,4 +1,4 @@
-# THE BLOCK – Sprungpunkte „Test: Fahren – enge Ecke“ (Auftrag 2026-11-18-2128, Fassung 7: enge Drifts an echten Ecken).
+# THE BLOCK – Sprungpunkte „Test: Fahren – enge Ecke“ (Auftrag 2026-11-18-2128-fahren, Fassung 7: enge Drifts an echten Ecken).
 # Wählt aus dem Spurnetz (art/karte3/spurnetz.json) 90°-Abbiegungen zwischen zwei Wohnstraßen (Fahrbahn rund 6 m, Hamburg Karolinenviertel):
 # Bogen „rechts“ oder „links“, beide Richtungen Klasse „wohn“, Winkel 80–100°, Anlauf mindestens 70 m gerade, Ausfahrt mindestens 35 m.
 # Je eine Ecke rechts und links, jeweils die dem Bahnhof nächste (belebte Stelle, wie die übrigen Fahr-Sprungpunkte in welt3.py).
