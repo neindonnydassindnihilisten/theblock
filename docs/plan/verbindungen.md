@@ -175,6 +175,9 @@ Geprüft am Code (`tools/welt_motor.html`, `src/v2/verkehr2.js`) und an Karte 2,
 3. Die drei Notlösungen aus 9.2 werden dabei ersetzt, nicht erweitert.
 4. Jedes System bekommt vor seinem Bauzettel einen eigenen Unterabschnitt hier: womit verbunden, was nie passieren darf, wie gemessen.
 
+## 10. Karte 3 (18.11.2026, Auftrag 2026-11-18-0048)
+Für Karte 3 sind gebaut: der **gemeinsame Spielschritt** (9.3, Punkt 1) mit fester Reihenfolge nach Grundsatz 2, **Ereignisse** und **Plätze** als Module (`src/k3/fundament.js`), ein **Spurnetz** mit Parkplätzen (`tools/karte3/spurnetz3.py`), die **Bevölkerung** als Daten (Mischform B: Zahlen je Haus und 2 490 Benannte) und der **Verkehr** mit Blase um den Spieler; der Spieler ist jetzt Hindernis im Kern (ersetzt die Notlösung aus 9.2). Verbindungen, Verbote und Messungen je Ding: `bauzettel-simulation-k3.md`, Abschnitt 2. Weiter fehlen: Übergänge für Fußgänger, Stufen (nah, mittel, fern), Rollen (Fahrer als Person), Erinnerung.
+
 ## Quellen
 - Nachbau des GTA-2-Codes (`CarAI.cpp`, `Ped.cpp`, `PublicTransport.cpp`, `TaxiList.cpp`, `enums.hpp`), vom Projektinhaber geliefert
 - Petr Smrček: „Supporting thousands of NPCs in Kingdom Come: Deliverance & Kingdom Come: Deliverance 2", GDC 2026, Folien vom Projektinhaber geliefert

@@ -184,7 +184,9 @@ def tagesplan(p, tag, rng, orte):
     j = lambda a, b: rng.randint(a, b)
     gast = p['arbeit'] and p['arbeit'].startswith('L:') and orte[p['arbeit']]['art'] in GAST
     if tag == 'werktag' and (p['gruppe'] == 'kiezgroesse' or gast) and p['lage'] == 'arbeit':     # Schicht nach Öffnungszeit (Kneipe, Club, Kiosk …)
-        au = orte[p['arbeit']]['auf']['werktag']; los = max(t, au[0] - 30 + j(0, 20)) if au[0] >= 300 else j(1080, 1140); ende = min(1440, los + j(450, 540), au[1] + 30)
+        au = orte[p['arbeit']]['auf']['werktag']; los = max(t, au[0] - 30 + j(0, 20)) if au[0] >= 300 else j(1080, 1140)
+        if p['gruppe'] == 'kiezgroesse': los = max(los, j(1080, 1200))         # Türsteher und Schutzgeld: abends und nachts (bevoelkerung.md 4.4, 5: „22–2 Meile, Club, Türsteher“)
+        ende = min(1440, los + j(450, 540), au[1] + 30)
         if p['einkauf'] and los > 720 and offen(p['einkauf'], 600, 640): geh(p['wohnung'], 'zuhause', 600); geh(p['einkauf'], 'einkauf', 640)
         geh(p['wohnung'], 'zuhause', los - 15); geh(p['arbeit'], 'arbeit', ende)
     elif tag == 'werktag':

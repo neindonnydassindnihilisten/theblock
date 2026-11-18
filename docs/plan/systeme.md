@@ -1,4 +1,4 @@
-# THE BLOCK – Überblick aller Systeme auf Karte 3 (Fassung 2, 17.11.2026; Auftrag 2026-11-17-1823)
+# THE BLOCK – Überblick aller Systeme auf Karte 3 (Fassung 2, 17.11.2026; Auftrag 2026-11-17-1823; Tabellen nachgeführt 18.11. nachts, Auftrag 2026-11-18-0048)
 
 Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-11-17-1823). Anlass: „wir müssen ab jetzt einen fresh start machen mit der neuen map. alles muss angepasst sein“ (17.11., 18:23).
 
@@ -30,7 +30,8 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 | Belegung der Straßen nach Uhrzeit | **K2** | `art/karte2/belegung.json` | hängt an den Zonen von Karte 2 – neu für Karte 3 |
 | Figuren-Typen | PLAN/Daten | `daten/typen.json` | Zuordnung zu Vierteln ist Karte 2 |
 | Preise, Löhne (D-Mark); Tabellen des alten Spiels | Erfahrung | `daten/preise.json`, `daten/erfahrung-altes-spiel.json` | unabhängig von der Karte |
-| Datenschicht (eine Stelle, Prüfung beim Laden) | **–** | | Fundament |
+| Datenschicht (eine Stelle, Prüfung beim Laden) | **K3 ◐** (18.11. nachts) | `src/k3/fundament.js` (`Daten`) | noch keine Tabelle angeschlossen |
+| Bevölkerung: Zahlen je Haus, 2 490 Benannte mit Tagesplan | **K3 ◐** (18.11. nachts, nur Daten) | `tools/karte3/bevoelkerung3.py` → `art/karte3/bevoelkerung.json` | Prüfer B1–B11 ohne Befund; im Spiel noch nicht zu sehen |
 
 ### Schicht 2 – Karte
 | System | Stand | Wo |
@@ -40,9 +41,11 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 | Geometrie: Straßenraum, Blöcke (L1), Grundstücke (L2), Boden und Felder daraus (L3) | **K3 ✔** | `geo_raum.py`, `geo_bloecke.py`, `geo_teilung2.py`, `geo_karte.py` → `art/karte3/geo/stand-l2.json`, `art/karte3/l3/` |
 | Grundstücke von Hand, Höfe, Durchfahrten | **K3 ✔** (72 Blöcke) | `hand_editor.py` → `dist/grundstuecke-editor.html`; `hand_uebernehmen.py`; `art/karte3/geo/hand.json` |
 | Wasser: Kai, Ufer glatt, Brücke, Wehr | **K3 ✔** | `geo_karte.ufer_glatt`, `welt3.py` |
-| Häuser | **PLAN** (zum Okay) | `bauzettel-haeuser-b.md`, `viertel-karte3.md` |
+| Häuser | **K3 ◐** Stadt (18.11.; 44 + 45 Befunde offen, siehe `art/karte3/stadt-haeuser/pruefung.txt`) | `tools/karte3/haeuser.py`, `tools/karte3/stadt.py` |
+| Läden und Betriebe (Lage, Namen) | **K3 ◐** (342 Läden, Prüfung L1–L22 ohne Befund) | `tools/karte3/laeden.py` |
 | Sonderbauten, Läden, Orte mit Art und Besitzer, Bäume, Zäune | **PLAN** | Lieferung C; `bauzettel-laeden-karte3.md` (Fragen offen) |
-| Spurnetz, Ampeln, Haltestellen, Parkplätze, Straßenbahn | **–** für Karte 3 | Schritt 6; K2 hatte ein Spurnetz (`tools/spurnetz.py`) |
+| Spurnetz, Ampeln (Phasen), Parkplätze am Bordstein | **K3 ◐** (18.11. nachts; V4: 16 enge Bögen) | `tools/karte3/spurnetz3.py` → `art/karte3/spurnetz.json`; Prüfer `pruef_spurnetz3.py` |
+| Haltestellen, Straßenbahn, Übergänge für Fußgänger | **–** für Karte 3 | |
 | Kaufbare Grundstücke, Reviere, Treffpunkte, Bewohner je Haus | **–** für Karte 3 | Orte und Zahlen in den System-Docs sind Karte 2 |
 | Karte 2 (Entwürfe 12–16, Generator, Prüfer, Editor) | **K2** eingefroren | `presets/`, `tools/stadtgen.py` |
 
@@ -52,14 +55,15 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 | Welt in 3D aus der Karte: Gelände, Boden aus Vielecken, Körper mit Kollision, Brücken | **K3 ✔** (Rohbau) | `tools/karte3/welt3.py` + `tools/welt_motor.html` (der Motor ist derselbe wie für Karte 2) → `dist/der-block-karte3.html` |
 | Figur, Laufen, Springen, drei Kameras, Karte (M), Sprungpunkte „Test: …“ | **K3 ✔** | |
 | Im flachen Wasser laufen, schwimmen | **PLAN** | `bauzettel-wasser-laufen-schwimmen.md`; Treppen und Leitern fehlen auf der Karte |
-| Fester Spielschritt, Vorräte, Kacheln, Detailstufen, Uhr, Speichern | **–** | Fundament |
+| Fester Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Reihenfolge | **K3 ◐** (18.11. nachts, Test F1–F9) | `src/k3/fundament.js`; im Motor bisher nur für den Verkehr |
+| Vorräte, Kacheln, Detailstufen, Speichern | **–** | Fundament |
 | Grenzen gemessen | **–** für Karte 3 | Karte 3 bekommt rund 3 200 Häuser (Karte 2: 1 296); flüssig laufen prüft der Projektinhaber |
 
 ### Schicht 4 – Systeme
 | System | Karte 3 | Erfahrung | Plan-Doc (Orte und Zahlen darin: Karte 2) |
 |---|---|---|---|
 | Fahren (Spieler) | **–** | K2 Grundform; ALT Gänge, Schaden | `verkehr.md`, Studie R18 |
-| Verkehr | **–** | K2 Rechenkern `src/v2/verkehr2.js` (gemessen auf dem Spurnetz von Karte 2) | `verkehr.md`, `strassenbau.md` |
+| Verkehr | **K3 ◐** (18.11. nachts: Rechenkern neu, Blase um den Spieler, in der Spieldatei als Kästen) | K2 Rechenkern `src/v2/verkehr2.js` (Erfahrung) | `bauzettel-simulation-k3.md`, `verkehr.md` |
 | Straßenbahn, Bus, Taxi | **–** | ALT | `verkehr.md` (dort noch Hochbahn) |
 | Passanten, benannte Personen | **–** | K2 Platzhalter; ALT | `bevoelkerung.md`, `npc-system.md`, `typen.md` |
 | Wahrnehmung, Zeugen, Polizei | **–** | ALT | `verbindungen.md` |
@@ -67,7 +71,7 @@ Ersetzt Fassung 1 vom 13.11. (Stand Karte 2; steht in git, vor dem Auftrag 2026-
 | Geld, Läden, Immobilien, Bauen | **–** | ALT | `immobilien.md`, `bausystem.md`, `marken.md`, `ladenliste-v1.md` |
 | Crews, Reviere | **–** | ALT | Gesamtplan Phase 9 |
 | Bewegung: klettern, fallen | **PLAN** | – | `bewegung.md`, `kletter-studie.md` |
-| Grundbausteine: Ereignisse, Plätze, Übergänge, Stufen | **–** | – | `verbindungen.md` |
+| Grundbausteine: Ereignisse, Plätze, Übergänge, Stufen | **K3 ◐** Ereignisse und Plätze (Fundament); Übergänge, Stufen **–** | – | `verbindungen.md`, `bauzettel-simulation-k3.md` |
 
 ### Schicht 5 – Aktivitäten
 Alles **–** auf Karte 3; Erfahrung im alten Spiel (`erfahrungen.md`). Spielanfang (Ankunft am Bahnhof, Weg zum Kesselhaus): PLAN, `geschichte.md`.

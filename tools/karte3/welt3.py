@@ -371,7 +371,29 @@ D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daech
          viertel=dict(xs=K['viertel']['xs'], ys=K['viertel']['ys'], c=K['viertel']['c'], n=VN), orte=ORTE, start=START, wege=[WEG, WEG2], bruecken=K['bruecken'], spiegel=SPIEGEL_RUNS,
          tuerme=[], plaetze=[[_pl['n'], [[x / M, y / M] for x, y in _pl['p']]] for _pl in K.get('plaetze', [])], boden=BODEN, **({'formen': FORMEN} if FORMEN else {}), karte=KARTE, mark=MARK, legende=LEGENDE, namen=NAMEN, autos=AUTOS, tex=TEX, rig=RIG, oben=OBEN, ego=EGO,
          info=dict(karte=K['name'], stand='Karte 3, L3: Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
-html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', '').replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+# Verkehr Karte 3 (Auftrag 2026-11-18-0048): mit VERKEHR3=<spurnetz.json> kommen Fundament, Rechenkern und ein schlankes Spurnetz in die Datei
+KERN = ''
+if os.environ.get('VERKEHR3'):
+    _N = json.load(open(os.environ['VERKEHR3'])); _r = lambda P: [[round(x, 1), round(y, 1)] for x, y in P]
+    _netz = dict(knoten=[dict(id=k['id'], art=k['art'], regel=k['regel']) for k in _N['knoten']],
+                 richtungen=[dict(id=r['id'], von=r['von'], nach=r['nach'], tempo=r['tempo'], kreisel=r['kreisel'], ein=r['ein'], w=r['w'], kl=r['kl'],
+                                  spuren=[dict(i=q['i'], p=_r(q['p']), l=q['l'], d=q['d']) for q in r['spuren']]) for r in _N['richtungen']],
+                 boegen=[dict(id=b['id'], knoten=b['knoten'], von=b['von'], nach=b['nach'], art=b['art'], p=_r(b['p']), l=b['l'], tempo=b['tempo'], feinde=b['feinde'], weicht=b['weicht']) for b in _N['boegen']],
+                 phasen=_N['phasen'], parken=[dict(id=q['id'], x=round(q['x'], 1), y=round(q['y'], 1), a=q['a'], richtung=q['richtung'], s=q['s']) for q in _N['parken']])
+    _LG = json.load(open('art/karte3/lage.json'))
+    D['k3v'] = dict(netz=_netz, beleg=json.load(open('daten/belegung-sa.json')), viertel=[dict(n=v['n'], p=v['p']) for v in _LG['viertel']])
+    KERN = open('src/k3/fundament.js').read() + '\n' + open('src/k3/verkehr.js').read()
+    _wahl = {}                                                           # Sprungpunkte „Test: Verkehr – …“: je eine Ampel, ein Kreisel, eine Vorfahrt, rechts vor links (am Bordstein daneben)
+    for _k in _N['knoten']:
+        _a = {'ampel': 'Ampel', 'kreisel': 'Kreisel', 'vorfahrt': 'Vorfahrt', 'rvl': 'rechts vor links'}.get(_k['regel'])
+        if not _a or _a in _wahl or (_k['regel'] in ('vorfahrt', 'rvl') and _k['art'] != 'kreuzung'): continue
+        _pk = min(_N['parken'], key=lambda q: (q['x'] - _k['x']) ** 2 + (q['y'] - _k['y']) ** 2)
+        if math.hypot(_pk['x'] - _k['x'], _pk['y'] - _k['y']) > 40: continue
+        _sx, _sy = _pk['x'] - math.sin(_pk['a']) * 2.4, _pk['y'] + math.cos(_pk['a']) * 2.4      # vom Parkplatz 2,4 m weiter auf den Gehweg (nicht im geparkten Auto)
+        _wahl[_a] = dict(n='Test: Verkehr – ' + _a, x=round(_sx, 1), z=round(_sy, 1), blick=round(math.atan2(_k['x'] - _sx, -(_k['y'] - _sy)), 2), fest=1, neu=1, k='Neu zum Testen',
+                         soll='Verkehr (Rohbau, Kästen): Autos halten an der Haltelinie, ' + {'Ampel': 'fahren bei Grün (Umlauf rund 22 s; Ampeln selbst noch unsichtbar)', 'Kreisel': 'geben im Kreisel Vorfahrt', 'Vorfahrt': 'die Nebenstraße wartet auf die Hauptstraße', 'rechts vor links': 'wer von rechts kommt, fährt zuerst'}[_a] + '; kein Auto erscheint oder verschwindet im Bild, keines fährt durch ein anderes. Geparkte Autos am Bordstein. Uhrzeit mit ?uhr=8 in der Adresse.', fehlt='Ampelmasten, Blinker, Bremslichter, Fußgänger an Übergängen')
+    D['orte'][1:1] = list(_wahl.values())
+html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'

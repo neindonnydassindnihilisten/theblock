@@ -74,6 +74,13 @@
         parkziel: o.parkziel || null, warten: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) };
       seg.autos.push(a); this.sortiere(seg); this.autos.push(a); this.z.erzeugt++; return a;
     }
+    // Ausparken oder Erzeugen nur mit Lücke: vorn 8 m, hinten 8 m plus 2,5 s Fahrt des Nachfolgers; am Spuranfang auch nicht, wenn gleich einer aus dem Bogen kommt
+    platzFrei(segId, d, v = 0) {
+      const s = this.seg.get(segId); if (!s) return false;
+      for (const x of s.autos) { if (x.d >= d && x.d - x.l - d < 8) return false; if (x.d < d && d - 4.5 - x.d < 8 + Math.max(0, x.v - v) * 2.5) return false; }
+      if (d < 40 && (s.rein || []).some(j => this.seg.get('B' + j).autos.length)) return false;
+      return true;
+    }
     sortiere(seg) { seg.autos.sort((x, y) => y.d - x.d); }
     entferne(a, grund) {
       const seg = this.seg.get(a.seg); if (seg) seg.autos = seg.autos.filter(x => x !== a);
@@ -283,8 +290,7 @@
           if (d < this.R_ERZ[0] || d > this.R_ERZ[1]) continue;
           const pos = this.zufall.zwischen(4, q.s.L.l - 4), p = lage(q.s.L, pos);
           if (sicht(p) || Math.hypot(p.x - sp.x, p.y - sp.y) < this.R_ERZ[0]) continue;
-          if (q.s.autos.some(x => Math.abs(x.d - pos) < 18)) continue;
-          if (pos < 25 && (q.s.rein || []).some(j => this.V.seg.get('B' + j).autos.length)) continue;
+          if (!this.V.platzFrei(q.s.id, pos, q.s.v0 * 0.7)) continue;
           const a = this.V.neu(q.s.id, pos, { v: q.s.v0 * 0.7, klasse: this.zufall.gewichtet([['arm', 25], ['normal', 25], ['gehoben', 19], ['chef', 8], ['arbeiter', 5], ['taxi', 8], ['gross', 3], ['zweirad', 4]]) });
           // Ziel 450 m bis 2 km entfernt (Regel 26); ohne Weg: wieder weg
           let ok = false; for (let t = 0; t < 8 && !ok; t++) { const z = this.spuren[this.zufall.ganz(this.spuren.length)]; const dz = Math.hypot(z.x - p.x, z.y - p.y); if (dz > 450 && dz < 2000) ok = this.V.fahrt(a, z.s.r); }

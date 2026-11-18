@@ -36,7 +36,7 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 - **Dev-Buch** (Auftrag 13.11., 12:15): `docs/buch/dev-buch.md` → `python3 tools/buch.py` → `dist/THE-BLOCK-Dev-Buch.pdf`. **Nur einmal am Tag nachziehen** (Regel 13.11., 13:21: „nicht jedes mal Dev-Buch update, sondern nur einmal am Tag“ – spart Ressourcen und Antwortzeit): am Ende des Arbeitstags oder beim ersten Auftrag des nächsten Tags das Logbuch aus der Entscheidungsliste nachtragen und das PDF einmal bauen.
 - **Die Leitideen des neuen Spiels: `docs/plan/leitfaden.md`** (erster Ideen-Durchgang, 13.11.). Kern: klarkommen und aufsteigen in einer lebendigen Stadt.
 
-## 4. Wo wir stehen (17.11.2026, Karte 3; neu gefasst nach Okay 18:14 „Okay mit punkt 4“)
+## 4. Wo wir stehen (18.11.2026, Karte 3; nachgeführt in der Nacht, Auftrag 2026-11-18-0048)
 **Genauer Stand und nächster Schritt: immer `docs/plan/uebergabe.md`.** Diese Tabelle ist nur der Überblick.
 
 | Baustein | Stand |
@@ -44,15 +44,17 @@ Ein großes, lebendiges Gangster-Spiel in einer erfundenen ostdeutschen Hafensta
 | **Karte 3** (768 × 768 Felder zu 3 m, fast flach, 19 Gebiete in `art/karte3/lage.json`) | Lageplan, Hauptstraßen, Nebenstraßen und Blöcke gebaut; Geometrie L1–L3 (`tools/karte3/geo_*.py` → `art/karte3/geo/stand-l2.json` → `art/karte3/l3/`); Spieldatei `dist/der-block-karte3.html` (Rohbau, flache Farben, Sprungpunkte „Test: …“) |
 | Grundstücke | rund 3 300; Teilung `geo_teilung2.py` (gerade Rückgrenze, je Block das Bessere); **72 Blöcke von Hand** (Editor `dist/grundstuecke-editor.html`, Übernahme `tools/karte3/hand_uebernehmen.py`, Höfe und Durchfahrten) |
 | Wasser | Ufer an Teich und Ufer Ost glatt; Laufen im flachen Wasser, Schwimmen geplant (`bauzettel-wasser-laufen-schwimmen.md`, Treppen/Leitern fehlen) |
-| **Häuser (Lieferung B)** | Bauzettel `docs/plan/bauzettel-haeuser-b.md` zum Okay; Zuordnung Gebiet → Bausatz: `docs/plan/viertel-karte3.md` (Vorschlag) |
-| Sonderbauten, Läden, Bäume (Lieferung C); Autos, Ampeln, Schilder (Schritt 6) | Plan |
+| **Häuser (Lieferung B)** | ganze Stadt gebaut (3 493 Häuser), Hauptspieldatei `dist/der-block-karte3.html` seit 18.11. nachts; offene Befunde in `art/karte3/stadt-haeuser/pruefung.txt`; Bauzettel `docs/plan/bauzettel-haeuser-b.md` |
+| Läden und Betriebe | 342 als Lage mit Platzhalter-Namen (`tools/karte3/laeden.py`, Prüfung L1–L22 ohne Befund) |
+| **Fundament, Spurnetz, Bevölkerung, Verkehr** | Rohbau mit Tests (18.11. nachts, ohne Okay im Einzelnen): `src/k3/`, `tools/karte3/spurnetz3.py`, `bevoelkerung3.py`; Verkehr als Kästen in der Spieldatei; Wahlen zum Abnehmen in `docs/plan/bauzettel-simulation-k3.md` |
+| Sonderbauten, Bäume (Lieferung C); Ampelmasten, Schilder, Fußgänger an Übergängen, Bus und Straßenbahn | Plan |
 | Fahren | nach den Häusern, eigener Bauzettel |
 | Gamedesign | Ideen-Durchgang `erfahrungen.md` Abschnitt 23 steht aus |
 | Karte 2 mit Welt, Kit, Verkehr, Fahren-Grundform | eingefroren als Erfahrung (`tools/stadtgen.py`, `tools/welt_bau.py`); Docs zu Karte 2 (`viertel.md`, `architektur.md`, `kartenregeln.md`) sind oben so gekennzeichnet |
 | Figur, Charaktereditor, Probe-Straße | ruhen (vor dem finalen Stil gezeichnet) |
-| Fester Spielschritt, Datenschicht, Ereignisse, alle Spielsysteme | fehlen bzw. nur als Erfahrung und Plan |
+| Stufen (nah, mittel, fern), Rollen, Erinnerung, Polizei, alle übrigen Spielsysteme | fehlen bzw. nur als Erfahrung und Plan |
 
-## 5. Aufbau des Projekts (Stand 17.11.2026, Karte 3; neu gefasst nach Okay „Ja, beides (Recommended)“)
+## 5. Aufbau des Projekts (Stand 18.11.2026, Karte 3; nachgeführt in der Nacht, Auftrag 2026-11-18-0048)
 ```
 theblock/
   CLAUDE.md            diese Datei
@@ -64,6 +66,8 @@ theblock/
     geo_karte.py, geo_boden.py                      L3: Karte und Boden aus der Geometrie → art/karte3/l3/
     welt3.py                                        Spieldatei (mit KARTE3=art/karte3/l3 GEO=1) → dist/der-block-karte3.html
     hand_editor.py, hand_uebernehmen.py             Grundstücks-Editor → dist/grundstuecke-editor.html; Hand-Datei prüfen und einbauen
+    laeden.py, haeuser.py, haeuser_probe.py, stadt.py  Läden, Häuser, Stadt-Spieldatei (stadt.py: ganze Kette → dist/der-block-karte3.html)
+    spurnetz3.py, bevoelkerung3.py                  Spurnetz (art/karte3/spurnetz.json) und Bevölkerung als Daten (art/karte3/bevoelkerung.json), je mit pruef_*3.py
     pruef*.py, mess_*.py, plan*.py                  Prüfer, Messungen, Planbilder (Katalog: docs/plan/pruefungen.md)
     flaechen.py, teilung.py, geometrie.py, boden_*.py, probe_*.py   Verlauf (Teilung auf Feldern, Boden-Proben)
   tools/               gemeinsam: welt_motor.html (Motor, auch für Karte 3), welt_lesen.py, pruef_sturz.py,
@@ -71,7 +75,8 @@ theblock/
                        Karte 2 (eingefroren, nur Erfahrung): stadtgen.py, stadt_*.py, kartenedit.py, preset.py, spurnetz.py, belegung.py,
                        fahrzeuge.py, verkehr_zuschauen.py, welt_bau.py, welt_gelaende.py, welt_boden.py, welt_tests.sh, welt_schnell.sh, übrige pruef_*.py
                        ruhend: probe_strasse.py, probe_motor.html, editor_*.py, glieder.py, prompt.py, bildplan.py
-  src/v2/verkehr2.js   Rechenkern des Verkehrs (gemessen auf Karte 2; Karte 3 hat noch kein Spurnetz)
+  src/k3/              Karte 3: fundament.js (Spielschritt, Uhr, Zufall, Ereignisse, Plätze, Daten), verkehr.js (Rechenkern, Blase) – in welt3.py eingebettet mit VERKEHR3=
+  src/v2/verkehr2.js   Rechenkern des Verkehrs von Karte 2 (Erfahrung)
   daten/               Tabellen: fahrzeuge.json, preise.json, typen.json, erfahrung-altes-spiel.json, belegung-sa.json, bildplan.json
   art/
     karte3/            lage.json, karte.json, hoehe.npy; geo/ (stand-l1.json, stand-l2.json, hand.json, hand-sicherung/); l3/ (Karte für die Welt);
@@ -80,7 +85,7 @@ theblock/
     stil/final/        die neun Referenzbilder des finalen Stils
     karte2/, welt/kit/ Karte 2 und Welt-Kit (Erfahrung); probe/, editor/ ruhend
   presets/             Stände von Karte 2 (eingefroren)
-  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs (Karte 3); übrige Tests gehören zu Karte 2
+  test/                karte3-lade.cjs, karte3-blick.cjs, grund-editor.cjs, k3-fundament.cjs, k3-blase.cjs, k3-verkehr.cjs, k3-verkehr-motor.cjs (Karte 3); übrige Tests gehören zu Karte 2
   dist/                der-block-karte3.html (Spieldatei), grundstuecke-editor.html; ältere Stände und Proben; Dev-Buch; Sprüche-Tabelle
   alt/                 das alte Spiel, eingefroren
 ```
@@ -88,13 +93,15 @@ theblock/
 ## 6. Bauen und prüfen (Karte 3)
 | Was | Befehl |
 |---|---|
-| Hand-Datei des Projektinhabers einbauen (Teilung → L3 → Spieldatei → Editor) | `python3 tools/karte3/hand_uebernehmen.py <datei>` |
-| Nur die Spieldatei neu | `KARTE3=art/karte3/l3 GEO=1 python3 tools/karte3/welt3.py` → `dist/der-block-karte3.html` |
+| Hand-Datei des Projektinhabers einbauen (Teilung → L3 → Stadt → Editor) | `python3 tools/karte3/hand_uebernehmen.py <datei>` |
+| Stadt mit Läden, Häusern, Spurnetz, Bevölkerung und Verkehr → Hauptspieldatei (rund 8 Minuten) | `python3 tools/karte3/stadt.py` |
+| Nur der Rohbau ohne Häuser (Vergleich) | `KARTE3=art/karte3/l3 GEO=1 AUS=dist/der-block-karte3-rohbau.html python3 tools/karte3/welt3.py` |
 | Karte und Boden aus der Geometrie (L3) | `python3 tools/karte3/geo_karte.py` → `art/karte3/l3/` |
 | Ganze Kette (Netz neu) | `lage.py`, `gen.py`, `geo_raum.py`, `geo_bloecke.py`, `geo_teilung2.py`, `geo_karte.py`, `welt3.py` – Reihenfolge und Einzelheiten in `docs/plan/uebergabe.md`, Abschnitt „Befehle“ |
 | Sturzkarte (Soll: alle Arten 0) | `python3 tools/pruef_sturz.py dist/der-block-karte3.html <bild.png>` |
 | Ladetest (aus einem Arbeitsordner, nicht aus dem Projektordner) | `node /home/claude/theblock/test/karte3-lade.cjs` (`ALLE=1` für alle Sprungpunkte, rund 25 Minuten) |
 | Netz, Geometrie, Boden, Wasser prüfen | `tools/karte3/pruef_netz.py`, `pruef_geo.py`, `pruef_l3.py`, `pruef_wasser.py` (Katalog: `docs/plan/pruefungen.md`) |
+| Tests der Simulation | `node test/k3-fundament.cjs`, `node test/k3-blase.cjs`, `node test/k3-verkehr.cjs`, aus einem Arbeitsordner `node /home/claude/theblock/test/k3-verkehr-motor.cjs` |
 | Startbefehl vor jedem Bauschritt | `python3 tools/start.py generator <auftrag-id> --schritt grundstuecke` (oder `haeuser`, `netz`) |
 | Abnahme, Regeln, Quellen | `python3 tools/abnahme.py`, `python3 tools/regelcheck.py vollstaendig`, `python3 tools/quellencheck.py generator` |
 | Hochladen | `git -c push.negotiate=true push origin HEAD:claude/karte3`, danach `git ls-remote origin claude/karte3` gegen `git rev-parse HEAD` |

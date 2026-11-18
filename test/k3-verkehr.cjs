@@ -13,7 +13,7 @@ function ausparken() {
   for (let versuch = 0; versuch < 40; versuch++) {
     const p = P[z.ganz(P.length)]; if (V.belegt.has(p.id) && V.belegt.get(p.id) !== 'fest') continue;
     const seg = 'S' + p.richtung + '_' + (Rr[p.richtung].spuren.length - 1); const S = V.seg.get(seg);
-    if (S.autos.some(x => Math.abs(x.d - p.s) < 9)) continue;
+    if (!V.platzFrei(seg, p.s, 0)) continue;
     // Ziel: Parkplatz 450 m bis 2 km Luftlinie entfernt
     let ziel = null; for (let k = 0; k < 30 && ziel === null; k++) { const q = P[z.ganz(P.length)]; const d = Math.hypot(q.x - p.x, q.y - p.y); if (d > 450 && d < 2000 && !V.belegt.has(q.id)) ziel = q.richtung; }
     if (ziel === null) continue;

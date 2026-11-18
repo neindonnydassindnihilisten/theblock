@@ -3,8 +3,8 @@
 
     python3 tools/karte3/stadt.py [--aus dist/der-block-karte3.html] [--ohne-pruefung]
 
-Kette: laeden.py → haeuser.py (mit Läden) → pruef_haeuser.py und pruef_laeden.py (Bericht pruefung.txt) → haeuser_probe.py (Kopie von art/karte3/l3
-mit Häusern in einem Arbeitsordner) → welt3.py → Spieldatei. art/karte3/l3 selbst bleibt ohne Häuser (Grundlage für die Prüfer von Boden und Wasser).
+Kette: laeden.py → haeuser.py (mit Läden) → pruef_haeuser.py und pruef_laeden.py (Bericht pruefung.txt) → spurnetz3.py und bevoelkerung3.py (mit Prüfung) → haeuser_probe.py (Kopie von art/karte3/l3
+mit Häusern in einem Arbeitsordner) → welt3.py (VERKEHR3: Verkehr mit) → Spieldatei. art/karte3/l3 selbst bleibt ohne Häuser (Grundlage für die Prüfer von Boden und Wasser).
 Wird von hand_uebernehmen.py am Ende aufgerufen, damit die Häuser bei einem Neubau der Grundstücke nicht verloren gehen.
 """
 import os, subprocess, sys, tempfile, time
@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ORD = 'art/karte3/stadt-haeuser'
 
 
-def lauf(cmd, ausgabe=None, pflicht=True):
-    t = time.time(); r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+def lauf(cmd, ausgabe=None, pflicht=True, env=None):
+    t = time.time(); r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, env=dict(os.environ, **(env or {})))
     if ausgabe: open(os.path.join(ROOT, ausgabe), 'w').write(r.stdout)
     if r.returncode != 0 and pflicht: print(r.stdout[-2000:], r.stderr[-2000:]); sys.exit('Fehler in: ' + ' '.join(cmd))
     print('%-70s %5.0f s' % (' '.join(c.replace(ROOT + '/', '') for c in cmd[1:3]), time.time() - t)); return r
@@ -30,5 +30,12 @@ if __name__ == '__main__':
         print('\n'.join(r.stdout.strip().splitlines()[-3:]))
         r = lauf([py, 'tools/karte3/pruef_laeden.py', ORD + '/laeden.json'], ausgabe=ORD + '/pruefung-laeden.txt', pflicht=False)
         print('\n'.join(r.stdout.strip().splitlines()[-2:]))
+    # Verkehr (Nacht 18.11.): Spurnetz aus den Straßen, Parkplätze nicht vor Einfahrten; Bevölkerung als Daten; beides mit Prüfung
+    lauf([py, 'tools/karte3/spurnetz3.py', '--haeuser', ORD + '/haeuser.json'])
+    if '--ohne-pruefung' not in a:
+        r = lauf([py, 'tools/karte3/pruef_spurnetz3.py'], ausgabe='art/karte3/spurnetz-pruefung.txt', pflicht=False); print(r.stdout.strip().splitlines()[-1])
+    lauf([py, 'tools/karte3/bevoelkerung3.py'])
+    if '--ohne-pruefung' not in a:
+        r = lauf([py, 'tools/karte3/pruef_bevoelkerung3.py'], ausgabe='art/karte3/bevoelkerung-pruefung.txt', pflicht=False); print(r.stdout.strip().splitlines()[-1])
     arb = os.path.join(tempfile.gettempdir(), 'theblock-l3-stadt')
-    r = lauf([py, 'tools/karte3/haeuser_probe.py', ORD + '/haeuser.json', arb, '--aus', aus]); print(r.stdout.strip())
+    r = lauf([py, 'tools/karte3/haeuser_probe.py', ORD + '/haeuser.json', arb, '--aus', aus], env={'VERKEHR3': 'art/karte3/spurnetz.json'}); print(r.stdout.strip())

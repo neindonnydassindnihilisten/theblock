@@ -417,6 +417,8 @@ function zeichne(dt){
  // Autos (eigene und Verkehr) als Kästen
  autoV=[];for(const k of karren){if(imAuto===k&&kam.modus===2)continue;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f)}
  if(VK)for(const c of VK.sim.autos){const q=VK.sim.lage(c),m=MASS[c.typ]||{laenge_m:4.3,breite_m:1.7,hoehe_m:1.45},x=q.x*FM,z=q.y*FM;if(Math.abs(x-eye[0])+Math.abs(z-eye[2])>900)continue;kasten(x,bodenY(x,z),z,q.a+Math.PI/2,m.laenge_m,m.breite_m,m.hoehe_m,c.fraktion==='Polizei'?[.2,.5,.3]:AFARBE[c.id%AFARBE.length])}
+ if(K3V){for(const c of K3V.autos){const q=K3V.lage(c);if(Math.abs(q.x-eye[0])+Math.abs(q.y-eye[2])>700)continue;const L=c.l,B=L>6?2.4:L<2.5?.8:1.75,Hh=L>6?2.9:L<2.5?1.2:1.45,cx=q.x-Math.cos(q.a)*L/2,cz=q.y-Math.sin(q.a)*L/2;kasten(cx,bodenY(cx,cz),cz,q.a+Math.PI/2,L,B,Hh,AFARBE[c.nr%AFARBE.length])}
+  for(const p of D.k3v.netz.parken){if(Math.abs(p.x-eye[0])+Math.abs(p.y-eye[2])>230||K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}
  if(autoV.length){if(!autoB)autoB=puffer(new Float32Array(8*6),true);const f=new Float32Array(autoV);setz(P_FARBE);gl.uniform1f(gl.getUniformLocation(P_FARBE,'karo'),0);gl.bindVertexArray(autoB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,autoB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++}
  // Passanten
  for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh};sp.geht=p.geht;sp.phase=p.ph;sp.y=0;sp.rauchU=0;sp.steh=0;gy=p.y;figurTon=p.ton;figur(p.x,p.z,p.b);figurTon=null;gy=m.g;sp.geht=m.geht;sp.phase=m.ph;sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st}
@@ -445,11 +447,21 @@ function kasten(x,y,z,b,L,B,H,f){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=
  box(-L/2,L/2,B/2,y+.2,y+H*.56,f);box(-L*.3,L*.2,B*.44,y+H*.56,y+H,[f[0]*.55+.12,f[1]*.55+.14,f[2]*.55+.17]);box(-L*.36,-L*.22,B*.52,y,y+.5,[.12,.12,.12]);box(L*.24,L*.38,B*.52,y,y+.5,[.12,.12,.12])}
 const MASS={};let VK=null,vkRest=0;
 if(D.verkehr&&window.Verkehr2){for(const f of D.verkehr.fz.fahrzeuge)MASS[f.id]=f;const{Sim,Blase}=window.Verkehr2;VK={sim:new Sim(D.verkehr.netz,{saat:1})};VK.bl=new Blase(VK.sim,D.verkehr.beleg,{stunde:+(Q.get('uhr')??14),sicht:+(Q.get('vsicht')??60),fahrzeuge:D.verkehr.fz});VK.bl.setze(sp.x/FM,sp.z/FM,0,0);VK.bl.fuellen()}
+// Verkehr Karte 3 (18.11., Auftrag 2026-11-18-0048): Fundament mit festem Spielschritt, Rechenkern src/k3/verkehr.js, Blase um den Spieler; nur wenn die Datei ihn mitbringt
+let K3W=null,K3V=null;
+function k3sicht(p,s){const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(kam.modus===0)return d<Math.max(70,kam.hoehe*1.1);if(d<60)return true;if(d>240)return false;let w=Math.atan2(dy,dx)-s.blick;w=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(w)<1.05}
+if(D.k3v&&window.K3&&window.K3.Verkehr3){const{Verkehr,Blase}=window.K3.Verkehr3;K3W=new window.K3.Welt({saat:+(Q.get('saat')??1)});K3W.uhr.stelle(+(Q.get('uhr')??14));K3W.spieler={x:sp.x,y:sp.z,blick:0};
+ K3V=new Verkehr(D.k3v.netz,{sichtbar:p=>k3sicht(p,K3W.spieler),neuesZiel:a=>{a.weg=[];a.ziel=null}});const BL3=new Blase(K3V,{beleg:D.k3v.beleg,viertel:D.k3v.viertel,sichtbar:k3sicht,faktor:+(Q.get('dichte')??1)});
+ K3W.melde_an('blase','stadt',BL3);K3W.melde_an('verkehr','verkehr',K3V);K3V.zufall=K3W.zufall.strang('wunsch');
+ for(const p of D.k3v.netz.parken)if(window.K3.wuerfel(p.id,K3W.uhr.tag)<.5)K3V.belegt.set(p.id,'fest');   // rund die Hälfte der Bordsteinplätze belegt (20:32 „etwas voller“), fest je Platz und Tag
+ window.__k3=()=>({W:K3W,V:K3V,B:BL3})}
 // eigene Autos (stehen am Bahnhof und auf dem Stellplatz am Kesselhaus)
 const karren=(D.autos||[]).map((a,i)=>({x:a[0],z:a[1],b:a[2],v:0,lenk:0,L:a[3]||3.6,B:a[4]||1.5,H:a[5]||1.44,f:AFARBE[(i*3+1)%AFARBE.length],n:a[6]||'Auto'}));
 let imAuto=null,fTaste=false;
 function autoImWeg(x,z,r,ausser){for(const k of karren){if(k===ausser)continue;const d=k.L*.42+r;if((x-k.x)**2+(z-k.z)**2<d*d)return true}
- if(VK)for(const c of VK.sim.autos){if(c.dist>12)continue;const q=VK.sim.lage(c),d=1.7+r;if((x-q.x*FM)**2+(z-q.y*FM)**2<d*d)return true}return false}
+ if(VK)for(const c of VK.sim.autos){if(c.dist>12)continue;const q=VK.sim.lage(c),d=1.7+r;if((x-q.x*FM)**2+(z-q.y*FM)**2<d*d)return true}
+ if(K3V){for(const c of K3V.autos){const q=K3V.lage(c),d=1.6+r;if(Math.abs(x-q.x)<9&&Math.abs(z-q.y)<9){const cx=q.x-Math.cos(q.a)*c.l/2,cz=q.y-Math.sin(q.a)*c.l/2;if((x-cx)**2+(z-cz)**2<d*d)return true}}}
+ return false}
 function autoFrei(k,x,z,b){const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx;for(const[l,q]of[[k.L*.46,k.B*.4],[k.L*.46,-k.B*.4],[-k.L*.46,k.B*.4],[-k.L*.46,-k.B*.4],[0,0]]){const px=x+fx*l+rx*q,pz=z+fz*l+rz*q;if(!gang(px,pz,.22)||autoImWeg(px,pz,.2,k))return false}return true}
 function fahren(dt){const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),lk=(taste.KeyD||taste.ArrowRight?1:0)-(taste.KeyA||taste.ArrowLeft?1:0),hb=!!taste.Space;
  if(gas>0)k.v+=(k.v<0?9:4.4*(1-Math.max(0,k.v)/31))*dt;else if(gas<0)k.v-=(k.v>0?8.5:2.4)*dt;
@@ -460,7 +472,8 @@ function fahren(dt){const k=imAuto,gas=(taste.KeyW||taste.ArrowUp?1:0)-(taste.Ke
  sp.x=k.x;sp.z=k.z;sp.blick=k.b;sp.geht=0;if(Math.abs(k.v)>1.2&&kam.modus!==0)kam.gier+=winkel(k.b-kam.gier)*Math.min(1,dt*2.6)}
 function einAus(){if(imAuto){const k=imAuto;if(Math.abs(k.v)>2)return;const rx=Math.cos(k.b),rz=Math.sin(k.b);for(const s of[-1,1]){const x=k.x+rx*s*(k.B/2+.75),z=k.z+rz*s*(k.B/2+.75);if(gang(x,z,.38)&&!autoImWeg(x,z,.38,k)){sp.x=x;sp.z=z;k.v=0;imAuto=null;return}}return}
  let best=null,bd=3.4;for(const k of karren){const d=Math.hypot(k.x-sp.x,k.z-sp.z);if(d<bd){bd=d;best=k}}if(best&&!sp.luft){imAuto=best;AL=null}}
-function verkehrSchritt(dt){if(!VK)return;const px=sp.x/FM,pz=sp.z/FM,v=imAuto?imAuto.v/FM:0;VK.bl.setze(px,pz,Math.sin(sp.blick)*v,-Math.cos(sp.blick)*v);vkRest+=dt;let n=0;
+function verkehrSchritt(dt){if(K3W){K3W.spieler.x=sp.x;K3W.spieler.y=sp.z;K3W.spieler.blick=(kam.modus===0?sp.blick:kam.gier)-Math.PI/2;K3V.hindernisse=[{x:sp.x,y:sp.z,r:imAuto?2.4:.5}];K3W.vorlauf(dt)}
+ if(!VK)return;const px=sp.x/FM,pz=sp.z/FM,v=imAuto?imAuto.v/FM:0;VK.bl.setze(px,pz,Math.sin(sp.blick)*v,-Math.cos(sp.blick)*v);vkRest+=dt;let n=0;
  while(vkRest>=.1&&n++<3){vkRest-=.1;
   // Verkehr sieht den Spieler und dessen Auto nicht von selbst: wer ihn dicht vor sich hat, bleibt stehen
   for(const c of VK.sim.autos){if(c.dist>8)continue;const q=VK.sim.lage(c),dx=px-q.x,dz=pz-q.y,vor=dx*Math.cos(q.a)+dz*Math.sin(q.a),seit=Math.abs(-dx*Math.sin(q.a)+dz*Math.cos(q.a));if(vor>.3&&vor<(imAuto?4.2:3)&&seit<(imAuto?1.0:.55))c.v=0}

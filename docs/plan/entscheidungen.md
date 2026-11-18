@@ -1723,3 +1723,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 18.11.2026, 00:29 – Version gesichert, Vorschläge probiert (Auftrag 2026-11-18-0029)
 - „Version absichern, dann deine vorschläge probieren“ – Stadt v1 gesichert; Stadt v2: Terrasse höchstens 60 m² am Nachbarhaus, sonst volle Höhe mit Flachdach; Speicher 24 m tief; Zufahrt-Prüfung berichtigt (3,4 m). Hauptspieldatei noch unverändert.
+
+## 18.11.2026, 01:49 – Nachtarbeit ohne Rückfrage (Auftrag 2026-11-18-0048)
+- „Ich mache erstmal Feierabend, mach du aber ruhig weiter. Auch mit Fehlertests usw. bis morgens. Du brauchst meine Entscheidungen nicht“ (00:48); „Arbeite bitte am Spiel weiter, Devbuch usw. später. Mach bitte danach mit Verkehr, Bevölkerungssimulation und so weiter“ (00:52); „Perfekt, das ist ein guter Plan“ (00:55); „Falls du spotan Entscheidungen von mir brauchst: Entscheide nach deinen Vorschlägen“ (00:57).
+- **Eckdächer:** Fast-Dreiecke bekommen kein Satteldach mehr (Flachdach, wie 17.11., 18:45 „Dächer auf Nicht-Vierecken: Vorerst Flachdach“). Ein Versuch, ungleich tiefe Dachstücke flach zu machen oder zu kürzen (`eck_flach`), ist nach dem zweiten Prüfer **zurückgenommen** („nicht baureif“: saubere Satteldächer ohne Quelle flach; die gelockerte Prüfung H20 hätte das versteckt). Offen für dich: 37 Eckhäuser mit Dachstücken verschiedener Tiefe – lassen (verschiedene Firsthöhen) oder ausgleichen?
+- **H21:** neben einer Durchfahrt zählt ein Keil bis 0,6 m an schräger Grenze nicht als Haus (Vorschlag des Prüfers).
+- **Stadt wird Hauptspieldatei** `dist/der-block-karte3.html` (entschieden nach Vorschlag); der Rohbau vom 17.11. liegt als `dist/der-block-karte3-rohbau-1117.html`. Kette: `tools/karte3/stadt.py`; `hand_uebernehmen.py` ruft sie am Ende auf.
+- **Fundament, Spurnetz, Bevölkerung, Verkehr** gebaut, alle Wahlen in `bauzettel-simulation-k3.md`, Abschnitt 3 (Spieluhr 48 min je Tag, Spielschritt 1/30 s, 2 490 Benannte, 350 Autos je 1 000 Einwohner, Öffnungszeiten 1996, Parken halb auf dem Gehweg, Regelung nach S8, Belegung nach San Andreas).
+
