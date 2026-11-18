@@ -174,6 +174,20 @@ Kurz: Normal untersteuert der Wagen stark, mit der Handbremse kippt er in einen 
 
 **Fragen an den Projektinhaber:** in der Antwort zum Auftrag 2026-11-18-2010 (Fragerunde nach Regel 19:51).
 
+**Antworten 20:18 (Auftrag 2026-11-18-2018, Auswahlfenster):** 1. Nur Handbremse 2. Einleiten mittel 3. Tempo im Drift etwas 4. bis etwa 45° 5. Gegenlenk-Hilfe mittel 6. Dreher bleibt 7. Lenkung wie in der PDF 8. Grundgerüst für alle 17 Wagen. Vorschlag 4 (Balance, Heck mit Gas) entfällt mit Antwort 1.
+
+### Fassung 6 gebaut (18.11., 20:23–20:39, Auftrag 2026-11-18-2018)
+- **Prüfung zuerst:** `test/k3-drift.cjs` (D1–D8), Ausgangswert Fassung 5 in `art/karte3/drift-ausgangswert-f5.txt` (D1, D1b 0 von 60, D5, D7, D8 nicht bestanden). Beim ersten Lauf war das Vorzeichen des Driftwinkels im Testfahrer falsch (Drift nach links ergibt einen positiven Winkel) – vor dem Bau berichtigt, Ausgangswert neu gemessen.
+- **`src/k3/fahren.js` Fassung 6:**
+  - `einschlag()`: einlenken 35° bis 30 km/h, linear auf 12° bei 150 km/h (PDF); gegenlenken im Drift bis zum vollen Einschlag; Gegenlenk-Hilfe 0,45 × (Driftwinkel − 2°), nur wenn die Lenkung los ist oder gegen lenkt, nie mit Handbremse.
+  - **Drift-Zustand** (`k.drift`): beginnt nur mit der Handbremse ab 10° und 15 km/h, endet unter 5° oder 10 km/h. Nur darin: Gas nimmt dem rutschenden Heck Seitenhalt (`drift_gas` 1, volles Gegenlenken gibt 15 % zurück, `gegen_halt`), weichere Reifenkurve hinten (`form_drift` 1,2), Dämpfung der Drehung ab 8° (`drift_gier` 3/s), Tempoverlust 0,4 m/s² bei 45° (`drift_verlust`). Gierdämpfung über 45° (`gier` 3/s) außer mit Handbremse.
+  - Handbremse: hinten 70 % Bremse, keine Seitenhaftung (Fassung 5: 60 % / 60 %).
+  - **17 Wagen** als Grundgerüst (`GRUND` und je Wagen die Abweichungen; Namen und Rangfolge der Spitze aus dem alten Spiel, Zahlen eigene Wahl: z. B. Turbo GT 230 km/h, Linie 9 10,5 t, Räumpanzer 20 t; Mofa fährt vorerst wie ein Wagen, 210 kg mit Fahrer). Im Spiel fährt weiter nur die Rostlaube.
+- **Abgestimmt** mit Suchläufen gegen `k3-drift.cjs` und `k3-fahren.cjs` (Skripte in `/tmp`, nicht im Stand). Unterwegs verworfen: Gas lässt jedes rutschende Heck frei (brach auch ohne Handbremse aus, D4 81°) → Drift-Zustand; weichere Vorderreifen (Wagen drehte in normaler Kurve, 80°) → zurück auf 1,6; schnelleres Gegenlenken (keine Wirkung) → entfernt.
+- **Gemessen** (`art/karte3/drift-test.txt`, `fahren-test.txt`): D1 hält 28–47° über 3 s, D1b 8 von 60, D2 Abfangen nach 0,67 s, D3 Dreher 96°, D4 4°, D5 39 km/h (aus 45), D6 20° / 30°, D7 35 / 25,4 / 12°, gegen 35°, D8 17 Wagen ohne Befund. Alte Prüfung: alles grün, Kurve 0,80 g, Bremsweg 11,3 m, 0–50 in 4,1 s, Handbremse dreht 61° in 1,5 s. Gegenproben schlagen an. Knapp: D5 (39 von höchstens 40), Probe 6 (61 von mindestens 60).
+- **Nicht geprüft, Auskunft:** bei 70–90 km/h wird der Winkel mit dem einfachen Testfahrer größer (bis 66°) und das Tempo fällt stärker (90 → 30 km/h); abfangen geht jedes Mal.
+- **Spieldatei:** `shapely` fehlt in dieser Arbeitsumgebung (kein Netz für Pakete), `stadt.py`/`welt3.py` laufen nicht. Darum `tools/karte3/fahren_tausch.py`: tauscht in `dist/der-block-karte3.html` genau den eingebetteten Text von `fahren.js` (Fassung 5, einmal vorhanden) und die Soll-Texte, fügt „Test: Fahren – Drift Ecke“ nach derselben Regel wie `welt3.py` ein. `welt3.py` ist mitgeändert – der nächste volle Bau ergibt dasselbe. Welttest Fahren ok (Gegenprobe schlägt an), Ladetest „Neu zum Testen“ ok. Sturzkarte nicht neu (Welt unverändert).
+
 ## Quellen
 - Wunsch und Reihenfolge: `entscheidungen.md`, 17.11., 18:45 und 17:59 (Stand 18.11.).
 - Fahrphysik GTA 3: `re3-studie.md` Abschnitte 6 und 28 (Stand 13.11., über Kommentare gelesen, nicht im Wortlaut).

@@ -21510,6 +21510,86 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-2018",
+   "zeit": "18.11.2026, 20:18",
+   "eingetragen": "18.11.2026, 20:23",
+   "system": "generator",
+   "wortlaut": "1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle (Auswahlfenster; davor 20:18: „find ich gut, aber stell mir die fragen wie sonst auch als auswahlfenster“)",
+   "okay": {
+    "wortlaut": "1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle (Auswahlfenster; davor 20:18: „find ich gut, aber stell mir die fragen wie sonst auch als auswahlfenster“)",
+    "zeit": "18.11.2026, 20:18"
+   },
+   "bezug": "Entwurf Fassung 6, bauzettel-fahren-k3.md Abschnitt 13 (Auftrag 2026-11-18-2010)",
+   "deutung": "Okay zu Fassung 6 mit acht Antworten. Drift nur über die Handbremse (Gas und Lenken lassen das Heck nicht kommen – Vorschlag 4 Balance entfällt), Einleiten mittel, Tempo im Drift etwas (30–35 km/h aus 45 nach 3 s), Winkel bis etwa 45°, Gegenlenk-Hilfe mittel, Dreher ohne Gegenlenken bleibt, Lenkeinschlag 35° → 12° bei 150 km/h (Gegenlenken immer voll), Grundgerüst für alle 17 Wagen des alten Spiels.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung D1–D6 vor dem Bau (test/k3-drift.cjs), Ausgangswert Fassung 5, Gegenprobe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/drift-ausgangswert-f5.txt",
+       "erwartet": [
+        "DRIFT: 5 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 6 in src/k3/fahren.js: Gegenlenken voll, Hilfe mittel, Heck gutmütig, Gierdämpfung gegen Dreher, Lenkung 35°→12°, D1–D6 bestanden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Fahrwerte für alle 17 Wagen des alten Spiels in WAGEN (Grundgerüst, eigene Wahl, kippbar)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | grep '^D8'",
+       "erwartet": [
+        "17 von 17"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Alte Fahrtests (k3-fahren, Welt) weiter grün; Spieldatei mit Sprungpunkten „Test: Fahren – Drift …“; Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Fahren – Drift Ecke' dist/der-block-karte3.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ergebnis": "Fassung 6 gebaut; Spieldatei per fahren_tausch.py (shapely fehlt), Welttest und Ladetest ok"
   }
  ]
 }

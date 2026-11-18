@@ -1770,3 +1770,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 18.11.2026, 19:51 – Immer detaillierte Fragerunden (Auftrag 2026-11-18-1951)
 - „Stell mir ab jetzt bitte immer detaillierte Fragerunden“ – Regel in `arbeitsregeln.md` (Nachtrag 18.11., 19:51).
+
+## 18.11.2026, 20:18 – Fahren Fassung 6: Drift halten (Auftrag 2026-11-18-2018)
+- Wortlaut (Auswahlfenster): „1. Nur Handbremse 2. Mittel 3. Etwas 4. Bis etwa 45° 5. Mittel 6. Ja 7. Wie in der PDF 8. Gleich Grundgerüst für alle“; davor 20:10 „… bricht schnell aus und fängt sich dann nicht mehr richtig … man den drift aber gut halten kann“ mit PDF.
+- Drift nur mit der Handbremse; Gas hält ihn, Gegenlenken nimmt Winkel heraus, Gas weg fängt; Dreher ohne Gegenlenken bleibt. Lenkung 35° → 12° (PDF). Werte für alle 17 Wagen. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 13.
+- 20:18: Fragen ab jetzt als Auswahlfenster zum Anklicken („stell mir die fragen wie sonst auch als auswahlfenster“).
+

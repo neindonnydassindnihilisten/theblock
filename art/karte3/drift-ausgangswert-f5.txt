@@ -1,0 +1,10 @@
+D1 Drift halten (Tastatur): hält nicht – -18–85° über 3 s (Gang 2, 50 km/h; Soll 25–50°, Schwankung ≤ 20°)
+D5 Tempo nach 3 s Drift aus 50 km/h: 15 km/h (Soll 26–40, Lauf hielt nicht)
+D2 Abfangen (Gas weg, Lenkung gerade): Driftwinkel unter 5° nach 0.17 s, Drehung danach 7° (Soll ≤ 1,5 s, < 120°)
+D1b feste Einstellungen, die 15–55° über 3 s halten: 0 von 60 (Soll ≥ 6)
+D3 ohne Gegenlenken: Drehung 146° (Soll > 90°)
+D4 Vollgas und voll eingelenkt ohne Handbremse (Gang 1/2, 30/50 km/h): Schwimmwinkel bis 8.0° (Soll < 15°)
+D6 Handbremse 0,5 s: bei 20 km/h 17° (Soll < 25), bei 50 km/h 37° (Soll > 25)
+D7 Einschlag einlenken 30/80/150 km/h: 24.4° / 9.4° / 3.3° (Soll 33–35 / 22–28 / 11–14); gegenlenken im Drift 30° bei 80 km/h: 11.4° (Soll > 30)
+D8 Wagen: 1 von 17 in der Tabelle (fehlt: kritz, limo, sport, van, taxi, bus, truck, moped, eis, sani, cop, panzer, kuli, filz, leucht, crew); Rangfolge der Spitze verletzt: 0; Befunde: keine
+DRIFT: 5 nicht bestanden – D1 Drift halten, D5 Tempo im Drift, D1b Bereich, D7 Lenkeinschlag, D8 Wagen

@@ -340,3 +340,4 @@ Grund: Seit Tagen wurden Leselisten nicht gelesen, Regeln erfunden und Prüferbe
 - Wortlaut: „Stell mir ab jetzt bitte immer detaillierte Fragerunden“.
 - Jede offene Entscheidung kommt als nummerierte Frage mit kurzem Hintergrund (was steht schon fest, Quelle), zwei bis vier Wahlmöglichkeiten mit Folgen und einem Vorschlag. Fragen nach Themen gruppiert; der Projektinhaber antwortet mit „1. … 2. …“.
 - Vor jedem Bau und bei jeder Gestaltungs-, Spiel- oder Systemfrage: lieber eine Fragerunde mehr als eine Annahme. Offene Fragen früherer Runden kommen wieder, bis sie beantwortet sind.
+- Ergänzung 18.11., 20:18: Fragerunden als Auswahlfenster zum Anklicken stellen (Wortlaut: „stell mir die fragen wie sonst auch als auswahlfenster, sodass ich nur draufklicken muss“), nicht als Text.
