@@ -1748,3 +1748,11 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - 17:05: „Auf gehts, Bahnhof würde ich mit Kesselhaus sogar als erstes machen“ – Okay zu Runde 1 (`bauzettel-sonderbauten-k3.md`), Reihenfolge: Bahnhof und Kesselhaus, dann die acht Sonderflächen.
 - 17:07: „Trossinger Rathaus, vorbild“ (Foto) – Vorbild für das Rathaus am Markt (statt Backstein-Rathaus der Hansestadt).
 
+
+## 18.11.2026, 17:41 und 17:42 – Kesselhaus nach den Fotos; Bahnhof recherchieren (Auftrag 2026-11-18-1741)
+- Form nach den Fotos (`art/stil/orte/kesselhaus-*`): „Man sieht von vorne Das Eckdach mit rundem Fenster, den Backsteinturm rechts und den grauen Turm links davon. Das Gebäude ist länglich und die Rückseite ist versehen mit den Fenstern und dem Spruch“. Innen Dampfmaschine und Empore – „das ist alles sehr wichtig“ (Foto 17:42: `kesselhaus-innen-empore-FREMD.jpg`).
+- 1. Ja: großes Tor in der Mitte (12 m), Mauer 3,5 m direkt an der Gehwegkante gelten auch für Karte 3.
+- 2. Ja: gelesen als Festlegung vom 13.11. – Grundstück halb so groß, der Rest Park (mit einem Wort änderbar).
+- 3. Ja, Höhe wie auf dem Foto (Traufe etwa 13 m, First 17–18 m, etwa 30°).
+- 4. Bahnhof: „ne, recherchiere und wir lassen uns von etwas inspirieren was reinpasst“.
+- 17:47: Spruch auf der Rückseite: „Taubtrüber Ginst am Musenhain“.

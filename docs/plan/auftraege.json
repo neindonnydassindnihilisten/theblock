@@ -21096,6 +21096,105 @@
     "urteil": "nicht baureif",
     "kern": "19 Befunde: Höhe/Neigung gegen Foto (Traufe ~13 m, First 17–18 m, ~30°), Turm auf der falschen Seite, Schornstein nicht in der Ecke an der Traufseite, Flügel mit Fensterwand fehlt, Anbau zu schmal (Walmdach), großes Tor (Karte 2: 12 m), Mauer 3,5 m direkt am Gehweg (Entscheidungen 13.11.), Zufahrt/Stellplätze/Werkstatt fehlen, Außentreppe, gelber Nebenbau, Mauerreste; SB17-Text nannte noch die Konsummühle; Gelände bis Feldstraße nicht für Karte 3 entschieden."
    }
+  },
+  {
+   "id": "2026-11-18-1741",
+   "zeit": "18.11.2026, 17:41",
+   "eingetragen": "18.11.2026, 17:43",
+   "system": "generator",
+   "wortlaut": "Fürs Kesselhaus habe ich Fotos von der Front und von Hinten hochgeladen und von innen wo man die Dampfmaschine sieht und die Empore, das ist alles sehr wichtig. Das Kesselhaus hat im Spiel jetzt auch eine falsche Form. Man sieht von vorne Das Eckdach mit rundem Fenster, den Backsteinturm rechts und den grauen Turm links davon. Das Gebäude ist länglich und die Rückseite ist versehen mit den Fenstern und dem Spruch, siehe Fotos. 1. Ja 2. Ja 3. Ja, wie auf dem Foto 4. ne, recherchiere und wir lassen uns von etwas inspirieren was reinpasst | 17:42: Hier das Foto vom Innenraum mit Blick auf Dampfmaschine und Empore | 17:47: Spruch auf Rückseite: \"Taubtrüber Ginst am Musenhain\"",
+   "okay": {
+    "wortlaut": "1. Ja 2. Ja 3. Ja, wie auf dem Foto",
+    "zeit": "18.11.2026, 17:41"
+   },
+   "bezug": "bauzettel-sonderbauten-k3.md, Fragen 1–4 der Probe Kesselhaus (Runde 2)",
+   "deutung": "Probe Kesselhaus Runde 3 nach den Fotos: längliche Halle, Giebel mit Rundfenster vorn, grauer Turm links, Backstein-Schornstein rechts, Rückseite mit hoher Fensterwand und Spruchband; Traufe etwa 13 m, First 17–18 m; großes Tor 12 m in der Mitte, Mauer 3,5 m an der Gehwegkante; Antwort 2 gelesen als Festlegung vom 13.11. (Grundstück halb so groß, Rest Park). Innenraum (Dampfmaschine, Empore) als Vorgabe festgehalten, Bau mit den Innenräumen (Motor kann noch keine begehbaren Häuser). Bahnhof: Vorbild recherchieren und vorschlagen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung erweitert vor dem Bau (pruef_sonder.py Fassung 2), Ausgangswert gegen Runde 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/sonder-ausgangswert-r3.txt",
+       "erwartet": [
+        "SONDERBAUTEN: 4 Befunde"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-sonder/haeuser.json --gegenprobe | tail -1",
+       "erwartet": [
+        "GEGENPROBE: schlägt an"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probe Kesselhaus Runde 3 nach den Fotos, eigene Prüfung ohne Befund, zweiter Prüfer baureif",
+     "status": "teilweise",
+     "fehlt": "zweiter Prüfer Runde 3b: nicht baureif bis zu zwei Fragen an den Projektinhaber (Größe: Kopfbau 32 m → Bau 51 m lang oder näher an 30 × 20 m; Torbogen am 12-m-Tor oder nur Pfeiler); Befunde A–C umgesetzt, nicht nachgeprüft",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_sonder.py art/karte3/probe-sonder/haeuser.json | tail -1",
+       "erwartet": [
+        "SONDERBAUTEN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bahnhof: Vorbild recherchiert und vorgeschlagen",
+     "status": "teilweise",
+     "fehlt": "Vorschlag Dresden-Neustadt (Empfangsgebäude am Fuß des Damms, Bahnsteighalle oben) gemacht, Antwort des Projektinhabers offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Dresden-Neustadt' docs/plan/bauzettel-sonderbauten-k3.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "vorab": {
+    "f1": "stand-l2.json (Straßenraum = Fahrbahn + Gehweg, Grenze = Grundstücksgrenze laut geo_raum.py), Werk-Gelände 69 479 m² (gemessen 18.11., Rechteck aus lage.json ohne Straßenraum), Höhe hoehe.npy; Fotos art/stil/orte/kesselhaus-*.",
+    "f2": "Annahmen: links/rechts wie im Motor (vorn (sin b, −cos b), rechts (cos b, sin b), Zeile 352 lieger); Halle 14,5 m breit aus dem Foto gemessen (Giebelbreite : Traufhöhe 585 : 535 px bei Traufe 13 m); Antwort 2 = halbes Grundstück, Rest Park; Walmdach kann der Motor nicht (nur Sattel/Pult, Zeile 232) – Rohbau Satteldach quer.",
+    "f3": "Ursache der falschen Form: Runde 2 nach architektur.md (30 × 21) statt nach den Fotos; jetzt Maße aus den Fotos und den Antworten 17:41. Gehört in sonderbauten.py (Generator).",
+    "f4": "pruef_sonder.py Fassung 2 vor dem Bau; Ausgangswert an Runde 2: art/karte3/sonder-ausgangswert-r3.txt.",
+    "f5": "Sprungpunkte „Test: Sonderbau – Kesselhaus vor dem Tor“ (Blick auf Giebel, Turm links, Schornstein rechts) und „… Rückseite“ (Kopfbau); Bilder vorher (Runde 2) und nachher.",
+    "f6": "Nur Probedatei; Hauptspieldatei und stadt.py unverändert; Bahnhof getrennt (erst Vorschlag)."
+   },
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Vorbild ist zuerst, was der Projektinhaber festgelegt hat** (Fotos, Entscheidungen), erst danach eine Netzquelle (F62)",
+     "regel": "Form und Maße aus den Fotos und Antworten 17:41, nicht aus Netzquellen."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "Werk (Kesselhaus, Einzelstück), Brache (Hochbunker, besetzte Zeile, Buden)",
+     "regel": "Kesselhaus bleibt Einzelstück im Werk; Rest des Werks Park."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Türen | 1,2 m breit, 2,4 m hoch; Tor und Durchfahrt 3 m breit, 3,6 m hoch",
+     "regel": "Türen im Anbau 1,2 m; der Torbogen hinten (1925) 3 m breit, 3,6 m licht; das Werkstor ist nach Festlegung 12 m."
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Satteldach, Giebel zur Straße; Eckhaus First längs",
+     "regel": "Satteldach als Körper mit f/fr/fn wie bei den Häusern; Giebel des Kesselhauses zum Tor."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "1. Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer vergleicht Runde 3 mit den Fotos; Befunde sind Fehler."
+    }
+   },
+   "pruefer_runde3": "nicht baureif, 16 Befunde (Schornstein nicht in der Ecke, Flügel zu tief, Treppe, Turmlage, linker Teil ohne Pultdach, Torbogen 1925 mit Spalt, Kopfbau zu schmal, Torbogen am Tor, Zufahrt/Stellplätze, Oberlicht, Rücksprung, eigene Maße ohne Angabe) – umgesetzt",
+   "pruefer_runde3b": "nicht baureif: A offener Schacht hinter dem Flügel, B Reihenfolge rechts (Kopfbau zu wenig über den Flügel), C Maße der Pflasterflächen nicht als eigene Wahl – umgesetzt (Flügel bis an den Kopfbau, Kopfbau rechts 9 m hinaus, Docstring); D Größe und Befund 9 Torbogen: Fragen an den Projektinhaber"
   }
  ]
 }

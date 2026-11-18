@@ -18,7 +18,7 @@ if __name__ == '__main__':
     SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(-2.5)          # Sprungpunkt mitten auf dem Gehweg oder der Fahrbahn
     for k in H['koerper']:
         K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1,
-                                 **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn']} if k.get('f') and len(k['p']) == 4 else {})))
+                                 **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn'], **({'fh': k['fh']} if k.get('fh') else {})} if k.get('f') and len(k['p']) == 4 else {})))
         if k.get('f') and len(k['p']) != 4 and k.get('dachp'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
             K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['dachp'], unten=round(k['oben'] - 0.05, 2), oben=k['oben'], stock=1, dach=k['dach'], k=0, f=k['f'], fr=k['fr'], fn=k['fn']))
     neu = []
@@ -33,10 +33,13 @@ if __name__ == '__main__':
         q = shapely.ops.nearest_points(SR, Point(x, y))[0]
         neu.append(dict(n=('Test: Stadt – ' if r == 0 else 'Test: Häuser – ') + n, x=round(q.x, 1), z=round(q.y, 1), blick=0.0, fest=1, neu=1, soll=SOLL[n] + (' Ganze Stadt mit Häusern und Läden (18.11.).' if r == 0 else ' Probe: nur an sechs Stellen stehen Häuser.'), fehlt='Bilder auf den Häusern und Läden, Sonderbauten' + ('' if r == 0 else '; der Rest der Stadt')))
     if any(k.get('teil') == 'sonderbau' for k in H['koerper']):           # Sonderbauten (Auftrag 2026-11-18-1705): Sprungpunkte vor dem Tor und im Garten
-        SB = ('Kesselhaus (Rohbau nach den Fotos und Maßen des Projektinhabers: Halle 30 × 21 m mit abgeschrägten Ecken, flacher Giebel, First 14 m, Anbau mit rotem Dach vorn, runder Betonturm, Backstein-Schornstein 25 m am Gebäude), Werksmauer 2,5 m mit Torbogen (3 m breit, 3,6 m licht) an der Feldstraße, '
-              'Garten frei. Flache Farben, keine Bilder.')
-        neu += [dict(n='Test: Sonderbau – Kesselhaus vor dem Tor', x=709.0, z=1255.0, blick=-1.5708, fest=1, neu=1, soll=SB + ' Hier: vor dem Tor, Blick ins Werk.', fehlt='Bilder, Garten (Bäume, Beete), Innenraum, Bahnhof und die acht Sonderflächen'),
-                dict(n='Test: Sonderbau – Kesselhaus im Garten', x=600.0, z=1300.0, blick=-0.876, fest=1, neu=1, soll=SB + ' Hier: im Garten, Blick auf Kesselhaus und Schornstein.', fehlt='Bilder, Garten (Bäume, Beete), Innenraum')]
+        SB = ('Kesselhaus Runde 3 (Rohbau nach den Fotos und Antworten des Projektinhabers 17:41): längliche Halle 14,5 × 30 m, Traufe 13 m, First 17,2 m (30°), Giebel zum Tor; '
+              'davor Anbau mit rotem Dach; von vorn links grauer Rundturm, rechts Flügel und Backstein-Schornstein 25 m mit Außentreppe; hinten flacher Kopfbau mit Spruchband, '
+              'Torbogen 1925 und gelber Nebenbau; Werkstatt, Mauerreste; Mauer 3,5 m an der Gehwegkante, Tor 12 m in der Mitte der Front an der Feldstraße; '
+              'Grundstück halb so groß wie das Werk, Rest Park. Flache Farben, keine Bilder, Schrift und Fenster fehlen.')
+        for o in (H.get('sonder_orte') or {}).get('Kesselhaus', []):
+            neu.append(dict(n='Test: Sonderbau – Kesselhaus ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SB + ' Hier: ' + o['was'] + '.',
+                            fehlt='Bilder, Fenster, Schrift, Walmdach, Garten (Bäume, Beete), Innenraum (Dampfmaschine, Empore), Bahnhof und die acht Sonderflächen'))
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)

@@ -410,6 +410,10 @@ def baue(K, H=None, D=None):
         for d in H.get('durchfahrten', []): sperr.append(Polygon(d['kasten']).buffer(2.0))
         for k in H.get('koerper', []):                                    # Tore der Sonderbauten (Kesselhaus, Auftrag 2026-11-18-1705): nicht vor dem Torbogen parken (StVO § 12 (3) Nr. 3, Grundstücksein- und -ausfahrt)
             if k.get('rolle') == 'torbogen': sperr.append(Polygon(k['p']).buffer(4.0))
+        tp = {}                                                           # großes Werkstor zwischen zwei Torpfeilern (Auftrag 2026-11-18-1741: Tor 12 m): ganze Torbreite gesperrt
+        for k in H.get('koerper', []):
+            if k.get('rolle') == 'torpfeiler': tp.setdefault(k.get('sonder'), []).append(Polygon(k['p']))
+        for g in tp.values(): sperr.append(shapely.union_all(g).convex_hull.buffer(4.0))
     for kn in knoten:                                                    # StVO § 12 (1): nicht 10 m vor Lichtzeichen (hier rund um den Ampelknoten)
         if kn['regel'] == 'ampel': sperr.append(Point(kn['x'], kn['y']).buffer(kn['r'] + 10.0))
     sperr_baum = STRtree(sperr) if sperr else None

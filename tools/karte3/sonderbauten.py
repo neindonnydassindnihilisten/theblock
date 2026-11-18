@@ -1,12 +1,11 @@
 # Vorbild: SB17 (Vorschlag, Auftrag 2026-11-18-1705, bauzettel-sonderbauten-k3.md) – Sonderbauten als Rohbau-Körper, je nach einem echten Vorbild.
-"""Setzt Sonderbauten in eine Häuser-Datei (Rohbau: Körper mit Satteldach, Schornstein, Mauer). Erste Probe: das Kesselhaus im Werk (Runde 2 nach dem zweiten Prüfer: Vorbild des Projektinhabers, F62).
+"""Setzt Sonderbauten in eine Häuser-Datei (Rohbau: Körper mit Satteldach, Schornstein, Mauer). Erste Probe: das Kesselhaus im Werk (Runde 3 nach den Fotos und Antworten des Projektinhabers 18.11., 17:41; Auftrag 2026-11-18-1741).
 
 Aufruf: python3 tools/karte3/sonderbauten.py <haeuser.json> --aus <ordner>
 Schreibt <ordner>/haeuser.json = Eingabe + Sonderbauten (teil 'sonderbau', Feld 'sonder', 'rolle': haupt, schornstein, mauer, torpfeiler).
 
-Kesselhaus: Vorbild des Projektinhabers (Funktion kesselhaus); Lage „Kesselhaus mit Garten“ (540, 1250) und Tor zur Feldstraße aus lage.json.
-  Eigene Wahl (im Bauzettel genannt, nicht aus einer Quelle): Mauer 2,5 m hoch, 0,5 m dick; Traufe 9,8 m und Neigung 22° (ergibt First 14 m); Maße der Anbauten und des Turms
-  aus den Fotos geschätzt; Schornstein 2,6 m Durchmesser; Dächer grau und rot.
+Kesselhaus: Vorbild des Projektinhabers (Funktion kesselhaus); Grundstück = östliche Hälfte des Werks (lage.json) mit Tor zur Feldstraße.
+Schreibt dazu H['sonder_gelaende'] (Grundstück je Sonderbau, misst pruef_sonder.py) und H['sonder_orte'] (Sprungpunkte, liest haeuser_probe.py).
 """
 import json, os, sys, math
 import numpy as np
@@ -25,9 +24,9 @@ def achteck(cx, cy, r):
 
 def gelaende_werk(SR):
     """Hilfsfunktion: Gelände des Werks – Gebiet „Werk“ aus lage.json (400–680 × 1145–1370), nach Osten bis an die Feldstraße (das Tor steht „zur Feldstraße“,
-    lage.json), ohne Straßenraum und 0,5 m Abstand dazu. Dieselbe Fläche misst pruef_sonder.py."""
+    lage.json), ohne Straßenraum und 0,1 m Abstand dazu (Mauer an der Gehwegkante, 17:41). Dieselbe Fläche misst pruef_sonder.py."""
     from shapely.geometry import box, Point
-    A = box(400, 1145, 760, 1370).difference(SR.buffer(.5))
+    A = box(400, 1145, 760, 1370).difference(SR.buffer(.1))
     return next(g for g in getattr(A, 'geoms', [A]) if g.contains(Point(540, 1250)))
 
 
@@ -36,52 +35,120 @@ def rund(cx, cy, r, n=16):
     return [[round(cx + r * math.cos(2 * math.pi * i / n), 2), round(cy + r * math.sin(2 * math.pi * i / n), 2)] for i in range(n)]
 
 
+def halbes_werk(SR):
+    """Hilfsfunktion: Grundstück des Kesselhauses = östliche Hälfte des Werks an der Feldstraße (Festlegung 13.11. „halb so groß, rest kann zum Park werden“,
+    bestätigt 17:41 „2. Ja“); Schnitt senkrecht, Fläche 50 % (Halbierung auf 1 m²)."""
+    from shapely.geometry import box
+    W = gelaende_werk(SR); lo, hi = W.bounds[0], W.bounds[2]
+    for _ in range(60):
+        m = (lo + hi) / 2; a = W.intersection(box(m, 0, 5000, 5000)).area
+        if a > W.area / 2: lo = m
+        else: hi = m
+    G = W.intersection(box(m, 0, 5000, 5000)); return next(g for g in getattr(G, 'geoms', [G]) if g.area > 100), W
+
+
 def kesselhaus(hoehe, SR):
-    """Vorbild: SB17 – Kesselhaus nach den Festlegungen des Projektinhabers (entscheidungen.md 11.11., 22:40–23:20; Fotos art/stil/orte/kesselhaus-*):
-    Hallenbau etwa 30 × 20 m (Karte 2: 30 × 21 m = ganze Felder), 12–14 m hoch, abgeschrägte Ecken, flacher Giebel; Schauseite (Giebel) mit niedrigem Anbau und rotem
-    Ziegeldach, daneben ein grauer runder Betonturm; Rückseite: runder roter Backstein-Schornstein direkt am Gebäude (etwa 25 m) mit Blechhaube, niedriger Anbau mit Ziegeldach;
-    Mauer mit einem Tor (Torbogen) zur Feldstraße. Die Schauseite zeigt zum Tor (Osten)."""
-    S = []; cx, cy = 540.0, 1250.0; L, B, TRAUFE, NEIGUNG, FASE = 30.0, 21.0, 9.8, 22.0, 2.0
-    z = hoehe(cx, cy)
+    """Vorbild: SB17 – Kesselhaus nach den Fotos des Projektinhabers (art/stil/orte/kesselhaus-aussen1/2.jpg vorn, kesselhaus-andere-seite-FREMD.jpg hinten,
+    kesselhaus-innen*.jpg innen) und seinen Antworten 18.11., 17:41: „Man sieht von vorne Das Eckdach mit rundem Fenster, den Backsteinturm rechts und den grauen Turm
+    links davon. Das Gebäude ist länglich und die Rückseite ist versehen mit den Fenstern und dem Spruch“; Tor 12 m in der Mitte, Mauer 3,5 m an der Gehwegkante,
+    Grundstück halb so groß (Rest Park), Höhe wie auf dem Foto. Alles in einem Rahmen am Tor: a = vom Tor ins Werk, r = rechts (wie im Motor).
+    Maße vom Foto kesselhaus-aussen2.jpg (Pixel, Traufe 13 m = 535 px) und vom zweiten Prüfer (Runde 3): Halle 14,5 m breit, Giebel 4,2 m hoch (30°); Flügel rechts 7,7 m breit,
+    13,5 m flach, 10 m tief; Teil links 7,8 m, Pultdach 10,6 → 13 m; Turm 4 m Durchmesser, 14,5 m hoch; Treppe 6,5 m lang, 9 m hoch; Kopfbau 13 m hinter der Giebelwand, rechts 9 m über den Flügel hinaus (zwei Fensterachsen, Maß unsicher). Eigene Wahl (nicht aus einer Quelle): Kopfbau 32 m lang, 15 m hoch; Nebenbau, Werkstatt, Mauerreste nach Lage und Größe geschätzt; Vorplatz 34 m;
+    Mauer 0,5 m dick, Torpfeiler 1 × 1 × 4,5 m; Pflaster 6 cm: Zufahrt 6 m breit, Hof 24 × 12 m, zwei Stellplätze 2,5 × 5 m; Walmdach des Anbaus als Satteldach quer (der Motor kann nur Sattel- und Pultdach)."""
+    from shapely.geometry import Point, LineString
+    from shapely.geometry.polygon import orient
+    G, W = halbes_werk(SR); G = orient(G, 1.0); ring = G.exterior
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from pruef_sonder import front_feld   # dieselbe Bestimmung der Front wie die Prüfung
+    C = list(ring.coords); front = front_feld(ring, SR)
+    T = front.interpolate(.5, normalized=True); t1, t2 = front.interpolate(front.project(T) - 2), front.interpolate(front.project(T) + 2)
+    tx, ty = t2.x - t1.x, t2.y - t1.y; tl = math.hypot(tx, ty); tx, ty = tx / tl, ty / tl
+    ax, ay = -ty, tx
+    if not G.contains(Point(T.x + ax * 3, T.y + ay * 3)): ax, ay = -ax, -ay                      # a zeigt ins Grundstück
+    rx, ry = -ay, ax                                                                             # rechts vom Blick a (Motor: rechts = (−vorn_y, vorn_x))
+    P = lambda s_, q_: [round(T.x + ax * s_ + rx * q_, 2), round(T.y + ay * s_ + ry * q_, 2)]
+    def rechteck(s0, s1, q0, q1, fase=0.0, ecken=()):
+        """Rechteck im Rahmen; fase an den genannten Ecken ('vr' vorn rechts, 'vl', 'hr', 'hl')."""
+        e = {'vl': (s0, q0), 'vr': (s0, q1), 'hr': (s1, q1), 'hl': (s1, q0)}; out = []
+        for nm, nach in (('vl', 'vr'), ('vr', 'hr'), ('hr', 'hl'), ('hl', 'vl')):
+            (sa, qa), (sb, qb) = e[nm], e[nach]
+            if nm in ecken:
+                ds, dq = (1 if sb > sa else -1 if sb < sa else 0), (1 if qb > qa else -1 if qb < qa else 0)
+                ps, pq = {'vl': (1, 0), 'vr': (0, -1), 'hr': (-1, 0), 'hl': (0, 1)}[nm]
+                out += [P(sa + ps * fase, qa + pq * fase), P(sa + ds * fase, qa + dq * fase)]
+            else: out.append(P(sa, qa))
+        return out
+    def kreis(s_, q_, r_, n=16): return [P(s_ + r_ * math.cos(2 * math.pi * i / n), q_ + r_ * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    S = []; zc = hoehe(*P(52, 0))
     def k(rolle, p, unten, oben, art, **kw):
         S.append(dict(haus='S-Kesselhaus', sonder='Kesselhaus', teil='sonderbau', rolle=rolle, p=p, unten=round(unten, 2), oben=round(oben, 2), stock=kw.pop('stock', 1),
                       art=art, dach=kw.pop('dach', 'flach'), viertel='Werk', bausatz='Einzelstück: Kesselhaus', k=1, nutzung=0, grund=None, block=None, **kw))
-    x0, x1, y0, y1 = cx - L / 2, cx + L / 2, cy - B / 2, cy + B / 2
-    halle = [[x0 + FASE, y0], [x1 - FASE, y0], [x1, y0 + FASE], [x1, y1 - FASE], [x1 - FASE, y1], [x0 + FASE, y1], [x0, y1 - FASE], [x0, y0 + FASE]]   # abgeschrägte Ecken
-    first_ueber = min(7, B / 2 * math.tan(math.radians(NEIGUNG)))       # so rechnet der Motor das Satteldach (welt_motor.html: r = min(7, tiefe/2·tan))
-    k('haupt', halle, z, z + TRAUFE, 'kesselhaus', stock=2, dach='grau', f=1, fr=[1.0, 0.0], fn=NEIGUNG, first_ueber=round(first_ueber, 2),
-      dachp=kasten(cx, cy, L - 2 * FASE, B), wohnungen=0, bewohner=0, arbeitsplaetze=0, stellplaetze=2)
-    # Schauseite (Osten): niedriger Anbau mit rotem Ziegeldach vor dem Giebel (Foto „vorne“), grauer runder Betonturm an der Nordseite
-    k('anbau', kasten(x1 + 3.0, cy + 2.0, 6.0, 14.0), z, z + 4.5, 'kesselhaus', dach='rot', f=1, fr=[0.0, 1.0], fn=30.0, tuer=[x1 + 6.0, cy])   # Eingang: grüne Türen im Anbau (Foto „vorne“)
-    k('turm', rund(x1 - 4.0, y0 - 2.0, 2.0), z, z + 13.0, 'beton')
-    # Rückseite (Westen): runder Backstein-Schornstein direkt am Gebäude mit Blechhaube, daneben der niedrige Anbau mit Ziegeldach
-    sx, sy = x0 - 1.3, cy - 5.0
-    k('schornstein', rund(sx, sy, 1.3), z, z + 25.0, 'backstein')
-    k('schornstein', rund(sx, sy, 1.6), z + 25.0, z + 25.4, 'blech')
-    k('anbau', kasten(x0 - 3.5, cy + 4.5, 7.0, 12.0), z, z + 5.5, 'kesselhaus', dach='rot', f=1, fr=[0.0, 1.0], fn=30.0)
-    # Werksmauer innen an der Grenze des Geländes, ein Torbogen zur Feldstraße (Tor 3 m breit, 3,6 m licht – architektur.md Abschnitt 1)
-    from shapely.geometry.polygon import orient
-    G = orient(gelaende_werk(SR), 1.0); C = list(G.exterior.coords); d = 0.5; H_M = 2.5; ty, tb = 1255.0, 3.0
-    for (ax, ay), (bx, by) in zip(C, C[1:]):
-        l = math.hypot(bx - ax, by - ay)
-        if l < .3: continue
-        ux, uy = (bx - ax) / l, (by - ay) / l; nx, ny = -uy * d, ux * d                                   # links = innen (Rand gegen den Uhrzeigersinn)
-        stuecke = [(0.0, l)]; tor = False
-        if abs(ux) < .5 and min(ay, by) <= ty <= max(ay, by) and (ax + bx) / 2 > 640:                    # Ostrand an der Feldstraße: Tor aussparen
-            t_ = (ty - ay) / uy; stuecke = [(0.0, t_ - tb / 2), (t_ + tb / 2, l)]; tor = True; tx_, ty_ = ax + ux * t_ + nx / 2, ay + uy * t_ + ny / 2; tu = (ux, uy, nx, ny)
-        for s0, s1 in stuecke:
+    BH = 7.25                                                                                    # halbe Hallenbreite (14,5 m)
+    A_ = [round(ax, 4), round(ay, 4)]; R_ = [round(rx, 4), round(ry, 4)]; KB = 53.0                # KB: Kopfbau beginnt 13 m hinter der Giebelwand (rueckseite2-eigen.png: Flügel 10 m + Schornstein 3 m)
+    # Hof mit Zufahrt vom Tor und zwei Stellplätzen (architektur.md §5 „Hof, Zufahrt“; 12.11. „2 Plätze“): flache Pflasterflächen, 6 cm
+    k('boden', rechteck(.6, 22.0, -3.0, 3.0), hoehe(*P(11, 0)), hoehe(*P(11, 0)) + .06, 'stuetzmauer', dach='flach', art_boden='Zufahrt')
+    k('boden', rechteck(22.0, 34.0, -12.0, 12.0), zc, zc + .06, 'stuetzmauer', dach='flach', art_boden='Hof')
+    for q0 in (-11.5, -8.8):
+        k('boden', rechteck(27.0, 32.0, q0, q0 + 2.5), zc + .06, zc + .08, 'gelaender', dach='karo', art_boden='Stellplatz')
+    # Halle: Satteldach, First auf das Tor (Giebel mit Rundfenster vorn), Traufe 13 m, 30° → First 17,2 m; hinten an den Kopfbau
+    k('haupt', rechteck(40, KB, -BH, BH), zc, zc + 13.0, 'kesselhaus', stock=2, dach='grau', f=1, fr=A_, fn=30.0, rundfenster='Giebel vorn',
+      wohnungen=0, bewohner=0, arbeitsplaetze=0, stellplaetze=2, innen='Maschinenhalle: Dampfmaschine mit Schwungrad und Generator, Empore über Eck auf Säulen, Schalttafelwand (Fotos kesselhaus-innen*.jpg)')
+    # vor dem Giebel: Anbau über die ganze Hallenbreite, rotes Dach, grüne Türen (Foto vorn, Traufe etwa 5,6 m)
+    k('anbau', rechteck(34, 40, -BH, BH), zc, zc + 5.6, 'kesselhaus', dach='rot', f=1, fr=R_, fn=30.0, tuer=P(34, 1.5))
+    # rechts: Flügel mit hoher Fensterwand, flach, bündig mit der Giebelwand, Ecke vorn rechts abgeschrägt, bis an den Kopfbau (rueckseite2-eigen.png);
+    # kleines Dach mit Oberlicht dahinter (aussen2.jpg; Pyramide → im Rohbau kleines Satteldach)
+    k('fluegel', rechteck(40, KB, BH, 15.0, 2.0, ('vr',)), zc, zc + 13.5, 'kesselhaus', fensterwand=True)
+    k('oberlicht', rechteck(46.0, 49.0, 9.0, 12.0), zc + 13.5, zc + 14.8, 'kesselhaus', dach='braun', f=1, fr=A_, fn=45.0)
+    # Schornstein außen an der Flügelwand in der Ecke zum Kopfbau (Festlegung 13.11., 1:24; rueckseite2-eigen.png: Gesims läuft hinter ihm weiter), mit Blechhaube
+    k('schornstein', kreis(51.4, 16.3, 1.3), zc, zc + 25.0, 'backstein')
+    k('schornstein', kreis(51.4, 16.3, 1.6), zc + 25.0, zc + 25.4, 'blech')
+    # Außentreppe als Stahlgerüst längs der Flügelwand bis an den Schornstein (rueckseite2-eigen.png): 6,5 × 2,5 m, 9 m hoch, Podeste auf 3, 6, 9 m
+    for s_, q_ in ((43.5, 15.0), (49.8, 15.0), (43.5, 17.3), (49.8, 17.3)):
+        k('treppe', rechteck(s_, s_ + .2, q_, q_ + .2), zc, zc + 9.0, 'gelaender')
+    for h_ in (3.0, 6.0, 9.0):
+        k('treppe', rechteck(43.5, 50.0, 15.0, 17.5), zc + h_ - .15, zc + h_, 'gelaender', schwebend=True)
+    # links: niedrigerer Teil mit rotem Pultdach zur Halle (aussen2.jpg: Traufe etwa 10,6 m, an der Halle etwa 13 m), kleiner Kamin mit Haube;
+    # davor der graue Rundturm aus Beton (Mitte q −11, 4 m Durchmesser, 14,5 m; links davon bleibt ein Stück des linken Teils sichtbar)
+    k('anbau', rechteck(40, KB, -15.0, -BH), zc, zc + 10.6, 'kesselhaus', dach='rot', f=2, fr=A_, fh=R_, fn=17.2)
+    k('kamin', kreis(44.0, -13.6, .45, 12), zc + 10.6, zc + 12.8, 'kesselhaus')
+    k('kamin', kreis(44.0, -13.6, .7, 12), zc + 12.8, zc + 13.1, 'blech')
+    k('turm', kreis(38.2, -11.0, 2.0), zc, zc + 14.5, 'beton')
+    # hinten: Kopfbau, flach, breiter als die Front (reicht rechts 9 m über den Flügel hinaus: zwei hohe Fensterachsen rechts vom Schornstein, aussen2.jpg, rueckseite1/2-eigen.png), lang mit hohen Pfeilerfenstern (aussen1.jpg);
+    # Rückseite mit abgeschrägten Ecken und Spruchband (17:47: „Taubtrüber Ginst am Musenhain“)
+    k('kopfbau', rechteck(KB, 85, -15.0, 24.0, 2.5, ('hr', 'hl')), zc, zc + 15.0, 'kesselhaus', spruchband=True, spruch='Taubtrüber Ginst am Musenhain', fensterwand=True)
+    # daneben (vom Hof hinten gesehen links): Torbogen 1925 direkt an der Ecke des Kopfbaus (Mauer mit Bogenöffnung 3 m, 3,6 m licht) und gelber Backstein-Nebenbau
+    k('nebenbau', rechteck(70, 86, 27.0, 39.0), zc, zc + 9.0, 'gelbklinker', dach='rot', f=1, fr=A_, fn=40.0)
+    k('torbogen', rechteck(81.0, 82.0, 24.0, 27.0), zc + 3.6, zc + 6.0, 'mauer', schwebend=True, name='1925')
+    # Werkstatt hinten links; Mauerreste im Garten (überwachsen)
+    k('werkstatt', rechteck(72, 84, -30.0, -20.0), zc, zc + 4.5, 'backstein')
+    for s_, q_, l_, b_ in ((96, -30, 9, .6), (104, 24, .6, 7), (60, -44, 6, .6)):
+        k('mauerrest', rechteck(s_, s_ + l_, q_, q_ + b_), hoehe(*P(s_, q_)), hoehe(*P(s_, q_)) + 1.2, 'mauer')
+    # Werksmauer 3,5 m an der Gehwegkante (Grundstücksgrenze), 0,5 m dick nach innen; Tor 12 m in der Mitte der Front, Torpfeiler 1 × 1 m, 4,5 m
+    L = ring.length; sT = ring.project(T); gap = (sT - 6.0, sT + 6.0); d = .5; H_M = 3.5; pos = 0.0
+    for (x0, y0), (x1, y1) in zip(C, C[1:]):
+        l = math.hypot(x1 - x0, y1 - y0)
+        if l < .01: continue
+        ux, uy = (x1 - x0) / l, (y1 - y0) / l; nx, ny = -uy * d, ux * d
+        teile = [(0.0, l)]; tor = False
+        a0, a1 = gap[0] - pos, gap[1] - pos
+        if a1 > 0 and a0 < l: teile = [(0.0, max(0.0, a0)), (min(l, a1), l)]; tor = True
+        for s0, s1 in teile:
             if s1 - s0 < .3: continue
-            p = [[ax + ux * s0, ay + uy * s0], [ax + ux * s1, ay + uy * s1], [ax + ux * s1 + nx, ay + uy * s1 + ny], [ax + ux * s0 + nx, ay + uy * s0 + ny]]
-            zm = hoehe(ax + ux * (s0 + s1) / 2, ay + uy * (s0 + s1) / 2)
-            k('mauer', [[round(x, 2), round(y, 2)] for x, y in p], zm, zm + H_M, 'mauer', **({'tor_seite': True} if tor else {}))
-    ux, uy, nx, ny = tu; zt = hoehe(tx_, ty_)
-    ix, iy = nx / d, ny / d; bx_, by_ = tx_ - nx / 2, ty_ - ny / 2                                       # Grenzpunkt des Tors, Einheit nach innen
-    for sg in (-1, 1):                                                                                   # Torbogen: zwei Pfeiler 0,8 m (innen an der Grenze), Sturz von 3,6 bis 4,6 m
-        px, py = bx_ + ux * sg * (tb / 2 + .4) + ix * .4, by_ + uy * sg * (tb / 2 + .4) + iy * .4
-        k('torpfeiler', kasten(px, py, .8, .8), zt, zt + 4.6, 'mauer')
-    k('torbogen', [[round(bx_ + ux * sg * (tb / 2 + .8) + ix * f_, 2), round(by_ + uy * sg * (tb / 2 + .8) + iy * f_, 2)] for sg, f_ in ((-1, .02), (1, .02), (1, .8), (-1, .8))],
-      zt + 3.6, zt + 4.6, 'mauer', schwebend=True, name='Hörma und Söhne')
-    return S
+            q = [[x0 + ux * s0, y0 + uy * s0], [x0 + ux * s1, y0 + uy * s1], [x0 + ux * s1 + nx, y0 + uy * s1 + ny], [x0 + ux * s0 + nx, y0 + uy * s0 + ny]]
+            zm = hoehe(x0 + ux * (s0 + s1) / 2, y0 + uy * (s0 + s1) / 2)
+            k('mauer', [[round(x, 2), round(y, 2)] for x, y in q], zm, zm + H_M, 'mauer', **({'tor_seite': True} if tor else {}))
+        pos += l
+    zt = hoehe(T.x, T.y)
+    for sg, e in ((-1, gap[0]), (1, gap[1])):
+        E_ = ring.interpolate(e % L)                                                             # Pfeiler innen an der Grenze, außerhalb der Lücke
+        if Point(E_.x + tx, E_.y + ty).distance(T) > Point(E_.x - tx, E_.y - ty).distance(T): qx, qy = E_.x + ax * .5 + tx * .5, E_.y + ay * .5 + ty * .5
+        else: qx, qy = E_.x + ax * .5 - tx * .5, E_.y + ay * .5 - ty * .5
+        k('torpfeiler', [[round(qx + c1 * tx * .5 + c2 * ax * .5, 2), round(qy + c1 * ty * .5 + c2 * ay * .5, 2)] for c1, c2 in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+          zt, zt + 4.5, 'mauer', name='Hörma und Söhne')
+    blick = lambda vx, vy: round(math.atan2(vx, -vy), 4)                                        # Motor: vorn = (sin b, −cos b)
+    orte = [dict(n='vor dem Tor', x=round(T.x - ax * 3, 1), z=round(T.y - ay * 3, 1), blick=blick(ax, ay), was='Blick ins Werk: Giebel mit Rundfenster, Turm links, Schornstein rechts'),
+            dict(n='hinten', x=P(112, -6)[0], z=P(112, -6)[1], blick=blick(-ax, -ay), was='Blick auf die Rückseite: Kopfbau mit Fensterwand und Spruchband, links Torbogen 1925 und gelber Nebenbau'),
+            dict(n='im Garten', x=P(70, -60)[0], z=P(70, -60)[1], blick=blick(rx, ry), was='Blick von der Seite: länglicher Bau, Turm, Flügel, Schornstein')]
+    return S, [[round(x, 2), round(y, 2)] for x, y in G.exterior.coords[:-1]], orte
 
 
 if __name__ == '__main__':
@@ -92,6 +159,8 @@ if __name__ == '__main__':
     import shapely
     D = json.load(open('art/karte3/geo/stand-l2.json')); SR = shapely.make_valid(MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]))
     def hoehe(x, y): return float(Z[min(Z.shape[0] - 1, max(0, int(y / M))), min(Z.shape[1] - 1, max(0, int(x / M)))])
-    H['koerper'] = [k for k in H['koerper'] if k.get('teil') != 'sonderbau'] + kesselhaus(hoehe, SR)
+    S_, gel, orte = kesselhaus(hoehe, SR)
+    H['koerper'] = [k for k in H['koerper'] if k.get('teil') != 'sonderbau'] + S_
+    H['sonder_gelaende'] = {'Kesselhaus': gel}; H['sonder_orte'] = {'Kesselhaus': orte}
     json.dump(H, open(os.path.join(aus, 'haeuser.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('Sonderbauten: %d Körper (Kesselhaus)' % sum(1 for k in H['koerper'] if k.get('teil') == 'sonderbau'))

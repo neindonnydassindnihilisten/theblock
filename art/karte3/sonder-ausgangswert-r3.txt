@@ -1,0 +1,7 @@
+Ausgangswert Sonderbauten Runde 3 (Auftrag 2026-11-18-1741), gemessen 18.11.2026, 17:48 an art/karte3/probe-sonder/haeuser.json (Runde 2), Prüfer pruef_sonder.py Fassung 2 vor dem Bau:
+Kesselhaus: Mauer an der Gehwegkante auf 100 % der Werkfront
+S1 Befunde 1: Kesselhaus: Grundstück (sonder_gelaende) fehlt
+S2 Befunde 2: Kesselhaus: Mauer 2.5 m hoch (Soll 3,5 m) · Kesselhaus: Mauer mit 3 Lücken (237.7, 10.2, 0.4 m), Soll genau ein Tor 12 m
+S3 Befunde 1: Kesselhaus: Halle mit Satteldach (ein Körper, 4 Ecken) fehlt
+S4 ok
+SONDERBAUTEN: 4 Befunde
