@@ -21393,6 +21393,30 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-18-1945",
+   "zeit": "18.11.2026, 19:45",
+   "eingetragen": "18.11.2026, 19:45",
+   "wortlaut": "So, der Bahnhof usw. sieht nicht schlecht aus so. Die Frage ist wie man ihn benutzt später? Was ist mit Innenräumen für alles?",
+   "deutung": "Frage, nur beantwortet (nichts gebaut): Nutzung des Bahnhofs laut geschichte.md/leitfaden.md/erfahrungen.md Abschnitt 4 (offen im Ideen-Durchgang); Innenräume laut architektur.md 5/5a, erfahrungen.md 18, re3-studie R35; Motor kann heute keine Innenräume; drei Wege zur Wahl.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antwort mit Quellen aus den Docs und drei Wegen für Innenräume",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Innenräume als eigene Welten' docs/plan/re3-studie.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }
