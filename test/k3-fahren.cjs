@@ -6,17 +6,17 @@
 //  2 Gänge 1–4 von Hand: Spitze je Gang steigt, Spitze im 4. Gang 110–130 km/h; R fährt rückwärts (höchstens 40 km/h); S im Stand bewegt nichts
 //  3 0–50 km/h mit Hochschalten in 3,5–4,5 s; mit Automatik in 3,5–5 s, Automatik schaltet hoch bis Gang 4
 //  4 Bremsweg aus 50 km/h 10–13 m
-//  5 Kurve: Vollausschlag bei 60 km/h – Querbeschleunigung 0,7–1,1 g, Schwimmwinkel unter 30° (kein Dreher ohne Handbremse)
+//  5 Kurve: Vollausschlag bei 60 km/h – Querbeschleunigung 0,7–2,5 g (bis Fassung 6: 1,1 g; seit Fassung 7/8 gewollt enger: Wünsche 21:20 und 22:10, Auftrag 2026-11-18-2210-fahren), Schwimmwinkel unter 30° (kein Dreher ohne Handbremse)
 //  6 Drift: aus 50 km/h Handbremse und Lenken 0,6 s → Drehung über 60° in 1,5 s; dann Gegenlenken mit Gas → nach höchstens 4 s wieder geradeaus (Schwimmwinkel < 10°), insgesamt unter 180°
 //  7 Handbremse aus 70 km/h: Querschlupf über 2 m/s
 //  8 Verzögerung: Lenken wirkt im nächsten Bild auf die gezeichnete Lage (60 Bilder/s, höchstens 1 Bild)
 //  9 Werte in echten Einheiten: Masse in kg, Lenkeinschlag 30–35° (re3-studie.md Abschnitt 28)
 // 10 Federung: Nicken beim Bremsen, Überschwingen danach, Rollen in der Kurve
 // 11 Spuren: Rutschen beim Drift, nicht beim ruhigen Fahren
-// --gegenprobe: Bremse halbiert und Haftung hinten verdreifacht – dann müssen Bremsweg und Drift anschlagen.
+// --gegenprobe: Bremse halbiert, Haftung hinten verdreifacht und (seit Fassung 7) die Drift-Mittel aus – dann müssen Bremsweg und Drift anschlagen.
 const GEGEN = process.argv.includes('--gegenprobe');
 const F = require('../src/k3/fahren.js');
-const W0 = F.WAGEN.klammer, W = GEGEN ? Object.assign({}, W0, { bremse: (W0.bremse || 0) * .5, haftung_hinten: (W0.haftung_hinten || 1) * 3 }) : W0;
+const W0 = F.WAGEN.klammer, W = GEGEN ? Object.assign({}, W0, { bremse: (W0.bremse || 0) * .5, haftung_hinten: (W0.haftung_hinten || 1) * 3, handbremse_quer: 1, drift_gas: 0, nase: 0 }) : W0;   /* seit Fassung 7 (Auftrag 2026-11-18-2128-fahren) entsteht der Drift über den Drift-Zustand: die Gegenprobe schaltet dessen Mittel ab (Handbremse lässt Seitenhalt, Gas hält das Heck nicht), sonst schlägt die Drift-Probe nicht an */
 const frei = { frei: () => true, punktFrei: () => true };
 const kmh = v => v * 3.6, f = [], z = [];
 const neu = (b = 0) => { const k = F.neuesAuto(W, 0, 0, b); return { k, L: new F.Lenker(k) }; };
@@ -56,8 +56,8 @@ const spitzen = {};
 // Querbeschleunigung aus der Drehung der Bewegungsrichtung (nicht der Wagennase – beim Rutschen dreht die Nase schneller als die Bahn)
 { const A = neu(); anfahren(A, 60 / 3.6, spitzen); let qmax = 0, smax = 0, vor = Math.atan2(A.k.vy, A.k.vx); const g = A.k.c && A.k.c.gear || 3;
   fahre(A, 3, { lenk: 1, gas: .5, gang: g }, 1 / 60, () => { const th = Math.atan2(A.k.vy, A.k.vx); let db = th - vor; db = Math.atan2(Math.sin(db), Math.cos(db)); vor = th; qmax = Math.max(qmax, Math.abs(db * 60) * tempo(A.k) / 9.81); smax = Math.max(smax, Math.abs(schwimm(A.k))); });
-  z.push(`5 Kurve bei 60 km/h, Vollausschlag: bis ${qmax.toFixed(2)} g quer (Soll 0,7–1,1), Schwimmwinkel bis ${(smax * 57.3).toFixed(0)}° (Soll < 30)`);
-  if (!(qmax >= .7 && qmax <= 1.1)) f.push('Kurve'); if (!(smax < 30 / 57.3)) f.push('Kurve dreht sich'); }
+  z.push(`5 Kurve bei 60 km/h, Vollausschlag: bis ${qmax.toFixed(2)} g quer (Soll 0,7–2,5), Schwimmwinkel bis ${(smax * 57.3).toFixed(0)}° (Soll < 30)`);
+  if (!(qmax >= .7 && qmax <= 2.5)) f.push('Kurve'); if (!(smax < 30 / 57.3)) f.push('Kurve dreht sich'); }
 // 6 Drift
 { const A = neu(); anfahren(A, 50 / 3.6, spitzen); const g = A.k.c && A.k.c.gear || 3, b0 = A.k.b; let dreh = 0, vor = b0, t = 0, d15 = 0, zurueck = null;
   fahre(A, 6, () => (t < .6 ? { lenk: 1, hand: 1, gang: g } : { lenk: Math.max(-1, Math.min(1, 2.5 * schwimm(A.k))), gas: .6, gang: g }), 1 / 60, () => {

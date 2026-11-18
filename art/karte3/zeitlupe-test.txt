@@ -1,0 +1,7 @@
+Z1 Zeitfaktor nach 0,25 s 50 %, Spielzeit Mitte 50 % (Soll 47–53)
+Z2 nach 3,25 s 100 % (Soll ≥ 98), größter Sprung je Bild 0.08 (Soll ≤ 0,2)
+Z3 Anzeige während true, danach aus
+Z4 Druck 1 s nach dem Ende: Spielzeit bis 100 % (Soll 100, Pause); 3,6 s nach dem Ende: bis 50 % (Soll Zeitlupe)
+Z5 Druck bei 20 km/h: Spielzeit bis 100 % (Soll 100); zu Fuß: Faktor bis 100 % (Soll 100)
+Seitenfehler: keine
+ZEITLUPE: ok

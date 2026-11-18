@@ -1,0 +1,5 @@
+A1 S halten aus 30 km/h: steht nach 0.93 s, vorher rückwärts bis 0.1 km/h (Soll 0,0–1), Gang R 0.25 s nach dem Stand (Soll ≤ 0,6), danach rückwärts 35 km/h (Soll 10–40)
+A2 dann W: vorwärts über 5 km/h nach 1.72 s (Soll ≤ 2), rückwärts erst schneller geworden: false (Soll false), Gang 1
+A3 ohne Automatik, S im Stand 2 s: 0.000 m bewegt (Soll 0), Gang 1 (Soll 1)
+A4 Automatik, S kurz antippen im Stand: Gang 1 (Soll nicht R)
+AUTOMATIK: ok

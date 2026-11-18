@@ -1,0 +1,7 @@
+Ecken: 2
+  Test: Fahren – enge Ecke rechts · Turbo GT: 7 von 19 Einlenkpunkten – 2 m (45 km/h), 3 m (45 km/h), 4 m (45 km/h), 5 m (45 km/h), 6 m (45 km/h), 7 m (45 km/h), 8 m (45 km/h)
+  Test: Fahren – enge Ecke rechts · Rostlaube: 5 von 19 Einlenkpunkten – 5 m (45 km/h), 6 m (45 km/h), 7 m (45 km/h), 8 m (45 km/h), 9 m (45 km/h)
+  Test: Fahren – enge Ecke links · Turbo GT: 7 von 19 Einlenkpunkten – 6 m (45 km/h), 7 m (45 km/h), 8 m (45 km/h), 9 m (45 km/h), 10 m (45 km/h), 11 m (45 km/h), 12 m (45 km/h)
+  Test: Fahren – enge Ecke links · Rostlaube: 6 von 19 Einlenkpunkten – 8 m (45 km/h), 9 m (45 km/h), 10 m (45 km/h), 11 m (45 km/h), 12 m (45 km/h), 13 m (45 km/h)
+Seitenfehler: keine
+ECKE WELT: ok

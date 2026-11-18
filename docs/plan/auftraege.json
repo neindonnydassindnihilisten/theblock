@@ -21885,6 +21885,291 @@
    "status": "erfüllt"
   },
   {
+   "id": "2026-11-18-2128-fahren",
+   "zeit": "18.11.2026, 21:28",
+   "eingetragen": "18.11.2026, 21:37",
+   "system": "generator",
+   "wortlaut": "Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)",
+   "okay": {
+    "wortlaut": "Passt, los – Okay zu Fassung 7 (Drift bei 40–50 km/h auf 6–8 m, bei 75 km/h höchstens 15 m, kaum Tempoverlust, Fahrtrichtung zieht zur Nase plus mehr Haftung, Grip-Kurven bei 50 km/h ≤ 15 m, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Turbo GT und Rostlaube, Sprungpunkte enge Ecke mit Prüfung in der Welt)",
+    "zeit": "18.11.2026, 21:28"
+   },
+   "bezug": "bauzettel-fahren-k3.md Abschnitt 15 (Auftrag 2026-11-18-2120)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: E1–E4 in test/k3-drift.cjs (Rostlaube und Turbo GT), Ausgangswert Fassung 6",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/drift-ausgangswert-f6-sport.txt",
+       "erwartet": [
+        "DRIFT: 5 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 7 in src/k3/fahren.js besteht k3-drift (beide Wagen) und k3-fahren",
+     "status": "teilweise",
+     "fehlt": "E6 (Überschießen nach der 90°-Ecke) nicht bestanden, beide Wagen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: 1 nicht bestanden – E6 Ecke"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Sprungpunkte „Test: Fahren – enge Ecke“ und Welttest test/k3-ecke-welt.cjs: Drift mit 45 km/h durch eine Wohnstraßen-Ecke bleibt auf der Fahrbahn",
+     "status": "teilweise",
+     "fehlt": "Turbo GT schafft keine der beiden Ecken; Gegenprobe des Welttests schlägt nicht an",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Rostlaube: [1-9]' art/karte3/ecke-welt-probe7.txt",
+       "erwartet": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Spieldatei, Welt-, Cockpit-, Wagenwahl- und Ladetest grün; hochgeladen",
+     "status": "teilweise",
+     "fehlt": "nur als Probedatei (Hauptspieldatei unverändert), weil E6 und Ecken-Welttest für den Turbo GT offen sind",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Fahren – enge Ecke rechts' dist/der-block-karte3-probe-fahren7.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "E6 und Ecken-Welttest Turbo GT; Entscheidung des Projektinhabers nach der Probe"
+  },
+  {
+   "id": "2026-11-18-2210-fahren",
+   "zeit": "18.11.2026, 22:10",
+   "eingetragen": "18.11.2026, 22:15",
+   "system": "generator",
+   "wortlaut": "also ist besser, aber noch nicht optimal. die lenkung darf noch ein bisschen arcadiger sein, nicht zu viel aber spürbar. der drift könnte noch ein bisschen enger gehen. man fängt den wagen nicht so gut ab, wenn man einmal fast quer steht dann kommt man nicht so gut wieder in die spur. – Auswahl: 1. Wagen dreht direkter ein 2. Drift 4–5 m 3. Gegenlenken fängt schnell",
+   "okay": {
+    "wortlaut": "also ist besser, aber noch nicht optimal. die lenkung darf noch ein bisschen arcadiger sein, nicht zu viel aber spürbar. der drift könnte noch ein bisschen enger gehen. man fängt den wagen nicht so gut ab, wenn man einmal fast quer steht dann kommt man nicht so gut wieder in die spur. – Auswahl: 1. Wagen dreht direkter ein 2. Drift 4–5 m 3. Gegenlenken fängt schnell",
+    "zeit": "18.11.2026, 22:12"
+   },
+   "bezug": "Probe Fahren Fassung 7 (Auftrag 2026-11-18-2128-fahren); Antwort auf „Rückmeldung reicht, dann stimme ich gezielt nach“",
+   "deutung": "Fassung 8: Grip-Kurve bei 50 km/h 8–10,5 m und Drehung spricht schnell an (≤ 0,25 s), Einschlag bei 80 km/h 30–34°; Drift-Kreis bei 45 km/h 4–5 m; Abfangen aus 70° quer mit Gegenlenken in höchstens 1 s unter 10°, ohne Pendeln über 15°; E6 und Ecken-Welttest weiter als Ziel.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: E1 4–5 m, E3 8–10,5 m, E7 Ansprechen ≤ 0,25 s, D7 neu, R1 Abfangen aus 70°; Ausgangswert Fassung 7",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'R1 Abfangen aus 66° (Gas voll): unter 10° nach 1.4' art/karte3/drift-ausgangswert-f7-klammer.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fassung 8 besteht k3-drift (Rostlaube, Turbo GT) und k3-fahren",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei mit Fassung 8; Ecken-, Welt-, Wagenwahl-, Cockpit- und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
+       "erwartet": [
+        "ECKE WELT: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "ergebnis": "umgesetzt mit dem Neubau, Auftrag 2026-11-18-2223-fahren"
+  },
+  {
+   "id": "2026-11-18-2223-fahren",
+   "zeit": "18.11.2026, 22:23",
+   "eingetragen": "18.11.2026, 22:23",
+   "system": "generator",
+   "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
+   "okay": {
+    "wortlaut": "Ja, so bauen – Okay zum Neubau der Drift-Schicht (Fassung 8, Bauzettel Abschnitt 16): im Drift direkt steuern (einlenken = Kreis 4–5 m, los = Winkel bleibt, gegenlenken = Nase in unter 1 s zurück, ohne Pendeln, Tempo bleibt fast), Grip-Fahren Physik und direkter eindrehen (9–10 m bei 50 km/h)",
+    "zeit": "18.11.2026, 22:23"
+   },
+   "bezug": "bauzettel-fahren-k3.md Abschnitt 16 (Auftrag 2026-11-18-2210-fahren)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Neubau: Drift-Zustand kinematisch in src/k3/fahren.js, alte Drift-Stellschrauben entfernt; k3-drift (beide Wagen) und k3-fahren grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs --wagen sport | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-fahren.cjs | tail -1",
+       "erwartet": [
+        "FAHREN: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Probedatei Fassung 8; Ecken-Welttest (beide Wagen), Welt-, Wagenwahl-, Cockpit-, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
+       "erwartet": [
+        "ECKE WELT: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "hinweis": "bis 22:55 als 2026-11-18-2238-fahren mit geschätzter Uhrzeit 22:38 eingetragen (Fehler F25); berichtigt auf die Zeit des Eintrags"
+  },
+  {
+   "id": "2026-11-18-2243-fahren",
+   "zeit": "18.11.2026, 22:43",
+   "eingetragen": "18.11.2026, 22:46",
+   "system": "generator",
+   "wortlaut": "OK, INTERESSANT. ich will einen zeitlupenmodus, der sich aktiviert, wenn man die leertaste drückt. nicht zu langsam, aber doch sehr hilfreich beim driften von engen kurven, er deaktiviert sich nach 3 sekunden von alleine. ich will das rückwärtsfahren (R) im automatikmodus auf die taste S – Auswahl: 1. Halbe Geschwindigkeit 2. Ab 30 km/h, dann 3 s Pause 3. Weich + kleine Anzeige 4. Wie GTA",
+   "okay": {
+    "wortlaut": "OK, INTERESSANT. ich will einen zeitlupenmodus, der sich aktiviert, wenn man die leertaste drückt. nicht zu langsam, aber doch sehr hilfreich beim driften von engen kurven, er deaktiviert sich nach 3 sekunden von alleine. ich will das rückwärtsfahren (R) im automatikmodus auf die taste S – Auswahl: 1. Halbe Geschwindigkeit 2. Ab 30 km/h, dann 3 s Pause 3. Weich + kleine Anzeige 4. Wie GTA",
+    "zeit": "18.11.2026, 22:45"
+   },
+   "bezug": "Probe Fahren Fassung 8 (Auftrag 2026-11-18-2223-fahren)",
+   "deutung": "Zeitlupe im Auto: Leertaste ab 30 km/h → Spielzeit 50 %, weich in 0,2 s, nach 3 s (echte Zeit) von selbst aus, danach 3 s Pause; Anzeige „ZEITLUPE“ mit Restzeit. Automatik: S bremst, im Stand mit gehaltenem S rückwärts; W bremst dann und fährt vorwärts. Nur in der Probe Fassung 8 (Hauptspieldatei wartet auf das Okay zur Probe).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-automatik.cjs (S → rückwärts im Stand, W → vorwärts, Bremsen vorher) und test/k3-zeitlupe-welt.cjs (Auslösen ab 30 km/h, 50 %, weich, 3 s, Pause, Anzeige), Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/automatik-ausgangswert.txt",
+       "erwartet": [
+        "AUTOMATIK: 1 nicht bestanden"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/zeitlupe-ausgangswert.txt",
+       "erwartet": [
+        "ZEITLUPE: 3 nicht bestanden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Automatik rückwärts in src/k3/fahren.js; Zeitlupe im Motor (tools/welt_motor.html); Prüfungen grün, übrige Fahrprüfungen grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-automatik.cjs | tail -1",
+       "erwartet": [
+        "AUTOMATIK: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/zeitlupe-test.txt",
+       "erwartet": [
+        "ZEITLUPE: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-drift.cjs | tail -1",
+       "erwartet": [
+        "DRIFT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probedatei Fassung 8 aktualisiert; Welt-, Ecken-, Wagenwahl-, Cockpit-, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/ecke-welt-probe8.txt",
+       "erwartet": [
+        "ECKE WELT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'id=\"zeitlupe\"' dist/der-block-karte3-probe-fahren8.html",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
+  },
+  {
    "id": "2026-11-18-2300",
    "zeit": "18.11.2026, nach 21:31 (Uhrzeit des Okays nicht festgehalten, nicht geschätzt – F63)",
    "eingetragen": "18.11.2026, 23:00",

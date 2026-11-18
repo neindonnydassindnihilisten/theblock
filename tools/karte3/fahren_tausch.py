@@ -15,12 +15,23 @@ if len(sys.argv) > 3:                                   # Motor: geänderte Zeil
     ma = open(sys.argv[3], encoding='utf-8').read().split('\n'); mn = open('tools/welt_motor.html', encoding='utf-8').read().split('\n')
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ma, mn, autojunk=False).get_opcodes():
         if op == 'equal': continue
-        if i1 == i2: sys.exit('FEHLER: reine Einfügung im Motor ohne alte Zeile – nicht eindeutig')
+        if i1 == i2:                                     # reine Einfügung: die alte Zeile davor als Anker (muss genau einmal vorkommen)
+            if i1 == 0: sys.exit('FEHLER: Einfügung am Anfang des Motors')
+            tausch(ma[i1 - 1], '\n'.join([ma[i1 - 1]] + mn[j1:j2]), 1); continue
         tausch('\n'.join(ma[i1:i2]), '\n'.join(mn[j1:j2]), 1)
 if 'Fahrphysik Fassung 5 (18.11., 15:44' in h: tausch("Fahrphysik Fassung 5 (18.11., 15:44, angelehnt an GTA): W Gas, S Bremse, A D lenken, Leertaste Handbremse (Heck kommt, Gegenlenken fängt),",
        "Fahrphysik Fassung 6 (18.11., 20:18): W Gas, S Bremse, A D lenken, Leertaste Handbremse – das Heck bricht nur mit der Handbremse aus; dann hält Gas den Drift, Gegenlenken (bis zum vollen Einschlag, mit leichter Hilfe) nimmt Winkel heraus, Gas weg fängt den Wagen; wer nicht gegenlenkt, dreht sich. Lenkeinschlag 35° langsam bis 12° bei 150 km/h;", 4)
 if 'weitere Wagen im Spiel' not in h: tausch("fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen,", "fehlt\":\"Nitro (später), Schaden, Sprünge, Bremslichter, weitere Wagen im Spiel (Werte für alle 17 stehen in der Tabelle),", 4)
-if 'Test: Fahren – Drift Ecke' in h: open(H, 'w', encoding='utf-8').write(h); print('ok: Fahren getauscht (Drift Ecke schon da)'); sys.exit(0)
+def ecken_einfuegen():                                   # Fassung 7: „Test: Fahren – enge Ecke …“ wie welt3.py (tools/karte3/fahren_orte.py)
+    global h
+    if 'Test: Fahren – enge Ecke' in h: return
+    sys.path.insert(0, 'tools/karte3'); import fahren_orte as FO
+    N = json.load(open('art/karte3/spurnetz.json')); LG = json.load(open('art/karte3/lage.json')); bhf = next(o['p'] for o in LG['orte'] if o['n'].startswith('Bahnhof'))
+    i = h.find('{"n":"Test: Fahren – Gerade"'); j = h.find('}', h.find('"fehlt"', i)) + 1; g = json.loads(h[i:j]); gs = g['soll'][:g['soll'].index('Hier: ')]
+    neu = ''.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ',' for o in FO.orte(N, bhf, gs, g['fehlt']))
+    e = h.find('{"n":"Test: Fahren – '); h = h[:e] + neu + h[e:]
+    print('ok: enge Ecken eingefügt')
+if 'Test: Fahren – Drift Ecke' in h: ecken_einfuegen(); open(H, 'w', encoding='utf-8').write(h); print('ok: Fahren getauscht (Drift Ecke schon da)'); sys.exit(0)
 # Drift Ecke: dieselbe Wahl wie welt3.py (rechte Spur, nach Nähe zum Bahnhof sortiert)
 N = json.load(open('art/karte3/spurnetz.json')); LG = json.load(open('art/karte3/lage.json'))
 bhf = next(o['p'] for o in LG['orte'] if o['n'].startswith('Bahnhof'))
@@ -49,5 +60,6 @@ if not g['soll'].endswith(satz): sys.exit('FEHLER: Soll-Text Gerade unerwartet')
 o = dict(n='Test: Fahren – Drift Ecke', x=round(x - fx * 4, 1), z=round(y - fy * 4, 1), blick=round(b, 2), auto=[round(x, 1), round(y, 1), round(b, 3)], fest=1, neu=1, k='Neu zum Testen',
          soll=g['soll'][:-len(satz)] + 'Hier: rund 150 m Anlauf auf eine Kreuzung – mit 40–60 km/h (Gang 2–3) einlenken, kurz Leertaste, dann Gas halten und mit A/D den Winkel halten (bis etwa 45°); Gas weg fängt den Wagen.', fehlt=g['fehlt'])
 erster = h.find('{"n":"Test: Fahren – '); h = h[:erster] + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ',' + h[erster:]
+ecken_einfuegen()
 open(H, 'w', encoding='utf-8').write(h)
 print('ok: Fahren Fassung 6 eingesetzt; Drift Ecke bei', o['x'], o['z'], 'Strecke', round(laenge(spur(wahl[0])['p'])), 'm, Richtung', wahl[0].get('id', '?'))

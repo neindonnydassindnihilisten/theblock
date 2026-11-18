@@ -1,0 +1,14 @@
+Wagen: Rostlaube (klammer)
+D1 Drift halten (Tastatur): hält – 28–47° über 3 s (Gang 2, 45 km/h; Soll 25–50°, Schwankung ≤ 20°)
+D2 Abfangen (Gas weg, Lenkung gerade): Driftwinkel unter 5° nach 0.67 s, Drehung danach 1° (Soll ≤ 1,5 s, < 120°)
+D1b feste Einstellungen, die 15–55° über 3 s halten: 8 von 60 (Soll ≥ 6)
+D3 ohne Gegenlenken: Drehung 96° (Soll > 90°)
+D4 Vollgas und voll eingelenkt ohne Handbremse (Gang 1/2, 30/50 km/h): Schwimmwinkel bis 4.0° (Soll < 15°)
+D6 Handbremse 0,5 s: bei 20 km/h 20° (Soll < 25), bei 50 km/h 30° (Soll > 25)
+D7 Einschlag einlenken 30/80/150 km/h: 35.0° / 25.4° / 12.0° (Soll 33–35 / 28–32 / 20–26); gegenlenken im Drift 30° bei 80 km/h: 35.0° (Soll > 30)
+E1 enger Drift: Radius bei 45 km/h 14.5 m (Soll 6–8), bei 75 km/h 40.6 m (Soll ≤ 15)
+E2 Tempo 2 s nach dem Einleiten aus 45 km/h: 37 km/h = 82 % (Soll ≥ 85 %)
+E3 Grip-Kurve 50 km/h voll eingelenkt: Radius 22.6 m (Soll ≤ 15), Schwimmwinkel bis 1° (Soll < 15), Tempo 43 km/h
+E4 Lenkung: 90 % Einschlag nach 225 ms (Soll ≤ 100)
+D8 Wagen: 17 von 17 in der Tabelle; Rangfolge der Spitze verletzt: 0; Befunde: keine
+DRIFT: 5 nicht bestanden – D7 Lenkeinschlag, E1 enger Drift, E2 Tempo im Drift, E3 Grip-Kurve, E4 Lenkung

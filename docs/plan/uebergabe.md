@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 84, 18.11.2026, 21:13)
+# THE BLOCK – Übergabe (Fassung 87, 18.11.2026, 23:02)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F63), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,22 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt: Turbo GT als Referenz, Wagen wählbar (18.11., 20:50–21:06, Auftrag 2026-11-18-2050)
+## Jetzt: Fahren Fassung 8 als Probe – Drift neu gebaut (18.11., 22:23–22:34, Auftrag 2026-11-18-2223-fahren)
+- Drift als eigener, direkt gesteuerter Zustand (`driftSchritt` in `src/k3/fahren.js`): einlenken = Kreis rund 4,5 m, los = Winkel bleibt, gegenlenken = Nase schnell zurück; Grip-Fahren dreht direkter ein (rund 9–10 m bei 50 km/h). Alle Prüfungen grün für Rostlaube und Turbo GT, beide schaffen die engen Ecken in der Welt.
+- **Probe** `dist/der-block-karte3-probe-fahren8.html`; Hauptspieldatei bleibt Fassung 6 mit Turbo GT, bis der Projektinhaber die Probe abnimmt. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 16.
+- **Dazu 22:43–23:02 (Auftrag 2026-11-18-2243-fahren):** Zeitlupe auf der Leertaste (ab 30 km/h, halbe Geschwindigkeit, 3 s, dann 3 s Pause, Anzeige) und Rückwärts mit S im Automatik-Modus – in der Probe, Bauzettel Abschnitt 17.
+- **Nächster Schritt:** Projektinhaber fährt die Probe; bei Okay Fassung 8 in die Hauptspieldatei (`fahren_tausch.py` mit alter `fahren.js` und alter `welt_motor.html`, Welttests).
+
+## Davor: Fahren Fassung 8 – Neubau der Drift-Schicht zum Okay (18.11., 22:10–22:20, Auftrag 2026-11-18-2210-fahren)
+- Rückmeldung zur Probe 7: Lenkung arcadiger, Drift enger (4–5 m), aus fast quer schnell abfangen. Prüfung zuerst gebaut (E1, E3, E7, D7, R1), Ausgangswert bestätigt die Rückmeldung (Abfangen 1,4 s).
+- Drei-Flicken-Grenze: Abstimmung auf der Reifenphysik erreicht die Ziele nicht gleichzeitig. **Bauzettel `bauzettel-fahren-k3.md` Abschnitt 16 zum Okay** (Drift als eigener, direkt gesteuerter Zustand; Grip-Fahren bleibt Physik). Probe 7 und Hauptspieldatei unverändert; in `fahren.js` nur `lenk_schnell` 27 und ein ausgeschalteter Wert `grip_lenk`.
+
+## Davor: Fahren Fassung 7 als Probe – enge Drifts, schnellere Lenkung (18.11., 21:20–21:59, Aufträge 2026-11-18-2120 und -2128-fahren)
+- Fragerunde und Okay („Passt, los“): Drift 6–8 m bei 40–50 km/h, kaum Tempoverlust, Grip-Kurven enger, Lenkung 0,1 s und 30° bei 80 km/h, Tastatur, Sprungpunkte an engen Ecken.
+- **Probe** `dist/der-block-karte3-probe-fahren7.html` (Hauptspieldatei bleibt Fassung 6 mit Turbo GT). Alle Drift-Prüfungen grün **außer E6** (Nase überschießt nach einer 90°-Ecke: Rostlaube 45°, Turbo GT 105°); in der Welt schafft die Rostlaube beide engen Ecken, der Turbo GT keine. Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 15, „Zwischenstand“.
+- **Nächster Schritt:** Projektinhaber fährt die Probe („Test: Fahren – enge Ecke rechts/links“) und entscheidet: Drift-Lenkung („dreht nur, solange gelenkt wird“) ausbauen oder Abstimmung nach Gefühl.
+
+## Davor: Turbo GT als Referenz, Wagen wählbar (18.11., 20:50–21:06, Auftrag 2026-11-18-2050)
 - Start mit dem **Turbo GT**; oben im Entwickler-Menü (H) alle 17 Wagen wählbar (Wahl setzt dich hinein). Drift des Turbo GT eigens geprüft (`k3-drift.cjs --wagen sport`), sanfte Antriebsschlupfregelung für alle; Rostlaube unverändert. Spieldatei per `fahren_tausch.py`, Tests grün (Drift, Fahren, Welt, Cockpit mit Rostlaube, Wagenwahl, Ladetest). Einzelheiten `bauzettel-fahren-k3.md` Abschnitt 14.
 - **Nächster Schritt:** Projektinhaber fährt den Turbo GT. Drift der übrigen 15 Wagen nicht geprüft.
 
