@@ -1,4 +1,4 @@
-Spurnetz Karte 3: 467 Knoten, 1442 Richtungen, 1696 Spuren, 3576 Bögen, 19 Ampeln, 10750 Parkplätze
+Spurnetz Karte 3: 467 Knoten, 1442 Richtungen, 1696 Spuren, 3578 Bögen, 19 Ampeln, 10750 Parkplätze
 V1      0 
 V2      0 
 V3      0 

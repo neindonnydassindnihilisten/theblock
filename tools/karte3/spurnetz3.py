@@ -234,6 +234,19 @@ def baue(K, H=None, D=None):
                     R = radius(pts); v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
                     boegen.append(dict(id=len(boegen), knoten=n, von=[ri, si], nach=[ro, so], art=art, p=[[round(x, 2), round(y, 2)] for x, y in pts],
                                        l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[]))
+    # Spuren ohne eigenen Bogen (zweispurige Zufahrt auf einspurigen Kreisel o. ä.): dieselben Bewegungen wie die Nachbarspur, Einfädeln regelt die Vorfahrt
+    hat = {tuple(b['von']) for b in boegen}
+    for r in richtungen:
+        if knoten[r['nach']]['art'] == 'rand' or len(r['spuren']) < 2: continue
+        for s_ in r['spuren']:
+            if (r['id'], s_['i']) in hat: continue
+            for b0 in [b for b in boegen if b['von'][0] == r['id']]:
+                if any(b['von'] == [r['id'], s_['i']] and b['nach'] == b0['nach'] for b in boegen): continue
+                a_ = s_['p']; p0 = tuple(a_[-1]); t0 = richtung_bei(a_, True); bp = b0['p']; p3 = tuple(bp[-1]); t1 = richtung_bei(bp, True)
+                pts = bezier(p0, t0, p3, t1, 10); R = radius(pts); rin = richtungen[r['id']]; rout = richtungen[b0['nach'][0]]
+                v = min(rin['tempo'], rout['tempo'], math.sqrt(QUER_A * R)) if R < 1e8 else min(rin['tempo'], rout['tempo'])
+                boegen.append(dict(id=len(boegen), knoten=b0['knoten'], von=[r['id'], s_['i']], nach=list(b0['nach']), art=b0['art'], p=[[round(x, 2), round(y, 2)] for x, y in pts],
+                                   l=round(laenge(pts), 2), r=round(min(R, 9999), 1), tempo=round(max(2.0, v), 2), feinde=[], weicht=[], ersatz=True))
     BK = collections.defaultdict(list)
     for b in boegen: BK[b['knoten']].append(b['id'])
 

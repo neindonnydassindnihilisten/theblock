@@ -38,7 +38,7 @@
       this.rlen = netz.richtungen.map(r => r.spuren[0].l);
       // Parkplätze je Richtung (Bordstein), als Plätze belegbar
       this.park = new Map(); for (const p of netz.parken) { const l = this.park.get(p.richtung) || []; l.push(p); this.park.set(p.richtung, l); }
-      this.belegt = new Map();                       // Parkplatz-ID → Auto-Nr. oder 'fest' (geparkt, nicht im Verkehr)
+      this.belegt = new Map(); this.geparkt = new Set();                       // Parkplatz-ID → Auto-Nr. oder 'fest' (geparkt, nicht im Verkehr)
       this.rand = netz.knoten.filter(k => k.art === 'rand').map(k => k.id);
     }
 
@@ -92,7 +92,17 @@
     }
 
     // ---------- Vordermann und Haltelinie auf dem eigenen Weg ----------
-    voraus(a) {
+    voraus(a) { const f = this.voraus0(a); if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a); if (h < f.gap) { f.gap = h; f.vv = 0; } } return f; }
+    // Spieler und sein Auto als Hindernis auf der Spur (verbindungen.md 9.2: gehört in den Kern, nicht in den Motor)
+    hindernis(a) {
+      const seg = this.seg.get(a.seg), q = lage(seg.L, a.d); let best = Infinity;
+      for (const h of this.hindernisse) {
+        if (Math.abs(h.x - q.x) > 35 || Math.abs(h.y - q.y) > 35) continue;
+        for (let s = a.d + 0.5; s <= Math.min(seg.L.l, a.d + 25); s += 1.0) { const p = lage(seg.L, s); if (Math.hypot(p.x - h.x, p.y - h.y) < 1.1 + h.r) { best = Math.min(best, s - a.d - h.r * 0.5); break; } }
+      }
+      return best;
+    }
+    voraus0(a) {
       let seg = this.seg.get(a.seg), dist = -a.d, i = seg.autos.indexOf(a), w = 0, abstand = Infinity, vVor = 0, halt = Infinity;
       if (i > 0) { const v = seg.autos[i - 1]; return { gap: v.d - a.d - v.l, vv: v.v, halt: this.haltlinie(a, seg), wer: v.nr }; }
       halt = this.haltlinie(a, seg);
@@ -120,22 +130,22 @@
 
     // ---------- Freigabe am Knoten (Regeln 5–8, 23–25) ----------
     darf(a, seg) {
-      const bid = a.weg[0]; if (bid === undefined) return false;
-      const b = this.N.boegen[bid]; if (b.von[0] !== seg.r || b.von[1] !== seg.i) return false;
-      if (this.phasen[b.knoten] && !this.gruen(bid)) return false;
+      const bid = a.weg[0]; if (bid === undefined) { this.grund = 'G1'; return false; }
+      const b = this.N.boegen[bid]; if (b.von[0] !== seg.r || b.von[1] !== seg.i) { this.grund = 'G2'; return false; }
+      if (this.phasen[b.knoten] && !this.gruen(bid)) { this.grund = 'G3'; return false; }
       const ziel = this.seg.get('S' + b.nach[0] + '_' + b.nach[1]);         // Kreuzung freihalten: hinter dem Bogen Platz für das ganze Auto
       const hinten = ziel.autos.length ? ziel.autos[ziel.autos.length - 1].d - ziel.autos[ziel.autos.length - 1].l : ziel.L.l;
       const echt = ['kreuzung', 'einmuendung'].includes(this.knoten[b.knoten].art);       // Kreuzung freihalten nur an echten Kreuzungen (im Kreisel und am Knick nicht: dort staut es sich sonst im Kreis)
-      if (echt && hinten < a.l + 1.5 && !(ziel.autos.length && ziel.autos[ziel.autos.length - 1].v > 2)) return false;
-      if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0)) return false;
+      if (echt && ziel.L.l >= a.l + 4 && hinten < a.l + 1.5 + (ziel.autos.length ? Math.max(0, 4 - ziel.autos[ziel.autos.length - 1].v) : 0)) { this.grund = 'G4'; return false; }
+      if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0)) { this.grund = 'G5'; return false; }
       const geduld = a.warten > 25 ? 0.6 : 1.0;                              // Ungeduld (Regel 8)
       // Zeit bis wir den Konfliktpunkt geräumt haben, aus dem Stand oder rollend (Regel 23)
-      const zeitBis = (strecke, v) => { const vm = b.tempo; let t = 0, s = 0, vv = v; while (s < strecke && t < 30) { vv = Math.min(vm, vv + IDM.a * 0.25); s += vv * 0.25; t += 0.25; } return t; };
+      const zeitBis = (strecke, v, vm = b.tempo) => { let t = 0, s = 0, vv = v; while (s < strecke && t < 30) { vv = Math.min(vm, vv + IDM.a * 0.25); s += vv * 0.25; t += 0.25; } return t; };
       for (const [j, sHier, sDort] of b.feinde) {
         const andere = this.seg.get('B' + j);
-        for (const x of andere.autos) if (x.d < sDort + x.l + 1.0) return false;         // wer im feindlichen Bogen vor oder auf dem Punkt ist, sperrt immer (Regel 6)
+        for (const x of andere.autos) if (x.d < sDort + x.l + 1.0) { this.grund = 'G6'; return false; }         // wer im feindlichen Bogen vor oder auf dem Punkt ist, sperrt immer (Regel 6)
         const fb0 = this.N.boegen[j], fs0 = this.seg.get('S' + fb0.von[0] + '_' + fb0.von[1]);
-        for (const x of fs0.autos) if (x.frei === j && (fs0.L.l - x.d) / Math.max(x.v, 1.0) < 8) return false;   // schon freigegeben (Regel 25): auch wer Vorfahrt hat, wartet
+        for (const x of fs0.autos) if (x.frei === j && fs0.L.l - x.d < 40) { this.grund = 'G7'; return false; }   // schon freigegeben (Regel 25): auch wer Vorfahrt hat, wartet
         if (!b.weicht.includes(j)) continue;
         const ich = zeitBis(Math.max(0, seg.L.l - a.d) + sHier + a.l, a.v) + 1.5 * geduld;
         const fb = this.N.boegen[j], fs = this.seg.get('S' + fb.von[0] + '_' + fb.von[1]);
@@ -143,9 +153,10 @@
           if (x.weg[0] !== j) continue;
           const bis = fs.L.l - x.d + sDort; if (bis > 80) continue;
           if (this.phasen[fb.knoten] && !this.gruen(j) && x.frei === null) continue;
-          const tx = bis / Math.max(x.v, 1.0); if (tx < ich) return false;
+          if (x.v < 0.3 && x.warten > 6 && a.warten > 8 && (a.warten >= x.warten || x.frei === null && bis < 4)) continue;       // Stau-Löser (Regeln 8, 24): stehen beide, fährt, wer länger wartet – oder wer wartet, während der andere an der Linie selbst nicht darf
+          const tx = zeitBis(bis, x.v, Math.max(x.v, fb.tempo)); if (tx < ich) { this.grund = 'G8'; return false; }      // auch wer steht, fährt gleich an (mit voller Anfahrt gerechnet, Regel 23)
         }
-        if (andere.autos.some(x => x.d <= sDort)) return false;
+        if (andere.autos.some(x => x.d <= sDort)) { this.grund = 'G9'; return false; }
       }
       return true;
     }
@@ -164,7 +175,6 @@
         if (b.feinde.some(f => vergeben.has(f[0]))) continue;
         if (this.darf(a, seg)) { a.frei = bid; vergeben.add(bid); }
       }
-      // Stau-Löser (Regel 8): steht an einem Knoten alles länger als 40 s, darf der am längsten Wartende
       // 2. Bewegen
       for (const a of this.autos) {
         const seg = this.seg.get(a.seg); const f = this.voraus(a);
@@ -199,6 +209,7 @@
             }
           }
         }
+        if (s.art === 'spur' && !a.weg.length && !a.parkziel && !a.amRand && s.raus.length && s.L.l - a.d < 40) a.weg = [s.raus[(a.nr * 7 + s.r) % s.raus.length]];   // ohne Ziel: an der nächsten Kreuzung irgendwohin (die Blase nimmt es später weg)
         // Spurwechsel auf der Strecke: braucht der nächste Bogen eine andere Spur derselben Richtung
         if (s.art === 'spur' && a.weg.length && a.frei === null) {
           const b = this.N.boegen[a.weg[0]];
@@ -216,7 +227,7 @@
         if (a.amRand && s.art === 'spur' && a.d > s.L.l - 2) fertig.push(a);
       }
       // 3. angekommen: einparken (Platz bleibt belegt, Auto wird geparkt), am Rand hinaus
-      for (const a of new Set(fertig)) { if (a.parkziel) this.belegt.set(a.parkziel, 'fest'); a.parkziel = null; this.z.angekommen++; this.entferne(a); if (this.o.angekommen) this.o.angekommen(a); }
+      for (const a of new Set(fertig)) { if (a.parkziel) { this.belegt.set(a.parkziel, 'fest'); this.geparkt.add(a.nr); } a.parkziel = null; this.z.angekommen++; this.entferne(a); if (this.o.angekommen) this.o.angekommen(a); }
       // 4. Zusammenstöße zählen: im selben Segment überlappend; in Bögen mit gemeinsamem Konfliktpunkt gleichzeitig näher als 1,5 m
       for (const seg of this.seg.values()) {
         for (let i = 1; i < seg.autos.length; i++) if (seg.autos[i - 1].d - seg.autos[i - 1].l - seg.autos[i].d < -0.2) { this.z.zusammenstoss++; this.stoss(seg.autos[i - 1], seg.autos[i], seg.art); }
@@ -233,6 +244,59 @@
     zustand() { const r = []; for (const a of this.autos) r.push(a.nr, a.d, a.v); return r; }
   }
 
-  const V3 = { Verkehr, linie, lage, IDM, TAKT, LAENGE };
+  // ---------- Belegung um den Spieler (wie GTA 3 bis San Andreas; verkehr.md „Belegung um den Spieler“) ----------
+  // Wie viele Autos: San Andreas popcycle (daten/belegung-sa.json) je Gegendart, Werktag/Wochenende und Zeitfenster × Straßendichte.
+  // Erzeugt wird nur außerhalb des Blicks (Ring 110–230 m), entfernt nur außerhalb des Blicks und weiter als 260 m (Regeln 11, 18; R3, R4 der Studie).
+  const GEGEND = { 'Altstadt': 'Einkauf', 'Wallanlagen': 'Park', 'Stadthafen': 'Industrie', 'Hafen West': 'Industrie', 'Hafenvorstadt mit der Meile': 'Vergnügen', 'Werk': 'Industrie',
+    'Brache': 'Park', 'Bahnhofsviertel': 'Wohnen normal', 'Gewerbe am Güterbahnhof': 'Industrie', 'Ostvorstadt': 'Wohnen normal', 'Bahngelände': 'Industrie', 'Nordvorstadt': 'Wohnen normal',
+    'Kleingärten West': 'Park', 'Kleingärten Ost': 'Park', 'Platte West': 'Wohnen arm', 'Platte Ost': 'Wohnen arm', 'Volkspark': 'Park', 'Feldrand': 'Park', 'Ostrand': 'Park' };
+  class Blase {
+    constructor(V, o = {}) {
+      this.V = V; this.o = o; this.beleg = o.beleg; this.viertel = o.viertel || []; this.R_ERZ = [110, 230]; this.R_WEG = 260; this.faktor = o.faktor ?? 1.0;
+      this.spuren = []; for (const s of V.seg.values()) if (s.art === 'spur' && s.L.l > 12 && !V.N.richtungen[s.r].kreisel) { const m = lage(s.L, s.L.l / 2); this.spuren.push({ s, x: m.x, y: m.y }); }
+      this.z = { erzeugt: 0, entfernt: 0, im_bild_erzeugt: 0, im_bild_entfernt: 0, soll: 0, ist: 0, n: 0 };
+    }
+    gegend(x, y) {
+      for (const v of this.viertel) if (innen(v.p, x, y)) return GEGEND[v.n] || 'Wohnen normal';
+      return 'Wohnen normal';
+    }
+    dichte(x, y) {                                       // Spur-Meter im Umkreis von 120 m ÷ 1200 (eigene Eichung: dichtes Altbauraster ≈ 1)
+      let m = 0; for (const q of this.spuren) if (Math.abs(q.x - x) < 120 && Math.abs(q.y - y) < 120 && Math.hypot(q.x - x, q.y - y) < 120) m += q.s.L.l;
+      return Math.max(0.4, Math.min(1.5, m / 1200));
+    }
+    ziel(uhr, x, y) {
+      const g = this.beleg && this.beleg.gegenden[this.gegend(x, y)]; if (!g) return 12;
+      const t = (uhr.werktag ? g.werktag : g.wochenende)[uhr.fenster]; return Math.round(t[1] * this.dichte(x, y) * this.faktor);
+    }
+    schritt(dt, welt) {
+      if (this.V.runde % (TAKT * 5)) return;              // alle halbe Sekunde
+      const sp = welt.spieler, sicht = p => this.o.sichtbar ? this.o.sichtbar(p, sp) : Math.hypot(p.x - sp.x, p.y - sp.y) < 90;
+      const nah = this.V.autos.filter(a => { const q = this.V.lage(a); return Math.hypot(q.x - sp.x, q.y - sp.y) < this.R_WEG; });
+      // entfernen: weit weg und ungesehen
+      for (const a of [...this.V.autos]) { const q = this.V.lage(a); if (Math.hypot(q.x - sp.x, q.y - sp.y) > this.R_WEG && !sicht(q)) { this.V.entferne(a); this.z.entfernt++; } }
+      const soll = this.ziel(welt.uhr, sp.x, sp.y); this.z.soll += soll; this.z.ist += nah.length; this.z.n++;
+      let versuche = soll - nah.length > 0 ? Math.min(3, soll - nah.length) : 0;
+      if (this.z.n === 1) versuche = soll;                // beim Start auf einen Schlag (R16)
+      while (versuche-- > 0) {
+        for (let k = 0; k < 20; k++) {
+          const q = this.spuren[this.zufall.ganz(this.spuren.length)]; const d = Math.hypot(q.x - sp.x, q.y - sp.y);
+          if (d < this.R_ERZ[0] || d > this.R_ERZ[1]) continue;
+          const pos = this.zufall.zwischen(4, q.s.L.l - 4), p = lage(q.s.L, pos);
+          if (sicht(p) || Math.hypot(p.x - sp.x, p.y - sp.y) < this.R_ERZ[0]) continue;
+          if (q.s.autos.some(x => Math.abs(x.d - pos) < 18)) continue;
+          if (pos < 25 && (q.s.rein || []).some(j => this.V.seg.get('B' + j).autos.length)) continue;
+          const a = this.V.neu(q.s.id, pos, { v: q.s.v0 * 0.7, klasse: this.zufall.gewichtet([['arm', 25], ['normal', 25], ['gehoben', 19], ['chef', 8], ['arbeiter', 5], ['taxi', 8], ['gross', 3], ['zweirad', 4]]) });
+          // Ziel 450 m bis 2 km entfernt (Regel 26); ohne Weg: wieder weg
+          let ok = false; for (let t = 0; t < 8 && !ok; t++) { const z = this.spuren[this.zufall.ganz(this.spuren.length)]; const dz = Math.hypot(z.x - p.x, z.y - p.y); if (dz > 450 && dz < 2000) ok = this.V.fahrt(a, z.s.r); }
+          if (!ok) { this.V.entferne(a); continue; }
+          this.z.erzeugt++; if (Math.hypot(p.x - sp.x, p.y - sp.y) < 90) this.z.im_bild_erzeugt++; break;
+        }
+      }
+    }
+    pruefe() { return { im_bild_erzeugt: this.z.im_bild_erzeugt, im_bild_entfernt: this.z.im_bild_entfernt }; }
+  }
+  function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+
+  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE };
   if (typeof module !== 'undefined' && module.exports) module.exports = V3; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Verkehr3: V3 });
 })(typeof window !== 'undefined' ? window : globalThis);
