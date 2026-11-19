@@ -22482,6 +22482,32 @@
    },
    "probe_okay": "„Okay, los (Vorschlag)“ zum Bauzettel Neubau – Okay zur Probe; Stadt erst nach Ansicht",
    "pruefer_vorab": "Zweiter Prüfer Probe 2 (eigener Agent, fertig 00:14, art/karte3/probe-daecher-2/pruefer2.txt): NICHT BAUREIF, aber die alten schweren Fehler sind behoben (Spitzen, Spalten, Walm zur Terrasse, Splitter, Tiefe; Pult, Terrassen, Hallen, Altstadt ohne Befund). Offen: hoch – Eckhäuser G439/G2827 ohne Firste an beiden Straßen (Bauzettel Punkt 5 nicht gebaut); Prüfer sieht das nicht (D7 nicht gegen den First, D6 nicht über Körper hinweg, D10 nur Punktspitzen, Hof ohne Zugang). Mittel – G1121 schräger Hof-Schnitt mit Höcker 0,36 m und Stufe 0,68 m zwischen den Hälften; Hof 31,6 m² ohne Zugang; Firstsenken um 1 m; hof_fluegel greift in der Stadt nur bei 1 von 11 tiefen Häusern. Gering – Teil-Brandwände, Loch 0,067 m², drei Splitter 0,07–0,10 m², Geländer an höherer Wand, Walm an Baulücken, T-Stellen."
+  },
+  {
+   "id": "2026-11-19-0111",
+   "zeit": "19.11.2026, 01:11 (Eintragszeit, F63)",
+   "eingetragen": "19.11.2026, 01:11",
+   "system": "generator",
+   "wortlaut": "Auswahl nach Probe 2: Lizenz „Darf bleiben (Vorschlag)“; Eckhäuser „Zwei Flügel mit Firsten (Vorschlag)“; Hof „Größerer Hof mit Durchfahrt (Vorschlag)“",
+   "bezug": "Auftrag 2026-11-18-2343 (Probe 2 nicht baureif)",
+   "deutung": "Entscheidungen festhalten; nichts gebaut. Nächste Runde: Prüfer zuerst ergänzen (Giebel gegen First, Nähte über Körper, Straßenfronten, Splitter 0,2 m², Firstsenke, Hof mit Zugang), dann Eckhäuser als zwei Flügel, tiefe Häuser 16–30 m mit Hof und Durchfahrt, Probe 3.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Entscheidungen in entscheidungen.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Größerer Hof mit Durchfahrt' docs/plan/entscheidungen.md",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt"
   }
  ]
 }

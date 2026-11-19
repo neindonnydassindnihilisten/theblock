@@ -1811,3 +1811,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 19.11.2026, 00:16 – Dächer Probe 2 (Neubau mit Paket) geprüft (Auftrag 2026-11-18-2343)
 - Probe 2 an 7 Stellen ohne Befund in D1–D10; ganze Stadt nur gemessen: 5 s, 0,66 MB Dachdaten, 52 Befunde.
 - Zweiter Prüfer (00:14): nicht baureif – Eckhäuser mit Firsten an beiden Straßen fehlen (Bauzettel Punkt 5 nicht gebaut), tiefes Haus mit schrägem Hof-Schnitt und Hof ohne Zugang, Prüfer-Lücken. Paket `ladybug-geometry-polyskel` steht unter AGPL-3.0 – Frage an den Projektinhaber.
+
+## 19.11.2026, 01:11 – Dächer: Lizenz, Eckhäuser, Hof (Auftrag 2026-11-19-0111, Auswahl nach Probe 2)
+- Paket `ladybug-geometry-polyskel` (AGPL-3.0) **darf bleiben** (nur im Generator).
+- Eckhäuser: **zwei Flügel mit Firsten** entlang jeder Straße, an der Ecke Grat und Kehle, auch beim Keil.
+- Tiefe Häuser: **Größerer Hof mit Durchfahrt** (Flügel 12–14 m, Hof dahinter, Durchfahrt zur Straße, SB7).
