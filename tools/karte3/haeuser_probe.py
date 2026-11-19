@@ -46,11 +46,12 @@ if __name__ == '__main__':
         for o in (H.get('sonder_orte') or {}).get('Bahnhof', []):
             neu.append(dict(n='Test: Sonderbau – Bahnhof ' + o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=SBB + ' Hier: ' + o['was'] + '.',
                             fehlt='Bilder, Fenster, Uhr, Treppen und Tunnel, Züge, Straßenbahn am Vorplatz, die acht Sonderflächen'))
+    stadt_ = sum(1 for k in H['koerper'] if k.get('r3')) > 100                 # ganze Stadt gedeckt oder nur die Probe
     for o in (H.get('sonder_orte') or {}).get('Dächer', []):                # Dächer-Probe (Auftrag 2026-11-18-2343): Sprungpunkt auf der nächsten Straße, Blick zur Mitte der Stelle
         q = shapely.ops.nearest_points(SR, Point(o['x'], o['z']))[0]
         neu.append(dict(n='Test: Dächer – ' + o['n'], x=round(q.x, 1), z=round(q.y, 1), blick=round(math.atan2(o['x'] - q.x, -(o['z'] - q.y)), 4), fest=1, neu=1,
-                        soll='Dächer aus dem Grundriss (gerades Skelett): Walm- und Satteldach für jeden Grundriss, Giebel an Brandwänden, Seitenflügel mit Pultdach zum Hof, Terrassen mit Geländer, Hallen flach mit Oberlichtern; Häuser tiefer als 16 m in Flügel um einen Hof geteilt. Nur an den Probestellen; Flug-Sicht (4) zeigt die Dächer am besten.',
-                        fehlt='Dachziegel, Gauben, Schornsteine, Rinnen; der Rest der Stadt hat noch die alten Dächer'))
+                        soll='Dächer aus dem Grundriss (gerades Skelett): Walm- und Satteldach für jeden Grundriss, Giebel an Brandwänden, Seitenflügel mit Pultdach zum Hof, Terrassen mit Geländer, Hallen flach mit Oberlichtern; Häuser tiefer als 16 m in Flügel um einen Hof geteilt. ' + ('Ganze Stadt (19.11.).' if stadt_ else 'Nur an den Probestellen.') + ' Flug-Sicht (4) zeigt die Dächer am besten.',
+                        fehlt='Dachziegel, Gauben, Schornsteine, Rinnen' + ('; Eckhäuser noch nicht mit zwei Flügeln, Hof ohne Durchfahrt' if stadt_ else '; der Rest der Stadt hat noch die alten Dächer')))
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     r = subprocess.run([sys.executable, 'tools/karte3/welt3.py'], env=dict(os.environ, KARTE3=ord_, GEO='1', AUS=aus), capture_output=True, text=True)

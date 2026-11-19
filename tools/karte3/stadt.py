@@ -3,7 +3,7 @@
 
     python3 tools/karte3/stadt.py [--aus dist/der-block-karte3.html] [--ohne-pruefung]
 
-Kette: laeden.py → haeuser.py (mit Läden) → pruef_haeuser.py und pruef_laeden.py (Bericht pruefung.txt) → spurnetz3.py, gehwege3.py und bevoelkerung3.py (mit Prüfung) → haeuser_probe.py (Kopie von art/karte3/l3
+Kette: laeden.py → haeuser.py (mit Läden) → pruef_haeuser.py und pruef_laeden.py (Bericht pruefung.txt) → sonderbauten.py → daecher.py (Bericht pruefung-daecher.txt) → spurnetz3.py, gehwege3.py und bevoelkerung3.py (mit Prüfung) → haeuser_probe.py (Kopie von art/karte3/l3
 mit Häusern in einem Arbeitsordner) → welt3.py (VERKEHR3: Verkehr mit) → Spieldatei. art/karte3/l3 selbst bleibt ohne Häuser (Grundlage für die Prüfer von Boden und Wasser).
 Wird von hand_uebernehmen.py am Ende aufgerufen, damit die Häuser bei einem Neubau der Grundstücke nicht verloren gehen.
 """
@@ -34,6 +34,10 @@ if __name__ == '__main__':
     lauf([py, 'tools/karte3/sonderbauten.py', ORD + '/haeuser.json', '--aus', ORD])
     if '--ohne-pruefung' not in a:
         r = lauf([py, 'tools/karte3/pruef_sonder.py', ORD + '/haeuser.json'], ausgabe=ORD + '/pruefung-sonder.txt', pflicht=False); print(r.stdout.strip().splitlines()[-1])
+    # Dächer (Auftrag 2026-11-19-0506, Probe 2 abgenommen 05:05 „Ich fand die Dächer tatsächlich voll ok jetzt“): Dach aus dem Grundriss, Pult, Geländer, Oberlichter; mit Prüfung
+    lauf([py, 'tools/karte3/daecher.py', ORD + '/haeuser.json', '--aus', ORD])
+    if '--ohne-pruefung' not in a:
+        r = lauf([py, 'tools/karte3/pruef_daecher.py', ORD + '/haeuser.json'], ausgabe=ORD + '/pruefung-daecher.txt', pflicht=False); print(r.stdout.strip().splitlines()[-1])
     # Verkehr (Nacht 18.11.): Spurnetz aus den Straßen, Parkplätze nicht vor Einfahrten; Bevölkerung als Daten; beides mit Prüfung
     lauf([py, 'tools/karte3/spurnetz3.py', '--haeuser', ORD + '/haeuser.json'])
     if '--ohne-pruefung' not in a:

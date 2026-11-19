@@ -11,5 +11,5 @@ B9      0
 B10     0 
 B11     0 
 B12     0 
-Zahlen (Ist, Soll): {"alter 14–17": [4.0, 5.0], "alter 18–24": [9.8, 9.3], "alter 25–34": [24.2, 22.0], "alter 35–44": [19.0, 17.4], "alter 45–54": [16.3, 16.2], "alter 55–64": [12.0, 13.9], "alter 65–85": [14.6, 16.2], "lage arbeit": [55.2, 54], "lage rente": [17.0, 19], "lage schule": [7.0, 11], "lage ohne": [13.8, 10], "lage zuhause": [7.0, 6], "wege je person": 2.86, "mittel auto": 33.6, "mittel fuss": 39.0, "mittel tram": 23.7, "mittel rad": 3.7, "stosszeit morgens": 14.7, "stosszeit abends": 9.9, "autos je 1000 ab 18": 432, "samstag mittel": {"auto": 30.0, "tram": 0.8, "fuss": 61.6, "rad": 7.5}}
+Zahlen (Ist, Soll): {"alter 14–17": [5.0, 5.0], "alter 18–24": [9.5, 9.3], "alter 25–34": [23.4, 22.0], "alter 35–44": [18.1, 17.4], "alter 45–54": [15.2, 16.2], "alter 55–64": [14.2, 13.9], "alter 65–85": [14.6, 16.2], "lage arbeit": [54.1, 54], "lage rente": [18.4, 19], "lage schule": [7.5, 11], "lage ohne": [13.8, 10], "lage zuhause": [6.3, 6], "wege je person": 2.86, "mittel auto": 36.0, "mittel fuss": 37.8, "mittel tram": 22.7, "mittel rad": 3.5, "stosszeit morgens": 14.8, "stosszeit abends": 10.3, "autos je 1000 ab 18": 462, "samstag mittel": {"auto": 31.7, "tram": 0.9, "fuss": 60.2, "rad": 7.2}}
 Bevölkerung: in Ordnung

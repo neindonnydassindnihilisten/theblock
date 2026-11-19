@@ -22508,6 +22508,133 @@
     }
    ],
    "status": "erfüllt"
+  },
+  {
+   "id": "2026-11-19-0506",
+   "zeit": "19.11.2026, 05:05 (Nachricht)",
+   "eingetragen": "19.11.2026, 05:06",
+   "system": "generator",
+   "wortlaut": "Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen",
+   "okay": {
+    "wortlaut": "Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen",
+    "zeit": "19.11.2026, 05:05"
+   },
+   "bezug": "Probe 2 (Auftrag 2026-11-18-2343), Antworten 2026-11-19-0024",
+   "deutung": "Dachform abgenommen. Weiter nach Plan: Runde 3 – Prüfer zuerst ergänzen (Giebel gegen First, Nähte über alle Körper eines Hauses, Splitter 0,2 m², Firstsenke, Hof mit Zugang, Eckhaus mit Traufe an jeder Straßenfront), Eckhäuser als zwei Flügel, tiefe Häuser mit Hof und Durchfahrt, Befunde der ganzen Stadt; dann Dächer in die Stadt (stadt.py ruft daecher.py), Sturzkarte, Ladetest, Hauptspieldatei. Zweiter Prüfer vor der Lieferung.",
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Eckhäuser mit Dach-Vierecken an der Frontlinie und flachem Zwickel zum Hof",
+     "regel": "Diese Regel (SB7, Fassung 16) wird durch das Dach aus dem Grundriss ersetzt; nach Okay zur Probe SB7 neu fassen."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "**Siedlungshaus – neu** (kleines Haus, steiles Dach, Vorgarten)",
+     "regel": "Neigung kommt je Haus aus fn; die Regel ändert keine Neigung, nur die Form."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Satteldach, Walmdach, Mansarddach, Flachdach, Pultdach, Sheddach | Neigung, Firstrichtung, Überstand | alle |",
+     "regel": "Sattel, Walm und Pult sind vorgesehene Dachformen; Mansard und Shed nicht in diesem Schritt."
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "Der Motor kann Sattel- und Pultdach nur auf Vierecken (nachgesehen, `welt_motor.html`",
+     "regel": "Motor bekommt den neuen Zweig r3 (beliebige Dachflächen); alter Viereck-Zweig bleibt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "1. Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer an den 6 Probebildern; Befunde sind Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json, Körper mit teil/rolle (vorder, og, zwickel, fluegel, terrasse, halle), p (Grundriss), traufe, f/fr/fn, dachp. Gemessen 21:31: 915 von 3 340 Häusern mit flachem Teil.",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen) – je vor dem Bau an den Daten prüfen: Dachteile ohne Löcher, Bögen 5–17 Punkte, Flügelschnitt.",
+    "f3": "Ursache der Befunde: Wellenfront in Schritten statt genauer Ereignisse; zu tiefe zusammengelegte Körper. Neubau statt vierter Flicken.",
+    "f4": "pruef_daecher.py Fassung 2 (D1–D10) vor dem Bau, Ausgangswert an art/karte3/probe-daecher (heutige Probe).",
+    "f5": "Bilder an den Probestellen und Sprungpunkte „Test: Dächer – …“; Projektinhaber sieht die Probe vor der Stadt.",
+    "f6": "Probe; nicht angefasst: Stadt, Hauptspieldatei, Fahren-Dateien, Häuser mit gutem Dach."
+   },
+   "probe": {
+    "bild": "art/karte3/probe-daecher-2/d_vorplatz.png",
+    "bilder": [
+     "art/karte3/probe-daecher-2/d_vorplatz.png",
+     "art/karte3/probe-daecher-2/d_nord_ecke.png",
+     "art/karte3/probe-daecher-2/d_nord_flach.png",
+     "art/karte3/probe-daecher-2/d_altstadt.png",
+     "art/karte3/probe-daecher-2/d_ost_fluegel.png",
+     "art/karte3/probe-daecher-2/d_halle.png",
+     "art/karte3/probe-daecher-2/d_tief.png"
+    ],
+    "stellen": [
+     "Vorplatz Bahnhof",
+     "Nordvorstadt rundes Eckhaus",
+     "Nordvorstadt Eckhaus mit Terrasse",
+     "Altstadt",
+     "Ostvorstadt Seitenflügel",
+     "Hafen West Halle",
+     "Nordvorstadt tiefes Haus G1121"
+    ],
+    "vorbild": "Erste Probe und Meldungsbild; kein Luftbild echter Dächer (Lücke)"
+   },
+   "probe_okay": "„Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“ (Probe 2 abgenommen)",
+   "pruefer_vorab": "Zweiter Prüfer Probe 2 (eigener Agent, fertig 00:14, art/karte3/probe-daecher-2/pruefer2.txt): NICHT BAUREIF, aber die alten schweren Fehler sind behoben (Spitzen, Spalten, Walm zur Terrasse, Splitter, Tiefe; Pult, Terrassen, Hallen, Altstadt ohne Befund). Offen: hoch – Eckhäuser G439/G2827 ohne Firste an beiden Straßen (Bauzettel Punkt 5 nicht gebaut); Prüfer sieht das nicht (D7 nicht gegen den First, D6 nicht über Körper hinweg, D10 nur Punktspitzen, Hof ohne Zugang). Mittel – G1121 schräger Hof-Schnitt mit Höcker 0,36 m und Stufe 0,68 m zwischen den Hälften; Hof 31,6 m² ohne Zugang; Firstsenken um 1 m; hof_fluegel greift in der Stadt nur bei 1 von 11 tiefen Häusern. Gering – Teil-Brandwände, Loch 0,067 m², drei Splitter 0,07–0,10 m², Geländer an höherer Wand, Walm an Baulücken, T-Stellen. | Stadt (zweiter Prüfer 19.11., art/karte3/stadt-daecher/pruefer2.txt): „Ja, mit bekannten Befunden“, kein Befund hoch. Behoben vor der Lieferung: Seitenflügel wurden zum Rechteck aufgeblasen (G1408 Durchfahrt zu, 13 über die Grenze) → Grundriss bleibt, Pult als Fläche (D14 neu); Geländer vor fremden höheren Wänden → nur an freien Kanten (D5 misst es jetzt). Offen benannt: D12 zwei Drittel der neu gedeckten Eckhäuser ohne First an einer Straße (rund 200 hatten vorher einen), sehr hohe Dächer, Firstsenken, helle Striche an Brandwänden.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfer Fassung 3 vor dem Bau (D6b, D7b, D11–D13, später D14), Selbsttest, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_daecher.py x --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Eckhäuser zwei Flügel, tiefe Häuser mit Hof und Durchfahrt",
+     "status": "offen",
+     "fehlt": "Versuch fluegel_variante an allen 8 Fällen schlechter, ausgeschaltet; neuer Bauzettel nötig (Drei-Flicken-Grenze bei Eckdächern)"
+    },
+    {
+     "nr": 3,
+     "text": "Dächer in der Stadt, Sturzkarte 0, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/stadt-haeuser/pruefung-daecher.txt",
+       "erwartet": [
+        "DÄCHER: 474 Befunde"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"Test: Dächer[^\"]*\"' dist/der-block-karte3.html | sort -u | wc -l",
+       "erwartet": [
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Ja, mit bekannten Befunden' art/karte3/stadt-daecher/pruefer2.txt",
+       "erwartet": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "Eckhäuser als zwei Flügel und Hof mit Durchfahrt (Versuch schlechter, aus); 474 bekannte Befunde in der Stadt"
   }
  ]
 }

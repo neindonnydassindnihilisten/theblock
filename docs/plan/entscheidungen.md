@@ -1816,3 +1816,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Paket `ladybug-geometry-polyskel` (AGPL-3.0) **darf bleiben** (nur im Generator).
 - Eckhäuser: **zwei Flügel mit Firsten** entlang jeder Straße, an der Ecke Grat und Kehle, auch beim Keil.
 - Tiefe Häuser: **Größerer Hof mit Durchfahrt** (Flügel 12–14 m, Hof dahinter, Durchfahrt zur Straße, SB7).
+
+## 19.11.2026, 06:19 – Dächer in der Stadt (Auftrag 2026-11-19-0506, „Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“)
+- Probe 2 abgenommen; Dächer in der ganzen Stadt (Hauptspieldatei). Eckhäuser als zwei Flügel und Hof mit Durchfahrt: Versuch schlechter, ausgeschaltet – neuer Bauzettel folgt. Zweiter Prüfer: ja, mit bekannten Befunden (474).

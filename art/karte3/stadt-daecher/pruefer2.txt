@@ -1,0 +1,105 @@
+Zweiter Prüfer – Dächer in der ganzen Stadt (Einbau nach Probe 2, Auftrag 2026-11-19-0506)
+Stand 19.11.2026, rund 06:00. Nur gelesen und gemessen; Skripte in /tmp/p3, keine Projektdatei geändert außer dieser.
+Grundlage: art/karte3/stadt-haeuser/haeuser.json (05:40), pruefung-daecher.txt, daecher-ausgangswert-f3.txt, s_*.png, tools/karte3/daecher.py,
+pruef_daecher.py (Fassung 3), stadt.py. Vergleich „vorher“ = haeuser.json aus git HEAD (84826c4, Stand vor dem Einbau).
+
+WAS ICH GEMESSEN HABE
+- daecher.py auf den HEAD-Stand in /tmp neu laufen lassen: Ergebnis gleich der gelieferten haeuser.json (alle 5 125 Körper gleich).
+  Lauf: 579 Dachgruppen neu, 2 707 mit Satteldach behalten, 12 Fehlschläge + 3 nicht zusammenhängend (= D1 15), 1 Hof-Teilung, 278 Pult, 39 Hallen mit Oberlicht, 126 Terrassen.
+- Die acht Bilder entstanden 05:30, die Spieldatei 05:42. Ich habe sie mit demselben Skript aus der gelieferten Spieldatei neu gemacht:
+  gleich bis auf 17 Pixel (fahrende Autos). Die Bilder zeigen also den gelieferten Stand. Beim Laden: 0 Seitenfehler.
+- pruef_daecher.py --selbsttest: ok. Gegenprobe: nicht geprüft (zu lang).
+- Sturzkarte nach dem Bau (pruef-sturz.json, 05:42): alle Arten 0. Ladetest-Datei: nur vom 18.11. (nach dem Einbau keine gefunden).
+- Spieldatei 11,95 MB statt 11,37 MB (+0,58 MB; Ziel war unter 3 MB mehr).
+
+TEIL 1 – Stimmt der Einbau?
+Richtig:
+- Kein Haus fehlt (3 485 vorher und nachher). Bewohner, Wohnungen, Arbeitsplätze je Haus unverändert (82 592 / 43 356 / 3 746).
+- Unverändert: Platte (92 Riegel, 8 Hochhäuser flach), Sonderbauten (46), Ladenbauten (34), Erdgeschosse, Terrassen-Körper, Hallen-Körper.
+- Altstadt-Giebelhäuser: alle 874 giebelständigen Vorderhäuser der Altstadt behalten ihr Satteldach. Ersetzt wurden in der Altstadt
+  nur 42 traufständige Vorderhäuser (27 Häuser), jeweils weil ein flacher Zwickel dazugehörte.
+- Keine doppelten Körper: Geländer und Oberlichter liegen nirgends doppelt (auch nicht über den 9 alten Sonderbau-Geländern).
+- Kein Dach hat eine Traufe an einer höheren Wand desselben Hauses (gemessen, 0).
+Schlechter als vorher (gemessen):
+- 370 Häuser hatten am Vorderhaus ein Satteldach (693 Körper) und daneben einen flachen Zwickel. Sie wurden ganz neu gedeckt.
+  250 davon haben jetzt einen Prüferbefund: D12 212, D8 68, D11 32, D9 11. Der Zwickel ist weg, aber an Ecken fehlt jetzt der First an der Straße → Befund 3.
+- Seitenflügel werden größer → Befund 1 (neu, steht in keiner Liste).
+
+TEIL 2 – Befunde (nummeriert, Schwere)
+ 1 MITTEL – Seitenflügel werden zum Rechteck aufgeblasen. daecher.py Zeile 483: `if len(k['p']) != 4: k['p'] = … minimum_rotated_rectangle`.
+   272 Flügel hatten nicht 4 Ecken. 140 davon sind jetzt über 1 m² größer, zusammen +624 m² (G444 +48 m², G667 +32, G1119 +27, G1736 +23).
+   – 13 Flügel ragen neu über die eigene Grundstücksgrenze (G1119 25,7 m², G461 13,2, G1080 10,8).
+   – G1408: Der alte Flügel hatte eine Kerbe für die Ausfahrt der Durchfahrt (167,4–171,8 | 770,2–771,6). Das Rechteck füllt sie:
+     3,4 m² Wand im Ausgang der Durchfahrt (Kasten 167,6–175,4 | 756,1–770,9). Wer durchfährt, fährt gegen die Wand.
+     Im Spurnetz liegt dort keine Spur; die Sturzkarte sieht Wände nicht.
+   – 24 Flügel stecken jetzt im eigenen Vorderhaus (bis 3,8 m² bei G444). Das Pultdach bleibt unter der Traufe (gemessen) und ist nicht zu sehen.
+   In echt gibt es keinen Flügel, der in die Durchfahrt oder aufs Nachbargrundstück wächst. Der Prüfer sieht das nicht (D5 prüft nur die Richtung des Pults).
+   Der Code stand schon in der Probe, dort waren aber nur wenige Flügel betroffen.
+ 2 GERING bis MITTEL – Geländer vor der Nachbarwand (N9 der Probe, jetzt in der ganzen Stadt). 118 von 126 Terrassen haben Geländer an oder in
+   einem fremden Haus, rund 1,2 km, davon 1,17 km vor einer höheren Wand (z. B. G439/G440, G448/G449). daecher.py zieht nur eigene Körper ab
+   (`eigen` Zeile 496), Nachbarn nicht. D5 zählt diese Stücke als erfüllt. Ein Geländer vor einer Wand gibt es in echt nicht; das Stück steckt
+   halb in der Wand und ist meist kaum zu sehen.
+ 3 MITTEL – Eckhäuser ohne First an der Straße (D12) – bekannt, aber mehr, als die Zahl sagt (siehe Teil 3).
+   Bilder: s_ostvorstadt großes Eckhaus vorn (x≈480–720, y≈300–440): Walmfläche zur Ecke, First mit Kerbe hinten links (x≈620–650, y≈340–380);
+   s_nordvorstadt graues Walmdach an der Ecke (x≈570–670, y≈210–300); s_meile rechts unten (x≈640–900, y≈350–600).
+ 4 MITTEL – Sehr hohe Dächer (D9 18, D2 4). G2600 8,06 m, G337 7,64 m, G2513 7,43 m, G2843 7,28 m über der Traufe: höher als die Kappe von 7 m,
+   die der Motor bei den alten Satteldächern einhält (r = min(7, …)); der Zweig r3 kappt nicht (welt_motor.html Zeile 232–235).
+   G337 (Altstadt, 104 m², vorher flacher Zwickel): Brandwand an zwei Seiten, das Dach steigt als halbe Pyramide 7,6 m zur Ecke,
+   mit zwei 7,6 m hohen Giebeldreiecken auf den Nachbarwänden. G1803 ähnlich (6,8 m auf 102 m²). Das gibt es in echt nicht.
+   11 der 18 hatten vorher am Vorderhaus ein normales Satteldach (z. B. G3 Speicher 1 253 m², jetzt 6,57 m; G1464 6,03 m).
+ 5 MITTEL – Firstsenken (D11 50): bis 2,08 m (G566), 2,02, 2,01, 1,77 m; 15 Häuser über 1,3 m. Das ist im Bild ein „M“. In echt läuft ein First durch.
+   32 der 50 hatten vorher ein Satteldach am Vorderhaus.
+ 6 GERING – Feine helle Linien zwischen Nachbardächern. An 33 von 175 gemessenen Brandwänden zwischen zwei neuen Dächern liegen die Dachhöhen
+   3–30 cm auseinander (G466/G467 27 cm, G1038/G1039 30 cm, G936/G937 22 cm). Der Giebel des höheren Hauses steht als heller Strich über dem anderen Dach.
+   Bild: s_vorplatz x≈670–735, y≈300–350 und x≈570–620, y≈330–370; s_nordvorstadt rechte Reihe x≈810, x≈895. In echt schließen die Dächer bündig an,
+   oder die Brandwand steht deutlich (eine Handbreit und mehr) über. Stufen über 1 m (122) sind echte Höhensprünge und kein Befund.
+ 7 GERING – Neue Überschneidungen mit Nachbarn: 7 Stellen unter 1 m² (G1877 in G1890 0,89 m², kommt vom gröberen Vereinfachen bei 0,2/0,5 m;
+   G2879/G2878 0,21 m² durch Befund 1). Nicht zu sehen.
+ 8 GERING – Splitter (D8 91): 101 Flächen unter 0,2 m². Alle haben die richtige Neigung, sind aber Nadeln von Traufe bis First
+   (Höhenspanne im Mittel 3,5 m, bis 7,3 m). Sie sind höchstens als Haarlinie in anderer Helligkeit an Graten zu sehen.
+ 9 GERING – „Ausgangswert vor dem Einbau“ stimmt nicht. daecher-ausgangswert-f3.txt (05:11) ist gleich dem Ergebnis nach dem Einbau (471).
+   Gemessen ist er an einem Probelauf der Dächer, nicht am Stand davor. Der echte Stand vorher (HEAD, Fassung 3) hat 1 302 Befunde:
+   D1 859 Häuser mit flachem Teil, D5 443 (Hallen ohne Oberlicht, Terrassen ohne Geländer). In der Meldung so nennen.
+10 GERING – Bildrunde: s_platte zeigt keine Platte, sondern die Rundung am Kleingarten Ost (Platte ist laut Daten unverändert).
+   s_ostvorstadt zeigt in der Anzeige „Nordvorstadt 558, 328“ (die Figur, wie gesagt). Ein Bild von Platte und Hochhaus fehlt.
+11 HINWEIS – Bevölkerung neu gewürfelt: Die Zahlen je Haus sind gleich, die Stichprobe weicht ab (z. B. Auto 33,6 → 36,0 %; B1–B12 weiter 0).
+   Ursache: andere Reihenfolge der Körper. Kein Dachfehler.
+12 HINWEIS – Große Ladenhalle BL001 (5 734 m², Gewerbe, s_gewerbe Mitte) flach ohne Oberlicht: Das ist ein Ladenbau, keine Halle im Sinn von D5.
+   Wie vorher, also kein Befund.
+
+TEIL 2b – „Was davon gibt es in echt nicht?“ an den acht Bildern (Kurzfassung)
+- s_altstadt: Giebelhäuser gut. Walm statt Giebel an einzelnen Eckhäusern (x≈640–800, y≈410–600) → 3. Kein Spalt, keine Spitze gesehen.
+- s_vorplatz: helle Striche an Brandwänden → 6; senkrechter heller Streifen zwischen zwei Häusern rechts (x≈840–880, y≈150–330).
+  Ob das eine echte Lücke im Boden ist, habe ich nicht gemessen.
+- s_nordvorstadt: graues Walm-Eckhaus ohne First an der Straße → 3; helle Striche in der Reihe rechts → 6.
+- s_ostvorstadt: Eckhaus mit Walm zur Ecke und Kerbe im First → 3, 5.
+- s_meile: Eck-Walme, Stufe mit hellem Strich (x≈690–790, y≈330–370) → 6.
+- s_hafen: Hallen mit Oberlicht-Bändern, Speicher flach – ohne Befund.
+- s_gewerbe: ohne Dachbefund (→ 12).
+- s_platte: Platte nicht im Bild (→ 10). Die Rundung zeigt einen Walmfächer, wie in der Probe abgenommen.
+
+TEIL 3 – Ist eine bekannte Gruppe schlimmer, als die Zahl sagt?
+- D12 (282) JA. Von 424 neu gedeckten Eckhäusern haben 282 an einer Front ab 12 m keinen First (zwei Drittel). Mit Fronten ab 8 m und einem First
+  über die Hälfte der Front wären es 341 (80 %; strengere Fassung in /tmp, nicht im Projekt). 212 der 282 hatten vorher am Vorderhaus einen First
+  längs der Straße (SB7 traufständig, beschlossen 15.11.). Der Einbau tauscht also an rund 200 Ecken eine Regelfolge gegen einen flachen Zwickel.
+  Ecken sind die Stellen, die man in der Stadt am meisten sieht: Nordvorstadt 143, Meile 43, Bahnhofsviertel 37, Altstadt 30, Ostvorstadt 28.
+  Der Projektinhaber hat diese Form an G439/G2827 gesehen und die Probe abgenommen. Die Abhilfe (zwei Flügel) ist entschieden, aber nicht gebaut.
+- D9/D2 (18/4) JA, etwas: wenige Häuser, aber 6–8 m hohe Dachpyramiden über den Kappen; einzelne ins Auge springende Stellen (→ 4).
+- D11 (50): Die Zahl ist ehrlich. Ein Viertel davon (15) ist deutlich sichtbar (über 1,3 m).
+- D8 (91): harmloser, als die Zahl sagt (→ 8).
+- D1 (15): wie vorher, nicht schlechter (die 15 waren schon flach).
+Was der Prüfer gar nicht sieht: Befund 1 (Flügel-Rechteck, Durchfahrt G1408, Grundstücksgrenze), Befund 2 (Geländer vor fremder Wand),
+Befund 6 (Haarstriche zwischen Häusern; D6b misst nur innerhalb eines Hauses), Befund 7. Außerdem prüft D2–D13 nur Körper mit r3,
+die 2 707 behaltenen Satteldächer gar nicht (die sind aber unverändert).
+
+TEIL 4 – Urteil
+Ja, mit bekannten Befunden – unter zwei Bedingungen für die Meldung:
+ a) Befund 1 kommt in die Liste der bekannten Befunde. Er ist neu, hat eine klare Ursache in einer Zeile und sperrt eine Durchfahrt (G1408).
+    Vorschlag (nicht gebaut): Flügel mit mehr als 4 Ecken nicht zum Rechteck machen. Für das Pultdach bräuchte der Motor dann einen r3-Pult
+    (oder: Rechteck nur, wenn es höchstens 0,5 m² größer ist).
+ b) D12 ehrlich benennen: zwei Drittel der neu gedeckten Eckhäuser, an rund 200 davon war vorher ein First an der Straße.
+    Dazu den Ausgangswert richtig nennen (vorher 1 302, nachher 471; Befund 9).
+Kein Befund ist hoch: Es gibt keine Spalten, keine fehlenden Häuser, keine doppelten Körper, die Sturzkarte steht auf 0, die Spieldatei lädt.
+
+Was der Projektinhaber beitragen kann: entscheiden, ob Befund 1 vor der Übergabe behoben wird oder als bekannt mitgeht.
+In der Flug-Sicht eine Ecke in der Nordvorstadt und die Durchfahrt bei G1408 (Feld rund 57, 256) ansehen.

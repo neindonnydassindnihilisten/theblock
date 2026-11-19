@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 89, 19.11.2026, 00:18)
+# THE BLOCK – Übergabe (Fassung 90, 19.11.2026, 06:31)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -26,7 +26,14 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
-## Jetzt (Welt-Chat): Dächer Probe 2 – Neubau mit echtem Skelett (18.11., 23:43 – 19.11., 00:20, Auftrag 2026-11-18-2343)
+## Jetzt (Welt-Chat): Dächer in der ganzen Stadt (19.11., 05:06–06:4x, Auftrag 2026-11-19-0506, „Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“)
+- **Hauptspieldatei `dist/der-block-karte3.html` hat jetzt die neuen Dächer** (12,09 MB): `stadt.py` ruft nach den Sonderbauten `daecher.py` und `pruef_daecher.py` (Bericht `art/karte3/stadt-haeuser/pruefung-daecher.txt`). Häuser, Läden, Bewohnerzahlen je Haus unverändert; Sturzkarte 0; Ladetest, Fahren-Welt, Wagenwahl ok. Sieben Sprungpunkte „Test: Dächer – …“. Bilder `art/karte3/stadt-daecher/s_*.png`.
+- **Cockpit-Welt-Test** (`test/k3-cockpit-welt.cjs`, gehört dem Fahren-Chat) stürzt hier mit der neuen Datei ab („Target crashed“, Speicher des Software-Renderers); mit `--disable-dev-shm-usage` und größerem Heap (Kopie in /tmp) ok. Hinweis an den Fahren-Chat, Test nicht geändert.
+- Prüfer `pruef_daecher.py` Fassung 3 (D1–D14, Selbsttest). Stadt vorher 1 298, nachher **474 bekannte Befunde** (D12 Eckhäuser ohne First an einer Straße 282, D8 Splitter 91, D11 Firstsenke 50, D9 18 sehr tiefe Häuser mit Dächern bis 8 m, D1 15 flach geblieben).
+- Zweiter Prüfer Stadt: **ja, mit bekannten Befunden**; zwei Fehler vor der Lieferung behoben (Seitenflügel nicht mehr zum Rechteck aufgeblasen – Durchfahrt G1408 frei; Geländer nicht mehr vor Nachbarwänden).
+- **Offen:** Eckhäuser als zwei Flügel mit Firsten und Hof mit Durchfahrt (entschieden 19.11.) – Versuch `fluegel_variante` schlechter, ausgeschaltet; Drei-Flicken-Grenze an Eckdächern → **neuer Bauzettel zum Okay** als nächster Schritt. Bahnhof weiter „erst ansehen“. Dev-Buch für den 18.11. nicht nachgezogen.
+
+## Davor (Welt-Chat): Dächer Probe 2 – Neubau mit echtem Skelett (18.11., 23:43 – 19.11., 00:20, Auftrag 2026-11-18-2343)
 - Okay „Okay, los (Vorschlag)“ zum Bauzettel „Neubau: echtes Skelett“ (`bauzettel-daecher.md`, letzte Abschnitte). Paket `ladybug-geometry-polyskel` (in `requirements.txt`; **Lizenz AGPL-3.0 – Frage an den Projektinhaber offen**).
 - Prüfer `pruef_daecher.py` Fassung 2 (D1–D10, `--selbsttest`, Gegenprobe aller zehn). Probe 2 in `art/karte3/probe-daecher-2/`, Spieldatei `dist/der-block-karte3-probe-daecher.html` mit sieben Sprungpunkten „Test: Dächer – …“ (die Datei enthält das Fahrmodul, das nach dem Zusammenführen im Zweig liegt). D1–D10 ohne Befund, keine Naht über 5 cm, Ladetest ok.
 - Ganze Stadt nur gemessen: 5 s, 0,66 MB, **52 Befunde** (18 Häuser 16–28 m tief, 12 mit gescheitertem Skelett, Splitter, 1 Zeltdach). Stadt und Hauptspieldatei unverändert.

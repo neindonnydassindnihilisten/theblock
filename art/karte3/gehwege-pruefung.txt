@@ -6,5 +6,5 @@ G4      0
 G5      0 
 G6      0 
 G7      0 
-Zahlen: {"umweg_median": 1.29, "umweg_95": 1.58}
+Zahlen: {"umweg_median": 1.31, "umweg_95": 1.6}
 Gehwege: in Ordnung

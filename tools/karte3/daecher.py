@@ -9,7 +9,9 @@ Aufruf: python3 tools/karte3/daecher.py <haeuser.json> --aus <ordner> [--nur x0,
 Schreibt <ordner>/haeuser.json: Hausteile mit Dach (vorder, og, zwickel) je Haus und Höhe zusammengelegt, Feld r3 = {'f': Dachflächen, 'g': Giebel} (Punkte [x, y, Höhe
 über Traufe]); Seitenflügel mit Pultdach (f = 2, hoch an der Grundstücksgrenze); Terrassen mit Geländer; Hallen mit Oberlicht-Bändern."""
 import json, math, os, sys, collections
+import numpy as np
 import shapely
+import shapely.ops
 from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
 from shapely.geometry.polygon import orient
 from shapely.strtree import STRtree
@@ -226,6 +228,7 @@ def teile_dach(Q, nb, fn):
     return None
 
 
+FLUEGEL_VARIANTE = False   # Versuch 19.11. (Flügel je Straßenfront): an 5 Eckhäusern schlechter als das Skelett (Giebelstücke, Stufen) – aus, bis neu gebaut
 FLUEGEL = 14.0   # Flügeltiefe um einen Hof (architektur.md: Haupthaus 12–14 m; SB7 höchstens 16 m)
 
 
@@ -251,6 +254,125 @@ def hof_fluegel(Q, nb, fn):
         if not f2: return None
         out.append((L2, f2, g2))
     return out
+
+
+def fronten(Q, SRF, mindest=3.0):
+    """Straßenfronten von Q als Läufe (Kanten fast in einer Flucht, ≤ 15° Knick), gegen den Uhrzeigersinn: links liegt das Haus."""
+    Q = orient(Q, 1.0); C = list(Q.exterior.coords); laeufe = []; w0 = None; wl = None
+    for a, b in zip(C, C[1:]):
+        L_ = math.dist(a, b)
+        if L_ < 0.05: continue
+        an = LineString([a, b]).intersection(SRF).length > 0.7 * L_
+        w_ = math.atan2(b[1] - a[1], b[0] - a[0])
+        if an and laeufe and laeufe[-1] is not None and laeufe[-1][-1] == a and abs((w_ - w0 + math.pi) % (2 * math.pi) - math.pi) < math.radians(15) and abs((w_ - wl + math.pi) % (2 * math.pi) - math.pi) < math.radians(25): laeufe[-1].append(b)   # Knick ≤ 15°, vom Anfang des Laufs ≤ 25° (Rundung → mehrere Läufe)
+        elif an: laeufe.append([a, b]); wl = w_
+        else: laeufe.append(None)
+        w0 = w_
+    if len(laeufe) > 1 and laeufe[0] and laeufe[-1] and laeufe[-1][-1] == laeufe[0][0]:
+        r1 = math.atan2(laeufe[-1][-1][1] - laeufe[-1][0][1], laeufe[-1][-1][0] - laeufe[-1][0][0]); r2 = math.atan2(laeufe[0][-1][1] - laeufe[0][0][1], laeufe[0][-1][0] - laeufe[0][0][0])
+        if abs((r1 - r2 + math.pi) % (2 * math.pi) - math.pi) < math.radians(25): laeufe[0] = laeufe.pop()[:-1] + laeufe[0]   # Lauf über den Startpunkt
+    return [l_ for l_ in laeufe if l_ and LineString(l_).length >= mindest]
+
+
+def tiefe_an(Q, lauf, quantil=0.8):
+    """Haustiefe hinter einem Frontlauf: Strahlen nach innen alle 1 m, Länge bis zur ersten Außenwand; Quantil."""
+    ls = LineString(lauf); d_ = []
+    for s_ in np.arange(0.5, ls.length, 1.0):
+        p0 = ls.interpolate(s_); p1 = ls.interpolate(min(s_ + 0.1, ls.length)); p_ = ls.interpolate(max(s_ - 0.1, 0))
+        dx, dy = p1.x - p_.x, p1.y - p_.y; l_ = math.hypot(dx, dy) or 1; n = (-dy / l_, dx / l_)
+        st = LineString([(p0.x + n[0] * 0.05, p0.y + n[1] * 0.05), (p0.x + n[0] * 60, p0.y + n[1] * 60)]).intersection(Q)
+        st = min(getattr(st, 'geoms', [st]), key=lambda g: g.distance(p0)) if not st.is_empty else None
+        if st is not None and st.length > 0: d_.append(st.length + 0.05)
+    return float(np.quantile(d_, quantil)) if d_ else None
+
+
+def fluegel_variante(Q, nb, fn, SRF):
+    """Auswahl 19.11. „Zwei Flügel mit Firsten“ und „Größerer Hof mit Durchfahrt“ (Vorbild SB7: Flügel 12–14 m, höchstens 16 m, Eckhaus traufständig):
+    je Straßenfront ein Flügel gleicher Tiefe (80-%-Quantil der Haustiefe, 6–14 m), Flügel vereinigt, Skelett darauf (First waagrecht), auf das Haus geschnitten;
+    wo der Flügel über das Haus hinausreicht, steigt die Wand bis unters Dach (Giebelstücke). Was hinter den Flügeln bleibt: über 20 m² ohne Straße → Hof;
+    sonst eigener Körper mit eigenem Dach. Gibt dict(teile=[(Vieleck, Flächen, Giebel)], hof=[Vieleck]) oder None."""
+    L = fronten(Q, SRF)
+    if not L: return None
+    baender = []
+    for lauf in L:
+        T = tiefe_an(Q, lauf)
+        if T is None: continue
+        T = min(14.0, max(6.0, T))
+        b_ = LineString(lauf).buffer(T, single_sided=True, join_style=2, cap_style=2)
+        baender.append(b_)
+    if not baender: return None
+    W = shapely.make_valid(shapely.union_all(baender)).buffer(0.01, join_style=2).buffer(-0.01, join_style=2)
+    W = max(_teile(W), key=lambda q: q.area)
+    if W.interiors: W = Polygon(W.exterior)
+    teile = []; t = math.tan(math.radians(fn))
+    for tol in (0.02, 0.2):
+        try:
+            W2, bk = brandkanten(orient(W.simplify(tol), 1.0), nb); f_, g_ = skelett_genau(W2, bk, fn)
+            if f_ and skelett_ok(f_, W2, bk, fn): break
+        except Exception: pass
+        f_ = None
+    if not f_: return None
+    haupt = max(_teile(shapely.make_valid(Q.intersection(W2))), key=lambda q: q.area)
+    fl = []
+    for F in f_:                                                                  # Flächen auf das Haus schneiden, Höhe aus der Ebene der Fläche
+        A_ = np.array(F, float); c_, *_ = np.linalg.lstsq(np.c_[A_[:, 0], A_[:, 1], np.ones(len(A_))], A_[:, 2], rcond=None)
+        for q in _teile(shapely.make_valid(shapely.make_valid(Polygon([(x, y) for x, y, _ in F])).intersection(haupt))):
+            if q.area < 1e-3 or (q.area < .05 and q.area / q.length < .01): continue
+            fl.append([[round(x, 3), round(y, 3), round(max(0.0, c_[0] * x + c_[1] * y + c_[2]), 3)] for x, y in list(orient(q, 1.0).exterior.coords)[:-1]])
+    g_ = [g for g in g_ if haupt.buffer(0.05).contains(LineString([g[0][:2], g[-1][:2]]))]
+    # Wand bis unters Dach, wo der Flügel über das Haus hinausreicht (Rand des Hauses, der nicht Rand des Flügels ist)
+    innen = haupt.exterior.difference(W2.exterior.buffer(0.03))
+    for seg in getattr(innen, 'geoms', [innen]):
+        if seg.length < 0.05: continue
+        C_ = list(seg.coords)
+        for a, b in zip(C_, C_[1:]):
+            za, zb = _hoehe(fl, a), _hoehe(fl, b)
+            if za is not None and zb is not None and max(za, zb) > 0.05: g_.append([[a[0], a[1], 0.0], [a[0], a[1], round(za, 3)], [b[0], b[1], round(zb, 3)], [b[0], b[1], 0.0]])
+    teile.append((haupt, fl, g_))
+    hof = []
+    for r in _teile(shapely.make_valid(Q.difference(haupt))):
+        if r.area < 0.3: continue
+        if r.area > 20 and r.buffer(0.5).intersection(SRF).area < 0.5: hof.append(r); continue
+        try:
+            r2, bk = brandkanten(orient(r.simplify(0.02), 1.0), nb + [haupt]); f2, g2 = skelett_genau(r2, bk, fn)
+        except Exception: return None
+        if not f2 or not skelett_ok(f2, r2, bk, fn): return None
+        teile.append((r2, f2, g2))
+    return dict(teile=teile, hof=hof)
+
+
+def _hoehe(fl, p_):
+    """Dachhöhe an einem Punkt (größte der Flächen, die ihn berühren)."""
+    best = None; P_ = Point(p_)
+    for F in fl:
+        if Polygon([(x, y) for x, y, _ in F]).buffer(0.02).contains(P_):
+            A_ = np.array(F, float); c_, *_ = np.linalg.lstsq(np.c_[A_[:, 0], A_[:, 1], np.ones(len(A_))], A_[:, 2], rcond=None); h_ = c_[0] * p_[0] + c_[1] * p_[1] + c_[2]
+            best = h_ if best is None else max(best, h_)
+    return best
+
+
+def _wertung(ks, DP, hoefe=(), haus=None, Q=None, SRF=None):
+    """Zahl der Befunde der Prüfung (pruef_daecher.py) für die Körper eines Hauses; ein Hof ohne Durchfahrtsmöglichkeit zählt als Befund."""
+    import pruef_daecher as PD
+    E, _ = PD.pruefe(dict(koerper=[dict(k, haus=k.get('haus', 'X')) for k in ks]), None, DP)
+    n = sum(len(E[a]) for a in ('D2', 'D3', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12'))
+    n += sum(1 for h_ in hoefe if durchfahrt(Q, h_, SRF) is None)
+    return n
+
+
+def durchfahrt(Q, hof, SRF, breite=3.5):
+    """Kürzeste Durchfahrt (3,5 m breit, Bauzettel Häuser: Einfahrt für Autos 3,5 × 3,6 m) vom Hof zur Straße durch das Haus; None, wenn keine kürzer als 20 m."""
+    best = None
+    for s_ in np.arange(0, hof.exterior.length, 1.0):
+        p0 = hof.exterior.interpolate(s_)
+        ziel = shapely.ops.nearest_points(SRF.boundary, p0)[1] if SRF is not None else None
+        if ziel is None: continue
+        d_ = p0.distance(ziel)
+        if d_ < 20 and (best is None or d_ < best[0]): best = (d_, p0, ziel)
+    if best is None: return None
+    _, p0, ziel = best; ux, uy = ziel.x - p0.x, ziel.y - p0.y; l_ = math.hypot(ux, uy) or 1; ux, uy = ux / l_, uy / l_
+    k_ = LineString([(p0.x - ux * 0.5, p0.y - uy * 0.5), (ziel.x, ziel.y)]).buffer(breite / 2, cap_style=2)
+    return k_.intersection(Q.buffer(0.01)) if not k_.intersection(Q).is_empty else None
 
 
 def giebel_aus(out, brand):
@@ -298,6 +420,8 @@ def baue(H, nur=None, D=None):
         if k.get('teil') in DACH and k.get('art') != 'halle' and (drin is None or k['haus'] in drin):
             gruppen[(k['haus'], round(k['oben'], 1))].append(i)
     weg = set(); neu = []; z = collections.Counter()
+    SRF = shapely.union_all([shapely.make_valid(Polygon(r[0], r[1:])) for r in D['strassenraum']]).buffer(0.8) if D and D.get('strassenraum') else None
+    DP = dict(D or {}, _SRF=SRF)
     for (haus, ob), ii in gruppen.items():
         if all(K[i].get('f') or K[i].get('dachp') for i in ii): z['schon_dach'] += 1; continue      # Häuser mit fertigem Satteldach bleiben, wie sie sind (nur flache Teile werden neu gedeckt)
         U = shapely.union_all([P[i] for i in ii]).buffer(0.02, join_style=2).buffer(-0.02, join_style=2)
@@ -321,6 +445,22 @@ def baue(H, nur=None, D=None):
             fl, gb = fl; z['geteilt'] += 1
         if not fl: z['leer'] += 1; continue
         fn_ = kk.get('fn') or FN_STANDARD
+        if FLUEGEL_VARIANTE and SRF is not None:                                  # Auswahl 19.11.: Eckhäuser zwei Flügel mit Firsten, tiefe Häuser Hof mit Durchfahrt – nur wenn die Prüfung das bessere Ergebnis zeigt
+            k0 = dict(kk, p=[[x, y] for x, y in list(orient(Q, 1.0).exterior.coords)[:-1]], r3=dict(f=fl, g=gb), fn=fn_, oben=kk['oben'], teil='vorder'); w0 = _wertung([k0], DP)
+            if w0 > 0:
+                try: v = fluegel_variante(Q0, nb, fn_, SRF)
+                except Exception as e: FEHLER.append((haus, 'Flügel: ' + str(e)[:60])); v = None
+                if v:
+                    ks = [dict(kk, p=[[round(x, 2), round(y, 2)] for x, y in list(orient(L_, 1.0).exterior.coords)[:-1]], r3=dict(f=f2, g=g2), fn=fn_, teil='vorder', unten=min(K[i]['unten'] for i in ii)) for L_, f2, g2 in v['teile']]
+                    for k2 in ks:
+                        for f_ in ('f', 'fr', 'fh', 'dachp', 'first_ueber'): k2.pop(f_, None)
+                    w1 = _wertung(ks, DP, hoefe=v['hof'], haus=haus, Q=Q0, SRF=SRF)
+                    if w1 < w0:
+                        for hof in v['hof']:
+                            df = durchfahrt(Q0, hof, SRF)
+                            if df is not None: H.setdefault('durchfahrten', []).append(dict(block=kk.get('block'), haus=haus, z=kk['unten'], kasten=[[round(x, 2), round(y, 2)] for x, y in list(df.exterior.coords)[:-1]], automatisch=True, nutzung=kk.get('nutzung'), breite=3.5, hoehe=3.6, dach='hof'))
+                        neu.extend(ks); weg.update(ii); z['dach'] += 1; z['fluegel_variante'] += 1; z['hof'] += len(v['hof']); continue
+                    z['fluegel_schlechter'] += 1
         if max(q[2] for f in fl for q in f) > 8 * math.tan(math.radians(fn_)) + 0.05:   # tiefer als 16 m (SB7): in Flügel um einen Hof teilen (Auswahl 23:39 „In Flügel teilen“)
             fluegel = hof_fluegel(Q, nb, fn_)
             if fluegel:
@@ -340,20 +480,23 @@ def baue(H, nur=None, D=None):
     for i, k in enumerate(K):
         if k.get('teil') != 'fluegel' or i in weg or (Z is not None and not P[i].intersects(Z)): continue
         Q = P[i]; C = list(orient(Q.minimum_rotated_rectangle, 1.0).exterior.coords)[:4]
-        if len(k['p']) != 4: k['p'] = [[round(x, 2), round(y, 2)] for x, y in C]
-        E = [(k['p'][j], k['p'][(j + 1) % 4]) for j in range(4)]; lang = max(E, key=lambda e: math.dist(*e))
+        E = [(C[j], C[(j + 1) % 4]) for j in range(4)]; lang = max(E, key=lambda e: math.dist(*e))   # Richtung aus dem umschließenden Rechteck; der Grundriss bleibt (zweiter Prüfer 19.11.: kein Aufblasen zum Rechteck, G1408)
         fr = ((lang[1][0] - lang[0][0]) / math.dist(*lang), (lang[1][1] - lang[0][1]) / math.dist(*lang)); c = Q.centroid; nr = (-fr[1], fr[0])
         G = GR.get(k.get('grund'))
         if G is not None:
             plus, minus = Point(c.x + nr[0] * 3, c.y + nr[1] * 3), Point(c.x - nr[0] * 3, c.y - nr[1] * 3)
             if G.boundary.distance(minus) < G.boundary.distance(plus): nr = (-nr[0], -nr[1])
-        k.update(f=2, fr=[round(fr[0], 4), round(fr[1], 4)], fh=[round(nr[0], 4), round(nr[1], 4)], fn=25.0); z['pult'] += 1
+        if len(k['p']) == 4: k.update(f=2, fr=[round(fr[0], 4), round(fr[1], 4)], fh=[round(nr[0], 4), round(nr[1], 4)], fn=25.0); z['pult'] += 1; continue
+        tp = math.tan(math.radians(25.0)); Cq = list(orient(Q, 1.0).exterior.coords)[:-1]; s0 = min(x * nr[0] + y * nr[1] for x, y in Cq)   # anderer Grundriss: Pult als Fläche (r3), hoch zur Grenze
+        fl_ = [[[round(x, 3), round(y, 3), round(tp * (x * nr[0] + y * nr[1] - s0), 3)] for x, y in Cq]]
+        wand = [[[a[0], a[1], 0.0], a, b_, [b_[0], b_[1], 0.0]] for a, b_ in zip(fl_[0], fl_[0][1:] + fl_[0][:1]) if max(a[2], b_[2]) > 0.05]
+        k.update(r3=dict(f=fl_, g=wand), pult=True, fh=[round(nr[0], 4), round(nr[1], 4)], fn=25.0); k.pop('f', None); k.pop('dachp', None); z['pult_r3'] += 1
     # Terrassen: Geländer an den freien Kanten; Hallen: Oberlicht-Bänder
     extra = []
     for i, k in enumerate(K):
         if Z is not None and not P[i].intersects(Z): continue
         if k.get('teil') == 'terrasse':
-            eigen = [P[j] for j in baum.query(P[i].buffer(0.3)) if j != i and K[j].get('haus') == k['haus']]
+            eigen = [P[j] for j in baum.query(P[i].buffer(0.3)) if j != i and K[j].get('teil') not in ('gelaender', 'oberlicht') and K[j]['oben'] > k['oben'] + 0.5]   # an jeder höheren Wand (eigene und Nachbar) kein Geländer (zweiter Prüfer 19.11., Befund 2)
             frei = P[i].exterior.difference(shapely.union_all(eigen).buffer(0.3)) if eigen else P[i].exterior
             for s in getattr(frei, 'geoms', [frei]):
                 if s.length < 0.5: continue
@@ -383,9 +526,11 @@ if __name__ == '__main__':
     nur = [[float(v) for v in t.split(',')] for t in a[a.index('--nur') + 1].split(';')] if '--nur' in a else None
     H = json.load(open(a[0])); D = json.load(open('art/karte3/geo/stand-l2.json'))
     H, z = baue(H, nur, D)
-    if nur:                                                                      # Sprungpunkte „Test: Dächer – …“ an den Probestellen (Regel 16, F64): Mitte jeder Stelle, haeuser_probe.py legt sie an die nächste Straße
+    PROBE = [[940, 1150, 1110, 1260], [1630, 940, 1720, 1030], [1400, 960, 1480, 1030], [780, 1680, 860, 1750], [1720, 1580, 1800, 1660], [660, 1780, 740, 1840], [360, 550, 430, 615]]
+    if True:                                                                     # Sprungpunkte „Test: Dächer – …“ (auch in der Stadt an den sieben Probestellen)
+        nur_ = nur or PROBE                                                       # Mitte jeder Stelle (Regel 16, F64); haeuser_probe.py legt sie an die nächste Straße
         NAMEN = {(940, 1150): 'Vorplatz Bahnhof (zwei gemeldete Ecken)', (1630, 940): 'Nordvorstadt, rundes Eckhaus', (1400, 960): 'Nordvorstadt, Eckhaus mit Terrasse',
                  (780, 1680): 'Altstadt, Giebelhäuser', (1720, 1580): 'Ostvorstadt, Seitenflügel mit Pultdach', (660, 1780): 'Hafen West, Halle mit Oberlicht', (360, 550): 'Nordvorstadt, tiefes Haus mit Hof'}
-        H.setdefault('sonder_orte', {})['Dächer'] = [dict(n=NAMEN.get((round(b[0]), round(b[1])), 'Stelle %d' % (j + 1)), x=round((b[0] + b[2]) / 2, 1), z=round((b[1] + b[3]) / 2, 1)) for j, b in enumerate(nur)]
+        H.setdefault('sonder_orte', {})['Dächer'] = [dict(n=NAMEN.get((round(b[0]), round(b[1])), 'Stelle %d' % (j + 1)), x=round((b[0] + b[2]) / 2, 1), z=round((b[1] + b[3]) / 2, 1)) for j, b in enumerate(nur_)]
     json.dump(H, open(os.path.join(aus, 'haeuser.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(z)); print(FEHLER[:15])

@@ -1,0 +1,15 @@
+D1 Befunde 15: G1094 · G1107 · G1203 · G1217 · G1730
+D2 Befunde 4: ('G337', 'Höhe 0.00 bis 7.64 m') · ('G2513', 'Höhe 0.00 bis 7.43 m') · ('G2600', 'Höhe 0.00 bis 8.06 m') · ('G2843', 'Höhe 0.00 bis 7.28 m')
+D3 ok
+D4 ok
+D5 Befunde 3: ('G666', 'Terrasse ohne Geländer') · ('G1460', 'Terrasse ohne Geländer') · ('G2442', 'Geländer vor einer höheren Wand')
+D6 Befunde 1: ('G1121', 'Stufe 0.69 m zwischen zwei Körpern')
+D7 Befunde 8: ('G337', 'Dach erreicht die Kappe (7.64 m)') · ('G1336', 'Giebelprofil mit Knick oder Spitze') · ('G2513', 'Dach erreicht die Kappe (7.43 m)') · ('G2600', 'Dach erreicht die Kappe (8.06 m)') · ('G2831', 'Giebelprofil mit Knick oder Spitze')
+D8 Befunde 91: ('G79', '1 Splitterflächen') · ('G344', '2 Splitterflächen') · ('G449', '1 Splitterflächen') · ('G466', '1 Splitterflächen') · ('G467', '1 Splitterflächen')
+D9 Befunde 18: ('G3', 'Dach 6.57 m hoch: tiefer als 16 m') · ('G337', 'Dach 7.64 m hoch: tiefer als 16 m') · ('G1100', 'Dach 6.87 m hoch: tiefer als 16 m') · ('G1101', 'Dach 5.42 m hoch: tiefer als 16 m') · ('G1294', 'Dach 6.93 m hoch: tiefer als 16 m')
+D10 Befunde 1: ('G1457', '5 Flächen an einem Punkt (Zeltdach)')
+D11 Befunde 50: ('G439', 'Firstsenke 0.99 m') · ('G490', 'Firstsenke 0.83 m') · ('G566', 'Firstsenke 2.08 m') · ('G633', 'Firstsenke 0.52 m') · ('G679', 'Firstsenke 0.56 m')
+D12 Befunde 282: ('G3', 'kein First an der Straßenfront (28 m)') · ('G130', 'kein First an der Straßenfront (23 m)') · ('G236', 'kein First an der Straßenfront (26 m)') · ('G369', 'kein First an der Straßenfront (28 m)') · ('G381', 'kein First an der Straßenfront (14 m)')
+D13 Befunde 1: ('G1121', 'Hof 33 m² ohne Zugang')
+D14 ok
+DÄCHER: 474 Befunde
