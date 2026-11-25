@@ -265,6 +265,36 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-25"
+  },
+  "wirtschaft": {
+   "doc": "docs/plan/bauzettel-wirtschaft-gd.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/bevoelkerung.md",
+    "docs/plan/immobilien.md",
+    "docs/plan/bauzettel-geld-gd.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "angelegt 25.11.2026, 12:21 (Gamedesign-Lauf 2, Paket 2 Wirtschaft I).",
+   "stand": {
+    "docs/plan/gamedesign-1125.md": "3873eb782996",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/bevoelkerung.md": "ce09f1417e48",
+    "docs/plan/immobilien.md": "ec14f5b9335d",
+    "docs/plan/bauzettel-geld-gd.md": "4beda75a683e",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-25"
   }
  },
  "eintraege": [
@@ -486,7 +516,7 @@
    "systeme": [
     "wirtschaft"
    ],
-   "status": "ungeprüft"
+   "status": "offen"
   },
   {
    "id": "R21",
@@ -643,7 +673,7 @@
    "systeme": [
     "wirtschaft"
    ],
-   "status": "ungeprüft"
+   "status": "offen"
   },
   {
    "id": "R36",
@@ -653,7 +683,7 @@
    "systeme": [
     "wirtschaft"
    ],
-   "status": "ungeprüft"
+   "status": "offen"
   },
   {
    "id": "R37",

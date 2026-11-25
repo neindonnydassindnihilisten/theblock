@@ -22836,6 +22836,70 @@
    },
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 11:50): 9 von 12 eingebauten Fehlern blieben grün; dazu Rückstand nur am Schalter, Ausweis „mehr als“/ohne Stückelung, Ereignisse bei 0 DM, G11 ohne Beweiskraft u. a. – alle behoben, Prüfung Fassung 2 mit 31 Mutationen (bauzettel-geld-gd.md, Abschnitt „Zweiter Prüfer“).",
    "status": "fertig (Probe)"
+  },
+  {
+   "id": "2026-11-25-1221-gamedesign",
+   "zeit": "2026-11-25 12:21",
+   "eingetragen": "25.11.2026, 12:21",
+   "system": "wirtschaft",
+   "wortlaut": "Automatischer Gamedesign-Lauf 2 (Plan gamedesign-1125.md): Paket 2 Wirtschaft I – Waren, Lager, Kasse, Preise aus preise.json, Benannte kaufen (Lohn, Miete), Hintergrund-Kaufkraft je Haus, Schicht wohlhabend (~5 %), Lkw-Lieferungen; Prüfung: Geld nur an benannten Quellen, keine negative Kasse, 30 Spieltage stabil.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 2 aus gamedesign-1125.md Abschnitt 4 auf dem Geld-Kern (Paket 1). Lieferungen in diesem Lauf als Aufträge mit Lieferzeit (Lkw unsichtbar); sichtbare Lkw auf dem Spurnetz als Paket 2b im nächsten Lauf (Entscheidung nach Vorschlag, kippbar: ein Paket fertig statt zwei halb).",
+   "anforderungen": [],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Tiefe: **Waren mit Lager**: Läden mit Lager und Kasse, Lkw liefern auf dem Spurnetz, Preise steigen bei Mangel; Grundwert echte Preise 1996 (`daten/preise.json`).",
+     "regel": "Läden mit Kasse (Geld-Topf) und Lager je Ware; Mangel-Faktor auf den Grundpreis; Lieferung als Ereignis (Lkw sichtbar in Paket 2b)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Kaufpreis 0,5- bis 2,6-fach, Miete 0,68- bis 2,2-fach (arm bringt im Verhältnis mehr)",
+     "regel": "Schicht wirkt auf Einkommen, Miete und Ausgaben über Faktoren je Schicht (arm, einfach, wohlhabend) in daten/wirtschaft.json; Zahlen neu begründet, nicht übernommen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Jeder wählt seinen Weg nach Zeit, Bequemlichkeit, Geld und Risikobereitschaft.",
+     "regel": "Kaufkraft eines Hauses geht an die nächsten offenen Läden der Art (Gewicht 1/Entfernung); zu weit → auswärts."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "Einkommen | Innenstadtbezirke etwa 2.350 Mark je Haushalt, übrige etwa 3.000 Mark (1997) | taz",
+     "regel": "Einkommen je Kopf einfach 1 350 DM netto (2 350–3 000 DM ÷ 1,9 Personen); arm und wohlhabend als Annahme."
+    },
+    "docs/plan/immobilien.md": {
+     "zitat": "**Wirtschaft:** Läden kaufen ein, verkaufen und beliefern; Preise an einer Stelle, in D-Mark der 90er.",
+     "regel": "Alle Preise und Sätze in daten/wirtschaft.json (eine Stelle); Ketten schicken Gewinn nach auswärts, Einzelläden an die Bewohner."
+    },
+    "docs/plan/bauzettel-geld-gd.md": {
+     "zitat": "wohin das Geld der Bank weiterfließt (Löhne, Miete), legt Paket 2 fest",
+     "regel": "Bank-Töpfe: Banken sind Läden der Karte mit Lohn und Miete wie alle; ihre Gebühren-Töpfe zahlen davon (Bankkasse = bank:<Name>)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Läden als Daten:** eine Datei mit Preisen, Ladenarten und Waren",
+     "regel": "Laden-Arten, Waren, Preise und Bons als Tabelle daten/wirtschaft.json; der Kern liest nur die Tabelle."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Kein Code aus GTA oder alt/; Wirtschaft ist eigener Entwurf nach den Quellen im Bauzettel."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "**Mieter und Angestellte sind Leute der Welt** (neues Fable): zu hohe Miete, und sie ziehen aus; wer rausfliegt, bleibt in der Welt; ohne Personal bleibt der Laden zu.",
+     "regel": "Löhne der Läden gehen an Benannte bzw. Bewohner der Stadt; Benannte mit Arbeit im Laden werden vom Laden bezahlt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer an Bauzettel, Kern und Daten; Befunde beheben oder nennen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: bevoelkerung.json (3 476 Häuser, 82 592 Bewohner, 2 478 Benannte mit Plänen; orte mit auf-Zeiten), laeden.json (342 Läden, 15 leer, 58 Arten), daten/preise.json; neu daten/wirtschaft.json (Tabellen) und art/karte3/wirtschaft.json (abgeleitet).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen, 7 Punkte), je an den Daten geprüft (Zählungen 12:2x); Zahlen ohne Quelle sind in Abschnitt 4 mit A markiert.",
+    "f3": "Neues System. Gefahren: F58 (andere Daten im Test) → wirtschaft.json aus denselben Dateien, W10 prüft gegen die Quellen; F65 (Gegenproben nur am Zustand) → Mutationen des Kerns; F56 → keine Lockerung.",
+    "f4": "test/k3-wirtschaft.cjs (W1–W10) vor dem Kern; Ausgangswert: Kern fehlt → alle fehlen (art/karte3/wirtschaft-ausgangswert.txt).",
+    "f5": "Rechenkern ohne Bild; Probe-Spieldatei mit Laden-Zetteln und Sprungpunkten „Test: Wirtschaft – …“; Langlauf-Kennzahlen im Bauzettel.",
+    "f6": "Kleinster Schritt: Daten + Kern + Test; dann Probe. Nicht angefasst: Hauptspieldatei, Generator, bevoelkerung.json, laeden.json, src/k3/fahren.js."
+   }
   }
  ]
 }
