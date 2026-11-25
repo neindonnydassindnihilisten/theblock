@@ -1,0 +1,11 @@
+✔ N1 nur wer wahrnehmen kann
+✔ N2 Wände
+✔ N3 Reaktion je Typ
+✔ N4 Bewegung
+✔ N5 Rückkehr
+✔ N6 Zeugen
+✔ N7 Panik endet
+✔ N8 Auto
+✔ N9 Läufer unberührt
+✔ N10 Gleichlauf und Daten
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 24 von 24

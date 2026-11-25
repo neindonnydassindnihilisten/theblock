@@ -549,6 +549,38 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
         _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _bn.append(dict(n='Test: Betriebe – ' + {'kiosk': 'Kiosk', 'kneipe': 'Kneipe', 'supermarkt': 'Supermarkt (Kette)'}[_art], x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_BS + 'Hier: ' + (_l.get('name') or _art) + ', ' + _was, fehlt=_BF))
     D['orte'][1:1] = _bn
+    # NPC I (Auftrag 2026-11-25-2121-gamedesign): Kern, Daten (dieselben wie test/k3-npc.cjs) und Probe; drei Sprungpunkte „Test: Leute – …“ am Markt (belebt)
+    if 'k3f' in D:
+        KERN += '\n' + open('src/k3/npc.js').read()
+        D['k3n'] = json.load(open('art/karte3/npc-daten.json'))
+        GELD_PROBE += '\n;' + open('tools/karte3/npc_probe.js').read()
+        _mk = next(o['p'] for o in _LG['orte'] if o['n'].startswith('Markt'))
+        _NS = ('Leute (Probe): Die Läufer nehmen Ereignisse wahr – sehen (bis zur Sichtweite, ±100° um die Gehrichtung, keine Hauswand dazwischen, nachts weniger weit) oder hören (durch Wände halb so weit) – '
+               'und reagieren je nach Typ (Gruppe der Gegend, Angst, Jähzorn, Gesetzestreue nach GTA Vice City, Alter): ignorieren, schauen, gaffen, fliehen (nah am Ort manchmal in einen offenen Laden), Polizei rufen (geht zügig weg, wird Zeuge), einmischen (kommt bis 5 m heran). '
+               'Kästchen über den Köpfen (Platzhalter): rot flieht, gelb gafft oder schaut, blau ruft die Polizei, orange mischt sich ein. Wer flieht, steckt Leute in der Nähe an (Panik, nur einmal weitergegeben). '
+               'Zettel rechts: was gerade los ist, Zeugen des letzten Verbrechens, Eigenschaften des nächsten Läufers. Entwickler-Menü (H) → „Leute (Probe)“: Streit hier, Gefahr hier (Platzhalter für Schuss/Explosion, hörbar bis 150 m); '
+               'Überfall auf einen Laden unter „Betriebe (Probe)“, Überfall auf dich unter „Geld (Probe)“ (braucht Bargeld). ')
+        _NF = 'Melden an der Telefonzelle oder Wache und Zeugen aufhalten (Paket Polizei), Erinnerung, Gerüchte, Ansprechen/Bedrohen/Bestechen (Paket NPC II), Sprüche, Gesichter: nicht in diesem Paket; alles Sichtbare ist Platzhalter.'
+        _g = min((e for e in _G['kanten'] if e[2] == 'gehweg' and e[3] > 20), key=lambda e: math.dist([(_GP[e[0]][0] + _GP[e[1]][0]) / 2, (_GP[e[0]][1] + _GP[e[1]][1]) / 2], _mk))
+        _gx, _gy = (_GP[_g[0]][0] + _GP[_g[1]][0]) / 2, (_GP[_g[0]][1] + _GP[_g[1]][1]) / 2
+        _nn = [dict(n='Test: Leute – Markt (Streit, Gefahr)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_NS + 'Hier: Gehweg am Markt, tagsüber viele Leute – „Streit hier“ (meist schauen und gaffen, in rund 9 von 10 Streits mit mindestens 3 Zuschauern mischt sich einer ein), dann „Gefahr hier“ (die meisten fliehen).', fehlt=_NF)]
+        _kc = [l for l in D['k3w']['laeden'] if l['art'] == 'kiosk' and l.get('tuer') and D['k3n']['laeden'].get(l['id'], [0, 0, 0])[2]]
+        if _kc:
+            _l = min(_kc, key=lambda l: math.dist((l['x'], l['y']), _mk)); _x, _y = D['k3n']['laeden'][_l['id']][:2]; _t = _l.get('tuer') or [_l['x'], _l['y']]; _b = round(math.atan2(_t[0] - _x, -(_t[1] - _y)), 2)   # Punkt vor der Ladentür (npc-daten.json), Blick zur Tür
+            _nn.append(dict(n='Test: Leute – Überfall mit Zeugen (Kiosk)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_NS + 'Hier: ' + (_l.get('name') or 'Kiosk') + ' nahe dem Markt – „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“; danach zeigt der Zettel die Zeugen (sahen es, können dich beschreiben, wollen melden). Ängstliche fliehen, Gesetzestreue rufen die Polizei, Jähzornige kommen heran.', fehlt=_NF))
+        if '_spur' in globals():
+            _best = None
+            for r in _N['richtungen']:
+                if r['kl'] not in ('haupt', 'sammel') or r['einspurig']: continue
+                P = _spur(r)['p']; L = _laenge(P)
+                if L < 60: continue
+                for s_ in range(20, int(L) - 20, 4):
+                    x, y, b = _punkt(P, s_); d = math.dist((x, y), _mk)
+                    if _best is None or d < _best[0]: _best = (d, x, y, b)
+            if _best:
+                _, x, y, b = _best; fx, fy = math.sin(b), -math.cos(b)
+                _nn.append(dict(n='Test: Leute – Auto auf Leute zu', x=round(x - fx * 4, 1), z=round(y - fy * 4, 1), blick=round(b, 2), auto=[round(x, 1), round(y, 1), round(b, 3)], fest=1, neu=1, k='Neu zum Testen', soll=_NS + 'Hier: Straße am Markt, der Wagen steht vor dir (F einsteigen). Fahr schneller als rund 15 km/h auf Leute auf dem Gehweg zu: wer dich sieht oder hört (bis 12 m), springt vorher auf die andere Seite des Gehwegs (rund 1 m neben seiner Linie; fährst du quer über den Gehweg, rennt er weg). Langsam, vorbei oder wegfahrend: keiner reagiert. Auch Gaffer weichen aus.', fehlt=_NF))
+        D['orte'][1:1] = _nn
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

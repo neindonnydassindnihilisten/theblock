@@ -16,11 +16,11 @@ const PRUEF = ['N1 nur wer wahrnehmen kann', 'N2 Wände', 'N3 Reaktion je Typ', 
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 und 5 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
   arten: { ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' }, schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' }, schutzgeld_abgeholt: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
-    geld_ueberfall_spieler: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }, streit: { hoeren: 25, sehen: 30, schwere: 1, klasse: 'streit' }, gefahr: { hoeren: 60, sehen: 60, schwere: 3, klasse: 'gefahr' }, panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' } },
+    geld_ueberfall_spieler: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }, streit: { hoeren: 25, sehen: 30, schwere: 1, klasse: 'streit' }, gefahr: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' }, panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' } },
   blickfeld_grad: 100, rundum_m: 3, nacht: [21, 6], nacht_faktor: 0.6, wand_hoeren: 0.5, beschreibung_m: 25,
-  angst_gesetz_flieh_melden_min: 0.70, angst_einmischen_max: 0.03, mutig_einmischen_min: 0.10, streit_einmischen: [0.80, 0.95], streit_mind_sehende: 3,
+  angst_gesetz_flieh_melden_min: 0.70, angst_einmischen_max: 0.03, mutig_einmischen: [0.04, 0.12], streit_einmischen: [0.80, 0.95], streit_mind_sehende: 3,
   fliehen_v_min: 3.5, fliehen_v_alt_min: 2.0, blick_grad: 20, einmischen_nah_m: 6, umkehr_sprung_m: 0.2, dauer_max_s: 60, steht_max_s: 45,
-  auto: { v_min: 4, test_v: 14, vorbei_m: 4, langsam_v: 2 }, gruppen_pp: 3, ziehungen: 5000
+  auto: { v_min: 4, test_v: 14, vorbei_m: 4, langsam_v: 2, nah_m: 2.5, hoeren_m: 12, seite_mehr_m: 0.3 }, dauer: { schauen: [2, 4], gaffen: [15, 40], fliehen: [8, 15], melden: [60, 60], einmischen: [20, 40], ausweichen: [3, 3] }, alt_angst: 15, gruppen_pp: 3, ziehungen: 5000, tuer_min_m: 10, tuer_anteil: [0.25, 0.55], panik_ab_schwere: 2, fuss_sha1: 'c8f4f3729e1923b6c68bbbbfb9d23b3513dbb4a8'
 };
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -71,23 +71,26 @@ function welt(x, y, stunde, saat, mitNpc = true, o = {}) {
   const F = new Fuss(K3FD, vStub(), { zufall: W.zufall.strang('fuss'), blase: { beleg: BEL, gegend }, faktor: o.faktor ?? 1.5 });
   W.melde_an('fuss', 'leute', F);
   let n = null; const prot = [];
-  if (mitNpc) { n = new N3.Npc(F, { daten: ND, beleg: BEL, gegend, protokoll: (ev, ort, liste) => prot.push({ ev, ort, liste, t: W.uhr.t, stunde: W.uhr.stunde, runde: W.runde, alle: F.leute.map(m => ({ nr: m.nr, q: F.lage(m) })) }) }); W.melde_an('npc', 'leute', n); n.verbinde(W); }
+  if (mitNpc) { n = new N3.Npc(F, { daten: ND, beleg: BEL, gegend, wuerfel: K3.wuerfel, protokoll: (ev, ort, liste) => prot.push({ ev, ort, liste, vorher: liste.map(l => { const r = n.r.get(l.nr); return r ? r.schwere : 0; }), t: W.uhr.t, stunde: W.uhr.stunde, runde: W.runde, alle: F.leute.map(m => ({ nr: m.nr, q: F.lage(m) })) }) }); W.melde_an('npc', 'leute', n); n.verbinde(W); }
   const ev = []; W.ereignisse.hoere(e => ev.push(e));
   return { W, F, n, prot, ev };
 }
+const OFFEN = new Set(ND.offene_tueren);   // Häuser mit offenem Laden (npc-daten.json, aus haeuser.json)
 const gehwegPunkt = (F, x, y, r, z) => { const c = F.gehwege.filter(g => Math.hypot(g.x - x, g.y - y) < r); const g = c[Math.floor(z() * c.length)]; return g ? [g.x, g.y] : [x, y]; };
 const naechsterLaden = (x, y) => WD.laeden.filter(l => ND.laeden[l.id] && ND.laeden[l.id][2]).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
 
 // ---------- Langlauf: an jeder Stelle, tags und nachts, alle Arten von Ereignissen; je Runde Lage aller Läufer gemerkt ----------
 const LL = { faelle: 0, fehlt_beim_kern: [], unmoeglich: [], grenz: 0, reak: {}, streit: [0, 0], zeugenFehler: [], beschrFehler: [], meldenFehler: [], ohneZeugen: [], panikDoppelt: 0, panikAusPanik: 0, nachher: 0,
-  fliehV: [0, 0], fliehWeg: [0, 0], gaffBlick: [0, 0], gaffSteht: [0, 0], misch: [0, 0], meldWeg: [0, 0], sprung: [], rueck: [], steht: 0, uebergangSteht: 0, startFaelle: 0 };
-const LL_ARTEN = ['ueberfall_laden', 'streit', 'gefahr', 'geld_ueberfall_spieler', 'schutzgeld_gefordert', 'streit', 'streit', 'streit', 'schutzgeld_abgeholt', 'streit', 'streit', 'streit'];
+  rang: [], tuer: [], tuerN: 0, panikKlein: 0, dauer: [], dauerN: 0, ortFehler: 0, fliehV: [0, 0], fliehWeg: [0, 0], gaffBlick: [0, 0], gaffSteht: [0, 0], misch: [0, 0], meldWeg: [0, 0], sprung: [], rueck: [], steht: 0, uebergangSteht: 0, startFaelle: 0 };
+const LL_ARTEN = ['ueberfall_laden', 'streit', 'gefahr', 'geld_ueberfall_spieler', 'schutzgeld_gefordert', 'streit', 'ueberfall_laden', 'streit', 'schutzgeld_abgeholt', 'geld_ueberfall_spieler', 'streit', 'ueberfall_laden'];
 for (const [name, [x, y]] of STELLEN) for (const stunde of [10, 17, 23]) {
-  const T = welt(x, y, stunde, 3), { W, F, n } = T, z = new K3.Zufall(77 + stunde), vor = new Map(), vErst = new Map(), still = new Map(), beob = [];
+  const T = welt(x, y, stunde, 3), { W, F, n } = T, z = new K3.Zufall(77 + stunde), vor = new Map(), vErst = new Map(), still = new Map(), beob = [], lauf = new Map(); let tEcht = 0;
   // Auswertung jedes Protokolls gleich nach der Runde, in der es entstand (Lage aller Läufer aus dem Moment der Wahrnehmung; Zeugen und Meldungen eine Runde später, F67: auch Panik und Folgen)
   const werte = P => {
         const A = SOLL.arten[P.ev.art]; if (!A) return; const ort = P.ort, seen = new Map(P.liste.map(l => [l.nr, l]));
         LL.faelle++;
+      const L_ = P.ev.von === 'betriebe' && P.ev.daten && ND.laeden[P.ev.daten.laden], sollOrt = L_ ? [L_[0], L_[1]] : [P.ev.x, P.ev.y];   // Ort: Punkt vor der Ladentür (Bauzettel Annahme 7), sonst der Ort des Ereignisses
+      if (Math.hypot(sollOrt[0] - ort[0], sollOrt[1] - ort[1]) > 0.01) LL.ortFehler++;
         for (const { nr: mn, q } of P.alle) {
         if (P.ev.art === 'panik' && P.ev.daten && P.ev.daten.nr === mn) continue;          // die fliehende Person selbst nimmt ihre Panik nicht wahr
           const kk = kann(P.ev.art, q, ort[0], ort[1], P.stunde); if (kk.grenz) { LL.grenz++; continue; }
@@ -97,6 +100,7 @@ for (const [name, [x, y]] of STELLEN) for (const stunde of [10, 17, 23]) {
         }
         if (P.ev.art === 'streit') { const s = P.liste.filter(l => l.sah).length; if (s >= SOLL.streit_mind_sehende) { LL.streit[1]++; if (P.liste.some(l => l.reaktion === 'einmischen')) LL.streit[0]++; } }
         for (const l of P.liste) LL.reak[P.ev.art + ':' + l.reaktion] = (LL.reak[P.ev.art + ':' + l.reaktion] || 0) + 1;
+      P.liste.forEach((l, i) => { if ((P.vorher[i] >= A.schwere) !== (l.reaktion === 'beschaeftigt')) LL.rang.push([P.ev.art, l.nr, P.vorher[i], l.reaktion]); });   // Rang: nur ein stärkeres Ereignis unterbricht
         // Zeugen (N6)
         const zl = n.zeugen.filter(q => q.ereignis === P.ev.nr);
         if (A.klasse === 'verbrechen') {
@@ -123,7 +127,13 @@ for (const [name, [x, y]] of STELLEN) for (const stunde of [10, 17, 23]) {
   };
   let fertigP = 0;
   const runde = () => {
-    W.schritt();
+    W.schritt(); tEcht += 1 / 30;
+    { const jetzt = new Set(F.leute.map(m => m.nr)); for (const [nr, a] of vor) if (!jetzt.has(nr)) { const k = F.K[a.e]; if (a.flieht && k[2] === 'tuer') { LL.tuerN++; const tp = F.P[k[0]]; if (!OFFEN.has(k[0]) || Math.hypot(tp[0] - a.flieht[0], tp[1] - a.flieht[1]) < SOLL.tuer_min_m) LL.tuer.push([nr, k[0], OFFEN.has(k[0])]); } vor.delete(nr); } }
+    // Dauer jeder Reaktion, die von selbst endet (nicht ersetzt, Läufer noch da), in echten Sekunden nach der eigenen Uhr des Tests
+    const da = new Set(F.leute.map(m => m.nr));
+    for (const [nr, r] of n.r) if (!lauf.has(r)) lauf.set(r, { nr, t0: tEcht });
+    for (const [r, L0] of [...lauf]) { const jetzt = n.r.get(L0.nr); if (jetzt === r) continue; lauf.delete(r); if (jetzt || !da.has(L0.nr)) continue;
+      const D = SOLL.dauer[r.art], d = tEcht - L0.t0; LL.dauerN++; if (!D || d < D[0] - 0.1 || d > D[1] + 0.1) LL.dauer.push([r.art, d.toFixed(2)]); }
     while (fertigP < T.prot.length && T.prot[fertigP].runde < W.runde) werte(T.prot[fertigP++]);
     for (const m of F.leute) {
       if (!vErst.has(m.nr)) { const r0 = n.r.get(m.nr); vErst.set(m.nr, r0 ? r0.v0 : m.v); }          // neu und im selben Schritt schon in einer Reaktion: das Tempo davor
@@ -132,7 +142,7 @@ for (const [name, [x, y]] of STELLEN) for (const stunde of [10, 17, 23]) {
       const k = F.K[m.e]; if (k[2] === 'uebergang' && m.v === 0) LL.uebergangSteht++;
       const s0 = still.get(m.nr), rj = n.r.get(m.nr) || null;                                  // Stehen je Reaktion gezählt (eine neue Reaktion beginnt neu)
       if (alt && Math.hypot(q.x - alt.x, q.y - alt.y) < 1e-3 && s0 && s0.r === rj) { s0.t += 1 / 30; if (s0.t > SOLL.steht_max_s && k[2] !== 'uebergang') LL.steht++; } else still.set(m.nr, { t: 0, r: rj });
-      vor.set(m.nr, { x: q.x, y: q.y, e: m.e, vor: m.vor, v: Math.max(m.v, alt ? alt.v : 0) });
+      const rr = n.r.get(m.nr); vor.set(m.nr, { x: q.x, y: q.y, e: m.e, vor: m.vor, v: Math.max(m.v, alt ? alt.v : 0), flieht: rr && rr.art === 'fliehen' ? [rr.x, rr.y] : null });
     }
     for (const b of beob) b(W.uhr.t);
   };
@@ -150,7 +160,7 @@ for (const [name, [x, y]] of STELLEN) for (const stunde of [10, 17, 23]) {
   }
   // Panik (N7)
   const pan = T.ev.filter(e => e.art === 'panik'), ursp = new Map(T.ev.map(e => [e.nr, e])), jeNr = {};
-  for (const e of pan) { const u = ursp.get(e.daten && e.daten.ursprung); if (u && u.art === 'panik') LL.panikAusPanik++; const k = e.daten.nr + ':' + e.daten.ursprung; jeNr[k] = (jeNr[k] || 0) + 1; }
+  for (const e of pan) { const u = ursp.get(e.daten && e.daten.ursprung); if (u && u.art === 'panik') LL.panikAusPanik++; if (u && SOLL.arten[u.art] && SOLL.arten[u.art].schwere < SOLL.panik_ab_schwere) LL.panikKlein++; const k = e.daten.nr + ':' + e.daten.ursprung; jeNr[k] = (jeNr[k] || 0) + 1; }
   LL.panikDoppelt += Object.values(jeNr).filter(v => v > 1).length;
   // Rückkehr (N5) und Ruhe (N7): 60 s ohne neues Ereignis (vorher noch 25 s für die letzten Ketten)
   for (let i = 0; i < 25 * 30; i++) runde();
@@ -183,7 +193,7 @@ pruef('N1 nur wer wahrnehmen kann', LL.faelle > 50 && !LL.fehlt_beim_kern.length
       if (w.sah || w.hoerte !== hSoll) f.push([art, 'hinter Haus', d.toFixed(1), w]);
       const w2 = n.nimmt_wahr({ x: A[0], y: A[1], a: Math.atan2(ny, nx) }, C[0], C[1], art, 12); if (!w2.sah) f.push([art, 'freie Sicht 12 m', w2]);
       const w3 = n.nimmt_wahr({ x: A[0], y: A[1], a: Math.atan2(-ny, -nx) }, C[0], C[1], art, 12); if (w3.sah) f.push([art, 'hinter sich 12 m gesehen', w3]);
-      const w4 = n.nimmt_wahr({ x: A[0], y: A[1], a: Math.atan2(ny, nx) }, C[0], C[1], art, 23); if (w4.sah !== (12 <= SOLL.arten[art].sehen * SOLL.nacht_faktor)) f.push([art, 'nachts', w4]);
+      for (const h of [5, 6, 20, 21, 23]) { const C2 = [mx + nx * 30, my + ny * 30]; if (!frei(A[0], A[1], C2[0], C2[1])) continue; const w4 = n.nimmt_wahr({ x: A[0], y: A[1], a: Math.atan2(ny, nx) }, C2[0], C2[1], art, h); if (w4.sah !== (28 <= SOLL.arten[art].sehen * (nacht(h) ? SOLL.nacht_faktor : 1))) f.push([art, 'um ' + h + ' Uhr', w4]); }
     }
     if (faelle >= 60) break;
   }
@@ -201,7 +211,9 @@ pruef('N1 nur wer wahrnehmen kann', LL.faelle > 50 && !LL.fehlt_beim_kern.length
   const panik = anteil({ angst: 30, jaehzorn: 60, gesetz: 70, alter: 'mittel' }, 'panik', { sah: true, hoerte: true, d: 8 });
   if ((angst.fliehen || 0) + (angst.melden || 0) < SOLL.angst_gesetz_flieh_melden_min) f.push('ängstlich: fliehen+melden ' + JSON.stringify(angst));
   if ((angst.einmischen || 0) > SOLL.angst_einmischen_max) f.push('ängstlich mischt sich ein ' + angst.einmischen);
-  if ((mutig.einmischen || 0) < SOLL.mutig_einmischen_min) f.push('mutig: einmischen ' + JSON.stringify(mutig));
+  if ((mutig.einmischen || 0) < SOLL.mutig_einmischen[0] || (mutig.einmischen || 0) > SOLL.mutig_einmischen[1]) f.push('mutig: einmischen ' + JSON.stringify(mutig));
+  const gef = anteil({ angst: 20, jaehzorn: 90, gesetz: 90, alter: 'mittel' }, 'gefahr', { sah: true, hoerte: true, d: 10 }); if (gef.einmischen || gef.melden) f.push('Gefahr: einmischen/melden ' + JSON.stringify(gef));
+  const nurH = anteil({ angst: 20, jaehzorn: 90, gesetz: 50, alter: 'mittel' }, 'streit', { sah: false, hoerte: true, d: 10 }); if (nurH.einmischen) f.push('Streit nur gehört: einmischen ' + nurH.einmischen);
   if (alt.einmischen) f.push('alt mischt sich ein ' + alt.einmischen);
   if (streit.melden || panik.melden || panik.einmischen) f.push('melden bei Streit/Panik ' + JSON.stringify([streit, panik]));
   // Messgröße Streit (Philpot 2019): eigener Langlauf, je Stelle, Uhrzeit und Saat 30 Streits neben einem Läufer, 45 s auseinander
@@ -218,33 +230,64 @@ pruef('N1 nur wer wahrnehmen kann', LL.faelle > 50 && !LL.fehlt_beim_kern.length
   const r = o => Object.entries(o).map(([k, v]) => k + ' ' + Math.round(100 * v)).join(', ');
   pruef('N3 Reaktion je Typ', !f.length, 'ängstlich/gesetzestreu beim Überfall: ' + r(angst) + ' · jähzornig/mutig: ' + r(mutig) + ' · alt beim Streit: ' + r(alt) + ' · Streit (Langlauf, ≥ ' + SOLL.streit_mind_sehende + ' Sehende): mindestens einer mischt sich ein in ' + (100 * sq).toFixed(0) + ' % von ' + LL.streit[1] + ', im Mittel ' + (SL[2] / Math.max(1, SL[1])).toFixed(1) + ' Sehende (Philpot 2019: 91 %)' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
+// ---------- N4b Flucht durch eine Tür: gebaute Fälle an echten Türen (40 % in eine offene Tür, nie in eine verschlossene oder nahe am Ort) ----------
+{
+  const T = welt(STELLEN[0][1][0], STELLEN[0][1][1], 12, 6, true, { faktor: 0.0001 }), { W, F, n } = T; for (let i = 0; i < 16; i++) W.schritt();
+  const tueren = F.K.map((e, i) => [e, i]).filter(([e]) => e[2] === 'tuer'), erg2 = { offen: [0, 0], zu: [0, 0], nah: [0, 0] };
+  const versuch = (e, nah) => {
+    const k = e[1], kanten = F.nb[k].filter(i => F.K[i][2] === 'gehweg' && F.K[i][3] > 6); if (!kanten.length) return null; const i = kanten[0], K = F.K[i];
+    F.leute.length = 0; n.r.clear(); W.spieler = { x: F.P[k][0], y: F.P[k][1], blick: 0 }; let weg = null; F.o.abgang = (mm, grund) => { if (mm === m) weg = grund; };
+    const m = F.neu(i, K[3] - 3, K[1] === k); m.v = 1.3; W.schritt(); const q = F.lage(m), P0 = F.P[k];
+    const d = Math.hypot(q.x - P0[0], q.y - P0[1]) || 1, ort = nah ? [F.P[e[0]][0] + 1, F.P[e[0]][1]] : [q.x + (q.x - P0[0]) / d * 12, q.y + (q.y - P0[1]) / d * 12];
+    n.starte(m, 'fliehen', 3, ort, 0); for (let t = 0; t < 90; t++) W.schritt(); return weg === 'haus';
+  };
+  for (const [e] of tueren) { const art = OFFEN.has(e[0]) ? 'offen' : 'zu'; if (erg2[art][1] >= 150) continue; const r = versuch(e, false); if (r === null) continue; erg2[art][1]++; if (r) erg2[art][0]++;
+    if (art === 'offen' && erg2.nah[1] < 60) { const r2 = versuch(e, true); if (r2 !== null) { erg2.nah[1]++; if (r2) erg2.nah[0]++; } } if (erg2.offen[1] >= 150 && erg2.zu[1] >= 150) break; }
+  LL.tuerFaelle = erg2;
+}
 // ---------- N4, N5 ----------
 const q_ = a => a[1] ? (100 * a[0] / a[1]).toFixed(0) + ' % von ' + a[1] : '0 Fälle';
-pruef('N4 Bewegung', LL.fliehV[1] && LL.fliehV[0] === LL.fliehV[1] && LL.fliehWeg[1] && LL.fliehWeg[0] / LL.fliehWeg[1] >= 0.8 && LL.gaffSteht[1] && LL.gaffSteht[0] === LL.gaffSteht[1] && LL.gaffBlick[0] === LL.gaffBlick[1] && LL.meldWeg[1] && LL.meldWeg[0] / LL.meldWeg[1] >= 0.8 && LL.misch[1] && LL.misch[0] / LL.misch[1] >= 0.7 && !LL.sprung.length,
-  'fliehen schnell genug ' + q_(LL.fliehV) + ', weiter weg nach 4 s ' + q_(LL.fliehWeg) + ' · gaffen/schauen steht ' + q_(LL.gaffSteht) + ', Blick zum Ort ' + q_(LL.gaffBlick) + ' · Polizei rufen weiter weg nach 10 s ' + q_(LL.meldWeg) + ' · einmischen kommt heran ' + q_(LL.misch) + ' · Sprünge beim Umdrehen ' + LL.sprung.length + (LL.sprung.length ? ' ' + JSON.stringify(LL.sprung.slice(0, 3)) : ''));
-pruef('N5 Rückkehr', !LL.rueck.length && !LL.steht, SOLL.dauer_max_s + ' s nach dem letzten Ereignis noch in einer Reaktion oder mit fremdem Tempo: ' + LL.rueck.length + (LL.rueck.length ? ' ' + JSON.stringify(LL.rueck.slice(0, 3)) : '') + ' · länger als ' + SOLL.steht_max_s + ' s gestanden: ' + LL.steht);
-pruef('N6 Zeugen', !LL.zeugenFehler.length && !LL.beschrFehler.length && !LL.meldenFehler.length && !LL.ohneZeugen.length && Object.keys(LL.reak).some(k => k.endsWith(':melden')),
-  'Zeugenliste = Wahrnehmende: Abweichungen ' + LL.zeugenFehler.length + (LL.zeugenFehler.length ? ' ' + JSON.stringify(LL.zeugenFehler.slice(0, 3)) : '') + ' · Beschreibung nur gesehen und ≤ ' + SOLL.beschreibung_m + ' m: Fehler ' + LL.beschrFehler.length + ' · „zeuge_will_melden“ je „Polizei rufen“: Fehler ' + LL.meldenFehler.length + (LL.meldenFehler.length ? ' ' + JSON.stringify(LL.meldenFehler.slice(0, 3)) : '') + ' · Zeugen bei Streit/Gefahr/Panik ' + LL.ohneZeugen.length);
-pruef('N7 Panik endet', !LL.panikDoppelt && !LL.panikAusPanik && !LL.nachher && Object.keys(LL.reak).some(k => k.startsWith('panik:')),
-  'Panik doppelt je Fliehendem ' + LL.panikDoppelt + ', aus Panik ' + LL.panikAusPanik + ', Reaktionen in den letzten ' + SOLL.dauer_max_s + ' s ohne Ereignis ' + LL.nachher);
+const TF = LL.tuerFaelle, tq = TF.offen[1] ? TF.offen[0] / TF.offen[1] : 0;
+pruef('N4 Bewegung', !LL.tuer.length && TF.offen[1] >= 100 && tq >= SOLL.tuer_anteil[0] && tq <= SOLL.tuer_anteil[1] && !TF.zu[0] && !TF.nah[0] && LL.fliehV[1] && LL.fliehV[0] === LL.fliehV[1] && LL.fliehWeg[1] && LL.fliehWeg[0] / LL.fliehWeg[1] >= 0.8 && LL.gaffSteht[1] && LL.gaffSteht[0] === LL.gaffSteht[1] && LL.gaffBlick[0] === LL.gaffBlick[1] && LL.meldWeg[1] && LL.meldWeg[0] / LL.meldWeg[1] >= 0.8 && LL.misch[1] && LL.misch[0] / LL.misch[1] >= 0.7 && !LL.sprung.length,
+  'fliehen schnell genug ' + q_(LL.fliehV) + ', weiter weg nach 4 s ' + q_(LL.fliehWeg) + ' · gaffen/schauen steht ' + q_(LL.gaffSteht) + ', Blick zum Ort ' + q_(LL.gaffBlick) + ' · Polizei rufen weiter weg nach 10 s ' + q_(LL.meldWeg) + ' · einmischen kommt heran ' + q_(LL.misch) + ' · Flucht an einer offenen Tür (Laden) hinein ' + (100 * tq).toFixed(0) + ' % von ' + TF.offen[1] + ', an einer verschlossenen ' + TF.zu[0] + ' von ' + TF.zu[1] + ', am Ort selbst ' + TF.nah[0] + ' von ' + TF.nah[1] + ' · im Langlauf durch eine Tür geflohen ' + LL.tuerN + ', davon in ein Haus ohne offenen Laden oder näher als ' + SOLL.tuer_min_m + ' m am Ort ' + LL.tuer.length + ' · Sprünge beim Umdrehen ' + LL.sprung.length + (LL.sprung.length ? ' ' + JSON.stringify(LL.sprung.slice(0, 3)) : ''));
+pruef('N5 Rückkehr', !LL.rueck.length && !LL.steht && !LL.dauer.length && LL.dauerN > 100, SOLL.dauer_max_s + ' s nach dem letzten Ereignis noch in einer Reaktion oder mit fremdem Tempo: ' + LL.rueck.length + (LL.rueck.length ? ' ' + JSON.stringify(LL.rueck.slice(0, 3)) : '') + ' · länger als ' + SOLL.steht_max_s + ' s gestanden: ' + LL.steht + ' · Dauer je Reaktion wie im Bauzettel (' + LL.dauerN + ' von selbst beendet): Abweichungen ' + LL.dauer.length + (LL.dauer.length ? ' ' + JSON.stringify(LL.dauer.slice(0, 4)) : ''));
+pruef('N6 Zeugen', !LL.ortFehler && !LL.zeugenFehler.length && !LL.beschrFehler.length && !LL.meldenFehler.length && !LL.ohneZeugen.length && Object.keys(LL.reak).some(k => k.endsWith(':melden')),
+  'Ort der Ladenereignisse vor der Tür: Fehler ' + LL.ortFehler + ' · Zeugenliste = Wahrnehmende: Abweichungen ' + LL.zeugenFehler.length + (LL.zeugenFehler.length ? ' ' + JSON.stringify(LL.zeugenFehler.slice(0, 3)) : '') + ' · Beschreibung nur gesehen und ≤ ' + SOLL.beschreibung_m + ' m: Fehler ' + LL.beschrFehler.length + ' · „zeuge_will_melden“ je „Polizei rufen“: Fehler ' + LL.meldenFehler.length + (LL.meldenFehler.length ? ' ' + JSON.stringify(LL.meldenFehler.slice(0, 3)) : '') + ' · Zeugen bei Streit/Gefahr/Panik ' + LL.ohneZeugen.length);
+pruef('N7 Panik endet', !LL.panikKlein && !LL.panikDoppelt && !LL.panikAusPanik && !LL.nachher && !LL.rang.length && Object.keys(LL.reak).some(k => k.endsWith(':beschaeftigt')) && Object.keys(LL.reak).some(k => k.startsWith('panik:')),
+  'Panik aus Ereignissen unter Schwere ' + SOLL.panik_ab_schwere + ': ' + LL.panikKlein + ' · Panik doppelt je Fliehendem ' + LL.panikDoppelt + ', aus Panik ' + LL.panikAusPanik + ', Reaktionen in den letzten ' + SOLL.dauer_max_s + ' s ohne Ereignis ' + LL.nachher + ' · Rang (nur ein stärkeres Ereignis unterbricht): Fehler ' + LL.rang.length + (LL.rang.length ? ' ' + JSON.stringify(LL.rang.slice(0, 3)) : ''));
 
 // ---------- N8 Auto ----------
 {
   const f = [], [x0, y0] = STELLEN[4][1];
-  function fall(v, versatz, imAuto) {
+  // ein Läufer mitten auf einem langen Gehweg; das Auto des Spielers fährt auf einer Geraden (von vorn, von hinten, weg), springt oder steht; gaffer: er gafft gerade (Reaktion der Schwere 3)
+  function fall({ v = SOLL.auto.test_v, versatz = 0.5, imAuto = true, von = 'vorn', sprung = 0, gaffer = false, dauer = 6 }) {
     const T = welt(x0, y0, 12, 4, true, { faktor: 0.0001 }), { W, F, n } = T;
     for (let i = 0; i < 16; i++) W.schritt();
     F.leute.length = 0; const g = F.gehwege.filter(g => g.l > 60 && F.K[g.i][2] === 'gehweg').sort((a, b) => Math.hypot(a.x - x0, a.y - y0) - Math.hypot(b.x - x0, b.y - y0))[0];
     const m = F.neu(g.i, F.K[g.i][3] / 2, true); m.v = 1.3; const q0 = F.lage(m);
-    // Auto kommt von vorn (dem Läufer entgegen), 40 m entfernt, seitlich versetzt
-    const ux = Math.cos(q0.a), uy = Math.sin(q0.a); let px = q0.x + ux * 40 - uy * versatz, py = q0.y + uy * 40 + ux * versatz;
-    W.spieler = { x: px, y: py, blick: q0.a + Math.PI, auto: imAuto }; let reag = null, minD = 1e9;
-    for (let i = 0; i < 6 * 30; i++) { px -= ux * v / 30; py -= uy * v / 30; W.spieler.x = px; W.spieler.y = py; W.schritt(); const q = F.lage(m), d = Math.hypot(q.x - px, q.y - py); minD = Math.min(minD, d); const r = n.r.get(m.nr); if (r && reag === null) reag = { d, art: r.art }; }
-    return { reag, minD };
+    if (gaffer) { n.starte(m, 'gaffen', 3, [q0.x + 20, q0.y], 99); n.r.get(m.nr).dauer = 99; }
+    const ux = Math.cos(q0.a), uy = Math.sin(q0.a), s0 = von === 'vorn' ? 40 : von === 'hinten' ? -40 : 0, dir = von === 'vorn' ? -1 : 1;
+    let px = q0.x + ux * s0 - uy * versatz, py = q0.y + uy * s0 + ux * versatz; const p0 = [px, py], dx = ux * dir, dy = uy * dir;
+    const quer = q => Math.abs((q.x - p0[0]) * dy - (q.y - p0[1]) * dx);
+    W.spieler = { x: px, y: py, blick: Math.atan2(dy, dx), auto: imAuto }; let reag = null, minD = 1e9, querMin = null;
+    for (let i = 0; i < dauer * 30; i++) {
+      if (sprung && i === 30) { px = q0.x + ux * sprung; py = q0.y + uy * sprung; } else if (!sprung || i > 30) { px += dx * v / 30; py += dy * v / 30; }
+      W.spieler.x = px; W.spieler.y = py; W.schritt();
+      const q = F.lage(m), d = Math.hypot(q.x - px, q.y - py); if (d < minD) { minD = d; querMin = quer(q); }
+      const r = n.r.get(m.nr); if (r && r.art !== 'gaffen' && reag === null) reag = { d, art: r.art, quer: quer(q) };
+    }
+    return { reag, minD, querMin };
   }
-  const a = fall(SOLL.auto.test_v, 0.5, true), b = fall(SOLL.auto.test_v, SOLL.auto.vorbei_m, true), c = fall(SOLL.auto.langsam_v, 0.5, true), d = fall(SOLL.auto.test_v, 0.5, false);
-  if (!a.reag || a.reag.d < 2.5 || a.reag.art !== 'fliehen') f.push('auf ihn zu: ' + JSON.stringify(a)); if (b.reag) f.push('vorbei: ' + JSON.stringify(b)); if (c.reag) f.push('langsam: ' + JSON.stringify(c)); if (d.reag) f.push('zu Fuß: ' + JSON.stringify(d));
-  pruef('N8 Auto', !f.length, SOLL.auto.test_v * 3.6 + ' km/h auf ihn zu: reagiert bei ' + (a.reag ? a.reag.d.toFixed(1) + ' m (' + a.reag.art + ')' : '–') + ' · vorbei in ' + SOLL.auto.vorbei_m + ' m, ' + SOLL.auto.langsam_v + ' m/s, zu Fuß: ' + [b, c, d].map(x => x.reag ? 'reagiert' : 'nichts').join(', ') + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+  const T_ = { vorn: fall({}), vorbei: fall({ versatz: SOLL.auto.vorbei_m }), langsam: fall({ v: SOLL.auto.langsam_v }), fuss: fall({ imAuto: false }), hinten: fall({ von: 'hinten' }),
+    weg: fall({ von: 'weg' }), sprung: fall({ v: 0, sprung: 12, dauer: 3 }), kurz: fall({ v: 0, sprung: 37, dauer: 3 }), gaffer: fall({ gaffer: true }) };
+  const a = T_.vorn;
+  if (!a.reag || a.reag.d < SOLL.auto.nah_m || a.reag.art !== 'ausweichen' || !(a.querMin >= a.reag.quer + SOLL.auto.seite_mehr_m)) f.push('auf ihn zu: ' + JSON.stringify(a));
+  for (const k of ['vorbei', 'langsam', 'fuss', 'weg', 'sprung', 'kurz']) if (T_[k].reag) f.push(k + ': ' + JSON.stringify(T_[k]));
+  if (!T_.hinten.reag || T_.hinten.reag.d > SOLL.auto.hoeren_m + 0.5) f.push('von hinten (nur hören): ' + JSON.stringify(T_.hinten));
+  if (!T_.gaffer.reag || T_.gaffer.reag.d < SOLL.auto.nah_m) f.push('Gaffer: ' + JSON.stringify(T_.gaffer));
+  pruef('N8 Auto', !f.length, SOLL.auto.test_v * 3.6 + ' km/h auf ihn zu: weicht bei ' + (a.reag ? a.reag.d.toFixed(1) + ' m aus (' + a.reag.art + ', seitlich ' + a.reag.quer.toFixed(2) + ' → ' + (a.querMin || 0).toFixed(2) + ' m von der Bahn)' : '–') +
+    ' · von hinten (nur gehört): bei ' + (T_.hinten.reag ? T_.hinten.reag.d.toFixed(1) + ' m' : '–') + ' · Gaffer weicht aus: ' + (T_.gaffer.reag ? 'ja' : 'nein') + ' · vorbei in ' + SOLL.auto.vorbei_m + ' m, ' + SOLL.auto.langsam_v + ' m/s, zu Fuß, wegfahrend, Sprung 28 m, Sprung 3 m: ' +
+    ['vorbei', 'langsam', 'fuss', 'weg', 'sprung', 'kurz'].map(k => T_[k].reag ? 'reagiert' : 'nichts').join(', ') + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
 // ---------- N9 Läufer unberührt ----------
 {
@@ -252,7 +295,7 @@ pruef('N7 Panik endet', !LL.panikDoppelt && !LL.panikAusPanik && !LL.nachher && 
   for (let i = 0; i < 120 * 30; i++) { A.W.schritt(); B.W.schritt(); }
   const la = A.F.leute.map(m => { const q = Fuss.prototype.lage.call(A.F, m); return [m.nr, q.x.toFixed(4), q.y.toFixed(4), m.v]; }), lb = B.F.leute.map(m => { const q = B.F.lage(m); return [m.nr, q.x.toFixed(4), q.y.toFixed(4), m.v]; });
   const gleich = JSON.stringify(la) === JSON.stringify(lb) && la.length > 5;
-  let unv = true; try { cp.execSync('git diff --quiet origin/claude/karte3 -- src/k3/fuss.js', { cwd: ROOT, stdio: 'ignore' }); } catch (e) { unv = false; }
+  const unv = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'src/k3/fuss.js'))).digest('hex') === SOLL.fuss_sha1;   // Stand von claude/karte3 (geprüft 25.11., Lauf 5) – hängt nicht daran, ob der Zweig im Klon liegt (zweiter Prüfer 5.7)
   pruef('N9 Läufer unberührt', gleich && unv && !LL.uebergangSteht, '120 s ohne Ereignis: ' + la.length + ' Läufer mit Kern = ohne: ' + gleich + '; src/k3/fuss.js unverändert: ' + unv + '; auf einem Übergang stillgestanden (Langlauf): ' + LL.uebergangSteht);
 }
 // ---------- N10 Gleichlauf und Daten ----------
@@ -267,9 +310,15 @@ pruef('N7 Panik endet', !LL.panikDoppelt && !LL.panikAusPanik && !LL.nachher && 
     for (let i = 0; i < SOLL.ziehungen; i++) { const g = n.ziehe_gruppe(geg, wt, fe, i); c[g] = (c[g] || 0) + 1; }
     BEL.gruppen.forEach((g, i) => { const pp = Math.abs(100 * (c[g] || 0) / SOLL.ziehungen - 100 * z[i] / sum); maxpp = Math.max(maxpp, pp); if (pp > SOLL.gruppen_pp) f.push(geg + ' ' + g + ' ' + pp.toFixed(1) + ' pp'); });
   }
+  // Alter: alt = Angst + 15 (außer Parkleute, die schon die Werte der Alten haben); Mittel über viele gedachte Läufer an einem Gehweg
+  const Fd = T.F, g0 = Fd.gehwege[0], mw = (gg, grp, alter) => { const N2 = new N3.Npc(Fd, { daten: ND, beleg: BEL, gegend: () => gg, wuerfel: K3.wuerfel }); N2.welt = T.W; N2.saat = 1; let s = 0, k = 0;
+    for (let i = 1; i <= 6000; i++) { const p = N2.profil({ nr: 100000 + i, e: g0.i, vor: true, s: 1, seite: 0.5 }); if (p.gruppe === grp && p.alter === alter && !p.frau) { s += p.angst; k++; } } return k ? s / k : NaN; };
+  const dN = mw('Wohnen normal', 'Normale', 'alt') - mw('Wohnen normal', 'Normale', 'mittel'), pk = mw('Park', 'Parkleute', 'alt');
+  if (!(Math.abs(dN - SOLL.alt_angst) <= 3)) f.push('alt: Angst +' + dN.toFixed(1) + ' statt +' + SOLL.alt_angst);
+  if (!(Math.abs(pk - 40) <= 3)) f.push('Parkleute (Mann): Angst ' + pk.toFixed(1) + ' statt 40 (OLD_GUY)');
   const tmp = path.join(os.tmpdir(), 'npc-daten-frisch.json'); cp.execSync('python3 tools/karte3/npc_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
   if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/npc-daten.json'), 'utf8')) f.push('npc-daten.json nicht frisch');
-  pruef('N10 Gleichlauf und Daten', !f.length, 'Probelauf zweimal: ' + p1.summe + ' = ' + p2.summe + ' (' + p1.reaktionen + ' Reaktionen, ' + p1.zeugen + ' Zeugen) · Gruppen je Gegend wie die Belegung, größte Abweichung ' + maxpp.toFixed(1) + ' pp · npc-daten.json frisch' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+  pruef('N10 Gleichlauf und Daten', !f.length, 'Probelauf zweimal: ' + p1.summe + ' = ' + p2.summe + ' (' + p1.reaktionen + ' Reaktionen, ' + p1.zeugen + ' Zeugen) · Gruppen je Gegend wie die Belegung, größte Abweichung ' + maxpp.toFixed(1) + ' pp · alt: Angst +' + dN.toFixed(1) + ', Parkleute (Mann) ' + pk.toFixed(1) + ' · npc-daten.json frisch' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
 
 const gruen = erg.filter(e => e.ok).length;
@@ -281,8 +330,9 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
     const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;
     if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']);
     const fdat = path.join(tmp, name.replace(/[^a-z0-9]/gi, '_') + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
+    // ein Kern, der nicht lädt („Kern fehlt“), ist keine erkannte Mutation (F41; so in Lauf 5 zuerst geschehen: 24 Gegenproben „rot“, weil der Kern in der Kopie nicht lud)
     const p = cp.spawn(process.execPath, [__filename, '--kern', fdat, '--mutation']); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
-    p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/); res([name, code !== 0 && (!m || +m[1] < +m[2]), m ? m[1] + ' von ' + m[2] : out.split('\n').filter(Boolean).slice(-1)[0]]); });
+    p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/), rot = (out.match(/ROT: (.*)/) || [])[1] || ''; res([name, code !== 0 && !/Kern fehlt/.test(out) && (!m || +m[1] < +m[2]), (/Kern fehlt/.test(out) ? 'KERN LÄDT NICHT – ' : '') + (m ? m[1] + ' von ' + m[2] + ' (rot: ' + rot + ')' : out.split('\n').filter(Boolean).slice(-1)[0])]); });
   });
   (async () => {
     const R = []; for (let i = 0; i < MU.length; i += 2) R.push(...await Promise.all(MU.slice(i, i + 2).map(lauf)));   // höchstens 2 gleichzeitig (Übergabe, Regel 1)
@@ -292,4 +342,4 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
     fs.writeFileSync(path.join(ROOT, 'art/karte3/npc-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + zeile + '\n');
     process.exit(ok && gruen === PRUEF.length ? 0 : 1);
   })();
-} else { console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz); process.exit(gruen === PRUEF.length ? 0 : 1); }
+} else { if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' ')); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz); process.exit(gruen === PRUEF.length ? 0 : 1); }
