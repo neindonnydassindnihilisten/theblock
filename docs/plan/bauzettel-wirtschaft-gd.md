@@ -91,7 +91,7 @@ W1–W10 grün, alle Mutationen rot; Langlauf 3 Monate mit Kennzahlen (Umsatz je
 7. **Leistung:** rund 3 500 Häuser × 7 Kategorien × 3 Läden ≈ 70 000 Buchungen je Spieltag, verteilt auf 1 440 Spielminuten (≈ 50 je Minute) – wird im Test gemessen (Zeit je Spieltag).
 
 ## Quellen-Abgleich
-Abgeglichen am 25.11.2026 (Lauf 2): Leseliste des Systems „wirtschaft“ gelesen (gamedesign-1125.md, erfahrungen.md 8–11 und 13–14, verbindungen.md 1–10, bevoelkerung.md ganz, immobilien.md ganz, bauzettel-geld-gd.md, re3-studie.md, gta2-studie.md, vorbilder.md, pruefer-vorlage.md). Keine Einträge im Register mit System „wirtschaft“.
+Abgeglichen am 25.11.2026 (Lauf 2): Leseliste des Systems „wirtschaft“ gelesen (gamedesign-1125.md, erfahrungen.md 8–11 und 13–14, verbindungen.md 1–10, bevoelkerung.md ganz, immobilien.md ganz, bauzettel-geld-gd.md, re3-studie.md, gta2-studie.md, vorbilder.md, pruefer-vorlage.md). Register: **R36** („Läden als Datei: Preise, Arten, Waren“) ist drin (`daten/wirtschaft.json` → `arten`); R20 (Garagen, Pickups) und R35 (Ein- und Ausgänge, Innenräume) offen – nicht Teil dieses Pakets.
 
 ## Ergebnis
 (folgt)

@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const K3 = require(path.join(ROOT, 'src/k3/fundament.js'));
 const G3 = require(path.join(ROOT, 'src/k3/geld.js'));
 const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json');
+const WD = process.argv.includes('--daten') ? JSON.parse(fs.readFileSync(process.argv[process.argv.indexOf('--daten') + 1], 'utf8')) : lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json');
 const BEV = lies('art/karte3/bevoelkerung.json'), LAEDEN = lies('art/karte3/stadt-haeuser/laeden.json').laeden;
 const A_ = process.argv; const KURZ = A_.includes('--kurz'), MUT = A_.includes('--mutation');
 const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(ROOT, 'src/k3/wirtschaft.js');
@@ -222,6 +222,14 @@ if (!MUT) {
     const r = cp.spawnSync(process.execPath, [__filename, '--kern', f, '--mutation'], { encoding: 'utf8', timeout: 300000 });
     const rot = (r.stdout || '').trim().split('\n').pop();
     gegen('Mutation „' + name + '“', r.status === 1, r.status === 1 ? rot : 'BLEIBT GRÜN (' + rot + ')');
+  }
+  // verfälschte Daten: W8/W10 müssen sie sehen
+  const DM = [['ein Laden fehlt', d => d.laeden.pop()], ['Bewohner eines Hauses +1', d => { d.haeuser[0].bw++; }], ['ein Besuch fehlt', d => { const b = d.benannte.find(x => x.besuche.werktag.length); b.besuche.werktag.pop(); }],
+    ['wohlhabendes Haus in der Platte', d => { d.haeuser.find(h => h.v.startsWith('Platte')).s = 'wohlhabend'; }], ['doppelt so viele Wohlhabende', d => { let n = 0; for (const h of d.haeuser) if (h.s === 'einfach' && h.v === 'Altstadt' && n < 4200) { h.s = 'wohlhabend'; n += h.bw; } }]];
+  for (const [name, fn] of DM) {
+    const d = JSON.parse(JSON.stringify(WD)); fn(d); const f = path.join(ord, 'daten-' + (n++) + '.json'); fs.writeFileSync(f, JSON.stringify(d));
+    const r = cp.spawnSync(process.execPath, [__filename, '--daten', f, '--mutation'], { encoding: 'utf8', timeout: 300000 });
+    const rot = (r.stdout || '').trim().split('\n').pop(); gegen('Daten „' + name + '“', r.status === 1, r.status === 1 ? rot : 'BLEIBT GRÜN (' + rot + ')');
   }
   fs.rmSync(ord, { recursive: true, force: true });
 }

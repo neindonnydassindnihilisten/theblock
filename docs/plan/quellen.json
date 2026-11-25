@@ -683,7 +683,8 @@
    "systeme": [
     "wirtschaft"
    ],
-   "status": "offen"
+   "status": "drin",
+   "wo": "daten/wirtschaft.json:\"arten\""
   },
   {
    "id": "R37",

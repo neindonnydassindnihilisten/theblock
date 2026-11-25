@@ -34,11 +34,15 @@ def main():
             schicht[h] = 'wohlhabend'; n += o['bewohner']
             if n >= ziel - 20: break
     haeuser = [dict(id=h, x=o['x'], y=o['y'], v=o['viertel'], s=schicht[h], b=o['bewohner'] - benannte_je_haus.get('H:' + h, 0), bw=o['bewohner']) for h, o in hs]
+    tuer = {}                                            # Ladentür aus haeuser.json (Körper mit diesem Laden) – für den Zettel vor dem Laden in der Probe
+    for k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+        for l in (k.get('laeden') or ([k['laden']] if k.get('laden') else [])):
+            if k.get('tuer'): tuer.setdefault(l, [round(k['tuer'][0], 1), round(k['tuer'][1], 1)])
     laeden = []
     for k, o in O.items():
         if not k.startswith('L:') or o.get('leer') or o['art'] == 'leer': continue
         l = L[k[2:]]
-        laeden.append(dict(id=k[2:], art=o['art'], x=o['x'], y=o['y'], v=o['viertel'], ap=o.get('arbeitsplaetze', 0), auf=o.get('auf'), name=l.get('name'), marke=bool(l.get('marke'))))
+        laeden.append(dict(id=k[2:], art=o['art'], x=o['x'], y=o['y'], v=o['viertel'], ap=o.get('arbeitsplaetze', 0), auf=o.get('auf'), name=l.get('name'), marke=bool(l.get('marke')), tuer=tuer.get(k[2:])))
     benannte = []
     for p in P:
         bes = {t: [[e[0], e[3][2:], e[2]] for e in p['plan'][t] if e[2] in BESUCH and str(e[3]).startswith('L:')] for t in TAGE}

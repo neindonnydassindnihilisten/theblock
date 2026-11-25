@@ -492,6 +492,24 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
     _v = D['k3g']['verstecke'][0]
     _neu.append(dict(n='Test: Geld – Versteck', x=_v['x'], z=_v['y'], blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _v['name'] + ' – alles hinein, alles heraus; bleibt bei Tod und Überfall.', fehlt=_GF))
     D['orte'][1:1] = _neu
+    # Wirtschaft I (Auftrag 2026-11-25-1221-gamedesign): Kern, Daten (dieselben wie test/k3-wirtschaft.cjs) und Laden-Zettel; drei Sprungpunkte vor Läden nahe dem Start
+    KERN += '\n' + open('src/k3/wirtschaft.js').read()
+    D['k3w'] = json.load(open('art/karte3/wirtschaft.json')); D['k3wt'] = json.load(open('daten/wirtschaft.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/wirtschaft_probe.js').read()
+    _LH = {}
+    for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+        for _l in (_k.get('laeden') or ([_k['laden']] if _k.get('laden') else [])): _LH.setdefault(_l, _k['haus'])
+    _WS = ('Wirtschaft I (Probe, Platzhalter-Zettel): Vor einem Laden (bis 12 m) zeigt rechts ein Zettel Kasse, Umsatz, Lager/Soll je Ware, Preis (+ % bei Mangel) und bestellte Lieferungen. '
+           'Entwickler-Menü (H) → „Wirtschaft (Probe)“: Stadt-Kennzahlen, „Lager dieses Ladens leeren“ (Preis steigt bis +30 %, nachbestellt wird beim nächsten Tagesabschluss des Ladens, geliefert am nächsten Morgen 6–10 Uhr), „1 Spieltag vorspulen“. '
+           'Die Stadt rechnet im Hintergrund: 3 371 Häuser kaufen täglich bei den nächsten Läden, 2 478 Benannte kaufen bei ihren Besuchen, Lohn und Miete im Monatstakt (1 Spielmonat = 30 Spieltage). ')
+    _WF = 'Lkw der Lieferungen fahren noch nicht sichtbar (nächster Lauf); Pleite, Überfälle, Schutzgeld, eigene Betriebe, selbst einkaufen: spätere Pakete; Aussehen und Namen der Waren sind Platzhalter.'
+    _wn = []
+    for _art, _was in (('kiosk', 'Kiosk (Einzelladen, Gewinn bleibt in der Stadt).'), ('supermarkt', 'Supermarkt (Kette: Gewinn geht nach auswärts).'), ('kneipe', 'Kneipe (abends voll, offen bis nach Mitternacht).')):
+        _c = [l for l in D['k3w']['laeden'] if l['art'] == _art and l['id'] in _LH and _LH[l['id']] in _GT]
+        if not _c: continue
+        _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _wn.append(dict(n='Test: Wirtschaft – ' + {'kiosk': 'Kiosk', 'supermarkt': 'Supermarkt', 'kneipe': 'Kneipe'}[_art], x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_WS + 'Hier: ' + (_l.get('name') or _art) + ', ' + _was, fehlt=_WF))
+    D['orte'][1 + len(_neu):1 + len(_neu)] = _wn
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
