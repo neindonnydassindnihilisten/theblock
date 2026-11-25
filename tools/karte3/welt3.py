@@ -502,7 +502,7 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
     _WS = ('Wirtschaft I (Probe, Platzhalter-Zettel): Vor einem Laden (bis 12 m) zeigt rechts ein Zettel Kasse, Umsatz, Lager/Soll je Ware, Preis (+ % bei Mangel) und bestellte Lieferungen. '
            'Entwickler-Menü (H) → „Wirtschaft (Probe)“: Stadt-Kennzahlen, „Lager dieses Ladens leeren“ (Preis steigt bis +30 %, nachbestellt wird beim nächsten Tagesabschluss des Ladens, geliefert am nächsten Morgen 6–10 Uhr), „1 Spieltag vorspulen“. '
            'Die Stadt rechnet im Hintergrund: 3 371 Häuser kaufen täglich bei den nächsten Läden, 2 478 Benannte kaufen bei ihren Besuchen, Lohn und Miete im Monatstakt (1 Spielmonat = 30 Spieltage). ')
-    _WF = 'Lkw der Lieferungen fahren noch nicht sichtbar (nächster Lauf); Pleite, Überfälle, Schutzgeld, eigene Betriebe, selbst einkaufen: spätere Pakete; Aussehen und Namen der Waren sind Platzhalter.'
+    _WF = 'Lieferwagen: eigene Sprungpunkte „Test: Lieferung – …“; Pleite, Überfälle, Schutzgeld, eigene Betriebe, selbst einkaufen: spätere Pakete; Aussehen und Namen der Waren sind Platzhalter.'
     _wn = []
     for _art, _was in (('kiosk', 'Kiosk (Einzelladen, Gewinn bleibt in der Stadt).'), ('supermarkt', 'Supermarkt (Kette: Gewinn geht nach auswärts).'), ('kneipe', 'Kneipe (abends voll, offen bis nach Mitternacht).')):
         _c = [l for l in D['k3w']['laeden'] if l['art'] == _art and l['id'] in _LH and _LH[l['id']] in _GT]
@@ -510,9 +510,36 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
         _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _wn.append(dict(n='Test: Wirtschaft – ' + {'kiosk': 'Kiosk', 'supermarkt': 'Supermarkt', 'kneipe': 'Kneipe'}[_art], x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_WS + 'Hier: ' + (_l.get('name') or _art) + ', ' + _was, fehlt=_WF))
     D['orte'][1 + len(_neu):1 + len(_neu)] = _wn
+    # Lieferwagen (Auftrag 2026-11-25-1521-gamedesign): Kern, Probe und Zeichen-Haken; zwei Sprungpunkte vor Läden, an denen der Kern einen Bordsteinplatz findet (gleiche Regeln wie src/k3/lieferwagen.js)
+    KERN += '\n' + open('src/k3/lieferwagen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/lieferwagen_probe.js').read()
+    _LKW = ('kaufhalle', 'supermarkt', 'discounter', 'getraenke', 'getraenkemarkt', 'baumarkt')
+    _kurz = {r['id']: min(sp['l'] for sp in r['spuren']) for r in _N['richtungen']}; _ende = {}
+    for _p in _N['parken']: _ende[_p['richtung']] = max(_ende.get(_p['richtung'], 0), _p['s'])
+    def _plaetze(l):
+        t = l.get('tuer') or [l['x'], l['y']]
+        nah = [q for q in _N['parken'] if math.dist((q['x'], q['y']), t) <= 60 and 10 <= q['s'] <= _kurz[q['richtung']] - 10]
+        if l['art'] not in _LKW: return len(nah)
+        return sum(1 for a_ in nah for b_ in nah if a_['richtung'] == b_['richtung'] and 0 < b_['s'] - a_['s'] <= 6.5 and _ende[a_['richtung']] <= _kurz[a_['richtung']] - 12)
+    _LS = ('Lieferwagen (Probe, Platzhalter-Kasten): Lieferungen der Wirtschaft kommen morgens 6–10 Uhr; nur in der Nähe (Laden bis 200 m) wird daraus ein Wagen. '
+           'Entwickler-Menü (H) → „Lieferwagen (Probe)“ → „Lieferung hierher (in 30 Spielminuten)“ bestellt sofort eine für den Laden vor dir. Dann: der Wagen erscheint außer Sicht (110–230 m), '
+           'fährt im Verkehr her (meist 20–30 Spielminuten = 40–60 s), parkt am Bordstein (Platz bis 60 m von der Tür), steht bis 15 Spielminuten nach der Lieferzeit und fährt als normales Auto weg. '
+           'Der Zettel unter dem Laden-Zettel zeigt den Zustand. Achte darauf: nichts erscheint oder verschwindet vor deinen Augen, der Wagen steht nicht in der Fahrbahn. ')
+    _LF = 'Fahrer und Ausladen als Figuren, Aufschrift und Aussehen (Kasten), Halten in zweiter Reihe, Fahrten durch die ganze Stadt: nicht in diesem Paket.'
+    _ln = []
+    for _wahl, _was in ((_LKW, 'Lkw'), (('kiosk',), 'Transporter')):
+        _c = [l for l in D['k3w']['laeden'] if l['art'] in _wahl and l['id'] in _LH and _LH[l['id']] in _GT and _plaetze(l) >= 8]   # mindestens 8 Plätze bzw. Lkw-Paare: rund die Hälfte der Plätze ist belegt (Ladetest 25.11.: Laden mit 3 Paaren hatte keinen frei)
+        if not _c: continue
+        _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _ln.append(dict(n='Test: Lieferung – %s (%s)' % (_was, _l['art']), x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_LS + 'Hier: ' + (_l.get('name') or _l['art']) + ' – ' + ('Lkw 7,5 m auf zwei Bordsteinplätzen.' if _was == 'Lkw' else 'Transporter 5,2 m auf einem Platz.'), fehlt=_LF))
+    D['orte'][1:1] = _ln
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
+if GELD_PROBE:                                                          # Zeichen-Haken für die stehenden Lieferwagen (nur Probe-Spieldatei): hinter den geparkten Autos
+    _alt = "K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}"
+    assert html.count(_alt) == 1, 'Zeichen-Haken: Stelle im Motor nicht genau einmal gefunden'
+    html = html.replace(_alt, _alt[:-1] + 'if(window.__k3zeichne)window.__k3zeichne(kasten,bodenY,eye,AFARBE)}')
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

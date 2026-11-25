@@ -30,6 +30,8 @@
 - Automatische Läufe alle 3 Stunden nach `docs/plan/gamedesign-1125.md`; Stand und nächstes Paket: `docs/plan/uebergabe-gamedesign.md`. Hauptspieldatei und `claude/karte3` unverändert, Proben in `dist/der-block-karte3-probe-gamedesign.html`.
 - Lauf 1 (Auftrag 2026-11-25-1135-gamedesign, 11:35): Paket Geld (`src/k3/geld.js`, `test/k3-geld.cjs`); neuer Fehler **F65** (Gegenproben nur am Zustand statt als Mutation des Kerns).
 - Lauf 2 (Auftrag 2026-11-25-1221-gamedesign, 12:21): Paket Wirtschaft I (`src/k3/wirtschaft.js`, `test/k3-wirtschaft.cjs`); sichtbare Lkw folgen als Paket 2b.
+- Richtung 25.11., 13:46 (Auftrag 2026-11-25-1346): „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“ – weitere Pakete schlanker.
+- Lauf 3 (Auftrag 2026-11-25-1521-gamedesign, 15:21): Paket 2b Lieferwagen (`src/k3/lieferwagen.js`, `test/k3-lieferwagen.cjs`): Wagen nur in der Nähe des Spielers, parkt vor dem Laden und fährt weg; neuer Fehler **F66** (Prüfung mit Werten des Kerns; Grenze nach Rot nicht verschieben).
 
 ## Jetzt (Welt-Chat): Dächer in der ganzen Stadt (19.11., 05:06–06:4x, Auftrag 2026-11-19-0506, „Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“)
 - **Hauptspieldatei `dist/der-block-karte3.html` hat jetzt die neuen Dächer** (12,09 MB): `stadt.py` ruft nach den Sonderbauten `daecher.py` und `pruef_daecher.py` (Bericht `art/karte3/stadt-haeuser/pruefung-daecher.txt`). Häuser, Läden, Bewohnerzahlen je Haus unverändert; Sturzkarte 0; Ladetest, Fahren-Welt, Wagenwahl ok. Sieben Sprungpunkte „Test: Dächer – …“. Bilder `art/karte3/stadt-daecher/s_*.png`.

@@ -23094,6 +23094,226 @@
     }
    ],
    "status": "erledigt (Doku)"
+  },
+  {
+   "id": "2026-11-25-1521-gamedesign",
+   "zeit": "2026-11-25 15:21",
+   "eingetragen": "25.11.2026, 15:21",
+   "system": "wirtschaft",
+   "wortlaut": "Automatischer Gamedesign-Lauf 3 (Plan gamedesign-1125.md): Paket 2b Lieferungen – nach der Richtung „nicht so deep“ (25.11., 13:46) nur ein Lieferwagen in der Nähe des Spielers zur Lieferzeit, der vor dem Laden hält und wieder wegfährt.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 2b aus gamedesign-1125.md Abschnitt 4 (Rest von Paket 2), schlank nach dem Nachtrag 13:46: die Lieferung bleibt im Kern Wirtschaft (unverändert); neu nur die sichtbare Szene (Lieferwagen kommt außer Sicht in den Verkehr, parkt am Bordstein vor dem Laden, steht beim Entladen, fährt weg) – nur in der Nähe des Spielers, fern bleibt es Zahl.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-lieferwagen-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/lieferwagen-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Lieferwagen (nur in der Nähe des Spielers: erscheinen außer Sicht, parken am Bordstein, entladen, wegfahren) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-lieferwagen.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/lieferwagen-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 23 von 23"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Wirtschaft unberührt (Wagen liest nur)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/lieferwagen-test.txt",
+       "enthaelt": [
+        "L8 Wirtschaft unberührt"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 3e4d052 -- src/k3/wirtschaft.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Lieferung – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-lw && cd /tmp/abn-lw && node /home/claude/theblock/test/k3-lieferwagen-welt.cjs",
+       "erwartet": [
+        "LIEFERWAGEN-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-lieferwagen-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "behoben",
+        "vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 3",
+        "Test: Lieferung – Transporter (kiosk)",
+        "Paket 3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wie die Lieferwagen im Spiel wirken (Fahrt, Halten, Abfahrt)",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei (keine Grafikkarte hier)"
+    }
+   ],
+   "status": "fertig (Probe)",
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "**2b Lieferungen:** nur ein Lieferwagen, der in der Nähe des Spielers zur Lieferzeit vor dem Laden steht und wieder wegfährt",
+     "regel": "Szene nur in der Nähe des Spielers (200 m), Wagen steht vor dem Laden und fährt weg; keine Fahrten durch die ganze Stadt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Verkehr je Viertel:** Anzüge und Sportwagen bei den Reichen, Lkw am Hafen, Mofas in Chinatown.",
+     "regel": "Wagen-Art nach Laden-Art (Lkw für große Läden, sonst Transporter) – kein Code aus alt/."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Lieferwagen und Geldtransporter fahren feste Stücke und werden danach normaler Verkehr",
+     "regel": "Nach dem Entladen parkt der Wagen aus und wird normales Auto mit Ziel 450 m bis 2 km."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "Müllabfuhr, Lieferwagen der Bäckerei, Frühschicht zu Hafen und Schlachthof, Filialen öffnen",
+     "regel": "Lieferzeit bleibt die des Kerns Wirtschaft (6–10 Uhr); Bäckerei früher wäre eine Änderung am Kern – nicht in diesem Paket."
+    },
+    "docs/plan/immobilien.md": {
+     "zitat": "**Wirtschaft:** Läden kaufen ein, verkaufen und beliefern; Preise an einer Stelle, in D-Mark der 90er.",
+     "regel": "Der Wagen ist nur das Bild zur Lieferung; Ware und Geld bleiben im Kern Wirtschaft (L8)."
+    },
+    "docs/plan/bauzettel-geld-gd.md": {
+     "zitat": "wohin das Geld der Bank weiterfließt (Löhne, Miete), legt Paket 2 fest",
+     "regel": "Kein Geld im Lieferwagen; Bezahlung bei Lieferung bleibt im Kern Wirtschaft."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Arbeiter: Lieferwagen, Laster, Taxi; Reiche: Sportwagen, Limousinen",
+     "regel": "Lieferwagen als Fahrzeug der Klasse „arbeiter“ (Transporter) bzw. „gross“ (Lkw) im Verkehr."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Szene nach dem Prinzip GTA (Erscheinen außer Sicht, Szenarien an Orten), eigener Code."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Übernommen: Erscheinen nach Blickrichtung, Szenarien an Orten (Auto + Leute + Ort)",
+     "regel": "Wagen erscheint nur außer Sicht 110–230 m; Szene = Wagen + Laden + Bordsteinplatz."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Alle Befunde des zweiten Prüfers behoben oder vorgelegt (Bauzettel, Abschnitt „Zweiter Prüfer“)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: w.lieferungen des Kerns Wirtschaft (Laden, mm in Spielminuten, 6–10 Uhr am Folgetag), spurnetz.json → parken (6 972 Plätze, Abstand 5,4/5,6 m, Feld richtung und s), wirtschaft.json → laeden.tuer (327 Läden; 299 mit Platz bis 60 m). Gemessen, nicht aus Namen geschlossen.",
+    "f2": "Annahmen im Bauzettel (7 Punkte), je an Daten/Code geprüft: Plätze nahe, Reihen, Vorlauf, 'fest' wird gezeichnet/ausgeparkt, Ankunft über V.geparkt, Stehende ohne Zusammenstoßprüfung, Uhr 1 min = 2 s.",
+    "f3": "Ursache Verspätung: zufällige lange Wege und das Abräumen der Blase (gemessen); Ursache Streifen: Lkw-Rechteck beim Abbiegen (Verkehr, G13) – als Befund Verkehr vermerkt, nicht im Verkehr geflickt (F22, Hauptspieldatei byte-gleich).",
+    "f4": "test/k3-lieferwagen.cjs (L1–L10) vor dem Kern; Ausgangswert art/karte3/lieferwagen-ausgangswert.txt (Kern fehlt → 0 von 10); Gegenproben als Mutationen (test/k3-lieferwagen-mutationen.cjs).",
+    "f5": "Kein Bild an den Projektinhaber (Sprungpunkte statt Bilder, 14.11.): Sprungpunkte „Test: Lieferung – Lkw (getraenke)“ und „Test: Lieferung – Transporter (kiosk)“; Ladetest macht Bildschirmbilder lieferwagen_<art>.png als eigenes Prüfwerkzeug.",
+    "f6": "Kleinster Schritt: Kern + Test, dann Probe. Nicht angefasst: src/k3/wirtschaft.js, verkehr.js, fahren.js, tools/welt_motor.html, Hauptspieldatei."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 15:50–16:05): 6 Befunde „gibt es in echt nicht“ (u. a. kein Wagen ohne Bordsteinplatz, Supermarkt am Bordstein, Transporter zu niedrig, ein Wagen für alle Waren, StVO falsch), 5 Regeln anders umgesetzt (spätere Lieferungen still verloren, Erscheinen über 230 m, Weg nur an Mittelpunkten, 20/30 min), 7 Erfindungen ohne Quelle, 5 von 8 eigenen Fehlervarianten grün. Behoben oder vorgelegt: Bauzettel Abschnitt „Zweiter Prüfer“."
   }
  ]
 }

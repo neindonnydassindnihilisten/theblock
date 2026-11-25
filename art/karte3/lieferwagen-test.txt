@@ -1,0 +1,41 @@
+=== Prüfung Lieferwagen (test/k3-lieferwagen.cjs) ===
+Ziele: 10 + 12 Lkw-Läden Szenen an den Spieltagen 4+5 (Läden mit Lieferung: Lkw 3, Transporter 120)
+Kern zählt (nur zur Auskunft): {"erschienen":80,"direkt":4,"angekommen":70,"zu_spaet":5,"kein_platz":25,"kein_start":1,"im_blick":0,"mitgenommen":41,"verloren":1,"abgefahren":74,"abgeraeumt":0}
+Fahrzeit vom Erscheinen bis zum Parken (Spielminuten): Median 23.3, 90 % 31.9, größte 36.3 (n = 70)
+Szenen 25, nahe Lieferungen 89, Wagen 80 (fahrend 76, schon stehend 4), kein Platz 10, kein Start 0, Abfahrten 74, Dauer 32 s
+  ✔ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 89, ohne Eintrag 0 (–), kein Start 0, kein Platz 10, mitgenommen 28, Platz im Blick 0; Spieler kommt beim Entladen: L130: wagen; L314: kein_platz; L166: wagen (mindestens ein Wagen steht schon da)
+  ✔ L2 Wagen zur Lieferzeit da – pünktlich 70 von 76 fahrenden (mindestens 90 %); unterwegs verschwunden 0 (–); nach der Grenze noch unterwegs 0 (–); spät angekommen: –
+  ✔ L3 nichts hängt – hängt 0 (–), Belegung falsch 0, „liefer“ am Ende übrig 0, aufgegeben und hält noch einen Platz 0
+  ✔ L4 nie im Bild erscheinen – im Bild erschienen 0 (–), im Bild abgeräumt 0, erschienen außerhalb 110–230 m 0 (–)
+  ✔ L5 parkt vor dem Laden – Lkw-Wagen 8 (mindestens einer), Maße falsch 0 (–), Platz über 60 m: 0 (–), Lkw/Transporter falsch 0 (–)
+  ✔ L6 fern keine Szene – Wagen für ferne Läden 0 (–)
+  ✔ L7 fährt wieder weg – Abfahrten 74 (mit Ziel 74, mindestens 90 %) von 74 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 0 (–), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 4 (L045 2.6 min; L111 1.4 min; L181 2.5 min; L172 2.3 min), ohne Auto danach 0; Standzeiten (min) 15; 15; 15; 26 …
+  ✔ L8 Wirtschaft unberührt – 2202674617 = 2202674617 (Wagen 2), 4271214271 = 4271214271 (Wagen 3)
+  ✔ L9 Gleichlauf – 1320044342 = 1320044342 (Wagen 2)
+  ✔ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 0
+Gegenproben (Mutationen des Kerns, test/k3-lieferwagen-mutationen.cjs):
+  ✔ Gegenprobe L1 kein Platz wird nicht vermerkt – rot: L1
+  ✔ Gegenprobe L1 späte Lieferung desselben Tags still verloren (zweiter Prüfer 2.1) – rot: L1
+  ✔ Gegenprobe L1 kommt der Spieler beim Entladen, steht nie ein Wagen da – rot: L1, L2
+  ✔ Gegenprobe L2 erscheint erst 5 min vorher – rot: L1, L2
+  ✔ Gegenprobe L2 Blase räumt wartende Wagen ab – rot: L2
+  ✔ Gegenprobe L3 Plätze werden nicht frei – rot: L3
+  ✔ Gegenprobe L4 erscheint auch im Blick – rot: L4
+  ✔ Gegenprobe L5 nur Plätze weiter als 60 m – rot: L1, L5, L10
+  ✔ Gegenprobe L5 Lkw auf Plätzen, die nicht nebeneinander liegen – rot: L5, L10
+  ✔ Gegenprobe L5 Lkw als Transporter – rot: L5
+  ✔ Gegenprobe L6 Szene auch fern vom Spieler – rot: L1, L6, L7
+  ✔ Gegenprobe L7 fährt nicht weg – rot: L3, L7
+  ✔ Gegenprobe L7 fährt nach 2 min weg – rot: L7
+  ✔ Gegenprobe L8 Wagen nimmt Ware weg – rot: L8
+  ✔ Gegenprobe L9 fremder Zufall – rot: L9
+  ✔ Gegenprobe L10 Lkw auch an Straßen mit Platz an der Kreuzung – rot: L10
+  ✔ Gegenprobe L5 Lkw nur 5,2 × 1,75 m (zweiter Prüfer m1) – rot: L5
+  ✔ Gegenprobe L5 Transporter so niedrig wie ein Pkw – rot: L5
+  ✔ Gegenprobe L4 erscheint schon ab 30 m (zweiter Prüfer m2) – rot: L4
+  ✔ Gegenprobe L4 erscheint bis 400 m weit (zweiter Prüfer 2.2) – rot: L4
+  ✔ Gegenprobe L7 nach dem Ausparken nie ein Ziel (zweiter Prüfer m4) – rot: L7
+  ✔ Gegenprobe L2 gibt nie auf (zweiter Prüfer m6) – rot: L2
+  ✔ Gegenprobe L3 aufgegebener Wagen hält sein Parkziel (zweiter Prüfer m8) – rot: L3
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 23 von 23 (Datei src/k3/lieferwagen.js)
+rc 0

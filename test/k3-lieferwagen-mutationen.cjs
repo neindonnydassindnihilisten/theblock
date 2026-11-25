@@ -1,0 +1,27 @@
+// THE BLOCK – Gegenproben der Prüfung Lieferwagen (F65): echte Fehler im Kern src/k3/lieferwagen.js. Jede Zeile: [Name, Stelle im Kern (genau einmal), Ersatz].
+// test/k3-lieferwagen.cjs baut je Zeile eine verfälschte Kopie und lässt sich darauf laufen; jede muss mindestens eine Prüfung rot machen.
+module.exports = [
+  ['L1 kein Platz wird nicht vermerkt', "if (!frei) { this.vermerke(o, 'kein_platz'); continue; }", 'if (!frei) continue;'],
+  ['L1 späte Lieferung desselben Tags still verloren (zweiter Prüfer 2.1)', "if (this.tagWagen.has(tag)) { this.vermerke(o, 'mitgenommen'); continue; }", 'if (this.tagWagen.has(tag)) continue;'],
+  ['L1 kommt der Spieler beim Entladen, steht nie ein Wagen da', "if (!frei.some(p => this.sichtbar(p))) { this.stelle_hin(o, frei, jetzt); this.vermerke(o, 'wagen'); } else o.imBlick = true;", 'o.imBlick = true;'],
+  ['L2 erscheint erst 5 min vorher', 'nah_m: 200, vor_min: 30,', 'nah_m: 200, vor_min: 5,'],
+  ['L2 Blase räumt wartende Wagen ab', 'else g.a.steht = 0;', 'else g.a.steht += 0;'],
+  ['L3 Plätze werden nicht frei', 'gib_frei(g) { for (const id of g.plaetze) if (this.V.belegt.get(id) === MARKE) this.V.belegt.delete(id); }', 'gib_frei(g) { }'],
+  ['L4 erscheint auch im Blick', 'if (q.s.r === vorn.richtung || this.sichtbar(p) || ', 'if (q.s.r === vorn.richtung || '],
+  ['L5 nur Plätze weiter als 60 m', 'const nah = this.V.N.parken.filter(p => d(p) <= T.park_max_m && ', 'const nah = this.V.N.parken.filter(p => d(p) <= T.park_max_m * 3 && d(p) > T.park_max_m && '],
+  ['L5 Lkw auf Plätzen, die nicht nebeneinander liegen', 'q.s > p.s && q.s - p.s <= T.nachbar_m && ', 'q.s > p.s && q.s - p.s <= 30 && '],
+  ['L5 Lkw als Transporter', 'return this.T.lkw_arten.includes(L.art) ? this.T.lkw : this.T.transporter;', 'return this.T.transporter;'],
+  ['L6 Szene auch fern vom Spieler', 'if (Math.hypot(t[0] - sp.x, t[1] - sp.y) > T.nah_m) continue;', ''],
+  ['L7 fährt nicht weg', 'else if (jetzt >= g.bis) {', 'else if (jetzt >= g.bis + 60) {'],
+  ['L7 fährt nach 2 min weg', 'g.bis = Math.max(g.mm, jetzt) + this.T.steh_min;', 'g.bis = jetzt + 2;'],
+  ['L8 Wagen nimmt Ware weg', 'if (e.mm - T.vor_min > jetzt) break;', 'if (e.mm - T.vor_min > jetzt) break; e.menge = Math.max(1, e.menge - 1);'],
+  ['L9 fremder Zufall', 'const q = this.spuren[this.zufall.ganz(this.spuren.length)], d = Math.hypot(q.x - sp.x, q.y - sp.y);', 'const q = this.spuren[Math.floor(Math.random() * this.spuren.length)], d = Math.hypot(q.x - sp.x, q.y - sp.y);'],
+  ['L10 Lkw auch an Straßen mit Platz an der Kreuzung', ' && ende(p.richtung) <= kurz(p) - T.lkw_ende_m) k.push([q, p]);', ') k.push([q, p]);'],
+  ['L5 Lkw nur 5,2 × 1,75 m (zweiter Prüfer m1)', "lkw: { laenge: 7.5, breite: 2.4, hoehe: 2.9, klasse: 'gross' }", "lkw: { laenge: 5.2, breite: 1.75, hoehe: 1.45, klasse: 'gross' }"],
+  ['L5 Transporter so niedrig wie ein Pkw', "transporter: { laenge: 5.2, breite: 1.85, hoehe: 1.95, klasse: 'arbeiter' }", "transporter: { laenge: 5.2, breite: 1.75, hoehe: 1.45, klasse: 'arbeiter' }"],
+  ['L4 erscheint schon ab 30 m (zweiter Prüfer m2)', 'erz_m: [110, 230],', 'erz_m: [30, 230],'],
+  ['L4 erscheint bis 400 m weit (zweiter Prüfer 2.2)', 'dp < T.erz_m[0] || dp > T.erz_m[1]) continue;', 'dp < T.erz_m[0] || dp > 400) continue;'],
+  ['L7 nach dem Ausparken nie ein Ziel (zweiter Prüfer m4)', 'if (dz > T.ziel_m[0] && dz < T.ziel_m[1]) ok = V.fahrt(a, z.s.r); }', 'if (dz > T.ziel_m[0] && dz < T.ziel_m[1]) ok = false; }'],
+  ['L2 gibt nie auf (zweiter Prüfer m6)', 'spaet_min: 20,', 'spaet_min: 90,'],
+  ['L3 aufgegebener Wagen hält sein Parkziel (zweiter Prüfer m8)', 'if (V.belegt.get(a.parkziel) === a.nr) V.belegt.delete(a.parkziel); a.parkziel = null;', ''],
+];

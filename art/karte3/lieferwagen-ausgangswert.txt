@@ -1,0 +1,13 @@
+=== Prüfung Lieferwagen (test/k3-lieferwagen.cjs) ===
+  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L2 Wagen zur Lieferzeit da – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L3 nichts hängt – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L4 nie im Bild erscheinen – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L5 parkt vor dem Laden – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L6 fern keine Szene – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L7 fährt wieder weg – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L8 Wirtschaft unberührt – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L9 Gleichlauf – Kern fehlt (src/k3/lieferwagen.js)
+  ✗ L10 kein Zusammenstoß – Kern fehlt (src/k3/lieferwagen.js)
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
+Rückgabe 1

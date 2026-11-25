@@ -106,6 +106,16 @@ Wortlaut: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spi
 - **8–9 ÖPNV:** wenige Linien mit festem Takt (Vorbild nur grob), Taxi wie in GTA (winken, mitfahren, vorspulen, zahlen), Kontrolleur als gelegentliche Kontrolle.
 - **Was schon steht (Geld, Wirtschaft I) bleibt so** – Antwort des Projektinhabers (25.11.2026, 13:48): „So lassen“. Es läuft als unsichtbarer Hintergrund weiter; nachgerüstet wird daran nichts, alles Weitere wird schlanker gebaut.
 
+### Wahlen Lauf 3 – Paket 2b Lieferwagen (25.11.2026, 15:21–; Bauzettel `bauzettel-lieferwagen-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Der Wagen ist nur das Bild zur Lieferung:** Der Kern Wirtschaft liefert weiter um die Lieferzeit, mit oder ohne Wagen; der Wagen liest nur. Grund: „So lassen“ (13:48) und eine Wahrheit. Quelle: verbindungen.md 1 („Lieferwagen … fahren feste Stücke und werden danach normaler Verkehr“).
+- **Szene nur bis 200 m vom Spieler;** fern bleibt die Lieferung eine Zahl. Grund: Nachtrag 13:46 („nur ein Lieferwagen in der Nähe des Spielers“). Quelle: Blase räumt ab 260 m ab.
+- **Erscheinen 30 Spielminuten vor der Lieferzeit, außer Sicht 110–230 m, kürzester Weg bis 300 m;** Entladen bis 15 Spielminuten nach der Lieferzeit (bzw. Ankunft); dann ausparken und normaler Verkehr. Quelle: Messung (Median 24 Spielminuten Anfahrt), Seattle-Studie 2019 (60 % der Lieferwagen stehen höchstens 15 min).
+- **Lkw 7,5 m für Kaufhalle, Supermarkt, Discounter, Getränke, Getränkemarkt, Baumarkt (zwei Bordsteinplätze), sonst Transporter 5,2 m (ein Platz).** Quelle: Seattle-Studie (Koffer-Lkw 30 %, Transporter rund 29 %), Platzabstand der Karte 5,4–5,6 m.
+- **Nur am Bordstein, nie in zweiter Reihe;** kein Platz bis 60 m → kein Wagen. Grund: F22 (nichts auf eine Spur, die der Verkehr nicht kennt). In echt hält rund 41 % des Lieferverkehrs an nicht erlaubten Stellen (Seattle) – Frage an den Projektinhaber im Schlussbericht (Ladezonen oder zweite Reihe?).
+- **Lkw nur an Straßen ohne Bordsteinplatz in den letzten 12 m vor der Kreuzung,** alle Wagen nicht in den ersten/letzten 10 m. Grund: gemessen – beim Abbiegen streift das Heck Geparkte (Befund Verkehr); StVO § 12 (Halteverbot bis 5 m vor Kreuzungen). Folge: drei Supermärkte ohne Lkw.
+- **Fahrender Szenen-Wagen ist vor dem Aufräumen der Blase geschützt** (sein „steht“ bleibt 0); Festhängen erkennt der Verkehr weiter. Grund: gemessen, 6 von 27 Wagen verschwanden an roten Ampeln. Kein Eingriff in `verkehr.js` (Hauptspieldatei bleibt byte-gleich baubar).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
