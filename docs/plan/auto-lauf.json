@@ -1,14 +1,14 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-25T19:47:07+01:00",
- "letzter_auftrag": "2026-11-25-1821-gamedesign",
- "naechstes_paket": "4",
+ "status": "frei",
+ "letzter_lauf": "2026-11-25T22:42:10+01:00",
+ "letzter_auftrag": "2026-11-25-2121-gamedesign",
+ "naechstes_paket": "5",
  "erledigt": [
   1,
   2,
   "2b",
-  3
+  3,
+  4
  ],
- "notiz": "Lauf 4 fertig: Paket 3 Wirtschaft II (Betriebe) geprüft (10/10, 52 Gegenproben, Ladetest ok, Abnahme ohne Fehler). Nächstes: Paket 4 NPC I (schlank). Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-25T21:18:11+01:00"
+ "notiz": "Lauf 5 fertig: Paket 4 NPC I (Leute reagieren) geprüft (10/10, 40 Gegenproben, Ladetest ok, Abnahme ohne Fehler). Nächstes: Paket 5 NPC II (schlank). Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

@@ -11,7 +11,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 2 Wirtschaft I | 2 (25.11., 12:13–13:26) | fertig, geprüft | `src/k3/wirtschaft.js` | `test/k3-wirtschaft.cjs` 17/17, 53 Gegenproben; `test/k3-wirtschaft-welt.cjs` |
 | 2b Lieferwagen | 3 (25.11., 15:18–16:39) | fertig, geprüft | `src/k3/lieferwagen.js` | `test/k3-lieferwagen.cjs` 10/10, 23 Gegenproben; `test/k3-lieferwagen-welt.cjs` |
 | 3 Wirtschaft II (Betriebe) | 4 (25.11., 18:18–19:47) | fertig, geprüft | `src/k3/betriebe.js` | `test/k3-betriebe.cjs` 10/10, 52 Gegenproben (Mutationen in `test/k3-betriebe-mutationen.cjs`, Ergebnis `art/karte3/betriebe-test.txt`); `test/k3-betriebe-welt.cjs` |
-| 4 NPC I (Leute reagieren) | 5 (25.11., 21:18–) | fertig, geprüft | `src/k3/npc.js` (Daten `tools/karte3/npc_daten.py` → `art/karte3/npc-daten.json`) | `test/k3-npc.cjs` 10/10, 40 Gegenproben (`test/k3-npc-mutationen.cjs`, Ergebnis `art/karte3/npc-test.txt`); `test/k3-npc-welt.cjs` |
+| 4 NPC I (Leute reagieren) | 5 (25.11., 21:18–22:36) | fertig, geprüft | `src/k3/npc.js` (Daten `tools/karte3/npc_daten.py` → `art/karte3/npc-daten.json`) | `test/k3-npc.cjs` 10/10, 40 Gegenproben (`test/k3-npc-mutationen.cjs`, Ergebnis `art/karte3/npc-test.txt`); `test/k3-npc-welt.cjs` |
 
 - claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 25.11., 21:18), nichts zusammenzuführen.
 
@@ -40,6 +40,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 
 ## Gemessen (Prüfung NPC I, 25.11.2026)
 - Wahrnehmung: in 334 Ereignissen an 5 Stellen × 3 Uhrzeiten für jeden Läufer selbst nachgerechnet – 0 reagierten, ohne wahrnehmen zu können, 0 fehlten.
+- Langlauf (alle Typen gemischt, 5 Stellen × 3 Uhrzeiten): beim Überfall am Laden fliehen 46 % der Wahrnehmenden, 22 % rufen die Polizei, 18 % schauen, 8 % gaffen, 3 % mischen sich ein; beim Streit ignorieren 33 %, schauen 18 %, gaffen 16 %, mischen sich ein 19 %, fliehen 10 %; bei „Gefahr“ fliehen 38 %, schauen 42 %.
 - Überfall, ängstlicher und gesetzestreuer Typ: fliehen 58 %, Polizei rufen 23 %, einmischen 0 %; jähzorniger und mutiger Typ: einmischen 8 %, fliehen 24 %, melden 25 %.
 - Streit mit mindestens 3 Sehenden (436 Fälle, im Mittel 4,3 Sehende): in 89 % mischt sich mindestens einer ein (Philpot 2019: 91 % aller Konflikte).
 - Auto mit 50 km/h auf einen Läufer zu: er weicht bei 14,5 m aus, von 0,6 auf 2,1 m neben der Bahn; von hinten erst ab 11 m (gehört).
@@ -55,7 +56,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - **„Test: Leute – Markt (Streit, Gefahr)“** – warten, bis Leute nah sind, dann Entwickler-Menü „Leute (Probe)“ → „Streit hier (laut)“: Kästchen über den Köpfen (gelb schaut/gafft, orange mischt sich ein, rot flieht, blau ruft Polizei); dann „Gefahr hier“: die meisten fliehen, Panik steckt an. Zettel rechts: was gerade los ist und die Werte des nächsten Läufers (Gruppe, Angst, Jähzorn, Gesetz).
 - **„Test: Leute – Überfall mit Zeugen (Kiosk)“** – „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“; danach zeigt der Zettel die Zeugen (sahen es, können dich beschreiben, wollen melden).
 - **„Test: Leute – Auto auf Leute zu“** – einsteigen (F), mit 20–50 km/h auf Leute auf dem Gehweg zu: sie springen auf die andere Seite des Gehwegs.
-- Worauf achten: Fühlen sich die Anteile richtig an (beim Überfall flieht etwa jeder Zweite, jeder Vierte ruft die Polizei, kaum einer mischt sich ein)? Mischen sich bei einem Streit zu viele ein (rund 30 % der Sehenden)? Reicht der Schritt zur Seite (1 m) oder soll ein Hechtsprung her?
+- Worauf achten: Fühlen sich die Anteile richtig an (beim Überfall flieht knapp jeder Zweite, jeder Fünfte ruft die Polizei, kaum einer mischt sich ein)? Mischen sich bei einem Streit zu viele ein (jeder Fünfte, der es wahrnimmt)? Reicht der Schritt zur Seite (1 m) oder soll ein Hechtsprung her?
 - **„Test: Betriebe – Kiosk“** – Entwickler-Menü „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“: Zettel links zählt herunter, Beute blendet als Bargeld ein (Portemonnaie P: schwarz). Dann „Schutzgeld fordern“, „1 Spielwoche vorspulen“, „Schutzgeld abholen“.
 - **„Test: Betriebe – Kneipe“** – im Menü „Geld (Probe)“ sauberes Geld dazu, dann „Betrieb kaufen“, „1 000 DM Schwarzgeld einlegen“, ein paar Tage vorspulen, „Einnahmen abholen“.
 - **„Test: Betriebe – Supermarkt (Kette)“** – Überfall bringt höchstens 5 000 DM; kaufen und Schutzgeld gehen nicht; „Pleite erzwingen“ zeigt „ZU VERMIETEN“.
@@ -92,4 +93,4 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 2 | 25.11., 12:13–13:26 | 2 Wirtschaft I | fertig ohne sichtbare Lkw (→ 2b), geprüft |
 | 3 | 25.11., 15:18–16:39 | 2b Lieferwagen | fertig, geprüft (10/10, 23 Gegenproben, Ladetest) |
 | 4 | 25.11., 18:18–19:47 | 3 Wirtschaft II (Betriebe) | fertig, geprüft (10/10, 52 Gegenproben, Ladetest) |
-| 5 | 25.11., 21:18–22:3x | 4 NPC I (Leute reagieren) | fertig, geprüft (10/10, 40 Gegenproben, Ladetest) |
+| 5 | 25.11., 21:18–22:36 | 4 NPC I (Leute reagieren) | fertig, geprüft (10/10, 40 Gegenproben, Ladetest) |
