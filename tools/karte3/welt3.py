@@ -561,9 +561,10 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
                'Zettel rechts: was gerade los ist, Zeugen des letzten Verbrechens, Eigenschaften des nächsten Läufers. Entwickler-Menü (H) → „Leute (Probe)“: Streit hier, Gefahr hier (Platzhalter für Schuss/Explosion, hörbar bis 150 m); '
                'Überfall auf einen Laden unter „Betriebe (Probe)“, Überfall auf dich unter „Geld (Probe)“ (braucht Bargeld). ')
         _NF = 'Melden an der Telefonzelle oder Wache und Zeugen aufhalten (Paket Polizei), Erinnerung, Gerüchte, Ansprechen/Bedrohen/Bestechen (Paket NPC II), Sprüche, Gesichter: nicht in diesem Paket; alles Sichtbare ist Platzhalter.'
-        _g = min((e for e in _G['kanten'] if e[2] == 'gehweg' and e[3] > 20), key=lambda e: math.dist([(_GP[e[0]][0] + _GP[e[1]][0]) / 2, (_GP[e[0]][1] + _GP[e[1]][1]) / 2], _mk))
+        _mkd = (1102.5, 1732.5)                                          # die belebteste Stelle am Markt: Läufer je 15-m-Feld, gemessen 25.11.2026 (fuss.js, 120 s, 14 Uhr; 1,4 Läufer im Schnitt)
+        _g = min((e for e in _G['kanten'] if e[2] == 'gehweg' and e[3] > 10), key=lambda e: math.dist([(_GP[e[0]][0] + _GP[e[1]][0]) / 2, (_GP[e[0]][1] + _GP[e[1]][1]) / 2], _mkd))
         _gx, _gy = (_GP[_g[0]][0] + _GP[_g[1]][0]) / 2, (_GP[_g[0]][1] + _GP[_g[1]][1]) / 2
-        _nn = [dict(n='Test: Leute – Markt (Streit, Gefahr)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_NS + 'Hier: Gehweg am Markt, tagsüber viele Leute – „Streit hier“ (meist schauen und gaffen, in rund 9 von 10 Streits mit mindestens 3 Zuschauern mischt sich einer ein), dann „Gefahr hier“ (die meisten fliehen).', fehlt=_NF)]
+        _nn = [dict(n='Test: Leute – Markt (Streit, Gefahr)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_NS + 'Hier: Gehweg am Markt, wo tagsüber die meisten vorbeikommen – warte, bis jemand nah ist, dann „Streit hier“ (meist schauen und gaffen, in rund 9 von 10 Streits mit mindestens 3 Zuschauern mischt sich einer ein), dann „Gefahr hier“ (die meisten fliehen).', fehlt=_NF)]
         _kc = [l for l in D['k3w']['laeden'] if l['art'] == 'kiosk' and l.get('tuer') and D['k3n']['laeden'].get(l['id'], [0, 0, 0])[2]]
         if _kc:
             _l = min(_kc, key=lambda l: math.dist((l['x'], l['y']), _mk)); _x, _y = D['k3n']['laeden'][_l['id']][:2]; _t = _l.get('tuer') or [_l['x'], _l['y']]; _b = round(math.atan2(_t[0] - _x, -(_t[1] - _y)), 2)   # Punkt vor der Ladentür (npc-daten.json), Blick zur Tür

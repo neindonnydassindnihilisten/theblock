@@ -18,7 +18,7 @@ const SOLL = {
   arten: { ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' }, schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' }, schutzgeld_abgeholt: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
     geld_ueberfall_spieler: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }, streit: { hoeren: 25, sehen: 30, schwere: 1, klasse: 'streit' }, gefahr: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' }, panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' } },
   blickfeld_grad: 100, rundum_m: 3, nacht: [21, 6], nacht_faktor: 0.6, wand_hoeren: 0.5, beschreibung_m: 25,
-  angst_gesetz_flieh_melden_min: 0.70, angst_einmischen_max: 0.03, mutig_einmischen: [0.04, 0.12], streit_einmischen: [0.80, 0.95], streit_mind_sehende: 3,
+  angst_gesetz_flieh_melden_min: 0.70, angst_einmischen_max: 0.03, mutig_einmischen: [0.04, 0.12], angst_mehr_flucht: 1.5, streit_einmischen: [0.80, 0.95], streit_mind_sehende: 3,
   fliehen_v_min: 3.5, fliehen_v_alt_min: 2.0, blick_grad: 20, einmischen_nah_m: 6, umkehr_sprung_m: 0.2, dauer_max_s: 60, steht_max_s: 45,
   auto: { v_min: 4, test_v: 14, vorbei_m: 4, langsam_v: 2, nah_m: 2.5, hoeren_m: 12, seite_mehr_m: 0.3 }, dauer: { schauen: [2, 4], gaffen: [15, 40], fliehen: [8, 15], melden: [60, 60], einmischen: [20, 40], ausweichen: [3, 3] }, alt_angst: 15, gruppen_pp: 3, ziehungen: 5000, tuer_min_m: 10, tuer_anteil: [0.25, 0.55], panik_ab_schwere: 2, fuss_sha1: 'c8f4f3729e1923b6c68bbbbfb9d23b3513dbb4a8'
 };
@@ -215,6 +215,7 @@ pruef('N1 nur wer wahrnehmen kann', LL.faelle > 50 && !LL.fehlt_beim_kern.length
   const gef = anteil({ angst: 20, jaehzorn: 90, gesetz: 90, alter: 'mittel' }, 'gefahr', { sah: true, hoerte: true, d: 10 }); if (gef.einmischen || gef.melden) f.push('Gefahr: einmischen/melden ' + JSON.stringify(gef));
   const nurH = anteil({ angst: 20, jaehzorn: 90, gesetz: 50, alter: 'mittel' }, 'streit', { sah: false, hoerte: true, d: 10 }); if (nurH.einmischen) f.push('Streit nur gehört: einmischen ' + nurH.einmischen);
   if (alt.einmischen) f.push('alt mischt sich ein ' + alt.einmischen);
+  if (!((angst.fliehen || 0) >= SOLL.angst_mehr_flucht * (mutig.fliehen || 0))) f.push('Angst zählt nicht: fliehen ängstlich ' + angst.fliehen + ', mutig ' + mutig.fliehen);
   if (streit.melden || panik.melden || panik.einmischen) f.push('melden bei Streit/Panik ' + JSON.stringify([streit, panik]));
   // Messgröße Streit (Philpot 2019): eigener Langlauf, je Stelle, Uhrzeit und Saat 30 Streits neben einem Läufer, 45 s auseinander
   const SL = [0, 0, 0];
@@ -260,13 +261,13 @@ pruef('N7 Panik endet', !LL.panikKlein && !LL.panikDoppelt && !LL.panikAusPanik 
 {
   const f = [], [x0, y0] = STELLEN[4][1];
   // ein Läufer mitten auf einem langen Gehweg; das Auto des Spielers fährt auf einer Geraden (von vorn, von hinten, weg), springt oder steht; gaffer: er gafft gerade (Reaktion der Schwere 3)
-  function fall({ v = SOLL.auto.test_v, versatz = 0.5, imAuto = true, von = 'vorn', sprung = 0, gaffer = false, dauer = 6 }) {
+  function fall({ v = SOLL.auto.test_v, versatz = 0.5, imAuto = true, von = 'vorn', start = 40, sprung = 0, gaffer = false, dauer = 6 }) {
     const T = welt(x0, y0, 12, 4, true, { faktor: 0.0001 }), { W, F, n } = T;
     for (let i = 0; i < 16; i++) W.schritt();
     F.leute.length = 0; const g = F.gehwege.filter(g => g.l > 60 && F.K[g.i][2] === 'gehweg').sort((a, b) => Math.hypot(a.x - x0, a.y - y0) - Math.hypot(b.x - x0, b.y - y0))[0];
     const m = F.neu(g.i, F.K[g.i][3] / 2, true); m.v = 1.3; const q0 = F.lage(m);
     if (gaffer) { n.starte(m, 'gaffen', 3, [q0.x + 20, q0.y], 99); n.r.get(m.nr).dauer = 99; }
-    const ux = Math.cos(q0.a), uy = Math.sin(q0.a), s0 = von === 'vorn' ? 40 : von === 'hinten' ? -40 : 0, dir = von === 'vorn' ? -1 : 1;
+    const ux = Math.cos(q0.a), uy = Math.sin(q0.a), s0 = von === 'vorn' ? start : von === 'hinten' ? -start : 0, dir = von === 'vorn' ? -1 : 1;
     let px = q0.x + ux * s0 - uy * versatz, py = q0.y + uy * s0 + ux * versatz; const p0 = [px, py], dx = ux * dir, dy = uy * dir;
     const quer = q => Math.abs((q.x - p0[0]) * dy - (q.y - p0[1]) * dx);
     W.spieler = { x: px, y: py, blick: Math.atan2(dy, dx), auto: imAuto }; let reag = null, minD = 1e9, querMin = null;
@@ -279,14 +280,14 @@ pruef('N7 Panik endet', !LL.panikKlein && !LL.panikDoppelt && !LL.panikAusPanik 
     return { reag, minD, querMin };
   }
   const T_ = { vorn: fall({}), vorbei: fall({ versatz: SOLL.auto.vorbei_m }), langsam: fall({ v: SOLL.auto.langsam_v }), fuss: fall({ imAuto: false }), hinten: fall({ von: 'hinten' }),
-    weg: fall({ von: 'weg' }), sprung: fall({ v: 0, sprung: 12, dauer: 3 }), kurz: fall({ v: 0, sprung: 37, dauer: 3 }), gaffer: fall({ gaffer: true }) };
+    weg: fall({ von: 'weg' }), sprung: fall({ v: 0, sprung: 12, dauer: 3 }), kurz: fall({ v: 0, start: 12, sprung: 9, dauer: 3 }), gaffer: fall({ gaffer: true }) };
   const a = T_.vorn;
   if (!a.reag || a.reag.d < SOLL.auto.nah_m || a.reag.art !== 'ausweichen' || !(a.querMin >= a.reag.quer + SOLL.auto.seite_mehr_m)) f.push('auf ihn zu: ' + JSON.stringify(a));
   for (const k of ['vorbei', 'langsam', 'fuss', 'weg', 'sprung', 'kurz']) if (T_[k].reag) f.push(k + ': ' + JSON.stringify(T_[k]));
   if (!T_.hinten.reag || T_.hinten.reag.d > SOLL.auto.hoeren_m + 0.5) f.push('von hinten (nur hören): ' + JSON.stringify(T_.hinten));
   if (!T_.gaffer.reag || T_.gaffer.reag.d < SOLL.auto.nah_m) f.push('Gaffer: ' + JSON.stringify(T_.gaffer));
   pruef('N8 Auto', !f.length, SOLL.auto.test_v * 3.6 + ' km/h auf ihn zu: weicht bei ' + (a.reag ? a.reag.d.toFixed(1) + ' m aus (' + a.reag.art + ', seitlich ' + a.reag.quer.toFixed(2) + ' → ' + (a.querMin || 0).toFixed(2) + ' m von der Bahn)' : '–') +
-    ' · von hinten (nur gehört): bei ' + (T_.hinten.reag ? T_.hinten.reag.d.toFixed(1) + ' m' : '–') + ' · Gaffer weicht aus: ' + (T_.gaffer.reag ? 'ja' : 'nein') + ' · vorbei in ' + SOLL.auto.vorbei_m + ' m, ' + SOLL.auto.langsam_v + ' m/s, zu Fuß, wegfahrend, Sprung 28 m, Sprung 3 m: ' +
+    ' · von hinten (nur gehört): bei ' + (T_.hinten.reag ? T_.hinten.reag.d.toFixed(1) + ' m' : '–') + ' · Gaffer weicht aus: ' + (T_.gaffer.reag ? 'ja' : 'nein') + ' · vorbei in ' + SOLL.auto.vorbei_m + ' m, ' + SOLL.auto.langsam_v + ' m/s, zu Fuß, wegfahrend, Sprung 28 m, Sprung 3 m (12 → 9 m vor ihm): ' +
     ['vorbei', 'langsam', 'fuss', 'weg', 'sprung', 'kurz'].map(k => T_[k].reag ? 'reagiert' : 'nichts').join(', ') + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
 // ---------- N9 Läufer unberührt ----------

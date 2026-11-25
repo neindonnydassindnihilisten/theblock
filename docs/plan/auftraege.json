@@ -23547,8 +23547,206 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 4 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: „Reaktionen je Typ wie GTA (fliehen, gaffen, Polizei rufen, einmischen), Zeugen im Umkreis mit Sicht“. Auf den Läufern von src/k3/fuss.js (Namenlose); fuss.js, verkehr.js, fahren.js, welt_motor.html und die Hauptspieldatei bleiben unverändert. Melden selbst (zur Telefonzelle gehen) ist Paket 6, Erinnerung und Gerüchte Paket 5.",
-   "anforderungen": [],
-   "status": "in Arbeit"
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-npc-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/npc-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern NPC I (Ereignisse, sehen und hören mit Wänden, Reaktionen je Typ: fliehen, gaffen, Polizei rufen, einmischen; Zeugen; Ausweichen vor dem Auto) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-npc.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/npc-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 40 von 40"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Läufer, Verkehr, Fahren, Motor, Betriebe unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 510b608 -- src/k3/fuss.js src/k3/verkehr.js src/k3/fahren.js src/k3/betriebe.js src/k3/wirtschaft.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Leute – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-npc && cd /tmp/abn-npc && node /home/claude/theblock/test/k3-npc-welt.cjs",
+       "erwartet": [
+        "NPC-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-npc-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 5",
+        "Test: Leute – Markt",
+        "Paket 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wie die Leute im Spiel wirken (Reaktionen, Anteile, Ausweichen)",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "status": "fertig (Probe)",
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Reaktionen je Typ wie GTA (fliehen, gaffen, Polizei rufen, einmischen), Zeugen im Umkreis mit Sicht",
+     "regel": "Schlank: Reaktionen je Typ, Zeugen mit Sicht; Melden selbst erst Paket 6, Erinnerung/Gerüchte Paket 5."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "sie schauen sich um, gucken ins Schaufenster, quatschen zu zweit, setzen sich auf eine freie Bank, rauchen, gaffen",
+     "regel": "Gaffen und Schauen als Reaktion übernommen (nur Ablauf, kein Code aus alt/)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Reaktion auf etwas, das die Figur nicht wahrnehmen konnte (Wand dazwischen, zu weit). Kettenreaktion ohne Ende.",
+     "regel": "N1/N2 (Wand, Reichweite) und N7 (Panik nur einmal weiter) messen genau das."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "Für jedes Ereignis steht je Figurentyp fest, wie wahrscheinlich welche Reaktion ist",
+     "regel": "Entscheidungstabelle als Gewichte je Ereignisart und Typ (R27)."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "Das NPC-System kennt vier Temperamente (mutig, ängstlich, neugierig, aggressiv); sie steuern, wie eine Figur auf Ereignisse reagiert",
+     "regel": "Temperament als Angst/Jähzorn/Gesetzestreue (GTA-Werte) je Gruppe; Gruppen → Typen wie in der Tabelle „Übersetzung der Gruppen“."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "Was sich ändert, sind Ton, Preis, Bereitschaft und wie schnell jemand die Polizei ruft",
+     "regel": "Erinnerung sperrt nichts; NPC I merkt sich nur Zeugen (ein Spieltag), Erinnerung kommt mit Paket 5."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "ängstlich und gesetzestreu → fliehen oder die Tat melden; jähzornig → angreifen; sonst weggehen",
+     "regel": "Gewichte der Reaktion nach dieser Regel; Ausweichen vor Autos und Rang nach 7.2 und 12."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Für dieses Paket nichts Neues; Berufe/Ziele von GTA 2 über npc-system.md."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Ein Verbrechen wird erst zum Problem, wenn jemand es sieht und meldet; man kann den Zeugen aufhalten.",
+     "regel": "Zeugenliste und Ereignis zeuge_will_melden als Schnittstelle für Paket 6 (aufhalten dort)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer gelaufen; alle Befunde behoben oder vorgelegt (Bauzettel, Abschnitt „Zweiter Prüfer“)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Läufer aus src/k3/fuss.js auf dem Gehwegnetz (D.k3f, gerundet wie welt3.py; 14 042 Punkte, 19 022 Kanten, davon 3 436 Türen), Grundrisse aus haeuser.json (4 246 von 5 101 Körpern stehen am Boden), Läden aus wirtschaft.json (295 von 327 mit eigener Tür; Haustür bei 86 Läden über 8 m von der Mitte – gemessen), Belegung San Andreas (11 Gruppenanteile je Zeile, Summe 100), Alter der 2 478 Benannten (14,5 % unter 25, 21,9 % ab 60).",
+    "f2": "Annahmen im Bauzettel (7 Punkte), je an Code/Daten geprüft: Läufer von außen lenkbar (fuss.js liest v, vor, s; Haken über this), Übergang = Hindernis, Motor zeichnet aus K3F.lage, Grundriss-Teile, Ladentür, Gruppenanteile, Ereignisse der Betriebe in der Ladenmitte.",
+    "f3": "Ursachen gesucht statt Stellen: Läufer liefen am Ort vorbei, weil die Kante als Ganzes bewertet wurde (jetzt Punkt 10 m voraus); falscher Ort der Überfälle, weil die Haustür statt der Ladentür benutzt wurde (Ladetest); 24 Gegenproben „rot“, weil der Kern in der Kopie nicht lud (F41, Prüfung zählt das jetzt nicht mehr).",
+    "f4": "test/k3-npc.cjs (N1–N10) vor dem Kern; Ausgangswert art/karte3/npc-ausgangswert.txt (Kern fehlt → 0 von 10); Gegenproben als Mutationen (test/k3-npc-mutationen.cjs, 40); Ladetest test/k3-npc-welt.cjs.",
+    "f5": "Kein Bild an den Projektinhaber (Sprungpunkte): „Test: Leute – Markt (Streit, Gefahr)“, „– Überfall mit Zeugen (Kiosk)“, „– Auto auf Leute zu“; der Ladetest macht npc_probe_markt.png als eigenes Prüfbild.",
+    "f6": "Kleinster Schritt: Kern + Test, dann Probe. Nicht angefasst: src/k3/fuss.js, verkehr.js, fahren.js, betriebe.js, wirtschaft.js, tools/welt_motor.html, Hauptspieldatei."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 25.11.2026, 21:49–21:58: 8 + 4 + 7 + 8 Befunde, 10 grüne Fehlervarianten; alle behoben (Kern, Bauzettel, Prüfung) oder vorgelegt – Bauzettel bauzettel-npc-gd.md, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }

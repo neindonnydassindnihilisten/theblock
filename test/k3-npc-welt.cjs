@@ -25,10 +25,10 @@ const ROOT = path.join(__dirname, '..');
       const markt = t.find(x => x[1].includes('Markt')), kiosk = t.find(x => x[1].includes('Kiosk'));
       if (markt) {
         const r = await p.evaluate(([i, k1, k2]) => { __sprung(i); const N = window.__npc(); __schritt(0.05, 40);
-          // warten, bis ein Läufer höchstens 10 m entfernt ist (höchstens 120 s): ein Streit braucht Zuschauer
-          for (let k = 0; k < 120 && !N.F.leute.some(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 10; }); k++) __schritt(0.05, 20);
-          const a0 = N.n.z.reaktionen;
-          eval(k1); __schritt(0.05, 4); const streit = { reaktionen: N.n.z.reaktionen - a0, wahr: N.n.z.wahrgenommen, laeufer: N.F.leute.length, je: Object.assign({}, N.n.z.je) };
+          // warten, bis zwei Läufer höchstens 12 m entfernt sind (höchstens 300 s): ein Streit braucht Zuschauer
+          for (let k = 0; k < 300 && N.F.leute.filter(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 12; }).length < 2; k++) __schritt(0.05, 20);
+          const a0 = N.n.z.reaktionen, e0 = N.n.z.ereignisse, nah0 = Math.min(...N.F.leute.map(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y); }));
+          eval(k1); __schritt(0.05, 4); const streit = { nah0: +nah0.toFixed(1), ereignisse: N.n.z.ereignisse - e0, reaktionen: N.n.z.reaktionen - a0, wahr: N.n.z.wahrgenommen, laeufer: N.F.leute.length, je: Object.assign({}, N.n.z.je) };
           __schritt(0.05, 200); const a1 = N.n.z.je.fliehen || 0; eval(k2); __schritt(0.05, 4); const flieh = (N.n.z.je.fliehen || 0) - a1;
           window.__npcZeichne(); const z = document.getElementById('nzettel'); return { streit, flieh, aktiv: N.n.r.size, zettel: z && z.style.display === 'block' ? z.textContent.slice(0, 260) : null }; },
           [markt[0], knopf('Streit hier (laut)'), knopf('Gefahr hier (Platzhalter für Schuss/Explosion)')]);

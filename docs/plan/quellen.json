@@ -599,7 +599,8 @@
    "systeme": [
     "npc"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "src/k3/npc.js:Rang 4: körperliche Reaktion vor allem anderen"
   },
   {
    "id": "R26",
@@ -609,7 +610,8 @@
    "systeme": [
     "npc"
    ],
-   "status": "ungeprüft"
+   "status": "offen",
+   "grund": "Aufgaben als Bausteine erst mit Paket 5 (NPC II: Ansprechen, Leute untereinander); NPC I hat nur einfache Reaktionen (25.11.2026, Lauf 5)"
   },
   {
    "id": "R27",
@@ -619,7 +621,8 @@
    "systeme": [
     "npc"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "src/k3/npc.js:Wahl der Reaktion (Entscheidungstabelle als Gewichte)"
   },
   {
    "id": "R28",

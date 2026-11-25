@@ -8,4 +8,4 @@
 ✔ N8 Auto
 ✔ N9 Läufer unberührt
 ✔ N10 Gleichlauf und Daten
-ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 24 von 24
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 34 von 40

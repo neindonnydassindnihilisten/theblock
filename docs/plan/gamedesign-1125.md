@@ -128,6 +128,19 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Waschen:** Schwarzgeld ins Wasch-Fach; je Tag höchstens die Hälfte des Vortagsumsatzes wird sauber, 15 % Umsatzsteuer gehen ab. Geht der Betrieb pleite, kommt Ungewaschenes schwarz zurück.
 - **Raub und Erpressung machen Geld schwarz:** neue Buchung `buche_schwarz` im Geld-Kern (Bilanz `verschmutzt`); Prüfung Geld weiter 17/17.
 
+### Wahlen Lauf 5 – Paket 4 NPC I (25.11.2026, 21:21–; Bauzettel `bauzettel-npc-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Auf den Läufern von `fuss.js`, ohne die Datei zu ändern** (`src/k3/npc.js` setzt nur Tempo und Richtung und hängt sich an der Instanz ein). Grund: Hauptspieldatei bleibt byte-gleich baubar; Benannte sichtbar erst mit Paket 5. Quelle: Plan Abschnitt 4 („Fundament, `fuss.js`“).
+- **Wahrnehmung:** sehen bis zur Sichtweite der Ereignisart, ±100° um die Gehrichtung, keine Hauswand dazwischen (Grundrisse aus `haeuser.json`), nachts × 0,6; hören durch Wände halb so weit. Quelle: verbindungen.md 4 („Reaktion auf etwas, das die Figur nicht wahrnehmen konnte (Wand dazwischen, zu weit)“); Zahlen **A**.
+- **Typ = Angst, Jähzorn, Gesetzestreue** nach GTA Vice City `pedstats.dat`, je Gruppe der Belegung (San Andreas) zugeordnet, ±15 Streuung; Alter aus den Benannten, alte Leute ängstlicher und mischen sich nie ein. Quelle: re3-studie.md 7.2 (GTA 3: „Angst, Jähzorn, Gesetzestreue je Figur“), grandtheftwiki (pedstats.dat VC, gelesen 25.11.).
+- **Reaktionen:** ignorieren, schauen, gaffen, fliehen, Polizei rufen (wird Zeuge, der melden will – das Melden selbst ist Paket 6), einmischen (hingehen bis 5 m und stehen – Platzhalter ohne Kampf); Gewichte nach GTA 3 („ängstlich und gesetzestreu → fliehen oder melden; jähzornig → angreifen“).
+- **Streit:** in rund 9 von 10 Streits mit mindestens 3 Zuschauern mischt sich einer ein (gemessen 88–89 %). Quelle: Philpot u. a. 2019 (91 % der Konflikte, CCTV aus Amsterdam, Lancaster, Kapstadt); die Bedingung „mindestens 3 Sehende“ ist **A**.
+- **Ausweichen vor dem Auto des Spielers:** Schritt zur Seite (bis 1 m neben der Gehweglinie) mit höchstem Rang, nur wenn der Wagen in höchstens 1,5 s auf 2,5 m herankommt und der Läufer ihn sieht oder hört. Quelle: re3-studie.md 7.2 („Schritt zur Seite oder Hechtsprung vor Autos“).
+- **Fliehen in offene Läden** (Haus mit Laden, nicht das Haus des Überfalls), nie in Wohnhaustüren. Grund: zweiter Prüfer (Wohnhaustüren 1996 meist abgeschlossen); Anteil 40 % **A**.
+- **Panik** gibt jeder Fliehende einmal weiter (nur bei Ereignissen ab Schwere 2); wer vor Panik flieht, gibt sie nicht weiter. Quelle: San Andreas „panische Person gesehen“ (re3-studie.md 12); verbindungen.md 4 (keine Kettenreaktion ohne Ende).
+- **Zeugenliste je Verbrechen** (sah/hörte, Abstand, Beschreibung nur wer sah und höchstens 25 m entfernt war), hält einen Spieltag. Grund: Paket 6 (Melden) und 5 (Beförderung) brauchen sie.
+- **Probe:** Ereignisse „Streit“ und „Gefahr“ (Platzhalter für Schuss/Explosion) über das Entwickler-Menü; Kästchen über den Köpfen als Platzhalter-Anzeige.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
