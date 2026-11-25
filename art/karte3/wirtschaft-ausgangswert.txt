@@ -1,0 +1,13 @@
+=== Prüfung Wirtschaft I (test/k3-wirtschaft.cjs) ===
+  ✔ W10 Daten des Spiels – 327 Läden, 3371 Häuser (82592 Bewohner), 7580 Besuche = Pläne; Anteile je Kategorie = 1; Preise wie preise.json
+  ✔ W8 Wohlhabende – 4.96 % der Bewohner in 285 ganzen Häusern, nur Altstadt, Nordvorstadt; Benannte tragen die Schicht ihres Hauses
+Ausgangswert: src/k3/wirtschaft.js fehlt (Cannot find module '/home/claude/theblock/src/k3/wirtschaft.js')
+  ✗ W1 Geldbilanz – fehlt
+  ✗ W2 nichts negativ – fehlt
+  ✗ W3 Lager und Lieferung – fehlt
+  ✗ W4 Preise bei Mangel – fehlt
+  ✗ W5 stabil – fehlt
+  ✗ W6 Benannte kaufen – fehlt
+  ✗ W7 Monatstakt und Tagesrunde – fehlt
+  ✗ W9 Gleichlauf – fehlt
+ERGEBNIS: 2 von 10 Prüfungen – Kern fehlt

@@ -1,0 +1,1067 @@
+{
+ "stand": "25.11.2026, Auftrag 2026-11-25-1221-gamedesign",
+ "hinweis": "Tabellen der Wirtschaft (Bauzettel docs/plan/bauzettel-wirtschaft-gd.md, Abschnitt 4: Herkunft je Zahl; A = Annahme). Preise in DM 1996. Kippen, Zeitung, Flachmann aus daten/preise.json.",
+ "monat_tage": 30,
+ "schichten": [
+  "arm",
+  "einfach",
+  "wohlhabend"
+ ],
+ "einkommen_kopf": {
+  "arm": 900,
+  "einfach": 1350,
+  "wohlhabend": 3600
+ },
+ "miete_kopf": 285,
+ "miete_faktor": {
+  "arm": 0.85,
+  "einfach": 1,
+  "wohlhabend": 1.6
+ },
+ "auswaerts_anteil": {
+  "arm": 0.25,
+  "einfach": 0.35,
+  "wohlhabend": 0.4
+ },
+ "ausgaben_kopf": {
+  "lebensmittel": 260,
+  "tabak_presse": 45,
+  "gaststaette": 55,
+  "koerperpflege": 40,
+  "bekleidung": 70,
+  "freizeit": 55,
+  "haushalt_auto": 40
+ },
+ "ausgaben_faktor": {
+  "arm": 0.65,
+  "einfach": 1,
+  "wohlhabend": 2.0
+ },
+ "abfluss": {
+  "lebensmittel": 0.35,
+  "tabak_presse": 0.1,
+  "gaststaette": 0.1,
+  "koerperpflege": 0.1,
+  "bekleidung": 0.5,
+  "freizeit": 0.3,
+  "haushalt_auto": 0.4
+ },
+ "reichweite_m": 1200,
+ "laeden_je_art": 3,
+ "lohnkosten": 2400,
+ "lohn_netto": 1650,
+ "gewerbemiete": {
+  "klein": 900,
+  "mittel": 2500,
+  "gross": 7000
+ },
+ "gewerbemiete_grenze": [
+  4,
+  15
+ ],
+ "gewerbe_umsatz_je_platz": 3600,
+ "ruecklage_monate": 2,
+ "entnahme_anteil": 0.8,
+ "benannte_einkommen": {
+  "arbeit": 1650,
+  "rente": 1250,
+  "ohne": 850,
+  "schule": 80,
+  "zuhause": 450
+ },
+ "lager_tage": 7,
+ "melde_anteil": 0.5,
+ "mangel_max": 0.3,
+ "lieferung_von": 360,
+ "lieferung_bis": 600,
+ "wohlhabend_anteil": 0.05,
+ "wohlhabend_viertel": {
+  "Altstadt": 0.6,
+  "Nordvorstadt": 0.4
+ },
+ "arten": {
+  "kaufhalle": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.25
+    ]
+   ],
+   "waren": [
+    [
+     "Warenkorb (Platzhalter-Einheit)",
+     10.0,
+     1
+    ]
+   ],
+   "ek": 0.74,
+   "bon": 12,
+   "kette": true,
+   "lager": true
+  },
+  "supermarkt": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.25
+    ]
+   ],
+   "waren": [
+    [
+     "Warenkorb (Platzhalter-Einheit)",
+     10.0,
+     1
+    ]
+   ],
+   "ek": 0.74,
+   "bon": 12,
+   "kette": true,
+   "lager": true
+  },
+  "discounter": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.2
+    ]
+   ],
+   "waren": [
+    [
+     "Warenkorb (Platzhalter-Einheit)",
+     10.0,
+     1
+    ]
+   ],
+   "ek": 0.78,
+   "bon": 12,
+   "kette": true,
+   "lager": true
+  },
+  "baeckerei": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.1
+    ]
+   ],
+   "waren": [
+    [
+     "Brötchen",
+     0.35,
+     0.35
+    ],
+    [
+     "Mischbrot 1 kg",
+     3.98,
+     0.35
+    ],
+    [
+     "Stück Kuchen",
+     1.8,
+     0.3
+    ]
+   ],
+   "ek": 0.45,
+   "bon": 4,
+   "kette": false,
+   "lager": true
+  },
+  "fleischer": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.09
+    ]
+   ],
+   "waren": [
+    [
+     "Aufschnitt 100 g",
+     1.9,
+     0.6
+    ],
+    [
+     "Bockwurst",
+     1.6,
+     0.4
+    ]
+   ],
+   "ek": 0.6,
+   "bon": 8,
+   "kette": false,
+   "lager": true
+  },
+  "getraenke": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.04
+    ]
+   ],
+   "waren": [
+    [
+     "Kasten Bier",
+     18.0,
+     0.6
+    ],
+    [
+     "Kasten Wasser",
+     7.0,
+     0.4
+    ]
+   ],
+   "ek": 0.74,
+   "bon": 14,
+   "kette": false,
+   "lager": true
+  },
+  "getraenkemarkt": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.03
+    ]
+   ],
+   "waren": [
+    [
+     "Kasten Bier",
+     18.0,
+     0.6
+    ],
+    [
+     "Kasten Wasser",
+     7.0,
+     0.4
+    ]
+   ],
+   "ek": 0.74,
+   "bon": 14,
+   "kette": true,
+   "lager": true
+  },
+  "fischhalle": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.02
+    ]
+   ],
+   "waren": [
+    [
+     "Fisch 1 kg",
+     12.0,
+     1
+    ]
+   ],
+   "ek": 0.7,
+   "bon": 12,
+   "kette": false,
+   "lager": true
+  },
+  "spaeti": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.02
+    ],
+    [
+     "tabak_presse",
+     0.15
+    ]
+   ],
+   "waren": [
+    [
+     "Flasche Bier 0,5 l",
+     1.5,
+     0.5
+    ],
+    [
+     "Schachtel Zigaretten",
+     5.0,
+     0.5
+    ]
+   ],
+   "ek": 0.8,
+   "bon": 7,
+   "kette": false,
+   "lager": true
+  },
+  "kiosk": {
+   "kat": [
+    [
+     "tabak_presse",
+     0.75
+    ]
+   ],
+   "waren": [
+    [
+     "Schachtel Zigaretten",
+     5.0,
+     0.6
+    ],
+    [
+     "Zeitung",
+     1.5,
+     0.15
+    ],
+    [
+     "Flachmann",
+     4.5,
+     0.25
+    ]
+   ],
+   "ek": 0.85,
+   "bon": 7,
+   "kette": false,
+   "lager": true
+  },
+  "tankstelle": {
+   "kat": [
+    [
+     "tabak_presse",
+     0.1
+    ],
+    [
+     "haushalt_auto",
+     0.25
+    ]
+   ],
+   "waren": [
+    [
+     "Benzin 1 l",
+     1.6,
+     0.8
+    ],
+    [
+     "Schachtel Zigaretten",
+     5.0,
+     0.2
+    ]
+   ],
+   "ek": 0.88,
+   "bon": 30,
+   "kette": true,
+   "lager": true
+  },
+  "kneipe": {
+   "kat": [
+    [
+     "gaststaette",
+     0.33
+    ]
+   ],
+   "waren": [
+    [
+     "Bier 0,5 l",
+     3.8,
+     0.75
+    ],
+    [
+     "Korn 2 cl",
+     2.0,
+     0.25
+    ]
+   ],
+   "ek": 0.32,
+   "bon": 12,
+   "kette": false,
+   "lager": true
+  },
+  "hafenkneipe": {
+   "kat": [
+    [
+     "gaststaette",
+     0.04
+    ]
+   ],
+   "waren": [
+    [
+     "Bier 0,5 l",
+     3.5,
+     0.75
+    ],
+    [
+     "Korn 2 cl",
+     2.0,
+     0.25
+    ]
+   ],
+   "ek": 0.32,
+   "bon": 12,
+   "kette": false,
+   "lager": true
+  },
+  "gaststaette_schale": {
+   "kat": [
+    [
+     "gaststaette",
+     0.06
+    ]
+   ],
+   "waren": [
+    [
+     "Mittagessen",
+     9.5,
+     0.7
+    ],
+    [
+     "Bier 0,5 l",
+     3.5,
+     0.3
+    ]
+   ],
+   "ek": 0.35,
+   "bon": 13,
+   "kette": false,
+   "lager": true
+  },
+  "imbiss": {
+   "kat": [
+    [
+     "gaststaette",
+     0.2
+    ]
+   ],
+   "waren": [
+    [
+     "Döner oder Mahlzeit",
+     5.0,
+     0.7
+    ],
+    [
+     "Cola 0,33 l",
+     2.0,
+     0.3
+    ]
+   ],
+   "ek": 0.38,
+   "bon": 7,
+   "kette": false,
+   "lager": true
+  },
+  "currywurst": {
+   "kat": [
+    [
+     "gaststaette",
+     0.13
+    ]
+   ],
+   "waren": [
+    [
+     "Currywurst",
+     3.5,
+     0.8
+    ],
+    [
+     "Pommes",
+     2.5,
+     0.2
+    ]
+   ],
+   "ek": 0.35,
+   "bon": 5,
+   "kette": false,
+   "lager": true
+  },
+  "cafe": {
+   "kat": [
+    [
+     "gaststaette",
+     0.12
+    ]
+   ],
+   "waren": [
+    [
+     "Tasse Kaffee",
+     2.8,
+     0.5
+    ],
+    [
+     "Stück Kuchen",
+     3.2,
+     0.5
+    ]
+   ],
+   "ek": 0.3,
+   "bon": 7,
+   "kette": false,
+   "lager": true
+  },
+  "club": {
+   "kat": [
+    [
+     "gaststaette",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Eintritt",
+     10.0,
+     0.4
+    ],
+    [
+     "Getränk",
+     5.0,
+     0.6
+    ]
+   ],
+   "ek": 0.25,
+   "bon": 20,
+   "kette": false,
+   "lager": true
+  },
+  "hotel": {
+   "kat": [
+    [
+     "gaststaette",
+     0.04
+    ]
+   ],
+   "waren": [],
+   "ek": 0.2,
+   "bon": 85,
+   "kette": false,
+   "lager": false
+  },
+  "friseur": {
+   "kat": [
+    [
+     "koerperpflege",
+     0.25
+    ]
+   ],
+   "waren": [],
+   "ek": 0.1,
+   "bon": 24,
+   "kette": false,
+   "lager": false
+  },
+  "apotheke": {
+   "kat": [
+    [
+     "koerperpflege",
+     0.35
+    ]
+   ],
+   "waren": [
+    [
+     "Arznei",
+     12.0,
+     1
+    ]
+   ],
+   "ek": 0.7,
+   "bon": 12,
+   "kette": false,
+   "lager": true
+  },
+  "drogerie": {
+   "kat": [
+    [
+     "koerperpflege",
+     0.25
+    ]
+   ],
+   "waren": [
+    [
+     "Drogerieware",
+     6.0,
+     1
+    ]
+   ],
+   "ek": 0.7,
+   "bon": 10,
+   "kette": true,
+   "lager": true
+  },
+  "optiker": {
+   "kat": [
+    [
+     "koerperpflege",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Brille",
+     180.0,
+     1
+    ]
+   ],
+   "ek": 0.45,
+   "bon": 180,
+   "kette": false,
+   "lager": true
+  },
+  "sonnenstudio": {
+   "kat": [
+    [
+     "koerperpflege",
+     0.07
+    ]
+   ],
+   "waren": [],
+   "ek": 0.15,
+   "bon": 5,
+   "kette": false,
+   "lager": false
+  },
+  "klamotten": {
+   "kat": [
+    [
+     "bekleidung",
+     0.75
+    ]
+   ],
+   "waren": [
+    [
+     "Kleidungsstück",
+     49.0,
+     1
+    ]
+   ],
+   "ek": 0.55,
+   "bon": 49,
+   "kette": false,
+   "lager": true
+  },
+  "schuhe": {
+   "kat": [
+    [
+     "bekleidung",
+     0.15
+    ]
+   ],
+   "waren": [
+    [
+     "Paar Schuhe",
+     89.0,
+     1
+    ]
+   ],
+   "ek": 0.55,
+   "bon": 89,
+   "kette": false,
+   "lager": true
+  },
+  "schuhreparatur": {
+   "kat": [
+    [
+     "bekleidung",
+     0.05
+    ]
+   ],
+   "waren": [],
+   "ek": 0.15,
+   "bon": 15,
+   "kette": false,
+   "lager": false
+  },
+  "uhren": {
+   "kat": [
+    [
+     "bekleidung",
+     0.05
+    ]
+   ],
+   "waren": [
+    [
+     "Uhr",
+     120.0,
+     0.5
+    ],
+    [
+     "Batterie",
+     8.0,
+     0.5
+    ]
+   ],
+   "ek": 0.55,
+   "bon": 20,
+   "kette": false,
+   "lager": true
+  },
+  "videothek": {
+   "kat": [
+    [
+     "freizeit",
+     0.12
+    ]
+   ],
+   "waren": [],
+   "ek": 0.25,
+   "bon": 4,
+   "kette": false,
+   "lager": false
+  },
+  "buchladen": {
+   "kat": [
+    [
+     "freizeit",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Buch",
+     19.8,
+     1
+    ]
+   ],
+   "ek": 0.68,
+   "bon": 20,
+   "kette": false,
+   "lager": true
+  },
+  "mixtape": {
+   "kat": [
+    [
+     "freizeit",
+     0.05
+    ]
+   ],
+   "waren": [
+    [
+     "Kassette oder CD",
+     25.0,
+     1
+    ]
+   ],
+   "ek": 0.65,
+   "bon": 25,
+   "kette": false,
+   "lager": true
+  },
+  "elektro": {
+   "kat": [
+    [
+     "freizeit",
+     0.2
+    ]
+   ],
+   "waren": [
+    [
+     "Gerät",
+     150.0,
+     0.5
+    ],
+    [
+     "Kleinteil",
+     12.0,
+     0.5
+    ]
+   ],
+   "ek": 0.72,
+   "bon": 40,
+   "kette": false,
+   "lager": true
+  },
+  "troedel": {
+   "kat": [
+    [
+     "freizeit",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Gebrauchtes",
+     15.0,
+     1
+    ]
+   ],
+   "ek": 0.4,
+   "bon": 15,
+   "kette": false,
+   "lager": true
+  },
+  "blumen": {
+   "kat": [
+    [
+     "freizeit",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Strauß",
+     12.0,
+     1
+    ]
+   ],
+   "ek": 0.5,
+   "bon": 12,
+   "kette": false,
+   "lager": true
+  },
+  "spielhalle": {
+   "kat": [
+    [
+     "freizeit",
+     0.12
+    ]
+   ],
+   "waren": [],
+   "ek": 0.2,
+   "bon": 10,
+   "kette": false,
+   "lager": false
+  },
+  "wettbuero": {
+   "kat": [
+    [
+     "freizeit",
+     0.07
+    ]
+   ],
+   "waren": [],
+   "ek": 0.7,
+   "bon": 10,
+   "kette": false,
+   "lager": false
+  },
+  "fitness": {
+   "kat": [
+    [
+     "freizeit",
+     0.06
+    ]
+   ],
+   "waren": [],
+   "ek": 0.15,
+   "bon": 10,
+   "kette": false,
+   "lager": false
+  },
+  "boxkeller": {
+   "kat": [
+    [
+     "freizeit",
+     0.02
+    ]
+   ],
+   "waren": [],
+   "ek": 0.1,
+   "bon": 8,
+   "kette": false,
+   "lager": false
+  },
+  "tattoo": {
+   "kat": [
+    [
+     "freizeit",
+     0.03
+    ]
+   ],
+   "waren": [],
+   "ek": 0.15,
+   "bon": 120,
+   "kette": false,
+   "lager": false
+  },
+  "sexshop": {
+   "kat": [
+    [
+     "freizeit",
+     0.03
+    ]
+   ],
+   "waren": [
+    [
+     "Artikel",
+     25.0,
+     1
+    ]
+   ],
+   "ek": 0.55,
+   "bon": 25,
+   "kette": false,
+   "lager": true
+  },
+  "reisebuero": {
+   "kat": [
+    [
+     "freizeit",
+     0.06
+    ]
+   ],
+   "waren": [],
+   "ek": 0.88,
+   "bon": 600,
+   "kette": false,
+   "lager": false
+  },
+  "baumarkt": {
+   "kat": [
+    [
+     "haushalt_auto",
+     0.3
+    ]
+   ],
+   "waren": [
+    [
+     "Baumarktware",
+     15.0,
+     1
+    ]
+   ],
+   "ek": 0.66,
+   "bon": 25,
+   "kette": true,
+   "lager": true
+  },
+  "werkstatt": {
+   "kat": [
+    [
+     "haushalt_auto",
+     0.25
+    ]
+   ],
+   "waren": [],
+   "ek": 0.35,
+   "bon": 150,
+   "kette": false,
+   "lager": false
+  },
+  "reifen": {
+   "kat": [
+    [
+     "haushalt_auto",
+     0.08
+    ]
+   ],
+   "waren": [
+    [
+     "Reifen",
+     90.0,
+     1
+    ]
+   ],
+   "ek": 0.66,
+   "bon": 90,
+   "kette": false,
+   "lager": true
+  },
+  "waschsalon": {
+   "kat": [
+    [
+     "haushalt_auto",
+     0.12
+    ]
+   ],
+   "waren": [],
+   "ek": 0.25,
+   "bon": 6,
+   "kette": false,
+   "lager": false
+  },
+  "autohaendler": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "spedition": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "schlosserei": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "bootswerft": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "schrottplatz": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "fahrschule": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "pfandhaus": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "post": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": true,
+   "lager": false,
+   "gewerbe": true
+  },
+  "bank": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": true,
+   "lager": false,
+   "gewerbe": true
+  },
+  "amt": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": true,
+   "lager": false,
+   "gewerbe": true
+  },
+  "jugendtreff": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  },
+  "lager": {
+   "kat": [],
+   "waren": [],
+   "ek": 0,
+   "bon": 0,
+   "kette": false,
+   "lager": false,
+   "gewerbe": true
+  }
+ }
+}
