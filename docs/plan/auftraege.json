@@ -22849,7 +22849,159 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 2 aus gamedesign-1125.md Abschnitt 4 auf dem Geld-Kern (Paket 1). Lieferungen in diesem Lauf als Aufträge mit Lieferzeit (Lkw unsichtbar); sichtbare Lkw auf dem Spurnetz als Paket 2b im nächsten Lauf (Entscheidung nach Vorschlag, kippbar: ein Paket fertig statt zwei halb).",
-   "anforderungen": [],
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wirtschaft-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Quellen-Abgleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wirtschaft-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Wirtschaft (Waren, Lager, Kasse, Preise, Lohn, Miete, Hintergrund je Haus, Benannte kaufen, Wohlhabende) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-wirtschaft.cjs",
+       "erwartet": [
+        "ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Geld entsteht und vergeht nur an benannten Quellen, keine negative Kasse, 30 Spieltage stabil",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wirtschaft-gd.md",
+       "enthaelt": [
+        "Geldmenge in der Stadt 47,3 → 45,9 → 45,7 Mio. DM"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Lkw-Lieferungen auf dem Spurnetz",
+     "status": "teilweise",
+     "fehlt": "Lieferung als Ereignis mit Lieferzeit und Bezahlung gebaut und geprüft (W3); sichtbare Lkw im Verkehr folgen als Paket 2b im nächsten Lauf"
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Wirtschaft – …“, Ladetest (Prüfsumme Seite = Node)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-w && cd /tmp/abn-w && node /home/claude/theblock/test/k3-wirtschaft-welt.cjs",
+       "erwartet": [
+        "WIRTSCHAFT-WELT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-g && cd /tmp/abn-g && node /home/claude/theblock/test/k3-geld-welt.cjs",
+       "erwartet": [
+        "GELD-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wirtschaft-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben:"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 2",
+        "Paket 2b",
+        "Test: Wirtschaft – Kneipe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich die Wirtschaft im Spiel anfühlt",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei"
+    }
+   ],
    "gelesen": {
     "docs/plan/gamedesign-1125.md": {
      "zitat": "Tiefe: **Waren mit Lager**: Läden mit Lager und Kasse, Lkw liefern auf dem Spurnetz, Preise steigen bei Mangel; Grundwert echte Preise 1996 (`daten/preise.json`).",
@@ -22899,7 +23051,9 @@
     "f4": "test/k3-wirtschaft.cjs (W1–W10) vor dem Kern; Ausgangswert: Kern fehlt → alle fehlen (art/karte3/wirtschaft-ausgangswert.txt).",
     "f5": "Rechenkern ohne Bild; Probe-Spieldatei mit Laden-Zetteln und Sprungpunkten „Test: Wirtschaft – …“; Langlauf-Kennzahlen im Bauzettel.",
     "f6": "Kleinster Schritt: Daten + Kern + Test; dann Probe. Nicht angefasst: Hauptspieldatei, Generator, bevoelkerung.json, laeden.json, src/k3/fahren.js."
-   }
+   },
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 13:00): hoch – Kinder zahlten Miete, Verkauf an geschlossenen Tagen, Umsatz je Laden unplausibel, Zeitsprung abgeschnitten; mittel – Dienstleister ohne Wareneinsatz, Gruppen, Tabelle ≠ Bauzettel, Post-Gebühren, Lohn nach Kosten; 9 von 12 eigenen Fehlervarianten grün. Alles behoben außer sichtbaren Lkw (Paket 2b); Prüfung W11–W18 neu, 48 Mutationen (bauzettel-wirtschaft-gd.md, Abschnitt „Zweiter Prüfer“).",
+   "status": "fertig (Probe), Lkw offen"
   }
  ]
 }

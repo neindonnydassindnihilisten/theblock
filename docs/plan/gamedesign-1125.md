@@ -80,6 +80,19 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.**
 - **Geldautomaten als Plätze** im Fundament (Art `geldautomat`, ein Platz), damit Leute später anstehen. Quelle: re3-studie.md R22.
 - **Orte:** je ein Automat an der Tür der drei Banken und der Post der Karte (4). Nach Quellen wären es für 82 592 Bewohner rund 30–38 Automaten und 30–34 Bankstellen – Frage an den Projektinhaber im Schlussbericht (mehr Banken in der Karte?).
 
+### Wahlen Lauf 2 – Paket Wirtschaft I (25.11.2026, 12:21–13:26; Bauzettel `bauzettel-wirtschaft-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Lkw sichtbar erst im nächsten Lauf (Paket 2b);** in diesem Lauf ist die Lieferung ein Ereignis mit Lieferzeit (nächster Tag 6–10 Uhr, sonntags keine, bezahlt bei Lieferung). Grund: ein Paket fertig statt zwei halb.
+- **Hintergrund je Haus:** Einkommen, Miete und feste Ausgaben im Monatstakt, Einkäufe täglich bei den 3 nächsten Läden jeder Gruppe (bis 1 200 m, Gewicht 1/Entfernung); was die Läden der Stadt nicht schaffen oder nicht haben, geht nach auswärts. Quelle: Einkommen und Miete nach bevoelkerung.md (taz 1997) und DIW 21/97.
+- **Kapazität je Laden** nach Arbeitsplätzen (z. B. Lebensmittel 25 000 DM je Platz und Monat). Grund: die Karte hat für 82 592 Bewohner wenige Läden; ohne Grenze bekam die eine Kaufhalle 2 Mio. DM im Monat (zweiter Prüfer).
+- **Ketten** (Supermarkt-Arten, Drogerie, Baumarkt, Tankstelle, Getränkemarkt) schicken den Gewinn nach auswärts, **Einzelläden** an die Bewohner der Stadt. Quelle: immobilien.md („Ketten nicht kaufbar“).
+- **Benannte wirtschaften als Teil eines Haushalts:** Lohn, Rente, Geld vom Amt kommen monatlich; Miete und feste Kosten zahlen nur die mit eigener Wohnung (Arbeit, Rente, ohne Arbeit), Schüler bekommen Taschengeld, „zu Hause“ Haushaltsgeld; wer im Laden der Karte arbeitet, wird vom Laden bezahlt. Bei jedem Besuch aus dem Tagesplan ein Kauf (Bon der Laden-Art).
+- **Wohlhabende:** ganze Häuser in Altstadt (60 %) und Nordvorstadt (40 %), 4,96 % der Bewohner; Einkommen 3 600 DM je Kopf. „Wohlhabende wohnen nicht auf der Karte“ (bevoelkerung.md 4.5) ist damit überholt.
+- **Lohnkosten 3 000 DM** je Platz (1 650 DM netto), Gewerbemiete 900/2 500/7 000 DM; Gewerbe ohne Laufkundschaft (Werkstatt, Spedition, Hafen, Hotel, Bank, Post …) lebt von Umsatz von auswärts.
+- **Sparen:** Häuser halten höchstens einen Monat Ausgaben und Miete, Benannte Bargeld bis 1 und Erspartes bis 2 Monatseinkommen; darüber geht es nach auswärts (Sparbuch). Grund: gemessen im Langlauf, sonst wächst die Geldmenge ohne Ende.
+- **Gebühren der Geldautomaten** (Paket 1) gehen monatlich an den Laden der Bank bzw. der Post.
+- **Vorspulen** rechnet jede Minute nach (40 Tage ≈ 1,3 s).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

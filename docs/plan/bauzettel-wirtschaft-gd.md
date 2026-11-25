@@ -34,7 +34,7 @@ Auftrag 2026-11-25-1221-gamedesign (bezug 2026-11-25-1056). Zweig `claude/gamede
 | Polizei/NPC (später) | Kasse als Beute eines Überfalls (`buche`) | – | später |
 
 ## 4. Regeln mit Zahlen
-(Stand nach dem zweiten Prüfer, 25.11., 13:2x; Werte in `daten/wirtschaft.json`. Herkunft je Zeile; **A** = Annahme ohne Quelle, im Langlauf gemessen und abstimmbar)
+(Stand nach dem zweiten Prüfer, 25.11., 13:26; Werte in `daten/wirtschaft.json`. Herkunft je Zeile; **A** = Annahme ohne Quelle, im Langlauf gemessen und abstimmbar)
 | Regel | Wert | Herkunft |
 |---|---|---|
 | Spielmonat | 30 Spieltage | gamedesign-1125.md, Nachtrag 11:21 |
@@ -100,5 +100,12 @@ W1–W10 grün, alle Mutationen rot; Langlauf 3 Monate mit Kennzahlen (Umsatz je
 ## Quellen-Abgleich
 Abgeglichen am 25.11.2026 (Lauf 2): Leseliste des Systems „wirtschaft“ gelesen (gamedesign-1125.md, erfahrungen.md 8–11 und 13–14, verbindungen.md 1–10, bevoelkerung.md ganz, immobilien.md ganz, bauzettel-geld-gd.md, re3-studie.md, gta2-studie.md, vorbilder.md, pruefer-vorlage.md). Register: **R36** („Läden als Datei: Preise, Arten, Waren“) ist drin (`daten/wirtschaft.json` → `arten`); R20 (Garagen, Pickups) und R35 (Ein- und Ausgänge, Innenräume) offen – nicht Teil dieses Pakets.
 
-## Ergebnis
-(folgt)
+## Ergebnis (25.11.2026, 13:26)
+- `test/k3-wirtschaft.cjs`: **17 von 17 Prüfungen, 53 von 53 Gegenproben** (48 Mutationen des Kerns, 5 verfälschte Datensätze). Ausgangswert vor dem Kern: `art/karte3/wirtschaft-ausgangswert.txt` (2 von 10, Kern fehlt). Laufzeit rund 6 Minuten mit allen Gegenproben; ein Spieltag der ganzen Stadt rund 33 ms.
+- **Langlauf 91 Spieltage (3 Monate):** Geldmenge in der Stadt 47,3 → 45,9 → 45,7 Mio. DM (größte Änderung 3 %); Zufluss von auswärts 418 Mio. DM, Abfluss 332 Mio. DM (Differenz = Geldmenge); 8 948 Lieferungen, kein Laden länger als 3 Tage mit leerem Fach; 18 von 327 Läden „in Not“ (Kasse unter einem Monat Fixkosten – Kandidaten für Paket 3, Pleite); Benannte: 219 388 Besuche, 200 494 Käufe, 18 894 „kein Geld“ (8,6 %, vor allem ohne Arbeit), „zu“ 0, „leer“ 0; Miete und Kosten unbezahlt 3 024 DM; über die Kapazität der Läden hinaus 49,9 Mio. DM nach auswärts (die Karte hat wenige Läden für 82 592 Bewohner).
+- **Umsatz je Laden und Monat** (Auswahl): Kaufhalle 375 000, Supermarkt 257 000, Discounter 208 000, Bäckerei 84 000, Fleischer 81 000, Kiosk 62 000, Späti 69 000, Kneipe 24 000, Imbiss 23 000, Friseur 24 000, Schuhe 59 000, Baumarkt 400 000 DM.
+- **Probe-Spieldatei** `dist/der-block-karte3-probe-gamedesign.html` (13,0 MB): Ladetest `test/k3-wirtschaft-welt.cjs` ok – Prüfsumme des Probelaufs (7 Spieltage) in der Seite = Node, Daten gleich, drei Sprungpunkte „Test: Wirtschaft – Kiosk / Supermarkt / Kneipe“ mit Laden-Zettel, „Lager leeren“ hebt den Preis um 30 %, nach einem Tag ist geliefert. Geld-Ladetest weiter ok. Hauptspieldatei byte-gleich.
+
+## Zweiter Prüfer (25.11., rund 13:00, eigener Agent)
+**Befunde (hoch):** Schüler und „zu Hause“ zahlten volle Miete (100 % bzw. 96 % „kein Geld“); Läden verkauften an geschlossenen Tagen (505 Fälle); Umsatz je Laden unplausibel (eine Kaufhalle 2 Mio. DM im Monat, Hotel lebte von Einwohnern); Zeitsprünge über 2 Tage still abgeschnitten. **Mittel:** Dienstleister ohne Wareneinsatz; Supermarkt-Anteil auf drei Arten statt einer Gruppe; Tabelle und Bauzettel uneinheitlich; Gebühren der Post flossen nie ab; Kosten der Benannten vor dem Lohn, Fehlbeträge nicht gezählt; Lkw fehlen. **Gering:** Lohnkosten zu niedrig; Gewerbe ohne Stadtkundschaft; Käufe der Benannten nicht im Absatz; Rundungsverlust. **Prüfer-Lücken:** 9 von 12 eigenen Fehlervarianten blieben grün (Rundung, Reichweite, Zahl der Läden, Gewicht, Sparen, Mangel-Preis für Benannte, Warenanteile, starres Soll, Bankgebühren), dazu Lieferfenster, Verkauf trotz Schließung, Zeitsprung, Wareneinsatz ungeprüft; W5 schwächer als der Bauzettel.
+**Behoben:** alle hohen und mittleren Befunde außer den Lkw (Paket 2b) – Haushalt statt Kopf, Verkauf nur an Öffnungstagen, Kapazität je Platz, Hotel als Gewerbe, Gruppen, Wareneinsatz, Bauzettel = Tabelle (Abschnitt 4 neu), Bank über `geld-orte.json`, Lohn vor Kosten mit Zähler, Lohnkosten 3 000 DM, Käufe der Benannten im Absatz, Rundungsrest bleibt, Zeitsprung vollständig; alle 9 Fehlervarianten und die übrigen Lücken haben jetzt eine Mutation und eine Prüfung (W11–W18), W5 so streng wie der Bauzettel. **Offen:** Lkw sichtbar (Paket 2b); Autohändler, Fahrschule, Pfandhaus ohne Stadtkundschaft (vereinfacht); Benannte kaufen nur die erste Ware eines Ladens.

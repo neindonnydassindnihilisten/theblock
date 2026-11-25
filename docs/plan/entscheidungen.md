@@ -1823,3 +1823,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 25.11.2026, 12:01 – Gamedesign-Lauf 1: Paket Geld als Probe (Auftrag 2026-11-25-1135-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Kern `src/k3/geld.js`, Prüfung `test/k3-geld.cjs` (17 Prüfungen, 37 Gegenproben, davon 31 Mutationen des Kerns), Probe-Spieldatei `dist/der-block-karte3-probe-gamedesign.html` mit drei Sprungpunkten „Test: Geld – …“. Hauptspieldatei und Zweig claude/karte3 unverändert.
 - Alle eigenen Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 1“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F65 (Gegenproben nur am Zustand) nach dem zweiten Prüfer.
+
+## 25.11.2026, 13:26 – Gamedesign-Lauf 2: Paket Wirtschaft I als Probe (Auftrag 2026-11-25-1221-gamedesign)
+- Kern `src/k3/wirtschaft.js` auf dem Geld-Kern, Tabellen `daten/wirtschaft.json`, Prüfung `test/k3-wirtschaft.cjs` (17 Prüfungen, 48 Mutationen, 5 Datenfehler), Probe-Spieldatei mit „Test: Wirtschaft – Kiosk / Supermarkt / Kneipe“. Sichtbare Lkw: Paket 2b.
+- Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 2“ (entschieden nach Vorschlag, 25.–27.11., kippbar).
