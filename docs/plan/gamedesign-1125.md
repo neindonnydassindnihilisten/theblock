@@ -58,6 +58,7 @@ Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte
 ### Bekannte Lücken, die die Läufe selbst lösen (Vorschlag, kippbar)
 - Kampf ist nicht dabei: Festnahme zieht „Waffen und Ware“ aus einem **Platzhalter-Inventar** ein; Uniformen bekommt man ohne Kampf (z. B. aus einem abgestellten Einsatzwagen, einer Wäscherei oder der Wache), solange es keinen Kampf gibt.
 - Jobs und Aufstieg sind nicht dabei: Geld kommt in der Probe aus Überfällen, Schutzgeld, eigenen Betrieben und einem Entwickler-Schalter „Geld dazu“.
+- Fahren bleibt Sache des Fahren-Chats: `src/k3/fahren.js` wird in diesen Läufen **nicht geändert** (Antwort 25.11., 11:27: „Das Fahren kann man doch später noch bauen“). Die neuen Systeme nutzen vom Auto nur Lage, Tempo, Insassen, Farbe und Ein-/Aussteigen; Fahrgefühl, Drift und Fassung 8 sind kein Thema.
 - Figuren sind Puppen: Kleidung und Beschreibung sind Daten (Farbe der Jacke, Art); sichtbar höchstens als Farbe der Puppe.
 
 Weitere Wahlen der Läufe („entschieden nach Vorschlag, 25.–27.11., kippbar“) werden hier angehängt, je mit Grund und Quelle.
