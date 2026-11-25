@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/npc.js fehlt (Cannot find module '/home/claude/theblock/src/k3/npc.js')
+  ✗ N1 nur wer wahrnehmen kann – fehlt
+  ✗ N2 Wände – fehlt
+  ✗ N3 Reaktion je Typ – fehlt
+  ✗ N4 Bewegung – fehlt
+  ✗ N5 Rückkehr – fehlt
+  ✗ N6 Zeugen – fehlt
+  ✗ N7 Panik endet – fehlt
+  ✗ N8 Auto – fehlt
+  ✗ N9 Läufer unberührt – fehlt
+  ✗ N10 Gleichlauf und Daten – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt

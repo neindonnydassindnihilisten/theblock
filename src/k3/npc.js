@@ -1,0 +1,235 @@
+// THE BLOCK – NPC I für Karte 3: Ereignisse wahrnehmen (sehen, hören), Reaktionen je Typ, Zeugen (Gamedesign-Lauf 5, 25.11.2026, Auftrag 2026-11-25-2121-gamedesign;
+// Bauzettel docs/plan/bauzettel-npc-gd.md). Läuft ohne Bild in Node und im Browser, Stufe 'leute' direkt nach den Läufern (src/k3/fuss.js), eigener Zufallsstrang 'npc'.
+// Arbeitet auf den Läufern von fuss.js, ohne die Datei zu ändern: setzt nur Tempo (v) und Richtung (vor, s – ortsgleich) und hängt sich an der Instanz in weiter() und lage() ein.
+// Vorbilder: GTA 3 (Angst, Jähzorn, Gesetzestreue je Figur; „Waffe in Sicht: ängstlich und gesetzestreu → fliehen oder melden; jähzornig → angreifen“; Ausweichen vor Autos),
+// San Andreas (Ereignisse mit Rang, Entscheidungstabellen, „panische Person gesehen“, Rückkehr zum Alltag von selbst) – re3-studie.md 7.2, 11, 12. Kein Code aus alt/.
+// Alle Zahlen: entschieden nach Vorschlag, 25.–27.11., kippbar (Bauzettel Abschnitt 4).
+(function (wurzel) {
+  'use strict';
+  // Ereignisse, die Leute wahrnehmen: Hörweite und Sichtweite (m), Schwere 1–3 (Rang), Klasse (verbrechen → Zeugen)
+  const ARTEN = {
+    ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' },
+    schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
+    schutzgeld_abgeholt: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
+    geld_ueberfall_spieler: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' },
+    streit: { hoeren: 25, sehen: 30, schwere: 1, klasse: 'streit' },
+    gefahr: { hoeren: 60, sehen: 60, schwere: 3, klasse: 'gefahr' },
+    panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' }
+  };
+  const REGELN = {
+    blickfeld_grad: 100, rundum_m: 3, nacht_von: 21, nacht_bis: 6, nacht_faktor: 0.6, wand_hoeren: 0.5, beschreibung_m: 25,
+    dauer: { schauen: [2, 4], gaffen: [15, 40], fliehen: [8, 15], melden: [60, 60], einmischen: [40, 40] }, einmischen_steht_s: 20, einmischen_nah_m: 5,
+    fliehen_v: [3.5, 5], fliehen_v_alt: 2.2, melden_v: 1.8, einmischen_v: 1.4, tuer_nah_m: 25, tuer_anteil: 0.4,
+    streit_k: 2, alt_angst: 15, streuung: 15,
+    auto: { v_min: 4, umkreis_m: 15, vorlauf_s: 1.5, nah_m: 2.5, hoeren_m: 12, dauer_s: 3, schwere: 2 },
+    panik_reichweite: 20, panik_dauer: 5
+  };
+  // Gruppen der Belegung (San Andreas) → Angst, Jähzorn, Gesetzestreue [Mann, Frau] nach GTA Vice City pedstats.dat (Zuordnung nach typen.md, Vorschlag)
+  const PROFIL = {
+    'Arbeiter': [[30, 70, 50], [30, 70, 50]],                 // TOUGH_GUY / TOUGH_GIRL
+    'Geschäftsleute': [[35, 60, 60], [30, 60, 60]],           // SUIT_GUY / SUIT_GIRL
+    'Nachtschwärmer': [[45, 30, 30], [45, 30, 30]],           // STREET_GUY / STREET_GIRL
+    'Landleute': [[65, 30, 70], [65, 30, 70]],                // SENSIBLE_GUY / SENSIBLE_GIRL
+    'Strandleute': [[52, 60, 60], [59, 30, 30]],              // BEACH_GUY / BEACH_GIRL
+    'Parkleute': [[40, 10, 40], [80, 10, 40]],                // OLD_GUY / OLD_GIRL
+    'Wohlhabende': [[35, 60, 60], [30, 60, 60]],              // SUIT
+    'Normale': [[65, 30, 70], [65, 30, 70]],                  // SENSIBLE
+    'Arme': [[45, 30, 30], [45, 30, 30]],                     // STREET
+    'Prostituierte': [[40, 20, 40], [40, 20, 40]],            // PROSTITUTE
+    'Kriminelle': [[30, 55, 10], [30, 55, 10]]                // CRIMINAL
+  };
+  const BEWEGT = { fliehen: 1, melden: 1, einmischen: 1 }, STEHT = { gaffen: 1, schauen: 1 };
+  const ZELLE = 16;
+
+  class Npc {
+    constructor(F, o = {}) {
+      this.F = F; this.o = o; this.R = REGELN; this.daten = o.daten; this.beleg = o.beleg; this.gegend = o.gegend || (() => 'Wohnen normal');
+      this.r = new Map(); this.zeugen = []; this.warte = []; this.welt = null; this.saat = 1; this.runde = 0; this.sp_alt = null;
+      this.z = { ereignisse: 0, wahrgenommen: 0, reaktionen: 0, je: {}, ausweichen: 0, panik: 0, zeugen: 0, melden: 0 };
+      // Wände in einem Gitter (Grundrisse der Körper am Boden, art/karte3/npc-daten.json)
+      this.git = new Map();
+      for (const p of (this.daten && this.daten.waende) || []) for (let i = 0; i < p.length; i++) {
+        const a = p[i], b = p[(i + 1) % p.length];
+        for (let gx = Math.floor(Math.min(a[0], b[0]) / ZELLE); gx <= Math.floor(Math.max(a[0], b[0]) / ZELLE); gx++)
+          for (let gy = Math.floor(Math.min(a[1], b[1]) / ZELLE); gy <= Math.floor(Math.max(a[1], b[1]) / ZELLE); gy++) { const k = gx * 100003 + gy; (this.git.get(k) || this.git.set(k, []).get(k)).push([a[0], a[1], b[0], b[1]]); }
+      }
+      // Haken an der Instanz der Läufer (fuss.js bleibt unverändert): Wahl am Knoten und Blickrichtung
+      const weiter0 = F.weiter.bind(F), lage0 = F.lage.bind(F); this.lage0 = lage0;
+      F.weiter = (m, k) => { if (m.seite_npc !== undefined) { m.seite = m.seite_npc; delete m.seite_npc; } const r = this.r.get(m.nr); return r && BEWEGT[r.art] && !r.da ? this.weg(m, k, r) : weiter0(m, k); };
+      F.lage = m => {
+        const q = lage0(m), r = this.r.get(m.nr);
+        if (r && (STEHT[r.art] || (r.art === 'einmischen' && r.da)) && F.K[m.e][2] !== 'uebergang' && Math.hypot(r.x - q.x, r.y - q.y) > 0.01) q.a = Math.atan2(r.y - q.y, r.x - q.x);
+        return q;
+      };
+    }
+    verbinde(welt) { this.welt = welt; this.saat = welt.saat; welt.ereignisse.hoere(e => this.warte.push(e), Object.keys(ARTEN)); }
+    // ---------- Sicht: freie Strecke, keine Wand dazwischen ----------
+    frei(ax, ay, bx, by) {
+      const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 4) + 1, ges = new Set(), rx = bx - ax, ry = by - ay;
+      for (let i = 0; i <= n; i++) {
+        const cx = Math.floor((ax + rx * i / n) / ZELLE), cy = Math.floor((ay + ry * i / n) / ZELLE);
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+          const k = (cx + dx) * 100003 + cy + dy; if (ges.has(k)) continue; ges.add(k);
+          for (const c of this.git.get(k) || []) {
+            const sx = c[2] - c[0], sy = c[3] - c[1], den = rx * sy - ry * sx; if (Math.abs(den) < 1e-12) continue;
+            const t = ((c[0] - ax) * sy - (c[1] - ay) * sx) / den, u = ((c[0] - ax) * ry - (c[1] - ay) * rx) / den;
+            if (t > 1e-6 && t < 1 - 1e-6 && u >= 0 && u <= 1) return false;
+          }
+        }
+      }
+      return true;
+    }
+    nacht(stunde) { return stunde >= this.R.nacht_von || stunde < this.R.nacht_bis; }
+    // was eine Figur an Ort q (mit Blick q.a) von einem Ereignis der Art art am Ort (ox, oy) wahrnimmt
+    nimmt_wahr(q, ox, oy, art, stunde) {
+      const A = ARTEN[art], d = Math.hypot(ox - q.x, oy - q.y), sw = A.sehen * (this.nacht(stunde) ? this.R.nacht_faktor : 1);
+      if (d > Math.max(sw, A.hoeren)) return { sah: false, hoerte: false, d };
+      let w = Math.atan2(oy - q.y, ox - q.x) - q.a; w = Math.abs(Math.atan2(Math.sin(w), Math.cos(w))) * 180 / Math.PI;
+      const f = this.frei(q.x, q.y, ox, oy);
+      return { sah: d <= sw && (d <= this.R.rundum_m || w <= this.R.blickfeld_grad) && f, hoerte: d <= A.hoeren * (f ? 1 : this.R.wand_hoeren), d };
+    }
+    // ---------- Eigenschaften je Läufer (fest je Läufer und Saat; nutzt nicht den Zufallsstrang) ----------
+    ziehe_gruppe(gegend, werktag, fenster, schluessel) {
+      const G = this.beleg && this.beleg.gegenden[gegend], z = G ? (werktag ? G.werktag : G.wochenende)[fenster].slice(6) : null;
+      const s = z ? z.reduce((a, b) => a + b, 0) : 0; if (!s) return 'Normale';
+      let u = wurzel.K3.wuerfel(this.saat, 'npc-gruppe', schluessel) * s;
+      for (let i = 0; i < z.length; i++) { u -= z[i]; if (u < 0) return this.beleg.gruppen[i]; }
+      return this.beleg.gruppen[z.length - 1];
+    }
+    profil(m) {
+      if (m.npc) return m.npc;
+      const W = wurzel.K3.wuerfel, q = this.lage0(m), U = this.welt ? this.welt.uhr : { werktag: true, fenster: 6 };
+      const gruppe = this.ziehe_gruppe(this.gegend(q.x, q.y), U.werktag, U.fenster, m.nr), frau = W(this.saat, 'npc-frau', m.nr) < 0.5, b = (PROFIL[gruppe] || PROFIL.Normale)[frau ? 1 : 0];
+      const A = this.daten && this.daten.alter ? this.daten.alter : { jung: 0.15, alt: 0.2 }, ua = W(this.saat, 'npc-alter', m.nr);
+      const alter = gruppe === 'Parkleute' ? 'alt' : ua < A.jung ? 'jung' : ua > 1 - A.alt ? 'alt' : 'mittel';
+      const st = k => (W(this.saat, 'npc-' + k, m.nr) * 2 - 1) * this.R.streuung, cl = v => Math.max(0, Math.min(100, Math.round(v)));
+      m.npc = { gruppe, frau, alter, angst: cl(b[0] + st('angst') + (alter === 'alt' ? this.R.alt_angst : 0)), jaehzorn: cl(b[1] + st('jaehzorn')), gesetz: cl(b[2] + st('gesetz')) };
+      return m.npc;
+    }
+    // ---------- Wahl der Reaktion (Entscheidungstabelle als Gewichte) ----------
+    gewichte(p, art, w) {
+      const A = ARTEN[art], alt = p.alter === 'alt', g = {};
+      if (A.klasse === 'panik') { g.fliehen = p.angst * 0.8; g.gaffen = (100 - p.angst) * 0.2; g.schauen = 30; g.ignorieren = 20; return g; }
+      if (A.klasse === 'streit') {
+        g.einmischen = alt ? 0 : (p.jaehzorn * 0.5 + (100 - p.angst) * 0.5) * this.R.streit_k; g.gaffen = (100 - p.angst) * 0.5; g.fliehen = p.angst * 0.2; g.schauen = 20; g.ignorieren = 25 + (w.sah ? 0 : 20);
+        return g;
+      }
+      const s = A.schwere, nah = 1 - Math.min(1, w.d / A.sehen);
+      g.fliehen = p.angst * s / 3 * (0.5 + nah);
+      g.melden = A.klasse === 'verbrechen' ? p.gesetz * 0.5 * (w.sah ? 1 : 0.6) : 0;
+      g.einmischen = alt ? 0 : p.jaehzorn * (1 - p.angst / 100) * [1, 0.8, 0.6][s - 1] * 0.8;
+      g.gaffen = (100 - p.angst) * 0.4 * (s >= 3 ? 0.5 : 1); g.schauen = 20; g.ignorieren = s === 1 ? 30 : 5;
+      return g;
+    }
+    wahl(p, art, w) { const g = this.gewichte(p, art, w), paare = Object.entries(g).filter(e => e[1] > 0); return this.zufall.gewichtet(paare); }
+    // ---------- Ereignis verarbeiten: erst alle wahrnehmen, dann melden (Protokoll), dann reagieren ----------
+    verarbeite(e) {
+      const A = ARTEN[e.art], L = e.daten && e.daten.laden && this.daten && this.daten.laeden ? this.daten.laeden[e.daten.laden] : null;
+      const ort = e.von === 'betriebe' && L ? [L[0], L[1]] : [e.x, e.y], stunde = this.welt.uhr.stunde, liste = [];
+      this.z.ereignisse++;
+      for (const m of this.F.leute) {
+        if (e.art === 'panik' && e.daten && e.daten.nr === m.nr) continue;
+        const q = this.F.lage(m), w = this.nimmt_wahr(q, ort[0], ort[1], e.art, stunde); if (!w.sah && !w.hoerte) continue;
+        const cur = this.r.get(m.nr), reaktion = cur && cur.schwere >= A.schwere ? 'beschaeftigt' : this.wahl(this.profil(m), e.art, w);
+        liste.push({ m, q, nr: m.nr, sah: w.sah, hoerte: w.hoerte, d: w.d, reaktion });
+      }
+      if (this.o.protokoll) this.o.protokoll(e, ort, liste.map(l => ({ nr: l.nr, sah: l.sah, hoerte: l.hoerte, d: l.d, reaktion: l.reaktion })));
+      for (const l of liste) {
+        this.z.wahrgenommen++;
+        if (A.klasse === 'verbrechen') {
+          this.zeugen.push({ ereignis: e.nr, art: e.art, nr: l.nr, sah: l.sah, hoerte: l.hoerte, d: Math.round(l.d * 10) / 10, beschreibung: l.sah && l.d <= this.R.beschreibung_m, reaktion: l.reaktion, will_melden: l.reaktion === 'melden', x: l.q.x, y: l.q.y, t: this.welt.uhr.t });
+          this.z.zeugen++;
+          if (l.reaktion === 'melden') { this.z.melden++; this.welt.ereignisse.melde('zeuge_will_melden', { x: l.q.x, y: l.q.y, reichweite: 0, dauer: 60, von: 'npc', daten: { ereignis: e.nr, art: e.art, nr: l.nr, beschreibung: l.sah && l.d <= this.R.beschreibung_m } }); }
+        }
+        if (l.reaktion === 'ignorieren' || l.reaktion === 'beschaeftigt') continue;
+        this.starte(l.m, l.reaktion, A.schwere, ort, e.nr);
+        if (l.reaktion === 'fliehen' && A.klasse !== 'panik') { this.z.panik++; this.welt.ereignisse.melde('panik', { x: l.q.x, y: l.q.y, reichweite: this.R.panik_reichweite, dauer: this.R.panik_dauer, von: 'npc', daten: { ursprung: e.nr, nr: l.nr } }); }
+      }
+    }
+    starte(m, art, schwere, ort, ev, dauer = null) {
+      const alt = this.r.get(m.nr), v0 = alt ? alt.v0 : m.v, p = this.profil(m), D = this.R.dauer[art], z = this.zufall;
+      const v = art === 'fliehen' ? (p.alter === 'alt' ? this.R.fliehen_v_alt : z.zwischen(this.R.fliehen_v[0], this.R.fliehen_v[1])) : art === 'melden' ? Math.max(v0, this.R.melden_v) : art === 'einmischen' ? Math.max(v0, this.R.einmischen_v) : 0;
+      const q = this.lage0(m), r = { art, ev, schwere, x: ort[0], y: ort[1], t: 0, dauer: dauer ?? z.zwischen(D[0], D[1]), v0, v, da: false, nah: Math.hypot(q.x - ort[0], q.y - ort[1]) <= this.R.tuer_nah_m };
+      this.r.set(m.nr, r); this.z.reaktionen++; this.z.je[art] = (this.z.je[art] || 0) + 1;
+      // umdrehen, wenn die Richtung nicht passt (ortsgleich: s = Länge − s); nie auf einem Übergang
+      const K = this.F.K[m.e];
+      // nur auf Gehweg und Weg (dort hält der Läufer seine Seite m.seite; auf Ecke und Tür liegt er fest 0,3 m daneben); die Seite wird gespiegelt, damit er am Ort bleibt, und am nächsten Knoten zurückgesetzt
+      if (BEWEGT[art] && (K[2] === 'gehweg' || K[2] === 'weg') && m.s < K[3]) {
+        const hin = Math.cos(q.a) * (ort[0] - q.x) + Math.sin(q.a) * (ort[1] - q.y);          // > 0: geht auf den Ort zu
+        if ((art === 'einmischen') ? hin < 0 : hin > 0) { m.vor = !m.vor; m.s = Math.max(0, K[3] - m.s); if (m.seite_npc === undefined) m.seite_npc = m.seite; m.seite = -m.seite; }
+      }
+      this.setze(m, r);
+    }
+    setze(m, r) { m.v = STEHT[r.art] || (r.art === 'einmischen' && r.da) ? (this.F.K[m.e][2] === 'uebergang' ? r.v0 : 0) : r.v; }
+    // Wahl am Knoten während einer Reaktion: weg vom Ort (fliehen, melden) oder hin (einmischen); fliehen nah am Ort gern ins Haus
+    weg(m, k, r) {
+      const F = this.F, alle = F.nb[k].filter(i => i !== m.e); if (!alle.length) return { e: m.e, vor: !m.vor };
+      // Punkt auf der Kante, ein Stück vom Knoten weg (fliehen: 10 m; einmischen: so weit, wie der Ort vom Knoten entfernt ist) – die Kante als Ganzes kann am Ort vorbeiführen
+      const K0 = F.P[k], dk = Math.hypot(K0[0] - r.x, K0[1] - r.y);
+      const ende = i => { const e = F.K[i], Z = F.P[e[0] === k ? e[1] : e[0]], l = Math.max(0.01, Math.hypot(Z[0] - K0[0], Z[1] - K0[1])), s = Math.min(l, r.art === 'einmischen' ? dk : 10) / l; return [K0[0] + (Z[0] - K0[0]) * s, K0[1] + (Z[1] - K0[1]) * s]; };
+      if (r.art === 'fliehen' && r.nah) { const t = alle.filter(i => F.K[i][2] === 'tuer'); if (t.length && this.zufall.zahl() < this.R.tuer_anteil) { const i = t[0]; return { e: i, vor: F.K[i][0] === k }; } }
+      let wahl = alle.filter(i => F.K[i][2] !== 'tuer' && F.K[i][2] !== 'uebergang'); if (!wahl.length) wahl = alle.filter(i => F.K[i][2] !== 'tuer'); if (!wahl.length) wahl = alle;
+      let best = null, bd = 0;
+      for (const i of wahl) { const p = ende(i), d = Math.hypot(p[0] - r.x, p[1] - r.y), s = r.art === 'einmischen' ? -d : d; if (best === null || s > bd) { best = i; bd = s; } }
+      return { e: best, vor: F.K[best][0] === k };
+    }
+    ende(m, r) { m.v = r.v0; this.r.delete(m.nr); }
+    // ---------- Auto des Spielers hält auf einen Läufer zu ----------
+    autos(welt) {
+      const sp = welt.spieler, U = this.R.auto, jetzt = this.runde;
+      const alt = this.sp_alt; this.sp_alt = { x: sp.x, y: sp.y, n: jetzt }; if (!alt) return;
+      const dt = (jetzt - alt.n) / 30, vx = (sp.x - alt.x) / dt, vy = (sp.y - alt.y) / dt, v = Math.hypot(vx, vy);
+      const imAuto = this.o.im_auto ? this.o.im_auto() : !!sp.auto; if (!imAuto || v < U.v_min || v > 70) return;
+      for (const m of this.F.leute) {
+        const q = this.F.lage(m), rx = q.x - sp.x, ry = q.y - sp.y, d = Math.hypot(rx, ry); if (d > U.umkreis_m) continue;
+        const t = (rx * vx + ry * vy) / (v * v); if (t < 0 || t > U.vorlauf_s) continue;
+        if (Math.hypot(rx - vx * t, ry - vy * t) > U.nah_m) continue;
+        const cur = this.r.get(m.nr); if (cur && cur.schwere >= U.schwere) continue;
+        let w = Math.atan2(-ry, -rx) - q.a; w = Math.abs(Math.atan2(Math.sin(w), Math.cos(w))) * 180 / Math.PI;
+        const f = this.frei(q.x, q.y, sp.x, sp.y), sieht = f && (d <= this.R.rundum_m || w <= this.R.blickfeld_grad), hoert = d <= U.hoeren_m * (f ? 1 : this.R.wand_hoeren);
+        if (!sieht && !hoert) continue;
+        this.z.ausweichen++; this.starte(m, 'fliehen', U.schwere, [sp.x, sp.y], 0, U.dauer_s);
+      }
+    }
+    // ---------- Spielschritt ----------
+    schritt(dt, welt) {
+      this.welt = welt; this.runde++;
+      const da = new Map(); for (const m of this.F.leute) da.set(m.nr, m);
+      for (const nr of [...this.r.keys()]) if (!da.has(nr)) this.r.delete(nr);          // durch eine Tür ins Haus oder aus der Blase: Reaktion endet (der Zeugen-Eintrag bleibt)
+      const w = this.warte; this.warte = []; for (const e of w) this.verarbeite(e);
+      if (this.runde % 3 === 0) this.autos(welt);
+      for (const [nr, r] of [...this.r]) {
+        const m = da.get(nr); if (!m) continue; r.t += dt;
+        if (r.art === 'einmischen' && !r.da) { const q = this.lage0(m); if (Math.hypot(q.x - r.x, q.y - r.y) <= this.R.einmischen_nah_m) { r.da = true; r.t_da = r.t; } }
+        const fertig = r.art === 'einmischen' ? (r.da && r.t - r.t_da >= this.R.einmischen_steht_s) || r.t >= r.dauer : r.t >= r.dauer;
+        if (fertig) this.ende(m, r); else this.setze(m, r);
+      }
+    }
+    pruefe() { let ohne = 0; const da = new Set(this.F.leute.map(m => m.nr)); for (const nr of this.r.keys()) if (!da.has(nr)) ohne++; return { reaktion_ohne_laeufer: ohne }; }
+    zustand() {
+      const z = [this.z.ereignisse, this.z.wahrgenommen, this.z.reaktionen, this.z.ausweichen, this.z.panik, this.z.zeugen, this.z.melden, this.r.size];
+      for (const m of this.F.leute) { const q = this.lage0(m); z.push(m.nr, q.x, q.y, m.v); }
+      return z;
+    }
+  }
+
+  // Probelauf: fester Ablauf, gleich in Node und Browser (der Ladetest der Probe-Spieldatei vergleicht die Prüfsumme mit test/k3-npc.cjs)
+  function probelauf(K3, N3, Fuss, Blase, k3f, daten, beleg, viertel, wd, saat = 5) {
+    const W = new K3.Welt({ saat }); W.uhr.stelle(10);
+    const gegend = (x, y) => Blase.prototype.gegend.call({ viertel }, x, y);
+    const L = wd.laeden.filter(l => l.art === 'kiosk' && daten.laeden[l.id] && daten.laeden[l.id][2]).sort((a, b) => a.id < b.id ? -1 : 1)[0], T = daten.laeden[L.id];
+    W.spieler = { x: T[0], y: T[1], blick: 0 };
+    const V = { phasen: {}, zeit: 0, autos: [], fussHindernisse: [], querFrei: () => true, koerper: () => null };
+    const F = new Fuss(k3f, V, { zufall: W.zufall.strang('fuss'), blase: { beleg, gegend }, faktor: 3 }); W.melde_an('fuss', 'leute', F);
+    const n = new N3.Npc(F, { daten, beleg, gegend }); W.melde_an('npc', 'leute', n); n.verbinde(W);
+    W.laufe_echt(1);
+    W.ereignisse.melde('ueberfall_laden', { x: L.x, y: L.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: { laden: L.id } }); W.laufe_echt(20);
+    W.ereignisse.melde('streit', { x: T[0], y: T[1], reichweite: 30, dauer: 60, von: 'spieler' }); W.laufe_echt(30);
+    W.ereignisse.melde('gefahr', { x: T[0], y: T[1], reichweite: 60, dauer: 60, von: 'spieler' }); W.laufe_echt(30);
+    return { summe: W.pruefsumme(), reaktionen: n.z.reaktionen, zeugen: n.zeugen.length };
+  }
+
+  const N3 = { Npc, ARTEN, REGELN, PROFIL, probelauf };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = N3; if (!wurzel.K3) wurzel.K3 = require('./fundament.js'); }
+  else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Npc3: N3 });
+})(typeof window !== 'undefined' ? window : globalThis);
