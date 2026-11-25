@@ -241,6 +241,30 @@
    },
    "abgeglichen": "2026-11-19",
    "hinweis": "17.11.2026 (Fresh Start Karte 3): stadtbau-regeln.md und viertel-karte3.md sind die gültigen Quellen; kartenregeln.md, viertel.md, verbindungen-karte2.md bleiben als Erfahrung auf der Liste (Kopf der Dateien)."
+  },
+  "geld": {
+   "doc": "docs/plan/bauzettel-geld-gd.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "angelegt 25.11.2026, 11:36 (Gamedesign-Lauf 1, Paket 1 Geld).",
+   "stand": {
+    "docs/plan/gamedesign-1125.md": "0007af6c51e2",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-25"
   }
  },
  "eintraege": [
