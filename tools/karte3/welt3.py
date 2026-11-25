@@ -467,8 +467,34 @@ if os.environ.get('VERKEHR3'):
         _wahl[_a] = dict(n='Test: Verkehr – ' + _a, x=round(_sx, 1), z=round(_sy, 1), blick=round(math.atan2(_k['x'] - _sx, -(_k['y'] - _sy)), 2), fest=1, neu=1, k='Neu zum Testen',
                          soll='Verkehr (Rohbau, Kästen): Autos halten an der Haltelinie, ' + {'Ampel': 'fahren bei Grün (Umlauf rund 22 s; Ampeln als Platzhalter: Säule mit farbigem Kopf)', 'Kreisel': 'geben im Kreisel Vorfahrt', 'Vorfahrt': 'die Nebenstraße wartet auf die Hauptstraße', 'rechts vor links': 'wer von rechts kommt, fährt zuerst'}[_a] + '; kein Auto erscheint oder verschwindet im Bild, keines fährt durch ein anderes. Geparkte Autos am Bordstein. Uhrzeit mit ?uhr=8 in der Adresse.', fehlt='echte Ampelmasten, Blinker, Bremslichter, Zebrastreifen')
     D['orte'][1:1] = list(_wahl.values())
+GELD_PROBE = ''
+if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedesign-Läufe 25.–27.11. (Auftrag 2026-11-25-1135-gamedesign): nur Probe-Spieldatei, nie die Hauptspieldatei
+    KERN += '\n' + open('src/k3/geld.js').read()
+    D['k3g'] = json.load(open('art/karte3/geld-orte.json'))           # dieselbe Datei wie test/k3-geld.cjs (F58)
+    GELD_PROBE = open('tools/karte3/geld_probe.js').read()
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Gamedesign-Punkte
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (vor dem 25.11.)'; _o['neu'] = 0
+    _G = json.load(open('art/karte3/gehwege.json')); _GP = _G['punkte']; _GT = _G['tueren']
+    def _vor_tuer(a, l=2.0):                                           # 2 m von der Tür hinaus auf den Gehweg (Kante „tuer“), Blick zur Tür
+        i = _GT[a['haus']]; e = next((e for e in _G['kanten'] if e[2] == 'tuer' and i in e[:2]), None)
+        (tx, ty) = _GP[i]; (ox, oy) = _GP[e[1] if e[0] == i else e[0]] if e else (tx, ty + l)
+        d = math.hypot(ox - tx, oy - ty) or 1; sx, sy = tx + (ox - tx) / d * min(l, d), ty + (oy - ty) / d * min(l, d)
+        return round(sx, 1), round(sy, 1), round(math.atan2(tx - sx, -(ty - sy)), 2)
+    _GA = D['k3g']['automaten']; _eig = next(a for a in _GA if a['eigene'] and a['schalter']); _fr = next(a for a in _GA if not a['eigene'] and a['art'] == 'bank')
+    _GS = ('Geld (Probe, Platzhalter-Zettel): P öffnet das Portemonnaie (Bargeld, davon schwarz); ändert sich Bargeld oder Konto, blendet der Betrag 3 s oben ein. '
+           'Entwickler-Menü (H) → „Geld (Probe)“: Geld dazu (schwarz/sauber/Konto), Überfall auf mich (Bargeld an einen Platzhalter-Räuber), Tod (Bargeld weg, Konto und Verstecke bleiben), Monatsabschluss (6 DM Kontoführung). ')
+    _GF = 'Automat und Versteck sind unsichtbar (nur der Zettel rechts unten, wenn du höchstens 3 m davor stehst); Aussehen, Namen und Bedienung sind Platzhalter; Läden, Kassen, Waschen kommen in den nächsten Paketen.'
+    _neu = []
+    for _a, _was in ((_eig, 'eigene Bank: abheben ohne Gebühr, höchstens 1 000 DM am Tag in 10-DM-Schritten; Schalter Mo–Fr 8:30–16 (Do bis 18) nimmt nur sauberes Bargeld (Uhr startet Montag 14 Uhr).'),
+                     (_fr, 'fremde Bank: abheben kostet 4 DM Gebühr, kein Schalter.')):
+        _x, _y, _b = _vor_tuer(_a)
+        _neu.append(dict(n='Test: Geld – Geldautomat ' + _a['bank'] + (' (eigene Bank)' if _a['eigene'] else ' (fremde Bank)'), x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _was, fehlt=_GF))
+    _v = D['k3g']['verstecke'][0]
+    _neu.append(dict(n='Test: Geld – Versteck', x=_v['x'], z=_v['y'], blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _v['name'] + ' – alles hinein, alles heraus; bleibt bei Tod und Überfall.', fehlt=_GF))
+    D['orte'][1:1] = _neu
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
+if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
