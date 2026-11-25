@@ -485,8 +485,8 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
            'Entwickler-Menü (H) → „Geld (Probe)“: Geld dazu (schwarz/sauber/Konto), Überfall auf mich (Bargeld an einen Platzhalter-Räuber), Tod (Bargeld weg, Konto und Verstecke bleiben), Monatsabschluss (6 DM Kontoführung). ')
     _GF = 'Automat und Versteck sind unsichtbar (nur der Zettel rechts unten, wenn du höchstens 3 m davor stehst); Aussehen, Namen und Bedienung sind Platzhalter; Läden, Kassen, Waschen kommen in den nächsten Paketen.'
     _neu = []
-    for _a, _was in ((_eig, 'eigene Bank: abheben ohne Gebühr, höchstens 1 000 DM am Tag in 10-DM-Schritten; Schalter Mo–Fr 8:30–16 (Do bis 18) nimmt nur sauberes Bargeld (Uhr startet Montag 14 Uhr).'),
-                     (_fr, 'fremde Bank: abheben kostet 4 DM Gebühr, kein Schalter.')):
+    for _a, _was in ((_eig, 'eigene Bank: abheben ohne Gebühr, höchstens 1 000 DM am Tag in 10-DM-Schritten; Schalter Mo–Fr 8:30–12:30 und 14–16 (Do bis 18) nimmt nur sauberes Bargeld (Uhr startet Montag 14 Uhr); Kontostand nur über den Knopf „Kontostand“; ab 20 000 DM am Tag will die Bank den Ausweis (Ereignis für später).'),
+                     (_fr, 'fremde Bank: abheben kostet 4 DM Gebühr (über 400 DM 1 %), kein Schalter.')):
         _x, _y, _b = _vor_tuer(_a)
         _neu.append(dict(n='Test: Geld – Geldautomat ' + _a['bank'] + (' (eigene Bank)' if _a['eigene'] else ' (fremde Bank)'), x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _was, fehlt=_GF))
     _v = D['k3g']['verstecke'][0]
