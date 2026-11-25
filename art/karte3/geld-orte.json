@@ -1,0 +1,91 @@
+{
+ "stand": "25.11.2026, Auftrag 2026-11-25-1135-gamedesign",
+ "quelle": "laeden.json, haeuser.json, gehwege.json, l3/karte.json (Start)",
+ "eigene_bank": "Schweinspart",
+ "automaten": [
+  {
+   "id": "GA-L033",
+   "laden": "L033",
+   "bank": "Deutsch & Blank",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G900197",
+   "x": 1411.0,
+   "y": 1412.3,
+   "tuer": [
+    1411.03,
+    1412.28
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Nordost-Chaussee"
+  },
+  {
+   "id": "GA-L034",
+   "laden": "L034",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G900201",
+   "x": 1534.4,
+   "y": 1347.4,
+   "tuer": [
+    1534.41,
+    1347.41
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Nordost-Chaussee"
+  },
+  {
+   "id": "GA-L035",
+   "laden": "L035",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G2555",
+   "x": 1251.7,
+   "y": 1684.7,
+   "tuer": [
+    1251.68,
+    1684.7
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Osttorstraße"
+  },
+  {
+   "id": "GA-L305",
+   "laden": "L305",
+   "bank": "Postamt",
+   "art": "post",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G900215",
+   "x": 1564.4,
+   "y": 1267.0,
+   "tuer": [
+    1564.37,
+    1266.99
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Bahnhofsviertel, Nebenstraße 10"
+  }
+ ],
+ "verstecke": [
+  {
+   "id": "V1",
+   "name": "Versteck 1 (Platzhalter)",
+   "x": 1134.45,
+   "y": 1428.05,
+   "abstand_start": 294.1
+  },
+  {
+   "id": "V2",
+   "name": "Versteck 2 (Platzhalter)",
+   "x": 1006.15,
+   "y": 1444.7,
+   "abstand_start": 312.4
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+Ausgangswert: src/k3/geld.js fehlt (Cannot find module '/home/claude/theblock/src/k3/geld.js')
+  ✗ G1 Summe – fehlt
+  ✗ G2 nie negativ – fehlt
+  ✗ G3 schwarz nur über Waschen sauber – fehlt
+  ✗ G4 nur sauber, wo verlangt – fehlt
+  ✗ G5 Quellen und Senken benannt – fehlt
+  ✗ G6 Verlust – fehlt
+  ✗ G7 Automat – fehlt
+  ✗ G8 Monatstakt – fehlt
+  ✗ G9 Anzeige – fehlt
+  ✗ G10 Gleichlauf – fehlt
+  ✗ G11 Daten des Spiels – fehlt
+  ✗ G12 Langlauf – fehlt
+ERGEBNIS: 0 von 12 Prüfungen, Gegenproben 0 – Kern fehlt
