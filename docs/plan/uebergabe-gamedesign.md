@@ -8,6 +8,8 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Orte `art/karte3/geld-orte.json` aus `tools/karte3/geld_orte.py`: 4 Automaten an den Türen der Banken (Schweinspart ×2 = eigene Bank mit Schalter, Deutsch & Blank) und der Post; 2 Platzhalter-Verstecke an Fußwegen.
 - Bauzettel `docs/plan/bauzettel-geld-gd.md` (Verbindungsplan, Regeln mit Herkunft, Quellen, Annahmen, Ergebnis, zweiter Prüfer). Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 1“.
 
+- claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 12:12), nichts zusammenzuführen.
+
 ## Gemessen
 - `node test/k3-geld.cjs` (Fassung 2, rund 5 s): **17 von 17 Prüfungen, 37 von 37 Gegenproben** – davon **31 Mutationen des Kerns** (verfälschte Kopien von `geld.js`, jede macht mindestens eine Prüfung rot). Ausgangswert vor dem Kern: `art/karte3/geld-ausgangswert.txt`.
 - Langlauf 12 Spielmonate, 20 000 Zufallshandlungen: 0 Fehler nach jeder Handlung (Bilanz des Tests = Summe aller Töpfe, nichts negativ, kein Schwarzgeld auf dem Konto), 12 Kontoführungen.
