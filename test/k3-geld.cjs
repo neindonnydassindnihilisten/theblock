@@ -65,7 +65,7 @@ console.log('Daten: art/karte3/geld-orte.json – %d Automaten, %d Verstecke', O
   const ohne = g.wasche('npc:test', 'npc:test', pf(100), 'kein-betrieb');
   g.betrieb_an('waschsalon-test');
   const mit = g.wasche('npc:test', 'npc:test', pf(100), 'waschsalon-test');
-  const b1 = stand(g, 'npc:test');
+  const b1 = stand(g, 'npc:test'); if (mit) { buch.w -= pf(100); buch.s += pf(100); }   // Waschen verschiebt zwischen den Sorten (eigene Bilanz des Tests)
   const kein_weg = !g.buche('npc:test', 'sp:bar', pf(10), 'test', { wie: 'umwidmen' });           // es gibt keinen anderen Weg
   const p3 = g.pruefe();
   pruef('G3 schwarz nur über Waschen sauber', !ohne && mit && kein_weg && b1.w === b0.w - pf(100) && b1.s === b0.s + pf(100) && p3.sauber_ohne_quelle === 0 && p3.schwarz_abweichung === 0 && g.z.gewaschen === pf(100), 'ohne Betrieb abgewiesen, mit Betrieb 100 DM gewaschen, „umwidmen“ abgewiesen, pruefe ' + JSON.stringify(p3));
