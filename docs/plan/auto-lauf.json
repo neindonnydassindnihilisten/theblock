@@ -1,11 +1,11 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-25T12:12:10+01:00",
- "letzter_auftrag": "2026-11-25-1135-gamedesign",
- "naechstes_paket": 2,
+ "status": "frei",
+ "letzter_lauf": "2026-11-25T13:37:04+01:00",
+ "letzter_auftrag": "2026-11-25-1221-gamedesign",
+ "naechstes_paket": "2b",
  "erledigt": [
-  1
+  1,
+  2
  ],
- "notiz": "Lauf 2 gestartet 2026-11-25T12:12:58+01:00 (Paket 2 Wirtschaft I); Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-25T12:12:58+01:00"
+ "notiz": "Lauf 2 fertig: Paket 2 Wirtschaft I geprüft (17/17, 53 Gegenproben); offen 2b: Lieferungen als Lkw auf dem Spurnetz. Danach Paket 3. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }
