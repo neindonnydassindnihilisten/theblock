@@ -1819,3 +1819,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 19.11.2026, 06:19 – Dächer in der Stadt (Auftrag 2026-11-19-0506, „Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“)
 - Probe 2 abgenommen; Dächer in der ganzen Stadt (Hauptspieldatei). Eckhäuser als zwei Flügel und Hof mit Durchfahrt: Versuch schlechter, ausgeschaltet – neuer Bauzettel folgt. Zweiter Prüfer: ja, mit bekannten Befunden (474).
+
+## 25.11.2026, 12:01 – Gamedesign-Lauf 1: Paket Geld als Probe (Auftrag 2026-11-25-1135-gamedesign, automatisch nach Plan gamedesign-1125.md)
+- Kern `src/k3/geld.js`, Prüfung `test/k3-geld.cjs` (17 Prüfungen, 37 Gegenproben, davon 31 Mutationen des Kerns), Probe-Spieldatei `dist/der-block-karte3-probe-gamedesign.html` mit drei Sprungpunkten „Test: Geld – …“. Hauptspieldatei und Zweig claude/karte3 unverändert.
+- Alle eigenen Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 1“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F65 (Gegenproben nur am Zustand) nach dem zweiten Prüfer.

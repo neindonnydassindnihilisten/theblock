@@ -63,6 +63,23 @@ Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte
 
 Weitere Wahlen der Läufe („entschieden nach Vorschlag, 25.–27.11., kippbar“) werden hier angehängt, je mit Grund und Quelle.
 
+### Wahlen Lauf 1 – Paket Geld (25.11.2026, 11:35–12:0x; Bauzettel `bauzettel-geld-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.**
+- **Beträge in Pfennig als ganze Zahl**, jeder Pfennig in genau einem Topf (Bargeld, Konto, Versteck, Kasse, Bank, Person). Grund: keine Rundungsfehler, Summenprüfung möglich. Quelle: verbindungen.md 2 („eine Wahrheit“).
+- **Geld entsteht nur an benannten Quellen** (Start, Entwickler, „von auswärts“) und vergeht nur an benannten Senken (Tod, Entwickler, „nach auswärts“). Grund: messbar, ob Geld aus dem Nichts kommt. Quelle: erfahrungen.md 8 („kein Geld für Töten, Stunts …“).
+- **Bezahlen: Schwarzgeld zuerst**, sauberes nur, wo verlangt. Grund: sauberes Geld bleibt für Konto, Wohnung, Auto. Quelle: Entscheidung 25.11. (getrennt), Reihenfolge eigener Vorschlag.
+- **Startgeld 50 DM bar, sauber; Konto bei „Schweinspart“ mit 0 DM.** Quelle: `preise.json` → start; „Schweinspart“ ist die Platzhalter-Marke der Karte (L034, L035).
+- **Automat: 10-DM-Schritte, höchstens 1 000 DM am Spieltag; fremde Bank 4 DM bis 400 DM, darüber 1 %.** Quelle: Höchstentgelt 1993 (Immenga/Körber 1999); Tagesgrenze ohne Quelle (Annahme).
+- **Einzahlen nur am Schalter der eigenen Bank**, Mo–Fr 8:30–12:30 und 14–16 Uhr, Do bis 18 Uhr, nur sauberes Bargeld. Quelle: Annahme (übliche Zeiten); nur sauber: Entscheidung 25.11.
+- **Ausweis ab 20 000 DM am Tag bei derselben Bank (auch gestückelt)** → Ereignis für Polizei/Verdacht später. Quelle: Geldwäschegesetz seit 29.11.1993 (taz 15.11.1994; Wortlaut der Entwürfe BT-Drs. 12/4795).
+- **Kontoführung 6 DM je Spielmonat (30 Spieltage), kein Dispo, Rückstand wird mit jeder Gutschrift getilgt.** Quelle: Monatstakt aus Abschnitt 3 (Nachtrag 11:21); Betrag ohne Quelle (Annahme).
+- **Gebühren bleiben als Kasse der Bank in der Stadt** (Topf `bank:<Name>`); wohin sie weiterfließen, regelt Paket 2.
+- **Waschen nur in der Kasse eines angemeldeten eigenen Betriebs** (Schwarzgeld in der Kasse wird saubere Einnahme), nur gedeckt; Grenzen nach Umsatz in Paket 3. Quelle: Entscheidung 25.11. („über eigene Betriebe“).
+- **Verstecke:** Probe mit zwei Platzhalter-Verstecken an Fußwegen; beliebig viel, sicher vor Tod und Überfall; Entdecken kommt mit Polizei/NPC.
+- **Anzeige:** eine Meldung je Handlung und Topf; Bargeld „+100,00 DM → 150,00 DM“, Konto nur die Änderung; 3 s; Kontostand nur auf Knopf am Automaten; Taste P öffnet das Portemonnaie. Quelle: Entscheidung 25.11. (Mischung), Lesart eigener Vorschlag.
+- **Geldautomaten als Plätze** im Fundament (Art `geldautomat`, ein Platz), damit Leute später anstehen. Quelle: re3-studie.md R22.
+- **Orte:** je ein Automat an der Tür der drei Banken und der Post der Karte (4). Nach Quellen wären es für 82 592 Bewohner rund 30–38 Automaten und 30–34 Bankstellen – Frage an den Projektinhaber im Schlussbericht (mehr Banken in der Karte?).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

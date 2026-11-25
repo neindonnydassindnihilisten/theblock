@@ -26,6 +26,10 @@
    - Erst nach dem Okay geht die Regel in die ganze Stadt.
 5. **Prüfer prüfen, was sie versprechen (F41, F44).** Prüfungen messen das Gemeinte, also Daten, Aufrufe und sichtbare Linien, nicht Wörter oder Hilfsraster. Sichtbare Linien entstehen aus der Regel. Ein Fehler wird an allen Stellen mit demselben Grund behoben (F42, F43). Nie einen Prüfer lockern, damit er grün wird (F56); Ausnahmen im Prüfer selbst messen (F57); Tests laufen auf denselben Daten wie das Spiel (F58).
 
+## Daneben: Gamedesign-Läufe (Zweig `claude/gamedesign`, ab 25.11.2026, Auftrag 2026-11-25-1056)
+- Automatische Läufe alle 3 Stunden nach `docs/plan/gamedesign-1125.md`; Stand und nächstes Paket: `docs/plan/uebergabe-gamedesign.md`. Hauptspieldatei und `claude/karte3` unverändert, Proben in `dist/der-block-karte3-probe-gamedesign.html`.
+- Lauf 1 (Auftrag 2026-11-25-1135-gamedesign, 11:35): Paket Geld (`src/k3/geld.js`, `test/k3-geld.cjs`); neuer Fehler **F65** (Gegenproben nur am Zustand statt als Mutation des Kerns).
+
 ## Jetzt (Welt-Chat): Dächer in der ganzen Stadt (19.11., 05:06–06:4x, Auftrag 2026-11-19-0506, „Ich fand die Dächer tatsächlich voll ok jetzt, lass weitermachen“)
 - **Hauptspieldatei `dist/der-block-karte3.html` hat jetzt die neuen Dächer** (12,09 MB): `stadt.py` ruft nach den Sonderbauten `daecher.py` und `pruef_daecher.py` (Bericht `art/karte3/stadt-haeuser/pruefung-daecher.txt`). Häuser, Läden, Bewohnerzahlen je Haus unverändert; Sturzkarte 0; Ladetest, Fahren-Welt, Wagenwahl ok. Sieben Sprungpunkte „Test: Dächer – …“. Bilder `art/karte3/stadt-daecher/s_*.png`.
 - **Cockpit-Welt-Test** (`test/k3-cockpit-welt.cjs`, gehört dem Fahren-Chat) stürzt hier mit der neuen Datei ab („Target crashed“, Speicher des Software-Renderers); mit `--disable-dev-shm-usage` und größerem Heap (Kopie in /tmp) ok. Hinweis an den Fahren-Chat, Test nicht geändert.

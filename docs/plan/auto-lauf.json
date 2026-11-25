@@ -1,7 +1,10 @@
 {
- "status": "läuft",
- "start": "2026-11-25T11:30:36+01:00",
- "letzter_lauf": "keiner",
- "naechstes_paket": 1,
- "notiz": "Lauf 1 gestartet 2026-11-25T11:30:36+01:00; Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "status": "frei",
+ "letzter_lauf": "2026-11-25T12:12:10+01:00",
+ "letzter_auftrag": "2026-11-25-1135-gamedesign",
+ "naechstes_paket": 2,
+ "erledigt": [
+  1
+ ],
+ "notiz": "Lauf 1 fertig: Paket 1 Geld geprüft (17/17, 37/37). Nächstes: Paket 2 Wirtschaft I. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }
