@@ -49,16 +49,27 @@ Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte
 - **Benannte sichtbar** im Alltag (Arbeit, Kneipe, zu Hause), dazu Namenlose nach Ort und Uhrzeit.
 - Umgang: **Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen, Beziehungen, Leute reagieren aufeinander.**
 
+### Nachtrag 25.11.2026, 11:21 (zweite Fragerunde, Projektinhaber)
+- **Benannte: Beförderung + Hintergrund.** Rund 2 500 Benannte mit vollem Tagesplan bleiben (heute 2 478 für 82 592 Bewohner). Jeder Namenlose, der mit dem Spieler zu tun hat (Zeuge, angesprochen, beraubt, bedroht, bestochen), wird **dauerhaft Benannter** mit Wohnung, Arbeit und Tagesplan aus den Zahlen seines Hauses. Alle übrigen Bewohner wohnen, arbeiten und kaufen als **Zahlen je Haus und Viertel** (Hintergrund); ihr Geld fließt in die Kassen der Läden. Größe der Spieldatei im Blick behalten (Benannte heute 3,8 MB).
+- **Wenige Wohlhabende**, etwa 5 % (Neureiche, Ärzte, Anwälte, Westzuzügler um 1996), Vorbild recherchieren. Sie wohnen in bestehenden Häusern (z. B. sanierte Altstadthäuser, Siedlungshäuser); **Villen werden nicht gebaut** (wäre eine Änderung am Generator und an der Karte) – Frage an den Projektinhaber im Schlussbericht.
+- **Orte setzen die Läufe nach Vorbild**, kippbar: Polizeiwache(n), Telefonzellen, Haltestellen, Taxistände, Geldautomaten (Zahl und Lage nach Quellen, z. B. Reviere je Einwohner 1996). Als Daten zur Probe, nicht als neue Gebäude im Generator.
+- **Wirtschaft im echten Monatstakt** (Lohn, Miete, Abrechnung, Pleite je Spielmonat; ein Spielmonat ≈ 24 Stunden echte Spielzeit bei 1 Spielminute = 2 s). Abgestimmt wird deshalb in Node-Langläufen über 3–12 Spielmonate im Schnelllauf.
+
+### Bekannte Lücken, die die Läufe selbst lösen (Vorschlag, kippbar)
+- Kampf ist nicht dabei: Festnahme zieht „Waffen und Ware“ aus einem **Platzhalter-Inventar** ein; Uniformen bekommt man ohne Kampf (z. B. aus einem abgestellten Einsatzwagen, einer Wäscherei oder der Wache), solange es keinen Kampf gibt.
+- Jobs und Aufstieg sind nicht dabei: Geld kommt in der Probe aus Überfällen, Schutzgeld, eigenen Betrieben und einem Entwickler-Schalter „Geld dazu“.
+- Figuren sind Puppen: Kleidung und Beschreibung sind Daten (Farbe der Jacke, Art); sichtbar höchstens als Farbe der Puppe.
+
 Weitere Wahlen der Läufe („entschieden nach Vorschlag, 25.–27.11., kippbar“) werden hier angehängt, je mit Grund und Quelle.
 
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
 | 1 | Geld | `src/k3/geld.js`: Bargeld, Konto, Verstecke, schwarz/sauber, Verlust; Anzeige kurz bei Änderung + Portemonnaie | – |
-| 2 | Wirtschaft I | Waren, Lager, Kasse, Preise aus `preise.json`, Benannte kaufen (Lohn, Miete), Lkw-Lieferungen auf dem Spurnetz; Prüfung: Geld entsteht und vergeht nur an benannten Quellen, keine negative Kasse, 30 Spieltage stabil | 1 |
+| 2 | Wirtschaft I | Waren, Lager, Kasse, Preise aus `preise.json`, Benannte kaufen (Lohn, Miete), Hintergrund-Kaufkraft je Haus, Schicht „wohlhabend“ (~5 %), Lkw-Lieferungen auf dem Spurnetz; Prüfung: Geld entsteht und vergeht nur an benannten Quellen, keine negative Kasse, 30 Spieltage stabil | 1 |
 | 3 | Wirtschaft II | Pleite und Neueröffnung, Überfall-Folgen, Schutzgeld, eigene Betriebe, Waschen | 2 |
 | 4 | NPC I | Ereignisse, Wahrnehmung (sehen, hören), Reaktionen je Typ, Zeugen | Fundament, `fuss.js` |
-| 5 | NPC II | Erinnerung der Benannten, Gerüchte, Beziehungen, Ansprechen / Bedrohen / Bestechen, Leute untereinander; Benannte sichtbar | 4 |
+| 5 | NPC II | Beförderung Namenloser zu Benannten, Erinnerung der Benannten, Gerüchte, Beziehungen, Ansprechen / Bedrohen / Bestechen, Leute untereinander; Benannte sichtbar | 4 |
 | 6 | Polizei I | Zeuge geht melden (Telefonzellen und Wache als Orte), Stufen, Streifen auf dem Spurnetz, Suche am letzten bekannten Ort, Beschreibung | 4 |
 | 7 | Polizei II | Loswerden (Kleidung, Auto, Lackierer, Untertauchen, Uniform), Festnahme, Wache, Kaution | 1, 6 |
 | 8 | ÖPNV I | Recherche Vorbild, Linienplan, Halte, Busse auf dem Spurnetz | 1 |
