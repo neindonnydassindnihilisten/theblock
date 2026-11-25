@@ -502,7 +502,7 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
     _WS = ('Wirtschaft I (Probe, Platzhalter-Zettel): Vor einem Laden (bis 12 m) zeigt rechts ein Zettel Kasse, Umsatz, Lager/Soll je Ware, Preis (+ % bei Mangel) und bestellte Lieferungen. '
            'Entwickler-Menü (H) → „Wirtschaft (Probe)“: Stadt-Kennzahlen, „Lager dieses Ladens leeren“ (Preis steigt bis +30 %, nachbestellt wird beim nächsten Tagesabschluss des Ladens, geliefert am nächsten Morgen 6–10 Uhr), „1 Spieltag vorspulen“. '
            'Die Stadt rechnet im Hintergrund: 3 371 Häuser kaufen täglich bei den nächsten Läden, 2 478 Benannte kaufen bei ihren Besuchen, Lohn und Miete im Monatstakt (1 Spielmonat = 30 Spieltage). ')
-    _WF = 'Lieferwagen: eigene Sprungpunkte „Test: Lieferung – …“; Pleite, Überfälle, Schutzgeld, eigene Betriebe, selbst einkaufen: spätere Pakete; Aussehen und Namen der Waren sind Platzhalter.'
+    _WF = 'Lieferwagen: eigene Sprungpunkte „Test: Lieferung – …“; Pleite, Überfälle, Schutzgeld, eigene Betriebe: Sprungpunkte „Test: Betriebe – …“; selbst einkaufen: späteres Paket; Aussehen und Namen der Waren sind Platzhalter.'
     _wn = []
     for _art, _was in (('kiosk', 'Kiosk (Einzelladen, Gewinn bleibt in der Stadt).'), ('supermarkt', 'Supermarkt (Kette: Gewinn geht nach auswärts).'), ('kneipe', 'Kneipe (abends voll, offen bis nach Mitternacht).')):
         _c = [l for l in D['k3w']['laeden'] if l['art'] == _art and l['id'] in _LH and _LH[l['id']] in _GT]
@@ -533,6 +533,22 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
         _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _ln.append(dict(n='Test: Lieferung – %s (%s)' % (_was, _l['art']), x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_LS + 'Hier: ' + (_l.get('name') or _l['art']) + ' – ' + ('Lkw 7,5 m auf zwei Bordsteinplätzen.' if _was == 'Lkw' else 'Transporter 5,2 m auf einem Platz.'), fehlt=_LF))
     D['orte'][1:1] = _ln
+    # Betriebe / Wirtschaft II (Auftrag 2026-11-25-1821-gamedesign): Kern und Probe; drei Sprungpunkte vor Läden nahe dem Start (Kiosk, Kneipe, Supermarkt; Tankstellen haben keine Tür im Gehwegnetz)
+    KERN += '\n' + open('src/k3/betriebe.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/betriebe_probe.js').read()
+    _BS = ('Betriebe (Probe, Platzhalter-Zettel links): Vor einem Laden (bis 8 m) zeigt der Zettel „Betrieb“ Not-Tage, Geld am Tresen, Schutzgeld, Kaufpreis und deine Fächer. '
+           'Entwickler-Menü (H) → „Betriebe (Probe)“: Überfall (7 s hierbleiben, Beute = Geld am Tresen, kommt als Schwarzgeld; danach 7 Tage nur ein Viertel am Tresen), Schutzgeld fordern/abholen '
+           '(250 DM/Woche kleiner, 500 DM mittlerer Laden, montags fällig, sammelt bis 4 Wochen), Betrieb kaufen (2 Jahresgewinne, nur sauberes Geld aus Bargeld und Konto; Geld dazu im Menü „Geld (Probe)“), Einnahmen abholen (sauber), '
+           '1 000 DM Schwarzgeld einlegen (je Tag wird höchstens die Hälfte des Vortagsumsatzes sauber, 15 % Umsatzsteuer gehen ab), Pleite erzwingen (Schild „zu vermieten“, nach 14 Spieltagen neuer Laden), 1 Spielwoche vorspulen. '
+           'Pleite von selbst: 14 Tage in Folge in Not (Kasse unter den Monatskosten). ')
+    _BF = 'Waffe, Gegenwehr, Zeugen, Polizei, Weigern beim Schutzgeld, Verkauf des Betriebs, Preise im eigenen Laden: spätere Pakete; Schild, Zettel und Texte sind Platzhalter.'
+    _bn = []
+    for _art, _was in (('kiosk', 'Kiosk (klein): Überfall, Schutzgeld 250 DM/Woche, kaufen.'), ('kneipe', 'Kneipe (klein, offen bis 1 Uhr): kaufen, Schwarzgeld einlegen und waschen, Einnahmen abholen.'), ('supermarkt', 'Supermarkt (Kette): Überfall ja, kaufen und Schutzgeld nein.')):
+        _c = [l for l in D['k3w']['laeden'] if l['art'] == _art and l['id'] in _LH and _LH[l['id']] in _GT]
+        if not _c: continue
+        _l = min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _bn.append(dict(n='Test: Betriebe – ' + {'kiosk': 'Kiosk', 'kneipe': 'Kneipe', 'supermarkt': 'Supermarkt (Kette)'}[_art], x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_BS + 'Hier: ' + (_l.get('name') or _art) + ', ' + _was, fehlt=_BF))
+    D['orte'][1:1] = _bn
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

@@ -1,0 +1,13 @@
+=== Prüfung Betriebe / Wirtschaft II (test/k3-betriebe.cjs) ===
+Ausgangswert: src/k3/betriebe.js fehlt (Cannot find module '/home/claude/theblock/src/k3/betriebe.js')
+  ✗ B1 Geld stimmt – fehlt
+  ✗ B2 Pleite – fehlt
+  ✗ B3 Neueröffnung – fehlt
+  ✗ B4 Überfall – fehlt
+  ✗ B5 Schutzgeld – fehlt
+  ✗ B6 Eigener Betrieb – fehlt
+  ✗ B7 Waschen – fehlt
+  ✗ B8 Wirtschaft unberührt – fehlt
+  ✗ B9 Gleichlauf – fehlt
+  ✗ B10 Daten des Spiels – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt

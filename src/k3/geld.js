@@ -35,7 +35,7 @@
     constructor(o = {}) {
       this.R = Object.assign({}, REGELN, o.regeln || {});
       this.t = new Map(); this.welt = null; this.monat = null; this.rueck = new Map(); this.betriebe = new Set();
-      this.bilanz = { gs: 0, gw: 0, vs: 0, vw: 0, gewaschen: 0 };
+      this.bilanz = { gs: 0, gw: 0, vs: 0, vw: 0, gewaschen: 0, verschmutzt: 0 };
       this.z = { abgewiesen: 0, unbekannt: 0, buchungen: 0, kontofuehrung: 0, gewaschen: 0, meldungen: 0 };
       this.ev = { geld_verloren: 0, geld_ueberfall_spieler: 0, geld_einzahlung_ausweis: 0 };    // je Art: so oft gemeldet (Test vergleicht mit den Ereignissen der Welt)
       this.meldungen = []; this._vg = null; this.abgehoben = { tag: -1, pf: 0 }; this.eingezahlt = new Map();   // eingezahlt: Bank → {tag, pf} (Stückelung, GwG)
@@ -105,6 +105,13 @@
       const art = N.art === 'konto' ? 'nur_sauber' : wie;                                // aufs Konto nur sauberes Geld
       const teil = this._teile(V, b, art); if (!teil) return this._nein();
       return this._vorgang(() => { this._bewege(V, N, teil[0], teil[1]); return true; });
+    }
+    // Paket 3 (Lauf 4, 25.11.2026): Raub und Erpressung – was der Täter bekommt, ist Schwarzgeld, gleich wie es beim Opfer lag; nie aufs Konto
+    buche_schwarz(von, nach, b, grund) {
+      const V = this.t.get(von), N = this.t.get(nach);
+      if (!V || !N || V === N || !this._betrag(b) || N.art === 'konto') return this._nein();
+      const teil = this._teile(V, b, 'schwarz_zuerst'); if (!teil) return this._nein();
+      return this._vorgang(() => { V.s -= teil[0]; V.w -= teil[1]; N.w += b; this.bilanz.verschmutzt += teil[0]; this.z.buchungen++; this._merke(V, -b); this._merke(N, b); return true; });
     }
     // einziger Weg von schwarz zu sauber: Schwarzgeld in der Kasse eines eigenen Betriebs wird zu sauberer Einnahme (Paket 3 setzt Grenzen nach Umsatz)
     wasche(betrieb, b) {
@@ -193,7 +200,7 @@
       let S = 0, W = 0, neg = 0, ganz = 0, ks = 0;
       for (const T of this.t.values()) { S += T.s; W += T.w; if (T.s < 0 || T.w < 0) neg++; if (!Number.isInteger(T.s) || !Number.isInteger(T.w)) ganz++; if (T.art === 'konto' && T.w) ks++; }
       const b = this.bilanz;
-      return { negativ: neg, nicht_ganzzahl: ganz, konto_schwarz: ks, schwarz_abweichung: W - (b.gw - b.vw - b.gewaschen), sauber_ohne_quelle: S - (b.gs - b.vs + b.gewaschen) };
+      return { negativ: neg, nicht_ganzzahl: ganz, konto_schwarz: ks, schwarz_abweichung: W - (b.gw - b.vw - b.gewaschen + b.verschmutzt), sauber_ohne_quelle: S - (b.gs - b.vs + b.gewaschen - b.verschmutzt) };
     }
     zustand() { const r = []; for (const T of this.t.values()) r.push(T.s / 100, T.w / 100); for (const v of this.rueck.values()) r.push(v / 100); r.push(this.z.kontofuehrung, this.monat || 0); return r; }
   }

@@ -116,6 +116,18 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Lkw nur an Straßen ohne Bordsteinplatz in den letzten 12 m vor der Kreuzung,** alle Wagen nicht in den ersten/letzten 10 m. Grund: gemessen – beim Abbiegen streift das Heck Geparkte (Befund Verkehr); StVO § 12 (Halteverbot bis 5 m vor Kreuzungen). Folge: drei Supermärkte ohne Lkw.
 - **Fahrender Szenen-Wagen ist vor dem Aufräumen der Blase geschützt** (sein „steht“ bleibt 0); Festhängen erkennt der Verkehr weiter. Grund: gemessen, 6 von 27 Wagen verschwanden an roten Ampeln. Kein Eingriff in `verkehr.js` (Hauptspieldatei bleibt byte-gleich baubar).
 
+### Wahlen Lauf 4 – Paket 3 Wirtschaft II / Betriebe (25.11.2026, 18:21–; Bauzettel `bauzettel-betriebe-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Eigener Kern auf Wirtschaft I** (`src/k3/betriebe.js`), `wirtschaft.js` unverändert: Hülle um jede Spielminute, Schließen über die Felder des Ladens. Grund: „So lassen“ (13:48). Quelle: Verbindungsplan im Bauzettel.
+- **Pleite nach 14 Spieltagen in Folge in Not**, Leerstand 14 Tage (je weitere Pleite desselben Ladens doppelt, bis 112), Nachmieter gleicher Art mit einem Platz weniger, alte Angestellte wieder. Grund: gemessen ohne Spieler 1,6 % Pleiten je Monat im Schnitt (6 Monate); ohne „kleiner“ ging ein Laden, der sich nie trägt, alle 2 Monate pleite. Quelle: Thüringen 1995 (≈ 3 % Gewerbeabmeldungen je Monat als obere Grenze).
+- **Überfall = Geld am Tresen**, nicht das ganze Geschäftsgeld: Tagesumsatz × vergangener Anteil der Öffnungszeit, höchstens 5 000 DM; 7 s echt dabeibleiben; danach 7 Tage ein Viertel. Grund: „leert die Kasse“ als Ladenkasse gelesen; Tankstelle mittags rund 1 750 DM ≈ Berliner Zeitung 1995 (≈ 2 300 DM je Überfall). Nicht Bank, Post, Gewerbe (Heist später).
+- **Schutzgeld 250 / 500 / 1 000 DM je Woche** nach Größe, montags fällig, sammelt bis 4 Wochen, abholen zu Öffnungszeiten; nur Einzelläden (keine Ketten, keine Filialen). Quelle: taz 1999 (1 000 Mark im Monat für einen Imbisswagen).
+- **Filiale = gleicher Name bei mindestens 3 Läden** (Bäckerei-Kette): nicht kaufbar, kein Schutzgeld. Quelle: `immobilien.md` 1 („also auch nicht die Bäckerei-Kette“); die Daten selbst bleiben (Wirtschaft I).
+- **Kaufpreis 2 Jahresgewinne (mindestens 3 Monate Fixkosten), nur sauberes Geld** aus Bargeld und Konto; der Vorbesitzer nimmt Kaufpreis und Kasse über der Rücklage mit (bleibt in der Stadt). Grund: zweiter Prüfer – mit Schwarzgeld umginge der Kauf die Waschgrenze; passt zu „Erst arbeiten, dann kaufen“ (`immobilien.md` 3) und zur Entscheidung „sauberes Geld für Konto, Wohnung, Auto“.
+- **Einnahmen:** alles über 2 Monaten Fixkosten wandert in das Einnahmen-Fach (sauber), abholen vor Ort. Quelle: `immobilien.md` 1 („Geld wird abgeholt“).
+- **Waschen:** Schwarzgeld ins Wasch-Fach; je Tag höchstens die Hälfte des Vortagsumsatzes wird sauber, 15 % Umsatzsteuer gehen ab. Geht der Betrieb pleite, kommt Ungewaschenes schwarz zurück.
+- **Raub und Erpressung machen Geld schwarz:** neue Buchung `buche_schwarz` im Geld-Kern (Bilanz `verschmutzt`); Prüfung Geld weiter 17/17.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

@@ -23314,6 +23314,226 @@
     "f6": "Kleinster Schritt: Kern + Test, dann Probe. Nicht angefasst: src/k3/wirtschaft.js, verkehr.js, fahren.js, tools/welt_motor.html, Hauptspieldatei."
    },
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 15:50–16:05): 6 Befunde „gibt es in echt nicht“ (u. a. kein Wagen ohne Bordsteinplatz, Supermarkt am Bordstein, Transporter zu niedrig, ein Wagen für alle Waren, StVO falsch), 5 Regeln anders umgesetzt (spätere Lieferungen still verloren, Erscheinen über 230 m, Weg nur an Mittelpunkten, 20/30 min), 7 Erfindungen ohne Quelle, 5 von 8 eigenen Fehlervarianten grün. Behoben oder vorgelegt: Bauzettel Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-11-25-1821-gamedesign",
+   "zeit": "2026-11-25 18:21",
+   "eingetragen": "25.11.2026, 18:21",
+   "system": "wirtschaft",
+   "wortlaut": "Automatischer Gamedesign-Lauf 4 (Plan gamedesign-1125.md): Paket 3 Wirtschaft II – schlank nach der Richtung „nicht so deep“ (25.11., 13:46): Pleite und Neueröffnung, Überfall-Folgen, Schutzgeld, eigene Betriebe, Waschen mit Obergrenze.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 3 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: Pleite = Laden schließt nach längerer Not, Schild „zu vermieten“, später neuer Laden; Überfall leert die Kasse am Tresen, Laden danach eine Weile vorsichtig; Schutzgeld als fester Betrag je Woche zum Abholen; eigener Betrieb kaufen, Einnahmen abholen, Waschen mit Obergrenze über geld.wasche. Kern Wirtschaft (src/k3/wirtschaft.js) bleibt unverändert („So lassen“, 13:48).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-betriebe-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/betriebe-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Betriebe (Pleite und Neueröffnung, Überfall, Schutzgeld, eigener Betrieb, Waschen mit Obergrenze) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-betriebe.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/betriebe-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Wirtschaft I und Lieferwagen unberührt; Geld weiter grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 3e4d052 -- src/k3/wirtschaft.js src/k3/lieferwagen.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-geld.cjs",
+       "erwartet": [
+        "ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Betriebe – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-bt && cd /tmp/abn-bt && node /home/claude/theblock/test/k3-betriebe-welt.cjs",
+       "erwartet": [
+        "BETRIEBE-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-betriebe-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 4",
+        "Test: Betriebe – Kiosk",
+        "Paket 4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wie Überfall, Schutzgeld und eigener Betrieb im Spiel wirken (Beute, Beträge, Ablauf)",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "status": "fertig (Probe)",
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Pleite = Laden schließt nach längerer Not, Schild „zu vermieten“, später neuer Laden",
+     "regel": "Schlank: Pleite nach 14 Not-Tagen, Schild als Platzhalter-Zettel, Nachmieter gleicher Art; keine Buchhaltung über Wirtschaft I hinaus."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "mit Waffe am Kiosk oder an fremdem Imbiss oder Waschsalon; 7 s in der Nähe bleiben, Kasse leer",
+     "regel": "Nur Zahl und Ablauf übernommen (7 s dabeibleiben), kein Code aus alt/; Waffe entfällt (Kampf nicht in diesen Läufen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Wirtschaft ↔ Orte | Kundschaft, Lieferung, Miete | Plätze, Uhr | Laden verdient, wenn Leute kommen",
+     "regel": "Betriebe reden mit Wirtschaft und Geld nur über deren Daten und Töpfe; Ereignisse für NPC/Polizei später (eine Wahrheit)."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "Zwei:** die Kiezgrößen von der Meile (Türsteher, Schutzgeld; wohnen in der Platte)",
+     "regel": "Schutzgeld ist im Spiel auch Sache der Crews – hier nur der Spieler als Erpresser; Crews kommen mit NPC II."
+    },
+    "docs/plan/immobilien.md": {
+     "zitat": "Kaufbar sind Immobilien und Einzelläden. Ketten vorerst nicht** (also auch nicht die Bäckerei-Kette)",
+     "regel": "Ketten und Filialen (gleicher Name ≥ 3) nicht kaufbar; Geld wird vor Ort abgeholt (Einnahmen-Fach)."
+    },
+    "docs/plan/bauzettel-geld-gd.md": {
+     "zitat": "Waschen über Betriebe, Schutzgeld, Überfall auf Läden (Paket 3)",
+     "regel": "Waschen nur über geld.wasche in der Kasse des eigenen Betriebs; Beute und Schutzgeld als Schwarzgeld (neue Buchung buche_schwarz)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Pickups** als Arten: im Laden, auf der Straße (kommt wieder), einmalig",
+     "regel": "Wie die Wiederkehr der Pickups: der Tresen füllt sich nach einem Überfall mit der Zeit wieder (seit dem letzten Überfall, eine Weile nur ein Viertel)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Überfall und Schutzgeld nach dem Prinzip GTA (kurz dabeibleiben, Geld einsammeln), eigener Code und eigene Zahlen."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Mieter und Angestellte sind Leute der Welt** (neues Fable): zu hohe Miete, und sie ziehen aus",
+     "regel": "Angestellte bleiben Benannte der Welt: bei Pleite ohne Stelle, beim Nachmieter wieder eingestellt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Alle 31 Befunde des zweiten Prüfers behoben, als A markiert oder vorgelegt (Bauzettel, Abschnitt „Zweiter Prüfer“)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (327 Läden, 302 mit 3 Plätzen; Tür bis Mitte Median 4,4 m; Bäckerei-Kette 12 Läden mit einem Namen als Einzelläden geführt), daten/wirtschaft.json (Spannen ek, Gewerbemiete-Grenzen 4/15, Rücklage 2 Monate), Laden-Objekte von Wirtschaft I (kasse, fix_pf, z.umsatz_pf, ware.absatz). Gemessen, nicht aus Namen geschlossen.",
+    "f2": "Annahmen im Bauzettel (9 Punkte), je an Code/Daten geprüft: Schließen über Ladenfelder, Hülle sieht jede Minute, Entnahme bleibt aus, Schwarzgeld in Kassen, Öffnung über Mitternacht, Größenstufen, Not-Verlauf, Spielstart ohne Schnitt, Supermarkt-Tresen.",
+    "f3": "Ursachen gemessen: Beute 0 am Spielstart = fehlender Umsatz-Schnitt (Schätzung); wiederkehrende Pleiten = Laden trägt sich in Wirtschaft I nie (Nachmieter kleiner, Leerstand doppelt) – Wirtschaft I nicht geflickt („So lassen“).",
+    "f4": "test/k3-betriebe.cjs (B1–B10) vor dem Kern; Ausgangswert art/karte3/betriebe-ausgangswert.txt (Kern fehlt → 0 von 10); Gegenproben als Mutationen (test/k3-betriebe-mutationen.cjs); Ladetest test/k3-betriebe-welt.cjs.",
+    "f5": "Kein Bild an den Projektinhaber (Sprungpunkte statt Bilder): „Test: Betriebe – Kiosk“, „– Kneipe“, „– Supermarkt (Kette)“; der Ladetest macht betriebe_probe.png als eigenes Prüfbild.",
+    "f6": "Kleinster Schritt: Kern + Test, dann Probe. Nicht angefasst: src/k3/wirtschaft.js, lieferwagen.js, verkehr.js, fahren.js, tools/welt_motor.html, Hauptspieldatei (byte-gleich nachgebaut)."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 18:45–18:55): 31 Befunde (u. a. Bäckerei-Kette kaufbar, Kauf mit Schwarzgeld umgeht die Waschgrenze, Käufer bekam die Kasse des Vorbesitzers, 7 s hingen am Tempo, Waschen ohne Kosten, wiederkehrende Pleiten), 9 eigene Fehlervarianten grün. Behoben, als A markiert oder vorgelegt: Bauzettel Abschnitt „Zweiter Prüfer“."
   }
  ]
 }
