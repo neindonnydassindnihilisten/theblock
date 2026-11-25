@@ -41,7 +41,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Autohändler, Fahrschule, Pfandhaus leben vereinfacht von Kundschaft von auswärts; Benannte kaufen nur die erste Ware eines Ladens.
 
 ## Nächstes Paket
-**Tiefe wie GTA (25.11.2026, 13:46, Projektinhaber: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“):** alle weiteren Pakete schlanker – Regeln dazu in `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3. Für 2b heißt das: nur ein Lieferwagen in der Nähe des Spielers zur Lieferzeit, keine Fahrten durch die ganze Stadt.
+**Tiefe wie GTA (25.11.2026, 13:46, Projektinhaber: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“):** alle weiteren Pakete schlanker – Regeln dazu in `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3. Geld und Wirtschaft I bleiben so, wie sie sind (Antwort „So lassen“, 25.11.2026, 13:48). Für 2b heißt das: nur ein Lieferwagen in der Nähe des Spielers zur Lieferzeit, keine Fahrten durch die ganze Stadt.
 
 **Paket 2b – Lieferungen als Lkw auf dem Spurnetz:** Das Ereignis `lieferung_bestellt` (mit Laden und Zeit 6–10 Uhr) wird zu einer Fahrt eines Lieferwagens vom Stadtrand (Gewerbe am Güterbahnhof) zum nächsten Parkplatz am Laden und zurück, im Verkehr (`src/k3/verkehr.js`, nicht `fahren.js`); fern nur Zahlen, nah sichtbar. Prüfung zuerst: jede Lieferung hat eine Fahrt, die Fahrt kommt im Fenster an, kein Lkw bleibt hängen. Danach **Paket 3 – Wirtschaft II** (Pleite und Neueröffnung – Messgröße „in Not“ steht schon –, Überfall-Folgen, Schutzgeld, eigene Betriebe, Waschen über `geld.wasche`).
 

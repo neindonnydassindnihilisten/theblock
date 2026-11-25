@@ -1830,3 +1830,4 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 25.11.2026, 13:46 – Tiefe wie GTA (Projektinhaber)
 - „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ – gilt für alle weiteren Gamedesign-Läufe; Folgen je Paket in `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3.
+- 25.11.2026, 13:48: Geld und Wirtschaft I bleiben so (Auswahl „So lassen“); nur die weiteren Pakete werden schlanker.

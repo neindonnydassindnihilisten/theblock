@@ -104,7 +104,7 @@ Wortlaut: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spi
 - **4–5 NPC:** Reaktionen je Typ wie GTA (fliehen, gaffen, Polizei rufen, einmischen), Zeugen im Umkreis mit Sicht; Benannte merken sich den Spieler einfach (mag / mag nicht, letzter Vorfall); Gerüchte als Zahl je Viertel; Ansprechen, Bedrohen, Bestechen als einfache Wahl.
 - **6–7 Polizei:** Stufen und Ablauf wie GTA, aber mit der Entscheidung „Zeuge muss melden“; Suche am letzten Ort; loswerden über Sicht und Warten, Lackierer, Kleidung, Versteck, Uniform; Festnahme mit Kaution.
 - **8–9 ÖPNV:** wenige Linien mit festem Takt (Vorbild nur grob), Taxi wie in GTA (winken, mitfahren, vorspulen, zahlen), Kontrolleur als gelegentliche Kontrolle.
-- **Was schon steht (Geld, Wirtschaft I)** bleibt vorerst wie es ist; ob die Wirtschaft verschlankt wird, entscheidet der Projektinhaber (Frage vom 25.11.2026, 13:46).
+- **Was schon steht (Geld, Wirtschaft I) bleibt so** – Antwort des Projektinhabers (25.11.2026, 13:48): „So lassen“. Es läuft als unsichtbarer Hintergrund weiter; nachgerüstet wird daran nichts, alles Weitere wird schlanker gebaut.
 
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
