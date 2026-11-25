@@ -1827,3 +1827,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 25.11.2026, 13:26 – Gamedesign-Lauf 2: Paket Wirtschaft I als Probe (Auftrag 2026-11-25-1221-gamedesign)
 - Kern `src/k3/wirtschaft.js` auf dem Geld-Kern, Tabellen `daten/wirtschaft.json`, Prüfung `test/k3-wirtschaft.cjs` (17 Prüfungen, 48 Mutationen, 5 Datenfehler), Probe-Spieldatei mit „Test: Wirtschaft – Kiosk / Supermarkt / Kneipe“. Sichtbare Lkw: Paket 2b.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 2“ (entschieden nach Vorschlag, 25.–27.11., kippbar).
+
+## 25.11.2026, 13:46 – Tiefe wie GTA (Projektinhaber)
+- „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ – gilt für alle weiteren Gamedesign-Läufe; Folgen je Paket in `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3.

@@ -7,6 +7,7 @@ Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte
 **Dazu (11:0x, Fragerunde):** Systeme „Taxi, Bus, Straßenbahn, Polizei und Fahndung, Geld, Wirtschaftssystem, dynamische und reaktive NPC Welt. … Geld, Jobs, Aufstieg sind drei unterschiedliche Kategorien, nicht einfach dinge zusammenwerfen, wir müssen jedes System jetzt einzeln designen“. Ideen-Durchgang: „Du entscheidest, einzeln kippbar“. Ergebnisse: „Eigener Zweig, Proben“. Takt: „Alle 3 Stunden“.
 
 ## 1. Was für die Läufe gilt
+- **Tiefe wie GTA (Projektinhaber, 25.11.2026, 13:46):** „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ – geht allem Folgenden vor. Jedes System bekommt nur so viel Simulation, wie man im Spiel merkt; Einzelheiten im Nachtrag am Ende von Abschnitt 3.
 - **Okay:** Der Wortlaut oben ist das Okay für Bau, Proben und Tests der fünf Systeme in diesem Zweig. Jeder Lauf trägt seinen eigenen Auftrag in `auftraege.json` ein (Feld `okay` = Wortlaut oben, Feld `bezug` = 2026-11-25-1056).
 - **Ideen-Durchgang:** Für die Abschnitte 4, 5, 8, 13 von `erfahrungen.md` entscheidet Claude nach Vorschlag. Jede Wahl steht in Abschnitt 3 dieser Datei mit dem Vermerk **„entschieden nach Vorschlag, 25.–27.11., kippbar“**.
 - **Nicht in diesen Läufen:** Jobs und Aufstieg (eigene Systeme, eigener Durchgang später); Kampf und Waffen; Hauptspieldatei `dist/der-block-karte3.html` und Zweig `claude/karte3` bleiben unverändert.
@@ -92,6 +93,18 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Sparen:** Häuser halten höchstens einen Monat Ausgaben und Miete, Benannte Bargeld bis 1 und Erspartes bis 2 Monatseinkommen; darüber geht es nach auswärts (Sparbuch). Grund: gemessen im Langlauf, sonst wächst die Geldmenge ohne Ende.
 - **Gebühren der Geldautomaten** (Paket 1) gehen monatlich an den Laden der Bank bzw. der Post.
 - **Vorspulen** rechnet jede Minute nach (40 Tage ≈ 1,3 s).
+
+### Nachtrag 25.11.2026, 13:46 – Tiefe wie GTA (Projektinhaber)
+Wortlaut: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ (nach Lauf 2, Wirtschaft I).
+**Was daraus für die weiteren Läufe folgt (Vorschlag, kippbar):**
+- **Maßstab:** Was der Spieler sieht oder spürt (Preis, leere Kasse, Leute fliehen, Streife kommt, Bus fährt), nicht vollständige Buchhaltung. Hintergrund nur als einfache Zahlen; keine neuen Tabellen mit Dutzenden Annahmen.
+- **Prüfen bleibt, aber kleiner:** Prüfung zuerst und zweiter Prüfer bleiben (Arbeitsregeln); je Paket die Kernregeln und rund 10 Mutationen statt 50, kurze Langläufe. Lieber mehr Pakete spielbar in der Probe als eines bis ins Letzte.
+- **2b Lieferungen:** nur ein Lieferwagen, der in der Nähe des Spielers zur Lieferzeit vor dem Laden steht und wieder wegfährt (wie die Szenarien in GTA V) – keine Fahrten durch die ganze Stadt.
+- **3 Wirtschaft II:** Pleite = Laden schließt nach längerer Not, Schild „zu vermieten“, später neuer Laden; Überfall leert die Kasse, Laden danach eine Weile vorsichtig; Schutzgeld als fester Betrag je Woche zum Abholen; eigener Betrieb kaufen, Einnahmen abholen, Waschen mit Obergrenze.
+- **4–5 NPC:** Reaktionen je Typ wie GTA (fliehen, gaffen, Polizei rufen, einmischen), Zeugen im Umkreis mit Sicht; Benannte merken sich den Spieler einfach (mag / mag nicht, letzter Vorfall); Gerüchte als Zahl je Viertel; Ansprechen, Bedrohen, Bestechen als einfache Wahl.
+- **6–7 Polizei:** Stufen und Ablauf wie GTA, aber mit der Entscheidung „Zeuge muss melden“; Suche am letzten Ort; loswerden über Sicht und Warten, Lackierer, Kleidung, Versteck, Uniform; Festnahme mit Kaution.
+- **8–9 ÖPNV:** wenige Linien mit festem Takt (Vorbild nur grob), Taxi wie in GTA (winken, mitfahren, vorspulen, zahlen), Kontrolleur als gelegentliche Kontrolle.
+- **Was schon steht (Geld, Wirtschaft I)** bleibt vorerst wie es ist; ob die Wirtschaft verschlankt wird, entscheidet der Projektinhaber (Frage vom 25.11.2026, 13:46).
 
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |

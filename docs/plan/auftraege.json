@@ -23054,6 +23054,46 @@
    },
    "pruefer_vorab": "Zweiter Prüfer (eigener Agent, 25.11. rund 13:00): hoch – Kinder zahlten Miete, Verkauf an geschlossenen Tagen, Umsatz je Laden unplausibel, Zeitsprung abgeschnitten; mittel – Dienstleister ohne Wareneinsatz, Gruppen, Tabelle ≠ Bauzettel, Post-Gebühren, Lohn nach Kosten; 9 von 12 eigenen Fehlervarianten grün. Alles behoben außer sichtbaren Lkw (Paket 2b); Prüfung W11–W18 neu, 48 Mutationen (bauzettel-wirtschaft-gd.md, Abschnitt „Zweiter Prüfer“).",
    "status": "fertig (Probe), Lkw offen"
+  },
+  {
+   "id": "2026-11-25-1346",
+   "zeit": "2026-11-25 13:46",
+   "eingetragen": "25.11.2026, 13:46",
+   "wortlaut": "Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind",
+   "bezug": "2026-11-25-1056 (nach Lauf 2, Wirtschaft I)",
+   "deutung": "Richtung für alle weiteren Gamedesign-Läufe: Tiefe wie in einem GTA-ähnlichen Spiel, nicht wie eine Wirtschafts- oder Lebenssimulation. Festgehalten in gamedesign-1125.md (Abschnitt 1 und Nachtrag in Abschnitt 3); die übrigen Pakete werden schlanker. Nur Doku, kein Bau.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Richtung „nicht so deep, GTA-ähnlich“ für die weiteren Läufe festhalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Tiefe wie GTA",
+        "Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Übergabe und nächstes Paket danach ausrichten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Tiefe wie GTA"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erledigt (Doku)"
   }
  ]
 }
