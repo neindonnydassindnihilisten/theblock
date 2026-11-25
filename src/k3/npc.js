@@ -14,7 +14,10 @@
     geld_ueberfall_spieler: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' },
     streit: { hoeren: 25, sehen: 30, schwere: 1, klasse: 'streit' },
     gefahr: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' },             // Platzhalter für Schuss und Explosion: hört man in der Stadt weit (zweiter Prüfer, Lauf 5)
-    panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' }
+    panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' },
+    // NPC II (Lauf 6, 26.11.2026, Bauzettel docs/plan/bauzettel-npc2-gd.md): der Spieler bedroht oder beraubt einen Läufer – das Opfer selbst ist kein Zeuge (daten.opfer)
+    bedrohung: { hoeren: 8, sehen: 20, schwere: 1, klasse: 'verbrechen' },
+    raub_passant: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }
   };
   const REGELN = {
     blickfeld_grad: 100, rundum_m: 3, nacht_von: 21, nacht_bis: 6, nacht_faktor: 0.6, wand_hoeren: 0.5, beschreibung_m: 25,
@@ -132,6 +135,7 @@
       const alt_t = this.welt.uhr.t - this.R.zeugen_halten_s; if (this.zeugen.length && this.zeugen[0].t < alt_t) this.zeugen = this.zeugen.filter(q => q.t >= alt_t);   // Zeugen eines Spieltags bleiben (nichts hängt für immer)
       for (const m of this.F.leute) {
         if (e.art === 'panik' && e.daten && e.daten.nr === m.nr) continue;
+        if (e.daten && e.daten.opfer === m.nr) continue;
         const q = this.F.lage(m), w = this.nimmt_wahr(q, ort[0], ort[1], e.art, stunde); if (!w.sah && !w.hoerte) continue;
         const cur = this.r.get(m.nr), reaktion = cur && cur.schwere >= A.schwere ? 'beschaeftigt' : this.wahl(this.profil(m), e.art, w);
         liste.push({ m, q, nr: m.nr, sah: w.sah, hoerte: w.hoerte, d: w.d, reaktion });

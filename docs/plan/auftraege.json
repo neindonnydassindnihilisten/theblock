@@ -23747,6 +23747,21 @@
     "f6": "Kleinster Schritt: Kern + Test, dann Probe. Nicht angefasst: src/k3/fuss.js, verkehr.js, fahren.js, betriebe.js, wirtschaft.js, tools/welt_motor.html, Hauptspieldatei."
    },
    "pruefer_vorab": "Zweiter Prüfer 25.11.2026, 21:49–21:58: 8 + 4 + 7 + 8 Befunde, 10 grüne Fehlervarianten; alle behoben (Kern, Bauzettel, Prüfung) oder vorgelegt – Bauzettel bauzettel-npc-gd.md, Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-11-26-0019-gamedesign",
+   "zeit": "2026-11-26 00:19",
+   "eingetragen": "26.11.2026, 00:19",
+   "system": "npc",
+   "wortlaut": "Automatischer Gamedesign-Lauf 6 (Plan gamedesign-1125.md): Paket 5 NPC II – schlank nach der Richtung „nicht so deep“ (25.11., 13:46): Beförderung Namenloser zu Benannten, Erinnerung (mag / mag nicht, letzter Vorfall), Gerüchte als Zahl je Viertel, Ansprechen / Bedrohen / Bestechen als einfache Wahl, Leute untereinander, Benannte sichtbar.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 5 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: „Benannte merken sich den Spieler einfach (mag / mag nicht, letzter Vorfall); Gerüchte als Zahl je Viertel; Ansprechen, Bedrohen, Bestechen als einfache Wahl.“ Eigener Kern src/k3/npc2.js auf NPC I (npc.js) und den Läufern (fuss.js, unverändert); Benannte aus bevoelkerung.json über leute.js (unverändert). Melden selbst und Polizei sind Paket 6; Kampf, Jobs, Aufstieg nicht.",
+   "anforderungen": [],
+   "status": "läuft"
   }
  ]
 }
