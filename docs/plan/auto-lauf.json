@@ -1,1 +1,7 @@
-{"status": "frei", "letzter_lauf": "keiner", "naechstes_paket": 1, "notiz": "Eingerichtet 25.11.2026, 11:14; Sperre siehe gamedesign-1125.md Abschnitt 2"}
+{
+ "status": "läuft",
+ "start": "2026-11-25T11:30:36+01:00",
+ "letzter_lauf": "keiner",
+ "naechstes_paket": 1,
+ "notiz": "Lauf 1 gestartet 2026-11-25T11:30:36+01:00; Sperre siehe gamedesign-1125.md Abschnitt 2"
+}
