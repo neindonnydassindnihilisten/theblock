@@ -19,9 +19,9 @@
   "wohlhabend": 1.6
  },
  "auswaerts_anteil": {
-  "arm": 0.25,
-  "einfach": 0.35,
-  "wohlhabend": 0.4
+  "arm": 0.3,
+  "einfach": 0.37,
+  "wohlhabend": 0.52
  },
  "ausgaben_kopf": {
   "lebensmittel": 260,
@@ -1063,5 +1063,7 @@
    "lager": false,
    "gewerbe": true
   }
- }
+ },
+ "spar_puffer_monate": 1,
+ "erspart_max_monate": 2
 }

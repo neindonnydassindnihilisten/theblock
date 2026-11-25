@@ -66,11 +66,15 @@ const summe = g => { let s = 0; for (const t of g.toepfe()) s += t.s + t.w; retu
 const bilanz = g => { const b = g.bilanz; return b.gs + b.gw - b.vs - b.vw; };
 
 // ---------- Hauptlauf: Tag für Tag messen ----------
-const TAGE_N = KURZ || MUT ? 31 : 91;
+const TAGE_N = KURZ || MUT ? 61 : 91;
 const { W, g, w, g0 } = welt();
 const lief = {}, best = {}, fehl = { w1: [], w2: [], w3: [], w5: [] };
 let erstAnteil = null;
-W.ereignisse.hoere(e => { if (e.art === 'lieferung_bestellt') { const k = e.daten.laden + '|' + e.daten.ware; best[k] = (best[k] || []).concat([W.uhr.t]); } }, ['lieferung_bestellt']);
+W.ereignisse.hoere(e => { const k = e.daten.laden + '|' + e.daten.ware; best[k] = (best[k] || []).concat([W.uhr.t]);
+  if (!(e.daten.bestand < e.daten.soll * TAB.melde_anteil) || e.daten.menge !== e.daten.soll - e.daten.bestand) fehl.w3.push(k + ': Bestellung bei Bestand ' + e.daten.bestand + ' von Soll ' + e.daten.soll + ', Menge ' + e.daten.menge); }, ['lieferung_bestellt']);
+const vk = []; { const orig = g.vernichte.bind(g); g.vernichte = (von, b, senke, o) => { const r = orig(von, b, senke, o); if (r && von.startsWith('kasse:')) vk.push([von, b]); return r; }; }   // was der Geld-Kern wirklich abbucht (unabhängig von den Ereignissen)
+W.ereignisse.hoere(e => { if (Math.floor(W.uhr.t / 86400) % 7 === 6 && Math.floor((W.uhr.t - 60) / 86400) % 7 === 6) fehl.w3.push(e.daten.laden + ': Lieferung am Sonntag');
+  if (e.daten.kosten > 0) { const j = vk.findIndex(v => v[0] === 'kasse:' + e.daten.laden && v[1] === e.daten.kosten); if (j < 0) fehl.w3.push(e.daten.laden + ': Lieferung ohne Abbuchung von ' + e.daten.kosten); else vk.splice(j, 1); } }, ['lieferung_da']);
 W.ereignisse.hoere(e => { const k = e.daten.laden + '|' + e.daten.ware; (lief[k] = lief[k] || []).push({ t: W.uhr.t, menge: e.daten.menge, kosten: e.daten.kosten }); }, ['lieferung_da']);
 const lager0 = new Map(); for (const L of w.laeden.values()) lager0.set(L.id, L.ware.map(x => x.bestand));
 const geldMonat = []; const leerTage = new Map(); let leerLang = 0, mitLager = 0;
@@ -101,7 +105,7 @@ pruef('W2 nichts negativ', !fehl.w2.length, 'kein Topf, kein Lager unter 0, Lage
     const b = best[k] || [], l = lief[k] || []; for (let j = 0; j < l.length; j++) { if (b[j] === undefined) fehl.w3.push(k + ': Lieferung ohne Bestellung'); else if (l[j].t - b[j] > 3 * 86400) fehl.w3.push(k + ': Lieferzeit ' + ((l[j].t - b[j]) / 86400).toFixed(1) + ' Tage'); }
   });
   const nl = Object.values(lief).reduce((s, x) => s + x.length, 0);
-  pruef('W3 Lager und Lieferung', !fehl.w3.length && nl > 0 && w.z.geliefert === nl, nl + ' Lieferungen; Lager = Anfang + geliefert − verkauft je Laden und Ware; Kosten = Menge × Einkaufspreis; keine Lieferung ohne Bestellung, keine über 3 Tage' + (fehl.w3.length ? ' · FEHLER ' + fehl.w3.slice(0, 3).join(' · ') : ''));
+  pruef('W3 Lager und Lieferung', !fehl.w3.length && nl > 0 && w.z.geliefert === nl, nl + ' Lieferungen; Lager = Anfang + geliefert − verkauft je Laden und Ware; Kosten = Menge × Einkaufspreis und vom Geld-Kern wirklich abgebucht; bestellt nur unter halbem Soll bis Soll; keine Lieferung ohne Bestellung, am Sonntag oder über 3 Tage' + (fehl.w3.length ? ' · FEHLER ' + fehl.w3.slice(0, 3).join(' · ') : ''));
 }
 // W4: Preis-Faktor am Zustand
 {
@@ -140,6 +144,71 @@ pruef('W2 nichts negativ', !fehl.w2.length, 'kein Topf, kein Lager unter 0, Lage
     const f = path.join(ROOT, 'art/karte3/wirtschaft-probelauf.json'), txt = JSON.stringify({ tage: a.tage, summe: a.summe }) + '\n';
     if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== txt) { fs.writeFileSync(f, txt); log('  (art/karte3/wirtschaft-probelauf.json neu geschrieben – Probe-Spieldatei neu bauen)'); }
   }
+}
+
+// W11: Monatsrechnung je Art (Erwartung aus den Tabellen, nicht aus dem Kern)
+{
+  const { g, w } = welt(); const T = TAB, f = [], st = id => { const t = g.stand(id); return t.s + t.w; }, dm = x => Math.round(x * 100);
+  const H = w.haeuser.find(h => h.s === 'einfach' && h.b > 4); g.vernichte(H.topf, st(H.topf), 'entwickler'); g.schoepfe('hh:lohn', dm(1e6), 's', 'entwickler'); w.poolAnteil = 0.1;   // Haus leer, damit der Puffer nichts verdeckt
+  const h0 = st(H.topf), p0 = st('hh:lohn'); w.haus_monat(H, 1);
+  const e = dm(H.b * T.einkommen_kopf.einfach), m = dm(H.b * T.miete_kopf * T.miete_faktor.einfach), aus = Math.round(e * T.auswaerts_anteil.einfach);
+  const puffer = Math.round(T.spar_puffer_monate * (dm(H.b * T.ausgaben_faktor.einfach * Object.values(T.ausgaben_kopf).reduce((x, y) => x + y, 0)) + m));
+  if (st(H.topf) !== Math.min(h0 + e - m - aus, puffer)) f.push('Haus: ' + st(H.topf) + ' ≠ ' + Math.min(h0 + e - m - aus, puffer) + ' (Puffer ' + puffer + ')'); if (p0 - st('hh:lohn') !== Math.round(e * 0.1)) f.push('Haus: Lohnanteil aus der Stadt ' + (p0 - st('hh:lohn')));
+  const H2 = w.haeuser.find(h => h.s === 'wohlhabend' && h.b > 2); g.schoepfe(H2.topf, dm(90000), 's', 'entwickler'); w.haus_monat(H2, 1);
+  const p2 = Math.round(T.spar_puffer_monate * (dm(H2.b * T.ausgaben_faktor.wohlhabend * Object.values(T.ausgaben_kopf).reduce((x, y) => x + y, 0)) + dm(H2.b * T.miete_kopf * T.miete_faktor.wohlhabend)));
+  if (st(H2.topf) !== p2) f.push('Haus mit viel Geld: ' + st(H2.topf) + ' ≠ Puffer ' + p2);
+  const B2 = w.benannte.find(b => !b.arbeit && b.lage === 'ohne'); g.schoepfe(B2.erspart, dm(50000), 's', 'entwickler'); w.benannter_monat(B2, 1);
+  if (st(B2.erspart) !== T.erspart_max_monate * dm(T.benannte_einkommen.ohne)) f.push('Erspartes über der Grenze: ' + st(B2.erspart));
+  for (const B of [w.benannte.find(b => !b.arbeit && b.lage === 'rente'), w.benannte.find(b => b.arbeit)]) {
+    for (const t of [B.bar, B.erspart]) if (st(t)) g.vernichte(t, st(t), 'entwickler'); if (B.arbeit) g.schoepfe(B.bar, dm(1000), 's', 'entwickler');   // klein, damit keine Grenze die Rechnung verdeckt
+    const vb = st(B.bar), ve = st(B.erspart); w.benannter_monat(B, 1); const eb = dm(T.benannte_einkommen[B.lage]);
+    const netto = (B.arbeit ? 0 : eb) - dm(T.miete_kopf * T.miete_faktor[B.s]) - Math.round(eb * T.auswaerts_anteil[B.s]), bar = vb + netto;
+    const sollBar = Math.min(bar, eb), sollEr = Math.min(ve + Math.max(0, bar - eb), T.erspart_max_monate * eb);   // Bargeld bis 1 Monatseinkommen, Erspartes bis zur Grenze
+    if (st(B.bar) !== sollBar || st(B.erspart) !== sollEr) f.push('Benannter ' + B.lage + (B.arbeit ? ' (Laden)' : '') + ': Bargeld ' + st(B.bar) + '/' + sollBar + ', Erspartes ' + st(B.erspart) + '/' + sollEr);
+    if (st(B.bar) > eb) f.push('Benannter: Bargeld über einem Monatseinkommen nicht gespart');
+    if (st(B.erspart) > T.erspart_max_monate * eb) f.push('Benannter: Erspartes über ' + T.erspart_max_monate + ' Monatseinkommen');
+  }
+  for (const art of ['kiosk', 'supermarkt', 'spedition']) {
+    const L = [...w.laeden.values()].find(l => l.art === art); const k = 'kasse:' + L.id; g.schoepfe(k, dm(500000), 's', 'entwickler');
+    const k0 = st(k), q0 = st('hh:lohn'), bn = L.benannte.map(b => st(b.bar)); w.laden_monat(L, 1);
+    const miete = dm(L.ap <= T.gewerbemiete_grenze[0] ? T.gewerbemiete.klein : L.ap <= T.gewerbemiete_grenze[1] ? T.gewerbemiete.mittel : T.gewerbemiete.gross), fix = L.ap * dm(T.lohnkosten) + miete;
+    const um = T.arten[art].gewerbe ? L.ap * dm(T.gewerbe_umsatz_je_platz) : 0, lohnS = (L.ap - L.benannte.length) * dm(T.lohn_netto), lohnB = L.benannte.length * dm(T.lohn_netto);
+    const nach = k0 + um - lohnS - lohnB - L.ap * dm(T.lohnkosten - T.lohn_netto) - miete, ent = Math.max(0, Math.round((nach - T.ruecklage_monate * fix) * T.entnahme_anteil));
+    if (st(k) !== nach - ent) f.push(art + ': Kasse ' + st(k) + ' ≠ ' + (nach - ent));
+    const kette = T.arten[art].kette, poolSoll = lohnS + (kette ? 0 : ent); if (st('hh:lohn') - q0 !== poolSoll) f.push(art + ': an die Bewohner ' + (st('hh:lohn') - q0) + ' ≠ ' + poolSoll + (kette ? ' (Kette: Gewinn nach auswärts)' : ''));
+    L.benannte.forEach((b, j) => { if (st(b.bar) - bn[j] !== dm(T.lohn_netto)) f.push(art + ': Lohn Benannter'); });
+  }
+  pruef('W11 Monatsrechnung je Art', !f.length, 'Haus (einfach), Benannte (Rente; Arbeit im Laden), Kiosk (Einzelladen), Supermarkt (Kette), Spedition (Gewerbe): Einkommen, Miete, Lohn, Abgaben, Entnahme wie in den Tabellen' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+}
+// W12: Öffnungszeiten (über Mitternacht, Sonntag)
+{
+  const { w } = welt(); const L = [...w.laeden.values()].find(l => l.art === 'kneipe' && l.auf && l.auf.werktag && l.auf.werktag[1] > 1440), a = L.auf.werktag;
+  const S = [...w.laeden.values()].find(l => !l.gewerbe && l.auf && l.auf.werktag && !l.auf.sonntag);
+  const soll = [[0, a[0] - 1, false], [0, a[0], true], [1, a[1] - 1440 - 1, true], [1, a[1] - 1440, a[1] - 1440 >= a[0]]];
+  const f = soll.filter(([t, m, o]) => w.offen(L, t, m) !== o).map(x => x.join('/'));
+  if (w.offen(S, 6, 720) || !w.offen(S, 0, S.auf.werktag[0]) || w.offen(S, 0, S.auf.werktag[1])) f.push('Sonntag/Werktag ' + S.id);
+  const B = w.benannte.find(b => b.besuche.werktag.length), K = [...w.laeden.values()].find(l => l.art === 'kiosk'), z0 = { ...w.z }, k0 = w.G.stand('kasse:' + K.id).s;
+  w.G.schoepfe(B.bar, 10000, 's', 'entwickler'); w.kaufe(B, K, 6, K.auf.sonntag ? K.auf.sonntag[0] - 1 : 720); w.kaufe(B, K, 0, K.auf.werktag[0] - 1);
+  if (w.z.zu !== z0.zu + 2 || w.z.kauf !== z0.kauf || w.G.stand('kasse:' + K.id).s !== k0) f.push('Kauf im geschlossenen Kiosk ' + K.id);
+  const x = K.ware[0], b0 = x.bestand, offen = K.auf.werktag[0] + 30;
+  x.bestand = 0; w.kaufe(B, K, 0, offen); if (w.z.leer !== z0.leer + 1 || w.G.stand('kasse:' + K.id).s !== k0) f.push('Kauf bei leerem Lager'); x.bestand = b0;
+  const bar = w.G.stand(B.bar); w.G.vernichte(B.bar, bar.s + bar.w, 'entwickler'); w.G.schoepfe(B.bar, 1, 's', 'entwickler');
+  w.kaufe(B, K, 0, offen); if (w.z.kein_geld !== z0.kein_geld + 1 || x.bestand !== b0 || w.G.stand(B.bar).s !== 1) f.push('Kauf ohne Geld');
+  w.G.schoepfe(B.bar, 10000, 's', 'entwickler'); const kk = w.G.stand('kasse:' + K.id).s; w.kaufe(B, K, 0, offen);
+  const n = Math.max(1, Math.round(w.G.stand ? (K.A.bon * 100) / w.preis(K, 0) : 0)); if (x.bestand !== b0 - n || w.G.stand('kasse:' + K.id).s - kk !== n * w.preis(K, 0)) f.push('Kauf: ' + (b0 - x.bestand) + ' Stück statt ' + n);
+  pruef('W12 Öffnungszeiten und Kauf', !f.length, L.art + ' ' + L.id + ' ' + JSON.stringify(a) + ': vor/ab Öffnung, nach Mitternacht offen bis ' + (a[1] - 1440) + ' min; ' + S.art + ' ' + S.id + ' sonntags zu, ab Schluss zu; Benannter kauft vor Öffnung nichts (zählt „zu“), bei leerem Lager und ohne Geld nichts, sonst Bon ÷ Preis Stück' + (f.length ? ' · FEHLER ' + f.join(', ') : ''));
+}
+// W13: Wochenausgaben eines Hauses = Köpfe × Faktor × 7/30 × Summe der Ausgaben je Kopf (in der Stadt + auswärts)
+{
+  const { g, w } = welt(); const f = [], st = id => { const t = g.stand(id); return t.s + t.w; };
+  for (const s of ['arm', 'einfach', 'wohlhabend']) {
+    const H = w.haeuser.find(h => h.s === s && h.b >= 5); g.schoepfe(H.topf, 5e7, 's', 'entwickler'); const v = st(H.topf);
+    for (let t = 7; t < 14; t++) w.haus_tag(H, t);
+    const ist = v - st(H.topf), soll = H.b * TAB.ausgaben_faktor[s] * 7 / 30 * Object.values(TAB.ausgaben_kopf).reduce((a, b) => a + b, 0) * 100;
+    if (Math.abs(ist - soll) > soll * 0.005 + 100) f.push(s + ' ' + (ist / 100).toFixed(2) + ' ≠ ' + (soll / 100).toFixed(2));
+    else log('    ' + s + ' (' + H.b + ' Köpfe): ' + (ist / 100).toFixed(2) + ' DM in der Woche, Soll ' + (soll / 100).toFixed(2));
+  }
+  pruef('W13 Wochenausgaben je Schicht', !f.length, 'arm, einfach, wohlhabend: Ausgaben einer Woche = Köpfe × Faktor × 7/30 × Ausgaben je Kopf (±0,5 %)' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
 
 // ---------- Gegenproben: Mutationen des Kerns ----------
