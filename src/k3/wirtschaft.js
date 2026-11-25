@@ -14,7 +14,7 @@
   class Wirtschaft {
     constructor(o) {
       const D = o.daten, T = o.tabellen, G = o.geld; this.T = T; this.G = G; this.welt = null;
-      this.z = { besuche: 0, kauf: 0, kein_geld: 0, zu: 0, leer: 0, bestellt: 0, geliefert: 0, zufluss_pf: 0, abfluss_pf: 0, verpasst_pf: 0, lohn_unbezahlt_pf: 0 };
+      this.z = { besuche: 0, kauf: 0, kein_geld: 0, zu: 0, leer: 0, bestellt: 0, geliefert: 0, zufluss_pf: 0, abfluss_pf: 0, verpasst_pf: 0, ueber_kapazitaet_pf: 0, lohn_unbezahlt_pf: 0, kosten_unbezahlt_pf: 0 };
       this.markt = G.topf('markt', 'markt', 'stadt');                // Kaufkraft unterwegs: von den Häusern bezahlt, noch nicht beim Laden abgerechnet
       this.pool = G.topf('hh:lohn', 'hh', 'stadt');                  // Löhne und Entnahmen an Bewohner, die keine Benannten sind
       this.minute = null; this.monat = 0; this.poolAnteil = 0; this.lieferungen = [];
@@ -23,29 +23,33 @@
       LA.forEach((l, i) => {
         const A = T.arten[l.art], k = G.topf('kasse:' + l.id, 'kasse', l.id);
         const ap = l.ap || 0, g = T.gewerbemiete_grenze, miete = pf(ap <= g[0] ? T.gewerbemiete.klein : ap <= g[1] ? T.gewerbemiete.mittel : T.gewerbemiete.gross);
-        const L = { id: l.id, i, art: l.art, A, x: l.x, y: l.y, ap, auf: l.auf, kette: !!A.kette, gewerbe: !!A.gewerbe, dienst: !A.gewerbe && !A.waren.length, name: l.name,
+        const L = { id: l.id, i, art: l.art, A, gruppe: A.gruppe || l.art, x: l.x, y: l.y, ap, auf: l.auf, kette: !!A.kette, gewerbe: !!A.gewerbe, dienst: !A.gewerbe && !A.waren.length, name: l.name,
           kasse: k.id, nachfrage: 0, miete_pf: miete, benannte: [], tag: -1, mon: 0, offen_tage: 0,
-          ware: A.waren.map(w => ({ n: w[0], grund_pf: pf(w[1]), ek_pf: Math.round(pf(w[1]) * A.ek), anteil: w[2], bestand: 0, soll: 0, absatz: 0, verkauft: 0, bestellt: 0 })),
+          ware: A.waren.map(w => ({ n: w[0], grund_pf: pf(w[1]), ek_pf: Math.round(pf(w[1]) * A.ek), anteil: w[2], bestand: 0, soll: 0, absatz: 0, verkauft: 0, bestellt: 0, heute: 0 })),
           z: { tage: 0, monate: 0, umsatz_pf: 0, verpasst_pf: 0, not: 0 } };
         for (const t of ['werktag', 'werktag', 'werktag', 'werktag', 'werktag', 'samstag', 'sonntag']) if (l.auf && l.auf[t]) L.offen_tage++;
         L.fix_pf = ap * pf(T.lohnkosten) + miete;
+        // Kapazität: höchstens so viel Umsatz je Öffnungstag, wie die Plätze schaffen (Rest kauft man woanders)
+        L.kap_tag_pf = A.kat.length && L.offen_tage ? Math.round(Math.max(1, ap) * pf(T.kapazitaet_je_platz[A.kat[0][0]]) / 30 * 7 / L.offen_tage) : 0;
         this.laeden.set(l.id, L);
       });
       // ---------- Benannte ----------
       this.benannte = D.benannte.map((b, i) => ({ id: b.id, i, haus: b.haus, lage: b.lage, s: b.s, arbeit: b.arbeit && this.laeden.get(b.arbeit) || null,
         bar: G.topf('p:' + b.id, 'p', b.id).id, erspart: G.topf('pe:' + b.id, 'pe', b.id).id, besuche: b.besuche, mon: 0, z: { monate: 0 } }));
       for (const b of this.benannte) if (b.arbeit) b.arbeit.benannte.push(b);
+      // Bank-Töpfe aus Paket 1: Gebühren gehen an den Laden, an dem der erste Automat der Bank steht (geld-orte.json → laden)
+      this.bankLaden = new Map(); if (G.automaten) for (const a of G.automaten.values()) if (!this.bankLaden.has(a.bank) && this.laeden.has(a.laden)) this.bankLaden.set(a.bank, a.laden);
       this.besuche = { werktag: new Map(), samstag: new Map(), sonntag: new Map() };   // Minute → [[Benannter, Laden, Tätigkeit]]
       for (const b of this.benannte) for (const t in b.besuche) for (const [m, lid, was] of b.besuche[t]) { const L = this.laeden.get(lid); if (!L) continue; const q = this.besuche[t]; (q.get(m) || q.set(m, []).get(m)).push([b, L, was]); }
       // ---------- Häuser: Ziele der Kaufkraft (nächste Läden je Art, Gewicht 1/Entfernung; zu weit → auswärts) ----------
-      const jeArt = new Map(); for (const L of this.laeden.values()) if (!L.gewerbe) (jeArt.get(L.art) || jeArt.set(L.art, []).get(L.art)).push(L);
+      const jeGr = new Map(); for (const L of this.laeden.values()) if (!L.gewerbe) (jeGr.get(L.gruppe) || jeGr.set(L.gruppe, []).get(L.gruppe)).push(L);
+      const gruppen = new Map(); for (const [art, A] of Object.entries(T.arten)) if (!A.gewerbe && A.kat.length && !gruppen.has(A.gruppe || art)) gruppen.set(A.gruppe || art, A);
       this.haeuser = D.haeuser.map((h, i) => {
         const H = { id: h.id, i, x: h.x, y: h.y, v: h.v, s: h.s, b: h.b, topf: G.topf('hh:' + h.id, 'hh', h.id).id, ziele: [], abfluss_dm: 0, tag: -1, mon: 0, z: { tage: 0, monate: 0 } };
         for (const [k, dm] of Object.entries(T.ausgaben_kopf)) H.abfluss_dm += dm * T.abfluss[k];
-        for (const [art, A] of Object.entries(T.arten)) {
-          if (A.gewerbe || !A.kat.length) continue;
+        for (const [gr, A] of gruppen) {
           let dm = 0; for (const [k, a] of A.kat) dm += T.ausgaben_kopf[k] * (1 - T.abfluss[k]) * a;
-          const nah = (jeArt.get(art) || []).map(L => [Math.hypot(L.x - h.x, L.y - h.y), L]).filter(e => e[0] <= T.reichweite_m).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).slice(0, T.laeden_je_art);
+          const nah = (jeGr.get(gr) || []).map(L => [Math.hypot(L.x - h.x, L.y - h.y), L]).filter(e => e[0] <= T.reichweite_m).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).slice(0, T.laeden_je_art);
           if (!nah.length) { H.abfluss_dm += dm; continue; }
           const gw = nah.map(e => 1 / Math.max(30, e[0])), s = gw.reduce((a, b) => a + b, 0);
           nah.forEach((e, j) => H.ziele.push([e[1], dm * gw[j] / s]));
@@ -59,7 +63,7 @@
       this.benannte.forEach((B, i) => this.slot[Math.floor(i * TAG / this.benannte.length)].b.push(B));
       // ---------- Anfang: erster Monat verfügbar, Rücklage in der Kasse, Lager voll (Soll aus der erwarteten Nachfrage) ----------
       for (const H of this.haeuser) this._zu(H.topf, this.puffer_hh(H), 'start');   // Anfang: ein Monat Ausgaben und Miete als Puffer
-      for (const B of this.benannte) { const e = pf(T.benannte_einkommen[B.lage] || 0), r = e - this.miete_b(B) - Math.round(e * T.auswaerts_anteil[B.s] ); if (r > 0) this._zu(B.bar, r, 'start'); }
+      for (const B of this.benannte) { const e = pf(T.benannte_einkommen[B.lage] || 0), r = e - this.miete_b(B) - this.kosten_b(B, e); if (r > 0) this._zu(B.bar, r, 'start'); }
       const erw = new Map(); for (const H of this.haeuser) for (const [L, dm] of H.ziele) erw.set(L, (erw.get(L) || 0) + dm * H.b * T.ausgaben_faktor[H.s] / 30);
       for (const L of this.laeden.values()) {
         this._zu(L.kasse, T.ruecklage_monate * L.fix_pf, 'start');
@@ -77,9 +81,11 @@
     // ---------- Hilfen ----------
     einkommen_hh(H) { return pf(H.b * this.T.einkommen_kopf[H.s]); }
     miete_hh(H) { return pf(H.b * this.T.miete_kopf * this.T.miete_faktor[H.s]); }
-    miete_b(B) { return pf(this.T.miete_kopf * this.T.miete_faktor[B.s]); }
+    miete_b(B) { return this.T.benannte_mit_miete.includes(B.lage) ? pf(this.T.miete_kopf * this.T.miete_faktor[B.s]) : 0; }   // Schüler und „zu Hause“: Miete zahlt der Haushalt
+    kosten_b(B, e) { return this.T.benannte_mit_miete.includes(B.lage) ? Math.round(e * this.T.auswaerts_anteil[B.s]) : 0; }
     _zu(topf, b, quelle) { if (b > 0 && this.G.schoepfe(topf, b, 's', quelle)) { this.z.zufluss_pf += b; return b; } return 0; }
     _ab(topf, b) { const T = this.G.stand(topf); b = Math.min(b, T.s + T.w); if (b > 0 && this.G.vernichte(topf, b, 'auswaerts')) { this.z.abfluss_pf += b; return b; } return 0; }
+    _kosten(topf, b) { const g = this._ab(topf, b); this.z.kosten_unbezahlt_pf += b - g; return g; }   // Miete und feste Kosten; was fehlt, wird gezählt
     _bu(von, nach, b) { const V = this.G.stand(von); b = Math.min(b, V.s + V.w); if (b > 0 && this.G.buche(von, nach, b, 'wirtschaft')) return b; return 0; }
     faktor(L, i) {                                                    // Preis steigt unter halbem Soll linear bis +30 % bei leerem Lager (Entscheidung 25.11.: „Preise steigen bei Mangel“)
       const x = L.ware[i], m = this.T.melde_anteil; if (!x.soll) return 1;
@@ -98,9 +104,8 @@
     schritt(dt, welt) {
       this.welt = welt; const jetzt = Math.floor(welt.uhr.t / 60);
       if (this.minute === null) this.minute = jetzt - 1;
-      let n = 0;
-      while (this.minute < jetzt && n++ < 2 * TAG) this.minute_rechnen(++this.minute);
-      if (this.minute < jetzt) this.minute = jetzt;                    // Zeitsprung über zwei Tage: Rest wird nicht nachgerechnet (Zähler zeigt es)
+      // auch nach einem Zeitsprung (Vorspulen) wird jede Minute nachgerechnet: kein Haus, Laden oder Monat fällt aus
+      while (this.minute < jetzt) this.minute_rechnen(++this.minute);
     }
     minute_rechnen(mm) {
       const tag = Math.floor(mm / TAG), mi = mm - tag * TAG, mon = Math.floor(tag / this.T.monat_tage);
@@ -117,8 +122,8 @@
       H.mon = mon; H.z.monate++;
       const e = this.einkommen_hh(H), lokal = this._bu(this.pool.id, H.topf, Math.round(e * this.poolAnteil));
       this._zu(H.topf, e - lokal, 'auswaerts');
-      this._ab(H.topf, this.miete_hh(H));
-      this._ab(H.topf, Math.round(e * this.T.auswaerts_anteil[H.s]));
+      this._kosten(H.topf, this.miete_hh(H));
+      this._kosten(H.topf, Math.round(e * this.T.auswaerts_anteil[H.s]));
       const K = this.G.stand(H.topf), puffer = this.puffer_hh(H); if (K.s + K.w > puffer) this._ab(H.topf, K.s + K.w - puffer);   // Erspartes über dem Puffer: Sparbuch, Versicherung (auswärts)
     }
     puffer_hh(H) { const T = this.T; let a = 0; for (const v of Object.values(T.ausgaben_kopf)) a += v; return Math.round(T.spar_puffer_monate * (pf(H.b * T.ausgaben_faktor[H.s] * a) + this.miete_hh(H))); }
@@ -137,17 +142,26 @@
     laden_tag(L, tag) {
       L.tag = tag; L.z.tage++;
       if (L.gewerbe) return;
-      const D = L.nachfrage; L.nachfrage = 0; let ein = 0;
+      // zu an diesem Tag: die Nachfrage wartet bis zum nächsten Öffnungstag (kein Verkauf bei geschlossenem Laden)
+      if (!L.auf || !L.auf[TAGTYP(((tag % 7) + 7) % 7)]) return;
+      let D = L.nachfrage; L.nachfrage = 0; let ein = 0, mangel = 0;
+      // Kapazität der Plätze: was darüber liegt, kauft man woanders
+      if (L.kap_tag_pf && D > L.kap_tag_pf) { const u = D - L.kap_tag_pf; D = L.kap_tag_pf; this._ab(this.markt.id, u); this.z.ueber_kapazitaet_pf += u; L.z.verpasst_pf += u; }
       if (L.dienst) ein = D;
       else L.ware.forEach((x, i) => {
-        const dm = Math.floor(D * x.anteil), p = this.preis(L, i), st = Math.min(x.bestand, Math.floor(dm / p));
-        x.bestand -= st; x.verkauft += st; ein += st * p;
-        x.absatz = x.absatz * (1 - 1 / this.T.lager_tage) + (dm / x.grund_pf) / this.T.lager_tage;   // gleitender Absatz (Stück je Tag) zum Grundpreis
+        const dm = Math.floor(D * x.anteil), p = this.preis(L, i), will = Math.floor(dm / p), st = Math.min(x.bestand, will);
+        x.bestand -= st; x.verkauft += st; ein += st * p; mangel += (will - st) * p;
+        L.nachfrage += dm - will * p;
+        x.absatz = x.absatz * (1 - 1 / this.T.lager_tage) + (dm / x.grund_pf + x.heute) / this.T.lager_tage;
+        x.heute = 0;
         x.soll = Math.ceil(this.T.lager_tage * x.absatz);
       });
+      if (!L.dienst) L.nachfrage += D - L.ware.reduce((s, x) => s + Math.floor(D * x.anteil), 0);
       if (ein > 0) this._bu(this.markt.id, L.kasse, ein);
+      if (L.dienst && ein > 0) this._ab(L.kasse, Math.round(ein * L.A.ek));
       L.z.umsatz_pf += ein;
-      const rest = D - ein; if (rest > 0) { this._ab(this.markt.id, rest); L.z.verpasst_pf += rest; this.z.verpasst_pf += rest; }   // was der Laden nicht hat, kauft man woanders
+      // was der Laden nicht auf Lager hat, kauft man woanders
+      if (mangel > 0) { this._ab(this.markt.id, mangel); L.z.verpasst_pf += mangel; this.z.verpasst_pf += mangel; }
       L.ware.forEach((x, i) => {
         if (x.bestellt || x.bestand >= x.soll * this.T.melde_anteil || x.soll <= 0) return;
         const menge = x.soll - x.bestand; let lt = tag + 1; if (lt % 7 === 6) lt++;                  // sonntags keine Lieferung
@@ -167,9 +181,9 @@
     laden_monat(L, mon) {
       L.mon = mon; L.z.monate++; const T = this.T;
       if (L.gewerbe) this._zu(L.kasse, L.ap * pf(T.gewerbe_umsatz_je_platz), 'auswaerts');
-      if (L.art === 'bank') { const B = this.G.stand('bank:' + L.name); if (B && L === [...this.laeden.values()].find(x => x.art === 'bank' && x.name === L.name)) this._bu(B.id, L.kasse, B.s + B.w); }   // Gebühren aus Paket 1 an die Bank
+      for (const [bank, lid] of this.bankLaden) if (lid === L.id) { const B = this.G.stand('bank:' + bank); if (B) this._bu(B.id, L.kasse, B.s + B.w); }
       const K = this.G.stand(L.kasse); if (K.s + K.w < L.fix_pf) { L.z.not++; }
-      for (const B of L.benannte) { const b = this._bu(L.kasse, B.bar, pf(T.lohn_netto)); this.z.lohn_unbezahlt_pf += pf(T.lohn_netto) - b; }
+      for (const B of L.benannte) { const b = this._bu(L.kasse, B.bar, pf(T.lohn_netto)); this.z.lohn_unbezahlt_pf += pf(T.lohn_netto) - b; this.benannte_kosten(B, pf(T.lohn_netto)); }
       const andere = Math.max(0, L.ap - L.benannte.length), soll = andere * pf(T.lohn_netto), b2 = this._bu(L.kasse, this.pool.id, soll); this.z.lohn_unbezahlt_pf += soll - b2;
       this._ab(L.kasse, L.ap * pf(T.lohnkosten - T.lohn_netto));     // Abgaben
       this._ab(L.kasse, L.miete_pf);
@@ -178,10 +192,16 @@
     }
     // ---------- Benannte: Monat und Kauf bei einem Besuch ----------
     benannter_monat(B, mon) {
-      B.mon = mon; B.z.monate++; const T = this.T, e = pf(T.benannte_einkommen[B.lage] || 0);
-      if (!B.arbeit) this._zu(B.bar, e, 'auswaerts');                 // wer im Laden der Karte arbeitet, bekommt den Lohn vom Laden
-      this._ab(B.bar, this.miete_b(B));
-      this._ab(B.bar, Math.round(e * T.auswaerts_anteil[B.s]));
+      B.mon = mon; B.z.monate++; const e = pf(this.T.benannte_einkommen[B.lage] || 0);
+      // wer im Laden der Karte arbeitet, bekommt Lohn und zahlt seine Kosten, wenn der Laden abrechnet (erst Einnahme, dann Ausgabe)
+      if (B.arbeit) return;
+      this._zu(B.bar, e, 'auswaerts');
+      this.benannte_kosten(B, e);
+    }
+    benannte_kosten(B, e) {
+      const T = this.T;
+      this._kosten(B.bar, this.miete_b(B));
+      this._kosten(B.bar, this.kosten_b(B, e));
       const K = this.G.stand(B.bar), ueber = K.s + K.w - e; if (ueber > 0) this._bu(B.bar, B.erspart, ueber);
       const S = this.G.stand(B.erspart), zuviel = S.s + S.w - T.erspart_max_monate * e; if (zuviel > 0) this._ab(B.erspart, zuviel);   // darüber: Sparbuch, Versicherung (auswärts)
     }
@@ -191,13 +211,13 @@
       const K = this.G.stand(B.bar), da = K.s + K.w, bon = pf(L.A.bon || 0);
       if (L.dienst || L.gewerbe) {
         if (da < bon) { this.z.kein_geld++; return; }
-        this._bu(B.bar, L.kasse, bon); L.z.umsatz_pf += bon; this.z.kauf++; return;
+        this._bu(B.bar, L.kasse, bon); this._ab(L.kasse, Math.round(bon * L.A.ek)); L.z.umsatz_pf += bon; this.z.kauf++; return;
       }
       const x = L.ware[0], p = this.preis(L, 0);
       if (x.bestand <= 0) { this.z.leer++; return; }
       const n = Math.min(Math.max(1, Math.round(bon / p)), x.bestand, Math.floor(da / p));
       if (n <= 0) { this.z.kein_geld++; return; }
-      this._bu(B.bar, L.kasse, n * p); x.bestand -= n; x.verkauft += n; L.z.umsatz_pf += n * p; this.z.kauf++;
+      this._bu(B.bar, L.kasse, n * p); x.bestand -= n; x.verkauft += n; x.heute += n; L.z.umsatz_pf += n * p; this.z.kauf++;
     }
     // ---------- Prüfung, Kennzahlen, Gleichlauf ----------
     pruefe() {
@@ -217,7 +237,7 @@
       let ohne = 0; for (const H of this.haeuser) { const K = this.G.stand(H.topf); if (K.s + K.w === 0) ohne++; }
       const P = this.G.stand(this.pool.id);
       return { umsatz_pf: umsatz, in_not: not, laeden_mit_leerem_fach: leer, haeuser_ohne_geld: ohne, pool_dm: Math.round((P.s + P.w) / 100), verpasst_dm: Math.round(this.z.verpasst_pf / 100),
-               zufluss_dm: Math.round(this.z.zufluss_pf / 100), abfluss_dm: Math.round(this.z.abfluss_pf / 100), lohn_unbezahlt_dm: Math.round(this.z.lohn_unbezahlt_pf / 100), umsatz_je_laden_monat: art };
+               zufluss_dm: Math.round(this.z.zufluss_pf / 100), abfluss_dm: Math.round(this.z.abfluss_pf / 100), lohn_unbezahlt_dm: Math.round(this.z.lohn_unbezahlt_pf / 100), kosten_unbezahlt_dm: Math.round(this.z.kosten_unbezahlt_pf / 100), ueber_kapazitaet_dm: Math.round(this.z.ueber_kapazitaet_pf / 100), umsatz_je_laden_monat: art };
     }
     zustand() { const r = [this.z.kauf, this.z.kein_geld, this.z.leer, this.z.geliefert, this.minute || 0]; for (const L of this.laeden.values()) { r.push(L.nachfrage / 100); for (const x of L.ware) r.push(x.bestand); } return r; }
   }

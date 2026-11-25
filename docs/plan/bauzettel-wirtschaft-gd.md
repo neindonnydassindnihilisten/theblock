@@ -34,25 +34,31 @@ Auftrag 2026-11-25-1221-gamedesign (bezug 2026-11-25-1056). Zweig `claude/gamede
 | Polizei/NPC (später) | Kasse als Beute eines Überfalls (`buche`) | – | später |
 
 ## 4. Regeln mit Zahlen
-(Herkunft je Zeile; **A** = Annahme ohne Quelle, im Langlauf gemessen und abstimmbar)
+(Stand nach dem zweiten Prüfer, 25.11., 13:2x; Werte in `daten/wirtschaft.json`. Herkunft je Zeile; **A** = Annahme ohne Quelle, im Langlauf gemessen und abstimmbar)
 | Regel | Wert | Herkunft |
 |---|---|---|
 | Spielmonat | 30 Spieltage | gamedesign-1125.md, Nachtrag 11:21 |
 | Einkommen je Kopf und Monat (Hintergrund), netto | arm 900 DM, einfach 1 350 DM, wohlhabend 3 600 DM | Haushaltseinkommen Berlin 1997 rund 2 350–3 000 DM je Haushalt (bevoelkerung.md 2, taz), 46 % Einpersonenhaushalte → rund 1,9 Personen je Haushalt → 1 250–1 600 DM je Kopf; arm und wohlhabend: **A** |
 | Miete je Kopf und Monat | 8,63 DM/m² × 33 m² = 285 DM (einfach); arm × 0,85, wohlhabend × 1,6 | Bruttokaltmiete Ost 1996 8,63 DM/m², Hauptmieter 62 m² (DIW-Wochenbericht 21/97) ÷ 1,9 Personen; Faktoren **A** |
-| Ausgaben je Kopf und Monat in der Stadt (einfach) | Lebensmittel und Getränke 260, Tabak und Presse 45, Gaststätte 55, Körperpflege und Gesundheit 40, Bekleidung 70, Freizeit 55, Haushalt und Auto 40 DM; arm × 0,65, wohlhabend × 2,0 | Größenordnung nach den Laufenden Wirtschaftsrechnungen 1996 (Verbrauch rund 2 100 DM je Rentnerhaushalt Ost 1994; Tabellen im Abruf nicht lesbar) – **A**, im Langlauf an Umsatz und Kassen gemessen |
-| Rest des Einkommens | Energie, Versicherung, Verkehr, Urlaub → auswärts (35 % des Einkommens); was übrig bleibt, wird gespart | **A** |
-| Verteilung auf Läden | je Kategorie feste Anteile der Laden-Arten (z. B. Lebensmittel: Supermarkt-Arten 70 %, Bäckerei 10 %, Fleischer 9 %, Getränke 7 %, Fisch 4 %); innerhalb der Art die 3 nächsten offenen Läden, Gewicht 1/Entfernung; über 1 200 m: auswärts | **A** (Nähe wie Die Sims/Cities: Skylines „Wege nach Zeit und Bequemlichkeit“, verbindungen.md 1) |
-| Einkaufsquote (Wareneinsatz) | Lebensmittel 0,74, übriger Einzelhandel 0,66, Tabak 0,85, Gaststätte 0,32, Dienstleistung 0,10 | Rohertragsquote Einzelhandel rund 34 %, Lebensmittel rund 26 % (Statistisches Bundesamt, Einzelhandel 1979–85); Tabak, Gaststätte, Dienstleistung **A** |
-| Preise | Brot 1 kg 3,98, Brötchen 0,35, Zeitung 1,24 (NRW 1996), Herrenhaarschnitt 30,25 DM (NRW 1996) × 0,8 Ost; Kippen 5,00 und Zeitung 1,50 laut `preise.json`; übrige **A** | Verbraucherpreise NRW Juni 1996 (Abruf, nicht wörtlich geprüft), `daten/preise.json` |
-| Mangel-Preis | unter halbem Soll-Bestand steigt der Preis linear bis +30 % bei leerem Lager | Entscheidung 25.11. („Preise steigen bei Mangel“); Höhe **A** |
-| Lager | Soll = 7 Tage Absatz (gleitend gemessen), nachbestellt unter halbem Soll bis Soll; Lieferung am nächsten Tag 6–10 Uhr (sonntags keine) | **A** |
-| Lohnkosten je Arbeitsplatz | 2 400 DM im Monat, davon 1 650 DM netto an den Beschäftigten, Rest Abgaben (auswärts) | **A** (Typ-2-Haushalt Ost 1996: 3 150–5 200 DM brutto beider Partner, Laufende Wirtschaftsrechnungen) |
-| Gewerbemiete | klein 900, mittel 2 500, groß 7 000 DM im Monat (nach Arbeitsplätzen ≤ 4, ≤ 15, darüber) | **A** |
-| Inhaber-Entnahme | Kasse über Rücklage (2 Monate Fixkosten) → 80 % davon; Einzelladen: an die Bewohner, Kette: auswärts | Entscheidung „Benannte wirtschaften“; Ketten nicht kaufbar (immobilien.md 1) |
-| Betriebe ohne Laufkundschaft | Umsatz von auswärts 3 600 DM je Arbeitsplatz und Monat | **A** (deckt Löhne und Miete knapp) |
-| Benannte | Lohn 1 650 netto (Arbeit; im Laden der Karte vom Laden bezahlt), Rente 1 250, ohne Arbeit 850, Schule 80, zu Hause 450 DM; Bargeld über 1 Monatseinkommen wandert ins Ersparte | **A** (Größenordnung wie oben) |
-| Bon je Besuch (Benannte) | Laden-Art: Supermarkt 28, Bäckerei 6, Kiosk 8, Kneipe 14, Imbiss 7 DM … (Tabelle) | **A** |
+| Ausgaben je Kopf und Monat (einfach) | Lebensmittel 260, Tabak/Presse 45, Gaststätte 55, Körperpflege 40, Bekleidung 70, Freizeit 55, Haushalt/Auto 40 DM; arm × 0,65, wohlhabend × 2,0 | Größenordnung nach den Laufenden Wirtschaftsrechnungen 1996 (Tabellen im Abruf kaum lesbar) – **A** |
+| Kaufkraft, die nie in die Stadt kommt | Lebensmittel 35 %, Bekleidung 50 %, Freizeit 30 %, Haushalt/Auto 40 %, sonst 10 % | **A** (Einkaufszentren am Stadtrand in den 90ern, nicht belegt) |
+| Weitere feste Ausgaben (Energie, Versicherung, Verkehr, Sparbuch) | arm 30 %, einfach 37 %, wohlhabend 52 % des Einkommens nach auswärts | **A**, im Langlauf so gewählt, dass die Häuser nicht dauerhaft sparen (Geldmenge stabil) |
+| Puffer je Haus | höchstens 1 Monat Ausgaben + Miete; darüber nach auswärts (Sparbuch, Versicherung) | **A** (Langlauf: ohne Puffer wuchs die Geldmenge um 5 Mio. DM im Monat) |
+| Verteilung auf Läden | je Gruppe die 3 nächsten Läden bis 1 200 m, Gewicht 1/Entfernung; Supermarkt-Arten (Kaufhalle, Supermarkt, Discounter) als eine Gruppe 70 % der Lebensmittel, Getränke-Arten 7 %; geschlossene Tage werden mit 7 ÷ Öffnungstage ausgeglichen | **A** (verbindungen.md 1: Wege nach Zeit und Bequemlichkeit) |
+| Kapazität je Laden | Umsatz je Arbeitsplatz und Monat höchstens: Lebensmittel und Tabak 25 000, Gaststätte 10 000, Körperpflege 12 000, Bekleidung und Haushalt 20 000, Freizeit 15 000 DM; darüber kauft man woanders | **A** (zweiter Prüfer: die eine Kaufhalle bekam vorher 2 Mio. DM im Monat) |
+| Einkaufsquote (Wareneinsatz) | je Laden-Art in der Tabelle, Lebensmittel um 0,74, Einzelhandel um 0,55–0,70, Tabak 0,85, Gaststätte um 0,32, Dienstleistung 0,10–0,88 (Reisebüro); Händler zahlen ihn über die Lieferungen, Dienstleister bei jedem Umsatz | Rohertragsquote Einzelhandel rund 34 %, Lebensmittel rund 26 % (Statistisches Bundesamt, Einzelhandel 1979–85); übrige **A** |
+| Preise | Brot 1 kg 3,98, Brötchen 0,35 DM (NRW 1996), Herrenhaarschnitt 24 DM (30,25 DM NRW 1996 × 0,8 Ost); Kippen 5,00, Zeitung 1,50, Flachmann 4,50 DM aus `preise.json`; übrige **A**. `preise.json` → `immo.*.monat` (Imbiss 2 500 DM …) ist dort der Monatsertrag für den Besitzer, keine Gewerbemiete – kommt mit eigenen Betrieben (Paket 3) | NRW-Verbraucherpreise Juni 1996 (Abruf, nicht wörtlich geprüft), `daten/preise.json` |
+| Mangel-Preis | unter halbem Soll steigt der Preis linear bis +30 % bei leerem Lager (auf den Pfennig gerundet) | Entscheidung 25.11.; Höhe **A** |
+| Lager | Soll = 7 Tage Absatz (gleitend, mit den Käufen der Benannten), nachbestellt unter halbem Soll bis Soll; Lieferung am nächsten Tag 6–10 Uhr, sonntags keine; bezahlt bei Lieferung | **A** |
+| Verkauf | nur an Öffnungstagen; an geschlossenen Tagen wartet die Nachfrage bis zum nächsten Öffnungstag; Rundungsreste bleiben als Nachfrage | Verbindungsplan („Laden verkauft, wenn er zu ist“ darf nie passieren) |
+| Lohnkosten je Arbeitsplatz | 3 000 DM im Monat, davon 1 650 DM netto an den Beschäftigten, Rest Abgaben (auswärts) | **A** (zweiter Prüfer: für 1 650 netto eher 2 900–3 100 DM) |
+| Gewerbemiete | klein 900, mittel 2 500, groß 7 000 DM im Monat (bis 4, bis 15, über 15 Plätze) | **A** |
+| Inhaber-Entnahme | Kasse über 2 Monate Fixkosten → 80 % davon; Einzelladen: an die Bewohner, Kette: auswärts | Entscheidung „Benannte wirtschaften“; Ketten nicht kaufbar (immobilien.md 1) |
+| Betriebe ohne Laufkundschaft (Gewerbe) | Werkstätten, Spedition, Hafen, Hotel, Autohändler, Fahrschule, Pfandhaus, Bank, Post, Amt: Umsatz von auswärts 3 600 DM je Platz und Monat | **A** (Autohändler, Fahrschule und Pfandhaus haben in echt auch Kundschaft aus der Stadt – vereinfacht, offen) |
+| Benannte | Lohn 1 650 netto (Arbeit; im Laden der Karte vom Laden bezahlt, Kosten erst nach dem Lohn), Rente 1 250, ohne Arbeit 850, Schule 80 (Taschengeld), zu Hause 450 DM (Haushaltsgeld); **Miete und feste Kosten nur mit eigener Wohnung** (Arbeit, Rente, ohne Arbeit) – Schüler und „zu Hause“ zahlt der Haushalt; Bargeld über 1 Monatseinkommen wandert ins Ersparte, Erspartes über 2 Monatseinkommen nach auswärts (Sparbuch) | **A**; Haushalt statt Kopf nach dem zweiten Prüfer |
+| Bon je Besuch (Benannte) | Supermarkt-Arten 12, Bäckerei 4, Kiosk 7, Kneipe 12, Imbiss 7 DM … (Tabelle) | **A** (kleine tägliche Einkäufe) |
+| Bank-Töpfe (Paket 1) | Gebühren der Automaten gehen im Monatstakt in die Kasse des Ladens, an dem der erste Automat der Bank steht (auch Post) | `geld-orte.json` → `laden` |
+| Zeitsprung (Vorspulen) | jede Minute wird nachgerechnet (40 Tage ≈ 1,3 s) | zweiter Prüfer |
 | Wohlhabende | 5 % der Bewohner ± 0,5, ganze Häuser in Altstadt (60 %) und Nordvorstadt (40 %) | Entscheidung 25.11., 11:21; Verteilung **A** |
 
 ## 5. Prüfung zuerst (`test/k3-wirtschaft.cjs`), Ausgangswert vor dem Bau
@@ -61,12 +67,13 @@ Auftrag 2026-11-25-1221-gamedesign (bezug 2026-11-25-1056). Zweig `claude/gamede
 - **W3 Lager:** je Laden und Ware: Anfang + geliefert − verkauft = Bestand; nichts geliefert ohne Bezahlung (Abfluss je Lieferung = Stück × Einkaufspreis); Lieferung höchstens 2 Spieltage nach der Bestellung (außer Sonntag).
 - **W4 Preise:** Faktor 1 bei Bestand ≥ halbes Soll, bis 1,3 bei 0; Gegenprobe über Mutation.
 - **W5 Stabil:** 30 Spieltage und 3 Monate: Geldmenge in der Stadt ändert sich nach dem ersten Monat um höchstens 10 % je Monat; kein Laden mit leerem Lager länger als 3 Tage; Anteil „in Not“ gemessen (Kennzahl, kein Muss).
-- **W6 Benannte:** jeder Kauf eines Benannten gehört zu einem Besuch laut Plan, in einem offenen Laden der richtigen Art; Zahl der Käufe + „kein Geld“ + „zu“ = Zahl der Besuche.
+- **W6 Benannte:** Zahl der Käufe + „kein Geld“ + „zu“ + „leer“ = Zahl der Besuche laut Plan (aus `bevoelkerung.json` nachgezählt); die richtige Art prüft W10, offen/leer/ohne Geld W12.
 - **W7 Monatstakt und Tagesrunde:** Lohn, Miete, Einkommen genau einmal je Monat und Empfänger; jedes Haus und jeder Laden genau einmal je Spieltag.
 - **W8 Wohlhabende:** 4,5–5,5 % der Bewohner, nur Altstadt und Nordvorstadt, ganze Häuser.
 - **W9 Gleichlauf:** gleiche Saat → gleiche Prüfsumme; Probelauf Node = Browser (Ladetest).
 - **W10 Daten des Spiels:** `art/karte3/wirtschaft.json` gegen `laeden.json`, `bevoelkerung.json`, `daten/wirtschaft.json`: jeder Laden da, jede Laden-Art hat eine Tabelle, Bewohner-Summe gleich, Besuche gleich den Planeinträgen.
-- **Mutationen:** je Regel mindestens eine verfälschte Kopie von `wirtschaft.js`, die rot werden muss.
+- **Nach dem zweiten Prüfer dazu:** W11 Monatsrechnung je Art, W12 Öffnungszeiten und Kauf, W13 Wochenausgaben je Schicht, W14 Verkauf nur an Öffnungstagen, W16 Tagesabrechnung eines Ladens (Anteile, Rundungsrest, Kapazität, geschlossener Tag, Wareneinsatz der Dienstleister), W17 Verteilung der Kaufkraft (unabhängig nachgerechnet), W18 Zeitsprung = Schritt für Schritt.
+- **Mutationen:** je Regel mindestens eine verfälschte Kopie von `wirtschaft.js` (`test/k3-wirtschaft-mutationen.cjs`, 48 Stück) und 5 verfälschte Datensätze, die rot werden müssen.
 
 ## 6. Woran fertig
 W1–W10 grün, alle Mutationen rot; Langlauf 3 Monate mit Kennzahlen (Umsatz je Laden-Art, Kassen, „in Not“, Geldmenge); Probe-Spieldatei mit Sprungpunkten, Ladetest; zweiter Prüfer; Übergabe.

@@ -1,6 +1,6 @@
 {
  "stand": "25.11.2026, Auftrag 2026-11-25-1221-gamedesign",
- "hinweis": "Tabellen der Wirtschaft (Bauzettel docs/plan/bauzettel-wirtschaft-gd.md, Abschnitt 4: Herkunft je Zahl; A = Annahme). Preise in DM 1996. Kippen, Zeitung, Flachmann aus daten/preise.json.",
+ "hinweis": "Tabellen der Wirtschaft (Bauzettel docs/plan/bauzettel-wirtschaft-gd.md, Abschnitt 4: Herkunft je Zahl; A = Annahme). Preise in DM 1996. Kippen, Zeitung, Flachmann aus daten/preise.json. Gruppen (gruppe): Laden-Arten, die sich einen Anteil teilen (Supermarkt-Arten, Getränke); die Kaufkraft geht an die nächsten Läden der Gruppe.",
  "monat_tage": 30,
  "schichten": [
   "arm",
@@ -48,7 +48,7 @@
  },
  "reichweite_m": 1200,
  "laeden_je_art": 3,
- "lohnkosten": 2400,
+ "lohnkosten": 3000,
  "lohn_netto": 1650,
  "gewerbemiete": {
   "klein": 900,
@@ -84,7 +84,7 @@
    "kat": [
     [
      "lebensmittel",
-     0.25
+     0.7
     ]
    ],
    "waren": [
@@ -97,13 +97,14 @@
    "ek": 0.74,
    "bon": 12,
    "kette": true,
-   "lager": true
+   "lager": true,
+   "gruppe": "supermarkt"
   },
   "supermarkt": {
    "kat": [
     [
      "lebensmittel",
-     0.25
+     0.7
     ]
    ],
    "waren": [
@@ -116,13 +117,14 @@
    "ek": 0.74,
    "bon": 12,
    "kette": true,
-   "lager": true
+   "lager": true,
+   "gruppe": "supermarkt"
   },
   "discounter": {
    "kat": [
     [
      "lebensmittel",
-     0.2
+     0.7
     ]
    ],
    "waren": [
@@ -135,7 +137,8 @@
    "ek": 0.78,
    "bon": 12,
    "kette": true,
-   "lager": true
+   "lager": true,
+   "gruppe": "supermarkt"
   },
   "baeckerei": {
    "kat": [
@@ -194,7 +197,7 @@
    "kat": [
     [
      "lebensmittel",
-     0.04
+     0.07
     ]
    ],
    "waren": [
@@ -212,13 +215,14 @@
    "ek": 0.74,
    "bon": 14,
    "kette": false,
-   "lager": true
+   "lager": true,
+   "gruppe": "getraenke"
   },
   "getraenkemarkt": {
    "kat": [
     [
      "lebensmittel",
-     0.03
+     0.07
     ]
    ],
    "waren": [
@@ -236,7 +240,8 @@
    "ek": 0.74,
    "bon": 14,
    "kette": true,
-   "lager": true
+   "lager": true,
+   "gruppe": "getraenke"
   },
   "fischhalle": {
    "kat": [
@@ -346,7 +351,7 @@
    "kat": [
     [
      "gaststaette",
-     0.33
+     0.37
     ]
    ],
    "waren": [
@@ -511,17 +516,13 @@
    "lager": true
   },
   "hotel": {
-   "kat": [
-    [
-     "gaststaette",
-     0.04
-    ]
-   ],
+   "kat": [],
    "waren": [],
-   "ek": 0.2,
-   "bon": 85,
+   "ek": 0,
+   "bon": 0,
    "kette": false,
-   "lager": false
+   "lager": false,
+   "gewerbe": true
   },
   "friseur": {
    "kat": [
@@ -1065,5 +1066,19 @@
   }
  },
  "spar_puffer_monate": 1,
- "erspart_max_monate": 2
+ "erspart_max_monate": 2,
+ "kapazitaet_je_platz": {
+  "lebensmittel": 25000,
+  "tabak_presse": 25000,
+  "gaststaette": 10000,
+  "koerperpflege": 12000,
+  "bekleidung": 20000,
+  "freizeit": 15000,
+  "haushalt_auto": 20000
+ },
+ "benannte_mit_miete": [
+  "arbeit",
+  "rente",
+  "ohne"
+ ]
 }
