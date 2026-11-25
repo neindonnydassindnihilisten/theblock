@@ -1,0 +1,66 @@
+# Gamedesign-Läufe 25.–27.11.2026: Fragerunde, Entscheidungen, Plan
+
+Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte3`, Commit 60dae3b).
+
+**Wortlaut (25.11., 10:56):** „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst“
+
+**Dazu (11:0x, Fragerunde):** Systeme „Taxi, Bus, Straßenbahn, Polizei und Fahndung, Geld, Wirtschaftssystem, dynamische und reaktive NPC Welt. … Geld, Jobs, Aufstieg sind drei unterschiedliche Kategorien, nicht einfach dinge zusammenwerfen, wir müssen jedes System jetzt einzeln designen“. Ideen-Durchgang: „Du entscheidest, einzeln kippbar“. Ergebnisse: „Eigener Zweig, Proben“. Takt: „Alle 3 Stunden“.
+
+## 1. Was für die Läufe gilt
+- **Okay:** Der Wortlaut oben ist das Okay für Bau, Proben und Tests der fünf Systeme in diesem Zweig. Jeder Lauf trägt seinen eigenen Auftrag in `auftraege.json` ein (Feld `okay` = Wortlaut oben, Feld `bezug` = 2026-11-25-1056).
+- **Ideen-Durchgang:** Für die Abschnitte 4, 5, 8, 13 von `erfahrungen.md` entscheidet Claude nach Vorschlag. Jede Wahl steht in Abschnitt 3 dieser Datei mit dem Vermerk **„entschieden nach Vorschlag, 25.–27.11., kippbar“**.
+- **Nicht in diesen Läufen:** Jobs und Aufstieg (eigene Systeme, eigener Durchgang später); Kampf und Waffen; Hauptspieldatei `dist/der-block-karte3.html` und Zweig `claude/karte3` bleiben unverändert.
+- **Unverändert verboten:** Namen, Sprüche, Slang, Design und Stimmung festlegen (nur Platzhalter, CLAUDE.md 10); fal-Bilder; Code aus `alt/` (nur Logik und Zahlen, `the-block-alt-verwertung.md`); online stellen; Pakete auf den Rechner des Projektinhabers.
+- **Arbeitsweise wie immer:** Verbindungsplan → Bauzettel mit „## Quellen“ und „## Annahmen“ → Prüfung zuerst mit Ausgangswert und Gegenprobe → Rechenkern in `src/k3/` mit Node-Test auf denselben Daten wie das Spiel → Probe-Spieldatei `dist/der-block-karte3-probe-gamedesign.html` mit Sprungpunkten „Test: …“ in „Neu zum Testen“ → zweiter Prüfer → Übergabe.
+- **Feinabstimmung:** nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle). Wie es sich anfühlt, prüft der Projektinhaber im Spiel (keine Grafikkarte hier).
+
+## 2. Ablauf eines Laufs
+1. `git fetch`, Zweig `claude/gamedesign` holen. Sperre `docs/plan/auto-lauf.json` lesen: Steht `"status": "läuft"` mit Start vor weniger als 170 Minuten, sofort enden.
+2. Sperre auf „läuft“ setzen (Zeit aus `date`), committen, hochladen.
+3. Neue Commits in `claude/karte3` nur übernehmen, wenn das Zusammenführen ohne Konflikt geht; sonst weiter und in der Übergabe vermerken.
+4. Das nächste offene Paket aus Abschnitt 4 bearbeiten (lieber fertig und geprüft als viel und halb).
+5. Abnahme, Übergabe (`docs/plan/uebergabe-gamedesign.md`) neu fassen, Sperre auf „frei“, hochladen, `git ls-remote` prüfen.
+6. Stopp: nach dem 27.11.2026, 11:00 nichts mehr bauen, nur noch den Schlussbericht schreiben.
+
+## 3. Entscheidungen der Fragerunde (Projektinhaber, 25.11.)
+### Taxi, Bus, Straßenbahn
+- Taxi: **winken am Straßenrand, Taxistand, Anruf aus der Telefonzelle** (alle drei).
+- Mitfahren: **echt mitfahren, mit Vorspulen** (Taxi, Bus, Bahn).
+- Linien: **nach Vorbild recherchieren** (Rostock, Stralsund o. ä. um 1996), dann festlegen.
+- Fahrschein: **Schwarzfahren möglich**; Schein am Automaten oder beim Fahrer; Kontrolleure, 60 DM Strafe.
+### Polizei und Fahndung
+- Meldung: **Zeuge muss melden gehen** (Telefonzelle oder Wache); wer ihn aufhält oder einschüchtert, verhindert die Meldung. Gilt weiter: Fahndung nur mit Zeugen oder wenn ein Polizist es sieht (11.11.).
+- Stufen: **realistisch 1996** (Streife sucht → mehrere Streifen mit Sperren → Sondereinsatzkommando), kein Panzer.
+- Loswerden: **aus der Sicht und abwarten; Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen (Wohnung, Versteck); Uniformen von Einsatzkräften stehlen, anziehen und dadurch untertauchen** (eigener Wunsch).
+- Festnahme: **Wache, Kaution oder bis morgen sitzen, Waffen und Ware eingezogen.**
+### Geld
+- Form: **Bargeld (kann verloren gehen), Sparkassenkonto mit Geldautomat, Verstecke.**
+- **Schwarzgeld und sauberes Geld getrennt, mit Waschen** über eigene Betriebe; Konto, Wohnung, Auto vom Händler brauchen sauberes Geld.
+- Verlust: **Bargeld weg, Konto und Verstecke bleiben** (Tod, Überfall auf den Spieler).
+- Anzeige: **Mischung aus „nur bei Änderung“ und „nur im Portemonnaie“** – der Betrag blendet kurz ein, wenn sich etwas ändert; den Stand sieht man sonst nur beim Nachsehen im Portemonnaie (keine Daueranzeige).
+### Wirtschaft
+- Tiefe: **Waren mit Lager**: Läden mit Lager und Kasse, Lkw liefern auf dem Spurnetz, Preise steigen bei Mangel; Grundwert echte Preise 1996 (`daten/preise.json`).
+- **Benannte wirtschaften** (Lohn, Miete, Einkäufe füllen die Kassen).
+- **Pleite und Neueröffnung** (Leerstand wird neu verpachtet).
+- Einfluss des Spielers: **Überfälle schaden, Schutzgeld, eigene Betriebe, Lieferungen** (alle vier).
+### Dynamische, reaktive NPC-Welt
+- **Benannte merken sich den Spieler, Gerüchte** gehen im Viertel weiter.
+- Reaktionen **je Typ verschieden** (fliehen, gaffen, Polizei rufen, einmischen – nach Art, Alter, Mut).
+- **Benannte sichtbar** im Alltag (Arbeit, Kneipe, zu Hause), dazu Namenlose nach Ort und Uhrzeit.
+- Umgang: **Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen, Beziehungen, Leute reagieren aufeinander.**
+
+Weitere Wahlen der Läufe („entschieden nach Vorschlag, 25.–27.11., kippbar“) werden hier angehängt, je mit Grund und Quelle.
+
+## 4. Pakete in dieser Reihenfolge
+| # | Paket | Kern | Hängt ab von |
+|---|---|---|---|
+| 1 | Geld | `src/k3/geld.js`: Bargeld, Konto, Verstecke, schwarz/sauber, Verlust; Anzeige kurz bei Änderung + Portemonnaie | – |
+| 2 | Wirtschaft I | Waren, Lager, Kasse, Preise aus `preise.json`, Benannte kaufen (Lohn, Miete), Lkw-Lieferungen auf dem Spurnetz; Prüfung: Geld entsteht und vergeht nur an benannten Quellen, keine negative Kasse, 30 Spieltage stabil | 1 |
+| 3 | Wirtschaft II | Pleite und Neueröffnung, Überfall-Folgen, Schutzgeld, eigene Betriebe, Waschen | 2 |
+| 4 | NPC I | Ereignisse, Wahrnehmung (sehen, hören), Reaktionen je Typ, Zeugen | Fundament, `fuss.js` |
+| 5 | NPC II | Erinnerung der Benannten, Gerüchte, Beziehungen, Ansprechen / Bedrohen / Bestechen, Leute untereinander; Benannte sichtbar | 4 |
+| 6 | Polizei I | Zeuge geht melden (Telefonzellen und Wache als Orte), Stufen, Streifen auf dem Spurnetz, Suche am letzten bekannten Ort, Beschreibung | 4 |
+| 7 | Polizei II | Loswerden (Kleidung, Auto, Lackierer, Untertauchen, Uniform), Festnahme, Wache, Kaution | 1, 6 |
+| 8 | ÖPNV I | Recherche Vorbild, Linienplan, Halte, Busse auf dem Spurnetz | 1 |
+| 9 | ÖPNV II | Straßenbahn (Gleise, Halte), Taxi (winken, Stand, Telefonzelle), Fahrschein und Kontrolleure, Mitfahren mit Vorspulen | 8 |
+| 10 | Feinabstimmung | Langläufe aller Systeme zusammen, Messgrößen abstimmen, Probe-Spieldatei, zweiter Prüfer, Schlussbericht | alle |

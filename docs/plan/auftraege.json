@@ -22635,6 +22635,19 @@
    ],
    "status": "teilweise",
    "fehlt": "Eckhäuser als zwei Flügel und Hof mit Durchfahrt (Versuch schlechter, aus); 474 bekannte Befunde in der Stadt"
+  },
+  {
+   "id": "2026-11-25-1056",
+   "zeit": "25.11.2026, 10:56 (Nachricht)",
+   "eingetragen": "25.11.2026, 11:14",
+   "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst – Fragerunde: „Du entscheidest, einzeln kippbar“, „Eigener Zweig, Proben“, „Alle 3 Stunden“",
+    "zeit": "25.11.2026, 11:0x"
+   },
+   "deutung": "Zwei Tage automatische Läufe (alle 3 Stunden) im Zweig claude/gamedesign: Taxi/Bus/Straßenbahn, Polizei und Fahndung, Geld, Wirtschaft, reaktive NPC-Welt; jedes System einzeln. Entscheidungen der Fragerunde und Plan: docs/plan/gamedesign-1125.md. Jobs und Aufstieg nicht dabei. Hauptspieldatei und claude/karte3 unverändert.",
+   "status": "läuft",
+   "fehlt": "Pakete 1–10 laut gamedesign-1125.md, Abschnitt 4"
   }
  ]
 }
