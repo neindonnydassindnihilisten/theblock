@@ -23387,7 +23387,7 @@
      "pruefung": [
       {
        "art": "befehl",
-       "befehl": "git diff --quiet 3e4d052 -- src/k3/wirtschaft.js src/k3/lieferwagen.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
+       "befehl": "git diff --quiet 177b6ee -- src/k3/wirtschaft.js src/k3/lieferwagen.js src/k3/verkehr.js tools/welt_motor.html && echo unverändert",
        "erwartet": [
         "unverändert"
        ]

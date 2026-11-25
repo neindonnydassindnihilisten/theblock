@@ -10,7 +10,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 1 Geld | 1 (25.11., 11:30–12:12) | fertig, geprüft; Lauf 4: Buchung `buche_schwarz` dazu | `src/k3/geld.js` | `test/k3-geld.cjs` 17/17, 37 Gegenproben; `test/k3-geld-welt.cjs` |
 | 2 Wirtschaft I | 2 (25.11., 12:13–13:26) | fertig, geprüft | `src/k3/wirtschaft.js` | `test/k3-wirtschaft.cjs` 17/17, 53 Gegenproben; `test/k3-wirtschaft-welt.cjs` |
 | 2b Lieferwagen | 3 (25.11., 15:18–16:39) | fertig, geprüft | `src/k3/lieferwagen.js` | `test/k3-lieferwagen.cjs` 10/10, 23 Gegenproben; `test/k3-lieferwagen-welt.cjs` |
-| 3 Wirtschaft II (Betriebe) | 4 (25.11., 18:18–) | fertig, geprüft | `src/k3/betriebe.js` | `test/k3-betriebe.cjs` 10/10, Gegenproben siehe `art/karte3/betriebe-test.txt` (Mutationen in `test/k3-betriebe-mutationen.cjs`); `test/k3-betriebe-welt.cjs` |
+| 3 Wirtschaft II (Betriebe) | 4 (25.11., 18:18–19:47) | fertig, geprüft | `src/k3/betriebe.js` | `test/k3-betriebe.cjs` 10/10, 52 Gegenproben (Mutationen in `test/k3-betriebe-mutationen.cjs`, Ergebnis `art/karte3/betriebe-test.txt`); `test/k3-betriebe-welt.cjs` |
 
 - claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 25.11., 18:18), nichts zusammenzuführen.
 
@@ -68,4 +68,4 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 1 | 25.11., 11:30–12:12 | 1 Geld | fertig, geprüft |
 | 2 | 25.11., 12:13–13:26 | 2 Wirtschaft I | fertig ohne sichtbare Lkw (→ 2b), geprüft |
 | 3 | 25.11., 15:18–16:39 | 2b Lieferwagen | fertig, geprüft (10/10, 23 Gegenproben, Ladetest) |
-| 4 | 25.11., 18:18– | 3 Wirtschaft II (Betriebe) | fertig, geprüft (10/10, Gegenproben, Ladetest) |
+| 4 | 25.11., 18:18–19:47 | 3 Wirtschaft II (Betriebe) | fertig, geprüft (10/10, 52 Gegenproben, Ladetest) |
