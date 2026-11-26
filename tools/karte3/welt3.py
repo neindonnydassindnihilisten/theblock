@@ -617,6 +617,45 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
             _x, _y, _b = _vor_tuer(dict(haus=_wa['haus']))
             _pn.append(dict(n='Test: Polizei – Wache', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_PS + 'Hier: die Wache der Karte (Bahnhofsviertel) – wer hier näher ist als an einer Zelle, meldet am Schalter (geht durch die Tür hinein). „Streife hierher“ und mit passender oder gewechselter Kleidung vorbeigehen.', fehlt=_PF))
         D['orte'][1:1] = _pn
+        # Polizei II (Auftrag 2026-11-26-0618-gamedesign): Kern, Orte (dieselben wie test/k3-polizei2.cjs) und Probe; fünf Sprungpunkte „Test: Polizei II – …“
+        KERN += '\n' + open('src/k3/polizei2.js').read()
+        D['k3p2'] = json.load(open('art/karte3/polizei2-daten.json'))
+        GELD_PROBE += '\n;' + open('tools/karte3/polizei2_probe.js').read()
+        _P2S = ('Polizei II (Probe): Loswerden – zieh dich um (Kleidungsladen 139 DM, oder kostenlos im Unterschlupf), wechsle das Auto oder lass es lackieren (Werkstatt, 1 800 DM, 30 Spielminuten), '
+                'tauch im Unterschlupf unter (die Fahndung läuft dann ab) oder nimm an der Wache eine Uniform (nur ohne Fahndung). Das alles hilft nur, wenn dich dabei keine Streife erkennt; '
+                'sieht sie dich hineingehen, kommt sie zur Tür. In Uniform fällst du auf, wenn eine Streife 20 echte Sekunden bis 10 m bei dir ist. '
+                'Festnahme: eine Streife, die dich erkennt, fährt heran; bleibst du 3 echte Sekunden bis 8 m bei ihr (zu Fuß oder im stehenden Auto), bist du festgenommen – Waffen, Ware und Uniform weg, '
+                'Gewahrsam an der Wache, dann Kaution (500 / 2 000 / 5 000 DM nach Stufe, nur Bargeld) oder bis morgen 8 Uhr sitzen. '
+                'Entwickler-Menü (H) → „Polizei II (Probe)“; Fahndung zum Probieren mit „Fahndung hier“, Streife mit „Polizei (Probe)“ → „Streife hierher“. Zettel links (über dem Polizei-Zettel). ')
+        _P2F = 'Kampf, Verfolgungsjagd, Polizisten zu Fuß, Polizeiwagen im Verkehr, Gericht, eigene Wohnung (Unterschlupf ist Platzhalter), Kleidung als Bild, Sprüche: nicht in diesem Paket.'
+        _p2 = []
+        def _neben_spur(x, y, m=14.0):                                     # Punkt auf einer Spur bis m Meter von (x, y): für das Auto vor der Werkstatt
+            best = None
+            for r in _N['richtungen']:
+                P = _spur(r)['p']; L = _laenge(P)
+                for s_ in range(0, int(L) + 1, 2):
+                    px, py, b = _punkt(P, s_); d = math.dist((px, py), (x, y))
+                    if d <= m and (best is None or d < best[0]): best = (d, px, py, b)
+            return best
+        _kl = [k for k in D['k3p2']['klamotten'] if k['id'] in _LH and _LH[k['id']] in _GT]
+        if _kl:
+            _k = min(_kl, key=lambda k: math.dist((k['x'], k['y']), _mk)); _x, _y, _b = _vor_tuer(dict(haus=_LH[_k['id']]))
+            _p2.append(dict(n='Test: Polizei II – Kleidungsladen', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: Kleidungsladen nahe dem Markt (offen werktags 7–18:30, samstags bis 14 Uhr). „Fahndung hier“, dann „Kleidung kaufen“: die Polizei sucht weiter die alte Kleidung. Probier es auch mit einer Streife daneben („Streife hierher“) – dann kennt sie die neue.', fehlt=_P2F))
+        for _w in sorted(D['k3p2']['werkstaetten'], key=lambda w: math.dist((w['x'], w['y']), _mk)):
+            _ns = _neben_spur(_w['x'], _w['y'])
+            if not _ns: continue
+            _, _ax, _ay, _ab = _ns; _fx, _fy = math.sin(_ab), -math.cos(_ab)
+            _p2.append(dict(n='Test: Polizei II – Lackierer', x=round(_ax - _fx * 4, 1), z=round(_ay - _fy * 4, 1), blick=round(_ab, 2), auto=[round(_ax, 1), round(_ay, 1), round(_ab, 3)], fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: Werkstatt mit einem Auto davor (F einsteigen). „Fahndung hier“ im Auto (die Polizei sucht dann das Auto), dann „Lackieren“: 30 Spielminuten drin („30 Spielminuten warten“), danach neue Farbe – die Beschreibung passt nicht mehr.', fehlt=_P2F))
+            break
+        _s1 = D['k3p2']['unterschlupfe'][0]
+        if _s1['haus'] in _GT:
+            _x, _y, _b = _vor_tuer(dict(haus=_s1['haus']))
+            _p2.append(dict(n='Test: Polizei II – Unterschlupf (Markt)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: Platzhalter-Wohnung am Markt. „Fahndung hier“, „Unterschlupf: rein“, „30 Spielminuten warten“: die Fahndung ist vorbei. Oder vorher „Streife hierher“ – dann sieht sie dich hineingehen und kommt zur Tür.', fehlt=_P2F))
+        if _wa['haus'] in _GT:
+            _x, _y, _b = _vor_tuer(dict(haus=_wa['haus']))
+            _p2.append(dict(n='Test: Polizei II – Wache (Uniform, Gewahrsam)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: die Wache. „Uniform nehmen“ (nur ohne Fahndung); dann „Fahndung hier“ – in Uniform erkennt dich die Streife nicht, bis sie 20 s bei dir ist. Nach einer Festnahme stehst du hier: „Kaution zahlen“ oder „Bis morgen sitzen“.', fehlt=_P2F))
+        _p2.append(dict(n='Test: Polizei II – Festnahme (Streife kommt)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: Gehweg am Markt. „Waffe + Ware dazu“, „Fahndung hier“, dann unter „Polizei (Probe)“ „Streife hierher“: sie erkennt dich, fährt heran; stehen bleiben = Festnahme nach 3 s, weglaufen = sie folgt, aus der Sicht = sie sucht wieder.', fehlt=_P2F))
+        D['orte'][1:1] = _p2
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

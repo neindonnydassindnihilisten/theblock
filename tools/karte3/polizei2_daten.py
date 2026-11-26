@@ -1,6 +1,6 @@
 # THE BLOCK – Daten Polizei II (Gamedesign-Lauf 8, 26.11.2026, Auftrag 2026-11-26-0618-gamedesign; Bauzettel docs/plan/bauzettel-polizei2-gd.md).
 # Orte als Daten zur Probe, keine neuen Gebäude (Nachtrag 25.11., 11:21): Kleidungsläden (Laden-Art klamotten), Lackierer (Laden-Art werkstatt),
-# Uniform (Wache aus polizei-daten.json und Laden-Art waschsalon), zwei Unterschlüpfe als Platzhalter-Wohnungen (Wohnhaus-Tür am Markt und am Geld-Versteck V1).
+# Uniform (Wache aus polizei-daten.json), zwei Unterschlüpfe als Platzhalter-Wohnungen (Wohnhaus-Tür am Markt und am Geld-Versteck V1).
 # Je Laden der Punkt vor der Ladentür aus npc-daten.json (nur Läden mit Tür im Gehwegnetz) und die Öffnungszeiten aus wirtschaft.json.
 # Aufruf: python3 tools/karte3/polizei2_daten.py [ausgabe]   → art/karte3/polizei2-daten.json
 import json, math, hashlib, sys
@@ -27,7 +27,7 @@ mk = B['orte']['O:Markt mit Rathaus']; v1 = next(v for v in GO['verstecke'] if v
 wa = PD['wachen'][0]
 aus = dict(stand='26.11.2026, Gamedesign-Lauf 8', quelle='tools/karte3/polizei2_daten.py; wirtschaft.json, npc-daten.json, gehwege.json, polizei-daten.json, geld-orte.json, bevoelkerung.json',
            klamotten=laeden('klamotten'), werkstaetten=laeden('werkstatt'),
-           uniform=[dict(id='UW1', art='wache', x=wa['x'], y=wa['y'], auf=None)] + [dict(q, id='U' + q['id']) for q in laeden('waschsalon')],
+           uniform=[dict(id='UW1', art='wache', x=wa['x'], y=wa['y'], auf=None)],   # nur die Wache (Hof mit abgestellten Einsatzwagen); Waschsalons verworfen (zweiter Prüfer: dort liegen keine Dienstuniformen), eine Wäscherei hat die Karte nicht
            unterschlupfe=[unterschlupf('S1', mk['x'], mk['y'], 'Unterschlupf am Markt (Platzhalter)'), unterschlupf('S2', v1['x'], v1['y'], 'Unterschlupf am Versteck V1 (Platzhalter)')],
            wache=dict(x=wa['x'], y=wa['y'], haus=wa['haus']))
 s = json.dumps(aus, ensure_ascii=False, separators=(',', ':'))
