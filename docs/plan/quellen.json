@@ -325,6 +325,32 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-26"
+  },
+  "polizei": {
+   "doc": "docs/plan/bauzettel-polizei-gd.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/npc-system.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/typen.md",
+    "docs/plan/bevoelkerung.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "angelegt 26.11.2026, 03:2x (Gamedesign-Lauf 7, Paket 6 Polizei I).",
+   "stand": {
+    "docs/plan/gamedesign-1125.md": "4e9ac880d761",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/npc-system.md": "a47f0e5d5185",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/typen.md": "6ac887f05872",
+    "docs/plan/bevoelkerung.md": "ce09f1417e48",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-26"
   }
  },
  "eintraege": [
@@ -461,7 +487,8 @@
    "systeme": [
     "polizei"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "docs/plan/bauzettel-polizei-gd.md:Tat zählt erst, wenn gemeldet"
   },
   {
    "id": "R13",
@@ -471,7 +498,8 @@
    "systeme": [
     "polizei"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "docs/plan/bauzettel-polizei-gd.md:Punkte je Tat, Stufen mit festen Obergrenzen"
   },
   {
    "id": "R14",
@@ -657,7 +685,8 @@
     "crews",
     "polizei"
    ],
-   "status": "ungeprüft"
+   "status": "offen",
+   "grund": "Polizei I: Einheiten bekommen Aufträge vom Kern, kein Gruppenverhalten (Bauzettel Polizei, Quellen-Abgleich); Crews später"
   },
   {
    "id": "R31",

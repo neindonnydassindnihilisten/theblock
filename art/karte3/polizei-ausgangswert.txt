@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/polizei.js fehlt (Cannot find module '/home/claude/theblock/src/k3/polizei.js')
+  ✗ P1 Meldung nur mit Quelle – fehlt
+  ✗ P2 Melder geht zur Meldestelle – fehlt
+  ✗ P3 Verhindern und Aufhalten – fehlt
+  ✗ P4 Außerhalb der Blase – fehlt
+  ✗ P5 Punkte und Stufen – fehlt
+  ✗ P6 Streifen auf dem Spurnetz – fehlt
+  ✗ P7 Suche am letzten Ort – fehlt
+  ✗ P8 Sicht der Polizei – fehlt
+  ✗ P9 Beschreibung – fehlt
+  ✗ P10 Gleichlauf und unberührt – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
