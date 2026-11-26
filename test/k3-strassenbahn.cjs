@@ -126,6 +126,8 @@ const M = { fern: 0, fern_neben: [], lagen: 0, neben: [], erschienen: 0, im_blic
   const { W, S } = welt(4, 86400 + 6 * 3600, { blase: false }); W.spieler.x = -5000; W.spieler.y = -5000;
   for (let k = 0; k < 30 * 240; k++) { W.schritt(); if (k % 10) continue;
     for (const b of S.busse) { const q = S.lage_fern(b, W.uhr.t); if (!q) continue; M.fern++;
+      // stehend: genau am Halt (am Halt 0 zählt der Stand zum letzten Abschnitt der Runde – wie im Kern ÖPNV I); fahrend: auf den Stücken des eigenen Plans
+      if (q.steht) { const h = L0.halte[q.halt]; if (q.seg !== 'S' + h.r + '_' + h.spur || Math.abs(q.d - h.d) > 0.5) M.fern_neben.push(b.id + ' steht nicht am Halt ' + h.id); continue; }
       const St = P0.st[q.abschnitt]; if (!St || !St.some(s => s[0] === q.seg && q.d >= Math.min(s[1], s[2]) - 0.01 && q.d <= Math.max(s[1], s[2]) + 0.01)) M.fern_neben.push(b.id + ' ' + q.seg + '@' + q.d.toFixed(1) + ' Abschnitt ' + q.abschnitt);
       if (!GLEIS.has(q.seg)) M.fern_neben.push(b.id + ' fern neben dem Gleis ' + q.seg); } }
 }
@@ -137,27 +139,30 @@ function langlauf(h, stunde, saat, sek) {
     const st0 = V.z.zusammenstoss + (V.z.streift_geparkt || 0);
     W.schritt();
     const dst = V.z.zusammenstoss + (V.z.streift_geparkt || 0) - st0;
-    for (const s of dst ? (V.stoesse || []).slice(-dst) : []) if ([s.a, s.b].some(x => x && bahnen(V).some(a => a.nr === x[0]))) M.stoss++;
+    for (const s of dst ? (V.stoesse || []).slice(-dst) : []) { const key0 = h.id + '@' + stunde + ':' + [s.a && s.a[0], s.b && s.b[0]].sort().join('/'); (M.alle = M.alle || new Set()).add(key0); if ([s.a, s.b].some(x => x && V.autos.some(a => a.nr === x[0] && a.typ !== 'tram' && a.l > 6))) (M.lkw = M.lkw || new Set()).add(key0); }
+    for (const s of dst ? (V.stoesse || []).slice(-dst) : []) if ([s.a, s.b].some(x => x && bahnen(V).some(a => a.nr === x[0]))) { M.stoss++; const key = h.id + '@' + stunde + ':' + [s.a[0], s.b[0]].sort().join('/'); if (!(M.vorfall = M.vorfall || new Set()).has(key)) { M.vorfall.add(key); (M.stoss_det = M.stoss_det || []).push(key + ' ' + JSON.stringify(s)); } }
     const t = W.uhr.t, sp = W.spieler, jetzt = bahnen(V);
     const ids = jetzt.map(a => a.bus); if (new Set(ids).size !== ids.length) M.doppelt.push(ids.join());
     for (const a of jetzt) {
       const q = V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); let z = Z.get(a.bus);
       if (!z) { z = { halte: [], halt: null }; Z.set(a.bus, z); M.erschienen++; if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (sicht(q, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
       z.a = a; z.lage = q; z.sicht = sicht(q, sp); z.t = t;
-      if (k % 3 === 0) { M.lagen++; if (!GLEIS.has(a.seg)) M.neben.push(a.bus + ' auf ' + a.seg); }
+      if (k % 3 === 0) { M.lagen++; if (!GLEIS.has(a.seg)) M.neben.push(a.bus + ' auf ' + a.seg); if (Math.abs(a.l - SOLL.wagen_l) > 0.01) M.neben.push(a.bus + ' Länge ' + a.l); }
       const x = halt_von(a);
       if (x && (!z.halt || z.halt.id !== x.id)) { if (z.halt) schliesse(z, a, t); z.halt = { id: x.id, an: t }; }
       else if (!x && z.halt && a.v > 0.5) schliesse(z, a, t);
     }
-    for (const [id, z] of [...Z]) if (!jetzt.some(a => a.bus === id)) { if (z.sicht) M.verschwand.push(id + '@' + Math.round(Math.hypot(z.lage.x - sp.x, z.lage.y - sp.y))); Z.delete(id); }
+    for (const [id, z] of [...Z]) if (!jetzt.some(a => a.bus === id)) { if (z.warten > 44) M.haengt.push(id + '@' + h.id + '/' + stunde + ' nach ' + Math.round(z.warten) + ' s'); if (z.sicht) M.verschwand.push(id + '@' + Math.round(Math.hypot(z.lage.x - sp.x, z.lage.y - sp.y))); Z.delete(id); }
     const dayt = t % 86400; if ((dayt < SOLL.von - 60 || dayt > SOLL.bis + 3600) && jetzt.some(a => a.dienst !== false)) M.nacht++;
-    for (const a of jetzt) if (a.warten > 44) M.haengt.push(a.bus);
+    // Bauzettel S7: keine Bahn nach 45 s Warten vom Verkehr herausgenommen (wie O9 beim Bus); das längste Warten wird gemessen
+    for (const a of jetzt) { M.max_warten = Math.max(M.max_warten || 0, halt_von(a) ? 0 : a.warten); Z.get(a.bus).warten = a.warten; }
   }
 }
 function schliesse(z, a, t) {
   const hz = z.halt, i = H.get(hz.id).i; M.halte++; z.halte.push(i); z.halt = null;
   if (z.halte.length > 1) { const p = z.halte[z.halte.length - 2]; if ((p + 1) % P0.m !== i) M.folge.push(L0.halte[p].id + ' → ' + hz.id); }
-  if (t - hz.an < HALT - 31) M.zu_kurz.push(hz.id + ' ' + Math.round((t - hz.an) / 30) + ' s');
+  // stehend eingesetzt (außer Sicht am Halt erschienen): der Beginn des Halts liegt vor der Beobachtung – dieser erste Halt zählt nicht für „zu kurz“
+  if (!(a.am_halt_erschienen && z.halte.length === 1) && t - hz.an < HALT - 31) M.zu_kurz.push(hz.id + ' ' + Math.round((t - hz.an) / 30) + ' s');
   // Abfahrt nicht vor dem eigenen Plan: Wagen k aus der Kennung, Runde aus der Ankunft
   const k = +String(a.bus).split('#')[1] - 1, ank = i === 0 ? P0.an0 : P0.an[i], basis0 = k * SOLL.takt;
   if (a.dienst !== false) { const mm = Math.round((hz.an - basis0 - ank) / P0.U), ab_soll = basis0 + mm * P0.U + (i === 0 ? P0.U : 0) + P0.ab[i]; M.plan_geprueft++; if (t < ab_soll - 31) M.vor_plan.push(hz.id + ' ' + Math.round((ab_soll - t) / 30) + ' s vor Plan'); }
@@ -172,17 +177,23 @@ pruef(PRUEF[3], !M.im_blick.length && !M.zu_nah.length && !M.verschwand.length &
   ['erschienen ' + M.erschienen + ', im Blick ' + M.im_blick.length + ' ' + M.im_blick.slice(0, 3) + ', unter 110 m ' + M.zu_nah.length + ', im Blick verschwunden ' + M.verschwand.length + ' ' + M.verschwand.slice(0, 3) + '; 3 Uhr ' + M.nacht_nah + ', fern im Verkehr ' + M.fern_nah]);
 pruef(PRUEF[4], M.halte >= (KURZ ? 4 : 12) && M.plan_geprueft >= (KURZ ? 4 : 12) && !M.folge.length && !M.zu_kurz.length && !M.vor_plan.length,
   ['Halte ' + M.halte + ', Reihenfolge falsch ' + M.folge.length + ' ' + M.folge.slice(0, 3) + ', zu kurz ' + M.zu_kurz.length + ' ' + M.zu_kurz.slice(0, 3) + ', vor Plan ' + M.vor_plan.length + ' ' + M.vor_plan.slice(0, 3) + ' (eigener Plan ' + M.plan_geprueft + '-mal)']);
-pruef(PRUEF[6], M.stoss === 0 && !M.haengt.length && !M.doppelt.length && M.nacht === 0, ['Zusammenstöße mit Bahn ' + M.stoss + ', festgefahren ' + M.haengt.length + ', doppelt ' + M.doppelt.length + ', nachts im Dienst ' + M.nacht]);
+pruef(PRUEF[6], M.stoss === 0 && !M.haengt.length && !M.doppelt.length && M.nacht === 0, ['Zusammenstöße mit Bahn ' + M.stoss + ' ' + (M.stoss_det || []).slice(0, 3).join(' ; ') + ' (Vorfälle ' + (M.vorfall ? M.vorfall.size : 0) + '; zum Vergleich alle Vorfälle im Verkehr ' + (M.alle ? M.alle.size : 0) + ', davon mit Lkw/Bus ' + (M.lkw ? M.lkw.size : 0) + '), nach 45 s Warten herausgenommen ' + M.haengt.length + ' ' + M.haengt.slice(0, 3) + ', längstes Warten außerhalb der Halte ' + Math.round(M.max_warten || 0) + ' s' + ', doppelt ' + M.doppelt.length + ', nachts im Dienst ' + M.nacht]);
 
 // ================= S6 Gleiswechsel an der Endstelle =================
-function wechsel_szene(an, ab, saat, block) {
+function wechsel_szene(an, ab, saat, block, hinten) {
   const { W, V, S } = welt(saat, 86400 + 14 * 3600, { blase: false }); W.spieler.x = an.sx + 30; W.spieler.y = an.sy; W.spieler.blick = 0;
   for (let k = 0; k < 30; k++) W.schritt(); S.hierher(an.id);
   const r = { an: null, auf_ab: null, ab: null, bus: null, doppelt: 0, zwei_lagen: 0, block_wechsel: false, d_ab: null, seg_ab: null };
   let sperre = null;
   for (let k = 0; k < 30 * 200; k++) {
-    if (block && sperre === null && r.an !== null) { sperre = V.neu('S' + ab.r + '_' + ab.spur, ab.d, { v: 0, klasse: 'pkw', wunsch: 0 }); r.sperre_t = W.uhr.t; }
-    if (sperre && W.uhr.t - r.sperre_t < 30 * 40) { sperre.v = 0; sperre.d = ab.d; sperre.weg = []; sperre.warten = 0; sperre.steht = 0; } else if (sperre && V.autos.includes(sperre)) { V.entferne(sperre); sperre = false; }
+    // Autos, die auf dem Ankunftsgleis hinter der Bahn warten (beide Spuren), dürfen den Gleiswechsel nicht sperren
+    if (hinten && r.an !== null && !r.hinten) { r.hinten = [V.neu('S' + an.r + '_' + an.spur, an.d - SOLL.wagen_l - 2.5, { v: 0, klasse: 'pkw', wunsch: 0 }), V.neu('S' + an.r + '_' + (1 - an.spur), an.d - 6, { v: 0, klasse: 'pkw', wunsch: 0 })]; }
+    if (r.hinten && r.auf_ab === null) for (const [j, x] of r.hinten.entries()) { if (!V.autos.includes(x)) continue; x.v = 0; x.d = j ? an.d - 6 : an.d - SOLL.wagen_l - 2.5; x.weg = []; x.warten = 0; x.steht = 0; }
+    // Sperre auf dem Gegengleis (40 echte s): 'gleis' = Auto an der Abfahrt; 'knapp' = Auto 6 m vor der Front (Heck 1,6 m davor); 'quer' = Auto, das gerade vom Gleis in die äußere Spur wechselt (im Verkehr: schon in der neuen Spur, Versatz zurück zur alten, hier jede Runde neu auf halbem Weg)
+    const sp_d = block === 'knapp' ? ab.d + 6 : block === 'quer' ? ab.d - 8 : ab.d, sp_s = 'S' + ab.r + '_' + (block === 'quer' ? 1 - ab.spur : ab.spur);
+    if (block && sperre === null && r.an !== null) { sperre = V.neu(sp_s, sp_d, { v: 0, klasse: 'pkw', wunsch: 0 }); r.sperre_t = W.uhr.t;
+      if (block === 'quer') { const L0_ = V.seg.get('S' + ab.r + '_' + ab.spur).L, L1_ = V.seg.get(sp_s).L, p0 = lage(L0_, sp_d * L0_.l / L1_.l), p1 = lage(L1_, sp_d); r.quer = { t: 0.75, dx: p0.x - p1.x, dy: p0.y - p1.y }; sperre.quer = Object.assign({}, r.quer); } }
+    if (sperre && W.uhr.t - r.sperre_t < 30 * 40) { sperre.v = 0; sperre.d = sp_d; sperre.weg = []; sperre.warten = 0; sperre.steht = 0; if (r.quer) sperre.quer = Object.assign({}, r.quer); } else if (sperre && V.autos.includes(sperre)) { V.entferne(sperre); sperre = false; }
     W.schritt(); const t = W.uhr.t, J = bahnen(V);
     if (r.bus === null) { const a = J.find(a => halt_von(a) && halt_von(a).id === an.id); if (a) { r.bus = a.bus; r.an = t; } continue; }
     const mine = J.filter(a => a.bus === r.bus); if (mine.length > 1) r.doppelt++;
@@ -208,10 +219,19 @@ function wechsel_szene(an, ab, saat, block) {
       if (r.ab - r.auf_ab < HALT - 31) f.push(an.id + ': an der Abfahrt nur ' + Math.round((r.ab - r.auf_ab) / 30) + ' s'); }
     M['wx_' + an.id] = r;
   }
+  // wartende Autos hinter der Bahn auf dem Ankunftsgleis: Gleiswechsel trotzdem nach dem Halt (gemessen 26.11.: mit dem 9-m-Feld von platzFrei nie)
+  { const an = L0.halte[P0.m - 1], ab = L0.halte[0], r = wechsel_szene(an, ab, 64, false, true); M.wx_hinten = r;
+    if (r.an === null || !r.hinten) f.push('Szene „Autos dahinter“ leer'); else if (r.auf_ab === null || r.auf_ab - r.an > HALT + 3 * 30) f.push('Autos hinter der Bahn sperren den Gleiswechsel (' + (r.auf_ab === null ? 'nie' : ((r.auf_ab - r.an) / 30).toFixed(1) + ' s') + ')'); }
   // Gegengleis besetzt: die Bahn wartet an der Ankunft, bis es frei ist
-  { const an = L0.halte[e], ab = L0.halte[e + 1], r = wechsel_szene(an, ab, 63, true); M.wx_block = r;
-    if (r.an === null) f.push('Sperr-Szene leer'); else if (r.block_wechsel) f.push('Gleiswechsel auf ein stehendes Auto'); else if (r.auf_ab === null) f.push('nach der Sperre nie gewechselt'); else if (r.auf_ab - r.an < 30 * 40 - 31) f.push('Wechsel vor dem Ende der Sperre'); }
-  pruef(PRUEF[5], !f.length, f.length ? f.slice(0, 6) : ['Endstelle Nord und Süd: Ankunft → Gegengleis nach ' + ['T1-H05', 'T1-H10'].map(id => M['wx_' + id] ? ((M['wx_' + id].auf_ab - M['wx_' + id].an) / 30).toFixed(1) : '?').join(' / ') + ' echten s, ein Wagen, Abfahrt nicht vor Plan; Gegengleis besetzt → wartet ' + ((M.wx_block.auf_ab - M.wx_block.an) / 30).toFixed(0) + ' s']);
+  for (const [art, saat] of [['gleis', 63], ['knapp', 65], ['quer', 66]]) { const an = L0.halte[e], ab = L0.halte[e + 1], r = wechsel_szene(an, ab, saat, art); M['wx_block_' + art] = r; if (art === 'gleis') M.wx_block = r;
+    if (r.an === null) f.push('Sperr-Szene ' + art + ' leer'); else if (r.block_wechsel) f.push('Gleiswechsel trotz Sperre (' + art + ')'); else if (r.auf_ab === null) f.push('nach der Sperre nie gewechselt (' + art + ')'); else if (r.auf_ab - r.an < 30 * 40 - 31) f.push('Wechsel vor dem Ende der Sperre (' + art + ')'); }
+  // fern im Gleiswechsel und Spieler 150 m daneben (außer Sicht): kein fahrender Wagen darf dort erscheinen (er hätte keinen Weg auf dem Gleis)
+  { const S_ = welt(67, 86400 + 14 * 3600, { blase: false }), an = L0.halte[e], b = S_.S.busse[0], t = S_.W.uhr.t; let wx = 0, falsch = [];
+    b.vsp = (((t - b.k * SOLL.takt - P0.ab[e] - 2 * 30) % P0.U) + P0.U) % P0.U; S_.W.spieler.x = an.x + 150; S_.W.spieler.y = an.y; S_.W.spieler.blick = 0;
+    for (let k = 0; k < 30 * 20; k++) { const q = S_.S.lage_fern(b, S_.W.uhr.t); if (b.modus === 'fern' && q && !q.steht && q.abschnitt === e) wx++; S_.W.schritt();
+      for (const a of bahnen(S_.V)) if (a.bus === b.id && (!GLEIS.has(a.seg) || (!a.am_halt_erschienen && a.seg === 'S' + an.r + '_' + an.spur && a.d >= an.d - 1))) falsch.push(a.seg + '@' + a.d.toFixed(1)); }
+    if (!wx) f.push('Fall „fern im Gleiswechsel“ leer'); if (falsch.length) f.push('fahrend im Gleiswechsel eingesetzt: ' + [...new Set(falsch)].slice(0, 3)); M.wx_fern = wx; }
+  pruef(PRUEF[5], !f.length, f.length ? f.slice(0, 6) : ['Endstelle Nord und Süd: Ankunft → Gegengleis nach ' + ['T1-H05', 'T1-H10'].map(id => M['wx_' + id] ? ((M['wx_' + id].auf_ab - M['wx_' + id].an) / 30).toFixed(1) : '?').join(' / ') + ' echten s, ein Wagen, Abfahrt nicht vor Plan; Gegengleis besetzt → wartet ' + ((M.wx_block.auf_ab - M.wx_block.an) / 30).toFixed(0) + ' s; Autos dahinter → Wechsel nach ' + ((M.wx_hinten.auf_ab - M.wx_hinten.an) / 30).toFixed(1) + ' s']);
 }
 
 // ================= S8 Mitfahren (zweite Instanz mitfahren.js) =================
@@ -275,6 +295,8 @@ function wechsel_szene(an, ab, saat, block) {
   // Bus-Kern mit und ohne Bahn gleich (fern, Spieler weit weg): Zustand der Busse
   const bus = ohne => { const S_ = welt(92, 86400 + 9 * 3600, { blase: false, ohne }); S_.W.spieler.x = -5000; S_.W.spieler.y = -5000; for (const x of S_.O.busse) x.vsp = 300; for (let k = 0; k < 30 * 120; k++) S_.W.schritt(); return JSON.stringify(S_.O.zustand()) + JSON.stringify(S_.O.busse.map(x => [x.id, x.modus, x.vsp])); };
   if (bus(true) !== bus(false)) f.push('Bus-Kern mit Bahn anders als ohne');
+  // Schlüssel der Halte getrennt: der Bus-Kern sieht keine Reste der Bahn (Bahnen nah, eine am Halt)
+  { const S_ = welt(93, 86400 + 14 * 3600); S_.W.spieler.x = L0.halte[1].sx; S_.W.spieler.y = L0.halte[1].sy; S_.S.hierher(L0.halte[1].id); let nah = 0; for (let k = 0; k < 30 * 90; k++) { S_.W.schritt(); if (k % 30 === 0) { nah += bahnen(S_.V).length; const r = S_.O.pruefe().halt_rest; if (r) { f.push('Bus-Kern sieht ' + r + ' fremde Halt-Schlüssel'); break; } } } if (!nah) f.push('Schlüssel-Fall leer'); }
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   for (const d of ['src/k3/oepnv.js', 'src/k3/mitfahren.js', 'src/k3/verkehr.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/geld.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
     let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show eb4998a:' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
@@ -291,7 +313,9 @@ if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-strassenbahn-mutationen.cjs'
   let rot = 0; const fehlt = [], zeilen = [];
   // F73: vor dem ersten Lauf – der unveränderte Kern im Mutationsmodus muss „ROT:“ leer ausgeben
   { const k = path.join(tmp, 'strassenbahn.js'); fs.writeFileSync(k, src); const out = cp.execFileSync('node', [__filename, '--kern', k, '--mutation'].concat(KURZ ? ['--kurz'] : []), { encoding: 'utf8', timeout: 1800000 });
-    const m = /ROT: (.*)/.exec(out); if (!m || m[1].trim()) { console.log('Mutationsmodus mit unverändertem Kern nicht grün: ' + (m ? m[1] : out.slice(-300))); process.exit(1); } }
+    // rot sein darf dort nur, was auch im Vergleichslauf rot ist (sonst zählte jede Mutation als erkannt – F73)
+    const m = /ROT: (.*)/.exec(out), rot0 = PRUEF.filter(p => !erg.get(p)).map(p => p.split(' ')[0]).join(',');
+    if (!m || m[1].trim() !== rot0) { console.log('Mutationsmodus mit unverändertem Kern anders als der Vergleichslauf: ' + (m ? m[1] : out.slice(-300)) + ' statt ' + (rot0 || '–')); process.exit(1); } }
   const lauf1 = ([name, alt, neu]) => new Promise(res => {
     if (!src.includes(alt)) { fehlt.push(name + ' (Stelle fehlt)'); return res(); }
     const d = fs.mkdtempSync(path.join(tmp, 'm')), k = path.join(d, 'strassenbahn.js'); fs.writeFileSync(k, src.replace(alt, neu));

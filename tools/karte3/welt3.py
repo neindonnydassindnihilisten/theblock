@@ -716,6 +716,24 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
     _x, _y, _b = _halt_punkt(_hw)
     _tp.append(dict(n='Test: Taxi – Straßenrand (winken)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_TS + 'Hier: Straße am Bahnhof mit Verkehr. Warte, bis ein freies Taxi (heller Kasten auf dem Dach) zu sehen ist, dann „Taxi winken“. Rund 8 % der Autos sind Taxis, gut die Hälfte davon frei.', fehlt=_TF))
     D['orte'][1:1] = _tp
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
+    # Straßenbahn, ÖPNV II Teil 9c (Auftrag 2026-11-26-1826-gamedesign): Kern auf ÖPNV I und Probe (dieselbe Datei tram-daten.json wie test/k3-strassenbahn.cjs); drei Sprungpunkte „Test: Straßenbahn – …“
+    KERN += '\n' + open('src/k3/strassenbahn.js').read()
+    D['k3sb'] = json.load(open('art/karte3/tram-daten.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/strassenbahn_probe.js').read()
+    _SS = ('Straßenbahn (Probe, ÖPNV II Teil 9c): Linie T1 (Platzhalter) auf dem Gleis der Bahnhofstraße und Magistrale, Nordtor – Bahnhof – Nordvorstadt – Plattenstraße – Endstelle, '
+           'alle 30 Spielminuten (= 1 echte Minute), 5–23 Uhr. Der Wagen (18 m, langer heller Kasten) fährt auf der inneren Spur im Verkehr mit; an den Endstellen steht er an der Ankunft, '
+           'wechselt das Gleis (Sprung zur Seite – die Karte hat keine Wendeschleife) und fährt nach der Wende zurück. Entwickler-Menü (H) → „Straßenbahn (Probe)“: nächste Bahn hierher, '
+           'Fahrschein (gilt für Bus und Bahn), einsteigen mit/ohne Schein, aussteigen am Halt, vorspulen (nur ohne Fahndung), Kontrolleure „immer“. Zettel rechts. ')
+    _SF = 'Gleise und Oberleitung als Bild, Wendeschleife in der Karte, Haltestelleninsel, Vorrang der Bahn an Ampeln, Fahrgäste als Figuren: später; Namen und Aussehen: Platzhalter.'
+    _sb = []
+    _HS = {h['id']: h for h in D['k3sb']['linien'][0]['halte']}
+    for _n, _hid, _was in (('Test: Straßenbahn – Nordtor (Endstelle Süd)', 'T1-H01', 'Endstelle am Wallring. „Nächste Bahn hierher“, einsteigen, vorspulen bis zur Endstelle Nord – oder echt mitfahren bis zum Bahnhof und aussteigen.'),
+                           ('Test: Straßenbahn – Bahnhof', 'T1-H02', 'Halt am Bahnhofsvorplatz Richtung Endstelle. Achte darauf, dass die Autos hinter der haltenden Bahn warten und die äußere Spur weiterfährt.'),
+                           ('Test: Straßenbahn – Endstelle Nord (Gleiswechsel)', 'T1-H06', 'Endstelle an der Kaufhalle. Die Bahn hält an der Ankunft (Gleis zur Mitte hin), springt nach 8 s auf das Gegengleis und wendet 20 s – ansehen, ob das als Platzhalter reicht.')):
+        _x, _y, _b = _halt_punkt(_HS[_hid])
+        _sb.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_SS + 'Hier: ' + _hid + ', ' + _was, fehlt=_SF))
+    D['orte'][1:1] = _sb
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
