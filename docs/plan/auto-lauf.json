@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-26T13:29:45+01:00",
- "letzter_auftrag": "2026-11-26-1223-gamedesign",
- "naechstes_paket": "9b",
+ "status": "frei",
+ "letzter_lauf": "2026-11-26T16:25:28+01:00",
+ "letzter_auftrag": "2026-11-26-1523-gamedesign",
+ "naechstes_paket": "9c",
  "erledigt": [
   1,
   2,
@@ -13,8 +13,8 @@
   6,
   7,
   8,
-  "9a"
+  "9a",
+  "9b"
  ],
- "notiz": "Lauf 10 fertig: Paket 9a Mitfahren im Bus (einsteigen, mitfahren, aussteigen, vorspulen, Fahrschein beim Fahrer, Kontrolleure 4 %, 60 DM) geprüft (10/10, 50 Gegenproben, Ladetest ok). Paket 9 geteilt (Wahl Lauf 10): nächstes Paket 9b Taxi und Straßenbahn auf src/k3/mitfahren.js. Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-26T15:18:20+01:00"
+ "notiz": "Lauf 11 fertig: Paket 9b Taxi (winken, Stand, Anruf aus der Zelle, echt mitfahren, vorspulen, Taxameter, ab Stufe 2 kein Taxi) geprüft (10/10, 69 Gegenproben, Ladetest ok). Paket 9 weiter geteilt (Wahl Lauf 11): nächstes Paket 9c Straßenbahn. Neuer Fehler F73. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

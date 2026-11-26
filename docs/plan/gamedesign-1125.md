@@ -194,6 +194,19 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Kontrolleure** bei jeder Abfahrt mit 4 % (auch für jeden übersprungenen Abschnitt beim Vorspulen): schwarz 60 DM bar (schwarz zuerst), danach gilt die Fahrt als bezahlt; ohne Geld Personalien (Forderung 60 DM als Zahl, Folgen später) und am nächsten Halt raus. Grund: Schwarzfahren über eine mittlere Fahrt (3 Abschnitte) kostet so im Mittel rund das Doppelte des Fahrscheins – lohnt sich nicht, kurze Strecken knapp schon. Quelle: 60 DM seit 30.07.1989 (BT-Drs. 13/490), Schwarzfahrer-Anteil Berlin 1993 rund 5 % (taz 30.04.1993); die 4 % selbst sind eine Spielzahl.
 - **Probe:** Entwickler-Menü „Mitfahren (Probe)“, Zettel rechts, die Figur steht im Bus-Kasten; zwei Sprungpunkte „Test: Mitfahren – …“.
 
+### Wahlen Lauf 11 – Paket 9b Taxi (26.11.2026, 15:23–; Bauzettel `bauzettel-taxi-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Paket 9b noch einmal geteilt:** 9b Taxi (dieser Lauf), 9c Straßenbahn (nächster Lauf). Grund: „lieber ein Paket fertig und geprüft als viel und halb“. Quelle: Auftrag der Läufe, Punkt 7.
+- **Eigener Kern auf dem Verkehr** (`src/k3/taxi.js`), nicht auf `mitfahren.js`: das Taxi ist ein Auto der Klasse `taxi` im Verkehr mit Auftrag „halte an diesem Bordsteinplatz“ (wie Lieferwagen und Bus); `verkehr.js`, `mitfahren.js`, `oepnv.js`, `geld.js` unverändert. Grund: der Bus-Kern hängt am Fahrplan, das Taxi hat keinen; eine Wahrheit (F22). Quelle: re3-studie.md R10 (Auftrag je Auto), verbindungen.md 1.
+- **Frei oder besetzt:** 60 % der Taxis im Verkehr sind frei (Dachschild als Platzhalter). Quelle: erfahrungen.md 4 („Etwa 38 % … müssen frei sein, sonst kommt nie eins“) als Untergrenze; 60 % **A**.
+- **Winken:** freies Taxi in Sicht bis 120 m Luftlinie, Fahrweg bis 400 m, hält am nächsten freien Bordsteinplatz bis 40 m (nicht an Kreuzungen); Wahl nach Fahrstrecke. **Anruf** an der Telefonzelle (Zellen aus Polizei I): Taxi kommt außer Sicht in 110–230 m in den Verkehr; Zellen ohne Bordsteinplatz bis 40 m (33 von 162) rufen vergeblich. **Stände** am Bahnhof und am Markt (je zwei Plätze neben dem Halt, für andere gesperrt); Nachrücken nach 5 Spielminuten, ungesehen. Quelle: Entscheidung 25.11. („winken, Taxistand, Anruf aus der Telefonzelle“).
+- **Halten nur am Bordsteinplatz, nie in zweiter Reihe** – Spielregel wie beim Lieferwagen (F22); Frage im Schlussbericht.
+- **Ziele:** die 19 Viertel (Platz nächst der Mitte, im Viertel) und die beiden Stände. Quelle: erfahrungen.md 4 („jedes Viertel“); die übrigen Ziele des alten Spiels später.
+- **Tarif** aus `preise.json` (3,00 DM + 1,93 DM/km, nachts 2,10 DM/km), Taxameter je volle Teilstrecke abgerundet, Nachttarif 22–6 Uhr nach der Abfahrtszeit; Belege für 1996 im Netz nicht gefunden. Bar, Schwarzgeld zuerst, an `kasse:taxi`. Losfahren nur mit dem Grundpreis in der Tasche; reicht es am Ende nicht, bleibt die Forderung offen (Zahl).
+- **Echt mitfahren und Vorspulen** wie beim Bus (Spieler = Mitte des Taxis; Vorspulen nur ohne Fahndung, Fahrzeit = Weg ÷ (0,7 × Straßentempo)). **Aussteigen unterwegs** nur langsamer als 1 m/s in der Spur am Bordstein, man zahlt den Zähler. Quelle: erfahrungen.md 4 („wer früher aussteigt, zahlt den Anteil“).
+- **Ab Fahndungsstufe 2 hält kein Taxi** (winken, Anruf, Stand). Quelle: erfahrungen.md 4 („Ab 2 Sternen hält keiner“).
+- **Probe:** Entwickler-Menü „Taxi (Probe)“, Zettel rechts, stehende Taxis als helle Kästen mit Dachschild; drei Sprungpunkte „Test: Taxi – …“.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

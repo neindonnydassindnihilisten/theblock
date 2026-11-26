@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
       const tests = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Geld')));
       console.log('Sprungpunkte:', tests.map(t => t[1] + ' [' + t[2] + ']').join(' · '));
       if (tests.length !== 3 || tests.some(t => t[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Geld – …“ fehlen oder nicht in „Neu zum Testen“');
-      const andereNeu = await p.evaluate(() => D.orte.filter(o => o.k === 'Neu zum Testen' && !/^Test: (Geld|Wirtschaft|Lieferung|Betriebe|Leute|Leute II|Polizei|Polizei II|Bus|Mitfahren) – /.test(o.n)).length); if (andereNeu) f.push(andereNeu + ' andere Punkte in „Neu zum Testen“');
+      const andereNeu = await p.evaluate(() => D.orte.filter(o => o.k === 'Neu zum Testen' && !/^Test: (Geld|Wirtschaft|Lieferung|Betriebe|Leute|Leute II|Polizei|Polizei II|Bus|Mitfahren|Taxi) – /.test(o.n)).length); if (andereNeu) f.push(andereNeu + ' andere Punkte in „Neu zum Testen“');
       // Ablauf am eigenen Automaten
       const lauf = async (name) => {
         const i = tests.find(t => t[1].includes(name))[0];

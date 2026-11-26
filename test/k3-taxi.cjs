@@ -56,7 +56,7 @@ function welt(saat, start, o = {}) {
   const O = new OM.Oepnv({ verkehr: V, geld: G, daten: JSON.parse(JSON.stringify(OD0)), sichtbar: p => sicht(p, W.spieler), v3: V3 }); if (o.oepnv !== false) { W.melde_an('oepnv', 'folgen', O); O.verbinde(W); }
   const S = { W, G, V, B, O, stufe: 0, auto: false, bus: false, ev: [] };
   S.sprung = () => { for (const a of [...V.autos]) V.entferne(a); B.z.n = 0; };
-  if (!o.ohne) { S.T = new TM.Taxi({ verkehr: V, geld: G, v3: V3, sichtbar: p => sicht(p, W.spieler), telefone: JSON.parse(JSON.stringify(PD.telefone)), staende: o.staende || TM.Taxi.staende_aus(OD0), viertel: LG.viertel,
+  if (!o.ohne) { S.T = new TM.Taxi({ verkehr: V, geld: G, v3: V3, sichtbar: p => sicht(p, W.spieler), telefone: JSON.parse(JSON.stringify(PD.telefone)), staende: o.staende || TM.Taxi.staende_aus(OD0), viertel: o.viertel || LG.viertel,
     fahndung: () => S.stufe, im_auto: () => S.auto, im_bus: () => S.bus, sprung: S.sprung, regeln: o.regeln }); W.melde_an('taxi', 'folgen', S.T); S.T.verbinde(W); }
   W.ereignisse.hoere(e => S.ev.push(e), ['taxi_kommt', 'taxi_haelt', 'taxi_fahrt_beginn', 'taxi_fahrt_ende', 'fahrpreis_offen']);
   return S;
@@ -106,9 +106,9 @@ const M_ = {};
         return { S, a, sp };
       };
       // a) frei, in Sicht, 80 m: kommt gefahren und hält am Platz bis 40 m
-      { const { S, a, sp } = sz({ regeln: { p_frei: 1 } }, 80); const r = S.T.winken();
+      { const { S, a, sp } = sz({ regeln: { p_frei: 1 } }, 80); const alt0 = S.V.lage(a), r = S.T.winken();
         if (!r.ok) f.push('frei in Sicht 80 m: ' + JSON.stringify(r));
-        else { let alt = S.V.lage(a), sprung = 0, an = null;
+        else { let alt = alt0, sprung = 0, an = null;
           lauf_echt(S, 60, k => { if (!S.V.autos.includes(a)) { an = k; return true; } const q = S.V.lage(a); sprung = Math.max(sprung, Math.hypot(q.x - alt.x, q.y - alt.y)); alt = q; });
           const p = PL.get(r.platz), st = S.T.stehende().find(x => Math.hypot(x.x - p.x, x.y - p.y) < 0.1);
           if (an === null) f.push('gewunkenes Taxi kam nicht an'); else { if (sprung > SOLL.sprung_max) f.push('Sprung ' + sprung.toFixed(1) + ' m je Runde'); if (!st) f.push('steht nicht am Platz');
@@ -119,7 +119,15 @@ const M_ = {};
             const frei = N.parken.filter(q => q.s >= SOLL.ende_m && q.s <= kurz(q) - SOLL.ende_m && Math.hypot(q.x - sp.x, q.y - sp.y) <= SOLL.rand_m && (q.id === p.id || !S.V.belegt.has(q.id))).sort((u, v) => Math.hypot(u.x - sp.x, u.y - sp.y) - Math.hypot(v.x - sp.x, v.y - sp.y));
             if (!frei.length || frei[0].id !== p.id) f.push('Platz ' + p.id + ' ist nicht der nächste freie (' + (frei[0] && frei[0].id) + ')');
             if (p.s < SOLL.ende_m || p.s > kurz(p) - SOLL.ende_m) f.push('Platz an der Kreuzung (s ' + p.s + ')');
+            if (an / 30 < Math.hypot(alt0.x - p.x, alt0.y - p.y) / 14) f.push('angekommen nach ' + (an / 30).toFixed(1) + ' s – schneller als 50 km/h Luftlinie');
             M_.winken = { m: Math.round(r.m), s: +(an / 30).toFixed(1) }; } } }
+      // alle Plätze bis 40 m besetzt (der nächste freie liegt weiter weg): kein Halt
+      { const { S, sp } = sz({ regeln: { p_frei: 1 } }, 80); const fern = N.parken.filter(q => Math.hypot(q.x - sp.x, q.y - sp.y) > 40 && Math.hypot(q.x - sp.x, q.y - sp.y) <= 80 && !S.V.belegt.has(q.id)).length;
+        for (const q of N.parken) if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 40) S.V.belegt.set(q.id, 'fest'); const r = S.T.winken(); if (!fern) f.push('Fall leer: kein freier Platz in 40–80 m'); else if (r.ok || r.grund !== 'kein_platz') f.push('Plätze bis 40 m voll: ' + JSON.stringify(r)); }
+      // mit 50 km/h kurz vor dem Platz (25 m Weg): kein Halt mit Vollbremsung – entweder um den Block oder gar nicht
+      { const { S, a } = sz({ regeln: { p_frei: 1 } }, 40); a.d = Math.max(0, STR.p.s + 2.3 - 25); a.v = 13.9; S.V.sortiere(S.V.seg.get(a.seg)); const hb = S.V.z.harte_bremsung; const r = S.T.winken();
+        let vz = a.v, br = 0; if (r.ok) { lauf_echt(S, 60, () => { if (!S.V.autos.includes(a)) return true; br = Math.max(br, (vz - a.v) * 30); vz = a.v; }); }
+        if (S.V.z.harte_bremsung > hb || br > 3.6) f.push('Bremsen mit ' + br.toFixed(1) + ' m/s² bei 25 m Weg mit 50 km/h (' + JSON.stringify(r) + ')'); M_.kurz = r.ok ? 'Runde, ' + br.toFixed(1) + ' m/s²' : r.grund; }
       // zweimal winken, dann anrufen: schon gerufen
       { const { S } = sz({ regeln: { p_frei: 1 } }, 80); S.T.winken(); const r2 = S.T.winken(); if (r2.ok || r2.grund !== 'schon_gerufen') f.push('zweimal gewunken: ' + JSON.stringify(r2));
         const z = PD.telefone[0]; S.W.spieler.x = z[1]; S.W.spieler.y = z[2]; const r3 = S.T.anrufen(); if (r3.ok) f.push('nach dem Winken noch angerufen'); }
@@ -174,12 +182,20 @@ const M_ = {};
       // einsteigen, vor der Abfahrt aussteigen: danach darf man wieder winken (das Taxi ist nicht mehr „gerufen“)
       if (an !== null) { S.W.spieler.x = p.x; S.W.spieler.y = p.y; const e1 = S.T.einsteigen(); const e2 = S.T.aussteigen(); const w = S.T.winken(); if (!e1.ok || !e2.ok) f.push('am gerufenen Taxi ein/aus: ' + e1.grund + '/' + e2.grund); else if (w.grund === 'schon_gerufen') f.push('nach dem Einsteigen gilt das Taxi weiter als gerufen'); }
     }
+    // an 30 Zellen mit Bordsteinplatz: jede Anfahrt bis 450 m Weg und ganz bis 250 m vom Spieler (eigene Rechnung über Weg und Straßen)
+    { let n = 0, lang = 0, weit = 0, max = 0;
+      for (const zz of PD.telefone.filter(t => nn(t[1], t[2]) <= 30).slice(0, 30)) { const S5 = welt(23, 86400 + 14 * 3600, { oepnv: false }); S5.W.spieler.x = zz[1]; S5.W.spieler.y = zz[2]; S5.W.spieler.blick = 0; if (!S5.T.anrufen().ok) continue;
+        const tt = S5.T.taxis.find(x => x.quelle === 'anruf'); if (!tt) continue; n++; const a = tt.a, ziel = PL.get(tt.platz); let seg = V0.seg.get(a.seg), m = seg.L.l - a.d;
+        for (const bid of a.weg) { const b = N.boegen[bid]; m += V0.seg.get('B' + bid).L.l; seg = V0.seg.get('S' + b.nach[0] + '_' + b.nach[1]); m += b.nach[0] === ziel.richtung ? ziel.s : seg.L.l;
+          for (const x of N.richtungen[b.nach[0]].spuren) { const P_ = V0.seg.get('S' + b.nach[0] + '_' + x.i).L.p; if (Math.hypot(P_[0][0] - zz[1], P_[0][1] - zz[2]) > SOLL.nah_m + 0.5) weit++; } }
+        max = Math.max(max, m); if (m > SOLL.anfahrt_max_m + 5) lang++; }
+      M_.anfahrten = { n, max_m: Math.round(max) }; if (n < 15) f.push('Fall leer: nur ' + n + ' Anfahrten'); if (lang) f.push(lang + ' Anfahrten über 450 m'); if (weit) f.push(weit + ' Straßen der Anfahrt über 250 m vom Spieler'); }
     // ohne Anfahrtsweg: nach 60 echten s „kein Taxi“ – Spieler am Rand der Stadt, wo keine Spur in 110–230 m liegt
     { const zr = z; const S2 = welt(22, 86400 + 14 * 3600, { regeln: { erz_m: [5000, 6000] } }); S2.W.spieler.x = zr[1]; S2.W.spieler.y = zr[2];
       const r2 = S2.T.anrufen(); if (r2.ok) { let kein = null; lauf_echt(S2, 75, k => { if (S2.T.taxis.some(x => x.quelle === 'anruf')) return true; if (!S2.T.ruf && kein === null) kein = k; });
         M_.anruf_rand = kein === null ? 'Taxi kam' : +(kein / 30).toFixed(1); if (kein === null) f.push('ohne Anfahrtsweg kam doch ein Taxi'); else if ( (kein / 30 < SOLL.warte_echt - 1 || kein / 30 > SOLL.warte_echt + 1)) f.push('Zentrale gab nach ' + (kein / 30).toFixed(1) + ' s auf'); } else f.push('Fall leer: Anruf ' + r2.grund); }
   } catch (e) { f.push('Fehler: ' + e.message); }
-  pruef(PRUEF[1], !f.length, f.length ? f : ['3,1 m nein / 2,9 m ja; ' + JSON.stringify(M_.anruf) + ' außer Sicht, Platz bis 40 m an der Zelle; am Rand: ' + JSON.stringify(M_.anruf_rand)]);
+  pruef(PRUEF[1], !f.length, f.length ? f : ['3,1 m nein / 2,9 m ja; ' + JSON.stringify(M_.anruf) + ' außer Sicht, Platz bis 40 m an der Zelle; am Rand: ' + JSON.stringify(M_.anruf_rand) + '; 30 Zellen: ' + JSON.stringify(M_.anfahrten)]);
 }
 
 // ================= T3 Stand (Tag 0, 8 Uhr – F67) =================
@@ -252,6 +268,22 @@ const M_ = {};
         if (Math.abs(m - M_.ziel.eigen_m) > 25) f4.push('gefahren ' + m.toFixed(0) + ' m, eigener Weg ' + M_.ziel.eigen_m + ' m (Umweg?)');
       }
     }
+    // alle 19 Viertel: Zielplatz im Viertel (wo es dort Plätze gibt), nicht an einer Kreuzung
+    { const S6 = welt(43, 86400 + 14 * 3600), T6 = S6.T, x6 = T6.stehende()[0], kz = q => Math.min(...N.richtungen[q.richtung].spuren.map(x => V0.seg.get('S' + q.richtung + '_' + x.i).L.l)); setze_bar(S6.G, 100000, 0); let n = 0;
+      for (const [i, v] of LG.viertel.entries()) { const x_ = T6.stehende().find(q => q.quelle === 'stand') || x6; S6.W.spieler.x = x_.x; S6.W.spieler.y = x_.y; { const e6 = T6.einsteigen(); if (!e6.ok) { f4.push('Viertel-Fall ' + v.n + ': nicht eingestiegen (' + e6.grund + ')'); break; } } const r = T6.fahre('V' + i);
+        if (!r.ok) { f4.push('Ziel ' + v.n + ': ' + r.grund); T6.aussteigen(); continue; } n++; const zp = PL.get(r.platz);
+        if (N.parken.some(q => innen(v.p, q.x, q.y) && q.s >= SOLL.ende_m && q.s <= kz(q) - SOLL.ende_m) && !innen(v.p, zp.x, zp.y)) f4.push('Zielplatz ' + zp.id + ' nicht im Viertel ' + v.n);
+        if (zp.s < SOLL.ende_m || zp.s > kz(zp) - SOLL.ende_m) f4.push('Zielplatz ' + zp.id + ' an der Kreuzung');
+        T6.vorspulen(); lauf_echt(S6, 1); }
+      M_.viertel = n; }
+    // Ziel ohne Weg (Straße, die vom Stand aus nicht erreichbar ist – eigenes Prüf-Viertel um diesen Platz): Taxi bleibt am Stand, nichts verändert
+    { const st0 = STAENDE[0]; let p0 = null, bd = Infinity; for (const q of N.parken) { const d = Math.hypot(q.x - st0.x, q.y - st0.y); if (d < bd) { bd = d; p0 = q; } }
+      const zu = N.parken.find(q => !V0.weg(p0.richtung, q.richtung) && q.richtung !== p0.richtung);
+      if (!zu) f4.push('Fall leer: keine unerreichbare Straße');
+      else { const VI = LG.viertel.concat([{ n: 'Prüf', p: [[zu.x - 3, zu.y - 3], [zu.x + 3, zu.y - 3], [zu.x + 3, zu.y + 3], [zu.x - 3, zu.y + 3]] }]), S7 = welt(44, 86400 + 14 * 3600, { viertel: VI }), T7 = S7.T, x7 = T7.stehende()[0];
+        S7.W.spieler.x = x7.x; S7.W.spieler.y = x7.y; T7.einsteigen(); const r = T7.fahre('V' + (VI.length - 1)); S7.W.spieler.x += 600; lauf_echt(S7, 12);
+        if (r.ok || r.grund !== 'kein_weg') f4.push('unerreichbares Ziel: ' + JSON.stringify(r)); if (!T7.fahrt || T7.fahrt.zustand !== 'steht') f4.push('nach „kein Weg“ nicht mehr im stehenden Taxi');
+        if (T7.stehende().filter(q => Math.hypot(q.x - x7.x, q.y - x7.y) < 0.1).length !== 1) f4.push('am Standplatz ' + T7.stehende().filter(q => Math.hypot(q.x - x7.x, q.y - x7.y) < 0.1).length + ' Taxis nach „kein Weg“'); } }
     // Nacht beidseitig: Vorspulen derselben Strecke um 21:59 und 22:00 (Beginn der Fahrt zählt)
     for (const [uhr, nacht] of [[21 * 3600 + 59 * 60, false], [22 * 3600, true], [5 * 3600 + 59 * 60, true], [6 * 3600, false]]) {
       const S2 = welt(42, 86400 + uhr - 1), T2 = S2.T, x = T2.stehende()[0]; S2.W.spieler.x = x.x; S2.W.spieler.y = x.y; setze_bar(S2.G, 100000, 0); S2.W.schritt();
@@ -261,7 +293,7 @@ const M_ = {};
       const soll = tarif(e.m, nacht); if (!preis_ok(b0_ - bar(S2.G), e.m, nacht)) f5.push((uhr / 3600).toFixed(2) + ' Uhr: ' + (b0_ - bar(S2.G)) + ' Pf statt ' + soll + (nacht ? ' (Nacht)' : ' (Tag)'));
     }
   } catch (e) { f4.push('Fehler: ' + e.message); }
-  pruef(PRUEF[3], !f4.length, f4.length ? f4 : ['Spieler in der Mitte des Taxis, kein Sprung über 3 m, Ziel ' + JSON.stringify(M_.ziel) + ' im Viertel, raus auf der Gehwegseite']);
+  pruef(PRUEF[3], !f4.length, f4.length ? f4 : ['Spieler in der Mitte des Taxis, kein Sprung über 3 m, Ziel ' + JSON.stringify(M_.ziel) + ' im Viertel, raus auf der Gehwegseite; alle ' + M_.viertel + ' Viertel: Platz im Viertel, nicht an der Kreuzung; unerreichbares Ziel: Taxi bleibt am Stand']);
   pruef(PRUEF[4], !f5.length, f5.length ? f5 : ['Preis ' + JSON.stringify(M_.preis) + ' = 3 DM + 1,93 DM/km am eigenen Weg; schwarz zuerst; Kasse = Preis; Geld gleich; 21:59/22:00 und 5:59/6:00 beidseitig']);
 }
 
@@ -313,6 +345,12 @@ const M_ = {};
           const q = S.V.koerper(a); if ((sp.x - q.x) * -Math.sin(q.a) + (sp.y - q.y) * Math.cos(q.a) <= 0) f.push('ausgestiegen auf der Fahrbahnseite (links)'); if (Math.hypot(sp.x - q.x, sp.y - q.y) < SOLL.raus_m) f.push('Spieler ' + Math.hypot(sp.x - q.x, sp.y - q.y).toFixed(1) + ' m neben dem Taxi');
           if (S.V.belegt.get(zid) === a.nr || a.parkziel) f.push('Zielplatz bleibt belegt'); if (!T.frei(a)) f.push('Taxi danach nicht frei');
           lauf_echt(S, 30); if (T.stehende().some(x => x.id === tid)) f.push('Taxi hielt trotzdem am Ziel'); M_.unterwegs = { m: Math.round(m), pf: b0 - bar(S.G), abgelehnt_bei: mitte && +mitte.toFixed(2) }; if (mitte === null) f.push('Fall leer: nie zwischen 1 und 3 m/s in der Spur am Bordstein'); } } } }
+    // aus der inneren Spur einer zweispurigen Straße nicht, aus der Spur am Bordstein schon (Taxi steht dort)
+    { const R2 = N.richtungen.find(r => r.spuren.length === 2 && !r.einspurig && !r.kreisel && V0.seg.get('S' + r.id + '_0').L.l > 60);
+      const S8 = welt(72, 86400 + 14 * 3600), T8 = S8.T, x8 = T8.stehende()[0]; setze_bar(S8.G, 100000, 0); S8.W.spieler.x = x8.x; S8.W.spieler.y = x8.y; T8.einsteigen(); T8.fahre('V7');
+      const a8 = T8.fahrt.taxi.a, setze = i => { const alt = S8.V.seg.get(a8.seg); alt.autos = alt.autos.filter(q => q !== a8); const ns = S8.V.seg.get('S' + R2.id + '_' + i); a8.seg = ns.id; a8.d = 30; a8.v = 0; a8.frei = null; ns.autos.push(a8); S8.V.sortiere(ns); };
+      const innen_ = R2.spuren.map(x => x.i).find(i => i !== rechts(R2.id)); setze(innen_); const r1 = T8.aussteigen(); if (r1.ok || r1.grund !== 'nicht_am_rand') f.push('aus der inneren Spur: ' + JSON.stringify(r1));
+      setze(rechts(R2.id)); const r2 = T8.aussteigen(); if (!r2.ok) f.push('aus der Spur am Bordstein nicht: ' + r2.grund); }
   } catch (e) { f.push('Fehler: ' + e.message); }
   pruef(PRUEF[6], !f.length, f.length ? f : ['schnell nein; langsam ja, zahlt den Zähler ' + JSON.stringify(M_.unterwegs) + '; neben dem Taxi; Taxi frei, Zielplatz frei']);
 }

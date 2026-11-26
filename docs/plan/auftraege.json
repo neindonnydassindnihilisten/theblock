@@ -24850,8 +24850,199 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Rest von Paket 9 ist Taxi und Straßenbahn. Nach „lieber ein Paket fertig und geprüft als viel und halb“ noch einmal geteilt: 9b Taxi (Kern src/k3/taxi.js auf Verkehr, Geld, Telefonzellen aus Polizei I; verkehr.js, geld.js, mitfahren.js, oepnv.js unverändert), 9c Straßenbahn im nächsten Lauf.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-taxi-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/taxi-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Taxi (winken, Stand, Anruf, echt mitfahren, vorspulen, Tarif, Fahndungssperre) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-taxi.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/taxi-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 69 von 69 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Verkehr, Geld, ÖPNV I, Mitfahren, Fahren, Läufer, Fundament, Motor unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 3f05514 -- src/k3/oepnv.js src/k3/mitfahren.js src/k3/verkehr.js src/k3/fahren.js src/k3/fuss.js src/k3/geld.js src/k3/fundament.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Taxi – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-taxi && cd /tmp/abn-taxi && node /home/claude/theblock/test/k3-taxi-welt.cjs",
+       "erwartet": [
+        "TAXI-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-taxi-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 11"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 11",
+        "Test: Taxi – Stand am Bahnhof",
+        "Paket 9c"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Straßenbahn (Rest von Paket 9)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "Paket 9c im nächsten Lauf (Teilung nach Vorschlag, gamedesign-1125.md Wahlen Lauf 11)"
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich Taxi rufen, winken, mitfahren und der Preis im Spiel anfühlen",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Taxi: **winken am Straßenrand, Taxistand, Anruf aus der Telefonzelle** (alle drei).",
+     "regel": "Alle drei Wege bauen; echt mitfahren mit Vorspulen; schlank wie GTA (Nachtrag 13:46)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Etwa 38 % der Taxis im Verkehr müssen frei sein, sonst kommt nie eins. Ausgewählt wird nach Fahrstrecke, nicht Luftlinie.",
+     "regel": "60 % frei; Taxi nach Fahrstrecke wählen; ab Stufe 2 hält keins; wer früher aussteigt, zahlt den Zählerstand."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Taxis tragen sich in eine Liste ein, der Kunde holt sich das nächste.",
+     "regel": "Kunde holt sich das nächste freie Taxi (Winken: nächstes nach Fahrweg; Stand: nächstes bis 5 m)."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "**Taxi kürzt nicht vorschnell ab** (V78): Abweichen vom Netz nur als letzter Ausweg.",
+     "regel": "Taxi fährt nur auf dem Spurnetz über V.weg; kein Abkürzen, kein Halten auf einer Spur, die der Verkehr nicht kennt."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "| R10 | Auftrag + Fahrstil + Zwischenhandlung je Auto | 3 | Taxi, Bus, Polizei, Verfolger |",
+     "regel": "Taxi ist ein Auto im Verkehr mit Auftrag „halte an diesem Platz“ (parkziel); verkehr.js unverändert."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl",
+     "regel": "Zweiter Prüfer mit dieser Frage; jeder Befund ist ein Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: spurnetz.json (6 972 Bordsteinplätze, nur an Sammel- und Wohnstraßen; Hauptstraßen ohne Parkstreifen), polizei-daten.json → telefone [id,x,y] (162; 129 mit Platz bis 40 m), oepnv-daten.json (Halte Bahnhof L2-H03, Markt L1-H04), lage.json → viertel (19), preise.json → taxi (3 / 1,93 / 2,1). Verkehr: Klasse taxi 8 % der Blase.",
+    "f2": "Annahmen im Bauzettel (Tabelle „## Annahmen“, je an Daten bzw. Code geprüft): parkziel/parks-Mechanik, Freigabe a.frei, Lagen der Zellen, Halte, Viertel, Plätze.",
+    "f3": "Neues System, keine Stelle; gleiche Ursache wie F22/F58 bedacht (Taxi nur als Auto des Verkehrs, Daten der Seite im Ladetest).",
+    "f4": "test/k3-taxi.cjs vor dem Kern (Ausgangswert art/karte3/taxi-ausgangswert.txt „Kern fehlt“); Ladetest test/k3-taxi-welt.cjs; Mutationen test/k3-taxi-mutationen.cjs.",
+    "f5": "Probe: Sprungpunkte „Test: Taxi – Stand am Bahnhof / Telefonzelle / Straßenrand“; Bilder taxi_stand.png, taxi_fahrt.png aus dem Ladetest; der Projektinhaber sieht es in der Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: Probe-Spieldatei mit Menü „Taxi (Probe)“; nicht angefasst: Hauptspieldatei, verkehr.js, mitfahren.js, oepnv.js, geld.js, Motor."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 26.11.2026 (Agent): Gegenproben im --kurz-Modus wertlos (F73), 7 + 16 grüne Varianten, 9 Befunde „gibt es so nicht“, 8 Logikfehler, 9 Testlücken – eingearbeitet oder vorgelegt, siehe bauzettel-taxi-gd.md „## Zweiter Prüfer“.",
+   "ende": "2026-11-26T16:25:28+01:00"
   }
  ]
 }
