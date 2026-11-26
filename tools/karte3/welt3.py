@@ -656,6 +656,28 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
             _p2.append(dict(n='Test: Polizei II – Wache (Uniform, Gewahrsam)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: die Wache. „Uniform nehmen“ (nur ohne Fahndung); dann „Fahndung hier“ – in Uniform erkennt dich die Streife nicht, bis sie 20 s bei dir ist. Nach einer Festnahme stehst du hier: „Kaution zahlen“ oder „Bis morgen sitzen“.', fehlt=_P2F))
         _p2.append(dict(n='Test: Polizei II – Festnahme (Streife kommt)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_P2S + 'Hier: Gehweg am Markt. „Waffe + Ware dazu“, „Fahndung hier“, dann unter „Polizei (Probe)“ „Streife hierher“: sie erkennt dich, fährt heran; stehen bleiben = Festnahme nach 3 s, weglaufen = sie folgt, aus der Sicht = sie sucht wieder.', fehlt=_P2F))
         D['orte'][1:1] = _p2
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
+    # ÖPNV I (Auftrag 2026-11-26-0929-gamedesign): Kern, Linien und Halte (dieselbe Datei wie test/k3-oepnv.cjs) und Probe; drei Sprungpunkte „Test: Bus – …“
+    KERN += '\n' + open('src/k3/oepnv.js').read()
+    D['k3oe'] = json.load(open('art/karte3/oepnv-daten.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/oepnv_probe.js').read()
+    _OS = ('ÖPNV I (Probe): drei Buslinien (Nummern sind Platzhalter) fahren im festen Takt – an jedem Halt alle 60 Spielminuten (= 2 echte Minuten), Betrieb 5–23 Uhr. '
+           'Fern ist ein Bus nur seine Lage im Fahrplan; kommt er dir nahe (110–230 m, außer Sicht), fährt er als 12-m-Kasten mit gelbem Dachstreifen im Verkehr, hält an jedem Halt in der rechten Spur '
+           '(mindestens 8 echte Sekunden, nie vor dem Plan – der Verkehr dahinter wartet) und fährt weiter. Haltestelle = gelb-grüne Säule; Zettel rechts unten (bis 12 m): nächste Abfahrten (Spieluhr und echte Sekunden), Busse in der Nähe, Verspätung. '
+           'Entwickler-Menü (H) → „ÖPNV (Probe)“: Fahrschein kaufen (3,20 DM am Automaten – Endhalte, Markt, Bahnhof; bis 3 m am Schild), nächster Bus hierher (in rund 1 echten Minute). ')
+    _OF = 'Einsteigen, Mitfahren, Vorspulen, Kontrolleure, Kauf beim Fahrer, Straßenbahn, Taxi, Wartende an der Haltestelle: Paket 9; Namen der Linien und Halte, Aussehen von Bus und Schild: Platzhalter.'
+    _on = []
+    def _halt_punkt(h, l=1.5):                                         # neben dem Schild, vom Bus weg, Blick zur Straße
+        dx, dy = h['sx'] - h['x'], h['sy'] - h['y']; d = math.hypot(dx, dy) or 1
+        x, y = h['sx'] + dx / d * l, h['sy'] + dy / d * l
+        return round(x, 1), round(y, 1), round(math.atan2(h['x'] - x, -(h['y'] - y)), 2)
+    _L = {L['id']: L for L in D['k3oe']['linien']}
+    for _n, _h, _was in (('Test: Bus – Haltestelle am Markt (Linie 1)', next(h for h in _L['L1']['halte'] if h['anker'] == 'Markt'), 'Halt am Wallring nahe dem Markt (in die Altstadt fährt kein Bus – nur Gassen). Warte auf den Bus oder hol ihn mit „Nächster Bus hierher“; kaufe einen Fahrschein am Automaten.'),
+                         ('Test: Bus – Bahnhof (Linien 2 und 3)', next(h for h in _L['L2']['halte'] if h['anker'] == 'Bahnhof'), 'Halt am Bahnhof, hier treffen sich Linie 2 und 3 (Umsteigen später). Achte darauf, dass der Bus in der rechten Spur hält und der Verkehr dahinter wartet.'),
+                         ('Test: Bus – Endhalt Platte West (Linie 2)', _L['L2']['halte'][0], 'Endhalt: hier wendet der Bus (Wende rund 1–2 echte Minuten, holt Verspätung auf) und fährt die nächste Runde.')):
+        _x, _y, _b = _halt_punkt(_h)
+        _on.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_OS + 'Hier: ' + _h['id'] + ', ' + _was, fehlt=_OF))
+    D['orte'][1:1] = _on
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

@@ -1,0 +1,43 @@
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 42 von 42 rot
+O2 Takt 50 Spielminuten: O2,O5,O10
+O2 Halt 4 s: O2,O3,O5,O6
+O2 Wende 5 s: O2,O3,O5
+O2 Planfaktor 0,6: O2,O5,O7,O10
+O2 Betrieb ab 4 Uhr: O2
+O2 Betrieb bis 24 Uhr: O2,O7
+O2 Linie 2 ohne Versatz: O2,O5
+O2 Umlauf nicht aufgerundet: O2,O5,O10
+O3 Lage neben dem Weg: O3,O4
+O3 Puffer ohne Abzug des Halts: O3
+O3 Verspätung darf negativ: O3
+O4 erscheinen ab 60 m: O4
+O4 erscheinen bis 300 m: O4
+O4 erscheinen im Blick: O4
+O4 am Halt im Blick: O4,O5
+O4 entfernen im Blick: O4,O5,O6,O7
+O5 fährt vor Plan: O5
+O5 Halt nicht festgehalten: O5
+O5 überspringt einen Halt: O4,O5,O6,O7,O9
+O5 kein Rechts-Bogen: O5
+O5 Ereignis am falschen Halt: O5
+O6 Verspätung vergessen: O6
+O6 Reststandzeit vergessen: O6
+O7 Rest in belegt: O7
+O7 Ecken nicht gesperrt: O7,O9
+O7 Ecke nur 5 m: O7
+O7 Feierabend fährt nicht weiter: O4,O7
+O8 Preis 3,00 DM: O8
+O8 Automat bis 4 m: O8
+O8 Schein ohne Automat: O8
+O8 Schein ohne Geld: O8
+O9 Bus auf Wohnstraße (ohne Spurwahl beim Erscheinen und ohne Zielhalt): O4,O5,O6,O7,O9
+P01 Endhalt 1 nah ohne neue Runde: O5
+P02 am Endhalt 1 eingesetzt ohne neue Runde: O5
+P03 Richtung am Endhalt 2 falsch: O2
+P06 Verspätung bleibt über Nacht: O2
+P08 bus_faehrt am falschen Halt: O5
+P09 keine Halte als Plätze: O2
+P10 erste Abfahrt in der Vergangenheit: O2
+O7 Halt ohne Parkverbot: O7
+O2 Rest in die Wende statt in die Fahrzeit: O2,O3
+O10 Zufall ohne Strang: O10

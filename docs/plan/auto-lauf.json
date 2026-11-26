@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-26T07:21:40+01:00",
- "letzter_auftrag": "2026-11-26-0618-gamedesign",
- "naechstes_paket": "8",
+ "status": "frei",
+ "letzter_lauf": "2026-11-26T10:55:48+01:00",
+ "letzter_auftrag": "2026-11-26-0929-gamedesign",
+ "naechstes_paket": "9",
  "erledigt": [
   1,
   2,
@@ -11,8 +11,8 @@
   4,
   5,
   6,
-  7
+  7,
+  8
  ],
- "notiz": "Lauf 8 fertig: Paket 7 Polizei II (Kleidung, Auto, Lackierer, Unterschlupf, Uniform, Zugriff, Festnahme, Gewahrsam, Kaution, sitzen) geprüft (10/10, 89 Gegenproben, Ladetest ok). Nächstes: Paket 8 ÖPNV I. Offen: k3-npc-welt.cjs Kiosk-Fall „Fall leer“ (Kiosk L099 ohne Läufer, Vorschlag L100). Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-26T09:18:16+01:00"
+ "notiz": "Lauf 9 fertig: Paket 8 ÖPNV I (3 Buslinien, 26 Halte, Takt 60 Spielminuten, fern Fahrplan / nah Bus im Verkehr, Parkverbot, Fahrschein) geprüft (10/10, 42 Gegenproben, Ladetest ok). Nächstes: Paket 9 ÖPNV II (Straßenbahn, Taxi, Mitfahren, Kontrolleure). Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

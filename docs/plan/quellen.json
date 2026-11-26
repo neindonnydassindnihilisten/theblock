@@ -365,7 +365,7 @@
    ],
    "hinweis": "angelegt 26.11.2026 (Gamedesign-Lauf 9, Paket 8 ÖPNV I).",
    "stand": {
-    "docs/plan/gamedesign-1125.md": "1cb55755cf41",
+    "docs/plan/gamedesign-1125.md": "0002b0f82f29",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/verkehr.md": "320340a2edea",
@@ -490,7 +490,8 @@
     "verkehr",
     "oepnv"
    ],
-   "status": "offen"
+   "status": "drin",
+   "wo": "src/k3/oepnv.js:Studie R10 (Auftrag je Auto)"
   },
   {
    "id": "R11",
@@ -1315,7 +1316,8 @@
     "verkehr",
     "oepnv"
    ],
-   "status": "offen"
+   "status": "offen",
+   "notiz": "26.11.2026 (Gamedesign-Lauf 9, Paket 8): Buslinien mit Halten und Runde gebaut (src/k3/oepnv.js); Mitfahren, Hochbahn/Straßenbahn, Fahrgäste offen (Paket 9)."
   },
   {
    "id": "E-V3",

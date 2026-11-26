@@ -12,9 +12,10 @@ const R = {
   // Halt: Haupt- oder Sammelstraße (Bus hält am Fahrbahnrand in der rechten Spur, der Verkehr dahinter wartet), nicht Kreisel, nicht einspurige Gasse
   kl: ['haupt', 'sammel'], min_l: 45, vorn_min: 25, vorn_rest: 20, bus_l: 12,
   abstand: [350, 250], anker_max_m: 250, schild_m: 4.5,
-  // Linien nach Vorbild grob (Bauzettel Abschnitt 4): je Linie Ankerpunkte (Ort der Karte) in Fahrtrichtung hin
+  // Linien nach Vorbild grob (Bauzettel Abschnitt 4): je Linie Ankerpunkte (Ort der Karte) in Fahrtrichtung hin; „Markt“ am Wall (Mitte der Wallanlagen):
+  // die Altstadt um den Markt erreicht man nur über Gassen, der Bus fährt außen auf dem Wallring
   linien: [
-    { id: 'L1', anker: [['Fischhafen West', 438, 1848], ['Meile', 500, 1615], ['Markt', 1150, 1700], ['Ostvorstadt', 1783, 1682]] },
+    { id: 'L1', anker: [['Fischhafen West', 438, 1848], ['Meile', 500, 1615], ['Markt', 1169, 1601], ['Ostvorstadt', 1783, 1682]] },
     { id: 'L2', anker: [['Platte West', 840, 318], ['Nordvorstadt', 1065, 831], ['Bahnhof', 1050, 1075], ['Tor des Werks', 680, 1255]] },
     { id: 'L3', anker: [['Platte Ost', 1548, 288], ['Gewerbe am Güterbahnhof', 1829, 1064], ['Bahngelände', 1459, 1017], ['Bahnhof', 1050, 1075]] }
   ],
@@ -38,7 +39,9 @@ const rlen = r => sp(r).l, blen = b => V.seg.get('B' + b).L.l;
 function strecke(a, b, w) { let s = rlen(a.r) - a.d; let r = a.r; for (const bid of w) { s += blen(bid); r = N.boegen[bid].nach[0]; s += r === b.r ? b.d : rlen(r); } return s; }   // Länge der Fahrt von Halt a bis Halt b
 const aus = { stand: '26.11.2026, Gamedesign-Lauf 9', quelle: 'tools/karte3/oepnv_daten.cjs; spurnetz.json, verkehr.js (Wegsuche für große Wagen)', regeln: { kl: R.kl, min_l: R.min_l, abstand: R.abstand, anker_max_m: R.anker_max_m }, kandidaten: kand.length, linien: [] };
 const fehler = [];
-const wegM = new Map(); const weg = (a, b) => { const k = a + '>' + b; if (!wegM.has(k)) wegM.set(k, V.weg(a, b, true)); return wegM.get(k); };
+// Weg nur, wenn er keine Wohnstraße und keine Gasse braucht (die Wegsuche des Verkehrs meidet sie nur – Busse dürfen dort nie fahren)
+const eng = r => ['wohn', 'gasse'].includes(N.richtungen[r].kl);
+const wegM = new Map(); const weg = (a, b) => { const k = a + '>' + b; if (!wegM.has(k)) { const w = V.weg(a, b, true); wegM.set(k, w && !w.some(bid => eng(N.boegen[bid].nach[0])) ? w : null); } return wegM.get(k); };
 const nahe = (x, y, ohne) => kand.filter(k => !ohne.has(k.r) && Math.hypot(k.x - x, k.y - y) <= R.anker_max_m).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y));
 // eine Linie aus den Ankern; e0/e1: welcher der nahen Kandidaten an den beiden Endhalten (Wahl über die kürzeste Umlauflänge, Wende eingerechnet)
 function baue(Ld, e0, e1) {
@@ -68,7 +71,12 @@ function baue(Ld, e0, e1) {
   for (let i = hin.length - 2; i >= 1; i--) { const g = V.gegen.get(hin[i].r); const k = g !== undefined ? KR.get(g) : null; if (k && !genutzt.has(k.r)) { zur.push(Object.assign({ anker: hin[i].anker || null }, k)); genutzt.add(k.r); } else f.push(Ld.id + ': keine Gegenrichtung für Halt an ' + hin[i].strasse + ' (' + hin[i].r + ')'); }
   const halte = hin.concat(zur).map((h, i) => ({ id: Ld.id + '-H' + String(i + 1).padStart(2, '0'), r: h.r, spur: h.spur, d: h.d, x: h.x, y: h.y, sx: h.sx, sy: h.sy, strasse: h.strasse, anker: h.anker || null,
     ende: i === 0 || i === hin.length - 1, automat: i === 0 || i === hin.length - 1 || R.automat.includes(h.anker) }));
-  const wege = halte.map((h, i) => { const n = halte[(i + 1) % halte.length], w = weg(h.r, n.r); if (!w) f.push(Ld.id + ': kein Weg ' + h.id + ' → ' + n.id); return w || []; });
+  // Spur je Bogen: dieselben Richtungen wie die Wegsuche, aber möglichst aus der rechten Spur in die rechte Spur (ein 12-m-Bus auf der inneren Spur
+  // einer Kurve ragt mit der Sehne über die Mitte – gemessen 26.11. am Wallring: Streifer mit dem Gegenverkehr)
+  const spurtreu = w => w.map((bid, j) => { const b = N.boegen[bid], vr = rechts(b.von[0]), nr = rechts(b.nach[0]);
+    const alle = N.boegen.filter(x => x.von[0] === b.von[0] && x.nach[0] === b.nach[0] && x.art === b.art);
+    const best = alle.find(x => x.von[1] === vr && x.nach[1] === nr) || alle.find(x => x.nach[1] === nr) || alle.find(x => x.von[1] === vr) || b; return best.id; });
+  const wege = halte.map((h, i) => { const n = halte[(i + 1) % halte.length], w = weg(h.r, n.r); if (!w) f.push(Ld.id + ': kein Weg ' + h.id + ' → ' + n.id); return w ? spurtreu(w) : []; });
   const laengen = halte.map((h, i) => +strecke(h, halte[(i + 1) % halte.length], wege[i]).toFixed(1));
   return { L: { id: Ld.id, name: 'Linie ' + Ld.id.slice(1) + ' (Platzhalter)', anker: A.map(a => a[0]), halte, wege, laengen, hin: hin.length }, f, summe: laengen.reduce((x, y) => x + y, 0) };
 }
