@@ -25269,6 +25269,23 @@
    },
    "pruefer_vorab": "Zweiter Prüfer 26.11.2026 (Agent): 9 Befunde „gibt es so nicht“, 7 Logikfehler, 12 Prüflücken, 8 von 10 eigenen Varianten grün – eingearbeitet oder vorgelegt, siehe bauzettel-strassenbahn-gd.md „## Zweiter Prüfer“.",
    "ende": "2026-11-26T19:20:17+01:00"
+  },
+  {
+   "id": "2026-11-26-2121-gamedesign",
+   "zeit": "2026-11-26 21:21",
+   "eingetragen": "26.11.2026, 21:21",
+   "system": "geld",
+   "wortlaut": "Automatischer Gamedesign-Lauf 13 (Plan gamedesign-1125.md): Paket 10 Feinabstimmung, Teil 10a – alle Systeme zusammen in einer Welt (Geld, Wirtschaft, Lieferwagen, Betriebe, Leute I/II, Polizei I/II, Bus, Mitfahren, Taxi, Straßenbahn), Langläufe nah und fern, Messgrößen (Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an Haltestellen, Zusammenstöße, verworfene Ereignisse), Probe-Spieldatei, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 10 geteilt (Wahl nach Vorschlag, kippbar): 10a Gesamtwelt und Messen (dieser Lauf), 10b Feinabstimmung an gemessenen Größen, 10c Schlussbericht (letzter Lauf vor bzw. nach 27.11., 11:00). Neuer Kern src/k3/gesamt.js baut alle Kerne in einer Welt in der Reihenfolge der Probe-Spieldatei zusammen und misst nur (liest); alle übrigen Kerne bleiben unverändert.",
+   "status": "in Arbeit",
+   "anforderungen": [],
+   "gelesen": {},
+   "vorab": {}
   }
  ]
 }

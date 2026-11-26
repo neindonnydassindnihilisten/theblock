@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/gesamt.js fehlt
+  ✗ G1 Zusammenbau wie die Probe – Kern fehlt
+  ✗ G2 Geld über alles – Kern fehlt
+  ✗ G3 nie im Bild, nie doppelt, keine Geister – Kern fehlt
+  ✗ G4 Zusammenstöße – Kern fehlt
+  ✗ G5 Ereignisse – Kern fehlt
+  ✗ G6 Tat, Meldung, Fahndung, Ende – Kern fehlt
+  ✗ G7 Warten (Bus, Bahn, Taxi) – Kern fehlt
+  ✗ G8 Fahrten zusammen – Kern fehlt
+  ✗ G9 Monate fern – Kern fehlt
+  ✗ G10 Gleichlauf, unberührt – Kern fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
