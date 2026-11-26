@@ -13,7 +13,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 3 Wirtschaft II (Betriebe) | 4 (25.11., 18:18–19:47) | fertig, geprüft | `src/k3/betriebe.js` | `test/k3-betriebe.cjs` 10/10, 52 Gegenproben (Mutationen in `test/k3-betriebe-mutationen.cjs`, Ergebnis `art/karte3/betriebe-test.txt`); `test/k3-betriebe-welt.cjs` |
 | 4 NPC I (Leute reagieren) | 5 (25.11., 21:18–22:36) | fertig, geprüft; Lauf 6: zwei Ereignisarten, Opfer kein Zeuge, Frage „schweigt er?“ | `src/k3/npc.js` (Daten `tools/karte3/npc_daten.py` → `art/karte3/npc-daten.json`) | `test/k3-npc.cjs` 10/10, 40 Gegenproben (`test/k3-npc-mutationen.cjs`, Ergebnis `art/karte3/npc-test.txt`); `test/k3-npc-welt.cjs` |
 | 5 NPC II (merken, Gerüchte, ansprechen, Benannte) | 6 (26.11., 00:17–01:31) | fertig, geprüft | `src/k3/npc2.js` (Daten `tools/karte3/npc2_daten.py` → `art/karte3/npc2-daten.json`) | `test/k3-npc2.cjs` 10/10, 56 Gegenproben (`test/k3-npc2-mutationen.cjs`, Ergebnis `art/karte3/npc2-test.txt`); `test/k3-npc2-welt.cjs` |
-| 6 Polizei I (melden, Stufen, Streifen, Suche, Beschreibung) | 7 (26.11., 03:18–) | fertig, geprüft | `src/k3/polizei.js` (Orte `tools/karte3/polizei_daten.py` → `art/karte3/polizei-daten.json`) | `test/k3-polizei.cjs` 10/10, 73 Gegenproben (`test/k3-polizei-mutationen.cjs`, Ergebnis `art/karte3/polizei-test.txt`); `test/k3-polizei-welt.cjs` |
+| 6 Polizei I (melden, Stufen, Streifen, Suche, Beschreibung) | 7 (26.11., 03:18–04:36) | fertig, geprüft | `src/k3/polizei.js` (Orte `tools/karte3/polizei_daten.py` → `art/karte3/polizei-daten.json`) | `test/k3-polizei.cjs` 10/10, 73 Gegenproben (`test/k3-polizei-mutationen.cjs`, Ergebnis `art/karte3/polizei-test.txt`); `test/k3-polizei-welt.cjs` |
 
 - claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 26.11., 03:19), nichts zusammenzuführen.
 
@@ -64,6 +64,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Einheiten: 21 452 Lagen geprüft, alle auf einer Fahrbahn (höchstens 0,5 m neben der Spurlinie).
 - Suche: 12 Fahndungen bis zum Ende verfolgt – letzter Ort fest, alle Suchziele im Umkreis, Ende 20 Spielminuten nach der Meldung bzw. Ankunft; auch mit dem Spieler 250 m daneben (andere Kleidung) sucht die Polizei am letzten Ort.
 - Sicht: 30 Fälle (39/41 m am Tag, 23/25 m um 21 und 23 Uhr, Wand bei stehender und fahrender Einheit, Tat bei 25/33 m am Tag und 17/19 m nachts); erkannt spätestens nach 16 Runden (0,53 s).
+- Ladetests der Probe-Spieldatei: `k3-polizei-welt.cjs` ok (Probelauf Seite = Node 1928996978; Überfall am Kiosk → Laden meldet, Stufe 1, Streife im Einsatz; Melder an der Zelle am Markt meldet), `k3-npc2-welt`, `k3-betriebe-welt`, `k3-wirtschaft-welt`, `k3-lieferwagen-welt` ok; `k3-geld-welt` kennt die neuen Punkte „Test: Polizei – …“ (Prüfkriterium unverändert, wie in Lauf 6). **`k3-npc-welt.cjs` ist rot** im Fall „Überfall am Kiosk“: bis 21:21 Uhr kommt niemand bis 20 m an den Spieler, der Überfall hat 0 Zeugen – **mit der Probe-Spieldatei aus Lauf 6 (Commit 7382d66) genau gleich** (gleiche Uhrzeit, gleiche Zahlen), also nicht durch Polizei I; in Lauf 6 als ok gemeldet. Ursache offen (Vorbedingung F69 wartet bis 900 Schritte, dann geht der Test trotzdem weiter) – nächster Lauf: Vorbedingung als Fehler „Fall leer“ werten und eine belebtere Stelle oder Uhrzeit wählen.
 - Zweiter Prüfer: 33 eigene Fehlervarianten, **26 grün** – alle behoben (Prüfung erweitert, 31 neue Gegenproben), danach 73 von 73 rot. Neuer Fehler **F70** (Prüfung nur einseitig, nur Ruhezustände, Spieler immer fern).
 
 ## Gemessen (Prüfung NPC II, 26.11.2026)
@@ -147,4 +148,4 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 4 | 25.11., 18:18–19:47 | 3 Wirtschaft II (Betriebe) | fertig, geprüft (10/10, 52 Gegenproben, Ladetest) |
 | 5 | 25.11., 21:18–22:36 | 4 NPC I (Leute reagieren) | fertig, geprüft (10/10, 40 Gegenproben, Ladetest) |
 | 6 | 26.11., 00:17–01:31 | 5 NPC II (merken, Gerüchte, ansprechen, Benannte) | fertig, geprüft (10/10, 56 Gegenproben, Ladetest) |
-| 7 | 26.11., 03:18–04:3x | 6 Polizei I (melden, Stufen, Streifen, Suche, Beschreibung) | fertig, geprüft (10/10, 73 Gegenproben, Ladetest) |
+| 7 | 26.11., 03:18–04:36 | 6 Polizei I (melden, Stufen, Streifen, Suche, Beschreibung) | fertig, geprüft (10/10, 73 Gegenproben, Ladetest) |

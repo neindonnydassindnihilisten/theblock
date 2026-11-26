@@ -77,8 +77,8 @@
   rot P8 Tat nachts wie am Tag (M09) – 9 von 10 (rot: P8)
   rot P8 Nacht erst nach 21 Uhr (M10) – 9 von 10 (rot: P8)
   rot P8 Sicht seltener geprüft (M17) – 9 von 10 (rot: P5)
-  GRÜN P8 fahrende Einheiten sehen durch Wände (M24) – 10 von 10 (rot: )
+  rot P8 fahrende Einheiten sehen durch Wände (M24) – 9 von 10 (rot: P8)
   rot P8 Tat durch die Wand gesehen (M32) – 9 von 10 (rot: P8)
   rot P9 Auto auch zu Fuß erkannt (M26) – 9 von 10 (rot: P9)
   rot P10 Läufer ohne Meldung verändert – 9 von 10 (rot: P10)
-ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 72 von 73
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 73 von 73
