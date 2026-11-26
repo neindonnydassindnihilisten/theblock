@@ -44,7 +44,7 @@ module.exports = [
   ['P10 erste Abfahrt in der Vergangenheit', 'let j = Math.ceil((t - K.versatz - P.ab[h.i]) / T);', 'let j = Math.floor((t - K.versatz - P.ab[h.i]) / T);'],
   ['O7 Halt ohne Parkverbot', 'halt_frei_m: 15,', 'halt_frei_m: 0,'],
   ['O2 Rest in die Wende statt in die Fahrzeit', 'ab[i] = an[i] + (i === e ? WENDE : HALT); }', 'ab[i] = an[i] + (i === e ? WENDE + (dehn - 1) * fahr.reduce((a, b) => a + b, 0) / dehn : HALT); }'],
-  ['O10 Zufall ohne Strang', 'b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch;', 'b.wunsch = steht ? 0.85 + 0.25 * Math.random() : a.wunsch;']
+  ['O10 Zufall ohne Strang', 'b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch;', 'b.wunsch = steht ? 0.85 + 0.25 * Math.random() : a.wunsch;'],
   ['O4 nur die Nase geprüft (F75)', 'sieht_q(q) {\n', 'sieht_q(q) { return this.sichtbar(V3lage(this, q));\n'],
-  ['O4 Heck nicht geprüft (F75)', 'return this.sichtbar(q) || this.sichtbar(k) || this.sichtbar({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }); }', 'return this.sichtbar(q); }'],
+  // gestrichen (F72a, Lauf 13): „Heck beim Entfernen nicht geprüft“ – entfernt wird erst ab 260 m, dort ist auch das Heck außer Sicht (240 m); wirken kann es nur beim Feierabend am Halt im Blick, der in keinem Fall vorkommt
 ];

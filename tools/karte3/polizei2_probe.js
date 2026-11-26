@@ -13,6 +13,8 @@
   const Q = new Polizei2(P, { daten: D.k3p2, geld: ge && ge.g, wuerfel: window.K3.wuerfel, auto: autoInfo,
     lackiere: (f, id) => { const i = +String(id).slice(1); if (typeof karren !== 'undefined' && karren[i] && FARBEN) karren[i].f = FARBEN[f % FARBEN.length]; },
     tempo: () => { const a = autoIst(); return a ? Math.abs(a.v || 0) : 0; },
+    // Fahrgast im Bus, in der Bahn oder im Taxi: Tempo dieses Wagens (Gesamtprüfung Lauf 13, F76 – keine Festnahme im fahrenden Bus; gleiche Regel wie src/k3/gesamt.js)
+    fahrgast: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi(); const f = (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt), x = t && t.T && t.T.fahrt, w = f ? f.bus.a : x ? x.taxi.a : null; return w ? Math.abs(w.v || 0) : 0; },
     offen: id => { const s = be && be.b && be.b.S && be.b.S.get(id); return !s || s.stand === 'offen'; },
     regeln: { farben: FARBEN ? FARBEN.length : 8 } });
   W.melde_an('polizei2', 'leute', Q); Q.verbinde(W);

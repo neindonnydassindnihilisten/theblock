@@ -1,0 +1,259 @@
+{
+ "meldung": [
+  {
+   "saat": 11,
+   "laden": "L099",
+   "ok": true,
+   "beute": 192434,
+   "t_ue": 51211,
+   "mel": [
+    [
+     "laden",
+     3.0166666666666666
+    ],
+    [
+     "streife",
+     27.4
+    ]
+   ],
+   "stufe": 3.0166666666666666,
+   "ende": 31.266666666666666,
+   "letzte": 31.25,
+   "fest": 31.266666666666666,
+   "gesehen": 27.75,
+   "weg_m": 160,
+   "v": 2,
+   "dist": 180
+  },
+  {
+   "saat": 12,
+   "laden": "L099",
+   "ok": true,
+   "beute": 309534,
+   "t_ue": 242011,
+   "mel": [
+    [
+     "laden",
+     3.0166666666666666
+    ],
+    [
+     "zeuge",
+     23.55
+    ]
+   ],
+   "stufe": 3.0166666666666666,
+   "ende": 46.68333333333333,
+   "letzte": 23.55,
+   "fest": null,
+   "gesehen": null,
+   "weg_m": 500,
+   "v": 5,
+   "dist": 586
+  }
+ ],
+ "warten": [
+  {
+   "art": "bus",
+   "halt": "L1-H04",
+   "saat": 21,
+   "s": 18.2,
+   "fahrt": {
+    "ein": "gekauft",
+    "aus": true,
+    "kasse": 320
+   }
+  },
+  {
+   "art": "bus",
+   "halt": "L1-H04",
+   "saat": 22,
+   "s": 61.9,
+   "fahrt": {
+    "ein": "gekauft",
+    "aus": true,
+    "kasse": 320
+   }
+  },
+  {
+   "art": "bahn",
+   "halt": "T1-H01",
+   "saat": 41,
+   "s": 35.4,
+   "sprung": false,
+   "unsichtbar": 0,
+   "ein": "gekauft",
+   "bus_gesperrt": true,
+   "taxi_gesperrt": true,
+   "ziel": "T1-H05",
+   "t_vor": 40896,
+   "t_nach": 45841,
+   "alt_da": 0,
+   "alt_n": 17,
+   "vor": "ok"
+  },
+  {
+   "art": "bahn",
+   "halt": "T1-H01",
+   "saat": 42,
+   "s": 106.3,
+   "sprung": false,
+   "unsichtbar": 20,
+   "ein": "gekauft",
+   "bus_gesperrt": true,
+   "taxi_gesperrt": true,
+   "ziel": "T1-H05",
+   "t_vor": 250023,
+   "t_nach": 254719,
+   "alt_da": 0,
+   "alt_n": 17,
+   "vor": "ok"
+  }
+ ],
+ "sprung": [
+  {
+   "art": "bahn",
+   "halt": "T1-H01",
+   "saat": 43,
+   "s": 108.46666666666667,
+   "sprung": true,
+   "unsichtbar": 20
+  },
+  {
+   "art": "bahn",
+   "halt": "T1-H01",
+   "saat": 44,
+   "s": 108.26666666666667,
+   "sprung": true,
+   "unsichtbar": 20
+  }
+ ],
+ "taxi": [
+  {
+   "saat": 51,
+   "an": "ok",
+   "s": 44.56666666666667,
+   "ein": true,
+   "bus_gesperrt": true,
+   "bahn_gesperrt": true,
+   "fahre": true,
+   "vor_fahndung": "fahndung",
+   "vor": "ok",
+   "bezahlt": 500,
+   "kasse": 500
+  },
+  {
+   "saat": 52,
+   "an": "ok",
+   "s": 54.766666666666666,
+   "ein": true,
+   "bus_gesperrt": true,
+   "bahn_gesperrt": true,
+   "fahre": true,
+   "vor_fahndung": "fahndung",
+   "vor": "ok",
+   "bezahlt": 500,
+   "kasse": 500
+  }
+ ],
+ "festnahme_fahrt": [
+  {
+   "saat": 61,
+   "bus": true,
+   "ein": "gekauft",
+   "fest_fahrend": 0,
+   "fest_stehend": 1,
+   "naehe": 375,
+   "vor_fahndung": "fahndung"
+  }
+ ],
+ "fern": {
+  "mit": [
+   {
+    "geld": 4824440203,
+    "pleiten": 0
+   },
+   {
+    "geld": 4647598419,
+    "pleiten": 0
+   },
+   {
+    "geld": 4629829851,
+    "pleiten": 6
+   },
+   {
+    "geld": 4785712751,
+    "pleiten": 9
+   }
+  ],
+  "ohne": [
+   {
+    "geld": 4785204950,
+    "pleiten": 0
+   },
+   {
+    "geld": 4648046288,
+    "pleiten": 0
+   },
+   {
+    "geld": 4628482533,
+    "pleiten": 6
+   },
+   {
+    "geld": 4782648904,
+    "pleiten": 9
+   }
+  ],
+  "handel": 305
+ },
+ "stoss": 0,
+ "stoss_art": {},
+ "ms": [
+  [
+   0.8408921483979731,
+   4151
+  ],
+  [
+   0.6283453102218094,
+   6447
+  ],
+  [
+   0.8309320550228311,
+   8760
+  ],
+  [
+   0.5263677002123133,
+   9420
+  ],
+  [
+   0.4813779350263834,
+   9096
+  ],
+  [
+   0.5914065940479359,
+   11223
+  ],
+  [
+   0.40061469001536065,
+   3255
+  ],
+  [
+   0.4396187740843348,
+   3249
+  ],
+  [
+   0.31738257306590373,
+   2094
+  ],
+  [
+   0.23849809750000053,
+   2400
+  ],
+  [
+   0.28088022919418776,
+   3028
+  ]
+ ],
+ "runden": 63123,
+ "ev": 288,
+ "max_min": 7
+}

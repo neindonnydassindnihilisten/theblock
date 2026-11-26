@@ -39,7 +39,7 @@ module.exports = [
   ['Q6 Festnahme nach 2 s', K, 'festnahme_m: 8, sek_m: 15, festnahme_s: 3,', 'festnahme_m: 8, sek_m: 15, festnahme_s: 2,'],
   ['Q6 SEK bis 16 m', K, 'sek_m: 15,', 'sek_m: 16,'],
   ['Q6 nicht am Stück', K, "      if (nahe) { this.dran += dt; if (this.dran >= R.festnahme_s - 1e-9) this.festnahme(); } else this.dran = 0;\n    }\n    pruefe()", "      if (nahe) { this.dran += dt; if (this.dran >= R.festnahme_s - 1e-9) this.festnahme(); }\n    }\n    pruefe()"],
-  ['Q6 im fahrenden Auto', K, "(!this.auto() || this.tempo() < R.steht_v)) nahe = true;", "(true)) nahe = true;"],
+  ['Q6 im fahrenden Auto', K, "(!this.auto() || this.tempo() < R.steht_v) && this.fahrgast() < R.steht_v) nahe = true;", "(true) && this.fahrgast() < R.steht_v) nahe = true;"],
   ['Q6 durch die Wand', K, "if (d > this.weite() || !this.P.frei(q.x, q.y, x, y)) return null; return d; }", "if (d > this.weite()) return null; return d; }"],
   ['Q7 Inventar bleibt', K, "this.inventar = { waffen: [], ware: 0 }; if (ez.uniform) this.kleidung = this.eigene;", "if (ez.uniform) this.kleidung = this.eigene;"],
   ['Q7 Uniform bleibt', K, "this.inventar = { waffen: [], ware: 0 }; if (ez.uniform) this.kleidung = this.eigene;", "this.inventar = { waffen: [], ware: 0 };"],

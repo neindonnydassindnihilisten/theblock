@@ -1,0 +1,38 @@
+// THE BLOCK – Gegenproben der Prüfung Gesamtwelt (Gamedesign-Lauf 13, 26.11.2026; F65, F68, F72, F73): je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz].
+// Zwei Arten: Fehler im Zusammenbau oder in Messen (gesamt.js) und Fehler in einem anderen Kern, die erst im Zusammenspiel auffallen müssen.
+// Jede Mutation muss im selben Modus wie der Vergleichslauf mindestens eine Prüfung rot machen, die ohne Mutation grün ist.
+'use strict';
+module.exports = [
+  // ---------- Zusammenbau (gesamt.js) ----------
+  ['Z01 Messen nicht zuletzt (Stufe leute)', 'gesamt.js', "W.melde_an('messen', 'folgen', T.mess)", "W.melde_an('messen', 'leute', T.mess)"],
+  ['Z02 im Taxi Bus nicht gesperrt', 'gesamt.js', 'if (T.MB) { const alt = T.MB.im_auto; T.MB.im_auto = () => alt() || !!T.TX.fahrt; }', ''],
+  ['Z03 in der Bahn Taxi nicht gesperrt', 'gesamt.js', 'if (T.TX) { const alt = T.TX.im_bus; T.TX.im_bus = () => alt() || !!T.MT.fahrt; }', ''],
+  ['Z04 Fahndung nicht an Mitfahren (Bus)', 'gesamt.js', "T.MB = new M.MF.Mitfahren({ oepnv: T.O, verkehr: V, geld: G, fahndung: stufe,", "T.MB = new M.MF.Mitfahren({ oepnv: T.O, verkehr: V, geld: G, fahndung: () => 0,"],
+  ['Z05 Topf npc:raeuber fehlt', 'gesamt.js', " T.G.topf('npc:raeuber', 'npc', 'raeuber (Platzhalter)');", ''],
+  ['Z06 Lieferwagen vor Wirtschaft angemeldet', 'gesamt.js', "W.melde_an('wirtschaft', 'stadt', T.Wi);", "W.melde_an('wirtschaft', 'folgen', T.Wi);"],
+  ['Z07 Messen verbraucht Zufall des Verkehrs', 'gesamt.js', 'const T = this.T, V = T.V; this.runde++;', 'const T = this.T, V = T.V; this.runde++; if (V) V.zufall.zahl();'],
+  ['Z08 Messen: Warten ab 8 statt 4 m', 'gesamt.js', 'halt_m: 4,', 'halt_m: 8,'],
+  ['Z09 Messen: Meldung in halben Spielminuten', 'gesamt.js', "min: tat ? Math.round((t - tat.t) / 6) / 10 : null", "min: tat ? Math.round((t - tat.t) / 3) / 10 : null"],
+  ['Z10 Messen: Fahndungsdauer ab der Tat', 'gesamt.js', 'this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10;', 'this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10 + 3;'],
+  ['Z11 Messen: Pleiten im falschen Monat', 'gesamt.js', "if (e.art === 'laden_pleite') { const i = Math.floor(t / this.R.monat_s);", "if (e.art === 'laden_pleite') { const i = Math.floor(t / this.R.monat_s) + 1;"],
+  ['Z12 Messen: Taxi-Warten doppelt', 'gesamt.js', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 30) / 10 });', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 15) / 10 });'],
+  // ---------- Fehler in anderen Kernen, die erst zusammen auffallen ----------
+  ['X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75)', 'oepnv.js', 'sieht_q(q) {\n', 'sieht_q(q) { return this.sichtbar(V3lage(this, q));\n'],
+  ['X02 Bus: erscheinen ohne Sicht-Prüfung', 'oepnv.js', "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q))", "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1])"],
+  ['X03 Taxi zahlt in die falsche Kasse', 'taxi.js', "this.G.bezahle('kasse:taxi', pf, { grund: 'taxi' })", "this.G.bezahle('kasse:oepnv', pf, { grund: 'taxi' })"],
+  ['X04 Laden meldet nach 1 statt 3 Spielminuten', 'polizei.js', 'laden_s: 180,', 'laden_s: 60,'],
+  ['X05 Überfall bucht keine Beute', 'betriebe.js', "if (beute > 0) this.g.buche_schwarz(L.kasse, 'sp:bar', beute, 'ueberfall');", ''],
+  ['X06 Kauf beim Fahrer kostenlos', 'mitfahren.js', "else if (this.G && this.G.bezahle('kasse:oepnv', this.O.R.preis_pf, { grund: 'fahrschein_fahrer' })) wie = 'gekauft';", "else if (this.G) wie = 'gekauft';"],
+  ['X07 Ereignis-Kanal: Grenze 3 je Spielminute', 'fundament.js', 'this.grenze = o.grenze ?? 200;', 'this.grenze = o.grenze ?? 3;'],
+  ['X08 Pleite nach 3 statt 14 Tagen Not', 'betriebe.js', 'not_tage: 14,', 'not_tage: 3,'],
+  ['X09 Taxi: Anruf ohne Anfahrt', 'taxi.js', '      this.anfahrt();\n      return { ok: true, zelle: z[0] };', '      return { ok: true, zelle: z[0] };'],
+  ['X10 Festnahme im fahrenden Bus (F76)', 'polizei2.js', '&& this.fahrgast() < R.steht_v) nahe = true; }', ') nahe = true; }'],
+  ['Z13 Fahrgast-Tempo nicht an Polizei II', 'gesamt.js', 'return w ? Math.abs(w.v || 0) : 0; },', 'return 0; },'],
+  // zweiter Prüfer (Lauf 13, Abschnitt 4: neun grüne Varianten) – je eine Szene oder Prüfung dazu
+  ['P01 Fahrgast nie festnehmbar (auch im stehenden Bus)', 'gesamt.js', 'return w ? Math.abs(w.v || 0) : 0; },', 'return w ? 99 : 0; },'],
+  ['P05 Bus/Bahn vorspulen mit Fahndung', 'mitfahren.js', "if (this.fahndung() > 0) return { ok: false, grund: 'fahndung' };", ''],
+  ['P06a Messen: Geld je Spielstunde 0', 'gesamt.js', 'this.geld_h.push({ h, summe: g.summe });', 'this.geld_h.push({ h, summe: 0 });'],
+  ['P06b Messen: Ereignisse je Spielminute falsch', 'gesamt.js', 'if (n > this.max_min) this.max_min = n;', 'if (n > this.max_min) this.max_min = n + 1;'],
+  ['P08 Sprung räumt den Verkehr nicht', 'gesamt.js', 'if (V) for (const a of [...V.autos]) V.entferne(a); if (T.B)', 'if (T.B)'],
+  ['P09 Taxi vorspulen mit Fahndung', 'taxi.js', "      if (this.fahndung() > 0) return { ok: false, grund: 'fahndung' };\n      const t = f.taxi", '      const t = f.taxi'],
+];

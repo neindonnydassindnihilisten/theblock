@@ -734,6 +734,21 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _x, _y, _b = _halt_punkt(_HS[_hid])
         _sb.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_SS + 'Hier: ' + _hid + ', ' + _was, fehlt=_SF))
     D['orte'][1:1] = _sb
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
+    # Gesamtwelt, Paket 10a (Auftrag 2026-11-26-2121-gamedesign): Messen an allen Kernen der Seite (liest nur); drei Sprungpunkte „Test: Gesamt – …“
+    KERN += '\n' + open('src/k3/gesamt.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/gesamt_probe.js').read()
+    _GS = ('Gesamtwelt (Probe, Paket 10a): alle Systeme laufen zusammen in einer Welt (Geld, Wirtschaft, Lieferwagen, Betriebe, Leute, Polizei, Bus, Bahn, Taxi). '
+           'Entwickler-Menü (H) → „Messwerte (Probe)“ → „Messwerte zeigen“: Zettel links unten mit Rechenzeit je Runde, Ereignissen, Meldungen und Fahndungen, Warten am Halt, gerufenem Taxi, Zusammenstößen, Geld der Stadt. ')
+    _GF = 'Abstimmen der Zahlen (Paket 10b) und Schlussbericht (10c) folgen; Aussehen und Bedienung: Platzhalter.'
+    _gs = []
+    _hm = next(h for L in D['k3oe']['linien'] for h in L['halte'] if h['anker'] == 'Markt'); _x, _y, _b = _halt_punkt(_hm)
+    _gs.append(dict(n='Test: Gesamt – Markt (alles zusammen, Messwerte)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: Halt am Markt. Messwerte zeigen, warten, bis der Bus kommt (Wartezeit erscheint im Zettel); dann bei „Betriebe (Probe)“ am nächsten Laden einen Überfall machen und weggehen: Meldung und Fahndung erscheinen im Zettel.', fehlt=_GF))
+    _ht = next(h for h in D['k3sb']['linien'][0]['halte'] if h['id'] == 'T1-H01'); _x, _y, _b = _halt_punkt(_ht)
+    _gs.append(dict(n='Test: Gesamt – Nordtor (Bahn hinter Autos, Befund)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: Endstelle der Bahn. Befund der Gesamtprüfung: steht ein Auto auf dem Gleis, kann eine Bahn, die laut Fahrplan kommt, nicht in den Verkehr – sie fährt dann unsichtbar (fern) an dir vorbei; gemessen bis rund 108 s Warten statt höchstens rund 60 s. Ansehen, wie oft das auffällt.', fehlt=_GF))
+    _x, _y, _b = _halt_punkt(_hm, 0.5)
+    _gs.append(dict(n='Test: Gesamt – Bus mit Fahndung (keine Festnahme während der Fahrt)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: Halt am Markt. „Polizei II (Probe)“ → „Fahndung hier“, in den nächsten Bus steigen, „Polizei (Probe)“ → „Streife hierher“: solange der Bus fährt, nimmt dich die Streife nicht fest (Befund der Gesamtprüfung, behoben); hält der Bus, schon.', fehlt=_GF))
+    D['orte'][1:1] = _gs
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
