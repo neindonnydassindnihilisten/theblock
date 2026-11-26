@@ -39,14 +39,16 @@ const ROOT = path.join(__dirname, '..');
         await p.screenshot({ path: 'npc_probe_markt.png' });
       }
       if (kiosk) {
-        const u = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 600); window.__wirtschaftZeichne(); const N = window.__npc(), B = window.__betriebe();
-          // Vorbedingung (F69): jemand steht bis 20 m vor dem Laden, sonst gibt es keine Zeugen zu prüfen (Lauf 6: seit den Benannten auf den Gehwegen ist die Stelle seltener belebt)
-          for (let k = 0; k < 900 && !N.F.leute.some(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 20; }); k++) __schritt(0.05, 2);
+        const u = await p.evaluate(([i, kn]) => { __sprung(i); const N = window.__npc(), B = window.__betriebe(); N.W.uhr.stelle(14); __schritt(0.05, 600); window.__wirtschaftZeichne();
+          // Vorbedingung (F69): mindestens drei Läufer bis 20 m vor dem Laden mit freier Sicht, sonst gibt es keine Zeugen zu prüfen – dann „Fall leer“ (Lauf 8: vorher lief der Fall nach 900 Runden ohne Zuschauer weiter, um 21:21 Uhr)
+          // Uhr auf 14 Uhr (belebt; vorher lief die Uhr aus den Fällen davor bis in den Abend)
+          const nah = () => N.F.leute.filter(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 20 && N.n.frei(q.x, q.y, N.W.spieler.x, N.W.spieler.y); }).length;
+          for (let k = 0; k < 900 && nah() < 3; k++) __schritt(0.05, 2); if (nah() < 3) return { fall_leer: true, nah: nah(), uhr: N.W.uhr.text() };
           eval(kn); const m0 = B.meldung(), L0 = window.__wirtschaft().hier(); for (let k = 0; k < 170; k++) __schritt(0.05, 1); __schritt(0.05, 3);
           const ev = N.n.zeugen.length ? N.n.zeugen[N.n.zeugen.length - 1].ereignis : null, z = N.n.zeugen.filter(q => q.ereignis === ev);
           window.__npcZeichne(); return { m0, laden: L0 && L0.id, uhr: N.W.uhr.text(), ueberfaelle: B.b.z.ueberfaelle, zeugen: z.length, art: z.length ? z[0].art : null, sahen: z.filter(q => q.sah).length, melden: z.filter(q => q.will_melden).length, zettel: document.getElementById('nzettel').textContent.slice(0, 400) }; }, [kiosk[0], knopf('Überfall (7 s hierbleiben)')]);
         console.log('Kiosk:', JSON.stringify(u));
-        if (!u.ueberfaelle || u.art !== 'ueberfall_laden' || !(u.zeugen > 0) || !/Zeugen/.test(u.zettel)) f.push('Kiosk: ' + JSON.stringify(u));
+        if (u.fall_leer) f.push('Kiosk: Fall leer (weniger als 3 Läufer bis 20 m mit Sicht) ' + JSON.stringify(u)); else if (!u.ueberfaelle || u.art !== 'ueberfall_laden' || !(u.zeugen > 0) || !/Zeugen/.test(u.zettel)) f.push('Kiosk: ' + JSON.stringify(u));
       }
     }
   }

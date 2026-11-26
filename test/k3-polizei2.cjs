@@ -25,7 +25,7 @@ const SOLL = {
   v_einsatz: r => Math.min(17, 1.2 * r.tempo), spur_m: 0.5,
   sha1_von: '148d447', unberuehrt: ['src/k3/polizei.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/leute.js']
 };
-const erg = [];
+const erg = [], MESS = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
 log('=== Prüfung Polizei II (test/k3-polizei2.cjs) ===');
 let P2M; try { P2M = require(KERN); if (!P2M.Polizei2) throw new Error('kein Polizei2 im Modul'); if (!PD2) throw new Error('polizei2-daten.json fehlt'); } catch (e) {
@@ -208,7 +208,7 @@ const [R0, D0] = FREI[0], [R1, D1] = FREI[1] || FREI[0];
   { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, px, py); T.q.D.unterschlupfe = [Object.assign({}, S, { x: px, y: py })]; faelle++;
     T.q.rein(); const st = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(st, R0, D0 - 30, { halt: true }); echt(T, 15); if (st.zustand === 'zugriff' || T.q.gewahrsam) f.push('unbeobachtet drin: Zugriff'); }
   // verbrannt ohne freie Streife: letzter Ort = Tür, Fahndung endet nicht, solange er drin ist; die Sperre bleibt stehen
-  { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, px, py); T.q.D.unterschlupfe = [Object.assign({}, S, { x: px, y: py })]; for (const u of T.p.einheiten) u.zustand = 'aus'; const u = sperre(T, R0, D0 + 20); echt(T, 0.5); faelle++;
+  { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); T.q.D.unterschlupfe = [Object.assign({}, S, { x: px, y: py })]; for (const u of T.p.einheiten) u.zustand = 'aus'; const u = sperre(T, R0, D0 + 70); T.W.spieler = { x: 300, y: 300, blick: 0 }; echt(T, 0.5); T.W.spieler = { x: px, y: py, blick: 0 }; u.d = D0 + 20; faelle++;
     const r = T.q.rein(); if (!r || !r.verbrannt) f.push('erkannt hineingegangen: nicht verbrannt'); const o = T.p.fahndung.ort; if (!o || Math.hypot(o.x - px, o.y - py) > 0.5) f.push('verbrannt: letzter Ort nicht die Tür');
     spiel(T, 1500); if (!T.p.fahndung.stufe) f.push('verbrannt drin: Fahndung endete'); if (u.zustand !== 'steht' || u.d !== D0 + 20) f.push('Sperre fuhr zur Tür (' + u.zustand + ')'); }
   // gesehen, aber nicht erkannt (andere Kleidung) → nicht verbrannt; ohne Fahndung nie verbrannt
@@ -242,16 +242,16 @@ const [R0, D0] = FREI[0], [R1, D1] = FREI[1] || FREI[0];
       // erst unbeobachtet die Uniform nehmen, dann kommt die Streife
       T.W.spieler = { x: px, y: py, blick: 0 }; T.q.D.uniform = [Object.assign({}, US, { x: px, y: py })]; const r = T.q.uniform(); if (!r || !r.ok || T.p.fahndung.stufe) { f.push('Uniform nehmen scheiterte (Fall leer)'); continue; } faelle++;
       if (wand) T.p.stelle(st, WAND.r, WAND.d, { halt: true }); else T.p.stelle(st, R0, D0, { halt: true });
-      echt(T, s); const ja = T.p.fahndung.stufe > 0; if (ja !== soll) f.push('enttarnt ' + (wand ? 'hinter der Wand' : abst + ' m') + ' nach ' + s + ' s: ' + (ja ? 'ja' : 'nein'));
-      if (ja && (!T.p.fahndung.beschreibung || T.p.fahndung.beschreibung.kleidung !== 'uniform')) f.push('enttarnt: Beschreibung nicht Uniform');
+      echt(T, s); const ja = T.ev.some(e => e.art === 'enttarnt') || T.p.meldungen.some(m => m.art === 'uniform_missbrauch'); if (ja !== soll) f.push('enttarnt ' + (wand ? 'hinter der Wand' : abst + ' m') + ' nach ' + s + ' s: ' + (ja ? 'ja' : 'nein'));
+      if (ja && T.p.fahndung.stufe && (!T.p.fahndung.beschreibung || T.p.fahndung.beschreibung.kleidung !== 'uniform')) f.push('enttarnt: Beschreibung nicht Uniform');
       if (ja && !T.ev.some(e => e.art === 'enttarnt')) f.push('kein Ereignis enttarnt'); }
     // beobachtet beim Nehmen → Fahndung mit Beschreibung Uniform
     { const [px, py] = quer(R0, D0, 3); const T = welt({ tag: 0, stunde: 10 }); T.W.spieler = { x: px, y: py, blick: 0 }; T.q.D.uniform = [Object.assign({}, US, { x: px, y: py })]; sperre(T, R0, D0 + 20); faelle++;
-      T.q.uniform(); echt(T, 0.5); if (!T.p.fahndung.stufe || !T.p.fahndung.beschreibung || T.p.fahndung.beschreibung.kleidung !== 'uniform') f.push('beobachtet genommen: Stufe ' + T.p.fahndung.stufe); if (T.p.fahndung.punkte !== 2) f.push('beobachtet genommen: ' + T.p.fahndung.punkte + ' Punkte statt 2'); }
+      T.q.uniform(); echt(T, 0.5); if (!T.p.fahndung.stufe || !T.p.fahndung.beschreibung || T.p.fahndung.beschreibung.kleidung !== 'uniform') f.push('beobachtet genommen: Stufe ' + T.p.fahndung.stufe); if (T.p.fahndung.punkte !== 2) f.push('beobachtet genommen: ' + T.p.fahndung.punkte + ' Punkte statt 2'); const mu = T.p.meldungen.find(m => m.art === 'uniform_diebstahl'); if (!mu || mu.quelle !== 'polizei') f.push('Uniform-Diebstahl nicht als von der Polizei gesehen gemeldet'); }
     // im Auto keine Uniform; enttarnt: 2 Punkte und danach keine neuen; nicht am Stück (15 s, 2 s weg, 15 s): nein; im Auto: nein
     { const T = welt({ tag: 0, stunde: 10, auto: { id: 'A1', farbe: 1 } }); T.W.spieler = { x: UW.x, y: UW.y, blick: 0 }; faelle++; const r = T.q.uniform(); if (r && r.ok) f.push('Uniform im Auto genommen'); }
     const ent = (o) => { const T = welt({ tag: 0, stunde: 10 }); const [px, py] = quer(R0, D0, 9.5); T.W.spieler = { x: px, y: py, blick: 0 }; T.q.D.uniform = [Object.assign({}, UW, { x: px, y: py })]; T.q.uniform(); const u = sperre(T, R0, D0); if (o.auto) T.auto = { id: 'A1', farbe: 1 }; faelle++; return { T, u }; };
-    { const { T } = ent({}); echt(T, 21); if (T.p.fahndung.punkte !== 2) f.push('enttarnt: ' + T.p.fahndung.punkte + ' Punkte statt 2'); echt(T, 25); if (T.p.fahndung.punkte !== 2) f.push('nach dem Enttarnen weiter Punkte: ' + T.p.fahndung.punkte); }
+    { const { T } = ent({}); echt(T, 21); if (T.p.fahndung.punkte !== 2) f.push('enttarnt: ' + T.p.fahndung.punkte + ' Punkte statt 2'); const mu = T.p.meldungen.find(m => m.art === 'uniform_missbrauch'); if (!mu || mu.quelle !== 'polizei') f.push('Uniform-Missbrauch nicht als von der Polizei gesehen gemeldet'); echt(T, 25); if (T.p.fahndung.punkte !== 2) f.push('nach dem Enttarnen weiter Punkte: ' + T.p.fahndung.punkte); }
     { const { T, u } = ent({}); echt(T, 15); weg(u); echt(T, 2); u.r = R0; u.d = D0; echt(T, 15); if (T.p.fahndung.stufe) f.push('enttarnt ohne 20 s am Stück'); }
     { const { T } = ent({ auto: true }); echt(T, 25); if (T.p.fahndung.stufe) f.push('im Auto enttarnt'); }
   }
@@ -266,12 +266,12 @@ const [R0, D0] = FREI[0], [R1, D1] = FREI[1] || FREI[0];
     const ab = () => { const q = T.p.lage(st); return Math.hypot(q.x - px, q.y - py); }, d0 = ab(); let neben = 0;
     const tf = bisFest(T, 15, () => { const q = T.p.lage(st); if (q) { const [sx, sy] = punktAuf(q.r, q.d); if (Math.hypot(sx - q.x, sy - q.y) > SOLL.spur_m) neben++; } });
     const soll = fahrzeit(R0, D0 - 35, R0, D0) + SOLL.festnahme_echt;
-    if (tf === null) f.push('Zugriff: keine Festnahme in 15 s (Abstand am Anfang ' + d0.toFixed(1) + ' m)'); else if (tf < SOLL.festnahme_echt || tf > soll + 1.5) f.push('Zugriff: Festnahme nach ' + tf.toFixed(1) + ' s (Soll ' + SOLL.festnahme_echt + '–' + (soll + 1.5).toFixed(1) + ')');
+    MESS.push('35 m dahinter ' + (tf === null ? '–' : tf.toFixed(1)) + ' s'); if (tf === null) f.push('Zugriff: keine Festnahme in 15 s (Abstand am Anfang ' + d0.toFixed(1) + ' m)'); else if (tf < SOLL.festnahme_echt || tf > soll + 1.5) f.push('Zugriff: Festnahme nach ' + tf.toFixed(1) + ' s (Soll ' + SOLL.festnahme_echt + '–' + (soll + 1.5).toFixed(1) + ')');
     if (neben) f.push(neben + ' Lagen neben der Spur'); }
   // Streife 20 m vor ihm auf derselben Spur: wendet bzw. fährt zurück (4 m/s) statt um den Block, Festnahme nach (20 − 8) ÷ 4 + 3 s
   { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); const st = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(st, R0, D0 + 20, { halt: true }); faelle++;
     let weit = 0; const tf = bisFest(T, 15, () => { const q = T.p.lage(st); if (q && !T.q.gewahrsam && Math.hypot(q.x - px, q.y - py) > 25) weit++; }); const lo = (20 - Math.sqrt(SOLL.festnahme_m ** 2 - 9)) / SOLL.rueck_v + SOLL.festnahme_echt;
-    if (tf === null) f.push('Streife vor ihm: keine Festnahme in 15 s'); else if (tf < lo - 0.5 || tf > lo + 1.5) f.push('Streife vor ihm: Festnahme nach ' + tf.toFixed(1) + ' s (Soll ' + lo.toFixed(1) + ')'); if (weit) f.push('Streife vor ihm fuhr weg (' + weit + ' Runden über 25 m)'); }
+    MESS.push('20 m davor ' + (tf === null ? '–' : tf.toFixed(1)) + ' s'); if (tf === null) f.push('Streife vor ihm: keine Festnahme in 15 s'); else if (tf < lo - 0.5 || tf > lo + 1.5) f.push('Streife vor ihm: Festnahme nach ' + tf.toFixed(1) + ' s (Soll ' + lo.toFixed(1) + ')'); if (weit) f.push('Streife vor ihm fuhr weg (' + weit + ' Runden über 25 m)'); }
   // Sicht verloren: Spieler weit weg → nach 10 echten Sekunden wieder Suche (Polizei I), letzter Ort bleibt die Sichtung
   { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); const st = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(st, R0, D0 - 38, { halt: true });
     let za = null; echt(T, 3, () => { if (za === null && st.zustand === 'zugriff') za = T.W.runde; }); faelle++;
@@ -284,7 +284,7 @@ const [R0, D0] = FREI[0], [R1, D1] = FREI[1] || FREI[0];
     echt(T, 6); if (st.zustand === 'zugriff' || T.q.gewahrsam) f.push('andere Kleidung: Zugriff'); }
   // Streife 35 m vor ihm: wendet (bis 40 m)
   { const [px, py] = quer(R0, D0, 3); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); const st = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(st, R0, D0 + 35, { halt: true }); faelle++;
-    const tf = bisFest(T, 15), lo = (35 - Math.sqrt(SOLL.festnahme_m ** 2 - 9)) / SOLL.rueck_v + SOLL.festnahme_echt; if (tf === null || tf < lo - 0.5 || tf > lo + 1.5) f.push('Streife 35 m vor ihm: Festnahme ' + (tf === null ? 'keine' : 'nach ' + tf.toFixed(1) + ' s') + ' (Soll ' + lo.toFixed(1) + ')'); }
+    const tf = bisFest(T, 15), lo = (35 - Math.sqrt(SOLL.festnahme_m ** 2 - 9)) / SOLL.rueck_v + SOLL.festnahme_echt; MESS.push('35 m davor ' + (tf === null ? '–' : tf.toFixed(1)) + ' s'); if (tf === null || tf < lo - 0.5 || tf > lo + 1.5) f.push('Streife 35 m vor ihm: Festnahme ' + (tf === null ? 'keine' : 'nach ' + tf.toFixed(1) + ' s') + ' (Soll ' + lo.toFixed(1) + ')'); }
   // Nacht: 30 m um 23 Uhr kein Zugriff (Erkennweite 24 m), um 14 Uhr schon
   for (const [st_, soll] of [[23, false], [14, true]]) { const [px, py] = quer(R0, D0, 3); const T = welt({ stunde: st_ }); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); const u = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(u, R0, D0 - 30, { halt: true }); echt(T, 1); faelle++;
     if ((u.zustand === 'zugriff') !== soll) f.push(st_ + ' Uhr 30 m: ' + (soll ? 'kein Zugriff' : 'Zugriff')); }
@@ -321,7 +321,7 @@ const [R0, D0] = FREI[0], [R1, D1] = FREI[1] || FREI[0];
   // Beamte steigen aus: Spieler 12 bzw. 22 m neben der Spur → Festnahme nach (d − 8) ÷ 3 + 3 s (± Anfahrt); 39 m: nie (höchstens 30 m vom Wagen)
   for (const d of [12, 22, 39]) { const [r, dd] = d === 39 ? (FREI39[0] || [null, null]) : [R0, D0]; if (r === null) { f.push('keine Stelle mit 39 m freier Sicht (Fall leer)'); continue; }
     const [px, py] = quer(r, dd, d); const T = welt(); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, 300, 300); const st = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(st, r, dd, { halt: true }); faelle++;
-    const soll = (d - SOLL.festnahme_m) / SOLL.zu_fuss_v + SOLL.festnahme_echt, tf = bisFest(T, 15);
+    const soll = (d - SOLL.festnahme_m) / SOLL.zu_fuss_v + SOLL.festnahme_echt, tf = bisFest(T, 15); MESS.push(d + ' m neben der Spur ' + (tf === null ? '–' : tf.toFixed(1)) + ' s');
     if (d > SOLL.zu_fuss_max + SOLL.festnahme_m) { if (tf !== null) f.push('Spieler ' + d + ' m neben der Spur: festgenommen nach ' + tf.toFixed(1) + ' s'); if (st.zustand !== 'zugriff') f.push(d + ' m: kein Zugriff (Fall leer)'); }
     else if (tf === null || tf < soll - 0.5 || tf > soll + 2.5) f.push('Spieler ' + d + ' m neben der Spur: Festnahme ' + (tf === null ? 'keine' : 'nach ' + tf.toFixed(1) + ' s') + ' (Soll ' + soll.toFixed(1) + ')'); }
   pruef(PRUEF[5], !f.length && faelle >= 17, faelle + ' Fälle (7,9 m 3,25/2,9 s, 8,1 m, Wand, Kleidung, ohne Fahndung, fahrendes/stehendes Auto, SEK 14,9/15,1 m, Sperre, am Stück, Tür SEK 12 m, Tür hinter der Wand, Beamte laufen 12/22/39 m)' + (f.length ? ': ' + kurz(f) : ''));
@@ -400,6 +400,7 @@ function festnehmen(stufe, o = {}) { const [px, py] = quer(R0, D0, 4); const T =
   pruef(PRUEF[9], !f.length, 'Prüfsumme ' + a.summe + ' zweimal; Polizei I mit und ohne Polizei II gleich (' + a.st + ' Fahndung); ' + SOLL.unberuehrt.length + ' Dateien wie ' + SOLL.sha1_von + '; Probelauf ' + (pl ? pl[0].summe : '–') + (f.length ? ': ' + kurz(f) : ''));
 }
 
+log('Gemessen (Festnahme, echte Sekunden ab Start): ' + MESS.join(' · '));
 const gruen = erg.filter(e => e.ok).length;
 if (!MUT && !A_.includes('--ohne-gegenproben') && !A_.includes('--kern') && fs.existsSync(path.join(__dirname, 'k3-polizei2-mutationen.cjs'))) {
   const MU = require('./k3-polizei2-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pol2-mut-'));

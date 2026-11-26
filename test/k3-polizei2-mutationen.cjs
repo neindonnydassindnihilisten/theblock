@@ -78,7 +78,7 @@ module.exports = [
   ['M18 Uniform-Diebstahl einfach gezählt', K, "this.P.meldung(T, 'polizei', true, beob.id); }", "this.P.meldung(T, 'zeuge', true, beob.id); }"],
   ['M19 Uniform-Missbrauch einfach gezählt', K, "this.P.meldung(T, 'polizei', true, u.id); this.z.enttarnt++;", "this.P.meldung(T, 'zeuge', true, u.id); this.z.enttarnt++;"],
   ['M22 lackieren bei genau 1 m/s', K, "if (this.tempo() >= this.R.steht_v) return this.nein('faehrt');", "if (this.tempo() > this.R.steht_v) return this.nein('faehrt');"],
-  ['M23 rein verbrennt auch ohne Fahndung', K, "      if (beob && this.P.fahndung.stufe) this.verbrenne();\n      return { ok: true, id: S.id", "      if (beob || this.beobachtet()) this.verbrenne();\n      return { ok: true, id: S.id"],
+  ['M23 rein verbrennt auch ohne Fahndung', K, "const beob = this.erkannt(); this.drin = { art: 'unterschlupf', id: S.id, x: S.x, y: S.y, verbrannt: false }; this.z.rein++;\n      if (beob && this.P.fahndung.stufe) this.verbrenne();", "const beob = this.beobachtet(); this.drin = { art: 'unterschlupf', id: S.id, x: S.x, y: S.y, verbrannt: false }; this.z.rein++;\n      if (beob) this.verbrenne();"],
   ['M24 Laden ruft nach der Festnahme an', K, '      P.laden.length = 0;\n', '\n'],
   ['M25 verbrannt: auch Sperre fährt zur Tür', K, "if (u.art !== 'streife' || u.r === null ||", "if (u.r === null ||"],
   ['M26 enttarnt immer wieder', K, " && !(Fa.stufe && Fa.beschreibung && Fa.beschreibung.kleidung === 'uniform')) {", ") {"],

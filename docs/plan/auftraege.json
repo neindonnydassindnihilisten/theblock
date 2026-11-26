@@ -24208,8 +24208,215 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 7 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: „loswerden über Sicht und Warten, Lackierer, Kleidung, Versteck, Uniform; Festnahme mit Kaution“. Eigener Kern src/k3/polizei2.js auf Polizei I (polizei.js) und Geld (geld.js), beide unverändert; Orte als Daten. Kampf, Jobs, Aufstieg nicht.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-polizei2-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei2-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Polizei II (Kleidung, Auto, Lackierer, Unterschlupf, Uniform, Zugriff, Festnahme, Gewahrsam, Kaution, Sitzen) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-polizei2.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei2-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Orte als Daten (Kleidungsläden, Lackierer, Uniform an der Wache, zwei Unterschlüpfe), frisch aus den Quellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei2-daten.json",
+       "enthaelt": [
+        "\"klamotten\"",
+        "\"werkstaetten\"",
+        "\"unterschlupfe\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Polizei I, Läufer, NPC I/II, Tagesplan, Verkehr, Fahren, Motor, Geld, Wirtschaft, Betriebe unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 148d447 -- src/k3/polizei.js src/k3/fuss.js src/k3/leute.js src/k3/npc.js src/k3/npc2.js src/k3/verkehr.js src/k3/fahren.js src/k3/geld.js src/k3/wirtschaft.js src/k3/betriebe.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Polizei II – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-pol2 && cd /tmp/abn-pol2 && node /home/claude/theblock/test/k3-polizei2-welt.cjs",
+       "erwartet": [
+        "POLIZEI2-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-polizei2-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 8",
+        "Test: Polizei II – Festnahme",
+        "Paket 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich Loswerden und Festnahme im Spiel anfühlen (Lackierer, Unterschlupf, Uniform, Zugriff, Kaution)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "aus der Sicht und abwarten; Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen (Wohnung, Versteck)",
+     "regel": "Loswerden nur über Merkmale (Kleidung, Auto), Lackierer, Unterschlupf, Uniform; jedes hilft nur unerkannt; Festnahme mit Kaution oder Sitzen, schlank."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Kaution und Strafe als Geldbeträge; Wache als Ort.",
+     "regel": "Kaution als Betrag nach Stufe, Gewahrsam an der Wache der Karte; Lackierer als Ort zum Loswerden."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Polizei und Rettung ↔ alles | Meldung, Einsatzort | Ereignisse, Wege | Zeuge ruft an, Streife fährt hin",
+     "regel": "Zugriff fährt über das Spurnetz; Festnahme, Freilassung, Verbrannt als Ereignisse."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "**Polizei nur mit Zeugen** oder wenn ein Polizist es selbst sieht.",
+     "regel": "Polizei II weiß nur, was eine Einheit sieht und erkennt; Umziehen und Hineingehen zählen nur, wenn sie dich erkennt."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Festnahme:** Wache, Waffen weg, Strafe nach Stufe. Wiedereinstieg am nächstgelegenen Punkt.",
+     "regel": "Festnahme: Wache, Waffen und Ware eingezogen, Kaution nach Stufe; Lackierer als Ort (Garagen-Art)."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "| 34 | Streifenpolizist | 25–50 | überall, Wache |",
+     "regel": "Uniform nur als Merkmal „uniform“; Aussehen nicht festgelegt (fragt der Projektinhaber)."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Nichts wird dauerhaft gesperrt.** Was sich ändert, sind Ton, Preis, Bereitschaft und wie schnell jemand die Polizei ruft.",
+     "regel": "Gewahrsam endet spätestens am nächsten Morgen; Kaution als Ausweg."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer mit eigenen Fehlervarianten; jeder Befund behoben oder vorgelegt (Bauzettel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: 11 Kleidungsläden, 9 Werkstätten mit Tür im Gehwegnetz (wirtschaft.json, npc-daten.json; Öffnungszeiten auf), Wache W1 (polizei-daten.json), Wohnhäuser G331/G786 als Unterschlupf (gehwege.json tueren); Gehweg liegt im Median 3,5 m neben der nächsten Spurlinie (95 % 5,9 m, 1,4 % über 20 m; gemessen an 3 000 Gehwegstücken); preise.json jacke 139, lack 1 800, strafe 500, kaution 5 000.",
+    "f2": "Annahmen im Bauzettel (6), je an Daten oder Code geprüft: Läden mit Tür, Wohnhäuser ohne Ladentür, Polizei I von außen führbar (merkmale/sicht/einsatz an der Instanz, Zustand zugriff unberührt), Gehweg nah an der Spur (am Markt nicht: 9 m – deshalb Beamte zu Fuß), Senke auswaerts im Geld, Farbe und Nummer des Autos im Motor (karren[i].f).",
+    "f3": "Ursache statt Stelle: Streife fuhr vom Spieler weg, weil das nächste Spurstück auf der Gegenfahrbahn lag (Ziel jetzt nach Fahrzeit, Wenden bis 40 m); Festnahme am Markt unmöglich, weil die Spur 9 m entfernt ist (Beamte steigen aus); zu viele Streifen, weil Polizei I Zugriff nicht mitzählt (Hülle um einsatz). F71: Daten zwischen Fällen geteilt, Fälle nur an idealen Stellen.",
+    "f4": "Prüfung test/k3-polizei2.cjs vor dem Kern (Ausgangswert art/karte3/polizei2-ausgangswert.txt: 0 von 10, Kern fehlt), Gegenproben als Mutationen (test/k3-polizei2-mutationen.cjs, 89), Ladetest test/k3-polizei2-welt.cjs mit Probelauf-Prüfsumme Seite = Node.",
+    "f5": "Kein Bild an den Projektinhaber (Sprungpunkte statt Bilder): „Test: Polizei II – Festnahme (Streife kommt)“, „– Kleidungsladen“, „– Lackierer“, „– Unterschlupf (Markt)“, „– Wache (Uniform, Gewahrsam)“; Prüfbild polizei2_probe_gewahrsam.png im Ladetest.",
+    "f6": "Kleinster Schritt: Probe-Spieldatei mit fünf Sprungpunkten; nicht angefasst: polizei.js, fuss.js, leute.js, npc.js, npc2.js, geld.js, wirtschaft.js, betriebe.js, verkehr.js, fahren.js, welt_motor.html, Hauptspieldatei (byte-gleich, md5 da3b6c53)."
+   },
+   "fehlt": "Anforderung 11: Blick des Projektinhabers in der Probe-Spieldatei"
   }
  ]
 }

@@ -163,6 +163,16 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **4 Funkstreifen**, Einsatz mit 1,2 × Straßentempo (höchstens 17 m/s), Ausrücken 1 Spielminute; gemessen: Eintreffzeit Median 22,8 Spielminuten (Bochum 2014: 15:20 min ab Alarmierung). Polizei als **Marken auf dem Spurnetz**, nicht als Autos im Verkehr (`verkehr.js` unverändert; Frage im Schlussbericht).
 - **Verworfen nach Vorschlag:** Polizei je Schicht des Viertels (`erfahrungen.md` 5, alte Idee) – Grund: „nicht so deep“ (13:46).
 
+### Wahlen Lauf 8 – Paket 7 Polizei II (26.11.2026, 06:18–; Bauzettel `bauzettel-polizei2-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Eigener Kern auf Polizei I** (`src/k3/polizei2.js`); `polizei.js` unverändert (Polizei II ersetzt an der Instanz `merkmale()`, umhüllt `sicht()` und `einsatz()`). Grund: eine Wahrheit, Paket 6 bleibt geprüft. Quelle: Plan Abschnitt 4 („Hängt ab von 1, 6“).
+- **Die Merkmale gehören Polizei II:** Kleidung zu Fuß, Auto (`Nummer/Farbe`) im Auto – im Auto sieht man nur das Auto. Die Beschreibung ist das zuletzt Gesehene; wer dich erkennt, ergänzt, was er sieht (Blickkontakt hält 0,5 echte Sekunden, z. B. beim Aussteigen). Grund: sonst hilft der Lackierer nie (die Kleidung passt weiter).
+- **Loswerden nur unerkannt:** Kleidung kaufen (139 DM, Kleidungsläden der Karte, offen) oder im Unterschlupf umziehen, Auto wechseln, Lackierer (Werkstätten der Karte, 1 800 DM, 30 Spielminuten), Unterschlupf (zwei Platzhalter-Wohnungen am Markt und am Geld-Versteck V1). Erkennt dich dabei eine Einheit, kennt sie die neue Kleidung bzw. die Tür („verbrannt“: Festnahme an der Tür). Quelle: Entscheidung 25.11. („Beschreibung ändern; Lackierer; Untertauchen“), `preise.json` (`jacke`, `lack`), re3-studie.md 9 (Lackierer).
+- **Uniform nur an der Wache**, nur ohne Fahndung; gesehen genommen = Tat vor den Augen der Polizei; enttarnt nach 20 echten Sekunden bis 10 m (§ 132a StGB). Waschsalons verworfen (zweiter Prüfer: keine Dienstuniformen dort), eine Wäscherei hat die Karte nicht. Quelle: Lücke „Wäscherei oder Wache“.
+- **Zugriff und Festnahme wie GTA:** eine Streife, die dich erkennt, fährt heran (schnellster Punkt bis 7 m neben dir, wendet bis 40 m), die Beamten steigen aus und laufen 3 m/s bis 30 m; 3 echte Sekunden bis 8 m (SEK 15 m), zu Fuß oder im stehenden Auto → Festnahme. Grund: gemessen am Markt (Gehweg 9 m von der Spur) – ohne Aussteigen nie festzunehmen. Quelle: re3-studie.md 8.
+- **Festnahme:** Waffen, Ware (Platzhalter-Inventar) und Uniform eingezogen, Bargeld bleibt; Fahndung zu Ende, alle bisherigen Taten erledigt, Melder abgebrochen; Gewahrsam an der Wache. **Kaution 500 / 2 000 / 5 000 DM nach Stufe, nur bar** (verfällt – Platzhalter), oder **bis morgen sitzen**: frei um 8 Uhr, frühestens 2 Spielstunden danach. Quelle: Entscheidung 25.11. („Wache, Kaution oder bis morgen sitzen, Waffen und Ware eingezogen“), `preise.json` (`kaution`, `strafe`), § 128 StPO (Titel).
+- **Probe:** Entwickler-Menü „Polizei II (Probe)“, Zettel links, fünf Sprungpunkte „Test: Polizei II – …“; in Gewahrsam hält die Probe die Figur an der Wache fest.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

@@ -19,7 +19,7 @@ const ROOT = path.join(__dirname, '..');
     else {
       const pr = await p.evaluate(() => window.__polizei().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', JSON.stringify(PL)); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
-      const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Polizei')));
+      const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Polizei –')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Polizei – …“ fehlen (' + t.length + ')');
       const kiosk = t.find(x => x[1].includes('Kiosk')), zelle = t.find(x => x[1].includes('Telefonzelle'));
       if (kiosk) {
