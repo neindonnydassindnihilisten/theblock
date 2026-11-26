@@ -1,0 +1,14 @@
+Ausgangswert vor dem Kern (26.11.2026, 18:31, Auftrag 2026-11-26-1826-gamedesign): src/k3/strassenbahn.js gibt es noch nicht.
+=== Prüfung Straßenbahn (test/k3-strassenbahn.cjs) ===
+  ✗ S1 Daten (Gleis, Halte) – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S2 Fahrplan im Takt – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S3 nur auf dem Gleis – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S4 nie im Blick erscheinen – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S5 hält an jedem Halt – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S6 Gleiswechsel an der Endstelle – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S7 Verkehr – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S8 Mitfahren – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S9 Fahrschein gemeinsam – Kern fehlt (src/k3/strassenbahn.js)
+  ✗ S10 Gleichlauf, unberührt – Kern fehlt (src/k3/strassenbahn.js)
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
+rc=1
