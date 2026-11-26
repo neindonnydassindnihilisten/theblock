@@ -55,6 +55,8 @@
         if (!steht && b.K.halte[q.abschnitt].ankunft) return false;
         const r = super.setze(b, q, t, steht, v); if (r !== false && b.a) b.a.typ = 'tram'; return r;
       }
+      // im Gleiswechsel (fahrend fern an der Ankunft) erscheint kein Wagen – dort wird auch nicht hinter Autos gewartet (Lauf 14, Befund G-3)
+      darf_setzen(b, q) { return q.steht || !b.K.halte[q.abschnitt].ankunft; }
       ankunft(b, t) { super.ankunft(b, t); b.a.typ = 'tram'; }
       abfahrt(b, t) {
         const h = b.K.halte[b.halt];

@@ -10,7 +10,8 @@
   'use strict';
   const REGELN = {
     takt: 3600, halt_s: 8, wende_s: 20, faktor: 0.7, von: 5 * 3600, bis: 23 * 3600, versatz: { L1: 0, L2: 1200, L3: 2400 },
-    erz_m: [110, 255], weg_m: 260, ecke_m: 15, halt_frei_m: 15, bus_l: 12, v_start: 0.7, preis_pf: 320, automat_m: 3, takt_runden: 3, plaetze: 8, hierher_s: 60
+    erz_m: [110, 255], weg_m: 260, ecke_m: 15, halt_frei_m: 15, bus_l: 12, v_start: 0.7, preis_pf: 320, automat_m: 3, takt_runden: 3, plaetze: 8, hierher_s: 60,
+    halten_s: 60, luecke_m: 8, muendung_m: 40, rand_m: 1
   };
   const SCHLUESSEL = 'HALT:', MARKE = 'oepnv';
   const V3lage = (o, q) => o.lage_auf(o.V.seg.get(q.seg).L, q.d);                // Lage eines Punkts (Stück, d) in der Welt
@@ -21,7 +22,7 @@
       if (!V3) throw new Error('ÖPNV braucht verkehr.js (o.v3)');
       this.lage_auf = V3.lage; this.V = o.verkehr; this.G = o.geld || null; this.D = o.daten; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.sichtbar = o.sichtbar || (() => false); this.spielsek = o.spielsek ?? 30; this.welt = null; this.runde_nr = 0; this.scheine = 0;
-      this.z = { erschienen: 0, am_halt: 0, angekommen: 0, abgefahren: 0, verloren: 0, entfernt: 0, depot: 0, kein_platz: 0, scheine: 0 };
+      this.z = { erschienen: 0, am_halt: 0, angekommen: 0, abgefahren: 0, verloren: 0, entfernt: 0, depot: 0, kein_platz: 0, scheine: 0, gehalten: 0, gehalten_s: 0 };
       const V = this.V, R = this.R, HALT = R.halt_s * this.spielsek, WENDE = R.wende_s * this.spielsek;
       this.halte = new Map(); this.linien = []; this.busse = [];
       for (const L of this.D.linien) {
@@ -114,7 +115,10 @@
       for (const b of this.busse) if (b.modus === 'nah') {
         const a = b.a;
         if (!V.autos.includes(a)) { if (V.geparkt.has(a.nr) && V.belegt.get(a.parkziel_) === 'fest') this.ankunft(b, t); else this.zurueck(b, t, 'verloren'); continue; }
-        if (b.halt !== null) { a.v = 0; a.d = b.hold_d; a.steht = 0; a.warten = 0; a.weg = []; a.frei = null; a.parkziel = null; }   // nur der haltende Bus ist vor der Blase geschützt
+        if (b.halt !== null) { a.v = 0; a.d = b.hold_d; a.steht = 0; a.warten = 0; a.weg = []; a.frei = null; a.parkziel = null; }
+        // auch der fahrende (im Stau stehende) Wagen ist vor dem Aufräumen der Blase geschützt (sie liest nur „steht“; Lauf 14: ein Bus im Stau 170 m vor dem Spieler wurde
+        // nach 5 s abgeräumt und fuhr danach unsichtbar am Wartenden vorbei) – wie Lieferwagen und Taxi; Festhängen erkennt der Verkehr weiter (warten > 45 s)
+        else a.steht = 0;
       }
       if (this.runde_nr % R.takt_runden) return;
       const sp = welt.spieler, dienst = this.im_dienst_t(t);
@@ -122,7 +126,7 @@
         if (!dienst) {                                                      // Betriebsschluss: ein naher Bus fährt noch bis zum nächsten Halt, steht dort und verschwindet erst außer Sicht
           // (im Blick fährt er leer seine Linie weiter bis zum nächsten Halt – nie als Auto ohne Ziel, das in Gassen abbiegt)
           if (b.modus === 'nah') { b.a.dienst = false; if (b.halt !== null && t >= Math.max(b.t_an + this.R.halt_s * this.spielsek, b.ab_plan)) { if (!this.sieht_a(b.a)) { V.entferne(b.a); b.a = null; b.halt = null; b.modus = 'fern'; } else { this.abfahrt(b, t); continue; } } else continue; }
-          if (b.modus !== 'aus') { b.modus = 'aus'; b.vsp = 0; b.puffer = null; this.z.depot++; } continue; }
+          if (b.modus !== 'aus') { b.modus = 'aus'; b.vsp = 0; b.puffer = null; b.halten = null; this.z.depot++; } continue; }
         if (b.modus === 'aus') b.modus = 'fern';
         if (b.modus === 'nah') {
           b.a.dienst = true;
@@ -131,12 +135,20 @@
           if (b.halt !== null && t >= Math.max(b.t_an + R.halt_s * this.spielsek, b.ab_plan)) this.abfahrt(b, t);
           continue;
         }
-        // fern: Puffer am Endhalt, dann vielleicht in den Verkehr
+        // fern: wartet er hinter Autos (unten), bleibt er an der Stelle – die Zeit seit der letzten Prüfung geht vor der Lage in die Verspätung
+        if (b.halten) this.halte_zurueck(b, t);
+        // Puffer am Endhalt, dann vielleicht in den Verkehr
         const q = this.lage_fern(b, t); if (!q) continue;
         if (q.steht && b.K.halte[q.halt].ende && b.vsp > 0) { const key = q.runde + ':' + q.halt; if (b.puffer !== key) { const P = b.K.plan, i = q.halt; const puffer = (i === 0 ? P.U - P.an[0] : P.ab[i] - P.an[i]) - R.halt_s * this.spielsek; b.vsp = Math.max(0, b.vsp - puffer); b.puffer = key; } }
         const d = Math.hypot(q.x - sp.x, q.y - sp.y);
-        if (q.steht) { if (d <= R.erz_m[1] && !this.sieht_q(q) && V.platzFrei(q.seg, q.d, 0)) this.setze(b, q, t, true); }
-        else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q)) { const v = V.seg.get(q.seg).v0 * R.v_start; if (V.platzFrei(q.seg, q.d, v)) this.setze(b, q, t, false, v); }
+        // im Band des Erscheinens und außer Sicht: Platz frei → in den Verkehr; Platz besetzt → hinter den Autos warten (Befund G-3, Lauf 14): fern an dieser Stelle bleiben,
+        // die Verspätung wächst um die vergangene Zeit, höchstens R.halten_s echte Sekunden am Stück (verbindungen.md 2.12: nichts hängt für immer). Kommt die Stelle
+        // in den Blick, wartet ein schon wartender Wagen weiter (sonst führe er unsichtbar weiter, z. B. an den Halt, an dem der Spieler steht); neu beginnt das Warten nur außer Sicht.
+        const band = q.steht ? d <= R.erz_m[1] : q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1];
+        if (band && this.darf_setzen(b, q)) {
+          if (!this.sieht_q(q)) { const v = q.steht ? 0 : V.seg.get(q.seg).v0 * R.v_start;
+            if (this.platz(q.seg, q.d, v) && this.setze(b, q, t, q.steht, v) !== false) b.halten = null; else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; } }
+        } else b.halten = null;
       }
     }
     // Ist ein Teil des Wagens im Blick? Nase, Mitte und Heck – nicht nur die Nase (Gesamtprüfung Lauf 13, F75: Busse und Bahnen erschienen mit dem Heck im Blick)
@@ -146,6 +158,26 @@
       return false;
     }
     sieht_a(a) { const q = this.V.lage(a), k = this.V.koerper(a); return this.sichtbar(q) || this.sichtbar(k) || this.sichtbar({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }); }
+    // Punkt d auf der Linie L, vor dem Anfang gerade nach hinten verlängert (Heck eines Wagens, dessen Nase am Anfang des Stücks ist)
+    punkt(L, d) { if (d >= 0) return this.lage_auf(L, d); const p0 = this.lage_auf(L, 0), p1 = this.lage_auf(L, Math.min(1, L.l)), n = Math.hypot(p1.x - p0.x, p1.y - p0.y) || 1; return { x: p0.x + (p1.x - p0.x) / n * d, y: p0.y + (p1.y - p0.y) / n * d }; }
+    // Platz für den ganzen Wagen (Lauf 14): platzFrei des Verkehrs prüft die Nase wie bei einem 4,5-m-Auto – dazu kein Auto derselben Spur bis 8 m hinter dem Heck
+    // (plus 2,5 s Aufholen), keins aus den Bögen davor, wenn das Heck nah am Anfang der Spur liegt, und kein Kasten in der Welt, der den Wagen berührt
+    // (gemessen 27.11.: eine 18-m-Bahn wurde 12,5 m vor einem stehenden Auto eingesetzt und stand mit dem Heck darin)
+    platz(seg, d, v) {
+      const V = this.V, R = this.R; if (!V.platzFrei(seg, d, v)) return false;
+      const s = V.seg.get(seg), l = R.bus_l;
+      for (const x of s.autos) if (x.d < d && x.d > d - l - R.luecke_m - Math.max(0, x.v - v) * 2.5) return false;
+      if (d - l < R.muendung_m && (s.rein || []).some(j => V.seg.get('B' + j).autos.length)) return false;
+      const f = this.punkt(s.L, d), h = this.punkt(s.L, d - l), k = V.rechteck((f.x + h.x) / 2, (f.y + h.y) / 2, Math.atan2(f.y - h.y, f.x - h.x), l + 2 * R.rand_m, V.breite(l) + 2 * R.rand_m);
+      for (const x of V.autos) if (V.ueberlappen(k, V.kasten(x))) return false;
+      return true;
+    }
+    darf_setzen(b, q) { return true; }
+    // höchstens R.halten_s echte Sekunden ab dem ersten besetzten Platz; danach fährt er fern weiter (b.halten bleibt, bis er aus dem Band ist – kein neuer Anlauf)
+    halte_zurueck(b, t) {
+      const H = b.halten, bis = Math.min(t, H.seit + this.R.halten_s * this.spielsek), dt = Math.max(0, bis - H.letzte); H.letzte = Math.max(H.letzte, bis);
+      b.vsp += dt; this.z.gehalten_s += dt;
+    }
     weg_ab(K, i, q) {                                                       // restliche Bögen des Abschnitts i ab dem Stück q, dazu der Rechts-Bogen am nächsten Halt
       const S = K.st[i], j = q ? S.indexOf(q) : 0, w = K.daten.wege[i].slice(Math.ceil(j / 2)), n = this.halte.get(K.halte[(i + 1) % K.plan.m].id);
       if (n.rechts !== null) w.push(n.rechts);
@@ -155,7 +187,7 @@
     setze(b, q, t, steht, v = 0) {
       const V = this.V, K = b.K, w = steht ? null : this.weg_ab(K, q.abschnitt, q.stueck);
       // fahrend gleich in die Spur, aus der der nächste Bogen geht (sonst muss der Verkehr kurz vor der Kreuzung wechseln und plant notfalls ohne Bus-Regeln neu)
-      if (w && w.length) { const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg); if (s0.art === 'spur' && b0.von[0] === s0.r && b0.von[1] !== s0.i) { const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); q = Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) }); const p = V3lage(this, q); if (!V.platzFrei(q.seg, q.d, v) || this.sieht_q(q)) return false; } }
+      if (w && w.length) { const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg); if (s0.art === 'spur' && b0.von[0] === s0.r && b0.von[1] !== s0.i) { const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); q = Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) }); if (!this.platz(q.seg, q.d, v) || this.sieht_q(q)) return false; } }
       const a = V.neu(q.seg, q.d, { v: steht ? 0 : v, klasse: 'gross', laenge: this.R.bus_l, typ: 'bus', wunsch: steht ? 0 : undefined });
       a.bus = b.id; a.linie = K.id; a.dienst = true; a.runde = q.runde; b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch; b.a = a; b.modus = 'nah'; b.runde = q.runde; this.z.erschienen++;
       if (steht) { a.am_halt_erschienen = true; if (q.halt === 0) { b.runde += K.plan.U; a.runde = b.runde; }   // am Endhalt 1 steht ein Bus nur am Ende seiner Runde: er fährt die nächste

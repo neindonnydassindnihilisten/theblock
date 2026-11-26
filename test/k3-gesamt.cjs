@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation'), OHNE = A_.includes('--ohne-gegenproben') || MUT;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const PRUEF = ['G1 Zusammenbau wie die Probe', 'G2 Geld über alles', 'G3 nie im Bild, nie doppelt, keine Geister', 'G4 Verkehr des Hauptspiels (Befunde)', 'G5 Ereignisse und Messen', 'G6 Tat, Meldung, Fahndung, Ende',
-  'G7 Warten (Bus, Bahn, Taxi)', 'G8 Fahrten zusammen', 'G9 Monate fern', 'G10 Gleichlauf, unberührt'];
+  'G7 Warten (Bus, Bahn, Taxi)', 'G8 Fahrten zusammen', 'G9 Monate fern', 'G10 Gleichlauf, unberührt', 'G11 Hinter Autos (Befund G-3)'];
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); if (!ok || !MUT) beleg[name] = (beleg[name] || []).concat(b); }
@@ -57,7 +57,8 @@ function welt(saat, start, o = {}) {
 }
 const PGR = new Map(); for (const q of D0.k3v.netz.parken) { const k = Math.floor(q.x / 50) + ',' + Math.floor(q.y / 50); (PGR.get(k) || PGR.set(k, []).get(k)).push(q); }
 function parken_um(x, y, r) { const o = []; const n = Math.ceil(r / 50); const cx = Math.floor(x / 50), cy = Math.floor(y / 50); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const l = PGR.get((cx + i) + ',' + (cy + j)); if (l) o.push(...l); } return o; }
-// Wagen der Gamedesign-Kerne (Typ vom Kern gesetzt); alle übrigen sind Autos der Blase (verkehr.js, in diesen Läufen nicht zu ändern)
+// Wagen der Gamedesign-Kerne (Typ vom Kern gesetzt); alle übrigen sind Autos der Blase (verkehr.js, in diesen Läufen nicht zu ändern) – auch Taxis der Blase (Klasse taxi ohne Typ;
+// Lauf 14: ein Taxi der Blase, das bei 241 m mit dem Heck im Blick abgeräumt wurde, zählte als Wagen eines Kerns)
 const KERN_TYP = new Set(['bus', 'tram', 'taxi', 'lieferwagen']);
 function beob(T) {
   const B = T.__b, V = T.V, sp = T.W.spieler, sprung = T.spruenge !== B.sp;
@@ -69,9 +70,9 @@ function beob(T) {
     const um = parken_um(sp.x, sp.y, SOLL.sicht_fern + 20), fest = new Set(um.filter(q => V.belegt.has(q.id)).map(q => q.id)), f0 = B.fest || fest;
     const wechsel = um.filter(q => fest.has(q.id) !== f0.has(q.id)); B.fest = fest;
     const am_kasten = (x, y) => steh.concat(alt).some(m => Math.hypot(m.x - x, m.y - y) <= 4) || wechsel.some(q => Math.hypot(q.x - x, q.y - y) <= 6);
-    for (const a of V.autos) { const tl = teile(V, a), q = tl[1], s = tl.some(p => sicht(p, sp)); jetzt.set(a.nr, { s, typ: a.typ || a.klasse || 'auto', x: q.x, y: q.y });
+    for (const a of V.autos) { const tl = teile(V, a), q = tl[1], s = tl.some(p => sicht(p, sp)); jetzt.set(a.nr, { s, typ: a.typ || a.klasse || 'auto', kern: KERN_TYP.has(a.typ), x: q.x, y: q.y });
       if (!B.autos.has(a.nr) && s && !sprung && !am_kasten(q.x, q.y)) { (KERN_TYP.has(a.typ) ? ALLE.neu_im_bild : ALLE.neu_blase).push((a.typ || a.klasse || 'auto') + ' ' + Math.round(Math.hypot(q.x - sp.x, q.y - sp.y)) + ' m t=' + Math.round(T.W.uhr.t)); } }
-    for (const [nr, v] of B.autos) if (!jetzt.has(nr) && v.s && !sprung && !am_kasten(v.x, v.y)) (KERN_TYP.has(v.typ) ? ALLE.weg_im_bild : ALLE.weg_blase).push(v.typ + ' ' + Math.round(Math.hypot(v.x - sp.x, v.y - sp.y)) + ' m t=' + Math.round(T.W.uhr.t));
+    for (const [nr, v] of B.autos) if (!jetzt.has(nr) && v.s && !sprung && !am_kasten(v.x, v.y)) (v.kern ? ALLE.weg_im_bild : ALLE.weg_blase).push(v.typ + ' ' + Math.round(Math.hypot(v.x - sp.x, v.y - sp.y)) + ' m t=' + Math.round(T.W.uhr.t));
     B.autos = jetzt; B.steh = steh.map(m => ({ x: m.x, y: m.y }));
     // Geister: Wagen, die ein Kern führt, die aber nicht mehr im Verkehr sind (länger als SOLL.geist_runden)
     const da = new Set(V.autos), refs = [];
@@ -365,6 +366,118 @@ function fern(mitSpieler) {
   const ms = ALLE.ms[0]; if (!ms || ms[0] > SOLL.ms_runde) f.push('Rechenzeit ' + (ms ? ms[0].toFixed(2) : '–') + ' ms je Runde (Überfall-Szene)');
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsummen zweimal gleich, mit und ohne Messen gleich; übrige Kerne und Motor unverändert seit 31329a0 (' + Object.entries(SOLL.stand).map(([d, h]) => d + ' seit ' + h).join(', ') + '); Rechenzeit ' + ALLE.ms.map(x => x[0].toFixed(2)).join('/') + ' ms je Runde']);
 }
+
+// ================= G11 Hinter Autos (Befund G-3; Paket 10b, Lauf 14, Bauzettel bauzettel-feinabstimmung-gd.md Abschnitt 5) =================
+// Ein Wagen (Bus, Bahn), der fern ist und laut Fahrplan in den Verkehr kommen dürfte, dessen Platz aber besetzt ist, bleibt fern an der Stelle (Verspätung wächst),
+// höchstens SOLL_H.halten_s am Stück; im Blick oder im Gleiswechsel nicht. Gemessen an der Welt: Lage im Fahrplan, Auto im Verkehr, eigene Sicht – Sollwerte in SOLL_H (F66).
+const SOLL_H = { band: [113, 125], vor_m: 5, block_s: 20, lang_s: 75, halten_s: 60, toleranz_s: 0.5, drift_m: 1.5, einsetzen_s: 1, einsetzen_m: 3, laeuft_m: 5, halt_bis_s: 150,
+  lang_bahn: 8, lang_bus: 4, warten_bahn_s: 90, warten_bus_s: 150, vorbei_m: 30, heck_m: 14, haengt_s: 180 };
+const MH = { f: [], txt: [] };
+function hinter(o) {
+  const MODUS = { alles: true }, sichtH = (p, s) => MODUS.alles || sicht(p, s);
+  const T = welt(o.saat, o.start, { sichtbar: sichtH, dichte: 0, leute: 0 }), K = o.art === 'bahn' ? T.S : T.O, V = T.V, W = T.W, p0 = ORT(o.ort), h = K.halt_bei(p0.x, p0.y, 12);
+  const sp = W.spieler; Object.assign(sp, o.spieler ? o.spieler(K, h) : { x: h.sx, y: h.sy, blick: 0 });
+  const r = { name: o.name, ok: true, f: [] }, fehl = x => { r.ok = false; r.f.push(x); };
+  // Fall suchen (alles „im Blick“: kein Wagen kommt in den Verkehr), F69: ohne Fall rot
+  let b = null, q = null, dvor = new Map();
+  for (let k = 0; k < 30 * 900 && !b; k++) { W.schritt(); if (k % 3) continue;
+    for (const x of K.busse) { if (x.modus !== 'fern') continue; const y = K.lage_fern(x, W.uhr.t); if (!y) continue; const d = Math.hypot(y.x - sp.x, y.y - sp.y), d0 = dvor.get(x.id); dvor.set(x.id, d);
+      if (o.pruefe(K, x, y, d, d0)) { b = x; q = y; break; } } }
+  if (!b) { fehl('Fall leer (F69)'); return r; }
+  const zu = Math.atan2(q.y - sp.y, q.x - sp.x); sp.blick = o.hinsehen ? zu : zu + Math.PI;
+  const blk = V.neu(q.seg, Math.min(V.seg.get(q.seg).L.l - 0.5, q.d + (o.vor ?? SOLL_H.vor_m)), { v: 0, wunsch: 0 }), d0 = blk.d, halte = () => { blk.v = 0; blk.d = d0; blk.steht = 0; blk.warten = 0; blk.weg = []; blk.ziel = null; };
+  MODUS.alles = false; const vsp0 = b.vsp, t0 = W.uhr.t, L = (y) => y ? { x: y.x, y: y.y } : null, lag0 = L(q);
+  let drift = 0, bewegt = null, ueber = 0, block = true; const dauer = o.block_s ?? SOLL_H.block_s;
+  for (let k = 0; k < 30 * dauer; k++) { for (const [ab, w] of o.dreh || []) if (k === ab * 30) sp.blick = zu + w; W.schritt(); halte();
+    if (b.a && V.ueberlappen(V.kasten(b.a), V.kasten(blk))) ueber++;
+    if (b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t), m = y ? Math.hypot(y.x - lag0.x, y.y - lag0.y) : 0; if (bewegt === null && m > SOLL_H.drift_m) bewegt = (k + 1) / 30; if (bewegt === null) drift = Math.max(drift, m); } }
+  const vsp1 = b.vsp, t1 = W.uhr.t, lag1 = b.modus === 'fern' ? L(K.lage_fern(b, t1)) : null;
+  V.entferne(blk); block = false;
+  let ein = null, ein_lage = null, ein_sicht = false, am_halt = null; const n_ab = (q.abschnitt + 1) % b.K.plan.m, hz = b.K.halte[n_ab];
+  for (let k = 0; k < 30 * SOLL_H.halt_bis_s; k++) { W.schritt();
+    if (ein === null && b.modus === 'nah' && b.a) { ein = (k + 1) / 30; const tl = teile(V, b.a); ein_lage = tl[0]; ein_sicht = tl.some(p => sicht(p, sp)); if (!o.halt_bis) break; }
+    if (ein !== null && o.halt_bis && b.a && steht_am(T, b.a.typ, hz.x, hz.y, SOLL.d_halt) === b.a) { am_halt = (k + 1) / 30; break; } }
+  r.mess = { bahn: b.id, d: Math.round(Math.hypot(q.x - sp.x, q.y - sp.y)), steht: q.steht, vsp_plus: (vsp1 - vsp0) / 30, dauer, drift: +drift.toFixed(2), bewegt, ein, am_halt, ueber };
+  o.soll(r, { vsp0, vsp1, t0, t1, drift, bewegt, ueber, ein, ein_lage, ein_sicht, lag0, lag1, am_halt, fehl, b, q });
+  return r;
+}
+const naht = (K, x, y, d, d0) => !y.steht && y.seg[0] === 'S' && !x.K.halte[y.abschnitt].ankunft && d >= SOLL_H.band[0] && d <= SOLL_H.band[1] && d0 !== undefined && d < d0;
+const soll_halten = (r, m) => {
+  if (m.bewegt !== null) m.fehl('Lage im Fahrplan bewegt sich nach ' + m.bewegt.toFixed(1) + ' echten s, obwohl der Platz besetzt ist (gehalten werden soll)');
+  if (Math.abs((m.vsp1 - m.vsp0) - (m.t1 - m.t0)) > SOLL_H.toleranz_s * 30) m.fehl('Verspätung +' + ((m.vsp1 - m.vsp0) / 30).toFixed(1) + ' s statt +' + ((m.t1 - m.t0) / 30).toFixed(1) + ' s');
+  if (m.ueber) m.fehl('Wagen im Verkehr auf dem besetzten Platz (' + m.ueber + ' Runden)');
+  if (m.ein === null || m.ein > SOLL_H.einsetzen_s) m.fehl('nach dem Freiwerden ' + (m.ein === null ? 'nicht' : 'erst nach ' + m.ein.toFixed(1) + ' s') + ' im Verkehr');
+  else { const dl = m.lag1 ? Math.hypot(m.ein_lage.x - m.lag1.x, m.ein_lage.y - m.lag1.y) : 99; if (dl > SOLL_H.einsetzen_m) m.fehl('eingesetzt ' + dl.toFixed(1) + ' m neben der gehaltenen Stelle'); if (m.ein_sicht) m.fehl('im Blick eingesetzt'); }
+};
+const FAELLE_H = [
+  { name: 'H1 Bahn am Nordtor', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 81, start: 86400 + 10 * 3600, pruefe: naht, halt_bis: true,
+    soll: (r, m) => { soll_halten(r, m); if (m.ein !== null && m.am_halt === null) m.fehl('nach dem Einsetzen nicht am Halt (' + SOLL_H.halt_bis_s + ' s)'); } },
+  { name: 'H2 Bahn, Platz lange besetzt', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 82, start: 15 * 3600, pruefe: naht, block_s: SOLL_H.lang_s,
+    soll: (r, m) => { if (m.bewegt === null || Math.abs(m.bewegt - SOLL_H.halten_s) > SOLL_H.toleranz_s) m.fehl('gehalten ' + (m.bewegt === null ? 'bis zum Ende (' + SOLL_H.lang_s + ' s)' : m.bewegt.toFixed(1) + ' s') + ' statt ' + SOLL_H.halten_s + ' s');
+      if (m.ueber) m.fehl('Wagen im Verkehr auf dem besetzten Platz'); } },
+  { name: 'H3 Bahn im Blick', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 83, start: 86400 + 12 * 3600, pruefe: naht, hinsehen: true, block_s: 3,
+    soll: (r, m) => { const dl = m.lag1 ? Math.hypot(m.lag1.x - m.lag0.x, m.lag1.y - m.lag0.y) : 0; if (m.b.modus === 'fern' && dl < SOLL_H.laeuft_m) m.fehl('im Blick gehalten (Lage ' + dl.toFixed(1) + ' m in 3 s)'); if (m.vsp1 !== m.vsp0) m.fehl('Verspätung im Blick +' + ((m.vsp1 - m.vsp0) / 30).toFixed(1) + ' s'); } },
+  { name: 'H4 Bus am Markt', art: 'bus', ort: 'Test: Bus – Haltestelle am Markt (Linie 1)', saat: 84, start: 86400 + 9 * 3600, pruefe: naht, halt_bis: true,
+    soll: (r, m) => { soll_halten(r, m); if (m.ein !== null && m.am_halt === null) m.fehl('nach dem Einsetzen nicht am Halt'); } },
+  { name: 'H5 Bahn am Halt', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 85, start: 86400 + 16 * 3600, vor: 2,
+    pruefe: (K, x, y, d) => y.steht && d > 90 && d <= 230 && !x.K.halte[y.halt].ankunft && y.halt !== 0,
+    soll: (r, m) => { soll_halten(r, m); if (m.ein !== null && m.b.a && Math.abs(m.b.a.v) > 0.3) m.fehl('am Halt fahrend eingesetzt'); } },
+  { name: 'H6 Bahn im Gleiswechsel', art: 'bahn', ort: 'Test: Straßenbahn – Endstelle Nord (Gleiswechsel)', saat: 86, start: 86400 + 11 * 3600, block_s: 2,
+    spieler: (K, h) => ({ x: h.sx + 150, y: h.sy, blick: 0 }),
+    pruefe: (K, x, y, d) => !y.steht && x.K.halte[y.abschnitt].ankunft && d >= 110 && d <= 255,
+    soll: (r, m) => { if (m.vsp1 !== m.vsp0) m.fehl('im Gleiswechsel gehalten: Verspätung +' + ((m.vsp1 - m.vsp0) / 30).toFixed(1) + ' s'); } },
+  // im Blick weiter: das Warten beginnt außer Sicht, dann schaut der Spieler 5 s hin und wieder weg – die Bahn bleibt an der Stelle (sonst führe sie unsichtbar zum Halt)
+  { name: 'H8 Bahn, Spieler schaut hin', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 88, start: 86400 + 14 * 3600, pruefe: naht, halt_bis: true,
+    dreh: [[5, 0], [10, Math.PI]], soll: (r, m) => { soll_halten(r, m); if (m.ein !== null && m.am_halt === null) m.fehl('nach dem Einsetzen nicht am Halt'); } },
+  // Heck: ein stehendes Auto 14 m hinter der Nase – für ein 4,5-m-Auto wäre Platz (platzFrei), für die 18-m-Bahn nicht (Befund beim Ausgangswert H5, Lauf 14)
+  { name: 'H7 Bahn, Auto am Heck', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 87, start: 86400 + 13 * 3600, vor: -SOLL_H.heck_m,
+    pruefe: (K, x, y, d, d0) => naht(K, x, y, d, d0) && y.d >= SOLL_H.heck_m + 6, soll: soll_halten }
+];
+// H9 Stau: ein Bus im Verkehr, 150–200 m vor dem Spieler, außer Sicht, steht 15 s hinter einem Auto (nicht an der Ampel) – er bleibt im Verkehr (die Blase räumt Stehende ab 120 m nach 5 s ab)
+function stau(o) {
+  const MODUS = { alles: true }, T = welt(o.saat, o.start, { sichtbar: (p, s) => MODUS.alles || sicht(p, s), dichte: 0, leute: 0 }), K = o.art === 'bahn' ? T.S : T.O, V = T.V, W = T.W, p0 = ORT(o.ort), h = K.halt_bei(p0.x, p0.y, 12), sp = W.spieler;
+  Object.assign(sp, { x: h.sx, y: h.sy, blick: 0 }); const r = { name: o.name, ok: true, f: [] }; let b = null, q = null; const dv = new Map();
+  for (let k = 0; k < 30 * 900 && !b; k++) { W.schritt(); if (k % 3) continue; for (const x of K.busse) { if (x.modus !== 'fern') continue; const y = K.lage_fern(x, W.uhr.t); if (!y || y.steht || y.seg[0] !== 'S') continue; const d = Math.hypot(y.x - sp.x, y.y - sp.y), d0 = dv.get(x.id); dv.set(x.id, d);
+    if (d >= o.band[0] && d <= o.band[1] && d0 !== undefined && d < d0 && V.seg.get(y.seg).L.l - y.d > o.vor + 45) { b = x; q = y; break; } } }
+  if (!b) { r.ok = false; r.f.push('Fall leer (F69)'); return r; }
+  sp.blick = Math.atan2(q.y - sp.y, q.x - sp.x) + Math.PI; MODUS.alles = false;
+  for (let k = 0; k < 30 && b.modus !== 'nah'; k++) W.schritt();
+  if (b.modus !== 'nah' || !b.a) { r.ok = false; r.f.push('nicht in den Verkehr gekommen'); return r; }
+  const a = b.a, blk = V.neu(a.seg, a.d + o.vor, { v: 0, wunsch: 0 }), d0 = blk.d; let weg = null, stand = 0;
+  for (let k = 0; k < 30 * o.s; k++) { W.schritt(); blk.v = 0; blk.d = d0; blk.steht = 0; blk.warten = 0; blk.weg = []; blk.ziel = null; if (Math.abs(a.v) < 0.3) stand++; if (weg === null && !V.autos.includes(a)) weg = (k + 1) / 30; }
+  const tl = teile(V, a), dmin = Math.min(...tl.map(p => Math.hypot(p.x - sp.x, p.y - sp.y)));
+  if (stand < 30 * 6) { r.ok = false; r.f.push('Fall leer: stand nur ' + (stand / 30).toFixed(1) + ' s'); }
+  if (dmin <= 120) { r.ok = false; r.f.push('Fall leer: nur ' + Math.round(dmin) + ' m vom Spieler'); }
+  if (weg !== null) { r.ok = false; r.f.push('nach ' + weg.toFixed(1) + ' s aus dem Verkehr genommen (im Stau, außer Sicht, ' + Math.round(dmin) + ' m)'); }
+  r.mess = b.id + ' stand ' + (stand / 30).toFixed(0) + ' s im Stau, ' + Math.round(dmin) + ' m vom Spieler' + (weg === null ? ', blieb im Verkehr' : ', abgeräumt nach ' + weg.toFixed(1) + ' s');
+  V.entferne(blk); return r;
+}
+for (const o of [{ name: 'H9 Bus im Stau', art: 'bus', ort: 'Test: Bus – Haltestelle am Markt (Linie 1)', saat: 89, start: 86400 + 11 * 3600, band: [150, 200], vor: 12, s: 15 },
+  { name: 'H10 Bahn im Stau', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 90, start: 86400 + 15 * 3600, band: [130, 250], vor: 10, s: 15 }]) {
+  const r = stau(o); MH.txt.push(r.name + (r.mess ? ' (' + r.mess + ')' : '')); if (!r.ok) MH.f.push(r.name + ': ' + r.f.join('; ')); }
+for (const o of FAELLE_H) { const r = hinter(o); MH.txt.push(r.name + (r.mess ? ' (' + r.mess.bahn + ' ' + r.mess.d + ' m: Verspätung +' + r.mess.vsp_plus.toFixed(1) + ' s in ' + r.mess.dauer + ' s, Lage ±' + r.mess.drift + ' m' + (r.mess.bewegt !== null ? ', läuft nach ' + r.mess.bewegt.toFixed(1) + ' s' : '') + (r.mess.ein !== null ? ', im Verkehr nach ' + r.mess.ein.toFixed(2) + ' s' : '') + (r.mess.am_halt !== null ? ', am Halt nach ' + r.mess.am_halt.toFixed(0) + ' s' : '') + ')' : '')); if (!r.ok) MH.f.push(r.name + ': ' + r.f.join('; ')); }
+// Langlauf: hingehen (250 m Gehweg) und warten – volle Welt, eigene Sicht wie G3 (im Bild erschienen/verschwunden, Geister, Zusammenstöße)
+{
+  const z0 = { neu: ALLE.neu_im_bild.length, weg: ALLE.weg_im_bild.length, geist: ALLE.geister.length, stoss: ALLE.stoss }, w = [];
+  const ll = (art, ort, saat, start) => { const T = welt(saat, start), K = art === 'bahn' ? T.S : T.O, p0 = ORT(ort), h = K.halt_bei(p0.x, p0.y, 12); hingehen(T, h.sx, h.sy);
+    let s = null, vorbei = 0; const gesehen = new Set(), wer = [], verkehr = [];
+    // vom Verkehr abgeräumt, weil er hing (verkehr.js Regel 18, „letzter Ausweg“): danach fährt der Wagen fern weiter – Befund Verkehr (G4), nicht G-3
+    const haengt = new Map(), ent = T.V.entferne.bind(T.V); T.V.entferne = (a, g) => { if (g === 'entfernt_haengt' && a.bus) haengt.set(a.bus, T.W.uhr.t); return ent(a, g); };
+    lauf(T, (art === 'bahn' ? SOLL_H.warten_bahn_s : SOLL_H.warten_bus_s) + 60, k => { if (k % 3 === 0) for (const b of K.busse) if (b.modus === 'fern') { const y = K.lage_fern(b, T.W.uhr.t); if (y && Math.hypot(y.x - h.sx, y.y - h.sy) <= SOLL_H.vorbei_m && !gesehen.has(b.id + ':' + y.runde + ':' + y.abschnitt)) { gesehen.add(b.id + ':' + y.runde + ':' + y.abschnitt); if (haengt.has(b.id) && T.W.uhr.t - haengt.get(b.id) < SOLL_H.haengt_s * 30) { verkehr.push(b.id + ' t=' + Math.round(T.W.uhr.t) + ' (abgeräumt t=' + Math.round(haengt.get(b.id)) + ')'); continue; } vorbei++; wer.push(b.id + (y.steht ? ' steht H' + y.halt : ' A' + y.abschnitt) + ' t=' + Math.round(T.W.uhr.t)); } }
+      if (s === null && steht_am(T, art === 'bahn' ? 'tram' : 'bus', h.x, h.y, SOLL.d_halt)) { s = gewartet(T); return false; } });
+    w.push({ art, saat, s, vorbei, wer, verkehr, gehalten: K.z.gehalten || 0, halt: h.id }); };
+  for (let i = 0; i < SOLL_H.lang_bahn; i++) ll('bahn', 'Test: Straßenbahn – Nordtor (Endstelle Süd)', 100 + i, (i % 3) * 86400 + (8 + (i * 7) % 14) * 3600 + i * 400);
+  for (let i = 0; i < SOLL_H.lang_bus; i++) ll('bus', 'Test: Bus – Haltestelle am Markt (Linie 1)', 120 + i, (i % 3) * 86400 + (8 + (i * 5) % 13) * 3600 + i * 300);
+  for (const x of w) { const g = x.art === 'bahn' ? SOLL_H.warten_bahn_s : SOLL_H.warten_bus_s; if (x.s === null || x.s > g) MH.f.push('Langlauf ' + x.art + ' saat ' + x.saat + ': ' + (x.s === null ? 'kam nicht' : Math.round(x.s) + ' s')); if (x.vorbei) MH.f.push('Langlauf ' + x.art + ' saat ' + x.saat + ' an ' + x.halt + ': ' + x.vorbei + '× fern bis ' + SOLL_H.vorbei_m + ' m am Wartenden vorbei (' + x.wer.join(', ') + ')'); }
+  MH.weg = ALLE.weg_im_bild.slice(z0.weg);
+  const dz = { neu: ALLE.neu_im_bild.length - z0.neu, weg: ALLE.weg_im_bild.length - z0.weg, geist: ALLE.geister.length - z0.geist, stoss: ALLE.stoss - z0.stoss };
+  if (dz.neu || dz.weg || dz.geist) MH.f.push('Langlauf: im Bild erschienen ' + dz.neu + ', verschwunden ' + dz.weg + ', Geister ' + dz.geist + (dz.neu ? ' (' + ALLE.neu_im_bild.slice(z0.neu, z0.neu + 3).join('; ') + ')' : '') + (dz.weg ? ' (verschwunden: ' + MH.weg.slice(0, 3).join('; ') + ')' : ''));
+  MH.txt.push('Langlauf (hingehen, warten): ' + w.map(x => x.art + ' ' + (x.s === null ? '–' : Math.round(x.s)) + ' s' + (x.vorbei ? ' (' + x.vorbei + '× fern vorbei)' : '')).join(', ') + '; Zusammenstöße ' + dz.stoss);
+  const vk = w.filter(x => x.verkehr.length).map(x => x.art + ' saat ' + x.saat + ' an ' + x.halt + ': ' + x.verkehr.join(', '));
+  if (vk.length) pruef(PRUEF[3], false, ['Langlauf G11: vom Verkehr abgeräumt (hing) und danach fern am Wartenden vorbei – ' + vk.join('; ')]);
+  MESS.hinter = { faelle: MH.txt, lang: w };
+}
+pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
 
 let n = 0; for (const p of PRUEF) { const ok = erg.get(p) ?? false; if (ok) n++; log((ok ? '  ✔ ' : '  ✗ ') + p + ' – ' + (beleg[p] || []).join(' | ')); }
 if (!MUT) fs.writeFileSync(path.join(ROOT, 'art/karte3/gesamt-messung.json'), JSON.stringify({ meldung: MESS.meldung, warten: MESS.warten, sprung: MESS.sprung, taxi: MESS.taxi, festnahme_fahrt: MESS.festnahme_fahrt, fern: { mit: FERN.mit.monat, ohne: FERN.ohne.monat, handel: FERN.mit.handel },
