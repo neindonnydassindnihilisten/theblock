@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/polizei2.js fehlt (Cannot find module '/home/claude/theblock/src/k3/polizei2.js')
+  ✗ Q1 Kleidung – fehlt
+  ✗ Q2 Auto und Lackierer – fehlt
+  ✗ Q3 Untertauchen – fehlt
+  ✗ Q4 Uniform – fehlt
+  ✗ Q5 Zugriff – fehlt
+  ✗ Q6 Festnahme – fehlt
+  ✗ Q7 Folgen der Festnahme – fehlt
+  ✗ Q8 Kaution – fehlt
+  ✗ Q9 Bis morgen sitzen – fehlt
+  ✗ Q10 Gleichlauf und unberührt – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
