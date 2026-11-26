@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-26T19:20:17+01:00",
  "letzter_auftrag": "2026-11-26-1826-gamedesign",
  "naechstes_paket": 10,
@@ -17,5 +17,7 @@
   "9b",
   "9c"
  ],
- "notiz": "Lauf 12 fertig: Paket 9c Straßenbahn (Linie T1 auf dem Gleis, Takt 30 Spielminuten, Endstellen mit Gleiswechsel, Mitfahren, Fahrscheine gemeinsam mit dem Bus) geprüft 9/10 (S7 rot: Linksabbieger ins Heck, Befund Verkehr), 30 Gegenproben, Ladetest ok. Paket 9 fertig; nächstes Paket 10 (Feinabstimmung, Schlussbericht). Neuer Fehler F74. Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "notiz": "Lauf 12 fertig: Paket 9c Straßenbahn (Linie T1 auf dem Gleis, Takt 30 Spielminuten, Endstellen mit Gleiswechsel, Mitfahren, Fahrscheine gemeinsam mit dem Bus) geprüft 9/10 (S7 rot: Linksabbieger ins Heck, Befund Verkehr), 30 Gegenproben, Ladetest ok. Paket 9 fertig; nächstes Paket 10 (Feinabstimmung, Schlussbericht). Neuer Fehler F74. Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "start": "2026-11-26T21:18:02+01:00",
+ "notiz_lauf": "Lauf 13 gestartet: Paket 10"
 }
