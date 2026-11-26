@@ -22,6 +22,8 @@
       if (!P || !P.fahndung) throw new Error('Polizei2 braucht Polizei I (P)');
       this.P = P; this.o = o; this.R = Object.assign({}, REGELN, o.regeln || {}); this.D = o.daten; this.G = o.geld || null;
       this.auto = o.auto || (() => null); this.lackiere = o.lackiere || (() => {}); this.tempo = o.tempo || (() => (this.welt && this.welt.spieler.tempo) || 0);
+      // Tempo des Wagens, in dem der Spieler als Fahrgast sitzt (Bus, Bahn, Taxi), sonst 0 – Gesamtprüfung Lauf 13 (F76): ohne das nahm die Streife im fahrenden Bus fest
+      this.fahrgast = o.fahrgast || (() => 0);
       this.welt = null; this.runde = 0; this.nr = 0;
       this.kleidung = 'k0'; this.eigene = 'k0'; this.n_kl = 0;
       this.drin = null; this.gewahrsam = null; this.inventar = { waffen: [], ware: 0 }; this.dran = 0; this.nah = new Map(); this.sah = new Map();
@@ -192,7 +194,7 @@
           else if (u.zustand === 'zugriff' && this.runde - u.zsah > R.verlieren_s * RUNDEN_JE_S) this.verliere(u);
           this.bewege(u, dt);
         }
-        if (e) { const d = this.abstand(u, s.x, s.y); if (d <= (u.art === 'sek' ? R.sek_m : R.festnahme_m) && (!this.auto() || this.tempo() < R.steht_v)) nahe = true; }
+        if (e) { const d = this.abstand(u, s.x, s.y); if (d <= (u.art === 'sek' ? R.sek_m : R.festnahme_m) && (!this.auto() || this.tempo() < R.steht_v) && this.fahrgast() < R.steht_v) nahe = true; }
       }
       if (nahe) { this.dran += dt; if (this.dran >= R.festnahme_s - 1e-9) this.festnahme(); } else this.dran = 0;
     }
