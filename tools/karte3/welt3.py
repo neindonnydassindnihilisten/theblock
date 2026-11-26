@@ -678,6 +678,21 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _x, _y, _b = _halt_punkt(_h)
         _on.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_OS + 'Hier: ' + _h['id'] + ', ' + _was, fehlt=_OF))
     D['orte'][1:1] = _on
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
+    # Mitfahren, ÖPNV II Teil 9a (Auftrag 2026-11-26-1223-gamedesign): Kern und Probe auf ÖPNV I; zwei Sprungpunkte „Test: Mitfahren – …“
+    KERN += '\n' + open('src/k3/mitfahren.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/mitfahren_probe.js').read()
+    _MS = ('Mitfahren (Probe, ÖPNV II Teil 9a): steht ein Bus am Halt (bis 4 m am Schild), Entwickler-Menü (H) → „Mitfahren (Probe)“: einsteigen mit Fahrschein '
+           '(ein Schein aus dem Portemonnaie wird entwertet, sonst beim Fahrer 3,20 DM) oder ohne (schwarz). Du fährst echt mit (die Figur steht im Bus-Kasten); am Halt aussteigen, '
+           'oder vorspulen bis zum nächsten Halt bzw. zur Endstation (Uhr springt auf die Ankunft laut Fahrplan, nur ohne Fahndung, nur vor 23 Uhr). An der Endstation und nach Betriebsschluss musst du raus. '
+           'Kontrolleure steigen bei jeder Abfahrt mit 4 % zu (Knopf „immer“ zum Ausprobieren): schwarz kostet 60 DM bar, ohne Geld Personalien und am nächsten Halt raus. Zettel rechts. ')
+    _MF = 'Taxi und Straßenbahn: Paket 9b; Fahrgäste und Kontrolleure als Figuren, Umsteigen mit einem Schein, Folgen einer offenen Forderung: später; Aussehen und Bedienung: Platzhalter.'
+    _mp = []
+    for _n, _hid, _was in (('Test: Mitfahren – Halt am Markt (Linie 1)', 'L1-H04', 'Halt am Wallring nahe dem Markt. „ÖPNV (Probe)“ → „Nächster Bus hierher“, warten, bis er steht, dann einsteigen; mitfahren bis L1-H05 oder vorspulen bis zur Endstation L1-H06.'),
+                           ('Test: Mitfahren – Bahnhof (Linie 3, Endstation)', 'L3-H06', 'Endhalt der Linie 3 am Bahnhof: hier wendet der Bus. Einsteigen, vorspulen bis zur Endstation Platte Ost; oder schwarz mit „Kontrolleure: immer“ und ohne Geld (Personalien, raus am nächsten Halt).')):
+        _h = next(h for L in D['k3oe']['linien'] for h in L['halte'] if h['id'] == _hid); _x, _y, _b = _halt_punkt(_h)
+        _mp.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_MS + 'Hier: ' + _was, fehlt=_MF))
+    D['orte'][1:1] = _mp
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

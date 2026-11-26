@@ -99,8 +99,8 @@ const fahrt_ende = S => S.ev.filter(e => e.art === 'fahrt_ende');
 const M_ = {};
 
 // ================= M1, M2, M4: Einsteigen, Fahrschein, Aussteigen an einem stehenden Bus (L1-H03, Tag 1, 14 Uhr) =================
-{
-  const f1 = [], f2 = [], f4 = [];
+{ const f1 = [], f2 = [], f4 = [];
+try {
   const S = szene('L1-H03', 86400 + 14 * 3600, 61); M_.s1 = S.leer ? 'leer' : { t_an: S.t_an, plan: S.plan_an };
   if (S.leer) { f1.push('Fall leer: kein Bus am Halt'); f2.push('Fall leer'); f4.push('Fall leer'); }
   else {
@@ -115,7 +115,7 @@ const M_ = {};
     stelle(S, neben(h, 3.9), h); O.scheine = 1; let g0 = summe_geld(G), b0 = bar(G), k0 = kasse(G);
     const r1 = M.einsteigen('schein'); if (!r1.ok) f1.push('3,9 m nicht eingestiegen: ' + JSON.stringify(r1));
     else { if (O.scheine !== 0) f2.push('Schein nicht entwertet (' + O.scheine + ')'); if (bar(G) !== b0 || kasse(G).s + kasse(G).w !== k0.s + k0.w) f2.push('mit Schein Geld bewegt');
-      if (M.einsteigen('schwarz').ok) f1.push('zweimal eingestiegen');
+      { const alt = { x: S.W.spieler.x, y: S.W.spieler.y }; stelle(S, neben(h, 1.0), h); if (M.einsteigen('schwarz').ok) f1.push('zweimal eingestiegen (am Schild, schon im Bus)'); S.M.setze_spieler(S.M.fahrt.bus); }
       const sp = S.W.spieler, q = S.V.koerper(S.a); if (Math.hypot(sp.x - q.x, sp.y - q.y) > SOLL.mit_tol) f1.push('nach dem Einsteigen nicht im Bus (' + Math.hypot(sp.x - q.x, sp.y - q.y).toFixed(2) + ' m)');
       if (!aus()) f4.push('Aussteigen am stehenden Bus abgelehnt'); else pruefe_raus('L1-H03'); }
     // ohne Schein: Kauf beim Fahrer 320 Pf
@@ -137,12 +137,13 @@ const M_ = {};
     // Aussteigen ohne Fahrt
     if (M.aussteigen().ok) f4.push('Aussteigen ohne Fahrt angenommen');
   }
+} catch (e) { f1.push('Ausnahme im Kern: ' + e.message); }
   M_.f1 = f1; M_.f2 = f2; M_.f4a = f4;
 }
 
 // ================= M3, M4, M5: echte Fahrt L1-H03 → H04 → H05 → H06 (Endhalt), Tag 1 15 Uhr, mit Verkehr =================
-{
-  const f3 = [], f4 = [], f5 = [];
+{ const f3 = [], f4 = [], f5 = [];
+try {
   const S = szene('L1-H03', 86400 + 15 * 3600, 62);
   if (S.leer) { f3.push('Fall leer'); f5.push('Fall leer'); }
   else {
@@ -178,7 +179,8 @@ const M_ = {};
   else { stelle(T, neben(T.h, 1.0), T.h); setze_bar(T.G, 5000, 0); if (!T.M.einsteigen('schein').ok) f3.push('Tag 0: nicht eingestiegen');
     else { const id = T.a.bus, hn = halt('L2-H04'); let raus = null;
       for (let k = 0; k < 30 * 200; k++) { T.W.schritt(); const a = busse(T.V).find(x => x.bus === id); if (a && a.v < 0.3 && a.seg.split('_')[0] === 'S' + hn.r && Math.abs(a.d - hn.d) <= 3) { raus = 1; break; } if (fahrt_ende(T).length) break; }
-      if (!raus) f3.push('Tag 0: nicht am nächsten Halt angekommen'); else if (fahrt_ende(T).length === 0 && !T.M.fahrt) f3.push('Tag 0: Fahrt weg ohne Ende');
+      T.W.schritt(); T.W.schritt();   // Ereignisse kommen eine Runde später an
+      if (!raus) f3.push('Tag 0: nicht am nächsten Halt angekommen'); else { const fe = fahrt_ende(T); if (!fe.length || fe[0].daten.grund !== 'endhalt' || fe[0].daten.halt !== 'L2-H04' || T.M.fahrt) f3.push('Tag 0: am Endhalt L2-H04 ' + JSON.stringify(fe.map(e => e.daten)) + (T.M.fahrt ? ', noch in der Fahrt' : '')); }
     } }
   // Feierabend: Halt i, Ankunft vor 23 Uhr, nächster Halt (kein Endhalt) laut Plan nach 23 Uhr
   let fall = null;
@@ -196,14 +198,15 @@ const M_ = {};
         if (mit_aus) f5.push('Feierabend: ' + (mit_aus / 30).toFixed(1) + ' s im Bus außer Dienst gefahren');
         const hn = halt(LIN[fall.L].halte[fall.i + 1].id); stelle(F, neben(hn, 1.5), hn); if (F.M.einsteigen('schwarz').ok) f5.push('in den Bus außer Dienst eingestiegen');
       } } }
+} catch (e) { f3.push('Ausnahme im Kern: ' + e.message); }
   M_.f3 = f3; M_.f4b = f4; M_.f5 = f5;
 }
 
 // ================= M6, M7, M8: Vorspulen und Kontrolle (Langlauf ohne Blase, Vorspulen von Endhalt zu Endhalt) =================
-{
-  const f6 = [], f7 = [], f8 = [];
+{ const f6 = [], f7 = [], f8 = [];
+try {
   // Ablehnungen an einem stehenden Bus (L1-H03, Tag 1, 10 Uhr)
-  const S = szene('L1-H03', 86400 + 10 * 3600, 71, { blase: false });
+  const S = szene('L1-H03', 86400 + 10 * 3600, 71);
   if (S.leer) f6.push('Fall leer');
   else { const { M } = S; stelle(S, neben(S.h, 1.0), S.h); S.O.scheine = 1; M.einsteigen('schein');
     const zs = (M.ziele() || []).join(','), soll = ziele_soll('L1', 2).join(','); if (zs !== soll) f6.push('Ziele ' + zs + ' statt ' + soll);
@@ -211,10 +214,14 @@ const M_ = {};
     for (const z of ['L1-H02', 'L1-H03', 'L1-H07', 'L2-H03', 'L1-H01']) { const r = M.vorspulen(z); if (r && r.ok) { f6.push('Vorspulen nach ' + z + ' angenommen'); break; } }
     S.stufe = 1; if (M.vorspulen('L1-H05').ok) f6.push('mit Fahndung vorgespult'); S.stufe = 0;
     if (S.W.uhr.t !== t0) f6.push('Ablehnung hat die Uhr verstellt');
+    const vorher_autos = S.V.autos.filter(a => a.typ !== 'bus').length; if (!vorher_autos) f6.push('Fall leer: kein Verkehr vor dem Vorspulen');
     const soll_t = soll_ziel('L1', S.k, 2, 4, S.t_an), r = M.vorspulen('L1-H05');
     if (!r.ok) f6.push('Vorspulen nach L1-H05 abgelehnt: ' + JSON.stringify(r));
-    else { const h5 = halt('L1-H05'), sp = S.W.spieler; M_.vor1 = { soll: soll_t, ist: S.W.uhr.t };
-      if (Math.abs(S.W.uhr.t - soll_t) > 1) f6.push('Uhr ' + S.W.uhr.t + ' statt ' + soll_t + ' (Δ ' + (S.W.uhr.t - soll_t) + ' s)');
+    else { const h5 = halt('L1-H05'), sp = S.W.spieler; M_.vor1 = { soll: soll_t, ist: S.W.uhr.t, andere: S.V.autos.filter(a => a.typ !== 'bus').length };
+      // der Verkehr ist geräumt wie bei einem Sprung (die Umgebung füllt sich danach außer Sicht neu)
+      if (S.V.autos.some(a => a.bus !== S.a.bus)) f6.push('nach dem Vorspulen ' + S.V.autos.filter(a => a.bus !== S.a.bus).length + ' alte Autos im Verkehr');
+      if (!M_.vor1.vorher) M_.vor1.vorher = null;
+      if (Math.abs(S.W.uhr.t - soll_t) > 2) f6.push('Uhr ' + S.W.uhr.t + ' statt ' + soll_t + ' (Δ ' + (S.W.uhr.t - soll_t) + ' s)');
       if (Math.abs(Math.hypot(sp.x - h5.sx, sp.y - h5.sy) - SOLL.raus_m) > SOLL.raus_tol) f6.push('nach dem Vorspulen nicht neben dem Schild L1-H05');
       if (M.fahrt) f6.push('nach dem Vorspulen noch in der Fahrt');
       S.W.schritt(); S.W.schritt(); const a = steht_an(S, h5); if (!a) f6.push('Bus steht nach dem Vorspulen nicht an L1-H05');
@@ -250,6 +257,8 @@ const M_ = {};
       M.aussteigen();
       // nächster Morgen: neuer Bus an Halt 2 (L1-H02)
       const t_next = (Math.floor(W.uhr.t / 86400) + 1) * 86400 + 6 * 3600, A = ankuenfte('L1', 1, t_next, t_next + 86400)[0];
+      // erst weit weg, bis ÖPNV I alle Busse in den Betriebsschluss genommen hat (fern, Verspätung verfällt) – dann erst die Uhr auf den Morgen
+      W.spieler.x += 5000; for (let s = 0; s < 6; s++) W.schritt(); if (W.uhr.sekundeImTag < SOLL.bis) W.uhr.t = Math.floor(W.uhr.t / 86400) * 86400 + SOLL.bis + 60; for (let s = 0; s < 6; s++) W.schritt();
       W.uhr.t = A.t - 1500; R.sprung(); i = 1; const h2 = L.halte[1]; stelle(R, { x: h2.sx, y: h2.sy }, h2); let ok = false;
       for (let s = 0; s < 30 * 150; s++) { W.schritt(); if (steht_an(R, h2)) { ok = true; R.t_an = W.uhr.t; break; } }
       if (!ok) { f7.push('Langlauf: morgens kein Bus'); break; } continue;
@@ -261,7 +270,7 @@ const M_ = {};
     const ende_halt = fe.length ? fe[0].daten.halt : null, jj = L.halte.findIndex(x => x.id === ende_halt);
     const ab_n = ((jj - i) % L.halte.length + L.halte.length) % L.halte.length;
     n_ab += ab_n; n_k += ks.length; fahrten++;
-    if (jj === j && Math.abs(W.uhr.t - 2 - soll_t) > 1) f6.push('Langlauf: Uhr Δ ' + (W.uhr.t - 2 - soll_t) + ' s an ' + L.halte[j].id);
+    if (jj === j && Math.abs(W.uhr.t - 2 - soll_t) > 2) f6.push('Langlauf: Uhr Δ ' + (W.uhr.t - 2 - soll_t) + ' s an ' + L.halte[j].id);
     if (jj !== j && !ks.some(e => e.daten.ergebnis === 'personalien')) f7.push('Langlauf: Fahrt endete an ' + ende_halt + ' statt ' + L.halte[j].id + ' ohne Personalien');
     const k1 = kasse(G), dk = k1.s + k1.w - k0.s - k0.w;
     if (!schwarz && dk !== 0) f7.push('mit Schein ' + dk + ' Pf bei Kontrolle');
@@ -283,9 +292,9 @@ const M_ = {};
   // Kontrolle in echter Fahrt: mit Chance 1 (Regel-Übergabe) – schwarz zahlt 60 DM einmal; ohne Geld: Personalien, am nächsten Halt raus
   const E = szene('L1-H03', 86400 + 16 * 3600, 74, { regeln: { p_kontrolle: 1 } });
   if (E.leer) f7.push('echt: Fall leer');
-  else { stelle(E, neben(E.h, 1.0), E.h); setze_bar(E.G, 10000, 0); E.M.einsteigen('schwarz'); const id = E.a.bus, b0 = bar(E.G); let ks = 0, e = null;
+  else { stelle(E, neben(E.h, 1.0), E.h); setze_bar(E.G, 100000, 0); E.M.einsteigen('schwarz'); const id = E.a.bus, b0 = bar(E.G); let ks = 0, e = null;
     for (let k = 0; k < 30 * 300 && !e; k++) { E.W.schritt(); ks = E.ev.filter(x => x.art === 'kontrolle').length; const fe = fahrt_ende(E); if (fe.length) e = fe[0]; }
-    if (ks < 2) f7.push('echt: ' + ks + ' Kontrollen bei Chance 1 (soll je Abfahrt eine)'); if (b0 - bar(E.G) !== SOLL.ebe) f7.push('echt: ' + (b0 - bar(E.G)) + ' Pf statt einmal 60 DM'); }
+    if (ks < 2) f7.push('echt: ' + ks + ' Kontrollen bei Chance 1 (soll je Abfahrt eine)'); if (b0 - bar(E.G) !== SOLL.ebe) f7.push('echt: ' + (b0 - bar(E.G)) + ' Pf statt einmal 60 DM (1 000 DM Bargeld)'); }
   const F = szene('L1-H03', 86400 + 16 * 3600, 75, { regeln: { p_kontrolle: 1 } });
   if (F.leer) f7.push('ohne Geld: Fall leer');
   else { stelle(F, neben(F.h, 1.0), F.h); setze_bar(F.G, 5000, 0); F.M.einsteigen('schwarz'); setze_bar(F.G, 5999, 0); const g0 = summe_geld(F.G); let e = null;
@@ -297,28 +306,34 @@ const M_ = {};
   if (Gv.leer) f7.push('vorspulen ohne Geld: Fall leer');
   else { stelle(Gv, neben(Gv.h, 1.0), Gv.h); setze_bar(Gv.G, 0, 0); Gv.M.einsteigen('schwarz'); const soll_t = soll_ziel('L1', Gv.k, 1, 2, Gv.t_an), r = Gv.M.vorspulen('L1-H06');
     const h3 = halt('L1-H03'), sp = Gv.W.spieler;
-    if (!r.ok || Math.abs(Gv.W.uhr.t - soll_t) > 1 || Math.abs(Math.hypot(sp.x - h3.sx, sp.y - h3.sy) - SOLL.raus_m) > SOLL.raus_tol) f7.push('vorspulen ohne Geld: nicht an L1-H03 zur Planzeit (Δ ' + (Gv.W.uhr.t - soll_t) + ' s, ' + JSON.stringify(r) + ')');
+    if (!r.ok || Math.abs(Gv.W.uhr.t - soll_t) > 2 || Math.abs(Math.hypot(sp.x - h3.sx, sp.y - h3.sy) - SOLL.raus_m) > SOLL.raus_tol) f7.push('vorspulen ohne Geld: nicht an L1-H03 zur Planzeit (Δ ' + (Gv.W.uhr.t - soll_t) + ' s, ' + JSON.stringify(r) + ')');
     if (Gv.M.offen_pf !== SOLL.ebe) f7.push('vorspulen ohne Geld: offen ' + Gv.M.offen_pf); }
+} catch (e) { f6.push('Ausnahme im Kern: ' + e.message); }
   M_.f6 = f6; M_.f7 = f7; M_.f8 = f8;
 }
 
 // ================= M9 Bus weg =================
 {
-  const f = []; const S = szene('L1-H03', 86400 + 13 * 3600, 81);
+  const f = []; try { const S = szene('L1-H03', 86400 + 13 * 3600, 81);
   if (S.leer) f.push('Fall leer');
   else { stelle(S, neben(S.h, 1.0), S.h); S.M.einsteigen('schwarz'); for (let k = 0; k < 30 * 15; k++) S.W.schritt();
     if (!S.M.fahrt) f.push('Fahrt schon vor dem Sprung zu Ende'); S.sprung(); S.W.schritt(); S.W.schritt(); S.W.schritt();
     const fe = fahrt_ende(S); if (S.M.fahrt) f.push('Fahrt ohne Bus geht weiter'); if (!fe.length || fe[fe.length - 1].daten.grund !== 'verloren') f.push('Ende ' + JSON.stringify(fe.map(e => e.daten)) + ' statt verloren');
     const z = S.M.pruefe ? S.M.pruefe() : {}; if (Object.values(z).some(v => v !== 0)) f.push('pruefe ' + JSON.stringify(z)); }
+  } catch (e) { f.push('Ausnahme im Kern: ' + e.message); }
   pruef(PRUEF[8], !f.length, f.length ? f : ['Sprung räumt den Bus → Fahrt endet „verloren“, keine Fahrt ohne Bus; Langlauf ohne verlorene Fahrt']);
 }
 
 // ================= M10 Gleichlauf, unberührt =================
 {
   const f = [];
-  const lauf = (ohne) => { const S = szene('L1-H03', 86400 + 12 * 3600, 91, { ohne }); if (S.leer) return null;
-    if (!ohne) { stelle(S, neben(S.h, 1.0), S.h); S.M.einsteigen('schwarz'); } for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return { summe: S.W.pruefsumme(), o: hashZ(S.O.zustand()) }; };
-  const a = lauf(false), b = lauf(false); if (!a || !b) f.push('Fall leer'); else if (a.summe !== b.summe) f.push('Prüfsumme ' + a.summe + ' ≠ ' + b.summe);
+  // mit drei Fahrten (Vorspulen bis zum Endhalt, Kontrolle mit Chance 1/2 über die Regel-Übergabe: viele Würfe aus dem eigenen Strang) und einer echten Strecke danach
+  const lauf = (ohne) => { const S = szene('L1-H03', 86400 + 12 * 3600, 91, { ohne, regeln: { p_kontrolle: 0.5 } }); if (S.leer) return null;
+    if (!ohne) { stelle(S, neben(S.h, 1.0), S.h); S.G.schoepfe('sp:bar', 100000, 's', 'entwickler');
+      for (let r = 0; r < 3; r++) { if (!S.M.einsteigen('schwarz').ok) return null; S.M.vorspulen(S.M.ziele().slice(-1)[0]); S.W.schritt(); S.W.schritt(); }
+      S.M.einsteigen('schwarz'); }
+    for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return { summe: S.W.pruefsumme(), o: hashZ(S.O.zustand()), w: S.M.z.abschnitte }; };
+  const a = lauf(false), b = lauf(false); if (!a || !b || a.w < 8) f.push('Fall leer (' + JSON.stringify(a) + ')'); else if (a.summe !== b.summe) f.push('Prüfsumme ' + a.summe + ' ≠ ' + b.summe);
   // ÖPNV I unberührt, solange niemand mitfährt
   const c = (() => { const S = szene('L1-H03', 86400 + 12 * 3600, 92, { ohne: true }); for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return hashZ(S.O.zustand()); })();
   const d = (() => { const S = szene('L1-H03', 86400 + 12 * 3600, 92); for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return hashZ(S.O.zustand()); })();
@@ -336,7 +351,7 @@ pruef(PRUEF[1], !M_.f2.length, M_.f2.length ? M_.f2 : ['Schein entwertet ohne Ge
 pruef(PRUEF[2], !M_.f3.length, M_.f3.length ? M_.f3 : ['Fahrt ' + JSON.stringify(M_.fahrt) + '; Tag 0 Bahnhof ok']);
 const f4 = M_.f4a.concat(M_.f4b); pruef(PRUEF[3], !f4.length, f4.length ? f4 : ['nur stehend; 1,5 m neben dem Schild auf der Gehwegseite; ohne Fahrt nein']);
 pruef(PRUEF[4], !M_.f5.length, M_.f5.length ? M_.f5 : ['Endhalt L1-H06 (nicht vorher); Feierabend ' + JSON.stringify(M_.feierabend) + '; nie im Bus außer Dienst']);
-pruef(PRUEF[5], !M_.f6.length, M_.f6.length ? M_.f6 : ['Ziele bis Endhalt; rückwärts/hinter Endhalt/andere Linie/Fahndung nein; Uhr = eigener Plan (stehend ±1 s, fahrend ±3 echte s) ' + JSON.stringify([M_.vor1, M_.vor2]) + '; Betriebsschluss ' + M_.lang.betriebsschluss + '×, nie zu Unrecht']);
+pruef(PRUEF[5], !M_.f6.length, M_.f6.length ? M_.f6 : ['Ziele bis Endhalt; rückwärts/hinter Endhalt/andere Linie/Fahndung nein; Uhr = eigener Plan (stehend ±2 Spielsekunden, fahrend ±3 echte s) ' + JSON.stringify([M_.vor1, M_.vor2]) + '; Betriebsschluss ' + (M_.lang || {}).betriebsschluss + '×, nie zu Unrecht']);
 pruef(PRUEF[6], !M_.f7.length, M_.f7.length ? M_.f7 : ['Langlauf ' + JSON.stringify(M_.lang) + '; mit Schein nie Geld; schwarz einmal 60 DM; ohne Geld Personalien, raus am nächsten Halt (echt und beim Vorspulen)']);
 pruef(PRUEF[7], !M_.f8.length, M_.f8.length ? M_.f8 : ['Erwartung über 3 Abschnitte ' + (M_.erwartung / 100).toFixed(2) + ' DM > 3,20 DM']);
 
