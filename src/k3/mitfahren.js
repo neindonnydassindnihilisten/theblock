@@ -8,7 +8,7 @@
 // „Schwarzfahren möglich; Schein am Automaten oder beim Fahrer; Kontrolleure, 60 DM Strafe“). Alle Zahlen: entschieden nach Vorschlag, 25.–27.11., kippbar. Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
-  const REGELN = { ein_m: 4, raus_m: 1.5, p_kontrolle: 0.04, ebe_pf: 6000 };
+  const REGELN = { ein_m: 4, raus_m: 1.5, p_kontrolle: 0.04, ebe_pf: 6000, vor_schluss_s: 10 };
 
   class Mitfahren {
     constructor(o) {
@@ -30,7 +30,10 @@
       if (this.im_auto()) return { ok: false, grund: 'im_auto' };
       const s = this.welt.spieler, h = this.O.halt_bei(s.x, s.y, this.R.ein_m); if (!h) return { ok: false, grund: 'kein_halt' };
       const b = this.bus_am(h); if (!b) return { ok: false, grund: 'kein_bus' };
-      if (b.a.dienst === false) return { ok: false, grund: 'feierabend' };
+      // nur im Dienst und wenn der Bus noch im Dienst abfährt (spätestens 10 Spielsekunden vor 23 Uhr – ÖPNV I prüft die Abfahrt nur jede 3. Runde);
+      // sonst stiege man ein, zahlte und müsste am selben Halt wieder raus (zweiter Prüfer 2.2, 5.2, 5.3)
+      const t = this.welt.uhr.t, ab = Math.max(b.t_an + this.O.R.halt_s * this.O.spielsek, b.ab_plan), bis = Math.floor(t / 86400) * 86400 + this.O.R.bis;
+      if (!this.O.im_dienst_t(t) || ab >= bis - this.R.vor_schluss_s) return { ok: false, grund: 'betriebsschluss' };
       let wie = 'keiner';
       if (art !== 'schwarz') {
         if (this.O.scheine > 0) { this.O.scheine--; wie = 'entwertet'; }
@@ -68,7 +71,10 @@
       const b = f.bus;
       if (b.modus !== 'nah' || !b.a || !this.V.autos.includes(b.a)) { this.z.verloren++; this.fahrt = null; this.melde('fahrt_ende', { grund: 'verloren', halt: null, bus: b.id }); return; }
       this.setze_spieler(b);
-      if (b.halt === null && f.halt !== null) { f.abschnitt = f.halt; f.halt = null; this.kontrolle(f.abschnitt); }
+      if (b.halt === null && f.halt !== null) {
+        // fährt der Bus schon außer Dienst ab (Abfahrt in derselben Runde wie 23 Uhr), steigt man am Halt aus, den er gerade verlässt
+        if (b.a.dienst === false) { const h = b.K.halte[f.halt]; this.raus_an(h); this.fahrt = null; this.melde('fahrt_ende', { grund: 'feierabend', halt: h.id, bus: b.id }); return; }
+        f.abschnitt = f.halt; f.halt = null; this.kontrolle(f.abschnitt); }
       else if (b.halt !== null && f.halt === null) {
         f.halt = b.halt; const h = b.K.halte[b.halt];
         if (f.raus) return void this.aussteigen('personalien');
@@ -80,7 +86,8 @@
     ziele() {
       const f = this.fahrt; if (!f) return [];
       const K = f.bus.K, m = K.plan.m, i = f.bus.halt !== null ? f.bus.halt : f.abschnitt, r = [];
-      for (let j = (i + 1) % m; ; j = (j + 1) % m) { r.push(K.halte[j].id); if (K.halte[j].ende) break; }
+      // nach „Personalien“ nur noch bis zum nächsten Halt (dort muss man raus – zweiter Prüfer 2.1)
+      for (let j = (i + 1) % m; ; j = (j + 1) % m) { r.push(K.halte[j].id); if (K.halte[j].ende || f.raus) break; }
       return r;
     }
     vorspulen(zielId) {
@@ -93,7 +100,8 @@
       const start = steht ? b.halt : (f.abschnitt + 1) % m;                  // erster Abschnitt, für den noch gewürfelt wird
       let j = K.halte.findIndex(h => h.id === zielId);
       const an = jj => b.runde + P.an[jj] + vsp, bis = Math.floor(t / 86400) * 86400 + O.R.bis;
-      if (an(j) >= bis) return { ok: false, grund: 'betriebsschluss' };
+      // die Uhr springt auf an(j) + 1 (Rundung, siehe unten): auch das muss vor 23 Uhr liegen (zweiter Prüfer 2.3)
+      if (an(j) + 1 >= bis) return { ok: false, grund: 'betriebsschluss' };
       // Kontrolle je übersprungenem Abschnitt; Personalien → die Fahrt endet am nächsten Halt
       let n = 0;
       for (let k = start; k !== j; k = (k + 1) % m) { n++; this.kontrolle(k); if (f.raus) { j = (k + 1) % m; break; } }

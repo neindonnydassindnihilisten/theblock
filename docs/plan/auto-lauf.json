@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-26T10:55:48+01:00",
- "letzter_auftrag": "2026-11-26-0929-gamedesign",
- "naechstes_paket": "9",
+ "status": "frei",
+ "letzter_lauf": "2026-11-26T13:29:45+01:00",
+ "letzter_auftrag": "2026-11-26-1223-gamedesign",
+ "naechstes_paket": "9b",
  "erledigt": [
   1,
   2,
@@ -12,8 +12,8 @@
   5,
   6,
   7,
-  8
+  8,
+  "9a"
  ],
- "notiz": "Lauf 9 fertig: Paket 8 ÖPNV I (3 Buslinien, 26 Halte, Takt 60 Spielminuten, fern Fahrplan / nah Bus im Verkehr, Parkverbot, Fahrschein) geprüft (10/10, 42 Gegenproben, Ladetest ok). Nächstes: Paket 9 ÖPNV II (Straßenbahn, Taxi, Mitfahren, Kontrolleure). Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-26T12:18:43+01:00"
+ "notiz": "Lauf 10 fertig: Paket 9a Mitfahren im Bus (einsteigen, mitfahren, aussteigen, vorspulen, Fahrschein beim Fahrer, Kontrolleure 4 %, 60 DM) geprüft (10/10, 50 Gegenproben, Ladetest ok). Paket 9 geteilt (Wahl Lauf 10): nächstes Paket 9b Taxi und Straßenbahn auf src/k3/mitfahren.js. Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

@@ -24644,8 +24644,163 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 9 ist das größte Paket (Straßenbahn, Taxi, Fahrschein und Kontrolleure, Mitfahren). Nach „lieber ein Paket fertig und geprüft als viel und halb“ geteilt: 9a Mitfahren im Bus (Kern src/k3/mitfahren.js auf ÖPNV I und Geld, oepnv.js/geld.js/verkehr.js unverändert), 9b Taxi und Straßenbahn auf demselben Mitfahren-Kern.",
-   "status": "in Arbeit",
-   "anforderungen": [],
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-mitfahren-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/mitfahren-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Mitfahren (einsteigen, mitfahren, aussteigen, vorspulen, Fahrschein beim Fahrer, Kontrolleure, 60 DM) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-mitfahren.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/mitfahren-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "ÖPNV I, Verkehr, Geld, Fahren, Läufer, Fundament, Motor unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet a993412 -- src/k3/oepnv.js src/k3/verkehr.js src/k3/fahren.js src/k3/fuss.js src/k3/geld.js src/k3/fundament.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Mitfahren – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-mitfahren && cd /tmp/abn-mitfahren && node /home/claude/theblock/test/k3-mitfahren-welt.cjs",
+       "erwartet": [
+        "MITFAHREN-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-mitfahren-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 10",
+        "Test: Mitfahren – Halt am Markt",
+        "Paket 9b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Taxi und Straßenbahn (Rest von Paket 9)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "Paket 9b im nächsten Lauf (Teilung nach Vorschlag, gamedesign-1125.md Wahlen Lauf 10)"
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich Mitfahren, Vorspulen und Kontrolle im Spiel anfühlen",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
    "gelesen": {
     "docs/plan/gamedesign-1125.md": {
      "zitat": "Mitfahren: **echt mitfahren, mit Vorspulen** (Taxi, Bus, Bahn).",
@@ -24679,7 +24834,9 @@
     "f4": "test/k3-mitfahren.cjs vor dem Kern (Ausgangswert art/karte3/mitfahren-ausgangswert.txt: Kern fehlt), Gegenproben test/k3-mitfahren-mutationen.cjs, Ladetest test/k3-mitfahren-welt.cjs.",
     "f5": "Kein Bild an den Projektinhaber; Sprungpunkte „Test: Mitfahren – …“ in der Probe-Spieldatei.",
     "f6": "Kleinster Schritt: Bus-Mitfahren in der Probe; Taxi und Straßenbahn (9b) nicht. Nicht angefasst: oepnv.js, verkehr.js, geld.js, fahren.js, fuss.js, fundament.js, Motor, Hauptspieldatei, claude/karte3."
-   }
+   },
+   "fehlt": "Anforderung 10: Taxi und Straßenbahn (9b, nächster Lauf); Anforderung 11: Blick des Projektinhabers",
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 26.11., 12:4x–13:0x, Vorlage pruefer-vorlage.md): 13 eigene Fehlervarianten, 9 grün; Logikfehler Vorspulen nach Personalien, Einsteigen kurz vor 23 Uhr, Abfahrt außer Dienst, Rundungssekunde – behoben; Fragen (Preis, Kontrollquote, Folgen der Forderung, Umsteigen, Fahndung beim Einsteigen) vorgelegt. Einzelheiten: bauzettel-mitfahren-gd.md, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }

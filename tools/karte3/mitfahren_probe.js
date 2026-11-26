@@ -9,7 +9,7 @@
   const stufe = () => { const pz = window.__polizei && window.__polizei(); return pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0; };
   const M = new Mitfahren({ oepnv: O, verkehr: V, geld: ge && ge.g, fahndung: stufe, im_auto: () => typeof imAuto !== 'undefined' && !!imAuto, sprung: () => k.sprung() });
   W.melde_an('mitfahren', 'folgen', M); M.verbinde(W);
-  let meldung = '', drin = false;
+  let meldung = '', drin = false, wahl = null, wahl_alt = '';
   const dm = pf => (pf / 100).toFixed(2).replace('.', ',') + ' DM';
   W.ereignisse.hoere(e => {
     const d = e.daten || {};
@@ -33,11 +33,15 @@
     knopf('Aussteigen (Bus steht am Halt)', () => antwort(M.aussteigen(), r => 'ausgestiegen an ' + r.halt));
     knopf('Vorspulen bis zum nächsten Halt', () => antwort(M.vorspulen(M.ziele()[0]), r => 'vorgespult bis ' + r.halt + ', ' + uhr(r.t)));
     knopf('Vorspulen bis zur Endstation', () => antwort(M.vorspulen(M.ziele().slice(-1)[0]), r => 'vorgespult bis ' + r.halt + ', ' + uhr(r.t)));
+    // Liste der Halte bis zur Endstation (Bauzettel 1.7; zweiter Prüfer 2.5)
+    wahl = document.createElement('select'); wahl.style.cssText = 'font:inherit;margin:2px'; box.appendChild(wahl);
+    knopf('Vorspulen bis zum gewählten Halt', () => antwort(M.vorspulen(wahl.value), r => 'vorgespult bis ' + r.halt + ', ' + uhr(r.t)));
     knopf('Kontrolleure: immer / normal (4 %)', () => { M.R.p_kontrolle = M.R.p_kontrolle >= 1 ? 0.04 : 1; meldung = 'Kontrolle je Abschnitt ' + Math.round(M.R.p_kontrolle * 100) + ' %'; });
     knopf('Zettel Mitfahren an/aus', () => { zl.dataset.aus = zl.dataset.aus ? '' : '1'; });
     dk.appendChild(box);
   }
   function zeichne() {
+    if (wahl) { const z = M.ziele().join(); if (z !== wahl_alt) { wahl_alt = z; wahl.innerHTML = M.ziele().map(id => '<option>' + id + '</option>').join(''); } }
     const f = M.fahrt, h = O.halt_bei(W.spieler.x, W.spieler.y, 12);
     if (zl.dataset.aus || (!f && !h && !meldung)) { zl.style.display = 'none'; return; }
     let s = '<b>Mitfahren (Probe)</b> <small>(Platzhalter)</small><br>';

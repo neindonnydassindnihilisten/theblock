@@ -1,0 +1,51 @@
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 50 von 50 rot
+M1 Einsteigen bis 5 m: M1,M2
+M1 Einsteigen nur bis 3 m: M1,M2
+M1 in den fahrenden Bus: M1,M2,M4,M6,M7,M8
+M1 aus dem Auto: M1,M2
+M1 zweimal einsteigen: M1
+M1 Bus an einem anderen Halt: M1,M2,M6,M7
+M2 Schein nicht entwertet: M2
+M2 beim Fahrer umsonst: M2
+M2 beim Fahrer nur sauber: M2
+M2 ohne Geld trotzdem rein: M2
+M3 Spieler nicht nachgeführt: M3,M4,M5,M7
+M3 Spieler am Bus vorn: M1,M3
+M4 aussteigen während der Fahrt: M3
+M4 raus 3 m neben dem Schild: M4,M6,M7
+M4 raus zur Fahrbahn: M4
+M5 Endhalt ignoriert: M3,M5
+M5 Feierabend ignoriert: M5
+M6 Vorspulen mit Fahndung: M6
+M6 Vorspulen nach Betriebsschluss: M6,M7,M8
+M6 Ziel hinter dem Endhalt: M6,M7
+M6 Verspätung vergessen (stehend): M6,M10
+M6 Verspätung vergessen (fahrend): M6,M7
+M6 Verkehr nicht geräumt: M6
+M6 Uhr nicht gestellt: M6,M7
+M6 nach dem Vorspulen im Bus: M6,M7,M8,M10
+M6 eine Runde zu spät: M6,M7,M10
+M7 Kontrolle 8 %: M5,M7
+M7 Kontrolle 2 %: M7,M8
+M7 beim Vorspulen keine Kontrolle: M7,M8,M10
+M7 echt keine Kontrolle: M7
+M7 Strafe 40 DM: M7
+M7 Strafe je Kontrolle: M7
+M7 Strafe trotz Schein: M5,M7
+M7 Personalien ohne Aussteigen: M7
+M7 Forderung nicht notiert: M7
+M8 Kontrolle 1 %: M7,M8
+M9 Fahrt ohne Bus geht weiter: M9
+M10 Zufall nicht aus dem Strang: M10
+P v2 Feierabend nur beim Ankommen: M5
+P v3 gekaufter Schein bestraft: M7
+P v5 Strafe nur sauber: M7
+P v6 laufender Abschnitt doppelt: M7
+P v7 Forderung überschrieben: M7
+P v8 Verspätung negativ: M6
+P v11 Ziele ohne nächsten Halt: M6,M7
+P v12 andere Linie: M1
+M5 einsteigen trotz Abfahrt nach 23 Uhr: M5
+M5 einsteigen um 23 Uhr: M5
+M7 nach Personalien alle Ziele: M7
+M6 Betriebsschluss ohne die Rundungssekunde: M6

@@ -184,6 +184,16 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Fahrschein 3,20 DM** (`preise.json`, BVG 1993) am Automaten an Endhalten, Markt und Bahnhof (bis 3 m am Schild), schwarz zuerst, an die Kasse `kasse:oepnv` (bleibt in der Stadt), gilt für eine Fahrt; Kauf beim Fahrer, Entwerten, Kontrolleure, Schwarzfahren mit 60 DM: Paket 9.
 - **Probe:** Bus = Kasten des Motors mit gelbem Dachstreifen, Haltestelle = gelb-grüne Säule, Zettel am Halt, Entwickler-Menü „ÖPNV (Probe)“ (Fahrschein, nächster Bus hierher), Sprungpunkte „Test: Bus – …“.
 
+### Wahlen Lauf 10 – Paket 9a Mitfahren (26.11.2026, 12:23–; Bauzettel `bauzettel-mitfahren-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Paket 9 geteilt:** 9a Mitfahren im Bus (dieser Lauf), 9b Taxi und Straßenbahn auf demselben Mitfahren-Kern (nächster Lauf). Grund: „lieber ein Paket fertig und geprüft als viel und halb“; Paket 9 ist das größte. Quelle: Auftrag der Läufe, Punkt 7.
+- **Eigener Kern auf ÖPNV I** (`src/k3/mitfahren.js`), `oepnv.js` unverändert: der Bus bleibt dessen Auto im Verkehr, der Kern setzt nur den Spieler auf ihn; beim Vorspulen nimmt er den Bus wie ÖPNV I aus dem Verkehr und lässt ihn am Ziel stehend wieder einsetzen. Grund: eine Wahrheit; F22.
+- **Einsteigen** bis 4 m am Schild, nur zu Fuß, nur wenn der Bus dort steht und noch vor 23 Uhr abfährt; **Aussteigen** nur am Halt, 1,5 m neben dem Schild. Quelle: erfahrungen.md 4 („man wartet, steigt ein und wieder aus“), verbindungen.md 5.3.
+- **Fahrschein:** ein Schein aus dem Portemonnaie wird beim Einsteigen entwertet; ohne Schein Kauf beim Fahrer zum selben Preis (3,20 DM); gilt eine Fahrt (kein Umsteigen). Quelle: Entscheidung 25.11. („Schein am Automaten oder beim Fahrer“), preise.json.
+- **Echt mitfahren:** Spieler = Körpermitte des Busses, jede Runde; an Endstation und nach Betriebsschluss muss man raus. **Vorspulen** bis zu einem Halt bis zur nächsten Endstation: Uhr springt auf die Ankunft laut Fahrplan plus Verspätung, Verkehr wird geräumt wie bei einem Sprung, man steigt dort aus; **nur ohne Fahndung** (erfahrungen.md 4: „mit Fahndung keine Fahrt“ – hier nur fürs Vorspulen gelesen; Einsteigen geht auch mit Fahndung).
+- **Kontrolleure** bei jeder Abfahrt mit 4 % (auch für jeden übersprungenen Abschnitt beim Vorspulen): schwarz 60 DM bar (schwarz zuerst), danach gilt die Fahrt als bezahlt; ohne Geld Personalien (Forderung 60 DM als Zahl, Folgen später) und am nächsten Halt raus. Grund: Schwarzfahren über eine mittlere Fahrt (3 Abschnitte) kostet so im Mittel rund das Doppelte des Fahrscheins – lohnt sich nicht, kurze Strecken knapp schon. Quelle: 60 DM seit 30.07.1989 (BT-Drs. 13/490), Schwarzfahrer-Anteil Berlin 1993 rund 5 % (taz 30.04.1993); die 4 % selbst sind eine Spielzahl.
+- **Probe:** Entwickler-Menü „Mitfahren (Probe)“, Zettel rechts, die Figur steht im Bus-Kasten; zwei Sprungpunkte „Test: Mitfahren – …“.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
