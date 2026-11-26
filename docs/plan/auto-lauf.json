@@ -1,15 +1,15 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-25T22:42:10+01:00",
- "letzter_auftrag": "2026-11-25-2121-gamedesign",
- "naechstes_paket": "5",
+ "status": "frei",
+ "letzter_lauf": "2026-11-26T01:31:05+01:00",
+ "letzter_auftrag": "2026-11-26-0019-gamedesign",
+ "naechstes_paket": "6",
  "erledigt": [
   1,
   2,
   "2b",
   3,
-  4
+  4,
+  5
  ],
- "notiz": "Lauf 6 läuft: Paket 5 NPC II",
- "start": "2026-11-26T00:18:10+01:00"
+ "notiz": "Lauf 6 fertig: Paket 5 NPC II (Beförderung, Erinnerung, Freunde, Gerücht je Viertel, Ansprechen/Bedrohen/Bestechen, Plaudern, Benannte sichtbar) geprüft (10/10, 56 Gegenproben, Ladetest ok, Abnahme ohne Fehler). Nächstes: Paket 6 Polizei I. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

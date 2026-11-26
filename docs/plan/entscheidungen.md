@@ -1831,3 +1831,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 25.11.2026, 13:46 – Tiefe wie GTA (Projektinhaber)
 - „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ – gilt für alle weiteren Gamedesign-Läufe; Folgen je Paket in `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3.
 - 25.11.2026, 13:48: Geld und Wirtschaft I bleiben so (Auswahl „So lassen“); nur die weiteren Pakete werden schlanker.
+
+## 26.11.2026, 01:26 – Gamedesign-Lauf 6: Paket 5 NPC II als Probe (Auftrag 2026-11-26-0019-gamedesign, automatisch nach Plan gamedesign-1125.md)
+- Kern `src/k3/npc2.js` auf NPC I und den Läufern (`fuss.js`, `leute.js` unverändert; `npc.js` mit zwei Ereignisarten und der Frage „schweigt er?“), Daten `art/karte3/npc2-daten.json`, Prüfung `test/k3-npc2.cjs` (10 Prüfungen, 56 Mutationen), Probe-Spieldatei mit „Test: Leute II – Markt …“ und „– Benannte im Grün (15 Uhr)“. Hauptspieldatei und Zweig claude/karte3 unverändert.
+- Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 6“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F69 nach dem zweiten Prüfer und eigenen Befunden.

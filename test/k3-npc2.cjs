@@ -20,7 +20,7 @@ const PRUEF = ['B1 Beförderung', 'B2 Erinnerung', 'B3 Gerüchte', 'B4 Anspreche
 const TAG = 86400;
 const SOLL = {
   wohnung_m: 300, max: 3000, kontakt_m: 3,
-  erinnerung: { sah: -10, hoerte: -5, freundlich: 5, bedroht: -40, beraubt: -60, bestochen: 10, abgelehnt: -10, grenze: 100, halb_tage: 7, freund_anteil: 0.5 },
+  erinnerung: { erkennt: -10, freundlich: 5, bedroht: -40, beraubt: -60, bestochen: 10, abgelehnt: -10, grenze: 100, halb_tage: 7, freund_anteil: 0.5 },
   taeter_spieler: ['ueberfall_laden', 'schutzgeld_gefordert', 'schutzgeld_abgeholt', 'bedrohung', 'raub_passant'],
   schwere: { ueberfall_laden: 3, schutzgeld_gefordert: 1, schutzgeld_abgeholt: 1, bedrohung: 1, raub_passant: 2, geld_ueberfall_spieler: 2 },
   geruecht: { je_sehendem: 2, max_je_tat: 20, tragen: 2, deckel: 0.5, halb_tage: 7, vorfall_tage: 7 },
@@ -138,25 +138,30 @@ const t_u = U.W.uhr.t;
   const nb = ms.filter(m => T0.n2.id_von(m.nr)).length;
   if (nb !== 3 || T0.n2.z.voll !== 2) f.push('Obergrenze: ' + nb + ' befördert, voll ' + T0.n2.z.voll);
   if (T0.n2.befoerderte.some(r => r.ab_tag !== 1)) f.push('Tag 0: ab_tag ' + T0.n2.befoerderte.map(r => r.ab_tag));
+  { let a = null; for (let i = 0; i < 30 && !(a && a.ausgang === 'nachgeben'); i++) { const m = laeufer(T0, P0.bahnhof[0] + i, P0.bahnhof[1] + 40, { angst: 100, jaehzorn: 0, gesetz: 0 }); a = T0.n2.berauben(m); T0.n.r.delete(m.nr); } if (!a || a.ausgang !== 'nachgeben' || !(a.beute_pf > 0)) f.push('voll: Raub bringt ' + JSON.stringify(a)); }
   pruef('B1 Beförderung', !f.length, zNr.size + ' Zeugen → ' + zNr.size + ' Beförderte, ohne Kontakt keiner (' + fremd.length + ' Läufer), ' + geprueft + ' geprüft (Wohnung bis ' + SOLL.wohnung_m + ' m, Vorbild aus dem Viertel, Plan lückenlos, ab morgen, Profil gleich); Obergrenze 3 von 5, Tag 0 ab Tag 1' + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
 }
 // ---------- B2 Erinnerung ----------
 {
   const f = [], n2 = U.n2, E = SOLL.erinnerung;
-  const je = new Map(); for (const z of ZU) je.set(z.nr, (je.get(z.nr) || 0) + (z.sah ? E.sah : E.hoerte) * SOLL.schwere.ueberfall_laden);
+  // nur wer dich erkennen kann (sah, höchstens 25 m: Beschreibung von NPC I), mag dich danach weniger; die anderen merken sich nur den Vorfall
+  const je = new Map(); for (const z of ZU) je.set(z.nr, (je.get(z.nr) || 0) + (z.beschreibung ? E.erkennt * SOLL.schwere.ueberfall_laden : 0));
+  for (const z of ZU) { const r = n2.rec(n2.id_von(z.nr)); if (!r.letzter || r.letzter.art !== 'ueberfall_laden') f.push('Zeuge ' + r.id + ' ohne Vorfall'); if (r.kennt !== !!z.beschreibung && !r.kennt) f.push('Zeuge ' + r.id + ': kennt ' + r.kennt); }
   for (const [nr, soll] of je) { const id = n2.id_von(nr), r = n2.rec(id), soll2 = soll + (r.hoerensagen ? SOLL.hoerensagen_mag : 0); if (Math.abs(n2.mag(id, t_u) - soll2) > 0.01) f.push('Zeuge ' + id + ': ' + n2.mag(id, t_u) + ' statt ' + soll2); }
   // Abklingen: nach 7 Spieltagen die Hälfte
-  const id0 = n2.id_von(ZU[0].nr), m0 = n2.mag(id0, t_u), m7 = n2.mag(id0, t_u + E.halb_tage * TAG);
-  if (Math.abs(m7 - m0 / 2) > 1) f.push('nach 7 Tagen ' + m7 + ' statt ' + m0 / 2);
+  let m0 = 0, m7 = 0;
   // Spieler als Opfer: Zeugen werden befördert, mögen ihn aber nicht weniger
   const T = welt(P0.markt[0], P0.markt[1], { faktor: 3, saat: 11 }); echt(T, 3);
-  const s = T.W.spieler; T.W.ereignisse.melde('geld_ueberfall_spieler', { x: s.x, y: s.y, reichweite: 0, dauer: 60, von: 'geld', daten: {} }); echt(T, 0.2);
-  const zo = T.n.zeugen.filter(z => z.art === 'geld_ueberfall_spieler');
-  for (const z of zo) { const id = T.n2.id_von(z.nr); if (!id) f.push('Opfer-Zeuge nicht befördert'); else if (Math.abs(T.n2.mag(id, T.W.uhr.t) - (T.n2.rec(id).hoerensagen ? SOLL.hoerensagen_mag : 0)) > 0.01) f.push('Spieler als Opfer: mag ' + T.n2.mag(id, T.W.uhr.t)); }
+  const zo = T.F.leute.slice(0, 4).map(m => ({ nr: m.nr, sah: true, hoerte: true, d: 5, reaktion: 'schauen' }));
+  T.n2.verarbeite({ art: 'geld_ueberfall_spieler', nr: 9001 }, [T.W.spieler.x, T.W.spieler.y], zo);
+  if (zo.length < 3) f.push('zu wenige Läufer für „Spieler als Opfer“');
+  for (const z of zo) { const id = T.n2.id_von(z.nr); if (!id) f.push('Opfer-Zeuge nicht befördert'); else { const r = T.n2.rec(id); if (Math.abs(T.n2.mag(id, T.W.uhr.t) - (r.hoerensagen ? SOLL.hoerensagen_mag : 0)) > 0.01 || r.letzter) f.push('Spieler als Opfer: mag ' + T.n2.mag(id, T.W.uhr.t) + ', Vorfall ' + JSON.stringify(r.letzter)); } }
+  if (T.n2.geruecht.some(x => x)) f.push('Spieler als Opfer: Gerücht ' + T.n2.geruecht.filter(x => x));
   // Kontakte: bedroht, beraubt, freundlich (einmal je Tag), bestochen / abgelehnt, Grenze
   const C = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 2 }); echt(C, 1);
   const mag = (m) => C.n2.mag(C.n2.id_von(m.nr), C.W.uhr.t), start = m => { C.n2.befoerdere(m, 'test'); const r = C.n2.rec(C.n2.id_von(m.nr)); r.mag = 0; r.t_mag = C.W.uhr.t; r.hoerensagen = false; return r; };
   let m = laeufer(C, P0.bahnhof[0], P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); start(m); C.n2.bedrohen(m); if (Math.abs(mag(m) - E.bedroht) > 0.01) f.push('bedroht: ' + mag(m));
+  { const id = C.n2.id_von(m.nr); m0 = C.n2.mag(id, C.W.uhr.t); m7 = C.n2.mag(id, C.W.uhr.t + E.halb_tage * TAG); if (Math.abs(m7 - m0 / 2) > 1 || !(m0 < -30)) f.push('nach 7 Tagen ' + m7 + ' statt ' + m0 / 2); }   // Abklingen: nach 7 Spieltagen die Hälfte
   m = laeufer(C, P0.bahnhof[0] + 30, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); start(m); C.n2.berauben(m); if (Math.abs(mag(m) - E.beraubt) > 0.01) f.push('beraubt: ' + mag(m));
   C.n2.berauben(m); C.n2.berauben(m); if (Math.abs(mag(m) + E.grenze) > 0.01) f.push('dreimal beraubt: ' + mag(m) + ' (Grenze −100)');
   let fr = 0, mf = null; for (let i = 0; i < 40 && fr < 2; i++) { const q = laeufer(C, P0.bahnhof[0] + 60, P0.bahnhof[1] + i, { angst: 0, jaehzorn: 0 }); start(q).mag = 80; const a = C.n2.ansprechen(q); if (a.ausgang === 'freundlich') { mf = q; fr++; } }
@@ -170,11 +175,13 @@ const t_u = U.W.uhr.t;
   for (const p of ND2.personen) { const fs1 = C.n2.freunde(p.id); if (fs1.length < 2) continue; const ff = fs1.flatMap(x => C.n2.freunde(x)).filter(x => x !== p.id && !fs1.includes(x)); if (ff.length) { fall = { p, fs1, ff }; break; } }
   if (!fall) f.push('kein Benannter mit Freunden von Freunden');
   else {
-    const mb = laeufer(C, P0.bahnhof[0] + 150, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); C.n2.binde(mb, fall.p.id); C.n2.bedrohen(mb);
-    for (const x of fall.fs1) if (Math.abs(C.n2.mag(x, C.W.uhr.t) - E.bedroht * E.freund_anteil) > 0.01) f.push('Freund ' + x + ': ' + C.n2.mag(x, C.W.uhr.t));
+    const mb = laeufer(C, P0.bahnhof[0] + 150, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); C.n2.binde(mb, fall.p.id); C.n2.bedrohen(mb); echt(C, 0.1);
+    for (const x of fall.fs1) if (Math.abs(C.n2.mag(x, C.W.uhr.t)) > 0.01) f.push('Freund ' + x + ' weiß es sofort: ' + C.n2.mag(x, C.W.uhr.t));
+    C.W.uhr.t = (Math.floor(C.W.uhr.t / TAG) + 1) * TAG + 5; C.W.schritt();
+    for (const x of fall.fs1) { if (Math.abs(C.n2.mag(x, C.W.uhr.t) - E.bedroht * E.freund_anteil) > 0.01) f.push('Freund ' + x + ' am nächsten Tag: ' + C.n2.mag(x, C.W.uhr.t)); const rf = C.n2.rec(x); if (!rf.letzter || rf.letzter.viertel !== -1) f.push('Freund ' + x + ' trägt das Gerücht: ' + JSON.stringify(rf.letzter)); }
     for (const x of fall.ff) if (Math.abs(C.n2.mag(x, C.W.uhr.t)) > 0.01) f.push('Freund des Freundes ' + x + ': ' + C.n2.mag(x, C.W.uhr.t));
   }
-  pruef('B2 Erinnerung', !f.length, je.size + ' Zeugen des Überfalls (sah −30, hörte −15), nach 7 Tagen halb (' + m0 + ' → ' + m7.toFixed(1) + '), Spieler als Opfer: ' + zo.length + ' Zeugen ohne Änderung; bedroht −40, beraubt −60, Grenze −100, freundlich +5 einmal am Tag, bestochen +10, abgelehnt −10; Freunde halb (' + (fall ? fall.fs1.length : 0) + '), deren Freunde 0 (' + (fall ? fall.ff.length : 0) + ')' + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
+  pruef('B2 Erinnerung', !f.length, je.size + ' Zeugen des Überfalls (erkennt −30, sonst 0), nach 7 Tagen halb (' + m0 + ' → ' + m7.toFixed(1) + '), Spieler als Opfer: ' + zo.length + ' Zeugen ohne Änderung; bedroht −40, beraubt −60, Grenze −100, freundlich +5 einmal am Tag, bestochen +10, abgelehnt −10; Freunde halb (' + (fall ? fall.fs1.length : 0) + '), deren Freunde 0 (' + (fall ? fall.ff.length : 0) + ')' + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
 }
 // ---------- B3 Gerüchte ----------
 {
@@ -188,14 +195,26 @@ const t_u = U.W.uhr.t;
   T.W.ereignisse.melde('streit', { x: T.W.spieler.x, y: T.W.spieler.y, reichweite: 30, dauer: 60, von: 'spieler' });
   T.W.ereignisse.melde('geld_ueberfall_spieler', { x: T.W.spieler.x, y: T.W.spieler.y, reichweite: 0, dauer: 60, von: 'geld', daten: {} }); echt(T, 0.3);
   if (T.n2.geruecht.some(x => x !== 0)) f.push('Gerücht ohne Tat des Spielers: ' + T.n2.geruecht.filter(x => x));
+  const vA = viertelVon(T.W.spieler.x, T.W.spieler.y), OB = P0.bahnhof, vB = viertelVon(OB[0], OB[1]), li = T.F.leute.slice(0, 4).map(m => ({ nr: m.nr, sah: true, hoerte: true, d: 10, reaktion: 'schauen' }));
+  T.n2.verarbeite({ art: 'ueberfall_laden', nr: 9002 }, OB, li);   // 4 Sehende × 2 × 3 = 24 → höchstens 20 je Tat, im Viertel des Orts (nicht des Spielers)
+  if (vA === vB || vB < 0 || li.length < 4 || Math.abs(T.n2.geruecht[vB] - Math.min(G.max_je_tat, G.je_sehendem * 3 * li.length)) > 0.01 || T.n2.geruecht[vA] !== 0) f.push('Gerücht im Viertel des Orts: ' + JSON.stringify([vA, vB, T.n2.geruecht[vA], T.n2.geruecht[vB]]));
   // Weitertragen am nächsten Spieltag: test rechnet selbst (Abklingen, dann je Benanntem mit frischem Vorfall in die Viertel von Wohnung, Arbeit, Kneipe)
-  const vor = n2.geruecht.slice(), halb = Math.pow(0.5, 1 / G.halb_tage), erw = vor.map(x => x * halb), schnapp = erw.slice();
-  const vorf = n2.alle().filter(r => r.letzter && r.letzter.t >= (Math.floor(U.W.uhr.t / TAG) + 1) * TAG - G.vorfall_tage * TAG && r.letzter.viertel >= 0).sort((a, b) => a.id < b.id ? -1 : 1);
-  for (const r of vorf) for (const o of [r.wohnung, r.arbeit, r.kneipe]) { const O = o && ND2.orte[o]; if (!O || O.x === null) continue; const tv = viertelVon(O.x, O.y), sv = r.letzter.viertel; if (tv < 0 || tv === sv) continue; if (erw[tv] < schnapp[sv] * G.deckel) erw[tv] = Math.min(erw[tv] + G.tragen, schnapp[sv] * G.deckel); }
+  const erwTag = (n2x, tagNeu) => { const halb = Math.pow(0.5, 1 / G.halb_tage), erw = n2x.geruecht.map(x => x * halb), schnapp = erw.slice();
+    const vorf = n2x.alle().filter(r => r.letzter && r.letzter.t >= tagNeu * TAG - G.vorfall_tage * TAG && r.letzter.viertel >= 0).sort((a, b) => a.id < b.id ? -1 : 1);
+    for (const r of vorf) for (const o of [r.wohnung, r.arbeit, r.kneipe]) { const O = o && ND2.orte[o]; if (!O || O.x === null) continue; const tv = viertelVon(O.x, O.y), sv = r.letzter.viertel; if (tv < 0 || tv === sv) continue; if (erw[tv] < schnapp[sv] * G.deckel) erw[tv] = Math.min(erw[tv] + G.tragen, schnapp[sv] * G.deckel); }
+    return { erw, vorf }; };
+  const { erw, vorf } = erwTag(n2, Math.floor(U.W.uhr.t / TAG) + 1);
   U.W.uhr.t = (Math.floor(U.W.uhr.t / TAG) + 1) * TAG + 5; U.W.schritt();
   const nach = n2.geruecht.slice(); let getragen = 0;
   nach.forEach((x, i) => { if (Math.abs(x - erw[i]) > 0.01) f.push('Tag 2, ' + LG.viertel[i].n + ': ' + x.toFixed(2) + ' statt ' + erw[i].toFixed(2)); if (i !== v && x > 0) getragen++; });
   if (!getragen) f.push('nicht weitergetragen (' + vorf.length + ' Benannte mit Vorfall)');
+  // Deckel beim Weitertragen: kleines Gerücht (4), viele Träger in ein anderes Viertel → dort höchstens die Hälfte
+  { const T3 = welt(P0.markt[0], P0.markt[1], { saat: 41 }); echt(T3, 1); const sv = viertelVon(P0.markt[0], P0.markt[1]); T3.n2.geruecht[sv] = 4;
+    const tr = ND2.personen.filter(p => { const O = ND2.orte[p.wohnung]; const tv = viertelVon(O.x, O.y); return tv >= 0 && tv !== sv; }).slice(0, 6);
+    for (const p of tr) T3.n2.rec(p.id).letzter = { art: 'ueberfall_laden', t: T3.W.uhr.t, viertel: sv };
+    const tg = Math.floor(T3.W.uhr.t / TAG) + 1, e3 = erwTag(T3.n2, tg).erw; T3.W.uhr.t = tg * TAG + 5; T3.W.schritt();
+    T3.n2.geruecht.forEach((x, i) => { if (Math.abs(x - e3[i]) > 0.01) f.push('Deckel, ' + LG.viertel[i].n + ': ' + x.toFixed(2) + ' statt ' + e3[i].toFixed(2)); });
+    if (Math.max(...T3.n2.geruecht.filter((x, i) => i !== sv)) > 4 * 0.5 + 1e-9) f.push('Weitertragen über die Hälfte des Ursprungs'); }
   // Abklingen ohne neue Taten über 7 Tage im Ursprungsviertel und Grenze 100
   const a0 = n2.geruecht[v]; for (let d = 2; d <= 8; d++) { U.W.uhr.t = (Math.floor(U.W.uhr.t / TAG) + 1) * TAG + 5; U.W.schritt(); }
   const a7 = n2.geruecht[v]; if (Math.abs(a7 / a0 - 0.5) > 0.02) f.push('7 Tage: ' + (a7 / a0).toFixed(3) + ' statt 0,5');
@@ -209,8 +228,13 @@ const t_u = U.W.uhr.t;
   const T = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 9, opt: { max: 100000 } }); echt(T, 1);
   const weit = laeufer(T, P0.bahnhof[0], P0.bahnhof[1], { angst: 30 }, 5); const a5 = T.n2.ansprechen(weit);
   if (a5.ausgang !== 'zu_weit' || T.n2.id_von(weit.nr)) f.push('5 m: ' + JSON.stringify(a5));
+  const w35 = laeufer(T, P0.bahnhof[0] + 10, P0.bahnhof[1], { angst: 30 }, 3.5); const a35 = T.n2.ansprechen(w35); if (a35.ausgang !== 'zu_weit') f.push('3,5 m: ' + JSON.stringify(a35));
+  // auf einem Übergang bleibt keiner stehen
+  const iu = T.F.K.findIndex((e, i) => e[2] === 'uebergang' && Math.hypot(T.F.P[e[0]][0] - P0.bahnhof[0], T.F.P[e[0]][1] - P0.bahnhof[1]) < 200), mu = T.F.neu(iu, T.F.K[iu][3] / 2, true); mu.quert = true; mu.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 0, jaehzorn: 0, gesetz: 50 };
+  let ue = 0; for (let i = 0; i < 20; i++) { const q = T.F.lage(mu); T.W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; T.n.r.delete(mu.nr); T.n2.ansprechen(mu); T.n2.bedrohen(mu); T.n.r.delete(mu.nr); T.W.schritt(); if (T.F.leute.includes(mu) && T.F.K[mu.e][2] === 'uebergang' && mu.v === 0) ue++; }
+  if (ue) f.push(ue + '× auf dem Übergang stehen geblieben');
   const fall = (prof, mag) => { const c = {}; for (let i = 0; i < N; i++) { const m = laeufer(T, P0.bahnhof[0] + (i % 40), P0.bahnhof[1] + Math.floor(i / 40), prof); T.n2.befoerdere(m, 'test'); const r = T.n2.rec(T.n2.id_von(m.nr)); r.mag = mag; r.t_mag = T.W.uhr.t; r.hoerensagen = false; const a = T.n2.ansprechen(m); c[a.ausgang] = (c[a.ausgang] || 0) + 1; T.F.entferne(m, 'test'); } return c; };
-  const pA = { angst: 30, jaehzorn: 20 }, cA = fall(pA, 50), eA = erwartet(SOLL.ansprechen(Object.assign({ mag: 50 }, pA)));
+  const pA = { angst: 30, jaehzorn: 80 }, cA = fall(pA, 50), eA = erwartet(SOLL.ansprechen(Object.assign({ mag: 50 }, pA)));
   const pB = { angst: 80, jaehzorn: 50 }, cB = fall(pB, -60), eB = erwartet(SOLL.ansprechen(Object.assign({ mag: -60 }, pB)));
   for (const [c, e, nm] of [[cA, eA, 'A'], [cB, eB, 'B']]) for (const k of Object.keys(e)) if (Math.abs(anteil(c, k, N) - e[k]) > 0.035) f.push(nm + ' ' + k + ': ' + anteil(c, k, N).toFixed(3) + ' statt ' + e[k].toFixed(3));
   if (anteil(cA, 'freundlich', N) < 0.55) f.push('mag +50: freundlich nur ' + anteil(cA, 'freundlich', N));
@@ -221,17 +245,20 @@ const t_u = U.W.uhr.t;
     const sp = T.W.spieler; let steht = 0, blick = 0, nach = null; for (let k = 0; k < 6 * 30; k++) { T.W.schritt(); if (m.v === 0) { steht += 1 / 30; const q = T.F.lage(m); let w = Math.atan2(sp.y - q.y, sp.x - q.x) - q.a; w = Math.abs(Math.atan2(Math.sin(w), Math.cos(w))); blick = Math.max(blick, w); } else if (nach === null) nach = m.v; }
     st = { steht, blick: blick * 180 / Math.PI, v0, nach }; }
   if (!st || st.steht < SOLL.steht_s - 0.5 || st.steht > SOLL.steht_s + 0.5 || st.blick > 20 || st.nach !== st.v0) f.push('steht: ' + JSON.stringify(st));
-  pruef('B4 Ansprechen', !f.length, 'bis 3 m (5 m: ' + a5.ausgang + '); mag +50: ' + Object.entries(cA).map(([k, v]) => k + ' ' + (100 * v / N).toFixed(0) + ' %').join(', ') + '; mag −60 ängstlich: ' + Object.entries(cB).map(([k, v]) => k + ' ' + (100 * v / N).toFixed(0) + ' %').join(', ') + '; steht ' + (st ? st.steht.toFixed(2) : '–') + ' s, Blick ±' + (st ? st.blick.toFixed(0) : '–') + '°, danach altes Tempo' + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
+  // zweimal hintereinander angesprochen: danach wieder das alte Tempo
+  { const m = laeufer(T, P0.bahnhof[0] + 120, P0.bahnhof[1], { angst: 0, jaehzorn: 0 }), v0 = m.v; T.n2.ansprechen(m); T.n2.ansprechen(m); T.n.r.delete(m.nr); for (let k = 0; k < 6 * 30; k++) T.W.schritt(); if (!T.n.r.has(m.nr) && m.v !== v0) f.push('zweimal angesprochen: Tempo ' + m.v + ' statt ' + v0); }
+  pruef('B4 Ansprechen', !f.length, 'bis 3 m (3,5 m und 5 m: ' + a35.ausgang + '); mag +50: ' + Object.entries(cA).map(([k, v]) => k + ' ' + (100 * v / N).toFixed(0) + ' %').join(', ') + '; mag −60 ängstlich: ' + Object.entries(cB).map(([k, v]) => k + ' ' + (100 * v / N).toFixed(0) + ' %').join(', ') + '; steht ' + (st ? st.steht.toFixed(2) : '–') + ' s, Blick ±' + (st ? st.blick.toFixed(0) : '–') + '°, danach altes Tempo' + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
 }
 // ---------- B5 Bedrohen und Berauben ----------
 {
   const f = [], N = 1500;
   const T = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 13, opt: { max: 100000 } }); echt(T, 1);
-  const fall = (prof, geld = false) => { const c = {}; for (let i = 0; i < N; i++) { const m = laeufer(T, P0.bahnhof[0] + (i % 40), P0.bahnhof[1] + Math.floor(i / 40), prof); T.n2.befoerdere(m, 'test'); const r = T.n2.rec(T.n2.id_von(m.nr)); r.hoerensagen = false; r.kennt = false; r.mag = 0; const a = geld ? T.n2.berauben(m) : T.n2.bedrohen(m); c[a.ausgang] = (c[a.ausgang] || 0) + 1; T.n.r.delete(m.nr); T.F.entferne(m, 'test'); } return c; };
+  const fall = (prof, geld = false, hs = false) => { const c = {}; for (let i = 0; i < N; i++) { const m = laeufer(T, P0.bahnhof[0] + (i % 40), P0.bahnhof[1] + Math.floor(i / 40), prof); T.n2.befoerdere(m, 'test'); const r = T.n2.rec(T.n2.id_von(m.nr)); r.hoerensagen = hs; r.kennt = false; r.mag = 0; const a = geld ? T.n2.berauben(m) : T.n2.bedrohen(m); c[a.ausgang] = (c[a.ausgang] || 0) + 1; T.n.r.delete(m.nr); T.F.entferne(m, 'test'); } return c; };
   const pA = { angst: 80, jaehzorn: 20, gesetz: 50 }, cA = fall(pA), eA = erwartet(SOLL.bedrohen(Object.assign({ kennt: false }, pA)));
   const pB = { angst: 10, jaehzorn: 90, gesetz: 20 }, cB = fall(pB, true), eB = erwartet(SOLL.bedrohen(Object.assign({ kennt: false }, pB)));
   const pC = { angst: 40, jaehzorn: 90, gesetz: 20, alter: 'alt' }, cC = fall(pC);
-  for (const [c, e, nm] of [[cA, eA, 'ängstlich'], [cB, eB, 'mutig']]) for (const k of Object.keys(e)) if (Math.abs(anteil(c, k, N) - e[k]) > 0.035) f.push(nm + ' ' + k + ': ' + anteil(c, k, N).toFixed(3) + ' statt ' + e[k].toFixed(3));
+  const pD = { angst: 30, jaehzorn: 60, gesetz: 40 }, cD = fall(pD, false, true), eD = erwartet(SOLL.bedrohen(Object.assign({}, pD, { angst: pD.angst + SOLL.hoerensagen_angst, kennt: true })));   // kennt dich vom Hörensagen
+  for (const [c, e, nm] of [[cA, eA, 'ängstlich'], [cB, eB, 'mutig'], [cD, eD, 'Hörensagen']]) for (const k of Object.keys(e)) if (Math.abs(anteil(c, k, N) - e[k]) > 0.035) f.push(nm + ' ' + k + ': ' + anteil(c, k, N).toFixed(3) + ' statt ' + e[k].toFixed(3));
   if (anteil(cA, 'nachgeben', N) + anteil(cA, 'fliehen', N) < 0.70) f.push('ängstlich: nachgeben + fliehen ' + (anteil(cA, 'nachgeben', N) + anteil(cA, 'fliehen', N)).toFixed(2));
   if (anteil(cB, 'wehren', N) < 0.15) f.push('mutig: wehren ' + anteil(cB, 'wehren', N));
   if (cC.wehren) f.push('alt wehrt sich ' + cC.wehren + '×');
@@ -240,10 +267,21 @@ const t_u = U.W.uhr.t;
   X.W.ereignisse.melde('ueberfall_laden', { x: K.x, y: K.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: { laden: K.id } }); echt(X, 0.2);
   const zx = X.n.zeugen.filter(z => z.art === 'ueberfall_laden'), zeuge = zx.find(z => z.will_melden && X.F.leute.some(m => m.nr === z.nr)) || zx.find(z => X.F.leute.some(m => m.nr === z.nr)), mz = zeuge && X.F.leute.find(m => m.nr === zeuge.nr);
   let ok_s = null;
-  if (mz) { mz.npc = Object.assign({}, mz.npc, { angst: 100, jaehzorn: 0, gesetz: 0 }); X.n.r.delete(mz.nr); let a; for (let i = 0; i < 30; i++) { const q = X.F.lage(mz); X.W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; a = X.n2.bedrohen(mz); if (a.ausgang === 'nachgeben') break; X.n.r.delete(mz.nr); echt(X, 0.1); }
+  if (mz) { X.n.zeugen.push({ ereignis: 9003, art: 'schutzgeld_gefordert', nr: mz.nr, sah: true, hoerte: true, d: 3, beschreibung: true, reaktion: 'melden', will_melden: true, t: X.W.uhr.t });
+    mz.npc = Object.assign({}, mz.npc, { angst: 100, jaehzorn: 0, gesetz: 0 }); X.n.r.delete(mz.nr); let a; for (let i = 0; i < 30; i++) { const q = X.F.lage(mz); X.W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; a = X.n2.bedrohen(mz); if (a.ausgang === 'nachgeben') break; X.n.r.delete(mz.nr); echt(X, 0.1); }
     const id = X.n2.id_von(mz.nr), t = X.W.uhr.t; ok_s = { a: a.ausgang, s6: X.n2.schweigt(id, t + 6 * TAG), s8: X.n2.schweigt(id, t + 8 * TAG), wm: X.n.zeugen.filter(z => z.nr === mz.nr && SOLL.taeter_spieler.includes(z.art) && z.will_melden).length, vorher: zeuge.will_melden };
-    if (ok_s.a !== 'nachgeben' || !ok_s.s6 || ok_s.s8 || ok_s.wm) f.push('eingeschüchtert: ' + JSON.stringify(ok_s)); }
-  else f.push('Zeuge nicht mehr da');
+    if (ok_s.a !== 'nachgeben' || !ok_s.s6 || ok_s.s8 || ok_s.wm) f.push('eingeschüchtert: ' + JSON.stringify(ok_s));
+    echt(X, SOLL.steht_s + 0.5); const rf = X.n.r.get(mz.nr); if (X.F.leute.includes(mz) && (!rf || rf.art !== 'fliehen')) f.push('nach dem Nachgeben: ' + (rf && rf.art));
+    // eine neue Tat, die er sieht: er ruft nicht die Polizei (NPC I fragt NPC II)
+    mz.npc.gesetz = 100; mz.npc.angst = 0; if (!X.n.o.schweigt || !X.n.o.schweigt(mz)) f.push('NPC I weiß nicht, dass er schweigt');
+    const e0 = X.ev.length; for (let k = 0; k < 4; k++) { X.n.r.delete(mz.nr); X.W.ereignisse.melde('ueberfall_laden', { x: K.x, y: K.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: { laden: K.id } }); echt(X, 0.1); const rr = X.n.r.get(mz.nr); if (rr && rr.art === 'melden') f.push('Eingeschüchterter ruft die Polizei'); }
+    if (X.ev.slice(e0).some(e => e.art === 'zeuge_will_melden' && e.daten && e.daten.nr === mz.nr)) f.push('Eingeschüchterter meldet'); }
+  // Bestochener Zeuge: seine Einträge verlieren „will melden“
+  const zb = zx.find(z => z.nr !== (mz && mz.nr) && X.F.leute.some(m => m.nr === z.nr));
+  if (zb) { const mb = X.F.leute.find(m => m.nr === zb.nr), q = X.F.lage(mb); X.W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; X.g.schoepfe('sp:bar', 10000000, 'w', 'entwickler'); X.n.zeugen.push({ ereignis: 9004, art: 'bedrohung', nr: mb.nr, will_melden: true, t: X.W.uhr.t });
+    const b = X.n2.bestechen(mb, 100000); if (b.ausgang !== 'nimmt' || X.n.zeugen.some(z => z.nr === mb.nr && SOLL.taeter_spieler.includes(z.art) && z.will_melden)) f.push('bestochen, meldet noch: ' + JSON.stringify(b)); }
+  else f.push('kein zweiter Zeuge für Bestechen');
+  if (!mz) f.push('Zeuge nicht mehr da');
   const PF = { wehren: { angst: 0, jaehzorn: 100, gesetz: 0 }, fliehen: { angst: 100, jaehzorn: 0, gesetz: 0 }, melden: { angst: 0, jaehzorn: 0, gesetz: 100 } };
   const T5 = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 37 }); echt(T5, 1);   // eigene Welt: die Anteile oben melden in einer Spielminute mehr Ereignisse, als der Kanal nimmt (Grenze 200)
   const folge = (aus) => { const T = T5; for (let i = 0; i < 60; i++) { const m = laeufer(T, P0.bahnhof[0] + 50, P0.bahnhof[1] + (i % 20), PF[aus]); T.n.r.delete(m.nr); const e0 = T.ev.length; const a = T.n2.bedrohen(m); echt(T, 0.1); if (a.ausgang !== aus) { T.n.r.delete(m.nr); T.F.entferne(m, 'test'); continue; } const r = T.n.r.get(m.nr); const ev = T.ev.slice(e0); T.F.entferne(m, 'test'); return { r: r && r.art, ev: ev.map(e => e.art + ':' + (e.daten && (e.daten.opfer ?? e.daten.nr))), nr: m.nr }; } return null; };
@@ -289,6 +327,7 @@ const t_u = U.W.uhr.t;
     const ges = Math.floor(zufall.zahl() * 101), dm = 5 + Math.floor(zufall.zahl() * 200), mag0 = zufall.zahl() < 0.3 ? -50 : 0, zeuge = zufall.zahl() < 0.3;
     const m = laeufer(T, P0.bahnhof[0] + (i % 30) * 3, P0.bahnhof[1] + 40 + Math.floor(i / 30) * 3, { gesetz: ges }); T.n2.befoerdere(m, 'test'); const r = T.n2.rec(T.n2.id_von(m.nr)); r.mag = mag0; r.t_mag = T.W.uhr.t; r.hoerensagen = false;
     if (zeuge) r.bezeugt.push({ art: 'ueberfall_laden', t: T.W.uhr.t - 3600 });
+    if (i % 5 === 0) r.bezeugt.push({ art: 'ueberfall_laden', t: T.W.uhr.t - 2 * TAG });   // älter als 24 Spielstunden: zählt nicht
     const s = zeuge ? 3 : 1, fk = SOLL.bestechen_faktor[0] + (SOLL.bestechen_faktor[1] - SOLL.bestechen_faktor[0]) * K3.wuerfel(T.W.saat, 'npc2-bestechen', r.id), soll_pf = Math.round(SOLL.bestechen(ges, s, mag0, fk) * 100);
     const H = 'hh:' + r.haus, h0 = st(H), b0 = bar(), ev0 = T.ev.length;
     const a = T.n2.bestechen(m, dm); echt(T, 0.04);
@@ -296,9 +335,18 @@ const t_u = U.W.uhr.t;
     const nimmt = dm * 100 >= soll_pf;
     if ((a.ausgang === 'nimmt') !== nimmt) f.push(r.id + ': ' + dm + ' DM bei Schwelle ' + soll_pf / 100 + ' → ' + a.ausgang);
     if (a.ausgang === 'nimmt') { an++; if (d !== dm * 100 || b0 - bar() !== dm * 100) f.push(r.id + ': Bestechung falsch gebucht'); if (!T.n2.schweigt(r.id, T.W.uhr.t + 13 * TAG) || T.n2.schweigt(r.id, T.W.uhr.t + 15 * TAG)) f.push(r.id + ': schweigt nicht 14 Tage'); }
-    else { ab++; if (d !== 0 || b0 !== bar()) f.push(r.id + ': abgelehnt, aber Geld bewegt'); const meldet = T.ev.slice(ev0).some(e => e.art === 'zeuge_will_melden' && e.daten && e.daten.nr === m.nr); if (meldet !== (ges >= SOLL.melden_ab_gesetz)) f.push(r.id + ': Gesetz ' + ges + ', ruft Polizei ' + meldet); }
+    else { ab++; if (d !== 0 || b0 !== bar()) f.push(r.id + ': abgelehnt, aber Geld bewegt'); const meldet = T.ev.slice(ev0).some(e => e.art === 'zeuge_will_melden' && e.daten && e.daten.nr === m.nr); if (meldet !== (ges >= SOLL.melden_ab_gesetz && zeuge)) f.push(r.id + ': Gesetz ' + ges + ', Zeuge ' + zeuge + ', ruft Polizei ' + meldet); }
     T.n.r.delete(m.nr); T.F.entferne(m, 'test');
   }
+  // das eigene Opfer: Schwelle mit der Schwere der Tat an ihm (Raub 2)
+  for (let i = 0; i < 20; i++) { const m = laeufer(T, P0.bahnhof[0] + i * 3, P0.bahnhof[1] - 30, { gesetz: 80, angst: 0, jaehzorn: 0 }); T.n2.berauben(m); T.n.r.delete(m.nr); T.n2.lass_halt(m); const r = T.n2.rec(T.n2.id_von(m.nr));
+    const fk = SOLL.bestechen_faktor[0] + (SOLL.bestechen_faktor[1] - SOLL.bestechen_faktor[0]) * K3.wuerfel(T.W.saat, 'npc2-bestechen', r.id), soll_pf = Math.round(SOLL.bestechen(80, 2, T.n2.mag(r.id), fk) * 100), dm = Math.round(soll_pf / 100) + (i % 2 ? 2 : -2);
+    const a = T.n2.bestechen(m, dm); if ((a.ausgang === 'nimmt') !== (dm * 100 >= soll_pf)) f.push('Opfer ' + r.id + ': ' + dm + ' DM bei Schwelle ' + soll_pf / 100 + ' → ' + a.ausgang); T.n.r.delete(m.nr); T.F.entferne(m, 'test'); }
+  // ein Benannter der Karte: Beute aus seinem eigenen Bargeld (p:<Id>, Wirtschaft I); zweimal am selben Tag: nichts mehr
+  { const p = ND2.personen.find(q => { const S = g.stand('p:' + q.id); return !q.crew && S && S.s + S.w > 5000; }), m = laeufer(T, P0.bahnhof[0], P0.bahnhof[1] + 60, { angst: 100, jaehzorn: 0, gesetz: 0 }); T.n2.binde(m, p.id);
+    let a, k = 0; const v0 = st('p:' + p.id); do { T.n.r.delete(m.nr); T.n2.lass_halt(m); a = T.n2.berauben(m); } while (a.ausgang !== 'nachgeben' && ++k < 30);
+    const v1 = st('p:' + p.id); if (a.ausgang !== 'nachgeben' || !(a.beute_pf > 0) || (v0.s + v0.w) - (v1.s + v1.w) !== a.beute_pf) f.push('Benannter ' + p.id + ': ' + JSON.stringify(a));
+    let b2 = null; for (let j = 0; j < 30; j++) { T.n.r.delete(m.nr); T.n2.lass_halt(m); const x = T.n2.berauben(m); if (x.ausgang === 'nachgeben') { b2 = x; break; } } if (!b2 || b2.beute_pf !== 0) f.push('zweimal am Tag beraubt: ' + JSON.stringify(b2)); }
   // kein Geld: nichts passiert, keiner befördert
   const T2 = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 19 }); echt(T2, 1); const m2 = laeufer(T2, P0.bahnhof[0], P0.bahnhof[1], { gesetz: 0 }); const a2 = T2.n2.bestechen(m2, 5000);
   if (a2.ausgang !== 'kein_geld' || T2.n2.id_von(m2.nr)) f.push('ohne Geld: ' + JSON.stringify(a2)); else kg++;
@@ -307,7 +355,7 @@ const t_u = U.W.uhr.t;
 }
 // ---------- B7 Plaudern ----------
 {
-  const f = []; let mitte = 0, n = 0, starts = 0, durch = [], uebergang = 0;
+  const f = []; let mitte = 0, n = 0, starts = 0, durch = [], uebergang = 0, erzwungen = null;
   for (const saat of [3, 4]) {
     const T = welt(P0.markt[0], P0.markt[1], { faktor: 3, saat, stunde: 11 }); const P = T.n2.plausch, laufend = new Map();
     for (let k = 0; k < 300 * 30; k++) {
@@ -325,11 +373,15 @@ const t_u = U.W.uhr.t;
         laufend.delete(nr); const reakt = T.n.r.has(nr) || T.n.r.has(L.mit) || !da.has(L.mit), d = k / 30 - L.t;
         if (!reakt && T.F.leute.includes(L.m)) { durch.push(d); if (d < SOLL.plaudern.dauer[0] - 0.1 || d > SOLL.plaudern.dauer[1] + 0.1) f.push('Dauer ' + d.toFixed(1)); if (L.m.v !== L.v0) f.push('Tempo danach ' + L.m.v + ' statt ' + L.v0); }
       }
-      for (const nr of P.keys()) { const m = da.get(nr); if (m && m.v !== 0 && !T.n.r.has(nr)) f.push('plaudert und geht'); }
+      for (const [nr, p] of P) { const m = da.get(nr); if (m && m.v !== 0 && !T.n.r.has(nr)) f.push('plaudert und geht'); if (!P.has(p.mit)) f.push('plaudert allein (Partner weg oder fertig)'); }
       if (k % 15 === 0) { mitte += P.size / Math.max(1, T.F.leute.length); n++; for (const m of T.F.leute) if (T.F.K[m.e][2] === 'uebergang' && m.v === 0) uebergang++; }
-      if (saat === 4 && k === 200 * 30) { T.W.ereignisse.melde('gefahr', { x: T.W.spieler.x, y: T.W.spieler.y, reichweite: 60, dauer: 60, von: 'spieler' }); }
+      if (saat === 4 && k === 200 * 30) {   // zwei Läufer nahe beim Spieler plaudern, dann „Gefahr“: die Reaktion von NPC I beendet das Plaudern, danach gehen sie im alten Tempo
+        const sp = T.W.spieler, c = T.F.leute.filter(m => ['gehweg', 'weg'].includes(T.F.K[m.e][2]) && !T.n.r.has(m.nr) && !P.has(m.nr) && m.v > 0).sort((a, b) => { const qa = T.F.lage(a), qb = T.F.lage(b); return Math.hypot(qa.x - sp.x, qa.y - sp.y) - Math.hypot(qb.x - sp.x, qb.y - sp.y); }).slice(0, 2);
+        if (c.length === 2) { T.n2.halte(c[0], c[1].nr, 15, P); T.n2.halte(c[1], c[0].nr, 15, P); erzwungen = c; } else f.push('kein Paar zum Plaudern');
+        T.W.ereignisse.melde('gefahr', { x: sp.x, y: sp.y, reichweite: 60, dauer: 60, von: 'spieler' }); }
     }
-    if (saat === 4) { const steh = T.F.leute.filter(m => m.v === 0 && !T.n.r.has(m.nr) && !P.has(m.nr) && !(T.F.K[m.e][2] === 'uebergang' && m.s === 0)); if (steh.length) f.push(steh.length + ' Läufer stehen 100 s nach „Gefahr“ ohne Grund'); }
+    if (saat === 4) { for (const m of erzwungen || []) if (T.F.leute.includes(m) && m.v === 0 && !T.n.r.has(m.nr) && !P.has(m.nr)) f.push('nach Plaudern und Reaktion steht ' + m.nr + ' für immer');
+      const steh = T.F.leute.filter(m => m.v === 0 && !T.n.r.has(m.nr) && !P.has(m.nr) && !(T.F.K[m.e][2] === 'uebergang' && m.s === 0)); if (steh.length) f.push(steh.length + ' Läufer stehen 100 s nach „Gefahr“ ohne Grund'); }
   }
   const a = mitte / n; if (a < SOLL.plaudern.anteil[0] || a > SOLL.plaudern.anteil[1]) f.push('Anteil plaudernd ' + (100 * a).toFixed(1) + ' %');
   if (uebergang) f.push(uebergang + '× steht jemand auf einem Übergang');
@@ -386,7 +438,14 @@ const t_u = U.W.uhr.t;
     const mf = T.n2.erscheine(fs1[0], g.i, g.l / 2, true); mf.npc.alter = 'mittel'; T.W.spieler = { x: qb.x + 1, y: qb.y, blick: 0 };
     T.n2.bedrohen(mb); echt(T, 0.1); const r = T.n.r.get(mf.nr); hilft = { freund: fs1[0], art: r && r.art, d: +Math.hypot(T.F.lage(mf).x - qb.x, T.F.lage(mf).y - qb.y).toFixed(1) }; break; }
   if (!hilft || hilft.art !== 'einmischen') f.push('Freund hilft nicht: ' + JSON.stringify(hilft));
-  pruef('B9 Freunde', !f.length, '300 Benannte: im Mittel ' + (sum / 300).toFixed(1) + ', höchstens ' + gr + ' Freunde, beidseitig, nur gleiche Arbeit/Kneipe/Wohnung; Freund in ' + (hilft ? hilft.d : '–') + ' m mischt sich ein' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 6).join(' · ') : ''));
+  for (const [fall, ab, alt] of [['alt', [6, 25], true], ['40 m', [38, 45], false]]) {
+    const p = ND2.personen.find(q => klasse(q.alter) !== 'alt' && T.n2.freunde(q.id).length && !T.F.leute.some(m => m.benannt === q.id)), fid = T.n2.freunde(p.id).find(x => !T.F.leute.some(m => m.benannt === x));
+    const mb = laeufer(T, P0.bahnhof[0] + 200, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); T.n2.binde(mb, p.id); const qb = T.F.lage(mb);
+    const g = T.F.gehwege.filter(q => { const d = Math.hypot(q.x - qb.x, q.y - qb.y); return d > ab[0] && d < ab[1]; })[0]; if (!g || !fid) { f.push('Fall ' + fall + ' nicht gebaut'); continue; }
+    const mf = T.n2.erscheine(fid, g.i, g.l / 2, true); mf.npc.alter = alt ? 'alt' : 'mittel'; mf.npc.jaehzorn = 100; mf.npc.angst = 0; T.W.spieler = { x: qb.x + 1, y: qb.y, blick: 0 };
+    T.n2.bedrohen(mb); const r = T.n.r.get(mf.nr); if (r && r.art === 'einmischen') f.push('Freund (' + fall + ') hilft');
+    T.F.entferne(mf, 'test'); T.F.entferne(mb, 'test'); }
+  pruef('B9 Freunde', !f.length, '300 Benannte: im Mittel ' + (sum / 300).toFixed(1) + ', höchstens ' + gr + ' Freunde, beidseitig, nur gleiche Arbeit/Kneipe/Wohnung; Freund in ' + (hilft ? hilft.d : '–') + ' m mischt sich ein, ein alter oder 40 m entfernter nicht' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 6).join(' · ') : ''));
 }
 // ---------- B10 Gleichlauf und unberührt ----------
 {

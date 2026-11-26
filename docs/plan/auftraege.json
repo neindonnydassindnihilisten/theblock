@@ -23760,8 +23760,221 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 5 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: „Benannte merken sich den Spieler einfach (mag / mag nicht, letzter Vorfall); Gerüchte als Zahl je Viertel; Ansprechen, Bedrohen, Bestechen als einfache Wahl.“ Eigener Kern src/k3/npc2.js auf NPC I (npc.js) und den Läufern (fuss.js, unverändert); Benannte aus bevoelkerung.json über leute.js (unverändert). Melden selbst und Polizei sind Paket 6; Kampf, Jobs, Aufstieg nicht.",
-   "anforderungen": [],
-   "status": "läuft"
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-npc2-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/npc2-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern NPC II (Beförderung, Erinnerung, Freunde, Gerüchte, Ansprechen/Bedrohen/Berauben/Bestechen, Plaudern, Benannte sichtbar) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-npc2.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/npc2-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 56 von 56"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "NPC I nach der kleinen Änderung weiter grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-npc.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Läufer, Tagesplan, Verkehr, Fahren, Motor, Geld, Wirtschaft, Betriebe unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 6a27e61 -- src/k3/fuss.js src/k3/leute.js src/k3/verkehr.js src/k3/fahren.js src/k3/geld.js src/k3/wirtschaft.js src/k3/betriebe.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Leute II – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-npc2 && cd /tmp/abn-npc2 && node /home/claude/theblock/test/k3-npc2-welt.cjs",
+       "erwartet": [
+        "NPC2-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-npc2-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 6",
+        "Test: Leute II – Markt",
+        "Paket 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Wie die Leute im Spiel wirken (Antworten, Gerücht, Plaudern, Benannte)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "status": "fertig (Probe)",
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Benannte merken sich den Spieler einfach (mag / mag nicht, letzter Vorfall); Gerüchte als Zahl je Viertel; Ansprechen, Bedrohen, Bestechen als einfache Wahl",
+     "regel": "Eine Zahl mag, letzter Vorfall, Gerücht je Viertel, Wahl am nächsten Läufer; Melden selbst ist Paket 6."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "sie schauen sich um, gucken ins Schaufenster, quatschen zu zweit, setzen sich auf eine freie Bank, rauchen, gaffen",
+     "regel": "Plaudern zu zweit als Leute untereinander (nur Ablauf, kein Code aus alt/)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Leute ↔ Leute | Gespräch, Streit, Gruppe | Ereignisse, Rollen | Zeuge erzählt weiter, Freunde greifen ein |",
+     "regel": "Freunde erfahren es (Weitersagen) und ein Freund in Sicht mischt sich ein; Zeugen tragen das Gerücht."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "Erinnern:** Viertel, Läden und benannte Personen merken sich Vorfälle; Wirkung auf Ton, Preis, Bereitschaft.",
+     "regel": "Erinnerung je Benanntem und Gerücht je Viertel; Wirkung hier nur auf Ton (Antwort) und Bereitschaft (Bestechen, Nachgeben), Preis nicht."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "Das NPC-System kennt vier Temperamente (mutig, ängstlich, neugierig, aggressiv); sie steuern, wie eine Figur auf Ereignisse reagiert",
+     "regel": "Antworten nach Angst, Jähzorn, Gesetzestreue aus dem Profil von NPC I."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Nichts wird dauerhaft gesperrt.** Was sich ändert, sind Ton, Preis, Bereitschaft und wie schnell jemand die Polizei ruft.",
+     "regel": "mag klingt ab (halb in 7 Spieltagen), Schweigen endet nach 7 bzw. 14 Spieltagen."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Ereignisse werden an **Freunde und Gruppe weitergesagt** (eigene Warteschlangen dafür).",
+     "regel": "Weitersagen über eine eigene Liste, wirksam am nächsten Spieltag; Beziehungen je benannter Person (R28)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Von oben, Third Person und Ego zeigen dieselbe 3D-Szene; der neue Motor stellt alles in 3D dar",
+     "regel": "Für dieses Paket nichts Neues; Kästchen über den Köpfen in allen Sichten gleich."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Jede Figur ist ansprechbar.** Dieselbe Taste, mit der man sonst zielt, öffnet die Wahl „grüßen oder provozieren\"",
+     "regel": "Ansprechen und Bedrohen als einfache Wahl am nächsten Läufer."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer mit eigenen Fehlervarianten; jeder Befund behoben oder vorgelegt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: 2 478 Benannte mit Tagesplan (bevoelkerung.json; Orte H: 29 696, L: 15 431, G: 2 502, O: 242, A: 2 564 Bezüge, alle in der Ortstabelle), 3 371 Hintergrund-Häuser mit Bewohnern und Topf hh:<Id> (wirtschaft.json, Summe 80 114 Bewohner; davon 285 wohlhabend), 3 445 Türen (gehwege.json), 19 Viertel (lage.json), 7 Bevölkerungs-Viertel der Benannten (alle arm oder einfach). Benannte zu Fuß unterwegs: 2–21 in der ganzen Stadt je nach Stunde (gemessen 26.11.).",
+    "f2": "Annahmen im Bauzettel (7 Punkte), je an Daten oder Code geprüft: Häuser mit Bewohnern und Topf, Orte der Pläne vorhanden, Benannte zu Fuß selten (gemessen), jede Wohnung mit Tür, leute.js wo() mit eigener Liste rufbar, zwei Arten von Viertel, Läufer von außen anhaltbar.",
+    "f3": "Ursachen statt Stellen: „Plaudert allein“ kam aus der Reihenfolge im Schritt (Partner zuerst geprüft) – zwei Durchgänge; „Benannte nur sichtbar am Start“ kam aus der fehlenden ersten Füllung nach einem Sprung; Prüfungsfehler aus Topf-Verweis und Kanal-Grenze (F69).",
+    "f4": "test/k3-npc2.cjs (B1–B10) vor dem Kern; Ausgangswert art/karte3/npc2-ausgangswert.txt (Kern fehlt → 0 von 10); Gegenproben als Mutationen (test/k3-npc2-mutationen.cjs, 56); Ladetest test/k3-npc2-welt.cjs.",
+    "f5": "Kein Bild an den Projektinhaber (Sprungpunkte): „Test: Leute II – Markt (ansprechen, bedrohen, bestechen)“, „Test: Leute II – Benannte im Grün (15 Uhr)“; der Ladetest macht npc2_probe_gruen.png als eigenes Prüfbild.",
+    "f6": "Kleinster Schritt: nur Probe-Spieldatei; fuss.js, leute.js, verkehr.js, fahren.js, geld.js, wirtschaft.js, betriebe.js, Motor und Hauptspieldatei unberührt; npc.js nur zwei Ereignisarten, Opfer-Ausnahme und Schweige-Frage."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 26.11.2026, 00:4x–00:5x: 6 + 9 + 3 + 6 Befunde, 15 von 18 Fehlervarianten grün; alle behoben (Kern, Bauzettel, Prüfung) oder vorgelegt – Bauzettel bauzettel-npc2-gd.md, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }

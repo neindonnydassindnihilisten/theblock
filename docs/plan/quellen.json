@@ -297,7 +297,7 @@
    "abgeglichen": "2026-11-25"
   },
   "npc": {
-   "doc": "docs/plan/bauzettel-npc-gd.md",
+   "doc": "docs/plan/bauzettel-npc2-gd.md",
    "abschnitt": "Quellen-Abgleich",
    "lesen": [
     "docs/plan/gamedesign-1125.md",
@@ -311,9 +311,9 @@
     "docs/plan/vorbilder.md",
     "docs/plan/pruefer-vorlage.md"
    ],
-   "hinweis": "angelegt 25.11.2026, 21:2x (Gamedesign-Lauf 5, Paket 4 NPC I).",
+   "hinweis": "angelegt 25.11.2026, 21:2x (Gamedesign-Lauf 5, Paket 4 NPC I); seit 26.11.2026, 00:4x Doc des Pakets 5 (NPC II), bauzettel-npc-gd.md bleibt für NPC I.",
    "stand": {
-    "docs/plan/gamedesign-1125.md": "b922aa472a9c",
+    "docs/plan/gamedesign-1125.md": "4e9ac880d761",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/npc-system.md": "a47f0e5d5185",
@@ -324,7 +324,7 @@
     "docs/plan/vorbilder.md": "4734ae08cf4d",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-11-25"
+   "abgeglichen": "2026-11-26"
   }
  },
  "eintraege": [
@@ -611,7 +611,7 @@
     "npc"
    ],
    "status": "offen",
-   "grund": "Aufgaben als Bausteine erst mit Paket 5 (NPC II: Ansprechen, Leute untereinander); NPC I hat nur einfache Reaktionen (25.11.2026, Lauf 5)"
+   "grund": "Aufgaben als Bausteine nicht gebaut: Paket 5 (NPC II, 26.11.2026, Lauf 6) baut Ansprechen/Bedrohen/Bestechen schlank als einfache Wahl (Nachtrag 13:46); Bausteine erst mit Jobs/Aufträgen"
   },
   {
    "id": "R27",
@@ -630,9 +630,11 @@
    "inhalt": "Beziehungen in fünf Stufen je Typ; bei uns zusätzlich je benannter Person",
    "wohin": "Bevölkerung, Erinnerung",
    "systeme": [
-    "bevoelkerung"
+    "bevoelkerung",
+    "npc"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "src/k3/npc2.js:Beziehungen: Gruppen gleiche Arbeit, Kneipe, Wohnung"
   },
   {
    "id": "R29",
@@ -640,9 +642,11 @@
    "inhalt": "Ereignisse weitersagen an Freunde und Gruppe; „panische Person gesehen\"",
    "wohin": "Zeugen, Gerüchte",
    "systeme": [
+    "npc",
     "polizei"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "src/k3/npc2.js:erzählt am Abend: wirkt beim nächsten Tageswechsel"
   },
   {
    "id": "R30",

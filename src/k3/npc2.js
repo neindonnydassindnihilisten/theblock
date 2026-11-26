@@ -10,7 +10,7 @@
   const TAG = 86400;
   const REGELN = {
     max: 3000, wohnung_m: 300, kontakt_m: 3, beschreibung_m: 25, bezeugt_s: 86400,
-    erinnerung: { sah: -10, hoerte: -5, freundlich: 5, bedroht: -40, beraubt: -60, bestochen: 10, abgelehnt: -10, grenze: 100, halb_tage: 7, freund_anteil: 0.5 },
+    erinnerung: { sah: -10, freundlich: 5, bedroht: -40, beraubt: -60, bestochen: 10, abgelehnt: -10, grenze: 100, halb_tage: 7, freund_anteil: 0.5 },
     taeter_spieler: ['ueberfall_laden', 'schutzgeld_gefordert', 'schutzgeld_abgeholt', 'bedrohung', 'raub_passant'],
     schwere: { ueberfall_laden: 3, schutzgeld_gefordert: 1, schutzgeld_abgeholt: 1, bedrohung: 1, raub_passant: 2, geld_ueberfall_spieler: 2 },   // die Verbrechen aus NPC I (Zeugen)
     geruecht: { je_sehendem: 2, max_je_tat: 20, tragen: 2, deckel: 0.5, halb_tage: 7, vorfall_tage: 7, max: 100 },
@@ -18,10 +18,10 @@
     steht_s: 4, schweigt_tage: { eingeschuechtert: 7, bestochen: 14 },
     beute_dm: { arm: [5, 40], einfach: [20, 120], wohlhabend: [50, 300] },
     bestechen: { grund: 10, gesetz: 0.5, faktor: [0.8, 1.2], mag_unter: -30, mag_mal: 2, melden_ab_gesetz: 60 },
-    ereignis: { bedrohung: 20, raub_passant: 30 },
+    ereignis: { bedrohung: 20, raub_passant: 30 }, ereignis_s: 60, leer_bis_tagesende: true,
     plaudern: { abstand_m: 2, dauer: [8, 20], pause_s: 120, freunde: 0.5, fremd: 0.01 },
     sichtbar: { ring: [35, 110], erste_m: 15, unterwegs_m: 30, draussen_m: 60, je_pruefung: 4, sperre_s: 600 },
-    freunde_block: 4, freund_hilft_m: 30
+    freunde_block: 4, freund_hilft_m: 30, nachholen_tage: 365
   };
   const klasse = a => a < 25 ? 'jung' : a >= 60 ? 'alt' : 'mittel';
   const innen = (p, x, y) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
@@ -36,7 +36,7 @@
       this.mit_plaudern = o.plaudern !== false; this.mit_benannten = o.benannte !== false;
       this.welt = null; this.saat = 1; this.runde = 0; this.tag = null; this.pruef_n = 0;
       this.pers = new Map(this.D.personen.map(p => [p.id, p])); this.ben = new Map(); this.befoerderte = []; this.nr2id = new Map();
-      this.geruecht = this.D.viertel.map(() => 0); this.offen = [];
+      this.geruecht = this.D.viertel.map(() => 0); this.offen = []; this.weitersagen = [];
       this.plausch = new Map(); this.steht = new Map(); this.letzt = new Map(); this.sicht = new Map(); this.zust = new Map(); this.sperre = new Map();
       this.z = { befoerdert: 0, voll: 0, angesprochen: 0, bedroht: 0, beraubt: 0, bestochen: 0, abgelehnt: 0, plaudern: 0, erschienen: 0, ab: 0, beute_pf: 0, getragen: 0 };
       // Hintergrund-Häuser im Gitter (Wohnung der Beförderten)
@@ -54,6 +54,7 @@
         let z = null; if (h.mit === 'spieler') z = this.welt && this.welt.spieler; else { const o2 = this.F.leute.find(x => x.nr === h.mit); z = o2 ? lage0(o2) : null; }
         if (z && Math.hypot(z.x - q.x, z.y - q.y) > 0.01) q.a = Math.atan2(z.y - q.y, z.x - q.x); return q; };
       // Zeugen aus NPC I: nach jedem Ereignis die Liste der Wahrnehmenden (verarbeitet in der eigenen Runde, nach NPC I)
+      N.o.schweigt = m => this.schweigt(m.benannt || this.id_von(m.nr));
       const p0 = N.o.protokoll; N.o.protokoll = (e, ort, liste) => { if (p0) p0(e, ort, liste); if (this.R.schwere[e.art] !== undefined) this.offen.push({ e, ort, liste }); };
     }
     verbinde(welt) { this.welt = welt; this.saat = welt.saat; }
@@ -64,7 +65,7 @@
     rec(id) { return this.ben.get(id) || (this.pers.has(id) ? this.neu_rec(id) : null); }
     neu_rec(id) {
       const p = this.pers.get(id), r = { id, neu: false, wohnung: p.wohnung, haus: p.wohnung.slice(2), arbeit: p.arbeit, kneipe: p.kneipe, lage: p.lage, alter: p.alter, schicht: p.schicht, viertel: p.viertel, crew: p.crew,
-        plan: null, profil: null, mag: 0, t_mag: this.jetzt(), letzter: null, kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [] };
+        plan: null, profil: null, mag: 0, t_mag: this.jetzt(), letzter: null, kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], leer_bis: -1 };
       this.ben.set(id, r); return r;
     }
     alle() { return [...this.ben.values()]; }
@@ -73,7 +74,7 @@
     aendere(r, d, t) { const g = this.R.erinnerung.grenze; r.mag = Math.max(-g, Math.min(g, this.mag(r.id, t) + d)); r.t_mag = t; }
     vorfall(r, art, d, viertel, weiter) {
       const t = this.jetzt(); this.aendere(r, d, t); r.letzter = { art, t, viertel };
-      if (weiter) for (const fid of this.freunde(r.id)) { const f = this.rec(fid); if (!f) continue; this.aendere(f, d * this.R.erinnerung.freund_anteil, t); f.letzter = { art: 'freund_' + art, t, viertel }; }
+      if (weiter) for (const fid of this.freunde(r.id)) this.weitersagen.push([fid, d * this.R.erinnerung.freund_anteil, art]);   // erzählt am Abend: wirkt beim nächsten Tageswechsel
     }
     schweigt(x, t = this.jetzt()) { const id = typeof x === 'number' ? this.id_von(x) : x, r = id && this.ben.get(id); return !!r && r.schweigt_bis > t; }
     stumm(nr, r, tage) {
@@ -87,18 +88,18 @@
         for (let j = b; j < Math.min(g.length, b + this.R.freunde_block); j++) if (g[j] !== id) aus.add(g[j]); }
       return [...aus];
     }
+    kuerze(r, t) { if (r.bezeugt.length > 8) r.bezeugt = r.bezeugt.filter(b => b.t >= t - this.R.bezeugt_s); }
     viertel_von(x, y) { for (let i = 0; i < this.D.viertel.length; i++) if (innen(this.D.viertel[i].p, x, y)) return i; return -1; }
     // ---------- Beförderung: Namenloser → Benannter (einmal je Läufer) ----------
     befoerdere(m, grund) {
-      if (m.benannt) return this.rec(m.benannt);
-      const id0 = this.nr2id.get(m.nr); if (id0) return this.ben.get(id0);
+      if (m.benannt) return this.rec(m.benannt);                                     // schon Benannter (auch: heute befördert) – einmal je Läufer
       if (this.befoerderte.length >= this.R.max) { this.z.voll++; return null; }
       const W = this.wuerfel, p = this.N.profil(m), q = this.lage0(m), t = this.jetzt();
       const haus = this.wohnung_fuer(q.x, q.y, m.nr), vb = this.vorbild_fuer(haus, p.alter, m.nr), neu = 'H:' + haus[0];
       const plan = {}; for (const [art, pl] of Object.entries(vb.plan)) plan[art] = pl.map(s => s[3] === vb.wohnung ? [s[0], s[1], s[2], neu, s[4]] : s.slice());
       const id = 'N' + String(this.befoerderte.length + 1).padStart(4, '0');
       const r = { id, neu: true, nr: m.nr, t, ort: [q.x, q.y], grund, haus: haus[0], wohnung: neu, viertel: haus[3], schicht: haus[4], vorbild: vb.id, lage: vb.lage, arbeit: vb.arbeit, kneipe: vb.kneipe, alter: vb.alter, crew: null,
-        plan, ab_tag: Math.floor(t / TAG) + 1, profil: kopie(p), mag: 0, t_mag: t, letzter: null, kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [] };
+        plan, ab_tag: Math.floor(t / TAG) + 1, profil: kopie(p), mag: 0, t_mag: t, letzter: null, kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], leer_bis: -1 };
       const v = this.viertel_von(q.x, q.y);                                        // vom Hörensagen: kennt dich mit Wahrscheinlichkeit Gerücht/100
       if (v >= 0 && W(this.saat, 'npc2-hoeren', m.nr) < this.geruecht[v] / 100) { r.hoerensagen = true; r.mag = this.R.hoerensagen_mag; }
       this.ben.set(id, r); this.befoerderte.push(r); this.nr2id.set(m.nr, id); m.benannt = id; this.sicht.set(id, m.nr); this.z.befoerdert++;
@@ -134,8 +135,12 @@
       this.binde(m, id); this.z.erschienen++; return m;
     }
     // ---------- Halten: Plaudern und Stehen (Tempo 0, vorher gemerkt) ----------
-    halte(m, mit, dauer, liste) { const alt = this.plausch.get(m.nr) || this.steht.get(m.nr), v0 = alt ? alt.v0 : m.v; this.plausch.delete(m.nr); this.steht.delete(m.nr); liste.set(m.nr, { mit, t: 0, dauer, v0 }); m.v = 0; }
-    lass(m, h) { m.v = h.v0; this.plausch.delete(m.nr); this.steht.delete(m.nr); this.letzt.set(m.nr, this.runde / 30); }
+    halte(m, mit, dauer, liste, danach = null) {
+      if (this.F.K[m.e][2] === 'uebergang') return false;                                      // nie auf der Fahrbahn stehen bleiben
+      const alt = this.plausch.get(m.nr) || this.steht.get(m.nr), v0 = alt ? alt.v0 : m.v; this.plausch.delete(m.nr); this.steht.delete(m.nr); liste.set(m.nr, { mit, t: 0, dauer, v0, danach }); m.v = 0; return true;
+    }
+    lass(m, h) { m.v = h.v0; this.plausch.delete(m.nr); this.steht.delete(m.nr); this.letzt.set(m.nr, this.runde / 30);
+      if (h.danach && this.welt) { const sp = this.welt.spieler; this.N.starte(m, h.danach, 2, [sp.x, sp.y], 0); } }
     // ---------- Wahl am Knoten für sichtbare Benannte ----------
     tuer_von(ort) { if (!ort) return undefined; if (ort.startsWith('H:')) return this.D.tueren[ort.slice(2)]; if (ort.startsWith('L:')) { const h = this.D.laden_haus[ort.slice(2)]; return h ? this.D.tueren[h] : undefined; } return undefined; }
     weiter(m, k, w0) {
@@ -153,12 +158,12 @@
     }
     // ---------- Wahl des Spielers am nächsten Läufer ----------
     _nah(m) { const sp = this.welt.spieler, q = this.lage0(m); return Math.hypot(q.x - sp.x, q.y - sp.y) <= this.R.kontakt_m + 1e-9; }
-    _temp(m) { return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], haus: null, temp: true }; }
+    _temp(m) { const q = this.lage0(m), h = this.wohnung_fuer(q.x, q.y, m.nr); return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], haus: h[0], schicht: h[4], leer_bis: -1, temp: true }; }
     _werte(m, r) { const p = kopie(r.profil || this.N.profil(m)); if (r.hoerensagen) p.angst = Math.min(100, p.angst + this.R.hoerensagen_angst); p.mag = r.temp ? 0 : this.mag(r.id); p.kennt = r.kennt || r.hoerensagen; return p; }
     _waehle(g) { return this.zufall.gewichtet(Object.entries(g).filter(e => e[1] > 0)); }
     ansprechen(m) {
       if (!this._nah(m)) return { ausgang: 'zu_weit' };
-      const r = this.befoerdere(m, 'angesprochen') || this._temp(m), p = this._werte(m, r), sp = this.welt.spieler; this.z.angesprochen++;
+      const r = this.befoerdere(m, 'angesprochen') || this._temp(m), p = this._werte(m, r), sp = this.welt.spieler; this.z.angesprochen++; r.kennt = true;
       const g = { freundlich: 50 + p.mag - 0.3 * p.jaehzorn, knapp: 30, abweisend: 10 + 0.3 * p.jaehzorn - p.mag, ausweichen: p.mag < -30 ? 0.5 * p.angst : 0 }, a = this._waehle(g);
       if (a === 'ausweichen') { this.lass_halt(m); this.N.starte(m, 'fliehen', 1, [sp.x, sp.y], 0); return { ausgang: a, id: r.id }; }
       const tag = Math.floor(this.jetzt() / TAG);
@@ -171,7 +176,8 @@
     _drohung(m, geld) {
       if (!this._nah(m)) return { ausgang: 'zu_weit' };
       const r = this.befoerdere(m, geld ? 'beraubt' : 'bedroht') || this._temp(m), p = this._werte(m, r), sp = this.welt.spieler, q = this.lage0(m), t = this.jetzt(), E = this.R.erinnerung;
-      this.z[geld ? 'beraubt' : 'bedroht']++;
+      this.z[geld ? 'beraubt' : 'bedroht']++; r.kennt = true;
+      r.bezeugt.push({ art: geld ? 'raub_passant' : 'bedrohung', t, opfer: true }); this.kuerze(r, t);   // das Opfer weiß, was ihm geschah (Schwelle beim Bestechen)
       const g = { nachgeben: p.angst + 20 + (p.kennt ? 20 : 0), fliehen: 0.5 * p.angst, wehren: p.alter === 'alt' ? 0 : p.jaehzorn * (1 - p.angst / 100) * 0.8, melden: 0.4 * p.gesetz }, a = this._waehle(g);
       const vi = this.viertel_von(q.x, q.y);
       if (!r.temp) this.vorfall(r, geld ? 'beraubt' : 'bedroht', geld ? E.beraubt : E.bedroht, vi, true);
@@ -179,20 +185,21 @@
       let beute = 0;
       if (a === 'nachgeben') {
         if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.eingeschuechtert);
-        if (geld && this.G && r.haus) {
+        if (geld && this.G && r.haus && !(r.leer_bis > t)) {
           const topf = r.neu ? 'hh:' + r.haus : 'p:' + r.id, S = this.G.stand(topf), B = this.R.beute_dm[r.schicht] || this.R.beute_dm.einfach;
           const dm = B[0] + Math.floor(this.zufall.zahl() * (B[1] - B[0] + 1)), hat = S ? S.s + S.w : 0; beute = Math.min(dm * 100, hat);
+          r.leer_bis = (Math.floor(t / TAG) + 1) * TAG;                                     // was er bei sich hatte, ist weg – bis zum nächsten Spieltag
           if (beute > 0 && !this.G.buche_schwarz(topf, 'sp:bar', beute, 'raub')) beute = 0;
           this.z.beute_pf += beute;
         }
-        this.halte(m, 'spieler', this.R.steht_s, this.steht);
+        if (!this.halte(m, 'spieler', this.R.steht_s, this.steht, 'fliehen')) this.N.starte(m, 'fliehen', 2, [sp.x, sp.y], 0);   // gibt nach, dann geht er schnell weg
       } else if (a === 'fliehen') this.N.starte(m, 'fliehen', 2, [sp.x, sp.y], 0);
       else if (a === 'wehren') this.N.starte(m, 'einmischen', 2, [sp.x, sp.y], 0);
       else { this.N.starte(m, 'melden', 2, [sp.x, sp.y], 0); this._meldet(m, r, q, geld ? 'raub_passant' : 'bedrohung'); }
       const art = geld ? 'raub_passant' : 'bedrohung';
-      this.welt.ereignisse.melde(art, { x: q.x, y: q.y, reichweite: this.R.ereignis[art], dauer: 60, von: 'spieler', daten: { opfer: m.nr, id: r.id } });
+      this.welt.ereignisse.melde(art, { x: q.x, y: q.y, reichweite: this.R.ereignis[art], dauer: this.R.ereignis_s, von: 'spieler', daten: { opfer: m.nr, id: r.id } });
       // Freunde in Sicht mischen sich ein (nicht die Alten)
-      if (!r.temp) { const fs = new Set(this.freunde(r.id)); for (const o of this.F.leute) { if (o === m || !o.benannt || !fs.has(o.benannt)) continue; const qo = this.lage0(o); if (Math.hypot(qo.x - q.x, qo.y - q.y) > this.R.freund_hilft_m) continue; if (this.N.profil(o).alter === 'alt') continue; this.lass_halt(o); this.N.starte(o, 'einmischen', 2, [q.x, q.y], 0); } }
+      if (!r.temp) { const fs = new Set(this.freunde(r.id)); for (const o of this.F.leute) { if (o === m || !o.benannt || !fs.has(o.benannt)) continue; const qo = this.lage0(o); if (Math.hypot(qo.x - q.x, qo.y - q.y) > this.R.freund_hilft_m || !this.N.frei(qo.x, qo.y, q.x, q.y)) continue; if (this.N.profil(o).alter === 'alt') continue; this.lass_halt(o); this.N.starte(o, 'einmischen', 2, [q.x, q.y], 0); } }
       return { ausgang: a, id: r.id, beute_pf: beute };
     }
     _meldet(m, r, q, art) { this.welt.ereignisse.melde('zeuge_will_melden', { x: q.x, y: q.y, reichweite: 0, dauer: 60 * this.welt.uhr.tempo, von: 'npc2', daten: { art, nr: m.nr, id: r.id, beschreibung: true } }); }
@@ -200,7 +207,7 @@
       if (!this._nah(m)) return { ausgang: 'zu_weit' };
       const pf = Math.round(dm * 100), S = this.G ? this.G.stand('sp:bar') : null; if (!S || S.s + S.w < pf || pf <= 0) return { ausgang: 'kein_geld' };
       const r = this.befoerdere(m, 'bestochen') || this._temp(m), p = this._werte(m, r), t = this.jetzt(), B = this.R.bestechen, sp = this.welt.spieler;
-      let s = 1; for (const b of r.bezeugt) if (b.t >= t - this.R.bezeugt_s && this.R.taeter_spieler.includes(b.art)) s = Math.max(s, this.R.schwere[b.art]);
+      r.kennt = true; let s = 1, hat = false; for (const b of r.bezeugt) if (b.t >= t - this.R.bezeugt_s && this.R.taeter_spieler.includes(b.art)) { s = Math.max(s, this.R.schwere[b.art]); hat = true; }
       const f = B.faktor[0] + (B.faktor[1] - B.faktor[0]) * this.wuerfel(this.saat, 'npc2-bestechen', r.id);
       const schwelle = Math.round((B.grund + B.gesetz * p.gesetz * s) * (p.mag < B.mag_unter ? B.mag_mal : 1) * f * 100);
       if (pf >= schwelle && r.haus) {
@@ -210,7 +217,7 @@
         this.lass_halt(m); this.halte(m, 'spieler', this.R.steht_s, this.steht); return { ausgang: 'nimmt', id: r.id, schwelle_pf: schwelle };
       }
       this.z.abgelehnt++; if (!r.temp) this.aendere(r, this.R.erinnerung.abgelehnt, t);
-      if (p.gesetz >= B.melden_ab_gesetz) { this.lass_halt(m); this.N.starte(m, 'melden', 2, [sp.x, sp.y], 0); this._meldet(m, r, this.lage0(m), 'bestechung'); }
+      if (p.gesetz >= B.melden_ab_gesetz && hat) { this.lass_halt(m); this.N.starte(m, 'melden', 2, [sp.x, sp.y], 0); this._meldet(m, r, this.lage0(m), 'bestechung'); }
       return { ausgang: 'lehnt_ab', id: r.id, schwelle_pf: schwelle };
     }
     // ---------- Zeugen aus NPC I verarbeiten (Erinnerung, Gerücht) ----------
@@ -218,19 +225,22 @@
       const s = this.R.schwere[e.art], taeter = this.R.taeter_spieler.includes(e.art), vi = this.viertel_von(ort[0], ort[1]), E = this.R.erinnerung, t = this.jetzt();
       const da = new Map(this.F.leute.map(m => [m.nr, m])); let sah = 0;
       for (const l of liste) {
+        if (l.sah) sah++;                                                                   // auch ohne Platz für neue Benannte zählt das Gerücht
         const m = da.get(l.nr); if (!m) continue;
         const r = this.befoerdere(m, 'zeuge'); if (!r) continue;
-        if (l.sah) sah++;
         if (!taeter) continue;
-        this.vorfall(r, e.art, (l.sah ? E.sah : E.hoerte) * s, vi, false);
-        if (l.sah && l.d <= this.R.beschreibung_m) r.kennt = true;
-        r.bezeugt.push({ art: e.art, t, ereignis: e.nr });
+        const erkennt = l.sah && l.d <= this.R.beschreibung_m;                               // nur wer dich erkennen kann, mag dich danach weniger
+        this.vorfall(r, e.art, erkennt ? E.sah * s : 0, vi, false);
+        if (erkennt) r.kennt = true;
+        r.bezeugt.push({ art: e.art, t, ereignis: e.nr }); this.kuerze(r, t);
         if (r.schweigt_bis > t) for (const z of this.N.zeugen) if (z.ereignis === e.nr && z.nr === l.nr) { z.will_melden = false; z.schweigt = true; }
       }
       if (taeter && sah && vi >= 0) { const G = this.R.geruecht; this.geruecht[vi] = Math.min(G.max, this.geruecht[vi] + Math.min(G.max_je_tat, G.je_sehendem * s * sah)); }
     }
     // ---------- Tageswechsel: Gerücht klingt ab und wird weitergetragen ----------
     tageswechsel(tag) {
+      const ws = this.weitersagen; this.weitersagen = [];
+      for (const [fid, d, art] of ws) { const f = this.rec(fid); if (!f) continue; this.aendere(f, d, tag * TAG); f.letzter = { art: 'freund_' + art, t: tag * TAG, viertel: -1 }; }   // Freunde tragen kein Gerücht (halbe Wirkung, nicht weiter)
       const G = this.R.geruecht, halb = Math.pow(0.5, 1 / G.halb_tage);
       for (let i = 0; i < this.geruecht.length; i++) this.geruecht[i] *= halb;
       const schnapp = this.geruecht.slice(), ab = tag * TAG - G.vorfall_tage * TAG;
@@ -244,7 +254,8 @@
     // ---------- Benannte sichtbar ----------
     wo(r, t) { const p = r.plan ? r : this.pers.get(r.id); return this.Leute.prototype.wo.call({ p: [p], orte: this.D.orte }, 0, t); }
     zeige(welt) {
-      const t = welt.uhr.t, tag = Math.floor(t / TAG), sp = welt.spieler, S = this.R.sichtbar, F = this.F, erste = this.pruef_n++ === 0;
+      const t = welt.uhr.t, tag = Math.floor(t / TAG), sp = welt.spieler, S = this.R.sichtbar, F = this.F, sprung = !!this.sp_z && Math.hypot(sp.x - this.sp_z[0], sp.y - this.sp_z[1]) > 100;
+      this.sp_z = [sp.x, sp.y]; const erste = this.pruef_n++ === 0 || sprung;               // erste Füllung nach Start oder Sprung (wie die Läufer: der Bildwechsel verdeckt es)
       this.zust.clear();
       const pruefe = (id, r) => { const l = this.wo(r, t); if (!l || l.x === null) return; const unterwegs = l.unterwegs && l.mittel === 'fuss', draussen = !l.unterwegs && (l.taetigkeit === 'draussen' || l.taetigkeit === 'treffen');
         if (unterwegs || draussen) this.zust.set(id, { stelle: [l.x, l.y], ziel: unterwegs ? l.nach : l.ort, draussen }); };
@@ -256,6 +267,7 @@
         const r = this.ben.get(id); if (r && r.neu && r.ab_tag > tag) continue;            // heute befördert: bleibt der Läufer, der er ist
         if (!this.zust.has(id) && !F.sieht(this.lage0(m), sp)) { F.entferne(m, 'plan'); this.sicht.delete(id); this.sperre.set(id, t + S.sperre_s); this.z.ab++; }
       }
+      for (const [id, b] of [...this.sperre]) if (b <= t) this.sperre.delete(id);
       let n = 0;
       for (const [id, st] of this.zust) {
         if (n >= S.je_pruefung) break; if (this.sicht.has(id) || (this.sperre.get(id) || 0) > t) continue;
@@ -274,6 +286,7 @@
     // ---------- Plaudern ----------
     plaudern() {
       const F = this.F, jetzt = this.runde / 30, P = this.R.plaudern, git = new Map(), frei = [];
+      if (this.letzt.size > 400) { const da = new Set(F.leute.map(m => m.nr)); for (const nr of [...this.letzt.keys()]) if (!da.has(nr)) this.letzt.delete(nr); }
       for (const m of F.leute) {
         const art = F.K[m.e][2]; if ((art !== 'gehweg' && art !== 'weg') || m.v <= 0 || this.N.r.has(m.nr) || this.plausch.has(m.nr) || this.steht.has(m.nr)) continue;
         if ((this.letzt.get(m.nr) ?? -1e9) + P.pause_s > jetzt) continue;
@@ -293,14 +306,17 @@
     // ---------- Spielschritt ----------
     schritt(dt, welt) {
       this.welt = welt; this.runde++;
-      const tag = Math.floor(welt.uhr.t / TAG); if (this.tag === null) this.tag = tag; else if (tag > this.tag) { for (let d = Math.max(this.tag + 1, tag - 60); d <= tag; d++) this.tageswechsel(d); this.tag = tag; }
+      const tag = Math.floor(welt.uhr.t / TAG); if (this.tag === null) this.tag = tag; else if (tag > this.tag) { for (let d = Math.max(this.tag + 1, tag - this.R.nachholen_tage); d <= tag; d++) this.tageswechsel(d); this.tag = tag; }
       const w = this.offen; this.offen = []; for (const x of w) this.verarbeite(x.e, x.ort, x.liste);
       const da = new Map(this.F.leute.map(m => [m.nr, m]));
-      for (const L of [this.plausch, this.steht]) for (const [nr, h] of [...L]) {
+      for (const L of [this.plausch, this.steht]) for (const [nr, h] of [...L]) {                 // erst: wer weg ist oder eine Reaktion hat, hört auf
         const m = da.get(nr); if (!m) { L.delete(nr); continue; }
-        const r = this.N.r.get(nr); if (r) { if (r.v0 === 0) r.v0 = h.v0; L.delete(nr); this.letzt.set(nr, this.runde / 30); continue; }   // eine Reaktion von NPC I geht vor (Rang); ihr Tempo danach ist das alte
+        const r = this.N.r.get(nr); if (r) { if (r.v0 === 0) r.v0 = h.v0; L.delete(nr); this.letzt.set(nr, this.runde / 30); }   // eine Reaktion von NPC I geht vor (Rang); ihr Tempo danach ist das alte
+      }
+      for (const L of [this.plausch, this.steht]) for (const [nr, h] of [...L]) {                 // dann: ohne Partner hört man auf, sonst läuft die Zeit
+        const m = da.get(nr); if (!L.has(nr)) continue;
         if (h.mit !== 'spieler' && !this.plausch.has(h.mit)) { this.lass(m, h); continue; }
-        h.t += dt; if (h.t >= h.dauer) this.lass(m, h); else m.v = 0;
+        h.t += dt; if (h.t >= h.dauer) { this.lass(m, h); const o = h.mit !== 'spieler' && da.get(h.mit), ho = o && this.plausch.get(o.nr); if (ho) this.lass(o, ho); } else m.v = 0;
       }
       if (this.mit_plaudern && this.runde % 15 === 0) this.plaudern();
       if (this.mit_benannten && this.runde % 15 === 7) this.zeige(welt);

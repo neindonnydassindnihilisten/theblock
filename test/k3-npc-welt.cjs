@@ -19,14 +19,14 @@ const ROOT = path.join(__dirname, '..');
     else {
       const pr = await p.evaluate(() => window.__npc().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
-      const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Leute')));
+      const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Leute – ')));   // nicht „Test: Leute II – …“ (Lauf 6)
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leute – …“ fehlen (' + t.length + ')');
       const knopf = t => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       const markt = t.find(x => x[1].includes('Markt')), kiosk = t.find(x => x[1].includes('Kiosk'));
       if (markt) {
         const r = await p.evaluate(([i, k1, k2]) => { __sprung(i); const N = window.__npc(); __schritt(0.05, 40);
-          // warten, bis zwei Läufer höchstens 12 m entfernt sind (höchstens 300 s): ein Streit braucht Zuschauer
-          for (let k = 0; k < 300 && N.F.leute.filter(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 12; }).length < 2; k++) __schritt(0.05, 20);
+          // warten, bis zwei Läufer höchstens 12 m entfernt sind (höchstens 900 s, Lauf 6: vorher 300 s – seit den Benannten ist die Stelle seltener belebt): ein Streit braucht Zuschauer
+          for (let k = 0; k < 900 && N.F.leute.filter(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 12; }).length < 2; k++) __schritt(0.05, 20);
           const a0 = N.n.z.reaktionen, e0 = N.n.z.ereignisse, nah0 = Math.min(...N.F.leute.map(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y); }));
           eval(k1); __schritt(0.05, 4); const streit = { nah0: +nah0.toFixed(1), ereignisse: N.n.z.ereignisse - e0, reaktionen: N.n.z.reaktionen - a0, wahr: N.n.z.wahrgenommen, laeufer: N.F.leute.length, je: Object.assign({}, N.n.z.je) };
           __schritt(0.05, 200); const a1 = N.n.z.je.fliehen || 0; eval(k2); __schritt(0.05, 4); const flieh = (N.n.z.je.fliehen || 0) - a1;
@@ -39,7 +39,10 @@ const ROOT = path.join(__dirname, '..');
         await p.screenshot({ path: 'npc_probe_markt.png' });
       }
       if (kiosk) {
-        const u = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 600); window.__wirtschaftZeichne(); const N = window.__npc(), B = window.__betriebe(); eval(kn); const m0 = B.meldung(), L0 = window.__wirtschaft().hier(); for (let k = 0; k < 170; k++) __schritt(0.05, 1); __schritt(0.05, 3);
+        const u = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 600); window.__wirtschaftZeichne(); const N = window.__npc(), B = window.__betriebe();
+          // Vorbedingung (F69): jemand steht bis 20 m vor dem Laden, sonst gibt es keine Zeugen zu prüfen (Lauf 6: seit den Benannten auf den Gehwegen ist die Stelle seltener belebt)
+          for (let k = 0; k < 900 && !N.F.leute.some(m => { const q = N.F.lage(m); return Math.hypot(q.x - N.W.spieler.x, q.y - N.W.spieler.y) < 20; }); k++) __schritt(0.05, 2);
+          eval(kn); const m0 = B.meldung(), L0 = window.__wirtschaft().hier(); for (let k = 0; k < 170; k++) __schritt(0.05, 1); __schritt(0.05, 3);
           const ev = N.n.zeugen.length ? N.n.zeugen[N.n.zeugen.length - 1].ereignis : null, z = N.n.zeugen.filter(q => q.ereignis === ev);
           window.__npcZeichne(); return { m0, laden: L0 && L0.id, uhr: N.W.uhr.text(), ueberfaelle: B.b.z.ueberfaelle, zeugen: z.length, art: z.length ? z[0].art : null, sahen: z.filter(q => q.sah).length, melden: z.filter(q => q.will_melden).length, zettel: document.getElementById('nzettel').textContent.slice(0, 400) }; }, [kiosk[0], knopf('Überfall (7 s hierbleiben)')]);
         console.log('Kiosk:', JSON.stringify(u));

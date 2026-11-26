@@ -137,7 +137,9 @@
         if (e.art === 'panik' && e.daten && e.daten.nr === m.nr) continue;
         if (e.daten && e.daten.opfer === m.nr) continue;
         const q = this.F.lage(m), w = this.nimmt_wahr(q, ort[0], ort[1], e.art, stunde); if (!w.sah && !w.hoerte) continue;
-        const cur = this.r.get(m.nr), reaktion = cur && cur.schwere >= A.schwere ? 'beschaeftigt' : this.wahl(this.profil(m), e.art, w);
+        const cur = this.r.get(m.nr); let reaktion = cur && cur.schwere >= A.schwere ? 'beschaeftigt' : this.wahl(this.profil(m), e.art, w);
+        // NPC II (Lauf 6): wer eingeschüchtert oder bestochen ist, schweigt – er sieht weg, statt die Polizei zu rufen
+        if (reaktion === 'melden' && this.o.schweigt && this.o.schweigt(m)) reaktion = 'ignorieren';
         liste.push({ m, q, nr: m.nr, sah: w.sah, hoerte: w.hoerte, d: w.d, reaktion });
       }
       if (this.o.protokoll) this.o.protokoll(e, ort, liste.map(l => ({ nr: l.nr, sah: l.sah, hoerte: l.hoerte, d: l.d, reaktion: l.reaktion })));

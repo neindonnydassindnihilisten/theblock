@@ -141,6 +141,17 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Zeugenliste je Verbrechen** (sah/hörte, Abstand, Beschreibung nur wer sah und höchstens 25 m entfernt war), hält einen Spieltag. Grund: Paket 6 (Melden) und 5 (Beförderung) brauchen sie.
 - **Probe:** Ereignisse „Streit“ und „Gefahr“ (Platzhalter für Schuss/Explosion) über das Entwickler-Menü; Kästchen über den Köpfen als Platzhalter-Anzeige.
 
+### Wahlen Lauf 6 – Paket 5 NPC II (26.11.2026, 00:19–; Bauzettel `bauzettel-npc2-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Eigener Kern auf NPC I** (`src/k3/npc2.js`); `fuss.js` und `leute.js` unverändert, `npc.js` bekommt zwei Ereignisarten (`bedrohung`, `raub_passant`), „das Opfer ist kein Zeuge“ und die Frage „schweigt er?“. Grund: eine Wahrheit (Profil, Zeugen, Reaktionen bleiben in NPC I). Quelle: Plan Abschnitt 4 („Hängt ab von 4“).
+- **Beförderung:** Wohnung in einem Hintergrund-Haus bis 300 m von der Begegnung (nach Bewohnern gewichtet), Arbeit, Kneipe und Tagesplan von einem Vorbild aus demselben Viertel (Schicht, Altersklasse), Plan ab dem nächsten Spieltag; höchstens 3 000. Grund: „Wohnung, Arbeit und Tagesplan aus den Zahlen seines Hauses“ (Nachtrag 11:21) ohne neue Tabellen (Nachtrag 13:46).
+- **Erinnerung als eine Zahl** (`mag` −100 bis 100, halbiert sich in 7 Spieltagen) und letzter Vorfall; nur wer dich erkennen kann (sah, bis 25 m), mag dich nach einer Tat weniger. Quelle: Nachtrag 13:46 („mag / mag nicht, letzter Vorfall“), RDR 2 (vorbilder.md), „wenig sperren“ (bevoelkerung.md 8).
+- **Freunde** = gleiche Arbeit, Kneipe, Wohnung (je Vierer, höchstens 9, beidseitig); sie erfahren es am nächsten Tag (halb), ein Freund in Sicht mischt sich ein. Quelle: San Andreas R28/R29.
+- **Gerücht je Viertel** (die 19 Viertel aus `lage.json`): +2 × Schwere je Sehendem (höchstens 20 je Tat), am nächsten Tag von Benannten mit frischem Vorfall in die Viertel von Wohnung, Arbeit, Kneipe getragen (bis zur Hälfte des Ursprungs), halbiert sich in 7 Tagen; Namenlose kennen dich dann vom Hörensagen.
+- **Ansprechen / Bedrohen / Geld her / Bestechen** am nächsten Läufer bis 3 m; Antworten als Platzhalter `[freundlich]`, `[knapp]`, `[abweisend]`; Eingeschüchterte schweigen 7, Bestochene 14 Spieltage (Paket 6 fragt `schweigt()`); Raub bringt 5–40 / 20–120 / 50–300 DM Schwarzgeld aus dem Haushalt (Benannte der Karte: aus ihrem Bargeld), danach ist die Tasche bis morgen leer.
+- **Plaudern:** zwei Läufer bis 2 m bleiben 8–20 s stehen (Freunde mit 0,5, Fremde mit 0,01 je Prüfung, gemessen: 3,7 % der Läufer plaudern am Markt).
+- **Benannte sichtbar** nur, wenn ihr Plan sie zu Fuß, draußen (Grün) oder beim Treffen hat – drinnen nennt sie der Zettel. Gemessen: 10 Auftritte in 2 Spielstunden am belebtesten Grün; in der übrigen Stadt sind sie selten (3 % der Einwohner).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

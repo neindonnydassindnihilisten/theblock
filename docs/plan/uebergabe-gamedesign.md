@@ -1,6 +1,6 @@
-# THE BLOCK – Übergabe der Gamedesign-Läufe (Fassung 5, 25.11.2026, nach Lauf 5)
+# THE BLOCK – Übergabe der Gamedesign-Läufe (Fassung 6, 26.11.2026, nach Lauf 6)
 
-Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidungen und Regeln der Läufe: `docs/plan/gamedesign-1125.md` (eigene Wahlen in Abschnitt 3, „Wahlen Lauf 1/2/3/4/5“). Sperre: `docs/plan/auto-lauf.json`. Hauptspieldatei `dist/der-block-karte3.html` bleibt unverändert (derselbe Bauweg ohne `GAMEDESIGN=1` ergibt sie byte-gleich – nachgemessen 25.11., Lauf 5, md5 da3b6c53…); alles Neue steckt in der Probe-Spieldatei `dist/der-block-karte3-probe-gamedesign.html` (13,6 MB).
+Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidungen und Regeln der Läufe: `docs/plan/gamedesign-1125.md` (eigene Wahlen in Abschnitt 3, „Wahlen Lauf 1/2/3/4/5/6“). Sperre: `docs/plan/auto-lauf.json`. Hauptspieldatei `dist/der-block-karte3.html` bleibt unverändert (derselbe Bauweg ohne `GAMEDESIGN=1` ergibt sie byte-gleich – nachgemessen 26.11., Lauf 6, md5 da3b6c53…); alles Neue steckt in der Probe-Spieldatei `dist/der-block-karte3-probe-gamedesign.html` (16,5 MB; +2,9 MB Benannte mit Tagesplan für NPC II).
 
 **Tiefe wie GTA (Projektinhaber, 25.11.2026, 13:46):** „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“ – alle weiteren Pakete schlank (Regeln: `gamedesign-1125.md`, Nachtrag am Ende von Abschnitt 3). Geld und Wirtschaft I bleiben, wie sie sind („So lassen“, 13:48).
 
@@ -11,9 +11,19 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 2 Wirtschaft I | 2 (25.11., 12:13–13:26) | fertig, geprüft | `src/k3/wirtschaft.js` | `test/k3-wirtschaft.cjs` 17/17, 53 Gegenproben; `test/k3-wirtschaft-welt.cjs` |
 | 2b Lieferwagen | 3 (25.11., 15:18–16:39) | fertig, geprüft | `src/k3/lieferwagen.js` | `test/k3-lieferwagen.cjs` 10/10, 23 Gegenproben; `test/k3-lieferwagen-welt.cjs` |
 | 3 Wirtschaft II (Betriebe) | 4 (25.11., 18:18–19:47) | fertig, geprüft | `src/k3/betriebe.js` | `test/k3-betriebe.cjs` 10/10, 52 Gegenproben (Mutationen in `test/k3-betriebe-mutationen.cjs`, Ergebnis `art/karte3/betriebe-test.txt`); `test/k3-betriebe-welt.cjs` |
-| 4 NPC I (Leute reagieren) | 5 (25.11., 21:18–22:36) | fertig, geprüft | `src/k3/npc.js` (Daten `tools/karte3/npc_daten.py` → `art/karte3/npc-daten.json`) | `test/k3-npc.cjs` 10/10, 40 Gegenproben (`test/k3-npc-mutationen.cjs`, Ergebnis `art/karte3/npc-test.txt`); `test/k3-npc-welt.cjs` |
+| 4 NPC I (Leute reagieren) | 5 (25.11., 21:18–22:36) | fertig, geprüft; Lauf 6: zwei Ereignisarten, Opfer kein Zeuge, Frage „schweigt er?“ | `src/k3/npc.js` (Daten `tools/karte3/npc_daten.py` → `art/karte3/npc-daten.json`) | `test/k3-npc.cjs` 10/10, 40 Gegenproben (`test/k3-npc-mutationen.cjs`, Ergebnis `art/karte3/npc-test.txt`); `test/k3-npc-welt.cjs` |
+| 5 NPC II (merken, Gerüchte, ansprechen, Benannte) | 6 (26.11., 00:17–01:31) | fertig, geprüft | `src/k3/npc2.js` (Daten `tools/karte3/npc2_daten.py` → `art/karte3/npc2-daten.json`) | `test/k3-npc2.cjs` 10/10, 56 Gegenproben (`test/k3-npc2-mutationen.cjs`, Ergebnis `art/karte3/npc2-test.txt`); `test/k3-npc2-welt.cjs` |
 
-- claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 25.11., 21:18), nichts zusammenzuführen.
+- claude/karte3: keine neuen Commits seit dem Abzweig (geprüft 26.11., 00:18), nichts zusammenzuführen.
+
+### Paket 5 NPC II in Kürze (Bauzettel `docs/plan/bauzettel-npc2-gd.md`, Fassung 2)
+- **Beförderung:** Wer Zeuge wird, wen du ansprichst, bedrohst, beraubst oder bestichst, wird Benannter (einmal je Läufer, höchstens 3 000): Wohnung in einem Hintergrund-Haus bis 300 m, Arbeit, Kneipe und Tagesplan von einem Vorbild aus seinem Viertel; der Plan gilt ab dem nächsten Spieltag. Profil (Angst, Jähzorn, Gesetz) bleibt.
+- **Erinnerung:** eine Zahl `mag` (−100 bis 100, halbiert sich in 7 Spieltagen) und der letzte Vorfall. Nur wer dich erkennen kann (sah, bis 25 m), mag dich nach einer Tat weniger (−10 × Schwere); bedroht −40, beraubt −60, freundliches Gespräch +5 (einmal am Tag), Bestechung +10 / abgelehnt −10.
+- **Freunde** (gleiche Arbeit, Kneipe, Wohnung; je Vierer, höchstens 9) erfahren es am nächsten Tag zur Hälfte; ein Freund bis 30 m in Sicht mischt sich ein.
+- **Gerücht je Viertel** (0–100): +2 × Schwere je Sehendem (höchstens 20 je Tat); am nächsten Tag tragen es Benannte mit frischem Vorfall in die Viertel ihrer Wohnung, Arbeit und Kneipe; halbiert sich in 7 Tagen. Namenlose kennen dich dann vom Hörensagen (mag −20, Angst +10).
+- **Wahl am nächsten Läufer bis 3 m:** Ansprechen (`[freundlich]`/`[knapp]`/`[abweisend]`, bei Groll weicht er aus), Bedrohen und Geld her (gibt nach – steht 4 s, flieht dann, schweigt 7 Tage –, flieht, stellt sich, ruft die Polizei), Bestechen (Schwelle nach Gesetzestreue und Schwere dessen, was er sah; nimmt er, schweigt er 14 Tage). Ein Schweigender ruft bei einer neuen Tat nicht die Polizei (NPC I fragt nach). Raub bringt Schwarzgeld aus seinem Haushalt (5–40 / 20–120 / 50–300 DM nach Schicht), danach ist die Tasche bis morgen leer.
+- **Plaudern:** Läufer, die sich auf dem Gehweg begegnen, bleiben manchmal 8–20 s stehen (nie auf dem Übergang); eine Reaktion von NPC I beendet es.
+- **Benannte sichtbar:** Wer laut Plan zu Fuß unterwegs, draußen (Grün) oder beim Treffen ist, erscheint außer Sicht als Läufer und geht zu seinem Ziel bzw. bleibt am Ort; endet der Abschnitt, geht er ungesehen ab. Drinnen nennt sie der Zettel vor dem Laden.
 
 ### Paket 4 NPC I in Kürze (Bauzettel `docs/plan/bauzettel-npc-gd.md`, Fassung 2)
 - **Wahrnehmen:** Die Läufer (`fuss.js`, unverändert) sehen ein Ereignis bis zur Sichtweite seiner Art, ±100° um die Gehrichtung und nur ohne Hauswand dazwischen (Grundrisse aus `haeuser.json`), nachts × 0,6; sie hören es bis zur Hörweite, durch Wände halb so weit. Ereignisse: Überfall am Laden (Punkt vor der Ladentür), Schutzgeld, Überfall auf den Spieler, Streit und Gefahr (Probe), Panik.
@@ -38,6 +48,16 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Geld- und Wirtschaftsprüfung in allen Läufen 0 (kein Pfennig aus dem Nichts).
 - Zweiter Prüfer: 31 Befunde, 9 grüne Fehlervarianten – behoben, als A markiert oder unten als Frage (Bauzettel, Abschnitt „Zweiter Prüfer“). Neuer Fehler **F67** (Prüfung nur im eingeschwungenen Zustand, Spielstart nicht geprüft).
 
+## Gemessen (Prüfung NPC II, 26.11.2026)
+- Überfall an der belebtesten Stelle am Markt (faktor 3): 3 Zeugen → 3 Beförderte, keiner ohne Kontakt (105 Läufer); Gerücht in der Altstadt 18, sonst 0; am nächsten Tag in 2 Viertel getragen; nach 7 Tagen die Hälfte.
+- Ansprechen, mag +50, jähzornig: freundlich rund 72 %; mag −60, ängstlich: abweisend 56 %, ausweichen 25 %. Bedrohen, ängstlich: nachgeben 62 %, fliehen 23 %, melden 12 %; mutig und jähzornig (Geld her): stellt sich 61 %.
+- Raub: 327 Raube mit Nachgeben über drei Gegenden (einfach 221, arm 91, wohlhabend 15), Beute immer im Rahmen und genau aus dem Haushalt; Bestechen 300 Fälle genau nach der Schwelle; Geld-Prüfung 0.
+- Plaudern: im Mittel 3,7 % der Läufer am Markt (`p_fremd` 0,06 → 7,7 %, 0,04 → 7,0 %, 0,02 → 5,5 %, 0,01 → 3,7 %).
+- Benannte sichtbar: am belebtesten Grün (G:38) 15–17 Uhr 10 Auftritte in 2 Spielstunden, höchstens 7 zugleich; in der ganzen Stadt sind zu jeder Stunde nur 0–21 Benannte zu Fuß unterwegs.
+- Freunde: im Mittel 5,5 je Benanntem, höchstens 9.
+- Probe-Spieldatei: Benannte zählen bei der Zahl der Läufer um den Spieler mit (sie sind Leute auf der Straße); am Markt um 15 Uhr sind bis 8 der rund 36 Läufer Benannte, die Namenlosen in der Nähe also etwas weniger. Die Ladetests NPC I und Geld warteten bzw. zählten deshalb falsch: NPC I wartet jetzt bis 900 s auf Zuschauer und vor dem Kiosk-Überfall auf jemanden bis 20 m (Vorbedingung, F69), Geld kennt die neuen Punkte „Test: Leute II – …“ – beide wieder ok, die Prüfkriterien sind unverändert.
+- Zweiter Prüfer: 24 Befunde, 15 von 18 eigenen Fehlervarianten grün – behoben oder unten als Frage; danach 56 von 56 Gegenproben rot. Neuer Fehler **F69** (Vorher-Stand als Verweis, verworfene Ereignisse, leere Fälle).
+
 ## Gemessen (Prüfung NPC I, 25.11.2026)
 - Wahrnehmung: in 334 Ereignissen an 5 Stellen × 3 Uhrzeiten für jeden Läufer selbst nachgerechnet – 0 reagierten, ohne wahrnehmen zu können, 0 fehlten.
 - Langlauf (alle Typen gemischt, 5 Stellen × 3 Uhrzeiten): beim Überfall am Laden fliehen 46 % der Wahrnehmenden, 22 % rufen die Polizei, 18 % schauen, 8 % gaffen, 3 % mischen sich ein; beim Streit ignorieren 33 %, schauen 18 %, gaffen 16 %, mischen sich ein 19 %, fliehen 10 %; bei „Gefahr“ fliehen 38 %, schauen 42 %.
@@ -50,9 +70,12 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 
 ## Probe-Spieldatei bauen und prüfen
 - Bauen: `GAMEDESIGN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/gd-arb --aus dist/der-block-karte3-probe-gamedesign.html` (rund 30 s; `wirtschaft_daten.py` nur, wenn Bevölkerung oder Läden neu sind).
-- Prüfen: `node test/k3-geld.cjs` (5 s); `node test/k3-wirtschaft.cjs` (rund 6 min); `node test/k3-lieferwagen.cjs --ohne-gegenproben` (rund 35 s); `node test/k3-betriebe.cjs --ohne-gegenproben` (rund 25 s; mit Gegenproben rund 25 min, im Hintergrund); `node test/k3-npc.cjs --ohne-gegenproben` (rund 35 s; mit Gegenproben rund 15 min, im Hintergrund); aus einem Arbeitsordner `node test/k3-geld-welt.cjs`, `k3-wirtschaft-welt.cjs`, `k3-lieferwagen-welt.cjs`, `k3-betriebe-welt.cjs`, `k3-npc-welt.cjs` (alle ok, 25.11., Lauf 5).
+- Prüfen: `node test/k3-geld.cjs` (5 s); `node test/k3-wirtschaft.cjs` (rund 6 min); `node test/k3-lieferwagen.cjs --ohne-gegenproben` (rund 35 s); `node test/k3-betriebe.cjs --ohne-gegenproben` (rund 25 s; mit Gegenproben rund 25 min, im Hintergrund); `node test/k3-npc.cjs --ohne-gegenproben` (rund 35 s; mit Gegenproben rund 15 min, im Hintergrund); `node test/k3-npc2.cjs --ohne-gegenproben` (rund 10 s; mit Gegenproben rund 7 min); aus einem Arbeitsordner `node test/k3-geld-welt.cjs`, `k3-wirtschaft-welt.cjs`, `k3-lieferwagen-welt.cjs`, `k3-betriebe-welt.cjs`, `k3-npc-welt.cjs`, `k3-npc2-welt.cjs` (Stand siehe Abschnitt „Läufe“).
 
 ## Was der Projektinhaber ansehen soll (Probe-Spieldatei, H → „Neu zum Testen“)
+- **„Test: Leute II – Markt (ansprechen, bedrohen, bestechen)“** – warten, bis jemand bis 3 m herankommt, dann Entwickler-Menü „Leute II (Probe)“ → Ansprechen / Bedrohen / Geld her / Bestechen 20–100 DM. Der Zettel rechts unten zeigt, wer er jetzt ist (Benannter N…, Vorbild, ab wann sein Plan gilt), was er von dir hält und das Gerücht im Viertel. Danach „Betriebe (Probe)“ → Überfall am Kiosk: Zeugen werden Benannte, das Gerücht steigt; „1 Spieltag vorspulen“ trägt es in andere Viertel.
+- **„Test: Leute II – Benannte im Grün (15 Uhr)“** – im Menü „Uhr auf 15:00“: Benannte kommen außer Sicht dazu (weißes Kästchen) und gehen, wenn ihr Plan es sagt. Hellblaue Kästchen: Leute, die plaudern.
+- Worauf achten: Sind die Antworten glaubhaft verteilt (ein Gegrollter weicht aus, ein Ängstlicher gibt nach)? Reicht „mag“ als eine Zahl? Plaudern zu oft oder zu selten (jeder 27. Läufer am Markt)? Sieht man Benannte zu selten, um sie wiederzuerkennen?
 - **„Test: Leute – Markt (Streit, Gefahr)“** – warten, bis Leute nah sind, dann Entwickler-Menü „Leute (Probe)“ → „Streit hier (laut)“: Kästchen über den Köpfen (gelb schaut/gafft, orange mischt sich ein, rot flieht, blau ruft Polizei); dann „Gefahr hier“: die meisten fliehen, Panik steckt an. Zettel rechts: was gerade los ist und die Werte des nächsten Läufers (Gruppe, Angst, Jähzorn, Gesetz).
 - **„Test: Leute – Überfall mit Zeugen (Kiosk)“** – „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“; danach zeigt der Zettel die Zeugen (sahen es, können dich beschreiben, wollen melden).
 - **„Test: Leute – Auto auf Leute zu“** – einsteigen (F), mit 20–50 km/h auf Leute auf dem Gehweg zu: sie springen auf die andere Seite des Gehwegs.
@@ -65,6 +88,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Alles Sichtbare ist Platzhalter (Kästen, Zettel, Schild); Aussehen, Namen und Bedienung legt der Projektinhaber fest.
 
 ## Offen / Fragen für den Schlussbericht
+- **NPC II:** (1) Raub nimmt das Geld aus dem Haushalt (`hh:<Haus>`) statt aus einer eigenen Tasche je Person – eigene Tasche (ein Topf mehr je Beförderten)? (2) Benannte sind auf der Straße selten (3 % der Einwohner, meist drinnen); soll man Beförderte gezielt wiedertreffen (z. B. sie öfter vor ihrem Haus zeigen)? (3) „Aus den Zahlen seines Hauses“ heißt hier Wohnung und Schicht vom Haus, Arbeit und Plan von einem Vorbild im Viertel; für die 285 wohlhabenden Häuser gibt es kein Vorbild dieser Schicht – wohlhabende Benannte anlegen? (4) Tiefe: „kennt dein Gesicht“, Hörensagen und Deckel beim Gerücht gehen etwas über „mag / mag nicht, letzter Vorfall“ hinaus – so lassen? (5) Wirkung der Erinnerung auf Preise und Läden ist nicht gebaut. (6) Sätze für Ansprechen, Bedrohen, Bestechen (Platzhalter `[freundlich]` …) vom Projektinhaber.
 - **NPC I:** (1) „Einmischen“ ist hingehen und stehen – soll es beruhigen, trennen, schimpfen sein (Sprüche vom Projektinhaber), beim Überfall auch angreifen (Kampf später)? (2) „Jung“ wirkt noch nicht; Alter hängt nicht an der Uhrzeit. (3) Ausweichen höchstens 1 m neben der Gehweglinie – Gehwege haben in den Daten keine Breite, ob dort Platz ist, ist nicht gemessen. (4) Zuschauer sind selten (Läufer-Dichte des Hauptspiels) – mehr Läufer an Plätzen und vor Läden? (5) Ladenpersonal (Benannte drinnen) als Zeuge eines Überfalls – Paket 6? (6) Wer durch eine Tür flieht, ist danach weg (Paket 5 könnte ihn als Benannten wiederkommen lassen).
 - **Betriebe:** (1) „Überfall leert die Kasse“ – hier nur der Tresen (höchstens 5 000 DM), das Geschäftsgeld bleibt; soll ein Überfall den Laden stärker treffen (ganze Kasse, dann eher Pleite)? (2) Preise eigener Betriebe sind hoch (Kneipe 270 000 DM, eine Bäckerei hätte 875 800 DM gekostet), weil Wirtschaft I hohe Spannen hat – Preise deckeln oder Wirtschaft I nachjustieren? (3) Kauf nur mit sauberem Geld: ohne Jobs (später) kommt sauberes Geld heute nur über den Entwickler-Knopf – so gewollt („erst arbeiten, dann kaufen“)? (4) Bank-, Post- und Gewerbe-Überfall als eigener Heist später? Tankstellen-Pächter erpressbar? (5) Verkauf des eigenen Betriebs, Leerstand selbst pachten, Personal und Preise im eigenen Laden? (6) Schutzgeld „groß“ (1 000 DM) trifft heute keinen Einzelladen.
 - **Lieferwagen:** Halten in zweiter Reihe; Ladezonen oder Rampen (L019, L031, L032 ohne Lkw); getrennte Lieferanten je Ware; Bäckerei früher (5–7 Uhr); Ausparken springt 2 m zur Spur.
@@ -75,7 +99,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 - Annahmen ohne Quelle (in den Bauzetteln mit **A** markiert).
 
 ## Nächstes Paket
-**Paket 5 – NPC II** (schlank nach dem Nachtrag 13:46): Beförderung Namenloser zu Benannten (Zeugen aus `npc.zeugen`, Angesprochene, Beraubte), Erinnerung der Benannten (mag / mag nicht, letzter Vorfall), Gerüchte als Zahl je Viertel, Ansprechen / Bedrohen / Bestechen als einfache Wahl (Sätze als Platzhalter), Leute untereinander; Benannte sichtbar. Hängt an `src/k3/npc.js` (Zeugenliste, Ereignis `zeuge_will_melden`, Profil je Läufer) und `src/k3/leute.js`. Danach Paket 6 (Polizei I: Zeuge geht melden).
+**Paket 6 – Polizei I** (schlank nach dem Nachtrag 13:46): Zeuge geht melden (Telefonzellen und Wache als Orte nach Vorbild, z. B. Reviere je Einwohner 1996), wer ihn aufhält oder einschüchtert, verhindert die Meldung (`npc2.schweigt(id)`, Zeugen-Einträge `will_melden`, Ereignis `zeuge_will_melden` aus NPC I und NPC II), Stufen wie GTA mit „Zeuge muss melden“, Streifen auf dem Spurnetz, Suche am letzten bekannten Ort, Beschreibung (`beschreibung` der Zeugen, `kennt` der Benannten). Danach Paket 7 (Polizei II: loswerden, Festnahme).
 
 ## Regeln, die sich bewährt haben (für die nächsten Läufe)
 1. Gegenproben als **Mutationen des Kerns** (F65) in einer eigenen Datei, je Regel mindestens eine; höchstens 2 gleichzeitig laufen lassen.
@@ -84,6 +108,7 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 4. Neue Kommentare nur auf eigene Zeile (F59).
 5. Szenen im Verkehr: erst messen, wie lange die Anfahrt wirklich dauert (Median/90 %), dann den Vorlauf setzen.
 7. **Ein Kern holt Abhängigkeiten über Übergaben, nicht über Pfade; eine Gegenprobe zählt nur, wenn der verfälschte Kern lädt** (F68). Der Test zeigt je Mutation, welche Prüfung rot wurde.
+8. **Vorher-Werte als Zahl kopieren, nicht als Verweis; wer in einer Schleife viele Ereignisse auslöst, nimmt eine eigene Welt (Grenze 200 je Spielminute); jeder Fall prüft zuerst, dass er etwas enthält** (F69). Wo die Welt keine Zeugen sicher liefert, die Liste bauen und über die Schnittstelle des Kerns geben (`verarbeite`).
 6. **Jede Regel auch am Spielstart (Tag 0) und am größten Fall der Daten prüfen; Grenzen auf beiden Seiten knapp; Langläufe über mindestens zwei volle Kreisläufe** (F67). Der Ladetest der Probe-Spieldatei startet am Tag 0 und findet so, was der Node-Test ab Tag 7 nicht sieht.
 
 ## Läufe
@@ -94,3 +119,4 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Plan, Entscheidunge
 | 3 | 25.11., 15:18–16:39 | 2b Lieferwagen | fertig, geprüft (10/10, 23 Gegenproben, Ladetest) |
 | 4 | 25.11., 18:18–19:47 | 3 Wirtschaft II (Betriebe) | fertig, geprüft (10/10, 52 Gegenproben, Ladetest) |
 | 5 | 25.11., 21:18–22:36 | 4 NPC I (Leute reagieren) | fertig, geprüft (10/10, 40 Gegenproben, Ladetest) |
+| 6 | 26.11., 00:17–01:31 | 5 NPC II (merken, Gerüchte, ansprechen, Benannte) | fertig, geprüft (10/10, 56 Gegenproben, Ladetest) |
