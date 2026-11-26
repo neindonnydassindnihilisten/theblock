@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-26T04:36:14+01:00",
  "letzter_auftrag": "2026-11-26-0318-gamedesign",
  "naechstes_paket": "7",
@@ -12,5 +12,6 @@
   5,
   6
  ],
- "notiz": "Lauf 7 fertig: Paket 6 Polizei I (Zeuge geht melden, Laden meldet, Aufhalten/Einschüchtern, Punkte und Stufen, Streifen auf dem Spurnetz, Suche am letzten Ort, Beschreibung) geprüft (10/10, 73 Gegenproben, Ladetest ok, Abnahme ohne Fehler). Nächstes: Paket 7 Polizei II. Offen: k3-npc-welt.cjs Kiosk-Fall rot (auch mit der Datei aus Lauf 6). Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "notiz": "Lauf 7 fertig: Paket 6 Polizei I (Zeuge geht melden, Laden meldet, Aufhalten/Einschüchtern, Punkte und Stufen, Streifen auf dem Spurnetz, Suche am letzten Ort, Beschreibung) geprüft (10/10, 73 Gegenproben, Ladetest ok, Abnahme ohne Fehler). Nächstes: Paket 7 Polizei II. Offen: k3-npc-welt.cjs Kiosk-Fall rot (auch mit der Datei aus Lauf 6). Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "start": "2026-11-26T06:18:39+01:00"
 }
