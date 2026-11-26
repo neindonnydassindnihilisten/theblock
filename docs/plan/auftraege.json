@@ -24631,6 +24631,55 @@
     "f6": "Kleinster Schritt: Probe-Spieldatei mit drei Sprungpunkten; nicht angefasst: verkehr.js, fahren.js, fuss.js, geld.js, fundament.js, Motor, Hauptspieldatei, claude/karte3."
    },
    "fehlt": "Anforderung 11: Blick des Projektinhabers in der Probe-Spieldatei"
+  },
+  {
+   "id": "2026-11-26-1223-gamedesign",
+   "zeit": "2026-11-26 12:23",
+   "eingetragen": "26.11.2026, 12:23",
+   "system": "oepnv",
+   "wortlaut": "Automatischer Gamedesign-Lauf 10 (Plan gamedesign-1125.md): Paket 9 ÖPNV II, erster Teil 9a – Einsteigen, Mitfahren mit Vorspulen, Fahrschein entwerten bzw. beim Fahrer kaufen, Kontrolleure, Schwarzfahren 60 DM (Bus). Straßenbahn und Taxi als 9b im nächsten Lauf.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Paket 9 ist das größte Paket (Straßenbahn, Taxi, Fahrschein und Kontrolleure, Mitfahren). Nach „lieber ein Paket fertig und geprüft als viel und halb“ geteilt: 9a Mitfahren im Bus (Kern src/k3/mitfahren.js auf ÖPNV I und Geld, oepnv.js/geld.js/verkehr.js unverändert), 9b Taxi und Straßenbahn auf demselben Mitfahren-Kern.",
+   "status": "in Arbeit",
+   "anforderungen": [],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Mitfahren: **echt mitfahren, mit Vorspulen** (Taxi, Bus, Bahn).",
+     "regel": "Im Bus echt mitfahren (Spieler sitzt im fahrenden Bus), Vorspulen springt zur Ankunft am gewählten Halt; Schwarzfahren möglich, Kontrolleure, 60 DM."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "erst Schnellreise zwischen Haltestellen (Preis nach Entfernung, mit Fahndung keine Fahrt); später eine echte Linie",
+     "regel": "Einsteigen und Aussteigen am Halt; Vorspulen (Schnellreise) nur ohne Fahndung."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Fahrer mit Ziel:** Auto kann ein Ziel haben (Parkplatz, Haltestelle, Ort), dort halten, Leute aus- und einsteigen lassen.",
+     "regel": "Einsteigen nur, wenn der Bus am Halt steht; der Bus bleibt das Auto des Verkehrs (ÖPNV I), Mitfahren liest nur und setzt den Spieler."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Über die Kreuzung führt für jede erlaubte Richtung ein eigener Bogen",
+     "regel": "Spieler fährt auf der Lage des Busses (Spuren und Bögen des Verkehrs); keine eigene Bahn."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Auftrag + Fahrstil + Zwischenhandlung je Auto | 3 | Taxi, Bus, Polizei, Verfolger",
+     "regel": "Der Bus behält seinen Auftrag „nächster Halt“; Mitfahren ändert ihn nicht (oepnv.js unverändert)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl",
+     "regel": "Zweiter Prüfer mit dieser Frage; jeder Befund ist ein Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: oepnv-daten.json (3 Linien, 26 Halte; je Halt Schild sx/sy auf der Bordsteinseite, ende, automat), spurnetz.json, geld-orte.json, preise.json (bus 3,2; kein Eintrag Schwarzfahren – 60 DM aus der Entscheidung 25.11. und BT-Drs. 13/490). Schnittstellen ÖPNV I: O.busse (modus, a, halt, runde, vsp, K.plan an/ab), O.lage_fern, O.setze, O.zurueck, O.scheine.",
+    "f2": "Annahmen im Bauzettel (je geprüft): Verkehr nimmt einen Wagen mit Spieler darin nie heraus (Blase d>260 bzw. steht>5 bei d>120, hängt>45 nur außer Sicht – Code verkehr.js); Hindernis Spieler wird erst ab a.d+0,5 gesucht (Körpermitte liegt hinter der Front); lage_fern liefert zur Planankunft genau „steht am Halt j“; Endhalte = Halt 0 und Wende-Halt (Feld ende).",
+    "f3": "Neues System auf ÖPNV I; Lehren: F22 (nichts auf der Spur, das der Verkehr nicht kennt – Mitfahren setzt keinen eigenen Wagen), F58 (Ladetest auf Daten der Seite), F65/F68/F72 (Mutationen, die laden und wirken), F70/F71 (Grenzen beidseitig, echte Stellen), F66 (Sollwerte in eigener Tabelle).",
+    "f4": "test/k3-mitfahren.cjs vor dem Kern (Ausgangswert art/karte3/mitfahren-ausgangswert.txt: Kern fehlt), Gegenproben test/k3-mitfahren-mutationen.cjs, Ladetest test/k3-mitfahren-welt.cjs.",
+    "f5": "Kein Bild an den Projektinhaber; Sprungpunkte „Test: Mitfahren – …“ in der Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: Bus-Mitfahren in der Probe; Taxi und Straßenbahn (9b) nicht. Nicht angefasst: oepnv.js, verkehr.js, geld.js, fahren.js, fuss.js, fundament.js, Motor, Hauptspieldatei, claude/karte3."
+   }
   }
  ]
 }

@@ -1,0 +1,12 @@
+=== Prüfung Mitfahren (test/k3-mitfahren.cjs) ===
+  ✗ M1 Einsteigen – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M2 Fahrschein – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M3 Mitfahren – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M4 Aussteigen – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M5 Endstation, Feierabend – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M6 Vorspulen – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M7 Kontrolle – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M8 Schwarzfahren lohnt nicht – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M9 Bus weg – Kern fehlt (src/k3/mitfahren.js)
+  ✗ M10 Gleichlauf, unberührt – Kern fehlt (src/k3/mitfahren.js)
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
