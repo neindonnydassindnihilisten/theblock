@@ -12,9 +12,9 @@
   const REGELN = {
     p_frei: 0.6, winken_m: 120, weg_max_m: 400, rand_m: 40, ende_m: 10, ein_m: 5, anruf_m: 3, erz_m: [110, 230], nah_m: 250, anfahrt_max_m: 450, anruf_s: 60,
     warte_s: 60, warte_ziel_s: 20, nachruecken_s: 300, grund_pf: 300, km_pf: 193, nacht_km_pf: 210, nacht: [22 * 3600, 6 * 3600], runden_pf: 10, faktor: 0.7,
-    fahndung_max: 1, langsam: 1, raus_m: 2, stand_n: 2, takt: 15, ziel_max_m: 300
+    fahndung_max: 1, langsam: 1, raus_m: 2, stand_n: 2, takt: 15, ziel_max_m: 300, puffer_m: 8, brems: 2.5
   };
-  const MARKE = 'taxi';
+  const MARKE = 'taxi', STAND = 'taxistand';
 
   class Taxi {
     constructor(o) {
@@ -40,6 +40,11 @@
         this.zielliste.push({ id: 'V' + i, name: v.n, x: cx, y: cy, kand: L.slice(0, 40).map(p => p.id) });
       }
       this.stand_daten = o.staende || [];
+      // je Richtung die Spur am Bordstein (rechts in Fahrtrichtung: größter Abstand zur Seite (−sin, cos) der ersten Spur)
+      this.rechts = new Map();
+      for (const r of V.N.richtungen) { const L0 = V.seg.get('S' + r.id + '_' + r.spuren[0].i).L, q0 = this.lage_auf(L0, Math.min(5, L0.l / 2)); let best = r.spuren[0].i, bw = -Infinity;
+        for (const sp of r.spuren) { const L = V.seg.get('S' + r.id + '_' + sp.i).L, q = this.lage_auf(L, Math.min(5, L.l / 2)), w = (q.x - q0.x) * -Math.sin(q0.w) + (q.y - q0.y) * Math.cos(q0.w); if (w > bw) { bw = w; best = sp.i; } }
+        this.rechts.set(r.id, best); }
     }
     static innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
     // Stände an den Halten „Bahnhof“ und „Markt“ der Buslinien (gleich in Test und Probe – F58)
@@ -81,7 +86,8 @@
       const V = this.V, s = V.seg.get(a.seg), parks = this.haltBei(p, a.l);
       if (s.art === 'spur' && a.frei !== null) { const r = V.weg(V.N.boegen[a.frei].nach[0], p.richtung); return r ? [a.frei].concat(r) : null; }
       const r = this.richtung_von(a);
-      if (r === p.richtung && (s.art === 'bogen' || a.d < parks - 8)) return [];
+      const puffer = Math.max(this.R.puffer_m, a.v * a.v / (2 * this.R.brems) + 5);       // ruhig bremsen bis zum Platz (zweiter Prüfer: 8 m bei 50 km/h war eine Vollbremsung)
+      if (r === p.richtung && (s.art === 'bogen' || a.d < parks - puffer)) return [];
       if (r === p.richtung) { for (const bid of s.raus) { const w = V.weg(V.N.boegen[bid].nach[0], p.richtung); if (w) return [bid].concat(w); } return null; }
       return V.weg(r, p.richtung);
     }
@@ -113,12 +119,13 @@
     }
     winken() {
       const g = this.sperre(); if (g) return { ok: false, grund: g };
-      if (this.taxis.some(t => t.quelle !== 'stand' && t.kunde && t.zustand !== 'weg')) return { ok: false, grund: 'schon_gerufen' };
+      if (this.ruf || this.taxis.some(t => t.quelle !== 'stand' && t.kunde && t.zustand !== 'weg')) return { ok: false, grund: 'schon_gerufen' };
       const s = this.welt.spieler, V = this.V, P = this.platz_bei(s.x, s.y); if (!P.length) return { ok: false, grund: 'kein_platz' };
       let best = null;
       for (const a of V.autos) {
         if (!this.frei(a)) continue; const q = V.lage(a); if (Math.hypot(q.x - s.x, q.y - s.y) > this.R.winken_m || !this.sichtbar(q)) continue;
-        for (const p of P.slice(0, 4)) { const w = this.weg_fuer(a, p); if (!w) continue; const m = this.weg_laenge(a.seg, a.d, w, p, a.l); if (m <= this.R.weg_max_m && (!best || m < best.m)) best = { a, p, w, m }; }
+        // je Taxi der nächste freie Platz beim Spieler, den es erreicht; unter den Taxis das mit dem kürzesten Fahrweg (erfahrungen.md 4: nach Fahrstrecke, nicht Luftlinie)
+        for (const p of P.slice(0, 4)) { const w = this.weg_fuer(a, p); if (!w) continue; const m = this.weg_laenge(a.seg, a.d, w, p, a.l); if (m > this.R.weg_max_m) continue; if (!best || m < best.m) best = { a, p, w, m }; break; }
       }
       if (!best) { this.z.kein_taxi++; return { ok: false, grund: 'kein_taxi' }; }
       this.beauftrage(best.a, best.p, best.w);
@@ -169,13 +176,14 @@
     }
     ziele() { return this.zielliste.map(z => ({ id: z.id, name: z.name })); }
     nacht_t(t) { const s = ((t % 86400) + 86400) % 86400; return s >= this.R.nacht[0] || s < this.R.nacht[1]; }
-    preis(m, nacht) { const R = this.R, roh = R.grund_pf + (nacht ? R.nacht_km_pf : R.km_pf) * m / 1000; return Math.round(roh / R.runden_pf) * R.runden_pf; }
+    // Taxameter: Grundpreis, dann je volle Teilstrecke (Weg, der 10 Pf kostet) ein Schritt – abgerundet (zweiter Prüfer: ein Zähler springt erst nach der vollen Teilstrecke)
+    preis(m, nacht) { const R = this.R, km = nacht ? R.nacht_km_pf : R.km_pf; return R.grund_pf + Math.floor(km * m / 1000 / R.runden_pf + 1e-9) * R.runden_pf; }
     spurAm(p) { let best = null, bd = Infinity; for (const s of this.jeR.get(p.richtung) || []) { const q = this.lage_auf(s.L, p.s), dd = Math.hypot(q.x - p.x, q.y - p.y); if (dd < bd) { bd = dd; best = s; } } return best; }
     // Taxi am Platz in den Verkehr setzen (an derselben Stelle der nächsten Spur); null, wenn kein Platz dazu
     los(t) {
       const V = this.V, p = this.pid.get(t.platz), s = this.spurAm(p), pos = Math.min(this.haltBei(p, 4.6), s.L.l - 0.5);
       if (!V.platzFrei(s.id, pos, 0)) return null;
-      if (V.belegt.get(t.platz) === MARKE) V.belegt.delete(t.platz);
+      if (V.belegt.get(t.platz) === MARKE) { if (t.stand) V.belegt.set(t.platz, STAND); else V.belegt.delete(t.platz); }       // Taxistand bleibt für andere gesperrt (StVO Zeichen 229)
       const a = V.neu(s.id, pos, { v: 0, klasse: 'taxi', typ: 'taxi' }); this.frei_nr.set(a.nr, false); t.a = a;
       if (t.stand) { const st = this.staende.find(x => x.id === t.stand); if (st) st.leer_seit.set(t.platz, this.jetzt()); t.stand = null; }
       return a;
@@ -186,13 +194,15 @@
       const t = f.taxi, V = this.V, von = this.pid.get(t.platz);
       const zp = Z.kand.map(id => this.pid.get(id)).find(p => p.id !== t.platz && !V.belegt.has(p.id) && Math.hypot(p.x - von.x, p.y - von.y) > this.R.rand_m);
       if (!zp) return { ok: false, grund: 'ziel_voll' };
+      if (this.G && this.bar() < this.R.grund_pf) return { ok: false, grund: 'kein_geld' };     // ohne den Grundpreis in der Tasche fährt keiner los (zweiter Prüfer: sonst Fahren ohne Geld ohne Ende)
+      const sp0 = this.spurAm(von), w = this.weg_fuer({ seg: sp0.id, d: Math.min(this.haltBei(von, 4.6), sp0.L.l - 0.5), frei: null, l: 4.6, v: 0 }, zp); if (!w) return { ok: false, grund: 'kein_weg' };
       const a = this.los(t); if (!a) return { ok: false, grund: 'kein_platz_zum_losfahren' };
-      const w = this.weg_fuer(a, zp); if (!w) { V.entferne(a); t.a = null; V.belegt.set(t.platz, MARKE); return { ok: false, grund: 'kein_weg' }; }
       this.beauftrage(a, zp, w);
       t.zustand = 'faehrt'; t.platz = zp.id; f.zustand = 'faehrt'; f.ziel = Z.id; f.zielplatz = zp.id; f.m = 0; f.nacht = this.nacht_t(this.jetzt()); f.letzt = V.koerper(a); f.t0 = this.jetzt();
       this.z.fahrten++; this.melde('taxi_fahrt_beginn', { taxi: t.id, ziel: Z.id, platz: zp.id, nacht: f.nacht });
       this.setze_spieler(a); return { ok: true, ziel: Z.id, platz: zp.id };
     }
+    bar() { const B = this.G.stand('sp:bar'); return B ? B.s + B.w : 0; }
     setze_spieler(a) { const q = this.V.koerper(a), s = this.welt.spieler; s.x = q.x; s.y = q.y; s.blick = q.a; }
     raus_am(p) {                                                            // auf der Gehwegseite des Platzes (weg von der Spur)
       const s = this.spurAm(p), q = this.lage_auf(s.L, Math.min(p.s, s.L.l)), dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1, sp = this.welt.spieler;
@@ -209,12 +219,13 @@
       const f = this.fahrt; if (!f) return { ok: false, grund: 'keine_fahrt' }; const t = f.taxi;
       if (f.zustand === 'steht') { this.raus_am(this.pid.get(t.platz)); t.zustand = 'steht'; t.bis = this.jetzt() + this.R.warte_ziel_s * this.spielsek; const r = this.zahle(f, 'vor_abfahrt'); return Object.assign({ ok: true }, r); }
       const a = t.a; if (!a || a.v >= this.R.langsam) return { ok: false, grund: 'faehrt' };
+      const sg = this.V.seg.get(a.seg); if (sg.art !== 'spur' || this.rechts.get(sg.r) !== sg.i) return { ok: false, grund: 'nicht_am_rand' };   // nur aus der Spur am Bordstein (sonst stünde man auf der Nachbarspur)
       // unterwegs: neben dem Wagen raus (rechts), Taxi fährt frei weiter
       const q = this.V.koerper(a), sp = this.welt.spieler; sp.x = q.x - Math.sin(q.a) * this.R.raus_m * 1.2; sp.y = q.y + Math.cos(q.a) * this.R.raus_m * 1.2;
       this.gib_auto_frei(t);
       return Object.assign({ ok: true }, this.zahle(f, 'unterwegs'));
     }
-    gib_auto_frei(t) { const a = t.a, V = this.V; if (a) { if (a.parkziel && V.belegt.get(a.parkziel) === a.nr) V.belegt.delete(a.parkziel); a.parkziel = null; a.ziel = null; this.frei_nr.set(a.nr, true); } t.a = null; t.zustand = 'weg'; }
+    gib_auto_frei(t) { const a = t.a, V = this.V; if (a) { if (a.parkziel && V.belegt.get(a.parkziel) === a.nr) V.belegt.delete(a.parkziel); a.parkziel = null; a.ziel = null; a.weg = a.frei !== null ? [a.frei] : []; this.frei_nr.set(a.nr, true); } t.a = null; t.zustand = 'weg'; }
     vorspulen() {
       const f = this.fahrt; if (!f || f.zustand !== 'faehrt') return { ok: false, grund: 'keine_fahrt' };
       if (this.fahndung() > 0) return { ok: false, grund: 'fahndung' };
@@ -241,6 +252,7 @@
       // frei oder besetzt: einmal je Taxi im Verkehr (eigener Zufallsstrang, feste Reihenfolge)
       for (const a of V.autos) if (a.klasse === 'taxi' && !this.frei_nr.has(a.nr)) this.frei_nr.set(a.nr, this.zufall.zahl() < R.p_frei);
       if (this.frei_nr.size > 600) { const da = new Set(V.autos.map(a => a.nr)); for (const k of [...this.frei_nr.keys()]) if (!da.has(k)) this.frei_nr.delete(k); }
+      if (this.ruf && (this.fahrt || this.gesperrt())) { this.ruf = null; this.melde('taxi_kein', { wie: 'abgebrochen' }); }
       if (this.ruf) { if (t > this.ruf.bis) { this.ruf = null; this.z.kein_taxi++; this.melde('taxi_kein', { wie: 'anruf' }); } else this.anfahrt(); }
       for (const x of this.taxis) {
         if (x.zustand !== 'steht' || x.quelle === 'stand' || t < x.bis) continue;
@@ -253,7 +265,7 @@
         if (this.taxis.some(x => x.zustand === 'steht' && x.platz === id)) continue;
         const seit = st.leer_seit.get(id); if (seit === undefined) { st.leer_seit.set(id, t); continue; }
         const b = V.belegt.get(id), p = this.pid.get(id);
-        if (t - seit >= R.nachruecken_s && (b === undefined || b === 'fest') && !this.sichtbar(p)) { this.stelle(id, 'stand', st.id); st.leer_seit.delete(id); this.z.nachgerueckt++; }
+        if (t - seit >= R.nachruecken_s && (b === undefined || b === 'fest' || b === STAND) && !this.sichtbar(p)) { this.stelle(id, 'stand', st.id); st.leer_seit.delete(id); this.z.nachgerueckt++; }
       }
       if (this.taxis.length > 80) this.taxis = this.taxis.filter(x => x.zustand !== 'weg');
     }
@@ -265,9 +277,9 @@
           const f = this.fahrt; x.zustand = 'steht'; x.quelle = 'ziel'; x.bis = t + this.R.warte_ziel_s * this.spielsek; this.raus_am(this.pid.get(x.platz)); this.zahle(f, 'ziel');
         } else { x.zustand = 'steht'; x.bis = t + this.R.warte_s * this.spielsek; this.z.gekommen++; this.melde('taxi_haelt', { taxi: x.id, platz: x.platz }); }
       } else {                                                              // vom Verkehr entfernt (hing, Blase): weg
-        if (V.belegt.get(x.platz) === a.nr) V.belegt.delete(x.platz);
+        if (V.belegt.get(x.platz) === a.nr) V.belegt.delete(x.platz); V.geparkt.delete(a.nr);
         this.z.verloren++; x.a = null; x.zustand = 'weg';
-        if (this.fahrt && this.fahrt.taxi === x) this.zahle(this.fahrt, 'verloren');
+        if (this.fahrt && this.fahrt.taxi === x) { const q = this.fahrt.letzt, sp = this.welt.spieler; if (q) { sp.x = q.x - Math.sin(q.a) * this.R.raus_m * 1.2; sp.y = q.y + Math.cos(q.a) * this.R.raus_m * 1.2; } this.zahle(this.fahrt, 'verloren'); }
       }
     }
     // ---------- zum Zeichnen, Prüfung, Gleichlauf ----------

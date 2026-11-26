@@ -693,6 +693,29 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _h = next(h for L in D['k3oe']['linien'] for h in L['halte'] if h['id'] == _hid); _x, _y, _b = _halt_punkt(_h)
         _mp.append(dict(n=_n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_MS + 'Hier: ' + _was, fehlt=_MF))
     D['orte'][1:1] = _mp
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
+    # Taxi, ÖPNV II Teil 9b (Auftrag 2026-11-26-1523-gamedesign): Kern und Probe auf Verkehr, Geld, Polizei I (Zellen) und ÖPNV I (Halte); drei Sprungpunkte „Test: Taxi – …“
+    KERN += '\n' + open('src/k3/taxi.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/taxi_probe.js').read()
+    _TS = ('Taxi (Probe, ÖPNV II Teil 9b): Entwickler-Menü (H) → „Taxi (Probe)“. Winken: ein freies Taxi (heller Kasten auf dem Dach) in Sicht bis 120 m hält an einem Bordsteinplatz bis 40 m bei dir; '
+           'Taxi rufen an einer Telefonzelle (graue Säule, bis 3 m): die Zentrale schickt eins, es kommt außer Sicht in den Verkehr und hält nahe der Zelle; Taxistand am Bahnhof und am Markt (je zwei Taxis). '
+           'Einsteigen bis 5 m, Ziel wählen (Viertel oder Stand), losfahren: du fährst echt mit (Figur im Taxi), Zähler 3,00 DM + 1,93 DM je km (22–6 Uhr 2,10 DM); aussteigen, wenn das Taxi steht oder langsam ist; '
+           'vorspulen bis zum Ziel (nur ohne Fahndung). Ab Fahndungsstufe 2 hält kein Taxi. Bezahlt wird bar (Schwarzgeld zuerst); reicht es nicht, bleibt die Forderung offen. Zettel rechts. ')
+    _TF = 'Straßenbahn: Paket 9c; Fahrer als Figur, Sicht hinten im Taxi, Taxameter als Bild, Wartezeit-Tarif, Halten in der Spur an Hauptstraßen: später; Aussehen und Bedienung: Platzhalter.'
+    _tp = []
+    _hb = next(h for L in D['k3oe']['linien'] for h in L['halte'] if h['anker'] == 'Bahnhof')
+    _x, _y, _b = _halt_punkt(_hb)
+    _tp.append(dict(n='Test: Taxi – Stand am Bahnhof', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_TS + 'Hier: Halt am Bahnhof; der Taxistand liegt rund 25–30 m daneben. Bis 5 m an ein stehendes Taxi, einsteigen, Ziel wählen, losfahren (oder vorspulen). Nach 5 Spielminuten rückt ungesehen ein neues Taxi nach.', fehlt=_TF))
+    _PK = D['k3v']['netz']['parken']
+    def _nn(x, y): return min(math.dist((x, y), (q['x'], q['y'])) for q in _PK)
+    _zc = sorted((t for t in D.get('k3p', {}).get('telefone', []) if 10 < _nn(t[1], t[2]) <= 35), key=lambda t: math.dist((t[1], t[2]), (_hb['sx'], _hb['sy'])))
+    if _zc:
+        _z = _zc[0]
+        _tp.append(dict(n='Test: Taxi – Telefonzelle (Taxi rufen)', x=round(_z[1] + 1.5, 1), z=round(_z[2], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_TS + 'Hier: Telefonzelle nahe dem Bahnhof mit Bordsteinplätzen in der Nähe. „Taxi rufen“, warten (im Mittel rund 1 echte Minute), einsteigen. An Zellen ohne Bordsteinplatz bis 40 m (rund jede fünfte, an Hauptstraßen) kommt kein Taxi.', fehlt=_TF))
+    _hw = next(h for L in D['k3oe']['linien'] for h in L['halte'] if h['id'] == 'L2-H05')
+    _x, _y, _b = _halt_punkt(_hw)
+    _tp.append(dict(n='Test: Taxi – Straßenrand (winken)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_TS + 'Hier: Straße am Bahnhof mit Verkehr. Warte, bis ein freies Taxi (heller Kasten auf dem Dach) zu sehen ist, dann „Taxi winken“. Rund 8 % der Autos sind Taxis, gut die Hälfte davon frei.', fehlt=_TF))
+    D['orte'][1:1] = _tp
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
