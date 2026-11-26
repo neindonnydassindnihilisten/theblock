@@ -121,13 +121,13 @@
       for (const b of this.busse) {
         if (!dienst) {                                                      // Betriebsschluss: ein naher Bus fährt noch bis zum nächsten Halt, steht dort und verschwindet erst außer Sicht
           // (im Blick fährt er leer seine Linie weiter bis zum nächsten Halt – nie als Auto ohne Ziel, das in Gassen abbiegt)
-          if (b.modus === 'nah') { b.a.dienst = false; if (b.halt !== null && t >= Math.max(b.t_an + this.R.halt_s * this.spielsek, b.ab_plan)) { if (!this.sichtbar(V.lage(b.a))) { V.entferne(b.a); b.a = null; b.halt = null; b.modus = 'fern'; } else { this.abfahrt(b, t); continue; } } else continue; }
+          if (b.modus === 'nah') { b.a.dienst = false; if (b.halt !== null && t >= Math.max(b.t_an + this.R.halt_s * this.spielsek, b.ab_plan)) { if (!this.sieht_a(b.a)) { V.entferne(b.a); b.a = null; b.halt = null; b.modus = 'fern'; } else { this.abfahrt(b, t); continue; } } else continue; }
           if (b.modus !== 'aus') { b.modus = 'aus'; b.vsp = 0; b.puffer = null; this.z.depot++; } continue; }
         if (b.modus === 'aus') b.modus = 'fern';
         if (b.modus === 'nah') {
           b.a.dienst = true;
           const a = b.a, q = V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y);
-          if (d > R.weg_m && !this.sichtbar(q)) { V.entferne(a); this.zurueck(b, t, 'entfernt'); continue; }
+          if (d > R.weg_m && !this.sieht_a(a)) { V.entferne(a); this.zurueck(b, t, 'entfernt'); continue; }
           if (b.halt !== null && t >= Math.max(b.t_an + R.halt_s * this.spielsek, b.ab_plan)) this.abfahrt(b, t);
           continue;
         }
@@ -135,10 +135,17 @@
         const q = this.lage_fern(b, t); if (!q) continue;
         if (q.steht && b.K.halte[q.halt].ende && b.vsp > 0) { const key = q.runde + ':' + q.halt; if (b.puffer !== key) { const P = b.K.plan, i = q.halt; const puffer = (i === 0 ? P.U - P.an[0] : P.ab[i] - P.an[i]) - R.halt_s * this.spielsek; b.vsp = Math.max(0, b.vsp - puffer); b.puffer = key; } }
         const d = Math.hypot(q.x - sp.x, q.y - sp.y);
-        if (q.steht) { if (d <= R.erz_m[1] && !this.sichtbar(q) && V.platzFrei(q.seg, q.d, 0)) this.setze(b, q, t, true); }
-        else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sichtbar(q)) { const v = V.seg.get(q.seg).v0 * R.v_start; if (V.platzFrei(q.seg, q.d, v)) this.setze(b, q, t, false, v); }
+        if (q.steht) { if (d <= R.erz_m[1] && !this.sieht_q(q) && V.platzFrei(q.seg, q.d, 0)) this.setze(b, q, t, true); }
+        else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q)) { const v = V.seg.get(q.seg).v0 * R.v_start; if (V.platzFrei(q.seg, q.d, v)) this.setze(b, q, t, false, v); }
       }
     }
+    // Ist ein Teil des Wagens im Blick? Nase, Mitte und Heck – nicht nur die Nase (Gesamtprüfung Lauf 13, F75: Busse und Bahnen erschienen mit dem Heck im Blick)
+    sieht_q(q) {
+      const L = this.V.seg.get(q.seg).L, l = this.R.bus_l, p0 = this.lage_auf(L, 0), p1 = this.lage_auf(L, Math.min(1, L.l)), n = Math.hypot(p1.x - p0.x, p1.y - p0.y) || 1;
+      for (const d of [q.d, q.d - l / 2, q.d - l]) { const p = d >= 0 ? this.lage_auf(L, d) : { x: p0.x - (p1.x - p0.x) / n * -d, y: p0.y - (p1.y - p0.y) / n * -d }; if (this.sichtbar(p)) return true; }
+      return false;
+    }
+    sieht_a(a) { const q = this.V.lage(a), k = this.V.koerper(a); return this.sichtbar(q) || this.sichtbar(k) || this.sichtbar({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }); }
     weg_ab(K, i, q) {                                                       // restliche Bögen des Abschnitts i ab dem Stück q, dazu der Rechts-Bogen am nächsten Halt
       const S = K.st[i], j = q ? S.indexOf(q) : 0, w = K.daten.wege[i].slice(Math.ceil(j / 2)), n = this.halte.get(K.halte[(i + 1) % K.plan.m].id);
       if (n.rechts !== null) w.push(n.rechts);
@@ -148,7 +155,7 @@
     setze(b, q, t, steht, v = 0) {
       const V = this.V, K = b.K, w = steht ? null : this.weg_ab(K, q.abschnitt, q.stueck);
       // fahrend gleich in die Spur, aus der der nächste Bogen geht (sonst muss der Verkehr kurz vor der Kreuzung wechseln und plant notfalls ohne Bus-Regeln neu)
-      if (w && w.length) { const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg); if (s0.art === 'spur' && b0.von[0] === s0.r && b0.von[1] !== s0.i) { const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); q = Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) }); const p = V3lage(this, q); if (!V.platzFrei(q.seg, q.d, v) || this.sichtbar(p)) return false; } }
+      if (w && w.length) { const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg); if (s0.art === 'spur' && b0.von[0] === s0.r && b0.von[1] !== s0.i) { const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); q = Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) }); const p = V3lage(this, q); if (!V.platzFrei(q.seg, q.d, v) || this.sieht_q(q)) return false; } }
       const a = V.neu(q.seg, q.d, { v: steht ? 0 : v, klasse: 'gross', laenge: this.R.bus_l, typ: 'bus', wunsch: steht ? 0 : undefined });
       a.bus = b.id; a.linie = K.id; a.dienst = true; a.runde = q.runde; b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch; b.a = a; b.modus = 'nah'; b.runde = q.runde; this.z.erschienen++;
       if (steht) { a.am_halt_erschienen = true; if (q.halt === 0) { b.runde += K.plan.U; a.runde = b.runde; }   // am Endhalt 1 steht ein Bus nur am Ende seiner Runde: er fährt die nächste

@@ -32,6 +32,8 @@ const SOLL = { takt: 3600, halt_echt: 8, wende_echt: 20, faktor: 0.7, spielsek: 
 const HALT = SOLL.halt_echt * SOLL.spielsek, WENDE = SOLL.wende_echt * SOLL.spielsek;
 // Sicht des Tests (wie k3sicht im Motor, Kamera hinter der Figur): alles bis 60 m, nach vorn ±60° bis 240 m
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
+// Gesamtprüfung Lauf 13 (F75): im Blick ist ein Wagen, sobald Nase, Mitte oder Heck im Blick sind – nicht nur die Nase (V.lage)
+function sieht_wagen(V, a, s) { const q = V.lage(a), k = V.koerper(a); return sicht(q, s) || sicht(k, s) || sicht({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }, s); }
 const kopie = () => JSON.parse(JSON.stringify(OD0));             // jede Welt eigene Daten (F71)
 
 // ---------- eigener Fahrplan aus den Daten (Stücke, Fahrzeiten) ----------
@@ -186,7 +188,7 @@ function langlauf(ort, stunde, saat, sek) {
       if ([s.a, s.b].some(x => x && busse(V).some(a => a.nr === x[0]))) { M.stoss_bus++; const a = busse(V).find(a => [s.a, s.b].some(x => x && x[0] === a.nr)), Ld = OD0.linien.find(l => l.id === a.linie), bid = +String(s.a[1]).slice(1); (M.stoss_det = M.stoss_det || []).push(JSON.stringify(s) + ' Bus ' + a.bus + ' Abschnitt ' + a.abschnitt + ' Bogen im Linienweg: ' + Ld.wege.some(w => w.includes(bid)) + ' ziel ' + a.ziel + ' weg ' + a.weg.slice(0, 3)); } }
     // neue Busse jede Runde ansehen (im selben Bild, in dem sie erscheinen)
     for (const a of V.autos) if (a.typ === 'bus' && !da.has(a.nr)) { const q = V.lage(a), d = Math.hypot(q.x - W.spieler.x, q.y - W.spieler.y); da.set(a.nr, { a, steht: 0, halte: [], seit: W.uhr.t, zuletzt: null, lage: q }); M.erschienen++; M.gesehen.add(a.bus);
-      if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (d > SOLL.erz[1] + 15) M.zu_nah.push('zu weit ' + Math.round(d)); if (sicht(q, W.spieler)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
+      if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (d > SOLL.erz[1] + 15) M.zu_nah.push('zu weit ' + Math.round(d)); if (sieht_wagen(V, a, W.spieler)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
     if (k % 3) continue;
     const jetzt = busse(V), sp = W.spieler, t = W.uhr.t;
     const dayt = t % 86400; if ((dayt < SOLL.von - 60 || dayt > SOLL.bis + 3600) && jetzt.some(a => a.dienst !== false)) M.nacht_bus++;
@@ -195,8 +197,8 @@ function langlauf(ort, stunde, saat, sek) {
       const q = V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y), seg = V.seg.get(a.seg);
       let z = da.get(a.nr);
       if (!z) { z = { a, steht: 0, halte: [], seit: t, zuletzt: null, lage: q }; da.set(a.nr, z); M.erschienen++; M.gesehen.add(a.bus);
-        if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (d > SOLL.erz[1] + 15) M.zu_nah.push('zu weit ' + Math.round(d)); if (sicht(q, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
-      z.lage = q; z.a = a; z.sichtbar = sicht(q, sp); z.seg = a.seg; z.d = a.d; if (a.abschnitt !== undefined && a.v > 0.3) z.abschnitt = a.abschnitt;
+        if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (d > SOLL.erz[1] + 15) M.zu_nah.push('zu weit ' + Math.round(d)); if (sieht_wagen(V, a, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
+      z.lage = q; z.a = a; z.sichtbar = sieht_wagen(V, a, sp); z.seg = a.seg; z.d = a.d; if (a.abschnitt !== undefined && a.v > 0.3) z.abschnitt = a.abschnitt;
       if (seg.art === 'spur' && SOLL.kl.indexOf(N.richtungen[seg.r].kl) < 0 && a.dienst !== false) M.wohn.push(a.bus + ' auf ' + N.richtungen[seg.r].kl);
       if (seg.art === 'spur' && a.dienst !== false && !RL.get(a.linie).has(seg.r)) M.abseits.push(a.bus + ' auf ' + seg.r);
       // am Halt? (Lage auf der Halt-Richtung, ≤ 3 m von der Haltlinie, Tempo < 0,3)

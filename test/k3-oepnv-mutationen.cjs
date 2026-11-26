@@ -15,9 +15,9 @@ module.exports = [
   ['O3 Verspätung darf negativ', 'b.vsp = Math.max(0, b.vsp - puffer);', 'b.vsp = b.vsp - puffer - 60;'],
   ['O4 erscheinen ab 60 m', 'erz_m: [110, 255],', 'erz_m: [60, 255],'],
   ['O4 erscheinen bis 300 m', 'erz_m: [110, 255],', 'erz_m: [110, 300],'],
-  ['O4 erscheinen im Blick', "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sichtbar(q))", "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1])"],
-  ['O4 am Halt im Blick', 'if (d <= R.erz_m[1] && !this.sichtbar(q) && V.platzFrei(q.seg, q.d, 0))', 'if (d <= R.erz_m[1] && V.platzFrei(q.seg, q.d, 0))'],
-  ['O4 entfernen im Blick', 'if (d > R.weg_m && !this.sichtbar(q)) { V.entferne(a);', 'if (d > 150) { V.entferne(a);'],
+  ['O4 erscheinen im Blick', "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q))", "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1])"],
+  ['O4 am Halt im Blick', 'if (d <= R.erz_m[1] && !this.sieht_q(q) && V.platzFrei(q.seg, q.d, 0))', 'if (d <= R.erz_m[1] && V.platzFrei(q.seg, q.d, 0))'],
+  ['O4 entfernen im Blick', 'if (d > R.weg_m && !this.sieht_a(a)) { V.entferne(a);', 'if (d > 150) { V.entferne(a);'],
   ['O5 fährt vor Plan', 'if (b.halt !== null && t >= Math.max(b.t_an + R.halt_s * this.spielsek, b.ab_plan)) this.abfahrt(b, t);', 'if (b.halt !== null && t >= b.t_an + R.halt_s * this.spielsek) this.abfahrt(b, t);'],
   ['O5 Halt nicht festgehalten', 'if (b.halt !== null) { a.v = 0; a.d = b.hold_d; a.steht = 0;', 'if (b.halt !== null) { a.steht = 0;'],
   ['O5 überspringt einen Halt', 'ziele(a, K, i) { const n = K.halte[(i + 1) % K.plan.m];', 'ziele(a, K, i) { const n = K.halte[(i + 2) % K.plan.m];'],
@@ -45,4 +45,6 @@ module.exports = [
   ['O7 Halt ohne Parkverbot', 'halt_frei_m: 15,', 'halt_frei_m: 0,'],
   ['O2 Rest in die Wende statt in die Fahrzeit', 'ab[i] = an[i] + (i === e ? WENDE : HALT); }', 'ab[i] = an[i] + (i === e ? WENDE + (dehn - 1) * fahr.reduce((a, b) => a + b, 0) / dehn : HALT); }'],
   ['O10 Zufall ohne Strang', 'b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch;', 'b.wunsch = steht ? 0.85 + 0.25 * Math.random() : a.wunsch;']
+  ['O4 nur die Nase geprüft (F75)', 'sieht_q(q) {\n', 'sieht_q(q) { return this.sichtbar(V3lage(this, q));\n'],
+  ['O4 Heck nicht geprüft (F75)', 'return this.sichtbar(q) || this.sichtbar(k) || this.sichtbar({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }); }', 'return this.sichtbar(q); }'],
 ];

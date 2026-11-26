@@ -32,6 +32,8 @@ const SOLL = { takt: 1800, halt_echt: 8, wende_echt: 20, wechsel_echt: 4, faktor
   wagen_l: 18.1, hinten_min: 7, vorn_rest: 20, preis: 320, automat_m: 3, ein_m: 4, spiegel_m: 4.76, automat: ['Nordtor', 'Bahnhof', 'Endstelle'], linie_m: [900, 1100], abstand_m: [180, 400], halt_tol: 0.5, sperre_echt: 90 };
 const HALT = SOLL.halt_echt * SOLL.spielsek, WENDE = SOLL.wende_echt * SOLL.spielsek, WECHSEL = SOLL.wechsel_echt * SOLL.spielsek;
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
+// Gesamtprüfung Lauf 13 (F75): im Blick ist ein Wagen, sobald Nase, Mitte oder Heck im Blick sind – nicht nur die Nase (V.lage)
+function sieht_wagen(V, a, s) { const q = V.lage(a), k = V.koerper(a); return sicht(q, s) || sicht(k, s) || sicht({ x: 2 * k.x - q.x, y: 2 * k.y - q.y }, s); }
 const kopie = o => JSON.parse(JSON.stringify(o));                     // jede Welt eigene Daten (F71)
 const L0 = TD0.linien[0];
 const V0 = new Verkehr(N, {});
@@ -166,8 +168,8 @@ function langlauf(h, stunde, saat, sek) {
     const ids = jetzt.map(a => a.bus); if (new Set(ids).size !== ids.length) M.doppelt.push(ids.join());
     for (const a of jetzt) {
       const q = V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); let z = Z.get(a.bus);
-      if (!z) { z = { halte: [], halt: null }; Z.set(a.bus, z); M.erschienen++; if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (sicht(q, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
-      z.a = a; z.lage = q; z.sicht = sicht(q, sp); z.t = t;
+      if (!z) { z = { halte: [], halt: null }; Z.set(a.bus, z); M.erschienen++; if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (sieht_wagen(V, a, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
+      z.a = a; z.lage = q; z.sicht = sieht_wagen(V, a, sp); z.t = t;
       if (k % 3 === 0) { M.lagen++; if (!GLEIS.has(a.seg)) M.neben.push(a.bus + ' auf ' + a.seg); if (a.klasse !== 'gross') M.neben.push(a.bus + ' Klasse ' + a.klasse); if (Math.abs(a.l - SOLL.wagen_l) > 0.01) M.neben.push(a.bus + ' Länge ' + a.l); }
       const x = halt_von(a);
       if (x && (!z.halt || z.halt.id !== x.id)) { if (z.halt) schliesse(z, a, t); z.halt = { id: x.id, an: t }; }
