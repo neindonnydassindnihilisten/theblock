@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-26T13:29:45+01:00",
  "letzter_auftrag": "2026-11-26-1223-gamedesign",
  "naechstes_paket": "9b",
@@ -15,5 +15,6 @@
   8,
   "9a"
  ],
- "notiz": "Lauf 10 fertig: Paket 9a Mitfahren im Bus (einsteigen, mitfahren, aussteigen, vorspulen, Fahrschein beim Fahrer, Kontrolleure 4 %, 60 DM) geprüft (10/10, 50 Gegenproben, Ladetest ok). Paket 9 geteilt (Wahl Lauf 10): nächstes Paket 9b Taxi und Straßenbahn auf src/k3/mitfahren.js. Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "notiz": "Lauf 10 fertig: Paket 9a Mitfahren im Bus (einsteigen, mitfahren, aussteigen, vorspulen, Fahrschein beim Fahrer, Kontrolleure 4 %, 60 DM) geprüft (10/10, 50 Gegenproben, Ladetest ok). Paket 9 geteilt (Wahl Lauf 10): nächstes Paket 9b Taxi und Straßenbahn auf src/k3/mitfahren.js. Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "start": "2026-11-26T15:18:20+01:00"
 }
