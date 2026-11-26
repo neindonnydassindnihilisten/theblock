@@ -265,7 +265,23 @@
     zustand() { const z = [this.fahndung.stufe, this.fahndung.punkte, this.melder.size, this.meldungen.length]; for (const u of this.einheiten) z.push(u.r === null ? -1 : u.r, u.d); return z; }
   }
 
-  const P3 = { Polizei, REGELN };
+  // Probelauf: fester Ablauf, gleich in Node und Browser (der Ladetest der Probe-Spieldatei vergleicht die Prüfsumme mit test/k3-polizei.cjs)
+  function probelauf(K3, N3, P3, Fuss, Blase, k3f, nd, pd, netz, beleg, viertel, wd, saat = 5) {
+    const W = new K3.Welt({ saat }); W.uhr.stelle(10);
+    const gegend = (x, y) => Blase.prototype.gegend.call({ viertel }, x, y);
+    const L = wd.laeden.filter(l => l.art === 'kiosk' && nd.laeden[l.id] && nd.laeden[l.id][2]).sort((a, b) => a.id < b.id ? -1 : 1)[0], T = nd.laeden[L.id];
+    W.spieler = { x: T[0], y: T[1], blick: 0 };
+    const V = { phasen: {}, zeit: 0, autos: [], fussHindernisse: [], querFrei: () => true, koerper: () => null };
+    const F = new Fuss(k3f, V, { zufall: W.zufall.strang('fuss'), blase: { beleg, gegend }, faktor: 3 }); W.melde_an('fuss', 'leute', F);
+    const n = new N3.Npc(F, { daten: nd, beleg, gegend, wuerfel: K3.wuerfel }); W.melde_an('npc', 'leute', n); n.verbinde(W);
+    const p = new P3.Polizei(F, n, { daten: pd, netz, wuerfel: K3.wuerfel, arten: N3.ARTEN, laeden: nd.laeden, merkmale: () => ({ kleidung: 'k0', auto: null }) }); W.melde_an('polizei', 'leute', p); p.verbinde(W);
+    W.laufe_echt(1);
+    W.ereignisse.melde('ueberfall_laden', { x: L.x, y: L.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: { laden: L.id } }); W.laufe_echt(5);
+    W.spieler = { x: T[0] + 50, y: T[1] + 50, blick: 0 }; W.laufe_echt(60);
+    return { summe: W.pruefsumme(), meldungen: p.meldungen.length, stufe: p.fahndung.stufe, melder: p.z.melder };
+  }
+
+  const P3 = { Polizei, REGELN, probelauf };
   if (typeof module !== 'undefined' && module.exports) module.exports = P3;
   else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Polizei3: P3 });
 })(typeof window !== 'undefined' ? window : globalThis);

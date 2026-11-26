@@ -596,6 +596,27 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
         _bx, _by = (_GP[_g38[0]][0] + _GP[_g38[1]][0]) / 2, (_GP[_g38[0]][1] + _GP[_g38[1]][1]) / 2
         D['orte'][1:1] = [dict(n='Test: Leute II – Markt (ansprechen, bedrohen, bestechen)', x=round(_gx, 1), z=round(_gy, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_N2S + 'Hier: Gehweg am Markt – warte, bis jemand bis 3 m herankommt, dann im Menü ansprechen, bedrohen oder bestechen; der Zettel zeigt, was er von dir hält. Danach „Betriebe (Probe)“ → Überfall am Kiosk nebenan: die Zeugen mögen dich weniger, das Gerücht in der Altstadt steigt; „1 Spieltag vorspulen“ trägt es weiter.', fehlt=_N2F),
                           dict(n='Test: Leute II – Benannte im Grün (15 Uhr)', x=round(_bx, 1), z=round(_by, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_N2S + 'Hier: Grünfläche, auf der nachmittags viele Benannte draußen sind – im Menü „Uhr auf 15:00“, dann kommen sie (weißes Kästchen) außer Sicht dazu und gehen wieder, wenn ihr Plan es sagt. Benannte sind selten (3 % der Einwohner).', fehlt=_N2F)]
+        # Polizei I (Auftrag 2026-11-26-0318-gamedesign): Kern, Orte (dieselben wie test/k3-polizei.cjs) und Probe; drei Sprungpunkte „Test: Polizei – …“
+        KERN += '\n' + open('src/k3/polizei.js').read()
+        D['k3p'] = json.load(open('art/karte3/polizei-daten.json'))
+        GELD_PROBE += '\n;' + open('tools/karte3/polizei_probe.js').read()
+        _PS = ('Polizei I (Probe): Wer die Polizei rufen will (blaues Kästchen von „Leute“), geht zu Fuß zur nächsten Telefonzelle (graue Säule; 162 in der Stadt, eine je rund 510 Einwohner wie 1996) oder zur Wache, telefoniert 2 Spielminuten – erst dann gibt es eine Meldung (türkis: Melder unterwegs). '
+               'Ein überfallener Laden ruft nach 3 Spielminuten selbst an, nicht solange du bis 8 m davor stehst. Stehst du bis 3 m bei einem Melder, bleibt er stehen (15 Spielminuten am Stück: er gibt auf); bedrohen oder bestechen (Menü „Leute II“) bringt ihn zum Schweigen. Sieht eine Streife die Tat, gilt sie sofort als gemeldet. '
+               'Stufe 1 (ab 1 Punkt): die nächste von 4 Streifen fährt mit Blaulicht zum Tatort (im Mittel rund 20 Spielminuten) und sucht dort in einem wachsenden Umkreis; Stufe 2 (ab 6): drei Streifen und zwei Sperren; Stufe 3 (ab 12): dazu das SEK. Die Polizei kennt nur den letzten gemeldeten oder gesehenen Ort. '
+               'Sie erkennt dich bis 40 m (nachts 24 m) ohne Wand dazwischen, wenn die Beschreibung passt (Kleidung zur Tatzeit oder das Auto); ohne Sichtung endet die Fahndung 20/40/60 Spielminuten nach der letzten Meldung bzw. der Ankunft. '
+               'Entwickler-Menü (H) → „Polizei (Probe)“: Kleidung wechseln (Platzhalter), Streife hierher (hält 30 m vor dir), Streifen wieder frei, Fahndung beenden. Zettel links unten: Stufe, letzter Ort, Beschreibung, Melder, Einheiten. ')
+        _PF = 'Polizeiwagen als Autos im Verkehr, Verfolgung, Festnahme, Kaution, Loswerden außer Abwarten (Paket 7), Polizisten zu Fuß, Funk, Sprüche: nicht in diesem Paket; Marken, Säulen und Zettel sind Platzhalter.'
+        _pn = []
+        if _kc:
+            _l = min(_kc, key=lambda l: math.dist((l['x'], l['y']), _mk)); _x, _y = D['k3n']['laeden'][_l['id']][:2]; _t = _l.get('tuer') or [_l['x'], _l['y']]; _b = round(math.atan2(_t[0] - _x, -(_t[1] - _y)), 2)
+            _pn.append(dict(n='Test: Polizei – Überfall am Kiosk (Zeugen melden)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_PS + 'Hier: ' + (_l.get('name') or 'Kiosk') + ' am Markt – „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“, dann weggehen und zusehen: Zeugen gehen zur Zelle (türkis), der Laden ruft nach 3 Spielminuten an, eine Streife kommt und sucht. Probier: einem Melder folgen und bei ihm stehen bleiben; die Kleidung wechseln und an der Streife vorbeigehen.', fehlt=_PF))
+        _tm = min(D['k3p']['telefone'], key=lambda t: math.dist((t[1], t[2]), _mkd))
+        _pn.append(dict(n='Test: Polizei – Telefonzelle am Markt', x=round(_tm[1] + 8, 1), z=round(_tm[2], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_PS + 'Hier: 8 m neben der Telefonzelle nahe der belebtesten Stelle am Markt (bis 3 m heran: du hältst den Anrufer auf) – „Leute (Probe)“ → „Streit hier“ oder „Leute II“ → „Bedrohen“: wer die Polizei ruft, kommt meist hierher; eine Zelle hat nur einen Platz (der Nächste wartet).', fehlt=_PF))
+        _wa = D['k3p']['wachen'][0]
+        if _wa['haus'] in _GT:
+            _x, _y, _b = _vor_tuer(dict(haus=_wa['haus']))
+            _pn.append(dict(n='Test: Polizei – Wache', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_PS + 'Hier: die Wache der Karte (Bahnhofsviertel) – wer hier näher ist als an einer Zelle, meldet am Schalter (geht durch die Tür hinein). „Streife hierher“ und mit passender oder gewechselter Kleidung vorbeigehen.', fehlt=_PF))
+        D['orte'][1:1] = _pn
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

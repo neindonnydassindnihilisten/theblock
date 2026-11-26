@@ -2,8 +2,8 @@
 # Orte als Daten zur Probe, keine neuen Gebäude (Nachtrag 25.11., 11:21): Telefonzellen auf dem Gehwegnetz, die Wache der Karte („Ort: Wache“, Bahnhofsviertel).
 # Zahl der Telefonzellen nach Vorbild: Mitte der 90er mehr als 160 000 öffentliche Telefone der Telekom (Statista 4415) für rund 81,8 Mio. Einwohner,
 # also eines je rund 510 Einwohner – für 82 592 Bewohner 162. Lage: gierig nach Bewohnern im Umkreis 150 m (wer schon eine Zelle nah hat, zählt weniger), dazu je eine an Post und Markt.
-# Aufruf: python3 tools/karte3/polizei_daten.py   → art/karte3/polizei-daten.json
-import json, math, hashlib
+# Aufruf: python3 tools/karte3/polizei_daten.py [ausgabe]   → art/karte3/polizei-daten.json
+import json, math, hashlib, sys
 ZELLEN_JE_EINWOHNER = 1 / 510
 R = 150.0
 G = json.load(open('art/karte3/gehwege.json')); P = G['punkte']; K = G['kanten']
@@ -52,5 +52,6 @@ aus = dict(stand='26.11.2026, Gamedesign-Lauf 7', quelle='tools/karte3/polizei_d
            wachen=[dict(id='W1', haus=haus, tuer=T[haus], x=round(P[T[haus]][0], 1), y=round(P[T[haus]][1], 1), ort='O:Wache')],
            bewohner=bewohner, je_einwohner=ZELLEN_JE_EINWOHNER)
 s = json.dumps(aus, ensure_ascii=False, separators=(',', ':'))
-open('art/karte3/polizei-daten.json', 'w').write(s)
+AUS = sys.argv[1] if len(sys.argv) > 1 else 'art/karte3/polizei-daten.json'
+open(AUS, 'w').write(s)
 print('polizei-daten.json:', len(wahl), 'Telefonzellen (Soll', n_soll, '), Wache', haus, aus['wachen'][0]['x'], aus['wachen'][0]['y'], '· sha1', hashlib.sha1(s.encode()).hexdigest()[:12])

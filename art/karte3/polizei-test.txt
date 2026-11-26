@@ -1,0 +1,53 @@
+✔ P1 Meldung nur mit Quelle
+✔ P2 Melder geht zur Meldestelle
+✔ P3 Verhindern und Aufhalten
+✔ P4 Außerhalb der Blase
+✔ P5 Punkte und Stufen
+✔ P6 Streifen auf dem Spurnetz
+✔ P7 Suche am letzten Ort
+✔ P8 Sicht der Polizei
+✔ P9 Beschreibung
+✔ P10 Gleichlauf und unberührt
+  rot P1 Schutzgeld meldet der Laden – 9 von 10 (rot: P1)
+  rot P1 jede Tat meldet sich selbst – 5 von 10 (rot: P1 P2 P3 P4 P9)
+  rot P1 Laden meldet nach 1 Spielminute – 9 von 10 (rot: P1)
+  rot P2 Melder geht nicht zur Zelle – 6 von 10 (rot: P2 P3 P5 P9)
+  rot P2 Anruf 20 Spielsekunden – 7 von 10 (rot: P2 P3 P4)
+  rot P2 Feld ohne Übergänge – 7 von 10 (rot: P2 P3 P4)
+  rot P2 Wache ist keine Meldestelle – 9 von 10 (rot: P2)
+  rot P2 steht nach der Meldung – 9 von 10 (rot: P2)
+  rot P3 schweigt wird nicht gefragt – 9 von 10 (rot: P3)
+  rot P3 Aufhalten wirkt nicht – 9 von 10 (rot: P3)
+  rot P3 gibt nie auf – 9 von 10 (rot: P3)
+  rot P3 gibt nach 12 Spielminuten auf – 9 von 10 (rot: P3)
+  rot P3 Anruf läuft beim Aufhalten weiter – 9 von 10 (rot: P3)
+  rot P3 Laden meldet, obwohl der Spieler davor steht – 9 von 10 (rot: P3)
+  rot P3 Laden: 10 m gilt als davor – 9 von 10 (rot: P3)
+  rot P4 fern sofort – 9 von 10 (rot: P4)
+  rot P4 fern doppelt so schnell – 9 von 10 (rot: P4)
+  rot P5 Punkte je Meldung – 9 von 10 (rot: P5)
+  rot P5 gesehen zählt einfach – 9 von 10 (rot: P5)
+  rot P5 Stufe 2 ab 5 Punkten – 9 von 10 (rot: P5)
+  rot P5 Stufe 2 mit zwei Streifen – 9 von 10 (rot: P5)
+  rot P5 Stufe 3 ohne SEK – 9 von 10 (rot: P5)
+  rot P5 sechs Streifen – 9 von 10 (rot: P5)
+  rot P6 Einheit 2 m neben der Fahrbahn – 8 von 10 (rot: P6 P8)
+  rot P6 Einsatz ohne Blaulicht – 9 von 10 (rot: P6)
+  rot P6 Ausrücken sofort – 9 von 10 (rot: P6)
+  rot P6 Ankunft 100 m zu früh – 9 von 10 (rot: P6)
+  rot P7 sucht beim Spieler – 9 von 10 (rot: P7)
+  rot P7 Umkreis gleich 400 m – 9 von 10 (rot: P7)
+  rot P7 Ende nach 10 Spielminuten – 9 von 10 (rot: P7)
+  rot P7 Ende nie – 9 von 10 (rot: P7)
+  rot P7 Ende ab der Meldung, auch wenn noch keiner da ist – 8 von 10 (rot: P6 P7)
+  rot P7 Polizei kennt den Ort – 7 von 10 (rot: P7 P8 P9)
+  rot P8 Wand egal – 9 von 10 (rot: P8)
+  rot P8 erkennt bis 45 m – 9 von 10 (rot: P8)
+  rot P8 nachts wie am Tag – 9 von 10 (rot: P8)
+  rot P8 Kleidung egal – 8 von 10 (rot: P8 P9)
+  rot P8 Tat bis 60 m gesehen – 8 von 10 (rot: P6 P8)
+  rot P9 Beschreibung von jedem Zeugen – 9 von 10 (rot: P9)
+  GRÜN P9 Merkmale zur Meldezeit – 10 von 10 (rot: )
+  rot P9 Auto zählt nicht – 9 von 10 (rot: P9)
+  rot P10 Läufer ohne Meldung verändert – 9 von 10 (rot: P10)
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 41 von 42

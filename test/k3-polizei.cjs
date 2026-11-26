@@ -12,7 +12,7 @@ const K3 = require(path.join(ROOT, 'src/k3/fundament.js')); const { Fuss } = req
 const N3 = require(path.join(ROOT, 'src/k3/npc.js'));
 const A_ = process.argv, MUT = A_.includes('--mutation');
 const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const ND = lies('art/karte3/npc-daten.json'), PD = lies('art/karte3/polizei-daten.json'), SN = lies('art/karte3/spurnetz.json'), BEL = lies('daten/belegung-sa.json'), LG = lies('art/karte3/lage.json'), WD = lies('art/karte3/wirtschaft.json');
+const ND = lies('art/karte3/npc-daten.json'), PD = lies('art/karte3/polizei-daten.json'), BEL = lies('daten/belegung-sa.json'), LG = lies('art/karte3/lage.json'), WD = lies('art/karte3/wirtschaft.json');
 const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(ROOT, 'src/k3/polizei.js');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['P1 Meldung nur mit Quelle', 'P2 Melder geht zur Meldestelle', 'P3 Verhindern und Aufhalten', 'P4 Außerhalb der Blase', 'P5 Punkte und Stufen',
@@ -43,6 +43,11 @@ const K3F_DATEI = path.join(os.tmpdir(), 'npc-k3f.json');
 if (!fs.existsSync(K3F_DATEI) || fs.statSync(K3F_DATEI).mtimeMs < fs.statSync(path.join(ROOT, 'art/karte3/gehwege.json')).mtimeMs)
   cp.execSync(`python3 -c "import json;_G=json.load(open('art/karte3/gehwege.json'));json.dump(dict(punkte=[[round(x, 1), round(y, 1)] for x, y in _G['punkte']],kanten=[e[:4] + ([dict(knoten=e[4]['knoten'], art=e[4]['art'], phase=e[4].get('phase'))] if e[2] == 'uebergang' else []) for e in _G['kanten']]),open('${K3F_DATEI}','w'))"`, { cwd: ROOT });
 const K3FD = JSON.parse(fs.readFileSync(K3F_DATEI, 'utf8'));
+// Spurnetz genau wie in der Spieldatei (welt3.py, D['k3v'].netz: Punkte auf 0,1 m gerundet, Python rundet) – F58
+const K3V_DATEI = path.join(os.tmpdir(), 'polizei-k3v.json');
+if (!fs.existsSync(K3V_DATEI) || fs.statSync(K3V_DATEI).mtimeMs < fs.statSync(path.join(ROOT, 'art/karte3/spurnetz.json')).mtimeMs)
+  cp.execSync(`python3 -c "import json;_N=json.load(open('art/karte3/spurnetz.json'));_r=lambda P: [[round(x, 1), round(y, 1)] for x, y in P];json.dump(dict(knoten=[dict(id=k['id'], art=k['art'], regel=k['regel']) for k in _N['knoten']],richtungen=[dict({k: v for k, v in r.items() if k not in ('strasse', 'spuren')}, spuren=[dict(i=q['i'], p=_r(q['p']), l=q['l'], d=q['d']) for q in r['spuren']]) for r in _N['richtungen']],boegen=[dict(id=b['id'], knoten=b['knoten'], von=b['von'], nach=b['nach'], art=b['art'], p=_r(b['p']), l=b['l'], tempo=b['tempo'], feinde=b['feinde'], weicht=b['weicht']) for b in _N['boegen']]),open('${K3V_DATEI}','w'))"`, { cwd: ROOT });
+const SN = JSON.parse(fs.readFileSync(K3V_DATEI, 'utf8'));
 const gegend = (x, y) => Blase.prototype.gegend.call({ viertel: LG.viertel }, x, y);
 const GP = K3FD.punkte, GK = K3FD.kanten;
 // ---------- eigene Hilfen des Tests ----------
@@ -296,9 +301,10 @@ function sichtFall(o) {
   // eine Einheit hält auf einer langen Hauptstraße; Fahndung durch einen Laden-Überfall fern (Beschreibung = Merkmale zur Tatzeit); Spieler auf der Straße im Abstand d
   const T = welt({ stunde: o.stunde ?? 14, saat: o.saat ?? 9 }); weg(T); echt(T, 0.1);
   const L = LAEDEN[2]; if (o.merkTat) T.merk = Object.assign({}, o.merkTat);
-  if (o.ohneLaden) { const m = laeufer(T, 1500, 900); const nr = tat(T, 'raub_passant', 1500, 905, { opfer: -1 }); echt(T, 0.1); melde(T, m, { ereignis: nr, beschreibung: false }); for (let i = 0; i < 30 * 900 && !T.p.meldungen.length; i++) T.W.schritt(); }
-  else { tat(T, 'ueberfall_laden', L.x, L.y, { laden: L.id }); spiel(T, SOLL.laden_s + 10); }
-  T.merk = Object.assign({ kleidung: 'k0', auto: null }, o.merkJetzt || {});
+  // Kleidung wird gleich nach der Tat gewechselt – vor der Meldung (so zeigt sich, ob die Beschreibung die Merkmale zur Tatzeit trägt)
+  const jetzt = () => { T.merk = Object.assign({ kleidung: 'k0', auto: null }, o.merkJetzt || {}); };
+  if (o.ohneLaden) { const m = laeufer(T, 1500, 900); const nr = tat(T, 'raub_passant', 1500, 905, { opfer: -1 }); echt(T, 0.1); jetzt(); melde(T, m, { ereignis: nr, beschreibung: false }); for (let i = 0; i < 30 * 900 && !T.p.meldungen.length; i++) T.W.schritt(); }
+  else { tat(T, 'ueberfall_laden', L.x, L.y, { laden: L.id }); echt(T, 0.1); jetzt(); spiel(T, SOLL.laden_s + 10); }
   if (!T.p.meldungen.length) return { fehlt: 'keine Meldung' };
   const u = T.p.einheiten.find(e => e.zustand === 'streife') || T.p.einheiten[3];
   const r = o.r; T.p.stelle(u, r, 20, { halt: true }); const q = T.p.lage(u);
@@ -348,23 +354,36 @@ const RLANG = SN.richtungen.filter(r => r.kl === 'haupt' && RLEN[r.id] > 150 && 
   const f = [];
   const lauf = () => { const T = welt({ saat: 21, faktor: 2, weit: false, spieler: { x: MKD[0], y: MKD[1] } }); echt(T, 2); const L = LAEDEN[1]; tat(T, 'ueberfall_laden', L.x, L.y, { laden: L.id }); spiel(T, 900); return T.W.pruefsumme(); };
   const s1 = lauf(), s2 = lauf(); if (s1 !== s2) f.push('Prüfsumme ' + s1 + ' ≠ ' + s2);
+  const pl1 = PM.probelauf(K3, N3, PM, Fuss, Blase, K3FD, ND, PD, SN, BEL, LG.viertel, WD), pl2 = PM.probelauf(K3, N3, PM, Fuss, Blase, K3FD, ND, PD, SN, BEL, LG.viertel, WD);
+  if (pl1.summe !== pl2.summe) f.push('Probelauf ' + pl1.summe + ' ≠ ' + pl2.summe); if (!(pl1.meldungen >= 1 && pl1.stufe >= 1)) f.push('Probelauf ohne Meldung: ' + JSON.stringify(pl1));
+  if (!MUT && !A_.includes('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/polizei-probelauf.json'), JSON.stringify(pl1) + '\n');
   // ohne Melder und ohne Fahndung: Läufer wie ohne Kern
   const ohne = (mit) => { const T = welt({ saat: 22, faktor: 2, weit: false, spieler: { x: MKD[0], y: MKD[1] }, ohnePolizei: !mit }); echt(T, 40); const h = crypto.createHash('sha1'); for (const m of T.F.leute) { const q = T.F.lage(m); h.update([m.nr, q.x.toFixed(3), q.y.toFixed(3), m.v.toFixed(3)].join(',')); } return h.digest('hex') + ':' + T.F.leute.length; };
   const a = ohne(false), b = ohne(true); if (a !== b) f.push('Läufer mit Kern anders als ohne');
   for (const d of Object.keys(SOLL.sha1)) { SOLL.sha1[d] = cp.execSync('git show 7382d66:' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== SOLL.sha1[d]) f.push(d + ' geändert'); }
-  if (!MUT) { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pol-')); const alt = fs.readFileSync(path.join(ROOT, 'art/karte3/polizei-daten.json'), 'utf8');
-    cp.execSync('python3 tools/karte3/polizei_daten.py', { cwd: ROOT }); const neu = fs.readFileSync(path.join(ROOT, 'art/karte3/polizei-daten.json'), 'utf8'); if (alt !== neu) { f.push('polizei-daten.json nicht frisch'); } fs.rmSync(tmp, { recursive: true }); }
+  if (!MUT) { const tmp = path.join(os.tmpdir(), 'polizei-daten-frisch.json'); cp.execSync('python3 tools/karte3/polizei_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
+    if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei-daten.json'), 'utf8')) f.push('polizei-daten.json nicht frisch'); }
   if (PD.telefone.length !== SOLL.telefone || Math.abs(PD.telefone.length - 82592 * SOLL.je_einwohner) > 1) f.push(PD.telefone.length + ' Telefonzellen');
-  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + s1 + ' zweimal; Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66; ' + PD.telefone.length + ' Zellen' + (f.length ? ': ' + kurz(f) : ''));
+  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + s1 + ' zweimal; Probelauf ' + pl1.summe + ' zweimal (' + pl1.meldungen + ' Meldungen, Stufe ' + pl1.stufe + '); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66; ' + PD.telefone.length + ' Zellen' + (f.length ? ': ' + kurz(f) : ''));
 }
 
-const ok = erg.filter(e => e.ok).length;
-if (MUT) { console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(',')); console.log('ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(ok === PRUEF.length ? 0 : 1); }
-let zeile = 'ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen';
-if (!A_.includes('--ohne-gegenproben') && !A_.includes('--kern') && ok === PRUEF.length) {
-  const r = cp.spawnSync('node', [path.join(__dirname, 'k3-polizei-mutationen.cjs')], { encoding: 'utf8' }); process.stdout.write(r.stdout); const m = /GEGENPROBEN: (\d+) von (\d+)/.exec(r.stdout);
-  zeile += ', Gegenproben ' + (m ? m[1] + ' von ' + m[2] : 'fehlen');
-  fs.writeFileSync(path.join(ROOT, 'art/karte3/polizei-test.txt'), zeile + '\n' + erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + r.stdout);
-}
-console.log(zeile);
-process.exit(ok === PRUEF.length ? 0 : 1);
+const gruen = erg.filter(e => e.ok).length;
+if (!MUT && !A_.includes('--ohne-gegenproben') && !A_.includes('--kern') && fs.existsSync(path.join(__dirname, 'k3-polizei-mutationen.cjs'))) {
+  const MU = require('./k3-polizei-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pol-mut-'));
+  log('Gegenproben (Mutationen, test/k3-polizei-mutationen.cjs):'); let rot = 0;
+  const lauf = ([name, datei, alt, neu]) => new Promise(res => {
+    const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;
+    if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']);
+    const fdat = path.join(tmp, name.replace(/[^a-z0-9]/gi, '_') + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
+    // ein Kern, der nicht lädt („Kern fehlt“), ist keine erkannte Mutation (F68)
+    const p = cp.spawn(process.execPath, [__filename, '--kern', fdat, '--mutation']); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
+    p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/), r = (out.match(/ROT: (.*)/) || [])[1] || ''; res([name, code !== 0 && !/Kern fehlt/.test(out) && !!m && +m[1] < +m[2], (/Kern fehlt/.test(out) ? 'KERN LÄDT NICHT – ' : '') + (m ? m[1] + ' von ' + m[2] + ' (rot: ' + r + ')' : out.split('\n').filter(Boolean).slice(-1)[0])]); });
+  });
+  (async () => {
+    const R = []; for (let i = 0; i < MU.length; i += 2) R.push(...await Promise.all(MU.slice(i, i + 2).map(lauf)));   // höchstens 2 gleichzeitig
+    for (const [name, erkannt, was] of R) { if (erkannt) rot++; log((erkannt ? '  ✔ ' : '  ✗ NICHT ERKANNT ') + name + ' – ' + was); }
+    const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length; console.log(zeile);
+    fs.writeFileSync(path.join(ROOT, 'art/karte3/polizei-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
+    process.exit(rot === MU.length && gruen === PRUEF.length ? 0 : 1);
+  })();
+} else { if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' ')); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(gruen === PRUEF.length ? 0 : 1); }
