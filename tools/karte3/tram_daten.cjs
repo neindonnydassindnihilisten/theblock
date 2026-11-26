@@ -48,7 +48,8 @@ function halt_bei_y(k, y, anker) {
 // Front der Abfahrt bei Wagenlänge + 20 m: so liegt auch die gespiegelte Ankunft im Fenster (Front ≤ Länge − 20 m, Heck ≥ 7 m)
 const ab_d = r => Math.min(fenster(r)[1], R.wagen_l + R.vorn_rest);
 const abS = halt(nord[0], ab_d(nord[0]), 'Nordtor'), abN = halt(sued[0], ab_d(sued[0]), 'Endstelle');
-const spiegel = (ab, anker) => { const g = V.gegen.get(ab.r), d = L_(g).l - ab.d + R.wagen_l; return halt(g, d, anker, ab); };
+// eigenes Schild auf dem Gehweg rechts der Ankunft: ausgestiegen wird rechts, nicht über das Gegengleis (zweiter Prüfer 1.4)
+const spiegel = (ab, anker) => { const g = V.gegen.get(ab.r), d = L_(g).l - ab.d + R.wagen_l; return halt(g, d, anker); };
 const anS = spiegel(abS, 'Nordtor'), anN = spiegel(abN, 'Endstelle');
 const zwN = R.zwischen.map(([n, y]) => halt_bei_y(nord, y, n));
 const zwS = zwN.slice().reverse().map(h => { const g = V.gegen.get(h.r), L = L_(g); return halt(g, Math.min(fenster(g)[1], Math.max(fenster(g)[0], L.l - h.d + R.wagen_l)), h.anker); });

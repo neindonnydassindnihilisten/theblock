@@ -56,7 +56,21 @@
         const r = super.setze(b, q, t, steht, v); if (r !== false && b.a) b.a.typ = 'tram'; return r;
       }
       ankunft(b, t) { super.ankunft(b, t); b.a.typ = 'tram'; }
-      abfahrt(b, t) { if (b.K.halte[b.halt].ankunft) return this.wechsel(b, t); return super.abfahrt(b, t); }
+      abfahrt(b, t) {
+        const h = b.K.halte[b.halt];
+        if (h.ankunft) return this.wechsel(b, t);
+        // nach Betriebsschluss bleibt eine Bahn an der Abfahrt der Endstelle stehen (der Bus-Kern nimmt sie heraus, sobald sie außer Sicht ist) – sie fährt nicht leer zurück (zweiter Prüfer 1.9)
+        if (h.ende && !this.im_dienst_t(t)) return;
+        return super.abfahrt(b, t);
+      }
+      // an der Ankunft gibt es keine Abfahrt (nur aussteigen)
+      abfahrten(haltId, t, max = 6) { const h = this.halte.get(haltId); return h && h.ankunft ? [] : super.abfahrten(haltId, t, max); }
+      // aus dem Verkehr, während sie an der Ankunft auf den Gleiswechsel wartet: fern fährt sie ab, wann der Wechsel frühestens ginge – jetzt (zweiter Prüfer 2.4)
+      zurueck(b, t, grund) {
+        const i = b.halt, runde = b.runde, warten = i !== null && b.K.halte[i].ankunft;
+        super.zurueck(b, t, grund);
+        if (warten) b.vsp = Math.max(b.vsp, t - (runde + b.K.plan.ab[i]));
+      }
       // Platz auf dem Gegengleis: kein Wagen derselben Spur, der sich mit dem Wagen (± 3 m) überschneidet, und kein Wagenkasten in der Welt, der den neuen
       // Kasten berührt (wie der Verkehr Zusammenstöße zählt). Nicht platzFrei: dessen 9-m-Feld in der Welt sperrte auch Autos, die auf dem Ankunftsgleis
       // hinter der Bahn warten – sie kämen nie los (gemessen 26.11.: Gleiswechsel 858-mal gesperrt, zwei Bahnen dahinter nach 45 s herausgenommen)
@@ -78,7 +92,8 @@
         a2.abschnitt = i; a2.wunsch = b.wunsch;
         b.vsp = Math.max(0, t - b.ab_plan); b.a = a2; b.halt = null; this.z.wechsel++;
         if (this.welt) this.welt.ereignisse.melde('bus_faehrt', { x: K.halte[i].sx, y: K.halte[i].sy, reichweite: 30, dauer: 30, von: 'strassenbahn', daten: { bus: b.id, linie: K.id, halt: K.halte[i].id } });
-        this.halt_an(b, j, t, h.d);
+        // angekommen an der Abfahrt nach der Zeit des Gleiswechsels (wie im Plan; sonst holte nah eine Bahn 4 s mehr auf als fern – zweiter Prüfer 2.3)
+        this.halt_an(b, j, t + this.T.wechsel_s * this.spielsek, h.d);
       }
       pruefe() {
         let rest = 0; const meine = new Set(this.busse.filter(b => b.modus === 'nah' && b.a).map(b => b.a.parkziel_));

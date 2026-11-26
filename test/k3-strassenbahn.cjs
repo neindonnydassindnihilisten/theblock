@@ -29,7 +29,7 @@ let SM; try { SM = require(KERN); } catch (e) { console.log('ROT: LÄDT NICHT ' 
 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { takt: 1800, halt_echt: 8, wende_echt: 20, wechsel_echt: 4, faktor: 0.7, spielsek: 30, von: 5 * 3600, bis: 23 * 3600, erz: [110, 255], weg_m: 260,
-  wagen_l: 18.1, hinten_min: 7, vorn_rest: 20, preis: 320, automat_m: 3, ein_m: 4, spiegel_m: 4.76 };
+  wagen_l: 18.1, hinten_min: 7, vorn_rest: 20, preis: 320, automat_m: 3, ein_m: 4, spiegel_m: 4.76, automat: ['Nordtor', 'Bahnhof', 'Endstelle'], linie_m: [900, 1100], abstand_m: [180, 400], halt_tol: 0.5, sperre_echt: 90 };
 const HALT = SOLL.halt_echt * SOLL.spielsek, WENDE = SOLL.wende_echt * SOLL.spielsek, WECHSEL = SOLL.wechsel_echt * SOLL.spielsek;
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
 const kopie = o => JSON.parse(JSON.stringify(o));                     // jede Welt eigene Daten (F71)
@@ -61,6 +61,16 @@ function plan(L) {
   return { m, e, fahr, st, roh, n, U, an, ab, an0: an[0] };
 }
 const P0 = plan(L0);
+// eigene Lage im Fahrplan (Verspätung 0): Wagen k aus der Kennung, Zeit in der Runde → Abschnitt, Stück, d; stehend am Halt (zweiter Prüfer 3.7)
+function lage_soll(id, t) {
+  const k = +String(id).split('#')[1] - 1, tau = (((t - k * SOLL.takt) % P0.U) + P0.U) % P0.U, hp = h => ({ x: lage(V0.seg.get('S' + h.r + '_' + h.spur).L, h.d).x, y: lage(V0.seg.get('S' + h.r + '_' + h.spur).L, h.d).y });
+  if (tau >= P0.an0) return Object.assign({ steht: true, halt: 0 }, hp(L0.halte[0]));
+  for (let i = 0; i < P0.m; i++) { const ende = i + 1 < P0.m ? P0.an[i + 1] : P0.an0;
+    if (i > 0 && tau >= P0.an[i] && tau < P0.ab[i]) return Object.assign({ steht: true, halt: i }, hp(L0.halte[i]));
+    if (tau >= P0.ab[i] && tau < ende) { const St = P0.st[i], roh = St.map(q => (q[2] - q[1]) / (SOLL.faktor * V0.seg.get(q[0]).v0)), sum = roh.reduce((a, b) => a + b, 0); let rest = (tau - P0.ab[i]) / (ende - P0.ab[i]) * sum;
+      for (let j = 0; j < St.length; j++) { if (rest <= roh[j] || j === St.length - 1) { const d = St[j][1] + (St[j][2] - St[j][1]) * Math.min(1, roh[j] ? rest / roh[j] : 0), p = lage(V0.seg.get(St[j][0]).L, d); return { steht: false, x: p.x, y: p.y, abschnitt: i }; } rest -= roh[j]; } } }
+  return null;
+}
 function welt(saat, start, o = {}) {
   const W = new K3.Welt({ saat, uhr: { start } }), G = new G3.Geld({ orte: GO }); W.melde_an('geld', 'folgen', G); G.verbinde(W);
   const V = new Verkehr(N, { sichtbar: p => sicht(p, W.spieler), neuesZiel: a => { a.weg = []; a.ziel = null; } });
@@ -75,8 +85,9 @@ function welt(saat, start, o = {}) {
 }
 const bahnen = V => V.autos.filter(a => a.typ === 'tram');
 const H = new Map(L0.halte.map((h, i) => [h.id, Object.assign({ i }, h)]));
-const halt_von = (a) => { const s = a.seg; for (const h of L0.halte) if (s === 'S' + h.r + '_' + h.spur && Math.abs(a.d - h.d) <= 3 && a.v < 0.3) return h; return null; };
+const halt_von = (a) => { const s = a.seg; for (const h of L0.halte) if (s === 'S' + h.r + '_' + h.spur && Math.abs(a.d - h.d) <= SOLL.halt_tol && a.v < 0.3) return h; return null; };
 
+const M0 = {};
 // ================= S1 Daten =================
 {
   const f = [], m = L0.halte.length, e = L0.hin - 1;
@@ -90,16 +101,24 @@ const halt_von = (a) => { const s = a.seg; for (const h of L0.halte) if (s === '
     // Schild auf dem Gehweg: weiter von der Straßenmitte als der Bordstein (w/2)
     const g = V0.gegen.get(h.r), mitte = (() => { const a = lage(V0.seg.get('S' + h.r + '_' + h.spur).L, h.d - SOLL.wagen_l / 2), gs = V0.seg.get('S' + g + '_' + innen(g)).L, b = lage(gs, gs.l - (h.d - SOLL.wagen_l / 2)); return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; })();
     const ds = Math.hypot(h.sx - mitte.x, h.sy - mitte.y); if (ds < r.w / 2 + 0.3 || ds > r.w / 2 + 2) f.push(h.id + ': Schild ' + ds.toFixed(1) + ' m von der Mitte (Bordstein ' + r.w / 2 + ')');
+    { const gl = V0.seg.get('S' + g + '_' + innen(g)).L, gq = lage(gl, gl.l - (h.d - SOLL.wagen_l / 2)); if (Math.hypot(h.sx - gq.x, h.sy - gq.y) <= Math.hypot(h.sx - q.x, h.sy - q.y)) f.push(h.id + ': Schild auf der Seite des Gegengleises (aussteigen links)'); }
+    if (!!h.automat !== (!h.ankunft && SOLL.automat.includes(h.anker))) f.push(h.id + ': Automat ' + !!h.automat);
     const endsoll = i === 0 || i === e || i === e + 1 || i === m - 1, ankunftsoll = i === e || i === m - 1;
     if (!!h.ende !== endsoll || !!h.ankunft !== ankunftsoll) f.push(h.id + ': ende/ankunft falsch');
     if (h.ankunft) { const ab = L0.halte[(i + 1) % m], ga = V0.gegen.get(h.r); if (ab.r !== ga) f.push(h.id + ': Abfahrt nicht auf dem Gegengleis');
       const qa = lage(V0.seg.get('S' + ab.r + '_' + ab.spur).L, ab.d - SOLL.wagen_l / 2); if (Math.abs(Math.hypot(qa.x - q.x, qa.y - q.y) - SOLL.spiegel_m) > 0.2) f.push(h.id + ': Mitte der Abfahrt ' + Math.hypot(qa.x - q.x, qa.y - q.y).toFixed(2) + ' m daneben');
-      if (h.sx !== ab.sx || h.sy !== ab.sy) f.push(h.id + ': anderes Schild als die Abfahrt'); if (L0.wege[i].length) f.push(h.id + ': Gleiswechsel mit Weg'); continue; }
+      if (L0.wege[i].length) f.push(h.id + ': Gleiswechsel mit Weg'); continue; }
     const n = L0.halte[(i + 1) % m]; let rr = h.r;
     for (const bid of L0.wege[i]) { const b = N.boegen[bid]; if (!GLEIS.has('B' + bid)) f.push(h.id + ': Bogen ' + bid + ' nicht auf dem Gleis'); if (b.von[0] !== rr) { f.push(h.id + ': Lücke'); break; } rr = b.nach[0]; }
     if (rr !== n.r) f.push(h.id + ': Weg endet nicht am nächsten Halt'); if (rr === h.r && n.d <= h.d) f.push(h.id + ': rückwärts');
   }
-  pruef(PRUEF[0], !f.length, f.length ? f.slice(0, 6) : [m + ' Halte (Ankunft ' + L0.halte.filter(h => h.ankunft).map(h => h.id) + '), Wege nur über das Gleis der Karte (' + GLEIS.size + ' Stücke), innere Spur, Ankunft = Spiegel der Abfahrt (4,76 m, gleiches Schild), Schilder auf dem Gehweg']);
+  // Länge und Haltabstände aus der eigenen Rechnung über die Stücke (zweiter Prüfer 3.11)
+  const len = L0.halte.map((h, i) => h.ankunft ? 0 : stuecke(h, L0.halte[(i + 1) % m], L0.wege[i]).reduce((x, q) => x + q[2] - q[1], 0));
+  const hinL = len.slice(0, L0.hin - 1).reduce((a, b) => a + b, 0), zurL = len.slice(L0.hin, m - 1).reduce((a, b) => a + b, 0), abst = len.filter(x => x > 0);
+  if (hinL < SOLL.linie_m[0] || hinL > SOLL.linie_m[1] || zurL < SOLL.linie_m[0] || zurL > SOLL.linie_m[1]) f.push('Linie ' + Math.round(hinL) + '/' + Math.round(zurL) + ' m');
+  if (Math.min(...abst) < SOLL.abstand_m[0] || Math.max(...abst) > SOLL.abstand_m[1]) f.push('Haltabstand ' + Math.round(Math.min(...abst)) + '–' + Math.round(Math.max(...abst)) + ' m');
+  M0.linie = [Math.round(hinL), Math.round(zurL), Math.round(Math.min(...abst)), Math.round(Math.max(...abst))];
+  pruef(PRUEF[0], !f.length, f.length ? f.slice(0, 6) : [m + ' Halte (Ankunft ' + L0.halte.filter(h => h.ankunft).map(h => h.id) + '), Linie ' + M0.linie[0] + '/' + M0.linie[1] + ' m, Haltabstand ' + M0.linie[2] + '–' + M0.linie[3] + ' m, Wege nur über das Gleis der Karte (' + GLEIS.size + ' Stücke), innere Spur, Ankunft = Spiegel der Abfahrt (4,76 m), Schilder auf dem Gehweg rechts der Fahrtrichtung, Automaten Nordtor/Bahnhof/Endstelle']);
 }
 
 // ================= S2 Fahrplan =================
@@ -116,6 +135,7 @@ const halt_von = (a) => { const s = a.seg; for (const h of L0.halte) if (s === '
     const ph = ((A[0] - 86400 - P0.ab[hi]) % SOLL.takt + SOLL.takt) % SOLL.takt; if (Math.abs(ph) > 1 && Math.abs(ph - SOLL.takt) > 1) f.push(h.id + ': nicht nach Plan'); }
   for (const [hh, soll] of [[3, 0], [4.9, 0], [23.01, 0], [5.5, 1], [22.9, 1]]) { const n = S.im_dienst('T1', 86400 + hh * 3600).length; if (soll ? n !== P0.n : n) f.push('um ' + hh + ' h ' + n + ' Wagen'); }
   for (const h of L0.halte) { const q = W.plaetze.p.get('HS:' + h.id); if (!q || q.art !== 'haltestelle') f.push(h.id + ': kein Platz'); }
+  for (const h of L0.halte.filter(h => h.ankunft)) if (S.abfahrten(h.id, 86400 + 14 * 3600, 3).length) f.push(h.id + ': Abfahrten an der Ankunft');
   if (Math.abs(P0.ab[P0.e + 1] - P0.an[P0.e + 1] - WENDE) > 0.01 || Math.abs(P0.U - P0.an0 - WENDE) > 0.01 || Math.abs(P0.fahr[P0.e] - WECHSEL) > 0.01) f.push('Plan des Tests selbst falsch');
   pruef(PRUEF[1], !f.length, f.length ? f.slice(0, 6) : ['Umlauf ' + P0.U / 60 + ' Spielmin (' + P0.n + ' Wagen), Takt 30 Spielmin an Abfahrten Nordtor/Bahnhof/Endstelle, Gleiswechsel 4 s, Wende 20 s, 5–23 Uhr; Plan nachgerechnet']);
 }
@@ -126,6 +146,7 @@ const M = { fern: 0, fern_neben: [], lagen: 0, neben: [], erschienen: 0, im_blic
   const { W, S } = welt(4, 86400 + 6 * 3600, { blase: false }); W.spieler.x = -5000; W.spieler.y = -5000;
   for (let k = 0; k < 30 * 240; k++) { W.schritt(); if (k % 10) continue;
     for (const b of S.busse) { const q = S.lage_fern(b, W.uhr.t); if (!q) continue; M.fern++;
+      const qs = lage_soll(b.id, W.uhr.t); if (b.vsp !== 0 || !qs || Math.hypot(qs.x - q.x, qs.y - q.y) > 1) M.fern_neben.push(b.id + ' fern ' + (qs ? Math.round(Math.hypot(qs.x - q.x, qs.y - q.y)) + ' m' : '–') + ' neben der eigenen Planlage'); else M.fern_zeit = (M.fern_zeit || 0) + 1;
       // stehend: genau am Halt (am Halt 0 zählt der Stand zum letzten Abschnitt der Runde – wie im Kern ÖPNV I); fahrend: auf den Stücken des eigenen Plans
       if (q.steht) { const h = L0.halte[q.halt]; if (q.seg !== 'S' + h.r + '_' + h.spur || Math.abs(q.d - h.d) > 0.5) M.fern_neben.push(b.id + ' steht nicht am Halt ' + h.id); continue; }
       const St = P0.st[q.abschnitt]; if (!St || !St.some(s => s[0] === q.seg && q.d >= Math.min(s[1], s[2]) - 0.01 && q.d <= Math.max(s[1], s[2]) + 0.01)) M.fern_neben.push(b.id + ' ' + q.seg + '@' + q.d.toFixed(1) + ' Abschnitt ' + q.abschnitt);
@@ -147,7 +168,7 @@ function langlauf(h, stunde, saat, sek) {
       const q = V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); let z = Z.get(a.bus);
       if (!z) { z = { halte: [], halt: null }; Z.set(a.bus, z); M.erschienen++; if (!a.am_halt_erschienen && d < SOLL.erz[0] - 0.5) M.zu_nah.push(Math.round(d)); if (sicht(q, sp)) M.im_blick.push(a.bus + '@' + Math.round(d)); }
       z.a = a; z.lage = q; z.sicht = sicht(q, sp); z.t = t;
-      if (k % 3 === 0) { M.lagen++; if (!GLEIS.has(a.seg)) M.neben.push(a.bus + ' auf ' + a.seg); if (Math.abs(a.l - SOLL.wagen_l) > 0.01) M.neben.push(a.bus + ' Länge ' + a.l); }
+      if (k % 3 === 0) { M.lagen++; if (!GLEIS.has(a.seg)) M.neben.push(a.bus + ' auf ' + a.seg); if (a.klasse !== 'gross') M.neben.push(a.bus + ' Klasse ' + a.klasse); if (Math.abs(a.l - SOLL.wagen_l) > 0.01) M.neben.push(a.bus + ' Länge ' + a.l); }
       const x = halt_von(a);
       if (x && (!z.halt || z.halt.id !== x.id)) { if (z.halt) schliesse(z, a, t); z.halt = { id: x.id, an: t }; }
       else if (!x && z.halt && a.v > 0.5) schliesse(z, a, t);
@@ -172,7 +193,7 @@ let lauf = 0; for (const h of ORTE) for (const u of UHR) { langlauf(h, u, 11 + l
 { const S = welt(22, 3 * 3600); S.W.spieler.x = L0.halte[1].sx; S.W.spieler.y = L0.halte[1].sy; for (let k = 0; k < 30 * 60; k++) S.W.schritt(); M.nacht_nah = bahnen(S.V).length;
   const F = welt(23, 86400 + 14 * 3600); F.W.spieler.x = 5; F.W.spieler.y = 5; for (let k = 0; k < 30 * 60; k++) F.W.schritt(); M.fern_nah = bahnen(F.V).length; }
 log('Langlauf: ' + lauf + ' Läufe zu ' + SEK + ' echten s; ' + M.erschienen + ' Bahnen erschienen, ' + M.halte + ' Halte, ' + M.lagen + ' Lagen');
-pruef(PRUEF[2], !M.neben.length && !M.fern_neben.length && M.lagen > 500 && M.fern > 500, [M.lagen + ' Lagen im Verkehr, neben dem Gleis ' + M.neben.length + ' ' + [...new Set(M.neben)].slice(0, 3) + '; fern ' + M.fern + ', neben dem Plan ' + M.fern_neben.length + ' ' + M.fern_neben.slice(0, 3)]);
+pruef(PRUEF[2], !M.neben.length && !M.fern_neben.length && M.lagen > 500 && M.fern > 500, [M.lagen + ' Lagen im Verkehr, neben dem Gleis ' + M.neben.length + ' ' + [...new Set(M.neben)].slice(0, 3) + '; fern ' + M.fern + ' (Lage = eigener Fahrplan ±1 m: ' + (M.fern_zeit || 0) + '), neben dem Plan ' + M.fern_neben.length + ' ' + M.fern_neben.slice(0, 3)]);
 pruef(PRUEF[3], !M.im_blick.length && !M.zu_nah.length && !M.verschwand.length && M.erschienen >= (KURZ ? 3 : 8) && M.nacht_nah === 0 && M.fern_nah === 0,
   ['erschienen ' + M.erschienen + ', im Blick ' + M.im_blick.length + ' ' + M.im_blick.slice(0, 3) + ', unter 110 m ' + M.zu_nah.length + ', im Blick verschwunden ' + M.verschwand.length + ' ' + M.verschwand.slice(0, 3) + '; 3 Uhr ' + M.nacht_nah + ', fern im Verkehr ' + M.fern_nah]);
 pruef(PRUEF[4], M.halte >= (KURZ ? 4 : 12) && M.plan_geprueft >= (KURZ ? 4 : 12) && !M.folge.length && !M.zu_kurz.length && !M.vor_plan.length,
@@ -189,11 +210,11 @@ function wechsel_szene(an, ab, saat, block, hinten) {
     // Autos, die auf dem Ankunftsgleis hinter der Bahn warten (beide Spuren), dürfen den Gleiswechsel nicht sperren
     if (hinten && r.an !== null && !r.hinten) { r.hinten = [V.neu('S' + an.r + '_' + an.spur, an.d - SOLL.wagen_l - 2.5, { v: 0, klasse: 'pkw', wunsch: 0 }), V.neu('S' + an.r + '_' + (1 - an.spur), an.d - 6, { v: 0, klasse: 'pkw', wunsch: 0 })]; }
     if (r.hinten && r.auf_ab === null) for (const [j, x] of r.hinten.entries()) { if (!V.autos.includes(x)) continue; x.v = 0; x.d = j ? an.d - 6 : an.d - SOLL.wagen_l - 2.5; x.weg = []; x.warten = 0; x.steht = 0; }
-    // Sperre auf dem Gegengleis (40 echte s): 'gleis' = Auto an der Abfahrt; 'knapp' = Auto 6 m vor der Front (Heck 1,6 m davor); 'quer' = Auto, das gerade vom Gleis in die äußere Spur wechselt (im Verkehr: schon in der neuen Spur, Versatz zurück zur alten, hier jede Runde neu auf halbem Weg)
-    const sp_d = block === 'knapp' ? ab.d + 6 : block === 'quer' ? ab.d - 8 : ab.d, sp_s = 'S' + ab.r + '_' + (block === 'quer' ? 1 - ab.spur : ab.spur);
+    // Sperre auf dem Gegengleis (90 echte s): 'gleis' = Auto an der Abfahrt; 'knapp' = Auto 6 m vor der Front (Heck 1,6 m davor); 'quer' = Auto, das gerade vom Gleis in die äußere Spur wechselt (im Verkehr: schon in der neuen Spur, Versatz zurück zur alten, hier jede Runde neu auf halbem Weg)
+    const sp_d = block === 'knapp' ? ab.d + 6 : block === 'quer' ? ab.d - 8 : block === 'quer_vorn' ? ab.d - 1 : block === 'quer_hinten' ? ab.d - 14 : ab.d, quer_ = String(block).startsWith('quer'), sp_s = 'S' + ab.r + '_' + (quer_ ? 1 - ab.spur : ab.spur);
     if (block && sperre === null && r.an !== null) { sperre = V.neu(sp_s, sp_d, { v: 0, klasse: 'pkw', wunsch: 0 }); r.sperre_t = W.uhr.t;
-      if (block === 'quer') { const L0_ = V.seg.get('S' + ab.r + '_' + ab.spur).L, L1_ = V.seg.get(sp_s).L, p0 = lage(L0_, sp_d * L0_.l / L1_.l), p1 = lage(L1_, sp_d); r.quer = { t: 0.75, dx: p0.x - p1.x, dy: p0.y - p1.y }; sperre.quer = Object.assign({}, r.quer); } }
-    if (sperre && W.uhr.t - r.sperre_t < 30 * 40) { sperre.v = 0; sperre.d = sp_d; sperre.weg = []; sperre.warten = 0; sperre.steht = 0; if (r.quer) sperre.quer = Object.assign({}, r.quer); } else if (sperre && V.autos.includes(sperre)) { V.entferne(sperre); sperre = false; }
+      if (quer_) { const L0_ = V.seg.get('S' + ab.r + '_' + ab.spur).L, L1_ = V.seg.get(sp_s).L, p0 = lage(L0_, sp_d * L0_.l / L1_.l), p1 = lage(L1_, sp_d); r.quer = { t: 0.75, dx: p0.x - p1.x, dy: p0.y - p1.y }; sperre.quer = Object.assign({}, r.quer); } }
+    if (sperre && W.uhr.t - r.sperre_t < 30 * SOLL.sperre_echt) { sperre.v = 0; sperre.d = sp_d; sperre.weg = []; sperre.warten = 0; sperre.steht = 0; if (r.quer) sperre.quer = Object.assign({}, r.quer); } else if (sperre && V.autos.includes(sperre)) { V.entferne(sperre); sperre = false; }
     W.schritt(); const t = W.uhr.t, J = bahnen(V);
     if (r.bus === null) { const a = J.find(a => halt_von(a) && halt_von(a).id === an.id); if (a) { r.bus = a.bus; r.an = t; } continue; }
     const mine = J.filter(a => a.bus === r.bus); if (mine.length > 1) r.doppelt++;
@@ -216,15 +237,39 @@ function wechsel_szene(an, ab, saat, block, hinten) {
     if (r.ab === null) f.push(an.id + ': fährt an der Abfahrt nicht ab');
     else { const i = (ia + 1) % P0.m, k = +String(r.bus).split('#')[1] - 1, basis0 = k * SOLL.takt, ank = i === 0 ? P0.an0 : P0.an[i], mm = Math.round((r.auf_ab - basis0 - ank) / P0.U), ab_soll = basis0 + mm * P0.U + (i === 0 ? P0.U : 0) + P0.ab[i];
       if (r.ab < ab_soll - 31) f.push(an.id + ': Abfahrt ' + Math.round((ab_soll - r.ab) / 30) + ' s vor Plan');
-      if (r.ab - r.auf_ab < HALT - 31) f.push(an.id + ': an der Abfahrt nur ' + Math.round((r.ab - r.auf_ab) / 30) + ' s'); }
+      if (r.ab - r.auf_ab < WECHSEL + HALT - 31) f.push(an.id + ': an der Abfahrt nur ' + Math.round((r.ab - r.auf_ab) / 30) + ' s (Gleiswechsel 4 + Halt 8)'); }
     M['wx_' + an.id] = r;
   }
   // wartende Autos hinter der Bahn auf dem Ankunftsgleis: Gleiswechsel trotzdem nach dem Halt (gemessen 26.11.: mit dem 9-m-Feld von platzFrei nie)
   { const an = L0.halte[P0.m - 1], ab = L0.halte[0], r = wechsel_szene(an, ab, 64, false, true); M.wx_hinten = r;
     if (r.an === null || !r.hinten) f.push('Szene „Autos dahinter“ leer'); else if (r.auf_ab === null || r.auf_ab - r.an > HALT + 3 * 30) f.push('Autos hinter der Bahn sperren den Gleiswechsel (' + (r.auf_ab === null ? 'nie' : ((r.auf_ab - r.an) / 30).toFixed(1) + ' s') + ')'); }
   // Gegengleis besetzt: die Bahn wartet an der Ankunft, bis es frei ist
-  for (const [art, saat] of [['gleis', 63], ['knapp', 65], ['quer', 66]]) { const an = L0.halte[e], ab = L0.halte[e + 1], r = wechsel_szene(an, ab, saat, art); M['wx_block_' + art] = r; if (art === 'gleis') M.wx_block = r;
-    if (r.an === null) f.push('Sperr-Szene ' + art + ' leer'); else if (r.block_wechsel) f.push('Gleiswechsel trotz Sperre (' + art + ')'); else if (r.auf_ab === null) f.push('nach der Sperre nie gewechselt (' + art + ')'); else if (r.auf_ab - r.an < 30 * 40 - 31) f.push('Wechsel vor dem Ende der Sperre (' + art + ')'); }
+  for (const [art, saat] of [['gleis', 63], ['knapp', 65], ['quer', 66], ['quer_vorn', 68], ['quer_hinten', 69]]) { const an = L0.halte[e], ab = L0.halte[e + 1], r = wechsel_szene(an, ab, saat, art); M['wx_block_' + art] = r; if (art === 'gleis') M.wx_block = r;
+    if (r.an === null) f.push('Sperr-Szene ' + art + ' leer'); else if (r.block_wechsel) f.push('Gleiswechsel trotz Sperre (' + art + ')'); else if (r.auf_ab === null) f.push('nach der Sperre nie gewechselt (' + art + ')'); else if (r.auf_ab - r.an < 30 * SOLL.sperre_echt - 31) f.push('Wechsel vor dem Ende der Sperre (' + art + ')');
+    // nach 90 s Sperre ist die Bahn spät: die Abfahrt bestimmt die kürzeste Standzeit – Gleiswechsel 4 s + Halt 8 s ab dem Sprung
+    else if (art === 'gleis' && (r.ab === null || r.ab - r.auf_ab < WECHSEL + HALT - 31)) f.push('nach der Sperre an der Abfahrt nur ' + (r.ab === null ? '–' : ((r.ab - r.auf_ab) / 30).toFixed(1)) + ' s (4 + 8)'); }
+  // wartet die Bahn an der Ankunft auf das Gegengleis und geht der Spieler weg, fährt sie fern nicht ab, als wäre es frei gewesen (zweiter Prüfer 2.4)
+  { const an = L0.halte[e], ab = L0.halte[e + 1], S_ = welt(71, 86400 + 14 * 3600, { blase: false }), { W, V } = S_; W.spieler.x = an.sx + 20; W.spieler.y = an.sy; W.spieler.blick = 0;
+    for (let k = 0; k < 30; k++) W.schritt(); S_.S.hierher(an.id); let b = null, t_an = null, sperre = null, r = null;
+    for (let k = 0; k < 30 * 200 && !r; k++) {
+      if (sperre) { sperre.v = 0; sperre.d = ab.d; sperre.weg = []; sperre.warten = 0; }
+      W.schritt();
+      if (!b) { const a = bahnen(V).find(a => halt_von(a) && halt_von(a).id === an.id); if (a) { b = S_.S.busse.find(x => x.id === a.bus); t_an = W.uhr.t; sperre = V.neu('S' + ab.r + '_' + ab.spur, ab.d, { v: 0, klasse: 'pkw', wunsch: 0 }); } continue; }
+      if (W.uhr.t - t_an > 30 * 30 && W.spieler.x > -1000) { W.spieler.x = -5000; W.spieler.y = -5000; }
+      if (b.modus === 'fern') { const q = S_.S.lage_fern(b, W.uhr.t + 30); r = { t: W.uhr.t, warten: Math.round((W.uhr.t - t_an) / 30), abschnitt: q && q.abschnitt, steht: q && q.steht, halt: q && q.halt }; } }
+    M.wx_weg = r; if (!r) f.push('Szene „weg während des Wartens“ leer'); else if (!((r.steht && r.halt === e) || (!r.steht && r.abschnitt === e))) f.push('fern nach dem Warten schon weiter: ' + JSON.stringify(r)); }
+  // Betriebsschluss: Bahn steht nach 23 Uhr im Blick an der Ankunft der Endstelle → Gleiswechsel, dann bleibt sie an der Abfahrt stehen (fährt nicht leer zurück);
+  // geht der Spieler weg, rückt sie ungesehen ein (zweiter Prüfer 1.9, 3.5, 3.6)
+  { const an = L0.halte[e], ab = L0.halte[e + 1], S_ = welt(70, 86400 + 14 * 3600, { blase: false }), { W, V } = S_; W.spieler.x = an.sx + 20; W.spieler.y = an.sy; W.spieler.blick = 0;
+    for (let k = 0; k < 30; k++) W.schritt(); S_.S.hierher(an.id); let bus = null, t_an = null, auf = null, faehrt = false, weg = null;
+    for (let k = 0; k < 30 * 200; k++) { W.schritt(); const J = bahnen(V);
+      // Grenze der Uhr über einen gesetzten Zustand (Regel 12 der Läufe): steht die Bahn an der Ankunft, springt die Uhr auf 23:00:30
+      if (!bus) { const a = J.find(a => halt_von(a) && halt_von(a).id === an.id); if (a) { bus = a.bus; W.uhr.t = Math.floor(W.uhr.t / 86400) * 86400 + 23 * 3600 + 30; t_an = W.uhr.t; } continue; }
+      const a = J.find(a => a.bus === bus); if (!a) break; const x = halt_von(a);
+      if (x && x.id === ab.id && auf === null) auf = W.uhr.t; if (auf !== null && a.v > 0.5) faehrt = true;
+      if (auf !== null && W.uhr.t - auf > 30 * 60) { W.spieler.x = -5000; W.spieler.y = -5000; for (let j = 0; j < 30 * 3; j++) W.schritt(); weg = !bahnen(V).some(a => a.bus === bus); break; } }
+    M.feierabend = { bus, t_an: t_an && (t_an % 86400) / 3600, auf: auf && (auf % 86400) / 3600, faehrt, weg };
+    if (!bus || (t_an % 86400) < 23 * 3600) f.push('Feierabend-Szene leer ' + JSON.stringify(M.feierabend)); else if (auf === null) f.push('nach 23 Uhr kein Gleiswechsel'); else if (faehrt) f.push('nach 23 Uhr fährt die Bahn von der Endstelle leer zurück'); else if (!weg) f.push('nach 23 Uhr bleibt die Bahn außer Sicht stehen'); }
   // fern im Gleiswechsel und Spieler 150 m daneben (außer Sicht): kein fahrender Wagen darf dort erscheinen (er hätte keinen Weg auf dem Gleis)
   { const S_ = welt(67, 86400 + 14 * 3600, { blase: false }), an = L0.halte[e], b = S_.S.busse[0], t = S_.W.uhr.t; let wx = 0, falsch = [];
     b.vsp = (((t - b.k * SOLL.takt - P0.ab[e] - 2 * 30) % P0.U) + P0.U) % P0.U; S_.W.spieler.x = an.x + 150; S_.W.spieler.y = an.y; S_.W.spieler.blick = 0;
@@ -295,8 +340,7 @@ function wechsel_szene(an, ab, saat, block, hinten) {
   // Bus-Kern mit und ohne Bahn gleich (fern, Spieler weit weg): Zustand der Busse
   const bus = ohne => { const S_ = welt(92, 86400 + 9 * 3600, { blase: false, ohne }); S_.W.spieler.x = -5000; S_.W.spieler.y = -5000; for (const x of S_.O.busse) x.vsp = 300; for (let k = 0; k < 30 * 120; k++) S_.W.schritt(); return JSON.stringify(S_.O.zustand()) + JSON.stringify(S_.O.busse.map(x => [x.id, x.modus, x.vsp])); };
   if (bus(true) !== bus(false)) f.push('Bus-Kern mit Bahn anders als ohne');
-  // Schlüssel der Halte getrennt: der Bus-Kern sieht keine Reste der Bahn (Bahnen nah, eine am Halt)
-  { const S_ = welt(93, 86400 + 14 * 3600); S_.W.spieler.x = L0.halte[1].sx; S_.W.spieler.y = L0.halte[1].sy; S_.S.hierher(L0.halte[1].id); let nah = 0; for (let k = 0; k < 30 * 90; k++) { S_.W.schritt(); if (k % 30 === 0) { nah += bahnen(S_.V).length; const r = S_.O.pruefe().halt_rest; if (r) { f.push('Bus-Kern sieht ' + r + ' fremde Halt-Schlüssel'); break; } } } if (!nah) f.push('Schlüssel-Fall leer'); }
+  // (Fall „Schlüssel der Halte getrennt“ gestrichen: er konnte nie anschlagen – der Verkehr trägt den Schlüssel nur innerhalb einer Runde ein; zweiter Prüfer 3.8, F56)
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   for (const d of ['src/k3/oepnv.js', 'src/k3/mitfahren.js', 'src/k3/verkehr.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/geld.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
     let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show eb4998a:' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }

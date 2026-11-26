@@ -207,6 +207,16 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Ab Fahndungsstufe 2 hält kein Taxi** (winken, Anruf, Stand). Quelle: erfahrungen.md 4 („Ab 2 Sternen hält keiner“).
 - **Probe:** Entwickler-Menü „Taxi (Probe)“, Zettel rechts, stehende Taxis als helle Kästen mit Dachschild; drei Sprungpunkte „Test: Taxi – …“.
 
+### Wahlen Lauf 12 – Paket 9c Straßenbahn (26.11.2026, 18:26–; Bauzettel `bauzettel-strassenbahn-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Eigener Kern, der den Bus-Kern erbt** (`src/k3/strassenbahn.js`: `class Strassenbahn extends Oepnv`), `oepnv.js` und `mitfahren.js` unverändert; Mitfahren über eine zweite Instanz von `mitfahren.js`. Grund: eine Wahrheit für fern/nah, Halten, Verspätung, Fahrschein. Quelle: Plan Abschnitt 4 („Hängt ab von 8“), Lauf 10 (Mitfahren-Kern).
+- **Linie T1 nur auf dem Gleis der Karte:** Nordtor (Wallring) – Bahnhof – Nordvorstadt – Plattenstraße – Endstelle („Endstelle und Kaufhalle“), 968 m je Richtung, innere Spur (straßenbündig, Autos fahren auf dem Gleis), nur gerade Bögen innen → innen; die Magistrale nördlich der Endstelle (zum Kartenrand) gehört nicht dazu. Quelle: `lage.json` („mit Straßenbahn bis zur Endstelle; weiter als Landstraße nach Norden“), Feld `tram`.
+- **Endstellen ohne Schleife: Zweirichtungswagen mit Gleiswechsel** (Sprung 4,76 m zur Seite, Platzhalter), weil die Karte keine Wendeschleife hat und eine Runde über andere Straßen 833–1 738 m wäre. Der KT4D (Vorbild 18,1 m) war ein Einrichtungswagen; in der DDR waren Wendeschleifen üblich – Frage im Schlussbericht (Schleife in der Karte?).
+- **Takt 30 Spielminuten** (= 1 echte Minute, doppelt so dicht wie der Bus), 5–23 Uhr, Halt 8 s, Wende 20 s, Gleiswechsel 4 s (wie der Bus, Wende und Betriebszeit ohne Quelle). Echte Takte 1996 nicht gefunden (heute Plauen 15/30, Frankfurt (Oder) 20/30 Minuten).
+- **Fahrscheine gemeinsam mit dem Bus** (ein Verkehrsbetrieb, ein Zähler), Automaten an Nordtor, Bahnhof, Endstelle; „beim Fahrer“ = Kauf im Wagen zum selben Preis; Kontrolleure 4 %, 60 DM wie im Bus.
+- **Nach 23 Uhr** bleibt eine Bahn an der Endstelle stehen und rückt ungesehen ein, statt leer zurückzufahren.
+- **Nicht gebaut** (Frage): Schrittgeschwindigkeit der Autos rechts neben der haltenden Bahn (StVO § 20 Abs. 2), Vorrang der Bahn an Ampeln, Gleise als Bild.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
