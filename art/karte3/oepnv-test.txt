@@ -1,4 +1,4 @@
-ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 42 von 42 rot
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 43 von 44 rot – nicht erkannt: O4 Heck nicht geprüft (F75) (grün)
 O2 Takt 50 Spielminuten: O2,O5,O10
 O2 Halt 4 s: O2,O3,O5,O6
 O2 Wende 5 s: O2,O3,O5
@@ -41,3 +41,5 @@ P10 erste Abfahrt in der Vergangenheit: O2
 O7 Halt ohne Parkverbot: O7
 O2 Rest in die Wende statt in die Fahrzeit: O2,O3
 O10 Zufall ohne Strang: O10
+O4 nur die Nase geprüft (F75): O4
+O4 Heck nicht geprüft (F75): grün

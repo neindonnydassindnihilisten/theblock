@@ -1,4 +1,4 @@
-# Bauzettel Gesamtwelt – alle Systeme zusammen, Langläufe, Messgrößen (Gamedesign-Lauf 13, 26.11.2026, 21:2x; Fassung 1) – Paket 10a
+# Bauzettel Gesamtwelt – alle Systeme zusammen, Langläufe, Messgrößen (Gamedesign-Lauf 13, 26.11.2026, 21:2x; Fassung 2 nach Messung und zweitem Prüfer, 22:3x) – Paket 10a
 
 Auftrag 2026-11-26-2121-gamedesign (bezug 2026-11-25-1056). Zweig `claude/gamedesign`. Okay: Wortlaut vom 25.11., 10:56 („… das Game und einige Mechaniken entwerfen, testen und fine-tunen“). Plan `gamedesign-1125.md` Abschnitt 4, Paket 10: „Langläufe aller Systeme zusammen, Messgrößen abstimmen, Probe-Spieldatei, zweiter Prüfer, Schlussbericht“; Abschnitt 1: „Feinabstimmung nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)“. Schlank nach dem Nachtrag 13:46.
 
@@ -35,13 +35,15 @@ Keine neue Spielregel, keine Änderung an den übrigen Kernen (außer einem Befu
 | im Bild erschienen / verschwunden, Platz doppelt, Benannter doppelt, Geister | 0 | verbindungen.md 3 („Leute oder Autos entstehen, verschwinden oder springen im Bild“) |
 | Zusammenstöße | 0 | verbindungen.md 3; bekannt: Befund Verkehr (Lauf 12, S7) |
 | Ereignisse verworfen | 0 | fundament.js (Grenze 200 je Spielminute), F69 |
-| Laden meldet den Überfall | 3–5 Spielminuten nach dem Ende des Überfalls (3 Minuten Regel Polizei I + Weg des Spielers) | Polizei I (Bauzettel 4) |
-| Fahndung Stufe 1 ohne neue Sichtung | endet 20–80 Spielminuten nach der Meldung | Polizei I: Ende 20 Spielminuten ohne Neues ab Ankunft; Eintreffen gemessen Median 22,8, 90 % 37,9 Spielminuten |
-| Warten am Halt | Bus ≤ 150 echte s, Bahn ≤ 75 echte s (Takt + 30 s Reserve) | ÖPNV I / Straßenbahn: Takt 2 bzw. 1 echte Minute; Reserve **A** |
+| Laden meldet den Überfall | 3–5 Spielminuten nach dem Überfall, wenn der Spieler weggeht (Regel Polizei I: 3 Spielminuten; 2 Spielminuten Spielraum **A**) | Polizei I (Bauzettel 4) |
+| Fahndung mit Festnahme | endet mit der Festnahme, nur nach einer Sichtung | Polizei II |
+| Fahndung Stufe 1 ohne Festnahme | endet 20–60 Spielminuten nach dem letzten Neuen (Meldung oder Sichtung) | Polizei I: Ende 20 Spielminuten ohne Neues ab Ankunft; Eintreffen gemessen 90 % 37,9 Spielminuten → 20 + 38 ≈ 58 |
+| Warten am Halt (zu Fuß hingegangen, Warten ab 4 m am Schild) | Bus ≤ 150 echte s, Bahn ≤ 90 echte s (Takt + 30 s Reserve) | ÖPNV I / Straßenbahn: Takt 2 bzw. 1 echte Minute; Reserve **A**; nach einem Sprung an den Halt nur gemessen |
 | Gerufenes Taxi | steht ≤ 90 echte s nach dem Anruf (Zellen mit Platz) | Taxi: gemessen 52,7–80,8 s; Grenze **A** |
-| Festnahme | nur zu Fuß oder im stehenden Fahrzeug – auch als Fahrgast | Entscheidung Polizei II (Lauf 8), re3-studie.md 8 (GTA: Festnahme im stehenden Wagen) |
-| Pleiten je Spielmonat mit aktivem Spieler | ≤ 3 % der Läden | Betriebe: Thüringen 1995 (≈ 3 % Gewerbeabmeldungen je Monat als obere Grenze) |
+| Festnahme | nur zu Fuß oder im stehenden Fahrzeug – als Fahrgast nur, wenn Bus, Bahn oder Taxi stehen | Entscheidung Polizei II (Lauf 8), re3-studie.md 8 (GTA: Festnahme im stehenden eigenen Wagen); Übertragung auf Fahrgäste **A** |
+| Pleiten je Spielmonat mit aktivem Spieler | ≤ 3 % der Läden (obere Grenze **A**) | Betriebe: Thüringen 1995 (≈ 3 % Gewerbe**abmeldungen** je Monat). Zweiter Prüfer: Abmeldungen sind keine Pleiten, Insolvenzen liegen um 1–2 % im **Jahr** – Abstimmen in Paket 10b |
 | Geldmenge der Stadt | von Monat zu Monat höchstens ±10 % (ab Monat 2) | Wirtschaft I, W5 |
+| Zahlen der Prüfung ohne Quelle | Wagen steht am Halt: Nase, Mitte oder Heck bis 3,5 m, |v| < 0,3 m/s; Warten endet ohne Wert über 6 m vom Schild; gerufenes Taxi bis 45 m von der Zelle; Geist nach 3 Runden; Meldung frühestens nach 2 Spielminuten (Anruf, `polizei.js` anruf_s) | **A** (Messvorschrift) |
 | Rechenzeit | Mittel ≤ 4 ms je Runde (Node, alle Systeme, Spieler am Markt) | verbindungen.md 2.10 („eine Runde höchstens 4 Tausendstelsekunden auf dem Rechner“) |
 
 ## 5. Prüfung zuerst (`test/k3-gesamt.cjs`, vor dem Kern; Ausgangswert `art/karte3/gesamt-ausgangswert.txt`)
@@ -64,3 +66,32 @@ Szenen nah (echte Zeit, alle Systeme): Markt (Bus L1, Überfall am Kiosk, Zeugen
 | Ein Kern, der in Node allein geprüft ist, verhält sich in der Gesamtwelt gleich | **nicht** angenommen – genau das misst diese Prüfung | G3–G8 |
 | Als Fahrgast hat die Figur in der Probe kein „Auto“ (`imAuto` falsch) | `polizei2_probe.js` gelesen: `auto`/`tempo` nur aus `imAuto` | G8 misst, ob eine Festnahme im fahrenden Bus möglich ist |
 | Node-Rechenzeit ist ein Maß für den Rechner des Projektinhabers | nicht prüfbar hier (keine Grafikkarte, anderer Rechner) | nur als Vergleich zwischen Läufen; flüssiges Laufen prüft der Projektinhaber |
+
+## Gemessen (Prüfung `test/k3-gesamt.cjs`, 26.11.2026, Fassung 2; Zahlen in `art/karte3/gesamt-messung.json`)
+- **11 Szenen, rund 63 000 Runden (35 echte Minuten), alle 16 Systeme plus Messen:** Geld-Bilanz jede echte Sekunde 0, kein Topf negativ; 0 Zusammenstöße; 0 verworfene Ereignisse (höchstens 7 in einer Spielminute, Grenze 200); kein Bus, keine Bahn, kein Taxi, kein Lieferwagen im Bild erschienen oder verschwunden (eigene Sicht auf Nase, Mitte, Heck), keine Geister, alle Zähler der Kerne 0.
+- **Überfall am Kiosk (Sprungpunkt der Probe):** Beute 1 924 DM (Tag 0, 14 Uhr) und 3 095 DM (Tag 2, 19 Uhr); der Laden meldet nach 3,0 Spielminuten, Zeugen nach 23,6, eine Streife nach 27,4. Wer 160 m weggeht und stehen bleibt, wird gesehen (27,8) und festgenommen (31,3 Spielminuten ≈ 1 echte Minute). Wer 500 m mit 5 m/s flieht, ist nach 46,7 Spielminuten frei (23,1 nach der letzten Meldung).
+- **Warten (zu Fuß zum Halt gegangen):** Bus am Markt 18 und 62 echte s; Bahn am Nordtor 35 s (Tag 0, 9 Uhr) und **106 s** (Tag 2, gegen 20:30) – rot, Befund G-3; nach einem Sprung an den Halt beide Male 108 s, davon 20 s mit einer Bahn, die laut Fahrplan unsichtbar am Halt stand. Gerufenes Taxi 44 und 55 s.
+- **Fahrten zusammen:** im Taxi Bus und Bahn gesperrt, in der Bahn Bus und Taxi gesperrt; vorspulen ohne Fahndung (Bahn Nordtor → Endstelle +82 Spielminuten, Taxi 5,00 DM = Kasse), mit Fahndung abgelehnt; Streife fährt neben dem Bus her: keine Festnahme, solange er fährt, Festnahme am nächsten Halt.
+- **Monate fern (Geld, Wirtschaft, Betriebe; 4 Spielmonate):** Geld der Stadt je Monat 48,2 → 46,5 → 46,3 → 47,9 Mio. DM mit Spieler (120 Überfälle, Schutzgeld an 4 Läden, eigene Kneipe mit Waschen), ohne Spieler 47,9 → 46,5 → 46,3 → 47,8; Pleiten je Monat **mit und ohne Spieler gleich** (0, 0, 6, 9 von 305 Läden) – der Spieler wirkt auf die Läden nicht messbar (Befund G-4).
+- **Rechenzeit:** 0,2–0,5 ms je Runde allein, rund 1 ms bei voller Last des Rechners (Grenze 4 ms); am meisten braucht der Verkehr (rund 0,26 ms), dann Leute II.
+- Ladetest `test/k3-gesamt-welt.cjs`: Probelauf Seite = Node (Prüfsumme 2622344141); Messen hängt an allen 17 Teilen der Seite; Zettel „Messwerte (Probe)“; Bus mit Fahndung: 1 128 Runden Streife neben dem fahrenden Bus, keine Festnahme während der Fahrt, Festnahme am Halt. Hauptspieldatei byte-gleich (md5 da3b6c53…).
+
+## Befunde der Gesamtprüfung
+- **G-1 (behoben, F75):** Bus und Bahn prüften „außer Sicht“ nur an der Nase – das Heck erschien im Blick (gemessen 130–241 m). `oepnv.js`: `sieht_q`/`sieht_a` (Nase, Mitte, Heck); O4/S4 prüfen jetzt den ganzen Wagen (O4 war damit rot: 3 Busse). Stand `6e985d7`.
+- **G-2 (behoben, F75):** Polizei II nahm den Spieler im fahrenden Bus fest (Fahrgast = Fußgänger). `polizei2.js`: Übergabe `fahrgast` (Tempo des Wagens, in dem er mitfährt); ohne Übergabe unverändert (Prüfung Polizei II 10/10). Verknüpfung in `gesamt.js` und `polizei2_probe.js`. Stand `f5fd9d5`.
+- **G-3 (offen, Paket 10b):** Die Bahn kommt nicht in den Verkehr, solange ein Auto auf dem Gleis in ihrem Feld steht (`platzFrei`); sie fährt dann fern weiter – auch an einem wartenden Spieler vorbei, der sie nicht sieht. Gemessen am Nordtor gegen 20:30: 106 s Warten, 20 s davon stand eine Bahn laut Fahrplan unsichtbar am Halt. Vorschlag 10b: einsetzen an der nächsten freien Stelle dahinter (mit Verspätung) statt gar nicht.
+- **G-4 (offen, Frage):** Der Spieler wirkt auf die Läden nicht messbar (Pleiten mit und ohne 120 Überfälle gleich). Entscheidung „Überfälle schaden“ (25.11.) – soll ein Überfall den Laden stärker treffen (Frage Betriebe (1))?
+- **G-5 (Befund Verkehr, `verkehr.js` hier nicht änderbar):** Die Blase prüft „außer Sicht“ auch nur an der Nase – zwei Autos erschienen mit der Mitte im Blick (118 m, 218 m) in 63 000 Runden. Für den Verkehr-/Fahren-Chat.
+
+## Zweiter Prüfer (26.11.2026, 22:1x–22:2x; Vorlage `pruefer-vorlage.md`)
+Ergebnis: 6 Befunde „gibt es so nicht / ohne Quelle“, 12 Prüflücken, 5 Abweichungen, **9 von 9 eigenen Fehlervarianten grün**. Dazu selbst bemerkt: 3 eigene Gegenproben grün, weil sie nur in G7 (rot durch G-3) anschlugen.
+**Behoben in Kern und Prüfung:**
+- Sollwerte vereinheitlicht und hergeleitet (Bahn 90 s = Takt + 30 s; Laden 3–5; Fahndung 20–60 nach dem letzten Neuen = 20 + 38); Zahlen der Messvorschrift als **A** in Abschnitt 4; „Festnahme als Fahrgast“ als **A**; Pleiten-Grenze als **A** mit Hinweis.
+- Vergleiche Messen ↔ Test nach G5 verlegt (rote Befunde in G7 verdecken sie nicht mehr), enger (Warten 0,2 s), dazu Geld je Spielstunde und Ereignisse je Spielminute.
+- Messen misst das gerufene Taxi ab dem Anruf (vorher ab dem Erscheinen des Wagens – 1 s Abweichung).
+- G8: Festnahme im **stehenden** Bus verlangt; vorspulen mit Fahndung (Bus und Taxi) muss abgelehnt werden; nach dem Vorspulen ist kein Auto von vorher mehr im Verkehr (Sprung).
+- Neue Gegenproben P01, P05, P06a, P06b, P08, P09 (aus den Varianten M1, M5, M6, M8, M9).
+**Vorgelegt (Paket 10b oder Frage):** M2 (Spieler im eigenen Auto: Merkmale, Lackierer, Polizei II – keine Szene im Auto), M3 (Leute II `schweigt` – keine Bestechungs-Szene), M4 (Polizei II `offen` – kein pleiter Laden), M7 (Taxistand rückt im Blick nach – keine Stand-Szene); G3 sieht nur Wagen, nicht Leute, Benannte, Einheiten und Lagesprünge; Plätze und Marken nur über die Zähler der Kerne; Messen ordnet jede Meldung dem letzten Ladenüberfall zu (statt `daten.tat`); „Messen liest nur“ nur in einer ruhigen Szene verglichen; Kontingente (60 Autos, 150 Leute) nicht gezählt; Draufsicht in großer Höhe (alles „sichtbar“ → kein Wagen kommt) nicht geprüft; Laden-Regel „nicht, solange der Spieler bis 8 m davor steht“ nicht in der Gesamtwelt; `farben: 10` fest statt aus dem Motor.
+
+## Gegenproben (Lauf 13)
+29 Mutationen (`test/k3-gesamt-mutationen.cjs`): 14 im Zusammenbau und in Messen, 10 in anderen Kernen (Fehler, die erst zusammen auffallen müssen), 6 aus den Varianten des zweiten Prüfers – **28 von 29 rot** (`art/karte3/gesamt-test.txt`). Grün blieb X09 „Taxi: Anruf ohne Anfahrt“: der Kern versucht die Anfahrt in jeder Runde erneut, das Taxi kommt eine Runde später – ohne Wirkung, gestrichen (F72a).

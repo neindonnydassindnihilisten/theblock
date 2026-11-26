@@ -25282,10 +25282,255 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 10 geteilt (Wahl nach Vorschlag, kippbar): 10a Gesamtwelt und Messen (dieser Lauf), 10b Feinabstimmung an gemessenen Größen, 10c Schlussbericht (letzter Lauf vor bzw. nach 27.11., 11:00). Neuer Kern src/k3/gesamt.js baut alle Kerne in einer Welt in der Reihenfolge der Probe-Spieldatei zusammen und misst nur (liest); alle übrigen Kerne bleiben unverändert.",
-   "status": "in Arbeit",
-   "anforderungen": [],
-   "gelesen": {},
-   "vorab": {}
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-gesamt-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer",
+        "## Befunde der Gesamtprüfung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/gesamt-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kern Gesamtwelt (alle Kerne in einer Welt wie die Probe, Messen liest nur) mit Node-Test auf den Daten der Probe-Spieldatei; Gegenproben rot (eine Gegenprobe ohne Wirkung gestrichen: X09, F72a)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ G1",
+        "✔ G2",
+        "✔ G3",
+        "✔ G5",
+        "✔ G6",
+        "✔ G8",
+        "✔ G9",
+        "✔ G10",
+        "ERGEBNIS: 8 von 10 Prüfungen"
+       ],
+       "code_egal": true
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/gesamt-test.txt",
+       "enthaelt": [
+        "Gegenproben 28 von 29 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Befunde der Gesamtprüfung in den Kernen behoben (Bus/Bahn ganz außer Sicht; keine Festnahme im fahrenden Bus)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-oepnv.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ O4",
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-polizei2.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Warten auf die Bahn höchstens Takt + 30 s (G7)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✗ G7",
+        "bahn T1-H01 (saat 42)"
+       ],
+       "code_egal": true
+      }
+     ],
+     "fehlt": "Befund G-3: Die Bahn kommt nicht in den Verkehr, solange ein Auto auf dem Gleis in ihrem Feld steht, und fährt dann fern (unsichtbar) am wartenden Spieler vorbei – 106 s Warten am Nordtor gegen 20:30; Paket 10b"
+    },
+    {
+     "nr": 6,
+     "text": "Verkehr des Hauptspiels ohne Zusammenstöße und ohne Autos, die im Bild erscheinen (G4)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✗ G4",
+        "0 Zusammenstöße"
+       ],
+       "code_egal": true
+      }
+     ],
+     "fehlt": "Befund G-5 für den Verkehr-/Fahren-Chat: die Blase (verkehr.js, in diesen Läufen nicht zu ändern) prüft „außer Sicht“ nur an der Nase – 2 Autos erschienen mit der Mitte im Blick in 63 000 Runden"
+    },
+    {
+     "nr": 7,
+     "text": "Probe-Spieldatei mit „Messwerte (Probe)“ und Sprungpunkten „Test: Gesamt – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-gesamt && cd /tmp/abn-gesamt && node /home/claude/theblock/test/k3-gesamt-welt.cjs",
+       "erwartet": [
+        "GESAMT-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Hauptspieldatei, claude/karte3, Verkehr, Fahren, Läufer, Geld, Fundament, Motor unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && git diff --quiet 31329a0 -- src/k3/geld.js src/k3/fundament.js src/k3/wirtschaft.js src/k3/betriebe.js src/k3/npc.js src/k3/npc2.js src/k3/polizei.js src/k3/mitfahren.js src/k3/taxi.js src/k3/strassenbahn.js src/k3/lieferwagen.js && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-gesamt-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben in Kern und Prüfung",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3, Fehlerliste F75",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F75 – Kerne nur einzeln geprüft"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 13",
+        "Test: Gesamt – Markt (alles zusammen, Messwerte)",
+        "Paket 10b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "Wie sich das Zusammenspiel im Spiel anfühlt",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "regel": "Paket 10a misst genau diese Größen in einer Welt mit allen Systemen; abgestimmt wird erst in 10b."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "(bewegt sich das Taxi?), nicht an einer Ersatzgröße (Luftlinie)",
+     "regel": "Warten gemessen, bis der Wagen wirklich am Halt steht (Lage und Tempo), nicht über den Fahrplan."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Leute oder Autos entstehen, verschwinden oder springen im Bild",
+     "regel": "G3/G4: eigene Sicht auf jeden Wagen (Nase, Mitte, Heck) in allen Szenen."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Die Stadt wirkt voll, weil alles knapp außerhalb des Blicks entsteht und verschwindet",
+     "regel": "Erscheinen nur außer Blick – am ganzen Wagen geprüft (Befund G-1)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "vom Projektinhaber ausdrücklich gewollt; Kamerahöhe per Regler",
+     "regel": "Draufsicht mit großer Höhe macht alles „sichtbar“ – in der Gesamtprüfung nicht geprüft, vorgelegt."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Das Spiel soll so komplex und gut werden wie geplant.",
+     "regel": "Zusammenspiel aller Systeme wird gemessen, nicht nur jedes für sich."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; jeder Befund ist ein Fehler – behoben oder vorgelegt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: das Objekt D der Probe-Spieldatei (k3v, k3f, k3g, k3w, k3wt, k3n, k3n2, k3p, k3p2, k3oe, k3sb; 305 Handelsläden, 162 Telefonzellen, 3 Buslinien, Linie T1), aus der Datei gelesen.",
+    "f2": "Annahmen im Bauzettel (Tabelle „## Annahmen“): D der Seite = Daten der Kerne; Reihenfolge = welt3.py; einzeln geprüfte Kerne verhalten sich zusammen gleich (nicht angenommen, gemessen); Fahrgast ohne Auto (gelesen, G8).",
+    "f3": "Neue Lehre F75 (Kerne nur einzeln geprüft); Ursachen in oepnv.js (Sicht an einem Punkt) und polizei2.js (Fahrgast) behoben, Bahn hinter Autos offen.",
+    "f4": "test/k3-gesamt.cjs vor dem Kern (Ausgangswert art/karte3/gesamt-ausgangswert.txt „Kern fehlt“); Ladetest test/k3-gesamt-welt.cjs; Gegenproben test/k3-gesamt-mutationen.cjs.",
+    "f5": "Probe: Zettel „Messwerte (Probe)“, Sprungpunkte „Test: Gesamt – …“; Bild gesamt_messwerte.png aus dem Ladetest.",
+    "f6": "Kleinster Schritt: Messwerte-Zettel in der Probe; nicht angefasst: Hauptspieldatei, verkehr.js, fahren.js, fuss.js, geld.js, Motor."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 26.11.2026, 22:1x (Agent): 6 Befunde ohne Quelle, 12 Prüflücken, 5 Abweichungen, 9 von 9 eigenen Varianten grün – Einarbeitung im Bauzettel, Abschnitt „Zweiter Prüfer“.",
+   "ende": "26.11.2026, Lauf 13"
   }
  ]
 }

@@ -1,22 +1,23 @@
-# Abnahme-Bericht 2026-11-26-1826-gamedesign (26.11.2026)
+# Abnahme-Bericht 2026-11-26-2121-gamedesign (26.11.2026)
 
-Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 12 (Plan gamedesign-1125.md): Paket 9c ÖPNV II, Straßenbahn – Linie auf der Magistrale/Bahnhofstraße (Feld tram der Karte) mit Halten, Takt, fern Fahrplan / nah Wagen im Verkehr auf dem Gleis, Endstellen, Mitfahren über den Kern Mitfahren (Fahrschein, Kontrolleure gelten auch in der Bahn)."
+Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 13 (Plan gamedesign-1125.md): Paket 10 Feinabstimmung, Teil 10a – alle Systeme zusammen in einer Welt (Geld, Wirtschaft, Lieferwagen, Betriebe, Leute I/II, Polizei I/II, Bus, Mitfahren, Taxi, Straßenbahn), Langläufe nah und fern, Messgrößen (Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an Haltestellen, Zusammenstöße, verworfene Ereignisse), Probe-Spieldatei, zweiter Prüfer."
 
-**9 erfüllt · 1 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 0**
+**9 erfüllt · 2 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 3**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ erfüllt | docs/plan/bauzettel-strassenbahn-gd.md vorhanden und belegt |
-| 2 | Prüfung zuerst mit Ausgangswert | ✔ erfüllt | art/karte3/strassenbahn-ausgangswert.txt vorhanden und belegt |
-| 3 | Rechenkern Straßenbahn (Linie auf dem Gleis, Takt, fern/nah, Endstellen mit Gleiswechsel, gemeinsame Fahrscheine, Mitfahren) mit Node-Test auf denselben Daten; Gegenproben rot | ✔ erfüllt | ERGEBNIS: 9 von 10 Prüfungen; art/karte3/strassenbahn-test.txt vorhanden und belegt |
-| 4 | Keine Zusammenstöße der Bahn im Verkehr (S7) | ◐ teilweise | S7 rot: ein Zusammenstoß in 8 Läufen – Linksabbieger fährt in das Heck der Bahn (Freigabe G6 in verkehr.js sieht nur Wagen im feindlichen Bogen); verkehr.js ist in diesen Läufen nicht zu ändern (Befund für den Verkehr-/Fahren-Chat, Frage im Schlussbericht) |
-| 5 | ÖPNV I, Mitfahren, Verkehr, Geld, Fahren, Läufer, Fundament, Motor unberührt | ✔ erfüllt | unverändert |
-| 6 | Probe-Spieldatei mit Sprungpunkten „Test: Straßenbahn – …“, Ladetest | ✔ erfüllt | STRASSENBAHN-WELT: ok |
-| 7 | Hauptspieldatei und claude/karte3 unverändert | ✔ erfüllt | unverändert |
-| 8 | Zweiter Prüfer, Befunde behoben oder genannt | ✔ erfüllt | docs/plan/bauzettel-strassenbahn-gd.md vorhanden und belegt |
-| 9 | Eigene Wahlen in gamedesign-1125.md Abschnitt 3 | ✔ erfüllt | docs/plan/gamedesign-1125.md vorhanden und belegt |
-| 10 | Übergabe neu gefasst | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
-| 11 | Wie sich Bahn, Takt und Gleiswechsel im Spiel anfühlen | ○ offen | braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier) |
+| 1 | Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ erfüllt | docs/plan/bauzettel-gesamt-gd.md vorhanden und belegt |
+| 2 | Prüfung zuerst mit Ausgangswert | ✔ erfüllt | art/karte3/gesamt-ausgangswert.txt vorhanden und belegt |
+| 3 | Kern Gesamtwelt (alle Kerne in einer Welt wie die Probe, Messen liest nur) mit Node-Test auf den Daten der Probe-Spieldatei; Gegenproben rot | ✔ erfüllt | ERGEBNIS: 8 von 10 Prüfungen; art/karte3/gesamt-test.txt fehlt |
+| 4 | Befunde der Gesamtprüfung in den Kernen behoben (Bus/Bahn ganz außer Sicht; keine Festnahme im fahrenden Bus) | ✔ erfüllt | ERGEBNIS: 10 von 10 Prüfungen; ERGEBNIS: 10 von 10 Prüfungen |
+| 5 | Warten auf die Bahn höchstens Takt + 30 s (G7) | ◐ teilweise | Befund G-3: Die Bahn kommt nicht in den Verkehr, solange ein Auto auf dem Gleis in ihrem Feld steht, und fährt dann fern (unsichtbar) am wartenden Spieler vorbei – 106 s Warten am Nordtor gegen 20:30; Paket 10b |
+| 6 | Verkehr des Hauptspiels ohne Zusammenstöße und ohne Autos, die im Bild erscheinen (G4) | ◐ teilweise | Befund G-5 für den Verkehr-/Fahren-Chat: die Blase (verkehr.js, in diesen Läufen nicht zu ändern) prüft „außer Sicht“ nur an der Nase – 2 Autos erschienen mit der Mitte im Blick in 63 000 Runden |
+| 7 | Probe-Spieldatei mit „Messwerte (Probe)“ und Sprungpunkten „Test: Gesamt – …“, Ladetest | ✔ erfüllt | GESAMT-WELT: ok |
+| 8 | Hauptspieldatei, claude/karte3, Verkehr, Fahren, Läufer, Geld, Fundament, Motor unverändert | ✔ erfüllt | unverändert |
+| 9 | Zweiter Prüfer, Befunde behoben oder genannt | ✔ erfüllt | docs/plan/bauzettel-gesamt-gd.md vorhanden und belegt |
+| 10 | Eigene Wahlen in gamedesign-1125.md Abschnitt 3, Fehlerliste F75 | ✔ erfüllt | docs/plan/gamedesign-1125.md vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
+| 11 | Übergabe neu gefasst | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
+| 12 | Wie sich das Zusammenspiel im Spiel anfühlt | ○ offen | braucht den Blick des Projektinhabers in der Probe-Spieldatei (keine Grafikkarte hier) |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -29,12 +30,17 @@ Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 12 (Plan gamedesign-1125.m
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „oepnv“ um 2026-11-26 18:26, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „geld“ nicht bestanden (Rückgabewert 1) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-26-1826-gamedesign ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-26-1826-gamedesign ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die “ (25.11.2026, 10:56) für 9 gesperrte Dateien |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 7 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-26-2121-gamedesign ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-26-2121-gamedesign ist keine Lieferung |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: höchster Fehler F75 nicht erwähnt (Rückgabewert 1) |
+| Okay-Sperre | ✔ | Okay belegt: „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die “ (25.11.2026, 10:56) für 17 gesperrte Dateien |
+
+## Fehler
+- Anforderung 3 („Kern Gesamtwelt (alle Kerne in einer Welt wie die "): Prüfung nicht bestanden – art/karte3/gesamt-test.txt fehlt
+- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „geld“ nicht bestanden (Rückgabewert 1)
+- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: höchster Fehler F75 nicht erwähnt (Rückgabewert 1)

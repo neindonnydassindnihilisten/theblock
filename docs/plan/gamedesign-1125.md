@@ -217,6 +217,15 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Nach 23 Uhr** bleibt eine Bahn an der Endstelle stehen und rückt ungesehen ein, statt leer zurückzufahren.
 - **Nicht gebaut** (Frage): Schrittgeschwindigkeit der Autos rechts neben der haltenden Bahn (StVO § 20 Abs. 2), Vorrang der Bahn an Ampeln, Gleise als Bild.
 
+### Wahlen Lauf 13 – Paket 10a Gesamtwelt (26.11.2026, 21:21–; Bauzettel `bauzettel-gesamt-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Paket 10 geteilt:** 10a Gesamtwelt und Messen (dieser Lauf), 10b Feinabstimmung an den gemessenen Größen, 10c Schlussbericht. Grund: „lieber ein Paket fertig und geprüft als viel und halb“. Quelle: Auftrag der Läufe, Punkt 7.
+- **Ein Zusammenbau für Node und Seite:** `src/k3/gesamt.js` baut alle Kerne in der Reihenfolge und mit den Verknüpfungen der Probe-Spieldatei; die Prüfung liest das Objekt `D` aus der Probe-Spieldatei und vergleicht die Reihenfolge mit `welt3.py` und den Probe-Dateien. Grund: F58 (dieselben Daten), eine Wahrheit. Quelle: verbindungen.md 2.
+- **Messen liest nur** und hängt als letztes System an; mit und ohne Messen gleiche Prüfsumme. In der Probe: Zettel „Messwerte (Probe)“. Quelle: gamedesign-1125.md 1 („Feinabstimmung nur über Messgrößen“).
+- **Warten am Halt gemessen ab 4 m am Schild, für Spieler, die hingehen;** nach einem Sprung an den Halt nur berichtet (der Sprung kann eine Bahn unsichtbar lassen, Befund G-3). Grund: so erlebt man es im Spiel. Quelle: Mitfahren R.ein_m (4 m).
+- **Als Fahrgast keine Festnahme, solange Bus, Bahn oder Taxi fahren** (Befund G-2, `polizei2.js` Übergabe `fahrgast`); im stehenden Wagen schon. Quelle: re3-studie.md 8 (GTA: Festnahme im stehenden Wagen), Übertragung auf Fahrgäste **A**.
+- **Bus und Bahn außer Sicht = Nase, Mitte und Heck außer Sicht** (Befund G-1, `oepnv.js`). Quelle: verbindungen.md 3 („entstehen, verschwinden … im Bild“).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

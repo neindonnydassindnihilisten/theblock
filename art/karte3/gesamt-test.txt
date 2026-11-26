@@ -1,0 +1,30 @@
+ERGEBNIS: 8 von 10 Prüfungen, Gegenproben 28 von 29 rot – nicht erkannt: X09 Taxi: Anruf ohne Anfahrt (grün)
+P01 Fahrgast nie festnehmbar (auch im stehenden Bus): G8
+P05 Bus/Bahn vorspulen mit Fahndung: G8
+P06a Messen: Geld je Spielstunde 0: G5
+P06b Messen: Ereignisse je Spielminute falsch: G5
+P08 Sprung räumt den Verkehr nicht: G8
+P09 Taxi vorspulen mit Fahndung: G8
+X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75): G3
+X02 Bus: erscheinen ohne Sicht-Prüfung: G3
+X03 Taxi zahlt in die falsche Kasse: G2
+X04 Laden meldet nach 1 statt 3 Spielminuten: G6
+X05 Überfall bucht keine Beute: G2
+X06 Kauf beim Fahrer kostenlos: G2
+X07 Ereignis-Kanal: Grenze 3 je Spielminute: G3,G5,G6,G8
+X08 Pleite nach 3 statt 14 Tagen Not: G9
+X09 Taxi: Anruf ohne Anfahrt: grün
+X10 Festnahme im fahrenden Bus (F76): G8
+Z01 Messen nicht zuletzt (Stufe leute): G1
+Z02 im Taxi Bus nicht gesperrt: G1,G8
+Z03 in der Bahn Taxi nicht gesperrt: G1,G8
+Z04 Fahndung nicht an Mitfahren (Bus): G1,G8
+Z05 Topf npc:raeuber fehlt: G1
+Z06 Lieferwagen vor Wirtschaft angemeldet: G1
+Z07 Messen verbraucht Zufall des Verkehrs: G3,G10
+Z08 Messen: Warten ab 8 statt 4 m: G5
+Z09 Messen: Meldung in halben Spielminuten: G6
+Z10 Messen: Fahndungsdauer ab der Tat: G6
+Z11 Messen: Pleiten im falschen Monat: G9
+Z12 Messen: Taxi-Warten doppelt: G5
+Z13 Fahrgast-Tempo nicht an Polizei II: G8

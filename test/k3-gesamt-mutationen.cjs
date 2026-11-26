@@ -25,7 +25,7 @@ module.exports = [
   ['X06 Kauf beim Fahrer kostenlos', 'mitfahren.js', "else if (this.G && this.G.bezahle('kasse:oepnv', this.O.R.preis_pf, { grund: 'fahrschein_fahrer' })) wie = 'gekauft';", "else if (this.G) wie = 'gekauft';"],
   ['X07 Ereignis-Kanal: Grenze 3 je Spielminute', 'fundament.js', 'this.grenze = o.grenze ?? 200;', 'this.grenze = o.grenze ?? 3;'],
   ['X08 Pleite nach 3 statt 14 Tagen Not', 'betriebe.js', 'not_tage: 14,', 'not_tage: 3,'],
-  ['X09 Taxi: Anruf ohne Anfahrt', 'taxi.js', '      this.anfahrt();\n      return { ok: true, zelle: z[0] };', '      return { ok: true, zelle: z[0] };'],
+  // gestrichen (F72a, Lauf 13): „Taxi: Anruf ohne Anfahrt“ – der Kern versucht die Anfahrt in jeder Runde erneut, solange der Ruf gilt; das Taxi kommt nur eine Runde später (im Lauf grün, 28 von 29)
   ['X10 Festnahme im fahrenden Bus (F76)', 'polizei2.js', '&& this.fahrgast() < R.steht_v) nahe = true; }', ') nahe = true; }'],
   ['Z13 Fahrgast-Tempo nicht an Polizei II', 'gesamt.js', 'return w ? Math.abs(w.v || 0) : 0; },', 'return 0; },'],
   // zweiter Prüfer (Lauf 13, Abschnitt 4: neun grüne Varianten) – je eine Szene oder Prüfung dazu
