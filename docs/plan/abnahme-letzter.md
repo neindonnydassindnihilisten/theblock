@@ -2,13 +2,13 @@
 
 Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 11 (Plan gamedesign-1125.md): Paket 9b ÖPNV II, Taxi – winken am Straßenrand, Taxistand, Anruf aus der Telefonzelle, echt mitfahren mit Vorspulen, Preis nach Tarif, ab Fahndungsstufe 2 hält keins. Straßenbahn als 9c im nächsten Lauf."
 
-**9 erfüllt · 0 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 3**
+**9 erfüllt · 0 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
 | 1 | Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ erfüllt | docs/plan/bauzettel-taxi-gd.md vorhanden und belegt |
 | 2 | Prüfung zuerst mit Ausgangswert | ✔ erfüllt | art/karte3/taxi-ausgangswert.txt vorhanden und belegt |
-| 3 | Rechenkern Taxi (winken, Stand, Anruf, echt mitfahren, vorspulen, Tarif, Fahndungssperre) mit Node-Test auf denselben Daten; Gegenproben rot | ✔ erfüllt | ERGEBNIS: 10 von 10 Prüfungen; art/karte3/taxi-test.txt ohne „ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 69 von 69 rot" |
+| 3 | Rechenkern Taxi (winken, Stand, Anruf, echt mitfahren, vorspulen, Tarif, Fahndungssperre) mit Node-Test auf denselben Daten; Gegenproben rot | ✔ erfüllt | ERGEBNIS: 10 von 10 Prüfungen; art/karte3/taxi-test.txt vorhanden und belegt |
 | 4 | Verkehr, Geld, ÖPNV I, Mitfahren, Fahren, Läufer, Fundament, Motor unberührt | ✔ erfüllt | unverändert |
 | 5 | Probe-Spieldatei mit Sprungpunkten „Test: Taxi – …“, Ladetest | ✔ erfüllt | TAXI-WELT: ok |
 | 6 | Hauptspieldatei und claude/karte3 unverändert | ✔ erfüllt | unverändert |
@@ -29,17 +29,12 @@ Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 11 (Plan gamedesign-1125.m
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „oepnv“ nicht bestanden (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „oepnv“ um 2026-11-26 15:23, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-26-1523-gamedesign ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-26-1523-gamedesign ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: höchster Fehler F73 nicht erwähnt · Auftrag 2026-11-26-1523-gamedesign (15:23) nicht erwähnt (Rückgabewert 1) |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | Okay belegt: „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die “ (25.11.2026, 10:56) für 8 gesperrte Dateien |
-
-## Fehler
-- Anforderung 3 („Rechenkern Taxi (winken, Stand, Anruf, echt mitfah"): Prüfung nicht bestanden – art/karte3/taxi-test.txt ohne „ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 69 von 69 rot"
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „oepnv“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: höchster Fehler F73 nicht erwähnt · Auftrag 2026-11-26-1523-gamedesign (15:23) nicht erwähnt (Rückgabewert 1)
