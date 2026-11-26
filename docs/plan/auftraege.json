@@ -24837,6 +24837,21 @@
    },
    "fehlt": "Anforderung 10: Taxi und Straßenbahn (9b, nächster Lauf); Anforderung 11: Blick des Projektinhabers",
    "pruefer_vorab": "Zweiter Prüfer (Subagent, 26.11., 12:4x–13:0x, Vorlage pruefer-vorlage.md): 13 eigene Fehlervarianten, 9 grün; Logikfehler Vorspulen nach Personalien, Einsteigen kurz vor 23 Uhr, Abfahrt außer Dienst, Rundungssekunde – behoben; Fragen (Preis, Kontrollquote, Folgen der Forderung, Umsteigen, Fahndung beim Einsteigen) vorgelegt. Einzelheiten: bauzettel-mitfahren-gd.md, Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-11-26-1523-gamedesign",
+   "zeit": "2026-11-26 15:23",
+   "eingetragen": "26.11.2026, 15:23",
+   "system": "oepnv",
+   "wortlaut": "Automatischer Gamedesign-Lauf 11 (Plan gamedesign-1125.md): Paket 9b ÖPNV II, Taxi – winken am Straßenrand, Taxistand, Anruf aus der Telefonzelle, echt mitfahren mit Vorspulen, Preis nach Tarif, ab Fahndungsstufe 2 hält keins. Straßenbahn als 9c im nächsten Lauf.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Rest von Paket 9 ist Taxi und Straßenbahn. Nach „lieber ein Paket fertig und geprüft als viel und halb“ noch einmal geteilt: 9b Taxi (Kern src/k3/taxi.js auf Verkehr, Geld, Telefonzellen aus Polizei I; verkehr.js, geld.js, mitfahren.js, oepnv.js unverändert), 9c Straßenbahn im nächsten Lauf.",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }

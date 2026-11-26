@@ -1,0 +1,12 @@
+=== Prüfung Taxi (test/k3-taxi.cjs) ===
+  ✗ T1 Winken – Kern fehlt (src/k3/taxi.js)
+  ✗ T2 Anruf – Kern fehlt (src/k3/taxi.js)
+  ✗ T3 Stand – Kern fehlt (src/k3/taxi.js)
+  ✗ T4 Echt mitfahren – Kern fehlt (src/k3/taxi.js)
+  ✗ T5 Preis – Kern fehlt (src/k3/taxi.js)
+  ✗ T6 Vorspulen – Kern fehlt (src/k3/taxi.js)
+  ✗ T7 Aussteigen unterwegs – Kern fehlt (src/k3/taxi.js)
+  ✗ T8 Fahndung und Sperren – Kern fehlt (src/k3/taxi.js)
+  ✗ T9 Geld, Plätze, Warten – Kern fehlt (src/k3/taxi.js)
+  ✗ T10 Gleichlauf, unberührt – Kern fehlt (src/k3/taxi.js)
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
