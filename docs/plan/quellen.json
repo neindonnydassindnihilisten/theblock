@@ -341,7 +341,7 @@
    ],
    "hinweis": "angelegt 26.11.2026, 03:2x (Gamedesign-Lauf 7, Paket 6 Polizei I).",
    "stand": {
-    "docs/plan/gamedesign-1125.md": "4e9ac880d761",
+    "docs/plan/gamedesign-1125.md": "d6e9acc13617",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/npc-system.md": "a47f0e5d5185",
@@ -488,7 +488,7 @@
     "polizei"
    ],
    "status": "drin",
-   "wo": "docs/plan/bauzettel-polizei-gd.md:Tat zählt erst, wenn gemeldet"
+   "wo": "src/k3/polizei.js:„eine Tat zählt erst, wenn sie gemeldet ist“"
   },
   {
    "id": "R13",
@@ -499,7 +499,7 @@
     "polizei"
    ],
    "status": "drin",
-   "wo": "docs/plan/bauzettel-polizei-gd.md:Punkte je Tat, Stufen mit festen Obergrenzen"
+   "wo": "src/k3/polizei.js:stufen: [1, 6, 12]"
   },
   {
    "id": "R14",

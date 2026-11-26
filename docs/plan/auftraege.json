@@ -23988,8 +23988,213 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Paket 6 aus gamedesign-1125.md Abschnitt 4, schlank nach dem Nachtrag 13:46: „Stufen und Ablauf wie GTA, aber mit der Entscheidung ‚Zeuge muss melden‘; Suche am letzten Ort.“ Eigener Kern src/k3/polizei.js auf den Läufern (fuss.js), NPC I (npc.js) und NPC II (npc2.js), alle unverändert; Orte als Daten (polizei-daten.json). Loswerden außer Abwarten, Festnahme, Kaution sind Paket 7; Kampf, Jobs, Aufstieg nicht.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "fertig (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-polizei-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Polizei I (Melden, Aufhalten/Verhindern, Laden, Punkte und Stufen, Streifen auf dem Spurnetz, Suche am letzten Ort, Sicht, Beschreibung) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-polizei.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 73 von 73"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Orte nach Vorbild als Daten (162 Telefonzellen, Wache), frisch aus den Quellen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/polizei-daten.json",
+       "enthaelt": [
+        "\"telefone\"",
+        "\"wachen\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Läufer, NPC I/II, Tagesplan, Verkehr, Fahren, Motor, Geld, Wirtschaft, Betriebe unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 7382d66 -- src/k3/fuss.js src/k3/leute.js src/k3/npc.js src/k3/npc2.js src/k3/verkehr.js src/k3/fahren.js src/k3/geld.js src/k3/wirtschaft.js src/k3/betriebe.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Polizei – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-pol && cd /tmp/abn-pol && node /home/claude/theblock/test/k3-polizei-welt.cjs",
+       "erwartet": [
+        "POLIZEI-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-polizei-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 7",
+        "Test: Polizei – Überfall am Kiosk",
+        "Paket 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich Melden und Fahndung im Spiel anfühlen (Wege zur Zelle, Eintreffzeit, Erkennen)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Zeuge muss melden gehen** (Telefonzelle oder Wache); wer ihn aufhält oder einschüchtert, verhindert die Meldung",
+     "regel": "Melder geht zu Fuß zur Zelle oder Wache; Aufhalten (bis 3 m) und Schweigen (NPC II) verhindern die Meldung; Stufen wie GTA, schlank."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Die Polizei rückt **verzögert** aus (je Stufe 16, 12, 9, 7 s), die Sirene wird lauter – Flucht vom Tatort ist möglich",
+     "regel": "Ausrücken mit Verzögerung und echter Fahrzeit auf dem Spurnetz; Polizei je Schicht des Viertels verworfen (nicht so deep)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Polizei und Rettung ↔ alles | Meldung, Einsatzort | Ereignisse, Wege | Zeuge ruft an, Streife fährt hin",
+     "regel": "Meldung als Ereignis, Streife fährt über das Spurnetz hin; Polizei nur mit Zeugen oder eigener Sicht."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "Wer meldet, geht zur Telefonzelle oder ruft einen Polizisten. Erst wenn die Meldung ankommt, beginnt die Fahndung. Man kann den Zeugen aufhalten.",
+     "regel": "Melder spricht eine Streife bis 30 m an; Fahndung erst mit der Meldung."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Eine Tat zählt erst, wenn sie gemeldet ist** (Warteschlange); bei Polizei im Umkreis von 14 m sofort.",
+     "regel": "Punkte je Tat erst mit der Meldung, von der Polizei gesehen sofort; Stufen mit festen Obergrenzen (R12, R13)."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "| 34 | Streifenpolizist | 25–50 | überall, Wache |",
+     "regel": "Streifenpolizist als Typ steht fest; hier nur Einheiten als Platzhalter-Marken, keine Figuren (Aussehen fragt der Projektinhaber)."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Nichts wird dauerhaft gesperrt.** Was sich ändert, sind Ton, Preis, Bereitschaft und wie schnell jemand die Polizei ruft.",
+     "regel": "Aufgegebene Melder sind nur bis Mitternacht gesperrt, Schweigen endet (NPC II)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer mit eigenen Fehlervarianten; jeder Befund behoben oder vorgelegt (Bauzettel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Gehwegnetz 14 042 Punkte, 19 022 Kanten (gehweg 11 002, tuer 3 436, ecke 2 752, uebergang 1 553, weg 279); Spurnetz 1 365 Richtungen, 3 288 Bögen (Linie spuren[0], Tempo, Klasse); 82 592 Bewohner (wirtschaft.json); Ort „Wache“ (980, 1180) in bevoelkerung.json; Ereignis zeuge_will_melden mit daten.nr/ereignis (NPC I) bzw. ohne ereignis (NPC II).",
+    "f2": "Annahmen im Bauzettel (6 Punkte), je an Daten oder Code geprüft: genau ein Ort Wache, 162 Zellen mit 60 m Abstand möglich, Spurnetz als Graph über Richtungen, Meldungen tragen daten.nr, Läufer über den Haken weiter() lenkbar, Zeitmaß 1 s = 30 Spielsekunden.",
+    "f3": "Ursache statt Stelle: „Fahndung endet vor der Ankunft“ kam aus der Regel (Ende ab Meldung) – Regel geändert (ab Ankunft); „Punkte 5 statt 4“ aus doppelter Zählung Tat + Sichtung im selben Augenblick; Lücken der Prüfung (F70) aus einseitigen Grenzen.",
+    "f4": "Prüfung test/k3-polizei.cjs vor dem Kern (Ausgangswert art/karte3/polizei-ausgangswert.txt: 0 von 10, Kern fehlt), Gegenproben als Mutationen (test/k3-polizei-mutationen.cjs), Ladetest test/k3-polizei-welt.cjs mit Probelauf-Prüfsumme Seite = Node.",
+    "f5": "Kein Bild an den Projektinhaber (Arbeitsweise 14.11.: Sprungpunkte statt Bilder): „Test: Polizei – Überfall am Kiosk (Zeugen melden)“, „– Telefonzelle am Markt“, „– Wache“ in der Probe-Spieldatei; eigenes Prüfbild polizei_probe_kiosk.png im Ladetest.",
+    "f6": "Kleinster Schritt: Probe-Spieldatei mit den drei Sprungpunkten; nicht angefasst: fuss.js, leute.js, npc.js, npc2.js, verkehr.js, fahren.js, Geld/Wirtschaft/Betriebe, welt_motor.html, Hauptspieldatei, claude/karte3."
+   }
   }
  ]
 }

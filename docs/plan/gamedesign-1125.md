@@ -152,6 +152,17 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Plaudern:** zwei Läufer bis 2 m bleiben 8–20 s stehen (Freunde mit 0,5, Fremde mit 0,01 je Prüfung, gemessen: 3,7 % der Läufer plaudern am Markt).
 - **Benannte sichtbar** nur, wenn ihr Plan sie zu Fuß, draußen (Grün) oder beim Treffen hat – drinnen nennt sie der Zettel. Gemessen: 10 Auftritte in 2 Spielstunden am belebtesten Grün; in der übrigen Stadt sind sie selten (3 % der Einwohner).
 
+### Wahlen Lauf 7 – Paket 6 Polizei I (26.11.2026, 03:18–; Bauzettel `bauzettel-polizei-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Eigener Kern auf NPC I und den Läufern** (`src/k3/polizei.js`); `fuss.js`, `npc.js`, `npc2.js` unverändert (Haken an der Instanz, Ereignis `zeuge_will_melden`, `schweigt`). Grund: eine Wahrheit; Pakete 4/5 bleiben geprüft. Quelle: Plan Abschnitt 4.
+- **Orte:** 162 Telefonzellen auf dem Gehwegnetz (eine je 510 Einwohner, gierig nach Bewohnern im Umkreis 150 m, dazu Post und Markt), eine Wache (Haus am Ort „Wache“ der Karte). Quelle: Statista 4415 („Mitte der 90er … mehr als 160.000 öffentliche Telefone“); eine Wache **A** (Frage im Schlussbericht).
+- **Melden:** Der Melder geht zu Fuß (mindestens 1,8 m/s) zur nächsten Zelle oder Wache, telefoniert 2 Spielminuten; außer Sicht rechnet der Kern den Rest als Zahl; trifft er unterwegs eine Streife (bis 30 m), meldet er dort. Ein überfallener Laden ruft nach 3 Spielminuten selbst an (nicht, solange der Spieler bis 8 m davor steht); Schutzgeld meldet niemand. Quelle: Entscheidung 25.11. („Zeuge muss melden gehen“), `npc-system.md` 3.4.
+- **Verhindern:** Einschüchtern/Bestechen (NPC II) bricht jede Meldung ab; Aufhalten = Spieler bis 3 m (15 Spielminuten am Stück → gibt für heute auf). Quelle: Entscheidung 25.11.
+- **Fahndung wie GTA 3:** Punkte je Tat einmal (Schwere, von der Polizei gesehen × 2), Stufen ab 1/6/12, Sichtung +1 nach einer Lücke; Stufe 1 eine Streife, 2 drei Streifen + zwei Sperren, 3 dazu SEK (steht am letzten Ort bereit). Quelle: re3-studie.md 8 (R12, R13), Entscheidung „Streife → mehrere Streifen mit Sperren → SEK, kein Panzer“.
+- **Polizei kennt nur Gemeldetes und Gesehenes:** letzter Ort aus Meldung oder Sichtung; Suche im wachsenden Umkreis (40 m + 1 m je echter Sekunde, bis 400 m); erkennt den Spieler bis 40 m (nachts 24 m) ohne Wand nur nach der Beschreibung (Kleidung zur Tatzeit oder Auto). Ende 20/40/60 Spielminuten ohne Neues (ab Meldung bzw. Ankunft). Quelle: Entscheidung 11.11. und 25.11.; Zahlen **A**.
+- **4 Funkstreifen**, Einsatz mit 1,2 × Straßentempo (höchstens 17 m/s), Ausrücken 1 Spielminute; gemessen: Eintreffzeit Median 22,8 Spielminuten (Bochum 2014: 15:20 min ab Alarmierung). Polizei als **Marken auf dem Spurnetz**, nicht als Autos im Verkehr (`verkehr.js` unverändert; Frage im Schlussbericht).
+- **Verworfen nach Vorschlag:** Polizei je Schicht des Viertels (`erfahrungen.md` 5, alte Idee) – Grund: „nicht so deep“ (13:46).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

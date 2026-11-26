@@ -411,9 +411,13 @@ function sichtFall(o) {
   }
   // Wand dazwischen: Punkt 15–30 m von der Einheit auf einem Gehweg, den eine Hauswand verdeckt
   { let wand = 0;
+    const wp = q => { let b = null; for (const P of GP) { const dd = Math.hypot(P[0] - q.x, P[1] - q.y); if (dd > 15 && dd < 30 && !WANDW().n.frei(q.x, q.y, P[0], P[1])) { b = [P[0], P[1]]; break; } } return b || [q.x + 1000, q.y]; };
+    let fahrend = 0;
     for (const r of RLANG.slice(0, 12)) { if (wand >= 2) break;
-      const e = sichtFall({ r, d: 0, einsatz: wand === 1, punkt: q => { let b = null; for (const P of GP) { const dd = Math.hypot(P[0] - q.x, P[1] - q.y); if (dd > 15 && dd < 30 && !WANDW().n.frei(q.x, q.y, P[0], P[1])) { b = [P[0], P[1]]; break; } } return b || [q.x + 1000, q.y]; } });
-      if (e.fehlt || e.frei || e.d > 30) continue; wand++; faelle++; if (e.gesehen) f.push('durch die Wand gesehen (' + e.d.toFixed(0) + ' m)'); }
+      const e = sichtFall({ r, d: 0, punkt: wp }); if (e.fehlt || e.frei || e.d > 30) continue; wand++; faelle++; if (e.gesehen) f.push('durch die Wand gesehen (' + e.d.toFixed(0) + ' m)');
+      // dieselbe Stelle mit einer Einheit im Einsatz (fahrend, hier angehalten)
+      const e2 = sichtFall({ r, d: 0, einsatz: true, punkt: wp }); if (e2.fehlt || e2.frei || e2.d > 30) continue; fahrend++; faelle++; if (e2.gesehen) f.push('Einheit im Einsatz sieht durch die Wand (' + e2.d.toFixed(0) + ' m)'); }
+    if (!fahrend) f.push('kein Wand-Fall mit Einheit im Einsatz');
     if (!wand) f.push('kein Fall mit Wand gefunden'); }
   // Tat vor Augen: bis zur Sichtweite der Art, nicht darüber
   for (const [d, soll, st] of [[25, true, 14], [33, false, 14], [17, true, 23], [19, false, 23]]) { const T = welt({ stunde: st }); weg(T); echt(T, 0.1); const r = RLANG[0], u = T.p.einheiten[0]; T.p.stelle(u, r, 20, { halt: true });
