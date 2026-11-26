@@ -25,7 +25,8 @@ const SOLL = {
   einheiten: { 1: { streife: 1, sperre: 0, sek: 0 }, 2: { streife: 3, sperre: 2, sek: 0 }, 3: { streife: 3, sperre: 2, sek: 1 } }, streifen: 4,
   v_streife: 8, v_einsatz: r => Math.min(17, 1.2 * r.tempo), ausruecken_s: 60, eintreff_min: [8, 25],
   suche: t_echt => Math.min(400, 40 + 1 * t_echt), ende_s: { 1: 1200, 2: 2400, 3: 3600 },
-  erkennen_m: 40, nacht: 0.6, nacht_von: 21, nacht_bis: 6, spur_m: 0.5, zeit_toleranz: 0.05,
+  erkennen_m: 40, nacht: 0.6, nacht_von: 21, nacht_bis: 6, spur_m: 0.5, zeit_toleranz: 0.05, geh_toleranz: 0.08, sicht_runden: 16, streife_ansprechen_m: 30,
+  sperre_ab_s: 900, sperre_m: [250, 450], sek_ab_s: 1800,
   telefone: 162, je_einwohner: 1 / 510,
   sha1: { 'src/k3/fuss.js': null, 'src/k3/leute.js': null, 'src/k3/npc.js': null, 'src/k3/npc2.js': null }   // Stand aus Commit 7382d66 (Ende Lauf 6), unten gelesen
 };
@@ -103,11 +104,16 @@ function laeufer(T, x, y) { const F = T.F; let best = null, bd = 1e9; for (const
 const melde = (T, m, o = {}) => T.W.ereignisse.melde('zeuge_will_melden', { x: T.F.lage(m).x, y: T.F.lage(m).y, reichweite: 0, dauer: 1800, von: o.von || 'npc', daten: Object.assign({ ereignis: o.ereignis ?? null, art: o.art || 'raub_passant', nr: m.nr, beschreibung: o.beschreibung ?? true }, o.daten || {}) });
 const tat = (T, art, x, y, daten = {}) => T.W.ereignisse.melde(art, { x, y, reichweite: (N3.ARTEN[art] || {}).sehen || 30, dauer: 60, von: art === 'ueberfall_laden' || art.startsWith('schutzgeld') ? 'betriebe' : 'spieler', daten });
 const weg = (T) => { T.W.spieler = { x: 60, y: 60, blick: 0 }; };      // Spieler in die Ecke der Karte (fern jeder Einheit)
+const ECKE = (() => { let b = null, bd = 1e9; for (const r of SN.richtungen) { const p = RL[r.id][0], d = Math.hypot(p[0] - 2250, p[1] - 250); if (d < bd) { bd = d; b = r.id; } } return b; })();
+const parke = T => { for (const u of T.p.einheiten) T.p.stelle(u, ECKE, 1, { halt: true }); };
+const naechsterKnoten = (x, y) => { let b = 0, bd = Infinity; for (let i = 0; i < GP.length; i++) { if (FELD[i] === Infinity) continue; const d = Math.hypot(GP[i][0] - x, GP[i][1] - y); if (d < bd) { bd = d; b = i; } } return b; };
 const einheitenFern = (T, x, y, m) => T.p.einheiten.every(u => { const q = T.p.lage(u); return !q || Math.hypot(q.x - x, q.y - y) > m; });
 const LAEDEN = WD.laeden.filter(l => ND.laeden[l.id] && ND.laeden[l.id][2]).sort((a, b) => a.id < b.id ? -1 : 1);
 const kurz = a => a.slice(0, 6).join('; ') + (a.length > 6 ? ' … (' + a.length + ')' : '');
 const MKD = [1102.5, 1732.5];
 
+let _ww = null; const WANDW = () => _ww || (_ww = welt({ ohnePolizei: true }));
+const RLANG = SN.richtungen.filter(r => r.kl === 'haupt' && RLEN[r.id] > 150 && RL[r.id].length === 2).map(r => r.id);
 // ---------- P1 Meldung nur mit Quelle ----------
 let einheitPos = [];       // für P6: Lagen aller Einheiten über die Zeit
 {
@@ -137,8 +143,8 @@ let einheitPos = [];       // für P6: Lagen aller Einheiten über die Zeit
   if (!WNAH) f.push('kein Gehweg, von dem die Wache die nächste Meldestelle ist');
   const starts = [[MKD[0], MKD[1]], WNAH || [WACHE.x + 30, WACHE.y + 10], [700, 1500], [1500, 900], [1300, 2000], [900, 1700], [1700, 1500], [1000, 1000]];
   for (const [x, y] of starts) {
-    const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1);
-    const m = laeufer(T, x, y), soll = zielVon(T.F, m), rest0 = restVon(T.F, m); melde(T, m, { art: 'raub_passant' });
+    const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T);
+    const m = laeufer(T, x, y), soll = zielVon(T.F, m), rest0 = restVon(T.F, m), t0 = T.W.uhr.t; melde(T, m, { art: 'raub_passant' });
     const kanten = new Set(); let gesehen = null, an = null, weiterV = null, lag = null;
     for (let i = 0; i < 30 * 900 && !weiterV; i++) {
       T.W.schritt();
@@ -155,15 +161,29 @@ let einheitPos = [];       // für P6: Lagen aller Einheiten über die Zeit
     else { telefon++; const k = TEL.find(k => Math.hypot(GP[k][0] - gesehen.lag.x, GP[k][1] - gesehen.lag.y) < 1.5); if (k === undefined) f.push('Start ' + x + ': Anruf nicht an einer Zelle'); else if (k !== soll) f.push('Start ' + x + ': Zelle ' + k + ' statt der nächsten ' + soll); }
     if (an === null || gesehen.t < an + SOLL.anruf_s - 1) f.push('Start ' + x + ': Meldung ' + (an === null ? 'ohne Ankunft' : (gesehen.t - an).toFixed(0) + ' s nach Ankunft'));
     if (gesehen.da && !weiterV) f.push('Start ' + x + ': steht nach der Meldung');
+    if (an !== null && gesehen.da && gesehen.t > an + SOLL.anruf_s + 30) f.push('Start ' + x + ': Anruf dauert ' + (gesehen.t - an).toFixed(0) + ' s');
+    const geh = rest0 / SOLL.melden_v * SOLL.spielsek; if (an !== null && Math.abs(an - t0 - geh) > SOLL.geh_toleranz * geh + 30) f.push('Start ' + x + ': Weg ' + ((an - t0) / 60).toFixed(1) + ' statt ' + (geh / 60).toFixed(1) + ' Spielminuten');
     if (gesehen.ml.quelle !== 'zeuge' || gesehen.ml.nr !== m.nr) f.push('Start ' + x + ': Quelle ' + gesehen.ml.quelle);
   }
+  // zwei Melder zur selben Zelle: die Zelle hat einen Platz, der Zweite ruft nach dem Ersten an
+  { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const a = laeufer(T, 1500, 900), b = laeufer(T, 1500, 900); b.s = Math.max(0, b.s - 2);
+    if (zielVon(T.F, a) !== zielVon(T.F, b)) f.push('zwei Melder: verschiedene Zellen (Fall leer)');
+    melde(T, a); melde(T, b); spiel(T, 3 * 3600); const ml = T.p.meldungen.map(x => x.t).sort((u, v) => u - v);
+    if (ml.length !== 2) f.push('zwei Melder: ' + ml.length + ' Meldungen'); else if (ml[1] - ml[0] < SOLL.anruf_s - 2) f.push('zwei Melder: zweiter ' + (ml[1] - ml[0]).toFixed(0) + ' s nach dem ersten (Zelle doppelt belegt)'); }
+  // Melder trifft eine Streife (bis 30 m, ohne Wand): er spricht sie an; bei 40 m nicht
+  for (const [dd, soll] of [[20, true], [40, false]]) { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const u = T.p.einheiten[0]; let best = null, r = null;
+    for (const r_ of RLANG) { const [px, py] = punktAuf(r_, 60); for (const g of T.F.gehwege) { const d = Math.hypot(g.x - px, g.y - py); if (Math.abs(d - dd) < 4 && WANDW().n.frei(px, py, g.x, g.y) && (!best || Math.abs(d - dd) < Math.abs(best[1] - dd))) { best = [g, d]; r = r_; } } if (best) break; }
+    if (!best) { f.push('Streife ' + dd + ' m: kein Gehweg (Fall leer)'); continue; } T.p.stelle(u, r, 60, { halt: true });
+    const m = T.F.neu(best[0].i, best[0].l / 2, true); m.v = 0; melde(T, m); echt(T, 0.3);
+    const st = T.p.meldungen.some(x => x.quelle === 'streife'); if (st !== soll) f.push('Streife in ' + dd + ' m: ' + (st ? 'angesprochen' : 'nicht angesprochen')); }
   pruef(PRUEF[1], !f.length && n >= 7 && wache >= 1 && telefon >= 5, n + ' Melder, ' + telefon + ' an einer Zelle, ' + wache + ' an der Wache; Weg im Mittel ' + (wege.reduce((a, b) => a + b, 0) / Math.max(1, wege.length)).toFixed(0) + ' m' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 // ---------- P3 Verhindern und Aufhalten ----------
 {
   const f = []; let faelle = 0;
-  const fall = (x, y) => { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); const m = laeufer(T, x, y); return { T, m }; };
+  const fall = (x, y) => { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const m = laeufer(T, x, y); return { T, m }; };
+  const halte = (T, m, s_, abst = 2) => spiel(T, s_, () => { const q = T.F.lage(m); T.W.spieler = { x: q.x + abst, y: q.y, blick: Math.PI }; });
   // a) schweigt (NPC II: eingeschüchtert oder bestochen) unterwegs → keine Meldung
   { const { T, m } = fall(1500, 900); melde(T, m); echt(T, 3); T.still.add(m.nr); spiel(T, 3 * 3600); faelle++;
     if (T.p.meldungen.length) f.push('schweigt und meldet doch'); if (restVon(T.F, m) < 1 && T.F.leute.includes(m) && T.p.melder.has(m.nr)) f.push('schweigt, bleibt Melder'); }
@@ -176,7 +196,16 @@ let einheitPos = [];       // für P6: Lagen aller Einheiten über die Zeit
   // c) aufgehalten 16 Spielminuten am Stück → gibt auf
   { const { T, m } = fall(700, 1500); melde(T, m); echt(T, 1);
     spiel(T, SOLL.aufgeben_s + 60, () => { const q = T.F.lage(m); T.W.spieler = { x: q.x + 2, y: q.y, blick: Math.PI }; }); weg(T); spiel(T, 3 * 3600); faelle++;
-    if (T.p.meldungen.length) f.push('16 Spielminuten aufgehalten und gemeldet'); }
+    if (T.p.meldungen.length) f.push('16 Spielminuten aufgehalten und gemeldet');
+    // gibt für heute auf: eine neue Tat am selben Tag – er meldet nicht wieder; am nächsten Tag schon
+    const nr = tat(T, 'raub_passant', 700, 1505, { opfer: -1 }); echt(T, 0.1); melde(T, m, { ereignis: nr }); echt(T, 0.2); if (T.p.melder.has(m.nr)) f.push('aufgegeben und am selben Tag wieder Melder');
+    T.W.uhr.t = (Math.floor(T.W.uhr.t / TAG) + 1) * TAG + 9 * 3600; const nr2 = tat(T, 'raub_passant', 700, 1505, { opfer: -1 }); echt(T, 0.1); melde(T, m, { ereignis: nr2 }); echt(T, 0.2); if (!T.p.melder.has(m.nr) && T.F.leute.includes(m)) f.push('am nächsten Tag kein Melder'); }
+  // c3) zweimal 10 Spielminuten, dazwischen 1 Spielminute frei: nicht am Stück → meldet
+  { const { T, m } = fall(700, 1500); melde(T, m); echt(T, 1); halte(T, m, 600); weg(T); spiel(T, 60); halte(T, m, 600); weg(T); spiel(T, 3 * 3600); faelle++;
+    if (T.p.meldungen.length !== 1) f.push('2 × 10 Spielminuten mit Pause: ' + T.p.meldungen.length + ' Meldungen'); }
+  // c4) Spieler 4 m neben ihm: kein Aufhalten (Grenze 3 m)
+  { const { T, m } = fall(1500, 900); melde(T, m); echt(T, 1); const r0 = restVon(T.F, m); halte(T, m, 300, 4); faelle++;
+    if (r0 - restVon(T.F, m) < 10) f.push('bei 4 m aufgehalten (' + (r0 - restVon(T.F, m)).toFixed(1) + ' m in 5 Spielminuten)'); }
   // c2) 14 Spielminuten aufgehalten → meldet noch (Grenze von der anderen Seite)
   { const { T, m } = fall(700, 1500); melde(T, m); echt(T, 1);
     spiel(T, SOLL.aufgeben_s - 60, () => { const q = T.F.lage(m); T.W.spieler = { x: q.x + 2, y: q.y, blick: Math.PI }; }); weg(T); spiel(T, 3 * 3600); faelle++;
@@ -187,28 +216,48 @@ let einheitPos = [];       // für P6: Lagen aller Einheiten über die Zeit
     if (am === null) f.push('Telefon nie erreicht'); else {
       spiel(T, 90); const q = T.F.lage(m); T.W.spieler = { x: q.x + 2, y: q.y, blick: 0 }; spiel(T, 60); weg(T); const t_weg = T.W.uhr.t; spiel(T, 600); faelle++;
       const ml = T.p.meldungen[0]; if (!ml) f.push('nach dem Telefon-Aufhalten keine Meldung'); else if (ml.t < t_weg + SOLL.anruf_s - 2) f.push('Anruf nicht neu begonnen (' + (ml.t - t_weg).toFixed(0) + ' s nach dem Weggehen)'); } }
+  // d2) schweigt während des Anrufs → keine Meldung; d3) flieht an der Zelle → lässt sie los und läuft (Fliehen hat Vorrang)
+  for (const art of ['schweigt', 'flieht']) { const { T, m } = fall(MKD[0], MKD[1]); melde(T, m); let am = null;
+    for (let i = 0; i < 30 * 900 && am === null; i++) { T.W.schritt(); const q = T.F.lage(m); if (m.v === 0 && TEL.some(k => Math.hypot(GP[k][0] - q.x, GP[k][1] - q.y) < 1.5)) am = T.W.uhr.t; }
+    if (am === null) { f.push(art + ': Telefon nie erreicht'); continue; } spiel(T, 30); faelle++;
+    if (art === 'schweigt') { T.still.add(m.nr); spiel(T, 3600); if (T.p.meldungen.length) f.push('schweigt während des Anrufs und meldet'); }
+    else { const q = T.F.lage(m); T.n.starte(m, 'fliehen', 2, [q.x + 3, q.y], 0); echt(T, 0.5); if (!(m.v >= 3)) f.push('flieht an der Zelle nicht (v ' + m.v.toFixed(1) + ')');
+      if (T.W.plaetze.frei('T' + TEL.find(k => Math.hypot(GP[k][0] - q.x, GP[k][1] - q.y) < 1.5)) !== 1) f.push('flieht und hält die Zelle'); } }
+  // a2) schweigt, obwohl er schon außer Sicht ist
+  { const { T, m } = fall(1300, 2000); T.F.entferne(m, 'blase'); melde(T, m); echt(T, 0.3); T.still.add(m.nr); spiel(T, 3 * 3600); faelle++;
+    if (T.p.meldungen.length) f.push('außer Sicht eingeschüchtert und gemeldet'); }
   // e) Laden: Spieler bis 8 m davor → keine Meldung, nach dem Weggehen spätestens 30 Spielsekunden später
-  { const L = LAEDEN[7], T = welt(), P = ND.laeden[L.id]; T.W.spieler = { x: P[0] + 5, y: P[1], blick: 0 }; echt(T, 0.1); tat(T, 'ueberfall_laden', L.x, L.y, { laden: L.id }); spiel(T, 1200); faelle++;
+  { const L = LAEDEN[7], T = welt(), P = ND.laeden[L.id]; T.W.spieler = { x: P[0] + 5, y: P[1], blick: 0 }; echt(T, 0.1); tat(T, 'ueberfall_laden', L.x, L.y, { laden: L.id }); spiel(T, 1215); faelle++;
     if (T.p.meldungen.length) f.push('Laden meldet, während der Spieler davor steht');
     weg(T); const t_w = T.W.uhr.t; spiel(T, 120); const ml = T.p.meldungen[0];
     if (!ml) f.push('Laden meldet nach dem Weggehen nicht'); else if (ml.t - t_w > SOLL.laden_wieder_s + 2) f.push('Laden meldet ' + (ml.t - t_w).toFixed(0) + ' s nach dem Weggehen');
     // 9 m: meldet trotzdem (Grenze)
     const T2 = welt(); T2.W.spieler = { x: P[0] + 9, y: P[1], blick: 0 }; echt(T2, 0.1); tat(T2, 'ueberfall_laden', L.x, L.y, { laden: L.id }); spiel(T2, SOLL.laden_s + 10);
     if (Math.hypot(P[0] + 9 - L.x, P[1] - L.y) > SOLL.laden_nah_m && !T2.p.meldungen.length && Math.hypot(9, 0) > SOLL.laden_nah_m) f.push('Laden: 9 m vor der Tür gilt als aufgehalten'); }
-  pruef(PRUEF[2], !f.length && faelle >= 6, faelle + ' Fälle (schweigt, 10 / 14 / 16 Spielminuten aufgehalten, am Telefon, Laden bei 5 m und 9 m)' + (f.length ? ': ' + kurz(f) : ''));
+  pruef(PRUEF[2], !f.length && faelle >= 11, faelle + ' Fälle (schweigt unterwegs, am Telefon und außer Sicht; 10 / 14 / 16 / 2 × 10 Spielminuten aufgehalten, 4 m, am Telefon; flieht an der Zelle; gibt für heute auf; Laden bei 5 m und 9 m)' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 // ---------- P4 Außerhalb der Blase ----------
 {
   const f = []; let n = 0;
   for (const [x, y] of [[1500, 900], [700, 1500], [1300, 2000]]) {
-    const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); const m = laeufer(T, x, y); melde(T, m); echt(T, 3);
+    const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const m = laeufer(T, x, y); melde(T, m); echt(T, 3);
     if (!T.F.leute.includes(m)) { f.push('Melder schon weg'); continue; }
     const rest = restVon(T.F, m), t0 = T.W.uhr.t; T.F.entferne(m, 'blase'); spiel(T, 3600); n++;
     const ml = T.p.meldungen[0], soll = t0 + rest / SOLL.melden_v * SOLL.spielsek + SOLL.anruf_s;
     if (!ml) f.push('fern: keine Meldung'); else if (Math.abs(ml.t - soll) > 60) f.push('fern: Meldung ' + ((ml.t - soll) / 60).toFixed(1) + ' Spielminuten daneben (Rest ' + rest.toFixed(0) + ' m)');
   }
-  pruef(PRUEF[3], !f.length && n >= 3, n + ' Melder außerhalb der Blase' + (f.length ? ': ' + kurz(f) : ''));
+  // schon außer Sicht, bevor er Melder wird: Rest vom nächsten Knoten
+  { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const m = laeufer(T, 900, 1700), q = T.F.lage(m); T.F.entferne(m, 'blase'); melde(T, m); const t0 = T.W.uhr.t; spiel(T, 3600); n++;
+    const ml = T.p.meldungen[0], soll = t0 + FELD[naechsterKnoten(q.x, q.y)] / SOLL.melden_v * SOLL.spielsek + SOLL.anruf_s;
+    if (!ml) f.push('ohne Läufer: keine Meldung'); else if (Math.abs(ml.t - soll) > 60) f.push('ohne Läufer: ' + ((ml.t - soll) / 60).toFixed(1) + ' Spielminuten daneben'); }
+  // auf einer Ecke-Kante außer Sicht: Rest wie auf dem Gehweg (nicht „drinnen“)
+  { const T = welt({ stunde: 11 }); weg(T); echt(T, 0.1); parke(T); const ek = GK.map((e, i) => [e, i]).filter(([e]) => e[2] === 'ecke' && e[3] > 3).sort((a, b) => Math.hypot(GP[a[0][0]][0] - 1500, GP[a[0][0]][1] - 900) - Math.hypot(GP[b[0][0]][0] - 1500, GP[b[0][0]][1] - 900))[0];
+    const m = T.F.neu(ek[1], ek[0][3] / 2, true); melde(T, m); echt(T, 0.1); const rest = restVon(T.F, m), t0 = T.W.uhr.t; T.F.entferne(m, 'blase'); spiel(T, 3600); n++;
+    const ml = T.p.meldungen[0], soll = t0 + rest / SOLL.melden_v * SOLL.spielsek + SOLL.anruf_s;
+    if (rest < 20) f.push('Ecke: Rest nur ' + rest.toFixed(0) + ' m (Fall zu klein)');
+    if (!ml) f.push('Ecke: keine Meldung'); else if (Math.abs(ml.t - soll) > 60) f.push('Ecke: ' + ((ml.t - soll) / 60).toFixed(1) + ' Spielminuten daneben'); }
+  pruef(PRUEF[3], !f.length && n >= 5, n + ' Melder außerhalb der Blase (3 unterwegs, 1 von Anfang an, 1 auf einer Ecke)' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 // ---------- P5 Punkte und Stufen ----------
@@ -228,18 +277,48 @@ const zaehle = T => { const z = { streife: 0, sperre: 0, sek: 0 }; for (const u 
   if (T.p.fahndung.stufe !== 1) f.push('3 Punkte → Stufe ' + T.p.fahndung.stufe);
   const z1 = zaehle(T); if (JSON.stringify(z1) !== JSON.stringify(SOLL.einheiten[1])) f.push('Stufe 1: ' + JSON.stringify(z1)); faelle++;
   // zweiter Überfall an einem anderen Laden → 6 Punkte, Stufe 2
-  const L2 = LAEDEN[20]; tat(T, 'ueberfall_laden', L2.x, L2.y, { laden: L2.id }); spiel(T, SOLL.laden_s + 60);
+  const SP = { t2: null, ort2: null, t3: null, sperre: new Map(), sek: null };
+  const beob = () => { const t = T.W.uhr.t, Fa = T.p.fahndung;
+    if (Fa.stufe >= 2 && SP.t2 === null) { SP.t2 = t; SP.ort2 = Object.assign({}, Fa.ort); } if (Fa.stufe >= 3 && SP.t3 === null) SP.t3 = t;
+    for (const u of T.p.einheiten) { const q = T.p.lage(u); if (u.art === 'sperre' && q && !SP.sperre.has(u.id)) SP.sperre.set(u.id, { t, q, kl: SN.richtungen[q.r].kl }); if (u.art === 'sek' && q && !SP.sek) SP.sek = { t, z: u.zustand }; } };
+  const L2 = LAEDEN[20]; tat(T, 'ueberfall_laden', L2.x, L2.y, { laden: L2.id }); spiel(T, SOLL.laden_s + 60, beob);
   if (T.p.fahndung.punkte !== 6 || T.p.fahndung.stufe !== 2) f.push('zweiter Überfall: ' + T.p.fahndung.punkte + ' Punkte, Stufe ' + T.p.fahndung.stufe);
-  spiel(T, 1000); const z2 = zaehle(T); if (JSON.stringify(z2) !== JSON.stringify(SOLL.einheiten[2])) f.push('Stufe 2: ' + JSON.stringify(z2)); faelle++;
+  spiel(T, 1000, beob); const z2 = zaehle(T); if (JSON.stringify(z2) !== JSON.stringify(SOLL.einheiten[2])) f.push('Stufe 2: ' + JSON.stringify(z2)); faelle++;
   // 5 Punkte: Stufe 1 (Grenze), dann 6: Stufe 2 – mit einem neuen Fall
   { const T2 = welt(); weg(T2); echt(T2, 0.1); const Lx = LAEDEN[30]; tat(T2, 'ueberfall_laden', Lx.x, Lx.y, { laden: Lx.id }); spiel(T2, 300);
     const ms = [laeufer(T2, 1500, 900)]; const nr2 = tat(T2, 'raub_passant', 1500, 905, { opfer: -1 }); echt(T2, 0.1); melde(T2, ms[0], { ereignis: nr2, art: 'raub_passant' });
     for (let i = 0; i < 30 * 900 && T2.p.fahndung.punkte < 5; i++) T2.W.schritt();
     if (T2.p.fahndung.punkte !== 5 || T2.p.fahndung.stufe !== 1) f.push('5 Punkte: Stufe ' + T2.p.fahndung.stufe + ' (' + T2.p.fahndung.punkte + ' Punkte)'); faelle++; }
   // dritter und vierter Überfall → 12 Punkte, Stufe 3 mit SEK
-  for (const L3 of [LAEDEN[40], LAEDEN[50]]) { tat(T, 'ueberfall_laden', L3.x, L3.y, { laden: L3.id }); spiel(T, SOLL.laden_s + 60); }
+  // dritter Überfall (9), dann ein gesehener … nein: ein Raub mit Zeugen (11) → noch Stufe 2; dann eine Bedrohung (12) → Stufe 3
+  { const L3 = LAEDEN[40]; tat(T, 'ueberfall_laden', L3.x, L3.y, { laden: L3.id }); spiel(T, SOLL.laden_s + 60, beob); }
+  for (const [art, soll] of [['raub_passant', 2], ['bedrohung', 3]]) { const m = laeufer(T, 1300, 2000), nrx = tat(T, art, 1300, 2005, { opfer: -1 }); echt(T, 0.1); melde(T, m, { ereignis: nrx, art });
+    const p0 = T.p.fahndung.punkte; for (let i = 0; i < 30 * 900 && T.p.fahndung.punkte === p0; i++) { T.W.schritt(); if (i % 15 === 0) beob(); }
+    if (T.p.fahndung.stufe !== soll) f.push(T.p.fahndung.punkte + ' Punkte → Stufe ' + T.p.fahndung.stufe + ' statt ' + soll); }
   if (T.p.fahndung.punkte !== 12 || T.p.fahndung.stufe !== 3) f.push('vier Überfälle: ' + T.p.fahndung.punkte + ' Punkte, Stufe ' + T.p.fahndung.stufe);
-  spiel(T, 2000); const z3 = zaehle(T); if (JSON.stringify(z3) !== JSON.stringify(SOLL.einheiten[3])) f.push('Stufe 3: ' + JSON.stringify(z3)); faelle++;
+  spiel(T, 2000, beob); const z3 = zaehle(T); if (JSON.stringify(z3) !== JSON.stringify(SOLL.einheiten[3])) f.push('Stufe 3: ' + JSON.stringify(z3)); faelle++;
+  if (SP.t2 === null || SP.sperre.size !== 2) f.push('Sperren: ' + SP.sperre.size);
+  for (const [id, v] of SP.sperre) { if (Math.abs(v.t - SP.t2 - SOLL.sperre_ab_s) > 20) f.push(id + ' erscheint ' + ((v.t - SP.t2) / 60).toFixed(1) + ' Spielminuten nach Stufe 2');
+    const d = Math.hypot(v.q.x - SP.ort2.x, v.q.y - SP.ort2.y); if (d < SOLL.sperre_m[0] - 6 || d > SOLL.sperre_m[1] + 6) f.push(id + ' ' + d.toFixed(0) + ' m vom letzten Ort');
+    if (v.kl !== 'haupt' && v.kl !== 'sammel') f.push(id + ' auf einer Straße der Klasse ' + v.kl); }
+  if (!SP.sek) f.push('SEK nie da'); else { if (Math.abs(SP.sek.t - SP.t3 - SOLL.sek_ab_s) > 20) f.push('SEK nach ' + ((SP.sek.t - SP.t3) / 60).toFixed(1) + ' Spielminuten'); if (SP.sek.z !== 'steht') f.push('SEK ' + SP.sek.z + ' statt bereitstehen'); }
+  // Ende der Stufe 3: 60 Spielminuten ohne Neues (Spieler fern, andere Kleidung), danach nur noch Streifen auf Streife
+  { T.merk = { kleidung: 'kX', auto: null }; const l3 = T.p.fahndung.letzte; let ende = null; for (let i = 0; i < 30 * 600 && ende === null; i++) { T.W.schritt(); if (T.p.fahndung.stufe === 0) ende = T.W.uhr.t; }
+    if (ende === null) f.push('Stufe 3 endet nicht'); else { if (ende - l3 < SOLL.ende_s[3] - 60 || ende - l3 > SOLL.ende_s[3] + 2400) f.push('Stufe 3 endet nach ' + ((ende - l3) / 60).toFixed(1) + ' Spielminuten');
+      if (T.p.einheiten.some(u => u.art !== 'streife' || u.zustand === 'einsatz' || u.zustand === 'sucht')) f.push('nach dem Ende bleiben ' + T.p.einheiten.filter(u => u.art !== 'streife' || u.zustand !== 'streife').map(u => u.id + ':' + u.zustand).join(',')); } }
+  // Stufe 2 endet 40 Spielminuten nach der zweiten Meldung (nicht nach der ersten)
+  { const T4 = welt(); weg(T4); echt(T4, 0.1); T4.merk = { kleidung: 'k0', auto: null }; const La = LAEDEN[12], Lb = LAEDEN[44]; tat(T4, 'ueberfall_laden', La.x, La.y, { laden: La.id }); spiel(T4, SOLL.laden_s + 600);
+    tat(T4, 'ueberfall_laden', Lb.x, Lb.y, { laden: Lb.id }); spiel(T4, SOLL.laden_s + 5); T4.merk = { kleidung: 'kX', auto: null }; const l2 = T4.p.fahndung.letzte, st = T4.p.fahndung.stufe; let ende = null;
+    for (let i = 0; i < 30 * 600 && ende === null; i++) { T4.W.schritt(); if (T4.p.fahndung.stufe === 0) ende = T4.W.uhr.t; } faelle++;
+    if (st !== 2) f.push('zwei Überfälle: Stufe ' + st); else if (ende === null) f.push('Stufe 2 endet nicht'); else if (ende - l2 < SOLL.ende_s[2] - 60 || ende - l2 > SOLL.ende_s[2] + 2400) f.push('Stufe 2 endet ' + ((ende - l2) / 60).toFixed(1) + ' Spielminuten nach der zweiten Meldung'); }
+  // eine Bedrohung allein (1 Punkt) → Stufe 1
+  { const T5 = welt(); weg(T5); echt(T5, 0.1); parke(T5); const m = laeufer(T5, 1500, 900), nrx = tat(T5, 'bedrohung', 1500, 905, { opfer: -1 }); echt(T5, 0.1); melde(T5, m, { ereignis: nrx, art: 'bedrohung' });
+    for (let i = 0; i < 30 * 900 && !T5.p.meldungen.length; i++) T5.W.schritt(); faelle++; if (T5.p.fahndung.punkte !== 1 || T5.p.fahndung.stufe !== 1) f.push('1 Punkt: Stufe ' + T5.p.fahndung.stufe); }
+  // NPC II: Opfer meldet (ohne Nummer der Tat, vor dem Ereignis) und ein Zeuge meldet dieselbe Tat → einmal Punkte
+  { const T6 = welt(); weg(T6); echt(T6, 0.1); parke(T6); const v = laeufer(T6, 1500, 900), w = laeufer(T6, 1520, 900), q = T6.F.lage(v);
+    melde(T6, v, { von: 'npc2', ereignis: undefined, art: 'bedrohung', daten: { id: 'N9' } }); const nrx = T6.W.ereignisse.melde('bedrohung', { x: q.x, y: q.y, reichweite: 20, dauer: 60, von: 'spieler', daten: { opfer: v.nr, id: 'N9' } }); echt(T6, 0.1);
+    melde(T6, w, { ereignis: nrx, art: 'bedrohung' }); for (let i = 0; i < 30 * 1800 && (T6.p.meldungen.length < 2 || T6.p.melder.size); i++) T6.W.schritt(); faelle++;
+    if (T6.p.meldungen.length < 2) f.push('NPC II: nur ' + T6.p.meldungen.length + ' Meldungen (Fall leer)'); else if (T6.p.fahndung.punkte !== 1) f.push('NPC II: Opfer und Zeuge derselben Bedrohung → ' + T6.p.fahndung.punkte + ' Punkte'); }
   const arten = {}; for (const u of T.p.einheiten) arten[u.art] = (arten[u.art] || 0) + 1;
   if ((arten.streife || 0) !== SOLL.streifen || (arten.sperre || 0) > 2 || (arten.sek || 0) > 1 || Object.keys(arten).some(a => !['streife', 'sperre', 'sek'].includes(a))) f.push('Einheiten: ' + JSON.stringify(arten));
   // Polizei sieht die Tat: × 2, sofort
@@ -247,8 +326,11 @@ const zaehle = T => { const z = { streife: 0, sperre: 0, sek: 0 }; for (const u 
     T3.p.stelle(u, r, 60, { halt: true }); const [px, py] = punktAuf(r, 80); T3.W.spieler = { x: px, y: py, blick: 0 }; echt(T3, 0.1);
     tat(T3, 'raub_passant', px, py, { opfer: -1 }); echt(T3, 0.5); faelle++;
     const m3 = T3.p.meldungen[0]; if (!m3 || m3.quelle !== 'polizei') f.push('Polizei sieht Raub (20 m): ' + (m3 ? m3.quelle : 'keine Meldung'));
-    else if (T3.p.fahndung.punkte !== SOLL.schwere.raub_passant * SOLL.gesehen_mal) f.push('gesehen: ' + T3.p.fahndung.punkte + ' Punkte statt 4'); }
-  pruef(PRUEF[4], !f.length && faelle >= 5, faelle + ' Fälle (Überfall mit 3 Zeugen und Laden, 2/4 Überfälle, 5 Punkte, Polizei sieht es)' + (f.length ? ': ' + kurz(f) : ''));
+    else if (T3.p.fahndung.punkte !== SOLL.schwere.raub_passant * SOLL.gesehen_mal) f.push('gesehen: ' + T3.p.fahndung.punkte + ' Punkte statt 4');
+    spiel(T3, 40); if (T3.p.fahndung.punkte !== 4) f.push('in Sicht geblieben: ' + T3.p.fahndung.punkte + ' Punkte');
+    T3.merk = { kleidung: 'kX', auto: null }; spiel(T3, SOLL.sichtung_luecke_s - 30); T3.merk = { kleidung: 'k0', auto: null }; spiel(T3, 20); if (T3.p.fahndung.punkte !== 4) f.push('nach 30 s Lücke wieder gesehen: ' + T3.p.fahndung.punkte + ' Punkte');
+    T3.merk = { kleidung: 'kX', auto: null }; spiel(T3, SOLL.sichtung_luecke_s + 30); T3.merk = { kleidung: 'k0', auto: null }; spiel(T3, 20); if (T3.p.fahndung.punkte !== 4 + SOLL.sichtung_punkte) f.push('nach 90 s Lücke wieder gesehen: ' + T3.p.fahndung.punkte + ' Punkte'); }
+  pruef(PRUEF[4], !f.length && faelle >= 8, faelle + ' Fälle (Überfall mit 3 Zeugen und Laden; 1/3/5/6/11/12 Punkte; Sperren und SEK mit Zeit, Ring, Straße; Ende Stufe 2 und 3; NPC II Opfer + Zeuge; Polizei sieht es; Sichtung nach Lücke)' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 // ---------- P6 Streifen auf dem Spurnetz (und P7 Suche am letzten Ort aus denselben Fällen) ----------
@@ -273,6 +355,7 @@ const p7f = []; let p7n = 0;
     // P7: Suche um den letzten Ort, bis zum Ende
     if (i < 12) {
       const ort = Object.assign({}, T.p.fahndung.ort), letzte = T.p.fahndung.letzte, ab = Math.max(letzte, an); let ende = null, ziele = 0;
+      if (i < 4) { T.merk = { kleidung: 'kX', auto: null }; T.W.spieler = { x: ort.x + 250, y: ort.y, blick: 0 }; }
       for (let k = 0; k < 30 * 1500 && ende === null; k++) {
         T.W.schritt();
         if (T.p.fahndung.stufe > 0 && (T.p.fahndung.ort.x !== ort.x || T.p.fahndung.ort.y !== ort.y)) p7f.push('Fall ' + i + ': letzter Ort ohne Meldung oder Sichtung geändert');
@@ -310,19 +393,18 @@ function sichtFall(o) {
   const r = o.r; T.p.stelle(u, r, 20, { halt: true }); const q = T.p.lage(u);
   const [px, py] = o.punkt ? o.punkt(q) : punktAuf(r, 20 + o.d);
   const frei = T.n.frei(q.x, q.y, px, py), d = Math.hypot(px - q.x, py - q.y);
+  if (o.einsatz) { u.zustand = 'einsatz'; u.ab = 1e15; u.zr = null; }
   const ort0 = Object.assign({}, T.p.fahndung.ort);
-  T.W.spieler = { x: px, y: py, blick: 0 }; echt(T, 1.5);
+  T.W.spieler = { x: px, y: py, blick: 0 }; let runden = null; for (let i = 0; i < 45; i++) { T.W.schritt(); if (runden === null && (T.p.fahndung.ort.x !== ort0.x || T.p.fahndung.ort.y !== ort0.y)) runden = i + 1; }
   const gesehen = T.p.fahndung.ort.x !== ort0.x || T.p.fahndung.ort.y !== ort0.y;
-  return { gesehen, frei, d, T };
+  return { gesehen, frei, d, T, runden };
 }
-let _ww = null; const WANDW = () => _ww || (_ww = welt({ ohnePolizei: true }));
-const RLANG = SN.richtungen.filter(r => r.kl === 'haupt' && RLEN[r.id] > 150 && RL[r.id].length === 2).map(r => r.id);
 {
   const f = []; let faelle = 0;
   for (const r of RLANG.slice(0, 3)) {
-    for (const [d, st, soll] of [[39, 14, true], [41, 14, false], [23, 23, true], [25, 23, false]]) {
+    for (const [d, st, soll] of [[39, 14, true], [41, 14, false], [23, 23, true], [25, 23, false], [23, 21, true], [25, 21, false], [39, 20, true]]) {
       const e = sichtFall({ r, d, stunde: st }); if (e.fehlt) { f.push(e.fehlt); continue; }
-      if (!e.frei) continue; faelle++;
+      if (!e.frei) continue; faelle++; if (e.gesehen && e.runden > SOLL.sicht_runden) f.push('r' + r + ': erst nach ' + e.runden + ' Runden gesehen');
       if (e.gesehen !== soll) f.push('r' + r + ' ' + d + ' m um ' + st + ' Uhr: ' + (e.gesehen ? 'gesehen' : 'nicht gesehen'));
     }
     const e = sichtFall({ r, d: 10, merkJetzt: { kleidung: 'k1' } }); if (!e.fehlt && e.frei) { faelle++; if (e.gesehen) f.push('andere Kleidung erkannt'); }
@@ -330,14 +412,19 @@ const RLANG = SN.richtungen.filter(r => r.kl === 'haupt' && RLEN[r.id] > 150 && 
   // Wand dazwischen: Punkt 15–30 m von der Einheit auf einem Gehweg, den eine Hauswand verdeckt
   { let wand = 0;
     for (const r of RLANG.slice(0, 12)) { if (wand >= 2) break;
-      const e = sichtFall({ r, d: 0, punkt: q => { let b = null; for (const P of GP) { const dd = Math.hypot(P[0] - q.x, P[1] - q.y); if (dd > 15 && dd < 30 && !WANDW().n.frei(q.x, q.y, P[0], P[1])) { b = [P[0], P[1]]; break; } } return b || [q.x + 1000, q.y]; } });
+      const e = sichtFall({ r, d: 0, einsatz: wand === 1, punkt: q => { let b = null; for (const P of GP) { const dd = Math.hypot(P[0] - q.x, P[1] - q.y); if (dd > 15 && dd < 30 && !WANDW().n.frei(q.x, q.y, P[0], P[1])) { b = [P[0], P[1]]; break; } } return b || [q.x + 1000, q.y]; } });
       if (e.fehlt || e.frei || e.d > 30) continue; wand++; faelle++; if (e.gesehen) f.push('durch die Wand gesehen (' + e.d.toFixed(0) + ' m)'); }
     if (!wand) f.push('kein Fall mit Wand gefunden'); }
   // Tat vor Augen: bis zur Sichtweite der Art, nicht darüber
-  for (const [d, soll] of [[25, true], [33, false]]) { const T = welt(); weg(T); echt(T, 0.1); const r = RLANG[0], u = T.p.einheiten[0]; T.p.stelle(u, r, 20, { halt: true });
+  for (const [d, soll, st] of [[25, true, 14], [33, false, 14], [17, true, 23], [19, false, 23]]) { const T = welt({ stunde: st }); weg(T); echt(T, 0.1); const r = RLANG[0], u = T.p.einheiten[0]; T.p.stelle(u, r, 20, { halt: true });
     const [px, py] = punktAuf(r, 20 + d); T.W.spieler = { x: px, y: py, blick: 0 }; tat(T, 'raub_passant', px, py, { opfer: -1 }); echt(T, 0.5); faelle++;
-    const ja = T.p.meldungen.some(m => m.quelle === 'polizei'); if (ja !== soll) f.push('Raub ' + d + ' m vor der Streife: ' + (ja ? 'gesehen' : 'nicht gesehen')); }
-  pruef(PRUEF[7], !f.length && faelle >= 14, faelle + ' Fälle (39/41 m am Tag, 23/25 m nachts, andere Kleidung, Wand, Raub bei 25/33 m)' + (f.length ? ': ' + kurz(f) : ''));
+    const ja = T.p.meldungen.some(m => m.quelle === 'polizei'); if (ja !== soll) f.push('Raub ' + d + ' m vor der Streife um ' + st + ' Uhr: ' + (ja ? 'gesehen' : 'nicht gesehen')); }
+  // Raub hinter einer Hauswand, 15–25 m von der Streife: nicht gesehen
+  { let n = 0; for (const r of RLANG.slice(0, 12)) { if (n) break; const T = welt(); weg(T); echt(T, 0.1); const u = T.p.einheiten[0]; T.p.stelle(u, r, 20, { halt: true }); const q = T.p.lage(u);
+      const P = GP.find(P => { const dd = Math.hypot(P[0] - q.x, P[1] - q.y); return dd > 15 && dd < 25 && !T.n.frei(q.x, q.y, P[0], P[1]); }); if (!P) continue; n++; faelle++;
+      T.W.spieler = { x: P[0], y: P[1], blick: 0 }; tat(T, 'raub_passant', P[0], P[1], { opfer: -1 }); echt(T, 0.5); if (T.p.meldungen.some(m => m.quelle === 'polizei')) f.push('Raub hinter der Wand gesehen'); }
+    if (!n) f.push('kein Raub-Fall mit Wand'); }
+  pruef(PRUEF[7], !f.length && faelle >= 22, faelle + ' Fälle (39/41 m am Tag, 23/25 m um 21 und 23 Uhr, 39 m um 20 Uhr, höchstens 16 Runden, andere Kleidung, Wand bei haltender und fahrender Einheit, Raub bei 25/33 m am Tag, 17/19 m nachts, hinter der Wand)' + (f.length ? ': ' + kurz(f) : ''));
 }
 {
   const f = []; let faelle = 0; const r = RLANG[1];
@@ -346,7 +433,8 @@ const RLANG = SN.richtungen.filter(r => r.kl === 'haupt' && RLEN[r.id] > 150 && 
   const c = sichtFall({ r, d: 10, merkTat: { kleidung: 'k2', auto: null }, merkJetzt: { kleidung: 'k2' } }); if (c.fehlt) f.push(c.fehlt); else { faelle++; if (!c.gesehen) f.push('gleiche Kleidung nicht erkannt'); }
   const d = sichtFall({ r, d: 10, merkTat: { kleidung: 'k2', auto: 'A7' }, merkJetzt: { kleidung: 'k9', auto: 'A7' } }); if (d.fehlt) f.push(d.fehlt); else { faelle++; if (!d.gesehen) f.push('gleiches Auto nicht erkannt'); }
   const e = sichtFall({ r, d: 10, merkTat: { kleidung: 'k2', auto: 'A7' }, merkJetzt: { kleidung: 'k9', auto: 'A8' } }); if (e.fehlt) f.push(e.fehlt); else { faelle++; if (e.gesehen) f.push('anderes Auto und andere Kleidung erkannt'); }
-  pruef(PRUEF[8], !f.length && faelle >= 5, faelle + ' Fälle (ohne Beschreibung, Kleidung gewechselt, gleich, gleiches Auto, anderes Auto)' + (f.length ? ': ' + kurz(f) : ''));
+  const g = sichtFall({ r, d: 10, merkTat: { kleidung: 'k2', auto: 'A7' }, merkJetzt: { kleidung: 'k9', auto: null } }); if (g.fehlt) f.push(g.fehlt); else { faelle++; if (g.gesehen) f.push('zu Fuß nach dem Auto der Tat erkannt'); }
+  pruef(PRUEF[8], !f.length && faelle >= 6, faelle + ' Fälle (ohne Beschreibung, Kleidung gewechselt, gleich, gleiches Auto, anderes Auto, zu Fuß nach dem Auto)' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 // ---------- P10 Gleichlauf und unberührt ----------

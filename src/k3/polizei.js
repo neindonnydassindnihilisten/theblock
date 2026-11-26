@@ -17,7 +17,8 @@
     v_streife: 8, v_einsatz_mal: 1.2, v_einsatz_max: 17, ausruecken_s: 60, streife_m: 600,
     sperre_m: [250, 450], sperre_ab_s: 900, sperre_abstand_m: 200, sek_ab_s: 1800,
     suche_m: [40, 1, 400], ende_s: { 1: 1200, 2: 2400, 3: 3600 },
-    erkennen_m: 40, nacht: 0.6, nacht_von: 21, nacht_bis: 6, sicht_takt: 15, neu_ziel_m: 30, punkt_m: 5
+    erkennen_m: 40, nacht: 0.6, nacht_von: 21, nacht_bis: 6, sicht_takt: 15, neu_ziel_m: 30, punkt_m: 5,
+    streife_ansprechen_m: 30, ziel_versuche: 8, kein_ziel_s: 30, zuordnen_s: 10, belegen_s: 60
   };
   const ZG = 50;
   // ---------- kleiner Haufen für die Wegsuche ----------
@@ -37,7 +38,7 @@
       this.schweigt = o.schweigt || (() => false); this.merkmale = o.merkmale || (() => ({ kleidung: 'start', auto: null }));
       this.laeden = o.laeden || {};
       this.welt = null; this.runde = 0; this.warte = [];
-      this.melder = new Map(); this.meldungen = []; this.taten = new Map(); this.laden = []; this.erledigt = new Set(); this.sichtungen = [];
+      this.melder = new Map(); this.meldungen = []; this.taten = new Map(); this.laden = []; this.erledigt = new Map(); this.heute_nicht = new Map(); this.sichtungen = [];
       this.fahndung = { stufe: 0, punkte: 0, ort: null, beschreibung: null, beschreibung_t: -Infinity, letzte: -Infinity, gesehen_t: -Infinity, seit: null, ankunft: null };
       this.einheiten = []; this.nr_einheit = 0;
       this.z = { melder: 0, gemeldet: 0, abgebrochen: 0, aufgegeben: 0, fern: 0, laden: 0, gesehen_tat: 0, sichtungen: 0, fahndungen: 0, enden: 0 };
@@ -68,17 +69,19 @@
       for (let gx = g0; gx <= g1; gx++) for (let gy = h0; gy <= h1; gy++) for (const q of this.spg.get(gx * 100003 + gy) || []) if (Math.hypot(q.x - x, q.y - y) <= rad) r.push(q); return r; }
     punkt_bei(x, y) { for (let rad = 25; rad <= 3200; rad *= 2) { const l = this.nahe_punkte(x, y, rad); if (l.length) { let b = l[0], bd = Infinity; for (const q of l) { const d = Math.hypot(q.x - x, q.y - y); if (d < bd || (d === bd && (q.r < b.r || (q.r === b.r && q.d < b.d)))) { bd = d; b = q; } } return b; } } return this.sp[0]; }
     lage(u) { if (u.r === null || u.r === undefined) return null; const [x, y] = this.punkt(u.r, u.d); return { x, y, r: u.r, d: u.d }; }
-    v(u, r) { const t = this.S.richtungen[r].tempo; return u.modus === 'einsatz' ? Math.min(this.R.v_einsatz_max, this.R.v_einsatz_mal * t) : Math.min(this.R.v_streife, t); }
+    v(u, r) { return this.vm(u.modus, r); }
+    vm(modus, r) { const t = this.S.richtungen[r].tempo; return modus === 'einsatz' ? Math.min(this.R.v_einsatz_max, this.R.v_einsatz_mal * t) : Math.min(this.R.v_streife, t); }
     // Weg nach Fahrzeit: Länge je befahrener Richtung ÷ Tempo; Bögen ohne Zeit (die Einheit springt über die Kreuzung)
     plane(u, r1, d1, modus) {
-      u.modus = modus; const r0 = u.r, d0 = u.d, vr = r => this.v(u, r);
-      if (r0 === r1 && d1 >= d0) { u.weg = []; u.zr = r1; u.zd = d1; return (d1 - d0) / vr(r0); }
+      const r0 = u.r, d0 = u.d, vr = r => this.vm(modus, r);
+      // u ändert sich nur, wenn ein Weg gefunden ist
+      if (r0 === r1 && d1 >= d0) { u.modus = modus; u.weg = []; u.zr = r1; u.zd = d1; return (d1 - d0) / vr(r0); }
       const dist = new Map([[r0, (this.RLEN[r0] - d0) / vr(r0)]]), vor = new Map(), fertig = new Set(), H = new Haufen(); H.rein(dist.get(r0), r0);
       let best = Infinity, bvor = null;
       while (H.n) { const [rd, r] = H.raus(); if (fertig.has(r) || rd > dist.get(r)) continue; if (rd >= best) break; fertig.add(r);
         for (const r2 of this.RG.get(r) || []) { if (r2 === r1 && rd + d1 / vr(r1) < best) { best = rd + d1 / vr(r1); bvor = r; } const nd = rd + this.RLEN[r2] / vr(r2); if (!fertig.has(r2) && nd < (dist.has(r2) ? dist.get(r2) : Infinity)) { dist.set(r2, nd); vor.set(r2, r); H.rein(nd, r2); } } }
       if (bvor === null) return null;
-      const w = [r1]; let r = bvor; while (r !== r0) { w.push(r); r = vor.get(r); } w.reverse(); u.weg = w; u.zr = r1; u.zd = d1; return best;
+      const w = [r1]; let r = bvor; while (r !== r0) { w.push(r); r = vor.get(r); } w.reverse(); u.modus = modus; u.weg = w; u.zr = r1; u.zd = d1; return best;
     }
     fahre(u, dt) {                                                      // dt echte Sekunden; Restzeit wird über die Richtung hinweg mitgenommen
       let t = dt;
@@ -105,7 +108,7 @@
     }
     rest(m) { const e = this.F.K[m.e], z = m.vor ? e[1] : e[0], a = m.vor ? e[0] : e[1]; return Math.min(this.feld[z] + (e[3] - m.s), this.feld[a] + m.s); }
     neuer_melder(nr, key, beschreibung, ev) {
-      if (this.erledigt.has(nr + '|' + key)) return null;
+      if (this.erledigt.has(nr + '|' + key) || (this.heute_nicht.get(nr) || -1) > this.jetzt()) return null;
       const alt = this.melder.get(nr); if (alt) { if (!alt.taten.includes(key)) alt.taten.push(key); alt.beschr[key] = alt.beschr[key] || beschreibung; return alt; }
       const m = this.F.leute.find(q => q.nr === nr), t = this.jetzt(), r = this.N.r && this.N.r.get(nr);
       const M = { nr, m: m || null, taten: [key], beschr: { [key]: beschreibung }, zustand: 'geht', t0: t, v0: r ? r.v0 : m ? m.v : 1.3, halt_s: 0, stelle: null, t_an: null, t_ruf: null };
@@ -120,7 +123,11 @@
     ende_melder(M, wie) {
       if (M.stelle !== null && this.welt) this.welt.plaetze.gib_frei('T' + M.stelle, M.nr);
       if (M.m && this.F.leute.includes(M.m)) M.m.v = M.v0;
-      for (const k of M.taten) this.erledigt.add(M.nr + '|' + k);
+      const t = this.jetzt(); for (const k of M.taten) this.erledigt.set(M.nr + '|' + k, t);
+      // gibt für heute auf
+      if (wie === 'aufgegeben') this.heute_nicht.set(M.nr, (Math.floor(t / 86400) + 1) * 86400);
+      if (this.erledigt.size > 2000) for (const [k, v] of this.erledigt) if (v < t - 86400) this.erledigt.delete(k);
+      if (this.heute_nicht.size > 500) for (const [k, v] of this.heute_nicht) if (v <= t) this.heute_nicht.delete(k);
       this.melder.delete(M.nr); this.z[wie] = (this.z[wie] || 0) + 1;
     }
     // ---------- Taten, Meldungen, Fahndung ----------
@@ -138,10 +145,12 @@
     nacht() { const s = this.welt.uhr.stunde; return s >= this.R.nacht_von || s < this.R.nacht_bis; }
     meldung(T, quelle, beschreibung, wer) {
       const t = this.jetzt(), Fa = this.fahndung, sp = this.welt.spieler;
-      this.meldungen.push({ t, quelle, tat: T.key, art: T.art, nr: quelle === 'zeuge' ? wer : null, einheit: quelle === 'polizei' ? wer : null, beschreibung: !!beschreibung });
+      this.meldungen.push({ t, quelle, tat: T.key, art: T.art, nr: quelle === 'zeuge' ? wer : null, einheit: quelle === 'polizei' || quelle === 'streife' ? wer : null, beschreibung: !!beschreibung });
       if (this.meldungen.length > 500) this.meldungen.splice(0, 100);
       this.z.gemeldet++;
       if (!T.gemeldet) { T.gemeldet = true; Fa.punkte += T.schwere * (quelle === 'polizei' ? this.R.gesehen_mal : 1); }
+      // schon gezählte Tat nach dem Ende: nur vermerkt, keine neue Fahndung
+      if (!Fa.stufe && !this.stufe_von(Fa.punkte)) return;
       const ti = quelle === 'polizei' ? t : T.t, ox = quelle === 'polizei' ? sp.x : T.x, oy = quelle === 'polizei' ? sp.y : T.y;
       let neu = false; if (!Fa.ort || ti >= Fa.ort.t) { neu = !Fa.ort || Math.hypot(Fa.ort.x - ox, Fa.ort.y - oy) > this.R.neu_ziel_m; Fa.ort = { x: ox, y: oy, t: ti }; }
       if (beschreibung) { const mk = quelle === 'polizei' ? Object.assign({}, this.merkmale()) : T.merkmale; if (ti >= Fa.beschreibung_t) { Fa.beschreibung = mk; Fa.beschreibung_t = ti; } }
@@ -159,7 +168,7 @@
     einsatz(ortNeu) {
       const Fa = this.fahndung, need = this.R.einheiten[Fa.stufe]; if (!need) return; const t = this.jetzt(), zp = this.punkt_bei(Fa.ort.x, Fa.ort.y);
       // laufende Einheiten zum neuen Ort
-      if (ortNeu) for (const u of this.einheiten) if ((u.art === 'streife' || u.art === 'sek') && (u.zustand === 'einsatz' || u.zustand === 'sucht') && u.r !== null) { if (u.zustand === 'sucht') u.ab = t; u.zustand = 'einsatz'; if (this.plane(u, zp.r, zp.d, 'einsatz') === null) u.zustand = 'sucht'; }
+      if (ortNeu) for (const u of this.einheiten) if ((u.art === 'streife' || u.art === 'sek') && (u.zustand === 'einsatz' || u.zustand === 'sucht' || (u.art === 'sek' && u.zustand === 'steht')) && u.r !== null) { if (u.zustand !== 'einsatz') u.ab = t; if (this.plane(u, zp.r, zp.d, 'einsatz') !== null) u.zustand = 'einsatz'; }
       // Streifen dazu: die mit der kürzesten Fahrzeit
       const dabei = this.einheiten.filter(u => u.art === 'streife' && (u.zustand === 'einsatz' || u.zustand === 'sucht')).length;
       if (dabei < need.streife) {
@@ -171,8 +180,10 @@
       for (let i = sperren; i < need.sperre; i++) {
         const u = this.neue_einheit('sperre'); u.zustand = 'anfahrt'; u.ab = t + this.R.sperre_ab_s;
         const S0 = this.einheiten.filter(x => x.art === 'sperre' && x !== u && x.platz).map(x => x.platz), R = this.R.sperre_m;
-        const k = this.nahe_punkte(Fa.ort.x, Fa.ort.y, R[1]).filter(q => (q.kl === 'haupt' || q.kl === 'sammel') && Math.hypot(q.x - Fa.ort.x, q.y - Fa.ort.y) >= R[0] && S0.every(p => Math.hypot(p.x - q.x, p.y - q.y) >= this.R.sperre_abstand_m));
-        u.platz = k.length ? k[this.zufall.ganz(k.length)] : null;
+        const im = q => Math.hypot(q.x - Fa.ort.x, q.y - Fa.ort.y) >= R[0], weit = q => S0.every(p => Math.hypot(p.x - q.x, p.y - q.y) >= this.R.sperre_abstand_m), gross = q => q.kl === 'haupt' || q.kl === 'sammel';
+        // keine Haupt-/Sammelstraße im Ring: irgendeine Straße im Ring
+        const alle = this.nahe_punkte(Fa.ort.x, Fa.ort.y, R[1]).filter(im); let k = alle.filter(q => gross(q) && weit(q)); if (!k.length) k = alle.filter(weit); if (!k.length) k = alle;
+        u.platz = k.length ? k[this.zufall.ganz(k.length)] : this.punkt_bei(Fa.ort.x + R[0], Fa.ort.y);
       }
       if (need.sek && !this.einheiten.some(u => u.art === 'sek')) { const u = this.neue_einheit('sek'); u.zustand = 'anfahrt'; u.ab = t + this.R.sek_ab_s; }
     }
@@ -208,7 +219,7 @@
       for (const e of w) {
         if (e.art !== 'zeuge_will_melden') { if (!R.nicht_taten.includes(e.art)) this.tat(e); continue; }
         const d = e.daten || {}; let T = d.ereignis !== null && d.ereignis !== undefined ? this.taten.get(d.ereignis) : null;
-        if (!T) { for (const x of this.taten.values()) if (x.art === d.art && x.opfer === d.nr && x.t >= t - 10) T = x; }
+        if (!T) { for (const x of this.taten.values()) if (x.art === d.art && x.opfer === d.nr && x.t >= t - R.zuordnen_s) T = x; }
         if (R.nicht_taten.includes(d.art) || (T && R.nicht_taten.includes(T.art))) continue;
         if (!T) T = this.tat({ nr: 'n' + e.nr, art: d.art || 'bestechung', x: e.x, y: e.y, daten: { opfer: d.nr } });
         this.neuer_melder(d.nr, T.key, !!d.beschreibung, e);
@@ -218,14 +229,21 @@
       // Melder
       const da = new Set(F.leute);
       for (const M of [...this.melder.values()]) {
-        if (M.m && this.schweigt(M.m)) { M.zustand = 'abgebrochen'; this.ende_melder(M, 'abgebrochen'); continue; }
+        // eingeschüchtert oder bestochen (NPC II): bricht ab, auch während des Anrufs und außer Sicht
+        if (this.schweigt(M.m || { nr: M.nr })) { M.zustand = 'abgebrochen'; this.ende_melder(M, 'abgebrochen'); continue; }
         if (M.m && !da.has(M.m) && (M.zustand === 'geht' || M.zustand === 'an' || M.zustand === 'wartet')) {
-          const K = F.K[M.m.e]; M.zustand = 'fern'; this.z.fern++;
-          M.t_ruf = t + (K[2] === 'tuer' ? 0 : this.rest(M.m) / R.melden_v * this.spielsek) + R.anruf_s;     // durch eine Tür: ruft von drinnen an
+          // durch eine Tür (offener Laden mit Telefon oder die Wache): ruft von drinnen an; sonst aus der Blase: Rest als Zahl
+          const K = F.K[M.m.e], drin = K[2] === 'tuer' && M.m.s >= K[3] - 1e-6 && F.ziel(M.m) === K[0]; M.zustand = 'fern'; this.z.fern++;
+          M.t_ruf = t + (drin ? 0 : this.rest(M.m) / R.melden_v * this.spielsek) + R.anruf_s;
           if (M.stelle !== null) { welt.plaetze.gib_frei('T' + M.stelle, M.nr); M.stelle = null; }
         }
         if (M.zustand === 'fern' || (M.zustand === 'ruft' && !(M.m && da.has(M.m)))) { if (t >= M.t_ruf) this.melde_fertig(M); continue; }
-        const m = M.m, q = F.lage(m);
+        const m = M.m, q = F.lage(m), rn = this.N.r && this.N.r.get(m.nr);
+        // Fliehen (NPC I) hat Vorrang: wer flieht, lässt die Zelle los und geht danach wieder hin
+        if (rn && rn.art !== 'melden') { if (M.zustand !== 'geht') { if (M.stelle !== null) welt.plaetze.gib_frei('T' + M.stelle, M.nr); M.stelle = null; M.zustand = 'geht'; } M.halt_s = 0; continue; }
+        // eine Streife in der Nähe: er spricht sie an (npc-system.md 3.4 „oder ruft einen Polizisten“)
+        const st = this.einheiten.find(u => { const p = this.lage(u); return p && u.zustand !== 'anfahrt' && Math.hypot(p.x - q.x, p.y - q.y) <= R.streife_ansprechen_m && this.frei(p.x, p.y, q.x, q.y); });
+        if (st && Math.hypot(q.x - sp.x, q.y - sp.y) > R.kontakt_m) { for (const k of M.taten) { const T = this.taten.get(k); if (T) this.meldung(T, 'streife', M.beschr[k], st.id); } this.ende_melder(M, 'gemeldet_melder'); continue; }
         // aufgehalten: Spieler bis 3 m
         if (Math.hypot(q.x - sp.x, q.y - sp.y) <= R.kontakt_m) {
           M.halt_s += dt * welt.uhr.tempo; m.v = 0; if (M.zustand === 'ruft') M.zustand = 'an';
@@ -233,20 +251,21 @@
           continue;
         }
         M.halt_s = 0;
-        if (M.zustand === 'geht') { const r = this.N.r && this.N.r.get(m.nr); if (!r || r.art === 'melden') m.v = Math.max(M.v0, R.melden_v); continue; }
+        if (M.zustand === 'geht') { m.v = Math.max(M.v0, R.melden_v); continue; }
         m.v = 0;
         if (M.zustand === 'an' || M.zustand === 'wartet') {
-          if (welt.plaetze.belege('T' + M.stelle, M.nr, t + 60)) { welt.plaetze.angekommen('T' + M.stelle, M.nr); M.zustand = 'ruft'; M.t_ruf = t + R.anruf_s; } else M.zustand = 'wartet';
+          if (welt.plaetze.belege('T' + M.stelle, M.nr, t + R.belegen_s)) { welt.plaetze.angekommen('T' + M.stelle, M.nr); M.zustand = 'ruft'; M.t_ruf = t + R.anruf_s; } else M.zustand = 'wartet';
         } else if (M.zustand === 'ruft' && t >= M.t_ruf) this.melde_fertig(M);
       }
       // Einheiten
       for (const u of this.einheiten) {
         if (u.zustand === 'halt') continue;
-        if (u.zustand === 'anfahrt') { if (t >= u.ab) { if (u.art === 'sperre') { if (u.platz) { u.r = u.platz.r; u.d = u.platz.d; } u.zustand = 'steht'; } else { const zp = this.punkt_bei(this.fahndung.ort.x, this.fahndung.ort.y); u.r = zp.r; u.d = zp.d; u.weg = []; u.zr = null; u.zustand = 'sucht'; } } continue; }
+        if (u.zustand === 'anfahrt') { if (t >= u.ab) { if (u.art === 'sperre') { if (u.platz) { u.r = u.platz.r; u.d = u.platz.d; } u.zustand = 'steht'; } else { const zp = this.punkt_bei(this.fahndung.ort.x, this.fahndung.ort.y); u.r = zp.r; u.d = zp.d; u.weg = []; u.zr = null; u.zustand = 'steht'; } } continue; }
         if (u.zustand === 'steht' || u.r === null) continue;
-        if (u.zustand === 'einsatz') { if (t < u.ab) continue; if (this.fahre(u, dt)) { u.zustand = 'sucht'; u.zr = null; u.ziel = null; } continue; }
+        // SEK steht am letzten bekannten Ort bereit (Zugriff), sucht nicht
+        if (u.zustand === 'einsatz') { if (t < u.ab) continue; if (this.fahre(u, dt)) { u.zustand = u.art === 'sek' ? 'steht' : 'sucht'; u.zr = null; u.ziel = null; } continue; }
         if (u.zustand === 'sucht') { if (u.zr === null) this.suchziel(u); else if (this.fahre(u, dt)) { u.zr = null; u.ziel = null; } continue; }
-        if (u.zustand === 'streife') { if (u.zr === null) { const k = this.nahe_punkte(this.lage(u).x, this.lage(u).y, R.streife_m); const q = k[this.zufall.ganz(k.length)]; if (!q || this.plane(u, q.r, q.d, 'streife') === null) { u.zr = null; continue; } u.ziel = { x: q.x, y: q.y }; } else if (this.fahre(u, dt)) { u.zr = null; u.ziel = null; } }
+        if (u.zustand === 'streife') { if (u.zr === null) { if ((u.warte || 0) > t) continue; const k = this.nahe_punkte(this.lage(u).x, this.lage(u).y, R.streife_m); const q = k[this.zufall.ganz(k.length)]; if (!q || this.plane(u, q.r, q.d, 'streife') === null) { u.warte = t + R.kein_ziel_s; continue; } u.ziel = { x: q.x, y: q.y }; } else if (this.fahre(u, dt)) { u.zr = null; u.ziel = null; } }
       }
       if (this.runde % R.sicht_takt === 0) this.sicht();
       // Ende: so lange ohne Meldung und Sichtung, gezählt ab der letzten Information bzw. der Ankunft der ersten Einheit danach (wer noch anfährt, hat nicht gesucht)
@@ -258,7 +277,7 @@
     suchziel(u) {
       const Fa = this.fahndung; if (!Fa.ort) return; const rad = Math.min(this.R.suche_m[2], this.R.suche_m[0] + this.R.suche_m[1] * (this.jetzt() - Fa.letzte) / this.spielsek);
       const k = this.nahe_punkte(Fa.ort.x, Fa.ort.y, rad); if (!k.length) return;
-      for (let i = 0; i < 8; i++) { const q = k[this.zufall.ganz(k.length)]; if (this.plane(u, q.r, q.d, 'streife') !== null) { u.ziel = { x: q.x, y: q.y, rad }; return; } }
+      for (let i = 0; i < this.R.ziel_versuche; i++) { const q = k[this.zufall.ganz(k.length)]; if (this.plane(u, q.r, q.d, 'streife') !== null) { u.ziel = { x: q.x, y: q.y, rad }; return; } }
     }
     melde_fertig(M) { for (const k of M.taten) { const T = this.taten.get(k); if (T) this.meldung(T, 'zeuge', M.beschr[k], M.nr); } this.ende_melder(M, 'gemeldet_melder'); }
     pruefe() { let ohne = 0; for (const u of this.einheiten) if (u.r !== null && (u.r < 0 || u.r >= this.RLEN.length)) ohne++; return { einheit_ohne_spur: ohne }; }

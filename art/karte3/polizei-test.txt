@@ -39,7 +39,7 @@
   rot P7 Umkreis gleich 400 m – 9 von 10 (rot: P7)
   rot P7 Ende nach 10 Spielminuten – 9 von 10 (rot: P7)
   rot P7 Ende nie – 9 von 10 (rot: P7)
-  rot P7 Ende ab der Meldung, auch wenn noch keiner da ist – 8 von 10 (rot: P6 P7)
+  rot P7 Ende ab der Meldung, auch wenn noch keiner da ist – 7 von 10 (rot: P6 P7 P10)
   rot P7 Polizei kennt den Ort – 7 von 10 (rot: P7 P8 P9)
   rot P8 Wand egal – 9 von 10 (rot: P8)
   rot P8 erkennt bis 45 m – 9 von 10 (rot: P8)
@@ -47,7 +47,7 @@
   rot P8 Kleidung egal – 8 von 10 (rot: P8 P9)
   rot P8 Tat bis 60 m gesehen – 8 von 10 (rot: P6 P8)
   rot P9 Beschreibung von jedem Zeugen – 9 von 10 (rot: P9)
-  GRÜN P9 Merkmale zur Meldezeit – 10 von 10 (rot: )
+  rot P9 Merkmale zur Meldezeit – 8 von 10 (rot: P8 P9)
   rot P9 Auto zählt nicht – 9 von 10 (rot: P9)
   rot P10 Läufer ohne Meldung verändert – 9 von 10 (rot: P10)
-ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 41 von 42
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 42 von 42

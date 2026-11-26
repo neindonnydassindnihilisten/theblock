@@ -11,7 +11,7 @@ W = json.load(open('art/karte3/wirtschaft.json'))
 B = json.load(open('art/karte3/bevoelkerung.json'))
 H = json.load(open('art/karte3/stadt-haeuser/haeuser.json'))
 bewohner = W['bewohner'] if isinstance(W['bewohner'], (int, float)) else sum(h['b'] for h in W['haeuser'])
-n_soll = round(82592 * ZELLEN_JE_EINWOHNER)
+n_soll = round(bewohner * ZELLEN_JE_EINWOHNER)              # 82 592 Bewohner (wirtschaft.json → bewohner, gleich bevoelkerung.json)
 # Kandidaten: Knoten, an denen mindestens zwei Gehweg-/Ecken-Kanten enden (nie an einer Tür, nie auf einem Übergang)
 grad = {}
 for e in K:
