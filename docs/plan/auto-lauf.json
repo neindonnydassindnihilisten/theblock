@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-26T10:55:48+01:00",
  "letzter_auftrag": "2026-11-26-0929-gamedesign",
  "naechstes_paket": "9",
@@ -14,5 +14,6 @@
   7,
   8
  ],
- "notiz": "Lauf 9 fertig: Paket 8 ÖPNV I (3 Buslinien, 26 Halte, Takt 60 Spielminuten, fern Fahrplan / nah Bus im Verkehr, Parkverbot, Fahrschein) geprüft (10/10, 42 Gegenproben, Ladetest ok). Nächstes: Paket 9 ÖPNV II (Straßenbahn, Taxi, Mitfahren, Kontrolleure). Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "notiz": "Lauf 9 fertig: Paket 8 ÖPNV I (3 Buslinien, 26 Halte, Takt 60 Spielminuten, fern Fahrplan / nah Bus im Verkehr, Parkverbot, Fahrschein) geprüft (10/10, 42 Gegenproben, Ladetest ok). Nächstes: Paket 9 ÖPNV II (Straßenbahn, Taxi, Mitfahren, Kontrolleure). Offen weiter: k3-npc-welt.cjs Kiosk-Fall „Fall leer“. Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "start": "2026-11-26T12:18:43+01:00"
 }
