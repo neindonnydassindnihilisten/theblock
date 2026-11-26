@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-26T22:52:10+01:00",
  "letzter_auftrag": "2026-11-26-2121-gamedesign",
  "naechstes_paket": "10b",
@@ -18,5 +18,6 @@
   "9c",
   "10a"
  ],
- "notiz": "Lauf 13 fertig: Paket 10a Gesamtwelt (src/k3/gesamt.js, alle Kerne in einer Welt, Messen liest nur) geprüft 8/10 (G4 Befund Verkehr/Blase, G7 Befund Bahn hinter Autos), 28 von 29 Gegenproben (X09 ohne Wirkung gestrichen), Ladetest ok; Befunde in oepnv.js und polizei2.js behoben; neuer Fehler F75. Nächstes Paket 10b (Feinabstimmung, Befund G-3 Bahn hinter Autos, Prüflücken), danach 10c Schlussbericht. Sperre siehe gamedesign-1125.md Abschnitt 2"
+ "notiz": "Lauf 13 fertig: Paket 10a Gesamtwelt (src/k3/gesamt.js, alle Kerne in einer Welt, Messen liest nur) geprüft 8/10 (G4 Befund Verkehr/Blase, G7 Befund Bahn hinter Autos), 28 von 29 Gegenproben (X09 ohne Wirkung gestrichen), Ladetest ok; Befunde in oepnv.js und polizei2.js behoben; neuer Fehler F75. Nächstes Paket 10b (Feinabstimmung, Befund G-3 Bahn hinter Autos, Prüflücken), danach 10c Schlussbericht. Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "start": "2026-11-27T00:18:24+01:00"
 }
