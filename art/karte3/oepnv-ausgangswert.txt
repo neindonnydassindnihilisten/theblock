@@ -1,0 +1,13 @@
+=== Prüfung ÖPNV I (test/k3-oepnv.cjs) ===
+  ✗ O1 Daten (Halte, Wege) – Kern fehlt (src/k3/oepnv.js)
+  ✗ O2 Fahrplan im Takt – Kern fehlt (src/k3/oepnv.js)
+  ✗ O3 fern auf dem Weg – Kern fehlt (src/k3/oepnv.js)
+  ✗ O4 nie im Blick erscheinen – Kern fehlt (src/k3/oepnv.js)
+  ✗ O5 hält an jedem Halt – Kern fehlt (src/k3/oepnv.js)
+  ✗ O6 Verspätung – Kern fehlt (src/k3/oepnv.js)
+  ✗ O7 aufräumen – Kern fehlt (src/k3/oepnv.js)
+  ✗ O8 Fahrschein – Kern fehlt (src/k3/oepnv.js)
+  ✗ O9 Verkehr – Kern fehlt (src/k3/oepnv.js)
+  ✗ O10 Gleichlauf, unberührt – Kern fehlt (src/k3/oepnv.js)
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
+rc=1

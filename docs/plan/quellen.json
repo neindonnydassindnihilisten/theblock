@@ -351,6 +351,28 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-26"
+  },
+  "oepnv": {
+   "doc": "docs/plan/bauzettel-oepnv-gd.md",
+   "abschnitt": "Quellen-Abgleich",
+   "lesen": [
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/verkehr.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "angelegt 26.11.2026 (Gamedesign-Lauf 9, Paket 8 ÖPNV I).",
+   "stand": {
+    "docs/plan/gamedesign-1125.md": "1cb55755cf41",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/verkehr.md": "320340a2edea",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-26"
   }
  },
  "eintraege": [
@@ -465,7 +487,8 @@
    "wohin": "Taxi, Bus, Polizei, Verfolger",
    "systeme": [
     "polizei",
-    "verkehr"
+    "verkehr",
+    "oepnv"
    ],
    "status": "offen"
   },
@@ -593,7 +616,8 @@
    "wohin": "Generator setzt sie, Passanten nutzen sie",
    "systeme": [
     "bevoelkerung",
-    "karte"
+    "karte",
+    "oepnv"
    ],
    "status": "offen",
    "notiz": "Teile stehen (12 Currywurst-Stände, 25 Haltestellen, 12 Kioske, 2 Banken als Orte); als Anziehungspunkt mit Warteschlange erst mit der Bevölkerung (Phase 5)"
@@ -1288,7 +1312,8 @@
    "inhalt": "Bus als echte Linie mit Mitfahren; Hochbahn mit Halt und Fahrgästen; Polizei im Einsatz und Spieler halten nicht an Ampeln",
    "wohin": "Verkehr, Bus und Bahn",
    "systeme": [
-    "verkehr"
+    "verkehr",
+    "oepnv"
    ],
    "status": "offen"
   },
