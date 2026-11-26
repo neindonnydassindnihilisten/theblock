@@ -1,4 +1,4 @@
-ERGEBNIS: 9 von 10 Prüfungen, Gegenproben 29 von 30 rot – nicht erkannt: M28 Gleiswechsel nah ohne Zeit (grün)
+ERGEBNIS: 9 von 10 Prüfungen, Gegenproben 30 von 30 rot
 M01 Takt 60 statt 30 Spielminuten: S2,S3,S6,S8
 M02 Wagen 12 statt 18,1 m: S3,S6
 M03 Gleiswechsel 0 statt 4 s: S2,S3,S6,S8
@@ -24,7 +24,7 @@ M24 Wende am Halt 0 als Halt: S2,S3,S5,S6,S8
 M25 Platzprüfung ohne Abstand in der Spur: S6
 M26 nach 23 Uhr leer zurück von der Endstelle: S6
 M27 Warten vor dem Gleiswechsel vergessen (fern): S6
-M28 Gleiswechsel nah ohne Zeit: grün
+M28 Gleiswechsel nah ohne Zeit: S6
 M29 Abfahrten an der Ankunft: S2
 M30 Klasse Pkw nach dem Gleiswechsel: S3
 M31 Kasten der Platzprüfung nur 3 m: S6

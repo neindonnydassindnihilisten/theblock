@@ -25056,8 +25056,219 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Letzter Teil von Paket 9. Kern src/k3/strassenbahn.js auf ÖPNV I (erbt den Kern Oepnv, oepnv.js unverändert), Daten aus tools/karte3/tram_daten.cjs; Mitfahren über eine zweite Instanz von mitfahren.js (unverändert).",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-strassenbahn-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/strassenbahn-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Straßenbahn (Linie auf dem Gleis, Takt, fern/nah, Endstellen mit Gleiswechsel, gemeinsame Fahrscheine, Mitfahren) mit Node-Test auf denselben Daten; Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-strassenbahn.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ S1",
+        "✔ S2",
+        "✔ S3",
+        "✔ S4",
+        "✔ S5",
+        "✔ S6",
+        "✔ S8",
+        "✔ S9",
+        "✔ S10",
+        "ERGEBNIS: 9 von 10 Prüfungen"
+       ],
+       "code_egal": true
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/strassenbahn-test.txt",
+       "enthaelt": [
+        "Gegenproben 30 von 30 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Keine Zusammenstöße der Bahn im Verkehr (S7)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-strassenbahn.cjs --ohne-gegenproben",
+       "erwartet": [
+        "S7 Verkehr – Zusammenstöße mit Bahn",
+        "ERGEBNIS: 9 von 10 Prüfungen"
+       ],
+       "code_egal": true
+      }
+     ],
+     "fehlt": "S7 rot: ein Zusammenstoß in 8 Läufen – Linksabbieger fährt in das Heck der Bahn (Freigabe G6 in verkehr.js sieht nur Wagen im feindlichen Bogen); verkehr.js ist in diesen Läufen nicht zu ändern (Befund für den Verkehr-/Fahren-Chat, Frage im Schlussbericht)"
+    },
+    {
+     "nr": 5,
+     "text": "ÖPNV I, Mitfahren, Verkehr, Geld, Fahren, Läufer, Fundament, Motor unberührt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet eb4998a -- src/k3/oepnv.js src/k3/mitfahren.js src/k3/verkehr.js src/k3/fahren.js src/k3/fuss.js src/k3/geld.js src/k3/fundament.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Straßenbahn – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-tram && cd /tmp/abn-tram && node /home/claude/theblock/test/k3-strassenbahn-welt.cjs",
+       "erwartet": [
+        "STRASSENBAHN-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei und claude/karte3 unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder genannt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-strassenbahn-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben im Kern",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 12",
+        "Test: Straßenbahn – Nordtor (Endstelle Süd)",
+        "Paket 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "Wie sich Bahn, Takt und Gleiswechsel im Spiel anfühlen",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei und seine Antworten auf die Fragen in der Übergabe (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Mitfahren: **echt mitfahren, mit Vorspulen** (Taxi, Bus, Bahn).",
+     "regel": "Bahn mit echtem Mitfahren und Vorspulen über den Kern Mitfahren; schlank wie GTA (Nachtrag 13:46)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "zwei Züge, je Richtung ein Gleis; bremst vor dem Bahnhof, 7 s Halt, fährt an.",
+     "regel": "Halt 8 s wie der Bus; je Richtung ein Gleis (innere Spur)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Lieferwagen und Geldtransporter fahren feste Stücke und werden danach normaler Verkehr",
+     "regel": "Bahn nah als Auto im Verkehr auf festen Stücken (nur Gleis), fern Fahrplan."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "| Innenstadt (Nürnberg, Zählung) | Lkw und Lastzüge 2,4 %, Bus 0,7 %, Krad 2,2 % |",
+     "regel": "Wenige große Wagen im Verkehr; Bahn als Auto des Verkehrs, verkehr.js unverändert."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "| R22 | Anziehungspunkte mit Warteschlange (Automat, Bank, Haltestelle, Imbiss, Unterstand) |",
+     "regel": "Halte als Plätze (haltestelle) im Fundament wie beim Bus; Wartende später."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl",
+     "regel": "Zweiter Prüfer mit dieser Frage; jeder Befund ist ein Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: spurnetz.json (24 Richtungen mit tram, Spuren d 2,38/6,12 m, 0 Bordsteinplätze darauf), lage.json (Ort „Endstelle und Kaufhalle“, Magistrale „mit Straßenbahn bis zur Endstelle“), oepnv-daten.json (Bus-Automaten), preise.json → bus 3,2.",
+    "f2": "Annahmen im Bauzettel (Tabelle „## Annahmen“, je an Daten bzw. Code geprüft): Kette des Gleises, keine Parkplätze, keine kurze Schleife, Erben ohne Änderung, Spurwechsel, platzFrei.",
+    "f3": "Neues System; F22/F58 bedacht (Bahn nur als Auto des Verkehrs, Daten der Seite im Ladetest); neuer Fehler F74 (fremde Platzprüfung, Szenen nur günstig).",
+    "f4": "test/k3-strassenbahn.cjs vor dem Kern (Ausgangswert art/karte3/strassenbahn-ausgangswert.txt „Kern fehlt“); Ladetest test/k3-strassenbahn-welt.cjs; Mutationen test/k3-strassenbahn-mutationen.cjs.",
+    "f5": "Probe: Sprungpunkte „Test: Straßenbahn – Nordtor (Endstelle Süd) / Bahnhof / Endstelle Nord (Gleiswechsel)“; Bilder strassenbahn_mitfahrt.png, strassenbahn_endstelle.png aus dem Ladetest.",
+    "f6": "Kleinster Schritt: Probe-Spieldatei mit Menü „Straßenbahn (Probe)“; nicht angefasst: Hauptspieldatei, oepnv.js, mitfahren.js, verkehr.js, geld.js, Motor."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 26.11.2026 (Agent): 9 Befunde „gibt es so nicht“, 7 Logikfehler, 12 Prüflücken, 8 von 10 eigenen Varianten grün – eingearbeitet oder vorgelegt, siehe bauzettel-strassenbahn-gd.md „## Zweiter Prüfer“.",
+   "ende": "2026-11-26T19:20:17+01:00"
   }
  ]
 }

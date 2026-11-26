@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-26T16:25:28+01:00",
- "letzter_auftrag": "2026-11-26-1523-gamedesign",
- "naechstes_paket": "9c",
+ "status": "frei",
+ "letzter_lauf": "2026-11-26T19:20:17+01:00",
+ "letzter_auftrag": "2026-11-26-1826-gamedesign",
+ "naechstes_paket": 10,
  "erledigt": [
   1,
   2,
@@ -14,8 +14,8 @@
   7,
   8,
   "9a",
-  "9b"
+  "9b",
+  "9c"
  ],
- "notiz": "Lauf 11 fertig: Paket 9b Taxi (winken, Stand, Anruf aus der Zelle, echt mitfahren, vorspulen, Taxameter, ab Stufe 2 kein Taxi) geprüft (10/10, 69 Gegenproben, Ladetest ok). Paket 9 weiter geteilt (Wahl Lauf 11): nächstes Paket 9c Straßenbahn. Neuer Fehler F73. Sperre siehe gamedesign-1125.md Abschnitt 2",
- "start": "2026-11-26T18:18:10+01:00"
+ "notiz": "Lauf 12 fertig: Paket 9c Straßenbahn (Linie T1 auf dem Gleis, Takt 30 Spielminuten, Endstellen mit Gleiswechsel, Mitfahren, Fahrscheine gemeinsam mit dem Bus) geprüft 9/10 (S7 rot: Linksabbieger ins Heck, Befund Verkehr), 30 Gegenproben, Ladetest ok. Paket 9 fertig; nächstes Paket 10 (Feinabstimmung, Schlussbericht). Neuer Fehler F74. Sperre siehe gamedesign-1125.md Abschnitt 2"
 }

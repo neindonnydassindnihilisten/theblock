@@ -31,9 +31,9 @@ Gleise und Oberleitung als Bild (der Motor zeichnet keine), Wendeschleife in der
 | Linie | T1 Nordtor – Bahnhof – Nordvorstadt – Plattenstraße – Endstelle, 968 m je Richtung (gerechnet über die Stücke), 5 Halte je Richtung | Karte: Feld `tram` (Magistrale, Bahnhofstraße), Ort „Endstelle und Kaufhalle“, `lage.json`: „mit Straßenbahn bis zur Endstelle“ |
 | Haltabstand | 190–351 m | eigene Wahl (Karte gestaucht); Bus ≈ 350 m |
 | Gleis | innere Spur, straßenbündig | Karte: Spuren d 2,38 / 6,12 m auf 16 m Fahrbahn, keine eigene Gleistrasse |
-| Wagen | 18,1 m, Zweirichtung | Tatra KT4D: 18,1 m, 2,2 m breit, 65 km/h (Wikipedia „Tatra KT4“); der KT4D fuhr 1996 u. a. in Frankfurt (Oder), Plauen, Görlitz, Cottbus, Brandenburg. Zweirichtung **A** (ohne Schleife nötig; der KT4D selbst ist laut Literatur Einrichtungswagen – nicht nachgelesen) |
+| Wagen | 18,1 m, Zweirichtung | Tatra KT4D: 18,1 m, 2,2 m breit, 65 km/h (Wikipedia „Tatra KT4“); der KT4D wurde 1974–1990 u. a. an Frankfurt (Oder), Plauen, Görlitz, Cottbus, Brandenburg geliefert. **Zweirichtung gibt es bei diesem Vorbild nicht** (Einrichtungswagen, Türen rechts – zweiter Prüfer 1.1); nur nötig, weil die Karte keine Schleife hat – Frage |
 | Takt | 30 Spielminuten (1 echte Minute), 5–23 Uhr | Plauen heute 15 min werktags, 30 min sonst (Wikipedia „Trams in Plauen“); Frankfurt (Oder) 20/30 min (2022) – Takt in echter Zeit gewählt wie beim Bus, doppelt so dicht wie der Bus |
-| Halt / Wende / Gleiswechsel | 8 / 20 / 4 echte s | wie ÖPNV I; Gleiswechsel **A** |
+| Halt / Wende / Gleiswechsel | 8 / 20 / 4 echte s | wie ÖPNV I, ohne eigene Quelle (in echt dauern Wende und Fahrerwechsel Minuten – zweiter Prüfer 1.2, 1.3); Gleiswechsel **A** |
 | Fahrschein | 3,20 DM, gemeinsam mit dem Bus, Automat an Nordtor, Bahnhof, Endstelle; im Wagen gleicher Preis | `preise.json` → `bus`; Entscheidung 25.11. („Schein am Automaten oder beim Fahrer“) |
 | Kontrolle | 4 % je Abfahrt, 60 DM | wie Mitfahren (Lauf 10) |
 
@@ -58,6 +58,19 @@ Gegenproben: Mutationen des Kerns (F65) in `test/k3-strassenbahn-mutationen.cjs`
 - Die Bahn wechselt auf der zweispurigen Straße auf die äußere Spur (der Verkehr wechselt, wenn der nächste Bogen es verlangt – alle Bögen sind innen → innen): S3.
 - Der Gleiswechsel lässt einen zweiten Wagen stehen oder setzt ihn auf ein Auto: S6.
 - Der Bus-Kern ändert sich durch die Vererbung (geteilte Felder): S10.
+
+## 7. Gemessen (26.11.2026, Fassung 2)
+- Prüfung `test/k3-strassenbahn.cjs`: **9 von 10**; Gegenproben 30 von 30 rot (`art/karte3/strassenbahn-test.txt`). Langlauf 8 × 260 echte s (Bahnhof, Nordvorstadt, Endstelle, Nordtor; 8 und 22:30 Uhr): rund 47 Bahnen erschienen, keine im Blick oder unter 110 m, keine im Blick verschwunden; rund 36 000 Lagen, alle auf dem Gleis; rund 70 Halte, keiner übersprungen, keiner vor Plan; fern 4 320 Lagen = eigene Planlage ±1 m.
+- Umlauf 180 Spielminuten mit 6 Wagen; Gleiswechsel an beiden Endstellen 8,0 echte s nach der Ankunft; Gegengleis 90 s gesperrt → wartet 90 s.
+- **S7 rot:** ein Zusammenstoß in 8 Läufen (22:30 Uhr, Kreuzung Magistrale/Plattenstraße): ein Linksabbieger fährt in das Heck der Bahn, deren Front die Kreuzung schon verlassen hat. Ursache im Verkehr (`verkehr.js`, Freigabe G6 sieht nur Wagen im feindlichen Bogen, nicht das Heck eines langen Wagens dahinter) – derselbe Befund wie beim Bus und Lkw (Befund Verkehr, ÖPNV I); mit 12 m statt 18,1 m gab es in denselben Läufen 3 solche Vorfälle. `verkehr.js` ist in diesen Läufen nicht zu ändern – für den Verkehr-/Fahren-Chat.
+- Ladetest `test/k3-strassenbahn-welt.cjs` ok: Probelauf Seite = Node auf den Daten der Seite; Nordtor → Bahnhof echt mitgefahren (193 m, Figur 0,00 m neben der Mitte, immer auf dem Gleis), 1,5 m neben dem Schild ausgestiegen; Bahnhof → vorgespult bis zur Endstelle (+63 Spielminuten); Endstelle: Gleiswechsel nach 8,0 s, ein Wagen. Ladetests `k3-mitfahren-welt`, `k3-taxi-welt`, `k3-oepnv-welt`, `k3-geld-welt` ok (Geld kennt die Punkte „Test: Straßenbahn – …“, Prüfkriterium unverändert).
+- Selbst gefunden vor dem zweiten Prüfer: (1) `platzFrei` sperrte den Gleiswechsel dauerhaft, weil die Autos hinter der Bahn im 9-m-Feld standen – zwei Bahnen dahinter wurden nach 45 s herausgenommen (eigene Platzprüfung, Szene „Autos dahinter“); (2) die gespiegelte Ankunft lag zu nah an der Kreuzung (Abfahrt jetzt bei Wagenlänge + 20 m).
+
+## Zweiter Prüfer (26.11.2026, 18:5x, Vorlage `pruefer-vorlage.md`; 9 + 7 + 12 Befunde, 8 von 10 eigenen Varianten grün)
+**Behoben im Kern bzw. in den Daten:** eigenes Schild der Ankunft rechts der Fahrtrichtung (1.4); nach 23 Uhr bleibt die Bahn an der Endstelle stehen und rückt außer Sicht ein (1.9, 2.5); Gleiswechsel nah 4 s wie im Plan (2.3); Warten vor dem Gleiswechsel bleibt fern erhalten (2.4); keine Abfahrten an der Ankunft (2.6); Zahlen im Bauzettel (968 m, 190–351 m) (2.1).
+**Behoben in der Prüfung:** Klasse `gross` (3.1); Spurwechsler an drei Stellen (3.2); Sperre 90 s (3.3); am Halt ±0,5 statt ±3 m (3.4); Szene Endstelle nach 23 Uhr über einen gesetzten Zustand (3.5, 3.6); fern Lage = eigene Planlage ±1 m (3.7); Schlüssel-Fall gestrichen, er konnte nie anschlagen (3.8, F56); Automaten, Linienlänge, Haltabstand, Schild rechts (3.11, 3.12); nach langer Sperre ≥ 4 + 8 s an der Abfahrt. Alle grünen Varianten als Mutationen übernommen.
+**So gelassen, mit Grund:** verspätete Bahn kürzt die Wende bis auf 8 s (2.2) – wie der Bus (Puffer an Endhalten, ÖPNV I); `regeln_tram` trägt nur den Gleiswechsel, Takt und Länge kommen über `o.regeln` an den Bus-Kern (2.7); der Sollplan der Prüfung folgt derselben Formel wie der Kern, weil die Formel die Regel des Bauzettels ist (3.10) – Takt, Wende, Gleiswechsel und Abfahrten werden zusätzlich je für sich geprüft.
+**Vorgelegt (Fragen im Schlussbericht):** Zweirichtungswagen mit Sprung statt Wendeschleife (1.1, 1.2); Wende 20 s und Betrieb 5–23 Uhr ohne Quelle (1.3, 1.8); 6 Wagen auf 968 m – eine Bahn je echte Minute ist dichter als jede echte Linie (1.5); Autos fahren rechts an der haltenden Bahn mit voller Fahrt vorbei (StVO § 20 Abs. 2, 1.6); Fahrpreis 3,20 DM und Automaten 1996 nicht belegt (1.7).
 
 ## Quellen
 - `docs/plan/gamedesign-1125.md` (Stand Lauf 11): Entscheidungen 25.11. (echt mitfahren mit Vorspulen, Fahrschein, Kontrolleure), Nachtrag 13:46, Wahlen Lauf 9–11.
