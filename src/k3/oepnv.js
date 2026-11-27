@@ -148,8 +148,10 @@
         // es beginnt nur, wenn der Platz besetzt ist, nicht wenn das Einsetzen aus einem anderen Grund nicht geht (Zielspur im Blick, 2.3)
         const abstand = q.steht ? d <= R.erz_m[1] : d >= R.erz_m[0] && d <= R.erz_m[1], band = abstand && (q.steht || q.seg[0] === 'S');
         if (abstand && this.darf_setzen(b, q)) {
-          if (band && !this.sieht_q(q)) { const v = q.steht ? 0 : V.seg.get(q.seg).v0 * R.v_start;
-            if (this.platz(q.seg, q.d, v)) { if (this.setze(b, q, t, q.steht, v) !== false) b.halten = null; } else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; } }
+          // Platz und Sicht gelten für die Spur, in die er wirklich kommt (Zielspur beim Spurwechsel, Lauf 17, Prüfung G12/P10: vorher prüfte der Kern hier die eigene Spur –
+          // ein Auto hinter dem Heck in der Zielspur ließ ihn fern weiterfahren statt warten, ein Auto in der eigenen Spur ließ ihn warten, obwohl die Zielspur frei war)
+          if (band && !this.sieht_q(q)) { const z = this.zielspur(q, q.steht ? null : this.weg_ab(b.K, q.abschnitt, q.stueck)), v = q.steht ? 0 : V.seg.get(z.seg).v0 * R.v_start;
+            if (z === q || !this.sieht_q(z)) { if (this.platz(z.seg, z.d, v)) { if (this.setze(b, q, t, q.steht, v) !== false) b.halten = null; } else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; } } }
         } else b.halten = null;
       }
     }
@@ -188,10 +190,16 @@
       return w;
     }
     ziele(a, K, i) { const n = K.halte[(i + 1) % K.plan.m]; a.ziel = n.r; a.parkziel = SCHLUESSEL + n.id; a.parkziel_ = a.parkziel; a.parks = n.d; a.abschnitt = i; }
+    // Lage in der Spur, aus der der erste Bogen von w geht (andere Spur derselben Straße, an der entsprechenden Stelle); q selbst, wenn kein Wechsel nötig ist
+    zielspur(q, w) {
+      const V = this.V; if (!w || !w.length) return q; const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg);
+      if (s0.art !== 'spur' || b0.von[0] !== s0.r || b0.von[1] === s0.i) return q;
+      const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); return Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) });
+    }
     setze(b, q, t, steht, v = 0) {
       const V = this.V, K = b.K, w = steht ? null : this.weg_ab(K, q.abschnitt, q.stueck);
       // fahrend gleich in die Spur, aus der der nächste Bogen geht (sonst muss der Verkehr kurz vor der Kreuzung wechseln und plant notfalls ohne Bus-Regeln neu)
-      if (w && w.length) { const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q.seg); if (s0.art === 'spur' && b0.von[0] === s0.r && b0.von[1] !== s0.i) { const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); q = Object.assign({}, q, { seg: s1.id, d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) }); if (!this.platz(q.seg, q.d, v) || this.sieht_q(q)) return false; } }
+      if (w && w.length) { const z = this.zielspur(q, w); if (z !== q) { q = z; if (!this.platz(q.seg, q.d, v) || this.sieht_q(q)) return false; } }
       const a = V.neu(q.seg, q.d, { v: steht ? 0 : v, klasse: 'gross', laenge: this.R.bus_l, typ: 'bus', wunsch: steht ? 0 : undefined });
       a.bus = b.id; a.linie = K.id; a.dienst = true; a.runde = q.runde; b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch; b.a = a; b.modus = 'nah'; b.runde = q.runde; this.z.erschienen++;
       if (steht) { a.am_halt_erschienen = true; if (q.halt === 0) { b.runde += K.plan.U; a.runde = b.runde; }   // am Endhalt 1 steht ein Bus nur am Ende seiner Runde: er fährt die nächste

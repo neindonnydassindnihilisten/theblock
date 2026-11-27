@@ -490,7 +490,8 @@ pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
 // Gemessen an der Welt (Lage, Tempo, Ereignisse, Geld, Kästen); Sollwerte in SOLL_P (F66); jeder Fall prüft zuerst, dass er etwas enthält (F69).
 const SOLL_P = { tat_min: 0.15, paar_m: 12, mitte_m: 7, p1_weg_m: 160, p1_vor_s: 20, ue_s: 8, p1_nach_s: 30, halt_s: 8, halt_tol: [0.25, 0.2], spaet_s: 40, p2_weg_m: 140, p2_spaeter_s: 3.5, p2_weg_s: 2, p2_f_s: 600,
   weg_m: 400, laeuft_m: 5, p3_wartet_s: 4, vsp_tol_s: 0.3, haengt_s: [45, 50], p5_steht_s: 30, p5_abstand_m: 120, sprung_m: 15, nachruecken_s: 10, vorher_s: 5,
-  luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, mit_v: 8, mit_luecke: 12, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3 };
+  luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, mit_v: 8, mit_luecke: 12, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3,
+  p10: { abstand_m: 180, blick_r: 1.2, stueck_m: 30, anfang_m: 20, hinten_m: 3, vorn_m: 6, s: 3, wartet_s: 2, ohne_s: 0.2 } };
 const MP = { f: [], txt: [] }, fall = (n, ok, txt) => { MP.txt.push(n + ': ' + txt); if (!ok) MP.f.push(n + ': ' + txt); };
 const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel && s.stand === 'offen');
 // P1 Messen ordnet die Meldung der gemeldeten Tat zu (nicht dem letzten Ladenüberfall): zwei Läden nebeneinander, vom selben Punkt aus nacheinander überfallen –
@@ -687,6 +688,38 @@ function p2(o) {
   else { if (vor) f.push('außer Sicht schon vor ' + SOLL_P.nachruecken_s + ' echten s nachgerückt (' + SOLL_P.vorher_s + ' s nach dem Losfahren)'); if (im) f.push('im Blick nachgerückt (' + (im / 30).toFixed(1) + ' s ein Taxi am Platz)'); if (aus === null) f.push('außer Sicht nicht nachgerückt (' + SOLL_P.fern_s + ' s)'); }
   fall('P9 Taxistand', !f.length, f.length ? f.join('; ') : st.id + ' Platz ' + p.id + ': ' + SOLL_P.vorher_s + ' s außer Sicht leer (vor 5 Spielminuten), ' + SOLL_P.blick_s + ' s im Blick leer, danach außer Sicht nach ' + aus.toFixed(1) + ' s nachgerückt');
 }
+// P10 Spurwechsel beim Einsetzen (Lücke 3.9, Lauf 17, Bauzettel bauzettel-spurwechsel-gd.md): ein Bus fährt fern auf einer Spur, deren nächster Bogen aus der anderen Spur
+// derselben Straße geht – eingesetzt wird er gleich in diese Zielspur (oepnv.js setze). Dann gilt für die Zielspur, was Lauf 14 für den Platz beschlossen hat: frei → einsetzen,
+// besetzt → fern an der Stelle warten, im Blick → weder einsetzen noch warten (2.3). Szene am echten Schritt: Lage im Fahrplan festgehalten, Spieler 180 m quer, Sicht nur, wo der Fall sie setzt.
+function p10(fall) {
+  const O = SOLL_P.p10, MODUS = { pkt: [] }, T = welt(210, 86400 + 10 * 3600, { sichtbar: p => MODUS.pkt.some(q => Math.hypot(p.x - q.x, p.y - q.y) < O.blick_r), dichte: 0, leute: 0 }), K = T.O, V = T.V, W = T.W, l = K.R.bus_l;
+  let c = null;
+  for (const Lk of K.linien) { if (c) break; for (let i = 0; i < Lk.st.length && !c; i++) for (const q of Lk.st[i]) { if (q[0][0] !== 'S') continue;
+    const w = K.weg_ab(Lk, i, q); if (!w.length) continue; const b0 = V.N.boegen[w[0]], s0 = V.seg.get(q[0]);
+    if (s0.art !== 'spur' || b0.von[0] !== s0.r || b0.von[1] === s0.i) continue; const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]), d = (q[1] + q[2]) / 2;
+    if (q[2] - q[1] < O.stueck_m || d - l < O.anfang_m || s0.L.l - d < O.vorn_m + 4 || s1.L.l < s0.L.l - 1) continue; c = { Lk, i, q, s0, s1, d, w }; } }
+  if (!c) return { ok: false, txt: 'Fall leer: kein Stück mit Spurwechsel vor dem nächsten Bogen (F69)' };
+  const b = K.busse.find(x => x.linie === c.Lk.id); K.busse.splice(0, K.busse.length, b);
+  const p = M.V3.lage(c.s0.L, c.d), qf = { seg: c.s0.id, d: c.d, x: p.x, y: p.y, abschnitt: c.i, steht: false, halt: null, runde: 0, tau: 0, stueck: c.q }, lf = K.lage_fern.bind(K);
+  K.lage_fern = (x, tt) => x === b ? qf : lf(x, tt);
+  const n = { x: -Math.sin(p.w || 0), y: Math.cos(p.w || 0) }; Object.assign(W.spieler, { x: p.x + n.x * O.abstand_m, y: p.y + n.y * O.abstand_m });
+  const d1 = Math.min(c.s1.L.l - 1, c.d * c.s1.L.l / c.s0.L.l), blk = [];
+  if (fall.auto) blk.push(V.neu(fall.auto === 'ziel' ? c.s1.id : c.s0.id, (fall.auto === 'ziel' ? d1 : c.d) + (fall.hinten ? -(l + O.hinten_m) : O.vorn_m), { v: 0, wunsch: 0 }));
+  if (fall.blick) MODUS.pkt = [d1, d1 - l / 2, d1 - l].map(x => M.V3.lage(c.s1.L, x));
+  const d0 = blk.map(a => a.d), vsp0 = b.vsp; let ein = null, ueber = false;
+  for (let k = 0; k < 30 * O.s; k++) { W.schritt(); blk.forEach((a, j) => { a.v = 0; a.d = d0[j]; a.steht = 0; a.warten = 0; a.weg = []; a.ziel = null; });
+    if (!ein && b.modus === 'nah' && b.a) ein = { seg: b.a.seg, w0: b.a.weg && b.a.weg[0] }; if (b.a && blk.some(a => V.ueberlappen(V.kasten(b.a), V.kasten(a)))) ueber = true; }
+  const warte = (b.vsp - vsp0) / 30, f = [], was = (ein ? 'eingesetzt in ' + ein.seg : 'nicht eingesetzt') + ', wartet ' + warte.toFixed(1) + ' s';
+  if (fall.soll === 'ein') { if (!ein) f.push('nicht eingesetzt'); else { if (ein.seg !== c.s1.id) f.push('in ' + ein.seg + ' statt in die Zielspur ' + c.s1.id); if (ein.w0 !== c.w[0]) f.push('Weg beginnt mit ' + ein.w0 + ' statt ' + c.w[0]); } if (warte > O.ohne_s) f.push('wartet ' + warte.toFixed(1) + ' s'); }
+  if (fall.soll === 'warten') { if (ein) f.push('eingesetzt in ' + ein.seg); if (warte < O.wartet_s) f.push('wartet nur ' + warte.toFixed(1) + ' s (fährt fern weiter, Befund G-3)'); }
+  if (fall.soll === 'nichts') { if (ein) f.push('eingesetzt in ' + ein.seg + ', obwohl die Zielspur im Blick ist'); if (warte > O.ohne_s) f.push('wartet ' + warte.toFixed(1) + ' s, obwohl nur die Sicht das Einsetzen verhindert (2.3)'); }
+  if (ueber) f.push('Kasten überlappt das Auto');
+  return { ok: !f.length, txt: c.Lk.id + '/' + c.i + ' ' + c.s0.id + '→' + c.s1.id + ': ' + (f.length ? f.join(', ') + ' (' + was + ')' : was), wo: c.s0.id + '→' + c.s1.id };
+}
+{ const O = SOLL_P.p10, r = [['a Zielspur frei', { soll: 'ein' }], ['b Auto ' + O.hinten_m + ' m hinter dem Heck in der Zielspur', { auto: 'ziel', hinten: true, soll: 'warten' }],
+    ['c Auto ' + O.vorn_m + ' m vor der Nase in der Zielspur', { auto: 'ziel', soll: 'warten' }], ['d Auto ' + O.hinten_m + ' m hinter dem Heck in der eigenen Spur, Zielspur frei', { auto: 'eigen', hinten: true, soll: 'ein' }],
+    ['e Zielspur im Blick, eigene außer Sicht', { blick: true, soll: 'nichts' }]].map(([n, o]) => [n, p10(o)]);
+  fall('P10 Spurwechsel beim Einsetzen', r.every(x => x[1].ok), r.map(x => '(' + x[0] + ') ' + x[1].txt).join('; ')); }
 pruef(PRUEF[11], !MP.f.length, MP.f.length ? MP.f.concat(MP.txt.filter(x => !MP.f.includes(x))) : MP.txt);
 
 let n = 0; for (const p of PRUEF) { const ok = erg.get(p) ?? false; if (ok) n++; log((ok ? '  ✔ ' : '  ✗ ') + p + ' – ' + (beleg[p] || []).join(' | ')); }

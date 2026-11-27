@@ -26205,6 +26205,21 @@
     "f6": "Kleinster Schritt: nur Docs (Bericht, Wahlen Lauf 16, F78, auftraege.json, auto-lauf.json); nicht angefasst: src, tools, test, dist, art, daten."
    },
    "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 06:3x–06:4x) gegen Anhang, gamedesign-1125.md, Bauzettel und frische Testausgaben: 16 Befunde (7 Quelle, 2 fehlende Fragen, 7 als geprüft dargestellt), Sprungpunkte 0 Befunde; alle behoben – Einzelheiten im Bericht Abschnitt 10."
+  },
+  {
+   "id": "2026-11-27-0918-gamedesign",
+   "zeit": "2026-11-27 09:18",
+   "eingetragen": "27.11.2026, 09:19",
+   "system": "oepnv",
+   "wortlaut": "Automatischer Gamedesign-Lauf 17 (Plan gamedesign-1125.md): Paket 10d Restlücke „Spurwechsel beim Einsetzen“ – Prüfung mit Szene und Gegenprobe, nur berichtigen, was die Prüfung zeigt, keine neue Spielregel; danach Bericht (uebergabe-gamedesign.md Abschnitt 4.3/8) nachführen.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Lücke 3.9 aus Lauf 14/15: Ein Bus, der fahrend eingesetzt wird und dessen nächster Bogen aus der anderen Spur derselben Straße geht, kommt gleich in diese Spur (oepnv.js setze). Geprüft wird an einer Szene des Liniennetzes, ob dort Platz und Sicht der Zielspur gelten und ob das Warten hinter Autos (Wahl Lauf 14) auch dann greift. Nur berichtigen, was die Prüfung zeigt.",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }
