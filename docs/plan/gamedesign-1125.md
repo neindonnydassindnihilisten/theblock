@@ -21,7 +21,7 @@ Auftrag 2026-11-25-1056. Zweig `claude/gamedesign` (abgezweigt von `claude/karte
 3. Neue Commits in `claude/karte3` nur übernehmen, wenn das Zusammenführen ohne Konflikt geht; sonst weiter und in der Übergabe vermerken.
 4. Das nächste offene Paket aus Abschnitt 4 bearbeiten (lieber fertig und geprüft als viel und halb).
 5. Abnahme, Übergabe (`docs/plan/uebergabe-gamedesign.md`) neu fassen, Sperre auf „frei“, hochladen, `git ls-remote` prüfen.
-6. Stopp: nach dem 27.11.2026, 11:00 nichts mehr bauen, nur noch den Schlussbericht schreiben.
+6. Stopp: nach dem 27.11.2026 um 11 Uhr nichts mehr bauen, nur noch den Schlussbericht schreiben.
 
 ## 3. Entscheidungen der Fragerunde (Projektinhaber, 25.11.)
 ### Taxi, Bus, Straßenbahn

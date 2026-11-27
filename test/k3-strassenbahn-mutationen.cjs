@@ -12,7 +12,8 @@ module.exports = [
   ['M06 Einsteigen auch am Ankunfts-Halt', "for (const h of this.halte.values()) { if (h.ankunft) continue;", 'for (const h of this.halte.values()) {'],
   ['M07 Fahrscheine nicht gemeinsam', 'get scheine() { return this._quelle ? this._quelle.scheine : (this._eigene || 0); }', 'get scheine() { return this._eigene || 0; }'],
   ['M08 Schreiben in den eigenen Zähler', 'set scheine(v) { if (this._quelle) this._quelle.scheine = v; else this._eigene = v; }', 'set scheine(v) { this._eigene = v; }'],
-  ['M09 fahrend im Gleiswechsel einsetzen', 'if (!steht && b.K.halte[q.abschnitt].ankunft) return false;', ''],
+  // M09 „fahrend im Gleiswechsel einsetzen“ (Stelle in setze) seit Lauf 14 ohne Wirkung und gestrichen (F72a): darf_setzen sperrt den Gleiswechsel schon vor setze –
+  // geprüft in der Gesamtprüfung (H10 „Halten im Gleiswechsel“, H6); Lauf 14: 29 von 30 rot, M09 grün.
   ['M10 Typ bleibt Bus beim Einsetzen', "if (r !== false && b.a) b.a.typ = 'tram'; return r;", 'return r;'],
   ['M11 Typ bleibt Bus nach der Ankunft', "ankunft(b, t) { super.ankunft(b, t); b.a.typ = 'tram'; }", 'ankunft(b, t) { super.ankunft(b, t); }'],
   ['M12 Gleiswechsel ohne Platzprüfung', "if (!this.frei_gleis(a, seg, h.d)) { this.z.wechsel_wartet++; return; }", ''],

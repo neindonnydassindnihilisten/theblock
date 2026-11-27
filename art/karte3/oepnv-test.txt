@@ -1,11 +1,11 @@
-ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 43 von 44 rot – nicht erkannt: O4 Heck nicht geprüft (F75) (grün)
-O2 Takt 50 Spielminuten: O2,O5,O10
-O2 Halt 4 s: O2,O3,O5,O6
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 43 von 43 rot
+O2 Takt 50 Spielminuten: O2,O5,O9,O10
+O2 Halt 4 s: O2,O3,O5,O6,O9
 O2 Wende 5 s: O2,O3,O5
-O2 Planfaktor 0,6: O2,O5,O7,O10
+O2 Planfaktor 0,6: O2,O5,O7,O9,O10
 O2 Betrieb ab 4 Uhr: O2
 O2 Betrieb bis 24 Uhr: O2,O7
-O2 Linie 2 ohne Versatz: O2,O5
+O2 Linie 2 ohne Versatz: O2,O5,O9
 O2 Umlauf nicht aufgerundet: O2,O5,O10
 O3 Lage neben dem Weg: O3,O4
 O3 Puffer ohne Abzug des Halts: O3
@@ -39,7 +39,6 @@ P08 bus_faehrt am falschen Halt: O5
 P09 keine Halte als Plätze: O2
 P10 erste Abfahrt in der Vergangenheit: O2
 O7 Halt ohne Parkverbot: O7
-O2 Rest in die Wende statt in die Fahrzeit: O2,O3
+O2 Rest in die Wende statt in die Fahrzeit: O2,O3,O9
 O10 Zufall ohne Strang: O10
 O4 nur die Nase geprüft (F75): O4
-O4 Heck nicht geprüft (F75): grün

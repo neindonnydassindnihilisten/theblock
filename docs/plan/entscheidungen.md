@@ -1835,3 +1835,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 26.11.2026, 01:26 – Gamedesign-Lauf 6: Paket 5 NPC II als Probe (Auftrag 2026-11-26-0019-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Kern `src/k3/npc2.js` auf NPC I und den Läufern (`fuss.js`, `leute.js` unverändert; `npc.js` mit zwei Ereignisarten und der Frage „schweigt er?“), Daten `art/karte3/npc2-daten.json`, Prüfung `test/k3-npc2.cjs` (10 Prüfungen, 56 Mutationen), Probe-Spieldatei mit „Test: Leute II – Markt …“ und „– Benannte im Grün (15 Uhr)“. Hauptspieldatei und Zweig claude/karte3 unverändert.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 6“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F69 nach dem zweiten Prüfer und eigenen Befunden.
+
+## 27.11.2026, 02:30 – Gamedesign-Lauf 14: Paket 10b Feinabstimmung, Teil 1 (Auftrag 2026-11-27-0025-gamedesign, automatisch nach Plan gamedesign-1125.md)
+- Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
+- Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.

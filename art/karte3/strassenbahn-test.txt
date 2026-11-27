@@ -1,4 +1,4 @@
-ERGEBNIS: 9 von 10 Prüfungen, Gegenproben 30 von 30 rot
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 29 von 30 rot – nicht erkannt: M09 fahrend im Gleiswechsel einsetzen (grün)
 M01 Takt 60 statt 30 Spielminuten: S2,S3,S6,S8
 M02 Wagen 12 statt 18,1 m: S3,S6
 M03 Gleiswechsel 0 statt 4 s: S2,S3,S6,S8
@@ -7,20 +7,20 @@ M05 Rest des Umlaufs dehnt auch den Gleiswechsel: S2,S3
 M06 Einsteigen auch am Ankunfts-Halt: S8
 M07 Fahrscheine nicht gemeinsam: S9
 M08 Schreiben in den eigenen Zähler: S9
-M09 fahrend im Gleiswechsel einsetzen: S6
+M09 fahrend im Gleiswechsel einsetzen: grün
 M10 Typ bleibt Bus beim Einsetzen: S4
 M11 Typ bleibt Bus nach der Ankunft: S4,S6,S8
 M12 Gleiswechsel ohne Platzprüfung: S6
-M13 Platzprüfung mit dem 9-m-Feld (platzFrei): S6,S8,S9
+M13 Platzprüfung mit dem 9-m-Feld (platzFrei): S6,S7,S8,S9
 M14 Platzprüfung ohne die Spur: S6
 M15 Platzprüfung ohne Kasten in der Welt: S6
-M16 Gleiswechsel an den falschen Halt: S5,S6,S8,S9
+M16 Gleiswechsel an den falschen Halt: S5,S6,S7,S8,S9
 M17 Abschnitt nach dem Wechsel falsch (Runde): S5,S6,S8
 M19 Versatz 10 Spielminuten: S2,S3,S6,S8
 M20 Wagenlänge nicht an den Bus-Kern: S3,S6
 M21 Gleiswechsel als normaler Abschnitt: S2,S3,S5,S6,S8
-M22 Wechsel ohne Gleiswechsel (normale Abfahrt): S6,S8,S9
-M24 Wende am Halt 0 als Halt: S2,S3,S5,S6,S8
+M22 Wechsel ohne Gleiswechsel (normale Abfahrt): S6,S7,S8,S9
+M24 Wende am Halt 0 als Halt: S2,S3,S5,S6,S7,S8
 M25 Platzprüfung ohne Abstand in der Spur: S6
 M26 nach 23 Uhr leer zurück von der Endstelle: S6
 M27 Warten vor dem Gleiswechsel vergessen (fern): S6
@@ -29,3 +29,4 @@ M29 Abfahrten an der Ankunft: S2
 M30 Klasse Pkw nach dem Gleiswechsel: S3
 M31 Kasten der Platzprüfung nur 3 m: S6
 M32 Kasten der Platzprüfung schmal: S6
+Nachtrag Lauf 14 (27.11.2026): M09 ohne Wirkung (darf_setzen sperrt den Gleiswechsel vor setze), gestrichen – übrige 29 von 29 rot; darf_setzen geprüft in test/k3-gesamt.cjs (H6, Gegenprobe H10).

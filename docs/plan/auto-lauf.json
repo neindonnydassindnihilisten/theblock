@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-26T22:52:10+01:00",
- "letzter_auftrag": "2026-11-26-2121-gamedesign",
- "naechstes_paket": "10b",
+ "status": "frei",
+ "letzter_lauf": "2026-11-27T02:35:00+01:00",
+ "letzter_auftrag": "2026-11-27-0025-gamedesign",
+ "naechstes_paket": "10b Teil 2",
  "erledigt": [
   1,
   2,
@@ -16,8 +16,9 @@
   "9a",
   "9b",
   "9c",
-  "10a"
+  "10a",
+  "10b Teil 1"
  ],
- "notiz": "Lauf 13 fertig: Paket 10a Gesamtwelt (src/k3/gesamt.js, alle Kerne in einer Welt, Messen liest nur) geprüft 8/10 (G4 Befund Verkehr/Blase, G7 Befund Bahn hinter Autos), 28 von 29 Gegenproben (X09 ohne Wirkung gestrichen), Ladetest ok; Befunde in oepnv.js und polizei2.js behoben; neuer Fehler F75. Nächstes Paket 10b (Feinabstimmung, Befund G-3 Bahn hinter Autos, Prüflücken), danach 10c Schlussbericht. Sperre siehe gamedesign-1125.md Abschnitt 2",
+ "notiz": "Lauf 14 fertig: Paket 10b Teil 1 – Befund G-3 behoben (Bus und Bahn warten fern hinter Autos, höchstens halber Takt), Heck langer Wagen beim Einsetzen, fahrende Wagen vor der Blase geschützt; test/k3-gesamt.cjs 10/11 (G4 Befund Verkehr) mit G11, Gegenproben 41/41, oepnv 43/43, strassenbahn 29/29; 12 Monate fern gemessen (Pleiten 18–19 % im Jahr, nicht verstellt); F76. Abnahme: 1 Fehler (Quellen-Check oepnv – Bestätigen mit --abgeglichen von der Arbeitsumgebung abgelehnt). Nächstes Paket 10b Teil 2 (Prüflücken), danach 10c Schlussbericht.",
  "start": "2026-11-27T00:18:24+01:00"
 }
