@@ -317,7 +317,7 @@ pruef('N7 Panik endet', !LL.panikKlein && !LL.panikDoppelt && !LL.panikAusPanik 
   const dN = mw('Wohnen normal', 'Normale', 'alt') - mw('Wohnen normal', 'Normale', 'mittel'), pk = mw('Park', 'Parkleute', 'alt');
   if (!(Math.abs(dN - SOLL.alt_angst) <= 3)) f.push('alt: Angst +' + dN.toFixed(1) + ' statt +' + SOLL.alt_angst);
   if (!(Math.abs(pk - 40) <= 3)) f.push('Parkleute (Mann): Angst ' + pk.toFixed(1) + ' statt 40 (OLD_GUY)');
-  const tmp = path.join(os.tmpdir(), 'npc-daten-frisch.json'); cp.execSync('python3 tools/karte3/npc_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
+  const tmp = path.join(os.tmpdir(), 'npc-daten-frisch-' + process.pid + '.json'); cp.execSync('python3 tools/karte3/npc_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
   if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/npc-daten.json'), 'utf8')) f.push('npc-daten.json nicht frisch');
   pruef('N10 Gleichlauf und Daten', !f.length, 'Probelauf zweimal: ' + p1.summe + ' = ' + p2.summe + ' (' + p1.reaktionen + ' Reaktionen, ' + p1.zeugen + ' Zeugen) · Gruppen je Gegend wie die Belegung, größte Abweichung ' + maxpp.toFixed(1) + ' pp · alt: Angst +' + dN.toFixed(1) + ', Parkleute (Mann) ' + pk.toFixed(1) + ' · npc-daten.json frisch' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }

@@ -460,7 +460,8 @@ const t_u = U.W.uhr.t;
   if (JSON.stringify(la) !== JSON.stringify(lb) || la.length < 5) f.push('Läufer mit Kern ≠ ohne (' + la.length + '/' + lb.length + ')');
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   if (sha('src/k3/fuss.js') !== SOLL.fuss_sha1) f.push('fuss.js geändert'); if (sha('src/k3/leute.js') !== SOLL.leute_sha1) f.push('leute.js geändert');
-  const tmp = path.join(os.tmpdir(), 'npc2-daten-frisch.json'); cp.execSync('python3 tools/karte3/npc2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
+  // AUSBAU-A (Lauf 2, LA5): eigener Dateiname je Prozess – zwei gleichzeitige Gegenproben schrieben dieselbe Datei, B10 wurde zufällig rot und zählte als „erkannt“
+  const tmp = path.join(os.tmpdir(), 'npc2-daten-frisch-' + process.pid + '.json'); cp.execSync('python3 tools/karte3/npc2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
   if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/npc2-daten.json'), 'utf8')) f.push('npc2-daten.json nicht frisch');
   pruef('B10 Gleichlauf und unberührt', !f.length, 'Probelauf zweimal ' + p1.summe + ' = ' + p2.summe + ' (' + p1.befoerdert + ' befördert, ' + p1.plaudern + '× geplaudert); ohne Plaudern/Benannte und ohne Kontakt: ' + la.length + ' Läufer wie ohne Kern; fuss.js, leute.js unverändert; npc2-daten.json frisch' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
@@ -549,7 +550,7 @@ const t_u = U.W.uhr.t;
     const m = laeufer(T, P0.bahnhof[0] + 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }), r = T.n2.bestechen(m, 100), q = fragt(T, m);
     if (r.ausgang !== 'nimmt') f.push('Fall leer: g ' + r.ausgang); else {
       if (!q.laeufer || !q.nummer) f.push('wer vorher nichts bezeugt hat, schweigt nach der Bestechung nicht');
-      let fremd = 0, n = 0; for (let k = 0; k <= m.nr + 400; k++) if (k !== m.nr) { n++; if (T.n.o.schweigt({ nr: k })) fremd++; } for (const o of T.F.leute) if (o !== m && T.n.o.schweigt(o)) fremd++;
+      let fremd = 0, n = 0; for (let k = 0; k <= m.nr + 400; k++) if (k !== m.nr) { n++; if (fragt(T, { nr: k }).nummer) fremd++; } for (const o of T.F.leute) if (o !== m && fragt(T, o).laeufer) fremd++;
       if (n < 400) f.push('Fall leer: g nur ' + n + ' fremde Nummern'); if (fremd) f.push(fremd + ' fremde Läufer schweigen mit (Zahl hängt nicht an der Nummer)');
       const z1 = T.n2.zustand(); if (z1.length !== VZ + 2) f.push('Zustand mit einem Eintrag: ' + z1.length + ' statt ' + (VZ + 2) + ' Zahlen');
       if (T.n2.befoerderte.length !== 0 || T.n2.id_von(m.nr) || m.benannt || T.n2.rec('voll') || T.n2.mag('voll') !== 0 || z1[z1.length - 1] !== 0) f.push('Namenloser bekam eine Akte oder ein „mag“ (' + JSON.stringify({ b: T.n2.befoerderte.length, id: T.n2.id_von(m.nr), rec: !!T.n2.rec('voll'), mag: T.n2.mag('voll'), summe: z1[z1.length - 1] }) + ')');
@@ -557,7 +558,7 @@ const t_u = U.W.uhr.t;
   }
   // h) genau an der Grenze (N01) und über die Tageswechsel (N05, N06, N14): Bestechung an Tag 9, 11 Uhr → schweigt bis Tag 23, 11 Uhr; der Eintrag wird am ersten Tageswechsel danach gelöscht
   { const T = vollWelt(31), m = laeufer(T, P0.bahnhof[0] + 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }), t0 = T.W.uhr.t, r = T.n2.bestechen(m, 100), bis = t0 + ST.bestochen * TAG, nr = { nr: m.nr };
-    const still = t => { const a = T.W.uhr.t; T.W.uhr.t = t; const q = !!T.n.o.schweigt(nr); T.W.uhr.t = a; return q; };
+    const still = t => { const a = T.W.uhr.t; T.W.uhr.t = t; const q = fragt(T, nr).nummer; T.W.uhr.t = a; return q; };
     const ueber = tag => { T.W.uhr.t = tag * TAG - 3; echt(T, 0.3); if (Math.floor(T.W.uhr.t / TAG) !== tag) f.push('Fall leer: h Tageswechsel ' + tag + ' nicht erreicht'); };
     if (r.ausgang !== 'nimmt' || Math.floor(t0 / TAG) !== 9) f.push('Fall leer: h ' + r.ausgang); else {
       if (!still(bis - 1)) f.push('schweigt 1 s vor Ablauf nicht mehr'); if (still(bis)) f.push('schweigt genau bei Ablauf noch (Benannte: bis > t)');
@@ -583,6 +584,12 @@ const t_u = U.W.uhr.t;
         if (!q.laeufer || !q.nummer) f.push('nach der Beförderung schweigt der Bestochene nicht mehr ' + JSON.stringify(q)); dauer(T, m, ST.bestochen, 'bestochen, dann befördert');
         if (T.n2.zustand().length !== VZ) f.push('nach der Beförderung bleibt die Zahl neben der Akte stehen'); }
     }
+  }
+  // k) jeder Ausgang außer „nachgeben“ einzeln: wer flieht, sich wehrt oder melden geht, schweigt nicht (LA5: „fliehen“ kam in den Fällen a nie geprüft vor – die Gegenprobe galt nur durch einen Zufall in B10 als erkannt)
+  { const T = vollWelt(43), n = { fliehen: 0, wehren: 0, melden: 0 }; let i = 0;
+    for (const prof of [{ angst: 100, jaehzorn: 0, gesetz: 0 }, { angst: 0, jaehzorn: 100, gesetz: 100 }]) for (let k = 0; k < 40; k++) { const m = laeufer(T, P0.bahnhof[0] + (i % 30) * 4, P0.bahnhof[1] + 40 + Math.floor(i / 30) * 16, prof); i++; const a = T.n2.bedrohen(m); T.n.r.delete(m.nr); if (i % 20 === 0) echt(T, 2.1);
+      if (n[a.ausgang] === undefined) continue; n[a.ausgang]++; const q = fragt(T, m); if (q.laeufer || q.nummer) f.push('ohne Akte: ' + a.ausgang + ' und schweigt'); }
+    for (const [k2, v] of Object.entries(n)) if (v < 3) f.push('Fall leer: k nur ' + v + '× ' + k2);
   }
   pruef('B11 Benannte voll: Schweigen als Zahl', !f.length, faelle.join('; ') + '; schweigen ' + ST.eingeschuechtert + ' bzw. ' + ST.bestochen + ' Spieltage (je 0,1 Tag davor ja, danach nein), gefragt über den Haken von NPC I und über die Nummer; Grenze 1 Platz: Benannter und Namenloser schweigen; ohne Akte: Schwelle nach Schwere (Überfall 128–192, Raub 88–132, Bedrohung 48–72 DM bei Gesetz 100), Zahl nur an dieser Nummer (über 400 fremde geprüft), keine Akte, genau bis zum Ablauf, Eintrag über Tageswechsel 10 und 23 gehalten und am 24. gelöscht, längere Frist gilt, nach Beförderung in der Akte' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 24).join(' · ') : ''));
 }

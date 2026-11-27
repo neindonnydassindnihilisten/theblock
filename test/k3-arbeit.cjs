@@ -251,11 +251,13 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
       const a = new AR.Arbeit({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd, fahndung: () => 0, gewahrsam: () => false }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W);
       const ev = []; W.ereignisse.hoere(e => ev.push(e));
       // Läufer auf den Gehwegen bis 14 m um die Tür
-      let gesetzt = 0; for (const gw of F.gehwege) { if (Math.hypot(gw.x - L.tuer[0], gw.y - L.tuer[1]) > 14 || gesetzt >= 40) continue; for (let k = 0; k < 4; k++) { const m = F.neu(gw.i, gw.l * (0.15 + 0.23 * k), k % 2 === 0); if (m) gesetzt++; } }
-      if (gesetzt < 6) continue;
+      const setzeLeute = () => { let z = 0; for (const gw of F.gehwege) { if (Math.hypot(gw.x - L.tuer[0], gw.y - L.tuer[1]) > 14 || z >= 40) continue; for (let k = 0; k < 4; k++) { const m = F.neu(gw.i, gw.l * (0.15 + 0.23 * k), k % 2 === 0); if (m) z++; } } return z; };
+      const gesetzt = setzeLeute(); if (gesetzt < 6) continue;
       for (let i = 0; i < 30; i++) W.schritt();
       const an = a.annehmen(L.id), bg = a.beginnen(); if (!an.ok || !bg.ok) { f.push('Fall leer: ' + L.id + ' ' + JSON.stringify([an, bg])); continue; }
+      const jb = Object.assign({}, n.z.je), wb = n.z.wahrgenommen;
       for (let i = 0; i < 90; i++) W.schritt();                                    // Schichtbeginn: schauen
+      { const db = a2 => (n.z.je[a2] || 0) - (jb[a2] || 0); zaehl.b_wahr = (zaehl.b_wahr || 0) + n.z.wahrgenommen - wb; zaehl.b_schau = (zaehl.b_schau || 0) + db('schauen'); zaehl.b_sonst = (zaehl.b_sonst || 0) + db('gaffen') + db('einmischen') + db('fliehen') + db('melden'); }
       const j0 = Object.assign({}, n.z.je), w0 = n.z.wahrgenommen;
       W.uhr.t += SOLL.kundschaft_min * 60; for (let i = 0; i < 60; i++) W.schritt();   // Kundschaft
       const k = ev.filter(e => e.art === 'job_kundschaft').length; if (k !== 1) { f.push(L.id + ': ' + k + '× Kundschaft nach 30 Minuten'); continue; }
@@ -264,13 +266,20 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
       zaehl.zeugen += n.zeugen.length; zaehl.boese += ev.filter(e => e.art === 'zeuge_will_melden' || e.art === 'panik').length; zaehl.laeden++;
       // wer hingeht, steht nach einer Weile nah an der Tür
       if (d('einmischen') > 0) { for (let i = 0; i < 600; i++) W.schritt(); let nah = 0; for (const m of F.leute) { const r = n.r.get(m.nr), q = F.lage(m); if (Math.hypot(q.x - L.tuer[0], q.y - L.tuer[1]) <= 6) nah++; } zaehl.nah = (zaehl.nah || 0) + nah; }
+      // Arbeitsplatz verlassen: „Laden unbesetzt“ – Passanten bleiben stehen (gaffen) oder schauen; keiner flieht, meldet oder geht hin
+      { for (let i = 0; i < 1500; i++) W.schritt(); setzeLeute(); for (let i = 0; i < 5; i++) W.schritt(); const ju = Object.assign({}, n.z.je), wu = n.z.wahrgenommen; W.spieler = { x: L.tuer[0] + 40, y: L.tuer[1], blick: 0 }; for (let i = 0; i < 60; i++) W.schritt();
+        const du = a2 => (n.z.je[a2] || 0) - (ju[a2] || 0); if (ev.filter(e => e.art === 'job_unbesetzt').length !== 1) f.push(L.id + ': kein „unbesetzt“ nach dem Weggehen');
+        zaehl.u_wahr = (zaehl.u_wahr || 0) + n.z.wahrgenommen - wu; zaehl.u_steht = (zaehl.u_steht || 0) + du('gaffen') + du('schauen'); zaehl.u_gaff = (zaehl.u_gaff || 0) + du('gaffen'); zaehl.u_sonst = (zaehl.u_sonst || 0) + du('einmischen') + du('fliehen') + du('melden');
+        zaehl.zeugen += n.zeugen.length; zaehl.boese += ev.filter(e => e.art === 'zeuge_will_melden' || e.art === 'panik').length; }
       if (!Object.values(g.pruefe()).every(v => v === 0)) geldFehler.push('A7 ' + L.id);
     }
     const ant = zaehl.wahr ? zaehl.hin / zaehl.wahr : 0;
     if (zaehl.laeden < 4 || zaehl.wahr < 40) f.push('Fall leer: ' + zaehl.laeden + ' Kioske, ' + zaehl.wahr + ' Passanten nahmen die Kundschaft wahr');
     else { if (Math.abs(ant - SOLL.hingehen_anteil) > 0.12) f.push('hingehen ' + (100 * ant).toFixed(0) + ' % statt rund ' + 100 * SOLL.hingehen_anteil + ' %'); if (!(zaehl.schau > 0)) f.push('keiner schaut'); if (zaehl.gaff || zaehl.sonst) f.push('Kundschaft: ' + zaehl.gaff + '× gaffen, ' + zaehl.sonst + '× fliehen/melden');
+      if (!(zaehl.b_schau > 0) || zaehl.b_sonst) f.push('Schichtbeginn: ' + zaehl.b_schau + '× schauen, ' + zaehl.b_sonst + '× anderes (von ' + zaehl.b_wahr + ')');
+      if (!(zaehl.u_gaff > 0) || !(zaehl.u_steht > zaehl.u_gaff) || zaehl.u_sonst || !(zaehl.u_steht >= 0.5 * zaehl.u_wahr)) f.push('unbesetzt: ' + zaehl.u_steht + ' von ' + zaehl.u_wahr + ' bleiben stehen oder schauen (davon ' + zaehl.u_gaff + ' gaffen), ' + zaehl.u_sonst + '× anderes');
       if (zaehl.zeugen || zaehl.boese) f.push('Job-Ereignisse machen ' + zaehl.zeugen + ' Zeugen, ' + zaehl.boese + ' Meldungen/Panik'); if (!(zaehl.nah > 0)) f.push('wer hingeht, kommt nicht an der Tür an'); }
-    beleg.push('mit Leuten an ' + zaehl.laeden + ' Kiosken: ' + zaehl.wahr + ' nahmen die Kundschaft wahr, ' + zaehl.hin + ' gingen hin (' + (100 * ant).toFixed(0) + ' %), ' + zaehl.schau + ' schauten; 0 Zeugen, 0 Meldungen');
+    beleg.push('mit Leuten an ' + zaehl.laeden + ' Kiosken: ' + zaehl.wahr + ' nahmen die Kundschaft wahr, ' + zaehl.hin + ' gingen hin (' + (100 * ant).toFixed(0) + ' %), ' + zaehl.schau + ' schauten; Schichtbeginn: ' + zaehl.b_schau + ' von ' + zaehl.b_wahr + ' schauten; unbesetzt: ' + zaehl.u_steht + ' von ' + zaehl.u_wahr + ' blieben stehen oder schauten; 0 Zeugen, 0 Meldungen');
   }
   pruef('A7 Ereignisse und Leute', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
 }
@@ -324,19 +333,21 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
   { const loch = MU.findIndex(x => !Array.isArray(x) || x.length !== 4 || x.some(y => typeof y !== 'string')); if (loch >= 0) { console.log('Gegenproben-Liste beschädigt: Eintrag ' + loch + ' ist keine Zeile mit 4 Texten (LA2)'); process.exit(1); } }
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log('Gegenproben (Mutationen, test/k3-arbeit-mutationen.cjs):'); let rot = 0; const R = [];
-  for (const [name, datei, alt, neu] of MU) {
+  const lauf = ([name, datei, alt, neu], i) => new Promise(res => {
     const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;
-    if (n !== 1) { R.push([name, false, 'Stelle ' + n + '-mal gefunden']); log('  ✗ ' + name + ' – Stelle ' + n + '-mal gefunden'); continue; }
-    const fdat = path.join(tmp, name.replace(/[^a-z0-9]/gi, '_') + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
-    const r = cp.spawnSync(process.execPath, [__filename, datei.endsWith('npc.js') ? '--npc' : '--kern', fdat, '--mutation'], { encoding: 'utf8', timeout: 900000 });
-    const out = (r.stdout || '') + (r.stderr || ''), m = out.match(/ERGEBNIS: (\d+) von (\d+)/), rt = (out.match(/ROT: (.*)/) || [])[1] || '';
-    // ein Kern, der nicht lädt oder abbricht, ist keine erkannte Mutation (F68, F73)
-    const erkannt = r.status !== 0 && !/Kern fehlt/.test(out) && !!m && +m[1] < +m[2] && !!rt.trim();
-    if (erkannt) rot++; const was = m ? m[1] + ' von ' + m[2] + ' (rot: ' + rt + ')' : 'ABBRUCH: ' + out.split('\n').filter(Boolean).slice(-1)[0]; R.push([name, erkannt, was]);
-    log((erkannt ? '  ✔ ' : '  ✗ NICHT ERKANNT ') + name + ' – ' + was);
-  }
-  mz = ', Gegenproben ' + rot + ' von ' + MU.length;
-  const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz; console.log(zeile);
-  fs.writeFileSync(path.join(ROOT, 'art/karte3/arbeit-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + langlauf + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
-  process.exit(rot === MU.length && gruen === PRUEF.length ? 0 : 1);
+    if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']);
+    const fdat = path.join(tmp, i + '_' + name.replace(/[^a-z0-9]/gi, '_').slice(0, 60) + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
+    const p = cp.spawn(process.execPath, [__filename, datei.endsWith('npc.js') ? '--npc' : '--kern', fdat, '--mutation']); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
+    // ein Kern, der nicht lädt oder abbricht, ist keine erkannte Mutation (F68, F73): es zählt nur eine rote Prüfung
+    p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/), rt = (out.match(/ROT: (.*)/) || [])[1] || '', erkannt = code !== 0 && !/Kern fehlt/.test(out) && !!m && +m[1] < +m[2] && !!rt.trim();
+      res([name, erkannt, m ? m[1] + ' von ' + m[2] + ' (rot: ' + rt + ')' : 'ABBRUCH: ' + out.split('\n').filter(Boolean).slice(-1)[0]]); });
+  });
+  (async () => {
+    for (let i = 0; i < MU.length; i += 2) R.push(...await Promise.all(MU.slice(i, i + 2).map((x, k) => lauf(x, i + k))));   // höchstens 2 gleichzeitig
+    for (const [name, erkannt, was] of R) { if (erkannt) rot++; log((erkannt ? '  ✔ ' : '  ✗ NICHT ERKANNT ') + name + ' – ' + was); }
+    mz = ', Gegenproben ' + rot + ' von ' + MU.length;
+    const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz; console.log(zeile);
+    fs.writeFileSync(path.join(ROOT, 'art/karte3/arbeit-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + langlauf + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
+    process.exit(rot === MU.length && gruen === PRUEF.length ? 0 : 1);
+  })();
 } else { if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' ')); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz); process.exit(gruen === PRUEF.length ? 0 : 1); }

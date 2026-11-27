@@ -392,7 +392,7 @@ function festnehmen(stufe, o = {}) { const [px, py] = quer(R0, D0, 4); const T =
   const sichtz = mit => { const [px, py] = quer(R0, D0, 3); const T = welt({ ohneP2: !mit }); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, px, py); const u = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(u, R0, D0 - 30, { halt: true }); const s0 = T.p.z.sichtungen; echt(T, 1); return T.p.z.sichtungen - s0; };
   const sa = sichtz(true), sb = sichtz(false); if (sa !== sb || !sb) f.push('Sichtungen mit Polizei II ' + sa + ', ohne ' + sb); if (a.summe !== b.summe) f.push('Prüfsumme ' + a.summe + ' ≠ ' + b.summe); if (a.z !== c.z) f.push('Polizei I mit Polizei II anders als ohne'); if (!a.st) f.push('Gleichlauf ohne Fahndung (Fall leer)');
   // AUSBAU-A (Paket A1, 27.11.2026): npc2.js gegen den Stand der Berichtigung „Schweigen als Zahl“ mit den Nachträgen aus Lauf 2 (0ce007d), die übrigen wie bisher
-  const STAND_A = { 'src/k3/npc2.js': '0ce007d' };
+  const STAND_A = { 'src/k3/npc2.js': '0ce007d', 'src/k3/npc.js': '25c29fb' };   // npc.js: Job-Ereignisse (Paket A2, Klasse „job“)
   for (const d of SOLL.unberuehrt) { const alt = cp.execSync('git show ' + (STAND_A[d] || SOLL.sha1_von) + ':' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== alt) f.push(d + ' geändert'); }
   if (!MUT) { const tmp = path.join(os.tmpdir(), 'polizei2-daten-frisch.json'); cp.execSync('python3 tools/karte3/polizei2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
     if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei2-daten.json'), 'utf8')) f.push('polizei2-daten.json nicht frisch'); }

@@ -144,7 +144,7 @@
         if (this._zu(L)) { if (S) this._ende('pleite', t); this._weg('pleite'); }
         else if (S) {
           if (this.gewahrsam()) this._ende('festnahme', t);
-          else if (t >= S.ende) this._ende(S.ende < S.schluss ? 'acht_stunden' : 'feierabend', S.ende);
+          else if (t >= S.ende) this._ende(S.ende < S.schluss ? 'acht_stunden' : 'feierabend', t);
           else if (this._abstand(L) > this.R.weg_m) this._ende('verlassen', t);
           // höchstens ein Ereignis je Schritt, auch nach einem Zeitsprung (Grenze des Kanals)
           else if (t >= S.kund) { S.kund = t + this.R.kundschaft_min * 60; this._melde('job_kundschaft', L, {}); }
