@@ -201,7 +201,7 @@
     an(daten.essen[0]); L.iss(); W.laufe_echt(1);
     an(daten.apotheken[0]); L.kaufe_verband(); W.laufe_echt(1);
     an(daten.krankenhaus); L.behandeln(); W.laufe_echt(1);
-    an({ x: 500, y: 500 }); L.angefahren(20); L.schaden(100, 'schuss'); W.laufe_echt(1);
+    an({ x: 500, y: 500 }); L.angefahren(10); W.laufe_echt(1); L.schaden(100, 'schuss'); W.laufe_echt(1);
     const bis = L.krankenhaus ? L.krankenhaus.bis : 0;
     W.uhr.t = Math.max(W.uhr.t, bis); W.laufe_echt(1);
     const B = G.stand('sp:bar');
