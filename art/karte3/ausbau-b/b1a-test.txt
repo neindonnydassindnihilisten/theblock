@@ -1,0 +1,30 @@
+Prüfung B1a nach der Berichtigung – test/k3-verkehr-b1.cjs mit Gegenproben, verkehr.js Stand 40e9957, 27.11.2026, 17:28
+=== Prüfung Befunde Verkehr B1 (test/k3-verkehr-b1.cjs) ===
+  ✔ V1 Erzeugen an der Sichtkante – kegel S260_0: 300 Wagen (8 lange), im Blick 0, nächste Nase 7.6 m hinter der Kante | kreis S351_0: 300 Wagen (8 lange), im Blick 0, nächste Nase 8.5 m hinter der Kante
+  ✔ V2 Entfernen an der Sichtkante (Blase) – S351_0, Wagen 7,5 m, Spieler 150 m: heck bleibt 12 s, nase bleibt 12 s, mitte_fern bleibt 12 s, aussen weg nach 5.5 s
+  ✔ V3 Letzter Ausweg an der Sichtkante (Regel 18) – S351_0, Wagen 7,5 m, Spieler 100 m: heck bleibt 60 s, nase bleibt 60 s, mitte_nah bleibt 60 s, aussen weg nach 45.0 s
+  ✔ V4 Langlauf: ganzer Wagen nie im Blick erschienen oder verschwunden – 38 Läufe zu 10 min: 6791 Wagen erzeugt, 6244 entfernt (dazu 2 eingeparkt, 0 am Stadtrand hinaus); im Blick erschienen 0, verschwunden 0; größter Rückstand 1.6 Autos unter dem Soll (Nordvorstadt 8 Uhr Saat 2); Zusammenstöße 0
+  ✔ V5 Gleichlauf – Prüfsummen zweimal gleich (2258102899, 34 Autos erzeugt)
+Gegenproben (20), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ A01 Erzeugen fragt nur die Nase (Stand vor B1a) – rot: V1,V4
+  ✔ A02 Erzeugen: Sicht nur für die halbe Länge – rot: V1,V4
+  ✔ A03 Erzeugen zu streng (30 m) – rot: V1,V4
+  ✔ A04 Erzeugen ohne Sichtfrage – rot: V1,V4
+  ✔ A05 größte Länge 4,4 m statt 7,5 m – rot: V1,V4
+  ✔ A06 Entfernen (Blase) fragt nur die Nase (Stand vor B1a) – rot: V2,V4
+  ✔ A07 Blase entfernt nie – rot: V2,V4
+  ✔ A08 ganzer Wagen ohne die Mitte – rot: V2,V3
+  ✔ A09 ganzer Wagen ohne das Heck – rot: V2,V3,V4
+  ✔ A10 ganzer Wagen ohne die Nase – rot: V2,V3,V4
+  ✔ A11 Regel 18 fragt nur die Nase (Stand vor B1a) – rot: V3,V4
+  ✔ A12 Regel 18 greift nie – rot: V3
+  ✔ A13 Regel 18 schon nach 40 s – rot: V3
+  ✔ A14 Regel 18 erst nach 50 s – rot: V3
+  ✔ A15 Blase entfernt Stehende schon nach 3 s – rot: V2
+  ✔ A16 Blase entfernt Stehende erst nach 8 s – rot: V2
+  ✔ A17 Blase entfernt Stehende erst ab 160 m – rot: V2
+  ✔ A18 Heck des Wagens liegt auf der Mitte – rot: V2,V3,V4
+  ✔ A19 Erzeugen: Heck vor statt hinter der Nase – rot: V1,V4
+  ✔ A20 Zähler „im Bild erzeugt“ zählt jeden Wagen – rot: V4
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 20 von 20 rot
+rc=0

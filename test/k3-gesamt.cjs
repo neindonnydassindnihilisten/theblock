@@ -358,10 +358,13 @@ function fern(mitSpieler) {
   const kurz = (o) => { const T = welt(71, 86400 + 12 * 3600, o), oo = ORT('Test: Bus – Bahnhof (Linien 2 und 3)'); Object.assign(T.W.spieler, oo); const s = []; for (let i = 0; i < 6; i++) { for (let k = 0; k < 300; k++) T.W.schritt(); s.push(T.W.pruefsumme()); } return s.join(','); };
   const a = kurz({}), b = kurz({}), c = kurz({ messen: false });
   if (a !== b) f.push('nicht wiederholbar'); if (a !== c) f.push('Messen ändert den Lauf (mit ≠ ohne)');
+  // AUSBAU-B Anfang: verkehr.js darf Spur B ändern („verkehr.js ja“, 27.11.); ihr geprüfter Stand steht als Prüfsumme in test/k3-stand-b.json (Wahl W4)
+  const STAND_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/k3-stand-b.json'), 'utf8'));
+  // AUSBAU-B Ende
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   // übrige Kerne gegen den Stand vor diesem Lauf (31329a0); was die Gesamtprüfung als Befund behoben hat, gegen den Stand nach dem Befund (SOLL.stand)
   for (const d of fs.readdirSync(path.join(ROOT, 'src/k3')).filter(x => x.endsWith('.js') && x !== 'gesamt.js').map(x => 'src/k3/' + x).concat(['tools/welt_motor.html'])) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (SOLL.stand[d] || '31329a0') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = STAND_B[d] ? STAND_B[d].sha1 : cp.execSync('git -C ' + ROOT + ' show ' + (SOLL.stand[d] || '31329a0') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(d)) f.push(d + ' geändert'); }
   const ms = ALLE.ms[0]; if (!ms || ms[0] > SOLL.ms_runde) f.push('Rechenzeit ' + (ms ? ms[0].toFixed(2) : '–') + ' ms je Runde (Überfall-Szene)');
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsummen zweimal gleich, mit und ohne Messen gleich; übrige Kerne und Motor unverändert seit 31329a0 (' + Object.entries(SOLL.stand).map(([d, h]) => d + ' seit ' + h).join(', ') + '); Rechenzeit ' + ALLE.ms.map(x => x[0].toFixed(2)).join('/') + ' ms je Runde']);

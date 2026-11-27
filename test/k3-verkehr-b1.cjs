@@ -25,7 +25,8 @@ const SOLL = {
   sicht_nah: 60, sicht_fern: 240, kegel: 1.05,
   // Wagenlängen je Klasse (verkehr.js LAENGE, Stand 27.11.; hier als eigene Zahl – ändert der Kern eine Länge, wird V4 rot und die Tabelle bewusst nachgeführt)
   laenge: { arm: 4.1, normal: 4.4, gehoben: 4.7, chef: 4.9, arbeiter: 5.2, gross: 7.5, taxi: 4.6, zweirad: 2.1 }, lmax: 7.5,
-  // V1: Kante 20 m hinter dem Spuranfang; nächste erlaubte Nase höchstens lmax + 3 m hinter der Kante (nicht zu streng); Fall nicht leer ab 200 Wagen auf der Spur
+  // V1: Kante 20 m hinter dem Spuranfang; nächste Nase mindestens lmax hinter der Kante (Wahl W3: Sicht für die größte Wagenlänge) und höchstens lmax + 3 m (nicht zu streng);
+  // Fall nicht leer ab 200 Wagen auf der Spur
   e_kante: 20, e_abstand: 150, e_spiel: 3, e_wagen: 300, e_wagen_min: 200, e_runden_max: 900000, e_spur_min: 150, e_spur_max: 330,
   // V2: „stehend und unsichtbar … nach 5 Sekunden“ (re3-studie.md 5.2, R4), nur über 120 m (verkehr.js, Blase); die Blase rechnet alle 0,5 s
   w_abstand: 150, w_weg_s: [5.0, 6.5], w_bleibt_s: 12,
@@ -111,6 +112,7 @@ function v1(art, S, saat) {
   if (wagen.length < SOLL.e_wagen_min) f.push('Fall leer: nur ' + wagen.length + ' Wagen auf ' + S.id + ' in ' + runden + ' Runden');
   if (wagen.some(x => x.lk !== x.l)) f.push('Wagenlänge des Kerns ≠ Tabelle des Tests');
   if (im.length) f.push(im.length + ' von ' + wagen.length + ' Wagen im Blick erschienen, z. B. ' + im.slice(0, 3).map(x => x.kl + ' Nase ' + x.d.toFixed(1) + ' m hinter der Kante (' + x.b.map((v, i) => v ? NAMEN_T[i] : '').filter(Boolean).join('+') + ' im Blick)').join('; '));
+  if (!(min >= SOLL.lmax)) f.push('nächste Nase ' + (isNaN(min) ? '–' : min.toFixed(1)) + ' m hinter der Kante – Soll mindestens ' + SOLL.lmax + ' (Sicht für die größte Wagenlänge, Wahl W3)');
   if (!(min <= SOLL.lmax + SOLL.e_spiel)) f.push('zu streng: nächste Nase ' + (isNaN(min) ? '–' : min.toFixed(1)) + ' m hinter der Kante (Soll höchstens ' + (SOLL.lmax + SOLL.e_spiel) + ')');
   return { f, text: art + ' ' + S.id + ': ' + wagen.length + ' Wagen (' + lang + ' lange), im Blick ' + im.length + ', nächste Nase ' + (isNaN(min) ? '–' : min.toFixed(1)) + ' m hinter der Kante' };
 }
@@ -219,15 +221,23 @@ if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-verkehr-b1-mutationen.cjs'))
   const aus = d => { try { return cp.execFileSync('node', [__filename, '--kerne', d].concat(modus), { encoding: 'utf8', timeout: 3600000 }); } catch (e) { return (e.stdout || '') + ''; } };
   const o0 = aus(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
   console.log('Gegenproben (' + MU.length + '), unveränderter Kern im selben Modus: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – FEHLER: der Vergleichslauf ist nicht grün'));
-  let rot = 0; const gruenG = [];
-  for (const m of MU) {
-    const d = kopie(m); if (!d) { console.log('  ✗ ' + m[0] + ' – Stelle nicht gefunden (zählt nicht)'); gruenG.push(m[0]); continue; }
-    const o = aus(d), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : '';
-    if (/LÄDT NICHT/.test(o) || !mm) { console.log('  ✗ ' + m[0] + ' – verfälschter Kern lädt nicht oder bricht ab (zählt nicht)'); gruenG.push(m[0]); }
-    else if (r) { rot++; console.log('  ✔ ' + m[0] + ' – rot: ' + r); } else { console.log('  ✗ ' + m[0] + ' – bleibt grün'); gruenG.push(m[0]); }
-  }
-  gp = ', Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (gruenG.length ? ' (NICHT rot: ' + gruenG.join('; ') + ')' : '');
-  if (rot !== MU.length || rot0 !== '') gruen = Math.min(gruen, PRUEF.length - 1);
+  // höchstens zwei Gegenproben zugleich (Anhang E 1; die Maschine hat zwei Kerne)
+  const ausA = d => new Promise(res => cp.execFile('node', [__filename, '--kerne', d].concat(modus), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
+  let rot = 0; const gruenG = [], zeilen = new Array(MU.length);
+  const eine = async (i) => { const m = MU[i], d = kopie(m);
+    if (!d) { zeilen[i] = '  ✗ ' + m[0] + ' – Stelle nicht gefunden (zählt nicht)'; gruenG.push(m[0]); return; }
+    const o = await ausA(d), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : '';
+    if (/LÄDT NICHT/.test(o) || !mm) { zeilen[i] = '  ✗ ' + m[0] + ' – verfälschter Kern lädt nicht oder bricht ab (zählt nicht)'; gruenG.push(m[0]); }
+    else if (r) { rot++; zeilen[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { zeilen[i] = '  ✗ ' + m[0] + ' – bleibt grün'; gruenG.push(m[0]); } };
+  let naechste = 0; const arbeiter = async () => { while (naechste < MU.length) await eine(naechste++); };
+  Promise.all([arbeiter(), arbeiter()]).then(() => {
+    console.log(zeilen.join('\n'));
+    const gp = ', Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (gruenG.length ? ' (NICHT rot: ' + gruenG.join('; ') + ')' : '');
+    if (rot !== MU.length || rot0 !== '') gruen = Math.min(gruen, PRUEF.length - 1);
+    console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + gp);
+    process.exit(gruen === PRUEF.length ? 0 : 1);
+  });
+} else {
+  console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + gp);
+  process.exit(gruen === PRUEF.length ? 0 : 1);
 }
-console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + gp);
-process.exit(gruen === PRUEF.length ? 0 : 1);

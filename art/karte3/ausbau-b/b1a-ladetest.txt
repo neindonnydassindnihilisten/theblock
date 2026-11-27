@@ -1,0 +1,10 @@
+Ladetest B1a – test/k3-verkehr-b1-welt.cjs, 27.11.2026, 17:28
+Datei: der-block-karte3-probe-b.html
+Am Sprungpunkt 240 s gerechnet (Runde 7215, Uhr 10:00): 69 Wagen der Blase erzeugt, 54 entfernt, im Blick erschienen 0, verschwunden 0, Zusammenstöße 0, Autos jetzt 20
+B1 WELT: ok
+rc=0
+
+Gegenprobe an dist/der-block-karte3-probe-gamedesign.html (alter Kern in der Datei):
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (alter Kern): rot – richtig: alter Verkehrskern in der Datei (imBlick/teileBei fehlen) · größte Wagenlänge im Kern undefined statt 7.5 · Sprungpunkt fehlt: Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)
+rc=0

@@ -346,9 +346,12 @@ pruef(PRUEF[8], M.stoss_bus === 0 && !M.wohn.length && !M.haengt.length,
     b.vsp = (((t - SOLL.versatz[L.id] - b.k * SOLL.takt - P.an[i] - 30) % P.U) + P.U) % P.U; S.W.spieler.x = h.x + 100; S.W.spieler.y = h.y; S.W.spieler.blick = 0;
     for (let k = 0; k < 30 * 60; k++) S.W.schritt(); am_halt += S.O.z.am_halt; return S.W.pruefsumme(); };
   const a = summe(), b = summe(); if (a !== b) f.push('Prüfsumme ' + a + ' ≠ ' + b); if (!am_halt) f.push('Gleichlauf-Fall leer: kein Bus am Halt eingesetzt');
+  // AUSBAU-B Anfang: verkehr.js darf Spur B ändern („verkehr.js ja“, 27.11.); ihr geprüfter Stand steht als Prüfsumme in test/k3-stand-b.json (Wahl W4)
+  const STAND_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/k3-stand-b.json'), 'utf8'));
+  // AUSBAU-B Ende
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   for (const d of ['src/k3/verkehr.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/geld.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show fe30aff:' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = STAND_B[d] ? STAND_B[d].sha1 : cp.execSync('git -C ' + ROOT + ' show fe30aff:' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(d)) f.push(d + ' geändert');
   }
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsumme zweimal ' + a + ' (mit Bus am Halt eingesetzt); verkehr.js, fahren.js, fuss.js, geld.js, fundament.js, welt_motor.html unverändert']);

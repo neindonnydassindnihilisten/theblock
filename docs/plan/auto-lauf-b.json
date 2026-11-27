@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T16:49:01+01:00",
- "herzschlag": "2026-11-27T16:57:05+01:00",
+ "herzschlag": "2026-11-27T17:29:01+01:00",
  "auftrag": "2026-11-27-1655-ausbau-b",
  "paket": "B1a Blase prüft den ganzen Wagen (angefangen)",
  "erledigt": [],
- "notiz": "Spur B Lauf 1: Auftrag eingetragen, Start verkehr ok (Quellen-Check bestanden), Ausgangswerte der acht Pflichtprüfungen in art/karte3/ausbau-b/; als Nächstes Bauzettel und Prüfung B1a."
+ "notiz": "Spur B Lauf 1, B1a: Kern berichtigt (40e9957), k3-verkehr-b1 5/5 mit 20/20 Gegenproben rot, Probe der Spur gebaut, Ladetest ok; läuft: Pflichtprüfungen am neuen Kern, danach zweiter Prüfer."
 }

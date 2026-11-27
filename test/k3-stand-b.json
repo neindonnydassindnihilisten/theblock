@@ -1,0 +1,4 @@
+{
+ "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen diese eine Datei mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an verkehr.js muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
+ "src/k3/verkehr.js": { "sha1": "c5f70bda565936534b207c664a38109cefd4a21f", "seit": "40e9957", "paket": "B1a Blase und Regel 18 prüfen den ganzen Wagen" }
+}

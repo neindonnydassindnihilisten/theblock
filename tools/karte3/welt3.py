@@ -766,6 +766,23 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
+# AUSBAU-B Anfang (Spur B „Verkehr und Autos“, Ausbau-Läufe 27.–28.11.2026, Auftrag 2026-11-27-1655-ausbau-b): Sprungpunkte der Spur.
+# Nur mit AUSBAU_B=1 (Probe dist/der-block-karte3-probe-b.html) – ohne den Schalter bleiben Hauptspieldatei und Gamedesign-Probe, wie sie sind.
+if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Punkte der Spur B
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign 25.–27.11.)'; _o['neu'] = 0
+    _ab = []
+    # B1a: Blase und Regel 18 fragen die Sicht am ganzen Wagen. Stelle: der Ampel-Übergang am Bahnhof (Punkt auf dem Gehweg, viel Verkehr, lange Sichtlinien)
+    _ob = next(o for o in D['orte'] if o['n'] == 'Test: Fußgänger – Ampel-Übergang')
+    _ab.append(dict(n='Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll='Verkehr, Spur B, Paket B1a (behoben): Die Stadt erzeugt und entfernt Autos nur, wenn der ganze Wagen außer Sicht ist – Nase, Mitte und Heck. Vorher galt das nur für die Nase; '
+             'gemessen erschienen dadurch an einer Stelle rund 5 Autos je Stunde mit Mitte oder Heck im Blick, rund 3 verschwanden so (38 Läufe zu 10 Minuten: 30 und 19; jetzt 0 und 0). '
+             'Hier: am Übergang stehen bleiben, Schulter- oder Ego-Sicht, und dich langsam einmal je Minute um dich selbst drehen. Achte auf Autos in 110 bis 240 m am linken und rechten Rand des Blicks: '
+             'keines taucht dort auf, keines verschwindet dort. Danach ein Stück die Straße hinuntergehen und dasselbe prüfen.',
+        fehlt='Gemessen ist der Blickkegel, mit dem der Motor rechnet (60 m rundum, ±60° bis 240 m), nicht der Bildschirmrand – ob am Bildrand etwas aufblitzt, kann nur dein Rechner zeigen. '
+              'Häuser verdecken für diese Regel nichts („außer Sicht“ heißt außerhalb des Kegels). Draufsicht mit großer Kamerahöhe: laut Übergabe gilt dann alles als „im Blick“ (nicht geprüft, Sache des Motors).'))
+    D['orte'][1:1] = _ab
+# AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
