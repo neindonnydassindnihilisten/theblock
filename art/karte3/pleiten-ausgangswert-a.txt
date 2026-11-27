@@ -1,0 +1,11 @@
+=== Messung Pleiten über 12 Spielmonate (test/k3-pleiten-messung.cjs), Geld, Wirtschaft, Betriebe fern, saat 7 ===
+
+Not-Tage bis zur Pleite: 14   (28 s)
+mit Spieler : Pleiten je Monat 0 0 6 9 9 5 10 7 4 2 2 3 · Neueröffnungen 0 0 6 9 3 8 9 9 3 1 6 1 · leer am Monatsende 0 0 0 0 6 3 4 2 3 4 0 2
+mit Spieler : 57 Pleiten auf 305 Läden in 12 Monaten = 18.7 %; Läden mit Pleite 36, davon mehrfach 18; höchstens 22 Läden zugleich in Not; Geldmenge 48.2 → 51.0 Mio. DM; Geldfehler 0; Überfälle 356, Opfer-Läden pleite 2 von 10, eigener Betrieb L101 nicht pleite
+mit Spieler : Läden mit Pleite (Laden × Zahl): L030×2 L063×1 L077×2 L130×2 L133×2 L135×1 L136×2 L137×2 L138×2 L140×1 L142×1 L147×2 L150×2 L152×1 L153×1 L156×3 L157×1 L172×1 L173×1 L179×1 L196×1 L214×1 L257×2 L265×2 L266×1 L267×1 L288×3 L289×1 L294×2 L301×1 L308×2 L312×2 L316×3 L318×1 L335×2 L342×1
+mit Spieler : nach Art (Läden mit Pleite / Läden der Art): kiosk 11/33, kneipe 8/43, imbiss 5/27, blumen 4/9, reisebuero 4/4, troedel 2/11, cafe 1/12, optiker 1/4
+ohne Spieler: Pleiten je Monat 0 0 6 9 9 5 10 7 4 1 2 2 · Neueröffnungen 0 0 6 9 3 8 9 9 3 0 6 0 · leer am Monatsende 0 0 0 0 6 3 4 2 3 4 0 2
+ohne Spieler: 55 Pleiten auf 305 Läden in 12 Monaten = 18.0 %; Läden mit Pleite 34, davon mehrfach 18; höchstens 19 Läden zugleich in Not; Geldmenge 47.9 → 50.8 Mio. DM; Geldfehler 0
+ohne Spieler: Läden mit Pleite (Laden × Zahl): L030×2 L063×1 L077×2 L130×2 L133×2 L135×1 L136×2 L137×2 L138×2 L140×1 L147×2 L150×2 L152×1 L153×1 L156×3 L172×1 L173×1 L179×1 L196×1 L214×1 L257×2 L265×2 L266×1 L267×1 L288×3 L289×1 L294×2 L301×1 L308×2 L312×2 L316×3 L318×1 L335×2 L342×1
+ohne Spieler: nach Art (Läden mit Pleite / Läden der Art): kiosk 9/33, kneipe 8/43, imbiss 5/27, blumen 4/9, reisebuero 4/4, troedel 2/11, cafe 1/12, optiker 1/4

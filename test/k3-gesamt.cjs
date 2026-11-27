@@ -648,8 +648,10 @@ function p2(o) {
   fall('P6 Eigenes Auto, Lackierer', !f.length, f.length ? f.join('; ') : 'gesehen als ' + B0.auto + ', lackiert bei ' + Wk.id + ' → Farbe ' + T.auto.farbe + ', Beschreibung bleibt ' + B1.auto);
 }
 // P7 Bestochener Melder meldet nicht (M3): nach dem Überfall am Kiosk einen Zeugen, der melden geht, bestechen, weggehen
-{
+// P11 (AUSBAU-A, Paket A1): dasselbe, wenn die Obergrenze der Benannten erreicht ist – der Bestochene schweigt als Zahl (ohne Beförderung); die Grenze setzt die Prüfung an der Instanz (eigene Kopie der Regeln, F71)
+for (const [PN, VOLL] of [['P7 Bestochener Melder', false], ['P11 Bestochener Melder, Benannte voll', true]]) {
   const T = welt(11, 14 * 3600), o = ORT('Test: Polizei – Überfall am Kiosk (Zeugen melden)'), f = []; Object.assign(T.W.spieler, o);
+  if (VOLL) T.N2.R = Object.assign({}, T.N2.R, { max: 0 });
   const A = offen_laeden(T).sort((a, b) => Math.hypot(a.tuer[0] - o.x, a.tuer[1] - o.y) - Math.hypot(b.tuer[0] - o.x, b.tuer[1] - o.y))[0];
   lauf(T, 20); T.Be.ueberfall(A.id); lauf(T, 8); T.G.schoepfe('sp:bar', SOLL_P.bestechen_dm * 300, 's', 'entwickler');
   let M = null, r = null; const versucht = new Set();
@@ -658,7 +660,9 @@ function p2(o) {
   if (M) { const q = T.N2.lage0(M.m), w = gehweg(q.x, q.y, 60); gehe(T, w, 3); lauf(T, 90); }
   const gemeldet = M ? T.P.meldungen.filter(x => x.quelle === 'zeuge' && x.nr === M.nr).length : 0, andere = T.P.meldungen.filter(x => x.quelle === 'zeuge' && (!M || x.nr !== M.nr)).length;
   if (!M) f.push('Fall leer: kein Melder nahm die Bestechung (' + versucht.size + ' versucht, F69)'); else if (gemeldet) f.push('der bestochene Melder ' + M.nr + ' meldete ' + gemeldet + '×');
-  fall('P7 Bestochener Melder', !f.length, f.length ? f.join('; ') : 'Melder ' + M.nr + ' nahm ' + SOLL_P.bestechen_dm + ' DM und meldete nicht (andere Zeugen: ' + andere + ' Meldungen)');
+  if (VOLL && (T.N2.befoerderte.length !== 0 || !(T.N2.z.voll > 0))) f.push('Fall leer: befördert ' + T.N2.befoerderte.length + ', voll ' + T.N2.z.voll);
+  if (!VOLL && M && !T.N2.id_von(M.nr)) f.push('Fall leer: der Bestochene ist kein Benannter');
+  fall(PN, !f.length, f.length ? f.join('; ') : 'Melder ' + M.nr + ' nahm ' + SOLL_P.bestechen_dm + ' DM und meldete nicht (andere Zeugen: ' + andere + ' Meldungen' + (VOLL ? '; befördert 0, voll ' + T.N2.z.voll : '') + ')');
 }
 // P8 Pleiter Kleidungsladen (M4): Kleidung kaufen geht – nach „Pleite erzwingen“ desselben Ladens nicht mehr
 {

@@ -15,7 +15,7 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const ND = lies('art/karte3/npc-daten.json'), ND2 = lies('art/karte3/npc2-daten.json'), BEL = lies('daten/belegung-sa.json'), LG = lies('art/karte3/lage.json'), WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json');
 const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(ROOT, 'src/k3/npc2.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['B1 Beförderung', 'B2 Erinnerung', 'B3 Gerüchte', 'B4 Ansprechen', 'B5 Bedrohen und Berauben', 'B6 Geld', 'B7 Plaudern', 'B8 Benannte sichtbar', 'B9 Freunde', 'B10 Gleichlauf und unberührt'];
+const PRUEF = ['B1 Beförderung', 'B2 Erinnerung', 'B3 Gerüchte', 'B4 Ansprechen', 'B5 Bedrohen und Berauben', 'B6 Geld', 'B7 Plaudern', 'B8 Benannte sichtbar', 'B9 Freunde', 'B10 Gleichlauf und unberührt', 'B11 Benannte voll: Schweigen als Zahl'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 und 5 (eigene Tabelle des Tests, F66) ----------
 const TAG = 86400;
 const SOLL = {
@@ -463,6 +463,57 @@ const t_u = U.W.uhr.t;
   const tmp = path.join(os.tmpdir(), 'npc2-daten-frisch.json'); cp.execSync('python3 tools/karte3/npc2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
   if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/npc2-daten.json'), 'utf8')) f.push('npc2-daten.json nicht frisch');
   pruef('B10 Gleichlauf und unberührt', !f.length, 'Probelauf zweimal ' + p1.summe + ' = ' + p2.summe + ' (' + p1.befoerdert + ' befördert, ' + p1.plaudern + '× geplaudert); ohne Plaudern/Benannte und ohne Kontakt: ' + la.length + ' Läufer wie ohne Kern; fuss.js, leute.js unverändert; npc2-daten.json frisch' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+}
+
+// ---------- B11 Benannte voll: Schweigen als Zahl je Läufer (AUSBAU-A, Paket A1, 27.11.2026; Bauzettel docs/plan/bauzettel-offene-punkte-ab.md) ----------
+// Entscheidung nach Vorschlag (uebergabe-gamedesign.md 5.1 f): ist die Obergrenze der Benannten erreicht, schweigt ein Bestochener trotzdem (ohne Beförderung);
+// dasselbe für Eingeschüchterte (gleiche Ursache). Gefragt wird über die Schnittstellen des Spiels: der Haken von NPC I (Läufer) und nur die Nummer (Polizei, Melder außer Sicht).
+{
+  const f = [], ST = SOLL.schweigt_tage, faelle = [];
+  const fragt = (T, m) => ({ laeufer: !!(T.n.o.schweigt && T.n.o.schweigt(m)), nummer: !!(T.n.o.schweigt && T.n.o.schweigt({ nr: m.nr })) });
+  const zeugeWill = (T, m, nr) => T.n.zeugen.push({ ereignis: nr, art: 'ueberfall_laden', nr: m.nr, sah: true, hoerte: true, d: 3, beschreibung: true, reaktion: 'melden', will_melden: true, t: T.W.uhr.t });
+  const willNoch = (T, m) => T.n.zeugen.filter(z => z.nr === m.nr && SOLL.taeter_spieler.includes(z.art) && z.will_melden).length;
+  // prüft die Dauer beidseitig knapp (F70): bis kurz vor Ablauf ja, kurz danach nein – an der Uhr der Welt, nicht an einem Feld des Kerns
+  const dauer = (T, m, tage, name) => { const t0 = T.W.uhr.t; T.W.uhr.t = t0 + (tage - 0.1) * TAG; const vor = fragt(T, m); T.W.uhr.t = t0 + (tage + 0.1) * TAG; const nach = fragt(T, m); T.W.uhr.t = t0;
+    if (!vor.laeufer || !vor.nummer) f.push(name + ': schweigt nach ' + (tage - 0.1) + ' Tagen nicht mehr'); if (nach.laeufer || nach.nummer) f.push(name + ': schweigt nach ' + (tage + 0.1) + ' Tagen noch'); };
+  for (const tag of [0, 9]) {
+    const T = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 17, tag, stunde: 11, opt: { max: 0 } }); echt(T, 1);
+    T.g.schoepfe('sp:bar', 500000, 'w', 'entwickler');
+    // a) eingeschüchtert: gibt nach → schweigt 7 Tage; wer nicht nachgibt, schweigt nicht
+    let ma = null, nicht = 0;
+    for (let i = 0; i < 40 && !ma; i++) { const m = laeufer(T, P0.bahnhof[0] + i * 4, P0.bahnhof[1] + 40, { angst: 100, jaehzorn: 0, gesetz: 0 }); zeugeWill(T, m, 9100 + i); const a = T.n2.bedrohen(m);
+      if (a.ausgang === 'nachgeben') ma = m; else { nicht++; const q = fragt(T, m); if (q.laeufer || q.nummer) f.push('Tag ' + tag + ': ' + a.ausgang + ' und schweigt'); } T.n.r.delete(m.nr); }
+    if (!ma) { f.push('Fall leer: Tag ' + tag + ' keiner gab nach'); continue; }
+    // wer sich wehrt, flieht oder melden will, schweigt nicht (mutig, jähzornig: gibt selten nach)
+    for (let i = 0; i < 12; i++) { const m = laeufer(T, P0.bahnhof[0] + i * 4, P0.bahnhof[1] + 60, { angst: 0, jaehzorn: 100, gesetz: 50 }); zeugeWill(T, m, 9150 + i); const a = T.n2.bedrohen(m);
+      if (a.ausgang !== 'nachgeben') { nicht++; const q = fragt(T, m); if (q.laeufer || q.nummer) f.push('Tag ' + tag + ': ' + a.ausgang + ' und schweigt'); } T.n.r.delete(m.nr); }
+    if (nicht < 3) f.push('Fall leer: Tag ' + tag + ' nur ' + nicht + ' gaben nicht nach');
+    const qa = fragt(T, ma); if (!qa.laeufer || !qa.nummer) f.push('Tag ' + tag + ': eingeschüchtert (voll) schweigt nicht ' + JSON.stringify(qa)); if (willNoch(T, ma)) f.push('Tag ' + tag + ': eingeschüchtert (voll) will noch melden');
+    dauer(T, ma, ST.eingeschuechtert, 'Tag ' + tag + ' eingeschüchtert');
+    // eine neue Tat, die er sieht: er ruft nicht die Polizei
+    { const K = kioskBei(T.F.lage(ma).x, T.F.lage(ma).y), q = T.F.lage(ma); ma.npc = Object.assign({}, ma.npc, { gesetz: 100, angst: 0 }); let rief = 0;
+      for (let k = 0; k < 4; k++) { T.n.r.delete(ma.nr); T.W.ereignisse.melde('ueberfall_laden', { x: q.x + 2, y: q.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: { laden: K.id } }); echt(T, 0.1); const rr = T.n.r.get(ma.nr); if (rr && rr.art === 'melden') rief++; }
+      if (rief) f.push('Tag ' + tag + ': Eingeschüchterter (voll) ruft die Polizei ' + rief + '×'); }
+    // b) bestochen: nimmt → schweigt 14 Tage, Geld gebucht; c) lehnt ab → schweigt nicht
+    const mb = laeufer(T, P0.bahnhof[0] + 10, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }); zeugeWill(T, mb, 9200);
+    const b0 = T.g.stand('sp:bar').s + T.g.stand('sp:bar').w, rb = T.n2.bestechen(mb, 100), b1 = T.g.stand('sp:bar').s + T.g.stand('sp:bar').w;
+    if (rb.ausgang !== 'nimmt' || b0 - b1 !== 10000) f.push('Fall leer: Tag ' + tag + ' Bestechung ' + JSON.stringify(rb) + ', bar ' + (b0 - b1));
+    else { const qb = fragt(T, mb); if (!qb.laeufer || !qb.nummer) f.push('Tag ' + tag + ': bestochen (voll) schweigt nicht ' + JSON.stringify(qb)); if (willNoch(T, mb)) f.push('Tag ' + tag + ': bestochen (voll) will noch melden'); dauer(T, mb, ST.bestochen, 'Tag ' + tag + ' bestochen'); }
+    const mc = laeufer(T, P0.bahnhof[0] - 20, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 100 }); zeugeWill(T, mc, 9300);
+    const rc = T.n2.bestechen(mc, 5), qc = fragt(T, mc);
+    if (rc.ausgang !== 'lehnt_ab') f.push('Fall leer: Tag ' + tag + ' 5 DM bei Gesetz 100 → ' + rc.ausgang); else if (qc.laeufer || qc.nummer) f.push('Tag ' + tag + ': lehnt ab und schweigt');
+    // d) ein Unbeteiligter schweigt nicht; niemand wurde befördert (sonst prüft der Fall nicht „voll“)
+    const md = laeufer(T, P0.bahnhof[0] + 30, P0.bahnhof[1] - 30, { angst: 30 }), qd = fragt(T, md); if (qd.laeufer || qd.nummer) f.push('Tag ' + tag + ': Unbeteiligter schweigt');
+    if (T.n2.befoerderte.length !== 0 || !(T.n2.z.voll >= 3)) f.push('Fall leer: Tag ' + tag + ' befördert ' + T.n2.befoerderte.length + ', voll ' + T.n2.z.voll);
+    faelle.push('Tag ' + tag + ': ' + nicht + ' gaben nicht nach, 1 gab nach, 1 nahm 100 DM, 1 lehnte 5 DM ab');
+  }
+  // e) Grenze: ein Platz frei – der Erste wird Benannter (schweigt über seine Akte), der Zweite nicht (schweigt als Zahl); beide schweigen
+  { const T = welt(P0.bahnhof[0], P0.bahnhof[1], { saat: 19, opt: { max: 1 } }); echt(T, 1); T.g.schoepfe('sp:bar', 500000, 'w', 'entwickler'); const erg2 = [];
+    for (let i = 0; i < 2; i++) { const m = laeufer(T, P0.bahnhof[0] + 15 + i * 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }); zeugeWill(T, m, 9400 + i); const r = T.n2.bestechen(m, 100), q = fragt(T, m); erg2.push({ a: r.ausgang, id: !!T.n2.id_von(m.nr), q });
+      if (r.ausgang !== 'nimmt') f.push('Fall leer: Grenze ' + i + ' ' + r.ausgang); else if (!q.laeufer || !q.nummer) f.push('Grenze: ' + (i ? 'der Zweite (voll)' : 'der Erste (Benannter)') + ' schweigt nicht'); }
+    if (!(erg2[0] && erg2[0].id) || (erg2[1] && erg2[1].id)) f.push('Fall leer: Grenze befördert ' + JSON.stringify(erg2.map(e => e.id)));
+  }
+  pruef('B11 Benannte voll: Schweigen als Zahl', !f.length, faelle.join('; ') + '; schweigen ' + ST.eingeschuechtert + ' bzw. ' + ST.bestochen + ' Spieltage (je 0,1 Tag davor ja, danach nein), gefragt über den Haken von NPC I und über die Nummer; Grenze 1 Platz: Benannter und Namenloser schweigen' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 8).join(' · ') : ''));
 }
 
 const gruen = erg.filter(e => e.ok).length;

@@ -26565,6 +26565,21 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-27-1644-ausbau-a",
+   "zeit": "2026-11-27 16:44",
+   "eingetragen": "27.11.2026, 16:44",
+   "system": "offene-punkte",
+   "wortlaut": "Automatischer Ausbau-Lauf 1 der Spur A „Geld und Aufstieg“ (Plan docs/plan/ausbau-1127.md, Anweisung docs/plan/ausbau-lauf-a.md): Leseliste, Kurzstand der Spur, dann Paket A1 „Offene Punkte 5.1 nach Vorschlag“ (Pleiten: Not 30 statt 14 Tage und neu messen; Bestechung bei vollen Benannten: er schweigt; nicht neu gelaufene Gegenproben Polizei II; Sprungpunkt-Text „Wache“ nach F80).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Vier kleine Punkte aus dem Schlussbericht der Gamedesign-Läufe (uebergabe-gamedesign.md 5.1 a, f; 4.3; 7), jeder nach dem dort markierten Vorschlag, kippbar: eine Zahl in betriebe.js (not_tage) mit neuer Messung über 12 Spielmonate; Schweigen als Zahl je Läufer in npc2.js, wenn die Obergrenze der Benannten erreicht ist; die 89 Gegenproben der Prüfung Polizei II frisch laufen lassen und Stellen nachführen; der Text des Sprungpunkts „Test: Polizei II – Wache“ nach dem Kern. Prüfung zuerst, Probe-Spieldatei der Spur dist/der-block-karte3-probe-a.html, Hauptspieldatei unverändert.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

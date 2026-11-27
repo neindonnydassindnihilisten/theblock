@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T16:38:52+01:00",
- "herzschlag": "2026-11-27T16:42:47+01:00",
- "auftrag": "",
+ "herzschlag": "2026-11-27T16:54:07+01:00",
+ "auftrag": "2026-11-27-1644-ausbau-a",
  "paket": "A1 Offene Punkte 5.1",
  "erledigt": [],
- "notiz": "Lauf 1: Kurzstand geschrieben, A1 begonnen."
+ "notiz": "Lauf 1: A1 Prüfungen zuerst (B11, P11, Pleiten-Messung), Ausgangswerte."
 }
