@@ -136,4 +136,5 @@ module.exports = [
   ['L10 Zustand ohne satt', K, 'Math.max(0, this.liegt_bis - this.runde), this.satt_bis,', 'Math.max(0, this.liegt_bis - this.runde),'],
   ['L10 Zustand ohne Zeit der Entlassung', K, 'return [this.leben, K ? 1 : 0, K ? K.bis : 0,', 'return [this.leben, K ? 1 : 0,'],
   ['L10 Zustand ohne Zähler der Tode', K, 'this.z.schaden, this.z.tode, this.z.entlassen,', 'this.z.schaden,'],
+  // Nur einen der beiden Zähler zu streichen ändert nichts Messbares: Tode − Entlassungen = „liegt im Krankenhaus“, und das steht schon im Zustand (gemessen Lauf 2: grün; F72a – keine Gegenprobe, die nichts ändern kann)
 ];

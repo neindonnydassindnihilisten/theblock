@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T20:58:13+01:00",
- "herzschlag": "2026-11-27T20:58:13+01:00",
- "auftrag": "2026-11-27-1709-ausbau-c",
- "paket": "C1 Leben (angefangen: Kern, Prüfung, Gegenproben stehen; offen: Probe-Spieldatei, zweiter Prüfer)",
+ "herzschlag": "2026-11-27T21:17:54+01:00",
+ "auftrag": "2026-11-27-2107-ausbau-c",
+ "paket": "C1 Leben (angefangen: Probe-Spieldatei und Ladetest stehen; offen: zweiter Prüfer)",
  "erledigt": [],
- "notiz": "Lauf 2: Lauf 1 endete vorzeitig (letzter Stand 17:29, Sperre stand noch auf läuft, Herzschlag 17:13 älter als 100 Minuten); übernommen"
+ "notiz": "Lauf 2: Gegenproben 120 von 120, Probe-Spieldatei der Spur gebaut, Ladetest ok; als Nächstes zweiter Prüfer"
 }

@@ -766,6 +766,32 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
+# AUSBAU-C Anfang (Ausbau-Läufe 27.–28.11.2026, Spur C „Leben, Kampf, Crews“, Plan docs/plan/ausbau-1127.md): wirkt nur mit AUSBAU_C=1 zusätzlich zu GAMEDESIGN=1,
+# also nur in der Probe-Spieldatei der Spur (dist/der-block-karte3-probe-c.html), nie in der Hauptspieldatei und nicht in der Gamedesign-Probe.
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_C') == '1':
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Punkte der Spur C
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign 25.–27.11.)'; _o['neu'] = 0
+    # C1 Leben (Aufträge 2026-11-27-1709-ausbau-c und 2026-11-27-2107-ausbau-c): Kern, Orte (dieselbe Datei wie test/k3-leben.cjs, F58) und Probe; drei Sprungpunkte „Test: Leben – …“
+    KERN += '\n' + open('src/k3/leben.js').read()
+    D['k3lb'] = json.load(open('art/karte3/leben-daten.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/leben_probe.js').read()
+    _LS = ('Leben (Probe, Paket C1): Leben 0–100, angezeigt in 6 Stufen; Schaden nur über den Kern (Schlag, Stich, Schuss, Sturz, angefahren). Ab Stufe 2 (Leben bis 33) bist du verletzt und gehst mit 0,75-fachem Tempo; nach einem Sturz ab 10 m liegst du 0,7 s. '
+           'Leben kommt nie von selbst zurück: Behandlung am Krankenhaus (120 DM bar, rund um die Uhr, volles Leben), Verband vor einer offenen Apotheke (12 DM, +25), Essen vor einem offenen Imbiss (5 DM, +10, danach 2 Spielstunden satt) – alles zu Fuß und bis 8 m. '
+           'Tod (Platzhalter „[Tod]“): Bargeld weg (Konto und Verstecke bleiben), Waffen und Ware weg, die Fahndung endet, du liegst 6 Spielstunden im Krankenhaus und stehst dann mit vollem Leben davor – in der Probe springt die Uhr nach 2 echten Sekunden dorthin (abschaltbar). '
+           'Kein Schaden in Gewahrsam, drinnen und als Fahrgast. Entwickler-Menü (H) → „Leben (Probe)“: Schaden je Art, Sturz, angefahren, Behandlung, Verband, Essen, Geld dazu. Zettel links in der Mitte: Leben, Stufe, Zustand, Bargeld, Abstand zu Krankenhaus, Apotheke, Imbiss. ')
+    _LF = 'Kampf selbst (C2, C3), Reaktionen der Leute und der Polizei auf Verletzte (C4), echte Fallhöhe und echtes Anfahren aus dem Motor (hier nur Knöpfe), Schutzweste, Bluten, Bank, Rettungswagen, das Tod-Wort und jedes Bild: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _LB = D['k3lb']; _KH = _LB['krankenhaus']; _WL = {l['id']: l for l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    def _nah_kh(liste): return min(liste, key=lambda l: math.dist((l['x'], l['y']), (_KH['x'], _KH['y'])))
+    def _zum_laden(l): return round(math.atan2(_WL[l['id']]['x'] - l['x'], -(_WL[l['id']]['y'] - l['y'])), 2)
+    _ap = _nah_kh(_LB['apotheken']); _im = _nah_kh([l for l in _LB['essen'] if l['art'] == 'imbiss'])
+    _lc = [dict(n='Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg)', x=_KH['x'], z=_KH['y'], blick=round(math.pi, 2), fest=1, neu=1, k='Neu zum Testen',
+                soll=_LS + 'Hier: der Krankenhaus-Punkt auf dem Gehweg an der Plattenstraße (das Krankenhaus selbst ist noch ein Platzhalter-Körper). Ein paar Treffer über die Knöpfe, dann „Behandlung im Krankenhaus“: 120 DM weg, Leben 100. Hier stehst du auch nach jedem Tod.', fehlt=_LF),
+           dict(n='Test: Leben – Apotheke (Verband)', x=_ap['x'], z=_ap['y'], blick=_zum_laden(_ap), fest=1, neu=1, k='Neu zum Testen',
+                soll=_LS + 'Hier: vor der Tür der Apotheke %s, der nächsten zum Krankenhaus (%d m Luftlinie; werktags 7:00–18:30, samstags 7:00–14:00, sonntags zu). Treffer über die Knöpfe bis „verletzt“ – loslaufen und das langsamere Tempo ansehen –, dann „Verband kaufen“: 12 DM in die Kasse des Ladens, +25. „Sturz aus 45 m“: [Tod], du stehst am Krankenhaus.' % (_ap['id'], round(math.dist((_ap['x'], _ap['y']), (_KH['x'], _KH['y'])))), fehlt=_LF),
+           dict(n='Test: Leben – Imbiss (Essen)', x=_im['x'], z=_im['y'], blick=_zum_laden(_im), fest=1, neu=1, k='Neu zum Testen',
+                soll=_LS + 'Hier: vor der Tür des Imbisses %s, des nächsten zum Krankenhaus (%d m Luftlinie; täglich 10–22 Uhr). Ein Treffer, dann „Essen“: 5 DM in die Kasse, +10; ein zweites Essen geht erst nach 2 Spielstunden (4 echte Minuten).' % (_im['id'], round(math.dist((_im['x'], _im['y']), (_KH['x'], _KH['y'])))), fehlt=_LF)]
+    D['orte'][1:1] = _lc
+# AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

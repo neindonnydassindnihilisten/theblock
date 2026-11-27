@@ -26578,7 +26578,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Spur C beginnt. Paket C1: ein Rechenkern Leben (src/k3/leben.js) – Leben als Zahl mit Anzeige in Stufen, Schaden nur über eine Schnittstelle (Sturz, angefahren, Schlag, Schuss, Stich), verletzt = langsamer, Heilen (Krankenhaus, Apotheke, Essen), Tod mit festem Ablauf (Bargeld weg über geld.js, Waffen und Ware weg, Fahndung endet, Krankenhaus, Entlassung). Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor und alt/ unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -26605,32 +26605,50 @@
     {
      "nr": 2,
      "text": "Verbindungsplan und Bauzettel Leben mit Quellen und Annahmen",
-     "status": "offen",
-     "fehlt": "noch nicht geschrieben"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-leben-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
-     "status": "offen",
-     "fehlt": "noch nicht geschrieben"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git show 2cae9b2:art/karte3/leben-ausgangswert.txt | head -5",
+       "erwartet": [
+        "Kern fehlt"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Rechenkern src/k3/leben.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf",
      "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "fehlt": "in Lauf 1 gebaut und grün; Nachweis im Folgeauftrag 2026-11-27-2107-ausbau-c (Lauf 2)"
     },
     {
      "nr": 5,
      "text": "Gegenproben (Mutationen des Kerns) alle rot",
      "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "fehlt": "Lauf 1 endete bei 119 von 120 Gegenproben; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
     },
     {
      "nr": 6,
      "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Leben – …“, Ladetest",
      "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
     },
     {
      "nr": 7,
@@ -26650,13 +26668,13 @@
      "nr": 8,
      "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
      "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
     },
     {
      "nr": 9,
      "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst",
      "status": "offen",
-     "fehlt": "am Ende des Laufs"
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
     }
    ],
    "gelesen": {
@@ -26700,6 +26718,109 @@
     "f4": "Prüfung test/k3-leben.cjs vor dem Kern, Ausgangswert art/karte3/leben-ausgangswert.txt („Kern fehlt“); Sollwerte in eigener Tabelle des Tests; Gegenproben als Mutationen in test/k3-leben-mutationen.cjs; Langlauf über 30 Spieltage mit Bilanz des Geldes; Ladetest test/k3-leben-welt.cjs.",
     "f5": "Aus Sicht der Figur: Zettel „Leben (Probe)“ mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus. Der Projektinhaber sieht es nach dem Lauf in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: ein neuer Kern, eine neue Datendatei, eine neue Probe-Datei, ein markierter Block in welt3.py (AUSBAU-C), der nur mit AUSBAU_C=1 wirkt. Nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
+   },
+   "fehlt": "Lauf 1 endete vorzeitig (letzter Stand 17:29, Gegenproben 119 von 120); Probe-Spieldatei, zweiter Prüfer und Schluss im Folgeauftrag 2026-11-27-2107-ausbau-c"
+  },
+  {
+   "id": "2026-11-27-2107-ausbau-c",
+   "zeit": "2026-11-27 21:07",
+   "eingetragen": "27.11.2026, 21:07",
+   "system": "leben",
+   "wortlaut": "Automatischer Ausbau-Lauf 2 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): Lauf 1 endete vorzeitig; Paket C1 Leben, Verletzung, Tod, Krankenhaus dort weiterführen, wo es steht (Kern, Prüfung und Gegenproben sind da) – offene Gegenprobe, Probe-Spieldatei der Spur mit Sprungpunkten und Ladetest, zweiter Prüfer, Befunde beheben, Schluss",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Paket C1 fertig machen, nichts neu erfinden: die eine nicht erkannte Gegenprobe („Zustand ohne Zähler der Tode“) bekommt einen Fall, der sie zeigt; der Kern wird in der Probe-Spieldatei der Spur sichtbar (eigene Datei tools/karte3/leben_probe.js, markierter Block AUSBAU-C in welt3.py, nur mit AUSBAU_C=1), Ladetest im Browser am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben. Namen, Sprüche, Aussehen bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Rechenkern src/k3/leben.js: Node-Prüfung 10 von 10 auf denselben Daten wie die Probe, Langlauf",
+     "status": "offen",
+     "fehlt": "wird am Ende des Laufs neu gemessen"
+    },
+    {
+     "nr": 2,
+     "text": "Gegenproben (Mutationen des Kerns) alle rot, auch „Zustand ohne Zähler der Tode“",
+     "status": "offen",
+     "fehlt": "119 von 120 beim Start des Laufs"
+    },
+    {
+     "nr": 3,
+     "text": "Probe-Spieldatei der Spur dist/der-block-karte3-probe-c.html mit Sprungpunkten „Test: Leben – …“ in „Neu zum Testen“, Ladetest",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 4,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 6,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Jede Spur arbeitet ihre Liste von oben nach unten ab, ein Paket je Lauf, fertig und geprüft vor dem nächsten.",
+     "regel": "In Lauf 2 ganz gelesen. C1 wird erst fertig und geprüft (Probe, Ladetest, zweiter Prüfer), bevor C2 beginnt; nur eigener Zweig, Neues in neue Dateien, welt3.py nur im Block AUSBAU-C."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Höchststufe Räumpanzer. Tod heißt „GECROSST“, Festnahme „EINGEBUCHTET“ **[P]**.",
+     "regel": "In Lauf 2 gelesen: Abschnitte 2, 5, 6, 9 (nur was das Paket braucht). Das Tod-Wort ist ein Platzhalter des alten Spiels [P]: in der Probe steht nur „[Tod]“, kein Wort wird festgelegt."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "In Lauf 2 gelesen: Abschnitte 2 und 3. Krankenhaus und Liegen haben ein festes Ende; der Ladetest prüft, dass die Figur in der Bildschleife nach der Entlassung wieder laufen kann und im Krankenhaus festgehalten wird."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Tod:** Krankenhaus, 1.000 Geld weg, Waffen weg. **Festnahme:** Wache, Waffen weg, Strafe nach Stufe.",
+     "regel": "In Lauf 2 gelesen: Abschnitte 7, 8, 17, 27, 28, 36. Die Probe zeigt den Tod als festen Ablauf (Krankenhaus, Waffen weg); Schadenswerte der Knöpfe (Faust 8, Schläger 21, Pistole 25) sind die der Studie."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Wiedereinstieg** nach dem Tod (Krankenhaus) und nach der Festnahme (Wache).",
+     "regel": "In Lauf 2 gelesen: Abschnitt 3. Der Wiedereinstieg ist ein Ort der Karte (leben-daten.json); der Sprungpunkt „Test: Leben – Krankenhaus“ steht an genau diesem Punkt."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "**Aussehen und Zustand des Spielers als Signal** (Waffe in der Hand, Blut, Rausch, Kleidung, Crew-Farben) im Ereignis-Kanal.",
+     "regel": "In Lauf 2 gelesen (bis Sleeping Dogs). Die Probe ändert nichts an den Ereignissen des Kerns (verletzt, tot, entlassen, geheilt); Reaktionen der Leute kommen erst in C4."
+    },
+    "docs/plan/bewegung.md": {
+     "zitat": "**Fallhöhen**, umgerechnet aus San Andreas und Vice City in Meter. In Metern bleiben sie gleich, egal welche Schwerkraft wir wählen:",
+     "regel": "In Lauf 2 gelesen: Abschnitt 3.4. Der Sturz-Knopf der Probe gibt Fallhöhen in Metern an den Kern; die Probe misst keine Fallhöhe selbst (der Motor wird nicht geändert)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "In Lauf 2 ganz gelesen. Der zweite Prüfer läuft als eigener Agent nach der Probe, baut eigene Fehlervarianten; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/leben-daten.json (ein Krankenhaus-Punkt 1506,3/569,4; 11 Apotheken, 27 Imbisse mit Punkt vor der Tür und Öffnungszeiten), geld-orte.json, Objekt D der Gamedesign-Probe (welt3.py). Stand der Prüfung beim Start des Laufs gemessen: 10 von 10, Gegenproben 119 von 120.",
+    "f2": "Annahmen: (a) Die Probe der Spur lässt sich wie die Gamedesign-Probe bauen und um einen Block AUSBAU-C erweitern – vor dem Bau am Bauweg welt3.py/haeuser_probe.py nachgelesen; (b) die Bildschleife überschreibt Ort und Tempo der Figur – deshalb hält die Probe die Figur fest wie polizei2_probe.js, der Ladetest misst es; (c) die Sprungpunkte liegen an echten Punkten der Daten (Krankenhaus, eine Apotheke, ein Imbiss) – im Ladetest angesprungen.",
+    "f3": "Kein Flick, sondern das Ende eines begonnenen Pakets. Verwandte Gründe in der Fehlerliste: F64/F80 (Sprungpunkte in der Spieldatei suchen, Texte gegen den Kern lesen), F67 (Ladetest am Tag 0), F72 (Gegenprobe, die nichts ändern kann – die offene Gegenprobe braucht eine Szene, in der sie wirkt), F58 (Probe und Test auf denselben Daten).",
+    "f4": "Vor dem Bau: Fall für die offene Gegenprobe in test/k3-leben.cjs; Ladetest test/k3-leben-welt.cjs wird vor der Probe-Datei geschrieben (Ausgangswert: Seite ohne __leben). Danach Gegenproben neu, Ladetest, zweiter Prüfer mit eigenen Fehlervarianten.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Leben (Probe)“ mit Knöpfen (Schaden je Art, Sturz, angefahren, Behandlung, Verband, Essen, Geld), Zettel mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus.",
+    "f6": "Kleinster Schritt: eine neue Datei tools/karte3/leben_probe.js, ein markierter Block AUSBAU-C in welt3.py (wirkt nur mit AUSBAU_C=1), ein neuer Ladetest, ein Fall mehr in der Prüfung. Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
    }
   }
  ]

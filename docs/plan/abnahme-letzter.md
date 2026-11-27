@@ -1,12 +1,20 @@
-# Abnahme-Bericht 2026-11-27-1607 (27.11.2026)
+# Abnahme-Bericht 2026-11-27-1709-ausbau-c (27.11.2026)
 
-Auftrag im Wortlaut: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen? · Fragerunde (Auswahl, 16:1x–16:3x): Antworten im Wortlaut in docs/plan/ausbau-1127.md Abschnitt 1"
+Auftrag im Wortlaut: „Automatischer Ausbau-Lauf 1 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): erster Lauf der Spur – gründlich lesen und Kurzstand schreiben, dann Paket C1 Leben, Verletzung, Tod, Krankenhaus mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer"
 
-**1 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**2 erfüllt · 0 teilweise · 7 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Plan mit Antworten der Fragerunde, Spuren, Paketen und Regeln | ✔ erfüllt | docs/plan/ausbau-1127.md vorhanden und belegt |
+| 1 | Erster Lauf: Leseliste gelesen, Kurzstand der Spur geschrieben (höchstens 150 Zeilen) | ✔ erfüllt | docs/plan/kurzstand-c.md vorhanden und belegt; kurz |
+| 2 | Verbindungsplan und Bauzettel Leben mit Quellen und Annahmen | ○ offen | noch nicht geschrieben |
+| 3 | Prüfung zuerst, Ausgangswert „Kern fehlt“ | ○ offen | noch nicht geschrieben |
+| 4 | Rechenkern src/k3/leben.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf | ○ offen | noch nicht gebaut |
+| 5 | Gegenproben (Mutationen des Kerns) alle rot | ○ offen | noch nicht gebaut |
+| 6 | Probe-Spieldatei der Spur mit Sprungpunkten „Test: Leben – …“, Ladetest | ○ offen | noch nicht gebaut |
+| 7 | Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert | ✔ erfüllt | unveraendert |
+| 8 | Zweiter Prüfer als eigener Agent, Befunde behoben | ○ offen | noch nicht gelaufen |
+| 9 | Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst | ○ offen | am Ende des Laufs |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -19,7 +27,7 @@ Auftrag im Wortlaut: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: kein Start für System „leben“ nach 2026-11-27 17:09 (letzter Start: geld 2026-11-27 11:16) (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „leben“ um 2026-11-27 17:13, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
@@ -27,8 +35,7 @@ Auftrag im Wortlaut: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-27-1709-ausbau-c ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-27-1709-ausbau-c ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-27-1607 (16:07) nicht erwähnt · Auftrag 2026-11-27-1709-ausbau-c (17:09) nicht erwähnt (Rückgabewert 1) |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limi“ (27.11.2026, 16:07) für 4 gesperrte Dateien |
 
 ## Fehler
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: kein Start für System „leben“ nach 2026-11-27 17:09 (letzter Start: geld 2026-11-27 11:16) (Rückgabewert 1)
 - Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-27-1607 (16:07) nicht erwähnt · Auftrag 2026-11-27-1709-ausbau-c (17:09) nicht erwähnt (Rückgabewert 1)
