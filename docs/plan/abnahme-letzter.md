@@ -1,18 +1,18 @@
-# Abnahme-Bericht 2026-11-27-0617-gamedesign (27.11.2026)
+# Abnahme-Bericht 2026-11-27-0918-gamedesign (27.11.2026)
 
-Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 16 (Plan gamedesign-1125.md): Paket 10c Schlussbericht – was steht, was gemessen, alle Fragen an den Projektinhaber aus „Offen“ geordnet nach System, Sprungpunkte zum Ansehen; als docs/plan/uebergabe-gamedesign.md und im Projekt „DER BLOCK“ als claude/the-block-gamedesign-bericht.md. Kein Bau, keine neue Spielregel."
+Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 17 (Plan gamedesign-1125.md): Paket 10d Restlücke „Spurwechsel beim Einsetzen“ – Prüfung mit Szene und Gegenprobe, nur berichtigen, was die Prüfung zeigt, keine neue Spielregel; danach Bericht (uebergabe-gamedesign.md Abschnitt 4.3/8) nachführen."
 
 **6 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Schlussbericht in docs/plan/uebergabe-gamedesign.md (Fassung 16): Kurzfassung, was steht, was gemessen, Entscheidungen für den Projektinhaber nach System, Befunde für andere Chats, Ansehen mit Sprungpunkten, nächste Läufe | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
-| 2 | Stand der Prüfungen frisch bestätigt (Gesamtprüfung 11 von 12, Geld) | ✔ erfüllt | ERGEBNIS: 11 von 12 Prüfungen; ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37 |
-| 3 | Kein Bau: Code, Daten, Tests, Spieldateien unverändert gegenüber Lauf 15 (c2971e9); ausgenommen die Messdatei art/karte3/gesamt-messung.json, die k3-gesamt bei jedem Lauf neu schreibt (nur Rechenzeiten ändern sich) | ✔ erfüllt | unveraendert |
-| 4 | Zweiter Prüfer vergleicht den Bericht mit den Quellen; Befunde behoben | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
-| 5 | Eigene Wahlen in gamedesign-1125.md Abschnitt 3 | ✔ erfüllt | docs/plan/gamedesign-1125.md vorhanden und belegt |
-| 6 | Bericht und Übergabe im claude.ai-Projekt (claude/the-block-gamedesign-bericht.md, claude/the-block-uebergabe-gamedesign.md) | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
-| 7 | Quellen-Check oepnv bestätigt | ○ offen | Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14, 15 und 16 von der Arbeitsumgebung abgelehnt) – nicht umgangen |
+| 1 | Prüfung G12/P10 Spurwechsel beim Einsetzen vor der Berichtigung, Ausgangswert rot | ✔ erfüllt | art/karte3/spurwechsel-ausgangswert.txt vorhanden und belegt |
+| 2 | Berichtigung in oepnv.js: Platz und Sicht der Zielspur; Gesamtprüfung 11/12 mit G12 grün (G4 = Befund Verkehr) | ✔ erfüllt | src/k3/oepnv.js vorhanden und belegt; ERGEBNIS: 11 von 12 Prüfungen |
+| 3 | Übrige Bus-Prüfungen grün (ÖPNV I mit Gegenproben 43/43, Mitfahren, Straßenbahn, Taxi) | ✔ erfüllt | ERGEBNIS: 10 von 10 Prüfungen; ERGEBNIS: 10 von 10 Prüfungen |
+| 4 | Probe-Spieldatei neu mit Sprungpunkt, Ladetest ok; Hauptspieldatei unverändert | ✔ erfüllt | dist/der-block-karte3-probe-gamedesign.html vorhanden und belegt; unveraendert |
+| 5 | Bauzettel mit Quellen und Annahmen, zweiter Prüfer, Wahlen Lauf 17, F79 | ✔ erfüllt | docs/plan/bauzettel-spurwechsel-gd.md vorhanden und belegt; docs/plan/gamedesign-1125.md vorhanden und belegt; docs/plan/arbeitsregeln.md vorhanden und belegt |
+| 6 | Übergabe Fassung 17 und Projekt-Docs | ✔ erfüllt | docs/plan/uebergabe-gamedesign.md vorhanden und belegt |
+| 7 | Quellen-Check oepnv bestätigt | ○ offen | Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14–16 von der Arbeitsumgebung abgelehnt) – nicht umgangen |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -30,10 +30,10 @@ Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 16 (Plan gamedesign-1125.m
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-27-0617-gamedesign ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-27-0617-gamedesign ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-27-0918-gamedesign ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-27-0918-gamedesign ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
+| Okay-Sperre | ✔ | Okay belegt: „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die “ (25.11.2026, 10:56) für 10 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „oepnv“ nicht bestanden (Rückgabewert 1)

@@ -26218,8 +26218,181 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Lücke 3.9 aus Lauf 14/15: Ein Bus, der fahrend eingesetzt wird und dessen nächster Bogen aus der anderen Spur derselben Straße geht, kommt gleich in diese Spur (oepnv.js setze). Geprüft wird an einer Szene des Liniennetzes, ob dort Platz und Sicht der Zielspur gelten und ob das Warten hinter Autos (Wahl Lauf 14) auch dann greift. Nur berichtigen, was die Prüfung zeigt.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise (Restlücke behoben)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung G12/P10 Spurwechsel beim Einsetzen vor der Berichtigung, Ausgangswert rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spurwechsel-ausgangswert.txt",
+       "enthaelt": [
+        "P10 Spurwechsel beim Einsetzen",
+        "wartet nur 0.0 s",
+        "ERGEBNIS: 10 von 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Berichtigung in oepnv.js: Platz und Sicht der Zielspur; Gesamtprüfung 11/12 mit G12 grün (G4 = Befund Verkehr)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/oepnv.js",
+       "enthaelt": [
+        "zielspur(q, w)",
+        "if (z === q || !this.sieht_q(z))"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ G12",
+        "✔ G10",
+        "✔ G11",
+        "ERGEBNIS: 11 von 12 Prüfungen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Übrige Bus-Prüfungen grün (ÖPNV I mit Gegenproben 43/43, Mitfahren, Straßenbahn, Taxi)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-strassenbahn.cjs --ohne-gegenproben",
+       "erwartet": [
+        "10 von 10"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-mitfahren.cjs --ohne-gegenproben",
+       "erwartet": [
+        "10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe-Spieldatei neu mit Sprungpunkt, Ladetest ok; Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-gamedesign.html",
+       "enthaelt": [
+        "Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)",
+        "zielspur(q, w)"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet 60dae3b -- dist/der-block-karte3.html src/k3/verkehr.js src/k3/fahren.js src/k3/fuss.js tools/welt_motor.html && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Bauzettel mit Quellen und Annahmen, zweiter Prüfer, Wahlen Lauf 17, F79",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-spurwechsel-gd.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 17"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F79"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Übergabe Fassung 17 und Projekt-Docs",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 17",
+        "Spurwechsel beim Einsetzen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Quellen-Check oepnv bestätigt",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14–16 von der Arbeitsumgebung abgelehnt) – nicht umgangen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "deren Platz aber besetzt ist, bleibt fern an der Stelle stehen",
+     "regel": "Ganz gelesen (Abschnitte 1–4, Wahlen Lauf 1–16). Die Regel „Platz besetzt → warten“ aus Lauf 14 gilt für die Zielspur; keine neue Regel, Wahlen Lauf 17 angehängt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "später eine echte Linie, die ihre Runde fährt, an Haltestellen hält, man wartet, steigt ein und wieder aus",
+     "regel": "Abschnitt 4 (Bus) gezielt nachgesehen: die Berichtigung ändert nur, wo der Bus in den Verkehr kommt, nicht Halten, Warten am Halt, Einsteigen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Abschnitt 2.12 und 3: das neue Warten an der Zielspur bleibt in der 60-s-Grenze (halte_zurueck unverändert); erscheinen nur, wenn eigene und Zielspur außer Sicht sind."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Spurwechsel nur mit Lücke, die kürzere Schlange nehmen",
+     "regel": "Der Kern setzt gleich in die Zielspur, damit der Verkehr nicht kurz vor der Kreuzung wechseln muss; Platz der Zielspur wird wie eine Lücke geprüft. verkehr.js unverändert."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Spurwechsel mit 25 %, nur auf Abschnitten über 14 m",
+     "regel": "Abschnitt 5.5 gezielt nachgesehen: Spurwechsel im Verkehr bleibt Sache von verkehr.js; der Bus-Kern wechselt nur beim Einsetzen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Ganz gelesen; zweiter Prüfer als eigener Agent, 11 Befunde, 9 behoben (Bauzettel Abschnitt „Zweiter Prüfer“), F79."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Spurnetz der Probe-Spieldatei (Objekt D, k3v.netz: Spuren S<r>_<i>, Bögen mit von/nach), Linien k3oe (wege), Stücke K.st aus oepnv.js. Gezählt: 19 von 205 Spurstücken der drei Buslinien (1 305 m) haben vor dem nächsten Bogen einen Spurwechsel; Bahn 0.",
+    "f2": "Annahmen im Bauzettel (Tabelle „## Annahmen“, je geprüft): Stücke mit Spurwechsel gibt es (19), Spuren gleich gerichtet und gleich lang (S62: 82,18/82,35 m), alter Schritt prüfte nur die eigene Spur (Code und Ausgangswert), platzFrei sieht Nachbarspur bis rund 10 m vor der Nase (gemessen 10/12 m), Bahn nicht betroffen (0).",
+    "f3": "Ursache: Schritt (Zeile 151–152) und setze (Zeile 194) prüften verschiedene Spuren – zwei Wahrheiten für eine Stelle. Gleicher Grund wie F74 (Prüfung eines anderen Zwecks übernommen) und F76 (Platz nur teilweise). Behoben mit einer Hilfe zielspur für beide.",
+    "f4": "Prüfung G12/P10 in test/k3-gesamt.cjs vor der Änderung; Ausgangswert art/karte3/spurwechsel-ausgangswert.txt (b, d rot); Gegenproben R01–R06.",
+    "f5": "Aus Sicht der Figur: Bus erscheint nie im Blick und nie in einem Auto, fährt in der Abbiegespur; Sprungpunkt „Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)“ (150 m weggehen, warten, zurückgehen). Der Projektinhaber sieht es nach dem Lauf in der Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: eine Hilfe in oepnv.js, zwei Aufrufstellen; Hauptspieldatei, verkehr.js, fahren.js, fuss.js, Motor unverändert (Hauptspieldatei byte-gleich neu gebaut)."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 09:3x–09:4x, nur gelesen): 11 Befunde – Sprungpunkt zeigt den Fall nicht (1), Sicht-Prüfung der Zielspur ungeprüft/F72a falsch (2, 9), R04 falsch benannt (3), Quellen ungenau (4, 5), Widerspruch zur Übergabe (6), Spieldatei/Ladetest nicht nachgezogen (7), Fall (c) prüfte nichts (10); Kern ohne Regelbruch (8), keine neue Spielregel (11). Alle behoben bzw. als Frage im Bericht (6)."
   }
  ]
 }

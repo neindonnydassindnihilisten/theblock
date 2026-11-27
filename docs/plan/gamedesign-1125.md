@@ -248,6 +248,13 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Kein Bau, keine neu
 - **Stand am Ende frisch nachgemessen** statt aus der Übergabe abgeschrieben (alle `test/k3-*.cjs` ohne Gegenproben, Geld und Wirtschaft mit). Grund: CLAUDE.md 2 („Erst nachsehen, dann behaupten“). Dabei gefunden: F78 (flacher Klon) – keine Änderung am Kern.
 - **Lauf 17 (09:18) nur die kleine Prüflücke „Spurwechsel beim Einsetzen“** (Prüfung mit Szene und Gegenprobe, nur berichtigen, was sie zeigt); ab 11 Uhr nur noch prüfen, dass der Bericht steht. Grund: Stopp-Regel (Abschnitt 2, Punkt 6), Übergabe Fassung 15 („Lauf 17 nur, was der Bericht als kleine Lücke nennt“).
 
+### Wahlen Lauf 17 – Paket 10d Restlücke Spurwechsel beim Einsetzen (27.11.2026, 09:18–; Bauzettel `bauzettel-spurwechsel-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Keine neue Spielregel; Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Platz und Sicht gelten für die Spur, in die der Bus wirklich kommt** (Zielspur beim Spurwechsel vor dem nächsten Bogen, `oepnv.js` Hilfe `zielspur`). Grund: gemessen (Prüfung G12/P10, Ausgangswert) – bei einem Auto hinter dem Heck in der Zielspur fuhr der Bus fern unsichtbar weiter (Befund G-3 an 19 von 205 Spurstücken), bei einem Auto in der eigenen Spur wartete er, obwohl die Zielspur frei war. Quelle: Wahlen Lauf 14 („deren Platz aber besetzt ist, bleibt fern an der Stelle stehen“), `bauzettel-feinabstimmung-gd.md` 2.3.
+- **Damit ersetzt:** die Beschreibung der Übergabe Fassung 16 („ist sie besetzt, wartet er nicht, sondern versucht es weiter“) – das war die Lücke, kein beschlossenes Verhalten. Frage im Bericht (5.3 Gesamtwelt).
+- **Vergleichsstand `oepnv.js`** der Prüfungen Gesamt, Mitfahren, Straßenbahn, Taxi auf den Commit der Berichtigung (b0d6ad6) gesetzt – wie in Lauf 14 und 15. Grund: die Prüfung „unberührt“ soll ab hier gegen den berichtigten Stand messen.
+- **Gegenproben-Stellen nachgeführt** (O3, O6 seit Lauf 15 nicht mehr gefunden; H04, H07, X02, O4 durch diese Berichtigung verschoben), Inhalt der Verfälschung gleich. Grund: Gegenproben ohne Stelle zählen nicht (F68).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

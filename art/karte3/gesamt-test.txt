@@ -1,80 +1,10 @@
-ERGEBNIS: 11 von 12 Prüfungen, Gegenproben 68 von 68 rot (Lauf 15, 27.11.2026: voller Lauf 67 von 68 – Q21 grün; danach Fall P2 (f) in G12 und die sieben Gegenproben am Puffer Q02, Q15, Q18–Q22 noch einmal: 7 von 7 rot; die übrigen 61 liefen gegen die Prüfung ohne P2 (f), die nur G12 ändert)
---- voller Lauf (05:02):
-ERGEBNIS: 11 von 12 Prüfungen, Gegenproben 67 von 68 rot – nicht erkannt: Q21 Puffer gilt an jedem Halt (grün)
-H01 kein Halten hinter Autos: G7,G11,G12
-H02 Halten ohne Ende: G11
-H03 Bahn hält einen ganzen Takt (60 s): G11
-H03b Bus hält nur 30 s: G11
+ERGEBNIS: 11 von 12 Prüfungen, Gegenproben 9 von 9 rot (Auswahl /^(R0|H07|H04|X02)/, die übrigen nicht gelaufen)
 H04 Halten beginnt auch im Blick: G3,G5,G11,G12
-H05 im Blick nicht weiter gehalten: G11
-H06 Verspätung beim Halten nicht erhöht: G7,G11,G12
-H07 Platz nur an der Nase (platzFrei): G11
-H08 Halten nur fahrend, nicht am Halt: G11
-H09 fahrender Wagen nicht vor der Blase geschützt: G11,G12
-H10 Halten im Gleiswechsel: G11
-H11 Sprung der Uhr als Verspätung: G11
-H12 nach dem Ende wächst die Verspätung weiter: G11
-P01 Fahrgast nie festnehmbar (auch im stehenden Bus): G8
-P05 Bus/Bahn vorspulen mit Fahndung: G8
-P06a Messen: Geld je Spielstunde 0: G5
-P06b Messen: Ereignisse je Spielminute falsch: G5
-P08 Sprung räumt den Verkehr nicht: G8
-P09 Taxi vorspulen mit Fahndung: G8
-Q01 Messen: Meldung zur letzten Tat statt zur gemeldeten: G12
-Q02 Puffer verschiebt die Ankunft am Endhalt: G12
-Q03 Warten endet nicht außerhalb des Bands: G12
-Q04 Lücke hinter dem Heck 4 m: G12
-Q05 kein Aufholen hinter dem Heck: G12
-Q06 Bögen davor nicht geprüft: G12
-Q07 Kasten ohne Rand: G12
-Q08 Kasten nicht geprüft: G12
-Q09 Schutz verhindert das Abräumen beim Festhängen: G12
-Q10 Lackierer ändert das Auto nicht: G12
-Q11 Auto nicht an Polizei II: G12
-Q12 Bestochene schweigen nicht (schweigt nicht verbunden): G12
-Q13 pleiter Laden gilt als offen: G12
-Q14 Taxistand rückt im Blick nach: G12
-Q15 Puffer nach dem Abräumen am Endhalt doppelt: G12
-Q16 Messen kennt nur Ladenüberfälle als Taten: G12
-Q17 Messen: Bestechungs-Schlüssel nicht aufgelöst: G12
-Q18 Puffer: ganze Verspätung als Abzug gemerkt: G12
-Q19 Ankunft beim Einsetzen immer jetzt: G12
-Q20 Puffer-Schlüssel mit der Runde des Busses: G12
-Q21 Puffer gilt an jedem Halt: grün
-Q22 Puffer nicht abgezogen: G12
-Q23 Aufholen ohne Tempo des Wagens: G12
-Q24 nur der erste Bogen davor: G12
-Q25 Rand nur seitlich: G12
-Q26 Taxistand rückt sofort nach: G12
-Q27 Lackierer nimmt die nächste Farbe statt der gewählten: G12
-X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75): G3,G11
+H07 Platz nur an der Nase (platzFrei): G11,G12
+R01 Einsetzen prüft die eigene Spur statt der Zielspur: G12
+R02 kein Spurwechsel beim Einsetzen: G12
+R03 Zielspur an falscher Stelle (20 m weiter): G12
+R04 Platz der eigenen Spur, Sicht der Zielspur (halber Stand vor Lauf 17): G12
+R05 Spurwechsel in die falsche Spur: G12
+R06 Sicht der Zielspur im Schritt nicht geprüft: G12
 X02 Bus: erscheinen ohne Sicht-Prüfung: G3,G11,G12
-X03 Taxi zahlt in die falsche Kasse: G2
-X04 Laden meldet nach 1 statt 3 Spielminuten: G6
-X05 Überfall bucht keine Beute: G2
-X06 Kauf beim Fahrer kostenlos: G2
-X07 Ereignis-Kanal: Grenze 3 je Spielminute: G3,G5,G6,G8
-X08 Pleite nach 3 statt 14 Tagen Not: G9
-X10 Festnahme im fahrenden Bus (F76): G8
-Z01 Messen nicht zuletzt (Stufe leute): G1
-Z02 im Taxi Bus nicht gesperrt: G1,G8
-Z03 in der Bahn Taxi nicht gesperrt: G1,G8
-Z04 Fahndung nicht an Mitfahren (Bus): G1,G8
-Z05 Topf npc:raeuber fehlt: G1
-Z06 Lieferwagen vor Wirtschaft angemeldet: G1
-Z07 Messen verbraucht Zufall des Verkehrs: G3,G10
-Z08 Messen: Warten ab 8 statt 4 m: G5
-Z09 Messen: Meldung in halben Spielminuten: G6,G12
-Z10 Messen: Fahndungsdauer ab der Tat: G6
-Z11 Messen: Pleiten im falschen Monat: G9
-Z12 Messen: Taxi-Warten doppelt: G5
-Z13 Fahrgast-Tempo nicht an Polizei II: G8
---- nach P2 (f) (05:16–05:22):
-Q15 Puffer nach dem Abräumen am Endhalt doppelt: G12
-Q02 Puffer verschiebt die Ankunft am Endhalt: G12
-Q19 Ankunft beim Einsetzen immer jetzt: G12
-Q18 Puffer: ganze Verspätung als Abzug gemerkt: G12
-Q20 Puffer-Schlüssel mit der Runde des Busses: G12
-Q21 Puffer gilt an jedem Halt: G12
-Q22 Puffer nicht abgezogen: G12
-/tmp/claude-0/gd15/mut4.txt:ERGEBNIS: 11 von 12 Prüfungen, Gegenproben 1 von 1 rot (Auswahl /^Q22 /, die übrigen nicht gelaufen)

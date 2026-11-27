@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-27T06:49:27+01:00",
- "letzter_auftrag": "2026-11-27-0617-gamedesign",
- "naechstes_paket": "10d Restlücke: Spurwechsel beim Einsetzen (Prüfung mit Szene und Gegenprobe, keine neue Spielregel), danach Bericht Abschnitt 4.3/8 nachführen; ab 11 Uhr nur noch prüfen, dass der Bericht steht",
+ "status": "frei",
+ "letzter_lauf": "2026-11-27T10:07:45+01:00",
+ "letzter_auftrag": "2026-11-27-0918-gamedesign",
+ "naechstes_paket": "keins – Stopp nach dem 27.11.2026, 11:00: nur noch prüfen, dass der Schlussbericht steht (docs/plan/uebergabe-gamedesign.md Fassung 17, Projekt claude/the-block-gamedesign-bericht.md und claude/the-block-uebergabe-gamedesign.md), dann enden",
  "erledigt": [
   1,
   2,
@@ -19,8 +19,9 @@
   "10a",
   "10b Teil 1",
   "10b Teil 2",
-  "10c Schlussbericht"
+  "10c Schlussbericht",
+  "10d Spurwechsel beim Einsetzen"
  ],
- "notiz": "Lauf 16 fertig: Schlussbericht = uebergabe-gamedesign.md Fassung 16 (Abschnitte 1–10, Anhang A–F), im Projekt als claude/the-block-gamedesign-bericht.md und claude/the-block-uebergabe-gamedesign.md; alle Node-Prüfungen frisch nachgemessen (12 Kerne grün, Gesamt 11/12); F78: flacher Klon (Tiefe 50) hat die Vergleichs-Commits 3e4d052/7382d66 nicht – vor dem Nachmessen git fetch --deepen=60 origin claude/gamedesign; zweiter Prüfer 16 Befunde, alle behoben; Abnahme: nur Quellen-Check oepnv offen (Bestätigen abgelehnt, nicht umgangen). Kein Bau.",
+ "notiz": "Lauf 17 fertig: Paket 10d Restlücke Spurwechsel beim Einsetzen – zwei Fehler gefunden (G12/P10, Ausgangswert art/karte3/spurwechsel-ausgangswert.txt) und in oepnv.js berichtigt (zielspur); Gesamt 11/12 (G4 Befund Verkehr), ÖPNV I 43/43 Gegenproben, Gesamt-Gegenproben R01–R06/H04/H07/X02 9/9; Ladetests k3-gesamt-welt, k3-oepnv-welt ok; Hauptspieldatei byte-gleich; zweiter Prüfer 11 Befunde behoben; F79. Abnahme: nur Quellen-Check oepnv offen (Bestätigen braucht den Projektinhaber).",
  "start": "2026-11-27T09:18:04+01:00"
 }

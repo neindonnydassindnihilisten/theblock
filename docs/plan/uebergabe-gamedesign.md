@@ -1,11 +1,11 @@
-# THE BLOCK – Schlussbericht der Gamedesign-Läufe (Übergabe Fassung 16, 27.11.2026, Lauf 16)
+# THE BLOCK – Schlussbericht der Gamedesign-Läufe (Übergabe Fassung 17, 27.11.2026, Lauf 17)
 
-Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Auftrag der Läufe 2026-11-25-1056, dieser Lauf 2026-11-27-0617-gamedesign (Paket 10c, Beginn 06:17). Plan, Regeln und alle eigenen Wahlen: `docs/plan/gamedesign-1125.md` (Abschnitt 3, „Wahlen Lauf 1 … 16“, alle **kippbar**). Sperre: `docs/plan/auto-lauf.json`. Im claude.ai-Projekt „DER BLOCK“: dieser Bericht als `claude/the-block-gamedesign-bericht.md` (Abschnitte 1–10), die ganze Übergabe mit Anhang als `claude/the-block-uebergabe-gamedesign.md`.
+Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Auftrag der Läufe 2026-11-25-1056, dieser Lauf 2026-11-27-0918-gamedesign (Paket 10d, Beginn 09:18; der Schlussbericht selbst entstand in Lauf 16 und ist hier nur nachgeführt). Plan, Regeln und alle eigenen Wahlen: `docs/plan/gamedesign-1125.md` (Abschnitt 3, „Wahlen Lauf 1 … 17“, alle **kippbar**). Sperre: `docs/plan/auto-lauf.json`. Im claude.ai-Projekt „DER BLOCK“: dieser Bericht als `claude/the-block-gamedesign-bericht.md` (Abschnitte 1–10), die ganze Übergabe mit Anhang als `claude/the-block-uebergabe-gamedesign.md`.
 
 **Auftrag (25.11., 10:56):** „… die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst“. **Maßstab (25.11., 13:46):** „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel, keep in mind“.
 
 ## 1. Kurzfassung
-- **16 Läufe in zwei Tagen** (25.11., 11:30 – 27.11., 06:xx), alle Pakete 1–10 aus dem Plan bearbeitet: Geld, Wirtschaft (Läden, Lieferwagen, Pleiten, Überfall, Schutzgeld, eigene Betriebe, Waschen), Leute (reagieren, merken sich dich, Gerüchte, ansprechen/bedrohen/bestechen), Polizei (Zeuge muss melden gehen, Stufen, Streifen, loswerden, Festnahme, Kaution), Bus, Mitfahren, Taxi, Straßenbahn, dann alles zusammen gemessen und nachgestellt.
+- **17 Läufe in zwei Tagen** (25.11., 11:30 – 27.11., 10:xx), alle Pakete 1–10 aus dem Plan bearbeitet, dazu in Lauf 17 die letzte kleine Prüflücke (Bus wechselt beim Einsetzen die Spur, Abschnitt 4.4): Geld, Wirtschaft (Läden, Lieferwagen, Pleiten, Überfall, Schutzgeld, eigene Betriebe, Waschen), Leute (reagieren, merken sich dich, Gerüchte, ansprechen/bedrohen/bestechen), Polizei (Zeuge muss melden gehen, Stufen, Streifen, loswerden, Festnahme, Kaution), Bus, Mitfahren, Taxi, Straßenbahn, dann alles zusammen gemessen und nachgestellt.
 - **13 neue Rechenkerne** in `src/k3/` (3 064 Zeilen), jeder mit Node-Test auf denselben Daten wie das Spiel, Gegenproben (absichtlich falsche Kerne müssen rot werden), Ladetest der Probe-Spieldatei und zweitem Prüfer (Ausnahme: Ladetest `k3-npc-welt` zuletzt einzeln belegt als „Fall leer“, Lauf 8).
 - **Alles steckt in der Probe-Spieldatei** `dist/der-block-karte3-probe-gamedesign.html` (16,7 MB) mit Sprungpunkten „Test: …“. Die **Hauptspieldatei ist unverändert** (derselbe Bauweg ohne `GAMEDESIGN=1` ergibt sie byte-gleich; `fahren.js`, `verkehr.js`, `fuss.js`, Motor nicht angefasst).
 - **Alles Sichtbare ist Platzhalter:** Kästen, Säulen, Marken auf der Fahrbahn, Zettel, Entwickler-Menü. Namen, Sätze, Aussehen und Bedienung legst du fest.
@@ -29,13 +29,13 @@ Geld kommt in der Probe nur aus Überfällen, Schutzgeld, eigenen Betrieben und 
 | 5 Leute II | `npc2.js` | `k3-npc2` 10/10 | 56 | Namenlose werden Benannte, `mag` als eine Zahl, Freunde, Gerücht je Viertel, ansprechen/bedrohen/Geld her/bestechen, plaudern |
 | 6 Polizei I | `polizei.js` | `k3-polizei` 10/10 | 73 | Zeuge geht zur Telefonzelle (162) oder Wache, aufhalten/einschüchtern verhindert es; Stufen 1–3, Streifen, Sperren, SEK; Suche am letzten bekannten Ort |
 | 7 Polizei II | `polizei2.js` | `k3-polizei2` 10/10 | 89 (Stand Lauf 8, nach Lauf 13 nicht neu gelaufen) | Kleidung, Auto, Lackierer, Unterschlupf, Uniform; Zugriff, Festnahme, Kaution oder bis morgen sitzen |
-| 8 Bus | `oepnv.js` | `k3-oepnv` 10/10 | 43 (Stand Lauf 14) | drei Linien, 26 Halte, Takt, fern Fahrplan / nah Bus im Verkehr, Fahrschein 3,20 DM |
+| 8 Bus | `oepnv.js` | `k3-oepnv` 10/10 | 43 (frisch in Lauf 17, alle rot) | drei Linien, 26 Halte, Takt, fern Fahrplan / nah Bus im Verkehr, Fahrschein 3,20 DM |
 | 9a Mitfahren | `mitfahren.js` | `k3-mitfahren` 10/10 | 50 | einsteigen, echt mitfahren, aussteigen, vorspulen, Kontrolleure, 60 DM |
 | 9b Taxi | `taxi.js` | `k3-taxi` 10/10 | 69 | winken, Stand, Anruf aus der Zelle, mitfahren, vorspulen, Taxameter |
 | 9c Straßenbahn | `strassenbahn.js` | `k3-strassenbahn` 10/10 | 29 | Linie T1 auf dem Gleis der Karte, Gleiswechsel an den Endstellen, gemeinsame Fahrscheine |
-| 10a–b Gesamtwelt | `gesamt.js` | `k3-gesamt` **11/12** (G4 = Befund Verkehr) | 68 | alle Kerne in einer Welt, Messen (liest nur), Befunde G-1 bis G-3 behoben, Prüflücken geschlossen |
+| 10a–d Gesamtwelt | `gesamt.js` | `k3-gesamt` **11/12** (G4 = Befund Verkehr) | 68 + 6 (Lauf 17) | alle Kerne in einer Welt, Messen (liest nur), Befunde G-1 bis G-3 behoben, Prüflücken geschlossen |
 
-Stand der Prüfungen frisch nachgemessen in diesem Lauf (Abschnitt 4.3). Einzelheiten je Paket: Anhang A und die Bauzettel `docs/plan/bauzettel-<system>-gd.md`.
+Stand der Prüfungen frisch nachgemessen in Lauf 16 (Abschnitt 4.3); was Lauf 17 geändert und neu gemessen hat: Abschnitt 4.4. Einzelheiten je Paket: Anhang A und die Bauzettel `docs/plan/bauzettel-<system>-gd.md`.
 
 ## 4. Gemessen
 ### 4.1 Die Messgrößen des Plans (Langläufe, Node)
@@ -61,7 +61,7 @@ Stand der Prüfungen frisch nachgemessen in diesem Lauf (Abschnitt 4.3). Einzelh
 - Lauf 15: Messen rechnete Meldungen gegen die falsche Tat; ein verspäteter Bus fuhr am Endhalt sofort wieder ab → beide behoben.
 - Neue Lehren in der Fehlerliste: **F65–F77** (`docs/plan/arbeitsregeln.md`).
 
-### 4.3 Nachgemessen in diesem Lauf (27.11., 06:2x, Code von Lauf 15, nichts geändert)
+### 4.3 Nachgemessen in Lauf 16 (27.11., 06:2x, Code von Lauf 15, nichts geändert)
 Alle Node-Prüfungen frisch auf dem Stand von Lauf 15 (kein Kern geändert), dazu die Abnahme von Lauf 15 noch einmal ganz:
 
 | Prüfung | Ergebnis | Zeit |
@@ -75,9 +75,17 @@ Alle Node-Prüfungen frisch auf dem Stand von Lauf 15 (kein Kern geändert), daz
 | Hauptspieldatei, `fahren.js`, `verkehr.js`, `fuss.js` | unverändert gegenüber `claude/karte3` (`git diff`, kein Neubau; byte-gleicher Neubau zuletzt Lauf 15) | – |
 | Gegenproben der Gesamtprüfung | 68/68 laut `art/karte3/gesamt-test.txt` (Lauf 15; nicht neu gelaufen) | – |
 
-**Abnahme am Ende dieses Laufs** (`python3 tools/abnahme.py`, 27.11., 06:4x): 6 Anforderungen erfüllt, 1 offen (Quellen-Check bestätigen); **ein Fehler:** „Startbefehl … Quellen-Check `oepnv` nicht bestanden“ – dieselbe Ursache wie in 5.5, nicht umgangen. Alle übrigen Daueranforderungen grün (Lesenachweis 6 Docs, Okay-Sperre: keine Änderung an Code, Spieldatei, Kartendaten).
+**Abnahme am Ende von Lauf 16** (`python3 tools/abnahme.py`, 27.11., 06:4x): 6 Anforderungen erfüllt, 1 offen (Quellen-Check bestätigen); **ein Fehler:** „Startbefehl … Quellen-Check `oepnv` nicht bestanden“ – dieselbe Ursache wie in 5.5, nicht umgangen. Alle übrigen Daueranforderungen grün (Lesenachweis 6 Docs, Okay-Sperre: keine Änderung an Code, Spieldatei, Kartendaten).
 
 Nicht neu gelaufen: die übrigen Ladetests (`k3-*-welt`, Stand Lauf 13–15; `k3-npc-welt` zuletzt einzeln „Fall leer“, ein späteres Grün ist nicht belegt) und die Gegenproben der einzelnen Kerne (Stand je Paket; Polizei II: die 89 nach der Änderung in Lauf 13 nicht neu gelaufen; ÖPNV I: die 43 nach den Änderungen in Lauf 15 nicht neu gelaufen, nur die 68 der Gesamtprüfung).
+
+### 4.4 Lauf 17 (27.11., 09:18–10:xx): Spurwechsel beim Einsetzen
+- **Lücke:** Ein Bus, der fahrend in den Verkehr kommt und dessen nächster Bogen aus der anderen Spur derselben Straße geht, kommt gleich in diese Zielspur – geprüft wurden Platz und Sicht aber an der eigenen Spur. Das betrifft 19 von 205 Spurstücken der drei Buslinien (1 305 m); die Straßenbahn nicht (0).
+- **Prüfung zuerst** (`k3-gesamt` G12/P10, Szene an L1/1 `S62_1` → `S62_0`, Ausgangswert `art/karte3/spurwechsel-ausgangswert.txt`): **zwei Fehler** – stand ein Auto 3 m hinter dem Heck in der Zielspur, fuhr der Bus fern unsichtbar weiter (wartet 0,0 s, der Befund G-3 an diesen Stellen); stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war.
+- **Berichtigt** in `oepnv.js` (Hilfe `zielspur`, für Schritt und `setze` gemeinsam): Platz und Sicht gelten für die Zielspur. Keine neue Spielregel – die Regel aus Lauf 14 („Platz besetzt → fern an der Stelle warten“) gilt jetzt auch dort. Damit ist die Beschreibung aus Fassung 16 („ist sie besetzt, versucht er es weiter“) überholt (Frage 5.3 Gesamtwelt).
+- **Gemessen danach:** P10 sechs Fälle grün; `k3-gesamt` 11/12 (G4 = Befund Verkehr, unverändert); `k3-oepnv` 10/10 mit 43/43 Gegenproben rot (O3, O6 waren seit Lauf 15 nicht mehr zu finden – Stellen nachgeführt); `k3-mitfahren`, `k3-strassenbahn`, `k3-taxi` je 10/10 (Vergleichsstand `oepnv.js` jetzt b0d6ad6); Gegenproben der Gesamtprüfung in Lauf 17: die neuen R01–R06 und die an der geänderten Stelle H04, H07, X02 – **9 von 9 rot** (`art/karte3/gesamt-test.txt`; die übrigen 65 der Gesamtprüfung zuletzt in Lauf 15 gelaufen, nicht neu); Ladetests `k3-gesamt-welt` und `k3-oepnv-welt` ok; Hauptspieldatei byte-gleich neu gebaut.
+- **Abnahme am Ende von Lauf 17** (27.11., 10:0x): 6 Anforderungen erfüllt, 1 offen (Quellen-Check bestätigen); ein Fehler „Startbefehl … Quellen-Check `oepnv` nicht bestanden“ – dieselbe Ursache wie in 5.5, nicht umgangen; alle übrigen Daueranforderungen grün.
+- **Zweiter Prüfer:** 11 Befunde (Sprungpunkt zeigte den Fall nicht, ein Fall und eine Gegenprobe fehlten, ein Fall prüfte nichts, Quellen ungenau, Spieldatei nicht nachgezogen) – alle behoben; Lehre **F79**. Einzelheiten: `docs/plan/bauzettel-spurwechsel-gd.md`.
 
 ## 5. Deine Entscheidungen
 Alle Wahlen der Läufe stehen mit Grund und Quelle in `gamedesign-1125.md` Abschnitt 3 und sind **kippbar**. Hier nur, was eine Antwort von dir braucht – zuerst das Wichtigste.
@@ -122,6 +130,7 @@ Als Auswahl für die nächste Fragerunde vorbereitet (Arbeitsregeln, Nachtrag 18
 - **Mitfahren:** 4 % Kontrolle je Abfahrt ist eine Spielzahl; ohne Geld „Personalien“ und raus (Folgen einer offenen Forderung?); Umsteigen mit einem Schein; eigene Sicht im Bus; Einsteigen mit Fahndung erlaubt, Vorspulen nicht.
 - **Taxi:** Tarif 3,00 DM + 1,93 DM/km (für 1996 nicht belegt); 8 % Taxis im Verkehr (echt weit unter 1 %); Anruf kostenlos; Ziele nur Viertel und Stände; offene Forderung, wenn das Geld nicht reicht.
 - **Straßenbahn:** Schrittgeschwindigkeit der Autos neben der haltenden Bahn (StVO § 20), Vorrang an Ampeln, zweite Linie, Gleise als Bild.
+- **Spurwechsel beim Einsetzen (Lauf 17):** an den 19 Stücken, an denen der Bus vor dem Abbiegen die Spur wechselt, wartet er jetzt fern, wenn ein Auto in der Zielspur steht (wie überall seit Lauf 14), statt unsichtbar weiterzufahren. Wahl: so lassen **(Vorschlag)** · lieber dahinter einsetzen (eigene Spur, der Verkehr wechselt dann selbst).
 - **Gesamtwelt:** gebaut ist „fern an der Stelle warten“ (statt „dahinter einsetzen“) – dadurch siehst du bis zu einem halben Takt eine leere Haltestelle, obwohl der Fahrplan den Wagen dort hat; Schutz fahrender Busse und Bahnen vor der Blase: Festhängen im Blick hat dann kein Ende, und zwei lange Wagen können sich an einer Ampel sperren – das widerspricht `verbindungen.md` 2.12 („Nichts hängt für immer“; außer Sicht räumt der Verkehr nach 45 s ab). So lassen, oder ein Ende auch im Blick?
 
 ### 5.4 Von dir (verboten für die Läufe)
@@ -148,13 +157,14 @@ Datei: `dist/der-block-karte3-probe-gamedesign.html`. Am besten in der Sicht „
 6. **„Test: Taxi – Stand am Bahnhof“** und **„Test: Taxi – Telefonzelle (Taxi rufen)“**.
 7. **„Test: Leute – Markt (Streit, Gefahr)“** und **„Test: Leute II – Markt (ansprechen, bedrohen, bestechen)“**.
 8. **„Test: Betriebe – Kneipe“** – sauberes Geld dazu, kaufen, Schwarzgeld einlegen, vorspulen, Einnahmen abholen.
+9. **„Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)“** (neu, Lauf 17) – rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten, zurückgehen: der Bus steht nie in einem Auto, fährt in der Abbiegespur und ist nicht vor deinen Augen aufgetaucht (eingesetzt wird nur 110–255 m vom Spieler, außer Sicht).
 
 Alle übrigen Sprungpunkte mit Anleitung und „Worauf achten“: Anhang C.
 
 ## 8. Nächste Läufe
-- **Lauf 17 (09:18, vor dem Stopp um 11 Uhr):** nur die kleine Prüflücke aus Lauf 15 – Spurwechsel beim Einsetzen (Bus wechselt beim Einsetzen in die Spur des nächsten Bogens; ist sie besetzt, versucht er es weiter) mit Szene und Gegenprobe; nur berichtigen, was die Prüfung zeigt; **keine neue Spielregel**; danach diesen Bericht nachführen (Abschnitt 4.3, 8).
-- **Ab 11 Uhr:** kein Bau mehr; ein Lauf prüft nur noch, dass der Bericht steht, und endet.
-- **Danach (deine Wahl):** Antworten aus Abschnitt 5 einarbeiten; Jobs und Aufstieg als eigene Durchgänge; Fahren und Verkehr mit den Befunden aus Abschnitt 6.
+- **Lauf 17 (09:18) ist der letzte Bau-Lauf:** Restlücke Spurwechsel beim Einsetzen geprüft und berichtigt (Abschnitt 4.4).
+- **Ab 11 Uhr (27.11.):** kein Bau mehr; ein Lauf prüft nur noch, dass der Bericht steht (hier und im Projekt), und endet.
+- **Danach (deine Wahl):** Antworten aus Abschnitt 5 einarbeiten; Jobs und Aufstieg als eigene Durchgänge; Fahren und Verkehr mit den Befunden aus Abschnitt 6. Offen für einen späteren Prüflauf: die Gegenproben von Polizei II (89, nach Lauf 13 nicht neu gelaufen) und die übrigen Ladetests (`k3-*-welt`, Stand Lauf 13–15).
 
 ## 9. Bauen und prüfen
 - Probe-Spieldatei: `GAMEDESIGN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/gd-arb --aus dist/der-block-karte3-probe-gamedesign.html` (rund 30 s).
@@ -172,6 +182,10 @@ Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesig
 # Anhang (Übergabe im Einzelnen, aus Fassung 15 übernommen)
 
 ## Anhang A – Pakete in Kürze und Messwerte je Paket
+### Paket 10d Restlücke Spurwechsel beim Einsetzen in Kürze (Lauf 17, Bauzettel `docs/plan/bauzettel-spurwechsel-gd.md`, Fassung 2)
+- Prüfung G12/P10 mit sechs Fällen an L1/1 `S62_1` → `S62_0`: Zielspur frei (einsetzen), Auto 3 m hinter dem Heck bzw. 12 m vor der Nase in der Zielspur (warten), Auto in der eigenen Spur bei freier Zielspur (einsetzen), Zielspur im Blick ohne und mit Auto (weder einsetzen noch warten).
+- Ausgangswert zwei Fehler (b, d), am alten Kern auch (c) mit 12 m; berichtigt in `oepnv.js` (`zielspur`), Gegenproben R01–R06; Sprungpunkt „Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)“.
+
 ### Paket 10b Teil 2 in Kürze (Bauzettel `docs/plan/bauzettel-feinabstimmung2-gd.md`, Fassung 2)
 - **Prüflücken geschlossen** mit der neuen Prüfung G12 (neun Fälle, vor jeder Änderung): Messen ordnet Meldungen ihrer Tat zu (P1), Puffer am Endhalt in sechs Fällen (P2), Warten endet außerhalb des Bands (P3), Platz für den ganzen Wagen beidseitig in 15 Fällen (P4), Festhängen trotz Schutz (P5), eigenes Auto und Lackierer (P6), bestochener Melder (P7), pleiter Kleidungsladen (P8), Taxistand rückt nicht im Blick und nicht zu früh nach (P9).
 - **Ausgangswert:** zwei echte Fehler – Messen rechnete eine Meldung ab dem letzten Ladenüberfall statt ab ihrer Tat (4,5 statt 8,5 Spielminuten); ein verspäteter Bus, der außer Sicht am Endhalt ankam und dort in den Verkehr kam, fuhr sofort ab (0,4 statt 8 s). Beide behoben; der zweite Prüfer fand dazu einen dritten (Puffer doppelt, wenn der Bus am Endhalt vom Verkehr genommen wird) – behoben.
@@ -370,7 +384,7 @@ Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesig
 
 
 ## Anhang B – Offene Fragen im Wortlaut der Läufe (nach System)
-- **Prüflücken (10b Teil 2, Lauf 15):** (a) Befund Leute II: ist die Zahl der Benannten voll (3 000), nimmt ein Zeuge Bestechungsgeld, schweigt aber nicht – soll er dann ablehnen oder als Namenloser schweigen? (b) Taten von Polizei II (Uniform, Enttarnen) haben keine Ereignisnummer – Messen zeigt für sie keine Minuten bis zur Meldung. (c) Spurwechsel beim Einsetzen (Bus wechselt beim Einsetzen in die Spur des nächsten Bogens; ist sie besetzt, wartet er nicht, sondern versucht es weiter) – nicht eigens geprüft.
+- **Prüflücken (10b Teil 2, Lauf 15):** (a) Befund Leute II: ist die Zahl der Benannten voll (3 000), nimmt ein Zeuge Bestechungsgeld, schweigt aber nicht – soll er dann ablehnen oder als Namenloser schweigen? (b) Taten von Polizei II (Uniform, Enttarnen) haben keine Ereignisnummer – Messen zeigt für sie keine Minuten bis zur Meldung. (c) Spurwechsel beim Einsetzen – **in Lauf 17 geprüft und berichtigt** (bei besetzter Zielspur wartet er jetzt wie überall; vorher fuhr er unsichtbar weiter).
 - **Feinabstimmung (10b, Lauf 14):** (a) Gebaut ist „fern an der Stelle warten“ statt „dahinter einsetzen“ – so? (b) Ein wartender Wagen wartet im Blick weiter: steht er laut Fahrplan an deinem Halt, siehst du bis zu einem halben Takt eine leere Haltestelle (vorher fuhr er unsichtbar weiter) – was ist dir lieber? (c) Fahrende Busse/Bahnen schützt der Kern jetzt vor dem Aufräumen der Blase (in ÖPNV I war das bewusst nur am Halt, wegen zweier langer Wagen, die sich an der Ampel sperren) – so lassen? (d) Pleiten 18–19 % der Läden im Jahr (echt eher 1–2 %): seltener (Not 30 statt 14 Tage), Ursache in den Daten beheben, oder so lassen? (e) Überfälle wirken kaum auf Pleiten (2 von 10 Opfer-Läden in 12 Monaten, ohne Spieler 0) – stärker?
 - **Gesamtwelt (10a):** (1) Befund G-3: behoben in Lauf 14 (siehe oben). (2) Befund G-4: 120 Überfälle in 4 Monaten machen keinen Laden zusätzlich pleite – soll ein Überfall stärker schaden (Frage Betriebe (1))? (3) Pleiten 0–3 % je Monat sind laut zweitem Prüfer viel zu hoch für echte Insolvenzen (1–2 % im Jahr; unsere Quelle zählte Gewerbeabmeldungen) – Läden seltener pleite gehen lassen? (4) Festnahme als Fahrgast nur im stehenden Bus/Taxi – so? (5) Wer nach einem Überfall nur 160 m weggeht und stehen bleibt, ist nach rund 1 echten Minute festgenommen – zu schnell, richtig? (6) Draufsicht mit großer Kamerahöhe: alles gilt als „im Blick“, dann erscheinen keine Busse/Taxis mehr (nicht geprüft). (7) Befund G-5 für den Verkehr-Chat: Blase prüft „außer Sicht“ nur an der Nase.
 - **Straßenbahn (9c):** (1) Die Karte hat keine Wendeschleife: heute Zweirichtungswagen mit Gleiswechsel als Sprung (das Vorbild KT4D war ein Einrichtungswagen, in der DDR waren Schleifen üblich) – Schleife an Nordtor und Endstelle in die Karte (Generator)? (2) Takt 30 Spielminuten (1 echte Minute, 6 Wagen auf 968 m) – dichter als jede echte Linie; so lassen fürs Spielgefühl? (3) Wende 20 s, Betrieb 5–23 Uhr, Fahrpreis 3,20 DM, Automaten an den Halten – 1996 nicht belegt. (4) Autos fahren mit voller Fahrt rechts an der haltenden Bahn vorbei (StVO § 20 Abs. 2: Schrittgeschwindigkeit, notfalls warten) – braucht der Verkehr diese Regel? Vorrang der Bahn an Ampeln? (5) Befund Verkehr: Linksabbieger fahren in das Heck langer Wagen (Bahn, Bus, Lkw), deren Front die Kreuzung schon verlassen hat (Freigabe G6). (6) Gleise und Oberleitung als Bild, Haltestelleninsel, zweite Linie, Umsteigen mit einem Schein – später?
@@ -391,6 +405,7 @@ Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesig
 - Annahmen ohne Quelle (in den Bauzetteln mit **A** markiert).
 
 ## Anhang C – Alle Sprungpunkte zum Ansehen (Probe-Spieldatei, H → „Neu zum Testen“)
+- **„Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)“** (neu, Lauf 17) – rund 150 m weggehen, Rücken zum Stück, 1–2 echte Minuten warten, zurück: der Bus steht nie in einem Auto, fährt in der Abbiegespur, taucht nicht vor deinen Augen auf.
 - **„Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s)“** (neu, Lauf 15) – „ÖPNV (Probe)“ → „Nächster Bus hierher“, sofort rund 100 m weggehen und dem Halt den Rücken zukehren, nach rund einer Minute zurück: der Bus steht noch rund 8 s am Halt (vorher fuhr ein verspäteter Bus, der außer Sicht ankam, sofort weiter). Und am Markt: „Messwerte zeigen“, zwei Läden nebeneinander überfallen – jede Meldung steht jetzt mit der Zeit seit ihrer Tat im Zettel.
 - **„Test: Gesamt – Markt (alles zusammen, Messwerte)“** – Entwickler-Menü „Messwerte (Probe)“ → „Messwerte zeigen“: Zettel links oben (Rechenzeit, Ereignisse, Warten am Halt, Meldungen, Fahndungen, Geld der Stadt). Warten, bis der Bus kommt; dann bei „Betriebe (Probe)“ einen Überfall machen und weggehen – Meldung (3 Spielminuten) und Fahndung erscheinen. Läuft es auf deinem Rechner flüssig? Die Rechenzeit je Runde steht im Zettel.
 - **„Test: Gesamt – Nordtor (Bahn hinter Autos, behoben)“** – hingehen und warten (nicht „Bahn hierher“): kommt die Bahn jetzt in rund 1 echten Minute? Fällt eine Bahn auf, die „aus dem Nichts“ nah auftaucht oder die man nie sieht? (Lauf 14: gemessen 5–56 s.) Beim Bus am Markt („Test: Gesamt – Markt …“) gemessen 3–18 s statt bis 128 s.
@@ -467,6 +482,7 @@ Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesig
 6. **Jede Regel auch am Spielstart (Tag 0) und am größten Fall der Daten prüfen; Grenzen auf beiden Seiten knapp; Langläufe über mindestens zwei volle Kreisläufe** (F67). Der Ladetest der Probe-Spieldatei startet am Tag 0 und findet so, was der Node-Test ab Tag 7 nicht sieht.
 
 18. **Vor dem Nachmessen prüfen, dass jeder Vergleichs-Commit der Tests im Klon ist** (`git cat-file -t <commit>`, sonst `git fetch --deepen=60`); eine rote Prüfung erst dem Kern zuschreiben, wenn die Ursache dort gefunden ist (F78, Lauf 16).
+19. **Jeder Fall einer Berichtigung wird am alten Kern einzeln rot gemessen** (sonst ist er nur Bestand); „Gegenprobe unmöglich“ erst behaupten, wenn auch ein Fall mit zwei Bedingungen zugleich sie nicht zeigt; ein Sprungpunkt für ein Verhalten außer Sicht sagt, wo man stehen muss (F79, Lauf 17).
 
 ## Anhang F – Läufe
 | Lauf | Zeit | Paket | Ergebnis |
@@ -487,3 +503,4 @@ Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesig
 | 14 | 27.11., 00:18–02:35 | 10b Feinabstimmung Teil 1 (G-3 hinter Autos, Heck, Schutz vor der Blase, 12 Monate fern) | G-3 behoben, Gesamtprüfung 10/11 (G4 Befund Verkehr), G11 neu; Ladetests ok; Gegenproben 41/41; Prüflücken → Teil 2 |
 | 15 | 27.11., 03:18–05:29 | 10b Feinabstimmung Teil 2 (Prüflücken: Messen, Puffer am Endhalt, Platz, Festhängen, Lackierer, Bestechung, pleiter Laden, Taxistand) | Gesamtprüfung 11/12 (G4 Befund Verkehr), G12 neu, drei Fehler behoben; Gegenproben 68/68 (67 im vollen Lauf, Q21 nach P2 (f)); Ladetests `k3-gesamt-welt`, `k3-oepnv-welt`, `k3-geld-welt` ok |
 | 16 | 27.11., 06:17–06:5x | 10c Schlussbericht | Bericht (Abschnitte 1–10), alle Node-Prüfungen frisch nachgemessen (12 Kerne grün, Gesamt 11/12), F78 (flacher Klon); kein Bau |
+| 17 | 27.11., 09:18–10:xx | 10d Restlücke Spurwechsel beim Einsetzen | zwei Fehler gefunden und berichtigt (`oepnv.js` `zielspur`), G12/P10 neu, Gesamtprüfung 11/12 (G4 Befund Verkehr), ÖPNV I 43/43 Gegenproben, Gegenproben R01–R06, H04, H07, X02 9/9 rot, Ladetests `k3-gesamt-welt`, `k3-oepnv-welt` ok; zweiter Prüfer 11 Befunde behoben; F79 |
