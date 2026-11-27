@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 15 (Plan gamedesign-1125.md): Paket 10b Teil 2 – Prüflücken des zweiten Prüfers aus Lauf 14 (Rücksetzen des Wartens, Platzprüfung des ganzen Wagens, Festhängen trotz Schutz, Puffer am Endhalt) und aus Lauf 13 (Meldung über die Tat zuordnen, eigenes Auto, bestochener Zeuge, pleiter Laden, Taxistand), je mit Szene und Gegenprobe."
 
-**9 erfüllt · 0 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 3**
+**9 erfüllt · 0 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -33,13 +33,11 @@ Auftrag im Wortlaut: „Automatischer Gamedesign-Lauf 15 (Plan gamedesign-1125.m
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✗ | FEHLER: Lesenachweis – docs/plan/gamedesign-1125.md: Zitat steht nicht im Doc · docs/plan/verbindungen.md: Zitat steht nicht im Doc (Rückgabewert 1) |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-27-0318-gamedesign ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-27-0318-gamedesign ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: höchster Fehler F77 nicht erwähnt (Rückgabewert 1) |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | Okay belegt: „Wir hatten jetzt eine Weile Pause, ich würde dich gerne die “ (25.11.2026, 10:56) für 10 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „oepnv“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Lesenachweis: Zitat und Regel je Doc der Leseliste" nicht bestanden – FEHLER: Lesenachweis – docs/plan/gamedesign-1125.md: Zitat steht nicht im Doc · docs/plan/verbindungen.md: Zitat steht nicht im Doc (Rückgabewert 1)
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: höchster Fehler F77 nicht erwähnt (Rückgabewert 1)
