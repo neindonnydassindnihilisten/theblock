@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node (Daten der Seite):', JSON.stringify(pn));
       if (pr.summe !== pn.summe || pr.runden !== pn.runden || pr.ereignisse !== pn.ereignisse) f.push('Probelauf Seite ≠ Node');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Gesamt')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Gesamt – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 4 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Gesamt – …“ fehlen');
       const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return 'ok'; }, txt);
       for (const [i, name] of t) {
         await p.evaluate((i) => { __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); }, i);
@@ -56,6 +56,10 @@ const ROOT = path.join(__dirname, '..');
             return { stufe: T.P.fahndung.stufe, neben, fest, fahrend }; });
           console.log(name + ':', JSON.stringify(r));
           if (r.fehler) f.push(name + ': ' + r.fehler); else { if (r.fahrend) f.push(name + ': Festnahme im fahrenden Bus'); if (r.neben < 90) f.push(name + ': Fall leer (Streife nur ' + r.neben + ' Runden neben dem fahrenden Bus)'); }
+        } else if (/Endhalt Linie 1/.test(name)) {
+          // Lauf 15: Endhalt der Linie 1 mit Wende (Puffer); „Nächster Bus hierher“ muss dort einen Bus liefern
+          const r = await p.evaluate(() => { const T = window.__gesamt().T, s = T.W.spieler, h = T.O.halt_bei(s.x, s.y, 12); const b = h && T.O.hierher(h.id); return { halt: h && h.id, ende: !!(h && h.ende), linie: h && h.L.id, bus: b && b.id }; });
+          console.log(name + ':', JSON.stringify(r)); if (!r.ende || r.linie !== 'L1' || r.halt === 'L1-H01') f.push(name + ': nicht am Endhalt (Wende) der Linie 1'); if (!r.bus) f.push(name + ': „hierher“ liefert keinen Bus');
         } else {
           const r = await p.evaluate(() => { const T = window.__gesamt().T, s = T.W.spieler, h = T.S.halt_bei(s.x, s.y, 12); return { halt: h && h.id }; }); console.log(name + ':', JSON.stringify(r)); if (r.halt !== 'T1-H01') f.push(name + ': nicht am Halt T1-H01');
         }

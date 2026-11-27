@@ -234,6 +234,13 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Fahrende Busse und Bahnen sind vor dem Aufräumen der Blase geschützt** (ihr „steht“ bleibt 0, wie Lieferwagen und Taxi); Festhängen erkennt der Verkehr weiter (warten > 45 s). Grund: gemessen – die Blase räumte einen Bus im Stau 170 m vor dem Spieler nach 5 s ab, er fuhr danach unsichtbar am Wartenden vorbei; Warten am Markt 105–128 s → 3–18 s. Quelle: Wahl Lauf 3 (Lieferwagen), verkehr.md Regel 18.
 - **Pleiten und Überfall-Schaden werden nicht verstellt** (Entscheidung fehlt, Frage G-4 und Betriebe (1)); gemessen und vorgelegt.
 
+### Wahlen Lauf 15 – Paket 10b Feinabstimmung, Teil 2: Prüflücken (27.11.2026, 03:18–; Bauzettel `bauzettel-feinabstimmung2-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Keine neue Spielregel; Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Prüflücken erst prüfen, dann nur berichtigen, was die Prüfung zeigt** (Prüfung G12 mit neun Fällen vor jeder Änderung; Ausgangswert: zwei Fehler, sieben Lücken ohne Fehler). Grund: Plan Abschnitt 1 („Prüfung zuerst“), Übergabe Fassung 14. Quelle: Fehlerliste F27, F60, F73.
+- **Messen ordnet jede Meldung ihrer Tat zu** (Nummer des Tat-Ereignisses aus `daten.tat`, bei Bestechung `'n'` + Nummer), Gedächtnis der letzten 20 000 Ereignisse (**A**). Grund: gemessen – mit zwei Überfällen nacheinander rechnete Messen die Meldung zur ersten Tat ab der zweiten (4,5 statt 8,5 Spielminuten). Quelle: `polizei.js` (`tat()`, `meldung()`), zweiter Prüfer Lauf 13.
+- **Ein Bus steht am Endhalt 8 s ab seiner wirklichen Ankunft**, auch wenn er fern ankam und erst dort in den Verkehr kommt oder dort vom Verkehr genommen wird; der Puffer verkürzt nur die Wende. Grund: gemessen – ein 40 s verspäteter Bus fuhr sofort ab (0,4 s). Quelle: Wahl Lauf 9 („Halt 8 echte s“), zweiter Prüfer Lauf 14 (2.8) und Lauf 15.
+- **Befund Leute II nicht berichtigt, vorgelegt:** ist die Zahl der Benannten voll (3 000), nimmt ein Zeuge Bestechungsgeld, schweigt aber nicht. Grund: `npc2.js` gehört zu Paket 5 (geprüft), die Lösung ist eine Spielregel (ablehnen oder als Namenloser schweigen) – Frage im Schlussbericht.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|
