@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/leben.js fehlt (Cannot find module '/home/claude/theblock/src/k3/leben.js')
+  ✗ L1 Schaden und Stufen – fehlt
+  ✗ L2 Sturz – fehlt
+  ✗ L3 Angefahren – fehlt
+  ✗ L4 Verletzt – fehlt
+  ✗ L5 Tod – fehlt
+  ✗ L6 Krankenhaus und Entlassung – fehlt
+  ✗ L7 Behandlung – fehlt
+  ✗ L8 Verband – fehlt
+  ✗ L9 Essen – fehlt
+  ✗ L10 Zustände, Gleichlauf, Langlauf – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
