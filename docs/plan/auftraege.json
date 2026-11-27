@@ -25544,8 +25544,252 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Teil 10b der Feinabstimmung. Vorrang: Befund G-3 beheben (Messgröße Warten am Nordtor ≤ 90 echte s, keine Bahn, die fern am wartenden Spieler vorbeifährt), mit Prüfung zuerst und Gegenprobe; dann kleine Prüflücken; Pleiten nur messen und als Vorschlag vorlegen (Abstimmung der Pleiten braucht eine Entscheidung).",
-   "status": "offen",
-   "anforderungen": []
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-feinabstimmung-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer",
+        "## 7. Gemessen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert (G11 rot auf dem Kern vor Lauf 14)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/hinterautos-ausgangswert.txt",
+       "enthaelt": [
+        "✗ G11",
+        "H7-Ausgangswert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (halber Takt), Platz für den ganzen Wagen, fahrende Wagen vor der Blase geschützt; G7 und G11 grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ G7",
+        "✔ G11",
+        "✔ G1 ",
+        "✔ G2",
+        "✔ G3",
+        "✔ G5",
+        "✔ G6",
+        "✔ G8",
+        "✔ G9",
+        "✔ G10",
+        "ERGEBNIS: 10 von 11 Prüfungen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben der Gesamtprüfung (mit H01–H12) rot",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/gesamt-test.txt",
+       "enthaelt": [
+        "Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Geprüfte Kerne bleiben grün (ÖPNV I, Straßenbahn, Mitfahren, Taxi)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-oepnv.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-strassenbahn.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei neu gebaut, Ladetests, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-gesamt && cd /tmp/abn-gesamt && node /home/claude/theblock/test/k3-gesamt-welt.cjs",
+       "erwartet": [
+        "GESAMT-WELT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Gesamt – Nordtor (Bahn hinter Autos, behoben)' dist/der-block-karte3-probe-gamedesign.html",
+       "erwartet": [
+        "[1-9]"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js src/k3/leute.js tools/welt_motor.html && echo unverändert",
+       "erwartet": [
+        "unverändert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Langlauf 12 Spielmonate fern gemessen, Pleiten als Vorschlag vorgelegt (nicht verstellt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/monate12-messung.txt",
+       "enthaelt": [
+        "Pleiten gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-feinabstimmung-gd.md",
+       "enthaelt": [
+        "## Vorschlag Pleiten"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben oder vorgelegt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-feinabstimmung-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3, Fehlerliste F76",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 14"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F76 – Platzprüfung für kurze Autos"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Kleine Prüflücken aus Lauf 13 (Messen über daten.tat, eigenes Auto, Bestechung, pleiter Laden, Taxistand) und aus Lauf 14 (Prüfer 3.2–3.10)",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "nicht in diesem Lauf (Zeit ging an G-3 und seine Folgebefunde) – Paket 10b Teil 2 im nächsten Lauf"
+    },
+    {
+     "nr": 11,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 14",
+        "Paket 10b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "Wie sich Warten auf Bus und Bahn im Spiel anfühlt",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "braucht den Blick des Projektinhabers in der Probe-Spieldatei (keine Grafikkarte hier)"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Feinabstimmung: nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "regel": "Abgestimmt wird an der gemessenen Wartezeit (Langlauf hingehen und warten); Pleiten nur gemessen, nicht verstellt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "später eine echte Linie, die ihre Runde fährt, an Haltestellen hält, man wartet, steigt ein und wieder aus",
+     "regel": "Eine Bahn, die laut Fahrplan kommt, muss für den Wartenden auch sichtbar kommen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer: Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht)",
+     "regel": "Warten hinter Autos höchstens einen halben Takt, endet beim Sprung der Uhr."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Neue Autos erscheinen nur außerhalb des Bildes.",
+     "regel": "Eingesetzt wird nur außer Sicht, am ganzen Wagen geprüft; im Blick wird nichts eingesetzt."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Die Stadt wirkt voll, weil alles knapp außerhalb des Blicks entsteht und verschwindet",
+     "regel": "Warten fern statt im Blick erscheinen; Schutz der Kern-Wagen vor dem Aufräumen der Blase."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; Befunde behoben oder vorgelegt (Bauzettel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Objekt D der Probe-Spieldatei (Linien L1–L3, T1, Spurnetz k3v); Band des Erscheinens 110–255 m aus oepnv.js REGELN; platzFrei in verkehr.js Zeile 93–101 gelesen (hinter der Nase 4,5-m-Auto).",
+    "f2": "Annahmen im Bauzettel („## Annahmen“): G-3 durch besetzten Platz (Diagnose: teils Platz, dann Blick), fern unsichtbar (bestätigt), vsp nur fern gelesen (bestätigt), platzFrei passt für lange Wagen (falsch → platz()).",
+    "f3": "Ursache: Wagen bekam im kurzen Fenster außer Sicht keinen Platz und fuhr danach fern weiter; dazu zwei weitere Ursachen derselben Art gefunden (Heck im Auto, Blase räumt Busse im Stau ab) – F74 erneut (fremde Platzprüfung), F76 neu.",
+    "f4": "test/k3-gesamt.cjs G11 vor dem Kern, Ausgangswert art/karte3/hinterautos-ausgangswert.txt; Gegenproben H01–H12 in test/k3-gesamt-mutationen.cjs.",
+    "f5": "Probe: „Test: Gesamt – Nordtor (Bahn hinter Autos, behoben)“ – hingehen und warten, die Bahn kommt in rund einer echten Minute; vorher fuhr sie manchmal unsichtbar vorbei.",
+    "f6": "Kleinster Schritt: Warten hinter Autos im Bus-Kern (Bahn erbt); nicht angefasst: verkehr.js, mitfahren.js, taxi.js, Motor, Hauptspieldatei, Pleiten."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 01:1x): 10 Befunde ohne Quelle, 8 Logikfehler, 10 grüne Varianten; behoben 2.2, 2.3, 2.5, 2.6, 3.1, Zahlen als A; vorgelegt 1.1, 1.5/2.4, 1.6/2.1, 2.7, 2.8, 3.2–3.10 – Einzelheiten im Bauzettel, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }
