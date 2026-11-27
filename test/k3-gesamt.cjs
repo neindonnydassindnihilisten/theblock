@@ -488,7 +488,7 @@ pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
 // ================= G12 Prüflücken (Paket 10b Teil 2, Lauf 15, Bauzettel bauzettel-feinabstimmung2-gd.md Abschnitt 5) =================
 // Lücken des zweiten Prüfers aus Lauf 14 (Warten, Platz, Festhängen, Puffer am Endhalt) und Lauf 13 (Messen über daten.tat, eigenes Auto, Bestechung, pleiter Laden, Taxistand).
 // Gemessen an der Welt (Lage, Tempo, Ereignisse, Geld, Kästen); Sollwerte in SOLL_P (F66); jeder Fall prüft zuerst, dass er etwas enthält (F69).
-const SOLL_P = { tat_min: 0.15, paar_m: 12, mitte_m: 7, p1_weg_m: 160, p1_vor_s: 20, ue_s: 8, p1_nach_s: 30, halt_s: 8, halt_tol: [0.25, 0.2], spaet_s: 40, p2_weg_m: 140, p2_spaeter_s: 3.5, p2_weg_s: 2,
+const SOLL_P = { tat_min: 0.15, paar_m: 12, mitte_m: 7, p1_weg_m: 160, p1_vor_s: 20, ue_s: 8, p1_nach_s: 30, halt_s: 8, halt_tol: [0.25, 0.2], spaet_s: 40, p2_weg_m: 140, p2_spaeter_s: 3.5, p2_weg_s: 2, p2_f_s: 600,
   weg_m: 400, laeuft_m: 5, p3_wartet_s: 4, vsp_tol_s: 0.3, haengt_s: [45, 50], p5_steht_s: 30, p5_abstand_m: 120, sprung_m: 15, nachruecken_s: 10, vorher_s: 5,
   luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, mit_v: 8, mit_luecke: 12, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3 };
 const MP = { f: [], txt: [] }, fall = (n, ok, txt) => { MP.txt.push(n + ': ' + txt); if (!ok) MP.f.push(n + ': ' + txt); };
@@ -518,7 +518,8 @@ const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel &&
 }
 // P2 Puffer am Endhalt (zweiter Prüfer Lauf 14, 2.8, und Lauf 15): ein verspäteter Bus kommt am Endhalt an – er steht 8 s ab seiner Ankunft, wie er auch dorthin kommt:
 // (a) fern angekommen, gleich stehend eingesetzt; (b) fern angekommen, 3,5 s später eingesetzt (steht noch 4,5 s); (c) dasselbe wie (a) am Endhalt 1 (Ende der Runde);
-// (d) nur fern (Lage im Fahrplan steht 8 s); (e) nah angekommen, nach 2 s vom Verkehr genommen (Spieler weg) – fern fährt er nicht vor Ankunft + 8 s ab
+// (d) nur fern (Lage im Fahrplan steht 8 s); (e) nah angekommen, nach 2 s vom Verkehr genommen (Spieler weg) – fern fährt er nicht vor Ankunft + 8 s ab;
+// (f) fern über den Endhalt (Puffer), am nächsten Halt 3,5 s nach der Ankunft eingesetzt – steht noch 4,5 s (Gegenprobe Q21 blieb ohne diesen Fall grün)
 function p2(o) {
   const MODUS = { alles: true }, T = welt(o.saat, 86400 + 9 * 3600, { sichtbar: (p, s) => MODUS.alles || sicht(p, s), dichte: 0, leute: 0 }), K = T.O, W = T.W, sp = W.spieler, f = [];
   const Lk = K.linien[0], P = Lk.plan, H = o.halt0 ? 0 : P.e, he = Lk.halte[H], an = P.an[H], vorher = H === 0 ? P.m - 1 : P.e - 1;
@@ -529,6 +530,17 @@ function p2(o) {
   b.vsp += SOLL_P.spaet_s * 30; if (o.nah) MODUS.alles = false;
   const steht_fern = () => { const y = K.lage_fern(b, W.uhr.t); return !!(y && y.steht && y.halt === H); };
   let ank = null, ein = null, ab = null, stehend = false, weg = null;
+  if (o.danach) { let durch = false, H2 = (H + 1) % P.m, h2 = Lk.halte[H2];
+    for (let k = 0; k < 30 * SOLL_P.p2_f_s && ank === null; k++) { W.schritt(); const y = K.lage_fern(b, W.uhr.t); if (y && y.steht && y.halt === H) durch = true; if (durch && y && y.steht && y.halt === H2) ank = W.uhr.t; }
+    if (ank === null || !(b.puffer_d > 0)) return { ok: false, txt: 'Fall leer: ' + b.id + ' nicht über den Endhalt mit Puffer an ' + h2.id + ' (durch ' + durch + ', an ' + ank + ', Puffer ' + b.puffer_d + ', F69)' };
+    const w2 = gehweg(h2.sx, h2.sy, SOLL_P.p2_weg_m), z2 = w2[w2.length - 1]; Object.assign(sp, { x: z2[0], y: z2[1], blick: Math.atan2(z2[1] - h2.y, z2[0] - h2.x) });
+    for (let k = 0; k < 30 * 30 && ab === null; k++) { W.schritt(); const t = W.uhr.t; if (MODUS.alles && t >= ank + SOLL_P.p2_spaeter_s * 30) MODUS.alles = false;
+      if (ein === null && b.modus === 'nah' && b.a) { ein = t; stehend = Math.abs(b.a.v) < 0.3; }
+      if (ein !== null) { const e = T.__b.ev.find(x => x.art === 'bus_faehrt' && x.d.bus === b.id && x.t >= ein); if (e) ab = e.t; } }
+    const st2 = ein !== null && ab !== null ? (ab - ein) / 30 : null, soll2 = SOLL_P.halt_s - SOLL_P.p2_spaeter_s;
+    if (ein === null || !stehend) return { ok: false, txt: 'Fall leer: ' + b.id + ' an ' + h2.id + (ein === null ? ' nicht eingesetzt' : ' fahrend eingesetzt') + ' (F69)' };
+    if (st2 === null || st2 < soll2 - SOLL_P.halt_tol[0] || st2 > soll2 + SOLL_P.halt_tol[1]) return { ok: false, txt: b.id + ' an ' + h2.id + ' nach dem Endhalt: steht ' + (st2 === null ? 'bis zum Ende' : st2.toFixed(1) + ' s') + ' statt ' + soll2 + ' s' };
+    return { ok: true, txt: b.id + ' nach dem Endhalt ' + he.id + ' (Puffer) an ' + h2.id + ' ' + SOLL_P.p2_spaeter_s + ' s nach der Ankunft eingesetzt: steht ' + st2.toFixed(1) + ' s' }; }
   for (let k = 0; k < 30 * 200 && ab === null; k++) { W.schritt(); const t = W.uhr.t;
     if (!o.nah) { if (ank === null && b.modus === 'fern' && steht_fern()) { ank = t; if (!o.nur_fern) MODUS.alles = (o.spaeter_s || 0) > 0; }
       if (ank !== null && MODUS.alles && !o.nur_fern && t >= ank + (o.spaeter_s || 0) * 30) MODUS.alles = false;
@@ -547,7 +559,7 @@ function p2(o) {
   if (st === null || st < soll - SOLL_P.halt_tol[0] || st > soll + SOLL_P.halt_tol[1]) return { ok: false, txt: b.id + ' an ' + he.id + ': steht ' + (st === null ? 'bis zum Ende' : st.toFixed(1) + ' s') + (o.nur_fern ? ' (fern)' : ' nach dem Einsetzen') + ' statt ' + soll + ' s' };
   return { ok: true, txt: b.id + ' ' + SOLL_P.spaet_s + ' s verspätet an ' + he.id + (o.nur_fern ? ', fern' : ', stehend eingesetzt' + (o.spaeter_s ? ' ' + o.spaeter_s + ' s nach der Ankunft' : '')) + ': steht ' + st.toFixed(1) + ' s' };
 }
-{ const r = [['a', { saat: 202 }], ['b', { saat: 212, spaeter_s: SOLL_P.p2_spaeter_s }], ['c Endhalt 1', { saat: 222, halt0: true }], ['d fern', { saat: 232, nur_fern: true }], ['e nah abgeräumt', { saat: 242, nah: true }]].map(([n, o]) => [n, p2(o)]);
+{ const r = [['a', { saat: 202 }], ['b', { saat: 212, spaeter_s: SOLL_P.p2_spaeter_s }], ['c Endhalt 1', { saat: 222, halt0: true }], ['d fern', { saat: 232, nur_fern: true }], ['e nah abgeräumt', { saat: 242, nah: true }], ['f nächster Halt', { saat: 252, danach: true }]].map(([n, o]) => [n, p2(o)]);
   fall('P2 Puffer am Endhalt', r.every(x => x[1].ok), r.map(x => '(' + x[0] + ') ' + x[1].txt).join('; ')); }
 // P3 Warten endet außerhalb des Bands (3.2): Bus wartet fern hinter einem Auto, der Spieler geht weit weg – die Lage läuft weiter, die Verspätung wächst nicht
 {
@@ -683,7 +695,8 @@ if (!MUT) fs.writeFileSync(path.join(ROOT, 'art/karte3/gesamt-messung.json'), JS
 if (MUT) { console.log('ROT: ' + PRUEF.filter(p => !(erg.get(p) ?? false)).map(p => p.split(' ')[0]).join(',')); process.exit(0); }
 console.log('ERGEBNIS: ' + n + ' von ' + PRUEF.length + ' Prüfungen');
 if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-gesamt-mutationen.cjs'))) {
-  const MU = require(path.join(ROOT, 'test/k3-gesamt-mutationen.cjs')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gesamt-'));
+  // GEGENPROBEN_NUR=<Ausdruck>: nur die Gegenproben, deren Name passt (Lauf 15: die neuen und die an geänderten Stellen – Laufzeit); das Ergebnis nennt dann die Auswahl
+  const NUR = process.env.GEGENPROBEN_NUR ? new RegExp(process.env.GEGENPROBEN_NUR) : null, MU = require(path.join(ROOT, 'test/k3-gesamt-mutationen.cjs')).filter(m => !NUR || NUR.test(m[0])), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gesamt-'));
   const gruen0 = new Set(PRUEF.filter(p => erg.get(p)).map(p => p.split(' ')[0])), rot0 = PRUEF.filter(p => !erg.get(p)).map(p => p.split(' ')[0]).join(',');
   const kopie = (datei, alt, neu) => { const d = fs.mkdtempSync(path.join(tmp, 'm')); for (const x of fs.readdirSync(DIR)) if (x.endsWith('.js')) fs.copyFileSync(path.join(DIR, x), path.join(d, x));
     if (datei) { const s = fs.readFileSync(path.join(d, datei), 'utf8'); if (!s.includes(alt)) return null; fs.writeFileSync(path.join(d, datei), s.replace(alt, neu)); } return d; };
@@ -698,7 +711,7 @@ if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-gesamt-mutationen.cjs'))) {
       if (m && r && !/LÄDT NICHT/.test(out)) rot++; else fehlt.push(name + (m && !/LÄDT NICHT/.test(out) ? ' (grün)' : ' (lädt nicht – zählt nicht, F68)'));
       zeilen.push(name + ': ' + (m && !/LÄDT NICHT/.test(out) ? (r || 'grün') : 'lädt nicht')); log('  Gegenprobe ' + name + ': ' + (m && !/LÄDT NICHT/.test(out) ? (r || 'GRÜN') : 'lädt nicht')); res(); }); });
   (async () => { const q = MU.slice(); const w = async () => { while (q.length) await lauf1(q.shift()); }; await Promise.all([w(), w()]);
-    const txt = 'ERGEBNIS: ' + n + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (fehlt.length ? ' – nicht erkannt: ' + fehlt.join(', ') : '');
+    const txt = 'ERGEBNIS: ' + n + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (NUR ? ' (Auswahl /' + NUR.source + '/, die übrigen nicht gelaufen)' : '') + (fehlt.length ? ' – nicht erkannt: ' + fehlt.join(', ') : '');
     console.log(txt); fs.writeFileSync(path.join(ROOT, 'art/karte3/gesamt-test.txt'), txt + '\n' + zeilen.sort().join('\n') + '\n');
     process.exit(n === PRUEF.length && rot === MU.length ? 0 : 1); })();
 } else process.exit(n === PRUEF.length ? 0 : 1);

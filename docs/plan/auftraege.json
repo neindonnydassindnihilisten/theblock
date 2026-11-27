@@ -25803,8 +25803,247 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Teil 10b, zweiter Teil: keine neue Spielregel; Prüflücken schließen (Prüfung zuerst mit Ausgangswert und Gegenprobe), gefundene Fehler im Kern beheben. Danach bleibt 10c (Schlussbericht).",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise (Probe)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel mit „## Quellen“ und „## Annahmen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-feinabstimmung2-gd.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer",
+        "## 7. Gemessen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert (G12 rot auf dem Kern vor Lauf 15)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/pruefluecken-ausgangswert.txt",
+       "enthaelt": [
+        "✗ G12",
+        "statt 8.5 Spielminuten",
+        "steht am Endhalt 0.4 s"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüflücken geschlossen, gefundene Fehler behoben (Messen über daten.tat, Puffer am Endhalt beim Einsetzen und nach dem Abräumen); G10, G11, G12 grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ G12",
+        "✔ G11",
+        "✔ G10",
+        "✔ G1 ",
+        "✔ G2",
+        "✔ G3",
+        "✔ G5",
+        "✔ G6",
+        "✔ G7",
+        "✔ G8",
+        "✔ G9",
+        "ERGEBNIS: 11 von 12 Prüfungen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben der Gesamtprüfung (mit Q01–Q27) rot",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/gesamt-test.txt",
+       "enthaelt": [
+        "Gegenproben 68 von 68 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Geprüfte Kerne bleiben grün (ÖPNV I, Straßenbahn, Mitfahren, Taxi)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-oepnv.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-strassenbahn.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-mitfahren.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-taxi.cjs --ohne-gegenproben",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei neu gebaut (Sprungpunkt Endhalt), Ladetest, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "mkdir -p /tmp/abn-gesamt && cd /tmp/abn-gesamt && node /home/claude/theblock/test/k3-gesamt-welt.cjs",
+       "erwartet": [
+        "GESAMT-WELT: ok"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c 'Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s)' dist/der-block-karte3-probe-gamedesign.html",
+       "erwartet": [
+        "[1-9]"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet origin/claude/karte3 -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js src/k3/fuss.js && git diff --quiet 39e4249 -- src/k3/npc2.js src/k3/polizei.js src/k3/polizei2.js src/k3/taxi.js src/k3/mitfahren.js src/k3/strassenbahn.js && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer, Befunde behoben oder vorgelegt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-feinabstimmung2-gd.md",
+       "enthaelt": [
+        "## Zweiter Prüfer",
+        "Behoben",
+        "Vorgelegt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3, Fehlerliste F77",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 15"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F77 – Grenzfall nur im günstigsten Augenblick"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Übergabe neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Fassung 15",
+        "Paket 10c"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Befund Leute II (Bestechung bei vollen Benannten) und Spurwechsel beim Einsetzen",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "vorgelegt, nicht gebaut: npc2.js gehört zu Paket 5 und braucht eine Spielregel (Frage im Schlussbericht); Spurwechsel ohne eigene Szene"
+    },
+    {
+     "nr": 11,
+     "text": "Quellen-Check oepnv bestätigt",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "Bestätigen mit --abgeglichen von der Arbeitsumgebung abgelehnt (Berechtigung) – nicht umgangen; braucht den Projektinhaber"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Feinabstimmung: nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "regel": "Ganz gelesen (Lauf 15). Keine neue Spielregel; Messgröße „Tat → Meldung“ muss gegen die richtige Tat gerechnet werden."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "später eine echte Linie, die ihre Runde fährt, an Haltestellen hält, man wartet, steigt ein und wieder aus",
+     "regel": "In Lauf 15 nur Abschnitt 4 (ÖPNV) gezielt nachgesehen: ein Bus, der am Endhalt steht, muss dort sichtbar stehen (8 s), nicht sofort weiterfahren."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer: Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht)",
+     "regel": "Abschnitte 2 und 3 gelesen: Festhängen trotz Schutz muss enden (P5); Warten endet außerhalb des Bands (P3)."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Letzter Ausweg:** Wer länger als 45 s steht und nicht gesehen wird, verschwindet.",
+     "regel": "Regel 18 gezielt nachgesehen: auch ein vor der Blase geschützter Bus wird nach 45 s Festhängen außer Sicht abgeräumt (P5, gemessen 46,8 s)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Die Stadt wirkt voll, weil alles knapp außerhalb des Blicks entsteht und verschwindet",
+     "regel": "Nicht neu gelesen (Stand Lauf 14); Taxistand rückt nur ungesehen nach (P9)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Ganz gelesen; zweiter Prüfer als eigener Agent, Befunde sind Fehler – behoben oder vorgelegt (Bauzettel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Objekt D der Probe-Spieldatei (Linien L1–L3, T1, Spurnetz k3v, Orte k3p2, Läden k3n/k3w); Ereignisnummern aus fundament.js (nr), Schlüssel der Tat in polizei.js (key = e.nr, Bestechung 'n' + Nummer).",
+    "f2": "Annahmen im Bauzettel („## Annahmen“): Meldung trägt die Tat (bestätigt), Puffer verschiebt die Ankunft (bestätigt, Ausgangswert 0,4 s), Rücksetzen nach dem Einsetzen/um 23 Uhr wirkungslos (am Code bestätigt), Schutz hindert Festhängen nicht (bestätigt, 46,8 s), Werkstätten/Kleidungsläden sind Läden von Betriebe (bestätigt).",
+    "f3": "Ursachen: Messen nahm „letzten Überfall“ statt der Kennung (eine Zuordnung ohne zweiten Kandidaten nie geprüft); Puffer am Endhalt an zwei Stellen nicht mitgedacht (setze, zurueck) – F77 neu.",
+    "f4": "test/k3-gesamt.cjs G12 (P1–P9) vor dem Kern, Ausgangswert art/karte3/pruefluecken-ausgangswert.txt; Gegenproben Q01–Q27 in test/k3-gesamt-mutationen.cjs.",
+    "f5": "Probe: „Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s)“ – vorher fuhr ein verspäteter Bus, der außer Sicht ankam, sofort weiter; jetzt steht er noch rund 8 s am Halt.",
+    "f6": "Kleinster Schritt: Prüfung G12 und zwei kleine Berichtigungen; nicht angefasst: verkehr.js, fahren.js, npc2.js (Befund vorgelegt), Motor, Hauptspieldatei (byte-gleich, md5 da3b6c53…), Spielzahlen."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 03:4x): 8 Befunde ohne Quelle, 4 Logikfehler, 13 grüne Varianten; behoben 1–8 (Kommentare, A-Zahlen, Bauzettel an den Test), b2 (Puffer doppelt nach dem Abräumen), b4, alle 13 Varianten als Gegenproben Q15–Q27 mit erweiterten Fällen; vorgelegt b1 (Taten von Polizei II ohne Nummer), b3 (Befund npc2.js: Bestechung bei vollen Benannten), Variante 3 – Einzelheiten im Bauzettel, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }
