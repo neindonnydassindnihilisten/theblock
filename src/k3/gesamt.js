@@ -12,8 +12,9 @@
     geist_runden: 3,         // ein Wagen, den ein Kern führt, darf höchstens 3 Runden nicht im Verkehr sein (der Kern merkt es in seiner nächsten Runde)
     monat_s: 30 * 86400,     // Spielmonat = 30 Spieltage (wie Geld und Wirtschaft I)
     geld_stunden: 48,        // Messen behält die Geldmenge der letzten 48 Spielstunden (je Stunde ein Wert), dazu je Spielmonat einen
-    taten_max: 20000         // Messen merkt sich die Zeit der letzten 20 000 Ereignisse, um Meldungen ihrer Tat zuzuordnen (Lauf 15): bei höchstens 200 Ereignissen je Spielminute
-                             // (Grenze des Fundaments) reicht das mindestens 100 Spielminuten zurück; Meldungen kamen in allen Messungen bis 47 Spielminuten nach der Tat
+    taten_max: 20000,        // A (Lauf 15): Messen merkt sich die Zeit der letzten 20 000 Ereignisse, um Meldungen ihrer Tat zuzuordnen – bei höchstens 200 Ereignissen je Spielminute
+                             // (Grenze des Fundaments) mindestens 100 Spielminuten zurück; Meldungen kamen in den Messungen höchstens 27,4 Spielminuten nach der Tat
+    ueberfaelle_max: 50      // A (Lauf 15): Liste der letzten Ladenüberfälle (nur zum Nachsehen), begrenzt, damit sie in Langläufen nicht wächst
   };
   // Reihenfolge, in der sich die Systeme in der Probe-Spieldatei anmelden (Motor, dann die Probe-Dateien in der Reihenfolge von welt3.py)
   const REIHE = [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute'], ['geld', 'folgen'], ['wirtschaft', 'stadt'], ['lieferwagen', 'folgen'], ['betriebe', 'folgen'], ['npc', 'leute'], ['npc2', 'leute'],
@@ -102,9 +103,9 @@
       const t = this.T.W.uhr.t, d = e.daten || {}; this.je_art[e.art] = (this.je_art[e.art] || 0) + 1;
       const m = Math.floor(t / 60), n = (this.je_min.get(m) || 0) + 1; this.je_min.set(m, n); if (n > this.max_min) this.max_min = n; if (this.je_min.size > 4) this.je_min.delete(this.je_min.keys().next().value);
       // jede Tat ist ein Ereignis; Polizei I meldet mit daten.tat = Nummer dieses Ereignisses (bei Bestechung 'n' + Nummer) – Messen rechnet ab dieser Tat,
-      // nicht ab dem letzten Ladenüberfall (zweiter Prüfer Lauf 13; Gesamtprüfung G12/P1, Lauf 15: zwei Überfälle nacheinander, Meldung zur ersten 4 statt 8,5 Spielminuten)
+      // nicht ab dem letzten Ladenüberfall (zweiter Prüfer Lauf 13; Gesamtprüfung G12/P1, Lauf 15: zwei Überfälle nacheinander, Meldung zur ersten 4,5 statt 8,5 Spielminuten)
       if (e.art !== 'polizei_meldung') { this.zeit_nr.set(e.nr, t); if (this.zeit_nr.size > this.R.taten_max) this.zeit_nr.delete(this.zeit_nr.keys().next().value); }
-      if (e.art === 'ueberfall_laden') this.taten.push({ t, laden: d.laden, nr: e.nr });
+      if (e.art === 'ueberfall_laden') { this.taten.push({ t, laden: d.laden, nr: e.nr }); if (this.taten.length > this.R.ueberfaelle_max) this.taten.shift(); }
       else if (e.art === 'polizei_meldung') { const k = typeof d.tat === 'string' && d.tat[0] === 'n' ? +d.tat.slice(1) : d.tat, t0 = this.zeit_nr.get(k); this.meldungen.push({ quelle: d.quelle, art: d.art, tat: d.tat, t, min: t0 !== undefined ? Math.round((t - t0) / 6) / 10 : null }); }
       else if (e.art === 'fahndung_stufe') { if (!this.offen) { this.offen = { beginn: t, ende: null, dauer_min: null, stufe: d.stufe }; this.fahndungen.push(this.offen); } else this.offen.stufe = Math.max(this.offen.stufe, d.stufe); }
       else if (e.art === 'fahndung_ende') { if (this.offen) { this.offen.ende = t; this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10; this.offen = null; } }

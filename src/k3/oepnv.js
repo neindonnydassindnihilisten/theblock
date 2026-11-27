@@ -223,7 +223,9 @@
     zurueck(b, t, grund) {                                                  // der Wagen ist aus dem Verkehr: wieder Fahrplan, mit der Verspätung, die er gerade hat
       const a = b.a, K = b.K;
       // am Halt: fern fährt er ab, wann er auch nah abgefahren wäre (frühestens 8 s nach der Ankunft, nie vor Plan) – die Reststandzeit bleibt (zweiter Prüfer 17)
-      if (b.halt !== null) b.vsp = Math.max(0, b.t_an + this.R.halt_s * this.spielsek - (b.runde + K.plan.ab[b.halt]));
+      if (b.halt !== null) { b.vsp = Math.max(0, b.t_an + this.R.halt_s * this.spielsek - (b.runde + K.plan.ab[b.halt]));
+        // am Endhalt ist der Puffer damit schon verrechnet (Wende = Halt ab Ankunft): fern nicht noch einmal abziehen (zweiter Prüfer Lauf 15, b2 – sonst „führe“ er fern vor seiner Ankunft ab)
+        if (K.halte[b.halt].ende) { b.puffer = (b.halt === 0 ? b.runde - K.plan.U : b.runde) + ':' + b.halt; b.puffer_d = 0; } }
       else b.vsp = Math.max(0, (t - b.runde) - this.planzeit(K, a.abschnitt, a.seg, a.d));
       if (this.V.belegt.get(a.parkziel_) !== undefined && !this.V.autos.includes(a)) { this.V.belegt.delete(a.parkziel_); this.V.geparkt.delete(a.nr); }
       b.a = null; b.halt = null; b.modus = 'fern'; this.z[grund]++;

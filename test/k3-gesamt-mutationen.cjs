@@ -3,6 +3,21 @@
 // Jede Mutation muss im selben Modus wie der Vergleichslauf mindestens eine Prüfung rot machen, die ohne Mutation grün ist.
 'use strict';
 module.exports = [
+  // ---------- Lauf 15: Prüflücken (G12, Bauzettel bauzettel-feinabstimmung2-gd.md) ----------
+  ['Q01 Messen: Meldung zur letzten Tat statt zur gemeldeten', 'gesamt.js', "t0 = this.zeit_nr.get(k);", "t0 = this.taten.length ? this.taten[this.taten.length - 1].t : undefined;"],
+  ['Q02 Puffer verschiebt die Ankunft am Endhalt', 'oepnv.js', "const vor = b.puffer === q.runde + ':' + q.halt ? b.puffer_d || 0 : 0;", 'const vor = 0;'],
+  ['Q03 Warten endet nicht außerhalb des Bands', 'oepnv.js', '        } else b.halten = null;', '        }'],
+  ['Q04 Lücke hinter dem Heck 4 m', 'oepnv.js', 'luecke_m: 8,', 'luecke_m: 4,'],
+  ['Q05 kein Aufholen hinter dem Heck', 'oepnv.js', 'x.d > d - l - R.luecke_m - Math.max(0, x.v - v) * 2.5', 'x.d > d - l - R.luecke_m'],
+  ['Q06 Bögen davor nicht geprüft', 'oepnv.js', 'muendung_m: 40,', 'muendung_m: 0,'],
+  ['Q07 Kasten ohne Rand', 'oepnv.js', 'rand_m: 1 ', 'rand_m: 0 '],
+  ['Q08 Kasten nicht geprüft', 'oepnv.js', '      for (const x of V.autos) if (V.ueberlappen(k, V.kasten(x))) return false;\n', ''],
+  ['Q09 Schutz verhindert das Abräumen beim Festhängen', 'oepnv.js', '        else a.steht = 0;', '        else { a.steht = 0; a.warten = 0; }'],
+  ['Q10 Lackierer ändert das Auto nicht', 'gesamt.js', 'T.auto.farbe = f % farben;', 'T.auto.farbe = T.auto.farbe;'],
+  ['Q11 Auto nicht an Polizei II', 'gesamt.js', 'auto: () => (T.auto ? { id: T.auto.id, farbe: T.auto.farbe } : null),', 'auto: () => null,'],
+  ['Q12 Bestochene schweigen nicht (schweigt nicht verbunden)', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr)))', 'schweigt: m => false'],
+  ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }", 'offen: id => true'],
+  ['Q14 Taxistand rückt im Blick nach', 'taxi.js', '(b === undefined || b === \'fest\' || b === STAND) && !this.sichtbar(p))', '(b === undefined || b === \'fest\' || b === STAND))'],
   // ---------- Lauf 14: hinter Autos warten (G11, Befund G-3) – oepnv.js, strassenbahn.js ----------
   ['H01 kein Halten hinter Autos', 'oepnv.js', ' else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }', ''],
   ['H02 Halten ohne Ende', 'oepnv.js', 'bis = Math.min(t, H.seit + this.R.halten_s * this.spielsek)', 'bis = t'],
@@ -26,7 +41,8 @@ module.exports = [
   ['Z06 Lieferwagen vor Wirtschaft angemeldet', 'gesamt.js', "W.melde_an('wirtschaft', 'stadt', T.Wi);", "W.melde_an('wirtschaft', 'folgen', T.Wi);"],
   ['Z07 Messen verbraucht Zufall des Verkehrs', 'gesamt.js', 'const T = this.T, V = T.V; this.runde++;', 'const T = this.T, V = T.V; this.runde++; if (V) V.zufall.zahl();'],
   ['Z08 Messen: Warten ab 8 statt 4 m', 'gesamt.js', 'halt_m: 4,', 'halt_m: 8,'],
-  ['Z09 Messen: Meldung in halben Spielminuten', 'gesamt.js', "min: tat ? Math.round((t - tat.t) / 6) / 10 : null", "min: tat ? Math.round((t - tat.t) / 3) / 10 : null"],
+  // Z09: Stelle in Lauf 15 nach der Änderung in Messen (Zuordnung über daten.tat) nachgezogen
+  ['Z09 Messen: Meldung in halben Spielminuten', 'gesamt.js', "min: t0 !== undefined ? Math.round((t - t0) / 6) / 10 : null", "min: t0 !== undefined ? Math.round((t - t0) / 3) / 10 : null"],
   ['Z10 Messen: Fahndungsdauer ab der Tat', 'gesamt.js', 'this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10;', 'this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10 + 3;'],
   ['Z11 Messen: Pleiten im falschen Monat', 'gesamt.js', "if (e.art === 'laden_pleite') { const i = Math.floor(t / this.R.monat_s);", "if (e.art === 'laden_pleite') { const i = Math.floor(t / this.R.monat_s) + 1;"],
   ['Z12 Messen: Taxi-Warten doppelt', 'gesamt.js', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 30) / 10 });', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 15) / 10 });'],
