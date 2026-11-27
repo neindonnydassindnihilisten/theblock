@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T20:48:19+01:00",
- "herzschlag": "2026-11-27T20:54:55+01:00",
+ "herzschlag": "2026-11-27T21:28:20+01:00",
  "auftrag": "2026-11-27-2049-ausbau-b",
- "paket": "B1a Blase prüft den ganzen Wagen (angefangen)",
+ "paket": "B1a Fassung 2 (Befunde des zweiten Prüfers) und B1b Linksabbieger und Heck langer Wagen (angefangen)",
  "erledigt": [],
- "notiz": "Spur B Lauf 2 (übernimmt Lauf 1, der vorzeitig endete): B1a – acht Pflichtprüfungen am neuen Kern nicht schlechter als der Ausgangswert (k3-gesamt 12/12 statt 11/12, G4 grün; k3-verkehr wie vorher Rückgabewert 1 = Belastungsprobe); läuft: zweiter Prüfer B1a, Erkundung B1b."
+ "notiz": "Spur B Lauf 2: B1a – Pflichtprüfungen nicht schlechter; zweiter Prüfer: 20 Befunde (art/karte3/ausbau-b/b1a-zweiter-pruefer.md). Prüfung neu gefasst (Fassung 2, V1–V9, vor dem Kern), Ausgangswert 1 von 9 (b1-f2-ausgangswert.txt): V4 3 erschienen/1 verschwunden/2 vom Bordstein, V8 422 von 3555 Szenen mit Zusammenstoß, V9 Heck bis 16 m neben dem Weg. Läuft: Kern B1a Fassung 2, dann B1b."
 }
