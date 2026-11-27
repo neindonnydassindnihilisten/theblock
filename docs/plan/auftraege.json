@@ -25868,7 +25868,7 @@
     {
      "nr": 4,
      "text": "Gegenproben der Gesamtprüfung (mit Q01–Q27) rot",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26011,7 +26011,7 @@
    ],
    "gelesen": {
     "docs/plan/gamedesign-1125.md": {
-     "zitat": "Feinabstimmung: nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
      "regel": "Ganz gelesen (Lauf 15). Keine neue Spielregel; Messgröße „Tat → Meldung“ muss gegen die richtige Tat gerechnet werden."
     },
     "docs/plan/erfahrungen.md": {
@@ -26019,7 +26019,7 @@
      "regel": "In Lauf 15 nur Abschnitt 4 (ÖPNV) gezielt nachgesehen: ein Bus, der am Endhalt steht, muss dort sichtbar stehen (8 s), nicht sofort weiterfahren."
     },
     "docs/plan/verbindungen.md": {
-     "zitat": "Nichts hängt für immer: Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht)",
+     "zitat": "Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht)",
      "regel": "Abschnitte 2 und 3 gelesen: Festhängen trotz Schutz muss enden (P5); Warten endet außerhalb des Bands (P3)."
     },
     "docs/plan/verkehr.md": {
