@@ -1,0 +1,13 @@
+=== Prüfung Straßenbahn (test/k3-strassenbahn.cjs) ===
+Langlauf: 8 Läufe zu 260 echten s; 45 Bahnen erschienen, 72 Halte, 36570 Lagen
+  ✔ S1 Daten (Gleis, Halte) – 10 Halte (Ankunft T1-H05,T1-H10), Linie 968/968 m, Haltabstand 190–351 m, Wege nur über das Gleis der Karte (42 Stücke), innere Spur, Ankunft = Spiegel der Abfahrt (4,76 m), Schilder auf dem Gehweg rechts der Fahrtrichtung, Automaten Nordtor/Bahnhof/Endstelle
+  ✔ S2 Fahrplan im Takt – Umlauf 180 Spielmin (6 Wagen), Takt 30 Spielmin an Abfahrten Nordtor/Bahnhof/Endstelle, Gleiswechsel 4 s, Wende 20 s, 5–23 Uhr; Plan nachgerechnet
+  ✔ S3 nur auf dem Gleis – 36570 Lagen im Verkehr, neben dem Gleis 0 ; fern 4320 (Lage = eigener Fahrplan ±1 m: 4320), neben dem Plan 0 
+  ✔ S4 nie im Blick erscheinen – erschienen 45, im Blick 0 , unter 110 m 0, im Blick verschwunden 0 ; 3 Uhr 0, fern im Verkehr 0
+  ✔ S5 hält an jedem Halt – Halte 72, Reihenfolge falsch 0 , zu kurz 0 , vor Plan 0  (eigener Plan 69-mal)
+  ✔ S6 Gleiswechsel an der Endstelle – Endstelle Nord und Süd: Ankunft → Gegengleis nach 8.0 / 8.0 echten s, ein Wagen, Abfahrt nicht vor Plan; Gegengleis besetzt → wartet 90 s; Autos dahinter → Wechsel nach 8.0 s
+  ✔ S7 Verkehr – Zusammenstöße mit Bahn 0  (Vorfälle 0; zum Vergleich alle Vorfälle im Verkehr 0, davon mit Lkw/Bus 0), nach 45 s Warten herausgenommen 0 , längstes Warten außerhalb der Halte 34 s, doppelt 0, nachts im Dienst 0
+  ✔ S8 Mitfahren – Nordtor → Bahnhof echt mitgefahren (Figur in der Mitte), 1,5 m neben dem Schild ausgestiegen; am Ankunfts-Halt kein Einsteigen; vorgespult bis zur Endstelle (Uhr = eigener Plan ±3 s), dort raus
+  ✔ S9 Fahrschein gemeinsam – Schein vom Bus-Automaten gilt in der Bahn (ein Zähler), Automat der Bahn 2,9 ja / 3,1 nein, ohne Automat nein, 320 Pf an kasse:oepnv, Geld-Prüfung 0
+  ✔ S10 Gleichlauf, unberührt – Prüfsumme zweimal 98673719; Bus-Kern mit und ohne Bahn gleich; oepnv.js, mitfahren.js, verkehr.js, fahren.js, fuss.js, geld.js, fundament.js, welt_motor.html unverändert (eb4998a)
+ERGEBNIS: 10 von 10 Prüfungen

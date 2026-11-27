@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T20:48:19+01:00",
- "herzschlag": "2026-11-27T20:48:19+01:00",
- "auftrag": "2026-11-27-1655-ausbau-b",
+ "herzschlag": "2026-11-27T20:54:55+01:00",
+ "auftrag": "2026-11-27-2049-ausbau-b",
  "paket": "B1a Blase prüft den ganzen Wagen (angefangen)",
  "erledigt": [],
- "notiz": "Spur B Lauf 2 übernimmt: Lauf 1 endete vorzeitig (letzter Herzschlag 17:29, älter als 100 Minuten). Weiter bei B1a: Pflichtprüfungen am neuen Kern, zweiter Prüfer. Vorstand Lauf 1: Kern berichtigt (40e9957), k3-verkehr-b1 5/5, 20/20 Gegenproben rot, Probe gebaut, Ladetest ok."
+ "notiz": "Spur B Lauf 2 (übernimmt Lauf 1, der vorzeitig endete): B1a – acht Pflichtprüfungen am neuen Kern nicht schlechter als der Ausgangswert (k3-gesamt 12/12 statt 11/12, G4 grün; k3-verkehr wie vorher Rückgabewert 1 = Belastungsprobe); läuft: zweiter Prüfer B1a, Erkundung B1b."
 }
