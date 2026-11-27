@@ -13,6 +13,8 @@
   // „Der ganze Wagen“ ist der Umriss seines Kastens: Punkte auf beiden Längsseiten, höchstens UMRISS_M auseinander, die vier Ecken immer dabei (Wahl W2 Fassung 2).
   // Geparkter Wagen am Bordstein: derselbe Kasten wie bei den Zusammenstößen (zaehleStoesse).
   const UMRISS_M = 1.0, PARK_L = 4.3, PARK_B = 1.75;
+  // B1b: so viele Linien hinter sich merkt sich ein Wagen (Spur, Bogen, Spur, Bogen – genug für 18,1 m Bahn über eine Stummelspur)
+  const HER_MAX = 4;
   // AUSBAU-B Ende
 
   // ---------- Geometrie einer Linie ----------
@@ -30,6 +32,8 @@
   class Verkehr {
     constructor(netz, o = {}) {
       this.N = netz; this.o = o; this.autos = []; this.nr = 0; this.zeit = 0; this.runde = 0;
+      // AUSBAU-B (B1b): Bögen, in denen noch das Heck eines Wagens liegt, der sie mit der Nase schon verlassen hat
+      this.nachlaufSegs = new Set();
       this.z = { zusammenstoss: 0, rot_gefahren: 0, ohne_freigabe: 0, harte_bremsung: 0, entfernt_haengt: 0, angekommen: 0, erzeugt: 0, im_bild_erzeugt: 0, im_bild_entfernt: 0, auffahren: 0, ohne_weg: 0, max_warten: 0 };
       // Segmente: Spuren 'S<r>_<i>' und Bögen 'B<id>'
       this.seg = new Map();
@@ -117,6 +121,8 @@
       if (grund === 'blase' || grund === 'entfernt_haengt') { const si = sicht || this.o.sichtbar; if (si && this.imBlick(a, si)) this.z.im_bild_entfernt++; }
       // AUSBAU-B Ende
       const seg = this.seg.get(a.seg); if (seg) seg.autos = seg.autos.filter(x => x !== a);
+      // AUSBAU-B (B1b): Marke für den Nachlauf der Bögen (wer entfernt ist, liegt nirgends mehr mit dem Heck)
+      a.fort = true;
       this.autos = this.autos.filter(x => x !== a); if (a.parkziel && this.belegt.get(a.parkziel) === a.nr) this.belegt.delete(a.parkziel);
       if (grund && this.z[grund] !== undefined) this.z[grund]++;
     }
@@ -178,7 +184,9 @@
       // wer aus derselben Spur gerade in einen anderen Bogen eingebogen ist, steht noch vor einem (zweiter Prüfer / Messung 18.11.: Geradeausfahrer überholte den Linksabbieger in der Kreuzung)
       let best = { gap: Infinity, vv: 0, halt, wer: undefined };
       const geschw = (bogenSeg, basis) => { const vonSpur = this.seg.get('S' + bogenSeg.b.von[0] + '_' + bogenSeg.b.von[1]);
-        for (const j of vonSpur ? vonSpur.raus : []) { if (j === bogenSeg.b.id) continue; for (const x of this.seg.get('B' + j).autos) if (x.d - x.l < 12) { const g = basis + x.d - x.l; if (g < best.gap && g > -x.l) best = { gap: g, vv: x.v, halt, wer: x.nr }; } } };
+        for (const j of vonSpur ? vonSpur.raus : []) { if (j === bogenSeg.b.id) continue; const sj = this.seg.get('B' + j); for (const x of sj.autos) if (x.d - x.l < 12) { const g = basis + x.d - x.l; if (g < best.gap && g > -x.l) best = { gap: g, vv: x.v, halt, wer: x.nr }; }
+          // AUSBAU-B (B1b): auch wer den anderen Bogen mit der Nase schon verlassen hat, steht mit dem Heck noch vor einem (Nachlauf; gemessen 27.11.: Hintermann fuhr in das Heck der Bahn)
+          if (sj.nachlauf) for (const x of sj.nachlauf) { if (x.fort || x === a) continue; const hk = this.heckIm(x, sj); if (hk < 12) { const g = basis + hk; if (g < best.gap && g > -x.l) best = { gap: g, vv: x.v, halt, wer: x.nr }; } } } };
       if (vorn) best = vorn;
       if (seg.art === 'bogen') geschw(seg, -a.d);
       if (seg.art === 'spur') for (const t of this.N.richtungen[seg.r].spuren) {          // wer gerade aus der Nachbarspur herübergleitet, zählt schon als Vordermann
@@ -243,6 +251,8 @@
       for (const [j, sHier, sDort] of b.feinde) {
         const andere = this.seg.get('B' + j);
         for (const x of andere.autos) if (x.d < sDort + x.l + 1.0) { this.grund = 'G6'; return false; }         // wer im feindlichen Bogen vor oder auf dem Punkt ist, sperrt immer (Regel 6)
+        // AUSBAU-B (B1b): auch wer den feindlichen Bogen mit der Nase schon verlassen hat, sperrt, solange sein Heck noch vor oder auf dem Punkt liegt (Bahn 18,1 m, Bus 12 m, Lkw 7,5 m)
+        if (andere.nachlauf) for (const x of andere.nachlauf) if (!x.fort && this.heckIm(x, andere) < sDort + 1.0) { this.grund = 'G6'; return false; }
         const fb0 = this.N.boegen[j], fs0 = this.seg.get('S' + fb0.von[0] + '_' + fb0.von[1]);
         for (const x of fs0.autos) if (x.frei === j && fs0.L.l - x.d < 40) { this.grund = 'G7'; return false; }   // schon freigegeben (Regel 25): auch wer Vorfahrt hat, wartet
         if (!b.weicht.includes(j)) continue;
@@ -304,9 +314,13 @@
             if (a.frei === null) { if (a.d > s.L.l + 0.5) this.z.ohne_freigabe++; a.d = Math.min(a.d, s.L.l); break; }
             const ueber = a.d - s.L.l; s.autos = s.autos.filter(x => x !== a); const nb = this.seg.get('B' + a.frei);
             if (this.licht(a.frei) === 'rot') this.z.rot_gefahren++;
+            // AUSBAU-B (B1b): der Wagen merkt sich die Linien hinter sich (jüngste zuerst) – dort liegt sein Heck
+            a.her = [s.id].concat(a.her || []).slice(0, HER_MAX);
             a.seg = nb.id; a.d = ueber; nb.autos.push(a); this.sortiere(nb); a.weg.shift(); a.frei = null; s = nb;
           } else {
             const ueber = a.d - s.L.l; s.autos = s.autos.filter(x => x !== a); const ns = this.seg.get(s.nach);
+            // AUSBAU-B (B1b): Linie merken; der Bogen führt den Wagen im Nachlauf, bis auch sein Heck heraus ist
+            a.her = [s.id].concat(a.her || []).slice(0, HER_MAX); (s.nachlauf = s.nachlauf || []).push(a); this.nachlaufSegs.add(s);
             a.seg = ns.id; a.d = ueber; ns.autos.push(a); this.sortiere(ns); s = ns;
             if (!a.weg.length && (a.ziel === null || ns.r === a.ziel) && !a.parkziel) {
               if (this.knoten[this.N.richtungen[ns.r].nach].art === 'rand') { a.amRand = true; }
@@ -335,6 +349,8 @@
         if (a.parkziel && s.art === 'spur' && s.r === a.ziel && a.d >= (a.parks || 0) - 0.5 && a.v < 1.0) fertig.push(a);
         if (a.amRand && s.art === 'spur' && a.d > s.L.l - 2) fertig.push(a);
       }
+      // AUSBAU-B (B1b): Nachlauf der Bögen pflegen – heraus ist, wessen Heck das Ende des Bogens erreicht hat (oder wer entfernt wurde)
+      for (const bs of this.nachlaufSegs) { bs.nachlauf = bs.nachlauf.filter(x => !x.fort && this.heckIm(x, bs) < bs.L.l); if (!bs.nachlauf.length) this.nachlaufSegs.delete(bs); }
       // 3. angekommen: einparken (Platz bleibt belegt, Auto wird geparkt), am Rand hinaus
       for (const a of new Set(fertig)) { if (a.parkziel) { this.belegt.set(a.parkziel, 'fest'); this.geparkt.add(a.nr); } a.parkziel = null; this.z.angekommen++; this.entferne(a); if (this.o.angekommen) this.o.angekommen(a); }
       // 4. Zusammenstöße zählen – in der Welt, nicht auf der Linie (zweiter Prüfer 18.11.: über Segmentgrenzen fiel nichts auf): Rechtecke Länge × Breite, Trennachsen-Test;
@@ -356,12 +372,27 @@
     }
     breite(l) { return l > 6 ? 2.4 : l < 2.5 ? 0.8 : 1.75; }
     // Wagenkasten als Sehne von der Hinterachse zur Front (im Bogen nicht in Frontrichtung nach hinten verlängert – das schwenkte quer in die Nachbarspur)
+    // AUSBAU-B Anfang (B1b): Das Heck liegt auf dem gefahrenen Weg – l Meter hinter der Nase über die Linien, die der Wagen hinter sich hat (a.her), erst davor gerade nach hinten.
+    // Vorher lag es hinter jedem Segmentanfang gerade nach hinten: nach dem Abbiegen quer über die Kreuzung (Befund der Gamedesign-Läufe, uebergabe-gamedesign.md 6;
+    // gemessen 27.11.: bis 15,6 m neben dem Weg bei 18,1 m Länge). Beim Spurwechsel (a.quer) gleitet das Heck mit, solange es auf der eigenen Spur liegt; liegt es noch auf einer
+    // Linie davor (Bogen, aus dem der Wagen kam), bleibt es dort – das ist der gefahrene Weg (gemessen in k3-oepnv: mit Versatz lag das Heck des Busses 3 m in der Gegenspur).
+    hinten(a, r) {
+      let s = this.seg.get(a.seg), d = a.d - r, i = 0; const her = a.her || [];
+      while (d < 0 && i < her.length) { s = this.seg.get(her[i++]); d += s.L.l; }
+      if (d >= 0) return lage(s.L, d);
+      const st = lage(s.L, 0); return { x: st.x + Math.cos(st.w) * d, y: st.y + Math.sin(st.w) * d };
+    }
+    // Ort des Hecks längs eines Bogens, den der Wagen hinter sich hat: Meter ab dem Anfang des Bogens (negativ: noch in der Spur davor; ab der Bogenlänge: heraus)
+    heckIm(a, bs) {
+      const her = a.her || [], i = her.indexOf(bs.id); if (i < 0) return Infinity;
+      let m = a.d - a.l + bs.L.l; for (let k = 0; k < i; k++) m += this.seg.get(her[k]).L.l; return m;
+    }
     koerper(a) {
-      const s = this.seg.get(a.seg), f = this.lage(a); let h;
-      if (a.d >= a.l) { h = lage(s.L, a.d - a.l); if (a.quer) { const k = a.quer.t / 1.5; h = { x: h.x + a.quer.dx * k, y: h.y + a.quer.dy * k }; } }
-      else { const st = lage(s.L, 0), r = a.l - a.d; h = { x: st.x - Math.cos(st.w) * r, y: st.y - Math.sin(st.w) * r }; }
+      const f = this.lage(a); let h = this.hinten(a, a.l);
+      if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h = { x: h.x + a.quer.dx * k, y: h.y + a.quer.dy * k }; }
       const w = Math.atan2(f.y - h.y, f.x - h.x); return { x: (f.x + h.x) / 2, y: (f.y + h.y) / 2, a: w };
     }
+    // AUSBAU-B Ende
     kasten(a) { const k = this.koerper(a); return this.rechteck(k.x, k.y, k.a, a.l, this.breite(a.l)); }
     // AUSBAU-B Anfang (B1a Fassung 2): der ganze Wagen als Umriss seines Kastens. Befund G-5/G4 der Gamedesign-Läufe: Blase und Regel 18 fragten die Sicht nur an der Nase,
     // Autos erschienen und verschwanden mit Mitte oder Heck im Blick (verkehr.md Regeln 11 und 18 gelten für das Auto, nicht für einen Punkt; F75). Fassung 1 nahm drei Punkte der

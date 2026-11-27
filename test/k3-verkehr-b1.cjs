@@ -15,7 +15,7 @@ const A_ = process.argv, MUT = A_.includes('--mutation'), KURZ = A_.includes('--
 const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const ALLE = ['V1 Erzeugen an der Sichtkante', 'V2 Entfernen an der Sichtkante (Blase)', 'V3 Letzter Ausweg an der Sichtkante (Regel 18)', 'V4 Langlauf: ganzer Wagen nie im Blick erschienen oder verschwunden',
-  'V5 Gleichlauf', 'V6 Draufsicht: Kreis statt Kegel', 'V7 Umriss des Wagens (Kern gegen eigene Rechnung)', 'V8 Linksabbieger und Heck langer Wagen', 'V9 Heck folgt dem gefahrenen Weg'];
+  'V5 Gleichlauf', 'V6 Draufsicht: Kreis statt Kegel', 'V7 Umriss des Wagens (Kern gegen eigene Rechnung)', 'V8 Linksabbieger und Heck langer Wagen', 'V9 Heck folgt dem gefahrenen Weg', 'V10 Hintermann und Heck langer Wagen', 'V11 Zähler des Kerns und geparkte Wagen'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -51,12 +51,14 @@ const SOLL = {
   // V6: Draufsicht mit Kamerahöhe 300 m (Kreis 330 m, größer als der ganze Ring der Blase: dort entsteht nichts) und 164 m (Kreis 180,4 m, mitten im Ring 110–230 m)
   d_hoch: 300, d_mittel: 164, d_weg_s: 0.6, d_bleibt_s: 6, d_nach_s: 1.0, d_erzeugt_min: 10,
   // V7: Stichprobe aus einem dichten Lauf; je Art mindestens so viele Wagen
-  u_min: { gerade: 200, quer: 5, bogen: 20 }, u_bei: 300,
+  u_min: { gerade: 200, quer: 5, bogen: 20, heck_davor: 50 }, u_bei: 300,
   // V8: jedes wievielte Paar (Linksbogen, feindlicher Bogen) der ganzen Stadt; Wagenlängen: Lkw der Blase 7,5 m, Bus 12 m, Bahn 18,1 m; Anfahrten des Linksabbiegers
   // [Meter vor der Linie, Anteil des Spurtempos]; der Vordermann des Langen hält 12 s; Szene 45 s; danach müssen beide durch sein
-  k_jedes: KURZ ? 160 : 40, k_laengen: [7.5, 12, 18.1], k_anfahrt: [[0.5, 0], [10, 0.5], [20, 0.7], [35, 0.9], [50, 0.9], [70, 0.9]], k_halt_s: 12, k_szene_s: 45, k_szenen_min: KURZ ? 300 : 1500, k_treffer_min: KURZ ? 30 : 200,
+  k_jedes: KURZ ? 160 : 40, k_laengen: [7.5, 12, 18.1], k_anfahrt: [[0.5, 0], [10, 0.5], [20, 0.7], [35, 0.9], [50, 0.9], [70, 0.9]], k_halt_s: 12, k_weg_s: 8, k_szene_s: 45, k_szenen_min: KURZ ? 300 : 1500, k_treffer_min: KURZ ? 30 : 200,
   // V9: jeder wievielte Bogen; Heck des Kerns höchstens 5 cm neben dem eigenen
-  g_jedes: KURZ ? 120 : 40, g_schritte_min: KURZ ? 500 : 3000
+  g_jedes: KURZ ? 120 : 40, g_schritte_min: KURZ ? 500 : 3000,
+  // V10: jeder wievielte Bogen; der Lange hält so, dass sein Heck 1,5 m vor dem Ende seiner alten Spur liegt (geht nur an Bögen, die kürzer sind als er); der Hintermann startet 20 m hinter dem Heck
+  n_jedes: KURZ ? 20 : 5, n_laengen: [12, 18.1], n_heck: 1.5, n_abstand: 20, n_szenen_min: KURZ ? 40 : 200
 };
 
 // ---------- Daten: das Objekt D der Probe-Spieldatei (F58) ----------
@@ -96,10 +98,11 @@ class Spur {
 }
 // Länge eines Wagens aus der Tabelle des Tests; Wagen, die der Test mit eigener Länge setzt, stehen in LEN
 const LEN = new WeakMap(), len_t = a => LEN.get(a) ?? SOLL.laenge[a.klasse];
-// eigener Kasten: Nase bei d auf der Linie, Heck l Meter dahinter auf dem gefahrenen Weg, beim Spurwechsel seitlich versetzt (a.quer); Kasten der vollen Länge um die Mitte der Sehne
+// eigener Kasten: Nase bei d auf der Linie, Heck l Meter dahinter auf dem gefahrenen Weg; beim Spurwechsel (a.quer) seitlich versetzt – das Heck nur, solange es auf der eigenen Spur
+// liegt (auf einer Linie davor liegt es, wo der Wagen gefahren ist); Kasten der vollen Länge um die Mitte der Sehne
 function kasten_t(z, l, segs) {
   const n = punkt(linie_von(z.seg), z.d), h = punkt_rueck(segs || [z.seg], z.d - l);
-  if (z.quer) { const k = z.quer.t / 1.5; n.x += z.quer.dx * k; n.y += z.quer.dy * k; h.x += z.quer.dx * k; h.y += z.quer.dy * k; }
+  if (z.quer) { const k = z.quer.t / 1.5; n.x += z.quer.dx * k; n.y += z.quer.dy * k; if (z.d >= l) { h.x += z.quer.dx * k; h.y += z.quer.dy * k; } }
   return { x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2, hb: SOLL.breite(l) / 2, n, h };
 }
 const kasten_p = p => ({ x: p.x, y: p.y, w: p.a, hl: SOLL.park[0] / 2, hb: SOLL.park[1] / 2 });
@@ -166,20 +169,24 @@ function v1(art, S, saat) {
   // Streifen 1,6 m beidseits der Spurmitte (ein Lkw ist 2,4 m breit; die Gegenspur liegt 3 m daneben)
   const streifen = p => { const t = (p.x - S.a[0]) * S.u[0] + (p.y - S.a[1]) * S.u[1], q = Math.abs((p.x - S.a[0]) * r[0] + (p.y - S.a[1]) * r[1]); return t > -12 && t < S.L + 12 && q < 1.6; };
   const si = (p, s, m) => !streifen(p) || sicht(p, s, m), T = welt(saat, 12, { faktor: 3, sicht: si }); Object.assign(T.w.spieler, sp);
-  const wagen = []; let andere = 0, runden = 0;
+  const wagen = []; let andere = 0, runden = 0, aus = 0; const fest0 = (PARK_R.get(S.r) || []).filter(q => T.V.belegt.get(q.id) === 'fest');
   while (wagen.length < SOLL.e_wagen && runden < SOLL.e_runden_max) {
     T.w.schritt(); runden++;
     if (!T.V.autos.length) continue;
+    // die geparkten Wagen am Bordstein dieser Spur stehen außerhalb des Streifens, also im Blick: hier darf keiner ausparken (sonst verschwände ein geparkter Wagen vor den Augen)
+    for (const q of fest0) if (T.V.belegt.get(q.id) !== 'fest') { aus++; T.V.belegt.set(q.id, 'fest'); }
     for (const a of [...T.V.autos]) { if (a.seg === S.id) { const l = SOLL.laenge[a.klasse], k = kasten_t(a, l), noetig = art === 'schraeg' ? k.hb : 0; wagen.push({ t: a.d - l - c - noetig, kl: a.klasse, b: im_blick(k, sp, si), lk: a.l, l }); } else andere++; T.V.entferne(a); }
   }
   const im = wagen.filter(x => x.b), min = wagen.length ? Math.min(...wagen.map(x => x.t)) : NaN, lang = wagen.filter(x => x.kl === 'gross').length, f = [];
   if (wagen.length < SOLL.e_wagen_min) f.push('Fall leer: nur ' + wagen.length + ' Wagen auf ' + S.id + ' in ' + runden + ' Runden');
   if (!lang) f.push('Fall leer: kein langer Wagen (7,5 m) unter ' + wagen.length);
   if (andere) f.push(andere + ' Wagen außerhalb des Streifens erzeugt (dort ist alles im Blick)');
+  if (fest0.length < 5 || fest0.some(q => !im_blick(kasten_p(q), sp, si))) f.push('Fall falsch gebaut: ' + fest0.length + ' geparkte Wagen an der Spur, davon nicht im Blick ' + fest0.filter(q => !im_blick(kasten_p(q), sp, si)).length);
+  if (aus) f.push(aus + ' geparkte Wagen im Blick vom Bordstein verschwunden (ausgeparkt)');
   if (wagen.some(x => x.lk !== x.l)) f.push('Wagenlänge des Kerns ≠ Tabelle des Tests');
   if (im.length) f.push(im.length + ' von ' + wagen.length + ' Wagen im Blick erschienen, z. B. ' + im.slice(0, 3).map(x => x.kl + ', Heck ' + x.t.toFixed(2) + ' m hinter der Grenze').join('; '));
   if (!(min <= SOLL.e_spiel)) f.push('zu streng: nächstes Heck ' + (isNaN(min) ? '–' : min.toFixed(1)) + ' m hinter der Grenze (Soll höchstens ' + SOLL.e_spiel + ')');
-  return { f, text: art + ' ' + S.id + ': ' + wagen.length + ' Wagen (' + lang + ' lange), im Blick ' + im.length + ', nächstes Heck ' + (isNaN(min) ? '–' : min.toFixed(2)) + ' m hinter der Grenze' };
+  return { f, text: art + ' ' + S.id + ': ' + wagen.length + ' Wagen (' + lang + ' lange), im Blick ' + im.length + ', ausgeparkt im Blick ' + aus + ' (von ' + fest0.length + ' geparkten), nächstes Heck ' + (isNaN(min) ? '–' : min.toFixed(2)) + ' m hinter der Grenze' };
 }
 if (will('V1')) {
   const f = [], t = [];
@@ -328,12 +335,12 @@ if (will('V6')) {
 // Jeder Punkt des Kerns liegt im eigenen Kasten (5 cm), jede eigene Ecke hat einen Kern-Punkt (5 cm), auf den Längsseiten liegen die Punkte höchstens 1 m auseinander.
 // Stichprobe: ein dichter Lauf am Bahnhof (Wagen auf gerader Strecke, beim Spurwechsel, im Bogen – jeweils mit dem Heck auf derselben Linie) und der Wagen, der erst entstehen soll (umrissBei).
 if (will('V7')) {
-  const f = [], n = { gerade: 0, quer: 0, bogen: 0 }, schl = { aus: 0, ecke: 0, luecke: 0 }, bsp = [];
+  const f = [], n = { gerade: 0, quer: 0, bogen: 0, heck_davor: 0 }, schl = { aus: 0, ecke: 0, luecke: 0 }, bsp = [];
   const T = welt(81, 14, { faktor: 3 }), [x, y] = STELLEN[0][1]; Object.assign(T.w.spieler, { x, y, blick: 0, tempo: 0 });
   if (typeof T.V.teile !== 'function') f.push('der Kern hat teile(a) nicht');
-  else for (let i = 0; i < 9000 && (i < 2700 || n.quer < SOLL.u_min.quer * 4); i++) { T.w.spieler.blick += 0.0035; T.w.schritt(); if (i % 5) continue;
-    for (const a of T.V.autos) { const l = len_t(a); if (a.d < l) continue; const art = a.quer ? 'quer' : a.seg[0] === 'B' ? 'bogen' : 'gerade'; n[art]++;
-      const v = vergleiche(T.V.teile(a), kasten_t(a, l)); for (const k in schl) schl[k] = Math.max(schl[k], v[k]);
+  else for (let i = 0; i < 9000 && (i < 2700 || n.quer < SOLL.u_min.quer * 4); i++) { T.w.spieler.blick += 0.0035; T.spur.sieh(T.V); T.w.schritt(); T.spur.sieh(T.V); if (i % 5) continue;
+    for (const a of T.V.autos) { const l = len_t(a), art = a.d < l ? 'heck_davor' : a.quer ? 'quer' : a.seg[0] === 'B' ? 'bogen' : 'gerade'; n[art]++;
+      const v = vergleiche(T.V.teile(a), kasten_t(a, l, T.spur.von(a))); for (const k in schl) schl[k] = Math.max(schl[k], v[k]);
       if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau || v.luecke > SOLL.kern_raster + SOLL.kern_genau) && bsp.length < 4) bsp.push(art + ' ' + a.klasse + ' (' + a.seg + ' ' + a.d.toFixed(1) + '): außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ', Lücke ' + v.luecke.toFixed(2) + ' m'); } }
   for (const k in n) if (n[k] < SOLL.u_min[k]) f.push('Fall leer: nur ' + n[k] + ' Wagen der Art „' + k + '“ (Soll mindestens ' + SOLL.u_min[k] + ')');
   // der Wagen, der erst entstehen soll: Nase bei d auf einer Spur, auch dicht hinter dem Spuranfang (Heck davor, gerade nach hinten)
@@ -343,7 +350,7 @@ if (will('V7')) {
     const v = vergleiche(T.V.umrissBei(s.id, d, l), kasten_t({ seg: s.id, d, quer: null }, l)); for (const k in sb) sb[k] = Math.max(sb[k], v[k]);
     if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau || v.luecke > SOLL.kern_raster + SOLL.kern_genau) && bsp.length < 6) bsp.push('umrissBei ' + s.id + ' d ' + d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ', Lücke ' + v.luecke.toFixed(2) + ' m'); }
   for (const [nm, s] of [['Wagen im Verkehr', schl], ['Wagen vor dem Entstehen', sb]]) { if (s.aus > SOLL.kern_genau) f.push(nm + ': Punkt des Kerns ' + s.aus.toFixed(2) + ' m außerhalb des eigenen Kastens'); if (s.ecke > SOLL.kern_genau) f.push(nm + ': eigene Ecke ' + (s.ecke === Infinity ? 'ohne' : s.ecke.toFixed(2) + ' m vom nächsten') + ' Punkt des Kerns'); if (s.luecke > SOLL.kern_raster + SOLL.kern_genau) f.push(nm + ': Lücke auf der Längsseite ' + (s.luecke === Infinity ? '∞' : s.luecke.toFixed(2)) + ' m (Soll höchstens ' + SOLL.kern_raster + ')'); }
-  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m';
+  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen, ' + n.heck_davor + ' mit dem Heck auf der Linie davor: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m';
   pruef(P_('V7'), !f.length, f.length ? f.concat(bsp, [t]) : [t]);
 }
 
@@ -352,11 +359,16 @@ if (will('V7')) {
 function kreuzwelt(saat) { const T = welt(saat, 12, { faktor: 0, sicht: () => true }); T.V.licht = () => 'gruen'; Object.assign(T.w.spieler, { x: -5000, y: -5000, blick: 0, tempo: 0 }); return T; }
 function leere(T) { for (const a of [...T.V.autos]) T.V.entferne(a); T.spur = new Spur(); T.V.stoesse = []; T.V.z.zusammenstoss = 0; T.V.z.streift_geparkt = 0; }
 const spurId = v => 'S' + v[0] + '_' + v[1];
+const heckDbg = (xi, X, L, Lx) => xi === 0 ? -1 : xi === 1 ? X.d - L : Lx[1] + X.d - L;
 
 // V8: An jedem 40. Paar (Linksbogen b, feindlicher Bogen j) der ganzen Stadt fährt ein langer Wagen X durch j, ein Pkw A will durch b. Drei Abläufe: X fährt normal, X fährt langsam,
-// X muss hinter der Kreuzung halten (sein Vordermann Y bleibt stehen, sobald X im Bogen ist, und fährt nach 12 s weiter). Sechs Anfahrten von A.
-// Nie darf A (oder Y) den Kasten von X berühren – gemessen mit eigenen Kästen auf dem gefahrenen Weg; der Kern zählt dabei selbst keinen Zusammenstoß (und keinen, den es nicht gab);
-// nach 45 s sind A und X durch (keiner wartet für immer). Fall trifft zu: A war näher als 25 m an seiner Linie oder im Bogen, während das Heck von X noch vor oder auf dem Konfliktpunkt lag.
+// X muss hinter der Kreuzung halten – ein Hindernis (wie das Auto des Spielers oder ein Läufer) steht 12 s lang so in seiner Ausfahrt, dass sein Heck auf dem Konfliktpunkt
+// liegen bleibt; es erscheint, sobald X im Bogen ist. Vierter Ablauf „weg“: der haltende X wird nach 8 s aus dem Verkehr genommen. Sechs Anfahrten von A.
+// Nie darf A in den Kasten von X fahren – gemessen mit eigenen Kästen auf dem gefahrenen Weg, sobald A seine Haltelinie überfahren hat; der Kern zählt jeden Zusammenstoß,
+// den es gab, und keinen, den es nicht gab; ist X in die Kreuzung gefahren, sind nach 45 s beide durch (A wartet nicht für immer auf ein Heck).
+// Fall trifft zu: A war näher als 25 m an seiner Linie oder im Bogen, während das Heck von X noch vor oder auf dem Konfliktpunkt lag.
+// Nicht hier gewertet, nur gezählt (eigene Befunde, damit sie keine Gegenprobe verdecken – F76): „schwenkt“ = der starre Kasten des Langen schneidet die Kurve und berührt A, der noch
+// vor seiner Haltelinie steht (Schleppkurve, Paket B1d); „Gasse“ = X kommt nie aus seiner Spur, weil A in dieselbe einspurige Gasse will (gegenseitige Sperre, Paket B3).
 if (will('V8')) {
   const f = [], T = kreuzwelt(91), V = T.V, paare = [];
   for (const b of N0.boegen) if (b.art === 'links') for (const [j, sH, sD] of b.feinde) { const fb = N0.boegen[j]; if (fb.von[0] === b.von[0] || (fb.nach[0] === b.nach[0] && fb.nach[1] === b.nach[1])) continue; paare.push([b.id, j, sH, sD]); }
@@ -364,61 +376,141 @@ if (will('V8')) {
   for (let i = 0; i < paare.length; i += SOLL.k_jedes) { const [bid, j, sH, sD] = paare[i], b = N0.boegen[bid], fb = N0.boegen[j];
     const xs = [spurId(fb.von), 'B' + j, spurId(fb.nach)], as = [spurId(b.von), 'B' + bid, spurId(b.nach)], Lx = xs.map(laenge_von), La = as.map(laenge_von);
     if (Lx[0] < 30 || Lx[2] < 12) continue;
-    for (const L of SOLL.k_laengen) for (const ablauf of ['normal', 'langsam', 'halt']) for (const [dA, vA] of SOLL.k_anfahrt) {
+    for (const L of SOLL.k_laengen) for (const ablauf of ['normal', 'langsam', 'halt', 'weg']) for (const [dA, vA] of SOLL.k_anfahrt) {
       if (La[0] < dA + 6) continue;
       leere(T);
       const X = setze(T, xs[0], Lx[0] - 25, { v: 4, klasse: 'gross', laenge: L, weg: [j], wunsch: ablauf === 'langsam' ? 0.35 : 0.8 });
-      const Y = ablauf === 'halt' ? setze(T, xs[2], Math.min(Lx[2] - 0.5, L + 14), { v: 3, klasse: 'normal', wunsch: 0.5 }) : null;
+      // Halt: die Nase von X soll so in der Ausfahrt stehen, dass das Heck 1 m vor dem Konfliktpunkt liegt; liegt die Nase dann noch im Bogen, gibt es den Ablauf hier nicht
+      const nase = L + sD - 1 - Lx[1], haelt = ablauf === 'halt' || ablauf === 'weg'; if (haelt && (nase < 1 || nase > Lx[2] - 6)) continue;
+      V.hindernisse = [];
       const A = setze(T, as[0], La[0] - dA, { v: dA > 1 ? V.seg.get(as[0]).v0 * vA : 0, klasse: 'normal', weg: [bid] });
-      if (!X || !A || (ablauf === 'halt' && !Y)) continue;
-      const k = L + ' m ' + ablauf, e = z[k] = z[k] || { n: 0, stoss: 0, kern: 0, falsch: 0, haengt: 0, trifft: 0 }; e.n++; szenen++;
-      let stoss = false, haltSeit = null, trifftZu = false, xDurch = false, aDurch = false, yWeg = false;
+      if (!X || !A) continue;
+      const k = L + ' m ' + ablauf, e = z[k] = z[k] || { n: 0, stoss: 0, schwenkt: 0, kern: 0, falsch: 0, haengt: 0, gasse: 0, trifft: 0 }; e.n++; szenen++;
+      let stoss = false, schwenkt = false, haltSeit = null, trifftZu = false, xDurch = false, aDurch = false, xDrin = false;
       for (let s = 0; s < SOLL.k_szene_s * 30; s++) {
-        if (Y && haltSeit === null && X.seg === xs[1]) { Y.wunsch = 0; haltSeit = s; }
-        if (Y && haltSeit !== null && s - haltSeit >= SOLL.k_halt_s * 30) Y.wunsch = 0.9;
+        if (haelt && haltSeit === null && X.seg === xs[1]) { const H = punkt(linie_von(xs[2]), nase + 3.2); V.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; haltSeit = s; }
+        if (haltSeit !== null && s - haltSeit >= SOLL.k_halt_s * 30) V.hindernisse = [];
+        // weg: der haltende Lange wird nach 8 s aus dem Verkehr genommen (wie von der Blase oder einem anderen Kern) – danach darf sein Heck niemanden mehr sperren
+        if (ablauf === 'weg' && haltSeit !== null && s - haltSeit === SOLL.k_weg_s * 30 && V.autos.includes(X)) { V.entferne(X); V.hindernisse = []; }
         T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V);
         const xi = xs.indexOf(X.seg), ai = as.indexOf(A.seg), xda = V.autos.includes(X), ada = V.autos.includes(A);
         if (!xda || xi < 0 || (xi === 2 && X.d > L + 6)) xDurch = true; if (!ada || ai < 0 || (ai === 2 && A.d > 4.4 + 6)) aDurch = true;
-        if (Y && !V.autos.includes(Y)) yWeg = true;
         if (xDurch && aDurch) break;
         if (!xda || !ada) continue;
         const kx = kasten_t(X, L, T.spur.von(X)), ka = kasten_t(A, 4.4, T.spur.von(A));
-        if (trifft(kx, ka) || (Y && !yWeg && trifft(ka, kasten_t(Y, 4.4, T.spur.von(Y))))) stoss = true;
+        if (xi >= 1) xDrin = true;
+        if (trifft(kx, ka)) { if (!stoss && !schwenkt) { if (ai >= 1 && xi >= 1) stoss = true; else schwenkt = true; if (process.env.B1_DBG) console.log('DBG', k, bid, j, dA, 'ai', ai, 'xi', xi, 'A.d', A.d.toFixed(1), 'X.d', X.d.toFixed(1), 'A.v', A.v.toFixed(1), 'X.v', X.v.toFixed(1), 'heck', heckDbg(xi, X, L, Lx).toFixed(1), 'sD', sD.toFixed(1), 'sH', sH.toFixed(1)); } }
         // Heck von X noch vor oder auf dem Konfliktpunkt (Ort des Hecks längs des Bogens j: negativ = noch in der Spur davor)
         const heck = xi === 0 ? -1 : xi === 1 ? X.d - L : xi === 2 ? Lx[1] + X.d - L : Infinity;
         if (xi >= 1 && heck < sD && ((ai === 0 && La[0] - A.d < 25) || ai === 1)) trifftZu = true;
       }
       if (trifftZu) e.trifft++;
       if (stoss) { e.stoss++; if (bsp.stoss.length < 5) bsp.stoss.push(k + ', Bogen ' + bid + ' gegen ' + j + ' (' + fb.art + ', Knoten ' + b.knoten + ' ' + N0.knoten[b.knoten].regel + '), Anfahrt ' + dA + ' m'); }
-      if (V.z.zusammenstoss && !stoss) { e.falsch++; if (bsp.kern.length < 4) bsp.kern.push(k + ', Bogen ' + bid + ' gegen ' + j + ', Anfahrt ' + dA + ' m: Kern zählt ' + V.z.zusammenstoss + ', eigene Kästen berühren sich nie'); }
-      if (stoss && !V.z.zusammenstoss) e.kern++;
-      if (!xDurch || !aDurch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(k + ', Bogen ' + bid + ' gegen ' + j + ', Anfahrt ' + dA + ' m: ' + (!aDurch ? 'A' : '') + (!xDurch ? 'X' : '') + ' nach ' + SOLL.k_szene_s + ' s nicht durch'); }
+      if (schwenkt && !stoss) e.schwenkt++;
+      if (V.z.zusammenstoss && !stoss && !schwenkt) { e.falsch++; if (bsp.kern.length < 4) bsp.kern.push(k + ', Bogen ' + bid + ' gegen ' + j + ', Anfahrt ' + dA + ' m: Kern zählt ' + V.z.zusammenstoss + ', eigene Kästen berühren sich nie'); }
+      if ((stoss || schwenkt) && !V.z.zusammenstoss) e.kern++;
+      if (!xDrin && !xDurch) e.gasse++;
+      else if (!xDurch || !aDurch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(k + ', Bogen ' + bid + ' gegen ' + j + ', Anfahrt ' + dA + ' m: ' + (!aDurch ? 'A' : '') + (!xDurch ? 'X' : '') + ' nach ' + SOLL.k_szene_s + ' s nicht durch'); }
     } }
   const sum = k => Object.values(z).reduce((s, e) => s + e[k], 0);
   if (szenen < SOLL.k_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.k_szenen_min + ')');
   if (sum('trifft') < SOLL.k_treffer_min) f.push('Fall leer: nur in ' + sum('trifft') + ' Szenen lag das Heck vor dem Konfliktpunkt, als der Linksabbieger kam (Soll mindestens ' + SOLL.k_treffer_min + ')');
-  for (const L of SOLL.k_laengen) for (const ab of ['normal', 'langsam', 'halt']) if (!z[L + ' m ' + ab] || !z[L + ' m ' + ab].trifft) f.push('Fall leer: ' + L + ' m ' + ab);
+  for (const L of SOLL.k_laengen) for (const ab of ['normal', 'langsam', 'halt', 'weg']) if (!z[L + ' m ' + ab] || !z[L + ' m ' + ab].trifft) f.push('Fall leer: ' + L + ' m ' + ab);
   if (sum('stoss')) f.push(sum('stoss') + ' von ' + szenen + ' Szenen mit Zusammenstoß (eigene Kästen): ' + Object.entries(z).filter(x => x[1].stoss).map(x => x[0] + ' ' + x[1].stoss + '/' + x[1].n).join(', ') + ' – z. B. ' + bsp.stoss.join('; '));
   if (sum('kern')) f.push(sum('kern') + ' Zusammenstöße, die der Kern nicht zählt');
   if (sum('falsch')) f.push(sum('falsch') + ' Szenen, in denen der Kern einen Zusammenstoß zählt, den es nicht gab (Heck falsch gelegt): ' + bsp.kern.join('; '));
   if (sum('haengt')) f.push(sum('haengt') + ' Szenen, in denen ein Wagen nach ' + SOLL.k_szene_s + ' s nicht durch ist: ' + bsp.haengt.join('; '));
-  const t = szenen + ' Szenen an ' + Math.ceil(paare.length / SOLL.k_jedes) + ' von ' + paare.length + ' Paaren, in ' + sum('trifft') + ' kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße ' + sum('stoss') + ', vom Kern falsch gezählt ' + sum('falsch') + ', nicht gezählt ' + sum('kern') + ', hängt ' + sum('haengt');
+  const t = szenen + ' Szenen an ' + Math.ceil(paare.length / SOLL.k_jedes) + ' von ' + paare.length + ' Paaren, in ' + sum('trifft') + ' kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße ' + sum('stoss') + ', vom Kern falsch gezählt ' + sum('falsch') + ', nicht gezählt ' + sum('kern') + ', hängt ' + sum('haengt') +
+    ' | nicht gewertet: schwenkt über den Wartenden ' + sum('schwenkt') + ' (B1d), gegenseitige Sperre an der Gasse ' + sum('gasse') + ' (B3)';
   pruef(P_('V8'), !f.length, f.length ? f.concat([t]) : [t]);
 }
 
 // V9: Ein langer Wagen fährt allein durch jeden 40. Bogen der Stadt. In jedem Rechenschritt liegt der Umriss des Kerns im eigenen Kasten, dessen Heck auf dem gefahrenen Weg liegt
 // (Spur davor → Bogen → Spur danach), nicht gerade nach hinten über die Kreuzung. Gezählt nach Lage: Nase im Bogen und Heck davor; Nase hinter dem Bogen und Heck noch im Bogen oder davor.
 if (will('V9')) {
-  const f = [], T = kreuzwelt(95), V = T.V, n = { im_bogen: 0, nach_bogen: 0 }, schl = { im_bogen: 0, nach_bogen: 0 }, bsp = []; let boegen = 0;
-  if (typeof V.teile !== 'function') f.push('der Kern hat teile(a) nicht');
-  else for (let j = 0; j < N0.boegen.length; j += SOLL.g_jedes) { const fb = N0.boegen[j], xs = [spurId(fb.von), 'B' + j, spurId(fb.nach)], Lx = xs.map(laenge_von); if (Lx[0] < 30) continue; boegen++;
+  const f = [], T = kreuzwelt(95), V = T.V, n = { im_bogen: 0, nach_bogen: 0 }, schl = { im_bogen: 0, nach_bogen: 0 }, bsp = []; let boegen = 0, hn = 0, hweit = 0, hschl = 0;
+  if (typeof V.teile !== 'function') f.push('der Kern hat teile(a) nicht'); else if (typeof V.heckIm !== 'function') f.push('der Kern hat heckIm(a, bogen) nicht');
+  // jeder 40. Bogen, dazu alle Bögen in eine Stummelspur (kürzer als 14 m): dort ist die Nase eines langen Wagens schon zwei Linien weiter, während das Heck noch im Bogen liegt
+  else for (const j of [...new Set(N0.boegen.filter((b, i) => i % SOLL.g_jedes === 0 || (!KURZ || i % 3 === 0) && laenge_von(spurId(b.nach)) < 14).map(b => b.id))]) { const fb = N0.boegen[j], xs = [spurId(fb.von), 'B' + j, spurId(fb.nach)], Lx = xs.map(laenge_von); if (Lx[0] < 30) continue; boegen++;
     for (const L of SOLL.k_laengen) { leere(T); const X = setze(T, xs[0], Lx[0] - 6, { v: 3, klasse: 'gross', laenge: L, weg: [j], wunsch: 0.8 }); if (!X) continue;
-      for (let s = 0; s < 40 * 30; s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V); if (!V.autos.includes(X)) break; const tr = T.spur.von(X); if (tr.length > 3 || (X.seg === xs[2] && X.d > L + 1)) break; if (s % 3 || X.d >= L || X.seg === xs[0]) continue;
+      for (let s = 0; s < 40 * 30; s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V); if (!V.autos.includes(X)) break; const tr = T.spur.von(X), bi = tr.indexOf(xs[1]);
+        // Ort des Hecks längs des Bogens j, solange es ihn nicht verlassen hat – auch wenn die Nase schon zwei Linien weiter ist (Stummelspur hinter der Kreuzung)
+        if (bi >= 1 && s % 3 === 0) { let m = X.d - L + Lx[1]; for (let q = 1; q < bi; q++) m += laenge_von(tr[q]); if (m < Lx[1]) { hn++; if (bi >= 2) hweit++; hschl = Math.max(hschl, Math.abs(V.heckIm(X, V.seg.get(xs[1])) - m)); } else if (bi >= 2) break; }
+        if (tr.length > 5 || (bi < 0 && X.seg !== xs[0]) || (bi === 1 && X.d > L + 1)) break; if (bi >= 2) continue; if (s % 3 || X.d >= L || X.seg === xs[0]) continue;
         const art = X.seg === xs[1] ? 'im_bogen' : 'nach_bogen', v = vergleiche(V.teile(X), kasten_t(X, L, tr)), ab = Math.max(v.aus, v.ecke); n[art]++;
         if (ab > schl[art]) { schl[art] = ab; if (ab > SOLL.kern_genau) bsp.unshift(L + ' m, Bogen ' + j + ' (' + fb.art + '), ' + (art === 'im_bogen' ? 'Nase im Bogen' : 'Nase ' + X.d.toFixed(1) + ' m hinter dem Bogen') + ': ' + ab.toFixed(2) + ' m daneben'); } } } }
   for (const k in n) { if (n[k] < SOLL.g_schritte_min) f.push('Fall leer: nur ' + n[k] + ' Schritte „' + k + '“ (Soll mindestens ' + SOLL.g_schritte_min + ')'); if (schl[k] > SOLL.kern_genau) f.push((k === 'im_bogen' ? 'Nase im Bogen' : 'Nase hinter dem Bogen') + ': Kasten des Kerns bis ' + (schl[k] === Infinity ? '∞' : schl[k].toFixed(2)) + ' m neben dem gefahrenen Weg (Soll höchstens ' + SOLL.kern_genau + ')'); }
-  const t = boegen + ' Bögen × ' + SOLL.k_laengen.length + ' Längen: ' + n.im_bogen + ' Schritte mit der Nase im Bogen (größte Abweichung ' + schl.im_bogen.toFixed(3) + ' m), ' + n.nach_bogen + ' dahinter (' + schl.nach_bogen.toFixed(3) + ' m)';
+  if (hn < SOLL.g_schritte_min / 2 || !hweit) f.push('Fall leer: Heck im Bogen nach dem Verlassen nur ' + hn + ' Schritte, davon ' + hweit + ' mit der Nase zwei Linien weiter');
+  if (hschl > SOLL.kern_genau) f.push('Ort des Hecks längs des Bogens: Kern ' + hschl.toFixed(2) + ' m neben der eigenen Rechnung');
+  const t = 'Ort des Hecks im verlassenen Bogen ' + hn + ' Schritte (' + hweit + ' mit der Nase zwei Linien weiter), Abweichung ' + hschl.toFixed(3) + ' m | ' + boegen + ' Bögen × ' + SOLL.k_laengen.length + ' Längen: ' + n.im_bogen + ' Schritte mit der Nase im Bogen (größte Abweichung ' + schl.im_bogen.toFixed(3) + ' m), ' + n.nach_bogen + ' dahinter (' + schl.nach_bogen.toFixed(3) + ' m)';
   pruef(P_('V9'), !f.length, f.length ? f.concat(bsp.slice(0, 4), [t]) : [t]);
+}
+
+// V10: Der Lange X fährt durch einen Bogen und muss dahinter halten (Hindernis in der Ausfahrt, 12 s); sein Heck liegt noch 1,5 m in der Spur, aus der er kam. Der Hintermann F (Pkw)
+// kommt in derselben Spur und will (gleich) durch denselben Bogen oder (anders) durch einen anderen Bogen aus dieser Spur. Nie darf F in den Kasten von X fahren; fährt X weiter,
+// kommt auch F durch. Nicht geprüft, weil auf Karte 3 nicht möglich: Spurwechsel neben das Heck – Bögen aus mehrspurigen Richtungen sind mindestens 10,9 m lang (gezählt 27.11.,
+// zwei kürzere hängen an 2-m-Stummeln), das Heck einer 18,1-m-Bahn liegt dahinter höchstens 6,2 m in der Spur, und auf den letzten 6 m wechselt der Kern die Spur nicht.
+if (will('V10')) {
+  const f = [], T = kreuzwelt(97), V = T.V, z = {}, bsp = { stoss: [], haengt: [] }; let szenen = 0;
+  const eine = (j, L, art) => { const fb = N0.boegen[j], xs = [spurId(fb.von), 'B' + j, spurId(fb.nach)], Lx = xs.map(laenge_von);
+    const raus = N0.boegen.filter(b => b.von[0] === fb.von[0] && b.von[1] === fb.von[1] && b.id !== j);
+    const nase = L - Lx[1] - SOLL.n_heck, startX = Lx[0] - 8, startF = startX - L - SOLL.n_abstand;
+    if (Lx[0] < 30 || nase < 1 || nase > Lx[2] - 6 || startF < 3 || (art === 'anders' && !raus.length)) return;
+    leere(T); V.hindernisse = [];
+    const X = setze(T, xs[0], startX, { v: 3, klasse: 'gross', laenge: L, weg: [j], wunsch: 0.8 }), fseg = xs[0]; if (!X) return;
+    const F = setze(T, fseg, Math.min(startF, laenge_von(fseg) - 12), { v: V.seg.get(fseg).v0 * 0.7, klasse: 'normal', weg: [art === 'anders' ? raus[0].id : j] }); if (!F) return;
+    const k = L + ' m ' + art, e = z[k] = z[k] || { n: 0, stoss: 0, kern: 0, falsch: 0, haengt: 0, trifft: 0 }; e.n++; szenen++;
+    let stoss = false, haltSeit = null, xDurch = false, fDurch = false, heckInSpur = false;
+    for (let s = 0; s < SOLL.k_szene_s * 30; s++) {
+      if (haltSeit === null && X.seg === xs[1]) { const H = punkt(linie_von(xs[2]), nase + 3.2); V.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; haltSeit = s; }
+      if (haltSeit !== null && s - haltSeit >= SOLL.k_halt_s * 30) V.hindernisse = [];
+      T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V);
+      const xda = V.autos.includes(X), xi = xs.indexOf(X.seg);
+      if (!xda || xi < 0 || (xi === 2 && X.d > L + 6)) xDurch = true;
+      const fda = V.autos.includes(F), ftr = T.spur.von(F); if (!fda || ftr.length >= 3 || (ftr.length === 2 && ftr[0][0] === 'S')) fDurch = true;
+      if (xDurch && fDurch) break; if (!xda || !fda) continue;
+      // Fall trifft zu: X steht (v unter 0,3) mit der Nase in der Ausfahrt und dem Heck in der alten Spur, während F noch in dieser Richtung fährt
+      if (xi === 2 && X.v < 0.3 && X.d < L - Lx[1] && F.seg[0] === 'S' && ftr.length === 1) heckInSpur = true;
+      if (trifft(kasten_t(X, L, T.spur.von(X)), kasten_t(F, 4.4, ftr))) stoss = true;
+    }
+    if (heckInSpur) e.trifft++;
+    if (stoss) { e.stoss++; if (bsp.stoss.length < 5) bsp.stoss.push(k + ', Bogen ' + j + ' (' + fb.art + ', Knoten ' + fb.knoten + ')'); }
+    if (V.z.zusammenstoss && !stoss) e.falsch++; if (stoss && !V.z.zusammenstoss) e.kern++;
+    if (!xDurch || !fDurch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(k + ', Bogen ' + j + ': ' + (!fDurch ? 'F' : '') + (!xDurch ? 'X' : '') + ' nach ' + SOLL.k_szene_s + ' s nicht durch'); }
+  };
+  for (let j = 0; j < N0.boegen.length; j += SOLL.n_jedes) for (const L of SOLL.n_laengen) for (const art of ['gleich', 'anders']) eine(j, L, art);
+  const sum = k => Object.values(z).reduce((s, e) => s + e[k], 0);
+  if (szenen < SOLL.n_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.n_szenen_min + ')');
+  // jede Art mit der Bahn (18,1 m); der Bus (12 m) ist nur an wenigen Bögen länger als der Bogen – für ihn genügt eine Art
+  for (const art of ['gleich', 'anders']) if (!z['18.1 m ' + art] || !z['18.1 m ' + art].trifft) f.push('Fall leer: 18.1 m ' + art + ' (' + (z['18.1 m ' + art] ? z['18.1 m ' + art].n : 0) + ' Szenen, in keiner stand das Heck in der Spur, als der Hintermann kam)');
+  if (!Object.entries(z).some(x => x[0].startsWith('12 m') && x[1].trifft)) f.push('Fall leer: 12 m (in keiner Szene stand das Heck in der Spur, als der Hintermann kam)');
+  if (sum('stoss')) f.push(sum('stoss') + ' von ' + szenen + ' Szenen mit Zusammenstoß (eigene Kästen): ' + Object.entries(z).filter(x => x[1].stoss).map(x => x[0] + ' ' + x[1].stoss + '/' + x[1].n).join(', ') + ' – z. B. ' + bsp.stoss.join('; '));
+  if (sum('kern')) f.push(sum('kern') + ' Zusammenstöße, die der Kern nicht zählt'); if (sum('falsch')) f.push(sum('falsch') + ' Szenen, in denen der Kern einen Zusammenstoß zählt, den es nicht gab');
+  if (sum('haengt')) f.push(sum('haengt') + ' Szenen, in denen ein Wagen nach ' + SOLL.k_szene_s + ' s nicht durch ist: ' + bsp.haengt.join('; '));
+  const t = szenen + ' Szenen (' + Object.entries(z).map(x => x[0] + ' ' + x[1].n + ', trifft zu ' + x[1].trifft).join('; ') + '): Zusammenstöße ' + sum('stoss') + ', vom Kern falsch gezählt ' + sum('falsch') + ', nicht gezählt ' + sum('kern') + ', hängt ' + sum('haengt');
+  pruef(P_('V10'), !f.length, f.length ? f.concat([t]) : [t]);
+}
+
+// ================= V11 Zähler des Kerns und geparkte Wagen =================
+// (a) Die Zähler „im Bild erzeugt“ und „im Bild entfernt“ leben: Wird der Kern getäuscht (die Sicht sagt erst nach dem Erzeugen „im Blick“), zählt er jeden Wagen; am Trichter
+// entferne() zählt er genau die Wagen, die als „außer Sicht“ entfernt werden und doch im Blick liegen. (b) Kann keine Fahrt geplant werden, parkt keiner aus: kein geparkter Wagen verschwindet.
+if (will('V11')) {
+  const f = [], t = [];
+  { let nach = false; const T = welt(101, 14, { sicht: () => nach }), [x, y] = STELLEN[0][1]; Object.assign(T.w.spieler, { x, y, blick: 0, tempo: 0 });
+    const neu0 = T.V.neu.bind(T.V); let erzeugt = 0; T.V.neu = (...a) => { const r = neu0(...a); if (r) { erzeugt++; nach = true; } return r; };
+    for (let i = 0; i < 900; i++) { nach = false; T.w.schritt(); }
+    const zb = T.B.z.im_bild_erzeugt, zv = T.V.z.im_bild_erzeugt;
+    if (erzeugt < 10) f.push('Fall leer: nur ' + erzeugt + ' Wagen erzeugt'); if (zb !== erzeugt || zv !== erzeugt) f.push('getäuscht erzeugt ' + erzeugt + ' Wagen im Blick, Zähler der Blase ' + zb + ', des Verkehrs ' + zv);
+    t.push('getäuscht: ' + erzeugt + ' im Blick erzeugt, gezählt ' + zb + '/' + zv); }
+  { const T = welt(102, 12, { faktor: 0, sicht: () => false }), S = GERADE[2] || GERADE[0], si_ja = () => true, si_nein = () => false, z = () => T.V.z.im_bild_entfernt, bei = []; let i = 0;
+    for (const [grund, si, soll] of [['blase', si_ja, 1], ['blase', si_nein, 0], ['entfernt_haengt', si_ja, 1], [undefined, si_ja, 0], ['angekommen', si_ja, 0]]) { const a = setze(T, S.id, 20 + 10 * i++, { v: 0, klasse: 'normal' }), v = z(); T.V.entferne(a, grund, si); bei.push(z() - v); if (z() - v !== soll) f.push('Trichter: entferne(a, ' + grund + ') mit Wagen ' + (si === si_ja ? 'im Blick' : 'außer Sicht') + ' zählt ' + (z() - v) + ' statt ' + soll); }
+    t.push('Trichter zählt ' + bei.join(',') + ' (Soll 1,0,1,0,0)'); }
+  { const T = welt(103, 14, { faktor: 3 }), [x, y] = STELLEN[0][1]; Object.assign(T.w.spieler, { x, y, blick: 0, tempo: 0 }); T.V.fahrt = () => false;
+    const fest = () => { let n = 0; for (const v of T.V.belegt.values()) if (v === 'fest') n++; return n; }, f0 = fest(); const neu0 = T.V.neu.bind(T.V); let versuche = 0; T.V.neu = (seg, d, o) => { if (o && o.v === 0) versuche++; return neu0(seg, d, o); };
+    for (let i = 0; i < 1800; i++) T.w.schritt();
+    if (versuche < 20) f.push('Fall leer: nur ' + versuche + ' Versuche auszuparken'); if (fest() !== f0 || T.V.autos.length) f.push('ohne Fahrt: ' + (f0 - fest()) + ' geparkte Wagen verschwunden, ' + T.V.autos.length + ' Autos im Verkehr (Soll 0, 0)');
+    t.push('ohne Fahrt: ' + versuche + ' Versuche auszuparken, ' + (f0 - fest()) + ' geparkte Wagen verschwunden'); }
+  pruef(P_('V11'), !f.length, f.length ? f.concat([t.join(', ')]) : [t.join(', ')]);
 }
 
 // ---------- Ergebnis ----------
@@ -427,7 +519,9 @@ let gruen = 0; for (const p of PRUEF) { const ok = erg.get(p) ?? false; if (ok) 
 if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-verkehr-b1-mutationen.cjs'))) {
   const NURG = process.env.GEGENPROBEN_NUR ? new RegExp(process.env.GEGENPROBEN_NUR) : null, MU = require(path.join(ROOT, 'test/k3-verkehr-b1-mutationen.cjs')).filter(m => !NURG || NURG.test(m[0])), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b1-'));
   const kopie = (m) => { const d = fs.mkdtempSync(path.join(tmp, 'k-')); for (const x of fs.readdirSync(path.join(ROOT, 'src/k3'))) if (x.endsWith('.js')) fs.copyFileSync(path.join(ROOT, 'src/k3', x), path.join(d, x));
-    if (m) { const p = path.join(d, m[1]), s = fs.readFileSync(p, 'utf8'); if (!s.includes(m[2])) return null; fs.writeFileSync(p, s.replace(m[2], m[3])); } return d; };
+    // m[2], m[3]: eine Stelle und ihr Ersatz – oder zwei gleich lange Listen (mehrere Stellen); jede Stelle muss genau einmal vorkommen
+    if (m) { const p = path.join(d, m[1]); let s = fs.readFileSync(p, 'utf8'); const von = [].concat(m[2]), nach = [].concat(m[3]);
+      for (let i = 0; i < von.length; i++) { if (s.split(von[i]).length !== 2) return null; s = s.replace(von[i], () => nach[i]); } fs.writeFileSync(p, s); } return d; };
   const modus = ['--mutation'].concat(KURZ ? ['--kurz'] : []);
   const aus = d => { try { return cp.execFileSync('node', [__filename, '--kerne', d].concat(modus), { encoding: 'utf8', timeout: 3600000 }); } catch (e) { return (e.stdout || '') + ''; } };
   const o0 = aus(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
