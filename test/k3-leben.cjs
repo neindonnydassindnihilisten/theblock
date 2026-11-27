@@ -416,9 +416,11 @@ function gesamtwelt(o = {}) {
     for (let i = 0; i < N; i++) {
       runden(T, LL.schritt_s);
       const L = T.L, drin = !!L.krankenhaus, vor = L.leben;
-      if (Z.zahl() < 0.25) { const b = pf(Z.ganz(60) + 1); if (T.G.schoepfe('sp:bar', b, Z.zahl() < 0.5 ? 's' : 'w', 'entwickler')) soll_bar += b; }
-      an(T, Z.wahl(orte)); T.auto = Z.zahl() < 0.05; T.schutz = Z.zahl() < 0.05 ? Z.wahl(['gewahrsam', 'drin', 'fahrgast']) : null;
-      const w = Z.zahl(); let r;
+      if (Z.zahl() < 0.25) { const b = pf(Z.ganz(150) + 1); if (T.G.schoepfe('sp:bar', b, Z.zahl() < 0.5 ? 's' : 'w', 'entwickler')) soll_bar += b; }
+      // Szene so, dass jede Regel wirkt: meist steht der Spieler dort, wo die gewählte Handlung hingehört, sonst irgendwo (dann wird sie abgelehnt)
+      const w = Z.zahl(), passend = Z.zahl() < 0.7; let r;
+      an(T, passend && w >= 0.42 ? (w < 0.55 ? KH : w < 0.75 ? Z.wahl(LD0.apotheken) : Z.wahl(LD0.essen)) : Z.wahl(orte));
+      T.auto = Z.zahl() < 0.05; T.schutz = Z.zahl() < 0.05 ? Z.wahl(['gewahrsam', 'drin', 'fahrgast']) : null;
       if (w < 0.30) { r = L.schaden(Z.ganz(45) + 1, Z.wahl(['schlag', 'schuss', 'stich'])); } else if (w < 0.36) r = L.sturz(Z.zwischen(0, 30)); else if (w < 0.42) r = L.angefahren(Z.zwischen(0, 16));
       else if (w < 0.55) { r = L.behandeln(); if (r.ok) { soll_bar -= SOLL.behandlung_pf; heil.krankenhaus++; } } else if (w < 0.75) { r = L.kaufe_verband(); if (r.ok) { soll_bar -= SOLL.verband_pf; heil.verband++; } }
       else { r = L.iss(); if (r.ok) { soll_bar -= SOLL.essen_pf; heil.essen++; } }
@@ -442,11 +444,13 @@ function gesamtwelt(o = {}) {
   // (f) Messgrößen für die Feinabstimmung (am Kern gemessen)
   { for (const [n, b] of Object.entries(SOLL.mess)) { const T = welt(); let k = 0; while (T.L.leben > 0 && k < 200) { T.L.schaden(b, 'schlag'); k++; } if (k !== Math.ceil(100 / b)) f.push(n + ': ' + k + ' Treffer bis zum Tod'); MESS.push(n + ': ' + k + ' Treffer bis zum Tod'); }
     const T = welt({ tag: 0, stunde: 12 }); setze(T, 10); gib(T, 500); an(T, APO); let v = 0; while (T.L.leben < 100 && v < 20) { if (!T.L.kaufe_verband().ok) break; v++; }
-    const T2 = welt({ tag: 0, stunde: 12 }); setze(T2, 10); gib(T2, 500); an(T2, IMB); let m = 0; const t0 = T2.W.uhr.t; while (T2.L.leben < 100 && m < 20) { if (!T2.L.iss().ok) break; m++; T2.W.uhr.t += SOLL.satt_s; }
+    const T2 = welt({ tag: 0, stunde: 12 }); setze(T2, 10); gib(T2, 500); an(T2, IMB); let m = 0, tl = 0, k = 0; const t0 = T2.W.uhr.t;
+    // der Imbiss schließt um 22 Uhr: nach der letzten Mahlzeit des Tages geht es am nächsten Morgen weiter (in 10-Minuten-Schritten gewartet)
+    while (T2.L.leben < 100 && k++ < 2000) { const q = T2.L.iss(); if (q.ok) { m++; tl = T2.W.uhr.t; T2.W.uhr.t += SOLL.satt_s; } else if (q.grund === 'kein_offener_laden') T2.W.uhr.t += 600; else break; }
     if (v !== Math.ceil(90 / SOLL.verband_plus) || m !== Math.ceil(90 / SOLL.essen_plus)) f.push('von 10 auf 100: ' + v + ' Verbände, ' + m + ' Mahlzeiten');
     const wo = (5 * (SOLL.apotheke_auf.werktag[1] - SOLL.apotheke_auf.werktag[0]) + SOLL.apotheke_auf.samstag[1] - SOLL.apotheke_auf.samstag[0]) / (7 * 1440);
     const dmin = Math.round(Math.min(...LD0.apotheken.map(a => Math.hypot(a.x - KH.x, a.y - KH.y))));
-    MESS.push('von Leben 10 auf 100: Krankenhaus ' + SOLL.behandlung_pf / 100 + ' DM sofort · ' + v + ' Verbände ' + v * SOLL.verband_pf / 100 + ' DM · ' + m + ' Mahlzeiten ' + m * SOLL.essen_pf / 100 + ' DM in ' + ((T2.W.uhr.t - t0 - SOLL.satt_s) / 3600) + ' Spielstunden');
+    MESS.push('von Leben 10 auf 100: Krankenhaus ' + SOLL.behandlung_pf / 100 + ' DM sofort · ' + v + ' Verbände ' + v * SOLL.verband_pf / 100 + ' DM · ' + m + ' Mahlzeiten ' + m * SOLL.essen_pf / 100 + ' DM in ' + ((tl - t0) / 3600) + ' Spielstunden (Imbiss nachts zu)');
     MESS.push('Apotheken offen ' + Math.round(wo * 100) + ' % der Woche, Imbisse ' + Math.round((SOLL.essen_auf[1] - SOLL.essen_auf[0]) / 1440 * 100) + ' %; nächste Apotheke zum Krankenhaus ' + dmin + ' m'); }
   // (g) unberührt, Daten frisch, Probelauf
   for (const d of SOLL.unberuehrt) { let alt = null; try { alt = cp.execSync('git show ' + SOLL.sha1_von + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { f.push('Vergleichsstand ' + SOLL.sha1_von + ' fehlt im Klon (F78): ' + d); continue; } if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== alt) f.push(d + ' geändert'); }
