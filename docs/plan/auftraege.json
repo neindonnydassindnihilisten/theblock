@@ -26635,6 +26635,23 @@
     "f5": "Kein Bild möglich, das den Unterschied zeigt (hier keine Grafikkarte, rund 2 Bilder je Sekunde): gemessen wird über Rechenschritte mit der Sicht des Motors. Der Projektinhaber sieht es am Sprungpunkt „Test: Verkehr B – …“ der Probe dist/der-block-karte3-probe-b.html (stehen, umsehen: kein Auto taucht mit dem Heck am Rand des Blicks auf).",
     "f6": "Kleinster Schritt: B1a allein (eine Hilfe im Verkehr, drei Aufrufe), committed und hochgeladen vor B1b. Nicht angefasst: dist/der-block-karte3.html, src/k3/fahren.js, tools/welt_motor.html, alt/, die übrigen Kerne (nur Vergleichsstand der Prüfungen für verkehr.js, markiert AUSBAU-B)."
    }
+  },
+  {
+   "id": "2026-11-27-2049-ausbau-b",
+   "zeit": "2026-11-27 20:49",
+   "eingetragen": "27.11.2026, 20:49",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 2 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md): Lauf 1 endete vorzeitig mitten in B1a (Sperre stand auf „läuft“, Herzschlag 17:29). Dieser Lauf macht dort weiter: B1a fertig (acht Pflichtprüfungen am neuen Kern gegen den Ausgangswert, zweiter Prüfer, Befunde beheben), danach das nächste offene Teilpaket von B1 (B1b Linksabbieger und Heck langer Wagen; B1c, B1d nur, wenn B1b fertig und geprüft ist) – je Teil Prüfung zuerst, Berichtigung in src/k3/verkehr.js, Pflichtprüfungen neu, Probe-Spieldatei der Spur, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung von Auftrag 2026-11-27-1655-ausbau-b. Keine neue Spielregel in B1a; B1b–B1d berichtigen Befunde aus uebergabe-gamedesign.md Abschnitt 6 im Kern verkehr.js. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Was nicht fertig wird, bleibt offen und steht im Kurzstand.",
+   "status": "offen",
+   "anforderungen": [],
+   "gelesen": {},
+   "vorab": {}
   }
  ]
 }
