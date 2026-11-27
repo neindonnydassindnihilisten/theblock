@@ -165,7 +165,7 @@
         ['folge', () => { const u = T.P.einheiten.find(x => x.zustand === 'halt'), q = u && T.P.lage(u); if (q) setzeSpieler(q.x + 5, q.y); }, 30, () => zaehler(T.Q, 'enttarnt') > V0.q_e, 'bei der Streife geblieben, bis es auffiel'],
         ['tu', () => { const p = wegVon(60); setzeSpieler(p.x, p.y); }, 'schnell 60 m weg (sonst folgt die Festnahme)'], ['warte', 3]],
       sieht: 'Uniform nehmen (nur an der Wache, nur ohne Fahndung). Eine Streife hält, die Vorführung stellt dich 5 m daneben: nach 20 echten Sekunden am Stück bis 10 m fällt der falsche Kollege auf (§ 132a StGB) – das ist eine Tat vor den Augen der Polizei, es gibt eine Fahndung. Die Vorführung bringt dich dann schnell weg; bliebest du stehen, würdest du festgenommen.',
-      achten: 'Wird schon nach dir in Uniform gesucht, nützt sie nichts mehr. Hinweis: der Sprungpunkt-Text dieser Stelle („Fahndung hier“, dann erkennt sie dich nicht) stimmt nicht mit dem Kern überein – die Fahndung beschreibt dich dann in Uniform (Befund im Bericht).',
+      achten: 'Wird schon nach dir in Uniform gesucht, nützt sie nichts mehr: eine Fahndung, die nach dem Anziehen gemeldet wird, beschreibt dich in Uniform (der Sprungpunkt-Text dieser Stelle ist seit dem Ausbau-Lauf A1 danach berichtigt).',
       selbst: 'Mit Uniform an einer Streife vorbeigehen, ohne stehen zu bleiben.' },
     { id: 'festnahme', sys: 'Polizei II', titel: 'Festnahme und Kaution', ort: 'Test: Polizei II – Festnahme (Streife kommt)', sicht: 0, uhr: 11,
       schritte: [['warte', 2], ['knopf', '+500 DM sauber'], ['knopf', '+500 DM sauber'], ['knopf', 'Waffe + Ware dazu (Platzhalter)'], ['knopf', 'Fahndung hier (Platzhalter: Raub gemeldet)'], ['knopf', 'Streife hierher (hält 30 m vor dir)'],

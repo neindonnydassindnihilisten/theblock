@@ -2,7 +2,9 @@
 // test/k3-betriebe.cjs baut je Zeile eine verfälschte Kopie und lässt sich darauf laufen; jede muss mindestens eine Prüfung rot machen.
 const K = 'src/k3/betriebe.js', G = 'src/k3/geld.js';
 module.exports = [
-  ['B2 Pleite schon nach 13 Tagen', K, 'not_tage: 14,', 'not_tage: 13,'],
+  ['B2 Pleite schon nach 29 Tagen', K, 'not_tage: 30,', 'not_tage: 29,'],
+  ['B2 Pleite erst nach 31 Tagen (AUSBAU-A)', K, 'not_tage: 30,', 'not_tage: 31,'],
+  ['B2 Pleite wie früher nach 14 Tagen (AUSBAU-A)', K, 'not_tage: 30,', 'not_tage: 14,'],
   ['B2 Not-Zähler wird nie zurückgesetzt', K, '{ if (++s.not_tage >= this.R.not_tage) { this.pleite(s, tag, \'not\'); continue; } } else s.not_tage = 0;', '{ if (++s.not_tage >= this.R.not_tage) { this.pleite(s, tag, \'not\'); continue; } }'],
   ['B2 Restkasse bleibt liegen', K, 'const K = this._st(L.kasse); if (K > 0) w._ab(L.kasse, K);', ''],
   ['B2 Angestellte behalten die Stelle', K, 'for (const B of L.benannte) B.arbeit = null; L.benannte = [];', ''],

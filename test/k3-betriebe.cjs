@@ -16,7 +16,7 @@ const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(RO
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['B1 Geld stimmt', 'B2 Pleite', 'B3 Neueröffnung', 'B4 Überfall', 'B5 Schutzgeld', 'B6 Eigener Betrieb', 'B7 Waschen', 'B8 Wirtschaft unberührt', 'B9 Gleichlauf', 'B10 Daten des Spiels'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
-const SOLL = { not_tage: 14, leer_tage: 14, nah_m: 8, ueberfall_echt_s: 7, vorsicht_tage: 7, vorsicht_anteil: 0.25, beute_max_dm: 5000, steuer_anteil: 0.15, filiale_ab: 3, schnitt_ab_tage: 7,
+const SOLL = { not_tage: 30, leer_tage: 14, nah_m: 8, ueberfall_echt_s: 7, vorsicht_tage: 7, vorsicht_anteil: 0.25, beute_max_dm: 5000, steuer_anteil: 0.15, filiale_ab: 3, schnitt_ab_tage: 7,
   schutz_woche_dm: { klein: 250, mittel: 500, gross: 1000 }, schutz_max_wochen: 4, preis_jahre: 2, preis_min_monate: 3, ruecklage_monate: 2, wasch_anteil: 0.5, pleite_je_monat_max: 0.03, leer_mal_max: 8, ap_min: 1, langlauf_tage: 180 };
 const pf = dm => Math.round(dm * 100);
 const erg = [];
@@ -255,11 +255,14 @@ function tresenSoll(w, l, tag, mi, seit, vorsichtig) {
   bis(W, 20, 1); let qAn = true, tagQ = 20; const D0 = 20; b.pleite_erzwingen(P2.id);
   const druecke = (L, fx) => { const k = st(g, L.kasse); if (k > fx / 2) g.vernichte(L.kasse, k - Math.floor(fx / 2), 'entwickler'); };
   let pleiteTag = null, uP = null, buchP = 0; const ob = g.buche.bind(g); g.buche = (von, nach, x, gr, o) => { const ok = ob(von, nach, x, gr, o); if (ok && von === LP.kasse && b.S.get(P.id).stand === 'leer') buchP += x; return ok; };
-  for (let t = D0; t < D0 + SOLL.not_tage + SOLL.leer_tage + 6; t++) {
+  const NT = SOLL.not_tage;
+  for (let t = D0; t < D0 + Math.max(NT + SOLL.leer_tage + 6, 2 * NT + 2); t++) {
     for (let m = 0; m < 24; m++) { bis(W, t, m, 30); if (pleiteTag === null) druecke(LP, fixP); if (qAn) druecke(LQ, fixQ); }
-    if (t === D0 + 13) { qAn = false; g.schoepfe(LQ.kasse, 2 * fixQ, 's', 'entwickler'); }          // Q: 13 Not-Tage (Prüfungen 21 … 33), dann erholt
-    if (t === D0 + 15) qAn = true;                                                                     // und wieder 13 Tage Not – der Zähler muss neu anfangen
-    if (t === D0 + 28) { qAn = false; g.schoepfe(LQ.kasse, 2 * fixQ, 's', 'entwickler'); }
+    // Q: einen Tag weniger als die Grenze in Not (bei 30: 29 Not-Prüfungen), dann erholt
+    if (t === D0 + NT - 1) { qAn = false; g.schoepfe(LQ.kasse, 2 * fixQ, 's', 'entwickler'); }
+    // und wieder einen Tag weniger als die Grenze in Not – der Zähler muss neu anfangen
+    if (t === D0 + NT + 1) qAn = true;
+    if (t === D0 + 2 * NT) { qAn = false; g.schoepfe(LQ.kasse, 2 * fixQ, 's', 'entwickler'); }
     const e = ev.find(x => x.art === 'laden_pleite' && x.daten.laden === P.id);
     if (e && pleiteTag === null) { pleiteTag = Math.floor(e.seit / 86400); uP = LP.z.umsatz_pf;
       if (st(g, LP.kasse) !== 0 || LP.nachfrage !== 0) f.push('nach der Pleite Kasse ' + st(g, LP.kasse) + ', Nachfrage ' + LP.nachfrage);
@@ -269,12 +272,12 @@ function tresenSoll(w, l, tag, mi, seit, vorsichtig) {
       if (!arbeiter.length) f.push('Testladen ohne Angestellte'); }
     if (pleiteTag !== null && b.S.get(P.id).stand === 'leer' && (LP.z.umsatz_pf !== uP)) f.push('geschlossen, aber Umsatz');
   }
-  if (pleiteTag !== D0 + SOLL.not_tage) f.push('Pleite am Tag ' + pleiteTag + ' statt ' + (D0 + SOLL.not_tage) + ' (14. Not-Prüfung um 0 Uhr)');
+  if (pleiteTag !== D0 + SOLL.not_tage) f.push('Pleite am Tag ' + pleiteTag + ' statt ' + (D0 + SOLL.not_tage) + ' (' + NT + '. Not-Prüfung um 0 Uhr)');
   if (buchP) f.push('geschlossener Laden bucht ' + buchP + ' (Lohn/Miete/Entnahme)');
-  if (ev.some(x => x.art === 'laden_pleite' && x.daten.laden === Q.id)) f.push('Laden mit 13 Not-Tagen, Erholung, 13 Not-Tagen geschlossen');
+  if (ev.some(x => x.art === 'laden_pleite' && x.daten.laden === Q.id)) f.push('Laden mit ' + (NT - 1) + ' Not-Tagen, Erholung, ' + (NT - 1) + ' Not-Tagen geschlossen');
   stelle(W, P, 1); W.uhr.tempo = 30; if (pleiteTag && b.S.get(P.id).stand === 'leer' && (b.ueberfall(P.id).ok || b.schutzgeld_fordern(P.id).ok || b.kaufen(P.id).ok)) f.push('leerer Laden überfall-, schutz- oder kaufbar'); W.uhr.tempo = 1800;
   merke(g, w, 'B2');
-  pruef('B2 Pleite', !f.length, P.id + ' (' + P.art + ', ' + arbeiter.length + ' Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag ' + pleiteTag + ' (14. Prüfung); 13 + Erholung + 13 → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+  pruef('B2 Pleite', !f.length, P.id + ' (' + P.art + ', ' + arbeiter.length + ' Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag ' + pleiteTag + ' (' + NT + '. Prüfung); ' + (NT - 1) + ' + Erholung + ' + (NT - 1) + ' → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
   const en = ev.find(x => x.art === 'laden_neu' && x.daten.laden === P.id), neuTag = en && Math.floor(en.seit / 86400);
   if (!en || neuTag !== pleiteTag + SOLL.leer_tage) f3.push('Neueröffnung am Tag ' + neuTag + ' statt ' + (pleiteTag + SOLL.leer_tage));
   else { const apN = Math.max(SOLL.ap_min, P.ap - 1), fixN = apN * pf(TAB.lohnkosten) + pf(TAB.gewerbemiete[groesse(P.ap)]);   // Nachmieter: ein Platz weniger je Pleite, Miete wie vorher

@@ -22,7 +22,11 @@ module.exports = [
   ['Q09 Schutz verhindert das Abräumen beim Festhängen', 'oepnv.js', '        else a.steht = 0;', '        else { a.steht = 0; a.warten = 0; }'],
   ['Q10 Lackierer ändert das Auto nicht', 'gesamt.js', 'T.auto.farbe = f % farben;', 'T.auto.farbe = T.auto.farbe;'],
   ['Q11 Auto nicht an Polizei II', 'gesamt.js', 'auto: () => (T.auto ? { id: T.auto.id, farbe: T.auto.farbe } : null),', 'auto: () => null,'],
-  ['Q12 Bestochene schweigen nicht (schweigt nicht verbunden)', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr)))', 'schweigt: m => false'],
+  ['Q12 Bestochene schweigen nicht (schweigt nicht verbunden)', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt_laeufer(m))', 'schweigt: m => false'],
+  // AUSBAU-A, Paket A1 (27.11.2026): Fall P11 – Bestochener ohne Akte (Benannte voll)
+  ['A01 gesamt fragt nur die Akte (alter Stand): Bestochener ohne Akte meldet', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt_laeufer(m))', 'schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr)))'],
+  ['A02 Bestochener ohne Akte schweigt nicht (alter Stand npc2.js)', 'npc2.js', 'this.z.bestochen++; this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);', 'this.z.bestochen++; if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);'],
+  ['A03 Polizei fragt außer Sicht mit der Nummer – Zahl wird nur für Läufer gefunden', 'npc2.js', 'const id = m.benannt || this.id_von(m.nr); if (id) return this.schweigt(id, t);', 'const id = m.benannt || this.id_von(m.nr); if (id) return this.schweigt(id, t); if (m.e === undefined) return false;'],
   ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }", 'offen: id => true'],
   ['Q14 Taxistand rückt im Blick nach', 'taxi.js', '(b === undefined || b === \'fest\' || b === STAND) && !this.sichtbar(p))', '(b === undefined || b === \'fest\' || b === STAND))'],
   // zweiter Prüfer Lauf 15 (grüne Varianten, am Code durchgedacht) und die Berichtigung in zurueck()
@@ -75,7 +79,7 @@ module.exports = [
   ['X05 Überfall bucht keine Beute', 'betriebe.js', "if (beute > 0) this.g.buche_schwarz(L.kasse, 'sp:bar', beute, 'ueberfall');", ''],
   ['X06 Kauf beim Fahrer kostenlos', 'mitfahren.js', "else if (this.G && this.G.bezahle('kasse:oepnv', this.O.R.preis_pf, { grund: 'fahrschein_fahrer' })) wie = 'gekauft';", "else if (this.G) wie = 'gekauft';"],
   ['X07 Ereignis-Kanal: Grenze 3 je Spielminute', 'fundament.js', 'this.grenze = o.grenze ?? 200;', 'this.grenze = o.grenze ?? 3;'],
-  ['X08 Pleite nach 3 statt 14 Tagen Not', 'betriebe.js', 'not_tage: 14,', 'not_tage: 3,'],
+  ['X08 Pleite nach 3 statt 30 Tagen Not', 'betriebe.js', 'not_tage: 30,', 'not_tage: 3,'],
   // gestrichen (F72a, Lauf 13): „Taxi: Anruf ohne Anfahrt“ – der Kern versucht die Anfahrt in jeder Runde erneut, solange der Ruf gilt; das Taxi kommt nur eine Runde später (im Lauf grün, 28 von 29)
   ['X10 Festnahme im fahrenden Bus (F76)', 'polizei2.js', '&& this.fahrgast() < R.steht_v) nahe = true; }', ') nahe = true; }'],
   ['Z13 Fahrgast-Tempo nicht an Polizei II', 'gesamt.js', 'return w ? Math.abs(w.v || 0) : 0; },', 'return 0; },'],

@@ -22,7 +22,7 @@
   const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;bottom:12px;display:none;max-width:330px;font-size:12px'; zl.id = 'n2zettel'; document.body.appendChild(zl);
   let meldung = '';
   const naechster = () => { const s = W.spieler; let best = null, bd = 1e9; for (const m of F.leute) { const q = F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (d < bd) { bd = d; best = m; } } return best ? { m: best, d: bd } : null; };
-  const tu = (name, fn) => { const x = naechster(); if (!x || x.d > 3) { meldung = name + ': ' + TXT.zu_weit; return; } const a = fn(x.m); meldung = name + ': ' + (TXT[a.ausgang] || a.ausgang) + (a.beute_pf ? ' (Beute ' + dm(a.beute_pf) + ', schwarz)' : '') + (a.schwelle_pf ? ' · Schwelle ' + dm(a.schwelle_pf) : '') + (a.id ? ' · jetzt Benannter ' + a.id : ''); };
+  const tu = (name, fn) => { const x = naechster(); if (!x || x.d > 3) { meldung = name + ': ' + TXT.zu_weit; return; } const a = fn(x.m); meldung = name + ': ' + (TXT[a.ausgang] || a.ausgang) + (a.beute_pf ? ' (Beute ' + dm(a.beute_pf) + ', schwarz)' : '') + (a.schwelle_pf ? ' · Schwelle ' + dm(a.schwelle_pf) : '') + (a.id === 'voll' ? ' · Benannte voll: bleibt namenlos (ohne Akte)' : a.id ? ' · jetzt Benannter ' + a.id : ''); };
   const dk = document.getElementById('devknoepfe');
   if (dk) {
     const box = document.createElement('div'); box.style.cssText = 'margin-top:6px;border-top:1px solid #2b2620;padding-top:4px'; box.innerHTML = '<b style="display:block">Leute II (Probe)</b>';
@@ -50,12 +50,14 @@
       if (r) { const fr = n2.freunde(id); h += 'nächster (' + x.d.toFixed(0) + ' m): <b>' + id + '</b>' + (r.neu ? ' (befördert: ' + r.grund + ', Vorbild ' + r.vorbild + ', Plan ab Tag ' + r.ab_tag + ')' : ' (Benannter der Stadt)') +
         ' · mag dich ' + n2.mag(id, t).toFixed(0) + (r.kennt ? ', kennt dein Gesicht' : '') + (r.hoerensagen ? ', vom Hörensagen' : '') + (n2.schweigt(id, t) ? ', schweigt' : '') +
         (r.letzter ? ' · letzter Vorfall: ' + r.letzter.art : '') + ' · ' + fr.length + ' Freunde<br>'; }
-      else h += 'nächster (' + x.d.toFixed(0) + ' m): namenlos' + (n2.plausch.has(m.nr) ? ', plaudert' : '') + '<br>';
+      // AUSBAU-A (Paket A1): Namenlose ohne Akte können schweigen (Schweigen als Zahl je Läufer)
+      else h += 'nächster (' + x.d.toFixed(0) + ' m): namenlos' + (n2.plausch.has(m.nr) ? ', plaudert' : '') + (n2.schweigt_laeufer(m) ? ', <b>schweigt</b> (ohne Akte, bis Spieltag ' + Math.floor(n2.still_nr.get(m.nr) / 86400) + ')' : '') + '<br>';
     }
     // wer laut Plan drin ist (Laden oder Haus vor dir)
     const L = window.__wirtschaft && window.__wirtschaft() && window.__wirtschaft().hier(); if (L) { const key = 'L:' + L.id, drin = D.k3n2.personen.filter(p => { const l = n2.wo(n2.ben.get(p.id) || p, t); return l && l.ort === key; }).map(p => p.id);
       h += '<small>drin laut Plan (' + (L.name || L.id) + '): ' + (drin.length ? drin.slice(0, 8).join(', ') + (drin.length > 8 ? ' …' : '') : 'niemand Benanntes') + '</small><br>'; }
     if (meldung) h += '<small>' + meldung + '</small>';
+    { const aa = window.__ausbauA && window.__ausbauA(); if (aa && aa.meldung) h += '<br><small>' + aa.meldung + '</small>'; }
     zl.innerHTML = h; zl.style.display = 'block';
   }
   setInterval(zeichne, 300);

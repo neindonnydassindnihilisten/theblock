@@ -452,11 +452,13 @@ function sichtFall(o) {
   // ohne Melder und ohne Fahndung: Läufer wie ohne Kern
   const ohne = (mit) => { const T = welt({ saat: 22, faktor: 2, weit: false, spieler: { x: MKD[0], y: MKD[1] }, ohnePolizei: !mit }); echt(T, 40); const h = crypto.createHash('sha1'); for (const m of T.F.leute) { const q = T.F.lage(m); h.update([m.nr, q.x.toFixed(3), q.y.toFixed(3), m.v.toFixed(3)].join(',')); } return h.digest('hex') + ':' + T.F.leute.length; };
   const a = ohne(false), b = ohne(true); if (a !== b) f.push('Läufer mit Kern anders als ohne');
-  for (const d of Object.keys(SOLL.sha1)) { SOLL.sha1[d] = cp.execSync('git show 7382d66:' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== SOLL.sha1[d]) f.push(d + ' geändert'); }
+  // AUSBAU-A (Paket A1, 27.11.2026): npc2.js gegen den Stand der Berichtigung „Schweigen als Zahl“ (1dce72d), die übrigen wie bisher
+  const STAND_A = { 'src/k3/npc2.js': '1dce72d' };
+  for (const d of Object.keys(SOLL.sha1)) { SOLL.sha1[d] = cp.execSync('git show ' + (STAND_A[d] || '7382d66') + ':' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== SOLL.sha1[d]) f.push(d + ' geändert'); }
   if (!MUT) { const tmp = path.join(os.tmpdir(), 'polizei-daten-frisch.json'); cp.execSync('python3 tools/karte3/polizei_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
     if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei-daten.json'), 'utf8')) f.push('polizei-daten.json nicht frisch'); }
   if (PD.telefone.length !== SOLL.telefone || Math.abs(PD.telefone.length - 82592 * SOLL.je_einwohner) > 1) f.push(PD.telefone.length + ' Telefonzellen');
-  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + s1 + ' zweimal; Probelauf ' + pl1.summe + ' zweimal (' + pl1.meldungen + ' Meldungen, Stufe ' + pl1.stufe + '); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66; ' + PD.telefone.length + ' Zellen' + (f.length ? ': ' + kurz(f) : ''));
+  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + s1 + ' zweimal; Probelauf ' + pl1.summe + ' zweimal (' + pl1.meldungen + ' Meldungen, Stufe ' + pl1.stufe + '); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66 (npc2.js wie 1dce72d); ' + PD.telefone.length + ' Zellen' + (f.length ? ': ' + kurz(f) : ''));
 }
 
 const gruen = erg.filter(e => e.ok).length;
