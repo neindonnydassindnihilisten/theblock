@@ -25607,13 +25607,13 @@
     {
      "nr": 4,
      "text": "Gegenproben der Gesamtprüfung (mit H01–H12) rot",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/gesamt-test.txt",
        "enthaelt": [
-        "Gegenproben"
+        "Gegenproben 41 von 41 rot"
        ]
       }
      ]

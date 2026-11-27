@@ -1,19 +1,31 @@
-ERGEBNIS: 8 von 10 Prüfungen, Gegenproben 28 von 29 rot – nicht erkannt: X09 Taxi: Anruf ohne Anfahrt (grün)
+ERGEBNIS: 10 von 11 Prüfungen, Gegenproben 41 von 41 rot
+H01 kein Halten hinter Autos: G7,G11
+H02 Halten ohne Ende: G11
+H03 Bahn hält einen ganzen Takt (60 s): G11
+H03b Bus hält nur 30 s: G11
+H04 Halten beginnt auch im Blick: G3,G5,G11
+H05 im Blick nicht weiter gehalten: G11
+H06 Verspätung beim Halten nicht erhöht: G7,G11
+H07 Platz nur an der Nase (platzFrei): G11
+H08 Halten nur fahrend, nicht am Halt: G11
+H09 fahrender Wagen nicht vor der Blase geschützt: G11
+H10 Halten im Gleiswechsel: G11
+H11 Sprung der Uhr als Verspätung: G11
+H12 nach dem Ende wächst die Verspätung weiter: G11
 P01 Fahrgast nie festnehmbar (auch im stehenden Bus): G8
 P05 Bus/Bahn vorspulen mit Fahndung: G8
 P06a Messen: Geld je Spielstunde 0: G5
 P06b Messen: Ereignisse je Spielminute falsch: G5
 P08 Sprung räumt den Verkehr nicht: G8
 P09 Taxi vorspulen mit Fahndung: G8
-X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75): G3
-X02 Bus: erscheinen ohne Sicht-Prüfung: G3
+X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75): G3,G11
+X02 Bus: erscheinen ohne Sicht-Prüfung: G3,G11
 X03 Taxi zahlt in die falsche Kasse: G2
 X04 Laden meldet nach 1 statt 3 Spielminuten: G6
 X05 Überfall bucht keine Beute: G2
 X06 Kauf beim Fahrer kostenlos: G2
 X07 Ereignis-Kanal: Grenze 3 je Spielminute: G3,G5,G6,G8
 X08 Pleite nach 3 statt 14 Tagen Not: G9
-X09 Taxi: Anruf ohne Anfahrt: grün
 X10 Festnahme im fahrenden Bus (F76): G8
 Z01 Messen nicht zuletzt (Stufe leute): G1
 Z02 im Taxi Bus nicht gesperrt: G1,G8
