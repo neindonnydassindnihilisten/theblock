@@ -49,3 +49,12 @@ Jede Spur arbeitet ihre Liste von oben nach unten ab, ein Paket je Lauf, fertig 
 8. **Verboten:** Namen, Sprüche, Slang, Design, Stimmung festlegen (nur Platzhalter in eckigen Klammern); fal-Bilder; Code aus `alt/`; etwas online stellen; Prüfer lockern, damit sie grün werden (F56); Quellen-Check oder Abnahme umgehen.
 9. **Kurzstand statt alles lesen.** Der erste Lauf einer Spur liest gründlich und schreibt `kurzstand-<spur>.md` (höchstens 150 Zeilen: Stand, Schnittstellen der benutzten Kerne, Befehle, Lehren, nächstes Paket). Jeder weitere Lauf liest diese Datei, `CLAUDE.md`, die Fehlerliste, diesen Plan und nur die Docs und Kerne seines Pakets.
 10. **Oft hochladen.** Nach jedem fertigen Schritt (Bauzettel, Prüfung, Kern, Probe, zweiter Prüfer) committen und hochladen und dabei den Herzschlag in der Sperre erneuern. Bricht ein Lauf ab, macht der nächste dort weiter.
+
+## 4. Nachtrag 27.11.2026, 16:31: Verkehr und Passanten vor den Jobs am Steuer
+**Wortlaut (16:28):** „Ich denke es wäre sinnvoller Verkehr früher zu machen, jobs und viele andere dinge sind davon doch abhängig, oder? Verkehr und NPCs Dynamik, daraufhin Jobs“. **Zum Vorschlag (16:30):** „Passt. Mit NPC Dynamik meine ich, dass die Passanten beispielsweise auf Autos und Unfälle reagieren, oder auf Dinge die jobspezifisch passieren.“
+
+Das ersetzt die Reihenfolge der Spuren A und B in Abschnitt 2:
+- **Spur A:** A1 Offene Punkte 5.1 · A2 Anstellung bei Läden und Betrieben · A3 Kleinkram · A4 Aufstieg · A5 Immobilien · A6 Ware und Ticken · **A7 Jobs am Steuer** (Taxi fahren, Kurier, Lieferfahrer, Bus- und Straßenbahnfahrer) – erst, wenn Spur B B1–B4 fertig hat; Spur A holt dann den Zweig `claude/ausbau-verkehr` herein. Bis dahin zieht sie A8 Fundsachen und Flohmarkt, A9 Telefon-Aufträge, A10 Sucht und Nüchternheit, A11 Speichern vor.
+- **Spur B:** B1 Befunde Verkehr · B2 Wagentypen · B3 Verkehrsdynamik · **B4 Passanten reagieren auf Autos und Unfälle** (neu) · B5 Polizeiwagen · B6 Autos klauen · B7 Schaden, Unfälle, Werkstatt · B8 Autohändler, Garage, Tuning · B9 Straßenrennen.
+- **Jobspezifische Reaktionen:** Jedes Job-Paket meldet seine Vorgänge als Ereignisse an die Leute-Kerne, damit Passanten darauf reagieren.
+- Spur C unverändert.
