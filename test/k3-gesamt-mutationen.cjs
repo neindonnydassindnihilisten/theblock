@@ -3,6 +3,20 @@
 // Jede Mutation muss im selben Modus wie der Vergleichslauf mindestens eine Prüfung rot machen, die ohne Mutation grün ist.
 'use strict';
 module.exports = [
+  // ---------- Lauf 14: hinter Autos warten (G11, Befund G-3) – oepnv.js, strassenbahn.js ----------
+  ['H01 kein Halten hinter Autos', 'oepnv.js', ' else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }', ''],
+  ['H02 Halten ohne Ende', 'oepnv.js', 'bis = Math.min(t, H.seit + this.R.halten_s * this.spielsek)', 'bis = t'],
+  ['H03 Bahn hält einen ganzen Takt (60 s)', 'strassenbahn.js', 'versatz: { T1: 0 }, halten_s: 30 };', 'versatz: { T1: 0 }, halten_s: 60 };'],
+  ['H03b Bus hält nur 30 s', 'oepnv.js', 'halten_s: 60,', 'halten_s: 30,'],
+  ['H11 Sprung der Uhr als Verspätung', 'oepnv.js', '      if (t - b.halten.letzte > this.spielsek) { b.halten = null; return; }\n', ''],
+  ['H12 nach dem Ende wächst die Verspätung weiter', 'oepnv.js', 'dt = Math.max(0, bis - H.letzte)', 'dt = Math.max(0, t - H.letzte)'],
+  ['H04 Halten beginnt auch im Blick', 'oepnv.js', 'this.z.gehalten++; } }\n        } else b.halten = null;', 'this.z.gehalten++; } } else if (!b.halten) b.halten = { seit: t, letzte: t };\n        } else b.halten = null;'],
+  ['H05 im Blick nicht weiter gehalten', 'oepnv.js', 'if (abstand && this.darf_setzen(b, q)) {', 'if (abstand && this.darf_setzen(b, q) && (!this.sieht_q(q) || (b.halten = null))) {'],
+  ['H06 Verspätung beim Halten nicht erhöht', 'oepnv.js', 'b.vsp += dt; this.z.gehalten_s += dt;', 'this.z.gehalten_s += dt;'],
+  ['H07 Platz nur an der Nase (platzFrei)', 'oepnv.js', 'if (this.platz(q.seg, q.d, v)) {', 'if (V.platzFrei(q.seg, q.d, v)) {'],
+  ['H08 Halten nur fahrend, nicht am Halt', 'oepnv.js', ' else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }', ' else if (!b.halten && !q.steht) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }'],
+  ['H09 fahrender Wagen nicht vor der Blase geschützt', 'oepnv.js', '        else a.steht = 0;', ''],
+  ['H10 Halten im Gleiswechsel', 'strassenbahn.js', 'darf_setzen(b, q) { return q.steht || !b.K.halte[q.abschnitt].ankunft; }', 'darf_setzen(b, q) { return true; }'],
   // ---------- Zusammenbau (gesamt.js) ----------
   ['Z01 Messen nicht zuletzt (Stufe leute)', 'gesamt.js', "W.melde_an('messen', 'folgen', T.mess)", "W.melde_an('messen', 'leute', T.mess)"],
   ['Z02 im Taxi Bus nicht gesperrt', 'gesamt.js', 'if (T.MB) { const alt = T.MB.im_auto; T.MB.im_auto = () => alt() || !!T.TX.fahrt; }', ''],
@@ -18,7 +32,7 @@ module.exports = [
   ['Z12 Messen: Taxi-Warten doppelt', 'gesamt.js', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 30) / 10 });', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 15) / 10 });'],
   // ---------- Fehler in anderen Kernen, die erst zusammen auffallen ----------
   ['X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75)', 'oepnv.js', 'sieht_q(q) {\n', 'sieht_q(q) { return this.sichtbar(V3lage(this, q));\n'],
-  ['X02 Bus: erscheinen ohne Sicht-Prüfung', 'oepnv.js', "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q))", "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1])"],
+  ['X02 Bus: erscheinen ohne Sicht-Prüfung', 'oepnv.js', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (!q.steht || !this.sieht_q(q))) { const v = q.steht'],
   ['X03 Taxi zahlt in die falsche Kasse', 'taxi.js', "this.G.bezahle('kasse:taxi', pf, { grund: 'taxi' })", "this.G.bezahle('kasse:oepnv', pf, { grund: 'taxi' })"],
   ['X04 Laden meldet nach 1 statt 3 Spielminuten', 'polizei.js', 'laden_s: 180,', 'laden_s: 60,'],
   ['X05 Überfall bucht keine Beute', 'betriebe.js', "if (beute > 0) this.g.buche_schwarz(L.kasse, 'sp:bar', beute, 'ueberfall');", ''],

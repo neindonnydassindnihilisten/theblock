@@ -15,8 +15,9 @@ module.exports = [
   ['O3 Verspätung darf negativ', 'b.vsp = Math.max(0, b.vsp - puffer);', 'b.vsp = b.vsp - puffer - 60;'],
   ['O4 erscheinen ab 60 m', 'erz_m: [110, 255],', 'erz_m: [60, 255],'],
   ['O4 erscheinen bis 300 m', 'erz_m: [110, 255],', 'erz_m: [110, 300],'],
-  ['O4 erscheinen im Blick', "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1] && !this.sieht_q(q))", "else if (q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1])"],
-  ['O4 am Halt im Blick', 'if (d <= R.erz_m[1] && !this.sieht_q(q) && V.platzFrei(q.seg, q.d, 0))', 'if (d <= R.erz_m[1] && V.platzFrei(q.seg, q.d, 0))'],
+  // Lauf 14: Stellen an den neuen Kern angepasst (eine Sicht-Prüfung für fahrend und stehend, Halten hinter Autos) – Absicht unverändert
+  ['O4 erscheinen im Blick', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (!q.steht || !this.sieht_q(q))) { const v = q.steht'],
+  ['O4 am Halt im Blick', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (q.steht || !this.sieht_q(q))) { const v = q.steht'],
   ['O4 entfernen im Blick', 'if (d > R.weg_m && !this.sieht_a(a)) { V.entferne(a);', 'if (d > 150) { V.entferne(a);'],
   ['O5 fährt vor Plan', 'if (b.halt !== null && t >= Math.max(b.t_an + R.halt_s * this.spielsek, b.ab_plan)) this.abfahrt(b, t);', 'if (b.halt !== null && t >= b.t_an + R.halt_s * this.spielsek) this.abfahrt(b, t);'],
   ['O5 Halt nicht festgehalten', 'if (b.halt !== null) { a.v = 0; a.d = b.hold_d; a.steht = 0;', 'if (b.halt !== null) { a.steht = 0;'],

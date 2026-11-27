@@ -394,9 +394,9 @@ try {
   const d = (() => { const S = szene('L1-H03', 86400 + 12 * 3600, 92); for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return hashZ(S.O.zustand()); })();
   if (c !== d) f.push('ÖPNV I mit Mitfahren (ohne Fahrt) anders: ' + c + ' ≠ ' + d);
   const sha = x => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, x))).digest('hex');
-  // oepnv.js: seit Lauf 13 (6e985d7, F75 – ganzer Wagen außer Sicht) gegen diesen Stand
+  // oepnv.js: seit Lauf 14 (50c95cd, Befund G-3 – hinter Autos warten, Platz für den ganzen Wagen, Schutz vor der Blase; vorher Lauf 13, 6e985d7) gegen diesen Stand
   for (const x of ['src/k3/oepnv.js', 'src/k3/verkehr.js', 'src/k3/geld.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? '6e985d7' : 'a993412') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? '50c95cd' : 'a993412') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(x)) f.push(x + ' geändert');
   }
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsumme zweimal ' + (a && a.summe) + ' (mit Fahrt); ÖPNV I ohne Fahrt gleich; oepnv.js, verkehr.js, geld.js, fahren.js, fuss.js, fundament.js, welt_motor.html unverändert (a993412)']);

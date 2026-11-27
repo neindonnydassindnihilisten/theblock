@@ -11,7 +11,7 @@
   const REGELN = {
     takt: 3600, halt_s: 8, wende_s: 20, faktor: 0.7, von: 5 * 3600, bis: 23 * 3600, versatz: { L1: 0, L2: 1200, L3: 2400 },
     erz_m: [110, 255], weg_m: 260, ecke_m: 15, halt_frei_m: 15, bus_l: 12, v_start: 0.7, preis_pf: 320, automat_m: 3, takt_runden: 3, plaetze: 8, hierher_s: 60,
-    halten_s: 60, luecke_m: 8, muendung_m: 40, rand_m: 1
+    halten_s: 60, luecke_m: 8, muendung_m: 40, rand_m: 1        // Lauf 14: halten_s = halber Takt des Busses (A); luecke_m, muendung_m wie platzFrei in verkehr.js; rand_m A
   };
   const SCHLUESSEL = 'HALT:', MARKE = 'oepnv';
   const V3lage = (o, q) => o.lage_auf(o.V.seg.get(q.seg).L, q.d);                // Lage eines Punkts (Stück, d) in der Welt
@@ -144,10 +144,12 @@
         // im Band des Erscheinens und außer Sicht: Platz frei → in den Verkehr; Platz besetzt → hinter den Autos warten (Befund G-3, Lauf 14): fern an dieser Stelle bleiben,
         // die Verspätung wächst um die vergangene Zeit, höchstens R.halten_s echte Sekunden am Stück (verbindungen.md 2.12: nichts hängt für immer). Kommt die Stelle
         // in den Blick, wartet ein schon wartender Wagen weiter (sonst führe er unsichtbar weiter, z. B. an den Halt, an dem der Spieler steht); neu beginnt das Warten nur außer Sicht.
-        const band = q.steht ? d <= R.erz_m[1] : q.seg[0] === 'S' && d >= R.erz_m[0] && d <= R.erz_m[1];
-        if (band && this.darf_setzen(b, q)) {
-          if (!this.sieht_q(q)) { const v = q.steht ? 0 : V.seg.get(q.seg).v0 * R.v_start;
-            if (this.platz(q.seg, q.d, v) && this.setze(b, q, t, q.steht, v) !== false) b.halten = null; else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; } }
+        // Das Warten endet erst, wenn der Wagen aus dem Abstand des Bands ist (nicht schon im Bogen oder im Blick) – höchstens einmal je Annäherung (zweiter Prüfer 2.2);
+        // es beginnt nur, wenn der Platz besetzt ist, nicht wenn das Einsetzen aus einem anderen Grund nicht geht (Zielspur im Blick, 2.3)
+        const abstand = q.steht ? d <= R.erz_m[1] : d >= R.erz_m[0] && d <= R.erz_m[1], band = abstand && (q.steht || q.seg[0] === 'S');
+        if (abstand && this.darf_setzen(b, q)) {
+          if (band && !this.sieht_q(q)) { const v = q.steht ? 0 : V.seg.get(q.seg).v0 * R.v_start;
+            if (this.platz(q.seg, q.d, v)) { if (this.setze(b, q, t, q.steht, v) !== false) b.halten = null; } else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; } }
         } else b.halten = null;
       }
     }
@@ -174,7 +176,9 @@
     }
     darf_setzen(b, q) { return true; }
     // höchstens R.halten_s echte Sekunden ab dem ersten besetzten Platz; danach fährt er fern weiter (b.halten bleibt, bis er aus dem Band ist – kein neuer Anlauf)
+    // Sprung der Uhr (Vorspulen, Sprung): das Warten endet, statt die übersprungene Zeit als Verspätung zu zählen (zweiter Prüfer 2.6)
     halte_zurueck(b, t) {
+      if (t - b.halten.letzte > this.spielsek) { b.halten = null; return; }
       const H = b.halten, bis = Math.min(t, H.seit + this.R.halten_s * this.spielsek), dt = Math.max(0, bis - H.letzte); H.letzte = Math.max(H.letzte, bis);
       b.vsp += dt; this.z.gehalten_s += dt;
     }
@@ -235,7 +239,7 @@
       const h = this.halte.get(haltId), t = this.jetzt(); if (!h || !this.im_dienst_t(t)) return null; const K = h.L, P = K.plan;
       let best = null, bd = Infinity;
       for (const b of this.busse) { if (b.linie !== K.id || b.modus !== 'fern') continue; const te = t - b.vsp, tau = (((te - K.versatz - b.k * this.R.takt) % P.U) + P.U) % P.U; const seit = ((tau - P.an[h.i]) % P.U + P.U) % P.U; if (seit < bd) { bd = seit; best = b; } }
-      if (!best) return null; best.vsp += bd + this.R.hierher_s * this.spielsek; return best;
+      if (!best) return null; best.vsp += bd + this.R.hierher_s * this.spielsek; best.halten = null; return best;
     }
     // ---------- Prüfung, Gleichlauf ----------
     pruefe() {

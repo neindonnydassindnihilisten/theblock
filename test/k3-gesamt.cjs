@@ -37,7 +37,7 @@ const neueD = () => JSON.parse(DSTR);                                   // jede 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { spielsek: 30, laden_min: [3, 5], meldung_min_ab: 2, fahndung_ende_min: [20, 60], warten_bus_s: 150, warten_tram_s: 90, taxi_s: 90, steht_v: 1.0, pleiten_monat: 0.03, geld_monat: 0.10,
   ms_runde: 4, geist_runden: 3, halt_m: 4, halt_weg_m: 6, preis_bus: 320, sicht_nah: 60, sicht_fern: 240, kegel: 1.05, d_halt: 3.5, d_taxi: 45, monate: 4,
-  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': '6e985d7', 'src/k3/polizei2.js': 'f5fd9d5' } };
+  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': '50c95cd', 'src/k3/strassenbahn.js': '50c95cd', 'src/k3/polizei2.js': 'f5fd9d5' } };
 const STUFEN = ['uhr', 'ereignisse', 'stufen', 'stadt', 'leute', 'verkehr', 'bewegung', 'folgen'];
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < SOLL.sicht_nah) return true; if (d > SOLL.sicht_fern) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < SOLL.kegel; }
 const ORT = n => { const o = D0.orte.find(q => q.n === n); if (!o) throw new Error('Sprungpunkt fehlt: ' + n); return { x: o.x, y: o.z, blick: o.blick || 0 }; };
@@ -370,7 +370,7 @@ function fern(mitSpieler) {
 // ================= G11 Hinter Autos (Befund G-3; Paket 10b, Lauf 14, Bauzettel bauzettel-feinabstimmung-gd.md Abschnitt 5) =================
 // Ein Wagen (Bus, Bahn), der fern ist und laut Fahrplan in den Verkehr kommen dürfte, dessen Platz aber besetzt ist, bleibt fern an der Stelle (Verspätung wächst),
 // höchstens SOLL_H.halten_s am Stück; im Blick oder im Gleiswechsel nicht. Gemessen an der Welt: Lage im Fahrplan, Auto im Verkehr, eigene Sicht – Sollwerte in SOLL_H (F66).
-const SOLL_H = { band: [113, 125], vor_m: 5, block_s: 20, lang_s: 75, halten_s: 60, toleranz_s: 0.5, drift_m: 1.5, einsetzen_s: 1, einsetzen_m: 3, laeuft_m: 5, halt_bis_s: 150,
+const SOLL_H = { band: [113, 125], vor_m: 5, block_s: 20, lang_s: 75, halten_s: { bahn: 30, bus: 60 }, sprung_s: 1200, toleranz_s: 0.5, drift_m: 1.5, einsetzen_s: 1, einsetzen_m: 3, laeuft_m: 5, halt_bis_s: 150,
   lang_bahn: 8, lang_bus: 4, warten_bahn_s: 90, warten_bus_s: 150, vorbei_m: 30, heck_m: 14, haengt_s: 180 };
 const MH = { f: [], txt: [] };
 function hinter(o) {
@@ -387,10 +387,10 @@ function hinter(o) {
   const zu = Math.atan2(q.y - sp.y, q.x - sp.x); sp.blick = o.hinsehen ? zu : zu + Math.PI;
   const blk = V.neu(q.seg, Math.min(V.seg.get(q.seg).L.l - 0.5, q.d + (o.vor ?? SOLL_H.vor_m)), { v: 0, wunsch: 0 }), d0 = blk.d, halte = () => { blk.v = 0; blk.d = d0; blk.steht = 0; blk.warten = 0; blk.weg = []; blk.ziel = null; };
   MODUS.alles = false; const vsp0 = b.vsp, t0 = W.uhr.t, L = (y) => y ? { x: y.x, y: y.y } : null, lag0 = L(q);
-  let drift = 0, bewegt = null, ueber = 0, block = true; const dauer = o.block_s ?? SOLL_H.block_s;
-  for (let k = 0; k < 30 * dauer; k++) { for (const [ab, w] of o.dreh || []) if (k === ab * 30) sp.blick = zu + w; W.schritt(); halte();
+  let drift = 0, bewegt = null, vsp_bew = null, ueber = 0, block = true; const dauer = o.block_s ?? SOLL_H.block_s;
+  for (let k = 0; k < 30 * dauer; k++) { for (const [ab, w] of o.dreh || []) if (k === ab * 30) sp.blick = zu + w; if (o.sprung && k === o.sprung[0] * 30) { T.sprung(); W.uhr.t += o.sprung[1]; } W.schritt(); halte();
     if (b.a && V.ueberlappen(V.kasten(b.a), V.kasten(blk))) ueber++;
-    if (b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t), m = y ? Math.hypot(y.x - lag0.x, y.y - lag0.y) : 0; if (bewegt === null && m > SOLL_H.drift_m) bewegt = (k + 1) / 30; if (bewegt === null) drift = Math.max(drift, m); } }
+    if (b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t), m = y ? Math.hypot(y.x - lag0.x, y.y - lag0.y) : 0; if (bewegt === null && m > SOLL_H.drift_m) { bewegt = (k + 1) / 30; vsp_bew = b.vsp; } if (bewegt === null) drift = Math.max(drift, m); } }
   const vsp1 = b.vsp, t1 = W.uhr.t, lag1 = b.modus === 'fern' ? L(K.lage_fern(b, t1)) : null;
   V.entferne(blk); block = false;
   let ein = null, ein_lage = null, ein_sicht = false, am_halt = null; const n_ab = (q.abschnitt + 1) % b.K.plan.m, hz = b.K.halte[n_ab];
@@ -398,7 +398,7 @@ function hinter(o) {
     if (ein === null && b.modus === 'nah' && b.a) { ein = (k + 1) / 30; const tl = teile(V, b.a); ein_lage = tl[0]; ein_sicht = tl.some(p => sicht(p, sp)); if (!o.halt_bis) break; }
     if (ein !== null && o.halt_bis && b.a && steht_am(T, b.a.typ, hz.x, hz.y, SOLL.d_halt) === b.a) { am_halt = (k + 1) / 30; break; } }
   r.mess = { bahn: b.id, d: Math.round(Math.hypot(q.x - sp.x, q.y - sp.y)), steht: q.steht, vsp_plus: (vsp1 - vsp0) / 30, dauer, drift: +drift.toFixed(2), bewegt, ein, am_halt, ueber };
-  o.soll(r, { vsp0, vsp1, t0, t1, drift, bewegt, ueber, ein, ein_lage, ein_sicht, lag0, lag1, am_halt, fehl, b, q });
+  o.soll(r, { vsp0, vsp1, vsp_bew, t0, t1, drift, bewegt, ueber, ein, ein_lage, ein_sicht, lag0, lag1, am_halt, fehl, b, q });
   return r;
 }
 const naht = (K, x, y, d, d0) => !y.steht && y.seg[0] === 'S' && !x.K.halte[y.abschnitt].ankunft && d >= SOLL_H.band[0] && d <= SOLL_H.band[1] && d0 !== undefined && d < d0;
@@ -409,12 +409,18 @@ const soll_halten = (r, m) => {
   if (m.ein === null || m.ein > SOLL_H.einsetzen_s) m.fehl('nach dem Freiwerden ' + (m.ein === null ? 'nicht' : 'erst nach ' + m.ein.toFixed(1) + ' s') + ' im Verkehr');
   else { const dl = m.lag1 ? Math.hypot(m.ein_lage.x - m.lag1.x, m.ein_lage.y - m.lag1.y) : 99; if (dl > SOLL_H.einsetzen_m) m.fehl('eingesetzt ' + dl.toFixed(1) + ' m neben der gehaltenen Stelle'); if (m.ein_sicht) m.fehl('im Blick eingesetzt'); }
 };
+const soll_ende = (r, m, art) => { const g = SOLL_H.halten_s[art];
+  if (m.bewegt === null || Math.abs(m.bewegt - g) > SOLL_H.toleranz_s) m.fehl('gehalten ' + (m.bewegt === null ? 'bis zum Ende (' + SOLL_H.lang_s + ' s)' : m.bewegt.toFixed(1) + ' s') + ' statt ' + g + ' s');
+  if (m.vsp_bew !== null && Math.abs((m.vsp_bew - m.vsp0) / 30 - g) > SOLL_H.toleranz_s) m.fehl('Verspätung beim Weiterfahren +' + ((m.vsp_bew - m.vsp0) / 30).toFixed(1) + ' s statt +' + g + ' s');
+  if (m.ueber) m.fehl('Wagen im Verkehr auf dem besetzten Platz'); };
 const FAELLE_H = [
   { name: 'H1 Bahn am Nordtor', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 81, start: 86400 + 10 * 3600, pruefe: naht, halt_bis: true,
     soll: (r, m) => { soll_halten(r, m); if (m.ein !== null && m.am_halt === null) m.fehl('nach dem Einsetzen nicht am Halt (' + SOLL_H.halt_bis_s + ' s)'); } },
-  { name: 'H2 Bahn, Platz lange besetzt', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 82, start: 15 * 3600, pruefe: naht, block_s: SOLL_H.lang_s,
-    soll: (r, m) => { if (m.bewegt === null || Math.abs(m.bewegt - SOLL_H.halten_s) > SOLL_H.toleranz_s) m.fehl('gehalten ' + (m.bewegt === null ? 'bis zum Ende (' + SOLL_H.lang_s + ' s)' : m.bewegt.toFixed(1) + ' s') + ' statt ' + SOLL_H.halten_s + ' s');
-      if (m.ueber) m.fehl('Wagen im Verkehr auf dem besetzten Platz'); } },
+  { name: 'H2 Bahn, Platz lange besetzt', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 82, start: 15 * 3600, pruefe: naht, block_s: SOLL_H.lang_s, soll: (r, m) => soll_ende(r, m, 'bahn') },
+  { name: 'H2b Bus, Platz lange besetzt', art: 'bus', ort: 'Test: Bus – Haltestelle am Markt (Linie 1)', saat: 92, start: 86400 + 10 * 3600, pruefe: naht, block_s: SOLL_H.lang_s, soll: (r, m) => soll_ende(r, m, 'bus') },
+  // Sprung der Uhr (Vorspulen) während des Wartens: die übersprungene Zeit wird nicht Verspätung (zweiter Prüfer 2.6)
+  { name: 'H11 Bahn, Sprung der Uhr', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 91, start: 86400 + 17 * 3600, pruefe: naht, block_s: 8, sprung: [5, SOLL_H.sprung_s],
+    soll: (r, m) => { if ((m.vsp1 - m.vsp0) - (m.t1 - m.t0 - SOLL_H.sprung_s) > SOLL_H.toleranz_s * 30 + 30 * 3) m.fehl('Verspätung +' + ((m.vsp1 - m.vsp0) / 30).toFixed(1) + ' s nach einem Sprung von ' + (SOLL_H.sprung_s / 30) + ' s (übersprungene Zeit als Verspätung)'); } },
   { name: 'H3 Bahn im Blick', art: 'bahn', ort: 'Test: Straßenbahn – Nordtor (Endstelle Süd)', saat: 83, start: 86400 + 12 * 3600, pruefe: naht, hinsehen: true, block_s: 3,
     soll: (r, m) => { const dl = m.lag1 ? Math.hypot(m.lag1.x - m.lag0.x, m.lag1.y - m.lag0.y) : 0; if (m.b.modus === 'fern' && dl < SOLL_H.laeuft_m) m.fehl('im Blick gehalten (Lage ' + dl.toFixed(1) + ' m in 3 s)'); if (m.vsp1 !== m.vsp0) m.fehl('Verspätung im Blick +' + ((m.vsp1 - m.vsp0) / 30).toFixed(1) + ' s'); } },
   { name: 'H4 Bus am Markt', art: 'bus', ort: 'Test: Bus – Haltestelle am Markt (Linie 1)', saat: 84, start: 86400 + 9 * 3600, pruefe: naht, halt_bis: true,

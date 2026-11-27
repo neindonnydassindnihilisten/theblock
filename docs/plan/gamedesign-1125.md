@@ -226,6 +226,14 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft
 - **Als Fahrgast keine Festnahme, solange Bus, Bahn oder Taxi fahren** (Befund G-2, `polizei2.js` Übergabe `fahrgast`); im stehenden Wagen schon. Quelle: re3-studie.md 8 (GTA: Festnahme im stehenden Wagen), Übertragung auf Fahrgäste **A**.
 - **Bus und Bahn außer Sicht = Nase, Mitte und Heck außer Sicht** (Befund G-1, `oepnv.js`). Quelle: verbindungen.md 3 („entstehen, verschwinden … im Bild“).
 
+### Wahlen Lauf 14 – Paket 10b Feinabstimmung, Teil 1 (27.11.2026, 00:25–; Bauzettel `bauzettel-feinabstimmung-gd.md`)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Zahlen und Herkunft: Bauzettel Abschnitt 4.
+- **Hinter Autos warten statt unsichtbar vorbeifahren (Befund G-3):** Ein Bus oder eine Bahn, die fern laut Fahrplan in den Verkehr kommen dürfte (Band 110–255 m, außer Sicht), deren Platz aber besetzt ist, bleibt fern an der Stelle stehen – die Verspätung wächst um die vergangene Zeit; höchstens **60 echte s** am Stück (**A**, ein Takt der Bahn), danach fährt sie fern weiter. Grund: gemessen am Nordtor – die Bahn war nur 1,7 echte s „im Band außer Sicht“, in dieser Zeit war der Platz besetzt, danach im Blick bis zum Halt (108 s Warten). Quelle: verbindungen.md 2.12 („Jeder Wartezustand hat ein Ende“), 3 (nicht im Bild entstehen); Übergabe Fassung 13 („an der nächsten freien Stelle … einsetzen, mit Verspätung“) – gewählt ist dieselbe Stelle statt einer Stelle dahinter, weil die Lage im Fahrplan dann nie springt.
+- **Im Blick wartet ein schon wartender Wagen weiter;** neu beginnt das Warten nur außer Sicht. Grund: gemessen – ein Bus, dessen Stelle in den Blick kam, fuhr sonst unsichtbar an den Halt neben dem Spieler.
+- **Platz für den ganzen Wagen:** zusätzlich zu `platzFrei` des Verkehrs (Nase, gedacht für 4,5-m-Autos) kein Auto derselben Spur bis 8 m hinter dem Heck, keins aus den Bögen davor, wenn das Heck nah am Spuranfang liegt, kein Kasten in der Welt am Wagen. Grund: gemessen – eine 18-m-Bahn wurde 12,5 m vor einem stehenden Auto eingesetzt und stand mit dem Heck darin (F76). Quelle: Fehlerliste F74 („Eine Prüfung eines anderen Kerns nur übernehmen, wo ihr Zweck passt“).
+- **Fahrende Busse und Bahnen sind vor dem Aufräumen der Blase geschützt** (ihr „steht“ bleibt 0, wie Lieferwagen und Taxi); Festhängen erkennt der Verkehr weiter (warten > 45 s). Grund: gemessen – die Blase räumte einen Bus im Stau 170 m vor dem Spieler nach 5 s ab, er fuhr danach unsichtbar am Wartenden vorbei; Warten am Markt 105–128 s → 3–18 s. Quelle: Wahl Lauf 3 (Lieferwagen), verkehr.md Regel 18.
+- **Pleiten und Überfall-Schaden werden nicht verstellt** (Entscheidung fehlt, Frage G-4 und Betriebe (1)); gemessen und vorgelegt.
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

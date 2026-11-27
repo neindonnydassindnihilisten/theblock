@@ -7,14 +7,15 @@
 // mitfahren.js (unverändert) auf diesem Kern. Alle Zahlen: entschieden nach Vorschlag, 25.–27.11., kippbar (Bauzettel Abschnitt 4). Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
-  const REGELN = { takt: 1800, wagen_l: 18.1, wechsel_s: 4, versatz: { T1: 0 } };
+  // halten_s: höchstens ein halber Takt hinter Autos warten (Lauf 14, zweiter Prüfer 2.5: mit einem ganzen Takt läge die Bahn danach genau auf der nächsten) – A
+  const REGELN = { takt: 1800, wagen_l: 18.1, wechsel_s: 4, versatz: { T1: 0 }, halten_s: 30 };
   const SCHLUESSEL = 'TRAM:';
 
   function baue(OE) {
     class Strassenbahn extends OE.Oepnv {
       constructor(o) {
         // der Bus-Kern baut mit leerer Linienliste nichts (kein Parkverbot nötig: auf dem Gleis gibt es keine Bordsteinplätze); den Fahrplan baut die Bahn selbst
-        super(Object.assign({}, o, { daten: { linien: [] }, regeln: Object.assign({ takt: REGELN.takt, bus_l: REGELN.wagen_l, versatz: REGELN.versatz }, o.regeln || {}) }));
+        super(Object.assign({}, o, { daten: { linien: [] }, regeln: Object.assign({ takt: REGELN.takt, bus_l: REGELN.wagen_l, versatz: REGELN.versatz, halten_s: REGELN.halten_s }, o.regeln || {}) }));
         this.D = o.daten; this.T = Object.assign({}, REGELN, o.regeln_tram || {}); this._quelle = o.scheine_von || null;
         this.z.wechsel = 0; this.z.wechsel_wartet = 0;
         const V = this.V, R = this.R, HALT = R.halt_s * this.spielsek, WENDE = R.wende_s * this.spielsek, WECHSEL = this.T.wechsel_s * this.spielsek;
