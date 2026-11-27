@@ -26565,6 +26565,76 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-27-1655-ausbau-b",
+   "zeit": "2026-11-27 16:55",
+   "eingetragen": "27.11.2026, 16:55",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 1 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md): Leseliste, Kurzstand, dann Paket B1 Befunde Verkehr aus uebergabe-gamedesign.md Abschnitt 6 – geteilt in B1a (Blase prüft den ganzen Wagen), B1b (Linksabbieger und Heck langer Wagen), B1c (lange Wagen an Ampeln), B1d (Lkw-Heck beim Abbiegen); je Teil Prüfung zuerst, Berichtigung in src/k3/verkehr.js, Pflichtprüfungen neu, Probe-Spieldatei der Spur, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Spur B beginnt mit den Befunden, die die Gamedesign-Läufe im Verkehr gefunden, aber nicht ändern durften. Dieser Lauf: B1a ganz (Erzeugen, Entfernen und „letzter Ausweg“ prüfen den ganzen Wagen statt nur die Nase), weitere Teile nur, wenn B1a fertig und geprüft ist. Keine neue Spielregel: Regel 11 aus verkehr.md („Neue Autos erscheinen nur außerhalb des Bildes“) gilt für den ganzen Wagen. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Kurzstand der Spur nach dem Lesen (höchstens 150 Zeilen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Kurzstand Spur B",
+        "## 3. Schnittstellen",
+        "## 5. Regeln, die sich bewährt haben"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/re3-studie.md": {
+     "zitat": "Verschwinden: sichtbar ab 130 m (43 Felder) mit Ausblenden; unsichtbar ab 50 m (17 Felder); stehend und unsichtbar ab 25 m nach 5 Sekunden",
+     "regel": "Abschnitt 5 (Verkehr) ganz gelesen, Tabelle R1–R40 nur die Zeilen des Verkehrs (R3, R4, R7, R9, R10, R16). Für B1a: R3/R4 – nichts entsteht oder verschwindet sichtbar; die Studie nennt die Regel für das Auto, nicht für einen Punkt, also gilt sie für den ganzen Wagen."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Ampel-Kreuzungen**, mindestens eine Bildschirmbreite auseinander.",
+     "regel": "Nur die Stellen zu Verkehr, Bus und Bild gezielt gelesen (Abschnitt Kartenaufbau). Für B1 keine eigene Regel; für B1c (lange Wagen an Ampeln) gilt: Ampeln stehen weit auseinander, zwei Lange sperren sich also an derselben Kreuzung, nicht über zwei."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "**Neue Autos erscheinen nur außerhalb des Bildes.**",
+     "regel": "Ganz gelesen (Regeln 1–27, Belegung um den Spieler, Stand). Regel 11 und Regel 18 („Wer länger als 45 s steht und nicht gesehen wird, verschwindet“) gelten für den ganzen Wagen; Regel 27: alles Entfernte wird gezählt – die Prüfung zählt selbst, mit eigener Sicht."
+    },
+    "docs/plan/strassenbau.md": {
+     "zitat": "**Kurven haben einen Mindestradius nach Klasse.**",
+     "regel": "Gezielt gelesen: Tabelle S1–S22 (S12b, S16) und die Quellen zu Busbegegnung. Für B1a ohne Wirkung; für B1b/B1d: enge Bögen (Radius ab 6 Felder) sind erlaubt, das Heck langer Wagen läuft dort innen nach – die Prüfung misst den Kasten des ganzen Wagens."
+    },
+    "docs/plan/verbindungen-karte2.md": {
+     "zitat": "Sichtbrecher: keine Gerade über 250 m ohne Knick, Kuppe oder Querbau",
+     "regel": "Gezielt gelesen (Zeilen zu Fahrnetz, Sicht, Parkplätzen); das Doc hängt an Karte 2. Für B1a: Sichtweiten bis 240 m sind in Karte 3 real (Kegel des Motors) – die Prüfung nimmt die Sicht des Motors (60 m rundum, ±60° bis 240 m) als eigene Tabelle."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Erscheinen nach Blickrichtung, Szenarien an Orten (Auto + Leute + Ort), feste Liste von Ereignissen, Reaktionen je Typ.",
+     "regel": "Gezielt gelesen (Abschnitte zu GTA, Verkehrssimulationen). Für B1a: „Erscheinen nach Blickrichtung“ ist das Vorbild der Blase; B4 (Passanten reagieren) nimmt die feste Liste von Ereignissen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Eine Karte gilt erst als geprüft, wenn an jeder Engstelle wirklich Autos durchfahren.",
+     "regel": "Abschnitte 3 und 4 ganz gelesen. Für B1: die Befunde werden an echten Stellen der Karte gemessen (Sprungpunkt, Ladetest), nicht nur an gebauten Szenen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Spurnetz art/karte3/spurnetz.json (gezählt 27.11., 16:55: 1 365 Richtungen, 1 619 Spuren mit 119,9 km, davon 510 Spuren kürzer als 40 m; 3 288 Bögen, 467 Knoten, 19 Ampeln, 6 972 Bordsteinplätze) – dieselbe Datei, aus der welt3.py das Netz der Spieldatei macht. Wagenlängen aus verkehr.js LAENGE: 2,1 m (Zweirad) bis 7,5 m (groß); a.d ist die Nase auf der Linie, der Wagen liegt dahinter. Sicht: k3sicht des Motors (Schulter/Ego: 60 m rundum, ±60° bis 240 m).",
+    "f2": "Annahmen (je im Bauzettel bauzettel-verkehr-ab.md mit Messung): (1) Blase und Regel 18 fragen die Sicht nur an der Nase – am Code gelesen (verkehr.js Zeilen 336, 407, 422) und mit dem Ausgangswert der neuen Prüfung gemessen; (2) der Wagenkasten liegt hinter der Nase auf der Linie bzw. vor dem Spuranfang gerade nach hinten (koerper) – gelesen; (3) die Sicht des Tests entspricht der des Motors – k3sicht in welt_motor.html Zeile 488 gelesen, als eigene Tabelle im Test.",
+    "f3": "Ursache, nicht Stelle: eine Sichtfrage an einem Punkt für ein Ding mit Länge – derselbe Grund wie F75 (a) (ÖPNV und Bahn prüften „nie im Blick erscheinen“ nur an der Nase) und F76 (Platzprüfung für kurze Autos an langen Wagen). Behoben wird an der einen Stelle, die alle drei Fragen stellen (eine Hilfe „ganzer Wagen in Sicht“ im Verkehr), nicht dreimal einzeln.",
+    "f4": "Neue Prüfung test/k3-verkehr-b1.cjs mit eigener Sicht und eigener Tabelle, vor der Änderung geschrieben; Ausgangswert art/karte3/ausbau-b/b1a-ausgangswert.txt (rot am alten Kern). Dazu G4 der Gesamtprüfung (Ausgang 11/12, G4 rot) und die acht Pflichtprüfungen mit Ausgangswerten vom 27.11., 16:5x (k3-verkehr schon vorher Rückgabewert 1: Belastungsprobe).",
+    "f5": "Kein Bild möglich, das den Unterschied zeigt (hier keine Grafikkarte, rund 2 Bilder je Sekunde): gemessen wird über Rechenschritte mit der Sicht des Motors. Der Projektinhaber sieht es am Sprungpunkt „Test: Verkehr B – …“ der Probe dist/der-block-karte3-probe-b.html (stehen, umsehen: kein Auto taucht mit dem Heck am Rand des Blicks auf).",
+    "f6": "Kleinster Schritt: B1a allein (eine Hilfe im Verkehr, drei Aufrufe), committed und hochgeladen vor B1b. Nicht angefasst: dist/der-block-karte3.html, src/k3/fahren.js, tools/welt_motor.html, alt/, die übrigen Kerne (nur Vergleichsstand der Prüfungen für verkehr.js, markiert AUSBAU-B)."
+   }
   }
  ]
 }

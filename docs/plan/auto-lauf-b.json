@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T16:49:01+01:00",
- "herzschlag": "2026-11-27T16:53:43+01:00",
- "auftrag": "",
- "paket": "Lesen (erster Lauf der Spur B), dann B1",
+ "herzschlag": "2026-11-27T16:57:05+01:00",
+ "auftrag": "2026-11-27-1655-ausbau-b",
+ "paket": "B1a Blase prüft den ganzen Wagen (angefangen)",
  "erledigt": [],
- "notiz": "Spur B Lauf 1: Leseliste gelesen, Kurzstand Fassung 1; als Nächstes Auftrag, Start, Paket B1a."
+ "notiz": "Spur B Lauf 1: Auftrag eingetragen, Start verkehr ok (Quellen-Check bestanden), Ausgangswerte der acht Pflichtprüfungen in art/karte3/ausbau-b/; als Nächstes Bauzettel und Prüfung B1a."
 }
