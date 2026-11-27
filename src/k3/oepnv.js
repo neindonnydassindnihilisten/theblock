@@ -139,7 +139,7 @@
         if (b.halten) this.halte_zurueck(b, t);
         // Puffer am Endhalt, dann vielleicht in den Verkehr
         const q = this.lage_fern(b, t); if (!q) continue;
-        if (q.steht && b.K.halte[q.halt].ende && b.vsp > 0) { const key = q.runde + ':' + q.halt; if (b.puffer !== key) { const P = b.K.plan, i = q.halt; const puffer = (i === 0 ? P.U - P.an[0] : P.ab[i] - P.an[i]) - R.halt_s * this.spielsek; b.vsp = Math.max(0, b.vsp - puffer); b.puffer = key; } }
+        if (q.steht && b.K.halte[q.halt].ende && b.vsp > 0) { const key = q.runde + ':' + q.halt; if (b.puffer !== key) { const P = b.K.plan, i = q.halt; const puffer = (i === 0 ? P.U - P.an[0] : P.ab[i] - P.an[i]) - R.halt_s * this.spielsek, v0 = b.vsp; b.vsp = Math.max(0, b.vsp - puffer); b.puffer = key; b.puffer_d = v0 - b.vsp; } }
         const d = Math.hypot(q.x - sp.x, q.y - sp.y);
         // im Band des Erscheinens und außer Sicht: Platz frei → in den Verkehr; Platz besetzt → hinter den Autos warten (Befund G-3, Lauf 14): fern an dieser Stelle bleiben,
         // die Verspätung wächst um die vergangene Zeit, höchstens R.halten_s echte Sekunden am Stück (verbindungen.md 2.12: nichts hängt für immer). Kommt die Stelle
@@ -195,8 +195,10 @@
       const a = V.neu(q.seg, q.d, { v: steht ? 0 : v, klasse: 'gross', laenge: this.R.bus_l, typ: 'bus', wunsch: steht ? 0 : undefined });
       a.bus = b.id; a.linie = K.id; a.dienst = true; a.runde = q.runde; b.wunsch = steht ? 0.85 + 0.25 * this.zufall.zahl() : a.wunsch; b.a = a; b.modus = 'nah'; b.runde = q.runde; this.z.erschienen++;
       if (steht) { a.am_halt_erschienen = true; if (q.halt === 0) { b.runde += K.plan.U; a.runde = b.runde; }   // am Endhalt 1 steht ein Bus nur am Ende seiner Runde: er fährt die nächste
-        // angekommen ist er laut Fahrplan (mit Verspätung), nicht jetzt – sonst stünde er bei jedem Einsetzen wieder volle 8 s (zweiter Prüfer 16)
-        this.halt_an(b, q.halt, Math.min(t, q.runde + b.vsp + (q.halt === 0 ? K.plan.an[0] : K.plan.an[q.halt])), q.d); this.z.am_halt++; }
+        // angekommen ist er laut Fahrplan (mit Verspätung), nicht jetzt – sonst stünde er bei jedem Einsetzen wieder volle 8 s (zweiter Prüfer 16); am Endhalt mit der Verspätung
+        // vor dem Abzug des Puffers (der Puffer verkürzt die Wende, nicht die Ankunft – Gesamtprüfung G12/P2, Lauf 15: ein 40 s verspäteter Bus stand dort 0,4 statt 8 s)
+        const vor = b.puffer === q.runde + ':' + q.halt ? b.puffer_d || 0 : 0;
+        this.halt_an(b, q.halt, Math.min(t, q.runde + b.vsp + vor + (q.halt === 0 ? K.plan.an[0] : K.plan.an[q.halt])), q.d); this.z.am_halt++; }
       else { a.weg = w; this.ziele(a, K, q.abschnitt); b.halt = null; }
       return true;
     }

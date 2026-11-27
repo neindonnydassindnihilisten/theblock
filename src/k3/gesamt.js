@@ -11,7 +11,9 @@
     steht_m: 3.5,            // ein Wagen „steht am Halt“, wenn er bis 3,5 m am Haltepunkt der Spur steht (|v| < 0,3 m/s)
     geist_runden: 3,         // ein Wagen, den ein Kern führt, darf höchstens 3 Runden nicht im Verkehr sein (der Kern merkt es in seiner nächsten Runde)
     monat_s: 30 * 86400,     // Spielmonat = 30 Spieltage (wie Geld und Wirtschaft I)
-    geld_stunden: 48         // Messen behält die Geldmenge der letzten 48 Spielstunden (je Stunde ein Wert), dazu je Spielmonat einen
+    geld_stunden: 48,        // Messen behält die Geldmenge der letzten 48 Spielstunden (je Stunde ein Wert), dazu je Spielmonat einen
+    taten_max: 20000         // Messen merkt sich die Zeit der letzten 20 000 Ereignisse, um Meldungen ihrer Tat zuzuordnen (Lauf 15): bei höchstens 200 Ereignissen je Spielminute
+                             // (Grenze des Fundaments) reicht das mindestens 100 Spielminuten zurück; Meldungen kamen in allen Messungen bis 47 Spielminuten nach der Tat
   };
   // Reihenfolge, in der sich die Systeme in der Probe-Spieldatei anmelden (Motor, dann die Probe-Dateien in der Reihenfolge von welt3.py)
   const REIHE = [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute'], ['geld', 'folgen'], ['wirtschaft', 'stadt'], ['lieferwagen', 'folgen'], ['betriebe', 'folgen'], ['npc', 'leute'], ['npc2', 'leute'],
@@ -89,7 +91,7 @@
   class Messen {
     constructor(T, o = {}) {
       this.T = T; this.R = Object.assign({}, REGELN, o.regeln || {}); this.runde = 0;
-      this.je_art = {}; this.je_min = new Map(); this.max_min = 0; this.taten = []; this.meldungen = []; this.fahndungen = []; this.offen = null; this.warten = []; this.w = null;
+      this.je_art = {}; this.je_min = new Map(); this.max_min = 0; this.taten = []; this.zeit_nr = new Map(); this.meldungen = []; this.fahndungen = []; this.offen = null; this.warten = []; this.w = null;
       this.taxi = []; this.ruf = null; this.pleiten = []; this.neu = []; this.stoss = 0; this.stoss_art = {}; this.stoss0 = T.V ? T.V.z.zusammenstoss : 0; this.geister = 0; this.stale = new Map();
       this.geld_h = []; this.geld_m = []; this.stunde = -1; this.monat = -1;
       this.halte = [];
@@ -99,8 +101,11 @@
     hoere(e) {
       const t = this.T.W.uhr.t, d = e.daten || {}; this.je_art[e.art] = (this.je_art[e.art] || 0) + 1;
       const m = Math.floor(t / 60), n = (this.je_min.get(m) || 0) + 1; this.je_min.set(m, n); if (n > this.max_min) this.max_min = n; if (this.je_min.size > 4) this.je_min.delete(this.je_min.keys().next().value);
-      if (e.art === 'ueberfall_laden') this.taten.push({ t, laden: d.laden });
-      else if (e.art === 'polizei_meldung') { const tat = this.taten.length ? this.taten[this.taten.length - 1] : null; this.meldungen.push({ quelle: d.quelle, art: d.art, t, min: tat ? Math.round((t - tat.t) / 6) / 10 : null }); }
+      // jede Tat ist ein Ereignis; Polizei I meldet mit daten.tat = Nummer dieses Ereignisses (bei Bestechung 'n' + Nummer) – Messen rechnet ab dieser Tat,
+      // nicht ab dem letzten Ladenüberfall (zweiter Prüfer Lauf 13; Gesamtprüfung G12/P1, Lauf 15: zwei Überfälle nacheinander, Meldung zur ersten 4 statt 8,5 Spielminuten)
+      if (e.art !== 'polizei_meldung') { this.zeit_nr.set(e.nr, t); if (this.zeit_nr.size > this.R.taten_max) this.zeit_nr.delete(this.zeit_nr.keys().next().value); }
+      if (e.art === 'ueberfall_laden') this.taten.push({ t, laden: d.laden, nr: e.nr });
+      else if (e.art === 'polizei_meldung') { const k = typeof d.tat === 'string' && d.tat[0] === 'n' ? +d.tat.slice(1) : d.tat, t0 = this.zeit_nr.get(k); this.meldungen.push({ quelle: d.quelle, art: d.art, tat: d.tat, t, min: t0 !== undefined ? Math.round((t - t0) / 6) / 10 : null }); }
       else if (e.art === 'fahndung_stufe') { if (!this.offen) { this.offen = { beginn: t, ende: null, dauer_min: null, stufe: d.stufe }; this.fahndungen.push(this.offen); } else this.offen.stufe = Math.max(this.offen.stufe, d.stufe); }
       else if (e.art === 'fahndung_ende') { if (this.offen) { this.offen.ende = t; this.offen.dauer_min = Math.round((t - this.offen.beginn) / 6) / 10; this.offen = null; } }
       else if (e.art === 'laden_pleite') { const i = Math.floor(t / this.R.monat_s); while (this.pleiten.length <= i) this.pleiten.push(0); this.pleiten[i]++; }

@@ -488,7 +488,7 @@ pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
 // ================= G12 Prüflücken (Paket 10b Teil 2, Lauf 15, Bauzettel bauzettel-feinabstimmung2-gd.md Abschnitt 5) =================
 // Lücken des zweiten Prüfers aus Lauf 14 (Warten, Platz, Festhängen, Puffer am Endhalt) und Lauf 13 (Messen über daten.tat, eigenes Auto, Bestechung, pleiter Laden, Taxistand).
 // Gemessen an der Welt (Lage, Tempo, Ereignisse, Geld, Kästen); Sollwerte in SOLL_P (F66); jeder Fall prüft zuerst, dass er etwas enthält (F69).
-const SOLL_P = { tat_min: 0.15, ab_m: 150, halt_s: 8, halt_tol: [0.4, 0.3], spaet_s: 40, weg_m: 400, laeuft_m: 5, vsp_tol_s: 0.2, haengt_s: [45, 50], sprung_m: 15,
+const SOLL_P = { tat_min: 0.15, ab_m: 150, halt_s: 8, halt_tol: [0.25, 0.2], spaet_s: 40, weg_m: 400, laeuft_m: 5, vsp_tol_s: 0.2, haengt_s: [45, 50], sprung_m: 15,
   luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3 };
 const MP = { f: [], txt: [] }, fall = (n, ok, txt) => { MP.txt.push(n + ': ' + txt); if (!ok) MP.f.push(n + ': ' + txt); };
 const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel && s.stand === 'offen');
@@ -520,8 +520,9 @@ const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel &&
   if (b) { b.vsp += SOLL_P.spaet_s * 30;
     for (let k = 0; k < 30 * 200 && ab === null; k++) { W.schritt();
       if (MODUS.alles && b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t); if (y && y.steht && y.halt === P.e) MODUS.alles = false; }
-      if (ein === null && b.modus === 'nah' && b.a) { ein = k; stehend = Math.abs(b.a.v) < 0.3; if (MODUS.alles) stehend = false; }
-      if (ein !== null && b.a && Math.abs(b.a.v) > 0.3) ab = k; } }
+      if (ein === null && b.modus === 'nah' && b.a) { ein = W.uhr.t; stehend = Math.abs(b.a.v) < 0.3; if (MODUS.alles) stehend = false; }
+      // Abfahrt = Ereignis bus_faehrt dieses Busses (Ereignis der Welt, nicht das Tempo – das Anfahren bis 0,3 m/s dauert einige Runden)
+      if (ein !== null) { const e = T.__b.ev.find(x => x.art === 'bus_faehrt' && x.d.bus === b.id && x.t >= ein); if (e) ab = e.t; } } }
   const steht_s = ein !== null && ab !== null ? (ab - ein) / 30 : null;
   if (!b || ein === null || !stehend || !he.ende) f.push('Fall leer: Bus ' + (b ? b.id : '–') + (ein === null ? ' nicht eingesetzt' : stehend ? '' : ' fahrend eingesetzt') + ' (F69)');
   else if (steht_s === null || steht_s < SOLL_P.halt_s - SOLL_P.halt_tol[0] || steht_s > SOLL_P.halt_s + SOLL_P.halt_tol[1]) f.push('steht am Endhalt ' + (steht_s === null ? 'bis zum Ende' : steht_s.toFixed(1) + ' s') + ' statt ' + SOLL_P.halt_s + ' s');
