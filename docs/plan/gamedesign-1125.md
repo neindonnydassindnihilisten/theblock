@@ -241,6 +241,13 @@ Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Keine neue Spielreg
 - **Ein Bus steht am Endhalt 8 s ab seiner wirklichen Ankunft**, auch wenn er fern ankam und erst dort in den Verkehr kommt oder dort vom Verkehr genommen wird; der Puffer verkürzt nur die Wende. Grund: gemessen – ein 40 s verspäteter Bus fuhr sofort ab (0,4 s). Quelle: Wahl Lauf 9 („Halt 8 echte s“), zweiter Prüfer Lauf 14 (2.8) und Lauf 15.
 - **Befund Leute II nicht berichtigt, vorgelegt:** ist die Zahl der Benannten voll (3 000), nimmt ein Zeuge Bestechungsgeld, schweigt aber nicht. Grund: `npc2.js` gehört zu Paket 5 (geprüft), die Lösung ist eine Spielregel (ablehnen oder als Namenloser schweigen) – Frage im Schlussbericht.
 
+### Wahlen Lauf 16 – Paket 10c Schlussbericht (27.11.2026, 06:17–; Bericht `uebergabe-gamedesign.md` Fassung 16)
+Alle: **entschieden nach Vorschlag, 25.–27.11., kippbar.** Kein Bau, keine neue Spielregel.
+- **Bericht vorn, Einzelheiten als Anhang:** Abschnitte 1–10 sind der Schlussbericht (auch im Projekt als `claude/the-block-gamedesign-bericht.md`); alles aus Fassung 15 (Pakete in Kürze, Messwerte, Fragen im Wortlaut, Sprungpunkte, Regeln, Läufe) steht unverändert im Anhang A–F. Grund: CLAUDE.md 17 („Docs neu fassen statt anstückeln“), ohne dass gemessene Einzelheiten verloren gehen. Quelle: Plan Abschnitt 2, Punkt 6.
+- **Fragen nach Gewicht geordnet und als Auswahl mit markiertem Vorschlag:** zuerst, was Spielgefühl oder Weiterbau betrifft (Pleiten, Überfall-Schaden, Polizei als Autos, Zeitmaß, Takte, Bestechung, Übernahme ins Hauptspiel), dann Karte und Generator, dann je System. Grund: Arbeitsregeln, Nachtrag 18.11. („Multiple Choice … Vorschlag zuerst und mit „(Vorschlag)“ markiert“). Die Vorschläge sind Vorschläge, nichts davon ist gebaut.
+- **Stand am Ende frisch nachgemessen** statt aus der Übergabe abgeschrieben (alle `test/k3-*.cjs` ohne Gegenproben, Geld und Wirtschaft mit). Grund: CLAUDE.md 2 („Erst nachsehen, dann behaupten“). Dabei gefunden: F78 (flacher Klon) – keine Änderung am Kern.
+- **Lauf 17 (09:18) nur die kleine Prüflücke „Spurwechsel beim Einsetzen“** (Prüfung mit Szene und Gegenprobe, nur berichtigen, was sie zeigt); ab 11 Uhr nur noch prüfen, dass der Bericht steht. Grund: Stopp-Regel (Abschnitt 2, Punkt 6), Übergabe Fassung 15 („Lauf 17 nur, was der Bericht als kleine Lücke nennt“).
+
 ## 4. Pakete in dieser Reihenfolge
 | # | Paket | Kern | Hängt ab von |
 |---|---|---|---|

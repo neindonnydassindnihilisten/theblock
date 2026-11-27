@@ -26044,6 +26044,166 @@
     "f6": "Kleinster Schritt: Prüfung G12 und zwei kleine Berichtigungen; nicht angefasst: verkehr.js, fahren.js, npc2.js (Befund vorgelegt), Motor, Hauptspieldatei (byte-gleich, md5 da3b6c53…), Spielzahlen."
    },
    "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 03:4x): 8 Befunde ohne Quelle, 4 Logikfehler, 13 grüne Varianten; behoben 1–8 (Kommentare, A-Zahlen, Bauzettel an den Test), b2 (Puffer doppelt nach dem Abräumen), b4, alle 13 Varianten als Gegenproben Q15–Q27 mit erweiterten Fällen; vorgelegt b1 (Taten von Polizei II ohne Nummer), b3 (Befund npc2.js: Bestechung bei vollen Benannten), Variante 3 – Einzelheiten im Bauzettel, Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-11-27-0617-gamedesign",
+   "zeit": "2026-11-27 06:17",
+   "eingetragen": "27.11.2026, 06:22",
+   "system": "oepnv",
+   "wortlaut": "Automatischer Gamedesign-Lauf 16 (Plan gamedesign-1125.md): Paket 10c Schlussbericht – was steht, was gemessen, alle Fragen an den Projektinhaber aus „Offen“ geordnet nach System, Sprungpunkte zum Ansehen; als docs/plan/uebergabe-gamedesign.md und im Projekt „DER BLOCK“ als claude/the-block-gamedesign-bericht.md. Kein Bau, keine neue Spielregel.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Letztes Paket 10c: Bericht statt Bau. Jede Zahl im Bericht stammt aus Übergabe, Bauzetteln oder einem frischen Lauf der Prüfungen; ein zweiter Prüfer vergleicht den Bericht mit den Quellen. Code, Daten, Spieldateien bleiben unverändert.",
+   "status": "in Arbeit",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Schlussbericht in docs/plan/uebergabe-gamedesign.md (Fassung 16): Kurzfassung, was steht, was gemessen, Entscheidungen für den Projektinhaber nach System, Befunde für andere Chats, Ansehen mit Sprungpunkten, nächste Läufe",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "Schlussbericht",
+        "Fassung 16",
+        "## 1. Kurzfassung",
+        "## 3. Was steht",
+        "## 4. Gemessen",
+        "## 5. Deine Entscheidungen",
+        "## 6. Befunde für andere Chats",
+        "## 7. Ansehen",
+        "## 8. Nächste Läufe",
+        "Villen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Stand der Prüfungen frisch bestätigt (Gesamtprüfung 11 von 12, Geld)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-gesamt.cjs --ohne-gegenproben",
+       "erwartet": [
+        "✔ G12",
+        "✔ G11",
+        "ERGEBNIS: 11 von 12 Prüfungen"
+       ],
+       "code_egal": true
+      },
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-geld.cjs",
+       "erwartet": [
+        "17 von 17"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kein Bau: Code, Daten, Tests, Spieldateien unverändert gegenüber Lauf 15 (c2971e9); ausgenommen die Messdatei art/karte3/gesamt-messung.json, die k3-gesamt bei jedem Lauf neu schreibt (nur Rechenzeiten ändern sich)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet c2971e9 -- src tools test dist daten art ':!art/karte3/gesamt-messung.json' && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer vergleicht den Bericht mit den Quellen; Befunde behoben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "## 10. Zweiter Prüfer des Berichts"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/gamedesign-1125.md",
+       "enthaelt": [
+        "Wahlen Lauf 16"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Bericht und Übergabe im claude.ai-Projekt (claude/the-block-gamedesign-bericht.md, claude/the-block-uebergabe-gamedesign.md)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-gamedesign.md",
+       "enthaelt": [
+        "claude/the-block-gamedesign-bericht.md"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Quellen-Check oepnv bestätigt",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14/15 von der Arbeitsumgebung abgelehnt) – nicht umgangen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Stopp: nach dem 27.11.2026 um 11 Uhr nichts mehr bauen, nur noch den Schlussbericht schreiben.",
+     "regel": "Ganz gelesen (Lauf 16, Abschnitte 1–4 und alle Wahlen Lauf 1–15). Jede „Frage im Schlussbericht“ aus den Wahlen steht im Bericht (Villen, Banken, Wache, zweite Reihe, Takt, Polizei als Marken, Wendeschleife, Bestechung bei vollen Benannten)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Die Polizei rückt **verzögert** aus (je Stufe 16, 12, 9, 7 s), die Sirene wird lauter – Flucht vom Tatort ist möglich.",
+     "regel": "Abschnitte 4 und 5 gezielt nachgesehen: die Frage zum Zeitmaß der Polizei nennt den Vergleich mit dem alten Spiel; Taxi-Lehren (38 % frei, Ziele) stehen bei den Fragen Taxi."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "eine Runde höchstens 4 Tausendstelsekunden auf dem Rechner (heute rund 1)",
+     "regel": "Abschnitt 2 gelesen: die Rechenzeit im Bericht wird gegen diese Grenze (4 ms) gestellt; „Nichts hängt für immer“ steht hinter den Befunden G-3 und P5."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Letzter Ausweg:** Wer länger als 45 s steht und nicht gesehen wird, verschwindet.",
+     "regel": "Regel 18 gezielt nachgesehen; im Bericht nur als Grund für die Befunde, verkehr.js bleibt Sache des Verkehr-Chats (Abschnitt 6)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Die Stadt wirkt voll, weil alles knapp außerhalb des Blicks entsteht und verschwindet",
+     "regel": "Nicht neu gelesen (Stand Lauf 14/15); im Bericht steht der Befund G-5 (Blase prüft Sicht nur an der Nase) für den Verkehr-Chat."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Ganz gelesen; zweiter Prüfer als eigener Agent vergleicht den Bericht mit den Quellen („Was davon steht in keiner Quelle?“), Befunde werden behoben."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: keine neuen; jede Zahl im Bericht aus uebergabe-gamedesign.md Fassung 15, den Bauzetteln *-gd.md, gamedesign-1125.md oder einem frischen Lauf der Prüfungen (27.11., 06:2x).",
+    "f2": "Annahme: der Code von Lauf 15 ist der Stand am Ende – geprüft durch frischen Lauf aller Node-Prüfungen; dabei gefunden: im flachen Klon (Tiefe 50) fehlen alte Vergleichs-Commits (3e4d052, 7382d66), k3-betriebe und k3-polizei wurden dadurch rot – nach git fetch --deepen=60 wieder 10/10.",
+    "f3": "Ursache der roten Prüfungen: Vergleich mit einem Commit außerhalb des flachen Klons (Arbeitsumgebung), nicht der Kern – F78.",
+    "f4": "Gemessen mit den bestehenden Prüfungen (test/k3-*.cjs) und der Abnahme; zweiter Prüfer als Agent gegen die Quellen.",
+    "f5": "Kein Bild; Sprungpunkte zum Ansehen im Bericht Abschnitt 7 (alle in der Probe-Spieldatei vorhanden, gezählt mit grep).",
+    "f6": "Kleinster Schritt: nur Docs (Bericht, Wahlen Lauf 16, F78, auftraege.json, auto-lauf.json); nicht angefasst: src, tools, test, dist, art, daten."
+   }
   }
  ]
 }
