@@ -26595,6 +26595,21 @@
    "deutung": "AUSBAU-A. Lauf 1 (Auftrag 2026-11-27-1644-ausbau-a) brach nach Kern, Probe und Ladetest ab (Sperre verwaist, Herzschlag 17:08). Dieser Lauf lässt die Gegenproben npc2/betriebe ganz laufen, holt den zweiten Prüfer nach und behebt dessen Befunde (Prüfung zuerst). Eingetragen erst nach den ersten Änderungen des Laufs (ab 20:38) – Lehre LA4.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-27-2122-ausbau-a",
+   "zeit": "2026-11-27 21:22",
+   "eingetragen": "27.11.2026, 21:22",
+   "system": "arbeit",
+   "wortlaut": "Automatischer Ausbau-Lauf 2 der Spur A „Geld und Aufstieg“, Paket A2 „Jobs: Anstellung bei Läden und Betrieben“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Jobs“, 2 und 4; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7): Verbindungsplan, Bauzettel docs/plan/bauzettel-arbeit-ab.md, Prüfung zuerst, Rechenkern src/k3/arbeit.js, Node-Test, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. Das Paket meldet, was auf der Straße geschieht, als Ereignisse an die Leute-Kerne.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Jobs = „Anstellung bei Läden und Betrieben“ (neben Fahrjobs und Kleinkram, die eigene Pakete sind). Neuer Kern in neuer Datei; bestehende Kerne nur an kleinen markierten Stellen (npc.js: Ereignisarten der Jobs). Alle Zahlen und Regeln nach Vorschlag entschieden, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen: Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

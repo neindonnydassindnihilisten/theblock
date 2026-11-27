@@ -395,6 +395,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-27"
+  },
+  "arbeit": {
+   "doc": "docs/plan/bauzettel-arbeit-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 27.11.2026, 21:22 (Ausbau-Lauf 2 der Spur A, Paket A2 Anstellung bei Läden und Betrieben). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 8, 9, 12, 23, pruefer-vorlage ganz; nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-27"
   }
  },
  "eintraege": [
