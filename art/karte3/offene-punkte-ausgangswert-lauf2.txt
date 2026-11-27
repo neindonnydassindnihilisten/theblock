@@ -1,0 +1,15 @@
+Ausgangswert Lauf 2, Paket A1 (Nachträge zweiter Prüfer), 27.11.2026, 21:09 – alter Kern src/k3/npc2.js (Stand 67ab045), Prüfung test/k3-npc2.cjs B11 mit den Fällen f–j:
+  ✗ B11 – FEHLER ohne Akte, Überfall-Zeuge, 100 DM: Schwelle 60.26 DM statt 128–192 DM 
+ ohne Akte, Überfall-Zeuge, 100 DM: 100 DM → nimmt statt lehnt_ab 
+ ohne Akte, Überfall-Zeuge, 100 DM: gebucht 10000 
+ ohne Akte, Überfall-Zeuge, 100 DM: geht nicht melden 
+ ohne Akte, Überfall-Zeuge, 200 DM: Schwelle 60.26 DM statt 128–192 DM 
+ ohne Akte, Raub-Zeuge, 80 DM: Schwelle 60.26 DM statt 88–132 DM 
+ ohne Akte, Raub-Zeuge, 80 DM: 80 DM → nimmt statt lehnt_ab 
+ ohne Akte, Raub-Zeuge, 80 DM: gebucht 8000 
+ ohne Akte, Raub-Zeuge, 80 DM: geht nicht melden 
+ ohne Akte: Schwellen nicht im Verhältnis der Schwere (60.26 / 60.26 / 60.26 DM) 
+ nach der Beförderung schweigt der Bestochene nicht mehr {"laeufer":false,"nummer":false} 
+ bestochen, dann befördert: schweigt nach 13.9 Tagen nicht mehr 
+ nach der Beförderung bleibt die Zahl neben der Akte stehen
+ERGEBNIS: 10 von 11 Prüfungen

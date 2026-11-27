@@ -276,8 +276,39 @@ function tresenSoll(w, l, tag, mi, seit, vorsichtig) {
   if (buchP) f.push('geschlossener Laden bucht ' + buchP + ' (Lohn/Miete/Entnahme)');
   if (ev.some(x => x.art === 'laden_pleite' && x.daten.laden === Q.id)) f.push('Laden mit ' + (NT - 1) + ' Not-Tagen, Erholung, ' + (NT - 1) + ' Not-Tagen geschlossen');
   stelle(W, P, 1); W.uhr.tempo = 30; if (pleiteTag && b.S.get(P.id).stand === 'leer' && (b.ueberfall(P.id).ok || b.schutzgeld_fordern(P.id).ok || b.kaufen(P.id).ok)) f.push('leerer Laden überfall-, schutz- oder kaufbar'); W.uhr.tempo = 1800;
+  // ---------- AUSBAU-A, Paket A1, Lauf 2 (27.11.2026): Nachträge nach dem zweiten Prüfer (B05, B06) und nach den Gegenproben („Leerstand verdoppelt sich nicht“ blieb grün) ----------
+  // X: Kasse zu jeder 0-Uhr-Prüfung 1 Pfennig unter einem Monat Fixkosten → Pleite genau an der 30. Prüfung; Y: genau ein Monat Fixkosten → nie in Not (die Schwelle selbst);
+  // Z: eigener Betrieb des Spielers, Kasse wie X → geht genauso von selbst pleite; V: dreimal hintereinander pleite → 14, 28, 56 Tage leer (seit Not 30 erreicht der Langlauf B3 die zweite Pleite nicht mehr)
+  let nachtrag = 'Schwelle/eigener Betrieb/Verdoppeln: Fall leer';
+  {
+    const T2 = welt(), KK = KIOSK.filter(l => ![P.id, Q.id, P2.id].includes(l.id)), [X, Y, Z, V] = [KK[5], KK[6], KK[7], KK[8]];
+    if (!X || !Y || !Z || !V) f.push('Fall leer: zu wenige Kioske für die Schwelle (' + KK.length + ')');
+    else {
+      const g2 = T2.g, w2 = T2.w, b2 = T2.b, W2 = T2.W, LA = [X, Y, Z], LL = LA.map(l => w2.laeden.get(l.id)), FX = LA.map(l => pf(fixDM(l))), T0 = 3;
+      bis(W2, 2, 12); g2.schoepfe('sp:bar', pf(1e6), 's', 'entwickler'); stelle(W2, Z, 1); W2.uhr.tempo = 30; const kz = b2.kaufen(Z.id); W2.uhr.tempo = 1800;
+      if (!kz.ok) f.push('Fall leer: eigener Betrieb nicht gekauft (' + JSON.stringify(kz) + ')');
+      for (let k = 0; k < 3; k++) if (FX[k] !== LL[k].fix_pf) f.push('Fall leer: Fixkosten ' + LA[k].id + ' ' + LL[k].fix_pf + ' ≠ ' + FX[k]);
+      const setze = (L, ziel) => { const k = st(g2, L.kasse); if (k > ziel) g2.vernichte(L.kasse, k - ziel, 'entwickler'); else if (k < ziel) g2.schoepfe(L.kasse, ziel - k, 's', 'entwickler'); };
+      const zu = [null, null, null], leer = []; let vAuf = true, vPl = null;
+      W2.ereignisse.hoere(e => { if (e.daten.laden !== V.id) return; const t = Math.floor(e.seit / 86400); if (e.art === 'laden_pleite') { vAuf = false; vPl = t; } else { vAuf = true; leer.push(t - vPl); } }, ['laden_pleite', 'laden_neu']);
+      for (let i = 0; i <= 102; i++) {
+        // V: mittags schließen (das Ereignis trägt dann denselben Spieltag wie der Kern), sobald er wieder offen ist
+        bis(W2, T0 + i, 12); if (vAuf && leer.length < 3) { const r = b2.pleite_erzwingen(V.id); if (!r.ok) f.push('Fall leer: Pleite von ' + V.id + ' nicht erzwungen'); }
+        // 23:59 – die letzte Spielminute des Tages ist gerechnet (die Welt läuft hier in Schritten von 60 Spielsekunden), der nächste Schritt ist die Prüfung um 0 Uhr
+        bis(W2, T0 + i, 23, 59); if (W2.uhr.t !== (T0 + i) * 86400 + 23 * 3600 + 59 * 60) f.push('Fall leer: Uhr steht nicht auf 23:59 (' + W2.uhr.t + ')');
+        for (let k = 0; k < 3; k++) if (zu[k] === null && T2.ev.some(e => e.art === 'laden_pleite' && e.daten.laden === LA[k].id)) zu[k] = i;
+        if (i <= NT + 4) { if (zu[0] === null) setze(LL[0], FX[0] - 1); if (zu[1] === null) setze(LL[1], FX[1]); if (zu[2] === null) setze(LL[2], FX[2] - 1); }
+        if (i === NT + 6 || i === 102) merke(g2, w2, 'B2 Nachtrag Tag ' + (T0 + i));
+      }
+      if (zu[0] !== NT) f.push('Kasse 1 Pfennig unter einem Monat Fixkosten: Pleite nach ' + zu[0] + ' statt ' + NT + ' Prüfungen');
+      if (zu[1] !== null) f.push('Kasse genau ein Monat Fixkosten (nicht in Not): Pleite nach ' + zu[1] + ' Prüfungen');
+      if (zu[2] !== NT) f.push('eigener Betrieb in Not: Pleite nach ' + zu[2] + ' statt ' + NT + ' Prüfungen');
+      const sollLeer = [1, 2, 4].map(x => x * SOLL.leer_tage); if (JSON.stringify(leer) !== JSON.stringify(sollLeer)) f.push('Leerstand nach 1., 2., 3. Pleite desselben Ladens ' + JSON.stringify(leer) + ' statt ' + JSON.stringify(sollLeer) + ' Tage');
+      nachtrag = 'Kasse 1 Pf unter der Schwelle → Pleite nach ' + zu[0] + ' Prüfungen, genau an der Schwelle → ' + (zu[1] === null ? 'keine' : zu[1]) + '; eigener Betrieb → ' + zu[2] + '; Leerstand je Pleite ' + leer.join(', ') + ' Tage';
+    }
+  }
   merke(g, w, 'B2');
-  pruef('B2 Pleite', !f.length, P.id + ' (' + P.art + ', ' + arbeiter.length + ' Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag ' + pleiteTag + ' (' + NT + '. Prüfung); ' + (NT - 1) + ' + Erholung + ' + (NT - 1) + ' → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
+  pruef('B2 Pleite', !f.length, P.id + ' (' + P.art + ', ' + arbeiter.length + ' Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag ' + pleiteTag + ' (' + NT + '. Prüfung); ' + (NT - 1) + ' + Erholung + ' + (NT - 1) + ' → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg; ' + nachtrag + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
   const en = ev.find(x => x.art === 'laden_neu' && x.daten.laden === P.id), neuTag = en && Math.floor(en.seit / 86400);
   if (!en || neuTag !== pleiteTag + SOLL.leer_tage) f3.push('Neueröffnung am Tag ' + neuTag + ' statt ' + (pleiteTag + SOLL.leer_tage));
   else { const apN = Math.max(SOLL.ap_min, P.ap - 1), fixN = apN * pf(TAB.lohnkosten) + pf(TAB.gewerbemiete[groesse(P.ap)]);   // Nachmieter: ein Platz weniger je Pleite, Miete wie vorher

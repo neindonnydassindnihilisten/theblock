@@ -57,4 +57,10 @@ module.exports = [
   ['B8 Hülle verschiebt die Minute', K, 'w.minute_rechnen = mm => { this.vor_minute(mm); orig(mm); };', 'w.minute_rechnen = mm => { this.vor_minute(mm); orig(mm + 1); };'],
   ['B1 buche_schwarz zählt nicht', G, 'N.w += b; this.bilanz.verschmutzt += teil[0];', 'N.w += b;'],
   ['B1 buche_schwarz lässt das Geld sauber', G, 'V.s -= teil[0]; V.w -= teil[1]; N.w += b;', 'V.s -= teil[0]; V.w -= teil[1]; N.s += teil[0]; N.w += teil[1];'],
+  // AUSBAU-A, Paket A1, Lauf 2 (27.11.2026): Fehlervarianten des zweiten Prüfers, die grün geblieben waren (B05, B06), dazu die Schwelle von beiden Seiten
+  ['B2 eigener Betrieb geht nie von selbst pleite (Prüfer B05)', K, "{ if (++s.not_tage >= this.R.not_tage) { this.pleite(s, tag, 'not'); continue; } } else s.not_tage = 0;", "{ if (++s.not_tage >= this.R.not_tage && !s.eigen) { this.pleite(s, tag, 'not'); continue; } } else s.not_tage = 0;"],
+  ['B2 Not schon unter zwei Monaten Fixkosten (Prüfer B06)', K, 'if (this._st(L.kasse) < L.fix_pf) {', 'if (this._st(L.kasse) < 2 * L.fix_pf) {'],
+  ['B2 Not auch genau an der Schwelle', K, 'if (this._st(L.kasse) < L.fix_pf) {', 'if (this._st(L.kasse) <= L.fix_pf) {'],
+  ['B2 Not erst unter 90 % der Fixkosten', K, 'if (this._st(L.kasse) < L.fix_pf) {', 'if (this._st(L.kasse) < 0.9 * L.fix_pf) {'],
+  ['B3 Leerstand verdoppelt sich nur einmal', K, 'leer_dauer(s) { return this.R.leer_tage * Math.min(this.R.leer_mal_max, 2 ** Math.max(0, s.pleiten - 1)); }', 'leer_dauer(s) { return this.R.leer_tage * Math.min(2, 2 ** Math.max(0, s.pleiten - 1)); }'],
 ];

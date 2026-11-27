@@ -113,6 +113,8 @@
         plan, ab_tag: Math.floor(t / TAG) + 1, profil: kopie(p), mag: 0, t_mag: t, letzter: null, kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], leer_bis: -1 };
       const v = this.viertel_von(q.x, q.y);                                        // vom Hörensagen: kennt dich mit Wahrscheinlichkeit Gerücht/100
       if (v >= 0 && W(this.saat, 'npc2-hoeren', m.nr) < this.geruecht[v] / 100) { r.hoerensagen = true; r.mag = this.R.hoerensagen_mag; }
+      // AUSBAU-A (Paket A1, Lauf 2; zweiter Prüfer C2): wer schon als Zahl schweigt und doch noch eine Akte bekommt, schweigt in der Akte weiter – eine Wahrheit je Läufer
+      { const bis = this.still_nr.get(m.nr); if (bis !== undefined) { r.schweigt_bis = bis; this.still_nr.delete(m.nr); } }
       this.ben.set(id, r); this.befoerderte.push(r); this.nr2id.set(m.nr, id); m.benannt = id; this.sicht.set(id, m.nr); this.z.befoerdert++;
       for (const k of this.schluessel(r)) this.gruppe(k).push(id);
       return r;
@@ -169,7 +171,10 @@
     }
     // ---------- Wahl des Spielers am nächsten Läufer ----------
     _nah(m) { const sp = this.welt.spieler, q = this.lage0(m); return Math.hypot(q.x - sp.x, q.y - sp.y) <= this.R.kontakt_m + 1e-9; }
-    _temp(m) { const q = this.lage0(m), h = this.wohnung_fuer(q.x, q.y, m.nr); return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], haus: h[0], schicht: h[4], leer_bis: -1, temp: true }; }
+    // AUSBAU-A (Paket A1, Lauf 2; zweiter Prüfer C1): ein Vorläufiger hat keine Akte, aber was er bezeugt hat, steht in der Zeugenliste von NPC I (ein Spieltag) –
+    // daraus die Schwere beim Bestechen, sonst wäre ein Zeuge ohne Akte billiger zu kaufen als einer mit Akte
+    _temp(m) { const q = this.lage0(m), h = this.wohnung_fuer(q.x, q.y, m.nr), bezeugt = this.N.zeugen.filter(z => z.nr === m.nr).map(z => ({ art: z.art, t: z.t, ereignis: z.ereignis }));
+      return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt, haus: h[0], schicht: h[4], leer_bis: -1, temp: true }; }
     _werte(m, r) { const p = kopie(r.profil || this.N.profil(m)); if (r.hoerensagen) p.angst = Math.min(100, p.angst + this.R.hoerensagen_angst); p.mag = r.temp ? 0 : this.mag(r.id); p.kennt = r.kennt || r.hoerensagen; return p; }
     _waehle(g) { return this.zufall.gewichtet(Object.entries(g).filter(e => e[1] > 0)); }
     ansprechen(m) {

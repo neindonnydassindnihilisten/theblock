@@ -513,13 +513,86 @@ const t_u = U.W.uhr.t;
       if (r.ausgang !== 'nimmt') f.push('Fall leer: Grenze ' + i + ' ' + r.ausgang); else if (!q.laeufer || !q.nummer) f.push('Grenze: ' + (i ? 'der Zweite (voll)' : 'der Erste (Benannter)') + ' schweigt nicht'); }
     if (!(erg2[0] && erg2[0].id) || (erg2[1] && erg2[1].id)) f.push('Fall leer: Grenze befördert ' + JSON.stringify(erg2.map(e => e.id)));
   }
-  pruef('B11 Benannte voll: Schweigen als Zahl', !f.length, faelle.join('; ') + '; schweigen ' + ST.eingeschuechtert + ' bzw. ' + ST.bestochen + ' Spieltage (je 0,1 Tag davor ja, danach nein), gefragt über den Haken von NPC I und über die Nummer; Grenze 1 Platz: Benannter und Namenloser schweigen' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 8).join(' · ') : ''));
+  // ---------- Nachträge Lauf 2 (27.11.2026, zweiter Prüfer zu A1: 10 von 21 Fehlervarianten blieben grün; Lehre LA3) ----------
+  // Zahlen im Zustand ohne Einträge (Stand vor A1): 12 Zähler, 4 Größen, je Viertel das Gerücht, Summe „mag“ – eigene Rechnung des Tests
+  const VZ = 12 + 4 + ND2.viertel.length + 1;
+  const zeugeArt = (T, m, nr, art, alt_s = 0) => T.n.zeugen.push({ ereignis: nr, art, nr: m.nr, sah: true, hoerte: true, d: 3, beschreibung: true, reaktion: 'schauen', will_melden: false, t: T.W.uhr.t - alt_s });
+  const vollWelt = (saat, max = 0) => { const T = welt(P0.bahnhof[0], P0.bahnhof[1], { saat, tag: 9, stunde: 11, opt: { max } }); echt(T, 1); T.g.schoepfe('sp:bar', 5000000, 'w', 'entwickler'); return T; };
+  const bar = T => T.g.stand('sp:bar').s + T.g.stand('sp:bar').w;
+  // f) ein Zeuge ohne Akte ist nicht billiger zu kaufen (Prüfer C1): Schwelle nach der Schwere der bezeugten Tat (10 + 0,5 × Gesetz × Schwere) × 0,8–1,2
+  { const T = vollWelt(23), B = SOLL.bestechen, FK = SOLL.bestechen_faktor, S = SOLL.schwere; let i = 0;
+    const neuer = (gesetz) => laeufer(T, P0.bahnhof[0] + (i++) * 5, P0.bahnhof[1] - 40, { angst: 30, jaehzorn: 0, gesetz });
+    const lauf = (name, gesetz, art, alt_s, dm, soll_s, soll_aus, meldet) => { const m = neuer(gesetz); if (art) zeugeArt(T, m, 9500 + i, art, alt_s); T.n.r.delete(m.nr);
+      const b0 = bar(T), r = T.n2.bestechen(m, dm), b1 = bar(T), lo = Math.floor(B(gesetz, soll_s, 0, FK[0]) * 100), hi = Math.ceil(B(gesetz, soll_s, 0, FK[1]) * 100), rr = T.n.r.get(m.nr);
+      if (!(r.schwelle_pf >= lo && r.schwelle_pf <= hi)) f.push('ohne Akte, ' + name + ': Schwelle ' + r.schwelle_pf / 100 + ' DM statt ' + lo / 100 + '–' + hi / 100 + ' DM');
+      if (r.ausgang !== soll_aus) f.push('ohne Akte, ' + name + ': ' + dm + ' DM → ' + r.ausgang + ' statt ' + soll_aus);
+      if ((b0 - b1) !== (soll_aus === 'nimmt' ? dm * 100 : 0)) f.push('ohne Akte, ' + name + ': gebucht ' + (b0 - b1));
+      if (meldet !== undefined && (!!(rr && rr.art === 'melden')) !== meldet) f.push('ohne Akte, ' + name + ': geht ' + (meldet ? 'nicht ' : '') + 'melden');
+      return r; };
+    // Zeuge eines Ladenüberfalls (Schwere 3), Gesetz 100: 128–192 DM – 100 DM reichen nicht (alter Stand: 48–72 DM, er nahm), er geht die Bestechung melden; 200 DM reichen
+    const r1 = lauf('Überfall-Zeuge, 100 DM', 100, 'ueberfall_laden', 0, 100, S.ueberfall_laden, 'lehnt_ab', true);
+    lauf('Überfall-Zeuge, 200 DM', 100, 'ueberfall_laden', 0, 200, S.ueberfall_laden, 'nimmt');
+    // Zeuge eines Raubs (Schwere 2): 88–132 DM; Zeuge einer Bedrohung (Schwere 1): 48–72 DM
+    const r2 = lauf('Raub-Zeuge, 80 DM', 100, 'raub_passant', 0, 80, S.raub_passant, 'lehnt_ab', true);
+    const r3 = lauf('Bedrohungs-Zeuge, 80 DM', 100, 'bedrohung', 0, 80, S.bedrohung, 'nimmt');
+    // gleiche Würfel für alle ohne Akte: die Schwellen stehen genau im Verhältnis der Formel
+    if (Math.abs(r1.schwelle_pf / r3.schwelle_pf - B(100, 3, 0, 1) / B(100, 1, 0, 1)) > 0.01 || Math.abs(r2.schwelle_pf / r3.schwelle_pf - B(100, 2, 0, 1) / B(100, 1, 0, 1)) > 0.01) f.push('ohne Akte: Schwellen nicht im Verhältnis der Schwere (' + [r1, r2, r3].map(r => r.schwelle_pf / 100).join(' / ') + ' DM)');
+    // was älter ist als ein Spieltag, zählt nicht mehr (wie mit Akte); der Spieler als Opfer ist keine Tat des Spielers; wer nichts sah, hat nichts zu melden
+    lauf('Überfall vor über einem Tag', 100, 'ueberfall_laden', TAG + 60, 80, 1, 'nimmt');
+    lauf('Spieler war das Opfer', 100, 'geld_ueberfall_spieler', 0, 80, 1, 'nimmt');
+    lauf('Unbeteiligter, 20 DM', 100, null, 0, 20, 1, 'lehnt_ab', false);
+    if (T.n2.befoerderte.length !== 0) f.push('Fall leer: f befördert ' + T.n2.befoerderte.length);
+  }
+  // g) die Zahl hängt an genau dieser Nummer (Prüfer N04), auch wer vorher nichts bezeugt hat, schweigt (N23); keine Akte, kein „mag“ (N07); Prüfsumme (N08)
+  { const T = vollWelt(29); const z0 = T.n2.zustand().length; if (z0 !== VZ) f.push('Zustand ohne Einträge: ' + z0 + ' statt ' + VZ + ' Zahlen (Prüfsumme ändert sich ohne Einträge)');
+    for (let i = 0; i < 90; i++) laeufer(T, P0.bahnhof[0] + i * 3, P0.bahnhof[1] + 50, { angst: 30 });
+    const m = laeufer(T, P0.bahnhof[0] + 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }), r = T.n2.bestechen(m, 100), q = fragt(T, m);
+    if (r.ausgang !== 'nimmt') f.push('Fall leer: g ' + r.ausgang); else {
+      if (!q.laeufer || !q.nummer) f.push('wer vorher nichts bezeugt hat, schweigt nach der Bestechung nicht');
+      let fremd = 0, n = 0; for (let k = 0; k <= m.nr + 400; k++) if (k !== m.nr) { n++; if (T.n.o.schweigt({ nr: k })) fremd++; } for (const o of T.F.leute) if (o !== m && T.n.o.schweigt(o)) fremd++;
+      if (n < 400) f.push('Fall leer: g nur ' + n + ' fremde Nummern'); if (fremd) f.push(fremd + ' fremde Läufer schweigen mit (Zahl hängt nicht an der Nummer)');
+      const z1 = T.n2.zustand(); if (z1.length !== VZ + 2) f.push('Zustand mit einem Eintrag: ' + z1.length + ' statt ' + (VZ + 2) + ' Zahlen');
+      if (T.n2.befoerderte.length !== 0 || T.n2.id_von(m.nr) || m.benannt || T.n2.rec('voll') || T.n2.mag('voll') !== 0 || z1[z1.length - 1] !== 0) f.push('Namenloser bekam eine Akte oder ein „mag“ (' + JSON.stringify({ b: T.n2.befoerderte.length, id: T.n2.id_von(m.nr), rec: !!T.n2.rec('voll'), mag: T.n2.mag('voll'), summe: z1[z1.length - 1] }) + ')');
+    }
+  }
+  // h) genau an der Grenze (N01) und über die Tageswechsel (N05, N06, N14): Bestechung an Tag 9, 11 Uhr → schweigt bis Tag 23, 11 Uhr; der Eintrag wird am ersten Tageswechsel danach gelöscht
+  { const T = vollWelt(31), m = laeufer(T, P0.bahnhof[0] + 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }), t0 = T.W.uhr.t, r = T.n2.bestechen(m, 100), bis = t0 + ST.bestochen * TAG, nr = { nr: m.nr };
+    const still = t => { const a = T.W.uhr.t; T.W.uhr.t = t; const q = !!T.n.o.schweigt(nr); T.W.uhr.t = a; return q; };
+    const ueber = tag => { T.W.uhr.t = tag * TAG - 3; echt(T, 0.3); if (Math.floor(T.W.uhr.t / TAG) !== tag) f.push('Fall leer: h Tageswechsel ' + tag + ' nicht erreicht'); };
+    if (r.ausgang !== 'nimmt' || Math.floor(t0 / TAG) !== 9) f.push('Fall leer: h ' + r.ausgang); else {
+      if (!still(bis - 1)) f.push('schweigt 1 s vor Ablauf nicht mehr'); if (still(bis)) f.push('schweigt genau bei Ablauf noch (Benannte: bis > t)');
+      ueber(10); if (!still(T.W.uhr.t)) f.push('nach dem ersten Tageswechsel schweigt er nicht mehr (Tag 10 von 23)'); if (T.n2.zustand().length !== VZ + 2) f.push('Eintrag am ersten Tageswechsel gelöscht');
+      ueber(23); if (!still(23 * TAG + 10 * 3600)) f.push('am letzten Tag (Tag 23, 10 Uhr) schweigt er nicht mehr – zu früh gelöscht'); if (still(23 * TAG + 12 * 3600)) f.push('Tag 23, 12 Uhr: schweigt noch');
+      if (T.n2.zustand().length !== VZ + 2) f.push('Eintrag vor Ablauf gelöscht (Tageswechsel 23)');
+      ueber(24); if (T.n2.zustand().length !== VZ) f.push('abgelaufener Eintrag nach dem Tageswechsel 24 nicht gelöscht (hängt für immer)'); if (still(T.W.uhr.t)) f.push('Tag 24: schweigt noch');
+    }
+  }
+  // i) die längere Frist gilt (N10): bestochen (14 Tage), danach bedroht und nachgegeben (7 Tage) → weiter 14 Tage; umgekehrt: erst eingeschüchtert, dann bestochen → 14 Tage ab der Bestechung
+  { const T = vollWelt(37); let ok1 = false, ok2 = false;
+    for (let i = 0; i < 30 && !ok1; i++) { const m = laeufer(T, P0.bahnhof[0] + i * 4, P0.bahnhof[1] + 40, { angst: 100, jaehzorn: 0, gesetz: 0 }); const r = T.n2.bestechen(m, 100); if (r.ausgang !== 'nimmt') continue; const a = T.n2.bedrohen(m); T.n.r.delete(m.nr);
+      if (a.ausgang === 'nachgeben') { ok1 = true; dauer(T, m, ST.bestochen, 'bestochen, dann eingeschüchtert'); } }
+    for (let i = 0; i < 30 && !ok2; i++) { const m = laeufer(T, P0.bahnhof[0] + i * 4, P0.bahnhof[1] + 64, { angst: 100, jaehzorn: 0, gesetz: 0 }); const a = T.n2.bedrohen(m); T.n.r.delete(m.nr); if (a.ausgang !== 'nachgeben') continue;
+      const r = T.n2.bestechen(m, 100); if (r.ausgang === 'nimmt') { ok2 = true; dauer(T, m, ST.bestochen, 'eingeschüchtert, dann bestochen'); } }
+    if (!ok1 || !ok2) f.push('Fall leer: i ' + ok1 + ' ' + ok2);
+  }
+  // j) später doch befördert (Prüfer C2; im Spiel nur über den Probe-Knopf „Obergrenze wieder …“): das Schweigen geht in die Akte über, die Zahl verschwindet
+  { const T = vollWelt(41), m = laeufer(T, P0.bahnhof[0] + 12, P0.bahnhof[1] - 30, { angst: 30, jaehzorn: 0, gesetz: 0 }), r = T.n2.bestechen(m, 100);
+    if (r.ausgang !== 'nimmt' || T.n2.id_von(m.nr)) f.push('Fall leer: j ' + r.ausgang); else {
+      T.n2.R = Object.assign({}, T.n2.R, { max: SOLL.max }); T.n2.ansprechen(m);
+      if (!T.n2.id_von(m.nr)) f.push('Fall leer: j nicht befördert'); else { const q = fragt(T, m);
+        if (!q.laeufer || !q.nummer) f.push('nach der Beförderung schweigt der Bestochene nicht mehr ' + JSON.stringify(q)); dauer(T, m, ST.bestochen, 'bestochen, dann befördert');
+        if (T.n2.zustand().length !== VZ) f.push('nach der Beförderung bleibt die Zahl neben der Akte stehen'); }
+    }
+  }
+  pruef('B11 Benannte voll: Schweigen als Zahl', !f.length, faelle.join('; ') + '; schweigen ' + ST.eingeschuechtert + ' bzw. ' + ST.bestochen + ' Spieltage (je 0,1 Tag davor ja, danach nein), gefragt über den Haken von NPC I und über die Nummer; Grenze 1 Platz: Benannter und Namenloser schweigen; ohne Akte: Schwelle nach Schwere (Überfall 128–192, Raub 88–132, Bedrohung 48–72 DM bei Gesetz 100), Zahl nur an dieser Nummer (über 400 fremde geprüft), keine Akte, genau bis zum Ablauf, Eintrag über Tageswechsel 10 und 23 gehalten und am 24. gelöscht, längere Frist gilt, nach Beförderung in der Akte' + (f.length ? ' · FEHLER ' + [...new Set(f)].slice(0, 24).join(' · ') : ''));
 }
 
 const gruen = erg.filter(e => e.ok).length;
 let mz = '';
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-npc2-mutationen.cjs'))) {
   const MU = require('./k3-npc2-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'npc2-mut-'));
+  // Lehre LA2: ein fehlendes Komma macht aus zwei Zeilen der Liste einen Zugriff – der Eintrag ist dann „undefined“ und zwei Gegenproben fehlen
+  { const loch = MU.findIndex(x => !Array.isArray(x) || x.length !== 4 || x.some(y => typeof y !== 'string')); if (loch >= 0) { console.log('Gegenproben-Liste beschädigt: Eintrag ' + loch + ' (nach „' + ((MU[loch - 1] || [])[0] || 'Anfang') + '“) ist keine Zeile mit 4 Texten'); process.exit(1); } }
   log('Gegenproben (Mutationen, test/k3-npc2-mutationen.cjs):'); let rot = 0;
   const lauf = ([name, datei, alt, neu]) => new Promise(res => {
     const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;

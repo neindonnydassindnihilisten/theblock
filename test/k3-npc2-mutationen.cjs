@@ -43,7 +43,7 @@ module.exports = [
   ['B6 Polizei auch ohne Bezeugtes', K, 'if (p.gesetz >= B.melden_ab_gesetz && hat) {', 'if (p.gesetz >= B.melden_ab_gesetz) {'],
   ['B6 bestochen: will melden bleibt (V07)', K, 'this.z.bestochen++; this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);', 'this.z.bestochen++; if (!r.temp) r.schweigt_bis = t + 14 * TAG;'],
   ['B6 Bestechung an jemand anderen', K, "if (!this.G.buche('sp:bar', topf, pf, 'bestechung', { wie: 'schwarz_zuerst' }))", "if (!this.G.buche('sp:bar', 'hh:lohn', pf, 'bestechung', { wie: 'schwarz_zuerst' }))"],
-  ['B6 voll: kein Haus', K, "return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], haus: h[0],", "return { id: 'voll', neu: true, profil: kopie(this.N.profil(m)), mag: 0, t_mag: this.jetzt(), kennt: false, hoerensagen: false, schweigt_bis: -1, gruss_tag: -1, bezeugt: [], haus: null,"],
+  ['B6 voll: kein Haus', K, "schweigt_bis: -1, gruss_tag: -1, bezeugt, haus: h[0],", "schweigt_bis: -1, gruss_tag: -1, bezeugt, haus: null,"],
   ['B7 Plaudern überall (V02)', K, "if ((art !== 'gehweg' && art !== 'weg') || m.v <= 0", 'if (m.v <= 0'],
   ['B7 Plaudern ohne Pause', K, 'pause_s: 120, freunde: 0.5, fremd: 0.01', 'pause_s: 0, freunde: 0.5, fremd: 0.05'],
   ['B7 Partner bleibt stehen (V14)', K, "if (h.mit !== 'spieler' && !this.plausch.has(h.mit)) { this.lass(m, h); continue; }", ''],
@@ -57,7 +57,7 @@ module.exports = [
   ['B9 Freunde einseitig', K, 'for (let j = b; j < Math.min(g.length, b + this.R.freunde_block); j++)', 'for (let j = b; j < Math.min(g.length, b + this.R.freunde_block + (id.charCodeAt(4) % 2)); j++)'],
   ['B9 alter Freund hilft (V04)', K, " if (this.N.profil(o).alter === 'alt') continue;", ''],
   ['B9 Freund hilft von weit (V05)', K, 'freund_hilft_m: 30,', 'freund_hilft_m: 300,'],
-  ['B10 Läufer verändert ohne Kontakt', K, 'if (!m.benannt || !this.mit_benannten || this.N.r.has(m.nr)) return w0(m, k);', "if (!m.benannt || !this.mit_benannten || this.N.r.has(m.nr)) { const w = w0(m, k); return this.F.K[w.e][2] === 'tuer' ? { e: m.e, vor: !m.vor } : w; }"]
+  ['B10 Läufer verändert ohne Kontakt', K, 'if (!m.benannt || !this.mit_benannten || this.N.r.has(m.nr)) return w0(m, k);', "if (!m.benannt || !this.mit_benannten || this.N.r.has(m.nr)) { const w = w0(m, k); return this.F.K[w.e][2] === 'tuer' ? { e: m.e, vor: !m.vor } : w; }"],
   // AUSBAU-A, Paket A1 (27.11.2026): Schweigen als Zahl, wenn die Obergrenze der Benannten erreicht ist (Prüfung B11)
   ['B11 voll: Eingeschüchterter ohne Akte schweigt nicht (alter Stand)', K, 'this.stumm(m.nr, r, this.R.schweigt_tage.eingeschuechtert);', 'if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.eingeschuechtert);'],
   ['B11 voll: Bestochener ohne Akte schweigt nicht (alter Stand)', K, 'this.z.bestochen++; this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);', 'this.z.bestochen++; if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);'],
@@ -71,4 +71,20 @@ module.exports = [
   ['B11 voll: wer flieht, schweigt auch', K, "} else if (a === 'fliehen') this.N.starte(m, 'fliehen', 2, [sp.x, sp.y], 0);", "} else if (a === 'fliehen') { this.stumm(m.nr, r, 7); this.N.starte(m, 'fliehen', 2, [sp.x, sp.y], 0); }"],
   ['B11 voll: wer sich wehrt, schweigt auch', K, "else if (a === 'wehren') this.N.starte(m, 'einmischen', 2, [sp.x, sp.y], 0);", "else if (a === 'wehren') { this.stumm(m.nr, r, 7); this.N.starte(m, 'einmischen', 2, [sp.x, sp.y], 0); }"],
   ['B11 Benannter mit Akte wird als Zahl geführt (Akte bleibt leer)', K, 'if (r.temp) this.still_nr.set(nr, Math.max(this.still_nr.get(nr) || -1, t + tage * TAG)); else r.schweigt_bis = Math.max(r.schweigt_bis, t + tage * TAG);', 'this.still_nr.set(nr, Math.max(this.still_nr.get(nr) || -1, t + tage * TAG));'],
+  // AUSBAU-A, Paket A1, Lauf 2 (27.11.2026): Fehlervarianten des zweiten Prüfers, die grün geblieben waren (N01–N23), und die Berichtigungen C1, C2 (Fälle f–j in B11)
+  ['B11 N01 schweigt genau bei Ablauf noch', K, 'return bis !== undefined && bis > t;', 'return bis !== undefined && bis >= t;'],
+  ['B11 N04 gleiche Restnummer schweigt mit', K, 'const bis = this.still_nr.get(m.nr); return', 'let bis = this.still_nr.get(m.nr); if (bis === undefined) for (const [k, v] of this.still_nr) if (k % 64 === m.nr % 64) bis = v; return'],
+  ['B11 N05 Tageswechsel löscht alles', K, 'for (const [nr, bis] of this.still_nr) if (bis <= tag * TAG) this.still_nr.delete(nr);', 'for (const [nr] of this.still_nr) this.still_nr.delete(nr);'],
+  ['B11 N06 Einträge hängen für immer', K, 'for (const [nr, bis] of this.still_nr) if (bis <= tag * TAG) this.still_nr.delete(nr);', ''],
+  ['B11 N14 einen Tag zu früh gelöscht', K, 'for (const [nr, bis] of this.still_nr) if (bis <= tag * TAG) this.still_nr.delete(nr);', 'for (const [nr, bis] of this.still_nr) if (bis <= (tag + 1) * TAG) this.still_nr.delete(nr);'],
+  ['B11 N07 Namenloser bekommt die Akte „voll“ mit mag', K, 'if (r.temp) this.still_nr.set(', 'if (r.temp) { this.ben.set(r.id, r); r.mag = 10; } if (r.temp) this.still_nr.set('],
+  ['B11 N08 Prüfsumme ändert sich ohne Einträge', K, 'if (this.still_nr.size) { let b = 0;', 'if (true) { let b = 0;'],
+  ['B11 N10 Bedrohen kürzt 14 Tage auf 7', K, 'if (r.temp) this.still_nr.set(nr, Math.max(this.still_nr.get(nr) || -1, t + tage * TAG)); else r.schweigt_bis', 'if (r.temp) this.still_nr.set(nr, t + tage * TAG); else r.schweigt_bis'],
+  ['B11 N23 nur wer vorher Zeuge war, schweigt', K, 'if (r.temp) this.still_nr.set(', 'if (r.temp && this.N.zeugen.some(z => z.nr === nr)) this.still_nr.set('],
+  ['B11 C1 Zeuge ohne Akte kostet nur Schwere 1 (alter Stand)', K, 'bezeugt = this.N.zeugen.filter(z => z.nr === m.nr).map(', 'bezeugt = [].map('],
+  ['B11 C1 jeder ohne Akte gilt als Zeuge aller Taten', K, 'bezeugt = this.N.zeugen.filter(z => z.nr === m.nr).map(', 'bezeugt = this.N.zeugen.map('],
+  ['B11 C1 alte Tat zählt wie eine von jetzt', K, 'map(z => ({ art: z.art, t: z.t, ereignis: z.ereignis }));', 'map(z => ({ art: z.art, t: this.jetzt(), ereignis: z.ereignis }));'],
+  ['B11 C2 Beförderung vergisst das Schweigen (alter Stand)', K, '{ const bis = this.still_nr.get(m.nr); if (bis !== undefined) { r.schweigt_bis = bis; this.still_nr.delete(m.nr); } }', ''],
+  ['B11 C2 Zahl bleibt neben der Akte', K, 'if (bis !== undefined) { r.schweigt_bis = bis; this.still_nr.delete(m.nr); } }', 'if (bis !== undefined) { r.schweigt_bis = bis; } }'],
+  ['B11 C2 Zahl gelöscht, Akte leer', K, 'if (bis !== undefined) { r.schweigt_bis = bis; this.still_nr.delete(m.nr); } }', 'if (bis !== undefined) { this.still_nr.delete(m.nr); } }'],
 ];
