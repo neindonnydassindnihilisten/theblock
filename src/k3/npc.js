@@ -17,7 +17,13 @@
     panik: { hoeren: 8, sehen: 20, schwere: 2, klasse: 'panik' },
     // NPC II (Lauf 6, 26.11.2026, Bauzettel docs/plan/bauzettel-npc2-gd.md): der Spieler bedroht oder beraubt einen Läufer – das Opfer selbst ist kein Zeuge (daten.opfer)
     bedrohung: { hoeren: 8, sehen: 20, schwere: 1, klasse: 'verbrechen' },
-    raub_passant: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }
+    raub_passant: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' },
+    // AUSBAU-A Anfang (Paket A2, 27.11.2026, Auftrag 2026-11-27-2122-ausbau-a; Bauzettel docs/plan/bauzettel-arbeit-ab.md): was bei einem Job auf der Straße geschieht.
+    // Klasse „job“: keine Zeugen, keine Meldung, keine Panik; die Gewichte der Reaktionen stehen je Art in g („einmischen“ = hingehen und kurz stehen: Kundschaft, Wartende).
+    job_schicht: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 30, ignorieren: 70 } },
+    job_kundschaft: { hoeren: 0, sehen: 15, schwere: 1, klasse: 'job', g: { einmischen: 25, schauen: 15, ignorieren: 60 } },
+    job_unbesetzt: { hoeren: 6, sehen: 15, schwere: 1, klasse: 'job', g: { gaffen: 30, schauen: 40, ignorieren: 30 } }
+    // AUSBAU-A Ende
   };
   const REGELN = {
     blickfeld_grad: 100, rundum_m: 3, nacht_von: 21, nacht_bis: 6, nacht_faktor: 0.6, wand_hoeren: 0.5, beschreibung_m: 25,
@@ -114,6 +120,8 @@
     // ---------- Wahl der Reaktion (Entscheidungstabelle als Gewichte) ----------
     gewichte(p, art, w) {
       const A = ARTEN[art], alt = p.alter === 'alt', g = {};
+      // AUSBAU-A (Paket A2): Job-Ereignisse – feste Gewichte je Art, unabhängig von Angst und Jähzorn
+      if (A.klasse === 'job') return Object.assign({}, A.g);
       if (A.klasse === 'panik') { g.fliehen = p.angst * 0.8; g.gaffen = (100 - p.angst) * 0.2; g.schauen = 30; g.ignorieren = 20; return g; }
       if (A.klasse === 'streit') {
         g.einmischen = alt || !w.sah ? 0 : (p.jaehzorn * 0.5 + (100 - p.angst) * 0.5) * this.R.streit_k; g.gaffen = (100 - p.angst) * 0.5; g.fliehen = p.angst * 0.2; g.schauen = 20; g.ignorieren = 25 + (w.sah ? 0 : 20);
