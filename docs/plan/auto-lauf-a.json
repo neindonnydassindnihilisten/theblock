@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-27T16:38:52+01:00",
- "herzschlag": "2026-11-27T17:08:25+01:00",
+ "start": "2026-11-27T20:38:01+01:00",
+ "herzschlag": "2026-11-27T20:38:01+01:00",
  "auftrag": "2026-11-27-1644-ausbau-a",
  "paket": "A1 Offene Punkte 5.1",
  "erledigt": [],
- "notiz": "Lauf 1: A1 Kern, Probe-Spieldatei der Spur, Ladetest; Gegenproben laufen."
+ "notiz": "Lauf 2: Sperre von Lauf 1 war verwaist (Herzschlag 17:08, älter als 100 Minuten); A1 wird fortgesetzt (zweiter Prüfer, Abnahme)."
 }
