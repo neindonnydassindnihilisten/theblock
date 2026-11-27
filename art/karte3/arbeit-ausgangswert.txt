@@ -1,0 +1,11 @@
+Ausgangswert: src/k3/arbeit.js fehlt (Cannot find module '/home/claude/theblock/src/k3/arbeit.js')
+  ✗ A1 Geld stimmt – fehlt
+  ✗ A2 Stelle annehmen – fehlt
+  ✗ A3 Schicht und Lohn – fehlt
+  ✗ A4 Laden zahlt nicht mehr – fehlt
+  ✗ A5 Schicht endet – fehlt
+  ✗ A6 Zuverlässigkeit – fehlt
+  ✗ A7 Ereignisse und Leute – fehlt
+  ✗ A8 Daten des Spiels – fehlt
+  ✗ A9 Gleichlauf – fehlt
+ERGEBNIS: 0 von 9 Prüfungen – Kern fehlt
