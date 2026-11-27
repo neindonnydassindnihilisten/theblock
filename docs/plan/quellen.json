@@ -373,6 +373,32 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-26"
+  },
+  "leben": {
+   "doc": "docs/plan/bauzettel-leben-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/bewegung.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 27.11.2026, 17:09 (Ausbau-Lauf 1 der Spur C, Paket C1 Leben). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/bewegung.md": "295b8a0b7401",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-27"
   }
  },
  "eintraege": [

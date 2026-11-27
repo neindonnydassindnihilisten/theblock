@@ -26565,6 +26565,142 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-27-1709-ausbau-c",
+   "zeit": "2026-11-27 17:09",
+   "eingetragen": "27.11.2026, 17:09",
+   "system": "leben",
+   "wortlaut": "Automatischer Ausbau-Lauf 1 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): erster Lauf der Spur – gründlich lesen und Kurzstand schreiben, dann Paket C1 Leben, Verletzung, Tod, Krankenhaus mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Spur C beginnt. Paket C1: ein Rechenkern Leben (src/k3/leben.js) – Leben als Zahl mit Anzeige in Stufen, Schaden nur über eine Schnittstelle (Sturz, angefahren, Schlag, Schuss, Stich), verletzt = langsamer, Heilen (Krankenhaus, Apotheke, Essen), Tod mit festem Ablauf (Bargeld weg über geld.js, Waffen und Ware weg, Fahndung endet, Krankenhaus, Entlassung). Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor und alt/ unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Erster Lauf: Leseliste gelesen, Kurzstand der Spur geschrieben (höchstens 150 Zeilen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "Schnittstellen der benutzten Kerne",
+        "Regeln, die sich bewährt haben"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "test $(wc -l < docs/plan/kurzstand-c.md) -le 150 && echo kurz",
+       "erwartet": [
+        "kurz"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Verbindungsplan und Bauzettel Leben mit Quellen und Annahmen",
+     "status": "offen",
+     "fehlt": "noch nicht geschrieben"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "offen",
+     "fehlt": "noch nicht geschrieben"
+    },
+    {
+     "nr": 4,
+     "text": "Rechenkern src/k3/leben.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 5,
+     "text": "Gegenproben (Mutationen des Kerns) alle rot",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Leben – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 9,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C1 Leben, Verletzung, Tod, Krankenhaus · C2 Nahkampf (Fäuste, Schlagwaffen, Umhauen, Portemonnaie fällt)",
+     "regel": "Ganz gelesen. Paket C1 zuerst; Kampf: „Regeln und Zahlen ganz“, Steuerung und Gefühl später mit dem Projektinhaber; nur eigener Zweig, Neues in neue Dateien, Wahlen nach wahlen-c.md."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[K]** Leben in 6 Stufen; Jacke (Bomberjacke) als Schutz.",
+     "regel": "Ganz gelesen. Abschnitt 2 (Leben in 6 Stufen, Bank), 5 (Tod-Wort als Platzhalter), 9 (Klinik oder Praxis heilt), 10 (Verband nahe der Klinik) Punkt für Punkt im Bauzettel: bleibt, geändert, offen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse).",
+     "regel": "Ganz gelesen. Leben steht nur im Kern Leben; Schaden kommt nur über seine Schnittstelle; Geld nur über geld.js; Ereignisse wirken in der nächsten Runde; jeder Wartezustand (Krankenhaus, liegen) hat ein Ende (2.12)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Tod:** Krankenhaus, 1.000 Geld weg, Waffen weg. **Festnahme:** Wache, Waffen weg, Strafe nach Stufe.",
+     "regel": "Ganz gelesen. R37: Tod als fester Ablauf mit Wiedereinstieg am Krankenhaus; Abschnitt 27/28: Schadenswerte auf einer Skala von 100 (Faust 8, Schläger 21, Pistole 25) – deshalb Leben 0–100."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Wiedereinstieg** nach dem Tod (Krankenhaus) und nach der Festnahme (Wache).",
+     "regel": "Ganz gelesen. Der Wiedereinstieg ist ein Ort der Karte: Krankenhaus als Daten (leben-daten.json), wie die Wache bei Polizei II."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "**Aussehen des Spielers wirkt.** Wer verdreckt oder blutig ist, bekommt weniger Hilfe.",
+     "regel": "Ganz gelesen. Der Kern meldet „verletzt“ und „tot“ als Ereignisse, damit Leute später darauf reagieren können (Paket C4); in C1 keine Reaktion der Leute."
+    },
+    "docs/plan/bewegung.md": {
+     "zitat": "| 4 bis 10 m | Schaden, wachsend: bei 10 m etwa ein Fünftel des Lebens |",
+     "regel": "Ganz gelesen. Fallhöhen aus Abschnitt 3.4 (entschieden 14.11., 02:45 „Fallen: wie 3.4“) als Tabelle des Kerns; „Leben bleibt offen bis Kampf und Körper“ wird hier nach Vorschlag entschieden."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Ganz gelesen. Zweiter Prüfer als eigener Agent nach der Probe; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (327 Läden; 11 Apotheken, 27 Imbisse, 8 Currywurst, je mit Öffnungszeiten), npc-daten.json (Punkt vor der Ladentür), lage.json sonderflaechen (ein Krankenhaus, Ring [1409,560,1604,800], „Hauptzufahrt Plattenstraße“ – die Plattenstraße läuft bei y = 560 am Nordrand), gehwege.json (Gehweg am Krankenhaus y = 569,4 zwischen x = 1419 und 1593), daten/preise.json (verband 12, praxis 120, krankenhaus 300, jacke 139), daten/wirtschaft.json (Mahlzeit 5,00 DM, Currywurst 3,50 DM).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „## Annahmen“), je vor dem Bau an den Daten geprüft: es gibt genau ein Krankenhaus mit Gehweg davor; jede Apotheke und jeder Imbiss der Daten hat einen Punkt vor der Tür; Geld.verliere_bar(„tod“) vernichtet das ganze Bargeld; Polizei I lässt sich über tat/melder/laden/ende sauber beenden (wie Festnahme); Zeitsprung beim Tod ist nicht belegt (Annahme A).",
+    "f3": "Neues System, kein Flick: Leben gab es im neuen Spiel noch nicht. Verwandter Grund in der Fehlerliste: F75 (Zustände des Spielers müssen mit allen Kernen geprüft werden, die ihn lesen) – deshalb Fälle Gewahrsam, drinnen, Fahrgast, Krankenhaus; F67 (Tag 0), F69 (Vorher-Werte als Zahl).",
+    "f4": "Prüfung test/k3-leben.cjs vor dem Kern, Ausgangswert art/karte3/leben-ausgangswert.txt („Kern fehlt“); Sollwerte in eigener Tabelle des Tests; Gegenproben als Mutationen in test/k3-leben-mutationen.cjs; Langlauf über 30 Spieltage mit Bilanz des Geldes; Ladetest test/k3-leben-welt.cjs.",
+    "f5": "Aus Sicht der Figur: Zettel „Leben (Probe)“ mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus. Der Projektinhaber sieht es nach dem Lauf in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine neue Datendatei, eine neue Probe-Datei, ein markierter Block in welt3.py (AUSBAU-C), der nur mit AUSBAU_C=1 wirkt. Nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
+   }
   }
  ]
 }
