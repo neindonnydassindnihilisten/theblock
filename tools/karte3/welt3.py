@@ -768,6 +768,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
     D['orte'][1:1] = _gs
 # AUSBAU-A Anfang (Ausbau-Läufe 27.–28.11.2026, Spur A „Geld und Aufstieg“): nur mit AUSBAU_A=1 → Probe-Spieldatei der Spur dist/der-block-karte3-probe-a.html; nie die Hauptspieldatei
 if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_A') == '1':
+    KERN += '\n' + open('src/k3/arbeit.js').read()   # Paket A2: Kern Arbeit
     GELD_PROBE += '\n;' + open('tools/karte3/ausbau_a_probe.js').read()
     _an = []
     # Paket A1 (Auftrag 2026-11-27-1644-ausbau-a): Offene Punkte 5.1 nach Vorschlag
@@ -776,10 +777,36 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     _o = next((o for o in D['orte'] if o['n'] == 'Test: Leute II – Markt (ansprechen, bedrohen, bestechen)'), None)
     if _o: _an.append(dict(n='Test: A1 – Bestechen, wenn die Benannten voll sind (er schweigt)', x=_o['x'], z=_o['z'], blick=_o.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen', soll=_A1S + 'Hier: Gehweg am Markt. Entwickler-Menü (H) → „Ausbau A1 (Probe): Benannte voll“ → „Benannte voll setzen“; dann „Geld (Probe)“ → Geld dazu und bei „Leute II (Probe)“ an einem Läufer bis 3 m „Bestechen 100 DM“ oder „Bedrohen“. Nimmt er das Geld oder gibt er nach, zeigt der Zettel rechts unten „namenlos, schweigt (ohne Akte, bis Spieltag …)“: 14 Spieltage nach Bestechung, 7 nach Einschüchterung (die längere Frist gilt). Ein Zeuge kostet auch ohne Akte nach der Schwere dessen, was er gesehen hat (Ladenüberfall mehr als Bedrohung). Ein Namenloser, der durch eine Tür oder außer Sicht (über 130 m) geht, kommt nicht wieder – die Frist sieht man dann nur noch am Zettel, solange er da ist, und daran, dass er als Melder ausfällt. „Obergrenze wieder …“ und danach ansprechen: er bekommt eine Akte und schweigt darin weiter. Vorher (Schlussbericht 5.1 f) nahm er das Geld und meldete trotzdem.', fehlt=_A1F))
     # ein Laden, der in der Messung über 12 Spielmonate von selbst pleitegeht (art/karte3/pleiten-messung-a.txt) und eine Tür am Gehweg hat
+    # gemessen im Ladetest test/k3-ausbau-a-welt.cjs (frische Seite, nur dieser Knopf): „in Not“ / „ZU VERMIETEN“ nach so vielen Mal Vorspulen
+    _A1_NOT_N = (0, 0)
+    _A1_NOT = 'in der frischen Seite gemessen: „in Not“ steht nach dem %d. Mal, „ZU VERMIETEN“ nach dem %d. Mal' % _A1_NOT_N
     _pl = [l for l in D['k3w']['laeden'] if l['id'] in ('L133', 'L136', 'L137', 'L156', 'L257', 'L265', 'L288', 'L294', 'L312', 'L316', 'L335') and l['id'] in _LH and _LH[l['id']] in _GT]
     if _pl:
         _l = min(_pl, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
-        _an.append(dict(n='Test: A1 – Laden in Not (Pleite erst nach 30 Tagen)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A1S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['art'] + ') – einer der Läden, die sich in der Messung über 12 Spielmonate nicht tragen. Entwickler-Menü (H) → „Betriebe (Probe)“ → „1 Spielwoche vorspulen“ oft drücken (__A1_NOT__): der Zettel „Betrieb“ zeigt „in Not seit … Tagen (Pleite nach 30)“; erst nach 30 Not-Tagen in Folge steht „ZU VERMIETEN“ (vorher 14). Gemessen: 47 statt 57 Pleiten auf 305 Läden im Jahr – dieselben Läden gehen weiter pleite, nur später.', fehlt=_A1F))
+        _an.append(dict(n='Test: A1 – Laden in Not (Pleite erst nach 30 Tagen)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A1S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['art'] + ') – einer der Läden, die sich in der Messung über 12 Spielmonate nicht tragen. Entwickler-Menü (H) → „Betriebe (Probe)“ → „1 Spielwoche vorspulen“ oft drücken (' + _A1_NOT + '): der Zettel „Betrieb“ zeigt „in Not seit … Tagen (Pleite nach 30)“; erst nach 30 Not-Tagen in Folge steht „ZU VERMIETEN“ (vorher 14). Gemessen: 47 statt 57 Pleiten auf 305 Läden im Jahr – dieselben Läden gehen weiter pleite, nur später.', fehlt=_A1F))
+    # Paket A2 (Auftrag 2026-11-27-2122-ausbau-a): Anstellung bei Läden und Betrieben – Kiosk, Kneipe (über Mitternacht offen), Bank (keine Stelle ohne Ausbildung)
+    _A2S = 'Ausbau A2 (Probe): Anstellung bei Läden und Betrieben, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A2 (Probe): Arbeit“. Der Zettel links unten ist Platzhalter. '
+    _A2F = 'Kein Handgriff bei der Arbeit (die Zeit vergeht), kein Trinkgeld, keine Lohnstufen (Aufstieg ist Paket A4), Fahrjobs und Kleinkram sind eigene Pakete; Namen, Sätze, Aussehen sind Platzhalter.'
+    _ben = {}
+    for _b in D['k3w']['benannte']:
+        if _b.get('arbeit'): _ben[_b['arbeit']] = _ben.get(_b['arbeit'], 0) + 1
+    def _a2_laden(art, frei=True):
+        _c = [l for l in D['k3w']['laeden'] if l['art'] == art and l['id'] in _LH and _LH[l['id']] in _GT and (not frei or l['ap'] - _ben.get(l['id'], 0) >= 1)]
+        return min(_c, key=lambda l: math.dist((l['x'], l['y']), START[:2])) if _c else None
+    def _a2_auf(l):
+        _a = l['auf']['werktag']; return '%d:%02d–%d:%02d Uhr' % (_a[0] // 60, _a[0] % 60, (_a[1] // 60) % 24, _a[1] % 60)
+    _l = _a2_laden('kiosk')
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _an.append(dict(n='Test: A2 – Kiosk: Stelle annehmen, Schicht arbeiten, Lohn', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A2S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Kiosk, werktags ' + _a2_auf(_l) + '). „Stelle hier annehmen“ (nur wenn der Laden offen ist, bis 8 m vor der Tür, nicht gesucht), dann „Schicht beginnen“. Lohn 9,60 DM je Stunde, bezahlt je volle Viertelstunde, sauber aus der Kasse des Ladens auf die Hand, höchstens 8 Stunden am Spieltag; „Bis Schichtende vorspulen“ springt zum Ladenschluss bzw. zum Ende der 8 Stunden. Während der Schicht: alle 30 Spielminuten (1 echte Minute) Kundschaft – einzelne Passanten gehen zur Tür und bleiben kurz stehen. Gehst du mitten in der Schicht weiter als 25 m weg, endet sie (bezahlt bis dahin), Passanten bleiben stehen und schauen. Drei Arbeitstage (Montag–Freitag) in Folge ohne eine Stunde Schicht: Stelle weg, dieser Laden nimmt dich 14 Spieltage nicht wieder („1 Spieltag vorspulen“ dreimal). Der Laden zahlt durch dich nicht mehr Lohn als sonst.', fehlt=_A2F))
+    _l = _a2_laden('kneipe')
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _an.append(dict(n='Test: A2 – Kneipe: Schicht bis nach Mitternacht', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A2S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Kneipe, ' + _a2_auf(_l) + ', über Mitternacht offen). Vor der Öffnung sagt „Stelle hier annehmen“: der Laden ist gerade zu. Eine Schicht am späten Abend läuft über Mitternacht bis zum Ladenschluss und zählt für den Tag, an dem sie begann.', fehlt=_A2F))
+    _l = _a2_laden('bank', False)
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _an.append(dict(n='Test: A2 – Bank: keine Stelle ohne Ausbildung', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A2S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Bank). „Stelle hier annehmen“ → „hier braucht man eine Ausbildung“. Ungelernte nehmen: Kiosk, Späti, Imbiss, Kneipe, Café, Bäckerei, Fleischer, Supermarkt, Tankstelle, Videothek, Lager, Werkstatt und ähnliche (Liste im Bauzettel); Bank, Amt, Post, Apotheke, Friseur und andere nicht.', fehlt=_A2F))
     D['orte'][1:1] = _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

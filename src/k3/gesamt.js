@@ -85,6 +85,12 @@
       if (T.MB) { const alt = T.MB.im_auto; T.MB.im_auto = () => alt() || !!T.MT.fahrt; }
       if (T.TX) { const alt = T.TX.im_bus; T.TX.im_bus = () => alt() || !!T.MT.fahrt; }
     }
+    // AUSBAU-A Anfang (Paket A2, 27.11.2026): Arbeit – nur wenn der Kern übergeben wird (M.AR) und das System gewünscht ist; meldet sich wie in der Probe der Spur nach allen Gamedesign-Kernen an
+    if (T.Wi && M.AR && hat('arbeit')) {
+      T.Ar = new M.AR.Arbeit({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, tabellen: D.k3wt, daten: D.k3w, fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam) });
+      W.melde_an('arbeit', 'folgen', T.Ar); T.Ar.verbinde(W);
+    }
+    // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }

@@ -7,6 +7,7 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-ausbau-a-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
+const SOLL_A2 = { stunde_pf: 960, punkte: ['Test: A2 – Kiosk: Stelle annehmen, Schicht arbeiten, Lohn', 'Test: A2 – Kneipe: Schicht bis nach Mitternacht', 'Test: A2 – Bank: keine Stelle ohne Ausbildung'] };
 const SOLL = { not_tage: 30, schweigt_tage: 14, punkte: ['Test: A1 – Bestechen, wenn die Benannten voll sind (er schweigt)', 'Test: A1 – Laden in Not (Pleite erst nach 30 Tagen)'], wache: 'Test: Polizei II – Wache (Uniform, Gewahrsam)' };
 const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf('const D={') + 8; let t = 0, inS = false, esc = false;
   for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
@@ -82,6 +83,78 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         console.log('Wache:', JSON.stringify(u));
         if (!u || u.fehlt) f.push('Wache: Polizei II nicht erreichbar ' + JSON.stringify(u)); else if (u.uniform !== true || u.kleidung !== 'uniform' || !u.beschreibung || u.beschreibung.kleidung !== 'uniform' || !u.passt || !(u.stufe > 0)) f.push('Wache: Kern tut nicht, was der Text sagt ' + JSON.stringify(u));
       }
+    }
+  }
+  // ================= Lauf 2 (27.11.2026): frische Seite – A1 „Laden in Not“ nur über den Knopf, den der Sprungpunkt-Text nennt (zweiter Prüfer), und Paket A2 Arbeit =================
+  if (!f.length && datei.endsWith('probe-a.html')) {
+    const neuLaden = async () => { await p.reload(); try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 150000 }); } catch (e) { f.push('lädt nach dem Neuladen nicht in 150 s'); } };
+    const knopf = tx => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(tx)}).click()`;
+    await neuLaden();
+    const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A')));
+    // ---------- A1: der Weg des Textes – „1 Spielwoche vorspulen“, bis „in Not“ und „ZU VERMIETEN“ erscheinen; die Zahlen im Text sind die gemessenen ----------
+    const pl = t.find(x => x[1] === SOLL.punkte[1]);
+    if (pl) {
+      const r = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const L = window.__wirtschaft().hier(); if (!L) return { hier: null };
+        const zt = () => { window.__wirtschaftZeichne(); window.__betriebeZeichne(); const z = document.getElementById('bzettel'); return z && z.style.display !== 'none' ? z.textContent : ''; };
+        let not = null, zu = null; const lauf = [];
+        for (let k = 1; k <= 24 && zu === null; k++) { eval(kn); __schritt(0.05, 4); const z = zt(); const m = z.match(/in Not seit (\d+) Tagen/); lauf.push(/ZU VERMIETEN/.test(z) ? 'zu' : m ? +m[1] : 0); if (not === null && m) not = k; if (/ZU VERMIETEN/.test(z)) zu = k; }
+        return { hier: L.id, not, zu, lauf, text: D.orte[i].soll }; }, [pl[0], knopf('1 Spielwoche vorspulen')]);
+      console.log('Laden in Not (nur Vorspulen):', JSON.stringify({ hier: r.hier, not: r.not, zu: r.zu, lauf: r.lauf }));
+      const m = r.text && r.text.match(/„in Not“ steht nach dem (\d+)\. Mal, „ZU VERMIETEN“ nach dem (\d+)\. Mal/);
+      if (!r.hier) f.push('Fall leer: „Laden in Not“ ohne Laden'); else if (r.not === null || r.zu === null || !(r.zu > r.not)) f.push('nur mit dem Knopf „1 Spielwoche vorspulen“ kam der Laden nicht in Not und zu: ' + JSON.stringify(r.lauf));
+      else if (!m) f.push('Sprungpunkt-Text „Laden in Not“ nennt die gemessenen Zahlen nicht'); else if (+m[1] !== r.not || +m[2] !== r.zu) f.push('Sprungpunkt-Text „Laden in Not“ nennt ' + m[1] + '/' + m[2] + ', gemessen ' + r.not + '/' + r.zu);
+      // zwischen dem ersten „in Not“ und „ZU VERMIETEN“ liegen mindestens 30 Spieltage: bei 7 Tagen je Knopf mindestens 4 Mal
+      if (r.not !== null && r.zu !== null && (r.zu - r.not) * 7 + 7 < SOLL.not_tage) f.push('zu nach ' + (r.zu - r.not) + ' Wochen in Not (Regel ' + SOLL.not_tage + ' Tage)');
+    }
+    // ---------- A2 Arbeit ----------
+    await neuLaden();
+    const da = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da || !da.includes('A2')) f.push('Ausbau A2 fehlt in der Seite (window.__ausbauA, Paket A2)');
+    else {
+      for (const n of SOLL_A2.punkte) if (!t.some(x => x[1] === n && x[2] === 'Neu zum Testen')) f.push('Sprungpunkt fehlt: ' + n);
+      const pk = t.find(x => x[1] === SOLL_A2.punkte[0]), pb = t.find(x => x[1] === SOLL_A2.punkte[2]), pn = t.find(x => x[1] === SOLL_A2.punkte[1]);
+      if (pk) {
+        const r = await p.evaluate(([i, kAn, kBeg, kEnd, kVor, kKue]) => { __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const A = window.__ausbauA().a2, ar = A.ar, W = A.W, g = window.__geld().g, L = window.__wirtschaft().hier(); if (!L) return { hier: null };
+          const bar = () => g.stand('sp:bar').s, schw = () => g.stand('sp:bar').w, kasse = () => { const T = g.stand(L.kasse); return T.s + T.w; }, zt = () => { window.__ausbauAZeichne(); const z = document.getElementById('azettel'); return z && z.style.display !== 'none' ? z.textContent : null; };
+          const zae = a => W.ereignisse.zaehler[a] || 0, N = window.__npc && window.__npc(), zeugen0 = N ? N.n.zeugen.length : 0, aus = { hier: L.id, art: L.art, text: D.orte[i].soll.includes('(' + L.id + ', '), tag: Math.floor(W.uhr.t / 86400), uhr: W.uhr.text() };
+          eval(kAn); aus.stelle = ar.stelle && ar.stelle.id; aus.z1 = zt();
+          const b0 = bar(), w0 = schw(), e0 = [zae('job_schicht'), zae('job_kundschaft'), zae('job_unbesetzt')]; eval(kBeg); aus.laeuft = !!ar.schicht; aus.z2 = zt();
+          // 2 Spielstunden in Schritten von 20 Spielminuten (der Spieler bleibt an der Tür)
+          for (let k = 0; k < 6; k++) { W.uhr.t += 1200; __schritt(0.05, 3); } aus.noch = !!ar.schicht; const k0 = kasse(); eval(kEnd); __schritt(0.05, 3);
+          aus.lohn = bar() - b0; aus.schwarz = schw() - w0; aus.kasse = k0 - kasse(); aus.z3 = zt(); aus.ev = [zae('job_schicht') - e0[0], zae('job_kundschaft') - e0[1], zae('job_unbesetzt') - e0[2]];
+          // zweite Schicht: bis zum Ende vorspulen (Ladenschluss oder 8 Stunden) – danach heute keine mehr, wenn 8 Stunden voll sind
+          const b1 = bar(), m0 = ar.z.minuten; eval(kBeg); const bis = ar.schicht ? ar.schicht.ende : null, t1 = W.uhr.t; eval(kVor); __schritt(0.05, 4); aus.vor = { lief: bis !== null, zu_ende: !ar.schicht, min: ar.z.minuten - m0, soll_min: bis !== null ? Math.floor((bis - t1) / 60) : null, lohn: bar() - b1 };
+          // Polizei der Seite: Fahndung → keine neue Schicht; Festnahme beendet eine laufende Schicht (Regel 11: neuer Zustand mit den Kernen, die ihn lesen)
+          const P = window.__polizei().P, Q = window.__polizei2().Q; W.uhr.t = (Math.floor(W.uhr.t / 86400) + 1) * 86400 + 10 * 3600; __schritt(0.05, 4);
+          const wt = ((Math.floor(W.uhr.t / 86400) % 7) + 7) % 7; aus.pol = { wochentag: wt, beg: ar.beginnen() };
+          if (aus.pol.beg.ok) { W.uhr.t += 3600; __schritt(0.05, 3); const s = W.spieler, T = P.tat({ nr: 'a2test', art: 'raub_passant', x: s.x, y: s.y, daten: {} }); P.meldung(T, 'zeuge', true, -1); __schritt(0.05, 3);
+            aus.pol.stufe = P.fahndung.stufe; aus.pol.laeuft_gesucht = !!ar.schicht; const b2 = bar(); Q.festnahme(); __schritt(0.05, 3); aus.pol.gewahrsam = !!Q.gewahrsam; aus.pol.laeuft_gewahrsam = !!ar.schicht; aus.pol.lohn = bar() - b2; aus.pol.beg2 = ar.beginnen(); aus.pol.z = zt(); }
+          aus.zeugen = N ? N.n.zeugen.length - zeugen0 : null; aus.geld = g.pruefe(); aus.pruefe = ar.pruefe(); return aus; },
+          [pk[0], knopf('Stelle hier annehmen'), knopf('Schicht beginnen'), knopf('Schicht beenden'), knopf('Bis Schichtende vorspulen'), knopf('Kündigen')]);
+        console.log('A2 Kiosk:', JSON.stringify(r));
+        if (!r.hier) f.push('Fall leer: am Sprungpunkt A2 Kiosk steht man vor keinem Laden');
+        else { if (!r.text || r.art !== 'kiosk') f.push('A2: der Sprungpunkt-Text nennt einen anderen Laden als den, vor dem man steht (' + r.hier + ', ' + r.art + ')');
+          if (r.stelle !== r.hier) f.push('A2: Stelle nicht angenommen (' + r.z1 + ')'); if (!r.z1 || !/Stelle: /.test(r.z1) || !/9,60/.test(r.z1)) f.push('A2: Zettel zeigt die Stelle nicht: ' + r.z1);
+          if (!r.laeuft || !r.noch || !/Schicht läuft seit/.test(r.z2 || '')) f.push('A2: Schicht läuft nicht (' + r.z2 + ')');
+          if (r.lohn !== 8 * SOLL_A2.stunde_pf / 4 || r.schwarz !== 0 || r.kasse !== r.lohn) f.push('A2: 2 Stunden → Lohn ' + r.lohn + ' Pf sauber, ' + r.schwarz + ' schwarz, Kasse −' + r.kasse + ' (Soll ' + 2 * SOLL_A2.stunde_pf + ')');
+          if (!/Schicht zu Ende \(beendet\): 120 Minuten/.test(r.z3 || '')) f.push('A2: Zettel nach dem Ende: ' + r.z3);
+          if (r.ev[0] !== 2 || !(r.ev[1] >= 3 && r.ev[1] <= 4) || r.ev[2] !== 0) f.push('A2: Ereignisse Schicht/Kundschaft/unbesetzt ' + JSON.stringify(r.ev) + ' statt 2 / 3–4 / 0');
+          if (!r.vor.lief || !r.vor.zu_ende || r.vor.min !== r.vor.soll_min || r.vor.lohn !== Math.floor(r.vor.min / 15) * SOLL_A2.stunde_pf / 4) f.push('A2: Vorspulen bis Schichtende ' + JSON.stringify(r.vor));
+          if (r.pol.wochentag < 5 && !r.pol.beg.ok) f.push('A2: Schicht am nächsten Tag begann nicht ' + JSON.stringify(r.pol.beg));
+          if (r.pol.beg.ok) { if (!(r.pol.stufe >= 1) || !r.pol.laeuft_gesucht) f.push('A2/Polizei: Fahndung Stufe ' + r.pol.stufe + ', laufende Schicht ' + r.pol.laeuft_gesucht + ' (soll weiterlaufen)');
+            if (!r.pol.gewahrsam || r.pol.laeuft_gewahrsam || r.pol.lohn !== 4 * SOLL_A2.stunde_pf / 4) f.push('A2/Polizei: Festnahme – Gewahrsam ' + r.pol.gewahrsam + ', Schicht läuft ' + r.pol.laeuft_gewahrsam + ', Lohn ' + r.pol.lohn);
+            if (r.pol.beg2.ok || r.pol.beg2.grund !== 'gewahrsam') f.push('A2/Polizei: im Gewahrsam beginnen ' + JSON.stringify(r.pol.beg2)); if (!/festgenommen/.test(r.pol.z || '')) f.push('A2/Polizei: Zettel ' + r.pol.z); }
+          if (r.zeugen) f.push('A2: ' + r.zeugen + ' Zeugen durch Job-Ereignisse'); if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A2: Geld-Prüfung ' + JSON.stringify([r.geld, r.pruefe])); }
+        await p.screenshot({ path: 'ausbau_a2_kiosk.png' });
+      }
+      if (pb) { await neuLaden(); const r = await p.evaluate(([i, kAn]) => { __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const A = window.__ausbauA().a2, L = window.__wirtschaft().hier(); if (!L) return { hier: null }; eval(kAn); return { hier: L.id, art: L.art, text: D.orte[i].soll.includes('(' + L.id + ', '), stelle: !!A.ar.stelle, meldung: A.meldung() }; }, [pb[0], knopf('Stelle hier annehmen')]);
+        console.log('A2 Bank:', JSON.stringify(r)); if (!r.hier || r.art !== 'bank' || !r.text) f.push('A2 Bank: Sprungpunkt steht nicht vor der genannten Bank ' + JSON.stringify(r)); else if (r.stelle || !/Ausbildung/.test(r.meldung)) f.push('A2 Bank: ' + JSON.stringify(r)); }
+      if (pn) { const r = await p.evaluate(([i, kAn, kBeg]) => { __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const A = window.__ausbauA().a2, ar = A.ar, W = A.W, L = window.__wirtschaft().hier(); if (!L) return { hier: null };
+          const tag = Math.floor(W.uhr.t / 86400), auf = L.auf.werktag; W.uhr.t = tag * 86400 + (auf[0] - 30) * 60; __schritt(0.05, 3); eval(kAn); const vorher = { stelle: !!ar.stelle, m: A.meldung() };
+          W.uhr.t = tag * 86400 + 22 * 3600; __schritt(0.05, 3); window.__wirtschaftZeichne(); eval(kAn); eval(kBeg); const bis = ar.schicht ? ar.schicht.ende : null;
+          return { hier: L.id, art: L.art, text: D.orte[i].soll.includes('(' + L.id + ', '), auf, vorher, stelle: ar.stelle && ar.stelle.id, bis_min: bis === null ? null : (bis - tag * 86400) / 60 }; }, [pn[0], knopf('Stelle hier annehmen'), knopf('Schicht beginnen')]);
+        console.log('A2 Kneipe:', JSON.stringify(r)); if (!r.hier || r.art !== 'kneipe' || !r.text) f.push('A2 Kneipe: Sprungpunkt steht nicht vor der genannten Kneipe ' + JSON.stringify(r));
+        else { if (r.vorher.stelle || !/gerade zu/.test(r.vorher.m)) f.push('A2 Kneipe: vor der Öffnung ' + JSON.stringify(r.vorher)); if (r.stelle !== r.hier || r.bis_min !== r.auf[1] || !(r.auf[1] > 1440)) f.push('A2 Kneipe: Schicht ab 22 Uhr endet bei Minute ' + r.bis_min + ' statt ' + r.auf[1]); } }
     }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
