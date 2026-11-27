@@ -26393,6 +26393,147 @@
     "f6": "Kleinster Schritt: eine Hilfe in oepnv.js, zwei Aufrufstellen; Hauptspieldatei, verkehr.js, fahren.js, fuss.js, Motor unverändert (Hauptspieldatei byte-gleich neu gebaut)."
    },
    "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 09:3x–09:4x, nur gelesen): 11 Befunde – Sprungpunkt zeigt den Fall nicht (1), Sicht-Prüfung der Zielspur ungeprüft/F72a falsch (2, 9), R04 falsch benannt (3), Quellen ungenau (4, 5), Widerspruch zur Übergabe (6), Spieldatei/Ladetest nicht nachgezogen (7), Fall (c) prüfte nichts (10); Kern ohne Regelbruch (8), keine neue Spielregel (11). Alle behoben bzw. als Frage im Bericht (6)."
+  },
+  {
+   "id": "2026-11-27-1113-vorfuehrung",
+   "zeit": "2026-11-27 11:13",
+   "eingetragen": "27.11.2026, 11:16",
+   "system": "geld",
+   "wortlaut": "Kannst du mir einen Test bauen der alle neuen Funktionen nacheinander im Detail showcased? Habe noch garnichts gesehen · Fragerunde (Auswahl, 11:1x): „Geführt mit „Weiter“ (Vorschlag)“, „Alles im Detail (Vorschlag)“, „Je Station passend (Vorschlag)“, „In die Probe-Spieldatei (Vorschlag)“ · Okay zum Bauzettel (11:16): „Okay, so bauen (Vorschlag)“",
+   "okay": {
+    "wortlaut": "Okay, so bauen (Vorschlag)",
+    "zeit": "27.11.2026, 11:16"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Geführte Vorführung aller Gamedesign-Systeme in der Probe-Spieldatei: rund 30 Stationen, je Sprung, Sicht, selbst ausgelöste Knöpfe der Proben, Zettel mit Erklärung; Browser-Test geht alle Stationen durch und prüft je Station die Wirkung. Keine neue Spielregel, Kerne und Hauptspieldatei unverändert.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Test vor dem Bau, Ausgangswert „Vorführung fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/vorfuehrung-ausgangswert.txt",
+       "enthaelt": [
+        "Vorführung fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Vorführung mit rund 30 Stationen in der Probe-Spieldatei, Gruppe ganz oben im Entwickler-Menü",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-gamedesign.html",
+       "enthaelt": [
+        "Vorführung starten",
+        "window.__vorf"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Browser-Test: jede gemessene Station grün, Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/vorfuehrung-test.txt",
+       "enthaelt": [
+        "VORFUEHRUNG: ok",
+        "Gegenprobe (Station ohne ihre Handlung): rot – richtig",
+        "Gegenprobe Hauptspieldatei: Vorführung fehlt – richtig"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kerne und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet fd2bdab -- src dist/der-block-karte3.html && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Bauzettel mit Quellen, Annahmen, zweitem Prüfer; F80",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-vorfuehrung-gd.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## Zweiter Prüfer"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/arbeitsregeln.md",
+       "enthaelt": [
+        "F80"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "deren Platz aber besetzt ist, bleibt fern an der Stelle stehen",
+     "regel": "Wahlen Lauf 1–17 als Quelle aller Texte der Stationen; jede Zahl im Zettel gegen die Wahlen bzw. den Kern geprüft (zweiter Prüfer)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "später eine echte Linie, die ihre Runde fährt, an Haltestellen hält, man wartet, steigt ein und wieder aus",
+     "regel": "Bus-Stationen zeigen genau das: warten, einsteigen, mitfahren, aussteigen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Jedes Warten der Vorführung hat eine Zeitgrenze; abgelaufen = „Gerade nicht zu sehen“ im Zettel und rot im Test."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Spurwechsel nur mit Lücke, die kürzere Schlange nehmen",
+     "regel": "Verkehr unverändert; die Vorführung bedient nur Knöpfe der Proben."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Spurwechsel mit 25 %, nur auf Abschnitten über 14 m",
+     "regel": "Nur gelesen; keine neue Regel."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent; Befunde behoben (Bauzettel Abschnitt „Zweiter Prüfer“), F80."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Wiedereinstieg** nach dem Tod (Krankenhaus) und nach der Festnahme (Wache).",
+     "regel": "Station Festnahme zeigt den Weg zur Wache (Kaution oder sitzen) – wie GTA 2; nichts Neues gebaut."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Ein Verbrechen wird erst zum Problem, wenn jemand es sieht und meldet; man kann den Zeugen aufhalten.",
+     "regel": "Stationen Melden und Aufhalten zeigen genau diese Kette (RDR-Vorbild), Temperament („Mutige stellen sich, Ängstliche geben nach“) erscheint beim Bedrohen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Sprungpunkte D.orte der Probe-Spieldatei (40 in „Neu zum Testen“), Knöpfe der 13 Proben (tools/karte3/*_probe.js), Zähler z der Kerne als Messgröße.",
+    "f2": "Annahmen im Bauzettel geprüft: alle Knöpfe vorhanden (verweise()), sprung/sicht/Uhr aus der Probe bedienbar, Läufer dünn verteilt (deshalb zu den Leuten), Kiosk-Sprungpunkt ohne Zeugen (Befund Lauf 8) → Markt.",
+    "f3": "Keine Ursache im Spiel geändert; Fehler der Vorführung selbst (stale „hier“ der Proben, Auto 4 m entfernt, Ankunft der Streife) an ihrer Stelle behoben.",
+    "f4": "test/k3-vorfuehrung-welt.cjs vor der Vorführung geschrieben, Ausgangswert „Vorführung fehlt“; Gegenproben: falscher Knopf/Sprungpunkt, Station ohne Handlung, Hauptspieldatei.",
+    "f5": "Bild aus Sicht der Figur: Zettel „Vorführung n / 31“ unten neben dem Entwickler-Menü (Prüfbild im Arbeitsordner); der Projektinhaber sieht es in der gelieferten Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: eine neue Probe-Datei und eine Zeile in welt3.py; Kerne, Karte und Hauptspieldatei unverändert."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 12:3x, nur gelesen): Station Uniform zeigte das Gegenteil ihres Textes; Test zählte Fall leer als grün und maß zu weiche Zähler; Uhr rückwärts und direkte Eingriffe beim Aufräumen; acht Texte ungenau. Alles behoben außer: Gerücht und Zahlen im Text nicht eigens gemessen (im Bauzettel genannt)."
   }
  ]
 }

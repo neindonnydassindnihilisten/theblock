@@ -148,6 +148,9 @@ Namen der Linien, Halte und Platzhalter-Marken; Sätze und Sprüche; Aussehen vo
 - Draufsicht mit großer Kamerahöhe: alles gilt als „im Blick“, dann erscheinen keine Busse und Taxis mehr (nicht geprüft).
 
 ## 7. Ansehen (Probe-Spieldatei, H → „Neu zum Testen“)
+**Neu (27.11., 13 Uhr, Auftrag 2026-11-27-1113-vorfuehrung): geführte Vorführung** – Entwickler-Menü (H) → ganz oben „Vorführung starten“: 31 Stationen über alle Systeme, je Sprung, Sicht, selbst gedrückte Knöpfe und ein Zettel „Was du siehst / Worauf achten / Selbst probieren“; Weiter, Zurück, Nochmal, Liste, Beenden. Rund 35–45 Minuten. Test `test/k3-vorfuehrung-welt.cjs`, Bauzettel `docs/plan/bauzettel-vorfuehrung-gd.md`. **Befund:** Der Sprungpunkt-Text „Test: Polizei II – Wache“ und der Punkt dazu in Anhang C („Fahndung hier“, dann erkennt sie dich nicht) stimmen nicht mit dem Kern überein – mit einer Fahndung nach dem Anziehen beschreibt sie dich in Uniform und erkennt dich (F80).
+
+Die Liste unten bleibt als Weg ohne Vorführung:
 Datei: `dist/der-block-karte3-probe-gamedesign.html`. Am besten in der Sicht „1 · Von oben“. Die Reihenfolge ist ein Vorschlag für eine erste halbe Stunde:
 1. **„Test: Gesamt – Markt (alles zusammen, Messwerte)“** – „Messwerte (Probe)“ → „Messwerte zeigen“, warten bis der Bus kommt, dann „Betriebe (Probe)“ → Überfall und weggehen. Läuft es flüssig (Rechenzeit im Zettel)? Fühlt sich die Zeit bis zur Streife richtig an?
 2. **„Test: Polizei – Überfall am Kiosk (Zeugen melden)“** – Zeugen (türkis) gehen zur Zelle (graue Säule); einem Melder folgen und neben ihm stehen bleiben, ihn bedrohen.

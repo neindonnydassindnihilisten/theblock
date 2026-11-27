@@ -1,0 +1,39 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-gamedesign.html 16.79 MB
+Stationen: 31 geld_anzeige geld_fremd geld_versteck wirtschaft lieferung ueberfall schutzgeld betrieb pleite streit gefahr ausweichen leute2 benannte melden aufhalten streife kleidung unterschlupf lackierer uniform festnahme bus vorspulen taxi_stand taxi_ruf taxi_wink bahn gleiswechsel messwerte spurwechsel
+  ✔ geld_anzeige (24 s Welt, 28 s) – {"bar_w":50000,"bar_s":60000,"konto":40000} · 100 DM abheben / Portemonnaie öffnen (Taste P) / Portemonnaie schließen
+  ✔ geld_fremd (13 s Welt, 13 s) – {"konto":39600,"bar_s":10000} · +500 DM aufs Konto / 100 DM abheben / Kontostand
+  ✔ geld_versteck (13 s Welt, 12 s) – {"versteck":175000,"bar_nach":0} · alles hinein / +500 DM sauber / Überfall auf mich
+  ✔ wirtschaft (21 s Welt, 6 s) – {"Wi.bestellt":121,"laden_beliefert":1} · Stadt-Kennzahlen an / Lager dieses Ladens leeren / 1 Spieltag vorspulen
+  ✔ lieferung (141 s Welt, 27 s) – {"Lw.erschienen":2} · Lieferung hierher (in 30 Spielminuten) / Lieferwagen erschienen / Lieferwagen angekommen
+  ✔ ueberfall (11 s Welt, 11 s) – {"Be.ueberfaelle":1,"bar_w":65065} · Überfall: ok
+  ✔ schutzgeld (11 s Welt, 11 s) – {"Be.schutz_pf":25000} · Schutzgeld fordern: ok / 1 Woche vorgespult / Schutzgeld abholen: ok (250,00 DM)
+  ✔ betrieb (15 s Welt, 15 s) – {"Be.gekauft":1,"Be.gewaschen_pf":100000} · Einlegen: ok / 1 Woche vorgespult / Einnahmen abholen: ok (5.867,56 DM)
+  ✔ pleite (17 s Welt, 4 s) – {"Be.pleiten":1} · Überfall: ok / Pleite: ok
+  ✔ streit (19 s Welt, 4 s) – {"N.reaktionen":7,"N.je_arten":4} · Streit hier (laut) / wieder zu den meisten Leuten / Streit hier (laut)
+  ✔ gefahr (13 s Welt, 4 s) – {"N.panik":6} · dorthin, wo gerade die meisten Leute sind / mindestens 3 Leute bis 25 m / Gefahr hier (Platzhalter für Schuss/Explosion)
+  ○ ausweichen (5 s Welt, 6 s) – nicht gemessen (selbst ansehen) · einsteigen (wie Taste F)
+  ✔ leute2 (15 s Welt, 18 s) – {"N2.angesprochen":1,"N2.bedroht":1,"N2.bestochen+abgelehnt":1} · Bedrohen: geht die Polizei rufen · jetzt Benannter N0010 / neben den nächsten Läufer / Bestechen 50 DM: nimmt das Geld (schweigt 14 Tage) · Schwelle 38,58 DM · jetzt Benannter N0011
+  ✔ benannte (32 s Welt, 7 s) – {"N2.erschienen":3} · vorher: 1 Melder noch unterwegs – ihre Meldung kann später eine Fahndung auslösen / Uhr auf 15:00 gestellt / 1 Spieltag vorgespult
+  ✔ melden (31 s Welt, 6 s) – {"P.melder":1} · Überfall: ok / 45 m weggehen / ein Zeuge geht melden
+  ✔ aufhalten (53 s Welt, 11 s) – {"P.aufgegeben":1} · ein Melder geht los / beim Melder geblieben / Bedrohen: gibt nach · jetzt Benannter N0015
+  ✔ streife (9 s Welt, 3 s) – {"P.fahndungen":1,"einsatz":1} · Fahndung Stufe 1 mit deiner jetzigen Beschreibung / 90 m weggehen / Streife rückt aus
+  ✔ kleidung (10 s Welt, 10 s) – {"Q.kleidung":1,"passt_nach":0} · +500 DM sauber / Fahndung hier (Platzhalter: Raub gemeldet) / neue Kleidung k1
+  ✔ unterschlupf (70 s Welt, 57 s) – {"Q.rein":1,"stufe_nach":0,"Q.festnahmen":0,"Q.verbrannt":0} · 30 Spielminuten vorgespult / 30 Spielminuten warten (vorspulen) / draußen
+  ✔ lackierer (12 s Welt, 10 s) – {"Q.lackiert":1,"passt_nach":0} · Fahndung Stufe 1 mit deiner jetzigen Beschreibung / beim Lackierer bis Tag 38, 11:33 / 30 Spielminuten vorgespult
+  ✔ uniform (38 s Welt, 8 s) – {"Q.uniform":1,"Q.enttarnt":1,"P.fahndungen":1,"Q.festnahmen":0} · S1 hält 31 m von dir / bei der Streife geblieben, bis es auffiel / schnell 60 m weg (sonst folgt die Festnahme)
+  ✔ festnahme (18 s Welt, 4 s) – {"Q.festnahmen":1,"Q.kautionen":1,"waffen":0} · S2 hält 28 m von dir / Festnahme / Kaution 500 DM bezahlt
+  ✔ bus (116 s Welt, 19 s) – {"MB.fahrten":1,"MB.abschnitte":1,"im_bus":0} · eingestiegen in L1#4 – Schein entwertet / Bus am nächsten Halt / ausgestiegen an L1-H05
+  ✔ vorspulen (70 s Welt, 12 s) – {"MB.vorgespult":1,"MB.strafen":1} · eingestiegen in L3#1 – schwarz / vorgespult bis L3-H01, 15:30 / Kontrolleure: wieder normal (4 %)
+  ✔ taxi_stand (21 s Welt, 4 s) – {"TX.fahrten":1,"TX.vorgespult":1} · Ziel wählen / fährt nach Altstadt / vorgespult bis 13:28 – 5,00 DM
+  ✔ taxi_ruf (51 s Welt, 9 s) – {"TX.gekommen":1} · Zentrale angerufen von Zelle 273 – ein Taxi wird geschickt / Taxi gekommen
+  ✔ taxi_wink (233 s Welt, 146 s) – {"TX.gewunken":1} · Taxi winken (freies Taxi in Sicht, bis 120 m) / Taxi winken (freies Taxi in Sicht, bis 120 m) / gewunken – Taxi hält am Platz B888 (172 m Weg)
+  ✔ bahn (72 s Welt, 13 s) – {"MT.vorgespult":1} · Bahn steht am Halt / eingestiegen in T1#1 – Schein entwertet / vorgespult bis T1-H05, 11:52
+  ✔ gleiswechsel (120 s Welt, 19 s) – {"S.wechsel":1} · T1#1 kommt – erscheint außer Sicht und fährt auf dem Gleis her / Bahn wechselt das Gleis
+  ✔ messwerte (14 s Welt, 3 s) – {"messen_an":1} · Messwerte zeigen
+  ○ spurwechsel (5 s Welt, 1 s) – nicht gemessen (selbst ansehen)
+Gegenprobe (falscher Knopf, falscher Sprungpunkt): rot – richtig {"v1":1,"v2":1,"fehler":["Knopf fehlt: Gibt es nicht (Gegenprobe)"]}
+Gegenprobe (Station ohne ihre Handlung): rot – richtig (Überfälle +0)
+Gegenprobe Hauptspieldatei: Vorführung fehlt – richtig
+ERGEBNIS: 29 von 29 gemessenen Stationen (dazu nicht gemessen: ausweichen, spurwechsel)
+VORFUEHRUNG: ok
+RC=0

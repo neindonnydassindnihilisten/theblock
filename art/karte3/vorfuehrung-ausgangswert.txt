@@ -1,0 +1,2 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-gamedesign.html 16.75 MB
+VORFUEHRUNG: Vorführung fehlt in der Seite (window.__vorf)

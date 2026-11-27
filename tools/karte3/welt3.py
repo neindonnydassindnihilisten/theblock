@@ -738,6 +738,8 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
     # Gesamtwelt, Paket 10a (Auftrag 2026-11-26-2121-gamedesign): Messen an allen Kernen der Seite (liest nur); drei Sprungpunkte „Test: Gesamt – …“
     KERN += '\n' + open('src/k3/gesamt.js').read()
     GELD_PROBE += '\n;' + open('tools/karte3/gesamt_probe.js').read()
+    # Vorführung aller Systeme (Auftrag 2026-11-27-1113-vorfuehrung): Gruppe „Vorführung“ ganz oben im Entwickler-Menü, kein eigenes System in der Welt
+    GELD_PROBE += '\n;' + open('tools/karte3/vorfuehrung_probe.js').read()
     _GS = ('Gesamtwelt (Probe, Paket 10a): alle Systeme laufen zusammen in einer Welt (Geld, Wirtschaft, Lieferwagen, Betriebe, Leute, Polizei, Bus, Bahn, Taxi). '
            'Entwickler-Menü (H) → „Messwerte (Probe)“ → „Messwerte zeigen“: Zettel links unten mit Rechenzeit je Runde, Ereignissen, Meldungen und Fahndungen, Warten am Halt, gerufenem Taxi, Zusammenstößen, Geld der Stadt. ')
     _GF = 'Abstimmen der Zahlen (Paket 10b) und Schlussbericht (10c) folgen; Aussehen und Bedienung: Platzhalter.'
