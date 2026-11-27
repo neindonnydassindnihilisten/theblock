@@ -1,27 +1,28 @@
 // THE BLOCK – Probe Leben im Motor (Ausbau-Lauf C 2, 27.11.2026, Auftrag 2026-11-27-2107-ausbau-c; Bauzettel docs/plan/bauzettel-leben-ab.md).
 // Nur in der Probe-Spieldatei der Spur C (welt3.py mit GAMEDESIGN=1 und AUSBAU_C=1). Läuft nach allen Gamedesign-Proben und hängt den Kern Leben
-// mit derselben Verknüpfung wie die Prüfung (K3.Leben3.verknuepfe, F58) an Geld, Polizei I/II, Betriebe, Mitfahren, Straßenbahn und Taxi der Seite.
+// mit derselben Verknüpfung wie die Prüfung (K3.Leben3.verknuepfe, F58) an Geld, Wirtschaft (Öffnungszeiten), Polizei I/II, Betriebe, Mitfahren, Straßenbahn und Taxi der Seite.
 // Alles Sichtbare ist PLATZHALTER: ein Zettel mit Text, Knöpfe im Entwickler-Menü „Leben (Probe)“; das Tod-Wort ist „[Tod]“.
 // Der Motor (tools/welt_motor.html) bleibt unverändert: die Probe legt sich um seinen Rechenschritt (window.schritt) und
 //  - bremst die Figur zu Fuß auf tempo_faktor() des Kerns (0,75 verletzt; 0 im Liegen und im Krankenhaus),
 //  - hält die Figur im Krankenhaus am Krankenhaus-Punkt fest (auch aus dem Auto heraus; die Bildschleife überschreibt sonst den Ort),
-//  - lässt die Uhr 2 echte Sekunden nach dem Tod zur Entlassung springen (abschaltbar; wie „Bis morgen sitzen“ bei Polizei II).
+//  - lässt die Uhr 2 echte Sekunden nach dem Tod zur Entlassung springen (abschaltbar; wie „Bis morgen sitzen“ bei Polizei II; die 2 s sind eine Annahme der Probe,
+//    damit man den Zettel „[Tod]“ lesen kann – Bauzettel Abschnitt 1.8).
 // Fallhöhe und Anfahren misst die Probe nicht selbst (das bräuchte den Motor bzw. den Verkehr); dafür gibt es Knöpfe.
 (function () {
   'use strict';
   const k = window.__k3 && window.__k3();
   if (!k || !k.W || !window.K3 || !window.K3.Leben3 || !D.k3lb) { window.__leben = () => null; return; }
   const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
-  const ge = teil('geld'), be = teil('betriebe'), pz = teil('polizei'), p2 = teil('polizei2'), mf = teil('mitfahren'), tx = teil('taxi'), sb = teil('strassenbahn');
+  const ge = teil('geld'), wi = teil('wirtschaft'), be = teil('betriebe'), pz = teil('polizei'), p2 = teil('polizei2'), mf = teil('mitfahren'), tx = teil('taxi'), sb = teil('strassenbahn');
   const W = k.W, G = ge && ge.g, Q = p2 && p2.Q, LD = D.k3lb;
   const imWagen = () => typeof imAuto !== 'undefined' && !!imAuto;
-  const L = window.K3.Leben3.verknuepfe({ W, G, P: pz && pz.P, Q, Be: be && be.b, MB: mf && mf.M, MT: sb && sb.M, TX: tx && tx.T, daten: LD, im_auto: imWagen });
+  const L = window.K3.Leben3.verknuepfe({ W, G, P: pz && pz.P, Q, Wi: wi && wi.w, Be: be && be.b, MB: mf && mf.M, MT: sb && sb.M, TX: tx && tx.T, daten: LD, im_auto: imWagen });
   const R = L.R;
   let meldung = '', vor = true, wartet = 0;
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
   const uhr = t => 'Tag ' + Math.floor(t / 86400) + ', ' + String(Math.floor(t / 3600) % 24).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0');
   const ARTNAME = { sturz: 'Sturz', auto: 'angefahren', schlag: 'Schlag', schuss: 'Schuss', stich: 'Stich', entwickler: 'Entwickler' };
-  const GRUND = { betrag: 'kein gültiger Betrag', art: 'unbekannte Art', kein_schaden: 'kein Schaden (unter 1 Punkt)', krankenhaus: 'du liegst im Krankenhaus', gewahrsam: 'du sitzt in Gewahrsam (gewahrsam)', drin: 'du bist drinnen', fahrgast: 'du bist Fahrgast',
+  const GRUND = { betrag: 'kein gültiger Betrag', art: 'unbekannte Art', kein_schaden: 'kein Schaden (unter 1 Punkt)', krankenhaus: 'du liegst im Krankenhaus', gewahrsam: 'du sitzt in Gewahrsam', liegt: 'du liegst noch (nach dem Sturz)', drin: 'du bist drinnen', fahrgast: 'du bist Fahrgast',
     im_auto: 'nur zu Fuß', zu_weit: 'zu weit weg vom Krankenhaus (bis ' + R.laden_m + ' m)', gesund: 'volles Leben', kein_geld: 'kein Geld-Kern', zu_wenig: 'zu wenig Bargeld', buchung: 'Buchung abgelehnt', kein_offener_laden: 'kein offener Laden bis ' + R.laden_m + ' m', satt: 'du bist noch satt' };
   W.ereignisse.hoere(e => { const d = e.daten;
     if (e.art === 'spieler_tot') meldung = '[Tod] (' + (ARTNAME[d.art] || d.art) + ') – Bargeld weg: ' + dm(d.verloren.s + d.verloren.w) + '; ' + d.waffen + ' Waffen und ' + d.ware + ' Ware weg; Krankenhaus bis ' + uhr(d.bis);
@@ -73,8 +74,10 @@
     knopf('Zettel Leben an/aus', () => { zl.dataset.aus = zl.dataset.aus ? '' : '1'; });
     dk.appendChild(box);
   }
-  // der nächste Ort der Liste mit Abstand (für den Zettel; die Regel selbst rechnet der Kern)
-  const naechster = liste => { const s = W.spieler; let b = null, bd = Infinity; for (const o of liste) { const d = Math.hypot(o.x - s.x, o.y - s.y); if (d < bd) { bd = d; b = o; } } return b ? { o: b, d: bd } : null; };
+  // Zeile je Ladenart für den Zettel: ob der KERN hier verkaufen würde (naechster: offen laut Wirtschaft, nicht pleite, bis 8 m) – sonst der nächste Laden überhaupt und warum nicht
+  const laden = (n, liste) => { const v = L.naechster(liste), s = W.spieler; if (v) return n + ' ' + v.id + ': ' + Math.round(Math.hypot(v.x - s.x, v.y - s.y)) + ' m, verkauft';
+    let b = null, bd = Infinity; for (const o of liste) { const d = Math.hypot(o.x - s.x, o.y - s.y); if (d < bd) { bd = d; b = o; } }
+    return b ? n + ' ' + b.id + ': ' + Math.round(bd) + ' m, ' + (bd > R.laden_m ? 'zu weit' : 'zu (Öffnungszeit oder Pleite)') : n + ': keiner'; };
   function zeichne() {
     halte();
     if (zl.dataset.aus) { zl.style.display = 'none'; return; }
@@ -83,9 +86,8 @@
     h += 'Zustand: ' + (K ? '<b>[Tod]</b> – im Krankenhaus bis ' + uhr(K.bis) : L.liegt() ? '<b>liegt</b> (nach dem Sturz)' : L.verletzt() ? '<b>verletzt</b> – Tempo × ' + String(R.tempo_verletzt).replace('.', ',') : 'unverletzt')
       + (!K && g ? ' · geschützt (' + g + '): kein Schaden, kein Heilen' : '') + (imWagen() ? ' · im Auto: kein Heilen' : '') + '<br>';
     if (B) h += 'Bargeld: ' + dm(B.s + B.w) + (W.uhr.t < L.satt_bis ? ' · satt bis ' + uhr(L.satt_bis) : '') + '<br>';
-    const kh = LD.krankenhaus ? Math.hypot(LD.krankenhaus.x - W.spieler.x, LD.krankenhaus.y - W.spieler.y) : Infinity, ap = naechster(LD.apotheken), im = naechster(LD.essen);
-    const laden = (n, q) => q ? n + ' ' + q.o.id + ': ' + Math.round(q.d) + ' m, ' + (L.offen(q.o.auf) ? 'offen' : 'zu') : '';
-    h += '<small>Krankenhaus: ' + Math.round(kh) + ' m · ' + laden('Apotheke', ap) + ' · ' + laden('Imbiss', im) + ' (alles bis ' + R.laden_m + ' m; ' + uhr(W.uhr.t) + ')</small>';
+    const kh = Math.hypot(LD.krankenhaus.x - W.spieler.x, LD.krankenhaus.y - W.spieler.y);
+    h += '<small>Krankenhaus: ' + Math.round(kh) + ' m · ' + laden('Apotheke', LD.apotheken) + ' · ' + laden('Imbiss', LD.essen) + ' (alles bis ' + R.laden_m + ' m; ' + uhr(W.uhr.t) + ')</small>';
     if (meldung) h += '<br><small>' + meldung + '</small>';
     zl.innerHTML = h; zl.style.display = 'block';
   }

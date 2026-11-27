@@ -5,7 +5,8 @@
 // Krankenhaus: Schaden über den Knopf, Behandlung kostet 120 DM bar und füllt das Leben; fern vom Krankenhaus abgelehnt;
 // verletzt: die Figur geht in der Bildschleife mit 0,75-fachem Tempo; Sturz aus 12 m: 0,7 s liegen, dann wieder gehen;
 // Tod: Bargeld und Inventar weg, Figur am Krankenhaus festgehalten (auch aus dem Auto heraus), Zettel „[Tod]“, die Uhr springt zur Entlassung, danach Leben 100 und wieder gehen;
-// Apotheke: Verband +25 für 12 DM in die Kasse, sonntags zu; Imbiss: Essen +10, danach satt; in Gewahrsam kein Schaden (Zustand von Polizei II).
+// Apotheke: Verband +25 für 12 DM in die Kasse, sonntags zu; Imbiss: Essen +10, danach satt; in Gewahrsam kein Schaden (Zustand von Polizei II);
+// jeder Knopf einmal mit seiner Wirkung; die Verknüpfung der Seite mit den echten Kernen (Auto, drinnen, Fahrgast, Stand „leer“, Öffnungszeit der Wirtschaft).
 // Jede Station misst die Wirkung ihrer Handlung und einen Gegenwert; „nicht eingetreten“ ist rot (F80).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-leben-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
@@ -67,7 +68,7 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
         await druecke('Schlag mit der Faust (8)'); await druecke('Schlag mit dem Schläger (21)'); await druecke('Schuss aus der Pistole (25)');
         const a1 = await p.evaluate(() => { __schritt(1 / 30, 4); return __lt.z(); });
         const sumk = SOLL.knopf.faust + SOLL.knopf.schlaeger + SOLL.knopf.pistole;
-        if (a0.leben !== 100 || a1.leben !== 100 - sumk || !a1.zettel || !a1.zettel.includes('Leben ' + (100 - sumk) + ' von 100')) f.push('Krankenhaus, Schaden: ' + JSON.stringify([a0.leben, a1.leben, a1.zettel]));
+        if (a0.leben !== 100 || a1.leben !== 100 - sumk || !a1.zettel || !a1.zettel.includes('Leben ' + (100 - sumk) + ' von 100') || !a1.zettel.includes('Stufe ' + Math.ceil((100 - sumk) * 6 / 100) + ' von 6') || !a1.zettel.includes('unverletzt')) f.push('Krankenhaus, Schaden: ' + JSON.stringify([a0.leben, a1.leben, a1.zettel]));
         await druecke('Behandlung im Krankenhaus (120 DM, bis 8 m)');
         const a2 = await p.evaluate(() => { __schritt(1 / 30, 4); return __lt.z(); });
         console.log('Krankenhaus:', JSON.stringify({ vor: a1.leben, nach: a2.leben, bar_vor: a1.bar, bar_nach: a2.bar, meldung: a2.meldung }));
@@ -98,20 +99,21 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
         const d1 = await p.evaluate(() => { __schritt(1 / 30, 6); const r = __lt.z(); r.weg = __lt.geh(30); r.z2 = __lt.z(); return r; });
         console.log('Tod:', JSON.stringify({ leben: d1.leben, kh: d1.kh, bar: d1.bar, waffen: d1.waffen, ware: d1.ware, am_kh: Math.hypot(d1.x - K.x, d1.z - K.y).toFixed(2), weg: d1.weg, meldung: d1.meldung }));
         if (d0.bar !== 30000 || d0.waffen < 1 || !d1.kh || d1.leben !== 0 || d1.bar !== 0 || d1.waffen !== 0 || d1.ware !== 0 || Math.hypot(d1.x - K.x, d1.z - K.y) > 1.5 || d1.weg > 0.001 || Math.hypot(d1.z2.x - K.x, d1.z2.z - K.y) > 1.5
-          || !d1.zettel || !d1.zettel.includes('[Tod]') || d1.tode !== d0.tode + 1 || Math.abs(d1.bis - d1.t - SOLL.krankenhaus_s) > 30) f.push('Tod: ' + JSON.stringify(d1));
+          || !d1.zettel || !d1.zettel.includes('[Tod]') || !d1.zettel.includes('Stufe 0 von 6') || !d1.zettel.includes('Bargeld weg: 300,00 DM') || !d1.zettel.includes('1 Waffen und 2 Ware weg') || d1.tode !== d0.tode + 1 || Math.abs(d1.bis - d1.t - SOLL.krankenhaus_s) > 30) f.push('Tod: ' + JSON.stringify(d1));
         await p.screenshot({ path: 'leben_probe_tod.png' });
         // ohne Vorspulen bleibt er liegen (Gegenwert: 4 echte Sekunden); der Knopf „vorspulen“ entlässt
         const d2 = await p.evaluate(() => { __schritt(1 / 30, 120); return __lt.z(); });
         if (!d2.kh || d2.entlassen !== d1.entlassen) f.push('ohne Vorspulen schon entlassen: ' + JSON.stringify(d2));
-        await druecke('Krankenhaus: bis zur Entlassung vorspulen');
-        const d3 = await p.evaluate(() => { __schritt(1 / 30, 6); const r = __lt.z(); r.weg = __lt.geh(30); return r; });
-        console.log('Entlassung (Knopf):', JSON.stringify({ kh: d3.kh, leben: d3.leben, entlassen: d3.entlassen, uhr_plus_h: ((d3.t - d1.t) / 3600).toFixed(2), weg: d3.weg.toFixed(2), meldung: d3.meldung }));
-        if (d3.kh || d3.leben !== 100 || d3.entlassen !== d1.entlassen + 1 || d3.t < d1.bis || d3.t > d1.bis + 600 || d3.weg < tm.gesund / 2 - 0.05) f.push('Entlassung über den Knopf: ' + JSON.stringify(d3));
+        // der Knopf stellt die Uhr genau auf die Entlassung (nicht weiter) – Knopf und Uhr in einem Zug gelesen
+        const d3 = await p.evaluate(() => { __lt.knopf('Krankenhaus: bis zur Entlassung vorspulen'); const t_sprung = window.__leben().W.uhr.t; __schritt(1 / 30, 6); const r = __lt.z(); r.t_sprung = t_sprung; r.weg = __lt.geh(30); return r; });
+        console.log('Entlassung (Knopf):', JSON.stringify({ kh: d3.kh, leben: d3.leben, entlassen: d3.entlassen, sprung_genau: d3.t_sprung === d1.bis, weg: d3.weg.toFixed(2), meldung: d3.meldung }));
+        if (d3.kh || d3.leben !== 100 || d3.entlassen !== d1.entlassen + 1 || d3.t_sprung !== d1.bis || d3.weg < tm.gesund / 2 - 0.05) f.push('Entlassung über den Knopf: ' + JSON.stringify(d3));
         // von selbst: die Uhr springt 2 echte Sekunden nach dem Tod – nach 1,5 s noch im Krankenhaus, nach 2,5 s entlassen (Tod und Schritte in einem Zug)
         const d4 = await p.evaluate(i => { const X = window.__leben(); __sprung(i); __lt.werktag(12); __schritt(1 / 30, 4); X.vorspulen(true); const t0 = X.W.uhr.t; __lt.knopf('Angefahren mit 65 km/h (tödlich)'); const bis = X.L.krankenhaus ? X.L.krankenhaus.bis : 0;
-          __schritt(1 / 30, 45); const m = __lt.z(); __schritt(1 / 30, 30); const r = __lt.z(); r.mitte_kh = m.kh; r.mitte_t = m.t; r.t0 = t0; r.bis0 = bis; r.weg = __lt.geh(30); return r; }, ap[0]);
-        console.log('Entlassung (von selbst):', JSON.stringify({ nach_1_5_s_im_kh: d4.mitte_kh, nach_2_5_s_im_kh: d4.kh, leben: d4.leben, uhr_plus_h: ((d4.t - d4.t0) / 3600).toFixed(2), weg: d4.weg.toFixed(2) }));
-        if (!d4.bis0 || !d4.mitte_kh || d4.mitte_t > d4.t0 + 120 || d4.kh || d4.leben !== 100 || d4.entlassen !== d3.entlassen + 1 || d4.t < d4.bis0 || d4.t > d4.bis0 + 600 || d4.weg < tm.gesund / 2 - 0.05) f.push('Entlassung von selbst: ' + JSON.stringify(d4));
+          __schritt(1 / 30, 45); const m = __lt.z(); let k = 0, t_raus = 0; while (X.L.krankenhaus && k < 60) { __schritt(1 / 30, 1); k++; } t_raus = X.W.uhr.t; const r = __lt.z(); r.mitte_kh = m.kh; r.mitte_t = m.t; r.t0 = t0; r.bis0 = bis; r.schritte = 45 + k; r.t_raus = t_raus; r.weg = __lt.geh(30); return r; }, ap[0]);
+        console.log('Entlassung (von selbst):', JSON.stringify({ nach_1_5_s_im_kh: d4.mitte_kh, entlassen_nach_schritten: d4.schritte, leben: d4.leben, uhr_ueber_bis_s: d4.t_raus - d4.bis0, weg: d4.weg.toFixed(2) }));
+        // 2 echte Sekunden = 60 Schritte (± 3 für den Takt der Seite); die Uhr steht bei der Entlassung höchstens 2 Runden (60 Spielsekunden) hinter der Entlass-Zeit
+        if (!d4.bis0 || !d4.mitte_kh || d4.mitte_t > d4.t0 + 45 * 30 + 90 || d4.kh || d4.schritte < 58 || d4.schritte > 64 || d4.leben !== 100 || d4.entlassen !== d3.entlassen + 1 || d4.t_raus < d4.bis0 || d4.t_raus > d4.bis0 + 60 || d4.weg < tm.gesund / 2 - 0.05) f.push('Entlassung von selbst: ' + JSON.stringify(d4));
         // (6) Tod im Auto: die Figur sitzt danach nicht mehr im Auto und steht am Krankenhaus
         const au = await p.evaluate(i => { __sprung(i); __lt.heil(); const sp = window.__sp; imAuto = karren[0]; imAuto.v = 0; sp.x = karren[0].x; sp.z = karren[0].z; __schritt(1 / 30, 4); const vor = !!imAuto, q = window.__leben().L.schaden(100, 'schuss'); __schritt(1 / 30, 4); const r = __lt.z(); r.vor = vor; r.q = q; return r; }, ap[0]);
         console.log('Tod im Auto:', JSON.stringify({ vor: au.vor, auto: au.auto, kh: au.kh, am_kh: Math.hypot(au.x - K.x, au.z - K.y).toFixed(2) }));
@@ -146,7 +148,31 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
         await druecke('Schuss aus der Pistole (25)');
         const g2 = await p.evaluate(() => { __schritt(1 / 30, 2); return __lt.z(); });
         console.log('Gewahrsam:', JSON.stringify({ vor: g, drin: g1.leben, meldung: g1.meldung, danach: g2.leben }));
-        if (g !== 100 || g1.leben !== 100 || !/gewahrsam/.test(g1.meldung) || g2.leben !== 100 - SOLL.knopf.pistole) f.push('Gewahrsam: ' + JSON.stringify([g, g1.leben, g1.meldung, g2.leben]));
+        if (g !== 100 || g1.leben !== 100 || !/Gewahrsam/.test(g1.meldung) || g2.leben !== 100 - SOLL.knopf.pistole) f.push('Gewahrsam: ' + JSON.stringify([g, g1.leben, g1.meldung, g2.leben]));
+        // (10) die übrigen Knöpfe: jeder einmal, mit seiner Wirkung (zweiter Prüfer Lauf 2, Teil C 7)
+        const kn = await p.evaluate(i => { const X = window.__leben(), L = X.L, r = {}; __sprung(i); __lt.werktag(12); __lt.heil(); __lt.geld(0); __schritt(1 / 30, 2);
+          const mit = t => { __lt.heil(); __lt.knopf(t); return L.leben; };
+          r.stich = mit('Stich mit dem Messer (10)'); r.sturz6 = mit('Sturz aus 6 m'); r.anf30 = mit('Angefahren mit 30 km/h'); r.anf50 = mit('Angefahren mit 50 km/h'); __lt.heil();
+          __lt.knopf('200 DM bar dazu (Entwickler)'); const B = X.G.stand('sp:bar'); r.geld = B.s + B.w;
+          const v0 = X.vorspulen(); __lt.knopf('Krankenhaus: Zeit von selbst überspringen an/aus'); r.um1 = X.vorspulen() !== v0; __lt.knopf('Krankenhaus: Zeit von selbst überspringen an/aus'); r.um2 = X.vorspulen() === v0;
+          const zl = document.getElementById('lbzettel'); __lt.knopf('Zettel Leben an/aus'); r.aus = zl.style.display; __lt.knopf('Zettel Leben an/aus'); r.an = zl.style.display;
+          __lt.knopf('Krankenhaus: bis zur Entlassung vorspulen'); r.vorspulen_gesund = X.meldung(); return r; }, kh[0]);
+        console.log('übrige Knöpfe:', JSON.stringify(kn));
+        if (kn.stich !== 90 || kn.sturz6 !== 93 || kn.anf30 !== 80 || kn.anf50 !== 25 || kn.geld !== 20000 || !kn.um1 || !kn.um2 || kn.aus !== 'none' || kn.an !== 'block' || !/geht nicht/.test(kn.vorspulen_gesund)) f.push('übrige Knöpfe: ' + JSON.stringify(kn));
+        // (11) die Verknüpfung der Seite liest die echten Kerne (Teil C 8): im Auto kein Heilen, drinnen und als Fahrgast in Bus, Bahn und Taxi kein Schaden, Laden mit Stand „leer“ verkauft nicht,
+        // die Öffnungszeit kommt von der Wirtschaft – alles in einem Zug, ohne Rechenschritt dazwischen, und danach zurückgestellt
+        const vk = await p.evaluate(([i, id]) => { const X = window.__leben(), L = X.L, r = {}; __sprung(i); __lt.werktag(12); __lt.heil(); __lt.geld(5000); __schritt(1 / 30, 2); L.schaden(50, 'entwickler');
+          imAuto = karren[0]; r.auto = L.kaufe_verband().grund; imAuto = null;
+          X.Q.drin = { art: 'unterschlupf', id: 'S1', x: 0, y: 0, verbrannt: false }; r.drin = L.schaden(5, 'schlag').grund; X.Q.drin = null;
+          const mf = window.__mitfahren && window.__mitfahren(), sb = window.__strassenbahn && window.__strassenbahn(), tx = window.__taxi && window.__taxi();
+          for (const [n, o] of [['bus', mf && mf.M], ['bahn', sb && sb.M], ['taxi', tx && tx.T]]) { if (!o || !('fahrt' in o) || o.fahrt) { r[n] = 'Fall leer'; continue; } o.fahrt = { bus: {} }; r[n] = L.schaden(5, 'schlag').grund; o.fahrt = null; }
+          const be = window.__betriebe && window.__betriebe(), S = be && be.b && be.b.S && be.b.S.get(id);
+          if (!S || S.stand !== 'offen') r.leer = 'Fall leer'; else { S.stand = 'leer'; r.leer = L.kaufe_verband().grund; S.stand = 'offen'; }
+          const wi = window.__wirtschaft && window.__wirtschaft(), alt = wi && wi.w && wi.w.offen;
+          if (!alt) r.wirtschaft = 'Fall leer'; else { wi.w.offen = () => false; r.wirtschaft = L.kaufe_verband().grund; delete wi.w.offen; r.wirtschaft_zurueck = wi.w.offen === alt; }
+          const q = L.kaufe_verband(); r.danach = q.ok ? L.leben : JSON.stringify(q); return r; }, [ap[0], A.id]);
+        console.log('Verknüpfung der Seite:', JSON.stringify(vk));
+        if (vk.auto !== 'im_auto' || vk.drin !== 'drin' || vk.bus !== 'fahrgast' || vk.bahn !== 'fahrgast' || vk.taxi !== 'fahrgast' || vk.leer !== 'kein_offener_laden' || vk.wirtschaft !== 'kein_offener_laden' || !vk.wirtschaft_zurueck || vk.danach !== 50 + SOLL.verband_plus) f.push('Verknüpfung der Seite: ' + JSON.stringify(vk));
       }
     }
   }

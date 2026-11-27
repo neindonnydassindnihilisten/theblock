@@ -13,13 +13,13 @@ const A_ = process.argv, MUT = A_.includes('--mutation');
 const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(ROOT, 'src/k3/leben.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['L1 Schaden und Stufen', 'L2 Sturz', 'L3 Angefahren', 'L4 Verletzt', 'L5 Tod', 'L6 Krankenhaus und Entlassung', 'L7 Behandlung', 'L8 Verband', 'L9 Essen', 'L10 Zustände, Gleichlauf, Langlauf'];
+const PRUEF = ['L1 Schaden und Stufen', 'L2 Sturz', 'L3 Angefahren', 'L4 Verletzt', 'L5 Tod', 'L6 Krankenhaus und Entlassung', 'L7 Behandlung', 'L8 Verband', 'L9 Essen', 'L10 Zustände, Gleichlauf, Langlauf', 'L11 Befunde des zweiten Prüfers'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
   leben_max: 100, stufen: 6,
   stufe_bei: [[100, 6], [84, 6], [83, 5], [67, 5], [66, 4], [51, 4], [50, 3], [34, 3], [33, 2], [17, 2], [16, 1], [1, 1]],
   arten: ['sturz', 'auto', 'schlag', 'schuss', 'stich', 'entwickler'],
-  sturz: [[4, 0], [10, 20], [20, 50], [40, 95]], sturz_tod_ueber: 40, liegen_ab_m: 10, liegen_echt: 0.7,
+  sturz: [[4, 0], [10, 20], [20, 50], [40, 95]], sturz_tod_ueber: 40, liegen_ueber_m: 10, liegen_echt: 0.7,
   auto_kmh: [[10, 0], [30, 20], [50, 75], [65, 100]],
   verletzt_bis: 33, tempo_verletzt: 0.75,
   krankenhaus_s: 6 * 3600, laden_m: 8,
@@ -56,7 +56,7 @@ function welt(o = {}) {
   const W = new K3.Welt({ saat: o.saat ?? 5, uhr: { start: (o.tag ?? 0) * 86400 + (o.stunde ?? 12) * 3600 + (o.minute ?? 0) * 60 } });
   const T = { W, ev: [], schutz: null, auto: false, pleite: new Set(), inv: { waffen: [], ware: 0 } };
   T.G = new GM.Geld({ orte: JSON.parse(JSON.stringify(GO)) }); W.melde_an('geld', 'folgen', T.G); T.G.verbinde(W);
-  T.L = new LM.Leben({ daten: neueLD(), geld: o.ohneGeld ? null : T.G, inventar: () => T.inv, geschuetzt: () => T.schutz, im_auto: () => T.auto, offen: id => !T.pleite.has(id), regeln: o.regeln });
+  T.L = new LM.Leben({ daten: o.daten || neueLD(), geld: o.ohneGeld ? null : T.G, inventar: () => T.inv, geschuetzt: () => T.schutz, im_auto: () => T.auto, offen: id => !T.pleite.has(id), regeln: o.regeln });
   W.melde_an('leben', 'folgen', T.L); T.L.verbinde(W);
   W.spieler = { x: o.x ?? 100, y: o.y ?? 100, blick: 0, tempo: 0 };
   W.ereignisse.hoere(e => T.ev.push({ art: e.art, x: e.x, y: e.y, d: e.daten || {} }));
@@ -110,13 +110,13 @@ versuch(1, () => {
     const T = welt(), s = soll_sturz(h), r = T.L.sturz(h); n++;
     if (s === 0) { if (!r || r.ok !== false || r.grund !== 'kein_schaden' || T.L.leben !== 100) f.push(h + ' m: ' + JSON.stringify(r) + ' statt kein Schaden'); }
     else if (!r || !r.ok || r.schaden !== s || T.L.leben !== 100 - s) f.push(h + ' m: Schaden ' + (r && r.schaden) + ' statt ' + s);
-    // liegen: ab 10 m genau 0,7 echte Sekunden (nur wer lebt)
-    const soll_liegt = h >= SOLL.liegen_ab_m && s < 100, N = Math.round(SOLL.liegen_echt * SOLL.runden_je_s);
+    // liegen: ÜBER 10 m genau 0,7 echte Sekunden (nur wer lebt) – bewegung.md 3.4 „über 10 m“; bei genau 10 m nicht (zweiter Prüfer Lauf 2, Befund 4)
+    const soll_liegt = h > SOLL.liegen_ueber_m && s < 100, N = Math.round(SOLL.liegen_echt * SOLL.runden_je_s);
     if (soll_liegt) {
       if (T.L.tempo_faktor() !== 0) f.push(h + ' m: liegt nicht');
       runden(T, N - 1); if (T.L.tempo_faktor() !== 0) f.push(h + ' m: steht nach ' + (N - 1) + ' Runden schon');
       runden(T, 2); if (T.L.tempo_faktor() === 0) f.push(h + ' m: liegt nach ' + (N + 1) + ' Runden noch');
-    } else if (s < 100 && T.L.tempo_faktor() === 0) f.push(h + ' m: liegt, obwohl unter ' + SOLL.liegen_ab_m + ' m');
+    } else if (s < 100 && T.L.tempo_faktor() === 0) f.push(h + ' m: liegt, obwohl nicht über ' + SOLL.liegen_ueber_m + ' m');
     if (s > 0 && s < 100) { runden(T, 2); const e = evs(T, 'spieler_verletzt'); if (e.length !== 1 || e[0].d.art !== 'sturz') f.push(h + ' m: Ereignis fehlt oder Art falsch'); }
   }
   for (const h of [-3, NaN, 'hoch']) { const T = welt(), r = T.L.sturz(h); if (!r || r.ok !== false || T.L.leben !== 100) f.push('sturz(' + h + ') nicht abgewiesen'); }
@@ -124,7 +124,7 @@ versuch(1, () => {
   const T = welt(); let k = 0; while (T.L.leben > 0 && k < 50) { T.L.sturz(10); k++; }
   if (k !== Math.ceil(100 / soll_sturz(10))) f.push('Stürze aus 10 m bis zum Tod: ' + k);
   MESS.push('Stürze aus 10 m bis zum Tod ' + k);
-  pruef(PRUEF[1], f, n + ' Fallhöhen (Knicke, dazwischen, knapp daneben, über 40 m tödlich), Liegen ab 10 m genau 0,7 s');
+  pruef(PRUEF[1], f, n + ' Fallhöhen (Knicke, dazwischen, knapp daneben, über 40 m tödlich), Liegen über 10 m genau 0,7 s (bei genau 10 m nicht)');
 });
 
 // ---------- L3 Angefahren ----------
@@ -410,9 +410,9 @@ versuch(9, () => {
     const Y = LM.verknuepfe({ W: new K3.Welt({}), TX: { fahrt: { taxi: {} } }, daten: neueLD() }); q = Y.schaden(100, 'schuss'); if (q.ok || q.grund !== 'fahrgast') f.push('Verknüpfung: Schaden als Fahrgast im Taxi ' + JSON.stringify(q));
     const Z = LM.verknuepfe({ W: new K3.Welt({}), MT: { fahrt: { bus: {} } }, daten: neueLD() }); q = Z.schaden(100, 'schuss'); if (q.ok || q.grund !== 'fahrgast') f.push('Verknüpfung: Schaden als Fahrgast in der Bahn ' + JSON.stringify(q));
     // Pleite kommt von Betriebe (Stand des Ladens), im Auto vom Rückruf der Seite
-    { const Be = { S: new Map([[APO.id, { stand: 'pleite' }]]) }, W2 = new K3.Welt({ uhr: { start: 12 * 3600 } }), G2 = new GM.Geld({ orte: JSON.parse(JSON.stringify(GO)) }); W2.melde_an('geld', 'folgen', G2); G2.verbinde(W2);
+    { const Be = { S: new Map([[APO.id, { stand: 'leer' }]]) }, W2 = new K3.Welt({ uhr: { start: 12 * 3600 } }), G2 = new GM.Geld({ orte: JSON.parse(JSON.stringify(GO)) }); W2.melde_an('geld', 'folgen', G2); G2.verbinde(W2);
       let auto = false; const V = LM.verknuepfe({ W: W2, G: G2, Be, daten: neueLD(), im_auto: () => auto }); V.schaden(50, 'schlag'); W2.spieler.x = APO.x; W2.spieler.y = APO.y;
-      q = V.kaufe_verband(); if (q.ok || q.grund !== 'kein_offener_laden') f.push('Verknüpfung: Verband im Pleite-Laden ' + JSON.stringify(q));
+      q = V.kaufe_verband(); if (q.ok || q.grund !== 'kein_offener_laden') f.push('Verknüpfung: Verband im Laden mit Stand „leer“ (Pleite, betriebe.js) ' + JSON.stringify(q));
       Be.S.get(APO.id).stand = 'offen'; auto = true; q = V.kaufe_verband(); if (q.ok || q.grund !== 'im_auto') f.push('Verknüpfung: Verband im Auto ' + JSON.stringify(q));
       auto = false; q = V.kaufe_verband(); if (!q.ok || V.leben !== 75) f.push('Verknüpfung: Verband im offenen Laden ' + JSON.stringify(q)); }
     if (G.W.systeme.filter(s => s.name === 'leben').length !== 1 || G.W.systeme.find(s => s.name === 'leben').stufe !== 'folgen') f.push('Verknüpfung: nicht als „leben“ in Stufe folgen angemeldet'); }
@@ -485,6 +485,128 @@ versuch(9, () => {
     if (JSON.stringify(p[0]) !== JSON.stringify(p[1])) f.push('Probelauf nicht gleich'); if (p[0].tode !== 1 || p[0].entlassen !== 1 || p[0].geheilt !== 3 || p[0].leben !== SOLL.leben_max || p[0].waffen !== 0 || p[0].bar !== 0 || p[0].x !== KH.x) f.push('Probelauf: ' + JSON.stringify(p[0]));
     if (!MUT && !A_.includes('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/leben-probelauf.json'), JSON.stringify(p[0]) + '\n'); } else f.push('kein Probelauf');
   pruef(PRUEF[9], f, 'geschützt in Gewahrsam, drinnen, als Fahrgast (auch über die Verknüpfung der Probe); Prüfsumme ' + s1 + ' zweimal; Polizei I/II mit und ohne Leben gleich; Langlauf ' + LL.tage + ' Spieltage; ' + SOLL.unberuehrt.length + ' Dateien wie ' + SOLL.sha1_von + '; Probelauf ' + (p ? p[0].summe : '–'));
+});
+
+// ---------- L11 Befunde des zweiten Prüfers (Lauf 2, 27.11.2026): je grüner Fehlervariante ein Fall ----------
+versuch(10, () => {
+  const f = []; let n = 0;
+  const eig = (o = {}) => { const d = neueLD(); d.krankenhaus.x = 1000; d.krankenhaus.y = 1000; if (o.apotheken) d.apotheken = o.apotheken; if (o.essen) d.essen = o.essen; return d; };
+  const AUF = () => JSON.parse(JSON.stringify(APO.auf));
+  // (a) Liegen endet mit dem Tod, und ein tödlicher Sturz legt niemanden hin: nach der Entlassung geht die Figur sofort
+  for (const [nm, tu] of [['Tod im Liegen', T => { T.L.sturz(12); if (T.L.tempo_faktor() !== 0) f.push('Tod im Liegen: Fall leer (liegt nicht)'); T.L.schaden(100, 'schuss'); }], ['tödlicher Sturz', T => { T.L.sturz(50); }]]) {
+    const T = welt(); tu(T); n++; if (!T.L.krankenhaus) { f.push(nm + ': Fall leer (nicht tot)'); continue; }
+    T.W.uhr.t = T.L.krankenhaus.bis; runden(T, 2);
+    if (T.L.krankenhaus || T.L.tempo_faktor() !== 1) f.push(nm + ': nach der Entlassung Tempo ' + T.L.tempo_faktor());
+  }
+  // (b) Daten der Ereignisse; Tempo des Spielers beim Tod; im Krankenhaus bleibt der Spieler am Krankenhaus-Punkt; Entlassung dort, mit der Zeit des Todes
+  { const T = welt({ stunde: 9 }); an(T, { x: 300, y: 400 }); T.L.sturz(7); runden(T, 2); T.L.angefahren(50 / 3.6); runden(T, 2); n++;
+    const v = evs(T, 'spieler_verletzt'); if (v.length !== 2 || v[0].d.hoehe !== 7 || v[1].d.kmh !== 50) f.push('Ereignisdaten Sturz/angefahren: ' + JSON.stringify(v.map(e => e.d)));
+    T.W.spieler.tempo = 5; const t1 = T.W.uhr.t, q = T.L.schaden(100, 'schuss'); if (!q.tot || T.W.spieler.tempo !== 0) f.push('Tempo des Spielers gleich nach dem Tod: ' + T.W.spieler.tempo); runden(T, 2);
+    const tot = evs(T, 'spieler_tot'); if (tot.length !== 1 || tot[0].d.bis !== t1 + SOLL.krankenhaus_s || tot[0].x !== 300 || tot[0].y !== 400) f.push('Ereignis Tod: ' + JSON.stringify(tot));
+    if (evs(T, 'spieler_verletzt').length !== 2) f.push('der tödliche Treffer meldet auch „verletzt“ (' + evs(T, 'spieler_verletzt').length + ')');
+    an(T, { x: 500, y: 500 }); T.W.spieler.tempo = 3; runden(T, 1); if (T.W.spieler.x !== KH.x || T.W.spieler.y !== KH.y || T.W.spieler.tempo !== 0) f.push('im Krankenhaus versetzt: Spieler bei ' + T.W.spieler.x + '/' + T.W.spieler.y);
+    an(T, { x: 500, y: 500 }); T.W.uhr.t = T.L.krankenhaus ? T.L.krankenhaus.bis : 0; runden(T, 2);
+    const en = evs(T, 'spieler_entlassen'); if (en.length !== 1 || en[0].d.seit !== t1 || en[0].x !== KH.x || en[0].y !== KH.y || T.W.spieler.x !== KH.x || T.W.spieler.y !== KH.y) f.push('Entlassung versetzt: ' + JSON.stringify(en) + ' Spieler ' + T.W.spieler.x + '/' + T.W.spieler.y); }
+  // (c) genau 8 m zählt noch (Orte auf ganzen Metern, damit die Rechnung genau 8 ergibt)
+  { const A = [{ id: 'A1', art: 'apotheke', x: 2000, y: 2000, auf: AUF() }], T = welt({ daten: eig({ apotheken: A }) }); setze(T, 40); gib(T, 500); n++;
+    an(T, { x: 1000, y: 1008 }); let r = T.L.behandeln(); if (!r.ok) f.push('Behandlung bei genau 8 m: ' + JSON.stringify(r));
+    setze(T, 40); an(T, { x: 2008, y: 2000 }); r = T.L.kaufe_verband(); if (!r.ok) f.push('Verband bei genau 8 m: ' + JSON.stringify(r)); }
+  // (d) die Rückgabe nennt, was wirklich dazukam
+  { const T = welt({ stunde: 12 }); gib(T, 500); setze(T, 46); an(T, KH); let r = T.L.behandeln(); if (!r.ok || r.um !== 54) f.push('Behandlung von 46: um ' + r.um); n++;
+    setze(T, 90); an(T, APO); r = T.L.kaufe_verband(); if (!r.ok || r.um !== 10) f.push('Verband bei 90: um ' + r.um);
+    setze(T, 95); an(T, IMB); r = T.L.iss(); if (!r.ok || r.um !== 5) f.push('Essen bei 95: um ' + r.um); }
+  // (e) ein abgelehnter Kauf ändert nichts (keine Kasse, nicht satt); Schwarzgeld zahlt Verband und Essen; die Kasse gehört dem Laden
+  { const T = welt({ stunde: 12 }); setze(T, 50); leer(T); an(T, APO); n++;
+    if (T.G.stand('kasse:' + APO.id) || T.G.stand('kasse:' + IMB.id) || bar(T).alle !== 0) f.push('Kauf ohne Geld: Fall leer (Kasse gibt es schon oder Geld da)');
+    let r = T.L.kaufe_verband(); if (r.ok || r.grund !== 'zu_wenig' || T.G.stand('kasse:' + APO.id)) f.push('abgelehnter Verband: ' + JSON.stringify(r) + ', Kasse angelegt ' + !!T.G.stand('kasse:' + APO.id));
+    an(T, IMB); r = T.L.iss(); if (r.ok || r.grund !== 'zu_wenig' || T.G.stand('kasse:' + IMB.id) || T.L.satt_bis !== 0) f.push('abgelehntes Essen: ' + JSON.stringify(r) + ', Kasse ' + !!T.G.stand('kasse:' + IMB.id) + ', satt ' + T.L.satt_bis);
+    gib(T, 20, 'w'); r = T.L.iss(); if (!r.ok || bar(T).w !== 1500) f.push('Essen mit Schwarzgeld nach der Ablehnung: ' + JSON.stringify(r));
+    let k = T.G.stand('kasse:' + IMB.id); if (!k || k.art !== 'kasse' || k.besitzer !== IMB.id || k.w !== SOLL.essen_pf) f.push('Kasse des Imbisses: ' + JSON.stringify(k));
+    an(T, APO); r = T.L.kaufe_verband(); if (!r.ok || bar(T).w !== 300) f.push('Verband mit Schwarzgeld: ' + JSON.stringify(r));
+    k = T.G.stand('kasse:' + APO.id); if (!k || k.art !== 'kasse' || k.besitzer !== APO.id || k.w !== SOLL.verband_pf) f.push('Kasse der Apotheke: ' + JSON.stringify(k));
+    if (geldok(T).length) f.push('Geld: ' + geldok(T)); }
+  // (f) Öffnungszeiten auf die Sekunde (nicht auf die Minute gerundet)
+  for (const [h, m, s_, auf] of [[6, 59, 30, false], [7, 0, 0, true], [18, 29, 30, true], [18, 30, 0, false]]) {
+    const T = welt(); setze(T, 50); gib(T, 50); an(T, APO); T.W.uhr.t = h * 3600 + m * 60 + s_; const r = T.L.kaufe_verband(); n++;
+    if (r.ok !== auf) f.push('Apotheke um ' + h + ':' + m + ':' + s_ + ': ' + JSON.stringify(r)); }
+  // (g) eine Wahrheit für Öffnungszeiten: die eigene Regel = die der Wirtschaft (alle Läden der Daten, dazu ein Laden über Mitternacht und einer ohne Zeiten), eine Woche in 7-Minuten-Schritten
+  { const W3 = require(path.join(ROOT, 'src/k3/wirtschaft.js')), wo = W3.Wirtschaft.prototype.offen, T = welt(); let ab = 0, auf_n = 0, nacht = 0; n++;
+    const zeiten = [...LD0.apotheken, ...LD0.essen].map(l => l.auf).concat([{ werktag: [1200, 1560], samstag: [1200, 1680], sonntag: null }, null]);
+    for (const auf of zeiten) for (let t = 0; t < 7 * 86400; t += 420) { T.W.uhr.t = t; const a = T.L.offen(auf), b = wo.call(null, { auf }, Math.floor(t / 86400), Math.floor((t % 86400) / 60)); if (a !== b) ab++; if (a) auf_n++; if (a && auf && auf.werktag && auf.werktag[1] > 1440 && (t % 86400) < 7200) nacht++; }
+    if (ab) f.push('Öffnungszeiten: ' + ab + ' Abweichungen von wirtschaft.js'); if (!auf_n || !nacht) f.push('Öffnungszeiten: Fall leer (offen ' + auf_n + ', nach Mitternacht ' + nacht + ')');
+    // ohne Zeiten ist ein Laden zu
+    const T2 = welt({ daten: eig({ apotheken: [{ id: 'A1', art: 'apotheke', x: 2000, y: 2000, auf: null }] }) }); setze(T2, 50); gib(T2, 50); an(T2, { x: 2000, y: 2000 }); const r = T2.L.kaufe_verband(); if (r.ok || r.grund !== 'kein_offener_laden') f.push('Laden ohne Zeiten verkauft: ' + JSON.stringify(r));
+    // ist der Kern der Wirtschaft übergeben, entscheidet er (mit den Zeiten des Ladens, Tag und Minute)
+    for (const [antw, tag, soll] of [[false, 0, false], [true, 6, true]]) { let sah = null; const W2 = new K3.Welt({ uhr: { start: tag * 86400 + 12 * 3600 + 30 } }), G2 = new GM.Geld({ orte: JSON.parse(JSON.stringify(GO)) }); W2.melde_an('geld', 'folgen', G2); G2.verbinde(W2);
+      const V = LM.verknuepfe({ W: W2, G: G2, Wi: { offen: (L, tg, mi) => { sah = [JSON.stringify(L.auf), tg, mi]; return antw; } }, daten: neueLD() }); V.schaden(50, 'schlag'); G2.schoepfe('sp:bar', 5000, 's', 'entwickler'); W2.spieler.x = APO.x; W2.spieler.y = APO.y;
+      const q = V.kaufe_verband(); if (q.ok !== soll || !sah || sah[0] !== JSON.stringify(APO.auf) || sah[1] !== tag || sah[2] !== 720) f.push('Öffnung über die Wirtschaft (Antwort ' + antw + ', Tag ' + tag + '): ' + JSON.stringify(q) + ' gesehen ' + JSON.stringify(sah)); } }
+  // (h) zwei Läden in 8 m: der nähere; bei gleichem Abstand die kleinere Kennung – in beiden Reihenfolgen der Liste
+  { const L_ = (id, x, y) => ({ id, art: 'apotheke', x, y, auf: AUF() }); n++;
+    for (const [nm, liste, soll] of [['näher, hinten in der Liste', [L_('B1', 2000, 2005), L_('B2', 2000, 2003)], 'B2'], ['näher, vorn', [L_('B2', 2000, 2003), L_('B1', 2000, 2005)], 'B2'], ['gleich weit, größere zuerst', [L_('B2', 2003, 2000), L_('B1', 1997, 2000)], 'B1'], ['gleich weit, kleinere zuerst', [L_('B1', 1997, 2000), L_('B2', 2003, 2000)], 'B1']]) {
+      const T = welt({ daten: eig({ apotheken: liste }), stunde: 12 }); setze(T, 50); gib(T, 50); an(T, { x: 2000, y: 2000 }); const r = T.L.kaufe_verband(); if (!r.ok || r.laden !== soll) f.push('zwei Läden (' + nm + '): ' + JSON.stringify(r) + ' statt ' + soll); } }
+  // (i) Zähler: Treffer und Ablehnungen
+  { const A = welt(), B = welt(); A.L.schaden(2, 'schlag'); B.L.schaden(1, 'schlag'); B.L.schaden(1, 'schlag'); n++;
+    if (A.L.leben !== B.L.leben) f.push('Zähler Treffer: Fall leer'); if (A.L.z.schaden !== 1 || B.L.z.schaden !== 2) f.push('Zähler Treffer: ' + A.L.z.schaden + ' / ' + B.L.z.schaden); if (A.L.zustand().join() === B.L.zustand().join()) f.push('Zustand merkt die Zahl der Treffer nicht');
+    const C = welt(); C.L.schaden(0, 'schlag'); C.L.schaden(5, 'unsinn'); C.L.behandeln(); if (C.L.z.abgewiesen !== 3) f.push('Zähler Ablehnungen: ' + C.L.z.abgewiesen + ' statt 3'); }
+  // (j) Verknüpfung: ein Laden, den Betriebe nicht kennt, verkauft; der Stand „leer“ (so heißt die Pleite in betriebe.js) nicht; Regeln des Aufrufers gelten
+  { const mk = (Be, regeln) => { const W2 = new K3.Welt({ uhr: { start: 12 * 3600 } }), G2 = new GM.Geld({ orte: JSON.parse(JSON.stringify(GO)) }); W2.melde_an('geld', 'folgen', G2); G2.verbinde(W2); const V = LM.verknuepfe({ W: W2, G: G2, Be, daten: neueLD(), regeln }); V.schaden(50, 'schlag'); G2.schoepfe('sp:bar', 5000, 's', 'entwickler'); W2.spieler.x = APO.x; W2.spieler.y = APO.y; return V; }; n++;
+    const BST = require(path.join(ROOT, 'src/k3/betriebe.js')), bq = fs.readFileSync(path.join(ROOT, 'src/k3/betriebe.js'), 'utf8'); if (!/stand: 'offen'|stand = 'offen'|stand === 'offen'/.test(bq) || !/'leer'/.test(bq) || !BST) f.push('betriebe.js kennt die Stände „offen“ und „leer“ nicht mehr (F58)');
+    let q = mk({ S: new Map() }).kaufe_verband(); if (!q.ok) f.push('Laden ohne Eintrag bei Betriebe verkauft nicht: ' + JSON.stringify(q));
+    q = mk({ S: new Map([[APO.id, { stand: 'leer' }]]) }).kaufe_verband(); if (q.ok || q.grund !== 'kein_offener_laden') f.push('Laden mit Stand „leer“ verkauft: ' + JSON.stringify(q));
+    const V = mk(null, { verband_plus: 30 }); q = V.kaufe_verband(); if (!q.ok || V.leben !== 80) f.push('Regeln über die Verknüpfung: Leben ' + V.leben + ' statt 80');
+    const T = welt({ regeln: { essen_plus: 12 }, stunde: 12 }); setze(T, 50); gib(T, 50); an(T, IMB); T.L.iss(); if (T.L.leben !== 62) f.push('Regeln des Aufrufers: Leben ' + T.L.leben + ' statt 62'); }
+  // (k) satt auf die Sekunde: gegessen um 12:00:30 → satt bis 14:00:30
+  { const T = welt({ stunde: 12 }); T.W.uhr.t += 30; const t0 = T.W.uhr.t; setze(T, 50); gib(T, 50); an(T, IMB); const r = T.L.iss(); n++;
+    if (!r.ok || r.satt_bis !== t0 + SOLL.satt_s) f.push('satt bis ' + (r && r.satt_bis) + ' statt ' + (t0 + SOLL.satt_s));
+    T.W.uhr.t = t0 + SOLL.satt_s - 1; let q = T.L.iss(); if (q.ok || q.grund !== 'satt') f.push('eine Sekunde vor satt-Ende: ' + JSON.stringify(q)); T.W.uhr.t = t0 + SOLL.satt_s; q = T.L.iss(); if (!q.ok) f.push('am satt-Ende: ' + JSON.stringify(q)); }
+  // (l) angefahren mit krummem Tempo: erst rechnen, dann runden
+  for (const kmh of [40.4, 44.6, 12.3]) { const T = welt(), r = T.L.angefahren(kmh / 3.6), s = soll_auto(kmh); n++; if (!r.ok || r.schaden !== s) f.push('angefahren mit ' + kmh + ' km/h: ' + (r && r.schaden) + ' statt ' + s); }
+  // (m) im Liegen kein Heilen (Regel Lauf 2); nach dem Aufstehen wieder
+  { const T = welt({ stunde: 12 }); gib(T, 500); setze(T, 60); T.L.sturz(12); n++; if (T.L.tempo_faktor() !== 0) f.push('Heilen im Liegen: Fall leer');
+    for (const [nm, o, fn] of [['Behandlung', KH, () => T.L.behandeln()], ['Verband', APO, () => T.L.kaufe_verband()], ['Essen', IMB, () => T.L.iss()]]) { an(T, o); const q = fn(); if (q.ok || q.grund !== 'liegt') f.push(nm + ' im Liegen: ' + JSON.stringify(q)); }
+    runden(T, Math.round(SOLL.liegen_echt * SOLL.runden_je_s) + 1); an(T, APO); const q = T.L.kaufe_verband(); if (!q.ok) f.push('Verband nach dem Aufstehen: ' + JSON.stringify(q)); }
+  // (n) ohne Krankenhaus in den Daten startet der Kern nicht (statt beim Tod halb zu buchen)
+  for (const d of [undefined, { krankenhaus: null, apotheken: [], essen: [] }, { krankenhaus: { x: 'a', y: 3 }, apotheken: [], essen: [] }]) { let wirft = false; n++; try { new LM.Leben({ daten: d }); } catch (e) { wirft = /Krankenhaus/.test(String(e.message)); } if (!wirft) f.push('Kern startet ohne Krankenhaus: ' + JSON.stringify(d)); }
+  // (o) Uhr zurückgestellt: die Fristen wandern mit (Krankenhaus 6 Spielstunden, satt 2) – beidseitig
+  { const T = welt({ stunde: 20 }); T.L.schaden(100, 'schuss'); runden(T, 2); uhr(T, 0, 8); runden(T, 1); n++;
+    const rest = T.L.krankenhaus ? T.L.krankenhaus.bis - T.W.uhr.t : -1; if (rest < SOLL.krankenhaus_s - 120 || rest > SOLL.krankenhaus_s) f.push('Uhr zurück im Krankenhaus: Rest ' + rest + ' s statt rund ' + SOLL.krankenhaus_s);
+    T.W.uhr.t += SOLL.krankenhaus_s - 200; runden(T, 1); if (!T.L.krankenhaus) f.push('Uhr zurück: zu früh entlassen'); T.W.uhr.t += 300; runden(T, 1); if (T.L.krankenhaus) f.push('Uhr zurück: nicht entlassen');
+    const E = welt({ stunde: 13 }); setze(E, 50); gib(E, 50); an(E, IMB); E.L.iss(); runden(E, 2); uhr(E, 0, 11); runden(E, 1);
+    const rs = E.L.satt_bis - E.W.uhr.t; if (rs < SOLL.satt_s - 120 || rs > SOLL.satt_s) f.push('Uhr zurück, satt: Rest ' + rs + ' s statt rund ' + SOLL.satt_s); }
+  // (p) Tod OHNE laufende Fahndung, aber mit offener Tat, Zeuge unterwegs und Laden-Anruf: alles zur Ruhe; Polizei II vergisst, wen sie sah
+  const lauf = (stirbt, gleiche_runde) => {
+    const G = gesamtwelt({ saat: 27 }), L = G.D.k3p2.klamotten[0];
+    for (const u of G.P.einheiten) u.zustand = 'streife';
+    G.W.spieler.x = L.x + 300; G.W.spieler.y = L.y;
+    const ueberfall = () => G.W.ereignisse.melde('ueberfall_laden', { x: L.x, y: L.y, reichweite: 40, dauer: 60, von: 'betriebe', daten: { laden: L.id } });
+    if (!gleiche_runde) { ueberfall(); for (let i = 0; i < 3; i++) G.W.schritt();
+      const Talt = G.P.tat({ nr: 'leben-l11-alt', art: 'raub_passant', x: G.W.spieler.x + 50, y: G.W.spieler.y, daten: {} }); G.P.neuer_melder(778, Talt.key, true, { x: G.W.spieler.x + 200, y: G.W.spieler.y }); }
+    G.Q.dran = 2; G.Q.nah.set('S1', 1); G.Q.sah.set('S1', G.W.uhr.t);
+    const vor = { stufe: G.P.fahndung.stufe, offen: [...G.P.taten.values()].filter(T => !T.gemeldet).length, melder: G.P.melder.size, laden: G.P.laden.length }, zl0 = G.P.z.laden, f0 = G.P.z.fahndungen;
+    if (gleiche_runde) ueberfall();
+    if (stirbt) G.L.schaden(100, 'schuss');
+    const nach = { offen: [...G.P.taten.values()].filter(T => !T.gemeldet).length, melder: G.P.melder.size, laden: G.P.laden.length, dran: G.Q.dran, nah: G.Q.nah.size, sah: G.Q.sah.size };
+    let max = 0, fest = 0, kh_ende = 0; G.W.ereignisse.hoere(() => fest++, ['festnahme']);
+    for (let i = 0; i < 600; i++) { G.W.schritt(); max = Math.max(max, G.P.fahndung.stufe); if (stirbt && !G.L.krankenhaus) kh_ende++; }
+    return { vor, nach, max, fest, kh_ende, anrufe: G.P.z.laden - zl0, fahndungen: G.P.z.fahndungen - f0 };
+  };
+  { const a = lauf(true, false), b = lauf(false, false); n++;
+    if (a.vor.stufe !== 0 || !a.vor.offen || !a.vor.melder || !a.vor.laden) f.push('Tod ohne Fahndung: Fall leer ' + JSON.stringify(a.vor));
+    if (!b.max || !b.anrufe) f.push('Tod ohne Fahndung: Vergleich leer (ohne Tod Stufe ' + b.max + ', Anrufe ' + b.anrufe + ')');
+    if (a.nach.offen !== 0) f.push('nach dem Tod noch ' + a.nach.offen + ' ungemeldete Taten'); if (a.nach.melder !== 0) f.push('nach dem Tod noch ' + a.nach.melder + ' Melder'); if (a.nach.laden !== 0) f.push('nach dem Tod noch ' + a.nach.laden + ' Laden-Anrufe offen');
+    if (a.nach.dran !== 0 || a.nach.nah !== 0 || a.nach.sah !== 0) f.push('Polizei II weiß nach dem Tod noch: ' + JSON.stringify(a.nach));
+    if (a.max !== 0 || a.anrufe !== 0 || a.fest !== 0 || a.fahndungen !== 0) f.push('nach dem Tod ohne Fahndung: Stufe bis ' + a.max + ', Anrufe ' + a.anrufe + ', Festnahmen ' + a.fest + ', Fahndungen ' + a.fahndungen);
+    // die Tat kommt in derselben Runde wie der Tod bei der Polizei an (ihr Ereignis wirkt erst in der nächsten Runde): keine Fahndung auf einen, der im Krankenhaus liegt
+    const c = lauf(true, true), d = lauf(false, true);
+    if (!d.max || !d.anrufe) f.push('Tat in der Runde des Todes: Vergleich leer (ohne Tod Stufe ' + d.max + ', Anrufe ' + d.anrufe + ')');
+    if (c.kh_ende) f.push('Tat in der Runde des Todes: Fall leer (schon entlassen)');
+    if (c.max !== 0 || c.anrufe !== 0 || c.fest !== 0 || c.fahndungen !== 0) f.push('Tat in der Runde des Todes: Fahndung Stufe bis ' + c.max + ', Anrufe ' + c.anrufe + ', Festnahmen ' + c.fest + ', Fahndungen ' + c.fahndungen); }
+  // (q) lehnt geld.js die Buchung ab, obwohl das Geld reicht (Preis 0 in Regeln oder Daten), wird nicht geheilt und nichts verschenkt
+  { const T = welt({ regeln: { verband: 0 }, stunde: 12 }); setze(T, 50); gib(T, 50); an(T, APO); const b0 = bar(T).alle; let r = T.L.kaufe_verband(); n++;
+    if (r.ok || r.grund !== 'buchung' || T.L.leben !== 50 || bar(T).alle !== b0) f.push('Verband mit Preis 0: ' + JSON.stringify(r) + ', Leben ' + T.L.leben);
+    const E = [{ id: 'E1', art: 'imbiss', x: 2000, y: 2000, auf: JSON.parse(JSON.stringify(IMB.auf)), preis: 0 }], T2 = welt({ daten: eig({ essen: E }), stunde: 12 }); setze(T2, 50); gib(T2, 50); an(T2, { x: 2000, y: 2000 });
+    r = T2.L.iss(); if (r.ok || r.grund !== 'buchung' || T2.L.leben !== 50 || T2.L.satt_bis !== 0) f.push('Essen mit Preis 0: ' + JSON.stringify(r) + ', Leben ' + T2.L.leben + ', satt ' + T2.L.satt_bis); }
+  pruef(PRUEF[10], f, n + ' Fälle: Liegen und Tod, Ereignisdaten, im Krankenhaus festgehalten, genau 8 m, Rückgaben, abgelehnter Kauf ändert nichts, Schwarzgeld, Öffnungszeiten wie wirtschaft.js (auf die Sekunde, über Mitternacht), zwei Läden, Zähler, Verknüpfung (Betriebe, Wirtschaft, Regeln), satt auf die Sekunde, krummes Tempo, im Liegen kein Heilen, kein Start ohne Krankenhaus, Uhr zurück, Tod ohne Fahndung und Tat in der Runde des Todes');
 });
 
 log('Gemessen: ' + MESS.join(' · '));

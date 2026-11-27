@@ -5,13 +5,16 @@
 // Rückrufe geschuetzt() (Gewahrsam, drinnen, Fahrgast), im_auto(), offen(id) (Laden nach einer Pleite).
 // Vorbilder: GTA 3 (Tod als fester Ablauf: Krankenhaus, Waffen weg – re3-studie.md 8, R37), San Andreas (Essen gibt Leben – re3-studie.md 36), Fallhöhen aus bewegung.md 3.4.
 // Entscheidung 25.11.: beim Tod ist das Bargeld weg, Konto und Verstecke bleiben. Alle übrigen Zahlen: entschieden nach Vorschlag, 27.–28.11., kippbar (Bauzettel Abschnitt 4).
+// Lauf 2 (27.11.2026, Auftrag 2026-11-27-2107-ausbau-c), Befunde des zweiten Prüfers: Liegen erst ÜBER 10 m (bewegung.md 3.4) und in echter Zeit gezählt (keine eigene Runden-Zahl),
+// im Liegen kein Heilen, kein Topf nach abgelehntem Kauf, Öffnungszeiten wie die Wirtschaft (eine Wahrheit, wenn ihr Kern übergeben ist), die Fahndung bleibt aus, solange der Spieler im Krankenhaus liegt,
+// der Spieler bleibt dort am Krankenhaus-Punkt, Fristen wandern mit, wenn die Uhr zurückgestellt wird, ohne Krankenhaus in den Daten startet der Kern nicht.
 // Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
   const REGELN = {
     leben_max: 100, stufen: 6,
-    // Sturz: Fallhöhe in m → Schaden, dazwischen gerade Linie; über der letzten Höhe tödlich; ab liegen_ab_m bleibt die Figur liegen_s echte Sekunden liegen
-    sturz: [[4, 0], [10, 20], [20, 50], [40, 95]], liegen_ab_m: 10, liegen_s: 0.7,
+    // Sturz: Fallhöhe in m → Schaden, dazwischen gerade Linie; über der letzten Höhe tödlich; über liegen_ueber_m bleibt die Figur liegen_s echte Sekunden liegen (bewegung.md 3.4: „über 10 m“)
+    sturz: [[4, 0], [10, 20], [20, 50], [40, 95]], liegen_ueber_m: 10, liegen_s: 0.7,
     // angefahren: Tempo des Autos in km/h → Schaden, dazwischen gerade Linie
     auto: [[10, 0], [30, 20], [50, 75], [65, 100]],
     verletzt_stufe: 2, tempo_verletzt: 0.75,
@@ -22,7 +25,6 @@
     essen_plus: 10, satt_s: 2 * 3600
   };
   const ARTEN = ['sturz', 'auto', 'schlag', 'schuss', 'stich', 'entwickler'];
-  const RUNDEN_JE_S = 30;
   const pf = dm => Math.round(dm * 100);
   const zahl = v => typeof v === 'number' && isFinite(v);
   // gerade Linie zwischen den Knicken einer Tabelle [[x, y], …]; unter dem ersten Knick der erste Wert, über dem letzten der letzte
@@ -34,10 +36,13 @@
 
   class Leben {
     constructor(o = {}) {
-      this.o = o; this.R = Object.assign({}, REGELN, o.regeln || {}); this.D = o.daten || { krankenhaus: null, apotheken: [], essen: [] };
+      this.o = o; this.R = Object.assign({}, REGELN, o.regeln || {}); this.D = o.daten || {};
+      // ohne Krankenhaus kein Tod mit Ende (verbindungen.md 2.12): dann startet der Kern nicht, statt später halb zu buchen
+      if (!this.D.krankenhaus || !zahl(this.D.krankenhaus.x) || !zahl(this.D.krankenhaus.y)) throw new Error('Leben: Krankenhaus fehlt in den Daten');
       this.G = o.geld || null; this.P = o.polizei || null;
       this.inventar = o.inventar || (() => null); this.geschuetzt = o.geschuetzt || (() => null); this.im_auto = o.im_auto || (() => false);
-      this.welt = null; this.runde = 0;
+      this.oeffnung = o.oeffnung || null; this.nach_tod = o.nach_tod || (() => {});
+      this.welt = null; this.runde = 0; this.echt = 0; this.t_alt = null;
       this.leben = this.R.leben_max; this.krankenhaus = null; this.liegt_bis = 0; this.satt_bis = 0;
       this.z = { schaden: 0, abgewiesen: 0, tode: 0, entlassen: 0, behandelt: 0, verbaende: 0, mahlzeiten: 0 };
     }
@@ -50,7 +55,7 @@
     // 6 Stufen (erfahrungen.md 2): Leben × 6 / 100, aufgerundet; 0 = tot
     stufe() { return Math.ceil(this.leben * this.R.stufen / this.R.leben_max); }
     verletzt() { return this.leben > 0 && this.stufe() <= this.R.verletzt_stufe; }
-    liegt() { return this.runde < this.liegt_bis; }
+    liegt() { return this.echt < this.liegt_bis - 1e-6; }
     // womit die Probe (später der Motor) das Tempo der Figur malnimmt: 0 im Krankenhaus und im Liegen, 0,75 verletzt, sonst 1
     tempo_faktor() { if (this.krankenhaus || this.liegt()) return 0; return this.verletzt() ? this.R.tempo_verletzt : 1; }
     // warum der Spieler gerade weder Schaden nimmt noch etwas tun kann: im Krankenhaus, sonst der Grund des Rückrufs (gewahrsam, drin, fahrgast)
@@ -71,7 +76,7 @@
       const T = this.R.sturz, b = hoehe > T[T.length - 1][0] ? this.R.leben_max : linie(T, hoehe);
       if (Math.round(b) < 1) return this.nein('kein_schaden');
       const r = this.schaden(b, 'sturz', { hoehe });
-      if (r.ok && !r.tot && hoehe >= this.R.liegen_ab_m) this.liegt_bis = this.runde + Math.round(this.R.liegen_s * RUNDEN_JE_S);
+      if (r.ok && !r.tot && hoehe > this.R.liegen_ueber_m) this.liegt_bis = this.echt + this.R.liegen_s;
       return r;
     }
     // tempo: Tempo des Autos in m/s
@@ -91,13 +96,7 @@
       const I = this.inventar(), weg = { waffen: I ? I.waffen.length : 0, ware: I ? I.ware : 0 };
       if (I) { I.waffen.length = 0; I.ware = 0; }
       // die Fahndung endet wie bei der Festnahme: alte Taten öffnen sie nicht neu, keine Melder mehr unterwegs, kein Anruf eines Ladens
-      const P = this.P;
-      if (P) {
-        for (const T of P.taten.values()) T.gemeldet = true;
-        for (const M of [...P.melder.values()]) P.ende_melder(M, 'nach_tod');
-        P.laden.length = 0;
-        if (P.fahndung.stufe) P.ende();
-      }
+      this.fahndung_aus();
       // Krankenhaus: der Spieler liegt dort bis zur Entlassung, die Welt weiß ihn vor der Tür
       const K = this.D.krankenhaus;
       this.leben = 0; this.liegt_bis = 0;
@@ -106,12 +105,34 @@
       this.z.tode++;
       this.melde('spieler_tot', { art, verloren, waffen: weg.waffen, ware: weg.ware, bis: this.krankenhaus.bis }, x, y);
     }
+    // Polizei I zur Ruhe wie bei der Festnahme (polizei2.js festnahme): Taten gelten als gemeldet, Melder enden, kein Laden ruft mehr an, die Fahndung endet;
+    // dazu vergisst Polizei II, wen sie gerade sah (Rückruf nach_tod). Läuft beim Tod und in jeder Runde im Krankenhaus – eine Tat, deren Ereignis erst
+    // in der Runde nach dem Tod bei der Polizei ankommt, öffnet so keine Fahndung auf einen, der im Krankenhaus liegt (zweiter Prüfer, Befund 8).
+    fahndung_aus() {
+      const P = this.P;
+      if (P) {
+        for (const T of P.taten.values()) T.gemeldet = true;
+        for (const M of [...P.melder.values()]) P.ende_melder(M, 'nach_tod');
+        P.laden.length = 0;
+        if (P.fahndung.stufe) P.ende();
+      }
+      this.nach_tod();
+    }
     entlasse() {
       const K = this.krankenhaus; this.krankenhaus = null; this.leben = this.R.leben_max; this.z.entlassen++;
       this.melde('spieler_entlassen', { seit: K.seit }, K.ort.x, K.ort.y);
     }
     // ---------- Heilen (nie von selbst) ----------
-    offen(auf) { if (!auf) return true; const t = this.jetzt(), tag = Math.floor(t / 86400) % 7, min = Math.floor((t % 86400) / 60), z = tag < 5 ? auf.werktag : tag === 5 ? auf.samstag : auf.sonntag; return !!z && min >= z[0] && min < z[1]; }
+    // Öffnungszeiten: dieselbe Regel wie die Wirtschaft (wirtschaft.js offen) – ist ihr Kern übergeben (Rückruf oeffnung), rechnet er; sonst dieselbe Regel hier:
+    // ohne Zeiten zu, Fenster des Tages, dazu das Fenster des Vortags über Mitternacht
+    offen(auf) {
+      const t = this.jetzt(), tag = Math.floor(t / 86400), mi = Math.floor((t % 86400) / 60);
+      if (this.oeffnung) return !!this.oeffnung(auf, tag, mi);
+      if (!auf) return false;
+      const typ = d => { const w = ((d % 7) + 7) % 7; return w < 5 ? 'werktag' : w === 5 ? 'samstag' : 'sonntag'; }, a = auf[typ(tag)], v = auf[typ(tag - 1)];
+      if (a && mi >= a[0] && mi < a[1]) return true;
+      return !!(v && v[1] > 1440 && mi < v[1] - 1440);
+    }
     // der nächste offene Laden der Liste bis laden_m vor der Tür (nicht nach einer Pleite); bei gleichem Abstand die kleinere Kennung
     naechster(liste) {
       const s = this.sp(); let b = null, bd = Infinity;
@@ -123,9 +144,11 @@
       }
       return b;
     }
-    // zu Fuß, nicht im Krankenhaus, in Gewahrsam, drinnen oder als Fahrgast
-    darf_handeln() { const g = this.gesperrt(); if (g) return g; if (this.im_auto()) return 'im_auto'; return null; }
+    // zu Fuß, nicht im Krankenhaus, in Gewahrsam, drinnen oder als Fahrgast, nicht im Liegen nach einem Sturz
+    darf_handeln() { const g = this.gesperrt(); if (g) return g; if (this.im_auto()) return 'im_auto'; if (this.liegt()) return 'liegt'; return null; }
     heile(um, wie, daten) { const vor = this.leben; this.leben = Math.min(this.R.leben_max, this.leben + um); this.melde('spieler_geheilt', Object.assign({ wie, um: this.leben - vor }, daten)); return this.leben - vor; }
+    // reicht das Bargeld (sauber und schwarz zusammen)? Vor jedem Kauf gefragt, damit ein abgelehnter Kauf nichts anlegt (keine Kasse aus dem Nichts)
+    reicht(b) { const B = this.G.stand('sp:bar'); return !!B && B.s + B.w >= b; }
     // Krankenhaus: rund um die Uhr, bar, das Geld geht nach auswärts (Träger); danach volles Leben
     behandeln() {
       const g = this.darf_handeln(); if (g) return this.nein(g);
@@ -143,8 +166,9 @@
       const L = this.naechster(this.D.apotheken); if (!L) return this.nein('kein_offener_laden');
       if (this.leben >= this.R.leben_max) return this.nein('gesund');
       if (!this.G) return this.nein('kein_geld');
-      const b = pf(this.R.verband); this.G.topf('kasse:' + L.id, 'kasse', L.id);
-      if (!this.G.bezahle('kasse:' + L.id, b, { grund: 'verband' })) return this.nein('zu_wenig');
+      const b = pf(this.R.verband); if (!this.reicht(b)) return this.nein('zu_wenig');
+      this.G.topf('kasse:' + L.id, 'kasse', L.id);
+      if (!this.G.bezahle('kasse:' + L.id, b, { grund: 'verband' })) return this.nein('buchung');
       const um = this.heile(this.R.verband_plus, 'verband', { laden: L.id, kosten: b }); this.z.verbaende++;
       return { ok: true, um, kosten: b, laden: L.id, leben: this.leben };
     }
@@ -155,33 +179,44 @@
       if (this.leben >= this.R.leben_max) return this.nein('gesund');
       if (this.jetzt() < this.satt_bis) return this.nein('satt');
       if (!this.G) return this.nein('kein_geld');
-      const b = pf(L.preis); this.G.topf('kasse:' + L.id, 'kasse', L.id);
-      if (!this.G.bezahle('kasse:' + L.id, b, { grund: 'essen' })) return this.nein('zu_wenig');
+      const b = pf(L.preis); if (!this.reicht(b)) return this.nein('zu_wenig');
+      this.G.topf('kasse:' + L.id, 'kasse', L.id);
+      if (!this.G.bezahle('kasse:' + L.id, b, { grund: 'essen' })) return this.nein('buchung');
       const um = this.heile(this.R.essen_plus, 'essen', { laden: L.id, kosten: b }); this.z.mahlzeiten++;
       this.satt_bis = this.jetzt() + this.R.satt_s;
       return { ok: true, um, kosten: b, laden: L.id, leben: this.leben, satt_bis: this.satt_bis };
     }
     // ---------- Spielschritt ----------
     schritt(dt, welt) {
-      this.welt = welt; this.runde++;
-      const K = this.krankenhaus;
-      if (K && welt.uhr.t >= K.bis - 1e-6) this.entlasse();
+      this.welt = welt; this.runde++; this.echt += dt;
+      const t = welt.uhr.t, K = this.krankenhaus;
+      // Fristen zählen nur vorwärts: wird die Uhr zurückgestellt (Entwickler-Knopf, Test), wandern Krankenhaus und satt mit
+      if (this.t_alt !== null && t < this.t_alt) { const d = this.t_alt + dt * (welt.uhr.tempo || 0) - t; if (K) { K.seit -= d; K.bis -= d; } if (this.satt_bis > 0) this.satt_bis -= d; }
+      this.t_alt = t;
+      if (K) {
+        // im Krankenhaus: der Spieler bleibt am Krankenhaus-Punkt (auch die Entlassung findet ihn dort), die Fahndung bleibt aus
+        const s = this.sp(); s.x = K.ort.x; s.y = K.ort.y; s.tempo = 0;
+        this.fahndung_aus();
+        if (t >= K.bis - 1e-6) this.entlasse();
+      }
     }
     pruefe() {
       return { leben_ausserhalb: Number.isInteger(this.leben) && this.leben >= 0 && this.leben <= this.R.leben_max ? 0 : 1,
         tot_ohne_krankenhaus: this.leben <= 0 && !this.krankenhaus ? 1 : 0, krankenhaus_mit_leben: this.krankenhaus && this.leben > 0 ? 1 : 0 };
     }
-    zustand() { const K = this.krankenhaus; return [this.leben, K ? 1 : 0, K ? K.bis : 0, Math.max(0, this.liegt_bis - this.runde), this.satt_bis, this.z.schaden, this.z.tode, this.z.entlassen, this.z.behandelt, this.z.verbaende, this.z.mahlzeiten]; }
+    zustand() { const K = this.krankenhaus; return [this.leben, K ? 1 : 0, K ? K.bis : 0, Math.round(Math.max(0, this.liegt_bis - this.echt) * 1000), this.satt_bis, this.z.schaden, this.z.tode, this.z.entlassen, this.z.behandelt, this.z.verbaende, this.z.mahlzeiten]; }
   }
 
   // Verknüpfung mit den übrigen Kernen – dieselbe für die Probe-Spieldatei und die Prüfung (F58): Gewahrsam und drinnen von Polizei II,
-  // Fahrgast von Mitfahren (Bus), Straßenbahn und Taxi, Pleite von Betriebe, Inventar von Polizei II. Meldet den Kern als „leben“ in Stufe folgen an.
+  // Fahrgast von Mitfahren (Bus), Straßenbahn und Taxi, Pleite von Betriebe, Inventar von Polizei II, Öffnungszeiten von der Wirtschaft (q.Wi). Meldet den Kern als „leben“ in Stufe folgen an.
   function verknuepfe(q) {
-    const Q = q.Q || null, Be = q.Be || null;
+    const Q = q.Q || null, Be = q.Be || null, Wi = q.Wi || null;
     const L = new Leben({ daten: q.daten, geld: q.G || null, polizei: q.P || null, regeln: q.regeln,
       inventar: () => (Q ? Q.inventar : null),
       geschuetzt: () => (Q && Q.gewahrsam ? 'gewahrsam' : Q && Q.drin ? 'drin' : (q.MB && q.MB.fahrt) || (q.MT && q.MT.fahrt) || (q.TX && q.TX.fahrt) ? 'fahrgast' : null),
       im_auto: q.im_auto || (() => false),
+      oeffnung: Wi ? (auf, tag, mi) => Wi.offen({ auf }, tag, mi) : null,
+      nach_tod: () => { if (Q) { Q.dran = 0; Q.nah.clear(); Q.sah.clear(); } },
       offen: id => { const s = Be && Be.S && Be.S.get(id); return !s || s.stand === 'offen'; } });
     q.W.melde_an('leben', 'folgen', L); L.verbinde(q.W);
     return L;
