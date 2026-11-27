@@ -391,15 +391,15 @@ function festnehmen(stufe, o = {}) { const [px, py] = quer(R0, D0, 4); const T =
   // Sichtungen: mit Polizei II genauso oft wie ohne (Streife 30 m, 1 s)
   const sichtz = mit => { const [px, py] = quer(R0, D0, 3); const T = welt({ ohneP2: !mit }); T.W.spieler = { x: px, y: py, blick: 0 }; fahnde(T, 1, px, py); const u = T.p.einheiten.find(u => u.art === 'streife'); T.p.stelle(u, R0, D0 - 30, { halt: true }); const s0 = T.p.z.sichtungen; echt(T, 1); return T.p.z.sichtungen - s0; };
   const sa = sichtz(true), sb = sichtz(false); if (sa !== sb || !sb) f.push('Sichtungen mit Polizei II ' + sa + ', ohne ' + sb); if (a.summe !== b.summe) f.push('Prüfsumme ' + a.summe + ' ≠ ' + b.summe); if (a.z !== c.z) f.push('Polizei I mit Polizei II anders als ohne'); if (!a.st) f.push('Gleichlauf ohne Fahndung (Fall leer)');
-  // AUSBAU-A (Paket A1, 27.11.2026): npc2.js gegen den Stand der Berichtigung „Schweigen als Zahl“ (1dce72d), die übrigen wie bisher
-  const STAND_A = { 'src/k3/npc2.js': '1dce72d' };
+  // AUSBAU-A (Paket A1, 27.11.2026): npc2.js gegen den Stand der Berichtigung „Schweigen als Zahl“ mit den Nachträgen aus Lauf 2 (0ce007d), die übrigen wie bisher
+  const STAND_A = { 'src/k3/npc2.js': '0ce007d' };
   for (const d of SOLL.unberuehrt) { const alt = cp.execSync('git show ' + (STAND_A[d] || SOLL.sha1_von) + ':' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== alt) f.push(d + ' geändert'); }
   if (!MUT) { const tmp = path.join(os.tmpdir(), 'polizei2-daten-frisch.json'); cp.execSync('python3 tools/karte3/polizei2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
     if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei2-daten.json'), 'utf8')) f.push('polizei2-daten.json nicht frisch'); }
   let pl = null; if (P2M.probelauf) { pl = [P2M.probelauf(K3, N3, PM, P2M, GM, Fuss, Blase, K3FD, ND, PD, PD2, GO, SN, BEL, LG.viertel), P2M.probelauf(K3, N3, PM, P2M, GM, Fuss, Blase, K3FD, ND, PD, PD2, GO, SN, BEL, LG.viertel)];
     if (pl[0].summe !== pl[1].summe) f.push('Probelauf ' + pl[0].summe + ' ≠ ' + pl[1].summe); if (!pl[0].festnahme) f.push('Probelauf ohne Festnahme: ' + JSON.stringify(pl[0]));
     if (!MUT && !A_.includes('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/polizei2-probelauf.json'), JSON.stringify(pl[0]) + '\n'); } else f.push('kein Probelauf');
-  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + a.summe + ' zweimal; Polizei I mit und ohne Polizei II gleich (' + a.st + ' Fahndung); ' + SOLL.unberuehrt.length + ' Dateien wie ' + SOLL.sha1_von + ' (npc2.js wie 1dce72d)' + '; Probelauf ' + (pl ? pl[0].summe : '–') + (f.length ? ': ' + kurz(f) : ''));
+  pruef(PRUEF[9], !f.length, 'Prüfsumme ' + a.summe + ' zweimal; Polizei I mit und ohne Polizei II gleich (' + a.st + ' Fahndung); ' + SOLL.unberuehrt.length + ' Dateien wie ' + SOLL.sha1_von + ' (npc2.js wie 0ce007d)' + '; Probelauf ' + (pl ? pl[0].summe : '–') + (f.length ? ': ' + kurz(f) : ''));
 }
 
 log('Gemessen (Festnahme, echte Sekunden ab Start): ' + MESS.join(' · '));

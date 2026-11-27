@@ -26580,6 +26580,21 @@
    "deutung": "AUSBAU-A. Vier kleine Punkte aus dem Schlussbericht der Gamedesign-Läufe (uebergabe-gamedesign.md 5.1 a, f; 4.3; 7), jeder nach dem dort markierten Vorschlag, kippbar: eine Zahl in betriebe.js (not_tage) mit neuer Messung über 12 Spielmonate; Schweigen als Zahl je Läufer in npc2.js, wenn die Obergrenze der Benannten erreicht ist; die 89 Gegenproben der Prüfung Polizei II frisch laufen lassen und Stellen nachführen; der Text des Sprungpunkts „Test: Polizei II – Wache“ nach dem Kern. Prüfung zuerst, Probe-Spieldatei der Spur dist/der-block-karte3-probe-a.html, Hauptspieldatei unverändert.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-27-2118-ausbau-a",
+   "zeit": "2026-11-27 21:18",
+   "eingetragen": "27.11.2026, 21:18",
+   "system": "offene-punkte",
+   "wortlaut": "Automatischer Ausbau-Lauf 2 der Spur A „Geld und Aufstieg“ (Plan docs/plan/ausbau-1127.md, Anweisung docs/plan/ausbau-lauf-a.md): Paket A1 „Offene Punkte 5.1 nach Vorschlag“ fertig machen (Gegenproben der geänderten Kerne, zweiter Prüfer, Befunde beheben, Abnahme), danach das nächste offene Paket (A2 Anstellung bei Läden und Betrieben, eigener Auftrag).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Lauf 1 (Auftrag 2026-11-27-1644-ausbau-a) brach nach Kern, Probe und Ladetest ab (Sperre verwaist, Herzschlag 17:08). Dieser Lauf lässt die Gegenproben npc2/betriebe ganz laufen, holt den zweiten Prüfer nach und behebt dessen Befunde (Prüfung zuerst). Eingetragen erst nach den ersten Änderungen des Laufs (ab 20:38) – Lehre LA4.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
