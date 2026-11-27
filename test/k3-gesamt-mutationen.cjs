@@ -3,6 +3,13 @@
 // Jede Mutation muss im selben Modus wie der Vergleichslauf mindestens eine Prüfung rot machen, die ohne Mutation grün ist.
 'use strict';
 module.exports = [
+  // ---------- Lauf 17: Spurwechsel beim Einsetzen (G12/P10, Bauzettel bauzettel-spurwechsel-gd.md) ----------
+  ['R01 Einsetzen prüft die eigene Spur statt der Zielspur', 'oepnv.js', 'const z = this.zielspur(q, q.steht ? null : this.weg_ab(b.K, q.abschnitt, q.stueck)),', 'const z = q,'],
+  ['R02 kein Spurwechsel beim Einsetzen', 'oepnv.js', "if (!w || !w.length) return q; const b0", "return q; const b0"],
+  ['R03 Zielspur an falscher Stelle (20 m weiter)', 'oepnv.js', "d: Math.min(s1.L.l - 1, q.d * s1.L.l / s0.L.l) });", "d: Math.min(s1.L.l - 1, q.d + 20) });"],
+  ['R04 Platz der eigenen Spur, Sicht der Zielspur (halber Stand vor Lauf 17)', 'oepnv.js', 'if (this.platz(z.seg, z.d, v)) { if (this.setze', 'if (this.platz(q.seg, q.d, v)) { if (this.setze'],
+  ['R06 Sicht der Zielspur im Schritt nicht geprüft', 'oepnv.js', 'if (z === q || !this.sieht_q(z)) {', 'if (true) {'],
+  ['R05 Spurwechsel in die falsche Spur', 'oepnv.js', "const s1 = V.seg.get('S' + s0.r + '_' + b0.von[1]); return", "const s1 = V.seg.get('S' + s0.r + '_' + s0.i); return"],
   // ---------- Lauf 15: Prüflücken (G12, Bauzettel bauzettel-feinabstimmung2-gd.md) ----------
   ['Q01 Messen: Meldung zur letzten Tat statt zur gemeldeten', 'gesamt.js', "t0 = this.zeit_nr.get(k);", "t0 = this.taten.length ? this.taten[this.taten.length - 1].t : undefined;"],
   ['Q02 Puffer verschiebt die Ankunft am Endhalt', 'oepnv.js', "const vor = b.puffer === q.runde + ':' + q.halt ? b.puffer_d || 0 : 0;", 'const vor = 0;'],
@@ -39,10 +46,10 @@ module.exports = [
   ['H03b Bus hält nur 30 s', 'oepnv.js', 'halten_s: 60,', 'halten_s: 30,'],
   ['H11 Sprung der Uhr als Verspätung', 'oepnv.js', '      if (t - b.halten.letzte > this.spielsek) { b.halten = null; return; }\n', ''],
   ['H12 nach dem Ende wächst die Verspätung weiter', 'oepnv.js', 'dt = Math.max(0, bis - H.letzte)', 'dt = Math.max(0, t - H.letzte)'],
-  ['H04 Halten beginnt auch im Blick', 'oepnv.js', 'this.z.gehalten++; } }\n        } else b.halten = null;', 'this.z.gehalten++; } } else if (!b.halten) b.halten = { seit: t, letzte: t };\n        } else b.halten = null;'],
+  ['H04 Halten beginnt auch im Blick', 'oepnv.js', 'this.z.gehalten++; } } }\n        } else b.halten = null;', 'this.z.gehalten++; } } } else if (!b.halten) b.halten = { seit: t, letzte: t };\n        } else b.halten = null;'],
   ['H05 im Blick nicht weiter gehalten', 'oepnv.js', 'if (abstand && this.darf_setzen(b, q)) {', 'if (abstand && this.darf_setzen(b, q) && (!this.sieht_q(q) || (b.halten = null))) {'],
   ['H06 Verspätung beim Halten nicht erhöht', 'oepnv.js', 'b.vsp += dt; this.z.gehalten_s += dt;', 'this.z.gehalten_s += dt;'],
-  ['H07 Platz nur an der Nase (platzFrei)', 'oepnv.js', 'if (this.platz(q.seg, q.d, v)) {', 'if (V.platzFrei(q.seg, q.d, v)) {'],
+  ['H07 Platz nur an der Nase (platzFrei)', 'oepnv.js', 'if (this.platz(z.seg, z.d, v)) {', 'if (V.platzFrei(z.seg, z.d, v)) {'],          // Lauf 17: Stelle auf die Zielspur nachgeführt
   ['H08 Halten nur fahrend, nicht am Halt', 'oepnv.js', ' else if (!b.halten) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }', ' else if (!b.halten && !q.steht) { b.halten = { seit: t, letzte: t }; this.z.gehalten++; }'],
   ['H09 fahrender Wagen nicht vor der Blase geschützt', 'oepnv.js', '        else a.steht = 0;', ''],
   ['H10 Halten im Gleiswechsel', 'strassenbahn.js', 'darf_setzen(b, q) { return q.steht || !b.K.halte[q.abschnitt].ankunft; }', 'darf_setzen(b, q) { return true; }'],
@@ -62,7 +69,7 @@ module.exports = [
   ['Z12 Messen: Taxi-Warten doppelt', 'gesamt.js', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 30) / 10 });', 'this.taxi.push({ echt_s: Math.round((this.runde - this.ruf.r0) * 10 / 15) / 10 });'],
   // ---------- Fehler in anderen Kernen, die erst zusammen auffallen ----------
   ['X01 Bus und Bahn erscheinen: nur die Nase außer Sicht (F75)', 'oepnv.js', 'sieht_q(q) {\n', 'sieht_q(q) { return this.sichtbar(V3lage(this, q));\n'],
-  ['X02 Bus: erscheinen ohne Sicht-Prüfung', 'oepnv.js', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (!q.steht || !this.sieht_q(q))) { const v = q.steht'],
+  ['X02 Bus: erscheinen ohne Sicht-Prüfung', 'oepnv.js', 'if (band && !this.sieht_q(q)) { const z = this.zielspur', 'if (band && (!q.steht || !this.sieht_q(q))) { const z = this.zielspur'],
   ['X03 Taxi zahlt in die falsche Kasse', 'taxi.js', "this.G.bezahle('kasse:taxi', pf, { grund: 'taxi' })", "this.G.bezahle('kasse:oepnv', pf, { grund: 'taxi' })"],
   ['X04 Laden meldet nach 1 statt 3 Spielminuten', 'polizei.js', 'laden_s: 180,', 'laden_s: 60,'],
   ['X05 Überfall bucht keine Beute', 'betriebe.js', "if (beute > 0) this.g.buche_schwarz(L.kasse, 'sp:bar', beute, 'ueberfall');", ''],

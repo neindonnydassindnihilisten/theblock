@@ -11,13 +11,13 @@ module.exports = [
   ['O2 Linie 2 ohne Versatz', 'versatz: { L1: 0, L2: 1200, L3: 2400 }', 'versatz: { L1: 0, L2: 0, L3: 2400 }'],
   ['O2 Umlauf nicht aufgerundet', 'n = Math.ceil(roh / R.takt)', 'n = Math.round(roh / R.takt)'],
   ['O3 Lage neben dem Weg', 'return { seg: q[0], d, x: p.x, y: p.y,', 'return { seg: q[0], d, x: p.x + 1, y: p.y,'],
-  ['O3 Puffer ohne Abzug des Halts', ': P.ab[i] - P.an[i]) - R.halt_s * this.spielsek;', ': P.ab[i] - P.an[i]);'],
+  ['O3 Puffer ohne Abzug des Halts', ': P.ab[i] - P.an[i]) - R.halt_s * this.spielsek, v0', ': P.ab[i] - P.an[i]), v0'],          // Lauf 17: Stelle nachgeführt (seit Lauf 15 nicht gefunden)
   ['O3 Verspätung darf negativ', 'b.vsp = Math.max(0, b.vsp - puffer);', 'b.vsp = b.vsp - puffer - 60;'],
   ['O4 erscheinen ab 60 m', 'erz_m: [110, 255],', 'erz_m: [60, 255],'],
   ['O4 erscheinen bis 300 m', 'erz_m: [110, 255],', 'erz_m: [110, 300],'],
   // Lauf 14: Stellen an den neuen Kern angepasst (eine Sicht-Prüfung für fahrend und stehend, Halten hinter Autos) – Absicht unverändert
-  ['O4 erscheinen im Blick', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (!q.steht || !this.sieht_q(q))) { const v = q.steht'],
-  ['O4 am Halt im Blick', 'if (band && !this.sieht_q(q)) { const v = q.steht', 'if (band && (q.steht || !this.sieht_q(q))) { const v = q.steht'],
+  ['O4 erscheinen im Blick', 'if (band && !this.sieht_q(q)) { const z = this.zielspur', 'if (band && (!q.steht || !this.sieht_q(q))) { const z = this.zielspur'],
+  ['O4 am Halt im Blick', 'if (band && !this.sieht_q(q)) { const z = this.zielspur', 'if (band && (q.steht || !this.sieht_q(q))) { const z = this.zielspur'],
   ['O4 entfernen im Blick', 'if (d > R.weg_m && !this.sieht_a(a)) { V.entferne(a);', 'if (d > 150) { V.entferne(a);'],
   ['O5 fährt vor Plan', 'if (b.halt !== null && t >= Math.max(b.t_an + R.halt_s * this.spielsek, b.ab_plan)) this.abfahrt(b, t);', 'if (b.halt !== null && t >= b.t_an + R.halt_s * this.spielsek) this.abfahrt(b, t);'],
   ['O5 Halt nicht festgehalten', 'if (b.halt !== null) { a.v = 0; a.d = b.hold_d; a.steht = 0;', 'if (b.halt !== null) { a.steht = 0;'],
@@ -25,7 +25,7 @@ module.exports = [
   ['O5 kein Rechts-Bogen', 'if (n.rechts !== null) w.push(n.rechts);', ''],
   ['O5 Ereignis am falschen Halt', "von: 'oepnv', daten: { bus: b.id, linie: K.id, halt: K.halte[i].id } });\n    }\n    ankunft", "von: 'oepnv', daten: { bus: b.id, linie: K.id, halt: K.halte[(i + 1) % K.plan.m].id } });\n    }\n    ankunft"],
   ['O6 Verspätung vergessen', 'else b.vsp = Math.max(0, (t - b.runde) - this.planzeit(K, a.abschnitt, a.seg, a.d));', 'else b.vsp = 0;'],
-  ['O6 Reststandzeit vergessen', 'if (b.halt !== null) b.vsp = Math.max(0, b.t_an + this.R.halt_s * this.spielsek - (b.runde + K.plan.ab[b.halt]));', 'if (b.halt !== null) b.vsp = 0;'],
+  ['O6 Reststandzeit vergessen', 'if (b.halt !== null) { b.vsp = Math.max(0, b.t_an + this.R.halt_s * this.spielsek - (b.runde + K.plan.ab[b.halt]));', 'if (b.halt !== null) { b.vsp = 0;'],          // Lauf 17: Stelle nachgeführt (seit Lauf 15 nicht gefunden)
   ['O7 Rest in belegt', 'V.geparkt.delete(a.nr); V.belegt.delete(a.parkziel_);', 'V.geparkt.delete(a.nr);'],
   ['O7 Ecken nicht gesperrt', 'for (const id of this.gesperrt) this.V.belegt.set(id, MARKE);', ''],
   ['O7 Ecke nur 5 m', 'ecke_m: 15,', 'ecke_m: 5,'],

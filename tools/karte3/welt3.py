@@ -752,6 +752,17 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
     # Lauf 15 (Paket 10b Teil 2, Befund 2.8 behoben): ein verspäteter Bus, der außer Sicht am Endhalt ankommt und dort stehend in den Verkehr kommt, steht 8 s (vorher fuhr er sofort ab)
     _L1 = D['k3oe']['linien'][0]; _he = next(h for h in _L1['halte'] if h.get('ende') and h is not _L1['halte'][0]); _x, _y, _b = _halt_punkt(_he)
     _gs.append(dict(n='Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: Endhalt der Linie 1 (' + _he['id'] + '). „ÖPNV (Probe)“ → „Nächster Bus hierher“ (der Bus ist dann verspätet), sofort rund 100 m weggehen und dem Halt den Rücken zukehren; nach rund einer echten Minute umdrehen und zurückgehen: der Bus steht noch am Halt und fährt erst rund 8 s nach seiner Ankunft (Befund 2.8, behoben in Lauf 15 – vorher fuhr ein verspäteter Bus, der außer Sicht ankam, sofort weiter).', fehlt=_GF))
+    # Lauf 17 (Paket 10d, Lücke 3.9 behoben): beim Einsetzen vor einem Bogen aus der anderen Spur gelten Platz und Sicht der Zielspur (vorher: eigene Spur)
+    _NB = D['k3v']['netz']['boegen']; _sw = None
+    for _w in _L1['wege']:
+        for _k in range(1, len(_w)):
+            _p0, _p1 = _NB[_w[_k - 1]], _NB[_w[_k]]
+            if _sw is None and _p0['nach'][0] == _p1['von'][0] and _p0['nach'][1] != _p1['von'][1]: _sw = (_p0['nach'][0], _p0['nach'][1], _p1['von'][1])
+    if _sw:
+        _sp = next(x for x in D['k3v']['netz']['richtungen'][_sw[0]]['spuren'] if x['i'] == _sw[1])['p']; _a, _c = _sp[0], _sp[-1]
+        _m = ((_a[0] + _c[0]) / 2, (_a[1] + _c[1]) / 2); _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
+        _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

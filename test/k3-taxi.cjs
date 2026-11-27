@@ -422,9 +422,9 @@ const M_ = {};
     const h = ohne => { const S = welt(101, 86400 + 14 * 3600, { blase: true, ohne, staende: [] }); S.W.spieler.x = STAENDE[1].x; S.W.spieler.y = STAENDE[1].y; lauf_echt(S, 90); return hashZ(S.V.zustand()); };
     if (h(true) !== h(false)) f.push('Verkehr mit Taxi-Kern (ohne Handlung) anders');
     const sha = x => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, x))).digest('hex');
-    // oepnv.js: seit Lauf 15 (091c419, Puffer am Endhalt beim Einsetzen und nach dem Abräumen; vorher Lauf 14, 2ec33e4, Befund G-3; Lauf 13, 6e985d7) gegen diesen Stand
+    // oepnv.js: seit Lauf 17 (b0d6ad6, Platz und Sicht der Zielspur beim Spurwechsel; vorher Lauf 15, 091c419, Puffer am Endhalt beim Einsetzen und nach dem Abräumen; vorher Lauf 14, 2ec33e4, Befund G-3; Lauf 13, 6e985d7) gegen diesen Stand
     for (const x of ['src/k3/oepnv.js', 'src/k3/mitfahren.js', 'src/k3/verkehr.js', 'src/k3/geld.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
-      let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? '091c419' : '3f05514') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+      let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? 'b0d6ad6' : '3f05514') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
       if (alt !== sha(x)) f.push(x + ' geändert');
     }
   } catch (e) { f.push('Fehler: ' + e.message); }

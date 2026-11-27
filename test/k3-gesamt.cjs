@@ -37,7 +37,7 @@ const neueD = () => JSON.parse(DSTR);                                   // jede 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { spielsek: 30, laden_min: [3, 5], meldung_min_ab: 2, fahndung_ende_min: [20, 60], warten_bus_s: 150, warten_tram_s: 90, taxi_s: 90, steht_v: 1.0, pleiten_monat: 0.03, geld_monat: 0.10,
   ms_runde: 4, geist_runden: 3, halt_m: 4, halt_weg_m: 6, preis_bus: 320, sicht_nah: 60, sicht_fern: 240, kegel: 1.05, d_halt: 3.5, d_taxi: 45, monate: 4,
-  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': '091c419', 'src/k3/strassenbahn.js': '2ec33e4', 'src/k3/polizei2.js': 'f5fd9d5' } };
+  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': 'b0d6ad6', 'src/k3/strassenbahn.js': '2ec33e4', 'src/k3/polizei2.js': 'f5fd9d5' } };
 const STUFEN = ['uhr', 'ereignisse', 'stufen', 'stadt', 'leute', 'verkehr', 'bewegung', 'folgen'];
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < SOLL.sicht_nah) return true; if (d > SOLL.sicht_fern) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < SOLL.kegel; }
 const ORT = n => { const o = D0.orte.find(q => q.n === n); if (!o) throw new Error('Sprungpunkt fehlt: ' + n); return { x: o.x, y: o.z, blick: o.blick || 0 }; };
@@ -491,7 +491,7 @@ pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
 const SOLL_P = { tat_min: 0.15, paar_m: 12, mitte_m: 7, p1_weg_m: 160, p1_vor_s: 20, ue_s: 8, p1_nach_s: 30, halt_s: 8, halt_tol: [0.25, 0.2], spaet_s: 40, p2_weg_m: 140, p2_spaeter_s: 3.5, p2_weg_s: 2, p2_f_s: 600,
   weg_m: 400, laeuft_m: 5, p3_wartet_s: 4, vsp_tol_s: 0.3, haengt_s: [45, 50], p5_steht_s: 30, p5_abstand_m: 120, sprung_m: 15, nachruecken_s: 10, vorher_s: 5,
   luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, mit_v: 8, mit_luecke: 12, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3,
-  p10: { abstand_m: 180, blick_r: 1.2, stueck_m: 30, anfang_m: 20, hinten_m: 3, vorn_m: 6, s: 3, wartet_s: 2, ohne_s: 0.2 } };
+  p10: { abstand_m: 180, blick_r: 1.2, stueck_m: 30, anfang_m: 20, hinten_m: 3, vorn_m: 12, s: 3, wartet_s: 2, ohne_s: 0.2 } };
 const MP = { f: [], txt: [] }, fall = (n, ok, txt) => { MP.txt.push(n + ': ' + txt); if (!ok) MP.f.push(n + ': ' + txt); };
 const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel && s.stand === 'offen');
 // P1 Messen ordnet die Meldung der gemeldeten Tat zu (nicht dem letzten Ladenüberfall): zwei Läden nebeneinander, vom selben Punkt aus nacheinander überfallen –
@@ -690,7 +690,7 @@ function p2(o) {
 }
 // P10 Spurwechsel beim Einsetzen (Lücke 3.9, Lauf 17, Bauzettel bauzettel-spurwechsel-gd.md): ein Bus fährt fern auf einer Spur, deren nächster Bogen aus der anderen Spur
 // derselben Straße geht – eingesetzt wird er gleich in diese Zielspur (oepnv.js setze). Dann gilt für die Zielspur, was Lauf 14 für den Platz beschlossen hat: frei → einsetzen,
-// besetzt → fern an der Stelle warten, im Blick → weder einsetzen noch warten (2.3). Szene am echten Schritt: Lage im Fahrplan festgehalten, Spieler 180 m quer, Sicht nur, wo der Fall sie setzt.
+// besetzt → fern an der Stelle warten, im Blick → weder einsetzen noch ein Warten beginnen (2.3). (c) mit 12 m vor der Nase: dort sieht platzFrei der eigenen Spur das Auto nicht (zweiter Prüfer 10). Szene am echten Schritt: Lage im Fahrplan festgehalten, Spieler 180 m quer, Sicht nur, wo der Fall sie setzt.
 function p10(fall) {
   const O = SOLL_P.p10, MODUS = { pkt: [] }, T = welt(210, 86400 + 10 * 3600, { sichtbar: p => MODUS.pkt.some(q => Math.hypot(p.x - q.x, p.y - q.y) < O.blick_r), dichte: 0, leute: 0 }), K = T.O, V = T.V, W = T.W, l = K.R.bus_l;
   let c = null;
@@ -718,7 +718,9 @@ function p10(fall) {
 }
 { const O = SOLL_P.p10, r = [['a Zielspur frei', { soll: 'ein' }], ['b Auto ' + O.hinten_m + ' m hinter dem Heck in der Zielspur', { auto: 'ziel', hinten: true, soll: 'warten' }],
     ['c Auto ' + O.vorn_m + ' m vor der Nase in der Zielspur', { auto: 'ziel', soll: 'warten' }], ['d Auto ' + O.hinten_m + ' m hinter dem Heck in der eigenen Spur, Zielspur frei', { auto: 'eigen', hinten: true, soll: 'ein' }],
-    ['e Zielspur im Blick, eigene außer Sicht', { blick: true, soll: 'nichts' }]].map(([n, o]) => [n, p10(o)]);
+    ['e Zielspur im Blick, eigene außer Sicht', { blick: true, soll: 'nichts' }],
+    // zweiter Prüfer Lauf 17 (9): im Blick und besetzt – nur die Sicht-Prüfung der Zielspur im Schritt verhindert hier den Beginn des Wartens
+    ['f Zielspur im Blick und besetzt (Auto ' + O.hinten_m + ' m hinter dem Heck)', { blick: true, auto: 'ziel', hinten: true, soll: 'nichts' }]].map(([n, o]) => [n, p10(o)]);
   fall('P10 Spurwechsel beim Einsetzen', r.every(x => x[1].ok), r.map(x => '(' + x[0] + ') ' + x[1].txt).join('; ')); }
 pruef(PRUEF[11], !MP.f.length, MP.f.length ? MP.f.concat(MP.txt.filter(x => !MP.f.includes(x))) : MP.txt);
 

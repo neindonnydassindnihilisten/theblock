@@ -344,9 +344,9 @@ function wechsel_szene(an, ab, saat, block, hinten) {
   if (bus(true) !== bus(false)) f.push('Bus-Kern mit Bahn anders als ohne');
   // (Fall „Schlüssel der Halte getrennt“ gestrichen: er konnte nie anschlagen – der Verkehr trägt den Schlüssel nur innerhalb einer Runde ein; zweiter Prüfer 3.8, F56)
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
-  // oepnv.js: seit Lauf 15 (091c419, Puffer am Endhalt beim Einsetzen und nach dem Abräumen; vorher Lauf 14, 2ec33e4, Befund G-3; Lauf 13, 6e985d7) gegen diesen Stand
+  // oepnv.js: seit Lauf 17 (b0d6ad6, Platz und Sicht der Zielspur beim Spurwechsel; vorher Lauf 15, 091c419, Puffer am Endhalt beim Einsetzen und nach dem Abräumen; vorher Lauf 14, 2ec33e4, Befund G-3; Lauf 13, 6e985d7) gegen diesen Stand
   for (const d of ['src/k3/oepnv.js', 'src/k3/mitfahren.js', 'src/k3/verkehr.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/geld.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (d === 'src/k3/oepnv.js' ? '091c419' : 'eb4998a') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (d === 'src/k3/oepnv.js' ? 'b0d6ad6' : 'eb4998a') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(d)) f.push(d + ' geändert'); }
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsumme zweimal ' + a + '; Bus-Kern mit und ohne Bahn gleich; oepnv.js, mitfahren.js, verkehr.js, fahren.js, fuss.js, geld.js, fundament.js, welt_motor.html unverändert (eb4998a)']);
 }

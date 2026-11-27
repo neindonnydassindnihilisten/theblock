@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node (Daten der Seite):', JSON.stringify(pn));
       if (pr.summe !== pn.summe || pr.runden !== pn.runden || pr.ereignisse !== pn.ereignisse) f.push('Probelauf Seite ≠ Node');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Gesamt')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 4 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Gesamt – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 5 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Gesamt – …“ fehlen');
       const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return 'ok'; }, txt);
       for (const [i, name] of t) {
         await p.evaluate((i) => { __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); }, i);
@@ -60,6 +60,13 @@ const ROOT = path.join(__dirname, '..');
           // Lauf 15: Endhalt der Linie 1 mit Wende (Puffer); „Nächster Bus hierher“ muss dort einen Bus liefern
           const r = await p.evaluate(() => { const T = window.__gesamt().T, s = T.W.spieler, h = T.O.halt_bei(s.x, s.y, 12); const b = h && T.O.hierher(h.id); return { halt: h && h.id, ende: !!(h && h.ende), linie: h && h.L.id, bus: b && b.id }; });
           console.log(name + ':', JSON.stringify(r)); if (!r.ende || r.linie !== 'L1' || r.halt === 'L1-H01') f.push(name + ': nicht am Endhalt (Wende) der Linie 1'); if (!r.bus) f.push(name + ': „hierher“ liefert keinen Bus');
+        } else if (/wechselt beim Einsetzen die Spur/.test(name)) {
+          // Lauf 17: neben einem Stück der Linie 1, dessen nächster Bogen aus der anderen Spur geht (Lücke 3.9); der Kern hat die Hilfe zielspur
+          const r = await p.evaluate(() => { const T = window.__gesamt().T, O = T.O, V = T.V, s = T.W.spieler; let best = null;
+            for (const Lk of O.linien) for (let i = 0; i < Lk.st.length; i++) for (const q of Lk.st[i]) { if (q[0][0] !== 'S') continue; const w = O.weg_ab(Lk, i, q), z = w.length ? O.zielspur({ seg: q[0], d: (q[1] + q[2]) / 2 }, w) : null; if (!z || z.seg === q[0]) continue;
+              const m = O.lage_auf(V.seg.get(q[0]).L, (q[1] + q[2]) / 2), d = Math.hypot(m.x - s.x, m.y - s.y); if (!best || d < best.d) best = { d, seg: q[0], ziel: z.seg }; }
+            return { hilfe: typeof O.zielspur === 'function', naechstes: best }; });
+          console.log(name + ':', JSON.stringify(r)); if (!r.hilfe) f.push(name + ': Kern ohne zielspur (alte Spieldatei)'); if (!r.naechstes || r.naechstes.d > 15) f.push(name + ': kein Stück mit Spurwechsel bis 15 m');
         } else {
           const r = await p.evaluate(() => { const T = window.__gesamt().T, s = T.W.spieler, h = T.S.halt_bei(s.x, s.y, 12); return { halt: h && h.id }; }); console.log(name + ':', JSON.stringify(r)); if (r.halt !== 'T1-H01') f.push(name + ': nicht am Halt T1-H01');
         }
