@@ -9,6 +9,10 @@
   const TAKT = 3;                                        // der Verkehr rechnet jede dritte Runde (0,1 s), wie die ferne Stufe in Karte 2
   const SICHT_VOR = 70;                                  // m Vorausschau für Vordermann und Haltelinie
   const LAENGE = { arm: 4.1, normal: 4.4, gehoben: 4.7, chef: 4.9, arbeiter: 5.2, gross: 7.5, taxi: 4.6, zweirad: 2.1 };
+  // AUSBAU-B Anfang (B1a, Auftrag 2026-11-27-1655-ausbau-b, Bauzettel docs/plan/bauzettel-verkehr-ab.md)
+  // Größte Wagenlänge der Blase: beim Erzeugen gilt die Sicht für einen Wagen dieser Länge, weil die Klasse erst danach gewürfelt wird (Wahl W3).
+  const LMAX = Math.max(...Object.values(LAENGE));
+  // AUSBAU-B Ende
 
   // ---------- Geometrie einer Linie ----------
   function linie(p) {
@@ -333,7 +337,8 @@
       //    dazu fahrende gegen geparkte Autos
       this.zaehleStoesse();
       // 5. Letzter Ausweg (Regel 18) – gezählt (Regel 27)
-      for (const a of [...this.autos]) if (a.warten > 45 && !(this.o.sichtbar && this.o.sichtbar(this.lage(a)))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
+      // AUSBAU-B (B1a): ungesehen heißt, kein Teil des Wagens ist im Blick (vorher nur die Nase)
+      for (const a of [...this.autos]) if (a.warten > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
     }
     rechteck(x, y, w, L, B) { const c = Math.cos(w), s = Math.sin(w); return { x, y, ax: [c, s], ay: [-s, c], hl: L / 2, hb: B / 2 }; }
     ueberlappen(p, q) {
@@ -354,6 +359,18 @@
       const w = Math.atan2(f.y - h.y, f.x - h.x); return { x: (f.x + h.x) / 2, y: (f.y + h.y) / 2, a: w };
     }
     kasten(a) { const k = this.koerper(a); return this.rechteck(k.x, k.y, k.a, a.l, this.breite(a.l)); }
+    // AUSBAU-B Anfang (B1a): der ganze Wagen als drei Punkte – Nase, Mitte, Heck. Befund G-5/G4 der Gamedesign-Läufe: Blase und Regel 18 fragten die Sicht nur an der Nase,
+    // Autos erschienen und verschwanden mit Mitte oder Heck im Blick (verkehr.md Regeln 11 und 18 gelten für das Auto, nicht für einen Punkt; F75).
+    teile(a) { const f = this.lage(a), k = this.koerper(a); return [f, k, { x: 2 * k.x - f.x, y: 2 * k.y - f.y }]; }
+    // sicht(p) → true, wenn der Punkt im Blick liegt; der Wagen ist im Blick, sobald einer seiner drei Punkte es ist
+    imBlick(a, sicht) { const t = this.teile(a); return !!(sicht(t[0]) || sicht(t[1]) || sicht(t[2])); }
+    // dieselben drei Punkte für einen Wagen der Länge l, der mit der Nase bei d auf dem Segment stünde (vor dem Anfang des Segments gerade nach hinten, wie koerper)
+    teileBei(segId, d, l) {
+      const s = this.seg.get(segId), f = lage(s.L, d); let h;
+      if (d >= l) h = lage(s.L, d - l); else { const st = lage(s.L, 0), r = l - d; h = { x: st.x - Math.cos(st.w) * r, y: st.y - Math.sin(st.w) * r }; }
+      return [f, { x: (f.x + h.x) / 2, y: (f.y + h.y) / 2 }, h];
+    }
+    // AUSBAU-B Ende
     zaehleStoesse() {
       const g = new Map(), K = this.autos.map(a => [a, this.kasten(a)]);
       for (const [a, k] of K) { const key = Math.floor(k.x / 12) + ',' + Math.floor(k.y / 12); (g.get(key) || g.set(key, []).get(key)).push([a, k]); }
@@ -404,7 +421,8 @@
       const nah = this.V.autos.filter(a => { const q = this.V.lage(a); return Math.hypot(q.x - sp.x, q.y - sp.y) < this.R_WEG; });
       // entfernen: weit weg und ungesehen; oder stehend, ungesehen, über 120 m und länger als 5 s – nie an der roten Ampel (Studie R4)
       for (const a of [...this.V.autos]) {
-        const q = this.V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (sicht(q)) continue;
+        // AUSBAU-B (B1a): kein Teil des Wagens im Blick (vorher nur die Nase)
+        const q = this.V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (this.V.imBlick(a, sicht)) continue;
         const sg = this.V.seg.get(a.seg), amRot = sg.art === 'spur' && a.weg.length && this.V.licht(a.weg[0]) !== 'gruen' && sg.L.l - a.d < 40;
         if (d > this.R_WEG || (d > 120 && a.steht > 5 && !amRot)) { this.V.entferne(a); this.z.entfernt++; }
       }
@@ -419,7 +437,8 @@
           let pos = this.zufall.zwischen(4, q.s.L.l - 30), park = null;      // nicht in der Schlange vor der Kreuzung erzeugen (Vice City)
           if (ausparken) { const kand = (this.V.park.get(q.s.r) || []).filter(x => this.V.belegt.get(x.id) === 'fest' && x.s < q.s.L.l - 30); if (!kand.length) continue; park = kand[this.zufall.ganz(kand.length)]; pos = park.s; }
           const p = lage(q.s.L, pos);
-          if (sicht(p) || Math.hypot(p.x - sp.x, p.y - sp.y) < this.R_ERZ[0]) continue;
+          // AUSBAU-B (B1a): der ganze Wagen muss außer Sicht entstehen – Nase, Mitte und Heck eines Wagens der größten Länge (vorher nur die Nase)
+          if (this.V.teileBei(q.s.id, pos, LMAX).some(sicht) || Math.hypot(p.x - sp.x, p.y - sp.y) < this.R_ERZ[0]) continue;
           if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7)) continue;
           if (park) this.V.belegt.delete(park.id);
           let kl_ = this.klasse(welt.uhr, p.x, p.y); const klS = this.V.N.richtungen[q.s.r].kl;
@@ -429,7 +448,8 @@
           let ok = false; for (let t = 0; t < 8 && !ok; t++) { const z = this.spuren[this.zufall.ganz(this.spuren.length)]; const dz = Math.hypot(z.x - p.x, z.y - p.y); const klZ = this.V.N.richtungen[z.s.r].kl;
             if (a.l > 6 && (klZ === 'wohn' || klZ === 'gasse')) continue; if (dz > 450 && dz < 2000) ok = this.V.fahrt(a, z.s.r); }
           if (!ok) { this.V.entferne(a); continue; }
-          this.z.erzeugt++; if (Math.hypot(p.x - sp.x, p.y - sp.y) < 90) this.z.im_bild_erzeugt++; break;
+          // AUSBAU-B (B1a): der Zähler misst am fertigen Wagen mit derselben Sicht (vorher feste 90 m, die bei 110 m Mindestabstand nie anschlagen konnten – F56)
+          this.z.erzeugt++; if (this.V.imBlick(a, sicht)) this.z.im_bild_erzeugt++; break;
         }
       }
     }
@@ -448,6 +468,6 @@
   function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
-  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE };
+  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LMAX };
   if (typeof module !== 'undefined' && module.exports) module.exports = V3; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Verkehr3: V3 });
 })(typeof window !== 'undefined' ? window : globalThis);
