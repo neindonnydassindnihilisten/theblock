@@ -25790,6 +25790,21 @@
     "f6": "Kleinster Schritt: Warten hinter Autos im Bus-Kern (Bahn erbt); nicht angefasst: verkehr.js, mitfahren.js, taxi.js, Motor, Hauptspieldatei, Pleiten."
    },
    "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 01:1x): 10 Befunde ohne Quelle, 8 Logikfehler, 10 grüne Varianten; behoben 2.2, 2.3, 2.5, 2.6, 3.1, Zahlen als A; vorgelegt 1.1, 1.5/2.4, 1.6/2.1, 2.7, 2.8, 3.2–3.10 – Einzelheiten im Bauzettel, Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-11-27-0318-gamedesign",
+   "zeit": "2026-11-27 03:18",
+   "eingetragen": "27.11.2026, 03:20",
+   "system": "oepnv",
+   "wortlaut": "Automatischer Gamedesign-Lauf 15 (Plan gamedesign-1125.md): Paket 10b Teil 2 – Prüflücken des zweiten Prüfers aus Lauf 14 (Rücksetzen des Wartens, Platzprüfung des ganzen Wagens, Festhängen trotz Schutz, Puffer am Endhalt) und aus Lauf 13 (Meldung über die Tat zuordnen, eigenes Auto, bestochener Zeuge, pleiter Laden, Taxistand), je mit Szene und Gegenprobe.",
+   "okay": {
+    "wortlaut": "Wir hatten jetzt eine Weile Pause, ich würde dich gerne die nächsten zwei Tage komplett automatisch laufen lassen damit du das Game und einige Mechaniken entwerfen, testen und fine-tunen kannst",
+    "zeit": "25.11.2026, 10:56"
+   },
+   "bezug": "2026-11-25-1056",
+   "deutung": "Teil 10b, zweiter Teil: keine neue Spielregel; Prüflücken schließen (Prüfung zuerst mit Ausgangswert und Gegenprobe), gefundene Fehler im Kern beheben. Danach bleibt 10c (Schlussbericht).",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }

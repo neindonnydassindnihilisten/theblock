@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation'), OHNE = A_.includes('--ohne-gegenproben') || MUT;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const PRUEF = ['G1 Zusammenbau wie die Probe', 'G2 Geld über alles', 'G3 nie im Bild, nie doppelt, keine Geister', 'G4 Verkehr des Hauptspiels (Befunde)', 'G5 Ereignisse und Messen', 'G6 Tat, Meldung, Fahndung, Ende',
-  'G7 Warten (Bus, Bahn, Taxi)', 'G8 Fahrten zusammen', 'G9 Monate fern', 'G10 Gleichlauf, unberührt', 'G11 Hinter Autos (Befund G-3)'];
+  'G7 Warten (Bus, Bahn, Taxi)', 'G8 Fahrten zusammen', 'G9 Monate fern', 'G10 Gleichlauf, unberührt', 'G11 Hinter Autos (Befund G-3)', 'G12 Prüflücken (Lauf 13/14)'];
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); if (!ok || !MUT) beleg[name] = (beleg[name] || []).concat(b); }
@@ -52,7 +52,7 @@ const ALLE = { mess_fehler: [], neu_im_bild: [], weg_im_bild: [], neu_blase: [],
 function welt(saat, start, o = {}) {
   const T = GS.baue(M, neueD(), Object.assign({ saat, start, sichtbar: sicht }, o));
   const B = T.__b = { autos: new Map(), sp: T.spruenge, ev: [], je_min: new Map(), stale: new Map(), ms: 0, n: 0, stoss0: T.V ? T.V.z.zusammenstoss : 0 };
-  T.W.ereignisse.hoere(e => { B.ev.push({ art: e.art, t: T.W.uhr.t, x: e.x, y: e.y, d: e.daten || {} }); const m = Math.floor(T.W.uhr.t / 60); B.je_min.set(m, (B.je_min.get(m) || 0) + 1); });
+  T.W.ereignisse.hoere(e => { B.ev.push({ art: e.art, nr: e.nr, t: T.W.uhr.t, x: e.x, y: e.y, d: e.daten || {} }); const m = Math.floor(T.W.uhr.t / 60); B.je_min.set(m, (B.je_min.get(m) || 0) + 1); });
   return T;
 }
 const PGR = new Map(); for (const q of D0.k3v.netz.parken) { const k = Math.floor(q.x / 50) + ',' + Math.floor(q.y / 50); (PGR.get(k) || PGR.set(k, []).get(k)).push(q); }
@@ -484,6 +484,167 @@ for (const o of FAELLE_H) { const r = hinter(o); MH.txt.push(r.name + (r.mess ? 
   MESS.hinter = { faelle: MH.txt, lang: w };
 }
 pruef(PRUEF[10], !MH.f.length, MH.f.length ? MH.f.concat(MH.txt) : MH.txt);
+
+// ================= G12 Prüflücken (Paket 10b Teil 2, Lauf 15, Bauzettel bauzettel-feinabstimmung2-gd.md Abschnitt 5) =================
+// Lücken des zweiten Prüfers aus Lauf 14 (Warten, Platz, Festhängen, Puffer am Endhalt) und Lauf 13 (Messen über daten.tat, eigenes Auto, Bestechung, pleiter Laden, Taxistand).
+// Gemessen an der Welt (Lage, Tempo, Ereignisse, Geld, Kästen); Sollwerte in SOLL_P (F66); jeder Fall prüft zuerst, dass er etwas enthält (F69).
+const SOLL_P = { tat_min: 0.15, ab_m: 150, halt_s: 8, halt_tol: [0.4, 0.3], spaet_s: 40, weg_m: 400, laeuft_m: 5, vsp_tol_s: 0.2, haengt_s: [45, 50], sprung_m: 15,
+  luecke: [7, 9.5], aufholen: [28, 35], aufholen_v: 10, boegen: [30, 41], spalt: [0.5, 1.3, -0.5], kasten_hinter_m: 11, bus_b: 1.2, auto_b: 0.875, bestechen_dm: 1000, blick_s: 30, fern_s: 3 };
+const MP = { f: [], txt: [] }, fall = (n, ok, txt) => { MP.txt.push(n + ': ' + txt); if (!ok) MP.f.push(n + ': ' + txt); };
+const offen_laeden = T => [...T.Be.S.values()].filter(s => s.tuer && s.handel && s.stand === 'offen');
+// P1 Messen ordnet die Meldung der gemeldeten Tat zu (nicht dem letzten Ladenüberfall): zwei Läden nebeneinander, vom selben Punkt aus nacheinander überfallen –
+// der erste ruft erst an, wenn der Spieler weg ist (laden_nah_m), also nach dem zweiten Überfall
+{
+  const T = welt(11, 14 * 3600), NL = D0.k3n.laeden, f0 = [];
+  const L_ = offen_laeden(T).filter(s => NL[s.id]).sort((a, b) => a.id < b.id ? -1 : 1); let A = null, Bl = null, mid = null;
+  for (const a of L_) { if (A) break; for (const b of L_) { if (b === a) continue; const m = { x: (NL[a.id][0] + NL[b.id][0]) / 2, y: (NL[a.id][1] + NL[b.id][1]) / 2 };
+    if (Math.hypot(NL[a.id][0] - NL[b.id][0], NL[a.id][1] - NL[b.id][1]) <= 12 && Math.hypot(a.L.x - m.x, a.L.y - m.y) <= 7 && Math.hypot(b.L.x - m.x, b.L.y - m.y) <= 7) { A = a; Bl = b; mid = m; break; } } }
+  let r1 = { ok: false }, r2 = null;
+  if (A) { Object.assign(T.W.spieler, mid); lauf(T, 20); r1 = T.Be.ueberfall(A.id); lauf(T, 8); const r = T.Be.ueberfall(Bl.id); if (r.ok) r2 = Bl.id; }
+  if (r2) { lauf(T, 8); gehe(T, gehweg(T.W.spieler.x, T.W.spieler.y, 160), 2.0); lauf(T, 30); }
+  const ev = T.__b.ev, tnr = new Map(ev.map(e => [e.nr, e.t])), mel = ev.filter(e => e.art === 'polizei_meldung'), mb = T.mess.bericht().meldungen;
+  let fremd = 0; const f = [];
+  mel.forEach((e, i) => { const t0 = tnr.get(e.d.tat), uel = ev.filter(x => x.art === 'ueberfall_laden' && x.t <= e.t).pop(); if (t0 === undefined) return; if (uel && uel.nr !== e.d.tat) fremd++;
+    const soll = (e.t - t0) / 60, m = mb[i]; if (!m || m.min === null || Math.abs(m.min - soll) > SOLL_P.tat_min) f.push('Meldung ' + (i + 1) + ' (' + e.d.quelle + '): Messen ' + (m ? m.min : '–') + ' statt ' + soll.toFixed(1) + ' Spielminuten'); });
+  if (!r1.ok || !r2) f.push('Fall leer: Überfälle ' + (A && A.id) + ' ' + r1.ok + ' / ' + r2 + ' (F69)'); if (!fremd) f.push('Fall leer: keine Meldung zu einer Tat, nach der ein weiterer Überfall kam (F69) [' + mel.map(e => e.d.quelle + '/' + e.d.tat + '@' + Math.round(e.t)).join(' ') + '] Überfälle [' + ev.filter(x => x.art === 'ueberfall_laden').map(x => x.nr + '@' + Math.round(x.t)).join(' ') + ']');
+  if (mb.length !== mel.length) f.push('Messen zählt ' + mb.length + ' Meldungen statt ' + mel.length);
+  fall('P1 Messen: Meldung → ihre Tat', !f.length, f.length ? f.join('; ') : mel.length + ' Meldungen [' + mel.map(e => e.d.quelle + '/' + e.d.tat + '@' + Math.round(e.t)).join(' ') + '] Überfälle [' + ev.filter(x => x.art === 'ueberfall_laden').map(x => x.nr + '@' + Math.round(x.t)).join(' ') + '] (' + fremd + ' zu der früheren Tat nach dem zweiten Überfall) – Messen rechnet jede ab ihrer Tat');
+}
+// P2 Puffer am Endhalt (zweiter Prüfer Lauf 14, 2.8): verspäteter Bus kommt fern am Endhalt an und wird dort stehend eingesetzt – er steht 8 s
+{
+  const MODUS = { alles: true }, T = welt(202, 86400 + 9 * 3600, { sichtbar: (p, s) => MODUS.alles || sicht(p, s), dichte: 0, leute: 0 }), K = T.O, W = T.W, sp = W.spieler, f = [];
+  const Lk = K.linien[0], P = Lk.plan, he = Lk.halte[P.e], w = gehweg(he.sx, he.sy, 140), z = w[w.length - 1]; Object.assign(sp, { x: z[0], y: z[1], blick: Math.atan2(z[1] - he.y, z[0] - he.x) });
+  let b = null; for (let k = 0; k < 30 * 900 && !b; k++) { W.schritt(); if (k % 3) continue; for (const x of K.busse) { if (x.modus !== 'fern') continue; const y = K.lage_fern(x, W.uhr.t);
+    if (y && !y.steht && y.abschnitt === P.e - 1 && P.an[P.e] - y.tau > 5 * 30 && P.an[P.e] - y.tau < 60 * 30) { b = x; break; } } }
+  let ein = null, ab = null, stehend = false;
+  if (b) { b.vsp += SOLL_P.spaet_s * 30;
+    for (let k = 0; k < 30 * 200 && ab === null; k++) { W.schritt();
+      if (MODUS.alles && b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t); if (y && y.steht && y.halt === P.e) MODUS.alles = false; }
+      if (ein === null && b.modus === 'nah' && b.a) { ein = k; stehend = Math.abs(b.a.v) < 0.3; if (MODUS.alles) stehend = false; }
+      if (ein !== null && b.a && Math.abs(b.a.v) > 0.3) ab = k; } }
+  const steht_s = ein !== null && ab !== null ? (ab - ein) / 30 : null;
+  if (!b || ein === null || !stehend || !he.ende) f.push('Fall leer: Bus ' + (b ? b.id : '–') + (ein === null ? ' nicht eingesetzt' : stehend ? '' : ' fahrend eingesetzt') + ' (F69)');
+  else if (steht_s === null || steht_s < SOLL_P.halt_s - SOLL_P.halt_tol[0] || steht_s > SOLL_P.halt_s + SOLL_P.halt_tol[1]) f.push('steht am Endhalt ' + (steht_s === null ? 'bis zum Ende' : steht_s.toFixed(1) + ' s') + ' statt ' + SOLL_P.halt_s + ' s');
+  fall('P2 Puffer am Endhalt', !f.length, f.length ? f.join('; ') : (b.id + ' ' + SOLL_P.spaet_s + ' s verspätet an ' + he.id + ', stehend eingesetzt, steht ' + steht_s.toFixed(1) + ' s'));
+}
+// P3 Warten endet außerhalb des Bands (3.2): Bus wartet fern hinter einem Auto, der Spieler geht weit weg – die Lage läuft weiter, die Verspätung wächst nicht
+{
+  const MODUS = { alles: true }, T = welt(203, 86400 + 10 * 3600, { sichtbar: (p, s) => MODUS.alles || sicht(p, s), dichte: 0, leute: 0 }), K = T.O, V = T.V, W = T.W, sp = W.spieler, f = [];
+  const p0 = ORT('Test: Bus – Haltestelle am Markt (Linie 1)'), h = K.halt_bei(p0.x, p0.y, 12); Object.assign(sp, { x: h.sx, y: h.sy, blick: 0 });
+  let b = null, q = null; const dv = new Map();
+  for (let k = 0; k < 30 * 900 && !b; k++) { W.schritt(); if (k % 3) continue; for (const x of K.busse) { if (x.modus !== 'fern') continue; const y = K.lage_fern(x, W.uhr.t); if (!y) continue; const d = Math.hypot(y.x - sp.x, y.y - sp.y), d0 = dv.get(x.id); dv.set(x.id, d); if (naht(K, x, y, d, d0)) { b = x; q = y; break; } } }
+  if (!b) f.push('Fall leer (F69)');
+  else { sp.blick = Math.atan2(q.y - sp.y, q.x - sp.x) + Math.PI; const blk = V.neu(q.seg, Math.min(V.seg.get(q.seg).L.l - 0.5, q.d + SOLL_H.vor_m), { v: 0, wunsch: 0 }), d0 = blk.d, halte = () => { blk.v = 0; blk.d = d0; blk.steht = 0; blk.warten = 0; blk.weg = []; blk.ziel = null; };
+    MODUS.alles = false; const v0 = b.vsp; for (let k = 0; k < 30 * 5; k++) { W.schritt(); halte(); }
+    const v1 = b.vsp, l1 = K.lage_fern(b, W.uhr.t);
+    const fernort = D0.orte.map(x => ({ x: x.x, y: x.z })).filter(x => Math.hypot(x.x - q.x, x.y - q.y) > SOLL_P.weg_m)[0]; Object.assign(sp, fernort);
+    for (let k = 0; k < 30 * 5; k++) { W.schritt(); halte(); }
+    const v2 = b.vsp, l2 = K.lage_fern(b, W.uhr.t), lauf_m = l1 && l2 ? Math.hypot(l2.x - l1.x, l2.y - l1.y) : 0;
+    if (v1 - v0 < 4 * 30) f.push('Fall leer: wartete nicht (Verspätung +' + ((v1 - v0) / 30).toFixed(1) + ' s in 5 s)');
+    if (b.modus !== 'fern' || lauf_m < SOLL_P.laeuft_m) f.push('außerhalb des Bands: Lage ' + lauf_m.toFixed(1) + ' m in 5 s (' + b.modus + ')');
+    if ((v2 - v1) / 30 > SOLL_P.vsp_tol_s + 0.1) f.push('außerhalb des Bands: Verspätung +' + ((v2 - v1) / 30).toFixed(1) + ' s');
+    if (!f.length) MP.p3 = b.id + ' wartete 5 s (+' + ((v1 - v0) / 30).toFixed(1) + ' s), Spieler ' + Math.round(Math.hypot(sp.x - q.x, sp.y - q.y)) + ' m weg: Lage ' + lauf_m.toFixed(0) + ' m in 5 s, Verspätung +' + ((v2 - v1) / 30).toFixed(1) + ' s'; V.entferne(blk); }
+  fall('P3 Warten endet außerhalb des Bands', !f.length, f.length ? f.join('; ') : MP.p3);
+}
+// P4 Platz für den ganzen Wagen (3.5–3.9), beidseitig – am Bus-Kern direkt gefragt, gerade Spur einer Linie, kein anderer Verkehr
+{
+  const T = welt(204, 86400 + 10 * 3600, { sichtbar: () => false, dichte: 0, leute: 0 }), K = T.O, V = T.V, l = K.R.bus_l, f = [], lg = M.V3.lage;
+  const gerade = (L, a, b) => { const p = lg(L, a), q = lg(L, b); return Math.abs(Math.atan2(Math.sin(p.w - q.w), Math.cos(p.w - q.w))) < 0.003; };
+  let sid = null; for (const Lk of K.linien) for (const S of Lk.st) for (const q of S) { const s = V.seg.get(q[0]); if (!sid && q[0][0] === 'S' && s.L.l >= 75 && (s.rein || []).length && !V.N.richtungen[s.r].einspurig && gerade(s.L, 0, 75)) sid = q[0]; }
+  if (!sid) f.push('Fall leer: keine gerade Spur ≥ 75 m mit Bogen davor');
+  else {
+    const s = V.seg.get(sid), d = 60, P_ = (x, ok) => { const r = []; for (const c of x) r.push(V.neu(c.seg || sid, c.d, { v: c.v || 0, wunsch: 0 })); return [r, ok]; };
+    const w0 = lg(s.L, d - SOLL_P.kasten_hinter_m), n = { x: -Math.sin(w0.w), y: Math.cos(w0.w) };
+    let fern = null; for (const x of V.seg.values()) { if (fern || !x.L || x.id[0] !== 'S' || x.L.l < 12) continue; const a = lg(x.L, 1), b2 = lg(x.L, 11), w = Math.atan2(b2.y - a.y, b2.x - a.x);
+      if (Math.abs(Math.sin(w - w0.w)) < 0.003 && Math.hypot(a.x - w0.x, a.y - w0.y) > 300 && gerade(x.L, 1, 11)) fern = x.id; }
+    const neben = (g) => { const a = V.neu(fern, 8, { v: 0, wunsch: 0 }), k = V.koerper(a), off = SOLL_P.bus_b + SOLL_P.auto_b + g; a.quer = { t: 1.5, dx: w0.x + n.x * off - k.x, dy: w0.y + n.y * off - k.y }; return a; };
+    const faelle = [['Auto steht ' + SOLL_P.luecke[0] + ' m hinter dem Heck', d, () => [V.neu(sid, d - l - SOLL_P.luecke[0], { wunsch: 0 })], false],
+      ['Auto steht ' + SOLL_P.luecke[1] + ' m hinter dem Heck', d, () => [V.neu(sid, d - l - SOLL_P.luecke[1], { wunsch: 0 })], true],
+      ['Auto ' + SOLL_P.aufholen_v + ' m/s schneller ' + SOLL_P.aufholen[0] + ' m hinter dem Heck', d, () => [V.neu(sid, d - l - SOLL_P.aufholen[0], { v: SOLL_P.aufholen_v, wunsch: 0 })], false],
+      ['Auto ' + SOLL_P.aufholen_v + ' m/s schneller ' + SOLL_P.aufholen[1] + ' m hinter dem Heck', d, () => [V.neu(sid, d - l - SOLL_P.aufholen[1], { v: SOLL_P.aufholen_v, wunsch: 0 })], true],
+      ['Heck ' + SOLL_P.boegen[0] + ' m am Spuranfang, Auto im Bogen davor', l + SOLL_P.boegen[0], () => [V.neu('B' + s.rein[0], 0.5, { wunsch: 0 })], false],
+      ['Heck ' + SOLL_P.boegen[1] + ' m am Spuranfang, Auto im Bogen davor', l + SOLL_P.boegen[1], () => [V.neu('B' + s.rein[0], 0.5, { wunsch: 0 })], true],
+      ['Kasten ' + SOLL_P.spalt[0] + ' m neben dem Wagen', d, () => [neben(SOLL_P.spalt[0])], false], ['Kasten ' + SOLL_P.spalt[1] + ' m neben dem Wagen', d, () => [neben(SOLL_P.spalt[1])], true],
+      ['Kasten überlappt den Wagen', d, () => [neben(SOLL_P.spalt[2])], false], ['frei', d, () => [], true]];
+    const txt = [];
+    if (!fern) f.push('Fall leer: keine parallele Spur für den Kasten');
+    else for (const [name, dd, mach, soll] of faelle) { const autos = mach(); const ist = K.platz(sid, dd, 0); for (const a of autos) V.entferne(a); if (V.autos.length) f.push('Rest im Verkehr'); if (ist !== soll) f.push(name + ': ' + (ist ? 'Platz' : 'kein Platz') + ' statt ' + (soll ? 'Platz' : 'kein Platz')); txt.push(name + ' → ' + (ist ? 'ja' : 'nein')); }
+    MP.p4 = sid + ': ' + txt.join(', ');
+  }
+  fall('P4 Platz für den ganzen Wagen', !f.length, f.length ? f.join('; ') : MP.p4);
+}
+// P5 Festhängen trotz Schutz (3.10): Bus im Verkehr außer Sicht hinter einem festgehaltenen Auto – nach 45–50 s abgeräumt (verkehr.js Regel 18), danach fern ohne Sprung
+{
+  const MODUS = { alles: true }, T = welt(205, 86400 + 11 * 3600, { sichtbar: (p, s) => MODUS.alles || sicht(p, s), dichte: 0, leute: 0 }), K = T.O, V = T.V, W = T.W, sp = W.spieler, f = [];
+  const p0 = ORT('Test: Bus – Haltestelle am Markt (Linie 1)'), h = K.halt_bei(p0.x, p0.y, 12); Object.assign(sp, { x: h.sx, y: h.sy, blick: 0 });
+  let b = null, q = null; const dv = new Map();
+  for (let k = 0; k < 30 * 900 && !b; k++) { W.schritt(); if (k % 3) continue; for (const x of K.busse) { if (x.modus !== 'fern') continue; const y = K.lage_fern(x, W.uhr.t); if (!y || y.steht || y.seg[0] !== 'S') continue; const d = Math.hypot(y.x - sp.x, y.y - sp.y), d0 = dv.get(x.id); dv.set(x.id, d);
+    if (d >= 150 && d <= 200 && d0 !== undefined && d < d0 && V.seg.get(y.seg).L.l - y.d > 12 + 45) { b = x; q = y; break; } } }
+  if (b) { sp.blick = Math.atan2(q.y - sp.y, q.x - sp.x) + Math.PI; MODUS.alles = false; for (let k = 0; k < 30 && b.modus !== 'nah'; k++) W.schritt(); }
+  if (!b || b.modus !== 'nah' || !b.a) f.push('Fall leer: kein Bus im Verkehr (F69)');
+  else { const a = b.a, blk = V.neu(a.seg, a.d + 12, { v: 0, wunsch: 0 }), d0 = blk.d; let weg = null, letzt = null, nach = null, stand = 0, geist = 0;
+    for (let k = 0; k < 30 * 60; k++) { W.schritt(); blk.v = 0; blk.d = d0; blk.steht = 0; blk.warten = 0; blk.weg = []; blk.ziel = null;
+      if (weg === null) { if (V.autos.includes(a)) { letzt = V.lage(a); if (Math.abs(a.v) < 0.3) stand++; } else weg = (k + 1) / 30; }
+      else { if (b.a === a) geist++; if (nach === null && b.modus === 'fern') { const y = K.lage_fern(b, W.uhr.t); if (y) nach = Math.hypot(y.x - letzt.x, y.y - letzt.y); } } }
+    const dmin = Math.hypot(letzt.x - sp.x, letzt.y - sp.y);
+    if (stand < 30 * 30 || dmin <= 120) f.push('Fall leer: stand ' + (stand / 30).toFixed(0) + ' s, ' + Math.round(dmin) + ' m vom Spieler');
+    if (weg === null || weg < SOLL_P.haengt_s[0] || weg > SOLL_P.haengt_s[1]) f.push('abgeräumt ' + (weg === null ? 'nie (60 s)' : 'nach ' + weg.toFixed(1) + ' s') + ' statt nach ' + SOLL_P.haengt_s.join('–') + ' s');
+    else { if (geist > SOLL.geist_runden) f.push('Geist ' + geist + ' Runden'); if (nach === null || nach > SOLL_P.sprung_m) f.push('Lage danach ' + (nach === null ? '–' : nach.toFixed(1) + ' m') + ' neben der Stelle im Verkehr'); }
+    MP.p5 = b.id + ' stand ' + (stand / 30).toFixed(0) + ' s hinter einem Auto, ' + Math.round(dmin) + ' m vom Spieler, abgeräumt nach ' + (weg === null ? '–' : weg.toFixed(1)) + ' s, danach fern ' + (nach === null ? '–' : nach.toFixed(1)) + ' m daneben'; V.entferne(blk); }
+  fall('P5 Festhängen trotz Schutz', !f.length, f.length ? f.join('; ') + (MP.p5 ? ' (' + MP.p5 + ')' : '') : MP.p5);
+}
+// P6 Eigenes Auto und Lackierer (M2): im Auto gesehen → Beschreibung = Auto; lackieren an einer offenen Werkstatt; danach andere Farbe, Beschreibung passt nicht
+{
+  const T = welt(206, 86400 + 10 * 3600, { dichte: 0, leute: 0 }), Wk = D0.k3p2.werkstaetten[0], f = []; Object.assign(T.W.spieler, { x: Wk.x, y: Wk.y });
+  T.auto = { id: 'A1', farbe: 3, v: 0 }; T.G.schoepfe('sp:bar', 300000, 's', 'entwickler'); lauf(T, 0.5);
+  const Tt = T.P.tat({ nr: 'p6', art: 'raub_passant', x: Wk.x, y: Wk.y, daten: {} }); T.P.meldung(Tt, 'polizei', true, -1);
+  const B0 = Object.assign({}, T.P.fahndung.beschreibung), r = T.Q.lackieren(); lauf(T, 62);
+  const B1 = T.P.fahndung.beschreibung || {};
+  if (B0.auto !== 'A1/3') f.push('Fall leer: Beschreibung ' + JSON.stringify(B0) + ' statt Auto A1/3 (F69)');
+  else if (!r.ok) f.push('lackieren abgelehnt: ' + r.grund);
+  else { if (T.auto.farbe === 3) f.push('Auto nach dem Lackieren noch Farbe 3'); if (B1.auto === 'A1/' + T.auto.farbe) f.push('Beschreibung passt zum neuen Auto'); if (T.Q.drin) f.push('nach 31 Spielminuten noch in der Werkstatt'); }
+  fall('P6 Eigenes Auto, Lackierer', !f.length, f.length ? f.join('; ') : 'gesehen als ' + B0.auto + ', lackiert bei ' + Wk.id + ' → Farbe ' + T.auto.farbe + ', Beschreibung bleibt ' + B1.auto);
+}
+// P7 Bestochener Melder meldet nicht (M3): nach dem Überfall am Kiosk einen Zeugen, der melden geht, bestechen, weggehen
+{
+  const T = welt(11, 14 * 3600), o = ORT('Test: Polizei – Überfall am Kiosk (Zeugen melden)'), f = []; Object.assign(T.W.spieler, o);
+  const A = offen_laeden(T).sort((a, b) => Math.hypot(a.tuer[0] - o.x, a.tuer[1] - o.y) - Math.hypot(b.tuer[0] - o.x, b.tuer[1] - o.y))[0];
+  lauf(T, 20); T.Be.ueberfall(A.id); lauf(T, 8); T.G.schoepfe('sp:bar', SOLL_P.bestechen_dm * 300, 's', 'entwickler');
+  let M = null, r = null; const versucht = new Set();
+  lauf(T, 40, () => { for (const x of T.P.melder.values()) if (x.zustand === 'geht' && x.m && !versucht.has(x.nr)) { versucht.add(x.nr); const q = T.N2.lage0(x.m); Object.assign(T.W.spieler, { x: q.x, y: q.y });
+    const e = T.N2.bestechen(x.m, SOLL_P.bestechen_dm); if (e.ausgang === 'nimmt') { M = x; r = e; return false; } } });
+  if (M) { const q = T.N2.lage0(M.m), w = gehweg(q.x, q.y, 60); gehe(T, w, 3); lauf(T, 90); }
+  const gemeldet = M ? T.P.meldungen.filter(x => x.quelle === 'zeuge' && x.nr === M.nr).length : 0, andere = T.P.meldungen.filter(x => x.quelle === 'zeuge' && (!M || x.nr !== M.nr)).length;
+  if (!M) f.push('Fall leer: kein Melder nahm die Bestechung (' + versucht.size + ' versucht, F69)'); else if (gemeldet) f.push('der bestochene Melder ' + M.nr + ' meldete ' + gemeldet + '×');
+  fall('P7 Bestochener Melder', !f.length, f.length ? f.join('; ') : 'Melder ' + M.nr + ' nahm ' + SOLL_P.bestechen_dm + ' DM und meldete nicht (andere Zeugen: ' + andere + ' Meldungen)');
+}
+// P8 Pleiter Kleidungsladen (M4): Kleidung kaufen geht – nach „Pleite erzwingen“ desselben Ladens nicht mehr
+{
+  const T = welt(208, 86400 + 11 * 3600, { dichte: 0, leute: 0 }), f = [];
+  const L = D0.k3p2.klamotten.find(k => !D0.k3p2.klamotten.some(j => j !== k && Math.hypot(j.x - k.x, j.y - k.y) <= 10) && T.Be.S.get(k.id) && T.Be.S.get(k.id).stand === 'offen');
+  if (!L) f.push('Fall leer: kein einzelner offener Kleidungsladen');
+  else { Object.assign(T.W.spieler, { x: L.x, y: L.y }); T.G.schoepfe('sp:bar', 50000, 's', 'entwickler'); lauf(T, 0.5);
+    const r1 = T.Q.kaufe_kleidung(), p = T.Be.pleite_erzwingen(L.id); lauf(T, 0.5); const r2 = T.Q.kaufe_kleidung();
+    if (!r1.ok || !p.ok) f.push('Fall leer: kaufen ' + (r1.ok || r1.grund) + ', Pleite ' + (p.ok || p.grund)); else if (r2.ok) f.push('Kleidung im pleiten Laden ' + L.id + ' gekauft');
+    MP.p8 = L.id + ': vorher gekauft, nach der Pleite ' + (r2.ok ? 'gekauft' : 'abgelehnt (' + r2.grund + ')'); }
+  fall('P8 Pleiter Kleidungsladen', !f.length, f.length ? f.join('; ') : MP.p8);
+}
+// P9 Taxistand rückt nicht im Blick nach (M7): einsteigen, losfahren, sofort aussteigen – der Platz bleibt im Blick leer, außer Sicht rückt ein Taxi nach
+{
+  const T = welt(209, 86400 + 12 * 3600, { dichte: 0, leute: 0 }), TX = T.TX, f = [], st = TX.staende[0];
+  const t0 = TX.taxis.find(x => x.zustand === 'steht' && x.quelle === 'stand' && x.stand === st.id), p = t0 && TX.pid.get(t0.platz);
+  let ok = false, im = 0, aus = null;
+  if (p) { Object.assign(T.W.spieler, { x: p.x + 1, y: p.y }); T.G.schoepfe('sp:bar', 2000, 's', 'entwickler'); lauf(T, 0.2);
+    const e = TX.einsteigen(), z = TX.ziele().find(x => x.id !== st.id), g = e.ok && TX.fahre(z.id); lauf(T, 0.1); const a = g && g.ok && TX.aussteigen(); ok = !!(a && a.ok);
+    if (ok) { Object.assign(T.W.spieler, { x: p.x + 1, y: p.y, blick: 0 }); const steht = () => TX.taxis.some(x => x.zustand === 'steht' && x.platz === p.id);
+      lauf(T, SOLL_P.blick_s, () => { if (steht()) im++; });
+      const fo = D0.orte.map(x => ({ x: x.x, y: x.z })).filter(x => Math.hypot(x.x - p.x, x.y - p.y) > SOLL_P.weg_m)[0]; Object.assign(T.W.spieler, fo);
+      lauf(T, SOLL_P.fern_s, k => { if (aus === null && steht()) aus = (k + 1) / 30; }); } }
+  if (!ok) f.push('Fall leer: einsteigen/losfahren/aussteigen am Stand ging nicht (F69)');
+  else { if (im) f.push('im Blick nachgerückt (' + (im / 30).toFixed(1) + ' s ein Taxi am Platz)'); if (aus === null) f.push('außer Sicht nicht nachgerückt (' + SOLL_P.fern_s + ' s)'); }
+  fall('P9 Taxistand', !f.length, f.length ? f.join('; ') : st.id + ' Platz ' + p.id + ': ' + SOLL_P.blick_s + ' s im Blick leer, außer Sicht nach ' + aus.toFixed(1) + ' s nachgerückt');
+}
+pruef(PRUEF[11], !MP.f.length, MP.f.length ? MP.f.concat(MP.txt.filter(x => !MP.f.includes(x))) : MP.txt);
 
 let n = 0; for (const p of PRUEF) { const ok = erg.get(p) ?? false; if (ok) n++; log((ok ? '  ✔ ' : '  ✗ ') + p + ' – ' + (beleg[p] || []).join(' | ')); }
 if (!MUT) fs.writeFileSync(path.join(ROOT, 'art/karte3/gesamt-messung.json'), JSON.stringify({ meldung: MESS.meldung, warten: MESS.warten, sprung: MESS.sprung, taxi: MESS.taxi, festnahme_fahrt: MESS.festnahme_fahrt, fern: { mit: FERN.mit.monat, ohne: FERN.ohne.monat, handel: FERN.mit.handel },
