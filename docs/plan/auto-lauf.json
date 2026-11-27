@@ -1,5 +1,5 @@
 {
- "status": "frei",
+ "status": "läuft",
  "letzter_lauf": "2026-11-27T05:29:43+01:00",
  "letzter_auftrag": "2026-11-27-0318-gamedesign",
  "naechstes_paket": "10c Schlussbericht",
@@ -21,5 +21,5 @@
   "10b Teil 2"
  ],
  "notiz": "Lauf 15 fertig: Paket 10b Teil 2 – Prüflücken der zweiten Prüfer aus Lauf 13/14 mit neuer Prüfung G12 (P1–P9); drei Fehler behoben (Messen ordnet Meldungen ihrer Tat zu; Bus am Endhalt steht 8 s ab Ankunft beim Einsetzen und nach dem Abräumen); test/k3-gesamt.cjs 11/12 (G4 Befund Verkehr), Gegenproben 68/68; oepnv/strassenbahn/mitfahren/taxi je 10/10; Ladetests ok; F77. Abnahme: Quellen-Check oepnv (Bestätigen von der Arbeitsumgebung abgelehnt) bleibt offen. Nächstes Paket 10c Schlussbericht (Lauf 16, vor 11 Uhr).",
- "start": "2026-11-27T03:18:18+01:00"
+ "start": "2026-11-27T06:17:53+01:00"
 }
