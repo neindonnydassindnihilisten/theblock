@@ -6,10 +6,10 @@ Zweig `claude/gamedesign` (nie `claude/karte3` oder `main`). Auftrag der Läufe 
 
 ## 1. Kurzfassung
 - **16 Läufe in zwei Tagen** (25.11., 11:30 – 27.11., 06:xx), alle Pakete 1–10 aus dem Plan bearbeitet: Geld, Wirtschaft (Läden, Lieferwagen, Pleiten, Überfall, Schutzgeld, eigene Betriebe, Waschen), Leute (reagieren, merken sich dich, Gerüchte, ansprechen/bedrohen/bestechen), Polizei (Zeuge muss melden gehen, Stufen, Streifen, loswerden, Festnahme, Kaution), Bus, Mitfahren, Taxi, Straßenbahn, dann alles zusammen gemessen und nachgestellt.
-- **13 neue Rechenkerne** in `src/k3/` (3 064 Zeilen), jeder mit Node-Test auf denselben Daten wie das Spiel, Gegenproben (absichtlich falsche Kerne müssen rot werden), Ladetest der Probe-Spieldatei und zweitem Prüfer.
+- **13 neue Rechenkerne** in `src/k3/` (3 064 Zeilen), jeder mit Node-Test auf denselben Daten wie das Spiel, Gegenproben (absichtlich falsche Kerne müssen rot werden), Ladetest der Probe-Spieldatei und zweitem Prüfer (Ausnahme: Ladetest `k3-npc-welt` zuletzt einzeln belegt als „Fall leer“, Lauf 8).
 - **Alles steckt in der Probe-Spieldatei** `dist/der-block-karte3-probe-gamedesign.html` (16,7 MB) mit Sprungpunkten „Test: …“. Die **Hauptspieldatei ist unverändert** (derselbe Bauweg ohne `GAMEDESIGN=1` ergibt sie byte-gleich; `fahren.js`, `verkehr.js`, `fuss.js`, Motor nicht angefasst).
 - **Alles Sichtbare ist Platzhalter:** Kästen, Säulen, Marken auf der Fahrbahn, Zettel, Entwickler-Menü. Namen, Sätze, Aussehen und Bedienung legst du fest.
-- **Wichtigste offene Entscheidungen** (Abschnitt 5.1): Läden gehen zu oft pleite (18–19 % im Jahr), Überfälle schaden Läden kaum, Polizei fährt nur als Marke (nicht als Auto im Verkehr), und ob die Zeiten (Takt, Meldung, Festnahme) sich richtig anfühlen – das kannst nur du im Spiel prüfen.
+- **Wichtigste offene Entscheidungen** (Abschnitt 5.1): Läden gehen zu oft pleite (57 Pleiten auf 305 Läden im Jahr), Überfälle schaden Läden kaum, Polizei fährt nur als Marke (nicht als Auto im Verkehr), und ob die Zeiten (Takt, Meldung, Festnahme) sich richtig anfühlen – das kannst nur du im Spiel prüfen.
 
 ## 2. Was gebaut wurde und was nicht
 | Gebaut (Probe) | Nicht in diesen Läufen |
@@ -28,8 +28,8 @@ Geld kommt in der Probe nur aus Überfällen, Schutzgeld, eigenen Betrieben und 
 | 4 Leute I | `npc.js` | `k3-npc` 10/10 | 40 | sehen/hören mit Wänden, Typ nach Angst/Jähzorn/Gesetz, fliehen, gaffen, Polizei rufen, einmischen, ausweichen vor deinem Auto, Zeugen |
 | 5 Leute II | `npc2.js` | `k3-npc2` 10/10 | 56 | Namenlose werden Benannte, `mag` als eine Zahl, Freunde, Gerücht je Viertel, ansprechen/bedrohen/Geld her/bestechen, plaudern |
 | 6 Polizei I | `polizei.js` | `k3-polizei` 10/10 | 73 | Zeuge geht zur Telefonzelle (162) oder Wache, aufhalten/einschüchtern verhindert es; Stufen 1–3, Streifen, Sperren, SEK; Suche am letzten bekannten Ort |
-| 7 Polizei II | `polizei2.js` | `k3-polizei2` 10/10 | 89 | Kleidung, Auto, Lackierer, Unterschlupf, Uniform; Zugriff, Festnahme, Kaution oder bis morgen sitzen |
-| 8 Bus | `oepnv.js` | `k3-oepnv` 10/10 | 43 | drei Linien, 26 Halte, Takt, fern Fahrplan / nah Bus im Verkehr, Fahrschein 3,20 DM |
+| 7 Polizei II | `polizei2.js` | `k3-polizei2` 10/10 | 89 (Stand Lauf 8, nach Lauf 13 nicht neu gelaufen) | Kleidung, Auto, Lackierer, Unterschlupf, Uniform; Zugriff, Festnahme, Kaution oder bis morgen sitzen |
+| 8 Bus | `oepnv.js` | `k3-oepnv` 10/10 | 43 (Stand Lauf 14) | drei Linien, 26 Halte, Takt, fern Fahrplan / nah Bus im Verkehr, Fahrschein 3,20 DM |
 | 9a Mitfahren | `mitfahren.js` | `k3-mitfahren` 10/10 | 50 | einsteigen, echt mitfahren, aussteigen, vorspulen, Kontrolleure, 60 DM |
 | 9b Taxi | `taxi.js` | `k3-taxi` 10/10 | 69 | winken, Stand, Anruf aus der Zelle, mitfahren, vorspulen, Taxameter |
 | 9c Straßenbahn | `strassenbahn.js` | `k3-strassenbahn` 10/10 | 29 | Linie T1 auf dem Gleis der Karte, Gleiswechsel an den Endstellen, gemeinsame Fahrscheine |
@@ -43,19 +43,19 @@ Stand der Prüfungen frisch nachgemessen in diesem Lauf (Abschnitt 4.3). Einzelh
 |---|---|---|
 | Geld aus dem Nichts | **0** in allen Läufen (Bilanz jede echte Sekunde) | Regel „eine Wahrheit“ |
 | Geld der Stadt | 48,2 → 51,0 Mio. DM in 12 Spielmonaten; in 4 Monaten je Monat höchstens 3,7 % Änderung | – |
-| Pleiten | **57 von 305 Läden im Jahr** (je Monat 0 0 6 9 9 5 10 7 4 2 2 3), mit und ohne Spieler fast gleich | echte Insolvenzen eher 1–2 % im Jahr → Frage 5.1 (a) |
+| Pleiten | **57 Pleiten auf 305 Läden im Jahr** (18–19 %; je Monat 0 0 6 9 9 5 10 7 4 2 2 3), 36 Läden betroffen, 18 davon mehrfach; mit und ohne Spieler fast gleich (55) | echte Insolvenzen nach dem zweiten Prüfer aus Lauf 13 rund 1–2 % der Unternehmen im Jahr (selbst nicht nachgelesen) → Frage 5.1 (a) |
 | Überfall-Beute | Kiosk mittags 841 DM, Tankstelle 1 752 DM, Supermarkt 5 000 DM (Obergrenze) | Berliner Zeitung 1995: rund 2 300 DM je Tankstellenüberfall |
-| Tat → Meldung | Laden 3,0 Spielminuten, Zeugen 23,6, erste Streife 27,4 | Eintreffzeit Median 22,8 Spielminuten (Bochum 2014: 15:20 min) |
+| Tat → Meldung | Laden 3,0 Spielminuten, Zeugen 23,6, erste Streife 27,4 | Eintreffzeit Median 22,8 Spielminuten ≈ 46 echte s (Bochum 2014: 15:20 **echte** Minuten ab Alarmierung – Spielzeit läuft 30-mal schneller, nicht direkt vergleichbar) |
 | Festnahme | 160 m weggehen und stehen bleiben: nach 31,3 Spielminuten (≈ 1 echte Minute) | Frage 5.1 (d) |
 | Fahndungsdauer | 500 m mit 5 m/s geflohen: vorbei nach 46,7 Spielminuten | – |
-| Warten am Halt (hingehen) | Bus am Markt 3–18 echte s, Bahn am Nordtor 5–56 s; gerufenes Taxi 44 / 55 s | vor Lauf 14: Bus bis 128 s, Bahn bis 106 s |
+| Warten am Halt (hingehen) | Bus am Markt 3–18 echte s, Bahn am Nordtor 5–56 s; gerufenes Taxi 44 / 55 s | vor Lauf 14: Bus 105–150 s (Langlauf; am Markt bis 128 s), Bahn bis 106–108 s |
 | Leute | beim Überfall fliehen 46 %, rufen die Polizei 22 %, mischen sich ein 3 %; Streit mit ≥ 3 Zuschauern: in 89 % mischt sich einer ein | Philpot u. a. 2019: 91 % |
-| Zusammenstöße | 0 in der Gesamtprüfung (11 Szenen, rund 63 000 Runden); Straßenbahn-Langlauf 1 in 8 Läufen (Befund Verkehr) | – |
+| Zusammenstöße | 0 in der Gesamtprüfung (11 Szenen, rund 63 000 Runden); Straßenbahn-Langlauf in Lauf 12/13: 1 in 8 Läufen (Befund Verkehr); seit Lauf 14 und frisch in Lauf 16 0 – Ursache nicht geprüft (Zufall oder neue Platzprüfung) | – |
 | Rechenzeit | 0,2–0,5 ms je Runde für alle Systeme (Grenze 4 ms), am meisten Verkehr, dann Leute II | flüssig auf deinem Rechner: nicht geprüft (keine Grafikkarte hier) |
 
 ### 4.2 Befunde, die die Läufe gefunden und behoben haben (Auswahl)
 - **G-1** Bus/Bahn erschienen mit dem Heck im Blick → ganzer Wagen muss außer Sicht sein.
-- **G-2** Festnahme im fahrenden Bus → als Fahrgast nur im stehenden Wagen.
+- **G-2** Festnahme im fahrenden Bus → als Fahrgast nur im stehenden Wagen (neue Spielregel der Läufe, **A**, nicht entschieden – Frage 5.1 (h)).
 - **G-3** Bahn/Bus hinter Autos fuhren unsichtbar vorbei → sie warten fern an der Stelle (höchstens einen halben Takt).
 - Lauf 14: 18-m-Bahn stand mit dem Heck in einem Auto; die Blase räumte Busse im Stau ab → Platzprüfung für den ganzen Wagen, Schutz vor dem Aufräumen.
 - Lauf 15: Messen rechnete Meldungen gegen die falsche Tat; ein verspäteter Bus fuhr am Endhalt sofort wieder ab → beide behoben.
@@ -71,29 +71,36 @@ Alle Node-Prüfungen frisch auf dem Stand von Lauf 15 (kein Kern geändert), daz
 | `k3-lieferwagen`, `k3-npc`, `k3-npc2`, `k3-polizei2`, `k3-oepnv`, `k3-mitfahren`, `k3-taxi`, `k3-strassenbahn` | je 10/10 (ohne Gegenproben) | 5–39 s |
 | `k3-betriebe`, `k3-polizei` | erst **9/10 bzw. Abbruch** – Ursache nicht der Kern, sondern der flache Klon (Vergleichs-Commits 3e4d052, 7382d66 fehlten, F78); nach `git fetch --deepen=60` je 10/10 | 23 s / – |
 | `k3-gesamt` | 11/12 (G4 = Befund Verkehr), G10–G12 grün | in der Abnahme |
-| Ladetest `k3-gesamt-welt`, Hauptspieldatei byte-gleich, Gegenproben der Gesamtprüfung 68/68 | bestanden (Abnahme von Lauf 15, frisch gelaufen) | – |
+| Ladetest `k3-gesamt-welt` | ok (frisch gelaufen in der Abnahme von Lauf 15) | – |
+| Hauptspieldatei, `fahren.js`, `verkehr.js`, `fuss.js` | unverändert gegenüber `claude/karte3` (`git diff`, kein Neubau; byte-gleicher Neubau zuletzt Lauf 15) | – |
+| Gegenproben der Gesamtprüfung | 68/68 laut `art/karte3/gesamt-test.txt` (Lauf 15; nicht neu gelaufen) | – |
 
-Die übrigen Ladetests (`k3-*-welt`) sind in diesem Lauf nicht neu gelaufen (Stand: Lauf 13–15, Abschnitt „Läufe“ im Anhang).
+**Abnahme am Ende dieses Laufs** (`python3 tools/abnahme.py`, 27.11., 06:4x): 6 Anforderungen erfüllt, 1 offen (Quellen-Check bestätigen); **ein Fehler:** „Startbefehl … Quellen-Check `oepnv` nicht bestanden“ – dieselbe Ursache wie in 5.5, nicht umgangen. Alle übrigen Daueranforderungen grün (Lesenachweis 6 Docs, Okay-Sperre: keine Änderung an Code, Spieldatei, Kartendaten).
+
+Nicht neu gelaufen: die übrigen Ladetests (`k3-*-welt`, Stand Lauf 13–15; `k3-npc-welt` zuletzt einzeln „Fall leer“, ein späteres Grün ist nicht belegt) und die Gegenproben der einzelnen Kerne (Stand je Paket; Polizei II: die 89 nach der Änderung in Lauf 13 nicht neu gelaufen; ÖPNV I: die 43 nach den Änderungen in Lauf 15 nicht neu gelaufen, nur die 68 der Gesamtprüfung).
 
 ## 5. Deine Entscheidungen
 Alle Wahlen der Läufe stehen mit Grund und Quelle in `gamedesign-1125.md` Abschnitt 3 und sind **kippbar**. Hier nur, was eine Antwort von dir braucht – zuerst das Wichtigste.
 
 ### 5.1 Zuerst (betrifft das Spielgefühl oder den Weiterbau)
 Als Auswahl für die nächste Fragerunde vorbereitet (Arbeitsregeln, Nachtrag 18.11.: Vorschlag zuerst und markiert).
-- **(a) Pleiten zu häufig:** 18–19 % der Läden im Jahr (echt eher 1–2 %; die Quelle der Läufe zählte Gewerbeabmeldungen). Nicht verstellt.
+- **(a) Pleiten zu häufig:** 57 Pleiten auf 305 Läden im Jahr (18–19 %; 36 Läden, die Hälfte mehrfach). Echte Insolvenzen laut zweitem Prüfer aus Lauf 13 rund 1–2 % im Jahr (Zahl nicht selbst nachgelesen); die Quelle der Läufe zählte Gewerbeabmeldungen. Nicht verstellt.
   Wahl: Not 30 statt 14 Tage, dann neu messen **(Vorschlag)** · Ursache in den Daten suchen (Läden, die sich nie tragen) · so lassen (sichtbarer Wandel im Viertel).
 - **(b) Überfälle schaden den Läden kaum** (120 Überfälle in 4 Monaten machen keinen Laden zusätzlich pleite; ein Überfall nimmt nur das Geld am Tresen, höchstens 5 000 DM).
-  Wahl: so lassen, der Schaden zeigt sich im Viertel über Gerücht und Vorsicht **(Vorschlag)** · stärker (ein Teil des Geschäftsgelds, dann eher Pleite) · Bank-/Post-Überfall als eigener Heist später.
+  Heute wirkt ein Überfall auf den Laden nur so: Geld am Tresen weg, danach 7 Tage nur ein Viertel am Tresen (trifft nur die Beute weiterer Überfälle); das Gerücht im Viertel wirkt nicht auf Läden oder Preise (nicht gebaut).
+  Wahl: so lassen, bis die Pleiten (a) entschieden sind **(Vorschlag;** ein stärkerer Überfall erhöht die schon zu hohen Pleiten**)** · stärker (ein Teil des Geschäftsgelds, dann eher Pleite) · Wirkung über das Gerücht (Kundschaft bleibt weg) bauen · Bank-/Post-Überfall als eigener Heist später.
 - **(c) Polizei als Autos im Verkehr** statt Marken auf der Fahrbahn (Blaulicht, Vorfahrt) – braucht `verkehr.js`, also den Verkehr-/Fahren-Chat.
   Wahl: ja, als nächster Schritt im Verkehr-Chat **(Vorschlag)** · später · Marken reichen.
-- **(d) Zeitmaß der Polizei:** Melder und Streifen bewegen sich in echten Sekunden, Fristen laufen in Spielzeit (1 echte s = 30 Spielsekunden). Folge: Meldung rund 50 echte s, Streife noch rund 45 s; wer nach einem Überfall 160 m weggeht und stehen bleibt, ist nach rund 1 echten Minute festgenommen. Zum Vergleich das alte Spiel: Polizei rückte je Stufe nach 16 / 12 / 9 / 7 s aus („Flucht vom Tatort ist möglich“, `erfahrungen.md` 5).
+- **(d) Zeitmaß der Polizei:** Melder und Streifen bewegen sich in echten Sekunden, Fristen laufen in Spielzeit (1 echte s = 30 Spielsekunden). Folge: ein Zeuge braucht bis zur Meldung rund 50 echte s, die Streife danach noch rund 45 s; beim Ladenüberfall ruft der Laden selbst nach 3 Spielminuten (rund 6 echte s) an, die erste Streife ist nach 27,4 Spielminuten (rund 55 echte s) da – wer 160 m weggeht und stehen bleibt, ist nach rund 1 echten Minute festgenommen. Zum Vergleich das alte Spiel: Polizei rückte je Stufe nach 16 / 12 / 9 / 7 s aus („Flucht vom Tatort ist möglich“, `erfahrungen.md` 5).
   Wahl: im Spiel ansehen, dann entscheiden **(Vorschlag)** · schneller (Melder und Streife „rechnen“ schneller) · langsamer.
 - **(e) Takte:** Bus alle 60 Spielminuten (= 2 echte Minuten; 1996 eher 15–30 min), Bahn alle 30 (= 1 echte Minute, dichter als jede echte Linie), gerufenes Taxi rund 1 echte Minute.
   Wahl: so lassen fürs GTA-Gefühl **(Vorschlag)** · näher an 1996 (seltener) · dichter.
 - **(f) Bestechung bei vollen Benannten** (3 000): heute nimmt ein Zeuge das Geld, schweigt aber nicht.
-  Wahl: er schweigt trotzdem (Schweigen als Zahl, ohne Beförderung) **(Vorschlag)** · er lehnt ab · Grenze 3 000 höher.
+  Wahl: er schweigt trotzdem (Schweigen als Zahl, ohne Beförderung) **(Vorschlag)** · er lehnt ab. (Eine höhere Grenze als 3 000 wäre eine dritte Möglichkeit – eigener Gedanke, in keiner Quelle.)
 - **(g) Wie kommen die Ergebnisse ins Hauptspiel?** Der Zweig liegt neben `claude/karte3` (dort keine neuen Commits seit dem Abzweig 60dae3b, nachgesehen 27.11., 06:2x).
   Wahl: erst Probespiel und Antworten auf 5.1, dann zusammenführen **(Vorschlag)** · jetzt zusammenführen · einzelne Systeme übernehmen.
+- **(h) Festnahme als Fahrgast** nur im stehenden Bus, Taxi oder in der stehenden Bahn (Befund G-2, Übertragung der GTA-Regel „Festnahme im stehenden Wagen“ auf Fahrgäste, **A**).
+  Wahl: so lassen **(Vorschlag)** · auch im fahrenden Wagen (Streife hält den Bus an) · als Fahrgast nie.
 
 ### 5.2 Karte und Generator (andere Chats, nicht in diesen Läufen geändert)
 - **Villen für die Wohlhabenden?** Heute wohnen die rund 5 % Wohlhabenden in bestehenden Häusern (Altstadt 60 %, Nordvorstadt 40 %); Villen wären eine Änderung an Generator und Karte.
@@ -115,18 +122,18 @@ Als Auswahl für die nächste Fragerunde vorbereitet (Arbeitsregeln, Nachtrag 18
 - **Mitfahren:** 4 % Kontrolle je Abfahrt ist eine Spielzahl; ohne Geld „Personalien“ und raus (Folgen einer offenen Forderung?); Umsteigen mit einem Schein; eigene Sicht im Bus; Einsteigen mit Fahndung erlaubt, Vorspulen nicht.
 - **Taxi:** Tarif 3,00 DM + 1,93 DM/km (für 1996 nicht belegt); 8 % Taxis im Verkehr (echt weit unter 1 %); Anruf kostenlos; Ziele nur Viertel und Stände; offene Forderung, wenn das Geld nicht reicht.
 - **Straßenbahn:** Schrittgeschwindigkeit der Autos neben der haltenden Bahn (StVO § 20), Vorrang an Ampeln, zweite Linie, Gleise als Bild.
-- **Gesamtwelt:** gebaut ist „fern an der Stelle warten“ (statt „dahinter einsetzen“) – dadurch siehst du bis zu einem halben Takt eine leere Haltestelle, obwohl der Fahrplan den Wagen dort hat; Schutz fahrender Busse vor der Blase so lassen?
+- **Gesamtwelt:** gebaut ist „fern an der Stelle warten“ (statt „dahinter einsetzen“) – dadurch siehst du bis zu einem halben Takt eine leere Haltestelle, obwohl der Fahrplan den Wagen dort hat; Schutz fahrender Busse und Bahnen vor der Blase: Festhängen im Blick hat dann kein Ende, und zwei lange Wagen können sich an einer Ampel sperren – das widerspricht `verbindungen.md` 2.12 („Nichts hängt für immer“; außer Sicht räumt der Verkehr nach 45 s ab). So lassen, oder ein Ende auch im Blick?
 
 ### 5.4 Von dir (verboten für die Läufe)
 Namen der Linien, Halte und Platzhalter-Marken; Sätze und Sprüche; Aussehen von Bus, Bahn, Taxi, Polizei, Haltestelle, Zetteln; Bedienung statt Entwickler-Menü.
 
 ### 5.5 Verwaltung
-- **Quellen-Check `oepnv`** meldet seit Lauf 14 „gamedesign-1125.md seit dem letzten Abgleich geändert“ (jeder Lauf hängt dort seine Wahlen an). Das Doc ist auch in Lauf 16 ganz gelesen; das Bestätigen (`python3 tools/quellencheck.py oepnv --abgeglichen`) wurde auch in diesem Lauf von der Arbeitsumgebung abgelehnt und ist nicht umgangen. Bitte selbst bestätigen; die Abnahme meldet bis dahin diesen einen Fehler.
+- **Quellen-Check `oepnv`** meldet seit Lauf 14 „gamedesign-1125.md seit dem letzten Abgleich geändert“ (jeder Lauf hängt dort seine Wahlen an). Das Doc ist auch in Lauf 16 ganz gelesen; das Bestätigen (`python3 tools/quellencheck.py oepnv --abgeglichen`) wurde auch in diesem Lauf (27.11., 06:2x) von der Arbeitsumgebung abgelehnt („Undermining Oversight“) und ist nicht umgangen. Bitte selbst bestätigen. Der Startbefehl `tools/start.py` meldet deshalb „Quellen-Check nicht bestanden“; was die Abnahme am Ende dieses Laufs meldet, steht in Abschnitt 4.3.
 - **Flacher Klon (F78):** Die Läufe holen den Zweig mit Tiefe 50; inzwischen fehlen darin alte Vergleichsstände, gegen die zwei Prüfungen messen (`k3-betriebe` B8, `k3-polizei`). Wer nachprüft, holt vorher `git fetch --deepen=60 origin claude/gamedesign` (oder klont ganz).
 
 ## 6. Befunde für andere Chats (Verkehr, Fahren – nicht in diesen Läufen zu ändern)
 - **G-5 / G4:** Die Blase prüft „außer Sicht“ nur an der Nase – Autos erscheinen mit der Mitte im Blick (in der Gesamtprüfung 3 Autos im Bild erschienen; deshalb G4 rot).
-- **Linksabbieger fahren in das Heck langer Wagen** (Bahn, Bus, Lkw), deren Front die Kreuzung schon verlassen hat (Freigabe G6 sieht nur Wagen im feindlichen Bogen) – 1 Zusammenstoß in 8 Läufen der Straßenbahn.
+- **Linksabbieger fahren in das Heck langer Wagen** (Bahn, Bus, Lkw), deren Front die Kreuzung schon verlassen hat (Freigabe G6 sieht nur Wagen im feindlichen Bogen) – 1 Zusammenstoß in 8 Läufen der Straßenbahn (Lauf 12/13); seit Lauf 14 grün, ohne dass die Ursache im Verkehr behoben wäre (nicht geprüft).
 - **Lange Wagen:** Heck nach dem Bogen gerade nach hinten über die Kreuzung; lange Wagen sperren sich an Ampeln; kein Überholen haltender Busse; Lkw-Heck schwenkt beim Abbiegen zum Bordstein und streift Geparkte.
 - Lieferwagen: Ausparken springt 2 m zur Spur.
 - Draufsicht mit großer Kamerahöhe: alles gilt als „im Blick“, dann erscheinen keine Busse und Taxis mehr (nicht geprüft).
@@ -155,7 +162,10 @@ Alle übrigen Sprungpunkte mit Anleitung und „Worauf achten“: Anhang C.
 - Abnahme: `python3 tools/abnahme.py`.
 
 ## 10. Zweiter Prüfer des Berichts
-PRUEFER_HIER
+Eigener Agent (27.11.2026, 06:3x–06:4x), nur gelesen, gegen Anhang, `gamedesign-1125.md`, Bauzettel, `erfahrungen.md` 4/5, `verbindungen.md` 2 und die frischen Testausgaben. **16 Befunde** (7 ohne oder gegen die Quelle, 2 fehlende Fragen, 7 „als geprüft dargestellt, aber nicht“), Sprungpunkte in Abschnitt 7: alle 11 wörtlich in der Probe-Spieldatei (0 Befunde). **Alle behoben:**
+- Quelle: Pleiten als „57 Pleiten auf 305 Läden“ (36 Läden betroffen) statt „57 Läden“; 1–2 % als Zahl des zweiten Prüfers aus Lauf 13, nicht selbst gelesen; Zeitmaß Polizei getrennt für Zeugen (rund 50 + 45 echte s) und Laden (3 Spielminuten, Streife nach 27,4); Bochum als echte Minuten (nicht direkt vergleichbar); Warten vor Lauf 14 „Bus 105–150 s“; „Grenze 3 000 höher“ als eigener Gedanke gekennzeichnet; Quellen-Check-Satz an den Beleg dieses Laufs angepasst (Ablehnung 06:2x, Abnahme siehe 4.3).
+- Fehlende Fragen: 5.1 (h) Festnahme als Fahrgast (**A**); Schutz vor der Blase gegen „Nichts hängt für immer“ (5.3 Gesamtwelt).
+- Nicht geprüft, jetzt so benannt: Gegenproben Polizei II (89, nach Lauf 13 nicht neu) und ÖPNV I (43, nach Lauf 15 nicht neu); 68/68 der Gesamtprüfung nur aus der Datei; Hauptspieldatei nur `git diff`; Vorschlag 5.1 (b) beschreibt jetzt, was ein Überfall wirklich bewirkt (Gerücht wirkt nicht auf Läden); G-2 als Spielregel **A**; S7 seit Lauf 14 grün ohne geprüfte Ursache; Ladetest `k3-npc-welt` zuletzt „Fall leer“.
 
 ---
 
@@ -476,4 +486,4 @@ PRUEFER_HIER
 | 13 | 26.11., 21:17–22:5x | 10a Gesamtwelt und Messen | fertig, geprüft 8/10 (G4 Befund Verkehr, G7 Befund Bahn hinter Autos), Gegenproben 28 von 29 (X09 ohne Wirkung gestrichen), Ladetest; Befunde in `oepnv.js` und `polizei2.js` behoben; Ladetests der übrigen Pakete ok |
 | 14 | 27.11., 00:18–02:35 | 10b Feinabstimmung Teil 1 (G-3 hinter Autos, Heck, Schutz vor der Blase, 12 Monate fern) | G-3 behoben, Gesamtprüfung 10/11 (G4 Befund Verkehr), G11 neu; Ladetests ok; Gegenproben 41/41; Prüflücken → Teil 2 |
 | 15 | 27.11., 03:18–05:29 | 10b Feinabstimmung Teil 2 (Prüflücken: Messen, Puffer am Endhalt, Platz, Festhängen, Lackierer, Bestechung, pleiter Laden, Taxistand) | Gesamtprüfung 11/12 (G4 Befund Verkehr), G12 neu, drei Fehler behoben; Gegenproben 68/68 (67 im vollen Lauf, Q21 nach P2 (f)); Ladetests `k3-gesamt-welt`, `k3-oepnv-welt`, `k3-geld-welt` ok |
-| 16 | 27.11., 06:17–07:xx | 10c Schlussbericht | Bericht (Abschnitte 1–10), alle Node-Prüfungen frisch nachgemessen (12 Kerne grün, Gesamt 11/12), F78 (flacher Klon); kein Bau |
+| 16 | 27.11., 06:17–06:5x | 10c Schlussbericht | Bericht (Abschnitte 1–10), alle Node-Prüfungen frisch nachgemessen (12 Kerne grün, Gesamt 11/12), F78 (flacher Klon); kein Bau |

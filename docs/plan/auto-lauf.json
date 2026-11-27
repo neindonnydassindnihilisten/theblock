@@ -1,8 +1,8 @@
 {
- "status": "läuft",
- "letzter_lauf": "2026-11-27T05:29:43+01:00",
- "letzter_auftrag": "2026-11-27-0318-gamedesign",
- "naechstes_paket": "10c Schlussbericht",
+ "status": "frei",
+ "letzter_lauf": "2026-11-27T06:49:27+01:00",
+ "letzter_auftrag": "2026-11-27-0617-gamedesign",
+ "naechstes_paket": "10d Restlücke: Spurwechsel beim Einsetzen (Prüfung mit Szene und Gegenprobe, keine neue Spielregel), danach Bericht Abschnitt 4.3/8 nachführen; ab 11 Uhr nur noch prüfen, dass der Bericht steht",
  "erledigt": [
   1,
   2,
@@ -18,8 +18,9 @@
   "9c",
   "10a",
   "10b Teil 1",
-  "10b Teil 2"
+  "10b Teil 2",
+  "10c Schlussbericht"
  ],
- "notiz": "Lauf 15 fertig: Paket 10b Teil 2 – Prüflücken der zweiten Prüfer aus Lauf 13/14 mit neuer Prüfung G12 (P1–P9); drei Fehler behoben (Messen ordnet Meldungen ihrer Tat zu; Bus am Endhalt steht 8 s ab Ankunft beim Einsetzen und nach dem Abräumen); test/k3-gesamt.cjs 11/12 (G4 Befund Verkehr), Gegenproben 68/68; oepnv/strassenbahn/mitfahren/taxi je 10/10; Ladetests ok; F77. Abnahme: Quellen-Check oepnv (Bestätigen von der Arbeitsumgebung abgelehnt) bleibt offen. Nächstes Paket 10c Schlussbericht (Lauf 16, vor 11 Uhr).",
+ "notiz": "Lauf 16 fertig: Schlussbericht = uebergabe-gamedesign.md Fassung 16 (Abschnitte 1–10, Anhang A–F), im Projekt als claude/the-block-gamedesign-bericht.md und claude/the-block-uebergabe-gamedesign.md; alle Node-Prüfungen frisch nachgemessen (12 Kerne grün, Gesamt 11/12); F78: flacher Klon (Tiefe 50) hat die Vergleichs-Commits 3e4d052/7382d66 nicht – vor dem Nachmessen git fetch --deepen=60 origin claude/gamedesign; zweiter Prüfer 16 Befunde, alle behoben; Abnahme: nur Quellen-Check oepnv offen (Bestätigen abgelehnt, nicht umgangen). Kein Bau.",
  "start": "2026-11-27T06:17:53+01:00"
 }

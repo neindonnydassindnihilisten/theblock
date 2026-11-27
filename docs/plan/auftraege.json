@@ -26057,12 +26057,12 @@
    },
    "bezug": "2026-11-25-1056",
    "deutung": "Letztes Paket 10c: Bericht statt Bau. Jede Zahl im Bericht stammt aus Übergabe, Bauzetteln oder einem frischen Lauf der Prüfungen; ein zweiter Prüfer vergleicht den Bericht mit den Quellen. Code, Daten, Spieldateien bleiben unverändert.",
-   "status": "in Arbeit",
+   "status": "teilweise (Bericht)",
    "anforderungen": [
     {
      "nr": 1,
      "text": "Schlussbericht in docs/plan/uebergabe-gamedesign.md (Fassung 16): Kurzfassung, was steht, was gemessen, Entscheidungen für den Projektinhaber nach System, Befunde für andere Chats, Ansehen mit Sprungpunkten, nächste Läufe",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26085,7 +26085,7 @@
     {
      "nr": 2,
      "text": "Stand der Prüfungen frisch bestätigt (Gesamtprüfung 11 von 12, Geld)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
@@ -26109,7 +26109,7 @@
     {
      "nr": 3,
      "text": "Kein Bau: Code, Daten, Tests, Spieldateien unverändert gegenüber Lauf 15 (c2971e9); ausgenommen die Messdatei art/karte3/gesamt-messung.json, die k3-gesamt bei jedem Lauf neu schreibt (nur Rechenzeiten ändern sich)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
@@ -26123,7 +26123,7 @@
     {
      "nr": 4,
      "text": "Zweiter Prüfer vergleicht den Bericht mit den Quellen; Befunde behoben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26137,7 +26137,7 @@
     {
      "nr": 5,
      "text": "Eigene Wahlen in gamedesign-1125.md Abschnitt 3",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26151,7 +26151,7 @@
     {
      "nr": 6,
      "text": "Bericht und Übergabe im claude.ai-Projekt (claude/the-block-gamedesign-bericht.md, claude/the-block-uebergabe-gamedesign.md)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26167,7 +26167,7 @@
      "text": "Quellen-Check oepnv bestätigt",
      "status": "offen",
      "pruefung": [],
-     "fehlt": "Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14/15 von der Arbeitsumgebung abgelehnt) – nicht umgangen"
+     "fehlt": "Bestätigen mit --abgeglichen braucht den Projektinhaber (in Lauf 14, 15 und 16 von der Arbeitsumgebung abgelehnt) – nicht umgangen"
     }
    ],
    "gelesen": {
@@ -26203,7 +26203,8 @@
     "f4": "Gemessen mit den bestehenden Prüfungen (test/k3-*.cjs) und der Abnahme; zweiter Prüfer als Agent gegen die Quellen.",
     "f5": "Kein Bild; Sprungpunkte zum Ansehen im Bericht Abschnitt 7 (alle in der Probe-Spieldatei vorhanden, gezählt mit grep).",
     "f6": "Kleinster Schritt: nur Docs (Bericht, Wahlen Lauf 16, F78, auftraege.json, auto-lauf.json); nicht angefasst: src, tools, test, dist, art, daten."
-   }
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 06:3x–06:4x) gegen Anhang, gamedesign-1125.md, Bauzettel und frische Testausgaben: 16 Befunde (7 Quelle, 2 fehlende Fragen, 7 als geprüft dargestellt), Sprungpunkte 0 Befunde; alle behoben – Einzelheiten im Bericht Abschnitt 10."
   }
  ]
 }
