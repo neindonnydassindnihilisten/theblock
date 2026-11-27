@@ -26534,6 +26534,37 @@
     "f6": "Kleinster Schritt: eine neue Probe-Datei und eine Zeile in welt3.py; Kerne, Karte und Hauptspieldatei unverändert."
    },
    "pruefer_vorab": "Zweiter Prüfer (Agent, 27.11.2026, 12:3x, nur gelesen): Station Uniform zeigte das Gegenteil ihres Textes; Test zählte Fall leer als grün und maß zu weiche Zähler; Uhr rückwärts und direkte Eingriffe beim Aufräumen; acht Texte ungenau. Alles behoben außer: Gerücht und Zahlen im Text nicht eigens gemessen (im Bauzettel genannt)."
+  },
+  {
+   "id": "2026-11-27-1607",
+   "zeit": "2026-11-27 16:07",
+   "eingetragen": "27.11.2026, 16:24",
+   "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen? · Fragerunde (Auswahl, 16:1x–16:3x): Antworten im Wortlaut in docs/plan/ausbau-1127.md Abschnitt 1",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "deutung": "Plan und Entscheidungen für automatische Ausbau-Läufe auf Fable bis 28.11., drei Spuren in drei Zweigen (docs/plan/ausbau-1127.md); in diesem Auftrag nur Doku und geplante Aufgaben, kein Code.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Plan mit Antworten der Fragerunde, Spuren, Paketen und Regeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "Drei Spuren",
+        "claude/ausbau-geld",
+        "claude/ausbau-verkehr",
+        "claude/ausbau-kampf"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
