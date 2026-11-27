@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-27T16:58:59+01:00",
- "herzschlag": "2026-11-27T16:58:59+01:00",
+ "herzschlag": "2026-11-27T17:03:07+01:00",
  "auftrag": "",
  "paket": "Lesen und Kurzstand (erster Lauf der Spur C)",
  "erledigt": [],
- "notiz": "Lauf 1 der Spur C gestartet"
+ "notiz": "Lauf 1: Kurzstand Fassung 1 geschrieben, als Nächstes Auftrag und Paket C1"
 }
