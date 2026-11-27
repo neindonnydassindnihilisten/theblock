@@ -373,6 +373,28 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-26"
+  },
+  "offene-punkte": {
+   "doc": "docs/plan/bauzettel-offene-punkte-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/uebergabe-gamedesign.md",
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 27.11.2026, 16:55 (Ausbau-Lauf 1 der Spur A, Paket A1 Offene Punkte 5.1). Leseliste = Leseliste des Laufs (ausbau-lauf-a.md Punkt 4); in diesem Lauf gelesen: ausbau-1127 ganz, uebergabe-gamedesign Abschnitte 1–10 und Anhang D, E, gamedesign-1125 Abschnitte 1–3, verbindungen ganz, erfahrungen ganz, pruefer-vorlage ganz.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/uebergabe-gamedesign.md": "47a0c0527534",
+    "docs/plan/gamedesign-1125.md": "0aa495b72bbc",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-27"
   }
  },
  "eintraege": [

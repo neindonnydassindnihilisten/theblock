@@ -57,7 +57,8 @@
     // polizei_probe.js, polizei2_probe.js
     if (T.N && hat('polizei') && D.k3p) {
       T.P = new M.P3.Polizei(F, T.N, { daten: D.k3p, netz: D.k3v.netz, wuerfel: K3.wuerfel, arten: M.N3.ARTEN, laeden: D.k3n.laeden,
-        schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr))), merkmale: () => ({ kleidung: 'k' + T.kleidung, auto: T.auto ? 'A1' : null }) });
+        // AUSBAU-A (Paket A1): fragt mit dem Läufer bzw. seiner Nummer – auch Namenlose ohne Akte schweigen (npc2.js schweigt_laeufer)
+        schweigt: m => !!(T.N2 && T.N2.schweigt_laeufer(m)), merkmale: () => ({ kleidung: 'k' + T.kleidung, auto: T.auto ? 'A1' : null }) });
       W.melde_an('polizei', 'leute', T.P); T.P.verbinde(W);
     }
     if (T.P && hat('polizei2') && D.k3p2) {

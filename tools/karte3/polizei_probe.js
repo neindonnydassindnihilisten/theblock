@@ -10,7 +10,8 @@
   let kleidung = 0;
   const imAuto = () => typeof imAutoFlag === 'function' && imAutoFlag();
   const P = new Polizei(F, N, { daten: D.k3p, netz: D.k3v.netz, wuerfel: window.K3.wuerfel, arten: window.K3.Npc3.ARTEN, laeden: D.k3n.laeden,
-    schweigt: m => !!(n2 && n2.n2 && n2.n2.schweigt(m.benannt || n2.n2.id_von(m.nr))), merkmale: () => ({ kleidung: 'k' + kleidung, auto: imAuto() ? 'A1' : null }) });
+    // AUSBAU-A (Paket A1): fragt mit dem Läufer bzw. seiner Nummer – auch Namenlose ohne Akte schweigen (npc2.js schweigt_laeufer)
+    schweigt: m => !!(n2 && n2.n2 && n2.n2.schweigt_laeufer(m)), merkmale: () => ({ kleidung: 'k' + kleidung, auto: imAuto() ? 'A1' : null }) });
   W.melde_an('polizei', 'leute', P); P.verbinde(W);
   const FARBE = { streife: [0.15, 0.3, 0.95], sperre: [0.9, 0.15, 0.15], sek: [0.08, 0.08, 0.1] };
   const vorher = window.__k3zeichne; let gezeichnet = 0, zellen = 0;

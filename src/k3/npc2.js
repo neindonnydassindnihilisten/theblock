@@ -36,6 +36,8 @@
       this.mit_plaudern = o.plaudern !== false; this.mit_benannten = o.benannte !== false;
       this.welt = null; this.saat = 1; this.runde = 0; this.tag = null; this.pruef_n = 0;
       this.pers = new Map(this.D.personen.map(p => [p.id, p])); this.ben = new Map(); this.befoerderte = []; this.nr2id = new Map();
+      // AUSBAU-A (Paket A1): Schweigen als Zahl je Läufer-Nummer (bis zu welcher Spielzeit), für Kontakte ohne Akte (Obergrenze der Benannten erreicht)
+      this.still_nr = new Map();
       this.geruecht = this.D.viertel.map(() => 0); this.offen = []; this.weitersagen = [];
       this.plausch = new Map(); this.steht = new Map(); this.letzt = new Map(); this.sicht = new Map(); this.zust = new Map(); this.sperre = new Map();
       this.z = { befoerdert: 0, voll: 0, angesprochen: 0, bedroht: 0, beraubt: 0, bestochen: 0, abgelehnt: 0, plaudern: 0, erschienen: 0, ab: 0, beute_pf: 0, getragen: 0 };
@@ -54,7 +56,8 @@
         let z = null; if (h.mit === 'spieler') z = this.welt && this.welt.spieler; else { const o2 = this.F.leute.find(x => x.nr === h.mit); z = o2 ? lage0(o2) : null; }
         if (z && Math.hypot(z.x - q.x, z.y - q.y) > 0.01) q.a = Math.atan2(z.y - q.y, z.x - q.x); return q; };
       // Zeugen aus NPC I: nach jedem Ereignis die Liste der Wahrnehmenden (verarbeitet in der eigenen Runde, nach NPC I)
-      N.o.schweigt = m => this.schweigt(m.benannt || this.id_von(m.nr));
+      // AUSBAU-A (Paket A1): fragt mit dem Läufer (oder nur seiner Nummer) – Benannte über die Akte, Namenlose über die Zahl
+      N.o.schweigt = m => this.schweigt_laeufer(m);
       const p0 = N.o.protokoll; N.o.protokoll = (e, ort, liste) => { if (p0) p0(e, ort, liste); if (this.R.schwere[e.art] !== undefined) this.offen.push({ e, ort, liste }); };
     }
     verbinde(welt) { this.welt = welt; this.saat = welt.saat; }
@@ -77,10 +80,18 @@
       if (weiter) for (const fid of this.freunde(r.id)) this.weitersagen.push([fid, d * this.R.erinnerung.freund_anteil, art]);   // erzählt am Abend: wirkt beim nächsten Tageswechsel
     }
     schweigt(x, t = this.jetzt()) { const id = typeof x === 'number' ? this.id_von(x) : x, r = id && this.ben.get(id); return !!r && r.schweigt_bis > t; }
+    // AUSBAU-A Anfang (Paket A1, 27.11.2026; Vorschlag 5.1 f des Schlussberichts: „er schweigt trotzdem (Schweigen als Zahl, ohne Beförderung)“)
+    // m: Läufer oder { nr } (Polizei I fragt für Melder außer Sicht nur mit der Nummer)
+    schweigt_laeufer(m, t = this.jetzt()) {
+      const id = m.benannt || this.id_von(m.nr); if (id) return this.schweigt(id, t);
+      const bis = this.still_nr.get(m.nr); return bis !== undefined && bis > t;
+    }
     stumm(nr, r, tage) {
-      const t = this.jetzt(); r.schweigt_bis = Math.max(r.schweigt_bis, t + tage * TAG);
+      const t = this.jetzt();
+      if (r.temp) this.still_nr.set(nr, Math.max(this.still_nr.get(nr) || -1, t + tage * TAG)); else r.schweigt_bis = Math.max(r.schweigt_bis, t + tage * TAG);
       for (const z of this.N.zeugen) if (z.nr === nr && this.R.taeter_spieler.includes(z.art)) { z.will_melden = false; z.schweigt = true; }
     }
+    // AUSBAU-A Ende
     freunde(id) {
       const r = this.ben.get(id) || this.pers.get(id); if (!r) return [];
       const aus = new Set();
@@ -184,7 +195,7 @@
       this.lass_halt(m);
       let beute = 0;
       if (a === 'nachgeben') {
-        if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.eingeschuechtert);
+        this.stumm(m.nr, r, this.R.schweigt_tage.eingeschuechtert);
         if (geld && this.G && r.haus && !(r.leer_bis > t)) {
           const topf = r.neu ? 'hh:' + r.haus : 'p:' + r.id, S = this.G.stand(topf), B = this.R.beute_dm[r.schicht] || this.R.beute_dm.einfach;
           const dm = B[0] + Math.floor(this.zufall.zahl() * (B[1] - B[0] + 1)), hat = S ? S.s + S.w : 0; beute = Math.min(dm * 100, hat);
@@ -213,7 +224,7 @@
       if (pf >= schwelle && r.haus) {
         const topf = r.neu ? 'hh:' + r.haus : 'p:' + r.id;
         if (!this.G.buche('sp:bar', topf, pf, 'bestechung', { wie: 'schwarz_zuerst' })) return { ausgang: 'kein_geld' };
-        this.z.bestochen++; if (!r.temp) { this.stumm(m.nr, r, this.R.schweigt_tage.bestochen); this.aendere(r, this.R.erinnerung.bestochen, t); }
+        this.z.bestochen++; this.stumm(m.nr, r, this.R.schweigt_tage.bestochen); if (!r.temp) this.aendere(r, this.R.erinnerung.bestochen, t);
         this.lass_halt(m); this.halte(m, 'spieler', this.R.steht_s, this.steht); return { ausgang: 'nimmt', id: r.id, schwelle_pf: schwelle };
       }
       this.z.abgelehnt++; if (!r.temp) this.aendere(r, this.R.erinnerung.abgelehnt, t);
@@ -239,6 +250,8 @@
     }
     // ---------- Tageswechsel: Gerücht klingt ab und wird weitergetragen ----------
     tageswechsel(tag) {
+      // AUSBAU-A (Paket A1): abgelaufenes Schweigen der Namenlosen vergessen (nichts hängt für immer, verbindungen.md 2.12)
+      for (const [nr, bis] of this.still_nr) if (bis <= tag * TAG) this.still_nr.delete(nr);
       const ws = this.weitersagen; this.weitersagen = [];
       for (const [fid, d, art] of ws) { const f = this.rec(fid); if (!f) continue; this.aendere(f, d, tag * TAG); f.letzter = { art: 'freund_' + art, t: tag * TAG, viertel: -1 }; }   // Freunde tragen kein Gerücht (halbe Wirkung, nicht weiter)
       const G = this.R.geruecht, halb = Math.pow(0.5, 1 / G.halb_tage);
@@ -324,6 +337,8 @@
     pruefe() { const je = new Map(); let d = 0; for (const m of this.F.leute) if (m.benannt) { je.set(m.benannt, (je.get(m.benannt) || 0) + 1); } for (const z of je.values()) if (z > 1) d++; return { doppelt_sichtbar: d }; }
     zustand() {
       const z = Object.values(this.z); z.push(this.befoerderte.length, this.plausch.size, this.steht.size, this.sicht.size);
+      // AUSBAU-A (Paket A1): gehört zum Zustand, sobald es Einträge gibt (ohne Einträge bleibt die Prüfsumme wie vorher)
+      if (this.still_nr.size) { let b = 0; for (const v of this.still_nr.values()) b += v; z.push(this.still_nr.size, b); }
       for (const g of this.geruecht) z.push(g);
       let s = 0; for (const r of this.ben.values()) s += r.mag; z.push(s);
       return z;

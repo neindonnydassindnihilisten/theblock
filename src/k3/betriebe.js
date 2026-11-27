@@ -8,7 +8,11 @@
 (function (wurzel) {
   'use strict';
   const REGELN = {
-    not_tage: 14,            // Pleite nach so vielen Spieltagen in Folge in Not (Kasse < 1 Monat Fixkosten, geprüft 0 Uhr); gemessen: ohne Spieler ~0,7 % der Läden je Monat
+    // Pleite nach so vielen Spieltagen in Folge in Not (Kasse < 1 Monat Fixkosten, geprüft 0 Uhr)
+    // AUSBAU-A Anfang (Paket A1, 27.11.2026): 30 statt 14 Spieltage – Vorschlag 5.1 (a) des Schlussberichts, angenommen in der Fragerunde vom 27.11.; kippbar.
+    // Gemessen über 12 Spielmonate (test/k3-pleiten-messung.cjs): 47 statt 57 Pleiten auf 305 Läden mit Spieler (art/karte3/pleiten-messung-a.txt)
+    not_tage: 30,
+    // AUSBAU-A Ende
     leer_tage: 14,           // Leerstand bis zur Neueröffnung (A) …
     ap_min: 1,
     leer_mal_max: 8,         // … verdoppelt sich bei jeder weiteren Pleite desselben Ladens bis 8 × (14, 28, 56, 112 Tage; A – zweiter Prüfer 25.11.: ein Laden, der sich nie trägt, ging sonst alle 2 Monate pleite)
