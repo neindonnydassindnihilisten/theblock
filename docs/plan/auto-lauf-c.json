@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-27T16:58:59+01:00",
- "herzschlag": "2026-11-27T17:13:31+01:00",
+ "start": "2026-11-27T20:58:13+01:00",
+ "herzschlag": "2026-11-27T20:58:13+01:00",
  "auftrag": "2026-11-27-1709-ausbau-c",
- "paket": "C1 Leben (angefangen: Bauzettel, Daten)",
+ "paket": "C1 Leben (angefangen: Kern, Prüfung, Gegenproben stehen; offen: Probe-Spieldatei, zweiter Prüfer)",
  "erledigt": [],
- "notiz": "Lauf 1: Auftrag eingetragen, Bauzettel C1 und Daten stehen; als Nächstes Prüfung zuerst"
+ "notiz": "Lauf 2: Lauf 1 endete vorzeitig (letzter Stand 17:29, Sperre stand noch auf läuft, Herzschlag 17:13 älter als 100 Minuten); übernommen"
 }
