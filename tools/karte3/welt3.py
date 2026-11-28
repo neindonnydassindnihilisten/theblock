@@ -816,7 +816,30 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _vd:
         _l = min(_vd, key=lambda l: math.dist((l['x'], l['y']), START[:2])); _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _an.append(dict(n='Test: A2 – Laden mit Tür in der Hauswand (Passanten sehen die Kundschaft)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A2S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['art'] + ', werktags ' + _a2_auf(_l) + ') – einer von 76 Läden, deren Türpunkt in den Daten so in der Hauswand liegt, dass ihn kein Passant sieht. Die Job-Ereignisse (Schichtbeginn, Kundschaft alle 30 Spielminuten, „Laden unbesetzt“) liegen jetzt am Sichtpunkt des Ladens vor der Tür, an dem die Leute auch einen Überfall sehen: Stelle annehmen, Schicht beginnen und warten – einzelne Passanten schauen oder kommen zur Tür. Vorher (Fassung 1) nahm an solchen Läden oft niemand etwas wahr. Offen: 32 von 236 Läden mit Stelle haben auch am Sichtpunkt keinen Gehweg in Sicht (Daten der Karte).', fehlt=_A2F))
-    D['orte'][1:1] = _an
+    # Paket A3 (Auftrag 2026-11-28-1335-ausbau-a): Kleinkram – Pfand, Straßenmusik, Tagelohn (Texte nach dem Kern src/k3/kleinkram.js, F80)
+    KERN += '\n' + open('src/k3/kleinkram.js').read()
+    _A3S = 'Ausbau A3 (Probe): Kleinkram von der Straße, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A3 (Probe): Kleinkram“. Zettel „Kleinkram“ unten links, Flaschen als grüne Kästchen (Platzhalter). '
+    _A3F = 'Keine Handgriffe (Flaschen fliegen nicht, kein Töne-Spiel, kein Verladen), keine Flaschen in Tonnen und Höfen, keine wartenden Tagelöhner am Tor, kein Ordnungsamt; Namen, Sätze, Aussehen sind Platzhalter.'
+    _a3 = []
+    _l = _a2_laden('kiosk', False)
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _a3.append(dict(n='Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A3S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Kiosk, werktags ' + _a2_auf(_l) + '). Flaschen liegen an 154 Stellen: an jedem Haltestellen-Schild und vor jedem Laden, in dem getrunken wird (Kiosk, Späti, Imbiss, Currywurst, Kneipe, Hafenkneipe) – an jedem Spieltag kommen je Stelle 0, 1 oder 2 dazu, höchstens 3 liegen dort. Zu Fuß bis 2,5 m herangehen: sie kommen in den Beutel (höchstens 20), einzelne Passanten schauen. Im Auto, Bus oder Gewahrsam hebt man nichts auf. „Flaschen abgeben (Laden hier)“ an einem offenen Kiosk, Späti, Supermarkt, Kaufhalle, Discounter, Getränkemarkt oder an einer Tankstelle bis 8 m: 25 Pfennig je Flasche, sauber – das Geld kommt aus dem Topf der Bewohner, die Kasse des Ladens bleibt gleich. Der Zettel zeigt den Weg zur nächsten Stelle mit Flaschen.', fehlt=_A3F))
+    _l = _a2_laden('troedel', False)
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _a3.append(dict(n='Test: A3 – Gitarre beim Trödel kaufen', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A3S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Trödel, werktags ' + _a2_auf(_l) + '). „Gitarre kaufen (Trödel hier)“: 80 DM aus dem Bargeld (Schwarzgeld zuerst), einmal – danach „du hast schon eine Gitarre“. Geld dazu über „Geld (Probe)“. Andere Läden: „hier gibt es keine Gitarre“.', fehlt=_A3F))
+    _o = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Markt (Streit, Gefahr)'), None)
+    if _o:
+        _a3.append(dict(n='Test: A3 – Straßenmusik am Markt', x=_o['x'], z=_o['z'], blick=_o.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen', soll=_A3S + 'Hier: Gehweg am Markt. Erst eine Gitarre (Sprungpunkt „Test: A3 – Gitarre beim Trödel kaufen“), dann hier „Musik spielen“. Ein Lied dauert 3 Spielminuten (6 echte Sekunden); zu Beginn jedes Lieds hören es Passanten bis 25 m (einzelne bleiben stehen oder schauen); am Ende gibt jeder Passant bis 12 m mit 10 % eine Münze (50 Pf, 1 DM oder 2 DM), sauber aus dem Topf der Bewohner. Geld nur für Lieder, die zwischen 8 und 22 Uhr enden, und an einer Stelle (60 m) höchstens 20 Lieder am Spieltag. Weiter als 5 m weg, einsteigen, Festnahme oder eine Schicht der Anstellung: die Musik endet. Gemessen in der Gesamtwelt (28.11.): am Markt um 11 Uhr nur 0–1 Läufer bis 12 m (36 in der ganzen Blase) – 10 Lieder brachten 3 Zuhörer und 0 DM; mit vielen Läufern (Prüfung K8) rund 9 Zuhörer und 0,67 DM je Lied. Der Zettel zeigt Zuhörer und Münzen des letzten Lieds.', fehlt=_A3F + ' Offen: bei der jetzigen Läufer-Dichte bringt Musik fast nichts.'))
+    _l = None
+    for _art in ('lager', 'spedition', 'schrottplatz', 'bootswerft', 'baumarkt', 'fischhalle'):
+        _l = _a2_laden(_art, False)
+        if _l: break
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _a3.append(dict(n='Test: A3 – Tagelohn am Betrieb (morgens)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A3S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['art'] + ', werktags ' + _a2_auf(_l) + '). „Als Tagelöhner anheuern (Betrieb hier)“ nur in den ersten 2 Stunden nach dem Öffnen (werktags und samstags), bis 8 m, einmal am Spieltag, nicht gesucht, nicht in einer Schicht der Anstellung. Dann 4 Stunden am Stück am Betrieb bleiben (bis 25 m, zu Fuß): 32 DM bar auf die Hand, Schwarzgeld, aus dem Topf der Bewohner. Wer vorher weggeht, einsteigt oder festgenommen wird, bekommt nichts – auch wenn er zurückkommt. „Bis Tagelohn-Ende vorspulen“ zahlt, wenn du danach noch am Betrieb stehst. Beginn und Ende sieht man am Betrieb (einzelne Passanten schauen). Zu einer anderen Uhrzeit: „1 Spieltag vorspulen“ (Ausbau A2) und die Uhr der Probe.', fehlt=_A3F))
+    D['orte'][1:1] = _a3 + _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

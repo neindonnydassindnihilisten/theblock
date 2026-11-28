@@ -71,9 +71,11 @@ let summe1 = null;
       if (b3.s - b2.s !== l.reduce((a, x) => a + x.d.pf, 0) || b3.w !== b2.w) f.push('Münzen: bar sauber +' + (b3.s - b2.s) + ', schwarz +' + (b3.w - b2.w) + ' statt ' + l.reduce((a, x) => a + x.d.pf, 0));
       if (T.N && T.N.zeugen.length !== z0) f.push('Musik macht Zeugen: ' + (T.N.zeugen.length - z0));
       if (T.__ev.some(x => x.art === 'zeuge_will_melden' || x.art === 'panik')) f.push('Meldung oder Panik');
-      if (T.N && !(T.N.z.je && (T.N.z.je.gaffen || 0) > 0)) f.push('keiner bleibt stehen');
+      // die Leute nehmen die Musik wahr und reagieren nur wie auf einen Job (schauen, stehen bleiben, nichts) – wie oft sie stehen bleiben, misst K8 der Prüfung Kleinkram mit vielen Läufern;
+      // in der Gesamtwelt sind am Markt nur wenige (gemessen 28.11.: 0–1 Läufer in 12 m bei 36 in der Blase), „mindestens einer bleibt stehen“ wäre hier Zufall (Lauf 5)
+      if (T.N) { const je = T.N.z.je || {}; if (!(T.N.z.wahrgenommen > 0)) f.push('die Leute nehmen die Musik nicht wahr (' + JSON.stringify(T.N.z) + ')'); if ((je.fliehen || 0) + (je.melden || 0) + (je.einmischen || 0)) f.push('Reaktionen außer schauen und stehen bleiben: ' + JSON.stringify(je)); }
       if (!geldOk(T)) f.push('Geld-Prüfung ' + JSON.stringify([T.G.pruefe(), T.Kk.pruefe()]));
-      summe1 = T.W.pruefsumme(); beleg = T.Kk.stellen.length + ' Stellen; Tagelohn ' + LAGER.id + ' 32 DM schwarz, 2× job_tagelohn am Sichtpunkt; Markt: ' + l.length + ' Lieder, ' + zuh + ' Zuhörer, ' + ((b3.s - b2.s) / 100).toFixed(2) + ' DM, ' + (T.N ? (T.N.z.je.gaffen || 0) + '× stehen geblieben (alle Ereignisse)' : '') + ', 0 Zeugen';
+      summe1 = T.W.pruefsumme(); beleg = T.Kk.stellen.length + ' Stellen; Tagelohn ' + LAGER.id + ' 32 DM schwarz, 2× job_tagelohn am Sichtpunkt; Markt: ' + l.length + ' Lieder, ' + zuh + ' Zuhörer, ' + ((b3.s - b2.s) / 100).toFixed(2) + ' DM, ' + (T.N ? T.N.z.wahrgenommen + ' Wahrnehmungen (' + JSON.stringify(T.N.z.je) + ')' : '') + ', 0 Zeugen';
     }
   }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, 6).join(' · ') : beleg);

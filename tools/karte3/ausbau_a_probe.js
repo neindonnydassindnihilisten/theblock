@@ -60,5 +60,56 @@
     A.pakete.push('A2');
     A.a2 = { ar, W, meldung: () => m2, zettel: () => text() };
   }
+  // ---------- Paket A3: Kleinkram – Pfand, Straßenmusik, Tagelohn (Auftrag 2026-11-28-1335-ausbau-a, Bauzettel docs/plan/bauzettel-kleinkram-ab.md) ----------
+  // Kern src/k3/kleinkram.js; nutzt Wirtschaft, Geld, Betriebe, die Arbeit (A2), die Polizei der Seite und die Läufer des Motors (Zuhörer). Flaschen als grüne Kästchen, Zettel und Knöpfe: Platzhalter.
+  const k3 = window.__k3 && window.__k3();
+  if (wi && gd && window.K3 && window.K3.Kleinkram3 && D.k3oe) {
+    const { Kleinkram, stellen } = window.K3.Kleinkram3, W = wi.W, dm = window.K3.Geld3.dm, F = k3 && k3.F, ar = A.a2 ? A.a2.ar : null;
+    const leute = (x, y, r) => { if (!F) return 0; let c = 0; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) c++; } return c; };
+    const kk = new Kleinkram({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, arbeit: ar, daten: D.k3w, sicht: D.k3n ? D.k3n.laeden : null,
+      stellen: stellen({ oepnv: D.k3oe, tram: D.k3sb, laeden: D.k3w.laeden, sicht: D.k3n ? D.k3n.laeden : null }), leute, saat: 1,
+      fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), gewahrsam: () => !!(p2 && p2.Q && p2.Q.gewahrsam),
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('kleinkram', 'folgen', kk); kk.verbinde(W);
+    // Flaschen: ein grünes Kästchen je Flasche an der Stelle (Platzhalter), nur in der Nähe
+    const vorher = window.__k3zeichne; let gezeichnet = 0;
+    window.__k3zeichne = (kasten, bodenY, eye, AF) => {
+      if (vorher) vorher(kasten, bodenY, eye, AF);
+      gezeichnet = 0; for (const q of kk.stellen) { if (q.n <= 0 || Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) > 120) continue;
+        for (let i = 0; i < q.n; i++) { kasten(q.x + 0.25 * i, bodenY(q.x, q.y) + 0.15, q.y, 0, 0.12, 0.12, 0.3, [0.2, 0.7, 0.25]); gezeichnet++; } }
+    };
+    const G3_ = gruppe('Ausbau A3 (Probe): Kleinkram'); let m3 = '', m3nr = 0;
+    const GRUND = { nicht_moeglich: 'hier nicht möglich', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', kein_pfand: 'hier nehmen sie kein Pfand', keine_flaschen: 'keine Flaschen im Beutel', zu: 'gerade zu',
+      zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', kein_geld: 'nicht genug Geld', keine_gitarre_hier: 'hier gibt es keine Gitarre (beim Trödel)', hat_gitarre: 'du hast schon eine Gitarre', keine_gitarre: 'keine Gitarre (beim Trödel kaufen)',
+      spielt_schon: 'du spielst schon', spielt_nicht: 'du spielst gerade nicht', bei_der_arbeit: 'erst die Schicht beenden', kein_tagelohn: 'hier nehmen sie keine Tagelöhner (Lager, Spedition, Schrottplatz, Bootswerft, Baumarkt, Fischhalle)',
+      laeuft: 'der Tagelohn läuft schon', heute_schon: 'heute schon einen Tagelohn gehabt', eigener_betrieb: 'das ist dein eigener Betrieb', gesucht: 'gesucht – keiner nimmt dich', zu_spaet: 'zu spät – Tagelöhner nehmen sie nur in den ersten 2 Stunden nach dem Öffnen' };
+    const ENDE = { fertig: '4 Stunden voll', aufgegeben: 'aufgegeben', gegangen: 'weggegangen – nichts', festnahme: 'festgenommen – nichts', schicht: 'Schicht der Anstellung begonnen – nichts', betrieb_zu: 'der Betrieb hat zu – nichts' };
+    const uhr = t => { const s = ((t % 86400) + 86400) % 86400; return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0'); };
+    const sag3 = t => { m3 = t; m3nr = kk.nr; zeichne3(); };
+    const naechste = () => { const p = W.spieler; let b = null, bd = Infinity; for (const q of kk.stellen) { if (q.n <= 0) continue; const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; b = q; } } return b ? [b, bd] : null; };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:370px;bottom:12px;display:none;max-width:330px;font-size:12px;white-space:pre-line'; zl.id = 'kzettel'; document.body.appendChild(zl);
+    const text3 = () => { const z = ['[Kleinkram – Platzhalter]'], M = kk.musik, T = kk.tagelohn, zu = kk.zuletzt;
+      z.push('Flaschen im Beutel: ' + kk.beutel + ' von ' + kk.R.beutel_max + ' (je ' + dm(kk.R.pfand_pf) + ' Pfand) · Gitarre: ' + (kk.gitarre ? 'ja' : 'nein'));
+      const nq = naechste(); if (nq) z.push('nächste Flaschen: ' + Math.round(nq[1]) + ' m (' + nq[0].n + ')');
+      if (M) z.push('Musik: Lied ' + M.lied + ', zu Ende um ' + uhr(M.lied_ende) + ' Uhr – bleib bis 5 m am Platz; Passanten bis 12 m jetzt: ' + leute(M.x, M.y, kk.R.zuhoerer_m));
+      if (zu.lied && (M || m3nr < zu.lied.nr)) z.push('letztes Lied: ' + zu.lied.zuhoerer + ' Zuhörer, ' + zu.lied.muenzen.length + ' Münzen, ' + dm(zu.lied.pf) + (zu.lied.pf === 0 && zu.lied.zuhoerer === 0 ? ' (niemand da, vor 8 oder nach 22 Uhr, oder hier heute schon 20 Lieder)' : ''));
+      if (T) z.push('Tagelohn bei ' + T.id + ' bis ' + uhr(T.ende) + ' Uhr – bleib am Betrieb (bis 25 m), sonst gibt es nichts');
+      if (zu.tagelohn && m3nr < zu.tagelohn.nr) z.push('Tagelohn zu Ende (' + (ENDE[zu.tagelohn.grund] || zu.tagelohn.grund) + ')' + (zu.tagelohn.pf ? ': ' + dm(zu.tagelohn.pf) + ' schwarz' : ''));
+      if (m3) z.push(m3); return z.join('\n'); };
+    const zeichne3 = () => { const t = text3(); zl.style.display = 'block'; zl.textContent = t; };
+    const tu3 = (was, fn) => { const r = fn(); sag3(was + ': ' + (r.ok ? 'ok' + (r.pf !== undefined ? ' (' + dm(r.pf) + (r.flaschen ? ' für ' + r.flaschen + ' Flaschen' : '') + ')' : '') : GRUND[r.grund] || r.grund)); return r; };
+    const hier = (was, fn) => { const L = wi.hier(); if (!L) return sag3(was + ': kein Laden in der Nähe'); tu3(was + ' bei ' + (L.name || L.art) + ' (' + L.id + ', ' + L.art + ')', () => fn(L.id)); };
+    G3_.knopf('Flaschen abgeben (Laden hier)', () => hier('Flaschen abgeben', id => kk.abgeben(id)));
+    G3_.knopf('Gitarre kaufen (Trödel hier)', () => hier('Gitarre kaufen', id => kk.kaufe_gitarre(id)));
+    G3_.knopf('Musik spielen', () => tu3('Musik', () => kk.spiele()));
+    G3_.knopf('Musik aufhören', () => tu3('Aufhören', () => kk.hoere_auf()));
+    G3_.knopf('Als Tagelöhner anheuern (Betrieb hier)', () => hier('Tagelohn', id => kk.anheuern(id)));
+    G3_.knopf('Tagelohn aufgeben', () => tu3('Tagelohn aufgeben', () => kk.aufgeben()));
+    G3_.knopf('Bis Tagelohn-Ende vorspulen', () => { if (!kk.tagelohn) return sag3('Vorspulen: kein Tagelohn'); W.uhr.t = Math.max(W.uhr.t, kk.tagelohn.ende); });
+    setInterval(zeichne3, 250); window.__ausbauA3Zeichne = zeichne3;
+    A.pakete.push('A3');
+    A.a3 = { kk, W, meldung: () => m3, zettel: () => text3(), gezeichnet: () => gezeichnet, leute };
+  }
   window.__ausbauA = () => A;
 })();

@@ -1,0 +1,15 @@
+✔ GK1 Kleinkram in der Gesamtwelt
+✔ GK2 Fahndung der echten Polizei
+✔ GK3 Festnahme und Gewahrsam
+✔ GK4 im eigenen Auto
+✔ GK5 Schicht der Anstellung
+✔ GK6 Gleichlauf
+  rot GK2 Fahndung nicht verbunden – 5 von 6 (rot: GK2)
+  rot GK3 Gewahrsam nicht verbunden – 5 von 6 (rot: GK3)
+  rot GK4 eigenes Auto zählt nicht – 5 von 6 (rot: GK4)
+  rot GK1 Läufer nicht verbunden – 5 von 6 (rot: GK1)
+  rot GK1 Bahn-Halte fehlen – 5 von 6 (rot: GK1)
+  rot GK1 Sichtpunkte nicht übergeben – 5 von 6 (rot: GK1)
+  rot GK5 Arbeit nicht übergeben – 5 von 6 (rot: GK5)
+  rot GK1 Kleinkram meldet sich nicht an – 2 von 6 (rot: GK1 GK3 GK4 GK5)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 8 von 8

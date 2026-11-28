@@ -175,6 +175,58 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         console.log('A2 Tür in der Hauswand:', JSON.stringify(r)); if (!r.hier || !r.text) f.push('A2 Tür in der Hauswand: Sprungpunkt steht nicht vor dem genannten Laden ' + JSON.stringify(r));
         else if (!r.ort || Math.hypot(r.ort[0] - r.sicht[0], r.ort[1] - r.sicht[1]) > 0.01) f.push('A2 Tür in der Hauswand: Ereignisse bei ' + JSON.stringify(r.ort) + ' statt am Sichtpunkt ' + JSON.stringify(r.sicht)); else if (r.wochentag < 6 && (!r.stelle || !r.laeuft)) f.push('A2 Tür in der Hauswand: Schicht begann nicht ' + JSON.stringify(r)); }
     }
+    // ================= Lauf 5 (28.11.2026, Auftrag 2026-11-28-1335-ausbau-a): Paket A3 Kleinkram – jeder Sprungpunkt über die Knöpfe, die sein Text nennt (F80) =================
+    await neuLaden();
+    const da3 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da3 || !da3.includes('A3')) f.push('Ausbau A3 fehlt in der Seite (window.__ausbauA, Paket A3)');
+    else {
+      const P3 = ['Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben', 'Test: A3 – Gitarre beim Trödel kaufen', 'Test: A3 – Straßenmusik am Markt', 'Test: A3 – Tagelohn am Betrieb (morgens)'];
+      for (const n of P3) if (!t.some(x => x[1] === n && x[2] === 'Neu zum Testen')) f.push('Sprungpunkt fehlt: ' + n);
+      const [pp, pg, pm, ptl] = P3.map(n => t.find(x => x[1] === n));
+      // werktags 12 Uhr (Tag der Seite oder der nächste Werktag): die Läden sind offen
+      const mittag = `(() => { const W = window.__ausbauA().a3.W; let d = Math.floor(W.uhr.t / 86400) + 1; while (((d % 7) + 7) % 7 > 4) d++; return d; })()`;
+      if (pp && pg && pm && ptl) {
+        const r = await p.evaluate(([ip, ig, im, it, kAb, kGi, kSp, kAuf, kTl, kVor, MT]) => {
+          const A = window.__ausbauA().a3, kk = A.kk, W = A.W, g = window.__geld().g, aus = {}, st = id => { const T = g.stand(id); return T ? T.s + T.w : 0; };
+          const zt = () => { window.__ausbauA3Zeichne(); const z = document.getElementById('kzettel'); return z && z.style.display !== 'none' ? z.textContent : null; };
+          const tag = eval(MT), hin = (i, std) => { __sprung(i); W.uhr.t = tag * 86400 + std * 3600; __schritt(0.05, 4); window.__wirtschaftZeichne(); return window.__wirtschaft().hier(); };
+          aus.stellen = kk.stellen.length; const N = window.__npc && window.__npc(), z0 = N ? N.n.zeugen.length : 0;
+          // Pfand: am Kiosk des Textes; Flaschen in der Nähe (grüne Kästchen), zur nächsten Stelle mit Flaschen gehen, zurück, abgeben
+          { const L = hin(ip, 12); aus.p = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[ip].soll.includes('(' + L.id + ', ') };
+            if (L) { window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [W.spieler.x, 0, W.spieler.y], []); aus.p.kaestchen = A.gezeichnet();
+              let q = null, qd = Infinity; for (const s of kk.stellen) { const d = Math.hypot(s.x - W.spieler.x, s.y - W.spieler.y); if (s.n > 0 && d < qd) { qd = d; q = s; } }
+              const z1 = zt(); aus.p.weg = z1 && /nächste Flaschen: \d+ m/.test(z1); aus.p.q = q && [q.id, q.n, Math.round(qd)];
+              if (q) { const n0 = q.n, b0 = kk.beutel; W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; __schritt(0.05, 3); aus.p.genommen = kk.beutel - b0; aus.p.liegen = q.n; aus.p.soll = n0; }
+              __sprung(ip); __schritt(0.05, 2); window.__wirtschaftZeichne(); const n = kk.beutel, b0 = g.stand('sp:bar').s, k0 = st(L.kasse); eval(kAb); aus.p.abgabe = { n, bar: g.stand('sp:bar').s - b0, kasse: st(L.kasse) - k0, rest: kk.beutel, m: A.meldung() }; } }
+          // Gitarre beim Trödler des Textes
+          { const L = hin(ig, 12); aus.g = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[ig].soll.includes('(' + L.id + ', ') };
+            if (L) { g.schoepfe('sp:bar', 20000, 's', 'entwickler'); const b0 = st('sp:bar'), k0 = st(L.kasse); eval(kGi); aus.g.hat = kk.gitarre; aus.g.bar = b0 - st('sp:bar'); aus.g.kasse = st(L.kasse) - k0; eval(kGi); aus.g.zweite = A.meldung(); } }
+          // Musik am Markt um 11 Uhr: drei Lieder (Zeitsprung je Lied, der Kern zahlt je Schritt höchstens eines), dann 6 m weggehen – die Musik endet
+          { hin(im, 11); const zae = a => W.ereignisse.zaehler[a] || 0, e0 = zae('job_musik'), l0 = kk.z.lieder; eval(kSp); aus.m = { laeuft: !!kk.musik, m: A.meldung() };
+            for (let k = 0; k < 3; k++) { W.uhr.t += 180; __schritt(0.05, 3); }
+            aus.m.lieder = kk.z.lieder - l0; aus.m.anfaenge = zae('job_musik') - e0; aus.m.zettel = zt(); aus.m.leute = A.leute(W.spieler.x, W.spieler.y, 12);
+            const s = W.spieler; W.spieler = { x: s.x + 6, y: s.y, blick: 0 }; __schritt(0.05, 3); aus.m.danach = !!kk.musik; eval(kAuf); aus.m.auf = A.meldung(); }
+          // Tagelohn am Betrieb des Textes: 7:05 Uhr anheuern, bis zum Ende vorspulen – 32 DM schwarz
+          { const L = hin(it, 7 + 5 / 60); aus.t = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[it].soll.includes('(' + L.id + ', ') };
+            if (L) { const b0 = g.stand('sp:bar'), s0 = b0.s, w0 = b0.w; eval(kTl); aus.t.laeuft = !!kk.tagelohn; aus.t.m = A.meldung(); eval(kVor); __schritt(0.05, 3);
+              const b1 = g.stand('sp:bar'); aus.t.schwarz = b1.w - w0; aus.t.sauber = b1.s - s0; aus.t.zettel = zt(); eval(kTl); aus.t.zweiter = A.meldung(); } }
+          aus.zeugen = N ? N.n.zeugen.length - z0 : null; aus.geld = g.pruefe(); aus.pruefe = kk.pruefe(); return aus; },
+          [pp[0], pg[0], pm[0], ptl[0], knopf('Flaschen abgeben (Laden hier)'), knopf('Gitarre kaufen (Trödel hier)'), knopf('Musik spielen'), knopf('Musik aufhören'), knopf('Als Tagelöhner anheuern (Betrieb hier)'), knopf('Bis Tagelohn-Ende vorspulen'), mittag]);
+        console.log('A3:', JSON.stringify(r));
+        if (r.stellen !== 154) f.push('A3: ' + r.stellen + ' Stellen statt 154');
+        if (!r.p.hier || r.p.art !== 'kiosk' || !r.p.text) f.push('A3 Pfand: Sprungpunkt steht nicht vor dem genannten Kiosk ' + JSON.stringify(r.p));
+        else { if (!(r.p.kaestchen > 0)) f.push('A3 Pfand: keine Flaschen-Kästchen in der Nähe'); if (!r.p.weg) f.push('A3 Pfand: Zettel zeigt den Weg zur nächsten Stelle nicht');
+          if (!r.p.q || r.p.genommen !== Math.min(r.p.soll, 20) || r.p.liegen !== r.p.soll - r.p.genommen) f.push('A3 Pfand: aufheben ' + JSON.stringify(r.p));
+          if (!(r.p.abgabe.n > 0) || r.p.abgabe.bar !== 25 * r.p.abgabe.n || r.p.abgabe.kasse !== 0 || r.p.abgabe.rest !== 0 || !/Flaschen abgeben .*: ok/.test(r.p.abgabe.m)) f.push('A3 Pfand: abgeben ' + JSON.stringify(r.p.abgabe)); }
+        if (!r.g.hier || r.g.art !== 'troedel' || !r.g.text) f.push('A3 Gitarre: Sprungpunkt steht nicht vor dem genannten Trödler ' + JSON.stringify(r.g));
+        else if (!r.g.hat || r.g.bar !== 8000 || r.g.kasse !== 8000 || !/schon eine Gitarre/.test(r.g.zweite)) f.push('A3 Gitarre: ' + JSON.stringify(r.g));
+        if (!r.m.laeuft || r.m.lieder !== 3 || r.m.anfaenge !== 4 || !/letztes Lied: \d+ Zuhörer/.test(r.m.zettel || '') || r.m.danach || !/du spielst gerade nicht/.test(r.m.auf)) f.push('A3 Musik: ' + JSON.stringify(r.m));
+        if (!r.t.hier || !r.t.text) f.push('A3 Tagelohn: Sprungpunkt steht nicht vor dem genannten Betrieb ' + JSON.stringify(r.t));
+        else if (!r.t.laeuft || r.t.schwarz !== 3200 || r.t.sauber !== 0 || !/Tagelohn zu Ende \(4 Stunden voll\)/.test(r.t.zettel || '') || !/heute schon/.test(r.t.zweiter)) f.push('A3 Tagelohn: ' + JSON.stringify(r.t));
+        if (r.zeugen) f.push('A3: ' + r.zeugen + ' Zeugen'); if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A3: Geld-Prüfung ' + JSON.stringify([r.geld, r.pruefe]));
+        await p.screenshot({ path: 'ausbau_a3.png' });
+      }
+    }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
