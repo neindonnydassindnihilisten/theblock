@@ -12,7 +12,8 @@ module.exports = [
   ['Laden-Monat jeden Tag', 'if (L.mon < mon) this.laden_monat(L, mon);', 'if (L.mon <= mon) this.laden_monat(L, mon);'],
   ['Haus-Monat jeden Tag', 'if (H.mon < mon) this.haus_monat(H, mon);', 'if (H.mon <= mon) this.haus_monat(H, mon);'],
   ['Monat 31 Tage', 'mon = Math.floor(tag / this.T.monat_tage);', 'mon = Math.floor(tag / 31);'],
-  ['Haus zahlt keine Miete', '      this._kosten(H.topf, this.miete_hh(H));\n', ''],
+  // AUSBAU-A (Paket A5b, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): die Miete steht seit dem Haken vermieter im Zweig „sonst nach auswärts“ – dieselbe Gegenprobe an der neuen Stelle
+  ['Haus zahlt keine Miete', ' else this._kosten(H.topf, this.miete_hh(H)); }', ' }'],
   ['Benannter zahlt keine Miete', 'this._kosten(B.bar, this.miete_b(B));', ''],
   ['Kette lässt den Gewinn in der Stadt', 'if (L.kette) this._ab(L.kasse, e); else this._bu(L.kasse, this.pool.id, e)', 'this._bu(L.kasse, this.pool.id, e)'],
   ['Lohn doppelt (Laden und auswärts)', 'const b = this._bu(L.kasse, B.bar, pf(T.lohn_netto));', "const b = this._bu(L.kasse, B.bar, pf(T.lohn_netto)) + 0 * this._zu(B.bar, pf(T.lohn_netto), 'auswaerts');"],
