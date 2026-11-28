@@ -49,8 +49,8 @@ function welt(o = {}) {
   const wd = o.daten || kopie(WD), W = new K3.Welt({ saat: o.saat ?? 1, uhr: { start: 0, tempo: o.tempo ?? 1800 } }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
-  const zs = { stufe: 0, gewahrsam: false }; let a = null;
-  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam, regeln: o.regeln }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
+  const zs = { stufe: 0, gewahrsam: false, unterwegs: false }; let a = null;
+  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam, unterwegs: () => zs.unterwegs, regeln: o.regeln }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   const ev = []; W.ereignisse.hoere(e => ev.push(Object.assign({ tt: W.uhr.t }, e)));
   return { W, g, w, b, a, ev, zs };
@@ -83,6 +83,7 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
       vor(T.W, BK); bis(T.W, 0, 10); erw('Bank (Ausbildung nötig)', T.a.auskunft(BK.id), 'keine_ausbildung'); erw('unbekannter Laden', T.a.auskunft('L999x'), 'nicht_moeglich');
       vor(T.W, K); T.zs.stufe = SOLL.gesucht_ab; erw('gesucht (Stufe 1)', T.a.auskunft(K.id), 'gesucht'); erw('annehmen gesucht', T.a.annehmen(K.id), 'gesucht'); T.zs.stufe = 0;
       T.zs.gewahrsam = true; erw('im Gewahrsam', T.a.auskunft(K.id), 'gewahrsam'); T.zs.gewahrsam = false;
+      T.zs.unterwegs = true; erw('im Wagen (Auto, Bus, Bahn, Taxi)', T.a.auskunft(K.id), 'unterwegs'); T.zs.unterwegs = false;
       if (T.a.stelle) f.push('nach lauter Ablehnungen eine Stelle');
       erw('annehmen', T.a.annehmen(K.id), true); if (!T.a.stelle || T.a.stelle.id !== K.id) f.push('Stelle nicht gemerkt');
       vor(T.W, K2); erw('zweite Stelle', T.a.auskunft(K2.id), 'hat_stelle'); erw('zweite Stelle annehmen', T.a.annehmen(K2.id), 'hat_stelle'); if (!T.a.stelle || T.a.stelle.id !== K.id) f.push('zweite Stelle hat die erste ersetzt');
@@ -282,6 +283,9 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   { const T = an(); const pz = T.b.pleite_erzwingen(K.id); minuten(T.W, 2); if (!pz.ok || T.a.schicht) f.push('Fall leer: Pleite'); if (T.ev.some(x => x.art === 'job_schicht' && x.daten.was === 'ende')) f.push('Pleite meldet „Schichtende“ an der Tür'); }
   // gesucht genau ab Stufe 1: keine neue Schicht
   { const T = an(); T.a.beenden(); T.zs.stufe = SOLL.gesucht_ab; const r = T.a.beginnen(); if (r.ok || r.grund !== 'gesucht') f.push('Schicht beginnen bei Stufe ' + SOLL.gesucht_ab + ': ' + JSON.stringify(r)); T.zs.stufe = SOLL.gesucht_ab - 1; const r2 = T.a.beginnen(); if (!r2.ok) f.push('Schicht beginnen bei Stufe ' + (SOLL.gesucht_ab - 1) + ': ' + JSON.stringify(r2)); }
+  // in einen Wagen steigen (Auto, Bus, Bahn, Taxi) ist weggehen, auch wenn der Wagen vor der Tür steht: Schicht endet, bezahlt bis dahin, „unbesetzt“; im Wagen beginnt keine Schicht
+  { const T = an(), b0 = bar(T.g); T.zs.unterwegs = true; minuten(T.W, 2); const b1 = bar(T.g), e = endeEv(T), r = T.a.beginnen(); T.zs.unterwegs = false; const r2 = T.a.beginnen();
+    if (T.ev.filter(x => x.art === 'job_unbesetzt').length !== 1 || !e || e.grund !== 'verlassen' || b1.s - b0.s !== 4 * SOLL.viertel_pf) f.push('in den Wagen gestiegen: ' + JSON.stringify(e) + ', bar +' + (b1.s - b0.s)); if (r.ok || r.grund !== 'im_wagen') f.push('im Wagen eine Schicht beginnen: ' + JSON.stringify(r)); if (!r2.ok) f.push('nach dem Aussteigen beginnen: ' + JSON.stringify(r2)); merke(T, 'A5 Wagen'); }
   // weggehen und vorspulen: bezahlt nur, solange der Spieler am Laden war (60 Minuten), „unbesetzt“ wird gemeldet
   { const T = an(), b0 = bar(T.g); vor(T.W, K, 100); T.W.uhr.t += 10 * 3600; T.W.laufe(180); const b1 = bar(T.g), e = endeEv(T), u = T.ev.filter(x => x.art === 'job_unbesetzt').length;
     if (T.a.schicht || b1.s - b0.s !== 4 * SOLL.viertel_pf || !e || e.grund !== 'verlassen' || u !== 1) f.push('weggehen und 10 Stunden vorspulen: bar +' + (b1.s - b0.s) + ' statt +' + 4 * SOLL.viertel_pf + ', ' + u + '× unbesetzt, ' + JSON.stringify(e)); beleg.push('weg und vorgespult: 60 min bezahlt'); merke(T, 'A5 vorspulen'); }

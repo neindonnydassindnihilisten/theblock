@@ -31,7 +31,10 @@ module.exports = [
   ['A7 Reichweite „unbesetzt“ 50 m', K, 'job_unbesetzt: 15 }, ereignis_s: 60,', 'job_unbesetzt: 50 }, ereignis_s: 60,'],
   // ======== Fassung 2 (Ausbau-Lauf 3, 28.11.2026): Liste nach dem neu gefassten Kern, mit den Fehlervarianten des zweiten Prüfers (v01–v26, n01–n05) ========
   // ---- Stelle annehmen ----
-  ['A2 im Gewahrsam eingestellt', K, "if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.stelle) return this._nein('hat_stelle');", "if (this.stelle) return this._nein('hat_stelle');"],
+  ['A2 im Gewahrsam eingestellt', K, "if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.unterwegs()) return this._nein('unterwegs');", "if (this.unterwegs()) return this._nein('unterwegs');"],
+  ['A2 im Wagen eingestellt', K, "if (this.unterwegs()) return this._nein('unterwegs');", ''],
+  ['A5 im Wagen beginnt eine Schicht', K, "if (this.unterwegs()) return this._nein('im_wagen');", ''],
+  ['A5 im Wagen läuft die Schicht weiter', K, '_da(L) { return !this.gewahrsam() && !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.gewahrsam() && this._abstand(L) <= this.R.weg_m; }'],
   ['A2 zweite Stelle ersetzt die erste', K, "if (this.stelle) return this._nein('hat_stelle');", ''],
   ['A2 eigener Betrieb stellt ein', K, "if (this._eigen(id)) return this._nein('eigener_betrieb');", ''],
   ['A2 gesucht eingestellt', K, "if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\n      if (this._zu(L)) return this._nein('zu');", "if (this._zu(L)) return this._nein('zu');"],
@@ -74,9 +77,9 @@ module.exports = [
   ['A4 Topf knapp: Schwarzgeld des Topfs zählt mit', K, 'lohn = Math.min(soll, P ? P.s : 0); let gezahlt = 0;', 'lohn = Math.min(soll, P ? P.s + P.w : 0); let gezahlt = 0;'],
   ['A4 Deckel zählt auch nicht gezahlten Lohn', K, 'this.monat_pf += gezahlt;', 'this.monat_pf += soll;'],
   // ---- Schicht endet ----
-  ['A5 verlassen beendet nicht', K, '_da(L) { return !this.gewahrsam() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.gewahrsam(); }'],
-  ['A5 Festnahme beendet nicht', K, '_da(L) { return !this.gewahrsam() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return this._abstand(L) <= this.R.weg_m; }'],
-  ['A5 Fahndung beendet die laufende Schicht', K, '_da(L) { return !this.gewahrsam() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.gewahrsam() && this.fahndung() < 1 && this._abstand(L) <= this.R.weg_m; }'],
+  ['A5 verlassen beendet nicht', K, '_da(L) { return !this.gewahrsam() && !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.gewahrsam() && !this.unterwegs(); }'],
+  ['A5 Festnahme beendet nicht', K, '_da(L) { return !this.gewahrsam() && !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }'],
+  ['A5 Fahndung beendet die laufende Schicht', K, '_da(L) { return !this.gewahrsam() && !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }', '_da(L) { return !this.gewahrsam() && !this.unterwegs() && this.fahndung() < 1 && this._abstand(L) <= this.R.weg_m; }'],
   ['A5 Festnahme gilt als „verlassen“', K, "this._ende(this.gewahrsam() ? 'festnahme' : 'verlassen', S.da);", "this._ende('verlassen', S.da);"],
   ['A5 weggegangen: bezahlt bis jetzt (auch nach dem Vorspulen)', K, "this._ende(this.gewahrsam() ? 'festnahme' : 'verlassen', S.da);", "this._ende(this.gewahrsam() ? 'festnahme' : 'verlassen', t);"],
   ['A5 Anwesenheit wird nie nachgeführt', K, 'S.da = Math.min(t, S.ende);', ''],
@@ -88,7 +91,7 @@ module.exports = [
   ['A5 wer den Laden kauft, behält die Stelle', K, "else if (this._eigen(St.id)) { if (S) this._ende('eigener_betrieb', this._bis()); this._weg('eigener_betrieb'); }", ''],
   ['A5 gesucht beginnt eine Schicht', K, "if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\n      const L = this.w.laeden.get(St.id), schluss = this.fenster(L, t);", 'const L = this.w.laeden.get(St.id), schluss = this.fenster(L, t);'],
   ['A5 v23 Schicht beginnt bei Stufe 1', K, "if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\n      const L = this.w.laeden.get(St.id), schluss", "if (this.fahndung() > this.R.gesucht_ab) return this._nein('gesucht');\n      const L = this.w.laeden.get(St.id), schluss"],
-  ['A5 im Gewahrsam beginnen', K, "if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\n      const L", "if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\n      const L"],
+  ['A5 im Gewahrsam beginnen', K, "if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.unterwegs()) return this._nein('im_wagen');", "if (this.unterwegs()) return this._nein('im_wagen');"],
   ['A5 beginnen aus der Ferne', K, "if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const heute = this._min(tag);", 'const heute = this._min(tag);'],
   ['A5 beginnen im geschlossenen Laden', K, "if (this._zu(L) || schluss === null) return this._nein('zu');", "if (this._zu(L)) return this._nein('zu'); if (schluss === null) return { ok: true, bis: t };"],
   ['A5 zweimal beginnen', K, "if (this.schicht) return this._nein('laeuft');", ''],

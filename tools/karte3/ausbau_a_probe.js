@@ -22,28 +22,31 @@
   const wi = window.__wirtschaft && window.__wirtschaft(), gd = window.__geld && window.__geld(), be = window.__betriebe && window.__betriebe(), pz = window.__polizei && window.__polizei(), p2 = window.__polizei2 && window.__polizei2();
   if (wi && gd && window.K3 && window.K3.Arbeit3) {
     const { Arbeit } = window.K3.Arbeit3, W = wi.W, dm = window.K3.Geld3.dm;
-    const ar = new Arbeit({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, tabellen: D.k3wt, daten: D.k3w,
-      fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), gewahrsam: () => !!(p2 && p2.Q && p2.Q.gewahrsam) });
+    // Fassung 2 (Lauf 3, 28.11.2026): Sichtpunkte der Läden (D.k3n) für die Job-Ereignisse; die Anzeige liest das letzte Ergebnis aus dem Kern (ar.zuletzt), nicht aus Ereignissen (die beim Vorspulen verworfen werden können)
+    const ar = new Arbeit({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, tabellen: D.k3wt, daten: D.k3w, sicht: D.k3n ? D.k3n.laeden : null,
+      fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), gewahrsam: () => !!(p2 && p2.Q && p2.Q.gewahrsam),
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
     W.melde_an('arbeit', 'folgen', ar); ar.verbinde(W);
     const G2 = gruppe('Ausbau A2 (Probe): Arbeit'); let m2 = '';
     const GRUND = { nicht_moeglich: 'hier nicht möglich', keine_ausbildung: 'hier braucht man eine Ausbildung', kein_platz: 'kein Platz frei', zu: 'der Laden ist gerade zu', zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', hat_stelle: 'du hast schon eine Stelle',
-      eigener_betrieb: 'das ist dein eigener Betrieb', gesperrt: 'hier stellen sie dich vorerst nicht wieder ein', gesucht: 'gesucht – keine Arbeit', gewahrsam: 'im Gewahrsam', keine_stelle: 'du hast keine Stelle', laeuft: 'die Schicht läuft schon',
+      eigener_betrieb: 'das ist dein eigener Betrieb', gesperrt: 'hier stellen sie dich vorerst nicht wieder ein', gesucht: 'gesucht – keine Arbeit', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', im_wagen: 'erst aussteigen', keine_stelle: 'du hast keine Stelle', laeuft: 'die Schicht läuft schon',
       genug_fuer_heute: 'heute schon 8 Stunden gearbeitet', monat_voll: 'in diesem Monat ist der volle Lohn verdient', keine_schicht: 'es läuft keine Schicht' };
-    const ENDE = { selbst: 'beendet', feierabend: 'Ladenschluss', acht_stunden: '8 Stunden voll', verlassen: 'Arbeitsplatz verlassen', festnahme: 'festgenommen', pleite: 'der Laden hat geschlossen', gekuendigt: 'gekündigt', entlassen: 'entlassen' };
-    const WEG = { fehltage: 'drei Arbeitstage gefehlt – Stelle weg, 14 Spieltage gesperrt', pleite: 'der Laden ist pleite – Stelle weg', gekuendigt: 'gekündigt' };
+    const ENDE = { selbst: 'beendet', feierabend: 'Ladenschluss', acht_stunden: '8 Stunden voll', verlassen: 'Arbeitsplatz verlassen', festnahme: 'festgenommen', pleite: 'der Laden hat geschlossen', gekuendigt: 'gekündigt', entlassen: 'entlassen', eigener_betrieb: 'der Laden gehört jetzt dir' };
+    const WEG = { fehltage: 'drei Arbeitstage gefehlt – Stelle weg, 14 Spieltage gesperrt', pleite: 'der Laden ist pleite – Stelle weg', gekuendigt: 'gekündigt', eigener_betrieb: 'der Laden gehört jetzt dir – keine Stelle im eigenen Betrieb' };
     const uhr = t => { const s = ((t % 86400) + 86400) % 86400; return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0'); };
     const name = id => { const L = wi.w.laeden.get(id); return L ? (L.name || L.art) + ' (' + id + ', ' + L.art + ')' : id; };
     const sag2 = t => { m2 = t; zeichne(); };
-    W.ereignisse.hoere(e => { const d = e.daten; if (e.art === 'arbeit_schicht_ende') m2 = 'Schicht zu Ende (' + (ENDE[d.grund] || d.grund) + '): ' + d.min + ' Minuten, Lohn ' + dm(d.lohn_pf) + ', ausgezahlt ' + dm(d.gezahlt_pf) + (d.offen_pf ? ', der Laden schuldet dir ' + dm(d.offen_pf) : '');
-      else m2 = WEG[d.grund] || d.grund; }, ['arbeit_schicht_ende', 'arbeit_stelle_weg']);
+    const letztes = () => { const z = ar.zuletzt, x = []; if (z.schicht) x.push([z.schicht.nr, 'Schicht zu Ende (' + (ENDE[z.schicht.grund] || z.schicht.grund) + '): ' + z.schicht.min + ' Minuten, Lohn ' + dm(z.schicht.lohn_pf) + (z.schicht.gekuerzt_pf ? ' (um ' + dm(z.schicht.gekuerzt_pf) + ' gekürzt: der Topf der Bewohner ist leer)' : '')]);
+      if (z.weg) x.push([z.weg.nr, WEG[z.weg.grund] || z.weg.grund]); return x.sort((a, b) => a[0] - b[0]).map(a => a[1]); };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:12px;display:none;max-width:340px;font-size:12px'; zl.id = 'azettel'; document.body.appendChild(zl);
     const text = () => { const St = ar.stelle, S = ar.schicht, z = ['[Arbeit – Platzhalter]'];
-      if (St) { z.push('Stelle: ' + name(St.id)); z.push('Lohn ' + dm(ar.R.stunde_pf) + ' je Stunde, bezahlt je volle Viertelstunde, höchstens 8 Stunden am Tag');
-        z.push('Schichten bisher: ' + St.schichten + ' · Fehltage in Folge: ' + St.fehl + ' von ' + ar.R.fehltage + (St.offen_pf ? ' · der Laden schuldet dir ' + dm(St.offen_pf) : ''));
-        z.push(S ? 'Schicht läuft seit ' + uhr(S.seit) + ' Uhr, Ende spätestens ' + uhr(S.ende) + ' Uhr – bleib am Laden (bis 25 m)' : 'keine Schicht · heute gearbeitet: ' + (ar.heute.tag === Math.floor(W.uhr.t / 86400) ? ar.heute.min : 0) + ' Minuten');
+      if (St) { z.push('Stelle: ' + name(St.id)); z.push('Lohn ' + dm(ar.R.stunde_pf) + ' je Stunde, bezahlt je volle Viertelstunde, höchstens 8 Stunden am Spieltag');
+        z.push('Schichten bisher: ' + St.schichten + ' · Fehltage in Folge: ' + St.fehl + ' von ' + ar.R.fehltage);
+        z.push(S ? 'Schicht läuft seit ' + uhr(S.seit) + ' Uhr, Ende spätestens ' + uhr(S.ende) + ' Uhr – bleib am Laden (bis 25 m)' : 'keine Schicht · heute gearbeitet: ' + ar._min(Math.floor(W.uhr.t / 86400)) + ' Minuten');
         z.push('Lohn in diesem Spielmonat: ' + dm(ar.monat_pf) + ' von höchstens ' + dm(ar.R.monat_max_pf)); }
-      else if (!m2) return null; else z.push('keine Stelle');
-      if (m2) z.push(m2); return z.join('\n'); };
+      else if (!m2 && !letztes().length) return null; else z.push('keine Stelle');
+      for (const l of letztes()) z.push(l); if (m2) z.push(m2); return z.join('\n'); };
     const zeichne = () => { const t = text(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; zl.style.whiteSpace = 'pre-line'; };
     const tu = (was, fn) => { const r = fn(); sag2(was + ': ' + (r.ok ? 'ok' + (r.bis ? ' (Ende spätestens ' + uhr(r.bis) + ' Uhr)' : r.stunde_pf ? ' (' + dm(r.stunde_pf) + ' je Stunde)' : '') : GRUND[r.grund] || r.grund)); return r; };
     G2.knopf('Stelle hier annehmen', () => { const L = wi.hier(); if (!L) return sag2('Stelle annehmen: kein Laden in der Nähe'); tu('Stelle bei ' + name(L.id), () => ar.annehmen(L.id)); });

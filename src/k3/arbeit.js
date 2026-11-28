@@ -28,10 +28,11 @@
 
   class Arbeit {
     // o: wirtschaft, geld, tabellen (daten/wirtschaft.json), daten (art/karte3/wirtschaft.json – für die Türen), sicht (art/karte3/npc-daten.json laeden: Sichtpunkt je Laden, dort liegen die Job-Ereignisse),
-    //    betriebe (optional: Stand offen/leer, Pleiten, eigener Betrieb), fahndung () → Stufe, gewahrsam () → ja/nein, regeln (überschreibt REGELN)
+    //    betriebe (optional: Stand offen/leer, Pleiten, eigener Betrieb), fahndung () → Stufe, gewahrsam () → ja/nein, unterwegs () → ja/nein (der Spieler sitzt in Auto, Bus, Bahn oder Taxi),
+    //    regeln (überschreibt REGELN)
     constructor(o) {
       this.w = o.wirtschaft; this.g = o.geld; this.b = o.betriebe || null; this.T = o.tabellen; this.R = Object.assign({}, REGELN, o.regeln || {});
-      this.fahndung = o.fahndung || (() => 0); this.gewahrsam = o.gewahrsam || (() => false); this.sicht = o.sicht || null;
+      this.fahndung = o.fahndung || (() => 0); this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.sicht = o.sicht || null;
       this.tuer = new Map(((o.daten && o.daten.laeden) || []).map(l => [l.id, l.tuer || null]));
       this.welt = null; this.tag = null; this.stelle = null; this.schicht = null;
       // gearbeitete Minuten je Spieltag (heute und, bei einer Schicht über Mitternacht, morgen); Monat: verdienter Lohn im laufenden Spielmonat (Deckel)
@@ -51,8 +52,8 @@
     _zu(L) { const s = this.b && this.b.S.get(L.id); return !!(s && s.stand !== 'offen'); }
     _pleiten(id) { const s = this.b && this.b.S.get(id); return s ? s.pleiten : 0; }
     _eigen(id) { const s = this.b && this.b.S.get(id); return !!(s && s.eigen); }
-    // am Arbeitsplatz: nicht im Gewahrsam und höchstens weg_m vom Laden
-    _da(L) { return !this.gewahrsam() && this._abstand(L) <= this.R.weg_m; }
+    // am Arbeitsplatz: nicht im Gewahrsam, nicht in einem Wagen und höchstens weg_m vom Laden
+    _da(L) { return !this.gewahrsam() && !this.unterwegs() && this._abstand(L) <= this.R.weg_m; }
     // Ende des Öffnungsfensters, in dem t liegt (Spielsekunde), oder null: heute offen, oder vom Vortag über Mitternacht (dieselbe Regel wie wirtschaft.offen)
     fenster(L, t) {
       if (!L.auf) return null; const tag = Math.floor(t / TAG), mi = (t - tag * TAG) / 60, typ = d => L.auf[TAGTYP(((d % 7) + 7) % 7)], a = typ(tag), v = typ(tag - 1);
@@ -77,6 +78,7 @@
     auskunft(id) {
       const L = this.w.laeden.get(id), t = this.jetzt(); if (!L) return this._nein('nicht_moeglich');
       if (this.gewahrsam()) return this._nein('gewahrsam');
+      if (this.unterwegs()) return this._nein('unterwegs');
       if (this.stelle) return this._nein('hat_stelle');
       if (!this.R.ungelernt.includes(L.art)) return this._nein('keine_ausbildung');
       if (this._eigen(id)) return this._nein('eigener_betrieb');
@@ -108,6 +110,7 @@
       const St = this.stelle, t = this.jetzt(), tag = Math.floor(t / TAG); if (!St) return this._nein('keine_stelle');
       if (this.schicht) return this._nein('laeuft');
       if (this.gewahrsam()) return this._nein('gewahrsam');
+      if (this.unterwegs()) return this._nein('im_wagen');
       if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
       const L = this.w.laeden.get(St.id), schluss = this.fenster(L, t);
       if (this._zu(L) || schluss === null) return this._nein('zu');

@@ -87,7 +87,8 @@
     }
     // AUSBAU-A Anfang (Paket A2, 27.11.2026): Arbeit – nur wenn der Kern übergeben wird (M.AR) und das System gewünscht ist; meldet sich wie in der Probe der Spur nach allen Gamedesign-Kernen an
     if (T.Wi && M.AR && hat('arbeit')) {
-      T.Ar = new M.AR.Arbeit({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, tabellen: D.k3wt, daten: D.k3w, fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam) });
+      T.Ar = new M.AR.Arbeit({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, tabellen: D.k3wt, daten: D.k3w, sicht: D.k3n ? D.k3n.laeden : null, fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
+        unterwegs: () => !!(T.auto || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('arbeit', 'folgen', T.Ar); T.Ar.verbinde(W);
     }
     // AUSBAU-A Ende
