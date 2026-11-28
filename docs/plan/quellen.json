@@ -469,6 +469,19 @@
     "docs/plan/immobilien.md": "ec14f5b9335d"
    },
    "abgeglichen": "2026-11-28"
+  },
+  "ware": {
+   "doc": "docs/plan/bauzettel-ware-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 28.11.2026, 17:58 (Ausbau-Lauf 6 der Spur A, Paket A6 Ware und Ticken). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 8–11 und die Gliederung, pruefer-vorlage vor dem zweiten Prüfer; nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
+   "stand": {},
+   "abgeglichen": ""
   }
  },
  "eintraege": [

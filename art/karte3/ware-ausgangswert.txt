@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/ware.js fehlt (Cannot find module '/home/claude/theblock/src/k3/ware.js')
+  ✗ W1 Grundlagen – fehlt
+  ✗ W2 Hehler – fehlt
+  ✗ W3 Ticken – fehlt
+  ✗ W4 Schichten – fehlt
+  ✗ W5 Kunde ohne Geld – fehlt
+  ✗ W6 Ruf – fehlt
+  ✗ W7 Ereignis – fehlt
+  ✗ W8 Festnahme, Gewahrsam, unterwegs – fehlt
+  ✗ W9 Unberührt – fehlt
+  ✗ W10 Langlauf – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt

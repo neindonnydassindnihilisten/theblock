@@ -27046,6 +27046,21 @@
      "regel": "Miete sammelt sich im Mietfach des Hauses und wird nur vor Ort abgeholt (miete_abholen, Nähe 5 m); Leute dafür später."
     }
    }
+  },
+  {
+   "id": "2026-11-28-1753-ausbau-a",
+   "zeit": "2026-11-28 17:53",
+   "eingetragen": "28.11.2026, 17:53",
+   "system": "ware",
+   "wortlaut": "Automatischer Ausbau-Lauf 6 der Spur A „Geld und Aufstieg“, Paket A6 „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Unterwelt: Ware und Ticken“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Verbindungsplan, Bauzettel docs/plan/bauzettel-ware-ab.md, Prüfung zuerst, Rechenkern src/k3/ware.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Fragerunde 27.11.: Umfang „Unterwelt: Ware und Ticken“ angekreuzt; Plan A6 „Hehler, Straßenpreis, Kunden, Labor“. Sorten nur als Platzhalter, Zahlen nach Vorschlag aus preise.json und erfahrungen.md, kippbar. Namen, Sprüche, Aussehen: nicht in diesem Paket.",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }
