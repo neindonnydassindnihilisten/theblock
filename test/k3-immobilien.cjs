@@ -11,7 +11,7 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json'), ID = lies('art/karte3/immobilien-daten.json'), GW = lies('art/karte3/gehwege.json'), P2D = lies('art/karte3/polizei2-daten.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['I1 Daten', 'I2 Kaufen', 'I3 Unterschlupf', 'I4 Fach', 'I5 Verkaufen', 'I6 Unberührt und Gleichlauf'];
+const PRUEF = ['I1 Daten', 'I2 Kaufen', 'I3 Unterschlupf', 'I4 Fach', 'I5 Verkaufen', 'I6 Unberührt und Gleichlauf', 'I7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
 const SOLL = { je_viertel: 3, viertel: 7, basis_dm: 180000, faktor: { arm: 0.5, einfach: 1.0, wohlhabend: 2.6 }, nah_m: 5, verkauf: 0.60, gesucht_ab: 1, laden_m: 4 };
 const ZEIG = process.env.ALLE ? 99 : 8;
@@ -132,6 +132,38 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   pruef(PRUEF[5], !f.length, '35 Spieltage ohne Handlung wie ohne Kern; Prüfsumme sieht Besitz und Fach' + fehlerAus(f));
 }
 
+// ---------- I7 Lücken nach dem zweiten Prüfer (Lauf 5): jede Ablehnung bucht nichts; jede Handlung kennt Gewahrsam, Wagen, Nähe; Abstand rund; Schwarzgeld im Fach; reiner Barkauf; wie; Selbstprüfung ----------
+{
+  const f = [], beleg = [];
+  // alle Geldtöpfe als Zahl (eine Ablehnung darf keinen ändern)
+  const toepfe = g => { const r = []; for (const [id, t] of g.t) r.push(id, t.s, t.w); return r.join(','); };
+  const ohneBuchung = (T, name, fn, soll) => { const a = toepfe(T.g), e0 = T.k.eigen(W1.id); let r; try { r = fn(); } catch (e) { r = { ok: false, grund: 'Abbruch ' + e.message }; } erwarte(f, name, r, soll); if (toepfe(T.g) !== a || T.k.eigen(W1.id) !== e0) f.push(name + ': abgelehnt, aber gebucht oder Besitz geändert'); };
+  { const T = welt(), g = T.g; g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); g.schoepfe('sp:bar', pf(500), 'w', 'entwickler');
+    an(T.W, W1.x, W1.y); T.zs.stufe = 1; ohneBuchung(T, 'kaufen gesucht', () => T.k.kaufen(W1.id), 'gesucht'); T.zs.stufe = 0;
+    T.k.kaufen(W1.id); T.k.einlegen(W1.id, pf(10));
+    ohneBuchung(T, 'verkaufen mit Schwarzgeld im Fach', () => T.k.verkaufen(W1.id), 'fach_nicht_leer');
+    T.k.herausnehmen(W1.id, pf(10)); T.zs.drin = W1.id; for (let i = 0; i < 3; i++) ohneBuchung(T, 'verkaufen von drinnen', () => T.k.verkaufen(W1.id), 'drinnen'); T.zs.drin = null;
+    T.zs.gewahrsam = true; ohneBuchung(T, 'verkaufen im Gewahrsam', () => T.k.verkaufen(W1.id), 'gewahrsam'); ohneBuchung(T, 'herausnehmen im Gewahrsam', () => T.k.herausnehmen(W1.id, 1), 'gewahrsam'); T.zs.gewahrsam = false;
+    T.zs.unterwegs = true; ohneBuchung(T, 'verkaufen im Wagen', () => T.k.verkaufen(W1.id), 'unterwegs'); ohneBuchung(T, 'herausnehmen im Wagen', () => T.k.herausnehmen(W1.id, 1), 'unterwegs'); T.zs.unterwegs = false;
+    g.schoepfe('sp:bar', 100, 's', 'entwickler'); T.k.einlegen(W1.id, 100); an(T.W, W1.x + 300, W1.y); ohneBuchung(T, 'herausnehmen aus 300 m', () => T.k.herausnehmen(W1.id, 100), 'zu_weit'); ohneBuchung(T, 'verkaufen aus 300 m', () => T.k.verkaufen(W1.id), 'zu_weit');
+    if (T.k.hier()) f.push('hier() aus 300 m: ' + T.k.hier().id); an(T.W, W1.x, W1.y); if (!T.k.hier() || T.k.hier().id !== W1.id) f.push('hier() an der Tür: ' + JSON.stringify(T.k.hier() && T.k.hier().id));
+    T.k.herausnehmen(W1.id, 100); const v = T.k.verkaufen(W1.id); if (!v.ok || !nul(T.k.pruefe())) f.push('nach dem Verkauf: ' + JSON.stringify([v, T.k.pruefe()]));
+    if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe())); beleg.push('Ablehnungen buchen nichts (gesucht, Fach mit Schwarzgeld, drinnen dreimal, Gewahrsam, Wagen, 300 m)'); }
+  // Abstand rund: diagonal 3,6 / 3,6 m (5,09 m) zu weit; genau 5,0 m erlaubt; ohne Spieler zu weit
+  { const T = welt(); T.g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); an(T.W, W1.x + 3.6, W1.y + 3.6); ohneBuchung(T, 'diagonal 5,09 m', () => T.k.kaufen(W1.id), 'zu_weit');
+    an(T.W, W1.x, W1.y + SOLL.nah_m); erwarte(f, 'genau 5,0 m', T.k.kaufen(W1.id), true);
+    const T2 = welt(); T2.g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); T2.W.spieler = null; erwarte(f, 'ohne Spieler', T2.k.kaufen(W1.id), 'zu_weit'); }
+  // reiner Barkauf; zuletzt und Zähler
+  { const T = welt(), P = pf(WA.preis_dm); leere(T.g, 'sp:bar'); T.g.schoepfe('sp:bar', P, 's', 'entwickler'); an(T.W, WA.x, WA.y); const r = T.k.kaufen(WA.id);
+    if (!r.ok || bar(T.g).s !== 0 || !T.k.zuletzt || T.k.zuletzt.pf !== P) f.push('nur Bargeld: ' + JSON.stringify([r, bar(T.g), T.k.zuletzt]));
+    const pid = T.w.pool.id, s0 = T.g.stand(pid).s; T.g.vernichte(pid, s0 - pf(100), 'entwickler', { wie: 'nur_sauber' }); const v = T.k.verkaufen(WA.id); if (!v.ok || T.k.z.gekuerzt_pf !== Math.round(P * SOLL.verkauf) - pf(100)) f.push('Kürzung gezählt: ' + JSON.stringify([v, T.k.z.gekuerzt_pf])); beleg.push('reiner Barkauf, Kürzung gezählt'); }
+  // wie: nur sauber einlegen und herausnehmen
+  { const T = welt(), g = T.g; g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); an(T.W, W1.x, W1.y); T.k.kaufen(W1.id); leere(g, 'sp:bar'); g.schoepfe('sp:bar', pf(10), 's', 'entwickler'); g.schoepfe('sp:bar', pf(10), 'w', 'entwickler');
+    T.k.einlegen(W1.id, pf(10), 'nur_sauber'); const F = g.stand(T.k.fach(W1.id)); if (F.s !== pf(10) || F.w !== 0) f.push('nur sauber einlegen: Fach ' + F.s + '/' + F.w);
+    g.buche('sp:bar', T.k.fach(W1.id), pf(10), 'x', { wie: 'nur_schwarz' }); T.k.herausnehmen(W1.id, pf(10), 'nur_sauber'); if (F.s !== 0 || F.w !== pf(10)) f.push('nur sauber herausnehmen: Fach ' + F.s + '/' + F.w); beleg.push('wie wirkt'); }
+  pruef(PRUEF[6], !f.length, beleg.join('; ') + fehlerAus(f));
+}
+
 const gruen = erg.filter(e => e.ok).length;
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-immobilien-mutationen.cjs'))) {
   const MU = require('./k3-immobilien-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'immo-mut-'));
@@ -139,9 +171,10 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log('Gegenproben (Mutationen, test/k3-immobilien-mutationen.cjs):'); let rot = 0; const R = [];
   const lauf = ([name, datei, alt, neu], i) => new Promise(res => {
-    const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;
-    if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']);
-    const fdat = path.join(tmp, i + '_' + name.replace(/[^a-z0-9]/gi, '_').slice(0, 60) + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
+    // Feld 3 darf eine Liste von Ersetzungen als JSON sein ('[["alt","neu"],…]', Fehlervarianten mit mehreren Stellen)
+    const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), paare = alt.startsWith('[[') ? JSON.parse(alt) : [[alt, neu]]; let s2 = src;
+    for (const [a, b] of paare) { const n = s2.split(a).length - 1; if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']); s2 = s2.replace(a, b); }
+    const fdat = path.join(tmp, i + '_' + name.replace(/[^a-z0-9]/gi, '_').slice(0, 60) + '.js'); fs.writeFileSync(fdat, s2);
     const p = cp.spawn(process.execPath, [__filename, '--kern', fdat, '--mutation']); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
     p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/), rt = (out.match(/ROT: (.*)/) || [])[1] || '', erkannt = code !== 0 && !/Kern fehlt/.test(out) && !!m && +m[1] < +m[2] && !!rt.trim();
       res([name, erkannt, m ? m[1] + ' von ' + m[2] + ' (rot: ' + rt + ')' : 'ABBRUCH: ' + out.split('\n').filter(Boolean).slice(-1)[0]]); });

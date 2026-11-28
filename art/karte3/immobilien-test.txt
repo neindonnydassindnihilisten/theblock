@@ -9,7 +9,7 @@
   rot I5 Verkauf 70 % – 5 von 6 (rot: I5)
   rot I2 gesucht erst ab 2 – 5 von 6 (rot: I2)
   rot I1 Preis in Mark statt Pfennig – 3 von 6 (rot: I1 I2 I5)
-  GRÜN I2 unbekannte Wohnung – ABBRUCH: Node.js v22.23.5
+  rot I2 unbekannte Wohnung – 5 von 6 (rot: I2)
   rot I2 Gewahrsam – 5 von 6 (rot: I2)
   rot I2 im Wagen – 4 von 6 (rot: I2 I4)
   rot I5 fremde Wohnung verkaufen – 4 von 6 (rot: I4 I5)
@@ -31,8 +31,8 @@
   rot I5 Verkauf ohne Deckel durch den Topf – 5 von 6 (rot: I5)
   rot I5 Verkauf nach Listenpreis statt Kaufpreis – 5 von 6 (rot: I5)
   rot I4 Fach wäscht – 5 von 6 (rot: I4)
-  GRÜN I4 herausnehmen ohne Deckel – 6 von 6 (rot: )
+  rot I4 herausnehmen nimmt alles – 5 von 6 (rot: I4)
   rot I4 einlegen sauber zuerst – 5 von 6 (rot: I4)
-  GRÜN I6 Prüfsumme ohne Besitz – 6 von 6 (rot: )
-  GRÜN I6 Prüfsumme ohne Fach – 6 von 6 (rot: )
-ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 27 von 31
+  rot I6 Prüfsumme ohne Besitz – 5 von 6 (rot: I6)
+  rot I6 Prüfsumme ohne Fach – 5 von 6 (rot: I6)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 31 von 31

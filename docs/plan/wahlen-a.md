@@ -87,3 +87,14 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln i
 - **Später angemeldeter Kern** (Spielstand, A11): vorhandene Zählerstände sind Grundstand, kein Ruf.
 - **Nach Pleite und neuem Pächter kein neuer Ruf fürs Schutzgeld desselben Ladens** („einmal je Laden“ wörtlich) – Frage an den Projektinhaber (Befund 8 des zweiten Prüfers).
 - **Heist-Ruf nur über `geschafft(ding)`**, nicht über `gib('heist')`. Grund: sonst zweimal.
+
+## Lauf 5 – Paket A5a Immobilien: Wohnung (28.11.2026, 16:30; Bauzettel `bauzettel-immobilien-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln im Bauzettel Abschnitt 4.
+- **Geteilt in A5a (Wohnung) und A5b (Mietshaus).** Grund: A5b braucht eine Stelle in `wirtschaft.js` (Miete der Haushalte); A5a nicht.
+- **21 Wohnungen, 3 je Viertel, als Daten in bestehenden Wohnhäusern** (Regel der Unterschlüpfe von Polizei II, Wahl über sha1). Grund: wenige Unterschlüpfe wie in San Andreas; „Orte als Daten, keine neuen Gebäude“ (Nachtrag 25.11.).
+- **Preis 180 000 DM × 0,5 / 1 / 2,6 nach Schicht.** Quelle: `daten/preise.json`, `erfahrungen.md` 11. Für 1996 nicht nachgelesen.
+- **Nur sauberes Geld, Bargeld zuerst, dann Konto; an den Topf der Bewohner.** Grund: wie Betriebe kaufen; Schwarzgeld muss gewaschen werden (Leiter).
+- **Verkauf 60 % aufs Konto, nur mit leerem Fach, nicht von drinnen.** Quelle: `erfahrungen.md` 11 (60 %); Fach und drinnen nach Vorschlag (sonst ginge Geld verloren bzw. wäre man in einer fremden Wohnung).
+- **Verkaufen und das Fach benutzen geht auch als Gesuchter; nur der Kauf ist gesperrt.** Grund: der Bauzettel sperrt nur den Kauf; das Fach ist ein Versteck (gerade auf der Flucht nützlich) – Frage an den Projektinhaber (Befund 10 des zweiten Prüfers).
+- **Polizei II bekommt die eigenen Wohnungen über einen Haken `o.unterschlupfe`** (markierte Stelle in `polizei2.js`), nicht über ihre Daten. Grund: Besitz gehört dem Kern Immobilien (eine Wahrheit).
+- **Daten `k3im` nur in der Probe-Spieldatei der Spur**; der Ladetest vergleicht sie mit `art/karte3/immobilien-daten.json` statt mit der Probe Gamedesign. Grund: die Gamedesign-Probe bleibt unberührt.

@@ -31,7 +31,7 @@ const an = (T, X) => { T.W.spieler.x = X.x; T.W.spieler.y = X.y; };
 const fahndung = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gi' + T.W.uhr.t, art: 'raub_passant', x: s.x, y: s.y, daten: {} }); T.P.meldung(Tt, 'zeuge', true, -1); };
 let summe1 = null;
 
-{ const f = [], T = welt(); if (!T.Im) f.push('Immobilien sind in der Gesamtwelt nicht angemeldet (gesamt.js, M.IM, D.k3im)'); else { spielmin(T, 1); if (T.Im.wohnungen.size !== ID.wohnungen.length) f.push(T.Im.wohnungen.size + ' Wohnungen'); }
+{ const f = [], T = welt(); if (!T.Im) f.push('Immobilien sind in der Gesamtwelt nicht angemeldet (gesamt.js, M.IM, D.k3im)'); else { spielmin(T, 1); if (T.Im.wohnungen.size !== ID.wohnungen.length) f.push(T.Im.wohnungen.size + ' Wohnungen'); if (!T.W.systeme.some(e => e.name === 'immobilien' && e.s === T.Im)) f.push('nicht in der Welt angemeldet (fehlt in Prüfsumme und Takt)'); }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'angemeldet, ' + ID.wohnungen.length + ' Wohnungen'); }
 
 { const f = [], T = welt(); if (!T.Im || !T.P) f.push('Fall leer'); else { spielmin(T, 1); an(T, W1); fahndung(T); spielmin(T, 1); an(T, W1); const st = T.P.fahndung.stufe, r = T.Im.kaufen(W1.id);
