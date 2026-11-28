@@ -76,9 +76,11 @@
       if (this.gewahrsam) return this.nein('gewahrsam'); if (!this.drin || this.drin.art !== 'unterschlupf') return this.nein('nicht_im_unterschlupf');
       this.kleidung = 'k' + (++this.n_kl); this.eigene = this.kleidung; this.z.umgezogen++; return { ok: true, kleidung: this.kleidung };
     }
+    // AUSBAU-A (Paket A5, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): die eigenen Unterschlüpfe aus den Daten, ergänzt um die eigenen Wohnungen (o.unterschlupfe, immobilien.js)
+    unterschlupfe() { const e = this.o.unterschlupfe ? this.o.unterschlupfe() : []; return e.length ? (this.D.unterschlupfe || []).concat(e) : this.D.unterschlupfe; }
     rein() {
       const g = this.frei_fuer_handlung(); if (g) return this.nein(g); if (this.auto()) return this.nein('im_auto');
-      const S = this.naechster(this.D.unterschlupfe, this.R.unterschlupf_m, false); if (!S) return this.nein('keine_tuer');
+      const S = this.naechster(this.unterschlupfe(), this.R.unterschlupf_m, false); if (!S) return this.nein('keine_tuer');
       const beob = this.erkannt(); this.drin = { art: 'unterschlupf', id: S.id, x: S.x, y: S.y, verbrannt: false }; this.z.rein++;
       if (beob && this.P.fahndung.stufe) this.verbrenne();
       return { ok: true, id: S.id, verbrannt: this.drin.verbrannt };

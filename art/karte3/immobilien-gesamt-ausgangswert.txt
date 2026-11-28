@@ -1,0 +1,5 @@
+✗ GI1 Immobilien in der Gesamtwelt
+✗ GI2 Fahndung der echten Polizei
+✗ GI3 Wohnung als Unterschlupf
+✗ GI4 Gleichlauf
+ERGEBNIS: 0 von 4 Prüfungen (gemessen am Stand von gesamt.js vor der Verknüpfung, Commit 371760d)

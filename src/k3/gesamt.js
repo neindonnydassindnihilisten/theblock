@@ -104,6 +104,13 @@
       T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null, npc2: T.N2 || null });
       W.melde_an('aufstieg', 'folgen', T.Au); T.Au.verbinde(W);
     }
+    // Paket A5 (28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): Immobilien – eigene Wohnungen werden Unterschlüpfe von Polizei II (Haken o.unterschlupfe)
+    if (T.Wi && M.IM && hat('immobilien') && D.k3im) {
+      T.Im = new M.IM.Immobilien({ wirtschaft: T.Wi, geld: G, daten: D.k3im, fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => (T.Q && T.Q.drin && T.Q.drin.art === 'unterschlupf' ? T.Q.drin.id : null),
+        unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
+      W.melde_an('immobilien', 'folgen', T.Im); T.Im.verbinde(W);
+      if (T.Q) T.Q.o.unterschlupfe = () => T.Im.unterschlupfe();
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
