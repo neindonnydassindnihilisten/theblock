@@ -1,5 +1,6 @@
 // THE BLOCK – Kleinkram: Pfand, Straßenmusik, Tagelohn (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A3; Bauzettel docs/plan/bauzettel-kleinkram-ab.md).
-// Fassung 1 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-a). Geschrieben nach der Prüfung test/k3-kleinkram.cjs (Ausgangswert art/karte3/kleinkram-ausgangswert.txt, F73).
+// Fassung 2 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-a) nach dem zweiten Prüfer: eine Schicht der Anstellung wird am Zähler der Arbeit erkannt (auch im Zeitsprung),
+// Tagelohn und Musik nicht zugleich, kein Tagelohn im gekauften Betrieb, Plätze der Musik je Spieltag des Liedendes. Fassung 1 geschrieben nach der Prüfung test/k3-kleinkram.cjs (F73).
 // Der untere Anfang der Leiter, ohne Stelle und ohne Papiere: Flaschen aufheben und abgeben, mit der Gitarre an einer Stelle spielen, morgens am Tor eines Betriebs mit Hof
 // als Tagelöhner anheuern. Alles Geld kommt aus dem Topf der Bewohner (hh:lohn) im selben Augenblick, ohne Zwischenstand (Lehre LA6): Pfand über die Kasse des Ladens
 // (Topf → Kasse → Spieler, die Kasse bleibt gleich), Münzen direkt (sauber), Tagelohn direkt als Schwarzgeld. Nur der Trödler bekommt beim Kauf der Gitarre Geld (ein Kauf).
@@ -67,7 +68,7 @@
       this.welt = null; this.tag = null;
       this.beutel = 0; this.gitarre = !!o.gitarre;
       // laufende Musik { x, y, seit, lied_ende, lied }, Plätze des Spieltags [{ x, y, n }]; laufender Tagelohn { id, seit, ende, da, pleiten }; Tag des letzten Tagelohns
-      this.musik = null; this.plaetze = []; this.lied_nr = 0; this.tagelohn = null; this.tagelohn_tag = -1;
+      this.musik = null; this.plaetze = []; this.platz_tag = null; this.lied_nr = 0; this.tagelohn = null; this.tagelohn_tag = -1;
       this.zuletzt = { pfand: null, lied: null, tagelohn: null }; this.nr = 0;
       this.z = { flaschen: 0, abgegeben: 0, pfand_pf: 0, lieder: 0, lieder_geld: 0, muenzen: 0, musik_pf: 0, tagelohn: 0, tagelohn_pf: 0, tagelohn_verloren: 0, gitarren: 0, gekuerzt_pf: 0, ereignisse: 0 };
     }
@@ -82,6 +83,8 @@
     _pleiten(id) { const s = this.b && this.b.S.get(id); return s ? s.pleiten : 0; }
     _eigen(id) { const s = this.b && this.b.S.get(id); return !!(s && s.eigen); }
     _schicht() { return !!(this.ar && this.ar.schicht); }
+    // Zahl der beendeten Schichten der Arbeit: ändert sie sich, lag eine Schicht dazwischen – auch wenn sie im selben Zeitsprung begann und endete (Lehre LA7: Zähler statt Zustand)
+    _schichten() { return this.ar ? this.ar.z.schichten : 0; }
     _ort(L) { const p = this.sicht && this.sicht[L.id]; return p ? [p[0], p[1]] : this.tuer.get(L.id) || [L.x, L.y]; }
     _melde(art, x, y, daten) {
       this.z.ereignisse++;
@@ -133,16 +136,18 @@
       if (this.unterwegs()) return this._nein('unterwegs');
       if (this.musik) return this._nein('spielt_schon');
       if (this._schicht()) return this._nein('bei_der_arbeit');
+      if (this.tagelohn) return this._nein('tagelohn_laeuft');
       const p = this._sp(); if (!p) return this._nein('nicht_moeglich');
-      const t = this.jetzt(); this.musik = { x: p.x, y: p.y, seit: t, lied_ende: t + this.R.lied_s, lied: 1 };
+      const t = this.jetzt(); this.musik = { x: p.x, y: p.y, seit: t, lied_ende: t + this.R.lied_s, lied: 1, sch: this._schichten() };
       this._melde('job_musik', p.x, p.y, { lied: 1 });
       return { ok: true, x: p.x, y: p.y };
     }
     hoere_auf() { if (!this.musik) return this._nein('spielt_nicht'); this.musik = null; return { ok: true }; }
-    _platz(x, y) { let P = this.plaetze.find(q => Math.hypot(q.x - x, q.y - y) <= this.R.platz_m); if (!P) { P = { x, y, n: 0 }; this.plaetze.push(P); } return P; }
+    // die Plätze gelten für den Spieltag, an dem das Lied endet (auch wenn es erst nach Mitternacht abgerechnet wird)
+    _platz(x, y, tag) { if (this.platz_tag !== tag) { this.platz_tag = tag; this.plaetze = []; } let P = this.plaetze.find(q => Math.hypot(q.x - x, q.y - y) <= this.R.platz_m); if (!P) { P = { x, y, n: 0 }; this.plaetze.push(P); } return P; }
     // ein Lied ist zu Ende (zur Spielzeit ende): wer in 12 m steht, gibt vielleicht eine Münze – nur 8 bis 22 Uhr und nur 20 Lieder je Stelle am Spieltag
     _lied_ende(M, ende) {
-      const nr = ++this.lied_nr, tag = Math.floor(ende / TAG), h = (ende - tag * TAG) / 3600, P = this._platz(M.x, M.y);
+      const nr = ++this.lied_nr, tag = Math.floor(ende / TAG), h = (ende - tag * TAG) / 3600, P = this._platz(M.x, M.y, tag);
       let zuh = 0, muenzen = [], b = 0;
       if (h >= this.R.musik_von_h && h < this.R.musik_bis_h && P.n < this.R.platz_lieder) {
         P.n++; this.z.lieder_geld++; zuh = Math.max(0, Math.floor(this.leute(M.x, M.y, this.R.zuhoerer_m) || 0));
@@ -162,7 +167,7 @@
     }
     _musik_schritt(t) {
       const M = this.musik, p = this._sp();
-      if (!this._zufuss() || this._schicht() || !p || Math.hypot(p.x - M.x, p.y - M.y) > this.R.musik_weg_m) { this.musik = null; return; }
+      if (!this._zufuss() || this._schicht() || this._schichten() !== M.sch || !p || Math.hypot(p.x - M.x, p.y - M.y) > this.R.musik_weg_m) { this.musik = null; return; }
       // höchstens ein Lied endet je Schritt – auch nach einem Zeitsprung (kein Geld für übersprungene Zeit); das nächste beginnt jetzt
       if (t >= M.lied_ende) { this._lied_ende(M, M.lied_ende); M.lied++; M.lied_ende = t + this.R.lied_s; this._melde('job_musik', M.x, M.y, { lied: M.lied }); }
     }
@@ -174,6 +179,7 @@
       if (!this.R.tagelohn_arten.includes(L.art)) return this._nein('kein_tagelohn');
       if (this.tagelohn) return this._nein('laeuft');
       if (this.tagelohn_tag === tag) return this._nein('heute_schon');
+      if (this.musik) return this._nein('spielt');
       if (this._schicht()) return this._nein('bei_der_arbeit');
       if (this._eigen(id)) return this._nein('eigener_betrieb');
       if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
@@ -185,7 +191,7 @@
     }
     anheuern(id) {
       const r = this.tagelohn_auskunft(id); if (!r.ok) return r;
-      const t = this.jetzt(), L = this.w.laeden.get(id); this.tagelohn = { id, seit: t, ende: t + this.R.tagelohn_min * 60, da: t, pleiten: this._pleiten(id) }; this.tagelohn_tag = Math.floor(t / TAG);
+      const t = this.jetzt(), L = this.w.laeden.get(id); this.tagelohn = { id, seit: t, ende: t + this.R.tagelohn_min * 60, da: t, pleiten: this._pleiten(id), sch: this._schichten() }; this.tagelohn_tag = Math.floor(t / TAG);
       const o = this._ort(L); this._melde('job_tagelohn', o[0], o[1], { betrieb: id, was: 'beginn' });
       return r;
     }
@@ -199,7 +205,8 @@
     }
     _tl_schritt(t) {
       const T = this.tagelohn, L = this.w.laeden.get(T.id), s = this.b && this.b.S.get(T.id);
-      if (this._schicht()) return this._tl_ende('schicht', false);
+      if (this._schicht() || this._schichten() !== T.sch) return this._tl_ende('schicht', false);
+      if (this._eigen(T.id)) return this._tl_ende('eigener_betrieb', false);
       if ((s && s.stand !== 'offen') || this._pleiten(T.id) !== T.pleiten) return this._tl_ende('betrieb_zu', false);
       // wer weggeht (auch in einen Wagen) oder festgenommen wird, bekommt nichts – auch wenn er zurückkommt; bezahlt wird nur, wenn er bis zum Ende am Betrieb war
       if (!this._zufuss() || this._abstand(L) > this.R.weg_m) return this._tl_ende(this.gewahrsam() ? 'festnahme' : 'gegangen', false);
@@ -210,8 +217,8 @@
     schritt(dt, welt) {
       this.welt = welt; const t = welt.uhr.t, tag = Math.floor(t / TAG);
       if (this.tag === null) { this.tag = tag; for (const q of this.stellen) q.n = Math.min(this.R.liegen_max, neu_flaschen(this.saat, tag, q.id, this.R.neu_gewicht)); }
-      // Tageswechsel (auch nach einem Zeitsprung: jeder Tag wird nachgeholt): neue Flaschen, die Plätze der Musik sind wieder frisch
-      while (this.tag < tag) { this.tag++; for (const q of this.stellen) q.n = Math.min(this.R.liegen_max, q.n + neu_flaschen(this.saat, this.tag, q.id, this.R.neu_gewicht)); this.plaetze = []; }
+      // Tageswechsel (auch nach einem Zeitsprung: jeder Tag wird nachgeholt): neue Flaschen (die Plätze der Musik hängen am Tag des Liedendes, _platz)
+      while (this.tag < tag) { this.tag++; for (const q of this.stellen) q.n = Math.min(this.R.liegen_max, q.n + neu_flaschen(this.saat, this.tag, q.id, this.R.neu_gewicht)); }
       if (this.tagelohn) this._tl_schritt(t);
       if (this.musik) this._musik_schritt(t);
       this._aufheben();
@@ -227,8 +234,8 @@
       const M = this.musik, T = this.tagelohn, nr = id => +String(id).replace(/\D/g, '') || 0;
       const z = Object.values(this.z);
       z.push(this.tag === null ? -1 : this.tag, this.beutel, this.gitarre ? 1 : 0, this.lied_nr, this.tagelohn_tag);
-      z.push(M ? 1 : 0, M ? M.x : 0, M ? M.y : 0, M ? M.seit : -1, M ? M.lied_ende : -1, M ? M.lied : 0);
-      z.push(T ? nr(T.id) : -1, T ? T.seit : -1, T ? T.ende : -1, T ? T.da : -1, this.plaetze.length);
+      z.push(M ? 1 : 0, M ? M.x : 0, M ? M.y : 0, M ? M.seit : -1, M ? M.lied_ende : -1, M ? M.lied : 0, M ? M.sch : -1, this.platz_tag === null ? -1 : this.platz_tag);
+      z.push(T ? nr(T.id) : -1, T ? T.seit : -1, T ? T.ende : -1, T ? T.da : -1, T ? T.sch : -1, this.plaetze.length);
       for (const P of this.plaetze) z.push(P.x, P.y, P.n);
       for (const q of this.stellen) z.push(q.n);
       return z;

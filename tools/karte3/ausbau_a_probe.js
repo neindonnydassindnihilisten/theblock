@@ -83,8 +83,9 @@
     const GRUND = { nicht_moeglich: 'hier nicht möglich', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', kein_pfand: 'hier nehmen sie kein Pfand', keine_flaschen: 'keine Flaschen im Beutel', zu: 'gerade zu',
       zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', kein_geld: 'nicht genug Geld', keine_gitarre_hier: 'hier gibt es keine Gitarre (beim Trödel)', hat_gitarre: 'du hast schon eine Gitarre', keine_gitarre: 'keine Gitarre (beim Trödel kaufen)',
       spielt_schon: 'du spielst schon', spielt_nicht: 'du spielst gerade nicht', bei_der_arbeit: 'erst die Schicht beenden', kein_tagelohn: 'hier nehmen sie keine Tagelöhner (Lager, Spedition, Schrottplatz, Bootswerft, Baumarkt, Fischhalle)',
-      laeuft: 'der Tagelohn läuft schon', heute_schon: 'heute schon einen Tagelohn gehabt', eigener_betrieb: 'das ist dein eigener Betrieb', gesucht: 'gesucht – keiner nimmt dich', zu_spaet: 'zu spät – Tagelöhner nehmen sie nur in den ersten 2 Stunden nach dem Öffnen' };
-    const ENDE = { fertig: '4 Stunden voll', aufgegeben: 'aufgegeben', gegangen: 'weggegangen – nichts', festnahme: 'festgenommen – nichts', schicht: 'Schicht der Anstellung begonnen – nichts', betrieb_zu: 'der Betrieb hat zu – nichts' };
+      laeuft: 'der Tagelohn läuft schon', heute_schon: 'heute schon einen Tagelohn gehabt', eigener_betrieb: 'das ist dein eigener Betrieb', gesucht: 'gesucht – keiner nimmt dich', zu_spaet: 'zu spät – Tagelöhner nehmen sie nur in den ersten 2 Stunden nach dem Öffnen',
+      tagelohn_laeuft: 'erst den Tagelohn aufgeben', spielt: 'erst mit der Musik aufhören' };
+    const ENDE = { fertig: '4 Stunden voll', aufgegeben: 'aufgegeben', gegangen: 'weggegangen – nichts', festnahme: 'festgenommen – nichts', schicht: 'Schicht der Anstellung begonnen – nichts', betrieb_zu: 'der Betrieb hat zu – nichts', eigener_betrieb: 'der Betrieb gehört jetzt dir – nichts' };
     const uhr = t => { const s = ((t % 86400) + 86400) % 86400; return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0'); };
     const sag3 = t => { m3 = t; m3nr = kk.nr; zeichne3(); };
     const naechste = () => { const p = W.spieler; let b = null, bd = Infinity; for (const q of kk.stellen) { if (q.n <= 0) continue; const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; b = q; } } return b ? [b, bd] : null; };
