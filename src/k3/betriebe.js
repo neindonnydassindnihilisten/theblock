@@ -159,9 +159,8 @@
       if (!this._nah(s)) return this._nein('zu_weit');
       { const { tag, mi } = this._jetzt(); if (!this.w.offen(s.L, tag, mi)) return this._nein('zu'); }   // die Kasse ist nur zu Öffnungszeiten besetzt (A)
       const b = Math.min(s.schutz.offen_pf, this._st(s.L.kasse));
-      if (b > 0 && this.g.buche_schwarz(s.L.kasse, 'sp:bar', b, 'schutzgeld')) { s.schutz.offen_pf -= b; this.z.schutz_pf += b; }
-      // AUSBAU-A (Paket A4, 28.11.2026, Auftrag 2026-11-28-1440-ausbau-a): was bei diesem Laden je kassiert wurde – für den Ruf (aufstieg.js liest den Stand statt eines Ereignisses, das beim Vorspulen verworfen werden kann)
-      if (b > 0) s.schutz.kassiert_pf = (s.schutz.kassiert_pf || 0) + b;
+      // AUSBAU-A (Paket A4, 28.11.2026, Auftrag 2026-11-28-1440-ausbau-a): kassiert_pf – was bei diesem Laden je kassiert wurde, nur nach gelungener Buchung (für den Ruf: aufstieg.js liest den Stand statt eines Ereignisses, das beim Vorspulen verworfen werden kann)
+      if (b > 0 && this.g.buche_schwarz(s.L.kasse, 'sp:bar', b, 'schutzgeld')) { s.schutz.offen_pf -= b; this.z.schutz_pf += b; s.schutz.kassiert_pf = (s.schutz.kassiert_pf || 0) + b; }
       this._ev('schutzgeld_abgeholt', s, { betrag: b, offen: s.schutz.offen_pf }, this.R.ueberfall_reichweite);
       return { ok: true, betrag: b };
     }
@@ -209,6 +208,8 @@
     zustand() {
       const r = [this.z.pleiten, this.z.neu, this.z.ueberfaelle, this.z.beute_pf / 100, this.z.schutz_pf / 100, this.z.gewaschen_pf / 100, this.tag || 0];
       for (const s of this.S.values()) if (s.not_tage || s.stand !== 'offen' || s.schutz || s.eigen || s.ueberfall_mm >= 0) r.push(s.not_tage, s.stand === 'leer' ? s.leer_seit : -1, s.schutz ? s.schutz.offen_pf / 100 : -1, s.eigen ? 1 : 0, s.vorsichtig_bis, s.ueberfall_mm);
+      // AUSBAU-A (Paket A4): kassiertes Schutzgeld je Laden in der Prüfsumme – nur wenn es welches gibt, sonst bleibt die Prüfsumme wie vorher
+      for (const s of this.S.values()) if (s.schutz && s.schutz.kassiert_pf) r.push(+s.id.replace(/\D/g, '') || 0, s.schutz.kassiert_pf / 100);
       return r;
     }
   }
