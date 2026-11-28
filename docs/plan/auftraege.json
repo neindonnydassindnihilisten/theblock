@@ -27442,6 +27442,21 @@
      "regel": "Eine feste Sorte je Labor, in eigener Wohnung; mehrere Labore möglich (wie im alten Spiel)."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0010-ausbau-a",
+   "zeit": "2026-11-29 00:10",
+   "eingetragen": "29.11.2026, 00:10",
+   "system": "fund",
+   "wortlaut": "Automatischer Ausbau-Lauf 9 der Spur A „Geld und Aufstieg“, Paket A8 „Fundsachen und Flohmarkt“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Pfand, Fundsachen, Flohmarkt“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Geteilt: A8a Fundsachen (Sachen durchwühlen, Ankauf beim Trödler), A8b Flohmarkt. Bauzettel docs/plan/bauzettel-fund-ab.md, Prüfung zuerst, Rechenkern src/k3/fund.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. A7 wartet (Spur B: B4 noch nicht fertig, 29.11., 00:05).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A8 „Fundsachen und Flohmarkt“; erfahrungen.md 10 (Fundregeln: auf Gehweg und Straße nur Pfand, alles andere in Sachen – Sperrmüll, Tonnen, Container –, was es wo gibt, hängt am Ort, durchwühlte Sachen eine Weile leer), 19 (keine geheimen Belohnungen; Tonträger als Sammelstücke, Feinheiten später), 20 Lehre 2 (der Ort entscheidet); ideen.md (Flohmarkt in der Altstadt: wechselndes Angebot, Feilschen, eigener Stand). Zahlen nach Vorschlag, kippbar. Namen der Stücke, Aussehen, Sprüche: nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

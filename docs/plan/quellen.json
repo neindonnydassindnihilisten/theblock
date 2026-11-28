@@ -482,6 +482,24 @@
    "hinweis": "AUSBAU-A: angelegt 28.11.2026, 17:58 (Ausbau-Lauf 6 der Spur A, Paket A6 Ware und Ticken). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 8–11 und die Gliederung, pruefer-vorlage vor dem zweiten Prüfer; nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
    "stand": {},
    "abgeglichen": ""
+  },
+  "fund": {
+   "doc": "docs/plan/bauzettel-fund-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 29.11.2026, 00:10 (Ausbau-Lauf 9 der Spur A, Paket A8 Fundsachen und Flohmarkt). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 1 (Kopf), 8–12, 19–23 und die Gliederung, pruefer-vorlage ganz; dazu ideen.md (Flohmarkt), entscheidungen.md 15.11., 01:55, alt/src/62-street.js Fundregeln (nur gelesen); nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "b80848ebbde5",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [
