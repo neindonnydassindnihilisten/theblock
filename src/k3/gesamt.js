@@ -87,6 +87,10 @@
       if (T.MB) { const alt = T.MB.im_auto; T.MB.im_auto = () => alt() || !!T.MT.fahrt; }
       if (T.TX) { const alt = T.TX.im_bus; T.TX.im_bus = () => alt() || !!T.MT.fahrt; }
     }
+    // AUSBAU-B Anfang (Spur B, B4 Passanten reagieren auf Autos und Unfälle, Auftrag 2026-11-28-2325-ausbau-b): wie verkehrsleute_probe.js – nur mit dem Kern (M.VL); Spieler-Auto = T.auto mit Lage
+    if (V && F && T.N && hat('verkehrsleute') && M.VL) { T.VL = new M.VL.Verkehrsleute({ verkehr: V, fuss: F, npc: T.N, stil: M.V3.STIL, spieler_auto: () => (T.auto && T.auto.x !== undefined ? T.auto : null),
+      ist_melder: nr => !!(T.P && T.P.melder.has(nr)), stumm: !!o.vl_stumm }); W.melde_an('verkehrsleute', 'folgen', T.VL); T.VL.verbinde(W); }
+    // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }

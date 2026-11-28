@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-28T23:18:17+01:00",
- "herzschlag": "2026-11-28T23:39:48+01:00",
+ "herzschlag": "2026-11-28T23:44:49+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
- "paket": "B4 Passanten reagieren auf Autos und Unfälle: Bauzettel Fassung 1, Prüfung test/k3-verkehrsleute.cjs vor dem Kern (Ausgangswert 0/15); als Nächstes Kern src/k3/verkehrsleute.js",
+ "paket": "B4: Kern src/k3/verkehrsleute.js, Prüfung 15/15 ohne Gegenproben; als Nächstes Gegenproben, Pflichtprüfungen, Probe, Ladetest, zweiter Prüfer",
  "erledigt": [
   "B1",
   "B2",
