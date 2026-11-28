@@ -86,6 +86,8 @@
     _zu(topf, b, quelle) { if (b > 0 && this.G.schoepfe(topf, b, 's', quelle)) { this.z.zufluss_pf += b; return b; } return 0; }
     _ab(topf, b) { const T = this.G.stand(topf); b = Math.min(b, T.s + T.w); if (b > 0 && this.G.vernichte(topf, b, 'auswaerts')) { this.z.abfluss_pf += b; return b; } return 0; }
     _kosten(topf, b) { const g = this._ab(topf, b); this.z.kosten_unbezahlt_pf += b - g; return g; }   // Miete und feste Kosten; was fehlt, wird gezählt
+    // AUSBAU-A (Paket A5b): Miete an den Spieler als Vermieter – so viel der Haushalt hat, was fehlt, zählt wie bei _kosten als unbezahlt
+    _miete_an(topf, ziel, b) { const T = this.G.stand(topf), g = Math.min(b, T.s + T.w); if (g > 0 && !this.G.buche(topf, ziel, g, 'miete')) return this._kosten(topf, b); this.z.kosten_unbezahlt_pf += b - g; this.miete_vermieter_pf = (this.miete_vermieter_pf || 0) + g; return g; }
     _bu(von, nach, b) { const V = this.G.stand(von); b = Math.min(b, V.s + V.w); if (b > 0 && this.G.buche(von, nach, b, 'wirtschaft')) return b; return 0; }
     faktor(L, i) {                                                    // Preis steigt unter halbem Soll linear bis +30 % bei leerem Lager (Entscheidung 25.11.: „Preise steigen bei Mangel“)
       const x = L.ware[i], m = this.T.melde_anteil; if (!x.soll) return 1;
@@ -122,7 +124,8 @@
       H.mon = mon; H.z.monate++;
       const e = this.einkommen_hh(H), lokal = this._bu(this.pool.id, H.topf, Math.round(e * this.poolAnteil));
       this._zu(H.topf, e - lokal, 'auswaerts');
-      this._kosten(H.topf, this.miete_hh(H));
+      // AUSBAU-A (Paket A5b, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): gehört das Haus dem Spieler (Haken vermieter, immobilien.js), geht die Miete in sein Mietfach statt nach auswärts – dieselbe Zahlung, anderes Ziel
+      { const vm = this.vermieter ? this.vermieter(H) : null; if (vm) this._miete_an(H.topf, vm, this.miete_hh(H)); else this._kosten(H.topf, this.miete_hh(H)); }
       this._kosten(H.topf, Math.round(e * this.T.auswaerts_anteil[H.s]));
       const K = this.G.stand(H.topf), puffer = this.puffer_hh(H); if (K.s + K.w > puffer) this._ab(H.topf, K.s + K.w - puffer);   // Erspartes über dem Puffer: Sparbuch, Versicherung (auswärts)
     }

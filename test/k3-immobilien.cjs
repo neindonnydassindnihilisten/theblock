@@ -72,6 +72,7 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   leere(g, 'sp:bar'); g.schoepfe('sp:bar', pf(100000), 's', 'entwickler'); g.schoepfe('sp:bar', pf(300), 'w', 'entwickler'); g.schoepfe('sp:konto', P, 's', 'entwickler');
   const k0 = konto(g), p0 = g.stand(pid).s + g.stand(pid).w, r = T.k.kaufen(W1.id), b1 = bar(g);
   if (!r || !r.ok || !T.k.eigen(W1.id) || b1.s !== 0 || b1.w !== pf(300) || k0 - konto(g) !== P - pf(100000) || g.stand(pid).s + g.stand(pid).w - p0 !== P) f.push('Kauf: ' + JSON.stringify(r) + ', bar ' + b1.s + '/' + b1.w + ', Konto −' + (k0 - konto(g)) + ', Topf +' + (g.stand(pid).s + g.stand(pid).w - p0));
+  if (!T.k.zuletzt || T.k.zuletzt.pf !== P) f.push('zuletzt nach dem Kauf: ' + JSON.stringify(T.k.zuletzt) + ' statt Preis ' + P);
   erwarte(f, 'zweimal kaufen', T.k.kaufen(W1.id), 'gehoert_dir');
   // Preis nach Schicht in der Welt
   for (const X of [WA, WR]) if (T.k.preis(X.id) !== pf(SOLL.basis_dm * SOLL.faktor[X.s])) f.push(X.id + ' Preis ' + T.k.preis(X.id));
@@ -148,6 +149,8 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
     g.schoepfe('sp:bar', 100, 's', 'entwickler'); T.k.einlegen(W1.id, 100); an(T.W, W1.x + 300, W1.y); ohneBuchung(T, 'herausnehmen aus 300 m', () => T.k.herausnehmen(W1.id, 100), 'zu_weit'); ohneBuchung(T, 'verkaufen aus 300 m', () => T.k.verkaufen(W1.id), 'zu_weit');
     if (T.k.hier()) f.push('hier() aus 300 m: ' + T.k.hier().id); an(T.W, W1.x, W1.y); if (!T.k.hier() || T.k.hier().id !== W1.id) f.push('hier() an der Tür: ' + JSON.stringify(T.k.hier() && T.k.hier().id));
     T.k.herausnehmen(W1.id, 100); const v = T.k.verkaufen(W1.id); if (!v.ok || !nul(T.k.pruefe())) f.push('nach dem Verkauf: ' + JSON.stringify([v, T.k.pruefe()]));
+    // die Selbstprüfung sieht Besitz ohne Preis (von Hand gesetzt)
+    { const X = T.k.wohnungen.get(W2.id); X.eigen = true; const q = T.k.pruefe(); X.eigen = false; if (nul(q)) f.push('pruefe sieht Besitz ohne Preis nicht'); }
     if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe())); beleg.push('Ablehnungen buchen nichts (gesucht, Fach mit Schwarzgeld, drinnen dreimal, Gewahrsam, Wagen, 300 m)'); }
   // Abstand rund: diagonal 3,6 / 3,6 m (5,09 m) zu weit; genau 5,0 m erlaubt; ohne Spieler zu weit
   { const T = welt(); T.g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); an(T.W, W1.x + 3.6, W1.y + 3.6); ohneBuchung(T, 'diagonal 5,09 m', () => T.k.kaufen(W1.id), 'zu_weit');

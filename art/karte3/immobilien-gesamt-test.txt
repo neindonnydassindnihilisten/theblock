@@ -5,5 +5,5 @@
   rot GI3 Unterschlüpfe nicht verbunden – 3 von 4 (rot: GI3)
   rot GI2 Fahndung nicht verbunden – 3 von 4 (rot: GI2)
   rot GI3 drinnen nicht verbunden – 3 von 4 (rot: GI3)
-  GRÜN GI1 Immobilien melden sich nicht an – 4 von 4 (rot: )
-ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 3 von 4
+  rot GI1 Immobilien melden sich nicht an – 3 von 4 (rot: GI1)
+ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 4 von 4
