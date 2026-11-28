@@ -61,7 +61,7 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
 // ---------- I2 Kaufen ----------
 {
   const f = [], T = welt(), g = T.g, P = pf(W1.preis_dm), pid = T.w.pool.id;
-  erwarte(f, 'unbekannt', T.k.kaufen('W999'), 'nicht_moeglich');
+  { let r; try { r = T.k.kaufen('W999'); } catch (e) { r = { ok: false, grund: 'Abbruch ' + e.message }; } erwarte(f, 'unbekannt', r, 'nicht_moeglich'); }
   an(T.W, W1.x + SOLL.nah_m + 0.1, W1.y); g.schoepfe('sp:bar', P, 's', 'entwickler'); erwarte(f, '5,1 m', T.k.kaufen(W1.id), 'zu_weit');
   an(T.W, W1.x + SOLL.nah_m - 0.1, W1.y); T.zs.stufe = SOLL.gesucht_ab; erwarte(f, 'gesucht', T.k.kaufen(W1.id), 'gesucht'); T.zs.stufe = 0;
   T.zs.gewahrsam = true; erwarte(f, 'Gewahrsam', T.k.kaufen(W1.id), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; erwarte(f, 'im Wagen', T.k.kaufen(W1.id), 'unterwegs'); T.zs.unterwegs = false;
@@ -126,6 +126,9 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   if (lauf(false) !== lauf(true)) f.push('Welt mit Kern ohne Handlung ≠ ohne Kern');
   const ps = wie => { const T = welt(); T.g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); T.W.laufe(120); if (wie) { an(T.W, W1.x, W1.y); T.k.kaufen(W1.id); } if (wie === 'fach') { T.g.schoepfe('sp:bar', 100, 's', 'entwickler'); T.k.einlegen(W1.id, 100); } an(T.W, 0, 0); T.W.laufe(120); return T.W.pruefsumme(); };
   const a = ps(null), b = ps('kauf'), c = ps('fach'), d = ps(null); if (a !== d) f.push('Prüfsumme nicht fest'); if (a === b || b === c) f.push('Prüfsumme sieht Besitz oder Fach nicht ' + JSON.stringify([a, b, c]));
+  // der Zustand des Kerns selbst unterscheidet, welche Wohnung gekauft ist und wie viel im Fach liegt (gleiche Zähler)
+  { const zs = (id, b) => { const T = welt(); T.g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); const X = ID.wohnungen.find(x => x.id === id); an(T.W, X.x, X.y); T.k.kaufen(id); T.g.schoepfe('sp:bar', 1000, 's', 'entwickler'); const e = T.k.einlegen(id, b); if (!e.ok) f.push('Fall leer: einlegen ' + JSON.stringify(e)); return JSON.stringify(T.k.zustand()); };
+    if (zs(W1.id, 100) === zs(W2.id, 100)) f.push('Zustand unterscheidet die gekaufte Wohnung nicht'); if (zs(W1.id, 100) === zs(W1.id, 200)) f.push('Zustand unterscheidet das Fach nicht'); }
   pruef(PRUEF[5], !f.length, '35 Spieltage ohne Handlung wie ohne Kern; Prüfsumme sieht Besitz und Fach' + fehlerAus(f));
 }
 

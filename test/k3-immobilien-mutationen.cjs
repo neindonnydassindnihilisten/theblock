@@ -29,7 +29,7 @@ module.exports = [
   ['I5 Verkauf ohne Deckel durch den Topf', K, 'b = Math.min(soll, P ? P.s : 0);', 'b = soll;'],
   ['I5 Verkauf nach Listenpreis statt Kaufpreis', K, 'soll = Math.round(X.gezahlt_pf * this.R.verkauf)', 'soll = Math.round(X.preis_pf * this.R.verkauf * 1.01)'],
   ['I4 Fach wäscht', K, "if (!this.g.buche('sp:bar', this.fach(id), b, 'versteck', { wie })) return this._nein('zu_wenig');", "if (!this.g.buche('sp:bar', this.fach(id), b, 'versteck', { wie })) return this._nein('zu_wenig'); this.g.stand(this.fach(id)).s += this.g.stand(this.fach(id)).w; this.g.stand(this.fach(id)).w = 0;"],
-  ['I4 herausnehmen ohne Deckel', K, "const F = this.g.stand(this.fach(id)); if (!(b > 0) || !F || F.s + F.w < b) return this._nein('zu_wenig');\n      if (!this.g.buche(this.fach(id), 'sp:bar'", "const F = this.g.stand(this.fach(id)); if (!(b > 0) || !F) return this._nein('zu_wenig');\n      if (!this.g.buche(this.fach(id), 'sp:bar'"],
+  ['I4 herausnehmen nimmt alles', K, "if (!this.g.buche(this.fach(id), 'sp:bar', b, 'versteck', { wie })) return this._nein('zu_wenig');", "if (!this.g.buche(this.fach(id), 'sp:bar', F.s + F.w, 'versteck', { wie })) return this._nein('zu_wenig');"],
   ['I4 einlegen sauber zuerst', K, "einlegen(id, b, wie = 'schwarz_zuerst')", "einlegen(id, b, wie = 'sauber_zuerst')"],
   ['I6 Prüfsumme ohne Besitz', K, 'for (const X of this.wohnungen.values()) if (X.eigen) { const F', 'for (const X of []) if (X.eigen) { const F'],
   ['I6 Prüfsumme ohne Fach', K, "z.push(+X.id.replace(/\\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0);", "z.push(+X.id.replace(/\\D/g, ''), X.gezahlt_pf / 100);"],

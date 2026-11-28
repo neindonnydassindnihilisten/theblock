@@ -846,7 +846,16 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _l:
         _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _a4.append(dict(n='Test: A4 – Ruf durch einen Ladenüberfall', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll='Ausbau A4 (Probe): Ruf als Leiter, nach Vorschlag entschieden (kippbar). Zettel „Ruf“ unten rechts (Platzhalter). Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Kiosk, werktags ' + _a2_auf(_l) + '). Entwickler-Menü (H) → „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“: mit Beute +2 Ruf; derselbe Laden bringt erst nach 7 Spieltagen wieder Ruf (ein Überfall ohne Beute nie). Schutzgeld bringt +2, wenn es bei einem Laden zum ersten Mal kassiert wird (das Fordern nicht). Ein Raub an einem Passanten mit Beute (Leute II, „Geld her (Raub)“) bringt +1, höchstens 3 am Spieltag. Ruf sinkt nicht. „Ausbau A4 (Probe): Ruf“ → „Was darf ich?“: Juwelier ab 12, Geldtransporter ab 35 nach dem Juwelier, Bank ab 70 nach dem Transporter – die Dinger selbst gibt es noch nicht (Spur C). Alles andere kostet nur Geld.', fehlt='Kein Ruf je Crew, kein Verlust bei Festnahme, keine Heists (Spur C); Namen, Sätze, Aussehen sind Platzhalter.'))
-    D['orte'][1:1] = _a4 + _a3 + _an
+    # Paket A5a (Auftrag 2026-11-28-1536-ausbau-a): Immobilien – Wohnung als Unterschlupf (Text nach dem Kern src/k3/immobilien.js und polizei2.js, F80)
+    KERN += '\n' + open('src/k3/immobilien.js').read()
+    D['k3im'] = json.load(open('art/karte3/immobilien-daten.json'))
+    _a5 = []
+    _w = sorted([w for w in D['k3im']['wohnungen'] if w['s'] == 'einfach'], key=lambda w: math.dist((w['x'], w['y']), START[:2]))
+    if _w:
+        _w = _w[0]; _ux, _uy = _w['x'], _w['y']
+        # Standpunkt 2 m vor der Haustür, Blick zur Tür
+        _a5.append(dict(n='Test: A5 – Wohnung kaufen (Unterschlupf und Fach)', x=round(_ux + 2, 1), z=round(_uy, 1), blick=round(math.atan2(0, -2), 3), fest=1, neu=1, k='Neu zum Testen', soll='Ausbau A5 (Probe): Immobilien, nach Vorschlag entschieden (kippbar). Hier: Wohnung ' + _w['id'] + ' (' + _w['viertel'] + ', Schicht ' + _w['s'] + ') – gelbes Schild-Kästchen an der Haustür = zu verkaufen, grün = gehört dir. Entwickler-Menü (H) → „Ausbau A5 (Probe): Immobilien“: erst „200 000 DM sauber aufs Konto (Entwickler)“, dann bis 5 m an der Tür „Wohnung kaufen“ (' + str(_w['preis_dm']) + ' DM; nur sauberes Geld – erst Bargeld, der Rest vom Konto; Schwarzgeld zählt nicht; nicht gesucht). Danach ist sie ein Unterschlupf: „Polizei II (Probe)“ → „Unterschlupf: rein“ – wer dich nicht hineingehen sah, verliert dich; drinnen umziehen. „100 DM ins Fach“ / „Fach leeren“: Geld bleibt sauber oder schwarz, wie es war. „Wohnung verkaufen (60 %)“: aufs Konto, nur mit leerem Fach und nicht von drinnen. 21 Wohnungen in der Stadt, je Viertel 3; Preis 180 000 DM × 0,5 (arm) / 1 (einfach) / 2,6 (wohlhabend).', fehlt='Kein Einrichten, keine Garage, kein Speichern (A11), Mietshäuser mit Miete erst in A5b; Namen, Sätze, Aussehen sind Platzhalter.'))
+    D['orte'][1:1] = _a5 + _a4 + _a3 + _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

@@ -1,0 +1,38 @@
+✔ I1 Daten
+✔ I2 Kaufen
+✔ I3 Unterschlupf
+✔ I4 Fach
+✔ I5 Verkaufen
+✔ I6 Unberührt und Gleichlauf
+  rot I2 Nähe 6 m – 3 von 6 (rot: I2 I4 I5)
+  rot I2 Nähe 4 m – 5 von 6 (rot: I2)
+  rot I5 Verkauf 70 % – 5 von 6 (rot: I5)
+  rot I2 gesucht erst ab 2 – 5 von 6 (rot: I2)
+  rot I1 Preis in Mark statt Pfennig – 3 von 6 (rot: I1 I2 I5)
+  GRÜN I2 unbekannte Wohnung – ABBRUCH: Node.js v22.23.5
+  rot I2 Gewahrsam – 5 von 6 (rot: I2)
+  rot I2 im Wagen – 4 von 6 (rot: I2 I4)
+  rot I5 fremde Wohnung verkaufen – 4 von 6 (rot: I4 I5)
+  rot I2 zweimal kaufen – 5 von 6 (rot: I2)
+  rot I2 aus der Ferne – 3 von 6 (rot: I2 I4 I5)
+  rot I2 als Gesuchter – 5 von 6 (rot: I2)
+  rot I2 Schwarzgeld zählt – 5 von 6 (rot: I2)
+  rot I2 Konto zuerst – 5 von 6 (rot: I2)
+  rot I2 Preis geht verloren statt an den Topf – 5 von 6 (rot: I2)
+  rot I2 Rest vom Konto nicht bezahlt – 5 von 6 (rot: I2)
+  rot I2 Bar schwarz zuerst – 5 von 6 (rot: I2)
+  rot I3 verkaufte Wohnung bleibt Unterschlupf – 4 von 6 (rot: I3 I5)
+  rot I3 Unterschlupf am Haus statt an der Tür – 5 von 6 (rot: I3)
+  rot I3 alle Wohnungen Unterschlupf – 5 von 6 (rot: I3)
+  rot I5 Verkauf mit vollem Fach – 5 von 6 (rot: I5)
+  rot I5 Verkauf von drinnen – 5 von 6 (rot: I5)
+  rot I5 Verkauf aufs Bargeld – 5 von 6 (rot: I5)
+  rot I5 Verkauf aus dem Nichts – 5 von 6 (rot: I5)
+  rot I5 Verkauf ohne Deckel durch den Topf – 5 von 6 (rot: I5)
+  rot I5 Verkauf nach Listenpreis statt Kaufpreis – 5 von 6 (rot: I5)
+  rot I4 Fach wäscht – 5 von 6 (rot: I4)
+  GRÜN I4 herausnehmen ohne Deckel – 6 von 6 (rot: )
+  rot I4 einlegen sauber zuerst – 5 von 6 (rot: I4)
+  GRÜN I6 Prüfsumme ohne Besitz – 6 von 6 (rot: )
+  GRÜN I6 Prüfsumme ohne Fach – 6 von 6 (rot: )
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 27 von 31

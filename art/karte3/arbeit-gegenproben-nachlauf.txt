@@ -1,0 +1,16 @@
+Nachlauf der Gegenproben Arbeit Fassung 2 (Lauf 5, 28.11.2026): im vollen Lauf 118 von 130 erkannt, 12 brachen ohne Ausgabe ab (Speichermangel, LA9 d); einzeln nachgelaufen:
+  rot A7 Kundschaft alle 20 Minuten – 8 von 9 (rot: A7)
+  rot A7 Reichweite „unbesetzt“ 50 m – 8 von 9 (rot: A7)
+  rot A5 im Wagen beginnt eine Schicht – 8 von 9 (rot: A5)
+  rot A5 Fahndung beendet die laufende Schicht – 8 von 9 (rot: A5)
+  rot A5 aus der Ferne beenden: bezahlt bis jetzt – 8 von 9 (rot: A5)
+  rot A5 Pleite beendet die Schicht nicht – 8 von 9 (rot: A5)
+  rot A6 v21 Rauswurf lässt die Schicht ohne Stelle laufen – 7 von 9 (rot: A6 A1)
+  rot A7 Leute: unbesetzt – keiner bleibt stehen – 8 von 9 (rot: A7)
+  rot A7 Leute: unbesetzt – fast alle gehen weiter – 8 von 9 (rot: A7)
+  rot A7 Leute: n02 Schichtbeginn sieht man 30 m weit – 8 von 9 (rot: A7)
+  rot A7 Leute: n05 Kundschaft sieht man 25 m weit – 8 von 9 (rot: A7)
+EXIT 0
+  rot A5 weggegangen: bezahlt bis jetzt (auch nach dem Vorspulen) – 8 von 9 (rot: A5)
+NACHLAUF: 1 von 1 erkannt
+ZUSAMMEN: 130 von 130 Gegenproben erkannt (9 von 9 Prüfungen)

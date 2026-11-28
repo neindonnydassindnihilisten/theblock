@@ -17,7 +17,10 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB');
   // dieselben Daten wie die Node-Prüfungen (F58): D ohne die Sprungpunkte gleich der Probe-Spieldatei Gamedesign
   { const a = dAus(datei), g = dAus(path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html')), h = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12), ungleich = [];
-    for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
+    // AUSBAU-A Lauf 5: Daten, die nur die Spur hat, gegen ihre Datei (k3im = Paket A5)
+    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json' };
+    for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
+    for (const [k, d] of Object.entries(NUR_A)) if (datei.endsWith('probe-a.html') && h(a[k] === undefined ? null : a[k]) !== h(JSON.parse(fs.readFileSync(path.join(ROOT, d), 'utf8')))) ungleich.push(k + ' (≠ ' + d + ')');
     console.log('Daten D gegen die Probe Gamedesign:', Object.keys(a).length, 'Schlüssel, ungleich (ohne orte):', ungleich.join(', ') || 'keiner'); if (ungleich.length && datei.endsWith('probe-a.html')) f.push('Daten D weichen ab: ' + ungleich.join(', ')); }
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
   const p = await b.newPage({ viewport: { width: 1200, height: 760 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
@@ -243,6 +246,24 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         if (!r.hier || r.art !== 'kiosk' || !r.text) f.push('A4: Sprungpunkt steht nicht vor dem genannten Kiosk ' + JSON.stringify(r));
         else if (!(r.beute > 0) || r.ruf !== 2 || !/Ruf: 2/.test(r.z1) || !/Ladenüberfall/.test(r.z1) || !/Juwelier: nein, es fehlen 10 Ruf/.test(r.z2)) f.push('A4: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a4.png' }); } }
+    // ================= Lauf 5: Paket A5a Wohnung – über die Knöpfe des Textes: Geld aufs Konto, kaufen, Unterschlupf rein (Polizei II), Fach, raus, verkaufen =================
+    await neuLaden();
+    const da5 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da5 || !da5.includes('A5')) f.push('Ausbau A5 fehlt in der Seite (window.__ausbauA, Paket A5)');
+    else { const t5 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A5'))), pw = t5.find(x => x[1] === 'Test: A5 – Wohnung kaufen (Unterschlupf und Fach)');
+      if (!pw || pw[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A5 – Wohnung kaufen (Unterschlupf und Fach)');
+      else { const r = await p.evaluate(([i, kGeld, kKauf, kRein, kFach, kLeer, kRaus, kVerk]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g, Q = window.__polizei2().Q;
+          __sprung(i); __schritt(0.05, 6); const X = im.hier(), aus = { hier: X && X.id, text: !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' ') };
+          if (!X) return aus; window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [X.x, 0, X.y], []); aus.schild = A.gezeichnet();
+          const k0 = g.stand('sp:konto').s; eval(kGeld); eval(kKauf); aus.kauf = A.meldung(); aus.eigen = im.eigen(X.id); aus.konto = g.stand('sp:konto').s - k0;
+          eval(kRein); __schritt(0.05, 3); aus.drin = Q.drin && Q.drin.id; g.schoepfe('sp:bar', 10000, 'w', 'entwickler'); eval(kFach); const F = g.stand(im.fach(X.id)); aus.fach = [F.s, F.w];
+          eval(kVerk); aus.verk_drin = A.meldung(); eval(kRaus); __schritt(0.05, 3); aus.raus = !Q.drin; eval(kLeer); eval(kVerk); aus.verk = A.meldung(); aus.eigen2 = im.eigen(X.id); window.__ausbauA5Zeichne(); aus.zettel = document.getElementById('izettel').textContent;
+          eval(kRein); aus.rein2 = !!Q.drin; aus.geld = g.pruefe(); return aus; },
+          [pw[0], knopf('200 000 DM sauber aufs Konto (Entwickler)'), knopf('Wohnung kaufen'), knopf('Unterschlupf: rein'), knopf('100 DM ins Fach'), knopf('Fach leeren'), knopf('Unterschlupf: raus'), knopf('Wohnung verkaufen (60 %)')]);
+        console.log('A5:', JSON.stringify(r));
+        if (!r.hier || !r.text) f.push('A5: Sprungpunkt steht nicht an der genannten Wohnung ' + JSON.stringify(r));
+        else if (!(r.schild > 0) || !r.eigen || !/Kaufen .*: ok/.test(r.kauf) || r.drin !== r.hier || r.fach[1] !== 10000 || !/erst rausgehen/.test(r.verk_drin) || !r.raus || !/Verkaufen .*: ok/.test(r.verk) || r.eigen2 || r.rein2 || Object.values(r.geld).some(v => v)) f.push('A5: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a5.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
