@@ -22,7 +22,11 @@
     // Klasse „job“: keine Zeugen, keine Meldung, keine Panik; die Gewichte der Reaktionen stehen je Art in g („einmischen“ = hingehen und kurz stehen: Kundschaft, Wartende).
     job_schicht: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 30, ignorieren: 70 } },
     job_kundschaft: { hoeren: 0, sehen: 15, schwere: 1, klasse: 'job', g: { einmischen: 25, schauen: 15, ignorieren: 60 } },
-    job_unbesetzt: { hoeren: 6, sehen: 15, schwere: 1, klasse: 'job', g: { gaffen: 30, schauen: 40, ignorieren: 30 } }
+    job_unbesetzt: { hoeren: 6, sehen: 15, schwere: 1, klasse: 'job', g: { gaffen: 30, schauen: 40, ignorieren: 30 } },
+    // Paket A3 (28.11.2026, Auftrag 2026-11-28-1335-ausbau-a; Bauzettel docs/plan/bauzettel-kleinkram-ab.md): Flaschen aufheben, Liedanfang der Straßenmusik („gaffen“ = stehen bleiben und zuhören), Tagelohn am Tor.
+    job_pfand: { hoeren: 0, sehen: 8, schwere: 1, klasse: 'job', g: { schauen: 20, ignorieren: 80 } },
+    job_musik: { hoeren: 25, sehen: 15, schwere: 1, klasse: 'job', g: { gaffen: 25, schauen: 30, ignorieren: 45 } },
+    job_tagelohn: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 25, ignorieren: 75 } }
     // AUSBAU-A Ende
   };
   const REGELN = {

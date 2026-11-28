@@ -126,17 +126,18 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
   if (!K || !K2 || !BANK[0] || !PFANDHAUS[0]) f.push('Fall leer: Kiosk, Bank oder Pfandhaus fehlen');
   else { const T = welt({ saat: 3 }), L = T.w.laeden.get(K.id), auf = K.auf.werktag; bis(T.W, 3, 0, auf[0] - 30); vor(T.W, K);
     erwarte(f, 'ohne Flaschen', T.k.abgeben(K.id), 'keine_flaschen'); const n = sammle(T, 7); if (n < 5) f.push('Fall leer: nur ' + n + ' Flaschen gesammelt');
-    bis(T.W, 3, 0, auf[0] - 1); vor(T.W, K); erwarte(f, '1 Minute vor dem Öffnen', T.k.abgeben(K.id), 'zu'); bis(T.W, 3, 0, auf[0]);
+    // die Zeit vergeht fern jeder Stelle (der Kiosk ist selbst eine Stelle: wer davor wartet, hebt dort auf – Lauf 5, LA9)
+    an(T.W, FREI[0], FREI[1]); bis(T.W, 3, 0, auf[0] - 1); vor(T.W, K); erwarte(f, '1 Minute vor dem Öffnen', T.k.abgeben(K.id), 'zu'); an(T.W, FREI[0], FREI[1]); bis(T.W, 3, 0, auf[0]);
     vor(T.W, K, SOLL.nah_m + 0.1); erwarte(f, '8,1 m vor der Tür', T.k.abgeben(K.id), 'zu_weit');
-    vor(T.W, BANK[0]); bis(T.W, 3, 10); erwarte(f, 'Bank', T.k.abgeben(BANK[0].id), 'kein_pfand'); vor(T.W, PFANDHAUS[0]); erwarte(f, 'Pfandhaus (Leihhaus)', T.k.abgeben(PFANDHAUS[0].id), 'kein_pfand'); erwarte(f, 'unbekannter Laden', T.k.abgeben('L999x'), 'nicht_moeglich');
+    an(T.W, FREI[0], FREI[1]); bis(T.W, 3, 10); vor(T.W, BANK[0]); erwarte(f, 'Bank', T.k.abgeben(BANK[0].id), 'kein_pfand'); vor(T.W, PFANDHAUS[0]); erwarte(f, 'Pfandhaus (Leihhaus)', T.k.abgeben(PFANDHAUS[0].id), 'kein_pfand'); erwarte(f, 'unbekannter Laden', T.k.abgeben('L999x'), 'nicht_moeglich');
     vor(T.W, K, 1); T.zs.gewahrsam = true; erwarte(f, 'im Gewahrsam', T.k.abgeben(K.id), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; erwarte(f, 'im Wagen', T.k.abgeben(K.id), 'unterwegs'); T.zs.unterwegs = false;
     if (T.k.beutel !== n) f.push('nach lauter Ablehnungen fehlen Flaschen');
     vor(T.W, K, SOLL.nah_m - 0.1); const b0 = bar(T.g), k0 = st(T.g, L.kasse), p0 = st(T.g, T.w.pool.id), r = T.k.abgeben(K.id), b1 = bar(T.g);
     if (!r || !r.ok || r.flaschen !== n || b1.s - b0.s !== n * SOLL.pfand_pf || b1.w !== b0.w || st(T.g, L.kasse) !== k0 || p0 - st(T.g, T.w.pool.id) !== n * SOLL.pfand_pf || T.k.beutel !== 0) f.push('abgeben: ' + JSON.stringify(r) + ', bar +' + (b1.s - b0.s) + ' sauber, +' + (b1.w - b0.w) + ' schwarz, Kasse ' + (st(T.g, L.kasse) - k0) + ', Topf −' + (p0 - st(T.g, T.w.pool.id)));
     erwarte(f, 'zweimal abgeben', T.k.abgeben(K.id), 'keine_flaschen'); beleg.push(n + ' Flaschen → ' + (n * SOLL.pfand_pf / 100).toFixed(2) + ' DM sauber, Kasse gleich');
     // nach Ladenschluss; leerer Laden; Topf der Bewohner ohne sauberes Geld (nur was der Topf hat, der Rest bleibt im Beutel)
-    const n2 = sammle(T, 6); bis(T.W, 3, 0, auf[1]); vor(T.W, K); erwarte(f, 'bei Ladenschluss', T.k.abgeben(K.id), 'zu');
-    bis(T.W, 4, 10); vor(T.W, K2); const pz = T.b.pleite_erzwingen(K2.id); if (!pz.ok) f.push('Fall leer: Pleite'); else erwarte(f, 'leerer Laden', T.k.abgeben(K2.id), 'zu');
+    const n2 = sammle(T, 6); an(T.W, FREI[0], FREI[1]); bis(T.W, 3, 0, auf[1]); vor(T.W, K); erwarte(f, 'bei Ladenschluss', T.k.abgeben(K.id), 'zu');
+    an(T.W, FREI[0], FREI[1]); bis(T.W, 4, 10); vor(T.W, K2); const pz = T.b.pleite_erzwingen(K2.id); if (!pz.ok) f.push('Fall leer: Pleite'); else erwarte(f, 'leerer Laden', T.k.abgeben(K2.id), 'zu');
     vor(T.W, K); const pid = T.w.pool.id, p = st(T.g, pid); if (p > 0) T.g.vernichte(pid, p, 'entwickler'); T.g.schoepfe(pid, 2 * SOLL.pfand_pf + 10, 's', 'entwickler'); T.g.schoepfe(pid, pf(50), 'w', 'entwickler');
     const b2 = bar(T.g), r2 = T.k.abgeben(K.id), b3 = bar(T.g); if (n2 < 4) f.push('Fall leer: zweite Runde ' + n2 + ' Flaschen'); else if (!r2 || !r2.ok || r2.flaschen !== 2 || b3.s - b2.s !== 2 * SOLL.pfand_pf || b3.w !== b2.w || T.k.beutel !== n2 - 2) f.push('Topf mit 60 Pf sauber: ' + JSON.stringify(r2) + ', bar +' + (b3.s - b2.s) + ', Beutel ' + T.k.beutel);
     merke(T, 'K4'); }
@@ -182,6 +183,8 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       T.g.buche = (von, nach, x, gr, o2) => { const ok = ob(von, nach, x, gr, o2); if (ok && gr === 'strassenmusik') { if (von === pid && nach === 'sp:bar') topf += x; else fremd++; } return ok; };
       T.zs.leute = 10; const b0 = bar(T.g);
       for (let d = 1; d <= 8; d++) { bis(T.W, d, 8, 1); an(T.W, P[0], P[1]); if (!T.k.spiele().ok) f.push('Fall leer: spielen Tag ' + d); bis(T.W, d, 21, 58); T.k.hoere_auf(); }
+      // Ereignisse wirken in der nächsten Runde: ein Schritt, damit das Lied, das um 21:58 Uhr am letzten Tag endet, ankommt (Lauf 5, LA9)
+      minuten(T.W, 1);
       const b1 = bar(T.g); for (const e of lieder(T)) { n++; if (e.daten.zuhoerer !== 10) falsch++; for (const m of e.daten.muenzen || []) { if (mz[m] === undefined) falsch++; else mz[m]++; summe += m; } }
       const z = mz[50] + mz[100] + mz[200], erw_ = n * 10 * SOLL.muenze_p, sig = Math.sqrt(n * 10 * SOLL.muenze_p * (1 - SOLL.muenze_p));
       // Sollzahl der Lieder: 8 Tage × (8:01 bis 21:58 = 837 Minuten ÷ 3 = 279 Lieder)
@@ -238,8 +241,13 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
     { const lauf = weg => { const T = welt(); bis(T.W, 1, 0, auf[0]); vor(T.W, LGR); const b0 = bar(T.g); T.k.anheuern(LGR.id); minuten(T.W, 30); if (weg) vor(T.W, LGR, 200); T.W.uhr.t += 5 * 3600; T.W.laufe(120); const b1 = bar(T.g); return b1.w - b0.w + b1.s - b0.s; };
       const a = lauf(false), b = lauf(true); if (a !== SOLL.tagelohn_pf || b !== 0) f.push('Zeitsprung 5 Stunden: am Platz ' + a + ' Pf (Soll ' + SOLL.tagelohn_pf + '), weggegangen ' + b + ' Pf (Soll 0)'); beleg.push('Vorspulen am Platz zahlt, weg nicht'); }
     // eigener Betrieb, leerer Betrieb, Schicht der Anstellung
-    { const T = welt(); bis(T.W, 1, 0, auf[0] + 5); T.g.schoepfe('sp:bar', pf(5e6), 's', 'entwickler'); vor(T.W, LGR); const kz = T.b.kaufen(LGR.id); if (kz.ok) erwarte(f, 'eigener Betrieb', T.k.anheuern(LGR.id), 'eigener_betrieb'); else beleg.push('(Lager nicht kaufbar: ' + kz.grund + ')');
-      if (LAGER[1]) { vor(T.W, LAGER[1]); const pz = T.b.pleite_erzwingen(LAGER[1].id); if (pz.ok) erwarte(f, 'leerer Betrieb', T.k.anheuern(LAGER[1].id), 'zu'); else beleg.push('(Lager geht nicht pleite: ' + JSON.stringify(pz) + ')'); }
+    // eigener und leerer Betrieb: an Betrieben der Daten, die man kaufen kann bzw. die pleitegehen können (die Lager können beides nicht – Lauf 5: vorher still übersprungen, F80, LA9)
+    { const T = welt(); bis(T.W, 1, 0, auf[0] + 5); T.g.schoepfe('sp:bar', pf(5e6), 's', 'entwickler');
+      const TK = wahl(l => SOLL.tagelohn_arten.includes(l.art) && T.b.kaufbar(l.id))[0], TP = wahl(l => SOLL.tagelohn_arten.includes(l.art) && T.b.S.get(l.id).handel && l.id !== (TK && TK.id))[0];
+      if (!TK) f.push('Fall leer: kein kaufbarer Tagelohn-Betrieb'); else { vor(T.W, TK); erwarte(f, 'vor dem Kauf', T.k.tagelohn_auskunft(TK.id), true); const kz = T.b.kaufen(TK.id); if (!kz.ok) f.push('Fall leer: Kauf ' + TK.id + ' ' + JSON.stringify(kz)); else erwarte(f, 'eigener Betrieb', T.k.anheuern(TK.id), 'eigener_betrieb'); }
+      if (!TP) f.push('Fall leer: kein Tagelohn-Betrieb, der pleitegehen kann'); else { vor(T.W, TP); erwarte(f, 'vor der Pleite', T.k.tagelohn_auskunft(TP.id), true); const pz = T.b.pleite_erzwingen(TP.id); if (!pz.ok) f.push('Fall leer: Pleite ' + TP.id + ' ' + JSON.stringify(pz)); else erwarte(f, 'leerer Betrieb', T.k.anheuern(TP.id), 'zu'); }
+      if (TK && TP) beleg.push('eigener Betrieb ' + TK.id + ' (' + TK.art + '), leerer ' + TP.id + ' (' + TP.art + '): kein Tagelohn'); }
+    {
       const T2 = welt(); bis(T2.W, 1, 0, auf[0]); vor(T2.W, LGR); const s1 = T2.a.annehmen(LGR.id), s2 = T2.a.beginnen(); if (!s1.ok || !s2.ok) f.push('Fall leer: Schicht im Lager ' + JSON.stringify([s1, s2])); else { erwarte(f, 'Tagelohn in der Schicht', T2.k.anheuern(LGR.id), 'bei_der_arbeit'); T2.a.beenden();
         const b0 = bar(T2.g); erwarte(f, 'Tagelohn nach der Schicht', T2.k.anheuern(LGR.id), true); minuten(T2.W, 60); const s3 = T2.a.beginnen(); minuten(T2.W, 2); if (!s3.ok) f.push('Fall leer: Schicht während des Tagelohns ' + JSON.stringify(s3)); else if (T2.k.tagelohn) f.push('Schicht begonnen: Tagelohn läuft weiter');
         T2.a.beenden(); minuten(T2.W, 200); if (bar(T2.g).w !== b0.w) f.push('Tagelohn trotz Schicht der Anstellung bezahlt'); } merke(T2, 'K7 Arbeit'); }
