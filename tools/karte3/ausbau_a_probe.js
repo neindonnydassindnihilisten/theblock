@@ -112,5 +112,24 @@
     A.pakete.push('A3');
     A.a3 = { kk, W, meldung: () => m3, zettel: () => text3(), gezeichnet: () => gezeichnet, leute };
   }
+  // ---------- Paket A4: Aufstieg – Ruf als Leiter (Auftrag 2026-11-28-1440-ausbau-a, Bauzettel docs/plan/bauzettel-aufstieg-ab.md) ----------
+  // Kern src/k3/aufstieg.js; liest die Betriebe (Überfälle, Schutzgeld) und Leute II (Beute aus Raub) der Seite. Zettel und Knöpfe: Platzhalter.
+  if (wi && window.K3 && window.K3.Aufstieg3) {
+    const { Aufstieg } = window.K3.Aufstieg3, W = wi.W, au = new Aufstieg({ betriebe: be ? be.b : null, npc2: n2p ? n2p.n2 : null });
+    W.melde_an('aufstieg', 'folgen', au); au.verbinde(W);
+    const G4 = gruppe('Ausbau A4 (Probe): Ruf'); let m4 = '';
+    const QUELLE = { ueberfall: 'Ladenüberfall', schutzgeld: 'erstes Schutzgeld', raub: 'Raub an einem Passanten', heist: 'größeres Ding', taxi_fahrt: 'Taxi-Fahrt', kurier: 'Kurier', ticken: 'Ticken', auftrag: 'Auftrag' };
+    const DING = { juwelier: 'Juwelier', transporter: 'Geldtransporter', bank: 'Bank' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;bottom:12px;display:block;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'rzettel'; document.body.appendChild(zl);
+    const text4 = () => { const z = ['[Ruf – Platzhalter]', 'Ruf: ' + au.ruf], zu = au.zuletzt, n = au.naechstes();
+      if (zu) z.push('zuletzt: +' + zu.n + ' (' + (QUELLE[zu.quelle] || zu.quelle) + (zu.laden ? ', ' + zu.laden : '') + ')');
+      if (n) z.push('nächstes größeres Ding: ' + (DING[n.ding] || n.ding) + ' ab ' + n.ab + (n.ok ? ' – möglich' : n.grund === 'ruf' ? ' – es fehlen ' + n.fehlt : ' – erst ' + (DING[n.vorher] || n.vorher)));
+      z.push('heute aus Raub: ' + au.raub_heute + ' von ' + au.R.raub_tag_max); if (m4) z.push(m4); return z.join('\n'); };
+    const zeichne4 = () => { zl.textContent = text4(); };
+    G4.knopf('Was darf ich? (größere Dinger)', () => { m4 = Object.keys(au.R.dinge).map(d => { const r = au.darf(d); return (DING[d] || d) + ': ' + (r.ok ? 'ja' : r.grund === 'ruf' ? 'nein, es fehlen ' + r.fehlt + ' Ruf' : 'nein, erst ' + (DING[r.vorher] || r.vorher)); }).join(' · '); zeichne4(); });
+    setInterval(zeichne4, 250); window.__ausbauA4Zeichne = zeichne4;
+    A.pakete.push('A4');
+    A.a4 = { au, W, zettel: () => text4(), meldung: () => m4 };
+  }
   window.__ausbauA = () => A;
 })();

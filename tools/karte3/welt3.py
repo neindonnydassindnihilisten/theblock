@@ -839,7 +839,14 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _l:
         _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
         _a3.append(dict(n='Test: A3 – Tagelohn am Betrieb (morgens)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A3S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['art'] + ', werktags ' + _a2_auf(_l) + '). „Als Tagelöhner anheuern (Betrieb hier)“ nur in den ersten 2 Stunden nach dem Öffnen (werktags und samstags), bis 8 m, einmal am Spieltag, nicht gesucht, nicht in einer Schicht der Anstellung. Dann 4 Stunden am Stück am Betrieb bleiben (bis 25 m, zu Fuß): 32 DM bar auf die Hand, Schwarzgeld, aus dem Topf der Bewohner. Wer vorher weggeht, einsteigt, festgenommen wird, eine Schicht der Anstellung beginnt (auch über sie hinweg vorspult) oder den Betrieb kauft, bekommt nichts – auch wenn er zurückkommt. Während der Musik nimmt dich keiner; während des Tagelohns spielst du nicht. „Bis Tagelohn-Ende vorspulen“ zahlt, wenn du danach noch am Betrieb stehst. Beginn und Ende sieht man am Betrieb (einzelne Passanten schauen). Zu einer anderen Uhrzeit: „1 Spieltag vorspulen“ (Ausbau A2) und die Uhr der Probe.', fehlt=_A3F))
-    D['orte'][1:1] = _a3 + _an
+    # Paket A4 (Auftrag 2026-11-28-1440-ausbau-a): Aufstieg – Ruf als Leiter (Text nach dem Kern src/k3/aufstieg.js, F80)
+    KERN += '\n' + open('src/k3/aufstieg.js').read()
+    _a4 = []
+    _l = _a2_laden('kiosk', False)
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _a4.append(dict(n='Test: A4 – Ruf durch einen Ladenüberfall', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll='Ausbau A4 (Probe): Ruf als Leiter, nach Vorschlag entschieden (kippbar). Zettel „Ruf“ unten rechts (Platzhalter). Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Kiosk, werktags ' + _a2_auf(_l) + '). Entwickler-Menü (H) → „Betriebe (Probe)“ → „Überfall (7 s hierbleiben)“: mit Beute +2 Ruf; derselbe Laden bringt erst nach 7 Spieltagen wieder Ruf (ein Überfall ohne Beute nie). Schutzgeld bringt +2, wenn es bei einem Laden zum ersten Mal kassiert wird (das Fordern nicht). Ein Raub an einem Passanten mit Beute (Leute II, „Geld her (Raub)“) bringt +1, höchstens 3 am Spieltag. Ruf sinkt nicht. „Ausbau A4 (Probe): Ruf“ → „Was darf ich?“: Juwelier ab 12, Geldtransporter ab 35 nach dem Juwelier, Bank ab 70 nach dem Transporter – die Dinger selbst gibt es noch nicht (Spur C). Alles andere kostet nur Geld.', fehlt='Kein Ruf je Crew, kein Verlust bei Festnahme, keine Heists (Spur C); Namen, Sätze, Aussehen sind Platzhalter.'))
+    D['orte'][1:1] = _a4 + _a3 + _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

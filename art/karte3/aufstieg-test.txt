@@ -1,0 +1,50 @@
+✔ R1 Grundlagen
+✔ R2 Ladenüberfall
+✔ R3 Schutzgeld
+✔ R4 Raub an Passanten
+✔ R5 Ruf aus späteren Paketen
+✔ R6 Größere Dinger
+✔ R7 Unberührt
+✔ R8 Langlauf
+40 Spieltage, 35 Überfälle reihum und 35 Raube: Ruf 105; erreicht juwelier (12) an Tag 4, transporter (35) an Tag 14, bank (70) an Tag 28
+  rot R2 Überfall 3 – 5 von 8 (rot: R1 R2 R8)
+  rot R2 Überfall 1 – 5 von 8 (rot: R1 R2 R8)
+  rot R2 Sperre 6 Tage – 7 von 8 (rot: R2)
+  rot R2 Sperre 8 Tage – 7 von 8 (rot: R2)
+  rot R3 Schutzgeld 3 – 6 von 8 (rot: R1 R3)
+  rot R4 Raub 2 – 5 von 8 (rot: R1 R4 R8)
+  rot R4 Deckel 4 – 7 von 8 (rot: R4)
+  rot R4 Deckel 2 – 7 von 8 (rot: R4)
+  rot R5 Kurier 2 – 5 von 8 (rot: R1 R5 R6)
+  rot R5 Taxi 2 – 7 von 8 (rot: R5)
+  rot R5 Ticken 2 – 7 von 8 (rot: R5)
+  rot R5 Auftrag 2 – 7 von 8 (rot: R5)
+  rot R6 Heist 8 – 7 von 8 (rot: R6)
+  rot R6 Juwelier ab 11 – 7 von 8 (rot: R6)
+  rot R6 Transporter ab 36 – 7 von 8 (rot: R6)
+  rot R6 Bank ohne Transporter – 7 von 8 (rot: R6)
+  rot R6 Transporter ohne Juwelier – 7 von 8 (rot: R6)
+  rot R2 Überfall ohne Beute zählt – 7 von 8 (rot: R2)
+  rot R2 Sperre je Laden fehlt – 7 von 8 (rot: R2)
+  rot R2 Sperre nach Spieltag statt Zeit – 7 von 8 (rot: R2)
+  rot R2 ältester statt jüngster Überfall – 6 von 8 (rot: R2 R8)
+  GRÜN R2 Zähler nur einmal gelesen – 8 von 8 (rot: )
+  rot R3 Fordern zählt – 7 von 8 (rot: R3)
+  rot R3 jedes Kassieren zählt – 7 von 8 (rot: R3)
+  rot R4 Raub ohne Beute zählt – 2 von 8 (rot: R1 R2 R3 R4 R5 R8)
+  rot R4 Deckel nie zurückgesetzt – 6 von 8 (rot: R4 R8)
+  rot R4 Deckel fehlt – 7 von 8 (rot: R4)
+  GRÜN R4 Zähler am Start als Raub – 8 von 8 (rot: )
+  rot R5 unbekannte Quelle gibt 1 – 7 von 8 (rot: R5)
+  rot R5 Heist über gib – 7 von 8 (rot: R5)
+  rot R6 vorher nicht geprüft – 7 von 8 (rot: R6)
+  rot R6 Ruf nicht geprüft – 7 von 8 (rot: R6)
+  rot R6 Grenze mit größer statt größer gleich – 7 von 8 (rot: R6)
+  rot R6 geschafft ohne darf – 7 von 8 (rot: R6)
+  rot R6 geschafft ohne Ruf – 7 von 8 (rot: R6)
+  rot R6 unbekanntes Ding erlaubt – 7 von 8 (rot: R6)
+  GRÜN R1 Prüfsumme ohne Ruf – 8 von 8 (rot: )
+  GRÜN R1 Prüfsumme ohne Sperren – 8 von 8 (rot: )
+  rot R1 Ruf beginnt bei 1 – 2 von 8 (rot: R1 R2 R3 R4 R5 R8)
+  GRÜN R7 Kern verändert eine Kasse – 8 von 8 (rot: )
+ERGEBNIS: 8 von 8 Prüfungen, Gegenproben 35 von 40

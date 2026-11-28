@@ -26,7 +26,8 @@ module.exports = [
   ['R2 Sperre je Laden fehlt', K, 'if (t0 !== undefined && t - t0 < this.R.laden_s) return;', ''],
   ['R2 Sperre nach Spieltag statt Zeit', K, 'const id = s.id, t = s.ueberfall_mm * 60, t0 = this.laden.get(id);', 'const id = s.id, t = Math.floor(s.ueberfall_mm / 1440) * 86400, t0 = this.laden.get(id);'],
   ['R2 ältester statt jüngster Überfall', K, '(!s || x.ueberfall_mm > s.ueberfall_mm)', '(!s || x.ueberfall_mm < s.ueberfall_mm)'],
-  ['R2 Zähler nur einmal gelesen', K, 'if (z.ueberfaelle === this.ue0) return;\n      const db', 'if (z.ueberfaelle === this.ue0) return;\n      this.ue0 = -1e9; const db'],
+  ['R2 Beute-Stand nicht nachgeführt', K, 'this.ue0 = z.ueberfaelle; this.ub0 = z.beute_pf; if (!(db > 0)) return;', 'this.ue0 = z.ueberfaelle; if (!(db > 0)) return;'],
+  ['R2 Zähler beim Start als Überfall', K, 'if (this.ue0 === null) { this.ue0 = z.ueberfaelle; this.ub0 = z.beute_pf; return; }', 'if (this.ue0 === null) { this.ue0 = 0; this.ub0 = 0; }'],
   ['R3 Fordern zählt', K, 'if (x.schutz && x.schutz.kassiert_pf > 0 && !this.schutz.has(x.id))', 'if (x.schutz && !this.schutz.has(x.id))'],
   ['R3 jedes Kassieren zählt', K, 'if (x.schutz && x.schutz.kassiert_pf > 0 && !this.schutz.has(x.id)) { this.schutz.add(x.id);', 'if (x.schutz && x.schutz.kassiert_pf > (x._k || 0)) { x._k = x.schutz.kassiert_pf;'],
   ['R4 Raub ohne Beute zählt', K, 'if (b > this.beute0) { this.beute0 = b;', 'if (b >= this.beute0) { this.beute0 = b;'],
@@ -45,5 +46,5 @@ module.exports = [
   ['R1 Prüfsumme ohne Ruf', K, 'z.push(this.ruf, this.raub_tag,', 'z.push(this.raub_tag,'],
   ['R1 Prüfsumme ohne Sperren', K, 'for (const [id, t] of this.laden) z.push(nr(id), t);\n', ''],
   ['R1 Ruf beginnt bei 1', K, 'this.ruf = 0; this.welt = null;', 'this.ruf = 1; this.welt = null;'],
-  ['R7 Kern verändert eine Kasse', K, "if (this.b) { this._ueberfaelle(); this._schutzgeld(); }", "if (this.b) { this._ueberfaelle(); this._schutzgeld(); const L = this.b.S.values().next().value; if (L && tag % 3 === 0 && !this._x) { this._x = 1; L.L.fix_pf += 1; } }"],
+  ['R7 Kern bucht Geld', K, "if (this.b) { this._ueberfaelle(); this._schutzgeld(); }", "if (this.b) { this._ueberfaelle(); this._schutzgeld(); if (!this._x) { this._x = 1; const L = this.b.S.values().next().value.L; this.b.g.buche(L.kasse, 'hh:lohn', 100, 'x'); } }"],
 ];

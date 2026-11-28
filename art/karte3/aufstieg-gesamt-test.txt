@@ -1,0 +1,8 @@
+✔ GR1 Ruf in der Gesamtwelt
+✔ GR2 Ladenüberfall
+✔ GR3 Raub an einem Läufer
+✔ GR4 Gleichlauf
+  rot GR2 Betriebe nicht übergeben – 3 von 4 (rot: GR2)
+  rot GR3 Leute II nicht übergeben – 3 von 4 (rot: GR3)
+  rot GR1 Aufstieg meldet sich nicht an – 2 von 4 (rot: GR2 GR3)
+ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 3 von 3

@@ -66,6 +66,8 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
   vor(T.W, L); T.b.schutzgeld_fordern(L.id); sek(T.W, 1); const s2 = T.W.pruefsumme(); T.b.S.get(L.id).schutz.kassiert_pf = 100; sek(T.W, 1); weg(T.W); ps.push(T.W.pruefsumme()); ps.unshift(s1); ps.push(s2);
   if (new Set([s0, ...ps]).size !== ps.length + 1) f.push('Prüfsumme unterscheidet nicht jeden Schritt: ' + JSON.stringify([s0, ...ps]));
   if (T.a.ruf !== SOLL.quellen.kurier + SOLL.ueberfall + SOLL.schutz + SOLL.raub) f.push('Ruf ' + T.a.ruf + ' statt ' + (SOLL.quellen.kurier + SOLL.ueberfall + SOLL.schutz + SOLL.raub));
+  // jedes Feld des Zustands zählt in der Prüfsumme (Gegenproben „Prüfsumme ohne …“)
+  { const q0 = T.W.pruefsumme(); T.a.ruf++; const q1 = T.W.pruefsumme(); T.a.ruf--; const lid = [...T.a.laden.keys()][0], lt = T.a.laden.get(lid); if (lid === undefined) f.push('Fall leer: keine Sperre'); T.a.laden.set(lid, lt + 60); const q2 = T.W.pruefsumme(); T.a.laden.set(lid, lt); if (q1 === q0 || q2 === q0) f.push('Prüfsumme sieht ' + (q1 === q0 ? 'den Ruf ' : '') + (q2 === q0 ? 'die Sperre je Laden' : '') + ' nicht'); }
   const T2 = welt(); sek(T2.W, 5); T2.a.gib('kurier'); const T3 = welt(); sek(T3.W, 5); T3.a.gib('kurier'); if (T2.W.pruefsumme() !== T3.W.pruefsumme()) f.push('Prüfsumme nicht fest');
   pruef(PRUEF[0], !f.length, 'Ruf 0 am Start, Prüfsumme sieht jede Quelle' + fehlerAus(f));
 }
@@ -92,6 +94,11 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
       T.W.ereignisse.melde('ueberfall_laden', { x: L1.x, y: L1.y, von: 'betriebe', daten: { laden: L1.id, beute: 500 } }); T.W.ereignisse.melde('schutzgeld_abgeholt', { x: L1.x, y: L1.y, von: 'betriebe', daten: { laden: L1.id, betrag: 500 } }); sek(T.W, 2);
       if (ruf() !== c) f.push('gemeldete Ereignisse ohne Tat: Ruf ' + ruf() + ' statt ' + c);
       beleg.push('derselbe Laden: nach 6,9 Tagen nichts, nach 7,1 Tagen +2 (direkt nach einem Sprung); Ereignisse ohne Tat: nichts'); }
+    // nach einem Überfall mit Beute einer auf eine leere Kasse (andere Laden): kein Ruf
+    { const T = welt(); bis(T.W, 1, 12); ueberfall(T, L1); const r1 = T.a.ruf, K = T.w.laeden.get(L3.id).kasse, k = T.g.stand(K); if (k.s + k.w > 0) T.g.vernichte(K, k.s + k.w, 'entwickler'); const b0 = beute(T), r = ueberfall(T, L3);
+      if (r1 !== SOLL.ueberfall || !r.ok || beute(T) !== b0) f.push('Fall leer: Überfall mit, dann ohne Beute ' + JSON.stringify([r1, r, beute(T) - b0])); else if (T.a.ruf !== r1) f.push('Überfall ohne Beute nach einem mit Beute: Ruf ' + T.a.ruf + ' statt ' + r1); }
+    // Zähler der Betriebe, die beim Anmelden schon stehen (Spielstand, später angemeldet): kein Ruf
+    { const T = welt(); T.b.z.ueberfaelle = 4; T.b.z.beute_pf = 90000; T.b.S.get(L1.id).ueberfall_mm = Math.floor(T.W.uhr.t / 60) - 600; sek(T.W, 3); if (T.a.ruf !== 0) f.push('Zähler beim Start: Ruf ' + T.a.ruf + ' statt 0'); }
     // echter Überfall auf eine leere Kasse: keine Beute, kein Ruf
     { const T = welt(); bis(T.W, 1, 12); const K = T.w.laeden.get(L2.id).kasse, k = T.g.stand(K); if (k.s + k.w > 0) T.g.vernichte(K, k.s + k.w, 'entwickler'); const b0 = beute(T), r = ueberfall(T, L2);
       if (!r.ok) f.push('Fall leer: Überfall auf leere Kasse ' + JSON.stringify(r)); else if (beute(T) !== b0 || T.a.ruf !== 0) f.push('leere Kasse: Beute ' + (beute(T) - b0) + ', Ruf ' + T.a.ruf + ' statt 0'); }
@@ -118,6 +125,7 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
 // ---------- R4 Raub an Passanten (Zähler von Leute II) ----------
 {
   const f = [], T = welt(), raub = pf => { T.n2.z.beute_pf += pf; sek(T.W, 2); return T.a.ruf; };
+  { const T0 = welt(); T0.n2.z.beute_pf = 12000; sek(T0.W, 3); if (T0.a.ruf !== 0) f.push('Beute-Zähler beim Start: Ruf ' + T0.a.ruf + ' statt 0'); }
   const v = [raub(0), raub(1500), raub(800), raub(2000), raub(1200)];
   if (JSON.stringify(v) !== JSON.stringify([0, 1, 2, 3, 3])) f.push('Raub ohne Beute, dann vier mit Beute am selben Tag: ' + JSON.stringify(v) + ' statt [0,1,2,3,3]');
   bis(T.W, 2, 9); const w1 = raub(500); if (w1 !== 4) f.push('am nächsten Tag: Ruf ' + w1 + ' statt 4');
@@ -156,9 +164,9 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
 // ---------- R7 Unberührt: mit Kern ohne Taten = ohne Kern ----------
 {
   const f = [];
-  const lauf = mit => { const T = welt({ mitKern: mit }); bis(T.W, 11, 0); const r = {}; for (const [id, t] of T.g.t) r[id] = [t.s, t.w]; return { geld: JSON.stringify(r), w: JSON.stringify(T.w.zustand ? T.w.zustand() : 0), b: JSON.stringify(T.b.zustand ? T.b.zustand() : 0), n: T.g.t.size }; };
+  const lauf = mit => { const T = welt({ mitKern: mit }); bis(T.W, 35, 0); const r = {}; for (const [id, t] of T.g.t) r[id] = [t.s, t.w]; return { geld: JSON.stringify(r), w: JSON.stringify(T.w.zustand ? T.w.zustand() : 0), b: JSON.stringify(T.b.zustand ? T.b.zustand() : 0), n: T.g.t.size }; };
   const a = lauf(false), b = lauf(true); if (a.geld !== b.geld || a.w !== b.w || a.b !== b.b) f.push('Welt mit Kern ohne Taten ≠ ohne Kern'); if (a.n < 1000) f.push('Fall leer: ' + a.n + ' Töpfe');
-  pruef(PRUEF[6], !f.length, '10 Spieltage: ' + a.n + ' Töpfe, Wirtschaft und Betriebe gleich' + fehlerAus(f));
+  pruef(PRUEF[6], !f.length, '34 Spieltage (über einen Monatswechsel): ' + a.n + ' Töpfe, Wirtschaft und Betriebe gleich' + fehlerAus(f));
 }
 
 // ---------- R8 Langlauf: 40 Spieltage, jeden Werktag ein echter Überfall reihum an 10 Läden und ein Raub ----------
