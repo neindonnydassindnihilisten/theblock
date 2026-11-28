@@ -26655,6 +26655,21 @@
    "deutung": "AUSBAU-A. Lauf 4 übernahm um 06:38 die Sperre und kam nicht zum Arbeiten (Nutzungslimit). Dieser Lauf setzt A3 fort, wo Lauf 3 stehen blieb (Bauzettel und Prüfung zuerst, commit e0ae18f). Ab dem Nachtrag 28.11.: Ende 29.11., 21:30; Wahlen mit „entschieden nach Vorschlag, 27.–29.11., kippbar“.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-28-1440-ausbau-a",
+   "zeit": "2026-11-28 14:40",
+   "eingetragen": "28.11.2026, 14:40",
+   "system": "aufstieg",
+   "wortlaut": "Automatischer Ausbau-Lauf 5 der Spur A „Geld und Aufstieg“, Paket A4 „Aufstieg: Ruf als Leiter“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Aufstieg“, 2, 4 und 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7): Verbindungsplan, Bauzettel docs/plan/bauzettel-aufstieg-ab.md, Prüfung zuerst, Rechenkern src/k3/aufstieg.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Aufstieg = „Ruf als Leiter – eine Zahl Ruf schaltet größere Dinger frei, alles andere kostet nur Geld; Zahlen für Karte 3 neu“. Die großen Dinger (Heists) gibt es in Karte 3 noch nicht (Spur C, C7, pausiert): der Kern führt die Zahl, nimmt Ruf aus den Taten, die es gibt (Ladenüberfall, Schutzgeld, Raub an Passanten) und bietet Schnittstellen für die späteren Pakete (Fahrjobs, Ware, Telefon-Aufträge, Heists). Alle Zahlen nach Vorschlag, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen: Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

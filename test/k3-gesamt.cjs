@@ -23,6 +23,8 @@ let M, GS;
 try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
+  // AUSBAU-A (Lauf 5, 28.11.2026): Arbeit und Kleinkram wie in der Probe der Spur (G1 liest ausbau_a_probe.js mit melde_an('arbeit') und melde_an('kleinkram'); war seit Paket A2 rot)
+  M.AR = lade('arbeit'); M.KK = lade('kleinkram');
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 

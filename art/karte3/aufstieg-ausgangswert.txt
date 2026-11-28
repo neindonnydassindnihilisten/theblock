@@ -1,0 +1,10 @@
+Ausgangswert: src/k3/aufstieg.js fehlt (Cannot find module '/home/claude/theblock/src/k3/aufstieg.js')
+  ✗ R1 Grundlagen – fehlt
+  ✗ R2 Ladenüberfall – fehlt
+  ✗ R3 Schutzgeld – fehlt
+  ✗ R4 Raub an Passanten – fehlt
+  ✗ R5 Ruf aus späteren Paketen – fehlt
+  ✗ R6 Größere Dinger – fehlt
+  ✗ R7 Unberührt – fehlt
+  ✗ R8 Langlauf – fehlt
+ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt

@@ -431,6 +431,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-28"
+  },
+  "aufstieg": {
+   "doc": "docs/plan/bauzettel-aufstieg-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 28.11.2026, 14:4x (Ausbau-Lauf 5 der Spur A, Paket A4 Aufstieg). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 8 und 12 und die Gliederung, pruefer-vorlage ganz; nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "b80848ebbde5",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-28"
   }
  },
  "eintraege": [
