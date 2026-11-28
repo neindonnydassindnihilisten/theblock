@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-27T20:58:13+01:00",
- "herzschlag": "2026-11-27T21:55:53+01:00",
+ "start": "2026-11-28T01:58:06+01:00",
+ "herzschlag": "2026-11-28T01:58:06+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
  "paket": "C1 Leben (angefangen: zweiter Prüfer gelaufen, 20 Befunde eingearbeitet; offen: letzter Lauf aller Gegenproben, Abnahme, Kurzstand)",
  "erledigt": [],
- "notiz": "Lauf 2: zweiter Prüfer 30 von 34 Varianten grün und 20 Befunde – Kern, Prüfung L11, 170 Gegenproben, Probe und Ladetest nachgezogen; letzter Gegenproben-Lauf läuft"
+ "notiz": "Lauf 3: Lauf 2 endete vorzeitig (Herzschlag älter als 100 Minuten); übernimmt C1 Leben beim letzten Gegenproben-Lauf, Abnahme, Kurzstand"
 }
