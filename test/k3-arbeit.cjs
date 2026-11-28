@@ -50,7 +50,7 @@ function welt(o = {}) {
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const zs = { stufe: 0, gewahrsam: false }; let a = null;
-  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
+  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam, regeln: o.regeln }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   const ev = []; W.ereignisse.hoere(e => ev.push(Object.assign({ tt: W.uhr.t }, e)));
   return { W, g, w, b, a, ev, zs };
@@ -123,7 +123,7 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   const f = [], K = KIOSK[0], N = KNEIPE[0], T = welt(), auf = K.auf.werktag, L = T.w.laeden.get(K.id), beleg = [];
   const lohn = (name, r, min, soll_pf, b0, k0) => { const b1 = bar(T.g), k1 = st(T.g, L.kasse); beleg.push(name + ' ' + (r.lohn_pf / 100).toFixed(2));
     if (!r.ok || r.min !== min || r.lohn_pf !== soll_pf) f.push(name + ': ' + JSON.stringify(r) + ' statt ' + min + ' min / ' + soll_pf + ' Pf');
-    if (b1.s - b0.s !== soll_pf || b1.w !== b0.w) f.push(name + ': bar sauber +' + (b1.s - b0.s) + ', schwarz +' + (b1.w - b0.w) + ' statt +' + soll_pf + ' sauber'); if (k0 !== null && k0 - k1 !== soll_pf) f.push(name + ': Kasse −' + (k0 - k1) + ' statt −' + soll_pf); };
+    if (b1.s - b0.s !== soll_pf || b1.w !== b0.w) f.push(name + ': bar sauber +' + (b1.s - b0.s) + ', schwarz +' + (b1.w - b0.w) + ' statt +' + soll_pf + ' sauber'); if (k0 !== null && k1 !== k0) f.push(name + ': Kasse des Ladens um ' + (k1 - k0) + ' Pf anders (Fassung 2: der Lohn läuft nur durch die Kasse)'); };
   bis(T.W, 1, 8); vor(T.W, K); const an = T.a.annehmen(K.id); if (!an.ok) f.push('Fall leer: annehmen ' + JSON.stringify(an));
   // 2 Stunden → 19,20 DM; Viertelstunden: 44 → 2, 45 → 3, 59 → 3 (die Kasse wird nur in diesen Minuten vom Lohn berührt? nein – darum Kasse nur bei der kurzen Schicht geprüft)
   { const b0 = bar(T.g); const r = schicht(T, K, 1, 8, 120); lohn('2 h', r, 120, 8 * SOLL.viertel_pf, b0, null); }
@@ -163,6 +163,9 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   { const T4 = welt(); bis(T4.W, 1, 6); vor(T4.W, K); T4.a.annehmen(K.id); const r1 = schicht(T4, K, 1, 6, 180), r2 = schicht(T4, K, 1, 10, 50); bis(T4.W, 1, 12); vor(T4.W, K); const rb = T4.a.beginnen(); bis(T4.W, 1, 20); const e = endeEv(T4);
     if (!r1.ok || !r2.ok || r2.min !== 50 || !rb.ok || !e || e.min !== 250 || e.grund !== 'acht_stunden') f.push('3 h + 50 min + Rest: ' + JSON.stringify([r2, e]) + ' statt 250 min');
     T4.a.kuendigen(); vor(T4.W, KIOSK[1]); const an = T4.a.annehmen(KIOSK[1].id), rb2 = T4.a.beginnen(); if (!an.ok || rb2.ok || rb2.grund !== 'genug_fuer_heute') f.push('zweite Stelle am selben Tag nach 8 Stunden: ' + JSON.stringify([an, rb2])); merke(T4, 'A3 8h'); }
+  // Zeitsprung und sofort beenden (kein Schritt dazwischen): bezahlt wird nie über das Ende der Schicht hinaus (8 Stunden)
+  { const T9 = welt(); bis(T9.W, 1, 8); vor(T9.W, K); T9.a.annehmen(K.id); const b0 = bar(T9.g), rb = T9.a.beginnen(); T9.W.uhr.t += 20 * 3600; const r = T9.a.beenden(), b1 = bar(T9.g);
+    if (!rb.ok || !r.ok || r.min !== SOLL.tag_max_min || b1.s - b0.s !== 32 * SOLL.viertel_pf) f.push('20 Stunden vorgespult und beendet: ' + JSON.stringify(r) + ', bar +' + (b1.s - b0.s)); }
   // Schicht über Mitternacht: die Minuten nach Mitternacht zählen für den neuen Spieltag (Kneipe 20–1 Uhr = 240 + 60; am neuen Tag bleiben 420 Minuten)
   if (N && N.auf.werktag[1] > 1440) { const T5 = welt(), nach = N.auf.werktag[1] - 1440; bis(T5.W, 1, 20); vor(T5.W, N); const an = T5.a.annehmen(N.id), rb = T5.a.beginnen(); bis(T5.W, 2, 2); const e1 = endeEv(T5);
     bis(T5.W, 2, 11); vor(T5.W, N); const rb2 = T5.a.beginnen(); bis(T5.W, 2, 23); const e2 = endeEv(T5);
@@ -225,7 +228,9 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     if (m.fl.kasse[K.id] !== 10 * 32 * SOLL.viertel_pf || m.fl.kasse[K.id] + (m.fl.kasse[E.id] || 0) !== m.lohn) f.push('Ausgleich je Laden: ' + JSON.stringify(m.fl.kasse));
     if (o.fl.lohn || o.fl.ausgleich || o.fl.fremd) f.push('Lohn-Buchungen ohne Job: ' + JSON.stringify(o.fl));
     const gm = x => { let s = 0; for (const v of x.tage[ende].values()) s += v; return s; }, mehr = gm(m) - gm(o);
-    if (!(mehr >= 0 && mehr <= m.lohn)) f.push('Geldmenge der Stadt mit Job ' + mehr + ' Pf anders (höchstens der Lohn darf dazukommen)');
+    // Geldmenge: es kommt der Lohn dazu (er fehlt dem Topf der Bewohner und kommt den Haushalten im Folgemonat von auswärts) – bis auf den Rundungsrest der Verteilung des Topfs (je Haus und Monat höchstens 1 Pfennig)
+    const rest = m.tage[ende].get(o.pid) - o.tage[ende].get(o.pid), grenze = m.T.w.haeuser.length * 2;
+    if (mehr !== m.lohn + rest || Math.abs(rest) > grenze) f.push('Geldmenge der Stadt mit Job +' + mehr + ' Pf, Topf der Bewohner ' + rest + ' Pf anders (Rundungsrest höchstens ' + grenze + ' Pf)');
     beleg.push('62 Tage, 2 Läden (Kiosk, Kneipe mit einem freien Platz): Lohn ' + m.lohn / 100 + ' DM, jeder der ' + o.tage[0].size + ' Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; Ausgleich Topf → Kasse ' + m.fl.ausgleich / 100 + ' DM; Geldmenge +' + (mehr / 100).toFixed(2) + ' DM (Zufluss von auswärts +' + ((m.T.w.z.zufluss_pf - o.T.w.z.zufluss_pf) / 100).toFixed(2) + ' DM)');
   }
   // Topf der Bewohner ohne sauberes Geld (gemessen: kommt nicht vor): es gibt nur, was der Topf an sauberem Geld hat; Schwarzgeld wird nie Lohn; die Kasse des Ladens bleibt, wie sie ist; nichts bleibt offen
@@ -238,6 +243,11 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     const rb3 = T.a.beginnen(); minuten(T.W, 60); leere(pf(1000), 0); const r3 = T.a.beenden(), b3 = bar(T.g);
     if (!rb3.ok || r3.lohn_pf !== 4 * SOLL.viertel_pf || b3.s - b2.s !== 4 * SOLL.viertel_pf) f.push('nach dem leeren Topf wird nichts nachgezahlt, nur die neue Schicht: ' + JSON.stringify(r3) + ', bar +' + (b3.s - b2.s));
     beleg.push('Topf leer: 5 DM, 0 DM, danach wieder ' + (b3.s - b2.s) / 100 + ' DM je Stunde'); merke(T, 'A4 Topf leer'); }
+  // der Monatsdeckel zählt nur gezahlten Lohn (Deckel für diesen Fall 20 DM): eine Stunde bei leerem Topf (nichts gezahlt), danach drei Stunden – zusammen genau 20 DM
+  { const T = welt({ regeln: { monat_max_pf: 2000 } }), pid = T.w.pool.id; bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); const b0 = bar(T.g); T.a.beginnen(); minuten(T.W, 60);
+    const p = T.g.stand(pid), ps = p.s, pw = p.w; if (ps + pw > 0) T.g.vernichte(pid, ps + pw, 'entwickler'); const r0 = T.a.beenden(); T.g.schoepfe(pid, pf(1e6), 's', 'entwickler');
+    const rr = []; for (let i = 0; i < 3; i++) { const rb = T.a.beginnen(); minuten(T.W, 60); rr.push(rb.ok ? T.a.beenden().lohn_pf : rb.grund); } const b1 = bar(T.g);
+    if (!r0.ok || r0.lohn_pf !== 0 || b1.s - b0.s !== 2000) f.push('Deckel 20 DM nach einer unbezahlten Stunde: bar +' + (b1.s - b0.s) + ' statt +2000 Pf ' + JSON.stringify([r0, rr])); merke(T, 'A4 Deckel gezahlt'); }
   pruef('A4 Laden zahlt nicht mehr', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
@@ -275,6 +285,8 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   // weggehen und vorspulen: bezahlt nur, solange der Spieler am Laden war (60 Minuten), „unbesetzt“ wird gemeldet
   { const T = an(), b0 = bar(T.g); vor(T.W, K, 100); T.W.uhr.t += 10 * 3600; T.W.laufe(180); const b1 = bar(T.g), e = endeEv(T), u = T.ev.filter(x => x.art === 'job_unbesetzt').length;
     if (T.a.schicht || b1.s - b0.s !== 4 * SOLL.viertel_pf || !e || e.grund !== 'verlassen' || u !== 1) f.push('weggehen und 10 Stunden vorspulen: bar +' + (b1.s - b0.s) + ' statt +' + 4 * SOLL.viertel_pf + ', ' + u + '× unbesetzt, ' + JSON.stringify(e)); beleg.push('weg und vorgespult: 60 min bezahlt'); merke(T, 'A5 vorspulen'); }
+  // weggehen, eine Stunde vorspulen und selbst beenden (kein Schritt dazwischen): bezahlt bis der Spieler zuletzt am Laden gesehen wurde (60 Minuten)
+  { const T = an(), b0 = bar(T.g); vor(T.W, K, 100); T.W.uhr.t += 3600; const r = T.a.beenden(), b1 = bar(T.g); if (!r.ok || r.min !== 60 || b1.s - b0.s !== 4 * SOLL.viertel_pf) f.push('aus der Ferne beenden: ' + JSON.stringify(r) + ', bar +' + (b1.s - b0.s)); }
   // Pleite und Neueröffnung in einem Zeitsprung (16 Tage): bezahlt bis zur Pleite, Stelle weg, kein Rauswurf mit Sperre beim Nachmieter
   { const T = an(), pz = T.b.pleite_erzwingen(K.id), b0 = bar(T.g); T.W.uhr.t += 16 * TAG; T.W.laufe(120); const b1 = bar(T.g); bis(T.W, 18, 10); vor(T.W, K); const q = T.a.auskunft(K.id);
     if (!pz.ok) f.push('Fall leer: Pleite vor dem Sprung'); if (T.b.S.get(K.id).stand !== 'offen') f.push('Fall leer: Laden nach 17 Tagen nicht wieder offen');
@@ -299,7 +311,7 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     bis(T.W, 9 + SOLL.sperre_tage, 6); q = T.a.auskunft(K.id); if (!q.ok) f.push('14 Tage nach dem Rauswurf: ' + JSON.stringify(q)); beleg.push('Mo angenommen, Do 60 min → bleibt; Fr, Mo, Di (59 min) → weg am Mi 0 Uhr, 14 Tage gesperrt'); merke(T, 'A6'); }
   // jeden Arbeitstag eine Stunde: bleibt über 3 Wochen; Kündigen: ohne Sperre
   { const T = welt(); bis(T.W, 0, 8); vor(T.W, K); T.a.annehmen(K.id); for (let d = 0; d < 21; d++) { if (d % 7 >= 5) continue; const r = schicht(T, K, d, 9, 60); if (!r.ok) f.push('Tag ' + d + ': ' + JSON.stringify(r)); }
-    bis(T.W, 21, 8); if (!T.a.stelle || T.a.stelle.schichten !== 15) f.push('3 Wochen jeden Arbeitstag: ' + JSON.stringify(T.a.stelle));
+    bis(T.W, 21, 8); if (!T.a.stelle || T.a.stelle.schichten !== 15) f.push('3 Wochen jeden Arbeitstag: ' + JSON.stringify(T.a.stelle)); if (T.a.min_tag.size > 2) f.push('gearbeitete Minuten vergangener Tage nicht vergessen (' + T.a.min_tag.size + ' Tage gemerkt)');
     vor(T.W, K); const k = T.a.kuendigen(), q = T.a.auskunft(K.id); if (!k.ok || T.a.stelle || !q.ok) f.push('kündigen: ' + JSON.stringify([k, q])); if (T.a.kuendigen().ok) f.push('kündigen ohne Stelle ok');
     bis(T.W, 30, 8); if (T.ev.some(e => e.art === 'arbeit_stelle_weg' && e.daten.grund === 'fehltage')) f.push('nach der Kündigung noch Fehltage gezählt'); beleg.push('15 Schichten in 3 Wochen, gekündigt ohne Sperre'); merke(T, 'A6b'); }
   // Zeitsprung: eine Woche vorgespult ohne Schicht → weg (auch wenn nur ein Schritt gerechnet wird)
