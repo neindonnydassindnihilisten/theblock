@@ -4994,7 +4994,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // THE BLOCK – Immobilien (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A5; Bauzettel docs/plan/bauzettel-immobilien-ab.md).
-// Fassung 1 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a), Teil A5a: Wohnung kaufen (nur sauberes Geld, Bargeld zuerst, dann Konto, an den Topf der Bewohner), Unterschlupf für
+// Fassung 3 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): Kaufen, Verkaufen, nächstes Objekt einmal für Wohnung und Mietshaus. Teil A5a: Wohnung kaufen (nur sauberes Geld, Bargeld zuerst, dann Konto, an den Topf der Bewohner), Unterschlupf für
 // Polizei II (Haken unterschlupfe()), Fach für Geld in der Wohnung, verkaufen (60 %, aufs Konto). Geschrieben nach der Prüfung test/k3-immobilien.cjs (Ausgangswert art/karte3/immobilien-ausgangswert.txt, F73).
 // Teil A5b (Lauf 5, 28.11.2026): Mietshaus kaufen (Preis 12 Jahresmieten aus der Wirtschaft), die Miete der Haushalte geht über den Haken vermieter(H) in wirtschaft.js ins Mietfach, abholen, verkaufen.
 // Regeln und Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (docs/plan/wahlen-a.md). Alles Sichtbare ist Platzhalter. Kein Code aus alt/. Geld nur über geld.js, kein Zufall.
@@ -5020,7 +5020,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
       this.haeuser = new Map(((o.daten && o.daten.haeuser) || []).map(x => [x.id, { id: x.id, haus: x.haus, viertel: x.viertel, s: x.s, x: x.x, y: x.y, eigen: false, gezahlt_pf: 0 }]));
       this.vermietet = new Map();   // Kennung des Hauses in der Wirtschaft → Mietfach
       this.welt = null; this.zuletzt = null; this.nr = 0;
-      this.z = { gekauft: 0, verkauft: 0, kauf_pf: 0, verkauf_pf: 0, gekuerzt_pf: 0, abgewiesen: 0 };
+      this.z = { gekauft: 0, verkauft: 0, kauf_pf: 0, verkauf_pf: 0, gekuerzt_pf: 0, abgewiesen: 0, abgeholt_pf: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     _nein(grund) { this.z.abgewiesen++; return { ok: false, grund }; }
@@ -5041,29 +5041,35 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     eigen(id) { const X = this.wohnungen.get(id); return !!(X && X.eigen); }
     fach(id) { return 'sp:wohnung:' + id; }
     // die nächste Wohnung bis nah_m (für die Anzeige)
-    hier() { let b = null, bd = Infinity; for (const X of this.wohnungen.values()) { const d = this._abstand(X); if (d <= this.R.nah_m && d < bd) { bd = d; b = X; } } return b; }
-    // ---------- kaufen und verkaufen ----------
-    kaufen(id) {
-      const X = this._vor(id, false); if (!X.id) return X;
+    _naechst(liste) { let b = null, bd = Infinity; for (const X of liste.values()) { const d = this._abstand(X); if (d <= this.R.nah_m && d < bd) { bd = d; b = X; } } return b; }
+    hier() { return this._naechst(this.wohnungen); }
+    // ---------- kaufen und verkaufen (gemeinsam für Wohnung und Mietshaus; Fassung 3: ein Weg statt zwei gleicher) ----------
+    // bezahlt P nur mit sauberem Geld, erst Bargeld, dann Konto, an den Topf der Bewohner; legt das Fach an; gibt das Ergebnis oder eine Ablehnung (dann ist nichts gebucht)
+    _kauf(X, P, fach, was) {
       if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
-      const B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), P = X.preis_pf, ausBar = Math.min(P, B ? B.s : 0);
+      const B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausBar = Math.min(P, B ? B.s : 0);
       if (ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
       const pid = this.w.pool.id;
       if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
       if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }
-      X.eigen = true; X.gezahlt_pf = P; this.g.topf(this.fach(id), 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
-      this.zuletzt = { nr: ++this.nr, was: 'gekauft', id, pf: P };
-      return { ok: true, id, preis_pf: P, aus_bar_pf: ausBar };
+      X.eigen = true; X.gezahlt_pf = P; this.g.topf(fach, 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
+      this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };
+      return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar };
     }
-    verkaufen(id) {
-      const X = this._vor(id, true); if (!X.id) return X;
-      if (this.drin() === id) return this._nein('drinnen');
-      const F = this.g.stand(this.fach(id)); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
+    // 60 % des bezahlten Preises aufs Konto, aus dem Topf der Bewohner (so viel er sauber hat); nur mit leerem Fach
+    _verkauf(X, fach, was) {
+      const F = this.g.stand(fach); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
       const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);
       if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
       X.eigen = false; X.gezahlt_pf = 0; this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
-      this.zuletzt = { nr: ++this.nr, was: 'verkauft', id, pf: b };
-      return { ok: true, id, erloes_pf: b, gekuerzt_pf: soll - b };
+      this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: b };
+      return { ok: true, id: X.id, erloes_pf: b, gekuerzt_pf: soll - b };
+    }
+    kaufen(id) { const X = this._vor(id, false); if (!X.id) return X; return this._kauf(X, X.preis_pf, this.fach(id), 'gekauft'); }
+    verkaufen(id) {
+      const X = this._vor(id, true); if (!X.id) return X;
+      if (this.drin() === id) return this._nein('drinnen');
+      return this._verkauf(X, this.fach(id), 'verkauft');
     }
     // ---------- Fach in der Wohnung (wie ein Versteck: sauber und schwarz bleiben, wie sie sind) ----------
     einlegen(id, b, wie = 'schwarz_zuerst') {
@@ -5083,34 +5089,22 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     preis_haus(id) { const m = this.miete(id); return m === null ? null : this.R.haus_jahre * 12 * m; }
     haus_eigen(id) { const X = this.haeuser.get(id); return !!(X && X.eigen); }
     mietfach(id) { return 'sp:miete:' + id; }
-    haus_hier() { let b = null, bd = Infinity; for (const X of this.haeuser.values()) { const d = this._abstand(X); if (d <= this.R.nah_m && d < bd) { bd = d; b = X; } } return b; }
+    haus_hier() { return this._naechst(this.haeuser); }
     kaufe_haus(id) {
       const X = this._vor(id, false, this.haeuser); if (!X.id) return X;
-      if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
-      const P = this.preis_haus(id), B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausBar = Math.min(P, B ? B.s : 0);
-      if (!(P > 0) || ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
-      const pid = this.w.pool.id;
-      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
-      if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }
-      X.eigen = true; X.gezahlt_pf = P; this.g.topf(this.mietfach(id), 'versteck', 'spieler'); this.vermietet.set(X.haus, this.mietfach(id)); this.z.gekauft++; this.z.kauf_pf += P;
-      this.zuletzt = { nr: ++this.nr, was: 'haus_gekauft', id, pf: P };
-      return { ok: true, id, preis_pf: P, aus_bar_pf: ausBar };
+      const P = this.preis_haus(id); if (!(P > 0)) return this._nein('nicht_moeglich');   // ein Haus, das die Wirtschaft nicht kennt (zweiter Prüfer A5b)
+      const r = this._kauf(X, P, this.mietfach(id), 'haus_gekauft'); if (r.ok) this.vermietet.set(X.haus, this.mietfach(id)); return r;
     }
     verkaufe_haus(id) {
       const X = this._vor(id, true, this.haeuser); if (!X.id) return X;
-      const F = this.g.stand(this.mietfach(id)); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
-      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);
-      if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
-      X.eigen = false; X.gezahlt_pf = 0; this.vermietet.delete(X.haus); this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
-      this.zuletzt = { nr: ++this.nr, was: 'haus_verkauft', id, pf: b };
-      return { ok: true, id, erloes_pf: b, gekuerzt_pf: soll - b };
+      const r = this._verkauf(X, this.mietfach(id), 'haus_verkauft'); if (r.ok) this.vermietet.delete(X.haus); return r;
     }
     // das ganze Mietfach in die Tasche, wie es liegt (Geld ist ein Gang)
     miete_abholen(id) {
       const X = this._vor(id, true, this.haeuser); if (!X.id) return X;
       const F = this.g.stand(this.mietfach(id)), b = F ? F.s + F.w : 0; if (!(b > 0)) return this._nein('leer');
       if (!this.g.buche(this.mietfach(id), 'sp:bar', b, 'miete', { wie: 'schwarz_zuerst' })) return this._nein('leer');
-      this.z.abgeholt_pf = (this.z.abgeholt_pf || 0) + b; this.zuletzt = { nr: ++this.nr, was: 'miete', id, pf: b };
+      this.z.abgeholt_pf += b; this.zuletzt = { nr: ++this.nr, was: 'miete', id, pf: b };
       return { ok: true, id, pf: b };
     }
     // für die Wirtschaft (Haken vermieter): wohin die Miete eines Hauses geht – das Mietfach, wenn es dem Spieler gehört, sonst null (nach auswärts)
