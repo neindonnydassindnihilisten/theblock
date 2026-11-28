@@ -99,6 +99,11 @@
         saat: o.saat ?? 1, unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('kleinkram', 'folgen', T.Kk); T.Kk.verbinde(W);
     }
+    // Paket A4 (28.11.2026, Auftrag 2026-11-28-1440-ausbau-a): Ruf – liest Betriebe (Überfälle, Schutzgeld) und Leute II (Beute aus Raub); nach den Betrieben angemeldet
+    if (M.AU && hat('aufstieg')) {
+      T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null, npc2: T.N2 || null });
+      W.melde_an('aufstieg', 'folgen', T.Au); T.Au.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

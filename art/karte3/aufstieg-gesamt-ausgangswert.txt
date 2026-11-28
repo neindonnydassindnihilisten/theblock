@@ -1,0 +1,5 @@
+✗ GR1 Ruf in der Gesamtwelt
+✗ GR2 Ladenüberfall
+✗ GR3 Raub an einem Läufer
+✗ GR4 Gleichlauf
+ERGEBNIS: 0 von 4 Prüfungen
