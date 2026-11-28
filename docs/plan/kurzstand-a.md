@@ -1,4 +1,4 @@
-# Kurzstand Spur A „Geld und Aufstieg“ (Fassung 2, 28.11.2026, Lauf 5)
+# Kurzstand Spur A „Geld und Aufstieg“ (Fassung 3, 28.11.2026, 16:05, Lauf 5)
 
 Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere Spuren). Anweisung: `docs/plan/ausbau-lauf-a.md`, Plan: `docs/plan/ausbau-1127.md` (seit Abschnitt 5, Nachtrag 28.11.: **Opus 5.5, nur Spuren A und B, Ende 29.11.2026, 21:30**, Zusammenführen 29.11., 22:00, ohne Pausen – jeder Lauf startet am Ende den nächsten: `fire_trigger` „trig_01KLV2XdVRVynqWmVt8xiWvQ“, erst nach Sperre frei und Hochladen). Sperre: `docs/plan/auto-lauf-a.json`. Wahlen: `docs/plan/wahlen-a.md` (neu: „entschieden nach Vorschlag, 27.–29.11., kippbar“). Lehren: `docs/plan/lehren-a.md` (LA1–LA9). Commits enden mit „Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>“.
 
@@ -6,10 +6,12 @@ Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere S
 | Paket | Stand |
 |---|---|
 | A1 Offene Punkte 5.1 | fertig (Lauf 1–3) |
-| A2 Anstellung bei Läden und Betrieben (`src/k3/arbeit.js`) | fertig bis auf den vollen Gegenproben-Lauf der Fassung 2 (130 Mutationen) – lief in Lauf 5, Ergebnis Abschnitt 3 |
-| A3 Kleinkram: Pfand, Straßenmusik, Tagelohn (`src/k3/kleinkram.js`) | Fassung 2 nach dem zweiten Prüfer; Ergebnis Abschnitt 3 |
-| A4 Aufstieg (Ruf als Leiter) | offen – nächstes Paket |
-| A5 Immobilien · A6 Ware und Ticken | offen |
+| A2 Anstellung bei Läden und Betrieben (`src/k3/arbeit.js`) | **fertig**: Gegenproben Fassung 2 130 von 130 (118 im vollen Lauf, 12 nach Speicher-Abbruch einzeln, `art/karte3/arbeit-gegenproben-nachlauf.txt`) |
+| A3 Kleinkram: Pfand, Straßenmusik, Tagelohn (`src/k3/kleinkram.js`) | Fassung 2 nach dem zweiten Prüfer; Prüfung 10/10, Gesamtwelt 6/6 (8/8), Ladetest ok; voller Gegenproben-Lauf (134) läuft |
+| A4 Aufstieg: Ruf als Leiter (`src/k3/aufstieg.js`) | **fertig**: Fassung 2 nach dem zweiten Prüfer, Prüfung 9/9, Gegenproben 60/60, Gesamtwelt 4/4 (3/3), Ladetest ok |
+| A5a Immobilien: Wohnung (`src/k3/immobilien.js`) | Kern, Prüfung 6/6, Gesamtwelt 4/4, Probe; Gegenproben (31), Ladetest, zweiter Prüfer offen |
+| A5b Mietshaus mit Miete | offen (Plan: Bauzettel A5 Abschnitt 6) |
+| A6 Ware und Ticken | offen |
 | A7 Jobs am Steuer | erst nach B1–B4 der Spur B (`git show origin/claude/ausbau-verkehr:docs/plan/auto-lauf-b.json`, Feld erledigt; dann `git merge origin/claude/ausbau-verkehr`) |
 | A8 Fundsachen und Flohmarkt · A9 Telefon-Aufträge · A10 Sucht · A11 Speichern | offen (vorziehen, solange A7 wartet) |
 
