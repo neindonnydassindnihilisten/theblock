@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-28T23:18:17+01:00",
- "herzschlag": "2026-11-28T23:56:19+01:00",
+ "herzschlag": "2026-11-29T00:44:32+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
- "paket": "B4: Kern, Prüfung 15/15, Gegenproben 57/58 (E36 mit neuer Szene behoben, Lauf ausstehend), Probe mit 3 Sprungpunkten, Ladetest ok mit Gegenprobe; Pflichtprüfungen laufen; dann zweiter Prüfer",
+ "paket": "B4: Behebung zweiter Prüfer (22 Befunde) – Kern Fassung 2, Prüfung 15/15, Gegenproben (83) laufen; danach Probe-Ladetest, Pflichtprüfungen, Abschluss B4, dann B5",
  "erledigt": [
   "B1",
   "B2",

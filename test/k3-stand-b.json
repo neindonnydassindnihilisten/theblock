@@ -21,8 +21,8 @@
   "paket": "B2: neuer Kern Wagentypen (Modell nach Klasse, Zone, Tageszeit, Häufigkeit)"
  },
  "src/k3/verkehrsleute.js": {
-  "sha1": "827a65603229f56ec82047474df9c0ae8b197bd6",
-  "seit": "Lauf 6, B4",
+  "sha1": "7b926423c1cf7f7d3c7f3540df17b126202d50c6",
+  "seit": "Lauf 6, B4 nach dem zweiten Prüfer",
   "paket": "B4: neuer Kern Verkehr ↔ Leute (Erkennen: hupen, sirene, raser, beinahe, unfall, angefahren; Reagieren über die Schnittstelle von NPC I, npc.js unverändert)"
  }
 }

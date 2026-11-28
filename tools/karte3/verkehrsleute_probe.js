@@ -10,11 +10,12 @@
   // Wagen des Motors → Kasten der Karte (y der Karte = z des Motors; vorwärts = (sin b, −cos b)); Tempo vorzeichenrichtig längs der Fahrtrichtung
   // mit Fahrphysik (src/k3/fahren.js, Feld fz: x, y = z des Motors, b, vx, vy) deren Lage, sonst die des Wagens
   const spielerAuto = () => { if (typeof imAuto === 'undefined' || !imAuto) return null; const c = imAuto, z = c.fz, b = z ? z.b : c.b, fx = Math.sin(b), fy = -Math.cos(b);
-    const v = z ? (z.vx * fx + z.vy * fy) : (c.v || 0); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v, l: c.L || 4.3, b: c.B || 1.75 }; };
-  const L = new Verkehrsleute({ verkehr: V, fuss: F, npc: N, stil: window.K3.Verkehr3 && window.K3.Verkehr3.STIL, spieler_auto: spielerAuto, ist_melder: nr => !!(P && P.melder.has(nr)) });
+    const v = z ? (z.vx * fx + z.vy * fy) : (c.v || 0); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v, vx: z ? z.vx : undefined, vy: z ? z.vy : undefined, l: c.L || 4.3, b: c.B || 1.75 }; };   // vx, vy: rutscht er quer, zählt die ganze Bewegung
+  const L = new Verkehrsleute({ verkehr: V, fuss: F, npc: N, stil: window.K3.Verkehr3 && window.K3.Verkehr3.STIL, spieler_auto: spielerAuto, ist_melder: nr => !!(P && P.melder.has(nr)),
+    telefon: P ? { feld: P.feld, ziele: new Set([...P.tel, P.wache.tuer]), erlaubt: i => P.erlaubt(i) } : null });
   W.melde_an('verkehrsleute', 'folgen', L); L.verbinde(W);
   addEventListener('keydown', e => { if (e.code === 'KeyG' && !e.repeat && typeof imAutoFlag === 'function' && imAutoFlag()) L.hupe(); });
-  const FARBE = { schimpft: [0.6, 0.2, 0.8], hilft: [0.2, 0.75, 0.3], liegt: [1, 1, 1], schaut: [0.95, 0.85, 0.15], gafft: [0.95, 0.85, 0.15], 'ruft Polizei': [0.15, 0.35, 0.9], flieht: [0.85, 0.15, 0.1] };
+  const FARBE = { telefoniert: [0.15, 0.35, 0.9], schimpft: [0.6, 0.2, 0.8], hilft: [0.2, 0.75, 0.3], liegt: [1, 1, 1], schaut: [0.95, 0.85, 0.15], gafft: [0.95, 0.85, 0.15], 'ruft Polizei': [0.15, 0.35, 0.9], flieht: [0.85, 0.15, 0.1] };
   const vorher = window.__k3zeichne; let gezeichnet = 0;
   window.__k3zeichne = (kasten, bodenY, eye, AF) => {
     if (vorher) vorher(kasten, bodenY, eye, AF);
@@ -24,13 +25,13 @@
   };
   const letzte = []; W.ereignisse.hoere(e => { letzte.unshift({ art: e.art, t: W.uhr.t, d: e.daten || {}, von: e.von, x: e.x, y: e.y }); if (letzte.length > 6) letzte.pop(); }, Object.keys(ARTEN).concat(['unfall_meldung']));
   const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;top:300px;display:none;max-width:340px;font-size:12px'; zl.id = 'vlzettel'; document.body.appendChild(zl);
-  const NAME = { hupen: 'Hupen', sirene: 'Sirene', raser: 'zu schnell', beinahe: 'Beinahe-Unfall', unfall: 'Zusammenstoß', angefahren: 'angefahren', unfall_meldung: 'jemand ruft die Polizei (Unfall)' };
+  const NAME = { hupen: 'Hupen', sirene: 'Sirene', raser: 'zu schnell', rempler: 'Rempler (langsam)', beinahe: 'Beinahe-Unfall', unfall: 'Zusammenstoß', angefahren: 'angefahren', unfall_meldung: 'jemand ruft die Polizei (Unfall)' };
   function zeige() {
     if (zl.dataset.aus) { zl.style.display = 'none'; return; }
     const sp = W.spieler, je = {}; for (const r of N.r.values()) if (r.vl) je[r.zeige] = (je[r.zeige] || 0) + 1;
-    let h = '<b>Leute und Autos (Probe)</b> <small>(Platzhalter; oberes Kästchen: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei, rot flieht)</small><br>';
+    let h = '<b>Leute und Autos (Probe)</b> <small>(Platzhalter; oberes Kästchen: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei oder telefoniert, rot flieht)</small><br>';
     h += 'gerade: ' + (Object.keys(je).length ? Object.entries(je).map(([a, z]) => z + ' ' + a).join(', ') : 'nichts') + '<br>';
-    h += '<small>bisher: ' + ['hupen', 'sirene', 'raser', 'beinahe', 'unfall', 'angefahren'].map(a => NAME[a] + ' ' + (L.z[a] || 0)).join(' · ') + ' · Reaktionen ' + L.z.reaktionen + ' · Polizei gerufen ' + L.z.unfall_meldung + ' (sie kommt erst mit Paket B5)</small><br>';
+    h += '<small>bisher: ' + ['hupen', 'sirene', 'raser', 'rempler', 'beinahe', 'unfall', 'angefahren'].map(a => NAME[a] + ' ' + (L.z[a] || 0)).join(' · ') + ' · Reaktionen ' + L.z.reaktionen + ' · Polizei gerufen ' + L.z.unfall_meldung + ' (sie kommt erst mit Paket B5)</small><br>';
     for (const e of letzte.slice(0, 4)) h += '<small>' + NAME[e.art] + (e.von === 'spieler' ? ' (du)' : e.von === 'verkehr' ? ' (Verkehr)' : '') + (e.d.grund ? ', ' + e.d.grund : '') + ', ' + Math.round(Math.hypot(e.x - sp.x, e.y - sp.y)) + ' m</small><br>';
     const c = spielerAuto(); if (c) h += '<small>dein Auto: ' + Math.round(Math.abs(c.v) * 3.6) + ' km/h – Taste G hupt</small>';
     zl.innerHTML = h; zl.style.display = 'block';
