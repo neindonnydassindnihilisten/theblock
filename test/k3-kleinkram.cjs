@@ -16,7 +16,7 @@ const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json
   BEL = lies('daten/belegung-sa.json'), LG = lies('art/karte3/lage.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/kleinkram.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['K1 Geld stimmt', 'K2 Flaschen entstehen', 'K3 Aufheben', 'K4 Abgeben', 'K5 Gitarre', 'K6 Straßenmusik', 'K7 Tagelohn', 'K8 Ereignisse und Leute', 'K9 Daten und Gleichlauf'];
+const PRUEF = ['K1 Geld stimmt', 'K2 Flaschen entstehen', 'K3 Aufheben', 'K4 Abgeben', 'K5 Gitarre', 'K6 Straßenmusik', 'K7 Tagelohn', 'K8 Ereignisse und Leute', 'K9 Daten und Gleichlauf', 'K10 Befunde des zweiten Prüfers'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const TAG = 86400;
 const SOLL = { pfand_pf: 25, neu: [0.50, 0.35, 0.15], liegen_max: 3, heb_m: 2.5, beutel_max: 20, nah_m: 8,
@@ -46,7 +46,7 @@ const KIOSK = wahl(l => l.art === 'kiosk' && mitTuer(l)), TROEDEL = wahl(l => l.
 const HALTE = OE.linien.flatMap(l => l.halte).concat(SB.linien.flatMap(l => l.halte));
 // eine Welt: Geld, Wirtschaft I, Betriebe, Arbeit, Kleinkram – jede mit eigener Kopie der Daten (F71); Schritte von 60 Spielsekunden (Tempo 1 800)
 function welt(o = {}) {
-  const wd = o.daten || kopie(WD), W = new K3.Welt({ saat: o.saat ?? 1, uhr: { start: 0, tempo: o.tempo ?? 1800 } }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
+  const wd = o.daten || kopie(WD), W = new K3.Welt({ saat: o.saat ?? 1, uhr: { start: o.start ?? 0, tempo: o.tempo ?? 1800 } }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const zs = { stufe: 0, gewahrsam: false, unterwegs: false, leute: 0, frage: null }; let k = null;
@@ -141,6 +141,14 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
     vor(T.W, K); const pid = T.w.pool.id, p = st(T.g, pid); if (p > 0) T.g.vernichte(pid, p, 'entwickler'); T.g.schoepfe(pid, 2 * SOLL.pfand_pf + 10, 's', 'entwickler'); T.g.schoepfe(pid, pf(50), 'w', 'entwickler');
     const b2 = bar(T.g), r2 = T.k.abgeben(K.id), b3 = bar(T.g); if (n2 < 4) f.push('Fall leer: zweite Runde ' + n2 + ' Flaschen'); else if (!r2 || !r2.ok || r2.flaschen !== 2 || b3.s - b2.s !== 2 * SOLL.pfand_pf || b3.w !== b2.w || T.k.beutel !== n2 - 2) f.push('Topf mit 60 Pf sauber: ' + JSON.stringify(r2) + ', bar +' + (b3.s - b2.s) + ', Beutel ' + T.k.beutel);
     merke(T, 'K4'); }
+  // Lauf 5, zweiter Prüfer (v06, v09): Nähe heißt Tür ODER Ladenmitte; Schwarzgeld in der Kasse bleibt dort – der Spieler bekommt nur sauberes Pfand, die Kasse bleibt sauber wie schwarz gleich
+  { const KM = wahl(l => l.art === 'kiosk' && l.tuer && Math.hypot(l.tuer[0] - l.x, l.tuer[1] - l.y) > SOLL.nah_m + 0.5)[0];
+    if (!KM) f.push('Fall leer: kein Kiosk mit Tür weiter als 8,5 m von der Mitte');
+    else { const T = welt({ saat: 3 }), L = T.w.laeden.get(KM.id); bis(T.W, 3, 11); sammle(T, 3); an(T.W, FREI[0], FREI[1]); bis(T.W, 3, 12);
+      T.g.schoepfe(L.kasse, pf(50), 'w', 'entwickler'); an(T.W, KM.x, KM.y); const n = T.k.beutel, b0 = bar(T.g), k0 = { s: T.g.stand(L.kasse).s, w: T.g.stand(L.kasse).w }, r = T.k.abgeben(KM.id), b1 = bar(T.g), k1 = T.g.stand(L.kasse);
+      if (!(n > 0)) f.push('Fall leer: keine Flaschen für ' + KM.id);
+      else if (!r || !r.ok || b1.s - b0.s !== n * SOLL.pfand_pf || b1.w !== b0.w || k1.s !== k0.s || k1.w !== k0.w) f.push('Ladenmitte ' + KM.id + ' (Tür ' + Math.hypot(KM.tuer[0] - KM.x, KM.tuer[1] - KM.y).toFixed(1) + ' m entfernt), Kasse mit Schwarzgeld: ' + JSON.stringify(r) + ', bar +' + (b1.s - b0.s) + ' sauber / +' + (b1.w - b0.w) + ' schwarz, Kasse ' + (k1.s - k0.s) + ' / ' + (k1.w - k0.w));
+      else beleg.push('an der Ladenmitte von ' + KM.id + ' abgegeben; Schwarzgeld der Kasse bleibt'); merke(T, 'K4 Mitte'); } }
   pruef('K4 Abgeben', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
@@ -156,7 +164,13 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
     const b0 = st(T.g, 'sp:bar'), k0 = st(T.g, L.kasse), r = T.k.kaufe_gitarre(TR.id); if (!r || !r.ok || !T.k.gitarre || b0 - st(T.g, 'sp:bar') !== SOLL.gitarre_pf || st(T.g, L.kasse) - k0 !== SOLL.gitarre_pf) f.push('Kauf: ' + JSON.stringify(r) + ', bar −' + (b0 - st(T.g, 'sp:bar')) + ', Kasse +' + (st(T.g, L.kasse) - k0));
     erwarte(f, 'zweite Gitarre', T.k.kaufe_gitarre(TR.id), 'hat_gitarre'); if (b0 - st(T.g, 'sp:bar') !== SOLL.gitarre_pf) f.push('zweite Gitarre kostet Geld');
     const T2 = welt(); bis(T2.W, 1, 0, auf[1]); vor(T2.W, TR); T2.g.schoepfe('sp:bar', pf(500), 's', 'entwickler'); erwarte(f, 'Trödler nach Ladenschluss', T2.k.kaufe_gitarre(TR.id), 'zu');
-    beleg.push(TR.id + ': 80 DM, Kasse +80 DM, einmal'); merke(T, 'K5'); }
+    beleg.push(TR.id + ': 80 DM, Kasse +80 DM, einmal'); merke(T, 'K5');
+    // Lauf 5, zweiter Prüfer (v07, v08, v14): mit nur Schwarzgeld kaufen; gemischt zahlt Schwarzgeld zuerst; im Gewahrsam und im Wagen nicht
+    const T3 = welt(); bis(T3.W, 1, 10); vor(T3.W, TR); const bb3 = st(T3.g, 'sp:bar'); if (bb3 > 0) T3.g.vernichte('sp:bar', bb3, 'entwickler'); T3.g.schoepfe('sp:bar', pf(100), 'w', 'entwickler');
+    T3.zs.gewahrsam = true; erwarte(f, 'Gitarre im Gewahrsam', T3.k.kaufe_gitarre(TR.id), 'gewahrsam'); T3.zs.gewahrsam = false; T3.zs.unterwegs = true; erwarte(f, 'Gitarre im Wagen', T3.k.kaufe_gitarre(TR.id), 'unterwegs'); T3.zs.unterwegs = false;
+    erwarte(f, 'Gitarre mit 100 DM Schwarzgeld', T3.k.kaufe_gitarre(TR.id), true);
+    const T4 = welt(); bis(T4.W, 1, 10); vor(T4.W, TR); const bb4 = st(T4.g, 'sp:bar'); if (bb4 > 0) T4.g.vernichte('sp:bar', bb4, 'entwickler'); T4.g.schoepfe('sp:bar', pf(100), 's', 'entwickler'); T4.g.schoepfe('sp:bar', pf(100), 'w', 'entwickler');
+    const r4 = T4.k.kaufe_gitarre(TR.id), b4 = bar(T4.g); if (!r4 || !r4.ok || b4.s !== pf(100) || b4.w !== pf(20)) f.push('100 DM sauber + 100 DM schwarz: ' + JSON.stringify(r4) + ', danach ' + b4.s / 100 + ' sauber / ' + b4.w / 100 + ' schwarz statt 100 / 20 (Schwarzgeld zuerst)'); }
   pruef('K5 Gitarre', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
@@ -209,6 +223,22 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
     // Zeitsprung: nach einem Sprung endet höchstens ein Lied (kein Geld für übersprungene Zeit)
     { const T = welt({ gitarre: true }); T.zs.leute = 100; bis(T.W, 1, 10); an(T.W, P[0], P[1]); T.k.spiele(); minuten(T.W, 1); const a0 = lieder(T).length; T.W.uhr.t += 3 * 3600; T.W.laufe(120); const n = lieder(T).length - a0; if (n > 1) f.push('Zeitsprung 3 Stunden: ' + n + ' Lieder bezahlt'); }
   }
+  // Lauf 5, zweiter Prüfer (v01–v05, v18)
+  if (P) {
+    // Lied endet genau um 8:00 (bezahlt) und genau um 22:00 (nicht bezahlt); 100 Passanten
+    { const T = welt({ gitarre: true }); T.zs.leute = 100; const geld = (tag, std, min) => { bis(T.W, tag, std, min); an(T.W, P[0] + 200 * tag, P[1]); const b0 = bar(T.g).s, r = T.k.spiele(); minuten(T.W, 4); T.k.hoere_auf(); return r.ok ? bar(T.g).s - b0 : -1; };
+      const v = [geld(5, 7, 57), geld(6, 21, 57)]; if (!(v[0] > 0) || v[1] !== 0) f.push('Lied endet genau 8:00 / 22:00 Uhr: ' + JSON.stringify(v) + ' Pf statt >0 / 0'); }
+    // ein Lied, das um 5:03 endet, bringt nichts – auch wenn der Schritt danach erst um 10 Uhr kommt (Zeitsprung)
+    { const T = welt({ gitarre: true }); T.zs.leute = 100; bis(T.W, 1, 5); an(T.W, P[0], P[1]); const b0 = bar(T.g).s; T.k.spiele(); T.W.uhr.t = TAG + 10 * 3600; T.W.laufe(60); T.k.hoere_auf();
+      if (bar(T.g).s !== b0) f.push('Lied endet 5:03, Sprung auf 10 Uhr: ' + (bar(T.g).s - b0) + ' Pf statt 0'); }
+    // durchspielen von 19 Uhr bis zum nächsten Mittag an einer Stelle: am ersten Tag 20 Lieder mit Geld, am zweiten wieder 20 (8 bis 9 Uhr); Nachtlieder zählen nicht für die Stelle
+    { const T = welt({ gitarre: true }); T.zs.leute = 100; bis(T.W, 1, 19); an(T.W, P[0], P[1]); const r = T.k.spiele(); bis(T.W, 2, 12); T.k.hoere_auf(); minuten(T.W, 1);
+      const je = [1, 2].map(d => lieder(T).filter(e => e.daten.pf > 0 && Math.floor(e.daten.t / TAG) === d).length), erst = lieder(T).filter(e => e.daten.pf > 0 && Math.floor(e.daten.t / TAG) === 2).map(e => (e.daten.t % TAG) / 3600);
+      if (!r.ok) f.push('Fall leer: durchspielen'); else if (je[0] !== SOLL.platz_lieder || je[1] !== SOLL.platz_lieder || !(Math.min(...erst) >= SOLL.musik_von && Math.max(...erst) <= SOLL.musik_von + 1)) f.push('durchgespielt 19 Uhr bis Mittag: Lieder mit Geld ' + JSON.stringify(je) + ' statt 20 / 20, am zweiten Tag zwischen ' + Math.min(...erst).toFixed(2) + ' und ' + Math.max(...erst).toFixed(2) + ' Uhr'); }
+    // die Münzen hängen an der Saat der Welt (andere Saat: andere Münzen; gleiche Saat: gleiche)
+    { const m = saat => { const T = welt({ gitarre: true, saat }); T.zs.leute = 10; bis(T.W, 1, 10); an(T.W, P[0], P[1]); T.k.spiele(); minuten(T.W, 3 * 20 + 1); T.k.hoere_auf(); minuten(T.W, 1); return JSON.stringify(lieder(T).map(e => e.daten.muenzen)); };
+      const a = m(1), b = m(2), c = m(1); if (a === b || a !== c) f.push('Münzen: Saat 1 und 2 ' + (a === b ? 'gleich' : 'verschieden') + ', Saat 1 zweimal ' + (a === c ? 'gleich' : 'verschieden')); }
+  }
   pruef('K6 Straßenmusik', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
@@ -228,6 +258,7 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       minuten(T.W, SOLL.tagelohn_min - 1); const b1 = bar(T.g); if (b1.s !== b0.s || b1.w !== b0.w || !T.k.tagelohn) f.push('nach 3:59 Stunden: bar +' + (b1.w - b0.w) + ', läuft ' + !!T.k.tagelohn);
       minuten(T.W, 1); const b2 = bar(T.g); if (b2.w - b0.w !== SOLL.tagelohn_pf || b2.s !== b0.s || T.k.tagelohn || p0 - st(T.g, T.w.pool.id) < SOLL.tagelohn_pf) f.push('nach 4:00 Stunden: schwarz +' + (b2.w - b0.w) + ', sauber +' + (b2.s - b0.s) + ', läuft ' + !!T.k.tagelohn);
       minuten(T.W, 1); if (T.ev.filter(x => x.art === 'job_tagelohn').length !== 2) f.push(T.ev.filter(x => x.art === 'job_tagelohn').length + '× job_tagelohn statt 2× (Beginn, Ende)');
+      { const Pz = ND.laeden[LGR.id]; for (const e of T.ev.filter(x => x.art === 'job_tagelohn')) if (Math.hypot(e.x - Pz[0], e.y - Pz[1]) > 0.01) f.push('job_tagelohn (' + (e.daten && e.daten.was) + ') nicht am Sichtpunkt: ' + JSON.stringify([e.x, e.y])); }
       erwarte(f, 'zweiter Tagelohn am selben Tag', T.k.anheuern(LGR.id), 'heute_schon');
       beleg.push(LGR.id + ': 4 h → ' + (b2.w - b0.w) / 100 + ' DM schwarz'); merke(T, 'K7'); }
     // Fenster: 1:59 nach dem Öffnen ja, 2:00 nein; einmal am Tag auch bei einem anderen Betrieb; Sonntag zu
@@ -255,6 +286,17 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
         const b0 = bar(T2.g); erwarte(f, 'Tagelohn nach der Schicht', T2.k.anheuern(LGR.id), true); minuten(T2.W, 60); const s3 = T2.a.beginnen(); minuten(T2.W, 2); if (!s3.ok) f.push('Fall leer: Schicht während des Tagelohns ' + JSON.stringify(s3)); else if (T2.k.tagelohn) f.push('Schicht begonnen: Tagelohn läuft weiter');
         T2.a.beenden(); minuten(T2.W, 200); if (bar(T2.g).w !== b0.w) f.push('Tagelohn trotz Schicht der Anstellung bezahlt'); } merke(T2, 'K7 Arbeit'); }
   }
+  // Lauf 5, zweiter Prüfer (v10, v11, Gegenprobe „Pleite beendet den Tagelohn nicht“): Pleite während des Tagelohns; Pleite und Neueröffnung in einem Zeitsprung; ein Betrieb mit früherer Pleite zahlt
+  { const TP = wahl(l => SOLL.tagelohn_arten.includes(l.art) && welt({ mitKern: false }).b.S.get(l.id).handel)[0];
+    if (!TP) f.push('Fall leer: kein Tagelohn-Betrieb, der pleitegehen kann');
+    else { const a0 = TP.auf.werktag[0];
+      { const T = welt(); bis(T.W, 1, 0, a0); vor(T.W, TP); const b0 = bar(T.g), r = T.k.anheuern(TP.id); minuten(T.W, 60); const pz = T.b.pleite_erzwingen(TP.id); minuten(T.W, 2); const lief = !!T.k.tagelohn; vor(T.W, TP); minuten(T.W, 200); const b1 = bar(T.g);
+        if (!r.ok || !pz.ok) f.push('Fall leer: Pleite im Tagelohn ' + JSON.stringify([r, pz])); else if (lief || b1.w !== b0.w || b1.s !== b0.s) f.push('Pleite während des Tagelohns: läuft ' + lief + ', +' + (b1.w - b0.w) + ' schwarz'); }
+      { const T = welt(); bis(T.W, 1, 0, a0); vor(T.W, TP); const b0 = bar(T.g), r = T.k.anheuern(TP.id); const pz = T.b.pleite_erzwingen(TP.id); T.W.uhr.t += 15 * TAG; T.W.laufe(120); const s = T.b.S.get(TP.id), b1 = bar(T.g);
+        if (!r.ok || !pz.ok || s.stand !== 'offen') f.push('Fall leer: Pleite und Neueröffnung im Sprung ' + JSON.stringify([r, pz, s.stand])); else if (b1.w !== b0.w || T.k.tagelohn) f.push('Sprung über Pleite und Neueröffnung: +' + (b1.w - b0.w) + ' schwarz'); else {
+          // derselbe Betrieb nach der Neueröffnung (eine Pleite im Zähler): ein neuer Tagelohn zahlt
+          let d = Math.floor(T.W.uhr.t / TAG) + 1; while (d % 7 > 4) d++; bis(T.W, d, 0, a0); vor(T.W, TP); const b2 = bar(T.g), r2 = T.k.anheuern(TP.id); minuten(T.W, SOLL.tagelohn_min + 1);
+          if (!r2.ok || bar(T.g).w - b2.w !== SOLL.tagelohn_pf) f.push('Betrieb mit früherer Pleite: ' + JSON.stringify(r2) + ', +' + (bar(T.g).w - b2.w) + ' statt ' + SOLL.tagelohn_pf); else beleg.push('Pleite (auch mit Neueröffnung im Sprung): nichts; danach zahlt ' + TP.id + ' wieder'); } } } }
   pruef('K7 Tagelohn', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
@@ -320,8 +362,40 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
   { const ps = wie => { const T = welt({ saat: 9, gitarre: wie === 'gitarre' || wie === 'musik' }); bis(T.W, 1, 7, 5); const E = einzeln(T, 1); if (wie === 'beutel') { an(T.W, E[0].x, E[0].y); minuten(T.W, 1); an(T.W, 0, 0); } else minuten(T.W, 1);
       if (wie === 'musik') { an(T.W, FREI[0], FREI[1]); T.k.spiele(); an(T.W, 0, 0); } if (wie === 'lager0' || wie === 'lager1') { const l = LAGER[wie === 'lager0' ? 0 : 1]; vor(T.W, l); T.k.anheuern(l.id); an(T.W, 0, 0); } return T.W.pruefsumme(); };
     const s = {}; for (const wie of ['nichts', 'beutel', 'gitarre', 'musik', 'lager0', 'lager1']) s[wie] = ps(wie); if (new Set(Object.values(s)).size !== 6) f.push('Prüfsummen nicht alle verschieden: ' + JSON.stringify(s)); if (ps('nichts') !== s.nichts) f.push('Prüfsumme nicht fest'); }
+  // Lauf 5, zweiter Prüfer (v12, v13, v16): die Prüfsumme sieht jede Stelle und jeden Platz der Musik; eine Welt, die an Tag 5 beginnt, hat die Flaschen von Tag 5
+  { const T = welt({ saat: 9, gitarre: true }); bis(T.W, 1, 10); an(T.W, FREI[0], FREI[1]); T.k.spiele(); minuten(T.W, 7); T.k.hoere_auf(); const s0 = T.W.pruefsumme(), q = T.k.stellen[5], n0 = q.n;
+    q.n = (n0 + 1) % (SOLL.liegen_max + 1); const s1 = T.W.pruefsumme(); q.n = n0; const P0 = T.k.plaetze[0]; if (!P0) f.push('Fall leer: kein Platz der Musik'); else { P0.n++; const s2 = T.W.pruefsumme(); P0.n--; if (s2 === s0) f.push('Prüfsumme sieht die Lieder eines Platzes nicht'); }
+    if (s1 === s0) f.push('Prüfsumme sieht die Flaschen einer Stelle nicht'); }
+  { const T = welt({ saat: 7, start: 5 * TAG + 3600 }); minuten(T.W, 2); let ab = 0; for (const q of T.k.stellen) if (q.n !== KK.neu_flaschen(7, 5, q.id)) ab++; if (ab) f.push('Spielstart an Tag 5: ' + ab + ' Stellen nicht nach dem festen Zufall von Tag 5'); }
   if (!f.length && !MUT && !arg('--kern') && !arg('--npc')) fs.writeFileSync(path.join(ROOT, 'art/karte3/kleinkram-probelauf.json'), JSON.stringify(Object.assign({ stand: 'test/k3-kleinkram.cjs' }, p1)) + '\n');
   pruef('K9 Daten und Gleichlauf', !f.length, beleg.join('; ') + (p1 ? '; Probelauf zweimal ' + p1.summe + ' (' + p1.flaschen + ' Flaschen, Pfand ' + (p1.pfand_pf / 100).toFixed(2) + ' DM, Musik ' + (p1.musik_pf / 100).toFixed(2) + ' DM, Tagelohn ' + (p1.tagelohn_pf / 100).toFixed(2) + ' DM)' : '') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
+}
+
+// ---------- K10 Befunde des zweiten Prüfers (Lauf 5, 28.11.2026): jeder Fall am alten Kern einzeln rot gemessen (F79, art/karte3/kleinkram-ausgangswert-lauf5.txt) ----------
+const K10 = {};
+{
+  const f = [], LGR = LAGER[0], K = KIOSK[0], fall = (n, fn) => { const g0 = f.length; try { fn(); } catch (e) { f.push(n + ': Abbruch ' + e.message); } K10[n] = f.length === g0; };
+  // B1 – Tagelohn, dann eine Schicht der Anstellung im selben Betrieb, Zeitsprung über ihr Ende: kein Tagelohn (die Schicht endet im selben Schritt, in dem der Kleinkram rechnet)
+  fall('B1 Schicht im Zeitsprung beendet den Tagelohn', () => { const T = welt(); bis(T.W, 1, 0, LGR.auf.werktag[0]); vor(T.W, LGR); const s1 = T.a.annehmen(LGR.id), b0 = bar(T.g), r = T.k.anheuern(LGR.id), s2 = T.a.beginnen();
+    T.W.uhr.t += 9 * 3600; T.W.laufe(120); const b1 = bar(T.g), z = T.k.zuletzt.tagelohn;
+    if (!s1.ok || !r.ok || !s2.ok) f.push('B1 Fall leer: ' + JSON.stringify([s1, r, s2])); else if (b1.w !== b0.w || T.k.tagelohn || !z || z.grund !== 'schicht') f.push('B1 Tagelohn neben der Schicht: +' + (b1.w - b0.w) + ' schwarz, ' + JSON.stringify(z)); });
+  // B2 – Musik, dann eine Schicht, Zeitsprung über ihr Ende: die Musik ist zu Ende, kein Lied aus der Schichtzeit bezahlt
+  fall('B2 Schicht im Zeitsprung beendet die Musik', () => { const T = welt({ gitarre: true }); T.zs.leute = 100; bis(T.W, 1, 10); vor(T.W, K); const s1 = T.a.annehmen(K.id), r = T.k.spiele(), m0 = T.k.z.musik_pf, s2 = T.a.beginnen();
+    T.W.uhr.t += 9 * 3600; T.W.laufe(120); const m1 = T.k.z.musik_pf;
+    if (!s1.ok || !r.ok || !s2.ok) f.push('B2 Fall leer: ' + JSON.stringify([s1, r, s2])); else if (T.k.musik || m1 !== m0) f.push('B2 Musik neben der Schicht: läuft ' + !!T.k.musik + ', Münzen +' + (m1 - m0)); });
+  // B3 – Tagelohn und Musik nicht zugleich (dieselbe Zeit zweimal bezahlt)
+  fall('B3 Tagelohn und Musik nicht zugleich', () => { const T = welt({ gitarre: true }); bis(T.W, 1, 0, LGR.auf.werktag[0]); vor(T.W, LGR); const r = T.k.anheuern(LGR.id); erwarte(f, 'B3 spielen im Tagelohn', T.k.spiele(), 'tagelohn_laeuft'); T.k.aufgeben();
+    const T2 = welt({ gitarre: true }); bis(T2.W, 1, 0, LGR.auf.werktag[0]); vor(T2.W, LGR); const s = T2.k.spiele(); erwarte(f, 'B3 anheuern beim Spielen', T2.k.anheuern(LGR.id), 'spielt'); if (!r.ok || !s.ok) f.push('B3 Fall leer: ' + JSON.stringify([r, s])); });
+  // B4 – den Betrieb während des Tagelohns kaufen: der Tagelohn endet ohne Geld (kein Tagelohn im eigenen Betrieb)
+  fall('B4 Betrieb im Tagelohn gekauft', () => { const T = welt(), TK = wahl(l => SOLL.tagelohn_arten.includes(l.art) && T.b.kaufbar(l.id))[0]; if (!TK) { f.push('B4 Fall leer: kein kaufbarer Betrieb'); return; }
+    bis(T.W, 1, 0, TK.auf.werktag[0]); T.g.schoepfe('sp:bar', pf(5e6), 's', 'entwickler'); vor(T.W, TK); const r = T.k.anheuern(TK.id); minuten(T.W, 30); vor(T.W, TK); const b0 = bar(T.g).w, kz = T.b.kaufen(TK.id); minuten(T.W, SOLL.tagelohn_min);
+    const z = T.k.zuletzt.tagelohn; if (!r.ok || !kz.ok) f.push('B4 Fall leer: ' + JSON.stringify([r, kz])); else if (bar(T.g).w !== b0 || T.k.tagelohn || !z || z.grund !== 'eigener_betrieb') f.push('B4 Tagelohn im gekauften Betrieb: +' + (bar(T.g).w - b0) + ' schwarz, ' + JSON.stringify(z)); });
+  // B5 – ein Lied, das am Abend endet und erst nach Mitternacht abgerechnet wird (Zeitsprung), zählt für den alten Tag: am neuen Tag gibt es an der Stelle 20 Lieder mit Geld
+  fall('B5 Lied vom Vortag zählt nicht für den neuen Tag', () => { const T = welt({ gitarre: true }); T.zs.leute = 100; const P = FREI; bis(T.W, 1, 21, 50); an(T.W, P[0], P[1]); T.k.spiele(); T.W.uhr.t = 2 * TAG + 9 * 3600; T.W.laufe(60); T.k.hoere_auf(); minuten(T.W, 1);
+    const a0 = T.ev.filter(e => e.art === 'kleinkram_lied').length; T.k.spiele(); minuten(T.W, 3 * 25 + 1); T.k.hoere_auf(); minuten(T.W, 1); const n = T.ev.filter(e => e.art === 'kleinkram_lied').slice(a0).filter(e => e.daten.pf > 0).length;
+    if (n !== SOLL.platz_lieder) f.push('B5 am neuen Tag ' + n + ' Lieder mit Geld statt ' + SOLL.platz_lieder + ' (das Lied vom Vortag zählte mit)'); });
+  pruef('K10 Befunde des zweiten Prüfers', !f.length, Object.entries(K10).map(([n, ok]) => (ok ? '✔ ' : '✗ ') + n).join(' · ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
+  if (A_.includes('--ausgangswert')) fs.writeFileSync(path.join(ROOT, 'art/karte3/kleinkram-ausgangswert-lauf5.txt'), 'Ausgangswert K10 am Kern Fassung 1 (Lauf 5, ' + new Date().toISOString() + '):\n' + Object.entries(K10).map(([n, ok]) => (ok ? '  grün ' : '  ROT  ') + n).join('\n') + '\n' + f.join('\n') + '\n');
 }
 
 // ---------- K1 Geld stimmt: zwei Welten mit und ohne Kleinkram über einen Monatswechsel – jeder Topf außer Bargeld des Spielers und Topf der Bewohner nach jedem Spieltag gleich (LA6) ----------

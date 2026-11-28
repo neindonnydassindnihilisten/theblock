@@ -1,0 +1,12 @@
+Ausgangswert K10 am Kern Fassung 1 (Lauf 5, 2026-11-28T13:27:21.061Z):
+  ROT  B1 Schicht im Zeitsprung beendet den Tagelohn
+  ROT  B2 Schicht im Zeitsprung beendet die Musik
+  ROT  B3 Tagelohn und Musik nicht zugleich
+  ROT  B4 Betrieb im Tagelohn gekauft
+  ROT  B5 Lied vom Vortag zählt nicht für den neuen Tag
+B1 Tagelohn neben der Schicht: +3200 schwarz, {"nr":1,"betrieb":"L326","grund":"fertig","pf":3200,"t":126000}
+B2 Musik neben der Schicht: läuft true, Münzen +1150
+B3 spielen im Tagelohn: {"ok":true,"x":1571.745360980883,"y":1186.902234415724} statt tagelohn_laeuft
+B3 anheuern beim Spielen: {"ok":true,"betrieb":"L326","pf":3200,"min":240} statt spielt
+B4 Tagelohn im gekauften Betrieb: +3200 schwarz, {"nr":1,"betrieb":"L006","grund":"fertig","pf":3200,"t":126000}
+B5 am neuen Tag 19 Lieder mit Geld statt 20 (das Lied vom Vortag zählte mit)
