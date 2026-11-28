@@ -1,4 +1,5 @@
 // THE BLOCK – Ware und Ticken (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A6a; Bauzettel docs/plan/bauzettel-ware-ab.md).
+// Nachtrag Lauf 7–8 (28.11.2026, Paket A6b): einlege (Ware aus dem eigenen Labor in die Tasche, nur bis zur Grenze, nie Geld), Zähler z.eingelegt von Anfang an (zweiter Prüfer A6b, Befund 6).
 // Fassung 2 (Lauf 6, 28.11.2026, Auftrag 2026-11-28-1753-ausbau-a) nach dem zweiten Prüfer: Schichten nach einer Regel aus KLASSE umgelegt, Kunde ohne Haushalt „kein_kunde“, Sperre je Person
 // (Benannte über ihre Kennung), nach einem Raub leer bis zum nächsten Tag, nicht im Unterschlupf, Festnahme nur bei steigendem Zähler, Kunde aus Leute II wie beim Raub (kunde_aus_npc2).
 // Fassung 1 geschrieben nach der Prüfung test/k3-ware.cjs (Ausgangswert art/karte3/ware-ausgangswert.txt, F73).
@@ -53,7 +54,7 @@
       this.gefragt = new Map();    // Person (n<Nummer> für Namenlose, Kennung für Benannte) → Spieltag, an dem sie zuletzt gefragt wurde
       this.ruf_tag = -1; this.ruf_heute = 0;
       this.zuletzt = null; this.nr = 0;
-      this.z = { gekauft: 0, einkauf_pf: 0, verkauft: 0, stueck: 0, verkauf_pf: 0, gefragt: 0, abgelehnt: 0, kein_geld: 0, kein_kunde: 0, beschlagnahmt: 0, festnahmen: 0, ruf: 0, ereignisse: 0 };
+      this.z = { gekauft: 0, einkauf_pf: 0, verkauft: 0, stueck: 0, verkauf_pf: 0, gefragt: 0, abgelehnt: 0, kein_geld: 0, kein_kunde: 0, beschlagnahmt: 0, festnahmen: 0, ruf: 0, ereignisse: 0, eingelegt: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     // ---------- Hilfen ----------
@@ -91,7 +92,7 @@
     einlege(sorte, n) {
       if (!this.sorte(sorte) || !(Number.isInteger(n) && n >= 1)) return 0;
       const k = Math.min(n, this.R.tasche_max - this.in_tasche()); if (k <= 0) return 0;
-      this.tasche[sorte] += k; this.z.eingelegt = (this.z.eingelegt || 0) + k; return k;
+      this.tasche[sorte] += k; this.z.eingelegt += k; return k;
     }
     // ---------- ticken ----------
     ticke(nr, sorte) {

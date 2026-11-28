@@ -8,7 +8,7 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['GL1 Labor in der Gesamtwelt', 'GL2 Festnahme und Gewahrsam', 'GL3 Fahndung der echten Polizei', 'GL4 im eigenen Auto und als Fahrgast', 'GL5 Verkauf und Unterschlupf', 'GL6 Gleichlauf und unberührt'];
-const SOLL = { spielsek: 30, kosten_pf: 4500000, takt_s: 7200 };
+const SOLL = { spielsek: 30, kosten_pf: 4500000, takt_s: 3600 };
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
 try {
@@ -56,10 +56,10 @@ let summe1 = null;
     spielmin(T, 1); an(T, W1); const k = T.Im.kaufen(W1.id); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
     const m0 = menge(T), b0 = T.G.stand('sp:bar').w, r = T.La.einrichte(W1.id, 'w9');
     if (!r.ok) f.push('Einrichten: ' + JSON.stringify(r)); else { if (m0 - menge(T) !== SOLL.kosten_pf) f.push('Geldmenge −' + (m0 - menge(T)) + ' statt −' + SOLL.kosten_pf); if (b0 - T.G.stand('sp:bar').w !== SOLL.kosten_pf) f.push('Schwarzgeld −' + (b0 - T.G.stand('sp:bar').w)); }
-    weg(T); vor(T, 3 * SOLL.takt_s); const l = T.La.lager(); if (l !== 3) f.push('nach 6 Spielstunden ' + l + ' Stück statt 3');
+    weg(T); vor(T, 3 * SOLL.takt_s); const l = T.La.lager(W1.id); if (l !== 3) f.push('nach 3 Spielstunden ' + l + ' Stück statt 3');
     an(T, W1); const t0 = T.Wa.in_tasche(), a = T.La.abhole(W1.id); if (!a.ok || a.n !== 3 || T.Wa.in_tasche() !== t0 + 3) f.push('Abholen: ' + JSON.stringify(a) + ', Tasche ' + T.Wa.in_tasche());
     spielmin(T, 1); if (!nul(T.La.pruefe()) || !nul(T.G.pruefe()) || !nul(T.Wa.pruefe())) f.push('Prüfungen ' + JSON.stringify([T.La.pruefe(), T.G.pruefe(), T.Wa.pruefe()]));
-    beleg = 'Wohnung ' + W1.id + ' gekauft, Labor 45 000 DM (Schwarzgeld, nach auswärts), 6 Spielstunden → 3 Stück, abgeholt in die Tasche';
+    beleg = 'Wohnung ' + W1.id + ' gekauft, Labor 45 000 DM (Schwarzgeld, nach auswärts), 3 Spielstunden → 3 Stück, abgeholt in die Tasche';
   }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg);
 }
@@ -74,10 +74,10 @@ let summe1 = null;
     if (!T.Q.gewahrsam) f.push('Fall leer: Festnahme ' + JSON.stringify(fn));
     else {
       const ez = T.Q.gewahrsam.eingezogen || {}; if (ez.ware !== 2 || T.Wa.in_tasche() !== 0) f.push('eingezogen ' + ez.ware + ', Tasche ' + T.Wa.in_tasche() + ' (2 / 0)');
-      if (!T.La.labor || T.La.labor.wohnung !== W1.id) f.push('nach der Festnahme kein Labor: ' + JSON.stringify(T.La.labor));
+      if (!T.La.labore.has(W1.id)) f.push('nach der Festnahme kein Labor');
       an(T, W1); const b = T.La.abhole(W1.id), c = T.La.einrichte(W1.id, 'w2'); if (b.ok || b.grund !== 'gewahrsam' || c.ok || c.grund !== 'gewahrsam') f.push('im Gewahrsam: ' + JSON.stringify([b, c]));
-      // das Labor stellt im Gewahrsam weiter her: 2 Spielstunden später ein Stück mehr
-      const l0 = T.La.lager(); vor(T, SOLL.takt_s); const l1 = T.La.lager(); if (l1 !== l0 + 1) f.push('im Gewahrsam ' + l0 + ' → ' + l1 + ' nach 2 Spielstunden');
+      // das Labor stellt im Gewahrsam weiter her: eine Spielstunde später ein Stück mehr
+      const l0 = T.La.lager(W1.id); vor(T, SOLL.takt_s); const l1 = T.La.lager(W1.id); if (l1 !== l0 + 1) f.push('im Gewahrsam ' + l0 + ' → ' + l1 + ' nach einer Spielstunde');
       beleg = 'Festnahme: 2 abgeholte Stück eingezogen, Labor bleibt und stellt weiter her; im Gewahrsam weder Abholen noch Einrichten';
     }
   }
@@ -90,7 +90,7 @@ let summe1 = null;
   else {
     spielmin(T, 1); an(T, W1); const k = T.Im.kaufen(W1.id); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
     fahndung_hier(T); spielmin(T, 1); an(T, W1); const st = T.P.fahndung.stufe, b0 = T.G.stand('sp:bar').w, r = T.La.einrichte(W1.id, 'w9');
-    if (!(st >= 1)) f.push('Fall leer: Stufe ' + st); else if (r.ok || r.grund !== 'gesucht' || T.La.labor || T.G.stand('sp:bar').w !== b0) f.push('gesucht (Stufe ' + st + '): ' + JSON.stringify(r));
+    if (!(st >= 1)) f.push('Fall leer: Stufe ' + st); else if (r.ok || r.grund !== 'gesucht' || T.La.labore.size || T.G.stand('sp:bar').w !== b0) f.push('gesucht (Stufe ' + st + '): ' + JSON.stringify(r));
     // ohne Fahndung einrichten, dann gesucht abholen
     const U = welt(); const { r: r2 } = richte_ein(U); weg(U); vor(U, SOLL.takt_s); an(U, W1); fahndung_hier(U); spielmin(U, 1); an(U, W1); const st2 = U.P.fahndung.stufe, a = U.La.abhole(W1.id);
     if (!r2.ok || !(st2 >= 1)) f.push('Fall leer: ' + JSON.stringify([r2, st2])); else if (!a.ok || a.n !== 1) f.push('gesucht abholen: ' + JSON.stringify(a));
@@ -121,8 +121,8 @@ let summe1 = null;
     const { r } = richte_ein(T); if (!r.ok) f.push('Fall leer: Einrichten ' + JSON.stringify(r));
     weg(T); vor(T, 2 * SOLL.takt_s); an(T, W1); const rein = T.Q.rein(); if (!rein.ok || !T.Q.drin || T.Q.drin.id !== W1.id) f.push('Fall leer: rein ' + JSON.stringify(rein));
     else { const a = T.La.abhole(W1.id); if (!a.ok || a.n !== 2) f.push('drinnen abholen: ' + JSON.stringify(a)); const v = T.Im.verkaufen(W1.id); if (v.ok) f.push('Verkauf von drinnen ging'); T.Q.raus(); }
-    vor(T, SOLL.takt_s); an(T, W1); const l0 = T.La.lager(), v = T.Im.verkaufen(W1.id); if (!v.ok) f.push('Fall leer: Verkauf ' + JSON.stringify(v));
-    const b = T.La.abhole(W1.id); spielmin(T, 1); if (T.La.labor || b.ok || b.grund !== 'kein_labor' || T.La.lager() !== 0) f.push('nach dem Verkauf: ' + JSON.stringify([T.La.labor, b]));
+    vor(T, SOLL.takt_s); an(T, W1); const l0 = T.La.lager(W1.id), v = T.Im.verkaufen(W1.id); if (!v.ok) f.push('Fall leer: Verkauf ' + JSON.stringify(v));
+    const b = T.La.abhole(W1.id); spielmin(T, 1); if (T.La.labore.size || b.ok || b.grund !== 'kein_labor' || T.La.lager(W1.id) !== 0) f.push('nach dem Verkauf: ' + JSON.stringify([[...T.La.labore.keys()], b]));
     if (T.La.z.verloren !== 1) f.push('verloren ' + T.La.z.verloren + ' statt 1');
     beleg = 'drinnen 2 Stück abgeholt (Verkauf von drinnen gesperrt); verkauft mit ' + l0 + ' Stück im Lager: Labor weg';
   }

@@ -67,6 +67,8 @@
       const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);
       if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
       X.eigen = false; X.gezahlt_pf = 0; this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
+      // AUSBAU-A (Paket A6b, Lauf 8): Verkaufs-Zähler je Wohnung – das Labor (labor.js) erkennt daran auch Verkauf und Rückkauf ohne Schritt dazwischen
+      X.verkauft_n = (X.verkauft_n || 0) + 1;
       this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: b };
       return { ok: true, id: X.id, erloes_pf: b, gekuerzt_pf: soll - b };
     }

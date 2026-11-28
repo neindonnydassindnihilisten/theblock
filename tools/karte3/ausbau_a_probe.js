@@ -223,17 +223,19 @@
       kein_labor: 'hier ist kein Labor von dir', leer: 'das Lager ist leer', tasche_voll: 'die Tasche ist voll (höchstens 30 Stück)' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:330px;bottom:200px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'laborzettel'; document.body.appendChild(zl);
     const uhr = s => { const m = Math.ceil(s / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' Spielstunden'; };
-    const text7 = () => { const L = la.labor, X = im.hier(), z = ['[Labor – Platzhalter]'];
-      if (L) { const n = la.naechstes_s(), S = wa.R.sorten[L.sorte]; z.push('Labor in Wohnung ' + L.wohnung + ': ' + (S ? S.name : L.sorte) + ', Lager ' + la.lager() + ' von ' + la.R.lager_max + (n === null ? ' (voll – wartet)' : ' · nächstes Stück in ' + uhr(n))); }
+    // Fassung 2 (Lauf 8, zweiter Prüfer Befund 8): erst aufräumen und herstellen (la.labor(id)), dann lesen – sonst zeigt der Zettel ein eben verkauftes Labor
+    const text7 = () => { const X = im.hier(), z = ['[Labor – Platzhalter]'], L = X ? la.labor(X.id) : null;
+      if (L) { const n = la.naechstes_s(X.id), S = wa.R.sorten[L.sorte]; z.push('Labor in Wohnung ' + L.wohnung + ': ' + (S ? S.name : L.sorte) + ', Lager ' + L.lager + ' von ' + la.R.lager_max + (n === null ? ' (voll – wartet)' : ' · nächstes Stück in ' + uhr(n))); }
       else if (X && X.eigen) z.push('Wohnung ' + X.id + ' (' + X.s + '): ' + (la.R.schichten.includes(X.s) ? 'Labor einrichten möglich (' + dm(la.R.kosten_pf) + ' bar, Sorte wie im Zettel „Ware“)' : 'kein Labor in dieser Schicht'));
-      else if (!m7) return null;
+      la.labor(null); if (la.labore.size) z.push('deine Labore: ' + [...la.labore.values()].map(l => l.wohnung + ' (' + l.lager + ')').join(', '));
+      if (z.length === 1 && !m7) return null;
       if (m7) z.push(m7); return z.join('\n'); };
     const zeichne7 = () => { const t = text7(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; };
     G7.knopf('Labor einrichten (Wohnung hier)', () => { const X = im.hier(); if (!X) { m7 = 'Einrichten: keine Wohnung bis 5 m'; return zeichne7(); } const r = la.einrichte(X.id, A.a6.sorte());
       m7 = 'Einrichten (' + X.id + '): ' + (r.ok ? 'ok (' + dm(r.pf) + ', ' + wa.R.sorten[r.sorte].name + ')' : GRUND[r.grund] || r.grund); zeichne7(); });
     G7.knopf('Labor abholen', () => { const X = im.hier(); if (!X) { m7 = 'Abholen: keine Wohnung bis 5 m'; return zeichne7(); } const r = la.abhole(X.id);
       m7 = 'Abholen (' + X.id + '): ' + (r.ok ? r.n + ' Stück in die Tasche, ' + r.rest + ' bleiben im Lager' : GRUND[r.grund] || r.grund); zeichne7(); });
-    G7.knopf('2 Spielstunden vorspulen', () => { W.uhr.t += la.R.takt_s; m7 = '2 Spielstunden vorgespult'; zeichne7(); });
+    G7.knopf('1 Spielstunde vorspulen', () => { W.uhr.t += la.R.takt_s; m7 = '1 Spielstunde vorgespult'; zeichne7(); });
     G7.knopf('50 000 DM bar (Entwickler)', () => { gd.g.schoepfe('sp:bar', 5000000, 's', 'entwickler'); m7 = '50 000 DM bar gebucht (Entwickler)'; zeichne7(); });
     setInterval(zeichne7, 250); window.__ausbauA6bZeichne = zeichne7;
     A.pakete.push('A6b');

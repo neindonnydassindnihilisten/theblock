@@ -75,32 +75,48 @@ Ergebnis: 27 Befunde; von 30 eigenen Fehlervarianten des Kerns 25 grün, von 3 d
 
 ## 7. A6b Labor in der eigenen Wohnung (Lauf 7, 28.11.2026, 19:11; Auftrag 2026-11-28-1910-ausbau-a)
 Eigener Kern `src/k3/labor.js` (Hülle wie `fundament.js`, ohne Zufall, Geld nur über `geld.js`), benutzt Immobilien (A5a, Besitz der Wohnung) und Ware (A6a, Tasche).
-1. **Einrichten** `einrichte(wohnung, sorte)`: nur in einer **eigenen** Wohnung der Schicht **arm oder einfach** (20 von 21 Wohnungen), höchstens **ein Labor** insgesamt, zu Fuß an der Haustür (5 m wie Immobilien), nicht gesucht (wie der Kauf einer Wohnung), nicht im Gewahrsam, nicht unterwegs. Kosten **45 000 DM** bar, Schwarzgeld zuerst; das Geld verlässt die Stadt (Senke „auswärts“ – Gerät von außerhalb). Eine Sorte je Labor, fest.
-2. **Herstellen:** **1 Stück je 2 Spielstunden**, höchstens **12 auf Lager**; gerechnet aus der Spieluhr (jeder Zeitsprung erlaubt; ist das Lager voll, wartet es, nichts sammelt sich an). Kein Grundstoff, keine Kosten im Lauf.
+(Fassung 2 seit Lauf 8, nach dem zweiten Prüfer – Änderungen unten unter „Befunde des zweiten Prüfers (A6b)“.)
+1. **Einrichten** `einrichte(wohnung, sorte)`: nur in einer **eigenen** Wohnung der Schicht **arm oder einfach** (20 von 21 Wohnungen), **ein Labor je Wohnung** (Fassung 1: höchstens eins insgesamt), zu Fuß an der Haustür (5 m wie Immobilien), nicht gesucht (wie der Kauf einer Wohnung), nicht im Gewahrsam, nicht unterwegs. Kosten **45 000 DM** bar, Schwarzgeld zuerst; das Geld verlässt die Stadt (Senke „auswärts“ – Gerät von außerhalb). Eine Sorte je Labor, fest.
+2. **Herstellen:** **1 Stück je Spielstunde** (Fassung 1: je 2 Spielstunden), höchstens **12 auf Lager**; gerechnet aus der Spieluhr (jeder Zeitsprung erlaubt; ist das Lager voll, wartet es, nichts sammelt sich an). Kein Grundstoff, keine Kosten im Lauf.
 3. **Abholen** `abhole(wohnung)`: an der Haustür, zu Fuß, nicht im Gewahrsam; so viele, wie in die Tasche passen (`ware.js`, höchstens 30), der Rest bleibt im Lager; die Uhr des Herstellens läuft weiter.
 4. **Verkauf der Wohnung:** das Labor ist weg (Lager, Gerät, ohne Geld). **Festnahme:** das Labor bleibt (die Polizei weiß nichts davon).
-5. **Anzeige:** Zettel „Labor“ in der Probe der Spur (Lager, nächstes Stück in …), Knöpfe „Labor einrichten (Wohnung hier)“, „Labor abholen“, „2 Spielstunden vorspulen“; Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“.
+5. **Anzeige:** Zettel „Labor“ in der Probe der Spur (Lager, nächstes Stück in …), Knöpfe „Labor einrichten (Wohnung hier)“, „Labor abholen“, „1 Spielstunde vorspulen“ (Fassung 1: 2 Spielstunden); Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“.
 **Nicht:** keine Razzia, kein Geruch, keine Nachbarn, keine Qualität, kein Grundstoff, keine Bilder; Namen Platzhalter.
 
 | Regel | Wert | Herkunft |
 |---|---|---|
-| Kosten | 45 000 DM | `daten/preise.json` immo.labor.kauf |
+| Kosten | 45 000 DM | `daten/preise.json` immo.labor.kauf – dort der Preis des Labor-**Hauses**, hier **umgedeutet (A)** auf die Einrichtung in der Wohnung |
 | Lager | 12 | `erfahrung-altes-spiel.json` IMMO.labor.cap |
-| höchstens ein Labor | 1 | IMMO.labor.max |
-| nur arm und einfach | – | `erfahrungen.md` 11 („nur in armen und einfachen Vierteln“) |
-| Takt | 1 Stück je 2 Spielstunden | **A** |
+| ein Labor je eigener Wohnung | – | **A** (Fassung 1: „höchstens eins“ aus IMMO.labor.max – falsch gelesen: `max: 1` ist die höchste Schicht, das alte Spiel erlaubte mehrere Labore) |
+| nur arm und einfach | – | IMMO.labor.max 1 (höchste Schicht: arm 0, einfach 1) und `erfahrungen.md` 11 („nur in armen und einfachen Vierteln“) – dort für das Labor-Haus, hier **umgedeutet (A)** auf die Schicht der Wohnung |
+| Takt | 1 Stück je Spielstunde | altes Spiel („eine Portion pro Spielstunde“, nur die Zahl; Fassung 1 hatte 2 h als A) |
+| Abstand, Fahndungsgrenze | 5 m, ab Stufe 1 | aus den Immobilien gelesen (`im.R.nah_m`, `im.R.gesucht_ab`; eine Wahrheit) |
 | Geld | bar, Schwarzgeld zuerst, nach auswärts | **A** (wie der Hehler) |
 | gesucht | ab Stufe 1 kein Einrichten | **A** (wie der Kauf einer Wohnung) |
 
-**Verbindungsplan:** Labor ↔ Immobilien (`wohnungen`, `eigen`: nur eigene; Verkauf → weg) · Labor ↔ Ware (`einlege(sorte, n)`, neu in `ware.js`: nur bis zur Grenze der Tasche, nie Geld) · Labor ↔ Geld (`vernichte` beim Einrichten) · Labor ↔ Polizei II (Gewahrsam; Festnahme lässt es) · Labor ↔ Uhr (Herstellen nach Spielzeit, Zeitsprung, Lager voll). **Nie:** Ware ohne Zeit, mehr als 12, ein zweites Labor, ein Labor in fremder oder wohlhabender Wohnung, Ware aus einem verkauften Labor, Geld aus dem Labor.
-**Prüfung zuerst** (`test/k3-labor.cjs`, Gegenproben `test/k3-labor-mutationen.cjs`): LB1 Grundlagen (Prüfsumme, fest) · LB2 Einrichten (eigen, Schicht, eins, Geld, Abstand 4,9/5,1 m, gesucht, Gewahrsam, unterwegs, Sorte) · LB3 Herstellen (1:59 → 0, 2:00 → 1, 24 h → 12, voll wartet, Zeitsprung) · LB4 Abholen (Tasche fast voll, Rest bleibt, Uhr läuft weiter) · LB5 Verkauf und Festnahme · LB6 Unberührt (Welt mit Kern ohne Labor = ohne Kern) · LB7 Langlauf (30 Tage, täglich abholen: 12 × 30).
+**Verbindungsplan:** Labor ↔ Immobilien (`wohnungen`, `eigen`: nur eigene; Verkauf → weg) · Labor ↔ Ware (`einlege(sorte, n)`, neu in `ware.js`: nur bis zur Grenze der Tasche, nie Geld) · Labor ↔ Geld (`vernichte` beim Einrichten) · Labor ↔ Polizei II (Gewahrsam; Festnahme lässt es) · Labor ↔ Uhr (Herstellen nach Spielzeit, Zeitsprung, Lager voll). **Nie:** Ware ohne Zeit, mehr als 12, ein zweites Labor in derselben Wohnung, ein Labor in fremder oder wohlhabender Wohnung, Ware aus einem verkauften Labor (auch nicht nach Rückkauf), Geld aus dem Labor. Labor ↔ Immobilien neu (Lauf 8): Verkaufs-Zähler `verkauft_n` je Wohnung (markierte Stelle in `immobilien.js`).
+**Prüfung zuerst** (`test/k3-labor.cjs`, Gegenproben `test/k3-labor-mutationen.cjs`): LB1 Grundlagen (Prüfsumme, fest) · LB2 Einrichten (eigen, Schicht, eins je Wohnung, zwei Wohnungen, Abstand und Fahndung aus den Immobilien, Geld, Abstand 4,9/5,1 m, gesucht, Gewahrsam, unterwegs, Sorte) · LB3 Herstellen (Fassung 2: 59:59 → 0, 1:00:00 → 1, 24 h → 12, voll wartet – auch lange und ohne Schritt –, Zeitsprung) · LB4 Abholen (Tasche fast voll, Rest bleibt, Uhr läuft weiter) · LB5 Verkauf und Festnahme · LB6 Unberührt (Welt mit Kern ohne Labor = ohne Kern) · LB7 Langlauf (30 Tage, täglich abholen: 12 × 30).
 
 **Lauf 8 (28.11.2026, 23:21, Auftrag 2026-11-28-2309-ausbau-a; Lauf 7 endete nach Kern Fassung 1 und Prüfung 7/7 ohne Sperre frei):**
 - Gegenproben-Lauf 35 von 39: L18 (volles Lager sammelt Zeit an), L26 (Abholen ohne Herstellen bis jetzt), L38/L39 (einlege ohne Sorten- bzw. Mengenprüfung) blieben grün. Ursache in der Prüfung: das Lager war in LB3 immer erst am Ende eines Sprungs voll (die Zeit stand schon auf jetzt), LB4 ließ zwischen Uhr und Abholen immer einen Schritt, und `einlege` wurde mit voller Tasche geprüft (die Grenze fing alles ab). Fälle nachgetragen (lange voll mit zwei Sprüngen; Sprung ohne Schritt, dann abholen; `einlege` mit leerer Tasche: falsche Sorte, 1,5, −2) und jeder einzeln am verfälschten Kern rot gemessen (F79).
 - `einlege` schrieb dieselbe Bedingung wie `kaufe` (`!Number.isInteger(n) || n < 1`): die Gegenprobe M22 der Ware fand ihre Stelle zweimal und wäre im nächsten Lauf als „nicht erkannt“ gezählt worden (LA13). Bedingung gleichwertig umgeschrieben, M22 einzeln erkannt (rot W2).
 - **Gesamtwelt** `test/k3-labor-gesamt.cjs` vor der Verknüpfung geschrieben (Ausgangswert 0 von 6, `art/karte3/labor-gesamt-ausgangswert.txt`), dann `gesamt.js` (markierte Stelle AUSBAU-A, nur mit Immobilien und Ware): GL1 angemeldet, echtes Geld und echte Tasche · GL2 Festnahme durch Polizei II (Tasche eingezogen, Labor bleibt und stellt weiter her, im Gewahrsam nichts) · GL3 Fahndung der echten Polizei (Einrichten gesperrt, Abholen geht) · GL4 Auto und Fahrgast · GL5 Verkauf über die echten Immobilien, drinnen abholen · GL6 Gleichlauf und unberührt. Gegenproben: 7 Verknüpfungen.
 - Die Verknüpfung in `gesamt.js` hatte zuerst dieselbe Zeile wie die Arbeit (`fahndung: stufe, gewahrsam: …,\n        unterwegs:`) – die Gegenprobe GA3 der Arbeit fand ihre Stelle zweimal (LA13 erneut, gefunden mit dem Suchskript über alle Listen vor dem ersten Hochladen); umgebrochen.
-- **Probe:** Gruppe „Ausbau A6b (Probe): Labor“ (Knöpfe einrichten, abholen, 2 Spielstunden vorspulen, 50 000 DM bar), Zettel `laborzettel`, Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“ an der nächsten einfachen Wohnung (dieselbe wie A5); Ladetest `test/k3-ausbau-a-welt.cjs` Abschnitt A6b.
+- **Probe:** Gruppe „Ausbau A6b (Probe): Labor“ (Knöpfe einrichten, abholen, 1 Spielstunde vorspulen, 50 000 DM bar), Zettel `laborzettel`, Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“ an der nächsten einfachen Wohnung (dieselbe wie A5); Ladetest `test/k3-ausbau-a-welt.cjs` Abschnitt A6b.
+
+### Befunde des zweiten Prüfers (A6b, Lauf 8, 28.11.2026, 23:39; Kern Fassung 1) – alle eingearbeitet (Kern Fassung 2)
+Ergebnis: 10 Befunde, **7 von 16 eigenen Fehlervarianten grün** (V01, V02, V04, V05, V06, V08, V10; V03 und V07 nur in der Gesamtwelt rot).
+1. „Höchstens ein Labor“ beruhte auf falsch gelesener Quelle (`IMMO.labor.max` ist die höchste Schicht, `alt/src/62-street.js` filtert `c<=d.max`; das alte Spiel erlaubte mehrere Labore) → **ein Labor je eigener Wohnung** (A), die Schichtregel trägt jetzt diese Quelle.
+2. `REGELN.max` war tot (nie gelesen) → entfernt.
+3. Takt wich ohne Hinweis vom alten Spiel ab (1 Portion je Spielstunde) → **1 Stück je Spielstunde**.
+4. 45 000 DM und „arm/einfach“ galten im alten Spiel für das Labor-Haus → in der Tabelle als **umgedeutet (A)** gekennzeichnet; Frage an den Projektinhaber.
+5. **Verkauf und sofortiger Rückkauf ohne Schritt behielt Labor und Lager** (36 000 DM Umweg billiger als ein neues Labor) → Verkaufs-Zähler `verkauft_n` je Wohnung in `immobilien.js` (markiert), das Labor merkt ihn beim Einrichten; Fall LB5, Gegenproben L44–L46.
+6. `z.eingelegt` erst beim ersten `einlege` (Ware.zustand wuchs 26 → 27); Kopf von `ware.js` ohne Nachtrag → Zähler im Konstruktor, Kopf nachgetragen; Fall LB4, L49.
+7. `pruefe().fremd` schlug nie an → Fall LB1 (verkauft ohne Schritt), Gegenprobe P V02.
+8. Zettel der Probe las `la.labor` vor dem Aufräumen → erst `la.labor(id)` (räumt auf), dann lesen.
+9. `nah_m` und `gesucht_ab` kopiert statt aus den Immobilien → gelesen (`im.R`); Fall LB2 mit Immobilien 6 m / ab Stufe 2, L42, L43.
+10. Lücken (V01 Wohnung, Verkaufs-Zähler, Zahl der Labore nicht in der Prüfsumme geprüft; V04; V05 Grenze nur minutengenau; V06 voll ohne Schritt; V08 Zähler; V10 `toString`; V03/V07 nur Gesamtwelt) → Fälle in LB1–LB5, je Variante eine Gegenprobe „P V…“ in `test/k3-labor-mutationen.cjs`.
+Gemessen am Kern Fassung 2: die Fehlervarianten sind die Gegenproben P V01–P V17 (die alte Fassung 1 hat eine andere Schnittstelle – `labor` als Feld statt `labore`/`labor(id)` –, darum steht für F79 je Befund die Gegenprobe, die genau das alte Verhalten wieder einsetzt, z. B. L41 „höchstens eins“, L45 „Rückkauf nicht erkannt“, L04b „2 h“, L49 „Zähler erst beim ersten einlege“).
 
 ## Quellen
 - `docs/plan/ausbau-1127.md` (Stand dieses Laufs, ganz gelesen): Abschnitte 1, 2, 4, 5 – Paket A6, Umfang, Regeln der Läufe.
