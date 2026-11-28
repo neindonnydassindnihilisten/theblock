@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-28T01:38:36+01:00",
- "herzschlag": "2026-11-28T02:52:04+01:00",
+ "start": "2026-11-28T06:38:13+01:00",
+ "herzschlag": "2026-11-28T06:38:13+01:00",
  "auftrag": "2026-11-27-1644-ausbau-a",
  "paket": "A2 Anstellung (zweiter Prüfer: Befunde beheben)",
  "erledigt": [],
- "notiz": "Lauf 3: A1 fertig. A2 Fassung 2: Prüfung 9 von 9, Gesamt-Fall „bei der Arbeit“ 5 von 5 (Gegenproben 5 von 5), Ladetest ok, Hauptspieldatei byte-gleich; Gegenproben des Kerns (130) laufen noch, danach Abnahme und Kurzstand."
+ "notiz": "Lauf 4: Sperre von Lauf 3 verwaist (Herzschlag 02:52, älter als 100 Minuten). Vorher: Lauf 3: A1 fertig. A2 Fassung 2: Prüfung 9 von 9, Gesamt-Fall „bei der Arbeit“ 5 von 5 (Gegenproben 5 von 5), Ladetest ok, Hauptspieldatei byte-gleich; Gegenproben des Kerns (130) laufen noch, danach Abnahme und Kurzstand."
 }
