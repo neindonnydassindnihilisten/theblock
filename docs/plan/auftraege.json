@@ -26925,8 +26925,16 @@
     {
      "nr": 3,
      "text": "C2: Prüfung zuerst, Ausgangswert „Kern fehlt“",
-     "status": "offen",
-     "fehlt": "noch nicht geschrieben"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
