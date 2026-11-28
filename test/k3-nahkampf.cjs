@@ -152,6 +152,10 @@ versuch(1, () => {
     const m = stell(T); schritte(T, 30); ran(T, m, 1.0, grad); const r = K.schlag();
     if (!r || !r.ok || !!r.treffer !== soll) f.push('Blick ' + grad + '°: ' + (r && r.treffer ? 'Treffer' : 'kein Treffer'));
   }
+  // aus acht Richtungen (der Winkel läuft über ±180° hinaus): der Angeschaute wird getroffen, wo keine Wand dazwischen ist
+  { let n = 0; for (let k = 0; k < 8; k++) { const m = stell(T), w = k * Math.PI / 4, q = T.F.lage(m); if (!T.N.frei(q.x + 3 * Math.cos(w), q.y + 3 * Math.sin(w), q.x, q.y)) { T.F.entferne(m, 'test'); continue; }
+      schritte(T, 30); ran(T, m, 1.0, 0, w); const r = K.schlag(); n++; if (!r || !r.treffer || r.opfer !== m.nr) f.push('aus Richtung ' + k * 45 + '° kein Treffer'); T.F.entferne(m, 'test'); }
+    if (n < 4) f.push('Fall leer: nur ' + n + ' freie Richtungen'); }
   // Wand: ein Läufer, neben dem in 1,5 m eine Wand liegt – von dort kein Treffer mit dem Baseballschläger (1,7 m), von der freien Seite schon
   nimmw(T, 'baseball'); let wand = null;
   for (const g of T.F.gehwege) { if (g.l < 20 || Math.hypot(g.x - 1100, g.y - 1700) > 400) continue; const p = T.F.lage({ e: g.i, vor: true, s: g.l / 2, seite: 0.5 });
@@ -250,6 +254,14 @@ versuch(3, () => {
     schritte(T, 90); if (!(abstand(T, m) > d0 + 3)) f.push('Flüchtender nach 3 s nur ' + (abstand(T, m) - d0).toFixed(1) + ' m weiter weg');
     const m2 = stell(T, { jaehzorn: 100, angst: 0 }); hau(T, m2, 'faust'); const q0 = T.F.lage(m2); schritte(T, 60); const q1 = T.F.lage(m2);
     if (st(T, m2).haltung !== 'wehrt' || !st(T, m2).kaempft || Math.hypot(q1.x - q0.x, q1.y - q0.y) > 0.01) f.push('wer sich wehrt, bleibt nicht stehen'); }
+  // angesprochen (NPC II hält ihn), dann geschlagen: der Halt endet; nach dem Kampf geht er mit seinem Tempo von vorher (1,5)
+  { const m = stell(T, { jaehzorn: 100, angst: 0 }); m.v = 1.5; ran(T, m, 1.0); T.N2.ansprechen(m); if (!(T.N2.steht.has(m.nr) || T.N.r.has(m.nr))) f.push('Fall leer: Ansprechen hält nicht');
+    if (T.N2.steht.has(m.nr)) { hau(T, m, 'faust'); ran(T, m, 6); schritte(T, rd(SOLL.gegner.ablassen_s) + 150); if (T.N2.steht.has(m.nr)) f.push('Halt von NPC II bleibt nach dem Schlag'); if (!gleich(m.v, 1.5)) f.push('nach Halt und Kampf Tempo ' + m.v + ' statt 1,5'); } else f.push('Fall leer: kein Halt nach dem Ansprechen'); }
+  { const m = stell(T, { jaehzorn: 0, angst: 100 }); m.v = 1.5; ran(T, m, 1.0); T.N2.ansprechen(m); if (T.N2.steht.has(m.nr)) { hau(T, m, 'faust'); if (T.N2.steht.has(m.nr)) f.push('Halt von NPC II bleibt bei der Flucht'); } else f.push('Fall leer: kein Halt (Flucht)'); }
+  // schon auf der Flucht (Reaktion von NPC I läuft), dann geschlagen: danach wieder das Gehtempo von vorher (1,5), nicht das Fluchttempo
+  { const m = stell(T, { jaehzorn: 0, angst: 100 }); m.v = 1.5; ran(T, m, 1.0); T.N.starte(m, 'fliehen', 1, [sp(T).x, sp(T).y], 0); if (!(m.v > 3)) f.push('Fall leer: flieht nicht'); hau(T, m, 'faust');
+    let ende = false; for (let k = 0; k < 40 * RD && !ende; k++) { schritte(T, 1); ende = !T.N.r.has(m.nr) || !T.F.leute.includes(m); }
+    if (T.F.leute.includes(m) && !gleich(m.v, 1.5)) f.push('nach der Flucht Tempo ' + m.v + ' statt 1,5'); }
   // einer, der ohne Reaktion stand (Tempo 0), geht nach der Flucht mit dem Gehtempo 1,3 weiter – niemand bleibt für immer stehen
   { const m = stell(T, { jaehzorn: 0, angst: 100 }); m.v = 0; hau(T, m, 'faust'); let ende = false; for (let k = 0; k < 40 * RD && !ende; k++) { schritte(T, 1); ende = !T.N.r.has(m.nr); }
     if (!ende) f.push('Fall leer: Flucht endet nicht'); else if (T.F.leute.includes(m) && !gleich(m.v, SOLL.gehtempo)) f.push('nach der Flucht Tempo ' + m.v + ' statt ' + SOLL.gehtempo); else if (!T.F.leute.includes(m)) f.push('Fall leer: Läufer ist ins Haus geflohen'); }
@@ -294,6 +306,7 @@ versuch(5, () => {
   // Stichwaffe: schwer verletzt, bleibt liegen, bis er aus der Blase fällt
   for (const w of ['machete', 'messer']) { const m = stell(T, { alter: 'alt' }), e0 = T.ev.length, r = um(T, m, w), q0 = T.F.lage(m), E = evs(T, 'nahkampf_umgehauen', e0);
     if (r.schwer !== true || st(T, m).lage !== 'schwer' || E.length !== 1 || E[0].daten.schwer !== true || E[0].daten.waffe !== w) f.push(w + ': nicht schwer verletzt: ' + JSON.stringify(r));
+    { const z0 = K.z.luft; ran(T, m, 1.0); const rl = K.schlag(); if (!rl || !rl.ok || rl.treffer !== false || K.z.luft !== z0 + 1) f.push(w + ': Schlag auf einen schwer Verletzten trifft'); }
     schritte(T, n + 100); const q = T.F.lage(m); if (st(T, m).lage !== 'schwer' || m.v !== 0 || Math.hypot(q.x - q0.x, q.y - q0.y) > 1e-6 || st(T, m).leben !== 0) f.push(w + ': schwer Verletzter steht auf oder bewegt sich');
     T.F.entferne(m, 'blase'); schritte(T, 1); if (K.stand(m) !== null) f.push(w + ': Eintrag bleibt, obwohl der Läufer weg ist');
     const P = K.pruefe(); if (Object.values(P).some(v => v)) f.push(w + ': pruefe ' + JSON.stringify(P)); }
@@ -303,13 +316,20 @@ versuch(5, () => {
 // ---------- K7 Gegner ----------
 versuch(6, () => {
   const f = [], G = SOLL.gegner, n = rd(G.takt_s);
-  const kampf = (o = {}) => { const T = welt(), m = stell(T, o.profil || {}); nimmw(T, 'faust'); schritte(T, 30); ran(T, m, o.d ?? 1.0); const r = T.K.schlag(); if (!r || !r.treffer || st(T, m).haltung !== 'wehrt') throw new Error('Fall leer: kein Gegner'); return { T, m }; };
+  const TK = welt();
+  const kampf = (o = {}) => { const T = o.eigen ? welt() : TK; if (!o.eigen) { T.Q.gewahrsam = null; T.Q.drin = null; T.fahrgast.fahrt = null; T.auto = null; leer(T); schritte(T, 60); if (T.L.leben < SOLL.leben) T.L.heile(SOLL.leben, 'test', {}); if (T.L.leben !== SOLL.leben || T.L.krankenhaus) throw new Error('Fall leer: Spieler nicht gesund'); }
+    const m = stell(T, o.profil || {}); nimmw(T, 'faust'); schritte(T, 30); ran(T, m, o.d ?? 1.0); const r = T.K.schlag(); if (!r || !r.treffer || st(T, m).haltung !== 'wehrt') throw new Error('Fall leer: kein Gegner'); return { T, m }; };
   // Takt 1 s mit Ober- und Untergrenze, 8 Punkte über Leben, Ereignis mit Art und Gegner
   { const { T, m } = kampf(), L = T.L, e0 = T.ev.length; schritte(T, n - 1); if (L.leben !== SOLL.leben) f.push('Gegenschlag vor 1 s: Leben ' + L.leben);
     schritte(T, 1); if (L.leben !== SOLL.leben - G.schaden) f.push('kein Gegenschlag nach genau 1 s: Leben ' + L.leben);
     schritte(T, n - 1); if (L.leben !== SOLL.leben - G.schaden) f.push('zweiter Gegenschlag zu früh'); schritte(T, 1); if (L.leben !== SOLL.leben - 2 * G.schaden) f.push('zweiter Gegenschlag fehlt: Leben ' + L.leben);
-    schritte(T, 2); const E = evs(T, 'spieler_verletzt', e0); if (E.length !== 2 || E[0].daten.art !== 'schlag' || E[0].daten.von !== m.nr || E[0].daten.schaden !== G.schaden) f.push('Ereignis spieler_verletzt: ' + JSON.stringify(E.map(e => e.daten)));
+    schritte(T, 2); const E = evs(T, 'spieler_verletzt', e0).filter(e => e.daten.art === 'schlag'); if (E.length !== 2 || E[0].daten.art !== 'schlag' || E[0].daten.von !== m.nr || E[0].daten.schaden !== G.schaden) f.push('Ereignis spieler_verletzt: ' + JSON.stringify(E.map(e => e.daten)));
     if (T.K.z.gegner_schlaege !== 2) f.push('Zähler Gegenschläge ' + T.K.z.gegner_schlaege); }
+  // am Boden beginnt eine Reaktion von NPC I (er hört eine Gefahr): nach Kampf und Reaktion geht er wieder – niemand bleibt für immer stehen
+  { const { T, m } = kampf({ profil: { jaehzorn: 100, angst: 0 } }); T.F.entferne(m, 'test'); schritte(T, 30); const x = stell(T, { jaehzorn: 100, angst: 0 }); x.v = 1.5; nimmw(T, 'baseball'); ran(T, x, 1.0); const r = T.K.schlag();
+    if (!r || !r.boden) f.push('Fall leer: nicht am Boden'); const q = T.F.lage(x); T.W.ereignisse.melde('gefahr', { x: q.x + 8, y: q.y, reichweite: 60, dauer: 60, von: 'test' }); schritte(T, 3);
+    if (!T.N.r.has(x.nr)) f.push('Fall leer: keine Reaktion am Boden'); else { ran(T, x, 6); let ende = false; for (let k = 0; k < 90 * RD && !ende; k++) { schritte(T, 1); ende = !T.F.leute.includes(x) || (!T.N.r.has(x.nr) && !st(T, x).kaempft && st(T, x).lage === 'steht'); }
+      if (!ende) f.push('Fall leer: Reaktion endet nicht'); else if (T.F.leute.includes(x)) { schritte(T, 30); if (!T.N.r.has(x.nr) && !gleich(x.v, 1.5)) f.push('nach Boden, Reaktion und Kampf Tempo ' + x.v + ' statt 1,5'); } } }
   // Reichweite 1,5 m: genau ja, 5 cm weiter nein (der Spieler tritt nach dem Treffer zurück)
   for (const [d, soll] of [[G.reich, true], [G.reich + 0.05, false], [G.reich - 0.05, true]]) { const { T, m } = kampf(); ran(T, m, d); schritte(T, 3 * n); const traf = T.L.leben < SOLL.leben; if (traf !== soll) f.push('Gegner auf ' + d.toFixed(2) + ' m: ' + (traf ? 'trifft' : 'trifft nicht')); }
   // Wand: der Spieler steht nach dem Treffer hinter einer Wand in 1,4 m
@@ -338,7 +358,7 @@ versuch(6, () => {
   // im Auto: kein Gegenschlag
   { const { T } = kampf(); T.auto = { id: 'A1', farbe: 1 }; schritte(T, 3 * n); if (T.L.leben !== SOLL.leben) f.push('Gegenschlag auf den Spieler im Auto'); T.auto = null; schritte(T, 2); if (T.L.leben !== SOLL.leben - G.schaden) f.push('nach dem Aussteigen kein Gegenschlag'); }
   // Tod des Spielers durch den Gegner: Art schlag, Krankenhaus, der Gegner lässt ab und geht weiter
-  { const { T, m } = kampf(); T.L.schaden(95, 'entwickler'); const e0 = T.ev.length; schritte(T, n + 2); const E = evs(T, 'spieler_tot', e0);
+  { const { T, m } = kampf({ eigen: true }); T.L.schaden(95, 'entwickler'); const e0 = T.ev.length; schritte(T, n + 2); const E = evs(T, 'spieler_tot', e0);
     if (!T.L.krankenhaus || E.length !== 1 || E[0].daten.art !== 'schlag') f.push('Tod durch Gegner: ' + JSON.stringify(E.map(e => e.daten.art)) + ' Krankenhaus ' + !!T.L.krankenhaus);
     if (st(T, m).kaempft) f.push('Gegner kämpft weiter, obwohl der Spieler im Krankenhaus liegt'); schritte(T, 60); if (!(m.v > 0)) f.push('Gegner bleibt nach dem Tod des Spielers stehen'); }
   // ohne Kern Leben: kein Gegenschlag gezählt
@@ -418,10 +438,14 @@ versuch(8, () => {
   { const { m, r } = mit_boerse(T, { waffe: 'messer' }); { const topf = topf_von(T, m); schritte(T, rd(SOLL.ko_s) + 60); if (!K.boersen().some(q => q.nr === m.nr)) f.push('Börse eines schwer Verletzten verschwindet von selbst');
       const v1 = hat(T, topf); T.F.entferne(m, 'blase'); schritte(T, 1); if (K.boersen().some(q => q.nr === m.nr) || hat(T, topf) !== v1 + r.boerse_pf) f.push('Börse nach dem Verschwinden nicht zurück im Haushalt'); } }
   // zwei Börsen: die nähere
-  { const A = mit_boerse(T, { waffe: 'messer' }), B = mit_boerse(T, { waffe: 'messer', kante: A.m.kante_test, s: T.F.K[A.m.kante_test][3] / 2 + 1.5 }), ba = K.boersen().find(q => q.nr === A.m.nr), bb = K.boersen().find(q => q.nr === B.m.nr);
+  { leer(T); const A = mit_boerse(T, { waffe: 'messer' }), B = mit_boerse(T, { waffe: 'messer', kante: A.m.kante_test, s: T.F.K[A.m.kante_test][3] / 2 + 1.5 }), ba = K.boersen().find(q => q.nr === A.m.nr), bb = K.boersen().find(q => q.nr === B.m.nr);
     const s = sp(T), l = Math.hypot(bb.x - ba.x, bb.y - ba.y); s.x = bb.x + (bb.x - ba.x) / l * 0.3; s.y = bb.y + (bb.y - ba.y) / l * 0.3;
     if (!(Math.hypot(s.x - ba.x, s.y - ba.y) <= SOLL.aufheben_m)) f.push('Fall leer: nicht beide Börsen in 2 m');
     const a = K.hebe_auf(); if (!a || !a.ok || a.betrag_pf !== B.r.boerse_pf || !K.boersen().some(q => q.nr === A.m.nr) || K.boersen().some(q => q.nr === B.m.nr)) f.push('von zwei Börsen nicht die nähere'); }
+  { leer(T); const A = mit_boerse(T, { waffe: 'messer' }), B = mit_boerse(T, { waffe: 'messer', kante: A.m.kante_test, s: T.F.K[A.m.kante_test][3] / 2 + 1.5 }), ba = K.boersen().find(q => q.nr === A.m.nr), bb = K.boersen().find(q => q.nr === B.m.nr);
+    const s = sp(T), l = Math.hypot(bb.x - ba.x, bb.y - ba.y); s.x = ba.x - (bb.x - ba.x) / l * 0.3; s.y = ba.y - (bb.y - ba.y) / l * 0.3;
+    if (!(Math.hypot(s.x - bb.x, s.y - bb.y) <= SOLL.aufheben_m)) f.push('Fall leer: nicht beide Börsen in 2 m (zweites Paar)');
+    const a = K.hebe_auf(); if (!a || !a.ok || a.betrag_pf !== A.r.boerse_pf || K.boersen().some(q => q.nr === A.m.nr) || !K.boersen().some(q => q.nr === B.m.nr)) f.push('von zwei Börsen nicht die nähere (die zuerst gefallene)'); }
   if (Object.values(T.G.pruefe()).some(v => v)) f.push('Geld-Bilanz: ' + JSON.stringify(T.G.pruefe()));
   if (Object.values(K.pruefe()).some(v => v)) f.push('pruefe: ' + JSON.stringify(K.pruefe()));
   pruef(PRUEF[8], f, 'Aufheben bis genau 2 m (2,05 m nicht), wird Schwarzgeld, Ereignis; nicht aufgehoben: beim Aufstehen (auf die Runde) und beim Verschwinden zurück in den Haushalt; von zwei Börsen die nähere; Bilanz 0');
@@ -442,6 +466,8 @@ versuch(9, () => {
     for (let s = 0; s < 60; s++) { const b = naechstes(T); if (b) { nimmw(T, WN[s % WN.length]); try { ran(T, b, 1.0); const r = T.K.schlag(); if (r.ok && r.treffer) n++; } catch (e) { T.ziel_test = null; } } T.K.hebe_auf(); schritte(T, 30); }
     return { summe: T.W.pruefsumme(), n, z: JSON.stringify(T.K.z) }; };
   const A = ablauf(), B = ablauf(); if (A.summe !== B.summe || A.z !== B.z) f.push('Prüfsumme nicht gleich: ' + A.summe + ' / ' + B.summe); if (A.n < 20) f.push('Fall leer: nur ' + A.n + ' Treffer im Ablauf');
+  { const T = welt({ ohneLeben: true }), m = stell(T, { alter: 'alt' }); schritte(T, 30); const P = [T.W.pruefsumme()], dazu = was => { const p = T.W.pruefsumme(); if (P.includes(p)) f.push('Zustand unterscheidet nicht: ' + was); P.push(p); };
+    T.K.nimm('baseball'); T.K.waehle('baseball'); dazu('Waffe gewählt'); sp(T).x += 50; T.K.schlag(); dazu('Luftschlag'); T.K.frei_ab = 0; ran(T, m, 1.0); T.K.schlag(); dazu('Treffer'); T.K.frei_ab = 0; ran(T, m, 1.0); T.K.schlag(); dazu('umgehauen'); }
   // ohne Schlag ändert der Kern nichts: alle anderen Systeme laufen mit und ohne Nahkampf gleich
   { const X = welt({ saat: 5, leute: 1.2, dichte: 0.5 }), Y = welt({ saat: 5, leute: 1.2, dichte: 0.5, ohneKampf: true }); schritte(X, 1800); schritte(Y, 1800); let n = 0;
     for (const e of X.W.systeme) { if (e.name === 'nahkampf' || !e.s.zustand) continue; const y = Y.W.systeme.find(q => q.name === e.name); n++; if (!y || JSON.stringify(e.s.zustand()) !== JSON.stringify(y.s.zustand())) f.push('System ' + e.name + ' läuft mit Nahkampf anders'); }

@@ -791,6 +791,22 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
            dict(n='Test: Leben – Imbiss (Essen)', x=_im['x'], z=_im['y'], blick=_zum_laden(_im), fest=1, neu=1, k='Neu zum Testen',
                 soll=_LS + 'Hier: vor der Tür des Imbisses %s, des nächsten zum Krankenhaus (%d m Luftlinie; täglich 10–22 Uhr). Ein Treffer, dann „Essen“: 5 DM in die Kasse, +10; ein zweites Essen geht erst nach 2 Spielstunden (4 echte Minuten).' % (_im['id'], round(math.dist((_im['x'], _im['y']), (_KH['x'], _KH['y'])))), fehlt=_LF)]
     D['orte'][1:1] = _lc
+    # C2 Nahkampf (Auftrag 2026-11-28-0212-ausbau-c): Kern und Probe; zwei Sprungpunkte „Test: Nahkampf – …“ an Orten mit Läufern (Markt, Kiosk)
+    KERN += '\n' + open('src/k3/nahkampf.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/nahkampf_probe.js').read()
+    _NS = ('Nahkampf (Probe, Paket C2): fünf Waffen für die Hand – Faust 8 Punkte, Schlagring 11, Baseballschläger 21 (stößt um: 2 s am Boden), Messer 10, Machete 26; jede mit eigenem Takt (0,2–0,6 s) und eigener Reichweite (1,2–1,7 m). '
+           'Getroffen wird der nächste Läufer in Reichweite, im Blick (bis 60° neben der Blickrichtung) und ohne Wand dazwischen. Leute haben Leben 100, Alte 40. Beim ersten Treffer entscheidet der Läufer nach Angst und Jähzorn: '
+           'er wehrt sich (bleibt stehen, schlägt bis 1,5 m einmal je Sekunde mit 8 Punkten zurück, lässt nach 20 s ab, flieht ab Leben 30) oder er flieht; Alte fliehen immer. Er merkt es sich (Leute II: Erinnerung −60). '
+           'Leben 0: mit Faust, Schlagring, Baseballschläger umgehauen – liegt 20 s, steht mit Leben 30 auf und flieht; mit Messer oder Machete schwer verletzt – bleibt liegen, bis er außer Sicht ist (in diesem Paket stirbt niemand). '
+           'Wer umgehauen wird, lässt in der Hälfte der Fälle seine Geldbörse fallen (Betrag nach Schicht seines Haushalts, einmal am Spieltag): aufheben bis 2 m, das Geld ist schwarz; sonst steckt er sie beim Aufstehen wieder ein. Ein Treffer selbst bringt nie Geld. '
+           'Entwickler-Menü (H) → „Nahkampf (Probe)“: an den nächsten Läufer herantreten, zuschlagen (einzeln oder bis er liegt), Waffe nehmen und wählen, Geldbörse aufheben. Zettel links unten: Waffe, nächster Läufer mit Leben und Lage, Geldbörsen. Wer liegt, steht im Bild nur still (Platzhalter) – der Zettel sagt es. ')
+    _NF = 'Tasten, Bewegungen, Trefferbilder, Ton (Steuerung und Gefühl später); Kombinationen, Blocken, die vier Stile; Kauf der Waffen (C3); Tod von Leuten (C3); Reaktionen Dritter, Zeugen, Polizei (C4); Nachsetzen eines Gegners abseits des Gehwegs: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _mk = next(o for o in D['orte'] if o['n'].startswith('Test: Leute II – Markt')); _ki = next(o for o in D['orte'] if o['n'].startswith('Test: Leute – Überfall mit Zeugen'))
+    _nc = [dict(n='Test: Nahkampf – Markt (Faust: wehren oder fliehen)', x=_mk['x'], z=_mk['z'], blick=_mk['blick'], fest=1, neu=1, k='Neu zum Testen',
+                soll=_NS + 'Hier: der Markt, tagsüber mit Läufern. „An den nächsten Läufer herantreten“, dann „Zuschlagen“ mit der Faust: Der Zettel zeigt, ob er sich wehrt (dann verlierst du je Sekunde 8 Punkte, solange du bis 1,5 m bei ihm stehst – Leben im Zettel „Leben (Probe)“) oder flieht. Nach 13 Faustschlägen liegt ein Gesunder.', fehlt=_NF),
+           dict(n='Test: Nahkampf – Kiosk (Schläger und Messer: umstoßen, umhauen, Geldbörse)', x=_ki['x'], z=_ki['z'], blick=_ki['blick'], fest=1, neu=1, k='Neu zum Testen',
+                soll=_NS + 'Hier: der Gehweg am Kiosk. „Waffe: Baseballschläger“, herantreten, „Zuschlagen, bis er liegt“ (5 Treffer, jeder stößt ihn um); fällt eine Geldbörse, „Zur nächsten Geldbörse gehen“ und „Geldbörse aufheben“ – oder 20 s warten: er steht auf, steckt sie ein und flieht. Dann „Waffe: Messer“ an einem anderen Läufer: er bleibt schwer verletzt liegen. Kommt keiner vorbei: „Läufer hinstellen und herantreten“.', fehlt=_NF)]
+    D['orte'][1:1] = _nc
 # AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

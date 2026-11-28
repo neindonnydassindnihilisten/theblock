@@ -152,15 +152,15 @@
     }
     // ---------- Tempo der Läufer ----------
     kaempft(S) { return S.haltung === 'wehrt' && S.lage === 'steht' && this.echt < S.aktiv_bis - 1e-9; }
-    // das gemerkte Gehtempo laufender Reaktionen (NPC I) und Halte (NPC II) richtigstellen: sie haben es sich vielleicht gemerkt, als der Läufer lag (Tempo 0)
-    merke_tempo(m, S) { const lauf = this.N.r.get(m.nr), h = this.halt_von(m); if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; return !!lauf || !!h; }
     // wer liegt oder sich wehrt, steht: Tempo 0 (jede Runde, nach NPC I und II)
-    halte(m, S) { if (S.lage !== 'steht' || this.kaempft(S)) { this.merke_tempo(m, S); m.v = 0; } }
-    // wieder gehen lassen: läuft eine Reaktion oder ein Halt, setzen NPC I und II das Tempo; sonst das Gehtempo von vorher
-    lasse(m, S) { if (!this.merke_tempo(m, S)) m.v = S.v0; }
+    halte(m, S) { if (S.lage !== 'steht' || this.kaempft(S)) m.v = 0; }
+    // wieder gehen lassen: läuft eine Reaktion (NPC I) oder ein Halt (NPC II), setzen die das Tempo – ihr gemerktes Gehtempo wird richtiggestellt
+    // (sie haben es sich vielleicht gemerkt, als der Läufer lag oder stand: Tempo 0); sonst geht er mit dem Gehtempo von vorher
+    lasse(m, S) { const lauf = this.N.r.get(m.nr), h = this.halt_von(m); if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; if (!lauf && !h) m.v = S.v0; }
+    // fliehen: ein Halt von NPC II (Plaudern, Ansprechen) endet; die Fluchtreaktion von NPC I merkt sich das Gehtempo von vorher
     fliehe(m, S) {
-      const s = this.welt.spieler;
-      if (this.N2 && this.N2.lass_halt && this.halt_von(m)) { this.halt_von(m).v0 = S.v0; this.N2.lass_halt(m); }
+      const s = this.welt.spieler, h = this.halt_von(m);
+      if (h) { h.v0 = S.v0; this.N2.lass_halt(m); }
       const lauf = this.N.r.get(m.nr); if (lauf) lauf.v0 = S.v0; else m.v = S.v0;
       this.N.starte(m, 'fliehen', 2, [s.x, s.y], 0);
     }

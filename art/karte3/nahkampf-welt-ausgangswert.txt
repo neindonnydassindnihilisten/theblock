@@ -1,0 +1,3 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 16.83 MB
+NAHKAMPF-WELT: FEHLER ["NAHKAMPF fehlt in der Seite (window.__nahkampf)"]
+rc=1
