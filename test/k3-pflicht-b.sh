@@ -1,0 +1,7 @@
+#!/bin/sh
+# THE BLOCK – Spur B: die acht Pflichtprüfungen nach einer Änderung an verkehr.js (ausbau-lauf-b.md Punkt 8); $1 = Vorsilbe der Ausgabedateien
+cd /home/claude/theblock; A=art/karte3/ausbau-b; : > $A/$1-nach-rueckgabewerte.txt
+for t in verkehr blase fuss gesamt oepnv taxi lieferwagen strassenbahn; do
+  case $t in verkehr|blase|fuss) arg="";; *) arg="--ohne-gegenproben";; esac
+  s=$(date +%s); node test/k3-$t.cjs $arg > $A/$1-nach-$t.txt 2>&1; rc=$?; echo "$t rc=$rc dauer=$(( $(date +%s)-s ))s" >> $A/$1-nach-rueckgabewerte.txt
+done; echo ENDE >> $A/$1-nach-rueckgabewerte.txt

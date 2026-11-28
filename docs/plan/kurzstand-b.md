@@ -1,62 +1,48 @@
-# Kurzstand Spur B „Verkehr und Autos“ (Ausbau-Läufe 27.–28.11.2026)
+# Kurzstand Spur B „Verkehr und Autos“ (Ausbau-Läufe 27.–29.11.2026)
 
-Fassung 1, 27.11.2026, 16:52 (Lauf 1, nach dem Lesen, vor dem ersten Paket). Zweig `claude/ausbau-verkehr`. Anweisung: `docs/plan/ausbau-lauf-b.md`, Plan: `docs/plan/ausbau-1127.md`. Stopp: 28.11.2026, 21:30.
+Fassung 2, 28.11.2026, 17:2x (Lauf 5, Opus 5.5). Zweig `claude/ausbau-verkehr`. Anweisung: `docs/plan/ausbau-lauf-b.md`, Plan: `docs/plan/ausbau-1127.md` (Nachtrag 5: Ende **29.11.2026, 21:30**, Zusammenführen 22:00, nur Spuren A und B, ohne Pausen – jeder Lauf startet am Ende den nächsten: `fire_trigger` mit `trig_01Fs4UUx9R6udSeEb2r4rV5e`, erst nach Sperre frei und Hochladen).
 
 ## 1. Stand
-- Abgezweigt von `claude/gamedesign` (Stand Lauf 17 + Vorführung). 13 Gamedesign-Kerne in `src/k3/`, alle in der Probe `dist/der-block-karte3-probe-gamedesign.html`.
-- **Spur B hat noch nichts gebaut.** Nächstes Paket: **B1a** (siehe Abschnitt 6).
-- Gelesen in Lauf 1: `ausbau-1127.md`, `CLAUDE.md`, `uebergabe-gamedesign.md` 1–9 und Anhang E, Fehlerliste F1–F80 (Tabelle ganz, Nachträge je Eintrag der Anfang mit Regel), `gamedesign-1125.md` 1–3 (Fragerunde ganz; Wahlen Lauf 1–17 nur die Zeilen zu Verkehr, Blase, Sicht, Ereignissen), `verbindungen.md`, `fundament.js`, `verkehr.js` ganz, `verkehr.md` ganz, `re3-studie.md` Abschnitt 5, Köpfe von `npc.js` und `gesamt.js`, `test/k3-blase.cjs`, G3/G4 in `test/k3-gesamt.cjs`.
+- **B1 Befunde Verkehr** (B1a–B1e): Kern fertig; Prüfung `test/k3-verkehr-b1.cjs` Fassung 5 (V1–V15) grün ohne Gegenproben; 96 Gegenproben (`test/k3-verkehr-b1-mutationen.cjs`) laufen in Lauf 5 im Kurzmodus (Ergebnis: `art/karte3/ausbau-b/b1e-gegenproben-kurz.txt`; grün gebliebene im vollen Modus nachlaufen lassen). Zweiter Prüfer B1b–B1d: 19 Befunde, alle behandelt (`b1bcd-zweiter-pruefer.md`, Abschnitt Behebung). Ladetest `test/k3-verkehr-b1-welt.cjs` Fassung 3 ok.
+- **B2 Wagentypen**: Kern `src/k3/wagentypen.js` + markierte Stellen in `verkehr.js` (Blase, neu, platzFrei, Bewegen, Parkverbot) und `gesamt.js`; Probe mit `D.k3typ`, `tools/karte3/wagentypen_probe.js`, Sprungpunkte „Test: Verkehr B – Wagentypen Hafen (Tag)“ und „… Meile (Nacht)“. Prüfung `test/k3-wagentypen.cjs` 6/6 ohne Gegenproben; 25 Gegenproben laufen nach B1. **Offen in B2:** Gegenproben lesen, Ladetest `test/k3-wagentypen-welt.cjs` (+ `--gegenprobe` an der Gamedesign-Probe), Pflichtprüfungen nach der B2-Änderung an `verkehr.js`, zweiter Prüfer (B1e und B2 zusammen), beheben.
+- Danach: **B3 Verkehrsdynamik**, **B4 Passanten reagieren auf Autos und Unfälle** (Spur A wartet auf B1–B4), dann B5–B9.
 
-## 2. Ausgangswerte der Pflichtprüfungen (unverändertes `verkehr.js`, 27.11., 16:5x)
-Nach jeder Änderung an `verkehr.js` laufen diese acht neu. Ausgaben des Ausgangslaufs: `art/karte3/ausbau-b/ausgang-*.txt`.
-
-| Prüfung | Ausgangswert |
+## 2. Ausgangswerte der Pflichtprüfungen (nach jeder Änderung an `verkehr.js` neu, Ausgaben `art/karte3/ausbau-b/<stand>-nach-*.txt`)
+| Prüfung | letzter Stand (b1e2, 28.11., 16:5x, Kern B1e) |
 |---|---|
-| `k3-verkehr` (600 Autos, 10 min, ganze Stadt) | **Rückgabewert 1 schon vor jeder Änderung**: 0 Zusammenstöße, 0 Rot, 0 harte Bremsung; „wartet über 2 min (entfernt + jetzt)“ rot (209 als hängend entfernt), „angekommen“ rot (519) – Belastungsprobe, nicht die Messlatte (`verkehr.md`: „überholt, nur noch als Belastungsprobe“) |
-| `k3-blase`, `k3-fuss`, `k3-lieferwagen`, `k3-oepnv`, `k3-strassenbahn`, `k3-taxi`, `k3-gesamt` | siehe Tabelle in `docs/plan/bauzettel-blase-ab.md` (wird mit dem Ausgangslauf gefüllt); bekannt aus Lauf 17: `k3-gesamt` 11/12 (G4 rot = Befund Verkehr) |
+| `k3-verkehr` (Belastungsprobe 600 Autos) | Rückgabewert 1 wie seit Beginn (0 Zusammenstöße, 0 Rot; 167 als hängend entfernt, vorher 223; „angekommen“ rot) – keine Messlatte |
+| `k3-blase`, `k3-fuss` | ok |
+| `k3-gesamt` | 12/12 |
+| `k3-oepnv`, `k3-taxi`, `k3-lieferwagen`, `k3-strassenbahn` | 10/10 |
+Befehl für alle acht: `sh test/k3-pflicht-b.sh <stand>` (~5 min; je Test `node test/k3-<t>.cjs`, verkehr/blase/fuss ohne Schalter, die übrigen mit `--ohne-gegenproben`; Ausgaben `art/karte3/ausbau-b/<stand>-nach-<t>.txt`, Rückgabewerte `<stand>-nach-rueckgabewerte.txt`).
+Vergleichsstand für geänderte Dateien: `test/k3-stand-b.json` (Prüfsummen von verkehr.js, taxi.js, lieferwagen.js, wagentypen.js) – nach jeder Änderung neu eintragen, sonst wird `k3-gesamt` G10 rot. `art/karte3/gesamt-messung.json` schreibt `k3-gesamt` neu: vor dem Commit `git checkout` (Zusammenführen).
 
-## 3. Schnittstellen (was die Spur benutzt)
-- **Fundament** `K3.Welt`: `melde_an(name, stufe, system)` (Stufen `uhr, ereignisse, stufen, stadt, leute, verkehr, bewegung, folgen`), `schritt()` = 1/30 s, `uhr` (30 Spielsekunden je echte s), `ereignisse.melde(art, {x, y, reichweite, dauer, daten})` (wirkt in der nächsten Runde, Grenze 200 je Spielminute), `ereignisse.hoere(fn, arten)`, `spieler {x, y, blick}`, je System eigener Zufall `system.zufall`.
-- **Verkehr** `new Verkehr(netz, {sichtbar(p), neuesZiel, angekommen, melde})`: rechnet jede 3. Runde (0,1 s). Autos `a = {nr, seg, d (Nase auf der Linie), v, l, klasse, weg[], ziel, parkziel, warten, steht, frei, typ, wunsch}`; `neu(seg, d, o)`, `entferne(a, grund)`, `fahrt(a, zielR)`, `platzFrei(seg, d, v)` (für 4,5-m-Autos, 9-m-Feld), `lage(a)` (Nase), `koerper(a)`/`kasten(a)` (Rechteck des ganzen Wagens), `darf(a, seg)` (Freigabe G1–G13), `licht(bogen)`, Zähler `V.z` (`zusammenstoss`, `streift_geparkt`, `entfernt_haengt`, …), `V.stoesse`. Hindernisse: `V.hindernisse`, `V.fussHindernisse`.
-- **Blase** `new Blase(V, {beleg, viertel, sichtbar(p, spieler), faktor})`: Stufe `stadt`, alle 0,5 s; erzeugt im Ring 110–230 m außer Sicht, entfernt außer Sicht ab 260 m oder stehend ab 120 m nach 5 s (nie an Rot); Klasse aus `belegung-sa.json` (`klasse()`).
-- **Sicht im Spiel** (`k3sicht` im Motor, nicht änderbar): Schulter-/Ego-Sicht rundum 60 m, Kegel ±60° bis 240 m; Draufsicht Kreis `max(70, Kamerahöhe × 1,1)`.
-- **Kerne auf dem Verkehr:** `oepnv.js` (Bus 12 m), `strassenbahn.js` (18 m), `taxi.js`, `lieferwagen.js` setzen eigene Autos mit `typ` in den Verkehr, schützen sie mit `steht = 0` vor dem Aufräumen der Blase und prüfen Platz selbst (ganzer Wagen). `gesamt.js` `baue(M, D, o)` baut alle Kerne wie die Probe; `sicht0` = Sicht des Motors.
-- **Leute** (`npc.js`, für B4): Ereignisarten in `ARTEN` (`hoeren`, `sehen`, `schwere`, `klasse`); der Kern hört über `welt.ereignisse.hoere`; Ausweichen vor dem Auto des Spielers in `R.auto`.
+## 3. Schnittstellen
+- **Fundament** `K3.Welt`: `melde_an(name, stufe, system)`, `schritt()` 1/30 s, `uhr` (`stunde`, `fenster`, `werktag`, `stelle(h)`), `ereignisse.melde/hoere`, `spieler {x, y, blick}`, `zufall.strang(name)`.
+- **Verkehr** `new Verkehr(netz, {sichtbar, neuesZiel, angekommen, melde})`, rechnet jede 3. Runde. Wagen `a = {nr, seg, d, v, l, klasse, weg, ziel, parkziel, warten, haengt, steht, frei, typ, wunsch, modell, vmax, her}`. `neu(seg, d, {klasse, laenge, modell, vmax, stil, v, weg, typ})`, `entferne`, `fahrt`, `platzFrei(seg, d, v, l)`, `lage`, `koerper`, `kasten`, `teile`, `imBlick`, `darf` (G1–G13, `grund`, `wer`), `konflikt13`, `heckIm`, `parkverbot()` (7,5 m überall + `LAENGSTE` 12 m auf `LANG_KL`), `amRot(seg)`, `imNachbarbogen`. Zähler `V.z`. Regel 18: `warten > 45 && haengt > 45` und ungesehen.
+- **Blase** `new Blase(V, {beleg, viertel, sichtbar, faktor, typen})`: mit `typen` Modell je Wagen (Strang „typ“), ohne wie vorher.
+- **Wagentypen** `new Wagentypen(D.k3typ, {viertel})`: `waehle(klasse, x, y, uhr, z, {max_l})`, `modell(id)`, `optionen(m)`, `zonen(x, y)`, `besonders`, `laengste`.
+- **Motor** (gesperrt): zeichnet Karte-3-Wagen mit `c.l`, Breite/Höhe nach Länge; baut Blase ohne Typen – `wagentypen_probe.js` setzt `B.o.typen`.
+- **Kerne auf dem Verkehr**: Bus 12 m, Bahn 18,1 m, Taxi 4,6 m, Lieferwagen 7,5/5,2 m, eigene Plätze ('taxi', 'taxistand', 'liefer', 'oepnv'); Taxi und Lieferwagen meiden das Parkverbot (B1e). **Leute** (`npc.js`, für B4): Ereignisse über `welt.ereignisse`.
 
 ## 4. Befehle
-- Pflichtprüfungen: `node test/k3-verkehr.cjs` (64 s) · `node test/k3-blase.cjs` · `node test/k3-fuss.cjs` · `node test/k3-<lieferwagen|oepnv|strassenbahn|taxi|gesamt>.cjs --ohne-gegenproben`; mit Gegenproben ohne den Schalter (höchstens zwei zugleich, die Maschine hat 2 Kerne).
-- Probe der Spur: `AUSBAU_B=1 GAMEDESIGN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arbeitsordner> --aus dist/der-block-karte3-probe-b.html` (der Schalter `AUSBAU_B` entsteht mit Paket B1a; ohne ihn bleibt die Gamedesign-Probe wie sie ist). Pakete: `python3 tools/start.py verkehr <auftrag>` installiert `requirements.txt` (hier fehlte `shapely`).
-- Ladetests aus einem Arbeitsordner: `cd <arbeitsordner> && node /home/claude/theblock/test/k3-<name>-welt.cjs`.
-- Start und Abnahme: `python3 tools/start.py verkehr <auftrag-id>` · `python3 tools/abnahme.py`. Hochladen nur `git -c push.negotiate=true push origin HEAD:claude/ausbau-verkehr`.
-- Vor dem Nachmessen: Vergleichs-Commits der Tests im Klon? (`git cat-file -t <commit>`, sonst `git fetch --deepen=60 origin claude/ausbau-verkehr`, F78).
+- Prüfungen: `node test/k3-verkehr-b1.cjs [--kurz] [--nur V13] [--ohne-gegenproben]` (voll ohne Gegenproben ~6 min) · `node test/k3-wagentypen.cjs [--ohne-gegenproben]` (~2 min).
+- Gegenproben in einer Arbeitskopie laufen lassen (`git worktree add -f <ordner> HEAD`), damit Änderungen am Kern den Lauf nicht verfälschen; höchstens zwei Prozesse (2 Kerne).
+- Probe: `AUSBAU_B=1 GAMEDESIGN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arbeitsordner> --aus dist/der-block-karte3-probe-b.html` (~25 s); danach `sha1sum` der Hauptspieldatei prüfen.
+- Ladetests aus einem Arbeitsordner: `node /home/claude/theblock/test/k3-verkehr-b1-welt.cjs`, `…/k3-wagentypen-welt.cjs` (je einige Minuten).
+- Start, Abnahme: `python3 tools/start.py verkehr <auftrag>` · `python3 tools/abnahme.py`. Hochladen: `git -c push.negotiate=true push origin HEAD:claude/ausbau-verkehr`.
 
-## 5. Regeln, die sich bewährt haben (Anhang E der Übergabe, verdichtet)
-1. Gegenproben sind **Mutationen des Kerns** in eigener Datei, je Regel und je Zahl mindestens eine; höchstens 2 zugleich; vor dem Lauf prüfen, dass die Mutation lädt und in einem Fall eine Zahl ändert; der unveränderte Kern gibt im Mutationsmodus „ROT:“ leer aus (F65, F68, F72, F73).
-2. Werte, gegen die der Test misst, stehen in einer **eigenen Tabelle des Tests**, nie aus Feldern des Kerns; wird eine Prüfung rot, Fälle ausgeben und die Ursache im Kern suchen, **nie die Grenze verschieben** (F56, F66).
-3. Den Kern erst **nach dem Ausgangswert** schreiben; jeder Fall einer Berichtigung wird am alten Kern einzeln rot gemessen (F73, F79).
-4. Jeder Fall prüft zuerst, dass er etwas enthält („Fall leer“ ist rot); jede Welt der Prüfung bekommt eine eigene Kopie der Daten (F69, F71, F80).
-5. Zeitregeln mit Ober- und Untergrenze, Grenzen beidseitig knapp, Sichtregeln am **ganzen Wagen (Nase, Mitte, Heck) mit eigener Sicht des Tests**, „nie passieren darf“ mit dem Spieler nah, aber unsichtbar (F70, F75).
-6. Jede Regel auch am Spielstart (Tag 0) und am größten Fall der Daten; Langläufe über zwei volle Kreisläufe; Einstieg mitten im Zustand (F67, F77).
-7. Szenen im Verkehr: erst messen, wie lange die Anfahrt dauert, dann den Vorlauf setzen; Szenen „im Stau außer Sicht über 120 m“ und „Auto knapp hinter dem Heck“ für jeden langen Wagen (F76).
-8. Eine fremde Platz- oder Sichtprüfung nur übernehmen, wo ihr Zweck und ihre Maße passen (F74, F76).
-9. Ein Ladetest gehört zu jedem Kern, der in der Bildschleife läuft; nach jedem Umbau zuerst laden (F20); Regeln mit Abstand oder Sicht auch an einer echten Stelle der Probe (Sprungpunkt).
-10. Ein Sprungpunkt für ein Verhalten außer Sicht sagt, wo man stehen muss; Sprungpunkt-Texte gegen den Kern lesen (F79, F80).
-11. Zweiter Prüfer früh; er baut eigene Fehlervarianten; jede, die grün bleibt, bekommt eine Prüfung. Befunde sind Fehler.
-12. Kommentare nur auf eigener Zeile (F59). Uhrzeiten nur aus `date` (F25). Auftrag vor der Arbeit eintragen (F46). Hintergrundläufe erst lesen, wenn sie ihr Ende gemeldet haben (F23).
-13. Befunde anderer Kerne in eine eigene Prüfung legen, damit sie keine Gegenproben verdecken (F76).
+## 5. Regeln (Anhang E der Übergabe, verdichtet) und Lehren der Spur
+1. Gegenproben = Mutationen des Kerns, je Regel und Zahl eine; Vergleichslauf im selben Modus muss „ROT:“ leer zeigen. 2. Sollwerte in eigener Tabelle; nie Grenzen verschieben, wenn etwas rot wird (F56) – Ursache im Kern suchen. 3. Kern erst nach dem Ausgangswert. 4. Jeder Fall prüft, dass er etwas enthält. 5. Sicht am ganzen Wagen mit eigener Sicht. 6. Spielstart und größter Fall. 7. Vorlauf von Szenen messen. 9. Ladetest je Kern in der Bildschleife. 10. Sprungpunkt-Texte gegen Kern und Daten lesen. 11. Zweiter Prüfer früh, Befunde sind Fehler. 12. Uhrzeiten aus `date`, Auftrag vor der Arbeit.
+- Lehren `docs/plan/lehren-b.md`: LB1 Prüfnetze für Stellen, die die Karte nicht hat (`test/k3-pruefnetz.cjs`); LB2 Zahlen nur mit Messdatei; LB3 Sperren für alle Schreiber; LB4 Kurzmodus am unveränderten Kern prüfen; LB5 Haltestellen messen; LB6 neue Felder in `neu()`.
 
-## 6. Pakete der Spur und Teilung
-B1 Befunde Verkehr · B2 Wagentypen · B3 Verkehrsdynamik · B4 Passanten reagieren auf Autos und Unfälle · B5 Polizeiwagen · B6 Autos klauen · B7 Schaden, Unfälle, Werkstatt · B8 Händler, Garage, Tuning · B9 Straßenrennen. B1–B4 zuerst: Spur A wartet darauf.
-
-**B1 ist geteilt** (vier unabhängige Befunde, je eigene Prüfung zuerst; Wahl in `wahlen-b.md`):
-- **B1a** Blase prüft den ganzen Wagen (Befund G-5/G4: Autos erscheinen mit Mitte oder Heck im Blick; auch Entfernen und „letzter Ausweg“).
-- **B1b** Linksabbieger und Heck langer Wagen (Freigabe G6 sieht nur Wagen im feindlichen Bogen; Heck nach dem Bogen liegt gerade nach hinten über der Kreuzung).
-- **B1c** Lange Wagen sperren sich an Ampeln.
-- **B1d** Lkw-Heck schwenkt beim Abbiegen zum Bordstein und streift Geparkte.
-- Nicht B1, sondern B3: Überholen haltender Busse. Nicht in dieser Spur: Draufsicht mit großer Kamerahöhe (Motor), Ausparken des Lieferwagens springt 2 m (Kern `lieferwagen.js`, als Frage).
+## 6. Pakete
+B1 ✔ (Gegenproben laufen) · B2 (siehe 1) · B3 Verkehrsdynamik (Dichte nach Uhrzeit, Stau und Auflösung, Überholen haltender Busse und Lieferwagen, Fahrstile, Einsatzfahrten mit Vorrang) · B4 Passanten reagieren auf Autos und Unfälle (Hupen, zu schnelle/zu nahe Autos, Beinahe-Unfälle, Zusammenstöße: ausweichen, schimpfen, gaffen, helfen, Polizei rufen; als Ereignisse an `npc.js`) · B5 Polizeiwagen · B6 Autos klauen · B7 Schaden, Unfälle, Werkstatt · B8 Händler, Garage, Tuning · B9 Straßenrennen.
 
 ## 7. Offen, Fragen an den Projektinhaber
-- Noch keine.
+- Motor: Breite und Höhe je Modell zeichnen (`c.b`, `c.h` statt nach der Länge); Draufsicht mit großer Kamerahöhe; Autos werden bis 700 m gezeichnet, die Blase rechnet bis 260 m.
+- Kern `lieferwagen.js`: Ausparken springt 2 m (aus Lauf 1). `k3-gesamt-welt` vergleicht `gesamt.js` mit der Gamedesign-Probe (dort noch der alte Stand) – Sache des Zusammenführens.
+- Wahlen W1–W20 (`wahlen-b.md`) sind kippbar, u. a. W12 (Regel 18 nicht an Rot), W15 (Zonen → Viertel), W18 (Fahrstil gedämpft), W19 (Parkverbot für 12 m).
 
-## 8. Sprungpunkte der Spur (Probe `dist/der-block-karte3-probe-b.html`)
-- Noch keine (entstehen mit B1a).
+## 8. Sprungpunkte der Spur (Probe `dist/der-block-karte3-probe-b.html`, Gruppe „Neu zum Testen“)
+- Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben) · Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben) · Bus an der Ampel neben dem Nachbarbogen (behoben) · Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben) · Parkverbot am Knick, Lkw streift nicht (behoben) · Wagentypen Hafen (Tag) · Wagentypen Meile (Nacht).
