@@ -86,7 +86,11 @@ const bis_kauf = (T, s, sorte = 'w1', ja = true) => { for (let i = 0; i < 200; i
   if (!q) f.push('Fall leer: niemand lehnt ab');
   T.k.tasche.w2++; const q3 = T.W.pruefsumme(); T.k.tasche.w2--; T.k.ruf_heute++; const q4 = T.W.pruefsumme(); T.k.ruf_heute--;
   if (new Set([q0, q1, q2, q3, q4]).size !== 5) f.push('Prüfsumme unterscheidet nicht: ' + JSON.stringify([q0, q1, q2, q3, q4]));
-  const A = welt(), B = welt(); for (const X of [A, B]) { sek(X.W, 3); geld(X, 1000); einkauf(X, 'w2', 2); laeufer(X, 'einfach'); X.k.ticke(X.L[0].nr, 'w2'); sek(X.W, 2); }
+  // gleich viele Gefragte, aber ein anderer Läufer: andere Prüfsumme
+  { const [k, v] = [...T.k.gefragt][0] || []; if (k === undefined) f.push('Fall leer: niemand gefragt'); else { const a = T.W.pruefsumme(); T.k.gefragt.delete(k); T.k.gefragt.set(k + 99991, v); const b = T.W.pruefsumme(); T.k.gefragt.delete(k + 99991); T.k.gefragt.set(k, v); if (a === b) f.push('Prüfsumme sieht nicht, wer gefragt wurde'); } }
+  // die Selbstprüfung sieht eine überfüllte Tasche und negative Ware
+  { const t = T.k.tasche.w3; T.k.tasche.w3 = SOLL.tasche + 1; const a = T.k.pruefe(); T.k.tasche.w3 = -1; const b = T.k.pruefe(); T.k.tasche.w3 = t; if (nul(a) || nul(b)) f.push('pruefe sieht volle / negative Tasche nicht: ' + JSON.stringify([a, b])); }
+  const A = welt(), B = welt(); for (const X of [A, B]) { sek(X.W, 3); geld(X, 1000); einkauf(X, 'w2', 2); X.L.push({ nr: 7, x: X.W.spieler.x + 1, y: X.W.spieler.y, haus: HAUS.einfach[0] }); X.k.ticke(7, 'w2'); sek(X.W, 2); }
   if (A.W.pruefsumme() !== B.W.pruefsumme()) f.push('Prüfsumme nicht fest');
   pruef(PRUEF[0], !f.length, SOLL.sorten + ' Sorten wie preise.json als Platzhalter, Tasche leer, Prüfsumme sieht Tasche, Gefragte, Ruf des Tages' + fehlerAus(f));
 }
@@ -119,7 +123,7 @@ const bis_kauf = (T, s, sorte = 'w1', ja = true) => { for (let i = 0; i < 200; i
     { const T = welt(); sek(T.W, 2); geld(T, 2000); const K = WD.laeden.find(l => l.art === 'kiosk' && l.tuer); vor(T.W, K); const a = T.k.kaufe(K.id, 'w2', 1); if (a.ok || a.grund !== 'kein_hehler') f.push('Kiosk: ' + JSON.stringify(a));
       const b = T.k.kaufe('L999X', 'w2', 1); if (b.ok) f.push('unbekannter Laden: ' + JSON.stringify(b)); }
     { const T = welt(); sek(T.W, 2); geld(T, 2000); const b0 = bar(T), r = [einkauf(T, 'w10', 1), einkauf(T, 'toString', 1), einkauf(T, 'w2', 0), einkauf(T, 'w2', 1.5), einkauf(T, 'w2', -1)];
-      if (r.some(x => x.ok)) f.push('unbekannte Sorte / falsche Menge angenommen: ' + JSON.stringify(r)); if (JSON.stringify(bar(T)) !== JSON.stringify(b0) || tasche(T) !== 0) f.push('abgewiesene Käufe ändern etwas'); }
+      if (JSON.stringify(r.map(x => x.ok ? 'ok' : x.grund)) !== JSON.stringify(['unbekannt', 'unbekannt', 'nicht_moeglich', 'nicht_moeglich', 'nicht_moeglich'])) f.push('unbekannte Sorte / falsche Menge: ' + JSON.stringify(r)); if (JSON.stringify(bar(T)) !== JSON.stringify(b0) || tasche(T) !== 0) f.push('abgewiesene Käufe ändern etwas'); }
     { const T = welt(); sek(T.W, 2); const B = T.g.stand('sp:bar'); T.g.vernichte('sp:bar', B.s + B.w, 'entwickler'); T.g.schoepfe('sp:bar', EINKAUF(SORTEN[0]) * 3 - 50, 's', 'entwickler'); const b0 = bar(T);
       const a = einkauf(T, 'w1', 3), b1 = bar(T), b = einkauf(T, 'w1', 2); if (a.ok || a.grund !== 'kein_geld' || JSON.stringify(b1) !== JSON.stringify(b0) || tasche(T) !== (b.ok ? 2 : 0)) f.push('50 Pf zu wenig für 3: ' + JSON.stringify(a));
       if (!b.ok || T.k.tasche.w1 !== 2) f.push('Kauf von 2 danach: ' + JSON.stringify(b)); }
@@ -175,14 +179,16 @@ let statistik = '';
     const T = welt(); sek(T.W, 2); geld(T, 400000); vor(T.W, H1); T.k.kaufe(H1.id, 'w2', SOLL.tasche);
     // jeder Haushalt bekommt genug Geld (die Ablehnung wird gemessen, nicht das Geld)
     for (const h of HAUS[s]) T.g.schoepfe('hh:' + h, 100000, 's', 'entwickler');
-    let nein = 0, ja = 0, stueck = 0, summe = 0; const mg = [0, 0, 0, 0];
+    let nein = 0, ja = 0, stueck = 0, summe = 0; const mg = [0, 0, 0, 0], preise = new Set();
     for (let i = 0; i < 600; i++) { if (tasche(T) < 3) T.k.kaufe(H1.id, 'w2', SOLL.tasche - tasche(T)); const q = laeufer(T, s, 1, i), r = T.k.ticke(q.nr, 'w2');
-      if (r.ok) { ja++; stueck += r.n; summe += r.pf; mg[r.n]++; } else if (r.grund === 'lehnt_ab') nein++; else f.push(s + ': ' + JSON.stringify(r)); }
+      if (r.ok) { ja++; stueck += r.n; summe += r.pf; mg[r.n]++; preise.add(r.je_pf); } else if (r.grund === 'lehnt_ab') nein++; else f.push(s + ': ' + JSON.stringify(r)); }
     const q = nein / (nein + ja), mitte = (SORTEN[1].lo + SORTEN[1].hi) / 2 * 100 * SOLL.faktor[s], je = summe / stueck;
     st[s] = { q, je };
     if (Math.abs(q - SOLL.nein[s]) > 0.05) f.push(s + ': Ablehnung ' + q.toFixed(3) + ' statt ' + SOLL.nein[s] + ' ± 0,05');
     if (Math.abs(je / mitte - 1) > 0.06) f.push(s + ': Preis je Stück ' + (je / 100).toFixed(2) + ' DM statt ' + (mitte / 100).toFixed(2) + ' ± 6 %');
     for (let n = 1; n <= 3; n++) if (mg[n] < 0.25 * ja) f.push(s + ': ' + n + ' Stück nur ' + mg[n] + ' von ' + ja);
+    // der Preis schwankt (gleich verteilt in der Spanne): mindestens 6 verschiedene Preise je Stück
+    if (preise.size < 6) f.push(s + ': nur ' + preise.size + ' verschiedene Preise');
   }
   if (st.wohlhabend && !(st.wohlhabend.je > st.einfach.je && st.einfach.je > st.arm.je && st.wohlhabend.q > st.arm.q)) f.push('Reihenfolge der Schichten falsch');
   statistik = ['arm', 'einfach', 'wohlhabend'].map(s => s + ': Nein ' + (st[s] ? (100 * st[s].q).toFixed(1) : '–') + ' %, ' + (st[s] ? (st[s].je / 100).toFixed(2) : '–') + ' DM je Stück [Ware 2]').join('; ');
@@ -201,6 +207,7 @@ let statistik = '';
   for (let i = 0; i < 60 && !b; i++) { const q = { nr: ++NR, x: 1, y: 0, haus: eins }; T.L.push(q); const r = T.k.ticke(q.nr, 'w9'); if (r.grund !== 'lehnt_ab') { b = r; nb++; } }
   if (!a || a.ok || a.grund !== 'kein_geld') f.push('leerer Haushalt: ' + JSON.stringify(a)); if (!b || !b.ok || b.n !== 1) f.push('Geld für genau ein Stück: ' + JSON.stringify(b));
   if (topf(T, 'hh:' + eins) < 0 || !nul(T.g.pruefe())) f.push('Geld falsch');
+  if (T.k.z.kein_geld !== na) f.push('Zähler kein_geld ' + T.k.z.kein_geld + ' statt ' + na);
   pruef(PRUEF[4], !f.length, 'leerer Haushalt „kein_geld“, Geld für ein Stück: 1 Stück' + fehlerAus(f));
 }
 
@@ -220,18 +227,20 @@ let statistik = '';
 // ---------- W7 Ereignis ----------
 {
   const f = [], T = welt(); sek(T.W, 2); geld(T, 2000); const n0 = T.ev.length; einkauf(T, 'w2', 10); sek(T.W, 2); if (T.ev.length !== n0) f.push('Hehler meldet ' + (T.ev.length - n0));
-  const { q: qn } = bis_kauf(T, 'einfach', 'w2', false); sek(T.W, 2); if (!qn) f.push('Fall leer: keine Ablehnung'); if (T.ev.length !== n0) f.push('Ablehnung meldet');
-  T.W.spieler = { x: 100, y: 200, blick: 0 }; const { q, r } = bis_kauf(T, 'einfach', 'w2'); sek(T.W, 2);
+  // so lange fragen, bis einer ablehnt: es gibt genau so viele Ereignisse wie Verkäufe (die Ablehnung meldet nichts)
+  let verk = 0, abl = 0; for (let i = 0; i < 200 && !abl; i++) { const q = laeufer(T, 'einfach', 1, i), r = T.k.ticke(q.nr, 'w2'); if (r.ok) verk++; else if (r.grund === 'lehnt_ab') abl++; }
+  sek(T.W, 2); if (!abl) f.push('Fall leer: keine Ablehnung'); if (T.ev.length - n0 !== verk) f.push('Ablehnung meldet: ' + (T.ev.length - n0) + ' Ereignisse bei ' + verk + ' Verkäufen');
+  const n1 = T.ev.length; T.W.spieler = { x: 100, y: 200, blick: 0 }; const { q, r } = bis_kauf(T, 'einfach', 'w2'); sek(T.W, 2);
   const e = T.ev.filter(x => x.d.opfer === (q && q.nr));
   if (!r || !r.ok) f.push('Fall leer: kein Verkauf');
-  else if (T.ev.length - n0 !== 1 || e.length !== 1 || e[0].x !== q.x || e[0].y !== q.y || e[0].r !== SOLL.ereignis_m || e[0].d.n !== r.n || e[0].d.sorte !== 'w2') f.push('Ereignis ticken: ' + JSON.stringify(T.ev.slice(n0)));
+  else if (T.ev.length - n1 !== 1 || e.length !== 1 || e[0].x !== q.x || e[0].y !== q.y || e[0].r !== SOLL.ereignis_m || e[0].d.n !== r.n || e[0].d.sorte !== 'w2') f.push('Ereignis ticken: ' + JSON.stringify(T.ev.slice(n1)));
   pruef(PRUEF[6], !f.length, 'ein Verkauf meldet „ticken“ am Kunden (opfer = Kunde, 10 m), Ablehnung und Hehler nichts' + fehlerAus(f));
 }
 
 // ---------- W8 Festnahme, Gewahrsam, unterwegs ----------
 {
   const f = [];
-  { const T = welt({ fest: 3 }); sek(T.W, 2); geld(T, 2000); einkauf(T, 'w2', 6); sek(T.W, 3); if (tasche(T) !== 6) f.push('Grundstand der Festnahmen nimmt die Ware: ' + tasche(T));
+  { const T = welt({ fest: 3 }); geld(T, 2000); einkauf(T, 'w2', 6); sek(T.W, 3); if (tasche(T) !== 6) f.push('Grundstand der Festnahmen nimmt die Ware: ' + tasche(T));
     T.fest.n++; sek(T.W, 2); if (tasche(T) !== 0 || T.k.z.beschlagnahmt !== 6) f.push('nach Festnahme: Tasche ' + tasche(T) + ', beschlagnahmt ' + T.k.z.beschlagnahmt);
     einkauf(T, 'w2', 4); sek(T.W, 5); if (tasche(T) !== 4) f.push('nach der Festnahme gekauft, nichts weiter: ' + tasche(T));
     T.W.uhr.t += 3 * TAG; T.fest.n += 2; sek(T.W, 2); if (tasche(T) !== 0) f.push('Festnahme in einem Zeitsprung: Tasche ' + tasche(T)); }
