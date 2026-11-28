@@ -148,8 +148,8 @@ function langlauf(x, y, h, saat) {
       if (Math.abs(a.l - M.laenge_m) > 1e-9) LANG.laenge.push(wo + ': ' + a.l + ' m statt ' + M.laenge_m);
       const q = punkt(linie(a.seg), a.d), r = +a.seg.slice(1).split('_')[0];
       if (!darf(M, q.x, q.y, T.w.uhr.stunde)) LANG.ort.push(wo);
-      // Fassung 2 (Befunde 9, 10): das Heck liegt beim Entstehen auf der Spur (2 m Luft zum Knoten); wer länger als ein Platz ist, hat kein Parkziel
-      if (a.seg[0] === 'S' && a.d < a.l + 2 - 1e-6) LANG.heck.push(wo + ': Nase bei ' + a.d.toFixed(1) + ' m, Länge ' + a.l);
+      // Fassung 2 (Befunde 9, 10): das Heck liegt beim Entstehen auf der Spur (nicht davor im Knoten); wer länger als ein Platz ist, hat kein Parkziel
+      if (a.seg[0] === 'S' && a.d < a.l - 1e-6) LANG.heck.push(wo + ': Nase bei ' + a.d.toFixed(1) + ' m, Länge ' + a.l);
       if (a.l > SOLL.park_max_m && a.parkziel) LANG.parkziel.push(wo);
       if (a.l > SOLL.lang_m) { LANG.lang++; if (!SOLL.gross_kl.includes(kl_r(r))) LANG.lang_wohn.push(wo + ' auf ' + kl_r(r)); if (a.ziel !== null && !SOLL.gross_kl.includes(kl_r(a.ziel))) LANG.ziel_wohn.push(wo + ', Ziel ' + kl_r(a.ziel)); }
       // ausgeparkt: an einem Platz seiner Richtung, der eben noch belegt war

@@ -5,3 +5,7 @@
   ✔ D3 Kein Vorbeifahren in der Schlange, an der Haltelinie, vor der Kreuzung – schlange: ausgeschert nie | linie: ausgeschert nie | kreuzung: ausgeschert nie
   ✗ D4 Vorbeifahren über die Nachbarspur derselben Richtung – der Pkw wechselte nicht auf die Nachbarspur | der Pkw fuhr in 40 s nicht vorbei
 ERGEBNIS: 1 von 4 Prüfungen
+=== Prüfung Verkehrsdynamik B3 (test/k3-dynamik.cjs) – Teil-Lauf D5,D6 ===
+  ✗ D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei – Wagen 1 fuhr nur 0.00 m nach rechts | Wagen 1 hielt nicht | Wagen 2 fuhr nur 0.00 m nach rechts | Wagen 2 hielt nicht | Fall leer: Wagen 3 hatte den Einsatzwagen nie hinter sich | Wagen 3 hielt nicht | Fall leer: Wagen 4 hatte den Einsatzwagen nie hinter sich | Wagen 4 hielt nicht
+  ✗ D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet – der Einsatzwagen kam in 60 s nicht über die Kreuzung | der Kern zählt die Fahrt des Einsatzwagens bei Rot nicht (einsatz_rot)
+ERGEBNIS: 0 von 2 Prüfungen (Teil-Lauf, ohne Gegenproben)

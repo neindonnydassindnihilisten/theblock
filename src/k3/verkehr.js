@@ -29,6 +29,16 @@
   // AUSBAU-B (B3a, Auftrag 2026-11-28-1619-ausbau-b, Bauzettel docs/plan/bauzettel-dynamik-ab.md): Vorbeifahren an stehenden Wagen (verkehr.md Regel 9; StVO § 20 Abs. 1 „nur vorsichtig“).
   // Der Vordermann steht seit steht_s, vor ihm vor_frei_m frei, keine Haltelinie näher als linie_m; man selbst wartet seit warten_s höchstens luecke_m dahinter; fertig vorbei mindestens
   // kreuzung_m vor dem Ende der Spur; Tempo dabei höchstens v; seitlich gleiten in gleiten_s; die Gegenspur muss für die ganze Zeit plus rest_s frei sein
+  // AUSBAU-B (B3b): Einsatzwagen (a.einsatz; § 38 Abs. 1 StVO „freie Bahn schaffen“): wer ihn bis hinten_m hinter sich hat, fährt rechts_m nach rechts und hält (Bremsweg mit brems m/s²);
+  // er fährt links_m nach links versetzt vorbei; am Knoten Vorrang auch bei Rot, andere bekommen keine Freigabe auf feindlichen Bögen, solange er bis vorrang_m vor der Linie ist
+  // AUSBAU-B (B3c): Fahrstil je Wagen (re3-studie R10; IDM-Spannen T 1,0–2,0 s, a 1,0–2,0 m/s²): Zeitlücke T und Anfahren a; Anteile vorsichtig/normal/forsch je Klasse (Wahl W24),
+  // gewürfelt aus der Nummer des Wagens (eigener Wurf, kein Strang – die übrigen Würfe bleiben, wie sie waren); Wagen der Kerne (typ) fahren „normal“
+  const STIL = { vorsichtig: { T: 1.6, a: 1.2 }, normal: { T: 1.3, a: 1.4 }, forsch: { T: 1.0, a: 1.8 } };
+  const STIL_ANTEIL = { standard: [0.2, 0.6, 0.2], chef: [0.1, 0.5, 0.4], arm: [0.3, 0.6, 0.1], gross: [0.4, 0.6, 0] };
+  function stilWahl(klasse, nr) { const A = STIL_ANTEIL[klasse] || STIL_ANTEIL.standard, z = K3 && K3.wuerfel ? K3.wuerfel('fahrstil', nr) : 0.5; return z < A[0] ? 'vorsichtig' : z < A[0] + A[1] ? 'normal' : 'forsch'; }
+  // AUSBAU-B (B3d): ab diesem Tempo gilt der Vordermann auf demselben Weg als fahrender Pulk (m/s)
+  const PULK_V = 2.0;
+  const EZ = { hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2 };
   const VB = { steht_s: 3, warten_s: 1, luecke_m: 12, vor_frei_m: 20, linie_m: 25, kreuzung_m: 15, v: 20 / 3.6, gleiten_s: 1.5, rest_s: 3, hinten_m: 2, quer_max_m: 5 };
   // B2: wer ausparkt, ist höchstens so lang (der Platz ist 4,3 m; Motor und Kern zeichnen und rechnen geparkte Wagen 4,3 m)
   const PARK_MAX = 5.0;
@@ -126,7 +136,9 @@
       const klasse = o.klasse || 'normal', a = { nr: ++this.nr, seg: segId, d, v: o.v ?? 0, l: o.laenge || LAENGE[klasse] || 4.4, klasse, weg: o.weg || [], ziel: o.ziel ?? null,
         parkziel: o.parkziel || null, warten: 0, haengt: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0,
         // AUSBAU-B (B2): Modell, Höchsttempo (m/s) und Fahrstil aus den Wagentypen; ohne sie wie bisher (derselbe Wurf aus dem Zufall, Faktor 1)
-        modell: o.modell || null, vmax: o.vmax || null, stand: 0, vorbei: null, vorbeiSpur: null, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) * (o.stil ?? 1) };
+        fahrstil: null, modell: o.modell || null, vmax: o.vmax || null, stand: 0, vorbei: null, vorbeiSpur: null, einsatz: !!o.einsatz, platz: null, links: 0, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) * (o.stil ?? 1) };
+      // AUSBAU-B (B3c): Fahrstil
+      a.fahrstil = o.fahrstil && STIL[o.fahrstil] ? o.fahrstil : a.typ ? 'normal' : stilWahl(klasse, a.nr);
       seg.autos.push(a); this.sortiere(seg); this.autos.push(a); this.z.erzeugt++; return a;
     }
     // Ausparken oder Erzeugen nur mit Lücke: vorn 8 m, hinten 8 m plus 2,5 s Fahrt des Nachfolgers; am Spuranfang auch nicht, wenn gleich einer aus dem Bogen kommt
@@ -163,6 +175,8 @@
     lage(a) { const s = this.seg.get(a.seg); const q = lage(s.L, a.d);
       // AUSBAU-B (B3a): beim Vorbeifahren seitlich zur Gegenspur versetzt (Anteil k)
       if (a.vorbei) { q.x += a.vorbei.dx * a.vorbei.k; q.y += a.vorbei.dy * a.vorbei.k; }
+      // AUSBAU-B (B3b): rechts rangefahren (Platz für den Einsatzwagen) bzw. links versetzt (der Einsatzwagen selbst); Normale der Spur am Ort der Nase
+      if (a.platz || a.links) { const o_ = this.seitlich(a); q.x += o_.x; q.y += o_.y; }
       if (a.quer) { const f = a.quer.t / 1.5; return { x: q.x + a.quer.dx * f, y: q.y + a.quer.dy * f, a: q.w }; } return { x: q.x, y: q.y, a: q.w }; }
 
     // Fahrt planen: von einer Richtung zu einer Zielrichtung; Parkplatz am Ziel vorher belegen (Grundsatz 3)
@@ -222,7 +236,10 @@
       let seg = this.seg.get(a.seg), dist = -a.d, i = seg.autos.indexOf(a), w = 0, abstand = Infinity, vVor = 0, halt = Infinity;
       halt = this.haltlinie(a, seg);
       // AUSBAU-B (B3a): wer vorbeifährt, sieht den Stehenden nicht als Vordermann, sondern den davor
-      let vorn = null; if (i > 0) { let j = i - 1; if (a.vorbei && seg.autos[j] === a.vorbei.x) j--; if (j >= 0) { const v = seg.autos[j]; vorn = { gap: v.d - a.d - v.l, vv: v.v, halt, wer: v.nr }; } }
+      let vorn = null; if (i > 0) { let j = i - 1; if (a.vorbei && seg.autos[j] === a.vorbei.x) j--;
+        // AUSBAU-B (B3b): der Einsatzwagen sieht, wer für ihn rechts steht, nicht als Vordermann
+        if (a.einsatz) while (j >= 0 && seg.autos[j].platz && seg.autos[j].platz.wegen === a && seg.autos[j].platz.k > 0.6) j--;
+        if (j >= 0) { const v = seg.autos[j]; vorn = { gap: v.d - a.d - v.l, vv: v.v, halt, wer: v.nr }; } }
       // wer aus derselben Spur gerade in einen anderen Bogen eingebogen ist, steht noch vor einem (zweiter Prüfer / Messung 18.11.: Geradeausfahrer überholte den Linksabbieger in der Kreuzung)
       let best = { gap: Infinity, vv: 0, halt, wer: undefined };
       const geschw = (bogenSeg, basis) => { const vonSpur = this.seg.get('S' + bogenSeg.b.von[0] + '_' + bogenSeg.b.von[1]);
@@ -265,7 +282,10 @@
     darf(a, seg) {
       const bid = a.weg[0]; if (bid === undefined) { this.grund = 'G1'; return false; }
       const b = this.N.boegen[bid]; if (b.von[0] !== seg.r || b.von[1] !== seg.i) { this.grund = 'G2'; return false; }
-      if (this.phasen[b.knoten]) { const li = this.licht(bid); if (li === 'rot' || (li === 'gelb' && this.kannHalten(a, seg.L.l - a.d))) { this.grund = 'G3'; return false; } }
+      // AUSBAU-B (B3b): der Einsatzwagen fährt auch bei Rot (wenn frei: G4–G9 gelten weiter, G8 nicht); alle anderen fahren nicht in einen feindlichen Bogen, solange er kommt (G14)
+      if (this.phasen[b.knoten] && !a.einsatz) { const li = this.licht(bid); if (li === 'rot' || (li === 'gelb' && this.kannHalten(a, seg.L.l - a.d))) { this.grund = 'G3'; return false; } }
+      if (!a.einsatz && this.einsatzDa) for (const [j] of b.feinde) { const fb = this.N.boegen[j], fs = this.seg.get('S' + fb.von[0] + '_' + fb.von[1]);
+        if (fs.autos.some(e => e.einsatz && (e.frei === j || (e.weg[0] === j && fs.L.l - e.d < EZ.vorrang_m)))) { this.grund = 'G14'; return false; } }
       const rz = this.N.richtungen[b.nach[0]];
       if (rz.einspurig && !this.gasseFrei(rz.id)) { this.grund = 'G10'; return false; }
       if (this.N.richtungen[seg.r].einspurig) { const gg = this.gegen.get(seg.r);                   // aus der einspurigen Gasse heraus: erst, wenn der Gegenverkehr die Mündung verlassen hat
@@ -273,10 +293,14 @@
       const ziel = this.seg.get('S' + b.nach[0] + '_' + b.nach[1]);         // Kreuzung freihalten: hinter dem Bogen Platz für das ganze Auto
       const hinten = ziel.autos.length ? ziel.autos[ziel.autos.length - 1].d - ziel.autos[ziel.autos.length - 1].l : ziel.L.l;
       const echt = ['kreuzung', 'einmuendung'].includes(this.knoten[b.knoten].art);       // Kreuzung freihalten nur an echten Kreuzungen (im Kreisel und am Knick nicht: dort staut es sich sonst im Kreis)
-      if (echt && ziel.L.l >= a.l + 4 && hinten < a.l + 1.5 + (ziel.autos.length ? Math.max(0, 4 - ziel.autos[ziel.autos.length - 1].v) : 0)) { this.grund = 'G4'; return false; }
-      if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0)) { this.grund = 'G5'; return false; }
+      // AUSBAU-B (B3d, Abfluss an der Ampel): ein Folger im Pulk – der Vordermann auf demselben Weg fährt (über PULK_V) – wartet nicht, bis er ganz aus Bogen und Ausfahrt-Anfang ist;
+      // den Abstand hält das IDM. Vorher: G5, G12 und G4 hielten jeden Folger an der Linie fest, bis der vorige 11 m in der Ausfahrt war (gemessen 28.11.: 4,5 s Abstand, 4 Wagen je 20 s Grün)
+      const pulk = x => x.v > PULK_V && x.her && (x.her[0] === seg.id || x.her[0] === 'B' + bid && x.her[1] === seg.id) && (x.seg === 'B' + bid || x.seg === ziel.id);
+      const zl_ = ziel.autos.length ? ziel.autos[ziel.autos.length - 1] : null, frei_ = zl_ && pulk(zl_) && (ziel.autos.length < 2 || ziel.autos[ziel.autos.length - 2].d - ziel.autos[ziel.autos.length - 2].l - zl_.d > a.l + 8);
+      if (!frei_ && echt && ziel.L.l >= a.l + 4 && hinten < a.l + 1.5 + (ziel.autos.length ? Math.max(0, 4 - ziel.autos[ziel.autos.length - 1].v) : 0)) { this.grund = 'G4'; return false; }
+      if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0 && !pulk(x))) { this.grund = 'G5'; return false; }
       // Freiraum in der Welt (Messung 18.11.: an engen Ecken stand der Vordermann in der Zielspur noch im Weg): der eigene Wagen an Stellen 0–12 m im Bogen darf kein anderes Auto berühren
-      { const bs = this.seg.get('B' + bid), st = lage(bs.L, 0), B_ = this.breite(a.l), bahn12 = this.bahn13(bid), andere = this.autos.filter(x => { if (x === a) return false; const k = this.koerperJetzt_(x); return Math.hypot(k.x - st.x, k.y - st.y) < 20; }).map(x => { const k = this.koerperJetzt_(x); return [x, this.rechteck(k.x, k.y, k.a, x.l, this.breite(x.l))]; });
+      { const bs = this.seg.get('B' + bid), st = lage(bs.L, 0), B_ = this.breite(a.l), bahn12 = this.bahn13(bid), andere = this.autos.filter(x => { if (x === a || pulk(x)) return false; const k = this.koerperJetzt_(x); return Math.hypot(k.x - st.x, k.y - st.y) < 20; }).map(x => { const k = this.koerperJetzt_(x); return [x, this.rechteck(k.x, k.y, k.a, x.l, this.breite(x.l))]; });
         if (andere.length) for (let sb = 0; sb <= Math.min(12, bs.L.l + 4); sb += 2) {
           // AUSBAU-B (B1c): Nase und Heck auf dem Weg des Wagens (Zufahrt → Bogen → Ausfahrt). Vorher lag das Heck vor dem Bogen gerade nach hinten: an einer gekrümmten Zufahrt
           // berührte der gedachte Kasten eines 12-m-Busses die Schlange in der Nachbarspur, und der Bus wartete, bis sie leer war (beobachtet in Lauf 3, 28.11.: 34 s und 7 Wagen – nicht in einer Messdatei festgehalten; Befund 2)
@@ -311,7 +335,7 @@
           const bis = fs.L.l - x.d + sDort; if (bis > 80) continue;
           if (this.phasen[fb.knoten] && !this.gruen(j) && x.frei === null) continue;
           if (x.v < 0.3 && x.warten > 6 && a.warten > 8 && (a.warten >= x.warten || x.frei === null && bis < 4)) continue;       // Stau-Löser (Regeln 8, 24): stehen beide, fährt, wer länger wartet – oder wer wartet, während der andere an der Linie selbst nicht darf
-          const tx = zeitBis(bis, x.v, Math.max(x.v, fb.tempo)); if (tx < ich) { this.grund = 'G8'; return false; }      // auch wer steht, fährt gleich an (mit voller Anfahrt gerechnet, Regel 23)
+          const tx = zeitBis(bis, x.v, Math.max(x.v, fb.tempo)); if (tx < ich && !a.einsatz) { this.grund = 'G8'; return false; }      // auch wer steht, fährt gleich an (mit voller Anfahrt gerechnet, Regel 23)
         }
         if (andere.autos.some(x => x.d <= sDort)) { this.grund = 'G9'; return false; }
       }
@@ -345,8 +369,19 @@
       // Freigabe verfällt (Regel 15): wer 2,5 s steht oder vor Rot noch halten kann, gibt sie zurück
       for (const seg of this.seg.values()) if (seg.art === 'spur') for (const a of seg.autos) if (a.frei !== null) {
         const dist = seg.L.l - a.d, li = this.licht(a.frei);
-        if ((a.freiSteht > 2.5) || ((li === 'rot' || li === 'gelb') && this.kannHalten(a, dist) && dist > 1)) { a.frei = null; this.z.freigabe_zurueck = (this.z.freigabe_zurueck || 0) + 1; }
+        if ((a.freiSteht > 2.5) || (!a.einsatz && (li === 'rot' || li === 'gelb') && this.kannHalten(a, dist) && dist > 1)) { a.frei = null; this.z.freigabe_zurueck = (this.z.freigabe_zurueck || 0) + 1; }
       }
+      // AUSBAU-B (B3b): Platz für Einsatzwagen – wer einen bis EZ.hinten_m hinter sich hat, fährt rechts ran; wer vorbei ist, fährt zurück; der Einsatzwagen weicht links aus
+      this.einsatzDa = this.autos.some(e => e.einsatz);
+      if (this.einsatzDa || this.autos.some(c => c.platz || c.links)) {
+        for (const c of this.autos) { if (c.einsatz) continue; const sg = this.seg.get(c.seg);
+          if (!c.platz && sg.art === 'spur') { const e = sg.autos.find(e => e.einsatz && e.d < c.d && c.d - e.d < EZ.hinten_m + c.l); if (e) c.platz = { wegen: e, seg: c.seg, k: 0, halt_d: Math.min(sg.L.l, c.d + c.v * c.v / (2 * EZ.brems) + 1) }; }
+          if (c.platz) { const e = c.platz.wegen, vorbei = !this.autos.includes(e) || e.seg !== c.platz.seg || e.d - e.l > c.d + EZ.vorbei_m;
+            c.platz.k = vorbei ? c.platz.k - dt / EZ.gleiten_s : Math.min(1, c.platz.k + dt / EZ.gleiten_s); if (c.platz.k <= 0 || c.seg !== c.platz.seg) c.platz = null; } }
+        // die Reihenfolge auf der Spur des Einsatzwagens folgt der Lage (er fährt an Stehenden vorbei – wie B3a)
+        for (const e of this.autos) if (e.einsatz) { const sg = this.seg.get(e.seg); if (sg.art === 'spur') this.sortiere(sg); }
+        for (const e of this.autos) if (e.einsatz || e.links) { const sg = this.seg.get(e.seg), neben = e.einsatz && sg.autos.some(c => c.platz && c.platz.wegen === e && c.d > e.d - e.l - 2 && c.d - c.l < e.d + 25);
+          e.links = Math.max(0, Math.min(1, (e.links || 0) + (neben ? 1 : -1) * dt / EZ.gleiten_s)); } }
       // AUSBAU-B (B3a): Punkte der Vorbeifahrenden für den Gegenverkehr (einmal je Schritt)
       this.vorbeiPunkte = []; for (const a of this.autos) if (a.vorbei && a.vorbei.k > 0.3) { const k = this.koerper(a), c = Math.cos(k.a), sn = Math.sin(k.a); for (const t of [a.l / 2, 0, -a.l / 2]) this.vorbeiPunkte.push({ x: k.x + c * t, y: k.y + sn * t, r: 1.0, gs: a.vorbei.gs }); }
       // 2. Bewegen
@@ -356,10 +391,14 @@
         let v0 = Math.min(seg.v0 * a.wunsch, seg.art === 'bogen' ? seg.v0 : 99, a.vmax || 99);
         // AUSBAU-B (B3a): beim Vorbeifahren langsam
         if (a.vorbei) v0 = Math.min(v0, VB.v);
+        // AUSBAU-B (B3b): wer rechts ranfährt, hält an der gemerkten Stelle (Bremsweg)
+        if (a.platz && a.platz.seg === a.seg) { const hp = a.platz.halt_d - a.d; if (hp < f.halt) f.halt = Math.max(0, hp); }
         const haltGap = f.halt + IDM.s0 - 0.3;                                 // an der Linie (bzw. am Parkplatz) zum Stehen kommen, nicht s0 davor
         let gap = Math.min(f.gap, haltGap), vv = haltGap < f.gap ? 0 : f.vv;
-        const sStern = IDM.s0 + Math.max(0, a.v * IDM.T + a.v * (a.v - vv) / (2 * Math.sqrt(IDM.a * IDM.b)));
-        let acc = IDM.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
+        // AUSBAU-B (B3c): Zeitlücke und Anfahren nach dem Fahrstil des Wagens
+        const P_ = STIL[a.fahrstil] || STIL.normal;
+        const sStern = IDM.s0 + Math.max(0, a.v * P_.T + a.v * (a.v - vv) / (2 * Math.sqrt(P_.a * IDM.b)));
+        let acc = P_.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
         acc = Math.max(-9, acc);
         a.v = Math.max(0, a.v + acc * dt); let ds = a.v * dt;
         if (f.gap < 0.3 && f.gap !== Infinity) { this.z.auffahren++; if (this.o.melde) this.o.melde('auffahren', a, f); }
@@ -380,7 +419,8 @@
             if (a.parkziel && s.r === a.ziel) break;
             if (a.frei === null) { if (a.d > s.L.l + 0.5) this.z.ohne_freigabe++; a.d = Math.min(a.d, s.L.l); break; }
             const ueber = a.d - s.L.l; s.autos = s.autos.filter(x => x !== a); const nb = this.seg.get('B' + a.frei);
-            if (this.licht(a.frei) === 'rot') this.z.rot_gefahren++;
+            // AUSBAU-B (B3b): der Einsatzwagen bei Rot hat einen eigenen Zähler
+            if (this.licht(a.frei) === 'rot') { if (a.einsatz) this.z.einsatz_rot = (this.z.einsatz_rot || 0) + 1; else this.z.rot_gefahren++; }
             // AUSBAU-B (B1b): der Wagen merkt sich die Linien hinter sich (jüngste zuerst) – dort liegt sein Heck
             merke(this, a, s.id);
             a.seg = nb.id; a.d = ueber; nb.autos.push(a); this.sortiere(nb); a.weg.shift(); a.frei = null; s = nb;
@@ -433,6 +473,8 @@
       // AUSBAU-B (B1e): und nicht, wer an Rot wartet (a.haengt); setzt ein Kern a.warten zurück (Bus am Halt), bleibt sein Wagen wie bisher geschützt
       for (const a of [...this.autos]) if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
     }
+    // AUSBAU-B (B3b): seitlicher Versatz eines Wagens: rechts ran (platz, Anteil k) oder links (links, Anteil) – senkrecht zur Linie am Ort der Nase
+    seitlich(a) { const s = this.seg.get(a.seg), w = lage(s.L, a.d).w, r = [Math.sin(w), -Math.cos(w)], m = (a.platz ? EZ.rechts_m * a.platz.k : 0) - (a.links ? EZ.links_m * a.links : 0); return { x: r[0] * m, y: r[1] * m }; }
     // AUSBAU-B Anfang (B3a): Vorbeifahren an einem stehenden Wagen, der nicht in einer Schlange steht – über die Nachbarspur derselben Richtung oder über die Gegenspur
     vorbeiSchritt(a, s, dt) {
       const o = a.vorbei;
@@ -445,7 +487,7 @@
         else if (klar) { o.k = Math.max(0, o.k - dt / VB.gleiten_s); if (o.k <= 0) a.vorbei = null; }
         return;
       }
-      if (s.art !== 'spur' || a.typ || a.quer || a.vorbeiSpur || a.v > 0.5 || a.warten < VB.warten_s) return;
+      if (s.art !== 'spur' || a.typ || a.quer || a.vorbeiSpur || a.platz || a.einsatz || a.v > 0.5 || a.warten < VB.warten_s) return;
       const i = s.autos.indexOf(a); if (i <= 0) return; const x = s.autos[i - 1];
       if (x.d <= a.d || x.v > 0.3 || (x.stand || 0) < VB.steht_s || x.d - x.l - a.d > VB.luecke_m || s.L.l - x.d < VB.linie_m) return;
       if (i >= 2 && s.autos[i - 2].d - s.autos[i - 2].l - x.d < VB.vor_frei_m) return;               // der Stehende steht in einer Schlange
@@ -508,6 +550,7 @@
       if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h = { x: h.x + a.quer.dx * k, y: h.y + a.quer.dy * k }; }
       // AUSBAU-B (B3a): das Heck gleitet beim Vorbeifahren mit (es liegt auf derselben Spur)
       if (a.vorbei && a.d >= a.l) h = { x: h.x + a.vorbei.dx * a.vorbei.k, y: h.y + a.vorbei.dy * a.vorbei.k };
+      if ((a.platz || a.links) && a.d >= a.l) { const o_ = this.seitlich(a); h = { x: h.x + o_.x, y: h.y + o_.y }; }
       const w = Math.atan2(f.y - h.y, f.x - h.x); return { x: (f.x + h.x) / 2, y: (f.y + h.y) / 2, a: w };
     }
     // AUSBAU-B Ende
@@ -670,7 +713,7 @@
             m_ = T_.waehle(kl_, p.x, p.y, welt.uhr, zt, { max_l: park ? PARK_MAX : LANG_KL.includes(klS) ? Infinity : 6 }); if (m_) kl_ = m_.klasse; }
           const L_ = m_ ? m_.laenge : LAENGE[kl_];
           // B2 (Befund 10): das Heck liegt auf der Spur, nicht gerade nach hinten im Knoten davor (vorher ab 4 m – ein 12-m-Wagen ragte 8 m in die Kreuzung)
-          if (pos < L_ + 2) continue;
+          if (pos < L_) continue;
           // der ganze Wagen muss außer Sicht entstehen; parkt er aus, auch der geparkte Wagen am Bordstein, der dabei verschwindet
           if (this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;
           if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;
@@ -705,6 +748,6 @@
   function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
-  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LAENGSTE, LANG_KL };
+  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LAENGSTE, LANG_KL, STIL, STIL_ANTEIL };
   if (typeof module !== 'undefined' && module.exports) module.exports = V3; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Verkehr3: V3 });
 })(typeof window !== 'undefined' ? window : globalThis);

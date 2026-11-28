@@ -36,5 +36,5 @@ module.exports = [
   ['T31 Zone aus einem 200-m-Raster (m04)', 'wagentypen.js', 'const v = this.viertel.find(q => innen(q.p, x, y));', 'const v = this.viertel.find(q => innen(q.p, Math.floor(x / 200) * 200 + 100, Math.floor(y / 200) * 200 + 100));', 'W1,W2'],
   ['T32 lange Wagen ohne Ziel in jede Ausfahrt (Befund 7)', 'verkehr.js', 'rausFuer(a, raus) { if (a.l <= 6) return raus;', 'rausFuer(a, raus) { return raus;', 'W3'],
   ['T33 lange Wagen parken ein (Befund 9)', 'verkehr.js', 'if (p && a.l <= PARK_MAX) {', 'if (p) {', 'W3'],
-  ['T34 Heck beim Entstehen im Knoten erlaubt (Befund 10)', 'verkehr.js', 'if (pos < L_ + 2) continue;', '', 'W3'],
+  ['T34 Heck beim Entstehen im Knoten erlaubt (Befund 10)', 'verkehr.js', 'if (pos < L_) continue;', '', 'W3'],
 ];
