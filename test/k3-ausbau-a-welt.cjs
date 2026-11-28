@@ -227,6 +227,21 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         await p.screenshot({ path: 'ausbau_a3.png' });
       }
     }
+    // ================= Lauf 5: Paket A4 Ruf – Überfall über den Knopf der Betriebe-Probe, den der Text nennt; „Was darf ich?“ =================
+    await neuLaden();
+    const da4 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da4 || !da4.includes('A4')) f.push('Ausbau A4 fehlt in der Seite (window.__ausbauA, Paket A4)');
+    else { const t4 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A4'))), pa = t4.find(x => x[1] === 'Test: A4 – Ruf durch einen Ladenüberfall');
+      if (!pa || pa[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A4 – Ruf durch einen Ladenüberfall');
+      else { const r = await p.evaluate(([i, kU, kD]) => { const A = window.__ausbauA().a4, au = A.au, W = A.W; let d = Math.floor(W.uhr.t / 86400) + 1; while (((d % 7) + 7) % 7 > 4) d++;
+          __sprung(i); W.uhr.t = d * 86400 + 12 * 3600; __schritt(0.05, 6); window.__wirtschaftZeichne(); window.__betriebeZeichne(); const L = window.__wirtschaft().hier(), B = window.__betriebe(), b0 = B.b.z.beute_pf, r0 = au.ruf;
+          eval(kU); for (let k = 0; k < 170; k++) __schritt(0.05, 1); __schritt(0.05, 3); window.__ausbauA4Zeichne(); const z1 = document.getElementById('rzettel').textContent;
+          eval(kD); window.__ausbauA4Zeichne(); const z2 = document.getElementById('rzettel').textContent;
+          return { hier: L && L.id, art: L && L.art, text: !!L && D.orte[i].soll.includes('(' + L.id + ', '), beute: B.b.z.beute_pf - b0, ruf: au.ruf - r0, z1, z2 }; }, [pa[0], knopf('Überfall (7 s hierbleiben)'), knopf('Was darf ich? (größere Dinger)')]);
+        console.log('A4:', JSON.stringify(r));
+        if (!r.hier || r.art !== 'kiosk' || !r.text) f.push('A4: Sprungpunkt steht nicht vor dem genannten Kiosk ' + JSON.stringify(r));
+        else if (!(r.beute > 0) || r.ruf !== 2 || !/Ruf: 2/.test(r.z1) || !/Ladenüberfall/.test(r.z1) || !/Juwelier: nein, es fehlen 10 Ruf/.test(r.z2)) f.push('A4: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a4.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
