@@ -69,6 +69,13 @@ Kein Einrichten, keine Innenräume, keine Garage, kein Kleiderschrank (umziehen 
 
 **Prüfung zuerst** (`test/k3-mietshaus.cjs`, Ausgangswert `art/karte3/mietshaus-ausgangswert.txt`): M1 Daten, M2 Kaufen, M3 Miete (zwei Welten, jeder Topf an jedem Tag; Mietfach = Monatsmiete), M4 Abholen, M5 Verkaufen, M6 Langlauf (3 Monate, Haushalt ohne Geld).
 
+## 7. Gebaut und gemessen (Lauf 5, 28.11.2026)
+- **Kern** `src/k3/immobilien.js` (A5a Wohnung, A5b Mietshaus), Daten `art/karte3/immobilien-daten.json` (21 Wohnungen, 14 Mietshäuser; Generator byte-gleich). Markierte Stellen: `polizei2.js` (Haken `unterschlupfe`), `wirtschaft.js` (Haken `vermieter`, `_miete_an`), `gesamt.js` (Anmeldung, beide Haken).
+- **Prüfungen:** `test/k3-immobilien.cjs` 7 von 7 (Gegenproben 49: im ersten Lauf 27/31, nach den Lücken des zweiten Prüfers I7 dazu); `test/k3-mietshaus.cjs` 7 von 7 (Gegenproben 34; M7 nach dem zweiten Prüfer); `test/k3-immobilien-gesamt.cjs` 5 von 5 (Gegenproben 5; Ausgangswert vor den Verknüpfungen rot). Volle Läufe nach der letzten Änderung: Kurzstand.
+- **Zweite Prüfer:** A5a – Kern ohne Geldfehler, 18 von 19 Fehlervarianten grün (Prüfung lückenhaft: Ablehnungen, Gewahrsam/Wagen/Nähe je Handlung, Abstand, Schwarzgeld im Fach, Barkauf, `wie`) → I7. A5b – 14 von 16 grün → M7; zwei offene Punkte (Benannte zahlen weiter nach auswärts; Verkauf nach vielen Käufen stark gekürzt) als Fragen.
+- **Gemessen:** M1 (27 Bewohner): Miete 7 695 DM im Monat, Preis 1 108 080 DM; über 65 Tage jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich wie ohne Besitz (zweiter Prüfer: alle 14 Häuser, 95 Tage, Topf der Bewohner mitgezählt – 0 Abweichungen, Mietfächer 391 846,50 DM in 3 Monaten).
+- **Sichtbar:** Sprungpunkte „Test: A5 – Wohnung kaufen (Unterschlupf und Fach)“, „Test: A5 – Mietshaus kaufen, Miete abholen“.
+
 ## Quellen
 - **Projektinhaber** (`ausbau-1127.md` Abschnitt 1, 2, 4, 5, Stand 28.11.2026; `immobilien.md` Abschnitt 1, Entscheidungen 11.11.2026): „Kaufbar sind Immobilien und Einzelläden. Ketten vorerst nicht“; „Mieter erst ohne Folgen“; „Geld wird abgeholt: Legale Miete holt man selbst ab“; „Unterschlupf wie in San Andreas: speichern, Garage, Kleiderschrank“; „Nichts wird dauerhaft gesperrt“.
 - **Immobilien** (`immobilien.md` Fassung 2, 11.11.2026, Abschnitte 1–4, 7, 8 in Lauf 5 gelesen): Grundsätze „Besitz ist Teil der Stadt, kein Schild“, „Das Viertel bestimmt Preis und Stil“, „Geld ist ein Gang, keine Zahl“; Arten „Wohnung und ganzes Mietshaus (Altbau, Platte): Miete, eigene Bleibe, Versteck“.
