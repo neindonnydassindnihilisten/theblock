@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-28T01:48:30+01:00",
- "herzschlag": "2026-11-28T02:47:36+01:00",
+ "start": "2026-11-28T13:34:22+01:00",
+ "herzschlag": "2026-11-28T13:34:22+01:00",
  "auftrag": "2026-11-28-0158-ausbau-b",
  "paket": "B1c lange Wagen an Ampeln und B1d Lkw und geparkte Wagen: Kern und Prüfung stehen (V1–V13 13 von 13 ohne Gegenproben, acht Pflichtprüfungen wie Ausgangswert, O9 und G3 wieder grün); offen: Gegenproben (75) laufen, Probe-Spieldatei mit Sprungpunkten, Ladetest, zweiter Prüfer",
  "erledigt": [],
- "notiz": "Spur B Lauf 3 (seit 28.11., 01:48): B1c – Freigabe G13 genau (konflikt13), Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens, Lage je Schritt einmal gerechnet. B1d – Parkverbot an 72 von 6 972 Plätzen (Klasse Plaetze, parkverbot()). Bauzettel Fassung 2. Nächster Schritt: Gegenproben lesen, Probe bauen, Ladetest, zweiter Prüfer, Kurzstand."
+ "notiz": "Spur B Lauf 4 (seit 2026-11-28T13:34, Opus 5.5): übernimmt B1c/B1d von Lauf 3 (Lauf 3 endete vorzeitig, Herzschlag 02:47). Spur B Lauf 3 (seit 28.11., 01:48): B1c – Freigabe G13 genau (konflikt13), Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens, Lage je Schritt einmal gerechnet. B1d – Parkverbot an 72 von 6 972 Plätzen (Klasse Plaetze, parkverbot()). Bauzettel Fassung 2. Nächster Schritt: Gegenproben lesen, Probe bauen, Ladetest, zweiter Prüfer, Kurzstand."
 }
