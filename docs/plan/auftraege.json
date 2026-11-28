@@ -26653,8 +26653,107 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Lauf 4 übernahm um 06:38 die Sperre und kam nicht zum Arbeiten (Nutzungslimit). Dieser Lauf setzt A3 fort, wo Lauf 3 stehen blieb (Bauzettel und Prüfung zuerst, commit e0ae18f). Ab dem Nachtrag 28.11.: Ende 29.11., 21:30; Wahlen mit „entschieden nach Vorschlag, 27.–29.11., kippbar“.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kleinkram-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Rechenkern Kleinkram (Pfand, Straßenmusik, Tagelöhner)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/kleinkram.js",
+       "enthaelt": [
+        "class Kleinkram",
+        "tagelohn",
+        "pfand"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Node-Test mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kleinkram-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Sprungpunkte in der Probe-Spieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A3 – Pfand"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kleinkram-ab.md",
+       "enthaelt": [
+        "Zweiter Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Kioske, Bänke, Haltestellen und Betriebe aus D (stellen() zählt sie beim Start), Leute aus T.F (Fußgänger) als Zuhörer, Schichten aus arbeit.js; Zahlen aus den Daten gezählt, nicht aus Namen geschlossen.",
+    "f2": "Annahmen im Bauzettel Abschnitt „Annahmen“ vor dem Bau an den Daten geprüft (Kioske vorhanden, Betriebe mit Lager, Fußgänger in Hörweite am Markt).",
+    "f3": "Ursachen an ihrer Stelle behoben: Tagelohn prüft die Schicht selbst, Platzzähler je Tag, eigener Betrieb ausgeschlossen (Prüfer-Befunde, Bauzettel Abschnitt 6).",
+    "f4": "test/k3-kleinkram.cjs vor dem Kern geschrieben, Ausgangswert „Kern fehlt“ (art/karte3/kleinkram-ausgangswert.txt); 132 Gegenproben, Nachlauf 132/132.",
+    "f5": "Sicht der Figur: Zettel A3 in der Probe-Spieldatei (Flaschen im Beutel, Lied, Münzen, Tagelohn); Prüfbild im Arbeitsordner, Ladetest geht die Sprungpunkte ab.",
+    "f6": "Kleinster Schritt: neuer Kern kleinkram.js, drei Ereignisarten in npc.js an der markierten Stelle AUSBAU-A, Klebstoff in gesamt.js und welt3.py; Hauptspieldatei unverändert."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst",
+     "regel": "Am Ende Kurzstand, Sperre frei, Hochladen und ls-remote-Vergleich, erst dann den nächsten Lauf starten."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Der Kern führt nur Zahlen und Besitz im Zustand (zustand(), Prüfsumme); keine Figur-Daten je Person; Gleichlauf geprüft."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent mit der Vorlage; jeder Befund als Fehler behoben und im Bauzettel Abschnitt 6 vermerkt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Flaschen liegen an Bänken, Haltestellen, Kiosken, Tonnen, in Höfen; fliegen beim Näherkommen zum Spieler; 25 Pfennig je Flasche.",
+     "regel": "Pfand 25 Pf je Flasche an Bänken, Haltestellen und Kiosken (REGELN.pfand_pf, stellen()); Abgabe am Kiosk."
+    }
+   }
   },
   {
    "id": "2026-11-28-1440-ausbau-a",
@@ -26668,8 +26767,122 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Aufstieg = „Ruf als Leiter – eine Zahl Ruf schaltet größere Dinger frei, alles andere kostet nur Geld; Zahlen für Karte 3 neu“. Die großen Dinger (Heists) gibt es in Karte 3 noch nicht (Spur C, C7, pausiert): der Kern führt die Zahl, nimmt Ruf aus den Taten, die es gibt (Ladenüberfall, Schutzgeld, Raub an Passanten) und bietet Schnittstellen für die späteren Pakete (Fahrjobs, Ware, Telefon-Aufträge, Heists). Alle Zahlen nach Vorschlag, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen: Platzhalter.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aufstieg-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Rechenkern Ruf als Leiter",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/aufstieg.js",
+       "enthaelt": [
+        "class Aufstieg",
+        "darf",
+        "naechstes"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Node-Test mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aufstieg-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9",
+        "Gegenproben 60 von 60"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gesamtwelt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aufstieg-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 4 von 4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Sprungpunkt in der Probe-Spieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A4 – Ruf durch einen Ladenüberfall"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-aufstieg-ab.md",
+       "enthaelt": [
+        "zweiten Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Zähler der Kerne (betriebe z.ueberfaelle, ueberfall_mm je Laden, schutz.kassiert_pf, npc2 z.beute_pf) – gelesen als Zustand, nicht als Ereignis (LA10).",
+    "f2": "Annahme geprüft: Ereignisse gehen nach einem Zeitsprung verloren (Grenze 200 je Spielminute) – deshalb Zählerstände statt Ereignisse; Grundstand beim ersten Schritt.",
+    "f3": "Ursache (verlorene Ereignisse) an ihrer Stelle behoben: Fassung 2 liest Zähler; in betriebe.js nur der Zähler kassiert_pf an der markierten Stelle ergänzt.",
+    "f4": "test/k3-aufstieg.cjs vor dem Kern, Ausgangswert „Kern fehlt“ (art/karte3/aufstieg-ausgangswert.txt); 60 Gegenproben, alle erkannt; Gesamtwelt k3-aufstieg-gesamt.cjs.",
+    "f5": "Sicht der Figur: Zettel A4 in der Probe-Spieldatei zeigt Ruf, nächste Stufe und gesperrte Dinge; Ladetest springt zum Ladenüberfall und prüft den Ruf.",
+    "f6": "Kleinster Schritt: neuer Kern aufstieg.js mit Schnittstelle gib() für spätere Pakete; ein Zähler in betriebe.js; Heists nur als Zahl (Spur C pausiert)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst",
+     "regel": "Am Ende Kurzstand, Sperre frei, Hochladen und ls-remote-Vergleich, erst dann den nächsten Lauf starten."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Der Kern führt nur Zahlen und Besitz im Zustand (zustand(), Prüfsumme); keine Figur-Daten je Person; Gleichlauf geprüft."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent mit der Vorlage; jeder Befund als Fehler behoben und im Bauzettel Abschnitt 6 vermerkt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "kleine Dinger bringen Ruf (Taxi-Fahrt 1, Kurier 1, Ticken 1, Überfall 2, Block 2, Auftrag 3, Heist 10); große Dinger brauchen Ruf (Juwelier 12, Transporter 35, Bank 70",
+     "regel": "Zahlen der Leiter übernommen (REGELN.quellen, ueberfall, heist, dinge); kippbar in wahlen-a.md."
+    }
+   }
   },
   {
    "id": "2026-11-28-1536-ausbau-a",
@@ -26683,8 +26896,156 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Fragerunde 27.11.: Umfang „Unterwelt: Immobilien“ angekreuzt; Plan A5 „Wohnung als Unterschlupf, kaufbare Häuser, Miete abholen“. Entscheidungen 11.11. (immobilien.md 1): Immobilien und Einzelläden kaufbar, Ketten nicht; Geld wird abgeholt; Unterschlupf wie San Andreas; Mieter erst ohne Folgen. Einzelläden kauft man schon (betriebe.js). Neue Orte nur als Daten (zu verkaufende Wohnungen in bestehenden Wohnhäusern, Platzhalter-Schild). Zahlen nach Vorschlag, kippbar. Namen, Aussehen, Einrichten: nicht in diesem Paket.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Daten: Wohnungen und Mietshäuser",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-daten.json",
+       "enthaelt": [
+        "wohnungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Immobilien (Wohnung, Mietshaus, Miete abholen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/immobilien.js",
+       "enthaelt": [
+        "kaufe_haus",
+        "miete_abholen",
+        "unterschlupfe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Node-Test Wohnung mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7",
+        "Gegenproben 49 von 49"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test Mietshaus mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/mietshaus-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7",
+        "Gegenproben 33 von 33"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Sprungpunkte in der Probe-Spieldatei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A5 – Wohnung kaufen",
+        "Test: A5 – Mietshaus kaufen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-immobilien-ab.md",
+       "enthaelt": [
+        "Zweite Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: art/karte3/immobilien-daten.json aus tools/karte3/immobilien_daten.py (21 Wohnungen in bestehenden Wohnhäusern, 14 Mietshäuser mit Haushalten der Wirtschaft); Miete aus wirtschaft.miete_hh(H), nicht geschätzt.",
+    "f2": "Annahmen im Bauzettel vor dem Bau geprüft: Wohnhäuser und Haushalte vorhanden, Unterschlupfe der Polizei als Liste in polizei2, Miete der Haushalte monatlich in haus_monat.",
+    "f3": "Ursachen an ihrer Stelle behoben: doppelter Kauf-/Verkaufscode zu _kauf/_verkauf zusammengelegt (Fassung 3), Haus ohne Haushalt → nicht_moeglich, Kürzung beim Verkauf aus dem Topf.",
+    "f4": "test/k3-immobilien.cjs und k3-mietshaus.cjs vor dem Kern, Ausgangswert „Kern fehlt“ (art/karte3/immobilien-ausgangswert.txt, mietshaus-ausgangswert.txt); 49 und 33 Gegenproben, Gesamtwelt mit 5.",
+    "f5": "Sicht der Figur: Zettel A5 in der Probe-Spieldatei (Wohnung, Fach, Mietfach, Preis); Sprungpunkte „Test: A5 – Wohnung kaufen …“ und „Test: A5 – Mietshaus kaufen …“, im Ladetest abgegangen.",
+    "f6": "Kleinster Schritt: neuer Kern immobilien.js, Haken in polizei2.js (unterschlupfe) und wirtschaft.js (vermieter) an markierten Stellen AUSBAU-A; Hauptspieldatei unverändert."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst",
+     "regel": "Am Ende Kurzstand, Sperre frei, Hochladen und ls-remote-Vergleich, erst dann den nächsten Lauf starten."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Der Kern führt nur Zahlen und Besitz im Zustand (zustand(), Prüfsumme); keine Figur-Daten je Person; Gleichlauf geprüft."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent mit der Vorlage; jeder Befund als Fehler behoben und im Bauzettel Abschnitt 6 vermerkt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Schild „ZU VERKAUFEN“ an der Hauswand; kaufen, verkaufen (60 %); Miete je Spielstunde, Auszahlung alle 4 Stunden",
+     "regel": "Verkauf zu 60 % des gezahlten Preises (REGELN.verkauf 0.60); Miete monatlich über den Haushalt (A5b), Abholen vor Ort; Schild als Platzhalter."
+    },
+    "docs/plan/immobilien.md": {
+     "zitat": "Legale Miete holt man selbst ab; später stellt man Leute dafür ein.",
+     "regel": "Miete sammelt sich im Mietfach des Hauses und wird nur vor Ort abgeholt (miete_abholen, Nähe 5 m); Leute dafür später."
+    }
+   }
   }
  ]
 }

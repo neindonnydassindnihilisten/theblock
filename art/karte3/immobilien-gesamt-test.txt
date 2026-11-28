@@ -2,8 +2,10 @@
 ✔ GI2 Fahndung der echten Polizei
 ✔ GI3 Wohnung als Unterschlupf
 ✔ GI4 Gleichlauf
-  rot GI3 Unterschlüpfe nicht verbunden – 3 von 4 (rot: GI3)
-  rot GI2 Fahndung nicht verbunden – 3 von 4 (rot: GI2)
-  rot GI3 drinnen nicht verbunden – 3 von 4 (rot: GI3)
-  rot GI1 Immobilien melden sich nicht an – 3 von 4 (rot: GI1)
-ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 4 von 4
+✔ GI5 Mietshaus: Miete der echten Wirtschaft
+  rot GI3 Unterschlüpfe nicht verbunden – 4 von 5 (rot: GI3)
+  rot GI2 Fahndung nicht verbunden – 4 von 5 (rot: GI2)
+  rot GI3 drinnen nicht verbunden – 4 von 5 (rot: GI3)
+  rot GI5 Vermieter nicht verbunden – 4 von 5 (rot: GI5)
+  rot GI1 Immobilien melden sich nicht an – 4 von 5 (rot: GI1)
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 5 von 5

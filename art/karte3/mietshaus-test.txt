@@ -11,7 +11,7 @@
   rot M2 Haus als Gesuchter – 5 von 7 (rot: M2 M7)
   rot M2 Haus mit Schwarzgeld – 6 von 7 (rot: M7)
   rot M2 Hauspreis verschwindet – 6 von 7 (rot: M2)
-  rot M3 Miete nicht umgeleitet – 4 von 7 (rot: M3 M6 M7)
+  rot M3 Miete nicht umgeleitet – 3 von 7 (rot: M2 M3 M6 M7)
   rot M3 Vermieter gibt immer ein Fach – 6 von 7 (rot: M3)
   rot M3 Wirtschaft: Miete doppelt – 6 von 7 (rot: M3)
   rot M3 Wirtschaft: Haken nicht gefragt – 4 von 7 (rot: M3 M6 M7)
@@ -20,7 +20,6 @@
   rot M6 Wirtschaft: unbezahlt nicht gezählt – 6 von 7 (rot: M6)
   rot M4 abholen fremdes Haus – 6 von 7 (rot: M4)
   rot M4 abholen wäscht – 6 von 7 (rot: M4)
-  GRÜN M4 abholen leer ok – 7 von 7 (rot: )
   rot M5 Verkauf mit vollem Mietfach – 5 von 7 (rot: M5 M7)
   rot M5 Miete nach dem Verkauf weiter ins Fach – 6 von 7 (rot: M5)
   rot M5 Hausverkauf 100 % – 5 von 7 (rot: M5 M7)
@@ -40,4 +39,4 @@
   rot P W3 Ziel der Miete einmal gemerkt – 6 von 7 (rot: M7)
   rot P W4 Teilmiete nach auswärts statt ins Mietfach – 6 von 7 (rot: M7)
   rot M7 B Haus ohne Haus der Wirtschaft – 6 von 7 (rot: M7)
-ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 33 von 34
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 33 von 33

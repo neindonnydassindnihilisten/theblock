@@ -37,7 +37,7 @@ Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere S
 
 ## 5. Befehle
 - Probe der Spur: `AUSBAU_A=1 GAMEDESIGN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-a.html` (~50 s). Hauptspieldatei: dasselbe ohne `AUSBAU_A`/`GAMEDESIGN` mit `--aus <arb>/haupt.html`, dann `cmp <arb>/haupt.html dist/der-block-karte3.html`.
-- Prüfen: `node test/k3-<system>.cjs --ohne-gegenproben`; voller Lauf ohne Schalter (Gegenproben, je Mutation ein Kindprozess, 2 zugleich). **Speicher: 8 GB; ein Arbeit-Kind braucht 1,9 GB – höchstens EIN Gegenproben-Lauf und keine Seite zugleich, vorher `free -m` (LA9 d); Läufe über 2 Minuten im Hintergrund, Ergebnis aus der Log-Datei mit „EXIT“ lesen (F23).**
+- Prüfen: `node test/k3-<system>.cjs --ohne-gegenproben`; voller Lauf ohne Schalter (Gegenproben, je Mutation ein Kindprozess, 2 zugleich). **Speicher: 8 GB; ein Arbeit-Kind braucht 1,9 GB, ein Kleinkram-Kind 1,5 GB – höchstens EIN Gegenproben-Lauf und keine Seite zugleich, vorher `free -m` (LA9 d); Läufe über 2 Minuten im Hintergrund, Ergebnis aus der Log-Datei mit „EXIT“ lesen (F23).**
 - Ladetest aus einem Arbeitsordner: `cd <arb> && node /home/claude/theblock/test/k3-ausbau-a-welt.cjs`.
 - Vergleichs-Commits (F78): `git cat-file -t 3e4d052` usw.; sonst `git fetch --deepen=60 origin claude/ausbau-geld`.
 - Start: `python3 tools/start.py <system> <auftrag-id>`; Quellen: `python3 tools/quellencheck.py <system>` (ändert sich ausbau-1127.md, neu lesen, dann `--abgeglichen`); Abnahme: `python3 tools/abnahme.py`. Hochladen: `git -c push.negotiate=true push origin HEAD:claude/ausbau-geld`.

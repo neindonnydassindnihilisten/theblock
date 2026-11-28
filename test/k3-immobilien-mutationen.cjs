@@ -49,7 +49,7 @@ module.exports = [
   ["P V14 herausnehmen ignoriert wie", K, "[[\"this.g.buche(this.fach(id), 'sp:bar', b, 'versteck', { wie })\", \"this.g.buche(this.fach(id), 'sp:bar', b, 'versteck', { wie: 'schwarz_zuerst' })\"]]", ''],
   ["P V15 hier() ohne Naehe", K, "[[\"if (d <= this.R.nah_m && d < bd)\", \"if (d < bd)\"]]", ''],
   ["P V16 ohne Spieler Abstand 0", K, "[[\": Infinity; }\", \": 0; }\"]]", ''],
-  ["P V17 drinnen-Pruefung nach der Auszahlung", K, "[[\"      if (this.drin() === id) return this._nein('drinnen');\\n\", \"\"], [\"return this._nein('kein_geld');\", \"return this._nein('kein_geld');\\n      if (this.drin() === id) return this._nein('drinnen');\"]]", ''],
+  ["P V17 drinnen-Pruefung nach der Auszahlung", K, "[[\"      if (this.drin() === id) return this._nein('drinnen');\\n\", \"\"], [\"return this._nein('kein_geld');\", \"return this._nein('kein_geld');\\n      if (this.drin() === X.id) return this._nein('drinnen');\"]]", ''],
   ["P V18 pruefe() blind", K, "let f = 0, v = 0; for (const X of this.wohnungen.values()) if (X.eigen !== (X.gezahlt_pf > 0)) f++;", "let f = 0, v = 0; for (const X of this.wohnungen.values()) if (false) f++;"],
   ["P V19 zuletzt mit Bar-Anteil statt Preis", K, "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };", "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: ausBar };"],
 ];
