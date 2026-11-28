@@ -209,5 +209,35 @@
     A.pakete.push('A6');
     A.a6 = { wa, W, zettel: () => text6(), meldung: () => m6, sorte: s => { if (s) sorte = s; return sorte; }, naechster };
   }
+  // ---------- Paket A6b: Labor in der eigenen Wohnung (Lauf 8, Auftrag 2026-11-28-2309-ausbau-a, Bauzettel docs/plan/bauzettel-ware-ab.md Abschnitt 7) ----------
+  // Kern src/k3/labor.js; benutzt die Immobilien (A5a) und die Tasche der Ware (A6a) dieser Probe; Gewahrsam über Polizei II. Zettel und Knöpfe: Platzhalter.
+  if (A.a5 && A.a6 && window.K3 && window.K3.Labor3) {
+    const { Labor } = window.K3.Labor3, W = A.a5.W, im = A.a5.im, wa = A.a6.wa, dm = window.K3.Geld3.dm, Q = p2 && p2.Q, stufe = () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0);
+    const la = new Labor({ immobilien: im, ware: wa, geld: gd.g, fahndung: stufe, gewahrsam: () => !!(Q && Q.gewahrsam),
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('labor', 'folgen', la); la.verbinde(W);
+    const G7 = gruppe('Ausbau A6b (Probe): Labor'); let m7 = '';
+    const GRUND = { nicht_moeglich: 'hier ist keine Wohnung', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', nicht_deine: 'die Wohnung gehört dir nicht (erst kaufen, A5)', schicht: 'nur in Wohnungen der Schicht arm oder einfach',
+      schon_eins: 'du hast schon ein Labor (höchstens eins)', unbekannt: 'unbekannte Sorte', gesucht: 'gesucht – kein Einrichten', zu_weit: 'zu weit weg (höchstens 5 m an der Haustür)', kein_geld: 'nicht genug Bargeld (45 000 DM)',
+      kein_labor: 'hier ist kein Labor von dir', leer: 'das Lager ist leer', tasche_voll: 'die Tasche ist voll (höchstens 30 Stück)' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:330px;bottom:200px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'laborzettel'; document.body.appendChild(zl);
+    const uhr = s => { const m = Math.ceil(s / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' Spielstunden'; };
+    const text7 = () => { const L = la.labor, X = im.hier(), z = ['[Labor – Platzhalter]'];
+      if (L) { const n = la.naechstes_s(), S = wa.R.sorten[L.sorte]; z.push('Labor in Wohnung ' + L.wohnung + ': ' + (S ? S.name : L.sorte) + ', Lager ' + la.lager() + ' von ' + la.R.lager_max + (n === null ? ' (voll – wartet)' : ' · nächstes Stück in ' + uhr(n))); }
+      else if (X && X.eigen) z.push('Wohnung ' + X.id + ' (' + X.s + '): ' + (la.R.schichten.includes(X.s) ? 'Labor einrichten möglich (' + dm(la.R.kosten_pf) + ' bar, Sorte wie im Zettel „Ware“)' : 'kein Labor in dieser Schicht'));
+      else if (!m7) return null;
+      if (m7) z.push(m7); return z.join('\n'); };
+    const zeichne7 = () => { const t = text7(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; };
+    G7.knopf('Labor einrichten (Wohnung hier)', () => { const X = im.hier(); if (!X) { m7 = 'Einrichten: keine Wohnung bis 5 m'; return zeichne7(); } const r = la.einrichte(X.id, A.a6.sorte());
+      m7 = 'Einrichten (' + X.id + '): ' + (r.ok ? 'ok (' + dm(r.pf) + ', ' + wa.R.sorten[r.sorte].name + ')' : GRUND[r.grund] || r.grund); zeichne7(); });
+    G7.knopf('Labor abholen', () => { const X = im.hier(); if (!X) { m7 = 'Abholen: keine Wohnung bis 5 m'; return zeichne7(); } const r = la.abhole(X.id);
+      m7 = 'Abholen (' + X.id + '): ' + (r.ok ? r.n + ' Stück in die Tasche, ' + r.rest + ' bleiben im Lager' : GRUND[r.grund] || r.grund); zeichne7(); });
+    G7.knopf('2 Spielstunden vorspulen', () => { W.uhr.t += la.R.takt_s; m7 = '2 Spielstunden vorgespult'; zeichne7(); });
+    G7.knopf('50 000 DM bar (Entwickler)', () => { gd.g.schoepfe('sp:bar', 5000000, 's', 'entwickler'); m7 = '50 000 DM bar gebucht (Entwickler)'; zeichne7(); });
+    setInterval(zeichne7, 250); window.__ausbauA6bZeichne = zeichne7;
+    A.pakete.push('A6b');
+    A.a6b = { la, W, zettel: () => text7(), meldung: () => m7 };
+  }
   window.__ausbauA = () => A;
 })();

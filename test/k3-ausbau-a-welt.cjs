@@ -305,6 +305,26 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         if (!r.gewahrsam || r.tasche_nach !== 0 || r.beschl !== r.tasche - r.stueck || !(r.beschl > 0)) f.push('A6 Festnahme: ' + JSON.stringify(r));
         if (Object.values(r.geld).some(v => v) || Object.values(r.ware).some(v => v)) f.push('A6 Prüfungen: ' + JSON.stringify([r.geld, r.ware]));
         await p.screenshot({ path: 'ausbau_a6.png' }); } }
+    // ================= Lauf 8: Paket A6b Labor – über die Knöpfe des Textes: Konto, Wohnung kaufen, Bargeld, einrichten, 2 × 2 Spielstunden vorspulen, abholen, verkaufen =================
+    await neuLaden();
+    const da6b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da6b || !da6b.includes('A6b')) f.push('Ausbau A6b fehlt in der Seite (window.__ausbauA, Paket A6b)');
+    else { const pl = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === 'Test: A6b – Labor in der eigenen Wohnung'));
+      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6b – Labor in der eigenen Wohnung');
+      else { const r = await p.evaluate(([i, kKonto, kKauf, kBar, kEin, kVor, kAb, kVerk]) => { const A = window.__ausbauA(), la = A.a6b.la, im = A.a5.im, wa = A.a6.wa, g = window.__geld().g, aus = {};
+          __sprung(i); __schritt(0.05, 6); const X = im.hier(); aus.hier = X && X.id; aus.schicht = X && X.s; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' ');
+          if (!X) return aus;
+          eval(kKonto); eval(kKauf); aus.eigen = im.eigen(X.id); eval(kBar); const b0 = g.stand('sp:bar'), v0 = b0.s + b0.w; eval(kEin); aus.ein = A.a6b.meldung(); const b1 = g.stand('sp:bar'); aus.kosten = v0 - b1.s - b1.w;
+          aus.labor = la.labor && la.labor.wohnung; eval(kVor); __schritt(0.05, 2); eval(kVor); __schritt(0.05, 2); aus.lager = la.lager(); const t0 = wa.in_tasche(); eval(kAb); aus.ab = A.a6b.meldung(); aus.tasche = wa.in_tasche() - t0;
+          window.__ausbauA6bZeichne(); const z = document.getElementById('laborzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#laborzettel').length;
+          eval(kVerk); __schritt(0.05, 2); aus.verk = A.a5.meldung(); aus.nach = la.labor; aus.geld = g.pruefe(); aus.pruefe = la.pruefe(); return aus; },
+          [pl[0], knopf('200 000 DM sauber aufs Konto (Entwickler)'), knopf('Wohnung kaufen'), knopf('50 000 DM bar (Entwickler)'), knopf('Labor einrichten (Wohnung hier)'), knopf('2 Spielstunden vorspulen'), knopf('Labor abholen'), knopf('Wohnung verkaufen (60 %)')]);
+        console.log('A6b:', JSON.stringify(r));
+        if (!r.hier || !r.text || !['arm', 'einfach'].includes(r.schicht)) f.push('A6b: Sprungpunkt steht nicht an der genannten Wohnung (arm oder einfach) ' + JSON.stringify(r));
+        else if (!r.eigen || !/Einrichten .*: ok \(45\.000,00 DM/.test(r.ein) || r.kosten !== 4500000 || r.labor !== r.hier) f.push('A6b Einrichten: ' + JSON.stringify(r));
+        else if (r.lager !== 2 || !/2 Stück in die Tasche, 0 bleiben/.test(r.ab) || r.tasche !== 2 || r.ids !== 1 || !/Lager 0 von 12/.test(r.zettel || '')) f.push('A6b Herstellen und Abholen: ' + JSON.stringify(r));
+        else if (!/Verkaufen .*: ok/.test(r.verk) || r.nach !== null || Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A6b Verkauf: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a6b.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
