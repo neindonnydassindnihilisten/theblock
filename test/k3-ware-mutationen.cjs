@@ -61,7 +61,8 @@ module.exports = [
   ['M55 Sperre je Läufernummer statt je Person', K, "const wer = K.id ? String(K.id) : 'n' + nr,", "const wer = 'n' + nr,"],
   ['M56 nach einem Raub trotzdem Geld', K, 'const T = K.leer ? null : this.g.stand(K.topf),', 'const T = this.g.stand(K.topf),'],
   ['M57 im Unterschlupf ticken', K, "if (this.drin()) return this._nein('drinnen');", ''],
-  ['M58 sinkender Zähler ist eine Festnahme', K, 'if (f > this.fest0) {', 'if (f !== this.fest0) {'],
+  // M58 (Fassung 2 des Tests): „f !== fest0“ statt „f > fest0“ kann nichts ändern, weil die Zeile davor einen sinkenden Zähler schon übernimmt (F72 a) – verfälscht wird diese Zeile
+  ['M58 sinkender Zähler wird nicht Grundstand', K, 'if (f < this.fest0) this.fest0 = f;', ''],
   ['M59 Kunde aus Leute II: Benannte aus dem Haushalt', K, "topf: r.neu ? 'hh:' + r.haus : 'p:' + r.id,", "topf: 'hh:' + r.haus,"],
   ['M60 Kunde aus Leute II: leer_bis vergessen', K, 'leer: r.leer_bis > t', 'leer: false'],
   ['M61 Kunde aus Leute II: Ort mit Versatz', K, 'const p = m && N2.lage0 ? N2.lage0(m) : { x: q.x, y: q.y },', 'const p = { x: q.x, y: q.y },'],

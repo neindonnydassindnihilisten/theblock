@@ -1,16 +1,18 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-28T17:52:51+01:00",
- "herzschlag": "2026-11-28T18:46:12+01:00",
- "auftrag": "2026-11-28-1536-ausbau-a",
- "paket": "A6 Ware und Ticken (angefangen)",
+ "herzschlag": "2026-11-28T19:09:11+01:00",
+ "auftrag": "2026-11-28-1753-ausbau-a",
+ "paket": "A6a Ware und Ticken (fertig)",
  "erledigt": [
   "A1",
   "A2",
   "A3",
   "A4",
-  "A5"
+  "A5",
+  "A6a"
  ],
- "notiz": "Lauf 6 (Opus 5.5) ab 2026-11-28T17:52:51+01:00: A6 Ware und Ticken. Lauf 5 (Opus 5.5, 13:34–17:31): A3, A4, A5 fertig, A2 abgeschlossen (130/130). Stand und Messwerte: docs/plan/kurzstand-a.md Fassung 5. Lauf 4: Sperre von Lauf 3 verwaist, ohne Arbeit (Nutzungslimit). Nächster Lauf: A6 Ware und Ticken (A7 wartet auf B1–B4 der Spur B).",
- "naechstes_paket": "A6 Ware und Ticken"
+ "notiz": "Lauf 6 (Opus 5.5, 17:52–19:09): A6a fertig (Prüfung 11/11, Gegenproben 80/80, Gesamtwelt 6/6 mit 10/10, zweiter Prüfer 27 Befunde eingearbeitet, Ladetest ok). Quellen-Check „ware“ offen (Bestätigung gesperrt, nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 6. Nächster Lauf: A6b Labor (A7 wartet auf B1–B4 der Spur B). Lauf 5 (13:34–17:31): A3–A5 fertig.",
+ "naechstes_paket": "A6b Labor in der eigenen Wohnung",
+ "ende": "2026-11-28T19:09:11+01:00"
 }

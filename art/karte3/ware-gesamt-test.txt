@@ -1,0 +1,17 @@
+✔ GW1 Ware in der Gesamtwelt
+✔ GW2 Leute und Polizei sehen das Ticken
+✔ GW3 Festnahme und Gewahrsam
+✔ GW4 im eigenen Auto
+✔ GW5 Ruf
+✔ GW6 Gleichlauf
+  rot GW3 Festnahmen nicht verbunden – 5 von 6 (rot: GW3)
+  rot GW3 Gewahrsam nicht verbunden – 5 von 6 (rot: GW3)
+  rot GW4 Auto zählt nicht – 5 von 6 (rot: GW4)
+  rot GW1 Läufer nicht verbunden – 3 von 6 (rot: GW1 GW2 GW5)
+  rot GW1 Kunde ohne Haushalt – 3 von 6 (rot: GW1 GW2 GW5)
+  rot GW1 Kunde mit eigener Schicht (immer einfach) – 5 von 6 (rot: GW1)
+  rot GW4 nur das Auto zählt – 5 von 6 (rot: GW4)
+  rot GW3 Polizei II zählt ihre eigene Ware – 5 von 6 (rot: GW3)
+  rot GW5 Aufstieg nicht übergeben – 5 von 6 (rot: GW5)
+  rot GW1 Ware meldet sich nicht an – 5 von 6 (rot: GW3)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 10 von 10

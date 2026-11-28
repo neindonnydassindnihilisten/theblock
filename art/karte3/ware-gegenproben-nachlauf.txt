@@ -1,0 +1,8 @@
+Nachlauf der Gegenproben test/k3-ware.cjs (28.11.2026, 19:04, Lauf 6, Auftrag 2026-11-28-1753-ausbau-a)
+Voller Lauf (Kern Fassung 2, Test vor den Lücken-Fällen): 76 von 80 (art/karte3/ware-test.txt).
+Die 4 nicht erkannten: M58 (kann so nichts ändern, F72 a – ersetzt durch „sinkender Zähler wird nicht Grundstand“), M72, M74, M75 (Lücken der Prüfung) – Fälle in W11 ergänzt, Prüfung ohne Mutation 11 von 11, dann einzeln:
+  M58: ROT: W11 ERGEBNIS: 10 von 11 Prüfungen 
+  M72: ROT: W11 ERGEBNIS: 10 von 11 Prüfungen 
+  M74: ROT: W11 ERGEBNIS: 10 von 11 Prüfungen 
+  M75: ROT: W11 ERGEBNIS: 10 von 11 Prüfungen 
+Damit 80 von 80 (76 im vollen Lauf, 4 nach den Lücken-Fällen einzeln).

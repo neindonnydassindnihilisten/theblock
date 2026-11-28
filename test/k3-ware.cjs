@@ -311,8 +311,16 @@ const W11 = {};
   fall('L Prüfsumme sieht Ruf-Tag, Grundstand, Zähler', () => { const T = neu(); const q0 = T.W.pruefsumme(); T.k.ruf_tag += 3; const q1 = T.W.pruefsumme(); T.k.ruf_tag -= 3; T.k.fest0 += 1; const q2 = T.W.pruefsumme(); T.k.fest0 -= 1; T.k.z.abgelehnt++; const q3 = T.W.pruefsumme(); T.k.z.abgelehnt--;
     if (q1 === q0 || q2 === q0 || q3 === q0) f.push('Prüfsumme ' + JSON.stringify([q0, q1, q2, q3])); });
   fall('L Selbstprüfung: Ruf über dem Deckel, halbe Stück', () => { const T = neu(); T.k.ruf_heute = SOLL.ruf_tag + 1; const a = T.k.pruefe(); T.k.ruf_heute = 0; T.k.tasche.w5 = 1.5; const b = T.k.pruefe(); T.k.tasche.w5 = 0; if (nul(a) || nul(b)) f.push('pruefe ' + JSON.stringify([a, b])); });
-  fall('L Aufräumen der Gefragten (größter Fall) behält heute', () => { const T = neu(), tag = Math.floor(T.W.uhr.t / TAG); for (let i = 0; i < SOLL.gefragt_max; i++) T.k.gefragt.set('alt' + i, tag - 1);
-    const { q } = bis_kauf(T, 'einfach', 'w2'); const n = T.k.gefragt.size, b = T.k.ticke(q.nr, 'w2'); if (n > 50 || b.grund !== 'schon_gefragt') f.push('nach dem Aufräumen ' + n + ' Einträge, derselbe Läufer: ' + JSON.stringify(b)); });
+  fall('L Aufräumen der Gefragten (größter Fall) behält heute', () => { const T = neu(), tag = Math.floor(T.W.uhr.t / TAG); const A = L(T, 'einfach', { i: 1 }), a = T.k.ticke(A.nr, 'w2');
+    for (let i = 0; i < SOLL.gefragt_max; i++) T.k.gefragt.set('alt' + i, tag - 1);
+    const B = L(T, 'einfach', { i: 2 }); T.k.ticke(B.nr, 'w2'); const n = T.k.gefragt.size, b = T.k.ticke(A.nr, 'w2');
+    if (a.grund === 'keine_ware' || n !== 2 || b.grund !== 'schon_gefragt') f.push('heute gefragt, ' + SOLL.gefragt_max + ' von gestern, Aufräumen: ' + n + ' Einträge (2), der erste noch einmal: ' + JSON.stringify(b)); });
+  fall('L Ruf-Deckel am Abend (18–24 Uhr ein Tag)', () => { const T = welt({ aufstieg: true }); sek(T.W, 2); geld(T, 5000); einkauf(T, 'w2', 25); bis(T.W, 1, 17, 55);
+    for (let k = 0; k < 2; k++) bis_kauf(T, 'einfach', 'w2'); bis(T.W, 1, 20); for (let k = 0; k < 3; k++) bis_kauf(T, 'einfach', 'w2');
+    if (T.au.ruf !== 3) f.push('2 Verkäufe um 17:55, 3 um 20 Uhr: Ruf ' + T.au.ruf + ' statt 3'); });
+  fall('L Ablehnung hängt an der Saat', () => { const nein = saat => { const T = welt({ saat }); sek(T.W, 2); geld(T, 20000); einkauf(T, 'w2', 30); const o = [];
+      for (let i = 0; i < 60; i++) { if (tasche(T) < 4) einkauf(T, 'w2', 20); const q = { nr: 70000 + i, x: T.W.spieler.x + 1, y: T.W.spieler.y, haus: HAUS.einfach[i] }; T.L.push(q); o.push(T.k.ticke(q.nr, 'w2').grund === 'lehnt_ab' ? 1 : 0); } return o.join(''); };
+    const a = nein(1), b = nein(2); if (a === b || !/1/.test(a)) f.push('Ablehnungen Saat 1 / 2: ' + a + ' / ' + b); });
   pruef(PRUEF[10], !f.length, Object.entries(W11).map(([n, ok]) => (ok ? '✔ ' : '✗ ') + n).join(' · ') + fehlerAus(f));
   if (A_.includes('--ausgangswert')) fs.writeFileSync(path.join(ROOT, 'art/karte3/ware-ausgangswert-lauf6.txt'), 'Ausgangswert W11 am Kern Fassung 1 (Lauf 6, ' + path.relative(ROOT, KERN) + '):\n' + Object.entries(W11).map(([n, ok]) => (ok ? '  grün ' : '  ROT  ') + n).join('\n') + '\n' + f.join('\n') + '\n');
 }

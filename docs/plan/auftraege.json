@@ -27059,8 +27059,169 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Fragerunde 27.11.: Umfang „Unterwelt: Ware und Ticken“ angekreuzt; Plan A6 „Hehler, Straßenpreis, Kunden, Labor“. Sorten nur als Platzhalter, Zahlen nach Vorschlag aus preise.json und erfahrungen.md, kippbar. Namen, Sprüche, Aussehen: nicht in diesem Paket.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ware-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel mit Quellen, Annahmen, Verbindungsplan und Befunden des zweiten Prüfers",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ware-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## 3. Verbindungsplan",
+        "## 6. Befunde des zweiten Prüfers"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern Ware (Hehler, Tasche, Ticken, Festnahme, Kunde aus Leute II)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/ware.js",
+       "enthaelt": [
+        "kaufe(id, sorte, n)",
+        "ticke(nr, sorte)",
+        "kunde_aus_npc2",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Node-Test mit Gegenproben (voller Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ware-test.txt",
+       "enthaelt": [
+        "Gegenproben 76 von 80"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Gegenproben nach den Lücken-Fällen einzeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ware-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "Damit 80 von 80"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Befunde des zweiten Prüfers am alten Kern einzeln rot (F79)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ware-ausgangswert-lauf6.txt",
+       "enthaelt": [
+        "ROT  B1",
+        "ROT  B8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Gesamtwelt mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ware-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkte in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A6 – Beim Hehler kaufen",
+        "Test: A6 – Ticken am Markt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Art „ticken“ in Leute I (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/npc.js",
+       "enthaelt": [
+        "ticken: { hoeren: 0, sehen: 20"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (Läden der Arten pfandhaus, spielhalle, wettbuero, hafenkneipe = 5 Hehler; 3 371 Häuser mit Schicht arm 100 / einfach 2 986 / wohlhabend 285 und Topf hh:<Haus>), daten/preise.json „ware“ (9 Spannen je Stück), erfahrung-altes-spiel.json KLASSE (nein, ware für 4 Schichten).",
+    "f2": "Annahmen im Bauzettel vor dem Bau geprüft: kein Laden „hehler“ in Karte 3, Haushalts-Töpfe und Schicht, Raub in npc2.js aus hh:/p:, Polizei hört Verbrechen aus ARTEN mit Schwere-Vorgabe 1, Senke „auswaerts“ in geld.js, aufstieg.gib('ticken') +1.",
+    "f3": "Ursachen an ihrer Stelle: zwei Wahrheiten (Haushalt des Kunden, Ware bei der Festnahme) durch eine gemeinsame Funktion kunde_aus_npc2 und den Haken ware_in_tasche beseitigt, nicht doppelt gerechnet; Prüfungslücken durch Fälle, nicht durch gelockerte Grenzen (F56).",
+    "f4": "test/k3-ware.cjs und k3-ware-gesamt.cjs vor Kern bzw. Verknüpfung; Ausgangswerte art/karte3/ware-ausgangswert.txt („Kern fehlt“), ware-gesamt-ausgangswert.txt (0 von 6 am alten Zusammenbau), ware-ausgangswert-lauf6.txt (Befunde am Kern Fassung 1 rot).",
+    "f5": "Sicht der Figur: Zettel „Ware“ links in der Probe-Spieldatei der Spur (Tasche, Hehler hier, Läufer bis 3 m, letzter Verkauf); Sprungpunkte „Test: A6 – Beim Hehler kaufen“ und „Test: A6 – Ticken am Markt“, im Ladetest abgegangen (Kauf, zwei Verkäufe an echten Läufern, Festnahme leert die Tasche).",
+    "f6": "Kleinster Schritt: neuer Kern ware.js, Art ticken in npc.js, Haken ware_in_tasche in polizei2.js, Anmeldung in gesamt.js – alle an markierten Stellen AUSBAU-A; Hauptspieldatei, fahren.js, verkehr.js, Motor unverändert; Labor (A6b) eigener Schritt."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst",
+     "regel": "Am Ende Kurzstand, Sperre frei, Hochladen und ls-remote-Vergleich, erst dann den nächsten Lauf starten."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Ereignisse „ticken“ werden in den Prüfungen erst nach einem weiteren Schritt gezählt; Geld und Ruf hängen nicht an Ereignissen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; 27 Befunde als Fehler eingearbeitet (Bauzettel Abschnitt 6)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Kunde nimmt 1 bis 3 Stück zu schwankendem Straßenpreis, ein Viertel will nicht; bei den Reichen bringt es mehr, dort lehnen aber mehr ab",
+     "regel": "Menge 1–3 gleich verteilt, Preis in der Spanne × Faktor der Schicht, Ablehnung nach Schicht (Mittel um ein Viertel)."
+    }
+   }
   }
  ]
 }
