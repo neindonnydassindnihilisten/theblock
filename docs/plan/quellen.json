@@ -413,8 +413,16 @@
     "docs/plan/bauzettel-leben-ab.md"
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 28.11.2026, 02:12 (Ausbau-Lauf 3 der Spur C, Paket C2 Nahkampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
-   "stand": {},
-   "abgeglichen": null
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-leben-ab.md": "479d08921b1d"
+   },
+   "abgeglichen": "2026-11-28"
   }
  },
  "eintraege": [

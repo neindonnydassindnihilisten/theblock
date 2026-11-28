@@ -26909,8 +26909,18 @@
     {
      "nr": 2,
      "text": "C2: Verbindungsplan und Bauzettel Nahkampf mit Quellen und Annahmen",
-     "status": "offen",
-     "fehlt": "noch nicht geschrieben"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nahkampf-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
