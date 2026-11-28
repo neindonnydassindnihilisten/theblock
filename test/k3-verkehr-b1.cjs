@@ -12,6 +12,9 @@
 // Kopie des Netzes (F71) – Ausnahme V8/V9: viele kurze Szenen in einer Welt, vor jeder Szene werden alle Wagen entfernt (die Szenen ändern sonst nichts an der Welt).
 // Gegenproben: test/k3-verkehr-b1-mutationen.cjs – je Zeile eine verfälschte Kopie von verkehr.js, im selben Modus (F73), zählt nur, wenn der Kern lädt (F68).
 // Seit Fassung 3 nennt jede Gegenprobe die Prüfungen, die sie fangen sollen; nur diese laufen für sie (sonst liefe jede der rund 75 Mutationen alle 13 Prüfungen, gut 5 Minuten je Stück).
+// Fassung 4 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): nach dem zweiten Prüfer B1b–B1d (19 Befunde) vor dem Kern neu gefasst – V10 im Kurzmodus, V13 mit enger Grenze
+// „zu streng“, eigener Liste der stehenden Wagen, Taxi und Lieferwagen, Zähler am stehenden Taxi; V14 Prüfnetze (test/k3-pruefnetz.cjs); V15 Regel 18 nicht an Rot.
+// Ausgangswert: art/karte3/ausbau-b/b1e-ausgangswert.txt.
 // Aufruf: node test/k3-verkehr-b1.cjs [--ohne-gegenproben] [--kurz] [--nur V1,V8]      intern: --kerne <ordner> --mutation
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -21,7 +24,8 @@ const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const ALLE = ['V1 Erzeugen an der Sichtkante', 'V2 Entfernen an der Sichtkante (Blase)', 'V3 Letzter Ausweg an der Sichtkante (Regel 18)', 'V4 Langlauf: ganzer Wagen nie im Blick erschienen oder verschwunden',
   'V5 Gleichlauf', 'V6 Draufsicht: Kreis statt Kegel', 'V7 Umriss des Wagens (Kern gegen eigene Rechnung)', 'V8 Linksabbieger und Heck langer Wagen', 'V9 Heck folgt dem gefahrenen Weg', 'V10 Hintermann und Heck langer Wagen', 'V11 Zähler des Kerns und geparkte Wagen',
-  'V12 Lange Wagen neben dem Nachbarbogen (Vortritt, genaue Freigabe)', 'V13 Lkw an der Ecke und geparkte Wagen'];
+  'V12 Lange Wagen neben dem Nachbarbogen (Vortritt, genaue Freigabe)', 'V13 Lkw und geparkte Wagen (Parkverbot an Knicken)',
+  'V14 Prüfnetze: Nachbarbögen, Kette kurzer Linien, später Konfliktpunkt', 'V15 Letzter Ausweg nicht an der roten Ampel'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -79,10 +83,11 @@ const SOLL = {
   c_nah: 3.6, c_jedes: KURZ ? 40 : 10, c_jedes_fern: KURZ ? 400 : 100, c_jedes_bus: KURZ ? 12 : 3, c_jedes_bahn: KURZ ? 4 : 1, c_rand: 0.25, c_raster: 0.5, c_warte: -0.5, c_abstand: 7, c_strom_max: 8, c_strom_min: 6,
   c_frei_s: 1.0, c_vor_max: 2, c_szene_s: 120, c_szenen_min: KURZ ? 100 : 400, c_frei_nah_min: KURZ ? 10 : 40, c_eng_min: KURZ ? 8 : 30,
   // V13 (B1d): Lkw 7,5 m (verkehr.js LAENGE.gross, lieferwagen.js lkw). Eigene Rechnung der überstrichenen Plätze: ein 7,5-m-Kasten in Schritten von 0,25 m längs jeder Spur und
-  // jedes Bogens der Stadt. „Nicht zu streng“: jeder Platz, den der Kern sperrt, wird von einem rundum 0,1 m größeren Kasten überstrichen (die Plätze liegen 2,17–2,22 m neben der
-  // Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei – mehr Zugabe würde ganze Straßen sperren). Szenen: der Lkw fährt die ganze Zufahrt-Spur und den Bogen – an jedem
+  // jedes Bogens der Stadt. „Nicht zu streng“: jeder Platz, den der Kern sperrt, wird von einem rundum 0,05 m größeren Kasten überstrichen (die Plätze liegen 2,17–2,22 m neben der
+  // Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei – mehr Zugabe würde ganze Straßen sperren; Fassung 4: vorher 0,1 m, eine Zugabe von 9 cm im Kern blieb grün – Befund 14 des
+  // zweiten Prüfers B1b–B1d. Der Kern nimmt 4 cm für die Näherung der Kurven durch Linien). Szenen: der Lkw fährt die ganze Zufahrt-Spur und den Bogen – an jedem
   // wievielten Bogen und dazu an einem Bogen hinter jedem überstrichenen Platz.
-  p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.1, p_szene_s: 180, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
+  p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.05, p_szene_s: 180, p_lauf_s: KURZ ? 40 : 120, p_orte: KURZ ? 2 : 4, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
 };
 
 // ---------- Daten: das Objekt D der Probe-Spieldatei (F58) ----------
@@ -504,7 +509,9 @@ if (will('V10')) {
     if (V.z.zusammenstoss && !stoss) e.falsch++; if (stoss && !V.z.zusammenstoss) e.kern++;
     if (!xDurch || !fDurch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(k + ', Bogen ' + j + ': ' + (!fDurch ? 'F' : '') + (!xDurch ? 'X' : '') + ' nach ' + SOLL.k_szene_s + ' s nicht durch'); }
   };
-  for (let j = 0; j < N0.boegen.length; j += SOLL.n_jedes) for (const L of SOLL.n_laengen) for (const art of ['gleich', 'anders']) eine(j, L, art);
+  // Fassung 4 (Befund 12 des zweiten Prüfers B1b–B1d: im Kurzmodus war V10 am unveränderten Kern rot – „Fall leer: 12 m“): der Bus ist nur an wenigen Bögen länger als der Bogen,
+  // darum für ihn jeder Bogen (die übrigen fallen in eine() ohne Rechnung heraus), für die Bahn jeder n_jedes-te
+  for (let j = 0; j < N0.boegen.length; j++) for (const L of SOLL.n_laengen) if (L < 18 || j % SOLL.n_jedes === 0) for (const art of ['gleich', 'anders']) eine(j, L, art);
   const sum = k => Object.values(z).reduce((s, e) => s + e[k], 0);
   if (szenen < SOLL.n_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.n_szenen_min + ')');
   // jede Art mit der Bahn (18,1 m); der Bus (12 m) ist nur an wenigen Bögen länger als der Bogen – für ihn genügt eine Art
@@ -665,6 +672,8 @@ if (will('V13')) {
   const R0 = streift_t(0), R1 = streift_t(SOLL.p_rand);
   for (const p of N0.parken) V.belegt.set(p.id, 'fest');
   const gesperrt = new Set(N0.parken.filter(p => V.belegt.get(p.id) !== 'fest').map(p => p.id));
+  // Fassung 4 (Befund 15): die Szenen zählen Streifer gegen die eigene Liste der Plätze, auf denen ein Wagen steht – nicht gegen die Belegung des Kerns während der Szene
+  const steht_t = new Set(N0.parken.filter(p => !gesperrt.has(p.id)).map(p => p.id));
   const fehlt = [...R0.keys()].filter(id => !gesperrt.has(id)), zuviel = [...gesperrt].filter(id => !R1.has(id));
   // Abstand eines Platzes vom nächsten Ende seiner Richtung (Meter längs der Spur)
   const rlen = r => laenge_von('S' + r + '_' + N0.richtungen[r].spuren[0].i), ecke = id => { const p = PID.get(id); return Math.min(p.s, rlen(p.richtung) - p.s); };
@@ -684,7 +693,7 @@ if (will('V13')) {
     for (let s = 0; s < SOLL.p_szene_s * 30 && !durch; s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V);
       const xi = B.segs.indexOf(X.seg); if (!V.autos.includes(X)) { durch = true; break; } if (xi < 0 || (xi === 2 && X.d > SOLL.p_laenge + 6)) durch = true;
       const k = kasten_t(X, SOLL.p_laenge, T.spur.von(X));
-      for (const p of park_nah(k.x, k.y)) if (V.belegt.get(p.id) === 'fest' && trifft(k, kasten_p(p))) { streift = true; beruehrt.add(p.id); } }
+      for (const p of park_nah(k.x, k.y)) if (steht_t.has(p.id) && trifft(k, kasten_p(p))) { streift = true; beruehrt.add(p.id); } }
     if (streift) { mit++; if (bsp.length < 5) bsp.push('Bogen ' + j + ' (' + B.b.art + ', Knoten ' + B.b.knoten + ')'); }
     if (streift && !V.z.streift_geparkt) kernFehlt++; if (!streift && V.z.streift_geparkt) kernFalsch++; if (!durch) haengt++;
     if (process.env.B1_DBG && !durch) { V.darf(X, V.seg.get(X.seg)); console.log('DBG13 hängt Bogen', j, B.segs.join('>'), 'L', B.L.map(x => x.toFixed(0)).join('/'), 'X', X.seg, X.d.toFixed(1), 'v', X.v.toFixed(1), 'wartet', X.warten.toFixed(0), 'grund', V.grund, 'weg', X.weg.join(',')); }
@@ -718,11 +727,232 @@ if (will('V13')) {
       const VN = new V3.Verkehr(N2, {}); VN.belegt.set(p1.id, 'fest'); VN.belegt.set(p2.id, 'fest');
       const a1 = VN.belegt.get(p1.id) === 'fest', a2 = VN.belegt.get(p2.id) === 'fest'; folgt = (a1 ? 'Platz auf der Spur angenommen' : 'Platz auf der Spur gesperrt') + ', ' + (a2 ? 'Platz 3 m weiter außen angenommen' : 'Platz 3 m weiter außen gesperrt');
       if (a1) f.push('geändertes Netz: ein Platz mitten auf der Spur (' + p1.id + ') nimmt einen geparkten Wagen an'); if (!a2) f.push('geändertes Netz: ein Platz 3 m weiter außen (' + p2.id + ') bleibt gesperrt'); } }
+  // (e) Fassung 4 (Befund 8): Kerne mit eigenen Plätzen – Taxi (Stände, Ziele, Halt am Rand) und Lieferwagen (Plätze vor dem Laden) – wählen keinen überstrichenen Platz.
+  // Erst die Listen, aus denen sie wählen (alle Läden der Wirtschaft, alle Plätze des Taxis); dann ein Lauf der Gesamtwelt wie in der Probe an mehreren Orten: kein Platz, den ein Kern
+  // markiert, und kein Parkziel eines Kern-Wagens liegt auf einem überstrichenen Platz. (f) Steht doch ein Taxi auf so einem Platz (ein Aufrufer markiert ihn), zählt der Kern den Streifer.
+  let kerne = 'nicht gelaufen', zaehlt = 'nicht gelaufen';
+  try {
+    const lade = n => require(path.join(DIR, n + '.js'));
+    const M = { K3, G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3, FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
+      P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') }, GS = lade('gesamt');
+    const T0 = GS.baue(M, JSON.parse(DSTR), { saat: 116, start: 10 * 3600, sichtbar: () => false });
+    const listeT = new Set((T0.TX.plaetze || []).map(p => p.id).concat(...(T0.TX.staende || []).map(s => s.plaetze))), listeL = new Set();
+    for (const L of T0.Wi.laeden.values()) for (const k of T0.Lw.kandidaten(L)) for (const p of k) listeL.add(p.id);
+    const inT = [...listeT].filter(id => R0.has(id)), inL = [...listeL].filter(id => R0.has(id));
+    if (!listeT.size || !listeL.size) f.push('Fall leer: Taxi ' + listeT.size + ', Lieferwagen ' + listeL.size + ' Plätze zur Wahl');
+    if (inT.length) f.push('Taxi wählt aus ' + inT.length + ' überstrichenen Plätzen (z. B. ' + inT.slice(0, 3).join(', ') + ')'); if (inL.length) f.push('Lieferwagen wählt aus ' + inL.length + ' überstrichenen Plätzen (z. B. ' + inL.slice(0, 3).join(', ') + ')');
+    // Lauf: an den Orten mit den meisten überstrichenen Plätzen der Listen von Taxi oder Lieferwagen (aus der Liste ohne Verbot gerechnet: alle Plätze mit Abstand zur Ecke)
+    const orte = []; { const G_ = new Map(); for (const id of R0.keys()) { const p = PID.get(id), k = Math.floor(p.x / 200) + ',' + Math.floor(p.y / 200); G_.set(k, (G_.get(k) || []).concat([p])); }
+      for (const L of [...G_.values()].sort((a, b) => b.length - a.length).slice(0, SOLL.p_orte)) orte.push([L[0].x, L[0].y]); }
+    let marken = 0, ziele = 0; const auf = new Set();
+    // Marken der Kerne, an denen ein Wagen steht oder stehen wird: 'taxi', 'taxistand', 'liefer' (nicht 'oepnv' – das Halteverbot des Busses, dort steht keiner); alle halbe Sekunde
+    // in der ganzen Belegung nachgesehen
+    const sieh = VK => { for (const [id, v] of VK.belegt) if (typeof v === 'string' && v !== 'fest' && v !== 'oepnv') { marken++; if (R0.has(id)) auf.add(id + ' (' + v + ')'); } for (const a of VK.autos) if (a.typ && a.parkziel) { ziele++; if (R0.has(a.parkziel)) auf.add(a.parkziel + ' (Ziel ' + a.typ + ')'); } };
+    for (const [x, y] of orte) { const T = GS.baue(M, JSON.parse(DSTR), { saat: 117, start: 10 * 3600, spieler: { x, y, blick: 0 } }); sieh(T.V);
+      for (let s = 0; s < SOLL.p_lauf_s * 30; s++) { T.W.schritt(); if (s % 15 === 0) sieh(T.V); } }
+    if (!marken || !ziele) f.push('Fall leer: im Lauf ' + marken + ' Marken der Kerne, ' + ziele + ' Parkziele von Kern-Wagen');
+    if (auf.size) f.push('im Lauf ' + auf.size + ' überstrichene Plätze von Kernen belegt: ' + [...auf].slice(0, 4).join(', '));
+    kerne = 'Taxi ' + listeT.size + ' Plätze zur Wahl (überstrichen ' + inT.length + '), Lieferwagen ' + listeL.size + ' (' + inL.length + '); Lauf an ' + orte.length + ' Orten zu ' + SOLL.p_lauf_s + ' s: ' + marken + ' Marken, ' + ziele + ' Parkziele, auf überstrichenen Plätzen ' + auf.size;
+    // (f)
+    let n = 0, kz = 0;
+    for (const [id, wo] of [...R0].slice(0, 8)) { const b = wo[0] === 'B' ? N0.boegen[+wo.slice(1)] : N0.boegen.find(x => spurId(x.von) === wo); if (!b) continue; const B = bahn_t(b.id); if (B.L[0] < 16 || B.L[2] < 20) continue;
+      leere(T); V.hindernisse = []; const alt = V.belegt.get(id); V.belegt.delete(id); Map.prototype.set.call(V.belegt, id, 'taxi');
+      const X = setze(T, B.segs[0], SOLL.p_laenge + 0.5, { v: 4, klasse: 'gross', laenge: SOLL.p_laenge, weg: [b.id], wunsch: 0.8 }); let streift = false;
+      for (let s = 0; s < SOLL.p_szene_s * 30 && V.autos.includes(X); s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V); if (!V.autos.includes(X)) break; if (trifft(kasten_t(X, SOLL.p_laenge, T.spur.von(X)), kasten_p(PID.get(id)))) streift = true;
+        const xi = B.segs.indexOf(X.seg); if (xi < 0 || (xi === 2 && X.d > SOLL.p_laenge + 6)) break; }
+      if (streift) { n++; if (V.z.streift_geparkt) kz++; } V.belegt.delete(id); if (alt !== undefined) Map.prototype.set.call(V.belegt, id, alt); }
+    if (!n) f.push('Fall leer: (f) in keiner Szene streifte der Lkw das Taxi'); if (kz < n) f.push((n - kz) + ' von ' + n + ' Streifern an einem stehenden Taxi zählt der Kern nicht');
+    zaehlt = n + ' Szenen mit Taxi auf überstrichenem Platz, vom Kern gezählt ' + kz;
+  } catch (e) { f.push('(e)/(f) Fehler: ' + e.message); }
   const inBogen = [...R0.values()].filter(w => w[0] === 'B').length;
   const t = 'eigene Rechnung: ' + R0.size + ' von ' + N0.parken.length + ' Plätzen überstrichen (' + (100 * R0.size / N0.parken.length).toFixed(1) + ' %; ' + inBogen + ' davon erst im Bogen, ' + (R0.size - inBogen) + ' an Knicken der Spur; mit ' + SOLL.p_rand + ' m Zugabe ' + R1.size +
     '), gesperrt ' + gesperrt.size + ' (fehlt ' + fehlt.length + ', zu streng ' + zuviel.length + '); ' + szenen + ' Szenen mit Lkw (' + gezielt + ' gezielt): Streifer in ' + mit + ', vom Kern nicht gezählt ' + kernFehlt + ', falsch gezählt ' + kernFalsch +
-    ', hängt ' + haengt + '; Einparken ' + fahrten + ' Fahrten: Ziel überstrichen ' + auf + ', trotz Verbot ' + trotz + ', ohne Ziel ' + ohne + '; geändertes Netz: ' + folgt;
+    ', hängt ' + haengt + '; Einparken ' + fahrten + ' Fahrten: Ziel überstrichen ' + auf + ', trotz Verbot ' + trotz + ', ohne Ziel ' + ohne + '; geändertes Netz: ' + folgt + '; Kerne: ' + kerne + '; Taxi am Platz: ' + zaehlt;
   pruef(P_('V13'), !f.length, f.length ? f.concat([t]) : [t]);
+}
+
+// ================= V14 Prüfnetze: Stellen, die die Karte nicht oder kaum hat (Fassung 4, Lauf 5, 28.11.2026; Befunde 11, 13, 16 des zweiten Prüfers B1b–B1d) =================
+// Auf Karte 3 berührt ein Lkw an keinem Paar von Nachbarbögen den anderen Wagen, kein Bogen der Bahnlinien hängt an Stummelspuren unter 18,1 m, und kein Konfliktpunkt liegt
+// so spät im Bogen, dass ein 7,5-m-Heck ihn nach dem Verlassen noch deckt – dort blieben Fehlervarianten des zweiten Prüfers grün (P01, P03, P05–P09, P11, P16). Darum gebaute Netze
+// im Format des Spurnetzes (test/k3-pruefnetz.cjs), Lage und Kästen in eigener Rechnung wie oben. Jede Szene prüft zuerst, dass sie den Fall enthält.
+const PN = require(path.join(ROOT, 'test/k3-pruefnetz.cjs'));
+Object.assign(SOLL, {
+  // N1 Doppel-Linksabbieger: zwei Spuren biegen nebeneinander ab, Linien 2,6 m auseinander (eng; Radius innen 5 m, außen 7,6 m; die innere Haltelinie 4 m zurückgesetzt, wie bei
+  // versetzten Haltelinien üblich). Ein langer Wagen außen schneidet mit seiner Sehne in den inneren Bogen – gerechnet (eigene Kästen): Lkw mit der Nase bei 5,0–14,5 m, Bus bei
+  // 4,0–20,0 m des äußeren Wegs (Bogen 11,9 m), also auch noch mit der Nase hinter dem Bogen; den Wartenden an der inneren Linie berührt keiner. Bahn nicht (keine Doppelabbieger
+  // auf Bahnlinien). Strom: 6 Pkw innen, 7 m von Nase zu Nase.
+  // „vor“: höchstens 2 Wagen des Stroms fahren vor dem Langen (wie V12, Regel 24/25). Halt: ein Hindernis hält einen Wagen 10 s lang an der gewählten Stelle. Szene höchstens 120 s.
+  q_ri: 5, q_ro: 7.6, q_lead: 4, q_laengen: [7.5, 12], q_strom: 6, q_abstand: 7, q_halt_s: 10, q_szene_s: 120, q_vor_max: 2,
+  // Hindernis: der Wagen hält mit der Nase 4,45 m vor dessen Mitte (gemessen 28.11. auf gerader Spur: 0,55 / 3,55 / 5,53 / 10,57 m bei 5 / 8 / 10 / 15 m), ±1 m
+  q_hvor: 4.45,
+  // Störer: ein stehender Pkw 1,4 m außerhalb der äußeren Linie bei 6,9 m und 8,5 m des äußeren Bogens (in keinem Bogen, nicht in der Ausfahrt) – er sperrt nur über den Freiraum G12.
+  // Vortritt nur bei G13 (Befund 11): solange den Langen nur der Störer aufhält, fährt der Strom wie ohne den Langen (höchstens 1 Wagen weniger in den 10 s).
+  // Der Störer steht 20 s (an diesem Knoten fährt der Strom wegen G4 „Kreuzung freihalten“ nur einen Wagen je rund 6 s in den Bogen – gemessen 28.11.)
+  q_stoer_aus: 1.4, q_stoer_s: [6.9, 8.5], q_strom_tol: 1, q_stoer_dauer: 20,
+  // N2 Kette: Dreiviertelkreis mit 30 m Radius aus Richtungen zu 2,5 m und Bögen zu 0,5 m, davor und danach 60 m gerade; das Heck des Kerns liegt höchstens 5 cm neben dem eigenen
+  k2_r: 30, k2_spur: 2.5, k2_bogen: 0.5, k2_laengen: [12, 18.1], k2_schritte_min: 300,
+  // N3 später Konfliktpunkt: gerader Bogen 8 m, ein Querbogen kreuzt ihn bei 7 m; der Lange hält (Hindernis in der Ausfahrt) mit dem Heck bei 5 m und bei 1,5 m im Bogen
+  k3_bogen: 8, k3_punkt: 7, k3_heck: [5, 1.5], k3_laengen: [7.5, 12], k3_szene_s: 60
+});
+// eigene Geometrie zu einem Netz (wie linie_von, punkt_rueck, kasten_t, bahn_t oben, aber nicht an N0 gebunden)
+function geo(N) {
+  const L = new Map(), lin = id => { let P = L.get(id); if (P) return P; let p; if (id[0] === 'B') p = N.boegen[+id.slice(1)].p; else { const [r, i] = id.slice(1).split('_').map(Number); p = N.richtungen[r].spuren.find(s => s.i === i).p; } P = { p, l: PN.laenge(p) }; L.set(id, P); return P; };
+  const len = id => lin(id).l, pk = (id, d) => punkt(lin(id).p, d);
+  const rueck = (segs, d) => { let i = 0; while (d < 0 && i + 1 < segs.length) { i++; d += len(segs[i]); } return pk(segs[i], d); };
+  const kasten = (z, l, segs) => { const n = pk(z.seg, z.d), h = rueck(segs || [z.seg], z.d - l); return { x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2, hb: SOLL.breite(l) / 2, n, h }; };
+  const bahn = bid => { const b = N.boegen[bid], segs = [spurId(b.von), 'B' + bid, spurId(b.nach)], Ls = segs.map(len);
+    return { b, segs, L: Ls, pos: s => s < 0 ? pk(segs[0], Math.max(0, Ls[0] + s)) : s <= Ls[1] ? pk(segs[1], s) : pk(segs[2], Math.min(Ls[2], s - Ls[1])) }; };
+  const kb = (B, s, l, rand = 0) => { const n = B.pos(s), h = B.pos(s - l); return { x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2 + rand, hb: SOLL.breite(l) / 2 + rand }; };
+  return { lin, len, pk, rueck, kasten, bahn, kb };
+}
+// eigene Spur je Wagen wie Spur oben, mit längerem Gedächtnis (Kette)
+class SpurL { constructor(max) { this.m = new Map(); this.max = max; }
+  sieh(V) { for (const a of V.autos) { const t = this.m.get(a); if (!t) this.m.set(a, [a.seg]); else if (t[0] !== a.seg) { if (t[0][0] === 'S' && a.seg[0] === 'S') t[0] = a.seg; else { t.unshift(a.seg); if (t.length > this.max) t.pop(); } } } }
+  von(a) { return this.m.get(a) || [a.seg]; } }
+function netzwelt(N, saat, o = {}) { const w = new K3.Welt({ saat }); w.uhr.stelle(12); Object.assign(w.spieler, { x: -5000, y: -5000, blick: 0, tempo: 0 });
+  const V = new V3.Verkehr(N, { sichtbar: o.sicht || (() => true), neuesZiel: a => { a.weg = []; a.ziel = null; } }); w.melde_an('verkehr', 'verkehr', V); V.zufall = w.zufall.strang('wunsch');
+  return { w, V, N, G: geo(N), spur: new SpurL(o.gedaechtnis || 8) }; }
+const lauf1 = T => { T.spur.sieh(T.V); T.w.schritt(); T.spur.sieh(T.V); };
+const leereN = T => { for (const a of [...T.V.autos]) T.V.entferne(a); T.V.hindernisse = []; T.V.z.zusammenstoss = 0; T.V.stoesse = []; };
+const setzeN = (T, seg, d, o) => { const a = T.V.neu(seg, d, o); if (a && o.laenge) LEN.set(a, o.laenge); return a; };
+
+function netz1() { const { kreis, gerade, verbinde } = PN, ri = SOLL.q_ri, ro = SOLL.q_ro, ld = SOLL.q_lead, rs = ro + SOLL.q_stoer_aus;
+  // Störer-Stummel: tangential an den Kreis rs, der stehende Pkw mit der Mitte genau dort
+  const stummel = s => { const w0 = -Math.PI / 2 + s / ro, c = [rs * Math.cos(w0), rs * Math.sin(w0)], t = [-Math.sin(w0), Math.cos(w0)]; return gerade([c[0] - t[0] * 4, c[1] - t[1] * 4], [c[0] + t[0] * 8, c[1] + t[1] * 8]); };
+  return PN.netz({ knoten: [{ art: 'kreuzung', regel: 'vorfahrt' }, { art: 'rand' }],
+    richtungen: [{ nach: 0, spuren: [gerade([-80, -ro], [0, -ro]), gerade([-80, -ri], [-ld, -ri])] }, { nach: 1, spuren: [gerade([ro, 0], [ro, 80]), gerade([ri, 0], [ri, 80])] }].concat(SOLL.q_stoer_s.map(s => ({ nach: 1, spuren: [stummel(s)] }))),
+    boegen: [{ knoten: 0, von: [0, 0], nach: [1, 0], art: 'links', p: kreis(0, 0, ro, -Math.PI / 2, 0) }, { knoten: 0, von: [0, 1], nach: [1, 1], art: 'links', p: verbinde(gerade([-ld, -ri], [0, -ri]), kreis(0, 0, ri, -Math.PI / 2, 0)) }] }); }
+function netz2() { const { kreis, gerade } = PN, R = SOLL.k2_r, ws = SOLL.k2_spur / R, wb = SOLL.k2_bogen / R, n = Math.floor(1.5 * Math.PI / (ws + wb));
+  const P = w => [R * Math.cos(w), R * Math.sin(w)], knoten = [], richtungen = [], boegen = [];
+  richtungen.push({ nach: 0, spuren: [gerade([R, -60], [R, -SOLL.k2_bogen])] }); knoten.push({ art: 'durch' });
+  boegen.push({ knoten: 0, von: [0, 0], nach: [1, 0], p: gerade([R, -SOLL.k2_bogen], P(0)) });
+  for (let k = 0; k < n; k++) { const w0 = k * (ws + wb); richtungen.push({ nach: k + 1, spuren: [kreis(0, 0, R, w0, w0 + ws)] }); knoten.push({ art: 'durch' }); boegen.push({ knoten: k + 1, von: [k + 1, 0], nach: [k + 2, 0], p: kreis(0, 0, R, w0 + ws, w0 + ws + wb) }); }
+  const we = n * (ws + wb), e = P(we), t = [-Math.sin(we), Math.cos(we)]; richtungen.push({ nach: n + 1, spuren: [gerade(e, [e[0] + t[0] * 60, e[1] + t[1] * 60])] }); knoten.push({ art: 'rand' });
+  return PN.netz({ knoten, richtungen, boegen }); }
+function netz3() { const { gerade } = PN, Lb = SOLL.k3_bogen, x = SOLL.k3_punkt;
+  return PN.netz({ knoten: [{ art: 'kreuzung', regel: 'vorfahrt' }, { art: 'rand' }],
+    richtungen: [{ nach: 0, spuren: [gerade([-60, 0], [0, 0])] }, { nach: 1, spuren: [gerade([Lb, 0], [Lb + 62, 0])] }, { nach: 0, spuren: [gerade([x, -64], [x, -4])] }, { nach: 1, spuren: [gerade([x, 4], [x, 64])] }],
+    boegen: [{ knoten: 0, von: [0, 0], nach: [1, 0], p: gerade([0, 0], [Lb, 0]), feinde: [[1, x, 4]] }, { knoten: 0, von: [2, 0], nach: [3, 0], p: gerade([x, -4], [x, 4]), feinde: [[0, 4, x]], weicht: [0] }] }); }
+
+if (will('V14')) {
+  const f = [], t = [];
+  // ---- N1: Doppel-Linksabbieger ----
+  { const N = netz1(), G = geo(N), O = G.bahn(0), I = G.bahn(1);
+    // wo berühren sich (eigene Kästen, ohne Zugabe)? Lange Nase sa auf O, kurze Nase sb auf I (sb < 0: wartet vor ihrer Linie)
+    const tr = (sa, L, sb) => trifft(G.kb(O, sa, L), G.kb(I, sb, 4.4));
+    const D = {}; for (const L of SOLL.q_laengen) { let bis = -1, warte = false, an = Infinity; for (let sa = 0; sa <= O.L[1] + L; sa += 0.25) for (let sb = -0.5; sb <= I.L[1] + 4.4; sb += 0.25) if (tr(sa, L, sb)) { if (sb <= 0) warte = true; bis = Math.max(bis, sa); an = Math.min(an, sa); }
+      D[L] = { bis, warte, an }; }
+    t.push('N1: ' + SOLL.q_laengen.map(L => L + ' m berührt ' + (D[L].bis < 0 ? 'nie' : 'mit der Nase bei ' + D[L].an.toFixed(1) + '–' + D[L].bis.toFixed(1) + ' m' + (D[L].warte ? ', auch den Wartenden' : ''))).join('; ') + ' (Bogen außen ' + O.L[1].toFixed(1) + ' m)');
+    for (const L of SOLL.q_laengen) { if (D[L].bis < 0) f.push('Fall leer: N1 ' + L + ' m berührt den inneren Bogen nie'); else if (D[L].warte) f.push('Fall falsch gebaut: N1 ' + L + ' m überstreicht den Wartenden'); else if (D[L].bis <= O.L[1]) f.push('Fall leer: N1 ' + L + ' m berührt nur, solange die Nase im Bogen ist (Nachlauf ungeprüft)'); }
+    const T = netzwelt(N, 141), V = T.V;
+    for (const L of SOLL.q_laengen) {
+      // eine Welt je Länge für a1 → a2 → a3 (so fragt a2 den Speicher von konflikt13 in der Gegenrichtung ab – Fehlervariante P03)
+      const W = netzwelt(N, 141 + L * 10), VW = W.V, E = { stoss: 0, haengt: 0, vor: 0, faelle: 0 };
+      const strom = (n, vorne) => { const r = []; for (let k = 0; k < n; k++) { const a = setzeN(W, I.segs[0], I.L[0] - 0.5 - k * SOLL.q_abstand - (vorne || 0), { v: 0, klasse: 'normal', weg: [1] }); if (a) r.push(a); } return r; };
+      // gemeinsamer Lauf: Zusammenstöße (eigene Kästen, alle Paare), wer 6 m hinter der Ausfahrt ist, fährt aus der Szene; Ergebnis: alle durch?
+      const lauf = (wagen, s_max, jeSchritt) => { for (let s = 0; s < s_max * 30; s++) { if (jeSchritt) jeSchritt(s); lauf1(W);
+          const da = wagen.filter(w => VW.autos.includes(w.a)); for (let i = 0; i < da.length; i++) for (let j = i + 1; j < da.length; j++) if (trifft(W.G.kasten(da[i].a, da[i].l, W.spur.von(da[i].a)), W.G.kasten(da[j].a, da[j].l, W.spur.von(da[j].a)))) { E.stoss++; return false; }
+          for (const w of da) { const tr_ = W.spur.von(w.a); if (w.a.seg[0] === 'S' && tr_.length >= 3 && w.a.d > w.l + 6) VW.entferne(w.a); }
+          if (!wagen.some(w => VW.autos.includes(w.a))) return true; } return false; };
+      // a1: Strom innen, der Lange kommt an die äußere Linie, sobald der erste im Bogen ist
+      { leereN(W); const S = strom(SOLL.q_strom); let ok = S.length === SOLL.q_strom; for (let s = 0; s < 150 && ok && S[0].seg !== I.segs[1]; s++) lauf1(W); ok = ok && S[0].seg === I.segs[1];
+        if (!ok) f.push('Fall leer: N1 a1 ' + L + ' m (Strom kam nicht in den Bogen)'); else { E.faelle++;
+          const X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }); let vor = 0, xDrin = false; const drin = new Set([S[0]]);
+          const durch = lauf(S.map(a => ({ a, l: 4.4 })).concat([{ a: X, l: L }]), SOLL.q_szene_s, () => { if (!xDrin && X.seg !== O.segs[0]) xDrin = true; for (const a of S) if (!drin.has(a) && a.seg !== I.segs[0]) { drin.add(a); if (!xDrin) vor++; } });
+          if (!durch) E.haengt++; E.vor = Math.max(E.vor, vor); if (vor > SOLL.q_vor_max) f.push('N1 a1 ' + L + ' m: ' + vor + ' Wagen des Stroms fahren vor dem wartenden Langen (Soll höchstens ' + SOLL.q_vor_max + ')'); } }
+      // a2: der Lange zuerst; er hält mit der Nase hinter dem Bogen, das Heck noch im Bogen und im Weg des Stroms, der an der inneren Linie wartet
+      { leereN(W); const nase = D[L].bis - 0.75, nAus = nase - O.L[1];
+        if (D[L].bis < 0 || nAus < 0.5 || nase - L > O.L[1]) f.push('Fall leer: N1 a2 ' + L + ' m (keine Haltestelle mit Heck im Bogen und Berührung)');
+        else { const X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }), S = strom(4); let halt = null, gehalten = false;
+          const durch = lauf([{ a: X, l: L }].concat(S.map(a => ({ a, l: 4.4 }))), SOLL.q_szene_s, s => {
+            if (halt === null && X.seg === O.segs[1]) { const H = W.G.pk(O.segs[2], nAus + SOLL.q_hvor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; halt = s; }
+            if (halt !== null && s - halt === SOLL.q_halt_s * 30) { VW.hindernisse = []; }
+            if (halt !== null && X.seg === O.segs[2] && X.v < 0.3 && Math.abs(X.d - nAus) < 1.0) gehalten = true; });
+          if (!gehalten) f.push('Fall leer: N1 a2 ' + L + ' m (der Lange hielt nicht hinter dem Bogen)'); else E.faelle++; if (!durch) E.haengt++; } }
+      // a3: ein Kurzer zuerst; er hält im inneren Bogen (Hindernis in der inneren Ausfahrt), der Lange kommt an die äußere Linie
+      { leereN(W); const S = strom(1), A = S[0]; let halt = null, gehalten = false, X = null; const nAus = 1.0;
+        const wagen = [{ a: A, l: 4.4 }];
+        const durch = lauf(wagen, SOLL.q_szene_s, s => {
+          if (halt === null && A.seg === I.segs[1]) { const H = W.G.pk(I.segs[2], nAus + SOLL.q_hvor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; halt = s; }
+          if (halt !== null && !X && A.v < 0.3 && A.seg === I.segs[2] && Math.abs(A.d - nAus) < 1.0) { gehalten = true; X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }); wagen.push({ a: X, l: L }); }
+          if (halt !== null && s - halt === SOLL.q_halt_s * 30) VW.hindernisse = []; });
+        if (!gehalten) f.push('Fall leer: N1 a3 ' + L + ' m (der Kurze hielt nicht)'); else E.faelle++; if (!durch) E.haengt++; }
+      if (E.stoss) f.push('N1 ' + L + ' m: ' + E.stoss + ' Szenen mit Zusammenstoß (eigene Kästen)'); if (E.haengt) f.push('N1 ' + L + ' m: ' + E.haengt + ' Szenen nicht alle durch in ' + SOLL.q_szene_s + ' s');
+      t.push('N1 ' + L + ' m: ' + E.faelle + ' Szenen, Zusammenstöße ' + E.stoss + ', hängt ' + E.haengt + ', höchstens ' + E.vor + ' Wagen des Stroms vor dem Langen');
+    }
+    // a4: Vortritt nur bei G13 – der Lkw wartet auf den Störer (G12) bei 6,9 m; der Strom fährt in diesen 20 s wie ohne ihn. a5: ein Pkw wartet auf den Störer bei 8,5 m (G12 bis 12 m)
+    for (const [art, si, L] of [['a4', 0, 7.5], ['a4', 0, 12], ['a5', 1, 4.4]]) {
+      const W = netzwelt(N, 151 + si + L, {}), VW = W.V, Sseg = 'S' + (2 + si) + '_0';
+      const stoer = () => { const a = setzeN(W, Sseg, 6.2, { v: 0, klasse: 'normal', weg: [] }); const H = W.G.pk(Sseg, 10.4); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; return a; };
+      const szene = mitX => { leereN(W); const St = stoer(), S = art === 'a4' ? Array.from({ length: SOLL.q_strom }, (_, k) => setzeN(W, I.segs[0], I.L[0] - 0.5 - k * SOLL.q_abstand, { v: 0, klasse: 'normal', weg: [1] })) : [];
+        for (let s = 0; s < 150 && S.length && S[0].seg !== I.segs[1]; s++) lauf1(W);
+        const X = mitX ? setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: L > 6 ? 'gross' : 'normal', laenge: L, weg: [0] }) : null;
+        let rein = 0, stoss = false, wartetG12 = 0, xDurch = !X; const t0 = 0;
+        for (let s = 0; s < 60 * 30; s++) {
+          if (s === SOLL.q_stoer_dauer * 30) { VW.entferne(St); VW.hindernisse = []; }
+          const vor = S.map(a => a.seg); lauf1(W); if (s < SOLL.q_stoer_dauer * 30) S.forEach((a, i) => { if (vor[i] === I.segs[0] && a.seg === I.segs[1]) rein++; });
+          if (X && s < SOLL.q_stoer_dauer * 30) { if (X.seg === O.segs[0] && X.frei === null) { VW.darf(X, VW.seg.get(X.seg)); if (VW.grund === 'G12') wartetG12++; } }
+          const alle = (X ? [{ a: X, l: L }] : []).concat(S.map(a => ({ a, l: 4.4 })), VW.autos.includes(St) ? [{ a: St, l: 4.4 }] : []).filter(w => VW.autos.includes(w.a));
+          for (let i = 0; i < alle.length && !stoss; i++) for (let j = i + 1; j < alle.length; j++) if (trifft(W.G.kasten(alle[i].a, alle[i].l, W.spur.von(alle[i].a)), W.G.kasten(alle[j].a, alle[j].l, W.spur.von(alle[j].a)))) { stoss = true; break; }
+          for (const w of alle) if (w.a !== St && w.a.seg[0] === 'S' && W.spur.von(w.a).length >= 3 && w.a.d > w.l + 6) VW.entferne(w.a);
+          
+          if (X && !VW.autos.includes(X)) xDurch = true; if (xDurch && !S.some(a => VW.autos.includes(a))) break; }
+        return { rein, stoss, wartetG12, durch: xDurch && !S.some(a => VW.autos.includes(a)) }; };
+      const r0 = szene(false), r1 = szene(true), wo = art + ' ' + L + ' m';
+      if (!r1.wartetG12) f.push('Fall leer: N1 ' + wo + ' (der Störer hielt den Wagen nie über G12 auf)');
+      if (r1.stoss) f.push('N1 ' + wo + ': Zusammenstoß (eigene Kästen) – der Wagen fuhr in den Störer oder den Strom'); if (!r1.durch) f.push('N1 ' + wo + ': nach 60 s nicht alle durch');
+      if (art === 'a4') { if (r0.rein < 2) f.push('Fall leer: N1 ' + wo + ' (ohne den Langen nur ' + r0.rein + ' Wagen des Stroms in ' + SOLL.q_stoer_dauer + ' s)');
+        if (r1.rein < r0.rein - SOLL.q_strom_tol) f.push('N1 ' + wo + ': der Strom steht, während der Lange nur auf den Störer wartet (G12 gibt Vortritt): ' + r1.rein + ' statt ' + r0.rein + ' Wagen in ' + SOLL.q_stoer_dauer + ' s'); }
+      t.push('N1 ' + wo + ': Strom in ' + SOLL.q_stoer_dauer + ' s ' + r1.rein + ' (ohne den Langen ' + r0.rein + '), wartet auf G12 ' + (r1.wartetG12 / 30).toFixed(1) + ' s, Zusammenstoß ' + (r1.stoss ? 'ja' : 'nein'));
+    }
+  }
+  // ---- N2: Kette kurzer Linien – das Heck liegt auf dem gefahrenen Weg, wie viele Linien es auch sind ----
+  { const N = netz2(), W = netzwelt(N, 142, { gedaechtnis: 200 }), VW = W.V, weg = N.boegen.map(b => b.id); let n = 0, schl = 0, bsp = '';
+    for (const L of SOLL.k2_laengen) { leereN(W); const X = setzeN(W, 'S0_0', 59, { v: 4, klasse: 'gross', laenge: L, weg: weg.slice(), wunsch: 0.8 }); if (!X) { f.push('Fall leer: N2 ' + L + ' m nicht gesetzt'); continue; }
+      for (let s = 0; s < 120 * 30 && VW.autos.includes(X); s++) { lauf1(W); if (s % 3 || X.seg === 'S0_0' || X.seg === 'S' + (N.richtungen.length - 1) + '_0') continue;
+        const v = vergleiche(VW.teile(X), W.G.kasten(X, L, W.spur.von(X))), ab = Math.max(v.aus, v.ecke); n++; if (ab > schl) { schl = ab; bsp = L + ' m auf ' + X.seg; } } }
+    if (n < SOLL.k2_schritte_min) f.push('Fall leer: N2 nur ' + n + ' Schritte auf der Kette'); if (schl > SOLL.kern_genau) f.push('N2 Kette: Kasten des Kerns bis ' + schl.toFixed(2) + ' m neben dem gefahrenen Weg (' + bsp + ')');
+    t.push('N2 Kette (' + (N.richtungen.length - 2) + ' Linien zu ' + SOLL.k2_spur + ' m): ' + n + ' Schritte, größte Abweichung ' + schl.toFixed(3) + ' m'); }
+  // ---- N3: später Konfliktpunkt – das Heck deckt ihn noch, wenn die Nase den Bogen verlassen hat ----
+  { const N = netz3(), W = netzwelt(N, 143), VW = W.V; let fa = 0;
+    for (const L of SOLL.k3_laengen) for (const h of SOLL.k3_heck) { leereN(W); const nAus = h + L - SOLL.k3_bogen; if (nAus < 0.5) continue;
+      const X = setzeN(W, 'S0_0', 50, { v: 4, klasse: 'gross', laenge: L, weg: [0], wunsch: 0.8 }); let A = null, halt = null, gehalten = false, stoss = false, durch = false;
+      for (let s = 0; s < SOLL.k3_szene_s * 30; s++) {
+        if (halt === null && X.seg === 'B0') { const H = W.G.pk('S1_0', nAus + SOLL.q_hvor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; halt = s; A = setzeN(W, 'S2_0', 59.5, { v: 0, klasse: 'normal', weg: [1] }); }
+        if (halt !== null && s - halt === SOLL.q_halt_s * 30) VW.hindernisse = [];
+        lauf1(W); if (X.seg === 'S1_0' && X.v < 0.3 && Math.abs(X.d - nAus) < 1.0) gehalten = true;
+        if (A && VW.autos.includes(A) && VW.autos.includes(X) && trifft(W.G.kasten(X, L, W.spur.von(X)), W.G.kasten(A, 4.4, W.spur.von(A)))) stoss = true;
+        for (const z of [X, A]) if (z && VW.autos.includes(z) && z.seg[0] === 'S' && W.spur.von(z).length >= 3 && z.d > LEN.get(z) + 6) VW.entferne(z);
+        if (A && !VW.autos.includes(X) && !VW.autos.includes(A)) { durch = true; break; } }
+      const wo = 'N3 ' + L + ' m, Heck bei ' + h + ' m';
+      if (!gehalten) f.push('Fall leer: ' + wo + ' (der Lange hielt nicht an der Stelle)'); else fa++;
+      if (stoss) f.push(wo + ': der Querverkehr fuhr in das Heck (eigene Kästen)'); if (!durch) f.push(wo + ': nach ' + SOLL.k3_szene_s + ' s nicht beide durch'); }
+    t.push('N3 später Konfliktpunkt: ' + fa + ' Szenen'); }
+  pruef(P_('V14'), !f.length, f.length ? f.concat([t.join(' | ')]) : [t.join(' | ')]);
+}
+
+// ================= V15 Letzter Ausweg nicht an der roten Ampel (Fassung 4; Befund 10 des zweiten Prüfers B1b–B1d) =================
+// verkehr.md Regel 18 nimmt Festgefahrene heraus; Warten an Rot ist kein Festfahren (re3-studie.md 5.2, R4: „nie an der roten Ampel“ – dort für die Blase). Eine Schlange von 4 Wagen
+// steht ungesehen 70 s an Rot (Umlauf 80 s, grün 10 s): keiner wird herausgenommen, alle kommen in den nächsten Grünphasen durch. Gegenstück: ein festgefahrener Wagen (Hindernis,
+// alle Ampeln grün) ist nach 45,0–46,5 s weg.
+Object.assign(SOLL, { r_umlauf: 80, r_gruen: 10, r_schlange: 4, r_szene_s: 260, r_weg_s: [45.0, 46.5] });
+if (will('V15')) {
+  const f = [], { gerade } = PN;
+  const N = PN.netz({ knoten: [{ art: 'kreuzung', regel: 'ampel' }, { art: 'rand' }], richtungen: [{ nach: 0, spuren: [gerade([-200, 0], [0, 0])] }, { nach: 1, spuren: [gerade([6, 0], [106, 0])] }],
+    boegen: [{ knoten: 0, von: [0, 0], nach: [1, 0], p: gerade([0, 0], [6, 0]) }], phasen: { 0: { umlauf: SOLL.r_umlauf, versatz: 0, phasen: [{ gruen: [0], von: 0, bis: SOLL.r_gruen }], gelb: 3 } } });
+  let rot_weg = 0, durch = false, stand = 0, weg_s = null;
+  { const W = netzwelt(N, 151, { sicht: () => false }), VW = W.V; while (VW.zeit < SOLL.r_gruen + 0.5) W.w.schritt();
+    const S = []; for (let k = 0; k < SOLL.r_schlange; k++) S.push(setzeN(W, 'S0_0', 199.5 - k * 7, { v: 0, klasse: 'normal', weg: [0] }));
+    for (let s = 0; s < SOLL.r_szene_s * 30; s++) { const da = S.filter(a => VW.autos.includes(a)).length, h0 = VW.z.entfernt_haengt; W.w.schritt();
+      if (VW.z.entfernt_haengt > h0) rot_weg += VW.z.entfernt_haengt - h0; if (VW.licht(0) === 'rot' && S[0].seg === 'S0_0' && S[0].v < 0.3) stand = Math.max(stand, VW.zeit);
+      for (const a of S) if (VW.autos.includes(a) && a.seg === 'S1_0' && a.d > 10) VW.entferne(a); if (!S.some(a => VW.autos.includes(a))) { durch = true; break; } } }
+  if (stand < SOLL.r_umlauf - 1) f.push('Fall leer: die Schlange stand nicht bis zum Ende der Rotphase (' + stand.toFixed(0) + ' s)');
+  if (rot_weg) f.push(rot_weg + ' Wagen an der roten Ampel als festgefahren herausgenommen (Regel 18 zählt das Warten an Rot)'); if (!durch && !rot_weg) f.push('nach ' + SOLL.r_szene_s + ' s nicht alle durch');
+  { const N2 = JSON.parse(JSON.stringify(N)); N2.phasen = {}; const W = netzwelt(N2, 152, { sicht: () => false }), VW = W.V, A = setzeN(W, 'S0_0', 150, { v: 0, klasse: 'normal', weg: [0] }), H = W.G.pk('S0_0', 154); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }];
+    for (let s = 0; s < 60 * 30; s++) { W.w.schritt(); if (!VW.autos.includes(A)) { weg_s = (s + 1) / 30; break; } } }
+  if (weg_s === null || weg_s < SOLL.r_weg_s[0] || weg_s > SOLL.r_weg_s[1]) f.push('festgefahren (kein Rot): ' + (weg_s === null ? 'nie herausgenommen (60 s)' : 'nach ' + weg_s.toFixed(1) + ' s herausgenommen') + ' statt nach ' + SOLL.r_weg_s.join('–') + ' s');
+  const t = 'Schlange von ' + SOLL.r_schlange + ' Wagen bis ' + stand.toFixed(0) + ' s an Rot: herausgenommen ' + rot_weg + ', alle durch ' + (durch ? 'ja' : 'nein') + '; festgefahren ohne Rot weg nach ' + (weg_s === null ? '–' : weg_s.toFixed(1) + ' s');
+  pruef(P_('V15'), !f.length, f.length ? f.concat([t]) : [t]);
 }
 
 // ---------- Ergebnis ----------
