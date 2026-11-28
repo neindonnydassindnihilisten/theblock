@@ -75,3 +75,15 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Die Zahlen und Rege
 - **Eigene Prüfung `test/k3-kleinkram-gesamt.cjs`** statt neuer Fälle in `k3-gesamt.cjs` (wie A2). Grund: Neues in neue Dateien (`ausbau-1127.md` 3.4).
 - **Vergleichsstände:** `npc.js` seit e3596b7 (Arten job_pfand, job_musik, job_tagelohn) in `k3-polizei`, `k3-polizei2`, `k3-gesamt`; in `k3-gesamt` dazu `arbeit.js` seit dcaab24 (A2 Fassung 2 – stand dort noch auf f2dd4c0) und `kleinkram.js` seit e3596b7.
 - **Quellen-Check kleinkram neu abgeglichen** (28.11., 13:36): einzige Änderung in den Quellen war der Nachtrag Abschnitt 5 in `ausbau-1127.md` (in diesem Lauf geschrieben und ganz gelesen).
+
+## Lauf 5 – Paket A4 Aufstieg: Ruf als Leiter (28.11.2026, 15:30; Bauzettel `bauzettel-aufstieg-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln im Bauzettel Abschnitt 4; hier, was dazukam.
+- **Zahlen des alten Spiels übernommen** (Überfall 2, Block 2, Taxi/Kurier/Ticken 1, Auftrag 3, Heist 10; Juwelier 12, Transporter 35, Bank 70). Grund: „Zahlen für Karte 3 neu“ – gemessen (R8): mit einem Überfall und einem Raub je Werktag Bank nach 28 Spieltagen; das passt zu „große Dinger am Ende der Leiter“, also nicht verstellt. Quelle: `erfahrungen.md` 8.
+- **„Block 2“ = erstes kassiertes Schutzgeld je Laden.** Grund: Karte 3 hat keine Blöcke als Revier (Crews sind Spur C); Fordern allein wäre zu billig (281 Läden).
+- **Raub an Passanten +1, höchstens 3 am Spieltag.** Grund: gab es im alten Spiel nicht; kleiner als ein Ladenüberfall; Deckel gegen Abgrasen am Markt.
+- **Derselbe Laden höchstens alle 7 Spieltage** (ab genau 7 wieder). Grund: wie die Vorsicht der Betriebe (`vorsicht_tage` 7); Abgrasen eines Ladens.
+- **Kein Verlust von Ruf.** Grund: „Leiter“; einfachste Regel – Frage an den Projektinhaber.
+- **Ruf aus Zählern und Ständen, nicht aus Ereignissen** (LA10), dafür eine markierte Stelle in `betriebe.js` (`kassiert_pf`). Grund: gemessen 651 verworfene Ereignisse nach einem Sprung über 8 Tage.
+- **Später angemeldeter Kern** (Spielstand, A11): vorhandene Zählerstände sind Grundstand, kein Ruf.
+- **Nach Pleite und neuem Pächter kein neuer Ruf fürs Schutzgeld desselben Ladens** („einmal je Laden“ wörtlich) – Frage an den Projektinhaber (Befund 8 des zweiten Prüfers).
+- **Heist-Ruf nur über `geschafft(ding)`**, nicht über `gib('heist')`. Grund: sonst zweimal.
