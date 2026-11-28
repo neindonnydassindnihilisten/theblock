@@ -3,6 +3,10 @@
 // wieder vor dem Kern (Regel 14, F27, F60, F73). Ausgangswerte: art/karte3/ausbau-b/b1a-ausgangswert.txt (Fassung 1), b1-f2-ausgangswert.txt (Fassung 2).
 // B1a: Blase und „letzter Ausweg“ (verkehr.md Regeln 11 und 18) fragen die Sicht am ganzen Wagen – dem Umriss seines Kastens –, auch beim Ausparken, in der Draufsicht und für lange Wagen.
 // B1b: Das Heck liegt auf dem gefahrenen Weg (nicht gerade nach hinten über die Kreuzung), und kein Linksabbieger fährt in das Heck eines langen Wagens, der den Bogen schon verlassen hat.
+// Fassung 3 (Lauf 3, 28.11.2026, Auftrag 2026-11-28-0158-ausbau-b): V12 (B1c) und V13 (B1d) vor dem Kern geschrieben, Ausgangswert art/karte3/ausbau-b/b1cd-ausgangswert.txt.
+// B1c: Ein langer Wagen wartet nicht auf jeden Wagen im Nachbarbogen (Freigabe G13 pauschal ab 3,6 m), sondern nur, wo sich die Kästen auf ihren Wegen wirklich berühren können –
+// und dann fährt, wer länger wartet (verkehr.md Regel 24), statt hinter einem ganzen Strom zu verhungern. B1d: Kein Lkw streift beim Abbiegen einen geparkten Wagen (verkehr.md Regel 10:
+// geparkt wird „nicht nahe an Kreuzungen“) – der Kern nimmt an den Stellen, die ein 7,5-m-Kasten überstreicht, keinen geparkten Wagen an.
 // Gemessen wird an der Welt selbst: Lage der Wagen aus dem Spurnetz mit eigener Rechnung (eigene Spur der durchfahrenen Linien, eigener Kasten, eigene Sicht wie k3sicht des Motors
 // in Schulter- und Ego-Sicht, dazu der Kreis der Draufsicht), Sollwerte nur aus der Tabelle SOLL (F66, F72). Daten = das Objekt D der Probe-Spieldatei (F58); jede Welt hat eine eigene
 // Kopie des Netzes (F71) – Ausnahme V8/V9: viele kurze Szenen in einer Welt, vor jeder Szene werden alle Wagen entfernt (die Szenen ändern sonst nichts an der Welt).
@@ -15,7 +19,8 @@ const A_ = process.argv, MUT = A_.includes('--mutation'), KURZ = A_.includes('--
 const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const ALLE = ['V1 Erzeugen an der Sichtkante', 'V2 Entfernen an der Sichtkante (Blase)', 'V3 Letzter Ausweg an der Sichtkante (Regel 18)', 'V4 Langlauf: ganzer Wagen nie im Blick erschienen oder verschwunden',
-  'V5 Gleichlauf', 'V6 Draufsicht: Kreis statt Kegel', 'V7 Umriss des Wagens (Kern gegen eigene Rechnung)', 'V8 Linksabbieger und Heck langer Wagen', 'V9 Heck folgt dem gefahrenen Weg', 'V10 Hintermann und Heck langer Wagen', 'V11 Zähler des Kerns und geparkte Wagen'];
+  'V5 Gleichlauf', 'V6 Draufsicht: Kreis statt Kegel', 'V7 Umriss des Wagens (Kern gegen eigene Rechnung)', 'V8 Linksabbieger und Heck langer Wagen', 'V9 Heck folgt dem gefahrenen Weg', 'V10 Hintermann und Heck langer Wagen', 'V11 Zähler des Kerns und geparkte Wagen',
+  'V12 Lange Wagen neben dem Nachbarbogen (Vortritt, genaue Freigabe)', 'V13 Lkw an der Ecke und geparkte Wagen'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -58,7 +63,24 @@ const SOLL = {
   // V9: jeder wievielte Bogen; Heck des Kerns höchstens 5 cm neben dem eigenen
   g_jedes: KURZ ? 120 : 40, g_schritte_min: KURZ ? 500 : 3000,
   // V10: jeder wievielte Bogen; der Lange hält so, dass sein Heck 1,5 m vor dem Ende seiner alten Spur liegt (geht nur an Bögen, die kürzer sind als er); der Hintermann startet 20 m hinter dem Heck
-  n_jedes: KURZ ? 20 : 5, n_laengen: [12, 18.1], n_heck: 1.5, n_abstand: 20, n_szenen_min: KURZ ? 40 : 200
+  n_jedes: KURZ ? 20 : 5, n_laengen: [12, 18.1], n_heck: 1.5, n_abstand: 20, n_szenen_min: KURZ ? 40 : 200,
+  // V12 (B1c): Paare von Bögen am selben Knoten mit anderer Zufahrt-Spur und anderer Ausfahrt-Spur, die keine Feinde sind (Feinde regelt die Freigabe G6–G9). „nah“ = Linien näher als
+  // 3,6 m (verkehr.js vor B1c, Freigabe G13: „Bogen daneben unter 3,6 m“ – dort sperrte jeder Wagen im Nachbarbogen einen langen Wagen und umgekehrt).
+  // Lange Wagen dort, wo sie im Spiel fahren (Wahl W6): Lkw 7,5 m überall, Bus 12 m auf den Bögen der Buslinien, Bahn 18,1 m auf den Bögen der Bahnlinien.
+  // Ob sich zwei Wagen auf ihren Wegen berühren können, rechnet der Test selbst (Kästen alle 0,5 m längs beider Wege, der kurze Wagen auch wartend an seiner Linie):
+  // „wartend“ = der Lange überstreicht einen Wagen, der an der Linie des Nachbarbogens wartet (darf es im Spiel nicht geben), „eng“ = Berührung nur im Bogen,
+  // „frei“ = auch mit 0,25 m Zugabe rundum an beiden Kästen keine, dazwischen „knapp“ (nur Zusammenstöße gewertet).
+  // Strom: Schlange kurzer Wagen im Nachbarbogen, 7 m von Nase zu Nase, mindestens 6; der Lange kommt an seine Linie, sobald der erste im Bogen ist.
+  // frei: der Strom hält den Langen höchstens 1,0 s länger auf als die leere Kreuzung. eng: höchstens 2 Wagen des Stroms fahren noch vor dem Langen in den Bogen
+  // (der eine mit Freigabe und einer dahinter; verkehr.md Regel 24 „fährt, wer am längsten wartet“, Regel 25). Alle sind nach 60 s durch.
+  // „eng“ gibt es auf den Buslinien nur an wenigen Paaren – dazu deshalb der 12-m-Bus an jedem „eng“-Paar der ganzen Stadt (Umleitung; damit die Regel nicht nur an vier Stellen geprüft ist).
+  c_nah: 3.6, c_jedes: KURZ ? 40 : 10, c_jedes_fern: KURZ ? 400 : 100, c_jedes_bus: KURZ ? 12 : 3, c_jedes_bahn: KURZ ? 4 : 1, c_rand: 0.25, c_raster: 0.5, c_warte: -0.5, c_abstand: 7, c_strom_max: 8, c_strom_min: 6,
+  c_frei_s: 1.0, c_vor_max: 2, c_szene_s: 60, c_szenen_min: KURZ ? 100 : 400, c_frei_nah_min: KURZ ? 10 : 40, c_eng_min: KURZ ? 8 : 30,
+  // V13 (B1d): Lkw 7,5 m (verkehr.js LAENGE.gross, lieferwagen.js lkw). Eigene Rechnung der überstrichenen Plätze: ein 7,5-m-Kasten in Schritten von 0,25 m längs jeder Spur und
+  // jedes Bogens der Stadt. „Nicht zu streng“: jeder Platz, den der Kern sperrt, wird von einem rundum 0,1 m größeren Kasten überstrichen (die Plätze liegen 2,17–2,22 m neben der
+  // Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei – mehr Zugabe würde ganze Straßen sperren). Szenen: der Lkw fährt die ganze Zufahrt-Spur und den Bogen – an jedem
+  // wievielten Bogen und dazu an einem Bogen hinter jedem überstrichenen Platz.
+  p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.1, p_szene_s: 90, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
 };
 
 // ---------- Daten: das Objekt D der Probe-Spieldatei (F58) ----------
@@ -66,7 +88,9 @@ const PROBE = ['dist/der-block-karte3-probe-b.html', 'dist/der-block-karte3-prob
 const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('const D={') + 8; let t = 0, inS = false, esc = false;
   for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
     if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
-const K3V = JSON.parse(DSTR).k3v, NSTR = JSON.stringify(K3V.netz), N0 = K3V.netz;
+const D_ = JSON.parse(DSTR), K3V = D_.k3v, NSTR = JSON.stringify(K3V.netz), N0 = K3V.netz;
+// Bögen, über die im Spiel Busse (12 m) und Bahnen (18,1 m) fahren: die Wege der Linien aus denselben Daten D (k3oe, k3sb)
+const BOEGEN_VON = k => { const S_ = new Set(); for (const L of (D_[k] && D_[k].linien) || []) for (const w of L.wege || []) for (const b of w) S_.add(b); return S_; }, BUS_B = BOEGEN_VON('k3oe'), TRAM_B = BOEGEN_VON('k3sb');
 const LG = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/lage.json'), 'utf8'));
 // nur für die Namen der Straßen der Fahrt (die Spieldatei trägt keine Straßennamen; die Nummern der Richtungen sind dieselben)
 const NAMEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/spurnetz.json'), 'utf8')).richtungen.map(r => r.strasse);
@@ -511,6 +535,174 @@ if (will('V11')) {
     if (versuche < 20) f.push('Fall leer: nur ' + versuche + ' Versuche auszuparken'); if (fest() !== f0 || T.V.autos.length) f.push('ohne Fahrt: ' + (f0 - fest()) + ' geparkte Wagen verschwunden, ' + T.V.autos.length + ' Autos im Verkehr (Soll 0, 0)');
     t.push('ohne Fahrt: ' + versuche + ' Versuche auszuparken, ' + (f0 - fest()) + ' geparkte Wagen verschwunden'); }
   pruef(P_('V11'), !f.length, f.length ? f.concat([t.join(', ')]) : [t.join(', ')]);
+}
+
+// ================= V12 / V13 lange Wagen neben dem Nachbarbogen (B1c), Lkw an der Ecke (B1d) =================
+// Der Kasten eines Wagens auf seinem Weg über einen Bogen: Nase s Meter ab dem Anfang des Bogens (negativ: noch in der Spur davor; über die Bogenlänge: in der Ausfahrt),
+// Heck l Meter dahinter auf demselben Weg; rand macht den Kasten rundum größer. Am Anfang der Zufahrt und am Ende der Ausfahrt bleibt der Punkt stehen (kurze Spuren).
+const BAHN = new Map();
+function bahn_t(bid) { let B = BAHN.get(bid); if (B) return B; const b = N0.boegen[bid], segs = [spurId(b.von), 'B' + bid, spurId(b.nach)], L = segs.map(laenge_von);
+  const pos = s => s < 0 ? punkt(linie_von(segs[0]), Math.max(0, L[0] + s)) : s <= L[1] ? punkt(linie_von(segs[1]), s) : punkt(linie_von(segs[2]), Math.min(L[2], s - L[1]));
+  B = { b, segs, L, pos }; BAHN.set(bid, B); return B; }
+function kasten_bahn(B, s, l, rand = 0) { const n = B.pos(s), h = B.pos(s - l); return { x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2 + rand, hb: SOLL.breite(l) / 2 + rand }; }
+
+// V12: Strom kurzer Wagen durch den Nachbarbogen j; ein langer Wagen X kommt an die Linie von b, sobald der erste im Bogen ist. Vergleich: dieselbe Kreuzung leer.
+// Dazu „zwei Lange“: an beiden Linien steht ein langer Wagen. Nie berühren sich zwei Kästen (eigene Rechnung auf dem gefahrenen Weg).
+if (will('V12')) {
+  const f = [], T = kreuzwelt(112), V = T.V;
+  const dPS = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+  const dLL = (P, Q) => { let m = Infinity; for (const p of P) for (let i = 1; i < Q.length; i++) m = Math.min(m, dPS(p, Q[i - 1], Q[i])); for (const q of Q) for (let i = 1; i < P.length; i++) m = Math.min(m, dPS(q, P[i - 1], P[i])); return m; };
+  const jeK = new Map(); for (const b of N0.boegen) (jeK.get(b.knoten) || jeK.set(b.knoten, []).get(b.knoten)).push(b);
+  const paare = [];
+  for (const L of jeK.values()) for (const a of L) for (const b of L) {
+    if (a.id === b.id || (a.von[0] === b.von[0] && a.von[1] === b.von[1]) || (a.nach[0] === b.nach[0] && a.nach[1] === b.nach[1])) continue;
+    if (a.feinde.some(x => x[0] === b.id) || b.feinde.some(x => x[0] === a.id)) continue;
+    paare.push([a.id, b.id, dLL(a.p, b.p) < SOLL.c_nah]); }
+  // wo berühren sich ein Wagen der Länge L auf b und einer der Länge l auf j? kleinste Lage der Nase des kurzen Wagens (negativ: wartet vor seiner Linie) – oder null
+  const beruehrt = (bid, L, j, l, rand) => { const A = bahn_t(bid), B = bahn_t(j); let lo = null;
+    for (let sa = 0; sa <= A.L[1] + L; sa += SOLL.c_raster) { const ka = kasten_bahn(A, sa, L, rand); for (let sb = SOLL.c_warte; sb <= B.L[1] + l; sb += SOLL.c_raster) if (trifft(ka, kasten_bahn(B, sb, l, rand))) { lo = lo === null ? sb : Math.min(lo, sb); break; } } return lo; };
+  const ART = new Map(), art_von = (bid, L, j) => { const k = bid + '|' + L + '|' + j; let a = ART.get(k); if (a) return a; const lo = beruehrt(bid, L, j, 4.4, 0);
+    a = lo !== null ? (lo <= 0 ? 'wartend' : 'eng') : beruehrt(bid, L, j, 4.4, SOLL.c_rand) === null ? 'frei' : 'knapp'; ART.set(k, a); return a; };
+  const z = {}, bsp = { stoss: [], frei: [], eng: [], haengt: [], wartend: [] }; let szenen = 0;
+  const E = k => z[k] = z[k] || { n: 0, frei: 0, frei_nah: 0, frei_rot: 0, eng: 0, eng_rot: 0, knapp: 0, wartend: 0, stoss: 0, kern: 0, falsch: 0, haengt: 0, zwei: 0, verz: 0, vor: 0 };
+  // eine Szene: X an der Linie von bid; strom = Schlange in j; zweiter = langer Wagen an der Linie von j. Ergebnis: Zeit bis X im Bogen, Wagen des Stroms davor, Zusammenstoß, alle durch
+  const szene = (bid, j, L, strom, zweiter) => { const A = bahn_t(bid), B = bahn_t(j); leere(T); V.hindernisse = [];
+    const wagen = [];
+    if (strom) for (let k = 0; k < strom; k++) { const a = setze(T, B.segs[0], B.L[0] - 0.5 - k * SOLL.c_abstand, { v: 0, klasse: 'normal', weg: [j] }); if (!a) return null; wagen.push({ a, l: 4.4, drin: null }); }
+    if (zweiter) { const a = setze(T, B.segs[0], B.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: zweiter, weg: [j] }); if (!a) return null; wagen.push({ a, l: zweiter, drin: null }); }
+    // Vorlauf: bis der erste Wagen des Stroms im Bogen ist (höchstens 4 s); dann kommt X an seine Linie
+    if (strom) { let ok = false; for (let s = 0; s < 120 && !ok; s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V); ok = wagen[0].a.seg === B.segs[1]; } if (!ok) return null; wagen[0].drin = -1; }
+    const X = setze(T, A.segs[0], A.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [bid] }); if (!X) return null;
+    let tX = null, vor = 0, stoss = false, durch = false;
+    for (let s = 0; s < SOLL.c_szene_s * 30; s++) {
+      T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V);
+      const xda = V.autos.includes(X), xi = A.segs.indexOf(X.seg);
+      if (tX === null && xda && xi !== 0) tX = (s + 1) / 30;
+      const xDurch = !xda || xi < 0 || (xi === 2 && X.d > L + 6); let alle = xDurch;
+      for (const w of wagen) { const da = V.autos.includes(w.a), wi = B.segs.indexOf(w.a.seg);
+        if (w.drin === null && (!da || wi !== 0)) { w.drin = s; if (tX === null) vor++; }
+        const wDurch = !da || wi < 0 || (wi === 2 && w.a.d > w.l + 6); if (!wDurch) alle = false;
+        if (xda && da && !xDurch && !wDurch && trifft(kasten_t(X, L, T.spur.von(X)), kasten_t(w.a, w.l, T.spur.von(w.a)))) stoss = true; }
+      if (alle) { durch = true; break; }
+    }
+    return { tX, vor, stoss, durch, kern: V.z.zusammenstoss, rest: wagen.filter(w => w.drin === null).length };
+  };
+  const eine = (bid, j, nah, L, nurStrom) => { const A = bahn_t(bid), B = bahn_t(j), e = E(L + ' m');
+    if (A.L[0] < L + 3 || A.L[2] < L + 8) return;
+    const n = Math.min(SOLL.c_strom_max, Math.floor((B.L[0] - 3) / SOLL.c_abstand)), art = art_von(bid, L, j);
+    const wo = L + ' m, Bogen ' + bid + ' (' + A.b.art + ') neben ' + j + ' (' + B.b.art + '), Knoten ' + A.b.knoten + ' ' + N0.knoten[A.b.knoten].regel;
+    if (art === 'wartend') { e.wartend++; if (bsp.wartend.length < 4) bsp.wartend.push(wo); return; }
+    const leer = szene(bid, j, L, 0, 0); if (!leer || leer.tX === null) return;
+    if (n >= SOLL.c_strom_min && B.L[2] >= 12) { const r = szene(bid, j, L, n, 0);
+      if (r) { e.n++; szenen++;
+        if (r.stoss) { e.stoss++; if (bsp.stoss.length < 5) bsp.stoss.push(wo + ' [' + art + ', Strom]'); }
+        if (r.stoss && !r.kern) e.kern++; if (!r.stoss && r.kern) e.falsch++;
+        if (!r.durch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(wo + ' [' + art + ', Strom]: nach ' + SOLL.c_szene_s + ' s nicht alle durch'); }
+        if (art === 'frei') { e.frei++; if (nah) e.frei_nah++; const verz = (r.tX === null ? SOLL.c_szene_s : r.tX) - leer.tX; e.verz = Math.max(e.verz, verz);
+          if (verz > SOLL.c_frei_s) { e.frei_rot++; if (bsp.frei.length < 4) bsp.frei.push(wo + ': ' + (r.tX === null ? 'nie' : r.tX.toFixed(1) + ' s') + ' statt ' + leer.tX.toFixed(1) + ' s'); } }
+        else if (art === 'eng') { e.eng++; e.vor = Math.max(e.vor, r.vor);
+          if (r.vor > SOLL.c_vor_max) { e.eng_rot++; if (bsp.eng.length < 4) bsp.eng.push(wo + ': ' + r.vor + ' Wagen des Stroms vor dem Langen'); } }
+        else e.knapp++; } }
+    // zwei Lange: an beiden Linien ein langer Wagen (nur, wo auch der zweite dort fahren darf: der Lkw überall)
+    if (!nurStrom && B.L[0] >= SOLL.p_laenge + 3 && B.L[2] >= SOLL.p_laenge + 8 && art_von(j, SOLL.p_laenge, bid) !== 'wartend') { const r = szene(bid, j, L, 0, SOLL.p_laenge);
+      if (r) { e.zwei++; szenen++; const w2 = wo + ' [mit Lkw an der Nachbarlinie]';
+        if (r.stoss) { e.stoss++; if (bsp.stoss.length < 5) bsp.stoss.push(w2); } if (r.stoss && !r.kern) e.kern++; if (!r.stoss && r.kern) e.falsch++;
+        if (!r.durch) { e.haengt++; if (bsp.haengt.length < 4) bsp.haengt.push(w2 + ': nach ' + SOLL.c_szene_s + ' s nicht beide durch'); } } }
+  };
+  // Lkw überall (nahe Paare dichter), Bus auf Buslinien, Bahn auf Bahnlinien; dazu der Bus an jedem „eng“-Paar der Stadt
+  let iN = 0, iF = 0, iB = 0, iT = 0; const engBus = [];
+  for (const [bid, j, nah] of paare) {
+    if (nah ? iN++ % SOLL.c_jedes === 0 : iF++ % SOLL.c_jedes_fern === 0) eine(bid, j, nah, 7.5);
+    if (BUS_B.has(bid) && iB++ % SOLL.c_jedes_bus === 0) eine(bid, j, nah, 12);
+    if (TRAM_B.has(bid) && iT++ % SOLL.c_jedes_bahn === 0) eine(bid, j, nah, 18.1);
+    if (!KURZ || nah) if (art_von(bid, 12, j) === 'eng') engBus.push([bid, j, nah]);
+  }
+  for (const [bid, j, nah] of engBus) { const e0 = E('12 m'), v0 = e0.eng; eine(bid, j, nah, 12, true); }
+  // im Spiel darf es kein Paar geben, an dem ein langer Wagen einen an der Nachbarlinie Wartenden überstreicht (alle Paare, nicht nur die Stichprobe)
+  let wartend = 0; const wBsp = [];
+  for (const [bid, j] of paare) for (const [L, wo] of [[7.5, true], [12, BUS_B.has(bid)], [18.1, TRAM_B.has(bid)]]) if (wo && art_von(bid, L, j) === 'wartend') { wartend++; if (wBsp.length < 4) wBsp.push(L + ' m, Bogen ' + bid + ' neben ' + j); }
+  const sum = k => Object.values(z).reduce((s, e) => s + e[k], 0);
+  if (!BUS_B.size || !TRAM_B.size) f.push('Fall leer: keine Bögen der Buslinien (' + BUS_B.size + ') oder der Bahnlinien (' + TRAM_B.size + ') in den Daten');
+  if (szenen < SOLL.c_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.c_szenen_min + ')');
+  if (sum('frei_nah') < SOLL.c_frei_nah_min) f.push('Fall leer: nur ' + sum('frei_nah') + ' Szenen „frei“ an nahen Paaren (Soll mindestens ' + SOLL.c_frei_nah_min + ')');
+  if (sum('eng') < SOLL.c_eng_min) f.push('Fall leer: nur ' + sum('eng') + ' Szenen „eng“ (Soll mindestens ' + SOLL.c_eng_min + ')');
+  for (const L of [7.5, 12, 18.1]) { const e = z[L + ' m']; if (!e || !e.frei) f.push('Fall leer: ' + L + ' m (keine Szene „frei“)'); }
+  if (wartend) f.push(wartend + ' Paare, an denen ein langer Wagen im Spiel einen Wartenden an der Nachbarlinie überstreicht – z. B. ' + wBsp.join('; '));
+  if (sum('frei_rot')) f.push(sum('frei_rot') + ' von ' + sum('frei') + ' Szenen „frei“: der Lange wartet auf einen Strom, den er nie berühren kann (über ' + SOLL.c_frei_s + ' s länger als an der leeren Kreuzung) – z. B. ' + bsp.frei.join('; '));
+  if (sum('eng_rot')) f.push(sum('eng_rot') + ' von ' + sum('eng') + ' Szenen „eng“: mehr als ' + SOLL.c_vor_max + ' Wagen des Stroms fahren vor dem wartenden Langen – z. B. ' + bsp.eng.join('; '));
+  if (sum('stoss')) f.push(sum('stoss') + ' Szenen mit Zusammenstoß (eigene Kästen) – z. B. ' + bsp.stoss.join('; '));
+  if (sum('kern')) f.push(sum('kern') + ' Zusammenstöße, die der Kern nicht zählt'); if (sum('falsch')) f.push(sum('falsch') + ' Szenen, in denen der Kern einen Zusammenstoß zählt, den es nicht gab');
+  if (sum('haengt')) f.push(sum('haengt') + ' Szenen, in denen nach ' + SOLL.c_szene_s + ' s nicht alle durch sind: ' + bsp.haengt.join('; '));
+  const t = szenen + ' Szenen an ' + paare.length + ' Paaren (' + paare.filter(p => p[2]).length + ' nah; ' + Object.entries(z).map(x => x[0] + ': frei ' + x[1].frei + ' (nah ' + x[1].frei_nah + '), eng ' + x[1].eng + ', knapp ' + x[1].knapp + ', mit Lkw daneben ' + x[1].zwei).join('; ') +
+    '): frei aufgehalten ' + sum('frei_rot') + ' (größte Verzögerung ' + Math.max(0, ...Object.values(z).map(e => e.verz)).toFixed(1) + ' s), eng verhungert ' + sum('eng_rot') + ' (höchstens ' + Math.max(0, ...Object.values(z).map(e => e.vor)) +
+    ' Wagen des Stroms davor), Zusammenstöße ' + sum('stoss') + ', vom Kern falsch gezählt ' + sum('falsch') + ', nicht gezählt ' + sum('kern') + ', hängt ' + sum('haengt') + '; überstreicht Wartende im Spiel: ' + wartend + ' Paare (in der Stichprobe übersprungen ' + sum('wartend') + ')';
+  pruef(P_('V12'), !f.length, f.length ? f.concat([t]) : [t]);
+}
+
+// V13: (a) Alle Bordsteinplätze der Stadt werden belegt, wie es ein Aufrufer könnte (Motor, gesamt.js: V.belegt.set(id, 'fest')); was der Kern nicht annimmt, ist sein Parkverbot.
+// Die eigene Rechnung führt einen 7,5-m-Kasten über jede Spur und jeden Bogen der Stadt: jeder überstrichene Platz muss gesperrt sein, und gesperrt ist nur, was ein rundum 0,1 m
+// größerer Kasten überstreicht; höchstens 3 % aller Plätze. (b) Ein Lkw fährt durch die volle Stadt – an jedem 6. Bogen und hinter jedem überstrichenen Platz die ganze Spur und
+// den Bogen: sein Kasten (eigene Rechnung, gefahrener Weg) berührt nie einen geparkten Wagen; der Kern zählt, was es gab. (c) Einparken: kein Parkziel auf einem überstrichenen
+// Platz; sind nur solche frei, gibt es kein Parkziel.
+if (will('V13')) {
+  const f = [], T = kreuzwelt(113), V = T.V, PID = new Map(N0.parken.map(p => [p.id, p]));
+  const PGIT = new Map(); for (const p of N0.parken) { const k = Math.floor(p.x / 16) + ',' + Math.floor(p.y / 16); (PGIT.get(k) || PGIT.set(k, []).get(k)).push(p); }
+  const park_nah = (x, y) => { const r = [], gx = Math.floor(x / 16), gy = Math.floor(y / 16); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const p of PGIT.get((gx + dx) + ',' + (gy + dy)) || []) r.push(p); return r; };
+  const streift_t = rand => { const R = new Map(), l = SOLL.p_laenge;
+    const sieh = (k, wo) => { for (const p of park_nah(k.x, k.y)) { if (R.has(p.id) || Math.abs(p.x - k.x) > 8 || Math.abs(p.y - k.y) > 8) continue; if (trifft(k, kasten_p(p))) R.set(p.id, wo); } };
+    for (const r of N0.richtungen) for (const sp of r.spuren) { const id = 'S' + r.id + '_' + sp.i, P = linie_von(id), L = laenge_von(id);
+      for (let d = l; d <= L; d += SOLL.p_schritt) { const n = punkt(P, d), h = punkt(P, d - l); sieh({ x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2 + rand, hb: SOLL.breite(l) / 2 + rand }, id); } }
+    for (const b of N0.boegen) { const B = bahn_t(b.id); for (let s = 0; s <= B.L[1] + l; s += SOLL.p_schritt) sieh(kasten_bahn(B, s, l, rand), 'B' + b.id); }
+    return R; };
+  const R0 = streift_t(0), R1 = streift_t(SOLL.p_rand);
+  for (const p of N0.parken) V.belegt.set(p.id, 'fest');
+  const gesperrt = new Set(N0.parken.filter(p => V.belegt.get(p.id) !== 'fest').map(p => p.id));
+  const fehlt = [...R0.keys()].filter(id => !gesperrt.has(id)), zuviel = [...gesperrt].filter(id => !R1.has(id));
+  // Abstand eines Platzes vom nächsten Ende seiner Richtung (Meter längs der Spur)
+  const rlen = r => laenge_von('S' + r + '_' + N0.richtungen[r].spuren[0].i), ecke = id => { const p = PID.get(id); return Math.min(p.s, rlen(p.richtung) - p.s); };
+  if (!R0.size) f.push('Fall leer: die eigene Rechnung findet keinen überstrichenen Platz');
+  if (!gesperrt.size) f.push('Fall leer: der Kern sperrt keinen Platz (nimmt überall einen geparkten Wagen an)');
+  if (fehlt.length) f.push(fehlt.length + ' von ' + R0.size + ' überstrichenen Plätzen sind nicht gesperrt – z. B. ' + fehlt.slice(0, 4).map(id => id + ' (auf ' + R0.get(id) + ', ' + ecke(id).toFixed(1) + ' m vor der Ecke)').join(', '));
+  if (zuviel.length) f.push(zuviel.length + ' von ' + gesperrt.size + ' gesperrten Plätzen überstreicht auch ein ' + SOLL.p_rand + ' m größerer Kasten nicht (zu streng) – z. B. ' + zuviel.slice(0, 4).map(id => id + ' (' + ecke(id).toFixed(1) + ' m vor der Ecke)').join(', '));
+  if (gesperrt.size > SOLL.p_anteil_max * N0.parken.length) f.push(gesperrt.size + ' von ' + N0.parken.length + ' Plätzen gesperrt (Soll höchstens ' + (100 * SOLL.p_anteil_max) + ' %)');
+  // (b) Szenen: Bögen der Stichprobe und je überstrichenem Platz ein Bogen am Ende seiner Spur
+  const bogenL = []; for (let j = 0; j < N0.boegen.length; j += SOLL.p_jedes) bogenL.push([j, null]);
+  for (const [id, wo] of R0) { const b = wo[0] === 'B' ? N0.boegen[+wo.slice(1)] : N0.boegen.find(x => spurId(x.von) === wo); if (b) bogenL.push([b.id, id]); }
+  let szenen = 0, mit = 0, kernFehlt = 0, kernFalsch = 0, haengt = 0, gezielt = 0; const beruehrt = new Set(), bsp = [];
+  for (const [j, ziel] of bogenL) { const B = bahn_t(j); if (B.L[0] < 16 || B.L[2] < 20) continue;
+    leere(T); V.hindernisse = [];
+    const X = setze(T, B.segs[0], SOLL.p_laenge + 0.5, { v: 4, klasse: 'gross', laenge: SOLL.p_laenge, weg: [j], wunsch: 0.8 }); if (!X) continue; szenen++; if (ziel) gezielt++;
+    let streift = false, durch = false;
+    for (let s = 0; s < SOLL.p_szene_s * 30 && !durch; s++) { T.spur.sieh(V); T.w.schritt(); T.spur.sieh(V);
+      const xi = B.segs.indexOf(X.seg); if (!V.autos.includes(X)) { durch = true; break; } if (xi < 0 || (xi === 2 && X.d > SOLL.p_laenge + 6)) durch = true;
+      const k = kasten_t(X, SOLL.p_laenge, T.spur.von(X));
+      for (const p of park_nah(k.x, k.y)) if (V.belegt.get(p.id) === 'fest' && trifft(k, kasten_p(p))) { streift = true; beruehrt.add(p.id); } }
+    if (streift) { mit++; if (bsp.length < 5) bsp.push('Bogen ' + j + ' (' + B.b.art + ', Knoten ' + B.b.knoten + ')'); }
+    if (streift && !V.z.streift_geparkt) kernFehlt++; if (!streift && V.z.streift_geparkt) kernFalsch++; if (!durch) haengt++;
+  }
+  if (szenen < SOLL.p_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.p_szenen_min + ')');
+  if (R0.size && gezielt < R0.size * 0.8) f.push('Fall leer: nur ' + gezielt + ' Szenen an den ' + R0.size + ' überstrichenen Plätzen');
+  if (mit) f.push('in ' + mit + ' von ' + szenen + ' Szenen streift der Lkw einen geparkten Wagen (' + beruehrt.size + ' verschiedene Plätze, bis ' + Math.max(...[...beruehrt].map(ecke)).toFixed(1) + ' m vor der Ecke) – z. B. ' + bsp.join('; '));
+  if (kernFehlt) f.push(kernFehlt + ' Szenen mit Streifer, die der Kern nicht zählt'); if (kernFalsch) f.push(kernFalsch + ' Szenen, in denen der Kern einen Streifer zählt, den es nicht gab');
+  if (haengt) f.push(haengt + ' Szenen, in denen der Lkw nach ' + SOLL.p_szene_s + ' s nicht durch ist');
+  // (c) Einparken
+  const T2 = kreuzwelt(114), V2 = T2.V, jeR = new Map(); for (const id of R0.keys()) { const r = PID.get(id).richtung; (jeR.get(r) || jeR.set(r, []).get(r)).push(id); }
+  let fahrten = 0, auf = 0, trotz = 0, ohne = 0; const RL = [...jeR.keys()].sort((a, b) => a - b);
+  for (let i = 0; i < RL.length; i += SOLL.p_fahrt_jedes) { const r = RL[i], rein = N0.boegen.find(b => b.nach[0] === r && b.von[0] !== r && laenge_von(spurId(b.von)) > 12); if (!rein) continue;
+    for (const art of ['alle frei', 'nur überstrichene frei']) {
+      leere(T2); V2.belegt.clear(); const alle = PARK_R.get(r) || [], erlaubt = alle.filter(p => !R1.has(p.id));
+      if (art !== 'alle frei') for (const p of alle) if (!R0.has(p.id)) V2.belegt.set(p.id, 'fest');
+      const a = setze(T2, spurId(rein.von), 6, { v: 0, klasse: 'normal' }); if (!a || !V2.fahrt(a, r)) continue; fahrten++;
+      if (art === 'alle frei') { if (a.parkziel && R0.has(a.parkziel)) auf++; if (!a.parkziel && erlaubt.length) ohne++; } else if (a.parkziel) trotz++;
+    } }
+  if (fahrten < SOLL.p_fahrten_min) f.push('Fall leer: nur ' + fahrten + ' geplante Fahrten (Soll mindestens ' + SOLL.p_fahrten_min + ')');
+  if (auf) f.push(auf + ' Fahrten mit Parkziel auf einem überstrichenen Platz, obwohl andere frei sind'); if (trotz) f.push(trotz + ' Fahrten mit Parkziel auf einem überstrichenen Platz, weil nur solche frei sind (Soll: kein Parkziel)');
+  if (ohne) f.push(ohne + ' Fahrten ohne Parkziel, obwohl erlaubte Plätze frei sind');
+  const inBogen = [...R0.values()].filter(w => w[0] === 'B').length;
+  const t = 'eigene Rechnung: ' + R0.size + ' von ' + N0.parken.length + ' Plätzen überstrichen (' + (100 * R0.size / N0.parken.length).toFixed(1) + ' %; ' + inBogen + ' davon erst im Bogen, ' + (R0.size - inBogen) + ' an Knicken der Spur; mit ' + SOLL.p_rand + ' m Zugabe ' + R1.size +
+    '), gesperrt ' + gesperrt.size + ' (fehlt ' + fehlt.length + ', zu streng ' + zuviel.length + '); ' + szenen + ' Szenen mit Lkw (' + gezielt + ' gezielt): Streifer in ' + mit + ', vom Kern nicht gezählt ' + kernFehlt + ', falsch gezählt ' + kernFalsch +
+    ', hängt ' + haengt + '; Einparken ' + fahrten + ' Fahrten: Ziel überstrichen ' + auf + ', trotz Verbot ' + trotz + ', ohne Ziel ' + ohne;
+  pruef(P_('V13'), !f.length, f.length ? f.concat([t]) : [t]);
 }
 
 // ---------- Ergebnis ----------
