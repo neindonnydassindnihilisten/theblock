@@ -1,0 +1,11 @@
+Ausgangswert: src/k3/kleinkram.js fehlt (Cannot find module '/home/claude/theblock/src/k3/kleinkram.js')
+  ✗ K1 Geld stimmt – fehlt
+  ✗ K2 Flaschen entstehen – fehlt
+  ✗ K3 Aufheben – fehlt
+  ✗ K4 Abgeben – fehlt
+  ✗ K5 Gitarre – fehlt
+  ✗ K6 Straßenmusik – fehlt
+  ✗ K7 Tagelohn – fehlt
+  ✗ K8 Ereignisse und Leute – fehlt
+  ✗ K9 Daten und Gleichlauf – fehlt
+ERGEBNIS: 0 von 9 Prüfungen – Kern fehlt
