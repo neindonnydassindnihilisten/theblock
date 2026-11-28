@@ -26640,6 +26640,21 @@
    "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Jobs = „Kleinkram von der Straße“ (Pfand, Straßenmusik, Tagelöhner laut Anweisung des Laufs). Neuer Kern in neuer Datei; bestehende Kerne nur an kleinen markierten Stellen (npc.js: Ereignisarten). Geldweg nach dem Muster von A2 Fassung 2 (Topf der Bewohner, kein Zwischenstand). Alle Zahlen und Regeln nach Vorschlag entschieden, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen, Handgriffe: Platzhalter. Begonnen, während die Gegenproben von A2 laufen; das Paket kann in diesem Lauf unfertig bleiben (Stand im Kurzstand).",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-28-1335-ausbau-a",
+   "zeit": "2026-11-28 13:35",
+   "eingetragen": "28.11.2026, 13:35",
+   "system": "kleinkram",
+   "wortlaut": "Automatischer Ausbau-Lauf 5 der Spur A „Geld und Aufstieg“ (erster Lauf auf Opus 5.5 nach dem Nachtrag 28.11., ausbau-1127.md Abschnitt 5): Paket A3 „Jobs: Kleinkram (Pfand, Straßenmusik, Tagelöhner)“ fortsetzen (Prüfung zuerst steht mit Ausgangswert „Kern fehlt“; Rechenkern src/k3/kleinkram.js, Node-Test, Gegenproben, Probe-Spieldatei der Spur mit Sprungpunkten, Ladetest, zweiter Prüfer, Befunde beheben); Stand A2 (Gegenproben 130) nachsehen; Kurzstand neu fassen; danach das nächste offene Paket (eigener Auftrag).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Lauf 4 übernahm um 06:38 die Sperre und kam nicht zum Arbeiten (Nutzungslimit). Dieser Lauf setzt A3 fort, wo Lauf 3 stehen blieb (Bauzettel und Prüfung zuerst, commit e0ae18f). Ab dem Nachtrag 28.11.: Ende 29.11., 21:30; Wahlen mit „entschieden nach Vorschlag, 27.–29.11., kippbar“.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
