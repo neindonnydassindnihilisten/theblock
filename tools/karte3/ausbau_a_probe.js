@@ -28,7 +28,7 @@
       unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
         return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
     W.melde_an('arbeit', 'folgen', ar); ar.verbinde(W);
-    const G2 = gruppe('Ausbau A2 (Probe): Arbeit'); let m2 = '';
+    const G2 = gruppe('Ausbau A2 (Probe): Arbeit'); let m2 = '', m2nr = 0;
     const GRUND = { nicht_moeglich: 'hier nicht möglich', keine_ausbildung: 'hier braucht man eine Ausbildung', kein_platz: 'kein Platz frei', zu: 'der Laden ist gerade zu', zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', hat_stelle: 'du hast schon eine Stelle',
       eigener_betrieb: 'das ist dein eigener Betrieb', gesperrt: 'hier stellen sie dich vorerst nicht wieder ein', gesucht: 'gesucht – keine Arbeit', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', im_wagen: 'erst aussteigen', keine_stelle: 'du hast keine Stelle', laeuft: 'die Schicht läuft schon',
       genug_fuer_heute: 'heute schon 8 Stunden gearbeitet', monat_voll: 'in diesem Monat ist der volle Lohn verdient', keine_schicht: 'es läuft keine Schicht' };
@@ -36,7 +36,8 @@
     const WEG = { fehltage: 'drei Arbeitstage gefehlt – Stelle weg, 14 Spieltage gesperrt', pleite: 'der Laden ist pleite – Stelle weg', gekuendigt: 'gekündigt', eigener_betrieb: 'der Laden gehört jetzt dir – keine Stelle im eigenen Betrieb' };
     const uhr = t => { const s = ((t % 86400) + 86400) % 86400; return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0'); };
     const name = id => { const L = wi.w.laeden.get(id); return L ? (L.name || L.art) + ' (' + id + ', ' + L.art + ')' : id; };
-    const sag2 = t => { m2 = t; zeichne(); };
+    // die Meldung eines Knopfs gilt, bis der Kern etwas Neueres zu sagen hat (Schichtende, Stelle weg)
+    const sag2 = t => { m2 = t; m2nr = ar.nr; zeichne(); };
     const letztes = () => { const z = ar.zuletzt, x = []; if (z.schicht) x.push([z.schicht.nr, 'Schicht zu Ende (' + (ENDE[z.schicht.grund] || z.schicht.grund) + '): ' + z.schicht.min + ' Minuten, Lohn ' + dm(z.schicht.lohn_pf) + (z.schicht.gekuerzt_pf ? ' (um ' + dm(z.schicht.gekuerzt_pf) + ' gekürzt: der Topf der Bewohner ist leer)' : '')]);
       if (z.weg) x.push([z.weg.nr, WEG[z.weg.grund] || z.weg.grund]); return x.sort((a, b) => a[0] - b[0]).map(a => a[1]); };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:12px;display:none;max-width:340px;font-size:12px'; zl.id = 'azettel'; document.body.appendChild(zl);
@@ -46,7 +47,7 @@
         z.push(S ? 'Schicht läuft seit ' + uhr(S.seit) + ' Uhr, Ende spätestens ' + uhr(S.ende) + ' Uhr – bleib am Laden (bis 25 m)' : 'keine Schicht · heute gearbeitet: ' + ar._min(Math.floor(W.uhr.t / 86400)) + ' Minuten');
         z.push('Lohn in diesem Spielmonat: ' + dm(ar.monat_pf) + ' von höchstens ' + dm(ar.R.monat_max_pf)); }
       else if (!m2 && !letztes().length) return null; else z.push('keine Stelle');
-      for (const l of letztes()) z.push(l); if (m2) z.push(m2); return z.join('\n'); };
+      for (const l of letztes()) z.push(l); if (m2 && m2nr >= ar.nr) z.push(m2); return z.join('\n'); };
     const zeichne = () => { const t = text(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; zl.style.whiteSpace = 'pre-line'; };
     const tu = (was, fn) => { const r = fn(); sag2(was + ': ' + (r.ok ? 'ok' + (r.bis ? ' (Ende spätestens ' + uhr(r.bis) + ' Uhr)' : r.stunde_pf ? ' (' + dm(r.stunde_pf) + ' je Stunde)' : '') : GRUND[r.grund] || r.grund)); return r; };
     G2.knopf('Stelle hier annehmen', () => { const L = wi.hier(); if (!L) return sag2('Stelle annehmen: kein Laden in der Nähe'); tu('Stelle bei ' + name(L.id), () => ar.annehmen(L.id)); });

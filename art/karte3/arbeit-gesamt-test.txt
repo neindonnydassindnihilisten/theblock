@@ -1,0 +1,11 @@
+✔ GA1 Schicht in der Gesamtwelt
+✔ GA2 Fahndung der echten Polizei
+✔ GA3 Festnahme, Gewahrsam, Freilassung
+✔ GA4 im eigenen Auto
+✔ GA5 Gleichlauf
+  rot GA2 Fahndung nicht verbunden – 4 von 5 (rot: GA2)
+  rot GA3 Gewahrsam nicht verbunden – 4 von 5 (rot: GA3)
+  rot GA4 eigenes Auto zählt nicht als „im Wagen“ – 4 von 5 (rot: GA4)
+  rot GA1 Sichtpunkte nicht übergeben – 4 von 5 (rot: GA1)
+  rot GA1 Arbeit meldet sich nicht an – 2 von 5 (rot: GA1 GA3 GA4)
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 5 von 5
