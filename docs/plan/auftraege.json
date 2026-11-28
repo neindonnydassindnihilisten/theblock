@@ -26625,6 +26625,21 @@
    "deutung": "AUSBAU-A. Lauf 2 (Aufträge 2026-11-27-2118-ausbau-a und 2026-11-27-2122-ausbau-a) brach nach Kern, Gegenproben-Liste und Probe von A2 ab (Sperre verwaist, Herzschlag 27.11., 21:44); der Kurzstand steht noch auf Fassung 1. Dieser Lauf setzt A2 fort, ohne neue Regeln zu wählen; was der zweite Prüfer findet, wird mit Prüfung zuerst behoben.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-28-0256-ausbau-a",
+   "zeit": "2026-11-28 02:56",
+   "eingetragen": "28.11.2026, 02:56",
+   "system": "kleinkram",
+   "wortlaut": "Automatischer Ausbau-Lauf 3 der Spur A „Geld und Aufstieg“, Paket A3 „Jobs: Kleinkram (Pfand, Straßenmusik, Tagelöhner)“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Jobs“, 2 und 4; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7): Verbindungsplan, Bauzettel docs/plan/bauzettel-kleinkram-ab.md, Prüfung zuerst, Rechenkern src/k3/kleinkram.js, Node-Test, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. Das Paket meldet, was auf der Straße geschieht, als Ereignisse an die Leute-Kerne.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Jobs = „Kleinkram von der Straße“ (Pfand, Straßenmusik, Tagelöhner laut Anweisung des Laufs). Neuer Kern in neuer Datei; bestehende Kerne nur an kleinen markierten Stellen (npc.js: Ereignisarten). Geldweg nach dem Muster von A2 Fassung 2 (Topf der Bewohner, kein Zwischenstand). Alle Zahlen und Regeln nach Vorschlag entschieden, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen, Handgriffe: Platzhalter. Begonnen, während die Gegenproben von A2 laufen; das Paket kann in diesem Lauf unfertig bleiben (Stand im Kurzstand).",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
