@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-27T20:38:01+01:00",
- "herzschlag": "2026-11-27T21:44:07+01:00",
+ "start": "2026-11-28T01:38:36+01:00",
+ "herzschlag": "2026-11-28T01:38:36+01:00",
  "auftrag": "2026-11-27-1644-ausbau-a",
  "paket": "A1 Offene Punkte 5.1 (Abschluss) und A2 Anstellung",
  "erledigt": [],
- "notiz": "Lauf 2: Gegenproben npc2/betriebe und Ladetest laufen; A2 Gegenproben und zweiter Prüfer folgen."
+ "notiz": "Lauf 3: Sperre von Lauf 2 verwaist (Herzschlag 27.11., 21:44); weiter bei A2 (Gegenproben, zweiter Prüfer), A1-Abschluss prüfen."
 }
