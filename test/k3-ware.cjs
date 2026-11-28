@@ -70,7 +70,8 @@ const tasche = T => Object.values(T.k.tasche).reduce((a, b) => a + b, 0);
 let NR = 1000;
 const laeufer = (T, s, d = 1, i = 0) => { const p = T.W.spieler, q = { nr: ++NR, x: p.x + d, y: p.y, haus: HAUS[s][i % HAUS[s].length] }; T.L.push(q); return q; };
 // Hehler-Einkauf am Hehler H1 (der Spieler wird an die Tür gestellt und wieder zurück)
-const einkauf = (T, sorte, n) => { const p = Object.assign({}, T.W.spieler); vor(T.W, H1); const r = T.k.kaufe(H1.id, sorte, n); T.W.spieler = p; return r; };
+// eine Prüfung darf unter keinem verfälschten Kern abstürzen (LA8 a): ein Absturz wird ein Ergebnis „absturz“
+const einkauf = (T, sorte, n) => { const p = Object.assign({}, T.W.spieler); vor(T.W, H1); let r; try { r = T.k.kaufe(H1.id, sorte, n); } catch (e) { r = { ok: false, grund: 'absturz: ' + e.message }; } T.W.spieler = p; return r; };
 // so lange neue Läufer fragen, bis einer kauft (bzw. ablehnt): höchstens 200
 const bis_kauf = (T, s, sorte = 'w1', ja = true) => { for (let i = 0; i < 200; i++) { const q = laeufer(T, s, 1, i); const r = T.k.ticke(q.nr, sorte); if (ja ? r.ok : r.grund === 'lehnt_ab') return { q, r }; } return { q: null, r: null }; };
 
@@ -197,15 +198,16 @@ let statistik = '';
 
 // ---------- W5 Kunde ohne Geld ----------
 {
-  const f = [], T = welt(); sek(T.W, 2); geld(T, 2000); einkauf(T, 'w9', 10);
-  // ein Haus ohne Geld, ein Haus mit Geld für genau ein Stück zum höchsten Preis
-  const leer = HAUS.einfach[5], eins = HAUS.einfach[6];
-  for (const h of [leer, eins]) { const x = T.g.stand('hh:' + h); if (x.s + x.w > 0) T.g.vernichte('hh:' + h, x.s + x.w, 'entwickler'); }
-  T.g.schoepfe('hh:' + eins, r50(SORTEN[8].hi * 100), 's', 'entwickler');
-  let a = null, b = null, na = 0, nb = 0;
-  for (let i = 0; i < 60 && !(a && b); i++) { const q = { nr: ++NR, x: 1, y: 0, haus: leer }; T.L.push(q); const r = T.k.ticke(q.nr, 'w9'); if (r.grund !== 'lehnt_ab') { a = a || r; na++; } }
-  for (let i = 0; i < 60 && !b; i++) { const q = { nr: ++NR, x: 1, y: 0, haus: eins }; T.L.push(q); const r = T.k.ticke(q.nr, 'w9'); if (r.grund !== 'lehnt_ab') { b = r; nb++; } }
-  if (!a || a.ok || a.grund !== 'kein_geld') f.push('leerer Haushalt: ' + JSON.stringify(a)); if (!b || !b.ok || b.n !== 1) f.push('Geld für genau ein Stück: ' + JSON.stringify(b));
+  const f = [], T = welt(); sek(T.W, 2); geld(T, 6000); einkauf(T, 'w9', 10);
+  // ein Haus ohne Geld; 20 Häuser mit Geld für genau ein Stück zum höchsten Preis, je Läufer ein eigenes (er wollte 1–3 Stück)
+  const leer = HAUS.einfach[5], leere = h => { const x = T.g.stand('hh:' + h); if (x.s + x.w > 0) T.g.vernichte('hh:' + h, x.s + x.w, 'entwickler'); };
+  leere(leer); let a = null, na = 0; const b = [];
+  for (let i = 0; i < 60; i++) { const q = { nr: ++NR, x: 1, y: 0, haus: leer }; T.L.push(q); const r = T.k.ticke(q.nr, 'w9'); if (r.grund !== 'lehnt_ab') { a = a || r; na++; } }
+  for (let i = 0; i < 40 && b.length < 20; i++) { const h = HAUS.einfach[10 + i]; leere(h); T.g.schoepfe('hh:' + h, r50(SORTEN[8].hi * 100), 's', 'entwickler'); const q = { nr: ++NR, x: 1, y: 0, haus: h }; T.L.push(q);
+    if (tasche(T) < 3) einkauf(T, 'w9', 10); const r = T.k.ticke(q.nr, 'w9'); if (r.grund !== 'lehnt_ab') b.push(r); }
+  const eins = HAUS.einfach[10];
+  if (!a || a.ok || a.grund !== 'kein_geld') f.push('leerer Haushalt: ' + JSON.stringify(a));
+  if (b.length < 20 || b.some(r => !r.ok || r.n !== 1)) f.push('Geld für genau ein Stück (' + b.length + ' Läufer): ' + JSON.stringify(b.filter(r => !r.ok || r.n !== 1).slice(0, 3)));
   if (topf(T, 'hh:' + eins) < 0 || !nul(T.g.pruefe())) f.push('Geld falsch');
   if (T.k.z.kein_geld !== na) f.push('Zähler kein_geld ' + T.k.z.kein_geld + ' statt ' + na);
   pruef(PRUEF[4], !f.length, 'leerer Haushalt „kein_geld“, Geld für ein Stück: 1 Stück' + fehlerAus(f));

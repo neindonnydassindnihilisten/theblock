@@ -113,6 +113,19 @@
       // A5b: Miete eigener Mietshäuser ins Mietfach (Haken vermieter in wirtschaft.js)
       if (T.Wi) T.Wi.vermieter = H => T.Im.vermieter(H);
     }
+    // Paket A6a (28.11.2026, Auftrag 2026-11-28-1753-ausbau-a): Ware und Ticken – Kunden sind die Läufer (T.F) bis 3 m, ihr Geld kommt aus dem Haushalt wie beim Raub in Leute II
+    // (Benannte: eigener Topf p:<Kennung>, sonst hh:<Haus> aus wohnung_fuer), Festnahme am Zähler der Polizei II; Ruf über den Aufstieg
+    if (T.Wi && M.WA && hat('ware')) {
+      const F = T.F, N2 = T.N2;
+      const laeufer = (x, y, r) => { const L = []; if (!F) return L; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) L.push({ nr: m.nr, x: q.x, y: q.y, m }); } return L; };
+      const kunde = q => { if (!N2) return null; const r = q.m && q.m.benannt ? N2.ben.get(q.m.benannt) : null;
+        if (r && !r.neu && G.stand('p:' + r.id)) return { topf: 'p:' + r.id, schicht: r.schicht };
+        const h = r ? [r.haus, null, null, null, r.schicht] : N2.wohnung_fuer(q.x, q.y, q.nr); return h && h[0] ? { topf: 'hh:' + h[0], schicht: h[4] } : null; };
+      T.Wa = new M.WA.Ware({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, aufstieg: T.Au || null, daten: D.k3w, laeufer, kunde, saat: o.saat ?? 1,
+        festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
+        unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
+      W.melde_an('ware', 'folgen', T.Wa); T.Wa.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

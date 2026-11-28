@@ -1,0 +1,8 @@
+Ausgangswert am Zusammenbau gesamt.js vor Paket A6a (git HEAD~):
+✗ GW1 Ware in der Gesamtwelt
+✗ GW2 Leute und Polizei sehen das Ticken
+✗ GW3 Festnahme und Gewahrsam
+✗ GW4 im eigenen Auto
+✗ GW5 Ruf
+✗ GW6 Gleichlauf
+ERGEBNIS: 0 von 6 Prüfungen

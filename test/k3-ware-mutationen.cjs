@@ -21,7 +21,7 @@ module.exports = [
   ['M16 Geld des Hehlers in die Ladenkasse', K, "this.g.vernichte('sp:bar', b, 'auswaerts', { wie: 'schwarz_zuerst' })", "this.g.buche('sp:bar', L.kasse, b, 'ware', { wie: 'schwarz_zuerst' })"],
   ['M17 beim Hehler sauberes Geld zuerst', K, "'auswaerts', { wie: 'schwarz_zuerst' }", "'auswaerts', { wie: 'sauber_zuerst' }"],
   ['M18 Hehler auch geschlossen', K, "if (this._zu(L)) return this._nein('zu');", ''],
-  ['M19 Hehler auch pleite', K, "if (s && s.stand !== 'offen') return true; ", ''],
+  // M19 „Hehler auch pleite“ entfernt (Lauf 6): betriebe.js setzt bei der Pleite auf = null, offen() ist dann ohnehin falsch – die Abfrage des Stands kann nichts ändern (F72 a)
   ['M20 Abstand nur zur Mitte', K, 't ? Math.hypot(t[0] - p.x, t[1] - p.y) : Infinity', 'Infinity'],
   ['M21 Tasche ohne Grenze', K, "if (this.in_tasche() + n > this.R.tasche_max) return this._nein('tasche_voll');", ''],
   ['M22 halbe Stück erlaubt', K, '!Number.isInteger(n) || n < 1', '!(n > 0)'],
