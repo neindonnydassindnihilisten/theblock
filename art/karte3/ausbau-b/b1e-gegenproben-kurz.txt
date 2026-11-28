@@ -1,0 +1,114 @@
+=== Prüfung Befunde Verkehr B1 (test/k3-verkehr-b1.cjs) ===
+  ✔ V1 Erzeugen an der Sichtkante – kegel S260_0: 300 Wagen (8 lange), im Blick 0, ausgeparkt im Blick 0 (von 12 geparkten), nächstes Heck 0.89 m hinter der Grenze | kreis S351_0: 300 Wagen (9 lange), im Blick 0, ausgeparkt im Blick 0 (von 22 geparkten), nächstes Heck 0.24 m hinter der Grenze | schraeg S261_0: 300 Wagen (13 lange), im Blick 0, ausgeparkt im Blick 0 (von 9 geparkten), nächstes Heck 0.52 m hinter der Grenze
+  ✔ V2 Entfernen an der Sichtkante (Blase) – S351_0: heck 7.5 m bleibt 12 s, nase 7.5 m bleibt 12 s, seite_fern 7.5 m bleibt 12 s, seite_fern 18.1 m bleibt 12 s, ecke 4.4 m bleibt 12 s, heck 2.1 m bleibt 12 s, anfang_heck 4.4 m bleibt 12 s, grenze_vorn 4.4 m in 119.5 m bleibt 12 s, aussen 7.5 m weg nach 5.5 s, aussen 12 m weg nach 5.5 s, aussen 2.1 m weg nach 5.5 s, grenze_hinten 4.4 m in 120.5 m weg nach 5.5 s
+  ✔ V3 Letzter Ausweg an der Sichtkante (Regel 18) – S351_0: heck 7.5 m bleibt 60 s, nase 7.5 m bleibt 60 s, seite_nah 7.5 m bleibt 60 s, seite_nah 18.1 m bleibt 60 s, ecke 4.4 m bleibt 60 s, heck 2.1 m bleibt 60 s, aussen 7.5 m weg nach 45.0 s, aussen 4.4 m weg nach 45.0 s
+  ✔ V4 Langlauf: ganzer Wagen nie im Blick erschienen oder verschwunden – 19 Läufe zu 3 min: 1192 Wagen erzeugt (146 ausgeparkt, 15 lange), 931 entfernt (dazu 0 eingeparkt, 0 am Stadtrand hinaus); im Blick erschienen 0, verschwunden 0, vom Bordstein verschwunden 0; größter Rückstand 1.5 Autos unter dem Soll (Nordvorstadt 8 Uhr Saat 1); Zusammenstöße 0
+  ✔ V5 Gleichlauf – Prüfsummen zweimal gleich (1624837695, 34 Autos erzeugt)
+  ✔ V6 Draufsicht: Kreis statt Kegel – S351_0, Kreis 330 m: Heck im Kreis bleibt 6 s, ganz draußen weg nach 0.0 s, fahrend weg nach 2.0 s (0.2 s nach dem Verlassen), Kreis 330.0 m: 0 erzeugt, 0 im Kreis, Kreis 180.4 m: 61 erzeugt, 0 im Kreis
+  ✔ V7 Umriss des Wagens (Kern gegen eigene Rechnung) – 15886 gerade, 189 beim Spurwechsel, 2930 im Bogen, 2007 mit dem Heck auf der Linie davor: außen 0.000, Ecke 0.000, Lücke 0.92 m | vor dem Entstehen 300: außen 0.000, Ecke 0.000, Lücke 1.00 m
+  ✔ V8 Linksabbieger und Heck langer Wagen – 796 Szenen an 24 von 3732 Paaren, in 384 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0 | nicht gewertet: schwenkt über den Wartenden 118 (B1d), gegenseitige Sperre an der Gasse 0 (B3)
+  ✔ V9 Heck folgt dem gefahrenen Weg – Ort des Hecks im verlassenen Bogen 1886 Schritte (27 mit der Nase zwei Linien weiter), Abweichung 0.000 m | 29 Bögen × 3 Längen: 2318 Schritte mit der Nase im Bogen (größte Abweichung 0.000 m), 1859 dahinter (0.000 m)
+  ✔ V10 Hintermann und Heck langer Wagen – 120 Szenen (18.1 m gleich 59, trifft zu 58; 18.1 m anders 57, trifft zu 56; 12 m gleich 4, trifft zu 4): Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0
+  ✔ V11 Zähler des Kerns und geparkte Wagen – getäuscht: 17 im Blick erzeugt, gezählt 17/17, Trichter zählt 1,0,1,0,0 (Soll 1,0,1,0,0), ohne Fahrt: 23 Versuche auszuparken, 0 geparkte Wagen verschwunden
+  ✔ V12 Lange Wagen neben dem Nachbarbogen (Vortritt, genaue Freigabe) – 345 Szenen an 7476 Paaren (3076 nah; 7.5 m: frei 48 (nah 42), eng 0, knapp 1, mit Lkw daneben 84; 12 m: frei 42 (nah 24), eng 52, knapp 1, mit Lkw daneben 65; 18.1 m: frei 22 (nah 0), eng 0, knapp 0, mit Lkw daneben 30): frei aufgehalten 0 (größte Verzögerung 0.0 s), eng verhungert 0 (höchstens 0 Wagen des Stroms davor), Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0; überstreicht Wartende im Spiel: 0 Paare (in der Stichprobe übersprungen 0)
+  ✔ V13 Lkw und geparkte Wagen (Parkverbot an Knicken) – eigene Rechnung: 86 von 6972 Plätzen überstrichen (1.2 %; 7 davon erst im Bogen, 79 an Knicken der Spur; mit 0.05 m Zugabe 153), gesperrt 123 (fehlt 0, zu streng 0); 220 Szenen mit Lkw (86 gezielt): Streifer in 0, vom Kern nicht gezählt 0, falsch gezählt 0, hängt 0; Einparken 34 Fahrten: Ziel überstrichen 0, trotz Verbot 0, ohne Ziel 0; geändertes Netz: Platz auf der Spur gesperrt, Platz 3 m weiter außen angenommen; Kerne: Taxi 6143 Plätze zur Wahl (überstrichen 0), Lieferwagen 2572 (0); Lauf an 2 Orten zu 40 s: 648 Marken, 134 Parkziele, auf überstrichenen Plätzen 0; Taxi am Platz: 8 Szenen mit Taxi auf überstrichenem Platz, vom Kern gezählt 8
+  ✔ V14 Prüfnetze: Nachbarbögen, Kette kurzer Linien, später Konfliktpunkt – N1: 7.5 m berührt mit der Nase bei 5.0–14.5 m; 12 m berührt mit der Nase bei 4.0–20.0 m (Bogen außen 11.9 m) | N1 7.5 m: 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 a4 7.5 m: Strom in 20 s 2 (ohne den Langen 2), wartet auf G12 20.0 s, Zusammenstoß nein | N1 a4 12 m: Strom in 20 s 2 (ohne den Langen 2), wartet auf G12 20.0 s, Zusammenstoß nein | N1 a5 4.4 m: Strom in 20 s 0 (ohne den Langen 0), wartet auf G12 20.0 s, Zusammenstoß nein | N2 Kette (47 Linien zu 2.5 m): 1680 Schritte, größte Abweichung 0.000 m | N3 später Konfliktpunkt: 4 Szenen
+  ✔ V15 Letzter Ausweg nicht an der roten Ampel – Schlange von 4 Wagen bis 80 s an Rot: herausgenommen 0, alle durch ja; festgefahren ohne Rot weg nach 44.9 s
+Gegenproben (95), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ A01 Erzeugen fragt nur die Nase (Stand vor B1a) – rot: V1,V4,V6
+  ✔ A02 Erzeugen: Sicht nur für die halbe Länge – rot: V1,V4,V6
+  ✔ A03 Erzeugen zu streng (Sicht für 30 m Länge) – rot: V1
+  ✔ A04 Erzeugen ohne Sichtfrage – rot: V1,V4,V6,V11
+  ✔ A05 Erzeugen: Sicht für 4,4 m statt für den gewürfelten Wagen – rot: V1
+  ✔ A06 Entfernen (Blase) fragt nur die Nase (Stand vor B1a) – rot: V2,V4,V6
+  ✔ A07 Blase entfernt nie – rot: V2,V4,V6
+  ✔ A08 Umriss nur aus den vier Ecken (keine Punkte dazwischen) – rot: V2,V3,V7
+  ✔ A09 Umriss ohne die hintere Hälfte – rot: V1,V2,V3,V4,V6,V7
+  ✔ A10 Umriss ohne die vordere Hälfte – rot: V2,V3,V4,V6,V7
+  ✔ A11 Regel 18 fragt nur die Nase (Stand vor B1a) – rot: V3
+  ✔ A12 Regel 18 greift nie – rot: V3
+  ✔ A13 Regel 18 schon nach 40 s – rot: V3
+  ✔ A14 Regel 18 erst nach 50 s – rot: V3
+  ✔ A15 Blase entfernt Stehende schon nach 3 s – rot: V2
+  ✔ A16 Blase entfernt Stehende erst nach 8 s – rot: V2
+  ✔ A17 Blase entfernt Stehende erst ab 160 m – rot: V2
+  ✔ A18 Umriss nur auf der Mittellinie (ohne die Breite) – rot: V1,V2,V3,V6,V7
+  ✔ A19 Erzeugen: Heck vor statt hinter der Nase – rot: V1,V4,V7
+  ✔ A20 Zähler „im Bild erzeugt“ ist tot – rot: V11
+  ✔ A21 Ausparken ohne Sichtfrage am Bordstein – rot: V1,V4
+  ✗ A22 der geparkte Wagen verschwindet schon vor der Wegsuche (Stand vor Fassung 2) – Stelle nicht gefunden (zählt nicht)
+  ✔ A23 Zähler am Trichter ist tot – rot: V11
+  ✔ A24 Zähler am Trichter zählt jede Entfernung – rot: V4,V11
+  ✔ A25 Umriss in Schritten von 12 m statt 1 m – rot: V2,V3,V7
+  ✔ A26 Ausparken: Kasten am Bordstein nur 1 m lang – rot: V4
+  ✔ A27 Erzeugen: Breite fehlt (Kasten 0 m breit) – rot: V1,V6,V7
+  ✔ B02 im Blick erst, wenn alle Punkte im Blick sind – rot: V2,V3,V4,V6
+  ✔ B03 Wagen über 8 m nur an der Nase – rot: V2,V3
+  ✔ B04 Wagen unter 7 m nur an der Nase – rot: V2,V3,V4,V6
+  ✔ B08 Ausparken fragt die Sicht nur an der Nase – rot: V1,V4,V6
+  ✔ B09 Blase entfernt Stehende schon ab 101 m – rot: V2
+  ✔ B13 Blase misst den Abstand am Heck statt an der Nase – rot: V2
+  ✔ B14 fahrende Wagen entfernt die Blase nach der Nase – rot: V6
+  ✔ B15 Regel 18 am ganzen Wagen erst ab 7 m Länge – rot: V3
+  ✗ B16 Erzeugen am ganzen Wagen nur über 150 m – bleibt grün
+  ✔ C01 Heck im Bogen wieder gerade nach hinten (Spur davor nicht gemerkt) – rot: V8,V9,V14
+  ✔ C02 Heck hinter dem Bogen wieder gerade nach hinten (Bogen nicht gemerkt) – rot: V8,V9,V10,V14
+  ✔ C03 nur eine Linie gemerkt – rot: V9,V14
+  ✗ C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b) – bleibt grün
+  ✗ C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt – bleibt grün
+  ✔ C06 Freigabe: wer einmal im Nachlauf war, sperrt für immer – rot: V8
+  ✔ C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b) – rot: V10
+  ✔ C08 Hintermann sieht das Heck erst 5 m tief in der Spur – rot: V10
+  ✔ C09 Hintermann: Heck 6 m zu weit vorn gerechnet – rot: V10
+  ✗ C10 Heck beim Spurwechsel auch auf der Linie davor versetzt – bleibt grün
+  ✗ C11 Heck beim Spurwechsel gar nicht versetzt – bleibt grün
+  ✗ C12 vor der ältesten Linie nach vorn statt nach hinten – bleibt grün
+  ✔ C13 Ort des Hecks ohne die Linien zwischen Bogen und Nase – rot: V9
+  ✔ C14 Ort des Hecks ohne die Wagenlänge – rot: V9,V10,V14
+  ✔ C15 Nachlauf wird nie eingetragen – rot: V10,V14
+  ✔ C16 Nachlauf endet schon, wenn das Heck in den Bogen einfährt – rot: V14
+  ✔ C17 entfernte Wagen bleiben im Nachlauf – rot: V8,V10
+  ✔ D01 G13 wieder pauschal: jeder Wagen im Nachbarbogen sperrt (Stand vor B1c) – rot: V12
+  ✔ D02 G13 sperrt nie – rot: V12,V14
+  ✔ D03 G13 gibt 6 m zu früh frei – rot: V14
+  ✔ D04 Vortritt fehlt (Stand vor B1c) – rot: V12
+  ✔ D05 Vortritt bei jedem G12 (Stand vor B1e, Befund 11) – rot: V14
+  ✔ E10 Vortritt nie bei G12 – rot: V12
+  ✔ E11 Nachbarbogen: nur die Nase zählt (Nachlauf, Freigabe nicht) – rot: V12
+  ✗ D06 G12: Heck wieder gerade nach hinten (Stand vor B1c) – bleibt grün
+  ✔ D07 G13: Zugabe 0,6 m statt 0,12 m (sperrt, wo nichts sich berührt) – rot: V12
+  ✔ D08 G13: Kästen nur 0,5 m breit – rot: V12,V14
+  ✔ D09 G13: Wagen mit Freigabe in den Nachbarbogen sperrt nicht – rot: V12,V14
+  ✔ D10 G13: Wagen im Nachbarbogen sperrt nicht (nur Freigabe und Nachlauf) – rot: V12,V14
+  ✔ D11 Lage der Wagen für die Freigabe wird nie erneuert – rot: V10
+  ✔ D12 G13 nur für Wagen über 13 m – rot: V12,V14
+  ✔ D13 G13: Berührung nur bis zur halben Strecke gesucht – rot: V14
+  ✔ D20 kein Parkverbot (Stand vor B1d) – rot: V13
+  ✔ D21 Parkverbot in Schritten von 2,5 m und ohne Zugabe – rot: V13
+  ✔ D22 Parkverbot mit 0,2 m Zugabe (zu streng) – rot: V13
+  ✔ D23 Parkverbot nur aus den Bögen, nicht aus den Spuren – rot: V13
+  ✔ D24 Einparken beachtet das Verbot nicht – rot: V13
+  ✔ D25 Parkverbot für einen Pkw (4,4 m) statt für den Lkw – rot: V13
+  ✔ D26 Parkverbot einmal gerechnet gilt für jedes Netz – rot: V13
+  ✗ D27 Parkverbot nur für Wohnstraßen – bleibt grün
+  ✗ D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet – Stelle nicht gefunden (zählt nicht)
+  ✔ E01 fest vier Linien gemerkt (Stand vor B1e, HER_MAX) – rot: V14
+  ✔ E02 Linien nur bis 6 m vor der Wagenlänge gemerkt – rot: V9,V14
+  ✔ E03 Regel 18 zählt das Warten an Rot (Stand vor B1e) – rot: V15
+  ✔ E04 Regel 18 zählt nie – rot: V3,V15
+  ✔ E05 an Rot nur, wer 0,2 m vor der Linie steht – rot: V15
+  ✔ E06 an Rot: Licht des Bogens nicht gefragt – rot: V15
+  ✔ E07 Taxi wählt auch Plätze im Parkverbot (Stand vor B1e) – rot: V13
+  ✔ E08 Lieferwagen wählt auch Plätze im Parkverbot (Stand vor B1e) – rot: V13
+  ✔ E09 stehendes Taxi zählt beim Streifen nicht (Stand vor B1e) – rot: V13
+  ✔ P01 G13: Nachlauf im Nachbarbogen sperrt nicht – rot: V14
+  ✗ P03 konflikt13: Gegenrichtung im Speicher nicht getauscht – bleibt grün
+  ✔ P05 G13: Kästen nur, bis die Nase aus dem Bogen ist – rot: V14
+  ✗ P06 G13: Schritt 3 m statt 0,5 m – bleibt grün
+  ✔ P07 G12 nur die ersten 4 m – rot: V14
+  ✗ P08 Nachlauf endet 4 m vor dem Bogenende – bleibt grün
+  ✗ P09 G6-Nachlauf nur für Wagen über 10 m – bleibt grün
+  ✔ P12 Parkverbot mit 9 cm Zugabe – rot: V13
+  ✗ P16 Vortritt nur für Wagen über 10 m – bleibt grün
+ERGEBNIS: 14 von 15 Prüfungen, Gegenproben 80 von 95 rot (NICHT rot: A22 der geparkte Wagen verschwindet schon vor der Wegsuche (Stand vor Fassung 2); B16 Erzeugen am ganzen Wagen nur über 150 m; C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b); C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt; C11 Heck beim Spurwechsel gar nicht versetzt; C10 Heck beim Spurwechsel auch auf der Linie davor versetzt; C12 vor der ältesten Linie nach vorn statt nach hinten; D06 G12: Heck wieder gerade nach hinten (Stand vor B1c); D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet; D27 Parkverbot nur für Wohnstraßen; P03 konflikt13: Gegenrichtung im Speicher nicht getauscht; P08 Nachlauf endet 4 m vor dem Bogenende; P06 G13: Schritt 3 m statt 0,5 m; P09 G6-Nachlauf nur für Wagen über 10 m; P16 Vortritt nur für Wagen über 10 m)
+ENDE rc=1

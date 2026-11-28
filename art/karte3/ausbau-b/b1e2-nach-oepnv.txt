@@ -1,0 +1,13 @@
+=== Prüfung ÖPNV I (test/k3-oepnv.cjs) ===
+Langlauf: 8 Läufe zu 300 echten s; 51 Busse erschienen, 27 Halte, Ereignisse bus_haelt 26
+  ✔ O1 Daten (Halte, Wege) – 3 Linien, 26 Halte, 26 Abschnitte – Wege = Wegsuche (Richtungen, Art der Bögen), lückenlos, ohne Wohnstraßen
+  ✔ O2 Fahrplan im Takt – L1: Umlauf 420 Spielmin (7 Busse), Fahrzeit roh 765 echte s · L2: Umlauf 300 Spielmin (5 Busse), Fahrzeit roh 562 echte s · L3: Umlauf 420 Spielmin (7 Busse), Fahrzeit roh 774 echte s
+  ✔ O3 fern auf dem Weg – 18240 Lagen auf dem Weg, vorwärts; 2152 am Halt; Verspätung nur am Endhalt kleiner, um den Puffer (4-mal nachgerechnet; noch spät: 2)
+  ✔ O4 nie im Blick erscheinen – erschienen 51, im Blick 0 , unter 110 m 0 , im Blick verschwunden 0 ; Tag 0 8 Uhr 19 im Dienst (2 nah); 3 Uhr 0/0; fern im Verkehr 0
+  ✔ O5 hält an jedem Halt – Halte 27, übersprungen 0 , zu kurz 0 , vor Plan 0  (eigener Plan 24-mal), falsche Spur 0  (Szene L1-H03: Spur 1, rollt 0.04 m), bus_haelt 26 (ohne Bus 0), bus_faehrt 27 (nicht am Halt 0), abseits der Linie 0 
+  ✔ O6 Verspätung – zurück in den Fahrplan: 39 Busse, Verspätung Median 2 / 90 % 25 echte s; fern weit vom Wagen 0 
+  ✔ O7 aufräumen – Feierabend im Blick: fährt leer weiter nach 8 s; Reste 0  (Plätze an Ecken und Halten geprüft 1232), doppelt 0, Kern nah ohne Wagen 0 , Kern fern mit Wagen 0, nachts im Dienst 0
+  ✔ O8 Fahrschein – 2,9 m ja / 3,1 m nein, ohne Automat nein, 3,19 DM nein, 3,20 DM ja, schwarz zuerst (2,00 + 1,20), genau 320 Pf an kasse:oepnv, Geld-Prüfung 0
+  ✔ O9 Verkehr – Zusammenstöße mit Bus 0 (alle 0, mit Lkw des Verkehrs 0) , auf Wohnstraße/Gasse 0 , festgefahren entfernt 0 , längstes Warten außerhalb der Halte 41 s
+  ✔ O10 Gleichlauf, unberührt – Prüfsumme zweimal 1541632126 (mit Bus am Halt eingesetzt); verkehr.js, fahren.js, fuss.js, geld.js, fundament.js, welt_motor.html unverändert
+ERGEBNIS: 10 von 10 Prüfungen

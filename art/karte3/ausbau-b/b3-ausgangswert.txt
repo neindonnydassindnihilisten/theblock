@@ -1,0 +1,7 @@
+# Ausgangswert B3a am Kern vor B3a (Commit 2aed1bf, src/k3/verkehr.js), gemessen 28.11.2026 18:03 mit test/k3-dynamik.cjs Fassung 1
+=== Prüfung Verkehrsdynamik B3 (test/k3-dynamik.cjs) ===
+  ✗ D1 Vorbeifahren am stehenden Bus über die Gegenspur – der Pkw fuhr in 60 s nicht am stehenden Bus vorbei (Halt 11.2 s)
+  ✗ D2 Vorbeifahren mit Gegenverkehr – locker: der Pkw fuhr in 120 s nicht vorbei | locker: der Pkw ist nach 120 s noch vor der Kreuzung (bei 136 m) | dicht (alle 5 s): ausgeschert nie, vorbei nie, Berührungen 0, harte Bremsungen 0 | locker (alle 14 s): ausgeschert nie, vorbei nie, Berührungen 0, harte Bremsungen 0
+  ✔ D3 Kein Vorbeifahren in der Schlange, an der Haltelinie, vor der Kreuzung – schlange: ausgeschert nie | linie: ausgeschert nie | kreuzung: ausgeschert nie
+  ✗ D4 Vorbeifahren über die Nachbarspur derselben Richtung – der Pkw wechselte nicht auf die Nachbarspur | der Pkw fuhr in 40 s nicht vorbei
+ERGEBNIS: 1 von 4 Prüfungen
