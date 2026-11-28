@@ -23,6 +23,9 @@ let M, GS;
 try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
+  // AUSBAU-B Anfang (B4, Auftrag 2026-11-28-2325-ausbau-b): Kern Verkehr ↔ Leute, wenn es ihn gibt – die Probe-Dateien der Spur B melden ihn an (G1 liest alle Probe-Dateien aus welt3.py)
+  if (fs.existsSync(path.join(DIR, 'verkehrsleute.js'))) M.VL = lade('verkehrsleute');
+  // AUSBAU-B Ende
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 

@@ -10,9 +10,9 @@ const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation');
 const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
-const ALLE = ['L1 Hupen vor einem Läufer auf der Fahrbahn', 'L2 Hupen vor dem Spieler', 'L3 Hupen aus Ungeduld, nie in der Schlange an Rot', 'L4 Sirene des Einsatzwagens',
+const ALLE = ['L1 Hupen und starkes Bremsen vor einem Läufer auf der Fahrbahn', 'L2 Hupen vor dem Spieler', 'L3 Hupen aus Ungeduld, nie in der Schlange an Rot', 'L4 Sirene des Einsatzwagens',
   'L5 Spieler-Auto: Raser, Beinahe-Unfall, angefahren, Zusammenstoß, zu Fuß, Sprung', 'L6 Zusammenstoß im Verkehr', 'L7 Unfall ohne Fahndung, Meldung als eigenes Ereignis',
-  'L8 Langlauf in der Stadt: jeder Anlass begründet, keine Flut', 'R1 Wahrnehmung wie NPC I', 'R2 Anteile der Reaktionen nach Profil', 'R3 Helfen geht hin, Polizei rufen geht weg, Opfer liegt',
+  'L8 Langlauf in der Stadt: jeder Anlass begründet, keine Flut', 'R1 Wahrnehmung wie NPC I', 'R2 Anteile der Reaktionen nach Profil', 'R3 Helfen geht hin, Polizei rufen geht weg, Opfer liegt, Dauer der Reaktionen',
   'R4 Schimpfen nach dem Ausweichen', 'R5 Rang und Melder', 'R6 Gleichlauf: liest nur, wiederholbar', 'R7 Unberührt: npc.js, fuss.js, verkehr.js, polizei.js, fahren.js, Motor'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log, erg = new Map(), beleg = {};
@@ -40,7 +40,7 @@ const SOLL = {
   // Wahrnehmung (Wahl W31): hören / sehen (m), Schwere (Rang wie NPC I)
   arten: { hupen: [40, 30, 1], sirene: [150, 60, 1], raser: [20, 30, 1], beinahe: [25, 30, 2], unfall: [60, 50, 2], angefahren: [25, 40, 3] },
   dauer: { schimpfen: [3, 6], schauen: [2, 4], gaffen: [15, 40], fliehen_fahrbahn: [3, 3], fliehen: [8, 15], helfen: [40, 40], melden: [60, 60], liegt: [20, 20] },
-  helfen_m: 5, sigma: 4.5, runden: 36
+  helfen_m: 5, sigma: 4.5, runden: 100
 };
 // Gewichte der Reaktionen (Wahl W30) – eigene Rechnung aus dem Profil des Läufers (Angst, Jähzorn, Gesetz, Alter); rolle: ziel | sah | hoerte; fahrbahn: der Läufer quert gerade
 function gewichte(art, rolle, p, fahrbahn) {
@@ -115,6 +115,20 @@ if (will('L1')) {
   { const T = weltL(), { V, leute, ev } = T; laeufer(leute, 8, 170, 0, 1); V.hindernisse = [{ x: 150, y: 0, r: 0.5 }]; const a = V.neu('S0_0', 100, { v: 10, klasse: 'normal', weg: [0] });
     lauf(T, 30, () => { V.fussHindernisse = [{ x: 170, y: -0.5, bx: 170, by: 0.5, r: 0.4, fuss: 8 }]; });
     const h = ev.filter(e => e.art === 'hupen' && e.d.ziel === 8); if (h.length) f.push('Läufer 20 m vor dem Wagen als Ziel angehupt'); t.push('Läufer hinter dem Hindernis: ' + h.length); }
+  // starkes Bremsen: ein Läufer tritt 9 m vor einem Wagen mit 12 m/s auf die Fahrbahn → Beinahe-Unfall mit Ziel (Bremsen über 6 m/s²); tritt er 40 m davor auf die Fahrbahn → nichts
+  for (const [name, vor_m, soll] of [['9 m vor dem Wagen', 9, 1], ['40 m vor dem Wagen', 40, 0]]) {
+    const T = weltL(), { V, leute, ev } = T, a = V.neu('S0_0', 50, { v: 12, klasse: 'normal', weg: [0] }); let x = null, amax = 0, v0 = a.v, z0 = V.zeit;
+    lauf(T, 12, () => { if (x === null && a.d >= 100) { x = a.d + vor_m; laeufer(leute, 11, x, 0, 1); } if (x !== null) V.fussHindernisse = [{ x, y: -0.5, bx: x, by: 0.5, r: 0.4, fuss: 11 }];
+      if (V.zeit !== z0) { amax = Math.max(amax, (v0 - a.v) / (V.zeit - z0)); v0 = a.v; z0 = V.zeit; } });
+    const b = ev.filter(e => e.art === 'beinahe'); if (b.length !== soll || b.some(e => e.d.ziel !== 11 || e.d.auto !== a.nr)) f.push('Läufer ' + name + ': ' + b.length + ' Beinahe-Unfälle (Soll ' + soll + '), stärkstes Bremsen ' + amax.toFixed(1) + ' m/s²');
+    if (soll && amax <= SOLL.bremse_a) f.push('Fall leer: ' + name + ' nur ' + amax.toFixed(1) + ' m/s² gebremst'); t.push('Läufer ' + name + ': Bremsen bis ' + amax.toFixed(1) + ' m/s², Beinahe ' + b.length);
+  }
+  // starkes Bremsen vor etwas anderem (ein Hindernis 9 m vor ihm), während ein Läufer 25 m vor ihm auf der Fahrbahn ist → kein Beinahe-Unfall mit dem Läufer (nur bis 10 m)
+  { const T = weltL(), { V, leute, ev } = T, a = V.neu('S0_0', 50, { v: 12, klasse: 'normal', weg: [0] }); let x = null, amax = 0, v0 = a.v, z0 = V.zeit;
+    lauf(T, 12, () => { if (x === null && a.d >= 100) { x = a.d + 25; laeufer(leute, 12, x, 0, 1); V.hindernisse = [{ x: a.d + 9 + 0.5, y: 0, r: 0.5 }]; } if (x !== null) V.fussHindernisse = [{ x, y: -0.5, bx: x, by: 0.5, r: 0.4, fuss: 12 }];
+      if (V.zeit !== z0) { amax = Math.max(amax, (v0 - a.v) / (V.zeit - z0)); v0 = a.v; z0 = V.zeit; } });
+    const b = ev.filter(e => e.art === 'beinahe'); if (amax <= SOLL.bremse_a) f.push('Fall leer: vor dem Hindernis nur ' + amax.toFixed(1) + ' m/s²'); if (b.length) f.push('Läufer 25 m vorn bei starkem Bremsen vor einem Hindernis: Beinahe-Unfall');
+    t.push('Bremsen vor einem Hindernis bis ' + amax.toFixed(1) + ' m/s², Läufer 25 m vorn: Beinahe ' + b.length); }
   pruef(P_('L1'), !f.length, f.length ? f : t);
 }
 // ================= L2 Hupen vor dem Spieler =================
@@ -156,6 +170,9 @@ if (will('L3')) {
     if (hx.length) f.push(stil + ': der Stehende selbst hupt');
     t.push(stil + ': ab ' + SOLL.geduld[stil] + ' s Warten, ' + h.length + '×');
   }
+  // ein Wagen steht allein (Panne, ohne Vordermann) 40 s: er wird ungeduldig, hupt aber nicht – es gibt keinen, den er anhupen könnte
+  { const T = weltL({ saat: 6 }), { V, ev } = T, a = V.neu('S0_0', 200, { v: 0, klasse: 'normal', weg: [0], fahrstil: 'forsch' }); lauf(T, 40, () => { a.v = 0; a.d = 200; });
+    const h = ev.filter(e => e.art === 'hupen'); if (a.warten < 30) f.push('Fall leer: Panne wartete nur ' + a.warten.toFixed(0) + ' s'); if (h.length) f.push('Panne allein: ' + h.length + '× gehupt'); t.push('Panne allein 40 s: ' + h.length + '× gehupt'); }
   // Schlange an Rot: drei forsche Wagen stehen 100 s an der Linie – keiner hupt
   { const T = weltL({ umlauf: 140, gruen: 10, saat: 5 }), { V, ev } = T; while (V.zeit < 12) T.w.schritt();
     const Q = [0, 1, 2].map(k => V.neu('S0_0', 399.5 - k * 7, { v: 0, klasse: 'normal', weg: [0], fahrstil: 'forsch' })); lauf(T, 100);
@@ -198,7 +215,11 @@ if (will('L5')) {
   { const r = pass({ x0: 50, y: 0, v: 6, s: 15, leute: [[5, 100, 0.5]] }), r2 = pass({ x0: 50, y: 0, v: 1.5, s: 40, leute: [[5, 80, 0.5]] });
     const a = r.ev.filter(e => e.art === 'angefahren'); if (a.length !== 1 || a[0].d.opfer !== 5) f.push('angefahren: ' + JSON.stringify(a.map(e => e.d)) + ' (Soll einmal Opfer 5)');
     if (r.ev.some(e => e.art === 'beinahe' && e.d.ziel === 5)) f.push('Opfer bekam zusätzlich Beinahe'); if (zahl(r2.ev, 'angefahren')) f.push('1,5 m/s als angefahren');
-    t.push('angefahren ' + a.length + '; langsam ' + zahl(r2.ev, 'angefahren')); }
+    // 0,2 m neben dem Kasten (Läufer 1,075 m neben der Mitte) zählt als angefahren (Körper 0,3 m); fährt der Wagen 3 s später rückwärts noch einmal über ihn, kein zweites (je Läufer alle 10 s)
+    const r3 = pass({ x0: 50, y: 0, v: 6, s: 15, leute: [[9, 100, 1.075]] });
+    const r4 = pass({ x0: 90, y: 0, v: 6, s: 6, leute: [[10, 100, 0]], jede: (k, c) => { const tt = k / 30; c.v = tt < 3 ? 6 : -6; fahre(c, 1 / 30); } });
+    if (zahl(r3.ev, 'angefahren') !== 1) f.push('0,2 m neben dem Kasten: angefahren ' + zahl(r3.ev, 'angefahren') + ' (Soll 1)'); if (zahl(r4.ev, 'angefahren') !== 1) f.push('vor und zurück über den Läufer: angefahren ' + zahl(r4.ev, 'angefahren') + ' (Soll 1)');
+    t.push('angefahren ' + a.length + '; langsam ' + zahl(r2.ev, 'angefahren') + '; 0,2 m daneben ' + zahl(r3.ev, 'angefahren') + '; vor und zurück ' + zahl(r4.ev, 'angefahren')); }
   // (d) Zusammenstoß mit einem stehenden Wagen des Verkehrs: hinein mit 6 m/s, 15 s stehen bleiben → 1; zurück, nach 12 s wieder hinein → 2; nach 5 s noch einmal → weiter 2
   // X steht mit der Nase bei 200 (Heck 195,6); das Spieler-Auto (4,3 m) berührt ihn ab x = 193,45 und fährt bis 194,0 hinein. Ablauf: hinein (t ≈ 4 s), 16 s stehen, zurück auf 182,
   // wieder hinein (t ≈ 24 s, 20 s nach dem ersten → zweites Ereignis), zurück, nach 4 s wieder hinein (kein drittes)
@@ -261,6 +282,8 @@ function wahr(N, q, ox, oy, art, stunde) {
   return { sah: d <= sw && (d <= 3 || w <= 100) && fr, hoerte: d <= h * (fr ? 1 : 0.5), d };
 }
 const STAT = { erwart: {}, var: {}, ist: {}, fehl_wahr: [], ohne_wahr: [], n_ev: 0, n_wahr: 0, ziel: 0 };
+// je Gruppe zusätzlich nach Band des Profils (Jähzorn bzw. Angst unter 40, 40–60, über 60), damit Gewichte, die am Profil hängen, nicht im Mittel verschwinden
+const band = v => v < 40 ? 'u40' : v <= 60 ? '40-60' : 'ue60';
 function zaehle(gruppe, g, ist) {
   const s = Object.values(g).reduce((a, b) => a + b, 0); if (!s) return;
   for (const [k, w] of Object.entries(g)) { if (k === 'ignorieren') continue; const p = w / s, key = gruppe + ':' + (ZEIGE[k] || k); STAT.erwart[key] = (STAT.erwart[key] || 0) + p; STAT.var[key] = (STAT.var[key] || 0) + p * (1 - p); }
@@ -276,6 +299,7 @@ if (['R1', 'R2', 'R3', 'L7', 'R5'].some(will)) {
   // Helfer und Melder werden 10 s nach ihrem Start gemessen (Abstand zum Ort gegen den Abstand beim Start)
   const messe = () => { for (const h of offen) if (!h.fertig && T.W.uhr.t - h.t0 >= 10 * T.W.uhr.tempo) { h.fertig = true; const q = F.leute.includes(h.m) ? F.lage(h.m) : null; h.d1 = q ? Math.hypot(q.x - h.ox, q.y - h.oy) : null; } };
   for (let k = 0; k < SOLL.runden * arten.length; k++) {
+    if (k === SOLL.runden * arten.length / 2) W.uhr.stelle(22);   // zweite Hälfte nachts: Sicht × 0,6 (wie NPC I)
     const art = arten[k % arten.length], sp = W.spieler, nah = F.leute.filter(m => { const q = F.lage(m); return Math.hypot(q.x - sp.x, q.y - sp.y) < 60 && !N.r.has(m.nr); });
     messe(); if (!nah.length) { W.laufe_echt(5); continue; }
     const m0 = nah[z.ganz(nah.length)], q0 = F.lage(m0), ox = q0.x + z.zwischen(-3, 3), oy = q0.y + z.zwischen(-3, 3);
@@ -294,7 +318,8 @@ if (['R1', 'R2', 'R3', 'L7', 'R5'].some(will)) {
       STAT.n_wahr++;
       const rolle = ziel === m.nr ? 'ziel' : w.sah ? 'sah' : 'hoerte'; if (rolle === 'ziel') STAT.ziel++;
       const fb = F.K[m.e] && F.K[m.e][2] === 'uebergang' && m.quert;
-      zaehle(art + '/' + rolle, gewichte(art, rolle, N.profil(m), fb), neu ? neu.zeige : null);
+      const pr = N.profil(m), gw = gewichte(art, rolle, pr, fb), ist = neu ? neu.zeige : null;
+      zaehle(art + '/' + rolle, gw, ist); zaehle(art + '/' + rolle + '/J' + band(pr.jaehzorn), gw, ist); zaehle(art + '/' + rolle + '/A' + band(pr.angst), gw, ist);
       if (neu && (neu.zeige === 'hilft' || neu.zeige === 'ruft Polizei')) { const h = { m, ox, oy, d0: Math.hypot(q.x - ox, q.y - oy), t0: W.uhr.t }; offen.push(h); (neu.zeige === 'hilft' ? helfer : melder).push(h); }
     }
     if (art === 'unfall' || art === 'angefahren') unfaelle.push(nr);
@@ -312,7 +337,7 @@ if (will('R1')) {
 if (will('R2')) {
   const f = [], t = [], keys = new Set([...Object.keys(STAT.erwart), ...Object.keys(STAT.ist)]);
   for (const k of [...keys].sort()) { const e = STAT.erwart[k] || 0, v = STAT.var[k] || 0, i = STAT.ist[k] || 0, s = Math.sqrt(v);
-    if (Math.abs(i - e) > SOLL.sigma * s + 0.5) f.push(k + ': ' + i + ' statt ' + e.toFixed(1) + ' ± ' + (SOLL.sigma * s).toFixed(1)); if (e >= 3) t.push(k + ' ' + i + '/' + e.toFixed(0)); }
+    if (Math.abs(i - e) > SOLL.sigma * s + 0.5) f.push(k + ': ' + i + ' statt ' + e.toFixed(1) + ' ± ' + (SOLL.sigma * s).toFixed(1)); if (e >= 3 && !/\/[JA]/.test(k)) t.push(k + ' ' + i + '/' + e.toFixed(0)); }
   for (const k of ['unfall/sah:hilft', 'unfall/sah:ruft Polizei', 'unfall/sah:gafft', 'hupen/ziel:schimpft', 'beinahe/ziel:schimpft', 'raser/sah:schimpft', 'sirene/sah:schaut']) if (!(STAT.ist[k] > 0)) f.push('Fall leer: ' + k);
   pruef(P_('R2'), !f.length, f.length ? f : ['beobachtet/erwartet: ' + t.join(', ')]);
 }
@@ -328,7 +353,17 @@ if (will('R3')) {
   if ([...je.values()].some(n => n > 1)) f.push('mehrere Meldungen je Unfall'); if (!um.length) f.push('Fall leer: keine unfall_meldung');
   if (um.some(e => !RW.unfaelle.includes(e.d.ereignis))) f.push('Meldung ohne Unfall');
   if (!RW.opfer.length) f.push('Fall leer: kein Opfer');
-  pruef(P_('R3'), !f.length, f.length ? f : [hin + ' von ' + hn + ' Helfern nach 10 s am Ort oder 2 m näher, ' + weg + ' von ' + wn + ' Meldern weiter weg; ' + um.length + ' Meldungen zu ' + je.size + ' Unfällen (je höchstens eine); ' + RW.opfer.length + ' Opfer liegen']);
+  // Dauer: je Ziel eines Beinahe-Unfalls die Zeit, bis seine Reaktion endet (schimpft 3–6 s, schaut 2–4 s, flieht 8–15 s) und Opfer liegen 20 s
+  const DA = {}; { const T2 = weltG({ saat: 17, leute: 2 }), W2 = T2.W, F2 = T2.F, N2 = T2.N; W2.laufe_echt(5);
+    for (let k = 0; k < 40; k++) { const sp = W2.spieler, c = F2.leute.filter(m => !N2.r.has(m.nr) && Math.hypot(F2.lage(m).x - sp.x, F2.lage(m).y - sp.y) < 60); if (!c.length) { W2.laufe_echt(2); continue; }
+      const m = c[k % c.length], q = F2.lage(m), art = k % 8 === 7 ? 'angefahren' : 'beinahe';
+      W2.ereignisse.melde(art, { x: q.x + 1, y: q.y, dauer: 30, von: 'pruefung', daten: art === 'beinahe' ? { ziel: m.nr } : { opfer: m.nr } }); W2.schritt(); W2.schritt();
+      const r = N2.r.get(m.nr); if (!r || !r.zeige) continue; let n = 0; while (N2.r.get(m.nr) === r && F2.leute.includes(m) && n < 50 * 30) { W2.schritt(); n++; }
+      if (F2.leute.includes(m) && N2.r.get(m.nr) !== r) (DA[r.zeige] = DA[r.zeige] || []).push((n + 2) / 30); } }
+  const BAND = { schimpft: SOLL.dauer.schimpfen, schaut: SOLL.dauer.schauen, flieht: SOLL.dauer.fliehen, liegt: SOLL.dauer.liegt };
+  for (const [z, l] of Object.entries(DA)) { const b = BAND[z]; if (!b) continue; const aus = l.filter(x => x < b[0] - 0.15 || x > b[1] + 0.15); if (aus.length) f.push(z + ': Dauer ' + aus.map(x => x.toFixed(1)).join(', ') + ' s außerhalb ' + b.join('–') + ' s'); }
+  for (const z of ['schimpft', 'schaut', 'liegt']) if (!(DA[z] && DA[z].length)) f.push('Fall leer: keine Dauer für „' + z + '“');
+  pruef(P_('R3'), !f.length, f.length ? f : ['Dauer ' + Object.entries(DA).map(([z, l]) => z + ' ' + Math.min(...l).toFixed(1) + '–' + Math.max(...l).toFixed(1) + ' s (' + l.length + ')').join(', ') + '; ' + hin + ' von ' + hn + ' Helfern nach 10 s am Ort oder 2 m näher, ' + weg + ' von ' + wn + ' Meldern weiter weg; ' + um.length + ' Meldungen zu ' + je.size + ' Unfällen (je höchstens eine); ' + RW.opfer.length + ' Opfer liegen']);
 }
 // ================= L7 Unfall ohne Fahndung =================
 if (will('L7')) {
@@ -346,11 +381,11 @@ if (will('R4')) {
     F.leute.length = 0; const sp = W.spieler; const g = F.gehwege.filter(g => g.l > 60 && F.K[g.i][2] === 'gehweg').sort((a, b) => Math.hypot(a.x - sp.x, a.y - sp.y) - Math.hypot(b.x - sp.x, b.y - sp.y))[saat - 30];
     const m = F.neu(g.i, F.K[g.i][3] / 2, true); m.v = 1.3; const q0 = F.lage(m), ux = Math.cos(q0.a), uy = Math.sin(q0.a), off = [0, 0.3, -0.3, 0.6][saat % 4];   // seitlicher Versatz der Bahn zum Läufer (m)
     const c = auto(q0.x + ux * 30 - uy * off, q0.y + uy * 30 + ux * off, Math.atan2(-uy, -ux), 8); T.auto = c; Object.assign(W.spieler, { x: c.x, y: c.y, blick: c.a });
-    let aus = false, ende = null, bein = false, r_vl = null;
+    let aus = false, ende = null, bein = false, r_vl = null, aus0 = null;   // aus0: Runde, in der das Ausweichen begann (NPC I: 3 s, REGELN.auto.dauer_s)
     for (let k = 0; k < 8 * 30; k++) { fahre(c, 1 / 30); W.spieler.x = c.x; W.spieler.y = c.y; W.schritt();
-      const r = N.r.get(m.nr); if (r && r.art === 'ausweichen') aus = true; else if (aus && ende === null) ende = W.runde;
+      const r = N.r.get(m.nr); if (r && r.art === 'ausweichen') { if (!aus) aus0 = W.runde; aus = true; } else if (aus && ende === null) ende = W.runde;
       if (T.ev.some(e => e.art === 'beinahe' && e.d.ziel === m.nr)) bein = true;
-      if (r && r.zeige && r.art !== 'ausweichen' && r_vl === null) { r_vl = W.runde; if (ende === null) zu_frueh++; } }
+      if (r && r.zeige && r.art !== 'ausweichen' && r_vl === null) { r_vl = W.runde; if (ende === null || (r.zeige !== 'liegt' && W.runde < aus0 + 3 * 30 - 2)) zu_frueh++; } }
     if (process.env.B4_DEBUG) console.log('R4', saat, 'aus', aus, 'bein', bein, 'ende', ende, 'r_vl', r_vl, JSON.stringify(T.ev.filter(e => SOLL.arten[e.art]).map(e => [e.art, e.d.ziel, e.d.opfer])));
     if (aus && bein) { faelle++; if (r_vl !== null) danach++; const gw = gewichte('beinahe', 'ziel', N.profil(m)), s = Object.values(gw).reduce((a, b) => a + b, 0); erw += 1 - gw.ignorieren / s; }
   }
@@ -377,12 +412,14 @@ if (will('R5')) {
 if (will('R6')) {
   const f = [];
   const sum = T => { const N = T.N, F = T.F, V = T.V; const z = [V.zustand(), N.zustand(), F.leute.map(m => [m.nr, m.e, +m.s.toFixed(3)])]; return JSON.stringify(z).length + ':' + require('crypto').createHash('sha1').update(JSON.stringify(z)).digest('hex').slice(0, 12); };
-  const lauf2 = o => { const T = weltG(Object.assign({ saat: 21, stunde: 8, leute: 1 }, o)); T.W.laufe_echt(40); return { s: sum(T), T }; };
+  // Bahnhof 8 Uhr, 300 echte s: dort hupen Wagen des Verkehrs (L8) – ein Kern, der beim Erkennen etwas ändert, fiele auf
+  const lauf2 = o => { const T = weltG(Object.assign({ saat: 41, stunde: 8, leute: 1, ort: ORT('Test: Bus – Bahnhof (Linien 2 und 3)') }, o)); T.W.laufe_echt(300); return { s: sum(T), T }; };
   const ohne = lauf2({ ohne: true }), stumm = lauf2({ stumm: true }), a = lauf2({}), b = lauf2({});
   if (ohne.s !== stumm.s) f.push('der Kern ohne Ereignisse (stumm) ändert Verkehr, Leute oder NPC I');
+  const nst = stumm.T.ev.filter(e => SOLL.arten[e.art] || e.art === 'unfall_meldung').length; if (nst) f.push('der stumme Kern meldete ' + nst + ' Ereignisse');
   if (a.s !== b.s || a.T.W.pruefsumme() !== b.T.W.pruefsumme()) f.push('zweimal verschieden');
-  if (!stumm.T.VL || !stumm.T.VL.z || !(stumm.T.VL.z.geprueft > 0)) f.push('Fall leer: der stumme Kern prüfte nichts');
-  pruef(P_('R6'), !f.length, f.length ? f : ['ohne Kern = Kern stumm (Verkehr, NPC I, Läufer gleich nach 40 s); mit Kern zweimal gleich (' + a.T.W.pruefsumme() + ')']);
+  if (!stumm.T.VL || !stumm.T.VL.z || !(stumm.T.VL.z.hupen > 0)) f.push('Fall leer: der stumme Kern erkannte kein Hupen');
+  pruef(P_('R6'), !f.length, f.length ? f : ['ohne Kern = Kern stumm (Verkehr, NPC I, Läufer gleich nach 300 s am Bahnhof); mit Kern zweimal gleich (' + a.T.W.pruefsumme() + ')']);
 }
 // ================= L8 Langlauf =================
 if (will('L8')) {
@@ -420,8 +457,21 @@ let ok = 0; for (const p of PRUEF) { const g = erg.get(p) === true; if (g) ok++;
 const rot = PRUEF.filter(p => erg.get(p) !== true).map(p => p.split(' ')[0]);
 if (MUT) { console.log('ROT: ' + rot.join(',')); process.exit(0); }
 log('ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen');
-if (!OHNE) {
-  const GP = path.join(ROOT, 'test/k3-verkehrsleute-mutationen.cjs'); if (fs.existsSync(GP)) { const r = cp.spawnSync('node', [GP], { encoding: 'utf8', stdio: 'inherit' }); if (r.status) process.exit(1); }
-  else { console.log('Gegenproben: test/k3-verkehrsleute-mutationen.cjs fehlt'); process.exit(1); }
+if (OHNE) process.exit(ok === PRUEF.length ? 0 : 1);
+// Gegenproben (test/k3-verkehrsleute-mutationen.cjs): je Zeile eine Kopie von src/k3 mit einer verfälschten Stelle; muss in den genannten Prüfungen rot werden; der unveränderte Kern im selben Modus ROT leer (F73)
+{
+  const MU = require(path.join(ROOT, 'test/k3-verkehrsleute-mutationen.cjs')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b4-'));
+  const kopie = m => { const d = fs.mkdtempSync(path.join(tmp, 'k-')); for (const x of fs.readdirSync(path.join(ROOT, 'src/k3'))) if (x.endsWith('.js')) fs.copyFileSync(path.join(ROOT, 'src/k3', x), path.join(d, x));
+    if (m) { const p = path.join(d, m[1]); let s = fs.readFileSync(p, 'utf8'); const von = [].concat(m[2]), nach = [].concat(m[3]); for (let i = 0; i < von.length; i++) { if (s.split(von[i]).length !== 2) return null; s = s.replace(von[i], () => nach[i]); } fs.writeFileSync(p, s); } return d; };
+  const ausA = (d, nur) => new Promise(res => cp.execFile('node', [__filename, '--kerne', d, '--mutation'].concat(nur ? ['--nur', nur] : []), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
+  (async () => {
+    const o0 = await ausA(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
+    console.log('Gegenproben (' + MU.length + '), unveränderter Kern: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – FEHLER'));
+    let rot = 0; const gr = [], z = new Array(MU.length); let i0 = 0;
+    const arbeiter = async () => { while (i0 < MU.length) { const i = i0++, m = MU[i], d = kopie(m); if (!d) { z[i] = '  ✗ ' + m[0] + ' – Stelle nicht gefunden'; gr.push(m[0]); continue; }
+      const o = await ausA(d, m[4]), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : ''; if (!mm || /LÄDT NICHT/.test(o)) { z[i] = '  ✗ ' + m[0] + ' – lädt nicht'; gr.push(m[0]); } else if (r) { rot++; z[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { z[i] = '  ✗ ' + m[0] + ' – bleibt grün'; gr.push(m[0]); } } };
+    await Promise.all([arbeiter(), arbeiter()]); console.log(z.join('\n'));
+    const alle = ok === PRUEF.length && rot === MU.length && rot0 === '';
+    console.log('ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (gr.length ? ' (NICHT rot: ' + gr.join('; ') + ')' : '')); process.exit(alle ? 0 : 1);
+  })();
 }
-process.exit(ok === PRUEF.length ? 0 : 1);

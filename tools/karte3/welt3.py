@@ -917,7 +917,35 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
              '(in einer gebauten Ampel 6 statt 4 Wagen in 20 s Grün, D8). Hier: am Ampel-Übergang am Bahnhof stehen bleiben und eine Grünphase ansehen; dann „Einsatzwagen: Auto hinter dir“ drücken. '
              'Worauf achten: die Schlange rollt zügig ab, keiner fährt in die Kreuzung, wenn dahinter kein Platz ist; vor dem Einsatzwagen fahren die Autos zur Seite, an der Kreuzung bekommt der Querverkehr keine neue Freigabe, solange er kommt.',
         fehlt=_DF + ' Ob gerade ein Auto hinter dir fährt, hängt vom Verkehr ab (der Knopf nimmt das nächste bis 120 m).'))
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy
+    # B4 Passanten reagieren auf Autos und Unfälle (Lauf 6, 28.11.2026, Auftrag 2026-11-28-2325-ausbau-b; Bauzettel docs/plan/bauzettel-verkehrsleute-ab.md): Kern verkehrsleute.js, Probe verkehrsleute_probe.js
+    KERN += '\n' + open('src/k3/verkehrsleute.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/verkehrsleute_probe.js').read()
+    _VS = ('Verkehr und Leute, Spur B, Paket B4: Passanten reagieren auf Autos und Unfälle. Anlässe: Autos hupen (stehen 6 s vor einem Läufer auf der Fahrbahn, 4 s vor dir, oder sind ungeduldig hinter einem Stehenden – nie in der Schlange an Rot), '
+           'Sirene eines Einsatzwagens, du fährst schneller als 54 km/h an Leuten vorbei, Beinahe-Unfall (dein Auto kommt einem Läufer bis 1 m nahe ab 18 km/h, oder einem Wagen bis 0,6 m – der hupt dann), '
+           'Zusammenstoß (mit einem Wagen, einem geparkten Auto) und angefahren (ab 7 km/h). Wer es sieht oder hört (wie bei den Leuten: Blickfeld, Wände, nachts weniger weit), reagiert nach seiner Art: '
+           'schimpft, schaut, gafft, flieht, hilft (geht hin) oder ruft die Polizei (geht zur Zelle); das Opfer liegt (Platzhalter). Wem gehupt wurde oder wer ausweichen musste, schimpft eher, je jähzorniger er ist. '
+           'Zahlen: Wahlen W29–W31 (docs/plan/wahlen-b.md), gemessen in art/karte3/ausbau-b/b4-test.txt. Oberes Kästchen über dem Kopf: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei, rot flieht; '
+           'Zettel „Leute und Autos (Probe)“ links. Taste G im Auto: hupen. ')
+    _VF = ('Die Polizei kommt nach einem Unfall noch nicht (Paket B5), Autos nehmen keinen Schaden und Fahrer steigen nicht aus (B7), Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
+           'Die Kästchen zeichnet der Motor als Kästen (keine Figuren-Bewegung wie Fäusteschütteln).')
+    _ab_vl = []
+    _oa = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Auto auf Leute zu'), None)
+    if _oa:
+        _ab_vl.append(dict(n='Test: Verkehr B – Leute reagieren auf dein Auto (Markt)', x=_oa['x'], z=_oa['z'], blick=_oa['blick'], auto=_oa['auto'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_VS + 'Hier: Straße am Markt, der Wagen steht vor dir (F einsteigen). Fahr langsam an Leuten vorbei, dann schneller als 54 km/h, dann knapp an jemandem vorbei (oder hup mit G). '
+                 'Worauf achten: wer ausweicht, schimpft danach (lila) oder schaut; bei Raserei schauen die Leute; wen du triffst, der liegt (weiß), Umstehende gaffen, helfen (grün, gehen hin) oder rufen die Polizei (blau, gehen weg).',
+            fehlt=_VF))
+    _om = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Markt (Streit, Gefahr)'), None)
+    if _om:
+        _ab_vl.append(dict(n='Test: Verkehr B – Unfall am Markt (Knopf)', x=_om['x'], z=_om['z'], blick=_om['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_VS + 'Hier: Markt. Entwickler-Menü (H) → „Leute und Autos (Probe)“ → „Zusammenstoß hier“ oder „Hupen hier“ (der Anlass liegt dort, wo du stehst). '
+                 'Worauf achten: beim Zusammenstoß gaffen viele, einige gehen hin (helfen), wenige rufen die Polizei, Ängstliche gehen weg; beim Hupen schauen nur wenige; wer hinter einer Wand ist, hört es nur halb so weit.',
+            fehlt=_VF + ' Der Knopf meldet den Anlass nur (kein Auto dazu).'))
+    _ab_vl.append(dict(n='Test: Verkehr B – Hupen an der Ampel (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_VS + 'Hier: Ampel-Übergang am Bahnhof. Bleib auf der Fahrbahn stehen, wenn die Autos Grün haben: nach 4 s hupt der erste Wagen (dann alle 10 s). '
+             'Worauf achten: in der Schlange an Rot hupt keiner; Leute in der Nähe schauen kurz; im Langlauf am Bahnhof um 8 Uhr hupten in 5 Minuten 3 Wagen (art/karte3/ausbau-b/b4-test.txt, L8).',
+        fehlt=_VF))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

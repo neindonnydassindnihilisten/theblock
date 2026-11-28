@@ -1,0 +1,73 @@
+// THE BLOCK – Gegenproben der Prüfung „Verkehr ↔ Leute“ B4 (Spur B, Ausbau-Lauf 6, 28.11.2026; F65, F68, F72, F73; Lehren LB1, LB9):
+// je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen]. Je Regel und je Zahl eine Verfälschung; jede muss in den genannten Prüfungen rot werden.
+// Nicht als Gegenprobe (gleichwertig, nachgerechnet 28.11.): „Ort des Stoßes im Verkehr am ersten statt in der Mitte beider Wagen“ – 1 m Unterschied bei 4 m Spielraum, ohne Wirkung auf Reaktionen;
+// „Zusammenstoß mit einem Wagen ohne Kontaktbeginn“ – mehr als ein Ereignis gäbe es nur bei Dauerkontakt mit mindestens 2 m/s Unterschied über 10 s; ein 4,4-m-Wagen ist bei 2 m/s nach höchstens
+// 4,4 s vorbei, und gegen einen Stehenden hält die Fahrphysik den Wagen an (Tempo 0 → kein Ereignis, L5 (d) „16 s stehen“).
+'use strict';
+const V = 'verkehrsleute.js';
+module.exports = [
+  // ---------- Erkennen: Hupen ----------
+  ['E01 nie vor einem Läufer hupen', V, "if (h) { ziel = h.fuss; grund = 'laeufer'; }", '', 'L1'],
+  ['E02 vor dem Läufer schon nach 3 s', V, 'hup_fuss_s: 6,', 'hup_fuss_s: 3,', 'L1'],
+  ['E03 Läufer bis 30 m vor dem Wagen', V, 'hup_fuss_m: 8,', 'hup_fuss_m: 30,', 'L1'],
+  ['E04 alle 5 s wieder', V, 'hup_wieder_s: 10,', 'hup_wieder_s: 5,', 'L1,L2,L3'],
+  ['E05 vor dem Spieler schon nach 2 s', V, 'hup_spieler_s: 4,', 'hup_spieler_s: 2,', 'L2'],
+  ['E06 Spieler hupt ohne Grenze', V, 'hup_spieler_wieder_s: 1,', 'hup_spieler_wieder_s: 0,', 'L2'],
+  ['E07 Ziel beim Hupen ohne Kegel', V, 'hup_kegel_grad: 30,', 'hup_kegel_grad: 180,', 'L2'],
+  ['E08 Ungeduld ohne Fahrstil (alle 25 s)', V, 'const g = (this.STIL[a.fahrstil] || this.STIL.normal || { geduld_s: 25 }).geduld_s;', 'const g = 25;', 'L3'],
+  ['E09 Ungeduld auch in der Schlange an Rot', V, "seg.art === 'spur' && !V.amRot(seg)", "seg.art === 'spur'", 'L3'],
+  ['E10 Ungeduld ohne stehenden Vordermann', V, "if (vor && vor.v < R.steht_v) { ziel = null; grund = 'ungeduld'; }", "{ ziel = null; grund = 'ungeduld'; }", 'L3'],
+  ['E11 nie vor dem Spieler hupen', V, "{ ziel = 'spieler'; grund = 'spieler'; }", '{ }', 'L2'],
+  ['E12 Stehen ab 2 m/s', V, 'steht_v: 0.5,', 'steht_v: 2,', 'L1,L2'],
+  // ---------- Sirene ----------
+  ['E13 Sirene alle 2 s', V, 'sirene_s: 4,', 'sirene_s: 2,', 'L4'],
+  ['E14 Sirene an jedem Wagen', V, 'if (a.einsatz && r - st.t_sir', 'if (r - st.t_sir', 'L4'],
+  // ---------- Spieler-Auto ----------
+  ['E15 Raser ab 13 m/s', V, 'raser_v: 15,', 'raser_v: 13,', 'L5'],
+  ['E16 Raser bis 10 m neben der Bahn', V, 'raser_quer_m: 8,', 'raser_quer_m: 10,', 'L5'],
+  ['E17 Raser jede Runde', V, 'raser_wieder_s: 2,', 'raser_wieder_s: 0,', 'L5'],
+  ['E18 Beinahe ab 3 m/s', V, 'beinahe_v: 5,', 'beinahe_v: 3,', 'L5'],
+  ['E19 Beinahe bis 1,5 m', V, 'beinahe_m: 1.0,', 'beinahe_m: 1.5,', 'L5'],
+  ['E20 Beinahe schon beim Herankommen', V, 'if (!nah && s.kand) { s.kand = false;', 'if (s.kand) { s.kand = false;', 'L5'],
+  ['E21 Beinahe gleich nach dem Treffer', V, 'beinahe_nach_treffer_s: 2,', 'beinahe_nach_treffer_s: 0,', 'L5'],
+  ['E22 Körper ohne Breite', V, 'treffer_r: 0.3,', 'treffer_r: 0,', 'L5'],
+  ['E23 angefahren auch im Schritttempo', V, 'stoss_v: 2,', 'stoss_v: 0,', 'L5'],
+  ['E24 angefahren bei jedem neuen Kontakt', V, 'treffer_wieder_s: 10,', 'treffer_wieder_s: 0,', 'L5'],
+  ['E25 Zusammenstoß alle 3 s', V, 'stoss_wieder_s: 10,', 'stoss_wieder_s: 3,', 'L5,L6'],
+  ['E27 knapp vorbei bis 1,2 m', V, 'beinahe_auto_m: 0.6,', 'beinahe_auto_m: 1.2,', 'L5'],
+  ['E28 knapp vorbei erst ab 9 m/s Unterschied', V, 'beinahe_auto_dv: 4,', 'beinahe_auto_dv: 9,', 'L5'],
+  ['E29 der andere hupt nicht', V, "this.melde('hupen', qa.x, qa.y, 'verkehr', { wer: 'verkehr', auto: a.nr, ziel: 'spieler', grund: 'beinahe' });", '', 'L5'],
+  ['E30 geparkte Wagen nicht gesehen', V, "const drin = (b === 'fest' || b === 'taxi') && ueberlappen", 'const drin = false && ueberlappen', 'L5'],
+  ['E31 auch freie Plätze', V, "const drin = (b === 'fest' || b === 'taxi') && ueberlappen", 'const drin = ueberlappen', 'L5'],
+  ['E32 Sprung zählt als Fahrt', V, 'sprung_m: 3,', 'sprung_m: 1000,', 'L5'],
+  ['E33 Stöße im Verkehr nicht gemeldet', V, "this.melde('unfall', (ka.x + kb.x) / 2, (ka.y + kb.y) / 2, 'verkehr', { wer: 'verkehr', autos: [A.nr, B.nr] });", '', 'L6'],
+  ['E34 starkes Bremsen schon ab 2 m/s²', V, 'bremse_a: 6,', 'bremse_a: 2,', 'L1'],
+  ['E35 starkes Bremsen nie erkannt', V, 'bremse_a: 6,', 'bremse_a: 100,', 'L1'],
+  ['E36 starkes Bremsen auch bei einem Läufer 40 m vorn', V, 'bremse_a: 6, bremse_m: 10,', 'bremse_a: 6, bremse_m: 60,', 'L1'],
+  // ---------- Reagieren ----------
+  ['R01 Wahrnehmung ohne Wände', V, 'const f = N.frei(q.x, q.y, ox, oy);', 'const f = true;', 'R1,R2'],
+  ['R02 Blickfeld rundum', V, '(d <= NR.rundum_m || w <= NR.blickfeld_grad)', '(true)', 'R1,R2'],
+  ['R03 nachts sieht man so weit wie tags', V, 'A.sehen * (N.nacht(stunde) ? NR.nacht_faktor : 1)', 'A.sehen * 1', 'R1,R2'],
+  ['R04 Hören ohne Wand-Dämpfung', V, 'd <= A.hoeren * (f ? 1 : NR.wand_hoeren)', 'd <= A.hoeren', 'R1,R2'],
+  ['R05 Rang egal', V, 'if (cur && cur.schwere >= A.schwere) {', 'if (false) {', 'R1,R5'],
+  ['R06 Melder nicht ausgelassen', V, 'if (this.o.ist_melder && this.o.ist_melder(m.nr)) continue;', '', 'R1,R5'],
+  ['R07 Ziel wie alle anderen', V, "const rolle = d.ziel === m.nr ? 'ziel' : w.sah ? 'sah' : 'hoerte'", "const rolle = w.sah ? 'sah' : 'hoerte'", 'R2'],
+  ['R08 Gehörtes wie Gesehenes', V, "const rolle = d.ziel === m.nr ? 'ziel' : w.sah ? 'sah' : 'hoerte'", "const rolle = d.ziel === m.nr ? 'ziel' : 'sah'", 'R2'],
+  ['R09 Schimpfen ohne Jähzorn', V, 'g.schimpfen = p.jaehzorn * (alt ? 0.5 : 1); g.schauen = 30;', 'g.schimpfen = 50; g.schauen = 30;', 'R2'],
+  ['R10 beim Angefahrenen nicht mehr Hilfe', V, "* (art === 'angefahren' ? 1 : 0.5);", '* 0.5;', 'R2'],
+  ['R11 beim Unfall keiner ruft die Polizei', V, "g.melden = p.gesetz * (art === 'angefahren' ? 0.5 : 0.3);", 'g.melden = 0;', 'R2,R3'],
+  ['R12 Gaffen ohne Angst', V, 'g.gaffen = (100 - p.angst) * 0.6;', 'g.gaffen = 30;', 'R2'],
+  ['R13 Opfer liegt nicht', V, "if (d.opfer === m.nr) { this.starte(m, 'liegt', A.schwere, ort, e.nr); continue; }", '', 'R1,R3'],
+  ['R14 jede Polizei-Rufende meldet', V, "if (wahl === 'melden' && unf && !gemeldet) { gemeldet = true;", "if (wahl === 'melden' && unf) { gemeldet = true;", 'R3'],
+  ['R15 keine Meldung', V, "if (!this.o.stumm) this.welt.ereignisse.melde('unfall_meldung'", "if (false) this.welt.ereignisse.melde('unfall_meldung'", 'R3'],
+  ['R16 Helfen bleibt stehen', V, "helfen: 'einmischen',", "helfen: 'gaffen',", 'R3'],
+  ['R17 Polizei rufen als Zeuge eines Verbrechens', V, "this.welt.ereignisse.melde('unfall_meldung', { x: e.x, y: e.y, reichweite: 0, dauer: 60 * (this.welt.uhr.tempo || 30), von: 'verkehrsleute', daten: { ereignis: e.nr, art: e.art, nr: m.nr } });",
+    "this.welt.ereignisse.melde('zeuge_will_melden', { x: e.x, y: e.y, reichweite: 0, dauer: 60 * (this.welt.uhr.tempo || 30), von: 'npc', daten: { ereignis: e.nr, art: 'raub_passant', nr: m.nr, beschreibung: true } });", 'L7'],
+  ['R18 nach dem Ausweichen nichts', V, "if (e.art === 'beinahe' && d.ziel === m.nr && cur.art === 'ausweichen') this.danach.set(m.nr, { art: e.art, ort, ev: e.nr });", '', 'R4'],
+  ['R19 schimpft schon beim Ausweichen', V, "if (e.art === 'beinahe' && d.ziel === m.nr && cur.art === 'ausweichen') this.danach.set(m.nr, { art: e.art, ort, ev: e.nr }); continue; }",
+    "if (!(e.art === 'beinahe' && d.ziel === m.nr && cur.art === 'ausweichen')) continue; }", 'R4'],
+  ['R20 Erkennen bremst die Wagen', V, 'st.steh = a.v < R.steht_v ? st.steh + 1 : 0;', 'st.steh = a.v < R.steht_v ? st.steh + 1 : 0; if (a.v < 1) a.v = 0;', 'R6'],
+  ['R21 stumm meldet trotzdem', V, 'this.z[art] = (this.z[art] || 0) + 1; if (this.o.stumm || !this.welt) return null;', 'this.z[art] = (this.z[art] || 0) + 1; if (!this.welt) return null;', 'R6'],
+  ['R22 Dauer: Schimpfen 15–40 s', V, 'schimpfen: [3, 6],', 'schimpfen: [15, 40],', 'R3'],
+  ['R23 Opfer liegt 60 s', V, 'liegt: [20, 20] },', 'liegt: [60, 60] },', 'R3'],
+];
