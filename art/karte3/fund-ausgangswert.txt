@@ -1,0 +1,10 @@
+Ausgangswert: src/k3/fund.js fehlt (Cannot find module '/home/claude/theblock/src/k3/fund.js')
+  ✗ F1 Geld stimmt – fehlt
+  ✗ F2 Orte und Inhalt – fehlt
+  ✗ F3 Durchwühlen – fehlt
+  ✗ F4 Leer und neu – fehlt
+  ✗ F5 Verkaufen – fehlt
+  ✗ F6 Sammlung – fehlt
+  ✗ F7 Gleichlauf – fehlt
+  ✗ F8 Ereignisse – fehlt
+ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt
