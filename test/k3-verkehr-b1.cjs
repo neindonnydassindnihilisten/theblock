@@ -793,7 +793,8 @@ Object.assign(SOLL, {
   // Störer: ein stehender Pkw 1,4 m außerhalb der äußeren Linie bei 6,9 m und 8,5 m des äußeren Bogens (in keinem Bogen, nicht in der Ausfahrt) – er sperrt nur über den Freiraum G12.
   // Vortritt nur bei G13 (Befund 11): solange den Langen nur der Störer aufhält, fährt der Strom wie ohne den Langen (höchstens 1 Wagen weniger in den 10 s).
   // Der Störer steht 20 s (an diesem Knoten fährt der Strom wegen G4 „Kreuzung freihalten“ nur einen Wagen je rund 6 s in den Bogen – gemessen 28.11.)
-  q_stoer_aus: 1.4, q_stoer_s: [6.9, 8.5], q_strom_tol: 1, q_stoer_dauer: 20,
+  // Fassung 6 (Befund 20): 40 s, damit der Strom ohne den Langen rund 5 Wagen bringt (vorher 20 s, 2 Wagen – knapp über der Zugabe von 1)
+  q_stoer_aus: 1.4, q_stoer_s: [6.9, 8.5], q_strom_tol: 1, q_stoer_dauer: 40,
   // N2 Kette: Dreiviertelkreis mit 30 m Radius aus Richtungen zu 2,5 m und Bögen zu 0,5 m, davor und danach 60 m gerade; das Heck des Kerns liegt höchstens 5 cm neben dem eigenen
   k2_r: 30, k2_spur: 2.5, k2_bogen: 0.5, k2_laengen: [12, 18.1], k2_schritte_min: 300,
   // N3 später Konfliktpunkt: gerader Bogen 8 m, ein Querbogen kreuzt ihn bei 7 m; der Lange hält (Hindernis in der Ausfahrt) mit dem Heck bei 5 m und bei 1,5 m im Bogen
@@ -945,7 +946,10 @@ if (will('V14')) {
 // steht ungesehen 70 s an Rot (Umlauf 80 s, grün 10 s): keiner wird herausgenommen, alle kommen in den nächsten Grünphasen durch. Gegenstück: ein festgefahrener Wagen (Hindernis,
 // alle Ampeln grün) steht 14,5 m vor der Linie und ist nach 45,0–46,5 s weg.
 // Gemessen ab dem ersten Schritt, in dem der Wagen steht (v unter 0,3 m/s); der Verkehr rechnet in Takten von 0,1 s – darum 44,8 s statt 45,0 s als Untergrenze
-Object.assign(SOLL, { r_umlauf: 80, r_gruen: 10, r_schlange: 4, r_szene_s: 260, r_weg_s: [44.8, 46.5] });
+Object.assign(SOLL, { r_umlauf: 80, r_gruen: 10, r_schlange: 4, r_szene_s: 260, r_weg_s: [44.8, 46.5],
+  // Fassung 6 (Befund 19 des zweiten Prüfers B1e/B2): festgefahren auch an einer Ampel-Zufahrt bei Grün (Grün 75 von 80 s) und 60 m vor Rot (dort steht er nicht in der Schlange) → weg;
+  // steht 30 s, rollt kurz, steht wieder → die Zeit baut sich beim Rollen doppelt so schnell ab, wie sie wächst (verkehr.js warten, Stand vor B1; haengt gleich) – eigene Uhr der Prüfung
+  r_gruen_lang: 75, r_vor_rot: 60, r_erst_s: 30, r_tol_s: 0.5 });
 if (will('V15')) {
   const f = [], { gerade } = PN;
   const N = PN.netz({ knoten: [{ art: 'kreuzung', regel: 'ampel' }, { art: 'rand' }], richtungen: [{ nach: 0, spuren: [gerade([-200, 0], [0, 0])] }, { nach: 1, spuren: [gerade([6, 0], [106, 0])] }],
@@ -960,8 +964,28 @@ if (will('V15')) {
   if (rot_weg) f.push(rot_weg + ' Wagen an der roten Ampel als festgefahren herausgenommen (Regel 18 zählt das Warten an Rot)'); if (!durch && !rot_weg) f.push('nach ' + SOLL.r_szene_s + ' s nicht alle durch');
   { const N2 = JSON.parse(JSON.stringify(N)); N2.phasen = {}; const W = netzwelt(N2, 152, { sicht: () => false }), VW = W.V, A = setzeN(W, 'S0_0', 175, { v: 0, klasse: 'normal', weg: [0] }), H = W.G.pk('S0_0', 190); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }];
     let seit = null; for (let s = 0; s < 80 * 30; s++) { W.w.schritt(); if (seit === null && A.d > 180 && A.v < 0.3) seit = s; if (!VW.autos.includes(A)) { if (seit !== null) weg_s = (s - seit) / 30; break; } } }
+  // (b) festgefahren 10 m vor einer Ampel bei Grün, (c) festgefahren 60 m vor Rot
+  const fest = (gruen, vor) => { const N3 = JSON.parse(JSON.stringify(N)); N3.phasen = { 0: { umlauf: SOLL.r_umlauf, versatz: 0, phasen: [{ gruen: [0], von: 0, bis: gruen }], gelb: 3 } };
+    const W = netzwelt(N3, 153, { sicht: () => false }), VW = W.V; if (gruen < 20) while (VW.zeit < gruen + 0.5) W.w.schritt();
+    const A = setzeN(W, 'S0_0', 200 - vor - 15, { v: 0, klasse: 'normal', weg: [0] }), H = W.G.pk('S0_0', 200 - vor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }];
+    let seit = null, licht = ''; for (let s = 0; s < 80 * 30; s++) { W.w.schritt(); if (seit === null && A.d > 200 - vor - 8 && A.v < 0.3) { seit = s; licht = VW.licht(0); } if (!VW.autos.includes(A)) return seit === null ? null : [(s - seit) / 30, licht]; } return null; };
+  const fb = fest(SOLL.r_gruen_lang, 10), fc = fest(SOLL.r_gruen, SOLL.r_vor_rot);
+  for (const [n, r] of [['festgefahren 10 m vor der Ampel bei Grün', fb], ['festgefahren 60 m vor Rot', fc]]) if (!r || r[0] < SOLL.r_weg_s[0] || r[0] > SOLL.r_weg_s[1]) f.push(n + ': ' + (r ? 'nach ' + r[0].toFixed(1) + ' s (Licht ' + r[1] + ')' : 'nie herausgenommen') + ' statt nach ' + SOLL.r_weg_s.join('–') + ' s');
+  // (d) steht 30 s, rollt, steht wieder
+  let fd = null; { const N2 = JSON.parse(JSON.stringify(N)); N2.phasen = {}; const W = netzwelt(N2, 154, { sicht: () => false }), VW = W.V, A = setzeN(W, 'S0_0', 100, { v: 0, klasse: 'normal', weg: [0] });
+    const setzeH = d => { const H = W.G.pk('S0_0', d); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; }; setzeH(110);
+    // eigene Uhr der Regel: wächst je Sekunde, in der der Wagen steht (unter 0,3 m/s), baut sich beim Fahren doppelt so schnell ab; weg, sobald sie 45 s übersteigt
+    let t1 = null, rollA = null, rollE = null, weg = null, h = 0, soll = null;
+    for (let s = 0; s < 120 * 30; s++) { W.w.schritt(); const t = (s + 1) / 30; if (!VW.autos.includes(A)) { weg = t; break; }
+      h = A.v < 0.3 ? h + 1 / 30 : Math.max(0, h - 2 / 30); if (soll === null && h > 45) soll = t;
+      if (t1 === null && A.v < 0.3 && A.d > 103) t1 = t; if (t1 !== null && rollA === null && t >= t1 + SOLL.r_erst_s) { setzeH(118); rollA = t; }
+      if (rollA !== null && rollE === null && t > rollA + 0.5 && A.v < 0.3) rollE = t; }
+    // die eigene Uhr läuft in Schritten von 1/30 s, der Verkehr in Takten von 0,1 s: fehlt ihr beim Herausnehmen weniger als die Zugabe, wird der Rest dazugerechnet
+    if (soll === null && weg !== null && h > 45 - SOLL.r_tol_s) soll = weg + (45 - h);
+    if (rollE !== null && weg !== null && soll !== null) { fd = [weg, soll]; if (Math.abs(weg - soll) > SOLL.r_tol_s) f.push('steht, rollt, steht: weg nach ' + weg.toFixed(1) + ' s statt ' + soll.toFixed(1) + ' s (Abbau der Wartezeit beim Rollen)'); }
+    else f.push("Fall leer: steht, rollt, steht (h " + h.toFixed(1) + ", " + [t1, rollA, rollE, weg].map(x => x === null ? '–' : x.toFixed(1)).join('/') + ')'); }
   if (weg_s === null || weg_s < SOLL.r_weg_s[0] || weg_s > SOLL.r_weg_s[1]) f.push('festgefahren (kein Rot): ' + (weg_s === null ? 'nie herausgenommen (60 s)' : 'nach ' + weg_s.toFixed(1) + ' s herausgenommen') + ' statt nach ' + SOLL.r_weg_s.join('–') + ' s');
-  const t = 'Schlange von ' + SOLL.r_schlange + ' Wagen bis ' + stand.toFixed(0) + ' s an Rot: herausgenommen ' + rot_weg + ', alle durch ' + (durch ? 'ja' : 'nein') + '; festgefahren ohne Rot weg nach ' + (weg_s === null ? '–' : weg_s.toFixed(1) + ' s');
+  const t = 'Schlange von ' + SOLL.r_schlange + ' Wagen bis ' + stand.toFixed(0) + ' s an Rot: herausgenommen ' + rot_weg + ', alle durch ' + (durch ? 'ja' : 'nein') + '; festgefahren ohne Rot weg nach ' + (weg_s === null ? '–' : weg_s.toFixed(1) + ' s') + ', bei Grün ' + (fb ? fb[0].toFixed(1) : '–') + ' s, 60 m vor Rot ' + (fc ? fc[0].toFixed(1) + ' s (' + fc[1] + ')' : '–') + ', steht–rollt–steht ' + (fd ? fd[0].toFixed(1) + ' s (Soll ' + fd[1].toFixed(1) + ')' : '–');
   pruef(P_('V15'), !f.length, f.length ? f.concat([t]) : [t]);
 }
 

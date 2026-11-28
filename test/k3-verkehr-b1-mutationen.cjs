@@ -118,4 +118,7 @@ module.exports = [
   ['P09 G6-Nachlauf nur für Wagen über 10 m', 'verkehr.js', G6, G6.replace('if (!x.fort && this.heckIm', 'if (!x.fort && x.l > 10 && this.heckIm'), 'V8,V14'],
   ['P12 Parkverbot mit 9 cm Zugabe', 'verkehr.js', 'const PARK_SCHRITT = 0.25, PARK_RAND = 0.04;', 'const PARK_SCHRITT = 0.25, PARK_RAND = 0.09;', 'V13'],
   ['P16 Vortritt nur für Wagen über 10 m', 'verkehr.js', VOR, VOR.replace('(a.l > 6 || x.l > 6)', '(a.l > 10 || x.l > 10)'), 'V12,V14'],
+  ['E12 Wartezeit für Regel 18 beim Rollen auf 0 (Fehlervariante m09 des zweiten Prüfers B1e/B2)', 'verkehr.js', 'a.haengt = Math.max(0, (a.haengt || 0) - dt * 2);', 'a.haengt = 0;', 'V15'],
+  ['E13 an jeder Ampel-Zufahrt ausgenommen, Licht egal (m05)', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", 'seg.L.l - h.d < 40 && !!this.phasen[b.knoten]', 'V15'],
+  ['E14 an Rot ohne 40-m-Grenze (m06)', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", "this.licht(bid) !== 'gruen'", 'V15'],
 ];

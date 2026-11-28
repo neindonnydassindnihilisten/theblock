@@ -30,5 +30,11 @@ module.exports = [
   ['T24 längstes Modell 8,5 m gerechnet', 'verkehr.js', 'const LAENGSTE = 12.0,', 'const LAENGSTE = 8.5,', 'W5'],
   ['T25 Zone vom ersten Viertel statt vom Ort', 'wagentypen.js', 'const v = this.viertel.find(q => innen(q.p, x, y));', 'const v = this.viertel[0];', 'W1,W2'],
   ['T27 Modell nicht im Wagen', 'verkehr.js', 'modell: o.modell || null,', 'modell: null,', 'W2'],
-  ['T28 Parkverbot des längsten Modells auch auf kleinen Straßen', 'verkehr.js', "gr = r => LANG_KL.includes(N.richtungen[r].kl);", 'gr = r => true;', 'W5']
+  ['T28 Parkverbot des längsten Modells auch auf kleinen Straßen', 'verkehr.js', "gr = r => LANG_KL.includes(N.richtungen[r].kl);", 'gr = r => true;', 'W5'],
+  ['T29 Fahrstil mit Dämpfung 0,4 (Fehlervariante m01 des zweiten Prüfers B1e/B2)', 'wagentypen.js', 'daempfung: 0.5', 'daempfung: 0.4', 'W4'],
+  ['T30 Nacht nur bis 5 Uhr (m02)', 'wagentypen.js', 'h >= 20 || h < 6', 'h >= 20 || h < 5', 'W1'],
+  ['T31 Zone aus einem 200-m-Raster (m04)', 'wagentypen.js', 'const v = this.viertel.find(q => innen(q.p, x, y));', 'const v = this.viertel.find(q => innen(q.p, Math.floor(x / 200) * 200 + 100, Math.floor(y / 200) * 200 + 100));', 'W1,W2'],
+  ['T32 lange Wagen ohne Ziel in jede Ausfahrt (Befund 7)', 'verkehr.js', 'rausFuer(a, raus) { if (a.l <= 6) return raus;', 'rausFuer(a, raus) { return raus;', 'W3'],
+  ['T33 lange Wagen parken ein (Befund 9)', 'verkehr.js', 'if (p && a.l <= PARK_MAX) {', 'if (p) {', 'W3'],
+  ['T34 Heck beim Entstehen im Knoten erlaubt (Befund 10)', 'verkehr.js', 'if (pos < L_ + 2) continue;', '', 'W3'],
 ];

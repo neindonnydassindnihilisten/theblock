@@ -38,7 +38,9 @@ const SOLL = {
   besonders: KAT.besonders_anteil, besonders_band: [0.02, 0.06],
   // W1: Würfe je Fall; Anteil je Modell höchstens 3 Standardabweichungen + 1 Prozentpunkt neben dem Gewicht; jedes Modell mit 10 erwarteten Würfen kommt mindestens einmal
   // 4,5 Standardabweichungen: es sind rund 10 000 Vergleiche (Fälle × Modelle); bei 3 wären allein durch den Zufall rund 27 Ausreißer zu erwarten (gemessen am ersten Kern: 2 bei 3σ + 1 %)
-  w_wuerfe: KURZ ? 1500 : 4000, w_sigma: 4.5, w_zugabe: 0.01, w_min_erwartet: 10, stunden: [3, 7, 13, 22],
+  // Fassung 2 (Befunde 15, 16 des zweiten Prüfers B1e/B2): jede volle Stunde (die Grenzen der Tageszeit liegen bei 6, 8 und 20 Uhr), Längengrenzen nur zu zwei Uhrzeiten;
+  // dazu Punkte auf den Spuren der ganzen Stadt (auch an Viertelgrenzen): Zone des Kerns = eigene Zone, und jedes Modell ist dort erlaubt
+  w_wuerfe: KURZ ? 300 : 800, w_sigma: 4.5, w_zugabe: 0.01, w_min_erwartet: 10, stunden: Array.from({ length: 24 }, (_, h) => h), stunden_l: [3, 13], w_punkte: KURZ ? 300 : 1500,
   // W2: Langlauf an 6 Stellen × 3 Uhrzeiten × 5 min; mindestens 30 verschiedene Modelle (Karte 2: 48–54 in 84 Läufen zu 10 min – hier weniger Laufzeit)
   l_min: KURZ ? 2 : 5, l_stunden: [8, 14, 22], l_modelle_min: KURZ ? 20 : 30, l_erzeugt_min: KURZ ? 300 : 1000,
   // W4: Fahrstil = Wunschtempo × (1 + 0,5 × (Reisetempo der Klasse ÷ Reisetempo „normal“ − 1)); Reisetempo = Mitte von reise_kmh; Wunschtempo im Mittel 0,975 (0,85–1,10)
@@ -98,7 +100,7 @@ if (will('W1')) {
   const orte = VIERTEL.map(v => { let x = 0, y = 0; for (const q of v.p) { x += q[0]; y += q[1]; } x /= v.p.length; y /= v.p.length; if (!innen(v.p, x, y)) { x = (v.p[0][0] * 3 + x) / 4; y = (v.p[0][1] * 3 + y) / 4; } return [v.n, x, y]; }).filter(o => innen(VIERTEL.find(v => v.n === o[0]).p, o[1], o[2]));
   if (orte.length < 12) f.push('Fall leer: nur ' + orte.length + ' Viertel mit Punkt im Inneren');
   let faelle = 0, wuerfe = 0, falsch = 0, ab = 0, fehlt = 0, ersatz = 0; const bsp = [], gesehen = new Set();
-  for (const [vn, x, y] of orte) for (const h of SOLL.stunden) for (const kl of SOLL.klassen) for (const ml of [Infinity, SOLL.lang_m, SOLL.park_max_m]) {
+  for (const [vn, x, y] of orte) for (const h of SOLL.stunden) for (const kl of SOLL.klassen) for (const ml of SOLL.stunden_l.includes(h) ? [Infinity, SOLL.lang_m, SOLL.park_max_m] : [Infinity]) {
     const uhr = { stunde: h, werktag: true, fenster: Math.floor(h / 2) };
     let erlaubt = ELIG.filter(m => m.klasse === kl && darf(m, x, y, h) && m.laenge_m <= ml), weg = 'klasse';
     if (!erlaubt.length) { erlaubt = ELIG.filter(m => m.klasse === 'normal' && darf(m, x, y, h) && m.laenge_m <= ml); weg = 'normal'; ersatz++; }
@@ -111,24 +113,33 @@ if (will('W1')) {
       if (Math.abs(ist - p) > SOLL.w_sigma * sig + SOLL.w_zugabe) { ab++; if (bsp.length < 5) bsp.push(vn + ' ' + h + ' Uhr ' + kl + ': ' + m.id + ' ' + (100 * ist).toFixed(1) + ' % statt ' + (100 * p).toFixed(1) + ' %'); }
       if (p * n >= SOLL.w_min_erwartet && !zahl.get(m.id)) fehlt++; }
     faelle++; }
+  // Punkte auf Spuren der ganzen Stadt (fester Zufall): Zone des Kerns gegen die eigene; je Punkt Würfe der Klassen mit Zonen-Modellen
+  let pz = 0, zfalsch = 0, mfalsch = 0; const zbsp = []; { const SP = N0.richtungen.flatMap(r => r.spuren.map(s => s.p)), ZP = new K3.Zufall(77);
+    for (let i = 0; i < SOLL.w_punkte; i++) { const P = SP[ZP.ganz(SP.length)], q = punkt(P, ZP.zahl() * llen(P)), eig = zonen_bei(q.x, q.y), kern = T.zonen(q.x, q.y); pz++;
+      if (JSON.stringify([...eig].sort()) !== JSON.stringify([...kern].sort())) { zfalsch++; if (zbsp.length < 3) zbsp.push('(' + q.x.toFixed(0) + ', ' + q.y.toFixed(0) + '): Kern ' + kern.join('/') + ' statt ' + eig.join('/')); }
+      for (const kl of ['gross', 'chef', 'besonders']) for (const h of [2, 13]) { const m = T.waehle(kl, q.x, q.y, { stunde: h, werktag: true, fenster: h >> 1 }, Z, {}); if (m && !darf(EL.get(m.id), q.x, q.y, h)) { mfalsch++; if (zbsp.length < 5) zbsp.push(m.id + ' bei (' + q.x.toFixed(0) + ', ' + q.y.toFixed(0) + ') ' + h + ' Uhr'); } } } }
+  if (zfalsch || mfalsch) f.push('an ' + zfalsch + ' von ' + pz + ' Punkten der Spuren rechnet der Kern eine andere Zone, ' + mfalsch + ' Modelle dort nicht erlaubt – z. B. ' + zbsp.join('; '));
+  t.push('Punkte auf Spuren: ' + pz + ', Zone falsch ' + zfalsch + ', Modell falsch ' + mfalsch);
   const nie = ELIG.filter(m => !gesehen.has(m.id)).map(m => m.id);
   if (faelle < 100) f.push('Fall leer: nur ' + faelle + ' Fälle');
   if (falsch) f.push(falsch + ' von ' + wuerfe + ' Würfen mit einem Modell, das dort, dann, in der Klasse oder Länge nicht erlaubt ist (oder falschen Werten) – z. B. ' + bsp.join('; '));
   if (ab) f.push(ab + ' Modelle mit einem Anteil weit neben ihrer Häufigkeit – z. B. ' + bsp.join('; ')); if (fehlt) f.push(fehlt + ' Modelle nie gewürfelt, obwohl mindestens ' + SOLL.w_min_erwartet + ' Würfe zu erwarten waren');
   if (nie.length) f.push('nie gewürfelt: ' + nie.join(', '));
   for (const id of SOLL.aus_ids.concat(KAT.fahrzeuge.filter(m => m.fraktion || ['einsatz', 'crew'].includes(m.klasse) || !m.haeufigkeit).map(m => m.id))) if (gesehen.has(id)) f.push('ausgeschlossenes Modell gewürfelt: ' + id);
-  t.push(faelle + ' Fälle (' + orte.length + ' Viertel × ' + SOLL.stunden.length + ' Uhrzeiten × ' + SOLL.klassen.length + ' Klassen × 3 Längengrenzen), ' + wuerfe + ' Würfe: nicht erlaubt ' + falsch + ', Anteil daneben ' + ab + ', nie gewürfelt ' + fehlt + ', Ersatz „normal“ in ' + ersatz + ' Fällen; ' + gesehen.size + ' von ' + ELIG.length + ' Modellen gesehen');
+  t.push(faelle + ' Fälle (' + orte.length + ' Viertel × ' + SOLL.stunden.length + ' Uhrzeiten × ' + SOLL.klassen.length + ' Klassen, Längengrenzen um ' + SOLL.stunden_l.join(' und ') + ' Uhr), ' + wuerfe + ' Würfe: nicht erlaubt ' + falsch + ', Anteil daneben ' + ab + ', nie gewürfelt ' + fehlt + ', Ersatz „normal“ in ' + ersatz + ' Fällen; ' + gesehen.size + ' von ' + ELIG.length + ' Modellen gesehen');
   pruef(P_('W1'), !f.length, f.length ? f.concat(t) : t);
 }
 
 // ================= W2 / W3 Langlauf =================
-const LANG = { erzeugt: 0, modelle: new Map(), klassen: {}, falsch: [], laenge: [], ort: [], zeit: [], lang_wohn: [], ziel_wohn: [], park_lang: [], ausgeparkt: 0, im_blick: [], stoss: 0, zaehler: 0, besonders: 0, ohne: 0, lang: 0, laeufe: 0, platz: [] };
+const LANG = { klein: [], heck: [], parkziel: [], erzeugt: 0, modelle: new Map(), klassen: {}, falsch: [], laenge: [], ort: [], zeit: [], lang_wohn: [], ziel_wohn: [], park_lang: [], ausgeparkt: 0, im_blick: [], stoss: 0, zaehler: 0, besonders: 0, ohne: 0, lang: 0, laeufe: 0, platz: [] };
 function langlauf(x, y, h, saat) {
   const T = welt(saat, h), sp = T.w.spieler; Object.assign(sp, { x, y, blick: 0, tempo: 0 }); const bekannt = new Set();
   const PR = new Map(); for (const p of T.V.N.parken) (PR.get(p.richtung) || PR.set(p.richtung, []).get(p.richtung)).push(p);
   for (let m = 0; m < SOLL.l_min * 60 * 30; m++) {
     sp.blick = (m / 30) * 2 * Math.PI / 60; const vorher = new Set(T.V.N.parken.filter(p => T.V.belegt.get(p.id) === 'fest').map(p => p.id));
     T.w.schritt();
+    // Fassung 2 (Befund 7): lange Wagen auch während der Fahrt nur auf großen Straßen (Spur oder Bogen in eine große Straße)
+    if (m % 15 === 0) for (const a of T.V.autos) if (!a.typ && a.l > SOLL.lang_m) { const sg = T.V.seg.get(a.seg), r = sg.art === 'spur' ? sg.r : sg.b.nach[0]; if (!SOLL.gross_kl.includes(kl_r(r)) && LANG.klein.length < 50) LANG.klein.push(a.modell + ' auf ' + a.seg + ' (' + kl_r(r) + ')'); }
     for (const a of T.V.autos) { if (bekannt.has(a.nr)) continue; bekannt.add(a.nr); if (a.typ) continue; LANG.erzeugt++;
       const id = a.modell, M = EL.get(id), wo = id + ' (' + a.klasse + ') ' + (viertel_bei(...Object.values(punkt(linie(a.seg), a.d))) || '–') + ' ' + h + ' Uhr';
       if (!id) { LANG.ohne++; continue; }
@@ -137,6 +148,9 @@ function langlauf(x, y, h, saat) {
       if (Math.abs(a.l - M.laenge_m) > 1e-9) LANG.laenge.push(wo + ': ' + a.l + ' m statt ' + M.laenge_m);
       const q = punkt(linie(a.seg), a.d), r = +a.seg.slice(1).split('_')[0];
       if (!darf(M, q.x, q.y, T.w.uhr.stunde)) LANG.ort.push(wo);
+      // Fassung 2 (Befunde 9, 10): das Heck liegt beim Entstehen auf der Spur (2 m Luft zum Knoten); wer länger als ein Platz ist, hat kein Parkziel
+      if (a.seg[0] === 'S' && a.d < a.l + 2 - 1e-6) LANG.heck.push(wo + ': Nase bei ' + a.d.toFixed(1) + ' m, Länge ' + a.l);
+      if (a.l > SOLL.park_max_m && a.parkziel) LANG.parkziel.push(wo);
       if (a.l > SOLL.lang_m) { LANG.lang++; if (!SOLL.gross_kl.includes(kl_r(r))) LANG.lang_wohn.push(wo + ' auf ' + kl_r(r)); if (a.ziel !== null && !SOLL.gross_kl.includes(kl_r(a.ziel))) LANG.ziel_wohn.push(wo + ', Ziel ' + kl_r(a.ziel)); }
       // ausgeparkt: an einem Platz seiner Richtung, der eben noch belegt war
       const p = a.seg[0] === 'S' && a.v < 1.5 ? (PR.get(r) || []).find(z => Math.abs(z.s - a.d) < 0.5 && vorher.has(z.id) && !T.V.belegt.has(z.id)) : null;
@@ -174,12 +188,24 @@ if (will('W3')) {
   if (LANG.ziel_wohn.length) f.push(LANG.ziel_wohn.length + ' lange Wagen mit Ziel in einer kleinen Straße – z. B. ' + LANG.ziel_wohn.slice(0, 3).join('; '));
   if (LANG.park_lang.length) f.push(LANG.park_lang.length + ' ausparkende Wagen länger als ' + SOLL.park_max_m + ' m – z. B. ' + LANG.park_lang.slice(0, 3).join('; '));
   if (LANG.platz.length) f.push(LANG.platz.length + ' Wagen mit dem Heck über einem anderen entstanden – z. B. ' + LANG.platz.slice(0, 3).join('; '));
+  if (LANG.klein.length) f.push(LANG.klein.length + ' Mal ein langer Wagen auf einer kleinen Straße unterwegs – z. B. ' + LANG.klein.slice(0, 3).join('; '));
+  if (LANG.heck.length) f.push(LANG.heck.length + ' Wagen mit dem Heck vor dem Anfang ihrer Spur entstanden – z. B. ' + LANG.heck.slice(0, 3).join('; '));
+  if (LANG.parkziel.length) f.push(LANG.parkziel.length + ' Wagen über ' + SOLL.park_max_m + ' m mit Parkziel – z. B. ' + LANG.parkziel.slice(0, 3).join('; '));
+  // ohne Ziel an jeder großen Spur, die eine Ausfahrt in eine kleine und eine in eine große Straße hat: der 12-m-Wagen nimmt die große (Befund 7: vorher 22 von 60 in kleine)
+  { const T2 = welt(13, 12, { faktor: 0, sicht: () => true }), V2 = T2.V; let n = 0, klein = 0; const kb = [];
+    for (const sg of V2.seg.values()) { if (sg.art !== 'spur' || !SOLL.gross_kl.includes(kl_r(sg.r)) || sg.L.l < 45) continue; const ks = sg.raus.map(j => SOLL.gross_kl.includes(kl_r(V2.N.boegen[j].nach[0])));
+      if (!ks.includes(true) || !ks.includes(false)) continue; if (KURZ && n >= 20) break;
+      for (const a of [...V2.autos]) V2.entferne(a); const a = V2.neu(sg.id, sg.L.l - 35, Object.assign({ v: 5 }, T2.typen.optionen(T2.typen.modell('sattelzug')))); if (!a) continue; a.weg = []; a.ziel = null; n++;
+      for (let i = 0; i < 40 * 30 && V2.autos.includes(a) && a.seg === sg.id; i++) T2.w.schritt(); for (let i = 0; i < 20 * 30 && V2.autos.includes(a) && a.seg[0] === 'B'; i++) T2.w.schritt();
+      if (V2.autos.includes(a) && a.seg[0] === 'S') { const r = V2.seg.get(a.seg).r; if (!SOLL.gross_kl.includes(kl_r(r))) { klein++; if (kb.length < 3) kb.push(sg.id + '→' + a.seg + ' (' + kl_r(r) + ')'); } } }
+    if (n < (KURZ ? 10 : 30)) f.push('Fall leer: nur ' + n + ' Spuren mit großer und kleiner Ausfahrt'); if (klein) f.push(klein + ' von ' + n + ' langen Wagen ohne Ziel bogen in eine kleine Straße ein – z. B. ' + kb.join('; '));
+    LANG.ohne_ziel = n + ' ohne Ziel, in kleine ' + klein; }
   // platzFrei mit Länge: auf einer geraden Spur steht ein Wagen; ein 12-m-Wagen darf nicht so entstehen, dass sein Heck ihn berührt, ein kurzer davor schon
   const T = welt(9, 12, { faktor: 0, sicht: () => true }), S = T.V.N.richtungen.find(r => ['haupt', 'sammel'].includes(r.kl) && !r.einspurig && r.spuren[0].l > 120), sid = S ? 'S' + S.id + '_' + S.spuren[0].i : null;
   if (!sid) f.push('Fall leer: keine lange Hauptstraße'); else { const b = T.V.neu(sid, 40, { v: 0, klasse: 'normal' });
     const lang = T.V.platzFrei(sid, 40 + 12 + 4, 0, 12), kurz = T.V.platzFrei(sid, 40 + 12 + 4, 0, 4.5); T.V.entferne(b);
     if (lang) f.push('platzFrei: ein 12-m-Wagen darf 16 m vor einem stehenden entstehen (Heck 4 m vor dessen Nase)'); if (!kurz) f.push('platzFrei: ein 4,5-m-Wagen darf 16 m vor einem stehenden nicht entstehen (zu streng)'); }
-  pruef(P_('W3'), !f.length, f.length ? f : [LANG.lang + ' lange Wagen (alle auf großen Straßen, Ziele groß), ' + LANG.ausgeparkt + ' ausgeparkt (alle bis ' + SOLL.park_max_m + ' m), Platz beim Erzeugen frei']);
+  pruef(P_('W3'), !f.length, f.length ? f : [LANG.lang + ' lange Wagen (alle auf großen Straßen, Ziele groß, auch unterwegs), ' + LANG.ausgeparkt + ' ausgeparkt (alle bis ' + SOLL.park_max_m + ' m), Platz beim Erzeugen frei, Heck auf der Spur; ' + LANG.ohne_ziel]);
 }
 
 // ================= W4 Tempo =================
@@ -193,9 +219,11 @@ if (will('W4')) {
     for (let s = 0; s < 200 * 30 && A.some(x => x[3] === null); s++) { T.w.schritt(); for (const x of A) { if (!V.autos.includes(x[0])) { if (x[3] === null) x[3] = NaN; continue; } x[2] = Math.max(x[2], x[0].v); if (x[3] === null && x[0].d >= 1500) x[3] = x[0].v; } }
     for (const [a, m, vm] of A) { if (vm > m.vmax_kmh / 3.6 + SOLL.vmax_tol) ueber.push(m.id + ' ' + (vm * 3.6).toFixed(1) + ' km/h (Höchsttempo ' + m.vmax_kmh + ')'); if (V.autos.includes(a)) V.entferne(a); } return A; };
   for (const k of SOLL.klassen) { const M = ELIG.filter(m => m.klasse === k && m.vmax_kmh / 3.6 >= 1.3 * v0); if (!M.length) { f.push('Fall leer: Klasse ' + k + ' ohne schnelles Modell'); continue; }
-    const A = fahre(Array.from({ length: R }, (_, i) => M[i % M.length])), q = A.map(x => x[3] / v0).filter(Number.isFinite);
+    const A = fahre(Array.from({ length: R }, (_, i) => M[i % M.length])).concat(fahre(Array.from({ length: R }, (_, i) => M[(i + 1) % M.length]))), q = A.map(x => x[3] / v0).filter(Number.isFinite);
     if (q.length < R / 2) { f.push('Fall leer: Klasse ' + k + ' nur ' + q.length + ' Wagen bei 1 500 m'); continue; }
     const ist = q.reduce((s, x) => s + x, 0) / q.length, soll = SOLL.wunsch_mitte * SOLL.stil(k); je[k] = ist;
+    // Fassung 2 (Befund 14): jeder einzelne Wagen liegt im Band 0,85–1,10 × Fahrstil (Wunschtempo gleich verteilt); eine andere Dämpfung schiebt Wagen heraus
+    const aus_ = q.filter(x => x < 0.85 * SOLL.stil(k) - 0.005 || x > 1.10 * SOLL.stil(k) + 0.005); if (aus_.length) f.push('Klasse ' + k + ': ' + aus_.length + ' von ' + q.length + ' Wagen außerhalb 0,85–1,10 × ' + SOLL.stil(k).toFixed(3) + ' (z. B. ' + aus_[0].toFixed(3) + ')');
     if (Math.abs(ist - soll) > SOLL.stil_tol) f.push('Klasse ' + k + ': im Mittel ' + ist.toFixed(3) + ' × Straßentempo statt ' + soll.toFixed(3)); t.push(k + ' ' + ist.toFixed(3) + ' (Soll ' + soll.toFixed(3) + ')'); }
   // jedes Modell einmal (40 je Lauf)
   for (let i = 0; i < ELIG.length; i += R) { const A = fahre(ELIG.slice(i, i + R));

@@ -26,12 +26,19 @@ async function pruefe(datei) {
           aus.modelle[a.modell] = (aus.modelle[a.modell] || 0) + 1; if (Math.abs(a.l - m.laenge_m) > 1e-9) aus.laenge.push(a.modell); if (a.l > 6) aus.lang++;
           const q = V.lage(a), zn = zonen(q.x, q.y), zt = zeit(W.uhr.stunde);
           if ((m.zonen.length && !m.zonen.some(z => zn.includes(z))) || (m.zeit && m.zeit !== zt && !(m.zeit === 'tag' && zt === 'frueh'))) aus.ort.push(a.modell + ' bei ' + zn.join('/') + ' ' + zt); } }
+      // Fassung 2 (Befund 21 des zweiten Prüfers B1e/B2): die Wagentypen der Seite würfeln an diesem Ort für die Klasse „groß“ Modelle der Zone (am Hafen tags), und nie außerhalb
+      const TY = __wagentypen().T, ZZ = new K3.Zufall(5), sp = W.spieler, zone = uhr === 12 ? 'hafen' : 'meile'; let inZone = 0, falsch = 0;
+      for (let i = 0; i < 300; i++) { const m = TY.waehle(uhr === 12 ? 'gross' : 'chef', sp.x, sp.y, { stunde: uhr, werktag: true, fenster: uhr >> 1 }, ZZ, {}); const k = m && KAT.get(m.id);
+        if (k && k.zonen.includes(zone)) inZone++; if (k && k.zonen.length && !k.zonen.some(z => zonen(sp.x, sp.y).includes(z))) falsch++; }
+      aus.zone = zone; aus.inZone = inZone; aus.zoneFalsch = falsch; aus.zonenHier = zonen(sp.x, sp.y).join('/');
       return Object.assign(aus, { stoss: V.z.zusammenstoss - z0, uhr: W.uhr.text() }); }, [o, SOLL, uhr]);
     const nm2 = nm.replace(/^Test: Verkehr B – /, ''), n = Object.keys(e.modelle).length;
     r.push(nm2 + ' (' + e.uhr + '): ' + e.erzeugt + ' neue Wagen, ' + n + ' Modelle, ' + e.lang + ' über 6 m: ' + Object.entries(e.modelle).sort((a, b) => b[1] - a[1]).map(x => x[1] + '× ' + x[0]).join(', '));
     if (e.erzeugt < SOLL.erzeugt_min) f.push('Fall leer: ' + nm2 + ' nur ' + e.erzeugt + ' neue Wagen'); if (e.ohne) f.push(nm2 + ': ' + e.ohne + ' Wagen ohne Modell');
     if (n < SOLL.modelle_min) f.push(nm2 + ': nur ' + n + ' Modelle'); if (e.laenge.length) f.push(nm2 + ': Länge nicht aus dem Katalog: ' + e.laenge.slice(0, 3).join(', '));
     if (e.ort.length) f.push(nm2 + ': außerhalb von Zone oder Zeit: ' + e.ort.slice(0, 3).join('; ')); if (lang && !e.lang) f.push('Fall leer: ' + nm2 + ' kein langes Modell'); if (e.stoss) f.push(nm2 + ': ' + e.stoss + ' Zusammenstöße');
+    r.push('  am Punkt (Zonen ' + e.zonenHier + '): 300 Würfe ' + (uhr === 12 ? '„groß“' : '„Chef“') + ', davon Modelle der Zone „' + e.zone + '“ ' + e.inZone + ', außerhalb ihrer Zone ' + e.zoneFalsch);
+    if (!e.inZone && uhr === 12) f.push(nm2 + ': am Punkt würfelt die Seite für „groß“ kein Modell der Zone Hafen'); if (e.zoneFalsch) f.push(nm2 + ': ' + e.zoneFalsch + ' Würfe außerhalb der Zone');
     await p.screenshot({ path: 'b2_welt_' + uhr + '.png' }); }
   await b.close(); return { f, r };
 }

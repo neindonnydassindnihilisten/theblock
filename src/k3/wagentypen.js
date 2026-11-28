@@ -37,11 +37,10 @@
       this._z = new Map();
     }
     modell(id) { return this.M.get(id) || null; }
-    // Zonen an einem Ort: die Zonen, deren Viertel den Punkt enthält (Raster 20 m gemerkt)
+    // Zonen an einem Ort: die Zonen, deren Viertel den Punkt enthält – genau am Punkt (vorher je 20-m-Zelle gemerkt: an Viertelgrenzen 5,2 % der Spurpunkte falsch, Befund 8)
     zonen(x, y) {
-      const k = Math.floor(x / 20) + ',' + Math.floor(y / 20); let z = this._z.get(k); if (z) return z;
-      const v = this.viertel.find(q => innen(q.p, x, y)); z = v ? Object.keys(this.zonenVon).filter(n => this.zonenVon[n].includes(v.n)) : [];
-      this._z.set(k, z); return z;
+      const v = this.viertel.find(q => innen(q.p, x, y)); if (!v) return [];
+      let z = this._z.get(v.n); if (!z) { z = Object.keys(this.zonenVon).filter(n => this.zonenVon[n].includes(v.n)); this._z.set(v.n, z); } return z;
     }
     passt(m, zonen, zeit, max_l) { return m.laenge <= max_l && (!m.zonen.length || m.zonen.some(z => zonen.includes(z))) && (!m.zeit || m.zeit === zeit || (m.zeit === 'tag' && zeit === 'frueh')); }
     // Modell für einen neuen Wagen der Klasse am Ort (x, y) zur Uhrzeit; g.max_l: höchstens so lang. Gibt es in der Klasse keines, eines der Klasse „normal“ (wie Karte 2).

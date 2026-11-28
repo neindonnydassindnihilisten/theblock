@@ -165,7 +165,8 @@
       a.weg = w; a.ziel = zielR; a.parkziel = null;
       // AUSBAU-B (B1d): kein Parkziel auf einem Platz mit Parkverbot
       const verbot = this.parkverbot(), frei = (this.park.get(zielR) || []).filter(p => !this.belegt.has(p.id) && !verbot.has(p.id)); const p = frei.find(q => q.s >= 15) || frei[0];   // lieber nicht gleich hinter der Kreuzung
-      if (p) { this.belegt.set(p.id, a.nr); a.parkziel = p.id; a.parks = p.s; }
+      // AUSBAU-B (B2, Befund 9): wer länger ist als ein Platz fasst (PARK_MAX), parkt nicht am Bordstein ein – er würde dort zu einem geparkten 4,3-m-Wagen
+      if (p && a.l <= PARK_MAX) { this.belegt.set(p.id, a.nr); a.parkziel = p.id; a.parks = p.s; }
       return true;
     }
 
@@ -379,7 +380,9 @@
             }
           }
         }
-        if (s.art === 'spur' && !a.weg.length && !a.parkziel && !a.amRand && s.raus.length && s.L.l - a.d < 40) a.weg = [s.raus[(a.nr * 7 + s.r) % s.raus.length]];   // ohne Ziel: an der nächsten Kreuzung irgendwohin (die Blase nimmt es später weg)
+        // ohne Ziel: an der nächsten Kreuzung irgendwohin (die Blase nimmt es später weg). AUSBAU-B (B2, Befund 7 des zweiten Prüfers B1e/B2): ein langer Wagen nur in eine große Straße,
+        // wenn es eine gibt (vorher bogen 22 von 60 Sattelzügen ohne Ziel in Wohnstraßen und Gassen)
+        if (s.art === 'spur' && !a.weg.length && !a.parkziel && !a.amRand && s.raus.length && s.L.l - a.d < 40) { const R_ = this.rausFuer(a, s.raus); a.weg = [R_[(a.nr * 7 + s.r) % R_.length]]; }
         // Spurwechsel auf der Strecke: braucht der nächste Bogen eine andere Spur derselben Richtung
         if (s.art === 'spur' && a.weg.length && a.frei === null) {
           const b = this.N.boegen[a.weg[0]];
@@ -394,7 +397,7 @@
             if (!zulauf && !a.quer && heck - dm > 4 + a.v * 1.0 && (!vor || vor.d - vor.l - dm > 4 + Math.max(0, a.v - vor.v) * 1.0) && (!hin || dm - a.l - hin.d > 4 + hin.v * 0.8) && (!hinAlt || a.d - a.l - hinAlt.d > 2 + hinAlt.v * 0.5)) { const alt = this.lage(a); s.autos = s.autos.filter(x => x !== a); a.seg = t.id; a.d = Math.min(dm, t.L.l - 0.5); t.autos.push(a); this.sortiere(t); a.quer = null; const neu = this.lage(a); a.quer = { dx: alt.x - neu.x, dy: alt.y - neu.y, t: 1.5 }; }   // Spurwechsel gleitet über 1,5 s
           }
           // keine passende Spur mehr erreichbar (zu nah an der Linie): einen anderen Bogen aus dieser Spur nehmen und neu planen
-          if (b.von[0] === s.r && b.von[1] !== s.i && s.L.l - a.d <= 6 && a.v < 1 && s.raus.length) { const alt = s.raus[0]; const rest = this.weg(this.N.boegen[alt].nach[0], a.ziel ?? this.N.boegen[alt].nach[0]); a.weg = [alt].concat(rest || []); if (!rest) a.ziel = null; this.z.umgeplant = (this.z.umgeplant || 0) + 1; }
+          if (b.von[0] === s.r && b.von[1] !== s.i && s.L.l - a.d <= 6 && a.v < 1 && s.raus.length) { const alt = this.rausFuer(a, s.raus)[0]; const rest = this.weg(this.N.boegen[alt].nach[0], a.ziel ?? this.N.boegen[alt].nach[0]); a.weg = [alt].concat(rest || []); if (!rest) a.ziel = null; this.z.umgeplant = (this.z.umgeplant || 0) + 1; }
         }
         if (a.parkziel && s.art === 'spur' && s.r === a.ziel && a.d >= (a.parks || 0) - 0.5 && a.v < 1.0) fertig.push(a);
         if (a.amRand && s.art === 'spur' && a.d > s.L.l - 2) fertig.push(a);
@@ -411,6 +414,8 @@
       // AUSBAU-B (B1e): und nicht, wer an Rot wartet (a.haengt); setzt ein Kern a.warten zurück (Bus am Halt), bleibt sein Wagen wie bisher geschützt
       for (const a of [...this.autos]) if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
     }
+    // AUSBAU-B (B2): Ausfahrten für einen Wagen ohne Ziel – lange (über 6 m) nur in große Straßen (LANG_KL), wenn es solche gibt
+    rausFuer(a, raus) { if (a.l <= 6) return raus; const g = raus.filter(j => LANG_KL.includes(this.N.richtungen[this.N.boegen[j].nach[0]].kl)); return g.length ? g : raus; }
     // AUSBAU-B (B1e): liegt der Wagen x in einem Nachbarbogen von bid (Nase, Nachlauf oder Freigabe)?
     imNachbarbogen(bid, x) { return !!x && (this.nahLang.get(bid) || []).some(j => x.seg === 'B' + j || x.frei === j || (this.seg.get('B' + j).nachlauf || []).includes(x)); }
     // AUSBAU-B (B1e): wartet der Erste dieser Spur vor einem Bogen, der nicht Grün hat? (wie amRot der Blase: bis 40 m vor der Linie)
@@ -607,6 +612,8 @@
             if (zt.zahl() < T_.besonders) kl_ = 'besonders';
             m_ = T_.waehle(kl_, p.x, p.y, welt.uhr, zt, { max_l: park ? PARK_MAX : LANG_KL.includes(klS) ? Infinity : 6 }); if (m_) kl_ = m_.klasse; }
           const L_ = m_ ? m_.laenge : LAENGE[kl_];
+          // B2 (Befund 10): das Heck liegt auf der Spur, nicht gerade nach hinten im Knoten davor (vorher ab 4 m – ein 12-m-Wagen ragte 8 m in die Kreuzung)
+          if (pos < L_ + 2) continue;
           // der ganze Wagen muss außer Sicht entstehen; parkt er aus, auch der geparkte Wagen am Bordstein, der dabei verschwindet
           if (this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;
           if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;
