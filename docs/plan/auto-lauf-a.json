@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-28T01:38:36+01:00",
- "herzschlag": "2026-11-28T01:38:36+01:00",
+ "herzschlag": "2026-11-28T02:25:46+01:00",
  "auftrag": "2026-11-27-1644-ausbau-a",
- "paket": "A1 Offene Punkte 5.1 (Abschluss) und A2 Anstellung",
+ "paket": "A2 Anstellung (zweiter Prüfer: Befunde beheben)",
  "erledigt": [],
- "notiz": "Lauf 3: Sperre von Lauf 2 verwaist (Herzschlag 27.11., 21:44); weiter bei A2 (Gegenproben, zweiter Prüfer), A1-Abschluss prüfen."
+ "notiz": "Lauf 3: A1 fertig (Gegenproben npc2 83 von 83). A2: Gegenproben 86 von 90, zweiter Prüfer 27 von 31 Varianten grün und 11 Fehler im Kern; Prüfung Fassung 2 steht (Ausgangswert art/karte3/arbeit-ausgangswert-lauf3.txt), Kern wird neu gefasst."
 }

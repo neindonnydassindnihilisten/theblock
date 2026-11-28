@@ -2,6 +2,7 @@
 // Vor dem Kern geschrieben (Regel 14, F27, F60; Ausgangswert art/karte3/arbeit-ausgangswert.txt). Gegenproben sind Mutationen des Kerns (F65) in
 // test/k3-arbeit-mutationen.cjs. Werte, gegen die gemessen wird, stehen in der Tabelle SOLL dieses Tests (F66), nicht im Kern.
 // Läuft auf denselben Daten wie die Probe-Spieldatei (art/karte3/wirtschaft.json, daten/wirtschaft.json, art/karte3/geld-orte.json, Gehwege, npc-daten – F58).
+// Fassung 2 (Ausbau-Lauf 3, 28.11.2026, Auftrag 2026-11-28-0139-ausbau-a): Nachträge nach dem zweiten Prüfer (27 von 31 Fehlervarianten grün, 11 Fehler im Kern) – Fälle je Befund, A4 neu (jeder Topf der Stadt an jedem Tag).
 // Aufruf: node test/k3-arbeit.cjs [--ohne-gegenproben]      intern: --kern <datei> | --npc <datei>, --mutation
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -20,7 +21,10 @@ const TAG = 86400;
 const SOLL = { stunde_pf: 960, viertel_pf: 240, tag_max_min: 480, monat_max_pf: 165000, nah_m: 8, weg_m: 25, arbeitstag_min: 60, fehltage: 3, sperre_tage: 14, gesucht_ab: 1, monat_tage: 30, lohn_netto_pf: 165000,
   ungelernt: ['kiosk', 'spaeti', 'imbiss', 'currywurst', 'kneipe', 'hafenkneipe', 'cafe', 'baeckerei', 'fleischer', 'supermarkt', 'discounter', 'kaufhalle', 'getraenke', 'getraenkemarkt', 'tankstelle', 'videothek', 'waschsalon', 'troedel', 'blumen',
     'klamotten', 'schuhe', 'drogerie', 'baumarkt', 'fischhalle', 'spielhalle', 'club', 'hotel', 'lager', 'spedition', 'schrottplatz', 'werkstatt', 'reifen', 'bootswerft'],
-  kundschaft_min: 30, sicht: { job_schicht: 12, job_kundschaft: 15, job_unbesetzt: 15 }, hingehen_anteil: 0.25, laeden_mit_stelle_min: 100 };
+  kundschaft_min: 30, sicht: { job_schicht: 12, job_kundschaft: 15, job_unbesetzt: 15 }, hoeren: { job_schicht: 0, job_kundschaft: 0, job_unbesetzt: 6 }, hingehen_anteil: 0.25, laeden_mit_stelle_min: 100,
+  gewichte: { job_schicht: { schauen: 30, ignorieren: 70 }, job_kundschaft: { einmischen: 25, schauen: 15, ignorieren: 60 }, job_unbesetzt: { gaffen: 30, schauen: 40, ignorieren: 30 } } };
+// so viele Fehler zeigt eine rote Prüfung (ALLE=1: alle – für den Ausgangswert am alten Kern)
+const ZEIG = process.env.ALLE ? 99 : 8;
 const pf = dm => Math.round(dm * 100);
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -37,13 +41,16 @@ const BEN = {}; for (const x of WD.benannte) if (x.arbeit) BEN[x.arbeit] = (BEN[
 const frei = l => l.ap - (BEN[l.id] || 0);
 const wahl = f => WD.laeden.filter(f).sort((a, b) => a.id < b.id ? -1 : 1);
 const KIOSK = wahl(l => l.art === 'kiosk' && l.tuer && frei(l) >= 1 && Math.hypot(l.tuer[0] - l.x, l.tuer[1] - l.y) > 1), KNEIPE = wahl(l => l.art === 'kneipe' && frei(l) >= 1), BANK = wahl(l => l.art === 'bank');
+// Nachtrag Lauf 3 (zweiter Prüfer): Bäckerei mit kurzem Samstag und Sonntag zu, Laden rund um die Uhr, Laden mit Tür weit von der Mitte, Kneipe mit genau einem freien Platz
+const BAECK = wahl(l => l.art === 'baeckerei' && frei(l) >= 1 && l.auf.samstag && !l.auf.sonntag && l.auf.samstag[1] < l.auf.werktag[1]), RUND = wahl(l => SOLL.ungelernt.includes(l.art) && frei(l) >= 1 && l.auf.werktag && l.auf.werktag[0] === 0 && l.auf.werktag[1] === 1440);
+const FERN = wahl(l => SOLL.ungelernt.includes(l.art) && frei(l) >= 1 && l.tuer && Math.hypot(l.tuer[0] - l.x, l.tuer[1] - l.y) > 30 && l.auf.werktag && l.auf.werktag[0] <= 540 && l.auf.werktag[1] >= 720), EINPLATZ = wahl(l => l.art === 'kneipe' && frei(l) === 1);
 // eine Welt: Geld, Wirtschaft I, Betriebe, Arbeit – jede mit eigener Kopie der Daten (F71); Schritte von 60 Spielsekunden (Tempo 1 800) wie die Langläufe
 function welt(o = {}) {
   const wd = o.daten || kopie(WD), W = new K3.Welt({ saat: o.saat ?? 1, uhr: { start: 0, tempo: o.tempo ?? 1800 } }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const zs = { stufe: 0, gewahrsam: false }; let a = null;
-  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
+  if (o.mitKern !== false) { a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   const ev = []; W.ereignisse.hoere(e => ev.push(Object.assign({ tt: W.uhr.t }, e)));
   return { W, g, w, b, a, ev, zs };
@@ -88,7 +95,25 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
       vor(T.W, K, 1); const kz = T.b.kaufen(K.id); if (!kz.ok) f.push('Fall leer: Kauf ' + JSON.stringify(kz)); else erw('eigener Betrieb', T.a.auskunft(K.id), 'eigener_betrieb');
       vor(T.W, K2); const pz = T.b.pleite_erzwingen(K2.id); if (!pz.ok) f.push('Fall leer: Pleite'); else erw('leerer Laden', T.a.auskunft(K2.id), 'zu');
       merke(T, 'A2b'); }
-    pruef('A2 Stelle annehmen', !f.length, faelle.length + ' Fälle (' + K.id + ' Kiosk): ' + faelle.slice(0, 6).join(', ') + ' …' + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+    // ---- Nachträge Lauf 3 (28.11.2026, zweiter Prüfer) ----
+    // Laden mit Tür weit von der Mitte: auch an der Ladenmitte ist man „am Laden“ (Tür oder Mitte, wie Betriebe); Kneipe genau bei Ladenschluss nach Mitternacht; Samstag und Sonntag
+    { const T = welt(), FL = FERN[0], N = KNEIPE[0], BK2 = BAECK[0];
+      if (!FL || !N || !BK2 || !(N.auf.werktag[1] > 1440)) f.push('Fall leer: Laden mit ferner Tür, Kneipe über Mitternacht oder Bäckerei fehlen');
+      else {
+        const dx = FL.x - FL.tuer[0], dy = FL.y - FL.tuer[1], n = Math.hypot(dx, dy), weg = d => { T.W.spieler = { x: FL.x + dx / n * d, y: FL.y + dy / n * d, blick: 0 }; };
+        bis(T.W, 1, 10); weg(0); erw('an der Ladenmitte (Tür ' + n.toFixed(0) + ' m entfernt)', T.a.auskunft(FL.id), true);
+        weg(SOLL.nah_m + 0.1); erw('8,1 m hinter der Ladenmitte', T.a.auskunft(FL.id), 'zu_weit'); weg(SOLL.nah_m - 0.1); erw('7,9 m hinter der Ladenmitte', T.a.auskunft(FL.id), true);
+        const zu = N.auf.werktag[1] - 1440;
+        bis(T.W, 2, 0, zu - 1); vor(T.W, N); erw('Kneipe 1 Minute vor Ladenschluss nach Mitternacht', T.a.auskunft(N.id), true); bis(T.W, 2, 0, zu); erw('Kneipe genau bei Ladenschluss nach Mitternacht', T.a.auskunft(N.id), 'zu');
+        const sa = BK2.auf.samstag;
+        bis(T.W, 5, 0, sa[1] - 1); vor(T.W, BK2); erw('Samstag 1 Minute vor Schluss', T.a.auskunft(BK2.id), true); bis(T.W, 5, 0, sa[1]); erw('Samstag bei Schluss (werktags noch offen)', T.a.auskunft(BK2.id), 'zu');
+        bis(T.W, 6, 10); erw('Sonntag zu', T.a.auskunft(BK2.id), 'zu');
+      }
+      merke(T, 'A2c'); }
+    // eigene Zeiten am Wochenende über Mitternacht (Datenkopie): Samstag bis 1 Uhr, Sonntag zu – Sonntag 0:30 noch offen (vom Samstag), Montag 0:30 zu
+    { const wd = kopie(WD), k = wd.laeden.find(l => l.id === K.id); k.auf = { werktag: [360, 1320], samstag: [360, 1500], sonntag: null }; const T = welt({ daten: wd });
+      bis(T.W, 6, 0, 30); vor(T.W, K); erw('Sonntag 0:30 Uhr (Samstag bis 1 Uhr offen)', T.a.auskunft(K.id), true); bis(T.W, 7, 0, 30); erw('Montag 0:30 Uhr (Sonntag zu)', T.a.auskunft(K.id), 'zu'); merke(T, 'A2d'); }
+    pruef('A2 Stelle annehmen', !f.length, faelle.length + ' Fälle (' + K.id + ' Kiosk): ' + faelle.slice(0, 6).join(', ') + ' …' + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
   }
   if (f.length && !erg.some(e => e.name === 'A2 Stelle annehmen')) pruef('A2 Stelle annehmen', false, f.join(' · '));
 }
@@ -133,41 +158,87 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     if (tage !== 22) f.push('Fall leer: Monatsdeckel ' + tage + ' Arbeitstage');
     bis(T3.W, SOLL.monat_tage, 7); vor(T3.W, K); const rn = T3.a.beginnen(); bis(T3.W, SOLL.monat_tage, 16); const b2 = bar(T3.g);
     if (!rn.ok || b2.s - b1.s !== 32 * SOLL.viertel_pf) f.push('neuer Monat: ' + JSON.stringify(rn) + ', bar +' + (b2.s - b1.s)); beleg.push('Monat ' + ((b1.s - b0.s) / 100) + ' DM in ' + tage + ' Tagen'); merke(T3, 'A3 Monat'); }
-  pruef('A3 Schicht und Lohn', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+  // ---- Nachträge Lauf 3 (28.11.2026, zweiter Prüfer und eigene Befunde) ----
+  // 8 Stunden zählen echte Minuten, auch unbezahlte: 3 h + 50 min + Rest – die dritte Schicht endet nach 250 Minuten; die Grenze gilt für den Spieler, nicht je Stelle
+  { const T4 = welt(); bis(T4.W, 1, 6); vor(T4.W, K); T4.a.annehmen(K.id); const r1 = schicht(T4, K, 1, 6, 180), r2 = schicht(T4, K, 1, 10, 50); bis(T4.W, 1, 12); vor(T4.W, K); const rb = T4.a.beginnen(); bis(T4.W, 1, 20); const e = endeEv(T4);
+    if (!r1.ok || !r2.ok || r2.min !== 50 || !rb.ok || !e || e.min !== 250 || e.grund !== 'acht_stunden') f.push('3 h + 50 min + Rest: ' + JSON.stringify([r2, e]) + ' statt 250 min');
+    T4.a.kuendigen(); vor(T4.W, KIOSK[1]); const an = T4.a.annehmen(KIOSK[1].id), rb2 = T4.a.beginnen(); if (!an.ok || rb2.ok || rb2.grund !== 'genug_fuer_heute') f.push('zweite Stelle am selben Tag nach 8 Stunden: ' + JSON.stringify([an, rb2])); merke(T4, 'A3 8h'); }
+  // Schicht über Mitternacht: die Minuten nach Mitternacht zählen für den neuen Spieltag (Kneipe 20–1 Uhr = 240 + 60; am neuen Tag bleiben 420 Minuten)
+  if (N && N.auf.werktag[1] > 1440) { const T5 = welt(), nach = N.auf.werktag[1] - 1440; bis(T5.W, 1, 20); vor(T5.W, N); const an = T5.a.annehmen(N.id), rb = T5.a.beginnen(); bis(T5.W, 2, 2); const e1 = endeEv(T5);
+    bis(T5.W, 2, 11); vor(T5.W, N); const rb2 = T5.a.beginnen(); bis(T5.W, 2, 23); const e2 = endeEv(T5);
+    if (!an.ok || !rb.ok || !e1 || e1.min !== 240 + nach || !rb2.ok || !e2 || e2.min !== SOLL.tag_max_min - nach || e2.grund !== 'acht_stunden') f.push('über Mitternacht: ' + JSON.stringify([e1, e2]) + ' statt ' + (240 + nach) + ' und ' + (SOLL.tag_max_min - nach) + ' min');
+    beleg.push('20–1 Uhr, am neuen Tag noch ' + (e2 ? e2.min : '–') + ' min'); merke(T5, 'A3 Mitternacht'); }
+  // Laden rund um die Uhr offen: Mitternacht ist kein Ladenschluss – 20 Uhr + 8 Stunden = 4 Uhr
+  { const H = RUND[0]; if (!H) f.push('Fall leer: kein Laden rund um die Uhr'); else { const T6 = welt(); bis(T6.W, 1, 20); vor(T6.W, H); const an = T6.a.annehmen(H.id), rb = T6.a.beginnen(); bis(T6.W, 2, 6); const e = endeEv(T6);
+    if (!an.ok || !rb.ok || !e || e.min !== SOLL.tag_max_min || e.grund !== 'acht_stunden') f.push('rund um die Uhr, 20 Uhr + 8 h: ' + JSON.stringify([an, rb, e])); beleg.push(H.art + ' über Mitternacht ' + (e ? e.min : '–') + ' min'); merke(T6, 'A3 rund um die Uhr'); } }
+  // Samstag: kürzere Zeiten (Bäckerei bis 14 Uhr), Sonntag zu
+  { const B = BAECK[0]; if (!B) f.push('Fall leer: keine Bäckerei mit kurzem Samstag'); else { const T7 = welt(), sa = B.auf.samstag; bis(T7.W, 4, 10); vor(T7.W, B); const an = T7.a.annehmen(B.id); bis(T7.W, 5, 0, sa[1] - 60); vor(T7.W, B); const rb = T7.a.beginnen(); bis(T7.W, 5, 20); const e = endeEv(T7);
+    if (!an.ok || !rb.ok || !e || e.min !== 60 || e.grund !== 'feierabend') f.push('Samstag bis ' + sa[1] / 60 + ' Uhr: ' + JSON.stringify([an, rb, e])); bis(T7.W, 6, 10); vor(T7.W, B); const rs = T7.a.beginnen(); if (rs.ok || rs.grund !== 'zu') f.push('Sonntag beginnen: ' + JSON.stringify(rs)); merke(T7, 'A3 Samstag'); } }
+  // Monat über zwei Stellen, Schicht über den Monatsersten (zählt zum Monat ihres Beginns), „Monat voll“ wird erreicht und ist kein Fehltag
+  if (N && KNEIPE[1] && N.auf.werktag[1] > 1440) { const T8 = welt(), N2 = KNEIPE[1], nacht = N.auf.werktag[1] - 22 * 60; bis(T8.W, 29, 22); vor(T8.W, N); const b0 = bar(T8.g), an = T8.a.annehmen(N.id), rb = T8.a.beginnen(); bis(T8.W, 30, 3); const b1 = bar(T8.g);
+    if (!an.ok || !rb.ok || b1.s - b0.s !== Math.floor(nacht / 15) * SOLL.viertel_pf) f.push('Schicht über den Monatsersten: bar +' + (b1.s - b0.s));
+    let voll = null, weg = null;
+    for (let d = 30; d < 60; d++) { if (d === 40) { T8.a.kuendigen(); bis(T8.W, d, 11); vor(T8.W, N2); const a2 = T8.a.annehmen(N2.id); if (!a2.ok) f.push('Fall leer: zweite Kneipe ' + JSON.stringify(a2)); }
+      const X = d < 40 ? N : N2; bis(T8.W, d, 11); vor(T8.W, X); if (!T8.a.stelle && weg === null) weg = d; const r = T8.a.beginnen(); if (!r.ok && r.grund === 'monat_voll' && voll === null) voll = d; bis(T8.W, d, 20); }
+    const b2 = bar(T8.g);
+    if (b2.s - b1.s !== SOLL.monat_max_pf) f.push('Monat über zwei Stellen: ' + (b2.s - b1.s) + ' statt ' + SOLL.monat_max_pf + ' Pf (die Nacht zum Monatsersten gehört zum Monat davor)');
+    if (voll === null) f.push('Fall leer: „Monat voll“ nie erreicht'); if (weg !== null || !T8.a.stelle) f.push('nach „Monat voll“ entlassen (Stelle weg am Tag ' + weg + ')');
+    bis(T8.W, 60, 11); vor(T8.W, N2); const rn = T8.a.beginnen(); if (!rn.ok) f.push('neuer Monat nach „Monat voll“: ' + JSON.stringify(rn));
+    beleg.push('Monat über zwei Kneipen ' + (b2.s - b1.s) / 100 + ' DM, voll ab Tag ' + voll + ', Stelle bleibt'); merke(T8, 'A3 zwei Stellen'); }
+  else f.push('Fall leer: zwei Kneipen über Mitternacht fehlen');
+  pruef('A3 Schicht und Lohn', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
-// ---------- A4 Der Laden zahlt nicht mehr (Ausgleich aus dem Topf der Bewohner), Forderung ----------
+// ---------- A4 Der Laden zahlt nicht mehr: der Lohn kommt aus dem Topf der Bewohner über die Kasse des Ladens (Fassung 2, Lauf 3, 28.11.2026 – nach den Befunden des zweiten Prüfers) ----------
 {
-  const f = [], K = KIOSK[0], beleg = [];
-  // zwei Welten, gleiche Saat: ohne Job und mit 10 Schichten zu 8 Stunden im ersten Monat; verglichen nach der Lohnzahlung des zweiten Monatsersten
-  // Gemessen an den Buchungen (der Topf der Bewohner ist kein Bestand – er wird jeden Monat an die Haushalte verteilt): Kasse → Topf und Topf → Kasse („lohn_ausgleich“)
-  const lauf = mit => { const T = welt({ saat: 5 }); let lohn = 0; const kid = T.w.laeden.get(K.id).kasse, pid = T.w.pool.id, fl = { anTopf: 0, ausgleich: 0, n: 0, andere: 0 }, ob = T.g.buche.bind(T.g);
-    T.g.buche = (von, nach, x, gr, o2) => { const ok = ob(von, nach, x, gr, o2); if (ok && von === kid && nach === pid) fl.anTopf += x; if (ok && gr === 'lohn_ausgleich') { if (von === pid && nach === kid) { fl.ausgleich += x; fl.n++; } else fl.andere++; } return ok; };
-    if (mit) { bis(T.W, 0, 7); vor(T.W, K); T.a.annehmen(K.id); }
-    for (let d = 0; d < 12; d++) { if (d % 7 >= 5 || !mit) continue; bis(T.W, d, 7); vor(T.W, K); T.a.beginnen(); bis(T.W, d, 16); lohn += endeEv(T).lohn_pf; }
-    if (mit) T.a.kuendigen(); bis(T.W, 2 * SOLL.monat_tage + 2, 0); merke(T, 'A4 ' + (mit ? 'mit' : 'ohne'));
-    return { T, lohn, fl, kasse: st(T.g, T.w.laeden.get(K.id).kasse), bar: st(T.g, 'sp:bar') }; };
-  const o = lauf(false), m = lauf(true);
-  if (m.lohn !== 10 * 32 * SOLL.viertel_pf) f.push('Fall leer: Lohn ' + m.lohn);
-  if (m.bar - o.bar !== m.lohn) f.push('Bargeld des Spielers +' + (m.bar - o.bar) + ' statt +' + m.lohn);
-  if (m.kasse !== o.kasse) f.push('Kasse des Ladens nach zwei Monaten ' + m.kasse + ' statt ' + o.kasse + ' (ohne Job) – der Laden zahlt ' + (o.kasse - m.kasse) + ' Pf mehr');
-  if (m.fl.ausgleich !== m.lohn || m.fl.n !== 1 || m.fl.andere) f.push('Ausgleich Topf → Kasse ' + m.fl.ausgleich + ' in ' + m.fl.n + ' Buchungen (fremde: ' + m.fl.andere + ') statt einmal ' + m.lohn);
-  if (o.fl.ausgleich || o.fl.n) f.push('Ausgleich ohne Job: ' + o.fl.ausgleich);
-  if (m.fl.anTopf !== o.fl.anTopf || !(o.fl.anTopf > 0)) f.push('Kasse → Topf der Bewohner mit Job ' + m.fl.anTopf + ', ohne ' + o.fl.anTopf + ' (muss gleich sein: der Ausgleich kommt einzeln zurück)');
-  beleg.push('10 Schichten: Lohn ' + m.lohn / 100 + ' DM, Kasse nach zwei Monaten gleich (' + (m.kasse / 100).toFixed(2) + ' DM), Kasse → Topf ' + (m.fl.anTopf / 100).toFixed(2) + ' DM in beiden Welten, Ausgleich Topf → Kasse einmal ' + m.fl.ausgleich / 100 + ' DM');
-  // Forderung: Kasse ohne sauberes Geld → nichts gezahlt, Rest bleibt stehen; nur Schwarzgeld in der Kasse zählt nicht; später mitgezahlt
-  { const T = welt(), L = T.w.laeden.get(K.id); bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); T.a.beginnen(); minuten(T.W, 60);
-    const k = st(T.g, L.kasse); if (k > 0) T.g.vernichte(L.kasse, k, 'entwickler'); T.g.schoepfe(L.kasse, pf(500), 'w', 'entwickler');
-    const b0 = bar(T.g), r = T.a.beenden(), b1 = bar(T.g);
-    if (!r.ok || r.lohn_pf !== 4 * SOLL.viertel_pf || r.gezahlt_pf !== 0 || r.offen_pf !== 4 * SOLL.viertel_pf || b1.s !== b0.s || b1.w !== b0.w) f.push('leere Kasse (nur Schwarzgeld): ' + JSON.stringify(r) + ', bar ' + JSON.stringify([b0, b1]));
-    // die Kasse wird jeweils unmittelbar vor dem Schichtende gesetzt (in der Stunde dazwischen verkauft der Laden)
-    const setze = (sauber, schwarz) => { const k2 = st(T.g, L.kasse); if (k2 > 0) T.g.vernichte(L.kasse, k2, 'entwickler'); if (sauber) T.g.schoepfe(L.kasse, sauber, 's', 'entwickler'); if (schwarz) T.g.schoepfe(L.kasse, schwarz, 'w', 'entwickler'); };
-    T.a.beginnen(); minuten(T.W, 60); setze(pf(5), pf(500)); const r2 = T.a.beenden(), b2 = bar(T.g);
-    if (r2.gezahlt_pf !== pf(5) || r2.offen_pf !== 8 * SOLL.viertel_pf - pf(5) || b2.s - b1.s !== pf(5) || b2.w !== b1.w) f.push('Kasse mit 5 DM sauber: ' + JSON.stringify(r2));
-    T.a.beginnen(); minuten(T.W, 60); setze(pf(1000), 0); const r3 = T.a.beenden(), b3 = bar(T.g);
-    if (r3.offen_pf !== 0 || b3.s - b0.s !== 12 * SOLL.viertel_pf || b3.w !== b0.w) f.push('Forderung später nicht mitgezahlt: ' + JSON.stringify(r3) + ', bar +' + (b3.s - b0.s));
-    beleg.push('Forderung: 0 → 5 DM → Rest gezahlt (' + (b3.s - b0.s) / 100 + ' DM für 3 h)'); merke(T, 'A4 Forderung'); }
-  pruef('A4 Laden zahlt nicht mehr', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+  const f = [], K = KIOSK[0], E = EINPLATZ[0], beleg = [], TAGE = 2 * SOLL.monat_tage + 2;
+  // zwei Welten, gleiche Saat: ohne Job und mit Job (Kiosk bis Tag 11, gekündigt; ab Tag 14 eine Kneipe mit nur einem freien Platz, auch in der Nacht zum Monatsersten; ab Tag 40 nichts mehr).
+  // Verglichen wird nach jedem Spieltag jeder Geldtopf der Stadt: gleich bis auf das Bargeld des Spielers und den Topf der Bewohner – der Job verändert keine Kasse, an keinem Tag.
+  const lauf = mit => { const T = welt({ saat: 5 }), pid = T.w.pool.id, fl = { ausgleich: 0, lohn: 0, fremd: 0, kasse: {} }, ob = T.g.buche.bind(T.g), kassen = new Map([...T.w.laeden.values()].map(L => [L.kasse, L.id])), tage = []; let lohn = 0, voll = 0;
+    T.g.buche = (von, nach, x, gr, o2) => { const ok = ob(von, nach, x, gr, o2); if (!ok) return ok;
+      if (gr === 'lohn_ausgleich') { if (von === pid && kassen.has(nach)) { fl.ausgleich += x; fl.kasse[kassen.get(nach)] = (fl.kasse[kassen.get(nach)] || 0) + x; } else fl.fremd++; }
+      if (gr === 'lohn') { if (kassen.has(von) && nach === 'sp:bar') fl.lohn += x; else fl.fremd++; }
+      return ok; };
+    const arbeite = (l, d, von, bis_std) => { bis(T.W, d, von); vor(T.W, l); if (!mit) { bis(T.W, d, bis_std); return; } const b0 = bar(T.g), r = T.a.beginnen(); bis(T.W, d, bis_std); if (T.a.schicht) T.a.beenden(); const b1 = bar(T.g);
+      if (r.ok) lohn += b1.s - b0.s; else if (r.grund === 'monat_voll') voll++; else f.push('Fall leer: Schicht Tag ' + d + ' ' + JSON.stringify(r)); if (b1.w !== b0.w) f.push('Lohn als Schwarzgeld, Tag ' + d); };
+    for (let d = 0; d < TAGE; d++) {
+      if (mit && d === 0) { bis(T.W, 0, 7); vor(T.W, K); const a = T.a.annehmen(K.id); if (!a.ok) f.push('Fall leer: annehmen ' + JSON.stringify(a)); }
+      if (d < 12 && d % 7 < 5) arbeite(K, d, 7, 16);
+      if (mit && d === 12) T.a.kuendigen();
+      if (mit && d === 14) { bis(T.W, 14, 11, 30); vor(T.W, E); const a = T.a.annehmen(E.id); if (!a.ok) f.push('Fall leer: annehmen Kneipe ' + JSON.stringify(a)); }
+      if (d === 30) arbeite(E, 30, 0, 2);
+      if (d >= 14 && d < 40) arbeite(E, d, 12, 21);
+      bis(T.W, d + 1, 0); merke(T, 'A4 ' + (mit ? 'mit' : 'ohne') + ' Tag ' + d); const r = new Map(); for (const [id, t] of T.g.t) r.set(id, t.s + t.w); tage.push(r);
+    }
+    return { T, lohn, voll, fl, tage, pid }; };
+  if (!E || !(E.auf.werktag[1] > 1440)) f.push('Fall leer: keine Kneipe mit genau einem freien Platz');
+  else {
+    const o = lauf(false), m = lauf(true), ende = TAGE - 1; let abw = 0, erste = '';
+    for (let d = 0; d < TAGE; d++) for (const [id, v] of o.tage[d]) { if (id === 'sp:bar' || id === o.pid) continue; const v2 = m.tage[d].get(id); if (v2 !== v) { abw++; if (!erste) erste = 'nach Tag ' + d + ' ' + id + ': ' + v2 + ' statt ' + v + ' Pf'; } }
+    if (o.tage[0].size < 1000) f.push('Fall leer: nur ' + o.tage[0].size + ' Töpfe');
+    if (abw) f.push(abw + ' Topf-Stände weichen ab (erste: ' + erste + ') – der Job verändert die Stadt');
+    // Monat 1: 10 Tage Kiosk + Kneipe bis zum Deckel (1 650 DM, danach „Monat voll“); Monat 2: 10 Tage Kneipe zu 8 Stunden = 768 DM
+    const soll = SOLL.monat_max_pf + 10 * 32 * SOLL.viertel_pf;
+    if (m.lohn !== soll || !(m.voll >= 1)) f.push('Fall leer: Lohn ' + m.lohn + ' statt ' + soll + ' Pf, „Monat voll“ ' + m.voll + '×');
+    if (m.tage[ende].get('sp:bar') - o.tage[ende].get('sp:bar') !== m.lohn) f.push('Bargeld des Spielers +' + (m.tage[ende].get('sp:bar') - o.tage[ende].get('sp:bar')) + ' statt +' + m.lohn);
+    if (m.fl.lohn !== m.lohn || m.fl.ausgleich !== m.lohn || m.fl.fremd) f.push('Buchungen: Lohn Kasse → Spieler ' + m.fl.lohn + ', Ausgleich Topf → Kasse ' + m.fl.ausgleich + ', fremde ' + m.fl.fremd + ' statt je ' + m.lohn + ' und 0');
+    if (m.fl.kasse[K.id] !== 10 * 32 * SOLL.viertel_pf || m.fl.kasse[K.id] + (m.fl.kasse[E.id] || 0) !== m.lohn) f.push('Ausgleich je Laden: ' + JSON.stringify(m.fl.kasse));
+    if (o.fl.lohn || o.fl.ausgleich || o.fl.fremd) f.push('Lohn-Buchungen ohne Job: ' + JSON.stringify(o.fl));
+    const gm = x => { let s = 0; for (const v of x.tage[ende].values()) s += v; return s; }, mehr = gm(m) - gm(o);
+    if (!(mehr >= 0 && mehr <= m.lohn)) f.push('Geldmenge der Stadt mit Job ' + mehr + ' Pf anders (höchstens der Lohn darf dazukommen)');
+    beleg.push('62 Tage, 2 Läden (Kiosk, Kneipe mit einem freien Platz): Lohn ' + m.lohn / 100 + ' DM, jeder der ' + o.tage[0].size + ' Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; Ausgleich Topf → Kasse ' + m.fl.ausgleich / 100 + ' DM; Geldmenge +' + (mehr / 100).toFixed(2) + ' DM (Zufluss von auswärts +' + ((m.T.w.z.zufluss_pf - o.T.w.z.zufluss_pf) / 100).toFixed(2) + ' DM)');
+  }
+  // Topf der Bewohner ohne sauberes Geld (gemessen: kommt nicht vor): es gibt nur, was der Topf an sauberem Geld hat; Schwarzgeld wird nie Lohn; die Kasse des Ladens bleibt, wie sie ist; nichts bleibt offen
+  { const T = welt(), L = T.w.laeden.get(K.id), pid = T.w.pool.id; bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); const rb = T.a.beginnen(); minuten(T.W, 60);
+    const leere = (sauber, schwarz) => { const p = st(T.g, pid); if (p > 0) T.g.vernichte(pid, p, 'entwickler'); if (sauber) T.g.schoepfe(pid, sauber, 's', 'entwickler'); if (schwarz) T.g.schoepfe(pid, schwarz, 'w', 'entwickler'); };
+    leere(pf(5), pf(500)); const b0 = bar(T.g), k0 = st(T.g, L.kasse), r = T.a.beenden(), b1 = bar(T.g), k1 = st(T.g, L.kasse);
+    if (!rb.ok || !r.ok || r.lohn_pf !== pf(5) || b1.s - b0.s !== pf(5) || b1.w !== b0.w || k1 !== k0 || st(T.g, pid) !== pf(500)) f.push('Topf mit 5 DM sauber und 500 DM schwarz: ' + JSON.stringify(r) + ', bar +' + (b1.s - b0.s) + ', Kasse ' + (k1 - k0) + ', Topf ' + st(T.g, pid));
+    const rb2 = T.a.beginnen(); minuten(T.W, 60); leere(0, pf(500)); const k2 = st(T.g, L.kasse), r2 = T.a.beenden(), b2 = bar(T.g);
+    if (!rb2.ok || r2.lohn_pf !== 0 || b2.s !== b1.s || b2.w !== b1.w || st(T.g, L.kasse) !== k2) f.push('Topf nur mit Schwarzgeld: ' + JSON.stringify(r2));
+    const rb3 = T.a.beginnen(); minuten(T.W, 60); leere(pf(1000), 0); const r3 = T.a.beenden(), b3 = bar(T.g);
+    if (!rb3.ok || r3.lohn_pf !== 4 * SOLL.viertel_pf || b3.s - b2.s !== 4 * SOLL.viertel_pf) f.push('nach dem leeren Topf wird nichts nachgezahlt, nur die neue Schicht: ' + JSON.stringify(r3) + ', bar +' + (b3.s - b2.s));
+    beleg.push('Topf leer: 5 DM, 0 DM, danach wieder ' + (b3.s - b2.s) / 100 + ' DM je Stunde'); merke(T, 'A4 Topf leer'); }
+  pruef('A4 Laden zahlt nicht mehr', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
 // ---------- A5 Schicht endet ----------
@@ -193,7 +264,25 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   { const T = welt(); bis(T.W, 1, 8); vor(T.W, K); let r = T.a.beginnen(); if (r.ok || r.grund !== 'keine_stelle') f.push('ohne Stelle beginnen: ' + JSON.stringify(r)); r = T.a.beenden(); if (r.ok) f.push('beenden ohne Schicht ok');
     T.a.annehmen(K.id); vor(T.W, K, SOLL.nah_m + 0.5); r = T.a.beginnen(); if (r.ok || r.grund !== 'zu_weit') f.push('8,5 m beginnen: ' + JSON.stringify(r)); vor(T.W, K, SOLL.nah_m - 0.5); r = T.a.beginnen(); if (!r.ok) f.push('7,5 m beginnen: ' + JSON.stringify(r));
     r = T.a.beginnen(); if (r.ok || r.grund !== 'laeuft') f.push('zweimal beginnen: ' + JSON.stringify(r)); T.a.beenden(); bis(T.W, 1, 23); vor(T.W, K); r = T.a.beginnen(); if (r.ok || r.grund !== 'zu') f.push('nach Ladenschluss beginnen: ' + JSON.stringify(r)); }
-  pruef('A5 Schicht endet', !f.length, beleg.join(', ') + '; beginnen nur mit Stelle, nah, offen, einmal' + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+  // ---- Nachträge Lauf 3 (28.11.2026, zweiter Prüfer und eigene Befunde) ----
+  // Kündigen mitten in der Schicht: bezahlt bis dahin (60 + 30 Minuten = 6 Viertelstunden)
+  { const T = an(), b0 = bar(T.g); minuten(T.W, 30); const k = T.a.kuendigen(), b1 = bar(T.g); minuten(T.W, 1); const e = endeEv(T); if (!k.ok || b1.s - b0.s !== 6 * SOLL.viertel_pf || !e || e.grund !== 'gekuendigt' || e.min !== 90 || T.a.schicht || T.a.stelle) f.push('kündigen in der Schicht: bar +' + (b1.s - b0.s) + ' ' + JSON.stringify(e)); merke(T, 'A5 kündigen'); }
+  // Festnahme und Pleite melden kein „Schichtende“ an der Tür (das melden Polizei und Betriebe selbst)
+  { const T = an(); T.zs.gewahrsam = true; minuten(T.W, 2); if (T.a.schicht) f.push('Fall leer: Festnahme'); if (T.ev.some(x => x.art === 'job_schicht' && x.daten.was === 'ende')) f.push('Festnahme meldet „Schichtende“ an der Tür'); }
+  { const T = an(); const pz = T.b.pleite_erzwingen(K.id); minuten(T.W, 2); if (!pz.ok || T.a.schicht) f.push('Fall leer: Pleite'); if (T.ev.some(x => x.art === 'job_schicht' && x.daten.was === 'ende')) f.push('Pleite meldet „Schichtende“ an der Tür'); }
+  // gesucht genau ab Stufe 1: keine neue Schicht
+  { const T = an(); T.a.beenden(); T.zs.stufe = SOLL.gesucht_ab; const r = T.a.beginnen(); if (r.ok || r.grund !== 'gesucht') f.push('Schicht beginnen bei Stufe ' + SOLL.gesucht_ab + ': ' + JSON.stringify(r)); T.zs.stufe = SOLL.gesucht_ab - 1; const r2 = T.a.beginnen(); if (!r2.ok) f.push('Schicht beginnen bei Stufe ' + (SOLL.gesucht_ab - 1) + ': ' + JSON.stringify(r2)); }
+  // weggehen und vorspulen: bezahlt nur, solange der Spieler am Laden war (60 Minuten), „unbesetzt“ wird gemeldet
+  { const T = an(), b0 = bar(T.g); vor(T.W, K, 100); T.W.uhr.t += 10 * 3600; T.W.laufe(180); const b1 = bar(T.g), e = endeEv(T), u = T.ev.filter(x => x.art === 'job_unbesetzt').length;
+    if (T.a.schicht || b1.s - b0.s !== 4 * SOLL.viertel_pf || !e || e.grund !== 'verlassen' || u !== 1) f.push('weggehen und 10 Stunden vorspulen: bar +' + (b1.s - b0.s) + ' statt +' + 4 * SOLL.viertel_pf + ', ' + u + '× unbesetzt, ' + JSON.stringify(e)); beleg.push('weg und vorgespult: 60 min bezahlt'); merke(T, 'A5 vorspulen'); }
+  // Pleite und Neueröffnung in einem Zeitsprung (16 Tage): bezahlt bis zur Pleite, Stelle weg, kein Rauswurf mit Sperre beim Nachmieter
+  { const T = an(), pz = T.b.pleite_erzwingen(K.id), b0 = bar(T.g); T.W.uhr.t += 16 * TAG; T.W.laufe(120); const b1 = bar(T.g); bis(T.W, 18, 10); vor(T.W, K); const q = T.a.auskunft(K.id);
+    if (!pz.ok) f.push('Fall leer: Pleite vor dem Sprung'); if (T.b.S.get(K.id).stand !== 'offen') f.push('Fall leer: Laden nach 17 Tagen nicht wieder offen');
+    if (T.a.stelle || T.a.schicht || b1.s - b0.s !== 4 * SOLL.viertel_pf || !q.ok) f.push('Sprung über Pleite und Neueröffnung: bar +' + (b1.s - b0.s) + ' statt +' + 4 * SOLL.viertel_pf + ', Stelle ' + !!T.a.stelle + ', danach ' + JSON.stringify(q)); beleg.push('Sprung über Pleite'); merke(T, 'A5 Sprung Pleite'); }
+  // den Laden kaufen, in dem man angestellt ist: Stelle weg (keine Stelle im eigenen Betrieb), die Schicht ist bis dahin bezahlt
+  { const T = an(); T.g.schoepfe('sp:bar', pf(1e6), 's', 'entwickler'); const kz = T.b.kaufen(K.id), b0 = bar(T.g); minuten(T.W, 2); const b1 = bar(T.g), w = letzte(T, 'arbeit_stelle_weg');
+    if (!kz.ok) f.push('Fall leer: Kauf ' + JSON.stringify(kz)); else if (T.a.stelle || T.a.schicht || !w || w.daten.grund !== 'eigener_betrieb' || b1.s - b0.s !== 4 * SOLL.viertel_pf) f.push('eigenen Arbeitgeber gekauft: Stelle ' + !!T.a.stelle + ', bar +' + (b1.s - b0.s) + ', ' + JSON.stringify(w && w.daten)); beleg.push('Laden gekauft → Stelle weg'); merke(T, 'A5 gekauft'); }
+  pruef('A5 Schicht endet', !f.length, beleg.join(', ') + '; beginnen nur mit Stelle, nah, offen, einmal' + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
 // ---------- A6 Zuverlässigkeit ----------
@@ -215,7 +304,29 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     bis(T.W, 30, 8); if (T.ev.some(e => e.art === 'arbeit_stelle_weg' && e.daten.grund === 'fehltage')) f.push('nach der Kündigung noch Fehltage gezählt'); beleg.push('15 Schichten in 3 Wochen, gekündigt ohne Sperre'); merke(T, 'A6b'); }
   // Zeitsprung: eine Woche vorgespult ohne Schicht → weg (auch wenn nur ein Schritt gerechnet wird)
   { const T = welt(); bis(T.W, 0, 8); vor(T.W, K); T.a.annehmen(K.id); T.W.uhr.t += 7 * TAG; T.W.laufe(120); if (T.a.stelle) f.push('eine Woche vorgespult: Stelle noch da'); beleg.push('Vorspulen 1 Woche → weg'); }
-  pruef('A6 Zuverlässigkeit', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+  // ---- Nachträge Lauf 3 (28.11.2026, zweiter Prüfer und eigene Befunde) ----
+  if (!KNEIPE[0] || !(KNEIPE[0].auf.werktag[1] > 1440)) f.push('Fall leer: keine Kneipe über Mitternacht');
+  else { const N = KNEIPE[0];
+    // jede Nacht 23:30–1 Uhr (Di–Fr): 30 Minuten vor und 60 nach Mitternacht – die Minuten nach Mitternacht zählen für den neuen Tag, kein Rauswurf
+    { const T = welt(); bis(T.W, 0, 12); vor(T.W, N); T.a.annehmen(N.id); for (const d of [1, 2, 3, 4]) { bis(T.W, d, 23, 30); vor(T.W, N); const r = T.a.beginnen(); if (!r.ok) f.push('Fall leer: Nachtschicht Tag ' + d + ' ' + JSON.stringify(r)); bis(T.W, d + 1, 2); }
+      bis(T.W, 7, 12); if (!T.a.stelle) f.push('jede Nacht 23:30–1 Uhr gearbeitet und trotzdem entlassen'); merke(T, 'A6 Nacht'); }
+    // 22:30–0:30 (vom Spieler beendet): die laufende Schicht zählt beim Tageswechsel für den alten Tag (90 Minuten)
+    { const T = welt(); bis(T.W, 0, 12); vor(T.W, N); T.a.annehmen(N.id); for (const d of [1, 2, 3]) { bis(T.W, d, 22, 30); vor(T.W, N); const r = T.a.beginnen(); bis(T.W, d + 1, 0, 30); const e = T.a.beenden(); if (!r.ok || !e.ok || e.min !== 120) f.push('Fall leer: Schicht 22:30–0:30 Tag ' + d + ' ' + JSON.stringify([r, e])); }
+      bis(T.W, 4, 12); if (!T.a.stelle) f.push('drei Nächte 22:30–0:30 Uhr gearbeitet und trotzdem entlassen'); merke(T, 'A6 Nacht 2'); }
+    // dritter Fehltag mit laufender Schicht (Do 23:30 begonnen): Rauswurf um Mitternacht, die Schicht ist bis dahin bezahlt (2 Viertelstunden), keine Schicht ohne Stelle
+    { const T = welt(); bis(T.W, 0, 12); vor(T.W, N); T.a.annehmen(N.id); bis(T.W, 3, 23, 30); vor(T.W, N); const b0 = bar(T.g), r = T.a.beginnen(); bis(T.W, 4, 0, 5); const b1 = bar(T.g);
+      if (!r.ok) f.push('Fall leer: Schicht Do 23:30 ' + JSON.stringify(r)); if (T.a.stelle || T.a.schicht || b1.s - b0.s !== 2 * SOLL.viertel_pf) f.push('Rauswurf bei laufender Schicht: Stelle ' + !!T.a.stelle + ', Schicht ' + !!T.a.schicht + ', bar +' + (b1.s - b0.s)); merke(T, 'A6 Rauswurf in der Schicht'); }
+  }
+  // Rauswurf beim Vorspulen (eine Woche in einem Schritt): Sperre 14 Tage ab dem Rauswurf (Freitag, Tag 4, 0 Uhr), nicht ab dem Sprungziel; abgelaufene Sperren werden vergessen
+  { const T = welt(); bis(T.W, 0, 8); vor(T.W, K); T.a.annehmen(K.id); T.W.uhr.t += 7 * TAG; T.W.laufe(120); bis(T.W, 4 + SOLL.sperre_tage - 1, 21, 59); vor(T.W, K); let q = T.a.auskunft(K.id); if (q.ok || q.grund !== 'gesperrt') f.push('Sprung: 13,9 Tage nach dem Rauswurf ' + JSON.stringify(q));
+    bis(T.W, 4 + SOLL.sperre_tage, 6); q = T.a.auskunft(K.id); if (!q.ok) f.push('Sprung: 14 Tage nach dem Rauswurf (Tag 18) ' + JSON.stringify(q)); if (T.a.sperre.size !== 0) f.push('abgelaufene Sperre nicht vergessen (' + T.a.sperre.size + ')'); merke(T, 'A6 Sprung Sperre'); }
+  // Vorspulen in Tagesschritten (Knopf der Probe): der Rauswurf steht im Kern zum Nachlesen, auch wenn der Ereignis-Kanal die Meldung verwirft
+  { const T = welt(); bis(T.W, 0, 8); vor(T.W, K); T.a.annehmen(K.id); for (let i = 0; i < 5; i++) { T.W.uhr.t += TAG; T.W.laufe(60); } const z = T.a.zuletzt && T.a.zuletzt.weg;
+    if (T.a.stelle || !z || z.grund !== 'fehltage' || z.laden !== K.id) f.push('5 Tage vorgespult: Rauswurf nicht nachlesbar ' + JSON.stringify(T.a.zuletzt || null)); }
+  // Ruhetag: ein Laden, der werktags zu hat (Datenkopie), zählt werktags keine Fehltage
+  { const wd = kopie(WD), k = wd.laeden.find(l => l.id === K.id); k.auf = { werktag: null, samstag: [360, 1320], sonntag: [360, 1320] }; const T = welt({ daten: wd }); bis(T.W, 5, 10); vor(T.W, K); const a = T.a.annehmen(K.id); bis(T.W, 12, 10);
+    if (!a.ok) f.push('Fall leer: Laden nur am Wochenende ' + JSON.stringify(a)); else if (!T.a.stelle) f.push('Laden werktags zu: trotzdem Fehltage gezählt'); merke(T, 'A6 Ruhetag'); }
+  pruef('A6 Zuverlässigkeit', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
 // ---------- A7 Ereignisse und Leute ----------
@@ -229,10 +340,17 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     if (s.length !== 2 || s[0].daten.was !== 'beginn' || s[1].daten.was !== 'ende') f.push('Schicht-Ereignisse: ' + JSON.stringify(s.map(e => e.daten)));
     if (k.length !== 7) f.push('Kundschaft in 3 h 50 min: ' + k.length + '× statt 7× (alle ' + SOLL.kundschaft_min + ' Minuten)');
     for (let i = 1; i < k.length; i++) if (Math.abs((k[i].tt - k[i - 1].tt) / 60 - SOLL.kundschaft_min) > 1.01) f.push('Kundschaft-Abstand ' + (k[i].tt - k[i - 1].tt) / 60 + ' min');
-    for (const e of s.concat(k)) { if (Math.hypot(e.x - tuer[0], e.y - tuer[1]) > 0.01 || e.reichweite !== SOLL.sicht[e.art] || e.daten.laden !== K.id || e.von !== 'arbeit') f.push(e.art + ' falsch: ' + JSON.stringify([e.x, e.y, e.reichweite, e.von, e.daten])); }
+    for (const e of s.concat(k)) { if (Math.hypot(e.x - ND.laeden[K.id][0], e.y - ND.laeden[K.id][1]) > 0.01 || e.reichweite !== SOLL.sicht[e.art] || e.daten.laden !== K.id || e.von !== 'arbeit') f.push(e.art + ' falsch: ' + JSON.stringify([e.x, e.y, e.reichweite, e.von, e.daten])); }
     if (je('job_unbesetzt').length) f.push('„unbesetzt“ ohne Verlassen'); beleg.push('3 h 50 min: 2 Schicht-Ereignisse, ' + k.length + '× Kundschaft an der Tür'); }
   // Zeitsprung in der Schicht: nicht mehr Ereignisse, als die Grenze des Kanals zulässt (höchstens eines je Schritt)
-  { const T = welt(); bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); T.a.beginnen(); const n0 = T.ev.length; T.W.uhr.t += 6 * 3600; T.W.laufe(60); const n = T.ev.filter(e => e.art === 'job_kundschaft').length; if (n > 1) f.push('Zeitsprung 6 h: ' + n + '× Kundschaft in einem Schritt'); }
+  { const T = welt(); bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); T.a.beginnen(); const n0 = T.ev.length; T.W.uhr.t += 6 * 3600; T.W.laufe(600); const n = T.ev.filter(e => e.art === 'job_kundschaft').length; if (n > 1) f.push('Zeitsprung 6 h: ' + n + '× Kundschaft in den 10 Minuten danach'); }
+  // ---- Nachträge Lauf 3 (28.11.2026, zweiter Prüfer) ----
+  // Tabelle der Job-Arten in npc.js gegen die Sollwerte (Sicht, Hören, Schwere, Klasse, Gewichte): dort rechnet NPC I, nicht mit der Reichweite des Ereignisses
+  for (const a of JOB) { const A = N3.ARTEN[a]; if (!A || A.sehen !== SOLL.sicht[a] || A.hoeren !== SOLL.hoeren[a] || A.schwere !== 1 || A.klasse !== 'job' || JSON.stringify(A.g) !== JSON.stringify(SOLL.gewichte[a])) f.push('npc.js ARTEN.' + a + ': ' + JSON.stringify(A)); }
+  // „Laden unbesetzt“: Ort, Reichweite und Absender wie die anderen Job-Ereignisse; alle Job-Ereignisse liegen am Sichtpunkt des Ladens (npc-daten), nicht in der Wand
+  { const T = welt(), P = ND.laeden[K.id]; bis(T.W, 1, 8); vor(T.W, K); T.a.annehmen(K.id); T.a.beginnen(); minuten(T.W, 5); vor(T.W, K, 60); minuten(T.W, 2); const u = T.ev.filter(e => e.art === 'job_unbesetzt');
+    if (u.length !== 1) f.push('Fall leer: ' + u.length + '× unbesetzt'); else if (u[0].reichweite !== SOLL.sicht.job_unbesetzt || u[0].von !== 'arbeit' || u[0].daten.laden !== K.id) f.push('job_unbesetzt falsch: ' + JSON.stringify([u[0].reichweite, u[0].von, u[0].daten]));
+    for (const e of T.ev.filter(e2 => JOB.includes(e2.art))) if (Math.hypot(e.x - P[0], e.y - P[1]) > 0.01) f.push(e.art + ' liegt nicht am Sichtpunkt des Ladens: ' + JSON.stringify([e.x, e.y]) + ' statt ' + JSON.stringify(P.slice(0, 2))); }
   // mit Leuten (NPC I, Gehwegnetz der Spieldatei): Passanten sehen die Kundschaft – einige gehen hin, einige schauen; keine Zeugen, keine Meldung, keine Panik
   {
     const K3F_DATEI = path.join(os.tmpdir(), 'npc-k3f.json');
@@ -242,13 +360,17 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     const vStub = () => ({ phasen: {}, zeit: 0, autos: [], fussHindernisse: [], querFrei: () => true, koerper: () => null });
     const zaehl = { wahr: 0, hin: 0, schau: 0, gaff: 0, sonst: 0, zeugen: 0, boese: 0, laeden: 0 };
     // an mehreren Kiosken mit Tür am Gehweg, je eine Welt (eigene Daten): normale Zeit (30 Runden je Sekunde, 1 Runde = 1 Spielsekunde)
-    for (const L of KIOSK.slice(0, 12)) {
+    // Nachtrag Lauf 3 (zweiter Prüfer): dazu Läden, deren Türpunkt (wirtschaft.json) von keinem Gehwegpunkt in 15 m zu sehen ist, ihr Sichtpunkt (npc-daten) aber schon – auch dort müssen Passanten die Job-Ereignisse wahrnehmen
+    const VERDECKT = (() => { const W = new K3.Welt({ saat: 11 }), F = new Fuss(K3FD, vStub(), { zufall: W.zufall.strang('fuss'), blase: { beleg: BEL, gegend }, faktor: 0 }), n = new N3.Npc(F, { daten: ND, beleg: BEL, gegend, wuerfel: K3.wuerfel });
+      const sieht = p => F.gehwege.some(gw => Math.hypot(gw.x - p[0], gw.y - p[1]) <= 15 && n.frei(gw.x, gw.y, p[0], p[1]));
+      return wahl(l => SOLL.ungelernt.includes(l.art) && l.art !== 'kiosk' && frei(l) >= 1 && l.tuer && l.auf.werktag && l.auf.werktag[0] <= 570 && l.auf.werktag[1] >= 720 && !sieht(l.tuer) && sieht(ND.laeden[l.id])).slice(0, 8); })();
+    for (const L of KIOSK.slice(0, 12).concat(VERDECKT)) {
       const wd = kopie(WD), W = new K3.Welt({ saat: 11 }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
       W.uhr.t = TAG + 10 * 3600; W.spieler = { x: L.tuer[0], y: L.tuer[1], blick: 0 };
       const F = new Fuss(K3FD, vStub(), { zufall: W.zufall.strang('fuss'), blase: { beleg: BEL, gegend }, faktor: 0 }); W.melde_an('fuss', 'leute', F);
       W.melde_an('geld', 'folgen', g); W.melde_an('wirtschaft', 'stadt', w); g.verbinde(W); w.verbinde(W);
       const n = new N3.Npc(F, { daten: ND, beleg: BEL, gegend, wuerfel: K3.wuerfel }); W.melde_an('npc', 'leute', n); n.verbinde(W);
-      const a = new AR.Arbeit({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd, fahndung: () => 0, gewahrsam: () => false }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W);
+      const a = new AR.Arbeit({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => 0, gewahrsam: () => false }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W);
       const ev = []; W.ereignisse.hoere(e => ev.push(e));
       // Läufer auf den Gehwegen bis 14 m um die Tür
       const setzeLeute = () => { let z = 0; for (const gw of F.gehwege) { if (Math.hypot(gw.x - L.tuer[0], gw.y - L.tuer[1]) > 14 || z >= 40) continue; for (let k = 0; k < 4; k++) { const m = F.neu(gw.i, gw.l * (0.15 + 0.23 * k), k % 2 === 0); if (m) z++; } } return z; };
@@ -264,24 +386,26 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
       const d = a2 => (n.z.je[a2] || 0) - (j0[a2] || 0);
       zaehl.wahr += n.z.wahrgenommen - w0; zaehl.hin += d('einmischen'); zaehl.schau += d('schauen'); zaehl.gaff += d('gaffen'); zaehl.sonst += d('fliehen') + d('melden');
       zaehl.zeugen += n.zeugen.length; zaehl.boese += ev.filter(e => e.art === 'zeuge_will_melden' || e.art === 'panik').length; zaehl.laeden++;
+      if (VERDECKT.includes(L)) { zaehl.v_laeden = (zaehl.v_laeden || 0) + 1; if (!(n.z.wahrgenommen - wb)) zaehl.v_null = (zaehl.v_null || 0) + 1; }
       // wer hingeht, steht nach einer Weile nah an der Tür
       if (d('einmischen') > 0) { for (let i = 0; i < 600; i++) W.schritt(); let nah = 0; for (const m of F.leute) { const r = n.r.get(m.nr), q = F.lage(m); if (Math.hypot(q.x - L.tuer[0], q.y - L.tuer[1]) <= 6) nah++; } zaehl.nah = (zaehl.nah || 0) + nah; }
       // Arbeitsplatz verlassen: „Laden unbesetzt“ – Passanten bleiben stehen (gaffen) oder schauen; keiner flieht, meldet oder geht hin
-      { for (let i = 0; i < 1500; i++) W.schritt(); setzeLeute(); for (let i = 0; i < 5; i++) W.schritt(); const ju = Object.assign({}, n.z.je), wu = n.z.wahrgenommen; W.spieler = { x: L.tuer[0] + 40, y: L.tuer[1], blick: 0 }; for (let i = 0; i < 60; i++) W.schritt();
+      { for (let i = 0; i < 1500; i++) W.schritt(); setzeLeute(); for (let i = 0; i < 5; i++) W.schritt(); const ju = Object.assign({}, n.z.je), wu = n.z.wahrgenommen; { const ux = L.tuer[0] - L.x, uy = L.tuer[1] - L.y, un = Math.hypot(ux, uy) || 1; W.spieler = { x: L.tuer[0] + ux / un * 40, y: L.tuer[1] + uy / un * 40, blick: 0 }; } for (let i = 0; i < 60; i++) W.schritt();
         const du = a2 => (n.z.je[a2] || 0) - (ju[a2] || 0); if (ev.filter(e => e.art === 'job_unbesetzt').length !== 1) f.push(L.id + ': kein „unbesetzt“ nach dem Weggehen');
         zaehl.u_wahr = (zaehl.u_wahr || 0) + n.z.wahrgenommen - wu; zaehl.u_steht = (zaehl.u_steht || 0) + du('gaffen') + du('schauen'); zaehl.u_gaff = (zaehl.u_gaff || 0) + du('gaffen'); zaehl.u_sonst = (zaehl.u_sonst || 0) + du('einmischen') + du('fliehen') + du('melden');
         zaehl.zeugen += n.zeugen.length; zaehl.boese += ev.filter(e => e.art === 'zeuge_will_melden' || e.art === 'panik').length; }
       if (!Object.values(g.pruefe()).every(v => v === 0)) geldFehler.push('A7 ' + L.id);
     }
+    if (!(zaehl.v_laeden >= 3)) f.push('Fall leer: nur ' + (zaehl.v_laeden || 0) + ' Läden mit verdecktem Türpunkt (von ' + VERDECKT.length + ')'); else if (zaehl.v_null) f.push(zaehl.v_null + ' von ' + zaehl.v_laeden + ' Läden mit verdecktem Türpunkt: kein Passant nimmt Schichtbeginn oder Kundschaft wahr');
     const ant = zaehl.wahr ? zaehl.hin / zaehl.wahr : 0;
     if (zaehl.laeden < 4 || zaehl.wahr < 40) f.push('Fall leer: ' + zaehl.laeden + ' Kioske, ' + zaehl.wahr + ' Passanten nahmen die Kundschaft wahr');
     else { if (Math.abs(ant - SOLL.hingehen_anteil) > 0.12) f.push('hingehen ' + (100 * ant).toFixed(0) + ' % statt rund ' + 100 * SOLL.hingehen_anteil + ' %'); if (!(zaehl.schau > 0)) f.push('keiner schaut'); if (zaehl.gaff || zaehl.sonst) f.push('Kundschaft: ' + zaehl.gaff + '× gaffen, ' + zaehl.sonst + '× fliehen/melden');
       if (!(zaehl.b_schau > 0) || zaehl.b_sonst) f.push('Schichtbeginn: ' + zaehl.b_schau + '× schauen, ' + zaehl.b_sonst + '× anderes (von ' + zaehl.b_wahr + ')');
       if (!(zaehl.u_gaff > 0) || !(zaehl.u_steht > zaehl.u_gaff) || zaehl.u_sonst || !(zaehl.u_steht >= 0.5 * zaehl.u_wahr)) f.push('unbesetzt: ' + zaehl.u_steht + ' von ' + zaehl.u_wahr + ' bleiben stehen oder schauen (davon ' + zaehl.u_gaff + ' gaffen), ' + zaehl.u_sonst + '× anderes');
       if (zaehl.zeugen || zaehl.boese) f.push('Job-Ereignisse machen ' + zaehl.zeugen + ' Zeugen, ' + zaehl.boese + ' Meldungen/Panik'); if (!(zaehl.nah > 0)) f.push('wer hingeht, kommt nicht an der Tür an'); }
-    beleg.push('mit Leuten an ' + zaehl.laeden + ' Kiosken: ' + zaehl.wahr + ' nahmen die Kundschaft wahr, ' + zaehl.hin + ' gingen hin (' + (100 * ant).toFixed(0) + ' %), ' + zaehl.schau + ' schauten; Schichtbeginn: ' + zaehl.b_schau + ' von ' + zaehl.b_wahr + ' schauten; unbesetzt: ' + zaehl.u_steht + ' von ' + zaehl.u_wahr + ' blieben stehen oder schauten; 0 Zeugen, 0 Meldungen');
+    beleg.push('mit Leuten an ' + zaehl.laeden + ' Läden: ' + zaehl.wahr + ' nahmen die Kundschaft wahr, ' + zaehl.hin + ' gingen hin (' + (100 * ant).toFixed(0) + ' %), ' + zaehl.schau + ' schauten; Schichtbeginn: ' + zaehl.b_schau + ' von ' + zaehl.b_wahr + ' schauten; unbesetzt: ' + zaehl.u_steht + ' von ' + zaehl.u_wahr + ' blieben stehen oder schauten; ' + (zaehl.v_laeden || 0) + ' Läden mit verdecktem Türpunkt, davon ' + (zaehl.v_null || 0) + ' ohne Wahrnehmung; 0 Zeugen, 0 Meldungen');
   }
-  pruef('A7 Ereignisse und Leute', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, 8).join(' · ') : ''));
+  pruef('A7 Ereignisse und Leute', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
 
 // ---------- A8 Daten des Spiels ----------
@@ -295,6 +419,15 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
     if (r.ok) ok++; else gruende[r.grund] = (gruende[r.grund] || 0) + 1;
     if (soll === true ? !r.ok : (r.ok || r.grund !== soll)) f.push(l.id + ' (' + l.art + '): ' + JSON.stringify(r) + ' statt ' + soll);
     if (r.ok && r.stunde_pf !== SOLL.stunde_pf) f.push(l.id + ': Stundenlohn ' + r.stunde_pf); }
+  // Nachtrag Lauf 3 (zweiter Prüfer): Öffnungszeiten der Arbeit = Öffnungszeiten der Wirtschaft (eine Wahrheit) – jeder Laden, jede halbe Stunde einer Woche
+  { let ungleich = 0, erste = ''; for (const l of WD.laeden) { const L = T.w.laeden.get(l.id); for (let hm = 0; hm < 7 * 48; hm++) { const t = 14 * TAG + hm * 1800, tag = Math.floor(t / TAG), mi = (t - tag * TAG) / 60;
+      if ((T.a.fenster(L, t) !== null) !== T.w.offen(L, tag, mi)) { ungleich++; if (!erste) erste = l.id + ' Tag ' + tag + ' Minute ' + mi; } } }
+    if (ungleich) f.push('Öffnungszeiten Arbeit ≠ Wirtschaft an ' + ungleich + ' Stellen (erste: ' + erste + ')'); }
+  // jeder Laden mit Stelle meldet den Schichtbeginn am Sichtpunkt des Ladens (npc-daten), an dem NPC I auch die Ereignisse der Betriebe sieht (mitgelesen vor der Grenze des Kanals)
+  { const T2 = welt(), om = T2.W.ereignisse.melde.bind(T2.W.ereignisse), orte = new Map(); T2.W.ereignisse.melde = (art, e) => { if (art === 'job_schicht' && e.daten.was === 'beginn') orte.set(e.daten.laden, [e.x, e.y]); return om(art, e); };
+    bis(T2.W, 2, 12); let falsch = 0, n = 0; for (const l of WD.laeden) { vor(T2.W, l, 1); if (!T2.a.annehmen(l.id).ok) continue; T2.a.beginnen(); T2.a.kuendigen(); n++; const p = orte.get(l.id), q = ND.laeden[l.id];
+      if (!p || !q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.01) { falsch++; if (falsch <= 3) f.push(l.id + ': Schichtbeginn gemeldet bei ' + JSON.stringify(p || null) + ' statt am Sichtpunkt ' + JSON.stringify(q ? q.slice(0, 2) : null)); } }
+    if (falsch > 3) f.push('… insgesamt ' + falsch + ' Läden mit falschem Ort'); if (n < SOLL.laeden_mit_stelle_min) f.push('Fall leer: nur ' + n + ' Läden für den Ort der Ereignisse'); }
   if (ok < SOLL.laeden_mit_stelle_min) f.push('nur ' + ok + ' Läden mit Stelle');
   pruef('A8 Daten des Spiels', !f.length, WD.laeden.length + ' Läden am Mittwoch 12 Uhr: ' + ok + ' mit Stelle zu ' + (SOLL.stunde_pf / 100).toFixed(2) + ' DM je Stunde, sonst ' + JSON.stringify(gruende) + (f.length ? ' · FEHLER ' + f.slice(0, 6).join(' · ') : ''));
 }
@@ -309,20 +442,30 @@ const schicht = (T, l, tag, von_std, minu) => { bis(T.W, tag, von_std); vor(T.W,
   const o = welt({ mitKern: false, saat: 9 }), m = welt({ saat: 9 }); bis(o.W, 40, 0); bis(m.W, 40, 0);
   if (toepfe(o) !== toepfe(m)) f.push('Welt mit Kern ohne Job ≠ Welt ohne Kern'); if (m.ev.some(e => e.von === 'arbeit')) f.push('Ereignisse ohne Job');
   if (o.g.t.size < 1000) f.push('Fall leer: nur ' + o.g.t.size + ' Töpfe');
+  // Nachtrag Lauf 3 (zweiter Prüfer): die Prüfsumme unterscheidet, bei welchem Laden die Stelle, die Schicht und die Sperre liegen
+  { const ps = (l, wie) => { const T = welt({ saat: 9 }); bis(T.W, 0, 8); vor(T.W, l); const a = T.a.annehmen(l.id); if (!a.ok) f.push('Fall leer: Prüfsumme ' + l.id); if (wie === 'schicht') T.a.beginnen(); if (wie === 'sperre') { T.W.uhr.t += 7 * TAG; T.W.laufe(120); if (T.a.stelle) f.push('Fall leer: Prüfsumme Sperre'); } return T.W.pruefsumme(); };
+    for (const wie of ['stelle', 'schicht', 'sperre']) if (ps(KIOSK[0], wie) === ps(KIOSK[1], wie)) f.push('Prüfsumme gleich, obwohl ' + wie + ' bei einem anderen Laden'); }
   if (!f.length && !MUT && !arg('--kern') && !arg('--npc')) fs.writeFileSync(path.join(ROOT, 'art/karte3/arbeit-probelauf.json'), JSON.stringify({ summe: p1.summe, schichten: p1.schichten, lohn_pf: p1.lohn_pf, stand: 'test/k3-arbeit.cjs' }) + '\n');
   pruef('A9 Gleichlauf', !f.length, (p1 ? 'Probelauf zweimal ' + p1.summe + ' (' + p1.schichten + ' Schichten, ' + (p1.lohn_pf / 100).toFixed(2) + ' DM Lohn)' : '–') + '; mit Kern ohne Job = ohne Kern (' + o.g.t.size + ' Geldtöpfe nach 40 Tagen gleich)' + (f.length ? ' · FEHLER ' + f.join(' · ') : ''));
 }
 
-// ---------- Langlauf: 60 Spieltage, jeden Arbeitstag 8 Stunden im Kiosk – gegen denselben Lauf ohne Job (nur im vollen Lauf) ----------
+// ---------- Langlauf (Fassung 2, Lauf 3, 28.11.2026): 240 Spieltage, jeden Arbeitstag 8 Stunden in einem schwachen Laden – gegen denselben Lauf ohne Job (nur im vollen Lauf) ----------
+// Der zweite Prüfer maß am alten Kern: der Job trieb L063 und L140 in die Pleite (Kasse im Monat um den Lohn niedriger). Gemessen: Tage in Not, Pleiten, jeder Topf am Ende, kleinster Stand des Topfs der Bewohner.
 let langlauf = '';
 if (!MUT) {
-  const K = KIOSK[0], lauf = mit => { const T = welt({ saat: 3 }); let lohn = [0, 0]; if (mit) { bis(T.W, 0, 7); vor(T.W, K); T.a.annehmen(K.id); }
-    for (let d = 0; d < 60; d++) { if (mit && d % 7 < 5) { bis(T.W, d, 7); vor(T.W, K); if (T.a.stelle && T.a.beginnen().ok) { bis(T.W, d, 16); lohn[Math.floor(d / 30)] += endeEv(T).lohn_pf; } } bis(T.W, d + 1, 0); merke(T, 'Langlauf Tag ' + d); }
-    let summe = 0; for (const t of T.g.t.values()) summe += t.s + t.w; return { lohn, summe, pleiten: T.b.z.pleiten, stelle: !!(T.a && T.a.stelle), bar: st(T.g, 'sp:bar') }; };
-  const o = lauf(false), m = lauf(true);
-  langlauf = 'Langlauf 60 Spieltage, jeden Arbeitstag 8 h im Kiosk ' + K.id + ': Lohn Monat 1 ' + (m.lohn[0] / 100).toFixed(2) + ' DM, Monat 2 ' + (m.lohn[1] / 100).toFixed(2) + ' DM (Deckel ' + SOLL.monat_max_pf / 100 + '); Bargeld des Spielers +' + ((m.bar - o.bar) / 100).toFixed(2) + ' DM; Geldmenge der Stadt mit Job ' + (m.summe / 1e8).toFixed(3) + ' Mio. DM, ohne ' + (o.summe / 1e8).toFixed(3) + ' Mio. DM (Unterschied ' + ((m.summe - o.summe) / 100).toFixed(2) + ' DM); Pleiten ' + m.pleiten + ' / ' + o.pleiten + '; Stelle am Ende ' + (m.stelle ? 'da' : 'weg');
+  const SCHWACH = WD.laeden.find(l => l.id === 'L140' && SOLL.ungelernt.includes(l.art) && frei(l) >= 1) || KIOSK[0], TAGE = 240, von = Math.ceil(SCHWACH.auf.werktag[0] / 60) + 1;
+  const lauf = mit => { const T = welt({ saat: 3 }), L = T.w.laeden.get(SCHWACH.id), pid = T.w.pool.id; let lohn = 0, not = 0, topf_min = Infinity, schichten = 0; if (mit) { bis(T.W, 0, von); vor(T.W, SCHWACH); T.a.annehmen(SCHWACH.id); }
+    for (let d = 0; d < TAGE; d++) {
+      if (d % 7 < 5) { bis(T.W, d, von); vor(T.W, SCHWACH); topf_min = Math.min(topf_min, T.g.stand(pid).s);
+        if (mit) { if (!T.a.stelle && T.b.S.get(SCHWACH.id).stand === 'offen') T.a.annehmen(SCHWACH.id); const b0 = bar(T.g); if (T.a.stelle && T.a.beginnen().ok) { bis(T.W, d, von + 9); lohn += bar(T.g).s - b0.s; schichten++; } } }
+      bis(T.W, d + 1, 0); if (st(T.g, L.kasse) < L.fix_pf) not++; merke(T, 'Langlauf Tag ' + d); }
+    const toepfe = new Map(); let summe = 0; for (const [id, t] of T.g.t) { toepfe.set(id, t.s + t.w); summe += t.s + t.w; }
+    return { lohn, not, summe, toepfe, pid, topf_min, schichten, pleiten: T.b.z.pleiten, pl: T.b.S.get(SCHWACH.id).pleiten, zufluss: T.w.z.zufluss_pf }; };
+  const o = lauf(false), m = lauf(true); let ungleich = 0; for (const [id, v] of o.toepfe) if (id !== 'sp:bar' && id !== o.pid && m.toepfe.get(id) !== v) ungleich++;
+  langlauf = 'Langlauf ' + TAGE + ' Spieltage, jeden Arbeitstag 8 h in ' + SCHWACH.id + ' (' + SCHWACH.art + '): ' + m.schichten + ' Schichten, Lohn ' + (m.lohn / 100).toFixed(2) + ' DM; Tage in Not mit Job ' + m.not + ', ohne ' + o.not + '; Pleiten des Ladens ' + m.pl + ' / ' + o.pl + ', der Stadt ' + m.pleiten + ' / ' + o.pleiten
+    + '; Töpfe ungleich (außer Bargeld und Topf der Bewohner) ' + ungleich + ' von ' + o.toepfe.size + '; Geldmenge mit Job +' + ((m.summe - o.summe) / 100).toFixed(2) + ' DM, Zufluss von auswärts +' + ((m.zufluss - o.zufluss) / 100).toFixed(2) + ' DM; Topf der Bewohner vor Schichtbeginn nie unter ' + (Math.min(o.topf_min, m.topf_min) / 1e8).toFixed(2) + ' Mio. DM sauber';
   log('    ' + langlauf);
-  if (m.lohn[0] > SOLL.monat_max_pf || m.lohn[1] > SOLL.monat_max_pf || m.bar - o.bar !== m.lohn[0] + m.lohn[1]) geldFehler.push('Langlauf: Lohn über dem Deckel oder Bargeld ≠ Lohn');
+  if (ungleich || m.not !== o.not || m.pleiten !== o.pleiten || m.pl !== o.pl || !(m.lohn > 0) || m.toepfe.get('sp:bar') - o.toepfe.get('sp:bar') !== m.lohn) geldFehler.push('Langlauf: der Job verändert die Stadt (' + ungleich + ' Töpfe, Not ' + m.not + '/' + o.not + ', Pleiten ' + m.pleiten + '/' + o.pleiten + ') oder Bargeld ≠ Lohn');
 }
 pruef('A1 Geld stimmt', !geldFehler.length, 'geld.pruefe(), wirtschaft.pruefe() und arbeit.pruefe() nach jedem Fall und jedem Tag des Langlaufs 0' + (geldFehler.length ? ' · FEHLER ' + geldFehler.slice(0, 3).join(' · ') : ''));
 

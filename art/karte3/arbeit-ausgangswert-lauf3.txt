@@ -1,0 +1,47 @@
+Ausgangswert der Prüfung Arbeit, Fassung 2 (Ausbau-Lauf 3, 28.11.2026, 02:25, Auftrag 2026-11-28-0139-ausbau-a): neue Fälle nach dem zweiten Prüfer am alten Kern (src/k3/arbeit.js, Stand f2dd4c0), vor dem Umbau.
+Aufruf: ALLE=1 node test/k3-arbeit.cjs --kern <alter Kern> --ohne-gegenproben
+=== Prüfung Arbeit: Anstellung bei Läden und Betrieben (test/k3-arbeit.cjs) ===
+  ✔ A2 Stelle annehmen – 28 Fälle (L099 Kiosk): 1 Minute vor dem Öffnen, annehmen vor dem Öffnen, beim Öffnen (Tag 0), 8,1 m vor der Tür, 7,9 m vor der Tür, Bank (Ausbildung nötig) …
+  ✗ A3 Schicht und Lohn – 2 h 19.20; 44 min 4.80; 45 min 7.20; 59 min 7.20; 8 h 76.8; bis Ladenschluss 120 min; Zeitsprung 7 Tage 480 min; Kneipe 22–1 Uhr 180 min; Monat 1650 DM in 22 Tagen; 20–1 Uhr, am neuen Tag noch 480 min; hotel über Mitternacht 240 min; Monat über zwei Kneipen 1650 DM, voll ab Tag 52, Stelle bleibt
+      · FEHLER über Mitternacht: [{"ok":true,"laden":"L101","grund":"feierabend","min":300,"lohn_pf":4800,"gezahlt_pf":4800,"offen_pf":0},{"ok":true,"laden":"L101","grund":"acht_stunden","min":480,"lohn_pf":7680,"gezahlt_pf":7680,"offen_pf":0}] statt 300 und 420 min
+      · rund um die Uhr, 20 Uhr + 8 h: [{"ok":true,"laden":"L304","stunde_pf":960},{"ok":true,"laden":"L304","bis":172800},{"ok":true,"laden":"L304","grund":"feierabend","min":240,"lohn_pf":3840,"gezahlt_pf":3840,"offen_pf":0}]
+      · nach „Monat voll“ entlassen (Stelle weg am Tag 57)
+      · neuer Monat nach „Monat voll“: {"ok":false,"grund":"keine_stelle"}
+  ✗ A4 Laden zahlt nicht mehr – 62 Tage, 2 Läden (Kiosk, Kneipe mit einem freien Platz): Lohn 2418 DM, jeder der 8663 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; Ausgleich Topf → Kasse 2418 DM; Geldmenge +1669.65 DM (Zufluss von auswärts +1669.65 DM); Topf leer: 5 DM, 0 DM, danach wieder 9.6 DM je Stunde
+      · FEHLER 76 Topf-Stände weichen ab (erste: nach Tag 0 kasse:L099: 2070970 statt 2078650 Pf) – der Job verändert die Stadt
+      · Topf mit 5 DM sauber und 500 DM schwarz: {"ok":true,"laden":"L099","grund":"selbst","min":60,"lohn_pf":960,"gezahlt_pf":960,"offen_pf":0}, bar +960, Kasse -960, Topf 50500
+      · Topf nur mit Schwarzgeld: {"ok":true,"laden":"L099","grund":"selbst","min":60,"lohn_pf":960,"gezahlt_pf":960,"offen_pf":0}
+  ✗ A5 Schicht endet – verlassen nach 76 min, Festnahme, Pleite, Fahndung, weg und vorgespult: 60 min bezahlt, Sprung über Pleite, Laden gekauft → Stelle weg; beginnen nur mit Stelle, nah, offen, einmal
+      · FEHLER weggehen und 10 Stunden vorspulen: bar +7680 statt +960, 0× unbesetzt, {"ok":true,"laden":"L099","grund":"acht_stunden","min":480,"lohn_pf":7680,"gezahlt_pf":7680,"offen_pf":0}
+      · Sprung über Pleite und Neueröffnung: bar +7680 statt +960, Stelle false, danach {"ok":false,"grund":"gesperrt"}
+      · eigenen Arbeitgeber gekauft: Stelle true, bar +0, undefined
+  ✗ A6 Zuverlässigkeit – Mo angenommen, Do 60 min → bleibt; Fr, Mo, Di (59 min) → weg am Mi 0 Uhr, 14 Tage gesperrt; 15 Schichten in 3 Wochen, gekündigt ohne Sperre; Vorspulen 1 Woche → weg
+      · FEHLER Fall leer: Nachtschicht Tag 4 {"ok":false,"grund":"keine_stelle"}
+      · jede Nacht 23:30–1 Uhr gearbeitet und trotzdem entlassen
+      · 5 Tage vorgespult: Rauswurf nicht nachlesbar null
+  ✗ A7 Ereignisse und Leute – 3 h 50 min: 2 Schicht-Ereignisse, 7× Kundschaft an der Tür; mit Leuten an 16 Läden: 42 nahmen die Kundschaft wahr, 11 gingen hin (26 %), 7 schauten; Schichtbeginn: 8 von 41 schauten; unbesetzt: 62 von 87 blieben stehen oder schauten; 8 Läden mit verdecktem Türpunkt, davon 5 ohne Wahrnehmung; 0 Zeugen, 0 Meldungen
+      · FEHLER job_schicht falsch: [1229.2,1650.3,12,"arbeit",{"laden":"L099","was":"beginn"}]
+      · job_schicht falsch: [1229.2,1650.3,12,"arbeit",{"laden":"L099","was":"ende"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_kundschaft falsch: [1229.2,1650.3,15,"arbeit",{"laden":"L099"}]
+      · job_schicht liegt nicht am Sichtpunkt des Ladens: [1229.2,1650.3] statt [1229.7,1650.2]
+      · job_unbesetzt liegt nicht am Sichtpunkt des Ladens: [1229.2,1650.3] statt [1229.7,1650.2]
+      · 5 von 8 Läden mit verdecktem Türpunkt: kein Passant nimmt Schichtbeginn oder Kundschaft wahr
+  ✗ A8 Daten des Spiels – 327 Läden am Mittwoch 12 Uhr: 235 mit Stelle zu 9.60 DM je Stunde, sonst {"keine_ausbildung":90,"zu":1,"kein_platz":1}
+      · FEHLER L001: Schichtbeginn gemeldet bei [1873.49,1162.95] statt am Sichtpunkt [1873.5,1163]
+      · L003: Schichtbeginn gemeldet bei [1963.56,1136.6] statt am Sichtpunkt [1963.6,1136.6]
+      · L004: Schichtbeginn gemeldet bei [1877.52,1230.87] statt am Sichtpunkt [1877.5,1230.9]
+      · … insgesamt 226 Läden mit falschem Ort
+  ✗ A9 Gleichlauf – Probelauf zweimal 1847220523 (33 Schichten, 1848.00 DM Lohn); mit Kern ohne Job = ohne Kern (8663 Geldtöpfe nach 40 Tagen gleich)
+      · FEHLER Prüfsumme gleich, obwohl stelle bei einem anderen Laden
+      · Prüfsumme gleich, obwohl schicht bei einem anderen Laden
+      · Prüfsumme gleich, obwohl sperre bei einem anderen Laden
+    Langlauf 240 Spieltage, jeden Arbeitstag 8 h in L140 (kneipe): 172 Schichten, Lohn 13011.60 DM; Tage in Not mit Job 59, ohne 47; Pleiten des Ladens 1 / 0, der Stadt 30 / 29; Töpfe ungleich (außer Bargeld und Topf der Bewohner) 5 von 8663; Geldmenge mit Job +249.84 DM, Zufluss von auswärts +9826.12 DM; Topf der Bewohner vor Schichtbeginn nie unter 4.66 Mio. DM sauber
+  ✗ A1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und arbeit.pruefe() nach jedem Fall und jedem Tag des Langlaufs 0
+      · FEHLER Langlauf: der Job verändert die Stadt (5 Töpfe, Not 59/47, Pleiten 30/29) oder Bargeld ≠ Lohn
+ERGEBNIS: 1 von 9 Prüfungen
