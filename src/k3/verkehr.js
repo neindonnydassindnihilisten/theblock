@@ -23,6 +23,11 @@
   // B1d: Parkverbot, wo der Kasten eines Lkw (LAENGE.gross) auf seiner Spur oder seinem Bogen einen geparkten Wagen berührt (verkehr.md Regel 10: geparkt wird „nicht in der Spur“).
   // Die Plätze liegen 2,17–2,22 m neben der Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei; an Knicken der Spur schneidet die Sehne des Kastens hinein.
   const PARK_SCHRITT = 0.25, PARK_RAND = 0.04;
+  // AUSBAU-B (B2, Wagentypen): das längste Modell der Blase (Sattelzug, 12 m, daten/fahrzeuge.json) fährt nur auf Haupt-, Sammel- und Schnellstraßen – dort gilt das Verbot auch für ihn
+  // (die Prüfung W5 vergleicht mit dem Katalog). LANG_KL: die Straßenklassen langer Wagen (über 6 m)
+  const LAENGSTE = 12.0, LANG_KL = ['haupt', 'sammel', 'schnell'];
+  // B2: wer ausparkt, ist höchstens so lang (der Platz ist 4,3 m; Motor und Kern zeichnen und rechnen geparkte Wagen 4,3 m)
+  const PARK_MAX = 5.0;
   // die überstrichenen Plätze je Netz (nach Inhalt): die Rechnung läuft einmal, nicht für jede Welt neu
   const VERBOT = new Map();
   // Bordsteinplätze: Platz-ID → Auto-Nr. oder 'fest' (geparkt, nicht im Verkehr) oder der Wert eines anderen Kerns. Ein geparkter Wagen ('fest') wird auf einem Platz mit Parkverbot
@@ -115,18 +120,23 @@
     neu(segId, d, o = {}) {
       const seg = this.seg.get(segId); if (!seg) return null;
       const klasse = o.klasse || 'normal', a = { nr: ++this.nr, seg: segId, d, v: o.v ?? 0, l: o.laenge || LAENGE[klasse] || 4.4, klasse, weg: o.weg || [], ziel: o.ziel ?? null,
-        parkziel: o.parkziel || null, warten: 0, haengt: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) };
+        parkziel: o.parkziel || null, warten: 0, haengt: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0,
+        // AUSBAU-B (B2): Modell, Höchsttempo (m/s) und Fahrstil aus den Wagentypen; ohne sie wie bisher (derselbe Wurf aus dem Zufall, Faktor 1)
+        modell: o.modell || null, vmax: o.vmax || null, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) * (o.stil ?? 1) };
       seg.autos.push(a); this.sortiere(seg); this.autos.push(a); this.z.erzeugt++; return a;
     }
     // Ausparken oder Erzeugen nur mit Lücke: vorn 8 m, hinten 8 m plus 2,5 s Fahrt des Nachfolgers; am Spuranfang auch nicht, wenn gleich einer aus dem Bogen kommt
-    platzFrei(segId, d, v = 0) {
+    // AUSBAU-B (B2): l = Länge des neuen Wagens (vorher fest 4,5 m; ein 12-m-Wagen entstand sonst mit dem Heck auf dem Hintermann)
+    platzFrei(segId, d, v = 0, l = 4.5) {
       const s = this.seg.get(segId); if (!s) return false;
       if (s.art === 'spur' && this.N.richtungen[s.r].einspurig && !this.gasseFrei(s.r)) return false;   // einspurige Gasse: nicht gegen den Gegenverkehr
-      for (const x of s.autos) { if (x.d >= d && x.d - x.l - d < 8) return false; if (x.d < d && d - 4.5 - x.d < 8 + Math.max(0, x.v - v) * 2.5) return false; }
+      for (const x of s.autos) { if (x.d >= d && x.d - x.l - d < 8) return false; if (x.d < d && d - l - x.d < 8 + Math.max(0, x.v - v) * 2.5) return false; }
       if (d < 40 && (s.rein || []).some(j => this.seg.get('B' + j).autos.length)) return false;
       if (s.art === 'spur') for (const t of this.N.richtungen[s.r].spuren) { if (t.i === s.i) continue; const ts = this.seg.get('S' + s.r + '_' + t.i);   // wer gerade die Spur wechselt, belegt noch beide
         for (const x of ts.autos) if (x.quer && Math.abs(x.d * s.L.l / ts.L.l - d) < 12) return false; }
-      const p = lage(s.L, d); for (const x of this.autos) { const q = this.koerper(x); if (Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9) return false; }   // in der Welt: niemand näher als 9 m (Mündungen, Kreuzungen)
+      const p = lage(s.L, d); for (const x of this.autos) { const q = this.koerper(x); if (Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9) return false; }
+      // AUSBAU-B (B2): ein langer Wagen braucht dieselbe Freiheit auch an Mitte und Heck
+      if (l > 4.5) for (const t of [d - l / 2, d - l]) { const p2 = lage(s.L, Math.max(0, t)); for (const x of this.autos) { const q = this.koerper(x); if (Math.abs(q.x - p2.x) < 9 && Math.abs(q.y - p2.y) < 9) return false; } }   // in der Welt: niemand näher als 9 m (Mündungen, Kreuzungen)
       return true;
     }
     gasseFrei(r) {                                                         // Gegenrichtung einer einspurigen Gasse leer: keiner drin, keiner im Bogen hinein, keiner mit Freigabe hinein
@@ -329,7 +339,8 @@
       // 2. Bewegen
       for (const a of this.autos) {
         const seg = this.seg.get(a.seg); const f = this.voraus(a);
-        const v0 = Math.min(seg.v0 * a.wunsch, seg.art === 'bogen' ? seg.v0 : 99);
+        // AUSBAU-B (B2): nie schneller als das Höchsttempo des Modells
+        const v0 = Math.min(seg.v0 * a.wunsch, seg.art === 'bogen' ? seg.v0 : 99, a.vmax || 99);
         const haltGap = f.halt + IDM.s0 - 0.3;                                 // an der Linie (bzw. am Parkplatz) zum Stehen kommen, nicht s0 davor
         let gap = Math.min(f.gap, haltGap), vv = haltGap < f.gap ? 0 : f.vv;
         const sStern = IDM.s0 + Math.max(0, a.v * IDM.T + a.v * (a.v - vv) / (2 * Math.sqrt(IDM.a * IDM.b)));
@@ -504,6 +515,14 @@
         for (const s of this.seg.values()) {
           if (s.art === 'spur') { for (let d = l; d <= s.L.l; d += PARK_SCHRITT) sieh(lage(s.L, d), lage(s.L, d - l)); }
           else { const pos = this.bahn13(s.b.id); for (let t = 0; t <= s.L.l + l; t += PARK_SCHRITT) sieh(pos(t), pos(t - l)); } }
+        // AUSBAU-B (B2): dazu das längste Modell der Blase auf den großen Straßen (Spuren und Bögen zwischen großen Straßen)
+        { const L2 = LAENGSTE, B2 = this.breite(L2) + 2 * PARK_RAND, gr = r => LANG_KL.includes(N.richtungen[r].kl);
+          const sieh2 = (n, h) => { const k = this.rechteck((n.x + h.x) / 2, (n.y + h.y) / 2, Math.atan2(n.y - h.y, n.x - h.x), L2 + 2 * PARK_RAND, B2);
+            for (let gx = -1; gx <= 1; gx++) for (let gy = -1; gy <= 1; gy++) for (const p of this.parkGitter.get((Math.floor(k.x / 12) + gx) + ',' + (Math.floor(k.y / 12) + gy)) || []) { if (R.has(p.id) || Math.abs(p.x - k.x) > 9 || Math.abs(p.y - k.y) > 9) continue;
+              if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, PARK_L, PARK_B))) R.add(p.id); } };
+          for (const s of this.seg.values()) {
+            if (s.art === 'spur') { if (gr(s.r)) for (let d = L2; d <= s.L.l; d += PARK_SCHRITT) sieh2(lage(s.L, d), lage(s.L, d - L2)); }
+            else if (gr(s.b.von[0]) && gr(s.b.nach[0])) { const pos = this.bahn13(s.b.id); for (let t = 0; t <= s.L.l + L2; t += PARK_SCHRITT) sieh2(pos(t), pos(t - L2)); } } }
         VERBOT.set(key, R); }
       return this.verbot_ = R;
     }
@@ -581,12 +600,20 @@
           let kl_ = this.klasse(welt.uhr, p.x, p.y); const klS = this.V.N.richtungen[q.s.r].kl;
           // Laster nur auf Haupt- und Sammelstraßen
           if (kl_ === 'gross' && (klS === 'wohn' || klS === 'gasse' || park)) kl_ = 'arbeiter';
+          // AUSBAU-B (B2): mit Wagentypen nach der Klasse das Modell – erst der feste Anteil „besonders“, dann nach Häufigkeit, Zone, Tageszeit; lange Modelle (über 6 m) nur auf
+          // großen Straßen, wer ausparkt, höchstens PARK_MAX lang. Eigener Strang „typ“: ohne Wagentypen bleiben alle Würfe der Blase wie vorher
+          let m_ = null; const T_ = this.o.typen;
+          if (T_) { const zt = this.zufallTyp || (this.zufallTyp = this.zufall.strang('typ'));
+            if (zt.zahl() < T_.besonders) kl_ = 'besonders';
+            m_ = T_.waehle(kl_, p.x, p.y, welt.uhr, zt, { max_l: park ? PARK_MAX : LANG_KL.includes(klS) ? Infinity : 6 }); if (m_) kl_ = m_.klasse; }
+          const L_ = m_ ? m_.laenge : LAENGE[kl_];
           // der ganze Wagen muss außer Sicht entstehen; parkt er aus, auch der geparkte Wagen am Bordstein, der dabei verschwindet
-          if (this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht)) continue;
+          if (this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;
           if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;
           // AUSBAU-B Ende
-          if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7)) continue;
-          const a = this.V.neu(q.s.id, pos, { v: park ? 0 : q.s.v0 * 0.7, klasse: kl_ });
+          // AUSBAU-B (B2): Platz für die Länge des Modells; Länge, Modell, Höchsttempo, Fahrstil in den Wagen
+          if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7, L_)) continue;
+          const a = this.V.neu(q.s.id, pos, Object.assign({ v: park ? 0 : q.s.v0 * 0.7, klasse: kl_ }, m_ ? T_.optionen(m_) : {}));
           // Ziel 450 m bis 2 km entfernt (Regel 26); ohne Weg: wieder weg
           let ok = false; for (let t = 0; t < 8 && !ok; t++) { const z = this.spuren[this.zufall.ganz(this.spuren.length)]; const dz = Math.hypot(z.x - p.x, z.y - p.y); const klZ = this.V.N.richtungen[z.s.r].kl;
             if (a.l > 6 && (klZ === 'wohn' || klZ === 'gasse')) continue; if (dz > 450 && dz < 2000) ok = this.V.fahrt(a, z.s.r); }
@@ -614,6 +641,6 @@
   function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
-  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE };
+  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LAENGSTE, LANG_KL };
   if (typeof module !== 'undefined' && module.exports) module.exports = V3; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Verkehr3: V3 });
 })(typeof window !== 'undefined' ? window : globalThis);

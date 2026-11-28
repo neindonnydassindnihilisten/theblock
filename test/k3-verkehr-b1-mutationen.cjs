@@ -5,7 +5,7 @@
 // Fassung 4 (Lauf 5, 28.11.2026, B1e): E = Behebung der Befunde des zweiten Prüfers B1b–B1d, P = seine Fehlervarianten, die grün blieben (jetzt mit V14, V15 und V13 Fassung 4).
 // Fassung 3 (Lauf 3, 28.11.2026): D = B1c (Freigabe G13 genau, Vortritt, G12 auf dem Weg) und B1d (Parkverbot). Fünftes Feld: die Prüfungen, die die Mutation fangen sollen (nur sie laufen).
 'use strict';
-const ERZ = 'if (this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht)) continue;', WEG = 'if (this.V.imBlick(a, sicht)) continue;', R18 = '!(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))';
+const ERZ = 'if (this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;', WEG = 'if (this.V.imBlick(a, sicht)) continue;', R18 = '!(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))';
 const STEH = '(d > 120 && a.steht > 5 && !amRot)', RASTER = 'const n = Math.max(1, Math.ceil(2 * k.hl / UMRISS_M)), P = [];', LAENGS = 'const t = -k.hl + 2 * k.hl * i / n;';
 const PARK = 'if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;';
 const G6 = "if (andere.nachlauf) for (const x of andere.nachlauf) if (!x.fort && this.heckIm(x, andere) < sDort + 1.0) { this.grund = 'G6'; return false; }";
@@ -18,7 +18,7 @@ const C_ = 'V8,V10,V12,V14', D_ = 'V13';
 module.exports = [
   // ---------- B1a: Blase und Regel 18 prüfen den ganzen Wagen ----------
   ['A01 Erzeugen fragt nur die Nase (Stand vor B1a)', 'verkehr.js', ERZ, 'if (sicht(p)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A02 Erzeugen: Sicht nur für die halbe Länge', 'verkehr.js', ERZ, 'if (this.V.imBlickBei(q.s.id, pos, LAENGE[kl_] / 2, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A02 Erzeugen: Sicht nur für die halbe Länge', 'verkehr.js', ERZ, 'if (this.V.imBlickBei(q.s.id, pos, L_ / 2, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A03 Erzeugen zu streng (Sicht für 30 m Länge)', 'verkehr.js', ERZ, 'if (this.V.imBlickBei(q.s.id, pos, 30, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A04 Erzeugen ohne Sichtfrage', 'verkehr.js', ERZ, 'if (false) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A05 Erzeugen: Sicht für 4,4 m statt für den gewürfelten Wagen', 'verkehr.js', ERZ, 'if (this.V.imBlickBei(q.s.id, pos, 4.4, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
@@ -48,12 +48,12 @@ module.exports = [
   ['B02 im Blick erst, wenn alle Punkte im Blick sind', 'verkehr.js', 'imBlick(a, sicht) { return this.teile(a).some(p => sicht(p)); }', 'imBlick(a, sicht) { return this.teile(a).every(p => sicht(p)); }', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B03 Wagen über 8 m nur an der Nase', 'verkehr.js', 'imBlick(a, sicht) { return this.teile(a).some(p => sicht(p)); }', 'imBlick(a, sicht) { if (a.l > 8) return !!sicht(this.lage(a)); return this.teile(a).some(p => sicht(p)); }', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B04 Wagen unter 7 m nur an der Nase', 'verkehr.js', 'imBlick(a, sicht) { return this.teile(a).some(p => sicht(p)); }', 'imBlick(a, sicht) { if (a.l < 7) return !!sicht(this.lage(a)); return this.teile(a).some(p => sicht(p)); }', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['B08 Ausparken fragt die Sicht nur an der Nase', 'verkehr.js', [ERZ, PARK], ['if (park ? sicht(p) : this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht)) continue;', ''], 'V1,V2,V3,V4,V6,V7,V11'],
+  ['B08 Ausparken fragt die Sicht nur an der Nase', 'verkehr.js', [ERZ, PARK], ['if (park ? sicht(p) : this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;', ''], 'V1,V2,V3,V4,V6,V7,V11'],
   ['B09 Blase entfernt Stehende schon ab 101 m', 'verkehr.js', STEH, '(d > 101 && a.steht > 5 && !amRot)', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B13 Blase misst den Abstand am Heck statt an der Nase', 'verkehr.js', 'const q = this.V.lage(a), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (this.V.imBlick(a, sicht)) continue;', 'const q = this.V.hinten(a, a.l), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (this.V.imBlick(a, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B14 fahrende Wagen entfernt die Blase nach der Nase', 'verkehr.js', WEG, 'if (a.v > 0.5 ? sicht(q) : this.V.imBlick(a, sicht)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B15 Regel 18 am ganzen Wagen erst ab 7 m Länge', 'verkehr.js', R18, '!(this.o.sichtbar && (a.l >= 7 ? this.imBlick(a, this.o.sichtbar) : this.o.sichtbar(this.lage(a))))', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['B16 Erzeugen am ganzen Wagen nur über 150 m', 'verkehr.js', ERZ, 'if (Math.hypot(p.x - sp.x, p.y - sp.y) > 150 ? this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht) : sicht(p)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['B16 Erzeugen am ganzen Wagen nur über 150 m', 'verkehr.js', ERZ, 'if (Math.hypot(p.x - sp.x, p.y - sp.y) > 150 ? this.V.imBlickBei(q.s.id, pos, L_, sicht) : sicht(p)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   // ---------- B1b: Heck auf dem gefahrenen Weg, Nachlauf der Bögen ----------
   ['C01 Heck im Bogen wieder gerade nach hinten (Spur davor nicht gemerkt)', 'verkehr.js', HER1, 'a.seg = nb.id;', 'V8,V9,V10,V14'],
   ['C02 Heck hinter dem Bogen wieder gerade nach hinten (Bogen nicht gemerkt)', 'verkehr.js', HER2, '(s.nachlauf', 'V8,V9,V10,V14'],

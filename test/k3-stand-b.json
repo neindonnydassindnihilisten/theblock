@@ -1,9 +1,9 @@
 {
  "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen die Dateien hier mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an ihnen muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
  "src/k3/verkehr.js": {
-  "sha1": "aa690bbb1c306281be8087ae3a4a8f3441bd2006",
-  "seit": "Lauf 5, B1e",
-  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist"
+  "sha1": "872317d725daaa626a409d5b342b78fca3fda596",
+  "seit": "Lauf 5, B1e und B2",
+  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist; B2 Wagentypen (Modell, Länge, Höchsttempo, Fahrstil in neu(); platzFrei mit Länge; Parkverbot auch für das längste Modell auf großen Straßen; Blase fragt die Wagentypen)"
  },
  "src/k3/taxi.js": {
   "sha1": "a242d57fbe54ac8483e04b6a5e48b37189afaff7",
@@ -14,5 +14,10 @@
   "sha1": "4de88dca3b1ab6b9f614f9fe434c6ae4edef0cb7",
   "seit": "Lauf 5, B1e",
   "paket": "B1e: Lieferwagen wählt keinen Platz im Parkverbot des Verkehrs (eine markierte Stelle, AUSBAU-B)"
+ },
+ "src/k3/wagentypen.js": {
+  "sha1": "8f1b58052197ec98a817110f3a90710251805f1d",
+  "seit": "Lauf 5, B2",
+  "paket": "B2: neuer Kern Wagentypen (Modell nach Klasse, Zone, Tageszeit, Häufigkeit)"
  }
 }

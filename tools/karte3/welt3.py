@@ -836,7 +836,37 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten überstreicht, keinen geparkten Wagen an (72 Plätze, 1 %%), kein Auto wählt dort ein Parkziel, und auch Taxi und Lieferwagen halten dort nicht. '
                  'Hier: Platz %s am Knick einer Sammelstraße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz steht nie ein Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
             fehlt='Lkw sind selten (Klasse „groß“, rund 3 %% der Wagen der Blase, nur auf Haupt- und Sammelstraßen); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
-    D['orte'][1:1] = _ab
+    # B2 Wagentypen (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): Katalog als D.k3typ, Kern und Probe; Zuordnung der Zonen zu den Vierteln: Wahl W15 (wahlen-b.md)
+    _kat = json.load(open('daten/fahrzeuge.json'))
+    D['k3typ'] = dict(fahrzeuge=[{k: f[k] for k in ('id', 'name', 'klasse', 'fraktion', 'haeufigkeit', 'laenge_m', 'vmax_kmh', 'zonen', 'zeit')} for f in _kat['fahrzeuge']],
+                      reise_kmh=_kat['reise_kmh'], besonders_anteil=_kat['besonders_anteil'],
+                      zonen={'industrie': ['Stadthafen', 'Hafen West', 'Werk', 'Gewerbe am Güterbahnhof', 'Bahngelände'], 'hafen': ['Stadthafen', 'Hafen West'], 'werk': ['Werk'],
+                             'bahnhof': ['Bahnhofsviertel'], 'meile': ['Hafenvorstadt mit der Meile'], 'platte': ['Platte West', 'Platte Ost']})
+    KERN += '\n' + open('src/k3/wagentypen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/wagentypen_probe.js').read()
+    _WT = ('Verkehr, Spur B, Paket B2: Jedes Auto der Stadt ist jetzt ein Modell aus dem Katalog (55 Modelle, Namen sind Platzhalter) – nach Häufigkeit, nur in seinen Gegenden und zu seiner Tageszeit; '
+           'Länge und Höchsttempo aus dem Katalog, Fahrstil nach Klasse (Chef-Wagen fahren rund 15 % schneller als normale, arme und Laster rund 13 % langsamer). Lange Wagen (über 6 m) nur auf großen Straßen. '
+           'Entwickler-Menü (H) → „Wagentypen (Probe)“ → „Modelle in der Nähe zeigen“: Zettel mit den Modellen bis 240 m. ')
+    _WF = ('Der Motor zeichnet die Länge jedes Modells, Breite und Höhe aber weiter nach der Länge (über 6 m: 2,4 × 2,9 m, sonst 1,75 × 1,45 m) – ein Kastenwagen sieht flach aus (Motor, Frage). '
+           'Farben je Modell und Bilder: später.')
+    _ab_wt = []
+    for _vn, _was, _uhr in (('Stadthafen', 'Hafen bei Tag: Lkw, Sattelzug, Kipper, Tanklaster (nur hier und im Gewerbe).', 'Tag'), ('Hafenvorstadt mit der Meile', 'Meile bei Nacht: Stretch-Limousine und Tuning-Kisten (nur nachts).', 'Nacht')):
+        _v = next((v for v in D['k3v']['viertel'] if v['n'] == _vn), None)
+        if not _v: continue
+        _cx = sum(q[0] for q in _v['p']) / len(_v['p']); _cy = sum(q[1] for q in _v['p']) / len(_v['p'])
+        # nächster Punkt einer Haupt- oder Sammelstraße im Viertel (Mitte einer Spur), 9 m daneben, Blick die Straße entlang
+        _best = None
+        for _r in _N3['richtungen']:
+            if _r['kl'] not in ('haupt', 'sammel'): continue
+            _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _m = ((_a[0] + _c[0]) / 2, (_a[1] + _c[1]) / 2)
+            _d = math.dist(_m, (_cx, _cy))
+            if _best is None or _d < _best[0]: _best = (_d, _m, _a, _c)
+        if not _best: continue
+        _d, _m, _a, _c = _best; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
+        _ab_wt.append(dict(n='Test: Verkehr B – Wagentypen ' + ('Hafen (Tag)' if _uhr == 'Tag' else 'Meile (Nacht)'), x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_WT + 'Hier: ' + _vn + '. ' + _was + (' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 22:00 (Nacht)“, dann eine Minute warten.' if _uhr == 'Nacht' else ' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 12:00 (Tag)“, dann eine Minute warten.') + ' Worauf achten: verschieden lange Wagen; Laster nur auf der großen Straße; kein Wagen erscheint im Bild.',
+            fehlt=_WF))
+    D['orte'][1:1] = _ab + _ab_wt
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

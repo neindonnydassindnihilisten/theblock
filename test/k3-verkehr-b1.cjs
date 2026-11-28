@@ -88,6 +88,8 @@ const SOLL = {
   // Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei – mehr Zugabe würde ganze Straßen sperren; Fassung 4: vorher 0,1 m, eine Zugabe von 9 cm im Kern blieb grün – Befund 14 des
   // zweiten Prüfers B1b–B1d. Der Kern nimmt 4 cm für die Näherung der Kurven durch Linien). Szenen: der Lkw fährt die ganze Zufahrt-Spur und den Bogen – an jedem
   // wievielten Bogen und dazu an einem Bogen hinter jedem überstrichenen Platz.
+  // Fassung 5 (B2 Wagentypen): das längste Modell der Blase im Katalog (daten/fahrzeuge.json: Sattelzug 12,0 m) fährt nur auf Haupt-, Sammel- und Schnellstraßen
+  p_lang: 12.0, p_lang_kl: ['haupt', 'sammel', 'schnell'],
   p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.05, p_szene_s: 180, p_lauf_s: KURZ ? 40 : 120, p_orte: KURZ ? 2 : 4, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
 };
 
@@ -664,13 +666,15 @@ if (will('V13')) {
   const f = [], T = kreuzwelt(113), V = T.V, PID = new Map(N0.parken.map(p => [p.id, p]));
   const PGIT = new Map(); for (const p of N0.parken) { const k = Math.floor(p.x / 16) + ',' + Math.floor(p.y / 16); (PGIT.get(k) || PGIT.set(k, []).get(k)).push(p); }
   const park_nah = (x, y) => { const r = [], gx = Math.floor(x / 16), gy = Math.floor(y / 16); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const p of PGIT.get((gx + dx) + ',' + (gy + dy)) || []) r.push(p); return r; };
-  const streift_t = rand => { const R = new Map(), l = SOLL.p_laenge;
-    const sieh = (k, wo) => { for (const p of park_nah(k.x, k.y)) { if (R.has(p.id) || Math.abs(p.x - k.x) > 8 || Math.abs(p.y - k.y) > 8) continue; if (trifft(k, kasten_p(p))) R.set(p.id, wo); } };
-    for (const r of N0.richtungen) for (const sp of r.spuren) { const id = 'S' + r.id + '_' + sp.i, P = linie_von(id), L = laenge_von(id);
+  // Fassung 5 (B2, Lauf 5): dazu das längste Modell der Blase (SOLL.p_lang) auf den großen Straßen – Spuren dort und Bögen zwischen ihnen
+  const streift_t = (rand, l = SOLL.p_laenge, ok = () => true) => { const R = new Map(), w_ = Math.max(8, l);
+    const sieh = (k, wo) => { for (const p of park_nah(k.x, k.y)) { if (R.has(p.id) || Math.abs(p.x - k.x) > w_ || Math.abs(p.y - k.y) > w_) continue; if (trifft(k, kasten_p(p))) R.set(p.id, wo); } };
+    for (const r of N0.richtungen) if (ok(r.kl)) for (const sp of r.spuren) { const id = 'S' + r.id + '_' + sp.i, P = linie_von(id), L = laenge_von(id);
       for (let d = l; d <= L; d += SOLL.p_schritt) { const n = punkt(P, d), h = punkt(P, d - l); sieh({ x: (n.x + h.x) / 2, y: (n.y + h.y) / 2, w: Math.atan2(n.y - h.y, n.x - h.x), hl: l / 2 + rand, hb: SOLL.breite(l) / 2 + rand }, id); } }
-    for (const b of N0.boegen) { const B = bahn_t(b.id); for (let s = 0; s <= B.L[1] + l; s += SOLL.p_schritt) sieh(kasten_bahn(B, s, l, rand), 'B' + b.id); }
+    for (const b of N0.boegen) { if (!ok(N0.richtungen[b.von[0]].kl) || !ok(N0.richtungen[b.nach[0]].kl)) continue; const B = bahn_t(b.id); for (let s = 0; s <= B.L[1] + l; s += SOLL.p_schritt) sieh(kasten_bahn(B, s, l, rand), 'B' + b.id); }
     return R; };
-  const R0 = streift_t(0), R1 = streift_t(SOLL.p_rand);
+  const gross_t = k => SOLL.p_lang_kl.includes(k), beide = rand => { const R = streift_t(rand); for (const [id, wo] of streift_t(rand, SOLL.p_lang, gross_t)) if (!R.has(id)) R.set(id, wo); return R; };
+  const R0 = beide(0), R1 = beide(SOLL.p_rand);
   for (const p of N0.parken) V.belegt.set(p.id, 'fest');
   const gesperrt = new Set(N0.parken.filter(p => V.belegt.get(p.id) !== 'fest').map(p => p.id));
   // Fassung 4 (Befund 15): die Szenen zählen Streifer gegen die eigene Liste der Plätze, auf denen ein Wagen steht – nicht gegen die Belegung des Kerns während der Szene

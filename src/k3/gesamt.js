@@ -38,7 +38,10 @@
     if (hat('verkehr') && D.k3v) {
       const { Verkehr, Blase } = M.V3;
       T.V = new Verkehr(D.k3v.netz, { sichtbar: sicht, neuesZiel: a => { a.weg = []; a.ziel = null; } });
-      T.B = new Blase(T.V, { beleg: D.k3v.beleg, viertel: D.k3v.viertel, sichtbar, faktor: o.dichte ?? 1 });
+      // AUSBAU-B Anfang (Spur B, B2 Wagentypen, Auftrag 2026-11-28-1619-ausbau-b): wie die Probe der Spur B – mit Katalog (D.k3typ) und Kern (M.WT) bekommt die Blase die Wagentypen
+      const typen = M.WT && D.k3typ ? new M.WT.Wagentypen(D.k3typ, { viertel: D.k3v.viertel }) : null;
+      T.B = new Blase(T.V, { beleg: D.k3v.beleg, viertel: D.k3v.viertel, sichtbar, faktor: o.dichte ?? 1, typen });
+      // AUSBAU-B Ende
       W.melde_an('blase', 'stadt', T.B); W.melde_an('verkehr', 'verkehr', T.V); T.V.zufall = W.zufall.strang('wunsch');
       for (const p of D.k3v.netz.parken) if (K3.wuerfel(p.id, W.uhr.tag) < 0.5) T.V.belegt.set(p.id, 'fest');
       if (D.k3f && hat('fuss')) { T.F = new M.FU.Fuss(D.k3f, T.V, { zufall: W.zufall.strang('fuss'), sichtbar, kegel, blase: T.B, faktor: o.leute ?? 1 }); W.melde_an('fuss', 'leute', T.F); }

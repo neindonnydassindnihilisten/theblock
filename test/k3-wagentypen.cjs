@@ -37,7 +37,8 @@ const SOLL = {
   // fester Anteil „besonders“ (Katalog besonders_anteil, GTA 3: 4 %); gemessen im Langlauf: 2–6 %
   besonders: KAT.besonders_anteil, besonders_band: [0.02, 0.06],
   // W1: Würfe je Fall; Anteil je Modell höchstens 3 Standardabweichungen + 1 Prozentpunkt neben dem Gewicht; jedes Modell mit 10 erwarteten Würfen kommt mindestens einmal
-  w_wuerfe: KURZ ? 1500 : 4000, w_sigma: 3, w_zugabe: 0.01, w_min_erwartet: 10, stunden: [3, 7, 13, 22],
+  // 4,5 Standardabweichungen: es sind rund 10 000 Vergleiche (Fälle × Modelle); bei 3 wären allein durch den Zufall rund 27 Ausreißer zu erwarten (gemessen am ersten Kern: 2 bei 3σ + 1 %)
+  w_wuerfe: KURZ ? 1500 : 4000, w_sigma: 4.5, w_zugabe: 0.01, w_min_erwartet: 10, stunden: [3, 7, 13, 22],
   // W2: Langlauf an 6 Stellen × 3 Uhrzeiten × 5 min; mindestens 30 verschiedene Modelle (Karte 2: 48–54 in 84 Läufen zu 10 min – hier weniger Laufzeit)
   l_min: KURZ ? 2 : 5, l_stunden: [8, 14, 22], l_modelle_min: KURZ ? 20 : 30, l_erzeugt_min: KURZ ? 300 : 1000,
   // W4: Fahrstil = Wunschtempo × (1 + 0,5 × (Reisetempo der Klasse ÷ Reisetempo „normal“ − 1)); Reisetempo = Mitte von reise_kmh; Wunschtempo im Mittel 0,975 (0,85–1,10)
@@ -174,7 +175,7 @@ if (will('W3')) {
   if (LANG.park_lang.length) f.push(LANG.park_lang.length + ' ausparkende Wagen länger als ' + SOLL.park_max_m + ' m – z. B. ' + LANG.park_lang.slice(0, 3).join('; '));
   if (LANG.platz.length) f.push(LANG.platz.length + ' Wagen mit dem Heck über einem anderen entstanden – z. B. ' + LANG.platz.slice(0, 3).join('; '));
   // platzFrei mit Länge: auf einer geraden Spur steht ein Wagen; ein 12-m-Wagen darf nicht so entstehen, dass sein Heck ihn berührt, ein kurzer davor schon
-  const T = welt(9, 12, { faktor: 0 }), S = T.V.N.richtungen.find(r => r.kl === 'haupt' && r.spuren.length === 1 && r.spuren[0].l > 120), sid = S ? 'S' + S.id + '_' + S.spuren[0].i : null;
+  const T = welt(9, 12, { faktor: 0, sicht: () => true }), S = T.V.N.richtungen.find(r => ['haupt', 'sammel'].includes(r.kl) && !r.einspurig && r.spuren[0].l > 120), sid = S ? 'S' + S.id + '_' + S.spuren[0].i : null;
   if (!sid) f.push('Fall leer: keine lange Hauptstraße'); else { const b = T.V.neu(sid, 40, { v: 0, klasse: 'normal' });
     const lang = T.V.platzFrei(sid, 40 + 12 + 4, 0, 12), kurz = T.V.platzFrei(sid, 40 + 12 + 4, 0, 4.5); T.V.entferne(b);
     if (lang) f.push('platzFrei: ein 12-m-Wagen darf 16 m vor einem stehenden entstehen (Heck 4 m vor dessen Nase)'); if (!kurz) f.push('platzFrei: ein 4,5-m-Wagen darf 16 m vor einem stehenden nicht entstehen (zu streng)'); }
