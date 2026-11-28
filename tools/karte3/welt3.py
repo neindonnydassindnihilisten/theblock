@@ -810,20 +810,32 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         _x, _y, _bl = _bogen_blick(_b1c)
         _ab.append(dict(n='Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
             soll='Verkehr, Spur B, Paket B1c (behoben): Lange Wagen sperrten sich an Ampeln mit Wagen im Nachbarbogen, die sie nie berühren konnten (Freigabe pauschal bei weniger als 3,6 m Abstand der Linien). '
-                 'Gemessen: Bus der Linie 2 wartete hier 40 s bei Rot, danach hielt ihn jeder Rechtsabbieger auf, bis ihn nach 45 s die Regel „letzter Ausweg“ aus dem Spiel nahm (Prüfung ÖPNV O9 rot). '
-                 'Jetzt sperrt nur, wer sich mit seinem Kasten auf seinem Weg wirklich mit dem anderen berührt, und dann fährt, wer länger wartet. '
-                 'Hier: Ampel-Einmündung (Knoten %d), Linie 2 biegt links ab (Bogen %d). Auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus fährt bei Grün los, auch wenn daneben Autos rechts abbiegen; '
-                 'er bleibt nicht stehen, bis er verschwindet; kein Auto streift ihn.' % (_b1c['knoten'], _b1c['id']),
+                 'Gemessen in der Prüfung ÖPNV (O9 rot): der Bus der Linie 2 hatte hier 40 s Wartezeit beisammen (Schlange und Rot), dann hielt ihn ein Rechtsabbieger im Nachbarbogen auf, der ihn nie berühren kann, '
+                 'bis ihn nach 45 s die Regel „letzter Ausweg“ aus dem Spiel nahm. Jetzt sperrt nur, wer sich mit seinem Kasten auf seinem Weg wirklich mit dem anderen berührt – an diesem Bogen keiner. '
+                 'Hier: Ampel-Einmündung (Knoten %d), Linie 2 biegt links ab (Bogen %d). Auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus fährt bei Grün los, auch wenn daneben Autos rechts abbiegen, '
+                 'und kein Auto streift ihn. Den Fall „berührt sich wirklich“ zeigt der nächste Punkt.' % (_b1c['knoten'], _b1c['id']),
             fehlt='Gerechnet wird mit Schritten von 0,5 m und 12 cm Zugabe; ob der gezeichnete Bus einem Rechtsabbieger sichtbar nahe kommt, zeigt nur dein Rechner.'))
-    # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt
-    _pk = next((p for p in _N3['parken'] if p['id'] == 'B6326'), None)
-    if _pk:
+    # B1e (Lauf 5, Auftrag 2026-11-28-1619-ausbau-b; Befund 17): eine Stelle, an der sich Bus und Rechtsabbieger wirklich berühren können (konflikt13 am Spielnetz, 28.11.: 5 solche Paare
+    # auf den Buslinien) – Linie 1, Linksbogen 198 neben dem Rechtsbogen 193 an Knoten 29. Der Ladetest prüft, dass der Kern dort wirklich einen Konflikt rechnet.
+    _b1c2 = _N3['boegen'][198] if len(_N3['boegen']) > 198 and _L1 and 198 in _wege(_L1) and _N3['boegen'][198]['art'] == 'links' else None
+    if _b1c2:
+        _x, _y, _bl = _bogen_blick(_b1c2)
+        _ab.append(dict(n='Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1c (behoben): An diesem Knoten (%d, rechts vor links) berührt der Bus der Linie 1 beim Linksabbiegen (Bogen %d) mit seinem Kasten einen Wagen, der daneben rechts abbiegt (Bogen %d). '
+                 'Dann darf nur einer von beiden in die Kreuzung, und es fährt, wer länger wartet: der Bus verhungert nicht hinter einem Strom von Rechtsabbiegern (in gebauten Szenen an solchen Paaren kamen vorher bis 7 Wagen vor ihm, '
+                 'jetzt in 53 Szenen keiner; Prüfung V12). Hier: auf den Bus warten (alle 2 echten Minuten). Worauf achten: Kommen Rechtsabbieger und Bus zugleich, fährt einer nach dem anderen, '
+                 'nie beide nebeneinander durch den engen Teil; der Bus wartet höchstens auf die ersten ein, zwei Wagen.' % (_b1c2['knoten'], _b1c2['id'], 193),
+            fehlt='Ob gerade Rechtsabbieger kommen, wenn der Bus da ist, hängt vom Verkehr ab; es kann mehrere Busse dauern.'))
+    # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt.
+    # B1e (Befund 18): an einer Sammelstraße (dort fahren Lkw), vorher B6326 in einer Wohnstraße, ein Taxi-Platz
+    _pk = next((p for p in _N3['parken'] if p['id'] == 'B416'), None)
+    if _pk and _N3['richtungen'][_pk['richtung']]['kl'] == 'sammel':
         _x, _y = _pk['x'] - math.cos(_pk['a']) * 14, _pk['y'] - math.sin(_pk['a']) * 14
         _ab.append(dict(n='Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', x=round(_x, 1), z=round(_y, 1), blick=round(_pk['a'], 3), fest=1, neu=1, k='Neu zum Testen',
             soll='Verkehr, Spur B, Paket B1d (behoben): Ein Lkw (7,5 m) schwenkte an Knicken der Straße mit dem Kasten über geparkte Wagen am Bordstein (gemessen 46 von 6 972 Plätzen, Streifer in 76 von 582 Szenen). '
-                 'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten überstreicht, keinen geparkten Wagen an (72 Plätze, 1 %%), und kein Auto wählt dort ein Parkziel. '
-                 'Hier: Platz %s am Knick der Straße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz und dem gleich dahinter steht nie ein geparkter Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
-            fehlt='Lkw sind selten (Klasse „groß“); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
+                 'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten überstreicht, keinen geparkten Wagen an (72 Plätze, 1 %%), kein Auto wählt dort ein Parkziel, und auch Taxi und Lieferwagen halten dort nicht. '
+                 'Hier: Platz %s am Knick einer Sammelstraße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz steht nie ein Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
+            fehlt='Lkw sind selten (Klasse „groß“, rund 3 %% der Wagen der Blase, nur auf Haupt- und Sammelstraßen); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
     D['orte'][1:1] = _ab
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

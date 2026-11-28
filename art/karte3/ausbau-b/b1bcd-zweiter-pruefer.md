@@ -52,5 +52,26 @@ Ohne Folge nachgerechnet: kein Langer überstreicht einen Stehenden in Ausfahrt 
 
 Nicht geprüft vom Prüfer: voller Modus (Maschine belegt), Pflichtprüfungen, Ladetest, echter Lauf mit Taxi und Lkw auf gesperrtem Platz, Nachbarbögen an verschiedenen nahen Knoten, Bild im Motor.
 
-## Behebung (Lauf 4)
-Wird beim Beheben fortgeschrieben.
+## Behebung (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b; Lauf 4 endete nach diesem Bericht)
+Prüfung zuerst (Fassung 4, Ausgangswert 12 von 15 am Kern be71c59: `b1e-ausgangswert.txt`), dann Kern. Bauzettel Abschnitt 7, Wahlen W6/W8 Fassung 2, W10–W14, Lehren LB1–LB6.
+| Nr. | Was daraus wurde |
+|---|---|
+| 1 | Bauzettel 5 (4): Zahlen aus den Messdateien (62,4 / 94,1 / 37,0 s) statt „76 s → 29 s“ |
+| 2 | Kern-Kommentar G12: „beobachtet in Lauf 3, nicht festgehalten“ statt „gemessen“ (Änderung nur im Kommentar, mit dem nächsten Stand) |
+| 3 | A9 und Sprungpunkt B1c: „40 s Wartezeit beisammen (Schlange und Rot)“, ein Pkw im Bogen 224 statt „jeder Rechtsabbieger“ |
+| 4 | W6 Fassung 2: die Prüfung ist strenger als das Spiel (Lkw auf allen Straßen); so benannt |
+| 5, 8 | Taxi und Lieferwagen wählen keinen Platz im Parkverbot (`taxi.js`, `lieferwagen.js`, je eine markierte Stelle); ein stehendes Taxi zählt beim Streifen; V13 (e), (f); W8 Fassung 2 |
+| 6 | Regel 10 nur mit „nicht in der Spur“ zitiert; V13 heißt „Parkverbot an Knicken“ |
+| 7 | `HER_MAX` entfällt: `merke()` nach Länge (W10); Prüfnetz N2 (Kette, 47 Linien zu 2,5 m) – am alten Kern 2,51 m neben dem Weg, jetzt 0,000 m |
+| 9 | Verbot bleibt auf allen Straßen (W8 Fassung 2: Lkw fahren in Wohnstraßen, wenn sie ihr Ziel sind; 1 % der Plätze); Sprungpunkt jetzt an einer Sammelstraße |
+| 10 | Regel 18 zählt das Warten an Rot nicht (`a.haengt`, `amRot`; W12); V15 – am alten Kern 3 von 4 Wagen an Rot herausgenommen, jetzt 0 |
+| 11 | Vortritt nur bei G13 (W11); V14 a4 – am alten Kern stand der Strom 20 s, während der Lange nur auf den Störer wartete; Gleichstand: kleinere Nummer (W11) |
+| 12 | V10 im Kurzmodus: der Bus an jedem Bogen; am unveränderten Kern grün (LB4) |
+| 13 | Prüfnetze V14 (W13, LB1); Gegenproben P01, P03, P05–P09, P11 (= E01), P12, P16 eingetragen |
+| 14 | V13 „zu streng“ gegen 5 cm Zugabe (81 Plätze) statt 0,1 m (141); P12 (9 cm) als Gegenprobe |
+| 15 | V13 (b) zählt gegen die eigene Liste der stehenden Wagen |
+| 16 | Prüfnetz N1: Rückstau im Bogen (Langer hält mit dem Heck im Bogen; Kurzer hält im Bogen), Störer außerhalb der Nachbarbögen, Taxi und Lieferwagen im Lauf der Gesamtwelt (V13 e). Nicht nachgebaut: Gegenverkehr und Spurwechsel in V13-Szenen, kurze Zu- und Ausfahrten in V12 (Grenze im Bauzettel) |
+| 17 | Sprungpunkt B1c: Text berichtigt; zweiter Punkt an Bogen 198 (Linie 1, Knoten 29) mit echtem Konflikt zum Rechtsbogen 193; der Ladetest prüft den Konflikt im Kern der Datei |
+| 18 | Sprungpunkt B1d an B416 (Sammelstraße); Text „auch Taxi und Lieferwagen halten dort nicht“ – jetzt wahr; der Ladetest prüft es |
+| 19 | stimmte, unverändert |
+

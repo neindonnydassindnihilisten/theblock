@@ -6,7 +6,7 @@
 // Fassung 3 (Lauf 3, 28.11.2026, Auftrag 2026-11-28-0158-ausbau-b): V12 (B1c) und V13 (B1d) vor dem Kern geschrieben, Ausgangswert art/karte3/ausbau-b/b1cd-ausgangswert.txt.
 // B1c: Ein langer Wagen wartet nicht auf jeden Wagen im Nachbarbogen (Freigabe G13 pauschal ab 3,6 m), sondern nur, wo sich die Kästen auf ihren Wegen wirklich berühren können –
 // und dann fährt, wer länger wartet (verkehr.md Regel 24), statt hinter einem ganzen Strom zu verhungern. B1d: Kein Lkw streift beim Abbiegen einen geparkten Wagen (verkehr.md Regel 10:
-// geparkt wird „nicht nahe an Kreuzungen“) – der Kern nimmt an den Stellen, die ein 7,5-m-Kasten überstreicht, keinen geparkten Wagen an.
+// geparkt wird „nicht in der Spur“) – der Kern nimmt an den Stellen, die ein 7,5-m-Kasten überstreicht, keinen geparkten Wagen an.
 // Gemessen wird an der Welt selbst: Lage der Wagen aus dem Spurnetz mit eigener Rechnung (eigene Spur der durchfahrenen Linien, eigener Kasten, eigene Sicht wie k3sicht des Motors
 // in Schulter- und Ego-Sicht, dazu der Kreis der Draufsicht), Sollwerte nur aus der Tabelle SOLL (F66, F72). Daten = das Objekt D der Probe-Spieldatei (F58); jede Welt hat eine eigene
 // Kopie des Netzes (F71) – Ausnahme V8/V9: viele kurze Szenen in einer Welt, vor jeder Szene werden alle Wagen entfernt (die Szenen ändern sonst nichts an der Welt).
@@ -71,7 +71,8 @@ const SOLL = {
   n_jedes: KURZ ? 20 : 5, n_laengen: [12, 18.1], n_heck: 1.5, n_abstand: 20, n_szenen_min: KURZ ? 40 : 200,
   // V12 (B1c): Paare von Bögen am selben Knoten mit anderer Zufahrt-Spur und anderer Ausfahrt-Spur, die keine Feinde sind (Feinde regelt die Freigabe G6–G9). „nah“ = Linien näher als
   // 3,6 m (verkehr.js vor B1c, Freigabe G13: „Bogen daneben unter 3,6 m“ – dort sperrte jeder Wagen im Nachbarbogen einen langen Wagen und umgekehrt).
-  // Lange Wagen dort, wo sie im Spiel fahren (Wahl W6): Lkw 7,5 m überall, Bus 12 m auf den Bögen der Buslinien, Bahn 18,1 m auf den Bögen der Bahnlinien.
+  // Lange Wagen dort, wo sie im Spiel fahren (Wahl W6, Fassung 2): Lkw 7,5 m auf allen Straßen (strenger als das Spiel: Lkw der Blase fahren auf Haupt- und Sammelstraßen,
+  // in Wohnstraßen nur als Ziel – Befund 4), Bus 12 m auf den Bögen der Buslinien, Bahn 18,1 m auf den Bögen der Bahnlinien.
   // Ob sich zwei Wagen auf ihren Wegen berühren können, rechnet der Test selbst (Kästen alle 0,5 m längs beider Wege, der kurze Wagen auch wartend an seiner Linie):
   // „wartend“ = der Lange überstreicht einen Wagen, der an der Linie des Nachbarbogens wartet (darf es im Spiel nicht geben), „eng“ = Berührung nur im Bogen,
   // „frei“ = auch mit 0,25 m Zugabe rundum an beiden Kästen keine, dazwischen „knapp“ (nur Zusammenstöße gewertet).

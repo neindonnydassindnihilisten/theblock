@@ -6,13 +6,17 @@
 // (Nachlauf der Bögen, konflikt13, parkverbot). An den beiden Bus-Stellen rechnet der Test über __schritt, bis ein Bus der Linie durch den Bogen der Stelle gefahren ist (höchstens
 // SOLL.bus_s Sekunden; keiner = „Fall leer“, rot), zählt Zusammenstöße und ob ein Bus als „hängt“ (Regel 18) entfernt wurde. Am Parkverbot: der Platz steht in der Sperre des Kerns,
 // und während des Laufs belegt ihn kein geparkter Wagen, während Plätze daneben belegt sind (sonst „Fall leer“).
+// Fassung 3 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): zweiter B1c-Punkt (Paar 198/193 mit echtem Konflikt), B1d an der Sammelstraße (B416), keine Kern-Marken im Parkverbot.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-verkehr-b1-welt.cjs [datei] [--gegenprobe]   → „B1 WELT: ok“ oder „B1 WELT: FEHLER …“
 const { chromium } = require('playwright');
 const SOLL = { sicht_nah: 60, sicht_fern: 240, kegel: 1.05, laenge: { arm: 4.1, normal: 4.4, gehoben: 4.7, chef: 4.9, arbeiter: 5.2, gross: 7.5, taxi: 4.6, zweirad: 2.1 }, lmax: 7.5,
   punkt: 'Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', gruppe: 'Neu zum Testen', sekunden: 240, erzeugt_min: 20,
   // Fassung 2: Namen der neuen Sprungpunkte (welt3.py, AUSBAU-B), Bogen der Stelle aus dem Text des Punkts, Platz am Knick; Bus alle 2 echten Minuten → höchstens 6 Minuten warten
   b1b: 'Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)', b1c: 'Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)',
-  b1d: 'Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', platz: 'B6326', bus_s: 360, park_s: 60 };
+  b1d: 'Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', platz: 'B416', bus_s: 360, park_s: 60,
+  // Fassung 3 (Lauf 5, 28.11.2026, B1e; Befunde 17, 18): zweiter Punkt zu B1c an einem Paar, an dem sich Bus und Rechtsabbieger wirklich berühren (der Kern muss dort einen Konflikt rechnen);
+  // B1d jetzt an einer Sammelstraße; im Parkverbot steht auch kein Taxi und kein Lieferwagen (Marken 'taxi', 'taxistand', 'liefer')
+  b1c2: 'Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben)', paar: [198, 193], kern_marken: ['taxi', 'taxistand', 'liefer'] };
 async function pruefe(datei) {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const f = [];
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
@@ -66,8 +70,8 @@ async function pruefe(datei) {
       if (!k2.nachlauf || !k2.k13 || !k2.pv) f.push('Kern in der Datei ohne B1b–B1d (heckIm/konflikt13/parkverbot fehlen)');
       if (!k2.sprung) f.push('Motor ohne sprung()');
       r.weitere = [];
-      for (const [nm, art] of [[SOLL.b1b, 'bus'], [SOLL.b1c, 'bus'], [SOLL.b1d, 'park']]) {
-        const o2 = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: D.orte[i].soll || '' }; }, nm);
+      for (const [nm, art] of [[SOLL.b1b, 'bus'], [SOLL.b1c, 'bus'], [SOLL.b1c2, 'bus'], [SOLL.b1d, 'park']]) {
+        const o2 = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, n, k: D.orte[i].k, soll: D.orte[i].soll || '' }; }, nm);
         if (!o2) { f.push('Sprungpunkt fehlt: ' + nm); continue; }
         if (o2.k !== SOLL.gruppe || o2.soll.length < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + nm); continue; }
         if (!k2.sprung || !k2.k13) continue;
@@ -84,13 +88,15 @@ async function pruefe(datei) {
             if (art === 'bus') { for (const a of V.autos) if (a.typ === 'bus' && a.seg === 'B' + bogen && !gesehen.has(a.nr)) { gesehen.add(a.nr); durch++; } if (durch && k % 30 === 0 && raus.length === 0 && [...V.autos].every(a => !(a.typ === 'bus' && gesehen.has(a.nr) && a.seg === 'B' + bogen))) break; }
             else if (k % 30 === 0) { if (V.belegt.get(S.platz) === 'fest') belegtDa++;
               nachbarn = V.N.parken.filter(q => q.richtung === P.richtung && q.id !== S.platz && !V.parkverbot().has(q.id) && V.belegt.get(q.id) === 'fest').length;
-              fremd = V.N.parken.filter(q => V.parkverbot().has(q.id) && V.belegt.get(q.id) === 'fest').length; }
+              fremd = V.N.parken.filter(q => V.parkverbot().has(q.id) && (V.belegt.get(q.id) === 'fest' || S.kern_marken.includes(V.belegt.get(q.id)))).length; }
           }
           V.entferne = ent;
-          return { durch, raus: raus.length, stoss: V.z.zusammenstoss - z0, verbot, belegtDa, nachbarn, fremd, uhr: W.uhr.text() };
+          const paar = art === 'bus' && o.n === S.b1c2 ? !!V.konflikt13(S.paar[0], 12, S.paar[1], 4.4) : null;
+          return { paar, durch, raus: raus.length, stoss: V.z.zusammenstoss - z0, verbot, belegtDa, nachbarn, fremd, uhr: W.uhr.text() };
         }, [o2, SOLL, art, bogen]);
         r.weitere.push(nm.replace(/^Test: Verkehr B – /, '') + ': ' + JSON.stringify(e));
         if (e.stoss) f.push(nm + ': ' + e.stoss + ' Zusammenstöße');
+        if (e.paar === false) f.push(nm + ': der Kern rechnet am Paar ' + SOLL.paar.join('/') + ' keinen Konflikt (Stelle passt nicht mehr)');
         if (art === 'bus') { if (!e.durch) f.push('Fall leer: kein Bus durch Bogen ' + bogen + ' in ' + SOLL.bus_s + ' s (' + nm + ')'); if (e.raus) f.push(nm + ': ' + e.raus + ' Busse als „hängt“ entfernt'); }
         else { if (!e.verbot) f.push('Platz ' + SOLL.platz + ' nicht im Parkverbot des Kerns'); if (e.belegtDa) f.push('Platz ' + SOLL.platz + ' trotz Parkverbot belegt'); if (e.fremd) f.push(e.fremd + ' Plätze im Parkverbot belegt');
           if (!e.nachbarn) f.push('Fall leer: kein Platz derselben Straße belegt'); }
