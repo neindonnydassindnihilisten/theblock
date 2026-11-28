@@ -36,7 +36,10 @@
       if (this.kand.has(L.id)) return this.kand.get(L.id);
       const t = this.tuer(L), T = this.T, d = p => Math.hypot(p.x - t[0], p.y - t[1]);
       const kurz = p => Math.min(...(this.jeR.get(p.richtung) || []).map(s => s.L.l));      // nicht an der Kreuzung: Abbiegen beim Ausparken streift sonst Geparkte (Messung 25.11.)
-      const nah = this.V.N.parken.filter(p => d(p) <= T.park_max_m && p.s >= T.ecke_m && p.s <= kurz(p) - T.ecke_m).sort((a, b) => d(a) - d(b) || (a.id < b.id ? -1 : 1));
+      // AUSBAU-B Anfang (Spur B, B1e, Auftrag 2026-11-28-1619-ausbau-b): nicht im Parkverbot des Verkehrs (verkehr.js parkverbot(); vorher 19 dieser Plätze in den Listen – Befund 8)
+      const verbot = this.V.parkverbot ? this.V.parkverbot() : new Set();
+      const nah = this.V.N.parken.filter(p => d(p) <= T.park_max_m && p.s >= T.ecke_m && p.s <= kurz(p) - T.ecke_m && !verbot.has(p.id)).sort((a, b) => d(a) - d(b) || (a.id < b.id ? -1 : 1));
+      // AUSBAU-B Ende
       let k;
       if (this.art(L) === T.lkw) {
         // Lkw nur auf Straßen ohne Bordsteinplatz in den letzten 12 m vor der Kreuzung: beim Abbiegen schwenkt das Heck des 7,5-m-Kastens zum Bordstein

@@ -777,12 +777,12 @@ if (will('V13')) {
 // im Format des Spurnetzes (test/k3-pruefnetz.cjs), Lage und Kästen in eigener Rechnung wie oben. Jede Szene prüft zuerst, dass sie den Fall enthält.
 const PN = require(path.join(ROOT, 'test/k3-pruefnetz.cjs'));
 Object.assign(SOLL, {
-  // N1 Doppel-Linksabbieger: zwei Spuren biegen nebeneinander ab, Linien 2,6 m auseinander (eng; Radius innen 5 m, außen 7,6 m; die innere Haltelinie 4 m zurückgesetzt, wie bei
-  // versetzten Haltelinien üblich). Ein langer Wagen außen schneidet mit seiner Sehne in den inneren Bogen – gerechnet (eigene Kästen): Lkw mit der Nase bei 5,0–14,5 m, Bus bei
-  // 4,0–20,0 m des äußeren Wegs (Bogen 11,9 m), also auch noch mit der Nase hinter dem Bogen; den Wartenden an der inneren Linie berührt keiner. Bahn nicht (keine Doppelabbieger
+  // N1 Doppel-Linksabbieger: zwei Spuren biegen nebeneinander ab, Linien 2,6 m auseinander (eng; Radius innen 5 m, außen 7,6 m; die innere Haltelinie 8 m zurückgesetzt, wie bei
+  // versetzten Haltelinien üblich). Ein langer Wagen außen schneidet mit seiner Sehne in den inneren Bogen – gerechnet (eigene Kästen): Lkw mit der Nase bis 14,5 m, Bus bis
+  // 20,0 m des äußeren Wegs (Bogen 11,9 m), also auch noch mit der Nase hinter dem Bogen; den Wartenden an der inneren Linie berührt keiner. Bahn nicht (keine Doppelabbieger
   // auf Bahnlinien). Strom: 6 Pkw innen, 7 m von Nase zu Nase.
   // „vor“: höchstens 2 Wagen des Stroms fahren vor dem Langen (wie V12, Regel 24/25). Halt: ein Hindernis hält einen Wagen 10 s lang an der gewählten Stelle. Szene höchstens 120 s.
-  q_ri: 5, q_ro: 7.6, q_lead: 4, q_laengen: [7.5, 12], q_strom: 6, q_abstand: 7, q_halt_s: 10, q_szene_s: 120, q_vor_max: 2,
+  q_ri: 5, q_ro: 7.6, q_lead: 8, q_laengen: [7.5, 12], q_g12: 12, q_strom: 6, q_abstand: 7, q_halt_s: 10, q_szene_s: 120, q_vor_max: 2,
   // Hindernis: der Wagen hält mit der Nase 4,45 m vor dessen Mitte (gemessen 28.11. auf gerader Spur: 0,55 / 3,55 / 5,53 / 10,57 m bei 5 / 8 / 10 / 15 m), ±1 m
   q_hvor: 4.45,
   // Störer: ein stehender Pkw 1,4 m außerhalb der äußeren Linie bei 6,9 m und 8,5 m des äußeren Bogens (in keinem Bogen, nicht in der Ausfahrt) – er sperrt nur über den Freiraum G12.
@@ -860,15 +860,19 @@ if (will('V14')) {
           const X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }); let vor = 0, xDrin = false; const drin = new Set([S[0]]);
           const durch = lauf(S.map(a => ({ a, l: 4.4 })).concat([{ a: X, l: L }]), SOLL.q_szene_s, () => { if (!xDrin && X.seg !== O.segs[0]) xDrin = true; for (const a of S) if (!drin.has(a) && a.seg !== I.segs[0]) { drin.add(a); if (!xDrin) vor++; } });
           if (!durch) E.haengt++; E.vor = Math.max(E.vor, vor); if (vor > SOLL.q_vor_max) f.push('N1 a1 ' + L + ' m: ' + vor + ' Wagen des Stroms fahren vor dem wartenden Langen (Soll höchstens ' + SOLL.q_vor_max + ')'); } }
-      // a2: der Lange zuerst; er hält mit der Nase hinter dem Bogen, das Heck noch im Bogen und im Weg des Stroms, der an der inneren Linie wartet
-      { leereN(W); const nase = D[L].bis - 0.75, nAus = nase - O.L[1];
-        if (D[L].bis < 0 || nAus < 0.5 || nase - L > O.L[1]) f.push('Fall leer: N1 a2 ' + L + ' m (keine Haltestelle mit Heck im Bogen und Berührung)');
-        else { const X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }), S = strom(4); let halt = null, gehalten = false;
-          const durch = lauf([{ a: X, l: L }].concat(S.map(a => ({ a, l: 4.4 }))), SOLL.q_szene_s, s => {
-            if (halt === null && X.seg === O.segs[1]) { const H = W.G.pk(O.segs[2], nAus + SOLL.q_hvor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; halt = s; }
-            if (halt !== null && s - halt === SOLL.q_halt_s * 30) { VW.hindernisse = []; }
-            if (halt !== null && X.seg === O.segs[2] && X.v < 0.3 && Math.abs(X.d - nAus) < 1.0) gehalten = true; });
-          if (!gehalten) f.push('Fall leer: N1 a2 ' + L + ' m (der Lange hielt nicht hinter dem Bogen)'); else E.faelle++; if (!durch) E.haengt++; } }
+      // a2: der Lange zuerst; er hält mit der Nase hinter dem Bogen, das Heck noch im Bogen und im Weg des Stroms, der an der inneren Linie wartet. Zwei Haltestellen:
+      // „nah“ – der Kurze würde ihn schon in seinen ersten 12 m berühren (Freiraum G12 sieht das auch); „fern“ – erst weiter als 12,5 m hinter seiner Linie (nur G13 mit Nachlauf sieht das)
+      for (const wo of ['nah', 'fern']) { leereN(W);
+        const fenster = []; for (let n = O.L[1] + 0.5; n < O.L[1] + L; n += 0.25) { let mn = Infinity; for (let sb = 0; sb <= I.L[1] + 4.4; sb += 0.25) if (tr(n, L, sb)) { mn = sb; break; } if (mn < Infinity && (wo === 'nah' ? mn < 11 : mn > SOLL.q_g12 + 0.5)) fenster.push(n); }
+        const nase = fenster.length ? fenster[Math.floor(fenster.length / 2)] : null, nAus = nase - O.L[1];
+        // „nah“ gibt es nur für den Bus (der Lkw berührt den Kurzen erst hinter dessen ersten 12 m – gerechnet)
+        if (nase === null) { if (wo === 'fern' || L > 10) f.push('Fall leer: N1 a2 ' + L + ' m ' + wo + ' (keine Haltestelle mit Heck im Bogen und Berührung)'); continue; }
+        const X = setzeN(W, O.segs[0], O.L[0] - 0.5, { v: 0, klasse: 'gross', laenge: L, weg: [0] }), S = strom(4); let halt = null, gehalten = false;
+        const durch = lauf([{ a: X, l: L }].concat(S.map(a => ({ a, l: 4.4 }))), SOLL.q_szene_s, s => {
+          if (halt === null && X.seg === O.segs[1]) { const H = W.G.pk(O.segs[2], nAus + SOLL.q_hvor); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }]; halt = s; }
+          if (halt !== null && s - halt === SOLL.q_halt_s * 30) { VW.hindernisse = []; }
+          if (halt !== null && !gehalten && X.seg === O.segs[2] && X.v < 0.3) { const n = O.L[1] + X.d; if (fenster.some(q => Math.abs(q - n) < 0.15)) gehalten = true; } });
+        if (!gehalten) f.push('Fall leer: N1 a2 ' + L + ' m ' + wo + ' (der Lange hielt nicht im Fenster ' + fenster[0].toFixed(1) + '–' + fenster[fenster.length - 1].toFixed(1) + ' m)'); else E.faelle++; if (!durch) E.haengt++; }
       // a3: ein Kurzer zuerst; er hält im inneren Bogen (Hindernis in der inneren Ausfahrt), der Lange kommt an die äußere Linie
       { leereN(W); const S = strom(1), A = S[0]; let halt = null, gehalten = false, X = null; const nAus = 1.0;
         const wagen = [{ a: A, l: 4.4 }];
@@ -934,8 +938,9 @@ if (will('V14')) {
 // ================= V15 Letzter Ausweg nicht an der roten Ampel (Fassung 4; Befund 10 des zweiten Prüfers B1b–B1d) =================
 // verkehr.md Regel 18 nimmt Festgefahrene heraus; Warten an Rot ist kein Festfahren (re3-studie.md 5.2, R4: „nie an der roten Ampel“ – dort für die Blase). Eine Schlange von 4 Wagen
 // steht ungesehen 70 s an Rot (Umlauf 80 s, grün 10 s): keiner wird herausgenommen, alle kommen in den nächsten Grünphasen durch. Gegenstück: ein festgefahrener Wagen (Hindernis,
-// alle Ampeln grün) ist nach 45,0–46,5 s weg.
-Object.assign(SOLL, { r_umlauf: 80, r_gruen: 10, r_schlange: 4, r_szene_s: 260, r_weg_s: [45.0, 46.5] });
+// alle Ampeln grün) steht 14,5 m vor der Linie und ist nach 45,0–46,5 s weg.
+// Gemessen ab dem ersten Schritt, in dem der Wagen steht (v unter 0,3 m/s); der Verkehr rechnet in Takten von 0,1 s – darum 44,8 s statt 45,0 s als Untergrenze
+Object.assign(SOLL, { r_umlauf: 80, r_gruen: 10, r_schlange: 4, r_szene_s: 260, r_weg_s: [44.8, 46.5] });
 if (will('V15')) {
   const f = [], { gerade } = PN;
   const N = PN.netz({ knoten: [{ art: 'kreuzung', regel: 'ampel' }, { art: 'rand' }], richtungen: [{ nach: 0, spuren: [gerade([-200, 0], [0, 0])] }, { nach: 1, spuren: [gerade([6, 0], [106, 0])] }],
@@ -948,8 +953,8 @@ if (will('V15')) {
       for (const a of S) if (VW.autos.includes(a) && a.seg === 'S1_0' && a.d > 10) VW.entferne(a); if (!S.some(a => VW.autos.includes(a))) { durch = true; break; } } }
   if (stand < SOLL.r_umlauf - 1) f.push('Fall leer: die Schlange stand nicht bis zum Ende der Rotphase (' + stand.toFixed(0) + ' s)');
   if (rot_weg) f.push(rot_weg + ' Wagen an der roten Ampel als festgefahren herausgenommen (Regel 18 zählt das Warten an Rot)'); if (!durch && !rot_weg) f.push('nach ' + SOLL.r_szene_s + ' s nicht alle durch');
-  { const N2 = JSON.parse(JSON.stringify(N)); N2.phasen = {}; const W = netzwelt(N2, 152, { sicht: () => false }), VW = W.V, A = setzeN(W, 'S0_0', 150, { v: 0, klasse: 'normal', weg: [0] }), H = W.G.pk('S0_0', 154); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }];
-    for (let s = 0; s < 60 * 30; s++) { W.w.schritt(); if (!VW.autos.includes(A)) { weg_s = (s + 1) / 30; break; } } }
+  { const N2 = JSON.parse(JSON.stringify(N)); N2.phasen = {}; const W = netzwelt(N2, 152, { sicht: () => false }), VW = W.V, A = setzeN(W, 'S0_0', 175, { v: 0, klasse: 'normal', weg: [0] }), H = W.G.pk('S0_0', 190); VW.hindernisse = [{ x: H.x, y: H.y, r: 1 }];
+    let seit = null; for (let s = 0; s < 80 * 30; s++) { W.w.schritt(); if (seit === null && A.d > 180 && A.v < 0.3) seit = s; if (!VW.autos.includes(A)) { if (seit !== null) weg_s = (s - seit) / 30; break; } } }
   if (weg_s === null || weg_s < SOLL.r_weg_s[0] || weg_s > SOLL.r_weg_s[1]) f.push('festgefahren (kein Rot): ' + (weg_s === null ? 'nie herausgenommen (60 s)' : 'nach ' + weg_s.toFixed(1) + ' s herausgenommen') + ' statt nach ' + SOLL.r_weg_s.join('–') + ' s');
   const t = 'Schlange von ' + SOLL.r_schlange + ' Wagen bis ' + stand.toFixed(0) + ' s an Rot: herausgenommen ' + rot_weg + ', alle durch ' + (durch ? 'ja' : 'nein') + '; festgefahren ohne Rot weg nach ' + (weg_s === null ? '–' : weg_s.toFixed(1) + ' s');
   pruef(P_('V15'), !f.length, f.length ? f.concat([t]) : [t]);

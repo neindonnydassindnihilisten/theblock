@@ -13,8 +13,10 @@
   // „Der ganze Wagen“ ist der Umriss seines Kastens: Punkte auf beiden Längsseiten, höchstens UMRISS_M auseinander, die vier Ecken immer dabei (Wahl W2 Fassung 2).
   // Geparkter Wagen am Bordstein: derselbe Kasten wie bei den Zusammenstößen (zaehleStoesse).
   const UMRISS_M = 1.0, PARK_L = 4.3, PARK_B = 1.75;
-  // B1b: so viele Linien hinter sich merkt sich ein Wagen (Spur, Bogen, Spur, Bogen – genug für 18,1 m Bahn über eine Stummelspur)
-  const HER_MAX = 4;
+  // B1b, Fassung 2 (B1e, Auftrag 2026-11-28-1619-ausbau-b): ein Wagen merkt sich so viele Linien hinter sich, wie sein Heck braucht – bis ihre Länge seine Länge um HER_RAND übersteigt.
+  // Vorher fest vier Linien („genug für 18,1 m Bahn über eine Stummelspur“ – nie gemessen; auf einer Kette kurzer Linien lag das Heck bis 2,5 m neben dem Weg; Befund 7)
+  const HER_RAND = 1.0;
+  function merke(V, a, id) { const h = [id].concat(a.her || []); let m = 0, k = 0; while (k < h.length && m < a.l + HER_RAND) { m += V.seg.get(h[k]).L.l; k++; } a.her = h.slice(0, Math.max(1, k)); }
   // B1c (Auftrag 2026-11-28-0158-ausbau-b): Freigabe G13 genau. Zwei Wagen auf Nachbarbögen sperren sich nur, wo sich ihre Kästen auf ihren Wegen berühren können:
   // Kästen in Schritten von G13_SCHRITT längs beider Wege, rundum um G13_RAND größer (die Prüfung nennt „eng“, was sich ohne Zugabe berührt, und „frei“, was sich mit 0,25 m nicht berührt).
   const G13_SCHRITT = 0.5, G13_RAND = 0.12;
@@ -113,7 +115,7 @@
     neu(segId, d, o = {}) {
       const seg = this.seg.get(segId); if (!seg) return null;
       const klasse = o.klasse || 'normal', a = { nr: ++this.nr, seg: segId, d, v: o.v ?? 0, l: o.laenge || LAENGE[klasse] || 4.4, klasse, weg: o.weg || [], ziel: o.ziel ?? null,
-        parkziel: o.parkziel || null, warten: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) };
+        parkziel: o.parkziel || null, warten: 0, haengt: 0, steht: 0, frei: null, fahrer: o.fahrer || null, typ: o.typ || null, farbe: o.farbe ?? 0, zuletzt: 0, wunsch: o.wunsch ?? (0.85 + 0.25 * (this.zufall ? this.zufall.zahl() : 0.5)) };
       seg.autos.push(a); this.sortiere(seg); this.autos.push(a); this.z.erzeugt++; return a;
     }
     // Ausparken oder Erzeugen nur mit Lücke: vorn 8 m, hinten 8 m plus 2,5 s Fahrt des Nachfolgers; am Spuranfang auch nicht, wenn gleich einer aus dem Bogen kommt
@@ -305,7 +307,7 @@
       const vergeben = new Set();
       // AUSBAU-B (B1c): solange die Freigaben vergeben werden, bewegt sich kein Wagen – die Lage jedes Wagens wird dafür nur einmal gerechnet (vorher für jede Anfrage alle Wagen zweimal)
       this.koerperJetzt = new Map();
-      // AUSBAU-B (B1c): Vortritt am Nachbarbogen – wem nur ein Wagen im Nachbarbogen (G13) oder in seinem Freiraum (G12) die Einfahrt sperrt, der kommt vor jedem, der kürzer wartet und ihn dort berühren könnte (verkehr.md Regel 24:
+      // AUSBAU-B (B1c, B1e): Vortritt am Nachbarbogen – wem nur ein Wagen im Nachbarbogen (G13) die Einfahrt sperrt, der kommt vor jedem, der kürzer wartet und ihn dort berühren könnte (verkehr.md Regel 24:
       // „fährt, wer am längsten wartet“). Vorher bekam ein Strom im Nachbarbogen Freigabe um Freigabe, und der lange Wagen verhungerte (Bus 45 s, dann Regel 18).
       const vor13 = [];
       for (const [a, seg] of kandidaten) {
@@ -313,7 +315,8 @@
         if (b.feinde.some(f => vergeben.has(f[0]))) continue;
         if (vor13.some(([bj, x]) => (a.l > 6 || x.l > 6) && this.konflikt13(bid, a.l, bj, x.l))) continue;
         if (this.darf(a, seg)) { a.frei = bid; a.freiSteht = 0; vergeben.add(bid); }
-        else if (this.grund === 'G13' || this.grund === 'G12') vor13.push([bid, a]);
+        // B1e: nur G13 – G12 kann ein Wagen auslösen, der in keinem Nachbarbogen ist; dann hielt der Lange einen Strom an, der ihn gar nicht sperrte (Befund 11; Prüfung V14 a4)
+        else if (this.grund === 'G13') vor13.push([bid, a]);
       }
       this.koerperJetzt = null;
       // Freigabe verfällt (Regel 15): wer 2,5 s steht oder vor Rot noch halten kann, gibt sie zurück
@@ -336,7 +339,9 @@
         a.d += ds;
         if (a.quer) { a.quer.t -= dt; if (a.quer.t <= 0) a.quer = null; }
         if (a.frei !== null) a.freiSteht = a.v < 0.3 ? (a.freiSteht || 0) + dt : 0;
-        if (a.v < 0.3) { a.steht += dt; a.warten += dt; } else { a.steht = 0; a.warten = Math.max(0, a.warten - dt * 2); }
+        // AUSBAU-B (B1e): a.haengt zählt wie a.warten, aber nicht, solange der Erste der eigenen Spur vor Rot oder Gelb wartet – Regel 18 nimmt Festgefahrene heraus, nicht Wartende an der Ampel
+        // (re3-studie.md 5.2, R4: „nie an der roten Ampel“; vorher fraß das Warten bei Rot den Spielraum: Bus der Linie 2 bis 41 s von 45 s – Befund 10; Prüfung V15)
+        if (a.v < 0.3) { a.steht += dt; a.warten += dt; if (!this.amRot(seg)) a.haengt = (a.haengt || 0) + dt; } else { a.steht = 0; a.warten = Math.max(0, a.warten - dt * 2); a.haengt = Math.max(0, (a.haengt || 0) - dt * 2); }
         this.z.max_warten = Math.max(this.z.max_warten, a.warten);
         // Ende des Segments
         let s = seg;
@@ -347,12 +352,12 @@
             const ueber = a.d - s.L.l; s.autos = s.autos.filter(x => x !== a); const nb = this.seg.get('B' + a.frei);
             if (this.licht(a.frei) === 'rot') this.z.rot_gefahren++;
             // AUSBAU-B (B1b): der Wagen merkt sich die Linien hinter sich (jüngste zuerst) – dort liegt sein Heck
-            a.her = [s.id].concat(a.her || []).slice(0, HER_MAX);
+            merke(this, a, s.id);
             a.seg = nb.id; a.d = ueber; nb.autos.push(a); this.sortiere(nb); a.weg.shift(); a.frei = null; s = nb;
           } else {
             const ueber = a.d - s.L.l; s.autos = s.autos.filter(x => x !== a); const ns = this.seg.get(s.nach);
             // AUSBAU-B (B1b): Linie merken; der Bogen führt den Wagen im Nachlauf, bis auch sein Heck heraus ist
-            a.her = [s.id].concat(a.her || []).slice(0, HER_MAX); (s.nachlauf = s.nachlauf || []).push(a); this.nachlaufSegs.add(s);
+            merke(this, a, s.id); (s.nachlauf = s.nachlauf || []).push(a); this.nachlaufSegs.add(s);
             a.seg = ns.id; a.d = ueber; ns.autos.push(a); this.sortiere(ns); s = ns;
             if (!a.weg.length && (a.ziel === null || ns.r === a.ziel) && !a.parkziel) {
               if (this.knoten[this.N.richtungen[ns.r].nach].art === 'rand') { a.amRand = true; }
@@ -390,8 +395,12 @@
       this.zaehleStoesse();
       // 5. Letzter Ausweg (Regel 18) – gezählt (Regel 27)
       // AUSBAU-B (B1a): ungesehen heißt, kein Teil des Wagens ist im Blick (vorher nur die Nase)
-      for (const a of [...this.autos]) if (a.warten > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
+      // AUSBAU-B (B1e): und nicht, wer an Rot wartet (a.haengt); setzt ein Kern a.warten zurück (Bus am Halt), bleibt sein Wagen wie bisher geschützt
+      for (const a of [...this.autos]) if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
     }
+    // AUSBAU-B (B1e): wartet der Erste dieser Spur vor einem Bogen, der nicht Grün hat? (wie amRot der Blase: bis 40 m vor der Linie)
+    amRot(seg) { if (seg.art !== 'spur' || !seg.autos.length) return false; const h = seg.autos[0], bid = h.weg[0]; if (bid === undefined) return false; const b = this.N.boegen[bid];
+      return b.von[0] === seg.r && b.von[1] === seg.i && seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'; }
     rechteck(x, y, w, L, B) { const c = Math.cos(w), s = Math.sin(w); return { x, y, ax: [c, s], ay: [-s, c], hl: L / 2, hb: B / 2 }; }
     ueberlappen(p, q) {
       for (const ax of [p.ax, p.ay, q.ax, q.ay]) {
@@ -505,7 +514,8 @@
           if (Math.abs(kb.x - k.x) < 9 && Math.abs(kb.y - k.y) < 9 && this.ueberlappen(k, kb)) { this.z.zusammenstoss++; this.stoss(a, b, 'welt'); }
         }
         if (this.parkGitter) for (const p of this.parkGitter.get(Math.floor(k.x / 12) + ',' + Math.floor(k.y / 12)) || []) {
-          if (this.belegt.get(p.id) !== 'fest') continue;
+          // AUSBAU-B (B1e): auch ein stehendes Taxi (taxi.js markiert seinen Platz 'taxi') ist ein Wagen am Bordstein (Befund 8)
+          { const bv = this.belegt.get(p.id); if (bv !== 'fest' && bv !== 'taxi') continue; }
           if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, 4.3, 1.75))) { this.z.streift_geparkt = (this.z.streift_geparkt || 0) + 1; this.stoss(a, { nr: -1, seg: p.id, d: 0, v: 0 }, 'geparkt'); }
         }
       }

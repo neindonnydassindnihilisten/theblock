@@ -1,8 +1,18 @@
 {
- "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen diese eine Datei mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an verkehr.js muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
+ "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen die Dateien hier mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an ihnen muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
  "src/k3/verkehr.js": {
-  "sha1": "d522823150575d200258f4febbd3d69d8d4bdca3",
-  "seit": "Lauf 3, B1c/B1d",
-  "paket": "B1a Fassung 2, B1b, dazu B1c (Freigabe G13 genau über die Kästen auf beiden Wegen, Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens) und B1d (Parkverbot, wo der Kasten eines Lkw einen geparkten Wagen berührt)"
+  "sha1": "c787de55026f9b089c90658563c3a893450bc637",
+  "seit": "Lauf 5, B1e",
+  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen)"
+ },
+ "src/k3/taxi.js": {
+  "sha1": "a242d57fbe54ac8483e04b6a5e48b37189afaff7",
+  "seit": "Lauf 5, B1e",
+  "paket": "B1e: Taxi wählt keinen Platz im Parkverbot des Verkehrs (eine markierte Stelle, AUSBAU-B)"
+ },
+ "src/k3/lieferwagen.js": {
+  "sha1": "4de88dca3b1ab6b9f614f9fe434c6ae4edef0cb7",
+  "seit": "Lauf 5, B1e",
+  "paket": "B1e: Lieferwagen wählt keinen Platz im Parkverbot des Verkehrs (eine markierte Stelle, AUSBAU-B)"
  }
 }

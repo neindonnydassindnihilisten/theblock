@@ -2,18 +2,19 @@
 // Stelle und Ersatz sind je ein Text oder zwei gleich lange Listen (mehrere Stellen); jede Stelle muss genau einmal im Kern vorkommen.
 // Jede Mutation muss im selben Modus wie der Vergleichslauf mindestens eine Prüfung rot machen, die ohne Mutation grün ist; je Regel und je Zahl der Berichtigung mindestens eine.
 // A = B1a (Sicht am ganzen Wagen), B = Fehlervarianten des zweiten Prüfers von B1a (soweit sie auf Fassung 2 passen), C = B1b (Heck auf dem gefahrenen Weg, Nachlauf der Bögen).
+// Fassung 4 (Lauf 5, 28.11.2026, B1e): E = Behebung der Befunde des zweiten Prüfers B1b–B1d, P = seine Fehlervarianten, die grün blieben (jetzt mit V14, V15 und V13 Fassung 4).
 // Fassung 3 (Lauf 3, 28.11.2026): D = B1c (Freigabe G13 genau, Vortritt, G12 auf dem Weg) und B1d (Parkverbot). Fünftes Feld: die Prüfungen, die die Mutation fangen sollen (nur sie laufen).
 'use strict';
 const ERZ = 'if (this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht)) continue;', WEG = 'if (this.V.imBlick(a, sicht)) continue;', R18 = '!(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))';
 const STEH = '(d > 120 && a.steht > 5 && !amRot)', RASTER = 'const n = Math.max(1, Math.ceil(2 * k.hl / UMRISS_M)), P = [];', LAENGS = 'const t = -k.hl + 2 * k.hl * i / n;';
 const PARK = 'if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;';
 const G6 = "if (andere.nachlauf) for (const x of andere.nachlauf) if (!x.fort && this.heckIm(x, andere) < sDort + 1.0) { this.grund = 'G6'; return false; }";
-const HER1 = 'a.her = [s.id].concat(a.her || []).slice(0, HER_MAX);\n            a.seg = nb.id;', HER2 = 'a.her = [s.id].concat(a.her || []).slice(0, HER_MAX); (s.nachlauf';
+const HER1 = 'merke(this, a, s.id);\n            a.seg = nb.id;', HER2 = 'merke(this, a, s.id); (s.nachlauf';
 const PFLEGE = 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort && this.heckIm(x, bs) < bs.L.l);';
 const S13 = 'const K = this.konflikt13(bid, a.l, j, x.l); return !!K && nase <= K[1];', VOR = 'if (vor13.some(([bj, x]) => (a.l > 6 || x.l > 6) && this.konflikt13(bid, a.l, bj, x.l))) continue;';
 const G12N = 'const f = bahn12(sb), h = bahn12(sb - a.l);', G12A = 'const f = sb <= bs.L.l ? lage(bs.L, sb) : (() => { const ns = this.seg.get(bs.nach); return lage(ns.L, sb - bs.L.l); })(); const hd = sb - a.l, h = hd >= 0 ? lage(bs.L, hd) : { x: st.x - Math.cos(st.w) * -hd, y: st.y - Math.sin(st.w) * -hd };';
 const PSET = "set(k, v) { if (v === 'fest' && this.verbot(k)) return this; return super.set(k, v); }", PSPUR = "if (s.art === 'spur') { for (let d = l; d <= s.L.l; d += PARK_SCHRITT) sieh(lage(s.L, d), lage(s.L, d - l)); }";
-const C_ = 'V8,V10,V12', D_ = 'V13';
+const C_ = 'V8,V10,V12,V14', D_ = 'V13';
 module.exports = [
   // ---------- B1a: Blase und Regel 18 prüfen den ganzen Wagen ----------
   ['A01 Erzeugen fragt nur die Nase (Stand vor B1a)', 'verkehr.js', ERZ, 'if (sicht(p)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
@@ -27,9 +28,9 @@ module.exports = [
   ['A09 Umriss ohne die hintere Hälfte', 'verkehr.js', LAENGS, 'const t = k.hl * i / n;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A10 Umriss ohne die vordere Hälfte', 'verkehr.js', LAENGS, 'const t = -k.hl * i / n;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A11 Regel 18 fragt nur die Nase (Stand vor B1a)', 'verkehr.js', R18, '!(this.o.sichtbar && this.o.sichtbar(this.lage(a)))', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A12 Regel 18 greift nie', 'verkehr.js', 'if (a.warten > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 4500 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A13 Regel 18 schon nach 40 s', 'verkehr.js', 'if (a.warten > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 40 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A14 Regel 18 erst nach 50 s', 'verkehr.js', 'if (a.warten > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 50 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A12 Regel 18 greift nie', 'verkehr.js', 'if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 4500 && a.haengt > 4500 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A13 Regel 18 schon nach 40 s', 'verkehr.js', 'if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 40 && a.haengt > 40 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A14 Regel 18 erst nach 50 s', 'verkehr.js', 'if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 50 && a.haengt > 50 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A15 Blase entfernt Stehende schon nach 3 s', 'verkehr.js', STEH, '(d > 120 && a.steht > 3 && !amRot)', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A16 Blase entfernt Stehende erst nach 8 s', 'verkehr.js', STEH, '(d > 120 && a.steht > 8 && !amRot)', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A17 Blase entfernt Stehende erst ab 160 m', 'verkehr.js', STEH, '(d > 160 && a.steht > 5 && !amRot)', 'V1,V2,V3,V4,V6,V7,V11'],
@@ -54,29 +55,29 @@ module.exports = [
   ['B15 Regel 18 am ganzen Wagen erst ab 7 m Länge', 'verkehr.js', R18, '!(this.o.sichtbar && (a.l >= 7 ? this.imBlick(a, this.o.sichtbar) : this.o.sichtbar(this.lage(a))))', 'V1,V2,V3,V4,V6,V7,V11'],
   ['B16 Erzeugen am ganzen Wagen nur über 150 m', 'verkehr.js', ERZ, 'if (Math.hypot(p.x - sp.x, p.y - sp.y) > 150 ? this.V.imBlickBei(q.s.id, pos, LAENGE[kl_], sicht) : sicht(p)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   // ---------- B1b: Heck auf dem gefahrenen Weg, Nachlauf der Bögen ----------
-  ['C01 Heck im Bogen wieder gerade nach hinten (Spur davor nicht gemerkt)', 'verkehr.js', HER1, 'a.seg = nb.id;', 'V8,V9,V10'],
-  ['C02 Heck hinter dem Bogen wieder gerade nach hinten (Bogen nicht gemerkt)', 'verkehr.js', HER2, 'a.her = (a.her || []).slice(0, HER_MAX); (s.nachlauf', 'V8,V9,V10'],
-  ['C03 nur eine Linie gemerkt', 'verkehr.js', 'const HER_MAX = 4;', 'const HER_MAX = 1;', 'V8,V9,V10'],
-  ['C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', G6, '', 'V8,V9,V10'],
-  ['C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt', 'verkehr.js', G6, G6.replace('sDort + 1.0', 'sDort - 3.0'), 'V8,V9,V10'],
-  ['C06 Freigabe: wer einmal im Nachlauf war, sperrt für immer', 'verkehr.js', [G6, PFLEGE], [G6.replace('this.heckIm(x, andere) < sDort + 1.0', 'true'), 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort);'], 'V8,V9,V10'],
-  ['C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (false) { const g = basis + hk;', 'V8,V9,V10'],
-  ['C08 Hintermann sieht das Heck erst 5 m tief in der Spur', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < -5) { const g = basis + hk;', 'V8,V9,V10'],
-  ['C09 Hintermann: Heck 6 m zu weit vorn gerechnet', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < 12) { const g = basis + hk + 6;', 'V8,V9,V10'],
-  ['C10 Heck beim Spurwechsel auch auf der Linie davor versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (a.quer) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10'],
-  ['C11 Heck beim Spurwechsel gar nicht versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (false) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10'],
-  ['C12 vor der ältesten Linie nach vorn statt nach hinten', 'verkehr.js', 'const st = lage(s.L, 0); return { x: st.x + Math.cos(st.w) * d, y: st.y + Math.sin(st.w) * d };', 'const st = lage(s.L, 0); return { x: st.x - Math.cos(st.w) * d, y: st.y - Math.sin(st.w) * d };', 'V8,V9,V10'],
-  ['C13 Ort des Hecks ohne die Linien zwischen Bogen und Nase', 'verkehr.js', 'for (let k = 0; k < i; k++) m += this.seg.get(her[k]).L.l; return m;', 'return m;', 'V8,V9,V10'],
-  ['C14 Ort des Hecks ohne die Wagenlänge', 'verkehr.js', 'let m = a.d - a.l + bs.L.l;', 'let m = a.d + bs.L.l;', 'V8,V9,V10'],
-  ['C15 Nachlauf wird nie eingetragen', 'verkehr.js', '(s.nachlauf = s.nachlauf || []).push(a); this.nachlaufSegs.add(s);', '', 'V8,V9,V10'],
-  ['C16 Nachlauf endet schon, wenn das Heck in den Bogen einfährt', 'verkehr.js', PFLEGE, 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort && this.heckIm(x, bs) < 0);', 'V8,V9,V10'],
-  ['C17 entfernte Wagen bleiben im Nachlauf', 'verkehr.js', ['a.fort = true;', G6, PFLEGE], ['', G6, 'bs.nachlauf = bs.nachlauf.filter(x => this.heckIm(x, bs) < bs.L.l);'], 'V8,V9,V10'],
+  ['C01 Heck im Bogen wieder gerade nach hinten (Spur davor nicht gemerkt)', 'verkehr.js', HER1, 'a.seg = nb.id;', 'V8,V9,V10,V14'],
+  ['C02 Heck hinter dem Bogen wieder gerade nach hinten (Bogen nicht gemerkt)', 'verkehr.js', HER2, '(s.nachlauf', 'V8,V9,V10,V14'],
+  ['C03 nur eine Linie gemerkt', 'verkehr.js', 'a.her = h.slice(0, Math.max(1, k));', 'a.her = h.slice(0, 1);', 'V8,V9,V10,V14'],
+  ['C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', G6, '', 'V8,V9,V10,V14'],
+  ['C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt', 'verkehr.js', G6, G6.replace('sDort + 1.0', 'sDort - 3.0'), 'V8,V9,V10,V14'],
+  ['C06 Freigabe: wer einmal im Nachlauf war, sperrt für immer', 'verkehr.js', [G6, PFLEGE], [G6.replace('this.heckIm(x, andere) < sDort + 1.0', 'true'), 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort);'], 'V8,V9,V10,V14'],
+  ['C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (false) { const g = basis + hk;', 'V8,V9,V10,V14'],
+  ['C08 Hintermann sieht das Heck erst 5 m tief in der Spur', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < -5) { const g = basis + hk;', 'V8,V9,V10,V14'],
+  ['C09 Hintermann: Heck 6 m zu weit vorn gerechnet', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < 12) { const g = basis + hk + 6;', 'V8,V9,V10,V14'],
+  ['C10 Heck beim Spurwechsel auch auf der Linie davor versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (a.quer) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10,V14'],
+  ['C11 Heck beim Spurwechsel gar nicht versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (false) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10,V14'],
+  ['C12 vor der ältesten Linie nach vorn statt nach hinten', 'verkehr.js', 'const st = lage(s.L, 0); return { x: st.x + Math.cos(st.w) * d, y: st.y + Math.sin(st.w) * d };', 'const st = lage(s.L, 0); return { x: st.x - Math.cos(st.w) * d, y: st.y - Math.sin(st.w) * d };', 'V8,V9,V10,V14'],
+  ['C13 Ort des Hecks ohne die Linien zwischen Bogen und Nase', 'verkehr.js', 'for (let k = 0; k < i; k++) m += this.seg.get(her[k]).L.l; return m;', 'return m;', 'V8,V9,V10,V14'],
+  ['C14 Ort des Hecks ohne die Wagenlänge', 'verkehr.js', 'let m = a.d - a.l + bs.L.l;', 'let m = a.d + bs.L.l;', 'V8,V9,V10,V14'],
+  ['C15 Nachlauf wird nie eingetragen', 'verkehr.js', '(s.nachlauf = s.nachlauf || []).push(a); this.nachlaufSegs.add(s);', '', 'V8,V9,V10,V14'],
+  ['C16 Nachlauf endet schon, wenn das Heck in den Bogen einfährt', 'verkehr.js', PFLEGE, 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort && this.heckIm(x, bs) < 0);', 'V8,V9,V10,V14'],
+  ['C17 entfernte Wagen bleiben im Nachlauf', 'verkehr.js', ['a.fort = true;', G6, PFLEGE], ['', G6, 'bs.nachlauf = bs.nachlauf.filter(x => this.heckIm(x, bs) < bs.L.l);'], 'V8,V9,V10,V14'],
   // ---------- B1c: Freigabe G13 genau, Vortritt, G12 auf dem Weg des Wagens ----------
   ['D01 G13 wieder pauschal: jeder Wagen im Nachbarbogen sperrt (Stand vor B1c)', 'verkehr.js', S13, 'return true;', C_],
   ['D02 G13 sperrt nie', 'verkehr.js', S13, 'return false;', C_],
   ['D03 G13 gibt 6 m zu früh frei', 'verkehr.js', S13, S13.replace('nase <= K[1]', 'nase <= K[1] - 6'), C_],
   ['D04 Vortritt fehlt (Stand vor B1c)', 'verkehr.js', VOR, '', C_],
-  ['D05 Vortritt nur bei G13, nicht bei G12', 'verkehr.js', "else if (this.grund === 'G13' || this.grund === 'G12') vor13.push([bid, a]);", "else if (this.grund === 'G13') vor13.push([bid, a]);", C_],
+  ['D05 Vortritt auch bei G12 (Stand vor B1e, Befund 11)', 'verkehr.js', "else if (this.grund === 'G13') vor13.push([bid, a]);", "else if (this.grund === 'G13' || this.grund === 'G12') vor13.push([bid, a]);", C_],
   ['D06 G12: Heck wieder gerade nach hinten (Stand vor B1c)', 'verkehr.js', G12N, G12A, C_],
   ['D07 G13: Zugabe 0,6 m statt 0,12 m (sperrt, wo nichts sich berührt)', 'verkehr.js', 'const G13_SCHRITT = 0.5, G13_RAND = 0.12;', 'const G13_SCHRITT = 0.5, G13_RAND = 0.6;', C_],
   ['D08 G13: Kästen nur 0,5 m breit', 'verkehr.js', 'l + 2 * G13_RAND, this.breite(l) + 2 * G13_RAND));', 'l + 2 * G13_RAND, 0.5));', C_],
@@ -94,5 +95,25 @@ module.exports = [
   ['D25 Parkverbot für einen Pkw (4,4 m) statt für den Lkw', 'verkehr.js', 'R = new Set(); const l = LAENGE.gross, B = this.breite(l) + 2 * PARK_RAND;', 'R = new Set(); const l = LAENGE.normal, B = this.breite(l) + 2 * PARK_RAND;', D_],
   ['D26 Parkverbot einmal gerechnet gilt für jedes Netz', 'verkehr.js', "const key = N.parken.length + '|' + this.seg.size + '|' + h1 + '|' + h2;", "const key = 'immer';", D_],
   ['D27 Parkverbot nur für Wohnstraßen', 'verkehr.js', PSPUR, "if (s.art === 'spur') { if (N.richtungen[s.r].kl === 'wohn') for (let d = l; d <= s.L.l; d += PARK_SCHRITT) sieh(lage(s.L, d), lage(s.L, d - l)); }", D_],
-  ['D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet', 'verkehr.js', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, PARK_L, PARK_B))) R.add(p.id); } };', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, 2, PARK_B))) R.add(p.id); } };', D_]
+  ['D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet', 'verkehr.js', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, PARK_L, PARK_B))) R.add(p.id); } };', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, 2, PARK_B))) R.add(p.id); } };', D_],
+  // ---------- B1e: Behebung der Befunde des zweiten Prüfers B1b–B1d (Lauf 5) ----------
+  ['E01 fest vier Linien gemerkt (Stand vor B1e, HER_MAX)', 'verkehr.js', 'while (k < h.length && m < a.l + HER_RAND)', 'while (k < h.length && k < 4)', 'V9,V14'],
+  ['E02 Linien nur bis 6 m vor der Wagenlänge gemerkt', 'verkehr.js', 'const HER_RAND = 1.0;', 'const HER_RAND = -6;', 'V9,V14'],
+  ['E03 Regel 18 zählt das Warten an Rot (Stand vor B1e)', 'verkehr.js', 'if (!this.amRot(seg)) a.haengt = (a.haengt || 0) + dt;', 'a.haengt = (a.haengt || 0) + dt;', 'V3,V15'],
+  ['E04 Regel 18 zählt nie', 'verkehr.js', 'if (!this.amRot(seg)) a.haengt = (a.haengt || 0) + dt;', '', 'V3,V15'],
+  ['E05 an Rot nur, wer 0,2 m vor der Linie steht', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", "seg.L.l - h.d < 0.2 && this.licht(bid) !== 'gruen'", 'V15'],
+  ['E06 an Rot: Licht des Bogens nicht gefragt', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", 'seg.L.l - h.d < 40', 'V15'],
+  ['E07 Taxi wählt auch Plätze im Parkverbot (Stand vor B1e)', 'taxi.js', 'this.kurz(p.richtung) - this.R.ende_m && !verbot.has(p.id));', 'this.kurz(p.richtung) - this.R.ende_m);', 'V13'],
+  ['E08 Lieferwagen wählt auch Plätze im Parkverbot (Stand vor B1e)', 'lieferwagen.js', 'p.s <= kurz(p) - T.ecke_m && !verbot.has(p.id))', 'p.s <= kurz(p) - T.ecke_m)', 'V13'],
+  ['E09 stehendes Taxi zählt beim Streifen nicht (Stand vor B1e)', 'verkehr.js', "if (bv !== 'fest' && bv !== 'taxi') continue;", "if (bv !== 'fest') continue;", 'V13'],
+  // ---------- Fehlervarianten des zweiten Prüfers B1b–B1d, die grün blieben (Befund 13) ----------
+  ['P01 G13: Nachlauf im Nachbarbogen sperrt nicht', 'verkehr.js', "if (sj.nachlauf && sj.nachlauf.some(x => !x.fort && this.sperrt13(a, bid, x, j, this.heckIm(x, sj) + x.l))) { this.grund = 'G13'; return false; }", '', 'V14'],
+  ['P03 konflikt13: Gegenrichtung im Speicher nicht getauscht', 'verkehr.js', "this.k13.set(b + '|' + lb + '|' + a + '|' + la, K && [K[1], K[0]]);", "this.k13.set(b + '|' + lb + '|' + a + '|' + la, K);", 'V12,V14'],
+  ['P05 G13: Kästen nur, bis die Nase aus dem Bogen ist', 'verkehr.js', "const pos = this.bahn13(bid), ende = this.seg.get('B' + bid).L.l + l;", "const pos = this.bahn13(bid), ende = this.seg.get('B' + bid).L.l;", 'V12,V14'],
+  ['P06 G13: Schritt 3 m statt 0,5 m', 'verkehr.js', 'const G13_SCHRITT = 0.5, G13_RAND = 0.12;', 'const G13_SCHRITT = 3, G13_RAND = 0.12;', 'V12,V14'],
+  ['P07 G12 nur die ersten 4 m', 'verkehr.js', 'for (let sb = 0; sb <= Math.min(12, bs.L.l + 4); sb += 2)', 'for (let sb = 0; sb <= Math.min(4, bs.L.l + 4); sb += 2)', 'V14'],
+  ['P08 Nachlauf endet 4 m vor dem Bogenende', 'verkehr.js', PFLEGE, 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort && this.heckIm(x, bs) < bs.L.l - 4);', 'V8,V14'],
+  ['P09 G6-Nachlauf nur für Wagen über 10 m', 'verkehr.js', G6, G6.replace('if (!x.fort && this.heckIm', 'if (!x.fort && x.l > 10 && this.heckIm'), 'V8,V14'],
+  ['P12 Parkverbot mit 9 cm Zugabe', 'verkehr.js', 'const PARK_SCHRITT = 0.25, PARK_RAND = 0.04;', 'const PARK_SCHRITT = 0.25, PARK_RAND = 0.09;', 'V13'],
+  ['P16 Vortritt nur für Wagen über 10 m', 'verkehr.js', VOR, VOR.replace('(a.l > 6 || x.l > 6)', '(a.l > 10 || x.l > 10)'), 'V12,V14'],
 ];
