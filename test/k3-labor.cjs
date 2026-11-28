@@ -62,6 +62,7 @@ const vor = (T, s) => { T.W.uhr.t += s - 1; T.W.laufe(1); };
   const R = LA.REGELN; if (R.kosten_pf !== SOLL.kosten_pf || R.lager_max !== SOLL.lager || R.max !== SOLL.max || R.takt_s !== SOLL.takt_s || R.nah_m !== SOLL.nah_m || JSON.stringify(R.schichten) !== JSON.stringify(SOLL.schichten)) f.push('Regeln ' + JSON.stringify(R));
   const q0 = T.W.pruefsumme(), A = mit_labor(), q1 = A.W.pruefsumme(); A.k.labor.lager++; const q2 = A.W.pruefsumme(); A.k.labor.lager--; A.k.labor.seit += 60; const q3 = A.W.pruefsumme(); A.k.labor.seit -= 60; A.k.labor.sorte = 'w8'; const q4 = A.W.pruefsumme(); A.k.labor.sorte = 'w9';
   if (new Set([q1, q2, q3, q4]).size !== 4) f.push('Prüfsumme sieht Lager, Uhr oder Sorte nicht: ' + JSON.stringify([q1, q2, q3, q4]));
+  { const l = A.k.labor.lager; A.k.labor.lager = SOLL.lager + 1; const p1 = A.k.pruefe(); A.k.labor.lager = 1.5; const p2 = A.k.pruefe(); A.k.labor.lager = l; if (nul(p1) || nul(p2)) f.push('pruefe sieht 13 oder 1,5 im Lager nicht: ' + JSON.stringify([p1, p2])); }
   const B = mit_labor(), C = mit_labor(); vor(B, 5 * STD); vor(C, 5 * STD); if (B.W.pruefsumme() !== C.W.pruefsumme()) f.push('Prüfsumme nicht fest');
   pruef(PRUEF[0], !f.length, 'kein Labor am Start, Regeln wie Bauzettel und Quellen (45 000 DM, 12, eins, 2 h, 5 m), Prüfsumme sieht Lager, Uhr, Sorte' + fehlerAus(f));
 }
@@ -148,7 +149,8 @@ const vor = (T, s) => { T.W.uhr.t += s - 1; T.W.laufe(1); };
 let langlauf = '';
 {
   const f = [], T = mit_labor(); let summe = 0;
-  for (let d = 2; d <= 31; d++) { vor(T, d * TAG + 12 * STD - T.W.uhr.t); an(T, T.X); const r = T.k.abhole(T.X.id); if (r.ok) summe += r.n; T.wa.tasche.w9 = 0; weg(T); if (!nul(T.k.pruefe())) f.push('Tag ' + d + ' pruefe ' + JSON.stringify(T.k.pruefe())); }
+  // abgeholt wird je volle 24 Spielstunden nach dem Einrichten (am ersten Tag um 12 Uhr fehlten sonst die 2 Spielsekunden bis zum 12. Stück)
+  for (let d = 2; d <= 31; d++) { vor(T, T.t0 + (d - 1) * TAG - T.W.uhr.t); an(T, T.X); const r = T.k.abhole(T.X.id); if (r.ok) summe += r.n; T.wa.tasche.w9 = 0; weg(T); if (!nul(T.k.pruefe())) f.push('Tag ' + d + ' pruefe ' + JSON.stringify(T.k.pruefe())); }
   if (summe !== 30 * SOLL.lager) f.push(summe + ' Stück statt ' + 30 * SOLL.lager);
   const mitte = (WA.REGELN.sorten.w9.dm[0] + WA.REGELN.sorten.w9.dm[1]) / 2;
   langlauf = '30 Tage täglich abgeholt: ' + summe + ' Stück [Ware 9] (Straßenwert in der Mitte der Spanne rund ' + Math.round(summe * mitte) + ' DM, Labor ' + SOLL.kosten_pf / 100 + ' DM)';
