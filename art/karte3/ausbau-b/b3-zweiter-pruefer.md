@@ -83,5 +83,23 @@ Lauf über D1–D8 mit mut.cjs, Ersetzung jeweils `alt → neu` in verkehr.js.
 - Entscheiden, ob rechts ranfahren auf Straßen mit mehreren Spuren und neben geparkten Wagen anders laufen soll (Befunde 1 und 2). Beispiele: auf der linken Spur nach links, oder nur verlangsamen statt versetzen.
 - Entscheiden, ob der Pulk hinter langen Wagen gelten soll (Befund 3).
 
-## Behebung
-Wird beim Beheben fortgeschrieben.
+## Behebung (Lauf 5, 28.11., 18:5x–19:3x)
+| Befund | Behebung im Kern (`verkehr.js`) | Prüfung |
+|---|---|---|
+| 1 | rechts ran nur so weit, wie Platz ist (`raumRechts`: Wagen der rechten Nachbarspur 8 m vor bis 15 m hinter ihm); reicht der Platz nicht, hält er nicht (`platzReicht`), der Einsatzwagen folgt; wer in die Nachbarspur ragt, ist dort Hindernis | D11 (a), (a2); Z13, Z15, Z16, Z18 |
+| 2 | geparkte Wagen rechts begrenzen den Platz (`raumRechts`, belegte Plätze) | D11 (b) zählt `streift_geparkt`, Einsatzwagen steckt nicht fest; Z14 |
+| 3 | Pulk nur mit Platz in der Ausfahrt für alle im Pulk und sich selbst (`pulkPlatz`); nur aus derselben Spur (Ausfahrt: `her[0]` = Bogen) | D12 (a)–(e); F13–F16 |
+| 4 | wer an mir vorbeifährt (Vorbeifahren an mir, Einsatzwagen, für den ich rechts stehe), ist nicht mein Vordermann | D1, D5, D10 (a) zählen `auffahren`; V34 |
+| 5 | V06 wieder als Gegenprobe; D3 „lkw“ (12 m hinter einer Panne 27 m vor der Linie); Text in Gegenproben-Datei und Bauzettel berichtigt | D3; V06 |
+| 6 | G14 über `einsatzKommt(j)`: auf dem Weg des Einsatzwagens bis 50 m, auch über eine Linie und einen Bogen davor | D11 (e); Z17 |
+| 7 | Versatz zur Gegenspur über die ganze Strecke höchstens 0,5 m anders (`krumm_m`), sonst nicht vorbei | D10 (d); V29 |
+| 8 | Einmündung: auch wer bis 25 m vor deren Linie wartet; Gegenverkehr im Bogen und auf der Spur davor wird mit seiner Ankunft gerechnet; Abbruch beim Ausscheren, wenn Gegenverkehr auftaucht (beim Bau gefunden) | D10 (f1), (f2), (i), (l); V21, V22, V32, V33 |
+| 9 | § 20 Abs. 1 „auch im Gegenverkehr“: am haltenden Linienbus höchstens 20 km/h (`busGegen`); das Vorbeifahren rechnet die langsame Strecke mit | D10 (e); V30, V31; D2 Fassung 3 |
+| 10–12 | Bauzettel B3a mit der ganzen Rechnung; W22–W25 Fassung 2 mit allen Zahlen; IDM-Quelle berichtigt (keine Spannen), „1 800 Wagen“ gestrichen | `bauzettel-dynamik-ab.md`, `wahlen-b.md` |
+| 13 | Sprungpunkt-Text: „Steht der Bus 3 s, schert … aus“; „rechts ran, wenn Platz ist“ | `welt3.py` |
+| 14–16 | je grün gebliebene Variante eine Gegenprobe und eine Szene oder Anfrage an den Kern (V15–V34, Z09–Z18, F11–F16); D7 Anfahren gegen eigene Rechnung, Ungeduld ±0,1 s; D10 (h) Zeitbedarf gegen eigene Rechnung ±0,5 m | 68 von 68 rot (`b3-test.txt`) |
+| 17 | D1 meldet „Fall leer“ statt abzubrechen | D1 |
+| 18 | D2 Gegenverkehr kommt über die Kreuzung (dabei gefunden: die Prüfung nahm ihn vor der Kreuzung heraus); D5/D11 mit zwei Spuren und Geparkten; D9 auch Obergrenze; D12 (b), (e) mit Bus und Rückstau | D2, D9, D11, D12 |
+| 19 | toter Ausdruck entfernt | D6 |
+| 20, 21 | Ladetest Fassung 2: Panne auf der Spur des Halts, seitlich ≥ 2 m und ≤ 20 km/h; Ampel: eigene Rechnung des Vorrangs, Pulk gezählt, gestreift und Auffahren gezählt | `b3-welt.txt` |
+**Offen, Frage an den Projektinhaber:** Rettungsgasse (§ 11 Abs. 2 StVO) statt „rechts ran, wenn Platz“ auf mehrspurigen Straßen (W23 Fassung 2).

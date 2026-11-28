@@ -15,7 +15,7 @@
   const naechstes = (vorn, linie = 0) => { const sp = W.spieler, c = Math.cos(sp.blick), s = Math.sin(sp.blick); let best = null, bd = 120;
     for (const a of V.autos) { const sg = V.seg.get(a.seg); if (a.typ || a.einsatz || !sg || sg.art !== 'spur' || sg.L.l - a.d < linie) continue; const q = V.lage(a), dx = q.x - sp.x, dy = q.y - sp.y, d = Math.hypot(dx, dy);
       if ((dx * c + dy * s) * vorn > 5 && d < bd) { bd = d; best = a; } } return best; };
-  const panne = () => { const a = naechstes(1, 30); if (!a) return null; R.panne = a; R.panne_d = a.d; R.panne_bis = V.zeit + 40; a.v = 0; return a; };   // V.zeit: Sekunden des Verkehrs (die Uhr der Welt läuft schneller)
+  const panne = (a0) => { const a = a0 || naechstes(1, 30); if (!a) return null; R.panne = a; R.panne_d = a.d; R.panne_bis = V.zeit + 40; a.v = 0; return a; };   // V.zeit: Sekunden des Verkehrs (die Uhr der Welt läuft schneller)
   const einsatz = () => { const a = naechstes(-1); if (!a) return null; if (R.einsatz) R.einsatz.einsatz = false; a.einsatz = true; a.wunsch = 1.3; R.einsatz = a; return a; };
   window.__dynamik = () => ({ R, panne, einsatz, naechstes });
   const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;top:135px;display:none;max-width:340px;font-size:12px'; zl.id = 'dynzettel'; document.body.appendChild(zl);
@@ -28,6 +28,6 @@
   const dk = document.getElementById('devknoepfe');
   if (dk) { const box = document.createElement('div'); box.style.cssText = 'margin-top:6px;border-top:1px solid #2b2620;padding-top:4px'; box.innerHTML = '<b style="display:block">Verkehrsdynamik (Probe)</b>';
     for (const [txt, f] of [['Panne: Auto vor dir hält 40 s', panne], ['Einsatzwagen: Auto hinter dir', einsatz]]) { const b = document.createElement('button'); b.textContent = txt; b.style.cssText = 'font:inherit;cursor:pointer;padding:2px 6px;margin:2px';
-      b.onclick = () => { f(); zeige(); }; box.appendChild(b); }
+      b.onclick = () => { f(null); zeige(); }; box.appendChild(b); }
     dk.appendChild(box); }
 })();

@@ -1,12 +1,14 @@
 // THE BLOCK – Gegenproben der Prüfung „Verkehrsdynamik“ B3 (Spur B, Ausbau-Lauf 5, 28.11.2026; F65, F68, F72, F73): je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen].
-// Nicht als Gegenprobe (gleichwertig, nachgerechnet 28.11.): „auch über die Kreuzung vorbei“ – die Haltelinien-Regel (25 m) schließt für einen Pkw jeden Fall der Kreuzungs-Regel
-// (fertig 15 m vor dem Ende) schon ein; „Einsatzwagen gibt die Freigabe bei Rot zurück“ – die Freigabe wird jeden Schritt neu vergeben, er fährt trotzdem.
+// Nicht als Gegenprobe (gleichwertig, nachgerechnet 28.11.): „Einsatzwagen gibt die Freigabe bei Rot zurück“ – die Freigabe wird jeden Schritt neu vergeben, er fährt trotzdem;
+// „G14 ohne den Fall Freigabe“ – Freigabe gibt es erst bis 25 m vor der Linie, dort greift schon die Entfernung (50 m), im Bogen sperrt G6.
+// Fassung 3 (zweiter Prüfer B3, Befund 5): „auch über die Kreuzung vorbei“ (V06) ist NICHT gleichwertig – für Pkw deckt die Linie (25 m) sie, für Lkw ohne Kern (bis 12 m) nicht; wieder drin, D3 „lkw“.
 'use strict';
 const START = 'if (s.art !== \'spur\' || a.typ || a.quer || a.vorbeiSpur || a.platz || a.einsatz || a.v > 0.5 || a.warten < VB.warten_s) return;';
 module.exports = [
   ['V01 nie vorbeifahren (Stand vor B3a)', 'verkehr.js', START, 'return;', 'D1,D2,D4'],
-  ['V02 Gegenverkehr nicht geprüft', 'verkehr.js', 'for (const y of gs.autos) { if (y.d > w0 && y.d - y.l < w1) return; if (y.d <= w0 && w0 - y.d < Math.max(y.v, 3) * T + 10) return; if (y.vorbei) return; }', '', 'D2'],
-  ['V03 Anfahrt des Gegenverkehrs nicht gerechnet', 'verkehr.js', 'if (y.d <= w0 && w0 - y.d < Math.max(y.v, 3) * T + 10) return;', '', 'D2'],
+  ['V02 Gegenverkehr nicht geprüft', 'verkehr.js', 'for (const y of gs.autos) { if (y.d > w0 && y.d - y.l < w1) return; if (y.d <= w0 && zuNah(y)) return; if (y.vorbei) return; }', '', 'D2'],
+  ['V03 Anfahrt des Gegenverkehrs nicht gerechnet', 'verkehr.js', 'if (y.d <= w0 && zuNah(y)) return;', '', 'D2,D10'],
+  ['V06 auch über die Kreuzung vorbei', 'verkehr.js', 'kreuzung_m: 15,', 'kreuzung_m: -100,', 'D3'],
   ['V04 auch in der Schlange vorbei', 'verkehr.js', 'if (i >= 2 && s.autos[i - 2].d - s.autos[i - 2].l - x.d < VB.vor_frei_m) return;', '', 'D3'],
   ['V05 auch an der Haltelinie vorbei', 'verkehr.js', ' || s.L.l - x.d < VB.linie_m) return;', ') return;', 'D3'],
   ['V07 Standzeit des Stehenden egal', 'verkehr.js', ' || (x.stand || 0) < VB.steht_s', '', 'D1,D3'],
@@ -17,13 +19,44 @@ module.exports = [
   ['V12 Nachbarspur nicht genutzt', 'verkehr.js', 'for (const sp of R.spuren) { if (Math.abs(sp.i - s.i) !== 1) continue;', 'for (const sp of R.spuren) { if (true) continue;', 'D4'],
   ['V13 Reihenfolge auf der Spur nicht nachgeführt', 'verkehr.js', '        this.sortiere(s);\n', '', 'D2'],
   ['V14 der Stehende bleibt Vordermann', 'verkehr.js', 'if (a.vorbei && seg.autos[j] === a.vorbei.x) j--;', '', 'D1'],
+  // Fassung 3 (zweiter Prüfer B3, Befunde 4, 7–9, 14, 18): je Regel und Zahl
+  ['V15 Lücke egal', 'verkehr.js', 'luecke_m: 12,', 'luecke_m: 1000,', 'D3'],
+  ['V16 Rest 0 s', 'verkehr.js', 'rest_s: 3,', 'rest_s: 0,', 'D10'],
+  ['V17 Gleiten 0,5 s', 'verkehr.js', 'v: 20 / 3.6, gleiten_s: 1.5,', 'v: 20 / 3.6, gleiten_s: 0.5,', 'D10'],
+  ['V18 Zuschlag 0 m', 'verkehr.js', 'ankunft(y, u0, vor) < T + 10 / Math.max(y.v, 3);', 'ankunft(y, u0, vor) < T;', 'D10'],
+  ['V19 zwei zugleich', 'verkehr.js', 'if (s.autos.some(y => y.vorbei)) return;', '', 'D10'],
+  ['V20 auch in Gasse, Kreisel, Bahn', 'verkehr.js', 'if (R.spuren.length > 1 || R.einspurig || R.kreisel || R.tram) return;', 'if (R.spuren.length > 1) return;', 'D10'],
+  ['V21 Einmündung nicht geprüft', 'verkehr.js', "if (w0 < 60 && (gs.rein || []).some(j => {", 'if (false && (gs.rein || []).some(j => {', 'D10'],
+  ['V22 Wartende in der Einmündung nicht gesehen', 'verkehr.js', 'return fs.autos.some(y => y.weg[0] === j && fs.L.l - y.d < VB.einm_m); })) return;', 'return false; })) return;', 'D10'],
+  ['V23 Gegenspur beliebig weit', 'verkehr.js', 'quer_max_m: 5,', 'quer_max_m: 1e9,', 'D10'],
+  ['V24 Entgegenkommende im Vorbeifahren egal', 'verkehr.js', 'if (y.vorbei) return; }', '}', 'D10'],
+  ['V25 Gegenverkehr sieht erst spät', 'verkehr.js', 'if (a.vorbei && a.vorbei.k > 0.3) {', 'if (a.vorbei && a.vorbei.k > 0.95) {', 'D10'],
+  ['V26 Linie 23,1 m', 'verkehr.js', 'linie_m: 25,', 'linie_m: 23.1,', 'D3'],
+  ['V27 Schlange nur bei 3 m', 'verkehr.js', 'vor_frei_m: 20,', 'vor_frei_m: 3,', 'D3'],
+  ['V28 Fenster ohne Länge des Entgegenkommenden', 'verkehr.js', 'if (y.d > w0 && y.d - y.l < w1) return;', 'if (y.d > w0 && y.d < w1) return;', 'D10'],
+  ['V29 Kurven egal', 'verkehr.js', 'krumm_m: 0.5,', 'krumm_m: 1e9,', 'D10'],
+  ['V30 Gegenverkehr am Bus schnell', 'verkehr.js', 'gegen_v: 20 / 3.6,', 'gegen_v: 99,', 'D10'],
+  ['V31 auch an Pannen langsam', 'verkehr.js', "if (b.typ !== 'bus' || b.v >= 0.3) continue;", 'if (b.v >= 0.3) continue;', 'D10'],
+  ['V32 Gegenverkehr aus dem Bogen davor nicht gesehen', 'verkehr.js', "if (bs.autos.some(y => zuNah(y, 0, bs.L.l - y.d)) || fs.autos.some(y => y.weg[0] === j && zuNah(y, 0, fs.L.l - y.d + bs.L.l))) return; }", '}', 'D2,D10'],
+  ['V33 kein Abbruch beim Ausscheren', 'verkehr.js', "if (o.phase === 'raus' && xda && a.d < x.d - x.l - 1 && this.gegenNah(a, s, o))", 'if (false)', 'D10'],
+  ['V34 Überholer gilt als Vordermann (Auffahren)', 'verkehr.js', 'while (j >= 0 && ((seg.autos[j].vorbei && seg.autos[j].vorbei.x === a) || (a.platz && a.platz.wegen === seg.autos[j]))) j--;', '', 'D1,D5,D10'],
   // ---------- B3b Einsatzwagen ----------
   ['Z01 niemand macht Platz', 'verkehr.js', "if (!c.platz && sg.art === 'spur') {", 'if (false) {', 'D5'],
   ['Z02 nur 0,5 m nach rechts', 'verkehr.js', 'rechts_m: 1.4,', 'rechts_m: 0.5,', 'D5'],
   ['Z03 Einsatzwagen hält bei Rot wie alle', 'verkehr.js', 'if (this.phasen[b.knoten] && !a.einsatz) {', 'if (this.phasen[b.knoten]) {', 'D6'],
   ['Z04 kein Vorrang am Knoten (G14 fehlt)', 'verkehr.js', 'if (!a.einsatz && this.einsatzDa) for', 'if (false) for', 'D6'],
   ['Z05 Fahrt bei Rot als normales Rot gezählt', 'verkehr.js', 'if (a.einsatz) this.z.einsatz_rot = (this.z.einsatz_rot || 0) + 1; else this.z.rot_gefahren++;', 'this.z.rot_gefahren++;', 'D6'],
-  ['Z06 Einsatzwagen sieht Stehende als Vordermann', 'verkehr.js', 'if (a.einsatz) while (j >= 0 && seg.autos[j].platz && seg.autos[j].platz.wegen === a && seg.autos[j].platz.k > 0.6) j--;', '', 'D5'],
+  ['Z06 Einsatzwagen sieht Stehende als Vordermann', 'verkehr.js', 'if (a.einsatz) while (j >= 0 && seg.autos[j].platz && seg.autos[j].platz.wegen === a && this.platzReicht(seg.autos[j], a)) j--;', '', 'D5'],
+  ['Z09 links nur 0,4 m', 'verkehr.js', 'links_m: 0.8,', 'links_m: 0.4,', 'D5'],
+  ['Z10 erst 30 m danach zurück', 'verkehr.js', 'vorrang_m: 50, vorbei_m: 2,', 'vorrang_m: 50, vorbei_m: 30,', 'D5'],
+  ['Z11 Vorrang nur an der Ampel (G8 gilt)', 'verkehr.js', 'if (tx < ich && !a.einsatz)', 'if (tx < ich)', 'D11'],
+  ['Z12 Kreuzung frei gilt nicht für ihn', 'verkehr.js', 'if (!frei_ && echt && ziel.L.l', 'if (!a.einsatz && !frei_ && echt && ziel.L.l', 'D11'],
+  ['Z13 Platz rechts nicht geprüft', 'verkehr.js', 'return { m: Math.max(0, m), nach }; }', 'return { m: EZ.rechts_m, nach }; }', 'D11'],
+  ['Z14 Geparkte nicht gesehen', 'verkehr.js', "for (const p of this.park.get(sg.r) || []) { if (!this.belegt.has(p.id)) continue;", 'for (const p of []) {', 'D11'],
+  ['Z15 Nachbarspur nicht gesehen', 'verkehr.js', 'if (o.q < 0.5 || o.q > 4.5) continue; nach = ts.id;', 'continue;', 'D11'],
+  ['Z16 hält, auch wenn der Platz nicht reicht', 'verkehr.js', 'if (a.platz && a.platz.seg === a.seg && this.platzReicht(a, a.platz.wegen, true))', 'if (a.platz && a.platz.seg === a.seg)', 'D11'],
+  ['Z17 Vorrang nur auf der letzten Linie', 'verkehr.js', 'const i = e.weg.indexOf(j); if (i < 0 || i > 2) continue;', 'const i = e.weg.indexOf(j); if (i !== 0) continue;', 'D11'],
+  ['Z18 Ausweichende sind für die Nachbarspur unsichtbar', 'verkehr.js', 'if (c.platz && c.platz.nach && c.platz.m * c.platz.k > 0.3)', 'if (false)', 'D11'],
   ['Z07 Einsatzwagen weicht nicht nach links aus', 'verkehr.js', 'links_m: 0.8,', 'links_m: 0,', 'D5'],
   ['Z08 Reihenfolge auf der Spur des Einsatzwagens nicht nachgeführt', 'verkehr.js', "for (const e of this.autos) if (e.einsatz) { const sg = this.seg.get(e.seg); if (sg.art === 'spur') this.sortiere(sg); }", '', 'D5'],
   // ---------- B3c Fahrstile, B3d Abfluss ----------
@@ -37,4 +70,11 @@ module.exports = [
   ['F09 Ungeduld für alle ab 25 s (Stand vor B3c)', 'verkehr.js', 'const geduld = a.warten > (STIL[a.fahrstil] || STIL.normal).geduld_s ? 0.6 : 1.0;', 'const geduld = a.warten > 25 ? 0.6 : 1.0;', 'D7'],
   ['F10 Ungeduld ohne Wirkung', 'verkehr.js', '.geduld_s ? 0.6 : 1.0;', '.geduld_s ? 1.0 : 1.0;', 'D7'],
   ['F06 Pulk auch hinter Stehenden', 'verkehr.js', 'const pulk = x => x.v > PULK_V &&', 'const pulk = x => x.v >= 0 &&', 'D8'],
+  ['F11 Anfahren vorsichtig 1,35 / forsch 1,45', 'verkehr.js', 'vorsichtig: { T: 1.6, a: 1.2,', 'vorsichtig: { T: 1.6, a: 1.35,', 'D7'],
+  ['F12 forsch ab 15,9 s ungeduldig', 'verkehr.js', 'forsch: { T: 1.0, a: 1.8, geduld_s: 15 }', 'forsch: { T: 1.0, a: 1.8, geduld_s: 15.9 }', 'D7'],
+  ['F13 Pulk schon ab 0,31 m/s', 'verkehr.js', 'const PULK_V = 2.0;', 'const PULK_V = 0.31;', 'D12'],
+  ['F14 Pulk ohne Platz in der Ausfahrt', 'verkehr.js', 'const pulkPlatz = im_ > 0 && rest_ >= 0,', 'const pulkPlatz = true,', 'D12'],
+  ['F15 Pulk aus jeder Spur', 'verkehr.js', "(x.her[0] === seg.id || x.her[0] === 'B' + bid)", 'true', 'D12'],
+  ['F16 Pulk-Platz ohne Bogen', 'verkehr.js', "for (const x of this.seg.get('B' + bid).autos) { if (!pulk(x)) { rest_ = -1; break; } rest_ -= x.l + IDM.s0; im_++; }", '', 'D12'],
+  ['B01 Nachbarbogen: auch wer hinter mir ist, gilt als Vordermann', 'verkehr.js', 'if (x.d - x.l < 12 && basis + x.d > 0.5) {', 'if (x.d - x.l < 12) {', 'D13'],
 ];

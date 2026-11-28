@@ -54,5 +54,24 @@ Jeder Befund ist ein Fehler. Eigene Varianten und Rechnungen des Prüfers unter 
 
 Nicht geprüft: V1–V13, W2, W3, W6; die 25 Gegenproben (außer T05); Ladetest, Pflichtprüfungen; Taxi/Lieferwagen im Lauf; A7; Bild im Motor.
 
-## Behebung (Lauf 5)
-Wird beim Beheben fortgeschrieben.
+## Behebung (Lauf 5, Commit 649a9b1 und folgende; nachgetragen 28.11., 19:2x)
+| Befund | Behebung | Beleg |
+|---|---|---|
+| 1, 2 | W19 Fassung 2: Sattelzug 12 m nach Katalog, Frage an den Projektinhaber (16,5 m?); `PARK_MAX` 5,0 m aus dem gemessenen Platzabstand 5,40 m | `wahlen-b.md` |
+| 3 | W18 Fassung 2: Dämpfung als Wahl ohne Messung, „Stau ohne Grund“ gestrichen | `wahlen-b.md` |
+| 4, 8 | Zone genau am Punkt (W21), Raster entfernt | `wagentypen.js` `zonen()`, W1 Punkte auf allen Spuren |
+| 5 | Gegenproben B2 gelaufen: 29 von 31 rot – **offen:** T08 „lädt nicht“ (Stelle prüfen), T20 „Platz beim Erzeugen für 4,5 m“ grün | `b2-gegenproben.txt` (Arbeitskopie vor B3) |
+| 6, 22–24 | Sprungpunkt-Texte aus den Daten (Plätze, Längen, Straßenklassen, Modelle der Zone, Ring der Blase) | `welt3.py` Block B2 |
+| 7, 18 | lange Wagen ohne Ziel nur in große Straßen (`rausFuer`, auch beim Umplanen); W3 prüft Fahrten ohne Ziel | `verkehr.js`, `k3-wagentypen.cjs` W3 |
+| 9 | kein Parkziel über `PARK_MAX` | `verkehr.js` `fahrt()`, W3 |
+| 10, 17 | neue Wagen nur mit dem Heck auf der Spur (`pos ≥ Länge`), W3 prüft d ≥ l | `verkehr.js` Blase, W3 |
+| 11 | W12 Fassung 2 (Text nach dem Kern) | `wahlen-b.md` |
+| 12, 13 | Text „nicht Bus, Bahn, Ruf-Taxi, Lieferwagen“; W17 Fassung 2 | `welt3.py`, `wahlen-b.md` |
+| 14–16 | W4 Band je Wagen; W1 jede Stunde, Punkte auf allen Spuren | `k3-wagentypen.cjs` |
+| 19 | V15: Festfahren bei Grün, 60 m vor Rot, Abbau beim Rollen | `k3-verkehr-b1.cjs` V15 |
+| 20 | V14 a4 40 s | `k3-verkehr-b1.cjs` V14 |
+| 21 | Ladetest B2 mit Würfen am Ort (Modelle der Zone) | `k3-wagentypen-welt.cjs` |
+| 25 | **offen:** B1a–B1c-Texte nicht erneut gelesen | – |
+| m01–m06, m09 | als Gegenproben E12–E14, T29–T34 gefasst, rot | Commit 649a9b1 |
+| m07, m11, m13 | **nicht nachgeprüft** in Lauf 5 | – |
+Dazu: Gegenproben B1 im vollen Modus (Teilmenge 33): 29 rot, **grün geblieben C10, C11, C12 (Heck beim Spurwechsel), D27 (Parkverbot nur Wohnstraßen)** – offen (`b1e-gegenproben-voll.txt`).

@@ -901,7 +901,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         if _halt: break
     _DY = ('Verkehr, Spur B, Paket B3: Wer hinter einem stehenden Wagen wartet, der nicht in einer Schlange steht (Bus am Halt, Panne), fährt vorbei – über die zweite Spur seiner Richtung oder über die Gegenspur, '
            'wenn sie frei ist, höchstens 20 km/h (StVO § 20: „nur vorsichtig vorbeifahren“); nie in einer Schlange, an der Haltelinie oder bis 15 m vor der Kreuzung. Gemessen in gebauten Straßen, nicht an der Karte '
-           '(art/karte3/ausbau-b/b3-test.txt, D1–D4). Entwickler-Menü (H) → „Verkehrsdynamik (Probe)“: „Panne: Auto vor dir hält 40 s“ und „Einsatzwagen: Auto hinter dir“ – vor einem Einsatzwagen fahren die Autos rechts ran, '
+           '(art/karte3/ausbau-b/b3-test.txt, D1–D4). Entwickler-Menü (H) → „Verkehrsdynamik (Probe)“: „Panne: Auto vor dir hält 40 s“ und „Einsatzwagen: Auto hinter dir“ – vor einem Einsatzwagen fahren die Autos rechts ran, wenn rechts Platz ist (sonst fahren sie weiter, und er folgt), '
            'er fährt links vorbei und an der Kreuzung auch bei Rot, wenn frei (StVO § 38: „sofort freie Bahn zu schaffen“; D5, D6). Jedes Auto hat einen Fahrstil: vorsichtig, normal oder forsch (Abstand, Anfahren, Geduld; D7). ')
     _DF = ('Blaulicht und Horn zeichnet und spielt der Motor nicht (gesperrt): wo der Einsatzwagen ist, zeigt nur der Zettel. Den Einsatzwagen setzt später die Polizei (B5). '
            'Beim Vorbeifahren über die Gegenspur liegt der Wagen um einen festen Versatz neben seiner Spur – in Kurven nicht genau auf der Gegenspur (Bauzettel, Grenzen).')
@@ -909,7 +909,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         _li, _h, _r = _halt; _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
         _ab_dy.append(dict(n='Test: Verkehr B – Autos fahren am haltenden Bus vorbei', x=round(_h['sx'] - _dx / _ln * 25, 1), z=round(_h['sy'] - _dy / _ln * 25, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_DY + 'Hier: Halt %s der %s (%s), eine Spur je Richtung; du stehst 25 m davor auf dem Gehweg und schaust in Fahrtrichtung. Auf den Bus warten (alle 2 echten Minuten) oder mit „Panne“ ein Auto anhalten. '
-                 'Worauf achten: Wer hinter dem Bus steht, wartet rund 3 s, schert dann aus, wenn die Gegenspur frei ist, fährt langsam vorbei und schert vor dem Bus wieder ein; kommt Gegenverkehr, wartet er; '
+                 'Worauf achten: Steht der Bus 3 s, schert wer dahinter wartet aus, wenn die Gegenspur frei ist, fährt langsam vorbei und schert vor dem Bus wieder ein; der Gegenverkehr fährt am haltenden Bus langsam; kommt Gegenverkehr, wartet er; '
                  'keiner fährt in einen Entgegenkommenden.' % (_h['id'], _li['name'].split(' (')[0], _h.get('strasse', '')),
             fehlt=_DF))
     _ab_dy.append(dict(n='Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
