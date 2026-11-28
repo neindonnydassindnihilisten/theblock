@@ -26687,6 +26687,24 @@
    "anforderungen": [],
    "gelesen": {},
    "vorab": {}
+  },
+  {
+   "id": "2026-11-28-1619-ausbau-b",
+   "zeit": "2026-11-28 16:19",
+   "eingetragen": "28.11.2026, 16:19",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 5 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11., 13:3x). Lauf 4 endete vorzeitig nach dem zweiten Prüfer B1b–B1d (19 Befunde, Sperre „läuft“, Herzschlag 28.11., 14:07). Dieser Lauf behebt die Befunde (B1e), schließt B1 ab und beginnt danach B2 Wagentypen im Verkehr, B3 Verkehrsdynamik, B4 Passanten reagieren auf Autos und Unfälle.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung der Aufträge 2026-11-27-1655-, 2026-11-27-2049-, 2026-11-28-0158- und 2026-11-28-1335-ausbau-b. Wahlen (kippbar, „entschieden nach Vorschlag, 27.–29.11., kippbar“) in wahlen-b.md. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Was nicht fertig wird, bleibt offen und steht im Kurzstand.",
+   "status": "offen",
+   "anforderungen": [],
+   "gelesen": {},
+   "vorab": {}
   }
  ]
 }
