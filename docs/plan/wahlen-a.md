@@ -98,3 +98,11 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln i
 - **Verkaufen und das Fach benutzen geht auch als Gesuchter; nur der Kauf ist gesperrt.** Grund: der Bauzettel sperrt nur den Kauf; das Fach ist ein Versteck (gerade auf der Flucht nützlich) – Frage an den Projektinhaber (Befund 10 des zweiten Prüfers).
 - **Polizei II bekommt die eigenen Wohnungen über einen Haken `o.unterschlupfe`** (markierte Stelle in `polizei2.js`), nicht über ihre Daten. Grund: Besitz gehört dem Kern Immobilien (eine Wahrheit).
 - **Daten `k3im` nur in der Probe-Spieldatei der Spur**; der Ladetest vergleicht sie mit `art/karte3/immobilien-daten.json` statt mit der Probe Gamedesign. Grund: die Gamedesign-Probe bleibt unberührt.
+
+## Lauf 5 – Paket A5b Immobilien: Mietshaus (28.11.2026; Bauzettel `bauzettel-immobilien-ab.md` Abschnitt 6)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
+- **14 Mietshäuser, 2 je Viertel, ab 10 Bewohnern**; Preis **12 Jahresmieten** aus `miete_hh` der Wirtschaft (eine Wahrheit, die Daten tragen keinen Preis). Für 1996 nicht nachgelesen.
+- **Miete monatlich**, wie die Haushalte sie heute zahlen (dieselbe Zahlung, anderes Ziel) – nicht „je Spielstunde“ wie im alten Spiel. Grund: eine Wahrheit; gemessen: alle Töpfe außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich wie ohne Besitz. Frage an den Projektinhaber: ein Spielmonat sind 30 Spieltage (rund 24 echte Stunden) – zu selten?
+- **Miete zuerst, dann die übrigen Kosten** des Haushalts (Reihenfolge wie bisher in `haus_monat`); ein knapper Haushalt zahlt, was er hat, der Rest zählt als unbezahlt.
+- **Benannte, die im Haus wohnen, zahlen ihre eigene Miete weiter nach auswärts** (nicht ins Mietfach; der Preis zählt sie nicht mit). Grund: ihre Miete läuft über einen anderen Weg (`benannte_kosten`), der die Haus-Kennung nicht trägt – Frage an den Projektinhaber (Befund 1 des zweiten Prüfers: 14 Benannte, 2 793 DM im Monat).
+- **Verkauf aus dem Topf der Bewohner, gekürzt, wenn er zu wenig hat.** Gemessen (zweiter Prüfer): wer alle 14 Häuser kauft und nach 40 Tagen verkauft, bekommt 58 % weniger, weil der Kaufpreis über die Löhne aus der Stadt fließt. Nicht verstellt – Frage an den Projektinhaber (Käufer von auswärts?).

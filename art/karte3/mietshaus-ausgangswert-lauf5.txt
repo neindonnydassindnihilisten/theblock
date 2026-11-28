@@ -1,0 +1,3 @@
+Ausgangswert M7 am Kern vor der Berichtigung (Lauf 5, nach dem zweiten Prüfer A5b):
+  ROT  Haus ohne Haus der Wirtschaft → „kein_sauberes“ statt „nicht_moeglich“
+  grün übrige M7-Fälle (Lückenfälle für die Fehlervarianten des Prüfers: Gewahrsam/Stufe 2/Bargeld zuerst beim Kauf, Nähe/Gewahrsam/Wagen/Schwarzgeld/Erlös/Kürzung beim Verkauf, knappe Haushalte, Kauf nach dem ersten Monatswechsel, Zustand)

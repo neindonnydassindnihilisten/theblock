@@ -25,7 +25,7 @@
       this.haeuser = new Map(((o.daten && o.daten.haeuser) || []).map(x => [x.id, { id: x.id, haus: x.haus, viertel: x.viertel, s: x.s, x: x.x, y: x.y, eigen: false, gezahlt_pf: 0 }]));
       this.vermietet = new Map();   // Kennung des Hauses in der Wirtschaft → Mietfach
       this.welt = null; this.zuletzt = null; this.nr = 0;
-      this.z = { gekauft: 0, verkauft: 0, kauf_pf: 0, verkauf_pf: 0, gekuerzt_pf: 0, abgewiesen: 0 };
+      this.z = { gekauft: 0, verkauft: 0, kauf_pf: 0, verkauf_pf: 0, gekuerzt_pf: 0, abgewiesen: 0, abgeholt_pf: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     _nein(grund) { this.z.abgewiesen++; return { ok: false, grund }; }
@@ -93,7 +93,8 @@
       const X = this._vor(id, false, this.haeuser); if (!X.id) return X;
       if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
       const P = this.preis_haus(id), B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausBar = Math.min(P, B ? B.s : 0);
-      if (!(P > 0) || ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
+      if (!(P > 0)) return this._nein('nicht_moeglich');   // ein Haus, das die Wirtschaft nicht kennt (zweiter Prüfer A5b)
+      if (ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
       const pid = this.w.pool.id;
       if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
       if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }
@@ -115,7 +116,7 @@
       const X = this._vor(id, true, this.haeuser); if (!X.id) return X;
       const F = this.g.stand(this.mietfach(id)), b = F ? F.s + F.w : 0; if (!(b > 0)) return this._nein('leer');
       if (!this.g.buche(this.mietfach(id), 'sp:bar', b, 'miete', { wie: 'schwarz_zuerst' })) return this._nein('leer');
-      this.z.abgeholt_pf = (this.z.abgeholt_pf || 0) + b; this.zuletzt = { nr: ++this.nr, was: 'miete', id, pf: b };
+      this.z.abgeholt_pf += b; this.zuletzt = { nr: ++this.nr, was: 'miete', id, pf: b };
       return { ok: true, id, pf: b };
     }
     // für die Wirtschaft (Haken vermieter): wohin die Miete eines Hauses geht – das Mietfach, wenn es dem Spieler gehört, sonst null (nach auswärts)

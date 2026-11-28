@@ -10,7 +10,7 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json'), ID = lies('art/karte3/immobilien-daten.json'), GW = lies('art/karte3/gehwege.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['M1 Daten', 'M2 Kaufen', 'M3 Miete', 'M4 Abholen', 'M5 Verkaufen', 'M6 Langlauf'];
+const PRUEF = ['M1 Daten', 'M2 Kaufen', 'M3 Miete', 'M4 Abholen', 'M5 Verkaufen', 'M6 Langlauf', 'M7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
 const SOLL = { je_viertel: 2, viertel: 7, min_b: 10, jahre: 12, nah_m: 5, verkauf: 0.60, miete_kopf: 285, faktor: { arm: 0.85, einfach: 1, wohlhabend: 1.6 } };
 const ZEIG = process.env.ALLE ? 99 : 8;
@@ -121,6 +121,39 @@ let m3 = '';
   T.W.laufe(2 * TAB.monat_tage * TAG); const a3 = st(g, T.k.mietfach(A.id)); if (a3 !== 3 * miete(A)) f.push(A.id + ' nach 3 Monaten ' + a3 + ' statt ' + 3 * miete(A));
   if (!nul(g.pruefe()) || !nul(T.w.pruefe()) || !nul(T.k.pruefe())) f.push('Prüfungen');
   pruef(PRUEF[5], !f.length, '3 Monate: ' + A.id + ' ' + a3 / 100 + ' DM Miete; ' + B.id + ' (Haushalt ohne Geld im ersten Monat) ' + b / 100 + ' DM' + fehlerAus(f));
+}
+
+// ---------- M7 Lücken nach dem zweiten Prüfer (Lauf 5) ----------
+{
+  const f = [], beleg = [], M2 = HS.find(h => h.id !== M1.id && h.s === 'einfach'), P = SOLL.jahre * 12 * miete(M1);
+  const toepfe = g => { const r = []; for (const [id, t] of g.t) r.push(id, t.s, t.w); return r.join(','); };
+  const ohneBuchung = (T, name, fn, soll) => { const a = toepfe(T.g); let r; try { r = fn(); } catch (e) { r = { ok: false, grund: 'Abbruch ' + e.message }; } erwarte(f, name, r, soll); if (toepfe(T.g) !== a) f.push(name + ': abgelehnt, aber gebucht'); };
+  // Kauf: Gewahrsam, Stufe 2, Bargeld zuerst; ein Haus, das die Wirtschaft nicht kennt
+  { const T = welt(), g = T.g; an(T.W, M1); T.zs.gewahrsam = true; ohneBuchung(T, 'Hauskauf im Gewahrsam', () => T.k.kaufe_haus(M1.id), 'gewahrsam'); T.zs.gewahrsam = false;
+    T.zs.stufe = 2; ohneBuchung(T, 'Hauskauf bei Stufe 2', () => T.k.kaufe_haus(M1.id), 'gesucht'); T.zs.stufe = 0;
+    g.schoepfe('sp:bar', pf(100000), 's', 'entwickler'); const bs = bar(g).s, k0 = konto(g), r = T.k.kaufe_haus(M1.id); if (!r.ok || bar(g).s !== 0 || k0 - konto(g) !== P - bs) f.push('Bargeld zuerst: ' + JSON.stringify([r, bar(g), k0 - konto(g)]));
+    const T2 = welt(); T2.k.haeuser.set('MX', { id: 'MX', haus: 'GXX', viertel: 'x', s: 'einfach', x: 0, y: 0, eigen: false, gezahlt_pf: 0 }); T2.W.spieler = { x: 0, y: 0, blick: 0 }; ohneBuchung(T2, 'Haus ohne Haus der Wirtschaft', () => T2.k.kaufe_haus('MX'), 'nicht_moeglich'); }
+  // Verkauf: Nähe, Gewahrsam, Wagen, Schwarzgeld im Mietfach – keine Buchung; der Erlös kommt aus dem Topf der Bewohner; ist der Topf knapp, wird gekürzt
+  { const T = welt(), g = T.g, pid = T.w.pool.id; an(T.W, M1); T.k.kaufe_haus(M1.id); const F = T.k.mietfach(M1.id);
+    T.W.spieler = { x: M1.x + 300, y: M1.y, blick: 0 }; ohneBuchung(T, 'Verkauf aus 300 m', () => T.k.verkaufe_haus(M1.id), 'zu_weit'); if (T.k.haus_hier()) f.push('haus_hier aus 300 m'); an(T.W, M1); if (!T.k.haus_hier() || T.k.haus_hier().id !== M1.id) f.push('haus_hier an der Tür');
+    T.zs.gewahrsam = true; ohneBuchung(T, 'Verkauf im Gewahrsam', () => T.k.verkaufe_haus(M1.id), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; ohneBuchung(T, 'Verkauf im Wagen', () => T.k.verkaufe_haus(M1.id), 'unterwegs'); T.zs.unterwegs = false;
+    g.schoepfe(F, 100, 'w', 'entwickler'); ohneBuchung(T, 'Verkauf mit Schwarzgeld im Mietfach', () => T.k.verkaufe_haus(M1.id), 'fach_nicht_leer'); T.k.miete_abholen(M1.id);
+    const p0 = g.stand(pid).s, k0 = konto(g), v = T.k.verkaufe_haus(M1.id); if (!v.ok || p0 - g.stand(pid).s !== Math.round(P * SOLL.verkauf) || konto(g) - k0 !== Math.round(P * SOLL.verkauf)) f.push('Erlös aus dem Topf der Bewohner: Topf −' + (p0 - g.stand(pid).s) + ', Konto +' + (konto(g) - k0));
+    an(T.W, M1); T.k.kaufe_haus(M1.id); const s0 = g.stand(pid).s; g.vernichte(pid, s0 - pf(1000), 'entwickler', { wie: 'nur_sauber' }); const k1 = konto(g), v2 = T.k.verkaufe_haus(M1.id);
+    if (!v2.ok || konto(g) - k1 !== pf(1000) || v2.gekuerzt_pf !== Math.round(P * SOLL.verkauf) - pf(1000)) f.push('knapper Topf: ' + JSON.stringify(v2) + ', Konto +' + (konto(g) - k1));
+    { const X = T.k.haeuser.get(M2.id); T.k.vermietet.set(X.haus, 'x'); const q = T.k.pruefe(); T.k.vermietet.delete(X.haus); if (nul(q)) f.push('pruefe sieht Vermietung ohne Besitz nicht'); }
+    beleg.push('Ablehnungen buchen nichts, Erlös aus dem Topf der Bewohner, Kürzung'); }
+  // Miete knapp: Einkommen = Monatsmiete (Topf vorher leer) → die Miete kommt vor den übrigen Kosten ganz; Einkommen = halbe Miete → die halbe Miete ins Mietfach
+  { const knapp = anteil => { const T = welt(), g = T.g; an(T.W, M1); T.k.kaufe_haus(M1.id); T.W.spieler = { x: 0, y: 0, blick: 0 }; const H = T.w.haeuser.find(x => x.id === M1.haus), K = g.stand(H.topf); g.vernichte(H.topf, K.s + K.w, 'entwickler');
+      const r = T.w.miete_hh(H), e0 = T.w.einkommen_hh.bind(T.w); T.w.einkommen_hh = X => (X === H ? Math.round(r * anteil) : e0(X)); T.w.poolAnteil = 0; T.W.laufe(TAB.monat_tage * TAG); return [st(g, T.k.mietfach(M1.id)), Math.round(r * anteil)]; };
+    const [a, ra] = knapp(1), [b, rb] = knapp(0.5); if (a !== ra) f.push('Einkommen = Miete: Mietfach ' + a + ' statt ' + ra + ' (Miete vor den übrigen Kosten)'); if (b !== rb) f.push('halbe Miete: Mietfach ' + b + ' statt ' + rb); beleg.push('knappe Haushalte zahlen, was sie haben, Miete zuerst'); }
+  // Kauf nach dem ersten Monatswechsel: am nächsten Monatswechsel genau eine Miete
+  { const T = welt(), mt = TAB.monat_tage; T.W.laufe((mt + 15) * TAG - (T.W.uhr.t - TAG - 10 * 3600)); an(T.W, M1); const r = T.k.kaufe_haus(M1.id); T.W.spieler = { x: 0, y: 0, blick: 0 }; T.W.laufe(10 * TAG); const a = st(T.g, T.k.mietfach(M1.id)); T.W.laufe(10 * TAG); const b = st(T.g, T.k.mietfach(M1.id));
+    if (!r.ok || a !== 0 || b !== miete(M1)) f.push('Kauf am Tag ' + (mt + 16) + ': Mietfach nach 10 / 20 Tagen ' + a + ' / ' + b + ' statt 0 / ' + miete(M1)); }
+  // Zustand des Kerns: sieht, welches Haus gekauft ist, und den Inhalt des Mietfachs (gleiche Zähler)
+  { const zs = (X, b) => { const T = welt(); an(T.W, X); T.k.kaufe_haus(X.id); if (b) T.g.schoepfe(T.k.mietfach(X.id), b, 's', 'entwickler'); return JSON.stringify(T.k.zustand()); };
+    if (zs(M1, 0) === zs(M2, 0)) f.push('Zustand unterscheidet das gekaufte Haus nicht'); if (zs(M1, 100) === zs(M1, 200)) f.push('Zustand unterscheidet das Mietfach nicht'); }
+  pruef(PRUEF[6], !f.length, beleg.join('; ') + fehlerAus(f));
 }
 
 const gruen = erg.filter(e => e.ok).length;
