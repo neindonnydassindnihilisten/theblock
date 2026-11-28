@@ -1,0 +1,14 @@
+✔ GL1 Labor in der Gesamtwelt
+✔ GL2 Festnahme und Gewahrsam
+✔ GL3 Fahndung der echten Polizei
+✔ GL4 im eigenen Auto und als Fahrgast
+✔ GL5 Verkauf und Unterschlupf
+✔ GL6 Gleichlauf und unberührt
+  rot GL1 Labor meldet sich nicht an – 5 von 6 (rot: GL1)
+  rot GL2 Gewahrsam nicht verbunden – 5 von 6 (rot: GL2)
+  rot GL3 Fahndung nicht verbunden – 5 von 6 (rot: GL3)
+  rot GL4 Auto zählt nicht – 5 von 6 (rot: GL4)
+  rot GL4 nur das Auto zählt – 5 von 6 (rot: GL4)
+  rot GL5 eigene Wohnungsliste statt der Immobilien der Welt – 1 von 6 (rot: GL1 GL2 GL3 GL4 GL5)
+  rot GL1 eigene Tasche statt der Ware der Welt – 4 von 6 (rot: GL1 GL2)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 7 von 7

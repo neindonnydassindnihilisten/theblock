@@ -315,7 +315,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           __sprung(i); __schritt(0.05, 6); const X = im.hier(); aus.hier = X && X.id; aus.schicht = X && X.s; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' ');
           if (!X) return aus;
           eval(kKonto); eval(kKauf); aus.eigen = im.eigen(X.id); eval(kBar); const b0 = g.stand('sp:bar'), v0 = b0.s + b0.w; eval(kEin); aus.ein = A.a6b.meldung(); const b1 = g.stand('sp:bar'); aus.kosten = v0 - b1.s - b1.w;
-          aus.labor = la.labor(X.id) && la.labor(X.id).wohnung; eval(kVor); __schritt(0.05, 2); eval(kVor); __schritt(0.05, 2); aus.lager = la.lager(); const t0 = wa.in_tasche(); eval(kAb); aus.ab = A.a6b.meldung(); aus.tasche = wa.in_tasche() - t0;
+          aus.labor = la.labor(X.id) && la.labor(X.id).wohnung; eval(kVor); __schritt(0.05, 2); eval(kVor); __schritt(0.05, 2); aus.lager = la.lager(X.id); const t0 = wa.in_tasche(); eval(kAb); aus.ab = A.a6b.meldung(); aus.tasche = wa.in_tasche() - t0;
           window.__ausbauA6bZeichne(); const z = document.getElementById('laborzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#laborzettel').length;
           eval(kVerk); __schritt(0.05, 2); aus.verk = A.a5.meldung(); aus.nach = la.labor(X.id); aus.geld = g.pruefe(); aus.pruefe = la.pruefe(); return aus; },
           [pl[0], knopf('200 000 DM sauber aufs Konto (Entwickler)'), knopf('Wohnung kaufen'), knopf('50 000 DM bar (Entwickler)'), knopf('Labor einrichten (Wohnung hier)'), knopf('1 Spielstunde vorspulen'), knopf('Labor abholen'), knopf('Wohnung verkaufen (60 %)')]);

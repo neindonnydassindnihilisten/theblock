@@ -27235,8 +27235,24 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A6 „Labor“; erfahrungen.md 10 („Labore (eigene Immobilie) stellen eine Sorte selbst her“) und 11 (Labor: eine Sorte, bis 12 auf Lager, nur in armen und einfachen Vierteln). Zahlen nach Vorschlag, kippbar. Namen, Aussehen, Einrichten der Wohnung: nicht in diesem Paket.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst mit Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    }
+   ],
+   "fehlt": "Lauf 7 endete nach Kern Fassung 1 und Prüfung 7/7 ohne Sperre frei; Gegenproben, Gesamtwelt, Probe, Ladetest, zweiter Prüfer und Kern Fassung 2 in Lauf 8 (2026-11-28-2309-ausbau-a)."
   },
   {
    "id": "2026-11-28-2309-ausbau-a",
@@ -27250,8 +27266,182 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A6 „Labor“; erfahrungen.md 10 („Labore (eigene Immobilie) stellen eine Sorte selbst her“) und 11 (Labor: eine Sorte, bis 12 auf Lager, nur in armen und einfachen Vierteln). Zahlen nach Vorschlag, kippbar. Namen, Aussehen, Einrichten der Wohnung: nicht in diesem Paket.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gesamtwelt zuerst mit Ausgangswert am Zusammenbau ohne Labor",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-gesamt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 6 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel mit Quellen, Annahmen, Verbindungsplan und Befunden des zweiten Prüfers (A6b)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ware-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "### Befunde des zweiten Prüfers (A6b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kern Labor Fassung 2 (ein Labor je Wohnung, Verkaufs-Zähler)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/labor.js",
+       "enthaelt": [
+        "Fassung 2",
+        "verkauft_n",
+        "labore = new Map()"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Verkaufs-Zähler in den Immobilien (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/immobilien.js",
+       "enthaelt": [
+        "AUSBAU-A (Paket A6b, Lauf 8)",
+        "X.verkauft_n = (X.verkauft_n || 0) + 1;"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test mit Gegenproben (voller Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-test.txt",
+       "enthaelt": [
+        "Gegenproben 56 von 60"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gegenproben nach den Lücken-Fällen einzeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "Damit 59 von 59"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Gesamtwelt mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 7 von 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkt in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A6b – Labor in der eigenen Wohnung",
+        "laborzettel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ladetest der Probe der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf8.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Lehren LA17, LA18",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA17",
+        "LA18"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: art/karte3/immobilien-daten.json (21 Wohnungen: arm 6, einfach 14, wohlhabend 1 – gezählt), daten/preise.json immo.labor.kauf 45 000 (Preis des Labor-Hauses), erfahrung-altes-spiel.json IMMO.labor (cap 12; max 1 = höchste Schicht, nachgelesen in alt/src/62-street.js c<=d.max), altes Spiel 1 Portion je Spielstunde.",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen und Tabelle Abschnitt 7) an den Daten geprüft; zwei Umdeutungen als „umgedeutet (A)“ gekennzeichnet (Preis und Schicht des Labor-Hauses auf die Einrichtung in der Wohnung).",
+    "f3": "Ursachen an ihrer Stelle: Verkauf als Zähler statt Zustand (LA7, LA17), Abstand und Fahndung aus den Immobilien gelesen statt kopiert (eine Wahrheit); Prüfungslücken durch Fälle geschlossen, keine Grenze verschoben (F56).",
+    "f4": "test/k3-labor.cjs (Lauf 7, vor dem Kern, Ausgangswert „Kern fehlt“), test/k3-labor-gesamt.cjs vor der Verknüpfung (Ausgangswert 0/6), Gegenproben als Mutationen (59), Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Zettel „Labor“ rechts in der Probe-Spieldatei der Spur; Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“ im Ladetest über die Knöpfe abgegangen (kaufen, einrichten, 2 × 1 Spielstunde, abholen 2 Stück, verkaufen).",
+    "f6": "Kleinster Schritt: neuer Kern labor.js, einlege in ware.js, Verkaufs-Zähler in immobilien.js, Verknüpfung in gesamt.js, Block in der Probe der Spur; nicht angefasst: Hauptspieldatei (byte-gleich geprüft), fahren.js, verkehr.js, welt_motor.html, alt/."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst",
+     "regel": "Am Ende Kurzstand, Sperre frei, Hochladen und ls-remote-Vergleich, erst dann den nächsten Lauf starten."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Das Labor hängt an keinem Ereignis; Verkauf und Festnahme werden aus Zählern und Ständen gelesen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; 10 Befunde als Fehler eingearbeitet (Kern Fassung 2, Bauzettel Abschnitt 7)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Einkauf beim Hehler; Labore (eigene Immobilie) stellen eine Sorte selbst her.",
+     "regel": "Eine feste Sorte je Labor, in eigener Wohnung; mehrere Labore möglich (wie im alten Spiel)."
+    }
+   }
   }
  ]
 }

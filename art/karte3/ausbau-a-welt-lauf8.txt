@@ -1,0 +1,3 @@
+Ladetest test/k3-ausbau-a-welt.cjs, Lauf 8 (28.11.2026, 23:58), Probe dist/der-block-karte3-probe-a.html:
+A6b: {"hier":"W6","schicht":"einfach","text":true,"eigen":true,"ein":"Einrichten (W6): ok (45.000,00 DM, [Ware 2])","kosten":4500000,"labor":"W6","lager":2,"ab":"Abholen (W6): 2 Stück in die Tasche, 0 bleiben im Lager","tasche":2,"zettel":"[Labor – Platzhalter]\nLabor in Wohnung W6: [Ware 2], Lager 0 von 12 · nächstes Stück in 1:00 Spielstunden\ndeine Labore: W6 (0)\nAbholen (W6): 2 Stück in die Tasche, 0 bleiben im Lager","ids":1,"verk":"Verkaufen (W6): ok (108.000,00 DM aufs Konto)","nach":null,"geld":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0},"pruefe":{"lager":0,"fremd":0}}
+AUSBAU-A-WELT: ok
