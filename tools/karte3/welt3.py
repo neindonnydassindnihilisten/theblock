@@ -775,12 +775,15 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
     # B1a: Blase und Regel 18 fragen die Sicht am ganzen Wagen. Stelle: der Ampel-Übergang am Bahnhof (Punkt auf dem Gehweg, viel Verkehr, lange Sichtlinien)
     _ob = next(o for o in D['orte'] if o['n'] == 'Test: Fußgänger – Ampel-Übergang')
     _ab.append(dict(n='Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
-        soll='Verkehr, Spur B, Paket B1a (behoben): Die Stadt erzeugt und entfernt Autos nur, wenn der ganze Wagen außer Sicht ist – Nase, Mitte und Heck. Vorher galt das nur für die Nase; '
-             'gemessen erschienen dadurch an einer Stelle rund 5 Autos je Stunde mit Mitte oder Heck im Blick, rund 3 verschwanden so (38 Läufe zu 10 Minuten: 30 und 19; jetzt 0 und 0). '
-             'Hier: am Übergang stehen bleiben, Schulter- oder Ego-Sicht, und dich langsam einmal je Minute um dich selbst drehen. Achte auf Autos in 110 bis 240 m am linken und rechten Rand des Blicks: '
-             'keines taucht dort auf, keines verschwindet dort. Danach ein Stück die Straße hinuntergehen und dasselbe prüfen.',
-        fehlt='Gemessen ist der Blickkegel, mit dem der Motor rechnet (60 m rundum, ±60° bis 240 m), nicht der Bildschirmrand – ob am Bildrand etwas aufblitzt, kann nur dein Rechner zeigen. '
-              'Häuser verdecken für diese Regel nichts („außer Sicht“ heißt außerhalb des Kegels). Draufsicht mit großer Kamerahöhe: laut Übergabe gilt dann alles als „im Blick“ (nicht geprüft, Sache des Motors).'))
+        soll='Verkehr, Spur B, Paket B1a (behoben): Die Stadt erzeugt und entfernt Autos der Blase nur, wenn der ganze Wagen (der Umriss seines Kastens) außer Sicht ist; '
+             'vorher galt das nur für die Nase – gemessen erschienen dadurch rund 5 Autos je Stunde mit Mitte oder Heck im Blick, rund 3 verschwanden so (38 Läufe zu 10 Minuten: 30 und 19; jetzt 0 und 0). '
+             'Auch wer ausparkt, entsteht nur, wenn er und der geparkte Wagen am Bordstein außer Sicht sind. '
+             'Hier: am Übergang stehen bleiben, Schulter- oder Ego-Sicht, geradeaus die Straße hinunter schauen. Worauf achten: bis rund 240 m taucht in der Mitte des Bilds kein Auto auf und keines verschwindet – '
+             'der alte Fehler war vor allem dort zu sehen, am Ende der Sichtweite geradeaus (die Seitenränder des Bilds liegen innerhalb des Blickkegels von ±60°, dort entsteht ohnehin nichts). '
+             'Danach ein Stück die Straße hinuntergehen und dasselbe prüfen.',
+        fehlt='Gemessen ist der Blickkegel, mit dem der Motor rechnet (60 m rundum, ±60° bis 240 m), nicht der Bildschirm: der Motor zeichnet Autos bis 700 m – geradeaus weiter als 260 m '
+              'verschwinden Autos weiterhin mitten im Bild (Sache des Motors, offene Frage). Häuser verdecken für diese Regel nichts. Draufsicht: der Blick ist ein Kreis von max(70 m, Kamerahöhe × 1,1). '
+              'Ruf-Taxi und Lieferwagen setzen ihre Wagen über ihre eigenen Kerne in den Verkehr (Stand im Kurzstand der Spur B).'))
     # B1b–B1d (Lauf 4, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-b): Stellen aus den Daten selbst – ändert sich Karte oder Linie, fehlt der Punkt, und der Ladetest wird rot
     _N3 = D['k3v']['netz']; _KN3 = {k['id']: k for k in _N3['knoten']}
     def _bogen_blick(_b, _ab_m=14.0):
