@@ -17,7 +17,7 @@ const log = MUT ? () => {} : console.log;
 const PRUEF = ['LB1 Grundlagen', 'LB2 Einrichten', 'LB3 Herstellen', 'LB4 Abholen', 'LB5 Verkauf und Festnahme', 'LB6 Unberührt', 'LB7 Langlauf'];
 // ---------- Sollwerte (Bauzettel Abschnitt 7) ----------
 const TAG = 86400, STD = 3600;
-// takt_s: altes Spiel „eine Portion pro Spielstunde“ (alt/src/62-street.js, nur die Zahl); schichten: IMMO.labor.max 1 = höchste Schicht (arm 0, einfach 1); nah_m und gesucht_ab der Immobilien
+// takt_s: altes Spiel „eine Portion pro Spielstunde“ (Labor-Logik des alten Spiels, nur die Zahl; Stelle im Bauzettel); schichten: IMMO.labor.max 1 = höchste Schicht (arm 0, einfach 1); nah_m und gesucht_ab der Immobilien
 const SOLL = { kosten_pf: PREISE.immo.labor.kauf * 100, lager: ALT.IMMO.labor.cap, takt_s: STD, schichten: ['arm', 'einfach'].slice(0, ALT.IMMO.labor.max + 1), nah_m: IM.REGELN.nah_m, gesucht_ab: IM.REGELN.gesucht_ab, tasche: 30 };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
