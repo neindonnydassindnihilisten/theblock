@@ -781,6 +781,46 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
              'keines taucht dort auf, keines verschwindet dort. Danach ein Stück die Straße hinuntergehen und dasselbe prüfen.',
         fehlt='Gemessen ist der Blickkegel, mit dem der Motor rechnet (60 m rundum, ±60° bis 240 m), nicht der Bildschirmrand – ob am Bildrand etwas aufblitzt, kann nur dein Rechner zeigen. '
               'Häuser verdecken für diese Regel nichts („außer Sicht“ heißt außerhalb des Kegels). Draufsicht mit großer Kamerahöhe: laut Übergabe gilt dann alles als „im Blick“ (nicht geprüft, Sache des Motors).'))
+    # B1b–B1d (Lauf 4, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-b): Stellen aus den Daten selbst – ändert sich Karte oder Linie, fehlt der Punkt, und der Ladetest wird rot
+    _N3 = D['k3v']['netz']; _KN3 = {k['id']: k for k in _N3['knoten']}
+    def _bogen_blick(_b, _ab_m=14.0):
+        # Spieler 14 m vor der Mitte des Bogens, auf der Seite weg von der Mitte des Knotens, Blick auf den Bogen
+        _pp = [q for x in _N3['boegen'] if x['knoten'] == _b['knoten'] for q in x['p']]; _cx = sum(q[0] for q in _pp) / len(_pp); _cy = sum(q[1] for q in _pp) / len(_pp)
+        _m = _b['p'][len(_b['p']) // 2]; _dx, _dy = _m[0] - _cx, _m[1] - _cy; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _m[0] + _dx / _ln * _ab_m, _m[1] + _dy / _ln * _ab_m
+        return round(_x, 1), round(_y, 1), round(math.atan2(_m[1] - _y, _m[0] - _x), 3)
+    _wege = lambda _li: {b for w in _li.get('wege', []) for b in w}
+    _L1 = next((l for l in D.get('k3oe', {}).get('linien', []) if l['name'].startswith('Linie 1')), None)
+    _b1b = next((_N3['boegen'][b] for w in (_L1 or {}).get('wege', []) for b in w if _N3['boegen'][b]['art'] == 'links' and _KN3[_N3['boegen'][b]['knoten']]['regel'] == 'ampel' and _N3['boegen'][b].get('feinde')), None)
+    if _b1b:
+        _x, _y, _bl = _bogen_blick(_b1b)
+        _ab.append(dict(n='Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1b (behoben): Das Heck eines langen Wagens (Bus 12 m, Lkw 7,5 m) liegt nach dem Abbiegen auf dem Weg, den er gefahren ist – vorher lag es gerade nach hinten, '
+                 'bis 15,6 m daneben, quer über der Kreuzung. Wer kreuzt oder hinterherfährt, wartet, bis auch das Heck aus seinem Weg ist (vorher sah die Freigabe nur Wagen, die mit der Nase im Bogen waren: '
+                 'gemessen 12 Zusammenstöße in gebauten Szenen, dazu 347 nicht gezählte; jetzt 0 in 3 802). '
+                 'Hier: Ampelkreuzung, an der Linie 1 links abbiegt (Bogen %d, Knoten %d). Stehen bleiben und auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus schwenkt mit dem Heck auf seiner Bahn, '
+                 'nicht quer; kein Auto fährt in das Heck, solange es noch im Weg steht; der Wagen hinter dem Bus fährt erst nach.' % (_b1b['id'], _b1b['knoten']),
+            fehlt='Die Wagen bleiben starre Kästen (Sehne vom Heck zur Nase): im engen Bogen schneidet die Mitte des Busses die Kurve etwas. Nicht geprüft auf deinem Rechner: ob das Bild des Busses dem Kasten folgt (Motor).'))
+    _L2 = next((l for l in D.get('k3oe', {}).get('linien', []) if l['name'].startswith('Linie 2')), None)
+    _b1c = _N3['boegen'][221] if len(_N3['boegen']) > 221 and _L2 and 221 in _wege(_L2) and _N3['boegen'][221]['art'] == 'links' and _KN3[_N3['boegen'][221]['knoten']]['regel'] == 'ampel' else None
+    if _b1c:
+        _x, _y, _bl = _bogen_blick(_b1c)
+        _ab.append(dict(n='Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1c (behoben): Lange Wagen sperrten sich an Ampeln mit Wagen im Nachbarbogen, die sie nie berühren konnten (Freigabe pauschal bei weniger als 3,6 m Abstand der Linien). '
+                 'Gemessen: Bus der Linie 2 wartete hier 40 s bei Rot, danach hielt ihn jeder Rechtsabbieger auf, bis ihn nach 45 s die Regel „letzter Ausweg“ aus dem Spiel nahm (Prüfung ÖPNV O9 rot). '
+                 'Jetzt sperrt nur, wer sich mit seinem Kasten auf seinem Weg wirklich mit dem anderen berührt, und dann fährt, wer länger wartet. '
+                 'Hier: Ampel-Einmündung (Knoten %d), Linie 2 biegt links ab (Bogen %d). Auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus fährt bei Grün los, auch wenn daneben Autos rechts abbiegen; '
+                 'er bleibt nicht stehen, bis er verschwindet; kein Auto streift ihn.' % (_b1c['knoten'], _b1c['id']),
+            fehlt='Gerechnet wird mit Schritten von 0,5 m und 12 cm Zugabe; ob der gezeichnete Bus einem Rechtsabbieger sichtbar nahe kommt, zeigt nur dein Rechner.'))
+    # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt
+    _pk = next((p for p in _N3['parken'] if p['id'] == 'B6326'), None)
+    if _pk:
+        _x, _y = _pk['x'] - math.cos(_pk['a']) * 14, _pk['y'] - math.sin(_pk['a']) * 14
+        _ab.append(dict(n='Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', x=round(_x, 1), z=round(_y, 1), blick=round(_pk['a'], 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1d (behoben): Ein Lkw (7,5 m) schwenkte an Knicken der Straße mit dem Kasten über geparkte Wagen am Bordstein (gemessen 46 von 6 972 Plätzen, Streifer in 76 von 582 Szenen). '
+                 'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten überstreicht, keinen geparkten Wagen an (72 Plätze, 1 %%), und kein Auto wählt dort ein Parkziel. '
+                 'Hier: Platz %s am Knick der Straße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz und dem gleich dahinter steht nie ein geparkter Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
+            fehlt='Lkw sind selten (Klasse „groß“); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
     D['orte'][1:1] = _ab
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

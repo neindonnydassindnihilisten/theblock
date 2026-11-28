@@ -2,10 +2,17 @@
 // Lädt die Datei, prüft, dass der berichtigte Verkehrskern darin steckt und der Sprungpunkt der Spur da ist, springt hin und rechnet über die Spielschleife des Motors (__schritt)
 // vier echte Minuten, während sich die Figur einmal je Minute dreht. Gezählt wird mit eigener Sicht (wie k3sicht in Schulter-Sicht) und eigener Lage aus dem Netz der Datei:
 // kein Auto der Blase erscheint oder verschwindet mit Nase, Mitte oder Heck im Blick. Gegenprobe: dieselbe Prüfung an der Gamedesign-Probe (alter Kern) muss rot sein.
+// Fassung 2 (Lauf 4, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-b): dazu die Sprungpunkte von B1b, B1c, B1d. Der Kern in der Datei muss die Berichtigungen von B1b–B1d tragen
+// (Nachlauf der Bögen, konflikt13, parkverbot). An den beiden Bus-Stellen rechnet der Test über __schritt, bis ein Bus der Linie durch den Bogen der Stelle gefahren ist (höchstens
+// SOLL.bus_s Sekunden; keiner = „Fall leer“, rot), zählt Zusammenstöße und ob ein Bus als „hängt“ (Regel 18) entfernt wurde. Am Parkverbot: der Platz steht in der Sperre des Kerns,
+// und während des Laufs belegt ihn kein geparkter Wagen, während Plätze daneben belegt sind (sonst „Fall leer“).
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-verkehr-b1-welt.cjs [datei] [--gegenprobe]   → „B1 WELT: ok“ oder „B1 WELT: FEHLER …“
 const { chromium } = require('playwright');
 const SOLL = { sicht_nah: 60, sicht_fern: 240, kegel: 1.05, laenge: { arm: 4.1, normal: 4.4, gehoben: 4.7, chef: 4.9, arbeiter: 5.2, gross: 7.5, taxi: 4.6, zweirad: 2.1 }, lmax: 7.5,
-  punkt: 'Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', gruppe: 'Neu zum Testen', sekunden: 240, erzeugt_min: 20 };
+  punkt: 'Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', gruppe: 'Neu zum Testen', sekunden: 240, erzeugt_min: 20,
+  // Fassung 2: Namen der neuen Sprungpunkte (welt3.py, AUSBAU-B), Bogen der Stelle aus dem Text des Punkts, Platz am Knick; Bus alle 2 echten Minuten → höchstens 6 Minuten warten
+  b1b: 'Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)', b1c: 'Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)',
+  b1d: 'Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', platz: 'B6326', bus_s: 360, park_s: 60 };
 async function pruefe(datei) {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const f = [];
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
@@ -15,8 +22,9 @@ async function pruefe(datei) {
   if (!hat) f.push('kein Verkehr Karte 3 in der Datei (__k3 fehlt)');
   let r = null;
   if (hat) {
-    const kern = await p.evaluate(() => { const { V } = __k3(); return { imBlick: typeof V.imBlick === 'function', teileBei: typeof V.teileBei === 'function', lmax: (window.K3.Verkehr3 || {}).LMAX }; });
-    if (!kern.imBlick || !kern.teileBei) f.push('alter Verkehrskern in der Datei (imBlick/teileBei fehlen)');
+    const kern = await p.evaluate(() => { const { V } = __k3(); return { imBlick: typeof V.imBlick === 'function', teileBei: typeof V.imBlickBei === 'function' && typeof V.imBlickKasten === 'function', lmax: ((window.K3.Verkehr3 || {}).LAENGE || {}).gross }; });
+    // Fassung 2: seit B1a Fassung 2 heißen die Fragen imBlickBei/imBlickKasten (Umriss), LMAX fällt weg (Klasse vor der Sichtfrage) – geprüft wird die größte Länge der Tabelle
+    if (!kern.imBlick || !kern.teileBei) f.push('alter Verkehrskern in der Datei (imBlick/imBlickBei/imBlickKasten fehlen)');
     if (kern.lmax !== SOLL.lmax) f.push('größte Wagenlänge im Kern ' + kern.lmax + ' statt ' + SOLL.lmax);
     const ort = await p.evaluate(n => { const o = D.orte.find(q => q.n === n); return o ? { x: o.x, z: o.z, blick: o.blick, k: o.k, soll: (o.soll || '').length } : null; }, SOLL.punkt);
     if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (ort.k !== SOLL.gruppe || ort.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text');
@@ -53,6 +61,41 @@ async function pruefe(datei) {
       if (r.stoss) f.push(r.stoss + ' Zusammenstöße');
       if (r.laenge) f.push(r.laenge + ' Wagen mit einer Länge außerhalb der Tabelle des Tests');
       await p.screenshot({ path: 'b1_welt.png' });
+      // ---------- Fassung 2: B1b–B1d ----------
+      const k2 = await p.evaluate(() => { const { V } = __k3(); return { nachlauf: typeof V.heckIm === 'function', k13: typeof V.konflikt13 === 'function', pv: typeof V.parkverbot === 'function', sprung: typeof sprung === 'function' }; });
+      if (!k2.nachlauf || !k2.k13 || !k2.pv) f.push('Kern in der Datei ohne B1b–B1d (heckIm/konflikt13/parkverbot fehlen)');
+      if (!k2.sprung) f.push('Motor ohne sprung()');
+      r.weitere = [];
+      for (const [nm, art] of [[SOLL.b1b, 'bus'], [SOLL.b1c, 'bus'], [SOLL.b1d, 'park']]) {
+        const o2 = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: D.orte[i].soll || '' }; }, nm);
+        if (!o2) { f.push('Sprungpunkt fehlt: ' + nm); continue; }
+        if (o2.k !== SOLL.gruppe || o2.soll.length < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + nm); continue; }
+        if (!k2.sprung || !k2.k13) continue;
+        const bogen = art === 'bus' ? +((/Bogen (\d+)/.exec(o2.soll) || [])[1]) : null;
+        if (art === 'bus' && !(bogen >= 0)) { f.push('Text ohne Bogen: ' + nm); continue; }
+        const e = await p.evaluate(([o, S, art, bogen]) => {
+          sprung(o.i); __kam.modus = 1;
+          const { V, W } = __k3(); const z0 = V.z.zusammenstoss, raus = []; let durch = 0, belegtDa = 0, nachbarn = 0, fremd = 0; const gesehen = new Set();
+          const ent = V.entferne; V.entferne = function (a, g, si) { if (a.typ === 'bus' && g === 'entfernt_haengt') raus.push(a.nr); return ent.call(this, a, g, si); };
+          const n = (art === 'bus' ? S.bus_s : S.park_s) * 30, P = art === 'park' ? V.N.parken.find(q => q.id === S.platz) : null;
+          const verbot = art === 'park' && !!P && V.parkverbot().has(S.platz);
+          for (let k = 0; k < n; k++) {
+            __schritt(1 / 30, 1);
+            if (art === 'bus') { for (const a of V.autos) if (a.typ === 'bus' && a.seg === 'B' + bogen && !gesehen.has(a.nr)) { gesehen.add(a.nr); durch++; } if (durch && k % 30 === 0 && raus.length === 0 && [...V.autos].every(a => !(a.typ === 'bus' && gesehen.has(a.nr) && a.seg === 'B' + bogen))) break; }
+            else if (k % 30 === 0) { if (V.belegt.get(S.platz) === 'fest') belegtDa++;
+              nachbarn = V.N.parken.filter(q => q.richtung === P.richtung && q.id !== S.platz && !V.parkverbot().has(q.id) && V.belegt.get(q.id) === 'fest').length;
+              fremd = V.N.parken.filter(q => V.parkverbot().has(q.id) && V.belegt.get(q.id) === 'fest').length; }
+          }
+          V.entferne = ent;
+          return { durch, raus: raus.length, stoss: V.z.zusammenstoss - z0, verbot, belegtDa, nachbarn, fremd, uhr: W.uhr.text() };
+        }, [o2, SOLL, art, bogen]);
+        r.weitere.push(nm.replace(/^Test: Verkehr B – /, '') + ': ' + JSON.stringify(e));
+        if (e.stoss) f.push(nm + ': ' + e.stoss + ' Zusammenstöße');
+        if (art === 'bus') { if (!e.durch) f.push('Fall leer: kein Bus durch Bogen ' + bogen + ' in ' + SOLL.bus_s + ' s (' + nm + ')'); if (e.raus) f.push(nm + ': ' + e.raus + ' Busse als „hängt“ entfernt'); }
+        else { if (!e.verbot) f.push('Platz ' + SOLL.platz + ' nicht im Parkverbot des Kerns'); if (e.belegtDa) f.push('Platz ' + SOLL.platz + ' trotz Parkverbot belegt'); if (e.fremd) f.push(e.fremd + ' Plätze im Parkverbot belegt');
+          if (!e.nachbarn) f.push('Fall leer: kein Platz derselben Straße belegt'); }
+        await p.screenshot({ path: 'b1_welt_' + art + (bogen || '') + '.png' });
+      }
     }
   }
   await b.close();
@@ -63,6 +106,7 @@ async function pruefe(datei) {
   const { f, r } = await pruefe(datei);
   console.log('Datei: ' + datei.split('/').pop());
   if (r) console.log('Am Sprungpunkt ' + SOLL.sekunden + ' s gerechnet (Runde ' + r.runde + ', Uhr ' + r.uhr + '): ' + r.erzeugt + ' Wagen der Blase erzeugt, ' + r.entfernt + ' entfernt, im Blick erschienen ' + r.neu.length + ', verschwunden ' + r.weg.length + ', Zusammenstöße ' + r.stoss + ', Autos jetzt ' + r.autos);
+  if (r && r.weitere) for (const w of r.weitere) console.log('  ' + w);
   if (gegen) { console.log(f.length ? 'Gegenprobe (alter Kern): rot – richtig: ' + f.slice(0, 3).join(' · ') : 'Gegenprobe (alter Kern): GRÜN – FEHLER, die Prüfung merkt den alten Kern nicht'); process.exit(f.length ? 0 : 1); }
   console.log(f.length ? 'B1 WELT: FEHLER ' + JSON.stringify(f) : 'B1 WELT: ok'); process.exit(f.length ? 1 : 0);
 })();
