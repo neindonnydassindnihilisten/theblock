@@ -1,7 +1,7 @@
 {
  "status": "läuft",
- "start": "2026-11-28T19:10:15+01:00",
- "herzschlag": "2026-11-28T19:10:15+01:00",
+ "start": "2026-11-28T23:08:44+01:00",
+ "herzschlag": "2026-11-28T23:08:44+01:00",
  "auftrag": "2026-11-28-1753-ausbau-a",
  "paket": "A6b Labor (angefangen)",
  "erledigt": [
@@ -12,6 +12,6 @@
   "A5",
   "A6a"
  ],
- "notiz": "Lauf 7 (Opus 5.5) ab 2026-11-28T19:10:15+01:00: A6b Labor. Lauf 6 (Opus 5.5, 17:52–19:09): A6a fertig (Prüfung 11/11, Gegenproben 80/80, Gesamtwelt 6/6 mit 10/10, zweiter Prüfer 27 Befunde eingearbeitet, Ladetest ok). Quellen-Check „ware“ offen (Bestätigung gesperrt, nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 6. Nächster Lauf: A6b Labor (A7 wartet auf B1–B4 der Spur B). Lauf 5 (13:34–17:31): A3–A5 fertig.",
+ "notiz": "Lauf 8 (Opus 5.5) ab 2026-11-28T23:08:44+01:00: A6b Labor weiter (Lauf 7 endete ohne Sperre frei, letzter Herzschlag 19:10). Lauf 7 (Opus 5.5) ab 2026-11-28T19:10:15+01:00: A6b Labor. Lauf 6 (Opus 5.5, 17:52–19:09): A6a fertig (Prüfung 11/11, Gegenproben 80/80, Gesamtwelt 6/6 mit 10/10, zweiter Prüfer 27 Befunde eingearbeitet, Ladetest ok). Quellen-Check „ware“ offen (Bestätigung gesperrt, nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 6. Nächster Lauf: A6b Labor (A7 wartet auf B1–B4 der Spur B). Lauf 5 (13:34–17:31): A3–A5 fertig.",
  "naechstes_paket": "A6b Labor in der eigenen Wohnung"
 }
