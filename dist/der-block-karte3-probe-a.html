@@ -6985,7 +6985,8 @@ laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b
     G5.knopf('Mietshaus kaufen', () => tuH('Haus kaufen', id => im.kaufe_haus(id)));
     G5.knopf('Miete abholen', () => tuH('Miete abholen', id => im.miete_abholen(id)));
     G5.knopf('Mietshaus verkaufen (60 %)', () => tuH('Haus verkaufen', id => im.verkaufe_haus(id)));
-    G5.knopf('1 Spielmonat vorspulen', () => { W.uhr.t += wi.w.T.monat_tage * 86400; m5 = '1 Spielmonat vorgespult'; zeichne5(); });
+    // bis zum 2. Tag des nächsten Spielmonats, 0 Uhr: jedes Haus rechnet seinen Monat zu seiner eigenen Minute des Tages (Wirtschaft, Fächer je Minute), also erst nach einem ganzen Tag alle (Ladetest A5b, 28.11.)
+    G5.knopf('Bis zum nächsten Spielmonat vorspulen', () => { const mt = wi.w.T.monat_tage, tag = Math.floor(W.uhr.t / 86400); W.uhr.t = ((Math.floor(tag / mt) + 1) * mt + 1) * 86400; m5 = 'vorgespult bis zum 2. Tag des nächsten Spielmonats, 0 Uhr'; zeichne5(); });
     G5.knopf('2 Mio. DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 200000000, 's', 'entwickler'); m5 = '2 Mio. DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     G5.knopf('200 000 DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 20000000, 's', 'entwickler'); m5 = '200 000 DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     setInterval(zeichne5, 250); window.__ausbauA5Zeichne = zeichne5;

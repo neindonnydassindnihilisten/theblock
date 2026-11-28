@@ -1,9 +1,17 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-28T13:34:21+01:00",
- "herzschlag": "2026-11-28T17:02:29+01:00",
- "auftrag": "2026-11-27-1644-ausbau-a",
- "paket": "A3 Kleinkram (Prüfung zuerst steht, Kern fehlt)",
- "erledigt": [],
- "notiz": "Lauf 5 (Opus 5.5): Sperre von Lauf 4 verwaist (Herzschlag 06:38, Lauf 4 ohne Arbeit). Lauf 4: Sperre von Lauf 3 verwaist (Herzschlag 02:52, älter als 100 Minuten). Vorher: Lauf 3: A1 fertig. A2 Fassung 2: Prüfung 9 von 9, Gesamt-Fall „bei der Arbeit“ 5 von 5 (Gegenproben 5 von 5), Ladetest ok, Hauptspieldatei byte-gleich; Gegenproben des Kerns (130) laufen noch, danach Abnahme und Kurzstand."
+ "herzschlag": "2026-11-28T17:31:37+01:00",
+ "auftrag": "2026-11-28-1536-ausbau-a",
+ "paket": "A5 Immobilien (fertig)",
+ "erledigt": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5"
+ ],
+ "notiz": "Lauf 5 (Opus 5.5, 13:34–17:31): A3, A4, A5 fertig, A2 abgeschlossen (130/130). Stand und Messwerte: docs/plan/kurzstand-a.md Fassung 5. Lauf 4: Sperre von Lauf 3 verwaist, ohne Arbeit (Nutzungslimit). Nächster Lauf: A6 Ware und Ticken (A7 wartet auf B1–B4 der Spur B).",
+ "ende": "2026-11-28T17:31:37+01:00",
+ "naechstes_paket": "A6 Ware und Ticken"
 }

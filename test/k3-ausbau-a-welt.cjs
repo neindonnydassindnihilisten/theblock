@@ -264,14 +264,14 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         if (!r.hier || !r.text) f.push('A5: Sprungpunkt steht nicht an der genannten Wohnung ' + JSON.stringify(r));
         else if (!(r.schild > 0) || !r.eigen || !/Kaufen .*: ok/.test(r.kauf) || r.drin !== r.hier || r.fach[1] !== 10000 || !/erst rausgehen/.test(r.verk_drin) || !r.raus || !/Verkaufen .*: ok/.test(r.verk) || r.eigen2 || r.rein2 || Object.values(r.geld).some(v => v)) f.push('A5: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a5.png' }); }
-      // A5b Mietshaus: kaufen, einen Spielmonat vorspulen, Miete abholen – über die Knöpfe des Textes
+      // A5b Mietshaus: kaufen, bis zum nächsten Spielmonat vorspulen (2. Tag, 0 Uhr), Miete abholen – über die Knöpfe des Textes
       const pm = t5.find(x => x[1] === 'Test: A5 – Mietshaus kaufen, Miete abholen');
       if (!pm || pm[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A5 – Mietshaus kaufen, Miete abholen');
       else { await neuLaden(); const r = await p.evaluate(([i, kGeld, kKauf, kVor, kAb]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g, W = A.W; __sprung(i); __schritt(0.05, 6); const X = im.haus_hier(); if (!X) return { hier: null };
           const aus = { hier: X.id, text: D.orte[i].soll.includes('Mietshaus ' + X.id + ' '), miete: im.miete(X.id), text_miete: D.orte[i].soll.includes('(' + Math.round(im.miete(X.id) / 100) + ' DM)') };
           eval(kGeld); eval(kKauf); aus.kauf = A.meldung(); aus.eigen = im.haus_eigen(X.id); eval(kVor); __schritt(0.05, 8); const F = g.stand(im.mietfach(X.id)); aus.fach = F ? F.s + F.w : 0;
           const b0 = g.stand('sp:bar').s + g.stand('sp:bar').w; eval(kAb); aus.ab = A.meldung(); aus.bar = g.stand('sp:bar').s + g.stand('sp:bar').w - b0; aus.geld = g.pruefe(); return aus; },
-          [pm[0], knopf('2 Mio. DM sauber aufs Konto (Entwickler)'), knopf('Mietshaus kaufen'), knopf('1 Spielmonat vorspulen'), knopf('Miete abholen')]);
+          [pm[0], knopf('2 Mio. DM sauber aufs Konto (Entwickler)'), knopf('Mietshaus kaufen'), knopf('Bis zum nächsten Spielmonat vorspulen'), knopf('Miete abholen')]);
         console.log('A5b:', JSON.stringify(r));
         if (!r.hier || !r.text || !r.text_miete) f.push('A5b: Sprungpunkt steht nicht am genannten Mietshaus oder nennt eine andere Miete ' + JSON.stringify(r));
         else if (!r.eigen || !/Haus kaufen .*: ok/.test(r.kauf) || r.fach !== r.miete || r.bar !== r.miete || !/Miete abholen .*: ok/.test(r.ab) || Object.values(r.geld).some(v => v)) f.push('A5b: ' + JSON.stringify(r)); } }
