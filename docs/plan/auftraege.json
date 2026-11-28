@@ -26733,25 +26733,56 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Paket C1 fertig machen, nichts neu erfinden: die eine nicht erkannte Gegenprobe („Zustand ohne Zähler der Tode“) bekommt einen Fall, der sie zeigt; der Kern wird in der Probe-Spieldatei der Spur sichtbar (eigene Datei tools/karte3/leben_probe.js, markierter Block AUSBAU-C in welt3.py, nur mit AUSBAU_C=1), Ladetest im Browser am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben. Namen, Sprüche, Aussehen bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Rechenkern src/k3/leben.js: Node-Prüfung 10 von 10 auf denselben Daten wie die Probe, Langlauf",
-     "status": "offen",
-     "fehlt": "wird am Ende des Laufs neu gemessen"
+     "text": "Rechenkern src/k3/leben.js: Node-Prüfung 11 von 11 auf denselben Daten wie die Probe, Langlauf (gemessen in Lauf 3, 28.11.2026)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Gegenproben (Mutationen des Kerns) alle rot, auch „Zustand ohne Zähler der Tode“",
-     "status": "offen",
-     "fehlt": "119 von 120 beim Start des Laufs"
+     "text": "Gegenproben (Mutationen des Kerns) alle rot: 170 von 170, auch „Zustand ohne Zähler der Tode“ (gemessen in Lauf 3)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Probe-Spieldatei der Spur dist/der-block-karte3-probe-c.html mit Sprungpunkten „Test: Leben – …“ in „Neu zum Testen“, Ladetest",
-     "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"n\":\"Test: Leben[^\"]*\"' dist/der-block-karte3-probe-c.html | sort -u | wc -l",
+       "erwartet": [
+        "^3"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"LEBEN-WELT: ok\" art/karte3/leben-welt-test.txt",
+       "erwartet": [
+        "^1"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
@@ -26770,14 +26801,23 @@
     {
      "nr": 5,
      "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-leben-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer",
+        "30 grün"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
      "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
      "status": "offen",
-     "fehlt": "am Ende des Laufs"
+     "fehlt": "Wahlen und Lehren stehen (Lauf 2); Kurzstand und Sperre schließt der Folgeauftrag 2026-11-28-0212-ausbau-c (Lauf 3), weil Lauf 2 vorzeitig endete"
     }
    ],
    "gelesen": {
@@ -26821,6 +26861,139 @@
     "f4": "Vor dem Bau: Fall für die offene Gegenprobe in test/k3-leben.cjs; Ladetest test/k3-leben-welt.cjs wird vor der Probe-Datei geschrieben (Ausgangswert: Seite ohne __leben). Danach Gegenproben neu, Ladetest, zweiter Prüfer mit eigenen Fehlervarianten.",
     "f5": "Aus Sicht der Figur: Entwickler-Menü „Leben (Probe)“ mit Knöpfen (Schaden je Art, Sturz, angefahren, Behandlung, Verband, Essen, Geld), Zettel mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus.",
     "f6": "Kleinster Schritt: eine neue Datei tools/karte3/leben_probe.js, ein markierter Block AUSBAU-C in welt3.py (wirkt nur mit AUSBAU_C=1), ein neuer Ladetest, ein Fall mehr in der Prüfung. Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
+   },
+   "fehlt": "Lauf 2 endete vorzeitig vor Kurzstand und Sperre; alles Übrige ist in Lauf 3 nachgemessen (Auftrag 2026-11-28-0212-ausbau-c)"
+  },
+  {
+   "id": "2026-11-28-0212-ausbau-c",
+   "zeit": "2026-11-28 02:12",
+   "eingetragen": "28.11.2026, 02:12",
+   "system": "nahkampf",
+   "wortlaut": "Automatischer Ausbau-Lauf 3 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): Lauf 2 endete vorzeitig beim letzten Gegenproben-Lauf von Paket C1 Leben – C1 abschließen (alle Gegenproben neu, Ladetest, Abnahme, Kurzstand); danach Paket C2 Nahkampf (Fäuste, Schlagwaffen, Umhauen, Portemonnaie fällt) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Erst C1 zu Ende messen (nichts Neues am Kern Leben, nur der Nachweis: Prüfung, alle 170 Gegenproben, Ladetest der Probe). Dann C2: ein Rechenkern Nahkampf (src/k3/nahkampf.js) – der Spieler schlägt Läufer mit der Faust oder einer Schlag- oder Stichwaffe (Schaden, Takt, Reichweite je Waffe), Leute haben Leben, gehen zu Boden (umgehauen), lassen manchmal ihre Geldbörse fallen (Betrag nach Schicht, Geld nur über geld.js), wehren sich oder fliehen; Treffer auf den Spieler gehen über den Kern Leben. Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Reaktionen Dritter und der Polizei gehören zu C4, Waffenhandel zu C3. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "C1 Leben abgeschlossen: Prüfung 11 von 11, alle Gegenproben rot (erkannt), Ladetest der Probe ohne Fehler",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"LEBEN-WELT: ok\" art/karte3/leben-welt-test.txt",
+       "erwartet": [
+        "^1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"n\":\"Test: Leben[^\"]*\"' dist/der-block-karte3-probe-c.html | sort -u | wc -l",
+       "erwartet": [
+        "^3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C2: Verbindungsplan und Bauzettel Nahkampf mit Quellen und Annahmen",
+     "status": "offen",
+     "fehlt": "noch nicht geschrieben"
+    },
+    {
+     "nr": 3,
+     "text": "C2: Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "offen",
+     "fehlt": "noch nicht geschrieben"
+    },
+    {
+     "nr": 4,
+     "text": "C2: Rechenkern src/k3/nahkampf.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben (Mutationen des Kerns) alle rot",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 5,
+     "text": "C2: Probe-Spieldatei der Spur mit Sprungpunkten „Test: Nahkampf – …“ in „Neu zum Testen“, Ladetest",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 6,
+     "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Kampf:** „Regeln und Zahlen ganz“ – Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei; Steuerung und Gefühl später mit dem Projektinhaber.",
+     "regel": "In Lauf 3 ganz gelesen. C2 baut nur Regeln und Zahlen des Nahkampfs; Tasten, Bewegungen und Gefühl bleiben offen (Knöpfe im Entwickler-Menü). Reaktionen Dritter sind C4, Waffenhandel C3."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Kein Geld fürs Töten.** Stattdessen lässt ein Umgehauener manchmal sein Portemonnaie fallen, Betrag nach Schicht.",
+     "regel": "In Lauf 3 gelesen: Abschnitt 6 und die Tabelle WEAPONS des alten Spiels. Ein Treffer bringt nie Geld; nur wer umgehauen ist, lässt manchmal seine Geldbörse fallen, der Betrag kommt aus der Schicht seines Haushalts und nur aus dessen Topf."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "In Lauf 3 gelesen: Abschnitte 2 und 3. Das Leben des Spielers bleibt im Kern Leben (Treffer nur über schaden()), Waffen im Inventar von Polizei II, „was einer bei sich hat“ in der Regel von NPC II; Liegen und Kampf haben ein festes Ende (2.12)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Angegriffen:** Angst gegen Jähzorn des Angreifers entscheidet über Zurückschlagen oder Flucht; wer selbst nur Fäuste hat und einer Schusswaffe gegenübersteht, flieht.",
+     "regel": "In Lauf 3 gelesen: Abschnitte 7, 17, 26, 27, 28, 35. Ein Geschlagener wehrt sich oder flieht nach Angst und Jähzorn seines Profils; Schadenswerte Faust 8 und Schläger 21 aus Abschnitt 28, „steckt ein“ der Alten aus Abschnitt 26."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Nahkampf mit Konter, Griff und Umgebung. Dazu vier Stile zum Lernen wie in San Andreas: Boxen (Boxkeller), Kickboxen (Kampfsportschule), Ringen (Verein), Straßenkampf (alter Türsteher).",
+     "regel": "In Lauf 3 gelesen: Abschnitt Sleeping Dogs. Konter, Griff, Umgebung und die vier Stile werden in C2 nicht gebaut (Maßstab „nicht so deep“); sie stehen im Bauzettel unter „nicht gebaut“ und als Frage im Kurzstand."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "In Lauf 3 ganz gelesen. Der zweite Prüfer läuft als eigener Agent nach der Probe, baut eigene Fehlervarianten des Kerns; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    },
+    "docs/plan/bauzettel-leben-ab.md": {
+     "zitat": "**Schaden kommt nur über `schaden(betrag, art)`.** Arten: `sturz`, `auto` (angefahren), `schlag`, `schuss`, `stich`, `entwickler`.",
+     "regel": "In Lauf 3 ganz gelesen. Treffer auf den Spieler gehen nur über schaden() mit Art schlag oder stich; solange der Kern Leben den Spieler sperrt (Krankenhaus, Gewahrsam, drinnen, Fahrgast) oder er liegt, schlägt er nicht und wird nicht getroffen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Läufer aus fuss.js (Ort aus lage(), Kante, Tempo v), Profil je Läufer aus npc.js (Angst, Jähzorn, Gesetzestreue 0–100, Altersklasse jung/mittel/alt), Haushalt und Schicht aus npc2.js (Topf hh:<Haus> bzw. p:<id>; Tabelle beute_dm arm 5–40, einfach 20–120, wohlhabend 50–300 DM), Inventar {waffen: [], ware} von polizei2.js, Leben 0–100 des Spielers in leben.js. Stand C1 beim Start des Laufs gemessen: Prüfung 11 von 11 ohne Gegenproben.",
+    "f2": "Annahmen: (a) Ein Läufer lässt sich am Ort halten, indem sein Tempo v jede Runde 0 gesetzt wird (so tun es npc.js setze() und npc2.js halte()) – wird vor dem Bau in fuss.js schritt() nachgelesen und in der Prüfung gemessen; (b) npc.js starte(m, „fliehen“/„einmischen“) lässt einen Läufer weg vom bzw. hin zum Spieler gehen – nachgelesen, gemessen; (c) der Blick des Spielers ist ein Winkel atan2(dy, dx) (gesamt.js kegel0) – nachgelesen; (d) die Probe kann einen Läufer in Reichweite stellen – im Ladetest gemessen.",
+    "f3": "Kein Flick: C1 wird zu Ende gemessen, C2 ist ein neuer Kern in neuer Datei. Verwandte Gründe in der Fehlerliste: F65–F73 (Gegenproben als Mutationen, Sollwerte in eigener Tabelle, gleicher Modus), F69 (Fall leer, Vorher-Werte als Zahl), F70/F77 (Grenzen beidseitig, Zeit mit Ober- und Untergrenze), F75 (Zustände des Spielers mit allen Kernen), LC2 (jede Grenze genau treffen, abgelehnter Aufruf ändert nichts), LC3 (Ausschluss in jeder Runde).",
+    "f4": "Vor dem Kern: test/k3-nahkampf.cjs mit eigener Soll-Tabelle und Gegenproben in test/k3-nahkampf-mutationen.cjs; Ausgangswert art/karte3/nahkampf-ausgangswert.txt („Kern fehlt“). Danach Ladetest test/k3-nahkampf-welt.cjs vor der Probe-Datei, zweiter Prüfer mit eigenen Fehlervarianten.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ mit Knöpfen (Waffe wählen, zuschlagen, Geldbörse aufheben, Läufer herstellen), Zettel mit Waffe, nächstem Läufer, seinem Leben und Zustand; Sprungpunkte „Test: Nahkampf – …“ in „Neu zum Testen“. Der Projektinhaber sieht es in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine neue Probe-Datei, zwei bis drei Sprungpunkte im Block AUSBAU-C von welt3.py (wirkt nur mit AUSBAU_C=1). Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne (npc.js, npc2.js, fuss.js, leben.js, geld.js nur über ihre Schnittstellen)."
    }
   }
  ]

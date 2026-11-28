@@ -1,9 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-28T01:58:06+01:00",
- "herzschlag": "2026-11-28T01:58:06+01:00",
+ "herzschlag": "2026-11-28T02:14:51+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C1 Leben (angefangen: zweiter Prüfer gelaufen, 20 Befunde eingearbeitet; offen: letzter Lauf aller Gegenproben, Abnahme, Kurzstand)",
- "erledigt": [],
- "notiz": "Lauf 3: Lauf 2 endete vorzeitig (Herzschlag älter als 100 Minuten); übernimmt C1 Leben beim letzten Gegenproben-Lauf, Abnahme, Kurzstand"
+ "paket": "C2 Nahkampf (angefangen: Auftrag eingetragen; als Nächstes Bauzettel)",
+ "erledigt": [
+  "C1 Leben, Verletzung, Tod, Krankenhaus"
+ ],
+ "notiz": "Lauf 3: C1 fertig gemessen; C2 Nahkampf beginnt mit Verbindungsplan und Bauzettel"
 }
