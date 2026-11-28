@@ -1,0 +1,9 @@
+Ausgangswert: src/k3/labor.js fehlt (Cannot find module '/home/claude/theblock/src/k3/labor.js')
+  ✗ LB1 Grundlagen – fehlt
+  ✗ LB2 Einrichten – fehlt
+  ✗ LB3 Herstellen – fehlt
+  ✗ LB4 Abholen – fehlt
+  ✗ LB5 Verkauf und Festnahme – fehlt
+  ✗ LB6 Unberührt – fehlt
+  ✗ LB7 Langlauf – fehlt
+ERGEBNIS: 0 von 7 Prüfungen – Kern fehlt

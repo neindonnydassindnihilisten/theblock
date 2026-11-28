@@ -73,8 +73,27 @@ Ergebnis: 27 Befunde; von 30 eigenen Fehlervarianten des Kerns 25 grün, von 3 d
 - **Prüfung:** Ruf-Deckel über Mitternacht und Zeitsprung (6), W4 mit 3 000 Läufern je Schicht, ±0,02 und ±2 %, Mengen 1/3 ± 0,04 (7), Hehler über die Mitte (8), Öffnungszeit ±1 Minute auf beiden Grenzen (9), weite Übergabe der Läufer (10), Sperre über alle Sorten (11), Saat und Tag (12), „kein Geld“ ist gefragt und gibt keinen Ruf (13, 14), Dauer und Absender (15), Prüfsumme und Selbstprüfung (16), unbekannte Sorte, Anzeige „offen“, Zähler, Aufräumen (17), Benannte über `kunde_aus_npc2` (20), Schicht in der Gesamtwelt (21), Fahrgäste (22).
 - Gegenprobe M19 („Hehler auch pleite“) entfernt: `betriebe.js` setzt bei der Pleite `auf = null`, die Abfrage des Stands kann nichts ändern (F72 a).
 
-## 7. A6b Labor (Plan, eigener Schritt)
-In einer eigenen Wohnung (A5a) der Schicht arm oder einfach ein Labor einrichten (45 000 DM, `preise.json` `immo.labor`, Geld nach auswärts); eine Sorte je Labor; 1 Stück je 2 Spielstunden, höchstens 12 auf Lager (`erfahrung-altes-spiel.json` `IMMO.labor.cap`); abholen an der Wohnung in die Tasche; Verkauf der Wohnung nimmt das Labor mit (Lager weg); Festnahme lässt es stehen. Einzelheiten im Nachtrag dieses Bauzettels vor dem Bau.
+## 7. A6b Labor in der eigenen Wohnung (Lauf 7, 28.11.2026, 19:11; Auftrag 2026-11-28-1910-ausbau-a)
+Eigener Kern `src/k3/labor.js` (Hülle wie `fundament.js`, ohne Zufall, Geld nur über `geld.js`), benutzt Immobilien (A5a, Besitz der Wohnung) und Ware (A6a, Tasche).
+1. **Einrichten** `einrichte(wohnung, sorte)`: nur in einer **eigenen** Wohnung der Schicht **arm oder einfach** (20 von 21 Wohnungen), höchstens **ein Labor** insgesamt, zu Fuß an der Haustür (5 m wie Immobilien), nicht gesucht (wie der Kauf einer Wohnung), nicht im Gewahrsam, nicht unterwegs. Kosten **45 000 DM** bar, Schwarzgeld zuerst; das Geld verlässt die Stadt (Senke „auswärts“ – Gerät von außerhalb). Eine Sorte je Labor, fest.
+2. **Herstellen:** **1 Stück je 2 Spielstunden**, höchstens **12 auf Lager**; gerechnet aus der Spieluhr (jeder Zeitsprung erlaubt; ist das Lager voll, wartet es, nichts sammelt sich an). Kein Grundstoff, keine Kosten im Lauf.
+3. **Abholen** `abhole(wohnung)`: an der Haustür, zu Fuß, nicht im Gewahrsam; so viele, wie in die Tasche passen (`ware.js`, höchstens 30), der Rest bleibt im Lager; die Uhr des Herstellens läuft weiter.
+4. **Verkauf der Wohnung:** das Labor ist weg (Lager, Gerät, ohne Geld). **Festnahme:** das Labor bleibt (die Polizei weiß nichts davon).
+5. **Anzeige:** Zettel „Labor“ in der Probe der Spur (Lager, nächstes Stück in …), Knöpfe „Labor einrichten (Wohnung hier)“, „Labor abholen“, „2 Spielstunden vorspulen“; Sprungpunkt „Test: A6b – Labor in der eigenen Wohnung“.
+**Nicht:** keine Razzia, kein Geruch, keine Nachbarn, keine Qualität, kein Grundstoff, keine Bilder; Namen Platzhalter.
+
+| Regel | Wert | Herkunft |
+|---|---|---|
+| Kosten | 45 000 DM | `daten/preise.json` immo.labor.kauf |
+| Lager | 12 | `erfahrung-altes-spiel.json` IMMO.labor.cap |
+| höchstens ein Labor | 1 | IMMO.labor.max |
+| nur arm und einfach | – | `erfahrungen.md` 11 („nur in armen und einfachen Vierteln“) |
+| Takt | 1 Stück je 2 Spielstunden | **A** |
+| Geld | bar, Schwarzgeld zuerst, nach auswärts | **A** (wie der Hehler) |
+| gesucht | ab Stufe 1 kein Einrichten | **A** (wie der Kauf einer Wohnung) |
+
+**Verbindungsplan:** Labor ↔ Immobilien (`wohnungen`, `eigen`: nur eigene; Verkauf → weg) · Labor ↔ Ware (`einlege(sorte, n)`, neu in `ware.js`: nur bis zur Grenze der Tasche, nie Geld) · Labor ↔ Geld (`vernichte` beim Einrichten) · Labor ↔ Polizei II (Gewahrsam; Festnahme lässt es) · Labor ↔ Uhr (Herstellen nach Spielzeit, Zeitsprung, Lager voll). **Nie:** Ware ohne Zeit, mehr als 12, ein zweites Labor, ein Labor in fremder oder wohlhabender Wohnung, Ware aus einem verkauften Labor, Geld aus dem Labor.
+**Prüfung zuerst** (`test/k3-labor.cjs`, Gegenproben `test/k3-labor-mutationen.cjs`): LB1 Grundlagen (Prüfsumme, fest) · LB2 Einrichten (eigen, Schicht, eins, Geld, Abstand 4,9/5,1 m, gesucht, Gewahrsam, unterwegs, Sorte) · LB3 Herstellen (1:59 → 0, 2:00 → 1, 24 h → 12, voll wartet, Zeitsprung) · LB4 Abholen (Tasche fast voll, Rest bleibt, Uhr läuft weiter) · LB5 Verkauf und Festnahme · LB6 Unberührt (Welt mit Kern ohne Labor = ohne Kern) · LB7 Langlauf (30 Tage, täglich abholen: 12 × 30).
 
 ## Quellen
 - `docs/plan/ausbau-1127.md` (Stand dieses Laufs, ganz gelesen): Abschnitte 1, 2, 4, 5 – Paket A6, Umfang, Regeln der Läufe.
@@ -92,3 +111,4 @@ In einer eigenen Wohnung (A5a) der Schicht arm oder einfach ein Labor einrichten
 - Die Polizei hört alle Arten der Klasse `verbrechen` aus `npc.js` und gibt unbekannten Arten Schwere 1 (`this.R.schwere[e.art] ?? 1`) – gelesen in `polizei.js` Zeilen 63 und 136; `polizei.js` bleibt unverändert.
 - `geld.vernichte` kennt die Senke `auswaerts` – gelesen in `geld.js` Zeile 11.
 - `aufstieg.js` gibt `ticken` schon +1 (`REGELN.quellen.ticken`) – gelesen.
+- (A6b, 28.11.2026, 19:11) 20 von 21 Wohnungen (`art/karte3/immobilien-daten.json`) sind arm (6) oder einfach (14) – gezählt; `immobilien.js` führt je Wohnung `eigen` und `s`, Abstand zur Haustür über `nah_m` 5 m – gelesen; `preise.json` immo.labor.kauf 45 000, `erfahrung-altes-spiel.json` IMMO.labor cap 12, max 1 – gelesen.
