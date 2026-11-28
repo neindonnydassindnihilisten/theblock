@@ -26610,6 +26610,21 @@
    "deutung": "AUSBAU-A. Antwort der Fragerunde vom 27.11.: Jobs = „Anstellung bei Läden und Betrieben“ (neben Fahrjobs und Kleinkram, die eigene Pakete sind). Neuer Kern in neuer Datei; bestehende Kerne nur an kleinen markierten Stellen (npc.js: Ereignisarten der Jobs). Alle Zahlen und Regeln nach Vorschlag entschieden, kippbar (wahlen-a.md). Namen, Sprüche, Aussehen: Platzhalter.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-28-0139-ausbau-a",
+   "zeit": "2026-11-28 01:39",
+   "eingetragen": "28.11.2026, 01:39",
+   "system": "arbeit",
+   "wortlaut": "Automatischer Ausbau-Lauf 3 der Spur A „Geld und Aufstieg“ (Plan docs/plan/ausbau-1127.md, Anweisung docs/plan/ausbau-lauf-a.md): Stand von Lauf 2 prüfen (A1 Abschluss, Abnahme), Paket A2 „Jobs: Anstellung bei Läden und Betrieben“ fertig machen (Gegenproben ganz laufen lassen, Ladetest, zweiter Prüfer, Befunde beheben), Kurzstand neu fassen; danach das nächste offene Paket (A3 Kleinkram, eigener Auftrag).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Lauf 2 (Aufträge 2026-11-27-2118-ausbau-a und 2026-11-27-2122-ausbau-a) brach nach Kern, Gegenproben-Liste und Probe von A2 ab (Sperre verwaist, Herzschlag 27.11., 21:44); der Kurzstand steht noch auf Fassung 1. Dieser Lauf setzt A2 fort, ohne neue Regeln zu wählen; was der zweite Prüfer findet, wird mit Prüfung zuerst behoben.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
