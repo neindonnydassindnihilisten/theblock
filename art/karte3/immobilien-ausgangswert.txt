@@ -1,0 +1,8 @@
+Ausgangswert: src/k3/immobilien.js fehlt (Cannot find module '/home/claude/theblock/src/k3/immobilien.js')
+  ✗ I1 Daten – fehlt
+  ✗ I2 Kaufen – fehlt
+  ✗ I3 Unterschlupf – fehlt
+  ✗ I4 Fach – fehlt
+  ✗ I5 Verkaufen – fehlt
+  ✗ I6 Unberührt und Gleichlauf – fehlt
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt
