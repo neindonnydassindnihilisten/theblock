@@ -6,7 +6,7 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['GI1 Immobilien in der Gesamtwelt', 'GI2 Fahndung der echten Polizei', 'GI3 Wohnung als Unterschlupf', 'GI4 Gleichlauf'];
+const PRUEF = ['GI1 Immobilien in der Gesamtwelt', 'GI2 Fahndung der echten Polizei', 'GI3 Wohnung als Unterschlupf', 'GI4 Gleichlauf', 'GI5 Mietshaus: Miete der echten Wirtschaft'];
 const SOLL = { spielsek: 30 };
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
@@ -25,7 +25,7 @@ const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
 log('=== Prüfung Immobilien in der Gesamtwelt (test/k3-immobilien-gesamt.cjs) ===');
 const W1 = ID.wohnungen.find(x => x.s === 'einfach'), W2 = ID.wohnungen.filter(x => x.s === 'einfach')[1];
-function welt(saat = 7) { const T = GS.baue(M, neueD(), { saat, start: TAG + 10 * 3600 }); T.W.spieler = { x: W1.x, y: W1.y, blick: 0, tempo: 0 }; if (T.G) T.G.schoepfe('sp:konto', 50000000, 's', 'entwickler'); return T; }
+function welt(saat = 7) { const T = GS.baue(M, neueD(), { saat, start: TAG + 10 * 3600 }); T.W.spieler = { x: W1.x, y: W1.y, blick: 0, tempo: 0 }; if (T.G) T.G.schoepfe('sp:konto', 300000000, 's', 'entwickler'); return T; }
 const spielmin = (T, n) => T.W.laufe_echt(n * 60 / SOLL.spielsek);
 const an = (T, X) => { T.W.spieler.x = X.x; T.W.spieler.y = X.y; };
 const fahndung = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gi' + T.W.uhr.t, art: 'raub_passant', x: s.x, y: s.y, daten: {} }); T.P.meldung(Tt, 'zeuge', true, -1); };
@@ -54,11 +54,22 @@ let summe1 = null;
     const s2 = T.W.pruefsumme(); if (s2 !== summe1) f.push('Prüfsumme ' + s2 + ' ≠ ' + summe1); }
   pruef(PRUEF[3], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'zweimal ' + summe1); }
 
+// ---------- GI5 (A5b): Mietshaus kaufen, über den Monatswechsel springen – die Miete des Hauses aus der echten Wirtschaft liegt im Mietfach, abholen ----------
+{ const f = []; let beleg = '';
+  const T = welt(), M1 = (ID.haeuser || []).find(h => h.s === 'einfach'); if (!T.Im || !M1 || !T.Im.kaufe_haus) f.push('Fall leer');
+  else { spielmin(T, 1); an(T, M1); const k = T.Im.kaufe_haus(M1.id); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
+    else { const H = T.Wi.haeuser.find(x => x.id === M1.haus), m = T.Wi.miete_hh(H), mt = T.Wi.T.monat_tage, ab0 = T.Wi.z.abfluss_pf; T.W.uhr.t = (mt + 1) * TAG + 10 * 3600; spielmin(T, 1);
+      const F = T.G.stand(T.Im.mietfach(M1.id)), im = F ? F.s + F.w : 0; if (im !== m) f.push('Mietfach nach dem Monatswechsel ' + im + ' statt ' + m + ' Pf (Haken vermieter verbunden?)');
+      an(T, M1); const b0 = T.G.stand('sp:bar').s + T.G.stand('sp:bar').w, r = T.Im.miete_abholen(M1.id); if (!r.ok || T.G.stand('sp:bar').s + T.G.stand('sp:bar').w - b0 !== m) f.push('abholen: ' + JSON.stringify(r));
+      beleg = M1.id + ' gekauft (' + k.preis_pf / 100 + ' DM), Miete ' + m / 100 + ' DM im Monat aus der Wirtschaft ins Mietfach, abgeholt'; } }
+  pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg); }
+
 const gruen = erg.filter(e => e.ok).length;
 const MU = [
   ['GI3 Unterschlüpfe nicht verbunden', 'if (T.Q) T.Q.o.unterschlupfe = () => T.Im.unterschlupfe();', ''],
   ['GI2 Fahndung nicht verbunden', 'T.Im = new M.IM.Immobilien({ wirtschaft: T.Wi, geld: G, daten: D.k3im, fahndung: stufe,', 'T.Im = new M.IM.Immobilien({ wirtschaft: T.Wi, geld: G, daten: D.k3im, fahndung: () => 0,'],
   ['GI3 drinnen nicht verbunden', "drin: () => (T.Q && T.Q.drin && T.Q.drin.art === 'unterschlupf' ? T.Q.drin.id : null),", 'drin: () => null,'],
+  ['GI5 Vermieter nicht verbunden', 'if (T.Wi) T.Wi.vermieter = H => T.Im.vermieter(H);', ''],
   ['GI1 Immobilien melden sich nicht an', "W.melde_an('immobilien', 'folgen', T.Im); T.Im.verbinde(W);", 'T.Im.verbinde(W);']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !A_.includes('--ausgangswert')) {

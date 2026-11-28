@@ -3,3 +3,6 @@
 ✗ GI3 Wohnung als Unterschlupf
 ✗ GI4 Gleichlauf
 ERGEBNIS: 0 von 4 Prüfungen (gemessen am Stand von gesamt.js vor der Verknüpfung, Commit 371760d)
+✔ GI1–GI4 (A5a, schon verbunden)
+✗ GI5 Mietshaus: Miete der echten Wirtschaft – Mietfach nach dem Monatswechsel 0 statt 769500 Pf (Haken vermieter nicht verbunden)
+ERGEBNIS: 4 von 5 Prüfungen (Lauf 5, vor der Verknüpfung in gesamt.js)

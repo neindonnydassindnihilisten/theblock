@@ -24,7 +24,7 @@ try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
   // AUSBAU-A (Lauf 5, 28.11.2026): Arbeit und Kleinkram wie in der Probe der Spur (G1 liest ausbau_a_probe.js mit melde_an('arbeit') und melde_an('kleinkram'); war seit Paket A2 rot)
-  M.AR = lade('arbeit'); M.KK = lade('kleinkram');
+  M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien');
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 
@@ -34,7 +34,9 @@ const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('c
   for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
     if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
 const D0 = JSON.parse(DSTR);
-const neueD = () => JSON.parse(DSTR);                                   // jede Welt eigene Daten (F71)
+// AUSBAU-A (Lauf 5): Daten der Immobilien (k3im) wie in der Probe-Spieldatei der Spur
+const IMD = fs.readFileSync(path.join(ROOT, 'art/karte3/immobilien-daten.json'), 'utf8');
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD) });   // jede Welt eigene Daten (F71)
 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { spielsek: 30, laden_min: [3, 5], meldung_min_ab: 2, fahndung_ende_min: [20, 60], warten_bus_s: 150, warten_tram_s: 90, taxi_s: 90, steht_v: 1.0, pleiten_monat: 0.03, geld_monat: 0.10,

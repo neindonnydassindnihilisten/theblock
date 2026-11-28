@@ -110,6 +110,8 @@
         unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('immobilien', 'folgen', T.Im); T.Im.verbinde(W);
       if (T.Q) T.Q.o.unterschlupfe = () => T.Im.unterschlupfe();
+      // A5b: Miete eigener Mietshäuser ins Mietfach (Haken vermieter in wirtschaft.js)
+      if (T.Wi) T.Wi.vermieter = H => T.Im.vermieter(H);
     }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }

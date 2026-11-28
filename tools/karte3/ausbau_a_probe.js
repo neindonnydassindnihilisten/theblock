@@ -141,18 +141,21 @@
         return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
     W.melde_an('immobilien', 'folgen', im); im.verbinde(W);
     if (Q) Q.o.unterschlupfe = () => im.unterschlupfe();
+    wi.w.vermieter = H => im.vermieter(H);   // A5b: Miete eigener Mietshäuser ins Mietfach
     // Schild „ZU VERKAUFEN“ (gelb) bzw. eigene Wohnung (grün) als Kästchen an der Haustür
     const vorher = window.__k3zeichne; let gezeichnet = 0;
     window.__k3zeichne = (kasten, bodenY, eye, AF) => { if (vorher) vorher(kasten, bodenY, eye, AF); gezeichnet = 0;
-      for (const X of im.wohnungen.values()) { if (Math.abs(X.x - eye[0]) + Math.abs(X.y - eye[2]) > 160) continue; kasten(X.x, bodenY(X.x, X.y) + 2.4, X.y, 0, 0.9, 0.08, 0.5, X.eigen ? [0.25, 0.75, 0.3] : [0.95, 0.8, 0.15]); gezeichnet++; } };
+      for (const X of im.wohnungen.values()) { if (Math.abs(X.x - eye[0]) + Math.abs(X.y - eye[2]) > 160) continue; kasten(X.x, bodenY(X.x, X.y) + 2.4, X.y, 0, 0.9, 0.08, 0.5, X.eigen ? [0.25, 0.75, 0.3] : [0.95, 0.8, 0.15]); gezeichnet++; }
+      for (const X of im.haeuser.values()) { if (Math.abs(X.x - eye[0]) + Math.abs(X.y - eye[2]) > 160) continue; kasten(X.x, bodenY(X.x, X.y) + 2.4, X.y, 0, 1.2, 0.08, 0.6, X.eigen ? [0.25, 0.75, 0.3] : [0.95, 0.5, 0.1]); gezeichnet++; } };
     const G5 = gruppe('Ausbau A5 (Probe): Immobilien'); let m5 = '';
     const GRUND = { nicht_moeglich: 'hier ist keine Wohnung zu verkaufen', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', nicht_deine: 'die Wohnung gehört dir nicht', gehoert_dir: 'die Wohnung gehört dir schon', zu_weit: 'zu weit weg (höchstens 5 m an der Haustür)',
-      gesucht: 'gesucht – kein Kauf', kein_sauberes: 'nicht genug sauberes Geld (Bargeld und Konto; Schwarzgeld zählt nicht)', drinnen: 'erst rausgehen', fach_nicht_leer: 'erst das Fach leeren', zu_wenig: 'nicht genug Geld', kein_geld: 'kein Geld' };
+      gesucht: 'gesucht – kein Kauf', kein_sauberes: 'nicht genug sauberes Geld (Bargeld und Konto; Schwarzgeld zählt nicht)', drinnen: 'erst rausgehen', fach_nicht_leer: 'erst das Fach leeren', zu_wenig: 'nicht genug Geld', kein_geld: 'kein Geld', leer: 'das Mietfach ist leer' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:330px;bottom:12px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'izettel'; document.body.appendChild(zl);
-    const text5 = () => { const X = im.hier(), z = ['[Immobilien – Platzhalter]']; const eig = [...im.wohnungen.values()].filter(w => w.eigen);
+    const text5 = () => { const X = im.hier(), Hh = im.haus_hier(), z = ['[Immobilien – Platzhalter]']; const eig = [...im.wohnungen.values(), ...im.haeuser.values()].filter(w => w.eigen);
+      if (Hh) { const F = gd.g.stand(im.mietfach(Hh.id)); z.push('Mietshaus ' + Hh.id + ' (' + Hh.viertel + ', ' + Hh.s + '): Miete ' + dm(im.miete(Hh.id)) + ' im Monat · ' + (Hh.eigen ? 'gehört dir – im Mietfach ' + dm(F ? F.s + F.w : 0) : 'ZU VERKAUFEN für ' + dm(im.preis_haus(Hh.id)) + ' (12 Jahresmieten, nur sauberes Geld)')); }
       if (X) { z.push('Wohnung ' + X.id + ' (' + X.viertel + ', ' + X.s + '): ' + (X.eigen ? 'gehört dir – Unterschlupf (Polizei II: „Unterschlupf: rein“)' : 'ZU VERKAUFEN für ' + dm(X.preis_pf) + ' (nur sauberes Geld)'));
         if (X.eigen) { const F = gd.g.stand(im.fach(X.id)); z.push('Fach: ' + dm(F ? F.s : 0) + ' sauber, ' + dm(F ? F.w : 0) + ' schwarz · Verkauf bringt ' + dm(Math.round(X.gezahlt_pf * im.R.verkauf))); } }
-      else if (!eig.length && !m5) return null;
+      else if (!Hh && !eig.length && !m5) return null;
       if (eig.length) z.push('deine Wohnungen: ' + eig.map(w => w.id).join(', ')); if (m5) z.push(m5); return z.join('\n'); };
     const zeichne5 = () => { const t = text5(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; };
     const tu5 = (was, fn) => { const X = im.hier(); if (!X) { m5 = was + ': keine Wohnung bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf) + ' aufs Konto)' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
@@ -160,6 +163,12 @@
     G5.knopf('Wohnung verkaufen (60 %)', () => tu5('Verkaufen', id => im.verkaufen(id)));
     G5.knopf('100 DM ins Fach', () => tu5('Einlegen', id => im.einlegen(id, 10000)));
     G5.knopf('Fach leeren', () => tu5('Herausnehmen', id => { const F = gd.g.stand(im.fach(id)); return im.herausnehmen(id, F ? F.s + F.w : 0); }));
+    const tuH = (was, fn) => { const X = im.haus_hier(); if (!X) { m5 = was + ': kein Mietshaus bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf) + ' aufs Konto)' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
+    G5.knopf('Mietshaus kaufen', () => tuH('Haus kaufen', id => im.kaufe_haus(id)));
+    G5.knopf('Miete abholen', () => tuH('Miete abholen', id => im.miete_abholen(id)));
+    G5.knopf('Mietshaus verkaufen (60 %)', () => tuH('Haus verkaufen', id => im.verkaufe_haus(id)));
+    G5.knopf('1 Spielmonat vorspulen', () => { W.uhr.t += wi.w.T.monat_tage * 86400; m5 = '1 Spielmonat vorgespult'; zeichne5(); });
+    G5.knopf('2 Mio. DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 200000000, 's', 'entwickler'); m5 = '2 Mio. DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     G5.knopf('200 000 DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 20000000, 's', 'entwickler'); m5 = '200 000 DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     setInterval(zeichne5, 250); window.__ausbauA5Zeichne = zeichne5;
     A.pakete.push('A5');
