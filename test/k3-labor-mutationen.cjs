@@ -55,12 +55,13 @@ module.exports = [
   ['L50 einlege zählt nicht', W, 'this.tasche[sorte] += k; this.z.eingelegt += k; return k;', 'this.tasche[sorte] += k; return k;'],
   ['P V01 Prüfsumme ohne Wohnung', K, 'z.push(nr(L.wohnung), nr(L.sorte), L.lager, L.seit, L.verk);', 'z.push(nr(L.sorte), L.lager, L.seit, L.verk);'],
   ['P V01b Prüfsumme ohne Verkaufs-Zähler', K, 'z.push(nr(L.wohnung), nr(L.sorte), L.lager, L.seit, L.verk);', 'z.push(nr(L.wohnung), nr(L.sorte), L.lager, L.seit);'],
-  ['P V01c Prüfsumme ohne Zahl der Labore', K, 'const nr = s => +String(s).replace(/\\D/g, \'\') || 0, z = Object.values(this.z); z.push(this.labore.size);', 'const nr = s => +String(s).replace(/\\D/g, \'\') || 0, z = Object.values(this.z);'],
+  // P V01c „Prüfsumme ohne Zahl der Labore“ gestrichen (Lauf 8): gleichwertig – die Einträge je Labor tragen die Zahl schon (gemessen: grün, ohne Fehler im Verhalten)
   ['P V02 pruefe sieht das verkaufte Labor nicht', K, 'if (this._weg(L)) fremd++; }', '}'],
   ['P V03 Abholen gesperrt, wenn gesucht', K, "this._pruefe_besitz(); const L = this.labore.get(id); if (!L) return this._nein('kein_labor');", "if (this.fahndung() >= 1) return this._nein('gesucht'); this._pruefe_besitz(); const L = this.labore.get(id); if (!L) return this._nein('kein_labor');"],
   ['P V04 Einrichten ohne Aufräumen vor „schon_eins“', K, "this._pruefe_besitz(); if (this.labore.has(id)) return this._nein('schon_eins');", "if (this.labore.has(id)) return this._nein('schon_eins');"],
   ['P V05 Takt rechnet 30 s zu früh', K, 'const k = Math.floor((t - L.seit) / this.R.takt_s); if (k <= 0) return;', 'const k = Math.floor((t - L.seit + 30) / this.R.takt_s); if (k <= 0) return;'],
-  ['P V06 volles Lager erst bei mehr als voll erkannt', K, 'if (L.lager >= this.R.lager_max) { L.seit = t; return; }', 'if (L.lager > this.R.lager_max) { L.seit = t; return; }'],
+  // P V06 als „Uhr beim Vollwerden nicht auf jetzt“ (Lauf 8): die erste Fassung (> statt >= in der ersten Zeile) war gleichwertig – ein volles Lager ändert sich dort auch so nicht
+  ['P V06 Uhr beim Vollwerden nicht auf jetzt', K, 'L.seit = L.lager >= this.R.lager_max ? t : L.seit + k * this.R.takt_s;', 'L.seit = L.lager > this.R.lager_max ? t : L.seit + k * this.R.takt_s;'],
   ['P V07 Herstellen ruht im Gewahrsam', K, '_alle() { this._pruefe_besitz(); for (const L of this.labore.values()) this._stelle_her(L); }', '_alle() { this._pruefe_besitz(); for (const L of this.labore.values()) { if (this.gewahrsam()) L.seit = this.jetzt(); else this._stelle_her(L); } }'],
   ['P V08 Prüfsumme ohne Zähler', K, 'const nr = s => +String(s).replace(/\\D/g, \'\') || 0, z = Object.values(this.z); z.push(this.labore.size);', 'const nr = s => +String(s).replace(/\\D/g, \'\') || 0, z = [this.labore.size];'],
   ['P V10 einlege prüft die Sorte über den Prototyp', W, "if (!this.sorte(sorte) || !(Number.isInteger(n) && n >= 1)) return 0;", "if (!(sorte in this.R.sorten) || !(Number.isInteger(n) && n >= 1)) return 0;"],

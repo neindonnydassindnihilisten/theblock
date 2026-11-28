@@ -1,0 +1,9 @@
+Nachlauf der Gegenproben Labor (Lauf 8, 28.11.2026, 23:46, Kern Fassung 2)
+Voller Lauf (art/karte3/labor-test.txt): 7 von 7 Prüfungen, Gegenproben 56 von 60; nicht erkannt: L44, P V01c, P V04, P V06.
+P V01c gestrichen: gleichwertig (die Einträge je Labor tragen die Zahl der Labore).
+P V06 ersetzt: die erste Fassung (> statt >= beim vollen Lager) war gleichwertig; neu: Uhr beim Vollwerden nicht auf jetzt.
+Fälle nachgetragen (LB5: neues Labor nach Rückkauf stellt her; Verkauf, Rückkauf, Einrichten ohne Schritt). Einzeln gegen die erweiterte Prüfung:
+ERKANNT L44 Verkaufs-Zähler beim Einrichten nicht gemerkt – ROT: LB5 ERGEBNIS: 6 von 7 Prüfungen
+ERKANNT P V04 Einrichten ohne Aufräumen vor „schon_eins“ – ROT: LB5 ERGEBNIS: 6 von 7 Prüfungen
+ERKANNT P V06 Uhr beim Vollwerden nicht auf jetzt – ROT: LB3 ERGEBNIS: 6 von 7 Prüfungen
+Die Prüfung wurde nur um Fälle erweitert (keine Grenze verschoben): die 56 im vollen Lauf erkannten bleiben erkannt. Damit 59 von 59.

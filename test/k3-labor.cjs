@@ -157,12 +157,17 @@ const vor = (T, s) => { T.W.uhr.t += s - 1; T.W.laufe(1); };
   { const T = mit_labor(); vor(T, 3 * STD); T.fest.n++; T.gew = true; sek(T.W, 2); const a = T.lg(); vor(T, 2 * STD); const a2 = T.lg(); T.gew = false; if (!T.L() || a !== 3 || a2 !== 5) f.push('Festnahme: Labor ' + JSON.stringify(T.L()) + ', Lager ' + a + ' / ' + a2 + ' (3 / 5)');
     an(T, T.X); const v = T.im.verkaufen(T.X.id); sek(T.W, 1); if (!v.ok) f.push('Fall leer: verkaufen ' + JSON.stringify(v)); else if (T.L()) f.push('nach dem Verkauf noch ein Labor: ' + JSON.stringify(T.L()));
     // wieder gekauft: kein Labor, kein Lager; ein neues Labor kostet wieder
-    kaufe(T, T.X); geld(T, 50000); an(T, T.X); const r = T.k.abhole(T.X.id), n = T.k.einrichte(T.X.id, 'w2'); if (r.ok || r.grund !== 'kein_labor' || !n.ok || n.pf !== SOLL.kosten_pf || T.lg() !== 0) f.push('wieder gekauft: ' + JSON.stringify([r, n, T.lg()])); }
+    kaufe(T, T.X); geld(T, 50000); an(T, T.X); const r = T.k.abhole(T.X.id), n = T.k.einrichte(T.X.id, 'w2'); if (r.ok || r.grund !== 'kein_labor' || !n.ok || n.pf !== SOLL.kosten_pf || !T.L() || T.lg() !== 0) f.push('wieder gekauft: ' + JSON.stringify([r, n, T.lg()]));
+    // das neue Labor in der einmal verkauften Wohnung bleibt und stellt her (Lauf 8, L44 grün: der Verkaufs-Zähler beim Einrichten)
+    weg(T); vor(T, SOLL.takt_s); if (!T.L() || T.lg() !== 1) f.push('neues Labor nach Rückkauf: ' + JSON.stringify([T.L(), T.lg()])); }
   // Verkauf ohne Schritt dazwischen: abholen direkt danach sieht es schon
   { const T = mit_labor(); vor(T, 3 * STD); an(T, T.X); T.im.verkaufen(T.X.id); const r = T.k.abhole(T.X.id); if (r.ok || T.wa.in_tasche() !== 0) f.push('abholen direkt nach dem Verkauf: ' + JSON.stringify(r)); }
   // verkauft und sofort zurückgekauft, ohne Schritt (zweiter Prüfer Befund 5): das Labor ist weg, auch nach Schritten; neues Einrichten kostet wieder, Lager 0
   { const T = mit_labor(); vor(T, 24 * STD); an(T, T.X); const v = T.im.verkaufen(T.X.id); kaufe(T, T.X); sek(T.W, 5); geld(T, 50000); an(T, T.X); const r = T.k.abhole(T.X.id), b0 = bar(T), n = T.k.einrichte(T.X.id, 'w2');
     if (!v.ok || r.ok || r.grund !== 'kein_labor' || T.k.z.verloren !== 1 || !n.ok || b0 - bar(T) !== SOLL.kosten_pf || T.lg() !== 0) f.push('verkauft und zurückgekauft: ' + JSON.stringify([v.ok, r, T.k.z.verloren, n, T.lg()])); else beleg.push('Verkauf und Rückkauf ohne Schritt: Labor weg'); }
+  // verkauft, zurückgekauft und sofort neu eingerichtet, alles ohne Schritt (Lauf 8, P V04 grün): das alte Labor ist weg, das neue kostet und beginnt leer
+  { const T = mit_labor(); vor(T, 5 * STD); an(T, T.X); T.im.verkaufen(T.X.id); kaufe(T, T.X); geld(T, 50000); an(T, T.X); const b0 = bar(T), n = T.k.einrichte(T.X.id, 'w2');
+    if (!n.ok || b0 - bar(T) !== SOLL.kosten_pf || !T.L() || T.L().sorte !== 'w2' || T.lg() !== 0) f.push('ohne Schritt neu eingerichtet: ' + JSON.stringify([n, T.L()])); }
   // zwei Labore, eine Wohnung verkauft: nur dieses Labor ist weg (auch ohne Schritt eingerichtet)
   { const T = mit_labor(), Y = WOHN.arm[0]; kaufe(T, Y); geld(T, 50000); an(T, Y); const e = T.k.einrichte(Y.id, 'w2'); vor(T, 2 * STD); an(T, Y); T.im.verkaufen(Y.id); sek(T.W, 1);
     if (!e.ok || T.k.labore.has(Y.id) || !T.L() || T.lg() !== 2) f.push('zwei Labore, eines verkauft: ' + JSON.stringify([e, [...T.k.labore.keys()], T.lg()])); else beleg.push('zwei Labore: nur das verkaufte ist weg'); }
