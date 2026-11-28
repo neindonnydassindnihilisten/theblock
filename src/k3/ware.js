@@ -89,7 +89,7 @@
     }
     // ---------- aus dem eigenen Labor (Paket A6b, labor.js): Ware in die Tasche legen, nur bis zur Grenze, nie Geld; gibt zurück, wie viele hineinpassten ----------
     einlege(sorte, n) {
-      if (!this.sorte(sorte) || !Number.isInteger(n) || n < 1) return 0;
+      if (!this.sorte(sorte) || !(Number.isInteger(n) && n >= 1)) return 0;
       const k = Math.min(n, this.R.tasche_max - this.in_tasche()); if (k <= 0) return 0;
       this.tasche[sorte] += k; this.z.eingelegt = (this.z.eingelegt || 0) + k; return k;
     }

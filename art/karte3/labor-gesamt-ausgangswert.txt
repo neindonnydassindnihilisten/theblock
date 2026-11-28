@@ -1,0 +1,8 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Labor (vor Paket A6b):
+✗ GL1 Labor in der Gesamtwelt
+✗ GL2 Festnahme und Gewahrsam
+✗ GL3 Fahndung der echten Polizei
+✗ GL4 im eigenen Auto und als Fahrgast
+✗ GL5 Verkauf und Unterschlupf
+✗ GL6 Gleichlauf und unberührt
+ERGEBNIS: 0 von 6 Prüfungen

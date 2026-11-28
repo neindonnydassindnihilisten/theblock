@@ -39,7 +39,9 @@ module.exports = [
   ['L35 nächstes Stück falsch bei vollem Lager', K, 'if (!L || L.lager >= this.R.lager_max) return null;', 'if (!L) return null;'],
   ['L36 Einrichten beginnt mit Lager 1', K, "this.labor = { wohnung: id, sorte, lager: 0, seit: this.jetzt() };", "this.labor = { wohnung: id, sorte, lager: 1, seit: this.jetzt() };"],
   ['L37 einlege ohne Grenze', W, 'const k = Math.min(n, this.R.tasche_max - this.in_tasche()); if (k <= 0) return 0;', 'const k = n; if (k <= 0) return 0;'],
-  ['L38 einlege unbekannte Sorte', W, "if (!this.sorte(sorte) || !Number.isInteger(n) || n < 1) return 0;", "if (!Number.isInteger(n) || n < 1) return 0;"],
-  ['L39 einlege negative Menge', W, "if (!this.sorte(sorte) || !Number.isInteger(n) || n < 1) return 0;", "if (!this.sorte(sorte)) return 0;"],
+  ['L38 einlege unbekannte Sorte', W, "if (!this.sorte(sorte) || !(Number.isInteger(n) && n >= 1)) return 0;", "if (!(Number.isInteger(n) && n >= 1)) return 0;"],
+  // Lauf 8: die Bedingung in einlege anders geschrieben, damit die Stelle der Gegenprobe M22 der Ware („halbe Stück erlaubt“) wieder genau einmal vorkommt (LA13); L39 prüft jetzt halbe Stück (negative Mengen fängt schon die Grenze ab)
+  ['L39 einlege halbe Stück', W, "if (!this.sorte(sorte) || !(Number.isInteger(n) && n >= 1)) return 0;", "if (!this.sorte(sorte)) return 0;"],
+  // Lauf 8 (Gegenproben-Lauf 35/39): Fälle für die nicht erkannten L18, L26 nachgetragen (test LB3, LB4)
   ['L40 Selbstprüfung sieht zu volles Lager nicht', K, 'lager: L && (L.lager < 0 || L.lager > this.R.lager_max || !Number.isInteger(L.lager)) ? 1 : 0', 'lager: 0']
 ];

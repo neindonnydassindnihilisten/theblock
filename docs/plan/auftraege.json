@@ -27237,6 +27237,21 @@
    "deutung": "AUSBAU-A. Plan A6 „Labor“; erfahrungen.md 10 („Labore (eigene Immobilie) stellen eine Sorte selbst her“) und 11 (Labor: eine Sorte, bis 12 auf Lager, nur in armen und einfachen Vierteln). Zahlen nach Vorschlag, kippbar. Namen, Aussehen, Einrichten der Wohnung: nicht in diesem Paket.",
    "status": "in Arbeit",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-28-2309-ausbau-a",
+   "zeit": "2026-11-28 23:09",
+   "eingetragen": "28.11.2026, 23:09",
+   "system": "ware",
+   "wortlaut": "Automatischer Ausbau-Lauf 8 der Spur A „Geld und Aufstieg“, Paket A6b „Labor in der eigenen Wohnung“ (Teil von A6 „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“; Plan docs/plan/ausbau-1127.md Abschnitt 1, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Nachtrag im Bauzettel docs/plan/bauzettel-ware-ab.md, Prüfung zuerst, Rechenkern src/k3/labor.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkt, zweiter Prüfer. Fortsetzung von Lauf 7 (2026-11-28-1910-ausbau-a, endete ohne Sperre frei nach Kern Fassung 1, Prüfung 7/7, Gegenproben-Lauf unvollständig).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A6 „Labor“; erfahrungen.md 10 („Labore (eigene Immobilie) stellen eine Sorte selbst her“) und 11 (Labor: eine Sorte, bis 12 auf Lager, nur in armen und einfachen Vierteln). Zahlen nach Vorschlag, kippbar. Namen, Aussehen, Einrichten der Wohnung: nicht in diesem Paket.",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }

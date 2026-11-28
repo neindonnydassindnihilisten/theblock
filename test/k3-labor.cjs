@@ -100,6 +100,9 @@ const vor = (T, s) => { T.W.uhr.t += s - 1; T.W.laufe(1); };
   { const T = mit_labor(); T.W.uhr.t += 7 * STD; sek(T.W, 1); const a = T.k.lager(), n = T.k.naechstes_s(); if (a !== 3 || !(Math.abs(n - (STD - 1)) <= 1)) f.push('Sprung 7 h: ' + a + ' Stück, nächstes in ' + n + ' s (3, 3 599)'); }
   { const T = mit_labor(); vor(T, 3 * TAG); an(T, T.X); const r = T.k.abhole(T.X.id); weg(T); vor(T, SOLL.takt_s - 60); const a = T.k.lager(); vor(T, 60); const b = T.k.lager();
     if (!r.ok || r.n !== SOLL.lager || a !== 0 || b !== 1) f.push('voll 3 Tage, abgeholt, dann 1:59 / 2:00: ' + JSON.stringify(r) + ' → ' + a + ' / ' + b + ' (0 / 1)'); else beleg.push('volles Lager wartet: nach dem Abholen erst nach 2 h das nächste'); }
+  // Lauf 8 (L18 grün): das Lager ist voll und wartet lange mit Schritten (zwei Sprünge, voll schon nach dem ersten) – nach dem Abholen trotzdem erst nach 2 h das nächste
+  { const T = mit_labor(); vor(T, TAG); vor(T, 2 * TAG); an(T, T.X); const r = T.k.abhole(T.X.id); weg(T); vor(T, SOLL.takt_s - 60); const a = T.k.lager(); vor(T, 60); const b = T.k.lager();
+    if (!r.ok || r.n !== SOLL.lager || a !== 0 || b !== 1) f.push('voll seit 2 Tagen, abgeholt, dann 1:59 / 2:00: ' + JSON.stringify(r) + ' → ' + a + ' / ' + b + ' (0 / 1)'); else beleg.push('lange voll: keine angesammelte Zeit'); }
   pruef(PRUEF[2], !f.length, beleg.join('; ') + fehlerAus(f));
 }
 
@@ -119,9 +122,11 @@ const vor = (T, s) => { T.W.uhr.t += s - 1; T.W.laufe(1); };
     const d = T.k.abhole(WOHN.einfach[3].id);
     if (a.grund !== 'zu_weit' || b.grund !== 'gewahrsam' || c.grund !== 'unterwegs' || d.grund !== 'kein_labor' || T.k.lager() !== 3 || T.wa.in_tasche() !== 0) f.push('abgewiesen: ' + JSON.stringify([a, b, c, d, T.k.lager()]));
     const U = welt(); sek(U.W, 2); const e = U.k.abhole(WOHN.einfach[0].id); if (e.ok || e.grund !== 'kein_labor') f.push('ohne Labor: ' + JSON.stringify(e)); }
-  // Ware.einlege: nie über die Grenze, nie Geld, unbekannte Sorte 0
-  { const T = welt(); sek(T.W, 2); const b0 = bar(T), a = T.wa.einlege('w3', 40), b = T.wa.einlege('w3', 1), c = T.wa.einlege('x', 3), d = T.wa.einlege('w3', -2);
-    if (a !== SOLL.tasche || b !== 0 || c !== 0 || d !== 0 || T.wa.in_tasche() !== SOLL.tasche || bar(T) !== b0) f.push('einlege 40 / 1 / falsche Sorte / −2: ' + JSON.stringify([a, b, c, d, T.wa.in_tasche()])); }
+  // Ware.einlege: nie über die Grenze, nie Geld; unbekannte Sorte, halbe und negative Mengen 0 – geprüft mit LEERER Tasche (Lauf 8: mit voller Tasche fing die Grenze alles ab, L38/L39 grün)
+  { const T = welt(); sek(T.W, 2); const b0 = bar(T), c = T.wa.einlege('x', 3), e = T.wa.einlege('w3', 1.5), d = T.wa.einlege('w3', -2), t0 = T.wa.in_tasche(), a = T.wa.einlege('w3', 40), b = T.wa.einlege('w3', 1);
+    if (c !== 0 || e !== 0 || d !== 0 || t0 !== 0 || a !== SOLL.tasche || b !== 0 || T.wa.in_tasche() !== SOLL.tasche || bar(T) !== b0 || 'x' in T.wa.tasche) f.push('einlege falsche Sorte / 1,5 / −2 / 40 / 1: ' + JSON.stringify([c, e, d, t0, a, b, T.wa.in_tasche()])); }
+  // Lauf 8 (L26 grün): die Uhr springt ohne Schritt, dann sofort abholen – das Labor rechnet bis jetzt
+  { const T = mit_labor(); T.W.uhr.t += 4 * STD; an(T, T.X); const r = T.k.abhole(T.X.id); if (!r.ok || r.n !== 2) f.push('Sprung 4 h ohne Schritt, abholen: ' + JSON.stringify(r) + ' (2)'); else beleg.push('Sprung ohne Schritt: abholen rechnet bis jetzt'); }
   pruef(PRUEF[3], !f.length, beleg.join('; ') + fehlerAus(f));
 }
 

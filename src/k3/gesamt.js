@@ -127,6 +127,12 @@
       // Polizei II zählt beim Einziehen die Ware aus der Tasche (eine Wahrheit; Haken ware_in_tasche in polizei2.js)
       if (T.Q) T.Q.o.ware_in_tasche = () => T.Wa.in_tasche();
     }
+    // Paket A6b (28.11.2026, Auftrag 2026-11-28-2309-ausbau-a): Labor in der eigenen Wohnung – nur mit Immobilien und Ware der Welt; Fahndung, Gewahrsam, unterwegs wie bei den Immobilien
+    if (T.Im && T.Wa && M.LA && hat('labor')) {
+      T.La = new M.LA.Labor({ immobilien: T.Im, ware: T.Wa, geld: G,
+        fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam), unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
+      W.melde_an('labor', 'folgen', T.La); T.La.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

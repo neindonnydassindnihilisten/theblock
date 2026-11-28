@@ -1,0 +1,48 @@
+✔ LB1 Grundlagen
+✔ LB2 Einrichten
+✔ LB3 Herstellen
+✔ LB4 Abholen
+✔ LB5 Verkauf und Festnahme
+✔ LB6 Unberührt
+✔ LB7 Langlauf
+30 Tage täglich abgeholt: 360 Stück [Ware 9] (Straßenwert in der Mitte der Spanne rund 57600 DM, Labor 45000 DM)
+  rot L01 Kosten 40 000 DM – 4 von 7 (rot: LB1 LB2 LB5)
+  rot L02 Lager 13 – 5 von 7 (rot: LB1 LB3)
+  rot L03 zwei Labore – 6 von 7 (rot: LB1)
+  rot L04 Takt 1:50 h – 5 von 7 (rot: LB1 LB3)
+  rot L05 Haustür 6 m – 4 von 7 (rot: LB1 LB2 LB4)
+  rot L06 auch wohlhabend – 5 von 7 (rot: LB1 LB2)
+  rot L07 nur einfach – 5 von 7 (rot: LB1 LB2)
+  rot L08 gesucht erst ab Stufe 2 – 6 von 7 (rot: LB2)
+  rot L09 fremde Wohnung – 6 von 7 (rot: LB2)
+  rot L10 zweites Labor erlaubt – 6 von 7 (rot: LB2)
+  rot L11 Sorte ungeprüft – 6 von 7 (rot: LB2)
+  rot L12 Einrichten im Gewahrsam – 6 von 7 (rot: LB2)
+  rot L13 Einrichten aus dem Auto – 6 von 7 (rot: LB2)
+  rot L14 Einrichten ohne Abstand – 6 von 7 (rot: LB2)
+  rot L15 Geld sauber zuerst – 6 von 7 (rot: LB2)
+  rot L16 Geld in eine Kasse statt nach auswärts – 6 von 7 (rot: LB2)
+  rot L17 Einrichten ohne Geld – 6 von 7 (rot: LB2)
+  GRÜN L18 volles Lager sammelt Zeit an – 7 von 7 (rot: )
+  rot L19 Uhr springt auf jetzt (angefangenes Stück verloren) – 5 von 7 (rot: LB3 LB4)
+  rot L20 Lager über die Grenze – 6 von 7 (rot: LB3)
+  rot L21 ein Stück je Schritt (Zeitsprung) – 4 von 7 (rot: LB3 LB4 LB7)
+  rot L22 Abholen ohne Abstand – 6 von 7 (rot: LB4)
+  rot L23 Abholen im Gewahrsam – 6 von 7 (rot: LB4)
+  rot L24 Abholen aus dem Auto – 6 von 7 (rot: LB4)
+  rot L25 Abholen an fremder Wohnung – 6 von 7 (rot: LB4)
+  GRÜN L26 Abholen ohne Herstellen bis jetzt – 7 von 7 (rot: )
+  rot L27 Lager wird beim Abholen ganz leer – 6 von 7 (rot: LB4)
+  rot L29 Verkauf lässt das Labor – 6 von 7 (rot: LB5)
+  rot L30 Verkauf erst im nächsten Schritt erkannt – 6 von 7 (rot: LB5)
+  rot L31 Festnahme nimmt das Labor – 6 von 7 (rot: LB5)
+  rot L32 Prüfsumme ohne Lager – 6 von 7 (rot: LB1)
+  rot L33 Prüfsumme ohne Uhr – 6 von 7 (rot: LB1)
+  rot L34 Prüfsumme ohne Sorte – 6 von 7 (rot: LB1)
+  rot L35 nächstes Stück falsch bei vollem Lager – 6 von 7 (rot: LB3)
+  rot L36 Einrichten beginnt mit Lager 1 – 3 von 7 (rot: LB2 LB3 LB4 LB5)
+  rot L37 einlege ohne Grenze – 6 von 7 (rot: LB4)
+  GRÜN L38 einlege unbekannte Sorte – 7 von 7 (rot: )
+  GRÜN L39 einlege negative Menge – 7 von 7 (rot: )
+  rot L40 Selbstprüfung sieht zu volles Lager nicht – 6 von 7 (rot: LB1)
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 35 von 39
