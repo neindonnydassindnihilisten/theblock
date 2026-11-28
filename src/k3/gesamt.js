@@ -133,6 +133,13 @@
         fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam), unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('labor', 'folgen', T.La); T.La.verbinde(W);
     }
+    // Paket A8a (29.11.2026, Auftrag 2026-11-29-0010-ausbau-a): Fundsachen – Orte aus D.k3fd, Trödler aus der Wirtschaft, Pleite aus den Betrieben, Gewahrsam aus Polizei II
+    if (T.Wi && M.FD && hat('fund') && D.k3fd) {
+      T.Fd = new M.FD.Fund({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, saat: o.saat ?? 1,
+        daten: D.k3fd, laeden: D.k3w, gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
+        unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
+      W.melde_an('fund', 'folgen', T.Fd); T.Fd.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

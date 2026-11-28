@@ -1,0 +1,7 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Fund (vor Paket A8a):
+✗ GF1 Fund in der Gesamtwelt
+✗ GF2 Festnahme und Gewahrsam
+✗ GF3 im eigenen Auto und als Fahrgast
+✗ GF4 Trödler der echten Wirtschaft
+✗ GF5 Gleichlauf und unberührt
+ERGEBNIS: 0 von 5 Prüfungen
