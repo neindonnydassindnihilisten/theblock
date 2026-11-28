@@ -1,0 +1,29 @@
+Ausgangswert W11 am Kern Fassung 1 (Lauf 6, ../../../tmp/claude-0/ware-f1.js):
+  ROT  B1 einfach: Ablehnung 0,22 und Faktor 0,95 aus KLASSE
+  ROT  B2 Kunde ohne Haushalt: kein_kunde, nicht gefragt
+  grün L unbekannte Schicht wie einfach (Regel schicht_sonst)
+  ROT  B4 Festnahmen-Zähler sinkt (anderer Spielstand): keine Festnahme
+  ROT  B5 Sperre je Person: ein Benannter mit neuer Läufernummer
+  ROT  B6 nach einem Raub leer bis morgen
+  ROT  B7 nicht im Unterschlupf
+  ROT  B8 Kunde aus Leute II wie beim Raub (kunde_aus_npc2)
+  grün L Ruf-Deckel über Mitternacht und nach einem Zeitsprung
+  ROT  L Ruf nur für Verkäufe (kein Geld, Ablehnung)
+  ROT  L kein Geld zählt als gefragt
+  grün L Hehler über die Mitte (Tür weit weg)
+  grün L Öffnungszeit des Hehlers auf beiden Grenzen
+  grün L der Kern misst den Abstand selbst
+  grün L einmal am Tag über alle Sorten
+  grün L Zufall hängt an Saat und Tag
+  grün L Prüfsumme sieht Ruf-Tag, Grundstand, Zähler
+  grün L Selbstprüfung: Ruf über dem Deckel, halbe Stück
+  grün L Aufräumen der Gefragten (größter Fall) behält heute
+B1 Schichten [{"arm":0.15,"einfach":0.25,"wohlhabend":0.4},{"arm":0.7,"einfach":1,"wohlhabend":1.5}]
+B2 [{"ok":false,"grund":"kein_geld"},{"ok":false,"grund":"schon_gefragt"},{"ok":false,"grund":"kein_geld"}]
+B4 Zähler 5 → 2: Tasche 0 (6), dann 2 → 3: 0 (0)
+B5 [{"ok":false,"grund":"lehnt_ab"},{"ok":true,"kunde":10326,"sorte":"w2","n":2,"je_pf":850,"pf":1700}]
+B6 ["ok","lehnt_ab","ok","ok","ok","lehnt_ab","ok","ok","ok","lehnt_ab","lehnt_ab","lehnt_ab","lehnt_ab","lehnt_ab","ok","lehnt_ab","ok","ok","ok","keine_ware"]
+B7 [{"ok":true,"kunde":10347,"sorte":"w2","n":2,"je_pf":1100,"pf":2200},{"ok":false,"grund":"schon_gefragt"}]
+B8 kunde_aus_npc2 fehlt
+kein Geld: Ruf 3, kein_geld 0
+kein Geld, dann noch einmal: [{"ok":false,"grund":"keine_ware"},{"ok":false,"grund":"keine_ware"}]

@@ -40,14 +40,17 @@ const am_markt = T => { T.W.spieler.x = MARKT.x; T.W.spieler.y = MARKT.z; };
 const spielmin = (T, n) => T.W.laufe_echt(n * 60 / SOLL.spielsek);
 const nul = o => Object.values(o).every(v => v === 0);
 // ticken an den echten Läufern: zum nächsten Läufer gehen (0,5 m daneben), im selben Schritt fragen; höchstens n Läufer, bis k Verkäufe
-function ticke_rund(T, sorte, n, k = 99) {
+function ticke_rund(T, sorte, n, k = 99, o_vorher = null) {
   const R = []; let verk = 0;
   for (let i = 0; i < n && verk < k; i++) {
-    const sp = T.W.spieler, gefragt = new Set(R.map(r => r.nr));
+    // wer in dieser Welt schon gefragt wurde, wird übersprungen (über alle Runden der Welt)
+    const sp = T.W.spieler, gefragt = T.__gefragt || (T.__gefragt = new Set());
     let best = null, bd = Infinity; for (const m of T.F.leute) { if (gefragt.has(m.nr)) continue; const q = T.F.lage(m), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d < bd) { bd = d; best = { m, q }; } }
     if (!best) break; sp.x = best.q.x + 0.5; sp.y = best.q.y;
     const K = T.Wa.kunde ? T.Wa.kunde({ nr: best.m.nr, x: best.q.x, y: best.q.y, m: best.m }) : null, k0 = K && T.G.stand(K.topf) ? T.G.stand(K.topf).s + T.G.stand(K.topf).w : null;
-    const r = T.Wa.ticke(best.m.nr, sorte); R.push({ nr: best.m.nr, r, K, k0, k1: K && T.G.stand(K.topf) ? T.G.stand(K.topf).s + T.G.stand(K.topf).w : null });
+    const q0 = T.N2 ? T.N2.lage0(best.m) : null, h = q0 ? T.N2.wohnung_fuer(q0.x, q0.y, best.m.nr) : null, vorher = o_vorher ? o_vorher(T, best) : null;
+    if (o_vorher && vorher === null) { spielmin(T, 0.2); continue; }   // ohne Stelle für die Streife: diesen Läufer nicht fragen
+    const r = T.Wa.ticke(best.m.nr, sorte); gefragt.add(best.m.nr); R.push({ nr: best.m.nr, r, K, k0, h, benannt: !!best.m.benannt, vorher, k1: K && T.G.stand(K.topf) ? T.G.stand(K.topf).s + T.G.stand(K.topf).w : null });
     if (r.ok) verk++; spielmin(T, 0.5);
   }
   return R;
@@ -66,6 +69,9 @@ let summe1 = null;
       am_markt(T); spielmin(T, 2); am_markt(T); const b0 = bar(T), R = ticke_rund(T, 'w2', 40), ok = R.filter(x => x.r.ok), b1 = bar(T);
       if (ok.length < 3) f.push('am Markt nur ' + ok.length + ' Verkäufe an ' + R.length + ' Läufer (' + JSON.stringify(R.slice(0, 6).map(x => x.r.grund || 'ok')) + ')');
       for (const x of ok) { if (!x.K || !/^(hh|p):/.test(x.K.topf)) f.push('Kunde ' + x.nr + ' ohne Haushalt ' + JSON.stringify(x.K)); else if (x.k0 - x.k1 !== x.r.pf) f.push('Kunde ' + x.nr + ' zahlt ' + (x.k0 - x.k1) + ' statt ' + x.r.pf); }
+      // Haushalt und Schicht wie Leute II beim Raub: Wohnung am Ort ohne Versatz (lage0), Schicht des Hauses (zweiter Prüfer, Befunde 21, 26)
+      let vgl = 0; for (const x of ok) { if (x.benannt || !x.h) continue; vgl++; if (x.K.topf !== 'hh:' + x.h[0] || x.r.schicht !== x.h[4]) f.push('Kunde ' + x.nr + ': ' + x.K.topf + ' / ' + x.r.schicht + ' statt hh:' + x.h[0] + ' / ' + x.h[4]); }
+      if (!vgl) f.push('Fall leer: kein namenloser Kunde zum Vergleich');
       const summe = ok.reduce((a, x) => a + x.r.pf, 0); if (b1.w - b0.w !== summe || b1.s !== b0.s) f.push('Spieler: schwarz +' + (b1.w - b0.w) + ', sauber +' + (b1.s - b0.s) + ' statt schwarz +' + summe);
       const gruende = {}; for (const x of R) { const g = x.r.ok ? 'ok' : x.r.grund; gruende[g] = (gruende[g] || 0) + 1; }
       if (gruende.zu_weit) f.push(gruende.zu_weit + '× zu weit, obwohl 0,5 m daneben');
@@ -94,7 +100,18 @@ let summe1 = null;
     if (!T.N.zeugen.some(z => z.art === 'ticken' && kunde_von.has(z.ereignis))) f.push('Fall leer: kein Zeuge eines Verkaufs');
     const zg = T.N.zeugen.filter(z => z.art === 'ticken').length;
     if (!(T.N.z.wahrgenommen > w0)) f.push('niemand nimmt das Ticken wahr (' + ok.length + ' Verkäufe am Markt)');
-    beleg = ok.length + ' Verkäufe: ' + ev.length + ' Ereignisse, ' + taten.length + ' Taten bei der Polizei (Schwere 1), ' + (T.N.z.wahrgenommen - w0) + ' Wahrnehmungen, ' + zg + ' Zeugen (kein Kunde), Fahndung Stufe ' + T.P.fahndung.stufe;
+    // eine Streife hält 12 m neben dem Spieler (nächster Punkt des Spurnetzes): ein Verkauf vor ihren Augen ist sofort gemeldet, Fahndung (zweiter Prüfer, Befunde 18, 19)
+    const u = T.P.einheiten.find(e => e.art === 'streife'); let st = -1, gesehen = 0;
+    if (!u) f.push('Fall leer: keine Streife');
+    else { const sp = T.W.spieler; let best = null; for (const q of T.P.sp) { const d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d >= 8 && d <= 14 && (!best || d < best.d)) best = { q, d }; }
+      if (!best) f.push('Fall leer: kein Punkt des Spurnetzes 8–14 m neben dem Markt');
+      else { // vor jedem Fragen hält die Streife am nächsten Punkt des Spurnetzes 5–18 m neben dem Spieler mit freier Sicht zu ihm und zum Kunden (er geht zu den Läufern)
+        let abst = null; const halte = (Tt, be) => { const p = Tt.W.spieler, k = be.q; let b = null; for (const q of Tt.P.sp) { const d = Math.hypot(q.x - p.x, q.y - p.y); if (d >= 5 && d <= 18 && Tt.P.frei(q.x, q.y, p.x, p.y) && Tt.P.frei(q.x, q.y, k.x, k.y) && (!b || d < b.d)) b = { q, d }; } if (b) { Tt.P.stelle(u, b.q.r, b.q.d, { halt: true }); abst = b.d; } return b ? b.d : null; };
+        am_hehler(T); const k2 = T.Wa.kaufe(H1.id, 'w2', 30 - T.Wa.in_tasche()); if (!k2.ok && T.Wa.in_tasche() === 0) f.push('Fall leer: Nachkauf ' + JSON.stringify(k2)); spielmin(T, 2); am_hehler(T);
+        // diese Runde vor dem Hehler (Straße mit Gehweg; am Markt liegt die Fahrbahn hinter Ständen und Wänden)
+        const m0 = T.P.meldungen.length, R2 = ticke_rund(T, 'w2', 40, 1, halte); spielmin(T, 0.2); gesehen = T.P.meldungen.slice(m0).filter(m => m.quelle === 'polizei' && m.art === 'ticken').length; st = T.P.fahndung.stufe;
+        const v = R2.find(x => x.r.ok); if (!v || v.vorher === null) f.push('Fall leer: kein Verkauf neben der Streife'); else if (!gesehen || !(st >= 1)) f.push('Verkauf ' + v.vorher.toFixed(1) + ' m vor der Streife: gemeldet ' + gesehen + ', Stufe ' + st); } }
+    beleg = ok.length + ' Verkäufe: ' + ev.length + ' Ereignisse, ' + taten.length + ' Taten bei der Polizei (Schwere 1), ' + (T.N.z.wahrgenommen - w0) + ' Wahrnehmungen, ' + zg + ' Zeugen (kein Kunde); vor einer haltenden Streife: gemeldet, Fahndung Stufe ' + st;
   }
   pruef(PRUEF[1], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg);
 }
@@ -109,6 +126,7 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gw' + T.
     fahndung_hier(T); spielmin(T, 1); const fn = T.Q.festnahme(); spielmin(T, 1);
     if (n0 !== 12) f.push('Fall leer: Tasche ' + n0); if (!T.Q.gewahrsam) f.push('Fall leer: Festnahme ' + JSON.stringify(fn));
     else { if (T.Wa.in_tasche() !== 0) f.push('nach der Festnahme noch ' + T.Wa.in_tasche() + ' Stück'); if (T.Wa.z.beschlagnahmt !== 12) f.push('beschlagnahmt ' + T.Wa.z.beschlagnahmt);
+      const ez = T.Q.gewahrsam.eingezogen || {}; if (ez.ware !== 12) f.push('Polizei II zieht ' + ez.ware + ' Stück ein statt 12 (eine Wahrheit: Tasche des Kerns Ware)');
       const a = T.Wa.kaufe(H1.id, 'w4', 1), b = T.Wa.ticke(1, 'w4'); if (a.ok || a.grund !== 'gewahrsam' || b.ok || b.grund !== 'gewahrsam') f.push('im Gewahrsam: ' + JSON.stringify([a, b]));
       beleg = 'Festnahme: 12 Stück beschlagnahmt, im Gewahrsam weder Hehler noch Ticken'; }
   }
@@ -119,8 +137,11 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gw' + T.
 {
   const f = []; const T = welt(); if (!T.Wa) f.push('Fall leer');
   else { spielmin(T, 1); am_hehler(T); T.auto = { id: 'A1', farbe: 0, v: 0 }; const a = T.Wa.kaufe(H1.id, 'w2', 2); T.auto = null; const b = T.Wa.kaufe(H1.id, 'w2', 2); T.auto = { id: 'A1', farbe: 0, v: 0 };
-    const c = T.Wa.ticke(1, 'w2'); if (a.ok || a.grund !== 'unterwegs' || !b.ok || c.ok || c.grund !== 'unterwegs') f.push('Auto: ' + JSON.stringify([a, b.ok, c])); }
-  pruef(PRUEF[3], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'im Auto: kein Hehler, kein Ticken; zu Fuß: Kauf');
+    const c = T.Wa.ticke(1, 'w2'); if (a.ok || a.grund !== 'unterwegs' || !b.ok || c.ok || c.grund !== 'unterwegs') f.push('Auto: ' + JSON.stringify([a, b.ok, c]));
+    T.auto = null;
+    // als Fahrgast in Bus, Straßenbahn, Taxi (Fahrt gesetzt, ohne Schritt; danach zurück)
+    for (const k of ['MB', 'MT', 'TX']) { if (!T[k]) { f.push('Fall leer: ' + k + ' fehlt'); continue; } const alt = T[k].fahrt; T[k].fahrt = { platzhalter: 1 }; const r = T.Wa.kaufe(H1.id, 'w2', 1); T[k].fahrt = alt; if (r.ok || r.grund !== 'unterwegs') f.push(k + ' Fahrgast: ' + JSON.stringify(r)); } }
+  pruef(PRUEF[3], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'im Auto und als Fahrgast (Bus, Bahn, Taxi): kein Hehler, kein Ticken; zu Fuß: Kauf');
 }
 
 // ---------- GW5 Ruf über den Aufstieg der Gesamtwelt ----------
@@ -147,7 +168,10 @@ const MU = [
   ['GW3 Gewahrsam nicht verbunden', "festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),", "festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => false,"],
   ['GW4 Auto zählt nicht', "(T.TX && T.TX.fahrt)) });\n      W.melde_an('ware'", "(T.TX && T.TX.fahrt)) && false });\n      W.melde_an('ware'"],
   ['GW1 Läufer nicht verbunden', 'const laeufer = (x, y, r) => { const L = []; if (!F) return L;', 'const laeufer = (x, y, r) => { const L = []; if (F) return L;'],
-  ['GW1 Kunde ohne Haushalt', 'const kunde = q => { if (!N2) return null;', 'const kunde = q => { if (N2) return null;'],
+  ['GW1 Kunde ohne Haushalt', 'const kunde = M.WA.kunde_aus_npc2(N2, () => W.uhr.t);', 'const kunde = M.WA.kunde_aus_npc2(null, () => W.uhr.t);'],
+  ['GW1 Kunde mit eigener Schicht (immer einfach)', 'const kunde = M.WA.kunde_aus_npc2(N2, () => W.uhr.t);', "const kunde0 = M.WA.kunde_aus_npc2(N2, () => W.uhr.t), kunde = q => { const k = kunde0(q); return k && Object.assign(k, { schicht: 'einfach' }); };"],
+  ['GW4 nur das Auto zählt', "(T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });\n      W.melde_an('ware'", "false) });\n      W.melde_an('ware'"],
+  ['GW3 Polizei II zählt ihre eigene Ware', 'if (T.Q) T.Q.o.ware_in_tasche = () => T.Wa.in_tasche();', ''],
   ['GW5 Aufstieg nicht übergeben', 'aufstieg: T.Au || null, daten: D.k3w,', 'aufstieg: null, daten: D.k3w,'],
   ['GW1 Ware meldet sich nicht an', "W.melde_an('ware', 'folgen', T.Wa); T.Wa.verbinde(W);", 'T.Wa.verbinde(W);']
 ];

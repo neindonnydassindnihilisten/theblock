@@ -29,7 +29,8 @@
     job_tagelohn: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 25, ignorieren: 75 } },
     // Paket A6a (28.11.2026, Auftrag 2026-11-28-1753-ausbau-a; Bauzettel docs/plan/bauzettel-ware-ab.md): der Spieler verkauft einem Läufer Ware – ein leises Verbrechen (nur wer es sieht);
     // der Kunde selbst ist kein Zeuge (daten.opfer); die Polizei hört es als Verbrechen (Schwere aus ihrem Vorgabewert 1)
-    ticken: { hoeren: 0, sehen: 10, schwere: 1, klasse: 'verbrechen' }
+    // Fassung 2 (zweiter Prüfer, Befund 18): sehen 20 m wie die Bedrohung – mit 10 m sah die Polizei es praktisch nie
+    ticken: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' }
     // AUSBAU-A Ende
   };
   const REGELN = {

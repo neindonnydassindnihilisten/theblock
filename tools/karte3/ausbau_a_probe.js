@@ -180,18 +180,17 @@
   if (wi && gd && window.K3 && window.K3.Ware3) {
     const { Ware } = window.K3.Ware3, W = wi.W, dm = window.K3.Geld3.dm, F = k3 && k3.F, N2 = n2p ? n2p.n2 : null, Q = p2 && p2.Q;
     const laeufer = (x, y, r) => { const L = []; if (!F) return L; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) L.push({ nr: m.nr, x: q.x, y: q.y, m }); } return L; };
-    // wie gesamt.js (markierte Stelle AUSBAU-A, Paket A6a): Benannte zahlen aus ihrem Topf p:<Kennung>, sonst der Haushalt hh:<Haus>
-    const kunde = q => { if (!N2) return null; const r = q.m && q.m.benannt ? N2.ben.get(q.m.benannt) : null;
-      if (r && !r.neu && gd.g.stand('p:' + r.id)) return { topf: 'p:' + r.id, schicht: r.schicht };
-      const h = r ? [r.haus, null, null, null, r.schicht] : N2.wohnung_fuer(q.x, q.y, q.nr); return h && h[0] ? { topf: 'hh:' + h[0], schicht: h[4] } : null; };
+    // wie gesamt.js: der Kunde wie beim Raub in Leute II (ware.js kunde_aus_npc2, eine Wahrheit)
+    const kunde = window.K3.Ware3.kunde_aus_npc2(N2, () => W.uhr.t);
     const wa = new Ware({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, aufstieg: A.a4 ? A.a4.au : null, daten: D.k3w, laeufer, kunde, saat: 1,
-      festnahmen: () => (Q ? Q.z.festnahmen : 0), gewahrsam: () => !!(Q && Q.gewahrsam),
+      festnahmen: () => (Q ? Q.z.festnahmen : 0), gewahrsam: () => !!(Q && Q.gewahrsam), drin: () => !!(Q && Q.drin),
       unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
         return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
     W.melde_an('ware', 'folgen', wa); wa.verbinde(W);
+    if (Q) Q.o.ware_in_tasche = () => wa.in_tasche();
     const G6 = gruppe('Ausbau A6 (Probe): Ware'); let m6 = '', sorte = 'w2';
     const GRUND = { nicht_moeglich: 'hier nicht möglich', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', kein_hehler: 'hier ist kein Hehler', unbekannt: 'unbekannte Sorte', zu: 'der Laden ist gerade zu',
-      zu_weit: 'zu weit weg', tasche_voll: 'die Tasche ist voll (höchstens 30 Stück)', kein_geld: 'nicht genug Geld', keine_ware: 'keine Ware dieser Sorte in der Tasche', schon_gefragt: 'den hast du heute schon gefragt', lehnt_ab: 'will nicht' };
+      zu_weit: 'zu weit weg', tasche_voll: 'die Tasche ist voll (höchstens 30 Stück)', kein_geld: 'nicht genug Geld', keine_ware: 'keine Ware dieser Sorte in der Tasche', schon_gefragt: 'den hast du heute schon gefragt', lehnt_ab: 'will nicht', kein_kunde: 'der will nichts (kein Haushalt)', drinnen: 'erst rausgehen' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:200px;display:block;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'warezettel'; document.body.appendChild(zl);   // nicht „wzettel“: den hat die Probe Wirtschaft (Lauf 6, Ladetest)
     const naechster = () => { const sp = W.spieler; let b = null, bd = Infinity; for (const q of laeufer(sp.x, sp.y, wa.R.kunde_m)) { const d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d < bd) { bd = d; b = q; } } return b; };
     const text6 = () => { const z = ['[Ware – Platzhalter]'], h = wa.hehler_hier(), S = wa.R.sorten[sorte];

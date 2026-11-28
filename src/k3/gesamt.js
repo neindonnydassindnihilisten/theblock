@@ -118,13 +118,14 @@
     if (T.Wi && M.WA && hat('ware')) {
       const F = T.F, N2 = T.N2;
       const laeufer = (x, y, r) => { const L = []; if (!F) return L; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) L.push({ nr: m.nr, x: q.x, y: q.y, m }); } return L; };
-      const kunde = q => { if (!N2) return null; const r = q.m && q.m.benannt ? N2.ben.get(q.m.benannt) : null;
-        if (r && !r.neu && G.stand('p:' + r.id)) return { topf: 'p:' + r.id, schicht: r.schicht };
-        const h = r ? [r.haus, null, null, null, r.schicht] : N2.wohnung_fuer(q.x, q.y, q.nr); return h && h[0] ? { topf: 'hh:' + h[0], schicht: h[4] } : null; };
+      // der Kunde wie beim Raub in Leute II (ware.js kunde_aus_npc2: Akte → p:<Kennung> bzw. hh:<Haus>, sonst Haushalt der Wohnung am Ort lage0; leer nach einem Raub)
+      const kunde = M.WA.kunde_aus_npc2(N2, () => W.uhr.t);
       T.Wa = new M.WA.Ware({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, aufstieg: T.Au || null, daten: D.k3w, laeufer, kunde, saat: o.saat ?? 1,
-        festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
+        festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin),
         unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('ware', 'folgen', T.Wa); T.Wa.verbinde(W);
+      // Polizei II zählt beim Einziehen die Ware aus der Tasche (eine Wahrheit; Haken ware_in_tasche in polizei2.js)
+      if (T.Q) T.Q.o.ware_in_tasche = () => T.Wa.in_tasche();
     }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }

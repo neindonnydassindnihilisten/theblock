@@ -1,5 +1,7 @@
 // THE BLOCK – Ware und Ticken (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A6a; Bauzettel docs/plan/bauzettel-ware-ab.md).
-// Fassung 1 (Lauf 6, 28.11.2026, Auftrag 2026-11-28-1753-ausbau-a), geschrieben nach der Prüfung test/k3-ware.cjs (Ausgangswert art/karte3/ware-ausgangswert.txt, F73).
+// Fassung 2 (Lauf 6, 28.11.2026, Auftrag 2026-11-28-1753-ausbau-a) nach dem zweiten Prüfer: Schichten nach einer Regel aus KLASSE umgelegt, Kunde ohne Haushalt „kein_kunde“, Sperre je Person
+// (Benannte über ihre Kennung), nach einem Raub leer bis zum nächsten Tag, nicht im Unterschlupf, Festnahme nur bei steigendem Zähler, Kunde aus Leute II wie beim Raub (kunde_aus_npc2).
+// Fassung 1 geschrieben nach der Prüfung test/k3-ware.cjs (Ausgangswert art/karte3/ware-ausgangswert.txt, F73).
 // Beim Hehler (Hinterzimmer bestimmter Läden) Ware kaufen – das Geld verlässt die Stadt (Großhandel) –, sie in der Tasche tragen und an Läufer auf der Straße verkaufen („ticken“):
 // ein Läufer bis 3 m, einmal je Spieltag gefragt, lehnt nach seiner Schicht ab oder nimmt 1–3 Stück zum Straßenpreis; er zahlt aus dem Topf seines Haushalts, beim Spieler kommt es
 // schwarz an, im selben Augenblick (Lehre LA6). Jeder Verkauf meldet „ticken“ (Leute I: Zeugen, Polizei: Verbrechen) und gibt Ruf (höchstens 3 am Spieltag). Festnahme: Tasche leer
@@ -18,8 +20,11 @@
     nah_m: 8,                // an Tür oder Mitte des Ladens (wie Betriebe, Arbeit)
     kunde_m: 3,              // so nah steht der Läufer (wie npc2.js kontakt_m)
     tasche_max: 30,          // Stück, alle Sorten zusammen (A)
-    nein: { arm: 0.15, einfach: 0.25, wohlhabend: 0.40 },     // Ablehnung je Schicht (erfahrung-altes-spiel.json KLASSE.nein auf 3 Schichten)
-    faktor: { arm: 0.7, einfach: 1.0, wohlhabend: 1.5 },      // Preis je Schicht (KLASSE.ware auf 3 Schichten)
+    // je Schicht aus erfahrung-altes-spiel.json KLASSE (4 Schichten) nach einer Regel: arm = Schicht 1, einfach = Schicht 2, wohlhabend = Mittel der Schichten 3 und 4
+    nein: { arm: 0.15, einfach: 0.22, wohlhabend: 0.35 },     // Ablehnung (KLASSE.nein 0,15 / 0,22 / 0,3 / 0,4)
+    faktor: { arm: 0.7, einfach: 0.95, wohlhabend: 1.475 },   // Preis (KLASSE.ware 0,7 / 0,95 / 1,25 / 1,7)
+    schicht_sonst: 'einfach',   // kennt der Haushalt keine Schicht: wie die Mehrheit der Häuser (2 986 von 3 371) (A)
+    gefragt_max: 5000,          // so viele Gefragte im Speicher, dann werden die der Vortage gelöscht (A)
     menge_max: 3,            // 1 bis 3 Stück (erfahrungen.md 10)
     ruf_tag_max: 3,          // Ruf aus Ticken höchstens so viel am Spieltag (A, wie Raub)
     ereignis_m: 10, ereignis_s: 60   // Ereignis „ticken“ am Kunden (A)
@@ -36,18 +41,19 @@
   class Ware {
     // o: wirtschaft (laeden, offen), geld, betriebe (optional: Stand, pleite), aufstieg (optional: gib('ticken')), daten (art/karte3/wirtschaft.json – Türen),
     //    laeufer (x, y, r) → [{ nr, x, y, … }] im Umkreis, kunde (q) → { topf, schicht } (Haushalt des Läufers), festnahmen () → Zähler der Polizei II,
-    //    gewahrsam () → ja/nein, unterwegs () → ja/nein (Auto, Bus, Bahn, Taxi), saat, regeln (überschreibt REGELN)
+    //    gewahrsam () → ja/nein, unterwegs () → ja/nein (Auto, Bus, Bahn, Taxi), drin () → ja/nein (in einem Unterschlupf oder einer Werkstatt der Polizei II), saat, regeln (überschreibt REGELN)
+    //    kunde (q) liefert { topf, schicht, id (Kennung eines Benannten, sonst fehlt sie), leer (nach einem Raub: hat bis zum nächsten Tag nichts dabei) } oder null
     constructor(o) {
       this.w = o.wirtschaft; this.g = o.geld; this.b = o.betriebe || null; this.au = o.aufstieg || null; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.laeufer = o.laeufer || (() => []); this.kunde = o.kunde || (() => null); this.festnahmen = o.festnahmen || (() => 0);
-      this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.saat = o.saat ?? 1;
+      this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.drin = o.drin || (() => false); this.saat = o.saat ?? 1;
       this.tuer = new Map(((o.daten && o.daten.laeden) || []).map(l => [l.id, l.tuer || null]));
       this.tasche = {}; for (const k of Object.keys(this.R.sorten)) this.tasche[k] = 0;
       this.welt = null; this.fest0 = null;
-      this.gefragt = new Map();    // Läufer → Spieltag, an dem er zuletzt gefragt wurde
+      this.gefragt = new Map();    // Person (n<Nummer> für Namenlose, Kennung für Benannte) → Spieltag, an dem sie zuletzt gefragt wurde
       this.ruf_tag = -1; this.ruf_heute = 0;
       this.zuletzt = null; this.nr = 0;
-      this.z = { gekauft: 0, einkauf_pf: 0, verkauft: 0, stueck: 0, verkauf_pf: 0, gefragt: 0, abgelehnt: 0, kein_geld: 0, beschlagnahmt: 0, festnahmen: 0, ruf: 0, ereignisse: 0 };
+      this.z = { gekauft: 0, einkauf_pf: 0, verkauft: 0, stueck: 0, verkauf_pf: 0, gefragt: 0, abgelehnt: 0, kein_geld: 0, kein_kunde: 0, beschlagnahmt: 0, festnahmen: 0, ruf: 0, ereignisse: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     // ---------- Hilfen ----------
@@ -85,20 +91,25 @@
     ticke(nr, sorte) {
       if (this.gewahrsam()) return this._nein('gewahrsam');
       if (this.unterwegs()) return this._nein('unterwegs');
+      if (this.drin()) return this._nein('drinnen');
       if (!this.sorte(sorte)) return this._nein('unbekannt');
       if (!(this.tasche[sorte] > 0)) return this._nein('keine_ware');
       const p = this._sp(); if (!p) return this._nein('nicht_moeglich');
       const q = (this.laeufer(p.x, p.y, this.R.kunde_m) || []).find(x => x.nr === nr && Math.hypot(x.x - p.x, x.y - p.y) <= this.R.kunde_m);
       if (!q) return this._nein('zu_weit');
-      const tag = this._tag(); if (this.gefragt.get(nr) === tag) return this._nein('schon_gefragt');
-      this.gefragt.set(nr, tag); this.z.gefragt++;
-      if (this.gefragt.size > 5000) for (const [k, v] of this.gefragt) if (v < tag) this.gefragt.delete(k);
-      const K = this.kunde(q) || {}, sch = hat(this.R.nein, K.schicht) ? K.schicht : 'einfach';
-      if (wurf(this.saat, 'ware-nein', tag, nr) < this.R.nein[sch]) { this.z.abgelehnt++; return this._nein('lehnt_ab'); }
-      const S = this.sorte(sorte), u = wurf(this.saat, 'ware-preis', tag, nr);
+      // wer der Kunde ist und woher sein Geld kommt (Leute II); ohne Haushalt kein Kunde (zählt nicht als gefragt)
+      const K = this.kunde(q); if (!K || !K.topf || !this.g.stand(K.topf)) { this.z.kein_kunde++; return this._nein('kein_kunde'); }
+      // die Sperre gilt je Person: ein Benannter mit neuer Läufernummer ist derselbe Kunde
+      const wer = K.id ? String(K.id) : 'n' + nr, tag = this._tag(); if (this.gefragt.get(wer) === tag) return this._nein('schon_gefragt');
+      this.gefragt.set(wer, tag); this.z.gefragt++;
+      if (this.gefragt.size > this.R.gefragt_max) for (const [k, v] of this.gefragt) if (v < tag) this.gefragt.delete(k);
+      const sch = hat(this.R.nein, K.schicht) ? K.schicht : this.R.schicht_sonst;
+      if (wurf(this.saat, 'ware-nein', tag, wer) < this.R.nein[sch]) { this.z.abgelehnt++; return this._nein('lehnt_ab'); }
+      const S = this.sorte(sorte), u = wurf(this.saat, 'ware-preis', tag, wer);
       const je = r50((S.dm[0] + (S.dm[1] - S.dm[0]) * u) * this.R.faktor[sch] * 100);
-      const will = 1 + Math.floor(wurf(this.saat, 'ware-menge', tag, nr) * this.R.menge_max);
-      const T = K.topf ? this.g.stand(K.topf) : null, da = T ? T.s + T.w : 0;
+      const will = 1 + Math.floor(wurf(this.saat, 'ware-menge', tag, wer) * this.R.menge_max);
+      // nach einem Raub hat er bis zum nächsten Spieltag nichts dabei (Leute II, leer_bis)
+      const T = K.leer ? null : this.g.stand(K.topf), da = T ? T.s + T.w : 0;
       const n = Math.min(will, this.tasche[sorte], Math.floor(da / je));
       if (n <= 0) { this.z.kein_geld++; return this._nein('kein_geld'); }
       const b = n * je;
@@ -109,14 +120,16 @@
       if (this.au && this.ruf_heute < this.R.ruf_tag_max) { const r = this.au.gib('ticken', { kunde: nr }); if (r && r.ok) { this.ruf_heute++; this.z.ruf++; } }
       this.z.ereignisse++;
       this.welt.ereignisse.melde('ticken', { x: q.x, y: q.y, reichweite: this.R.ereignis_m, dauer: this.R.ereignis_s, von: 'spieler', daten: { opfer: nr, sorte, n } });
-      this.zuletzt = { nr: ++this.nr, kunde: nr, sorte, n, je_pf: je, pf: b, schicht: sch, t: this.jetzt() };
-      return { ok: true, kunde: nr, sorte, n, je_pf: je, pf: b };
+      this.zuletzt = { nr: ++this.nr, kunde: nr, wer, sorte, n, je_pf: je, pf: b, schicht: sch, t: this.jetzt() };
+      return { ok: true, kunde: nr, wer, sorte, n, je_pf: je, pf: b, schicht: sch };
     }
     // ---------- fester Schritt: Festnahme am Zähler der Polizei II ----------
     schritt(dt, welt) {
       this.welt = welt; const f = this.festnahmen() || 0;
       if (this.fest0 === null) { this.fest0 = f; return; }
-      if (f !== this.fest0) {
+      // sinkt der Zähler (anderer Spielstand), ist das keine Festnahme: nur neuer Grundstand
+      if (f < this.fest0) this.fest0 = f;
+      if (f > this.fest0) {
         this.fest0 = f; this.z.festnahmen++; const n = this.in_tasche();
         if (n > 0) { for (const k in this.tasche) this.tasche[k] = 0; this.z.beschlagnahmt += n; this.zuletzt = { nr: ++this.nr, beschlagnahmt: n, t: this.jetzt() }; }
       }
@@ -130,11 +143,23 @@
       const z = Object.values(this.z);
       for (const k of Object.keys(this.R.sorten)) z.push(this.tasche[k] || 0);
       z.push(this.fest0 === null ? -1 : this.fest0, this.ruf_tag, this.ruf_heute, this.gefragt.size);
-      for (const [nr, tag] of this.gefragt) z.push(nr, tag);
+      for (const [wer, tag] of this.gefragt) z.push(Math.floor(wurf('wer', wer) * 1e9), tag);
       return z;
     }
   }
 
-  const WA = { Ware, REGELN, wurf };
+  // Kunde aus Leute II (npc2.js), genau wie dort beim Raub (_drohung): ein Läufer mit Akte zahlt aus p:<Kennung> (Benannte aus den Daten) bzw. hh:<Haus> (später beförderte),
+  // einer ohne Akte aus dem Haushalt seiner Wohnung (wohnung_fuer am Ort lage0, ohne den Versatz beim Stehen); leer bis zum nächsten Tag nach einem Raub (leer_bis). Befördert niemanden.
+  // Gemeinsam für gesamt.js und die Probe der Spur (eine Wahrheit).
+  function kunde_aus_npc2(N2, jetzt) {
+    return q => {
+      if (!N2) return null; const m = q.m, r = m && m.benannt ? N2.ben.get(m.benannt) : null, t = jetzt ? jetzt() : 0;
+      if (r) return { topf: r.neu ? 'hh:' + r.haus : 'p:' + r.id, schicht: r.schicht, id: r.id, leer: r.leer_bis > t };
+      const p = m && N2.lage0 ? N2.lage0(m) : { x: q.x, y: q.y }, h = N2.wohnung_fuer(p.x, p.y, q.nr);
+      return h && h[0] ? { topf: 'hh:' + h[0], schicht: h[4] } : null;
+    };
+  }
+
+  const WA = { Ware, REGELN, wurf, kunde_aus_npc2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = WA; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Ware3: WA });
 })(typeof window !== 'undefined' ? window : globalThis);

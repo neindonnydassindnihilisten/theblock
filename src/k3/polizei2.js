@@ -142,7 +142,9 @@
     frei_um(t) { let c = Math.floor(t / 86400) * 86400 + this.R.frei_stunde * 3600; while (c < t + this.R.frei_min_s) c += 86400; return c; }
     festnahme() {
       const P = this.P, Fa = P.fahndung, t = this.jetzt(), stufe = Fa.stufe, s = this.sp();
-      const ez = { waffen: this.inventar.waffen.length, liste: this.inventar.waffen.slice(), ware: this.inventar.ware, uniform: this.kleidung === 'uniform' };
+      // AUSBAU-A Anfang (Paket A6a, 28.11.2026, Auftrag 2026-11-28-1753-ausbau-a): die Ware liegt im Kern Ware (Tasche); gibt es ihn, zählt sie dort (eine Wahrheit, Haken o.ware_in_tasche)
+      const ez = { waffen: this.inventar.waffen.length, liste: this.inventar.waffen.slice(), ware: this.o.ware_in_tasche ? this.o.ware_in_tasche() : this.inventar.ware, uniform: this.kleidung === 'uniform' };
+      // AUSBAU-A Ende
       this.inventar = { waffen: [], ware: 0 }; if (ez.uniform) this.kleidung = this.eigene;
       // im Lackierer festgenommen: der bezahlte Auftrag wird fertig (der Wagen steht in der Werkstatt)
       if (this.drin && this.drin.art === 'lackierer') { this.lackiere(this.drin.farbe, this.drin.wagen); this.z.lackiert++; }
