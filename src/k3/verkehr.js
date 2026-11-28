@@ -255,13 +255,14 @@
       if (echt && ziel.L.l >= a.l + 4 && hinten < a.l + 1.5 + (ziel.autos.length ? Math.max(0, 4 - ziel.autos[ziel.autos.length - 1].v) : 0)) { this.grund = 'G4'; return false; }
       if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0)) { this.grund = 'G5'; return false; }
       // Freiraum in der Welt (Messung 18.11.: an engen Ecken stand der Vordermann in der Zielspur noch im Weg): der eigene Wagen an Stellen 0–12 m im Bogen darf kein anderes Auto berühren
-      { const bs = this.seg.get('B' + bid), st = lage(bs.L, 0), B_ = this.breite(a.l), bahn12 = this.bahn13(bid), andere = this.autos.filter(x => { if (x === a) return false; const k = this.koerperJetzt_(x); return Math.hypot(k.x - st.x, k.y - st.y) < 20; }).map(x => { const k = this.koerperJetzt_(x); return this.rechteck(k.x, k.y, k.a, x.l, this.breite(x.l)); });
+      { const bs = this.seg.get('B' + bid), st = lage(bs.L, 0), B_ = this.breite(a.l), bahn12 = this.bahn13(bid), andere = this.autos.filter(x => { if (x === a) return false; const k = this.koerperJetzt_(x); return Math.hypot(k.x - st.x, k.y - st.y) < 20; }).map(x => { const k = this.koerperJetzt_(x); return [x, this.rechteck(k.x, k.y, k.a, x.l, this.breite(x.l))]; });
         if (andere.length) for (let sb = 0; sb <= Math.min(12, bs.L.l + 4); sb += 2) {
           // AUSBAU-B (B1c): Nase und Heck auf dem Weg des Wagens (Zufahrt → Bogen → Ausfahrt). Vorher lag das Heck vor dem Bogen gerade nach hinten: an einer gekrümmten Zufahrt
-          // berührte der gedachte Kasten eines 12-m-Busses die Schlange in der Nachbarspur, und der Bus wartete, bis sie leer war (gemessen 28.11.: 34 s und 7 Wagen)
+          // berührte der gedachte Kasten eines 12-m-Busses die Schlange in der Nachbarspur, und der Bus wartete, bis sie leer war (beobachtet in Lauf 3, 28.11.: 34 s und 7 Wagen – nicht in einer Messdatei festgehalten; Befund 2)
           const f = bahn12(sb), h = bahn12(sb - a.l);
           const r_ = this.rechteck((f.x + h.x) / 2, (f.y + h.y) / 2, Math.atan2(f.y - h.y, f.x - h.x), a.l, B_);
-          if (andere.some(k => this.ueberlappen(r_, k))) { this.grund = 'G12'; return false; }
+          // AUSBAU-B (B1e): der Wagen, der den Freiraum sperrt, wird gemerkt (Vortritt nur, wenn er im Nachbarbogen ist)
+          const hit = andere.find(q => this.ueberlappen(r_, q[1])); if (hit) { this.grund = 'G12'; this.wer = hit[0]; return false; }
         } }
       // AUSBAU-B Anfang (B1c): G13 genau – ein Wagen im Nachbarbogen (oder mit Freigabe dorthin, oder mit dem Heck noch darin) sperrt nur, wenn einer von beiden lang ist (über 6 m)
       // und sich die beiden Kästen auf ihren Wegen berühren können; und nur, bis er an der letzten solchen Stelle vorbei ist
@@ -307,7 +308,7 @@
       const vergeben = new Set();
       // AUSBAU-B (B1c): solange die Freigaben vergeben werden, bewegt sich kein Wagen – die Lage jedes Wagens wird dafür nur einmal gerechnet (vorher für jede Anfrage alle Wagen zweimal)
       this.koerperJetzt = new Map();
-      // AUSBAU-B (B1c, B1e): Vortritt am Nachbarbogen – wem nur ein Wagen im Nachbarbogen (G13) die Einfahrt sperrt, der kommt vor jedem, der kürzer wartet und ihn dort berühren könnte (verkehr.md Regel 24:
+      // AUSBAU-B (B1c, B1e): Vortritt am Nachbarbogen – wem nur ein Wagen im Nachbarbogen (G13, oder G12 durch einen Wagen im Nachbarbogen) die Einfahrt sperrt, der kommt vor jedem, der kürzer wartet und ihn dort berühren könnte (verkehr.md Regel 24:
       // „fährt, wer am längsten wartet“). Vorher bekam ein Strom im Nachbarbogen Freigabe um Freigabe, und der lange Wagen verhungerte (Bus 45 s, dann Regel 18).
       const vor13 = [];
       for (const [a, seg] of kandidaten) {
@@ -315,8 +316,9 @@
         if (b.feinde.some(f => vergeben.has(f[0]))) continue;
         if (vor13.some(([bj, x]) => (a.l > 6 || x.l > 6) && this.konflikt13(bid, a.l, bj, x.l))) continue;
         if (this.darf(a, seg)) { a.frei = bid; a.freiSteht = 0; vergeben.add(bid); }
-        // B1e: nur G13 – G12 kann ein Wagen auslösen, der in keinem Nachbarbogen ist; dann hielt der Lange einen Strom an, der ihn gar nicht sperrte (Befund 11; Prüfung V14 a4)
-        else if (this.grund === 'G13') vor13.push([bid, a]);
+        // B1e: bei G12 nur, wenn der sperrende Wagen im Nachbarbogen ist (oder mit dem Heck darin, oder mit Freigabe dorthin) – sonst hielt der Lange einen Strom an, der ihn gar nicht sperrte
+        // (Befund 11; Prüfung V14 a4). Ganz ohne G12 verhungerte der Bus an Bogen 2 neben Bogen 0 (V12: 7 Wagen des Stroms vor ihm – dort sperrt der Strom über den Freiraum, bevor G13 gefragt wird)
+        else if (this.grund === 'G13' || (this.grund === 'G12' && this.imNachbarbogen(bid, this.wer))) vor13.push([bid, a]);
       }
       this.koerperJetzt = null;
       // Freigabe verfällt (Regel 15): wer 2,5 s steht oder vor Rot noch halten kann, gibt sie zurück
@@ -398,6 +400,8 @@
       // AUSBAU-B (B1e): und nicht, wer an Rot wartet (a.haengt); setzt ein Kern a.warten zurück (Bus am Halt), bleibt sein Wagen wie bisher geschützt
       for (const a of [...this.autos]) if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))) { if (this.o.melde) this.o.melde('haengt', a, null); this.entferne(a, 'entfernt_haengt'); }
     }
+    // AUSBAU-B (B1e): liegt der Wagen x in einem Nachbarbogen von bid (Nase, Nachlauf oder Freigabe)?
+    imNachbarbogen(bid, x) { return !!x && (this.nahLang.get(bid) || []).some(j => x.seg === 'B' + j || x.frei === j || (this.seg.get('B' + j).nachlauf || []).includes(x)); }
     // AUSBAU-B (B1e): wartet der Erste dieser Spur vor einem Bogen, der nicht Grün hat? (wie amRot der Blase: bis 40 m vor der Linie)
     amRot(seg) { if (seg.art !== 'spur' || !seg.autos.length) return false; const h = seg.autos[0], bid = h.weg[0]; if (bid === undefined) return false; const b = this.N.boegen[bid];
       return b.von[0] === seg.r && b.von[1] === seg.i && seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'; }

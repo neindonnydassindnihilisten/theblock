@@ -1,9 +1,9 @@
 {
  "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen die Dateien hier mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an ihnen muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
  "src/k3/verkehr.js": {
-  "sha1": "c787de55026f9b089c90658563c3a893450bc637",
+  "sha1": "aa690bbb1c306281be8087ae3a4a8f3441bd2006",
   "seit": "Lauf 5, B1e",
-  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen)"
+  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist"
  },
  "src/k3/taxi.js": {
   "sha1": "a242d57fbe54ac8483e04b6a5e48b37189afaff7",
