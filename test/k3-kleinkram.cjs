@@ -49,9 +49,9 @@ function welt(o = {}) {
   const wd = o.daten || kopie(WD), W = new K3.Welt({ saat: o.saat ?? 1, uhr: { start: 0, tempo: o.tempo ?? 1800 } }), g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
-  const zs = { stufe: 0, gewahrsam: false, unterwegs: false, leute: 0 }; let k = null;
+  const zs = { stufe: 0, gewahrsam: false, unterwegs: false, leute: 0, frage: null }; let k = null;
   const a = new AR.Arbeit({ wirtschaft: w, geld: g, betriebe: b, tabellen: TAB, daten: wd, sicht: ND.laeden, fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam, unterwegs: () => zs.unterwegs }); W.melde_an('arbeit', 'folgen', a); a.verbinde(W);
-  if (o.mitKern !== false) { k = new KK.Kleinkram({ wirtschaft: w, geld: g, betriebe: b, daten: wd, sicht: ND.laeden, stellen: KK.stellen({ oepnv: OE, tram: SB, laeden: wd.laeden, sicht: ND.laeden }), leute: () => zs.leute, arbeit: a,
+  if (o.mitKern !== false) { k = new KK.Kleinkram({ wirtschaft: w, geld: g, betriebe: b, daten: wd, sicht: ND.laeden, stellen: KK.stellen({ oepnv: OE, tram: SB, laeden: wd.laeden, sicht: ND.laeden }), leute: (x, y, r) => { zs.frage = [x, y, r]; return zs.leute; }, arbeit: a,
     fahndung: () => zs.stufe, gewahrsam: () => zs.gewahrsam, unterwegs: () => zs.unterwegs, wuerfel: K3.wuerfel, saat: o.saat ?? 1, gitarre: !!o.gitarre, regeln: o.regeln }); W.melde_an('kleinkram', 'folgen', k); k.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   const ev = []; W.ereignisse.hoere(e => ev.push(Object.assign({ tt: W.uhr.t }, e)));
@@ -173,6 +173,8 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       if (a.length !== 11 || l.length !== 10) f.push('31 Minuten: ' + a.length + ' Liedanfänge, ' + l.length + ' Lieder zu Ende statt 11 und 10');
       for (const e of a) if (Math.hypot(e.x - P[0], e.y - P[1]) > 0.01 || e.reichweite !== SOLL.reichweite.job_musik || e.von !== 'kleinkram') { f.push('job_musik falsch: ' + JSON.stringify([e.x, e.y, e.reichweite, e.von])); break; }
       if (b1.s !== b0.s || b1.w !== b0.w || l.some(e => e.daten.pf)) f.push('ohne Passanten Geld: +' + (b1.s - b0.s));
+      // gefragt wird nach den Passanten am Platz im Umkreis von 12 m (Lauf 5: vorher nicht geprüft)
+      { const q = T.zs.frage; if (!q || Math.hypot(q[0] - P[0], q[1] - P[1]) > 0.01 || q[2] !== SOLL.zuhoerer_m) f.push('Zuhörer gefragt: ' + JSON.stringify(q) + ' statt am Platz in ' + SOLL.zuhoerer_m + ' m'); }
       // 4,9 m weg: spielt weiter; 5,1 m: hört auf
       an(T.W, P[0] + SOLL.musik_weg_m - 0.1, P[1]); minuten(T.W, 2); if (!T.k.musik) f.push('4,9 m vom Platz: hört auf'); an(T.W, P[0] + SOLL.musik_weg_m + 0.1, P[1]); minuten(T.W, 2); if (T.k.musik) f.push('5,1 m vom Platz: spielt weiter');
       an(T.W, P[0], P[1]); T.k.spiele(); T.zs.unterwegs = true; minuten(T.W, 2); if (T.k.musik) f.push('im Wagen: spielt weiter'); T.zs.unterwegs = false;
@@ -198,7 +200,8 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       const v = [geld(1, 7, 55), geld(2, 7, 58), geld(3, 21, 55), geld(4, 21, 58)]; if (v[0] !== 0 || !(v[1] > 0) || !(v[2] > 0) || v[3] !== 0) f.push('Lied endet 7:58 / 8:01 / 21:58 / 22:01 Uhr: ' + JSON.stringify(v) + ' Pf statt 0 / >0 / >0 / 0'); beleg.push('Geld nur 8–22 Uhr'); }
     // je Stelle höchstens 20 Lieder mit Geld am Spieltag; 59 m daneben ist dieselbe Stelle, 61 m eine neue; am nächsten Tag wieder
     { const T = welt({ gitarre: true }); T.zs.leute = 100; const runde = (x, n) => { an(T.W, x, P[1]); const b0 = bar(T.g).s, a0 = lieder(T).length, r = T.k.spiele(); minuten(T.W, 3 * n + 1); T.k.hoere_auf(); minuten(T.W, 1); return r.ok ? lieder(T).slice(a0).filter(e => e.daten.pf > 0).length : -1; };
-      bis(T.W, 1, 9); const a = runde(P[0], 25), b = runde(P[0] + SOLL.platz_m - 1, 3), c = runde(P[0] + SOLL.platz_m + 1 + SOLL.platz_m, 3); bis(T.W, 2, 9); const d = runde(P[0], 3);
+      bis(T.W, 1, 9); const a = runde(P[0], 25), b = runde(P[0] + SOLL.platz_m - 1, 3), c = runde(P[0] + SOLL.platz_m + 1 + SOLL.platz_m, 3); const e61 = runde(P[0] - SOLL.platz_m - 1, 3); bis(T.W, 2, 9); const d = runde(P[0], 3);
+      if (e61 !== 3) f.push('61 m auf der anderen Seite: ' + e61 + ' Lieder mit Geld statt 3 (neue Stelle)');
       if (a !== SOLL.platz_lieder || b !== 0 || c !== 3 || d !== 3) f.push('Lieder mit Geld: 25 am Platz → ' + a + ' (Soll ' + SOLL.platz_lieder + '), 59 m daneben → ' + b + ' (0), 121 m daneben → ' + c + ' (3), am nächsten Tag → ' + d + ' (3)'); beleg.push('20 Lieder je Stelle und Tag'); merke(T, 'K6 Stelle'); }
     // mit der Arbeit: während einer Schicht keine Musik; beginnt eine Schicht, endet die Musik
     { const T = welt({ gitarre: true }); bis(T.W, 1, 10); vor(T.W, K); const s1 = T.a.annehmen(K.id), s2 = T.a.beginnen(); if (!s1.ok || !s2.ok) f.push('Fall leer: Schicht ' + JSON.stringify([s1, s2])); erwarte(f, 'spielen in der Schicht', T.k.spiele(), 'bei_der_arbeit'); T.a.beenden();
