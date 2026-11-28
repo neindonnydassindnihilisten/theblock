@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-28T01:58:06+01:00",
- "herzschlag": "2026-11-28T02:26:40+01:00",
+ "herzschlag": "2026-11-28T02:34:13+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2 Nahkampf (angefangen: Bauzettel und Prüfung stehen; als Nächstes Kern src/k3/nahkampf.js)",
+ "paket": "C2 Nahkampf (angefangen: Kern steht, Prüfung 10 von 10; als Nächstes Gegenproben)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 3: Prüfung Nahkampf mit Ausgangswert; als Nächstes der Kern, dann Gegenproben, Probe, Ladetest, zweiter Prüfer"
+ "notiz": "Lauf 3: Kern Nahkampf grün; als Nächstes test/k3-nahkampf-mutationen.cjs, dann Probe, Ladetest, zweiter Prüfer"
 }
