@@ -193,10 +193,11 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           aus.stellen = kk.stellen.length; const N = window.__npc && window.__npc(), z0 = N ? N.n.zeugen.length : 0;
           // Pfand: am Kiosk des Textes; Flaschen in der Nähe (grüne Kästchen), zur nächsten Stelle mit Flaschen gehen, zurück, abgeben
           { const L = hin(ip, 12); aus.p = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[ip].soll.includes('(' + L.id + ', ') };
-            if (L) { window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [W.spieler.x, 0, W.spieler.y], []); aus.p.kaestchen = A.gezeichnet();
+            if (L) {
               let q = null, qd = Infinity; for (const s of kk.stellen) { const d = Math.hypot(s.x - W.spieler.x, s.y - W.spieler.y); if (s.n > 0 && d < qd) { qd = d; q = s; } }
               const z1 = zt(); aus.p.weg = z1 && /nächste Flaschen: \d+ m/.test(z1); aus.p.q = q && [q.id, q.n, Math.round(qd)];
-              if (q) { const n0 = q.n, b0 = kk.beutel; W.spieler = { x: q.x + 1, y: q.y, blick: 0 }; __schritt(0.05, 3); aus.p.genommen = kk.beutel - b0; aus.p.liegen = q.n; aus.p.soll = n0; }
+              // die Figur des Motors hinstellen (W.spieler schreibt die Bildschleife aus __sp nach, Regel 10); Kästchen dort zählen, solange die Flaschen noch liegen
+              if (q) { window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [q.x, 0, q.y], []); aus.p.kaestchen = A.gezeichnet(); const n0 = q.n, b0 = kk.beutel; __sp.x = q.x + 1; __sp.z = q.y; __schritt(0.05, 3); aus.p.genommen = kk.beutel - b0; aus.p.liegen = q.n; aus.p.soll = n0; }
               __sprung(ip); __schritt(0.05, 2); window.__wirtschaftZeichne(); const n = kk.beutel, b0 = g.stand('sp:bar').s, k0 = st(L.kasse); eval(kAb); aus.p.abgabe = { n, bar: g.stand('sp:bar').s - b0, kasse: st(L.kasse) - k0, rest: kk.beutel, m: A.meldung() }; } }
           // Gitarre beim Trödler des Textes
           { const L = hin(ig, 12); aus.g = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[ig].soll.includes('(' + L.id + ', ') };
@@ -205,7 +206,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           { hin(im, 11); const zae = a => W.ereignisse.zaehler[a] || 0, e0 = zae('job_musik'), l0 = kk.z.lieder; eval(kSp); aus.m = { laeuft: !!kk.musik, m: A.meldung() };
             for (let k = 0; k < 3; k++) { W.uhr.t += 180; __schritt(0.05, 3); }
             aus.m.lieder = kk.z.lieder - l0; aus.m.anfaenge = zae('job_musik') - e0; aus.m.zettel = zt(); aus.m.leute = A.leute(W.spieler.x, W.spieler.y, 12);
-            const s = W.spieler; W.spieler = { x: s.x + 6, y: s.y, blick: 0 }; __schritt(0.05, 3); aus.m.danach = !!kk.musik; eval(kAuf); aus.m.auf = A.meldung(); }
+            __sp.x += 6; __schritt(0.05, 3); aus.m.danach = !!kk.musik; eval(kAuf); aus.m.auf = A.meldung(); }
           // Tagelohn am Betrieb des Textes: 7:05 Uhr anheuern, bis zum Ende vorspulen – 32 DM schwarz
           { const L = hin(it, 7 + 5 / 60); aus.t = { hier: L && L.id, art: L && L.art, text: !!L && D.orte[it].soll.includes('(' + L.id + ', ') };
             if (L) { const b0 = g.stand('sp:bar'), s0 = b0.s, w0 = b0.w; eval(kTl); aus.t.laeuft = !!kk.tagelohn; aus.t.m = A.meldung(); eval(kVor); __schritt(0.05, 3);
