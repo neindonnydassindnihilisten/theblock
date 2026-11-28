@@ -58,3 +58,12 @@ Das ersetzt die Reihenfolge der Spuren A und B in Abschnitt 2:
 - **Spur B:** B1 Befunde Verkehr · B2 Wagentypen · B3 Verkehrsdynamik · **B4 Passanten reagieren auf Autos und Unfälle** (neu) · B5 Polizeiwagen · B6 Autos klauen · B7 Schaden, Unfälle, Werkstatt · B8 Autohändler, Garage, Tuning · B9 Straßenrennen.
 - **Jobspezifische Reaktionen:** Jedes Job-Paket meldet seine Vorgänge als Ereignisse an die Leute-Kerne, damit Passanten darauf reagieren.
 - Spur C unverändert.
+
+## 5. Nachtrag 28.11.2026, 13:3x: Opus statt Fable, zwei Spuren, Ende Sonntag, ohne Pausen
+**Wortlaut (13:27):** „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ **Auswahl (13:3x):** Stränge „A Geld + B Verkehr“, Ende „Bis Sonntag 29.11., 21:30“, Tiefe „Gründlich wie bisher“. **Dazu (13:32):** „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“.
+- Grund: Die Fable-Läufe kamen nur in drei Phasen zum Arbeiten (27.11., 16:38–17:29 und 20:38–22:05; 28.11., 01:38–03:03), danach brachen alle Starts am Nutzungslimit ab.
+- Modell der Läufe ab 28.11. nachmittags: Opus 5.5 (`claude-opus-5-5`).
+- Spur A und B bauen bis 29.11.2026, 21:30. Spur C ist pausiert mit dem Stand vom 28.11., 02:43 (C1 fertig; C2 Nahkampf angefangen: Kern, Prüfung 10/10, Probe; Gegenproben-Lauf und zweiter Prüfer offen).
+- Ohne Pausen: Jeder Lauf startet am Ende (nach Sperre frei und Hochladen) den nächsten Lauf seiner Spur selbst; der stündliche Start ist nur noch Rückfall.
+- Zusammenführen am 29.11., 22:00; Spur C geht mit ihrem Stand mit, C2 steht im Bericht als angefangen.
+- Prüftiefe unverändert gründlich. Neue Wahlen tragen „entschieden nach Vorschlag, 27.–29.11., kippbar“.
