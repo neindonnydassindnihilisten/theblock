@@ -275,6 +275,36 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         console.log('A5b:', JSON.stringify(r));
         if (!r.hier || !r.text || !r.text_miete) f.push('A5b: Sprungpunkt steht nicht am genannten Mietshaus oder nennt eine andere Miete ' + JSON.stringify(r));
         else if (!r.eigen || !/Haus kaufen .*: ok/.test(r.kauf) || r.fach !== r.miete || r.bar !== r.miete || !/Miete abholen .*: ok/.test(r.ab) || Object.values(r.geld).some(v => v)) f.push('A5b: ' + JSON.stringify(r)); } }
+    // ================= Lauf 6: Paket A6a Ware – Hehler (Kauf über den Knopf), Ticken am Markt an echten Läufern, Festnahme leert die Tasche =================
+    await neuLaden();
+    const da6 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da6 || !da6.includes('A6')) f.push('Ausbau A6 fehlt in der Seite (window.__ausbauA, Paket A6)');
+    else { const t6 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A6'))), ph = t6.find(x => x[1] === 'Test: A6 – Beim Hehler kaufen'), pm = t6.find(x => x[1] === 'Test: A6 – Ticken am Markt');
+      if (!ph || ph[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6 – Beim Hehler kaufen'); if (!pm || pm[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6 – Ticken am Markt');
+      if (ph && pm) { const r = await p.evaluate(([ih, im_, kGeld, kKauf, kTick]) => { const A = window.__ausbauA().a6, wa = A.wa, g = window.__geld().g, W = A.W, aus = {};
+          // Spieltag 0 beginnt vor 10 Uhr: erst bis 12 Uhr vorspulen (die Hafenkneipe öffnet um 10)
+          if (W.uhr.t % 86400 < 12 * 3600) W.uhr.t = Math.floor(W.uhr.t / 86400) * 86400 + 12 * 3600;
+          __sprung(ih); __schritt(0.05, 6); const h = wa.hehler_hier(); aus.hehler = h && h.id; aus.text = !!h && D.orte[ih].soll.includes('(' + h.id + ', ');
+          A.sorte('w2'); eval(kGeld); const b0 = g.stand('sp:bar'), v0 = b0.s + b0.w; eval(kKauf); aus.kauf = A.meldung(); const b1 = g.stand('sp:bar'); aus.kauf_pf = v0 - b1.s - b1.w; aus.tasche = wa.in_tasche();
+          // am Markt: zum nächsten Läufer gehen (Figur des Motors bewegen, nicht W.spieler – LA11), einen Schritt, dann der Knopf
+          __sprung(im_); __schritt(0.05, 20); const k = window.__k3 && window.__k3(), F = k && k.F, gefragt = new Set(); let verk = 0, versuche = 0, schwarz = 0; aus.meldungen = [];
+          const w0 = g.stand('sp:bar').w;
+          for (let i = 0; i < 25 && verk < 2 && F; i++) { const sp = W.spieler; let best = null, bd = Infinity; for (const m of F.leute) { if (gefragt.has(m.nr)) continue; const q = F.lage(m), d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d < bd) { bd = d; best = { m, q }; } }
+            if (!best) break; gefragt.add(best.m.nr); window.__sp.x = best.q.x + 0.4; window.__sp.z = best.q.y; __schritt(0.05, 1); const n = A.naechster(); if (!n) { aus.meldungen.push('kein Läufer nach dem Schritt'); continue; }
+            versuche++; eval(kTick); const m = A.meldung(); aus.meldungen.push(m); if (/kauft/.test(m)) verk++; }
+          aus.verk = verk; aus.versuche = versuche; aus.stueck = wa.z.stueck; aus.schwarz = g.stand('sp:bar').w - w0; aus.verkauf_pf = wa.z.verkauf_pf; window.__ausbauA6Zeichne(); aus.zettel = document.getElementById('warezettel').textContent; aus.ids = document.querySelectorAll('#warezettel').length;
+          // Festnahme durch Polizei II: die Tasche ist danach leer
+          const P = window.__polizei().P, Q = window.__polizei2().Q, s = W.spieler, T = P.tat({ nr: 'lt6', art: 'raub_passant', x: s.x, y: s.y, daten: {} }); P.meldung(T, 'zeuge', true, -1); __schritt(0.05, 2); Q.festnahme(); __schritt(0.05, 4);
+          aus.gewahrsam = !!Q.gewahrsam; aus.tasche_nach = wa.in_tasche(); aus.beschl = wa.z.beschlagnahmt; aus.geld = g.pruefe(); aus.ware = wa.pruefe(); return aus; },
+          [ph[0], pm[0], knopf('1 000 DM bar (Entwickler)'), knopf('Beim Hehler hier kaufen (10 Stück)'), knopf('Nächsten Läufer ansprechen (ticken)')]);
+        console.log('A6:', JSON.stringify(r));
+        if (!r.hehler || !r.text) f.push('A6: Sprungpunkt steht nicht am genannten Hehler ' + JSON.stringify(r));
+        else if (!/ok, 10 × für 60,00 DM/.test(r.kauf) || r.kauf_pf !== 6000 || r.tasche !== 10) f.push('A6 Kauf: ' + JSON.stringify(r));
+        if (!(r.verk >= 1)) f.push('A6: am Markt kein Verkauf in ' + r.versuche + ' Versuchen ' + JSON.stringify(r.meldungen));
+        else if (r.schwarz !== r.verkauf_pf || r.ids !== 1 || !/\[Ware 2\]/.test(r.zettel)) f.push('A6 Ticken: ' + JSON.stringify(r));
+        if (!r.gewahrsam || r.tasche_nach !== 0 || r.beschl !== r.tasche - r.stueck || !(r.beschl > 0)) f.push('A6 Festnahme: ' + JSON.stringify(r));
+        if (Object.values(r.geld).some(v => v) || Object.values(r.ware).some(v => v)) f.push('A6 Prüfungen: ' + JSON.stringify([r.geld, r.ware]));
+        await p.screenshot({ path: 'ausbau_a6.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);

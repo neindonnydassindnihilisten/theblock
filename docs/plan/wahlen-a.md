@@ -106,3 +106,18 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
 - **Miete zuerst, dann die übrigen Kosten** des Haushalts (Reihenfolge wie bisher in `haus_monat`); ein knapper Haushalt zahlt, was er hat, der Rest zählt als unbezahlt.
 - **Benannte, die im Haus wohnen, zahlen ihre eigene Miete weiter nach auswärts** (nicht ins Mietfach; der Preis zählt sie nicht mit). Grund: ihre Miete läuft über einen anderen Weg (`benannte_kosten`), der die Haus-Kennung nicht trägt – Frage an den Projektinhaber (Befund 1 des zweiten Prüfers: 14 Benannte, 2 793 DM im Monat).
 - **Verkauf aus dem Topf der Bewohner, gekürzt, wenn er zu wenig hat.** Gemessen (zweiter Prüfer): wer alle 14 Häuser kauft und nach 40 Tagen verkauft, bekommt 58 % weniger, weil der Kaufpreis über die Löhne aus der Stadt fließt. Nicht verstellt – Frage an den Projektinhaber (Käufer von auswärts?).
+
+## Lauf 6 – Paket A6a Ware und Ticken (28.11.2026, 18:14; Bauzettel `bauzettel-ware-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln im Bauzettel Abschnitt 4.
+- **Geteilt in A6a (Hehler, Tasche, Ticken) und A6b (Labor in der eigenen Wohnung).** Grund: A6b hängt an Immobilien und braucht eigene Fälle; lieber A6a fertig und geprüft.
+- **Neun Sorten als Platzhalter `[Ware 1]`–`[Ware 9]`, Spannen aus `daten/preise.json` „ware“.** Grund: die Namen der Datei sind die des alten Spiels; Namen legt der Projektinhaber fest (Regel 10). Für 1996 nicht nachgelesen (Suche im Netz ohne Preistabelle).
+- **Der Hehler sitzt im Hinterzimmer von Pfandhaus, Spielhalle, Wettbüro und den beiden Hafenkneipen (5 Orte, alle im Hafen und an der Meile).** Grund: Karte 3 hat keinen Laden „Hehler“; Orte als Daten, keine neuen Gebäude.
+- **Einkauf: halbe Mitte der Spanne je Stück; das Geld verlässt die Stadt (Senke „auswärts“), keine Ladenkasse bekommt etwas.** Grund: sonst ändert die Ware die Läden (Pleiten, Kassen) – gemessen: Welt mit Kern ohne Handlung gleich ohne Kern (W9).
+- **Tasche höchstens 30 Stück.** Grund: Grenze gegen „alles auf einmal“, ohne Gewicht oder Platz einzuführen.
+- **Kunde bis 3 m, einmal je Läufer und Spieltag; Ablehnung 15/25/40 %, Preis × 0,7/1,0/1,5 nach Schicht (arm/einfach/wohlhabend); 1–3 Stück.** Quelle: `erfahrungen.md` 10 und `erfahrung-altes-spiel.json` KLASSE (4 Schichten auf 3). Gemessen (W4, je 600 Läufer): Nein 14,7 / 23,7 / 41,3 %, [Ware 2] 8,02 / 11,27 / 17,24 DM je Stück.
+- **Der Kunde zahlt aus seinem Haushalt (bzw. ein Benannter aus seinem Topf), wie beim Raub in Leute II; beim Spieler kommt es schwarz an.** Grund: eine Wahrheit des Geldes je Person; der Topf der Bewohner bleibt für Löhne.
+- **Ticken ist ein leises Verbrechen „ticken“ (Leute I: sehen 10 m, hören 0; Schwere 1); der Kunde ist kein Zeuge.** Grund: Zeugen und Polizei sind schon gebaut; Schwere 1 ist der Vorgabewert der Polizei (`polizei.js` unverändert).
+- **Ruf +1 je Verkauf, höchstens 3 am Spieltag.** Quelle: `erfahrungen.md` 8 („Ticken 1“); Deckel wie beim Raub.
+- **Festnahme: die Tasche ist leer (beschlagnahmt), ohne Geld.** Grund: einfachste Folge; erkannt am Zähler der Polizei II (LA7).
+- **Keine Gerüchte über Ticken in Leute II** (`taeter_spieler` unverändert). Grund: `npc2.js` bleibt unberührt – Frage an den Projektinhaber.
+- **Befund für den Bericht:** Polizei II führt ein eigenes Feld `inventar.ware` (Platzhalter aus dem Gamedesign-Lauf), das bei der Festnahme gezählt wird; die Ware liegt jetzt in `ware.js`. Beim Zusammenführen das Feld durch eine Abfrage an `ware.js` ersetzen (eine Wahrheit) – hier nicht geändert.

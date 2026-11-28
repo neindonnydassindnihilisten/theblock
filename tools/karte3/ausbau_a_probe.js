@@ -175,5 +175,40 @@
     A.pakete.push('A5');
     A.a5 = { im, W, zettel: () => text5(), meldung: () => m5, gezeichnet: () => gezeichnet };
   }
+  // ---------- Paket A6a: Ware und Ticken – Hehler, Tasche, an Läufer verkaufen (Auftrag 2026-11-28-1753-ausbau-a, Bauzettel docs/plan/bauzettel-ware-ab.md) ----------
+  // Kern src/k3/ware.js; Kunden sind die Läufer des Motors (bis 3 m), ihr Geld kommt aus dem Haushalt wie beim Raub in Leute II; Festnahme über Polizei II; Ruf über den Aufstieg (A4). Zettel und Knöpfe: Platzhalter.
+  if (wi && gd && window.K3 && window.K3.Ware3) {
+    const { Ware } = window.K3.Ware3, W = wi.W, dm = window.K3.Geld3.dm, F = k3 && k3.F, N2 = n2p ? n2p.n2 : null, Q = p2 && p2.Q;
+    const laeufer = (x, y, r) => { const L = []; if (!F) return L; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) L.push({ nr: m.nr, x: q.x, y: q.y, m }); } return L; };
+    // wie gesamt.js (markierte Stelle AUSBAU-A, Paket A6a): Benannte zahlen aus ihrem Topf p:<Kennung>, sonst der Haushalt hh:<Haus>
+    const kunde = q => { if (!N2) return null; const r = q.m && q.m.benannt ? N2.ben.get(q.m.benannt) : null;
+      if (r && !r.neu && gd.g.stand('p:' + r.id)) return { topf: 'p:' + r.id, schicht: r.schicht };
+      const h = r ? [r.haus, null, null, null, r.schicht] : N2.wohnung_fuer(q.x, q.y, q.nr); return h && h[0] ? { topf: 'hh:' + h[0], schicht: h[4] } : null; };
+    const wa = new Ware({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, aufstieg: A.a4 ? A.a4.au : null, daten: D.k3w, laeufer, kunde, saat: 1,
+      festnahmen: () => (Q ? Q.z.festnahmen : 0), gewahrsam: () => !!(Q && Q.gewahrsam),
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('ware', 'folgen', wa); wa.verbinde(W);
+    const G6 = gruppe('Ausbau A6 (Probe): Ware'); let m6 = '', sorte = 'w2';
+    const GRUND = { nicht_moeglich: 'hier nicht möglich', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', kein_hehler: 'hier ist kein Hehler', unbekannt: 'unbekannte Sorte', zu: 'der Laden ist gerade zu',
+      zu_weit: 'zu weit weg', tasche_voll: 'die Tasche ist voll (höchstens 30 Stück)', kein_geld: 'nicht genug Geld', keine_ware: 'keine Ware dieser Sorte in der Tasche', schon_gefragt: 'den hast du heute schon gefragt', lehnt_ab: 'will nicht' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:200px;display:block;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'warezettel'; document.body.appendChild(zl);   // nicht „wzettel“: den hat die Probe Wirtschaft (Lauf 6, Ladetest)
+    const naechster = () => { const sp = W.spieler; let b = null, bd = Infinity; for (const q of laeufer(sp.x, sp.y, wa.R.kunde_m)) { const d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d < bd) { bd = d; b = q; } } return b; };
+    const text6 = () => { const z = ['[Ware – Platzhalter]'], h = wa.hehler_hier(), S = wa.R.sorten[sorte];
+      z.push('Sorte: ' + S.name + ' (Straße ' + S.dm[0] + '–' + S.dm[1] + ' DM, beim Hehler ' + dm(wa.einkaufspreis(sorte)) + ')');
+      z.push('Tasche: ' + (Object.entries(wa.tasche).filter(e => e[1] > 0).map(e => wa.R.sorten[e[0]].name + ' ' + e[1]).join(', ') || 'leer') + ' (' + wa.in_tasche() + ' von ' + wa.R.tasche_max + ')');
+      if (h) z.push('Hehler hier: ' + h.id + ' (' + h.art + ')' + (h.offen ? '' : ' – gerade zu'));
+      const n = naechster(); z.push(n ? 'Läufer bis 3 m: Nr. ' + n.nr : 'kein Läufer bis 3 m');
+      const zu = wa.zuletzt; if (zu && zu.beschlagnahmt) z.push('bei der Festnahme beschlagnahmt: ' + zu.beschlagnahmt + ' Stück'); else if (zu) z.push('zuletzt: ' + zu.n + ' × ' + wa.R.sorten[zu.sorte].name + ' für ' + dm(zu.pf) + ' (' + zu.schicht + ', schwarz)');
+      z.push('verkauft: ' + wa.z.verkauft + ' · abgelehnt: ' + wa.z.abgelehnt + ' · Ruf heute: ' + wa.ruf_heute + ' von ' + wa.R.ruf_tag_max); if (m6) z.push(m6); return z.join('\n'); };
+    const zeichne6 = () => { zl.textContent = text6(); };
+    G6.knopf('Sorte wechseln', () => { const k = Object.keys(wa.R.sorten); sorte = k[(k.indexOf(sorte) + 1) % k.length]; m6 = 'Sorte: ' + wa.R.sorten[sorte].name; zeichne6(); });
+    G6.knopf('Beim Hehler hier kaufen (10 Stück)', () => { const h = wa.hehler_hier(); if (!h) { m6 = 'kein Hehler bis 8 m'; return zeichne6(); } const r = wa.kaufe(h.id, sorte, 10); m6 = 'Kauf beim Hehler (' + h.id + '): ' + (r.ok ? 'ok, ' + r.n + ' × für ' + dm(r.pf) : GRUND[r.grund] || r.grund); zeichne6(); });
+    G6.knopf('Nächsten Läufer ansprechen (ticken)', () => { const q = naechster(); if (!q) { m6 = 'kein Läufer bis 3 m'; return zeichne6(); } const r = wa.ticke(q.nr, sorte); m6 = 'Läufer Nr. ' + q.nr + ': ' + (r.ok ? 'kauft ' + r.n + ' × für ' + dm(r.pf) + ' (' + dm(r.je_pf) + ' je Stück)' : GRUND[r.grund] || r.grund); zeichne6(); });
+    G6.knopf('1 000 DM bar (Entwickler)', () => { gd.g.schoepfe('sp:bar', 100000, 's', 'entwickler'); m6 = '1 000 DM bar gebucht (Entwickler)'; zeichne6(); });
+    setInterval(zeichne6, 250); window.__ausbauA6Zeichne = zeichne6;
+    A.pakete.push('A6');
+    A.a6 = { wa, W, zettel: () => text6(), meldung: () => m6, sorte: s => { if (s) sorte = s; return sorte; }, naechster };
+  }
   window.__ausbauA = () => A;
 })();

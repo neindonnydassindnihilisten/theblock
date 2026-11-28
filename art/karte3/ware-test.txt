@@ -1,0 +1,62 @@
+✔ W1 Grundlagen
+✔ W2 Hehler
+✔ W3 Ticken
+✔ W4 Schichten
+✔ W5 Kunde ohne Geld
+✔ W6 Ruf
+✔ W7 Ereignis
+✔ W8 Festnahme, Gewahrsam, unterwegs
+✔ W9 Unberührt
+✔ W10 Langlauf
+arm: Nein 14.7 %, 8.01 DM je Stück [Ware 2]; einfach: Nein 23.7 %, 11.28 DM je Stück [Ware 2]; wohlhabend: Nein 41.2 %, 17.22 DM je Stück [Ware 2]
+30 Spieltage: 198 Verkäufe, 23730.50 DM eingenommen, 12204.00 DM beim Hehler; Gewinn je Tag 384.22 DM; je Sorte w2 442, w4 800, w5 707, w9 5363, w1 4215 DM
+  rot M01 Spanne [Ware 1] 100–160 statt 100–150 – 7 von 10 (rot: W1 W2 W3)
+  rot M02 Name ohne Klammern – 9 von 10 (rot: W1)
+  rot M03 Wettbüro ist kein Hehler – 9 von 10 (rot: W2)
+  rot M04 Einkauf 45 % statt 50 % – 9 von 10 (rot: W2)
+  rot M05 Hehler 9 m statt 8 m – 9 von 10 (rot: W2)
+  rot M06 Kunde 3,5 m statt 3 m – 9 von 10 (rot: W3)
+  rot M07 Tasche 31 statt 30 – 9 von 10 (rot: W2)
+  rot M08 Ablehnung arm 0,25 – 9 von 10 (rot: W4)
+  rot M09 Ablehnung wohlhabend 0,30 – 9 von 10 (rot: W4)
+  rot M10 Faktor wohlhabend 1,3 – 8 von 10 (rot: W3 W4)
+  rot M11 Faktor arm 0,8 – 8 von 10 (rot: W3 W4)
+  rot M12 höchstens 2 Stück – 9 von 10 (rot: W4)
+  rot M13 Ruf 4 am Tag – 9 von 10 (rot: W6)
+  rot M14 Ereignis 15 m – 9 von 10 (rot: W7)
+  rot M15 Preis nicht auf 50 Pf gerundet – 8 von 10 (rot: W2 W3)
+  rot M16 Geld des Hehlers in die Ladenkasse – 9 von 10 (rot: W2)
+  rot M17 beim Hehler sauberes Geld zuerst – 9 von 10 (rot: W2)
+  rot M18 Hehler auch geschlossen – 9 von 10 (rot: W2)
+  rot M20 Abstand nur zur Mitte – 9 von 10 (rot: W2)
+  rot M21 Tasche ohne Grenze – 9 von 10 (rot: W2)
+  rot M22 halbe Stück erlaubt – 9 von 10 (rot: W2)
+  rot M23 Kunde im doppelten Umkreis – 9 von 10 (rot: W3)
+  rot M24 derselbe Läufer beliebig oft – 9 von 10 (rot: W3)
+  rot M25 ein Läufer nie wieder (Tag vergessen) – 9 von 10 (rot: W3)
+  rot M26 Schicht egal – 8 von 10 (rot: W3 W4)
+  rot M27 Preis fest in der Mitte – 9 von 10 (rot: W4)
+  rot M28 immer 2 Stück – 9 von 10 (rot: W4)
+  rot M29 Kunde kauft ohne Rücksicht auf sein Geld – 9 von 10 (rot: W5)
+  rot M30 Geld kommt gemischt an statt schwarz – 9 von 10 (rot: W3)
+  rot M31 Tasche wird beim Verkauf nicht leerer – 8 von 10 (rot: W3 W10)
+  rot M32 Ruf ohne Deckel – 9 von 10 (rot: W6)
+  rot M33 Ruf-Deckel nie zurückgesetzt – 9 von 10 (rot: W6)
+  rot M34 Ereignis am Spieler statt am Kunden – 9 von 10 (rot: W7)
+  rot M35 Ereignis ohne Opfer – 9 von 10 (rot: W7)
+  rot M36 Ablehnung meldet – 9 von 10 (rot: W7)
+  rot M37 Festnahme erst ab zwei – 9 von 10 (rot: W8)
+  rot M38 Grundstand der Festnahmen vergessen – 9 von 10 (rot: W8)
+  rot M39 Ticken im Gewahrsam – 9 von 10 (rot: W8)
+  rot M40 Hehler aus dem Auto – 9 von 10 (rot: W2)
+  rot M41 Hehler im Gewahrsam – 9 von 10 (rot: W2)
+  rot M42 Prüfsumme ohne Tasche – 9 von 10 (rot: W1)
+  rot M43 Prüfsumme ohne die Gefragten – 9 von 10 (rot: W1)
+  rot M44 Prüfsumme ohne Ruf des Tages – 9 von 10 (rot: W1)
+  rot M45 Selbstprüfung sieht volle Tasche nicht – 9 von 10 (rot: W1)
+  rot M46 Sorte aus dem Prototyp – 9 von 10 (rot: W2)
+  rot M47 Ticken unterwegs – 9 von 10 (rot: W8)
+  rot M48 Kunde ohne Geld zählt als Verkauf mit 1 Stück – 9 von 10 (rot: W5)
+  rot M49 Festnahme lässt die Ware – 9 von 10 (rot: W8)
+  rot M50 Hehler-Liste ohne Tür (Mitte) – 9 von 10 (rot: W2)
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 49 von 49
