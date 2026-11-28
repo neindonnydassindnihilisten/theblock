@@ -1,0 +1,16 @@
+Ausgangswert R9 am Kern Fassung 1 (Lauf 5):
+  ROT  B1 Schutzgeld vor dem Anmelden bringt nichts
+  ROT  B2 Namen aus dem Prototyp sind keine Dinger
+  ROT  B4 zwei Überfälle in derselben Spielminute
+  ROT  B5 zuletzt zeigt den Kern, nicht die Angaben des Aufrufers
+  grün L Tagesgrenze um Mitternacht
+  grün L Kleinstbeträge (50 Pf)
+  grün L Sperre genau 7 Tage
+  grün L Überfall ohne Beute sperrt nicht
+  grün L Prüfsumme sieht Schutzgeld-Läden, geschaffte Dinger, Raub des Tages
+  grün L zuletzt und naechstes
+  grün L ohne Leute II und ohne Betriebe
+B1 Schutzgeld vor dem Anmelden: Ruf 2 statt 0
+B2 toString/constructor: [{"ok":true},{"ok":true,"n":10,"ruf":10},{"ok":false,"grund":"unbekannt"}], Ruf 10
+B4 zwei Läden in derselben Minute: Ruf 2, gesperrt ["L013"]
+B5 zuletzt: {"nr":1,"quelle":"heist","n":50,"t":118802,"ruf":999}

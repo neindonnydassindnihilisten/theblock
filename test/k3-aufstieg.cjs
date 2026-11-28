@@ -12,7 +12,7 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/aufstieg.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['R1 Grundlagen', 'R2 Ladenüberfall', 'R3 Schutzgeld', 'R4 Raub an Passanten', 'R5 Ruf aus späteren Paketen', 'R6 Größere Dinger', 'R7 Unberührt', 'R8 Langlauf'];
+const PRUEF = ['R1 Grundlagen', 'R2 Ladenüberfall', 'R3 Schutzgeld', 'R4 Raub an Passanten', 'R5 Ruf aus späteren Paketen', 'R6 Größere Dinger', 'R7 Unberührt', 'R8 Langlauf', 'R9 Befunde des zweiten Prüfers'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const TAG = 86400;
 const SOLL = { ueberfall: 2, laden_tage: 7, schutz: 2, raub: 1, raub_tag_max: 3, quellen: { taxi_fahrt: 1, kurier: 1, ticken: 1, auftrag: 3 }, heist: 10,
@@ -39,7 +39,7 @@ function welt(o = {}) {
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const n2 = { z: { beute_pf: 0 } }; let a = null;
-  if (o.mitKern !== false) { a = new AU.Aufstieg({ betriebe: b, npc2: n2, regeln: o.regeln }); W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
+  if (o.mitKern !== false) { a = new AU.Aufstieg({ betriebe: o.ohneBetriebe ? null : b, npc2: o.ohneNpc2 ? null : n2, regeln: o.regeln }); W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   return { W, g, w, b, a, n2, wd };
 }
@@ -130,6 +130,7 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
   if (JSON.stringify(v) !== JSON.stringify([0, 1, 2, 3, 3])) f.push('Raub ohne Beute, dann vier mit Beute am selben Tag: ' + JSON.stringify(v) + ' statt [0,1,2,3,3]');
   bis(T.W, 2, 9); const w1 = raub(500); if (w1 !== 4) f.push('am nächsten Tag: Ruf ' + w1 + ' statt 4');
   // zwei Raube in einem Schritt zählen beide (bis zum Deckel); ein Zeitsprung über drei Tage zählt einen neuen Tag
+  // zwei Raube vor einem Zeitsprung (ohne Schritt dazwischen) erkennt der Kern als einen: er sieht nur den Zähler der Beute (Wahl Lauf 5; ein Spieler kann zwischen zwei Schritten nur einmal rauben)
   T.n2.z.beute_pf += 300; T.n2.z.beute_pf += 300; T.W.uhr.t += 3 * TAG; sek(T.W, 2); const w2 = T.a.ruf; if (w2 !== 5) f.push('Raub vor einem Zeitsprung über drei Tage: Ruf ' + w2 + ' statt 5 (ein Raub erkannt, am Tag, an dem er gesehen wird)');
   raub(100); raub(100); const w3 = raub(100); if (w3 !== 7) f.push('danach am selben Tag: Ruf ' + w3 + ' statt 7 (Deckel 3 am Tag)');
   pruef(PRUEF[3], !f.length, 'Raub mit Beute +1, höchstens 3 am Tag, neuer Tag wieder' + fehlerAus(f));
@@ -167,6 +168,50 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
   const lauf = mit => { const T = welt({ mitKern: mit }); bis(T.W, 35, 0); const r = {}; for (const [id, t] of T.g.t) r[id] = [t.s, t.w]; return { geld: JSON.stringify(r), w: JSON.stringify(T.w.zustand ? T.w.zustand() : 0), b: JSON.stringify(T.b.zustand ? T.b.zustand() : 0), n: T.g.t.size }; };
   const a = lauf(false), b = lauf(true); if (a.geld !== b.geld || a.w !== b.w || a.b !== b.b) f.push('Welt mit Kern ohne Taten ≠ ohne Kern'); if (a.n < 1000) f.push('Fall leer: ' + a.n + ' Töpfe');
   pruef(PRUEF[6], !f.length, '34 Spieltage (über einen Monatswechsel): ' + a.n + ' Töpfe, Wirtschaft und Betriebe gleich' + fehlerAus(f));
+}
+
+// ---------- R9 Befunde des zweiten Prüfers (Lauf 5): B-Fälle am alten Kern einzeln rot (F79, art/karte3/aufstieg-ausgangswert-lauf5.txt); L-Fälle schließen Lücken (Fehlervarianten V1–V16) ----------
+const R9 = {};
+{
+  const f = [], fall = (n, fn) => { const g0 = f.length; try { fn(); } catch (e) { f.push(n + ': Abbruch ' + e.message); } R9[n] = f.length === g0; };
+  const [L1, L2, L3] = LADEN;
+  fall('B1 Schutzgeld vor dem Anmelden bringt nichts', () => { const T = welt(); T.b.S.get(L1.id).schutz = { woche_pf: 25000, offen_pf: 0, seit: 1, kassiert_pf: 25000 }; sek(T.W, 3); if (T.a.ruf !== 0) f.push('B1 Schutzgeld vor dem Anmelden: Ruf ' + T.a.ruf + ' statt 0'); });
+  fall('B2 Namen aus dem Prototyp sind keine Dinger', () => { const T = welt(); sek(T.W, 2); const a = T.a.darf('toString'), b = T.a.geschafft('constructor'), c = T.a.gib('constructor');
+    if (!a || a.ok || !b || b.ok || !c || c.ok || T.a.ruf !== 0) f.push('B2 toString/constructor: ' + JSON.stringify([a, b, c]) + ', Ruf ' + T.a.ruf); });
+  fall('B4 zwei Überfälle in derselben Spielminute', () => { const T = welt(); bis(T.W, 1, 12); vor(T.W, L1); T.b.ueberfall(L1.id); sek(T.W, 7 * 30 + 5); vor(T.W, L2); const r = T.b.ueberfall(L2.id);
+    // der zweite endet in derselben Spielminute wie der erste (Uhr gehalten, wie bei einem sehr langsamen Takt): die Betriebe setzen dieselbe ueberfall_mm
+    const t1 = T.W.uhr.t; for (let k = 0; k < 7 * 30 + 5; k++) { T.W.uhr.t = t1; T.W.schritt(); } weg(T.W); sek(T.W, 2);
+    if (!r.ok || T.b.S.get(L1.id).ueberfall_mm !== T.b.S.get(L2.id).ueberfall_mm) f.push('B4 Fall leer: ' + JSON.stringify([r, T.b.S.get(L1.id).ueberfall_mm, T.b.S.get(L2.id).ueberfall_mm]));
+    else if (T.a.ruf !== 2 * SOLL.ueberfall || !T.a.laden.has(L2.id)) f.push('B4 zwei Läden in derselben Minute: Ruf ' + T.a.ruf + ', gesperrt ' + JSON.stringify([...T.a.laden.keys()])); });
+  fall('B5 zuletzt zeigt den Kern, nicht die Angaben des Aufrufers', () => { const T = welt(); sek(T.W, 2); T.a.gib('kurier', { ruf: 999, n: 50, quelle: 'heist' }); const z = T.a.zuletzt;
+    if (!z || z.ruf !== 1 || z.n !== 1 || z.quelle !== 'kurier') f.push('B5 zuletzt: ' + JSON.stringify(z)); });
+  // Lücken (Varianten des zweiten Prüfers)
+  fall('L Tagesgrenze um Mitternacht', () => { const T = welt(), raub = pf => { T.n2.z.beute_pf += pf; sek(T.W, 2); };
+    bis(T.W, 1, 11); raub(500); raub(500); raub(500); bis(T.W, 1, 13); raub(500); const a = T.a.ruf; bis(T.W, 1, 23, 50); const T2 = welt({ start: TAG + 23 * 3600 + 50 * 60 }); const r2 = pf => { T2.n2.z.beute_pf += pf; sek(T2.W, 2); };
+    sek(T2.W, 2); r2(500); r2(500); r2(500); bis(T2.W, 2, 0, 10); r2(500); const b = T2.a.ruf; bis(T2.W, 2, 5); r2(500); r2(500); const c = T2.a.ruf;
+    if (a !== 3 || b !== 4 || c !== 6) f.push('Tagesgrenze: 3 Raube 11 Uhr + 1 um 13 Uhr → ' + a + ' (3); 3 um 23:50 + 1 um 0:10 → ' + b + ' (4); dann 2 um 5 Uhr → ' + c + ' (6)');
+    for (const T_ of [T, T2]) if (!nul(T_.a.pruefe())) f.push('pruefe nach dem Deckel ' + JSON.stringify(T_.a.pruefe())); });
+  fall('L Kleinstbeträge (50 Pf)', () => { const T = welt(); bis(T.W, 1, 12); const K = T.w.laeden.get(L1.id).kasse, k = T.g.stand(K); T.g.vernichte(K, k.s + k.w, 'entwickler'); T.g.schoepfe(K, 50, 's', 'entwickler');
+    const b0 = beute(T); ueberfall(T, L1); const a = T.a.ruf, bt = beute(T) - b0; T.n2.z.beute_pf += 50; sek(T.W, 2); const c = T.a.ruf;
+    const T2 = welt(); bis(T2.W, 1, 10); vor(T2.W, L2); T2.b.schutzgeld_fordern(L2.id); bis(T2.W, 8, 10); const K2 = T2.w.laeden.get(L2.id).kasse, k2 = T2.g.stand(K2); T2.g.vernichte(K2, k2.s + k2.w, 'entwickler'); T2.g.schoepfe(K2, 50, 's', 'entwickler'); vor(T2.W, L2); const kz = T2.b.schutzgeld_abholen(L2.id); sek(T2.W, 2);
+    if (bt !== 50 || a !== SOLL.ueberfall || c !== a + SOLL.raub || !kz.ok || kz.betrag !== 50 || T2.a.ruf !== SOLL.schutz) f.push('50 Pf: Überfall (Beute ' + bt + ') → ' + a + ', Raub → ' + c + ', Schutzgeld ' + JSON.stringify(kz) + ' → ' + T2.a.ruf); });
+  fall('L Sperre genau 7 Tage', () => { const T = welt(), U = (tag) => { bis(T.W, tag, 12); const b0 = beute(T); ueberfall(T, L3); if (!(beute(T) > b0)) f.push('Fall leer: Überfall Tag ' + tag); return T.a.ruf; };
+    const a = U(1), b = U(8); const m = T.a.laden.get(L3.id); if (a !== SOLL.ueberfall || b !== 2 * SOLL.ueberfall) f.push('genau 7,0 Tage später: Ruf ' + [a, b].join(' / ') + ' statt 2 / 4 (ab 7 Tagen wieder)'); });
+  fall('L Überfall ohne Beute sperrt nicht', () => { const T = welt(); bis(T.W, 1, 12); const K = T.w.laeden.get(L1.id).kasse, k = T.g.stand(K); T.g.vernichte(K, k.s + k.w, 'entwickler'); ueberfall(T, L1);
+    bis(T.W, 4, 12); const b0 = beute(T); ueberfall(T, L1); if (!(beute(T) > b0)) f.push('Fall leer: zweiter Überfall'); else if (T.a.ruf !== SOLL.ueberfall) f.push('Überfall ohne Beute, 3 Tage später mit Beute: Ruf ' + T.a.ruf + ' statt 2'); });
+  fall('L Prüfsumme sieht Schutzgeld-Läden, geschaffte Dinger, Raub des Tages', () => { const T = welt(); sek(T.W, 2); const q0 = T.W.pruefsumme();
+    T.a.schutz.add('L001'); const q1 = T.W.pruefsumme(); T.a.schutz.delete('L001'); T.a.geschafft_.set('juwelier', 1); const q2 = T.W.pruefsumme(); T.a.geschafft_.delete('juwelier'); T.a.raub_heute++; const q3 = T.W.pruefsumme(); T.a.raub_heute--;
+    // gleich große Änderung ohne Größenwechsel: anderer Laden im Set
+    T.a.schutz.add('L001'); const q4 = T.W.pruefsumme(); T.a.schutz.delete('L001'); T.a.schutz.add('L002'); const q5 = T.W.pruefsumme(); T.a.schutz.delete('L002');
+    if (q1 === q0 || q2 === q0 || q3 === q0 || q4 === q5) f.push('Prüfsumme: ' + JSON.stringify([q0, q1, q2, q3, q4, q5])); });
+  fall('L zuletzt und naechstes', () => { const T = welt(); sek(T.W, 2); T.a.gib('kurier'); if (!T.a.zuletzt || T.a.zuletzt.ruf !== T.a.ruf) f.push('zuletzt.ruf ' + JSON.stringify(T.a.zuletzt));
+    const n0 = T.a.naechstes(); while (T.a.ruf < 12) T.a.gib('kurier'); T.a.geschafft('juwelier'); const n1 = T.a.naechstes();
+    if (!n0 || n0.ding !== 'juwelier' || n0.ok || n0.fehlt !== 11 || !n1 || n1.ding !== 'transporter' || n1.ok || n1.fehlt !== 35 - T.a.ruf) f.push('naechstes: ' + JSON.stringify([n0, n1])); });
+  fall('L ohne Leute II und ohne Betriebe', () => { const T = welt({ ohneNpc2: true }); bis(T.W, 1, 12); ueberfall(T, L1); const a = T.a.ruf;
+    if (a !== SOLL.ueberfall) f.push('ohne Leute II: Überfall → ' + a);
+    const T3 = welt({ ohneBetriebe: true }); sek(T3.W, 2); T3.n2.z.beute_pf += 500; sek(T3.W, 2); if (T3.a.ruf !== SOLL.raub) f.push('ohne Betriebe: Raub → ' + T3.a.ruf); });
+  pruef('R9 Befunde des zweiten Prüfers', !f.length, Object.entries(R9).map(([n, ok]) => (ok ? '✔ ' : '✗ ') + n).join(' · ') + fehlerAus(f));
+  if (A_.includes('--ausgangswert')) fs.writeFileSync(path.join(ROOT, 'art/karte3/aufstieg-ausgangswert-lauf5.txt'), 'Ausgangswert R9 am Kern Fassung 1 (Lauf 5):\n' + Object.entries(R9).map(([n, ok]) => (ok ? '  grün ' : '  ROT  ') + n).join('\n') + '\n' + f.join('\n') + '\n');
 }
 
 // ---------- R8 Langlauf: 40 Spieltage, jeden Werktag ein echter Überfall reihum an 10 Läden und ein Raub ----------
