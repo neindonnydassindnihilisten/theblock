@@ -14,3 +14,39 @@
   ✔ V13 Lkw und geparkte Wagen (Parkverbot an Knicken) – eigene Rechnung: 86 von 6972 Plätzen überstrichen (1.2 %; 7 davon erst im Bogen, 79 an Knicken der Spur; mit 0.05 m Zugabe 153), gesperrt 123 (fehlt 0, zu streng 0); 622 Szenen mit Lkw (86 gezielt): Streifer in 0, vom Kern nicht gezählt 0, falsch gezählt 0, hängt 0; Einparken 130 Fahrten: Ziel überstrichen 0, trotz Verbot 0, ohne Ziel 0; geändertes Netz: Platz auf der Spur gesperrt, Platz 3 m weiter außen angenommen; Kerne: Taxi 6143 Plätze zur Wahl (überstrichen 0), Lieferwagen 2572 (0); Lauf an 4 Orten zu 120 s: 3856 Marken, 1511 Parkziele, auf überstrichenen Plätzen 0; Taxi am Platz: 8 Szenen mit Taxi auf überstrichenem Platz, vom Kern gezählt 8
   ✔ V14 Prüfnetze: Nachbarbögen, Kette kurzer Linien, später Konfliktpunkt – N1: 7.5 m berührt mit der Nase bei 5.0–14.5 m; 12 m berührt mit der Nase bei 4.0–20.0 m (Bogen außen 11.9 m) | N1 7.5 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 7.5 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 Grenzen 7.5 m: Kern 16.5/20.5, eigen 14.50/19.75 bis 18.25/20.75 | N1 Grenzen 12 m: Kern 21/20.5, eigen 20.00/20.25 bis 22.75/20.75 | N1 a4 7.5 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a4 12 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a5 4.4 m: Strom in 40 s 0 (ohne den Langen 0), wartet auf G12 40.0 s, Zusammenstoß nein | N2 Kette (47 Linien zu 2.5 m): 1680 Schritte, größte Abweichung 0.000 m | N3 später Konfliktpunkt: 4 Szenen
   ✔ V15 Letzter Ausweg nicht an der roten Ampel – Schlange von 4 Wagen bis 80 s an Rot: herausgenommen 0, alle durch ja; festgefahren ohne Rot weg nach 44.9 s, bei Grün 44.9 s, 60 m vor Rot 44.9 s (rot), steht–rollt–steht 65.9 s (Soll 66.0)
+Gegenproben (33), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ A22 der geparkte Wagen verschwindet schon vor der Wegsuche (Stand vor Fassung 2) – rot: V11
+  ✔ B16 Erzeugen am ganzen Wagen nur über 150 m – rot: V4
+  ✔ C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b) – rot: V8,V14
+  ✔ C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt – rot: V8,V14
+  ✗ C10 Heck beim Spurwechsel auch auf der Linie davor versetzt – bleibt grün
+  ✗ C11 Heck beim Spurwechsel gar nicht versetzt – bleibt grün
+  ✗ C12 vor der ältesten Linie nach vorn statt nach hinten – bleibt grün
+  ✔ E10 Vortritt nie bei G12 – rot: V12,V14
+  ✔ E11 Nachbarbogen: nur die Nase zählt (Nachlauf, Freigabe nicht) – rot: V12,V14
+  ✔ D06 G12: Heck wieder gerade nach hinten (Stand vor B1c) – rot: V12
+  ✗ D27 Parkverbot nur für Wohnstraßen – bleibt grün
+  ✔ D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet – rot: V13
+  ✔ E01 fest vier Linien gemerkt (Stand vor B1e, HER_MAX) – rot: V14
+  ✔ E02 Linien nur bis 6 m vor der Wagenlänge gemerkt – rot: V9,V14
+  ✔ E03 Regel 18 zählt das Warten an Rot (Stand vor B1e) – rot: V15
+  ✔ E04 Regel 18 zählt nie – rot: V3,V15
+  ✔ E05 an Rot nur, wer 0,2 m vor der Linie steht – rot: V15
+  ✔ E06 an Rot: Licht des Bogens nicht gefragt – rot: V15
+  ✔ E07 Taxi wählt auch Plätze im Parkverbot (Stand vor B1e) – rot: V13
+  ✔ E08 Lieferwagen wählt auch Plätze im Parkverbot (Stand vor B1e) – rot: V13
+  ✔ E09 stehendes Taxi zählt beim Streifen nicht (Stand vor B1e) – rot: V13
+  ✔ P01 G13: Nachlauf im Nachbarbogen sperrt nicht – rot: V14
+  ✔ P03 konflikt13: Gegenrichtung im Speicher nicht getauscht – rot: V14
+  ✔ P05 G13: Kästen nur, bis die Nase aus dem Bogen ist – rot: V14
+  ✔ P06 G13: Schritt 3 m statt 0,5 m – rot: V14
+  ✔ P07 G12 nur die ersten 4 m – rot: V14
+  ✔ P08 Nachlauf endet 4 m vor dem Bogenende – rot: V14
+  ✔ P09 G6-Nachlauf nur für Wagen über 10 m – rot: V14
+  ✔ P12 Parkverbot mit 9 cm Zugabe – rot: V13
+  ✔ P16 Vortritt nur für Wagen über 10 m – rot: V14
+  ✔ E12 Wartezeit für Regel 18 beim Rollen auf 0 (Fehlervariante m09 des zweiten Prüfers B1e/B2) – rot: V15
+  ✔ E13 an jeder Ampel-Zufahrt ausgenommen, Licht egal (m05) – rot: V15
+  ✔ E14 an Rot ohne 40-m-Grenze (m06) – rot: V15
+ERGEBNIS: 14 von 15 Prüfungen, Gegenproben 29 von 33 rot (NICHT rot: C10 Heck beim Spurwechsel auch auf der Linie davor versetzt; C11 Heck beim Spurwechsel gar nicht versetzt; C12 vor der ältesten Linie nach vorn statt nach hinten; D27 Parkverbot nur für Wohnstraßen)
+ENDE rc=1
