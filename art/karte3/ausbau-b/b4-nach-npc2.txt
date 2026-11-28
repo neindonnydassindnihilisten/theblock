@@ -1,0 +1,12 @@
+=== Prüfung NPC II (test/k3-npc2.cjs) ===
+  ✔ B1 Beförderung – 3 Zeugen → 3 Beförderte, ohne Kontakt keiner (105 Läufer), 4 geprüft (Wohnung bis 300 m, Vorbild aus dem Viertel, Plan lückenlos, ab morgen, Profil gleich); Obergrenze 3 von 5, Tag 0 ab Tag 1
+  ✔ B2 Erinnerung – 3 Zeugen des Überfalls (erkennt −30, sonst 0), nach 7 Tagen halb (-40 → -20.0), Spieler als Opfer: 4 Zeugen ohne Änderung; bedroht −40, beraubt −60, Grenze −100, freundlich +5 einmal am Tag, bestochen +10, abgelehnt −10; Freunde halb (7), deren Freunde 0 (26)
+  ✔ B3 Gerüchte – Überfall mit 3 Sehenden → 18 in Altstadt, sonst 0; Streit und Spieler als Opfer: 0; am nächsten Tag in 2 Viertel weitergetragen (3 Träger), 7 Tage später 0.50 des Werts; höchstens 8.2
+  ✔ B4 Ansprechen – bis 3 m (3,5 m und 5 m: zu_weit); mag +50: freundlich 72 %, knapp 28 %; mag −60 ängstlich: abweisend 56 %, ausweichen 24 %, knapp 20 %; steht 4.00 s, Blick ±0°, danach altes Tempo
+  ✔ B5 Bedrohen und Berauben – ängstlich: nachgeben 62 %, fliehen 23 %, melden 12 %, wehren 2 %; mutig, jähzornig (Geld her): wehren 61 %, nachgeben 28 %, fliehen 5 %, melden 6 %; alt wehrt sich 0×; eingeschüchtert schweigt 7 Tage ({"a":"nachgeben","s6":true,"s8":false,"wm":0,"vorher":false}); wehren/fliehen/melden → NPC I, Meldung; Raub: 2 Zeugen, Opfer nicht darunter
+  ✔ B6 Geld – 327 Raube (je Schicht des Hauses {"einfach":221,"arm":91,"wohlhabend":15}; leeres Haus mit 3 DM), Beute im Rahmen und genau vom Haus der Wohnung als Schwarzgeld; Bestechen 218× genommen, 82× abgelehnt – genau nach der Schwelle, Geld nur bei „nimmt“; ohne Geld nichts (1); Geld-Prüfung 0
+  ✔ B7 Plaudern – 2 × 300 s am Markt: im Mittel 3.7 % der Läufer plaudern (Ziel 2–6 %), 182 Starts (je Läufer gezählt), Dauer 8.0–19.5 s, danach altes Tempo; „Gefahr“ beendet es, keiner bleibt stehen; nie auf einem Übergang
+  ✔ B8 Benannte sichtbar – 240 s am Grün G:38, 15 Uhr: 10 Auftritte Benannter, höchstens 7 zugleich; jeder laut Plan zu Fuß/draußen und nah am Ort des Plans, ungesehen erschienen, nach Ende des Abschnitts ab; nie doppelt; Profil beim zweiten Auftritt gleich
+  ✔ B9 Freunde – 300 Benannte: im Mittel 5.5, höchstens 9 Freunde, beidseitig, nur gleiche Arbeit/Kneipe/Wohnung; Freund in 12.6 m mischt sich ein, ein alter oder 40 m entfernter nicht
+  ✔ B10 Gleichlauf und unberührt – Probelauf zweimal 3239896061 = 3239896061 (15 befördert, 7× geplaudert); ohne Plaudern/Benannte und ohne Kontakt: 49 Läufer wie ohne Kern; fuss.js, leute.js unverändert; npc2-daten.json frisch
+ERGEBNIS: 10 von 10 Prüfungen

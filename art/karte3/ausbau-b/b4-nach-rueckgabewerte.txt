@@ -1,0 +1,9 @@
+verkehr rc=1 dauer=28s
+blase rc=0 dauer=43s
+fuss rc=0 dauer=26s
+gesamt rc=1 dauer=87s
+oepnv rc=0 (nachgelaufen 00:1x nach git fetch --deepen: der flache Klon hatte 3f05514 nicht – F78)
+taxi rc=0 (nachgelaufen, wie oepnv)
+lieferwagen rc=0 dauer=27s
+strassenbahn rc=0 dauer=15s
+ENDE

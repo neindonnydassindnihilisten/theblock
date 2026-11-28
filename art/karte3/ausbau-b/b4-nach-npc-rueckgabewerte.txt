@@ -1,0 +1,6 @@
+npc rc=0
+npc2 rc=0
+polizei rc=1
+polizei2 rc=1
+polizei rc=0 (nachgelaufen 00:1x nach git fetch --deepen, F78)
+polizei2 rc=0 (nachgelaufen, wie polizei)
