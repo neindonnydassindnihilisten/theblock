@@ -1,8 +1,8 @@
 {
  "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen diese eine Datei mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an verkehr.js muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
  "src/k3/verkehr.js": {
-  "sha1": "615a7b989c20d345d3eb2bdd5649f0a197fc9a39",
-  "seit": "Lauf 2, B1b",
-  "paket": "B1a Fassung 2 (Umriss, Ausparken, Zähler am Trichter) und B1b (Heck auf dem gefahrenen Weg, Nachlauf der Bögen: Freigabe G6, Hintermann)"
+  "sha1": "d522823150575d200258f4febbd3d69d8d4bdca3",
+  "seit": "Lauf 3, B1c/B1d",
+  "paket": "B1a Fassung 2, B1b, dazu B1c (Freigabe G13 genau über die Kästen auf beiden Wegen, Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens) und B1d (Parkverbot, wo der Kasten eines Lkw einen geparkten Wagen berührt)"
  }
 }

@@ -1,8 +1,8 @@
-# Bauzettel Verkehr, Spur B – Paket B1 „Befunde Verkehr“ (Fassung 1, 27.11.2026, 17:08; Auftrag 2026-11-27-1655-ausbau-b)
+# Bauzettel Verkehr, Spur B – Paket B1 „Befunde Verkehr“ (Fassung 2, 28.11.2026, 02:40; Aufträge 2026-11-27-1655-, 2026-11-27-2049- und 2026-11-28-0158-ausbau-b)
 
-Okay: Wortlaut vom 27.11., 16:07 und Antworten der Fragerunde (`ausbau-1127.md`; „verkehr.js ja, fahren.js nein“). Kern: `src/k3/verkehr.js`. Prüfung: `test/k3-verkehr-b1.cjs`, Gegenproben `test/k3-verkehr-b1-mutationen.cjs`. Probe: `dist/der-block-karte3-probe-b.html`.
+Okay: Wortlaut vom 27.11., 16:07 und Antworten der Fragerunde (`ausbau-1127.md`; „verkehr.js ja, fahren.js nein“). Kern: `src/k3/verkehr.js`. Prüfung: `test/k3-verkehr-b1.cjs` (V1–V13), Gegenproben `test/k3-verkehr-b1-mutationen.cjs` (75). Probe: `dist/der-block-karte3-probe-b.html`.
 
-B1 ist geteilt (Wahl W1 in `wahlen-b.md`): **B1a** Blase prüft den ganzen Wagen · B1b Linksabbieger und Heck langer Wagen · B1c lange Wagen an Ampeln · B1d Lkw-Heck beim Abbiegen. Dieser Bauzettel wächst je Teil um einen Abschnitt; **Stand: B1a**.
+B1 ist geteilt (Wahl W1 in `wahlen-b.md`): **B1a** Blase prüft den ganzen Wagen (Abschnitte 1–3) · **B1b** Linksabbieger und Heck langer Wagen (Abschnitt 4) · **B1c** lange Wagen an Ampeln (Abschnitt 5) · **B1d** Lkw und geparkte Wagen (Abschnitt 6). Quellen und Annahmen aller Teile stehen in den beiden Tabellen unten.
 
 ## 1. Verbindungsplan (B1a)
 | Womit verbunden | Über | Was nie passieren darf | Wie gemessen |
@@ -28,6 +28,10 @@ B1 ist geteilt (Wahl W1 in `wahlen-b.md`): **B1a** Blase prüft den ganzen Wagen
 | `uebergabe-gamedesign.md` 6 (G-5/G4), Anhang E 15 (F75) | Fassung 17 (27.11.) | Befund: die Blase prüft nur die Nase; Sichtregeln am ganzen Wagen mit eigener Sicht des Tests prüfen |
 | `tools/welt_motor.html` Zeile 488 `k3sicht` (nur gelesen) | Stand des Zweigs | Sicht der Prüfung: 60 m rundum, ±1,05 rad bis 240 m |
 | Fehlerliste F56, F66, F70, F72, F73, F75, F76, F79 | `arbeitsregeln.md` | Aufbau der Prüfung und der Gegenproben |
+| `verkehr.md` Regel 6 („niemand, der schon in der Kreuzung ist, im Weg steht“), Regel 24 („Stehen mehrere voreinander, fährt, wer am längsten wartet“), Regel 25 | Fassung 4 (12.11.) | B1b: das Heck eines Langen ist „in der Kreuzung“, solange es dort liegt. B1c: Vortritt für den länger Wartenden am Nachbarbogen |
+| `verkehr.md` Regel 10 „Geparkte Autos stehen am Bordstein, nicht in der Spur, und nicht nahe an Kreuzungen“ | Fassung 4 (12.11.) | B1d: ein Platz, den der Kasten eines Lkw auf seiner Spur berührt, liegt für ihn in der Spur → Parkverbot |
+| `uebergabe-gamedesign.md` 6 („Lange Wagen: Heck nach dem Bogen gerade nach hinten über die Kreuzung; lange Wagen sperren sich an Ampeln; … Lkw-Heck schwenkt beim Abbiegen zum Bordstein und streift Geparkte“), `bauzettel-oepnv-gd.md` Zeile 70, `bauzettel-lieferwagen-gd.md` Zeilen 45 und 88 | Fassung 17 (27.11.) | die Befunde B1b–B1d im Wortlaut und wo sie gemessen wurden |
+| `src/k3/oepnv.js`, `src/k3/strassenbahn.js`, `src/k3/lieferwagen.js` (nur gelesen), Daten `D.k3oe`, `D.k3sb` der Probe | Stand des Zweigs | Längen 12 m, 18,1 m, 7,5 m; über welche Bögen Busse und Bahnen fahren (Wege der Linien) |
 
 ## Annahmen
 | Nr. | Annahme | Geprüft (27.11.) | Ergebnis |
@@ -39,6 +43,11 @@ B1 ist geteilt (Wahl W1 in `wahlen-b.md`): **B1a** Blase prüft den ganzen Wagen
 | A5 | Die Länge steht beim Erzeugen noch nicht fest (Klasse wird nach der Sichtfrage gewürfelt) | `Blase.schritt` gelesen (Zeilen 422–427) | stimmt → geprüft wird mit der größten Länge (W3) |
 | A6 | Die Berichtigung macht die Stadt nicht leerer | wird gemessen (V4 Füllung; Ausgangswert schlechtester Lauf 1,6 Autos unter dem Soll) | nach dem Bau |
 | A7 | Die übrigen Prüfungen vergleichen `verkehr.js` mit einem festen Stand und werden nach jeder erlaubten Änderung rot | gelesen: `k3-oepnv` O10, `k3-strassenbahn` S10, `k3-taxi` T10, `k3-mitfahren` M10, `k3-gesamt` G10 | stimmt → Vergleichsstand der Spur in einer Datei (W4) |
+| A8 (B1b) | Das Heck liegt nach jedem Segmentwechsel gerade nach hinten statt auf dem gefahrenen Weg | gemessen 27.11. (V9 am alten Kern): bis 15,6 m neben dem Weg bei 18,1 m Länge | stimmt |
+| A9 (B1c) | Der Bus in `k3-oepnv` O9 hängt an G13 | gemessen 28.11. mit Ausgabe des Freigabe-Grunds: Bus L2#2 an S100_0 (Linksbogen 221, Ampel-Einmündung 35) wartet 40 s bei Rot, dann sperrt ein 4,4-m-Pkw im Rechtsbogen 224 (G13), nach 45 s nimmt Regel 18 den Bus heraus | stimmt |
+| A10 (B1c) | Ein langer Wagen kann einen Wagen im Nachbarbogen berühren – darum sperrt G13 pauschal unter 3,6 m | eigene Rechnung über alle 7 476 geordneten Paare von Nachbarbögen (Kästen alle 0,5 m längs beider Wege): Lkw 7,5 m **0 Paare**; Bus 12 m auf den 173 Bögen der Buslinien 4 Paare; Bahn 18,1 m auf den 20 Bögen der Bahnlinien 0 Paare; einen an der Nachbarlinie Wartenden überstreicht im Spiel keiner | **falsch für fast alle Paare** → G13 genau rechnen (W7) |
+| A11 (B1d) | Das Lkw-Heck schwenkt beim Abbiegen zum Bordstein | eigene Rechnung nach B1b: 7,5-m-Kasten über jede Spur und jeden Bogen – 46 von 6 972 Plätzen berührt, **alle an Knicken der Spuren, keiner im Bogen** (36 Wohnstraße, 8 Sammelstraße im Netz `spurnetz.json`); die Plätze liegen 2,17–2,22 m neben der Spurmitte, der gerade fahrende Lkw fährt 9–15 cm vorbei | seit B1b **nicht mehr an der Ecke**; übrig sind die Knicke → Parkverbot dort (W8) |
+| A12 (B1d) | Wer Plätze belegt, tut es über `V.belegt.set(id, 'fest')` | gelesen: `gesamt.js` Zeile 43, alle Tests, Kerne Taxi/ÖPNV/Lieferwagen mit eigenen Werten ('stand', 'oepnv', 'liefer') | stimmt → das Verbot sitzt in `belegt` selbst |
 
 ## 3. Prüfung zuerst – Ausgangswert (27.11., 17:07, unveränderter Kern; `art/karte3/ausbau-b/b1a-ausgangswert.txt`)
 | Prüfung | Was sie misst | Ausgangswert |
@@ -52,3 +61,30 @@ B1 ist geteilt (Wahl W1 in `wahlen-b.md`): **B1a** Blase prüft den ganzen Wagen
 Sollwerte stehen in der Tabelle `SOLL` des Tests mit Quelle je Zeile. Die Grenze der Füllung (2,0 Autos unter dem Soll) ist vor dem Bau am Ausgangswert festgelegt (1,6 gemessen; W5).
 
 **Was unbemerkt falsch sein kann und womit es gemessen wird:** zu streng (kaum noch Stellen zum Erzeugen) → V1 „nächste Nase“, V4 Füllung · nie mehr entfernen → V2/V3 „ganz draußen“ mit Ober- und Untergrenze, V4 „entfernt mindestens 1 000“ · nur eine der drei Stellen berichtigt → je Stelle eigene Prüfung und eigene Gegenprobe · Kern-Wagen betroffen → Pflichtprüfungen.
+
+## 4. B1b – Linksabbieger und Heck langer Wagen (Lauf 2, 27.11.)
+- **Was:** Das Heck liegt auf dem gefahrenen Weg (`a.her`: die letzten vier Linien; `hinten()`, `koerper()`), nicht mehr hinter jedem Segmentanfang gerade nach hinten. Bögen führen einen Nachlauf (`nachlauf`, `heckIm()`): Freigabe G6 und der Hintermann sehen das Heck eines Langen, der den Bogen mit der Nase schon verlassen hat.
+- **Was nicht:** keine neue Vorfahrtsregel; Wagen bleiben starre Kästen (Sehne vom Heck zur Nase).
+- **Verbindungen:** Kasten → Zusammenstöße (`zaehleStoesse`), Sicht (B1a, Umriss), Kerne Bus/Bahn/Taxi/Lieferwagen (`koerper`). Nie passieren darf: ein Linksabbieger fährt in ein Heck; ein Zusammenstoß wird gezählt, den es nicht gab. Gemessen: V8, V9, V10, Pflichtprüfungen.
+- **Ausgangswerte** (`b1b-ausgangswert.txt`): V8 12 Szenen mit Zusammenstoß (dazu 347 nicht gezählte, 166 erfundene), V9 Heck bis 15,6 m neben dem Weg, V10 155 von 338. **Danach:** V8 0 in 3 802 Szenen, V9 0,000 m, V10 0 von 338.
+
+## 5. B1c – lange Wagen an Ampeln (Lauf 3, 28.11.)
+| Womit verbunden | Über | Was nie passieren darf | Wie gemessen |
+|---|---|---|---|
+| Freigabe am Knoten ↔ lange Wagen der Kerne (Bus, Bahn, Lieferwagen) und der Blase (Lkw) | `darf()` Grund G13, G12 | ein langer Wagen wartet auf Wagen, die er nie berühren kann; er verhungert hinter einem Strom, bis Regel 18 ihn herausnimmt; zwei Wagen berühren sich | V12 (Szenen an Nachbarbögen), `k3-oepnv` O9, `k3-gesamt` G3 |
+| Vortritt ↔ kurze Wagen im Nachbarbogen | Vergabe der Freigaben in `schritt()` | der Strom steht für immer hinter einem Langen | V12 „alle durch“, Belastungsprobe `k3-verkehr` |
+
+- **Was:** (1) G13 genau: `konflikt13()` rechnet je Paar von Nachbarbögen und je Längenpaar einmal, ob und bis wohin sich die Kästen berühren können (Schritt 0,5 m, Zugabe 0,12 m); gesperrt wird nur dann und nur, bis der andere an der letzten Berührstelle vorbei ist – bei jedem Abstand der Linien, nicht nur unter 3,6 m. (2) Vortritt: wem nur G13 oder G12 die Einfahrt sperrt, der kommt vor jedem kürzer Wartenden, der ihn dort berühren könnte. (3) G12 (Freiraum der ersten 12 m) legt das Heck auf den Weg des Wagens statt gerade nach hinten. (4) Die Lage der Wagen wird während der Vergabe einmal je Schritt gerechnet statt für jede Anfrage neu (Belastungsprobe 600 Autos: 76 s → 29 s Rechenzeit, gleiche Zähler).
+- **Was nicht:** Regel 18 (45 s) bleibt – sie zählt auch die Wartezeit bei Rot (O9: längstes Warten jetzt 41 s; siehe „offen“ im Kurzstand). Kein dynamisch zurückgesetzter Halt für Wagen, die ein Langer überstreichen würde: im Spiel gibt es kein solches Paar (V12 prüft das an allen Paaren und wird rot, wenn Karte oder Linien es ändern).
+- **Ausgangswert** (`b1cd-ausgangswert.txt`, Kern vor B1c): V12 rot – 264 von 459 Szenen „frei“ aufgehalten (bis 49,5 s), 2 von 53 „eng“ verhungert (7 Wagen des Stroms vor dem Langen). **Danach:** 0 und 0, Zusammenstöße 0.
+- **Was unbemerkt falsch sein kann:** zu selten gesperrt (Zusammenstoß) → V12 „eng“ mit eigenen Kästen, V8, G4 · zu oft gesperrt → V12 „frei“ · Vortritt sperrt den Strom für immer → V12 „alle durch“ · veraltete Lage in der Vergabe → Gegenprobe D11.
+
+## 6. B1d – Lkw und geparkte Wagen (Lauf 3, 28.11.)
+| Womit verbunden | Über | Was nie passieren darf | Wie gemessen |
+|---|---|---|---|
+| Verkehr ↔ geparkte Wagen (Motor, `gesamt.js`, Blase, Einparken) | `V.belegt` (jetzt Klasse `Plaetze`), `fahrt()` | ein Lkw berührt einen geparkten Wagen; das Verbot sperrt ganze Straßen; ein Auto wählt ein Parkziel im Verbot | V13 (eigene Rechnung, Szenen, Einparken, geändertes Netz), `k3-blase`, `k3-lieferwagen`, `k3-taxi`, `k3-oepnv` |
+
+- **Was:** `parkverbot()` rechnet einmal je Netz (nach Inhalt gemerkt), welche Plätze der 7,5-m-Kasten auf einer Spur oder einem Bogen berührt (Schritt 0,25 m, Zugabe 4 cm): 72 von 6 972 Plätzen (1,0 %). `belegt.set(id, 'fest')` nimmt dort keinen geparkten Wagen an; `fahrt()` wählt dort kein Parkziel. Werte anderer Kerne ('stand', 'oepnv', 'liefer') und die Ankunft am selbst gewählten Parkziel (`kommtAn`) bleiben frei.
+- **Was nicht:** die Lage der Plätze im Spurnetz (Generator `spurnetz3.py`, andere Spur); die Umgehungen in `lieferwagen.js` (Lkw nur an Straßen ohne Platz in den letzten 12 m) und `oepnv.js` (eigene Sperre an den Ecken der Linien) bleiben, bis der Projektinhaber sie kippt.
+- **Ausgangswert:** V13 rot – 46 Plätze überstrichen und keiner gesperrt, Streifer in 76 von 582 Szenen, 44 Parkziele im Verbot. **Danach:** 0 Streifer, gesperrt 72 (fehlt 0, zu streng 0).
+- **Grenze:** Gerechnet wird für 7,5 m. Ein 12-m-Bus außerhalb seiner Linie (Umleitung) kann weitere Plätze berühren; `oepnv.js` sperrt die Ecken seiner Linien selbst.

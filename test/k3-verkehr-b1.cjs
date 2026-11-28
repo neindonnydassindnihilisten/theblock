@@ -11,6 +11,7 @@
 // in Schulter- und Ego-Sicht, dazu der Kreis der Draufsicht), Sollwerte nur aus der Tabelle SOLL (F66, F72). Daten = das Objekt D der Probe-Spieldatei (F58); jede Welt hat eine eigene
 // Kopie des Netzes (F71) – Ausnahme V8/V9: viele kurze Szenen in einer Welt, vor jeder Szene werden alle Wagen entfernt (die Szenen ändern sonst nichts an der Welt).
 // Gegenproben: test/k3-verkehr-b1-mutationen.cjs – je Zeile eine verfälschte Kopie von verkehr.js, im selben Modus (F73), zählt nur, wenn der Kern lädt (F68).
+// Seit Fassung 3 nennt jede Gegenprobe die Prüfungen, die sie fangen sollen; nur diese laufen für sie (sonst liefe jede der rund 75 Mutationen alle 13 Prüfungen, gut 5 Minuten je Stück).
 // Aufruf: node test/k3-verkehr-b1.cjs [--ohne-gegenproben] [--kurz] [--nur V1,V8]      intern: --kerne <ordner> --mutation
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -72,15 +73,16 @@ const SOLL = {
   // „frei“ = auch mit 0,25 m Zugabe rundum an beiden Kästen keine, dazwischen „knapp“ (nur Zusammenstöße gewertet).
   // Strom: Schlange kurzer Wagen im Nachbarbogen, 7 m von Nase zu Nase, mindestens 6; der Lange kommt an seine Linie, sobald der erste im Bogen ist.
   // frei: der Strom hält den Langen höchstens 1,0 s länger auf als die leere Kreuzung. eng: höchstens 2 Wagen des Stroms fahren noch vor dem Langen in den Bogen
-  // (der eine mit Freigabe und einer dahinter; verkehr.md Regel 24 „fährt, wer am längsten wartet“, Regel 25). Alle sind nach 60 s durch.
+  // (der eine mit Freigabe und einer dahinter; verkehr.md Regel 24 „fährt, wer am längsten wartet“, Regel 25). Alle sind nach 120 s durch (gemessen: acht Wagen brauchen allein
+  // durch einen engen Bogen bis 60 s; die längsten Spuren der Stadt sind 990 m, der Lkw braucht dafür gut 120 s).
   // „eng“ gibt es auf den Buslinien nur an wenigen Paaren – dazu deshalb der 12-m-Bus an jedem „eng“-Paar der ganzen Stadt (Umleitung; damit die Regel nicht nur an vier Stellen geprüft ist).
   c_nah: 3.6, c_jedes: KURZ ? 40 : 10, c_jedes_fern: KURZ ? 400 : 100, c_jedes_bus: KURZ ? 12 : 3, c_jedes_bahn: KURZ ? 4 : 1, c_rand: 0.25, c_raster: 0.5, c_warte: -0.5, c_abstand: 7, c_strom_max: 8, c_strom_min: 6,
-  c_frei_s: 1.0, c_vor_max: 2, c_szene_s: 60, c_szenen_min: KURZ ? 100 : 400, c_frei_nah_min: KURZ ? 10 : 40, c_eng_min: KURZ ? 8 : 30,
+  c_frei_s: 1.0, c_vor_max: 2, c_szene_s: 120, c_szenen_min: KURZ ? 100 : 400, c_frei_nah_min: KURZ ? 10 : 40, c_eng_min: KURZ ? 8 : 30,
   // V13 (B1d): Lkw 7,5 m (verkehr.js LAENGE.gross, lieferwagen.js lkw). Eigene Rechnung der überstrichenen Plätze: ein 7,5-m-Kasten in Schritten von 0,25 m längs jeder Spur und
   // jedes Bogens der Stadt. „Nicht zu streng“: jeder Platz, den der Kern sperrt, wird von einem rundum 0,1 m größeren Kasten überstrichen (die Plätze liegen 2,17–2,22 m neben der
   // Spurmitte, der Lkw fährt 9–15 cm an ihnen vorbei – mehr Zugabe würde ganze Straßen sperren). Szenen: der Lkw fährt die ganze Zufahrt-Spur und den Bogen – an jedem
   // wievielten Bogen und dazu an einem Bogen hinter jedem überstrichenen Platz.
-  p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.1, p_szene_s: 90, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
+  p_laenge: 7.5, p_jedes: KURZ ? 24 : 6, p_schritt: 0.25, p_rand: 0.1, p_szene_s: 180, p_szenen_min: KURZ ? 100 : 400, p_fahrt_jedes: KURZ ? 4 : 1, p_fahrten_min: KURZ ? 10 : 40, p_anteil_max: 0.03
 };
 
 // ---------- Daten: das Objekt D der Probe-Spieldatei (F58) ----------
@@ -583,8 +585,14 @@ if (will('V12')) {
         if (w.drin === null && (!da || wi !== 0)) { w.drin = s; if (tX === null) vor++; }
         const wDurch = !da || wi < 0 || (wi === 2 && w.a.d > w.l + 6); if (!wDurch) alle = false;
         if (xda && da && !xDurch && !wDurch && trifft(kasten_t(X, L, T.spur.von(X)), kasten_t(w.a, w.l, T.spur.von(w.a)))) stoss = true; }
+      // wer mit dem Heck 6 m hinter der Kreuzung ist, fährt aus der Szene (wie von der Blase entfernt): die Ausfahrt soll sich nicht an der nächsten Kreuzung stauen
+      for (const w of wagen) if (V.autos.includes(w.a) && w.a.seg === B.segs[2] && w.a.d > w.l + 6) V.entferne(w.a);
+      if (xda && xi === 2 && X.d > L + 6) V.entferne(X);
+      if (process.env.B1_DBG && s % 150 === 149 && tX === null) { V.darf(X, V.seg.get(A.segs[0])); console.log('DBG12', bid, j, L, 't', ((s + 1) / 30).toFixed(0), 'X wartet', X.warten.toFixed(0), 'frei', X.frei, 'grund', V.grund, 'Strom vor der Linie', wagen.filter(w => w.drin === null).length); }
       if (alle) { durch = true; break; }
     }
+    if (process.env.B1_DBG && !durch) console.log('DBG12 hängt', bid, j, L, 'X', V.autos.includes(X) ? X.seg + ' ' + X.d.toFixed(1) + ' v' + X.v.toFixed(1) + ' w' + X.warten.toFixed(0) : 'weg', wagen.map(w => V.autos.includes(w.a) ? w.a.seg + ' ' + w.a.d.toFixed(1) + ' w' + w.a.warten.toFixed(0) : '-').join(' | '));
+    if (process.env.B1_DBG && V.z.zusammenstoss && !stoss) console.log('DBG12 kern', bid, j, L, JSON.stringify(V.stoesse.slice(0, 2)), 'X', X.nr, 'Strom', wagen.map(w => w.a.nr).join(','));
     return { tX, vor, stoss, durch, kern: V.z.zusammenstoss, rest: wagen.filter(w => w.drin === null).length };
   };
   const eine = (bid, j, nah, L, nurStrom) => { const A = bahn_t(bid), B = bahn_t(j), e = E(L + ' m');
@@ -679,6 +687,7 @@ if (will('V13')) {
       for (const p of park_nah(k.x, k.y)) if (V.belegt.get(p.id) === 'fest' && trifft(k, kasten_p(p))) { streift = true; beruehrt.add(p.id); } }
     if (streift) { mit++; if (bsp.length < 5) bsp.push('Bogen ' + j + ' (' + B.b.art + ', Knoten ' + B.b.knoten + ')'); }
     if (streift && !V.z.streift_geparkt) kernFehlt++; if (!streift && V.z.streift_geparkt) kernFalsch++; if (!durch) haengt++;
+    if (process.env.B1_DBG && !durch) { V.darf(X, V.seg.get(X.seg)); console.log('DBG13 hängt Bogen', j, B.segs.join('>'), 'L', B.L.map(x => x.toFixed(0)).join('/'), 'X', X.seg, X.d.toFixed(1), 'v', X.v.toFixed(1), 'wartet', X.warten.toFixed(0), 'grund', V.grund, 'weg', X.weg.join(',')); }
   }
   if (szenen < SOLL.p_szenen_min) f.push('Fall leer: nur ' + szenen + ' Szenen (Soll mindestens ' + SOLL.p_szenen_min + ')');
   if (R0.size && gezielt < R0.size * 0.8) f.push('Fall leer: nur ' + gezielt + ' Szenen an den ' + R0.size + ' überstrichenen Plätzen');
@@ -698,10 +707,21 @@ if (will('V13')) {
   if (fahrten < SOLL.p_fahrten_min) f.push('Fall leer: nur ' + fahrten + ' geplante Fahrten (Soll mindestens ' + SOLL.p_fahrten_min + ')');
   if (auf) f.push(auf + ' Fahrten mit Parkziel auf einem überstrichenen Platz, obwohl andere frei sind'); if (trotz) f.push(trotz + ' Fahrten mit Parkziel auf einem überstrichenen Platz, weil nur solche frei sind (Soll: kein Parkziel)');
   if (ohne) f.push(ohne + ' Fahrten ohne Parkziel, obwohl erlaubte Plätze frei sind');
+  // (d) Das Verbot folgt dem Netz, nicht einer Liste: in einer Kopie des Netzes liegt ein erlaubter Platz mitten auf seiner Spur → gesperrt; ein gesperrter liegt 3 m weiter außen → erlaubt
+  let folgt = 'nicht gelaufen';
+  { const N2 = JSON.parse(NSTR), auf_spur = (p, d) => punkt(linie_von('S' + p.richtung + '_' + N0.richtungen[p.richtung].spuren[0].i), d);
+    const p1 = N2.parken.find(p => !R1.has(p.id) && rlen(p.richtung) > 60 && p.s > 25 && p.s < rlen(p.richtung) - 25), p2 = N2.parken.find(p => R0.has(p.id));
+    if (!p1 || !p2) f.push('Fall leer: kein Platz für die Probe am geänderten Netz');
+    else { const q1 = auf_spur(p1, p1.s); p1.x = q1.x; p1.y = q1.y;
+      let q2 = null, m = Infinity; for (let d = Math.max(0, p2.s - 8); d <= p2.s + 8; d += 0.5) { const q = auf_spur(p2, d), e = Math.hypot(q.x - p2.x, q.y - p2.y); if (e < m) { m = e; q2 = q; } }
+      p2.x += (p2.x - q2.x) / m * 3; p2.y += (p2.y - q2.y) / m * 3;
+      const VN = new V3.Verkehr(N2, {}); VN.belegt.set(p1.id, 'fest'); VN.belegt.set(p2.id, 'fest');
+      const a1 = VN.belegt.get(p1.id) === 'fest', a2 = VN.belegt.get(p2.id) === 'fest'; folgt = (a1 ? 'Platz auf der Spur angenommen' : 'Platz auf der Spur gesperrt') + ', ' + (a2 ? 'Platz 3 m weiter außen angenommen' : 'Platz 3 m weiter außen gesperrt');
+      if (a1) f.push('geändertes Netz: ein Platz mitten auf der Spur (' + p1.id + ') nimmt einen geparkten Wagen an'); if (!a2) f.push('geändertes Netz: ein Platz 3 m weiter außen (' + p2.id + ') bleibt gesperrt'); } }
   const inBogen = [...R0.values()].filter(w => w[0] === 'B').length;
   const t = 'eigene Rechnung: ' + R0.size + ' von ' + N0.parken.length + ' Plätzen überstrichen (' + (100 * R0.size / N0.parken.length).toFixed(1) + ' %; ' + inBogen + ' davon erst im Bogen, ' + (R0.size - inBogen) + ' an Knicken der Spur; mit ' + SOLL.p_rand + ' m Zugabe ' + R1.size +
     '), gesperrt ' + gesperrt.size + ' (fehlt ' + fehlt.length + ', zu streng ' + zuviel.length + '); ' + szenen + ' Szenen mit Lkw (' + gezielt + ' gezielt): Streifer in ' + mit + ', vom Kern nicht gezählt ' + kernFehlt + ', falsch gezählt ' + kernFalsch +
-    ', hängt ' + haengt + '; Einparken ' + fahrten + ' Fahrten: Ziel überstrichen ' + auf + ', trotz Verbot ' + trotz + ', ohne Ziel ' + ohne;
+    ', hängt ' + haengt + '; Einparken ' + fahrten + ' Fahrten: Ziel überstrichen ' + auf + ', trotz Verbot ' + trotz + ', ohne Ziel ' + ohne + '; geändertes Netz: ' + folgt;
   pruef(P_('V13'), !f.length, f.length ? f.concat([t]) : [t]);
 }
 
@@ -719,11 +739,13 @@ if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-verkehr-b1-mutationen.cjs'))
   const o0 = aus(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
   console.log('Gegenproben (' + MU.length + '), unveränderter Kern im selben Modus: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – FEHLER: der Vergleichslauf ist nicht grün'));
   // höchstens zwei Gegenproben zugleich (Anhang E 1; die Maschine hat zwei Kerne)
-  const ausA = d => new Promise(res => cp.execFile('node', [__filename, '--kerne', d].concat(modus), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
+  // m[4]: die Prüfungen, die diese Mutation fangen sollen – nur sie laufen (jede Prüfung baut ihre eigenen Welten und hängt von keiner anderen ab; der Vergleichslauf oben läuft ganz).
+  // Bleiben sie grün, zählt die Mutation als nicht gefangen – auch wenn eine andere Prüfung sie fände.
+  const ausA = (d, nur) => new Promise(res => cp.execFile('node', [__filename, '--kerne', d].concat(modus, nur ? ['--nur', nur] : []), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
   let rot = 0; const gruenG = [], zeilen = new Array(MU.length);
   const eine = async (i) => { const m = MU[i], d = kopie(m);
     if (!d) { zeilen[i] = '  ✗ ' + m[0] + ' – Stelle nicht gefunden (zählt nicht)'; gruenG.push(m[0]); return; }
-    const o = await ausA(d), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : '';
+    const o = await ausA(d, m[4]), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : '';
     if (/LÄDT NICHT/.test(o) || !mm) { zeilen[i] = '  ✗ ' + m[0] + ' – verfälschter Kern lädt nicht oder bricht ab (zählt nicht)'; gruenG.push(m[0]); }
     else if (r) { rot++; zeilen[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { zeilen[i] = '  ✗ ' + m[0] + ' – bleibt grün'; gruenG.push(m[0]); } };
   let naechste = 0; const arbeiter = async () => { while (naechste < MU.length) await eine(naechste++); };

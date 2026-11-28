@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-28T01:48:30+01:00",
- "herzschlag": "2026-11-28T01:48:30+01:00",
- "auftrag": "2026-11-27-2049-ausbau-b",
- "paket": "B1b Linksabbieger und Heck langer Wagen (Kern und Prüfung stehen, Gegenproben und zweiter Prüfer offen); B1c/B1d angefangen (nötig, damit k3-oepnv O9 und k3-gesamt G3 wieder grün werden)",
+ "herzschlag": "2026-11-28T02:47:36+01:00",
+ "auftrag": "2026-11-28-0158-ausbau-b",
+ "paket": "B1c lange Wagen an Ampeln und B1d Lkw und geparkte Wagen: Kern und Prüfung stehen (V1–V13 13 von 13 ohne Gegenproben, acht Pflichtprüfungen wie Ausgangswert, O9 und G3 wieder grün); offen: Gegenproben (75) laufen, Probe-Spieldatei mit Sprungpunkten, Ladetest, zweiter Prüfer",
  "erledigt": [],
- "notiz": "Spur B Lauf 3 übernimmt (Lauf 2 endete vorzeitig, Herzschlag 27.11., 22:03). Vorher: Spur B Lauf 2: B1a Fassung 2 und B1b im Kern (Umriss, Ausparken, Zähler; Heck auf dem gefahrenen Weg, Nachlauf der Bögen für Freigabe und Hintermann). test/k3-verkehr-b1.cjs V1–V11 11 von 11 ohne Gegenproben (Gegenproben 53 Stück noch nicht gelaufen). Pflichtprüfungen am neuen Kern: k3-oepnv O9 rot (ein Bus 45 s festgefahren: Freigabe-Grund G13 neben der Geradeausspur – lange Wagen an Ampeln, B1c) und k3-gesamt G3 rot (entfernt_haengt 1), übrige wie Ausgangswert. Nächster Schritt: B1c/B1d (G13 genau rechnen, lange Wagen als Glieder), dann Gegenproben, Probe, zweiter Prüfer."
+ "notiz": "Spur B Lauf 3 (seit 28.11., 01:48): B1c – Freigabe G13 genau (konflikt13), Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens, Lage je Schritt einmal gerechnet. B1d – Parkverbot an 72 von 6 972 Plätzen (Klasse Plaetze, parkverbot()). Bauzettel Fassung 2. Nächster Schritt: Gegenproben lesen, Probe bauen, Ladetest, zweiter Prüfer, Kurzstand."
 }
