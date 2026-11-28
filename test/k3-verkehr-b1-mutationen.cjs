@@ -38,7 +38,7 @@ module.exports = [
   ['A19 Erzeugen: Heck vor statt hinter der Nase', 'verkehr.js', 'if (d >= l) h = lage(s.L, d - l); else {', 'if (d >= l) h = lage(s.L, d + l); else {', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A20 Zähler „im Bild erzeugt“ ist tot', 'verkehr.js', 'if (this.V.imBlick(a, sicht)) { this.z.im_bild_erzeugt++; this.V.z.im_bild_erzeugt++; }', 'if (false) { this.z.im_bild_erzeugt++; this.V.z.im_bild_erzeugt++; }', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A21 Ausparken ohne Sichtfrage am Bordstein', 'verkehr.js', PARK, '', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A22 der geparkte Wagen verschwindet schon vor der Wegsuche (Stand vor Fassung 2)', 'verkehr.js', ['if (park) this.V.belegt.delete(park.id);', 'if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7)) continue;'], ['', 'if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7)) continue; if (park) this.V.belegt.delete(park.id);'], 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A22 der geparkte Wagen verschwindet schon vor der Wegsuche (Stand vor Fassung 2)', 'verkehr.js', ['if (park) this.V.belegt.delete(park.id);', 'if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7, L_)) continue;'], ['', 'if (!this.V.platzFrei(q.s.id, pos, park ? 0 : q.s.v0 * 0.7, L_)) continue; if (park) this.V.belegt.delete(park.id);'], 'V1,V2,V3,V4,V6,V7,V11'],
   ['A23 Zähler am Trichter ist tot', 'verkehr.js', 'if (si && this.imBlick(a, si)) this.z.im_bild_entfernt++;', 'if (false) this.z.im_bild_entfernt++;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A24 Zähler am Trichter zählt jede Entfernung', 'verkehr.js', "if (grund === 'blase' || grund === 'entfernt_haengt') {", 'if (true) {', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A25 Umriss in Schritten von 12 m statt 1 m', 'verkehr.js', 'const UMRISS_M = 1.0,', 'const UMRISS_M = 12.0,', 'V1,V2,V3,V4,V6,V7,V11'],
@@ -97,7 +97,7 @@ module.exports = [
   ['D25 Parkverbot für einen Pkw (4,4 m) statt für den Lkw', 'verkehr.js', 'R = new Set(); const l = LAENGE.gross, B = this.breite(l) + 2 * PARK_RAND;', 'R = new Set(); const l = LAENGE.normal, B = this.breite(l) + 2 * PARK_RAND;', D_],
   ['D26 Parkverbot einmal gerechnet gilt für jedes Netz', 'verkehr.js', "const key = N.parken.length + '|' + this.seg.size + '|' + h1 + '|' + h2;", "const key = 'immer';", D_],
   ['D27 Parkverbot nur für Wohnstraßen', 'verkehr.js', PSPUR, "if (s.art === 'spur') { if (N.richtungen[s.r].kl === 'wohn') for (let d = l; d <= s.L.l; d += PARK_SCHRITT) sieh(lage(s.L, d), lage(s.L, d - l)); }", D_],
-  ['D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet', 'verkehr.js', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, PARK_L, PARK_B))) R.add(p.id); } };', 'if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, 2, PARK_B))) R.add(p.id); } };', D_],
+  ['D28 Parkverbot: geparkter Wagen nur 2 m lang gerechnet', 'verkehr.js', '            if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, PARK_L, PARK_B))) R.add(p.id); } };\n        for', '            if (this.ueberlappen(k, this.rechteck(p.x, p.y, p.a, 2, PARK_B))) R.add(p.id); } };\n        for', D_],
   // ---------- B1e: Behebung der Befunde des zweiten Prüfers B1b–B1d (Lauf 5) ----------
   ['E01 fest vier Linien gemerkt (Stand vor B1e, HER_MAX)', 'verkehr.js', 'while (k < h.length && m < a.l + HER_RAND)', 'while (k < h.length && k < 4)', 'V9,V14'],
   ['E02 Linien nur bis 6 m vor der Wagenlänge gemerkt', 'verkehr.js', 'const HER_RAND = 1.0;', 'const HER_RAND = -6;', 'V9,V14'],
