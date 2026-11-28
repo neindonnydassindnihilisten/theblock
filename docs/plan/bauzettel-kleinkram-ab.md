@@ -1,6 +1,6 @@
 # Bauzettel A3 – Jobs: Kleinkram (Pfand, Straßenmusik, Tagelöhner) (Spur A „Geld und Aufstieg“, Lauf 3, 28.11.2026, 02:56)
 
-Auftrag 2026-11-28-0256-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1: „Jobs: … Kleinkram von der Straße …“; Abschnitt 4: Reihenfolge A3). Alle Regeln und Zahlen hier: **entschieden nach Vorschlag, 27.–28.11., kippbar** (`wahlen-a.md`). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
+Auftrag 2026-11-28-0256-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1: „Jobs: … Kleinkram von der Straße …“; Abschnitt 4: Reihenfolge A3). Alle Regeln und Zahlen hier: **entschieden nach Vorschlag, 27.–28.11., kippbar** (ab Lauf 5: 27.–29.11.) (`wahlen-a.md`). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 
 ## 1. Was gebaut wird
 Ein Rechenkern `src/k3/kleinkram.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, eigener Zufallsstrang, Geld nur über `geld.js`) mit drei kleinen Wegen, auf der Straße an Geld zu kommen – der untere Anfang der Leiter, ohne Stelle und ohne Papiere:
@@ -62,6 +62,13 @@ Keine Handgriffe (Flaschen fliegen nicht, kein Töne-Spiel auf der Gitarre, kein
 | K9 Daten und Gleichlauf | Stellen und Läden der Daten (Zahlen); Probelauf zweimal dieselbe Prüfsumme; Welt mit Kern ohne Handlung = Welt ohne Kern; Prüfsumme unterscheidet Beutel, Gitarre, Stelle des Tagelohns |
 | Gegenproben | Mutationen des Kerns je Regel und Zahl (`test/k3-kleinkram-mutationen.cjs`) |
 | Langlauf | 30 Spieltage: jeden Tag eine Runde Flaschen (feste Strecke), eine Stunde Musik am Markt, ein Tagelohn – Geld je Art und Tag |
+
+## 6. Gebaut und gemessen (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-a)
+- **Kern** `src/k3/kleinkram.js` (Fassung 1), geschrieben nach der Prüfung (Ausgangswert „Kern fehlt“). `npc.js`: drei Arten der Klasse „job“ an der markierten Stelle. `gesamt.js`: Kleinkram nach der Arbeit angemeldet (markierte Stelle), Zuhörer aus den Läufern `T.F`.
+- **Prüfung** `test/k3-kleinkram.cjs`: 9 von 9. Vor dem ersten grünen Lauf drei Aufbaufehler der Prüfung berichtigt (LA9 a–c) und zwei Fälle ergänzt (Zuhörer werden am Platz in 12 m gefragt; 61 m auf der anderen Seite ist eine neue Stelle). Gegenproben: `test/k3-kleinkram-mutationen.cjs` (110) – Ergebnis im Kurzstand.
+- **Gesamtwelt** `test/k3-kleinkram-gesamt.cjs` (vor der Verknüpfung geschrieben, Ausgangswert 0 von 6): 6 von 6, Gegenproben der Verknüpfung 8 von 8.
+- **Gemessen** (Prüfung, Daten der Probe): 154 Stellen (36 Schilder, 118 Läden), neue Flaschen je Tag 50,6 / 34,5 / 14,9 %; nach 10 Tagen alle Stellen voll. Langlauf 34 Tage mit fester Runde: Pfand 4,29 DM je Tag (17,2 Flaschen an 12 Stellen), Musik 5,09 DM je Tag (10 Lieder vor 6 Passanten), Tagelohn 32 DM an 30 Tagen; jeder der 8 663 Geldtöpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich wie ohne Kleinkram. Mit 10 Passanten: 16,82 DM je Stunde Musik. **In der Gesamtwelt** am Markt um 11 Uhr nur 0–1 Läufer in 12 m (36 in der Blase): 10 Lieder, 3 Zuhörer, 0 DM – bei der jetzigen Läufer-Dichte bringt Musik fast nichts (offen, nicht verstellt).
+- **Sichtbar** in `dist/der-block-karte3-probe-a.html`: Gruppe „Ausbau A3 (Probe): Kleinkram“, Zettel „Kleinkram“, Flaschen als grüne Kästchen; Sprungpunkte „Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben“, „Test: A3 – Gitarre beim Trödel kaufen“, „Test: A3 – Straßenmusik am Markt“, „Test: A3 – Tagelohn am Betrieb (morgens)“. Hauptspieldatei byte-gleich.
 
 ## Quellen
 - **Projektinhaber, 27.11.2026** (`ausbau-1127.md` Abschnitt 1 „Design – Jobs“, Abschnitt 2 und 4; `ausbau-lauf-a.md` Punkt 6), Stand 27.11.2026: „Kleinkram von der Straße“ (Pfand, Straßenmusik, Tagelöhner); „Jedes Job-Paket meldet seine Vorgänge als Ereignisse an die Leute-Kerne“; „Ja, Claude entscheidet“ (kippbar).

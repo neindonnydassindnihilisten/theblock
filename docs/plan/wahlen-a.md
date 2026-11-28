@@ -1,4 +1,4 @@
-# Wahlen der Spur A „Geld und Aufstieg“ (Ausbau-Läufe 27.–28.11.2026)
+# Wahlen der Spur A „Geld und Aufstieg“ (Ausbau-Läufe 27.–29.11.2026)
 
 Jede Wahl: **entschieden nach Vorschlag, 27.–28.11., kippbar** – mit Grund und Quelle. Entscheidungen des Projektinhabers stehen in `ausbau-1127.md` (Abschnitt 1, 2, 4) und `gamedesign-1125.md` (Abschnitt 3); hier steht nur, was die Läufe selbst gewählt haben.
 
@@ -60,3 +60,18 @@ Alle: **entschieden nach Vorschlag, 27.–28.11., kippbar.** Diese Wahlen **erse
 - **Sprungpunkt-Text „Test: A1 – Laden in Not“ nennt die gemessenen Zahlen** (9-mal vorspulen bis „in Not“, 18-mal bis „ZU VERMIETEN“). Grund: Lauf 2 hatte die Stelle als (0, 0) stehen lassen; der Ladetest verlangt die Messung (F80).
 - **Vergleichsstand „unberührt“** in den Prüfungen anderer Kerne bleibt für `npc.js` auf 25c29fb (in Lauf 3 nicht geändert); `gesamt.js` ist an der markierten Stelle geändert (Sichtpunkte, Haken „im Wagen“).
 
+
+## Lauf 5 – Paket A3 Jobs: Kleinkram (28.11.2026, 14:00; Bauzettel `bauzettel-kleinkram-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Die Zahlen und Regeln selbst stehen im Bauzettel Abschnitt 4 (Lauf 3, „A“ = Annahme nach Vorschlag); hier, was beim Bau dazukam.
+- **Fester Zufall ohne Abhängigkeit:** Flaschen je Stelle und Tag und die Münzen je Zuhörer kommen aus einem eigenen Würfel im Kern (FNV-1a über Saat, Art, Tag, Stelle bzw. Lied und Zuhörer). Grund: `neu_flaschen` muss ohne Welt aufrufbar sein (Prüfung K2), und der Kern holt nichts über Pfade (Regel 5 des Kurzstands). Quelle: `fundament.js` `wuerfel` (gleiches Verfahren).
+- **Pfand: nur so viele Flaschen, wie der Topf der Bewohner sauber bezahlen kann; der Rest bleibt im Beutel.** Grund: kein Geld aus dem Nichts, kein Zwischenstand (LA6). Gleiches für Münzen (die letzten fallen weg) und Tagelohn (nur, was da ist; im Langlauf nie knapp).
+- **Ein Lied, das bei einem Zeitsprung endet, wird bezahlt (höchstens eines je Schritt), das nächste beginnt jetzt.** Grund: Prüfung K6 „Zeitsprung: höchstens ein Lied“; wie Arbeit „bis zuletzt gesehen“ (LA7).
+- **Geld für ein Lied hängt an seiner Endzeit** (8:00–21:59 Uhr) und zählt an der Stelle nur, wenn es in dieser Zeit endet. Grund: Bauzettel 4 („Geld nur von 8 bis 22 Uhr“), Prüfung K6 (7:58 / 8:01 / 21:58 / 22:01).
+- **Stellen der Musik:** die erste Stelle des Tages liegt am Platz des ersten Lieds; ein Lied zählt zur ersten Stelle in 60 m, sonst beginnt es eine neue; um Mitternacht vergessen. Grund: Bauzettel 4, einfachste Regel, die „59 m dieselbe, 61 m neue“ erfüllt.
+- **Tagelohn endet ohne Geld, wenn der Betrieb pleitegeht** (Stand leer oder Pleiten-Zähler, auch nach einem Zeitsprung). Grund: wie Arbeit (LA7); im Bauzettel nicht genannt.
+- **Reihenfolge der Antworten** (für die Anzeige): unbekannt → Gewahrsam → im Wagen → Art passt nicht → Lage des Spielers (Flaschen, läuft schon, heute schon, Schicht, eigener Betrieb, gesucht) → zu → Fenster → zu weit. Grund: die Prüfung K9 verlangt an jedem Laden „kein Pfand“ bzw. „kein Tagelohn“ vor allem anderen.
+- **Musik in der Gesamtwelt:** Zuhörer = Läufer des Fuß-Kerns im Umkreis von 12 m am Liedende (eine Wahrheit: dieselben Läufer, die NPC I reagieren lässt). **Gemessen** (`test/k3-kleinkram-gesamt.cjs` GK1, 28.11.): am Markt um 11 Uhr 0–1 Läufer in 12 m bei 36 in der Blase – 10 Lieder, 3 Zuhörer, 0 DM. Mit vielen Läufern (K8) rund 9 Zuhörer und 0,67 DM je Lied. **Nicht verstellt** (Feinabstimmung nur über gemessene Größen, und die Läufer-Dichte ist Sache der Leute und der Spur B) – steht als Frage im Kurzstand.
+- **Prüfung K7 an Betrieben aus den Daten:** eigener Betrieb an der ersten kaufbaren Fischhalle (L006), leerer Betrieb am ersten Betrieb mit Hof, der pleitegehen kann (L001 Baumarkt). Grund: Lager sind weder kaufbar noch handeln sie (LA9 c).
+- **Eigene Prüfung `test/k3-kleinkram-gesamt.cjs`** statt neuer Fälle in `k3-gesamt.cjs` (wie A2). Grund: Neues in neue Dateien (`ausbau-1127.md` 3.4).
+- **Vergleichsstände:** `npc.js` seit e3596b7 (Arten job_pfand, job_musik, job_tagelohn) in `k3-polizei`, `k3-polizei2`, `k3-gesamt`; in `k3-gesamt` dazu `arbeit.js` seit dcaab24 (A2 Fassung 2 – stand dort noch auf f2dd4c0) und `kleinkram.js` seit e3596b7.
+- **Quellen-Check kleinkram neu abgeglichen** (28.11., 13:36): einzige Änderung in den Quellen war der Nachtrag Abschnitt 5 in `ausbau-1127.md` (in diesem Lauf geschrieben und ganz gelesen).
