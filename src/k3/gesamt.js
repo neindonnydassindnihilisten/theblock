@@ -96,7 +96,7 @@
       const F = T.F, leute = (x, y, r) => { if (!F) return 0; let c = 0; for (const m of F.leute) { const q = F.lage(m); if (Math.hypot(q.x - x, q.y - y) <= r) c++; } return c; };
       T.Kk = new M.KK.Kleinkram({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, arbeit: T.Ar || null, daten: D.k3w, sicht: D.k3n ? D.k3n.laeden : null,
         stellen: M.KK.stellen({ oepnv: D.k3oe, tram: D.k3sb, laeden: D.k3w.laeden, sicht: D.k3n ? D.k3n.laeden : null }), leute, fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
-        saat: o.saat ?? 1, unterwegs: () => !!(T.auto || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });
+        saat: o.saat ?? 1, unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('kleinkram', 'folgen', T.Kk); T.Kk.verbinde(W);
     }
     // AUSBAU-A Ende
