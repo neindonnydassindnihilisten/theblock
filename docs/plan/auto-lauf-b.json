@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-28T23:18:17+01:00",
- "herzschlag": "2026-11-28T23:25:54+01:00",
+ "herzschlag": "2026-11-28T23:39:48+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
- "paket": "B3 abgeschlossen bis auf G7 Taxi (W27, vorbestehend, gemessen); B4 Passanten reagieren auf Autos und Unfälle: Lesen, Verbindungsplan, Bauzettel",
+ "paket": "B4 Passanten reagieren auf Autos und Unfälle: Bauzettel Fassung 1, Prüfung test/k3-verkehrsleute.cjs vor dem Kern (Ausgangswert 0/15); als Nächstes Kern src/k3/verkehrsleute.js",
  "erledigt": [
   "B1",
   "B2",
