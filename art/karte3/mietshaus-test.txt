@@ -1,0 +1,43 @@
+✔ M1 Daten
+✔ M2 Kaufen
+✔ M3 Miete
+✔ M4 Abholen
+✔ M5 Verkaufen
+✔ M6 Langlauf
+✔ M7 Lücken nach dem zweiten Prüfer
+65 Tage: jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich; Mietfach 15390 DM (2 Monatsmieten), Abfluss nach auswärts um ebenso viel kleiner
+  rot M1 Preis 10 Jahresmieten – 3 von 7 (rot: M1 M2 M5 M7)
+  rot M1 Preis ohne Monate – 3 von 7 (rot: M1 M2 M5 M7)
+  rot M2 Haus als Gesuchter – 5 von 7 (rot: M2 M7)
+  rot M2 Haus mit Schwarzgeld – 6 von 7 (rot: M7)
+  rot M2 Hauspreis verschwindet – 6 von 7 (rot: M2)
+  rot M3 Miete nicht umgeleitet – 4 von 7 (rot: M3 M6 M7)
+  rot M3 Vermieter gibt immer ein Fach – 6 von 7 (rot: M3)
+  rot M3 Wirtschaft: Miete doppelt – 6 von 7 (rot: M3)
+  rot M3 Wirtschaft: Haken nicht gefragt – 4 von 7 (rot: M3 M6 M7)
+  rot M3 Wirtschaft: Miete aus dem Nichts – 4 von 7 (rot: M3 M6 M7)
+  rot M6 Wirtschaft: volle Miete auch ohne Geld – 6 von 7 (rot: M7)
+  rot M6 Wirtschaft: unbezahlt nicht gezählt – 6 von 7 (rot: M6)
+  rot M4 abholen fremdes Haus – 6 von 7 (rot: M4)
+  rot M4 abholen wäscht – 6 von 7 (rot: M4)
+  GRÜN M4 abholen leer ok – 7 von 7 (rot: )
+  rot M5 Verkauf mit vollem Mietfach – 5 von 7 (rot: M5 M7)
+  rot M5 Miete nach dem Verkauf weiter ins Fach – 6 von 7 (rot: M5)
+  rot M5 Hausverkauf 100 % – 5 von 7 (rot: M5 M7)
+  rot M1 Häuser ohne Wohnhaus der Wirtschaft – 0 von 7 (rot: M1 M2 M3 M4 M5 M6 M7)
+  rot P K1 Verkauf ohne Nähe, Gewahrsam, Wagen – 6 von 7 (rot: M7)
+  rot P K2 Hauskauf im Gewahrsam – 6 von 7 (rot: M7)
+  rot P K3 Verkaufserlös aus dem Nichts – 6 von 7 (rot: M7)
+  rot P K4 Verkauf ohne Kürzung – 6 von 7 (rot: M7)
+  rot P K5 Hauskauf Konto zuerst – 6 von 7 (rot: M7)
+  rot P K7 Prüfsumme ohne Mietshäuser – 6 von 7 (rot: M7)
+  rot P K8 haus_hier sucht Wohnungen – 6 von 7 (rot: M7)
+  rot P K9 Hauspreis halb aus dem Nichts – 6 von 7 (rot: M7)
+  rot P K10 pruefe blind für Vermietung – 6 von 7 (rot: M7)
+  rot P K11 Kauf ab Fahndungsstufe 2 erlaubt – 6 von 7 (rot: M7)
+  rot P K12 Verkauf mit Schwarzgeld im Mietfach – 6 von 7 (rot: M7)
+  rot P W2 beim Vermieter Kosten vor Miete – 6 von 7 (rot: M7)
+  rot P W3 Ziel der Miete einmal gemerkt – 6 von 7 (rot: M7)
+  rot P W4 Teilmiete nach auswärts statt ins Mietfach – 6 von 7 (rot: M7)
+  rot M7 B Haus ohne Haus der Wirtschaft – 6 von 7 (rot: M7)
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 33 von 34

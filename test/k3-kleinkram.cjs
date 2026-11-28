@@ -113,7 +113,7 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       // dieselbe Stelle am selben Tag: leer; am nächsten Tag kommt Neues nach dem festen Zufall
       minuten(T.W, 5); if (T.k.beutel !== n0) f.push('leere Stelle gibt noch Flaschen'); beleg.push(q.id + ': 2,6 m nichts, 2,4 m ' + n0 + ' Flaschen'); }
     // Beutel: höchstens 20 – die 21. bleibt liegen
-    let voll = false; for (const q of einzeln(T, 1)) { if (T.k.beutel >= SOLL.beutel_max) { voll = true; const n1 = q.n; an(T.W, q.x, q.y); minuten(T.W, 2); if (T.k.beutel !== SOLL.beutel_max || q.n !== n1) f.push('voller Beutel: ' + T.k.beutel + ' Flaschen, Stelle ' + q.n + ' statt ' + n1); break; }
+    let voll = false; for (const q of einzeln(T, 1)) { if (T.k.beutel >= SOLL.beutel_max) { voll = true; const n1 = q.n, e0 = T.ev.filter(x => x.art === 'job_pfand').length; an(T.W, q.x, q.y); minuten(T.W, 2); if (T.k.beutel !== SOLL.beutel_max || q.n !== n1) f.push('voller Beutel: ' + T.k.beutel + ' Flaschen, Stelle ' + q.n + ' statt ' + n1); if (T.ev.filter(x => x.art === 'job_pfand').length !== e0) f.push('voller Beutel: Ereignis „Flaschen aufheben“ ohne Flaschen (Lauf 5)'); break; }
       const b0 = T.k.beutel, n1 = q.n; an(T.W, q.x, q.y); minuten(T.W, 2); const soll = Math.min(SOLL.beutel_max, b0 + n1); if (T.k.beutel !== soll || q.n !== n1 - (soll - b0)) f.push(q.id + ': Beutel ' + T.k.beutel + ' statt ' + soll + ', liegen ' + q.n); }
     if (!voll) f.push('Fall leer: Beutel nie voll (' + T.k.beutel + ')'); else beleg.push('Beutel voll bei ' + SOLL.beutel_max); merke(T, 'K3'); }
   pruef('K3 Aufheben', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
@@ -190,6 +190,8 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       // gefragt wird nach den Passanten am Platz im Umkreis von 12 m (Lauf 5: vorher nicht geprüft)
       { const q = T.zs.frage; if (!q || Math.hypot(q[0] - P[0], q[1] - P[1]) > 0.01 || q[2] !== SOLL.zuhoerer_m) f.push('Zuhörer gefragt: ' + JSON.stringify(q) + ' statt am Platz in ' + SOLL.zuhoerer_m + ' m'); }
       // 4,9 m weg: spielt weiter; 5,1 m: hört auf
+      // Lauf 5: 3 m neben dem Platz weiterspielen – die nächsten Liedanfänge liegen am Platz, nicht beim Spieler
+      { const a0 = anf(T).length; an(T.W, P[0] + 3, P[1]); minuten(T.W, 4); const neu = anf(T).slice(a0); if (!neu.length) f.push('Fall leer: kein Liedanfang 3 m neben dem Platz'); for (const e of neu) if (Math.hypot(e.x - P[0], e.y - P[1]) > 0.01) { f.push('Liedanfang beim Spieler statt am Platz: ' + JSON.stringify([e.x, e.y])); break; } }
       an(T.W, P[0] + SOLL.musik_weg_m - 0.1, P[1]); minuten(T.W, 2); if (!T.k.musik) f.push('4,9 m vom Platz: hört auf'); an(T.W, P[0] + SOLL.musik_weg_m + 0.1, P[1]); minuten(T.W, 2); if (T.k.musik) f.push('5,1 m vom Platz: spielt weiter');
       an(T.W, P[0], P[1]); T.k.spiele(); T.zs.unterwegs = true; minuten(T.W, 2); if (T.k.musik) f.push('im Wagen: spielt weiter'); T.zs.unterwegs = false;
       T.k.spiele(); T.zs.gewahrsam = true; minuten(T.W, 2); if (T.k.musik) f.push('im Gewahrsam: spielt weiter'); T.zs.gewahrsam = false;
@@ -262,7 +264,7 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       erwarte(f, 'zweiter Tagelohn am selben Tag', T.k.anheuern(LGR.id), 'heute_schon');
       beleg.push(LGR.id + ': 4 h → ' + (b2.w - b0.w) / 100 + ' DM schwarz'); merke(T, 'K7'); }
     // Fenster: 1:59 nach dem Öffnen ja, 2:00 nein; einmal am Tag auch bei einem anderen Betrieb; Sonntag zu
-    { const T = welt(); bis(T.W, 1, 0, auf[0] + SOLL.fenster_min - 1); vor(T.W, LGR); const r = T.k.anheuern(LGR.id); erwarte(f, '1:59 nach dem Öffnen', r, true); const g = T.k.aufgeben(); if (!g || !g.ok || T.k.tagelohn) f.push('aufgeben: ' + JSON.stringify(g));
+    { const T = welt(); bis(T.W, 1, 0, auf[0] + SOLL.fenster_min - 1); vor(T.W, LGR); const r = T.k.anheuern(LGR.id); erwarte(f, '1:59 nach dem Öffnen', r, true); const bg0 = bar(T.g), g = T.k.aufgeben(); if (bar(T.g).w !== bg0.w || bar(T.g).s !== bg0.s) f.push('aufgeben bringt Geld (Lauf 5)'); if (!g || !g.ok || T.k.tagelohn) f.push('aufgeben: ' + JSON.stringify(g));
       if (LAGER[1]) { vor(T.W, LAGER[1]); erwarte(f, 'nach dem Aufgeben am selben Tag woanders', T.k.anheuern(LAGER[1].id), 'heute_schon'); }
       const T2 = welt(); bis(T2.W, 1, 0, auf[0] + SOLL.fenster_min); vor(T2.W, LGR); erwarte(f, '2:00 nach dem Öffnen', T2.k.anheuern(LGR.id), 'zu_spaet');
       bis(T2.W, 6, 8); vor(T2.W, LGR); erwarte(f, 'Sonntag', T2.k.anheuern(LGR.id), 'zu'); bis(T2.W, 7, 8); erwarte(f, 'Montag darauf', T2.k.anheuern(LGR.id), true); }
@@ -361,6 +363,10 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
   // die Prüfsumme unterscheidet Beutel, Gitarre, laufende Musik, laufenden Tagelohn und wo er läuft
   { const ps = wie => { const T = welt({ saat: 9, gitarre: wie === 'gitarre' || wie === 'musik' }); bis(T.W, 1, 7, 5); const E = einzeln(T, 1); if (wie === 'beutel') { an(T.W, E[0].x, E[0].y); minuten(T.W, 1); an(T.W, 0, 0); } else minuten(T.W, 1);
       if (wie === 'musik') { an(T.W, FREI[0], FREI[1]); T.k.spiele(); an(T.W, 0, 0); } if (wie === 'lager0' || wie === 'lager1') { const l = LAGER[wie === 'lager0' ? 0 : 1]; vor(T.W, l); T.k.anheuern(l.id); an(T.W, 0, 0); } return T.W.pruefsumme(); };
+    // Lauf 5: der Zustand des Kerns selbst sieht Beutel und laufende Musik (gleiche Zähler)
+    { const T = welt({ saat: 9, gitarre: true }); bis(T.W, 1, 10); an(T.W, FREI[0], FREI[1]); minuten(T.W, 1); const z0 = JSON.stringify(T.k.zustand()); T.k.beutel++; const z1 = JSON.stringify(T.k.zustand()); T.k.beutel--; if (z1 === z0) f.push('Zustand sieht den Beutel nicht');
+      // gleiche Zähler, andere Stelle der Musik
+      const mz = dx => { const T2 = welt({ saat: 9, gitarre: true }); bis(T2.W, 1, 10); an(T2.W, FREI[0] + dx, FREI[1]); minuten(T2.W, 1); T2.k.spiele(); return JSON.stringify(T2.k.zustand()); }; if (mz(0) === mz(10)) f.push('Zustand sieht die Musik nicht'); }
     const s = {}; for (const wie of ['nichts', 'beutel', 'gitarre', 'musik', 'lager0', 'lager1']) s[wie] = ps(wie); if (new Set(Object.values(s)).size !== 6) f.push('Prüfsummen nicht alle verschieden: ' + JSON.stringify(s)); if (ps('nichts') !== s.nichts) f.push('Prüfsumme nicht fest'); }
   // Lauf 5, zweiter Prüfer (v12, v13, v16): die Prüfsumme sieht jede Stelle und jeden Platz der Musik; eine Welt, die an Tag 5 beginnt, hat die Flaschen von Tag 5
   { const T = welt({ saat: 9, gitarre: true }); bis(T.W, 1, 10); an(T.W, FREI[0], FREI[1]); T.k.spiele(); minuten(T.W, 7); T.k.hoere_auf(); const s0 = T.W.pruefsumme(), q = T.k.stellen[5], n0 = q.n;

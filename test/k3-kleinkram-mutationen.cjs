@@ -46,7 +46,7 @@ module.exports = [
   ['K6 Reichweite Musik 20 m', K, 'job_musik: 25,', 'job_musik: 20,'],
   ['K8 Reichweite Tagelohn 15 m', K, 'job_tagelohn: 12 }', 'job_tagelohn: 15 }'],
   // ---- Stellen und Flaschen ----
-  ['K2 Schilder doppelt', K, 'if (gesehen.has(k)) continue; ', ''],
+  ['K2 Bahn-Halte fehlen', K, 'for (const quelle of [o.oepnv, o.tram])', 'for (const quelle of [o.oepnv])'],
   ['K2 Stelle an der Tür statt am Sichtpunkt', K, 'const p = (o.sicht && o.sicht[l.id]) || l.tuer || [l.x, l.y];', 'const p = l.tuer || (o.sicht && o.sicht[l.id]) || [l.x, l.y];'],
   ['K2 Flaschen ohne Tag', K, "wurf(saat, 'kk-flaschen', tag, id)", "wurf(saat, 'kk-flaschen', id)"],
   ['K2 Flaschen ohne Saat', K, "wurf(saat, 'kk-flaschen', tag, id)", "wurf('kk-flaschen', tag, id)"],
@@ -62,7 +62,7 @@ module.exports = [
   ['K4 ohne Flaschen abgeben', K, "if (!this.R.pfand_arten.includes(L.art)) return this._nein('kein_pfand');\n      if (this.beutel", "if (!this.R.pfand_arten.includes(L.art)) return this._nein('kein_pfand');\n      if (false && this.beutel"],
   ['K4 jede Art nimmt Pfand', K, "if (!this.R.pfand_arten.includes(L.art)) return this._nein('kein_pfand');", ''],
   ['K4 abgeben am geschlossenen Laden', K, "if (this.beutel <= 0) return this._nein('keine_flaschen');\n      if (this._zu(L)) return this._nein('zu');", "if (this.beutel <= 0) return this._nein('keine_flaschen');"],
-  ['K4 leerer Laden nimmt Pfand', K, "_zu(L) { const s = this.b && this.b.S.get(L.id); if (s && s.stand !== 'offen') return true;", '_zu(L) {'],
+  // (Lauf 5: „leerer Laden nimmt Pfand“ entfernt – ohne Wirkung, ein leerer Laden ist in den Daten nie offen; F72)
   ['K4 abgeben aus der Ferne', K, "if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      // nur so viele", '// nur so viele'],
   ['K4 Topf ohne Grenze', K, 'n = Math.min(this.beutel, Math.floor(this._topf_s() / this.R.pfand_pf))', 'n = this.beutel'],
   ['K4 Kasse zahlt das Pfand', K, "if (!this.g.buche(pid, L.kasse, b, 'pfand_ausgleich', { wie: 'nur_sauber' })) return this._nein('kein_geld');", ''],
@@ -70,7 +70,7 @@ module.exports = [
   ['K4 Beutel bleibt voll', K, 'this.beutel -= n; this.z.abgegeben += n;', 'this.z.abgegeben += n;'],
   ['K4 abgeben im Gewahrsam (Prüfung fehlt)', K, "if (!L) return this._nein('nicht_moeglich');\n      if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.unterwegs()) return this._nein('unterwegs');\n      if (!this.R.pfand_arten", "if (!L) return this._nein('nicht_moeglich');\n      if (!this.R.pfand_arten"],
   // ---- Gitarre ----
-  ['K5 Gitarre ohne Geld', K, "if (!B || B.s + B.w < this.R.gitarre_pf) return this._nein('kein_geld');", ''],
+  // (Lauf 5: „Gitarre ohne Geld“ entfernt – ohne Wirkung, geld.js bucht ohne Deckung nicht; F72)
   ['K5 zweite Gitarre', K, "if (this.gitarre) return this._nein('hat_gitarre');", ''],
   ['K5 Trödler nach Ladenschluss', K, "if (this._zu(L)) return this._nein('zu');\n      if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const B", "if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const B"],
   ['K5 Gitarre aus der Ferne', K, "if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const B", 'const B'],

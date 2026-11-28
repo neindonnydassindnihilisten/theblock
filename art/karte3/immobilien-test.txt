@@ -10,48 +10,48 @@
   rot I5 Verkauf 70 % – 5 von 7 (rot: I5 I7)
   rot I2 gesucht erst ab 2 – 5 von 7 (rot: I2 I7)
   rot I1 Preis in Mark statt Pfennig – 3 von 7 (rot: I1 I2 I5 I7)
-  rot I2 unbekannte Wohnung – 6 von 7 (rot: I2)
+  GRÜN I2 unbekannte Wohnung – Stelle 0-mal gefunden
   rot I2 Gewahrsam – 5 von 7 (rot: I2 I7)
   rot I2 im Wagen – 4 von 7 (rot: I2 I4 I7)
   rot I5 fremde Wohnung verkaufen – 5 von 7 (rot: I4 I5)
   rot I2 zweimal kaufen – 6 von 7 (rot: I2)
   rot I2 aus der Ferne – 3 von 7 (rot: I2 I4 I5 I7)
-  rot I2 als Gesuchter – 5 von 7 (rot: I2 I7)
-  rot I2 Schwarzgeld zählt – 5 von 7 (rot: I2 I7)
+  GRÜN I2 als Gesuchter – Stelle 2-mal gefunden
+  GRÜN I2 Schwarzgeld zählt – Stelle 2-mal gefunden
   rot I2 Konto zuerst – 6 von 7 (rot: I2)
-  rot I2 Preis geht verloren statt an den Topf – 6 von 7 (rot: I2)
-  rot I2 Rest vom Konto nicht bezahlt – 6 von 7 (rot: I2)
-  rot I2 Bar schwarz zuerst – 6 von 7 (rot: I2)
+  GRÜN I2 Preis geht verloren statt an den Topf – Stelle 2-mal gefunden
+  GRÜN I2 Rest vom Konto nicht bezahlt – Stelle 2-mal gefunden
+  GRÜN I2 Bar schwarz zuerst – Stelle 2-mal gefunden
   rot I3 verkaufte Wohnung bleibt Unterschlupf – 4 von 7 (rot: I3 I5 I7)
   rot I3 Unterschlupf am Haus statt an der Tür – 6 von 7 (rot: I3)
   rot I3 alle Wohnungen Unterschlupf – 6 von 7 (rot: I3)
-  rot I5 Verkauf mit vollem Fach – 5 von 7 (rot: I5 I7)
+  GRÜN I5 Verkauf mit vollem Fach – Stelle 2-mal gefunden
   rot I5 Verkauf von drinnen – 5 von 7 (rot: I5 I7)
-  rot I5 Verkauf aufs Bargeld – 6 von 7 (rot: I5)
-  rot I5 Verkauf aus dem Nichts – 6 von 7 (rot: I5)
-  rot I5 Verkauf ohne Deckel durch den Topf – 5 von 7 (rot: I5 I7)
-  rot I5 Verkauf nach Listenpreis statt Kaufpreis – 5 von 7 (rot: I5 I7)
+  GRÜN I5 Verkauf aufs Bargeld – Stelle 2-mal gefunden
+  GRÜN I5 Verkauf aus dem Nichts – Stelle 2-mal gefunden
+  GRÜN I5 Verkauf ohne Deckel durch den Topf – Stelle 2-mal gefunden
+  GRÜN I5 Verkauf nach Listenpreis statt Kaufpreis – Stelle 2-mal gefunden
   rot I4 Fach wäscht – 5 von 7 (rot: I4 I7)
   rot I4 herausnehmen nimmt alles – 5 von 7 (rot: I4 I7)
   rot I4 einlegen sauber zuerst – 6 von 7 (rot: I4)
   rot I6 Prüfsumme ohne Besitz – 6 von 7 (rot: I6)
   rot I6 Prüfsumme ohne Fach – 6 von 7 (rot: I6)
   rot P V01 Gewahrsam nur beim Kauf – 6 von 7 (rot: I7)
-  rot P V02 Wagen nicht bei verkaufen/herausnehmen – 6 von 7 (rot: I7)
-  rot P V03 herausnehmen ohne Naehe – 6 von 7 (rot: I7)
+  GRÜN P V02 Wagen nicht bei verkaufen/herausnehmen – Stelle 0-mal gefunden
+  GRÜN P V03 herausnehmen ohne Naehe – Stelle 0-mal gefunden
   rot P V04 Abstand als Quadrat (Chebyshev) – 6 von 7 (rot: I7)
   rot P V05 genau 5 m abgelehnt – 6 von 7 (rot: I7)
-  rot P V06 Fach-Pruefung sieht nur sauberes Geld – 6 von 7 (rot: I7)
-  rot P V07 Fach-Pruefung nach der Auszahlung (Geldpumpe) – 6 von 7 (rot: I7)
-  rot P V08 gesucht erst nach dem Bezahlen (Geld weg) – 6 von 7 (rot: I7)
-  rot P V09 Kauf nur mit Bargeld scheitert – 6 von 7 (rot: I7)
+  GRÜN P V06 Fach-Pruefung sieht nur sauberes Geld – Stelle 2-mal gefunden
+  GRÜN P V07 Fach-Pruefung nach der Auszahlung (Geldpumpe) – Stelle 2-mal gefunden
+  GRÜN P V08 gesucht erst nach dem Bezahlen (Geld weg) – Stelle 2-mal gefunden
+  GRÜN P V09 Kauf nur mit Bargeld scheitert – Stelle 2-mal gefunden
   rot P V11 Verkauf laesst gezahlt_pf stehen – 6 von 7 (rot: I7)
-  rot P V12 Kuerzung nicht gezaehlt – 6 von 7 (rot: I7)
+  GRÜN P V12 Kuerzung nicht gezaehlt – Stelle 2-mal gefunden
   rot P V13 einlegen ignoriert wie – 6 von 7 (rot: I7)
   rot P V14 herausnehmen ignoriert wie – 6 von 7 (rot: I7)
-  rot P V15 hier() ohne Naehe – 6 von 7 (rot: I7)
+  GRÜN P V15 hier() ohne Naehe – Stelle 2-mal gefunden
   rot P V16 ohne Spieler Abstand 0 – 6 von 7 (rot: I7)
-  rot P V17 drinnen-Pruefung nach der Auszahlung – 6 von 7 (rot: I7)
-  GRÜN P V18 pruefe() blind – 7 von 7 (rot: )
-  GRÜN P V19 zuletzt mit Bar-Anteil statt Preis – 7 von 7 (rot: )
-ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 47 von 49
+  GRÜN P V17 drinnen-Pruefung nach der Auszahlung – Stelle 2-mal gefunden
+  GRÜN P V18 pruefe() blind – Stelle 2-mal gefunden
+  rot P V19 zuletzt mit Bar-Anteil statt Preis – 6 von 7 (rot: I2)
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 28 von 49
