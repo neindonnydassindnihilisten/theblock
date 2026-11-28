@@ -1,0 +1,8 @@
+Ausgangswert: src/k3/immobilien.js ohne Mietshaus (kein Mietshaus im Kern)
+  ✗ M1 Daten – fehlt
+  ✗ M2 Kaufen – fehlt
+  ✗ M3 Miete – fehlt
+  ✗ M4 Abholen – fehlt
+  ✗ M5 Verkaufen – fehlt
+  ✗ M6 Langlauf – fehlt
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt

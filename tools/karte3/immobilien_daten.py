@@ -20,8 +20,16 @@ for v in viertel:
     for h in sorted(hs, key=lambda h: h['id']):
         x, y = P[T[h['id']]]
         aus.append(dict(id='W' + str(len(aus) + 1), art='wohnung', haus=h['id'], viertel=v, s=h['s'], tuer=T[h['id']], x=round(x, 1), y=round(y, 1), preis_dm=round(basis * FAKTOR[h['s']])))
-d = dict(stand='28.11.2026, Ausbau-Lauf 5 der Spur A', quelle='tools/karte3/immobilien_daten.py; wirtschaft.json, gehwege.json, polizei2-daten.json, daten/preise.json', wohnungen=aus, faktor=FAKTOR, basis_dm=basis)
+# A5b (Lauf 5, 16:40): je Viertel 2 ganze Mietshäuser zu verkaufen – Wohnhäuser nach derselben Regel mit mindestens 10 Bewohnern, nicht in Häusern der Wohnungen; ohne Preis (den rechnet der Kern aus der Miete der Wirtschaft)
+HAUS_JE_VIERTEL, HAUS_MIN_B = 2, 10
+mit_wohnung = {a['haus'] for a in aus}; hs_aus = []
+for v in viertel:
+    hs = sorted((h for h in wohn if h['v'] == v and h['b'] >= HAUS_MIN_B and h['id'] not in mit_wohnung), key=lambda h: hashlib.sha1(('mietshaus:' + h['id']).encode()).hexdigest())[:HAUS_JE_VIERTEL]
+    for h in sorted(hs, key=lambda h: h['id']):
+        x, y = P[T[h['id']]]
+        hs_aus.append(dict(id='M' + str(len(hs_aus) + 1), art='mietshaus', haus=h['id'], viertel=v, s=h['s'], b=h['b'], tuer=T[h['id']], x=round(x, 1), y=round(y, 1)))
+d = dict(stand='28.11.2026, Ausbau-Lauf 5 der Spur A', quelle='tools/karte3/immobilien_daten.py; wirtschaft.json, gehwege.json, polizei2-daten.json, daten/preise.json', wohnungen=aus, haeuser=hs_aus, faktor=FAKTOR, basis_dm=basis)
 s = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 AUS = sys.argv[1] if len(sys.argv) > 1 else 'art/karte3/immobilien-daten.json'
 open(AUS, 'w').write(s)
-print('immobilien-daten.json:', len(aus), 'Wohnungen in', len(viertel), 'Vierteln (', ', '.join('%s %d' % (s_, sum(1 for a in aus if a['s'] == s_)) for s_ in FAKTOR), ') · Wohnhäuser zur Wahl', len(wohn), '· sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
+print('immobilien-daten.json:', len(aus), 'Wohnungen,', len(hs_aus), 'Mietshäuser in', len(viertel), 'Vierteln (', ', '.join('%s %d' % (s_, sum(1 for a in aus if a['s'] == s_)) for s_ in FAKTOR), ') · Wohnhäuser zur Wahl', len(wohn), '· sha1', hashlib.sha1(s.encode()).hexdigest()[:12])

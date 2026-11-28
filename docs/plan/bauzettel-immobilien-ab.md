@@ -2,7 +2,7 @@
 
 Auftrag 2026-11-28-1536-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1: Umfang „Unterwelt: Immobilien“; Abschnitt 2: A5 „Wohnung als Unterschlupf, kaufbare Häuser, Miete abholen“; Abschnitt 4, 5). Entscheidungen des Projektinhabers vom 11.11. (`immobilien.md` Abschnitt 1): Immobilien und Einzelläden kaufbar, Ketten nicht; **Geld wird abgeholt**; Unterschlupf wie in San Andreas; Mieter erst ohne Folgen. Alle übrigen Regeln und Zahlen: **entschieden nach Vorschlag, 27.–29.11., kippbar** (`wahlen-a.md`). Maßstab: „Es muss nicht so deep sein“. Einzelläden kauft man schon (`betriebe.js`) – nicht Teil dieses Pakets.
 
-**Geteilt:** A5a Wohnung (dieser Bauzettel, Abschnitte 1–5), A5b Mietshaus (Abschnitt 6, eigener Schritt danach).
+**Geteilt:** A5a Wohnung (Abschnitte 1–5), A5b Mietshaus (Abschnitt 6).
 
 ## 1. Was gebaut wird (A5a)
 Ein Rechenkern `src/k3/immobilien.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, ohne Zufall, Geld nur über `geld.js`) und Daten `art/karte3/immobilien-daten.json` (`tools/karte3/immobilien_daten.py`, byte-gleich wiederholbar):
@@ -49,8 +49,25 @@ Kein Einrichten, keine Innenräume, keine Garage, kein Kleiderschrank (umziehen 
 | Gegenproben | `test/k3-immobilien-mutationen.cjs` |
 | Gesamtwelt | `test/k3-immobilien-gesamt.cjs`: angemeldet; echte Fahndung → kein Kauf; gekauft → `rein()` der echten Polizei II an der Wohnung, ungesehen: Polizei verliert dich |
 
-## 6. A5b Mietshaus (Plan, eigener Bauzettel-Abschnitt beim Bau)
-Je Viertel 2 ganze Mietshäuser zu verkaufen; Preis als Vielfaches der Jahresmiete der Bewohner; die Miete, die die Haushalte heute monatlich „nach auswärts“ zahlen (`wirtschaft.js` `haus_monat`, `miete_hh`), geht nach dem Kauf in ein Mietfach am Haus (markierte Stelle in `wirtschaft.js`, eine Wahrheit: dieselbe Zahlung, anderes Ziel); abholen an der Haustür. Mieter ohne Folgen.
+## 6. A5b Mietshaus (Lauf 5, 28.11.2026, 16:40)
+**Was gebaut wird:** Im selben Kern `immobilien.js`:
+1. **14 Mietshäuser zu verkaufen**, je Viertel 2, als Daten (`immobilien-daten.json` `haeuser`): Wohnhäuser nach derselben Regel wie die Wohnungen mit mindestens 10 Bewohnern, nicht in Häusern der Wohnungen oder Unterschlüpfe, Wahl über sha1.
+2. **Preis = 12 Jahresmieten** der Bewohner (Monatsmiete aus der Wirtschaft: `miete_hh(H)` = Bewohner × 285 DM × Faktor der Schicht; eine Wahrheit – der Kern fragt die Wirtschaft, die Daten tragen keinen Preis). Kaufen wie eine Wohnung (an der Haustür bis 5 m, nur sauberes Geld, Bargeld zuerst, an den Topf der Bewohner, nicht gesucht).
+3. **Miete:** Die Haushalte zahlen ihre Monatsmiete wie bisher in ihrem Monatsschritt (`wirtschaft.js` `haus_monat`); gehört das Haus dem Spieler, geht sie statt „nach auswärts“ in das **Mietfach** am Haus (`sp:miete:<haus>`), so viel der Haushalt hat (was fehlt, zählt die Wirtschaft wie bisher als unbezahlt). Dafür ein Haken `vermieter(H)` in `wirtschaft.js` (markierte Stelle). Mieter ohne Folgen.
+4. **Abholen** an der Haustür bis 5 m (zu Fuß, nicht im Gewahrsam): das ganze Mietfach in die Tasche, wie es liegt (Geld ist ein Gang).
+5. **Verkaufen** wie eine Wohnung (60 % des bezahlten Preises aufs Konto), nur mit leerem Mietfach; danach geht die Miete wieder nach auswärts.
+6. **Sichtbar:** orangefarbenes Schild-Kästchen, Zettel mit Miete im Monat und Inhalt des Mietfachs, Knöpfe „Mietshaus kaufen“, „Miete abholen“, „Mietshaus verkaufen (60 %)“; Sprungpunkt „Test: A5 – Mietshaus kaufen, Miete abholen“.
+
+**Verbindungsplan (Zusatz):** Immobilien ↔ Wirtschaft: Haken `vermieter(H)` (nur Ziel der Miete), liest `miete_hh(H)`, `haeuser` – nie: Miete doppelt (nach auswärts und ins Mietfach), Miete ohne Besitz, ein Haushalt zahlt mehr als ohne Besitz, eine andere Kasse oder ein anderer Haushalt ändert sich. Gemessen in `test/k3-mietshaus.cjs` M3 (zwei Welten über zwei Monatswechsel, jeder Topf an jedem Tag).
+
+| Regel | Wert | Herkunft |
+|---|---|---|
+| Mietshäuser | 2 je Viertel (14), ab 10 Bewohnern | **A** |
+| Preis | 12 Jahresmieten | **A** (Ertragswert einer Mietshaus-Anlage; 1996 nicht nachgelesen) |
+| Miete | Monatsmiete der Haushalte aus `wirtschaft.js` (285 DM je Kopf × 0,85 / 1 / 1,6) | `daten/wirtschaft.json` `miete_kopf`, `miete_faktor` |
+| Abholen, Verkauf, Nähe | wie die Wohnung | Abschnitt 4 |
+
+**Prüfung zuerst** (`test/k3-mietshaus.cjs`, Ausgangswert `art/karte3/mietshaus-ausgangswert.txt`): M1 Daten, M2 Kaufen, M3 Miete (zwei Welten, jeder Topf an jedem Tag; Mietfach = Monatsmiete), M4 Abholen, M5 Verkaufen, M6 Langlauf (3 Monate, Haushalt ohne Geld).
 
 ## Quellen
 - **Projektinhaber** (`ausbau-1127.md` Abschnitt 1, 2, 4, 5, Stand 28.11.2026; `immobilien.md` Abschnitt 1, Entscheidungen 11.11.2026): „Kaufbar sind Immobilien und Einzelläden. Ketten vorerst nicht“; „Mieter erst ohne Folgen“; „Geld wird abgeholt: Legale Miete holt man selbst ab“; „Unterschlupf wie in San Andreas: speichern, Garage, Kleiderschrank“; „Nichts wird dauerhaft gesperrt“.
