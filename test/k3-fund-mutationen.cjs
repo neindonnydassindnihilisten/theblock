@@ -2,6 +2,8 @@
 // test/k3-fund.cjs baut je Zeile eine verfälschte Kopie und lässt sich darauf laufen; jede muss mindestens eine Prüfung rot machen (der Kern muss dabei laden, F68).
 // Paket A8a (Ausbau-Lauf 9 der Spur A, 29.11.2026, Auftrag 2026-11-29-0010-ausbau-a; Bauzettel docs/plan/bauzettel-fund-ab.md). Je Regel und je Zahl aus REGELN mindestens eine.
 const K = 'src/k3/fund.js';
+// Lauf 9, gleichwertig gestrichen (gemessen, kein Fehler der Welt): „Kram ohne Mindestwert“ (2 × 0,6 gerundet ist schon 1 DM), „Ankauf ohne Topf-Prüfung“ (die Buchung „nur sauber“
+// lehnt selbst ab), „leerer Laden kauft an“ (die Wirtschaft kennt die Pleite selbst, wie in der Gesamtwelt GF4 gemessen).
 module.exports = [
   // ---- Zahlen ----
   ['F3 Reichweite 1,7 m', K, 'wuehl_m: 1.5,', 'wuehl_m: 1.7,'],
@@ -43,7 +45,6 @@ module.exports = [
   ['F5 Ankauf auf 50 Pf gerundet', K, 'ankauf_rund: 10,', 'ankauf_rund: 50,'],
   // ---- Regeln ----
   ['F2 Kram ohne Schicht', K, 'f = R.faktor[ding.s] ?? R.faktor.einfach;', 'f = R.faktor.einfach;'],
-  ['F2 Kram ohne Mindestwert', K, 'Math.max(1, Math.round(', 'Math.max(0, Math.round('],
   ['F2 Kram in halben Mark', K, 'return { art: \'kram\', sorte: 1 + Math.floor(wurf(saat, \'fu-sorte\', tag, ding.id, i) * R.kram_sorten), wert_pf: dm * 100 };', 'return { art: \'kram\', sorte: 1 + Math.floor(wurf(saat, \'fu-sorte\', tag, ding.id, i) * R.kram_sorten), wert_pf: dm * 100 + (x < 0.5 ? 50 : 0) };'],
   ['F2 Tonträger-Nummer ab 0', K, 'nr: 1 + Math.floor(wurf(saat, \'fu-nr\'', 'nr: Math.floor(wurf(saat, \'fu-nr\''],
   ['F2 Inhalt hängt nicht am Tag', K, "x = wurf(saat, 'fu-was', tag, ding.id);", "x = wurf(saat, 'fu-was', 0, ding.id);"],
@@ -74,11 +75,9 @@ module.exports = [
   ['F4 Sperrmüll vom Vortag fehlt', K, 'for (let d = tag - this.R.sperr_tage + 1; d <= tag; d++)', 'for (let d = tag; d <= tag; d++)'],
   ['F5 Ankauf schwarz', K, "if (!this.g.buche(L.kasse, 'sp:bar', b, 'troedel_ankauf', { wie: 'nur_sauber' }))", "if (!this.g.buche_schwarz(L.kasse, 'sp:bar', b, 'troedel_ankauf'))"],
   ['F5 Ankauf aus der Kasse (ohne Ausgleich)', K, "          if (!this.g.buche(pid, L.kasse, b, 'troedel_ausgleich', { wie: 'nur_sauber' })) break;\n", ''],
-  ['F5 Ankauf ohne Topf-Prüfung', K, '        if (!P || P.s < b) break;\n', ''],
   ['F5 Ankauf zum vollen Wert', K, 'const b = ankauf_pf(s.wert_pf, this.R), P = this.g.stand(pid);', 'const b = s.wert_pf, P = this.g.stand(pid);'],
   ['F5 Tasche bleibt nach dem Verkauf', K, 'this.tasche.splice(this.tasche.indexOf(s), 1); n++; summe += b;', 'n++; summe += b;'],
   ['F5 auch geschlossen', K, "      if (this._zu(L)) return this._nein('zu');\n      if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const pid", "      if (this._abstand(L) > this.R.nah_m) return this._nein('zu_weit');\n      const pid"],
-  ['F5 leerer Laden kauft an', K, "_zu(L) { const s = this.b && this.b.S.get(L.id); if (s && s.stand !== 'offen') return true;", '_zu(L) {'],
   ['F5 Nähe nur zur Mitte', K, "return Math.min(Math.hypot(L.x - p.x, L.y - p.y), t ? Math.hypot(t[0] - p.x, t[1] - p.y) : Infinity); }\n    _zu(L)", "return Math.hypot(L.x - p.x, L.y - p.y); }\n    _zu(L)"],
   ['F5 verkaufen im Gewahrsam', K, "      if (this.gewahrsam()) return this._nein('gewahrsam');\n      if (this.unterwegs()) return this._nein('unterwegs');\n      if (L.art", "      if (L.art"],
   ['F5 nur Kram verkauft alles', K, "const liste = this.tasche.filter(s => was === 'kram' ? s.art === 'kram' : true);", 'const liste = this.tasche.slice();'],

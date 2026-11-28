@@ -18,7 +18,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   // dieselben Daten wie die Node-Prüfungen (F58): D ohne die Sprungpunkte gleich der Probe-Spieldatei Gamedesign
   { const a = dAus(datei), g = dAus(path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html')), h = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12), ungleich = [];
     // AUSBAU-A Lauf 5: Daten, die nur die Spur hat, gegen ihre Datei (k3im = Paket A5)
-    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json' };
+    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json' };   // Lauf 9: k3fd = Paket A8a
     for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
     for (const [k, d] of Object.entries(NUR_A)) if (datei.endsWith('probe-a.html') && h(a[k] === undefined ? null : a[k]) !== h(JSON.parse(fs.readFileSync(path.join(ROOT, d), 'utf8')))) ungleich.push(k + ' (≠ ' + d + ')');
     console.log('Daten D gegen die Probe Gamedesign:', Object.keys(a).length, 'Schlüssel, ungleich (ohne orte):', ungleich.join(', ') || 'keiner'); if (ungleich.length && datei.endsWith('probe-a.html')) f.push('Daten D weichen ab: ' + ungleich.join(', ')); }
@@ -325,6 +325,35 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         else if (r.lager !== 2 || !/2 Stück in die Tasche, 0 bleiben/.test(r.ab) || r.tasche !== 2 || r.ids !== 1 || !/Lager 0 von 12/.test(r.zettel || '')) f.push('A6b Herstellen und Abholen: ' + JSON.stringify(r));
         else if (!/Verkaufen .*: ok/.test(r.verk) || r.nach !== null || Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A6b Verkauf: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a6b.png' }); } }
+    // ================= Lauf 9: Paket A8a Fundsachen – über die Knöpfe: Trödler offen (sonst vorspulen), zum nächsten vollen Ding und durchwühlen, bis ein Stück in der Tasche ist, zurück, alles verkaufen; Container am Lager =================
+    const da8 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da8 || !da8.includes('A8a')) f.push('Ausbau A8a fehlt in der Seite (window.__ausbauA, Paket A8a)');
+    else { const P8 = ['Test: A8 – Tonnen durchwühlen und beim Trödler verkaufen', 'Test: A8 – Container am Lager'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P8);
+      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P8[k]);
+      if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kVoll, kW, kVerk, kVor]) => { const A = window.__ausbauA(), fd = A.a8.fd, wi = window.__wirtschaft(), g = window.__geld().g, aus = { meld: [] };
+          __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); let L = wi.hier(); aus.laden = L && L.id; aus.art = L && L.art; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Trödel');
+          if (!L || L.art !== 'troedel') return aus;
+          // der Trödler muss offen sein: sonst bis morgen 9 Uhr vorspulen (höchstens 3-mal, Sonntag)
+          aus.vorgespult = 0; while (fd._zu(wi.w.laeden.get(L.id)) && aus.vorgespult < 3) { eval(kVor); __schritt(0.05, 2); aus.vorgespult++; }
+          aus.offen = !fd._zu(wi.w.laeden.get(L.id)); const g0 = fd.z.gewuehlt;
+          for (let n = 0; n < 60 && !fd.tasche.length; n++) { eval(kVoll); __schritt(0.05, 2); eval(kW); aus.meld.push(A.a8.meldung()); }
+          aus.gewuehlt = fd.z.gewuehlt - g0; aus.tasche = fd.tasche.length; aus.wert = fd.tasche.reduce((a, s) => a + window.K3.Fund3.ankauf_pf(s.wert_pf), 0); aus.leer_danach = !!fd.zuletzt && fd._leer(fd.dinge().find(d => d.id === fd.zuletzt.ding));
+          window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [W.spieler.x, 0, W.spieler.y], []); aus.kaestchen = A.a8.gezeichnet();
+          __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); L = wi.hier(); const K = wi.w.laeden.get(L.id), k0 = g.stand(K.kasse).s + g.stand(K.kasse).w, b0 = g.stand('sp:bar').s;
+          eval(kVerk); aus.verk = A.a8.meldung(); aus.plus = g.stand('sp:bar').s - b0; aus.kasse = g.stand(K.kasse).s + g.stand(K.kasse).w - k0; aus.tasche_nach = fd.tasche.length;
+          window.__ausbauA8Zeichne(); const z = document.getElementById('fundzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#fundzettel').length;
+          // Container am Lager: 1 m davor, durchwühlen
+          __sprung(j); __schritt(0.05, 6); eval(kW); aus.cmeld = A.a8.meldung(); aus.cding = fd.zuletzt && fd.zuletzt.ding; aus.ctext = !!aus.cding && D.orte[j].soll.includes('Lager ' + aus.cding.slice(1) + ' ');
+          aus.geld = g.pruefe(); aus.pruefe = fd.pruefe(); return aus; },
+          [pl[0][0], pl[1][0], knopf('Zum nächsten vollen Ding'), knopf('Durchwühlen (Ding hier)'), knopf('Alles verkaufen (Trödel hier)'), knopf('Bis morgen 9 Uhr vorspulen')]);
+        console.log('A8a:', JSON.stringify(Object.assign({}, r, { meld: (r.meld || []).slice(-3), n_meld: (r.meld || []).length })));
+        if (!r.laden || r.art !== 'troedel' || !r.text) f.push('A8a: Sprungpunkt steht nicht am genannten Trödler ' + JSON.stringify(r));
+        else if (!r.offen) f.push('A8a: Trödler nach 3-mal Vorspulen noch zu ' + JSON.stringify(r));
+        else if (!(r.tasche >= 1) || r.gewuehlt !== r.meld.length || !r.leer_danach || !(r.kaestchen > 0) || r.meld.some(m => /hier ist nichts|schon durchwühlt|erst aussteigen/.test(m))) f.push('A8a Durchwühlen: ' + JSON.stringify(r));
+        else if (!/Verkaufen .*: \d+ Stück für/.test(r.verk) || r.plus !== r.wert || r.kasse !== 0 || r.tasche_nach !== 0 || r.ids !== 1 || !/Tasche: 0 von 8/.test(r.zettel || '')) f.push('A8a Verkaufen: ' + JSON.stringify(r));
+        else if (!/^Durchwühlen: /.test(r.cmeld || '') || /hier ist nichts/.test(r.cmeld) || !r.cding || r.cding[0] !== 'C' || !r.ctext) f.push('A8a Container: ' + JSON.stringify(r));
+        else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A8a Prüfung Geld/Fund: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a8.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);

@@ -879,7 +879,21 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _w:
         _w = _w[0]
         _a6b.append(dict(n='Test: A6b – Labor in der eigenen Wohnung', x=round(_w['x'] + 2, 1), z=round(_w['y'], 1), blick=round(math.atan2(0, -2), 3), fest=1, neu=1, k='Neu zum Testen', soll='Ausbau A6b (Probe): Labor in der eigenen Wohnung, nach Vorschlag entschieden (kippbar). Zettel „Labor“ rechts (Platzhalter). Hier: Wohnung ' + _w['id'] + ' (' + _w['viertel'] + ', ' + _w['s'] + '). Erst die Wohnung kaufen (Entwickler-Menü (H) → „Ausbau A5 (Probe): Immobilien“ → „200 000 DM sauber aufs Konto“, „Wohnung kaufen“), dann „Ausbau A6b (Probe): Labor“ → „50 000 DM bar“, „Labor einrichten (Wohnung hier)“: 45 000 DM bar (Schwarzgeld zuerst, das Geld verlässt die Stadt), die Sorte ist die im Zettel „Ware“ (dort „Sorte wechseln“). Nur in eigenen Wohnungen der Schicht arm oder einfach, ein Labor je Wohnung, zu Fuß an der Haustür (5 m), nicht gesucht, nicht im Gewahrsam. Das Labor stellt 1 Stück je Spielstunde her, bis 12 auf Lager; ein volles Lager wartet. „1 Spielstunde vorspulen“ (zweimal), dann „Labor abholen“: so viele Stück in die Tasche, wie hineinpassen (höchstens 30), der Rest bleibt; abholen geht auch gesucht und von drinnen (Unterschlupf). Verkauf der Wohnung: das Labor ist weg (ohne Geld, auch bei sofortigem Rückkauf). Festnahme: das Labor bleibt und stellt weiter her, die abgeholte Ware in der Tasche zieht die Polizei ein.', fehlt='Keine Razzia, kein Geruch, keine Nachbarn, keine Qualität, kein Grundstoff, keine Einrichtung zu sehen; Namen, Sätze, Aussehen sind Platzhalter.'))
-    D['orte'][1:1] = _a6b + _a6 + _a5 + _a4 + _a3 + _an
+    # Paket A8a (Auftrag 2026-11-29-0010-ausbau-a): Fundsachen – Tonnen, Container, Sperrmüll, Trödler (Text nach dem Kern src/k3/fund.js, F80)
+    KERN += '\n' + open('src/k3/fund.js').read()
+    D['k3fd'] = json.load(open('art/karte3/fund-daten.json'))
+    _a8 = []
+    _A8S = 'Ausbau A8 (Probe): Fundsachen, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A8 (Probe): Fundsachen“. Zettel „Fundsachen“ links (Platzhalter); Kästchen: Tonne grau, Container blau, Sperrmüll braun, durchwühlt flach. '
+    _A8F = 'Keine Handgriffe (kein Treten, nichts fällt heraus), keine offen liegenden Funde, keine Verstecke, keine Waffen oder Rauschmittel in Sachen, kein Flohmarkt (A8b), keine Namen der Stücke; Leute reagieren nicht aufs Wühlen.'
+    _l = _a2_laden('troedel', False)
+    if _l:
+        _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
+        _a8.append(dict(n='Test: A8 – Tonnen durchwühlen und beim Trödler verkaufen', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_A8S + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', Trödel, werktags ' + _a2_auf(_l) + '). „Zum nächsten vollen Ding“ springt an die nächste nicht durchwühlte Tonne (an jeder Haustür eine); „Durchwühlen“: meist nichts, manchmal ein Stück [Kram] (Wert nach Schicht des Hauses), selten ein Tonträger oder 2–10 DM Kleingeld. Danach ist die Tonne bis morgen leer. Mit Stücken in der Tasche (höchstens 8) zurück und „Alles verkaufen“: ein Drittel des Werts, bar. „Zum nächsten Sperrmüll“: dort stecken 1–3 Stück, er steht zwei Tage.', fehlt=_A8F))
+    _c = sorted([c for c in D['k3fd']['container'] if c['laden_art'] == 'lager'], key=lambda c: c['id'])
+    if _c:
+        _c = _c[0]
+        _a8.append(dict(n='Test: A8 – Container am Lager', x=round(_c['x'] + 1.0, 1), z=round(_c['y'], 1), blick=round(math.atan2(-1.0, 0), 3), fest=1, neu=1, k='Neu zum Testen', soll=_A8S + 'Hier: der Container am Lager ' + _c['laden'] + ' (blaues Kästchen, 1 m vor dir). „Durchwühlen“: Container haben öfter Kram (12 %) und Kleingeld (4 %) als Tonnen; leer bis zum nächsten Spieltag („Bis morgen 9 Uhr vorspulen“, dann wieder durchwühlen).', fehlt=_A8F))
+    D['orte'][1:1] = _a8 + _a6b + _a6 + _a5 + _a4 + _a3 + _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
