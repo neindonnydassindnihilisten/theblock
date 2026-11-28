@@ -1,4 +1,4 @@
-# Bauzettel A5 – Immobilien: Wohnung als Unterschlupf, Mietshaus mit Miete (Spur A „Geld und Aufstieg“, Lauf 5, 28.11.2026, 15:45)
+# Bauzettel A5 – Immobilien: Wohnung als Unterschlupf, Mietshaus mit Miete (Spur A „Geld und Aufstieg“, Lauf 5, 28.11.2026, 15:37)
 
 Auftrag 2026-11-28-1536-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1: Umfang „Unterwelt: Immobilien“; Abschnitt 2: A5 „Wohnung als Unterschlupf, kaufbare Häuser, Miete abholen“; Abschnitt 4, 5). Entscheidungen des Projektinhabers vom 11.11. (`immobilien.md` Abschnitt 1): Immobilien und Einzelläden kaufbar, Ketten nicht; **Geld wird abgeholt**; Unterschlupf wie in San Andreas; Mieter erst ohne Folgen. Alle übrigen Regeln und Zahlen: **entschieden nach Vorschlag, 27.–29.11., kippbar** (`wahlen-a.md`). Maßstab: „Es muss nicht so deep sein“. Einzelläden kauft man schon (`betriebe.js`) – nicht Teil dieses Pakets.
 
@@ -49,7 +49,7 @@ Kein Einrichten, keine Innenräume, keine Garage, kein Kleiderschrank (umziehen 
 | Gegenproben | `test/k3-immobilien-mutationen.cjs` |
 | Gesamtwelt | `test/k3-immobilien-gesamt.cjs`: angemeldet; echte Fahndung → kein Kauf; gekauft → `rein()` der echten Polizei II an der Wohnung, ungesehen: Polizei verliert dich |
 
-## 6. A5b Mietshaus (Lauf 5, 28.11.2026, 16:40)
+## 6. A5b Mietshaus (Lauf 5, 28.11.2026, 16:02)
 **Was gebaut wird:** Im selben Kern `immobilien.js`:
 1. **14 Mietshäuser zu verkaufen**, je Viertel 2, als Daten (`immobilien-daten.json` `haeuser`): Wohnhäuser nach derselben Regel wie die Wohnungen mit mindestens 10 Bewohnern, nicht in Häusern der Wohnungen oder Unterschlüpfe, Wahl über sha1.
 2. **Preis = 12 Jahresmieten** der Bewohner (Monatsmiete aus der Wirtschaft: `miete_hh(H)` = Bewohner × 285 DM × Faktor der Schicht; eine Wahrheit – der Kern fragt die Wirtschaft, die Daten tragen keinen Preis). Kaufen wie eine Wohnung (an der Haustür bis 5 m, nur sauberes Geld, Bargeld zuerst, an den Topf der Bewohner, nicht gesucht).

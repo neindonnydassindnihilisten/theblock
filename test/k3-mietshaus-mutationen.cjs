@@ -1,0 +1,24 @@
+// THE BLOCK – Gegenproben der Prüfung Mietshaus A5b (F65): echte Fehler im Kern (immobilien.js) und im Haken der Wirtschaft (wirtschaft.js). Jede Zeile: [Name, Datei, Stelle (genau einmal) oder JSON-Liste, Ersatz].
+// Paket A5b (Ausbau-Lauf 5 der Spur A, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a; Bauzettel docs/plan/bauzettel-immobilien-ab.md Abschnitt 6).
+const K = 'src/k3/immobilien.js', W = 'src/k3/wirtschaft.js';
+module.exports = [
+  ['M1 Preis 10 Jahresmieten', K, 'haus_jahre: 12', 'haus_jahre: 10'],
+  ['M1 Preis ohne Monate', K, 'return m === null ? null : this.R.haus_jahre * 12 * m;', 'return m === null ? null : this.R.haus_jahre * m;'],
+  ['M2 Haus als Gesuchter', K, "      const X = this._vor(id, false, this.haeuser); if (!X.id) return X;\n      if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');", "      const X = this._vor(id, false, this.haeuser); if (!X.id) return X;"],
+  ['M2 Haus mit Schwarzgeld', K, 'const P = this.preis_haus(id), B = this.g.stand(\'sp:bar\'), K = this.g.stand(\'sp:konto\'), ausBar = Math.min(P, B ? B.s : 0);', 'const P = this.preis_haus(id), B = this.g.stand(\'sp:bar\'), K = this.g.stand(\'sp:konto\'), ausBar = Math.min(P, B ? B.s + B.w : 0);'],
+  ['M2 Hauspreis verschwindet', K, "if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }\n      X.eigen = true; X.gezahlt_pf = P; this.g.topf(this.mietfach(id)", "if (P - ausBar > 0 && !this.g.vernichte('sp:konto', P - ausBar, 'auswaerts', { wie: 'nur_sauber' })) { return this._nein('kein_sauberes'); }\n      X.eigen = true; X.gezahlt_pf = P; this.g.topf(this.mietfach(id)"],
+  ['M3 Miete nicht umgeleitet', K, 'this.vermietet.set(X.haus, this.mietfach(id));', ''],
+  ['M3 Vermieter gibt immer ein Fach', K, 'vermieter(H) { return this.vermietet.get(H.id) || null; }', "vermieter(H) { return this.vermietet.get(H.id) || 'sp:bar'; }"],
+  ['M3 Wirtschaft: Miete doppelt', W, 'if (vm) this._miete_an(H.topf, vm, this.miete_hh(H)); else this._kosten(H.topf, this.miete_hh(H));', 'if (vm) this._miete_an(H.topf, vm, this.miete_hh(H)); this._kosten(H.topf, this.miete_hh(H));'],
+  ['M3 Wirtschaft: Haken nicht gefragt', W, '{ const vm = this.vermieter ? this.vermieter(H) : null;', '{ const vm = null;'],
+  ['M3 Wirtschaft: Miete aus dem Nichts', W, "if (g > 0 && !this.G.buche(topf, ziel, g, 'miete')) return this._kosten(topf, b);", "if (b > 0 && !this.G.schoepfe(ziel, b, 's', 'auswaerts')) return this._kosten(topf, b);"],
+  ['M6 Wirtschaft: volle Miete auch ohne Geld', W, 'const T = this.G.stand(topf), g = Math.min(b, T.s + T.w);', 'const T = this.G.stand(topf), g = b;'],
+  ['M6 Wirtschaft: unbezahlt nicht gezählt', W, 'this.z.kosten_unbezahlt_pf += b - g; this.miete_vermieter_pf', 'this.miete_vermieter_pf'],
+  ['M4 abholen fremdes Haus', K, "      const X = this._vor(id, true, this.haeuser); if (!X.id) return X;\n      const F = this.g.stand(this.mietfach(id)), b = F ? F.s + F.w : 0;", "      const X = this._vor(id, null, this.haeuser); if (!X.id) return X;\n      const F = this.g.stand(this.mietfach(id)), b = F ? F.s + F.w : 0;"],
+  ['M4 abholen wäscht', K, "if (!this.g.buche(this.mietfach(id), 'sp:bar', b, 'miete', { wie: 'schwarz_zuerst' })) return this._nein('leer');", "if (!this.g.buche(this.mietfach(id), 'sp:bar', b, 'miete', { wie: 'schwarz_zuerst' })) return this._nein('leer'); { const B = this.g.stand('sp:bar'); B.s += B.w; B.w = 0; }"],
+  ['M4 abholen leer ok', K, "if (!(b > 0)) return this._nein('leer');", ''],
+  ['M5 Verkauf mit vollem Mietfach', K, "      const F = this.g.stand(this.mietfach(id)); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');\n      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf)", "      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf)"],
+  ['M5 Miete nach dem Verkauf weiter ins Fach', K, 'X.eigen = false; X.gezahlt_pf = 0; this.vermietet.delete(X.haus);', 'X.eigen = false; X.gezahlt_pf = 0;'],
+  ['M5 Hausverkauf 100 %', K, "const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);\n      if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');\n      X.eigen = false; X.gezahlt_pf = 0; this.vermietet", "const pid = this.w.pool.id, soll = X.gezahlt_pf, P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);\n      if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');\n      X.eigen = false; X.gezahlt_pf = 0; this.vermietet"],
+  ['M1 Häuser ohne Wohnhaus der Wirtschaft', K, 'this.hh = new Map((this.w.haeuser || []).map(H => [H.id, H]));', 'this.hh = new Map();'],
+];

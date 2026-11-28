@@ -1,6 +1,7 @@
 // THE BLOCK – Immobilien (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A5; Bauzettel docs/plan/bauzettel-immobilien-ab.md).
 // Fassung 1 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1536-ausbau-a), Teil A5a: Wohnung kaufen (nur sauberes Geld, Bargeld zuerst, dann Konto, an den Topf der Bewohner), Unterschlupf für
 // Polizei II (Haken unterschlupfe()), Fach für Geld in der Wohnung, verkaufen (60 %, aufs Konto). Geschrieben nach der Prüfung test/k3-immobilien.cjs (Ausgangswert art/karte3/immobilien-ausgangswert.txt, F73).
+// Teil A5b (Lauf 5, 28.11.2026): Mietshaus kaufen (Preis 12 Jahresmieten aus der Wirtschaft), die Miete der Haushalte geht über den Haken vermieter(H) in wirtschaft.js ins Mietfach, abholen, verkaufen.
 // Regeln und Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (docs/plan/wahlen-a.md). Alles Sichtbare ist Platzhalter. Kein Code aus alt/. Geld nur über geld.js, kein Zufall.
 (function (wurzel) {
   'use strict';
@@ -8,7 +9,8 @@
   const REGELN = {
     nah_m: 5,                // an der Haustür (wie polizei2.js unterschlupf_m)
     verkauf: 0.60,           // Wiederverkauf (erfahrungen.md 11)
-    gesucht_ab: 1            // ab dieser Fahndungsstufe kein Kauf (A, wie Arbeit)
+    gesucht_ab: 1,           // ab dieser Fahndungsstufe kein Kauf (A, wie Arbeit)
+    haus_jahre: 12           // Preis eines Mietshauses: so viele Jahresmieten der Bewohner (A)
   };
 
   class Immobilien {
@@ -18,6 +20,10 @@
       this.w = o.wirtschaft; this.g = o.geld; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.fahndung = o.fahndung || (() => 0); this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.drin = o.drin || (() => null);
       this.wohnungen = new Map(((o.daten && o.daten.wohnungen) || []).map(x => [x.id, { id: x.id, haus: x.haus, viertel: x.viertel, s: x.s, x: x.x, y: x.y, preis_pf: pf(x.preis_dm), eigen: false, gezahlt_pf: 0 }]));
+      // A5b: Mietshäuser – je Haus die Kennung des Hauses in der Wirtschaft; Preis aus der Miete der Wirtschaft (eine Wahrheit)
+      this.hh = new Map((this.w.haeuser || []).map(H => [H.id, H]));
+      this.haeuser = new Map(((o.daten && o.daten.haeuser) || []).map(x => [x.id, { id: x.id, haus: x.haus, viertel: x.viertel, s: x.s, x: x.x, y: x.y, eigen: false, gezahlt_pf: 0 }]));
+      this.vermietet = new Map();   // Kennung des Hauses in der Wirtschaft → Mietfach
       this.welt = null; this.zuletzt = null; this.nr = 0;
       this.z = { gekauft: 0, verkauft: 0, kauf_pf: 0, verkauf_pf: 0, gekuerzt_pf: 0, abgewiesen: 0 };
     }
@@ -26,9 +32,9 @@
     _hat(id) { return this.wohnungen.has(id); }
     _abstand(X) { const p = this.welt && this.welt.spieler; return p ? Math.hypot(X.x - p.x, X.y - p.y) : Infinity; }
     // gemeinsame Bedingungen jeder Handlung an einer Wohnung
-    _vor(id, eigen) {
-      if (!this._hat(id)) return this._nein('nicht_moeglich');
-      const X = this.wohnungen.get(id);
+    _vor(id, eigen, liste = this.wohnungen) {
+      if (!liste.has(id)) return this._nein('nicht_moeglich');
+      const X = liste.get(id);
       if (this.gewahrsam()) return this._nein('gewahrsam');
       if (this.unterwegs()) return this._nein('unterwegs');
       if (eigen === true && !X.eigen) return this._nein('nicht_deine');
@@ -77,13 +83,51 @@
       if (!this.g.buche(this.fach(id), 'sp:bar', b, 'versteck', { wie })) return this._nein('zu_wenig');
       return { ok: true, id, pf: b };
     }
+    // ---------- A5b: Mietshaus ----------
+    miete(id) { const X = this.haeuser.get(id), H = X && this.hh.get(X.haus); return H ? this.w.miete_hh(H) : null; }
+    preis_haus(id) { const m = this.miete(id); return m === null ? null : this.R.haus_jahre * 12 * m; }
+    haus_eigen(id) { const X = this.haeuser.get(id); return !!(X && X.eigen); }
+    mietfach(id) { return 'sp:miete:' + id; }
+    haus_hier() { let b = null, bd = Infinity; for (const X of this.haeuser.values()) { const d = this._abstand(X); if (d <= this.R.nah_m && d < bd) { bd = d; b = X; } } return b; }
+    kaufe_haus(id) {
+      const X = this._vor(id, false, this.haeuser); if (!X.id) return X;
+      if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
+      const P = this.preis_haus(id), B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausBar = Math.min(P, B ? B.s : 0);
+      if (!(P > 0) || ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
+      const pid = this.w.pool.id;
+      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
+      if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }
+      X.eigen = true; X.gezahlt_pf = P; this.g.topf(this.mietfach(id), 'versteck', 'spieler'); this.vermietet.set(X.haus, this.mietfach(id)); this.z.gekauft++; this.z.kauf_pf += P;
+      this.zuletzt = { nr: ++this.nr, was: 'haus_gekauft', id, pf: P };
+      return { ok: true, id, preis_pf: P, aus_bar_pf: ausBar };
+    }
+    verkaufe_haus(id) {
+      const X = this._vor(id, true, this.haeuser); if (!X.id) return X;
+      const F = this.g.stand(this.mietfach(id)); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
+      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);
+      if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
+      X.eigen = false; X.gezahlt_pf = 0; this.vermietet.delete(X.haus); this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
+      this.zuletzt = { nr: ++this.nr, was: 'haus_verkauft', id, pf: b };
+      return { ok: true, id, erloes_pf: b, gekuerzt_pf: soll - b };
+    }
+    // das ganze Mietfach in die Tasche, wie es liegt (Geld ist ein Gang)
+    miete_abholen(id) {
+      const X = this._vor(id, true, this.haeuser); if (!X.id) return X;
+      const F = this.g.stand(this.mietfach(id)), b = F ? F.s + F.w : 0; if (!(b > 0)) return this._nein('leer');
+      if (!this.g.buche(this.mietfach(id), 'sp:bar', b, 'miete', { wie: 'schwarz_zuerst' })) return this._nein('leer');
+      this.z.abgeholt_pf = (this.z.abgeholt_pf || 0) + b; this.zuletzt = { nr: ++this.nr, was: 'miete', id, pf: b };
+      return { ok: true, id, pf: b };
+    }
+    // für die Wirtschaft (Haken vermieter): wohin die Miete eines Hauses geht – das Mietfach, wenn es dem Spieler gehört, sonst null (nach auswärts)
+    vermieter(H) { return this.vermietet.get(H.id) || null; }
     // ---------- für Polizei II: die eigenen Wohnungen als Unterschlüpfe ----------
     unterschlupfe() { const r = []; for (const X of this.wohnungen.values()) if (X.eigen) r.push({ id: X.id, name: '[Wohnung ' + X.id + ']', haus: X.haus, x: X.x, y: X.y }); return r; }
     schritt(dt, welt) { this.welt = welt; }
-    pruefe() { let f = 0; for (const X of this.wohnungen.values()) if (X.eigen !== (X.gezahlt_pf > 0)) f++; return { besitz_ohne_preis: f }; }
+    pruefe() { let f = 0, v = 0; for (const X of this.wohnungen.values()) if (X.eigen !== (X.gezahlt_pf > 0)) f++; for (const X of this.haeuser.values()) { if (X.eigen !== (X.gezahlt_pf > 0)) f++; if (X.eigen !== this.vermietet.has(X.haus)) v++; } return { besitz_ohne_preis: f, vermietet_ohne_besitz: v }; }
     zustand() {
       const z = Object.values(this.z);
       for (const X of this.wohnungen.values()) if (X.eigen) { const F = this.g.stand(this.fach(X.id)); z.push(+X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0); }
+      for (const X of this.haeuser.values()) if (X.eigen) { const F = this.g.stand(this.mietfach(X.id)); z.push(1000 + +X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0); }
       return z;
     }
   }

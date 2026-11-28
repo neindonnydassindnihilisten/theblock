@@ -76,7 +76,7 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Die Zahlen und Rege
 - **Vergleichsstände:** `npc.js` seit e3596b7 (Arten job_pfand, job_musik, job_tagelohn) in `k3-polizei`, `k3-polizei2`, `k3-gesamt`; in `k3-gesamt` dazu `arbeit.js` seit dcaab24 (A2 Fassung 2 – stand dort noch auf f2dd4c0) und `kleinkram.js` seit e3596b7.
 - **Quellen-Check kleinkram neu abgeglichen** (28.11., 13:36): einzige Änderung in den Quellen war der Nachtrag Abschnitt 5 in `ausbau-1127.md` (in diesem Lauf geschrieben und ganz gelesen).
 
-## Lauf 5 – Paket A4 Aufstieg: Ruf als Leiter (28.11.2026, 15:30; Bauzettel `bauzettel-aufstieg-ab.md`)
+## Lauf 5 – Paket A4 Aufstieg: Ruf als Leiter (28.11.2026, 15:22; Bauzettel `bauzettel-aufstieg-ab.md`)
 Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln im Bauzettel Abschnitt 4; hier, was dazukam.
 - **Zahlen des alten Spiels übernommen** (Überfall 2, Block 2, Taxi/Kurier/Ticken 1, Auftrag 3, Heist 10; Juwelier 12, Transporter 35, Bank 70). Grund: „Zahlen für Karte 3 neu“ – gemessen (R8): mit einem Überfall und einem Raub je Werktag Bank nach 28 Spieltagen; das passt zu „große Dinger am Ende der Leiter“, also nicht verstellt. Quelle: `erfahrungen.md` 8.
 - **„Block 2“ = erstes kassiertes Schutzgeld je Laden.** Grund: Karte 3 hat keine Blöcke als Revier (Crews sind Spur C); Fordern allein wäre zu billig (281 Läden).
@@ -88,7 +88,7 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln i
 - **Nach Pleite und neuem Pächter kein neuer Ruf fürs Schutzgeld desselben Ladens** („einmal je Laden“ wörtlich) – Frage an den Projektinhaber (Befund 8 des zweiten Prüfers).
 - **Heist-Ruf nur über `geschafft(ding)`**, nicht über `gib('heist')`. Grund: sonst zweimal.
 
-## Lauf 5 – Paket A5a Immobilien: Wohnung (28.11.2026, 16:30; Bauzettel `bauzettel-immobilien-ab.md`)
+## Lauf 5 – Paket A5a Immobilien: Wohnung (28.11.2026, 16:00; Bauzettel `bauzettel-immobilien-ab.md`)
 Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen und Regeln im Bauzettel Abschnitt 4.
 - **Geteilt in A5a (Wohnung) und A5b (Mietshaus).** Grund: A5b braucht eine Stelle in `wirtschaft.js` (Miete der Haushalte); A5a nicht.
 - **21 Wohnungen, 3 je Viertel, als Daten in bestehenden Wohnhäusern** (Regel der Unterschlüpfe von Polizei II, Wahl über sha1). Grund: wenige Unterschlüpfe wie in San Andreas; „Orte als Daten, keine neuen Gebäude“ (Nachtrag 25.11.).

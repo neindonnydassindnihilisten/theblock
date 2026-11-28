@@ -1,4 +1,4 @@
-# Bauzettel A4 – Aufstieg: Ruf als Leiter (Spur A „Geld und Aufstieg“, Lauf 5, 28.11.2026, 14:45)
+# Bauzettel A4 – Aufstieg: Ruf als Leiter (Spur A „Geld und Aufstieg“, Lauf 5, 28.11.2026, 14:44)
 
 Auftrag 2026-11-28-1440-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1, „Aufstieg: Ruf als Leiter – eine Zahl Ruf schaltet größere Dinger frei, alles andere kostet nur Geld; Zahlen für Karte 3 neu“; Abschnitt 4: Reihenfolge A4; Abschnitt 5: Ende 29.11.). Alle Regeln und Zahlen hier: **entschieden nach Vorschlag, 27.–29.11., kippbar** (`wahlen-a.md`). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 

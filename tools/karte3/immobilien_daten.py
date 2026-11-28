@@ -20,7 +20,7 @@ for v in viertel:
     for h in sorted(hs, key=lambda h: h['id']):
         x, y = P[T[h['id']]]
         aus.append(dict(id='W' + str(len(aus) + 1), art='wohnung', haus=h['id'], viertel=v, s=h['s'], tuer=T[h['id']], x=round(x, 1), y=round(y, 1), preis_dm=round(basis * FAKTOR[h['s']])))
-# A5b (Lauf 5, 16:40): je Viertel 2 ganze Mietshäuser zu verkaufen – Wohnhäuser nach derselben Regel mit mindestens 10 Bewohnern, nicht in Häusern der Wohnungen; ohne Preis (den rechnet der Kern aus der Miete der Wirtschaft)
+# A5b (Lauf 5, 16:02): je Viertel 2 ganze Mietshäuser zu verkaufen – Wohnhäuser nach derselben Regel mit mindestens 10 Bewohnern, nicht in Häusern der Wohnungen; ohne Preis (den rechnet der Kern aus der Miete der Wirtschaft)
 HAUS_JE_VIERTEL, HAUS_MIN_B = 2, 10
 mit_wohnung = {a['haus'] for a in aus}; hs_aus = []
 for v in viertel:

@@ -113,7 +113,8 @@ let m3 = '';
 // ---------- M6 Langlauf: 3 Monate, zwei Häuser; ein Haushalt ohne Geld zahlt nichts (nichts wird negativ) ----------
 {
   const f = [], T = welt(), g = T.g, [A, B] = HS; an(T.W, A); T.k.kaufe_haus(A.id); an(T.W, B); T.k.kaufe_haus(B.id); T.W.spieler = { x: 0, y: 0, blick: 0 };
-  const HB = T.w.haeuser.find(H => H.id === B.haus), KB = g.stand(HB.topf); g.vernichte(HB.topf, KB.s + KB.w, 'entwickler'); const u0 = T.w.z.kosten_unbezahlt_pf;
+  // ein Haushalt ohne Geld und ohne Einkommen in diesem Monat (Einkommen von Hand auf 0 gesetzt – sonst kommt das Einkommen im selben Monatsschritt vor der Miete)
+  const HB = T.w.haeuser.find(H => H.id === B.haus), KB = g.stand(HB.topf); g.vernichte(HB.topf, KB.s + KB.w, 'entwickler'); const e0 = T.w.einkommen_hh.bind(T.w); T.w.einkommen_hh = H => (H === HB && T.W.uhr.t < (TAB.monat_tage + 1) * TAG ? 0 : e0(H)); const u0 = T.w.z.kosten_unbezahlt_pf;
   T.W.laufe(TAB.monat_tage * TAG + TAG);
   const a = st(g, T.k.mietfach(A.id)), b = st(g, T.k.mietfach(B.id)); if (a !== miete(A)) f.push(A.id + ' Mietfach ' + a + ' statt ' + miete(A)); if (!(b < miete(B))) f.push(B.id + ' (Haushalt ohne Geld) zahlte volle Miete ' + b);
   if (!(T.w.z.kosten_unbezahlt_pf - u0 >= miete(B) - b)) f.push('unbezahlte Miete nicht gezählt');

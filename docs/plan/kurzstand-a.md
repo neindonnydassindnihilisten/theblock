@@ -1,4 +1,4 @@
-# Kurzstand Spur A „Geld und Aufstieg“ (Fassung 3, 28.11.2026, 16:05, Lauf 5)
+# Kurzstand Spur A „Geld und Aufstieg“ (Fassung 3, 28.11.2026, 15:47, Lauf 5)
 
 Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere Spuren). Anweisung: `docs/plan/ausbau-lauf-a.md`, Plan: `docs/plan/ausbau-1127.md` (seit Abschnitt 5, Nachtrag 28.11.: **Opus 5.5, nur Spuren A und B, Ende 29.11.2026, 21:30**, Zusammenführen 29.11., 22:00, ohne Pausen – jeder Lauf startet am Ende den nächsten: `fire_trigger` „trig_01KLV2XdVRVynqWmVt8xiWvQ“, erst nach Sperre frei und Hochladen). Sperre: `docs/plan/auto-lauf-a.json`. Wahlen: `docs/plan/wahlen-a.md` (neu: „entschieden nach Vorschlag, 27.–29.11., kippbar“). Lehren: `docs/plan/lehren-a.md` (LA1–LA9). Commits enden mit „Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>“.
 

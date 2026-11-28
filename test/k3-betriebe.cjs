@@ -339,7 +339,8 @@ function tresenSoll(w, l, tag, mi, seit, vorsichtig) {
 {
   const a = welt(true), o = welt(false); a.W.laufe(30 * 86400); o.W.laufe(30 * 86400);
   const gleich = JSON.stringify(a.w.zustand()) === JSON.stringify(o.w.zustand()) && JSON.stringify(a.g.zustand()) === JSON.stringify(o.g.zustand());
-  let unv = true; try { cp.execSync('git diff --quiet 3e4d052 -- src/k3/wirtschaft.js', { cwd: ROOT }); } catch (e) { unv = false; }
+  // AUSBAU-A (Lauf 5, Paket A5b): Vergleichsstand e3aa9cf – wirtschaft.js hat dort den Haken vermieter (markierte Stelle; ohne Vermieter wirkungslos), vorher 3e4d052
+  let unv = true; try { cp.execSync('git diff --quiet e3aa9cf -- src/k3/wirtschaft.js', { cwd: ROOT }); } catch (e) { unv = false; }
   pruef('B8 Wirtschaft unberührt', gleich && unv, '30 Spieltage ohne Handlungen: Zustand von Wirtschaft und Geld mit Betrieben = ohne: ' + gleich + '; src/k3/wirtschaft.js unverändert seit Lauf 3: ' + unv);
   const p1 = B3.probelauf(K3, G3, W3, WD, TAB, GO), p2 = B3.probelauf(K3, G3, W3, WD, TAB, GO);
   const ok = p1.summe === p2.summe && !p1.fehler && p1.handlungen > 0;
