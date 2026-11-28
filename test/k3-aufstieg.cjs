@@ -39,7 +39,7 @@ function welt(o = {}) {
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const n2 = { z: { beute_pf: 0 } }; let a = null;
-  if (o.mitKern !== false) { a = new AU.Aufstieg({ npc2: n2, regeln: o.regeln }); W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
+  if (o.mitKern !== false) { a = new AU.Aufstieg({ betriebe: b, npc2: n2, regeln: o.regeln }); W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   return { W, g, w, b, a, n2, wd };
 }
@@ -60,10 +60,11 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
   // die Prüfsumme sieht Ruf, Sperre je Laden, Schutzgeld je Laden, Raub des Tages, geschaffte Dinger
   const s0 = T.W.pruefsumme(), ps = [];
   T.a.gib('kurier'); ps.push(T.W.pruefsumme());
-  const L = LADEN[0]; T.W.ereignisse.melde('ueberfall_laden', { x: 0, y: 0, von: 'betriebe', daten: { laden: L.id, beute: 100 } }); sek(T.W, 1); ps.push(T.W.pruefsumme());
-  T.W.ereignisse.melde('schutzgeld_abgeholt', { x: 0, y: 0, von: 'betriebe', daten: { laden: L.id, betrag: 100, offen: 0 } }); sek(T.W, 1); ps.push(T.W.pruefsumme());
+  const L = LADEN[0]; bis(T.W, 1, 12); const s1 = T.W.pruefsumme(); ueberfall(T, L); ps.push(T.W.pruefsumme());
   T.n2.z.beute_pf += 500; sek(T.W, 1); ps.push(T.W.pruefsumme());
-  if (new Set([s0, ...ps]).size !== 5) f.push('Prüfsumme unterscheidet nicht jeden Schritt: ' + JSON.stringify([s0, ...ps]));
+  // Schutzgeld als Stand der Betriebe (kassiert_pf), ohne eine Woche zu warten: gesetzt wie nach einem Kassieren
+  vor(T.W, L); T.b.schutzgeld_fordern(L.id); sek(T.W, 1); const s2 = T.W.pruefsumme(); T.b.S.get(L.id).schutz.kassiert_pf = 100; sek(T.W, 1); weg(T.W); ps.push(T.W.pruefsumme()); ps.unshift(s1); ps.push(s2);
+  if (new Set([s0, ...ps]).size !== ps.length + 1) f.push('Prüfsumme unterscheidet nicht jeden Schritt: ' + JSON.stringify([s0, ...ps]));
   if (T.a.ruf !== SOLL.quellen.kurier + SOLL.ueberfall + SOLL.schutz + SOLL.raub) f.push('Ruf ' + T.a.ruf + ' statt ' + (SOLL.quellen.kurier + SOLL.ueberfall + SOLL.schutz + SOLL.raub));
   const T2 = welt(); sek(T2.W, 5); T2.a.gib('kurier'); const T3 = welt(); sek(T3.W, 5); T3.a.gib('kurier'); if (T2.W.pruefsumme() !== T3.W.pruefsumme()) f.push('Prüfsumme nicht fest');
   pruef(PRUEF[0], !f.length, 'Ruf 0 am Start, Prüfsumme sieht jede Quelle' + fehlerAus(f));
@@ -83,12 +84,14 @@ const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ')
       const b3 = beute(T); ueberfall(T, L2); if (!(beute(T) > b3)) f.push('Fall leer: Überfall ' + L2.id); else if (T.a.ruf !== r1 + SOLL.ueberfall) f.push('zweiter Laden am selben Tag: Ruf ' + T.a.ruf + ' statt ' + (r1 + SOLL.ueberfall));
       if (T.a.zuletzt && T.a.zuletzt.quelle !== 'ueberfall') f.push('zuletzt ' + JSON.stringify(T.a.zuletzt));
       beleg.push(L1.id + ' überfallen: +' + r1 + ', noch einmal: 0, ' + L2.id + ': +' + SOLL.ueberfall); }
-    // derselbe Laden nach 6,9 und nach 7,1 Spieltagen (Ereignis wie von den Betrieben, damit die Zeit genau stimmt; Inhalt wie oben am echten Überfall)
-    { const T = welt(), mel = (beuteX, von = 'betriebe', laden = L3.id) => { T.W.ereignisse.melde('ueberfall_laden', { x: L3.x, y: L3.y, von, daten: { laden, beute: beuteX } }); sek(T.W, 1); return T.a.ruf; };
-      const t0 = T.W.uhr.t, a = mel(100); T.W.uhr.t = t0 + 6.9 * TAG; sek(T.W, 1); const b = mel(100); T.W.uhr.t = t0 + 7.1 * TAG; sek(T.W, 1); const c = mel(100);
+    // derselbe Laden nach 6,9 und nach 7,1 Spieltagen (echte Überfälle; der Sprung über die Tage liegt direkt davor – dabei verwirft der Ereignis-Kanal viel, der Ruf hängt nicht daran, LA10);
+    // ein Ereignis „ueberfall_laden“ ohne Überfall (wie es die Proben anderer Kerne melden) bringt nichts
+    { const T = welt(), ruf = () => T.a.ruf, U = (tag, std) => { bis(T.W, tag, std); const b0 = beute(T), r = ueberfall(T, L3); if (!r.ok || !(beute(T) > b0)) f.push('Fall leer: Überfall Tag ' + tag + ' ' + std + ' Uhr ' + JSON.stringify(r)); return ruf(); };
+      const a = U(1, 12), b = U(8, 12 - 2.4 - 0.1), c = U(8, 12 + 2.4 + 0.2);
       if (a !== SOLL.ueberfall || b !== a || c !== a + SOLL.ueberfall) f.push('derselbe Laden nach 0 / 6,9 / 7,1 Tagen: Ruf ' + [a, b, c].join(' / ') + ' statt 2 / 2 / 4');
-      const d = mel(0, 'betriebe', L2.id), e = mel(100, 'npc2', L1.id), g = mel(undefined, 'betriebe', L1.id); if (d !== c || e !== c || g !== c) f.push('ohne Beute / von anderen / ohne Angabe: Ruf ' + [d, e, g].join(' / ') + ' statt ' + c);
-      beleg.push('derselbe Laden: nach 6,9 Tagen nichts, nach 7,1 Tagen +2; ohne Beute oder fremd: nichts'); }
+      T.W.ereignisse.melde('ueberfall_laden', { x: L1.x, y: L1.y, von: 'betriebe', daten: { laden: L1.id, beute: 500 } }); T.W.ereignisse.melde('schutzgeld_abgeholt', { x: L1.x, y: L1.y, von: 'betriebe', daten: { laden: L1.id, betrag: 500 } }); sek(T.W, 2);
+      if (ruf() !== c) f.push('gemeldete Ereignisse ohne Tat: Ruf ' + ruf() + ' statt ' + c);
+      beleg.push('derselbe Laden: nach 6,9 Tagen nichts, nach 7,1 Tagen +2 (direkt nach einem Sprung); Ereignisse ohne Tat: nichts'); }
     // echter Überfall auf eine leere Kasse: keine Beute, kein Ruf
     { const T = welt(); bis(T.W, 1, 12); const K = T.w.laeden.get(L2.id).kasse, k = T.g.stand(K); if (k.s + k.w > 0) T.g.vernichte(K, k.s + k.w, 'entwickler'); const b0 = beute(T), r = ueberfall(T, L2);
       if (!r.ok) f.push('Fall leer: Überfall auf leere Kasse ' + JSON.stringify(r)); else if (beute(T) !== b0 || T.a.ruf !== 0) f.push('leere Kasse: Beute ' + (beute(T) - b0) + ', Ruf ' + T.a.ruf + ' statt 0'); }

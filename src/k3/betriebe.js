@@ -160,6 +160,8 @@
       { const { tag, mi } = this._jetzt(); if (!this.w.offen(s.L, tag, mi)) return this._nein('zu'); }   // die Kasse ist nur zu Öffnungszeiten besetzt (A)
       const b = Math.min(s.schutz.offen_pf, this._st(s.L.kasse));
       if (b > 0 && this.g.buche_schwarz(s.L.kasse, 'sp:bar', b, 'schutzgeld')) { s.schutz.offen_pf -= b; this.z.schutz_pf += b; }
+      // AUSBAU-A (Paket A4, 28.11.2026, Auftrag 2026-11-28-1440-ausbau-a): was bei diesem Laden je kassiert wurde – für den Ruf (aufstieg.js liest den Stand statt eines Ereignisses, das beim Vorspulen verworfen werden kann)
+      if (b > 0) s.schutz.kassiert_pf = (s.schutz.kassiert_pf || 0) + b;
       this._ev('schutzgeld_abgeholt', s, { betrag: b, offen: s.schutz.offen_pf }, this.R.ueberfall_reichweite);
       return { ok: true, betrag: b };
     }
