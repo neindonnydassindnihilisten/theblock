@@ -12,7 +12,7 @@ const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const ALLE = ['D1 Vorbeifahren am stehenden Bus über die Gegenspur', 'D2 Vorbeifahren mit Gegenverkehr', 'D3 Kein Vorbeifahren in der Schlange, an der Haltelinie, vor der Kreuzung',
   'D4 Vorbeifahren über die Nachbarspur derselben Richtung', 'D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei', 'D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet',
-  'D7 Fahrstile: Anteile, Abstand, Anfahren', 'D8 Stau an der Ampel bildet sich und löst sich', 'D9 Dichte nach Uhrzeit (San Andreas popcycle)'];
+  'D7 Fahrstile: Anteile, Abstand, Anfahren, Ungeduld', 'D8 Stau an der Ampel bildet sich und löst sich', 'D9 Dichte nach Uhrzeit (San Andreas popcycle)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log, erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); beleg[name] = (beleg[name] || []).concat(b); }
@@ -43,11 +43,15 @@ const SOLL = {
   // D6 (B3b): Kreuzung mit Ampel – der Einsatzwagen hat Rot, der Querverkehr Grün (alle 4 s ein Wagen). Er ist höchstens 15 s nach dem Ankommen an der Linie über die Kreuzung;
   // keiner aus dem Querverkehr fährt in ihn; normale Wagen fahren nicht bei Rot
   // Fassung 2: alle 2 s ein Wagen im Querverkehr (vorher 4 s – dort fand der Einsatzwagen auch ohne Vorrang eine Lücke, Gegenprobe Z04 blieb grün)
-  k_quer_s: 2, k_warte_max_s: 15, k_s: 60,
+  k_quer_s: 2, k_warte_max_s: 15, k_s: 60, k_vorrang_m: 50,
+  // Fassung 3: der Einsatzwagen kommt mit 6 m/s (vorher 12): von 50 m bis zur Linie vergehen gut 8 s – genug Zeit, in der der Querverkehr ohne G14 neue Freigaben bekäme (Gegenprobe Z04)
+  k_v_einsatz: 6,
   // D7 (B3c, re3-studie R10 „Fahrstil je Auto“; IDM-Spannen T 1,0–2,0 s, a 1,0–2,0 m/s²): vorsichtig / normal / forsch – Zeitlücke 1,6 / 1,3 / 1,0 s, Anfahren 1,2 / 1,4 / 1,8 m/s²;
   // Anteile je Klasse (Wahl W24): sonst 20 / 60 / 20 %, Chef 10 / 50 / 40, arm 30 / 60 / 10, groß 40 / 60 / 0. Gemessen: 1 200 Wagen je Klasse (Anteil höchstens 4,5 σ daneben),
   // Abstand hinter einem Vordermann (Wunsch 10 m/s) nach 60 s = (s0 + v·T) ÷ √(1 − (v/v0)⁴) ± 0,3 m mit seinem gemessenen Tempo v (IDM-Gleichgewicht, s0 2,2 m, v0 50 km/h), Anfahren auf 8 m/s: forsch < normal < vorsichtig
-  stile: { vorsichtig: { T: 1.6, a: 1.2 }, normal: { T: 1.3, a: 1.4 }, forsch: { T: 1.0, a: 1.8 } },
+  stile: { vorsichtig: { T: 1.6, a: 1.2, geduld_s: 35 }, normal: { T: 1.3, a: 1.4, geduld_s: 25 }, forsch: { T: 1.0, a: 1.8, geduld_s: 15 } },
+  // (d) Ungeduld ab 35 / 25 / 15 s (Bauzettel B3c): der Ungeduldige nimmt eine Lücke, die mindestens 4 m kürzer ist (Kern: Zuschlag 1,5 s × 0,6 statt × 1,0 ≈ 0,6 s ≈ 8 m bei 50 km/h)
+  geduld_m: 4,
   stil_anteil: { normal: [0.2, 0.6, 0.2], chef: [0.1, 0.5, 0.4], arm: [0.3, 0.6, 0.1], gross: [0.4, 0.6, 0] }, stil_n: 1200, s0: 2.2, v0: 13.89, abstand_tol: 0.3, takt: 0.1,
   // D8: einspurige Zufahrt 400 m an einer Ampel (Umlauf 60 s, grün 20 s). Abfluss: Sättigung in der Stadt rund 1 800 Wagen je Stunde Grün (2 s Abstand); mit Anfahren und 6-m-Bogen
   // (Tempo 20 km/h) mindestens 6 in 20 s (vor B3d gemessen: 4). Zufluss alle 12 s, 240 s lang (unter der Leistung): Schlange höchstens 8, 90 s nach dem letzten Zufluss alle durch
@@ -148,14 +152,18 @@ if (will('D3')) {
     //   steht also weit genug vor der Linie und vor der Kreuzung; nur „vor ihm ist 20 m frei“ verbietet das Vorbeifahren (vorher: Panne mit Wagen dahinter – dort ist Vorbeifahren richtig)
     if (art === 'schlange_mitte') { const b = V.neu('S0_0', L - 20, { v: 0, klasse: 'normal', weg: [0] }); H.bus = b; H.d = L - 20; wagen.push(b); for (let k = 1; k <= 7; k++) wagen.push(V.neu('S0_0', L - 20 - 7 * k, { v: 0, klasse: 'normal', weg: [0] })); }
     if (art === 'halt23') { const b = V.neu('S0_0', L - 23, { v: 0, klasse: 'normal', weg: [0] }); H.bus = b; H.d = L - 23; wagen.push(b); }
+    // kurz (Fassung 3): der Vordermann steht von Anfang an, der Pkw steht dicht dahinter (wartet also gleich); nach 2,5 s fährt der Vordermann weiter – vorher 20 m dahinter fahrend:
+    //   der Pkw stand zu kurz, um über VB.warten_s zu kommen (Gegenprobe V07 blieb grün)
     const kurz = art === 'kurz'; let xk = null;
-    if (kurz) { xk = V.neu('S0_0', 150, { v: 8, klasse: 'normal', weg: [0] }); wagen.push(xk); }
+    if (kurz) { xk = V.neu('S0_0', 200, { v: 0, klasse: 'normal', weg: [0] }); H.bus = xk; H.d = 200; wagen.push(xk); }
     else for (let i = 0; i < SOLL.steht_s * 30 + 30; i++) w.schritt();
-    const A = V.neu('S0_0', kurz ? 130 : (art === 'schlange_mitte' || art === 'halt23' ? 60 : L - 80), { v: 8, klasse: 'normal', weg: [0] }); let aus = null, stoss = 0, halt = false, hs = null;
+    const A = V.neu('S0_0', kurz ? 200 - 4.4 - 2.6 : (art === 'schlange_mitte' || art === 'halt23' ? 60 : L - 80), { v: kurz ? 0 : 8, klasse: 'normal', weg: [0] }); let aus = null, stoss = 0, halt = false;
+    // Fassung 3: ausscheren darf in diesen Szenen keiner – auch nicht die Wagen der Schlange (Gegenprobe V04: dort scherte der zweite der Schlange aus, und der Pkw wartete hinter ihm)
     for (let s = 0; s < SOLL.d3_s * 30; s++) {
-      if (kurz) { if (hs === null && xk.d > 200) { H.bus = xk; H.d = xk.d; xk.v = 0; hs = s; } if (hs !== null && s - hs === Math.round(SOLL.kurz_s * 30)) H.an = false; }
-      w.schritt(); if (!V.autos.includes(A)) break; if (A.v < 0.3) halt = true; const q = quer(kk(V, A)); if (q > 1 && aus === null) aus = s / 30; stoss += stoesse(V, [A].concat(wagen)); }
-    if (!halt) f.push('Fall leer: ' + art + ' (der Pkw hielt nie)'); if (aus !== null) f.push(art + ': der Pkw scherte bei ' + aus.toFixed(1) + ' s aus'); if (stoss) f.push(art + ': ' + stoss + ' Berührungen');
+      if (kurz && s === Math.round(SOLL.kurz_s * 30)) H.an = false;
+      w.schritt(); if (!V.autos.includes(A)) break; if (A.v < 0.3) halt = true;
+      for (const x of [A].concat(wagen)) if (V.autos.includes(x) && x.seg === 'S0_0' && quer(kk(V, x)) > 1 && aus === null) aus = s / 30; stoss += stoesse(V, [A].concat(wagen)); }
+    if (!halt) f.push('Fall leer: ' + art + ' (der Pkw hielt nie)'); if (aus !== null) f.push(art + ': ein Wagen scherte bei ' + aus.toFixed(1) + ' s aus'); if (stoss) f.push(art + ': ' + stoss + ' Berührungen');
     t.push(art + ': ausgeschert ' + (aus === null ? 'nie' : aus.toFixed(1) + ' s')); };
   for (const art of ['schlange', 'linie', 'kreuzung', 'schlange_mitte', 'halt23', 'kurz']) szene(art);
   pruef(P_('D3'), !f.length, f.length ? f.concat(t) : t);
@@ -205,12 +213,14 @@ if (will('D6')) {
     richtungen: [{ nach: 1, spuren: [gerade([0, 0], [200, 0])] }, { nach: 0, spuren: [gerade([212, 0], [400, 0])] }, { nach: 1, spuren: [gerade([206, -200], [206, -6])] }, { nach: 0, spuren: [gerade([206, 6], [206, 200])] }],
     boegen: [{ knoten: 1, von: [0, 0], nach: [1, 0], p: gerade([200, 0], [212, 0]), feinde: [[1, 6, 6]] }, { knoten: 1, von: [2, 0], nach: [3, 0], p: gerade([206, -6], [206, 6]), feinde: [[0, 6, 6]] }],
     phasen: { 1: { umlauf: 300, versatz: 0, phasen: [{ gruen: [1], von: 0, bis: 290 }, { gruen: [0], von: 292, bis: 299 }], gelb: 3 } } });
-  const { w, V } = welt(N, 6), quer_ = []; let E = null, an = null, ueber = null, stoss = 0, rot0 = 0;
+  const { w, V } = welt(N, 6), quer_ = []; let E = null, an = null, ueber = null, stoss = 0, rot0 = 0, neu_frei = 0, frei_vorher = 0; const fr = new Map();
   for (let s = 0; s < SOLL.k_s * 30; s++) { const t = s / 30;
     if (s % Math.round(SOLL.k_quer_s * 30) === 0) { const q = V.neu('S2_0', 1, { v: 10, klasse: 'normal', weg: [1] }); if (q) quer_.push(q); }
-    if (s === 5 * 30) { E = V.neu('S0_0', 120, { v: 12, klasse: 'normal', weg: [0], einsatz: true }); rot0 = V.z.rot_gefahren; }
+    if (s === 5 * 30) { E = V.neu('S0_0', 120, { v: SOLL.k_v_einsatz, klasse: 'normal', weg: [0], einsatz: true }); E.wunsch = SOLL.k_v_einsatz / SOLL.v0; rot0 = V.z.rot_gefahren; }
     // ein normaler Wagen steht hinter der roten Ampel auf der Querstraße? nein – West–Ost: ein normaler Wagen wartet an Rot neben … (Richtung 0 hat eine Spur: er steht vor dem Einsatzwagen)
     w.schritt(); for (const q of [...quer_]) if (V.autos.includes(q) && q.seg === 'S3_0' && q.d > 30) V.entferne(q);
+    // Fassung 2 (Gegenprobe Z04 blieb grün): neue Freigaben im Querverkehr, solange der Einsatzwagen bis 50 m vor der Linie ist oder selbst Freigabe hat (Bauzettel B3b) – Soll 0
+    for (const q of quer_) { const vorher = fr.get(q) ?? null; if (V.autos.includes(q) && q.frei !== null && vorher === null) { if (E && V.autos.includes(E) && E.seg === 'S0_0' && (200 - E.d < SOLL.k_vorrang_m || E.frei !== null)) neu_frei++; else frei_vorher++; } fr.set(q, V.autos.includes(q) ? q.frei : null); }
     if (!E) continue; stoss += stoesse(V, [E].concat(quer_)); if (an === null && V.autos.includes(E) && E.seg === 'S0_0' && E.d > 200 - 12) an = t; if (ueber === null && (!V.autos.includes(E) || E.seg === 'S1_0')) ueber = t; }
   if (an === null) f.push('Fall leer: der Einsatzwagen kam nicht an die Linie');
   if (ueber === null) f.push('der Einsatzwagen kam in ' + SOLL.k_s + ' s nicht über die Kreuzung'); else if (an !== null && ueber - an > SOLL.k_warte_max_s) f.push('über die Kreuzung erst ' + (ueber - an).toFixed(1) + ' s nach dem Ankommen');
@@ -218,7 +228,8 @@ if (will('D6')) {
   const quer_rot = V.z.rot_gefahren - rot0 - (V.z.einsatz_rot === undefined ? 0 : 0); if (quer_.length < 10) f.push('Fall leer: nur ' + quer_.length + ' Wagen im Querverkehr');
   if ((V.z.rot_gefahren || 0) - rot0 > 0) f.push((V.z.rot_gefahren - rot0) + ' Mal „bei Rot gefahren“ gezählt – der Einsatzwagen gehört in einen eigenen Zähler (einsatz_rot), normale Wagen fahren nie bei Rot');
   if (!V.z.einsatz_rot) f.push('der Kern zählt die Fahrt des Einsatzwagens bei Rot nicht (einsatz_rot)');
-  pruef(P_('D6'), !f.length, f.length ? f : ['an der Linie ' + an.toFixed(1) + ' s, über die Kreuzung ' + ueber.toFixed(1) + ' s, Querverkehr ' + quer_.length + ' Wagen, keine Berührung, einsatz_rot ' + V.z.einsatz_rot]);
+  if (neu_frei) f.push(neu_frei + ' neue Freigaben im Querverkehr, während der Einsatzwagen kam (bis ' + SOLL.k_vorrang_m + ' m vor der Linie)'); if (frei_vorher < 3) f.push('Fall leer: nur ' + frei_vorher + ' Freigaben im Querverkehr ohne Einsatzwagen');
+  pruef(P_('D6'), !f.length, f.length ? f : ['an der Linie ' + an.toFixed(1) + ' s, über die Kreuzung ' + ueber.toFixed(1) + ' s, Querverkehr ' + quer_.length + ' Wagen (Freigaben ohne Einsatzwagen ' + frei_vorher + ', während er kam 0), keine Berührung, einsatz_rot ' + V.z.einsatz_rot]);
 }
 
 // ================= D7 Fahrstile =================
@@ -240,6 +251,26 @@ if (will('D7')) {
     for (const a of [...V.autos]) V.entferne(a); const G = V.neu('S1_0', 5, { v: 0, klasse: 'normal', weg: [], fahrstil: st }); G.wunsch = 1; let tt = null; for (let s = 0; s < 30 * 30 && tt === null; s++) { w.schritt(); if (G.v >= 8) tt = s / 30; } anf[st] = tt;
     t.push(st + ': Abstand ' + gap.toFixed(2) + ' m (Soll ' + soll.toFixed(2) + '), auf 8 m/s in ' + (tt === null ? '–' : tt.toFixed(1) + ' s')); }
   if (!(anf.forsch < anf.normal && anf.normal < anf.vorsichtig)) f.push('Anfahren nicht forsch < normal < vorsichtig: ' + JSON.stringify(anf));
+  // (d) Ungeduld (Regel 8) ab 35 / 25 / 15 s Warten: an einer Kreuzung ohne Ampel wartet ein Pkw an der Linie der Nebenstraße, auf der Hauptstraße kommt einer mit Vorfahrt (13,89 m/s).
+  //     Gesucht wird der kleinste Abstand des Kommenden, bei dem der Wartende fahren darf (Anfrage an den Kern, ohne Schritt): kurz nach der Schwelle des eigenen Stils muss er
+  //     mindestens SOLL.geduld_m kürzer sein als kurz davor; bei derselben Wartezeit sind die Stile verschieden ungeduldig.
+  { const PNz = PN, Lh = 100, Ns = PNz.netz({ knoten: [{ art: 'rand' }, { art: 'kreuzung', regel: 'vorfahrt' }, { art: 'rand' }],
+      richtungen: [{ von: 0, nach: 1, spuren: [PNz.gerade([0, 0], [Lh, 0])] }, { von: 0, nach: 1, spuren: [PNz.gerade([Lh + 3, -60], [Lh + 3, -3])] },
+        { von: 1, nach: 2, spuren: [PNz.gerade([Lh + 6, 0], [Lh + 200, 0])] }, { von: 1, nach: 2, spuren: [PNz.gerade([Lh + 3, 3], [Lh + 3, 200])] }],
+      boegen: [{ knoten: 1, von: [0, 0], nach: [2, 0], p: PNz.gerade([Lh, 0], [Lh + 6, 0]), feinde: [[1, 3, 3]], tempo: 13.89 }, { knoten: 1, von: [1, 0], nach: [3, 0], p: PNz.gerade([Lh + 3, -3], [Lh + 3, 3]), feinde: [[0, 3, 3]], weicht: [0] }] });
+    const { V: Vs } = welt(Ns, 71), Ls = Vs.seg.get('S1_0').L.l, gr = {};
+    const kleinster = (st, warten) => { for (const a of [...Vs.autos]) Vs.entferne(a); const A = Vs.neu('S1_0', Ls - 0.5, { v: 0, klasse: 'normal', weg: [1], fahrstil: st }); A.warten = warten;
+      const X = Vs.neu('S0_0', 10, { v: 13.89, klasse: 'normal', weg: [0], fahrstil: 'normal' }); let ab = null;
+      for (let dist = 25; dist <= 80; dist += 0.25) { X.d = Lh - dist; Vs.sortiere(Vs.seg.get('S0_0')); Vs.koerperJetzt = new Map(); if (Vs.darf(A, Vs.seg.get('S1_0'))) { ab = dist; break; } } return ab; };
+    for (const st of ST) { const g = SOLL.stile[st].geduld_s, vor = kleinster(st, g - 1), nach = kleinster(st, g + 1); gr[st] = { vor, nach };
+      if (vor === null || nach === null) f.push('Fall leer: (d) ' + st + ' darf nie fahren (vor ' + vor + ', nach ' + nach + ')');
+      else if (vor - nach < SOLL.geduld_m) f.push('(d) ' + st + ': nach ' + (g + 1) + ' s Warten nicht ungeduldiger als nach ' + (g - 1) + ' s (ab ' + vor + ' m / ' + nach + ' m)');
+      t.push('Ungeduld ' + st + ' (ab ' + g + ' s): fährt ab ' + vor + ' m Abstand, danach ab ' + nach + ' m'); }
+    // bei 20 s und 30 s Warten: forsch schon ungeduldig, vorsichtig noch nicht
+    const w20 = Object.fromEntries(ST.map(st => [st, kleinster(st, 20)])), w30 = Object.fromEntries(ST.map(st => [st, kleinster(st, 30)]));
+    if (!(w20.forsch < w20.normal - SOLL.geduld_m + 0.01 && w20.normal === w20.vorsichtig)) f.push('(d) nach 20 s: forsch nicht allein ungeduldig ' + JSON.stringify(w20));
+    if (!(w30.forsch === w30.normal && w30.normal < w30.vorsichtig - SOLL.geduld_m + 0.01)) f.push('(d) nach 30 s: vorsichtig nicht allein geduldig ' + JSON.stringify(w30));
+    t.push('nach 20 s ' + JSON.stringify(w20) + ', nach 30 s ' + JSON.stringify(w30)); }
   pruef(P_('D7'), !f.length, f.length ? f.concat(t) : t);
 }
 
@@ -264,6 +295,15 @@ if (will('D8')) {
     if (fertig === null || fertig - letzt > SOLL.st_frei_s) f.push('Zufluss: Stau löst sich nicht – ' + (fertig === null ? 'Wagen bleiben' : (fertig - letzt).toFixed(0) + ' s nach dem letzten Zufluss'));
     if (V.z.entfernt_haengt) f.push(V.z.entfernt_haengt + ' Wagen als festgefahren herausgenommen'); if (V.z.zusammenstoss) f.push(V.z.zusammenstoss + ' Zusammenstöße');
     t.push('Zufluss ' + alle.length + ' Wagen: Schlange bis ' + schlange + ', alle durch ' + (fertig === null ? '–' : (fertig - letzt).toFixed(0) + ' s') + ' nach dem letzten'); }
+  // (c) Kreuzung freihalten (Gegenprobe F06): ein Wagen fährt im ersten Grün allein durch und bleibt 6 m hinter dem Bogen stehen (Panne); an Rot sammeln sich 4 dahinter.
+  //     Im nächsten Grün darf keiner in den Bogen fahren und dort stehen bleiben – der Pulk gilt nur hinter einem, der fährt
+  { const { w, V } = weltA(10), X = V.neu('S0_0', 370, { v: 10, klasse: 'normal', weg: [0] }); let fest = false, Q = [], imBogen = 0, wartet = false;
+    while (V.zeit < SOLL.st_umlauf + SOLL.st_gruen + 5) { w.schritt();
+      if (!fest && V.autos.includes(X) && X.seg === 'S1_0' && X.d >= 6) fest = true; if (fest) { X.v = 0; X.d = 6; X.warten = 0; }   // warten 0: sonst nimmt ihn Regel 18 nach 45 s heraus (ungesehen) – beim Bau gefunden
+      if (!Q.length && V.zeit > SOLL.st_gruen + 5) for (let k = 0; k < 4; k++) Q.push(V.neu('S0_0', 399.5 - k * 7, { v: 0, klasse: 'normal', weg: [0] }));
+      if (V.zeit > SOLL.st_umlauf && V.zeit < SOLL.st_umlauf + SOLL.st_gruen) { if (V.seg.get('B0').autos.some(a => a !== X && a.v < 0.5)) imBogen++; const h = V.seg.get('S0_0').autos[0]; if (h && h.v < 0.3 && 400 - h.d < 3) wartet = true; } }
+    if (!fest || !Q.length || !wartet || !V.autos.includes(X)) f.push('Fall leer: (c) ' + (!fest ? 'der Wagen kam nicht hinter den Bogen' : !V.autos.includes(X) ? 'der stehende Wagen wurde herausgenommen' : 'keiner wartete im Grün an der Linie'));
+    if (imBogen) f.push('(c) hinter dem stehenden Wagen fuhr einer in den Bogen und stand dort (' + imBogen + ' Schritte)'); t.push('Kreuzung frei hinter einem Stehenden: im Bogen gestanden ' + imBogen + ' Schritte'); }
   pruef(P_('D8'), !f.length, f.length ? f.concat(t) : t);
 }
 

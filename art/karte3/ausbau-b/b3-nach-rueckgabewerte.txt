@@ -1,0 +1,9 @@
+verkehr rc=1 dauer=50s
+blase rc=0 dauer=64s
+fuss rc=0 dauer=41s
+gesamt rc=1 dauer=166s
+oepnv rc=0 dauer=18s
+taxi rc=0 dauer=17s
+lieferwagen rc=0 dauer=36s
+strassenbahn rc=0 dauer=21s
+ENDE

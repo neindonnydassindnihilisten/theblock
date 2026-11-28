@@ -1,0 +1,10 @@
+Verkehr Karte 3: 600 Autos, 10 min Spielzeit (echt), Saat 1, gerechnet in 48.7 s
+Zähler: {"zusammenstoss":0,"rot_gefahren":0,"ohne_freigabe":0,"harte_bremsung":0,"entfernt_haengt":175,"angekommen":546,"erzeugt":1164,"im_bild_erzeugt":0,"im_bild_entfernt":0,"auffahren":0,"ohne_weg":18,"max_warten":160.5999999999926,"freigabe_zurueck":243,"umgeplant":160}
+steht im Mittel 32 %, Tempo im Mittel 15.7 km/h, warten jetzt über 45 s: 27, über 2 min: 0
+Knoten mit langen Wartezeiten (Knoten: Zahl): [[8,"ampel",84],[458,"ampel",57],[457,"ampel",47],[63,"ampel",35],[455,"ampel",32],[461,"ampel",22],[35,"ampel",18],[456,"ampel",16]]
+ok     zusammenstoss
+ok     streift_geparkt
+ok     rot_gefahren
+ok     harte_bremsung
+FEHLER wartet über 2 min (entfernt + jetzt)
+FEHLER angekommen

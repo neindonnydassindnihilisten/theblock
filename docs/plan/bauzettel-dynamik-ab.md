@@ -1,4 +1,4 @@
-# Bauzettel Verkehrsdynamik, Spur B – Paket B3 (Fassung 1, 28.11.2026, 17:2x; Auftrag 2026-11-28-1619-ausbau-b)
+# Bauzettel Verkehrsdynamik, Spur B – Paket B3 (Fassung 2, 28.11.2026, 18:5x; Fassung 1 17:2x; Auftrag 2026-11-28-1619-ausbau-b)
 
 Okay: Wortlaut vom 27.11., 16:07 und Fragerunde (`ausbau-1127.md`: „Verkehrsdynamik (Dichte nach Uhrzeit, Stau und Auflösung, Überholen haltender Busse und Lieferwagen, Fahrstile, Einsatzfahrten mit Vorrang)“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 Kern: markierte Stellen in `src/k3/verkehr.js` (kein neuer Kern – alles ist Verhalten der Wagen auf ihren Linien). Prüfung: `test/k3-dynamik.cjs` (vor dem Kern), Gegenproben `test/k3-dynamik-mutationen.cjs`; Prüfnetze aus `test/k3-pruefnetz.cjs`.
@@ -17,8 +17,8 @@ Kern: markierte Stellen in `src/k3/verkehr.js` (kein neuer Kern – alles ist Ve
 ## 2. Was, was nicht, Grenzen
 - **B3a Was:** Ein Wagen, der hinter einem **stehenden** Vordermann wartet (der Vordermann steht seit mindestens 3 s, vor ihm ist 20 m frei und keine Haltelinie näher als 25 m – er steht also nicht in einer Schlange), fährt vorbei, wenn genug Spur bis zur nächsten Kreuzung bleibt: in Richtungen mit zwei Spuren durch Spurwechsel (wie bisher, mit Lücke), sonst über die Gegenspur, wenn sie auf der ganzen Strecke frei ist (kein Wagen in der Gegenspur, der in der Zeit des Vorbeifahrens plus 3 s ankommt; keiner aus einem Bogen hinein). Beim Vorbeifahren langsam (StVO § 20 Abs. 1: an Haltestellen „nur vorsichtig vorbeifahren“; höchstens 20 km/h – Wahl).
 - **B3b Was:** `a.einsatz = true` (setzt ein Kern, z. B. B5 Polizei): Wagen vor ihm auf derselben Spur bis 40 m fahren rechts ran und halten (§ 38 Abs. 1 StVO: „freie Bahn zu schaffen“), er fährt links an ihnen vorbei (wie B3a, ohne Wartezeit); am Knoten bekommt er die Freigabe auch bei Rot, wenn kein Wagen mit einem Konfliktpunkt in seinem Weg ist; neue Freigaben auf feindlichen Bögen gibt es nicht, solange er bis 50 m vor dem Knoten ist.
-- **B3c Was:** je Wagen ein Fahrstil aus dem Zufall (vorsichtig 20 %, normal 60 %, forsch 20 %; Klasse schiebt: Chef und Tuning forscher, arm und besonders vorsichtiger): Zeitlücke 1,6 / 1,3 / 1,0 s, Anfahren 1,2 / 1,4 / 1,8 m/s², Ungeduld ab 35 / 25 / 15 s Warten.
-- **B3d Was:** nur Messung und Sprungpunkt, keine neue Regel, wenn die Messung passt.
+- **B3c Was:** je Wagen ein Fahrstil aus dem Zufall (vorsichtig 20 %, normal 60 %, forsch 20 %; Klasse schiebt: Chef forscher, arm und groß vorsichtiger – Fassung 2: eine Klasse „Tuning“ gibt es im Katalog nicht, „besonders“ sind Sonderwagen verschiedener Art und bleiben beim Standard; Wagen der Kerne fahren „normal“, W24): Zeitlücke 1,6 / 1,3 / 1,0 s, Anfahren 1,2 / 1,4 / 1,8 m/s², Ungeduld ab 35 / 25 / 15 s Warten.
+- **B3d Was:** Messung der Dichte (D9) und des Staus an der Ampel (D8). Die Messung passte beim Abfluss nicht (Ausgangswert: 4 Wagen in 20 s Grün, die Folger warteten an der Linie, bis der Vordermann 11 m in der Ausfahrt war) – darum eine Regel: Folger im Pulk (W25). Hinter einem Stehenden gilt sie nicht (Kreuzung freihalten).
 - **Was nicht:** keine Physik-Stufe (R2), kein Hupen als Ton (B4 meldet es als Ereignis), keine Polizeiwagen selbst (B5), kein Rammen.
 - **Grenzen:** Der Versatz beim Vorbeifahren ist eine feste Verschiebung zur Gegenspur (gerechnet am Anfang); in engen Kurven liegt der Wagen dabei nicht genau auf der Gegenspur – vorbeigefahren wird darum nur auf Stücken ohne starke Krümmung.
 
@@ -36,5 +36,16 @@ Kern: markierte Stellen in `src/k3/verkehr.js` (kein neuer Kern – alles ist Ve
 | Nr. | Annahme | Geprüft | Ergebnis |
 |---|---|---|---|
 | A1 | Busse halten in der Spur (`oepnv.js`: `a.v = 0; a.d = b.hold_d`), Lieferwagen und Taxis am Bordstein (aus dem Verkehr genommen) | gelesen | stimmt → B3a vor allem am Bus |
-| A2 | Viele Busstrecken sind einspurig je Richtung | wird gezählt (Halte auf Richtungen mit 1 Spur) | vor dem Bau |
+| A2 | Viele Busstrecken sind einspurig je Richtung | gezählt am Spurnetz (`/tmp`-Skript halte.cjs, 28.11.): 11 Halte auf Richtungen mit 1 Spur, 15 auf Richtungen mit 2 und mehr | stimmt zum Teil → beide Wege nötig (D1 Gegenspur, D4 Nachbarspur) |
 | A3 | Die Gegenspur liegt neben der eigenen Spur (`V.gegen`, gleiche Kante) | gelesen: `gegen` aus `kante` | stimmt; Abstand der Linien wird gemessen |
+
+## Stand (Fassung 2)
+| Teil | Kern (`verkehr.js`, AUSBAU-B) | Prüfung | Ergebnis |
+|---|---|---|---|
+| B3a | `vorbeiSchritt`, `VB`, Versatz in `lage`/`koerper`, Gegenverkehr sieht `vorbeiPunkte` | D1–D4 | `art/karte3/ausbau-b/b3-test.txt` |
+| B3b | `EZ`, `platz`/`links`, `seitlich`, G14, `einsatz_rot` | D5, D6 | ebenda |
+| B3c | `STIL` (T, a, geduld_s), `STIL_ANTEIL`, `stilWahl` | D7 (a)–(d) | ebenda |
+| B3d | `PULK_V`, `pulk` in G4/G5/G12 | D8 (a)–(c), D9 | ebenda |
+Ausgangswert am Kern vor B3: `art/karte3/ausbau-b/b3-ausgangswert.txt`. Gegenproben: `test/k3-dynamik-mutationen.cjs` (gleichwertig und darum gestrichen: V06 „Kreuzung egal“ – die Linie 25 m deckt sie, Z09).
+**Grenzen, gemessen:** an der Karte nicht gemessen, wie oft vorbeigefahren wird (Ladetest, Sprungpunkt); Pulk: hält der Vordermann plötzlich in der Ausfahrt, kann ein Folger im Bogen stehen bleiben (wie im echten Verkehr) – D8 (c) prüft nur den Fall, dass er schon steht.
+

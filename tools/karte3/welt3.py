@@ -885,7 +885,39 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
             soll=_WT + 'Hier: ' + _vn + '. ' + _was + (' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 22:00 (Nacht)“, dann eine Minute warten.' if _uhr == 'nacht' else ' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 12:00 (Tag)“, dann eine Minute warten.') +
                  ' Worauf achten: verschieden lange Wagen; Laster nur auf den großen Straßen; kein Wagen erscheint im Bild.',
             fehlt=_WF))
-    D['orte'][1:1] = _ab + _ab_wt
+    # B3 Verkehrsdynamik (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b; Bauzettel docs/plan/bauzettel-dynamik-ab.md): Knöpfe „Panne“ und „Einsatzwagen“ (dynamik_probe.js)
+    GELD_PROBE += '\n;' + open('tools/karte3/dynamik_probe.js').read()
+    _ab_dy = []
+    _kanten = {}
+    for _r in _N3['richtungen']: _kanten.setdefault(_r['kante'], []).append(_r['id'])
+    # ein Halt auf einer Richtung mit einer Spur und Gegenrichtung, weit genug vor der Kreuzung (Regeln des Kerns: VB.linie_m 25 m, fertig 15 m vor der Kreuzung), Linie 2 zuerst
+    _halt = None
+    for _li in sorted(D.get('k3oe', {}).get('linien', []), key=lambda l: not l['name'].startswith('Linie 2')):
+        for _h in _li['halte']:
+            _r = _N3['richtungen'][_h['r']]
+            if _h.get('ende') or len(_r['spuren']) != 1 or _r['einspurig'] or _r['kreisel'] or _r['tram'] or len(_kanten[_r['kante']]) != 2: continue
+            _Ls = _r['spuren'][0]['l']
+            if _Ls - _h['d'] >= 25 and _h['d'] + 4.4 + 3 <= _Ls - 15: _halt = (_li, _h, _r); break
+        if _halt: break
+    _DY = ('Verkehr, Spur B, Paket B3: Wer hinter einem stehenden Wagen wartet, der nicht in einer Schlange steht (Bus am Halt, Panne), fährt vorbei – über die zweite Spur seiner Richtung oder über die Gegenspur, '
+           'wenn sie frei ist, höchstens 20 km/h (StVO § 20: „nur vorsichtig vorbeifahren“); nie in einer Schlange, an der Haltelinie oder bis 15 m vor der Kreuzung. Gemessen in gebauten Straßen, nicht an der Karte '
+           '(art/karte3/ausbau-b/b3-test.txt, D1–D4). Entwickler-Menü (H) → „Verkehrsdynamik (Probe)“: „Panne: Auto vor dir hält 40 s“ und „Einsatzwagen: Auto hinter dir“ – vor einem Einsatzwagen fahren die Autos rechts ran, '
+           'er fährt links vorbei und an der Kreuzung auch bei Rot, wenn frei (StVO § 38: „sofort freie Bahn zu schaffen“; D5, D6). Jedes Auto hat einen Fahrstil: vorsichtig, normal oder forsch (Abstand, Anfahren, Geduld; D7). ')
+    _DF = ('Blaulicht und Horn zeichnet und spielt der Motor nicht (gesperrt): wo der Einsatzwagen ist, zeigt nur der Zettel. Den Einsatzwagen setzt später die Polizei (B5). '
+           'Beim Vorbeifahren über die Gegenspur liegt der Wagen um einen festen Versatz neben seiner Spur – in Kurven nicht genau auf der Gegenspur (Bauzettel, Grenzen).')
+    if _halt:
+        _li, _h, _r = _halt; _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
+        _ab_dy.append(dict(n='Test: Verkehr B – Autos fahren am haltenden Bus vorbei', x=round(_h['sx'] - _dx / _ln * 25, 1), z=round(_h['sy'] - _dy / _ln * 25, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_DY + 'Hier: Halt %s der %s (%s), eine Spur je Richtung; du stehst 25 m davor auf dem Gehweg und schaust in Fahrtrichtung. Auf den Bus warten (alle 2 echten Minuten) oder mit „Panne“ ein Auto anhalten. '
+                 'Worauf achten: Wer hinter dem Bus steht, wartet rund 3 s, schert dann aus, wenn die Gegenspur frei ist, fährt langsam vorbei und schert vor dem Bus wieder ein; kommt Gegenverkehr, wartet er; '
+                 'keiner fährt in einen Entgegenkommenden.' % (_h['id'], _li['name'].split(' (')[0], _h.get('strasse', '')),
+            fehlt=_DF))
+    _ab_dy.append(dict(n='Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_DY + 'Dazu (B3d): Bei Grün fahren die Wagen einer Schlange dicht nacheinander an (im Pulk) – vorher wartete jeder an der Linie, bis der vorige 11 m hinter der Kreuzung war '
+             '(in einer gebauten Ampel 6 statt 4 Wagen in 20 s Grün, D8). Hier: am Ampel-Übergang am Bahnhof stehen bleiben und eine Grünphase ansehen; dann „Einsatzwagen: Auto hinter dir“ drücken. '
+             'Worauf achten: die Schlange rollt zügig ab, keiner fährt in die Kreuzung, wenn dahinter kein Platz ist; vor dem Einsatzwagen fahren die Autos zur Seite, an der Kreuzung bekommt der Querverkehr keine neue Freigabe, solange er kommt.',
+        fehlt=_DF + ' Ob gerade ein Auto hinter dir fährt, hängt vom Verkehr ab (der Knopf nimmt das nächste bis 120 m).'))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

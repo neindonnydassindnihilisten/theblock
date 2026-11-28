@@ -30,7 +30,11 @@ module.exports = [
   ['F01 Fahrstil ohne Wirkung', 'verkehr.js', 'const P_ = STIL[a.fahrstil] || STIL.normal;', 'const P_ = STIL.normal;', 'D7'],
   ['F02 Anteile für alle Klassen gleich', 'verkehr.js', 'const A = STIL_ANTEIL[klasse] || STIL_ANTEIL.standard,', 'const A = STIL_ANTEIL.standard,', 'D7'],
   ['F03 Kern-Wagen mit Zufallsstil', 'verkehr.js', ": a.typ ? 'normal' : stilWahl(klasse, a.nr);", ': stilWahl(klasse, a.nr);', 'D7'],
-  ['F04 forsch mit langer Zeitlücke', 'verkehr.js', 'forsch: { T: 1.0, a: 1.8 }', 'forsch: { T: 1.6, a: 1.8 }', 'D7'],
+  ['F04 forsch mit langer Zeitlücke', 'verkehr.js', 'forsch: { T: 1.0, a: 1.8,', 'forsch: { T: 1.6, a: 1.8,', 'D7'],
   ['F05 kein Pulk an der Ampel (Stand vor B3d)', 'verkehr.js', 'const pulk = x => x.v > PULK_V &&', 'const pulk = x => false &&', 'D8'],
+  ['F07 forsch erst ab 25 s ungeduldig', 'verkehr.js', 'forsch: { T: 1.0, a: 1.8, geduld_s: 15 }', 'forsch: { T: 1.0, a: 1.8, geduld_s: 25 }', 'D7'],
+  ['F08 vorsichtig schon ab 25 s ungeduldig', 'verkehr.js', 'vorsichtig: { T: 1.6, a: 1.2, geduld_s: 35 }', 'vorsichtig: { T: 1.6, a: 1.2, geduld_s: 25 }', 'D7'],
+  ['F09 Ungeduld für alle ab 25 s (Stand vor B3c)', 'verkehr.js', 'const geduld = a.warten > (STIL[a.fahrstil] || STIL.normal).geduld_s ? 0.6 : 1.0;', 'const geduld = a.warten > 25 ? 0.6 : 1.0;', 'D7'],
+  ['F10 Ungeduld ohne Wirkung', 'verkehr.js', '.geduld_s ? 0.6 : 1.0;', '.geduld_s ? 1.0 : 1.0;', 'D7'],
   ['F06 Pulk auch hinter Stehenden', 'verkehr.js', 'const pulk = x => x.v > PULK_V &&', 'const pulk = x => x.v >= 0 &&', 'D8'],
 ];

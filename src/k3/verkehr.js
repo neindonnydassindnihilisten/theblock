@@ -33,7 +33,7 @@
   // er fährt links_m nach links versetzt vorbei; am Knoten Vorrang auch bei Rot, andere bekommen keine Freigabe auf feindlichen Bögen, solange er bis vorrang_m vor der Linie ist
   // AUSBAU-B (B3c): Fahrstil je Wagen (re3-studie R10; IDM-Spannen T 1,0–2,0 s, a 1,0–2,0 m/s²): Zeitlücke T und Anfahren a; Anteile vorsichtig/normal/forsch je Klasse (Wahl W24),
   // gewürfelt aus der Nummer des Wagens (eigener Wurf, kein Strang – die übrigen Würfe bleiben, wie sie waren); Wagen der Kerne (typ) fahren „normal“
-  const STIL = { vorsichtig: { T: 1.6, a: 1.2 }, normal: { T: 1.3, a: 1.4 }, forsch: { T: 1.0, a: 1.8 } };
+  const STIL = { vorsichtig: { T: 1.6, a: 1.2, geduld_s: 35 }, normal: { T: 1.3, a: 1.4, geduld_s: 25 }, forsch: { T: 1.0, a: 1.8, geduld_s: 15 } };   // geduld_s: ab so langem Warten ungeduldig (Regel 8; vorher für alle 25 s)
   const STIL_ANTEIL = { standard: [0.2, 0.6, 0.2], chef: [0.1, 0.5, 0.4], arm: [0.3, 0.6, 0.1], gross: [0.4, 0.6, 0] };
   function stilWahl(klasse, nr) { const A = STIL_ANTEIL[klasse] || STIL_ANTEIL.standard, z = K3 && K3.wuerfel ? K3.wuerfel('fahrstil', nr) : 0.5; return z < A[0] ? 'vorsichtig' : z < A[0] + A[1] ? 'normal' : 'forsch'; }
   // AUSBAU-B (B3d): ab diesem Tempo gilt der Vordermann auf demselben Weg als fahrender Pulk (m/s)
@@ -295,7 +295,7 @@
       const echt = ['kreuzung', 'einmuendung'].includes(this.knoten[b.knoten].art);       // Kreuzung freihalten nur an echten Kreuzungen (im Kreisel und am Knick nicht: dort staut es sich sonst im Kreis)
       // AUSBAU-B (B3d, Abfluss an der Ampel): ein Folger im Pulk – der Vordermann auf demselben Weg fährt (über PULK_V) – wartet nicht, bis er ganz aus Bogen und Ausfahrt-Anfang ist;
       // den Abstand hält das IDM. Vorher: G5, G12 und G4 hielten jeden Folger an der Linie fest, bis der vorige 11 m in der Ausfahrt war (gemessen 28.11.: 4,5 s Abstand, 4 Wagen je 20 s Grün)
-      const pulk = x => x.v > PULK_V && x.her && (x.her[0] === seg.id || x.her[0] === 'B' + bid && x.her[1] === seg.id) && (x.seg === 'B' + bid || x.seg === ziel.id);
+      const pulk = x => x.v > PULK_V && x.her && (x.her[0] === seg.id || x.her[0] === 'B' + bid) && (x.seg === 'B' + bid || x.seg === ziel.id);   // Bogen bid kommt nur aus dieser Spur (her wird nach der Länge gekürzt: in der Ausfahrt steht dort oft nur noch der Bogen)
       const zl_ = ziel.autos.length ? ziel.autos[ziel.autos.length - 1] : null, frei_ = zl_ && pulk(zl_) && (ziel.autos.length < 2 || ziel.autos[ziel.autos.length - 2].d - ziel.autos[ziel.autos.length - 2].l - zl_.d > a.l + 8);
       if (!frei_ && echt && ziel.L.l >= a.l + 4 && hinten < a.l + 1.5 + (ziel.autos.length ? Math.max(0, 4 - ziel.autos[ziel.autos.length - 1].v) : 0)) { this.grund = 'G4'; return false; }
       if (this.seg.get('B' + bid).autos.some(x => x.d < a.l + 1.0 && !pulk(x))) { this.grund = 'G5'; return false; }
@@ -317,7 +317,7 @@
         if (sj.nachlauf && sj.nachlauf.some(x => !x.fort && this.sperrt13(a, bid, x, j, this.heckIm(x, sj) + x.l))) { this.grund = 'G13'; return false; }
         if (fs.autos.some(x => x.frei === j && this.sperrt13(a, bid, x, j, -1))) { this.grund = 'G13'; return false; } }
       // AUSBAU-B Ende
-      const geduld = a.warten > 25 ? 0.6 : 1.0;                              // Ungeduld (Regel 8)
+      const geduld = a.warten > (STIL[a.fahrstil] || STIL.normal).geduld_s ? 0.6 : 1.0;     // Ungeduld (Regel 8) – AUSBAU-B (B3c): ab wann, nach dem Fahrstil (vorher 25 s für alle)
       // Zeit bis wir den Konfliktpunkt geräumt haben, aus dem Stand oder rollend (Regel 23)
       const zeitBis = (strecke, v, vm = b.tempo) => { let t = 0, s = 0, vv = v; while (s < strecke && t < 30) { vv = Math.min(vm, vv + IDM.a * 0.25); s += vv * 0.25; t += 0.25; } return t; };
       for (const [j, sHier, sDort] of b.feinde) {

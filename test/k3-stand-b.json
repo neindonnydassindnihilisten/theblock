@@ -1,9 +1,9 @@
 {
  "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen die Dateien hier mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an ihnen muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
  "src/k3/verkehr.js": {
-  "sha1": "9d8c98cd9cf7b67df12de6b91cee56ead59e77d8",
-  "seit": "Lauf 5, B1e und B2",
-  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist; B2 Wagentypen (Modell, Länge, Höchsttempo, Fahrstil in neu(); platzFrei mit Länge; Parkverbot auch für das längste Modell auf großen Straßen; Blase fragt die Wagentypen); Behebung zweiter Prüfer B1e/B2 (lange Wagen ohne Ziel nur in große Straßen, kein Parkziel über 5 m, Heck beim Entstehen auf der Spur)"
+  "sha1": "b358536f82e4254d27ebf21e1a47f9bc321e8c94",
+  "seit": "Lauf 5, B3",
+  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist; B2 Wagentypen (Modell, Länge, Höchsttempo, Fahrstil in neu(); platzFrei mit Länge; Parkverbot auch für das längste Modell auf großen Straßen; Blase fragt die Wagentypen); Behebung zweiter Prüfer B1e/B2 (lange Wagen ohne Ziel nur in große Straßen, kein Parkziel über 5 m, Heck beim Entstehen auf der Spur); B3 Verkehrsdynamik: Vorbeifahren an Stehenden (Nachbarspur oder Gegenspur), Einsatzfahrten mit Vorrang (rechts ran, G14, einsatz_rot), Fahrstile je Wagen (Zeitlücke, Anfahren, Ungeduld), Abfluss im Pulk an der Ampel (G4/G5/G12 für Folger); Heck beim Entstehen genau auf der Spur (ohne 2 m Zugabe)"
  },
  "src/k3/taxi.js": {
   "sha1": "a242d57fbe54ac8483e04b6a5e48b37189afaff7",
