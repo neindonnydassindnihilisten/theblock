@@ -26652,6 +26652,23 @@
    "anforderungen": [],
    "gelesen": {},
    "vorab": {}
+  },
+  {
+   "id": "2026-11-28-0158-ausbau-b",
+   "zeit": "2026-11-28 01:58",
+   "eingetragen": "28.11.2026, 01:58",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 3 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md): Lauf 2 endete vorzeitig mitten in B1b (Sperre stand auf „läuft“, Herzschlag 27.11., 22:03). Dieser Lauf macht dort weiter: B1c (lange Wagen an Ampeln: Freigabe G13 genau rechnen, Vortritt für den länger Wartenden) und B1d (Lkw-Heck streift Geparkte an der Ecke) – je Prüfung zuerst mit Ausgangswert, Berichtigung in src/k3/verkehr.js, acht Pflichtprüfungen neu (k3-oepnv O9 und k3-gesamt G3 wieder grün), dann Gegenproben von B1b–B1d, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer, Befunde beheben. Danach, wenn Zeit bleibt, das nächste Paket (B2).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung der Aufträge 2026-11-27-1655-ausbau-b und 2026-11-27-2049-ausbau-b. B1c und B1d berichtigen Befunde aus uebergabe-gamedesign.md Abschnitt 6 im Kern verkehr.js; Wahlen (kippbar) in wahlen-b.md. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Was nicht fertig wird, bleibt offen und steht im Kurzstand.",
+   "status": "offen",
+   "anforderungen": [],
+   "gelesen": {},
+   "vorab": {}
   }
  ]
 }
