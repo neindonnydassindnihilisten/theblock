@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T00:05:09+01:00",
- "herzschlag": "2026-11-29T00:17:42+01:00",
+ "herzschlag": "2026-11-29T00:22:01+01:00",
  "auftrag": "2026-11-28-1753-ausbau-a",
- "paket": "A8a Fundsachen: Prüfung zuerst (Ausgangswert Kern fehlt); Kern als Nächstes",
+ "paket": "A8a Fundsachen: Kern Fassung 1, Prüfung 8/8, Gegenproben laufen",
  "erledigt": [
   "A1",
   "A2",

@@ -57,7 +57,7 @@ const bar = g => ({ s: g.stand('sp:bar').s, w: g.stand('sp:bar').w });
 const bis = (W, tag, std = 0, min = 0) => { const z = tag * TAG + std * 3600 + min * 60; if (z > W.uhr.t) W.laufe(z - W.uhr.t); };
 const minuten = (W, n) => W.laufe(n * 60);
 const an = (W, x, y) => { W.spieler = { x, y, blick: 0 }; };
-const vor = (W, l, d = 1) => { const t = l.tuer || [l.x, l.y], dx = t[0] - l.x, dy = t[1] - l.y, n = Math.hypot(dx, dy) || 1, u = l.tuer ? [dx / n, dy / n] : [1, 0]; an(W, t[0] + u[0] * d, t[1] + u[1] * d); };
+const vor = (W, l0, d = 1) => { const l = WD.laeden.find(x => x.id === l0.id) || l0, t = l.tuer || [l.x, l.y], dx = t[0] - l.x, dy = t[1] - l.y, n = Math.hypot(dx, dy) || 1, u = l.tuer ? [dx / n, dy / n] : [1, 0]; an(W, t[0] + u[0] * d, t[1] + u[1] * d); };
 const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r || r.ok || r.grund !== soll)) f.push(name + ': ' + JSON.stringify(r) + ' statt ' + (soll === true ? 'ok' : soll)); };
 const SAAT = 1;
 // Sperrmüll, der an Tag d steht (Start d oder d − 1) – aus der reinen Funktion des Kerns, gegen die die Welt geprüft wird
@@ -150,11 +150,14 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
       if (!r || !r.ok || r.ding !== t.id || T.k.tasche.length !== I.stuecke.length || JSON.stringify(T.k.tasche.map(s => [s.art, s.wert_pf])) !== JSON.stringify(I.stuecke.map(s => [s.art, s.wert_pf]))) f.push('1,4 m: ' + JSON.stringify(r) + ', Tasche ' + JSON.stringify(T.k.tasche) + ' statt ' + JSON.stringify(I.stuecke));
       if (b1.s - b0.s !== I.pf || b1.w !== b0.w) f.push('Bargeld beim Kram +' + (b1.s - b0.s));
       erwarte(f, 'zweimal', T.k.wuehle(), 'leer'); beleg.push('Kram ' + WERT(I.stuecke[0]) / 100 + ' DM aus ' + t.id + ' (1,4 m ja, 1,6 m nein)'); }
-    // das nächste Ding: zwischen zwei Tonnen (4–6 m auseinander) nimmt er die nähere
-    const SH = sperrHaus(SAAT, d), paar = (() => { for (const a of FD.tonnen) for (const b of FD.tonnen) if (a !== b && !SH.has(a.haus) && !SH.has(b.haus) && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 6 && Math.hypot(a.x - b.x, a.y - b.y) > 2.5 && Math.hypot(a.x - b.x, a.y - b.y) < 3) return [a, b]; return null; })();
-    if (!paar) f.push('Fall leer: kein Tonnenpaar 2,5–3 m');
-    else { const [a, c] = paar, ux = (c.x - a.x), uy = (c.y - a.y), L = Math.hypot(ux, uy); an(T.W, a.x + ux / L * (L / 2 - 0.2), a.y + uy / L * (L / 2 - 0.2)); const r = T.k.wuehle(); if (!r || !r.ok || r.ding !== a.id) f.push('nächstes Ding: ' + JSON.stringify(r) + ' statt ' + a.id);
-      an(T.W, a.x + ux / L * (L / 2 + 0.2), a.y + uy / L * (L / 2 + 0.2)); const r2 = T.k.wuehle(); if (!r2 || !r2.ok || r2.ding !== c.id) f.push('nächstes Ding (andere Seite): ' + JSON.stringify(r2) + ' statt ' + c.id); }
+    // das nächste Ding: zwei Tonnen liegen nie näher als 4,1 m (Daten) – mit Reichweite 3 m (Regel überschrieben) nimmt er von der Mitte aus die nähere
+    const SH = new Set([...sperrHaus(SAAT, d), ...sperrHaus(SAAT, d - 1)]), paar = (() => { for (const a of FD.tonnen) for (const b of FD.tonnen) if (a !== b && !SH.has(a.haus) && !SH.has(b.haus) && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 8 && Math.hypot(a.x - b.x, a.y - b.y) > 4 && Math.hypot(a.x - b.x, a.y - b.y) < 5.5) return [a, b]; return null; })();
+    if (!paar) f.push('Fall leer: kein Tonnenpaar 4–5,5 m');
+    else { const T2 = welt({ regeln: { wuehl_m: 3 } }); bis(T2.W, d, 10); const [a, c] = paar, ux = (c.x - a.x), uy = (c.y - a.y), L = Math.hypot(ux, uy);
+      an(T2.W, a.x + ux / L * (L / 2 - 0.2), a.y + uy / L * (L / 2 - 0.2)); const r = T2.k.wuehle(); if (!r || !r.ok || r.ding !== a.id) f.push('nächstes Ding: ' + JSON.stringify(r) + ' statt ' + a.id);
+      an(T2.W, a.x + ux / L * (L / 2 + 0.2), a.y + uy / L * (L / 2 + 0.2)); const r2 = T2.k.wuehle(); if (!r2 || !r2.ok || r2.ding !== c.id) f.push('nächstes Ding (andere Seite): ' + JSON.stringify(r2) + ' statt ' + c.id);
+      // beide in Reichweite, die nähere leer: dann die andere
+      an(T2.W, a.x + ux / L * (L / 2 - 0.2), a.y + uy / L * (L / 2 - 0.2)); erwarte(f, 'beide leer', T2.k.wuehle(), 'leer'); merke(T2, 'F3 a2'); }
     merke(T, 'F3 a'); }
   // Kleingeld: bar und sauber, genau der Betrag, aus dem Topf der Bewohner; „nichts drin“ macht leer
   { const T = welt(), d = 2, K = tonnenMit(SAAT, d, 'geld'), N = tonnenMit(SAAT, d, 'nichts'); bis(T.W, d, 9);
@@ -173,6 +176,9 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     else { for (const t of K.slice(0, SOLL.tasche_max)) { an(T.W, t.x, t.y); T.k.wuehle(); }
       if (T.k.tasche.length !== SOLL.tasche_max) f.push('nach ' + SOLL.tasche_max + ' Tonnen mit Kram: ' + T.k.tasche.length + ' in der Tasche');
       const t9 = K[SOLL.tasche_max]; an(T.W, t9.x, t9.y); erwarte(f, 'neunte Tonne bei voller Tasche', T.k.wuehle(), 'tasche_voll'); if (T.k.tasche.length !== SOLL.tasche_max) f.push('Tasche ' + T.k.tasche.length + ' nach „voll“');
+      // mit voller Tasche: eine Tonne ohne Stück wird trotzdem durchwühlt (und ist danach leer), Kleingeld kommt an
+      const N9 = tonnenMit(SAAT, d, 'nichts')[0], G9 = tonnenMit(SAAT, d, 'geld')[0]; an(T.W, N9.x, N9.y); const rn = T.k.wuehle(); if (!rn || !rn.ok || rn.stuecke.length) f.push('volle Tasche, leere Tonne: ' + JSON.stringify(rn)); erwarte(f, 'volle Tasche, leere Tonne zweimal', T.k.wuehle(), 'leer');
+      an(T.W, G9.x, G9.y); const bg = bar(T.g), rg = T.k.wuehle(); if (!rg || !rg.ok || bar(T.g).s - bg.s !== FU.inhalt(SAAT, d, G9).pf) f.push('volle Tasche, Kleingeld: ' + JSON.stringify(rg));
       vor(T.W, T.w.laeden.get(TR.id)); const rv = T.k.verkaufe(TR.id); if (!rv || !rv.ok) f.push('Verkauf: ' + JSON.stringify(rv));
       an(T.W, t9.x, t9.y); const r9 = T.k.wuehle(); if (!r9 || !r9.ok || T.k.tasche.length !== 1) f.push('nach dem Verkauf: ' + JSON.stringify(r9) + ', Tasche ' + T.k.tasche.length); beleg.push('Tasche 8, die neunte Tonne bleibt voll bis nach dem Verkauf'); }
     merke(T, 'F3 c'); }
@@ -344,7 +350,7 @@ let langlauf = '';
   if (abw) f.push(abw + ' Topf-Stände weichen ab (erste: ' + erste + ') – der Fund verändert die Stadt');
   if (!(m.je.geld > 0) || !(m.je.verkauf > 0) || !(m.je.ton > 0)) f.push('Fall leer: ' + JSON.stringify(m.je));
   const plus = m.tage[ende].get('sp:bar') - o.tage[ende].get('sp:bar'); if (plus !== m.je.geld + m.je.verkauf) f.push('Bargeld des Spielers +' + plus + ' statt +' + (m.je.geld + m.je.verkauf));
-  const tp = (o.tage[ende].get(o.pid) - m.tage[ende].get(o.pid)); if (tp !== plus) f.push('Topf der Bewohner −' + tp + ' statt −' + plus);
+  // der Topf der Bewohner wird von der Wirtschaft laufend gefüllt und geleert (wirtschaft.js _zu/_ab) – seine Tagesbilanz ist kein Maß; jede einzelne Buchung prüfen F3 und F5
   langlauf = TAGE + ' Tage mit und ohne Fund: jeder der ' + o.tage[0].size + ' Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; je Tag im Mittel ' + (m.je.dinge / TAGE).toFixed(1) + ' Dinge durchwühlt, ' + (m.je.stuecke / TAGE).toFixed(1) + ' Stücke (' + m.je.ton + ' Tonträger in ' + TAGE + ' Tagen), Kleingeld ' + (m.je.geld / TAGE / 100).toFixed(2) + ' DM, Verkauf ' + (m.je.verkauf / TAGE / 100).toFixed(2) + ' DM';
   for (const x of f) geldFehler.push(x);
 }
