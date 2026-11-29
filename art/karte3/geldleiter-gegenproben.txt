@@ -1,0 +1,9 @@
+GRÜN GL2 sauberer Lohn ohne Deckel × 200 – rot: GL1:musik:geld GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden
+rot GL4 Beute × 20 – rot: GL1:musik:geld GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:faktor GL4:amort_mietshaus GL4:amort_laden
+rot GL5 Pfand aus dem Nichts – rot: GL1:musik:geld GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden GL5:pfand:pruefe
+rot GL1 Telefon zahlt sauber – rot: GL1:musik:geld GL1:telefon:klasse GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden
+rot GL1 Pfand bringt nichts – rot: GL1:pfand:geld GL1:musik:geld GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden
+rot Prüfer V2 Tagelohn aus dem Nichts – rot: GL1:musik:geld GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden GL5:tagelohn:neu
+rot Prüfer V4 Kurier immer zu spät – rot: GL1:musik:geld GL1:telefon:geld GL1:telefon:klasse GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden
+rot Prüfer V5 Festnahmen nicht gezählt – rot: GL1:musik:geld GL2:telefon:risiko GL2:festnahme GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden
+GEGENPROBEN: 7 von 8 (unveränderter Kern --kurz rot: GL1:musik:geld GL2:telefon:risiko GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:amort_mietshaus GL4:amort_laden)

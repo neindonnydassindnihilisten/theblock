@@ -1,0 +1,5 @@
+Nachlauf Gegenprobe der Geld-Leiter (29.11.2026, 16:31, --kurz): „GL2 sauberer Lohn ohne Deckel × 2000“ (× 200 blieb im vollen Lauf ohne neue rote Stelle)
+ROT: GL1:musik:geld GL2:schneller GL3:laden GL3:wohnung GL3:labor GL3:mietshaus GL4:arbeit:vorn GL4:faktor GL4:amort_mietshaus GL4:amort_laden
+ERGEBNIS: 1 von 5 Prüfungen (522 s)
+neu rot gegenüber dem unveränderten Kern: GL2:schneller GL4:arbeit:vorn GL4:faktor → erkannt
+GEGENPROBEN gesamt: 8 von 8 (7 im vollen Lauf art/karte3/geldleiter-gegenproben.txt, 1 hier)
