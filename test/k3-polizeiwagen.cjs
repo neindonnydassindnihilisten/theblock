@@ -1,0 +1,322 @@
+// THE BLOCK – Prüfung „Polizeiwagen“ (Spur B, Paket B5; Ausbau-Lauf B 7, 29.11.2026, Auftrag 2026-11-29-0112-ausbau-b; Bauzettel docs/plan/bauzettel-polizeiwagen-ab.md).
+// Vor dem Kern geschrieben (Regel 14, F27, F73); Ausgangswert: art/karte3/ausbau-b/b5-ausgangswert.txt.
+// Gesamtwelt mit den Daten der Probe-Spieldatei der Spur (F58, F75): Verkehr, Läufer, NPC I/II, Polizei I/II, Verkehr ↔ Leute (B4), Polizeiwagen (B5) – gebaut mit gesamt.js wie das Spiel.
+// Ein Beobachter läuft in jeder Runde jeder Welt mit (P1–P8, P14); dazu Szenen (P9–P12, P15) und P13 Unberührt. Sollwerte nur aus der eigenen Tabelle SOLL (F66);
+// Sicht in eigener Rechnung (wie der Motor in der Schulter-Sicht: rundum 60 m, Kegel ± 60° bis 240 m), Umriss des Wagens wie verkehr.js (Punkte auf den Längsseiten).
+// Aufruf: node test/k3-polizeiwagen.cjs [--ohne-gegenproben] [--nur P1,P9]      intern: --kerne <ordner> --mutation
+'use strict';
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const ROOT = path.join(__dirname, '..');
+const A_ = process.argv, MUT = A_.includes('--mutation');
+const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
+const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
+const ALLE = ['P1 Erscheinen nur außer Sicht, und wenn möglich', 'P2 Lage der Einheit = Wagen', 'P3 Tempo wie die Einheit', 'P4 Blaulicht genau im Einsatz, Streife hält bei Rot',
+  'P5 Weg der Einheit, Einsatzfahrt kommt an', 'P6 Übergabe fern ohne Sprung', 'P7 Verschwinden nur außer Sicht', 'P8 Ein Wagen je Einheit, keine Waisen',
+  'P9 Stehen und wieder fahren, Versetzen', 'P10 Zugriff und Festnahme mit Wagen', 'P11 Unfall-Meldung: Streife fährt hin (B5b)', 'P12 Gleichlauf ohne Wagen, wiederholbar',
+  'P13 Unberührt: polizei.js, polizei2.js, npc.js, fuss.js, fahren.js, Motor; verkehr.js im Stand', 'P14 Langlauf: keine Stöße, keine Fahrt ohne Freigabe, keine Einheit ohne Spur', 'P15 Spielstart'];
+const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
+const log = MUT ? () => {} : console.log, erg = new Map(), beleg = {};
+function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); beleg[name] = (beleg[name] || []).concat(b); }
+log('=== Prüfung Polizeiwagen B5 (test/k3-polizeiwagen.cjs)' + (NUR ? ' – Teil-Lauf ' + NUR.join(',') : '') + ' ===');
+const AUSGANG = path.join(ROOT, 'art/karte3/ausbau-b/b5-ausgangswert.txt');
+let K3, V3, GS;
+try { K3 = require(path.join(DIR, 'fundament.js')); V3 = require(path.join(DIR, 'verkehr.js')); GS = require(path.join(DIR, 'gesamt.js')); }
+catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); process.exit(1); }
+if (!fs.existsSync(path.join(DIR, 'polizeiwagen.js'))) {
+  const z = ['Ausgangswert: src/k3/polizeiwagen.js fehlt', ...PRUEF.map(p => '  ✗ ' + p + ' – Kern fehlt'), 'ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern fehlt'];
+  console.log(z.join('\n')); if (!MUT && !NUR && !fs.existsSync(AUSGANG)) fs.writeFileSync(AUSGANG, z.join('\n') + '\n'); process.exit(1);
+}
+let PW; try { PW = require(path.join(DIR, 'polizeiwagen.js')); } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); process.exit(1); }
+
+// ---------- Sollwerte (eigene Tabelle, F66; Zahlen: Bauzettel Abschnitt 2, Wahlen W34–W37) ----------
+const SOLL = {
+  erz_m: 255, weg_m: 260, halten_s: 60, laenge: { streife: 4.8, sperre: 4.8, sek: 5.5 },
+  v_streife: 8, v_einsatz_mal: 1.2, v_einsatz_max: 17, v_rand: 0.1, v_gnade_s: 5,
+  lage_m: 0.01, d_m: 1.0, sprung_m: 5, weiter_s: 2, weiter_m: 0.5, waise_runden: 30, folge_runden: 3,
+  geist_anteil: 0.01, geist_m: 240, brems: 2.5, halt_rand_m: 5, steht_s: 60, los_s: 6,
+  unfall_bleib_s: 1200, unfall_warte_s: 1800, unfall_m: 15, unfall_rand_s: 60,
+  start_s: 2, festnahme_s: 300
+};
+const SPIELSEK = 30, RUNDEN = 30;
+// Sicht wie der Motor (Schulter-Sicht): rundum 60 m, Kegel ± 60° (1,05 rad) bis 240 m – eigene Rechnung
+function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
+// Umriss eines Kastens (Mitte, Richtung, Länge, Breite): Punkte auf beiden Längsseiten höchstens 1 m auseinander, Ecken dabei
+function umriss(x, y, w, L, B) { const c = Math.cos(w), s = Math.sin(w), n = Math.max(1, Math.ceil(L)), P = []; for (let i = 0; i <= n; i++) { const t = -L / 2 + L * i / n; for (const q of [-B / 2, B / 2]) P.push({ x: x + c * t - s * q, y: y + s * t + c * q }); } return P; }
+function wagenImBlick(V, a, sp, si) { const k = V.koerper(a), B = a.l > 6 ? 2.4 : 1.75; return umriss(k.x, k.y, k.a, a.l, B).some(p => (si || sicht)(p, sp)); }
+
+// ---------- Daten und Welt ----------
+const PROBE = path.join(ROOT, 'dist/der-block-karte3-probe-b.html');
+const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('const D={') + 8; let t = 0, inS = false, esc = false;
+  for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
+    if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
+const D0 = JSON.parse(DSTR);
+const ORT = n => { const o = D0.orte.find(q => q.n === n); if (!o) throw new Error('Sprungpunkt fehlt: ' + n); return { x: o.x, y: o.z, blick: o.blick || 0 }; };
+const lade = n => require(path.join(DIR, n + '.js'));
+const MOD = () => ({ K3, G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3, FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'), P3: lade('polizei'), P2: lade('polizei2'),
+  OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn'), WT: lade('wagentypen'), VL: lade('verkehrsleute'), PW });
+function welt(o = {}) {
+  const M = MOD(); if (o.ohne) M.PW = null;
+  const nur = ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen'];
+  const sp = Object.assign({ tempo: 0 }, o.ort || ORT('Test: Gesamt – Markt (alles zusammen, Messwerte)'));
+  const si = o.sichtbar || sicht;
+  const T = GS.baue(M, JSON.parse(DSTR), { saat: o.saat ?? 21, start: (o.stunde ?? 14) * 3600, nur, messen: false, dichte: o.dichte ?? 1, sichtbar: si, spieler: sp });
+  T.si = si; T.ev = []; T.W.ereignisse.hoere(e => T.ev.push({ art: e.art, nr: e.nr, t: T.W.uhr.t, x: e.x, y: e.y, d: e.daten || {} }));
+  return T;
+}
+const wagenVon = (V, u) => V.autos.filter(a => a.typ === 'polizei' && a.einheit === u.id);
+const tempoR = (V, r) => V.N.richtungen[r].tempo;
+// Lage eines Wagens als Lage auf Spur 0 seiner Richtung (Mitte des Wagens; im Bogen: Ende der Richtung, aus der er kommt) – Bauzettel W34
+function aufSpur0(P, V, a) { const s = V.seg.get(a.seg); if (s.art === 'spur') return { r: s.r, d: Math.max(0, a.d - a.l / 2) * P.RLEN[s.r] / s.L.l }; const b = V.N.boegen[s.b.id]; return { r: b.von[0], d: P.RLEN[b.von[0]] }; }
+const richtungVon = (V, a) => { const s = V.seg.get(a.seg); return s.art === 'spur' ? s.r : V.N.boegen[s.b.id].von[0]; };
+function einsatzFahrt(u, t) { return u.modus === 'einsatz' && u.zr !== null && u.zr !== undefined && (u.zustand === 'zugriff' || u.zustand === 'unfall' || (u.zustand === 'einsatz' && t >= u.ab)); }
+const faehrt = (u, t) => u.r !== null && u.zr !== null && u.zr !== undefined && ['streife', 'sucht', 'einsatz', 'zugriff', 'unfall'].includes(u.zustand) && !(u.zustand === 'einsatz' && t < u.ab);
+function fahndung(T, art, quelle) { const s = T.W.spieler, Tt = T.P.tat({ nr: 'pt' + T.W.runde + art, art, x: s.x, y: s.y, daten: {} }); T.P.meldung(Tt, quelle || 'zeuge', true, null); }
+
+// ---------- Beobachter (P1–P8, P14): läuft nach jeder Runde ----------
+function beobachter(T) {
+  const V = T.V, P = T.P, B = { f: {}, n: { erschienen: 0, entfernt: 0, einsatz_runden: 0, ankunft: 0, geist: 0, nah: 0, uebergaben: 0, rot_geprueft: 0, wagen_runden: 0 }, bekannt: new Set(), vorher: new Map(), sprung: false,
+    uebergabe: [], waise: new Map(), schnell: new Map(), unstimmig: new Map(), ohne: new Map(), stoss0: V.z.zusammenstoss, ofg0: V.z.ohne_freigabe, flag: new Map(), modus: new Map() };
+  const fehler = (k, s) => { (B.f[k] = B.f[k] || []); if (B.f[k].length < 6) B.f[k].push(s); };
+  // P7: jedes Entfernen eines Polizeiwagens außer Sicht (außer beim Sprung des Spielers)
+  const e0 = V.entferne.bind(V); V.entferne = (a, grund, si) => { if (a.typ === 'polizei' && !B.sprung && V.autos.includes(a)) { B.n.entfernt++; if (wagenImBlick(V, a, T.W.spieler, T.si)) fehler('P7', 'Wagen ' + a.nr + ' (' + a.einheit + ') im Blick entfernt (Grund ' + (grund || '–') + ', ' + Math.round(Math.hypot(V.koerper(a).x - T.W.spieler.x, V.koerper(a).y - T.W.spieler.y)) + ' m)'); } return e0(a, grund, si); };
+  B.runde = () => {
+    const t = T.W.uhr.t, r = T.W.runde, sp = T.W.spieler, E = new Map(P.einheiten.map(u => [u.id, u])), jetzt = new Map();
+    for (const a of V.autos) if (a.typ === 'polizei') {
+      if (!B.bekannt.has(a.nr)) { B.bekannt.add(a.nr); B.n.erschienen++; if (wagenImBlick(V, a, sp, T.si)) fehler('P1', 'Wagen ' + a.nr + ' (' + a.einheit + ') erscheint im Blick (' + Math.round(Math.hypot(V.koerper(a).x - sp.x, V.koerper(a).y - sp.y)) + ' m)'); }
+      const u = E.get(a.einheit); if (u) { if (jetzt.has(u.id)) fehler('P8', 'zwei Wagen für ' + u.id); jetzt.set(u.id, a); B.waise.delete(a.nr); }
+      else { const n = wagenImBlick(V, a, sp, T.si) ? 0 : (B.waise.get(a.nr) || 0) + 1; B.waise.set(a.nr, n); if (n > SOLL.waise_runden) { fehler('P8', 'Wagen ' + a.nr + ' ohne Einheit (' + a.einheit + ') außer Sicht seit ' + n + ' Runden'); B.waise.set(a.nr, -1e9); } }
+    }
+    for (const u of P.einheiten) {
+      const a = jetzt.get(u.id), q = P.lage(u);
+      if (a) {
+        B.n.wagen_runden++;
+        // P2 Lage
+        const k = V.koerper(a); if (!q || Math.hypot(q.x - k.x, q.y - k.y) > SOLL.lage_m) fehler('P2', u.id + ': Lage ' + (q ? Math.hypot(q.x - k.x, q.y - k.y).toFixed(2) + ' m' : 'null') + ' neben dem Wagen');
+        const s0 = aufSpur0(P, V, a); if (u.r !== s0.r || Math.abs(u.d - s0.d) > SOLL.d_m) fehler('P2', u.id + ': r/d ' + u.r + '/' + (+u.d).toFixed(1) + ' statt ' + s0.r + '/' + s0.d.toFixed(1));
+        // P3 Tempo: höchstens wie die Einheit (nach einem Wechsel zu langsamer SOLL.v_gnade_s Zeit zum Bremsen)
+        const ein = einsatzFahrt(u, t), rr = richtungVon(V, a), grenze = ein ? Math.min(SOLL.v_einsatz_max, SOLL.v_einsatz_mal * tempoR(V, rr)) : Math.min(SOLL.v_streife, tempoR(V, rr));
+        const z = a.v > grenze + SOLL.v_rand ? (B.schnell.get(u.id) || 0) + 1 : 0; B.schnell.set(u.id, z); if (z === SOLL.v_gnade_s * RUNDEN) fehler('P3', u.id + ': ' + a.v.toFixed(1) + ' m/s über ' + grenze.toFixed(1) + ' seit ' + SOLL.v_gnade_s + ' s (' + u.zustand + ')');
+        // P4 Blaulicht (eine Runde Versatz erlaubt)
+        if (!!a.einsatz !== ein) { const n = (B.flag.get(u.id) || 0) + 1; B.flag.set(u.id, n); if (n === 2) fehler('P4', u.id + ': einsatz=' + !!a.einsatz + ', Einheit ' + u.zustand + '/' + u.modus); } else B.flag.set(u.id, 0);
+        if (a.einsatz) B.n.einsatz_runden++;
+        const vor = B.vorher.get(a.nr), sg = V.seg.get(a.seg);
+        if (vor && vor.seg !== a.seg && sg.art === 'bogen') { B.n.rot_geprueft++; if (!vor.einsatz && V.licht(sg.b.id) === 'rot' && vor.licht === 'rot') fehler('P4', u.id + ': ohne Blaulicht bei Rot in den Knoten (Bogen ' + sg.b.id + ')'); }
+        // P5 Weg: der nächste Bogen des Wagens führt in die nächste Richtung der Einheit
+        if (u.zr !== null && u.zr !== undefined && faehrt(u, t)) {
+          let ok = true; const nx = sg.art === 'bogen' ? V.N.boegen[sg.b.id].nach[0] : a.frei !== null && a.frei !== undefined ? V.N.boegen[a.frei].nach[0] : a.weg.length ? V.N.boegen[a.weg[0]].nach[0] : null;
+          if (u.weg.length) ok = nx === u.weg[0]; else ok = sg.art === 'spur' && sg.r === u.zr;
+          const n = ok ? 0 : (B.unstimmig.get(u.id) || 0) + 1; B.unstimmig.set(u.id, n); if (n === SOLL.folge_runden + 1) fehler('P5', u.id + ': Wagen will nach ' + nx + ', Einheit nach ' + (u.weg[0] ?? u.zr) + ' (' + u.zustand + ')');
+        }
+        const m0 = B.modus.get(u.id); if (m0 && m0.z === 'einsatz' && m0.wagen && (u.zustand === 'sucht' || u.zustand === 'steht')) B.n.ankunft++;
+      } else {
+        // P1 Geist: fahrende Einheit ohne Wagen, ihr Punkt im Blick, bis 240 m; und außer Sicht bis 240 m ohne Wagen höchstens halten_s
+        if (q && faehrt(u, t)) { const d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d <= SOLL.geist_m) { B.n.nah++; if ((T.si)(q, sp)) { B.n.geist++; B.ohne.set(u.id, 0); } else { const n = (B.ohne.get(u.id) || 0) + 1; B.ohne.set(u.id, n); if (n === (SOLL.halten_s + 1) * RUNDEN) fehler('P1', u.id + ': ' + Math.round(d) + ' m außer Sicht ohne Wagen seit ' + (SOLL.halten_s + 1) + ' s'); } } else B.ohne.set(u.id, 0); }
+        // P6 Übergabe: der Wagen ist fort – Lage springt höchstens 5 m, die Einheit fährt weiter
+        const w = B.vorher.get('u' + u.id); if (w && !B.sprung) { B.n.uebergaben++; if (!q || Math.hypot(q.x - w.k.x, q.y - w.k.y) > SOLL.sprung_m) fehler('P6', u.id + ': Lage springt ' + (q ? Math.hypot(q.x - w.k.x, q.y - w.k.y).toFixed(1) : 'null') + ' m beim Übergang fern');
+          if (u.r !== null && !(Number.isInteger(u.r) && u.r >= 0 && u.r < P.RLEN.length)) fehler('P6', u.id + ': r ungültig ' + u.r);
+          if (q) B.uebergabe.push({ u, q: { x: q.x, y: q.y }, r0: r }); }
+      }
+      if (u.r !== null && u.r !== undefined && !(Number.isInteger(u.r) && u.r >= 0 && u.r < P.RLEN.length)) fehler('P14', u.id + ': r ungültig ' + u.r);
+      B.modus.set(u.id, { z: u.zustand, wagen: !!a });
+    }
+    for (const x of B.uebergabe.splice(0)) { if (r - x.r0 < SOLL.weiter_s * RUNDEN) { B.uebergabe.push(x); continue; } if (!P.einheiten.includes(x.u) || jetzt.has(x.u.id)) continue; const u = x.u, q = P.lage(u); if (faehrt(u, t) && q && Math.hypot(q.x - x.q.x, q.y - x.q.y) < SOLL.weiter_m) fehler('P6', u.id + ': fährt nach dem Übergang fern nicht weiter (' + u.zustand + ')'); }
+    // Merken für die nächste Runde
+    B.vorher = new Map(); for (const a of V.autos) if (a.typ === 'polizei') { const sg = V.seg.get(a.seg), nb = sg.art === 'spur' && (a.frei ?? null) !== null ? a.frei : null; B.vorher.set(a.nr, { seg: a.seg, einsatz: !!a.einsatz, licht: nb !== null ? V.licht(nb) : null }); const u = E.get(a.einheit); if (u) B.vorher.set('u' + u.id, { k: V.koerper(a) }); }
+    // P14: Stöße mit Polizeiwagen, Fahrten ohne Freigabe, Einheit ohne Spur
+    if (V.z.zusammenstoss > B.stoss0) { const pol = new Set(V.autos.filter(a => a.typ === 'polizei').map(a => a.nr)); for (const x of (V.stoesse || []).slice(-(V.z.zusammenstoss - B.stoss0))) if (pol.has(x.a[0]) || pol.has(x.b[0])) fehler('P14', 'Stoß mit Polizeiwagen ' + JSON.stringify([x.a[0], x.b[0]])); B.stoss0 = V.z.zusammenstoss; }
+    if (V.z.ohne_freigabe > B.ofg0) { fehler('P14', 'Fahrt ohne Freigabe (' + (V.z.ohne_freigabe - B.ofg0) + ')'); B.ofg0 = V.z.ohne_freigabe; }
+    const pz = P.pruefe(); if (pz.einheit_ohne_spur) fehler('P14', 'Einheit ohne Spur: ' + pz.einheit_ohne_spur);
+    B.sprung = false;
+  };
+  return B;
+}
+const lauf = (T, B, s, jede) => { const n = Math.round(s * RUNDEN); for (let k = 0; k < n; k++) { if (jede && jede(k) === false) return k; T.W.schritt(); if (B) B.runde(); } return n; };
+
+// ================= Langläufe (Beobachter: P1–P8, P14) =================
+const LANG = [
+  { ort: 'Test: Gesamt – Markt (alles zusammen, Messwerte)', saat: 21, stunde: 14, tat: [['raub_passant', 'zeuge']], s: 120 },
+  { ort: 'Test: Verkehr B – Hupen an der Ampel (Bahnhof)', saat: 22, stunde: 17, tat: [['ueberfall_laden', 'polizei']], s: 150 },
+  { ort: 'Test: Polizei II – Festnahme (Streife kommt)', saat: 23, stunde: 22, tat: [['ueberfall_laden', 'polizei'], ['ueberfall_laden', 'polizei']], s: 150 },
+  { ort: 'Test: Verkehr B – Wagentypen Hafen (Tag)', saat: 24, stunde: 9, tat: [['raub_passant', 'zeuge']], s: 120, drehen: true },
+  { ort: 'Test: Seitenstraße der Meile', saat: 25, stunde: 2, tat: [['ueberfall_laden', 'polizei']], s: 120, drehen: true },
+  { ort: 'Test: Bus – Bahnhof (Linien 2 und 3)', saat: 26, stunde: 12, tat: [], s: 120, drehen: true }
+];
+const GESAMT = { erschienen: 0, entfernt: 0, einsatz_runden: 0, ankunft: 0, geist: 0, nah: 0, uebergaben: 0, rot_geprueft: 0, wagen_runden: 0 }, FEHL = {}, ZEILEN = [];
+if (['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P14'].some(will)) {
+  for (const L of LANG) {
+    const T = welt({ ort: ORT(L.ort), saat: L.saat, stunde: L.stunde }), B = beobachter(T);
+    lauf(T, B, 3); for (const [art, q] of L.tat) fahndung(T, art, q);
+    lauf(T, B, L.s, k => { if (L.drehen) T.W.spieler.blick += 0.3 / RUNDEN; if (k === Math.round(L.s * RUNDEN / 2)) { B.sprung = true; T.sprung(); } });
+    for (const k of Object.keys(GESAMT)) GESAMT[k] += B.n[k]; for (const [k, l] of Object.entries(B.f)) FEHL[k] = (FEHL[k] || []).concat(l.map(x => L.ort.replace('Test: ', '') + ': ' + x));
+    ZEILEN.push(L.ort.replace('Test: ', '') + ' ' + L.stunde + ' Uhr: Wagen ' + B.n.erschienen + ', entfernt ' + B.n.entfernt + ', Einsatz-Runden ' + B.n.einsatz_runden + ', Ankünfte ' + B.n.ankunft + ', Übergaben fern ' + B.n.uebergaben + ', Stufe ' + T.P.fahndung.stufe + ', Festnahmen ' + (T.Q ? T.Q.z.festnahmen : '–'));
+  }
+  const G = GESAMT, anteil = G.nah ? G.geist / G.nah : 0;
+  const f1 = (FEHL.P1 || []).slice(); if (anteil > SOLL.geist_anteil) f1.push('Geist im Blick: ' + (100 * anteil).toFixed(2) + ' % der Einheits-Runden bis 240 m (Soll ≤ ' + 100 * SOLL.geist_anteil + ' %)'); if (!G.erschienen) f1.push('Fall leer: kein Polizeiwagen erschien');
+  pruef(P_('P1'), !f1.length, f1.length ? f1 : ['Wagen erschienen ' + G.erschienen + ', alle außer Sicht; Geist im Blick ' + (100 * anteil).toFixed(2) + ' % von ' + G.nah + ' Einheits-Runden bis 240 m', ...ZEILEN]);
+  const f2 = (FEHL.P2 || []).slice(); if (!G.wagen_runden) f2.push('Fall leer'); pruef(P_('P2'), !f2.length, f2.length ? f2 : ['Einheit = Wagen in ' + G.wagen_runden + ' Wagen-Runden']);
+  const f3 = (FEHL.P3 || []).slice(); if (!G.einsatz_runden) f3.push('Fall leer: keine Einsatzfahrt mit Wagen'); pruef(P_('P3'), !f3.length, f3.length ? f3 : ['nie schneller als die Einheit (' + G.wagen_runden + ' Wagen-Runden, davon ' + G.einsatz_runden + ' im Einsatz)']);
+  const f4 = (FEHL.P4 || []).slice(); if (!G.einsatz_runden) f4.push('Fall leer: kein Blaulicht'); if (!G.rot_geprueft) f4.push('Fall leer: kein Polizeiwagen fuhr in einen Knoten'); pruef(P_('P4'), !f4.length, f4.length ? f4 : ['Blaulicht genau im Einsatz; ' + G.rot_geprueft + ' Einfahrten in Knoten geprüft']);
+  const f5 = (FEHL.P5 || []).slice(); if (!G.ankunft) f5.push('Fall leer: keine Einsatzfahrt mit Wagen kam an'); pruef(P_('P5'), !f5.length, f5.length ? f5 : ['Wagen folgt dem Weg der Einheit; Ankünfte mit Wagen ' + G.ankunft]);
+  const f6 = (FEHL.P6 || []).slice(); if (!G.uebergaben) f6.push('Fall leer: keine Übergabe fern'); pruef(P_('P6'), !f6.length, f6.length ? f6 : ['Übergaben fern ' + G.uebergaben + ', Sprung ≤ ' + SOLL.sprung_m + ' m, fahren weiter']);
+  const f7 = (FEHL.P7 || []).slice(); if (!G.entfernt) f7.push('Fall leer: kein Polizeiwagen entfernt'); pruef(P_('P7'), !f7.length, f7.length ? f7 : ['entfernt ' + G.entfernt + ', alle außer Sicht']);
+  pruef(P_('P8'), !(FEHL.P8 || []).length, (FEHL.P8 || []).length ? FEHL.P8 : ['nie zwei Wagen je Einheit, keine Waise außer Sicht']);
+  pruef(P_('P14'), !(FEHL.P14 || []).length, (FEHL.P14 || []).length ? FEHL.P14 : ['keine Stöße mit Polizeiwagen, keine Fahrt ohne Freigabe, keine Einheit ohne Spur (' + LANG.length + ' Läufe)']);
+}
+
+// Hilfen für die Szenen: Punkt der Polizei auf dem Spurnetz in Abstand dist hinter dem Spieler (außer Sicht), auf einer Straße mit Tempo ≥ 8 m/s
+function punktHinter(T, dist) { const sp = T.W.spieler, P = T.P; for (const dd of [dist, dist + 20, dist - 20, dist + 40]) for (let w = 0; w < 6.28; w += 0.2) { const x = sp.x - Math.cos(sp.blick + w * 0.25 * (w > 3.14 ? -1 : 1)) * dd, y = sp.y - Math.sin(sp.blick + w * 0.25 * (w > 3.14 ? -1 : 1)) * dd, q = P.punkt_bei(x, y);
+  if (Math.abs(Math.hypot(q.x - sp.x, q.y - sp.y) - dd) < 15 && !T.si(q, sp) && T.V.N.richtungen[q.r].tempo >= 8 && q.d > 30 && q.d < P.RLEN[q.r] - 30) return q; } return null; }
+
+// ================= P9 Stehen und wieder fahren, Versetzen =================
+if (will('P9')) {
+  const f = [], t9 = [];
+  for (const [ort, saat] of [['Test: Verkehr B – Hupen an der Ampel (Bahnhof)', 31], ['Test: Gesamt – Markt (alles zusammen, Messwerte)', 32]]) {
+    const T = welt({ ort: ORT(ort), saat }), V = T.V, P = T.P; lauf(T, null, 1);
+    const q = punktHinter(T, 150); if (!q) { f.push(ort + ': Fall leer – kein Punkt hinter dem Spieler'); continue; }
+    const u = P.einheiten[0]; P.stelle(u, q.r, q.d); lauf(T, null, 1.5);
+    // Versetzen: die Einheit steht jetzt 150 m hinter dir – sie hat einen Wagen dort
+    let a = wagenVon(V, u)[0]; if (!a) { f.push(ort + ': nach dem Versetzen kein Wagen (' + u.zustand + ')'); continue; }
+    if (Math.hypot(V.koerper(a).x - q.x, V.koerper(a).y - q.y) > 12) f.push(ort + ': Wagen ' + Math.round(Math.hypot(V.koerper(a).x - q.x, V.koerper(a).y - q.y)) + ' m neben der Stelle');
+    let n = 0; lauf(T, null, 20, () => !(a.v > 4 && u.zustand === 'streife' && V.autos.includes(a)) || n++ > 1e9 ? undefined : false);
+    if (!(a.v > 4) || !V.autos.includes(a)) { f.push(ort + ': Fall leer – Wagen fährt nicht an (v ' + a.v.toFixed(1) + ')'); continue; }
+    const v0 = a.v, k0 = V.koerper(a); u.zustand = 'halt'; let weg = 0, kv = k0; lauf(T, null, 20, () => { const k = V.koerper(a); weg += Math.hypot(k.x - kv.x, k.y - kv.y); kv = k; });
+    if (!V.autos.includes(a)) { f.push(ort + ': Wagen beim Halten verschwunden'); continue; }
+    if (a.v > 0.1) f.push(ort + ': steht nach 20 s nicht (v ' + a.v.toFixed(2) + ')');
+    const soll = v0 * v0 / (2 * SOLL.brems) + SOLL.halt_rand_m; if (weg > soll) f.push(ort + ': hält nach ' + weg.toFixed(1) + ' m (Soll ≤ ' + soll.toFixed(1) + ' m aus ' + v0.toFixed(1) + ' m/s)');
+    const k1 = V.koerper(a); lauf(T, null, SOLL.steht_s); if (!V.autos.includes(a)) f.push(ort + ': stehender Wagen nach ' + SOLL.steht_s + ' s fort'); else if (Math.hypot(V.koerper(a).x - k1.x, V.koerper(a).y - k1.y) > 0.5) f.push(ort + ': stehender Wagen rollt');
+    u.zustand = 'streife'; lauf(T, null, SOLL.los_s); const k2 = V.koerper(a); if (!V.autos.includes(a) || Math.hypot(k2.x - k1.x, k2.y - k1.y) < 3) f.push(ort + ': fährt nach dem Halten nicht wieder');
+    t9.push(ort.replace('Test: ', '') + ': versetzt 150 m hinter dich → Wagen, hält aus ' + v0.toFixed(1) + ' m/s nach ' + weg.toFixed(1) + ' m (Soll ≤ ' + soll.toFixed(1) + '), steht ' + SOLL.steht_s + ' s, fährt wieder');
+  }
+  pruef(P_('P9'), !f.length, f.length ? f : t9);
+}
+
+// ================= P10 Zugriff und Festnahme mit Wagen =================
+if (will('P10')) {
+  const f = [], t10 = [];
+  const festnahme = (o) => { const T = welt(o); lauf(T, null, 2); fahndung(T, 'raub_passant', 'polizei'); let n = 0; lauf(T, null, SOLL.festnahme_s, k => { if (T.Q.z.festnahmen) { n = k; return false; } }); return { T, ok: T.Q.z.festnahmen > 0, s: n / RUNDEN }; };
+  let mit = 0, ohne = 0;
+  for (const saat of [41, 42, 43]) {
+    const o = { ort: ORT('Test: Polizei II – Festnahme (Streife kommt)'), saat, stunde: 14 }, a = festnahme(o), b = festnahme(Object.assign({}, o, { ohne: true }));
+    if (a.ok) mit++; if (b.ok) ohne++; if (b.ok && !a.ok) f.push('saat ' + saat + ': ohne Kern festgenommen nach ' + b.s.toFixed(0) + ' s, mit Kern nicht in ' + SOLL.festnahme_s + ' s');
+    const wa = a.T.V.autos.some(x => x.typ === 'polizei') || a.T.PW && a.T.PW.z && a.T.PW.z.erschienen > 0;
+    t10.push('saat ' + saat + ': mit Kern ' + (a.ok ? a.s.toFixed(0) + ' s' : 'nein') + (wa ? ' (mit Wagen)' : ' (ohne Wagen!)') + ', ohne Kern ' + (b.ok ? b.s.toFixed(0) + ' s' : 'nein'));
+    if (a.ok && !wa) f.push('saat ' + saat + ': Fall leer – Festnahme ohne Polizeiwagen');
+  }
+  if (mit < 2) f.push('Fall leer: nur ' + mit + ' von 3 Festnahmen mit Kern');
+  // Ziel hinter dem Wagen (Polizei II „kurz“): Sicht ausgeschaltet, damit der Wagen 25 m vor dir stehen darf; er fährt nicht rückwärts, kommt aber
+  { const T = welt({ ort: ORT('Test: Polizei II – Festnahme (Streife kommt)'), saat: 44, sichtbar: () => false }), V = T.V, P = T.P; lauf(T, null, 1);
+    const sp = T.W.spieler, q = P.punkt_bei(sp.x, sp.y), u = P.einheiten[0]; P.stelle(u, q.r, Math.min(P.RLEN[q.r] - 1, q.d + 25), { halt: true }); lauf(T, null, 1);
+    const a = wagenVon(V, u)[0]; if (!a) f.push('kurz: Fall leer – kein Wagen am Platz');
+    else { u.zustand = 'streife'; fahndung(T, 'raub_passant', 'polizei'); let rueck = 0, dmin = Infinity, d0 = null, s_ = 0; const vor = new Map();
+      lauf(T, null, 180, k => { if (T.Q.z.festnahmen) return false; const b = wagenVon(V, u)[0]; if (b) { const sg = V.seg.get(b.seg), p = vor.get(b.nr); if (p && p.seg === b.seg && b.d < p.d - 0.01) rueck++; vor.set(b.nr, { seg: b.seg, d: b.d }); }
+        if (u.kurz !== null && u.kurz !== undefined) s_++; });
+      if (rueck) f.push('kurz: Wagen fährt ' + rueck + '-mal rückwärts'); if (!T.Q.z.festnahmen) f.push('kurz: keine Festnahme in 180 s (Zugriff ' + T.Q.z.zugriffe + ', kurz ' + s_ + ' Runden)');
+      t10.push('Ziel hinter dem Wagen: ' + (T.Q.z.festnahmen ? 'festgenommen' : 'nein') + ', rückwärts ' + rueck + ', Runden mit „kurz“ ' + s_); }
+  }
+  pruef(P_('P10'), !f.length, f.length ? f : t10);
+}
+
+// ================= P11 Unfall-Meldung (B5b) =================
+if (will('P11')) {
+  const f = [], t11 = [];
+  const melde = (T, x, y) => { const nr = T.W.ereignisse.melde('unfall', { x, y, reichweite: 60, dauer: 60, von: 'test', daten: { wer: 'verkehr', autos: [] } }); T.W.ereignisse.melde('unfall_meldung', { x: x + 30, y, reichweite: 0, dauer: 1800, von: 'test', daten: { ereignis: nr, art: 'unfall', nr: 1 } }); return nr; };
+  // (a) die nach Fahrzeit nächste freie Streife fährt hin, mit Blaulicht, steht 20 Spielminuten, dann wieder Streife; keine Fahndung
+  for (const [ort, saat] of [['Test: Gesamt – Markt (alles zusammen, Messwerte)', 51], ['Test: Verkehr B – Hupen an der Ampel (Bahnhof)', 52]]) {
+    const T = welt({ ort: ORT(ort), saat }), V = T.V, P = T.P; lauf(T, null, 2);
+    const q = punktHinter(T, 120) || P.punkt_bei(T.W.spieler.x + 80, T.W.spieler.y), X = { x: q.x, y: q.y }, zp = P.punkt_bei(X.x, X.y);
+    const kosten = P.einheiten.filter(u => u.art === 'streife' && u.zustand === 'streife' && u.r !== null).map(u => [P.plane(Object.assign({}, u, { weg: [] }), zp.r, zp.d, 'einsatz'), u]).filter(x => x[0] !== null).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1));
+    melde(T, X.x, X.y); lauf(T, null, 0.2);
+    const u = P.einheiten.find(e => e.zustand === 'unfall');
+    if (!u) { f.push(ort + ': keine Streife fährt zum Unfall'); continue; }
+    if (kosten.length && u !== kosten[0][1]) f.push(ort + ': ' + u.id + ' fährt, nächste nach Fahrzeit wäre ' + kosten[0][1].id);
+    let blau = 0, an = null, ende = null, stufe = 0; const zu = (kosten[0] ? kosten[0][0] : 600) * 1.5 + SOLL.unfall_rand_s;
+    lauf(T, null, zu + SOLL.unfall_bleib_s / SPIELSEK + 20, k => { const a = wagenVon(V, u)[0]; if (a && a.einsatz) blau++; stufe = Math.max(stufe, P.fahndung.stufe); const p = P.lage(u);
+      if (an === null && u.zustand === 'unfall' && p && Math.hypot(p.x - zp.x, p.y - zp.y) <= SOLL.unfall_m && (!a || a.v < 0.1)) an = T.W.uhr.t;
+      if (an !== null && ende === null && u.zustand !== 'unfall') { ende = T.W.uhr.t; return false; } });
+    if (an === null) f.push(ort + ': ' + u.id + ' kommt nicht an (in ' + zu.toFixed(0) + ' s; ' + u.zustand + ')');
+    else if (ende === null) f.push(ort + ': ' + u.id + ' bleibt am Unfall');
+    else if (Math.abs(ende - an - SOLL.unfall_bleib_s) > 2 * SPIELSEK) f.push(ort + ': steht ' + ((ende - an) / 60).toFixed(1) + ' Spielminuten (Soll ' + SOLL.unfall_bleib_s / 60 + ')');
+    if (ende !== null && u.zustand !== 'streife') f.push(ort + ': danach ' + u.zustand + ' statt streife');
+    if (stufe || P.fahndung.punkte) f.push(ort + ': Fahndung aus dem Unfall (Stufe ' + stufe + ')');
+    const mitWagen = blau > 0; t11.push(ort.replace('Test: ', '') + ': ' + u.id + ' (nächste nach Fahrzeit) ' + (an !== null ? 'kommt an nach ' + ((an - T.W.uhr.t + (ende !== null ? T.W.uhr.t - ende : 0)) / 60 + 0).toFixed(0) : 'nicht') + (mitWagen ? ', mit Blaulicht ' + (blau / RUNDEN).toFixed(0) + ' s' : ', ohne Wagen') + ', steht ' + (ende !== null && an !== null ? ((ende - an) / 60).toFixed(1) : '–') + ' Spielminuten');
+  }
+  if (!t11.some(x => /mit Blaulicht/.test(x))) f.push('Fall leer: keine Unfall-Fahrt mit Wagen und Blaulicht');
+  // (b) keine Streife frei: die Meldung wartet; wird eine frei, fährt sie; (c) nach 30 Spielminuten verfällt die Meldung
+  { const T = welt({ saat: 53 }), P = T.P; lauf(T, null, 1); for (const u of P.einheiten) u.zustand = 'halt';
+    const sp = T.W.spieler; melde(T, sp.x + 60, sp.y); lauf(T, null, 10); if (P.einheiten.some(u => u.zustand === 'unfall')) f.push('wartet: Streife im Halt fährt doch');
+    P.einheiten[1].zustand = 'streife'; lauf(T, null, 2); if (P.einheiten[1].zustand !== 'unfall') f.push('wartet: frei gewordene Streife fährt nicht (' + P.einheiten[1].zustand + ')');
+    const T2 = welt({ saat: 54 }), P2 = T2.P; lauf(T2, null, 1); for (const u of P2.einheiten) u.zustand = 'halt'; melde(T2, T2.W.spieler.x + 60, T2.W.spieler.y);
+    lauf(T2, null, SOLL.unfall_warte_s / SPIELSEK + 5); P2.einheiten[1].zustand = 'streife'; lauf(T2, null, 2); if (P2.einheiten[1].zustand === 'unfall') f.push('verfällt: Meldung nach ' + (SOLL.unfall_warte_s / 60 + 2.5) + ' Spielminuten noch bedient');
+    t11.push('ohne freie Streife wartet die Meldung und wird bedient, sobald eine frei ist; nach ' + SOLL.unfall_warte_s / 60 + ' Spielminuten verfällt sie'); }
+  pruef(P_('P11'), !f.length, f.length ? f : t11);
+}
+
+// ================= P12 Gleichlauf ohne Wagen, wiederholbar =================
+if (will('P12')) {
+  const f = [], t12 = [];
+  const hash = T => { let h = 0x811C9DC5; const m = v => { h = Math.imul(h ^ (Math.round(v * 1000) | 0), 0x01000193) >>> 0; }; for (const v of T.P.zustand()) m(v); for (const u of T.P.einheiten) { m(u.d); m(u.r ?? -1); }
+    for (const a of T.V.autos) { m(a.nr); m(a.d); m(a.v); } for (const x of T.F.leute) { m(x.nr); m(x.s); } return h; };
+  // Spieler am Rand der Stadt (weit weg von den Streifen): bis zum ersten Polizeiwagen gleich wie ohne Kern
+  let gleich = 0, erst = null;
+  { const o = { ort: ORT('Test: Seitenstraße der Meile'), saat: 61 }, A = welt(o), Bw = welt(Object.assign({}, o, { ohne: true }));
+    for (let k = 0; k < 120 * RUNDEN; k++) { A.W.schritt(); Bw.W.schritt(); if (A.V.autos.some(a => a.typ === 'polizei')) { erst = k; break; } if (hash(A) !== hash(Bw)) { f.push('Runde ' + k + ': ohne Polizeiwagen anders als ohne Kern'); break; } gleich++; } }
+  if (gleich < 300) f.push('Fall leer: nur ' + gleich + ' Runden ohne Polizeiwagen');
+  t12.push(gleich + ' Runden gleich wie ohne Kern' + (erst !== null ? ' (erster Polizeiwagen in Runde ' + erst + ')' : ''));
+  { const o = { ort: ORT('Test: Polizei II – Festnahme (Streife kommt)'), saat: 62 }, A = welt(o), B2 = welt(o); for (const T of [A, B2]) { lauf(T, null, 2); fahndung(T, 'ueberfall_laden', 'polizei'); lauf(T, null, 40); }
+    const pa = A.W.pruefsumme(), pb = B2.W.pruefsumme(), wa = A.V.autos.filter(a => a.typ === 'polizei').length; if (pa !== pb) f.push('zwei Läufe verschieden: ' + pa + ' / ' + pb); if (!wa && !(A.PW && A.PW.z && A.PW.z.erschienen)) f.push('Fall leer: kein Polizeiwagen im Wiederholungslauf');
+    t12.push('zwei Läufe mit Fahndung gleich (Prüfsumme ' + pa + ', Polizeiwagen jetzt ' + wa + ')'); }
+  pruef(P_('P12'), !f.length, f.length ? f : t12);
+}
+
+// ================= P13 Unberührt =================
+if (will('P13')) {
+  const f = [], crypto = require('crypto'), sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
+  const STAND_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/k3-stand-b.json'), 'utf8'));
+  // Prüfsummen als Zahl, nicht als Commit (F78); npc, fuss, polizei, fahren, npc2, Motor wie in k3-verkehrsleute R7 (Stand 2aed1bf), polizei2.js Stand fc6f61a (29.11., 01:07)
+  const SHA = { 'src/k3/npc.js': '544490488bfcbbc8b83f52ada5cb22f512372c38', 'src/k3/fuss.js': 'c8f4f3729e1923b6c68bbbbfb9d23b3513dbb4a8', 'src/k3/polizei.js': 'e919e5afa62469149576e01684e65e407ba95f77',
+    'src/k3/fahren.js': '9cdb3bd8afc8222ec7219df72c096a4c6b0b4c96', 'src/k3/npc2.js': 'd409eedc0629fca1dc7b73dcdbe4fbb2d05b82e0', 'tools/welt_motor.html': 'a933aeda99ab156f896248957b1170853621c544',
+    'src/k3/polizei2.js': '355ffa61b8546734affdc08a336c404b5dc07f8a' };
+  for (const [d, h] of Object.entries(SHA)) if (sha(d) !== h) f.push(d + ' geändert');
+  if (!STAND_B['src/k3/verkehr.js'] || STAND_B['src/k3/verkehr.js'].sha1 !== sha('src/k3/verkehr.js')) f.push('src/k3/verkehr.js nicht im Stand der Spur');
+  pruef(P_('P13'), !f.length, f.length ? f : ['polizei.js, polizei2.js, npc.js, npc2.js, fuss.js, fahren.js, Motor unverändert; verkehr.js wie test/k3-stand-b.json']);
+}
+
+// ================= P15 Spielstart =================
+if (will('P15')) {
+  const f = [], t15 = []; let mit = 0, alle = 0;
+  for (const saat of [71, 72, 73]) {
+    const T = welt({ saat }), V = T.V, P = T.P; T.W.schritt();
+    // der Spieler steht 150 m vor der ersten Streife und schaut von ihr weg (der Spielstart mit einer Einheit in der Nähe)
+    const u = P.einheiten[saat % P.einheiten.length], q = P.lage(u); T.W.spieler.x = q.x + 150; T.W.spieler.y = q.y; T.W.spieler.blick = 0;
+    lauf(T, null, SOLL.start_s); alle++;
+    const a = wagenVon(V, u)[0], q2 = P.lage(u), d = Math.hypot(q2.x - T.W.spieler.x, q2.y - T.W.spieler.y);
+    if (a) mit++; else if (d <= SOLL.erz_m - 10 && !T.si(q2, T.W.spieler) && !(T.PW && T.PW.wartet && T.PW.wartet(u))) f.push('saat ' + saat + ': ' + u.id + ' ' + Math.round(d) + ' m außer Sicht, nach ' + SOLL.start_s + ' s ohne Wagen');
+    t15.push('saat ' + saat + ': ' + u.id + (a ? ' hat einen Wagen' : ' ohne Wagen') + ' (' + Math.round(d) + ' m)');
+  }
+  if (!mit) f.push('Fall leer: keine Einheit bekam beim Start einen Wagen');
+  pruef(P_('P15'), !f.length, f.length ? f : t15);
+}
+
+// ---------- Ergebnis ----------
+let ok = 0; for (const p of PRUEF) { const g = erg.get(p) === true; if (g) ok++; log('  ' + (g ? '✔' : '✗') + ' ' + p + ' – ' + (beleg[p] || ['nicht gelaufen']).join(' · ')); }
+const rot = PRUEF.filter(p => erg.get(p) !== true).map(p => p.split(' ')[0]);
+if (MUT) { console.log('ROT: ' + rot.join(',')); process.exit(0); }
+log('ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen');
+if (OHNE) process.exit(ok === PRUEF.length ? 0 : 1);
+// Gegenproben (test/k3-polizeiwagen-mutationen.cjs): je Zeile eine Kopie von src/k3 mit einer verfälschten Stelle; muss in den genannten Prüfungen rot werden; der unveränderte Kern im selben Modus ROT leer (F73)
+{
+  const MU = require(path.join(ROOT, 'test/k3-polizeiwagen-mutationen.cjs')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'b5-'));
+  const kopie = m => { const d = fs.mkdtempSync(path.join(tmp, 'k-')); for (const x of fs.readdirSync(path.join(ROOT, 'src/k3'))) if (x.endsWith('.js')) fs.copyFileSync(path.join(ROOT, 'src/k3', x), path.join(d, x));
+    if (m) { const p = path.join(d, m[1]); let s = fs.readFileSync(p, 'utf8'); const von = [].concat(m[2]), nach = [].concat(m[3]); for (let i = 0; i < von.length; i++) { if (s.split(von[i]).length !== 2) return null; s = s.replace(von[i], () => nach[i]); } fs.writeFileSync(p, s); } return d; };
+  const ausA = (d, nur) => new Promise(res => cp.execFile('node', [__filename, '--kerne', d, '--mutation'].concat(nur ? ['--nur', nur] : []), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
+  (async () => {
+    const o0 = await ausA(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
+    console.log('Gegenproben (' + MU.length + '), unveränderter Kern: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – FEHLER'));
+    let rot = 0; const gr = [], z = new Array(MU.length); let i0 = 0;
+    const arbeiter = async () => { while (i0 < MU.length) { const i = i0++, m = MU[i], d = kopie(m); if (!d) { z[i] = '  ✗ ' + m[0] + ' – Stelle nicht gefunden'; gr.push(m[0]); continue; }
+      const o = await ausA(d, m[4]), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : ''; if (!mm || /LÄDT NICHT/.test(o)) { z[i] = '  ✗ ' + m[0] + ' – lädt nicht'; gr.push(m[0]); } else if (r) { rot++; z[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { z[i] = '  ✗ ' + m[0] + ' – bleibt grün'; gr.push(m[0]); } } };
+    await Promise.all([arbeiter(), arbeiter(), arbeiter()]); console.log(z.join('\n'));
+    const alle = ok === PRUEF.length && rot === MU.length && rot0 === '';
+    console.log('ERGEBNIS: ' + ok + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (gr.length ? ' (NICHT rot: ' + gr.join('; ') + ')' : '')); process.exit(alle ? 0 : 1);
+  })();
+}
