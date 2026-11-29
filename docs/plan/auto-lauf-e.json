@@ -1,0 +1,10 @@
+{
+ "status": "läuft",
+ "start": "2026-11-29T23:14:38+01:00",
+ "herzschlag": "2026-11-29T23:14:38+01:00",
+ "auftrag": "",
+ "paket": "Einlesen",
+ "erledigt": [],
+ "jetzt": "Lauf 1 seit 2026-11-29T23:14:38+01:00: Zweig angelegt, Sperre übernommen, lese die Pflicht-Docs; erwartet bis etwa 00:15.",
+ "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
+}
