@@ -230,9 +230,18 @@
       for (const [id, x] of [...this.sperre]) if (x === w) { if (this.V.belegt.get(id) === MARKE) this.V.belegt.delete(id); this.sperre.delete(id); } this.z.fortgenommen++; }
     aufraeumen(drin) {
       const sp = this.welt.spieler, R = this.R;
-      for (const w of [...this.wagen]) if (w !== drin && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m && !this.imBlick(w)) this.nimm(w);
-      while (this.wagen.length > R.max_wagen) { const w = this.wagen.find(x => x !== drin && !this.imBlick(x)); if (!w) break; this.nimm(w); }
+      // AUSBAU-B Anfang (B8 Autohändler, Lauf 9, Auftrag 2026-11-29-0647-ausbau-b): eigene Wagen (w.besitz) nimmt B6 nie fort und zählt sie bei max_wagen nicht (W52)
+      for (const w of [...this.wagen]) if (w !== drin && !w.besitz && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m && !this.imBlick(w)) this.nimm(w);
+      while (this.wagen.filter(x => !x.besitz).length > R.max_wagen) { const w = this.wagen.find(x => x !== drin && !x.besitz && !this.imBlick(x)); if (!w) break; this.nimm(w); }
+      // AUSBAU-B Ende
     }
+    // AUSBAU-B Anfang (B8): einen eigenen Wagen aufnehmen – er steht wie ein stehengelassener (F steigt ein, auf der Spur ein stehender Wagen im Verkehr), ist aber nie gesucht und nie angezeigt
+    aufnehmen(w) {
+      if (this.wagen.includes(w)) return w;
+      Object.assign(w, { v: 0, herkunft: 'gekauft', t: this.jetzt(), taten: [], merkmal: null, gesucht: false, anzeige_t: null, erkannt: -Infinity, nr: null, geist: null, ruhe: 0 });
+      this.wagen.push(w); return w;
+    }
+    // AUSBAU-B Ende
     // Gleichlauf (fundament.js pruefsumme): ohne Wagen, Vorgang und Alarm nichts (dann ist die Welt mit und ohne Kern gleich), sonst Lage, Anzeige, gesucht, Vorgang (Befund 10)
     zustand() {
       if (!this.wagen.length && !this.vorgang && !this.alarme.length) return [];

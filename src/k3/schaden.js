@@ -23,6 +23,11 @@
   const SCHWERE = { unfall_person: 2, fahrerflucht: 1 };
   function eintragen(tab) { for (const k of Object.keys(ARTEN)) if (!tab[k]) tab[k] = Object.assign({}, ARTEN[k]); return tab; }
   const zustandVon = w => (w && w.zustand !== undefined ? w.zustand : 100);
+  // AUSBAU-B Anfang (B8 Tuning, Lauf 9, Auftrag 2026-11-29-0647-ausbau-b): Panzer am eigenen Wagen – Schaden × (1 − 0,22 je Stufe), Masse × (1 + 0,12 je Stufe) (alt/src/68-garage.js, W53)
+  const PANZER = { schaden: 0.22, masse: 0.12 };
+  const panzerStufe = w => (w && w.tuning && w.tuning.panzer) || 0;
+  const panzerSchaden = w => 1 - PANZER.schaden * panzerStufe(w), panzerMasse = w => 1 + PANZER.masse * panzerStufe(w);
+  // AUSBAU-B Ende
 
   class Schaden {
     constructor(o) {
@@ -37,7 +42,7 @@
     verbinde(welt) { this.welt = welt; welt.ereignisse.hoere(e => { const d = e.daten || {}; if (d.wer === 'spieler') this.warte.push(e); }, ['unfall', 'rempler', 'angefahren']);
       // nach einer Festnahme gilt die Wartepflicht nicht mehr (Befund 9)
       welt.ereignisse.hoere(() => { this.flucht = []; }, ['festnahme']); }
-    m_von(w) { const m = w ? this.masse(w) : null; return m > 0 ? m : this.R.masse_kg; }
+    m_von(w) { const m = w ? this.masse(w) : null; return (m > 0 ? m : this.R.masse_kg) * panzerMasse(w); }
     jetzt() { return this.welt ? this.welt.uhr.t : 0; }
     melde(art, x, y, reichweite, dauer_s, daten) { return this.welt.ereignisse.melde(art, { x, y, reichweite, dauer: dauer_s * this.welt.uhr.tempo, von: 'schaden', daten }); }
     zustand_von(w) { return zustandVon(w); }
@@ -48,7 +53,7 @@
       const R = this.R; if (!w || !(v >= R.ab_v)) return 0;
       // der leichtere Wagen nimmt mehr Schaden (Wand: wie ein gleich schwerer Gegner)
       const m = this.m_von(w), mo = gegen === undefined ? m : gegen, f = 2 * mo / (m + mo);
-      const vor = zustandVon(w), nach = Math.max(0, vor - R.k * v * v * f); w.zustand = nach; if (!this.beruehrt.includes(w)) { this.beruehrt.push(w); if (this.beruehrt.length > 64) this.beruehrt.shift(); }
+      const vor = zustandVon(w), nach = Math.max(0, vor - R.k * v * v * f * panzerSchaden(w)); w.zustand = nach; if (!this.beruehrt.includes(w)) { this.beruehrt.push(w); if (this.beruehrt.length > 64) this.beruehrt.shift(); }
       if (spieler) {
         const p = this.welt.spieler, id = w.id || null;
         if (vor >= R.beschaedigt && nach < R.beschaedigt) this.melde('auto_beschaedigt', p.x, p.y, 0, 10, { wagen: id, zustand: nach });

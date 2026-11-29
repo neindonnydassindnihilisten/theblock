@@ -115,6 +115,12 @@
       W.melde_an('schaden', 'folgen', T.SC); T.SC.verbinde(W);
     }
     // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B8 Autohändler, Garage, Tuning, Auftrag 2026-11-29-0647-ausbau-b): wie autohaendler_probe.js – nur mit dem Kern (M.AH), Autoklau (T.AK) und den Daten D.k3ah
+    if (V && T.AK && hat('autohaendler') && M.AH && D.k3ah) {
+      T.AH = new M.AH.Autohaendler({ autoklau: T.AK, verkehr: V, geld: G, daten: D.k3ah, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], spieler_auto: () => T.auto, farben: o.farben ?? REGELN.farben });
+      W.melde_an('autohaendler', 'folgen', T.AH); T.AH.verbinde(W);
+    }
+    // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }

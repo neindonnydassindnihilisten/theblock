@@ -132,7 +132,10 @@ if (will('H2')) {
 if (will('H3')) {
   const f = [], t = [];
   const T = welt({ saat: 121 }); T.W.schritt(); geld(T, 20000, 's'); setze(T, beiHaendler(10));
-  const p1 = stellSoll(T), r1 = T.AH.kaufe('rostlaube'); const p2 = stellSoll(T, p1 ? [p1.id] : []), r2 = T.AH.kaufe('kiste'); lauf(T, 0.5);
+  const p1 = stellSoll(T), r1 = T.AH.kaufe('rostlaube');
+  // sofort gesperrt (noch vor dem nächsten Schritt: sonst kann der Verkehr den Platz in diesem Schritt als Parkziel nehmen)
+  if (p1 && r1.ok && T.V.belegt.get(p1.id) !== AK.MARKE) f.push('Platz ' + p1.id + ' direkt nach dem Kauf nicht gesperrt (' + T.V.belegt.get(p1.id) + ')');
+  const p2 = stellSoll(T, p1 ? [p1.id] : []), r2 = T.AH.kaufe('kiste'); lauf(T, 0.5);
   if (!p1 || !p2) f.push('Fall leer: kein freier Platz bis 60 m');
   else if (!r1.ok || !r2.ok) f.push('nicht gekauft');
   else {
@@ -150,6 +153,10 @@ if (will('H3')) {
     if (fr.length < 2) f.push('Fall leer: weniger als 2 freie Plätze'); else { const letzter = fr[fr.length - 1]; for (const p of fr.slice(0, -1)) T2.V.belegt.set(p.id, 'fest'); const r = T2.AH.kaufe('rostlaube'); const q = r.ok ? platzVon(r.w) : null;
       if (!q || q.id !== letzter.id) f.push('alle bis auf ' + letzter.id + ' belegt: Wagen auf ' + (q ? q.id : r.grund)); else t.push('alle belegt bis auf einen (' + Math.hypot(letzter.x - HA.x, letzter.y - HA.y).toFixed(1) + ' m): dort');
       T2.V.belegt.set(letzter.id, 'fest'); const r2 = T2.AH.kaufe('rostlaube'); if (r2.ok) f.push('kein Platz frei: trotzdem gekauft'); else if (r2.grund !== 'kein_platz') f.push('kein Platz frei: ' + r2.grund); else t.push('kein Platz frei: kein_platz, nichts bezahlt'); } }
+  // Parkverbot: der nächste freie Platz liegt im Parkverbot – dann der übernächste
+  { const T3 = welt({ saat: 123 }); T3.W.schritt(); geld(T3, 2000, 's'); setze(T3, beiHaendler(10)); const q0 = stellSoll(T3), v0 = T3.V.belegt.verbot;
+    if (!q0 || !v0) f.push('Fall leer: kein Platz oder kein Parkverbot'); else { T3.V.belegt.verbot = id => id === q0.id || v0(id); const q1 = stellSoll(T3), r = T3.AH.kaufe('rostlaube'), q = r.ok ? platzVon(r.w) : null;
+      if (!q || !q1 || q.id !== q1.id) f.push('Parkverbot auf ' + q0.id + ': Wagen auf ' + (q ? q.id : r.grund) + ' statt ' + (q1 && q1.id)); else t.push('Parkverbot am nächsten: der übernächste (' + q.id + ')'); } }
   pruef(P_('H3'), !f.length, f.length ? f : t);
 }
 
@@ -183,7 +190,7 @@ if (will('H5')) {
   sp.x += 400; sp.y += 50; lauf(T, 20); const da = W.filter(w => T.AK.wagen.includes(w)).length;
   if (da !== W.length) f.push('400 m weg: ' + (W.length - da) + ' eigene fort'); else t.push('400 m weg, 10 Spielminuten: alle 5 eigenen da');
   if (W.some(w => w.gesucht || w.anzeige_t !== null)) f.push('eigener Wagen gesucht oder angezeigt'); else t.push('nie gesucht');
-  if (T.AH.besitz.some(e => e.w && !T.AK.wagen.includes(e.w))) f.push('Besitz zeigt auf einen Wagen, den B6 nicht mehr hat');
+  if (T.AH.besitz.some(e => !e.kaputt && !T.AK.wagen.includes(e.w))) f.push('Besitz zeigt auf einen Wagen, den B6 nicht mehr hat');
   pruef(P_('H5'), !f.length, f.length ? f : t);
 }
 
@@ -216,9 +223,9 @@ if (will('H7')) {
   const T = welt({ saat: 161 }); T.W.schritt(); geld(T, 2000, 's'); setze(T, beiHaendler(10)); const r = T.AH.kaufe('rostlaube'); lauf(T, 0.5);
   if (!r.ok) f.push('nicht gekauft'); else {
     const w = r.w, e = T.AH.besitz[0]; T.auto = w; T.SC.stoss(26); lauf(T, 0.2); T.auto = null; if ((w.zustand ?? 100) > 0) f.push('Fall leer: Wagen nicht kaputt (' + w.zustand + ')');
-    const sp = T.W.spieler; sp.x = w.x + 10; sp.y = w.y; sp.blick = Math.PI; lauf(T, 5); if (!T.AK.wagen.includes(w) || !e.w) f.push('Wrack im Blick fort'); else t.push('Wrack im Blick bleibt (5 s)');
+    const sp = T.W.spieler; sp.x = w.x + 10; sp.y = w.y; sp.blick = Math.PI; lauf(T, 5); if (!T.AK.wagen.includes(w)) f.push('Wrack im Blick fort'); else t.push('Wrack im Blick bleibt (5 s)');
     const r0 = T.W.runde; sp.x += 400; lauf(T, 1);
-    if (T.AK.wagen.includes(w) || e.w) f.push('Wrack außer Sicht nach 1 s noch da'); else if (!e.kaputt) f.push('Eintrag nicht kaputt'); else if (!ev(T, 'auto_abgeschleppt', r0).length) f.push('kein Ereignis auto_abgeschleppt'); else t.push('außer Sicht abgeschleppt, in der Garage kaputt');
+    if (T.AK.wagen.includes(w)) f.push('Wrack außer Sicht nach 1 s noch da'); else if (!e.kaputt) f.push('Eintrag nicht kaputt'); else if (!ev(T, 'auto_abgeschleppt', r0).length) f.push('kein Ereignis auto_abgeschleppt'); else t.push('außer Sicht abgeschleppt, in der Garage kaputt');
     setze(T, beiHaendler(10)); geld(T, 5000, 'w'); const s0 = bar(T).s; const sollDm = Math.round(900 * SOLL.reparatur / SOLL.auf_dm) * SOLL.auf_dm;
     { const b = bar(T); T.G.buche('sp:bar', 'kasse:' + HA.id, b.s, 'test', { wie: 'nur_sauber' }); }   // sauberes Geld weg: nur Schwarzgeld
     const h0 = T.AH.hole(e.id); if (h0.ok || h0.grund !== 'zu_wenig') f.push('kaputt, nur Schwarzgeld: ' + (h0.ok ? 'geholt' : h0.grund)); else t.push('nur Schwarzgeld: zu_wenig');
@@ -280,7 +287,7 @@ if (will('H9')) {
     const fw = neuesAuto('F1'); T.auto = fw; beiTuner(T, fw, 10); const xf = T.AH.tune('motor'); if (xf.ok || xf.grund !== 'nicht_eigen') f.push('fremder Wagen: ' + (xf.ok ? 'getunt' : xf.grund)); fw.zustand = 100; T.SC.stoss(10); if (!nah(100 - fw.zustand, ds)) f.push('fremder Wagen: Schaden ' + (100 - fw.zustand));
     // Bedingungen
     T.auto = w; beiTuner(T, w, 10);
-    const nein = (fn, soll, text) => { const b0 = bar(T); fn(); const x = T.AH.tune('bremsen'); if (x.ok || x.grund !== soll) f.push(text + ': ' + (x.ok ? 'getunt' : x.grund) + ' statt ' + soll); else if (bar(T).s !== b0.s || bar(T).w !== b0.w) f.push(text + ': Geld weg'); else t.push(text + ': ' + soll); };
+    const nein = (fn, soll, text) => { fn(); const b0 = bar(T); const x = T.AH.tune('bremsen'); if (x.ok || x.grund !== soll) f.push(text + ': ' + (x.ok ? 'getunt' : x.grund) + ' statt ' + soll); else if (bar(T).s !== b0.s || bar(T).w !== b0.w) f.push(text + ': Geld weg'); else t.push(text + ': ' + soll); };
     // bremsen ist voll – für die Bedingungen ein neuer Wagen ohne Tuning
     T.auto = null; setze(T, beiHaendler(10)); geld(T, 1000, 's'); const r2 = T.AH.kaufe('rostlaube'); if (!r2.ok) { f.push('zweiter Wagen nicht gekauft: ' + r2.grund); pruef(P_('H9'), false, f); } const w2 = r2.w; T.auto = w2; beiTuner(T, w2, 10);
     const w0 = T.W.uhr.t;

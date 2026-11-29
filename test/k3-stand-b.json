@@ -31,13 +31,13 @@
   "paket": "B5: neuer Kern Polizeiwagen (Einheiten von Polizei I nah als Wagen im Verkehr, B5b Unfall-Meldung); polizei.js und polizei2.js unverändert"
  },
  "src/k3/autoklau.js": {
-  "sha1": "c782ced2c2905ee32341c10b1536e767b8fd2d04",
-  "seit": "Lauf 9, B7 (kaputter Wagen kein Raubziel; geklauter Wagen behält seinen Schaden)",
-  "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I)"
+  "sha1": "d919de6642a6e4cbacba747dda28a81ceff06bf5",
+  "seit": "Lauf 9, B8",
+  "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I); B8 (Lauf 9): aufnehmen() für eigene Wagen, aufraeumen() nimmt eigene nie fort und zählt sie bei max_wagen nicht"
  },
  "src/k3/schaden.js": {
-  "sha1": "cc1618f226965853e8eed0abb9bf369da8837f6a",
-  "seit": "Lauf 9, B7",
-  "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur)"
+  "sha1": "dc11d453323c46559a65d9b487e8ef36f140bf3b",
+  "seit": "Lauf 9, B8",
+  "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur); B8 (Lauf 9): Panzer (Tuning) am eigenen Wagen – Schaden × (1 − 0,22 je Stufe), Masse × (1 + 0,12 je Stufe)"
  }
 }

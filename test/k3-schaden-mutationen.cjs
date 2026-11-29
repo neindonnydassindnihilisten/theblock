@@ -3,9 +3,9 @@
 module.exports = [
   // Schaden
   ['M01 Faktor 0,25 statt 0,15', 'schaden.js', 'k: 0.15, ab_v: 2,', 'k: 0.25, ab_v: 2,', 'S1'],
-  ['M02 Schaden linear statt quadratisch', 'schaden.js', 'nach = Math.max(0, vor - R.k * v * v * f)', 'nach = Math.max(0, vor - R.k * 14 * v * f)', 'S1'],
+  ['M02 Schaden linear statt quadratisch', 'schaden.js', 'nach = Math.max(0, vor - R.k * v * v * f * panzerSchaden(w))', 'nach = Math.max(0, vor - R.k * 14 * v * f * panzerSchaden(w))', 'S1'],
   ['M03 Schwelle 1 statt 2 m/s', 'schaden.js', 'k: 0.15, ab_v: 2,', 'k: 0.15, ab_v: 1,', 'S1'],
-  ['M04 unter 0', 'schaden.js', 'nach = Math.max(0, vor - R.k * v * v * f)', 'nach = vor - R.k * v * v * f', 'S1'],
+  ['M04 unter 0', 'schaden.js', 'nach = Math.max(0, vor - R.k * v * v * f * panzerSchaden(w))', 'nach = vor - R.k * v * v * f * panzerSchaden(w)', 'S1'],
   ['M05 getroffener Wagen ohne Schaden', 'schaden.js', 'if (ziel) this.treffe(ziel, d.v, false, m_c);', '', 'S1,S5'],
   ['M06 Wand ohne Schaden', 'schaden.js', 'this.z.waende++; return this.treffe(w, v, true);', 'this.z.waende++; return 0;', 'S1,S2,S11'],
   ['M07 Spieler-Auto ohne Schaden durch den Verkehr', 'schaden.js', 'if (c) this.treffe(c, d.v, true, m_a);', '', 'S1'],

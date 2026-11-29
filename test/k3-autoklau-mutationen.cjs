@@ -93,10 +93,10 @@ module.exports = [
   ['M77 Blick nur an der Mitte', 'autoklau.js', 'imBlick(w) { const c = Math.cos(w.a), s = Math.sin(w.a), n = Math.max(1, Math.ceil(w.l));', 'imBlick(w) { if (true) return this.sichtbar({ x: w.x, y: w.y }); const c = Math.cos(w.a), s = Math.sin(w.a), n = Math.max(1, Math.ceil(w.l));', 'K11'],
   ['M54 Verkehr: Entstehen auf einem Hindernis (verkehr.js)', 'verkehr.js', '      if (this.hindernisAuf(s, d - l - 2, d + 8)) return false;\n', '', 'K10'],
   // Aufräumen
-  ['M55 fort auch im Blick', 'autoklau.js', 'if (w !== drin && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m && !this.imBlick(w)) this.nimm(w);', 'if (w !== drin && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m) this.nimm(w);', 'K11'],
+  ['M55 fort auch im Blick', 'autoklau.js', 'if (w !== drin && !w.besitz && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m && !this.imBlick(w)) this.nimm(w);', 'if (w !== drin && !w.besitz && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m) this.nimm(w);', 'K11'],
   ['M56 fort ab 150 statt 250 m', 'autoklau.js', 'weg_m: 250,', 'weg_m: 150,', 'K11'],
   ['M57 höchstens 8 statt 4', 'autoklau.js', 'max_wagen: 4,', 'max_wagen: 8,', 'K11'],
-  ['M58 der jüngste statt des ältesten geht', 'autoklau.js', 'const w = this.wagen.find(x => x !== drin && !this.imBlick(x));', 'const w = [...this.wagen].reverse().find(x => x !== drin && !this.imBlick(x));', 'K11'],
+  ['M58 der jüngste statt des ältesten geht', 'autoklau.js', 'const w = this.wagen.find(x => x !== drin && !x.besitz && !this.imBlick(x));', 'const w = [...this.wagen].reverse().find(x => x !== drin && !x.besitz && !this.imBlick(x));', 'K11'],
   // M59 gestrichen (Fassung 2, LB14): beim Fortnehmen gibt auch die Freigabe-Schleife in schritt() den Platz frei (der Wagen ist nicht mehr in der Liste) – zwei gleichwertige Stellen
   // gesperrt
   ['M60 aus dem Auto heraus', 'autoklau.js', "if (this.spieler_auto()) return this.nein('im_auto');", '', 'K13'],
