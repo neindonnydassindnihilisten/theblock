@@ -32,7 +32,7 @@ module.exports = [
   ['M28 in einen stehenden Wagen darf man fahren', 'verkehr.js', 'if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [() => 0]); gibt = r1.ta || r1.tx; }', '', 'G17,G5,G14,G11'],
   ['M34 B3a fährt an einem Wartenden vorbei', 'verkehr.js', '      if (x.ggWarte > 0) return;\n', '', 'G18,G15'],
   ['M30 Halt vor der Zone erst mit 9 m/s²', 'verkehr.js', 'halt_b: 2.5,', 'halt_b: 9,', 'G8'],
-  ['M31 Halt 3 m in der Zone statt 1 m davor', 'verkehr.js', 'const D = na[0] - cav.pos - 1,', 'const D = na[0] - cav.pos + 3,', 'G1,G2'],
+  ['M31 Halt 3 m in der Zone statt 1 m davor', 'verkehr.js', 'const D = na[0] - cav.pos - 1;', 'const D = na[0] - cav.pos + 3;', 'G1,G2'],
   ['M32 ragen beide: kein Entscheid nach Länge und Nummer', 'verkehr.js', 'let gibt = na && nx && aF === xF ? !vorA : ', 'let gibt = false ? !vorA : ', 'G12'],
   ['M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben)', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, brems);', 'G8,G12'],
   ['M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht)', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(bS, h, brems);', 'G12,G8'],
