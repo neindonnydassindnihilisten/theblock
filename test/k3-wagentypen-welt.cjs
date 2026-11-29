@@ -10,7 +10,7 @@ async function pruefe(datei) {
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
-  const k = await p.evaluate(() => ({ kern: !!(window.K3 && window.K3.Wagentypen), daten: !!(window.D && D.k3typ), probe: !!(window.__wagentypen && window.__wagentypen()), blase: !!(window.__k3 && __k3().B && __k3().B.o.typen) }));
+  const k = await p.evaluate(() => ({ kern: !!(window.K3 && window.K3.Wagentypen), daten: !!(typeof D !== 'undefined' && D.k3typ), probe: !!(window.__wagentypen && window.__wagentypen()), blase: !!(window.__k3 && __k3().B && __k3().B.o.typen) }));
   if (!k.kern) f.push('Kern Wagentypen fehlt in der Datei'); if (!k.daten) f.push('D.k3typ fehlt'); if (!k.probe || !k.blase) f.push('die Blase des Motors hat keine Wagentypen');
   if (k.kern && k.blase) for (const [nm, uhr, lang] of SOLL.punkte) {
     const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, nm);

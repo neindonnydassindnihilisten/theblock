@@ -400,6 +400,8 @@ if (will('P15')) {
     const u = P.einheiten[saat % P.einheiten.length], q = P.lage(u); T.W.spieler.x = q.x + 150; T.W.spieler.y = q.y; T.W.spieler.blick = 0;
     lauf(T, null, SOLL.start_s); alle++;
     const a = wagenVon(V, u)[0], q2 = P.lage(u), d = Math.hypot(q2.x - T.W.spieler.x, q2.y - T.W.spieler.y);
+    // nimmt ein anderer (Blase, Sprung) den Wagen weg, fährt die Einheit fern weiter und bekommt nah wieder einen Wagen
+    if (a) { V.entferne(a); lauf(T, null, 1.5); const b = wagenVon(V, u)[0]; if (!b) f.push('saat ' + saat + ': nach dem Entfernen durch einen anderen kein neuer Wagen für ' + u.id); else if (b === a) f.push('saat ' + saat + ': entfernter Wagen gilt weiter'); }
     if (a) mit++; else if (d <= SOLL.erz_m - 10 && !T.si(q2, T.W.spieler) && !(T.PW && T.PW.wartet && T.PW.wartet(u))) f.push('saat ' + saat + ': ' + u.id + ' ' + Math.round(d) + ' m außer Sicht, nach ' + SOLL.start_s + ' s ohne Wagen');
     t15.push('saat ' + saat + ': ' + u.id + (a ? ' hat einen Wagen' : ' ohne Wagen') + ' (' + Math.round(d) + ' m)');
   }

@@ -12,8 +12,9 @@
   ✔ D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien – (a) zwei Spuren: Platz machten 1, Berührungen 0 | (a2) rechts frei, von hinten einer: Berührungen 0 | (b) Geparkte rechts: Platz rechts höchstens 0.35 m, gestreift 0 | (c) Vorfahrtstraße: über die Kreuzung 3.8 s nach dem Ankommen, Berührungen 0 | (c2) Vorfahrt genommen: ja | (d) Kreuzung frei: im Bogen 0 Schritte | (e) zwei Linien vor der Kreuzung: neue Freigaben während er kam 0 (ohne ihn 14)
   ✔ D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur – (a) Vordermann kriecht: Folger fährt ein bei Heck 10.4 m | (b) Bus im Pulk, Ausfahrt voll: Pkw im Bogen 0 Schritte | (c) Vordermann aus der Nachbarspur: Folger fährt ein bei Heck 12.9 m | (d) Pulk: aus derselben Spur ja, aus der Nachbarspur G4 | (e) zwei im Pulk hinter dem Bus: zweiter im Bogen 0 Schritte
   ✔ D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist – bei 19,7 m: Vordermann keiner, bei 5 m: die Bahn (Abstand -3.1 m)
-  ✔ D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7) – Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie 19.7 s, über die Kreuzung 30.3 s, keine Berührung
-Gegenproben (73), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7) – Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie 19.8 s, über die Kreuzung 27.6 s, keine Berührung
+  ✔ D15 Einsatzwagen bei Rot höchstens 30 km/h in den Knoten, bei Grün nicht gebremst (B5, Lauf 7) – Rot: mit 30 km/h in den Knoten (vorher bis 57 km/h) | Grün: mit 43 km/h in den Knoten (vorher bis 57 km/h)
+Gegenproben (76), unveränderter Kern: ROT: „“ (leer – richtig)
   ✔ V01 nie vorbeifahren (Stand vor B3a) – rot: D1,D2,D4
   ✔ V02 Gegenverkehr nicht geprüft – rot: D2
   ✔ V03 Anfahrt des Gegenverkehrs nicht gerechnet – rot: D10
@@ -85,7 +86,10 @@ Gegenproben (73), unveränderter Kern: ROT: „“ (leer – richtig)
   ✔ B01 Nachbarbogen: auch wer hinter mir ist, gilt als Vordermann – rot: D13
   ✔ G01 Freiraum: wer Platz macht, sperrt den Einsatzwagen doch – rot: D14
   ✔ G02 Platz endet, sobald die Nase die Spur verlässt – rot: D14
-  ✔ G03 links nur neben Wagen auf der Spur der Nase – rot: D14
   ✔ G04 Heck des Einsatzwagens nicht versetzt – rot: D14
-ERGEBNIS: 14 von 14 Prüfungen, Gegenproben 73 von 73 rot
+  ✔ G08 Einsatzwagen neben dem Ersten fragt nicht – rot: D14
+  ✔ G05 Einsatzwagen bei Rot ungebremst in den Knoten – rot: D15
+  ✔ G06 Einsatzwagen bei Rot mit 50 statt 30 km/h – rot: D15
+  ✔ G07 Einsatzwagen bremst auch bei Grün – rot: D15
+ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 76 von 76 rot
 rc=0

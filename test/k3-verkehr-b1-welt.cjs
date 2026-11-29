@@ -37,7 +37,8 @@ async function pruefe(datei) {
       r = await p.evaluate(([o, S]) => {
         __sp.x = o.x; __sp.z = o.z; __sp.blick = __kam.gier = o.blick; __steht(null); __sp.y = 0; __kam.modus = 1;
         const { V, B, W, sprung } = __k3(); if (sprung) sprung();
-        const KERN = new Set(['bus', 'tram', 'taxi', 'lieferwagen']), N = V.N;
+        // AUSBAU-B (Lauf 7): Polizeiwagen (B5) sind Wagen eines Kerns; Länge mit Wagentypen (B2) aus dem Modell (D.k3typ), sonst aus der Tabelle – vorher rot seit B2 (66 Wagen „außerhalb der Tabelle“, auch am Stand fc6f61a)
+        const KERN = new Set(['bus', 'tram', 'taxi', 'lieferwagen', 'polizei']), N = V.N, MODELL = new Map(((typeof D !== 'undefined' && D.k3typ && D.k3typ.fahrzeuge) || []).map(x => [x.id, x.laenge_m]));
         const sicht = (q, s) => { const dx = q.x - s.x, dy = q.y - s.y, d = Math.hypot(dx, dy); if (d < S.sicht_nah) return true; if (d > S.sicht_fern) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < S.kegel; };
         const linie = id => { if (id[0] === 'B') return N.boegen[+id.slice(1)].p; const [r, i] = id.slice(1).split('_').map(Number); return N.richtungen[r].spuren.find(s => s.i === i).p; };
         const punkt = (P, d) => { if (d < 0) { const a = P[0], b = P[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { x: a[0] + (b[0] - a[0]) / l * d, y: a[1] + (b[1] - a[1]) / l * d }; }
@@ -53,7 +54,7 @@ async function pruefe(datei) {
           // „vorher“ mit dem Blick dieser Runde bewerten: der Motor setzt W.spieler am Anfang von __schritt; stehende und ferne Wagen haben sich in der Runde nicht bewegt
           const da = new Set(V.autos);
           for (const a of vor.keys()) if (!da.has(a) && !V.geparkt.has(a.nr) && !a.amRand) { aus.entfernt++; if (blick(a)) aus.weg.push(a.klasse + ' ' + Math.round(Math.hypot(V.lage(a).x - W.spieler.x, V.lage(a).y - W.spieler.y)) + ' m'); }
-          for (const a of V.autos) if (!bekannt.has(a.nr)) { bekannt.add(a.nr); if (KERN.has(a.typ)) continue; aus.erzeugt++; if (a.l !== S.laenge[a.klasse]) aus.laenge++;
+          for (const a of V.autos) if (!bekannt.has(a.nr)) { bekannt.add(a.nr); if (KERN.has(a.typ)) continue; aus.erzeugt++; if (a.l !== (a.modell && MODELL.has(a.modell) ? MODELL.get(a.modell) : S.laenge[a.klasse])) aus.laenge++;
             if (blick(a)) aus.neu.push(a.klasse + ' ' + Math.round(Math.hypot(V.lage(a).x - W.spieler.x, V.lage(a).y - W.spieler.y)) + ' m'); }
         }
         return Object.assign(aus, { zaehler: B.z.im_bild_erzeugt - z0.e, stoss: V.z.zusammenstoss - z0.s, autos: V.autos.length, runde: W.runde, uhr: W.uhr.text() });

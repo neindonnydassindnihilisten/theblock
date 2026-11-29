@@ -18,7 +18,7 @@ module.exports = [
   // M11 gestrichen (Fassung 2): fern ohne die Lage des Wagens ist gleichwertig – sync() schreibt r/d der Einheit in jeder Runde (gemessen: grün in Fassung 1)
   ['M12 fern ohne neuen Weg', 'polizeiwagen.js', 'if (u.zr !== null && u.zr !== undefined) { if (this.P.plane(u, u.zr, u.zd, u.modus) === null) {', 'if (false) { if (this.P.plane(u, u.zr, u.zd, u.modus) === null) {', 'P6,P14'],
   // Fassung 2: M13 so, dass er wirkt (Fassung 1 entfernte nur einen von drei Wegen, auf denen der Kern den entfernten Wagen bemerkt)
-  ['M13 entfernter Wagen nicht bemerkt (alle drei Stellen)', 'polizeiwagen.js', ['return W && W.u === u && !W.a.fort ? W : null; }', '      if (W && W.u === u && W.a.fort) this.fern(W);\n', 'if (a.fort || !V.autos.includes(a)) { this.fern(W); continue; }'], ['return W && W.u === u ? W : null; }', '', ''], 'P2,P6'],
+  ['M13 entfernter Wagen nicht bemerkt (alle drei Stellen)', 'polizeiwagen.js', ['return W && W.u === u && !W.a.fort ? W : null; }', '      if (W && W.u === u && W.a.fort) this.fern(W);\n', 'if (a.fort || !V.autos.includes(a)) { this.fern(W); continue; }'], ['return W && W.u === u ? W : null; }', '', ''], 'P1,P2,P6,P15'],
   ['M14 fort auch mitten im Knoten', 'polizeiwagen.js', "if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a) && !(", 'if (ab(a) > R.weg_m && !this.imBlick(a) && !(', 'P6'],
   ['M15 fort auch im Blick', 'polizeiwagen.js', "if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a) && !(", "if (sg.art === 'spur' && ab(a) > 80 && !(", 'P7'],
   // nah
@@ -62,7 +62,7 @@ module.exports = [
   ['M47 Warten auf den Platz 6 statt 60 s', 'polizeiwagen.js', 'halten_s: 60,', 'halten_s: 6,', 'P15'],
   ['M48 ohne Ziel steht der Wagen nie', 'polizeiwagen.js', '|| W.ohne > this.R.ohne_ziel_s * 30)', '|| false)', 'P9'],
   ['M49 stehende Einheit bekommt keinen Wagen', 'polizeiwagen.js', 'const v = steht ? 0 :', 'if (steht) return null; const v = steht ? 0 :', 'P9'],
-  ['M50 Balken nie blau beim Stehen', 'polizeiwagen.js', "a.blaulicht = ein || u.zustand === 'unfall' || u.zustand === 'zugriff' || (u.art !== 'streife' && u.zustand === 'steht');", 'a.blaulicht = ein;', 'P4'],
+  ['M50 Balken nie blau beim Stehen', 'polizeiwagen.js', "a.blaulicht = ein || u.zustand === 'unfall' || u.zustand === 'zugriff' || (u.art !== 'streife' && u.zustand === 'steht');", 'a.blaulicht = ein;', 'P4,P11'],
   ['M51 Ende der Fahndung beendet den Unfall-Einsatz', 'polizeiwagen.js', "if (u.zustand === 'streife' && P.z.enden !== this.enden", "if (false && P.z.enden !== this.enden", 'P11'],
   ['M52 Unfall ohne Ausrücken', 'polizeiwagen.js', 'u.ab = t + P.R.ausruecken_s;', 'u.ab = t;', 'P11'],
   ['M53 Zugriff zählt auch ohne Wagen als Ankunft', 'polizeiwagen.js', "u.zustand === 'zugriff' && this.hat(u))", "u.zustand === 'zugriff')", 'P12'],
