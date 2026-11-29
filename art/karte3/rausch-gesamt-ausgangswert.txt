@@ -1,0 +1,6 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Rausch (vor Paket A10b):
+✗ GR1 Rausch in der Gesamtwelt
+✗ GR2 Gewahrsam und Festnahme der Polizei II
+✗ GR3 am Steuer, als Fahrgast, drinnen
+✗ GR4 Gleichlauf und unberührt
+ERGEBNIS: 0 von 4 Prüfungen

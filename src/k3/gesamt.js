@@ -166,6 +166,14 @@
         unterwegs: () => Boolean((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('sucht', 'folgen', T.Su); T.Su.verbinde(W);
     }
+    // Paket A10b (29.11.2026, Auftrag 2026-11-29-0759-ausbau-a): Ware nehmen – Stücke aus der Tasche der Ware der Welt, Wirkung mit der Sucht der Welt; nicht im Gewahrsam,
+    // nicht am Steuer des eigenen Autos, nicht als Fahrgast; im Unterschlupf erlaubt
+    if (T.Wa && M.RA && hat('rausch')) {
+      const am_steuer = () => Boolean(T.auto), fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));
+      T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,
+        gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam), auto: am_steuer, unterwegs: fahrgast });
+      W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
