@@ -49,5 +49,6 @@ module.exports = [
   ['M49 der Wartende rechnet nicht mit seinem eigenen Bremsen', 'verkehr.js', 'if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));', '', 'G16,G3'],
   ['M51 der Wartende rechnet nicht mit dem Halt an der Linie vor ihm', 'verkehr.js', 'if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));', '', 'G16,G3'],
   ['M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen', 'verkehr.js', 'for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }', '}', 'G12,G2'],
+  ['M53 kein sanftes Ende des Haltens', 'verkehr.js', ' if (a.v < 1 && D < 0.3 && a.ggHalt) bh = Math.min(bh, GG.halt_b);', '', 'G12'],
   ['M45 Vorausschau 4 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 4.0', 'G9,G19,G16'],
 ];

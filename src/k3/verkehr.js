@@ -732,7 +732,10 @@
           let h = 0;
           // hat er einmal angefangen zu bremsen, bremst er weiter genau so, bis er steht (sonst ließ er die Bremse los, wenn der Plan unter halt_b fiel, rollte wieder an und musste am
           // Ende mit 9 m/s² halten – gemessen 29.11., G12 Richtung 148)
-          if (!aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (bh >= GG.halt_b || a.ggHalt || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
+          // ganz langsam (unter 1 m/s) dicht am Haltepunkt: höchstens halt_b, er rollt dann bis 0,2 m weiter in den Abstand von 1 m (sonst stand er am Ende mit einem Ruck von 0,4 m/s auf 0
+          // in einer Zehntelsekunde – gemessen 29.11., G12 Richtung 148; 0,7 m Ausrollen bei jedem Halt brachte ihn in die Zone)
+          if (!aF && na) { const D = na[0] - cav.pos - 1; let bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (a.v < 1 && D < 0.3 && a.ggHalt) bh = Math.min(bh, GG.halt_b);
+            if (bh >= GG.halt_b || a.ggHalt || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
           // ragt nur er selbst, reicht das Halten vor der Zone
           if (r0.ta && !r0.tx && !aF && na) { brems = Math.max(h, brems); continue; }
           // sonst (der andere ist schon drin oder kann nicht mehr halten, oder beide ragen): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
