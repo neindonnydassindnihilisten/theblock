@@ -14,7 +14,8 @@ const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', '
   'G7 Spät: der lange Wagen kann nicht mehr halten, der Gegenverkehr gibt nach', 'G8 Sanft: wer wartet, bremst komfortabel', 'G9 Anfahren aus dem Stand vor dem Knick',
   'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: höchstens einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
   'G14 Beide stehen in der Engstelle: einer fährt (Regel 8)', 'G15 Langlauf Wallring: derselben Richtung weiter ohne Berührung (B1f)', 'G16 Gegenverkehr fährt gerade an',
-  'G17 Wer drin ist, fährt nicht in einen Stehenden', 'G18 Keiner fährt an einem Wartenden vorbei (B3a)', 'G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft'];
+  'G17 Wer drin ist, fährt nicht in einen Stehenden', 'G18 Keiner fährt an einem Wartenden vorbei (B3a)', 'G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft',
+  'G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -77,6 +78,11 @@ const SOLL = {
   // G19: der lange Wagen hat schon g19_warte_s gewartet (über der Geduld normal, 25 s); Gegenverkehr g19_abst m vor der Berührung mit dem Tempo der Richtung; komfortabel halten kann er,
   // wenn sein Bremsweg mit 3,5 m/s² (+0,5 m, kannHalten) kürzer ist als der Abstand weniger 15 m; dann bremst er höchstens g19_brems (draengen_b + 0,5) und höchstens so stark wie ohne Regel + 0,05
   g19_warte_s: 30, g19_abst: [30, 45, 60, 80, 100], g19_s: 30, g19_brems: 4.0,
+  // G20 (B1h, Lauf 13, 29.11.): je Bogen, dessen Ausfahrt auf haupt/sammel/schnell liegt und eine Gegenspur hat: der lange Wagen (12 m) mit der Nase g20_d m im Bogen, Tempo g20_v m/s; ein Pkw auf der
+  // Gegenspur – (a) steht mit der Nase 1 m vor deren Ende (an der Haltelinie, Höchsttempo 0,001), (b) kommt gerade aus der Kreuzung (Nase 1 m nach ihrem Anfang, 5 m/s); g20_s s.
+  // Gezählt wird, wie oft der lange Wagen im Bogen wegen der Regel steht (ggHalt, unter 0,5 m/s) – verkehr.md Regel 7 „Kreuzung freihalten“ (StVO § 11 Abs. 1) –, und ob er nach g20_s s aus dem Bogen ist.
+  // Fall nicht leer: am Kern vor B1h stand er in mindestens g20_alt Szenen so im Bogen (gemessen 29.11., Lauf 13: art/karte3/ausbau-b/b13-ausgangswert.txt; V8 fand dieselben Hänger)
+  g20_d: 1, g20_v: 4, g20_s: 20, g20_min: 300, g20_alt: 20,
 };
 
 // ---------- eigene Geometrie (wie test/k3-nebenspur.cjs) ----------
@@ -412,6 +418,21 @@ if (will('G19')) {
   pruef(P, faelle >= 30 && gedraengt >= SOLL.leer_min && hart === 0 && ber === 0 && drPlus === 0 && warteHoch === 0, faelle + ' Fälle (der lange Wagen hat schon ' + SOLL.g19_warte_s + ' s gewartet, Gegenverkehr ' + SOLL.g19_abst.join('/') + ' m davor): ' + gedraengt + '-mal drängt der lange Wagen vor, und der Gegenverkehr gibt nach (mindestens ' + SOLL.leer_min + '), ' + hart + '-mal bremst der Gegenverkehr dabei über ' + SOLL.g19_brems + ' m/s²; ' + ber + ' Zusammenstöße; ' + drPlus + '-mal gilt er nach seiner Zone weiter als drängend, ' + warteHoch + '-mal klingt sein Warten nicht ab' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 
+// ---------- G20 ----------
+if (will('G20')) {
+  const P = P_('G20'), b = []; let faelle = 0, steht = 0, drin = 0;
+  const kl = r => SOLL.klassen.includes(N.richtungen[r].kl);
+  for (const q of N.boegen) { const nach = q.nach[0], g = GEGEN.get(nach); if (g === undefined || !kl(nach)) continue;
+    const G = N.richtungen[g]; if (!G || G.einspurig) continue;
+    for (const t of G.spuren) { const Lg = lin(g, t.i).l; if (Lg < 12) continue;
+      for (const art of ['steht', 'kommt']) {
+        const W = [{ seg: 'B' + q.id, d: SOLL.g20_d, l: SOLL.lang, v: SOLL.g20_v }, art === 'steht' ? { seg: 'S' + g + '_' + t.i, d: Lg - 1, l: SOLL.kurz, v: 0, vmax: 0.001 } : { seg: 'S' + g + '_' + t.i, d: 1 + SOLL.kurz, l: SOLL.kurz, v: 5 }];
+        let st = 0; const m = lauf(W, SOLL.g20_s, { jeSchritt: (t_, A, V) => { const x = A[0]; if (V.autos.includes(x) && x.seg[0] === 'B' && x.v < 0.5 && x.ggHalt) st++; } }); faelle++;
+        if (st >= 30) { steht++; if (b.length < 5) b.push('Bogen ' + q.id + ' (Ausfahrt ' + nach + '), Pkw ' + art + ': steht ' + (st / 30).toFixed(1) + ' s im Bogen'); }
+        if (m.segs[0][m.segs[0].length - 1][0] === 'B') { drin++; if (b.length < 5) b.push('Bogen ' + q.id + ', Pkw ' + art + ': nach ' + SOLL.g20_s + ' s noch im Bogen'); }
+      } } }
+  pruef(P, faelle >= SOLL.g20_min && steht === 0 && drin === 0, faelle + ' Szenen (mindestens ' + SOLL.g20_min + '): ' + steht + '-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, ' + drin + '-mal ist er nach ' + SOLL.g20_s + ' s noch im Bogen' + (b.length ? ' · ' + b.join('; ') : ''));
+}
 // ---------- Ergebnis ----------
 if (MUT) { console.log('ROT: ' + PRUEF.filter(p => !(erg.get(p) ?? false)).map(p => p.split(' ')[0]).join(',')); process.exit(0); }
 let gruen = 0; for (const p of PRUEF) { const ok = erg.get(p) ?? false; if (ok) gruen++; console.log('  ' + (ok ? '✔' : '✗') + ' ' + p + ' – ' + (beleg[p] || ['nicht gelaufen']).join(' | ')); }

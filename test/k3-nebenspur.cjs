@@ -56,10 +56,10 @@ const SOLL = {
   // N11: langer Wagen steht (Höchsttempo 0,001 m/s) mit der Nase an seiner Engstelle; der andere kommt mit dem Tempo der Richtung, Nase n11_vor m vor seiner Stelle; 15 s – kürzer als die
   // kleinste Geduld (verkehr.js STIL.forsch.geduld_s 15 s, ab Stand gezählt): danach fährt nach Regel 8 einer (N14). N12: langer Wagen 25 m vor der Engstelle, der kurze 2, 6 oder 10 m hinter dessen Heck (auch noch im Bogen davor)
   // auf dessen Spur, sein Weg geht aus der Nachbarspur (er wechselt), beide 9 m/s; 20 s
-  // N15 (B1h, Lauf 13, 29.11.): der lange Wagen steht mit der Nase n15_vor m vor seiner Engstelle (wie vor einer Zone der Gegenrichtung, B1g: Höchsttempo 0,001 m/s) und fährt nach n15_los s an
-  // (Höchsttempo wieder frei); der andere kommt mit dem Tempo der Richtung, Nase n15_abstand m hinter der eigenen Stelle; n15_s s (unter den 45 s von Regel 18); beide kommen n15_weiter m weiter.
+  // N15 (B1h, Lauf 13, 29.11.): der lange Wagen steht mit der Nase n15_vor m vor seiner Engstelle (wie vor einer Zone der Gegenrichtung, B1g: vor ihm ein Hindernis, Kreis n15_r m, n15_h m vor der Nase)
+  // und fährt nach n15_los s an (Hindernis weg); der andere kommt mit dem Tempo der Richtung, Nase n15_abstand m hinter der eigenen Stelle; n15_s s (unter den 45 s von Regel 18); beide kommen n15_weiter m weiter.
   // Gemessen 29.11., Lauf 13 (art/karte3/ausbau-b/b13-ursache.txt): im Langlauf N5 hielt der Nachbar neben dem wartenden Sattelzug, beim Anfahren schwenkte der in ihn – Regel 8 löste das Patt mit Berührung
-  n15_vor: [0, 3, 6], n15_los: [3, 6, 10], n15_abstand: 30, n15_s: 40, n15_weiter: 10, n15_min: 60,
+  n15_vor: [0, 3, 6], n15_los: [3, 6, 10], n15_abstand: 30, n15_s: 40, n15_weiter: 10, n15_min: 60, n15_h: 2, n15_r: 0.5,
   n11_vor: 40, n11_s: 15, n14_versatz: [-12, -10, -8, -6, -4, -2, 0], n14_s: 60, n14_weiter: 10, n12_vor: 25, n12_hinter: [2, 6, 10], n12_v: 9, n12_s: 20,
 };
 
@@ -356,8 +356,9 @@ if (will('N15')) {
   const P = P_('N15'), E = eng().filter(e => e.la > 6); let ber = 0, kern = 0, faelle = 0, haengt = 0, leer = 0; const b = [];
   for (const e of E) for (const vor of SOLL.n15_vor) for (const t of SOLL.n15_los) {
     const a = aufstellen(e.r, e.i, e.j, e.di - vor), c = aufstellen(e.r, e.j, e.i, e.dj - vor - SOLL.n15_abstand); if (!a || !c || a.seg[0] !== 'S') continue;
-    const w = [Object.assign(a, { l: e.la, v: 0, vmax: 0.001, bogen: ausfahrt(e.r, e.i) }), Object.assign(c, { l: e.lb, v: SOLL.tempo(e.r), bogen: ausfahrt(e.r, e.j) })];
-    const los = (k, A) => { if (k === Math.round(t * 30)) A[0].vmax = null; };
+    const w = [Object.assign(a, { l: e.la, v: 0, bogen: ausfahrt(e.r, e.i) }), Object.assign(c, { l: e.lb, v: SOLL.tempo(e.r), bogen: ausfahrt(e.r, e.j) })];
+    // er wartet wie vor einer Zone der Gegenrichtung: ein Hindernis (Kreis n15_r m) n15_h m vor seiner Nase auf seiner Linie, nach t s weg – sein Höchsttempo bleibt (er will fahren)
+    const H = punktE(lin(e.r, e.i), a.d + SOLL.n15_h), los = (k, A, V) => { if (k === 0) V.hindernisse = [{ x: H[0], y: H[1], r: SOLL.n15_r }]; if (k === Math.round(t * 30)) V.hindernisse = []; };
     const m = lauf(w, SOLL.n15_s, { jeSchritt: los }), o = lauf(w, SOLL.n15_s, { aus: true, jeSchritt: los }); faelle++; ber += m.ber; kern += m.kern; if (o.ber > 0) leer++;
     const weg = [0, 1].map(x => { const lane = 'S' + e.r + '_' + (x ? e.j : e.i), k = m.segs[x].length - 1; return m.segs[x][k] !== lane || m.spurD[x][k] - (w[x].seg === lane ? w[x].d : 0) > SOLL.n15_weiter; });
     if (!weg[0] || !weg[1]) { haengt++; if (b.length < 6) b.push('hängt: Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m, vor ' + vor + ' m, los nach ' + t + ' s'); }
