@@ -3,45 +3,385 @@
  "name": "[Laden mit Hinterzimmer]",
  "art": "schnitt",
  "vorlage": true,
- "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Vorlage 3 von 8 aus architektur.md 5a, Grauraum. Rahmen: u entlang der Front (von außen gesehen von links nach rechts), v von der Front in den Raum. Höhen über dem Boden. Der Raum liegt an eigenem Ort (hoehe_ueber_tuer) und darf größer sein als das Haus. Stellflächen sind Daten für Überfall (Kasse, Tresor, stiller Alarm), Kunden, Personal und Auslage (Vitrinen).",
- "masse": {"breite": 8.0, "tiefe": 12.0, "hoehe": 3.4},
+ "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Vorlage 3 von 8 aus architektur.md 5a, Grauraum. Rahmen: u entlang der Front (von außen gesehen von links nach rechts), v von der Front in den Raum. Höhen über dem Boden. Der Raum liegt an eigenem Ort (hoehe_ueber_tuer) und darf größer sein als das Haus. Stellflächen sind Daten für Überfall (Kasse, Tresor, stiller Alarm), Kunden, Personal und Auslage (Vitrinen). Fassung 2 (30.11.): Tür in der Mitte der Front, damit der Raum auf das Haus des Ladens passt (zweiter Prüfer 1.6); Schaufenster links und rechts der Tür.",
+ "masse": {
+  "breite": 8.0,
+  "tiefe": 12.0,
+  "hoehe": 3.4
+ },
  "wand_dicke": 0.2,
  "hoehe_ueber_tuer": 400.0,
- "tuer": {"id": "tuer_strasse", "u": [1.4, 2.6], "y": [0, 2.3], "name": "[Ladentür]", "innen_abstand": 1.4, "aussen_abstand": 1.6},
+ "tuer": {
+  "id": "tuer_strasse",
+  "u": [
+   3.35,
+   4.65
+  ],
+  "y": [
+   0,
+   2.3
+  ],
+  "name": "[Ladentür]",
+  "innen_abstand": 1.4,
+  "aussen_abstand": 1.6
+ },
  "innenwaende": [
-  {"id": "trennwand", "v": 8.0, "u": [0, 8.0], "tuer": {"u": [6.1, 7.3], "y": [0, 2.2], "name": "[Tür Hinterzimmer]"}}
+  {
+   "id": "trennwand",
+   "v": 8.0,
+   "u": [
+    0,
+    8.0
+   ],
+   "tuer": {
+    "u": [
+     6.0,
+     7.3
+    ],
+    "y": [
+     0,
+     2.2
+    ],
+    "name": "[Tür Hinterzimmer]"
+   }
+  }
  ],
  "zonen": [
-  {"id": "verkauf", "name": "[Verkaufsraum]", "v": [0, 8.0]},
-  {"id": "hinterzimmer", "name": "[Hinterzimmer]", "v": [8.0, 12.0]}
+  {
+   "id": "verkauf",
+   "name": "[Verkaufsraum]",
+   "v": [
+    0,
+    8.0
+   ]
+  },
+  {
+   "id": "hinterzimmer",
+   "name": "[Hinterzimmer]",
+   "v": [
+    8.0,
+    12.0
+   ]
+  }
  ],
  "blinde_fenster": [
-  {"name": "[Schaufenster]", "u": [3.4, 7.6], "y": [0.8, 2.6]}
+  {
+   "name": "[Schaufenster]",
+   "u": [
+    0.6,
+    3.0
+   ],
+   "y": [
+    0.8,
+    2.6
+   ]
+  },
+  {
+   "name": "[Schaufenster]",
+   "u": [
+    5.0,
+    7.4
+   ],
+   "y": [
+    0.8,
+    2.6
+   ]
+  }
  ],
  "moebel": [
-  {"name": "[Tresen]", "u": [2.8, 7.2], "v": [5.6, 6.4], "y": [0, 1.0]},
-  {"name": "[Kasse]", "u": [6.3, 6.8], "v": [5.7, 6.2], "y": [1.0, 1.3]},
-  {"name": "[Regal]", "u": [0.1, 0.6], "v": [1.0, 7.4], "y": [0, 2.0]},
-  {"name": "[Vitrine]", "u": [3.2, 5.0], "v": [2.6, 3.3], "y": [0, 1.0]},
-  {"name": "[Vitrine]", "u": [5.6, 7.4], "v": [2.6, 3.3], "y": [0, 1.0]},
-  {"name": "[Regal]", "u": [7.4, 7.9], "v": [8.4, 11.6], "y": [0, 2.0]},
-  {"name": "[Tisch]", "u": [3.0, 4.4], "v": [9.6, 10.4], "y": [0, 0.75]}
+  {
+   "name": "[Tresen]",
+   "u": [
+    2.8,
+    7.2
+   ],
+   "v": [
+    5.6,
+    6.4
+   ],
+   "y": [
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "[Kasse]",
+   "u": [
+    6.3,
+    6.8
+   ],
+   "v": [
+    5.7,
+    6.2
+   ],
+   "y": [
+    1.0,
+    1.3
+   ]
+  },
+  {
+   "name": "[Regal]",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    1.0,
+    7.4
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  },
+  {
+   "name": "[Vitrine]",
+   "u": [
+    0.8,
+    2.6
+   ],
+   "v": [
+    2.6,
+    3.3
+   ],
+   "y": [
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "[Vitrine]",
+   "u": [
+    5.4,
+    7.2
+   ],
+   "v": [
+    2.6,
+    3.3
+   ],
+   "y": [
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "[Regal]",
+   "u": [
+    7.4,
+    7.9
+   ],
+   "v": [
+    8.4,
+    11.6
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  },
+  {
+   "name": "[Tisch]",
+   "u": [
+    3.0,
+    4.4
+   ],
+   "v": [
+    9.6,
+    10.4
+   ],
+   "y": [
+    0,
+    0.75
+   ]
+  }
  ],
  "stellflaechen": [
-  {"id": "kasse", "zweck": "kasse", "zone": "verkauf", "u": [6.3, 6.8], "v": [5.7, 6.2], "y": 1.0, "auf": "[Tresen]", "name": "[Kasse]"},
-  {"id": "stiller_alarm", "zweck": "stiller_alarm", "zone": "verkauf", "u": [5.6, 6.0], "v": [6.05, 6.35], "y": 0.6, "unter": "[Tresen]", "name": "[Platz stiller Alarm]"},
-  {"id": "personal", "zweck": "personal", "zone": "verkauf", "u": [4.8, 6.4], "v": [6.7, 7.6], "name": "[Platz Personal]"},
-  {"id": "kunde_1", "zweck": "kunde", "zone": "verkauf", "u": [3.4, 4.4], "v": [4.4, 5.3], "name": "[Platz Kunde]"},
-  {"id": "kunde_2", "zweck": "kunde", "zone": "verkauf", "u": [5.6, 6.6], "v": [4.4, 5.3], "name": "[Platz Kunde]"},
-  {"id": "kunde_3", "zweck": "kunde", "zone": "verkauf", "u": [0.8, 1.8], "v": [3.0, 3.9], "name": "[Platz Kunde]"},
-  {"id": "auslage_1", "zweck": "auslage", "zone": "verkauf", "u": [3.2, 5.0], "v": [2.6, 3.3], "y": 1.0, "auf": "[Vitrine]", "name": "[Auslage]"},
-  {"id": "auslage_2", "zweck": "auslage", "zone": "verkauf", "u": [5.6, 7.4], "v": [2.6, 3.3], "y": 1.0, "auf": "[Vitrine]", "name": "[Auslage]"},
-  {"id": "auslage_3", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [1.0, 4.0], "y": 1.0, "in": "[Regal]", "name": "[Auslage]"},
-  {"id": "auslage_4", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [4.2, 7.4], "y": 1.0, "in": "[Regal]", "name": "[Auslage]"},
-  {"id": "tresor", "zweck": "tresor", "zone": "hinterzimmer", "u": [0.4, 1.4], "v": [10.8, 11.7], "name": "[Tresorplatz]"},
-  {"id": "lager_hinten", "zweck": "lager", "zone": "hinterzimmer", "u": [5.2, 7.0], "v": [10.4, 11.7], "name": "[Lagerplatz]"}
+  {
+   "id": "kasse",
+   "zweck": "kasse",
+   "zone": "verkauf",
+   "u": [
+    6.3,
+    6.8
+   ],
+   "v": [
+    5.7,
+    6.2
+   ],
+   "y": 1.15,
+   "name": "[Kasse]",
+   "in": "[Kasse]"
+  },
+  {
+   "id": "stiller_alarm",
+   "zweck": "stiller_alarm",
+   "zone": "verkauf",
+   "u": [
+    5.6,
+    6.0
+   ],
+   "v": [
+    6.05,
+    6.35
+   ],
+   "y": 0.6,
+   "unter": "[Tresen]",
+   "name": "[Platz stiller Alarm]"
+  },
+  {
+   "id": "personal",
+   "zweck": "personal",
+   "zone": "verkauf",
+   "u": [
+    4.8,
+    6.4
+   ],
+   "v": [
+    6.7,
+    7.6
+   ],
+   "name": "[Platz Personal]"
+  },
+  {
+   "id": "kunde_1",
+   "zweck": "kunde",
+   "zone": "verkauf",
+   "u": [
+    3.4,
+    4.4
+   ],
+   "v": [
+    4.4,
+    5.3
+   ],
+   "name": "[Platz Kunde]"
+  },
+  {
+   "id": "kunde_2",
+   "zweck": "kunde",
+   "zone": "verkauf",
+   "u": [
+    5.6,
+    6.6
+   ],
+   "v": [
+    4.4,
+    5.3
+   ],
+   "name": "[Platz Kunde]"
+  },
+  {
+   "id": "kunde_3",
+   "zweck": "kunde",
+   "zone": "verkauf",
+   "u": [
+    0.8,
+    1.8
+   ],
+   "v": [
+    3.6,
+    4.5
+   ],
+   "name": "[Platz Kunde]"
+  },
+  {
+   "id": "auslage_1",
+   "zweck": "auslage",
+   "zone": "verkauf",
+   "u": [
+    0.8,
+    2.6
+   ],
+   "v": [
+    2.6,
+    3.3
+   ],
+   "y": 1.0,
+   "auf": "[Vitrine]",
+   "name": "[Auslage]"
+  },
+  {
+   "id": "auslage_2",
+   "zweck": "auslage",
+   "zone": "verkauf",
+   "u": [
+    5.4,
+    7.2
+   ],
+   "v": [
+    2.6,
+    3.3
+   ],
+   "y": 1.0,
+   "auf": "[Vitrine]",
+   "name": "[Auslage]"
+  },
+  {
+   "id": "auslage_3",
+   "zweck": "auslage",
+   "zone": "verkauf",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    1.0,
+    4.0
+   ],
+   "y": 1.0,
+   "in": "[Regal]",
+   "name": "[Auslage]"
+  },
+  {
+   "id": "auslage_4",
+   "zweck": "auslage",
+   "zone": "verkauf",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    4.2,
+    7.4
+   ],
+   "y": 1.0,
+   "in": "[Regal]",
+   "name": "[Auslage]"
+  },
+  {
+   "id": "tresor",
+   "zweck": "tresor",
+   "zone": "hinterzimmer",
+   "u": [
+    0.4,
+    1.4
+   ],
+   "v": [
+    10.8,
+    11.7
+   ],
+   "name": "[Tresorplatz]"
+  },
+  {
+   "id": "lager_hinten",
+   "zweck": "lager",
+   "zone": "hinterzimmer",
+   "u": [
+    5.2,
+    7.0
+   ],
+   "v": [
+    10.4,
+    11.7
+   ],
+   "name": "[Lagerplatz]"
+  }
  ],
  "anwendung": [
-  {"laden": "L119", "haus": "G1918", "grund": "Juwelier (Art uhren): klassisches Ziel für Überfall und Heist (erfahrungen.md 12: Vitrinen); Erdgeschoss 8,2 × 13,3 m passt zur Vorlage 8 × 12 m; kein Kiosk, Imbiss, Currywurst oder Späti (dort kein Tresor, Spur A A12b)."}
+  {
+   "laden": "L119",
+   "haus": "G1918",
+   "grund": "Juwelier (Art uhren): klassisches Ziel für Überfall und Heist (erfahrungen.md 12: Vitrinen); Erdgeschoss 8,2 × 13,3 m passt zur Vorlage 8 × 12 m; kein Kiosk, Imbiss, Currywurst oder Späti (dort kein Tresor, Spur A A12b)."
+  }
  ]
 }

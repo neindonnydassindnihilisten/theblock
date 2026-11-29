@@ -17,6 +17,7 @@ const PRUEF = ['I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt z
 const ERG = [];
 function pruef(name, ok, info) { ERG.push({ name, ok }); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + name + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + name); }
 
+process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
 let IN;
 try { IN = require(KERN); } catch (e) { console.log('Kern fehlt oder lädt nicht: ' + KERN + ' (' + String(e.message).split('\n')[0] + ')'); PRUEF.forEach(p => pruef(p, false, ['Kern fehlt'])); ende(); }
 function ende() { const n = ERG.filter(e => e.ok).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); }
@@ -93,6 +94,7 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   }
   // Treppe auf 1 mm: Fuß und Richtung stehen in den Daten auf 3 Nachkommastellen (der Kern projiziert auf die gerundete Richtung)
   for (const r of R) for (const t of r.treppen) for (let s = 0.02; s <= t.l - 0.02; s += 0.25) { const x = t.a[0] + t.d[0] * s, z = t.a[1] + t.d[1] * s, soll = t.y0 + (t.y1 - t.y0) * s / t.l; n++; const y = W.boden(x, z, soll); if (y === null || Math.abs(y - soll) > 1e-3) f.push(r.id + ' Treppe bei ' + s.toFixed(2) + ' m: ' + y + ' statt ' + soll.toFixed(3)); }
+  { const [mx, mz] = mitte(KH.umriss); if (W.boden(mx, mz, undefined) !== KH.y0) f.push('Kesselhaus ohne Bezug (Autos, Sprungpunkte) liefert ' + W.boden(mx, mz, undefined) + ' statt den Boden unten'); }
   if (W.boden(LA.tueren[0].aussen.x, LA.tueren[0].aussen.z, LA.tueren[0].aussen.y) !== null) f.push('vor dem Laden liefert der Boden innen etwas (Raum schwebt über der Straße)');
   { const [mx, mz] = mitte(LA.umriss); if (W.boden(mx, mz, undefined) !== null || W.boden(mx, mz, LA.tueren[0].aussen.y) !== null) f.push('unter dem Schnitt-Raum (Straßenhöhe, auch ohne Bezug) liefert der Boden den Raum'); }
   pruef(PRUEF[1], !f.length && n > 1000, f.length ? f : [n + ' Punkte auf allen Böden und Treppen tragen (Raster ' + SOLL.raster_m + ' m, ±0,2 m), unter der Empore unten']);
@@ -119,7 +121,15 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
     }
     for (const o of r.oeffnungen.filter(o => o.art === 'fenster')) for (const y of ebenen) { const mx = (o.a[0] + o.b[0]) / 2, mz = (o.a[1] + o.b[1]) / 2; if (!W.blockiert(mx - o.n[0] * .1, mz - o.n[1] * .1, SOLL.r_figur, y)) f.push(r.id + ': durch ' + o.name + ' auf ' + y.toFixed(2)); }
   }
-  pruef(PRUEF[2], !f.length && n > 200 && tuerDurch >= 3, f.length ? f : [n + ' Stellen an allen Wänden je beide Richtungen gesperrt, ' + tuerDurch + ' Türen begehbar, Fenster gesperrt']);
+  let koerperGesperrt = 0;
+  for (const r of R) for (const k of r.koerper.filter(k => k.art === 'moebel' || k.art === 'saeule' || k.art === 'treppe')) {
+    const y = r.ebenen.map(e => e.y).filter(e => e <= k.y0 + .01).pop(); if (y === undefined || k.y1 < y + .35 || k.y0 > y + 2) continue;
+    const [cx, cz] = mitte(k.p), gross = Math.max(...k.p.map(q => Math.hypot(q[0] - cx, q[1] - cz)));
+    for (let a = 0; a < 4; a++) { const dx = Math.cos(a * Math.PI / 2 + .3), dz = Math.sin(a * Math.PI / 2 + .3); let x = cx + dx * (gross + 1.2), z = cz + dz * (gross + 1.2);
+      if (W.blockiert(x, z, SOLL.r_figur, y)) continue; let ok = true;
+      for (let st = 0; st < 60; st++) { const nx = x - dx * (gross + 1.2) / 60, nz = z - dz * (gross + 1.2) / 60; if (W.blockiert(nx, nz, SOLL.r_figur, y)) { ok = false; break; } x = nx; z = nz; }
+      if (ok) f.push(r.id + ': durch ' + (k.name || k.art) + ' hindurch'); else koerperGesperrt++; } }
+  pruef(PRUEF[2], !f.length && n > 200 && tuerDurch >= 3 && koerperGesperrt > 50, f.length ? f : [n + ' Stellen an allen Wänden je beide Richtungen gesperrt, ' + tuerDurch + ' Türen begehbar, Fenster gesperrt; Möbel, Säulen, Wangen: ' + koerperGesperrt + ' Wege hinein gesperrt']);
 }
 
 // ================= I4 Empore nur über die Treppe =================
@@ -196,6 +206,15 @@ function laufHin(W, r, mit) {      // läuft von 3 m vor der Tür hinein und wie
   // Blende: hält höchstens blende_max_s, setzt nach blende_ab_s
   { const W = neu(), t = LA.tueren[0]; let k = 0, gesetzt = -1, frei = -1; W.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: false });
     for (let i = 0; i < 90; i++) { const a = W.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: false }); if (a && a.setze && gesetzt < 0) gesetzt = (i + 1) * SOLL.dt; if (gesetzt >= 0 && frei < 0 && W.zustand().blende === 0) frei = (i + 1) * SOLL.dt; }
+    { const W4 = neu(), st = { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: false }; let max = 0, nachher = 0, gs = false, halteFalsch = 0;
+      for (let i = 0; i < 40; i++) { const a = W4.schritt(SOLL.dt, st); if (a && a.setze) { gs = true; Object.assign(st, a.setze); }   // wie der Motor: die Figur steht danach am gesetzten Platz
+        const z = W4.zustand(); max = Math.max(max, z.blende); if (gs && z.blende > 0) nachher++;
+        if (z.blende > 0 && (!z.halte || Math.hypot(z.halte.x - (gs ? t.innen.x : t.x + t.n[0] * .6), z.halte.z - (gs ? t.innen.z : t.z + t.n[1] * .6)) > .01)) halteFalsch++; }
+      if (max < .95) f.push('Blende wird nicht dunkel (höchstens ' + max.toFixed(2) + ')'); if (nachher < 5) f.push('kein Aufblenden nach dem Setzen (' + nachher + ' Schritte)'); if (halteFalsch) f.push(halteFalsch + ' Schritte der Blende ohne richtigen Halteplatz'); }
+    { const W5 = neu(); let a2 = null; for (let i = 0; i < 40; i++) { const a = W5.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y + 10, blick: 0, auto: false }); if (a || W5.zustand().blende > 0) { a2 = 1; break; } } if (a2) f.push('Tür löst 10 m über dem Boden aus'); }
+    { const W6 = neu(), st = { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: false }; W6.schritt(SOLL.dt, st); W6.schritt(SOLL.dt, st); let setz = 0;
+      for (let i = 0; i < 30; i++) { const a = W6.schritt(SOLL.dt, Object.assign({}, st, { auto: true })); if (a && a.setze) setz++; } if (setz || W6.zustand().blende > 0) f.push('Einsteigen während der Blende bricht sie nicht ab');
+      const W7 = neu(); W7.schritt(SOLL.dt, st); W7.abbrechen(); for (let i = 0; i < 30; i++) { const a = W7.schritt(SOLL.dt, Object.assign({}, st, { x: st.x + t.n[0] * 3, z: st.z + t.n[1] * 3 })); if (a && a.setze) setz++; } if (setz) f.push('abbrechen() setzt trotzdem'); }
     if (gesetzt < 0 || Math.abs(gesetzt - SOLL.blende_ab_s) > 2 * SOLL.dt) f.push('Blende setzt nach ' + gesetzt.toFixed(3) + ' s statt ' + SOLL.blende_ab_s);
     if (frei < 0 || frei > SOLL.blende_max_s) f.push('Blende frei nach ' + frei.toFixed(3) + ' s');
     const W3 = neu(); for (let i = 0; i < 60; i++) { const a = W3.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: true }); if (a && a.setze) { f.push('im Auto durch die Ladentür'); break; } } }
@@ -226,7 +245,9 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
   for (const sx of [-1, 0, 1]) for (const sy of [-1, 0, 1]) for (const t of [.25, .5, .75, 1]) {
     const p = [0, 1, 2].map(i => eye[i] + (f[i] * SOLL.near + rechts[i] * sx * hw + up[i] * sy * hh) * t);
     if (t === .25 && sx === 0 && sy === 0 && !imPoly(eye[0], eye[2], r.umriss)) return 'Kamera außerhalb des Raums';   // draußen hinter der Tür sehen ist erlaubt (offene Tür); Wände fangen die Proben darunter
-    for (const k of r.koerper) if ((k.art === 'wand' || k.art === 'treppe') && p[1] >= k.y0 && p[1] <= k.y1 && imPoly(p[0], p[2], k.p)) return k.art === 'wand' ? 'in der Wand' : 'in der Treppenwange';
+    for (const k of r.koerper) if ((k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6)) && p[1] >= k.y0 && p[1] <= k.y1 && imPoly(p[0], p[2], k.p)) return 'in ' + (k.name || k.art);   // Wände, Wangen, hohe Körper (eigene Regel: ab 1,6 m sieht man nicht darüber)
+    for (const b of r.boeden) if (b.ebene > 0 && p[1] > b.y - r.empore_dicke - .01 && p[1] < b.y + .01 && imPoly(p[0], p[2], b.p)) return 'in der Empore';
+    const dach = r.decke ? r.decke.y0 : r.huelle.filter(h => imPoly(p[0], p[2], h.p)).reduce((m, h) => Math.min(m, h.oben), 1e9); if (p[1] > dach) return 'über der Decke (' + dach.toFixed(2) + ')';
     const d = decke(r, p[0], p[2], eye[1]); if (d !== null && p[1] > d) return 'über der Decke (' + d.toFixed(2) + ')';   // Decke = nächste Fläche über dem Auge
     const b = W.boden(p[0], p[2], eye[1] - 1.5); if (b !== null && p[1] < b - .01) return 'unter dem Boden';
   }
@@ -259,6 +280,12 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
         if (e1) f.push(r.id + ' Schulter auf der Treppe bei ' + sd.toFixed(1) + ' m, Gier ' + gier.toFixed(2) + ' Neig ' + neig + ': ' + e1);
         const e2 = durchWand(W, r, [x, y + SOLL.ego_hoehe, z], c.f, c.rechts, SOLL.fov_ego); if (e2) f.push(r.id + ' Brust auf der Treppe bei ' + sd.toFixed(1) + ' m: ' + e2); } }
     // draußen: nichts ausgeblendet
+    { const Wd = neu(); Wd.schritt(SOLL.dt, { x: KH.tueren[0].aussen.x, z: KH.tueren[0].aussen.z, y: KH.tueren[0].aussen.y, blick: 0, auto: false }); const [mx, mz] = mitte(KH.umriss);
+      if (!Wd.blockiert(mx, mz, SOLL.kamera_r)) f.push('draußen geht die Kamera ins Kesselhaus'); }
+    { const Wk = neu(), xs = r.umriss.map(p => p[0]), zs = r.umriss.map(p => p[1]); let k = 0;
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x += .7) for (let z = Math.min(...zs); z <= Math.max(...zs); z += .7) { if (imPoly(x, z, r.umriss) || polyAbst(x, z, r.umriss) < .05) continue; k++;
+        Wk.schritt(SOLL.dt, { x, z, y: r.y0, blick: 0, auto: false }); if (Wk.zustand().drinnen || Wk.dachAus(0)) { f.push(r.id + ': außerhalb des Umrisses (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ') gilt als drinnen'); break; } }
+      if (r.art === 'nahtlos' && k < 10) f.push('zu wenig Punkte neben dem Umriss'); }
     if (r.art === 'schnitt') { const [mx, mz] = mitte(r.umriss); W.schritt(SOLL.dt, { x: mx, z: mz, y: r.tueren[0].aussen.y, blick: 0, auto: false }); if (W.zustand().drinnen) f.push(r.id + ': auf Straßenhöhe unter dem Raum gilt als drinnen'); }
     const t = r.tueren[0]; W.schritt(SOLL.dt, { x: t.aussen.x + t.n[0] * 3, z: t.aussen.z + t.n[1] * 3, y: t.aussen.y, blick: 0, auto: false });
     for (const m of [0, 1, 2, 4]) if (W.schnittHoehe(m, t.aussen.y) !== Infinity || W.dachAus(m)) f.push(r.id + ': draußen blendet Sicht ' + m + ' aus');
@@ -275,6 +302,9 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     if (!st || st.raum !== LA.id) f.push('Speichern drinnen kennt den Raum nicht');
     if (!a || Math.hypot(a.x - t.innen.x, a.z - t.innen.z) > .01 || Math.abs(a.y - t.innen.y) > .01) f.push('Laden setzt nicht an denselben Platz');
     else { W2.schritt(SOLL.dt, { x: a.x, z: a.z, y: a.y, blick: a.blick, auto: false }); if (!W2.spielerDrinnen() || W2.raum() !== LA.id) f.push('nach dem Laden nicht drinnen'); }
+    if (!st || Math.abs(st.blick - 1) > 1e-9) f.push('Speichern ohne Blick');
+    const tr = LA.koerper.find(k => k.name === '[Tresen]'), [tx_, tz_] = mitte(tr.p);
+    for (const [nm, q] of [['im Tresen', { v: 1, raum: LA.id, x: tx_, z: tz_, y: LA.y0, blick: 0 }], ['in der Luft', { v: 1, raum: LA.id, x: t.innen.x, z: t.innen.z, y: LA.y0 + 5, blick: 0 }]]) { const a3 = W2.laden(q); if (!a3 || Math.hypot(a3.x - t.aussen.x, a3.z - t.aussen.z) > .01) f.push('Stand ' + nm + ' wird angenommen'); }
     const kaputt = W2.laden({ v: 1, raum: LA.id, x: 0, z: 0, y: 0, blick: 0 }); if (!kaputt || Math.hypot(kaputt.x - t.aussen.x, kaputt.z - t.aussen.z) > .01) f.push('kaputter Stand landet nicht vor der Tür');
     if (W2.laden({ v: 1, raum: 'gibt-es-nicht', x: 0, z: 0, y: 0 }) !== null) f.push('unbekannter Raum wird geladen');
     const W3 = neu(); W3.schritt(SOLL.dt, { x: t.aussen.x, z: t.aussen.z, y: t.aussen.y, blick: 0, auto: false }); const s3 = W3.speichern(); if (s3.raum !== null) f.push('draußen speichert einen Raum'); }
@@ -284,6 +314,8 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     const w = KH.koerper.find(k => k.art === 'wand' && k.y0 <= y && k.y1 >= y + 1), [mx, mz] = mitte(w.p), [cx, cz] = mitte(KH.umriss);
     const dx = mx - cx, dz = mz - cz, l = Math.hypot(dx, dz); if (W.sichtFrei(mx + dx / l * 3, mz + dz / l * 3, mx - dx / l * 3, mz - dz / l * 3, y)) f.push('Sicht durch die Wand frei');
     const tl = LA.tueren[0]; if (W.sichtFrei(tl.aussen.x, tl.aussen.z, tl.innen.x, tl.innen.z, tl.innen.y + 1.6)) f.push('Schnitt-Raum von draußen sichtbar'); }
+  { const W = neu(), ev = []; const ab = W.abonniere(e => ev.push(e)); ab(); const t = LA.tueren[0]; for (let i = 0; i < 3; i++) W.schritt(SOLL.dt, { x: t.innen.x, z: t.innen.z, y: t.innen.y, blick: 0, auto: false }); if (ev.length) f.push('Abmelden wirkt nicht'); }
+  { const W = neu(); const a = W.stellflaechen(LA.id, 'tresor'); a[0].p[0][0] += 100; a[0].zweck = 'x'; const b = W.stellflaechen(LA.id, 'tresor'); if (!b.length || Math.abs(b[0].p[0][0] - a[0].p[0][0] + 100) > 1e-9) f.push('Stellflächen geben Verweise auf die Kerndaten heraus'); }
   // Stellflächen über die Schnittstelle (Überfall, Spur A)
   { const W = neu(); for (const z of ['kasse', 'tresor', 'stiller_alarm', 'kunde']) if (!W.stellflaechen(LA.id, z).length) f.push('Stellfläche ' + z + ' fehlt über die Schnittstelle');
     if (W.stellflaechen(LA.id, 'tresor')[0].zone !== 'hinterzimmer') f.push('Tresor über die Schnittstelle nicht im Hinterzimmer');
@@ -304,6 +336,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     if (sig(a) !== sig(c)) f.push(r.id + ': mit 1/60 s anders als mit 1/30 s');
   }
   const W1 = neu(), W2 = neu(); laufHin(W1, LA); laufHin(W2, LA); if (W1.pruefsumme() !== W2.pruefsumme()) f.push('Prüfsumme verschieden');
+  { const W3 = neu(); if (W3.pruefsumme() === W1.pruefsumme()) f.push('Prüfsumme zeigt den Durchgang nicht'); }
   pruef(PRUEF[7], !f.length, f.length ? f : ['zweimal gleich, 1/30 s wie 1/60 s, Prüfsumme gleich']);
 }
 ende();

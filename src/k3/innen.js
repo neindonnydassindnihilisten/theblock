@@ -6,7 +6,7 @@
   'use strict';
   // Regeln (Zahlen aus dem Bauzettel; eigene Wahl, kippbar, wahlen-e.md)
   const REGELN = {
-    wand_plus: 0.15,        // an Wänden und Treppenwangen hält die Figur 0,15 m mehr Abstand als ihr Radius (Nahebene der Brustsicht reicht 0,49 m, W7)
+    wand_plus: 0.2,         // an Wänden, Treppenwangen und hohen Körpern hält die Figur 0,2 m mehr Abstand als ihr Radius (Nahebene der Brustsicht reicht bis 0,54 m, W7)
     kamera_wand: 0.5,       // Kamera drinnen: mindestens so weit von jeder Wand (Nahebene der Schultersicht reicht 0,45 m)
     kamera_decke: 0.35,     // Kamera drinnen: so weit unter der Decke (Empore, Traufe, Decke des Raums)
     tuer_radius: 0.9,       // Schnitt: so nah an der Tür beginnt die Blende
@@ -34,7 +34,7 @@
     constructor(daten, opt) {
       this.REGELN = Object.assign({}, REGELN, (opt && opt.regeln) || {});
       this.raeume = daten.raeume.map(r => {
-        kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.kw = r.k.filter(k => k.art === 'wand' || k.art === 'treppe');
+        kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6); }); r.kw = r.k.filter(k => k.hart);
         r.oben = r.dach; r.boeden.forEach(kasten); r.treppen.forEach(kasten); return r; });
       this.tueren = [];
       for (const r of this.raeume) for (const t of r.tueren) if (t.art === 'schnitt') this.tueren.push({ t, r });
@@ -77,20 +77,23 @@
       const R = this.REGELN;
       if (y === undefined) {                       // Kamera (der Motor fragt ohne Höhe)
         const a = this.zust.raum ? this.raumNach(this.zust.raum) : null;
-        if (a) { if (!imPoly(x, z, a.umriss)) return true; const rr = Math.max(r, R.kamera_wand); for (const k of a.kw) if (nahe(x, z, k, rr)) return true; return false; }   // drinnen: Wände und Treppenwangen
+        if (a) { if (!imPoly(x, z, a.umriss)) return true; const rr = Math.max(r, R.kamera_wand), py = this.letzt ? this.letzt.y : a.y0;   // drinnen: Wände, Wangen, hohe Körper – nur die auf Höhe der Kamera (Füße − 0,5 bis + 4 m)
+          for (const k of a.kw) { if (k.y0 > py + 4 || k.y1 < py - .5) continue; if (nahe(x, z, k, rr)) return true; } return false; }
         for (const q of this.raeume) { if (q.art !== 'nahtlos' || x < q.a - r || x > q.c + r || z < q.b - r || z > q.d + r) continue; if (imPoly(x, z, q.umriss)) return true; for (const k of q.w) if (nahe(x, z, k, r)) return true; }
         return false;
       }
       for (const q of this.raeume) {
         if (x < q.a - r - 1 || x > q.c + r + 1 || z < q.b - r - 1 || z > q.d + r + 1) continue;
-        for (const k of q.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.art === 'wand' || k.art === 'treppe' ? r + R.wand_plus : r)) return true; }
+        for (const k of q.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.hart ? r + R.wand_plus : r)) return true; }
       }
       return false;
     }
     // Kamera der Schultersicht: liegt der letzte Versuch noch an der Wand, an den Kopf (k = 0); Höhe unter der Decke
     kameraK(tp, rv, A, k) {
       if (!this.zust.raum) return k;
-      for (let kk = k; kk > 1e-9; kk -= .06) { const x = tp[0] - rv[0] * A * kk, z = tp[2] - rv[2] * A * kk; if (!this.blockiert(x, z, 0.22) && !this.unterTreppe(x, z, tp[1] - rv[1] * A * kk)) return kk; }
+      // drinnen: die ganze Strecke vom Kopf zur Kamera muss frei sein (sonst springt sie durch eine dünne Wand in den Nachbarraum), nicht nur ihr Ende
+      const frei = kk => { const n = Math.max(1, Math.ceil(A * kk / .15)); for (let i = 1; i <= n; i++) { const t = kk * i / n, x = tp[0] - rv[0] * A * t, z = tp[2] - rv[2] * A * t; if (this.blockiert(x, z, 0.22) || this.unterTreppe(x, z, tp[1] - rv[1] * A * t)) return false; } return true; };
+      for (let kk = Math.min(k, 1); kk > 1e-9; kk -= .06) if (frei(kk)) return kk;
       return 0;
     }
     unterTreppe(x, z, y) {          // Kamera nie unter der Lauffläche einer Treppe (dort ist sie zu; die Wangen sperren nur die Seiten)
@@ -100,7 +103,7 @@
     }
     kameraY(eye, steht) {           // unter der niedrigsten Decke im Umkreis der Nahebene (0,5 m), damit sie nicht in eine Platte ragt
       if (!this.zust.raum) return eye[1]; let y = eye[1];
-      for (let i = -1; i < 8; i++) { const x = eye[0] + (i < 0 ? 0 : Math.cos(i * Math.PI / 4) * .5), z = eye[2] + (i < 0 ? 0 : Math.sin(i * Math.PI / 4) * .5), d = this.decke(x, z, steht + 0.5); if (d !== null) y = Math.min(y, d - this.REGELN.kamera_decke); }
+      for (let i = -1; i < 8; i++) { const x = eye[0] + (i < 0 ? 0 : Math.cos(i * Math.PI / 4) * .5), z = eye[2] + (i < 0 ? 0 : Math.sin(i * Math.PI / 4) * .5), d = this.decke(x, z, Math.min(steht + 0.5, eye[1] - 0.4)); if (d !== null) y = Math.min(y, d - this.REGELN.kamera_decke); }   // auch eine Platte neben der Treppe, in die das Auge ragen würde
       return y;
     }
     schnittHoehe(sicht, steht) { return this.zust.raum && this.REGELN.sichten_mit_schnitt.includes(sicht) ? steht + this.REGELN.schnitt_ueber : Infinity; }
@@ -111,6 +114,7 @@
       for (const e of this.post) for (const f of this.abo) f(e);                    // Ereignisse wirken in der nächsten Runde (verbindungen.md)
       this.post = [];
       let aktion = null;
+      if (this.blende && s.auto) this.abbrechen();                                     // eingestiegen während der Blende: kein Schnitt
       if (this.blende) {
         const b = this.blende; b.t += dt;
         if (!b.gesetzt && b.t >= R.blende_ab - 1e-9) { b.gesetzt = true; aktion = { setze: Object.assign({}, b.ziel) }; s = Object.assign({}, s, b.ziel); this.zaehler.schnitte++; }
@@ -137,6 +141,7 @@
       return aktion;
     }
     start(d, wohin, s) { const z = d.t[wohin]; this.blende = { tuer: d.t.id, raum: d.r.id, wohin, t: 0, gesetzt: false, start: { x: s.x, z: s.z }, ziel: { x: z.x, z: z.z, y: z.y, blick: z.blick } }; this.scharf[d.t.id + '@' + d.r.id] = false; }
+    abbrechen() { this.blende = null; }                                             // Sprung, Laden eines Stands, Einsteigen: laufende Blende verwerfen (Tür bleibt bis zum Weggehen unscharf)
     zustand() {
       const r = this.zust.raum ? this.raumNach(this.zust.raum) : null, b = this.blende, R = this.REGELN;
       const wert = !b ? 0 : b.t < R.blende_ab ? b.t / R.blende_ab : Math.max(0, 1 - (b.t - R.blende_ab) / R.blende_auf);

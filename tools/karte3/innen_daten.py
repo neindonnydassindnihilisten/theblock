@@ -124,8 +124,11 @@ def kesselhaus(H, hoehe):
     def _gross(g): return max(getattr(g, 'geoms', [g]), key=lambda x: x.area)
     eflaechen = [_gross(Polygon(quad(P, f['s'][0], f['s'][1], f['q'][0], f['q'][1])).intersection(innen_)) for f in EM['flaechen']]
     E = unary_union(eflaechen).buffer(0)
-    tr = V['treppen'][0]; TQ = Polygon(quad(P, tr['s'][0], tr['s'][1], tr['q'][0], tr['q'][1]))
-    luecke = Polygon(quad(P, tr['oben_s'] - .25, tr['oben_s'] + .25, tr['q'][0], tr['q'][1]))
+    # Treppe allgemein: Fuß „von“, Kopf „nach“ (im Rahmen s, q), Breite; Rechteck in der Welt
+    tr = V['treppen'][0]; fu = np.array(P(*tr['von'])); ko = np.array(P(*tr['nach'])); tl = float(np.linalg.norm(ko - fu)); td = (ko - fu) / tl; tq = np.array([-td[1], td[0]]); hb = tr['breite'] / 2
+    TRE = lambda t0, t1, q0, q1: [tuple(fu + td * t0 + tq * q0), tuple(fu + td * t1 + tq * q0), tuple(fu + td * t1 + tq * q1), tuple(fu + td * t0 + tq * q1)]
+    TQ = Polygon(TRE(0, tl, -hb, hb))
+    luecke = Polygon(TRE(tl - .25, tl + .25, -hb, hb))
     frei_ = umriss.buffer(-(d + .15))
     gl = E.boundary.intersection(frei_).difference(luecke)
     gl_linien = [g for g in getattr(gl, 'geoms', [gl]) if g.geom_type == 'LineString' and g.length > .2]
@@ -143,20 +146,29 @@ def kesselhaus(H, hoehe):
                 for sg in (1, -1):
                     cx, cz = px + sg * -uz * .25, pz + sg * ux * .25
                     if E.contains(Point(cx, cz)): break
-                fuss = Polygon(quad(P, tr['unten_s'] - .2, tr['unten_s'] + 1.8, tr['q'][0] - .2, tr['q'][1] + .2))
+                fuss = Polygon(TRE(-1.8, .2, -hb - .2, hb + .2))
                 if fuss.distance(Point(cx, cz)) < .4 or TQ.distance(Point(cx, cz)) < .3: continue
                 s_ = EM['saeule'] / 2
                 prisma(KOERPER, [(cx - s_, cz - s_), (cx + s_, cz - s_), (cx + s_, cz + s_), (cx - s_, cz + s_)], y0, y1 - EM['dicke'], 'saeule', '[Säule]')
-    # Treppe: Rampe vom Fuß (unten_s) zum Kopf (oben_s), Wangen je 1 m als Stufen (unten geschlossen, oben Geländer 1 m)
-    fu = np.array(P(tr['unten_s'], (tr['q'][0] + tr['q'][1]) / 2)); ko = np.array(P(tr['oben_s'], (tr['q'][0] + tr['q'][1]) / 2)); tl = float(np.linalg.norm(ko - fu)); td = (ko - fu) / tl
+    # Treppe: Rampe vom Fuß zum Kopf, Wangen je 1 m als Stufen (unten geschlossen, oben Geländer 1 m); Unterseite am Kopf zu (unter der Treppe kommt keiner hin)
     TREPPE = dict(id=tr['id'], name=tr['name'], p=[[R2(x), R2(z)] for x, z in TQ.exterior.coords[:-1]], a=[R2(v) for v in fu], d=[R2(v) for v in td], l=R2(tl), y0=R2(y0 + tr['y'][0]), y1=R2(y0 + tr['y'][1]))
-    ss = 1.0 if tr['oben_s'] < tr['unten_s'] else -1.0
-    for qr in ((tr['q'][0] - tr['rand'], tr['q'][0]), (tr['q'][1], tr['q'][1] + tr['rand'])):
-        nseg = int(round(tl))
+    nseg = int(round(tl))
+    for q0, q1 in ((-hb - tr['rand'], -hb), (hb, hb + tr['rand'])):
         for i in range(nseg):
-            sa = tr['unten_s'] - ss * tl * i / nseg; sb = tr['unten_s'] - ss * tl * (i + 1) / nseg
             hoch = y0 + tr['y'][0] + (tr['y'][1] - tr['y'][0]) * (i + 1) / nseg + 1.0
-            prisma(KOERPER, quad(P, min(sa, sb), max(sa, sb), qr[0], qr[1]), y0, hoch, 'treppe', '[Treppenwange]')
+            prisma(KOERPER, TRE(tl * i / nseg, tl * (i + 1) / nseg, q0, q1), y0, hoch, 'treppe', '[Treppenwange]')
+    prisma(KOERPER, TRE(tl - .02, tl + tr['rand'], -hb - tr['rand'], hb + tr['rand']), y0, y0 + tr['y'][1] - tr['unterseite_zu'], 'treppe', '[Treppe Unterseite]')
+    # Innenwände (im Rahmen), Stützen, Unterzüge
+    for iw in V.get('innenwaende', []):
+        A_, B_ = np.array(P(*iw['a'])), np.array(P(*iw['b'])); ll = float(np.linalg.norm(B_ - A_)); uu = (B_ - A_) / ll; nn = np.array(P(iw['a'][0] + iw['nach'][0], iw['a'][1] + iw['nach'][1])) - A_
+        o = iw.get('oeffnung'); ta = abs(o['q'][0] - iw['a'][1]); tb = abs(o['q'][1] - iw['a'][1]); ta, tb = min(ta, tb), max(ta, tb)
+        for (a_, b_, c_, e_) in rechtecke_ohne(0, ll, 0, iw['y'][1], [(ta, tb, 0, o['y'][1])] if o else []):
+            pp = [A_ + uu * a_, A_ + uu * b_, A_ + uu * b_ + nn * d, A_ + uu * a_ + nn * d]
+            prisma(KOERPER, pp, y0 + c_, y0 + e_, 'wand', iw['name'], innen=1)
+    for st in V.get('stuetzen', []):
+        b2 = st['breite'] / 2; prisma(KOERPER, quad(P, st['s'] - b2, st['s'] + b2, st['q'] - b2, st['q'] + b2), y0 + st['y'][0], y0 + st['y'][1], 'saeule', st['name'])
+    for uz in V.get('unterzuege', []):
+        prisma(KOERPER, quad(P, uz['s'][0], uz['s'][1], uz['q'][0], uz['q'][1]), y0 + uz['y'][0], y0 + uz['y'][1], 'saeule', uz['name'])
     for m_ in V['moebel']:
         prisma(KOERPER, quad(P, m_['s'][0], m_['s'][1], m_['q'][0], m_['q'][1]), y0 + m_['y'][0], y0 + m_['y'][1], 'moebel', m_['name'], ebene=m_.get('ebene', 0))
     yE = {e['n']: y0 + e['y'] for e in V['ebenen']}
