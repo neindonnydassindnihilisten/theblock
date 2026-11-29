@@ -129,12 +129,12 @@ BEWOHNER_D = 'art/karte3/versorgung-nachfrage.json'
 VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, Anteil im Kern, Mindestabstand gleicher Art in m, Quelle)
  ('D2', 'bank', ('bank',), 2455, 0.2, 50, 'Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6; 1996 eher mehr); Kern 20 % (eigene Wahl, SB10)'),
  ('D2', 'post', ('post',), 6833, 0.0, 300, 'Planziel der Post Ende 1996: 12 000 Filialen = 1 je 6 833 EW (BT-Drs. 13/6556); die 17 000 von 1996 enthalten die vielen Landposten (Prüfer 7)'),
- ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002)'),
- # Fachhandel nach Kaufkraft: Einwohner je Geschäft (Handels- und Gaststättenzählung 1993) ÷ Anteil, der in der Stadt gekauft wird (1 − abfluss der Kategorie in daten/wirtschaft.json)
- ('D3', 'klamotten', ('klamotten',), 4260, 0.5, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); Hälfte in der Stadt (abfluss bekleidung 0,5); Kern 50 % (Innenstadt, eigene Wahl)'),
- ('D3', 'schuhe', ('schuhe',), 14200, 0.5, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); Hälfte in der Stadt (abfluss bekleidung 0,5); Kern 50 %'),
- ('D3', 'drogerie', ('drogerie',), 14400, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1); 90 % in der Stadt (abfluss koerperpflege 0,1)'),
- ('D3', 'getraenke', ('getraenke', 'getraenkemarkt'), 5700, 0.0, 150, 'Getränke-Fachhandel Nürnberg 1993: 136 = 1 je rund 3 700 EW (Sonderbericht HGZ 1993, Tab. 4.1.1; Westen, schwache Quelle); 65 % in der Stadt (abfluss lebensmittel 0,35)'),
+ ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); nur an Haupt-/Sammelstraßen (Fassung 3)'),
+ # Fachhandel (Fassung 3 nach dem zweiten Prüfer D3–D5): Einwohner je Geschäft aus der Handels- und Gaststättenzählung 1993 ohne Umrechnung (die Zahl enthält Abfluss und Zufluss schon);
+ # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
+ ('D3', 'klamotten', ('klamotten',), 4260, 1.0, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); davon die Hälfte, weil Wirtschaft I keine Kundschaft aus dem Umland kennt (gemessen: mit 1 je 2 130 waren 22 von 37 Bekleidungsläden in Not – WD16); zentrenrelevant – im Kern'),
+ ('D3', 'schuhe', ('schuhe',), 14200, 1.0, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); davon die Hälfte wie Bekleidung (WD16); zentrenrelevant – im Kern'),
+ ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1)'),
  ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
 ]
 PAKETE_D = ('D2', 'D3')              # welche Pakete der Spur D gebaut sind
@@ -143,7 +143,7 @@ KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
 VORSTADT_BANK_D = ('sparkasse', 'sparkasse', 'genossenschaft')   # in den Vorstädten 2 : 1 – Sparkasse mit dem dichtesten Netz (eigene Wahl WD7, nicht an Ost-Zahlen geprüft)
 POST_BANK_ABSTAND_D = 60             # Post nicht Wand an Wand mit einer Bank (Prüfer 3; eigene Wahl) – außer in der Platte: Dienstleistungszentrum mit Post und Sparkasse unter einem Dach
-ECKE_D = ('supermarkt',)            # Lebensmittel auch an Ecken von Wohnstraßen (SB10 „Läden an Hauptstraßen und Ecken“; Nahversorgung im Wohngebiet), Banken und Post nicht (Prüfer 1)
+ECKE_D = ()                          # Fassung 3: auch Lebensmittelmärkte nicht an Ecken von Wohnstraßen – dort passt kein Markt ab 400 m² ins Erdgeschoss (zweiter Prüfer D3 A1)
 NICHT_GESETZT_D = []                 # Stellen, für die kein Platz war (Ausgabe in laeden.json → nicht_gesetzt_d)
 PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]', 'klamotten': '[Bekleidung %d]', 'schuhe': '[Schuhe %d]', 'drogerie': '[Drogerie %d]',
                  'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]'}

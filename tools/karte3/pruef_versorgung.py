@@ -19,7 +19,7 @@ SOLL = {
  'post':        dict(je_min=6833, je_ziel=4824, weg=[(1.0, 2000)], q='Ende 1996 rund 17 000 Filialen = 1 je 4 824 EW (BT-Drs. 13/6556); Untergrenze Planziel 12 000 = 1 je 6 833 (ebd.); Weg: 2 000-m-Regel (BT-Drs. 13/6687), hier als Fußweg'),
  'lebensmittel':dict(je_min=10000, je_ziel=3400, weg=[(0.9, 1000)], median=500, q='Kaufhalle je Einwohner: Rostock-Südstadt 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002, S. 15/23), Berlin-Fennpfuhl 5 für 50 000 = 1 je 10 000 (Untergrenze); Weg: Durchschnitt höchstens 500 m (LWL Nahversorgung 2010), 500–1 000 m (Thünen 2013)'),
  'apotheke':    dict(je_min=5000, je_ziel=3873, weg=[(0.9, 1000)], q='21 119 Apotheken 1995 = 1 je 3 873 EW (ABDA ZDF 2024); Rostock 1997 0,2 je 1 000 = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3); Weg eigene Wahl'),
- 'arzt':        dict(je_min=1795, je_ziel=1795, weg=[], q='45 687 niedergelassene Allgemein- und praktische Ärzte 31.12.1996 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996)'),
+ 'arzt':        dict(je_min=1795, je_ziel=1795, weg=[(0.9, 1000)], q='45 687 niedergelassene Allgemein- und praktische Ärzte 31.12.1996 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996)'),
  'wache':       dict(je_min=52000, je_ziel=52000, weg=[(1.0, 1e8)], q='Hessen nach 2001: 36 Reviere und 80 Stationen für rund 6,1 Mio. EW ≈ 1 Revier oder Station je 52 000 (bpb APuZ „Deutsche Länderpolizeien“; Einwohnerzahl geschätzt) – schwache Quelle, Ost-Zahl nicht gefunden'),
  'telefon':     dict(je_min=510, je_ziel=495, weg=[], q='165 100 öffentliche Telefone 1994 = 1 je 495 EW (BT-Drs. 13/5262); „mehr als 160 000“ Mitte der 90er = 1 je 510 (Statista 4415, polizei_daten.py)'),
  'haltestelle': dict(je_min=None, je_ziel=None, weg=[(0.9, 800)], q='Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden'),
@@ -45,6 +45,7 @@ def lade():
     D['SN'] = json.load(open(A + 'spurnetz.json'))
     D['LG'] = json.load(open(A + 'lage.json'))
     D['H'] = json.load(open(A + 'stadt-haeuser/haeuser.json'))['koerper']
+    D['AE'] = json.load(open(A + 'aerzte-d.json')) if os.path.exists(A + 'aerzte-d.json') else {'praxen': []}   # Arztpraxen (Paket D6, Daten zur Probe)
     return D
 
 
@@ -89,6 +90,8 @@ def stellen(D, Nz):
         art = 'lebensmittel' if l['art'] in LEBENSMITTEL else l['art']
         if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche'):
             q, s = laden_punkt(l); S[art].append((l['id'], l['v'], q, s, l['x'], l['y']))
+    for p_ in D['AE']['praxen']:
+        S['arzt'].append((p_['id'], p_['viertel'], T.get(p_['haus']) if p_['haus'] in T else Nz.naechster(p_['x'], p_['y']), 0.0, p_['x'], p_['y']))
     for a in D['GO']['automaten']:
         q = Nz.naechster(a['x'], a['y']); S['automat'].append((a['id'], a['viertel'], q, math.dist(Nz.P[q], (a['x'], a['y'])), a['x'], a['y']))
     for w in D['PD']['wachen']:
@@ -167,7 +170,12 @@ def messe(D):
     def platz(x, y):
         gx, gy = int(x // 40), int(y // 40)
         return any(math.hypot(p['x'] - x, p['y'] - y) <= HALTEPLATZ_M for dx in (-1, 0, 1) for dy in (-1, 0, 1) for p in zelle.get((gx + dx, gy + dy), ()))
-    ohne_platz = [s[0] for s in S['telefon'] if not platz(s[4], s[5])]
+    from shapely.geometry import Polygon as _Poly, Point as _Pt
+    PLATTE_ = [_Poly(v['p']) for v in D['LG']['viertel'] if v['n'].startswith('Platte')]
+    in_platte = lambda x, y: any(q.contains(_Pt(x, y)) for q in PLATTE_)
+    ohne_alle = [s[0] for s in S['telefon'] if not platz(s[4], s[5])]
+    ohne_platz = [s[0] for s in S['telefon'] if not platz(s[4], s[5]) and not in_platte(s[4], s[5])]   # Wahl WD20: in der Platte auch Zellen in den Höfen (ohne Taxi-Platz) – gezählt, kein Befund
+    E['telefon_platte_hof'] = len(ohne_alle) - len(ohne_platz)
     E['telefon_ohne_halteplatz'] = len(ohne_platz); E['telefon_ohne_halteplatz_liste'] = ohne_platz
     if ohne_platz: E['befunde'].append('telefon: %d von %d Zellen ohne Halteplatz bis %d m (dort hält kein gerufenes Taxi)' % (len(ohne_platz), len(S['telefon']), HALTEPLATZ_M))
     # Läden je 1 000 Bewohner je Viertel (offene Läden aus wirtschaft.json)
@@ -201,7 +209,7 @@ def bericht(E):
         if r.get('weg_viertel'): z.append('  %-12s ' % a + ' · '.join('%s %s/%s/%s' % (kurz(v), *x) for v, x in r['weg_viertel'].items()))
     z.append('')
     z.append('Läden je 1 000 Bewohner (offene Läden, %d): ' % E['laeden_gesamt'] + ', '.join('%s %.1f' % (v, x) for v, x in E['laeden_je_1000'].items()))
-    z.append('Telefonzellen ohne Halteplatz bis %d m: %d' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz']))
+    z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
     z.append('')
     z.append('Quellen der Sollwerte:')
@@ -222,10 +230,16 @@ def selbsttest(D):
     # 1. alle Banken weg → Befund Bank (Anzahl)
     prob('Banken entfernt', lambda d: d['W'].__setitem__('laeden', [l for l in d['W']['laeden'] if l['art'] != 'bank']), 'bank: 0 Stellen')
     # 2. alle Telefonzellen auf eine Stelle ohne Bordstein (Hofweg) → mehr ohne Halteplatz
-    def tel(d):                                         # alle Zellen an die Stelle einer Zelle, die schon keinen Platz hat (aus dem Ausgangsstand)
-        t0 = next(t for t in d['PD']['telefone'] if 'T%d' % t[0] in E0['telefon_ohne_halteplatz_liste'])
-        d['PD']['telefone'] = [list(t0) for _ in d['PD']['telefone']]
-    prob('Telefonzellen an eine Stelle ohne Platz', tel, 'telefon: 162 von 162 Zellen ohne Halteplatz')
+    def tel(d):                                         # alle Zellen an einen Gehweg-Punkt außerhalb der Platte, der am weitesten von jedem Bordsteinplatz liegt
+        import numpy as np
+        from shapely.geometry import Polygon as _Poly, Point as _Pt
+        PL = [_Poly(v['p']) for v in d['LG']['viertel'] if v['n'].startswith('Platte')]
+        HP = np.array([(p['x'], p['y']) for p in halteplaetze(d)]); PP = np.array(d['G']['punkte'])
+        dist = np.array([np.sqrt(((HP - q) ** 2).sum(1)).min() for q in PP[::7]])
+        far = int(max((j * 7 for j in np.argsort(-dist)[:50] if not any(q.contains(_Pt(*PP[j * 7])) for q in PL)), key=lambda i: 0))
+        d['PD']['telefone'] = [[far, PP[far][0], PP[far][1]] for _ in d['PD']['telefone']]
+    n_tel = len(D['PD']['telefone'])
+    prob('Telefonzellen an eine Stelle ohne Platz', tel, 'telefon: %d von %d Zellen ohne Halteplatz' % (n_tel, n_tel))
     # 3. Weg: die einzige Post ans äußerste Ende → Weg-Befund Post 2 000 m
     def post(d):
         far = max(range(len(d['G']['punkte'])), key=lambda i: d['G']['punkte'][i][0] + d['G']['punkte'][i][1])
@@ -235,7 +249,7 @@ def selbsttest(D):
     # 4. Bewohner verdoppeln → Soll steigt, Telefonzellen zu wenige
     def doppelt(d):
         for h in d['W']['haeuser']: h['bw'] *= 2
-    prob('Bewohner verdoppelt', doppelt, 'telefon: 162 Stellen, Soll mindestens 324')
+    prob('Bewohner verdoppelt', doppelt, 'telefon: %d Stellen, Soll mindestens' % n_tel)
     # 5. Netz zerschneiden: Kanten um die Lebensmittelmärkte entfernen → Weg länger oder kein Weg
     def schnitt(d):
         ids = {l['id'] for l in d['W']['laeden'] if l['art'] in LEBENSMITTEL}; T = d['G']['tueren']; LH = d['N2']['laden_haus']

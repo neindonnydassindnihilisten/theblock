@@ -789,14 +789,15 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
              'neue Sparkassen-Stelle mit dem Schild der beschlossenen Kette; Automat an der Tür, Konto des Spielers (gebührenfrei), Schalter.'),
             ('Bank [Platzhalter] (Genossenschaftsbank)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'genossenschaft',
              'neue Bank ohne Namen (Platzhalter); fremder Automat (4 DM Gebühr).'),
-            ('Hauptstelle mit zwei Automaten', lambda l: l['art'] == 'bank' and l.get('ausbau') != 'D' and l.get('name') == 'Schweinspart',
-             'Bank des Bestands: jetzt zwei Automaten an der Tür (1,5 m nebeneinander).'),
+            ('Großbank am Markt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'geschaeftsbank',
+             'eine der Banken im Kern um den Markt (Großbank, Platzhalter); Automat an der Tür (fremde Bank).'),
             ('Postamt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'post', 'neues Postamt (Platzhalter, ohne Automat); 1 je 4 824 Bewohner, Fußweg höchstens 2 000 m.'),
             ('Bank in der Platte', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l['viertel'].startswith('Platte'), 'Bank im Erdgeschoss eines Riegels neben der Ladenzeile.'),
             ('Supermarkt [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l['viertel'] == 'Nordvorstadt',
              'neuer Lebensmittelmarkt im Erdgeschoss (Platzhalter); vorher hatte die Nordvorstadt (31 457 Bewohner) keinen.'),
-            ('Laden nach Kaufkraft (Bekleidung, Drogerie, Getränke)', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'drogerie', 'getraenke', 'schuhe'),
-             'neuer Fachhandel nach Kaufkraft (Platzhalter-Name).'),
+            ('Bekleidung im Kern [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe'),
+             'neues Bekleidungs- oder Schuhgeschäft in der Innenstadt um den Markt (zentrenrelevant; 1 je 2 130 bzw. 7 100 Bewohner, Brandenburg 1993).'),
+            ('Drogerie [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'drogerie', 'neue Drogerie (1 je 13 000 Bewohner, Brandenburg 1993).'),
             ('Apotheke [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'apotheke', 'neue Apotheke (1 je 5 000 Bewohner, Rostock 1997).')):
         _l = _erste(_f)
         if not _l: continue
@@ -815,7 +816,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _wh:
         _h = min(_wh, key=lambda h: (math.dist((h['x'], h['y']), (1627, 1705)), h['id'])); _x, _y, _b = _vor_tuer(dict(haus=_h['id']))
         _dn.append(dict(n='Test: Stadt – wohlhabendes Haus am Teich', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
-                        soll=_VS + 'Hier: Haus ' + _h['id'] + ' (Ostvorstadt, am Stadtteich) – wohlhabende Bewohner (Schicht in den Daten der Wirtschaft): die 5 % Wohlhabenden wohnen jetzt am Teich (50 %), um Markt und Kirche (30 %) und am Volkspark (20 %) statt zufällig verteilt. Villen als eigene Bauform fehlen (Karten-Chat).', fehlt=_VF))
+                        soll=_VS + 'Hier: Haus ' + _h['id'] + ' (Ostvorstadt, am Stadtteich) – wohlhabende Bewohner (Schicht in den Daten der Wirtschaft): die 5 % Wohlhabenden wohnen jetzt am Teich (50 %, zuerst Häuser mit großen Wohnungen), in der Siedlung der 30er (25 %) und verstreut um Markt und Kirche (25 %) statt zufällig über Altstadt und Nordvorstadt. Villen als eigene Bauform fehlen (Karten-Chat).', fehlt=_VF))
     D['orte'][1:1] = _dn
 # AUSBAU-D Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

@@ -76,8 +76,9 @@
  "lieferung_bis": 600,
  "wohlhabend_anteil": 0.05,
  "wohlhabend_viertel": {
-  "Altstadt": 0.6,
-  "Nordvorstadt": 0.4
+  "Ostvorstadt": 0.5,
+  "Nordvorstadt": 0.25,
+  "Altstadt": 0.25
  },
  "arten": {
   "kaufhalle": {

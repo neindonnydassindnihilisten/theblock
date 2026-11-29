@@ -3,7 +3,8 @@
 # Zahl der Telefonzellen nach Vorbild: Mitte der 90er mehr als 160 000 öffentliche Telefone der Telekom (Statista 4415) für rund 81,8 Mio. Einwohner,
 # also eines je rund 510 Einwohner – für 82 592 Bewohner 162. Lage: gierig nach Bewohnern im Umkreis 150 m (wer schon eine Zelle nah hat, zählt weniger), dazu je eine an Post und Markt.
 # Aufruf: python3 tools/karte3/polizei_daten.py [ausgabe]   → art/karte3/polizei-daten.json
-import json, math, hashlib, sys
+import json, math, hashlib, sys, heapq
+from shapely.geometry import Polygon, Point   # AUSBAU-D
 ZELLEN_JE_EINWOHNER = 1 / 510
 R = 150.0
 G = json.load(open('art/karte3/gehwege.json')); P = G['punkte']; K = G['kanten']
@@ -30,7 +31,9 @@ def halteplatz(i):
     x, y = P[i]; gx, gy = int(x // 40), int(y // 40)
     return any(math.hypot(a - x, b - y) <= 40 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b in _hz.get((gx + dx, gy + dy), ()))
 kand_alle = kand
-kand = [i for i in kand if halteplatz(i)]
+PLATTE_P = [Polygon(v['p']) for v in json.load(open('art/karte3/lage.json'))['viertel'] if v['n'].startswith('Platte')]
+def in_platte(i): return any(q.contains(Point(*P[i])) for q in PLATTE_P)
+kand = [i for i in kand if halteplatz(i) or in_platte(i)]   # Fassung 2 (zweiter Prüfer D4 A5): in der Platte auch in den Höfen (wenige private Anschlüsse, Zellen an Kaufhalle und in den Höfen)
 # AUSBAU-D Ende
 # Bewohner je Haus (Hintergrund-Häuser von Wirtschaft I und Benannte nach Wohnung): Ort und Zahl
 leute = [(h['x'], h['y'], h['b']) for h in W['haeuser']]
@@ -77,11 +80,25 @@ def an_strasse(i):
     x, y = P[i]; gx, gy = int(x // 20), int(y // 20)
     return any(math.hypot(a - x, b - y) <= 20 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b in _sz.get((gx + dx, gy + dy), ()))
 wachen_d = [haus]
+# Fassung 2 (zweiter Prüfer D4 A6/A11): Gewinn nach FUSSWEG auf dem Gehwegnetz (der Bahndamm hat wenige Durchgänge); Kandidaten: die 40 besten nach Luftlinie, dann genau
+NB = {}
+for e in K:
+    l_ = float(e[3]) if e[3] else math.dist(P[e[0]], P[e[1]]); NB.setdefault(e[0], []).append((e[1], l_)); NB.setdefault(e[1], []).append((e[0], l_))
+def wege(qs):
+    d = {q: 0.0 for q in qs}; h = [(0.0, q) for q in qs]
+    while h:
+        s_, u = heapq.heappop(h)
+        if s_ > d[u]: continue
+        for v_, l_ in NB.get(u, ()):
+            if s_ + l_ < d.get(v_, 1e18): d[v_] = s_ + l_; heapq.heappush(h, (s_ + l_, v_))
+    return d
 wh = [h for h in W['haeuser'] if h['id'] in T and h['b'] > 0]
 while len(wachen_d) < WACHEN_D:
-    dj = [min(math.hypot(h['x'] - P[T[w_]][0], h['y'] - P[T[w_]][1]) for w_ in wachen_d) for h in W['haeuser']]
-    best = max((h for h in wh if an_strasse(T[h['id']]) and h['id'] not in wachen_d),
-               key=lambda c: (round(sum(hh['bw'] * (d - min(d, math.hypot(hh['x'] - P[T[c['id']]][0], hh['y'] - P[T[c['id']]][1]))) for hh, d in zip(W['haeuser'], dj)), 1), c['id']))
+    dj = wege([T[w_] for w_ in wachen_d]); dh = [(hh, dj.get(T.get(hh['id'], -1), 5000.0)) for hh in W['haeuser']]
+    luft = sorted((h for h in wh if an_strasse(T[h['id']]) and h['id'] not in wachen_d), key=lambda c: (-sum(hh['bw'] * max(0.0, d - math.hypot(hh['x'] - P[T[c['id']]][0], hh['y'] - P[T[c['id']]][1])) for hh, d in dh), c['id']))[:40]
+    def gewinn(c):
+        dc = wege([T[c['id']]]); return round(sum(hh['bw'] * (d - min(d, dc.get(T.get(hh['id'], -1), 5000.0))) for hh, d in dh), 1)
+    best = max(luft, key=lambda c: (gewinn(c), c['id']))
     wachen_d.append(best['id'])
 # AUSBAU-D Ende
 aus = dict(stand='26.11.2026, Gamedesign-Lauf 7', quelle='tools/karte3/polizei_daten.py; gehwege.json, wirtschaft.json, bevoelkerung.json',

@@ -36,14 +36,22 @@ def main():
     TEICH = Polygon(next(w['p'] for w in LG['wasser'] if w['n'] == 'Stadtteich'))
     KIRCHE = next(sf['ring'] for sf in LG['sonderflaechen'] if sf['n'] == 'Kirche mit Kirchhof'); KIRCHE = Polygon([(KIRCHE[0], KIRCHE[1]), (KIRCHE[2], KIRCHE[1]), (KIRCHE[2], KIRCHE[3]), (KIRCHE[0], KIRCHE[3])])
     MARKT = Point(OR['Markt mit Rathaus']).buffer(1).union(KIRCHE)
-    PARK = Polygon(next(v['p'] for v in LG['viertel'] if v['n'] == 'Volkspark'))
-    LAGEN_D = (('Ostvorstadt', TEICH, 0.5), ('Altstadt', MARKT, 0.3), ('Nordvorstadt', PARK, 0.2))   # (Viertel, Ort, Anteil der 5 %) – eigene Wahl WD14
-    for v, ort, anteil in LAGEN_D:
-        ziel = gesamt * T['wohlhabend_anteil'] * anteil; n = 0
-        for h, o in sorted((x for x in hs if x[1]['viertel'] == v), key=lambda x: (round(ort.distance(Point(x[1]['x'], x[1]['y'])), 1), x[0])):
+    SIEDLUNG = Polygon(next(n_['p'] for n_ in LG['nutzungsbereiche'] if n_['n'] == 'Siedlung der 30er'))
+    # Fassung 2 (zweiter Prüfer D5 A7–A9): (Viertel, Ort, höchstens Meter vom Ort, Anteil der 5 %, Reihenfolge) – Siedlung der 30er (Einfamilienhäuser mit Garten) statt Volkspark;
+    # Altstadt nur 25 % und verstreut (1996 Haus für Haus saniert, nach geklärtem Eigentum) statt Ring um den Markt; am Teich zuerst die Häuser mit wenigen Bewohnern (große Wohnungen).
+    WV = T['wohlhabend_viertel']                                              # Anteile je Viertel aus daten/wirtschaft.json (AUSBAU-D: Ostvorstadt 0,5, Nordvorstadt 0,25, Altstadt 0,25 – geprüft von test/k3-wirtschaft.cjs W8)
+    LAGEN_D = (('Nordvorstadt', SIEDLUNG, 0, WV.get('Nordvorstadt', 0), 'wuerfel'), ('Altstadt', MARKT, 250, WV.get('Altstadt', 0), 'wuerfel'), ('Ostvorstadt', TEICH, 400, WV.get('Ostvorstadt', 0), 'nah_klein'))   # eigene Wahl WD14
+    rest_d = 0.0
+    for v, ort, r_, anteil, ordnung in LAGEN_D:
+        ziel = gesamt * T['wohlhabend_anteil'] * anteil + rest_d; n = 0
+        kand_ = [x for x in hs if x[1]['viertel'] == v and ort.distance(Point(x[1]['x'], x[1]['y'])) <= r_]
+        if ordnung == 'wuerfel': kand_.sort(key=lambda x: (wuerfel('wohlhabend-d', x[0]), x[0]))
+        else: kand_.sort(key=lambda x: (x[1]['bewohner'] > 30, round(ort.distance(Point(x[1]['x'], x[1]['y'])), 1), x[0]))
+        for h, o in kand_:
             if n + o['bewohner'] > ziel + 20: continue
             schicht[h] = 'wohlhabend'; n += o['bewohner']
             if n >= ziel - 20: break
+        rest_d = max(0.0, ziel - n)                                          # nicht gefüllter Anteil geht an die nächste Lage (zuletzt der Teich)
     # AUSBAU-D Ende
     haeuser = [dict(id=h, x=o['x'], y=o['y'], v=o['viertel'], s=schicht[h], b=o['bewohner'] - benannte_je_haus.get('H:' + h, 0), bw=o['bewohner']) for h, o in hs]
     tuer = {}                                            # Ladentür aus haeuser.json (Körper mit diesem Laden) – für den Zettel vor dem Laden in der Probe
