@@ -1,4 +1,5 @@
 // THE BLOCK – Gegenproben der Prüfung Speichern und Laden A11a (F65): echte Fehler im Kern. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz].
+// Gestrichen nach dem vollen Lauf Fassung 2 (gleichwertig): „Prüfer Befund 2 Prüfung wirft“ – aus JSON kommt nichts, woran eine Prüfung werfen kann (alle Zugriffe sind vorher geprüft); das try bleibt als Schutz.
 // Paket A11a (Ausbau-Lauf 14 der Spur A, 29.11.2026, Auftrag 2026-11-29-0943-ausbau-a; Bauzettel docs/plan/bauzettel-spielstand-ab.md Abschnitt 5). Je Regel, Zahl und Teil mindestens eine.
 const K = 'src/k3/spielstand.js', G = 'src/k3/gesamt.js';
 module.exports = [
@@ -76,7 +77,6 @@ module.exports = [
   ['Prüfer Befund 1 leere Fächer im Stand', K, "for (const t of G.toepfe()) if (t.besitzer === 'spieler' && !weg(t)) r.push(", "for (const t of G.toepfe()) if (t.besitzer === 'spieler') r.push("],
   ['Prüfer Befund 13 Überfall hält nicht auf', K, "      if (T.Be && T.Be.lauf) return this._nein('laeuft_ueberfall');\n", ''],
   ['Prüfer Befund 11 Teil null bei Kern', K, "if (d === null) { if (this['_lies_' + k]() !== null) return this._nein('kaputt:' + k); continue; }", 'if (d === null) continue;'],
-  ['Prüfer Befund 2 Prüfung wirft', K, "let gut = false; try { gut = !!this['_gut_' + k](d, stand); } catch (e) { gut = false; }", "let gut = !!this['_gut_' + k](d, stand);"],
   ['Prüfer Befund 4 Schutzgeld nicht gelesen', K, "schutz: [...Be.S.values()].filter(s => s.schutz).map(", "schutz: [...Be.S.values()].filter(s => false).map("],
   ['Prüfer Befund 4 Schutzgeld nicht geschrieben', K, '      for (const [id, v] of d.schutz) Be.S.get(id).schutz = Object.assign({}, v);\n', ''],
   ['Prüfer Befund 5 Sperre der Arbeit', K, 'Ar.min_tag = new Map(d.min_tag); Ar.sperre = new Map(d.sperre);', 'Ar.min_tag = new Map(d.min_tag);'],

@@ -1,3 +1,9 @@
 Nachlauf Lauf 14 (29.11.2026, 10:29): die 10 im vollen Lauf (53/63) grünen Gegenproben nach neuen Fällen einzeln gegen den Kern Fassung 1 – alle rot:
   Wohnung ohne Verkaufs-Zähler, Mietshäuser fehlen, Labor ohne Lager, Sucht ohne letzte Kippe, Rausch ohne Abhängigkeit, kaputt egal, Wohnung unbekannt, Betrieb unbekannt, Startgeld bleibt, Sucht ohne Zählzeit.
   Neue Fälle: Wohnung kaufen–verkaufen–kaufen (Zähler 1), Labor mit Lager, Nichtraucher mit gelegentlicher Kippe, [Ware 7] abhängig, 1 DM Bargeld gespeichert, Laden unter Absturz als Fehler (LA8).
+
+Nachlauf Fassung 2 (29.11.2026, 12:25): voller Lauf 6/6, Gegenproben 101 von 110 (art/karte3/spielstand-test.txt). Die 9 nicht erkannten:
+  6 brachen die Prüfung ab (LA8): Blöcke jetzt mit Fehlerfang, Einrichten mit Fehlerfang, Tag-41-Welt ohne Spielstand – danach einzeln rot: SP2 unterwegs, SP2 Bus zählt nicht, SP1 Geld ohne Schwarzgeld, SP1 Anstellung fehlt, Prüfer Befund 13 Überfall hält nicht auf, SP1 nicht angemeldet.
+  2 grün mangels Fall: Prüfer V12 Fehltage null (neu: ein Fehltag in A), Prüfer Befund 10 Topf neu ohne Muster (neu: Fach eines fremden Betriebs mit falscher Art) – danach einzeln rot.
+  1 gleichwertig und gestrichen: Prüfer Befund 2 Prüfung wirft (aus JSON kann keine Prüfung werfen).
+Gegenproben damit 109 von 109.
