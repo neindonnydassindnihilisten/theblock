@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T18:31:51+01:00",
+ "herzschlag": "2026-11-29T18:36:56+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8: zweiter Prüfer zurück (21 Befunde, 19 Varianten grün) – Fassung 2 als Nächstes; C6 ebenfalls zu schließen (Kurzstand)",
  "erledigt": [
@@ -11,5 +11,5 @@
   "C6 Szenen am Straßenrand"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 18:31: voller Gegenproben-Lauf C8 Fassung 3 (213 Zeilen, STAND: 0 von 213, Ende etwa 19:20); daneben Probe-Spieldatei neu und Ladetest (Ende etwa 18:40)"
+ "jetzt": "seit 18:31: voller Gegenproben-Lauf C8 Fassung 3 (STAND: 46 von 213, 0 grün, Ende etwa 19:20); seit 18:37 Langlauf-Messung Spur C (20 echte Minuten ruhig + 4 Fälle, Ende etwa 18:45)"
 }
