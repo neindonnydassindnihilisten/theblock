@@ -1,0 +1,35 @@
+=== Messung Geld-Leiter A12 (test/k3-geldleiter.cjs) ===
+  · arbeit                      98 DM/h (sauber 98, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 129 s {"laden":"L249","schichten":8}
+  · tagelohn                    29 DM/h (sauber 0, schwarz 29), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.61 h, 114 s {"betrieb":"L336","tage":5}
+  · pfand                       27 DM/h (sauber 27, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.61 h, 133 s {"abgaben":33,"flaschen":610}
+  · musik                       31 DM/h (sauber 31, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 121 s {"lieder":2790,"muenzen":307,"wechsel":67}
+  · fund                        89 DM/h (sauber 89, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.62 h, 144 s {"gewuehlt":1241,"verkauft":16}
+  · telefon                   1393 DM/h (sauber 0, schwarz 1393), Ruf 5.7/h, Fahndungen 0.52/h, Festnahmen 0.17/h, 5.74 h, 138 s {"abgenommen":124,"geschafft":12}
+  · ware                      5724 DM/h (sauber 0, schwarz 5724), Ruf 2.5/h, Fahndungen 3.21/h, Festnahmen 0.54/h, 5.60 h, 136 s {"verkauft":293,"stueck":549}
+  · ueberfall                 2277 DM/h (sauber 0, schwarz 2277), Ruf 0.5/h, Fahndungen 15.61/h, Festnahmen 0.18/h, 5.64 h, 145 s {"ueberfaelle":88,"beute_dm":12833}
+  · schutzgeld                 255 DM/h (sauber 0, schwarz 255), Ruf 0.3/h, Fahndungen 0.17/h, Festnahmen 0.00/h, 11.77 h, 297 s {"laeden":12,"kassiert_dm":3000}
+  · still: {"mietshaus":{"id":"M14","preis_dm":574560,"gekauft":true,"miete_dm":7980,"schwarz_dm":0,"rate":166.25,"amort_h":3456,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"laden_preise_dm":[29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29900,33100,33500,33800,34100,37100,39000,41200,41400,41900,41900,42400,42400,42800,44700,45200,46200,47100,48700,62700,63700,67400,80400,84500,85800,86500,86600,90900,91400,95800,96800,97200,98700,102000,109800,111200,111300,115800,122400,133300,133600,134100,141500,143500,145500,150200,150300,150300,154700,157500,158900,161400,172200,173700,178800,180000,180100,180300,181000,187700,193700,194100,194700,195200,195600,196000,198400,199300,203000,203500,205800,207300,208400,209000,212800,213200,215000,215000,215000,216000,216500,218800,221300,225300,225300,225500,225700,227700,230000,230100,231800,233400,233800,235000,240000,241100,241200,245500,249500,250700,256000,263900,265500,265600,267500,268000,268200,268300,269300,271100,272200,272200,276200,276900,278400,278500,278600,280100,284700,286900,292400,292900,297000,302300,304200,306900,308200,310400,316800,320500,320700,326000,330900,334900,351400,358100,358500,360000,363200,371700,380800,385800,389100,399700,400300,409000,410900,410900,410900,410900,410900,410900,410900,410900,412000,414000,416500,426300,434300,446000,447900,459900,479200,481900,494200,494300,507000,507500,508400,511000,515600,520000,523000,527000,528200,543800,565900,567400,568100,577900,579700,583700,586000,592700,659200,671200,703900,711400,858400,924400],"laden":{"id":"L063","art":"cafe","preis_dm":29700,"gekauft":true,"einnahmen_dm":8731.41,"rate":363.80875,"eigen_rate":173.79975,"wasch_rate":223.54,"steuer":0.15,"amort_h":170.8863217582304,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"wohnung_dm":90000,"wohnung_labor_dm":90000}
+  ✔ GL1 Wege gemessen – 9 Wege und 2 stille, jeder bringt Geld in seiner Klasse
+  ✔ GL2 sauber langsamer, aber sicherer – bester sauberer Weg arbeit 98 DM/h, bester schwarzer ware 5724 DM/h
+  ✗ GL3 Leiter in vernünftiger Spielzeit – FEHLER laden nach 5.3 h (Soll ≤ 4) · wohnung nach 20.8 h (Soll ≤ 8) · labor nach 28.3 h (Soll ≤ 9.5) · mietshaus nach 126.3 h (Soll ≤ 19) – Laden 5.3 h, Wohnung 20.8 h, Labor 28.3 h, Mietshaus 126.3 h, 26 Läden (nur sauber bis zur Wohnung 1012 h)
+  · Varianten (nur gerechnet): {"a_nur_sauber_kauft":{"laden":334,"wohnung":655.5,"labor":655.5,"mietshaus":716.3,"laeden":26},"b_waschen_2x":{"laden":5.3,"wohnung":73.8,"labor":80,"mietshaus":160.8,"laeden":13},"c_miete_woechentlich":{"mietshaus_amort_h":806.4}}
+  ✗ GL4 kein Weg macht alle anderen überflüssig – FEHLER mietshaus amortisiert sich in 3456.0 h (Soll 2–13) · laden amortisiert sich in 170.9 h (Soll 2–13) – Rangfolge: ware 5724, ueberfall 2277, telefon 1393, schutzgeld 255, arbeit 98, fund 89, musik 31, tagelohn 29, pfand 27; Amortisation Mietshaus 3456.0 h, Laden 170.9 h
+  ✔ GL5 Geld aus dem Nichts 0 – geld.pruefe in allen 11 Welten 0
+ERGEBNIS: 3 von 5 Prüfungen (1405 s)
+| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |
+|---|---|---|---|---|---|---|---|---|
+| arbeit | sauber | 98 | 98 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| tagelohn | schwarz | 29 | 0 | 29 | 0.0 | 0.00 | 0.00 | 0 |
+| pfand | sauber | 27 | 27 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| musik | sauber | 31 | 31 | 0 | 0.0 | 0.00 | 0.00 | 30 |
+| fund | sauber | 89 | 89 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| telefon | schwarz | 1393 | 0 | 1393 | 5.7 | 0.52 | 0.17 | 0 |
+| ware | schwarz | 5724 | 0 | 5724 | 2.5 | 3.21 | 0.54 | 2000 |
+| ueberfall | schwarz | 2277 | 0 | 2277 | 0.5 | 15.61 | 0.18 | 0 |
+| schutzgeld | schwarz | 255 | 0 | 255 | 0.3 | 0.17 | 0.00 | 0 |
+| mietshaus (still) | sauber | 166 | | | | | | 574560 (Amortisation 3456.0 h) |
+| laden (still) | sauber | 364 | | | | | | 29700 (Amortisation 170.9 h) |
+
+Varianten (gerechnet): {"a_nur_sauber_kauft":{"laden":334,"wohnung":655.5,"labor":655.5,"mietshaus":716.3,"laeden":26},"b_waschen_2x":{"laden":5.3,"wohnung":73.8,"labor":80,"mietshaus":160.8,"laeden":13},"c_miete_woechentlich":{"mietshaus_amort_h":806.4}}
+Leiter (echte Stunden): Laden 5.3, Wohnung 20.8, Labor 28.3, Mietshaus 126.3; nur sauber bis zur Wohnung 1012 h
+EXIT 1
