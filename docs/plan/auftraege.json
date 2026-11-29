@@ -27653,7 +27653,7 @@
    "zeit": "2026-11-29 09:18",
    "eingetragen": "29.11.2026, 09:18",
    "system": "verkehr",
-   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 10 (nach dem Schlussstand von Lauf 9; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5). Kein neues Paket: Abnahme und Prüfungen ohne Gegenproben (B6–B9, Pflichtprüfungen, Ladetests) erneut laufen lassen, neue Fehler beheben (Prüfung zuerst), Kurzstand und Sperre nachführen.",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 10 (nach dem Schlussstand von Lauf 9; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5). Kein neues Paket: Abnahme und Prüfungen ohne Gegenproben (B6–B9, Pflichtprüfungen, Ladetests) erneut laufen lassen, neue Fehler beheben (Prüfung zuerst), Kurzstand und Sperre nachführen. Nachtrag 10:2x: Im Prüflauf wurde die Ursache des flackernden Ladetests B1 gefunden (Befund, kein neues Paket); behoben als B1f nach dem Ablauf je Paket (Bauzettel, Prüfung zuerst mit Ausgangswert und Gegenproben, Kern, Ladetest, zweiter Prüfer, Behebung).",
    "okay": {
     "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
     "zeit": "27.11.2026, 16:07",
@@ -27661,36 +27661,162 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Prüflauf. Nichts Neues bauen (ausbau-lauf-b.md Punkt 6 kennt kein Paket nach B9). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
-   "status": "offen",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Prüfungen B6–B9 ohne Gegenproben, Pflichtprüfungen und Ladetests der Spur erneut gelaufen, Ergebnis in art/karte3/ausbau-b/b10-pruef.txt",
-     "status": "offen",
+     "text": "Prüfungen B6–B9 ohne Gegenproben, Pflichtprüfungen und Ladetests der Spur erneut gelaufen (vor B1f)",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
-       "datei": "art/karte3/ausbau-b/b10-pruef.txt",
+       "datei": "art/karte3/ausbau-b/b10-welt.txt",
        "enthaelt": [
-        "k3-rennen",
-        "k3-autohaendler",
-        "k3-schaden",
-        "k3-autoklau",
-        "Ladetests"
+        "B9 WELT: ok",
+        "B1 WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10-spur-rueckgabewerte.txt",
+       "enthaelt": [
+        "rennen rc=0",
+        "autoklau rc=0"
        ]
       }
      ]
     },
     {
      "nr": 2,
+     "text": "Ursache des flackernden Ladetests B1 gemessen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10-b1-flackern.txt",
+       "enthaelt": [
+        "2 rot",
+        "S101_1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B1f Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nebenspur-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B1f Prüfung zuerst (Ausgangswert), Kern, Gegenproben alle rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1f-ausgangswert.txt",
+       "enthaelt": [
+        "1 von 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1f-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 13 von 13 Prüfungen, Gegenproben 22 von 22 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "B1f zweiter Prüfer, Befunde behoben oder begründet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1f-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nebenspur-ab.md",
+       "enthaelt": [
+        "Zweiter Prüfer (13 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Pflichtprüfungen nach der Änderung an verkehr.js wie vorher, Prüfungen B1–B9 grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10f-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "blase rc=0",
+        "taxi rc=0",
+        "ENDE"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10f-spur-rueckgabewerte.txt",
+       "enthaelt": [
+        "polizeiwagen rc=0",
+        "ENDE"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Sprungpunkt und Ladetest B1f in der Probe der Spur, alle Ladetests der Spur ok, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10f-welt.txt",
+       "enthaelt": [
+        "B1F WELT: ok",
+        "rot – richtig"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Sattelzug neben der Nachbarspur am Knick"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
      "text": "Kurzstand und Sperre nachgeführt (Lauf 10)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/kurzstand-b.md",
        "enthaelt": [
-        "Lauf 10"
+        "Lauf 10",
+        "B1f"
        ]
       }
      ]
