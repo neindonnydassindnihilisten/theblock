@@ -1,12 +1,13 @@
 {
  "status": "läuft",
- "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T16:11:07+01:00",
+ "start": "2026-11-29T16:40:00+01:00",
+ "herzschlag": "2026-11-29T16:39:38+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C7a Heist Juwelier: Gegenproben laufen · C5/C6 Nachläufe",
+ "paket": "Änderung 29.11., 16:3x: C7a vorläufig, C5/C6 abschließen, dann C8 Inventar und Ausrüstung",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"
  ],
- "notiz": "Lauf 4 läuft noch; Lauf 5 bitte nicht bauen (Lehre LC11)"
+ "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
+ "jetzt": "Lauf 6 liest Kurzstand und Stand von C5/C6/C7a (seit 16:41); Ende des Lesens etwa 16:55"
 }
