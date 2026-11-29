@@ -1,0 +1,12 @@
+k3-verkehr-b1-welt rc=0 dauer=36s: B1 WELT: ok
+k3-wagentypen-welt rc=0 dauer=19s: B2 WELT: ok
+k3-dynamik-welt rc=0 dauer=20s: B3 WELT: ok
+k3-verkehrsleute-welt rc=0 dauer=20s: B4 WELT: ok
+k3-polizeiwagen-welt rc=0 dauer=23s: B5 WELT: ok
+k3-autoklau-welt rc=0 dauer=19s: B6 WELT: ok
+k3-schaden-welt rc=0 dauer=43s: B7 WELT: ok
+k3-autohaendler-welt rc=0 dauer=44s: B8 WELT: ok
+k3-rennen-welt rc=0 dauer=22s: B9 WELT: ok
+k3-nebenspur-welt rc=0 dauer=16s: B1F WELT: ok
+k3-nebenspur-welt Gegenprobe rc=0: Gegenprobe (ohne B1f): rot – richtig: Verkehrskern ohne B1f (NB oder nebenspur fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)
+ENDE

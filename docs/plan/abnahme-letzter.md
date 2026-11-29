@@ -10,7 +10,7 @@ Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos�
 | 2 | Ursache des flackernden Ladetests B1 gemessen | ✔ erfüllt | art/karte3/ausbau-b/b10-b1-flackern.txt vorhanden und belegt |
 | 3 | B1f Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer) | ✔ erfüllt | docs/plan/bauzettel-nebenspur-ab.md vorhanden und belegt |
 | 4 | B1f Prüfung zuerst (Ausgangswert), Kern, Gegenproben alle rot | ✔ erfüllt | art/karte3/ausbau-b/b1f-ausgangswert.txt vorhanden und belegt; art/karte3/ausbau-b/b1f-test.txt vorhanden und belegt |
-| 5 | B1f zweiter Prüfer, Befunde behoben oder begründet | ✔ erfüllt | art/karte3/ausbau-b/b1f-zweiter-pruefer.md vorhanden und belegt; docs/plan/bauzettel-nebenspur-ab.md vorhanden und belegt |
+| 5 | B1f zweiter Prüfer (zwei Runden), Befunde behoben oder begründet | ✔ erfüllt | art/karte3/ausbau-b/b1f-zweiter-pruefer.md vorhanden und belegt; docs/plan/bauzettel-nebenspur-ab.md vorhanden und belegt; art/karte3/ausbau-b/b1f-zweiter-pruefer-2.md vorhanden und belegt |
 | 6 | Pflichtprüfungen nach der Änderung an verkehr.js wie vorher, Prüfungen B1–B9 grün | ✔ erfüllt | art/karte3/ausbau-b/b10f-nach-rueckgabewerte.txt vorhanden und belegt; art/karte3/ausbau-b/b10f-spur-rueckgabewerte.txt vorhanden und belegt |
 | 7 | Sprungpunkt und Ladetest B1f in der Probe der Spur, alle Ladetests der Spur ok, Hauptspieldatei byte-gleich | ✔ erfüllt | art/karte3/ausbau-b/b10f-welt.txt vorhanden und belegt; tools/karte3/welt3.py vorhanden und belegt |
 | 8 | Kurzstand und Sperre nachgeführt (Lauf 10) | ✔ erfüllt | docs/plan/kurzstand-b.md vorhanden und belegt |
@@ -27,7 +27,7 @@ Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos�
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✗ | 0 (Rückgabewert 1) |
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „verkehr“ um 2026-11-29 09:18, Quellen-Check bestanden |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (09:18) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (12:48) · ausbau-lauf-b.md: 21:30 liegt nach der letzt |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (09:18) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (14:57) · ausbau-lauf-b.md: 21:30 liegt nach der letzt |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 7 Docs gelesen und belegt |
@@ -38,4 +38,4 @@ Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos�
 
 ## Fehler
 - Daueranforderung „Entscheidungsliste nachgezogen (heute)" nicht bestanden – 0 (Rückgabewert 1)
-- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (09:18) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (12:48) · ausbau-lauf-b.md: 21:30 liegt nach der letzt
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (09:18) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (14:57) · ausbau-lauf-b.md: 21:30 liegt nach der letzt
