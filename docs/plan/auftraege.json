@@ -27938,6 +27938,47 @@
      "fehlt": "am Ende"
     }
    ]
+  },
+  {
+   "id": "2026-11-29-1953-ausbau-b",
+   "zeit": "2026-11-29 19:53",
+   "eingetragen": "29.11.2026, 19:58",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 12 – Fortsetzung von 2026-11-29-1522-ausbau-b (Paket B1g) nach dem Limit: Sperre übernommen (Projektinhaber 29.11.2026, 19:29: „Limit wieder da“, Auswahl „Jetzt alle vier übernehmen (Vorschlag)“; verwaist, wenn der Herzschlag älter als 30 Minuten ist). Offen aus Lauf 11: 40 Gegenproben, Prüfungen der Spur, Ladetests, Kurzstand, Abnahme, Sperre frei – danach ist B fertig. Was der alte Lauf nicht hochgeladen hat, neu messen statt annehmen.",
+   "okay": {
+    "wortlaut": "Limit wieder da",
+    "zeit": "29.11.2026, 19:29",
+    "nachtrag": "Auswahl „Jetzt alle vier übernehmen (Vorschlag)“; Paket B1g: „B baut heute noch ein, dass ein Wagen wartet, wenn die Gegenrichtung am Knick geschnitten würde (langer Wagen wartet nach StVO § 6).“ (29.11.2026, 13:5x)"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Kein neuer Bau. Am letzten hochgeladenen Stand (5ab82eb) neu messen: amtlicher Lauf test/k3-gegenrichtung.cjs mit 40 Gegenproben, Prüfungen der Spur ohne Gegenproben (B1–B9, B1f), Probe neu bauen (falls veraltet), Ladetests der Spur mit Gegenproben, Abnahme lesen; Kurzstand und Sperre (frei) nachführen. Neue Fehler nur mit Prüfung zuerst beheben.",
+   "status": "läuft",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Amtlicher Lauf B1g: 19 Prüfungen grün, 40 Gegenproben rot, unveränderter Kern im selben Modus ohne Rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfungen der Spur ohne Gegenproben (B1–B9, B1f) grün nach B1g",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 3,
+     "text": "Probe mit dem aktuellen Kern, Ladetests der Spur ok (mit Gegenproben B1f, B1g), Hauptspieldatei byte-gleich",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 4,
+     "text": "Abnahme gelesen, eigene Fehler behoben; Kurzstand neu gefasst; Sperre frei; hochgeladen und mit ls-remote geprüft",
+     "status": "offen",
+     "fehlt": "am Ende"
+    }
+   ]
   }
  ]
 }

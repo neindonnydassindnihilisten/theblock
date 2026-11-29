@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:19+01:00",
- "herzschlag": "2026-11-29T19:56:34+01:00",
+ "herzschlag": "2026-11-29T19:59:32+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
  "paket": "B1g (Gegenrichtung am Knick: langer Wagen wartet, StVO § 6) – angefangen",
  "erledigt": [
@@ -18,5 +18,5 @@
  ],
  "notiz": "Lauf 12 (29.11., ab 19:54, Opus 5.5): Sperre übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 11 seit 18:51 älter als 30 Minuten). Spur B Lauf 10 (29.11., 09:18 – 15:00, Opus 5.5): Prüflauf – alles grün; Ursache des flackernden Ladetests B1 gefunden (12-m-Wagen neben der Nachbarspur am Knick) und als B1f behoben (Prüfung N1–N14 14/14, Gegenproben 28/28, zwei Runden zweiter Prüfer, Pflichtprüfungen wie vorher, alle Ladetests ok, B1-Ladetest 54/54 unter Last). Offen: B1g Gegenrichtung (Frage an den Projektinhaber). Davor: Spur B Lauf 9 (29.11., 05:32 – 09:09): B7, B8, B9; Läufe 1–8: B1–B6 (Einzelheiten im Kurzstand und git log).",
  "naechstes_paket": "keins (spätere Läufe nur prüfen und Schlussstand nachführen; B1g erst nach Antwort des Projektinhabers)",
- "jetzt": "Stand 19:56 (date): seit 19:55 läuft der amtliche Lauf B1g (node test/k3-gegenrichtung.cjs, 19 Prüfungen, dann 40 Gegenproben auf 2 Kernen; erwartet bis etwa 20:35), seit 19:56 daneben die Prüfungen der Spur ohne Gegenproben (B2–B9, B1, B1f; erwartet bis etwa 20:30). Probe neu gebaut (sie trug noch den Kern vor 18:15). Danach Ladetests, Kurzstand, Abnahme, Sperre frei."
+ "jetzt": "Stand 19:59 (date): amtlicher Lauf B1g (seit 19:55) – 19 von 19 Prüfungen grün, jetzt Vergleichslauf am unveränderten Kern und danach 40 Gegenproben (2 zugleich, erwartet bis etwa 20:40); daneben seit 19:56 Prüfungen der Spur ohne Gegenproben (B6 Autoklau läuft, 1 von 10; erwartet bis etwa 20:35). Danach Ladetests, Abnahme, Kurzstand, Sperre frei."
 }
