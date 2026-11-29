@@ -260,6 +260,20 @@ const R9 = {};
       if (!(T.b.S.get(B.id).ueberfall_mm >= 0)) f.push('Fall leer: Überfall nach 4 Tagen gelang nicht'); beleg.push('nach 4 Tagen +' + (T.a.ruf - r0)); }
     { const T = welt({ neu: true, regeln: { ueberfall: 0 } }); sek(T.W, 3); ueberfall(T, LADEN[0]); if (!(T.b.S.get(LADEN[0].id).ueberfall_mm >= 0)) f.push('Fall leer: Überfall mit Wert 0');
       if (T.a.arten.has('ueberfall')) f.push('Überfall ohne Ruf zählt als Art'); }
+    // (f) Lauf 17, zweiter Prüfer A12b (X1, X7, X8, X10): Kante des Fensters genau 7 Tage (eine Sekunde davor halb, genau darauf voll); Abnahme auch bei Schutzgeld und Heist;
+    // geschafft meldet den Ruf nach der Abnahme
+    { const mach = () => { const T = welt({ neu: true }); sek(T.W, 3); for (let i = 0; i < 4; i++) T.a.gib('auftrag'); T.a.gib('ticken'); return T; };
+      for (const [dt, soll] of [[SOLL.gleich_tage * TAG - 1, Math.round(SOLL.heist * SOLL.gleich_faktor)], [SOLL.gleich_tage * TAG, SOLL.heist]]) {
+        const T = mach(), t0 = T.W.uhr.t, r1 = T.a.geschafft('juwelier'); if (!r1.ok || r1.n !== SOLL.heist) { f.push('Fall leer: erster Juwelier ' + JSON.stringify(r1)); continue; }
+        T.W.uhr.t = t0 + dt; const r0 = T.a.ruf, r2 = T.a.geschafft('juwelier');
+        if (!r2.ok || r2.n !== soll) f.push('Heist nach ' + dt + ' s: +' + (r2 && r2.n) + ' statt +' + soll);
+        if (r2.ok && (r2.ruf !== T.a.ruf || T.a.ruf - r0 !== r2.n)) f.push('geschafft meldet n ' + r2.n + ', Ruf ' + r2.ruf + ' – echt +' + (T.a.ruf - r0) + ', Ruf ' + T.a.ruf); }
+      beleg.push('Kante 7 Tage: Heist ' + Math.round(SOLL.heist * SOLL.gleich_faktor) + ' / ' + SOLL.heist);
+      // Schutzgeld bei zwei Läden in Folge: 2, 1
+      const T = welt({ neu: true }); sek(T.W, 3); const z = [];
+      for (const l of LADEN.slice(0, 2)) { const r0 = T.a.ruf; T.b.S.get(l.id).schutz = { woche_pf: 25000, offen_pf: 0, seit: 1, kassiert_pf: 25000 }; sek(T.W, 2); z.push(T.a.ruf - r0); }
+      const sz = [0, 1].map(k => Math.round(SOLL.schutz * Math.pow(SOLL.gleich_faktor, k))); if (JSON.stringify(z) !== JSON.stringify(sz)) f.push('Schutzgeld in Folge ' + JSON.stringify(z) + ' statt ' + JSON.stringify(sz));
+      beleg.push('Schutzgeld ' + z.join('/')); }
     // (e) die Prüfsumme sieht die neuen Zustände
     { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); A.n2.z.beute_pf += 100; B.a.gib('ticken'); sek(A.W, 2); sek(B.W, 2); if (A.W.pruefsumme() === B.W.pruefsumme()) f.push('Prüfsumme sieht Arten und Fenster nicht'); }
     { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); for (let i = 0; i < 3; i++) A.a.gib('ticken'); B.a.gib('ticken'); B.a.gib('taxi_fahrt'); B.a.gib('kurier'); sek(A.W, 2); sek(B.W, 2);

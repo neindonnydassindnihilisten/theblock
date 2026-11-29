@@ -29108,6 +29108,90 @@
     }
    },
    "fehlt": "GL3 Leiter und GL4 Amortisation rot (Entscheidung des Projektinhabers nötig, kurzstand-a.md Abschnitt 8); A5c: Spieldaten umstellen, Tests, Probe, zweiter Prüfer; A12b-Reste X1, X7/X8, X10, X17, Befund 9 und 12; A7 wartet auf Spur B."
+  },
+  {
+   "id": "2026-11-29-2123-ausbau-a",
+   "zeit": "2026-11-29 21:23",
+   "eingetragen": "29.11.2026, 21:23",
+   "system": "aufstieg",
+   "wortlaut": "Lauf 17 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“. ENDE UND ZUSAMMENFÜHREN NEU (Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ – „Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur fertig‘. Zusammengeführt wird, sobald alle vier fertig sind, spätestens Montag 30.11. um 12:00. Die stündlichen Neustarts laufen weiter, auch über Nacht.“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“). Liste der Spur: A12 mit den Entscheidungen (A12b), dann A5c, dann A7 – nichts darüber hinaus; längstens bis 30.11.2026, 11:30.",
+   "okay": {
+    "wortlaut": "Bis fertig, Merge danach (Vorschlag)",
+    "zeit": "29.11.2026, 20:09"
+   },
+   "bezug": "2026-11-29-1805-ausbau-a",
+   "deutung": "AUSBAU-A. Fortsetzung ohne neue Entscheidungen zu den Inhalten: A12b-Reste (Gegenproben Betriebe ganz, X1, X7/X8, X10, X17, Befund 9), A12 Geld-Leiter, A5c fertig, A7 Jobs am Steuer nach dem Hereinholen von Spur B. Kein Stopp um 21:30.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "A12b-Reste: Fälle und Gegenproben für X1, X7/X8, X10 (Aufstieg R10 f), X17 (Betriebe B11), Befund 9 (Spielstand SP4)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "test/k3-aufstieg-mutationen.cjs",
+       "enthaelt": [
+        "R10 X1 Fenster schließt die Kante ein"
+       ]
+      }
+     ],
+     "fehlt": "volle Gegenproben-Läufe"
+    },
+    {
+     "nr": 2,
+     "text": "A5c Verteilung der Immobilien auf den Spieldaten, Prüfungen, Gegenproben, Ladetest, zweiter Prüfer",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-verteilung-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 5 Prüfungen"
+       ]
+      }
+     ],
+     "fehlt": "noch nicht umgestellt"
+    },
+    {
+     "nr": 3,
+     "text": "A7 Jobs am Steuer nach dem Hereinholen von claude/ausbau-verkehr",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "A7"
+       ]
+      }
+     ],
+     "fehlt": "noch nicht angefangen"
+    }
+   ],
+   "vorab": {
+    "f1": "Daten wie im Auftrag 2026-11-29-1949-ausbau-a; dazu Stand von claude/ausbau-verkehr für A7 (Sperre auto-lauf-b.json, Feld erledigt).",
+    "f2": "Annahmen: Gegenproben Betriebe 40 von 84 aus Lauf 16 gelten (Datei art/karte3/betriebe-gegenproben-lauf16-teil.txt), der Rest ab Index 40 läuft neu; geprüft: die Liste hatte 83 Einträge mit einem Loch (fehlendes Komma, zwei Mutationen verschmolzen) – behoben, jetzt 85.",
+    "f3": "Unbemerkt falsch kann sein: eine Prüfung, die seit A12b (Kauf mit Schwarzgeld) leer läuft – daher alle Prüfungen der Spur ohne Gegenproben neu (Durchlauf); gefunden: k3-spielstand SP4 („kein Schwarzgeld im Spielstand“) seit Lauf 15 rot, nicht gemessen in Lauf 16.",
+    "f4": "Prüfungen vor dem Bau: neue Fälle R10 (f), B11 (X17), SP4 (Befund 9) zuerst, je Mutation einzeln rot gemessen.",
+    "f5": "Sprungpunkte der Probe der Spur unverändert bis A5c/A7.",
+    "f6": "Kleinster Schritt: nur Fälle, Mutationen und die Prüfung der Arten im Spielstand; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, Läden- und Stadtdaten von Spur D."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Auswahl des Projektinhabers im Chat nach den Messwerten der Geld-Leiter",
+     "regel": "Abschnitte 2–5 gelesen; Nachtrag 29.11., 20:09 neu eingetragen (kein Stopp 21:30, Liste A12, A5c, A7)."
+    },
+    "docs/plan/ausbau-lauf-a.md": {
+     "zitat": "Lieber ein Paket fertig und geprüft als zwei halb.",
+     "regel": "ganz gelesen; Zeiten und Ende nach dem Nachtrag 20:09."
+    },
+    "docs/plan/kurzstand-a.md": {
+     "zitat": "A5c Verteilung der Immobilien",
+     "regel": "Fassung 15 ganz gelesen: nächstes Paket A12b-Reste, A5c, A7."
+    }
+   },
+   "fehlt": "siehe Anforderungen"
   }
  ]
 }

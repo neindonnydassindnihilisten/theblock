@@ -400,6 +400,15 @@ const vfSoll = (ev, l, t) => 1 / (1 + vSoll(ev, l.v, t));
     { const T2 = welt(); raube(T2, A, 7, 12); raube(T2, A, 8, 12); T2.W.laufe(120); if (T2.ev.filter(e => e.art === 'stiller_alarm').length !== 1) f.push('ohne Haken kein Ereignis stiller_alarm'); if (!nul(T2.b.pruefe())) f.push('pruefe ohne Haken'); }
     beleg.push('stiller Alarm beim zweiten Überfall von ' + A.id + ' (Haken nach ' + hk.length + ' Versuchen), aufgerüstet ' + SOLL.aufgeruestet_tage + ' Tage');
     merke(T.g, T.w, 'B11 Alarm'); }
+  // Lauf 17 (zweiter Prüfer A12b, X17): der stille Alarm hängt nicht an der Beute – auch ein Überfall ohne Geld am Tresen (Tresor-Anteil 0 nur in diesem Fall) löst ihn im aufgerüsteten Laden aus
+  { const TR = wahl(l => !SOLL.tresorlos.includes(l.art) && offenLang(l) && !ART[l.art].kette), S = TR[0], hk = [];
+    if (!S) f.push('Fall leer: kein Laden mit Tresor (X17)');
+    else { const T = welt(true, { alarm: a => { hk.push(a); return true; } }); T.b.R.tresor_anteil = 0; const e1 = raube(T, S, 7, 15), e2 = raube(T, S, 8, 15); T.W.laufe(120);
+      const al = T.ev.filter(e => e.art === 'stiller_alarm');
+      if (!e1 || !e2) f.push('ohne Beute: Überfälle ' + [!!e1, !!e2]);
+      else if (e1.daten.beute !== 0 || e2.daten.beute !== 0) f.push('Fall leer: Beute ' + e1.daten.beute + '/' + e2.daten.beute + ' statt 0');
+      else if (al.length !== 1 || hk.length !== 1 || hk[0].laden !== S.id) f.push('stiller Alarm ohne Beute: ' + al.length + ' Ereignisse, ' + hk.length + ' Haken');
+      beleg.push('stiller Alarm auch ohne Beute (' + S.id + ')'); } }
   // Lauf 16 (zweiter Prüfer A12b, Befund 5 / X19): Läden ohne Viertel in den Daten (Spur D ändert die Läden) zählen zu keinem Viertel und machen sich nicht gegenseitig vorsichtig
   if (VV) { const [A, B] = JE.get(VV), D2 = JSON.parse(JSON.stringify(WD)); for (const l of D2.laeden) if (l.id === A.id || l.id === B.id) delete l.v;
     const T = welt(true, { daten: D2 }), ea = raube(T, A, 7, 12), eb = raube(T, B, 7, 13);

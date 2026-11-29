@@ -204,6 +204,10 @@
       // A12b: Fenster je Art (Zeiten bis zum Spielstand, aufsteigend) und Arten (Namen, keine doppelt); fehlen sie in einem Stand aus Lauf 14, gelten sie als leer
       const gl = d.gleich === undefined ? [] : d.gleich, ar = d.arten === undefined ? [] : d.arten;
       if (!paare(gl, (q, L) => typeof q === 'string' && Array.isArray(L) && L.every((x, i) => zeit(x, S.t) && (i === 0 || x >= L[i - 1]))) || !Array.isArray(ar) || !ar.every(q => typeof q === 'string') || new Set(ar).size !== ar.length) return false;
+      // Lauf 17 (zweiter Prüfer A12b, Befund 9): nur Arten, die der Kern vergibt – die vier eigenen Namen (aufstieg.js _plus) und die Quellen aus den Regeln; Fenster nur für Arten mit Abnahme
+      // (sonst schaltet ein erfundener Name die Vielfalt der Stufen frei)
+      { const Q = new Set(['ueberfall', 'schutzgeld', 'raub', 'heist'].concat(Object.keys(Au.R.quellen || {}))), GQ = new Set(Au.R.gleich_quellen || []);
+        if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }
       return true;
     }
     _gut_ware(d) {

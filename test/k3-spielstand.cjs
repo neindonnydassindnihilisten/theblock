@@ -61,14 +61,16 @@ const WO2 = D0.k3im.wohnungen.filter(x => x.id !== WO.id).sort((a, b) => (a.id <
 // Welt A mit Besitz in jedem Teil (Einrichten über die Schnittstellen der Kerne; Geld vom Entwickler)
 function mitBesitz(o = {}) {
   const T = welt(o), f = []; schritt(T, 2);
-  T.G.schoepfe('sp:bar', 1000000000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 1234500, 'w', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
+  T.G.schoepfe('sp:bar', 1000000000, 's', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
   // kaufen, verkaufen, wieder kaufen: der Verkaufs-Zähler der Wohnung ist dann 1 (das Labor hängt an ihm, LA17 c)
-  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung'); if (!ok(T.Im.einlegen(WO.id, 777700, 'schwarz_zuerst'))) f.push('Fach');
+  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung');
   // eine zweite Wohnung kaufen und wieder verkaufen: ihr leeres Fach bleibt in der Welt stehen (zweiter Prüfer, Befund 1)
   an(T, WO2.x, WO2.y); if (!ok(T.Im.kaufen(WO2.id)) || !ok(T.Im.verkaufen(WO2.id))) f.push('zweite Wohnung');
   an(T, HA.x, HA.y); if (!ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
   let BE = null; for (const l of D0.k3w.laeden.filter(l => l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!T.Be.kaufbar(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.kaufen(l.id))) { BE = l.id; break; } } if (!BE) f.push('Betrieb');
   an(T, WO.x, WO.y); if (!ok(T.La.einrichte(WO.id, 'w9'))) f.push('Labor');
+  // Lauf 17: das Schwarzgeld erst nach den Käufen – seit A12b (Kauf auch mit Schwarzgeld) nähme jeder Kauf es zuerst, und der Stand trüge keins (SP4 „kein Schwarzgeld“)
+  T.G.schoepfe('sp:bar', 1234500, 'w', 'entwickler'); an(T, WO.x, WO.y); if (!ok(T.Im.einlegen(WO.id, 777700, 'schwarz_zuerst'))) f.push('Fach');
   T.Au.gib('auftrag'); T.Au.gib('kurier');
   // Schutzgeld an einem offenen fremden Laden (Betriebe), am Tag des Spielstands
   let SG = null; for (const l of D0.k3w.laeden.filter(l => l.tuer && l.id !== BE).sort((a, b) => (a.id < b.id ? -1 : 1))) { an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.schutzgeld_fordern(l.id))) { SG = l.id; break; } } if (!SG) f.push('Schutzgeld');
@@ -239,8 +241,12 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     nein('Prüfer Befund 2 laden mit falschem Eintrag', neu(s => { s.teile.aufstieg.laden = [5]; }), 'kaputt:aufstieg');
     nein('Prüfer Rausch letzte nicht Zahl', neu(s => { s.teile.rausch.letzte.w7 = 'morgen'; }), 'kaputt:rausch');
     nein('Prüfer gelegen kaputt', neu(s => { s.teile.sucht.gelegen = ['x', null]; }), 'kaputt:sucht');
+    // Lauf 17 (zweiter Prüfer A12b, Befund 9): erfundene Arten schalten die Vielfalt frei; ein Fenster für eine Art ohne Abnahme
+    nein('Prüfer Befund 9 erfundene Art', neu(s => { s.teile.aufstieg.arten = ['erfunden1', 'erfunden2', 'erfunden3', 'erfunden4']; }), 'kaputt:aufstieg');
+    nein('Prüfer Befund 9 Fenster für Ticken', neu(s => { s.teile.aufstieg.gleich = [['ticken', [s.t - 60]]]; }), 'kaputt:aufstieg');
     // genau auf den Grenzen: gültig (neues Siegel) – lädt
     const geht = (name, stand) => { const B = welt({ start: S.t }), r = ladeSicher(B, stand); if (!ok(r)) f.push(name + ': ' + JSON.stringify(r)); };
+    geht('Befund 9 alle echten Arten', neu(s => { s.teile.aufstieg.arten = ['heist', 'raub', 'schutzgeld', 'ueberfall'].concat(Object.keys(A0.T.Au.R.quellen)).sort(); s.teile.aufstieg.gleich = [['raub', [s.t - 60]], ['ueberfall', [s.t - 120, s.t - 60]]]; }));
     geht('Ware genau 30', neu(s => { const T_ = s.teile.ware.tasche; for (const k in T_) T_[k] = 0; T_.w1 = SOLL.grenzen.ware; }));
     geht('Fund genau 8', neu(s => { while (s.teile.fund.tasche.length < SOLL.grenzen.fund) s.teile.fund.tasche.push(Object.assign({}, s.teile.fund.tasche[0])); }));
     nein('Fund 9', neu(s => { while (s.teile.fund.tasche.length < SOLL.grenzen.fund + 1) s.teile.fund.tasche.push(Object.assign({}, s.teile.fund.tasche[0])); }), 'kaputt:fund');

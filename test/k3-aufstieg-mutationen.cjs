@@ -85,4 +85,9 @@ module.exports = [
   // Lauf 16: Fehlervarianten des zweiten Prüfers A12b (X5, X12), dazu Fälle in R10 (d2)
   ['P X5 Festnahme löscht die Arten', K, 'this.zf.festnahme++;', 'this.zf.festnahme++; this.arten.clear();'],
   ['P X12 Festnahmen vor dem Anmelden zählen', K, 'if (this.fest0 === null || f < this.fest0) this.fest0 = f;', 'if (this.fest0 === null) this.fest0 = 0; else if (f < this.fest0) this.fest0 = f;'],
+  // Lauf 17: offene Fehlervarianten des zweiten Prüfers A12b (X1 Kante, X7/X8 Abnahme bei Schutzgeld und Heist, X10 geschafft meldet den Ruf), Fall R10 (f)
+  ['R10 X1 Fenster schließt die Kante ein', K, "filter(x => t - x < this.R.gleich_s)", "filter(x => t - x <= this.R.gleich_s)"],
+  ['R10 X7 Schutzgeld ohne Abnahme', K, "gleich_quellen: ['ueberfall', 'schutzgeld', 'raub', 'heist'],", "gleich_quellen: ['ueberfall', 'raub', 'heist'],"],
+  ['R10 X8 Heist ohne Abnahme', K, "gleich_quellen: ['ueberfall', 'schutzgeld', 'raub', 'heist'],", "gleich_quellen: ['ueberfall', 'schutzgeld', 'raub'],"],
+  ['R10 X10 geschafft meldet den vollen Wert', K, "const m = this._plus(this.R.heist, 'heist', { ding }); return { ok: true, n: m, ruf: this.ruf };", "const m = this._plus(this.R.heist, 'heist', { ding }); return { ok: true, n: this.R.heist, ruf: this.ruf };"],
 ];

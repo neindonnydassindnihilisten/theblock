@@ -117,6 +117,10 @@ module.exports = [
   ['Prüfer Rausch letzte ungeprüft', K, "!(d.letzte[k] === null || zeit(d.letzte[k], S.t)) ||", ''],
   ['Prüfer gelegen ungeprüft', K, "return Array.isArray(d.gelegen) && d.gelegen.every(x => zahl(x) && x <= d.letzte && d.letzte - x < Su.R.rueckfall_s);", 'return Array.isArray(d.gelegen);'],
   ['Prüfer Fund-Grenze', K, 'return d.tasche.length <= Fd.R.tasche_max && d.tasche.every(', 'return d.tasche.length <= Fd.R.tasche_max + 1 && d.tasche.every('],
+  // Lauf 17 (zweiter Prüfer A12b, Befund 9): Arten und Fenster nur aus den Quellen des Kerns
+  ['Prüfer Befund 9 Arten ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!gl.every(([q]) => GQ.has(q))) return false; }'],
+  ['Prüfer Befund 9 Fenster ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!ar.every(q => Q.has(q))) return false; }'],
+  ['Prüfer Befund 9 Regel-Quellen fehlen', K, "['ueberfall', 'schutzgeld', 'raub', 'heist'].concat(Object.keys(Au.R.quellen || {}))", "['ueberfall', 'schutzgeld', 'raub', 'heist']"],
   // ---- Gesamtwelt ----
   ['SP1 nicht angemeldet', G, "    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });", "    if (false) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });"],
   ['SP4 Saat fest 1', G, 'T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });', 'T.Sp = new M.SP.Spielstand({ T, saat: 1 });']
