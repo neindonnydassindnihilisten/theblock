@@ -1839,3 +1839,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 27.11.2026, 02:30 – Gamedesign-Lauf 14: Paket 10b Feinabstimmung, Teil 1 (Auftrag 2026-11-27-0025-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.
+
+## 29.11.2026, 18:13 – Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Auftrag 2026-11-29-1537-stadtdesign, automatisch, Zweig claude/ausbau-stadt)
+- Frage des Projektinhabers (29.11., 15:29): „Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.?“ – gemessen mit `tools/karte3/pruef_versorgung.py` (Fußweg je Bewohner, Sollwerte aus Quellen 1993–2000): vorher 13 Befunde, jetzt 1 (Grundschulen – Karten-Chat).
+- Gebaut (Generator `laeden.py` AUSBAU-D, `polizei_daten.py`, `wirtschaft_daten.py`, `aerzte_d.py`; Formen und Netze unverändert): 33 Banken, 45 Automaten, 12 Postämter, 21 Lebensmittelmärkte, Bekleidung und Schuhe im Kern, Apotheken, Drogerien, Zellen mit Halteplatz, zweite Wache (Daten), Wohlhabende in besseren Lagen, 46 Arztpraxen (Daten). Neue Namen nur als Platzhalter in eckigen Klammern.
+- Eigene Wahlen: `wahlen-d.md` WD1–WD23 (entschieden nach Vorschlag, 29.11., kippbar); Lehren `lehren-d.md` LD1–LD11; Stand und offene Fragen: `kurzstand-d.md`.

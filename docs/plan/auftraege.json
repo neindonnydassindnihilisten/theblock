@@ -26567,6 +26567,34 @@
    ]
   },
   {
+   "id": "2026-11-29-1529",
+   "zeit": "2026-11-29 15:29",
+   "eingetragen": "29.11.2026, 18:1x (vom automatischen Lauf der Spur D nachgetragen, Wortlaut aus der geplanten Aufgabe „THE BLOCK Ausbau D – Stadtdesign“)",
+   "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+   "okay": {
+    "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+    "zeit": "29.11.2026, 15:29–15:4x"
+   },
+   "deutung": "Fragerunde des Projektinhabers zu Läden, Banken, Stadtbild; Okay für Bau, Proben und Tests der Spur D im eigenen Zweig claude/ausbau-stadt. Ausgeführt als Auftrag 2026-11-29-1537-stadtdesign. Verteilung der Immobilien macht Spur A.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lauf der Spur D eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Spur D"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-11-29-1537-stadtdesign",
    "zeit": "2026-11-29 15:37",
    "eingetragen": "29.11.2026, 15:55",
@@ -26577,8 +26605,184 @@
     "zeit": "29.11.2026, 15:29–15:4x"
    },
    "deutung": "AUSBAU-D. Ändern nur Generatoren und Daten der Läden, Betriebe, Banken, Automaten, Wachen, Telefonzellen und Schichten der Häuser (laeden.py, pruef_laeden.py, wirtschaft_daten.py, geld_orte.py, polizei_daten.py, polizei2_daten.py und ihre Daten in art/karte3/), markiert AUSBAU-D. Nicht: Straßen, Spurnetz, Gehwegnetz, Grundstücke, Häuserformen, Höhe, Wasser, fahren.js, verkehr.js, welt_motor.html, alt/, Hauptspieldatei (byte-gleich), Kerne anderer Spuren, Immobilien. Neue Ladennamen nur als Platzhalter [Bank 4]. Wahlen in wahlen-d.md, Lehren in lehren-d.md.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "D1: Messwerkzeug Versorgung mit Sollwerten aus Quellen, Selbsttest, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 5 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/versorgung-ausgangswert.txt",
+       "enthaelt": [
+        "BEFUNDE: 13",
+        "bank: 3 Stellen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "D2–D6: Versorgung nach Bewohnern und Wegen – nur noch der Befund Grundschulen (Karten-Chat)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 1",
+        "grundschule: 0 Stellen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Läden L1–L22 ohne Befund, Bevölkerung in Ordnung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadt-haeuser/pruefung-laeden.txt",
+       "enthaelt": [
+        "L16    0",
+        "L22    0",
+        "L2     0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/bevoelkerung-pruefung.txt",
+       "enthaelt": [
+        "Bevölkerung: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Stadt – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Bank in der Platte",
+        "Test: Stadt – wohlhabendes Haus am Teich",
+        "Test: Stadt – Telefonzelle mit Halteplatz"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Bauzettel mit Quellen und Annahmen, Wahlen, Lehren, Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-banken-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-lebensmittel-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wachen-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-villen-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-aerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD16",
+        "WD22"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Karten-Chat",
+        "Prüfungen anderer Kerne"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf den neuen Daten gelaufen, Abweichungen mit Ursache im Kurzstand",
+     "status": "offen",
+     "pruefung": [],
+     "fehlt": "wird am Ende des Laufs eingetragen"
+    }
+   ],
    "neue_regel": true,
    "gelesen": {
     "docs/plan/stadtbau-regeln.md": {
@@ -26600,6 +26804,14 @@
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
      "regel": "Zweiter Prüfer nach der Probe und vor der ganzen Stadt; Antwort ins Feld pruefer_vorab; Befunde beheben."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Zusammenführbar bleiben:** Neues kommt in neue Dateien. Eigene Dateien je Spur",
+     "regel": "Spur D: eigene Dateien (auto-lauf-d.json, kurzstand-d.md, wahlen-d.md, lehren-d.md, probe-d.html, neue Werkzeuge); gemeinsame Dateien (laeden.py, welt3.py, auftraege.json, quellen.json, daten/wirtschaft.json) nur an markierten Stellen AUSBAU-D."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "**Villen für die Wohlhabenden?** Heute wohnen die rund 5 % Wohlhabenden in bestehenden Häusern",
+     "regel": "D5: Wohlhabende nur durch Umwidmung bestehender Häuser (Schicht), keine Villen als neue Grundstücke; Mehr Banken/Automaten, mehr Läden, mehr Wachen, Halteplätze der Zellen aus 5.2 sind die Pakete D2–D4."
     }
    },
    "vorab": {
@@ -26609,7 +26821,27 @@
     "f4": "tools/karte3/pruef_versorgung.py (Selbsttest 5/5) vor dem Bau, Ausgangswert art/karte3/versorgung-ausgangswert.txt (13 Befunde); dazu pruef_laeden.py L1–L22 und pruef_d_gleich.py (Formen, Netze).",
     "f5": "Planbild der Stellen vorher/nachher (art/karte3/probe-versorgung/), Sprungpunkte „Test: Stadt – …“ in dist/der-block-karte3-probe-d.html; der Projektinhaber sieht es nach dem Lauf.",
     "f6": "Ein Paket je Art (D2 Banken/Automaten/Post, D3 Lebensmittel, D4 Wachen/Telefonzellen, D5 Villen); nicht angefasst: Straßen, Grundstücke, Formen, Netze, Kerne, Hauptspieldatei, Immobilien."
-   }
+   },
+   "pruefer_vorab": "Zweiter Prüfer 1 (D2, 29.11., 16:4x, Vorlage pruefer-vorlage.md): 19 Befunde – Banken an Wohnstraßen wie ein Raster, Post neben jeder Bank, zwei Banken Wand an Wand in der Platte, Kern nur als Gruppe, Post zu dicht, Automaten aus der Zielzahl, Gruppen des Bestands fehlten, Zahl in der Commit-Nachricht falsch. Behoben in Fassung 2 (bauzettel-banken-ab.md, WD5–WD13, LD5–LD7). Zweiter Prüfer 2 (D3–D5 und Rundgang, 29.11., 17:3x): 18 Befunde Teil A – Supermärkte an Wohnstraßen-Ecken, Bekleidung in Vorstädten, Teilung durch den Abfluss doppelt, Getränke aus Westquelle, Zellen in der Platte nur am Rand, zweite Wache nach Luftlinie, Wohlhabende als Ring/ganze Mietshäuser/am Volkspark, Doc und Code uneinheitlich; behoben in Fassung 3/4 (WD14–WD21, LD9–LD11); Bekleidung halbe Dichte nach Messung „in Not“ (WD16, Frage an den Projektinhaber). Teil B Rundgang (12 Befunde): Liste im Kurzstand (Karten-Chat und spätere Läufe).",
+   "bezug": "2026-11-29-1529",
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/d2-banken-post.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/d2-banken-post.png",
+     "art/karte3/probe-versorgung/d3-laeden.png",
+     "art/karte3/probe-versorgung/d4-telefon-wache.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt)",
+     "Test: Stadt – Großbank am Markt [Platzhalter]",
+     "Test: Stadt – Bank in der Platte",
+     "Test: Stadt – Supermarkt [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Telefonzelle mit Halteplatz",
+     "Test: Stadt – wohlhabendes Haus am Teich"
+    ],
+    "vorbild": "keine Kartenvorbilder für Banken und Läden in art/vorbilder/; Vorbild SB10 und die Quellen der Bauzettel"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ (Projektinhaber in der geplanten Aufgabe, 29.11.2026) – kein eigenes Okay zur Probe: automatischer Lauf ohne Zuschauer; die Probe (Planbilder, Sprungpunkte) liegt zum Nachsehen bereit, jede Wahl ist kippbar."
   }
  ]
 }
