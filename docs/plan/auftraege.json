@@ -27347,7 +27347,154 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-29-0533-ausbau-b. Neuer Kern src/k3/autohaendler.js (Händler, eigene Autos bis 12, Holen und Reparieren gegen Anteil, Tuning in Stufen als Werte am Wagen); autoklau.js und schaden.js (Spur B) nur an markierten Stellen; gesamt.js und welt3.py nur an markierten Stellen (AUSBAU-B). Geld nur über geld.js. Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert; Namen und Aussehen nur Platzhalter.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B8 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-autohaendler-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B8 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b8-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b8-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 75 von 75 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B8 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b8-welt.txt",
+       "enthaelt": [
+        "B8 WELT: ok",
+        "Gegenprobe (ohne B8): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B8 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b8-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Änderung an gesamt.js (markiert) mit Pflichtprüfungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b8-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "ENDE"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 7",
+        "## 8. Nächstes Paket"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Laden L002 autohaendler (wirtschaft.json, Öffnungszeiten), L237 Werkstatt mit Tuning im Platzhalter-Namen, 6 972 Bordsteinplätze (44 bis 60 m vom Händler, rund die Hälfte frei), preise.json auto/tuning/reparatur, fahrzeuge.json im_spiel/laenge_m/breite_m/masse_kg, alt/40-world.js nitro.",
+    "f2": "Annahmen A1–A6 im Bauzettel, je an Daten oder Code geprüft (Abstände gerechnet, autoklau.js, geld.js, gesamt.js gelesen).",
+    "f3": "Ursache statt Stelle: eigene Wagen als Einträge in B6 (eine Art stehender Wagen, keine zweite), Zustand und Tuning am Wagen-Objekt (überleben Holen und Reparatur), Panzer im Kern Schaden statt in der Probe; LB23, LB24.",
+    "f4": "Prüfung test/k3-autohaendler.cjs vor dem Kern (Ausgangswert 0 von 12), Gegenproben test/k3-autohaendler-mutationen.cjs (75), Ladetest test/k3-autohaendler-welt.cjs mit Gegenprobe an der Gamedesign-Probe.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Autohändler (Kaufen und Holen)“ und „Test: Verkehr B – Tuning (Werkstatt)“; Bildschirmfoto b8_welt_tuner.png im Arbeitsordner des Ladetests; der Projektinhaber sieht es beim Zusammenführen.",
+    "f6": "Kleinster Schritt: neuer Kern, abschaltbar über gesamt.js (M.AH) und welt3.py; autoklau.js und schaden.js nur an markierten Stellen; nicht angefasst: Hauptspieldatei (byte-gleich), verkehr.js, geld.js, wirtschaft.js, fahren.js, npc.js, polizei*.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Konto, Wohnung, Auto vom Händler brauchen sauberes Geld",
+     "regel": "Geld gelesen: Kauf nur mit sauberem Bargeld (nurSauber); Reparatur und Tuning schwarz zuerst."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "gekaufte Autos gehören einem (kein Klauen, keine Fahndung), stehen vor dem Laden, bis 12 Stück",
+     "regel": "Abschnitte 3 und 9 gelesen: Garage bis 12, kaputt gegen Anteil holen, Farbe bleibt, Tuning in Stufen, Nitro nur in manchen Autos; Lacke/Muster sind Design (Frage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Fahrzeug, Leute und Ort gehören zusammen (Auto parkt, Leute steigen aus und gehen zu einem Ziel",
+     "regel": "Abschnitte 1 und 4 gelesen: eigene Wagen stehen wie stehengelassene im Verkehr (B6), Händler ist ein Laden mit Kasse."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "Etwa 340 eigene Autos. Mitte, Kanalviertel, Ostkreuz: etwa jeder dritte Erwachsene",
+     "regel": "Nur die Stellen zu Autos gelesen (Suche): Autos der Bewohner sind nicht Teil von B8; der Händler verkauft nur an den Spieler."
+    },
+    "docs/plan/immobilien.md": {
+     "zitat": "Unterschlupf wie in San Andreas:** speichern, Garage, Kleiderschrank",
+     "regel": "Nur die Stellen zu Garagen gelesen (Suche): die Garage am Unterschlupf kommt mit den Immobilien; B8 baut die Garage des Händlers (Liste)."
+    },
+    "docs/plan/bauzettel-geld-gd.md": {
+     "zitat": "schwarz zuerst, dann sauber; „nur sauber“ (Konto, Wohnung, Auto vom Händler)",
+     "regel": "Gelesen: bezahle(..., {nurSauber: true}) für den Autokauf, Buchung in einem Vorgang."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Garagen** als Arten: Lackierer (Fahndung weg), Bombenladen, Schrottpresse",
+     "regel": "Abschnitte 9 und 36 gelesen: Garagen als Arten mit Regeln (R20), Tuning-Werkstätten; Schrottpresse nicht in B8 (Frage)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Zu Fuß sieht man etwa 8 Blöcke Boden in der Breite; ein Block ist etwa eine Autolänge.",
+     "regel": "Nur die Stellen zu Autos und Läden gelesen (Suche): nichts zu Händlern; keine Regel für B8."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Gemeint ist vor allem: Besitz, Vermieten und Läden als Teil einer Welt, die auf den Spieler reagiert.",
+     "regel": "Nur die Stellen zu Besitz und Läden gelesen (Suche): eigene Wagen sind Besitz in der Welt (stehen, wo man sie lässt)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl",
+     "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, 14 Befunde als Fehler behandelt, 15 Fehlervarianten."
+    }
+   }
   }
  ]
 }

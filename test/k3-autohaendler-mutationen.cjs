@@ -6,7 +6,7 @@ module.exports = [
   ['M01 13 statt 12 Wagen', 'autohaendler.js', 'max: 12,', 'max: 13,', 'H2'],
   ['M02 Kaufen bis 45 statt 40 m', 'autohaendler.js', 'kauf_m: 40,', 'kauf_m: 45,', 'H2,H6'],
   ['M03 Stellplatz bis 80 statt 60 m', 'autohaendler.js', 'stell_m: 60,', 'stell_m: 80,', 'H3'],
-  ['M04 Reparatur 20 statt 15 %', 'autohaendler.js', 'reparatur: 0.15,', 'reparatur: 0.2,', 'H7'],
+  // M04 (Anteil 0,2 in REGELN) ist gleichwertig, seit die Daten vorgehen (D.k3ah.reparatur) – M71 fälscht das Lesen der Daten
   ['M05 auf 1 statt 10 DM', 'autohaendler.js', 'auf_dm: 10,', 'auf_dm: 1,', 'H7'],
   ['M06 Tuner bis 35 statt 30 m', 'autohaendler.js', 'tuner_m: 30,', 'tuner_m: 35,', 'H9'],
   ['M07 steht bis 5 statt 1 m/s', 'autohaendler.js', 'steht_v: 1,', 'steht_v: 5,', 'H9'],

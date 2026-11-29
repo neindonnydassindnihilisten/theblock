@@ -322,7 +322,9 @@ if (will('H9')) {
     const xf = T.AH.tune('panzer'); if (!xf.ok) f.push('fremder Wagen: ' + xf.grund); else { fw.zustand = 100; T.SC.stoss(10); if (!nah(100 - fw.zustand, ds * pz1)) f.push('fremder Wagen mit Panzer: ' + (100 - fw.zustand)); else t.push('fremder Wagen: tunbar, Panzer wirkt'); }
     // Nitro ab Werk (Turbo GT, erfahrungen.md 3): schon da, der Tuner baut keins ein
     { T.auto = null; setze(T, beiHaendler(10)); geld(T, 130000, 's'); const rt = T.AH.kaufe('turbo_gt'); if (!rt.ok) f.push('Turbo GT: ' + rt.grund); else { const wt = rt.w; T.auto = wt; beiTuner(T, wt, 10); const xn = T.AH.tune('nitro');
-      if (!(wt.fahrwerte && wt.fahrwerte.nitro) || xn.ok || xn.grund !== 'voll') f.push('Turbo GT: Nitro ab Werk ' + !!(wt.fahrwerte && wt.fahrwerte.nitro) + ', Tuner ' + (xn.ok ? 'baut ein' : xn.grund)); else t.push('Turbo GT: Nitro ab Werk, Tuner: voll'); } }
+      if (!(wt.fahrwerte && wt.fahrwerte.nitro) || xn.ok || xn.grund !== 'voll') f.push('Turbo GT: Nitro ab Werk ' + !!(wt.fahrwerte && wt.fahrwerte.nitro) + ', Tuner ' + (xn.ok ? 'baut ein' : xn.grund)); else t.push('Turbo GT: Nitro ab Werk, Tuner: voll'); }
+      // ein Turbo GT, der nicht gekauft ist (geklaut): auch ab Werk mit Nitro
+      const gt = Object.assign(neuesAuto('F2'), { modell: 'turbo_gt' }); T.auto = gt; beiTuner(T, gt, 10); const xg = T.AH.tune('nitro'); if (xg.ok || xg.grund !== 'voll') f.push('geklauter Turbo GT: Tuner ' + (xg.ok ? 'baut Nitro ein' : xg.grund)); else t.push('geklauter Turbo GT: Nitro ab Werk'); }
     // Bedingungen
     T.auto = w; beiTuner(T, w, 10);
     const nein = (fn, soll, text) => { fn(); const b0 = bar(T); const x = T.AH.tune('bremsen'); if (x.ok || x.grund !== soll) f.push(text + ': ' + (x.ok ? 'getunt' : x.grund) + ' statt ' + soll); else if (bar(T).s !== b0.s || bar(T).w !== b0.w) f.push(text + ': Geld weg'); else t.push(text + ': ' + soll); };

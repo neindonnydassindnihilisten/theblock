@@ -2,7 +2,7 @@
 
 Fassung 1, 29.11.2026, 06:5x. Alle Zahlen und Regeln: entschieden nach Vorschlag, 27.–29.11., kippbar (Wahlen W51–W54 in `wahlen-b.md`). Namen und Aussehen: Platzhalter (Modellnamen aus `daten/fahrzeuge.json`, Ladennamen aus `wirtschaft.json` – beide schon Platzhalter). Kein Code aus `alt/` (dort nur Logik und Zahlen gelesen: `alt/src/68-garage.js`).
 
-Maßstab (ausbau-1127.md): „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Vorbild GTA San Andreas: Autohäuser, Garage am Unterschlupf, Tuning-Werkstätten nach Auto-Szene (re3-studie.md 36), Garagen als Arten (R20).
+Maßstab (ausbau-1127.md): „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Vorbild: das alte Spiel (erfahrungen.md 3, alt/src/68-garage.js: Händler mit Garage bis 12, Tuning Motor/Bremsen/Reifen/Panzer/Nitro); aus GTA nur die Form: Garagen als Arten mit Regeln (R20), Tuning-Werkstätten (re3-studie.md 36). In San Andreas kauft man keine Autos beim Händler, und die SA-Tuner bieten Nitro, Felgen, Lack, Teile – kein Motor-, Bremsen- oder Panzer-Tuning (Fassung 2, Befund 1).
 
 ## 1. Verbindungsplan
 | Verbindung | Womit | Was nie passieren darf | Gemessen in |
@@ -27,7 +27,7 @@ Maßstab (ausbau-1127.md): „Es muss nicht so deep sein, es ist immer noch ein 
 | Nr. | Prüfung | Soll |
 |---|---|---|
 | H1 | Angebot | genau die 5 Modelle mit Preis aus preise.json, Länge aus dem Katalog; kein Bus, Taxi, Einsatz, Crew, Zweirad |
-| H2 | Kaufen | 40 m: ja, 45 m: zu_weit; im Wagen: nein; geschlossen (Sonntag, Samstag 14 Uhr): nein; Schwarzgeld reicht nicht: zu_wenig (Geld unverändert); sauber: Preis vom Bargeld in die Kasse des Händlers, Summe aller Töpfe gleich; 12 Wagen: voll |
+| H2 | Kaufen | 39 m: ja, 41 m: zu_weit; im Wagen: nein; geschlossen (Sonntag, Samstag 14 Uhr): nein; Schwarzgeld reicht nicht: zu_wenig (Geld unverändert); sauber: Preis vom Bargeld in die Kasse des Händlers, Summe aller Töpfe gleich; 12 Wagen: voll |
 | H3 | Stellplatz | auf einem Bordsteinplatz bis 60 m, nicht `fest`, nicht unter einem anderen Wagen; zwei Käufe: zwei Plätze; der Platz ist danach gesperrt |
 | H4 | Einsteigen | zu Fuß bis 1,5 m: `AK.versuche()` → eigen, `T.auto` = der Wagen; keine Tat, keine Zeugen, kein Alarm |
 | H5 | Bleibt | 400 m weg, außer Sicht, 10 Spielminuten: der Wagen ist noch da; fünf eigene + B6-Wagen: B6 hält höchstens 4 fremde, eigene zählen nicht; nie gesucht (Anzeige, Sachfahndung) |
@@ -60,3 +60,15 @@ Ausgangswert vor dem Kern: 0 von 12 (`art/karte3/ausbau-b/b8-ausgangswert.txt`).
 | A4 | B6 behandelt Wagen in `AK.wagen` ohne Geist als „eigen“ (F steigt ein), setzt `merkmal` beim Einsteigen, nimmt sie in `aufraeumen` fort | gelesen `autoklau.js` 87–95, 186–202, 231–235 | stimmt → eigene Wagen brauchen eine Ausnahme in `aufraeumen` (markiert B8) |
 | A5 | `bezahle(..., {nurSauber: true})` lehnt ab, wenn das saubere Bargeld nicht reicht, und bucht sonst in einem Vorgang | gelesen `geld.js` 59–66, 101–109, 126 | stimmt |
 | A6 | Der Lackierer schreibt die Farbe an `T.auto` (gesamt.js) bzw. an den Wagen des Motors (Probe) | gelesen `gesamt.js` 74, `polizei2_probe.js` 14 | stimmt – Farbe bleibt am Wagen-Objekt |
+
+## Fassung 2 – nach dem zweiten Prüfer (29.11.2026, 07:2x; Bericht `art/karte3/ausbau-b/b8-zweiter-pruefer.md`, 14 Befunde, 15 Fehlervarianten)
+Geändert (entschieden nach Vorschlag, 27.–29.11., kippbar; Wahlen W52 Fassung 2, W53 Fassung 2, W54):
+- **Tuning an jedem Wagen**, in dem man sitzt (wie im alten Spiel: „Nur in diesem Auto – klaust du ein neues, ist es weg“); die Teile bleiben an diesem Wagen-Objekt, beim eigenen also in der Garage (Befund 2).
+- **Nitro ab Werk** für die Wagen mit Nitro im alten Spiel (Turbo GT, Crew-Wagen; `D.k3ah.nitro_ab_werk`); der Tuner sagt dort „voll“ (Befund 3).
+- **Panzer** wie im alten Spiel vollständig: Schaden × (1 − 0,22·p) / (1 + 0,35·(p − 1)), Masse × (1 + 0,12·p); die Masse wirkt im Stoß zusätzlich über den Faktor von B7 (Wand: × 0,78 / × 0,415; gegen 1 300 kg mit der Rostlaube: 12,57 / 6,37 % bei 10 m/s) (Befund 4).
+- **Reparatur** beim Händler mit Bargeld, Schwarzgeld zuerst (wie B7; „nur sauber“ gilt nur für den Kauf); 15 % des Preises bleibt (Abschleppen + Totalschaden, alt: `Garage.fix`) – die B7-Werkstatt (höchstens 750 DM) repariert nur, was noch fährt (Befund 5, Frage).
+- **frei()** (Gewahrsam, Fahrgast) und **offen(id) der Betriebe** (pleite = zu) gelten beim Kaufen, Holen, Tunen (Befunde 7, 10).
+- **Holen:** ein Wrack, das noch steht, kostet wie ein abgeschlepptes (Befund 8); steht der Wagen schon beim Händler, bleibt er stehen; anderswo im Blick: „im_blick“ (Befund 9); ohne freien Platz: „kein_platz“ (geprüft, Befund 10).
+- Breite aus dem Katalog; Anteil aus den Daten (`D.k3ah.reparatur`) (Befunde 11, 13). „Probe: neben mich“ nimmt kein Wrack.
+- Prüfung geschärft: H1 Breite, H2 Gewahrsam/Betriebe/Wrack zählt bei voll, H5 eigene außer Sicht, H6 am Händler/im Blick/kein Platz/Tuning bleibt/Gewahrsam, H7 nah außer Sicht/beschädigt bleibt/Wrack im Blick/Tuning bleibt, H9 Wagen gegen Wagen/fremder Wagen/Nitro ab Werk, H10 Lage, Zustand, Tuning einzeln; Gegenproben 75.
+**Nicht gebaut, als Frage an den Projektinhaber (Befunde 6, 12):** eigene Wagen auf der Fahrbahn abschleppen lassen (Ordnungsamt, Kosten, Verwahrstelle); Halter und Kennzeichen (eine Tat im eigenen Wagen verrät den Spieler); TÜV, Lachgas, Panzerung beim Tuner; Holen nur zu Öffnungszeiten (sonntags kein eigener Wagen); Kaufen während einer Fahndung; ein Händler für alles; ohne Speichern ist die Garage nach dem Neuladen leer (ein Speichern gibt es im neuen Spiel noch nicht).
