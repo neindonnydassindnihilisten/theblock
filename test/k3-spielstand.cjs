@@ -48,6 +48,8 @@ const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const an = (T, x, y) => { T.W.spieler.x = x; T.W.spieler.y = y; };
 const schritt = (T, n = 1) => { for (let i = 0; i < n; i++) T.W.schritt(); };
 const spielerToepfe = T => { const m = {}; for (const t of T.G.toepfe()) if (t.besitzer === 'spieler') m[t.id] = [t.s, t.w]; return m; };
+// Laden, das unter einem verfälschten Kern abstürzt, zählt als Fehler (LA8), nicht als Abbruch der Prüfung
+const ladeSicher = (B, S) => { try { return B.Sp.lade(S); } catch (e) { return { ok: false, grund: 'ABSTURZ ' + e.message.split('\n')[0] }; } };
 const pruefe0 = (T, f, wo) => { for (const [n, K] of [['geld', T.G], ['immobilien', T.Im], ['labor', T.La], ['ware', T.Wa], ['fund', T.Fd], ['sucht', T.Su], ['rausch', T.Ra]]) { if (!K || !K.pruefe) continue; const p = K.pruefe(); if (Object.values(p).some(v => v)) f.push(wo + ': ' + n + '.pruefe ' + JSON.stringify(p)); } };
 // eine Wohnung, die das Labor erlaubt (Schicht arm/einfach), und ein Mietshaus – aus den Daten (LA9 c)
 const WO = D0.k3im.wohnungen.filter(x => ['arm', 'einfach'].includes(x.s)).sort((a, b) => (a.id < b.id ? -1 : 1))[0];
@@ -55,8 +57,9 @@ const HA = D0.k3im.haeuser.slice().sort((a, b) => (a.id < b.id ? -1 : 1))[0];
 // Welt A mit Besitz in jedem Teil (Einrichten über die Schnittstellen der Kerne; Geld vom Entwickler)
 function mitBesitz(o = {}) {
   const T = welt(o), f = []; schritt(T, 2);
-  T.G.schoepfe('sp:bar', 200000000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 1234500, 'w', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
-  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id))) f.push('Wohnung'); if (!ok(T.Im.einlegen(WO.id, 777700, 'schwarz_zuerst'))) f.push('Fach');
+  T.G.schoepfe('sp:bar', 1000000000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 1234500, 'w', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
+  // kaufen, verkaufen, wieder kaufen: der Verkaufs-Zähler der Wohnung ist dann 1 (das Labor hängt an ihm, LA17 c)
+  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung'); if (!ok(T.Im.einlegen(WO.id, 777700, 'schwarz_zuerst'))) f.push('Fach');
   an(T, HA.x, HA.y); if (!ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
   let BE = null; for (const l of D0.k3w.laeden.filter(l => l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!T.Be.kaufbar(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.kaufen(l.id))) { BE = l.id; break; } } if (!BE) f.push('Betrieb');
   an(T, WO.x, WO.y); if (!ok(T.La.einrichte(WO.id, 'w9'))) f.push('Labor');
@@ -66,6 +69,12 @@ function mitBesitz(o = {}) {
   T.Kk.beutel = 7; T.Kk.gitarre = true;
   let AR = null; for (const l of D0.k3w.laeden.filter(l => l.art === 'kiosk' && l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1))) { an(T, l.tuer[0], l.tuer[1]); if (ok(T.Ar.annehmen(l.id))) { AR = l.id; break; } } if (!AR) f.push('Anstellung');
   T.Su.rauche(); T.Ra.nimm('w7');
+  // 3 Spielstunden: das Labor hat Ware auf Lager
+  T.W.laufe(3 * H); if (!(T.La.lager(WO.id) > 0)) f.push('Labor ohne Lager');
+  // Einrichten (gültige Zustände, damit jedes Feld etwas trägt): ein Nichtraucher, der vor kurzem eine Kippe rauchte (letzte ≠ zählt, eine gelegentliche),
+  // und [Ware 7] mit zwei gezählten Stücken davor – das dritte macht abhängig
+  { const t = T.W.uhr.t; T.Su.zaehlt = t - 25 * TAG; T.Su.letzte = t - 2 * H; T.Su.gelegen = [t - 2 * H];
+    T.Ra.zeiten.w7 = [t - 44 * H, t - 22 * H]; T.Ra.letzte.w7 = t - 22 * H; T.Wa.einlege('w7', 1); T.Ra.nimm('w7'); if (!T.Ra.abh.w7) f.push('Rausch nicht abhängig'); if (T.Su.lage().stufe !== 'nichtraucher') f.push('Sucht nicht Nichtraucher'); }
   for (let i = 0; i < 60; i++) T.W.schritt();
   an(T, WO.x, WO.y); T.Q && (T.Q.drin = null);
   return { T, f, BE, AR };
@@ -82,7 +91,7 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     else { const S = r.stand; A0 = { T, S, BE, AR, t0 };
       for (const k of SOLL.teile) if (!S.teile || !(k in S.teile) || S.teile[k] === null) f.push('Teil fehlt im Spielstand: ' + k);
       if (S.fassung !== SOLL.fassung || S.saat !== SAAT) f.push('Kopf: ' + JSON.stringify({ fassung: S.fassung, saat: S.saat }));
-      const B = welt({ start: S.t }); schritt(B, 1); const L = B.Sp.lade(kopie(S)); if (!ok(L)) f.push('Laden: ' + JSON.stringify(L));
+      const B = welt({ start: S.t }); schritt(B, 1); const L = ladeSicher(B, kopie(S)); if (!ok(L)) f.push('Laden: ' + JSON.stringify(L));
       else { const S2 = B.Sp.lies();
         for (const k of SOLL.teile) if (!gleich(S2.teile[k], S.teile[k])) f.push('Teil ' + k + ' anders: ' + JSON.stringify(S2.teile[k]).slice(0, 160) + ' statt ' + JSON.stringify(S.teile[k]).slice(0, 160));
         if (S2.t !== S.t || !gleich(S2.ort, S.ort)) f.push('Zeit/Ort: ' + JSON.stringify([S2.t, S.t, S2.ort, S.ort]));
@@ -90,14 +99,14 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
         const XA = T.Im.wohnungen.get(WO.id), XB = B.Im.wohnungen.get(WO.id); if (!XB || !XB.eigen || XB.gezahlt_pf !== XA.gezahlt_pf) f.push('Wohnung in B: ' + JSON.stringify(XB));
         if (!B.Im.haus_eigen(HA.id) || B.Wi.vermieter({ id: B.Im.haeuser.get(HA.id).haus }) !== B.Im.mietfach(HA.id)) f.push('Mietshaus in B nicht vermietet');
         if (!B.Be.S.get(BE).eigen || !B.Be.eigene.some(s => s.id === BE) || !B.G.betriebe.has(BE)) f.push('Betrieb in B nicht eigen');
-        if (!B.La.labor(WO.id) || B.La.labor(WO.id).sorte !== 'w9') f.push('Labor in B');
+        if (!B.La.labor(WO.id) || B.La.labor(WO.id).sorte !== 'w9' || !(T.La.lager(WO.id) > 0) || B.La.lager(WO.id) !== T.La.lager(WO.id)) f.push('Labor in B: Lager ' + B.La.lager(WO.id) + ' statt ' + T.La.lager(WO.id));
         if (B.Au.ruf !== T.Au.ruf || !(T.Au.ruf > 0)) f.push('Ruf ' + B.Au.ruf + ' statt ' + T.Au.ruf);
         { const w = [['Ware', B.Wa.tasche, T.Wa.tasche], ['Fund', B.Fd.tasche, T.Fd.tasche], ['Sammlung', [...B.Fd.sammlung].sort(), [...T.Fd.sammlung].sort()], ['Kleinkram', [B.Kk.beutel, B.Kk.gitarre], [T.Kk.beutel, T.Kk.gitarre]]];
           // in A hebt der Spieler am Kiosk beim Warten selbst Flaschen auf – Soll ist der Stand von A, mit Beutel und Gitarre
           if (!(T.Kk.beutel >= 7) || !T.Kk.gitarre) f.push('Fall: Beutel ' + T.Kk.beutel + ', Gitarre ' + T.Kk.gitarre);
           for (const [n, x, y] of w) if (!gleich(x, y)) f.push('Tasche ' + n + ' in B: ' + JSON.stringify(x).slice(0, 120) + ' statt ' + JSON.stringify(y).slice(0, 120)); }
         if (!B.Ar.stelle || B.Ar.stelle.id !== AR) f.push('Anstellung in B: ' + JSON.stringify(B.Ar.stelle));
-        if (!gleich(B.Su.lage(), T.Su.lage()) || B.Su.kippen !== T.Su.kippen || !gleich(B.Ra.lage('w7'), T.Ra.lage('w7'))) f.push('Sucht/Rausch in B');
+        if (!gleich(B.Su.lage(), T.Su.lage()) || B.Su.kippen !== T.Su.kippen || B.Su.letzte !== T.Su.letzte || B.Su.zaehlt !== T.Su.zaehlt || B.Su.raucht() !== T.Su.raucht() || !gleich(B.Ra.lage('w7'), T.Ra.lage('w7'))) f.push('Sucht/Rausch in B');
         const ta = spielerToepfe(T), tb = spielerToepfe(B); if (!gleich(Object.keys(ta).sort(), Object.keys(tb).sort())) f.push('Töpfe des Spielers: ' + Object.keys(tb).length + ' statt ' + Object.keys(ta).length);
         for (const id in ta) if (!gleich(ta[id], tb[id])) f.push('Topf ' + id + ': ' + JSON.stringify(tb[id]) + ' statt ' + JSON.stringify(ta[id]));
         pruefe0(B, f, 'B'); pruefe0(T, f, 'A');
@@ -134,7 +143,7 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
   const f = [];
   if (!A0) f.push('Fall leer (SP1)'); else {
     const { T, S, t0 } = A0; if (T.W.uhr.t !== t0 + SOLL.uhr_s || S.t !== t0 + SOLL.uhr_s) f.push('Uhr nach dem Speichern ' + (T.W.uhr.t - t0) + ' s, Spielstand ' + (S.t - t0) + ' s statt ' + SOLL.uhr_s);
-    const B = welt({ start: START }); schritt(B, 1); const L = B.Sp.lade(kopie(S)); if (!ok(L)) f.push('Laden in eine Welt zur Startzeit: ' + JSON.stringify(L)); else {
+    const B = welt({ start: START }); schritt(B, 1); const L = ladeSicher(B, kopie(S)); if (!ok(L)) f.push('Laden in eine Welt zur Startzeit: ' + JSON.stringify(L)); else {
       if (B.W.uhr.t !== S.t) f.push('Uhr nach dem Laden ' + B.W.uhr.t + ' statt ' + S.t);
       if (!gleich(B.Su.lage(), T.Su.lage())) f.push('Sucht nach dem Laden: ' + JSON.stringify(B.Su.lage()) + ' statt ' + JSON.stringify(T.Su.lage()));
       if (!gleich(B.Ra.lage('w7'), T.Ra.lage('w7')) || !gleich(B.Ra.wirkung(), T.Ra.wirkung())) f.push('Rausch nach dem Laden'); }
@@ -148,7 +157,7 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
   const f = [];
   if (!A0) f.push('Fall leer (SP1)'); else {
     const S = A0.S;
-    const nein = (name, stand, grund, o = {}) => { const B = o.welt || welt({ start: S.t }); schritt(B, 1); const p0 = B.W.pruefsumme(), t0 = B.W.uhr.t, g0 = JSON.stringify(spielerToepfe(B)); const r = B.Sp.lade(stand);
+    const nein = (name, stand, grund, o = {}) => { const B = o.welt || welt({ start: S.t }); schritt(B, 1); const p0 = B.W.pruefsumme(), t0 = B.W.uhr.t, g0 = JSON.stringify(spielerToepfe(B)); const r = ladeSicher(B, stand);
       if (r.ok || (grund instanceof RegExp ? !grund.test(r.grund) : r.grund !== grund)) f.push(name + ': ' + JSON.stringify(r) + ' statt ' + grund);
       if (B.W.pruefsumme() !== p0 || B.W.uhr.t !== t0 || JSON.stringify(spielerToepfe(B)) !== g0) f.push(name + ': die Welt wurde trotz Ablehnung verändert'); };
     const mach = fn => { const s = kopie(S); fn(s); return s; };
@@ -172,13 +181,13 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
 {
   const f = [];
   if (!A0) f.push('Fall leer (SP1)'); else {
-    const { S } = A0, B = welt({ start: S.t }); schritt(B, 1); B.Sp.lade(kopie(S));
+    const { S } = A0, B = welt({ start: S.t }); schritt(B, 1); const L5 = ladeSicher(B, kopie(S)); if (!ok(L5)) f.push('Laden: ' + JSON.stringify(L5));
     // die Anstellung gleich nach dem Laden (später entlässt die Arbeit nach Fehltagen, das ist ihre Regel): Pleiten-Ausgangswert aus der neuen Welt, und sie überlebt den nächsten Schritt
     schritt(B, 1); if (!B.Ar.stelle || B.Ar.stelle.pleiten !== B.Be.S.get(B.Ar.stelle.id).pleiten) f.push('Anstellung: Pleiten-Ausgangswert nicht aus der neuen Welt: ' + JSON.stringify(B.Ar.stelle));
     const lg0 = B.La.lager(WO.id); B.W.laufe(3 * H); if (!(B.La.lager(WO.id) > lg0)) f.push('Labor stellt nach dem Laden nicht her (' + lg0 + ' → ' + B.La.lager(WO.id) + ')');
     if (!B.Q || !B.Q.o.unterschlupfe || !B.Q.o.unterschlupfe().some(u => u.id === WO.id)) f.push('Polizei II kennt die Wohnung nicht als Unterschlupf');
     // Miete im nächsten Spielmonat (bis zum 2. Tag, 0 Uhr – LA14) ins Mietfach
-    { const mt = B.Wi.T.monat_tage, tag = Math.floor(B.W.uhr.t / TAG), F0 = B.G.stand(B.Im.mietfach(HA.id)), v0 = F0.s + F0.w; B.W.uhr.t = ((Math.floor(tag / mt) + 1) * mt + 1) * TAG; schritt(B, 3); const F1 = B.G.stand(B.Im.mietfach(HA.id)); if (!(F1.s + F1.w > v0)) f.push('keine Miete im Mietfach nach dem Laden'); }
+    if (!B.G.stand(B.Im.mietfach(HA.id))) f.push('kein Mietfach nach dem Laden'); else { const mt = B.Wi.T.monat_tage, tag = Math.floor(B.W.uhr.t / TAG), F0 = B.G.stand(B.Im.mietfach(HA.id)), v0 = F0.s + F0.w; B.W.uhr.t = ((Math.floor(tag / mt) + 1) * mt + 1) * TAG; schritt(B, 3); const F1 = B.G.stand(B.Im.mietfach(HA.id)); if (!(F1.s + F1.w > v0)) f.push('keine Miete im Mietfach nach dem Laden'); }
     pruefe0(B, f, 'B weiter');
   }
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : 'nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt');
@@ -188,11 +197,14 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
   const f = [];
   if (!A0) f.push('Fall leer (SP1)'); else {
     const { S } = A0, J = JSON.parse(JSON.stringify(S)); if (!gleich(J, S)) f.push('Spielstand ist kein reines JSON');
-    const B1 = welt({ start: S.t }), B2 = welt({ start: S.t }); schritt(B1, 1); schritt(B2, 1); B1.Sp.lade(kopie(J)); B2.Sp.lade(kopie(J)); schritt(B1, 30); schritt(B2, 30); if (B1.W.pruefsumme() !== B2.W.pruefsumme()) f.push('zwei Ladungen, verschiedene Prüfsummen');
+    const B1 = welt({ start: S.t }), B2 = welt({ start: S.t }); schritt(B1, 1); schritt(B2, 1); ladeSicher(B1, kopie(J)); ladeSicher(B2, kopie(J)); schritt(B1, 30); schritt(B2, 30); if (B1.W.pruefsumme() !== B2.W.pruefsumme()) f.push('zwei Ladungen, verschiedene Prüfsummen');
     const bar = S.teile.geld.toepfe.find(t => t.id === 'sp:bar'), b1 = B1.G.stand('sp:bar'); if (!bar || b1.s !== bar.s || b1.w !== bar.w) f.push('Bargeld nach dem Laden ' + JSON.stringify([b1.s, b1.w]) + ' statt ' + JSON.stringify(bar));
     const p = B1.G.pruefe(); if (Object.values(p).some(v => v)) f.push('geld.pruefe ' + JSON.stringify(p));
     // was der Spielstand an Geld enthält, steht genau so in der Welt – auch ohne Startgeld davor (Welt mit leerem Bargeld)
-    const B3 = welt({ start: S.t }); schritt(B3, 1); const st = B3.G.stand('sp:bar'); if (st.s) B3.G.vernichte('sp:bar', st.s, 'entwickler', { wie: 'nur_sauber' }); B3.Sp.lade(kopie(J)); const b3 = B3.G.stand('sp:bar'); if (b3.s !== bar.s || b3.w !== bar.w) f.push('ohne Startgeld: Bargeld ' + JSON.stringify([b3.s, b3.w]));
+    const B3 = welt({ start: S.t }); schritt(B3, 1); const st = B3.G.stand('sp:bar'); if (st.s) B3.G.vernichte('sp:bar', st.s, 'entwickler', { wie: 'nur_sauber' }); ladeSicher(B3, kopie(J)); const b3 = B3.G.stand('sp:bar'); if (b3.s !== bar.s || b3.w !== bar.w) f.push('ohne Startgeld: Bargeld ' + JSON.stringify([b3.s, b3.w]));
+    // weniger Bargeld als das Startgeld der frischen Welt (gültiger Spielstand): das Startgeld geht weg, es bleibt genau der gespeicherte Stand
+    { const J2 = kopie(J), b = J2.teile.geld.toepfe.find(t => t.id === 'sp:bar'); b.s = 100; b.w = 0; const B4 = welt({ start: S.t }); schritt(B4, 1); const st4 = B4.G.stand('sp:bar'); if (!(st4.s > 100)) f.push('Fall: Startgeld ' + st4.s);
+      const r4 = ladeSicher(B4, J2), b4 = B4.G.stand('sp:bar'); if (!ok(r4) || b4.s !== 100 || b4.w !== 0) f.push('1 DM gespeichert: Bargeld ' + JSON.stringify([b4.s, b4.w]) + ' ' + JSON.stringify(r4)); if (Object.values(B4.G.pruefe()).some(v => v)) f.push('geld.pruefe nach 1 DM'); }
   }
   pruef(PRUEF[5], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : 'JSON hin und zurück gleich; zwei Ladungen gleiche Prüfsumme; Bargeld genau wie gespeichert (Startgeld weg), auch ohne Startgeld; geld.pruefe 0');
 }

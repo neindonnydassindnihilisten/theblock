@@ -448,5 +448,40 @@
     A.pakete.push('A10b');
     A.a10b = { ra, W, zettel: () => text10b(), meldung: () => m10b };
   }
+  // ---------- Paket A11a: Speichern und Laden – Spieler und Besitz (Lauf 14, Auftrag 2026-11-29-0943-ausbau-a, Bauzettel docs/plan/bauzettel-spielstand-ab.md) ----------
+  // Kern src/k3/spielstand.js auf einer Welt T wie gesamt.js, aus den Kernen dieser Probe; der Spielstand liegt im Speicher des Browsers (localStorage), „Laden“ lädt die Seite neu (#laden).
+  if (gd && wi && window.K3 && window.K3.Spielstand3) {
+    const SPK = window.K3.Spielstand3, W = wi.W, Q = p2 && p2.Q, SCHL = 'theblock-probe-a-spielstand';
+    const fahrt = (f, k) => ({ get fahrt() { const x = f && f(); return x && x[k] ? x[k].fahrt : null; } });
+    const T = { W, G: gd.g, Wi: wi.w, Be: be ? be.b : null, Im: A.a5 ? A.a5.im : null, La: A.a6b ? A.a6b.la : null, Au: A.a4 ? A.a4.au : null, Wa: A.a6 ? A.a6.wa : null, Fd: A.a8 ? A.a8.fd : null,
+      Kk: A.a3 ? A.a3.kk : null, Ar: A.a2 ? A.a2.ar : null, Tf: A.a9 ? A.a9.tf : null, Fm: A.a8b ? A.a8b.fm : null, Su: A.a10 ? A.a10.su : null, Ra: A.a10b ? A.a10b.ra : null, Q, P: pz ? pz.P : null,
+      get auto() { return typeof imAuto !== 'undefined' && imAuto ? imAuto : null; }, MB: fahrt(window.__mitfahren, 'M'), MT: fahrt(window.__strassenbahn, 'M'), TX: fahrt(window.__taxi, 'T') };
+    const sp = new SPK.Spielstand({ T, saat: W.saat ?? 1 });
+    const G11 = gruppe('Ausbau A11 (Probe): Speichern und Laden'); let m11 = '';
+    const GRUND = { gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (zu Fuß speichern)', gesucht: 'die Polizei sucht dich – erst entkommen', keine_wohnung: 'nur an oder in einer eigenen Wohnung (bis 5 m an der Haustür)',
+      laeuft_schicht: 'erst die Schicht beenden', laeuft_tagelohn: 'erst den Tagelohn beenden', laeuft_musik: 'erst aufhören zu spielen', laeuft_auftrag: 'erst den Telefon-Auftrag beenden', laeuft_stand: 'erst den Flohmarkt-Stand abbauen',
+      fassung: 'kein gültiger Spielstand', andere_welt: 'Spielstand einer anderen Stadt (Saat)', nicht_frisch: 'die Stadt hat schon Besitz – Laden nur nach dem Neuladen der Seite' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;bottom:200px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'spielstandzettel'; document.body.appendChild(zl);
+    const gelesen = () => { try { const j = localStorage.getItem(SCHL); return j ? JSON.parse(j) : null; } catch (e) { return null; } };
+    const uhr = t => { const d = Math.floor(t / 86400), m = Math.floor((t % 86400) / 60); return 'Tag ' + d + ', ' + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+    const text11 = () => { const z = ['[Spielstand – Platzhalter]'], S = gelesen(), k = sp.kann();
+      z.push(S ? 'gespeichert: ' + uhr(S.t) + ' · ' + (S.teile.immobilien ? S.teile.immobilien.wohnungen.length : 0) + ' Wohnung(en), Ruf ' + (S.teile.aufstieg ? S.teile.aufstieg.ruf : 0) : 'noch kein Spielstand');
+      z.push(k.ok ? 'hier kannst du speichern' : 'speichern: ' + (GRUND[k.grund] || k.grund)); if (m11) z.push(m11); return z.join('\n'); };
+    const zeichne11 = () => { zl.style.display = 'block'; zl.textContent = text11(); };
+    const speichern = o => { const r = sp.speichere(o); if (!r.ok) { m11 = 'Speichern: ' + (GRUND[r.grund] || r.grund); return zeichne11(); }
+      let ok = true; try { localStorage.setItem(SCHL, JSON.stringify(r.stand)); } catch (e) { ok = false; } window.__ausbauA11Stand = r.stand;
+      m11 = 'Gespeichert (' + uhr(r.stand.t) + ', 6 Spielstunden später)' + (ok ? '' : ' – der Browser lässt hier nichts ablegen, der Stand gilt nur bis zum Neuladen'); zeichne11(); };
+    G11.knopf('Speichern (eigene Wohnung)', () => speichern({}));
+    G11.knopf('Speichern (Entwickler, ohne Wohnung)', () => speichern({ entwickler: true }));
+    G11.knopf('Laden (Seite neu)', () => { if (!gelesen()) { m11 = 'Laden: noch kein Spielstand'; return zeichne11(); } location.hash = '#laden'; location.reload(); });
+    // nach dem Neuladen mit #laden: den Spielstand in die frische Stadt schreiben und die Figur an ihren Ort stellen (LA11: die Figur, nicht W.spieler)
+    if (location.hash === '#laden') { const S = gelesen(); const r = S ? sp.lade(S) : { ok: false, grund: 'fassung' };
+      // die Figur entsteht im Motor erst nach dem Laden der Seite: warten, bis es sie gibt
+      const stelle = (n = 0) => { if (window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; } else if (n < 100) setTimeout(() => stelle(n + 1), 100); }; if (r.ok) stelle();
+      m11 = 'Laden: ' + (r.ok ? 'geladen (' + uhr(S.t) + ')' : GRUND[r.grund] || r.grund); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    setInterval(zeichne11, 500); window.__ausbauA11Zeichne = zeichne11;
+    A.pakete.push('A11a');
+    A.a11 = { sp, T, W, zettel: () => text11(), meldung: () => m11 };
+  }
   window.__ausbauA = () => A;
 })();

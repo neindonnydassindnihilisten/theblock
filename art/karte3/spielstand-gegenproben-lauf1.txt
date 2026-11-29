@@ -1,0 +1,73 @@
+=== Prüfung Speichern und Laden A11a (test/k3-spielstand.cjs) ===
+  ✔ SP1 Hin und zurück – 12 Teile gleich nach dem Laden (Wohnung W10 mit Fach, Mietshaus M1, Betrieb L036, Labor, Ruf 4, Ware, Fund, Kleinkram, Anstellung L098, Sucht, Rausch); 8 Töpfe des Spielers je sauber und schwarz gleich; alle pruefe() 0
+  ✔ SP2 Speichern nur, wo es geht – Gewahrsam, Auto, Fahrgast (Bus, Bahn, Taxi), gesucht, Schicht, Tagelohn, Musik, Telefon-Auftrag, eigener Stand: nein (auch Entwickler), Uhr bleibt; 5,1 m und fremde Wohnung nein, 5,0 m und drinnen ja; Entwickler ohne Wohnung ja
+  ✔ SP3 Uhr – Speichern rückt die Uhr genau 6 Spielstunden vor, der Spielstand trägt die neue Zeit; Laden stellt die Uhr; Sucht und Rausch danach gleich
+  ✔ SP4 Laden prüft – andere Fassung, andere Saat, Welt mit Besitz, je fehlender Teil, kaputte Werte (Wohnung, Tasche, Pfennig, negativ, Konto schwarz, Fund, Labor, Betrieb), kein Spielstand: nein, Welt unverändert
+  ✔ SP5 Weiter nach dem Laden – nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt
+  ✔ SP6 JSON und Geld – JSON hin und zurück gleich; zwei Ladungen gleiche Prüfsumme; Bargeld genau wie gespeichert (Startgeld weg), auch ohne Startgeld; geld.pruefe 0
+Gegenproben (Mutationen, test/k3-spielstand-mutationen.cjs):
+  ✔ SP3 Uhr 5 Stunden – 5 von 6 (rot: SP3)
+  ✔ SP3 Uhr 7 Stunden – 5 von 6 (rot: SP3)
+  ✔ SP3 Speichern ohne Vorspulen – 5 von 6 (rot: SP3)
+  ✔ SP3 Laden stellt die Uhr nicht – 4 von 6 (rot: SP1 SP3)
+  ✔ SP1 Laden stellt den Spieler nicht – 5 von 6 (rot: SP1)
+  ✔ SP2 Gewahrsam – 5 von 6 (rot: SP2)
+  ✔ SP2 unterwegs – 5 von 6 (rot: SP2)
+  ✔ SP2 Auto zählt nicht – 5 von 6 (rot: SP2)
+  ✔ SP2 Bus zählt nicht – 5 von 6 (rot: SP2)
+  ✔ SP2 Taxi zählt nicht – 5 von 6 (rot: SP2)
+  ✔ SP2 gesucht – 5 von 6 (rot: SP2)
+  ✔ SP2 gesucht erst ab Stufe 2 – 5 von 6 (rot: SP2)
+  ✔ SP2 Schicht – 5 von 6 (rot: SP2)
+  ✔ SP2 Tagelohn – 5 von 6 (rot: SP2)
+  ✔ SP2 Musik – 5 von 6 (rot: SP2)
+  ✔ SP2 Telefon-Auftrag – 5 von 6 (rot: SP2)
+  ✔ SP2 eigener Stand – 5 von 6 (rot: SP2)
+  ✔ SP2 ohne Wohnung – 5 von 6 (rot: SP2)
+  ✔ SP2 Entwickler braucht Wohnung – 5 von 6 (rot: SP2)
+  ✔ SP2 Abstand bis 5,1 m – 5 von 6 (rot: SP2)
+  ✔ SP2 Abstand unter 5 m – 5 von 6 (rot: SP2)
+  ✔ SP2 auch fremde Wohnung – 5 von 6 (rot: SP2)
+  ✔ SP2 drinnen in fremder Kennung – 5 von 6 (rot: SP2)
+  ✔ SP2 drinnen zählt nicht – 5 von 6 (rot: SP2)
+  ✔ SP1 Geld aller Töpfe – 5 von 6 (rot: SP1)
+  ✔ SP1 Geld ohne Schwarzgeld – 5 von 6 (rot: SP1)
+  ✗ NICHT ERKANNT SP1 Wohnung ohne Verkaufs-Zähler – 6 von 6 (rot: )
+  ✗ NICHT ERKANNT SP1 Mietshäuser fehlen – ABBRUCH: Node.js v22.23.5
+  ✔ SP1 Betriebe fehlen – 5 von 6 (rot: SP1)
+  ✗ NICHT ERKANNT SP1 Labor ohne Lager – 6 von 6 (rot: )
+  ✔ SP1 Ruf fehlt – 5 von 6 (rot: SP1)
+  ✔ SP1 Ware-Tasche leer – 5 von 6 (rot: SP1)
+  ✔ SP1 Fund ohne Sammlung – 5 von 6 (rot: SP1)
+  ✔ SP1 Kleinkram ohne Gitarre – 5 von 6 (rot: SP1)
+  ✔ SP1 Anstellung fehlt – 4 von 6 (rot: SP1 SP5)
+  ✗ NICHT ERKANNT SP1 Sucht ohne letzte Kippe – 6 von 6 (rot: )
+  ✗ NICHT ERKANNT SP1 Rausch ohne Abhängigkeit – 6 von 6 (rot: )
+  ✔ SP4 Fassung egal – 5 von 6 (rot: SP4)
+  ✔ SP4 Saat egal – 5 von 6 (rot: SP4)
+  ✔ SP4 frisch egal – 5 von 6 (rot: SP4)
+  ✔ SP4 Wohnung zählt nicht als Besitz – 5 von 6 (rot: SP4)
+  ✔ SP4 fehlender Teil egal – 5 von 6 (rot: SP4)
+  ✗ NICHT ERKANNT SP4 kaputt egal – ABBRUCH: Node.js v22.23.5
+  ✗ NICHT ERKANNT SP4 Wohnung unbekannt – ABBRUCH: Node.js v22.23.5
+  ✔ SP4 Bruch-Pfennig – 5 von 6 (rot: SP4)
+  ✔ SP4 negativ – 5 von 6 (rot: SP4)
+  ✔ SP4 Schwarzgeld aufs Konto – 5 von 6 (rot: SP4)
+  ✔ SP4 Ware über der Grenze – 5 von 6 (rot: SP4)
+  ✔ SP4 Fund über der Grenze – 5 von 6 (rot: SP4)
+  ✔ SP4 Labor ohne eigene Wohnung – 5 von 6 (rot: SP4)
+  ✗ NICHT ERKANNT SP4 Betrieb unbekannt – ABBRUCH: Node.js v22.23.5
+  ✔ SP6 Schwarzgeld kommt sauber – 5 von 6 (rot: SP1)
+  ✗ NICHT ERKANNT SP6 Startgeld bleibt – 6 von 6 (rot: )
+  ✔ SP1 Mietshaus ohne Miete – 4 von 6 (rot: SP1 SP5)
+  ✔ SP1 Betrieb ohne Kasse beim Geld – 5 von 6 (rot: SP1)
+  ✔ SP1 Betrieb nicht in der Liste – 5 von 6 (rot: SP1)
+  ✔ SP1 Labor wird nicht geschrieben – 4 von 6 (rot: SP1 SP5)
+  ✔ SP1 Fund-Sammlung nicht geschrieben – 5 von 6 (rot: SP1)
+  ✔ SP5 Anstellung mit alten Pleiten – 5 von 6 (rot: SP5)
+  ✗ NICHT ERKANNT SP3 Sucht ohne Zählzeit – 6 von 6 (rot: )
+  ✔ SP3 Rausch ohne Zeiten – 5 von 6 (rot: SP1)
+  ✔ SP1 nicht angemeldet – 0 von 6 (rot: SP1 SP2 SP3 SP4 SP5 SP6)
+  ✔ SP4 Saat fest 1 – 5 von 6 (rot: SP1)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 53 von 63
+EXIT 1

@@ -1,0 +1,3 @@
+Nachlauf Lauf 14 (29.11.2026, 10:29): die 10 im vollen Lauf (53/63) grünen Gegenproben nach neuen Fällen einzeln gegen den Kern Fassung 1 – alle rot:
+  Wohnung ohne Verkaufs-Zähler, Mietshäuser fehlen, Labor ohne Lager, Sucht ohne letzte Kippe, Rausch ohne Abhängigkeit, kaputt egal, Wohnung unbekannt, Betrieb unbekannt, Startgeld bleibt, Sucht ohne Zählzeit.
+  Neue Fälle: Wohnung kaufen–verkaufen–kaufen (Zähler 1), Labor mit Lager, Nichtraucher mit gelegentlicher Kippe, [Ware 7] abhängig, 1 DM Bargeld gespeichert, Laden unter Absturz als Fehler (LA8).
