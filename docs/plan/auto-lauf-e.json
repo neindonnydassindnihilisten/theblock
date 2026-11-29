@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T23:14:38+01:00",
- "herzschlag": "2026-11-30T00:37:51+01:00",
+ "herzschlag": "2026-11-30T00:43:29+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
  "paket": "E1+E2 (Prüfen)",
  "erledigt": [],
- "jetzt": "Lauf 1: Gegenproben (48) laufen seit 00:37, Probe neu gebaut; Weltprüfung folgt, dann Kurzstand; erwartet bis etwa 01:30.",
+ "jetzt": "Lauf 1: Weltprüfung 7/7 mit neuer Probe; Gegenproben-Lauf noch nicht fertig; danach Kurzstand und Abnahme, erwartet bis etwa 01:45.",
  "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
 }
