@@ -28173,15 +28173,58 @@
    }
   },
   {
+   "id": "2026-11-29-2009-ausbau-c",
+   "zeit": "2026-11-29 20:09",
+   "eingetragen": "29.11.2026, 23:5x (Lauf 8, aus der geplanten Aufgabe C und wahlen-c.md)",
+   "system": "inventar",
+   "wortlaut": "Änderung vom Projektinhaber (29.11., 20:09): „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ – „Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur fertig‘. Zusammengeführt wird, sobald alle vier fertig sind, spätestens Montag 30.11. um 12:00. Die stündlichen Neustarts laufen weiter, auch über Nacht.“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Dazu die Antworten auf die Fragerunde (29.11., 21:3x–21:5x, im Chat von Lauf 7; Wortlaut in wahlen-c.md): Szenen „100 m lassen“; Raub „Krimineller sucht Opfer“; Crews „Etwas schwächer“; „Wir brauchen ein Leben vor Fahndung Stufe 1, sowas wie „Ermittlung“. Wer sturmhabe aufzieht, sich aber nicht verdächtig verhält sollte kein Problem bekommen, weißt?“",
+   "okay": {
+    "wortlaut": "Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.",
+    "zeit": "29.11.2026, 20:09"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Kein Stopp um 21:30; die Liste der Spur C (C8 fertig mit zweitem Prüfer über Fassung 3, C5/C6 abschließen, C7a vorläufig, Abstimmung nach der Langlauf-Messung) wird in Lauf 8 (2026-11-29-2127-ausbau-c) abgearbeitet; die Antworten der Fragerunde fließen ein, soweit sie C8, Szenen und Crews-Stärke betreffen; die Stufe „Ermittlung“ ist ein neues Paket und bleibt offen. Nachgetragen in ausbau-1127.md Abschnitt 8.",
+   "status": "teilweise",
+   "fehlt": "Abarbeitung in Lauf 8 (2026-11-29-2127-ausbau-c); Stufe „Ermittlung“ bewusst nicht gebaut (neues Paket)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nachtrag in ausbau-1127.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 8. Nachtrag 29.11.2026, 20:09"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Liste der Spur C abgearbeitet",
+     "status": "teilweise",
+     "fehlt": "läuft in Lauf 8"
+    },
+    {
+     "nr": 3,
+     "text": "Stufe „Ermittlung“ vor der Fahndung",
+     "status": "offen",
+     "fehlt": "neues Paket mit eigenem Bauzettel (nichts Neues anfangen)"
+    }
+   ]
+  },
+  {
    "id": "2026-11-29-2127-ausbau-c",
    "zeit": "2026-11-29 21:27",
    "eingetragen": "29.11.2026, 21:33",
    "system": "inventar",
    "wortlaut": "Ausbau-Lauf 8 der Spur C (geplante Aufgabe, neue Regel 29.11., 20:09: kein Stopp 21:30, bis die Liste fertig ist, längstens 30.11., 11:30): C8 fertig und geprüft (Fassung 3 mit vollem Gegenproben-Lauf und Nachlauf; zweiter Prüfer über Fassung 3), C5 und C6 abschließen (Gegenproben Szenen Fassung 3 ganz), C7a vorläufig, dann Abstimmung der Szenen nach der Langlauf-Messung; danach Schlussstand „Spur C fertig“",
    "okay": {
-    "wortlaut": "Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur fertig‘. Zusammengeführt wird, sobald alle vier fertig sind, spätestens Montag 30.11. um 12:00. Die stündlichen Neustarts laufen weiter, auch über Nacht.",
+    "wortlaut": "Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.",
     "zeit": "29.11.2026, 20:09",
-    "dazu": "„Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“"
+    "dazu": "Antworten der Fragerunde 21:3x–21:5x (Auftrag 2026-11-29-2009-ausbau-c): „Krimineller sucht Opfer“, „Etwas schwächer“, Sturmhaube „sollte kein Problem bekommen“"
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Kein neues Paket. Offen laut Kurzstand Fassung 4: Gegenproben Szenen Fassung 3 außerhalb Z1; der zweite Prüfer lief über C8 Fassung 2, nicht über die Änderungen der Fragerunde (Fassung 3) – also zweiter Prüfer über Fassung 3; Abstimmung nachts (Fall A2) nur über REGELN-Zahlen mit Gegenproben; Nachtrag der neuen Ende-Regel in ausbau-1127.md.",
@@ -28190,17 +28233,20 @@
     {
      "nr": 1,
      "text": "Zweiter Prüfer über C8 Fassung 3, Befunde behoben",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "läuft in diesem Lauf"
     },
     {
      "nr": 2,
      "text": "Gegenproben Szenen Fassung 3 ganz (alle Zeilen rot oder begründet)",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "läuft in diesem Lauf"
     },
     {
      "nr": 3,
      "text": "Abstimmung der Szenen nachts nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl, mit Gegenproben) oder begründet offen",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "läuft in diesem Lauf"
     },
     {
      "nr": 4,
@@ -28216,12 +28262,14 @@
     {
      "nr": 5,
      "text": "Nachtrag zur neuen Ende-Regel in ausbau-1127.md",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "läuft in diesem Lauf"
     },
     {
      "nr": 6,
      "text": "Kurzstand mit Schlussstand und Zeile „Spur C fertig“",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "läuft in diesem Lauf"
     }
    ],
    "gelesen": {
