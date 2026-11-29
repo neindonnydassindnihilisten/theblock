@@ -1,19 +1,19 @@
-Ladetest der Probe-Spieldatei Spur D, Fassung 7 (Lauf 4, 29.11.2026, 22:0x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
+Ladetest der Probe-Spieldatei Spur D, Fassung 7b (Lauf 4, 29.11.2026, 22:3x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
 Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
 Sprungpunkt 1 Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt) {"y":5,"typ":2}
 Sprungpunkt 2 Test: Stadt – Bank [Platzhalter] (Genossenschaftsbank) {"y":4.744666544596354,"typ":2}
-Sprungpunkt 3 Test: Stadt – Großbank am Markt [Platzhalter] {"y":5.989999771118164,"typ":2}
+Sprungpunkt 3 Test: Stadt – Großbank am Markt [Platzhalter] {"y":5.854666757583619,"typ":2}
 Sprungpunkt 4 Test: Stadt – Postamt [Platzhalter] {"y":4.752333386739095,"typ":2}
 Sprungpunkt 5 Test: Stadt – Bank in der Platte {"y":8.489999771118164,"typ":8}
 Sprungpunkt 6 Test: Stadt – Supermarkt [Platzhalter] (Nordvorstadt) {"y":4.744666544596354,"typ":2}
 Sprungpunkt 7 Test: Stadt – Bekleidung im Kern [Platzhalter] {"y":5,"typ":2}
 Sprungpunkt 8 Test: Stadt – Drogerie [Platzhalter] {"y":5.03000020980835,"typ":2}
-Sprungpunkt 9 Test: Stadt – Apotheke [Platzhalter] {"y":3.000333333015442,"typ":2}
+Sprungpunkt 9 Test: Stadt – Apotheke [Platzhalter] {"y":5.291333532333375,"typ":2}
 Sprungpunkt 10 Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt) {"y":5,"typ":2}
 Sprungpunkt 11 Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander) {"y":5.989999771118164,"typ":2}
-Sprungpunkt 12 Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt) {"y":4.98299994468689,"typ":2}
+Sprungpunkt 12 Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt) {"y":5.171666701634725,"typ":2}
 Sprungpunkt 13 Test: Stadt – Gaststätte Platte Ost [Platzhalter] {"y":8.900999641418457,"typ":8}
 Sprungpunkt 14 Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7) {"y":5.989999771118164,"typ":2}
 Sprungpunkt 15 Test: Stadt – zweite Wache (Polizeistation, nur Daten) {"y":3.7813333034515386,"typ":2}
