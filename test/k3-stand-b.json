@@ -36,7 +36,7 @@
   "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I)"
  },
  "src/k3/schaden.js": {
-  "sha1": "c763926806c26621cc8dfcd5c6ad76da667835f5",
+  "sha1": "0d4d2042bea27345836845e94e2ce8402e2ea977",
   "seit": "Lauf 9, B7",
   "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur)"
  }

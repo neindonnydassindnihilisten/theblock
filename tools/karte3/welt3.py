@@ -1003,7 +1003,39 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         soll=_AS + 'Hier: Bahnhof, ohne Zeugen am besten nachts oder abseits. Brich ein geparktes Auto auf, fahr ein Stück, dann „Anzeige jetzt“; der Zettel zeigt GESUCHT. „Streife 25 m neben dich“: Fahndung Stufe 1 mit dem Auto in der Beschreibung. '
              'Worauf achten: vor der Anzeige erkennt dich keine Streife; nach dem Lackieren (Werkstatt, Polizei II) auch nicht mehr; zu Fuß neben dem Auto nicht (gesucht ist das Auto).',
         fehlt=_AF + ' Ob in der Nähe gerade eine Streife fährt, hängt von Polizei I ab – der Knopf stellt eine hin.'))
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak
+    # B7 Schaden, Unfälle, Werkstatt (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0533-ausbau-b; Bauzettel docs/plan/bauzettel-schaden-ab.md): Kern schaden.js, Probe schaden_probe.js
+    KERN += '\n' + open('src/k3/schaden.js').read()
+    GELD_PROBE = ';if (window.K3 && window.K3.Schaden3 && window.K3.Npc3) window.K3.Schaden3.eintragen(window.K3.Npc3.ARTEN);\n' + GELD_PROBE
+    GELD_PROBE += '\n;' + open('tools/karte3/schaden_probe.js').read()
+    _SS = ('Autos, Spur B, Paket B7: Schaden, Unfälle, Werkstatt. Jeder Wagen hat einen Zustand (100 % neu, 0 % kaputt). Ein Stoß ab 2 m/s Unterschied kostet 0,15 % × Δv² (m/s): 25 km/h rund 7 %, 50 km/h rund 29 %, 72 km/h rund 60 % – '
+           'mit Wagen des Verkehrs, geparkten Wagen und Wänden; der getroffene Wagen bekommt denselben Schaden. Unter 60 % beschädigt, unter 25 % raucht, bei 0 % ist der Motor aus (der Wagen fährt nicht mehr). '
+           'Triffst du einen Wagen mit 14 km/h Unterschied oder mehr, bleibt er stehen (Unfallaufnahme): mindestens 10 Spielminuten, länger, solange die Polizei gerufen ist und kommt (B5b), höchstens 60; die anderen fahren vorbei. Ein Wrack (0 %) ist fort, sobald du wegsiehst (abgeschleppt). '
+           'Fährst du jemanden an, ist das eine Tat (Zeugen, Streife bis 40 m). Nach einem Unfall musst du warten: bist du in den ersten 5 Spielminuten mehr als 40 m weg, ist das Fahrerflucht (StGB § 142) – wer am Unfallort steht, sieht es. '
+           'Werkstatt (offen werktags 7–18, samstags 7–13 Uhr): bis 30 m, stehend im Wagen – „Reparieren“ kostet 750 DM × Schaden (auf 10 DM), dauert 10 Spielminuten. Gemessen: art/karte3/ausbau-b/b7-test.txt (S1–S12). '
+           'Kästchen über deinem Wagen: grün heil, gelb beschädigt, orange raucht, schwarz kaputt, blau in der Werkstatt; orange blinkend über einem Unfallwagen. Zettel „Schaden (Probe)“ rechts oben. ')
+    _SF = ('Platzhalter: keine Beulen, kein Rauch, kein Feuer, keine Explosion (Spur C); kein Abschleppwagen als Fahrzeug (das Wrack ist fort, wenn keiner hinsieht); Fahrer steigen nicht aus. Der Motor kennt den Verkehr nicht als Körper: Stöße mit dem Verkehr erkennt B4 aus der Überlappung.')
+    _ab_sc = []
+    _ab_sc.append(dict(n='Test: Verkehr B – Unfall und Schaden (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_SS + 'Hier: Ampel am Bahnhof. Steig in einen Wagen (F) und fahr einem Wagen hinten auf, erst langsam, dann schneller. '
+             'Worauf achten: der Zettel zeigt den Zustand; nach einem richtigen Unfall bleibt der andere Wagen stehen (orange blinkend), Leute gaffen und rufen die Polizei; fahr sofort weg – nach 40 m ist es Fahrerflucht; bleib stehen – dann nicht. Fahr gegen eine Wand: auch Schaden.',
+        fehlt=_SF))
+    _wk = None
+    for _w in D.get('k3p2', {}).get('werkstaetten', []):
+        _best = None
+        for _r in D['k3v']['netz']['richtungen']:
+            for _sp in _r['spuren'][:1]:
+                for _i in range(1, len(_sp['p'])):
+                    _a, _b = _sp['p'][_i - 1], _sp['p'][_i]; _dx, _dy = _b[0] - _a[0], _b[1] - _a[1]; _L = _dx * _dx + _dy * _dy or 1
+                    _u = max(0, min(1, ((_w['x'] - _a[0]) * _dx + (_w['y'] - _a[1]) * _dy) / _L)); _qx, _qy = _a[0] + _u * _dx, _a[1] + _u * _dy; _d = math.hypot(_w['x'] - _qx, _w['y'] - _qy)
+                    if _best is None or _d < _best[0]: _best = (_d, _qx, _qy, math.atan2(_dy, _dx))
+        if _best and _best[0] <= 12 and (_wk is None or _best[0] < _wk[1][0]): _wk = (_w, _best)
+    if _wk:
+        _w, (_d, _qx, _qy, _h) = _wk
+        _ab_sc.append(dict(n='Test: Verkehr B – Werkstatt (Reparatur)', x=round(_qx - math.sin(_h) * 3, 1), z=round(_qy + math.cos(_h) * 3, 1), blick=round(_h, 3), auto=[round(_qx, 1), round(_qy, 1), round(_h + math.pi / 2, 3)], fest=1, neu=1, k='Neu zum Testen',
+            soll=_SS + 'Hier: vor der Werkstatt %s (%.0f m neben der Fahrbahn), der Wagen steht vor dir (F einsteigen). Entwickler-Menü (H) → „Schaden (Probe)“ → „Schaden −30 %%“, dann „Reparieren“ (werktags 7–18 Uhr). '
+                 'Worauf achten: es kostet 750 DM × Schaden (bei 30 %% rund 230 DM, vom Bargeld), der Wagen steht 10 Spielminuten (blaues Kästchen), danach 100 %%; geschlossen oder weiter als 30 m: geht nicht.' % (_w['id'], _d),
+            fehlt=_SF + ' Die Uhr läuft 30 Spielsekunden je echter Sekunde: 10 Spielminuten sind 20 echte Sekunden.'))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

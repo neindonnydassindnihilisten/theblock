@@ -4,7 +4,7 @@
 // Wänden (Motor, über stoss(v)). Den getroffenen Wagen des Verkehrs hält der Kern nach einem Unfall an (Unfallaufnahme, B5b), ein Wrack ist fort, sobald keiner hinsieht.
 // Folgen: Anfahren eines Läufers ist eine Tat; wer nach einem Unfall in den ersten Spielminuten wegfährt, begeht Fahrerflucht (Tat am Unfallort). Werkstatt: Reparatur gegen Geld.
 // Unverändert: verkehr.js, verkehrsleute.js, polizeiwagen.js, autoklau.js, polizei.js, polizei2.js, npc.js (Arten über eintragen()), fahren.js, Motor.
-// Abhängigkeiten als Übergabe (F68): Verkehr V, Polizei I P, Polizeiwagen PW (B5b-Meldungen), Geld G, Werkstätten (polizei2-daten.json), Auto des Spielers, Sicht.
+// Abhängigkeiten als Übergabe (F68): Verkehr V, Polizei I P, Polizeiwagen PW (B5b-Meldungen), Geld G, Werkstätten (polizei2-daten.json), Auto des Spielers (spieler_auto, lage), Sicht.
 // Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (Wahlen W46–W49 in docs/plan/wahlen-b.md). Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
@@ -27,7 +27,7 @@
     constructor(o) {
       if (!o || !o.verkehr) throw new Error('Schaden braucht den Verkehr (o.verkehr)');
       this.o = o; this.V = o.verkehr; this.P = o.polizei || null; this.PW = o.polizeiwagen || null; this.G = o.geld || null; this.WK = o.werkstaetten || [];
-      this.R = Object.assign({}, REGELN, o.regeln || {}); this.spieler_auto = o.spieler_auto || (() => null); this.sichtbar = o.sichtbar || (() => false);
+      this.R = Object.assign({}, REGELN, o.regeln || {}); this.spieler_auto = o.spieler_auto || (() => null); this.sichtbar = o.sichtbar || (() => false); this.lage = o.lage || (w => w);
       this.welt = null; this.runde = 0; this.warte = []; this.unfallwagen = new Map(); this.flucht = []; this.rep = null; this.beruehrt = [];
       this.z = { stoesse: 0, waende: 0, unfaelle: 0, unfallwagen: 0, weiter: 0, wracks: 0, abgeschleppt: 0, angefahren: 0, fluchten: 0, reparaturen: 0, abgelehnt: 0 };
       if (this.P) this.P.R = Object.assign({}, this.P.R, { schwere: Object.assign({}, this.P.R.schwere, SCHWERE) });
@@ -56,8 +56,8 @@
     offen(auf) { if (!auf) return true; const t = this.jetzt(), tag = Math.floor(t / 86400) % 7, min = Math.floor((t % 86400) / 60), z = tag < 5 ? auf.werktag : tag === 5 ? auf.samstag : auf.sonntag; return !!z && min >= z[0] && min < z[1]; }
     repariere() {
       const R = this.R, w = this.spieler_auto(); if (!w) return this.nein('zu_fuss'); if (this.rep) return this.nein('laeuft');
-      if (Math.abs(w.v || 0) >= R.steht_v) return this.nein('faehrt'); const z = zustandVon(w); if (z >= 100) return this.nein('heil');
-      let Wk = null, bd = Infinity; for (const k of this.WK) { const d = Math.hypot(k.x - w.x, k.y - w.y); if (d <= R.werkstatt_m && d < bd) { bd = d; Wk = k; } }
+      const q = this.lage(w); if (Math.abs(q.v || 0) >= R.steht_v) return this.nein('faehrt'); const z = zustandVon(w); if (z >= 100) return this.nein('heil');
+      let Wk = null, bd = Infinity; for (const k of this.WK) { const d = Math.hypot(k.x - q.x, k.y - q.y); if (d <= R.werkstatt_m && d < bd) { bd = d; Wk = k; } }
       if (!Wk) return this.nein('zu_weit'); if (!this.offen(Wk.auf)) return this.nein('geschlossen'); if (!this.G) return this.nein('kein_geld');
       const dm = Math.max(R.min_dm, Math.round(R.werkstatt_dm * (100 - z) / 100 / R.auf_dm) * R.auf_dm);
       this.G.topf('kasse:' + Wk.id, 'kasse', Wk.id); if (!this.G.bezahle('kasse:' + Wk.id, dm * 100, { grund: 'werkstatt' })) return this.nein('zu_wenig');
