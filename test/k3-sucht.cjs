@@ -98,8 +98,9 @@ const step = (T, n = 1) => { for (let i = 0; i < n; i++) T.W.schritt(); };
   { const T = welt(); step(T); const n0 = T.k.kippen; if (n0 !== SOLL.start_kippen) f.push('Start: ' + n0 + ' Kippen'); const r = T.k.rauche(); erwarte(f, 'rauchen', r, true); const t0 = T.W.uhr.t;
     if (T.k.kippen !== n0 - 1 || T.k.letzte !== t0 || !T.k.raucht()) f.push('nach dem Anzünden: ' + T.k.kippen + ' Kippen, letzte ' + T.k.letzte + ' statt ' + t0);
     erwarte(f, 'zweite Kippe während der ersten', T.k.rauche(), 'raucht_schon');
-    while (T.W.uhr.t + 2 * T.W.uhr.tempo * K3.SCHRITT <= t0 + SOLL.kippe_s) step(T); step(T); if (!T.k.raucht()) f.push('Kippe vor 5 Spielminuten aus (' + (T.W.uhr.t - t0) + ' s)');
+    while (T.W.uhr.t + 2 * T.W.uhr.tempo * K3.SCHRITT <= t0 + SOLL.kippe_s) step(T); step(T); if (T.W.uhr.t < t0 + SOLL.kippe_s && !T.k.raucht()) f.push('Kippe vor 5 Spielminuten aus (' + (T.W.uhr.t - t0) + ' s)');   // die Kippe brennt von t0 bis vor t0 + 300 s
     step(T); if (T.k.raucht()) f.push('Kippe nach 5 Spielminuten noch an (' + (T.W.uhr.t - t0) + ' s)'); erwarte(f, 'danach die nächste', T.k.rauche(), true); }
+  { const T = welt(); step(T); T.k.rauche(); const t0 = T.W.uhr.t; T.W.uhr.t = t0 + SOLL.kippe_s - 0.1; if (!T.k.raucht()) f.push('299,9 s: aus'); T.W.uhr.t = t0 + SOLL.kippe_s; if (T.k.raucht()) f.push('genau 300 s: noch an'); }
   { const T = welt(); step(T); T.zs.gewahrsam = true; erwarte(f, 'im Gewahrsam', T.k.rauche(), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; erwarte(f, 'als Fahrgast', T.k.rauche(), 'unterwegs'); T.zs.unterwegs = false; erwarte(f, 'danach zu Fuß', T.k.rauche(), true); }
   // die Kippe zählt ab dem Anzünden: Lage danach ruhig, auch mitten im Entzug
   { const T = welt(); step(T); T.W.uhr.t += 9 * H; if (LG(T).zustand !== 'entzug2') f.push('Fall: nach 10 h nicht Entzug 2'); T.k.rauche(); if (LG(T).zustand !== 'ruhig' || LG(T).stufe !== 'raucher') f.push('nach der Kippe: ' + JSON.stringify(LG(T))); }
