@@ -240,24 +240,28 @@ if (will('R8')) {
 // ================= R9 Szene =================
 if (will('R9')) {
   const f = [], t = [];
-  { const T = welt({ saat: 181, ort: { x: TR[0].x + 30, y: TR[0].y } }); T.W.schritt();
-    // einer der freien Plätze bekommt einen geparkten Wagen: dort steht kein Wagen des Treffens
-    const fp = NETZ.parken.filter(p => Math.hypot(p.x - TR[0].x, p.y - TR[0].y) <= SOLL.szene_m && !T.V.belegt.has(p.id) && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).sort((a, b) => Math.hypot(a.x - TR[0].x, a.y - TR[0].y) - Math.hypot(b.x - TR[0].x, b.y - TR[0].y))[0];
+  // der Treffpunkt mit den meisten Bordsteinplätzen bis 40 m (damit die Höchstzahl zählt)
+  const nP = q => NETZ.parken.filter(p => Math.hypot(p.x - q.x, p.y - q.y) <= SOLL.szene_m).length, TI = TR.indexOf(TR.slice().sort((a, b) => nP(b) - nP(a))[0]), TM = TR[TI];
+  { const T = welt({ saat: 181, treff: TI, ort: { x: TM.x + 30, y: TM.y } }); T.W.schritt();
+    // die geparkten Wagen am Treffpunkt fahren weg (alle Plätze bis 40 m frei) …
+    for (const p of NETZ.parken) if (Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && T.V.belegt.get(p.id) === 'fest') T.V.belegt.delete(p.id);
+    // … und einer der freien Plätze bekommt wieder einen geparkten Wagen: dort steht kein Wagen des Treffens
+    const fp = NETZ.parken.filter(p => Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && !T.V.belegt.has(p.id) && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).sort((a, b) => Math.hypot(a.x - TM.x, a.y - TM.y) - Math.hypot(b.x - TM.x, b.y - TM.y))[0];
     if (!fp) f.push('Fall leer: kein freier Platz'); else T.V.belegt.set(fp.id, 'fest');
-    lauf(T, 2); const S = T.RN.szene.get(TR[0].id) || []; if (fp && S.includes(fp.id)) f.push('Treffen auf einem belegten Platz');
+    lauf(T, 2); const S = T.RN.szene.get(TM.id) || []; if (fp && S.includes(fp.id)) f.push('Treffen auf einem belegten Platz');
     if (!S.length) f.push('nachts am Treffpunkt kein Tuningtreffen'); if (S.length > SOLL.szene_max) f.push(S.length + ' Wagen');
-    for (const id of S) { const p = NETZ.parken.find(q => q.id === id); if (!p || Math.hypot(p.x - TR[0].x, p.y - TR[0].y) > SOLL.szene_m) f.push(id + ' weiter als 40 m'); if (T.V.belegt.get(id) !== 'rennen') f.push(id + ' nicht gesperrt (' + T.V.belegt.get(id) + ')'); }
-    const frei0 = NETZ.parken.filter(p => Math.hypot(p.x - TR[0].x, p.y - TR[0].y) <= SOLL.szene_m && (!T.V.belegt.has(p.id) || T.V.belegt.get(p.id) === 'rennen') && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).length;
-    if (S.length !== Math.min(SOLL.szene_max, frei0)) f.push(S.length + ' Wagen bei ' + frei0 + ' freien Plätzen'); else t.push('nachts: ' + S.length + ' Wagen am Treffpunkt (' + frei0 + ' freie Plätze bis 40 m)');
+    for (const id of S) { const p = NETZ.parken.find(q => q.id === id); if (!p || Math.hypot(p.x - TM.x, p.y - TM.y) > SOLL.szene_m) f.push(id + ' weiter als 40 m'); if (T.V.belegt.get(id) !== 'rennen') f.push(id + ' nicht gesperrt (' + T.V.belegt.get(id) + ')'); }
+    const frei0 = NETZ.parken.filter(p => Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && (!T.V.belegt.has(p.id) || T.V.belegt.get(p.id) === 'rennen') && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).length;
+    if (frei0 < 2) f.push('Fall leer: nur ' + frei0 + ' freie Plätze'); if (S.length !== Math.min(SOLL.szene_max, frei0)) f.push(S.length + ' Wagen bei ' + frei0 + ' freien Plätzen'); else t.push('nachts: ' + S.length + ' Wagen am Treffpunkt (' + frei0 + ' freie Plätze bis 40 m)');
     // Rennen: Szene weg, Fans an der Strecke
-    geld(T, 600, 'w'); setze(T, TR[0].x, TR[0].y); const r = T.RN.starte(); lauf(T, 0.2);
-    if (!r.ok) f.push('Start: ' + r.grund); else { if ((T.RN.szene.get(TR[0].id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('Szene während des Rennens');
+    geld(T, 600, 'w'); setze(T, TM.x, TM.y); const r = T.RN.starte(); lauf(T, 0.2);
+    if (!r.ok) f.push('Start: ' + r.grund); else { if ((T.RN.szene.get(TM.id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('Szene während des Rennens');
       const F = T.RN.fans, K = T.RN.kurs; if (!F.length) f.push('keine Fans'); let schlecht = 0; for (const x of F) { let m = Infinity; for (const p of K.weg) m = Math.min(m, Math.hypot(p.x - x.x, p.y - x.y)); if (Math.abs(m - SOLL.fan_seite) > 1) schlecht++; }
       // jeder Fan 7 m neben der Strecke (wer an einer engen Ecke auf der Strecke stünde, fehlt – höchstens 15 % der Plätze)
       const soll = 2 * Math.floor(K.laenge / SOLL.fan_m); if (F.length > soll + 2 || F.length < soll * 0.85) f.push(F.length + ' Fans statt ' + soll); if (schlecht) f.push(schlecht + ' Fans nicht 7 m neben der Strecke');
       const ab = F.filter(x => x.absperr).length; if (ab < F.length * 0.3 || ab > F.length * 0.7) f.push(ab + ' Absperrautos von ' + F.length); if (!f.length) t.push(F.length + ' Fans 7 m neben der Strecke, ' + ab + ' mit Absperrauto'); } }
-  { const T = welt({ saat: 182, stunde: 14, ort: { x: TR[0].x + 30, y: TR[0].y } }); lauf(T, 2); if ((T.RN.szene.get(TR[0].id) || []).length) f.push('tags ein Tuningtreffen'); else t.push('tags: keins'); }
-  { const T = welt({ saat: 183, ort: { x: TR[0].x + 30, y: TR[0].y } }); lauf(T, 2); const S = [...(T.RN.szene.get(TR[0].id) || [])]; T.W.spieler.x += 600; lauf(T, 2); if ((T.RN.szene.get(TR[0].id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('weggefahren: Szene bleibt'); else t.push('weg: Szene abgebaut, Plätze frei'); }
+  { const T = welt({ saat: 182, treff: TI, stunde: 14, ort: { x: TM.x + 30, y: TM.y } }); lauf(T, 2); if ((T.RN.szene.get(TM.id) || []).length) f.push('tags ein Tuningtreffen'); else t.push('tags: keins'); }
+  { const T = welt({ saat: 183, treff: TI, ort: { x: TM.x + 30, y: TM.y } }); lauf(T, 2); const S = [...(T.RN.szene.get(TM.id) || [])]; T.W.spieler.x += 600; lauf(T, 2); if ((T.RN.szene.get(TM.id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('weggefahren: Szene bleibt'); else t.push('weg: Szene abgebaut, Plätze frei'); }
   pruef(P_('R9'), !f.length, f.length ? f : t);
 }
 

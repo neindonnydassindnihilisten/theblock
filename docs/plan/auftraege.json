@@ -27510,7 +27510,143 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-29-0647-ausbau-b. Neuer Kern src/k3/rennen.js (Treffpunkte nachts, Einsatz, Strecke am Spurnetz, Kontrollpunkte, drei Gegner auf der Strecke, Fans und Absperrautos als Platzhalter, Tuningtreffen); verkehr.js nur an einer markierten Stelle (keine neuen Wagen auf der Strecke während des Rennens) mit den Pflichtprüfungen; gesamt.js und welt3.py nur an markierten Stellen. Geld nur über geld.js. Wahlen in wahlen-b.md. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert; Namen und Aussehen nur Platzhalter.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B9 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rennen-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B9 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b9-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b9-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 12 von 12 Prüfungen, Gegenproben",
+        " rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B9 sichtbar in der Probe der Spur mit Sprungpunkt und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b9-welt.txt",
+       "enthaelt": [
+        "B9 WELT: ok",
+        "Gegenprobe (ohne B9): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B9 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b9-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Änderung an verkehr.js (eine markierte Stelle) und gesamt.js mit Pflichtprüfungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b9-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "ENDE"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst (Schlussstand der Spur)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 8",
+        "Schlussstand"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Spurnetz (246 Richtungen haupt, 8 schnell; Graph Spur → Bogen → Spur), 6 972 Bordsteinplätze (Hauptstraßen haben keine, die Plätze liegen in den Nebenstraßen), preise.json rennen 500, Uhr (Polizei I Nacht 21–6), Rennen-Modul des alten Spiels (Zahlen).",
+    "f2": "Annahmen A1–A4 im Bauzettel, an Daten und Code geprüft (Zählung der Richtungen und Plätze, verkehr.js 83–85 und 775–800, geld.js 110).",
+    "f3": "Ursache statt Stelle: neue Wagen auf der Strecke verhindert die Blase selbst (eine markierte Zeile, V.gesperrt), statt sie nachträglich zu entfernen; Gegner auf der Strecke statt als Wagen im Verkehr (kein Eingriff in die Fahrt des Verkehrs); Geld der Gegner über die Quelle/Senke 'auswaerts' (keine Geldschöpfung aus dem Nichts).",
+    "f4": "Prüfung test/k3-rennen.cjs vor dem Kern (Ausgangswert 0 von 12), Gegenproben test/k3-rennen-mutationen.cjs, Ladetest test/k3-rennen-welt.cjs mit Gegenprobe an der Gamedesign-Probe; Pflichtprüfungen nach der Änderung an verkehr.js.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Verkehr B – Straßenrennen (Treffpunkt, nachts)“; Bildschirmfoto b9_welt_rennen.png im Arbeitsordner des Ladetests; der Projektinhaber sieht es beim Zusammenführen.",
+    "f6": "Kleinster Schritt: neuer Kern, abschaltbar über gesamt.js (M.RN) und welt3.py; verkehr.js eine markierte Zeile; nicht angefasst: Hauptspieldatei (byte-gleich), fahren.js, geld.js, npc.js, polizei*.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/re3-studie.md": {
+     "zitat": "Reisetempo: normal 27–42 km/h, Chefwagen 36–54, arme Kisten 21–30",
+     "regel": "Abschnitte 5, 9, 18 gelesen: Rennen sind schneller als der Verkehr (Gegner 27–30 m/s), Fahrwerte mit Haftung 0,58–1,1 → Querbeschleunigung 7 m/s² (Annahme)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Fahrpfeile** auf jedem Straßenfeld (normaler Verkehr) und rote Sonderpfeile (Abkürzungen für Polizei",
+     "regel": "Nur die Stellen zum Verkehr gelesen (Suche): die Strecke folgt den Fahrspuren (keine Abkürzungen)."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "**Kurventempo aus dem Radius**, rechtzeitig vorher gebremst.",
+     "regel": "Regeln 1–7 gelesen: Gegner fahren mit Kurventempo √(quer · r) und bremsen gleichmäßig vorher (Bremskurve)."
+    },
+    "docs/plan/strassenbau.md": {
+     "zitat": "**Kurven haben einen Mindestradius nach Klasse.** | Schnell ≥ 30, Haupt ≥ 15, sonst ≥ 6 Felder",
+     "regel": "S-Regeln zu Kurven gelesen: Radius aus dem Spurnetz (Fenster 20 m), kleinste Radien an Kreuzungen."
+    },
+    "docs/plan/verbindungen-karte2.md": {
+     "zitat": "Brücken, Unterführungen, Hochbahn mit lichter Höhe | Verkehr, Motor",
+     "regel": "Nur die Zeilen zum Verkehr gelesen (Suche; Karte 2, Erfahrung): keine Höhe in Karte 3 (fast flach), keine Regel für B9."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Messlatte: **GTA 2, GTA 3, San Andreas, die modernen GTA, Red Dead Redemption, Fable, Weed Firm, Sleeping Dogs.**",
+     "regel": "Messlatte gelesen: Straßenrennen mit Kontrollpunkten als Nebenbeschäftigung wie in GTA; Prinzipien, keine Namen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "drei Treffpunkte, nur nachts sichtbar; Einsatz, Sieg zahlt doppelt; Strecke jedes Mal neu entlang des Straßennetzes",
+     "regel": "Abschnitt 12 gelesen: drei Treffpunkte, Einsatz, doppelt, Strecke neu, Fans und Absperrautos, drei Gegner, Tuningtreffen."
+    }
+   }
   }
  ]
 }
