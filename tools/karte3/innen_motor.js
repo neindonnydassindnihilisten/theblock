@@ -23,7 +23,7 @@
   window.__innenKamK = (tp, r, A, k) => IN.kameraK(tp, r, A, k);
   window.__innenKamY = (e, st) => IN.kameraY(e, st);
   // ---------- Schritt: Kern nach dem Motor; Blende, Halten, Setzen ----------
-  const blende = document.createElement('div'); blende.style.cssText = 'position:fixed;inset:0;background:#141210;opacity:0;pointer-events:none;z-index:30';
+  const blende = document.createElement('div'); blende.id = 'innenBlende'; blende.style.cssText = 'position:fixed;inset:0;background:#141210;opacity:0;pointer-events:none;z-index:30';
   document.body.appendChild(blende);
   const zettel = document.createElement('div'); zettel.className = 'zettel'; zettel.id = 'innenZettel'; zettel.style.cssText = 'left:12px;top:128px;max-width:320px;font-size:13px';
   document.body.appendChild(zettel);
@@ -103,8 +103,9 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
     for (const k of r.koerper) { if (k.art === 'wand') continue; const col = k.art === 'moebel' ? (/Maschine|Schwungrad/.test(k.name) ? FARBE.maschine : /Schalttafel/.test(k.name) ? FARBE.tafel : FARBE.moebel) : FARBE[k.art] || FARBE.moebel; kasten(k.p, k.y0, k.y1, col); }
     for (const s of r.stellflaechen) { if (s.unter || s.in) continue; const c = FARBE.stell[s.zweck] || [.8, .8, .8], y = s.y + .012, p = s.p; quad([p[0][0], y, p[0][1]], [p[1][0], y, p[1][1]], [p[2][0], y, p[2][1]], [p[3][0], y, p[3][1]], null, null, c, 1); }
     GEB[ri] = { b: puffer(new Float32Array(v)) };
-    if (r.art === 'schnitt') { const [cx, cz] = r.umriss.reduce((s, p) => [s[0] + p[0] / r.umriss.length, s[1] + p[1] / r.umriss.length], [0, 0]), L = 2000, y = r.y0 - .03, w = [];
-      for (const q of [[-L, -L], [L, -L], [L, L], [-L, -L], [L, L], [-L, L]]) w.push(cx + q[0], y, cz + q[1], 0, -100, ...FARBE.leere);
+    if (r.art === 'schnitt') { const [cx, cz] = r.umriss.reduce((s, p) => [s[0] + p[0] / r.umriss.length, s[1] + p[1] / r.umriss.length], [0, 0]), L = 1000, y = r.y0 - .03, w = [];
+      // in Kacheln zu 50 m: der Dunst rechnet je Ecke, eine Riesenfläche wäre in der Mitte voll Dunst (isometrisch, Abstand 300 m)
+      for (let i = -L; i < L; i += 50) for (let j = -L; j < L; j += 50) for (const q of [[0, 0], [50, 0], [50, 50], [0, 0], [50, 50], [0, 50]]) w.push(cx + i + q[0], y, cz + j + q[1], 0, -100, ...FARBE.leere);
       GEB[ri].leere = puffer(new Float32Array(w)); }
     dreiecke += v.length / 24;
   }

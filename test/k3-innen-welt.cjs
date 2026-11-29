@@ -19,7 +19,7 @@ const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
   // W0
   { const w = [...f]; const html = fs.readFileSync(datei, 'utf8');
     if (!html.includes(KERN)) w.push('Kern in der Seite ≠ src/k3/innen.js');
-    const s = await p.evaluate(() => ({ innen: !!(window.D && D.innen && window.__innen), daten: D.innen ? JSON.stringify(Object.assign({}, D.innen, { raeume: D.innen.raeume.map(r => Object.assign({}, r, { waende: (r.waende || []).map(x => Object.assign({}, x, { h: undefined })) })) })) : '',
+    const s = await p.evaluate(() => ({ innen: !!(typeof D !== 'undefined' && D.innen && window.__innen), daten: D.innen ? JSON.stringify(Object.assign({}, D.innen, { raeume: D.innen.raeume.map(r => r.waende ? Object.assign({}, r, { waende: r.waende.map(x => Object.assign({}, x, { h: undefined })) }) : r) })) : '',
       orte: D.orte.map(o => [o.n, o.k]) }));
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     else { const a = JSON.parse(DATEN), c = JSON.parse(s.daten); for (const r of c.raeume) for (const x of r.waende || []) delete x.h; if (JSON.stringify(a) !== JSON.stringify(c)) w.push('Daten der Seite ≠ art/karte3/innen/innen-daten.json'); }
@@ -36,6 +36,9 @@ const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
       geh: (sek, gier, tasten) => { kam.modus = 1; if (gier !== undefined) kam.gier = gier; kam.neig = -.08; for (const k of tasten || ['KeyW']) taste[k] = 1; const log = [];
         for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); const gy = bodenY(sp.x, sp.z, steht); steht = gy; log.push([sp.x, sp.z, steht, __innen.zustand().raum]); }
         for (const k in taste) taste[k] = 0; return log; },
+      gehBis: (sek, gier) => { kam.modus = 1; kam.gier = gier; kam.neig = -.08; taste.KeyW = 1; const n0 = __innenLog.length; let nach = -1;      // bis gesetzt, dann Tasten los und Blende auslaufen lassen
+        for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); const gy = bodenY(sp.x, sp.z, steht); steht = gy; if (nach < 0 && __innenLog.length > n0) { nach = 0; for (const k in taste) taste[k] = 0; } if (nach >= 0 && ++nach > 15) break; }
+        for (const k in taste) taste[k] = 0; return nach; },
       zust: () => Object.assign(__innen.zustand(), { x: sp.x, z: sp.z, y: steht, blick: sp.blick }),
     };
   });
@@ -73,16 +76,16 @@ const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
   // W4 Laden mit Schnitt hin und zurück
   { const w = []; const T = LA.tueren[0];
     await p.evaluate(() => { __t.hin('Test: Innen – Laden vor der Tür'); __innenLog.length = 0; });
-    await p.evaluate(g => __t.geh(3, g), Math.atan2(-T.n[0], T.n[1]));
+    await p.evaluate(g => __t.gehBis(4, g), Math.atan2(-T.n[0], T.n[1]));
     const drin = await p.evaluate(() => __t.zust());
     if (drin.raum !== LA.id || Math.hypot(drin.x - T.innen.x, drin.z - T.innen.z) > .05 || Math.abs(drin.y - T.innen.y) > .01) w.push('drinnen nicht hinter der Tür: ' + JSON.stringify(drin));
     const g2 = await p.evaluate(() => sp.blick); if (Math.abs(Math.atan2(Math.sin(g2 - T.innen.blick), Math.cos(g2 - T.innen.blick))) > .01) w.push('drinnen Blick ' + g2.toFixed(3) + ' statt ' + T.innen.blick);
-    await p.evaluate(g => __t.geh(3, g), Math.atan2(T.n[0], -T.n[1]));
+    await p.evaluate(g => __t.gehBis(6, g), Math.atan2(T.n[0], -T.n[1]));
     const aus = await p.evaluate(() => Object.assign(__t.zust(), { frei: frei(sp.x, sp.z, .38, steht), log: __innenLog.length }));
     if (aus.raum !== null || Math.hypot(aus.x - T.aussen.x, aus.z - T.aussen.z) > .05) w.push('draußen nicht vor der Tür: ' + JSON.stringify(aus));
     if (Math.abs(Math.atan2(Math.sin(aus.blick - T.aussen.blick), Math.cos(aus.blick - T.aussen.blick))) > .01) w.push('draußen Blick nicht nach draußen');
     if (!aus.frei) w.push('Platz vor der Tür im Motor gesperrt'); if (aus.log !== 2) w.push(aus.log + ' Mal gesetzt statt 2');
-    const sh = await p.evaluate(() => { kam.modus = 1; zeichne(0); return document.querySelector('div[style*="z-index:30"]').style.opacity; });
+    const sh = await p.evaluate(() => { kam.modus = 1; zeichne(0); return document.getElementById('innenBlende').style.opacity; });
     pr('W4 Laden mit Schnitt hin und zurück (Motor)', w, ['drinnen hinter der Tür (Blick in den Raum), draußen ' + Math.hypot(aus.x - T.x, aus.z - T.z).toFixed(2) + ' m vor derselben Tür, Platz frei, zweimal gesetzt, Blende jetzt ' + sh]);
   }
   // W5 Kamera und Ausblenden: echte Kamera aus zeichne(), alle Sichten; Bilder

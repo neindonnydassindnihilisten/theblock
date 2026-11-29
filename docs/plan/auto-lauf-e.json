@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T23:14:38+01:00",
- "herzschlag": "2026-11-29T23:48:28+01:00",
+ "herzschlag": "2026-11-29T23:56:35+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
- "paket": "E1+E2 (Probe, Weltprüfung)",
+ "paket": "E1+E2 (Gegenproben)",
  "erledigt": [],
- "jetzt": "Lauf 1 seit 23:13: Probe-Spieldatei gebaut (INNEN=1), Weltprüfung test/k3-innen-welt.cjs läuft seit 23:48 im Hintergrund (rund 5–10 min).",
+ "jetzt": "Lauf 1: Weltprüfung 7/7, Dunst-Fehler der isometrischen Sicht behoben (LE2); jetzt Gegenproben test/k3-innen-mutationen.cjs, danach zweiter Prüfer; erwartet bis etwa 01:30.",
  "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
 }
