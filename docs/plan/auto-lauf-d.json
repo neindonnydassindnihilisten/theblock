@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T16:48:24+01:00",
+ "herzschlag": "2026-11-29T17:00:18+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D2/D3",
  "erledigt": [],
- "jetzt": "Lauf 1: D2 Fassung 2 nach dem zweiten Prüfer (Lage an Hauptstraßen, Kern am Markt, Post 1 je 6 833, Automaten wie Bestand) – Probelauf laeden.py seit 16:50 mit D2+D3, Ende etwa 16:57; danach Kette und Kerne.",
+ "jetzt": "Lauf 1: D2/D3 Fassung 2 – dritter Probelauf laeden.py seit 17:0x (Lebensmittel auch an Ecken, Post in der Platte im Dienstleistungszentrum), Ende etwa 17:07; danach ganze Kette mit D4 und D5.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
