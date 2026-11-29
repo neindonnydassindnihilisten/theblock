@@ -25,7 +25,13 @@ SOLL = {
  'haltestelle': dict(je_min=None, je_ziel=None, weg=[(0.9, 800)], q='Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden'),
  'kirche':      dict(je_min=None, je_ziel=None, weg=[], q='keine Zahl je Einwohner gefunden (nur gezählt)'),
  'grundschule': dict(je_min=3760, je_ziel=3760, weg=[], q='Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)'),
+ # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md): Reisebüros – Weg ohne Quelle, nur Zahl
+ 'reisebuero':  dict(je_min=6100, je_ziel=6100, weg=[], q='„In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)'),
 }
+# Lauf 2 (D6b): Grundausstattung eines Wohngebietszentrums in der Platte – je Plattenviertel mindestens eine Stelle jeder Art.
+# Vorbild: Wohnkomplex der DDR für etwa 6 000 Menschen mit „Kaufhalle oder sogenannte Dienstleistungswürfel“ (MieterEcho 2018, „Vom Neubaugebiet zur Großwohnsiedlung“);
+# die Liste der Arten im Würfel (Post, Sparkasse, Friseur, Apotheke, Bäcker, Fleischer, Gaststätte) ist eigene Wahl WD24 – die Komplexrichtlinie 1985 (GBl. I Nr. 35) wurde nicht gelesen.
+WGZ_PLATTE = ('lebensmittel', 'bank', 'post', 'apotheke', 'baeckerei', 'fleischer', 'kneipe', 'friseur')
 HALTEPLATZ_M = 40          # src/k3/taxi.js R.rand_m (Spielregel, kein Vorbild): Telefonzelle braucht einen Bordsteinplatz bis 40 m
 HALTEPLATZ_ENDE_M = 10     # taxi.js R.ende_m: Plätze näher als 10 m am Anfang/Ende der Spur zählen nicht
 LEBENSMITTEL = ('supermarkt', 'discounter', 'kaufhalle', 'verbrauchermarkt')
@@ -88,7 +94,7 @@ def stellen(D, Nz):
         q = Nz.naechster(l['x'], l['y']); return q, math.dist(Nz.P[q], (l['x'], l['y']))
     for l in D['W']['laeden']:                          # wirtschaft.json: offene Läden (ohne leere)
         art = 'lebensmittel' if l['art'] in LEBENSMITTEL else l['art']
-        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche'):
+        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche', 'reisebuero'):
             q, s = laden_punkt(l); S[art].append((l['id'], l['v'], q, s, l['x'], l['y']))
     for p_ in D['AE']['praxen']:
         S['arzt'].append((p_['id'], p_['viertel'], T.get(p_['haus']) if p_['haus'] in T else Nz.naechster(p_['x'], p_['y']), 0.0, p_['x'], p_['y']))
@@ -182,6 +188,13 @@ def messe(D):
     lv = collections.Counter(l['v'] for l in W['laeden'])
     E['laeden_je_1000'] = {v: round(1000 * lv[v] / bv[v], 1) for v in WOHNVIERTEL if bv.get(v)}
     E['laeden_gesamt'] = len(W['laeden'])
+    # Lauf 2 (D6b): Wohngebietszentrum der Platte – fehlende Arten je Plattenviertel
+    av = collections.defaultdict(collections.Counter)
+    for l in W['laeden']: av[l['v']]['lebensmittel' if l['art'] in LEBENSMITTEL else l['art']] += 1
+    E['wohngebiet_platte'] = {v: {a: av[v][a] for a in WGZ_PLATTE} for v in WOHNVIERTEL if v.startswith('Platte')}
+    for v, r in E['wohngebiet_platte'].items():
+        fehlt = [a for a, n in r.items() if not n]
+        if fehlt: E['befunde'].append('Wohngebietszentrum %s: es fehlt %s' % (v, ', '.join(fehlt)))
     # Wohlhabende: Häuser, Bewohner und Bausatz (aus haeuser.json, Vorderhaus)
     bs = {}
     for k in D['H']:
@@ -209,6 +222,7 @@ def bericht(E):
         if r.get('weg_viertel'): z.append('  %-12s ' % a + ' · '.join('%s %s/%s/%s' % (kurz(v), *x) for v, x in r['weg_viertel'].items()))
     z.append('')
     z.append('Läden je 1 000 Bewohner (offene Läden, %d): ' % E['laeden_gesamt'] + ', '.join('%s %.1f' % (v, x) for v, x in E['laeden_je_1000'].items()))
+    z.append('Wohngebietszentrum Platte (je Art Zahl): ' + ' · '.join('%s %s' % (kurz(v), ', '.join('%s %d' % (a, n) for a, n in r.items())) for v, r in E['wohngebiet_platte'].items()))
     z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
     z.append('')
@@ -256,6 +270,13 @@ def selbsttest(D):
         pk = {T[LH[i]] for i in ids if LH.get(i) in T}
         d['G']['kanten'] = [e for e in d['G']['kanten'] if e[0] not in pk and e[1] not in pk]
     prob('Lebensmittelmärkte abgeschnitten', schnitt, 'lebensmittel: halber Weg')
+    # 6. (Lauf 2) Bäckereien und Gaststätten der Platte West weg → Befund Wohngebietszentrum
+    prob('Bäcker der Platte West entfernt', lambda d: d['W'].__setitem__('laeden', [l for l in d['W']['laeden'] if not (l['v'] == 'Platte West' and l['art'] in ('baeckerei', 'kneipe'))]), 'Wohngebietszentrum Platte West: es fehlt')
+    # 7. (Lauf 2) alle Reisebüros bis auf eines weg → Befund Anzahl
+    def reise(d):
+        r = [l for l in d['W']['laeden'] if l['art'] == 'reisebuero'][1:]; ids = {l['id'] for l in r}
+        d['W']['laeden'] = [l for l in d['W']['laeden'] if l['id'] not in ids]
+    prob('Reisebüros bis auf eines entfernt', reise, 'reisebuero: 1 Stellen, Soll mindestens')
     return rot
 
 

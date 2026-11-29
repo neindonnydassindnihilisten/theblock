@@ -136,8 +136,15 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D3', 'schuhe', ('schuhe',), 14200, 1.0, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); davon die Hälfte wie Bekleidung (WD16); zentrenrelevant – im Kern'),
  ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1)'),
  ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
+ # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md) – angehängt, damit alle Stellen von D2/D3 und ihre Kennungen gleich bleiben.
+ ('D6', 'reisebuero', ('reisebuero',), 6100, 0.0, 150, 'Nationalatlas BRD Bd. 10, S. 124–127 (IfL, um 1999/2000): „etwa 6100 Einwohner auf ein Reisebüro“ in beiden Teilen Deutschlands; keine amtliche Statistik'),
+ # Einwohner je Stelle None = nur Grundausstattung des Wohngebietszentrums: je Plattenviertel mindestens eine Stelle (WGZ_PLATTE_D), sonst keine neue.
+ ('D6', 'post', ('post',), None, 0.0, 300, 'Wohngebietszentrum der Platte: Wohnkomplex für etwa 6 000 Menschen mit „Kaufhalle oder sogenannte Dienstleistungswürfel“ (MieterEcho 2018); Post im Würfel eigene Wahl WD24'),
+ ('D6', 'baeckerei', ('baeckerei',), None, 0.0, 100, 'Wohngebietszentrum der Platte (MieterEcho 2018); Bäcker im Würfel eigene Wahl WD24'),
+ ('D6', 'fleischer', ('fleischer',), None, 0.0, 100, 'Wohngebietszentrum der Platte (MieterEcho 2018); Fleischer im Würfel eigene Wahl WD24'),
+ ('D6', 'kneipe', ('kneipe',), None, 0.0, 50, 'Wohngebietszentrum der Platte (MieterEcho 2018); Gaststätte im Würfel eigene Wahl WD24'),
 ]
-PAKETE_D = ('D2', 'D3')              # welche Pakete der Spur D gebaut sind
+PAKETE_D = ('D2', 'D3', 'D6')        # welche Pakete der Spur D gebaut sind
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
@@ -146,7 +153,8 @@ POST_BANK_ABSTAND_D = 60             # Post nicht Wand an Wand mit einer Bank (P
 ECKE_D = ()                          # Fassung 3: auch Lebensmittelmärkte nicht an Ecken von Wohnstraßen – dort passt kein Markt ab 400 m² ins Erdgeschoss (zweiter Prüfer D3 A1)
 NICHT_GESETZT_D = []                 # Stellen, für die kein Platz war (Ausgabe in laeden.json → nicht_gesetzt_d)
 PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]', 'klamotten': '[Bekleidung %d]', 'schuhe': '[Schuhe %d]', 'drogerie': '[Drogerie %d]',
-                 'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]'}
+                 'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]',
+                 'reisebuero': '[Reisebüro %d]', 'baeckerei': '[Bäckerei %d]', 'fleischer': '[Fleischer %d]', 'kneipe': '[Gaststätte %d]'}   # Lauf 2 (D6b)
 
 
 def verteile_d(gesamt, gewicht, deckel):
@@ -179,9 +187,12 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
         return klasse(i) in ('haupt', 'sammel', 'schnell') or (G[i]['art'] == 'eck' and HAUPT.intersects(GP[i])) or G[i]['nutzung'] == 34 or min(z.distance(GP[i]) for z in zentren) <= 150
     for paket, art, gruppe, je_ew, kern_anteil, abst, quelle in VERSORGUNG_D:
         if paket not in PAKETE_D: continue
-        gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil)
-        soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D}, {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
-        soll[KERN_D] += kern
+        if je_ew is None:                                                      # Lauf 2 (D6b): nur Grundausstattung des Wohngebietszentrums je Plattenviertel
+            gesamt = kern = 0; soll = {v: (1 if v.startswith('Platte') else 0) for v in WOHNVIERTEL_D}
+        else:
+            gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil)
+            soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D}, {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
+            soll[KERN_D] += kern
         S_ = lambda: [(l['x'], l['y'], l.get('block'), l.get('name'), l['art']) for l in LL if l['art'] in gruppe]
         def name_gruppe(im_kern):
             if art != 'bank': return None, None
