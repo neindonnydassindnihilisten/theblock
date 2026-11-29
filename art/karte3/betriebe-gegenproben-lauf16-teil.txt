@@ -1,0 +1,63 @@
+=== Prüfung Betriebe / Wirtschaft II (test/k3-betriebe.cjs) ===
+  ✔ B10 Daten des Spiels – 327 Läden im Kern; Schutzgeld je Woche nach Größe (Grenzen 4/15 Plätze), kaufbar = Einzelladen (nicht Kette, nicht Gewerbe); Testläden L026 kiosk, L101 kneipe, L004 tankstelle, L033 bank, L006 fischhalle
+    Überfall Kiosk L026 um 12:04: Beute 841.38 DM (Soll 841.38)
+    zweiter Überfall 13:15: 20.91 DM (Soll 20.91)
+    Supermarkt L019 um 13 Uhr: 1536.13 DM (mit Tresor; Obergrenze 5000)
+    Tankstelle L004 um 13 Uhr: 525 DM (Berliner Zeitung 1995: rund 2 300 DM je Überfall)
+    Spielstart 14 Uhr: Beute 1148.61 DM
+  ✔ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll
+    Schutzgeld: Kiosk L027 250 DM/Woche, L006 (fischhalle, 8 Plätze) 500 DM/Woche; abgeholt 1000 DM
+  ✔ B5 Schutzgeld – nur Einzelläden, nah; montags fällig, nach Größe, höchstens 4 Wochen; Abholen zahlt min(offen, Kasse) schwarz, Rest bleibt
+    Kneipe L101: Preis 270000 DM; nach 40 Tagen 21797.63 DM abgeholt (sauber); an die Bewohner 9900 DM (Lohn)
+  ✔ B6 Eigener Betrieb – Preis nach Formel; Kette, zu weit, ohne Geld abgewiesen; Kaufpreis an die Bewohner; Kasse auf Rücklage, Gewinn im Fach, keine Entnahme; Abholen sauber
+    Waschen: 4501.97 DM in 40 Tagen sauber geworden
+  ✔ B7 Waschen – nur im eigenen Betrieb, nur Schwarzgeld; je Tag höchstens 50 % des Vortagsumsatzes (±10 % Messrahmen), sonst voll
+  ✔ B2 Pleite – L036 (spielhalle, 3 Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag 50 (30. Prüfung); 29 + Erholung + 29 → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg; Kasse 1 Pf unter der Schwelle → Pleite nach 30 Prüfungen, genau an der Schwelle → keine; eigener Betrieb → 30; Leerstand je Pleite 14, 28, 56 Tage
+    Langlauf 180 Spieltage ohne Spieler: 15 Pleiten (0.82 % je Monat im Schnitt von 305 Läden; je Monat 0 0 0 4 7 4), 15 Neueröffnungen, 0 Läden mehrfach pleite
+  ✔ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt
+  ✔ B11 Tresor, Viertel, Alarm – fischhalle mit Tresor 1185 DM (ohne Tresor wären es 3951); Viertel Altstadt: zweiter Laden 520 DM statt 1038 (× 0.50), anderes Viertel × 1, nach 7 Tagen Vorsicht 1.00; stiller Alarm beim zweiten Überfall von L026 (Haken nach 3 Versuchen), aufgerüstet 30 Tage; ohne Viertel: zweiter Laden 1038 DM (× 1)
+  ✔ B8 Wirtschaft unberührt – 30 Spieltage ohne Handlungen: Zustand von Wirtschaft und Geld mit Betrieben = ohne: true; src/k3/wirtschaft.js unverändert seit Lauf 3: true
+  ✔ B9 Gleichlauf – Probelauf zweimal: Prüfsumme 1523768439 = 1523768439, 7 Handlungen, Geldfehler 0
+  ✔ B1 Geld stimmt – geld.pruefe() und wirtschaft.pruefe() nach jeder Handlung und jedem Tag 0
+Gegenproben (Mutationen, test/k3-betriebe-mutationen.cjs):
+  ✔ B2 Pleite schon nach 29 Tagen – 10 von 11
+  ✔ B2 Pleite erst nach 31 Tagen (AUSBAU-A) – 10 von 11
+  ✔ B2 Pleite wie früher nach 14 Tagen (AUSBAU-A) – 10 von 11
+  ✔ B2 Not-Zähler wird nie zurückgesetzt – 10 von 11
+  ✔ B2 Restkasse bleibt liegen – 9 von 11
+  ✔ B2 Angestellte behalten die Stelle – 9 von 11
+  ✔ B2 geschlossener Laden zahlt weiter Lohn – 10 von 11
+  ✔ B2 Schutzgeld läuft nach der Pleite weiter – 10 von 11
+  ✔ B3 Leerstand 20 Tage – 9 von 11
+  ✔ B3 Nachmieter ohne Startkasse – 10 von 11
+  ✔ B3 Nachmieter ohne Lager – 10 von 11
+  ✔ B4 Überfall auch aus der Ferne – 10 von 11
+  ✔ B4 Weggehen bricht nicht ab – 10 von 11
+  ✔ B4 Beute sofort statt nach 7 s – 10 von 11
+  ✔ B4 nicht vorsichtig – 10 von 11
+  ✔ B4 zweiter Überfall bekommt den ganzen Tag – 10 von 11
+  ✔ B4 Beute sauber – 10 von 11
+  ✔ B4 Gewerbe überfallbar – Node.js v22.23.5
+  ✔ B5 Kette zahlt Schutzgeld – 10 von 11
+  ✔ B5 fällig jeden Tag – 10 von 11
+  ✔ B5 sammelt ohne Grenze – 10 von 11
+  ✔ B5 mittlere Läden zahlen wie kleine – 9 von 11
+  ✔ B5 Abholen zahlt alles, auch was die Kasse nicht hat – 10 von 11
+  ✔ B6 Preis 1 Jahresgewinn – 10 von 11
+  ✔ B6 Kette kaufbar – 10 von 11
+  ✔ B6 Kaufpreis verschwindet – 10 von 11
+  ✔ B6 kein Abschöpfen (Entnahme geht an die Bewohner) – 10 von 11
+  ✔ B7 Waschen ohne Grenze – 10 von 11
+  ✔ B7 Einlegen auch in fremdem Laden – 9 von 11
+  ✔ B7 sauberes Bargeld als Schwarzgeld eingelegt – 9 von 11
+  ✔ B4 keine Schätzung am Spielstart – 9 von 11
+  ✔ B4 nur 1 Tag vorsichtig (Prüfer m1) – 10 von 11
+  ✔ B4 Schätzung am Spielstart doppelt (Prüfer n1) – 10 von 11
+  ✔ B3 Nachmieter ohne Miete (Prüfer m3) – 10 von 11
+  ✔ B6 Preis auf 1 000 DM gerundet (Prüfer m4) – 10 von 11
+  ✔ B6 eigener Laden überfallbar (Prüfer m5) – 10 von 11
+  ✔ B4 Nähe 25 m (Prüfer m6) – 10 von 11
+  ✔ B7 Einlegen aus der Ferne (Prüfer m7) – 10 von 11
+  ✔ B6 Schutzgeld vom eigenen Laden (Prüfer m8) – 10 von 11
+  ✔ B6 eigener Laden bleibt nach der Pleite eigen (Prüfer m9) – 10 von 11
+Lauf 16: Lauf beim Schluss des Laufs (21:0x) abgebrochen – 40 von 84 Gegenproben gelaufen, alle erkannt; Rest im nächsten Lauf (node test/k3-betriebe.cjs).

@@ -9,7 +9,7 @@
   rot M1 Preis 10 Jahresmieten – 3 von 7 (rot: M1 M2 M5 M7)
   rot M1 Preis ohne Monate – 3 von 7 (rot: M1 M2 M5 M7)
   rot M2 Haus als Gesuchter – 5 von 7 (rot: M2 M7)
-  rot M2 Haus mit Schwarzgeld – 6 von 7 (rot: M7)
+  rot M2 Haus ohne Schwarzgeld (A12b) – 6 von 7 (rot: M2)
   rot M2 Hauspreis verschwindet – 6 von 7 (rot: M2)
   rot M3 Miete nicht umgeleitet – 3 von 7 (rot: M2 M3 M6 M7)
   rot M3 Vermieter gibt immer ein Fach – 6 von 7 (rot: M3)
