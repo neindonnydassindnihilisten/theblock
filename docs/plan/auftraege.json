@@ -28625,8 +28625,228 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. A11b Stadt-Zahlen (verbindungen.md Grundsatz 9: „Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.“). A12 nach der Wahl des Projektinhabers vom 29.11., 12:3x. Namen, Texte, Aussehen: nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "A11b Bauzettel mit Verbindungsplan, Prüfung, Befunden des zweiten Prüfers, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-stadtstand-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## 5. Prüfung zuerst",
+        "## 6. Befunde des zweiten Prüfers",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "A11b Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 5 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "A11b Kern spielstand.js Fassung 4 (Block stadt)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/spielstand.js",
+       "enthaelt": [
+        "Fassung 4",
+        "const STADT = ['geld', 'wirtschaft', 'betriebe', 'leute', 'fund', 'kleinkram', 'ware', 'flohmarkt'];",
+        "_sg_quer(Z, S)",
+        "T.Ar.stelle.pleiten = T.Ar._pleiten(T.Ar.stelle.id)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "A11b Prüfung 5/5 und Gegenproben (139/164 voll, 12 gleichwertig gestrichen, 13/13 Nachlauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-test-voll1.txt",
+       "enthaelt": [
+        "Gegenproben 139 von 164"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-gegenproben-nachlauf1.txt",
+       "enthaelt": [
+        "Gegenproben 12 von 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-gegenproben-nachlauf2.txt",
+       "enthaelt": [
+        "Gegenproben 1 von 1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadtstand-mutationsmodus-unveraendert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "A11b Probe mit Sprungpunkt und Ladetest (Laden bleibt nach dem Laden leer), Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf15.txt",
+       "enthaelt": [
+        "Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden",
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "A12 Bauzettel Geld-Leiter mit Sollwerten, Quellen, Annahmen, Befunden, vorher/nachher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-geldleiter-ab.md",
+       "enthaelt": [
+        "## 4. Sollwerte",
+        "## 6. Befunde des zweiten Prüfers",
+        "## 7. Gemessen – vorher und nachher",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "A12 Messung vor jeder Änderung und nach der Abstimmung, Gegenproben 8/8",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS:"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-musik-vorher.txt",
+       "enthaelt": [
+        "musik"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-test.txt",
+       "enthaelt": [
+        "GL5 Geld aus dem Nichts 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "GEGENPROBEN gesamt: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "A12 alle Sollwerte erreicht (GL1–GL5)",
+     "status": "teilweise",
+     "fehlt": "GL2 (Telefon schneller als sauber und ohne Risiko), GL3 (Leiter: erster Laden 334 h, Wohnung 582 h, Mietshaus 752 h) und GL4 (Amortisation Laden 171 h, Mietshaus 3 456 h) sind mit REGELN-Zahlen allein nicht ohne unsinnige Werte erreichbar – Entscheidung des Projektinhabers nötig (Kurzstand Abschnitt 8, Variante „Kauf auch mit Schwarzgeld“: Laden 2 h, Wohnung 7,5 h, Labor 10,3 h, Mietshaus 37,8 h).",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "Variante „Laden, Wohnung, Haus auch mit Schwarzgeld“"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "A12 Abstimmung nur über REGELN (kleinkram.js zuhoerer_m, markiert AUSBAU-A), Prüfung des Kerns neu",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/kleinkram.js",
+       "enthaelt": [
+        "AUSBAU-A Anfang (Paket A12 Geld-Leiter",
+        "zuhoerer_m: 25,"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wahlen und Lehren (LA25, LA26) aufgeschrieben, Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "## Lauf 15 – Paket A11b",
+        "## Lauf 15 – Paket A12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA25",
+        "LA26"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "Fassung 14"
+       ]
+      }
+     ]
+    }
+   ],
    "vorab": {
     "f1": "Daten: Zustände der Stadt-Kerne (geld Töpfe ohne Besitzer spieler, wirtschaft Läden/Waren/Häuser/Benannte/Lieferungen, betriebe S, npc2 Gerücht und feste Personen, fund offen, kleinkram Stellen, ware gefragt, flohmarkt H); Kennungen aus D (k3w, k3n2, k3fd, k3fm), gleiche Saat → gleiche Stadt; für A12 die REGELN-Tabellen der Kerne und immobilien-daten.json (Wohnungen ab 90 000 DM).",
     "f2": "Annahmen im Bauzettel je Punkt an den Daten geprüft (A11b: Töpfe entstehen beim Bau – teils falsch, Polizei II legt Kassen beim Kauf an, berichtigt; Wirtschaft und Betriebe ohne Zufall – bestätigt durch Gleichlauf ST2; A12: Kauf nur sauber, Waschen nur über eigene Betriebe – gelesen).",
@@ -28645,7 +28865,7 @@
      "regel": "Block stadt mit Stadt-Zahlen, Gerücht je Viertel und festen Personen; beförderte Namenlose, Läufer und Autos nicht."
     },
     "docs/plan/erfahrungen.md": {
-     "zitat": "Gedachte Leiter: Pfand, Gitarre, Kurier, Taxi-Job → Aufträge und Überfälle → erste Wohnung, besseres Auto, schwere Waffe",
+     "zitat": "Pfand, Gitarre, Kurier, Taxi-Job → Aufträge und Überfälle → erste Wohnung, besseres Auto, schwere Waffe",
      "regel": "A12: die erste Wohnung kommt nach Aufträgen und Überfällen – Variante a (Kauf auch mit Schwarzgeld) als Frage; Abschnitt 15: Speichern als abgerissene Seite bleibt Design."
     },
     "docs/plan/pruefer-vorlage.md": {

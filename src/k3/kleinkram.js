@@ -22,7 +22,7 @@
     trink_arten: ['kiosk', 'spaeti', 'imbiss', 'currywurst', 'kneipe', 'hafenkneipe'],   // davor liegen Flaschen
     gitarre_pf: 8000, gitarre_art: 'troedel',   // Gitarre beim Trödel, einmal (A, geschätzt)
     lied_s: 180,             // ein Lied: 3 Spielminuten (A)
-    // AUSBAU-A Anfang (Paket A12 Geld-Leiter, Lauf 15, 29.11.2026): 25 statt 12 m – so weit hört man die Musik (job_musik 25 m unten); gemessen 3 echte Stunden mit Platzwechsel: −10 → +15 DM je Stunde nach der Gitarre (art/karte3/geldleiter-test.txt); kippbar
+    // AUSBAU-A Anfang (Paket A12 Geld-Leiter, Lauf 15, 29.11.2026): 25 statt 12 m – so weit hört man die Musik (job_musik 25 m unten); gemessen je eine Spielwoche mit Platzwechsel: 2 → 31 DM je echte Stunde mit der Gitarre (art/karte3/geldleiter-musik-vorher.txt, geldleiter-test.txt); kippbar
     zuhoerer_m: 25,          // wer am Liedende so nah steht, gibt vielleicht etwas (A)
     // AUSBAU-A Ende
     muenze_p: 0.10,          // je Zuhörer und Lied (A)
@@ -147,7 +147,7 @@
     hoere_auf() { if (!this.musik) return this._nein('spielt_nicht'); this.musik = null; return { ok: true }; }
     // die Plätze gelten für den Spieltag, an dem das Lied endet (auch wenn es erst nach Mitternacht abgerechnet wird)
     _platz(x, y, tag) { if (this.platz_tag !== tag) { this.platz_tag = tag; this.plaetze = []; } let P = this.plaetze.find(q => Math.hypot(q.x - x, q.y - y) <= this.R.platz_m); if (!P) { P = { x, y, n: 0 }; this.plaetze.push(P); } return P; }
-    // ein Lied ist zu Ende (zur Spielzeit ende): wer in 12 m steht, gibt vielleicht eine Münze – nur 8 bis 22 Uhr und nur 20 Lieder je Stelle am Spieltag
+    // ein Lied ist zu Ende (zur Spielzeit ende): wer bis zuhoerer_m (25 m) steht, gibt vielleicht eine Münze – nur 8 bis 22 Uhr und nur 20 Lieder je Stelle am Spieltag
     _lied_ende(M, ende) {
       const nr = ++this.lied_nr, tag = Math.floor(ende / TAG), h = (ende - tag * TAG) / 3600, P = this._platz(M.x, M.y, tag);
       let zuh = 0, muenzen = [], b = 0;
