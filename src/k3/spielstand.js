@@ -1,7 +1,9 @@
 // THE BLOCK – Speichern und Laden, Teil A11a: Spieler und Besitz, Teil A11b: Stadt-Zahlen (Ausbau-Läufe der Spur A „Geld und Aufstieg“; Bauzettel docs/plan/bauzettel-spielstand-ab.md, bauzettel-stadtstand-ab.md).
 // Fassung 3 (Lauf 15, 29.11.2026, Auftrag 2026-11-29-1248-ausbau-a), geschrieben nach der Prüfung test/k3-stadtstand.cjs (F73; Ausgangswert „Kern fehlt“): Block stand.stadt mit den Stadt-Zahlen
 // (Geld der Stadt, Läden, Häuser, Benannte der Wirtschaft, Betriebe, Erinnerung je Viertel und feste Personen der Leute II, durchwühlte Tonnen, Flaschen, gefragte Benannte, Händler des Flohmarkts).
-// Ein Stand ohne stadt (Lauf 14) lädt wie vorher; das Siegel deckt stadt, wenn es da ist. Beförderte Namenlose, Läufer, Autos, Polizei I und Zufallsstränge werden nicht gespeichert („Nicht jede Figur“).
+// Fassung 4 (Lauf 15, nach dem zweiten Prüfer: 20 Befunde, 20 Varianten): Stelle der Arbeit nach dem Laden der Stadt neu an den Pleiten gemessen; Lieferungen gegen „bestellt“, Markt-Topf gegen die Nachfrage,
+// leerer Laden gegen seine Felder (ohne Plätze, Kosten, Angestellte, Schutzgeld), Tonträger mit Nummer, Profil mit den Feldern von NPC I, Ablehnungen bis zur Geduld, Tage nicht leer; Kassen, die Polizei II
+// erst beim Kauf anlegt, dürfen neu entstehen; „gefragt“ nur von heute; Musik-Nummer (lied_nr) im Kleinkram. Ein Stand ohne stadt (Lauf 14) lädt wie vorher; das Siegel deckt stadt, wenn es da ist. Beförderte Namenlose, Läufer, Autos, Polizei I und Zufallsstränge werden nicht gespeichert („Nicht jede Figur“).
 // Fassung 2 (Lauf 14, nach dem zweiten Prüfer: 16 Befunde, 18 von 18 Varianten grün): Siegel über den Spielstand; Laden nur vor dem ersten Schritt der frischen Welt (sonst rechnet sie
 // die Zeit bis zum Spielstand nach); nach dem Vorspulen ein Schritt, damit die 6 Stunden in der alten Welt gerechnet sind; Tagesstände und Sperren (Arbeit, Kleinkram, Geld, Telefon, Flohmarkt),
 // Kleidung (Polizei II) und Schutzgeld (Betriebe) im Spielstand; jeder Wert vor dem Schreiben geprüft (Töpfe gegen die Welt), leere Fächer verkaufter Wohnungen nicht im Stand; Überfall hält auf.
@@ -20,6 +22,7 @@
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
   const STADT = ['geld', 'wirtschaft', 'betriebe', 'leute', 'fund', 'kleinkram', 'ware', 'flohmarkt'];
   const ganzab = (v, a) => Number.isInteger(v) && v >= a;
+  const profil_gut = p => !!p && typeof p === 'object' && typeof p.gruppe === 'string' && typeof p.frau === 'boolean' && ['jung', 'mittel', 'alt'].includes(p.alter) && ['angst', 'jaehzorn', 'gesetz'].every(k => zahl(p[k]) && p[k] >= 0 && p[k] <= 100);
   const schl = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   const ganz = v => Number.isInteger(v) && v >= 0;
   const zahl = v => typeof v === 'number' && Number.isFinite(v);
@@ -147,6 +150,8 @@
       T.W.uhr.t = stand.t; if (T.W.spieler) { T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }
       for (const k of TEILE) { const d = stand.teile[k]; if (d !== null) this['_schreibe_' + k](d, stand); }
       if (mitStadt) for (const k of STADT) { const d = stand.stadt[k]; if (d !== null) this['_ss_' + k](d, stand, auf0); }
+      // die Stelle der Arbeit misst Pleiten an der Zahl der Betriebe – nach dem Laden der Stadt neu als Ausgangswert (sonst gälte eine gespeicherte Pleite als neu – zweiter Prüfer, Befund 1)
+      if (mitStadt && T.Ar && T.Ar.stelle) T.Ar.stelle.pleiten = T.Ar._pleiten(T.Ar.stelle.id);
       this.z.geladen++; return { ok: true };
     }
     // ----- Prüfen je Teil (ohne Seitenwirkung) -----
@@ -283,7 +288,8 @@
     }
     // ================= A11b: Stadt-Zahlen (Lauf 15) =================
     _heute() { return Math.floor(this.T.W.uhr.t / TAG); }
-    _fest() { const T = this.T; return T.N2 ? T.N2.pers : (T.Wi ? new Map(T.Wi.benannte.map(B => [B.id, B])) : new Map()); }
+    // feste Personen der Leute II (ohne Leute II gibt es keine Benannten mit Kennung beim Ticken, ware.js kunde_aus_npc2)
+    _fest() { const T = this.T; return T.N2 ? T.N2.pers : new Map(); }
     // ----- lesen -----
     _sl_geld() {
       const G = this.T.G; if (!G) return null; const r = [];
@@ -311,8 +317,8 @@
       return { tag: N.tag, geruecht: N.geruecht.slice(), weitersagen: N.weitersagen.filter(x => N.pers.has(x[0])).map(x => x.slice()), personen };
     }
     _sl_fund() { const Fd = this.T.Fd; if (!Fd) return null; return { offen: [...Fd.offen.entries()].map(([id, S]) => [id, JSON.parse(JSON.stringify(S))]).sort(schl) }; }
-    _sl_kleinkram() { const Kk = this.T.Kk; if (!Kk) return null; return { tag: Kk.tag, stellen: Kk.stellen.map(q => [q.id, q.n]) }; }
-    _sl_ware() { const Wa = this.T.Wa; if (!Wa) return null; const P = this._fest(); return { gefragt: [...Wa.gefragt.entries()].filter(([k]) => P.has(k)).sort(schl) }; }
+    _sl_kleinkram() { const Kk = this.T.Kk; if (!Kk) return null; return { tag: Kk.tag, lied_nr: Kk.lied_nr, stellen: Kk.stellen.map(q => [q.id, q.n]) }; }
+    _sl_ware() { const Wa = this.T.Wa; if (!Wa) return null; const P = this._fest(); const h = this._heute(); return { gefragt: [...Wa.gefragt.entries()].filter(([k, t]) => P.has(k) && t === h).sort(schl) }; }
     _sl_flohmarkt() {
       const Fm = this.T.Fm; if (!Fm) return null;
       // Händler gelten nur am eigenen Tag (danach legt der Kern sie neu an) – ein Stand vom Vortag wird nicht gespeichert
@@ -321,23 +327,27 @@
     }
     // ----- prüfen (ohne Seitenwirkung) -----
     _sg_geld(d) {
-      const G = this.T.G; if (!G || !d || !Array.isArray(d.toepfe) || !(d.monat === null || Number.isInteger(d.monat))) return false;
+      const G = this.T.G; if (!G || !d || !Array.isArray(d.toepfe)) return false;
       // genau die Töpfe der Stadt in dieser Welt (alle entstehen beim Bau, Bauzettel Annahme 1), keiner doppelt, keiner des Spielers
       const soll = new Set(); for (const t of G.toepfe()) if (t.besitzer !== 'spieler') soll.add(t.id);
-      if (d.toepfe.length !== soll.size) return false; const da = new Set();
-      for (const x of d.toepfe) { if (!Array.isArray(x) || x.length !== 3 || !soll.has(x[0]) || da.has(x[0]) || !ganz(x[1]) || !ganz(x[2])) return false; if (G.stand(x[0]).art === 'konto' && x[2]) return false; da.add(x[0]); }
-      return true;
+      // neu entstehen darf nur eine Kasse, die Polizei II erst beim Kauf anlegt (polizei2.js: Kleider, Lackierer – zweiter Prüfer, Befund 9); jeder Topf dieser Welt muss im Stand sein
+      const Q = this.T.Q, ort = Q && Q.D ? new Set([...(Q.D.klamotten || []), ...(Q.D.werkstaetten || [])].map(x => x.id)) : new Set();
+      const neu = id => id.startsWith('kasse:') && !G.stand(id) && ort.has(id.slice(6));
+      const da = new Set();
+      for (const x of d.toepfe) { if (!Array.isArray(x) || x.length !== 3 || !(soll.has(x[0]) || neu(x[0])) || da.has(x[0]) || !ganz(x[1]) || !ganz(x[2])) return false; const t = G.stand(x[0]); if (t && t.art === 'konto' && x[2]) return false; da.add(x[0]); }
+      for (const id of soll) if (!da.has(id)) return false;
+      return Number.isInteger(d.monat);
     }
     _sg_wirtschaft(d, S) {
       const W = this.T.Wi; if (!W || !d || !Array.isArray(d.laeden) || !Array.isArray(d.haeuser) || !Array.isArray(d.benannte) || !Array.isArray(d.lieferungen)) return false;
       const mm = Math.floor(S.t / 60), heute = Math.floor(S.t / TAG), mon = Math.floor(heute / W.T.monat_tage);
-      if (!(d.minute === null || (Number.isInteger(d.minute) && d.minute <= mm)) || !(Number.isInteger(d.monat) && d.monat >= 0 && d.monat <= mon) || !(zahl(d.poolAnteil) && d.poolAnteil >= 0 && d.poolAnteil <= 1)) return false;
+      if (!(Number.isInteger(d.minute) && d.minute <= mm) || !(Number.isInteger(d.monat) && d.monat >= 0 && d.monat <= mon) || !(zahl(d.poolAnteil) && d.poolAnteil >= 0 && d.poolAnteil <= 1)) return false;
       const LL = [...W.laeden.values()]; if (d.laeden.length !== LL.length) return false;
       const BB = W.benannte; if (d.benannte.length !== BB.length) return false;
       const arbeit = new Map(); for (let i = 0; i < BB.length; i++) { const b = d.benannte[i]; if (!b || b.id !== BB[i].id || !(b.arbeit === null || W.laeden.has(b.arbeit)) || !ganzab(b.mon, 0) || b.mon > mon || !ganz(b.monate)) return false; arbeit.set(b.id, b.arbeit); }
       const gesehen = new Set();
       for (let i = 0; i < LL.length; i++) {
-        const l = d.laeden[i], L = LL[i]; if (!l || l.id !== L.id || !(l.auf === 0 || l.auf === 1) || (l.auf === 1 && !L.auf)) return false;
+        const l = d.laeden[i], L = LL[i]; if (!l || l.id !== L.id || !(l.auf === 0 || l.auf === 1)) return false;
         for (const k of ['ap', 'miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;
         if (!ganzab(l.tag, -1) || l.tag > heute || !ganzab(l.mon, 0) || l.mon > mon || !l.z) return false;
         for (const k of ['tage', 'monate', 'umsatz_pf', 'verpasst_pf', 'not']) if (!ganz(l.z[k])) return false;
@@ -349,11 +359,14 @@
       for (const [id, a] of arbeit) if (a !== null && !gesehen.has(id)) return false;
       const HH = W.haeuser; if (d.haeuser.length !== HH.length) return false;
       for (let i = 0; i < HH.length; i++) { const h = d.haeuser[i]; if (!Array.isArray(h) || h.length !== 5 || h[0] !== HH[i].id || !ganzab(h[1], -1) || h[1] > heute || !ganzab(h[2], 0) || h[2] > mon || !ganz(h[3]) || !ganz(h[4])) return false; }
+      // jede Lieferung gehört zu genau einer bestellten Ware (Menge = bestellt), jede bestellte Ware hat ihre Lieferung (wirtschaft.js: bestellt = Menge, beim Liefern 0 – zweiter Prüfer, Befund 2)
+      { const offen = new Map(); for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4) return false; const k = e[1] + '#' + e[2]; if (offen.has(k)) return false; offen.set(k, e[3]); }
+        for (const l of d.laeden) for (let i = 0; i < l.ware.length; i++) { const m = offen.get(l.id + '#' + i); if (l.ware[i].bestellt ? m !== l.ware[i].bestellt : m !== undefined) return false; } }
       let vor = -Infinity; for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4 || !Number.isInteger(e[0]) || e[0] < vor || !W.laeden.has(e[1]) || !(ganz(e[2]) && e[2] < W.laeden.get(e[1]).ware.length) || !(ganz(e[3]) && e[3] > 0)) return false; vor = e[0]; }
       return true;
     }
     _sg_betriebe(d, S) {
-      const Be = this.T.Be; if (!Be || !d || !Array.isArray(d.S) || !(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      const Be = this.T.Be; if (!Be || !d || !Array.isArray(d.S) || !(Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG))) return false;
       const SS = [...Be.S.values()]; if (d.S.length !== SS.length) return false;
       const ben = this.T.Wi ? new Set(this.T.Wi.benannte.map(B => B.id)) : new Set(), mm = Math.floor(S.t / 60), heute = Math.floor(S.t / TAG);
       for (let i = 0; i < SS.length; i++) {
@@ -368,7 +381,7 @@
     }
     _sg_leute(d, S) {
       const N = this.T.N2; if (!N || !d || !Array.isArray(d.geruecht) || !Array.isArray(d.weitersagen) || !Array.isArray(d.personen)) return false;
-      if (!(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      if (!(Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG))) return false;
       const gmax = N.R.geruecht.max, egr = N.R.erinnerung.grenze;
       if (d.geruecht.length !== N.geruecht.length || !d.geruecht.every(g => zahl(g) && g >= 0 && g <= gmax)) return false;
       if (!d.weitersagen.every(x => Array.isArray(x) && x.length === 3 && N.pers.has(x[0]) && zahl(x[1]) && typeof x[2] === 'string')) return false;
@@ -378,7 +391,8 @@
         if (!(zahl(r.mag) && Math.abs(r.mag) <= egr) || !zeit(r.t_mag, S.t) || typeof r.kennt !== 'boolean' || typeof r.hoerensagen !== 'boolean' || !zahl(r.schweigt_bis) || !Number.isInteger(r.gruss_tag) || !zahl(r.leer_bis)) return false;
         if (!(r.letzter === null || (r.letzter && typeof r.letzter.art === 'string' && zeit(r.letzter.t, S.t) && Number.isInteger(r.letzter.viertel)))) return false;
         if (!Array.isArray(r.bezeugt) || !r.bezeugt.every(b => b && typeof b.art === 'string' && zeit(b.t, S.t))) return false;
-        if (!(r.profil === null || (typeof r.profil === 'object' && !Array.isArray(r.profil)))) return false;
+        // Profil wie NPC I es anlegt (npc.js profil: gruppe, frau, alter, angst, jaehzorn, gesetz 0–100 – zweiter Prüfer, Befund 6)
+        if (!(r.profil === null || profil_gut(r.profil))) return false;
       }
       return true;
     }
@@ -390,12 +404,13 @@
       for (const x of d.offen) {
         if (!Array.isArray(x) || x.length !== 2 || typeof x[0] !== 'string' || da.has(x[0]) || !(ids.has(x[0]) || sperr(x[0]))) return false; da.add(x[0]);
         const o = x[1]; if (!o || !Number.isInteger(o.tag) || !zeit(o.seit, S.t) || !ganz(o.pf) || !Array.isArray(o.rest)) return false;
-        if (!o.rest.every(s => s && (s.art === 'kram' || s.art === 'tontraeger') && ganz(s.wert_pf))) return false;
+        // ein Tonträger trägt seine Nummer der Sammlung (fund.js; sonst kommt „undefined“ in die Sammlung – zweiter Prüfer, Befund 5)
+        if (!o.rest.every(s => s && (s.art === 'kram' || (s.art === 'tontraeger' && Number.isInteger(s.nr) && s.nr >= 1 && s.nr <= Fd.R.ton_nr)) && ganz(s.wert_pf))) return false;
       }
       return true;
     }
     _sg_kleinkram(d, S) {
-      const Kk = this.T.Kk; if (!Kk || !d || !Array.isArray(d.stellen) || d.stellen.length !== Kk.stellen.length || !(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      const Kk = this.T.Kk; if (!Kk || !d || !Array.isArray(d.stellen) || d.stellen.length !== Kk.stellen.length || !(Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)) || !ganz(d.lied_nr)) return false;
       return d.stellen.every((x, i) => Array.isArray(x) && x.length === 2 && x[0] === Kk.stellen[i].id && ganz(x[1]) && x[1] <= Kk.R.liegen_max);
     }
     _sg_ware(d, S) {
@@ -410,7 +425,7 @@
       if (d.tag === null) return d.H.length === 0;
       if (d.tag !== Math.floor(S.t / TAG)) return false; const da = new Set();
       for (const x of d.H) {
-        if (!Array.isArray(x) || x.length !== 3 || !Fm.platz.has(x[0]) || da.has(x[0]) || !ganz(x[1]) || !Array.isArray(x[2])) return false; da.add(x[0]);
+        if (!Array.isArray(x) || x.length !== 3 || !Fm.platz.has(x[0]) || da.has(x[0]) || !ganz(x[1]) || x[1] > Fm.R.geduld || !Array.isArray(x[2])) return false; da.add(x[0]);
         const h = this._fm_neu(Fm.platz.get(x[0]), d.tag); if (x[2].length !== h.waren.length) return false;
         for (let i = 0; i < x[2].length; i++) { const w = x[2][i], s = h.waren[i]; if (!Array.isArray(w) || w.length !== 2 || !ganz(w[0]) || w[0] < s.unter_pf || w[0] > s.preis_pf || typeof w[1] !== 'boolean') return false; }
       }
@@ -424,12 +439,17 @@
         const soll = L.auf && !(b && b.stand === 'leer') ? 1 : 0; if (l.auf !== soll) return false;
       }
       if (Z.betriebe && S.teile.betriebe) for (const id of S.teile.betriebe.eigen) { const b = Z.betriebe.S.find(x => x.id === id); if (!b || b.stand !== 'offen') return false; }
+      // ein leerer Laden hat keine Plätze, Kosten, Angestellten und kein Schutzgeld (betriebe.js pleite – zweiter Prüfer, Befund 4)
+      if (Z.betriebe && Z.wirtschaft) for (const b of Z.betriebe.S) { if (b.stand !== 'leer') continue; const l = Z.wirtschaft.laeden.find(x => x.id === b.id);
+        if (!l || l.ap || l.miete_pf || l.fix_pf || l.benannte.length) return false; if (S.teile.betriebe && S.teile.betriebe.schutz.some(x => x[0] === b.id)) return false; }
+      // der Markt-Topf trägt genau die Nachfrage der Läden (wirtschaft.js pruefe markt_abweichung – zweiter Prüfer, Befund 3)
+      if (Z.wirtschaft && Z.geld) { const m = Z.geld.toepfe.find(x => x[0] === W.markt.id); let nf = 0; for (const l of Z.wirtschaft.laeden) nf += l.nachfrage; if (!m || m[1] + m[2] !== nf) return false; }
       return !!Be || !Z.betriebe;
     }
     // ----- schreiben -----
     _ss_geld(d) {
       const G = this.T.G;
-      for (const [id, s, w] of d.toepfe) { const t = G.stand(id);
+      for (const [id, s, w] of d.toepfe) { const t = G.stand(id) || G.topf(id, 'kasse', id.slice(6));
         if (t.s > s) G.vernichte(id, t.s - s, 'entwickler', { wie: 'nur_sauber' });
         if (t.w > w) G.vernichte(id, t.w - w, 'entwickler', { wie: 'nur_schwarz' });
         if (s > t.s) G.schoepfe(id, s - t.s, 's', 'start');
@@ -459,7 +479,7 @@
         r.gruss_tag = p.gruss_tag; r.bezeugt = c(p.bezeugt); r.leer_bis = p.leer_bis; r.profil = c(p.profil); }
     }
     _ss_fund(d) { this.T.Fd.offen = new Map(d.offen.map(([id, o]) => [id, JSON.parse(JSON.stringify(o))])); }
-    _ss_kleinkram(d) { const Kk = this.T.Kk; Kk.tag = d.tag; d.stellen.forEach((x, i) => { Kk.stellen[i].n = x[1]; }); }
+    _ss_kleinkram(d) { const Kk = this.T.Kk; Kk.tag = d.tag; Kk.lied_nr = d.lied_nr; d.stellen.forEach((x, i) => { Kk.stellen[i].n = x[1]; }); }
     _ss_ware(d) { const Wa = this.T.Wa; for (const [k, t] of d.gefragt) Wa.gefragt.set(k, t); }
     _ss_flohmarkt(d) {
       const Fm = this.T.Fm; if (d.tag === null) return;

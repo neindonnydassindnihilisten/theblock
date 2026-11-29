@@ -455,6 +455,8 @@
     const fahrt = (f, k) => ({ get fahrt() { const x = f && f(); return x && x[k] ? x[k].fahrt : null; } });
     const T = { W, G: gd.g, Wi: wi.w, Be: be ? be.b : null, Im: A.a5 ? A.a5.im : null, La: A.a6b ? A.a6b.la : null, Au: A.a4 ? A.a4.au : null, Wa: A.a6 ? A.a6.wa : null, Fd: A.a8 ? A.a8.fd : null,
       Kk: A.a3 ? A.a3.kk : null, Ar: A.a2 ? A.a2.ar : null, Tf: A.a9 ? A.a9.tf : null, Fm: A.a8b ? A.a8b.fm : null, Su: A.a10 ? A.a10.su : null, Ra: A.a10b ? A.a10b.ra : null, Q, P: pz ? pz.P : null,
+      // Lauf 15 (A11b): Leute II für die Erinnerung je Viertel und die festen Personen
+      N2: window.__npc2 && window.__npc2() ? window.__npc2().n2 : null,
       get auto() { return typeof imAuto !== 'undefined' && imAuto ? imAuto : null; }, MB: fahrt(window.__mitfahren, 'M'), MT: fahrt(window.__strassenbahn, 'M'), TX: fahrt(window.__taxi, 'T') };
     const sp = new SPK.Spielstand({ T, saat: W.saat ?? 1 });
     const G11 = gruppe('Ausbau A11 (Probe): Speichern und Laden'); let m11 = '';
@@ -466,6 +468,9 @@
     const uhr = t => { const d = Math.floor(t / 86400), m = Math.floor((t % 86400) / 60); return 'Tag ' + d + ', ' + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
     const text11 = () => { const z = ['[Spielstand – Platzhalter]'], S = gelesen(), k = sp.kann();
       z.push(S ? 'gespeichert: ' + uhr(S.t) + ' · ' + (S.teile.immobilien ? S.teile.immobilien.wohnungen.length : 0) + ' Wohnung(en), Ruf ' + (S.teile.aufstieg ? S.teile.aufstieg.ruf : 0) : 'noch kein Spielstand');
+      // Teil b: was von der Stadt im Stand ist (Läden leer, Kassen zusammen)
+      if (S && S.stadt && S.stadt.betriebe && S.stadt.geld) { const leer = S.stadt.betriebe.S.filter(x => x.stand === 'leer').length; let k_ = 0; for (const t of S.stadt.geld.toepfe) if (t[0].startsWith('kasse:')) k_ += t[1] + t[2];
+        z.push('Stadt im Stand: ' + leer + ' Läden leer, Kassen zusammen ' + (k_ / 100).toFixed(2) + ' DM'); }
       z.push(k.ok ? 'hier kannst du speichern' : 'speichern: ' + (GRUND[k.grund] || k.grund)); if (m11) z.push(m11); return z.join('\n'); };
     const zeichne11 = () => { zl.style.display = 'block'; zl.textContent = text11(); };
     const speichern = o => { const r = sp.speichere(o); if (!r.ok) { m11 = 'Speichern: ' + (GRUND[r.grund] || r.grund); return zeichne11(); }
@@ -480,7 +485,7 @@
       const stelle = (n = 0) => { if (window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; } else if (n < 100) setTimeout(() => stelle(n + 1), 100); }; if (r.ok) stelle();
       m11 = 'Laden: ' + (r.ok ? 'geladen (' + uhr(S.t) + ')' : GRUND[r.grund] || r.grund); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     setInterval(zeichne11, 500); window.__ausbauA11Zeichne = zeichne11;
-    A.pakete.push('A11a');
+    A.pakete.push('A11a', 'A11b');
     A.a11 = { sp, T, W, zettel: () => text11(), meldung: () => m11 };
   }
   window.__ausbauA = () => A;

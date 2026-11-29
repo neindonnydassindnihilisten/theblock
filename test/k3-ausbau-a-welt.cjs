@@ -469,6 +469,13 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da11 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da11 || !da11.includes('A11a')) f.push('Ausbau A11a fehlt in der Seite (window.__ausbauA, Paket A11a)');
     else { const n11 = 'Test: A11 – Speichern in der eigenen Wohnung, Laden', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n11);
+      // Lauf 15, Paket A11b: am Kiosk des Sprungpunkts „Pleite erzwingen“ (Knopf der Betriebe, Laden vor dir); er muss nach dem Laden weiter leer sein
+      const n11b = 'Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden', pb = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n11b);
+      let r11b = null; if (!da11.includes('A11b') || !pb || pb[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11b);
+      else { r11b = await p.evaluate(([i, kPleite]) => { const b = window.__betriebe().b, aus = {}; __sprung(i); __schritt(0.05, 30); const m = /\((L\d+), Kiosk\)/.exec(D.orte[i].soll); aus.id = m ? m[1] : null;
+          const s = aus.id && b.S.get(aus.id); aus.vor = s ? s.stand : null; if (!s) return aus; eval(kPleite); __schritt(0.05, 5); aus.nach = s.stand; aus.ben = s.L.benannte.length; aus.orig = s.orig ? s.orig.benannte.length : -1; return aus; }, [pb[0], knopf('Pleite erzwingen')]);
+        console.log('A11b vor dem Speichern:', JSON.stringify(r11b));
+        if (!r11b.id || r11b.vor !== 'offen' || r11b.nach !== 'leer' || r11b.ben !== 0) { f.push('A11b Pleite am Kiosk des Sprungpunkts: ' + JSON.stringify(r11b)); r11b = null; } }
       if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11);
       else { const r = await p.evaluate(([i, kKonto, kKauf, kSpeichern]) => { const A = window.__ausbauA(), sp = A.a11.sp, im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); const X = im.hier(); aus.hier = X && X.id; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' (');
@@ -476,6 +483,8 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           // was noch läuft, hält das Speichern auf (Abschnitte davor): nur ansehen und melden, nicht verstellen
           aus.kann = sp.kann(); const t0 = W.uhr.t; eval(kSpeichern); aus.meldung = A.a11.meldung(); aus.dt = W.uhr.t - t0;
           let S = null; try { S = JSON.parse(localStorage.getItem('theblock-probe-a-spielstand')); } catch (e) {} aus.S = S ? { t: S.t, ort: S.ort, n: S.teile.immobilien.wohnungen.length } : null;
+          // Teil b: Stadt im Stand (Läden leer), Größe des Stands, Zettel
+          aus.leer = S && S.stadt && S.stadt.betriebe ? S.stadt.betriebe.S.filter(x => x.stand === 'leer').map(x => x.id).sort() : null; aus.kb = S ? Math.round(JSON.stringify(S).length / 1024) : 0; aus.zettel = A.a11.zettel();
           const st = id => { const q = g.stand(id); return q ? [q.s, q.w] : null; }; aus.bar = st('sp:bar'); aus.konto = st('sp:konto'); aus.fach = st(im.fach(X.id)); aus.wohnung = X.id; return aus; },
           [pl[0], knopf('2 Mio. DM sauber aufs Konto (Entwickler)'), knopf('Wohnung kaufen'), knopf('Speichern (eigene Wohnung)')]);
         console.log('A11a vor dem Laden:', JSON.stringify(r));
@@ -485,15 +494,19 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           // „Laden (Seite neu)“: die Seite lädt neu (#laden), danach steht der Spielstand in der frischen Stadt
           await Promise.all([p.waitForEvent('load', { timeout: 150000 }).catch(() => null), p.evaluate(k => { setTimeout(() => eval(k), 50); }, knopf('Laden (Seite neu)'))]);
           try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 150000 }); } catch (e) { f.push('A11a: lädt nach dem Neuladen nicht in 150 s'); }
-          const q = await p.evaluate(([id]) => { const A = window.__ausbauA && window.__ausbauA(); if (!A || !A.a11) return null; const im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
+          const q = await p.evaluate(([id, kid]) => { const A = window.__ausbauA && window.__ausbauA(); if (!A || !A.a11) return null; const im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
             __schritt(0.05, 10); const st = k => { const x = g.stand(k); return x ? [x.s, x.w] : null; };
             aus.meldung = A.a11.meldung(); aus.eigen = im.eigen(id); aus.w3 = wa.tasche.w3; aus.t = W.uhr.t; aus.bar = st('sp:bar'); aus.konto = st('sp:konto'); aus.fach = st(im.fach(id));
-            aus.sp = window.__sp ? [window.__sp.x, window.__sp.z] : null; aus.hash = location.hash; aus.geld = g.pruefe(); return aus; }, [r.wohnung]);
+            aus.sp = window.__sp ? [window.__sp.x, window.__sp.z] : null; aus.hash = location.hash; aus.geld = g.pruefe();
+            // Teil b: leere Läden wie gespeichert, der Kiosk ohne Öffnungszeiten und Angestellte
+            const b = window.__betriebe().b; aus.leer = [...b.S.values()].filter(x => x.stand === 'leer').map(x => x.id).sort(); const k = kid && b.S.get(kid); aus.kiosk = k ? [k.stand, k.L.auf === null, k.L.benannte.length, k.pleiten] : null; return aus; }, [r.wohnung, r11b ? r11b.id : null]);
           console.log('A11a nach dem Laden:', JSON.stringify(q));
           if (!q) f.push('A11a: nach dem Neuladen keine Seite');
           else if (!/^Laden: geladen/.test(q.meldung || '') || !q.eigen || q.w3 !== r.w3 || JSON.stringify(q.konto) !== JSON.stringify(r.konto) || JSON.stringify(q.bar) !== JSON.stringify(r.bar) || JSON.stringify(q.fach) !== JSON.stringify(r.fach)) f.push('A11a Laden: ' + JSON.stringify(q));
           else if (!(q.t >= r.S.t && q.t < r.S.t + 600) || !q.sp || Math.hypot(q.sp[0] - r.S.ort.x, q.sp[1] - r.S.ort.y) > 3 || q.hash === '#laden') f.push('A11a Uhr und Ort: ' + JSON.stringify(q));
-          else if (Object.values(q.geld).some(v => v)) f.push('A11a Prüfung Geld: ' + JSON.stringify(q)); } } }
+          else if (Object.values(q.geld).some(v => v)) f.push('A11a Prüfung Geld: ' + JSON.stringify(q));
+          else if (r11b && (!r.leer || !r.leer.includes(r11b.id) || JSON.stringify(q.leer) !== JSON.stringify(r.leer) || !q.kiosk || q.kiosk[0] !== 'leer' || !q.kiosk[1] || q.kiosk[2] !== 0 || q.kiosk[3] < 1 || !/Stadt im Stand: \d+ Läden leer/.test(r.zettel || ''))) f.push('A11b nach dem Laden: ' + JSON.stringify({ vor: r.leer, nach: q.leer, kiosk: q.kiosk, zettel: r.zettel }));
+          else if (r.kb > 4000) f.push('A11b: Spielstand ' + r.kb + ' KB (Speicher des Browsers meist 5 MB)'); } } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);

@@ -51,14 +51,16 @@ function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔
   if (MUT && !ok) { console.log('ROT: ' + name.split(' ')[0]); console.log('ERGEBNIS: ' + erg.filter(e => e.ok).length + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); } }
 log('=== Prüfung Speichern: Stadt-Zahlen A11b (test/k3-stadtstand.cjs) ===');
 const SAAT = 7, START = TAG + 11 * H;
-function welt(o = {}) { const T = GS.baue(M, neueD(), { saat: o.saat ?? SAAT, start: o.start ?? START, nur: o.nur }); T.W.spieler = { x: 0, y: 0, blick: 0, tempo: 0 }; return T; }
+// Verkehr und Läufer gedünnt (dichte, leute 0,3): die Stadt-Zahlen hängen nicht an der Zahl der Autos und Läufer, die Prüfung wird schneller (Gegenproben)
+function welt(o = {}) { const T = GS.baue(M, neueD(), { saat: o.saat ?? SAAT, start: o.start ?? START, nur: o.nur, dichte: 0.3, leute: 0.3 }); T.W.spieler = { x: 0, y: 0, blick: 0, tempo: 0 }; return T; }
 const ok = r => !!(r && r.ok);
 const kopie = o => JSON.parse(JSON.stringify(o));
 const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const an = (T, x, y) => { T.W.spieler.x = x; T.W.spieler.y = y; };
 const schritt = (T, n = 1) => { for (let i = 0; i < n; i++) T.W.schritt(); };
 const ladeSicher = (B, S) => { try { return B.Sp.lade(S); } catch (e) { return { ok: false, grund: 'ABSTURZ ' + e.message.split('\n')[0] }; } };
-const pruefe0 = (T, f, wo) => { for (const [n, K] of [['geld', T.G], ['immobilien', T.Im], ['ware', T.Wa], ['fund', T.Fd]]) { if (!K || !K.pruefe) continue; const p = K.pruefe(); if (Object.values(p).some(v => v)) f.push(wo + ': ' + n + '.pruefe ' + JSON.stringify(p)); } };
+// alle Kerne, deren Stand gespeichert wird (zweiter Prüfer, Befund 14)
+const pruefe0 = (T, f, wo) => { for (const [n, K] of [['geld', T.G], ['wirtschaft', T.Wi], ['betriebe', T.Be], ['immobilien', T.Im], ['ware', T.Wa], ['fund', T.Fd], ['flohmarkt', T.Fm], ['kleinkram', T.Kk], ['npc2', T.N2], ['arbeit', T.Ar]]) { if (!K || !K.pruefe) continue; const p = K.pruefe(); if (Object.values(p).some(v => v)) f.push(wo + ': ' + n + '.pruefe ' + JSON.stringify(p)); } };
 const nimm = (o, k) => { const r = {}; for (const x of k) r[x] = o[x]; return r; };
 // ---------- die Stadt, wie die Prüfung sie liest (eigene Lese-Funktion, direkt an den Kernen) ----------
 function stadtZahlen(T) {
@@ -72,9 +74,11 @@ function stadtZahlen(T) {
   if (T.N2) { const N = T.N2; r.geruecht = N.geruecht.slice(); r.n2_tag = N.tag; r.weitersagen = N.weitersagen.map(x => x.slice());
     r.personen = [...N.ben.values()].filter(p => !p.neu && N.pers.has(p.id)).map(p => [p.id, nimm(p, SOLL.person)]).sort((a, b) => (a[0] < b[0] ? -1 : 1)); }
   if (T.Fd) r.fund = [...T.Fd.offen.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
-  if (T.Kk) { r.kk_tag = T.Kk.tag; r.flaschen = T.Kk.stellen.map(q => [q.id, q.n]); }
-  if (T.Wa) r.gefragt = [...T.Wa.gefragt.entries()].filter(([k]) => T.N2 && T.N2.pers.has(k)).sort();
-  if (T.Fm) { r.fm_tag = T.Fm.H_tag; r.haendler = [...T.Fm.H.entries()].map(([id, h]) => [id, h.abgelehnt, h.waren.map(s => [s.preis_pf, s.weg])]).sort((a, b) => (a[0] < b[0] ? -1 : 1)); }
+  if (T.Kk) { r.kk_tag = T.Kk.tag; r.lied_nr = T.Kk.lied_nr; r.flaschen = T.Kk.stellen.map(q => [q.id, q.n]); }
+  const heute = Math.floor(T.W.uhr.t / TAG);
+  // gefragt zählt nur heute, Händler gelten nur an ihrem Tag (ware.js, flohmarkt.js: am nächsten Tag neu)
+  if (T.Wa) r.gefragt = [...T.Wa.gefragt.entries()].filter(([k, t]) => T.N2 && T.N2.pers.has(k) && t === heute).sort();
+  if (T.Fm) { const da = T.Fm.H_tag === heute; r.fm_tag = da ? T.Fm.H_tag : null; r.haendler = [...(da ? T.Fm.H : new Map()).entries()].map(([id, h]) => [id, h.abgelehnt, h.waren.map(s => [s.preis_pf, s.weg])]).sort((a, b) => (a[0] < b[0] ? -1 : 1)); }
   return r;
 }
 // Unterschiede zweier Lesungen, Teil für Teil (zeigt den ersten anderen Eintrag)
@@ -106,21 +110,27 @@ function inBewegung(T, f, o = {}) {
   if (T.Fm) { const st = T.Fm.staende().find(s => s.auf); if (!st) f.push('Fall leer: Flohmarkt zu'); else { an(T, st.x, st.y); const A = T.Fm.angebot(st.id); if (!A || !A.length) f.push('Fall leer: Stand leer');
     else { T.Fm.biete(st.id, 0, Math.max(50, Math.round(A[0].preis_pf * 0.6 / 50) * 50)); if (A.length > 1) T.Fm.kaufe(st.id, A.length - 1); if (!T.Fm.H.size) f.push('Fall leer: kein Händler'); } } }
   // Leute II: Erinnerung einer festen Person, Gerücht in zwei Vierteln, ein Vorfall mit Weitersagen, Schweigen in der Akte, Gruß, bezeugt, leer, Profil (gültige Werte über die Kerne)
+  // Leute II: zwei feste Personen mit Vorfällen der Arten des Kerns (npc2.js: beraubt, bedroht, Ereignis-Arten), Schweigen, Gruß, bezeugt, leer, Profil eines echten Läufers (NPC I);
+  // das Gerücht zweier Viertel direkt gesetzt (gültige Werte 0–100) – zweiter Prüfer, Befund 17
   if (T.N2) { const N = T.N2, ids = [...N.pers.keys()].sort(); const r1 = N.rec(ids[3]), r2 = N.rec(ids[40]);
-    N.vorfall(r1, 'raub_passant', -30, 2, true); N.vorfall(r2, 'gruss', 4, 5, false); r2.kennt = true; r2.gruss_tag = T.W.uhr.tag; N.stumm(-1, r1, 3); r1.bezeugt.push({ art: 'bedrohung', t: T.W.uhr.t, opfer: true }); r1.leer_bis = (T.W.uhr.tag + 1) * TAG;
-    r2.profil = { platzhalter: 1, angst: 0.4 }; r2.hoerensagen = true; N.geruecht[1] = 37.5; N.geruecht[4] = 12; if (!N.weitersagen.length) f.push('Fall leer: kein Weitersagen (Freunde)');
+    N.vorfall(r1, 'beraubt', -30, 2, true); N.vorfall(r2, 'ueberfall_laden', -4, 5, false); r2.kennt = true; r2.gruss_tag = T.W.uhr.tag; N.stumm(-1, r1, 3); r1.bezeugt.push({ art: 'bedrohung', t: T.W.uhr.t, opfer: true }); r1.leer_bis = (T.W.uhr.tag + 1) * TAG;
+    const m = T.F && T.F.leute[0]; if (!m) f.push('Fall leer: kein Läufer für ein Profil'); else r2.profil = JSON.parse(JSON.stringify(N.N.profil(m)));
+    r2.hoerensagen = true; N.geruecht[1] = 37.5; N.geruecht[4] = 12; if (!N.weitersagen.length) f.push('Fall leer: kein Weitersagen (Freunde)');
     if (T.Wa) { T.Wa.gefragt.set(ids[3], T.W.uhr.tag); T.Wa.gefragt.set('n77', T.W.uhr.tag); } }
+  // Schutzgeld an einem Einzel-Laden (Teil des Spielers, Betriebe) und – nur mit Arbeit – eine Stelle an einem Laden, der schon einmal pleite war (zweiter Prüfer, Befunde 1 und 15)
+  let SG = null; if (o.mehr) { for (const l of LAEDEN) { if ([PL && PL.id, UE].includes(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.schutzgeld_fordern(l.id))) { SG = l.id; break; } } if (!SG) f.push('Fall leer: Schutzgeld'); }
+  let AR = null; if (o.mehr && T.Ar) { for (const l of LAEDEN.filter(l => l.art === 'kiosk')) { const s = T.Be.S.get(l.id); if ([PL && PL.id, UE, SG].includes(l.id) || !s || s.stand !== 'offen') continue; const p0 = s.pleiten; s.pleiten = 1; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Ar.annehmen(l.id))) { AR = l.id; break; } s.pleiten = p0; } if (!AR) f.push('Fall leer: Stelle'); }
   schritt(T, 30);
   if (!T.Wi.lieferungen.length) f.push('Fall leer: keine offene Lieferung');
   an(T, 0, 0); if (T.Q) T.Q.drin = null;
-  return { PL: PL && PL.id, UE };
+  return { PL: PL && PL.id, UE, SG, AR };
 }
 let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
 // ---------- ST1 Hin und zurück (Gesamtwelt) ----------
 {
   const f = []; let beleg = '';
   try {
-    const T = welt(); const x = inBewegung(T, f);
+    const T = welt(); const x = inBewegung(T, f, { mehr: true });
     const r = T.Sp.speichere({ entwickler: true }); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
     else { const S = r.stand; S0 = S; A0 = { T, z: stadtZahlen(T), summe: summe(T), x };
       if (!S.stadt || typeof S.stadt !== 'object') f.push('kein Block stadt im Spielstand'); else for (const k of SOLL.stadt) if (!(k in S.stadt) || S.stadt[k] === null) f.push('Stadt-Teil fehlt: ' + k);
@@ -133,8 +143,12 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
         if (!sU || !(sU.vorsichtig_bis >= 0)) f.push('Überfall in B nicht da');
         if (!(A0.z.personen && A0.z.personen.length >= 2) || !(A0.z.geruecht[1] > 0)) f.push('Fall: Erinnerung leer');
         if (!(A0.z.fund.length && A0.z.flaschen.some(q => q[1] === 0) && A0.z.haendler.length && A0.z.gefragt.length === 1)) f.push('Fall: Fund/Flaschen/Händler/gefragt leer');
+        if (!gleich(B.Be.S.get(x.SG).schutz, T.Be.S.get(x.SG).schutz) || !B.Be.S.get(x.SG).schutz) f.push('Schutzgeld in B anders');
+        if (!B.Ar.stelle || B.Ar.stelle.id !== x.AR || B.Be.S.get(x.AR).pleiten !== 1) f.push('Stelle in B vor dem Lauf: ' + JSON.stringify(B.Ar.stelle));
         // B läuft weiter: eine Spielstunde ohne Absturz, Prüfungen 0
         B.W.laufe(H); pruefe0(B, f, 'B'); pruefe0(T, f, 'A');
+        // die Stelle läuft nach dem Laden weiter (eine gespeicherte Pleite des Ladens ist keine neue – zweiter Prüfer, Befund 1)
+        if (!B.Ar.stelle || B.Ar.stelle.id !== x.AR) f.push('Stelle der Arbeit nach dem Laden weg (' + x.AR + ', zuletzt ' + JSON.stringify(B.Ar.zuletzt) + ')');
         beleg = 'Stadt gleich: ' + A0.z.toepfe.length + ' Töpfe, ' + A0.z.laeden.length + ' Läden (Pleite ' + x.PL + ', Überfall ' + x.UE + '), ' + A0.z.haeuser.length + ' Häuser, ' + A0.z.benannte.length + ' Benannte, ' +
           A0.z.wi.lieferungen.length + ' Lieferungen, ' + A0.z.personen.length + ' Personen, Gerücht, ' + A0.z.fund.length + ' Tonnen, Flaschen, ' + A0.z.haendler.length + ' Händler; Geld der Welt gleich (' + (A0.summe / 100).toFixed(2) + ' DM)'; } }
   } catch (e) { f.push('ABSTURZ der Prüfung: ' + String(e && e.message || e).split('\n')[0]); }
@@ -145,7 +159,9 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
   const f = []; let beleg = '';
   try {
     const nur = SOLL.gleichlauf_nur, A = welt({ nur }); const x = inBewegung(A, f);
-    const r = A.Sp.speichere({ entwickler: true }); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
+    // bis 19:30 warten: die 6 Stunden beim Speichern gehen über Mitternacht (Händler vom Vortag, neue Flaschen, Tageswechsel – zweiter Prüfer, Befund 16)
+    { const t = A.W.uhr.t, z = Math.floor(t / TAG) * TAG + 19.5 * H; A.W.laufe(Math.max(0, z - t)); }
+    const tag0 = Math.floor(A.W.uhr.t / TAG), r = A.Sp.speichere({ entwickler: true }); if (ok(r) && Math.floor(r.stand.t / TAG) !== tag0 + 1) f.push('Fall: Speichern ging nicht über Mitternacht'); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
     else { const S = r.stand, B = welt({ nur, start: S.t }), L = ladeSicher(B, kopie(S)); if (!ok(L)) f.push('Laden: ' + JSON.stringify(L));
       else { an(B, A.W.spieler.x, A.W.spieler.y); vergleiche(stadtZahlen(A), stadtZahlen(B), 'gleich nach dem Laden', f);
         // beide Welten laufen dieselbe Zeit in Abschnitten; nach jedem Abschnitt wird verglichen (der erste Unterschied zeigt das vergessene Feld)
@@ -236,9 +252,50 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
       nein('Flohmarkt: Preis unter der Grenze', z => { z.flohmarkt.H[0][2][0][0] = 0; }, 'kaputt:stadt.flohmarkt');
       nein('Flohmarkt: unbekannter Stand', z => { z.flohmarkt.H[0][0] = 'X99'; }, 'kaputt:stadt.flohmarkt');
       nein('Flohmarkt: Tag des Händlers anders als der Spieltag', z => { z.flohmarkt.tag = Math.floor(S0.t / TAG) - 1; }, 'kaputt:stadt.flohmarkt');
+      // Fassung 4: Fälle nach dem zweiten Prüfer (Befunde 2–8, Varianten V1–V17)
+      const heute = Math.floor(S0.t / TAG), mm = Math.floor(S0.t / 60), mon = Math.floor(heute / 30), mitW = z => z.wirtschaft.laeden.find(l => l.ware.some(x => x.bestellt > 0));
+      nein('Geld: Kasse eines Ladens, den es nicht gibt', z => { z.geld.toepfe.push(['kasse:L999X', 100, 0]); }, 'kaputt:stadt.geld');
+      nein('Geld: Monat leer', z => { z.geld.monat = null; }, 'kaputt:stadt.geld');
+      nein('Wirtschaft: Tag des Ladens nach dem Spielstand', z => { lad(z).tag = heute + 1; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Monat des Ladens nach dem Spielstand', z => { lad(z).mon = mon + 1; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Kennung eines Hauses', z => { z.wirtschaft.haeuser[3][0] = 'G_X'; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Kennung eines Benannten', z => { const b = z.wirtschaft.benannte.find(b => !b.arbeit); b.id = 'P_X'; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Liefermenge 0', z => { const e = z.wirtschaft.lieferungen[0]; e[3] = 0; z.wirtschaft.laeden.find(l => l.id === e[1]).ware[e[2]].bestellt = 0; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Monat nach dem Spielstand', z => { z.wirtschaft.monat = mon + 1; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Minute leer', z => { z.wirtschaft.minute = null; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Lieferung ohne Bestellung', z => { const e = z.wirtschaft.lieferungen[0]; z.wirtschaft.laeden.find(l => l.id === e[1]).ware[e[2]].bestellt = 0; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Bestellung ohne Lieferung', z => { const e = z.wirtschaft.lieferungen.shift(); if (!e) return false; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Lieferung mit anderer Menge', z => { z.wirtschaft.lieferungen[0][3] += 1; }, 'kaputt:stadt.wirtschaft');
+      nein('Wirtschaft: Lieferung doppelt', z => { z.wirtschaft.lieferungen.push(z.wirtschaft.lieferungen[z.wirtschaft.lieferungen.length - 1].slice()); }, 'kaputt:stadt.wirtschaft');
+      nein('Quer: Markt-Topf ungleich Nachfrage', z => { lad(z).nachfrage += 100; }, 'kaputt:stadt');
+      nein('Quer: leerer Laden mit Plätzen', z => { lad(z, A0.x.PL).ap = 2; }, 'kaputt:stadt');
+      nein('Quer: leerer Laden mit Kosten', z => { lad(z, A0.x.PL).fix_pf = 100; }, 'kaputt:stadt');
+      nein('Quer: leerer Laden mit Schutzgeld', (z, J) => { J.teile.betriebe.schutz.push([A0.x.PL, { woche_pf: 25000, offen_pf: 0, seit: heute }]); J.teile.betriebe.schutz.sort((a, b) => (a[0] < b[0] ? -1 : 1)); }, 'kaputt:');
+      nein('Betriebe: Überfall nach dem Spielstand', z => { bet(z, A0.x.UE).ueberfall_mm = mm + 10; }, 'kaputt:stadt.betriebe');
+      nein('Betriebe: offen mit Zustand vor der Pleite', z => { bet(z, A0.x.UE).orig = kopie(bet(z, A0.x.PL).orig); }, 'kaputt:stadt.betriebe');
+      nein('Betriebe: Tag nach dem Spielstand', z => { z.betriebe.tag = heute + 1; }, 'kaputt:stadt.betriebe');
+      nein('Betriebe: Tag leer', z => { z.betriebe.tag = null; }, 'kaputt:stadt.betriebe');
+      nein('Betriebe: Plätze vor der Pleite negativ', z => { bet(z, A0.x.PL).orig.ap = -1; }, 'kaputt:stadt.betriebe');
+      nein('Leute: Tag nach dem Spielstand', z => { z.leute.tag = heute + 1; }, 'kaputt:stadt.leute');
+      nein('Leute: Tag leer', z => { z.leute.tag = null; }, 'kaputt:stadt.leute');
+      nein('Leute: kennt keine Wahrheit', z => { z.leute.personen[0].kennt = 'ja'; }, 'kaputt:stadt.leute');
+      nein('Leute: Hörensagen keine Wahrheit', z => { z.leute.personen[0].hoerensagen = 1; }, 'kaputt:stadt.leute');
+      nein('Leute: letzter Vorfall nach dem Spielstand', z => { const p = z.leute.personen.find(p => p.letzter); p.letzter.t = S0.t + 100; }, 'kaputt:stadt.leute');
+      nein('Leute: Profil ohne Angst', z => { const p = z.leute.personen.find(p => p.profil); delete p.profil.angst; }, 'kaputt:stadt.leute');
+      nein('Leute: Profil Angst über 100', z => { const p = z.leute.personen.find(p => p.profil); p.profil.angst = 140; }, 'kaputt:stadt.leute');
+      nein('Fund: Sperrmüll an einem Haus, das es nicht gibt', z => { z.fund.offen.push(['SX_X_' + heute, kopie(z.fund.offen[0][1])]); }, 'kaputt:stadt.fund');
+      nein('Fund: Tonne doppelt', z => { z.fund.offen.push(kopie(z.fund.offen[0])); }, 'kaputt:stadt.fund');
+      nein('Fund: Tonträger ohne Nummer', z => { z.fund.offen[0][1].rest.push({ art: 'tontraeger', wert_pf: 200 }); }, 'kaputt:stadt.fund');
+      nein('Kleinkram: Tag nach dem Spielstand', z => { z.kleinkram.tag = heute + 1; }, 'kaputt:stadt.kleinkram');
+      nein('Kleinkram: Tag leer', z => { z.kleinkram.tag = null; }, 'kaputt:stadt.kleinkram');
+      nein('Kleinkram: Lied-Nummer negativ', z => { z.kleinkram.lied_nr = -1; }, 'kaputt:stadt.kleinkram');
+      nein('Ware: gefragt nach dem Spielstand', z => { z.ware.gefragt[0][1] = heute + 1; }, 'kaputt:stadt.ware');
+      nein('Flohmarkt: Preis über dem Anfangspreis', z => { z.flohmarkt.H[0][2][0][0] = 99999900; }, 'kaputt:stadt.flohmarkt');
+      nein('Flohmarkt: verkauft keine Wahrheit', z => { z.flohmarkt.H[0][2][0][1] = 1; }, 'kaputt:stadt.flohmarkt');
+      nein('Flohmarkt: Ablehnungen über der Geduld', z => { z.flohmarkt.H[0][1] = 4; }, 'kaputt:stadt.flohmarkt');
     }
   } catch (e) { f.push('ABSTURZ der Prüfung: ' + String(e && e.message || e).split('\n')[0]); }
-  pruef(PRUEF[2], !f.length && n >= 50, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : n + ' verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)');
+  pruef(PRUEF[2], !f.length && n >= 100, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : n + ' verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)');
 }
 // ---------- ST4 Alte Stände und Siegel ----------
 {
@@ -277,6 +334,11 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
         // Geld entsteht beim Laden nur als Startgeld und geht nur an den Entwickler-Abfluss (Quellen/Senken der Bilanz: nur sauber/schwarz der Buchungen, keine Wäsche)
         if (B1.G.bilanz.gewaschen !== g0.gewaschen || B1.G.bilanz.verschmutzt !== g0.verschmutzt) f.push('Laden wusch oder verschmutzte Geld: ' + JSON.stringify(B1.G.bilanz));
         schritt(B1, 30); schritt(B2, 30); if (B1.W.pruefsumme() !== B2.W.pruefsumme()) f.push('zwei Ladungen, verschiedene Prüfsummen');
+        // der Stand bleibt nach dem Laden unberührt: die Welt hält keine Verweise auf ihn (zweiter Prüfer, Befund 18)
+        { const J = kopie(S0), vor = JSON.stringify(J), B3 = welt({ start: S0.t }); if (!ok(ladeSicher(B3, J))) f.push('Laden J'); else {
+          for (const o of B3.Fd.offen.values()) o.rest.push({ art: 'kram', wert_pf: 1 }); for (const r of B3.N2.ben.values()) { r.bezeugt.push({ art: 'x', t: 0 }); if (r.letzter) r.letzter.t = 0; if (r.profil) r.profil.angst = 1; }
+          for (const L of B3.Wi.laeden.values()) L.ware.forEach(x => { x.bestand += 1; }); B3.N2.weitersagen.forEach(x => { x[1] = 0; }); B3.Wi.lieferungen.forEach(e => { e.menge = 1; }); for (const s of B3.Be.S.values()) if (s.orig) s.orig.ap = 99;
+          if (JSON.stringify(J) !== vor) f.push('der geladene Stand ändert sich mit der Welt (Verweis)'); } }
       }
     }
   } catch (e) { f.push('ABSTURZ der Prüfung: ' + String(e && e.message || e).split('\n')[0]); }
