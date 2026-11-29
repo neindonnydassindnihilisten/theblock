@@ -1,7 +1,7 @@
 From 620dcb602a02c20e86b8e9d661ff0f44132cfe7b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:12:08 +0100
-Subject: [PATCH 1/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 1/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Ort=20bis=20100=20m=20(nach=20Langlauf-Messu?=
  =?UTF-8?q?ng);=20Pr=C3=BCfung=20zuerst=20(Ausgangswert=204=20von=205),=20?=
  =?UTF-8?q?dann=205=20von=205?=
@@ -112,7 +112,7 @@ index d290135..f435672 100644
 From d9eff3c5eaaf59a09b4619f892be8d6fef988651 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:14:31 +0100
-Subject: [PATCH 2/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
+Subject: [PATCH 2/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
  =?UTF-8?q?glauf=20=E2=80=93=20Fall=20A2=20nachts=20(Raub-Ziel),=20Raub=20?=
  =?UTF-8?q?mittags=20als=20Frage=20(keine=20Kriminellen=20in=20der=20Beleg?=
  =?UTF-8?q?ung)?=
@@ -155,7 +155,7 @@ index e886a16..48bcd64 100644
 From cbbdadf56ca24b636058b0613dd1ee9b1dc99316 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:20:23 +0100
-Subject: [PATCH 3/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 3/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Bauzettel=20Abschnitt=206a=20(Suchlauf,=20Wa?=
  =?UTF-8?q?hl=20Ort=20100=20m,=20Raub=20nur=20nachts),=20Wahlen,=20Lehren?=
  =?UTF-8?q?=20LC13/LC14,=20Probe-Text=203=20m=20und=20100=20m?=
@@ -275,7 +275,7 @@ index c72f540..718a08a 100644
 From 3c2464a13d5724ad722a71e9c9b9dc32f159c0a0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:29:52 +0100
-Subject: [PATCH 4/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 4/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Gegenproben=20Z1=2030=20von=2030=20rot;=20Ku?=
  =?UTF-8?q?rzstand=20Fassung=204=20(Entwurf)?=
 MIME-Version: 1.0
@@ -490,6 +490,161 @@ delta 50
 zcmX@Njq%bpM()qNyj%<n3=FM1*fw%+6ctm`&&bbB)lbezEKNz(FUd$v%E?d8-h589
 G!4&|gG!cCO
 
+-- 
+2.43.0
+
+
+From 1945b33375445e027064366cea7aa7a94e020de9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:34:21 +0100
+Subject: [PATCH 5/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Langlauf-Messung?=
+ =?UTF-8?q?=20nachher=20(art/karte3/c-langlauf.txt):=20mittags=201,00=20Sz?=
+ =?UTF-8?q?enen=20je=20Spielstunde,=200=20ohne=20Paar=20=E2=80=93=20im=20Z?=
+ =?UTF-8?q?iel;=20nachts=20A2=200,60,=20Raub=200,17=20=E2=80=93=20Frage?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ art/karte3/c-langlauf.txt        | 14 +++++++++-----
+ docs/plan/bauzettel-szenen-ab.md |  4 +++-
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/art/karte3/c-langlauf.txt b/art/karte3/c-langlauf.txt
+index 030bea7..cab575d 100644
+--- a/art/karte3/c-langlauf.txt
++++ b/art/karte3/c-langlauf.txt
+@@ -1,11 +1,15 @@
+-Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T17:37 UTC, 48 s Rechenzeit)
++Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T19:34 UTC, 63 s Rechenzeit)
+ Fall | Größe | Wert | Ziel | Urteil
+-A ruhig 20 echte min | Szenen je Spielstunde | 0.50 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | AUSSERHALB
+-A | Anteil ohne Paar | 0.50 | unter 0,3 | AUSSERHALB
+-A | Anteil Raub | 0.00 | 0,3–0,7 | AUSSERHALB
++A ruhig 20 echte min | Szenen je Spielstunde | 1.00 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | im Ziel
++A | Anteil ohne Paar | 0.00 | unter 0,3 | im Ziel
++A | Anteil Raub | 0.10 | Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2) | Frage
+ A | Crew-Angriffe auf den Spieler | 0 | 0 (Respekt 0) | im Ziel
+ A | Fahndungsstufe am Ende | 0 | 0 | im Ziel
+ A | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
++A2 nachts 23 Uhr 20 echte min | Szenen je Spielstunde | 0.60 | 0,7–1,0 | AUSSERHALB
++A2 | Anteil ohne Paar | 0.40 | unter 0,3 | AUSSERHALB
++A2 | Anteil Raub | 0.17 | 0,3–0,7 | AUSSERHALB
++A2 | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
+ B Crew feindlich (−30) | Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens) | 2 | über 0 (Fall nicht leer) | im Ziel
+ B Crew feindlich (−30) | Leben weg in 5 echten Minuten | 100 | Frage (wie stark sollen Crews sein?) | Frage
+ B Crew feindlich (−30) | tot nach … echten Sekunden | 25 | Frage | Frage
+@@ -21,7 +25,7 @@ D | Fahndung ab … echten s / höchste Stufe | 150 / 1 | Stufe ≥ 1 innerhalb
+ D | Festnahmen / Krankenhaus | 1 / nein | Frage | Frage
+ D | Körperverletzungen gemeldet (Kampfreaktion) | 6 | ≈ Schläge | im Ziel
+ D | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
+-E | Zeugen / wollen melden | 1 / 0 | Frage | Frage
++E | Zeugen / wollen melden | 0 / 0 | Frage | Frage
+ E vermummt 10 echte min | Ereignisse vermummt | 10 | 10–11 (alle 60 s) | im Ziel
+ E | Meldungen bei Polizei I / Punkte dazu / Stufe | 0 / 0 / 0 | Frage (Stufe 1 nach einigen Minuten unter Leuten wäre GTA-ähnlich) | Frage
+ E | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
+diff --git a/docs/plan/bauzettel-szenen-ab.md b/docs/plan/bauzettel-szenen-ab.md
+index fd214e5..8c03ee6 100644
+--- a/docs/plan/bauzettel-szenen-ab.md
++++ b/docs/plan/bauzettel-szenen-ab.md
+@@ -80,7 +80,9 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
+ 
+ **Gewählt: Ort 100 m** (entschieden nach Vorschlag, 27.–29.11., kippbar). Grund: kleinste Änderung, die beide Ziele trifft, ohne Befund 5 (Paar 3 m) aufzuheben; bleibt in der Blase der Läufer (35–110 m). Die Szenen liegen damit öfter außerhalb des Bildes – ob man sie sehen soll, ist eine Frage an den Projektinhaber (Sichtweite der Kamera nicht gemessen).
+ 
+-**Raub:** Täter ist nur ein Läufer der Gruppe „Kriminelle“ (Abschnitt 1, `re3-studie.md` 7.2). Gemessen (Lauf 7): mittags an der Meile **kein** Krimineller unter 785 Stichproben (Geschäftsleute, Wohlhabende, Normale – Belegung nach San Andreas), um 23 Uhr 129 von 800. Mittags gibt es also keinen Raub; das Ziel „Anteil Raub 0,3–0,7“ der Messung von Lauf 6 war mittags falsch gesetzt (aus der Regel „je zur Hälfte“ geschlossen statt aus den Daten, F35) und steht jetzt als Fall A2 um 23 Uhr. Nachts mit Ort 100 m (Saat 7 und 11): 0,60 Szenen je Spielstunde, Raub 0,17 (mit 80 m: 0,60 und 0). Mit REGELN-Zahlen allein kommt der Raub nachts nicht auf die Hälfte – dafür müsste die Auswahl anders werden (etwa ein Krimineller sucht sich ein Opfer in der Nähe), das ist Logik und eine **Frage an den Projektinhaber**.
++**Raub:** Täter ist nur ein Läufer der Gruppe „Kriminelle“ (Abschnitt 1, `re3-studie.md` 7.2). Gemessen (Lauf 7): mittags an der Meile **kein** Krimineller unter 785 Stichproben (Geschäftsleute, Wohlhabende, Normale – Belegung nach San Andreas), um 23 Uhr 129 von 800. Mittags gibt es also kaum Raub (Langlauf mit Fassung 3: 1 Raub in 10 Szenen); das Ziel „Anteil Raub 0,3–0,7“ der Messung von Lauf 6 war mittags falsch gesetzt (aus der Regel „je zur Hälfte“ geschlossen statt aus den Daten, F35) und steht jetzt als Fall A2 um 23 Uhr. Nachts mit Ort 100 m (Saat 7 und 11): 0,60 Szenen je Spielstunde, Raub 0,17 (mit 80 m: 0,60 und 0). Mit REGELN-Zahlen allein kommt der Raub nachts nicht auf die Hälfte – dafür müsste die Auswahl anders werden (etwa ein Krimineller sucht sich ein Opfer in der Nähe), das ist Logik und eine **Frage an den Projektinhaber**.
++
++**Messung nachher** (`art/karte3/c-langlauf.txt`, Saat 7): mittags 1,00 Szenen je Spielstunde, 0,00 ohne Paar (vorher 0,50 und 0,50) – im Ziel; nachts (A2) 0,60, ohne Paar 0,40, Raub 0,17 – außerhalb (Frage); Crews, Schläger, Vermummte unverändert.
+ 
+ **Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, Gegenproben der Prüfung Z1 neu: 30 von 30 rot (`art/karte3/szenen-gegenproben-f3.txt`); Z2–Z5 (71 Zeilen) offen für den nächsten Lauf (LC14).
+ 
+-- 
+2.43.0
+
+
+From 91f8bf42c774dbd1156e1298771c1dec6d0c2de2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:34:36 +0100
+Subject: [PATCH 6/6] Ausbau C Lauf 7: Docs Szenen Fassung 3 nach Messung
+ nachgezogen (Lehren, Wahlen, Kurzstand), Ladetest-Ausgabe
+ art/karte3/szenen-welt-test-f3.txt
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ art/karte3/szenen-welt-test-f3.txt | 5 +++++
+ docs/plan/kurzstand-c.md           | 8 ++++----
+ docs/plan/lehren-c.md              | 2 +-
+ docs/plan/wahlen-c.md              | 2 +-
+ 4 files changed, 11 insertions(+), 6 deletions(-)
+ create mode 100644 art/karte3/szenen-welt-test-f3.txt
+
+diff --git a/art/karte3/szenen-welt-test-f3.txt b/art/karte3/szenen-welt-test-f3.txt
+new file mode 100644
+index 0000000..3eca9ba
+--- /dev/null
++++ b/art/karte3/szenen-welt-test-f3.txt
+@@ -0,0 +1,5 @@
++Datei: /home/claude/wt-c/dist/der-block-karte3-probe-c.html 17.01 MB
++Sprungpunkte: Test: Szenen – Markt (Prügelei und Raub unter Leuten) [Neu zum Testen] · Test: Szenen – Meile (dazwischengehen) [Neu zum Testen]
++Markt: {"abstand":1.9995041461678391,"m1":"Prügelei beginnt zwischen Läufer 38 und 39","laeuft":true,"stehen":true,"ende":true,"flieht":1,"m2":"Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg","raub_flieht":2,"zettel":"Szenen (Probe) (Platzhalter)Gerade keine Szene · nächste in 120 sBisher: 1 Prügeleien, 1 Raube, gestört 0, ohne Paar 0Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg","aus":"none","an":"block","pr":{"szene_ohne_laeufer":0,"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0}}
++SZENEN-WELT: ok
++RC 0
+diff --git a/docs/plan/kurzstand-c.md b/docs/plan/kurzstand-c.md
+index 31c65b2..3c3b064 100644
+--- a/docs/plan/kurzstand-c.md
++++ b/docs/plan/kurzstand-c.md
+@@ -11,7 +11,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur
+ | C3 Schusswaffen und Waffenhandel | 11/11 | 253/253 | `bauzettel-schusswaffen-ab.md` F2 |
+ | C4 Reaktionen auf Kampf | 7/7 | 152/152 | `bauzettel-kampfreaktion-ab.md` F2 |
+ | C5 Crews und Reviere | 6/6 | 185/185 | `bauzettel-crews-ab.md` F2 |
+-| C6 Szenen am Straßenrand | 5/5 | Fassung 2: 101/101; Fassung 3 (Ort 100 m): ZEILE_SZ | `bauzettel-szenen-ab.md` F3 (Abschnitt 6a) |
++| C6 Szenen am Straßenrand | 5/5 | Fassung 2: 101/101; Fassung 3 (Ort 100 m): Z1 30/30, Z2–Z5 offen | `bauzettel-szenen-ab.md` F3 (Abschnitt 6a) |
+ | C8 Inventar und Ausrüstung | 6/6 | Fassung 3: ZEILE_INV | `bauzettel-inventar-ab.md` F3 (Abschnitt 7) |
+ 
+ **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Projektinhaber 29.11., 16:3x: Heists ruhen bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind). Kern und Prüfung 5/5; Gegenproben nicht gelaufen, kein zweiter Prüfer, nicht in der Probe. C7b Transporter und C7c Bank entfallen bis dahin.
+@@ -28,7 +28,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur
+ - Test: Crews – Meile · Test: Crews – Hafenkneipe · Test: Reaktionen – Markt · Test: Reaktionen – Kiosk
+ - Test: Schusswaffen – Hafenkneipe · Test: Schusswaffen – Markt · Test: Nahkampf – Kiosk · Test: Nahkampf – Markt
+ - Test: Leben – Apotheke · Test: Leben – Imbiss · Test: Leben – Krankenhaus
+-Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“ (je „(Probe)“). Alles Sichtbare ist Platzhalter. Heist (C7a) ist nicht in der Probe. STAND_PROBE
++Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“ (je „(Probe)“). Alles Sichtbare ist Platzhalter. Heist (C7a) ist nicht in der Probe. Probe neu gebaut in Lauf 7 (Szenen Fassung 3), Ladetest SZENEN-WELT: ok.
+ 
+ ## 3. Schnittstellen der Kerne der Spur (nur über diese benutzen)
+ - **Leben** `K3.Leben3`: `schaden(n, art, daten)`, `gesperrt()`, `liegt()`, `tempo_faktor()`, `krankenhaus`; Ereignis `spieler_tot`.
+@@ -56,8 +56,8 @@ Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reakti
+ - Stand hochladen: `python3 tools/ausbau_c_stand.py "<Nachricht>" [--paket …] [--notiz …] [--jetzt "…"] [--frei] [--erledigt …] [--naechstes …]`.
+ 
+ ## 6. Gemessen (Lauf 6 und 7)
+-- Langlauf an der Meile (`art/karte3/c-langlauf.txt`, vorher `c-langlauf-vorher.txt`): STAND_MESS
+-- Belegung an der Meile: mittags keine Kriminellen (0 von 785 Stichproben), um 23 Uhr 129 von 800 – Raub (nur Kriminelle) mittags unmöglich (LC13).
++- Langlauf an der Meile (`art/karte3/c-langlauf.txt`, vorher `c-langlauf-vorher.txt`): mittags (Fall A) nach Fassung 3 der Szenen 1,00 Szenen je Spielstunde und 0,00 ohne Paar (vorher 0,50 / 0,50) – im Ziel; nachts (A2, neu) 0,60 / 0,40, Raub 0,17 – außerhalb (Frage 12).
++- Belegung an der Meile: mittags fast keine Kriminellen (0 von 785 Stichproben), um 23 Uhr 129 von 800 – Raub (nur Kriminelle) mittags selten (LC13).
+ - Crew feindlich (−30): tot nach 25 echten s im Stehen; im Krieg (−60): 20 s, mit Schüssen. Schläger: Fahndung nach 150 s, Festnahme nach 6 Schlägen. Vermummt 10 min: 10 Ereignisse, 1 Zeuge, keine Meldung.
+ - C8: Streife 8 m mit Sicht: Sturmhaube 2 Punkte (Stufe 1), Brecheisen 0; große Beute 12 kg ab 5 000 DM: Tempo 0,944; alle elf Waffen 23,7 kg.
+ 
+diff --git a/docs/plan/lehren-c.md b/docs/plan/lehren-c.md
+index 08b3715..c07a74a 100644
+--- a/docs/plan/lehren-c.md
++++ b/docs/plan/lehren-c.md
+@@ -26,6 +26,6 @@ Neue Lehren der Spur (Nummern LC1, LC2 …), im Stil der Fehlerliste in `arbeits
+ 
+ **LC12 – Eine markierte Änderung in einem fremden Kern macht die Vergleichsstände anderer Prüfungen rot (29.11.2026, Lauf 6, Paket C8).** Die Blöcke AUSBAU-C des Pakets C8 in `npc.js`, `polizei.js` und `polizei2.js` brachen die Abschnitte „Kerne unverändert“ in sieben Prüfungen (Leben, Nahkampf, Schuss, Kampfreaktion, Crews, Szenen, Heist) – und hätten im laufenden Nachlauf der Crews-Gegenproben jede unerkannte Zeile als „rot in C6“ gezählt (falsches Rot). Dazu fehlten im flachen Klon (`--depth=80`) die alten Vergleichs-Commits der Polizei-Prüfungen. **Regel:** Vor einer Änderung an einem fremden Kern alle Prüfungen suchen, die ihn vergleichen (`grep -l <datei> test/*.cjs`), und sie im selben Schritt auf „außerhalb der Blöcke AUSBAU-C gleich“ umstellen; während ein Gegenproben-Lauf eine dieser Prüfungen benutzt, fremde Kerne nicht anfassen; nach dem Klonen `git fetch --deepen=600`, bevor Prüfungen alte Stände lesen.
+ 
+-**LC13 – Zielbereich einer Messung aus der Regel geschlossen statt aus den Daten (29.11.2026, Lauf 6 → Lauf 7, Messung Langlauf).** Die Messung erwartete an der Meile mittags „Anteil Raub 0,3–0,7“, weil die Regel „je zur Hälfte Prügelei und Raub“ lautet. Täter kann aber nur ein Krimineller sein, und die Belegung (San Andreas) hat mittags an der Meile keinen (0 von 785 Stichproben; um 23 Uhr 129 von 800). Dazu stand im Probe-Text noch „bis 8 m auseinander“ aus Fassung 1, obwohl Fassung 2 auf 3 m ging. **Regel:** Vor jedem Zielbereich die Eingangsgröße in den Daten zählen (wer kann überhaupt mitmachen, zu welcher Uhrzeit, wo); Zahlen in Probe-Texten bei jeder Fassung mit den REGELN abgleichen (`grep` nach der alten Zahl im Block AUSBAU-C von `welt3.py`).
++**LC13 – Zielbereich einer Messung aus der Regel geschlossen statt aus den Daten (29.11.2026, Lauf 6 → Lauf 7, Messung Langlauf).** Die Messung erwartete an der Meile mittags „Anteil Raub 0,3–0,7“, weil die Regel „je zur Hälfte Prügelei und Raub“ lautet. Täter kann aber nur ein Krimineller sein, und die Belegung (San Andreas) hat mittags an der Meile fast keinen (0 von 785 Stichproben, im Langlauf 1 Raub in 10 Szenen; um 23 Uhr 129 von 800). Dazu stand im Probe-Text noch „bis 8 m auseinander“ aus Fassung 1, obwohl Fassung 2 auf 3 m ging. **Regel:** Vor jedem Zielbereich die Eingangsgröße in den Daten zählen (wer kann überhaupt mitmachen, zu welcher Uhrzeit, wo); Zahlen in Probe-Texten bei jeder Fassung mit den REGELN abgleichen (`grep` nach der alten Zahl im Block AUSBAU-C von `welt3.py`).
+ 
+ **LC14 – Zwei Gegenproben-Läufe zugleich auf zwei Kernen (29.11.2026, Lauf 7).** Der volle Lauf C8 (213 Zeilen) und ein voller Lauf Szenen (101 Zeilen) zugleich hätten zusammen rund 80 Minuten gebraucht – bis nach der Stopp-Zeit. Abgebrochen nach 6 Zeilen; Szenen nur mit den Zeilen der geänderten Prüfung Z1 (die Änderung betrifft nur den Ort). **Regel:** Vor dem Start die Rechenzeit überschlagen (Zeilen × Sekunden je Zeile ÷ Kerne, gemessen am letzten Lauf) und gegen die Stopp-Zeit legen; bei einer einzelnen geänderten Zahl die Zeilen der betroffenen Prüfung voll, den Rest im nächsten Lauf.
+diff --git a/docs/plan/wahlen-c.md b/docs/plan/wahlen-c.md
+index 445da54..8409a15 100644
+--- a/docs/plan/wahlen-c.md
++++ b/docs/plan/wahlen-c.md
+@@ -137,4 +137,4 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
+ ## C6 Szenen Fassung 3 – Abstimmung nach Messung (Lauf 7, 29.11.2026; Bauzettel `bauzettel-szenen-ab.md` Abschnitt 6a) – entschieden nach Vorschlag, 27.–29.11., kippbar
+ - **Ort bis 100 m statt 80 m.** Grund: Langlauf-Messung an der Meile (Lauf 6: 0,50 Szenen je Spielstunde, jeder zweite Takt ohne Paar); Suchlauf über REGELN-Zahlen (Mittel über drei Saaten): Ort 100 m 0,73 Szenen/Spielstunde und 0,27 Takte ohne Paar (Ziel 0,7–1,0 und unter 0,3); kleinste Änderung im Ziel, Paar bleibt 3 m (Befund 5 des zweiten Prüfers), bleibt in der Blase der Läufer (bis 110 m, `fuss.js`). Quelle: `art/karte3/c-langlauf-vorher.txt`, Suchlauf in Abschnitt 6a. **A**.
+ - **Probe-Text:** „bis 3 m auseinander“ (stand noch „8 m“ aus Fassung 1) und „bis 100 m von dir“.
+-- **Messung Raub:** Ziel „Anteil Raub 0,3–0,7“ nur noch nachts (Fall A2, 23 Uhr); mittags „Frage“, weil die Belegung an der Meile mittags keine Kriminellen hat (Stichprobe 0 von 785). Grund: Daten statt Schluss aus der Regel (F35).
++- **Messung Raub:** Ziel „Anteil Raub 0,3–0,7“ nur noch nachts (Fall A2, 23 Uhr); mittags „Frage“, weil die Belegung an der Meile mittags fast keine Kriminellen hat (Stichprobe 0 von 785). Gemessen nachher (Saat 7): mittags 1,00 Szenen je Spielstunde, 0,00 ohne Paar; nachts 0,60, 0,40, Raub 0,17. Grund: Daten statt Schluss aus der Regel (F35).
 -- 
 2.43.0
 
