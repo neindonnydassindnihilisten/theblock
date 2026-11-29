@@ -1,12 +1,12 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T14:41:09+01:00",
+ "herzschlag": "2026-11-29T14:53:39+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C5 Crews und Reviere (Prüfung 6 von 6, Ladetest ok; Gegenproben laufen)",
+ "paket": "C5 Gegenproben laufen · C6 Szenen am Straßenrand (Kern, Prüfung 5 von 5; offen: Probe, Ladetest, zweiter Prüfer, Gegenproben)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"
  ],
- "notiz": "Lauf 4 läuft noch; Lauf 5 bitte nicht bauen (siehe Lehre LC11). Nächster Schritt: Gegenproben C5 (190), dann Kurzstand und Freigabe"
+ "notiz": "Lauf 4 läuft noch; Lauf 5 bitte nicht bauen (Lehre LC11)"
 }

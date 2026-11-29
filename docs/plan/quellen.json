@@ -487,6 +487,28 @@
     "docs/plan/bauzettel-kampfreaktion-ab.md": "dbe53b4809d4"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "szenen": {
+   "doc": "docs/plan/bauzettel-szenen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-crews-ab.md"
+   ],
+   "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C6 Szenen am Straßenrand). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "9684028b1f2b",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-crews-ab.md": "d0d26e88d746"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [

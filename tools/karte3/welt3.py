@@ -855,6 +855,19 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
            dict(n='Test: Crews – Hafenkneipe (Revier der [Crew Hafen])', x=_H2['x'], z=_H2['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
                 soll=_CS + 'Hier: vor der Hafenkneipe in Hafen West, im Revier der [Crew Hafen]. „zum nächsten Mitglied“, dann schlagen (Nahkampf) – der Respekt der [Crew Hafen] fällt um 5, der [Crew Meile] steigt um 1; seine Leute bis 20 m greifen an. Mit „Fahndung auf Stufe 2“ und „nächste Streife hierher“ (Reaktionen) hauen sie ab.', fehlt=_CF)]
     D['orte'][1:1] = _cr
+    # C6 Szenen am Straßenrand (Auftrag 2026-11-29-1446-ausbau-c): Kern und Probe; zwei Sprungpunkte „Test: Szenen – …“
+    KERN += '\n' + open('src/k3/szenen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/szenen_probe.js').read()
+    _ZS = ('Szenen am Straßenrand (Probe, Paket C6): Unter den Läufern um dich passiert von selbst etwas – eine Szene je Spielstunde (alle 2 echten Minuten), höchstens eine zugleich, je zur Hälfte: '
+           'Prügelei (zwei Leute bis 8 m auseinander bleiben 30 s stehen und streiten; Leute gaffen, mischen sich ein oder gehen weg; danach flieht einer) oder Handtaschenraub (ein Krimineller oder der Jähzornigere reißt dem anderen die Tasche weg: das Opfer gerät in Panik, beide rennen auseinander, Leute daneben fliehen oder gaffen). '
+           'Beteiligt sind nur Läufer bis 80 m von dir, keine Alten, niemand, der liegt, gerade reagiert oder als Crew-Mitglied angreift, niemand auf der Fahrbahn. Schlägst oder schießt du einen Beteiligten, endet die Szene und beide fliehen (deine Tat zählt wie jede Tat). '
+           'Keine Polizei, keine Zeugen, kein Geld, kein Schaden unter Leuten (Platzhalter). Entwickler-Menü (H) → „Szenen (Probe)“: Prügelei oder Handtaschenraub sofort hier. Zettel unten: laufende Szene, nächste Szene in … s. ')
+    _ZF = 'Unfall (Spur B), Deal (Spur A), Geld des Opfers, Polizei und Zeugen für Taten unter Leuten, Schaden unter Leuten, Bewegungen, Bilder, Ton, Sprüche: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _sz = [dict(n='Test: Szenen – Markt (Prügelei und Raub unter Leuten)', x=_mk['x'], z=_mk['z'], blick=_mk['blick'], fest=1, neu=1, k='Neu zum Testen',
+                soll=_ZS + 'Hier: der Markt, tagsüber mit vielen Läufern. „Prügelei hier“: zwei bleiben stehen, Leute bleiben stehen und gaffen; nach 30 s rennt einer weg. „Handtaschenraub hier“: zwei rennen auseinander, Leute daneben fliehen. Ohne Knopf: nach 2 Minuten von selbst.', fehlt=_ZF),
+           dict(n='Test: Szenen – Meile (dazwischengehen)', x=_H3['x'], z=_H3['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
+                soll=_ZS + 'Hier: vor dem Pfandhaus an der Meile. „Prügelei hier“, dann einen der beiden schlagen („Nahkampf (Probe)“): die Szene endet, beide rennen weg; Zettel „Reaktionen“: eine Körperverletzung (deine Tat).', fehlt=_ZF)]
+    D['orte'][1:1] = _sz
 # AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

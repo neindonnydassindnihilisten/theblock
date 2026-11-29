@@ -1,45 +1,68 @@
-# Kurzstand Spur C „Leben, Kampf, Crews“ (Fassung 1, 27.11.2026, Lauf 1 – nach dem Lesen, vor dem ersten Paket)
+# Kurzstand Spur C „Leben, Kampf, Crews“ (Fassung 2, 29.11.2026, Lauf 4)
 
-Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, Abschnitt 3 Regeln). Anweisung: `docs/plan/ausbau-lauf-c.md`. Sperre: `docs/plan/auto-lauf-c.json`. Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md`. Stopp: 28.11.2026, 21:30.
+Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, Abschnitt 3 Regeln, Nachträge 5 und 6). Anweisung: `docs/plan/ausbau-lauf-c.md`. Sperre: `docs/plan/auto-lauf-c.json`. Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC11). Stopp: 29.11.2026 um 21:30 Uhr.
 
-## 1. Stand
-- Gelesen in Lauf 1 (ganz): `ausbau-1127.md`, `CLAUDE.md`, `uebergabe-gamedesign.md` 1–9 und Anhang E, Fehlerliste (F1–F23 Tabelle, F24–F80 Titel, F56–F80 Text), `gamedesign-1125.md` 1–3 (Fragerunden, Nachträge, Wahlen Lauf 1–2 im Wortlaut, übrige Wahlen nur Überschriften), `verbindungen.md`, `erfahrungen.md`, `re3-studie.md`, `gta2-studie.md`, `vorbilder.md`, `pruefer-vorlage.md`, `src/k3/fundament.js`, Köpfe und Schnittstellen von `geld.js`, `polizei.js`, `polizei2.js`, `npc.js`, Bauweg `tools/karte3/welt3.py` (Probe-Teil), `polizei2_probe.js`, Prüfung und Gegenproben Polizei II als Muster.
-- Pakete: C1 Leben, Verletzung, Tod, Krankenhaus – **als Nächstes**. C2–C7 offen.
+## 1. Stand der Pakete
+| Paket | Stand | Belege |
+|---|---|---|
+| C1 Leben, Verletzung, Tod, Krankenhaus | fertig (Lauf 1–2) | `bauzettel-leben-ab.md`, `art/karte3/leben-test.txt` |
+| C2 Nahkampf | fertig: 11 von 11, Gegenproben 225 von 225, Ladetest ok, zweiter Prüfer eingearbeitet | `bauzettel-nahkampf-ab.md` Fassung 2, `art/karte3/nahkampf-test.txt` |
+| C3 Schusswaffen und Waffenhandel | fertig: 11 von 11, Gegenproben 253 von 253 (19 im Nachlauf nach neuen Fällen, 1 gleichwertig entfernt), Ladetest ok | `bauzettel-schusswaffen-ab.md` Fassung 2, `art/karte3/schuss-test.txt` |
+| C4 Reaktionen auf Kampf | fertig: 7 von 7, Gegenproben 152 von 152 (15 im Nachlauf), Ladetest ok; Blöcke AUSBAU-C in `npc.js`, `polizei.js`, `npc2.js` | `bauzettel-kampfreaktion-ab.md` Fassung 2, `art/karte3/kampfreaktion-test.txt` |
+| C5 Crews und Reviere | Kern Fassung 2 nach dem zweiten Prüfer, Prüfung 6 von 6, Ladetest ok; Gegenproben (190) siehe Abschnitt 6 | `bauzettel-crews-ab.md` Fassung 2, `art/karte3/crews-test.txt` |
+| C6 Szenen am Straßenrand, C7 Heists | offen | – |
 
-## 2. Schnittstellen der benutzten Kerne (nur über diese benutzen)
-- **Fundament** `K3`: `Welt` (`melde_an(name, stufe, system)`, `schritt()`, `laufe(spielsek)`, `laufe_echt(s)`, `pruefsumme()`, `spieler {x,y,blick,tempo}`), Stufen `uhr, ereignisse, stufen, stadt, leute, verkehr, bewegung, folgen`; `SCHRITT` 1/30 s, 1 echte s = 30 Spielsekunden; `Ereignisse.melde(art, {x,y,reichweite,dauer,von,daten})` (wirkt in der nächsten Runde, Grenze 200 je Spielminute), `hoere(fn, arten)`; `Plaetze`; `Zufall` (eigener Strang je System über `melde_an`), `wuerfel(...)`.
-- **Geld** `K3.Geld3`: Beträge in Pfennig; `topf(id, art, besitzer)`, `stand(id)` (gibt den Topf selbst zurück – Vorher-Werte als Zahl kopieren, F69), `bezahle(nach, b, {grund, nurSauber})`, `buche(von, nach, b, grund, {wie})`, `verliere_bar('tod')` (Bargeld vergeht an der Senke „tod“, Ereignis `geld_verloren`), `verliere_bar('ueberfall', an)`, `schoepfe(nach, b, sorte, quelle)` nur Quellen `start, entwickler, auswaerts`. Spieler-Bargeld: Topf `sp:bar` (`s` sauber, `w` schwarz). Kassen der Läden: `kasse:<Laden-id>`.
-- **Polizei I** `K3.Polizei3`: `tat({nr, art, x, y, daten})`, `meldung(T, 'zeuge'|'polizei', gesehen, einheit)`, `fahndung {stufe, beschreibung, ort}`, `einheiten`, `lage(u)`, `frei(x1,y1,x2,y2)` (Wände), `ende(...)`.
-- **Polizei II** `K3.Polizei2K3`: `inventar {waffen: [], ware}` (Platzhalter-Inventar; Festnahme zieht es ein), `gewahrsam`, `drin`, `festnahme()`, `kaution()`, Ereignisse `festnahme`, `freigelassen`; Daten `art/karte3/polizei2-daten.json` (Wache, Unterschlupfe, Kleidungsläden, Werkstätten).
-- **NPC I/II** `K3.Npc3`, `K3.Npc23`: Ereignisarten in `ARTEN` (hören, sehen, Schwere, Klasse), `verarbeite(...)`, `frei()` (Wände); NPC II `mag`, Gerücht je Viertel.
-- **Probe-Seite:** Kerne hängen als `window.__geld()`, `__polizei()`, `__polizei2()`, `__npc()`, `__npc2()`, `__betriebe()` an der Seite; Figur `window.__sp` (`x, z`), Welt `W.spieler` (`x, y`); Knöpfe in `#devknoepfe`; Zettel `div.zettel`.
-- **Daten:** `art/karte3/wirtschaft.json` (327 Läden, darunter 11 Apotheken mit Tür), `lage.json` → `sonderflaechen` (Krankenhaus Nordvorstadt, Ring [1409,560,1604,800]; Hospital (Stift) Altstadt), `gehwege.json` (Punkte, Kanten, Türen), `polizei-daten.json`, `polizei2-daten.json`, `geld-orte.json`, `daten/preise.json`, `daten/erfahrung-altes-spiel.json`.
+## 2. Sprungpunkte in der Probe-Spieldatei `dist/der-block-karte3-probe-c.html` (Gruppe „Neu zum Testen“)
+- Test: Crews – Meile (Revier der [Crew Meile])
+- Test: Crews – Hafenkneipe (Revier der [Crew Hafen])
+- Test: Reaktionen – Markt (Zeugen, Panik, Meldung)
+- Test: Reaktionen – Kiosk (Polizei schießt ab Stufe 2)
+- Test: Schusswaffen – Hafenkneipe (kaufen, Munition)
+- Test: Schusswaffen – Markt (schießen, Schrot nach Abstand, tot)
+- Test: Nahkampf – Kiosk (Schläger und Messer: umstoßen, umhauen, Geldbörse) · Test: Nahkampf – Markt (Faust: wehren oder fliehen)
+- Test: Leben – Apotheke (Verband) · Test: Leben – Imbiss (Essen) · Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg)
+Entwickler-Menü (H): „Leben (Probe)“, „Nahkampf (Probe)“, „Schusswaffen (Probe)“, „Reaktionen (Probe)“, „Crews (Probe)“. Alles Sichtbare ist Platzhalter (Zettel, Knöpfe); Mitglieder der Crews sehen aus wie alle Läufer.
 
-## 3. Bauen und prüfen
-- Probe-Spieldatei der Spur (Bauweg wie die Gamedesign-Probe, zusätzlich `AUSBAU_C=1`): `GAMEDESIGN=1 AUSBAU_C=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/c-arb --aus dist/der-block-karte3-probe-c.html`. Eigener Teil in `welt3.py` zwischen `# AUSBAU-C Anfang` und `# AUSBAU-C Ende`.
-- Prüfung je Kern: `node test/k3-<system>.cjs [--ohne-gegenproben]`; Gegenproben in `test/k3-<system>-mutationen.cjs`; Ladetest `node test/k3-<system>-welt.cjs` aus einem Arbeitsordner.
+## 3. Schnittstellen der Kerne der Spur (nur über diese benutzen)
+- **Leben** `K3.Leben3` (`src/k3/leben.js`): `schaden(n, art, daten)`, `gesperrt()`, `liegt()`, `krankenhaus`, `heile`; Ereignis `spieler_verletzt`.
+- **Nahkampf** `K3.Nahkampf3`: `waehle`, `nimm`, `schlag()`, `verletze(m, n, {art, waffe, d})` (von außen: Schuss), `liegt(m)`, `stand(m)` (Kopie!), `k` (Zustände je Läufer); Ereignisse `nahkampf_treffer`, `schuss_treffer`, `person_tot`, `nahkampf_umgehauen`, `geldboerse_faellt`.
+- **Schuss** `K3.Schuss3`: `gib`, `waehle`, `schiesse()`, `lade()`, `kaufe(w)`, `kaufe_munition(w)`, `munition(w)`, `haendler()`, `probelauf(...)`; Ereignisse `schuss`, `waffe_gekauft`.
+- **Kampfreaktion** `K3.Kampfreaktion3`: `tat(art, x, y, daten)`, `z`, `ziel` (Einheiten im Visier); Taten `koerperverletzung`, `schuesse`, `toetung` (Auslöser `spieler`); Polizei schießt (`polizei_schuss`).
+- **Crews** `K3.Crews3`: `revier(x, y)`, `mitglied(m)`, `nimm_auf(m, crew, waffe)`, `respekt(c)`, `setze(c, wert)`, `haltung(c)`, `angreifer`, `vergeltung`; Ereignisse `crew_respekt`, `crew_angriff`, `gefahr` (Auslöser `crew`).
+- Alle über `verknuepfe({ W, F, N, N2, K, L, P, Q, G, Wi, daten, im_auto })` – dieselbe Verknüpfung in Probe und Prüfung (F58).
+- Bestehende Kerne (Geld, Wirtschaft, Polizei I/II, NPC I/II): siehe Fassung 1 dieses Kurzstands in der git-Geschichte (Commit a8b406f) und die Köpfe der Dateien.
+
+## 4. Bauen und prüfen
+- Probe-Spieldatei: `GAMEDESIGN=1 AUSBAU_C=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/<leerer-ordner> --aus dist/der-block-karte3-probe-c.html` (der Bauordner wird geleert). Eigener Teil in `welt3.py` zwischen `# AUSBAU-C Anfang` und `# AUSBAU-C Ende`.
+- Prüfung je Kern: `node test/k3-<system>.cjs [--ohne-gegenproben]` (Systeme der Spur: leben, nahkampf, schuss, kampfreaktion, crews); Ladetest aus einem Arbeitsordner: `node /home/claude/theblock/test/k3-<system>-welt.cjs`.
+- Teil-Lauf von Gegenproben (nur ausgewählte Zeilen): Muster in `/tmp/claude-0/c/mutsub.cjs` (nicht im Projekt; bei Bedarf neu schreiben: Zeile anwenden, Prüfung mit `--mutation --kern <datei>` starten, „ROT:“ lesen).
 - Hauptspieldatei unverändert: `git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert`.
-- Start: `python3 tools/start.py <system> <auftrag-id>`; Abnahme: `python3 tools/abnahme.py`.
-- Flacher Klon (F78): Tests alter Kerne vergleichen mit alten Commits; vor dem Nachmessen `git cat-file -t <commit>`, sonst `git fetch --deepen=60 origin claude/ausbau-kampf`.
+- Start: `python3 tools/start.py <system> <auftrag-id>`; Abnahme: `python3 tools/abnahme.py`; Stand hochladen: `python3 tools/ausbau_c_stand.py "<Nachricht>" [--paket …] [--notiz …] [--frei] [--erledigt …] [--naechstes …]`.
 
-## 4. Regeln, die sich bewährt haben (Anhang E der Übergabe, verdichtet)
-1. Gegenproben sind **Mutationen des Kerns** in eigener Datei, je Regel und je Zahl aus REGELN mindestens eine; höchstens 2 zugleich; eine Gegenprobe zählt nur, wenn der verfälschte Kern lädt; vor dem Lauf prüfen, dass sie überhaupt eine Zahl ändert; der unveränderte Kern gibt im Mutationsmodus „ROT:“ leer aus; gleicher Modus wie der Vergleichslauf (F65, F68, F71–F73).
-2. **Sollwerte in einer eigenen Tabelle des Tests**, nie aus Feldern des Kerns; wird eine Prüfung rot, Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben (F56, F66).
-3. Prüfung **vor** dem Kern, Ausgangswert als Datei (F60, F73); jeder Fall einer Berichtigung am alten Kern einzeln rot (F79).
-4. Jeder Fall prüft zuerst, dass er etwas enthält („Fall leer“ = rot); Vorher-Werte als Zahl kopieren; eigene Welt und eigene Kopie der Daten je Fall; zählen über Zähler (F69, F71, F72, F80).
-5. Zeitregeln mit Ober- und Untergrenze und mit Einstieg mitten im Zustand; Grenzen beidseitig knapp; Sichtregeln in allen Zuständen; „nie passieren darf“ mit dem Spieler nah, aber unsichtbar (F70, F77).
-6. Jede Regel auch am Spielstart (Tag 0) und am größten Fall der Daten; Langläufe über mindestens zwei volle Kreisläufe (F67).
-7. Abhängigkeiten als Übergabe, nicht über Pfade (F68). Ein Kern, der einen geprüften Kern nutzt, prüft dessen Gleichlauf mit und ohne sich.
-8. Ladetest zu jedem Kern, der den Spieler bewegt (die Bildschleife überschreibt Werte, die Node nie überschreibt); der Ladetest startet am Tag 0.
-9. Jeder Zustand des Spielers (Fahrgast, drinnen, Gewahrsam, neu: bewusstlos/Krankenhaus) mit allen Kernen prüfen, die ihn lesen (F75).
-10. Zweiter Prüfer früh; er baut eigene Fehlervarianten – jede, die grün bleibt, bekommt eine Prüfung. Befunde sind Fehler.
-11. Sprungpunkte im selben Bau anlegen und in der Spieldatei suchen (`grep -o '"Test: …'`), bevor etwas darüber gesagt wird; Texte gegen den Kern lesen (F64, F80).
-12. Neue Kommentare nur auf eigene Zeile, danach `node --check` (F59). Uhrzeiten nur aus `date` (F25, F63).
-13. Tests auf denselben Daten wie die Spieldatei (F58).
+## 5. Regeln, die sich in Lauf 4 bewährt haben
+1. Gegenproben-Läufe dauern 1–2 Stunden: im Prüfmodus beim ersten Rot abbrechen (LC7); nicht erkannte Zeilen danach einzeln nachlaufen lassen; gleichwertige mit Begründung aus der Datei nehmen.
+2. Herzschlag mindestens alle 30 Minuten hochladen, auch während Prüfläufen (LC11). Arbeit aus einem Arbeitsbaum zum Herzschlag sichern.
+3. Ereignisse eine Runde später lesen (LC6); künstliche Ablehnungen nur für die geprüfte Meldung (LC9).
+4. Werte mit Schwellen in ganzen Schritten abklingen lassen (LC10).
+5. Zweiter Prüfer findet jedes Mal Lücken (C1–C5: 30, 28, 20, 18 grüne Varianten) – erst danach gilt ein Paket als fertig.
+6. Ein Fall mit dem Spieler „jede Runde neu hingestellt“ verdeckt Bewegungsfehler (Befund C5/1): mindestens ein Fall mit stehendem Spieler.
 
-## 5. Grenzen der Spur
-- Nicht ändern: `dist/der-block-karte3.html`, `src/k3/fahren.js`, `src/k3/verkehr.js`, `tools/welt_motor.html`, `alt/`, `arbeitsregeln.md`, `gamedesign-1125.md`, `uebergabe*.md`, `CLAUDE.md`. Gemeinsame Dateien nur an Stellen „AUSBAU-C Anfang/Ende“.
-- Keine Namen, Sprüche, Slang, Designs (nur `[Platzhalter]`), keine fal-Bilder, nichts online, nichts ins claude.ai-Projekt, keine Prüfer lockern, Abnahme und Quellen-Check nicht umgehen.
+## 6. Gegenproben C5
+Siehe `art/karte3/crews-test.txt` (wird vom vollen Lauf geschrieben) und den Abschnitt „Schlussstand“ unten.
 
-## 6. Nächstes Paket
-C1 Leben, Verletzung, Tod, Krankenhaus: Verbindungsplan → `bauzettel-leben-ab.md` → Prüfung `test/k3-leben.cjs` zuerst → Kern `src/k3/leben.js` → Probe `dist/der-block-karte3-probe-c.html` → zweiter Prüfer.
+## 7. Fragen an den Projektinhaber (alles kippbar, Wahlen in `wahlen-c.md`)
+1. Rettungswagen sichtbar (statt „nach 60 s abgeholt“)?
+2. Wurf- und Sprengwaffen (Molli, Granate, Raketenwerfer)?
+3. Tote bleiben in der Liste der Benannten von NPC II (höchstens 3000) – braucht NPC II ein „vergessen“?
+4. Polizisten zu Fuß, Aussteigen, Schüsse ins Auto (heute schießt die Polizei aus dem Wagen und nie ins Auto)?
+5. Stärke der Polizei und der Crews (Trefferchance, Schaden, wie viele zugleich)?
+6. Vier Kampfstile wie in San Andreas / Sleeping Dogs?
+7. Hehler und Waffenhändler mit Spur A abgleichen?
+8. Crews: Sprühen und Blöcke erobern; Namen, Farben, Bosse; Mitglieder im Bild erkennbar (Motor); Schutzgeld und Aufträge.
+9. Wie nah soll ein Angreifer ohne Waffe kommen; sollen Crew-Mitglieder bei der eigenen Gefahr in NPC I ganz ausgenommen werden?
+
+## 8. Nächstes Paket
+C6 Szenen am Straßenrand (Prügelei, Streit, Überfall unter Leuten; `erfahrungen.md` 12 und 13) – Verbindungsplan → Bauzettel → Prüfung zuerst.
+
+## Grenzen der Spur
+Nicht ändern: `dist/der-block-karte3.html`, `src/k3/fahren.js`, `src/k3/verkehr.js`, `tools/welt_motor.html`, `alt/`, `arbeitsregeln.md`, `gamedesign-1125.md`, `uebergabe*.md`, `CLAUDE.md`. Gemeinsame Dateien nur an Stellen „AUSBAU-C Anfang/Ende“. Keine Namen, Sprüche, Slang, Designs (nur `[Platzhalter]`), keine fal-Bilder, nichts online, nichts ins claude.ai-Projekt, keine Prüfer lockern, Abnahme und Quellen-Check nicht umgehen.
