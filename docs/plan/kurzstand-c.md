@@ -76,6 +76,8 @@ Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reakti
 11. **C7:** Heist-Bau später mit Vorbereitung als Missionen, Auskundschaften, leise/laut, Fluchtauto, Tresor (Abschnitt 1).
 12. **C6 Fassung 3:** Szenen jetzt bis 100 m – sollen sie im Bild liegen (dann eher kürzerer Takt als größerer Ort)? Raub: nur Kriminelle sind Täter, die gibt es nur nachts; soll sich ein Krimineller ein Opfer suchen (häufiger Raub nachts) oder sollen auch „Arme“ und „Nachtschwärmer“ rauben?
 
+**Antworten des Projektinhabers (29.11., 21:3x, nach dem Stopp – nicht mehr gebaut; Wortlaut in `wahlen-c.md`):** Szenen 100 m lassen; Raub: Krimineller sucht sich ein Opfer; Crews etwas schwächer (feindlich 45–60 s, Krieg ~30 s); vor Fahndung Stufe 1 eine Stufe „Ermittlung“ – Sturmhaube ohne verdächtiges Verhalten bleibt folgenlos (eigener Bauzettel, Polizei I und C8).
+
 ## 9. Nächstes
 Zusammenführen (Abschnitt 4). Danach: Gegenproben Szenen Z2–Z5 auf Fassung 3; Abstimmung von Crews und Polizei nach den Antworten auf die Fragen 5, 10 und 12.
 
