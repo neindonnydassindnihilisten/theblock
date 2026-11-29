@@ -1035,6 +1035,15 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
             soll=_SS + 'Hier: vor der Werkstatt %s (%.0f m neben der Fahrbahn), der Wagen steht vor dir (F einsteigen). Entwickler-Menü (H) → „Schaden (Probe)“ → „Schaden −30 %%“, dann „Reparieren“ (werktags 7–18 Uhr). '
                  'Worauf achten: es kostet 750 DM × Schaden (bei 30 %% rund 230 DM, vom Bargeld), der Wagen steht 10 Spielminuten (blaues Kästchen), danach 100 %%; geschlossen oder weiter als 30 m: geht nicht.' % (_w['id'], _d),
             fehlt=_SF + ' Die Uhr läuft 30 Spielsekunden je echter Sekunde: 10 Spielminuten sind 20 echte Sekunden.'))
+    # B8 Autohändler, Garage, Tuning (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0647-ausbau-b; Bauzettel docs/plan/bauzettel-autohaendler-ab.md): Daten D.k3ah für den Kern autohaendler.js
+    # Angebot: Pkw mit Preis in preise.json (über im_spiel in fahrzeuge.json); Händler und Tuner aus wirtschaft.json (Tuner: Werkstatt mit „Tuning“ im Platzhalter-Namen) – Wahl W51
+    _pr = json.load(open('daten/preise.json'))['preise']; _fz = json.load(open('daten/fahrzeuge.json'))['fahrzeuge']
+    _ang = [dict(modell=f['id'], name=f['name'], preis_dm=_pr['auto'][f['im_spiel']], laenge_m=f['laenge_m'], masse_kg=f['masse_kg']) for f in _fz
+            if f.get('im_spiel') in _pr['auto'] and f['klasse'] in ('arm', 'normal', 'gehoben', 'chef', 'arbeiter')]
+    _lw = D['k3w']['laeden']
+    D['k3ah'] = dict(angebot=sorted(_ang, key=lambda a: a['preis_dm']), tuning=_pr['tuning'], reparatur=_pr['reparatur'],
+                     haendler=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'autohaendler'],
+                     tuner=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'werkstatt' and 'Tuning' in (l.get('name') or '')])
     D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))

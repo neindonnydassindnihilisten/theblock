@@ -1,0 +1,14 @@
+Ausgangswert: src/k3/autohaendler.js fehlt
+  ✗ H1 Angebot – Kern fehlt
+  ✗ H2 Kaufen – Kern fehlt
+  ✗ H3 Stellplatz – Kern fehlt
+  ✗ H4 Einsteigen – Kern fehlt
+  ✗ H5 Bleibt – Kern fehlt
+  ✗ H6 Holen – Kern fehlt
+  ✗ H7 Wrack – Kern fehlt
+  ✗ H8 Farbe – Kern fehlt
+  ✗ H9 Tuning – Kern fehlt
+  ✗ H10 Gleichlauf – Kern fehlt
+  ✗ H11 Langlauf – Kern fehlt
+  ✗ H12 Unberührt – Kern fehlt
+ERGEBNIS: 0 von 12 Prüfungen – Kern fehlt
