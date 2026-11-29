@@ -175,6 +175,8 @@
         gewahrsam: festgehalten, auto: am_steuer });
       W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);
     }
+    // Paket A11a (29.11.2026, Auftrag 2026-11-29-0943-ausbau-a): Speichern und Laden – liest und schreibt die Teile des Spielers dieser Welt; läuft nicht im Spielschritt
+    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

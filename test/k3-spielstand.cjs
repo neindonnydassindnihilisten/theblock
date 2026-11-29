@@ -92,7 +92,10 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
         if (!B.Be.S.get(BE).eigen || !B.Be.eigene.some(s => s.id === BE) || !B.G.betriebe.has(BE)) f.push('Betrieb in B nicht eigen');
         if (!B.La.labor(WO.id) || B.La.labor(WO.id).sorte !== 'w9') f.push('Labor in B');
         if (B.Au.ruf !== T.Au.ruf || !(T.Au.ruf > 0)) f.push('Ruf ' + B.Au.ruf + ' statt ' + T.Au.ruf);
-        if (!gleich(B.Wa.tasche, T.Wa.tasche) || !gleich(B.Fd.tasche, T.Fd.tasche) || !gleich([...B.Fd.sammlung], [...T.Fd.sammlung]) || B.Kk.beutel !== 7 || !B.Kk.gitarre) f.push('Taschen in B');
+        { const w = [['Ware', B.Wa.tasche, T.Wa.tasche], ['Fund', B.Fd.tasche, T.Fd.tasche], ['Sammlung', [...B.Fd.sammlung].sort(), [...T.Fd.sammlung].sort()], ['Kleinkram', [B.Kk.beutel, B.Kk.gitarre], [T.Kk.beutel, T.Kk.gitarre]]];
+          // in A hebt der Spieler am Kiosk beim Warten selbst Flaschen auf – Soll ist der Stand von A, mit Beutel und Gitarre
+          if (!(T.Kk.beutel >= 7) || !T.Kk.gitarre) f.push('Fall: Beutel ' + T.Kk.beutel + ', Gitarre ' + T.Kk.gitarre);
+          for (const [n, x, y] of w) if (!gleich(x, y)) f.push('Tasche ' + n + ' in B: ' + JSON.stringify(x).slice(0, 120) + ' statt ' + JSON.stringify(y).slice(0, 120)); }
         if (!B.Ar.stelle || B.Ar.stelle.id !== AR) f.push('Anstellung in B: ' + JSON.stringify(B.Ar.stelle));
         if (!gleich(B.Su.lage(), T.Su.lage()) || B.Su.kippen !== T.Su.kippen || !gleich(B.Ra.lage('w7'), T.Ra.lage('w7'))) f.push('Sucht/Rausch in B');
         const ta = spielerToepfe(T), tb = spielerToepfe(B); if (!gleich(Object.keys(ta).sort(), Object.keys(tb).sort())) f.push('Töpfe des Spielers: ' + Object.keys(tb).length + ' statt ' + Object.keys(ta).length);
@@ -170,11 +173,12 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
   const f = [];
   if (!A0) f.push('Fall leer (SP1)'); else {
     const { S } = A0, B = welt({ start: S.t }); schritt(B, 1); B.Sp.lade(kopie(S));
+    // die Anstellung gleich nach dem Laden (später entlässt die Arbeit nach Fehltagen, das ist ihre Regel): Pleiten-Ausgangswert aus der neuen Welt, und sie überlebt den nächsten Schritt
+    schritt(B, 1); if (!B.Ar.stelle || B.Ar.stelle.pleiten !== B.Be.S.get(B.Ar.stelle.id).pleiten) f.push('Anstellung: Pleiten-Ausgangswert nicht aus der neuen Welt: ' + JSON.stringify(B.Ar.stelle));
     const lg0 = B.La.lager(WO.id); B.W.laufe(3 * H); if (!(B.La.lager(WO.id) > lg0)) f.push('Labor stellt nach dem Laden nicht her (' + lg0 + ' → ' + B.La.lager(WO.id) + ')');
     if (!B.Q || !B.Q.o.unterschlupfe || !B.Q.o.unterschlupfe().some(u => u.id === WO.id)) f.push('Polizei II kennt die Wohnung nicht als Unterschlupf');
     // Miete im nächsten Spielmonat (bis zum 2. Tag, 0 Uhr – LA14) ins Mietfach
     { const mt = B.Wi.T.monat_tage, tag = Math.floor(B.W.uhr.t / TAG), F0 = B.G.stand(B.Im.mietfach(HA.id)), v0 = F0.s + F0.w; B.W.uhr.t = ((Math.floor(tag / mt) + 1) * mt + 1) * TAG; schritt(B, 3); const F1 = B.G.stand(B.Im.mietfach(HA.id)); if (!(F1.s + F1.w > v0)) f.push('keine Miete im Mietfach nach dem Laden'); }
-    if (!B.Ar.stelle || B.Ar.stelle.pleiten !== B.Be.S.get(B.Ar.stelle.id).pleiten) f.push('Anstellung: Pleiten-Ausgangswert nicht aus der neuen Welt: ' + JSON.stringify(B.Ar.stelle));
     pruefe0(B, f, 'B weiter');
   }
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : 'nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt');
