@@ -27886,22 +27886,61 @@
     {
      "nr": 1,
      "text": "Bauzettel B1g mit Verbindungsplan, Quellen (StVO § 6) und Annahmen",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-gegenrichtung-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "StVO § 6"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Prüfung zuerst: Szenen an echten Knicken mit Gegenverkehr (langer Wagen und Pkw), Langlauf Wallring; Ausgangswert am alten Kern",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1g-ausgangswert.txt",
+       "enthaelt": [
+        "G5"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Regel im Kern verkehr.js (markiert AUSBAU-B): wer in die Gegenrichtung ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; Gegenverkehr hat Vorrang; nichts hängt für immer (Geduld wie Regel 8)",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/verkehr.js",
+       "enthaelt": [
+        "AUSBAU-B",
+        "const GG = { min_l: 0"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Gegenproben (Mutationen des Kerns) alle rot",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b12-gegenrichtung.txt",
+       "enthaelt": [
+        "Gegenproben 40 von 40 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
@@ -27912,17 +27951,45 @@
     {
      "nr": 6,
      "text": "Ladetests der Spur ok, Sprungpunkt „Test: …“ für B1g in der Probe",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b12-welt.txt",
+       "enthaelt": [
+        "B1G WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 7,
      "text": "Zweiter Prüfer als Subagent, Befunde behoben",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1g-zweiter-pruefer.md",
+       "enthaelt": [
+        "Befund"
+       ]
+      }
+     ]
     },
     {
      "nr": 8,
      "text": "Spurnetz (tools/karte3/spurnetz3.py, art/karte3/spurnetz.json), Hauptspieldatei, fahren.js, Motor unverändert",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1g-test.txt",
+       "enthaelt": [
+        "G6 Stand der Dateien",
+        "Spurnetz (spurnetz3.py, spurnetz.json) unverändert"
+       ]
+      }
+     ]
     },
     {
      "nr": 9,
@@ -27950,7 +28017,17 @@
     {
      "nr": 1,
      "text": "Amtlicher Lauf B1g: 19 Prüfungen grün, 40 Gegenproben rot, unveränderter Kern im selben Modus ohne Rot",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b12-gegenrichtung.txt",
+       "enthaelt": [
+        "ERGEBNIS: 19 von 19 Prüfungen, Gegenproben 40 von 40 rot",
+        "ROT: „“ (leer – richtig)"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
@@ -27961,7 +28038,21 @@
     {
      "nr": 3,
      "text": "Probe mit dem aktuellen Kern, Ladetests der Spur ok (mit Gegenproben B1f, B1g), Hauptspieldatei byte-gleich",
-     "status": "fertig"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b12-welt.txt",
+       "enthaelt": [
+        "B1G WELT: ok",
+        "B1F WELT: ok",
+        "B9 WELT: ok",
+        "B1 WELT: ok",
+        "Gegenprobe (ohne B1g): rot – richtig",
+        "Gegenprobe (ohne B1f): rot – richtig"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
