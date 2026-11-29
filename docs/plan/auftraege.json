@@ -26861,6 +26861,21 @@
     "vorbild": "keine Kartenvorbilder für Banken und Läden in art/vorbilder/; Vorbild SB10 und die Quellen der Bauzettel"
    },
    "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ (Projektinhaber in der geplanten Aufgabe, 29.11.2026) – kein eigenes Okay zur Probe: automatischer Lauf ohne Zuschauer; die Probe (Planbilder, Sprungpunkte) liegt zum Nachsehen bereit, jede Wahl ist kippbar."
+  },
+  {
+   "id": "2026-11-29-1957-antworten-d",
+   "zeit": "2026-11-29 18:4x",
+   "eingetragen": "29.11.2026, 19:58 (automatischer Lauf 3 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Antworten des Projektinhabers auf die Fragen aus kurzstand-d.md (29.11.2026, 18:4x): (b) „Hauptstraßen höher (Vorschlag)“ – an Haupt- und Geschäftsstraßen mehr Läden (je 100 m Straße, mit Quelle), an Wohnstraßen bleibt 12; (c) „Im Kern nicht (Vorschlag)“ – in der Innenstadt dürfen Bekleidung und Schuhe nebeneinander liegen, sonst bleiben 50 m; (e) „Beim Zusammenführen (Vorschlag)“ – D ändert die Polizei-Kerne nicht; (f) „Eckläden als eigene Art“ – kleine Lebensmittelläden an Ecken von Wohnstraßen (80–200 m², Vorbild Konsum/HO, mit Quelle); (d) „Kaufkraft aus dem Umland“ – Kundschaft von außerhalb (Größe mit Quelle), volle Bekleidungsdichte statt der halben (WD16), nur über wirtschaft_daten.py/daten/wirtschaft.json, Schnittstelle für den Kern in den Kurzstand. (a) Namen bleiben offen.",
+   "okay": {
+    "wortlaut": "Antworten des Projektinhabers auf die Fragen aus kurzstand-d.md (29.11.2026, 18:4x): (b) „Hauptstraßen höher (Vorschlag)“ – an Haupt- und Geschäftsstraßen mehr Läden (je 100 m Straße, mit Quelle), an Wohnstraßen bleibt 12; (c) „Im Kern nicht (Vorschlag)“ – in der Innenstadt dürfen Bekleidung und Schuhe nebeneinander liegen, sonst bleiben 50 m; (e) „Beim Zusammenführen (Vorschlag)“ – D ändert die Polizei-Kerne nicht; (f) „Eckläden als eigene Art“ – kleine Lebensmittelläden an Ecken von Wohnstraßen (80–200 m², Vorbild Konsum/HO, mit Quelle); (d) „Kaufkraft aus dem Umland“ – Kundschaft von außerhalb (Größe mit Quelle), volle Bekleidungsdichte statt der halben (WD16), nur über wirtschaft_daten.py/daten/wirtschaft.json, Schnittstelle für den Kern in den Kurzstand. (a) Namen bleiben offen.",
+    "zeit": "29.11.2026, 18:4x (vom Projektinhaber entschieden)"
+   },
+   "bezug": "2026-11-29-1537-stadtdesign",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Reihenfolge: b, c, f, d mit Prüfung zuerst und neuen Daten, dann D6b, dann Prüfungen der Kerne und zweiter Prüfer.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

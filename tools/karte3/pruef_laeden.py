@@ -38,6 +38,29 @@ SOLL = {'Alda': 'Ostvorstadt', "E'DICKER": 'Altstadt', 'SHNIDL': 'Brache', 'Halb
 MIN_M2 = {'baumarkt': 3000, 'autohaendler': 1200, 'getraenkemarkt': 900, 'tankstelle': 600, 'fischhalle': 600, 'kaufhalle': 1000, 'gaststaette_schale': 300, 'club': 150}
 KETTEN = {'Fast wie neu', 'Saufland', 'Fetto', 'Penner', 'SHNIDL', "E'DICKER", 'Alda', 'Zeh & Haar', 'Arschlecker', 'FIK', 'Goldene Kruste', 'Halbe Sachen', 'Deutsch & Blank', 'Schweinspart', 'Deutsche Wüste'}
 FREI_STRASSE = ('Meile', 'Markt')
+# AUSBAU-D Anfang (Spur D, Lauf 3, Antworten des Projektinhabers 29.11., 18:4x, Auftrag 2026-11-29-1957-antworten-d; Bauzettel docs/plan/bauzettel-antworten-ab.md)
+# (b) „Hauptstraßen höher“: an Haupt-, Sammel- und Schnellstraßen höchstens LAEDEN_JE_100M_D Läden je 100 m Straßenlänge (beide Seiten), mindestens 12; Wohnstraßen bleiben 12.
+#     4 je 100 m = jedes zweite Haus bei Parzellen von 20–31 m Front (Kodydek 2019, StadtParterre Berlin, S. 119, Nollendorfstraße) – eigene Wahl WD25.
+# (c) „Im Kern nicht“: Bekleidung und Schuhe dürfen in der Innenstadt (Altstadt bis KERN_R_D m um den Markt) nebeneinander liegen; sonst bleiben 50 m (L14).
+# (f) „Eckläden als eigene Art“: Art 'eckladen' nur an Eckgrundstücken an Wohnstraßen, nicht in Platte und Bahnhofsviertel (L23).
+LAEDEN_JE_100M_D = 4
+KERN_R_D = 300
+KERN_FREI_D = ('klamotten', 'schuhe')
+ECKLADEN_VIERTEL_D = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Hafenvorstadt mit der Meile')
+_LAENGE_D = {}
+def obergrenze_d(name, K):
+    """Obergrenze der Läden an einer Straße (nach Name): Haupt-/Sammel-/Schnellstraße 4 je 100 m, mindestens 12; sonst 12."""
+    if not _LAENGE_D:
+        for s_ in K['strassen']:
+            if len(s_['p']) < 2: continue
+            n_ = s_.get('n') or ''; l_ = LineString([(q[0], q[1]) for q in s_['p']]).length
+            a_ = _LAENGE_D.setdefault(n_, [0.0, False]); a_[0] += l_; a_[1] = a_[1] or s_['kl'] in ('haupt', 'sammel', 'schnell')
+    a_ = _LAENGE_D.get(name)
+    if not a_ or not a_[1]: return 12
+    return max(12, int(a_[0] / 100 * LAEDEN_JE_100M_D))
+def im_kern_d(l, markt):
+    return l.get('viertel') == 'Altstadt' and math.dist((l['x'], l['y']), markt) <= KERN_R_D
+# AUSBAU-D Ende
 
 def flach(G_): return [y for x in shapely.get_parts(G_) for y in (flach(x) if x.geom_type in ('MultiPolygon', 'GeometryCollection', 'MultiLineString') else [x])]
 
@@ -72,7 +95,7 @@ class Strassen:
         return self.c[gid]
 
 def pruefe(LD, D, K, L):
-    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22')}
+    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23')}
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])
     G = {g['id']: g for g in D['grundstuecke']}; GP = {}
@@ -147,7 +170,7 @@ def pruefe(LD, D, K, L):
     leer = [l for l in im_haus if l.get('leer')]
     if im_haus and not 0.02 <= len(leer) / len(im_haus) <= 0.08: E['L7'].append((len(leer), len(im_haus)))
     E['L7'] += [(l['id'], 'leer, aber Kette oder eigener Bau') for l in LL if l.get('leer') and (l.get('marke') or l['lage'] != 'haus')]
-    E['L8'] = [(s, n) for s, n in je_str.items() if n > 12]
+    E['L8'] = [(s, n, obergrenze_d(s, K)) for s, n in je_str.items() if n > obergrenze_d(s, K)]   # AUSBAU-D (b)
     E['L10'] = [('Grundstück', g, n) for g, n in je_grund.items() if n > 1] + [('Block', b, n) for b, n in je_block.items() if n > 2]
     pk = [l for l in LL if l['lage'] in ('frei', 'ladenzeile') or (l['lage'] == 'haus' and G.get(l.get('grund'), {}).get('nutzung') == 34)]
     for i, a in enumerate(pk):
@@ -158,10 +181,16 @@ def pruefe(LD, D, K, L):
         for i_, Q in bauten:
             if i_ != l['id'] and Q.buffer(2).contains(Point(l['x'], l['y'])): E['L12'].append((l['id'], 'im Bau ' + i_))
     E['L13'] = [(l['id'], l.get('name')) for l in LL if l['art'] == 'baeckerei' and l.get('name') != 'Goldene Kruste']
+    mk_ = (orte['Markt mit Rathaus'].x, orte['Markt mit Rathaus'].y)   # AUSBAU-D (c)
     gleich = [l for l in LL if not l.get('marke') and not l.get('leer') and not (l['art'] == 'kneipe' and l['viertel'] == 'Hafenvorstadt mit der Meile')]
     for i, a in enumerate(gleich):
         for b in gleich[i + 1:]:
+            if a['art'] in KERN_FREI_D and a['art'] == b['art'] and im_kern_d(a, mk_) and im_kern_d(b, mk_): continue   # AUSBAU-D (c)
             if a['art'] == b['art'] and math.dist((a['x'], a['y']), (b['x'], b['y'])) < 50: E['L14'].append((a['id'], b['id'], a['art'], round(math.dist((a['x'], a['y']), (b['x'], b['y'])))))
+    for l in LL:                                                                              # AUSBAU-D (f) L23: Eckladen nur an Ecke einer Wohnstraße im Altbau
+        if l['art'] != 'eckladen': continue
+        g = G.get(l.get('grund'))
+        if l['lage'] != 'haus' or g is None or g['art'] != 'eck' or l['viertel'] not in ECKLADEN_VIERTEL_D or ST.von(g['id'], gp(g['id']))[1] != 'wohn': E['L23'].append((l['id'], l['viertel'], g and g['art']))
     for l in LL:
         if l['lage'] == 'haus' and l['art'] in MIN_HAUS and G.get(l.get('grund')) and gp(l['grund']).area < MIN_HAUS[l['art']] and G[l['grund']]['nutzung'] != 34: E['L15'].append((l['id'], l['art'], round(gp(l['grund']).area)))
         if l['lage'] == 'haus' and l['art'] in ('werkstatt', 'lager', 'schlosserei') and G.get(l.get('grund'), {}).get('nutzung') in (30, 31, 32, 34) and G[l['grund']]['art'] != 'hof': E['L17'].append((l['id'], l['art']))
@@ -189,8 +218,8 @@ def gegenprobe(LD, D, K, L):
     GG = {g['id']: g for g in D['grundstuecke']}
     G_klein = lambda l: l.get('grund') in GG and mp(GG[l['grund']]['p']).area < 400
     basis = pruefe(LD, D, K, L); erg = {}
-    def lauf(name, f):
-        h = copy.deepcopy(LD); f(h); erg[name] = len(pruefe(h, D, K, L)[name]) > len(basis[name])
+    def lauf(name, f, key=None):                                                             # AUSBAU-D: key für eine zweite Gegenprobe derselben Prüfung
+        h = copy.deepcopy(LD); f(h); erg[key or name] = len(pruefe(h, D, K, L)[name]) > len(basis[name])
     i_h = next(i for i, l in enumerate(LD['laeden']) if l['lage'] == 'haus')
     lauf('L1', lambda h: h['laeden'][i_h].update(x=h['laeden'][i_h]['x'] + 200))
     lauf('L2', lambda h: h['laeden'].pop(i_h))
@@ -232,6 +261,16 @@ def gegenprobe(LD, D, K, L):
     if ebp: lauf('L21', lambda h: h['laeden'][ebp[0]].pop('p'))
     nn = [i for i, l in enumerate(LD['laeden']) if l.get('name') and not l.get('marke')]
     if len(nn) > 1: lauf('L22', lambda h: h['laeden'][nn[1]].update(name=h['laeden'][nn[0]]['name']))
+    # AUSBAU-D Gegenproben (b, c, f): Hauptstraße über ihre Obergrenze; zwei Bekleidungsläden außerhalb des Kerns dicht; Eckladen an einer Hauptstraße
+    hs_ = max((n_ for n_, a_ in _LAENGE_D.items() if a_[1]), key=lambda n_: _LAENGE_D[n_][0], default=None)
+    if hs_:
+        lauf('L8', key='L8 Hauptstraße', f=lambda h: [l.update(strasse=hs_) for l in h['laeden'] if l['lage'] == 'haus' and not any(z in (l.get('strasse') or '') for z in FREI_STRASSE)])
+    au_ = [i for i in ei if LD['laeden'][i]['viertel'] == 'Nordvorstadt']
+    if len(au_) > 1: lauf('L14', key='L14 außerhalb Kern', f=lambda h: [h['laeden'][au_[k]].update(art='klamotten', x=h['laeden'][au_[0]]['x'] + 5 * k, y=h['laeden'][au_[0]]['y']) for k in (0, 1)])
+    ek_ = [i for i, l in enumerate(LD['laeden']) if l['art'] == 'eckladen']
+    SRb_ = mp(D['strassenraum']).buffer(0.3); ST_ = Strassen(K, SRb_)
+    hl_ = [i for i in ei if ST_.von(LD['laeden'][i].get('grund'), mp(GG[LD['laeden'][i]['grund']]['p']))[1] == 'haupt'] if ei else []
+    if hl_: lauf('L23', lambda h: h['laeden'][hl_[0]].update(art='eckladen'))
     fr = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('frei', 'ladenzeile')]
     if len(fr) > 1: lauf('L12', lambda h: h['laeden'][fr[1]].update(x=h['laeden'][fr[0]]['x'] + 1, y=h['laeden'][fr[0]]['y']))
     return erg
@@ -244,6 +283,6 @@ if __name__ == '__main__':
     if '--gegenprobe' in a:
         g = gegenprobe(LD, D, K, L); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(LD, D, K, L); fehl = 0
-    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22'):
+    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23'):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:5] if E[k] else '')); fehl += len(E[k])
     print('Summe', E['summe']); sys.exit(1 if fehl else 0)

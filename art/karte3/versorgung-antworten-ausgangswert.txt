@@ -1,0 +1,62 @@
+PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 82203
+Bewohner je Viertel: Nordvorstadt 31284, Ostvorstadt 14454, Altstadt 13252, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5665, Platte Ost 5479, Platte West 3509
+
+Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
+bank              33        33        44      180      402       807  Altstadt 11, Nordvorstadt 11, Ostvorstadt 5, Bahnhofsviertel 2, Hafenvorstadt 2, PlatteW 1, PlatteO 1
+automat           45        38        38      164      394       807  Altstadt 13, Nordvorstadt 16, Ostvorstadt 7, Bahnhofsviertel 3, Hafenvorstadt 3, PlatteW 1, PlatteO 2
+post              12        12        17      271      492       807  Altstadt 2, Nordvorstadt 5, Ostvorstadt 2, Bahnhofsviertel 1, Hafenvorstadt 1, PlatteW 0, PlatteO 1
+lebensmittel      21         8        24      223      477       797  Altstadt 2, Nordvorstadt 9, Ostvorstadt 4, Bahnhofsviertel 0, Hafenvorstadt 2, PlatteW 1, PlatteO 2
+apotheke          16        16        21      290      507       807  Altstadt 4, Nordvorstadt 6, Ostvorstadt 3, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 1, PlatteO 1
+arzt              46        46        46      150      309       804  Altstadt 7, Nordvorstadt 18, Ostvorstadt 8, Bahnhofsviertel 5, Hafenvorstadt 3, PlatteW 2, PlatteO 3
+wache              2         2         2      756     1224      1775  
+telefon          161       161       166        –        –         –  
+haltestelle       36         –         –      323      712      1083  
+kirche             2         –         –        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+grundschule        0        22        22 keine Stelle        –         –  
+klamotten         20        39        39        –        –         –  Altstadt 19, Nordvorstadt 0, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 1
+schuhe             6        12        12        –        –         –  Altstadt 6, Nordvorstadt 0, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+reisebuero         4        13        13        –        –         –  Altstadt 1, Nordvorstadt 0, Ostvorstadt 2, Bahnhofsviertel 1, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+
+Weg je Viertel (Median / 90 % / max, Meter Fußweg):
+  bank         Altstadt 136/232/328 · Nordvorstadt 182/291/456 · Ostvorstadt 148/232/353 · Bahnhofsviertel 355/547/602 · Hafenvorstadt 154/320/419 · PlatteW 348/777/807 · PlatteO 408/655/686
+  automat      Altstadt 127/222/328 · Nordvorstadt 163/285/456 · Ostvorstadt 130/215/353 · Bahnhofsviertel 334/513/587 · Hafenvorstadt 142/257/362 · PlatteW 348/777/807 · PlatteO 408/655/686
+  post         Altstadt 267/411/534 · Nordvorstadt 255/407/600 · Ostvorstadt 223/393/630 · Bahnhofsviertel 382/527/592 · Hafenvorstadt 224/323/374 · PlatteW 516/777/807 · PlatteO 500/686/772
+  lebensmittel Altstadt 243/385/554 · Nordvorstadt 201/491/797 · Ostvorstadt 173/295/380 · Bahnhofsviertel 396/490/561 · Hafenvorstadt 161/253/325 · PlatteW 318/658/687 · PlatteO 368/663/759
+  apotheke     Altstadt 225/386/509 · Nordvorstadt 279/437/688 · Ostvorstadt 228/433/583 · Bahnhofsviertel 467/583/662 · Hafenvorstadt 243/412/500 · PlatteW 411/777/807 · PlatteO 498/714/781
+  arzt         Altstadt 134/201/295 · Nordvorstadt 153/273/421 · Ostvorstadt 131/204/342 · Bahnhofsviertel 154/228/303 · Hafenvorstadt 131/204/248 · PlatteW 388/774/804 · PlatteO 409/686/782
+  wache        Altstadt 771/1014/1189 · Nordvorstadt 773/1091/1349 · Ostvorstadt 550/907/1116 · Bahnhofsviertel 286/419/580 · Hafenvorstadt 1016/1320/1471 · PlatteW 1352/1669/1698 · PlatteO 1337/1679/1775
+  haltestelle  Altstadt 429/698/805 · Nordvorstadt 352/864/1083 · Ostvorstadt 356/587/822 · Bahnhofsviertel 172/255/323 · Hafenvorstadt 225/389/539 · PlatteW 387/694/724 · PlatteO 368/684/780
+
+Läden je 1 000 Bewohner (offene Läden, 406): Altstadt 7.8, Nordvorstadt 4.1, Ostvorstadt 3.9, Bahnhofsviertel 2.0, Hafenvorstadt mit der Meile 7.8, Platte West 2.8, Platte Ost 2.6
+Eckläden (Zahl/Soll): Altstadt 0/3 · Nordvorstadt 0/8 · Ostvorstadt 0/4 · Hafenvorstadt 0/1
+Wohngebietszentrum Platte (je Art Zahl): PlatteW lebensmittel 1, bank 1, post 0, apotheke 1, baeckerei 1, fleischer 0, kneipe 1, friseur 2 · PlatteO lebensmittel 2, bank 1, post 1, apotheke 1, baeckerei 0, fleischer 0, kneipe 0, friseur 2
+Telefonzellen ohne Halteplatz bis 40 m: 0 (dazu 12 in Plattenhöfen, Wahl WD20)
+Wohlhabende: 257 Häuser, 4117 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorstadt': 77, 'Ostvorstadt': 86}, je Bausatz {'Giebelhaus': 87, '?': 15, 'Gründerzeit': 104, 'Siedlungshaus': 51}, Bewohner je Haus (Median) 13
+
+Quellen der Sollwerte:
+  bank: Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen
+  automat: 37 600 Geldautomaten Ende 1996 = 1 je 2 181 EW (Bundesbank Monatsbericht März 1998, S. 37; BIS CPSS Figures 1996, Tab. 6); Weg wie Bank (eigene Wahl)
+  post: Ende 1996 rund 17 000 Filialen = 1 je 4 824 EW (BT-Drs. 13/6556); Untergrenze Planziel 12 000 = 1 je 6 833 (ebd.); Weg: 2 000-m-Regel (BT-Drs. 13/6687), hier als Fußweg
+  lebensmittel: Kaufhalle je Einwohner: Rostock-Südstadt 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002, S. 15/23), Berlin-Fennpfuhl 5 für 50 000 = 1 je 10 000 (Untergrenze); Weg: Durchschnitt höchstens 500 m (LWL Nahversorgung 2010), 500–1 000 m (Thünen 2013)
+  apotheke: 21 119 Apotheken 1995 = 1 je 3 873 EW (ABDA ZDF 2024); Rostock 1997 0,2 je 1 000 = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3); Weg eigene Wahl
+  arzt: 45 687 niedergelassene Allgemein- und praktische Ärzte 31.12.1996 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996)
+  wache: Hessen nach 2001: 36 Reviere und 80 Stationen für rund 6,1 Mio. EW ≈ 1 Revier oder Station je 52 000 (bpb APuZ „Deutsche Länderpolizeien“; Einwohnerzahl geschätzt) – schwache Quelle, Ost-Zahl nicht gefunden
+  telefon: 165 100 öffentliche Telefone 1994 = 1 je 495 EW (BT-Drs. 13/5262); „mehr als 160 000“ Mitte der 90er = 1 je 510 (Statista 4415, polizei_daten.py)
+  haltestelle: Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden
+  kirche: keine Zahl je Einwohner gefunden (nur gezählt)
+  grundschule: Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)
+  klamotten: Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)
+  schuhe: Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung
+  reisebuero: „In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)
+
+BEFUNDE: 10
+  - grundschule: 0 Stellen, Soll mindestens 22 (Ziel 22)
+  - klamotten: 20 Stellen, Soll mindestens 39 (Ziel 39)
+  - schuhe: 6 Stellen, Soll mindestens 12 (Ziel 12)
+  - reisebuero: 4 Stellen, Soll mindestens 13 (Ziel 13)
+  - eckladen Altstadt: 0 Stellen, Soll mindestens 3 (1 je 4000 Bewohner)
+  - eckladen Nordvorstadt: 0 Stellen, Soll mindestens 8 (1 je 4000 Bewohner)
+  - eckladen Ostvorstadt: 0 Stellen, Soll mindestens 4 (1 je 4000 Bewohner)
+  - eckladen Hafenvorstadt mit der Meile: 0 Stellen, Soll mindestens 1 (1 je 4000 Bewohner)
+  - Wohngebietszentrum Platte West: es fehlt post, fleischer
+  - Wohngebietszentrum Platte Ost: es fehlt baeckerei, fleischer, kneipe

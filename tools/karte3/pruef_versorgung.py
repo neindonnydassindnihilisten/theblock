@@ -26,11 +26,20 @@ SOLL = {
  'kirche':      dict(je_min=None, je_ziel=None, weg=[], q='keine Zahl je Einwohner gefunden (nur gezählt)'),
  'grundschule': dict(je_min=3760, je_ziel=3760, weg=[], q='Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)'),
  # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md): Reisebüros – Weg ohne Quelle, nur Zahl
+ # Lauf 3 (Antworten des Projektinhabers 29.11., 18:4x; Bauzettel docs/plan/bauzettel-antworten-ab.md): (d) volle Dichte Bekleidung/Schuhe mit Kaufkraft aus dem Umland
+ 'klamotten':   dict(je_min=2130, je_ziel=2130, weg=[], q='Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)'),
+ 'schuhe':      dict(je_min=7100, je_ziel=7100, weg=[], q='Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung'),
  'reisebuero':  dict(je_min=6100, je_ziel=6100, weg=[], q='„In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)'),
 }
 # Lauf 2 (D6b): Grundausstattung eines Wohngebietszentrums in der Platte – je Plattenviertel mindestens eine Stelle jeder Art.
 # Vorbild: Wohnkomplex der DDR für etwa 6 000 Menschen mit „Kaufhalle oder sogenannte Dienstleistungswürfel“ (MieterEcho 2018, „Vom Neubaugebiet zur Großwohnsiedlung“);
 # die Liste der Arten im Würfel (Post, Sparkasse, Friseur, Apotheke, Bäcker, Fleischer, Gaststätte) ist eigene Wahl WD24 – die Komplexrichtlinie 1985 (GBl. I Nr. 35) wurde nicht gelesen.
+# Lauf 3 (f): Eckläden (kleine Lebensmittelläden 80–200 m², Vorbild Konsum/HO) in den Altbau-Wohnvierteln: 1 je ECKLADEN_JE Bewohner dieser Viertel.
+# Quelle der Größe: DDR-Durchschnitt 70 m² je Verkaufsstelle (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 22 000 HO- und 30 000 Konsum-Verkaufseinrichtungen
+# einschließlich etwa 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, 1995, S. 7–8) = rund 1 je 425 EW in allen Branchen; 1991 wurden 5 500 HO-Läden
+# geschlossen (IWH ebd., Fn. 6). Wie viele 1996 noch an den Ecken lagen, ist nicht belegt: 1 je 4 000 ist eigene Wahl WD27.
+ECKLADEN_JE = 4000
+ECKLADEN_VIERTEL = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Hafenvorstadt mit der Meile')
 WGZ_PLATTE = ('lebensmittel', 'bank', 'post', 'apotheke', 'baeckerei', 'fleischer', 'kneipe', 'friseur')
 HALTEPLATZ_M = 40          # src/k3/taxi.js R.rand_m (Spielregel, kein Vorbild): Telefonzelle braucht einen Bordsteinplatz bis 40 m
 HALTEPLATZ_ENDE_M = 10     # taxi.js R.ende_m: Plätze näher als 10 m am Anfang/Ende der Spur zählen nicht
@@ -94,7 +103,7 @@ def stellen(D, Nz):
         q = Nz.naechster(l['x'], l['y']); return q, math.dist(Nz.P[q], (l['x'], l['y']))
     for l in D['W']['laeden']:                          # wirtschaft.json: offene Läden (ohne leere)
         art = 'lebensmittel' if l['art'] in LEBENSMITTEL else l['art']
-        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche', 'reisebuero'):
+        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche', 'reisebuero', 'klamotten', 'schuhe', 'eckladen'):   # Lauf 3: klamotten, schuhe, eckladen
             q, s = laden_punkt(l); S[art].append((l['id'], l['v'], q, s, l['x'], l['y']))
     for p_ in D['AE']['praxen']:
         S['arzt'].append((p_['id'], p_['viertel'], T.get(p_['haus']) if p_['haus'] in T else Nz.naechster(p_['x'], p_['y']), 0.0, p_['x'], p_['y']))
@@ -188,6 +197,13 @@ def messe(D):
     lv = collections.Counter(l['v'] for l in W['laeden'])
     E['laeden_je_1000'] = {v: round(1000 * lv[v] / bv[v], 1) for v in WOHNVIERTEL if bv.get(v)}
     E['laeden_gesamt'] = len(W['laeden'])
+    # Lauf 3 (f): Eckläden je Altbau-Wohnviertel
+    ek = collections.Counter(v for _, v, *_ in S.get('eckladen', []))
+    E['eckladen'] = {v: dict(anzahl=ek.get(v, 0), soll=round(bv.get(v, 0) / ECKLADEN_JE)) for v in ECKLADEN_VIERTEL}
+    for v, r in E['eckladen'].items():
+        if r['anzahl'] < r['soll']: E['befunde'].append('eckladen %s: %d Stellen, Soll mindestens %d (1 je %d Bewohner)' % (v, r['anzahl'], r['soll'], ECKLADEN_JE))
+    aus_ = [s_[0] for s_ in S.get('eckladen', []) if s_[1] not in ECKLADEN_VIERTEL]
+    if aus_: E['befunde'].append('eckladen außerhalb der Altbau-Wohnviertel: %s' % ', '.join(aus_))
     # Lauf 2 (D6b): Wohngebietszentrum der Platte – fehlende Arten je Plattenviertel
     av = collections.defaultdict(collections.Counter)
     for l in W['laeden']: av[l['v']]['lebensmittel' if l['art'] in LEBENSMITTEL else l['art']] += 1
@@ -222,6 +238,7 @@ def bericht(E):
         if r.get('weg_viertel'): z.append('  %-12s ' % a + ' · '.join('%s %s/%s/%s' % (kurz(v), *x) for v, x in r['weg_viertel'].items()))
     z.append('')
     z.append('Läden je 1 000 Bewohner (offene Läden, %d): ' % E['laeden_gesamt'] + ', '.join('%s %.1f' % (v, x) for v, x in E['laeden_je_1000'].items()))
+    z.append('Eckläden (Zahl/Soll): ' + ' · '.join('%s %d/%d' % (kurz(v), r['anzahl'], r['soll']) for v, r in E['eckladen'].items()))   # Lauf 3
     z.append('Wohngebietszentrum Platte (je Art Zahl): ' + ' · '.join('%s %s' % (kurz(v), ', '.join('%s %d' % (a, n) for a, n in r.items())) for v, r in E['wohngebiet_platte'].items()))
     z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
@@ -277,6 +294,16 @@ def selbsttest(D):
         r = [l for l in d['W']['laeden'] if l['art'] == 'reisebuero'][1:]; ids = {l['id'] for l in r}
         d['W']['laeden'] = [l for l in d['W']['laeden'] if l['id'] not in ids]
     prob('Reisebüros bis auf eines entfernt', reise, 'reisebuero: 1 Stellen, Soll mindestens')
+    # 8. (Lauf 3) ein Eckladen in die Platte verlegt → Befund außerhalb der Altbau-Wohnviertel; Bekleidung halbiert → Befund Soll
+    def eck_platte(d):
+        ek = [l for l in d['W']['laeden'] if l['art'] == 'eckladen']
+        if ek: ek[0]['v'] = 'Platte Ost'
+        else: d['W']['laeden'].append(dict(d['W']['laeden'][0], id='EKX', art='eckladen', v='Platte Ost'))
+    prob('Eckladen in der Platte', eck_platte, 'eckladen außerhalb der Altbau-Wohnviertel')
+    def kl_halb(d):
+        k = [l for l in d['W']['laeden'] if l['art'] == 'klamotten']; ids = {l['id'] for l in k[::2]}
+        d['W']['laeden'] = [l for l in d['W']['laeden'] if l['id'] not in ids]
+    prob('Bekleidung halbiert', kl_halb, 'klamotten:')
     return rot
 
 

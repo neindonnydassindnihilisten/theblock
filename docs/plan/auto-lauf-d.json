@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:27+01:00",
- "herzschlag": "2026-11-29T19:54:27+01:00",
+ "herzschlag": "2026-11-29T20:02:20+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 3: Antworten b, c, f, d; dann D6b neu messen",
  "erledigt": [
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 3 seit 19:54: Sperre übernommen, lese Kurzstand und Stand von Lauf 2 (D6b nicht hochgeladen – neu messen).",
+ "jetzt": "Lauf 3, 20:02: Prüfung zuerst fertig (pruef_laeden L8/L14/L23, pruef_versorgung Eckläden/Bekleidung; Ausgangswert 10 Befunde); als Nächstes Regel in laeden.py, dann Datenkette (~13 min).",
  "notiz": "übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
