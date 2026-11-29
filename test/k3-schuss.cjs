@@ -217,7 +217,7 @@ versuch(4, () => { (() => {
     if (!r || !r.treffer || st(T, m).leben !== SOLL.leben - n) f.push(w + ' auf ' + d + ' m: Leben ' + (st(T, m) && st(T, m).leben) + ' statt ' + (SOLL.leben - n) + ' ' + JSON.stringify(r)); }
   // Schrot jenseits eines Drittels der Reichweite: Schaden aus dem Ereignis (unabhängig vom Treffer-Würfel – so lange schießen, bis einer trifft)
   for (const [w, d] of [['flinte', 10], ['flinte', 12.5], ['flinte', 15], ['abgesaegt', 4], ['abgesaegt', 8]]) { const T = welt(); gib(T, w, 3); let n = null;
-    for (let k = 0; k < 20 && n === null; k++) { const m = frei_auf(T, d, { angst: 100, jaehzorn: 0 }), e0 = T.ev.length; T.S.schiesse(); const E = evs(T, 'schuss_treffer', e0); if (E.length) n = E[0].daten.schaden; T.F.entferne(m, 'test'); schritte(T, Math.max(takt_r(w), rd(SOLL.waffen[w].lade)) + 1); }
+    for (let k = 0; k < 20 && n === null; k++) { const m = frei_auf(T, d, { angst: 100, jaehzorn: 0 }), e0 = T.ev.length; T.S.schiesse(); schritte(T, 1); const E = evs(T, 'schuss_treffer', e0); if (E.length) n = E[0].daten.schaden; T.F.entferne(m, 'test'); schritte(T, Math.max(takt_r(w), rd(SOLL.waffen[w].lade)) + 1); }
     if (n !== schaden_soll(w, d)) f.push(w + ' auf ' + d + ' m: Schaden ' + n + ' statt ' + schaden_soll(w, d)); }
   // Trefferanteil: nah (bis ein Drittel) immer; an der Reichweite die Hälfte; bei zwei Dritteln drei Viertel (über viele Schüsse)
   for (const [w, d, n] of [['pistole', 10, 60], ['pistole', 30, 240], ['pistole', 20, 240], ['kalasch', 75, 240]]) { const T = welt(); gib(T, w, 6); let hit = 0, N = 0, m = null;
@@ -237,8 +237,8 @@ versuch(5, () => { (() => {
   const f = [];
   (() => { const T = welt(), N2 = T.N2; gib(T, 'sniper'); const m = frei_auf(T, 5), e0 = T.ev.length, q0 = T.F.lage(m), r = T.S.schiesse();
     if (!r || !r.treffer || !st(T, m) || st(T, m).lage !== 'tot' || st(T, m).leben !== 0) { f.push('Scharfschütze: nicht tot ' + JSON.stringify([r, st(T, m)])); return; }
-    const E = evs(T, 'person_tot', e0); if (E.length !== 1 || E[0].daten.opfer !== m.nr || E[0].daten.waffe !== 'sniper') f.push('Ereignis person_tot: ' + JSON.stringify(E.map(e => e.daten)));
-    schritte(T, rd(SOLL.abholen_s) - 1); const q1 = T.F.lage(m); if (!T.F.leute.includes(m) || st(T, m).lage !== 'tot' || Math.hypot(q1.x - q0.x, q1.y - q0.y) > 1e-6 || m.v !== 0) f.push('Toter vor 60 s weg oder bewegt');
+    schritte(T, 1); const E = evs(T, 'person_tot', e0); if (E.length !== 1 || E[0].daten.opfer !== m.nr || E[0].daten.waffe !== 'sniper') f.push('Ereignis person_tot: ' + JSON.stringify(E.map(e => e.daten)));
+    schritte(T, rd(SOLL.abholen_s) - 2); const q1 = T.F.lage(m); if (!T.F.leute.includes(m) || st(T, m).lage !== 'tot' || Math.hypot(q1.x - q0.x, q1.y - q0.y) > 1e-6 || m.v !== 0) f.push('Toter vor 60 s weg oder bewegt');
     // auf einen Toten wird nicht gezielt
     schritte(T, 0); ran(T, m, 5); const rz = T.S.schiesse(); if (rz && rz.ziel === m.nr) f.push('auf einen Toten gezielt');
     schritte(T, 1); if (T.F.leute.includes(m) || st(T, m)) f.push('Toter nach genau 60 s nicht abgeholt');
@@ -316,13 +316,17 @@ versuch(8, () => { (() => {
   pruef(PRUEF[8], f, 'Schlag mit Schusswaffe abgelehnt ohne Spur, Aufheben geht; Faust nach dem Weglegen; alle anderen Systeme mit und ohne Schuss gleich; verletze lehnt falsche Aufrufe ab');
 })(); });
 
+// der nächste stehende Läufer bis r Meter mit freier Linie; der Spieler schaut ihn an
+function anvisieren(T, r) { const s = sp(T); let b = null, bd = r; for (const m of T.F.leute) { const X = st(T, m); if (X && X.lage !== 'steht' && X.lage !== 'boden') continue; const q = T.F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (d < bd && T.N.frei(s.x, s.y, q.x, q.y)) { bd = d; b = m; } }
+  if (!b) { let c = null, cd = 120; for (const m of T.F.leute) { const X = st(T, m); if (X && X.lage !== 'steht' && X.lage !== 'boden') continue; const q = T.F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (d < cd) { cd = d; c = m; } }
+    if (c && ran(T, c, Math.min(8, r)) !== null) return c; return null; }   // keiner in Sicht: der Spieler geht an den Nächsten heran (8 m, freie Linie)
+  const q = T.F.lage(b); s.blick = Math.atan2(q.y - s.y, q.x - s.x); return b; }
 // ---------- S10 Zustände, Gleichlauf, Langlauf ----------
 versuch(9, () => { (() => {
   const f = [];
   // Prüfsumme zweimal gleich
   const ablauf = () => { const T = welt({ saat: 77, leute: 1.2, dichte: 0.5 }); schritte(T, 300); gib(T, 'kalasch', 3); let n = 0;
-    for (let s = 0; s < 60; s++) { let b = null, bd = 60; for (const m of T.F.leute) { const S = st(T, m); if (S && S.lage !== 'steht') continue; const q = T.F.lage(m), d = Math.hypot(q.x - sp(T).x, q.y - sp(T).y); if (d < bd) { bd = d; b = m; } }
-      if (b) { const q = T.F.lage(b); sp(T).blick = Math.atan2(q.y - sp(T).y, q.x - sp(T).x); const r = T.S.schiesse(); if (r.ok && r.treffer) n++; } schritte(T, 15); }
+    for (let s = 0; s < 60; s++) { if (anvisieren(T, 40)) { const r = T.S.schiesse(); if (r.ok && r.treffer) n++; } schritte(T, 15); }
     return { summe: T.W.pruefsumme(), n, z: JSON.stringify(T.S.z) }; };
   const A = ablauf(), B = ablauf(); if (A.summe !== B.summe || A.z !== B.z) f.push('Prüfsumme nicht gleich: ' + A.summe + ' / ' + B.summe); if (A.n < 10) f.push('Fall leer: nur ' + A.n + ' Treffer im Ablauf');
   // jedes Feld zählt im Zustand: einzeln verändert und zurückgesetzt
@@ -336,8 +340,7 @@ versuch(9, () => { (() => {
   // Langlauf in der großen Welt: der Spieler schießt 4 echte Minuten am Markt (alle Waffen reihum)
   (() => { const T = welt({ saat: 9, leute: 1.5, dichte: 0.5 }), K = T.K, S = T.S, lag = new Map(); let fehler = 0, schuss = 0; schritte(T, 300); for (const w of WN) S.gib(w, 4);
     for (let s = 0; s < 240; s++) { const w = WN[Math.floor(s / 20) % WN.length]; S.waehle(w);
-      let b = null, bd = SOLL.waffen[w].reich; for (const m of T.F.leute) { const X = st(T, m); if (X && X.lage !== 'steht' && X.lage !== 'boden') continue; const q = T.F.lage(m), d = Math.hypot(q.x - sp(T).x, q.y - sp(T).y); if (d < bd) { bd = d; b = m; } }
-      if (b && s % 2 === 0) { const q = T.F.lage(b); sp(T).blick = Math.atan2(q.y - sp(T).y, q.x - sp(T).x); const r = S.schiesse(); if (r.ok) schuss++; }
+      if (s % 2 === 0 && anvisieren(T, SOLL.waffen[w].reich)) { const r = S.schiesse(); if (r.ok) schuss++; }
       for (let k = 0; k < 30; k++) { T.W.schritt(); for (const m of T.F.leute) { const X = st(T, m); if (X && X.lage === 'tot') { const q = T.F.lage(m), a = lag.get(m.nr); if (a && (m.v !== 0 || Math.hypot(q.x - a.x, q.y - a.y) > 1e-6)) fehler++; lag.set(m.nr, { x: q.x, y: q.y }); } } }
       if (s % 10 === 0) for (const [k, v] of [...Object.entries(S.pruefe()), ...Object.entries(K.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 8) f.push('Langlauf Sekunde ' + s + ': ' + k + ' = ' + v); }
       if (S.munition(w).mag + S.munition(w).vorrat === 0) S.gib(w, 2); }
