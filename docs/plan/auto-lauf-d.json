@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T18:02:06+01:00",
+ "herzschlag": "2026-11-29T18:13:30+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "D2–D6 Prüfungen",
+ "paket": "Prüfungen der Kerne",
  "erledigt": [],
- "jetzt": "Lauf 1: Daten Fassung 4 fertig und hochgeladen; seit 18:1x laufen die Prüfungen der Kerne (rund 20 min) und der Ladetest der Probe-Spieldatei; danach Kurzstand, Abnahme.",
+ "jetzt": "Lauf 1: Prüfungen der Kerne auf den Daten der Spur D laufen (Geld 17/17, Wirtschaft 17/17, Betriebe 9/10, Lieferwagen 8/10, Rest läuft), Abnahme-Befunde behoben; Ende etwa 18:35.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
