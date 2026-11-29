@@ -69,3 +69,6 @@ Lauf 1: Bank Schweinspart (Nordvorstadt) · Bank [Platzhalter] (Genossenschaftsb
 - Messen: `pruef_laeden.py art/karte3/stadt-haeuser/laeden.json [--gegenprobe]`, `pruef_versorgung.py [--selbsttest]`, `pruef_d_gleich.py`, `node tools/karte3/mess_kaufkraft_d.cjs 91`.
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
 - Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
+
+## Selbststart Lauf 3
+fire_trigger um 20:58 von der Arbeitsumgebung abgelehnt (wie in Lauf 1) – nicht umgangen. Die geplante Aufgabe hat inzwischen die neue Anweisung „bis fertig“ (kein Stopp 21:30); der stündliche Start um :37 macht weiter: zuerst Reisebüros in Not (Anforderung 7), dann zweiter Prüfer über die ganze Stadt, dann Schlussstand und Sperre „fertig“.
