@@ -1,13 +1,13 @@
-# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 2
+# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 3
 
-Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu.
+Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.**
 
 Auftrag 2026-11-29-1446-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Aktivitäten: … Szenen am Straßenrand“; Paket „C6 Szenen am Straßenrand“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
 ## 1. Was gebaut wird
 Ein kleiner Rechenkern `src/k3/szenen.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach den Crews, eigener Zufallsstrang `szenen`). Szenen „passieren, ob man hinschaut oder nicht“ (`erfahrungen.md` 12): unter den Läufern in der Blase um den Spieler, ohne dass der Spieler etwas tut. Abhängigkeiten nur als Übergabe (F68): Fußgänger `F`, NPC I `N`, NPC II `N2` (wer gerade steht), Nahkampf `K` (wer liegt oder kämpft), Crews `C` (wer angreift).
 1. **Takt:** alle 120 echten Sekunden (eine Spielstunde) würfelt der Kern eine Szene (je zur Hälfte Prügelei oder Handtaschenraub); höchstens eine Szene zugleich.
-2. **Wer:** zwei Läufer bis 80 m vom Spieler, höchstens 3 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt oder sich gegen den Spieler wehrt (Nahkampf), gerade reagiert (NPC I), bei Leute II steht (plaudert, angesprochen) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn). Das gilt in jeder Runde der Szene: fällt einer heraus, endet sie („unterbrochen“).
+2. **Wer:** zwei Läufer bis 100 m vom Spieler (Fassung 3; vorher 80 m), höchstens 3 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt oder sich gegen den Spieler wehrt (Nahkampf), gerade reagiert (NPC I), bei Leute II steht (plaudert, angesprochen) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn). Das gilt in jeder Runde der Szene: fällt einer heraus, endet sie („unterbrochen“).
 3. **Prügelei** (zwei Leute geraten aneinander): beide bleiben 30 s stehen; alle 5 s meldet der Kern `streit` am Ort (NPC I kennt die Art: Leute gaffen, mischen sich ein oder gehen weg, keiner meldet, keine Polizei). Reagieren die beiden selbst auf ihren Streit, endet diese Reaktion sofort; eine wichtigere Reaktion (ab Schwere 2: Schuss, Gefahr, Auto, Flucht) beendet die Szene. Danach flieht der Verlierer vor dem Sieger – wer mehr Angst als Jähzorn hat (Angst gegen Jähzorn wie in GTA 3, `re3-studie.md` 7.2; bei Gleichstand der Zufall) –, der Sieger geht in seine alte Richtung weiter (mit seinem Gehtempo; wer stand, mit 1,3 m/s wie in `fuss.js`). Ereignisse `szene_start`, `szene_ende` (Art, Läufer, Ort).
 4. **Handtaschenraub** (ein Läufer reißt einem anderen die Tasche weg): Täter ist nur ein Läufer der Gruppe „Kriminelle“ (NPC I; „Kriminelle … rauben jemanden aus“); sind es beide, der Jähzornigere; ohne Kriminellen im Paar wird es eine Prügelei; das Opfer gerät in Panik (Art `panik` von NPC I mit dem Opfer als Auslöser: Leute in der Nähe fliehen oder gaffen) und flieht, der Täter rennt in die andere Richtung. Kein Geld (Platzhalter; Frage an den Projektinhaber und Spur A), keine Polizei.
 5. **Der Spieler stört:** schlägt oder schießt der Spieler einen Beteiligten (Ereignisse `nahkampf_treffer`, `schuss_treffer`), endet die Szene sofort; beide reagieren dann wie alle Leute auf die Tat des Spielers (der Getroffene wehrt sich oder flieht im Nahkampf, der andere ist Zeuge – Kampfreaktion, Crews).
@@ -29,7 +29,7 @@ Unfall (Spur B, Paket B4 „Passanten reagieren auf Autos und Unfälle“), Deal
 | Zahl | Wert | Herkunft |
 |---|---|---|
 | Takt | eine Szene je 120 echte s (1 Spielstunde), höchstens eine zugleich; je zur Hälfte Prügelei und Raub | **A** (selten genug, dass es auffällt) |
-| Ort | bis 80 m vom Spieler, Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 80 m = in der Blase der Läufer (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
+| Ort | bis 100 m vom Spieler (Fassung 3, nach Messung; vorher 80 m), Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 100 m = noch in der Blase der Läufer (Fassung 1: 80 m) (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
 | Prügelei | 30 s stehen, `streit` alle 5 s; eine Reaktion ab Schwere 2 unterbricht; danach flieht der Ängstlichere (Flucht Schwere 2), der Sieger geht mit seinem Tempo (wer stand: 1,3 m/s) weiter | Art `streit` aus `npc.js` (25 m hören, 30 m sehen); Angst gegen Jähzorn `re3-studie.md` 7.2; 1,3 m/s `fuss.js`; Dauer, Schwere **A** |
 | Raub | Täter nur aus der Gruppe „Kriminelle“ (bei zweien der Jähzornigere, **A**); Opfer: `panik`, beide fliehen voreinander (Schwere 2) | Art `panik` aus `npc.js`; „Kriminelle … rauben jemanden aus“ (`re3-studie.md` 7.2) |
 | Spieler stört | Treffer an einem Beteiligten beendet die Szene; beide reagieren wie alle Leute | **A** |
@@ -63,6 +63,26 @@ Eigener Agent nach `pruefer-vorlage.md` gegen Fassung 1; 12 Befunde, 18 eigene F
 | 10 | Täter „sonst der Jähzornigere“ ohne Quelle | nur Kriminelle rauben |
 | 11 | Verlierer per Münzwurf gegen die Quelle | Angst gegen Jähzorn |
 | 12 | Fluchtschweren ohne Bauzettel | in Abschnitt 4 |
+
+## 6a. Fassung 3 – Abstimmung nach der Langlauf-Messung (Lauf 7, 29.11.2026)
+Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen“ – nur REGELN-Zahlen, jede Änderung als Wahl. Messung `tools/karte3/mess_c_langlauf.cjs` (Lauf 6, `art/karte3/c-langlauf-vorher.txt`): an der Meile mittags 0,50 Szenen je Spielstunde, in jedem zweiten Takt kein Paar, kein Raub.
+
+**Suchlauf** (Lauf 7, außerhalb des Projekts, nur `regeln`-Übergabe an `verknuepfe`, Kern unverändert; 20 echte Minuten an der Meile um 12 Uhr, Mittel über Saat 7, 11, 13; Ziele aus der Messung von Lauf 6: 0,7–1,0 Szenen je Spielstunde, unter 0,3 Takte ohne Paar):
+
+| REGELN | Szenen je Spielstunde | Takte ohne Paar | Urteil |
+|---|---|---|---|
+| heute (Takt 120 s, Ort 80 m, Paar 3 m) | 0,63 | 0,37 | außerhalb |
+| Takt 80 s | 0,97 | 0,35 | ohne Paar außerhalb |
+| Paar 4 m | 0,80 | 0,20 | im Ziel – aber gegen Befund 5 des zweiten Prüfers (Paar höchstens 3 m) |
+| **Ort 100 m** | **0,73** | **0,27** | **im Ziel, gewählt** |
+| Ort 120 m | 0,90 | 0,10 | im Ziel – aber außerhalb der Blase der Läufer (Erzeugen bis 110 m, `fuss.js`) |
+| Takt 100 s und Ort 100 m | 1,13 | 0,06 | über 1,0 |
+
+**Gewählt: Ort 100 m** (entschieden nach Vorschlag, 27.–29.11., kippbar). Grund: kleinste Änderung, die beide Ziele trifft, ohne Befund 5 (Paar 3 m) aufzuheben; bleibt in der Blase der Läufer (35–110 m). Die Szenen liegen damit öfter außerhalb des Bildes – ob man sie sehen soll, ist eine Frage an den Projektinhaber (Sichtweite der Kamera nicht gemessen).
+
+**Raub:** Täter ist nur ein Läufer der Gruppe „Kriminelle“ (Abschnitt 1, `re3-studie.md` 7.2). Gemessen (Lauf 7): mittags an der Meile **kein** Krimineller unter 785 Stichproben (Geschäftsleute, Wohlhabende, Normale – Belegung nach San Andreas), um 23 Uhr 129 von 800. Mittags gibt es also keinen Raub; das Ziel „Anteil Raub 0,3–0,7“ der Messung von Lauf 6 war mittags falsch gesetzt (aus der Regel „je zur Hälfte“ geschlossen statt aus den Daten, F35) und steht jetzt als Fall A2 um 23 Uhr. Nachts mit Ort 100 m (Saat 7 und 11): 0,60 Szenen je Spielstunde, Raub 0,17 (mit 80 m: 0,60 und 0). Mit REGELN-Zahlen allein kommt der Raub nachts nicht auf die Hälfte – dafür müsste die Auswahl anders werden (etwa ein Krimineller sucht sich ein Opfer in der Nähe), das ist Logik und eine **Frage an den Projektinhaber**.
+
+**Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, voller Gegenproben-Lauf neu (`art/karte3/szenen-gegenproben-f3.txt`).
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
