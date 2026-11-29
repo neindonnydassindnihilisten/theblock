@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T17:38:31+01:00",
+ "herzschlag": "2026-11-29T17:45:13+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D3–D5 Fassung 3",
  "erledigt": [],
- "jetzt": "Lauf 1: Fassung 3 nach dem zweiten Prüfer D3–D5 (18 + 12 Befunde): Supermärkte nur an Hauptstraßen, Bekleidung/Schuhe im Kern, Zellen auch in Plattenhöfen, zweite Wache nach Fußweg, Wohlhabende verstreut/Siedlung/Teich – Kette seit 17:43, Ende etwa 17:57; Kerne auf dem Stand davor laufen parallel.",
+ "jetzt": "Lauf 1: Kette Fassung 3 seit 17:38 (laeden.py fertig), Ende etwa 17:52; Prüfungen der Kerne auf Fassung 2 zeigen 6 rote Prüfungen (Wirtschaft W8 behoben über Tabelle, Betriebe B4, Lieferwagen, NPC I/II) – Ursachen werden untersucht.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
