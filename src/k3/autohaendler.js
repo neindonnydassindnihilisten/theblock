@@ -5,7 +5,7 @@
 // Garage = die Liste der eigenen Wagen: „Holen“ stellt einen Wagen an den Händler (wo er stand, ist er fort); ein Wrack wird außer Sicht abgeschleppt und gegen 15 % des Preises repariert.
 // Tuning am Tuner: Stufen der Reihe nach, Preise aus preise.json, Werte am Wagen (fahrwerte: liest fahren.js nicht – gesperrt), Panzer wirkt in schaden.js.
 // Abhängigkeiten als Übergabe (F68): Geld G, Autoklau AK (B6), Verkehr V (Belegung der Bordsteinplätze), Daten D.k3ah, Bordsteinplätze, Auto des Spielers, Lage, Sicht, gestellt(w) (Probe: Wagen des Motors).
-// Unverändert: verkehr.js, geld.js, polizei*.js, npc.js, fahren.js, Motor. Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (W51–W54 in docs/plan/wahlen-b.md). Kein Code aus alt/ (Logik aus alt/src/68-garage.js gelesen).
+// Unverändert: verkehr.js, geld.js, polizei*.js, npc.js, fahren.js, Motor. Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (W51–W54 in docs/plan/wahlen-b.md). Kein Code aus alt/ (Logik der Garage des alten Spiels gelesen).
 (function (wurzel) {
   'use strict';
   const REGELN = {
@@ -15,7 +15,7 @@
     reparatur: 0.15, auf_dm: 10,                 // kaputt holen: Anteil des Kaufpreises (preise.json reparatur; die Daten D.k3ah.reparatur gehen vor), auf 10 DM, Bargeld schwarz zuerst wie B7 (W52 Fassung 2)
     tuner_m: 30, steht_v: 1,                     // Tuning: in jedem Wagen (wie im alten Spiel: die Teile bleiben an diesem Wagen), stehend, bis 30 m vom Tuner (wie die Werkstatt in B7) (W53 Fassung 2)
     stufen: { motor: 3, bremsen: 2, reifen: 2, panzer: 2, nitro: 1 },   // erfahrungen.md 3: „Motor in 3 Stufen, Bremsen, Reifen, Panzerung in je 2, Nitro“
-    faktor: { spitze: 0.07, zug: 0.14, bremse: 0.18, haftung: 0.12, lenkung: 0.07 },   // je Stufe (alt/src/68-garage.js TUNING) – Werte am Wagen für eine spätere Fahrphysik
+    faktor: { spitze: 0.07, zug: 0.14, bremse: 0.18, haftung: 0.12, lenkung: 0.07 },   // je Stufe (Tuning-Tabelle des alten Spiels) – Werte am Wagen für eine spätere Fahrphysik
     sp_runden: 30
   };
   const ARTEN_TUNING = ['motor', 'bremsen', 'reifen', 'panzer', 'nitro'];

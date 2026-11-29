@@ -116,8 +116,9 @@
     }
     // AUSBAU-B Ende
     // AUSBAU-B Anfang (Spur B, B8 Autohändler, Garage, Tuning, Auftrag 2026-11-29-0647-ausbau-b): wie autohaendler_probe.js – nur mit dem Kern (M.AH), Autoklau (T.AK) und den Daten D.k3ah
-    if (V && T.AK && hat('autohaendler') && M.AH && D.k3ah) {
-      T.AH = new M.AH.Autohaendler({ autoklau: T.AK, verkehr: V, geld: G, daten: D.k3ah, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], spieler_auto: () => T.auto, farben: o.farben ?? REGELN.farben,
+    // ohne Daten (D.k3ah fehlt, z. B. Gamedesign-Probe) ein Händler ohne Angebot – die Reihe der Systeme bleibt wie in der Probe (k3-gesamt G1)
+    if (V && T.AK && hat('autohaendler') && M.AH) {
+      T.AH = new M.AH.Autohaendler({ autoklau: T.AK, verkehr: V, geld: G, daten: D.k3ah || {}, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], spieler_auto: () => T.auto, farben: o.farben ?? REGELN.farben,
         frei: () => T.AK.frei(), offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; } });
       W.melde_an('autohaendler', 'folgen', T.AH); T.AH.verbinde(W);
     }

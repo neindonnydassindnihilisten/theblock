@@ -1,0 +1,10 @@
+verkehr rc=1 dauer=35s
+blase rc=0 dauer=55s
+fuss rc=0 dauer=31s
+gesamt rc=1 dauer=116s
+oepnv rc=0 dauer=14s
+taxi rc=0 dauer=15s
+lieferwagen rc=0 dauer=33s
+strassenbahn rc=0 dauer=15s
+ENDE
+gesamt (neu nach Fix G1/G10: gesamt.js baut den Händler auch ohne D.k3ah, Stand der Spur mit autohaendler.js) rc=1: 11/12, G7 Taxi wie vorher (W27)

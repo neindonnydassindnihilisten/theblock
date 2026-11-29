@@ -42,7 +42,10 @@ async function pruefe(datei) {
     if (b0 - g.bar !== SOLL.preis * 100) f.push('Kauf kostet ' + (b0 - g.bar) / 100 + ' DM sauber');
     // einsteigen, 3 s Gas, aussteigen, zurück zum Händler, holen
     const h = await p.evaluate(o => { const v = __autohaendler(), e = v.AH.besitz[0]; if (!e) return null; imAuto = e.w.k; if (imAuto.fz) FZ.schalte(imAuto.fz, 1); const ist = v.AH.spieler_auto() === e.w;
-      __taste.KeyW = 1; for (let s = 0; s < 90; s++) __schritt(1 / 30, 1); __taste.KeyW = 0; for (let s = 0; s < 60; s++) __schritt(1 / 30, 1); const x1 = imAuto.x, z1 = imAuto.z; imAuto = null; for (let s = 0; s < 30; s++) __schritt(1 / 30, 1);
+      __taste.KeyW = 1; for (let s = 0; s < 90; s++) __schritt(1 / 30, 1); __taste.KeyW = 0; for (let s = 0; s < 60; s++) __schritt(1 / 30, 1);
+      // weit weg abstellen (außer Sicht vom Händler: im Blick holt der Händler ihn nicht, Fassung 2)
+      { const c = imAuto; c.x += 400; if (c.fz) FZ.setze(c.fz, c.x, c.z, c.b); for (let s = 0; s < 10; s++) __schritt(1 / 30, 1); }
+      const x1 = imAuto.x, z1 = imAuto.z; imAuto = null; for (let s = 0; s < 30; s++) __schritt(1 / 30, 1);
       const weg = Math.hypot(e.w.x - x1, e.w.y - z1); sprung(o.i); for (let s = 0; s < 15; s++) __schritt(1 / 30, 1);
       const btn = [...document.querySelectorAll('#devknoepfe button')].find(x => x.textContent.startsWith('Holen')); btn.click(); for (let s = 0; s < 10; s++) __schritt(1 / 30, 1);
       const H = D.k3ah.haendler[0], c = e.w.k; return { ist, fuhr: Math.hypot(x1 - c.x, z1 - c.z), weg, m: v.meldung(), d: Math.hypot(c.x - H.x, c.z - H.y) }; }, orte[0]);

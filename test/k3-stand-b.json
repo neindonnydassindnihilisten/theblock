@@ -36,8 +36,13 @@
   "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I); B8 (Lauf 9): aufnehmen() für eigene Wagen, aufraeumen() nimmt eigene nie fort und zählt sie bei max_wagen nicht"
  },
  "src/k3/schaden.js": {
-  "sha1": "480cd172f4d6335747f6f107333f8c14bd415211",
+  "sha1": "cad3b48344b07a210440d3d82a2eb973621f5fdb",
   "seit": "Lauf 9, B8",
   "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur); B8 (Lauf 9): Panzer (Tuning) am eigenen Wagen – Schaden × (1 − 0,22 je Stufe), Masse × (1 + 0,12 je Stufe) (Fassung 2: ab Stufe 2 hält der Panzer 35 % je weitere Stufe mehr aus)"
+ },
+ "src/k3/autohaendler.js": {
+  "sha1": "0c7505ff52d471be46d6d22afb2e3182ec7be827",
+  "seit": "Lauf 9, B8",
+  "paket": "B8 Autohändler, Garage, Tuning (Kern der Spur, Fassung 2)"
  }
 }

@@ -1,0 +1,4 @@
+Nachlauf B6/B7 nach den B8-Stellen in autoklau.js und schaden.js (29.11., 07:44)
+  k3-schaden --ohne-gegenproben: ERGEBNIS: 12 von 12 Prüfungen
+  k3-autoklau --ohne-gegenproben: ERGEBNIS: 16 von 16 Prüfungen
+  an die neuen Zeilen angepasste Gegenproben: B6 M55 rot (K11), B6 M58 rot (K11), B7 M02 rot (S1), B7 M04 rot (S1)

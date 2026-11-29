@@ -24,7 +24,7 @@
   function eintragen(tab) { for (const k of Object.keys(ARTEN)) if (!tab[k]) tab[k] = Object.assign({}, ARTEN[k]); return tab; }
   const zustandVon = w => (w && w.zustand !== undefined ? w.zustand : 100);
   // AUSBAU-B Anfang (B8 Tuning, Lauf 9, Auftrag 2026-11-29-0647-ausbau-b): Panzer am Wagen – Schaden × (1 − 0,22 je Stufe), ab Stufe 2 hält er 35 % je weitere Stufe mehr aus, Masse × (1 + 0,12 je Stufe)
-  // (alt/src/68-garage.js: dmg 1 − 0,22·p, hp × (1 + 0,35·(p − 1)), mass × (1 + 0,12·p); W53 Fassung 2). Die Masse wirkt im Stoß zusätzlich über den Faktor 2·m_anderer/(m_eigen + m_anderer) (W46 Fassung 2).
+  // (altes Spiel, Garage und Tuning: dmg 1 − 0,22·p, hp × (1 + 0,35·(p − 1)), mass × (1 + 0,12·p); W53 Fassung 2). Die Masse wirkt im Stoß zusätzlich über den Faktor 2·m_anderer/(m_eigen + m_anderer) (W46 Fassung 2).
   const PANZER = { schaden: 0.22, haltbar: 0.35, masse: 0.12 };
   const panzerStufe = w => (w && w.tuning && w.tuning.panzer) || 0;
   const panzerSchaden = w => (1 - PANZER.schaden * panzerStufe(w)) / (1 + PANZER.haltbar * Math.max(0, panzerStufe(w) - 1)), panzerMasse = w => 1 + PANZER.masse * panzerStufe(w);

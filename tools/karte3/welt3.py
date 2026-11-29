@@ -1041,7 +1041,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
     _ang = [dict(modell=f['id'], name=f['name'], preis_dm=_pr['auto'][f['im_spiel']], laenge_m=f['laenge_m'], breite_m=f['breite_m'], masse_kg=f['masse_kg']) for f in _fz
             if f.get('im_spiel') in _pr['auto'] and f['klasse'] in ('arm', 'normal', 'gehoben', 'chef', 'arbeiter')]
     _lw = D['k3w']['laeden']
-    # Nitro ab Werk: die Wagen mit nitro:true im alten Spiel (alt/src/40-world.js: sport, kuli, leucht, crew), über im_spiel (erfahrungen.md 3, Befund 3 des zweiten Prüfers)
+    # Nitro ab Werk: die Wagen mit nitro:true im alten Spiel (altes Spiel, Fahrzeugtabelle: sport, kuli, leucht, crew), über im_spiel (erfahrungen.md 3, Befund 3 des zweiten Prüfers)
     D['k3ah'] = dict(angebot=sorted(_ang, key=lambda a: a['preis_dm']), tuning=_pr['tuning'], reparatur=_pr['reparatur'], nitro_ab_werk=sorted(f['id'] for f in _fz if f.get('im_spiel') in ('sport', 'kuli', 'leucht', 'crew')),
                      haendler=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'autohaendler'],
                      tuner=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'werkstatt' and 'Tuning' in (l.get('name') or '')])

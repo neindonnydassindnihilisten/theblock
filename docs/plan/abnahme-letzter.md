@@ -1,16 +1,16 @@
-# Abnahme-Bericht 2026-11-29-0533-ausbau-b (29.11.2026)
+# Abnahme-Bericht 2026-11-29-0647-ausbau-b (29.11.2026)
 
-Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 9 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11., 13:3x). Lauf 8 endete regulär nach B6 (Sperre frei, 05:31). Dieser Lauf baut B7 Schaden, Unfälle im Verkehr mit Folgen, Werkstatt."
+Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 9 (Fortsetzung nach B7; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11.). Dieser Abschnitt baut B8 Autohändler, Garage, Tuning."
 
 **6 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 3**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | B7 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer) | ✔ erfüllt | docs/plan/bauzettel-schaden-ab.md vorhanden und belegt |
-| 2 | B7 Prüfung zuerst (Ausgangswert), Kern, Gegenproben | ✔ erfüllt | art/karte3/ausbau-b/b7-ausgangswert.txt vorhanden und belegt; art/karte3/ausbau-b/b7-test.txt vorhanden und belegt |
-| 3 | B7 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest | ✔ erfüllt | art/karte3/ausbau-b/b7-welt.txt vorhanden und belegt |
-| 4 | B7 zweiter Prüfer, Befunde behoben | ✔ erfüllt | art/karte3/ausbau-b/b7-zweiter-pruefer.md vorhanden und belegt |
-| 5 | Änderung an gesamt.js (markiert) mit Pflichtprüfungen | ✔ erfüllt | art/karte3/ausbau-b/b7-nach-rueckgabewerte.txt vorhanden und belegt |
+| 1 | B8 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer) | ✔ erfüllt | docs/plan/bauzettel-autohaendler-ab.md vorhanden und belegt |
+| 2 | B8 Prüfung zuerst (Ausgangswert), Kern, Gegenproben | ✔ erfüllt | art/karte3/ausbau-b/b8-ausgangswert.txt vorhanden und belegt; art/karte3/ausbau-b/b8-test.txt vorhanden und belegt |
+| 3 | B8 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest | ✔ erfüllt | art/karte3/ausbau-b/b8-welt.txt vorhanden und belegt |
+| 4 | B8 zweiter Prüfer, Befunde behoben | ✔ erfüllt | art/karte3/ausbau-b/b8-zweiter-pruefer.md vorhanden und belegt |
+| 5 | Änderung an gesamt.js (markiert) mit Pflichtprüfungen | ✔ erfüllt | art/karte3/ausbau-b/b8-nach-rueckgabewerte.txt vorhanden und belegt |
 | 6 | Kurzstand neu gefasst | ✔ erfüllt | docs/plan/kurzstand-b.md vorhanden und belegt |
 
 ## Daueranforderungen
@@ -24,17 +24,17 @@ Auftrag im Wortlaut: „Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos�
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✗ | 0 (Rückgabewert 1) |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „polizei“ nicht bestanden (Rückgabewert 1) |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (03:44) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (06:35) · ausbau-lauf-b.md: 21:30 liegt nach der letzt |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „wirtschaft“ nicht bestanden (Rückgabewert 1) |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (03:44) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (07:31) · ausbau-lauf-b.md: 21:30 liegt nach der letzt |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 8 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-29-0533-ausbau-b ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-0533-ausbau-b ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 10 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-29-0647-ausbau-b ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-0647-ausbau-b ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limi“ (27.11.2026, 16:07) für 11 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limi“ (27.11.2026, 16:07) für 15 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Entscheidungsliste nachgezogen (heute)" nicht bestanden – 0 (Rückgabewert 1)
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „polizei“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (03:44) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (06:35) · ausbau-lauf-b.md: 21:30 liegt nach der letzt
+- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „wirtschaft“ nicht bestanden (Rückgabewert 1)
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: ausbau-1127.md: 21:30 liegt nach der letzten Änderung der Datei (03:44) · kurzstand-b.md: 21:30 liegt nach der letzten Änderung der Datei (07:31) · ausbau-lauf-b.md: 21:30 liegt nach der letzt
