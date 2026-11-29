@@ -40,6 +40,7 @@ Vergleichsstand: `test/k3-stand-b.json` (verkehr.js, taxi.js, lieferwagen.js, wa
 - Lehren `docs/plan/lehren-b.md` LB1–LB16 (neu in Lauf 7: LB13 `node --check` nach jeder Ersetzung, Kommentare nur auf eigene Zeilen; LB14 Gegenprobe an der einzigen Stelle; LB15 Tempo mit Untergrenze auf freier Strecke; LB16 ein langsamerer naher Kern deckt Wettläufe der Nachbarn auf).
 
 ## 6. Offen, Fragen an den Projektinhaber
+- **Nächster Lauf:** Lauf 7 konnte `fire_trigger` nicht aufrufen (29.11., 03:29: von der Freigabe-Prüfung der Umgebung abgelehnt, „Unsanctioned Communication“) – der stündliche Start bleibt als Rückfall.
 - **Abnahme:** rot bleiben (nicht von der Spur lösbar): Quellen-Check „polizei“ und „npc“ (`gamedesign-1125.md` seit dem Abgleich geändert; gelesen, den Stempel `--abgeglichen` darf ein Lauf nicht setzen – bitte bestätigen), Entscheidungsliste „heute“ (Zusammenführen), Uhrzeiten F25 (künftige Stopp-Zeit 21:30 in den Docs), Lesenachweis: npc-system.md, typen.md, bevoelkerung.md in Lauf 7 nur nach Stellen zur Polizei gelesen.
 - **B5:** Streife 29 km/h (Polizei I) oder wie GTA 3 36–48 km/h? Polizei-Aussehen, Blaulicht, Martinshorn (Motor gesperrt: nur Balken-Platzhalter). Sperre quer statt auf der Spur? Verfolgung mit Blockieren/Rammen (GTA) – eigenes Paket? 20 Spielminuten am Unfall, 30 Spielminuten Warten auf eine freie Streife – passt das?
 - **G7 Taxi** (W27): Zentrale nach Zeit statt Länge, Anfahrt bis 300 m oder Soll 120 s?
