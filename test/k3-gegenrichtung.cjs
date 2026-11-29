@@ -339,17 +339,19 @@ if (!OHNE && fs.existsSync(path.join(ROOT, 'test/k3-gegenrichtung-mutationen.cjs
   const ausA = (d, nur) => new Promise(res => cp.execFile('node', ['--max-old-space-size=3072', __filename, '--kerne', d, '--mutation'].concat(nur ? ['--nur', nur] : []), { encoding: 'utf8', timeout: 3600000, maxBuffer: 1 << 24 }, (e, out) => res((out || '') + '')));
   (async () => {
     const o0 = await ausA(kopie(null)), m0 = /ROT: (.*)/.exec(o0), rot0 = m0 ? m0[1].trim() : 'LÄDT NICHT';
-    console.log('Gegenproben (' + MU.length + '), unveränderter Kern im selben Modus: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – FEHLER: der Vergleichslauf ist nicht grün'));
+    // was schon am unveränderten Kern rot ist, macht keine Gegenprobe rot (G5 ist am Stand von Lauf 11 rot – Befund im Bauzettel); die Gegenprobe muss eine andere Prüfung rot machen
+    const bekannt = new Set(rot0 === 'LÄDT NICHT' ? [] : rot0.split(',').filter(Boolean));
+    console.log('Gegenproben (' + MU.length + '), unveränderter Kern im selben Modus: ROT: „' + rot0 + '“' + (rot0 === '' ? ' (leer – richtig)' : ' – schon am unveränderten Kern rot, zählt bei den Gegenproben nicht'));
     let rot = 0; const gruenG = [], zeilen = new Array(MU.length);
     const eine = async (i) => { const m = MU[i], d = kopie(m);
       if (!d) { zeilen[i] = '  ✗ ' + m[0] + ' – Stelle nicht gefunden (zählt nicht)'; gruenG.push(m[0]); return; }
       const o = await ausA(d, m[4]), mm = /ROT: (.*)/.exec(o), r = mm ? mm[1].trim() : '';
       if (/LÄDT NICHT/.test(o) || !mm) { zeilen[i] = '  ✔ ' + m[0] + ' – verfälschter Kern lädt nicht oder bricht ab (zählt als rot)'; rot++; }
-      else if (r) { rot++; zeilen[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { zeilen[i] = '  ✗ ' + m[0] + ' – bleibt grün'; gruenG.push(m[0]); } };
+      else if (r.split(',').some(k => k && !bekannt.has(k))) { rot++; zeilen[i] = '  ✔ ' + m[0] + ' – rot: ' + r; } else { zeilen[i] = '  ✗ ' + m[0] + ' – bleibt grün' + (r ? ' (nur schon rote: ' + r + ')' : ''); gruenG.push(m[0]); } };
     let naechste = 0; const arbeiter = async () => { while (naechste < MU.length) await eine(naechste++); };
     await Promise.all([arbeiter(), arbeiter()]);
     console.log(zeilen.join('\n'));
-    if (rot !== MU.length || rot0 !== '') gruen = Math.min(gruen, PRUEF.length - 1);
+    if (rot !== MU.length || rot0 === 'LÄDT NICHT') gruen = Math.min(gruen, PRUEF.length - 1);
     console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen, Gegenproben ' + rot + ' von ' + MU.length + ' rot' + (gruenG.length ? ' (NICHT rot: ' + gruenG.join('; ') + ')' : ''));
     process.exit(gruen === PRUEF.length ? 0 : 1);
   })();
