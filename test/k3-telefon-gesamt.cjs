@@ -76,7 +76,8 @@ const nehme = (T, z) => { an(T, z.x + 1, z.y); const a = T.Tf.abnehmen(); return
       if (!T.Q.gewahrsam) f.push('Fall leer: Festnahme ' + JSON.stringify(fn));
       else {
         if (T.Tf.auftrag || !T.Tf.zuletzt || T.Tf.zuletzt.grund !== 'festnahme') f.push('nach der Festnahme: ' + JSON.stringify(T.Tf.zuletzt));
-        const L = T.Tf.klingelnde(); const z2 = L[0]; if (!z2) f.push('Fall leer: keine Zelle'); else { an(T, z2.x, z2.y); const a = T.Tf.abnehmen(); if (a.ok || a.grund !== 'gewahrsam') f.push('im Gewahrsam abnehmen: ' + JSON.stringify(a)); }
+        // Fassung 2: nach dem angenommenen Auftrag klingelt im selben Fenster keine Zelle – die Uhr ohne Schritt ins nächste Fenster (der Gewahrsam bleibt)
+        T.W.uhr.t = (M.TF.fenster(T.W.uhr.t) + 1) * M.TF.REGELN.fenster_s + 30; const L = T.Tf.klingelnde(); const z2 = L[0]; if (!z2) f.push('Fall leer: keine Zelle'); else { an(T, z2.x, z2.y); const a = T.Tf.abnehmen(); if (a.ok || a.grund !== 'gewahrsam') f.push('im Gewahrsam abnehmen: ' + JSON.stringify(a)); }
         const ag = T.Q.gewahrsam, ad = T.Q.drin; T.Q.gewahrsam = null; T.Q.drin = { art: 'unterschlupf', id: 'gt' }; const c = T.Tf.abnehmen(); T.Q.drin = ad; T.Q.gewahrsam = ag;
         if (c.ok || c.grund !== 'drinnen') f.push('drinnen abnehmen: ' + JSON.stringify(c));
         beleg = 'Festnahme der Polizei II beendet den Kurier (' + (T.Tf.zuletzt || {}).grund + '), im Gewahrsam und drinnen kein Abnehmen';

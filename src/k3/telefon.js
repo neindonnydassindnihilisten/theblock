@@ -1,4 +1,7 @@
 // THE BLOCK – Telefon-Aufträge: klingelnde Münztelefone, Kurier und Fahrdienst (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A9; Bauzettel docs/plan/bauzettel-telefon-ab.md).
+// Fassung 2 (Lauf 11, 29.11.2026, nach dem zweiten Prüfer: 14 Befunde, 16 von 28 Varianten grün): nach einem angenommenen Auftrag klingelt im selben Zeitfenster keine Zelle mehr,
+// Lohn × (1 + 0,5 × Stufe), Kurier-Frist 3,5 / 4,25 / 5,0 m/s, ein Angebot verfällt beim Fensterwechsel und beim Weggehen, ohne eigenes Auto kein Fahrdienst-Angebot,
+// Lohn und Ruf nur nach gelungener Buchung, Prüfsumme mit Auto, Tempo und Angebot.
 // Fassung 1 (Lauf 11, 29.11.2026, Auftrag 2026-11-29-0450-ausbau-a), geschrieben nach der Prüfung test/k3-telefon.cjs (F73; Ausgangswert „Kern fehlt“).
 // Die Zellen sind die Telefonzellen von Polizei I (eine Wahrheit). Je Viertel klingelt eine Zelle, gewählt je Zeitfenster von 6 Spielstunden (fester Zufall aus Saat, Viertel, Fenster).
 // Zu Fuß bis 3 m abnehmen: ein Angebot (Art und Weg fest aus Saat, Zelle, Fenster; Stufe nach Ruf); annehmen an derselben Zelle im selben Fenster. Kurier: Paket an einer Haustür abholen,
@@ -15,13 +18,14 @@
     fahrgast_m: 8,           // Fahrgast steigt ein bzw. aus, wenn das eigene Auto so nah steht (A; Bordstein 2,2 m neben der Spur)
     steht_v: 1,              // … und langsamer ist als 1 m/s (wie Aussteigen im Taxi)
     abhol_s: 300,            // Abholen in 5 echten Minuten (A, Grundsatz 12)
-    kurier_v: [3.5, 4.0, 4.5], kurier_plus: 24,       // Frist Kurier: Netzweg ÷ Tempo der Stufe + 24 s (altes Spiel Weg ÷ 5,5 + 24, umgedeutet)
+    kurier_v: [3.5, 4.25, 5.0], kurier_plus: 24,            // Frist Kurier: Netzweg ÷ Tempo der Stufe + 24 s (altes Spiel Weg ÷ 5,5 + 24, umgedeutet)
     fd_anteil: [0.5, 0.6, 0.7], fd_plus: 20,          // Frist Fahrdienst: Fahrzeit ohne Verkehr ÷ Anteil der Stufe + 20 s (altes Spiel Weg ÷ 5 + 20, umgedeutet)
-    lohn_dm: { kurier: 500, fahrdienst: 300 },         // daten/preise.json auftrag; × (1 + Stufe), auf 10 DM
+    lohn_dm: { kurier: 500, fahrdienst: 300 },         // daten/preise.json auftrag; × (1 + Stufe × lohn_stufe), auf 10 DM
+    lohn_stufe: 0.5,         // Fassung 2: halber Zuschlag je Stufe (altes Spiel × (1 + Stufe) mit Wachen am Ziel – ohne Kampf kein dreifacher Lohn)
     stufen: [0, 12, 35],     // Stufe 1 ab Ruf 12, Stufe 2 ab Ruf 35 (Juwelier, Transporter – aufstieg.js)
     sperre_fahndung: 2,      // ab dieser Fahndungsstufe kein Abnehmen und Annehmen (wie Taxi-Anruf)
     art_p: 0.5,              // Anteil Kurier unter den Angeboten (A)
-    uebergabe_m: 10, ereignis_s: 60
+    uebergabe_m: 10, ereignis_s: 60      // Ereignisse 60 Spielsekunden (wie fund.js)
   };
   // fester Zufall ohne fremde Datei: FNV-1a über die Teile, danach gemischt – wie fund.js, eigener Strang „tf-…“
   function wurf(...teile) {
@@ -37,34 +41,37 @@
   }
   const art_von = (saat, zid, f, R = REGELN) => wurf(saat, 'tf-art', zid, f) < R.art_p ? 'kurier' : 'fahrdienst';
   const stufe_nach_ruf = (ruf, R = REGELN) => ruf >= R.stufen[2] ? 2 : ruf >= R.stufen[1] ? 1 : 0;
-  const lohn_pf = (art, st, R = REGELN) => Math.round(R.lohn_dm[art] * (1 + st) / 10) * 10 * 100;
+  const lohn_pf = (art, st, R = REGELN) => Math.round(R.lohn_dm[art] * (1 + st * R.lohn_stufe) / 10) * 10 * 100;
   const frist_s = (art, weg, st, R = REGELN) => art === 'kurier' ? weg.netz_m / R.kurier_v[st] + R.kurier_plus : weg.fahr_s / R.fd_anteil[st] + R.fd_plus;
-  const PHASE = { abholen: 1, bringen: 2, fahren: 3 }, GRUND = ['zeit', 'zu_spaet', 'festnahme', 'ausgestiegen', 'aufgegeben'];
+  const PHASE = { abholen: 1, bringen: 2, fahren: 3 }, GRUND = ['zeit', 'zu_spaet', 'festnahme', 'ausgestiegen', 'aufgegeben', 'buchung'];
+  const zahl = s => { let h = 0; s = String(s); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003; return h; };
 
   class Telefon {
     // o: geld, daten (art/karte3/telefon-daten.json), telefone (polizei-daten.json → telefone: nur Zellen, die es dort gibt, mit deren Lage), aufstieg (optional), fahndung () → Stufe,
     //    festnahmen () → Zähler, gewahrsam, drin, unterwegs () → ja/nein, auto () → {id, v} oder nichts (eigenes Auto des Spielers), saat, regeln (überschreibt REGELN)
     constructor(o) {
+      if (!o || !o.geld) throw new Error('Telefon braucht geld (geld.js)');
       this.g = o.geld; this.au = o.aufstieg || null; this.R = Object.assign({}, REGELN, o.regeln || {}); this.saat = o.saat ?? 1;
       const nein = () => false; this.fahndung = o.fahndung || (() => 0); this.festnahmen = o.festnahmen || (() => 0);
-      this.gewahrsam = o.gewahrsam || nein; this.drin = o.drin || nein; this.unterwegs = o.unterwegs || nein; this.auto = o.auto || (() => null);
+      this.gewahrsam = o.gewahrsam || nein; this.drin = o.drin || nein; this.unterwegs = o.unterwegs || nein; this.auto = o.auto || (() => null); this.mit_auto = !!o.auto;
       const D = o.daten || {}, T = o.telefone ? new Map(o.telefone.map(t => [t[0], t])) : null;
       this.zellen = (D.zellen || []).filter(z => !T || T.has(z.id)).map(z => ({ id: z.id, x: T ? T.get(z.id)[1] : z.x, y: T ? T.get(z.id)[2] : z.y, v: z.v, kurier: z.kurier || [], fahrdienst: z.fahrdienst || [] }));
       this.zid = new Map(this.zellen.map(z => [z.id, z]));
-      this.welt = null; this.f = null; this.kl = new Map(); this.still = new Map();
+      this.welt = null; this.f = null; this.kl = new Map(); this.pause_f = null;
       this.angebot = null; this.auftrag = null; this.zuletzt = null; this.nr = 0;
-      this.z = { abgenommen: 0, angenommen: 0, erfolg: 0, gescheitert: 0, lohn_pf: 0, zeit: 0, zu_spaet: 0, festnahme: 0, ausgestiegen: 0, aufgegeben: 0, ereignisse: 0 };
+      this.z = { abgenommen: 0, angenommen: 0, erfolg: 0, gescheitert: 0, lohn_pf: 0, zeit: 0, zu_spaet: 0, festnahme: 0, ausgestiegen: 0, aufgegeben: 0, buchung: 0, ereignisse: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     jetzt() { return this.welt ? this.welt.uhr.t : 0; }
     _nein(grund) { return { ok: false, grund }; }
     _sp() { return (this.welt && this.welt.spieler) || null; }
     _melde(art, x, y, r, daten) { if (!this.welt) return; this.z.ereignisse++; this.welt.ereignisse.melde(art, { x, y, reichweite: r, dauer: this.R.ereignis_s, von: 'telefon', daten }); }
-    _fenster() { const f = fenster(this.jetzt(), this.R); if (f !== this.f) { this.f = f; this.kl = klingeln(this.saat, f, this.zellen); for (const [id, ff] of this.still) if (ff !== f) this.still.delete(id); } return f; }
-    // Zellen, die jetzt klingeln (keine, solange ein Auftrag läuft; die angenommene schweigt bis zum nächsten Fenster)
+    // Fensterwechsel: neue Zellen; ein Angebot des alten Fensters verfällt (Grundsatz 12)
+    _fenster() { const f = fenster(this.jetzt(), this.R); if (f !== this.f) { this.f = f; this.kl = klingeln(this.saat, f, this.zellen); if (this.angebot && this.angebot.fenster !== f) this.angebot = null; } return f; }
+    // Zellen, die jetzt klingeln (keine, solange ein Auftrag läuft; nach einem angenommenen Auftrag keine mehr im selben Fenster – Fassung 2, Befund 2)
     klingelnde() {
-      this._fenster(); if (this.auftrag) return [];
-      const L = []; for (const id of this.kl.values()) if (!this.still.has(id)) { const z = this.zid.get(id); L.push({ id, x: z.x, y: z.y, v: z.v }); }
+      const f = this._fenster(); if (this.auftrag || this.pause_f === f) return [];
+      const L = []; for (const id of this.kl.values()) { const z = this.zid.get(id); L.push({ id, x: z.x, y: z.y, v: z.v }); }
       return L.sort((a, b) => a.id - b.id);
     }
     _sperre() {
@@ -79,7 +86,7 @@
       let L = this.klingelnde().filter(z => Math.hypot(z.x - p.x, z.y - p.y) <= this.R.nah_m); if (id != null) L = L.filter(z => z.id === id);
       if (!L.length) return this._nein('nichts_hier');
       const z = this.zid.get(L.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0].id), f = this.f;
-      const art = art_von(this.saat, z.id, f, this.R), wege = z[art]; if (!wege.length) return this._nein('nichts_hier');
+      const art = this.mit_auto ? art_von(this.saat, z.id, f, this.R) : 'kurier', wege = z[art]; if (!wege.length) return this._nein('nichts_hier');
       const weg = Math.floor(wurf(this.saat, 'tf-weg', z.id, f) * wege.length), W = wege[weg], st = stufe_nach_ruf(this.au ? this.au.ruf : 0, this.R);
       this.angebot = { zelle: z.id, fenster: f, art, stufe: st, weg, lohn_pf: lohn_pf(art, st, this.R), frist_s: frist_s(art, W, st, this.R), a: { id: W.a, x: W.ax, y: W.ay }, b: { id: W.b, x: W.bx, y: W.by } };
       this.z.abgenommen++; return { ok: true, angebot: Object.assign({}, this.angebot, { a: Object.assign({}, this.angebot.a), b: Object.assign({}, this.angebot.b) }) };
@@ -91,7 +98,7 @@
       const z = this.zid.get(A.zelle), p = this._sp(); if (!p || Math.hypot(z.x - p.x, z.y - p.y) > this.R.nah_m) return this._nein('zu_weit');
       const t = this.jetzt(), tempo = this.welt ? this.welt.uhr.tempo : 1;
       this.auftrag = Object.assign({ nr: ++this.nr, phase: 'abholen', seit: t, tempo, bis_t: t + this.R.abhol_s * tempo, festn0: this.festnahmen(), auto: null }, A);
-      this.angebot = null; this.still.set(A.zelle, A.fenster); this.z.angenommen++;
+      this.angebot = null; this.pause_f = A.fenster; this.z.angenommen++;
       this._melde('auftrag_angenommen', z.x, z.y, 0, { nr: this.nr, art: A.art, stufe: A.stufe });
       return { ok: true, auftrag: { nr: this.nr, art: A.art, stufe: A.stufe, phase: 'abholen' } };
     }
@@ -99,16 +106,19 @@
     _ende(ok, grund) {
       const X = this.auftrag; this.auftrag = null; let lohn = 0;
       if (ok) {
-        if (this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts')) lohn = X.lohn_pf;
-        this.z.erfolg++; this.z.lohn_pf += lohn; if (this.au) this.au.gib('auftrag', { art: X.art, nr: X.nr });
-      } else { this.z.gescheitert++; this.z[grund]++; }
+        if (this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts')) lohn = X.lohn_pf; else { ok = false; grund = 'buchung'; }
+      }
+      if (ok) { this.z.erfolg++; this.z.lohn_pf += lohn; if (this.au) this.au.gib('auftrag', { art: X.art, nr: X.nr }); }
+      else { this.z.gescheitert++; this.z[grund]++; }
       this.zuletzt = { nr: X.nr, art: X.art, stufe: X.stufe, ok, grund: ok ? null : grund, lohn_pf: lohn, t: this.jetzt() };
       const p = this._sp() || { x: 0, y: 0 }; this._melde('auftrag_ende', p.x, p.y, 0, { nr: X.nr, ok, grund: ok ? null : grund });
     }
     // ---------- fester Schritt: Festnahme, Frist, Übergaben ----------
     schritt(dt, welt) {
-      this.welt = welt; this._fenster(); const X = this.auftrag; if (!X) return;
-      const t = welt.uhr.t, p = welt.spieler;
+      this.welt = welt; this._fenster(); const X = this.auftrag, p = welt.spieler;
+      // ein Angebot verfällt, wenn der Spieler von der Zelle weggeht (Grundsatz 12, Befund 5)
+      if (!X) { const A = this.angebot; if (A && p) { const z = this.zid.get(A.zelle); if (Math.hypot(z.x - p.x, z.y - p.y) > this.R.nah_m) this.angebot = null; } return; }
+      const t = welt.uhr.t;
       if (this.festnahmen() > X.festn0) return this._ende(false, 'festnahme');
       if (t > X.bis_t) return this._ende(false, X.phase === 'abholen' ? 'zu_spaet' : 'zeit');
       const nah = (q, r) => Math.hypot(q.x - p.x, q.y - p.y) <= r;
@@ -133,10 +143,10 @@
         gruende: GRUND.reduce((s, g) => s + this.z[g], 0) !== this.z.gescheitert ? 1 : 0 };
     }
     zustand() {
-      const z = Object.values(this.z); z.push(this.f === null ? -1 : this.f, this.still.size, this.nr);
-      const A = this.angebot; z.push(A ? 1 : 0); if (A) z.push(A.zelle, A.fenster, A.art === 'kurier' ? 1 : 2, A.stufe, A.weg, A.lohn_pf);
+      const z = Object.values(this.z); z.push(this.f === null ? -1 : this.f, this.pause_f === null ? -1 : this.pause_f, this.nr);
+      const A = this.angebot; z.push(A ? 1 : 0); if (A) z.push(A.zelle, A.fenster, A.art === 'kurier' ? 1 : 2, A.stufe, A.weg, A.lohn_pf, A.frist_s);
       const X = this.auftrag; z.push(X ? 1 : 0);
-      if (X) z.push(X.nr, X.zelle, X.art === 'kurier' ? 1 : 2, X.stufe, X.weg, PHASE[X.phase] || 0, X.bis_t, X.lohn_pf, X.festn0, X.auto ? 1 : 0);
+      if (X) z.push(X.nr, X.zelle, X.art === 'kurier' ? 1 : 2, X.stufe, X.weg, PHASE[X.phase] || 0, X.bis_t, X.lohn_pf, X.festn0, X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s);
       return z;
     }
   }

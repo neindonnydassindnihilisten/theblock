@@ -373,7 +373,7 @@
       if (n && !tf.auftrag) z.push('nächste klingelnde Zelle: ' + n[0].id + ' (' + n[0].v + ') in ' + Math.round(n[1]) + ' m – Angebot: ' + TFK.art_von(tf.saat, n[0].id, f));
       if (tf.angebot && !tf.auftrag) { const a = tf.angebot; z.push('Angebot [Auftraggeber]: ' + ART[a.art] + ', Stufe ' + a.stufe + ', Lohn ' + dm(a.lohn_pf) + ' schwarz, Frist ' + Math.round(a.frist_s) + ' echte s ab der Abholung'); }
       const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; z.push('Auftrag ' + X.art + ' (Stufe ' + X.stufe + ', ' + dm(X.lohn_pf) + '): ' + PH[X.phase] + ' – Ziel in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s'); }
-      if (tf.zuletzt) { const L = tf.zuletzt; z.push('zuletzt: ' + L.art + ' – ' + (L.ok ? 'geschafft, ' + dm(L.lohn_pf) + ' schwarz, Ruf +3' : 'gescheitert: ' + (GRUND[L.grund] || L.grund))); }
+      if (tf.zuletzt) { const L = tf.zuletzt; z.push('zuletzt: ' + L.art + ' – ' + (L.ok ? 'geschafft, ' + dm(L.lohn_pf) + ' schwarz' + (au ? ', Ruf +' + au.R.quellen.auftrag : '') : 'gescheitert: ' + (GRUND[L.grund] || L.grund))); }
       if (m9) z.push(m9); return z.join('\n'); };
     const zeichne9 = () => { zl.style.display = 'block'; zl.textContent = text9(); };
     const springe = (x, y) => { const a = autoIst(); if (a && typeof autoSetzen === 'function') autoSetzen(a, x, y, a.b); if (window.__sp) { window.__sp.x = x; window.__sp.z = y; } };
@@ -384,7 +384,7 @@
     G9.knopf('Zur nächsten klingelnden Zelle (Kurier)', () => zuZelle('kurier'));
     G9.knopf('Zur nächsten klingelnden Zelle (Fahrdienst)', () => zuZelle('fahrdienst'));
     G9.knopf('Zum Ziel des Auftrags springen (Entwickler)', () => { const X = tf.auftrag; if (!X) { m9 = 'kein Auftrag'; return zeichne9(); } const q = X.phase === 'abholen' ? X.a : X.b; springe(q.x + (X.art === 'kurier' ? 1 : 3), q.y); m9 = 'zum Ziel gesprungen (' + (X.phase === 'abholen' ? 'Abholung' : 'Abgabe') + ')'; zeichne9(); });
-    G9.knopf('Zum nächsten Zeitfenster vorspulen', () => { W.uhr.t = (TFK.fenster(W.uhr.t) + 1) * tf.R.fenster_s + 60; m9 = 'zum nächsten Zeitfenster vorgespult (andere Zellen klingeln)'; zeichne9(); });
+    G9.knopf('Zum nächsten Zeitfenster vorspulen', () => { if (tf.auftrag) { m9 = 'erst den Auftrag beenden oder aufgeben (die Frist liefe sonst ab)'; return zeichne9(); } W.uhr.t = (TFK.fenster(W.uhr.t) + 1) * tf.R.fenster_s + 60; m9 = 'zum nächsten Zeitfenster vorgespult (neu gelost)'; zeichne9(); });
     G9.knopf('Ruf auf 12 setzen (Entwickler, Stufe 1)', () => { if (A.a4) A.a4.au.ruf = Math.max(A.a4.au.ruf, 12); m9 = 'Ruf ' + (A.a4 ? A.a4.au.ruf : '–'); zeichne9(); });
     setInterval(zeichne9, 250); window.__ausbauA9Zeichne = zeichne9;
     A.pakete.push('A9');

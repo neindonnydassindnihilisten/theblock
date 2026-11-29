@@ -908,10 +908,10 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     D['k3tf'] = json.load(open('art/karte3/telefon-daten.json'))
     _a9 = []
     _A9S = ('Ausbau A9 (Probe): Telefon-Aufträge, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A9 (Probe): Telefon-Aufträge“. Zettel „Telefon-Auftrag“ links (Platzhalter). '
-            'Je Viertel klingelt eine Telefonzelle (gelbe Säule über der grauen), alle 6 Spielstunden (12 echte Minuten) eine andere; solange ein Auftrag läuft, klingelt keine, die angenommene erst im nächsten Zeitfenster wieder. '
-            'Zu Fuß bis 3 m „Abnehmen“ (Angebot des [Auftraggebers]: Art, Lohn, Frist), dann „Annehmen“. Nicht im Auto, nicht als Fahrgast, nicht ab Fahndung Stufe 2. '
-            'Stufe nach Ruf (0 ab 0, 1 ab 12, 2 ab 35): mehr Lohn, knappere Frist. Lohn bei Erfolg Schwarzgeld bar (Kurier 500, Fahrdienst 300 DM × (1 + Stufe)) und Ruf +3; Scheitern kostet nichts. '
-            'Abholen in 5 echten Minuten (rotes Kästchen), danach die Frist bis zum Ziel (grünes Kästchen); eine Festnahme beendet den Auftrag. ')
+            'Je Viertel klingelt eine Telefonzelle (gelbe Säule über der grauen); alle 6 Spielstunden (12 echte Minuten) wird neu gelost (manchmal bleibt es dieselbe). Solange ein Auftrag läuft, klingelt keine; nach einem angenommenen Auftrag klingelt im selben Zeitfenster keine mehr. '
+            'Zu Fuß bis 3 m „Abnehmen“ (Angebot des [Auftraggebers]: Art, Lohn, Frist), dann „Annehmen“ – das Angebot verfällt, wenn du weggehst oder das Zeitfenster wechselt. Nicht im Auto, nicht als Fahrgast, nicht ab Fahndung Stufe 2. '
+            'Stufe nach Ruf (0 ab 0, 1 ab 12, 2 ab 35): mehr Lohn, knappere Frist. Lohn bei Erfolg Schwarzgeld bar (Kurier 500 / 750 / 1 000 DM, Fahrdienst 300 / 450 / 600 DM je Stufe) und Ruf +3; Scheitern kostet nichts. '
+            'Abholen in 5 echten Minuten (rotes Kästchen; beim Fahrdienst auch, Auto holen eingeschlossen), danach die Frist bis zum Ziel (grünes Kästchen); eine Festnahme beendet den Auftrag. „Zum nächsten Zeitfenster vorspulen“ geht nur ohne laufenden Auftrag. ')
     _A9F = 'Nur Kurier und Fahrdienst: Arten mit Kampf, Crews, Autos klauen, Rennen oder Sprühen fehlen (andere Spuren); kein Gespräch, keine Sprüche, kein Wegweiser im Motor; Leute und Polizei reagieren nicht auf Übergaben.'
     _om = next((o for o in D['orte'] if o['n'] == 'Test: Polizei – Telefonzelle am Markt'), None)
     if _om:
