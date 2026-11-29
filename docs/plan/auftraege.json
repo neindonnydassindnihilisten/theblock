@@ -27081,7 +27081,8 @@
    "okay": {
     "wortlaut": "Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste.",
     "wer": "Projektinhaber",
-    "wann": "29.11.2026, 20:09 (in der geplanten Aufgabe)"
+    "wann": "29.11.2026, 20:09 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-29 20:09"
    },
    "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d",
    "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Zweiter Prüfer (Subagent, pruefer-vorlage.md) über alle Stellen der Spur D in der ganzen Stadt auf Fassung 6b; Befunde beheben, soweit sie in den Grenzen der Spur D liegen (Generatoren der Läden, Banken, Wachen, Zellen); sonst mit Grund in den Kurzstand. Keine neuen Arten, keine neuen D6-Punkte. Bei neuen Daten: Kette, Prüfungen der Kerne, Probe, Ladetest neu.",
@@ -27261,7 +27262,7 @@
      "regel": "SB10 ist der Maßstab des Rundgangs (Lage der Läden); SB6 Altstadt-Parzellen 6–11 m (für WD25 nicht übertragbar), SB8 Platte."
     },
     "docs/plan/bauzettel-laeden-karte3.md": {
-     "zitat": "kartenregeln A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
      "regel": "Lageregeln des Bestands (A4, A26, O7) gelten auch für die neuen Stellen; Bestand (342) bleibt."
     },
     "docs/plan/uebergabe-gamedesign.md": {
@@ -27296,7 +27297,8 @@
     "stellen": [
      "Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)",
      "Test: Stadt – Großbank am Markt [Platzhalter]",
-     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)"
+     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)",
+     "Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt)"
     ],
     "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10, SB6, A26"
    },
