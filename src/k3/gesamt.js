@@ -140,6 +140,14 @@
         unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('fund', 'folgen', T.Fd); T.Fd.verbinde(W);
     }
+    // Paket A8b (29.11.2026, Auftrag 2026-11-29-0158-ausbau-a): Flohmarkt – nur mit dem Fund der Welt (Tasche, Sammlung, Wertmodell), Stände aus D.k3fm, Geld über den Topf der Bewohner
+    if (T.Fd && M.FM && hat('flohmarkt') && D.k3fm) {
+      T.Fm = new M.FM.Flohmarkt({ fund: T.Fd,
+        geld: G, wirtschaft: T.Wi, daten: D.k3fm, saat: o.saat ?? 1,
+        drin: () => !!(T.Q && T.Q.drin), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),
+        unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || T.auto) });
+      W.melde_an('flohmarkt', 'folgen', T.Fm); T.Fm.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

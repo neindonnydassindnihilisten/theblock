@@ -1,0 +1,7 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Flohmarkt (vor Paket A8b):
+✗ GM1 Flohmarkt in der Gesamtwelt
+✗ GM2 Festnahme, Gewahrsam und drinnen
+✗ GM3 im eigenen Auto und als Fahrgast
+✗ GM4 echte Wirtschaft: eigener Stand und Trödler
+✗ GM5 Gleichlauf und unberührt
+ERGEBNIS: 0 von 5 Prüfungen
