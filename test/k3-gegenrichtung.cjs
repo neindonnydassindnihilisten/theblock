@@ -15,7 +15,7 @@ const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', '
   'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: höchstens einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
   'G14 Beide stehen in der Engstelle: einer fährt (Regel 8)', 'G15 Langlauf Wallring: derselben Richtung weiter ohne Berührung (B1f)', 'G16 Gegenverkehr fährt gerade an',
   'G17 Wer drin ist, fährt nicht in einen Stehenden', 'G18 Keiner fährt an einem Wartenden vorbei (B3a)', 'G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft',
-  'G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h)'];
+  'G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h)', 'G21 Wer vor der Zone zu halten anfängt, hält durch (kein Nachfassen)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -84,6 +84,10 @@ const SOLL = {
   // „noch im Bogen“ heißt: noch in dem Bogen, in dem er startete (beim ersten Lauf gefunden: wer weiterfuhr, war nach 20 s schon im nächsten Bogen). Ausgangswert am Kern vor B1h:
   // 2-mal steht er mindestens 1 s wegen der Regel im Bogen (art/karte3/ausbau-b/b13-ausgangswert.txt; V8 fand an denselben Stellen 37 Hänger)
   g20_d: 1, g20_v: 4, g20_s: 20, g20_min: 300,
+  // G21 (Lauf 13, nach B1h): Szenen wie G8 (beide g8-Vorlauf davor); „Nachfassen“ = ein Wagen bremst mit mindestens g21_b m/s², fährt wieder an (über g21_an m/s²) und bremst danach
+  // noch einmal mit mindestens g21_b, bevor er aus seiner Spur ist. Grund: die Gegenprobe M48 („hört unter halt_b auf“) war nur im Langlauf G15 rot; seit B1h fängt der Nachbar das ab
+  // (b13-gegenrichtung.txt) – ihre Wirkung ist das Nachfassen (in G8 stärkste Bremsung 3,25 → 3,50 m/s²)
+  g21_b: 2.0, g21_an: 0.3,
 };
 
 // ---------- eigene Geometrie (wie test/k3-nebenspur.cjs) ----------
@@ -433,6 +437,15 @@ if (will('G20')) {
         if (m.segs[0][m.segs[0].length - 1] === 'B' + q.id) { drin++; if (b.length < 5) b.push('Bogen ' + q.id + ', Pkw ' + art + ': nach ' + SOLL.g20_s + ' s noch im Bogen'); }
       } } }
   pruef(P, faelle >= SOLL.g20_min && steht === 0 && drin === 0, faelle + ' Szenen (mindestens ' + SOLL.g20_min + '): ' + steht + '-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, ' + drin + '-mal ist er nach ' + SOLL.g20_s + ' s noch im Bogen' + (b.length ? ' · ' + b.join('; ') : ''));
+}
+// ---------- G21 ----------
+if (will('G21')) {
+  const P = P_('G21'), E = eng(); let faelle = 0, nach = 0, gebremst = 0; const b = [];
+  for (const e of E) { const w = paar(e, SOLL.vor_g8, SOLL.vor_g8); if (!w) continue; const m = lauf(w, SOLL.g2_s); faelle++;
+    for (let x = 0; x < 2; x++) { const t = m.tempo[x], bis = raus(m, x, w[x]), K = bis < 0 ? t.length : bis; let z = 0;
+      for (let k = 1; k < K; k++) { const a = (t[k] - t[k - 1]) / 0.1; if (z === 0 && -a >= SOLL.g21_b) { z = 1; gebremst++; } else if (z === 1 && a > SOLL.g21_an) z = 2; else if (z === 2 && -a >= SOLL.g21_b) { z = 3; break; } }
+      if (z === 3) { nach++; if (b.length < 4) b.push('Richtung ' + (x ? e.g : e.r) + ' ' + e.la + '/' + e.lb + ' m, Wagen ' + (x + 1)); } } }
+  pruef(P, faelle >= eng().length * 3 / 4 && gebremst >= SOLL.leer_min && nach === 0, faelle + ' Engstellen wie G8: ' + gebremst + '-mal bremst ein Wagen mit mindestens ' + SOLL.g21_b + ' m/s² (Fall nicht leer), ' + nach + '-mal fasst er nach (wieder anfahren, wieder bremsen)' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- Ergebnis ----------
 if (MUT) { console.log('ROT: ' + PRUEF.filter(p => !(erg.get(p) ?? false)).map(p => p.split(' ')[0]).join(',')); process.exit(0); }
