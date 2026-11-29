@@ -1,0 +1,2 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 16.87 MB
+SCHUSS-WELT: FEHLER ["SCHUSS fehlt in der Seite (window.__schuss)"]

@@ -807,6 +807,23 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
            dict(n='Test: Nahkampf – Kiosk (Schläger und Messer: umstoßen, umhauen, Geldbörse)', x=_ki['x'], z=_ki['z'], blick=_ki['blick'], fest=1, neu=1, k='Neu zum Testen',
                 soll=_NS + 'Hier: der Gehweg am Kiosk. „Waffe: Baseballschläger“, herantreten, „Zuschlagen, bis er liegt“ (5 Treffer, jeder stößt ihn um); fällt eine Geldbörse, „Zur nächsten Geldbörse gehen“ und „Geldbörse aufheben“ – oder 20 s warten: er steht auf, steckt sie ein und flieht. Dann „Waffe: Messer“ an einem anderen Läufer: er bleibt schwer verletzt liegen und ist nach 60 s abgeholt. Kommt keiner vorbei: „Läufer hinstellen und herantreten“.', fehlt=_NF)]
     D['orte'][1:1] = _nc
+    # C3 Schusswaffen und Waffenhandel (Auftrag 2026-11-29-1056-ausbau-c): Kern, Händler-Daten (dieselbe Datei wie test/k3-schuss.cjs, F58) und Probe; zwei Sprungpunkte „Test: Schusswaffen – …“
+    KERN += '\n' + open('src/k3/schuss.js').read()
+    D['k3sw'] = json.load(open('art/karte3/waffen-daten.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/schuss_probe.js').read()
+    _SS = ('Schusswaffen (Probe, Paket C3): sieben Waffen – Pistole 25 Punkte bis 30 m (12 Schuss), Revolver 45 (6), Maschinenpistole 15 bis 25 m (30), Schrotflinte 100 bis 5 m, danach weniger bis 15 m (6), Abgesägte 100 bis 3 m, bis 8 m (2), '
+           'Sturmgewehr 30 bis 75 m (30), Scharfschützengewehr 125 bis 100 m (5); jede mit eigenem Takt und Nachladen (1,5–3 s, leer geschossen von selbst). Geschossen wird in Blickrichtung: Ziel ist der nächste Läufer im Kegel von 10° ohne Wand; '
+           'bis zu einem Drittel der Reichweite trifft jeder Schuss, an der Reichweite jeder zweite. Wer angeschossen wird, flieht – auch wer sich im Nahkampf wehrte. Leben 0 durch einen Schuss: tot, liegt, nach 60 s abgeholt (Platzhalter); ein toter Bekannter aus Leute II kommt nie wieder. '
+           'Die Geldbörse fällt wie beim Umhauen; Geld fürs Töten gibt es nie. Händler unter der Hand: Hinterzimmer der beiden Hafenkneipen (täglich 10–1 Uhr) und das Pfandhaus an der Meile (werktags 7–18:30, samstags 7–14 Uhr), bis 3 m vor der Tür, nur bar (schwarz zuerst): '
+           'Pistole 500 DM, Revolver 400, Maschinenpistole 1.000, Schrotflinte 600, Abgesägte 350, Sturmgewehr 700, Scharfschützengewehr 2.500, je mit einer Packung; Packungen 30–90 DM; dazu Baseballschläger 35, Messer 25, Schlagring 20, Machete 40. '
+           'Mit einer Schusswaffe in der Hand schlägt man nicht – „Waffe weg (Faust)“. Entwickler-Menü (H) → „Schusswaffen (Probe)“: zum Händler, kaufen, wählen, Läufer in 5 oder 20 m vor dich stellen, schießen, nachladen. Zettel rechts: Waffe, Magazin, Ziel, Trefferchance, Händler. ')
+    _SF = 'Zielen mit der Maus, Fadenkreuz, Mündungsfeuer, Ton, Treffer an Autos und Dingen, Kopftreffer, Waffenkönnen, Schutzweste; Wurf- und Sprengwaffen; Reaktionen Dritter, Panik, Zeugen, Polizei und Fahndung für Schüsse und Tote (C4); Gegner mit Waffen (C4, C5): nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _H1 = D['k3sw']['haendler'][0]; _WL3 = {l['id']: l for l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    _sc = [dict(n='Test: Schusswaffen – Hafenkneipe (kaufen, Munition)', x=_H1['x'], z=_H1['y'], blick=round(math.atan2(_WL3[_H1['id']]['x'] - _H1['x'], -(_WL3[_H1['id']]['y'] - _H1['y'])), 2), fest=1, neu=1, k='Neu zum Testen',
+                soll=_SS + 'Hier: vor der Tür der Hafenkneipe %s (%s), Händler im Hinterzimmer, offen 10–1 Uhr. „1.000 DM bar dazu“, „Kaufen: Pistole“: 500 DM weg, Pistole mit 12 Schuss im Magazin und 38 im Vorrat; „Munition … kaufen“: 45 DM, Vorrat +50. Vor 10 Uhr: „der Laden hat zu“.' % (_H1['id'], _H1['viertel']), fehlt=_SF),
+           dict(n='Test: Schusswaffen – Markt (schießen, Schrot nach Abstand, tot)', x=_mk['x'], z=_mk['z'], blick=_mk['blick'], fest=1, neu=1, k='Neu zum Testen',
+                soll=_SS + 'Hier: der Markt. „Entwickler: alle Schusswaffen …“, „Wählen: Schrotflinte“, „Läufer in 5 m vor dich stellen“, „Schießen“: 100 Punkte, tot; „Läufer in 20 m …“ mit der Schrotflinte: nichts (bis 15 m). Mit der Pistole auf 20 m trifft etwa jeder vierte Schuss nicht. Nach 60 s ist der Tote abgeholt.', fehlt=_SF)]
+    D['orte'][1:1] = _sc
 # AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

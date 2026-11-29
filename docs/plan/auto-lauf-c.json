@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T11:07:33+01:00",
+ "herzschlag": "2026-11-29T11:10:48+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2 Nahkampf (Gegenproben-Lauf läuft) · C3 Schusswaffen (Kern 10 von 10; offen: Gegenproben, Probe, Ladetest, zweiter Prüfer)",
+ "paket": "C2 Nahkampf (Gegenproben-Lauf läuft) · C3 Schusswaffen (Kern 10 von 10, Probe, Ladetest ok; offen: Gegenproben, zweiter Prüfer)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: als Nächstes Probe tools/karte3/schuss_probe.js und Block in welt3.py"
+ "notiz": "Lauf 4: zweiter Prüfer C3 startet; Gegenproben Schuss nach denen des Nahkampfs"
 }
