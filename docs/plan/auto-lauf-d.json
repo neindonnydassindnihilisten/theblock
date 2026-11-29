@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T15:56:07+01:00",
+ "herzschlag": "2026-11-29T15:58:38+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "D1 Bestandsaufnahme",
+ "paket": "D2 Banken, Automaten, Post",
  "erledigt": [],
- "jetzt": "Lauf 1 seit 15:37: Ausgangsbau ok (ganze Kette byte-gleich, 11 min), Auftrag eingetragen, Recherche Sollwerte fertig; seit 16:0x schreibe ich das Messwerkzeug pruef_versorgung.py (D1), Ende etwa 16:40.",
+ "jetzt": "Lauf 1: D1-Messwerkzeug fertig (13 Befunde Ausgangswert); seit 16:1x Bauzettel D1/D2 und Generator-Regel Banken/Post in laeden.py, Ende etwa 17:30.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
