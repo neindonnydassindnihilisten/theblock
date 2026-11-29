@@ -798,7 +798,16 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
             ('Bekleidung im Kern [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe'),
              'neues Bekleidungs- oder Schuhgeschäft in der Innenstadt um den Markt (zentrenrelevant; 1 je 2 130 bzw. 7 100 Bewohner, Brandenburg 1993).'),
             ('Drogerie [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'drogerie', 'neue Drogerie (1 je 13 000 Bewohner, Brandenburg 1993).'),
-            ('Apotheke [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'apotheke', 'neue Apotheke (1 je 5 000 Bewohner, Rostock 1997).')):
+            ('Apotheke [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'apotheke', 'neue Apotheke (1 je 5 000 Bewohner, Rostock 1997).'),
+            # Lauf 3 (Antworten b, c, f, d und D6b; Bauzettel docs/plan/bauzettel-antworten-ab.md, -wohngebiet-ab.md)
+            ('Eckladen [Platzhalter] (Nordvorstadt)', lambda l: l['art'] == 'eckladen' and l['viertel'] == 'Nordvorstadt',
+             'kleiner Lebensmittelladen im Eckhaus an einer Wohnstraße (80–200 m², Vorbild Konsum/HO; neue Art, Antwort f); 1 je 4 000 Bewohner im Altbau, 150 m zum nächsten Lebensmittelladen.'),
+            ('Einkaufsstraße im Kern (Bekleidung nebeneinander)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'klamotten' and any(m['art'] in ('klamotten', 'schuhe') and m['id'] != l['id'] and math.dist((m['x'], m['y']), (l['x'], l['y'])) < 50 for m in _LD.values()),
+             'Bekleidung und Schuhe dürfen im Kern nebeneinander liegen (Antwort c); volle Dichte 1 je 2 130 mit Kundschaft aus dem Umland (Antwort d).'),
+            ('Reisebüro [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'reisebuero' and l['viertel'] == 'Nordvorstadt',
+             'neues Reisebüro (1 je 6 100 Bewohner, Nationalatlas Bd. 10); vorher hatte die Nordvorstadt keines.'),
+            ('Gaststätte Platte Ost [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'kneipe' and l['viertel'] == 'Platte Ost',
+             'Wohngebietszentrum der Platte: Gaststätte, Fleischer, Bäcker (Goldene Kruste), Post im Erdgeschoss der Riegel an der Ladenzeile (WD24).')):
         _l = _erste(_f)
         if not _l: continue
         _x, _y, _b = _vor_laden(_l['id'])

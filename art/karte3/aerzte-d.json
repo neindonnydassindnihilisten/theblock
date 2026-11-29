@@ -7,30 +7,30 @@
 {
 "id": "A01",
 "art": "arzt",
-"haus": "T2812_4",
+"haus": "T2812_3",
 "viertel": "Platte Ost",
 "x": 1324.8,
-"y": 374.8,
+"y": 331.8,
 "ort": "Ärztehaus an der Ladenzeile",
 "geschoss": 1
 },
 {
 "id": "A02",
 "art": "arzt",
-"haus": "T2812_4",
+"haus": "T2812_3",
 "viertel": "Platte Ost",
 "x": 1324.8,
-"y": 374.8,
+"y": 331.8,
 "ort": "Ärztehaus an der Ladenzeile",
 "geschoss": 1
 },
 {
 "id": "A03",
 "art": "arzt",
-"haus": "T2812_4",
+"haus": "T2812_3",
 "viertel": "Platte Ost",
 "x": 1324.8,
-"y": 374.8,
+"y": 331.8,
 "ort": "Ärztehaus an der Ladenzeile",
 "geschoss": 1
 },
@@ -177,20 +177,20 @@
 {
 "id": "A18",
 "art": "arzt",
-"haus": "G1457",
+"haus": "G1615",
 "viertel": "Nordvorstadt",
-"x": 642.7,
-"y": 939.1,
+"x": 931.2,
+"y": 570.0,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
 {
 "id": "A19",
 "art": "arzt",
-"haus": "G1615",
+"haus": "G1457",
 "viertel": "Nordvorstadt",
-"x": 931.2,
-"y": 570.0,
+"x": 642.7,
+"y": 939.1,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
@@ -217,20 +217,20 @@
 {
 "id": "A22",
 "art": "arzt",
-"haus": "G1121",
+"haus": "G542",
 "viertel": "Nordvorstadt",
-"x": 381.8,
-"y": 593.1,
+"x": 1187.0,
+"y": 659.0,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
 {
 "id": "A23",
 "art": "arzt",
-"haus": "G542",
+"haus": "G1121",
 "viertel": "Nordvorstadt",
-"x": 1187.0,
-"y": 659.0,
+"x": 381.8,
+"y": 593.1,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
@@ -367,10 +367,10 @@
 {
 "id": "A37",
 "art": "arzt",
-"haus": "G3012",
+"haus": "G3051",
 "viertel": "Ostvorstadt",
 "x": 1943.2,
-"y": 1489.8,
+"y": 1459.7,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
