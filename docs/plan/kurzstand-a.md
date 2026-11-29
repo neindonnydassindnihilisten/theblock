@@ -28,6 +28,7 @@ Kerne in `src/k3/` (neu in Spur A: `arbeit.js`, `kleinkram.js`, `aufstieg.js`, `
 - Langlauf: [Ware 7] täglich bis Tag 10 → abhängig ab Tag 2, 252 Spielstunden Entzug in 30 Tagen; wöchentlich [Ware 1] → nie abhängig.
 - Zweiter Prüfer: 16 Befunde, 14 von 21 Varianten grün – alle eingearbeitet (Bauzettel Abschnitt 12, LA23). LA18 einmal (Zeile der Sucht in `gesamt.js` wiederholt, Suchskript fand es sofort).
 - Danach: `k3-ware` 11/11, `k3-sucht-gesamt` 4/4 (8/8), Mutationslisten nur die 16 bekannten „P V“; Hauptspieldatei byte-gleich. `k3-gesamt`: 11/12, nur G4 (alter Befund Spur B); Rausch in G1 (27 Systeme), Vergleichsstand ware.js de9ff88, rausch.js 4a7e206 (`art/karte3/gesamt-test-lauf13.txt`). Abnahme: eigene 8 Punkte erfüllt; offen wie Lauf 5–12 (Entscheidungsliste heute, 21:30 als Stoppzeit – für den Zusammenführ-Lauf).
+- Selbststart des nächsten Laufs (`fire_trigger`) um 09:43 wieder abgelehnt (nicht umgangen) – der stündliche Start bleibt als Rückfall.
 - Spur B beim Schluss: Sperre „läuft 09:22, keins – Prüflauf nach Schlussstand (Lauf 10)“, erledigt B1–B9 (alle Pakete der Spur B) – sobald dort „frei“ steht, A7 – A7 weiter zurückgestellt.
 
 ## 3g. Lauf 12 – gemessen (29.11., 06:02–07:45, Opus 5.5)
