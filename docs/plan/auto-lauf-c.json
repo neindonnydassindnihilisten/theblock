@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T09:57:49+01:00",
+ "herzschlag": "2026-11-29T09:59:58+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2 Nahkampf (angefangen: Kern 10 von 10, Probe gebaut; offen: Ergebnis der 165 Gegenproben, Ladetest der Probe, zweiter Prüfer, Wahlen, Kurzstand)",
+ "paket": "C2 Nahkampf (angefangen: Kern 10 von 10, Probe gebaut; läuft: 165 Gegenproben; offen: Ladetest, zweiter Prüfer, Wahlen)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: als Nächstes C2 Gegenproben zu Ende (node test/k3-nahkampf.cjs), Ladetest, zweiter Prüfer"
+ "notiz": "Lauf 4: Gegenproben laufen, zweiter Prüfer startet; danach Ladetest node test/k3-nahkampf-welt.cjs aus einem Arbeitsordner"
 }

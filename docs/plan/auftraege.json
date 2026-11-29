@@ -26876,7 +26876,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Erst C1 zu Ende messen (nichts Neues am Kern Leben, nur der Nachweis: Prüfung, alle 170 Gegenproben, Ladetest der Probe). Dann C2: ein Rechenkern Nahkampf (src/k3/nahkampf.js) – der Spieler schlägt Läufer mit der Faust oder einer Schlag- oder Stichwaffe (Schaden, Takt, Reichweite je Waffe), Leute haben Leben, gehen zu Boden (umgehauen), lassen manchmal ihre Geldbörse fallen (Betrag nach Schicht, Geld nur über geld.js), wehren sich oder fliehen; Treffer auf den Spieler gehen über den Kern Leben. Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Reaktionen Dritter und der Polizei gehören zu C4, Waffenhandel zu C3. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -26940,19 +26940,19 @@
      "nr": 4,
      "text": "C2: Rechenkern src/k3/nahkampf.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben (Mutationen des Kerns) alle rot",
      "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
     },
     {
      "nr": 5,
      "text": "C2: Probe-Spieldatei der Spur mit Sprungpunkten „Test: Nahkampf – …“ in „Neu zum Testen“, Ladetest",
      "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
     },
     {
      "nr": 6,
      "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
      "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
     },
     {
      "nr": 7,
@@ -26972,7 +26972,7 @@
      "nr": 8,
      "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
      "status": "offen",
-     "fehlt": "am Ende des Laufs"
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
     }
    ],
    "gelesen": {
@@ -27012,6 +27012,119 @@
     "f4": "Vor dem Kern: test/k3-nahkampf.cjs mit eigener Soll-Tabelle und Gegenproben in test/k3-nahkampf-mutationen.cjs; Ausgangswert art/karte3/nahkampf-ausgangswert.txt („Kern fehlt“). Danach Ladetest test/k3-nahkampf-welt.cjs vor der Probe-Datei, zweiter Prüfer mit eigenen Fehlervarianten.",
     "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ mit Knöpfen (Waffe wählen, zuschlagen, Geldbörse aufheben, Läufer herstellen), Zettel mit Waffe, nächstem Läufer, seinem Leben und Zustand; Sprungpunkte „Test: Nahkampf – …“ in „Neu zum Testen“. Der Projektinhaber sieht es in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: ein neuer Kern, eine neue Probe-Datei, zwei bis drei Sprungpunkte im Block AUSBAU-C von welt3.py (wirkt nur mit AUSBAU_C=1). Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne (npc.js, npc2.js, fuss.js, leben.js, geld.js nur über ihre Schnittstellen)."
+   },
+   "fehlt": "Lauf 3 endete am 28.11. nach 02:43 vorzeitig (Gegenproben-Lauf, Ladetest, zweiter Prüfer, Wahlen, Kurzstand offen); weiter im Folgeauftrag 2026-11-29-0959-ausbau-c"
+  },
+  {
+   "id": "2026-11-29-0959-ausbau-c",
+   "zeit": "2026-11-29 09:59",
+   "eingetragen": "29.11.2026, 09:59",
+   "system": "nahkampf",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md mit Nachträgen 5 und 6, Anweisung ausbau-lauf-c.md), erster Lauf auf Opus 5.5 nach „Los“ des Projektinhabers (29.11.2026, 09:55): Paket C2 Nahkampf dort weiterführen, wo es steht (Kern, Prüfung 10/10, Probe da) – Gegenproben zu Ende, Ladetest, zweiter Prüfer, Befunde beheben, Wahlen; danach C3 Schusswaffen und Waffenhandel",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "C2 fertig machen, nichts neu erfinden: alle Gegenproben (Mutationen des Kerns) zu Ende laufen lassen und nicht erkannte mit Fällen schließen, Ladetest der Probe am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben (Kern und Prüfung), Wahlen in wahlen-c.md. Danach C3 nach demselben Ablauf. Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nachträge 28./29.11. in ausbau-1127.md (Abschnitt 5 Byte für Byte aus Zweig A, Abschnitt 6 eigen), Stopp und Co-Authored-By in ausbau-lauf-c.md angepasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 5. Nachtrag 28.11.2026, 13:3x",
+        "## 6. Nachtrag 29.11.2026, 09:55: Spur C läuft wieder",
+        "„Los“"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-lauf-c.md",
+       "enthaelt": [
+        "nach dem 29.11.2026, 21:30",
+        "Co-Authored-By: Claude Opus 5.5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C2: Prüfung grün, alle Gegenproben (Mutationen des Kerns) rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 3,
+     "text": "C2: Ladetest der Probe-Spieldatei ohne Fehler, Sprungpunkte „Test: Nahkampf – …“",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 5,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Spur C läuft wieder, auf Opus 5.5 (`claude-opus-5-5`), als zweiter Strang neben A",
+     "regel": "In Lauf 4 ganz gelesen (Abschnitte 1–6). Weiter bei C2, dann C3; Stopp 29.11., 21:30; Wahlen mit „27.–29.11., kippbar“; ohne Pausen, vor dem Ende Stand sichern und nächsten Lauf starten."
+    },
+    "docs/plan/ausbau-lauf-c.md": {
+     "zitat": "Lieber ein Paket fertig und geprüft als zwei halb.",
+     "regel": "In Lauf 4 ganz gelesen. C2 wird erst fertig (Gegenproben, Ladetest, zweiter Prüfer), dann C3."
+    },
+    "docs/plan/kurzstand-c.md": {
+     "zitat": "Gegenproben sind **Mutationen des Kerns** in eigener Datei, je Regel und je Zahl aus REGELN mindestens eine",
+     "regel": "In Lauf 4 ganz gelesen (Fassung 1). Schnittstellen und Regeln aus Anhang E gelten; Stand aus git log und den Dateien ergänzt."
+    },
+    "docs/plan/lehren-c.md": {
+     "zitat": "Ein Zustand, der etwas ausschließt („im Krankenhaus keine Fahndung“), wird **in jeder Runde des Zustands** durchgesetzt",
+     "regel": "In Lauf 4 ganz gelesen (LC1–LC4). Herzschlag nur über tools/ausbau_c_stand.py; Grenzen genau treffen; Ausschluss jede Runde; Ladetest misst in einem Aufruf."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "In Lauf 4 ganz gelesen. Der zweite Prüfer bekommt Bauzettel, Kern und Prüfung; Befunde sind Fehler."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "In Lauf 4 ganz gelesen. Der zweite Prüfer läuft als eigener Agent und baut eigene Fehlervarianten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten wie Auftrag 2026-11-28-0212-ausbau-c (Läufer, Profile, Haushalte, Inventar, Leben). Stand beim Start des Laufs gemessen (29.11., 09:59): Prüfung 10 von 10 ohne Gegenproben, 16 s je Lauf.",
+    "f2": "Annahmen: (a) die 165 Gegenproben laufen in rund 25 min zu Ende (16 s je Lauf, zwei zugleich) – gemessen; (b) der Ladetest test/k3-nahkampf-welt.cjs ist vor der Probe geschrieben und läuft aus einem Arbeitsordner – wird gemessen.",
+    "f3": "Kein Flick: C2 wird zu Ende gemessen; Befunde des zweiten Prüfers werden im Kern und in der Prüfung behoben, nicht durch Lockern (F56).",
+    "f4": "Messen zuerst: Gegenproben-Lauf vor dem zweiten Prüfer gestartet; jede grün gebliebene Variante bekommt einen Fall.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ und Sprungpunkte „Test: Nahkampf – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: nur Kern Nahkampf, seine Prüfung und seine Probe; bestehende Kerne nur über ihre Schnittstellen."
    }
   }
  ]
