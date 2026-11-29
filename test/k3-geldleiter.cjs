@@ -181,7 +181,8 @@ function still() {
   { const T = welt({ nur: NUR }); T.W.schritt(); T.W.schritt(); T.W.laufe(7 * TAG);
     const BL = LAEDEN.filter(l => l.tuer && T.Be.kaufbar(l.id) && T.Be.S.get(l.id).stand === 'offen').map(l => [l, T.Be.preis(l.id)]).sort((a, b) => a[1] - b[1]), B = BL[0];
     r.laden_preise_dm = BL.map(x => x[1] / 100);
-    if (B) { const [l, P] = B; T.G.schoepfe('sp:bar', P, 's', 'entwickler'); T.G.schoepfe('sp:bar', 50000000, 'w', 'entwickler'); an(T, ...tuer(l)); const k = T.Be.kaufen(l.id);
+    // Fassung 3 (Lauf 16): erst kaufen, dann das Schwarzgeld zum Waschen schöpfen – seit dem 29.11. nimmt der Kauf Schwarzgeld zuerst, sonst fehlt es danach beim Einlegen (gemessen: wasch_rate 0)
+    if (B) { const [l, P] = B; T.G.schoepfe('sp:bar', P, 's', 'entwickler'); an(T, ...tuer(l)); const k = T.Be.kaufen(l.id); T.G.schoepfe('sp:bar', 50000000, 'w', 'entwickler');
       const w0 = T.G.bilanz.gewaschen, t0 = T.W.uhr.t; if (ok(k)) T.Be.einlegen(l.id, 50000000); T.W.laufe(30 * TAG); an(T, ...tuer(l)); const a = T.Be.abholen(l.id); const eh = (T.W.uhr.t - t0) / ECHT_H;
       const ein = ok(a) ? a.betrag / 100 : 0, gew = (T.G.bilanz.gewaschen - w0) / 100;
       // die Einnahmen enthalten das Gewaschene (nach Steuer) – der Laden selbst bringt den Rest (zweiter Prüfer, Befund 8); Amortisation ohne Waschen
@@ -271,7 +272,7 @@ const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen (' + 
 if (MUT) console.log('ROT: ' + ROT_TEILE.join(' '));
 console.log(zeile);
 if (!MUT && !KERN) { const aus = erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n\n' + tab.join('\n') + '\n\n' + JSON.stringify({ WEGE: WEGE.map(W => Object.assign({}, W, { fehler: W.fehler })), ST, LEITER, VARIANTEN, ROT_TEILE }) + '\n' + zeile + '\n';
-  fs.writeFileSync(path.join(ROOT, A_.includes('--ausgang') ? 'art/karte3/geldleiter-ausgangswert.txt' : 'art/karte3/geldleiter-test.txt'), aus); log(tab.join('\n')); }
+  fs.writeFileSync(path.join(ROOT, A_.includes('--ausgang') ? 'art/karte3/geldleiter-ausgangswert.txt' : NURW ? 'art/karte3/geldleiter-wege.txt' : 'art/karte3/geldleiter-test.txt'), aus); log(tab.join('\n')); }
 // ---------- Gegenproben (im Modus --kurz; erkannt, wenn eine Prüfung rot wird, die der unveränderte Kern im selben Modus grün hat) ----------
 if (!MUT && !KERN && A_.includes('--gegenproben')) {
   const MU = require('./k3-geldleiter-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'geldleiter-mut-' + process.pid + '-'));
