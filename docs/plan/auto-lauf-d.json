@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T17:45:13+01:00",
+ "herzschlag": "2026-11-29T17:51:00+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "D3–D5 Fassung 3",
+ "paket": "D3–D6",
  "erledigt": [],
- "jetzt": "Lauf 1: Kette Fassung 3 seit 17:38 (laeden.py fertig), Ende etwa 17:52; Prüfungen der Kerne auf Fassung 2 zeigen 6 rote Prüfungen (Wirtschaft W8 behoben über Tabelle, Betriebe B4, Lieferwagen, NPC I/II) – Ursachen werden untersucht.",
+ "jetzt": "Lauf 1: Kette Fassung 4 seit 18:00 (Bekleidung halbe Dichte nach Messung „in Not“, Ärzte D6 als Daten), Ende etwa 18:14; danach Prüfungen der Kerne (rund 20 min), Probe, Ladetest, Kurzstand.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
