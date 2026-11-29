@@ -81,8 +81,9 @@ const SOLL = {
   // G20 (B1h, Lauf 13, 29.11.): je Bogen, dessen Ausfahrt auf haupt/sammel/schnell liegt und eine Gegenspur hat: der lange Wagen (12 m) mit der Nase g20_d m im Bogen, Tempo g20_v m/s; ein Pkw auf der
   // Gegenspur – (a) steht mit der Nase 1 m vor deren Ende (an der Haltelinie, Höchsttempo 0,001), (b) kommt gerade aus der Kreuzung (Nase 1 m nach ihrem Anfang, 5 m/s); g20_s s.
   // Gezählt wird, wie oft der lange Wagen im Bogen wegen der Regel steht (ggHalt, unter 0,5 m/s) – verkehr.md Regel 7 „Kreuzung freihalten“ (StVO § 11 Abs. 1) –, und ob er nach g20_s s aus dem Bogen ist.
-  // Fall nicht leer: am Kern vor B1h stand er in mindestens g20_alt Szenen so im Bogen (gemessen 29.11., Lauf 13: art/karte3/ausbau-b/b13-ausgangswert.txt; V8 fand dieselben Hänger)
-  g20_d: 1, g20_v: 4, g20_s: 20, g20_min: 300, g20_alt: 20,
+  // „noch im Bogen“ heißt: noch in dem Bogen, in dem er startete (beim ersten Lauf gefunden: wer weiterfuhr, war nach 20 s schon im nächsten Bogen). Ausgangswert am Kern vor B1h:
+  // 2-mal steht er mindestens 1 s wegen der Regel im Bogen (art/karte3/ausbau-b/b13-ausgangswert.txt; V8 fand an denselben Stellen 37 Hänger)
+  g20_d: 1, g20_v: 4, g20_s: 20, g20_min: 300,
 };
 
 // ---------- eigene Geometrie (wie test/k3-nebenspur.cjs) ----------
@@ -429,7 +430,7 @@ if (will('G20')) {
         const W = [{ seg: 'B' + q.id, d: SOLL.g20_d, l: SOLL.lang, v: SOLL.g20_v }, art === 'steht' ? { seg: 'S' + g + '_' + t.i, d: Lg - 1, l: SOLL.kurz, v: 0, vmax: 0.001 } : { seg: 'S' + g + '_' + t.i, d: 1 + SOLL.kurz, l: SOLL.kurz, v: 5 }];
         let st = 0; const m = lauf(W, SOLL.g20_s, { jeSchritt: (t_, A, V) => { const x = A[0]; if (V.autos.includes(x) && x.seg[0] === 'B' && x.v < 0.5 && x.ggHalt) st++; } }); faelle++;
         if (st >= 30) { steht++; if (b.length < 5) b.push('Bogen ' + q.id + ' (Ausfahrt ' + nach + '), Pkw ' + art + ': steht ' + (st / 30).toFixed(1) + ' s im Bogen'); }
-        if (m.segs[0][m.segs[0].length - 1][0] === 'B') { drin++; if (b.length < 5) b.push('Bogen ' + q.id + ', Pkw ' + art + ': nach ' + SOLL.g20_s + ' s noch im Bogen'); }
+        if (m.segs[0][m.segs[0].length - 1] === 'B' + q.id) { drin++; if (b.length < 5) b.push('Bogen ' + q.id + ', Pkw ' + art + ': nach ' + SOLL.g20_s + ' s noch im Bogen'); }
       } } }
   pruef(P, faelle >= SOLL.g20_min && steht === 0 && drin === 0, faelle + ' Szenen (mindestens ' + SOLL.g20_min + '): ' + steht + '-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, ' + drin + '-mal ist er nach ' + SOLL.g20_s + ' s noch im Bogen' + (b.length ? ' · ' + b.join('; ') : ''));
 }

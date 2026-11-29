@@ -31,5 +31,14 @@ module.exports = [
   ['M36 Warten nie gezählt', 'verkehr.js', 'if (f.nbBrems && a.v < NB.steh_v) a.nbWarte = (a.nbWarte || 0) + dt;', 'if (false) a.nbWarte = 0;', 'N14'],
   ['M37 Lage nach dem eigenen Schritt (wer zuerst fuhr, liegt vorn)', 'verkehr.js', 'xp = (xv && xv[0] === x.seg ? xv[1] : x.d) * ca.L / ts.L.l;', 'xp = x.d * ca.L / ts.L.l;', 'N10'],
   ['M38 gleich lang gewartet nur genau gleich', 'verkehr.js', 'warte_gleich_s: 0.15', 'warte_gleich_s: 0', 'N14'],
-  ['M30 Bremsen des anderen nicht gemerkt', 'verkehr.js', 'a.nbAcc = acc;', 'a.nbAcc = 0;', 'N8']
+  ['M30 Bremsen des anderen nicht gemerkt', 'verkehr.js', 'a.nbAcc = acc;', 'a.nbAcc = 0;', 'N8'],
+  // B1h (Lauf 13, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md Abschnitt 6): je Teilregel eine
+  ['MH1 Anfahren des Vorderen nicht gerechnet', 'verkehr.js', 'w.lang = true; wegeX.push(w);', '', 'N15,N5'],
+  ['MH2 Anfahren des Vorderen nur 4 s voraus', 'verkehr.js', '(wegX.lang ? GG.zeit_s : NB.zeit_s)', 'NB.zeit_s', 'N15,N5'],
+  ['MH3 ohne Puffer', 'verkehr.js', 'puffer_m: 1.0', 'puffer_m: 0', 'N15,N5'],
+  ['MH4 eigenes Anfahren nicht gerechnet', 'verkehr.js', '(b === 0 && !!wAn && trifft1(0, wegX, wAn))', 'false', 'N15,N5'],
+  ['MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach', 'verkehr.js', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '', 'N15,N5'],
+  ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !(x.ggHalt && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
+  ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'if (halt) { const D = xp - ca.pos - NB.puffer_m;', 'if (false) { const D = xp - ca.pos - NB.puffer_m;', 'N15,N5'],
+  ['MH8 Halt vorn im Anfahrweg nicht beachtet', 'verkehr.js', 'if (!halt && f0 && wegeX.some(w => w.lang))', 'if (false)', 'N5,N15'],
 ];

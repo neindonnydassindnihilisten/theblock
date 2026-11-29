@@ -51,4 +51,9 @@ module.exports = [
   ['M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen', 'verkehr.js', 'for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }', '}', 'G12,G2'],
   ['M53 kein sanftes Ende des Haltens', 'verkehr.js', ' if (a.v < 1 && D < 0.3 && a.ggHalt) bh = Math.min(bh, GG.halt_b);', '', 'G12'],
   ['M45 Vorausschau 4 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 4.0', 'G8,G12'],
+  // B1h (Lauf 13, 29.11.2026; Bauzettel Abschnitt 6): Zone nur auf der Strecke
+  ['MG1 Zone bis an die Spurenden (ohne Abstand von der Kreuzung)', 'verkehr.js', 'z = z.map(q => [Math.max(q[0], l + GG.kreuz_m), Math.min(q[1], s.L.l - GG.kreuz_m)]).filter(q => q[1] >= q[0]);', '', 'G20'],
+  ['MG2 Abstand von der Kreuzung 0 m', 'verkehr.js', 'kreuz_m: 7.5', 'kreuz_m: 0', 'G20'],
+  ['MG3 Abstand von der Kreuzung 15 m (nimmt der Strecke den Schutz)', 'verkehr.js', 'kreuz_m: 7.5', 'kreuz_m: 15', 'G9,G11,G17'],
+  ['MG4 Heck darf noch vor der Spur liegen', 'verkehr.js', 'Math.max(q[0], l + GG.kreuz_m)', 'Math.max(q[0], GG.kreuz_m)', 'G20'],
 ];
