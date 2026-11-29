@@ -29,7 +29,9 @@ const SOLL = {
   schrot_rest: 0.3, kegel_grad: 10, treffer_fern: 0.5, haendler_m: 3, haendler: ['L007', 'L008', 'L145'], abholen_s: 60,
   ereignis: { schuss: { reichweite: 150, dauer: 60 }, sonst: { reichweite: 30, dauer: 60 }, kauf: { reichweite: 0 } },
   arten: ['schuss', 'schuss_treffer', 'person_tot', 'waffe_gekauft'], leben: 100, runden_je_s: 30, tag: 86400,
-  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
+  // seit C4 (Auftrag 2026-11-29-1203-ausbau-c): npc.js, polizei.js, npc2.js nur mit Block AUSBAU-C (neue Tat-Arten der Kampfreaktion)
+  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js'],
+  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
     '13134d9': ['src/k3/leben.js'] }
 };
 const WN = Object.keys(SOLL.waffen), RD = SOLL.runden_je_s, rd = s => Math.round(s * RD), takt_r = w => Math.ceil(SOLL.waffen[w].takt * RD - 1e-6);
@@ -70,7 +72,7 @@ function welt(o = {}) {
   if (!o.leute) T.N2.mit_benannten = false;
   T.L = LM.verknuepfe({ W: T.W, G: T.G, P: T.P, Q: T.Q, MB: T.fahrgast, daten: JSON.parse(JSON.stringify(LD0)), im_auto: () => !!T.auto });
   T.K = NK.verknuepfe({ W: T.W, F: T.F, N: T.N, N2: T.N2, G: T.G, L: T.L, Q: T.Q, im_auto: () => !!T.auto });
-  if (!o.ohneSchuss) T.S = SK.verknuepfe({ W: T.W, K: T.K, F: T.F, N: T.N, G: T.G, L: T.L, Q: o.ohneInventar ? null : T.Q, Wi: o.ohneWi ? null : T.Wi, daten: JSON.parse(JSON.stringify(WD0)), im_auto: () => !!T.auto });
+  if (!o.ohneSchuss) T.S = (o.SK || SK).verknuepfe({ W: T.W, K: T.K, F: T.F, N: T.N, G: T.G, L: T.L, Q: o.ohneInventar ? null : T.Q, Wi: o.ohneWi ? null : T.Wi, daten: JSON.parse(JSON.stringify(o.wd || WD0)), im_auto: () => !!T.auto });
   return T;
 }
 const schritte = (T, n) => { for (let i = 0; i < n; i++) T.W.schritt(); };
@@ -361,7 +363,8 @@ versuch(9, () => { (() => {
   (() => { let n = 0; for (const [c, L] of Object.entries(SOLL.unberuehrt)) { let da = true; try { cp.execSync('git cat-file -t ' + c, { cwd: ROOT, stdio: 'pipe' }); } catch (e) { da = false; }
       if (!da) { f.push('Vergleichs-Commit ' + c + ' fehlt im Klon'); continue; }
       for (const d of L) { const alt = cp.execSync('git show ' + c + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }), neu = fs.readFileSync(path.join(ROOT, d)); n++; if (crypto.createHash('sha1').update(alt).digest('hex') !== crypto.createHash('sha1').update(neu).digest('hex')) f.push(d + ' geändert seit ' + c); } }
-    MESS.push(n + ' Dateien unverändert'); })();
+    for (const d of SOLL.nur_block) { n++; const alt = cp.execSync('git show f9005ac:' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(), neu = fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, ''); if (neu !== alt) f.push(d + ': mehr geändert als der Block AUSBAU-C'); }
+    MESS.push(n + ' Dateien unverändert (davon ' + SOLL.nur_block.length + ' bis auf den Block AUSBAU-C)'); })();
   // Probelauf: derselbe kurze Ablauf in Node und im Browser; zweimal gleich
   (() => { const p1 = SK.probelauf(K3, GM, NK, JSON.parse(JSON.stringify(GO))), p2 = SK.probelauf(K3, GM, NK, JSON.parse(JSON.stringify(GO))); if (JSON.stringify(p1) !== JSON.stringify(p2)) f.push('Probelauf nicht gleich');
     if (!(p1.schuesse >= 10) || !(p1.tot >= 1) || !(p1.gekauft >= 1)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));
@@ -430,6 +433,52 @@ versuch(10, () => { (() => {
   // v13: ein Toter, der vor dem Abholen aus der Blase fällt, bleibt weg
   (() => { const T = welt(); gib(T, 'sniper'); const m = frei_auf(T, 5); T.S.schiesse(); if (!st(T, m) || st(T, m).lage !== 'tot') { f.push('Fall leer: nicht tot'); return; } const rec = T.N2.rec(m.benannt); T.F.entferne(m, 'test'); schritte(T, 1);
     if (T.N2.wo(rec, T.W.uhr.t + 100 * SOLL.tag) !== null) f.push('aus der Blase gefallener Toter ist unterwegs'); })();
+  // Gegenproben Lauf 4 (20 nicht erkannt): Munition nur mit der Waffe im Inventar, auch in derselben Runde; Nahkampfwaffe gewählt: Hand ohne Schusswaffe; gib legt nicht doppelt hin
+  (() => { const T = welt(); gib(T, 'pistole'); const I = T.Q.inventar; I.waffen.splice(I.waffen.indexOf('pistole'), 1); const M = T.S.munition('pistole'); if (M.mag || M.vorrat) f.push('Munition ohne Waffe im Inventar: ' + JSON.stringify(M));
+    T.S.gib('pistole'); T.S.gib('pistole'); if (I.waffen.filter(w => w === 'pistole').length !== 1) f.push('gib legt die Pistole doppelt ins Inventar'); T.S.waehle('pistole');
+    T.K.nimm('messer'); const r = T.S.waehle('messer'); if (!r || !r.ok || T.S.hand() !== null || T.K.hand() !== 'messer') f.push('Messer gewählt: Hand ' + T.S.hand() + ' / ' + T.K.hand()); })();
+  // Waffe weg (Festnahme) während des Nachladens: kein Absturz, Nachladen aus; ohne Vorrat lädt ein leeres Magazin nicht (dann „keine Munition“, nicht „lädt“)
+  (() => { const T = welt(); gib(T, 'pistole'); leer_weit(T); for (let k = 0; k < P.mag; k++) { T.S.schiesse(); schritte(T, takt_r('pistole')); } if (!T.S.lade_w) { f.push('Fall leer: lädt nicht nach'); return; }
+    const I = T.Q.inventar; I.waffen.splice(I.waffen.indexOf('pistole'), 1); try { schritte(T, rd(P.lade) + 3); } catch (e) { f.push('Nachladen ohne Waffe: ' + e.message); return; } if (T.S.lade_w) f.push('Nachladen läuft ohne Waffe weiter'); })();
+  (() => { const T = welt(); gib(T, 'pistole'); leer_weit(T); T.S.mun.get('pistole').vorrat = 0; for (let k = 0; k < P.mag; k++) { T.S.schiesse(); schritte(T, takt_r('pistole')); }
+    if (T.S.lade_w) f.push('leer ohne Vorrat: lädt'); const r = T.S.schiesse(); if (!r || r.grund !== 'keine_munition') f.push('leer ohne Vorrat: ' + JSON.stringify(r)); })();
+  // angeschossen: der Läufer flieht von Anfang an (Zähler „flieht“, nicht „wehrt“); NPC II merkt sich „angeschossen“
+  (() => { const T = welt(); gib(T, 'pistole'); const m = frei_auf(T, 3, { angst: 0, jaehzorn: 100 }), w0 = T.K.z.wehrt || 0, fl0 = T.K.z.flieht || 0; const r = T.S.schiesse(); if (!r.treffer || r.tot) { f.push('Fall leer: ' + JSON.stringify(r)); return; }
+    if ((T.K.z.wehrt || 0) !== w0 || (T.K.z.flieht || 0) !== fl0 + 1) f.push('angeschossen: wehrt ' + ((T.K.z.wehrt || 0) - w0) + ', flieht ' + ((T.K.z.flieht || 0) - fl0));
+    const S = st(T, m), rec = S && S.id && T.N2.rec(S.id); if (!rec) f.push('angeschossen: Fall leer, keine Person in NPC II'); else if (!rec.letzter || rec.letzter.art !== 'angeschossen') f.push('NPC II merkt sich ' + JSON.stringify(rec.letzter)); })();
+  // Tote: verletze lehnt ab, die Faust trifft sie nicht
+  (() => { const T = welt(); gib(T, 'sniper'); const m = frei_auf(T, 3); T.S.schiesse(); schritte(T, 2); if (!st(T, m) || st(T, m).lage !== 'tot') { f.push('Fall leer: nicht tot'); return; } const e0 = T.ev.length;
+    const v = T.K.verletze(m, 10, { art: 'schuss' }); if (!v || v.ok !== false || v.grund !== 'liegt') f.push('verletze am Toten: ' + JSON.stringify(v));
+    T.S.waehle('faust'); schritte(T, rd(0.5)); ran(T, m, 1.0); const k = T.K.schlag(); if (k && k.opfer === m.nr) f.push('Faust trifft den Toten'); schritte(T, 1); if (T.ev.slice(e0).some(e => e.daten && e.daten.opfer === m.nr)) f.push('Ereignis am Toten: ' + T.ev.slice(e0).map(e => e.art)); })();
+  // jedes Schuss-Ereignis sagt, ob es traf (Pistole auf 30 m: Treffer und Fehlschüsse)
+  (() => { const T = welt(); gib(T, 'pistole', 3); const m = frei_auf(T, P.reich, { angst: 100, jaehzorn: 0 }); let n = 0, falsch = 0, tr = 0;
+    for (let k = 0; k < 30; k++) { ran(T, m, P.reich); const e0 = T.ev.length, r = T.S.schiesse(); schritte(T, 1); const E = evs(T, 'schuss', e0); if (r.ok && r.ziel) { n++; if (r.treffer) tr++; if (E.length !== 1 || E[0].daten.getroffen !== r.treffer) falsch++; }
+      schritte(T, Math.max(takt_r('pistole'), T.S.lade_w ? rd(P.lade) + 1 : 0)); if (st(T, m) && st(T, m).lage !== 'steht') break; }
+    if (!n || !tr || tr === n) f.push('Fall leer: ' + tr + ' von ' + n + ' getroffen'); if (falsch) f.push(falsch + ' Schuss-Ereignisse mit falschem „getroffen“'); })();
+  // Händler: Munition nur, wenn offen; ohne Wirtschaft schließt das Fenster genau zur letzten Minute; mit der Wirtschaft zählt deren Laden (zu nach einer Pleite)
+  (() => { const T = welt(); T.G.schoepfe('sp:bar', 100000, 's', 'entwickler'); zeit(T, 0, 12); am(T, 'L007'); if (!T.S.kaufe('pistole').ok) { f.push('Fall leer: Kauf'); return; } zeit(T, 0, 5); const r = T.S.kaufe_munition('pistole'); if (!r || r.grund !== 'zu') f.push('Munition um 5 Uhr: ' + JSON.stringify(r)); })();
+  (() => { const T = welt({ ohneWi: true }), H = WD0.haendler.find(h => h.id === 'L145'), e = H.auf.werktag[1]; zeit(T, 0, Math.floor(e / 60), e % 60); const a = T.S.offen(H); zeit(T, 0, Math.floor((e - 1) / 60), (e - 1) % 60); const b = T.S.offen(H);
+    if (a !== false || b !== true) f.push('Schluss ohne Wirtschaft: letzte Minute ' + b + ', Schlussminute ' + a); })();
+  (() => { const T = welt(); T.G.schoepfe('sp:bar', 100000, 's', 'entwickler'); zeit(T, 0, 12); am(T, 'L145'); const L = T.Wi.laeden && T.Wi.laeden.get('L145'); if (!L) { f.push('Fall leer: L145 nicht in der Wirtschaft'); return; }
+    const auf = L.auf; L.auf = null; const r = T.S.kaufe('pistole'); L.auf = auf; if (!r || r.grund !== 'zu') f.push('Laden der Wirtschaft zu, Händler verkauft: ' + JSON.stringify(r)); })();
+  // nur Schwarzgeld reicht; die Faust ist keine Ware; bei gleichem Abstand die kleinere Kennung
+  (() => { const T = welt(); T.G.schoepfe('sp:bar', SOLL.waffen.pistole.preis * 100, 'w', 'entwickler'); const B = T.G.stand('sp:bar'); if (B.s) T.G.vernichte('sp:bar', B.s, 'auswaerts'); zeit(T, 0, 12); am(T, 'L007');
+    const r = T.S.kaufe('pistole'); if (!r || !r.ok) f.push('nur Schwarzgeld: ' + JSON.stringify(r)); const r2 = T.S.kaufe('faust'); if (!r2 || r2.grund !== 'unbekannt') f.push('Faust kaufen: ' + JSON.stringify(r2)); })();
+  (() => { const T0 = welt(), s0 = sp(T0), H0 = WD0.haendler.find(h => h.id === 'L008'); let w = null; for (let k = 0; k < 32 && w === null; k++) { const a = k * Math.PI / 16; if (T0.N.frei(H0.x, H0.y, H0.x + 4 * Math.cos(a), H0.y + 4 * Math.sin(a)) && T0.N.frei(H0.x + 4 * Math.cos(a), H0.y + 4 * Math.sin(a), H0.x, H0.y)) w = a; } void s0;
+    if (w === null) { f.push('gleicher Abstand: Fall leer'); return; } const P2 = { x: H0.x + 2 * Math.cos(w), y: H0.y + 2 * Math.sin(w) }, wd = JSON.parse(JSON.stringify(WD0)); wd.haendler = [Object.assign({}, H0), Object.assign({}, H0, { id: 'L001', x: H0.x + 4 * Math.cos(w), y: H0.y + 4 * Math.sin(w) })];
+    const T = welt({ wd }); const s = sp(T); s.x = P2.x; s.y = P2.y; const H = T.S.haendler(); if (!H || H.id !== 'L001') f.push('gleicher Abstand: ' + (H && H.id) + ' statt L001'); })();
+  // Liegende erschießen: genau ein Treffer-Ereignis, keine zweite Börse (wer seine Börse beim Umhauen behielt, verliert sie beim Erschießen nicht)
+  (() => { const T = welt({ leute: 0 }); T.N2.mit_benannten = true; gib(T, 'pistole', 4); let n = 0, ohne = 0, ev = 0, zweite = 0;
+    for (let k = 0; k < 40 && ohne < 12; k++) { const m = frei_auf(T, 3, { angst: 100, jaehzorn: 0 }); T.K.verletze(m, 99, { art: 'schlag' }); T.K.verletze(m, 1, { art: 'schlag' }); const S = st(T, m); if (!S || S.lage !== 'umgehauen' || !S.id) { T.F.entferne(m, 'test'); continue; }
+      n++; const b0 = T.K.z.boersen, hatte = !!S.boerse_pf; if (!hatte) ohne++; schritte(T, 1); for (let j = 0; j < rd(4) && T.S.lade_w; j++) T.W.schritt(); const e0 = T.ev.length; T.S.waehle('pistole'); ran(T, m, 3); const r = T.S.schiesse(); schritte(T, 2);
+      if (!r.treffer || !st(T, m) || st(T, m).lage !== 'tot') { f.push('Liegender nicht erschossen: ' + JSON.stringify(r)); break; } if (evs(T, 'schuss_treffer', e0).filter(e => e.daten.opfer === m.nr).length !== 1) ev++; if (T.K.z.boersen !== b0) zweite++;
+      T.F.entferne(m, 'test'); schritte(T, takt_r('pistole')); }
+    if (ohne < 8) f.push('Fall leer: ' + ohne + ' Liegende ohne gefallene Börse (von ' + n + ')'); if (ev) f.push(ev + '× nicht genau ein Treffer-Ereignis beim Erschießen eines Liegenden'); if (zweite) f.push(zweite + '× Börse fällt beim Erschießen eines Liegenden'); })();
+  // Probelauf in der Welt: dieselben Schüsse auf 20 m mit dem Kern des Stands (src/k3/schuss.js) – im Prüfmodus gegen den veränderten Kern
+  (() => { const lauf = mod => { const T = welt({ SK: mod, leute: 1, dichte: 0.5 }); gib(T, 'pistole', 4); const m = frei_auf(T, 20, { angst: 100, jaehzorn: 0 }); const z = [];
+      for (let k = 0; k < 30; k++) { ran(T, m, 20); const r = T.S.schiesse(); z.push(r.ok ? (r.treffer ? 1 : 0) : 'x'); const S = T.K.k.get(m.nr); if (S) S.leben = S.max; schritte(T, Math.max(takt_r('pistole'), T.S.lade_w ? rd(P.lade) + 1 : 0)); if (st(T, m) && st(T, m).lage !== 'steht') break; }
+      return z.join('') + ':' + T.W.pruefsumme(); };
+    const a = lauf(SK), b = lauf(require(path.join(ROOT, 'src/k3/schuss.js'))); if (!/1/.test(a) || !/0/.test(a.split(':')[0])) f.push('Probelauf: Fall leer ' + a); if (a !== b) f.push('Probelauf weicht vom Kern des Stands ab'); })();
   pruef(PRUEF[10], f, 'Liegende erschießbar, Tote nicht, Umgestoßene getroffen; Schaden gedeckelt; Tote erzählen nichts; Nachladen nach Wechsel, nach Munitionskauf, ohne Vorrat, beim Nachladen; Takt beim Wechsel; eine Hand beidseitig; kein Kauf durch die Wand; abgelehnte Käufe kosten nichts; Munitionskauf mit Abstand, Sperren, Ereignis; Fenster des Vortags; Trefferchance genau; Kegel nah; Zähler, Zustand, Selbstprüfung; Toter aus der Blase');
 })(); });
 

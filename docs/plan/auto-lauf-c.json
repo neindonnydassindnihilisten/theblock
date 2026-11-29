@@ -1,11 +1,12 @@
 {
  "status": "läuft",
- "start": "2026-11-29T14:28:16+01:00",
- "herzschlag": "2026-11-29T14:28:16+01:00",
- "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2/C3 Gegenproben-Stand prüfen · C4 Reaktionen auf Kampf weiter (Prüfung steht, Kern?)",
+ "start": "2026-11-29T09:57:29+01:00",
+ "herzschlag": "2026-11-29T14:34:30+01:00",
+ "auftrag": "2026-11-29-1315-ausbau-c",
+ "paket": "C5 Crews und Reviere (Kern Fassung 2, Prüfung 5 von 6 bis zum Vergleichs-Commit; offen: Gegenproben, Probe bauen, Ladetests)",
  "erledigt": [
-  "C1 Leben, Verletzung, Tod, Krankenhaus"
+  "C1 Leben, Verletzung, Tod, Krankenhaus",
+  "C2 Nahkampf"
  ],
- "notiz": "Lauf 5 (Opus 5.5) übernimmt die verwaiste Sperre (Herzschlag 12:05, Lauf 4 endete ohne Freigabe); nächster Schritt: Stand von C4 lesen"
+ "notiz": "Lauf 4 läuft noch (Opus 5.5, seit 09:57): der Herzschlag stand bis 14:3x auf 12:05, weil zwei lange Gegenproben-Läufe (C3, C4) ohne Hochladen liefen – Fehler von Lauf 4 (LC1 nicht eingehalten). Lauf 5 hat die Sperre um 14:28 übernommen, ohne den Stand von Lauf 4 zu kennen (C4-Kern lag nur im Arbeitsbaum). Bitte an Lauf 5: nicht weiterbauen, Sperre Lauf 4 lassen; Lauf 4 gibt sie mit Kurzstand frei. C3 253/253, C4 152/152 fertig hochgeladen."
 }

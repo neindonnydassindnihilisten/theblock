@@ -27324,6 +27324,118 @@
     "f5": "Zettel „Reaktionen (Probe)“ und Sprungpunkte „Test: Reaktionen – …“ in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: ein neuer Kern, zwei kleine Blöcke in Tabellen; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Polizei II."
    }
+  },
+  {
+   "id": "2026-11-29-1315-ausbau-c",
+   "zeit": "2026-11-29 13:15",
+   "eingetragen": "29.11.2026, 14:32 (Arbeit ab 13:00, siehe vorab f3)",
+   "system": "crews",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern (src/k3/crews.js): zwei Crews mit Platzhalter-Namen und Revieren aus ganzen Vierteln (Daten art/karte3/crews-daten.json), Mitglieder unter den Läufern im Revier, Respekt je Crew aus den Taten des Spielers (Nahkampf, Schuss, Kampfreaktion), Angriffe im eigenen Revier ab −20, Waffen ab −50, Vergeltung um ein angegriffenes Mitglied, höchstens vier zugleich, Flucht vor der Polizei; Schaden über leben.js, Crew-Schüsse als Gefahr für die Leute. Ohne Sprühen, Revierkämpfe, Bosse, Namen, Aussehen; bestehende Kerne unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Crews mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-crews-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Crews – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen)",
+     "regel": "In Lauf 4 ganz gelesen. Nur das Paket C5, ohne Sprühen; Namen Platzhalter; bestehende Kerne über ihre Schnittstellen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Seit 11.11. entschieden:** zwei Crews von Anfang an (Kiezgrößen von der Meile, Hafenleute), ignorieren den Spieler zuerst.",
+     "regel": "Abschnitte 5–7 gelesen: Respekt 0 am Anfang, höchstens 4 greifen an, Gangmitglieder hauen ab, wenn Bullen kommen."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Bandenmitglied: bei fast allem zuerst **„Gruppe informieren\"**; die Gruppe entscheidet dann gemeinsam.",
+     "regel": "Ganz gelesen (29.11., 13:0x). Vergeltung als Gruppe um das Opfer; Provokation klingt ab; Bandenprofil 20/65/10 aus Abschnitt 26."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "In Lauf 4 ganz gelesen. Respekt nur aus Ereignissen mit Auslöser Spieler; Crew-Schüsse als Gefahr."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    },
+    "docs/plan/bauzettel-kampfreaktion-ab.md": {
+     "zitat": "Polizeischüsse sind für die Leute eine Gefahr",
+     "regel": "Muster für Takt, Zielen, zugleich; Tat schuesse als Quelle für Schüsse im Revier."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/lage.json (19 Viertel als Vielecke in Metern, Texte nennen die Reviere der Hafenleute und der Kiezgrößen; Orte Meile und Hafenkneipe), daraus art/karte3/crews-daten.json; Ereignisse nahkampf_treffer, schuss_treffer, person_tot (C2/C3) und schuesse (C4).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an lage.json, npc.js (einmischen, gefahr), nahkampf.js (liegt, stand), polizei.js und kampfreaktion.js geprüft.",
+    "f3": "Abweichung im Ablauf: Bauzettel und Prüfung entstanden ab 13:00 während der Gegenproben C3/C4, der Kern danach als Entwurf außerhalb des Projekts und erst nach dem Ausgangswert im Arbeitsbaum; der Startbefehl lief erst um 14:3x. Ursache: Wartezeit auf die Gegenproben genutzt; Lehre LC8 eingehalten (Prüfung vor dem Kern).",
+    "f4": "Prüfung test/k3-crews.cjs (C1–C6), Ausgangswert „Kern fehlt“ (art/karte3/crews-ausgangswert.txt), Gegenproben test/k3-crews-mutationen.cjs, Ladetest test/k3-crews-welt.cjs.",
+    "f5": "Zettel „Crews (Probe)“ und zwei Sprungpunkte „Test: Crews – …“ in dist/der-block-karte3-probe-c.html; Mitglieder sind im Bild nicht zu erkennen (Motor unverändert).",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   }
   }
  ]
 }

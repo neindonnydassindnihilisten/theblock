@@ -1,61 +1,142 @@
-// THE BLOCK – Gegenproben der Prüfung Reaktionen auf Kampf (F65): echte Fehler im Kern und in den Blöcken AUSBAU-C von npc.js und polizei.js. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz].
-// Jede Zahl hat Zeilen nach beiden Seiten (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
-const K = 'src/k3/kampfreaktion.js', N = 'src/k3/npc.js', P = 'src/k3/polizei.js';
-const KV = "koerperverletzung: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }", SC = "schuesse: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'verbrechen' }", TO = "toetung: { hoeren: 0, sehen: 40, schwere: 3, klasse: 'verbrechen' }";
-const PS = 'Object.assign(REGELN.schwere, { koerperverletzung: 1, schuesse: 3, toetung: 6 });';
+// THE BLOCK – Gegenproben der Prüfung Reaktionen auf Kampf (F65), Fassung 2 (29.11.2026, nach dem zweiten Prüfer): echte Fehler im Kern und in den Blöcken AUSBAU-C von npc.js,
+// polizei.js und npc2.js. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71).
+// Als gleichwertig nicht aufgenommen: am Ende begründet (F72a). Vor dem Start per Skript geprüft: jede Stelle genau einmal (LC7).
+const K = 'src/k3/kampfreaktion.js', N = 'src/k3/npc.js', P = 'src/k3/polizei.js', N2 = 'src/k3/npc2.js';
+const RG1 = 'salve_pause_s: 10, neu_s: 20, neu_m: 30,', RG2 = 'polizei: { ab_stufe: 2, reich_m: 30, erkannt_s: 60, zugleich: 2,',
+  RG3 = 'streife: { takt_s: 1.5, p: 0.4, schaden: 15 }, sek: { takt_s: 1, p: 0.5, schaden: 20 } },', RG4 = 'ereignis_m: 150, ereignis_s: 60';
+const KV = "koerperverletzung: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' }", SC = "schuesse: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'verbrechen' }",
+  TO = "toetung: { hoeren: 0, sehen: 40, schwere: 3, klasse: 'verbrechen' }", PG = "polizei_schuss: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' }";
+const PS = 'Object.assign(REGELN.schwere, { koerperverletzung: 1, schuesse: 2, toetung: 3 });';
+const M2S = "REGELN.taeter_spieler.push('koerperverletzung', 'schuesse', 'toetung'); Object.assign(REGELN.schwere, { koerperverletzung: 2, schuesse: 3, toetung: 3 });";
 const z = (name, d, alt, von, nach) => [name, d, alt, alt.replace(von, nach)];
 module.exports = [
-  // ---- Kern: Zahlen ----
-  ['R1 Körperverletzung wieder nach 61 s', K, 'kv_pause_s: 60,', 'kv_pause_s: 61,'], ['R1 Körperverletzung wieder nach 59 s', K, 'kv_pause_s: 60,', 'kv_pause_s: 59,'],
-  ['R1 Salve 11 s', K, 'salve_pause_s: 10,', 'salve_pause_s: 11,'], ['R1 Salve 9 s', K, 'salve_pause_s: 10,', 'salve_pause_s: 9,'],
-  ['R4 schießt schon ab Stufe 1', K, 'ab_stufe: 2,', 'ab_stufe: 1,'], ['R4 schießt erst ab Stufe 3', K, 'ab_stufe: 2,', 'ab_stufe: 3,'],
-  ['R4 reicht 31 m', K, 'reich_m: 30,', 'reich_m: 31,'], ['R4 reicht 29 m', K, 'reich_m: 30,', 'reich_m: 29,'],
-  ['R4 Streife Takt 1,6 s', K, 'streife: { takt_s: 1.5,', 'streife: { takt_s: 1.6,'], ['R4 Streife Takt 1,4 s', K, 'streife: { takt_s: 1.5,', 'streife: { takt_s: 1.4,'],
-  ['R4 Streife trifft 0,5', K, 'p: 0.4, schaden: 15', 'p: 0.5, schaden: 15'], ['R4 Streife trifft 0,3', K, 'p: 0.4, schaden: 15', 'p: 0.3, schaden: 15'],
-  ['R4 Streife 16 Punkte', K, 'p: 0.4, schaden: 15', 'p: 0.4, schaden: 16'], ['R4 Streife 14 Punkte', K, 'p: 0.4, schaden: 15', 'p: 0.4, schaden: 14'],
-  ['R4 SEK Takt 1,1 s', K, 'sek: { takt_s: 1,', 'sek: { takt_s: 1.1,'], ['R4 SEK Takt 0,9 s', K, 'sek: { takt_s: 1,', 'sek: { takt_s: 0.9,'],
-  ['R4 SEK trifft 0,7', K, 'p: 0.6, schaden: 25', 'p: 0.7, schaden: 25'], ['R4 SEK trifft 0,5', K, 'p: 0.6, schaden: 25', 'p: 0.5, schaden: 25'],
-  ['R4 SEK 26 Punkte', K, 'p: 0.6, schaden: 25', 'p: 0.6, schaden: 26'], ['R4 SEK 24 Punkte', K, 'p: 0.6, schaden: 25', 'p: 0.6, schaden: 24'],
-  ['R4 Ereignis 100 m', K, 'ereignis_m: 150,', 'ereignis_m: 100,'], ['R1 Ereignis 30 s', K, 'ereignis_s: 60', 'ereignis_s: 30'],
-  // ---- Kern: Regeln ----
-  ['R1 jeder Schlag eine Tat', K, "if (last === undefined || this.echt - last >= this.R.kv_pause_s - 1e-9) this.tat(", "this.tat("],
-  ['R1 Pause ab der Meldung statt ab dem letzten Treffer', K, "this.tat('koerperverletzung', e.x, e.y, { opfer: d.opfer, waffe: d.waffe }); this.kv.set(d.opfer, this.echt); }", "{ this.tat('koerperverletzung', e.x, e.y, { opfer: d.opfer, waffe: d.waffe }); this.kv.set(d.opfer, this.echt); } }"],
-  ['R1 jeder Schuss eine Tat', K, "if (this.echt - this.salve >= this.R.salve_pause_s - 1e-9) this.tat(", "this.tat("],
-  ['R1 Salve ab dem ersten Schuss', K, "this.tat('schuesse', e.x, e.y, { waffe: d.waffe }); this.salve = this.echt; }", "{ this.tat('schuesse', e.x, e.y, { waffe: d.waffe }); this.salve = this.echt; } }"],
-  ['R1 keine Tötung', K, "else if (e.art === 'person_tot') this.tat('toetung', e.x, e.y, { opfer: d.opfer, waffe: d.waffe });", ''],
+  // ---- Kern: Zahlen, beidseitig ----
+  z('R1 Salve 11 s', K, RG1, 'salve_pause_s: 10', 'salve_pause_s: 11'), z('R1 Salve 9 s', K, RG1, 'salve_pause_s: 10', 'salve_pause_s: 9'),
+  z('R1 neu nach 21 s', K, RG1, 'neu_s: 20', 'neu_s: 21'), z('R1 neu nach 19 s', K, RG1, 'neu_s: 20', 'neu_s: 19'),
+  z('R1 Ortswechsel 31 m', K, RG1, 'neu_m: 30', 'neu_m: 31'), z('R1 Ortswechsel 29 m', K, RG1, 'neu_m: 30', 'neu_m: 29'),
+  z('R4 schießt schon ab Stufe 1', K, RG2, 'ab_stufe: 2', 'ab_stufe: 1'), z('R4 schießt erst ab Stufe 3', K, RG2, 'ab_stufe: 2', 'ab_stufe: 3'),
+  z('R4 reicht 31 m', K, RG2, 'reich_m: 30', 'reich_m: 31'), z('R4 reicht 29 m', K, RG2, 'reich_m: 30', 'reich_m: 29'),
+  z('R4 erkannt 61 s', K, RG2, 'erkannt_s: 60', 'erkannt_s: 61'), z('R4 erkannt 59 s', K, RG2, 'erkannt_s: 60', 'erkannt_s: 59'),
+  z('R4 eine Einheit zugleich', K, RG2, 'zugleich: 2', 'zugleich: 1'), z('R4 drei Einheiten zugleich', K, RG2, 'zugleich: 2', 'zugleich: 3'),
+  z('R4 Streife Takt 1,6 s', K, RG3, 'takt_s: 1.5', 'takt_s: 1.6'), z('R4 Streife Takt 1,4 s', K, RG3, 'takt_s: 1.5', 'takt_s: 1.4'),
+  z('R4 Streife trifft 0,5', K, RG3, 'p: 0.4', 'p: 0.5'), z('R4 Streife trifft 0,3', K, RG3, 'p: 0.4', 'p: 0.3'),
+  z('R4 Streife 16 Punkte', K, RG3, 'schaden: 15', 'schaden: 16'), z('R4 Streife 14 Punkte', K, RG3, 'schaden: 15', 'schaden: 14'),
+  z('R4 SEK Takt 1,1 s', K, RG3, 'takt_s: 1, p', 'takt_s: 1.1, p'), z('R4 SEK Takt 0,9 s', K, RG3, 'takt_s: 1, p', 'takt_s: 0.9, p'),
+  z('R4 SEK trifft 0,6', K, RG3, 'p: 0.5', 'p: 0.6'), z('R4 SEK trifft 0,4', K, RG3, 'p: 0.5', 'p: 0.4'),
+  z('R4 SEK 21 Punkte', K, RG3, 'schaden: 20', 'schaden: 21'), z('R4 SEK 19 Punkte', K, RG3, 'schaden: 20', 'schaden: 19'),
+  z('R4 Polizeischuss hörbar 151 m', K, RG4, 'ereignis_m: 150', 'ereignis_m: 151'), z('R4 Polizeischuss hörbar 149 m', K, RG4, 'ereignis_m: 150', 'ereignis_m: 149'),
+  z('R1 Ereignis 61 s', K, RG4, 'ereignis_s: 60', 'ereignis_s: 61'), z('R1 Ereignis 59 s', K, RG4, 'ereignis_s: 60', 'ereignis_s: 59'),
+  // ---- Kern: Taten ----
+  ['R1 Kern hört keine Schüsse', K, "const QUELLEN = ['nahkampf_treffer', 'schuss', 'person_tot']", "const QUELLEN = ['nahkampf_treffer', 'person_tot']"],
+  ['R1 Kern hört keine Toten', K, "const QUELLEN = ['nahkampf_treffer', 'schuss', 'person_tot']", "const QUELLEN = ['nahkampf_treffer', 'schuss']"],
+  ['R1 Tat ohne Auslöser', K, "dauer: this.R.ereignis_s, von: 'spieler', daten }", "dauer: this.R.ereignis_s, von: 'kampf', daten }"],
+  ['R1 Tat mit Reichweite', K, "{ x, y, reichweite: 0, dauer: this.R.ereignis_s, von: 'spieler'", "{ x, y, reichweite: 30, dauer: this.R.ereignis_s, von: 'spieler'"],
+  ['R7 abgelehnte Meldung zählt', K, 'if (nr === null) return false;', ''],
+  ['R1 Taten nicht gezählt', K, 'this.z[art]++; if (GEFAHR', 'if (GEFAHR'],
+  ['R1 jeder Schlag eine Tat', K, '(last === undefined || this.echt - last >= this.R.neu_s - 1e-9) && this.tat(', 'this.tat('],
+  ['R1 Prügelei neu erst nach mehr als 20 s', K, 'this.echt - last >= this.R.neu_s - 1e-9) && this.tat(', 'this.echt - last > this.R.neu_s + 1e-9) && this.tat('],
+  ['R1 Opfer-Zeit vergessen sofort', K, 'if (this.echt - t >= this.R.neu_s) this.kv.delete(o);', 'this.kv.delete(o);'],
   ['R1 Körperverletzung am Spieler', K, "this.tat('koerperverletzung', e.x, e.y,", "this.tat('koerperverletzung', this.welt.spieler.x, this.welt.spieler.y,"],
-  ['R2 Opfer als Zeuge', K, "{ opfer: d.opfer, waffe: d.waffe }); this.kv.set", "{ waffe: d.waffe }); this.kv.set"],
-  ['R1 Tat ohne Auslöser', K, "dauer: this.R.ereignis_s, von: 'spieler', daten }); this.z[art]++;", "dauer: this.R.ereignis_s, von: 'kampf', daten }); this.z[art]++;"],
-  ['R1 Kern hört keine Schüsse', K, "const QUELLEN = ['nahkampf_treffer', 'schuss', 'person_tot'];", "const QUELLEN = ['nahkampf_treffer', 'person_tot'];"],
-  ['R1 Opfer-Zeit vergessen sofort', K, "if (this.echt - t >= this.R.kv_pause_s) this.kv.delete(o);", 'this.kv.delete(o);'],
-  ['R4 Streife ohne Einsatz schießt', K, "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff'],", "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff', 'streife'],"],
-  ['R4 im Zugriff kein Schuss', K, "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff'],", "zustaende: ['einsatz', 'sucht', 'steht'],"],
+  ['R2 Opfer der Prügelei als Zeuge', K, "{ opfer: d.opfer, waffe: d.waffe })) this.kv.set", "{ waffe: d.waffe })) this.kv.set"],
+  ['R1 jeder Schuss eine Tat', K, 'this.salve_y = e.y; } this.salve = this.echt; }', 'this.salve_y = e.y; } }'],
+  ['R1 Salve ab der Meldung statt ab dem letzten Schuss', K, 'this.salve_y = e.y; } this.salve = this.echt; }', 'this.salve_y = e.y; this.salve = this.echt; } }'],
+  ['R1 nach der Pause nicht neu', K, 'const neu = this.echt - this.salve >= this.R.salve_pause_s - 1e-9 || ', 'const neu = '],
+  ['R1 Dauerfeuer nicht neu gemeldet', K, ' || this.echt - this.salve_m >= this.R.neu_s - 1e-9', ''],
+  ['R1 Ortswechsel nicht neu gemeldet', K, ' || Math.hypot(e.x - this.salve_x, e.y - this.salve_y) > this.R.neu_m + 1e-9', ''],
+  ['R1 Ortswechsel schon bei 30 m', K, 'this.salve_y) > this.R.neu_m + 1e-9', 'this.salve_y) >= this.R.neu_m - 1e-9'],
+  ['R1 Zeit der Meldung nicht gemerkt', K, '{ this.salve_m = this.echt; this.salve_x = e.x;', '{ this.salve_x = e.x;'],
+  ['R1 Ort der Meldung nicht gemerkt', K, 'this.salve_x = e.x; this.salve_y = e.y; }', '}'],
+  ['R7 Ziel der Schüsse als Zeuge', K, '{ waffe: d.waffe, opfer: d.ziel || undefined }', '{ waffe: d.waffe }'],
+  ['R1 keine Tötung', K, "else if (e.art === 'person_tot') this.tat('toetung', e.x, e.y, { opfer: d.opfer, waffe: d.waffe });", ''],
+  ['R2 Getöteter als Zeuge', K, "this.tat('toetung', e.x, e.y, { opfer: d.opfer, waffe: d.waffe })", "this.tat('toetung', e.x, e.y, { waffe: d.waffe })"],
+  // ---- Kern: zu Schüssen geht keiner hin ----
+  ['R7 Tötung ist keine Gefahr', K, "GEFAHR = ['schuesse', 'toetung']", "GEFAHR = ['schuesse']"],
+  ['R7 Schüsse sind keine Gefahr', K, "GEFAHR = ['schuesse', 'toetung']", "GEFAHR = ['toetung']"],
+  ['R7 Gefahr nicht gemerkt', K, 'if (GEFAHR.includes(art)) this.gefahr.set(nr, this.echt);', ''],
+  ['R7 Einmischen bleibt', K, "if (r.art === 'einmischen' && this.gefahr.has(r.ev))", 'if (false)'],
+  ['R7 bei jeder Tat fliehen statt einmischen', K, "if (r.art === 'einmischen' && this.gefahr.has(r.ev))", "if (r.art === 'einmischen')"],
+  ['R7 Gefahr sofort vergessen', K, 'if (this.echt - t > this.R.ereignis_s) this.gefahr.delete(nr);', 'this.gefahr.delete(nr);'],
+  ['R7 ohne Fußgänger', K, 'fuss: q.F || null,', 'fuss: null,'],
+  ['R7 ohne NPC I', K, 'npc: q.N || null,', 'npc: null,'],
+  // ---- Kern: Liegende melden nicht (Hülle um schweigt) ----
+  ['R7 Liegende melden', K, 'q.N.o.schweigt = m => q.K.liegt(m) || (s0 ? s0(m) : false);', 'q.N.o.schweigt = m => (s0 ? s0(m) : false);'],
+  ['R7 Hülle ersetzt NPC II', K, 'q.N.o.schweigt = m => q.K.liegt(m) || (s0 ? s0(m) : false);', 'q.N.o.schweigt = m => q.K.liegt(m);'],
+  // ---- Kern: Polizei schießt ----
+  ['R4 SEK wie Streife', K, "werte(u) { return u.art === 'sek' ? this.R.polizei.sek : this.R.polizei.streife; }", 'werte(u) { return this.R.polizei.streife; }'],
+  ['R4 Streife wie SEK', K, "werte(u) { return u.art === 'sek' ? this.R.polizei.sek : this.R.polizei.streife; }", 'werte(u) { return this.R.polizei.sek; }'],
+  ['R7 schießt ohne Erkennen', K, 'return Number.isFinite(g) && this.welt.uhr.t - g <= this.R.polizei.erkannt_s + 1e-9;', 'return true;'],
+  ['R7 erkannt nur unter 60 s', K, 'this.welt.uhr.t - g <= this.R.polizei.erkannt_s + 1e-9', 'this.welt.uhr.t - g < this.R.polizei.erkannt_s - 1e-9'],
+  ['R7 Erkennen nicht gefragt', K, ' || !this.erkannt()', ''],
+  ['R4 jeder Zustand schießt', K, 'if (!this.R.polizei.zustaende.includes(u.zustand)) return false;', ''],
+  ['R4 Streife ohne Einsatz schießt', K, "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff']", "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff', 'streife']"],
+  ['R4 im Zugriff kein Schuss', K, "zustaende: ['einsatz', 'sucht', 'steht', 'zugriff']", "zustaende: ['einsatz', 'sucht', 'steht']"],
+  ['R4 ohne Lage schießt', K, 'const q = this.P.lage(u); if (!q) return false;', 'const q = this.P.lage(u) || this.welt.spieler;'],
   ['R4 durch die Wand', K, ' && this.P.frei(q.x, q.y, s.x, s.y);', ';'],
-  ['R4 auf gesperrten Spieler', K, ' || L.gesperrt() || this.im_auto()) { this.ziel.clear(); return; }', ' || this.im_auto()) { this.ziel.clear(); return; }'],
-  ['R4 ins Auto', K, ' || L.gesperrt() || this.im_auto()) { this.ziel.clear(); return; }', ' || L.gesperrt()) { this.ziel.clear(); return; }'],
+  ['R4 Reichweite unter 30 m', K, '<= this.R.polizei.reich_m + 1e-9 && this.P.frei', '< this.R.polizei.reich_m - 1e-9 && this.P.frei'],
+  ['R4 jede Stufe', K, 'P.fahndung.stufe < this.R.polizei.ab_stufe || ', ''],
+  ['R4 auf gesperrten Spieler', K, ' || L.gesperrt() || this.im_auto())', ' || this.im_auto())'],
+  ['R4 ins Auto', K, ' || L.gesperrt() || this.im_auto())', ' || L.gesperrt())'],
+  ['R4 Ziel bleibt bei Stufe 0', K, '|| this.im_auto()) { this.ziel.clear(); return; }', '|| this.im_auto()) return;'],
+  ['R7 alle Einheiten zugleich', K, '.slice(0, this.R.polizei.zugleich)', ''],
+  ['R7 die fernsten zuerst', K, 'a[0] - b[0] : 0) ||', 'b[0] - a[0] : 0) ||'], ['R7 gleicher Abstand ohne Spielraum', K, '(Math.abs(a[0] - b[0]) > 1e-6 ? a[0] - b[0] : 0)', '(a[0] - b[0])'],
+  ['R7 bei gleichem Abstand die größere Kennung', K, '(a[1].id < b[1].id ? -1 : a[1].id > b[1].id ? 1 : 0)', '(a[1].id < b[1].id ? 1 : a[1].id > b[1].id ? -1 : 0)'],
   ['R4 ohne Zielen', K, 'if (!this.ziel.has(u.id)) { this.ziel.set(u.id, this.echt + W.takt_s); continue; }', 'if (!this.ziel.has(u.id)) this.ziel.set(u.id, this.echt);'],
-  ['R4 Ziel bleibt nach dem Wegfahren', K, 'for (const id of [...this.ziel.keys()]) if (!da.has(id)) this.ziel.delete(id);', ''],
+  ['R4 doppelt so lange zielen', K, 'this.ziel.set(u.id, this.echt + W.takt_s); continue; }', 'this.ziel.set(u.id, this.echt + 2 * W.takt_s); continue; }'],
+  ['R4 jede Runde ein Schuss', K, 'if (this.echt < this.ziel.get(u.id) - 1e-9) continue;', ''],
   ['R4 immer getroffen', K, 'const trifft = this.zufall.zahl() < W.p;', 'const trifft = true;'],
+  ['R4 Trefferchance umgekehrt', K, 'const trifft = this.zufall.zahl() < W.p;', 'const trifft = this.zufall.zahl() >= W.p;'],
+  ['R4 Schüsse nicht gezählt', K, 'this.z.polizei_schuesse++;', ''],
+  ['R4 Treffer nicht gezählt', K, 'if (r && r.ok) this.z.polizei_treffer++;', ''],
   ['R4 Schaden als Schlag', K, "L.schaden(W.schaden, 'schuss', { von: 'polizei' })", "L.schaden(W.schaden, 'schlag', { von: 'polizei' })"],
+  ['R4 kein Schaden', K, 'if (trifft) { const r = L.schaden(', 'if (false) { const r = L.schaden('],
   ['R4 kein Ereignis', K, "this.welt.ereignisse.melde('polizei_schuss',", "if (false) this.welt.ereignisse.melde('polizei_schuss',"],
   ['R4 Ereignis am Spieler', K, "melde('polizei_schuss', { x: q.x, y: q.y,", "melde('polizei_schuss', { x: s.x, y: s.y,"],
+  ['R4 Ereignis vom Spieler', K, "von: 'polizei', daten: { einheit: u.id", "von: 'spieler', daten: { einheit: u.id"],
   ['R4 Ereignis immer getroffen', K, 'daten: { einheit: u.id, getroffen: trifft } });', 'daten: { einheit: u.id, getroffen: true } });'],
-  ['R4 SEK wie Streife', K, "werte(u) { return u.art === 'sek' ? this.R.polizei.sek : this.R.polizei.streife; }", 'werte(u) { return this.R.polizei.streife; }'],
   ['R4 Takt nicht neu gesetzt', K, 'this.ziel.set(u.id, this.echt + W.takt_s);\n        if (L.gesperrt())', 'if (L.gesperrt())'],
   ['R4 nach dem Tod weiter', K, 'if (L.gesperrt()) { this.ziel.clear(); return; }                 // tot', 'if (false) { this.ziel.clear(); return; }                 // tot'],
-  ['R6 Kern würfelt jede Runde', K, 'this.welt = welt; this.echt += dt;', 'this.welt = welt; this.echt += dt; this.zufall.zahl(); if (this.P && this.P.zufall) this.P.zufall.zahl();'],
-  ['R6 Zustand ohne Opfer', K, 'for (const [o, t] of this.kv) a.push(o, r3(t));', ''], ['R6 Zustand ohne Ziele', K, 'for (const [id, t] of this.ziel) a.push(', 'for (const [id, t] of []) a.push('],
-  ['R6 Zustand ohne echte Zeit', K, 'a = [r3(this.echt), r3(this.salve),', 'a = [r3(this.salve),'], ['R6 Zustand ohne Salve', K, 'r3(this.salve), this.kv.size', 'this.kv.size'], ['R6 Zustand ohne Wartende', K, 'this.ziel.size, this.warte.length]', 'this.ziel.size]'],
+  ['R4 Ziel bleibt nach dem Wegfahren', K, 'for (const id of [...this.ziel.keys()]) if (!da.has(id)) this.ziel.delete(id);', ''],
+  // ---- Kern: Gleichlauf und Zustand ----
+  ['R6 Kern würfelt jede Runde', K, 'this.welt = welt; this.echt += dt;', 'this.welt = welt; this.echt += dt; this.zufall.zahl();'],
+  ['R6 Kern würfelt im Strang von Polizei I', K, 'const trifft = this.zufall.zahl() < W.p;', 'const trifft = (this.P.zufall || this.zufall).zahl() < W.p;'],
+  ['R6 Zustand ohne echte Zeit', K, 'a = [r3(this.echt), r3(this.salve),', 'a = [r3(this.salve),'],
+  ['R6 Zustand ohne Salve', K, 'r3(this.salve), r3(this.salve_m),', 'r3(this.salve_m),'],
+  ['R6 Zustand ohne Zeit der Meldung', K, 'r3(this.salve_m), r3(this.salve_x),', 'r3(this.salve_x),'],
+  ['R6 Zustand ohne Ort der Meldung', K, 'r3(this.salve_x), r3(this.salve_y), this.kv.size', 'this.kv.size'],
+  ['R6 Zustand ohne Wartende', K, 'this.ziel.size, this.warte.length, this.gefahr.size]', 'this.ziel.size, this.gefahr.size]'],
+  ['R6 Zustand ohne Opfer', K, 'for (const [o, t] of this.kv) a.push(o, r3(t));', ''],
+  ['R6 Zustand ohne Gefahren', K, 'for (const [nr, t] of this.gefahr) a.push(nr, r3(t));', ''],
+  ['R6 Zustand ohne Ziele', K, 'for (const [id, t] of this.ziel) a.push(', 'for (const [id, t] of []) a.push('],
+  ['R6 Zustand ohne Zähler', K, 'return a.concat([z.koerperverletzung, z.schuesse, z.toetung, z.polizei_schuesse, z.polizei_treffer]);', 'return a;'],
+  ['R6 Selbstprüfung blind', K, 'return { ziel_ohne_einheit: this.P ? [...this.ziel.keys()].filter(id => !this.P.einheiten.some(u => u.id === id)).length : this.ziel.size };', 'return { ziel_ohne_einheit: 0 };'],
   // ---- Block AUSBAU-C in npc.js: jede Zahl, beidseitig ----
   z('R2 Körperverletzung hören 16 m', N, KV, 'hoeren: 15', 'hoeren: 16'), z('R2 Körperverletzung hören 14 m', N, KV, 'hoeren: 15', 'hoeren: 14'),
   z('R2 Körperverletzung sehen 31 m', N, KV, 'sehen: 30', 'sehen: 31'), z('R2 Körperverletzung sehen 29 m', N, KV, 'sehen: 30', 'sehen: 29'),
   z('R2 Körperverletzung Schwere 1', N, KV, 'schwere: 2', 'schwere: 1'), z('R2 Körperverletzung Schwere 3', N, KV, 'schwere: 2', 'schwere: 3'), z('R2 Körperverletzung als Streit', N, KV, "klasse: 'verbrechen'", "klasse: 'streit'"),
   z('R2 Schüsse hören 151 m', N, SC, 'hoeren: 150', 'hoeren: 151'), z('R2 Schüsse hören 149 m', N, SC, 'hoeren: 150', 'hoeren: 149'), z('R2 Schüsse sehen 61 m', N, SC, 'sehen: 60', 'sehen: 61'), z('R2 Schüsse sehen 59 m', N, SC, 'sehen: 60', 'sehen: 59'),
   z('R2 Schüsse Schwere 2', N, SC, 'schwere: 3', 'schwere: 2'), z('R2 Schüsse als Gefahr', N, SC, "klasse: 'verbrechen'", "klasse: 'gefahr'"),
-  z('R2 Tötung hören 5 m', N, TO, 'hoeren: 0', 'hoeren: 5'), z('R2 Tötung sehen 41 m', N, TO, 'sehen: 40', 'sehen: 41'), z('R2 Tötung sehen 39 m', N, TO, 'sehen: 40', 'sehen: 39'), z('R2 Tötung Schwere 2', N, TO, 'schwere: 3', 'schwere: 2'), z('R2 Tötung als Gefahr', N, TO, "klasse: 'verbrechen'", "klasse: 'gefahr'"),
+  z('R2 Tötung hören 1 m', N, TO, 'hoeren: 0', 'hoeren: 1'), z('R2 Tötung sehen 41 m', N, TO, 'sehen: 40', 'sehen: 41'), z('R2 Tötung sehen 39 m', N, TO, 'sehen: 40', 'sehen: 39'),
+  z('R2 Tötung Schwere 2', N, TO, 'schwere: 3', 'schwere: 2'), z('R2 Tötung als Gefahr', N, TO, "klasse: 'verbrechen'", "klasse: 'gefahr'"),
+  z('R7 Polizeischuss hören 151 m', N, PG, 'hoeren: 150', 'hoeren: 151'), z('R7 Polizeischuss hören 149 m', N, PG, 'hoeren: 150', 'hoeren: 149'),
+  z('R7 Polizeischuss sehen 61 m', N, PG, 'sehen: 60', 'sehen: 61'), z('R7 Polizeischuss sehen 59 m', N, PG, 'sehen: 60', 'sehen: 59'),
+  z('R7 Polizeischuss Schwere 2', N, PG, 'schwere: 3', 'schwere: 2'), z('R7 Polizeischuss als Verbrechen', N, PG, "klasse: 'gefahr'", "klasse: 'verbrechen'"),
+  ['R7 NPC I kennt Polizeischüsse nicht', N, PG + ',', ''],
+  ['R6 NPC I: Schusstreffer zusätzlich ein Verbrechen', N, PG + ',', PG + ",\n    schuss: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'verbrechen' },"],
+  ['R6 NPC I: Tote zusätzlich ein Verbrechen', N, PG + ',', PG + ",\n    person_tot: { hoeren: 0, sehen: 40, schwere: 3, klasse: 'verbrechen' },"], ['R2 NPC I kennt Körperverletzung nicht', N, KV + ',', ''],
   // ---- Block AUSBAU-C in polizei.js ----
-  z('R3 Körperverletzung 2 Punkte', P, PS, 'koerperverletzung: 1', 'koerperverletzung: 2'), z('R3 Schüsse 4 Punkte', P, PS, 'schuesse: 3', 'schuesse: 4'), z('R3 Schüsse 2 Punkte', P, PS, 'schuesse: 3', 'schuesse: 2'),
-  z('R3 Tötung 7 Punkte', P, PS, 'toetung: 6', 'toetung: 7'), z('R3 Tötung 5 Punkte', P, PS, 'toetung: 6', 'toetung: 5'), ['R3 Polizei kennt die Punkte nicht', P, PS, '']
+  z('R3 Körperverletzung 2 Punkte', P, PS, 'koerperverletzung: 1', 'koerperverletzung: 2'), z('R3 Körperverletzung 0 Punkte', P, PS, 'koerperverletzung: 1', 'koerperverletzung: 0'),
+  z('R3 Schüsse 3 Punkte', P, PS, 'schuesse: 2', 'schuesse: 3'), z('R3 Schüsse 1 Punkt', P, PS, 'schuesse: 2', 'schuesse: 1'),
+  z('R3 Tötung 4 Punkte', P, PS, 'toetung: 3', 'toetung: 4'), z('R3 Tötung 2 Punkte', P, PS, 'toetung: 3', 'toetung: 2'), ['R3 Polizei kennt die Punkte nicht', P, PS, ''],
+  // ---- Block AUSBAU-C in npc2.js ----
+  z('R6 NPC II: Körperverletzung keine Tat des Spielers', N2, M2S, "push('koerperverletzung', 'schuesse', 'toetung')", "push('schuesse', 'toetung')"),
+  z('R6 NPC II: Schüsse keine Tat des Spielers', N2, M2S, "push('koerperverletzung', 'schuesse', 'toetung')", "push('koerperverletzung', 'toetung')"),
+  z('R6 NPC II: Tötung keine Tat des Spielers', N2, M2S, "push('koerperverletzung', 'schuesse', 'toetung')", "push('koerperverletzung', 'schuesse')"),
+  z('R6 NPC II: Körperverletzung Schwere 1', N2, M2S, 'koerperverletzung: 2', 'koerperverletzung: 1'), z('R6 NPC II: Körperverletzung Schwere 3', N2, M2S, 'koerperverletzung: 2', 'koerperverletzung: 3'),
+  z('R6 NPC II: Schüsse Schwere 2', N2, M2S, 'schuesse: 3', 'schuesse: 2'), z('R6 NPC II: Tötung Schwere 2', N2, M2S, 'toetung: 3 })', 'toetung: 2 })'),
+  z('R6 NPC II kennt die Schwere nicht', N2, M2S, ' Object.assign(REGELN.schwere, { koerperverletzung: 2, schuesse: 3, toetung: 3 });', '')
 ];
-// Gleichwertig, deshalb keine Zeile (F72a):
-//  – „Körperverletzung 0 Punkte“: Polizei I nimmt ohne Eintrag ihren Vorgabewert 1 – genau der Sollwert; die Zeile „Polizei kennt die Punkte nicht“ zeigt die übrigen Arten.
+// Gleichwertig oder nur einseitig, deshalb keine Zeile (F72a):
+//  – Tötung hören unter 0 m und Schwere über 3 (NPC I und NPC II kennen Schwere 1 bis 3): keine zweite Seite.
+//  – „Opfer-Zeit nie vergessen“ und „Gefahr nie vergessen“: das Verhalten bleibt gleich (die Zeitprüfung beim Lesen entscheidet), nur Speicher.
+//  – „Körperverletzung gemerkt, obwohl abgelehnt“: kv.set steht hinter tat() mit &&; wird trotz Ablehnung gemerkt, fehlt nur die nächste Meldung der Grenze wegen – im Verhalten
+//    gleich der Zeile „abgelehnte Meldung zählt“ (Befund 13), die Prüfung misst beides über den Zähler.

@@ -23,6 +23,10 @@
     sichtbar: { ring: [35, 110], erste_m: 15, unterwegs_m: 30, draussen_m: 60, je_pruefung: 4, sperre_s: 600 },
     freunde_block: 4, freund_hilft_m: 30, nachholen_tage: 365
   };
+  // AUSBAU-C Anfang (Paket C4, 29.11.2026, Auftrag 2026-11-29-1203-ausbau-c; Bauzettel docs/plan/bauzettel-kampfreaktion-ab.md): die Taten aus dem Kampf sind Taten des Spielers
+  // (Zeugen merken es sich, Gerücht, Bestechung nach Schwere – dieselbe Schwere wie in NPC I)
+  REGELN.taeter_spieler.push('koerperverletzung', 'schuesse', 'toetung'); Object.assign(REGELN.schwere, { koerperverletzung: 2, schuesse: 3, toetung: 3 });
+  // AUSBAU-C Ende
   const klasse = a => a < 25 ? 'jung' : a >= 60 ? 'alt' : 'mittel';
   const innen = (p, x, y) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
   const kopie = o => JSON.parse(JSON.stringify(o));

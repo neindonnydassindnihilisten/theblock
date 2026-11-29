@@ -8,6 +8,13 @@
   'use strict';
   // Ereignisse, die Leute wahrnehmen: Hörweite und Sichtweite (m), Schwere 1–3 (Rang), Klasse (verbrechen → Zeugen)
   const ARTEN = {
+    // AUSBAU-C Anfang (Paket C4, 29.11.2026, Auftrag 2026-11-29-1203-ausbau-c; Bauzettel docs/plan/bauzettel-kampfreaktion-ab.md): Taten aus dem Kampf (src/k3/kampfreaktion.js) – das Opfer ist kein Zeuge (daten.opfer)
+    koerperverletzung: { hoeren: 15, sehen: 30, schwere: 2, klasse: 'verbrechen' },
+    schuesse: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'verbrechen' },
+    toetung: { hoeren: 0, sehen: 40, schwere: 3, klasse: 'verbrechen' },
+    // die Polizei schießt: eine Gefahr wie ein Schuss (zu einer Gefahr geht keiner hin, Zeugen gibt es nicht)
+    polizei_schuss: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' },
+    // AUSBAU-C Ende
     ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' },
     schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
     schutzgeld_abgeholt: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },

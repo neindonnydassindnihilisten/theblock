@@ -42,7 +42,7 @@ module.exports = je.concat([
   ['S1 Hand ohne Blick ins Inventar', K, 'hand() { return this.waffe && this.besitzt(this.waffe) ? this.waffe : null; }', 'hand() { return this.waffe; }'],
   ['S1 Munition ohne Blick ins Inventar', K, 'return M && this.besitzt(w) ? { mag: M.mag, vorrat: M.vorrat }', 'return M ? { mag: M.mag, vorrat: M.vorrat }'],
   ['S1 wählt ohne Besitz', K, "if (!this.besitzt(w)) return this.nein('nicht_im_besitz'); if (this.waffe !== w)", 'if (this.waffe !== w)'],
-  ['S1 Nahkampf-Wahl lässt die Schusswaffe in der Hand', K, 'if (r && r.ok) { this.lade_ab(); this.waffe = null; } return r;', 'return r;'],
+  
   ['S1 Munition bleibt nach Festnahme', K, 'for (const w of [...this.mun.keys()]) if (!this.besitzt(w)) this.mun.delete(w);', ''],
   ['S1 Wahl bleibt nach Festnahme', K, 'if (this.waffe && !this.besitzt(this.waffe)) this.waffe = null;', ''],
   ['S1 gib ohne Inventar', K, "const I = this.inventar(); if (!I) return this.nein('kein_inventar');\n      if (!I.waffen.includes(w))", "const I = this.inventar() || { waffen: [] };\n      if (!I.waffen.includes(w))"],
@@ -177,3 +177,4 @@ module.exports = je.concat([
 //  – Kasse ohne `!!B &&`: `sp:bar` gibt es in jeder Welt.
 //  – Aus der Liste des zweiten Prüfers (Lauf 4): falsche Senke `entwickler` statt `auswaerts` (v8) – `geld.js` führt nur eine Summe aller Senken, nicht messbar (wie C1, Befund 15).
 //  (Die frühere Zeile „lade_ab() beim Wählen derselben Waffe ist gleichwertig“ war falsch – zweiter Prüfer Befund 13; jetzt Gegenprobe „S11 Wählen bricht das Nachladen immer ab“.)
+//  – „S1 Nahkampf-Wahl lässt die Schusswaffe in der Hand“ (Lauf 4, aus den Gegenproben genommen): K.waehle ruft über die Verknüpfung lege_fern_weg auf, das die Schusswaffe aus der Hand nimmt und das Nachladen abbricht – dieselbe Wirkung; gleichwertig.

@@ -465,6 +465,28 @@
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "crews": {
+   "doc": "docs/plan/bauzettel-crews-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-kampfreaktion-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C5 Crews und Reviere). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-kampfreaktion-ab.md": "dbe53b4809d4"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [
@@ -734,7 +756,9 @@
    "systeme": [
     "crews"
    ],
-   "status": "ungeprüft"
+   "status": "drin",
+   "wo": "docs/plan/bauzettel-crews-ab.md:Daten `art/karte3/crews-daten.json`",
+   "stichwort": "R24"
   },
   {
    "id": "R25",
@@ -802,8 +826,10 @@
     "crews",
     "polizei"
    ],
-   "status": "offen",
-   "grund": "Polizei I: Einheiten bekommen Aufträge vom Kern, kein Gruppenverhalten (Bauzettel Polizei, Quellen-Abgleich); Crews später"
+   "status": "drin",
+   "grund": "Polizei I: Einheiten bekommen Aufträge vom Kern, kein Gruppenverhalten (Bauzettel Polizei, Quellen-Abgleich); Crews später; Crews (C5, 29.11.): nur Vergeltung als Gruppe, keine Aufgabenverteilung",
+   "wo": "docs/plan/bauzettel-crews-ab.md:**Vergeltung sofort:**",
+   "stichwort": "R30"
   },
   {
    "id": "R31",
@@ -826,7 +852,8 @@
    "systeme": [
     "crews"
    ],
-   "status": "ungeprüft"
+   "status": "offen",
+   "grund": "C5 (29.11.): nur „Provokation klingt ab“ (Respekt zurück zur 0); Zonen-Stärke, Wellen, Gegenangriff später (ohne Sprühen, Bauzettel Abschnitt 2)"
   },
   {
    "id": "R33",

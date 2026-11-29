@@ -23,7 +23,9 @@ const SOLL = {
   boden_s: 2, ko_s: 20, auf_leben: 30, gehtempo: 1.3, boerse_p: 0.5, beute_dm: { arm: [5, 40], einfach: [20, 120], wohlhabend: [50, 300] }, aufheben_m: 2, erinnerung: -60,
   ereignis: { reichweite: 30, dauer: 60, von: 'spieler' }, arten: ['nahkampf_treffer', 'nahkampf_umgehauen', 'geldboerse_faellt', 'geldboerse_genommen'],
   runden_je_s: 30, tag: 86400,
-  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
+  // seit C4 (Auftrag 2026-11-29-1203-ausbau-c): npc.js, polizei.js, npc2.js nur mit Block AUSBAU-C (neue Tat-Arten der Kampfreaktion)
+  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js'],
+  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
     '13134d9': ['src/k3/leben.js'] }
 };
 const WN = Object.keys(SOLL.waffen), RD = SOLL.runden_je_s, rd = s => Math.round(s * RD);
@@ -508,7 +510,8 @@ versuch(9, () => {
       if (!da) { f.push('Vergleichs-Commit ' + c + ' fehlt im Klon (git fetch --deepen=60 origin claude/ausbau-kampf)'); continue; }
       for (const d of L) { const alt = cp.execSync('git show ' + c + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }), neu = fs.readFileSync(path.join(ROOT, d)); n++;
         if (crypto.createHash('sha1').update(alt).digest('hex') !== crypto.createHash('sha1').update(neu).digest('hex')) f.push(d + ' geändert seit ' + c); } }
-    MESS.push(n + ' Dateien unverändert (Kerne, Motor, Hauptspieldatei)'); }
+    for (const d of SOLL.nur_block) { n++; const alt = cp.execSync('git show f9005ac:' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(), neu = fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, ''); if (neu !== alt) f.push(d + ': mehr geändert als der Block AUSBAU-C'); }
+    MESS.push(n + ' Dateien unverändert (Kerne, Motor, Hauptspieldatei; davon ' + SOLL.nur_block.length + ' bis auf den Block AUSBAU-C)'); }
   // Probelauf: derselbe kurze Ablauf in Node und im Browser (Gleichlauf); zweimal gleich
   { const p1 = NK.probelauf(K3, GM, JSON.parse(JSON.stringify(GO))), p2 = NK.probelauf(K3, GM, JSON.parse(JSON.stringify(GO))); if (JSON.stringify(p1) !== JSON.stringify(p2)) f.push('Probelauf nicht gleich');
     if (!(p1.treffer >= 5) || !(p1.umgehauen >= 1) || !(p1.bar_w > 0)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));
