@@ -21,6 +21,23 @@
    "strasse": "Nordost-Chaussee"
   },
   {
+   "id": "GA-L033-2",
+   "laden": "L033",
+   "bank": "Deutsch & Blank",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G900197",
+   "x": 1410.17,
+   "y": 1411.05,
+   "tuer": [
+    1411.03,
+    1412.28
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Nordost-Chaussee"
+  },
+  {
    "id": "GA-L034",
    "laden": "L034",
    "bank": "Schweinspart",
@@ -30,6 +47,23 @@
    "haus": "G900201",
    "x": 1534.4,
    "y": 1347.4,
+   "tuer": [
+    1534.41,
+    1347.41
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Nordost-Chaussee"
+  },
+  {
+   "id": "GA-L034-2",
+   "laden": "L034",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": false,
+   "haus": "G900201",
+   "x": 1535.46,
+   "y": 1346.34,
    "tuer": [
     1534.41,
     1347.41
@@ -55,6 +89,23 @@
    "strasse": "Osttorstraße"
   },
   {
+   "id": "GA-L035-2",
+   "laden": "L035",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": false,
+   "haus": "G2555",
+   "x": 1251.7,
+   "y": 1686.2,
+   "tuer": [
+    1251.68,
+    1684.7
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Osttorstraße"
+  },
+  {
    "id": "GA-L305",
    "laden": "L305",
    "bank": "Postamt",
@@ -70,6 +121,533 @@
    ],
    "viertel": "Bahnhofsviertel",
    "strasse": "Bahnhofsviertel, Nebenstraße 10"
+  },
+  {
+   "id": "GA-L343",
+   "laden": "L343",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G1467",
+   "x": 494.2,
+   "y": 821.5,
+   "tuer": [
+    494.2,
+    821.52
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 20"
+  },
+  {
+   "id": "GA-L344",
+   "laden": "L344",
+   "bank": "[Bank 1]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2721",
+   "x": 1320.1,
+   "y": 794.0,
+   "tuer": [
+    1320.12,
+    793.98
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 34"
+  },
+  {
+   "id": "GA-L345",
+   "laden": "L345",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G1528",
+   "x": 194.4,
+   "y": 841.8,
+   "tuer": [
+    194.45,
+    841.83
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 3"
+  },
+  {
+   "id": "GA-L346",
+   "laden": "L346",
+   "bank": "[Bank 2]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2752",
+   "x": 1713.8,
+   "y": 797.6,
+   "tuer": [
+    1713.8,
+    797.59
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 35"
+  },
+  {
+   "id": "GA-L347",
+   "laden": "L347",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G1686",
+   "x": 1067.1,
+   "y": 801.6,
+   "tuer": [
+    1067.13,
+    801.57
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 75"
+  },
+  {
+   "id": "GA-L348",
+   "laden": "L348",
+   "bank": "[Bank 3]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1074",
+   "x": 639.5,
+   "y": 668.9,
+   "tuer": [
+    639.45,
+    668.85
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 88"
+  },
+  {
+   "id": "GA-L349",
+   "laden": "L349",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G2700",
+   "x": 1445.1,
+   "y": 971.9,
+   "tuer": [
+    1445.14,
+    971.92
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 41"
+  },
+  {
+   "id": "GA-L350",
+   "laden": "L350",
+   "bank": "[Bank 4]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1246",
+   "x": 564.7,
+   "y": 965.9,
+   "tuer": [
+    564.73,
+    965.94
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 3"
+  },
+  {
+   "id": "GA-L351",
+   "laden": "L351",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G1650",
+   "x": 1081.5,
+   "y": 965.9,
+   "tuer": [
+    1081.53,
+    965.9
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 67"
+  },
+  {
+   "id": "GA-L352",
+   "laden": "L352",
+   "bank": "[Bank 5]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1748",
+   "x": 1021.1,
+   "y": 570.0,
+   "tuer": [
+    1021.13,
+    570.0
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 83"
+  },
+  {
+   "id": "GA-L353",
+   "laden": "L353",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G645",
+   "x": 81.8,
+   "y": 937.5,
+   "tuer": [
+    81.79,
+    937.51
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 15"
+  },
+  {
+   "id": "GA-L354",
+   "laden": "L354",
+   "bank": "[Bank 6]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1317",
+   "x": 363.9,
+   "y": 967.9,
+   "tuer": [
+    363.89,
+    967.86
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 4"
+  },
+  {
+   "id": "GA-L355",
+   "laden": "L355",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G553",
+   "x": 1318.0,
+   "y": 653.2,
+   "tuer": [
+    1317.99,
+    653.16
+   ],
+   "viertel": "Nordvorstadt",
+   "strasse": "Nordvorstadt, Nebenstraße 57"
+  },
+  {
+   "id": "GA-L356",
+   "laden": "L356",
+   "bank": "[Bank 7]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G3233",
+   "x": 1908.8,
+   "y": 1660.0,
+   "tuer": [
+    1908.75,
+    1660.0
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 9"
+  },
+  {
+   "id": "GA-L357",
+   "laden": "L357",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G3205",
+   "x": 1846.4,
+   "y": 1359.9,
+   "tuer": [
+    1846.36,
+    1359.86
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 24"
+  },
+  {
+   "id": "GA-L358",
+   "laden": "L358",
+   "bank": "[Bank 8]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2942",
+   "x": 1931.8,
+   "y": 1822.2,
+   "tuer": [
+    1931.75,
+    1822.25
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 7"
+  },
+  {
+   "id": "GA-L359",
+   "laden": "L359",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G2239",
+   "x": 1760.4,
+   "y": 1822.2,
+   "tuer": [
+    1760.44,
+    1822.25
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 10"
+  },
+  {
+   "id": "GA-L360",
+   "laden": "L360",
+   "bank": "[Bank 9]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2904",
+   "x": 2126.2,
+   "y": 1822.2,
+   "tuer": [
+    2126.18,
+    1822.25
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 4"
+  },
+  {
+   "id": "GA-L361",
+   "laden": "L361",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G3148",
+   "x": 1708.7,
+   "y": 1476.7,
+   "tuer": [
+    1708.74,
+    1476.72
+   ],
+   "viertel": "Ostvorstadt",
+   "strasse": "Ostvorstadt, Nebenstraße 19"
+  },
+  {
+   "id": "GA-L362",
+   "laden": "L362",
+   "bank": "[Bank 10]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1860",
+   "x": 952.5,
+   "y": 1733.5,
+   "tuer": [
+    952.45,
+    1733.47
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 44"
+  },
+  {
+   "id": "GA-L363",
+   "laden": "L363",
+   "bank": "[Bank 11]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2659",
+   "x": 1341.5,
+   "y": 1884.7,
+   "tuer": [
+    1341.5,
+    1884.66
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 12"
+  },
+  {
+   "id": "GA-L364",
+   "laden": "L364",
+   "bank": "[Bank 12]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G816",
+   "x": 1061.8,
+   "y": 1553.8,
+   "tuer": [
+    1061.76,
+    1553.84
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 80"
+  },
+  {
+   "id": "GA-L365",
+   "laden": "L365",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G235",
+   "x": 1092.2,
+   "y": 1875.2,
+   "tuer": [
+    1092.18,
+    1875.22
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 40"
+  },
+  {
+   "id": "GA-L366",
+   "laden": "L366",
+   "bank": "[Bank 13]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G2173",
+   "x": 1446.3,
+   "y": 1664.5,
+   "tuer": [
+    1446.28,
+    1664.45
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 53"
+  },
+  {
+   "id": "GA-L367",
+   "laden": "L367",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G160",
+   "x": 894.6,
+   "y": 1944.1,
+   "tuer": [
+    894.63,
+    1944.06
+   ],
+   "viertel": "Altstadt",
+   "strasse": "Altstadt, Nebenstraße 32"
+  },
+  {
+   "id": "GA-L368",
+   "laden": "L368",
+   "bank": "[Bank 14]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G900169",
+   "x": 916.5,
+   "y": 1241.6,
+   "tuer": [
+    916.54,
+    1241.58
+   ],
+   "viertel": "Bahnhofsviertel",
+   "strasse": "Bahnhofsviertel, Nebenstraße 18"
+  },
+  {
+   "id": "GA-L369",
+   "laden": "L369",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "G1575",
+   "x": 344.6,
+   "y": 1608.8,
+   "tuer": [
+    344.63,
+    1608.84
+   ],
+   "viertel": "Hafenvorstadt mit der Meile",
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 8"
+  },
+  {
+   "id": "GA-L370",
+   "laden": "L370",
+   "bank": "[Bank 15]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "G1595",
+   "x": 635.7,
+   "y": 1608.5,
+   "tuer": [
+    635.74,
+    1608.55
+   ],
+   "viertel": "Hafenvorstadt mit der Meile",
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 19"
+  },
+  {
+   "id": "GA-L371",
+   "laden": "L371",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "T2812_0",
+   "x": 1278.8,
+   "y": 320.0,
+   "tuer": [
+    1278.75,
+    320.0
+   ],
+   "viertel": "Platte Ost",
+   "strasse": null
+  },
+  {
+   "id": "GA-L372",
+   "laden": "L372",
+   "bank": "[Bank 16]",
+   "art": "bank",
+   "eigene": false,
+   "schalter": false,
+   "haus": "T2812_0",
+   "x": 1278.8,
+   "y": 320.0,
+   "tuer": [
+    1278.75,
+    320.0
+   ],
+   "viertel": "Platte Ost",
+   "strasse": null
+  },
+  {
+   "id": "GA-L373",
+   "laden": "L373",
+   "bank": "Schweinspart",
+   "art": "bank",
+   "eigene": true,
+   "schalter": true,
+   "haus": "L1758_1",
+   "x": 922.9,
+   "y": 340.6,
+   "tuer": [
+    922.87,
+    340.57
+   ],
+   "viertel": "Platte West",
+   "strasse": null
   }
  ],
  "verstecke": [

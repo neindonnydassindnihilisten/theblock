@@ -20,4 +20,4 @@ L19    0
 L20    0 
 L21    0 
 L22    0 
-Summe {'gesamt': 342, 'je_lage': {'eigener_bau': 7, 'haus': 302, 'flaeche': 4, 'ladenzeile': 14, 'flaeche_frei': 4, 'frei': 11}, 'leer': 15, 'im_haus': 302, 'gut_gelegen': 298, 'ketten': 27, 'ohne_namen': 15}
+Summe {'gesamt': 390, 'je_lage': {'eigener_bau': 7, 'haus': 345, 'flaeche': 4, 'ladenzeile': 19, 'flaeche_frei': 4, 'frei': 11}, 'leer': 15, 'im_haus': 345, 'gut_gelegen': 341, 'ketten': 42, 'ohne_namen': 15}

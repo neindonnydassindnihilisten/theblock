@@ -129,11 +129,18 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, Zu
  ('D2', 'bank', ('bank',), 2455, {'Altstadt': 2}, 150, 'Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Zuschlag Zentrum: Hauptstellen am Markt (eigene Wahl, SB10)'),
  ('D2', 'post', ('post',), 4824, {}, 250, 'Ende 1996 rund 17 000 Postfilialen = 1 je 4 824 EW (BT-Drs. 13/6556)'),
  ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, {}, 250, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002)'),
+ # Fachhandel nach Kaufkraft: Einwohner je Geschäft (Handels- und Gaststättenzählung 1993) ÷ Anteil, der in der Stadt gekauft wird (1 − abfluss der Kategorie in daten/wirtschaft.json)
+ ('D3', 'klamotten', ('klamotten',), 4260, {}, 150, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); davon die Hälfte in der Stadt (abfluss bekleidung 0,5)'),
+ ('D3', 'schuhe', ('schuhe',), 14200, {}, 150, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); Hälfte in der Stadt (abfluss bekleidung 0,5)'),
+ ('D3', 'drogerie', ('drogerie',), 14400, {}, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1); 90 % in der Stadt (abfluss koerperpflege 0,1)'),
+ ('D3', 'getraenke', ('getraenke', 'getraenkemarkt'), 5700, {}, 150, 'Getränke-Fachhandel Nürnberg 1993: 136 = 1 je rund 3 700 EW (Sonderbericht HGZ 1993, Tab. 4.1.1; Westen, schwache Quelle); 65 % in der Stadt (abfluss lebensmittel 0,35)'),
+ ('D3', 'apotheke', ('apotheke',), 5000, {}, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
 ]
 PAKETE_D = ('D2',)                     # welche Pakete der Spur D gebaut sind (D3 folgt nach seiner Prüfung)
 WOHNVIERTEL_D = ('Nordvorstadt', 'Ostvorstadt', 'Altstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile', 'Platte Ost', 'Platte West')
 GRUPPE_BANK_D = ('sparkasse', 'genossenschaft')   # abwechselnd, Sparkasse zuerst (BIS Figures 1996, Tab. 5: 19 951 Sparkassen- und 19 529 Genossenschafts-Zweigstellen); Geschäftsbanken nur im Zentrum
-PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]'}
+PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]', 'klamotten': '[Bekleidung %d]', 'schuhe': '[Schuhe %d]', 'drogerie': '[Drogerie %d]',
+                 'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]'}
 
 
 def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert):
@@ -143,6 +150,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert):
     for x, y, b, v in NF['haeuser']: nach[v].append((x, y, b))
     nr = collections.Counter(); gruppe_i = [0]
     nr['post'] = sum(1 for l in LL if l['art'] == 'post')                     # Platzhalter fortlaufend je Art: [Bank 1] …, [Postamt 2] … (Postamt 1 = Hauptpost am Bahnhof)
+    for a_ in ('supermarkt', 'klamotten', 'schuhe', 'drogerie', 'getraenke', 'apotheke'): nr[a_] = 0
     for paket, art, gruppe, je_ew, zuschlag, abst, quelle in VERSORGUNG_D:
         if paket not in PAKETE_D: continue
         for v in WOHNVIERTEL_D:
@@ -169,6 +177,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert):
                     for off_ in [o for o_ in range(20, 600, 10) for o in (o_, -o_)]:
                         q = B.boundary.interpolate(s0 + off_); d_ = math.dist((q.x, q.y), (c.x, c.y)); pz = Point(q.x + (c.x - q.x) / d_ * 10, q.y + (c.y - q.y) / d_ * 10)
                         if any(Polygon(l['p']).buffer(2).contains(pz) for l in LL if l.get('p')) or any(pz.distance(Point(l['x'], l['y'])) < 8 for l in LL): continue
+                        if not any(Polygon(r_).distance(pz) <= 20 for r_ in NF['platte_riegel'].get(str(bl_['id']), [])): continue   # haeuser.py: bis 25 m im Riegel, sonst Pavillon (neue Form)
                         if name_ and any(s[2] == bl_['id'] and s[3] == name_ for s in S_): name_ = None; grp = 'genossenschaft'      # Kette nie doppelt im Block (L6)
                         gesetzt = pz; break
                     if gesetzt is None: continue
