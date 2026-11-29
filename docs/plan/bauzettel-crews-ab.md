@@ -1,6 +1,6 @@
-# Bauzettel Crews und Reviere – zwei Crews, Respekt je Crew, ohne Sprühen (Ausbau-Lauf C 4, 29.11.2026) – Paket C5, Fassung 2
+# Bauzettel Crews und Reviere – zwei Crews, Respekt je Crew, ohne Sprühen (Ausbau-Lauf C 4, 29.11.2026) – Paket C5, Fassung 3
 
-Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 4, 5 nachgezogen, Abschnitt 6 neu (Befunde und was daraus wurde).
+Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 4, 5 nachgezogen, Abschnitt 6 neu (Befunde und was daraus wurde). **Fassung 3 (29.11.2026, Lauf 8; Projektinhaber 29.11., 21:3x: „Etwas schwächer“): Faustschaden 3 statt 8 – Abschnitt 7.**
 
 Auftrag 2026-11-29-1315-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Unterwelt: … Crews und Reviere“; Paket „C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen)“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle. Namen, Farben, Bosse: Platzhalter (`entscheidungen.md`, Crews: „Namen, Farben, Bosse: Platzhalter, kommen vom Projektinhaber“).
 
@@ -46,7 +46,7 @@ Sprühen, Tags, Graffiti, Blöcke erobern, Revierkämpfe in Wellen, Gegenangriff
 | Haltung | > −20 lässt dich; ≤ −20 feindlich (im Revier, bis 25 m sehen); ≤ −50 Krieg (Waffen); ≥ +20 mag dich | **A** |
 | Bandenprofil der Mitglieder | Angst 20, Jähzorn 65, Gesetz 10 | GTA 3, Typ „Bandenmitglied“ (`re3-studie.md` 26) |
 | Vergeltung | Crew-Mitglieder in 20 m um das Opfer, 60 s | **A** (`re3-studie.md` 12–13: Gruppe) |
-| Angriff | höchstens 4 zugleich; neu auf den Spieler alle 2 s (Zielpunkt 4 m hinter ihm); Faust bis 1,5 m, 1,2 s, 8 Punkte; Pistole bis 30 m, 1,5 s, 0,3, 15 Punkte; erst einen Takt, auch nach einem Wechsel | 4: `erfahrungen.md` 5 [W]; Faust wie der Gegner im Nahkampf (C2, Gegenschlag); Pistole schwächer als die Polizei (C4), **A** |
+| Angriff | höchstens 4 zugleich; neu auf den Spieler alle 2 s (Zielpunkt 4 m hinter ihm); Faust bis 1,5 m, 1,2 s, 3 Punkte (Fassung 3; vorher 8); Pistole bis 30 m, 1,5 s, 0,3, 15 Punkte; erst einen Takt, auch nach einem Wechsel | 4: `erfahrungen.md` 5 [W]; Faust wie der Gegner im Nahkampf (C2, Gegenschlag); Pistole schwächer als die Polizei (C4), **A** |
 | Bullen | Stufe ≥ 1 und Einheit bis 40 m: Angreifer flieht 60 s (Schwere 2) | `erfahrungen.md` 5 [W]; 40 m, 60 s **A** |
 | Ereignisse | `crew_respekt` (0 m, 60 s), `crew_angriff` (25 m, 60 s), `gefahr` mit Auslöser `crew` (150 m, 60 s) | wie `schuss` (C3); `gefahr` aus `npc.js` |
 
@@ -59,7 +59,7 @@ Sollwerte in `SOLL` (F66), Gegenproben als Mutationen in `test/k3-crews-mutation
 | C1 Reviere und Mitglieder | jedes Revier-Viertel aus `lage.json` gehört genau einer Crew, die Brache keiner; Anteil Mitglieder in den Revieren über viele Läufer 10 % ± 3, keine Alten, außerhalb keine neuen; Bewaffnete 50 % ± 10; fest nach Nummer (zweimal gleich) |
 | C2 Respekt | jede Ursache einzeln: −5 / −10 / dazu −15, andere Crew +1 / +2 / +3, Schüsse im Revier −2 und außerhalb 0; Grenzen −100 und +100; Schläge an einem Opfer nach 19,9 s nicht, nach 20 s wieder; zurück zur 0 genau eine halbe Spielstunde je Punkt (eine Runde vorher nicht), Sprung und Zurückstellen der Uhr; drei Schläge in 20 s; fremde Quellen; Ereignis `crew_respekt` mit Feldern |
 | C3 Haltung und Sicht | −19 lässt dich, −20 feindlich; feindlich nur im eigenen Revier, bis 25 m (25 ja, 25,1 nein), nicht hinter der Wand; −49 ohne Waffen, −50 mit |
-| C4 Angriff | höchstens 4 zugleich, die nächsten; Faust bis 1,5 m, Takt 1,2 s mit Ober- und Untergrenze, 8 Punkte über Leben; Pistole 30 m, 1,5 s, Trefferanteil 0,3 über viele, 15 Punkte; erst einen Takt; gesperrt (jede Runde), im Auto, liegend, fliehend nicht; Crew-Schüsse als `gefahr` (keiner meldet, Leute fliehen, keine Tat für die Polizei und die Kampfreaktion) |
+| C4 Angriff | höchstens 4 zugleich, die nächsten; Faust bis 1,5 m, Takt 1,2 s mit Ober- und Untergrenze, 3 Punkte über Leben (Fassung 3); Pistole 30 m, 1,5 s, Trefferanteil 0,3 über viele, 15 Punkte; erst einen Takt; gesperrt (jede Runde), im Auto, liegend, fliehend nicht; Crew-Schüsse als `gefahr` (keiner meldet, Leute fliehen, keine Tat für die Polizei und die Kampfreaktion) |
 | C5 Vergeltung und Bullen | ein Schlag an einem Mitglied: Mitglieder derselben Crew in 20 m greifen 60 s an (20,1 m nicht; nach 60 s Schluss), auch außerhalb des Reviers und bei Respekt 0; Stufe ≥ 1 und Einheit 40 m: Angreifer flieht (40,1 m nicht) |
 | C6 Langlauf, Gleichlauf, Zustand | 4 echte Minuten Kampf an der Meile; Selbstprüfungen aller Kerne, Geld; alle Systeme mit und ohne Crews gleich, solange niemand kämpft; Prüfsumme zweimal gleich; jedes Feld im Zustand; alle Kerne unverändert gegen den Stand dieses Laufs |
 
@@ -82,6 +82,23 @@ Eigener Agent nach `pruefer-vorlage.md` gegen Fassung 1; 14 Befunde, 22 eigene F
 | 13 | Fluchtwerte ohne Bauzettel | in Abschnitt 4 (60 s, Schwere 2, **A**) |
 | 14 | Bandenprofil ohne Bauzettel | in Abschnitt 1 und 4 mit `re3-studie.md` 26 |
 | **offen** | wie nah ein Angreifer ohne Waffe kommen soll; ob Crew-Mitglieder bei eigener Gefahr ganz ausgenommen werden sollen (Änderung an NPC I) | Fragen an den Projektinhaber im Kurzstand |
+
+## 7. Fassung 3 – Stärke nach der Langlauf-Messung (Lauf 8, 29.11.2026)
+**Wortlaut** (Projektinhaber 29.11., 21:3x, im Chat von Lauf 7, auf Frage 5): „Etwas schwächer“ – feindlich (−30) eher 45–60 echte s bis tot, Krieg (−60) rund 30 s, wenn der Spieler sich nicht wehrt. Nur eine REGELN-Zahl, als Wahl (`wahlen-c.md`), mit Gegenproben.
+- **Messung vorher** (`art/karte3/c-langlauf-vorher.txt` und `c-langlauf.txt`, Fälle B/C, Saat 11, Spieler steht 5 echte Minuten vor dem Pfandhaus): feindlich tot nach 25 s (13 Schläge), Krieg nach 20 s (9 Schläge, 4 Schüsse, 2 Treffer).
+- **Suchlauf** (außerhalb des Projekts, `regeln` an `verknuepfe`, Kern unverändert; Saaten 11, 3, 5 – die Zeit hängt stark davon ab, wie viele Mitglieder in der Nähe sind; Ziel gemessen wie der Fall der Messung, Saat 11):
+
+| Variante | feindlich, tot nach (Saat 11 / 3 / 5) | Krieg, tot nach (Saat 11 / 3 / 5) |
+|---|---|---|
+| heute (Faust 8 Punkte, 1,2 s) | 25 / 81 / 293 s | 20 / 73 / nie |
+| Faust 4 Punkte | 39 / 95 / nie | 31 / 82 / nie |
+| Faust-Takt 2,4 s | 40 / 96 / nie | 31 / 82 / nie |
+| **Faust 3 Punkte** | **50** / 106 / nie | **32** / 88 / nie |
+| Faust 4 Punkte, 1,6 s | 49 / 105 / nie | 31 / 87 / nie |
+| Faust 5 Punkte, 2,0 s | 49 / 105 / nie | 31 / 87 / nie |
+
+**Gewählt: Faust 3 Punkte** (entschieden nach Vorschlag, 27.–30.11., kippbar): die eine Zahl, die beide Ziele trifft (50 s und 32 s); im Krieg zählen danach vor allem die Schüsse. Pistole (15 Punkte, 0,3) unverändert.
+- **Prüfung zuerst:** Sollwert in `test/k3-crews.cjs` auf 3 Punkte; Ausgangswert am Kern Fassung 2: **5 von 6** (`art/karte3/crews-ausgangswert-f3.txt`, rot C4 „Schaden: … 8“), danach 6 von 6. Gegenproben „C4 Faust 4 Punkte“ und „C4 Faust 2 Punkte“ statt 9/7; voller Lauf – Ergebnis unten.
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |

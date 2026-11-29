@@ -1,6 +1,6 @@
 # Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 3
 
-Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.**
+Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.** **Fassung 4 (29.11.2026, Lauf 8; Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): Raub mit Opfer bis 10 m, Raub statt „kein Paar“ – Abschnitt 6b.**
 
 Auftrag 2026-11-29-1446-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Aktivitäten: … Szenen am Straßenrand“; Paket „C6 Szenen am Straßenrand“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
@@ -85,6 +85,27 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 **Messung nachher** (`art/karte3/c-langlauf.txt`, Saat 7): mittags 1,00 Szenen je Spielstunde, 0,00 ohne Paar (vorher 0,50 und 0,50) – im Ziel; nachts (A2) 0,60, ohne Paar 0,40, Raub 0,17 – außerhalb (Frage); Crews, Schläger, Vermummte unverändert.
 
 **Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, Gegenproben der Prüfung Z1 neu: 30 von 30 rot (`art/karte3/szenen-gegenproben-f3.txt`); Z2–Z5 (71 Zeilen) offen für den nächsten Lauf (LC14).
+
+## 6b. Fassung 4 – „Krimineller sucht Opfer“ (Lauf 8, 29.11.2026)
+**Wortlaut** (Projektinhaber 29.11., 21:3x, im Chat von Lauf 7, auf Frage 12): „Krimineller sucht Opfer“ – ein Krimineller in der Nähe sucht sich ein Opfer, statt auf ein zufälliges Paar mit Kriminellem zu warten; nachts deutlich mehr Raub, tagsüber weiter selten nach der Belegung. Szenen-Ort „100 m lassen“.
+- **Raub:** Täter (Krimineller) und Opfer bis **10 m** voneinander (`opfer_m`, **A**: ein paar Schritte, die der Täter heranrennt; der Kern lässt niemanden laufen), freie Sicht, beide bis 100 m vom Spieler, dieselben Ausschlüsse wie bisher. Die Prügelei bleibt bei 3 m (Befund 5 des zweiten Prüfers).
+- **Raub statt „kein Paar“:** würfelt der Takt eine Prügelei und es gibt kein Paar bis 3 m, aber einen Kriminellen mit Opfer bis 10 m, wird es ein Raub (der Kriminelle „sucht sich“ sein Opfer). Von Hand (`starte('pruegelei', a, b)`) bleibt es die Prügelei.
+- **Suchlauf** (außerhalb des Projekts, Kern mit `opfer_m` über `regeln`; 20 echte Minuten an der Meile, Ziele wie Fall A2):
+
+| Variante | Stunde | Saaten | Szenen je Spielstunde | ohne Paar | Anteil Raub |
+|---|---|---|---|---|---|
+| Fassung 3 (Raub nur im Paar bis 3 m) | 23 | 7, 11, 13 | 0,67 | 0,33 | 0,20 |
+| Opfer bis 6 m | 23 | 7, 11, 13 | 0,73 | 0,27 | 0,27 |
+| Opfer bis 10 m | 23 | 7, 11, 13 | 0,63 | 0,37 | 0,42 |
+| Opfer bis 15 m | 23 | 7, 11, 13 | 0,63 | 0,37 | 0,53 |
+| Opfer bis 10 m | 23 | 7, 11, 13, 17, 19 | 0,66 | 0,34 | 0,36 |
+| **Opfer bis 10 m und Raub statt „kein Paar“** | 23 | 7, 11, 13, 17, 19 | **0,78** | **0,22** | **0,41** |
+| dasselbe mittags | 12 | 7, 11, 13 | 0,77 | 0,23 | 0,13 |
+| Fassung 3 mittags | 12 | 7, 11, 13 | 0,73 | 0,27 | 0,09 |
+
+**Gewählt:** Opfer bis 10 m und Raub statt „kein Paar“ (entschieden nach Vorschlag, 27.–30.11., kippbar): trifft nachts alle drei Ziele (0,7–1,0; unter 0,3; Raub 0,3–0,7), mittags bleibt der Raub selten (Belegung). 6 m brächte zu wenig Raub, 15 m wäre ein Raub über eine Straßenbreite.
+- **Prüfung zuerst:** Z1 neu – Raub-Paar 10,0 m ja, 10,1 m nein, Prügelei-Paar bei 10 m nein, bei 3 m beides; „Raub statt Prügelei“ (8 m, Krimineller), „ohne Kriminellen kein Paar“, „Paar da: Prügelei“. Ausgangswert am Kern Fassung 3: **4 von 5** (`art/karte3/szenen-ausgangswert-f4.txt`, rot Z1: „Raub 10,0 m: Raub-Paar null“, „Raub statt Prügelei: kein_paar“); danach 5 von 5.
+- **Gegenproben:** 108 Zeilen (7 neu: Opfer 10,1 / 9,9 m, Raub nur bis 3 m, Prügelei bis 10 m, kein Raub statt Prügelei, Raub statt Prügelei auch mit Paar, auch von Hand; „Paar unter 3 m“ auf die neue Stelle übertragen) – Ergebnis unten.
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
