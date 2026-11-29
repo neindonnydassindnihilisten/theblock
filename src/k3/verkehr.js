@@ -53,7 +53,7 @@
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand; halt_b: wer wartet, hält mit dieser Verzögerung 1 m vor der Zone
   // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (kannHalten); kriech_v: wer nachgibt,
   // rechnet auch damit, dass der andere so langsam durch die Engstelle kriecht (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5, kriech_v: 2.0 };
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5, kriech_v: 2.0, anfahr_v: 5.0 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -572,6 +572,12 @@
           // der andere: gleich schnell, und bremst er gerade, auch mit dieser Verzögerung bis zum Stand (wird er schneller, gleich schnell – für den Hinteren die sichere Seite).
           // Beides: nur mit Bremsen gerechnet, „überholte“ der Hintere ihn in der Vorausschau und sah nichts (gemessen 29.11., Richtung 148)
           const ax = Math.min(0, x.nbAcc || 0), wegeX = [t_ => x.v * t_].concat(ax < 0 ? [t_ => t_ < x.v / -ax ? x.v * t_ + ax * t_ * t_ / 2 : x.v * x.v / (-2 * ax)] : []);
+          // AUSBAU-B (B1g): steht der andere oder fährt er gerade an, rechnet man auch mit seinem Anfahren (Fahrstil, bis zum Tempo seiner Spur) – wer neben einem stehenden langen Wagen hält,
+          // hält außerhalb dessen Sehne beim Anfahren, und wer schneller von hinten kommt, sieht den anfahrenden langen Wagen (sonst standen beide am Knick so, dass jeder den anderen beim
+          // Anfahren berührt hätte, und erst Regel 8 löste es mit einer Berührung, oder der Schnellere fuhr neben den anfahrenden Sattelzug – gemessen 29.11., G5 saat 301/302).
+          // Für jeden Wagen unter dem Tempo seiner Spur wurde es versucht: dann warteten in saat 302 zwei 181 s aufeinander
+          { const sx = this.seg.get(x.seg), vx0 = sx ? Math.min(sx.v0 * (x.wunsch || 1), x.vmax || 99) : 0, Ax = (STIL[x.fahrstil] || STIL.normal).a;
+            if ((x.v < NB.steh_v || ((x.nbAcc || 0) > 0.05 && x.v < GG.anfahr_v && a.v > x.v)) && x.v < vx0 - 0.1) { const tb = (vx0 - x.v) / Ax; wegeX.push(t_ => t_ < tb ? x.v * t_ + Ax * t_ * t_ / 2 : x.v * tb + Ax * tb * tb / 2 + vx0 * (t_ - tb)); } }
           // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: Verlauf w0 ohne Bremsen der Regel)?
           const trifft = (b) => wegeX.some(wegX => trifft1(b, wegX));
           const trifft1 = (b, wegX) => {
@@ -593,7 +599,8 @@
           const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
           // AUSBAU-B (B1g): nicht gegen einen, der wegen der Gegenrichtung wartet – er fährt, sobald sie frei ist (sonst fuhr der Nachbar nach seiner Geduld in den Kasten des
           // vor dem Knick wartenden Sattelzugs, gemessen 29.11., G5 saat 302: 23 Berührungen derselben Richtung)
-          if (a.v < NB.steh_v && x.v < NB.steh_v && !(x.ggWarte > 0) && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
+          // AUSBAU-B (B1g): und nicht, wenn der andere schon gegen ihn freigegeben ist – „fährt einer“, nicht beide (gemessen 29.11., G5 saat 301: beide hatten nbFrei füreinander)
+          if (a.v < NB.steh_v && x.v < NB.steh_v && !(x.ggWarte > 0) && !(x.nbFrei && x.nbFrei.has(a.nr)) && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
@@ -705,7 +712,7 @@
           // fährt einer“. Auch wenn der andere aus einem anderen Grund steht (gemessen 29.11., Richtung 802/801: der lange Wagen stand drin an der Linie, weil das Heck des Wartenden
           // in der Kreuzung lag – beide standen für immer)
           const wa = a.ggWarte || 0, wxw = x.ggWarte || 0;
-          if (a.v < GG.steh_v && x.v < GG.steh_v && wa > geduld && (wa > wxw + GG.gleich_s || (Math.abs(wa - wxw) <= GG.gleich_s && a.nr < x.nr))) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
+          if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && (wa > wxw + GG.gleich_s || (Math.abs(wa - wxw) <= GG.gleich_s && a.nr < x.nr))) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
           // wer ragen würde (und noch halten kann), hält vor seiner Zone: er fährt weiter, solange er 1 m vor ihr mit höchstens GG.halt_b stehen kann, sonst bremst er genau dafür.
           // Vorher bremste er so wenig, wie es gegen die Berührung reichte – früh und sanft schon im Bogen davor: dort hielt er die Kreuzung auf (gemessen 29.11., Richtung 609/608),
           // und beim sanften Nachgeben wurde er „fest“, und der Gegenverkehr musste stark bremsen (Richtung 97/96: 6,75 m/s²)
@@ -764,6 +771,9 @@
       if (s.art !== 'spur' || a.typ || a.quer || a.vorbeiSpur || a.platz || a.einsatz || a.v > 0.5 || a.warten < VB.warten_s) return;
       const i = s.autos.indexOf(a); if (i <= 0) return; const x = s.autos[i - 1];
       if (x.d <= a.d || x.v > 0.3 || (x.stand || 0) < VB.steht_s || x.d - x.l - a.d > VB.luecke_m || s.L.l - x.d < VB.linie_m) return;
+      // AUSBAU-B (B1g): wer vor dem Knick auf den Gegenverkehr wartet, steht im Verkehr wie an einer Ampel – an ihm fährt keiner vorbei (sonst wechselte der Hintere neben den
+      // wartenden Sattelzug in dessen Sehne, gemessen 29.11., G5 saat 302)
+      if (x.ggWarte > 0) return;
       if (i >= 2 && s.autos[i - 2].d - s.autos[i - 2].l - x.d < VB.vor_frei_m) return;               // der Stehende steht in einer Schlange
       if (s.autos.some(y => y.vorbei)) return;                                                         // einer nach dem anderen
       const ende = x.d + a.l + VB.hinten_m + 1; if (ende > s.L.l - VB.kreuzung_m) return;               // fertig vor der Kreuzung

@@ -5,7 +5,7 @@
 const GIBT = 'let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);';
 const FEST = 'const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);';
 const VORA = 'vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);';
-const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && wa > geduld && ';
+const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && ';
 module.exports = [
   ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
   ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'let gibt = (r0.ta || r0.tx) && !(na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF));', 'G3'],
@@ -19,8 +19,8 @@ module.exports = [
   ['M10 Zone nur an den Ecken des Kastens', 'verkehr.js', 'n = Math.max(1, Math.ceil(2 * k.hl / GG.punkt_m)); let ragt = false;', 'n = 1; let ragt = false;', 'G1,G2'],
   ['M11 Zone überall (ragt, wenn näher an der eigenen Linie)', 'verkehr.js', 'if (GL.some(L => abstLinie(L, x, y) < e)) { ragt = true; break; }', 'if (GL.some(L => abstLinie(L, x, y) > e)) { ragt = true; break; }', 'G4'],
   ['M12 Linien nicht verlängert (Ecken hinter dem Ende)', 'verkehr.js', 'if (i > 1) t = Math.max(0, t); if (i < n) t = Math.min(1, t);', 't = Math.max(0, Math.min(1, t));', 'G4'],
-  ['M13 Regel 8 aus (warten beide, wartet jeder)', 'verkehr.js', GEDULD, 'if (false && a.v < GG.steh_v && x.v < GG.steh_v && wa > geduld && ', 'G14,G11'],
-  ['M14 Regel 8 sofort (ohne Geduld)', 'verkehr.js', 'x.v < GG.steh_v && wa > geduld && ', 'x.v < GG.steh_v && ', 'G14'],
+  ['M13 Regel 8 aus (warten beide, wartet jeder)', 'verkehr.js', GEDULD, 'if (false && a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && ', 'G14,G11'],
+  ['M14 Regel 8 sofort (ohne Geduld)', 'verkehr.js', 'x.ggFrei.has(a.nr)) && wa > geduld && ', 'x.ggFrei.has(a.nr)) && ', 'G14'],
   ['M15 ragen beide: beide warten', 'verkehr.js', VORA, 'vorA = false;', 'G12'],
   ['M16 ragen beide: keiner wartet', 'verkehr.js', VORA, 'vorA = true;', 'G12'],
   ['M17 aneinander vorbei schon 30 m zu früh', 'verkehr.js', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos - a.l - 1) {', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos + 30) {', 'G1,G2'],

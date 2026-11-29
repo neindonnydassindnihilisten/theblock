@@ -236,7 +236,7 @@ if (will('G5')) {
   let ber = 0, gegen = 0, gleich = 0, schlecht = 0, ohneGegen = 0; const b = [];
   for (const s of SOLL.g5_saaten) { const m = lang(s, false), o = lang(s, true); ber += m.ber; gegen += m.kern.gegen; gleich += m.kern.gleich; ohneGegen += o.kern.gegen;
     const q = o.durch ? m.durch / o.durch : 0; if (q < SOLL.g5_durchsatz) schlecht++; if (m.steht > SOLL.g5_steht_s) schlecht++;
-    b.push('saat ' + s + ': Kern Gegenrichtung ' + m.kern.gegen + ' (ohne Regel ' + o.kern.gegen + '), eigene Rechnung ' + m.ber + ' (ohne ' + o.ber + '), derselben Richtung ' + m.kern.gleich + ', sonst ' + m.kern.sonst + ', längstes Stehen ' + m.steht.toFixed(1) + ' s, durch ' + m.durch + ' / ' + o.durch + ' (' + (100 * q).toFixed(0) + ' %)'); }
+    b.push('saat ' + s + ': Kern Gegenrichtung ' + m.kern.gegen + ' (ohne Regel ' + o.kern.gegen + '), eigene Rechnung ' + m.ber + ' (ohne ' + o.ber + '), derselben Richtung ' + m.kern.gleich + ' (ohne Regel ' + o.kern.gleich + '), sonst ' + m.kern.sonst + ', längstes Stehen ' + m.steht.toFixed(1) + ' s (ohne Regel ' + o.steht.toFixed(1) + '), durch ' + m.durch + ' / ' + o.durch + ' (' + (100 * q).toFixed(0) + ' %)'); }
   pruef(P, RS.length >= 4 && ber === 0 && gegen === 0 && gleich === 0 && schlecht === 0 && (!V3.GG || ohneGegen >= SOLL.g5_ohne_min), RS.length + ' Richtungen des Wallrings, ' + SOLL.g5_s / 60 + ' Spielminuten je Saat · ' + b.join(' · '));
 }
 // ---------- G6 ----------
