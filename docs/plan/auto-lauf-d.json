@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T15:41:19+01:00",
+ "herzschlag": "2026-11-29T15:56:07+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D1 Bestandsaufnahme",
  "erledigt": [],
- "jetzt": "Lauf 1 seit 15:37: Lesen fast fertig; seit 16:0x läuft der Ausgangsbau stadt.py (Gleichheit der Daten am heutigen Stand prüfen), Ende etwa 16:15.",
+ "jetzt": "Lauf 1 seit 15:37: Ausgangsbau ok (ganze Kette byte-gleich, 11 min), Auftrag eingetragen, Recherche Sollwerte fertig; seit 16:0x schreibe ich das Messwerkzeug pruef_versorgung.py (D1), Ende etwa 16:40.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
