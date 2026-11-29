@@ -1,17 +1,19 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-29T19:54:27+01:00",
- "herzschlag": "2026-11-29T20:48:36+01:00",
+ "herzschlag": "2026-11-29T20:56:36+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "Lauf 3: Antworten b, c, f, d; dann D6b neu messen",
+ "paket": "Lauf 3 beendet",
  "erledigt": [
   "D1",
   "D2",
   "D3",
   "D4",
   "D5",
-  "D6 Ärzte"
+  "D6 Ärzte",
+  "D6b Wohngebietszentrum, Reisebüros",
+  "Antworten b, c, f, d (Fassung 6b nach zweitem Prüfer)"
  ],
- "jetzt": "Lauf 3, 20:48: Prüfungen der Kerne auf Fassung 6b (Geld, Wirtschaft grün; Betriebe 7/10 mit Ursache; NPC läuft), Probe gebaut, Ladetest ok; Ende etwa 21:05.",
- "notiz": "übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
+ "jetzt": "Lauf 3 beendet um 20:56: Fassung 6b hochgeladen, Kurzstand Fassung 3; nächster Lauf: Reisebüros in Not (Anforderung 7), dann D6 weiter.",
+ "notiz": "Lauf 3 (19:53–21:0x, übernommen nach Limit, Wunsch des Projektinhabers 19:29): Antworten b, c, f, d und D6b gebaut, zweiter Prüfer 19 Befunde → Fassung 6b; Versorgung 10 → 1 Befund; in Not 54 von 465 (Reisebüros 14/14). übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }

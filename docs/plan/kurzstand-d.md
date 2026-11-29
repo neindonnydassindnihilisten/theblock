@@ -41,7 +41,15 @@ Neue Art `eckladen`: liest jeder Kern über `T.arten`; `bevoelkerung3.py` kennt 
 
 ## Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen
 Auf Fassung 4 (Lauf 1, 18:0x–18:2x): Geld 17/17, Wirtschaft 17/17 und 53/53 (W8 liest `wohlhabend_viertel` – Spur A übernehmen), Betriebe **9/10** (B4: erster Supermarkt), Lieferwagen **8/10** (L1, L10), NPC I **9/10** (N4), Polizei I **8/10** (P5 Zellen, P10 feste Bewohnerzahl), NPC II, Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi 10/10, Gesamt 11/12 (G4 wie vorher). Ursachen und Empfänger: Fassung 2 dieses Kurzstands (git `3e43ce7`).
-**Auf Fassung 6b (Lauf 3, ab 20:40):** siehe Tabelle unten (Abschnitt „Kerne Lauf 3“).
+**Auf Fassung 6b (Lauf 3, 20:40–20:55, `--ohne-gegenproben` wo vorhanden):** Geld 17/17, Wirtschaft 17/17 und 53/53, Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi grün, Gesamt 11/12 (G4 wie immer).
+| Prüfung | Fassung 4 | Fassung 6b | Ursache |
+|---|---|---|---|
+| Betriebe | 9/10 (B4) | **8/10** (B4, **B3 neu**) | B3: Langlauf 180 Tage 4,2 % Pleiten je Monat (Grenze 3 %) – mehr Läden in Not (54, oben), v. a. Reisebüros und Bekleidung ohne Umland; B8 war im ersten Lauf rot nur wegen flacher Git-Kopie (Vergleich gegen 3e4d052), nach `git fetch --deepen` grün |
+| Lieferwagen | 8/10 (L1, L10) | **6/10** (L1, L10, **L4, L7 neu**) | mehr Läden → andere Lieferungen in den Szenen der Spieltage 4–5 (L4: 2 Wagen im Bild erschienen; L7: 2 Abfahrten außerhalb der Zeit) – nicht weiter untersucht, Spur B |
+| NPC I | 9/10 (N4) | 9/10 (N4) | wie Fassung 4 |
+| NPC II | 10/10 | **9/10** (**B3 neu**) | Gerücht nach Überfall „nicht weitergetragen“ – Szene hängt an Laden und Benannten; Ursache nicht gemessen, Spur C |
+| Polizei I | 8/10 (P5, P10) | 8/10 (P5, P10) | wie Fassung 4 |
+Keine Prüfung wurde gelockert (F56).
 Zahlen, die sich gegen Fassung 4 verschieben: Läden 406 → 465 offene, Kennungen der Spur-D-Läden (LD14 – alle Daten aus einem Lauf übernehmen), Wohnungen −439 gegen f9005ac, Kleidungsläden für Polizei II 20 → 40, Prüfsummen der Probeläufe.
 
 ## Was fehlt, was falsch liegt – offen
@@ -52,6 +60,9 @@ Zahlen, die sich gegen Fassung 4 verschieben: Läden 406 → 465 offene, Kennung
 
 ## Sprungpunkte (Probe `dist/der-block-karte3-probe-d.html`, H → „Neu zum Testen“)
 Lauf 1: Bank Schweinspart (Nordvorstadt) · Bank [Platzhalter] (Genossenschaftsbank) · Großbank am Markt · Postamt · Bank in der Platte · Supermarkt (Nordvorstadt) · Bekleidung im Kern · Drogerie · Apotheke · zweite Wache (nur Daten) · Telefonzelle mit Halteplatz · wohlhabendes Haus am Teich. **Lauf 3:** Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt) · Einkaufsstraße im Kern (Bekleidung nebeneinander) · Reisebüro [Platzhalter] (Nordvorstadt) · Gaststätte Platte Ost [Platzhalter].
+
+## Abnahme (29.11., 20:5x)
+`python3 tools/abnahme.py`: alles grün bis auf **„Übergabe vollständig“** – `uebergabe.md` erwähnt die Aufträge 2026-11-29-1529 und 2026-11-29-1957-antworten-d nicht; Ausbau-Läufe dürfen `uebergabe*.md` nicht ändern (`ausbau-1127.md` 3.4) – nachtragen im Zusammenführ-Lauf. Auftrag 2026-11-29-1957-antworten-d: 6 erfüllt, 1 offen (Reisebüros in Not).
 
 ## Befehle
 - Ganze Kette (Lauf 3: 7 min): `python3 tools/karte3/stadt.py --aus <arb>/stadt-d.html`, dann `wirtschaft_daten.py`, `npc_daten.py`, `npc2_daten.py`, `geld_orte.py`, `polizei_daten.py`, `polizei2_daten.py`, `node tools/karte3/oepnv_daten.cjs`, `node tools/karte3/tram_daten.cjs`, `aerzte_d.py` – Rückgabewert je Schritt (LD4).
