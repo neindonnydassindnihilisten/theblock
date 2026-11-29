@@ -46,10 +46,17 @@ const t0 = Date.now();
 (() => { const T = welt({ saat: 7 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120;
   zeile('A ruhig ' + MIN_A + ' echte min', 'Szenen je Spielstunde', ((z.pruegeleien + z.raube) / h).toFixed(2), '0,7–1,0 (eine je Takt, ohne Paar fällt aus)', (z.pruegeleien + z.raube) / h >= 0.7 && (z.pruegeleien + z.raube) / h <= 1.0001);
   zeile('A', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
-  zeile('A', 'Anteil Raub', (z.raube / Math.max(1, z.pruegeleien + z.raube)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, z.pruegeleien + z.raube) >= 0.3 && z.raube / Math.max(1, z.pruegeleien + z.raube) <= 0.7);
+  // Lauf 7: mittags gibt es an der Meile keine Kriminellen in der Belegung (Stichprobe 785 Läufer: 0) – Raub nur mit Kriminellem (Bauzettel Szenen); Ziel daher im Fall A2 (nachts)
+  zeile('A', 'Anteil Raub', (z.raube / Math.max(1, z.pruegeleien + z.raube)).toFixed(2), 'Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2)', null);
   zeile('A', 'Crew-Angriffe auf den Spieler', T.C.z.angriffe || 0, '0 (Respekt 0)', !(T.C.z.angriffe));
   zeile('A', 'Fahndungsstufe am Ende', T.P.fahndung.stufe, '0', T.P.fahndung.stufe === 0);
   zeile('A', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
+// A2 nachts (Lauf 7): wie A um 23 Uhr – Nachtschwärmer, Prostituierte, Kriminelle (Stichprobe 800 Läufer: 129 Kriminelle)
+(() => { const T = welt({ saat: 7, stunde: 23 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120, sz = z.pruegeleien + z.raube;
+  zeile('A2 nachts 23 Uhr ' + MIN_A + ' echte min', 'Szenen je Spielstunde', (sz / h).toFixed(2), '0,7–1,0', sz / h >= 0.7 && sz / h <= 1.0001);
+  zeile('A2', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
+  zeile('A2', 'Anteil Raub', (z.raube / Math.max(1, sz)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, sz) >= 0.3 && z.raube / Math.max(1, sz) <= 0.7);
+  zeile('A2', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // B und C: Crew feindlich (−30) bzw. im Krieg (−60); der Spieler steht 3 echte Minuten im Revier
 for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5, ort: PFAND }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;
   const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y) && T.C.revier(q.x, q.y) === 'meile') n++; } nah = Math.max(nah, n); }); const z = T.C.z;
