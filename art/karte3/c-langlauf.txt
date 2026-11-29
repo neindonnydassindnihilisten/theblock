@@ -1,7 +1,7 @@
-Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T16:55 UTC, 29 s Rechenzeit)
+Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T17:37 UTC, 48 s Rechenzeit)
 Fall | Größe | Wert | Ziel | Urteil
-A ruhig 1 echte min | Szenen je Spielstunde | 0.00 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | AUSSERHALB
-A | Anteil ohne Paar | 0.00 | unter 0,3 | im Ziel
+A ruhig 20 echte min | Szenen je Spielstunde | 0.50 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | AUSSERHALB
+A | Anteil ohne Paar | 0.50 | unter 0,3 | AUSSERHALB
 A | Anteil Raub | 0.00 | 0,3–0,7 | AUSSERHALB
 A | Crew-Angriffe auf den Spieler | 0 | 0 (Respekt 0) | im Ziel
 A | Fahndungsstufe am Ende | 0 | 0 | im Ziel
