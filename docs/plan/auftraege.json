@@ -28612,6 +28612,21 @@
      "regel": "Zweiter Prüfer als eigener Agent; 16 Befunde als Fehler behandelt (Fassung 2)."
     }
    }
+  },
+  {
+   "id": "2026-11-29-1248-ausbau-a",
+   "zeit": "2026-11-29 12:48",
+   "eingetragen": "29.11.2026, 12:48",
+   "system": "spielstand",
+   "wortlaut": "Automatischer Ausbau-Lauf 15 der Spur A „Geld und Aufstieg“: Paket A11b „Speichern: Stadt-Zahlen“ (A11 fertig machen), danach A7 Jobs am Steuer (wenn Spur B frei ist) oder A12 Geld-Leiter abstimmen (Änderung des Projektinhabers vom 29.11.2026, 12:3x, Auswahl „Geld-Leiter abstimmen (Vorschlag)“ – „Alle Wege zu Geld und Ruf in einem Langlauf messen (Jobs, Kleinkram, Ware, Mieten, Überfälle) und nach den Messwerten feinabstimmen.“). Plan docs/plan/ausbau-1127.md Abschnitt 1 „Technik: Speichern und Laden“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7. Verbindungsplan, Bauzettel docs/plan/bauzettel-stadtstand-ab.md, Prüfung zuerst, Kern src/k3/spielstand.js (Fassung 3, Teil Stadt), Node-Test, Probe, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. A11b Stadt-Zahlen (verbindungen.md Grundsatz 9: „Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.“). A12 nach der Wahl des Projektinhabers vom 29.11., 12:3x. Namen, Texte, Aussehen: nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
