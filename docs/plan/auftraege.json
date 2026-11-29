@@ -28057,7 +28057,33 @@
       }
      ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Reihenfolge der Spur C ab jetzt: C7a vorläufig (ruht) · C5 und C6 abschließen · **C8 Inventar und Ausrüstung** · bleibt Zeit: Langlauf-Messung Kampf, Crews, Szenen und Abstimmen über gemessene Größen.",
+     "regel": "Abschnitte 5–7 gelesen (Lauf 7): erst C8 Fassung 3 abschließen, dann Abstimmen nur über gemessene Größen, jede Änderung als Wahl."
+    },
+    "docs/plan/bauzettel-szenen-ab.md": {
+     "zitat": "zwei Läufer bis 80 m vom Spieler, höchstens 3 m voneinander, mit freier Sicht zueinander",
+     "regel": "Abschnitte 1, 4, 6 gelesen: Paar 3 m ist ein Befund des zweiten Prüfers und bleibt; Ort 80 m ist Annahme A und darf nach Messung geändert werden."
+    },
+    "docs/plan/lehren-c.md": {
+     "zitat": "Vor einer Änderung an einem fremden Kern alle Prüfungen suchen, die ihn vergleichen",
+     "regel": "LC1–LC12 gelesen: szenen.js wird von test/k3-inventar.cjs und test/k3-heist.cjs als unverändert verglichen – Änderung erst nach dem Gegenproben-Lauf C8, im Arbeitsbaum vorbereitet."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Kein neues Paket in Lauf 7; die Abstimmung ist eine einzelne REGELN-Zahl mit Prüfung zuerst und Gegenproben der betroffenen Prüfung."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Messung art/karte3/c-langlauf-vorher.txt (Lauf 6); Belegung der Läufer an der Meile gezählt (mittags 0 von 785 Kriminelle, 23 Uhr 129 von 800); fuss.js Blase 35–110 m.",
+    "f2": "Annahmen: Ziele 0,7–1,0 Szenen je Spielstunde und unter 0,3 ohne Paar aus der Messung von Lauf 6 (A); Raub mittags – an den Daten widerlegt (LC13).",
+    "f3": "Ursache der seltenen Szenen: zu wenig Paare bis 3 m im Umkreis; Ursache für Raub 0: keine Kriminellen mittags (Daten), nicht der Kern.",
+    "f4": "Suchlauf mit regeln-Übergabe außerhalb des Projekts (Kern unverändert); Ausgangswert der Prüfung Szenen mit Soll 100 m: 4 von 5 (art/karte3/szenen-ausgangswert-f3.txt).",
+    "f5": "Probe: Sprungpunkte „Test: Szenen – …“, Zettel-Text mit 3 m und 100 m.",
+    "f6": "Kleinster Schritt: eine Zahl in REGELN von szenen.js; nicht angefasst: übrige Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   }
   }
  ]
 }
