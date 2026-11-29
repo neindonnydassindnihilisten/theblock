@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+# AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e, Bauzettel docs/plan/bauzettel-innen-ab.md): Innenräume aus den Vorlagen (daten/innen/*.json) in die Welt setzen.
+"""Aufruf: python3 tools/karte3/innen_daten.py [haeuser.json] [--aus art/karte3/innen/innen-daten.json]
+
+Liest daten/innen/kesselhaus.json (Einzelstück, nahtlos) und daten/innen/laden-hinterzimmer.json (Vorlage, Schnitt), die Häuser (Hülle des Kesselhauses,
+Haus des Ladens), Läden, Türen (gehwege.json) und das Gelände wie der Motor (art/karte3/l3, welt_kanten.hoehe auf Zentimeter gerundet wie welt3.py).
+Schreibt alles in Weltkoordinaten (x, z, Höhe y absolut): Umriss, Böden je Ebene, Treppen, Körper für die Kollision (Wand, Geländer, Säule, Möbel, Treppe),
+Wandstücke fürs Bild (mit Bezug auf den Körper der Hülle, damit der Motor Farbe und Geschosslinien genau wie draußen rechnet), Öffnungen, Stellflächen, Türen.
+Dieselbe Datei lesen die Probe-Spieldatei (welt3.py mit INNEN=1) und test/k3-innen.cjs (F58).
+Nichts hier ändert Stadtdaten, Häuser oder die Hauptspieldatei."""
+import json, math, os, sys
+import numpy as np
+from shapely.geometry import Polygon, LineString, Point, box, MultiLineString
+from shapely.ops import unary_union
+import shapely
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT); sys.path.insert(0, 'tools')
+import welt_kanten as WK
+
+R2 = lambda v: round(float(v), 3)
+
+
+def gelaende():
+    """Höhe wie der Motor (welt3.py: Z auf Zentimeter, Bruchkanten aus bruch.npy)."""
+    K = json.load(open('art/karte3/l3/karte.json')); M = float(K['massstab_m'])
+    Z = np.load('art/karte3/l3/hoehe.npy').astype(np.float32); Z = (np.round(Z * 100) / 100).astype(np.float32)
+    B = np.load('art/karte3/l3/bruch.npy').astype(np.uint8); CB = WK.zellen(B)
+    return lambda x, z: float(WK.hoehe(Z, B, M, x, z, CB)[0])
+
+
+def hoechster(hoehe, poly, schritt=0.5):
+    """Hilfsfunktion: höchster Geländepunkt im Vieleck (Raster schritt), damit der Boden innen nicht unter dem Gelände liegt."""
+    x0, z0, x1, z1 = poly.bounds; m = -1e9
+    for x in np.arange(x0, x1 + 1e-6, schritt):
+        for z in np.arange(z0, z1 + 1e-6, schritt):
+            if poly.buffer(1e-6).contains(Point(x, z)): m = max(m, hoehe(x, z))
+    return m
+
+
+def quad(P, s0, s1, q0, q1): return [P(s0, q0), P(s1, q0), P(s1, q1), P(s0, q1)]
+
+
+def prisma(liste, p, y0, y1, art, name=None, **kw):
+    liste.append(dict(p=[[R2(a), R2(b)] for a, b in p], y0=R2(y0), y1=R2(y1), art=art, **({'name': name} if name else {}), **kw))
+
+
+def rechtecke_ohne(t0, t1, y0, y1, loecher):
+    """Hilfsfunktion: Rechteck [t0,t1]×[y0,y1] ohne die Öffnungen (je (a, b, c, d) = t von a bis b, y von c bis d) als Liste von Rechtecken."""
+    ts = sorted({t0, t1} | {min(max(v, t0), t1) for o in loecher for v in o[:2]}); out = []
+    for a, b in zip(ts, ts[1:]):
+        if b - a < 1e-4: continue
+        m = (a + b) / 2; ys = sorted({y0, y1} | {min(max(v, y0), y1) for o in loecher if o[0] <= m <= o[1] for v in o[2:]})
+        for c, d in zip(ys, ys[1:]):
+            if d - c < 1e-4: continue
+            if any(o[0] <= m <= o[1] and o[2] <= (c + d) / 2 <= o[3] for o in loecher): continue
+            out.append((a, b, c, d))
+    return out
+
+
+def kesselhaus(H, hoehe):
+    V = json.load(open('daten/innen/kesselhaus.json'))
+    KH = [k for k in H['koerper'] if k.get('sonder') == 'Kesselhaus']
+    hp = next(k for k in KH if k['rolle'] == 'haupt')['p']                       # rechteck(40, 53, -7.25, 7.25): vl, vr, hr, hl (sonderbauten.py)
+    vl, vr, hl = np.array(hp[0]), np.array(hp[1]), np.array(hp[3])
+    a = (hl - vl) / 13.0; r = (vr - vl) / 14.5; T = vl - a * 40 + r * 7.25
+    assert abs(np.linalg.norm(a) - 1) < 2e-3 and abs(np.linalg.norm(r) - 1) < 2e-3 and abs(a @ r) < 2e-3, 'Rahmen des Kesselhauses passt nicht'
+    P = lambda s, q: (float(T[0] + a[0] * s + r[0] * q), float(T[1] + a[1] * s + r[1] * q))
+    L = lambda x, z: (float((np.array([x, z]) - T) @ a), float((np.array([x, z]) - T) @ r))
+    # Hülle: Körper je Rolle und Lage im Rahmen
+    def finde(h):
+        for k in KH:
+            if k['rolle'] != h['rolle']: continue
+            cs, cq = L(*Polygon(k['p']).centroid.coords[0])
+            if h['s'][0] - .5 <= cs <= h['s'][1] + .5 and h['q'][0] - .5 <= cq <= h['q'][1] + .5: return k
+        raise SystemExit('Hülle nicht gefunden: %s' % h)
+    HU = [dict(spec=h, k=finde(h)) for h in V['huelle']]
+    AUF = [k for k in KH if k['rolle'] in {x['rolle'] for x in V['aufsatz']}]
+    umriss = unary_union([Polygon(h['k']['p']) for h in HU]).buffer(0)
+    assert umriss.geom_type == 'Polygon', 'Umriss ist kein einfaches Vieleck'
+    unten = min(h['k']['unten'] for h in HU)
+    y0 = max(unten, hoechster(hoehe, umriss) + .03)                              # Boden innen: über dem Gelände (sonst deckt es den Boden)
+    y1 = y0 + V['ebenen'][1]['y']; d = V['wand_dicke']
+    W = []; KOERPER = []; OEFF = []
+    # Wandstücke aus den Kanten der Hülle: Kante, die eine andere Hülle teilt, nur über deren Traufe (Wand über dem niedrigeren Dach)
+    for hi, h in enumerate(HU):
+        k = h['k']; p = k['p']; n = len(p); top = k['oben']; lauf = 0.0
+        poly = Polygon(p)
+        for e in range(n):
+            A = np.array(p[e]); B = np.array(p[(e + 1) % n]); l = float(np.linalg.norm(B - A)); u = (B - A) / l
+            nrm = np.array([u[1], -u[0]])
+            if poly.contains(Point(*(A + u * l / 2 + nrm * .05))): nrm = -nrm            # nrm zeigt nach außen
+            stuecke = [(0.0, l, k['unten'], top)]
+            for hj, g in enumerate(HU):
+                if hj == hi: continue
+                seg = LineString([p[e], p[(e + 1) % n]]); ov = seg.buffer(.03, cap_style=2).intersection(Polygon(g['k']['p']).exterior)
+                if ov.is_empty or ov.length < .5: continue
+                ts = [float((np.array(c) - A) @ u) for gg in getattr(ov, 'geoms', [ov]) for c in gg.coords]
+                ta, tb = max(0.0, min(ts)), min(l, max(ts)); neu = []
+                for (s0, s1, c0, c1) in stuecke:
+                    for (q0, q1) in ((s0, min(s1, ta)), (max(s0, ta), min(s1, tb)), (max(s0, tb), s1)):
+                        if q1 - q0 < 1e-3: continue
+                        if q0 >= ta - 1e-3 and q1 <= tb + 1e-3: c0n = max(c0, g['k']['oben'])            # geteilt: nur über dem Nachbarn
+                        else: c0n = c0
+                        if c1 - c0n > 1e-3: neu.append((q0, q1, c0n, c1))
+                stuecke = neu
+            loecher = []
+            for o in V['oeffnungen']:
+                if o['art'] == 'tuer': oa, ob = P(o['s'], o['q'][0]), P(o['s'], o['q'][1])
+                else: oa, ob = P(o['s'][0], o['q']), P(o['s'][1], o['q'])
+                if LineString([oa, ob]).distance(LineString([p[e], p[(e + 1) % n]])) > .05: continue
+                t1_, t2_ = sorted(((np.array(oa) - A) @ u, (np.array(ob) - A) @ u))
+                c0 = unten if o['art'] == 'tuer' else y0 + o['y'][0]; c1 = y0 + o['y'][1]
+                loecher.append((float(t1_), float(t2_), c0, c1))
+                OEFF.append(dict(id=o['id'], art=o['art'], name=o['name'], a=[R2(v) for v in A + u * t1_], b=[R2(v) for v in A + u * t2_], y0=R2(c0), y1=R2(c1), n=[R2(nrm[0]), R2(nrm[1])], dicke=d))
+            for (s0, s1, c0, c1) in stuecke:
+                for (ta, tb, ya, yb) in rechtecke_ohne(s0, s1, c0, c1, loecher):
+                    pa, pb = A + u * ta, A + u * tb
+                    W.append(dict(rolle=hi, e=e, lauf=R2(lauf), t0=R2(ta), t1=R2(tb), y0=R2(ya), y1=R2(yb), a=[R2(v) for v in pa], b=[R2(v) for v in pb], n=[R2(nrm[0]), R2(nrm[1])], dicke=d))
+                    prisma(KOERPER, [pa, pb, pb - nrm * d, pa - nrm * d], ya, yb, 'wand')
+            lauf += l
+    # Empore: Flächen, Platte, Geländer an den freien Kanten, Säulen darunter
+    EM = V['empore']
+    innen_ = umriss.buffer(-d, join_style=2)                                       # Empore endet an der Innenseite der Wände (auch an der Fase des Flügels)
+    def _gross(g): return max(getattr(g, 'geoms', [g]), key=lambda x: x.area)
+    eflaechen = [_gross(Polygon(quad(P, f['s'][0], f['s'][1], f['q'][0], f['q'][1])).intersection(innen_)) for f in EM['flaechen']]
+    E = unary_union(eflaechen).buffer(0)
+    tr = V['treppen'][0]; TQ = Polygon(quad(P, tr['s'][0], tr['s'][1], tr['q'][0], tr['q'][1]))
+    luecke = Polygon(quad(P, tr['oben_s'] - .25, tr['oben_s'] + .25, tr['q'][0], tr['q'][1]))
+    frei_ = umriss.buffer(-(d + .15))
+    gl = E.boundary.intersection(frei_).difference(luecke)
+    gl_linien = [g for g in getattr(gl, 'geoms', [gl]) if g.geom_type == 'LineString' and g.length > .2]
+    for g in gl_linien:
+        c = list(g.coords)
+        for (x0, z0), (x1, z1) in zip(c, c[1:]):
+            ll = math.hypot(x1 - x0, z1 - z0)
+            if ll < .05: continue
+            ux, uz = (x1 - x0) / ll, (z1 - z0) / ll; nx, nz = -uz * .04, ux * .04
+            prisma(KOERPER, [(x0 + nx, z0 + nz), (x1 + nx, z1 + nz), (x1 - nx, z1 - nz), (x0 - nx, z0 - nz)], y1, y1 + EM['gelaender_hoehe'], 'gelaender', '[Geländer]')
+            # Säulen unter der Platte: an beiden Enden und alle saeulen_abstand m, 0,25 m in die Empore hinein, nicht vor dem Fuß der Treppe
+            m = max(1, round(ll / EM['saeulen_abstand']))
+            for i in range(m + 1):
+                px, pz = x0 + (x1 - x0) * i / m, z0 + (z1 - z0) * i / m
+                for sg in (1, -1):
+                    cx, cz = px + sg * -uz * .25, pz + sg * ux * .25
+                    if E.contains(Point(cx, cz)): break
+                fuss = Polygon(quad(P, tr['unten_s'] - .2, tr['unten_s'] + 1.8, tr['q'][0] - .2, tr['q'][1] + .2))
+                if fuss.distance(Point(cx, cz)) < .4 or TQ.distance(Point(cx, cz)) < .3: continue
+                s_ = EM['saeule'] / 2
+                prisma(KOERPER, [(cx - s_, cz - s_), (cx + s_, cz - s_), (cx + s_, cz + s_), (cx - s_, cz + s_)], y0, y1 - EM['dicke'], 'saeule', '[Säule]')
+    # Treppe: Rampe vom Fuß (unten_s) zum Kopf (oben_s), Wangen je 1 m als Stufen (unten geschlossen, oben Geländer 1 m)
+    fu = np.array(P(tr['unten_s'], (tr['q'][0] + tr['q'][1]) / 2)); ko = np.array(P(tr['oben_s'], (tr['q'][0] + tr['q'][1]) / 2)); tl = float(np.linalg.norm(ko - fu)); td = (ko - fu) / tl
+    TREPPE = dict(id=tr['id'], name=tr['name'], p=[[R2(x), R2(z)] for x, z in TQ.exterior.coords[:-1]], a=[R2(v) for v in fu], d=[R2(v) for v in td], l=R2(tl), y0=R2(y0 + tr['y'][0]), y1=R2(y0 + tr['y'][1]))
+    ss = 1.0 if tr['oben_s'] < tr['unten_s'] else -1.0
+    for qr in ((tr['q'][0] - tr['rand'], tr['q'][0]), (tr['q'][1], tr['q'][1] + tr['rand'])):
+        nseg = int(round(tl))
+        for i in range(nseg):
+            sa = tr['unten_s'] - ss * tl * i / nseg; sb = tr['unten_s'] - ss * tl * (i + 1) / nseg
+            hoch = y0 + tr['y'][0] + (tr['y'][1] - tr['y'][0]) * (i + 1) / nseg + 1.0
+            prisma(KOERPER, quad(P, min(sa, sb), max(sa, sb), qr[0], qr[1]), y0, hoch, 'treppe', '[Treppenwange]')
+    for m_ in V['moebel']:
+        prisma(KOERPER, quad(P, m_['s'][0], m_['s'][1], m_['q'][0], m_['q'][1]), y0 + m_['y'][0], y0 + m_['y'][1], 'moebel', m_['name'], ebene=m_.get('ebene', 0))
+    yE = {e['n']: y0 + e['y'] for e in V['ebenen']}
+    STELL = [dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=s_['ebene'], y=R2(yE[s_['ebene']] + s_.get('y', 0)),
+                  p=[[R2(x), R2(z)] for x, z in quad(P, s_['s'][0], s_['s'][1], s_['q'][0], s_['q'][1])]) for s_ in V['stellflaechen']]
+    tuer = next(o for o in OEFF if o['id'] == V['eingang']['tuer']); tm = np.array([(tuer['a'][0] + tuer['b'][0]) / 2, (tuer['a'][1] + tuer['b'][1]) / 2]); tn = np.array(tuer['n'])
+    aus = tm + tn * V['eingang']['aussen_abstand']
+    TUER = dict(id=tuer['id'], art='nahtlos', name=tuer['name'], x=R2(tm[0]), z=R2(tm[1]), n=tuer['n'], breite=R2(math.dist(tuer['a'], tuer['b'])),
+                aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(hoehe(*aus)), blick=R2(math.atan2(tn[0], -tn[1]))), schwelle_y=R2(max(hoehe(*(tm + tn * t_)) for t_ in (.05, .3, .6))), innen=dict(x=R2(tm[0] - tn[0] * 1.6), z=R2(tm[1] - tn[1] * 1.6), y=R2(y0), blick=R2(math.atan2(-tn[0], tn[1]))))
+    # Platte der Empore als Dreiecke (eingeschränkte Delaunay) und Ränder; Boden unten als Dreiecke
+    def dreiecke(g):
+        out = []
+        for t in getattr(shapely.constrained_delaunay_triangles(g), 'geoms', []):
+            c = t.exterior.coords[:3]; out += [R2(v) for xy in c for v in xy]
+        return out
+    BILD = dict(boden=dreiecke(umriss), empore=dreiecke(E), empore_rand=[[R2(v) for xy in g.coords for v in xy] for g in getattr(E.boundary, 'geoms', [E.boundary])])
+    raum = dict(id=V['id'], name=V['name'], art='nahtlos', vorlage=V['vorlage'], umriss=[[R2(x), R2(z)] for x, z in umriss.exterior.coords[:-1]], y0=R2(y0), y_unten=R2(unten), dach=R2(max(h['k']['oben'] for h in HU)),
+                ebenen=[dict(n=e['n'], name=e['name'], y=R2(yE[e['n']])) for e in V['ebenen']],
+                boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umriss.exterior.coords[:-1]], y=R2(y0))] + [dict(ebene=1, p=[[R2(x), R2(z)] for x, z in f.exterior.coords[:-1]], y=R2(y1), **({'name': ff['name']} if ff.get('name') else {})) for f, ff in zip(eflaechen, EM['flaechen'])],
+                empore_dicke=EM['dicke'], treppen=[TREPPE], koerper=KOERPER, waende=W, oeffnungen=OEFF, stellflaechen=STELL, tueren=[TUER], bild=BILD,
+                huelle=[dict(rolle=h['k']['rolle'], name=h['spec']['name'], p=h['k']['p'], unten=h['k']['unten'], oben=h['k']['oben']) for h in HU],
+                aufsatz=[dict(rolle=k['rolle'], p=k['p']) for k in AUF],
+                rahmen=dict(T=[R2(v) for v in T], a=[R2(v) for v in a], r=[R2(v) for v in r]))
+    return raum
+
+
+def laden(H, hoehe):
+    V = json.load(open('daten/innen/laden-hinterzimmer.json')); an = V['anwendung'][0]
+    G = json.load(open('art/karte3/gehwege.json'))
+    k = next(k for k in H['koerper'] if k.get('laden') == an['laden'] and k.get('haus') == an['haus'])
+    poly = Polygon(k['p']); tx, tz = k['tuer']
+    # Kante des Hauses an der Tür und Normale nach außen (geprüft gegen die Kante „tuer“ zum Gehweg in gehwege.json)
+    n = len(k['p']); best = None
+    for e in range(n):
+        A, B = np.array(k['p'][e]), np.array(k['p'][(e + 1) % n]); dd = LineString([A, B]).distance(Point(tx, tz))
+        if best is None or dd < best[0]: best = (dd, A, B)
+    _, A, B = best; u = (B - A) / np.linalg.norm(B - A); nrm = np.array([u[1], -u[0]])
+    if poly.contains(Point(tx + nrm[0] * .05, tz + nrm[1] * .05)): nrm = -nrm
+    i = G['tueren'][an['haus']]; kante = next(e for e in G['kanten'] if e[2] == 'tuer' and i in e[:2]); j = kante[1] if kante[0] == i else kante[0]
+    gw = np.array(G['punkte'][j]) - np.array(G['punkte'][i]); assert gw @ nrm > 0, 'Tür zeigt nicht zum Gehweg'
+    tuer = np.array([tx, tz])
+    ev = -nrm; eu = np.array([-ev[1], ev[0]])                                     # Motor: rechts = (−vorn_y, vorn_x); vorn = in den Laden
+    T_ = V['tuer']; uc = (T_['u'][0] + T_['u'][1]) / 2
+    yb = hoehe(*(tuer + nrm * T_['aussen_abstand'])); yr = round(yb + V['hoehe_ueber_tuer'], 2)
+    O = tuer - eu * uc
+    W_ = lambda uu, vv: (float(O[0] + eu[0] * uu + ev[0] * vv), float(O[1] + eu[1] * uu + ev[1] * vv))
+    q = lambda u0, u1, v0, v1: [W_(u0, v0), W_(u1, v0), W_(u1, v1), W_(u0, v1)]
+    B_, Tf, Hh, d = V['masse']['breite'], V['masse']['tiefe'], V['masse']['hoehe'], V['wand_dicke']
+    KOERPER = []; WB = []; OEFF = []
+    def wand(u0, u1, v0, v1, loecher_u, y0_, y1_, name):
+        """Hilfsfunktion: Wand als Prisma, längs u oder v; Löcher (a, b, y0, y1) entlang der langen Seite."""
+        lang_u = (u1 - u0) >= (v1 - v0); t0, t1 = (u0, u1) if lang_u else (v0, v1)
+        for (a_, b_, c_, e_) in rechtecke_ohne(t0, t1, y0_, y1_, loecher_u):
+            pp = q(a_, b_, v0, v1) if lang_u else q(u0, u1, a_, b_)
+            prisma(KOERPER, pp, yr + c_, yr + e_, 'wand', name)
+            WB.append(dict(p=[[R2(x), R2(z)] for x, z in pp], y0=R2(yr + c_), y1=R2(yr + e_)))
+    wand(-d, B_ + d, -d, 0, [(T_['u'][0], T_['u'][1], 0, T_['y'][1])], 0, Hh, '[Wand]')
+    OEFF.append(dict(id=T_['id'], art='tuer', name=T_['name'], a=[R2(v) for v in W_(T_['u'][0], 0)], b=[R2(v) for v in W_(T_['u'][1], 0)], y0=yr, y1=R2(yr + T_['y'][1]), n=[R2(nrm[0]), R2(nrm[1])], dicke=d))
+    wand(-d, B_ + d, Tf, Tf + d, [], 0, Hh, '[Wand]')
+    wand(-d, 0, 0, Tf, [], 0, Hh, '[Wand]'); wand(B_, B_ + d, 0, Tf, [], 0, Hh, '[Wand]')
+    for iw in V['innenwaende']:
+        t = iw['tuer']; wand(iw['u'][0], iw['u'][1], iw['v'] - .06, iw['v'] + .06, [(t['u'][0], t['u'][1], 0, t['y'][1])], 0, Hh, '[Trennwand]')
+        OEFF.append(dict(id=iw['id'] + '_tuer', art='tuer_innen', name=t['name'], a=[R2(v) for v in W_(t['u'][0], iw['v'])], b=[R2(v) for v in W_(t['u'][1], iw['v'])], y0=yr, y1=R2(yr + t['y'][1]), n=[R2(-ev[0]), R2(-ev[1])], dicke=.12))
+    for m_ in V['moebel']:
+        prisma(KOERPER, q(m_['u'][0], m_['u'][1], m_['v'][0], m_['v'][1]), yr + m_['y'][0], yr + m_['y'][1], 'moebel', m_['name'], ebene=0)
+    STELL = []
+    for s_ in V['stellflaechen']:
+        STELL.append(dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=0, zone=s_['zone'], y=R2(yr + s_.get('y', 0)), p=[[R2(x), R2(z)] for x, z in q(s_['u'][0], s_['u'][1], s_['v'][0], s_['v'][1])],
+                          **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {})))
+    innen_tuer = np.array(W_(uc, 0)); innen = innen_tuer + ev * T_['innen_abstand']; aus = tuer + nrm * T_['aussen_abstand']
+    TUER = dict(id=T_['id'], art='schnitt', name=T_['name'], x=R2(tx), z=R2(tz), n=[R2(nrm[0]), R2(nrm[1])], breite=R2(T_['u'][1] - T_['u'][0]),
+                innen_tuer=dict(x=R2(innen_tuer[0]), z=R2(innen_tuer[1]), y=yr),
+                aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(yb), blick=R2(math.atan2(nrm[0], -nrm[1]))),
+                innen=dict(x=R2(innen[0]), z=R2(innen[1]), y=yr, blick=R2(math.atan2(ev[0], -ev[1]))))
+    umr = q(0, B_, 0, Tf)
+    # Maße des Hauses an der Tür: Breite = Länge der Frontkante, Tiefe = Ausdehnung des Grundrisses gegen die Normale
+    pr = [float((np.array(c) - tuer) @ ev) for c in k['p']]
+    hausmasse = dict(breite=R2(float(np.linalg.norm(best[2] - best[1]))), tiefe=R2(max(pr) - min(pr)))
+    zonen = [dict(id=z_['id'], name=z_['name'], p=[[R2(x), R2(zz)] for x, zz in q(0, B_, z_['v'][0], z_['v'][1])]) for z_ in V['zonen']]
+    blind = [dict(name=b_['name'], p=[[R2(x), R2(z)] for x, z in q(b_['u'][0], b_['u'][1], 0, .03)], y0=R2(yr + b_['y'][0]), y1=R2(yr + b_['y'][1])) for b_ in V['blinde_fenster']]
+    return dict(id=V['id'] + ':' + an['laden'], vorlage_id=V['id'], name=V['name'], laden=an['laden'], laden_name=k.get('laden_name'), haus=an['haus'], art='schnitt', vorlage=True,
+                umriss=[[R2(x), R2(z)] for x, z in umr], y0=yr, y_unten=yr, dach=R2(yr + Hh), decke=dict(p=[[R2(x), R2(z)] for x, z in q(-d, B_ + d, -d, Tf + d)], y0=R2(yr + Hh), y1=R2(yr + Hh + .1)),
+                ebenen=[dict(n=0, name='[Laden]', y=yr)], boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umr], y=yr)], treppen=[], koerper=KOERPER, waende_frei=WB, oeffnungen=OEFF,
+                stellflaechen=STELL, tueren=[TUER], zonen=zonen, blinde_fenster=blind, masse=V['masse'], hausmasse=hausmasse, haus_p=k['p'],
+                rahmen=dict(O=[R2(v) for v in O], u=[R2(v) for v in eu], v=[R2(v) for v in ev]))
+
+
+def sprungpunkte(R):
+    K_, L_ = R[0], R[1]; out = []
+    Tk = K_['tueren'][0]; Tl = L_['tueren'][0]
+    rk = K_['rahmen']; P = lambda s, q: (rk['T'][0] + rk['a'][0] * s + rk['r'][0] * q, rk['T'][1] + rk['a'][1] * s + rk['r'][1] * q)
+    bl = lambda vx, vz: round(math.atan2(vx, -vz), 3)
+    ax, az = rk['a']; rx, rz = rk['r']
+    vor = (Tk['x'] + Tk['n'][0] * 4, Tk['z'] + Tk['n'][1] * 4)
+    out.append(dict(id='k_tuer', n='Test: Innen – Kesselhaus vor der Tür (nahtlos hinein)', x=vor[0], z=vor[1], blick=bl(-Tk['n'][0], -Tk['n'][1])))
+    p = P(41.5, 2.5); out.append(dict(id='k_halle', n='Test: Innen – Kesselhaus Halle unten (Dampfmaschine, Lagerplatz)', x=p[0], z=p[1], blick=bl(ax, az)))
+    p = P(51.6, -11.9); out.append(dict(id='k_treppe', n='Test: Innen – Kesselhaus Fuß der Treppe (hinauf zur Empore)', x=p[0], z=p[1], blick=bl(-ax, -az)))
+    p = P(49.4, 9.6); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(-rx, -rz), ebene_y=K_['ebenen'][1]['y']))
+    p = P(41.5, 2.5); out.append(dict(id='k_iso', n='Test: Innen – Kesselhaus isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(ax, az), sicht=4))
+    p = P(41.5, 2.5); out.append(dict(id='k_oben', n='Test: Innen – Kesselhaus von oben (Sicht 1, Dach blendet aus)', x=p[0], z=p[1], blick=bl(ax, az), sicht=0))
+    vor = (Tl['x'] + Tl['n'][0] * 3, Tl['z'] + Tl['n'][1] * 3)
+    out.append(dict(id='l_tuer', n='Test: Innen – Laden vor der Tür (Schnitt hinein, %s)' % (L_['laden_name'] or L_['laden']), x=vor[0], z=vor[1], blick=bl(-Tl['n'][0], -Tl['n'][1])))
+    ro = L_['rahmen']; W_ = lambda uu, vv: (ro['O'][0] + ro['u'][0] * uu + ro['v'][0] * vv, ro['O'][1] + ro['u'][1] * uu + ro['v'][1] * vv)
+    p = W_(4.2, 1.6); out.append(dict(id='l_verkauf', n='Test: Innen – Laden Verkaufsraum (Tresen, Kasse, Vitrinen)', x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=L_['y0']))
+    p = W_(3.0, 9.0); out.append(dict(id='l_hinten', n='Test: Innen – Laden Hinterzimmer (Tresorplatz)', x=p[0], z=p[1], blick=bl(-ro['u'][0], -ro['u'][1]), ebene_y=L_['y0']))
+    p = W_(4.2, 1.6); out.append(dict(id='l_iso', n='Test: Innen – Laden isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=L_['y0'], sicht=4))
+    for o in out: o['x'] = round(o['x'], 2); o['z'] = round(o['z'], 2)
+    return out
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'art/karte3/innen/innen-daten.json'
+    hp = next((x for x in a if not x.startswith('--') and x != aus), 'art/karte3/stadt-haeuser/haeuser.json')
+    H = json.load(open(hp)); hoehe = gelaende()
+    R = [kesselhaus(H, hoehe), laden(H, hoehe)]
+    import hashlib
+    q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ('daten/innen/kesselhaus.json', 'daten/innen/laden-hinterzimmer.json', hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy')}
+    D = dict(version=1, hinweis='AUSBAU-E: erzeugt von tools/karte3/innen_daten.py – nicht von Hand ändern', quelle=q, schnitt_ueber=2.6, raeume=R, orte=sprungpunkte(R))
+    os.makedirs(os.path.dirname(aus), exist_ok=True); json.dump(D, open(aus, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(aus, '·', ', '.join('%s (%s): %d Körper, %d Stellflächen, Boden %.2f m' % (r['id'], r['art'], len(r['koerper']), len(r['stellflaechen']), r['y0']) for r in R))
