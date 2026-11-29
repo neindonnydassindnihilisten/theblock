@@ -11,7 +11,8 @@ const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(R
 const ALLE = ['N1 Fall aus dem Ladetest (Wallring, 12 m neben 4,4 m)', 'N2 Alle Engstellen der Stadt (eigene Abtastung)', 'N3 Der Hintere gibt nach, der Vordere fährt wie allein',
   'N4 Unberührt: gerade Stücke und kurze Wagen', 'N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen)', 'N6 Stand der Dateien',
   'N7 Spät gesehen: Start 15 m vor der Engstelle', 'N8 Sanft: wer nachgibt, bremst komfortabel', 'N9 Anfahren aus dem Stand neben einem langen Wagen', 'N10 Gleiche Lage: genau einer gibt nach',
-  'N11 Langer Wagen steht in der Engstelle', 'N12 Spurwechsel neben einen langen Wagen', 'N13 Bus (Kern-Wagen) statt Sattelzug', 'N14 Beide stehen nebeneinander: einer fährt (Regel 8)'];
+  'N11 Langer Wagen steht in der Engstelle', 'N12 Spurwechsel neben einen langen Wagen', 'N13 Bus (Kern-Wagen) statt Sattelzug', 'N14 Beide stehen nebeneinander: einer fährt (Regel 8)',
+  'N15 Langer Wagen wartet vor dem Knick und fährt an: der Nachbar hält nicht in seinem Weg (B1h)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -55,6 +56,10 @@ const SOLL = {
   // N11: langer Wagen steht (Höchsttempo 0,001 m/s) mit der Nase an seiner Engstelle; der andere kommt mit dem Tempo der Richtung, Nase n11_vor m vor seiner Stelle; 15 s – kürzer als die
   // kleinste Geduld (verkehr.js STIL.forsch.geduld_s 15 s, ab Stand gezählt): danach fährt nach Regel 8 einer (N14). N12: langer Wagen 25 m vor der Engstelle, der kurze 2, 6 oder 10 m hinter dessen Heck (auch noch im Bogen davor)
   // auf dessen Spur, sein Weg geht aus der Nachbarspur (er wechselt), beide 9 m/s; 20 s
+  // N15 (B1h, Lauf 13, 29.11.): der lange Wagen steht mit der Nase n15_vor m vor seiner Engstelle (wie vor einer Zone der Gegenrichtung, B1g: Höchsttempo 0,001 m/s) und fährt nach n15_los s an
+  // (Höchsttempo wieder frei); der andere kommt mit dem Tempo der Richtung, Nase n15_abstand m hinter der eigenen Stelle; n15_s s (unter den 45 s von Regel 18); beide kommen n15_weiter m weiter.
+  // Gemessen 29.11., Lauf 13 (art/karte3/ausbau-b/b13-ursache.txt): im Langlauf N5 hielt der Nachbar neben dem wartenden Sattelzug, beim Anfahren schwenkte der in ihn – Regel 8 löste das Patt mit Berührung
+  n15_vor: [0, 3, 6], n15_los: [3, 6, 10], n15_abstand: 30, n15_s: 40, n15_weiter: 10, n15_min: 60,
   n11_vor: 40, n11_s: 15, n14_versatz: [-12, -10, -8, -6, -4, -2, 0], n14_s: 60, n14_weiter: 10, n12_vor: 25, n12_hinter: [2, 6, 10], n12_v: 9, n12_s: 20,
 };
 
@@ -98,6 +103,7 @@ function lauf(wagen, sek, o = {}) {
   const spurD = A.map(() => []), tempo = A.map(() => []), segs = A.map(() => []); let ber = 0;
   try {
     for (let k = 0; k < sek * 30; k++) {
+      if (o.jeSchritt) o.jeSchritt(k, A, V);   // N15: Anfahren nach einer festen Zeit
       V.schritt(1 / 30);
       if (k % 3 !== 2) continue;
       for (let x = 0; x < A.length; x++) { spurD[x].push(A[x].d); tempo[x].push(A[x].v); segs[x].push(A[x].seg); }
@@ -342,6 +348,21 @@ if (will('N14')) {
   }
   // beim Lösen nicht mehr Berührungen als ohne Regel (Schritte mit Berührung, eigene Rechnung)
   pruef(P, faelle >= 20 && haengt === 0 && ber <= berOhne, faelle + ' Fälle (12/4,4 m, beide stehen ohne Berührung, ' + SOLL.n14_s + ' s): ' + haengt + '-mal kommt einer nicht ' + SOLL.n14_weiter + ' m weiter · Schritte mit Berührung ' + ber + ' (ohne Regel ' + berOhne + ', höchstens so viele)' + (b.length ? ' · ' + b.join('; ') : ''));
+}
+// ---------- N15 ----------
+// B1h (Lauf 13): ein langer Wagen wartet vor dem Knick und fährt dann an; der Nachbar derselben Richtung darf nicht so neben ihm halten, dass der lange Wagen beim Anfahren in ihn schwenkt.
+// Keine Berührung (eigene Rechnung und Zähler des Kerns), und beide kommen weiter. Fall nicht leer: ohne Regel (NB aus) berühren sich die Kästen in mindestens n1_leer_min Fällen.
+if (will('N15')) {
+  const P = P_('N15'), E = eng().filter(e => e.la > 6); let ber = 0, kern = 0, faelle = 0, haengt = 0, leer = 0; const b = [];
+  for (const e of E) for (const vor of SOLL.n15_vor) for (const t of SOLL.n15_los) {
+    const a = aufstellen(e.r, e.i, e.j, e.di - vor), c = aufstellen(e.r, e.j, e.i, e.dj - vor - SOLL.n15_abstand); if (!a || !c || a.seg[0] !== 'S') continue;
+    const w = [Object.assign(a, { l: e.la, v: 0, vmax: 0.001, bogen: ausfahrt(e.r, e.i) }), Object.assign(c, { l: e.lb, v: SOLL.tempo(e.r), bogen: ausfahrt(e.r, e.j) })];
+    const los = (k, A) => { if (k === Math.round(t * 30)) A[0].vmax = null; };
+    const m = lauf(w, SOLL.n15_s, { jeSchritt: los }), o = lauf(w, SOLL.n15_s, { aus: true, jeSchritt: los }); faelle++; ber += m.ber; kern += m.kern; if (o.ber > 0) leer++;
+    const weg = [0, 1].map(x => { const lane = 'S' + e.r + '_' + (x ? e.j : e.i), k = m.segs[x].length - 1; return m.segs[x][k] !== lane || m.spurD[x][k] - (w[x].seg === lane ? w[x].d : 0) > SOLL.n15_weiter; });
+    if (!weg[0] || !weg[1]) { haengt++; if (b.length < 6) b.push('hängt: Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m, vor ' + vor + ' m, los nach ' + t + ' s'); }
+    if ((m.ber || m.kern) && b.length < 6) b.push('Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m, vor ' + vor + ' m, los nach ' + t + ' s: ' + m.ber + ' (Kern ' + m.kern + ')'); }
+  pruef(P, faelle >= SOLL.n15_min && leer >= SOLL.n1_leer_min && ber === 0 && kern === 0 && haengt === 0, faelle + ' Fälle (mindestens ' + SOLL.n15_min + '): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + ' kommen nicht ' + SOLL.n15_weiter + ' m weiter · ohne Regel ' + leer + ' Fälle mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- N6 ----------
 if (will('N6')) {

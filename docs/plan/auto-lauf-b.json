@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:07:34+01:00",
- "herzschlag": "2026-11-29T21:39:14+01:00",
+ "herzschlag": "2026-11-29T21:48:11+01:00",
  "auftrag": "2026-11-29-2107-ausbau-b",
  "paket": "B1h – B1g ohne Rückschritt (N5, V8 grün, k3-gegenrichtung grün)",
  "erledigt": [
@@ -19,5 +19,5 @@
  ],
  "notiz": "Lauf 13 (29.11., ab 21:07, Opus 5.5): Paket B1h nach Antwort des Projektinhabers 29.11., 21:0x. Lauf 12 (29.11., 19:53–20:36, Opus 5.5): Sperre übernommen nach Limit, Wunsch des Projektinhabers 19:29. Nachmessung am Stand bb1cd21: B1g 19/19, Gegenproben 40/40; Spur B2–B9 grün; Probe neu gebaut (trug den Kern vor 18:15); Ladetests alle ok mit Gegenproben B1f/B1g. Zwei Befunde durch B1g, nicht behoben (W64): k3-nebenspur N5 (derselben Richtung 13/0/40, ohne B1g 0) und k3-verkehr-b1 V8 (3 Zusammenstöße, 37 Hänger, ohne B1g 0/0). verkehr.js unverändert. Davor: Lauf 11 (15:18–18:51) B1g, Lauf 10 B1f, Läufe 1–9 B1–B9.",
  "naechstes_paket": "keins nach B1h (Liste der Spur: nur B1h)",
- "jetzt": "Seit 21:39 (date): k3-gegenrichtung (ohne Gegenproben, ~10–15 min, Ende etwa 21:55) an zwei Versuchskernen (Kopie, src/k3 unverändert). Versuchskern: N5 grün, V8 grün (Ursachen: B1f-Nachbar hält neben einem wartenden langen Wagen; B1g-Zonen an Kreuzungen). Danach Bauzettel B1h, Prüfungen zuerst, Kern."
+ "jetzt": "Seit 21:46 (date): Messlauf V8 an Versuchskernen (Grenze kreuz_m 5/7 m) und neue Prüfung N15 am Versuchskern (je ~10 min, Ende etwa 22:00). Stand: Versuchskern mit kreuz_m 10 m: N5 grün, V8 grün, k3-gegenrichtung 19/19; mit 15 m k3-gegenrichtung 13/19 (Richtung 148). N15 (neu, B1h) am heutigen Kern rot (Ausgangswert)."
 }
