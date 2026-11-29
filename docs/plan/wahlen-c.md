@@ -68,3 +68,18 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Befunde im Bauzette
 - **Zustand für den Gleichlauf mit allen Feldern einzeln** (Befund 10). Die Zähler „abgewiesen“ bleiben draußen (ein abgelehnter Aufruf ändert nichts, K1).
 - **Flucht mit Schwere 2** wie `raub_passant` (Befund 17); **Jähzorn + Angst = 0: flieht** (Befund 18, **A**); **zweiter Treffer am Boden: wieder volle 2 s** (Befund 16, **A**).
 - **Gleichwertige Varianten ohne Fall** (v29, v32, v33): Begründung am Ende von `test/k3-nahkampf-mutationen.cjs`.
+
+## Lauf 4 – Paket C3 Schusswaffen und Waffenhandel (29.11.2026, ab 10:56; Auftrag 2026-11-29-1056-ausbau-c; Bauzettel `bauzettel-schusswaffen-ab.md` Fassung 2)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen mit Herkunft im Bauzettel Abschnitt 4, Befunde des zweiten Prüfers in Abschnitt 6.
+- **Sieben Schusswaffen:** Pistole, Revolver, Maschinenpistole, Schrotflinte, Abgesägte, Sturmgewehr (die gewünschte Kalaschnikow; Name im Spiel Platzhalter), Scharfschützengewehr. Wurf- und Sprengwaffen (Molli, Granate, Raketenwerfer, Flammenwerfer, Elektroschocker) bleiben offen – Frage an den Projektinhaber. Quelle: `erfahrungen.md` 6.
+- **Schaden und Reichweite nach GTA 3** (Pistole 25 bis 30 m, Schrot 100 bis 15 m, Scharfschütze 125 bis 100 m, Sturmgewehr bis 75 m); übrige Werte **A**. Quelle: `re3-studie.md` 28.
+- **Zielen ist Platzhalter:** Ziel ist der nächste Läufer im Kegel von 10° vor der Figur ohne Wand; Treffer sicher bis zu einem Drittel der Reichweite, an der Reichweite jeder zweite. Grund: Steuerung und Gefühl kommen später mit dem Projektinhaber. **A**.
+- **Munition im Kern, Besitz im Inventar;** leeres Magazin lädt von selbst nach; nur eine neue Waffe kommt geladen. **A**.
+- **Wer angeschossen wird, flieht** – auch ein Gegner im Faustkampf. Quelle: `re3-studie.md` 7.2 („wer selbst nur Fäuste hat und einer Schusswaffe gegenübersteht, flieht“).
+- **Tot durch Schuss:** liegt, nach 60 s abgeholt (Platzhalter), ein toter Benannter kommt nie wieder; Liegende lassen sich erschießen; die Börse fällt wie beim Umhauen, Geld fürs Töten nie. Quelle: `erfahrungen.md` 6 [W] („Kein Geld fürs Töten“); Rest **A**. In C3 sterben Leute nur durch Schüsse; Stiche machen weiter nur schwer verletzt (C2).
+- **Drei Händler unter der Hand:** Hinterzimmer der Hafenkneipen L007 und L008, Pfandhaus L145 an der Meile; Ladenzeiten aus der Wirtschaft; bis 3 m, ohne Wand; nur bar, schwarz zuerst; das Geld verlässt die Stadt. Grund: `erfahrungen.md` 9 („Hehler: Waffen kaufen“); Orte **A** (kein Hehler in den Daten; Spur A baut den Hehler für Ware – beim Zusammenführen abgleichen).
+- **Preise:** Pistole 400, Revolver 300, Maschinenpistole 800, Schrotflinte 600, Abgesägte 350, Sturmgewehr 1000, Scharfschützengewehr 2500 DM; Packungen 30–90 DM; Nahkampfwaffen 20–40 DM. Quellen: Berliner Zeitung 2010 und 2012, Blog 2014 (1990er, Balkan), `daten/preise.json` (Sturmgewehr „aus Armeebeständen 1991“); 1996 billiger angesetzt und die MP unter dem Sturmgewehr (wie San Andreas) **A**.
+- **Ereignisse `schuss` (150 m), `schuss_treffer`, `person_tot`, `waffe_gekauft`** – nimmt bis C4 niemand wahr. Grund: Reaktionen von Leuten und Polizei sind Paket C4.
+- **Probe:** zwei Sprungpunkte „Test: Schusswaffen – Hafenkneipe …“ und „… – Markt …“; Knöpfe „Schusswaffen (Probe)“, Entwickler-Knopf „alle Schusswaffen“.
+- **Offen (Frage für das Zusammenführen):** Tote bleiben in der Liste der Benannten von NPC II (höchstens 3000); `npc2.js` bräuchte „vergessen“.
+- **Prüfweise:** Im Prüfmodus der Gegenproben bricht ein Lauf bei der ersten roten Prüfung ab (Nahkampf und Schuss); Grund: der volle Lauf dauerte über zwei Stunden; der unveränderte Kern läuft immer ganz. Lehre LC5 (Speicher je Fall).

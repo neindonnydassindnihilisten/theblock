@@ -111,7 +111,8 @@
         const h = this.halt_von(m); if (h) { h.v0 = S.v0; this.N2.lass_halt(m); }
         // der Geschlagene wird eine Person mit Gedächtnis (NPC II), und er entscheidet einmal: wehren oder fliehen (Angst gegen Jähzorn; Alte fliehen)
         const grund = W.art === 'schuss' ? 'angeschossen' : 'geschlagen';
-        if (this.N2) { const r = this.N2.befoerdere(m, grund); if (r) { S.id = r.id; this.N2.vorfall(r, grund, R.erinnerung, this.N2.viertel_von(q.x, q.y), true); } }
+        // wer am ersten Treffer stirbt, erzählt es keinem mehr (Freunde erfahren es nicht)
+        if (this.N2) { const r = this.N2.befoerdere(m, grund); if (r) { S.id = r.id; this.N2.vorfall(r, grund, R.erinnerung, this.N2.viertel_von(q.x, q.y), !(W.art === 'schuss' && S.leben <= 0)); } }
         // angeschossen: Flucht (Fäuste gegen Schusswaffe, re3-studie.md 7.2); sonst Angst gegen Jähzorn
         const p = this.N.profil(m), summe = p.jaehzorn + p.angst;
         S.haltung = W.art !== 'schuss' && p.alter !== 'alt' && summe > 0 && this.zufall.zahl() < p.jaehzorn / summe ? 'wehrt' : 'flieht';
@@ -132,13 +133,13 @@
       return { ok: true, treffer: true, waffe: w, opfer: m.nr, schaden: n, leben: S.leben, umgehauen: S.leben <= 0, schwer: S.lage === 'schwer', boden, haltung: S.haltung, boerse_pf: boerse };
     }
     // Leben 0: mit Schlagwaffe umgehauen (steht nach ko_s wieder auf), mit Stichwaffe schwer verletzt (bleibt liegen, bis er nach abholen_s abgeholt wird oder aus der Blase fällt)
-    umhauen(m, S, q, w, W, t) {
+    umhauen(m, S, q, w, W, t, ohne_boerse = false) {
       S.leben = 0; S.aktiv_bis = 0;
       if (W.art === 'schuss') { S.lage = 'tot'; S.bis = this.echt + this.R.abholen_s; this.z.tot++; }
       else if (W.art === 'stich') { S.lage = 'schwer'; S.bis = this.echt + this.R.abholen_s; this.z.schwer++; } else { S.lage = 'umgehauen'; S.bis = this.echt + this.R.ko_s; this.z.umgehauen++; }
       if (S.lage === 'tot') this.melde('person_tot', q, { opfer: m.nr, waffe: w });
       else this.melde('nahkampf_umgehauen', q, { opfer: m.nr, schwer: S.lage === 'schwer', waffe: w });
-      return this.boerse_faellt(m, S, q, t);
+      return ohne_boerse ? 0 : this.boerse_faellt(m, S, q, t);   // wer schon am Boden lag, hatte seine Börse schon (oder behielt sie)
     }
     // ---------- Geldbörse: manchmal, Betrag nach Schicht wie beim Raub in NPC II, aus dem Topf des Haushalts in einen Topf am Boden ----------
     boerse_faellt(m, S, q, t) {
@@ -188,9 +189,14 @@
     // Treffer von außen (Schusswaffen, C3): dieselbe Regel wie ein Schlag, Art „schuss“; Liegende (umgehauen, schwer verletzt, tot) trifft man nicht
     verletze(m, n, o = {}) {
       if (!m || !this.F.leute.includes(m)) return this.nein('kein_opfer');
-      const S = this.k.get(m.nr); if (S && S.lage !== 'steht' && S.lage !== 'boden') return this.nein('liegt');
+      const S = this.k.get(m.nr), art = o.art || 'schuss', w = o.waffe || 'schuss';
+      if (S && S.lage === 'tot') return this.nein('liegt');
+      if (S && S.lage !== 'steht' && S.lage !== 'boden' && art !== 'schuss') return this.nein('liegt');
       if (!(Number.isInteger(n) && n > 0)) return this.nein('betrag');
-      return this.treffer(m, this.F.lage(m), o.waffe || 'schuss', { schaden: n, art: o.art || 'schuss', stoss: false }, o.d || 0);
+      // wer umgehauen oder schwer verletzt am Boden liegt (Leben 0), stirbt am Schuss
+      if (S && (S.lage === 'umgehauen' || S.lage === 'schwer')) { const q = this.F.lage(m); this.z.treffer++; this.melde('schuss_treffer', q, { opfer: m.nr, waffe: w, schaden: 0, leben: 0 });
+        const b = this.umhauen(m, S, q, w, { schaden: n, art, stoss: false }, this.welt.uhr.t, true); this.halte(m, S); return { ok: true, treffer: true, waffe: w, opfer: m.nr, schaden: 0, leben: 0, umgehauen: true, schwer: false, boden: false, haltung: S.haltung, boerse_pf: b }; }
+      return this.treffer(m, this.F.lage(m), w, { schaden: n, art, stoss: false }, o.d || 0);
     }
     // wieder gehen lassen: läuft eine Reaktion (NPC I) oder ein Halt (NPC II), setzen die das Tempo – ihr gemerktes Gehtempo wird richtiggestellt
     // (sie haben es sich vielleicht gemerkt, als der Läufer lag oder stand: Tempo 0); sonst geht er mit dem Gehtempo von vorher

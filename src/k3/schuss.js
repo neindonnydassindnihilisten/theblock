@@ -6,18 +6,21 @@
 // Vorbilder: GTA 3 (Pistole 25, Schrot 100, Scharfschütze 125; Reichweiten 30 / 15 / 75 / 100 m; Pistole 12 Schuss – re3-studie.md 28), San Andreas (Waffe mit Munition gekauft – 36),
 // „wer selbst nur Fäuste hat und einer Schusswaffe gegenübersteht, flieht“ (7.2). Altes Spiel nur als Erfahrung (Takt, Waffenliste, „Hehler: Waffen kaufen“). Kein Code aus alt/.
 // Preise nach Recherche der Schwarzmarktpreise (Bauzettel, Quellen). Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar.
+// Fassung 2 (29.11.2026, zweiter Prüfer, Bauzettel Abschnitt 6): Liegende (umgehauen, schwer verletzt) lassen sich erschießen, Tote nicht; leeres Magazin lädt von selbst nach,
+// sobald die Waffe in der Hand ist (auch nach dem Munitionskauf, mit Nachladezeit); eine Hand in beiden Richtungen; Händler nur ohne Wand; Öffnungszeiten aus der Wirtschaft;
+// Preise: Pistole 400, Revolver 300, Maschinenpistole 800, Sturmgewehr 1000 DM.
 (function (wurzel) {
   'use strict';
   const TAG = 86400;
   const REGELN = {
     // je Waffe: Schaden, Takt (echte s), Reichweite (m), Magazin, Nachladen (echte s), Schuss je Packung, Preis der Waffe und der Packung (DM); Schrot: voller Schaden bis nah_m
     waffen: {
-      pistole: { schaden: 25, takt_s: 0.3, reich_m: 30, magazin: 12, nachladen_s: 1.5, packung: 50, preis_dm: 500, packung_dm: 45 },
-      revolver: { schaden: 45, takt_s: 0.6, reich_m: 30, magazin: 6, nachladen_s: 2, packung: 50, preis_dm: 400, packung_dm: 30 },
-      mp: { schaden: 15, takt_s: 0.1, reich_m: 25, magazin: 30, nachladen_s: 2, packung: 100, preis_dm: 1000, packung_dm: 90 },
+      pistole: { schaden: 25, takt_s: 0.3, reich_m: 30, magazin: 12, nachladen_s: 1.5, packung: 50, preis_dm: 400, packung_dm: 45 },
+      revolver: { schaden: 45, takt_s: 0.6, reich_m: 30, magazin: 6, nachladen_s: 2, packung: 50, preis_dm: 300, packung_dm: 30 },
+      mp: { schaden: 15, takt_s: 0.1, reich_m: 25, magazin: 30, nachladen_s: 2, packung: 100, preis_dm: 800, packung_dm: 90 },
       flinte: { schaden: 100, takt_s: 0.9, reich_m: 15, magazin: 6, nachladen_s: 3, packung: 25, preis_dm: 600, packung_dm: 35, nah_m: 5 },
       abgesaegt: { schaden: 100, takt_s: 0.6, reich_m: 8, magazin: 2, nachladen_s: 2, packung: 25, preis_dm: 350, packung_dm: 35, nah_m: 3 },
-      kalasch: { schaden: 30, takt_s: 0.1, reich_m: 75, magazin: 30, nachladen_s: 2.5, packung: 100, preis_dm: 700, packung_dm: 65 },
+      kalasch: { schaden: 30, takt_s: 0.1, reich_m: 75, magazin: 30, nachladen_s: 2.5, packung: 100, preis_dm: 1000, packung_dm: 65 },
       sniper: { schaden: 125, takt_s: 1.4, reich_m: 100, magazin: 5, nachladen_s: 3, packung: 20, preis_dm: 2500, packung_dm: 50 }
     },
     nahkampf_dm: { baseball: 35, messer: 25, schlagring: 20, machete: 40 },   // daten/preise.json → waffe
@@ -45,14 +48,16 @@
     hand() { return this.waffe && this.besitzt(this.waffe) ? this.waffe : null; }
     munition(w) { const M = this.mun.get(w); return M && this.besitzt(w) ? { mag: M.mag, vorrat: M.vorrat } : { mag: 0, vorrat: 0 }; }
     waehle(w) {
-      if (this.kennt(w)) { if (!this.besitzt(w)) return this.nein('nicht_im_besitz'); if (this.waffe !== w) this.lade_ab(); this.waffe = w; return { ok: true, waffe: w }; }
+      // Schusswaffe: die Nahkampf-Hand wird die Faust (eine Hand); dieselbe Waffe noch einmal gewählt: ein laufendes Nachladen bleibt
+      if (this.kennt(w)) { if (!this.besitzt(w)) return this.nein('nicht_im_besitz'); if (this.waffe !== w) this.lade_ab(); if (this.K.hand() !== 'faust') this.K.waehle('faust'); this.waffe = w; return { ok: true, waffe: w }; }
       if (this.K.kennt(w)) { const r = this.K.waehle(w); if (r && r.ok) { this.lade_ab(); this.waffe = null; } return r; }
       return this.nein('unbekannt');
     }
     lade_ab() { this.lade_bis = 0; this.lade_w = null; }
-    // eine Packung dazu und, ist das Magazin leer, gleich geladen (wie beim Kauf)
-    packung(w) { const W = this.R.waffen[w]; let M = this.mun.get(w); if (!M) { M = { mag: 0, vorrat: 0 }; this.mun.set(w, M); } M.vorrat += W.packung;
-      if (M.mag === 0 && this.lade_w !== w) { const n = Math.min(W.magazin, M.vorrat); M.mag = n; M.vorrat -= n; } }
+    starte_laden(w) { this.lade_w = w; this.lade_bis = this.echt + this.R.waffen[w].nachladen_s; }
+    // eine Packung dazu; nur eine neue Waffe kommt geladen (Kauf, Entwickler) – sonst lädt ein leeres Magazin mit Nachladezeit nach (schritt)
+    packung(w) { const W = this.R.waffen[w]; let M = this.mun.get(w); const neu = !M; if (neu) { M = { mag: 0, vorrat: 0 }; this.mun.set(w, M); } M.vorrat += W.packung;
+      if (neu) { const n = Math.min(W.magazin, M.vorrat); M.mag = n; M.vorrat -= n; } }
     // Entwickler (Probe, Prüfung): Waffe ins Inventar und n Packungen, ohne Geld
     gib(w, n = 1) {
       if (!this.kennt(w)) return this.nein('unbekannt'); const I = this.inventar(); if (!I) return this.nein('kein_inventar');
@@ -66,13 +71,13 @@
       const w = this.hand(); if (!w) return this.nein('keine_schusswaffe');
       if (this.lade_w === w) return this.nein('laedt');
       const M = this.mun.get(w), W = this.R.waffen[w]; if (!M || M.vorrat <= 0) return this.nein('keine_munition'); if (M.mag >= W.magazin) return this.nein('voll');
-      this.lade_w = w; this.lade_bis = this.echt + W.nachladen_s; return { ok: true, bis_s: W.nachladen_s };
+      this.starte_laden(w); return { ok: true, bis_s: W.nachladen_s };
     }
-    // ---------- Ziel: der nächste Läufer bis zur Reichweite, im Zielkegel, ohne Wand dazwischen, der nicht liegt (umgehauen, schwer verletzt, tot) ----------
+    // ---------- Ziel: der nächste Läufer bis zur Reichweite, im Zielkegel, ohne Wand dazwischen, der nicht tot ist (Liegende lassen sich erschießen) ----------
     ziel(w = this.hand()) {
       const s = this.welt.spieler, reich = this.R.waffen[w].reich_m, gr = this.R.kegel_grad * Math.PI / 180; let b = null, bd = Infinity;
       for (const m of this.F.leute) {
-        const S = this.K.stand(m); if (S && S.lage !== 'steht' && S.lage !== 'boden') continue;
+        const S = this.K.stand(m); if (S && S.lage === 'tot') continue;
         const q = this.F.lage(m), dx = q.x - s.x, dy = q.y - s.y, d = Math.hypot(dx, dy); if (d > reich + 1e-9 || d >= bd) continue;
         if (d > 1e-6) { let a = Math.atan2(dy, dx) - s.blick; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > gr + 1e-9) continue; }
         if (!this.N.frei(s.x, s.y, q.x, q.y)) continue;
@@ -90,7 +95,7 @@
       if (this.echt < this.frei_ab - 1e-9) return this.nein('takt');
       const M = this.mun.get(w), W = this.R.waffen[w]; if (!M || M.mag <= 0) return this.nein('keine_munition');
       M.mag--; this.frei_ab = this.echt + W.takt_s; this.z.schuesse++;
-      if (M.mag === 0 && M.vorrat > 0) { this.lade_w = w; this.lade_bis = this.echt + W.nachladen_s; }   // leer geschossen: lädt von selbst nach
+      if (M.mag === 0 && M.vorrat > 0) this.starte_laden(w);   // leer geschossen: lädt von selbst nach
       const s = this.welt.spieler, Z = this.ziel(w);
       if (!Z) { this.z.leer++; this.melde('schuss', s, { waffe: w, ziel: 0, getroffen: false }); return { ok: true, ziel: null, treffer: false, waffe: w }; }
       const trifft = this.zufall.zahl() < this.trefferchance(w, Z.d);
@@ -103,14 +108,14 @@
     // Öffnungszeiten: dieselbe Regel wie die Wirtschaft (wirtschaft.js offen) – ist ihr Kern übergeben, rechnet er; sonst dieselbe Regel hier
     offen(H) {
       const t = this.welt.uhr.t, tag = Math.floor(t / TAG), mi = Math.floor((t % TAG) / 60);
-      if (this.oeffnung) return !!this.oeffnung(H.auf, tag, mi);
+      if (this.oeffnung) return !!this.oeffnung(H, tag, mi);
       const auf = H.auf; if (!auf) return false;
       const typ = d => { const w = ((d % 7) + 7) % 7; return w < 5 ? 'werktag' : w === 5 ? 'samstag' : 'sonntag'; }, a = auf[typ(tag)], v = auf[typ(tag - 1)];
       if (a && mi >= a[0] && mi < a[1]) return true;
       return !!(v && v[1] > 1440 && mi < v[1] - 1440);
     }
-    // der nächste Händler bis haendler_m vor der Tür; bei gleichem Abstand die kleinere Kennung
-    haendler() { const s = this.welt.spieler; let b = null, bd = Infinity; for (const H of this.D.haendler) { const d = Math.hypot(H.x - s.x, H.y - s.y); if (d <= this.R.haendler_m + 1e-9 && (d < bd - 1e-9 || (Math.abs(d - bd) <= 1e-9 && H.id < b.id))) { bd = d; b = H; } } return b; }
+    // der nächste Händler bis haendler_m vor der Tür und ohne Wand dazwischen; bei gleichem Abstand die kleinere Kennung
+    haendler() { const s = this.welt.spieler; let b = null, bd = Infinity; for (const H of this.D.haendler) { const d = Math.hypot(H.x - s.x, H.y - s.y); if (d <= this.R.haendler_m + 1e-9 && this.N.frei(s.x, s.y, H.x, H.y) && (d < bd - 1e-9 || (Math.abs(d - bd) <= 1e-9 && H.id < b.id))) { bd = d; b = H; } } return b; }
     kasse(pf) { const B = this.G ? this.G.stand('sp:bar') : null; return !!B && B.s + B.w >= pf; }
     zahle(H, pf, grund, was) { if (!this.G.vernichte('sp:bar', pf, 'auswaerts', { wie: 'schwarz_zuerst' })) return false; this.melde('waffe_gekauft', H, { haendler: H.id, waffe: was, betrag: pf, grund }, 0); return true; }
     kaufe(w) {
@@ -141,6 +146,8 @@
       if (this.lade_w && this.echt >= this.lade_bis - 1e-9) {
         const M = this.mun.get(this.lade_w), W = this.R.waffen[this.lade_w], n = Math.min(W.magazin - M.mag, M.vorrat); M.mag += n; M.vorrat -= n; this.z.nachgeladen++; this.lade_ab();
       }
+      // leeres Magazin der Waffe in der Hand und Vorrat da (nach Wechsel oder Munitionskauf): lädt von selbst nach
+      const h = this.hand(), Mh = h && this.mun.get(h); if (h && !this.lade_w && Mh && Mh.mag === 0 && Mh.vorrat > 0) this.starte_laden(h);
     }
     // ---------- Auskunft ----------
     pruefe() {
@@ -159,7 +166,7 @@
   function verknuepfe(q) {
     const Q = q.Q || null, Wi = q.Wi || null;
     const S = new Schuss({ nahkampf: q.K, fuss: q.F, npc: q.N, geld: q.G || null, leben: q.L || null, daten: q.daten, regeln: q.regeln,
-      inventar: () => (Q ? Q.inventar : null), im_auto: q.im_auto || (() => false), oeffnung: Wi ? (auf, tag, mi) => Wi.offen({ auf }, tag, mi) : null });
+      inventar: () => (Q ? Q.inventar : null), im_auto: q.im_auto || (() => false), oeffnung: Wi ? (H, tag, mi) => Wi.offen((Wi.laeden && Wi.laeden.get(H.id)) || { auf: H.auf }, tag, mi) : null });
     q.W.melde_an('schuss', 'leute', S); S.verbinde(q.W);
     q.K.hand_fern = () => S.hand(); q.K.lege_fern_weg = () => { S.waffe = null; S.lade_ab(); };
     return S;

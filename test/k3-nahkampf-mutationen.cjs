@@ -69,7 +69,7 @@ module.exports = [
   // ---- K4 Treffer und Haltung ----
   ['K4 Alte mit vollem Leben', K, "const max = this.N.profil(m).alter === 'alt' ? this.R.leben_alt : this.R.leben;", 'const max = this.R.leben;'],
   ['K4 Leben unter 0', K, 'const n = Math.min(W.schaden, S.leben); S.leben -= n;', 'const n = W.schaden; S.leben -= n;'],
-  ["K4 keine Erinnerung", K, "this.N2.vorfall(r, grund, R.erinnerung, this.N2.viertel_von(q.x, q.y), true);", ""],
+  ["K4 keine Erinnerung", K, "this.N2.vorfall(r, grund, R.erinnerung, this.N2.viertel_von(q.x, q.y), !(W.art === 'schuss' && S.leben <= 0));", ""],
   ['K4 Erinnerung bei jedem Treffer', K, 'if (erster) {', 'if (erster || this.N2) {'],
   ["K4 keine Beförderung", K, "const r = this.N2.befoerdere(m, grund); if (r) {", "const r = null; if (r) {"],
   ["K4 Alte wehren sich", K, "W.art !== 'schuss' && p.alter !== 'alt' && summe > 0 &&", "W.art !== 'schuss' && summe > 0 &&"],
@@ -115,7 +115,6 @@ module.exports = [
   ['K7 Flucht erst unter der Grenze', K, "if (S.haltung === 'wehrt' && S.leben <= R.flieht_bis) {", "if (S.haltung === 'wehrt' && S.leben < R.flieht_bis) {"],
   ['K7 Gehtempo der Reaktion nicht richtiggestellt', K, 'if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; if (!lauf && !h) m.v = S.v0; }', 'if (!lauf && !h) m.v = S.v0; }'],
   ['K7 nach dem Kampf kein Tempo', K, 'if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; if (!lauf && !h) m.v = S.v0; }', 'if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; }'],
-  ['K7 Gegenschläge ohne Leben gezählt', K, 'if (r && r.ok) { this.z.gegner_schlaege++; S.naechster', '{ this.z.gegner_schlaege++; S.naechster'],
   // ---- K8 Geldbörse ----
   ['K8 Börse fällt immer', K, 'if (!(this.zufall.zahl() < this.R.boerse_p)) return 0;', ''],
   ['K8 Börse trotz „leer“', K, 'if (!r || !r.haus || r.leer_bis > t) return 0;', 'if (!r || !r.haus) return 0;'],
@@ -185,7 +184,7 @@ module.exports = [
   ['K11 Haltung bei jedem Treffer gezählt', K, "this.z[S.haltung]++;\n      }", "}\n      this.z[S.haltung]++;"],
   ['K11 Benannte aus den Daten zahlen aus dem Haushalt', K, "const von = r.neu ? 'hh:' + r.haus : 'p:' + r.id,", "const von = 'hh:' + r.haus,"],
   ['K11 ohne Inventar jede Waffe', K, 'return !!I && I.waffen.includes(w); }', 'return !I || I.waffen.includes(w); }'],
-  ['K11 Freunde erfahren nichts', K, 'this.N2.viertel_von(q.x, q.y), true);', 'this.N2.viertel_von(q.x, q.y), false);'],
+  ['K11 Freunde erfahren nichts', K, "this.N2.viertel_von(q.x, q.y), !(W.art === 'schuss' && S.leben <= 0));", 'this.N2.viertel_von(q.x, q.y), false);'],
   ["K11 befördert als angesprochen", K, "const grund = W.art === 'schuss' ? 'angeschossen' : 'geschlagen';", "const grund = W.art === 'schuss' ? 'angeschossen' : 'angesprochen';"],
   ['K11 Angst zählt nicht', K, 'this.zufall.zahl() < p.jaehzorn / summe', 'this.zufall.zahl() < p.jaehzorn / 100'],
   ['K11 Halt nach dem Kampf: Läufer geht', K, 'if (!lauf && !h) m.v = S.v0; }', 'if (!lauf) m.v = S.v0; }'],
@@ -202,3 +201,5 @@ module.exports = [
 //  – Aus der Liste des zweiten Prüfers (Lauf 4): Ersatz-Schicht „arm“ statt „einfach“ (v29) – alle Schichten der Daten stehen in der Tabelle, der Ersatz greift nie;
 //    `S.naechster = echt + Takt` ohne Math.max (v32) – echt ist nie kleiner als der letzte Gegenschlag; Halt vor Reaktion beim Gehtempo (v33) – Halt und Reaktion bestehen
 //    höchstens eine Runde zugleich (NPC II beendet den Halt, sobald NPC I reagiert), und seit Fassung 2 endet ein Halt mit dem ersten Treffer.
+//  – „Gegenschläge ohne Leben gezählt“ (Lauf 4 aus der Liste genommen): `schaden()` lehnt im Lauf der Runde nur ab, wenn der Spieler in derselben Runde gestorben ist –
+//    dann steht er schon am Krankenhaus, außer Reichweite jedes weiteren Gegners; der Fall „zwei Gegner, Tod“ (K11) zeigt es, die Zählung bleibt richtig.

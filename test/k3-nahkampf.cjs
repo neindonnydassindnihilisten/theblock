@@ -512,6 +512,8 @@ versuch(9, () => {
   // Probelauf: derselbe kurze Ablauf in Node und im Browser (Gleichlauf); zweimal gleich
   { const p1 = NK.probelauf(K3, GM, JSON.parse(JSON.stringify(GO))), p2 = NK.probelauf(K3, GM, JSON.parse(JSON.stringify(GO))); if (JSON.stringify(p1) !== JSON.stringify(p2)) f.push('Probelauf nicht gleich');
     if (!(p1.treffer >= 5) || !(p1.umgehauen >= 1) || !(p1.bar_w > 0)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));
+    // im Prüfmodus: der Probelauf muss dem des unveränderten Kerns gleichen (die Datei schreibt der volle Lauf vor den Gegenproben; sie ist auch der Sollwert des Ladetests)
+    if (MUT) { const PLD = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/nahkampf-probelauf.json'), 'utf8')); if (JSON.stringify(p1) !== JSON.stringify(PLD)) f.push('Probelauf weicht vom unveränderten Kern ab'); }
     if (!MUT && !A_.includes('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/nahkampf-probelauf.json'), JSON.stringify(p1) + '\n'); MESS.push('Probelauf ' + p1.summe); }
   pruef(PRUEF[9], f, 'Prüfsumme ' + A.summe + ' zweimal (' + A.n + ' Treffer); alle anderen Systeme mit und ohne Nahkampf gleich; Langlauf 6 echte Minuten: kein Liegender bewegt sich, niemand steht ohne Grund, Geld-Bilanz 0, keine Börse ohne Opfer; Treffer bis umgehauen je Waffe; Kerne unverändert; Probelauf');
 });

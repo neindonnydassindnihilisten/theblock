@@ -8,7 +8,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 // Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66)
-const SOLL = { pistole: { preis: 500, mag: 12, pack: 50, pack_dm: 45, lade: 1.5, takt: 0.3 }, flinte: { schaden: 100, reich: 15 }, abholen_s: 60, haendler: 'L007' };
+const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5, takt: 0.3 }, flinte: { schaden: 100, reich: 15 }, abholen_s: 60, haendler: 'L007' };
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-c.html');
   const PLf = path.join(ROOT, 'art/karte3/schuss-probelauf.json'), PL = fs.existsSync(PLf) ? JSON.parse(fs.readFileSync(PLf, 'utf8')) : null;

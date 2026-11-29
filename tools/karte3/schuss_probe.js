@@ -3,6 +3,7 @@
 // wie die Prüfung (K3.Schuss3.verknuepfe, F58) an Nahkampf, Läufer, NPC I, Geld, Leben, Wirtschaft (Öffnungszeiten) und das Inventar von Polizei II der Seite.
 // Alles Sichtbare ist PLATZHALTER: ein Zettel mit Text, Knöpfe im Entwickler-Menü „Schusswaffen (Probe)“. Zielen, Fadenkreuz, Mündungsfeuer, Ton gibt es nicht
 // (Steuerung und Gefühl später mit dem Projektinhaber); geschossen wird in Blickrichtung der Figur. Der Motor (tools/welt_motor.html) bleibt unverändert.
+// Fassung 2 (29.11.2026): Texte nach dem zweiten Prüfer (Preise, Liegende, Nachladen).
 (function () {
   'use strict';
   const nk = window.__nahkampf && window.__nahkampf();
