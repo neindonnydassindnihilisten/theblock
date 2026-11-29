@@ -27,12 +27,24 @@ def main():
     gesamt = sum(o['bewohner'] for _, o in hs)
     schicht = {h: ('arm' if o['viertel'] in ARM else 'einfach') for h, o in hs}
     # Wohlhabende: je Viertel ein Anteil der 5 %, Häuser in fester Würfelreihenfolge, bis der Anteil erreicht ist (ganze Häuser)
-    for v, anteil in T['wohlhabend_viertel'].items():
+    # AUSBAU-D Anfang (Spur D, Paket D5, Bauzettel docs/plan/bauzettel-villen-ab.md): Wohlhabende nicht mehr zufällig im Viertel, sondern in den besseren Lagen –
+    # „am Teich die besseren Häuser“ (viertel-karte3.md, Ostvorstadt), sanierte Bürgerhäuser um Markt und Kirche (Altstadt), Häuser am Volkspark (Nordvorstadt).
+    # Umwidmung ganzer bestehender Häuser (keine neuen Grundstücke, keine neuen Formen); je Lage die nächsten Häuser zuerst („erste Reihe“). Anteil gesamt bleibt 5 %.
+    import shapely
+    from shapely.geometry import Polygon, Point
+    LG = json.load(open('art/karte3/lage.json')); OR = {o['n']: o['p'] for o in LG['orte']}
+    TEICH = Polygon(next(w['p'] for w in LG['wasser'] if w['n'] == 'Stadtteich'))
+    KIRCHE = next(sf['ring'] for sf in LG['sonderflaechen'] if sf['n'] == 'Kirche mit Kirchhof'); KIRCHE = Polygon([(KIRCHE[0], KIRCHE[1]), (KIRCHE[2], KIRCHE[1]), (KIRCHE[2], KIRCHE[3]), (KIRCHE[0], KIRCHE[3])])
+    MARKT = Point(OR['Markt mit Rathaus']).buffer(1).union(KIRCHE)
+    PARK = Polygon(next(v['p'] for v in LG['viertel'] if v['n'] == 'Volkspark'))
+    LAGEN_D = (('Ostvorstadt', TEICH, 0.5), ('Altstadt', MARKT, 0.3), ('Nordvorstadt', PARK, 0.2))   # (Viertel, Ort, Anteil der 5 %) – eigene Wahl WD14
+    for v, ort, anteil in LAGEN_D:
         ziel = gesamt * T['wohlhabend_anteil'] * anteil; n = 0
-        for h, o in sorted((x for x in hs if x[1]['viertel'] == v), key=lambda x: wuerfel('wohlhabend', x[0])):
+        for h, o in sorted((x for x in hs if x[1]['viertel'] == v), key=lambda x: (round(ort.distance(Point(x[1]['x'], x[1]['y'])), 1), x[0])):
             if n + o['bewohner'] > ziel + 20: continue
             schicht[h] = 'wohlhabend'; n += o['bewohner']
             if n >= ziel - 20: break
+    # AUSBAU-D Ende
     haeuser = [dict(id=h, x=o['x'], y=o['y'], v=o['viertel'], s=schicht[h], b=o['bewohner'] - benannte_je_haus.get('H:' + h, 0), bw=o['bewohner']) for h, o in hs]
     tuer = {}                                            # Ladentür aus haeuser.json (Körper mit diesem Laden) – für den Zettel vor dem Laden in der Probe
     for k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
