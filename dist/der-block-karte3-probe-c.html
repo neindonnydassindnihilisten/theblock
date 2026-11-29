@@ -7847,8 +7847,8 @@ laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b
     keine_ablage: 'kein Versteck bis ' + I.R.ablage_m + ' m', hat_nicht: 'trägst du nicht', nicht_da: 'liegt hier nicht', voll: 'Versteck voll (' + I.R.ablage_max + ')', keine_sturmhaube: 'keine Sturmhaube dabei', nicht_auf: 'nicht auf', buchung: 'Buchung abgelehnt', betrag: 'kein gültiger Betrag' };
   const dm = p => (p / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
   const antwort = (r, gut) => { meldung = r && r.ok ? gut(r) : 'geht nicht: ' + (r ? (GRUND[r.grund] || r.grund) : '?'); };
-  W.ereignisse.hoere(e => { if (e.art === 'verdaechtig') { verdacht++; meldung = 'verdächtig gesehen (' + e.daten.was.map(d => NAME[d] || d).join(', ') + ') – Leute bis 20 m können es melden'; }
-    if (e.art === 'festnahme' && e.daten.eingezogen && e.daten.eingezogen.ausruestung) { const A = e.daten.eingezogen.ausruestung; meldung = 'Festnahme: eingezogen ' + (A.getragen.map(x => NAME[x.d] || x.d).join(', ') || 'nichts') + (A.tasche ? ', Tasche' : ''); } }, ['verdaechtig', 'festnahme']);
+  W.ereignisse.hoere(e => { if (e.art === 'verdaechtig' || e.art === 'vermummt') { verdacht++; meldung = (e.art === 'vermummt' ? 'vermummt' : 'verdächtig') + ' gesehen (' + e.daten.was.map(d => NAME[d] || d).join(', ') + ') – Leute bis 20 m können es melden' + (e.art === 'vermummt' ? ', Polizei: wie eine Bedrohung' : ', Polizei: nur bei laufender Fahndung'); }
+    if (e.art === 'festnahme' && e.daten.eingezogen && e.daten.eingezogen.ausruestung) { const A = e.daten.eingezogen.ausruestung; meldung = 'Festnahme: eingezogen ' + (A.getragen.map(x => NAME[x.d] || x.d).join(', ') || 'nichts') + (A.tasche ? ', Tasche' : ''); } }, ['verdaechtig', 'vermummt', 'festnahme']);
   // um den Rechenschritt des Motors gelegt: Figur zu Fuß nach Gewicht bremsen (der Motor selbst bleibt unverändert)
   if (typeof window.schritt === 'function') {
     const motor = window.schritt;
