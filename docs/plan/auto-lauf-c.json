@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T12:03:30+01:00",
+ "herzschlag": "2026-11-29T12:05:51+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
  "paket": "C2/C3 (Gegenproben laufen) · C4 Reaktionen auf Kampf (angefangen: Bauzettel, Prüfung zuerst)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: npc.js und polizei.js erst nach den Gegenproben-Läufen ändern (deren Prüfungen vergleichen die Dateien)"
+ "notiz": "Lauf 4: C4 wird in einem eigenen Arbeitsbaum gebaut, bis die Gegenproben C2/C3 durch sind"
 }
