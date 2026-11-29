@@ -45,7 +45,6 @@ module.exports = [
   ['im Liegen erlaubt', K, "if (this.L && this.L.liegt && this.L.liegt()) return 'liegt'; return null; }", 'return null; }'],
   ['drinnen nicht ablegen', K, "return g_ === 'drin' && this.drinnen() ? null : g_; }", 'return g_; }'],
   ['drinnen auch kaufen', K, "darf() { const s = this.L ? this.L.gesperrt() : null; if (s) return s;", "darf() { const s = this.L ? this.L.gesperrt() : null; if (s && s !== 'drin') return s;"],
-  ['drinnen in Gewahrsam', K, "D_ && D_.art === 'unterschlupf' && !(this.Q.gewahrsam) ? D_ : null; }", "D_ && D_.art === 'unterschlupf' ? D_ : null; }"],
   ['drinnen andere Ablage', K, "if (Dr) { const A = this.ablagen().find(a => a.id === Dr.id); if (A) return A; }", ''],
   ['Ware ohne Gewicht', K, ' s += this.ware() * g(this.R.ware_kg); return s; }', ' return s; }'],
   z('Ware 0,6 kg', "    ware_kg: 0.5,", 'ware_kg: 0.5', 'ware_kg: 0.6'), z('Ware 0,4 kg', "    ware_kg: 0.5,", 'ware_kg: 0.5', 'ware_kg: 0.4'),
@@ -132,6 +131,23 @@ module.exports = [
   ['verdächtig ab dem Melden statt im Takt', K, 'this.verdacht_bis = (this.verdacht_bis === -Infinity ? this.echt : this.verdacht_bis) + this.R.verdacht_s;', 'this.verdacht_bis = this.echt + this.R.verdacht_s + 1 / 30;'],
   ['verdächtig ohne was', K, "s.x, s.y, this.R.verdacht, { was: S });", "s.x, s.y, this.R.verdacht, {});"],
   ['verdächtig von der Szene', K, "return this.welt.ereignisse.melde(art, { x, y, reichweite: rw[0], dauer: rw[1], von: 'spieler', daten }); }", "return this.welt.ereignisse.melde(art, { x, y, reichweite: rw[0], dauer: rw[1], von: 'inventar', daten }); }"],
+  // ---- Fassung 3 (Projektinhaber 29.11.): große Beute, Spezialwerkzeug, Beschreibung ----
+  z('große Beute ab 5 000,01 DM', "    beute_gross_pf: 500000,", 'beute_gross_pf: 500000', 'beute_gross_pf: 500001'), z('große Beute ab 4 999,99 DM', "    beute_gross_pf: 500000,", 'beute_gross_pf: 500000', 'beute_gross_pf: 499999'),
+  ['kleine Beute belegt Platz', K, "zaehlt(x) { return x.d !== 'beute' || this.gross_beute(x); }", 'zaehlt(x) { return true; }'],
+  ['kleine Beute wiegt', K, "(this.gross_beute(x) ? g(x.kg) : 0)", 'g(x.kg)'],
+  ['große Beute ohne Tasche', K, "if (!this.tasche) return this.nein('braucht_tasche'); const v = this.passt(g(kg));", 'const v = this.passt(g(kg));'],
+  ['kleine Beute mit Platzprüfung', K, "if (wert_pf >= this.R.beute_gross_pf) { if (!this.tasche) return this.nein('braucht_tasche'); const v = this.passt(g(kg)); if (v) return this.nein(v); }", "{ const v = this.passt(g(kg)); if (v) return this.nein(v); }"],
+  ['Tasche weg trotz großer Beute', K, "if (i === -2 && this.getragen.some(x => this.gross_beute(x))) return this.nein('braucht_tasche');", ''],
+  ['große Beute ohne Tasche holen', K, "if (this.gross_beute(L[i]) && !this.tasche) return this.nein('braucht_tasche');", ''],
+  ['kleine Beute holen braucht Platz', K, "ding === 'tasche' || !this.zaehlt(L[i]) ? 0 : 1,", "ding === 'tasche' ? 0 : 1,"],
+  ['Spezialwerkzeug kaufbar', K, "if (this.DI[ding].kaufbar === false) return this.nein('nicht_kaufbar');", ''],
+  ['Tresorbohrer ohne Bezug', K, "tresorbohrer: { dm: null, kg: 9, gross: true, kaufbar: false, bezug: 'Spezialhändler über Kontakte – ruht mit den Heists' },", "tresorbohrer: { dm: null, kg: 9, gross: true, kaufbar: false },"],
+  ['Sprengmittel kaufbar', K, "sprengmittel: { dm: null, kg: 1, gross: false, kaufbar: false,", "sprengmittel: { dm: null, kg: 1, gross: false, kaufbar: true,"],
+  ['Beschreibung ohne Handschuhe', K, "handschuhe: this.hat('handschuhe'),", 'handschuhe: false,'],
+  ['Beschreibung ohne vermummt', K, "beschreibung() { return { vermummt: this.vermummt(),", 'beschreibung() { return { vermummt: false,'],
+  ['Beschreibung ohne Tasche', K, "tasche: this.tasche, sichtbar: this.sichtbar() }; }", 'tasche: false, sichtbar: this.sichtbar() }; }'],
+  ['Beschreibung ohne Sichtbares', K, "tasche: this.tasche, sichtbar: this.sichtbar() }; }", 'tasche: this.tasche, sichtbar: [] }; }'],
+  ['Selbstprüfung: große Beute ohne Tasche', K, " for (const x of this.getragen) if (this.gross_beute(x) && !this.tasche) viel++;", ''],
   // ---- Zustand und Selbstprüfung ----
   ['Zustand ohne echte Zeit', K, 'const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = [r3(this.echt), ', 'const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = ['],
   ['Zustand ohne nächsten Verdacht', K, 'r3(this.verdacht_bis), this.warte.length,', 'this.warte.length,'],
@@ -154,3 +170,4 @@ module.exports = [
 //  – Tasche 0 kg auf der anderen Seite: „Tasche 0,7 kg“ zeigt die Regel.
 //  – Blöcke in fremden Kernen (Arten in npc.js, Schwere in polizei.js, Haken in polizei2.js): der Prüfmodus tauscht nur inventar.js; ihre Werte prüft I5 direkt gegen die eigene Tabelle (SOLL.art, SOLL.polizei_schwere), den Haken I4 (echte Festnahme).
 //  – Munition ohne Gewicht: eine Packung wiegt unter 1 kg; nicht gezählt (Bauzettel, Fassung 2).
+//  – „drinnen in Gewahrsam“ (Lauf 6, Nachlauf): Polizei II setzt bei der Festnahme drin = null – drinnen und Gewahrsam zugleich gibt es nicht; die Bedingung bleibt als Sicherung, gleichwertig im Verhalten.

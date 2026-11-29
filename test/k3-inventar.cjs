@@ -180,6 +180,7 @@ versuch(1, () => { (() => {
     if (r.ok || r.grund !== 'zu' || !r2.ok) f.push('ohne Wirtschaft am Schluss: ' + JSON.stringify([r, r2])); })();
   (() => { const T = welt(); geld(T, 500); offen(T, B); vor(T, B); schritte(T, 1); const WL = T.Wi.laeden && T.Wi.laeden.get(B.id); if (!WL) { f.push('Wirtschaft: Fall leer (Laden fehlt)'); return; } const auf = WL.auf; WL.auf = null;
     const r = T.I.kaufe('seil'); WL.auf = auf; if (r.ok || r.grund !== 'zu') f.push('Wirtschaft ohne Öffnungszeiten, Kauf trotzdem: ' + JSON.stringify(r)); })();
+  nein('Tasche zu schwer', T => { T.I.packe_beute('platzhalter', SOLL.max_kg - SOLL.dinge.tasche.kg + 0.1, 1); return false; }, 'zu_schwer', 'tasche');
   // Schwarzgeld zuerst (unter der Hand und im Laden)
   for (const id of [SOLL.waffen_id, SOLL.baumarkt]) (() => { const L = laden(id), T = welt(); setze_bar(T, 0); T.G.schoepfe('sp:bar', 5000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 5000, 'w', 'auswaerts'); offen(T, L); vor(T, L); schritte(T, 1);
     const w0 = T.G.stand('sp:bar').w, s0 = T.G.stand('sp:bar').s, r = T.I.kaufe('sturmhaube'); if (!r.ok) { f.push(id + ' schwarz zuerst: Fall leer ' + JSON.stringify(r)); return; }
@@ -224,6 +225,9 @@ versuch(2, () => { (() => {
   (() => { const T = welt(); if (!mit(T, ['seil'])) { f.push('drinnen: Fall leer'); return; } const S = T.Q.D.unterschlupfe[0]; vor(T, S); const rr = T.Q.rein(); if (!rr || !rr.ok || !T.Q.drin) { f.push('drinnen: rein ' + JSON.stringify(rr)); return; }
     if (T.L.gesperrt() !== 'drin') f.push('drinnen: Leben sperrt nicht (' + T.L.gesperrt() + ')'); const r = T.I.lege_ab('seil'); if (!r.ok || r.ablage !== S.id) f.push('drinnen ablegen: ' + JSON.stringify(r)); const r2 = T.I.hole('seil'); if (!r2.ok) f.push('drinnen holen: ' + JSON.stringify(r2));
     const r3 = T.I.kaufe('seil'); if (r3.ok || r3.grund !== 'drin') f.push('drinnen kaufen: ' + JSON.stringify(r3)); })();
+  // drinnen gilt der Unterschlupf, in dem man ist – auch wenn eine Wohnung näher am Spieler liegt
+  (() => { const W1 = { id: 'W-nah', x: 0, y: 0 }; const T = welt({ wohnungen: () => [W1] }); if (!mit(T, ['seil'])) { f.push('drinnen nah: Fall leer'); return; } const S = T.Q.D.unterschlupfe[0]; vor(T, S); const rr = T.Q.rein(); if (!rr || !rr.ok) { f.push('drinnen nah: rein ' + JSON.stringify(rr)); return; }
+    const s0 = sp(T); if (!vor(T, S, 1)) { f.push('drinnen nah: kein Platz'); return; } W1.x = s0.x; W1.y = s0.y; const r = T.I.lege_ab('seil'); if (!r.ok || r.ablage !== S.id) f.push('drinnen mit näherer Wohnung: ' + JSON.stringify(r)); })();
   (() => { const T = welt(); schritte(T, 1); const S = T.Q.D.unterschlupfe[0]; vor(T, S); T.I.packe_beute('a', 1, 100); T.I.packe_beute('b', 2, 200); const r = T.I.lege_ab('beute', 1);
     const L = T.I.lager(S.id); if (!r.ok || L.length !== 1 || L[0].wert_pf !== 200 || T.I.getragen[0].wert_pf !== 100) f.push('zweites Beute-Stück: ' + JSON.stringify([r, L, T.I.getragen]));
     const r0 = T.I.lege_ab('beute', 1); if (r0.ok || r0.grund !== 'hat_nicht') f.push('Beute-Stück 2 von 1: ' + JSON.stringify(r0));

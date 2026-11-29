@@ -16,7 +16,7 @@
   const NAME = { brecheisen: 'Brecheisen', bolzenschneider: 'Bolzenschneider', bohrmaschine: 'Bohrmaschine', sturmhaube: 'Sturmhaube', handschuhe: 'Handschuhe', seil: 'Seil', tasche: 'Tasche', beute: '[Beute]' };
   const GRUND = { unbekannt: 'unbekanntes Ding', kein_laden: 'kein Laden mit diesem Ding bis ' + I.R.laden_m + ' m (ohne Wand)', zu: 'der Laden hat zu', kein_geld: 'zu wenig Bargeld', kein_platz: 'kein Platz mehr', zu_schwer: 'zu schwer (höchstens ' + I.R.max_kg + ' kg)',
     hat_schon: 'hast du schon', im_auto: 'nur zu Fuß', krankenhaus: 'du liegst im Krankenhaus', gewahrsam: 'du sitzt in Gewahrsam', drin: 'du bist drinnen', fahrgast: 'du bist Fahrgast', liegt: 'du liegst',
-    keine_ablage: 'kein Versteck bis ' + I.R.ablage_m + ' m', hat_nicht: 'trägst du nicht', nicht_da: 'liegt hier nicht', voll: 'Versteck voll (' + I.R.ablage_max + ')', keine_sturmhaube: 'keine Sturmhaube dabei', nicht_auf: 'nicht auf', buchung: 'Buchung abgelehnt', betrag: 'kein gültiger Betrag' };
+    keine_ablage: 'kein Versteck bis ' + I.R.ablage_m + ' m', hat_nicht: 'trägst du nicht', nicht_da: 'liegt hier nicht', voll: 'Versteck voll (' + I.R.ablage_max + ')', keine_sturmhaube: 'keine Sturmhaube dabei', braucht_tasche: 'große Beute (ab 5 000 DM) nur mit Tasche', nicht_kaufbar: 'nur beim Spezialhändler über Kontakte (ruht mit den Heists)', haende_voll: 'Hände voll (ohne Tasche höchstens zwei große Dinge)', nicht_auf: 'nicht auf', buchung: 'Buchung abgelehnt', betrag: 'kein gültiger Betrag' };
   const dm = p => (p / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
   const antwort = (r, gut) => { meldung = r && r.ok ? gut(r) : 'geht nicht: ' + (r ? (GRUND[r.grund] || r.grund) : '?'); };
   W.ereignisse.hoere(e => { if (e.art === 'verdaechtig' || e.art === 'vermummt') { verdacht++; meldung = (e.art === 'vermummt' ? 'vermummt' : 'verdächtig') + ' gesehen (' + e.daten.was.map(d => NAME[d] || d).join(', ') + ') – Leute bis 20 m können es melden' + (e.art === 'vermummt' ? ', Polizei: wie eine Bedrohung' : ', Polizei: nur bei laufender Fahndung'); }
@@ -45,7 +45,7 @@
     for (const d of Object.keys(I.DI)) knopf(NAME[d] + ' kaufen (' + I.DI[d].dm + ' DM)', () => antwort(I.kaufe(d), r => NAME[d] + ' gekauft für ' + dm(r.betrag_pf) + ' bei ' + r.laden));
     knopf('Sturmhaube auf', () => antwort(I.setze_auf(), () => 'Sturmhaube auf – jetzt bist du verdächtig'));
     knopf('Sturmhaube ab', () => antwort(I.setze_ab(), () => 'Sturmhaube ab'));
-    knopf('Platzhalter-Beute 10 kg einpacken', () => antwort(I.packe_beute('platzhalter', 10, 100000), () => '[Beute] 10 kg eingepackt – du gehst langsamer'));
+    knopf('Platzhalter-Beute 10 kg (6 000 DM) einpacken', () => antwort(I.packe_beute('platzhalter', 10, 600000), () => '[Beute] 10 kg eingepackt – du gehst langsamer'));   // ab 5 000 DM: nur mit Tasche (Fassung 3)
     knopf('alles hier ablegen', () => { let n = 0; for (const x of I.getragen.slice()) if (I.lege_ab(x.d).ok) n++; const r = n ? { ok: true } : I.lege_ab((I.getragen[0] || { d: 'beute' }).d); antwort(r, () => n + ' Stück abgelegt'); });
     knopf('alles hier holen', () => { const A = I.ablage_hier(); if (!A) { antwort({ ok: false, grund: 'keine_ablage' }); return; } let n = 0; for (const x of I.lager(A.id)) if (I.hole(x.d).ok) n++; meldung = n + ' Stück geholt'; });
     knopf('Entwickler: 500 DM bar dazu', () => { G.schoepfe('sp:bar', 50000, 's', 'entwickler'); meldung = '500 DM dazu'; });
