@@ -34,7 +34,7 @@ const SOLL = {
   park_L: 4.3, park_B: 1.7, lage_m: 0.05, winkel: 0.01, frei_m: 3, halt_m: 0.3, fahrer_m: 8, melden_v: 1.8,
   alarm: 0.15, alarm_rand: 0.02, alarm_s: 30, anzeige_min: [30, 240], erkennen_m: 40, nacht: 0.6, erkannt_luecke_s: 60,
   aufbruch: { hoeren: 8, sehen: 25 }, raub: { hoeren: 15, sehen: 30 }, alarm_art: { hoeren: 40, sehen: 25 },
-  weg_m: 250, max_wagen: 4, hindernis_m: 1.8, farben: 10
+  weg_m: 250, max_wagen: 4, hindernis_m: 1.8, farben: 10, punkte_aufbruch: 1, punkte_raub: 2
 };
 const SPIELSEK = 30, RUNDEN = 30;
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
@@ -231,7 +231,9 @@ if (will('K6')) {
     const T = welt({ saat: 84, leute: 0 }), sp = T.W.spieler; T.W.schritt(); let x, y;
     if (art === 'park') { const p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); x = p.x; y = p.y; } else { const a = stehender(T, sp.x, sp.y, 0.3); nebenA(T, a, 1.0); const k = T.V.koerper(a); x = k.x; y = k.y; }
     const E = einheitBei(T, x, y, d); if (!E) { f.push(art + ' ' + d + ' m: keine Stelle für die Streife'); continue; }
-    T.AK.versuche(); lauf(T, 0.2); const st = fa(T).stufe;
+    T.AK.versuche(); lauf(T, 0.2); const st = fa(T).stufe, pk = fa(T).punkte;
+    // Punkte (Polizei I: Schwere × 2, wenn eine Einheit es sieht): Aufbruch 1, Raub 2 – wie raub_passant
+    if (soll && pk !== (art === 'raub' ? SOLL.punkte_raub : SOLL.punkte_aufbruch) * 2) f.push(art + ': ' + pk + ' Punkte statt ' + (art === 'raub' ? SOLL.punkte_raub : SOLL.punkte_aufbruch) * 2);
     if (!!st !== soll) f.push(art + ': Streife ' + E.d.toFixed(0) + ' m → Fahndung ' + st + ' (soll ' + (soll ? '≥ 1' : '0') + ')');
     if (!soll) { lauf(T, 60); if (fa(T).stufe) f.push(art + ': ohne Zeugen und Sicht nach 60 s Fahndung ' + fa(T).stufe); }
     t.push(art + ' Streife ' + E.d.toFixed(0) + ' m: Stufe ' + st);
@@ -254,6 +256,8 @@ if (will('K7')) {
     if (B.auto !== mk) f.push('saat ' + saat + ': Beschreibung auto ' + B.auto + ' statt ' + mk);
     if (!B.kleidung) f.push('saat ' + saat + ': Beschreibung ohne Kleidung (der Zeuge sah ihn zu Fuß)');
     t.push('saat ' + saat + ': Meldung mit auto ' + B.auto + ', Kleidung ' + B.kleidung);
+    // die Meldung macht den Wagen gesucht: nach dem Ende der Fahndung erkennt ihn eine Streife (Sachfahndung)
+    T.P.ende(); einheitBei(T, w.x, w.y, 25); lauf(T, 1.5); if (!fa(T).stufe) f.push('saat ' + saat + ': nach der Zeugenmeldung nicht gesucht (keine Sachfahndung)'); else t.push('danach gesucht: erkannt');
   }
   if (!n) f.push('Fall leer: kein meldender Zeuge');
   pruef(P_('K7'), !f.length, f.length ? f : t);
@@ -340,6 +344,16 @@ if (will('K10')) {
     if (ueber) f.push('saat ' + saat + ': Folgewagen überlappt den stehengelassenen Wagen in ' + ueber + ' Runden');
     if (vmin > 0.1) f.push('saat ' + saat + ': Folgewagen hält nie (vmin ' + vmin.toFixed(2) + ')');
     const k = V.autos.includes(Y) ? V.koerper(Y) : null; t.push('saat ' + saat + ': Folgewagen steht ' + (k ? (Math.hypot(k.x - w.x, k.y - w.y) - (Y.l + w.l) / 2).toFixed(1) + ' m dahinter' : '–'));
+  }
+  // (d) halb auf der Spur (1,2 m neben der Spurmitte): der nächste hält davor; (e) kein neuer Wagen entsteht auf ihm (platzFrei), 40 m davor schon
+  for (const saat of [125, 126]) {
+    const T = welt({ saat, leute: 0, dichte: 0 }), V = T.V; T.W.schritt(); const a = stehender(T, T.W.spieler.x, T.W.spieler.y, 0.3); nebenA(T, a, 1.0); const seg = a.seg, dW = a.d;
+    T.AK.versuche(); lauf(T, SOLL.raus_s + 0.2); const w = T.auto; if (!w) { f.push('saat ' + saat + ': kein Wagen'); continue; } T.auto = null; T.W.spieler.x += 30; T.W.spieler.y += 30;
+    const li = saat === 125 ? 1 : -1; w.x += -Math.sin(w.a) * li * 1.2; w.y += Math.cos(w.a) * li * 1.2; lauf(T, 0.1);
+    if (V.platzFrei(seg, dW, 0, 4.4)) f.push('saat ' + saat + ': platzFrei auf dem stehengelassenen Wagen'); if (!V.platzFrei(seg, Math.max(0, dW - 40), 0, 4.4) && dW > 45) f.push('saat ' + saat + ': platzFrei 40 m davor nicht frei');
+    const Y = V.neu(seg, 0, { v: 8, klasse: 'normal' }); Y.weg = []; let ueber = 0;
+    lauf(T, 30, () => { if (!V.autos.includes(Y)) return false; Y.warten = 0; Y.steht = 0; if (ueberlappt(rV(V, Y), rW(w))) ueber++; });
+    if (ueber) f.push('saat ' + saat + ': Wagen 1,2 m neben der Spurmitte – Folgewagen überlappt in ' + ueber + ' Runden'); else t.push('saat ' + saat + ': halb auf der Spur – Folgewagen hält, kein Entstehen darauf');
   }
   // (b) Wagen am Bordsteinplatz: ein Wagen auf der Spur daneben fährt vorbei
   { const T = welt({ saat: 123, leute: 0, dichte: 0 }), V = T.V, sp = T.W.spieler; T.W.schritt(); const L = plaetze(T, sp.x, sp.y, 300, 40);

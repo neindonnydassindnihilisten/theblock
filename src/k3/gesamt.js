@@ -102,7 +102,7 @@
       T.AK = new M.AK.Autoklau({ verkehr: V, fuss: F, npc: T.N || null, polizei: T.P || null, sichtbar: sicht, wuerfel: K3.wuerfel, farben: o.farben ?? REGELN.farben,
         spieler_auto: () => T.auto, einsteigen: w => { T.auto = w; },
         frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast' : null) });
-      W.melde_an('autoklau', 'folgen', T.AK); T.AK.verbinde(W);
+      W.melde_an('autoklau', 'folgen', T.AK); W.melde_an('autoklau_vor', 'stadt', T.AK.vor_system()); T.AK.verbinde(W);
     }
     // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }

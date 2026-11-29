@@ -1,0 +1,11 @@
+Datei: der-block-karte3-probe-b.html
+  geparkt (B341, 20 m vom Sprungpunkt): im neuen Wagen 0.00 m vom Platz, Aufbrüche 1
+  Verkehr (Wagen 26): im Wagen (verkehr), noch im Verkehr: false, Melder der Polizei 1
+  Sachfahndung: gesucht 2, erkannt 1, Stufe 1, Beschreibung K2/6 (du: K2/6)
+  Probelauf: Seite 1230766288 (geklaut 1, B0), Node 1230766288 (geklaut 1)
+B6 WELT: ok
+rc=0
+--- Gegenprobe
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B6): rot – richtig: Kern Autoklau fehlt · Probe Autoklau fehlt · kein System „autoklau“ in „folgen“
+rc=0

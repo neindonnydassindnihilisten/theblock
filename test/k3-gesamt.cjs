@@ -27,6 +27,8 @@ try {
   if (fs.existsSync(path.join(DIR, 'verkehrsleute.js'))) M.VL = lade('verkehrsleute');
   // B5 (Auftrag 2026-11-29-0112-ausbau-b): Polizeiwagen ebenso (Probe-Datei polizeiwagen_probe.js)
   if (fs.existsSync(path.join(DIR, 'polizeiwagen.js'))) M.PW = lade('polizeiwagen');
+  // B6 (Auftrag 2026-11-29-0349-ausbau-b): Autoklau ebenso (Probe-Datei autoklau_probe.js)
+  if (fs.existsSync(path.join(DIR, 'autoklau.js'))) M.AK = lade('autoklau');
   // AUSBAU-B Ende
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }

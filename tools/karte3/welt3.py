@@ -974,7 +974,36 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'Worauf achten: eine Streife kommt mit Blaulicht als Wagen durch den Verkehr (langsamer als früher die Marke – sie hält an Vordermännern), erkennt dich, fährt heran und hält; die Beamten steigen aus (Polizei II) und nehmen dich fest. '
                  'In der Prüfung (P10) wurde mit Wagen in 2 von 3 Läufen festgenommen (100 s und 78 s), ohne Wagen in 1 von 3 (38 s).',
             fehlt=_PF))
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw
+    # B6 Autos klauen (Lauf 8, 29.11.2026, Auftrag 2026-11-29-0349-ausbau-b; Bauzettel docs/plan/bauzettel-autoklau-ab.md): Kern autoklau.js, Probe autoklau_probe.js;
+    # die Ereignisarten des Kerns kommen vor allen Probe-Dateien in die Tabelle von NPC I (sonst hören NPC I und Polizei I sie nicht – sie melden sich in npc_probe.js/polizei_probe.js an)
+    KERN += '\n' + open('src/k3/autoklau.js').read()
+    GELD_PROBE = ';if (window.K3 && window.K3.Autoklau3 && window.K3.Npc3) window.K3.Autoklau3.eintragen(window.K3.Npc3.ARTEN);\n' + GELD_PROBE
+    GELD_PROBE += '\n;' + open('tools/karte3/autoklau_probe.js').read()
+    _AS = ('Autos, Spur B, Paket B6: Autos klauen. Zu Fuß bis 1,5 m an einem Auto die Taste F (steht ein Wagen des Motors bis 3,4 m, steigst du wie bisher dort ein). '
+           'Geparkt (am Bordstein): 3 echte Sekunden aufbrechen und kurzschließen – bleib dabei bis 2,5 m am Wagen, sonst ist es abgebrochen; rund jedes siebte geparkte Auto hat eine Alarmanlage (30 s, weit zu hören). '
+           'Im Verkehr: ein Wagen, der steht oder höchstens 1 m/s fährt (an der Ampel, im Stau) – 1,5 s den Fahrer herausziehen; er steht dann am Gehweg und geht die Polizei rufen. Nicht: Bus, Bahn, Taxi, Lieferwagen, Polizei, Einsatzwagen, Zweiräder, Lkw. '
+           'Wer es sieht oder hört, wird Zeuge und ruft vielleicht an; eine Streife, die es sieht, fahndet sofort (die Beschreibung kennt dann deine Kleidung und – wenn der Zeuge dich einsteigen sah – das Auto). '
+           'Der Besitzer eines geparkten Autos zeigt es nach 30–240 Spielminuten an; ab dann ist es gesucht: erkennt dich eine Streife darin (bis 40 m, nachts 24 m, ohne Wand), beginnt eine Fahndung. Lackieren (Polizei II) macht es unkenntlich. '
+           'Stehengelassene Autos bleiben stehen (auf der Fahrbahn halten die anderen davor und wechseln nicht neben sie), ab 250 m außer Sicht sind sie fort, höchstens 4. Gemessen: art/karte3/ausbau-b/b6-test.txt (K1–K16). '
+           'Zettel „Autos klauen (Probe)“ links; beim Aufbrechen ein Kästchen über dem Wagen (gelb, mit Alarm rot blinkend). ')
+    _AF = ('Platzhalter: keine Animation (Scheibe, Kurzschließen, Herausziehen), kein Ton (Alarm, Schreien); der Fahrer erscheint am nächsten Gehweg (bis 8 m), statt auszusteigen; er wehrt sich nicht (Kampf: Spur C) und holt sich das Auto nicht zurück. '
+           'Der geklaute Wagen fährt mit dem Fahrwerk, das oben gewählt ist (fahren.js gesperrt), Länge und Farbe bleiben. Keine Wegfahrsperre, keine Schlüssel, kein Hehler. Fortgenommene Wagen legt die Probe weit weg.')
+    _ab_ak = []
+    _ab_ak.append(dict(n='Test: Verkehr B – Auto aufbrechen (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Bahnhof. Geh an ein geparktes Auto am Bordstein (rund die Hälfte der Plätze ist belegt) und drück F. '
+             'Worauf achten: 3 s lang das gelbe Kästchen (rot blinkend mit Alarm), dann sitzt du im Wagen, an genau seiner Stelle; geh vorher weg – dann ist es abgebrochen; Leute in der Nähe schauen, manche gehen telefonieren. '
+             'Fahr weg: der Platz wird frei. Entwickler-Menü (H) → „Autos klauen (Probe)“ → „Anzeige jetzt“ und „Streife 25 m neben dich“: die Streife erkennt den gesuchten Wagen, Fahndung Stufe 1.',
+        fehlt=_AF))
+    _ab_ak.append(dict(n='Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Ampel am Bahnhof. Warte, bis die Autos an Rot stehen, geh an die Seite des ersten Wagens (bis 1,5 m) und drück F. '
+             'Worauf achten: der Wagen bleibt 1,5 s stehen (auch wenn es grün wird), dann sitzt du darin; der Fahrer steht am Gehweg und geht zügig zur nächsten Telefonzelle (Zettel der Polizei: Melder); '
+             'die Wagen dahinter warten oder fahren vorbei, keiner fährt in ihn. Steig aus und lass ihn auf der Fahrbahn stehen: die anderen halten davor.',
+        fehlt=_AF))
+    _ab_ak.append(dict(n='Test: Verkehr B – gesuchtes Auto (Sachfahndung)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Bahnhof, ohne Zeugen am besten nachts oder abseits. Brich ein geparktes Auto auf, fahr ein Stück, dann „Anzeige jetzt“; der Zettel zeigt GESUCHT. „Streife 25 m neben dich“: Fahndung Stufe 1 mit dem Auto in der Beschreibung. '
+             'Worauf achten: vor der Anzeige erkennt dich keine Streife; nach dem Lackieren (Werkstatt, Polizei II) auch nicht mehr; zu Fuß neben dem Auto nicht (gesucht ist das Auto).',
+        fehlt=_AF + ' Ob in der Nähe gerade eine Streife fährt, hängt von Polizei I ab – der Knopf stellt eine hin.'))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

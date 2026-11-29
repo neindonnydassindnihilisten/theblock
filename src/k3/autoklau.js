@@ -1,5 +1,5 @@
 // THE BLOCK – Autos klauen für Karte 3 (Spur B, Paket B6; Ausbau-Lauf B 8, 29.11.2026, Auftrag 2026-11-29-0349-ausbau-b; Bauzettel docs/plan/bauzettel-autoklau-ab.md;
-// Prüfung test/k3-autoklau.cjs). Läuft ohne Bild in Node und im Browser, Stufe 'folgen' (dazu ein Helfer in Stufe 'stadt' für die Hindernisse im Verkehr), eigener Zufallsstrang 'autoklau'.
+// Prüfung test/k3-autoklau.cjs). Läuft ohne Bild in Node und im Browser, Stufe 'folgen' (dazu ein Helfer vor_system() für Stufe 'stadt': die Hindernisse im Verkehr), eigener Zufallsstrang 'autoklau'.
 // Zu Fuß an einem geparkten Auto (Bordsteinplatz, belegt 'fest') aufbrechen und kurzschließen, oder an einem stehenden Wagen des Zufallsverkehrs den Fahrer herausziehen.
 // Die Tat ist ein Ereignis (Klasse 'verbrechen'): Zeugen nehmen es wahr (NPC I), eine Einheit, die es sieht, meldet sofort (Polizei I). Der herausgezogene Fahrer geht die Polizei rufen.
 // Besitzer zeigen an; ab dann ist der Wagen gesucht (Sachfahndung): erkennt eine Einheit den Spieler darin, beginnt eine Fahndung mit dem Auto in der Beschreibung.
@@ -57,9 +57,10 @@
     }
     verbinde(welt) {
       this.welt = welt;
-      welt.melde_an('autoklau_vor', 'stadt', { schritt: () => this.vor() });
       welt.ereignisse.hoere(e => this.ereignis(e), ['polizei_meldung']);
     }
+    // der Helfer für Stufe 'stadt' (Hindernisse vor dem Verkehr): anmelden mit W.melde_an('autoklau_vor', 'stadt', AK.vor_system())
+    vor_system() { return { schritt: () => this.vor() }; }
     jetzt() { return this.welt ? this.welt.uhr.t : 0; }
     melde(art, x, y, reichweite, dauer_s, daten) { return this.welt.ereignisse.melde(art, { x, y, reichweite, dauer: dauer_s * this.welt.uhr.tempo, von: 'autoklau', daten }); }
     alarm(p, tag) { return this.wuerfel('alarm', p.id, tag) < this.R.alarm; }
@@ -179,13 +180,13 @@
     }
   }
 
-  // Probelauf: fester Ablauf, gleich in Node und Browser (der Ladetest vergleicht die Prüfsumme)
+  // Probelauf: fester Ablauf, gleich in Node und Browser (der Ladetest vergleicht die Prüfsumme): der Spieler steht neben dem ersten belegten Platz (nach Nummer) und bricht ihn auf
   function probelauf(GS, M, D, saat = 9) {
-    const T = GS.baue(M, D, { saat, start: 14 * 3600, messen: false, nur: ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'autoklau'] });
-    T.W.schritt(); const sp = T.W.spieler, L = D.k3v.netz.parken.filter(p => T.V.belegt.get(p.id) === 'fest').sort((a, b) => (a.id < b.id ? -1 : 1));
-    const p = L[0]; T.W.spieler = { x: p.x + Math.cos(p.a + Math.PI / 2) * 1.6, y: p.y + Math.sin(p.a + Math.PI / 2) * 1.6, blick: 0, tempo: 0 };
-    const r = T.AK ? T.AK.versuche() : null; T.W.laufe_echt(5); void sp;
-    return { summe: T.W.pruefsumme(), ok: !!(r && r.ok), geklaut: T.AK ? T.AK.z.geklaut : 0, ereignisse: T.AK ? T.AK.z.aufbrueche : 0 };
+    const T = GS.baue(M, D, { saat, start: 14 * 3600, messen: false, nur: ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'autoklau'] }); T.W.schritt();
+    const p = D.k3v.netz.parken.filter(q => T.V.belegt.get(q.id) === 'fest').sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))[0];
+    T.W.spieler = { x: p.x + Math.cos(p.a + Math.PI / 2) * 1.6, y: p.y + Math.sin(p.a + Math.PI / 2) * 1.6, blick: 0, tempo: 0 };
+    const r = T.AK ? T.AK.versuche() : null; T.W.laufe_echt(5);
+    return { summe: T.W.pruefsumme(), ok: !!(r && r.ok), geklaut: T.AK ? T.AK.z.geklaut : 0, platz: p.id };
   }
 
   const AK = { Autoklau, REGELN, ARTEN, SCHWERE, MARKE, eintragen, probelauf };
