@@ -9,7 +9,7 @@ const KERN = arg.includes('--kern') ? path.resolve(arg[arg.indexOf('--kern') + 1
 const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8'));
 // Sollwerte dieser Prüfung (eigene Tabelle, F66) – aus dem Bauzettel und dem Motor (welt_motor.html: Radius der Figur 0,38, STUFE_HOCH 0,6, Absturz-Grenze 1,5)
 const SOLL = { r_figur: 0.38, stufe_hoch: 0.6, absturz: 1.5, schritt_m: 0.05, raster_m: 0.25, kamera_abst: 2.4, kamera_hoch: 1.6, kamera_seite: 0.55, kamera_r: 0.22,
-  near: 0.3, fov_schulter: 1.12, fov_ego: 1.25, seiten: 16 / 9, ego_hoehe: 1.45, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, tuer_innen_m: 1.4, blende_max_s: 1.0, blende_ab_s: 0.3,
+  kamera_frei_k: 0.9, kamera_decke_min: 0.3, near: 0.3, fov_schulter: 1.12, fov_ego: 1.25, seiten: 16 / 9, ego_hoehe: 1.45, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, tuer_innen_m: 1.4, blende_max_s: 1.0, blende_ab_s: 0.3,
   haus_toleranz_m: 1.5, wiederholungen: 10, dt: 1 / 30 };
 const PRUEF = ['I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt zum Haus', 'I2 Sturzkarte innen: jeder Boden trägt', 'I3 Wände: kein Durchgang außer Tür',
   'I4 Empore nur über die Treppe', 'I5 Hin und zurück (nahtlos und Schnitt)', 'I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler',
@@ -17,7 +17,7 @@ const PRUEF = ['I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt z
 const ERG = [];
 function pruef(name, ok, info) { ERG.push({ name, ok }); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + name + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + name); }
 
-process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
+process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ') ' + String(e && e.stack).split('\n').slice(1, 3).join(' ')); process.exit(1); });
 let IN;
 try { IN = require(KERN); } catch (e) { console.log('Kern fehlt oder lädt nicht: ' + KERN + ' (' + String(e.message).split('\n')[0] + ')'); PRUEF.forEach(p => pruef(p, false, ['Kern fehlt'])); ende(); }
 function ende() { const n = ERG.filter(e => e.ok).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); }
@@ -274,6 +274,26 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
         for (const m of [1, 2]) if (W.schnittHoehe(m, b.y) !== Infinity) f.push(r.id + ': Sicht ' + m + ' schneidet');
         if (!W.dachAus(0) || !W.dachAus(4) || W.dachAus(1) || W.dachAus(2)) f.push(r.id + ': Dach in der falschen Sicht ausgeblendet');
       } }
+    // besondere Stellen: hinter der Tür mit dem Rücken zur Tür (die Kamera darf nicht hinaus)
+    for (const t of r.tueren) for (const ab of [.7, 1.0, 1.5]) { const tp_ = r.art === 'schnitt' ? t.innen_tuer : t, x = tp_.x - t.n[0] * ab, z = tp_.z - t.n[1] * ab, y = r.y0;
+      if (W.blockiert(x, z, SOLL.r_figur, y)) continue; const W2 = neu(); W2.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false }); if (W2.zustand().halte) continue;
+      for (const neig of [-.5, -.08]) { n++; const c = kameraSchulter(W2, x, z, y, Math.atan2(-t.n[0], t.n[1]), neig), e = durchWand(W2, r, c.eye, c.f, c.rechts, SOLL.fov_schulter); if (e) f.push(r.id + ' Schulter ' + ab + ' m hinter der Tür: ' + e); } }
+    // freier Raum: wo die Strecke Kopf–Kamera nach eigener Rechnung frei ist, bleibt die Kamera mindestens kamera_frei_k × Abstand hinter dem Kopf
+    { let frei = 0; for (const b of r.boeden) { const xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]);
+      for (let x = Math.min(...xs) + .45; x < Math.max(...xs); x += 1.3) for (let z = Math.min(...zs) + .45; z < Math.max(...zs); z += 1.3) {
+        if (!imPoly(x, z, b.p) || W.blockiert(x, z, SOLL.r_figur, b.y) || r.treppen.some(t => imPoly(x, z, t.p))) continue; W.schritt(SOLL.dt, { x, z, y: b.y, blick: 0, auto: false }); if (!W.zustand().drinnen || W.zustand().halte) continue;
+        for (let gi = 0; gi < 8; gi++) { const gier = gi * Math.PI / 4 + .1, c = kameraSchulter(W, x, z, b.y, gier, -.08), tp = [x + c.rechts[0] * SOLL.kamera_seite, b.y + SOLL.kamera_hoch, z + c.rechts[2] * SOLL.kamera_seite];
+          let ok = imPoly(tp[0], tp[2], r.umriss);
+          for (let i = 0; ok && i <= 40; i++) { const tt = SOLL.kamera_abst * i / 40, px = tp[0] - c.f[0] * tt, pz = tp[2] - c.f[2] * tt; if (!imPoly(px, pz, r.umriss)) ok = false;
+            for (const k of r.koerper) if (ok && (k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6)) && k.y0 < tp[1] + 1.5 && k.y1 > b.y - .1 && polyAbst(px, pz, k.p) < .75) ok = false; }
+          if (!ok) continue; frei++; const ab = Math.hypot(c.eye[0] - tp[0], c.eye[2] - tp[2]);
+          if (ab < SOLL.kamera_frei_k * SOLL.kamera_abst * Math.cos(.08) - .01) { f.push(r.id + ' Schulter (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ' | ' + b.y.toFixed(1) + ') Gier ' + gier.toFixed(2) + ': Kamera ohne Grund nah am Kopf (' + ab.toFixed(2) + ' m)'); if (f.length > 40) break; } } } }
+      if (r.art === 'nahtlos' && frei < 50) f.push(r.id + ': zu wenig freie Kamerastellungen (' + frei + ')'); }
+    // Decke im Umkreis: Auge 0,1 m unter der Unterseite der Empore, 0,3 m neben ihrer Kante – die Kamera muss mindestens kamera_decke_min darunter
+    if (r.art === 'nahtlos') { const b = r.boeden.find(q => q.ebene === 1 && q.name), [mx, mz] = mitte(b.p);
+      for (let i = 0; i < b.p.length; i++) { const p0 = b.p[i], p1 = b.p[(i + 1) % b.p.length], ex = (p0[0] + p1[0]) / 2, ez = (p0[1] + p1[1]) / 2, dx = ex - mx, dz = ez - mz, l = Math.hypot(dx, dz), x = ex + dx / l * .3, z = ez + dz / l * .3;
+        if (!imPoly(x, z, r.umriss) || r.boeden.some(q => q.ebene === 1 && imPoly(x, z, q.p))) continue; W.schritt(SOLL.dt, { x, z, y: r.y0, blick: 0, auto: false });
+        const unter = b.y - r.empore_dicke, y = W.kameraY([x, unter - .1, z], r.y0); n++; if (y > unter - SOLL.kamera_decke_min + 1e-9) f.push(r.id + ': Kamera neben der Empore auf ' + y.toFixed(2) + ' (Unterseite ' + unter.toFixed(2) + ')'); } }
     for (const t of r.treppen) for (let sd = 0.4; sd < t.l; sd += 0.8) { const x = t.a[0] + t.d[0] * sd, z = t.a[1] + t.d[1] * sd, y = t.y0 + (t.y1 - t.y0) * sd / t.l;
       W.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false });
       for (let gi = 0; gi < 8; gi++) for (const neig of [-1.1, -.08, .6]) { const gier = gi * Math.PI / 4 + .1; n++; const c = kameraSchulter(W, x, z, y, gier, neig), e1 = durchWand(W, r, c.eye, c.f, c.rechts, SOLL.fov_schulter);

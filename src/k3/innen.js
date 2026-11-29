@@ -77,10 +77,9 @@
       const R = this.REGELN;
       if (y === undefined) {                       // Kamera (der Motor fragt ohne Höhe)
         const a = this.zust.raum ? this.raumNach(this.zust.raum) : null;
-        if (a) { if (!imPoly(x, z, a.umriss)) return true; const rr = Math.max(r, R.kamera_wand), py = this.letzt ? this.letzt.y : a.y0;   // drinnen: Wände, Wangen, hohe Körper – nur die auf Höhe der Kamera (Füße − 0,5 bis + 4 m)
-          for (const k of a.kw) { if (k.y0 > py + 4 || k.y1 < py - .5) continue; if (nahe(x, z, k, rr)) return true; } return false; }
-        for (const q of this.raeume) { if (q.art !== 'nahtlos' || x < q.a - r || x > q.c + r || z < q.b - r || z > q.d + r) continue; if (imPoly(x, z, q.umriss)) return true; for (const k of q.w) if (nahe(x, z, k, r)) return true; }
-        return false;
+        if (a) { if (!imPoly(x, z, a.umriss)) return true; const rr = Math.max(r, R.kamera_wand), py = this.letzt ? this.letzt.y : a.y0;   // drinnen: Wände, Wangen, hohe Körper – nur die auf Höhe der Kamera (Füße + 0,3 bis + 3,95 m – das Auge ist nie tiefer als Boden + 0,35; höchstes Auge 3,74 m + Nahebene 0,19 m)
+          for (const k of a.kw) { if (k.y0 > py + 3.95 || k.y1 < py + .3) continue; if (nahe(x, z, k, rr)) return true; } return false; }
+        return this.huelle(x, z, r);
       }
       for (const q of this.raeume) {
         if (x < q.a - r - 1 || x > q.c + r + 1 || z < q.b - r - 1 || z > q.d + r + 1) continue;
@@ -88,18 +87,15 @@
       }
       return false;
     }
+    // draußen ohne Höhe (Kamera, Passanten): der nahtlose Raum sperrt wie vorher die massive Hülle
+    huelle(x, z, r) { for (const q of this.raeume) { if (q.art !== 'nahtlos' || x < q.a - r || x > q.c + r || z < q.b - r || z > q.d + r) continue; if (imPoly(x, z, q.umriss)) return true; for (const k of q.w) if (nahe(x, z, k, r)) return true; } return false; }
     // Kamera der Schultersicht: liegt der letzte Versuch noch an der Wand, an den Kopf (k = 0); Höhe unter der Decke
     kameraK(tp, rv, A, k) {
       if (!this.zust.raum) return k;
       // drinnen: die ganze Strecke vom Kopf zur Kamera muss frei sein (sonst springt sie durch eine dünne Wand in den Nachbarraum), nicht nur ihr Ende
-      const frei = kk => { const n = Math.max(1, Math.ceil(A * kk / .15)); for (let i = 1; i <= n; i++) { const t = kk * i / n, x = tp[0] - rv[0] * A * t, z = tp[2] - rv[2] * A * t; if (this.blockiert(x, z, 0.22) || this.unterTreppe(x, z, tp[1] - rv[1] * A * t)) return false; } return true; };
+      const frei = kk => { const n = Math.max(1, Math.ceil(A * kk / .15)); for (let i = 1; i <= n; i++) { const t = kk * i / n, x = tp[0] - rv[0] * A * t, z = tp[2] - rv[2] * A * t; if (this.blockiert(x, z, 0.22)) return false; } return true; };
       for (let kk = Math.min(k, 1); kk > 1e-9; kk -= .06) if (frei(kk)) return kk;
       return 0;
-    }
-    unterTreppe(x, z, y) {          // Kamera nie unter der Lauffläche einer Treppe (dort ist sie zu; die Wangen sperren nur die Seiten)
-      const r = this.zust.raum ? this.raumNach(this.zust.raum) : null; if (!r) return false;
-      for (const t of r.treppen) if (imPoly(x, z, t.p)) { const s = Math.max(0, Math.min(t.l, (x - t.a_[0]) * t.d_[0] + (z - t.a_[1]) * t.d_[1])); if (y < t.y0 + (t.y1 - t.y0) * s / t.l + this.REGELN.kamera_decke + .15) return true; }
-      return false;
     }
     kameraY(eye, steht) {           // unter der niedrigsten Decke im Umkreis der Nahebene (0,5 m), damit sie nicht in eine Platte ragt
       if (!this.zust.raum) return eye[1]; let y = eye[1];

@@ -10,12 +10,14 @@
   // ---------- Hülle im Körperpuffer: Bereiche je Körper (bauen() meldet sie) ----------
   const BER = []; window.__innenBereich = (h, a, b, c) => BER.push({ ix: h.ix, ir: h.ir, a: a / 8, b: b / 8, c: c / 8 });
   // ---------- Kollision und Boden: der Kern zusätzlich zum Motor; drinnen fragt die Kamera nur den Raum ----------
-  const _blockiert = blockiert, _bodenY = bodenY, _einAus = einAus, _sprung = sprung, _schritt = schritt;
-  blockiert = function (x, z, r, y) { if (y === undefined && IN.spielerDrinnen()) return IN.blockiert(x, z, r, y); return _blockiert(x, z, r, y) || IN.blockiert(x, z, r, y); };
+  const _blockiert = blockiert, _bodenY = bodenY, _einAus = einAus, _sprung = sprung, _schritt = schritt, _zeichne = zeichne;
+  // Ohne Höhe fragt drinnen nur die Kamera (in zeichne) den Raum; andere Stellen ohne Höhe (z. B. gehwegBei der Passanten) sehen die Welt wie draußen
+  let inZeichne = false; zeichne = function (dt) { inZeichne = true; try { return _zeichne(dt); } finally { inZeichne = false; } };
+  blockiert = function (x, z, r, y) { if (y === undefined && inZeichne && IN.spielerDrinnen()) return IN.blockiert(x, z, r, y); return _blockiert(x, z, r, y) || (y === undefined ? IN.huelle(x, z, r) : IN.blockiert(x, z, r, y)); };
   bodenY = function (x, z, ref) { const g = _bodenY(x, z, ref), b = IN.boden(x, z, ref); return b === null ? g : b; };
-  einAus = function () { if (IN.spielerDrinnen()) return; return _einAus.apply(this, arguments); };
+  einAus = function () { if (IN.spielerDrinnen() || IN.zustand().blende > 0) return; return _einAus.apply(this, arguments); };
   sprung = function (i) {
-    _sprung(i); const o = D.orte[i]; if (!o) return;
+    IN.abbrechen(); _sprung(i); const o = D.orte[i]; if (!o) return;
     if (o.innen_y !== undefined) { steht = o.innen_y; sp.y = 0; sp.vy = 0; sp.luft = false; }
     if (o.sicht !== undefined) sicht(o.sicht);
     IN.schritt(0, { x: sp.x, z: sp.z, y: steht === undefined ? bodenY(sp.x, sp.z) : steht, blick: sp.blick, auto: false });
@@ -32,7 +34,9 @@
     _schritt(dt);
     const yv = steht === undefined ? bodenY(sp.x, sp.z) : steht;
     const a = IN.schritt(dt, { x: sp.x, z: sp.z, y: yv, blick: sp.blick, auto: imAutoFlag() }), z = IN.zustand();
-    if (a && a.setze) { sp.x = a.setze.x; sp.z = a.setze.z; steht = a.setze.y; sp.blick = kam.gier = a.setze.blick; sp.y = 0; sp.vy = 0; sp.luft = false; AL = null; window.__innenLog.push(['setze', a.setze]); }
+    if (imAutoFlag() && kam.modus === 4) sicht(1);                               // Sicht 5 nur zu Fuß
+    if (a && a.setze) { sp.x = a.setze.x; sp.z = a.setze.z; steht = a.setze.y; sp.blick = a.setze.blick; if (kam.modus !== 0 && kam.modus !== 4) kam.gier = a.setze.blick;   // von oben und isometrisch dreht die Ansicht nicht
+      sp.y = 0; sp.vy = 0; sp.luft = false; AL = null; window.__innenLog.push(['setze', a.setze]); }
     else if (z.halte) { sp.x = z.halte.x; sp.z = z.halte.z; }
     blende.style.opacity = z.blende.toFixed(3);
     zt += dt; if (zt > .25) { zt = 0; zettelZeigen(z); }
@@ -100,7 +104,7 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
       const q = t.p.map(p => [p[0], hT(p[0], p[1]), p[1]]); quad(q[0], q[1], q[2], q[3], null, null, FARBE.treppe, 1.05);
       for (let k = 1; k < 16; k++) { const a = t.a[0] + t.d[0] * t.l * k / 16, c = t.a[1] + t.d[1] * t.l * k / 16, nx = -t.d[1], nz = t.d[0], y = hT(a, c) + .004, wq = .6;
         quad([a - nx * wq, y, c - nz * wq], [a + nx * wq, y, c + nz * wq], [a + nx * wq + t.d[0] * .05, y, c + nz * wq + t.d[1] * .05], [a - nx * wq + t.d[0] * .05, y, c - nz * wq + t.d[1] * .05], null, null, FARBE.treppe, .7); } }
-    for (const k of r.koerper) { if (k.art === 'wand') continue; const col = k.art === 'moebel' ? (/Maschine|Schwungrad/.test(k.name) ? FARBE.maschine : /Schalttafel/.test(k.name) ? FARBE.tafel : FARBE.moebel) : FARBE[k.art] || FARBE.moebel; kasten(k.p, k.y0, k.y1, col); }
+    for (const k of r.koerper) { if (k.art === 'wand') continue; const col = k.art === 'moebel' ? (/Maschine|Schwungrad/.test(k.name) ? FARBE.maschine : /Schalttafel/.test(k.name) ? FARBE.tafel : /Kasse/.test(k.name) ? FARBE.stell.kasse : FARBE.moebel) : FARBE[k.art] || FARBE.moebel; kasten(k.p, k.y0, k.y1, col); }
     for (const s of r.stellflaechen) { if (s.unter || s.in) continue; const c = FARBE.stell[s.zweck] || [.8, .8, .8], y = s.y + .012, p = s.p; quad([p[0][0], y, p[0][1]], [p[1][0], y, p[1][1]], [p[2][0], y, p[2][1]], [p[3][0], y, p[3][1]], null, null, c, 1); }
     GEB[ri] = { b: puffer(new Float32Array(v)) };
     if (r.art === 'schnitt') { const [cx, cz] = r.umriss.reduce((s, p) => [s[0] + p[0] / r.umriss.length, s[1] + p[1] / r.umriss.length], [0, 0]), L = 1000, y = r.y0 - .03, w = [];
@@ -112,16 +116,18 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
   RAEUME.forEach((r, i) => bauRaum(i));
   window.__innenKoerper = function (setz, kr) {
     let rufe = 0; const z = IN.zustand(), ri = RID.indexOf(z.raum), weg = [];
-    for (const e of BER) { const aus = ri === e.ir && IN.dachAus(kam.modus); if (e.ix === 1) { weg.push([e.a, e.b]); if (aus) weg.push([e.b, e.c]); } else if (aus) weg.push([e.a, e.c]); }
+    const schnittB = [];       // Dach der Hülle, Aufsätze, Nachbarteile: von oben und isometrisch drinnen mit dem Schnitt gezeichnet statt ganz
+    for (const e of BER) { const aus = ri === e.ir && IN.dachAus(kam.modus); if (e.ix === 1) { weg.push([e.a, e.b]); if (aus) { weg.push([e.b, e.c]); schnittB.push([e.b, e.c]); } } else if (aus) { weg.push([e.a, e.c]); schnittB.push([e.a, e.c]); } }
     weg.sort((p, q) => p[0] - q[0]); let pos = 0;
     for (const [a, b] of weg) { if (a > pos) { gl.drawArrays(gl.TRIANGLES, pos, a - pos); rufe++; } pos = Math.max(pos, b); }
     if (koerper.n > pos) { gl.drawArrays(gl.TRIANGLES, pos, koerper.n - pos); rufe++; }
     setz(P_INNEN); kr(P_INNEN); const sh = IN.schnittHoehe(kam.modus, steht === undefined ? 0 : steht);
+    if (schnittB.length) { gl.uniform1f(gl.getUniformLocation(P_INNEN, 'schnitt'), sh); gl.bindVertexArray(koerper.vao); for (const [a, b] of schnittB) { gl.drawArrays(gl.TRIANGLES, a, b - a); rufe++; } }
     for (const i in GEB) { const r = RAEUME[i]; if (r.art === 'schnitt' && +i !== ri && Math.abs(eye[1] - r.y0) > 60) continue;
       gl.uniform1f(gl.getUniformLocation(P_INNEN, 'schnitt'), +i === ri ? sh : 1e9);
       gl.bindVertexArray(GEB[i].b.vao); gl.drawArrays(gl.TRIANGLES, 0, GEB[i].b.n); rufe++;
       if (GEB[i].leere && +i === ri) { gl.bindVertexArray(GEB[i].leere.vao); gl.drawArrays(gl.TRIANGLES, 0, GEB[i].leere.n); rufe++; } }
-    window.__innenBild = { schnitt: sh, weg: weg.length, raum: z.raum, modus: kam.modus };
+    window.__innenBild = { schnitt: sh, weg: weg.length, geschnitten: schnittB.length, raum: z.raum, modus: kam.modus };
     setz(P_FARBE); kr(P_FARBE); return rufe;
   };
 })();

@@ -8,21 +8,21 @@ import json
 
 QUELLE = 'art/karte3/innen/innen-daten.json'
 GRUND = ('Innenräume (Probe, Spur E, Grauraum): Wände, Böden und Möbel sind Kästen, Namen in eckigen Klammern sind Platzhalter. Zettel links: Raum, Ebene, was nah ist '
-         '(Möbel, Stellflächen). Sichten: 1 von oben und 5 isometrisch (neu, gerade Projektion) blenden drinnen das Dach und alles über Kopfhöhe + 2,6 m aus; '
+         '(Möbel, Stellflächen). Sichten: 1 von oben und 5 isometrisch (neu, gerade Projektion) blenden drinnen das Dach und alles über Fußhöhe + 2,6 m aus (auch Turm, Schornstein, Kopfbau); '
          '2 Schulter und 3 Brust zeigen das Dach als Decke, die Kamera bleibt an den Wänden. ')
 FEHLT = 'Bilder, Glas in den Fenstern, Fensterblick, Außentreppe zur Wohnung, Leute und Polizei drinnen, Überfall-Ablauf (Spur A), Einrichten, weitere Vorlagen; Aussehen und Namen: Platzhalter.'
 SOLL = {
-    'k_tuer': 'Kesselhaus (nahtlos): geh durch die Tür im vorderen Anbau (1,6 m breit) hinein – kein Schnitt, die Kamera bleibt. Drinnen Vorraum, dahinter die Halle mit Dampfmaschine und Schwungrad, '
-              'sechs gelbe Stellflächen (Lagerplatz), hinten links die Treppe zur Empore (6 m), rechts im Flügel der Wohnbereich auf der Empore. Wieder hinaus durch dieselbe Tür.',
+    'k_tuer': 'Kesselhaus (nahtlos): geh durch die Tür im vorderen Anbau (1,6 m breit) hinein – kein Schnitt, die Kamera bleibt. Drinnen Vorraum, durch das Tor die Halle mit Dampfmaschine und Schwungrad, '
+              'sechs gelbe Stellflächen (Lagerplatz), hinten rechts die Treppe zur Empore (6 m), links hinten in der Ecke zum Garten der Wohnbereich auf der Empore. Wieder hinaus durch dieselbe Tür.',
     'k_halle': 'Kesselhaus, Halle unten. Lauf herum: Wände, Säulen, Maschine sperren; unter der Empore (Umlauf 2,2 m breit) kannst du gehen. Sieh dir alle Sichten an (1, 2, 3, 5).',
-    'k_treppe': 'Kesselhaus, Fuß der Treppe: geradeaus hinauf auf die Empore; seitlich sperren die Wangen. Oben links ins Wohnzimmer (Bett, Sofa, Tisch, Küchenzeile als Kästen) und an die Fenster zum Garten.',
-    'k_empore': 'Kesselhaus, Empore im Wohnbereich (6 m): Geländer 1 m an allen freien Kanten, herunter nur über die Treppe. Blick über das Geländer auf den Lagerplatz; Schalttafeln an der Rückwand der Empore.',
-    'k_iso': 'Kesselhaus in Sicht 5 (isometrisch): gerade Projektion von schräg oben, Q/E oder Maus drehen, Mausrad zoomt. Dach weg, Wände auf Kopfhöhe + 2,6 m abgeschnitten; geh die Treppe hinauf – der Schnitt steigt mit.',
+    'k_treppe': 'Kesselhaus, Fuß der Treppe (6 m auf 10 m, 31°): geradeaus hinauf auf die Empore; seitlich sperren die Wangen, unter die Treppe kommt man nicht. Oben über die hintere Empore nach links in den Wohnbereich (Bett, Sofa, Tisch, Küchenzeile als Kästen) an die Fenster zum Garten.',
+    'k_empore': 'Kesselhaus, Wohnbereich in der Ecke der Empore (6 m) an der Gartenwand mit zwei Fenstern: Geländer 1 m an allen freien Kanten, herunter nur über die Treppe. Blick über das Geländer auf Maschine und Lagerplatz; Schalttafeln an der Rückwand der Empore.',
+    'k_iso': 'Kesselhaus in Sicht 5 (isometrisch): gerade Projektion von schräg oben, Q/E oder Maus drehen, Mausrad zoomt. Dach weg, Wände bei Fußhöhe + 2,6 m abgeschnitten (auch Turm, Kopfbau, Schornstein); geh die Treppe hinauf – der Schnitt steigt mit.',
     'k_oben': 'Kesselhaus in Sicht 1 (von oben): Dach und Empore über dir ausgeblendet; auf der Empore siehst du sie wieder. Draußen ist alles wie vorher.',
     'l_tuer': 'Laden mit Hinterzimmer (Vorlage, mit Schnitt): geh an die Ladentür – kurze Blende (0,3 s), dann stehst du im Verkaufsraum hinter der Tür, Blick in den Raum. Der Raum liegt an eigenem Ort (400 m über der Tür, Boden dunkel) und darf größer sein als das Haus. Zurück: an die Tür innen – du stehst 1,6 m vor derselben Tür, Blick auf die Straße.',
-    'l_verkauf': 'Laden, Verkaufsraum: Tresen mit Kasse (orange), zwei Vitrinen und Regal mit Auslage (gelb), Kundenplätze (grün), hinter dem Tresen Platz für das Personal (blau); der stille Alarm sitzt unter dem Tresen (nur Daten). Tür zum Hinterzimmer hinten rechts.',
+    'l_verkauf': 'Laden, Verkaufsraum: Tresen mit Kasse (oranger Kasten), zwei Vitrinen mit Auslage (gelb), Regal links (seine Auslage nur als Daten), Kundenplätze (grün), hinter dem Tresen Platz für das Personal (blau); der stille Alarm sitzt unter dem Tresen (nur Daten). Tür zum Hinterzimmer hinten rechts.',
     'l_hinten': 'Laden, Hinterzimmer: Tresorplatz (rot) in der Ecke, Lagerplatz, Tisch, Regal. Durch die Tür nach vorn in den Verkaufsraum.',
-    'l_iso': 'Laden in Sicht 5 (isometrisch): Decke weg, Wände auf Kopfhöhe + 2,6 m abgeschnitten.'}
+    'l_iso': 'Laden in Sicht 5 (isometrisch): Decke weg, Wände bei Fußhöhe + 2,6 m abgeschnitten.'}
 
 
 def daten(D, K):
@@ -36,6 +36,8 @@ def daten(D, K):
                 if k['p'] == h['p'] and j not in idx: idx[j] = i
             for h in r['aufsatz']:
                 if k['p'] == h['p']: D['haus'][i]['ix'] = 2; D['haus'][i]['ir'] = ir
+            for h in r.get('nachbarn', []):
+                if k['p'] == h['p'] and not D['haus'][i].get('ix'): D['haus'][i]['ix'] = 3; D['haus'][i]['ir'] = ir      # Nachbarteile: von oben und isometrisch über der Schnitthöhe weg
         assert len(idx) == len(r['huelle']), 'Hülle des Raums %s nicht in der Karte gefunden (%d von %d)' % (r['id'], len(idx), len(r['huelle']))
         for j, i in idx.items(): D['haus'][i]['k'] = 0; D['haus'][i]['ix'] = 1; D['haus'][i]['ir'] = ir      # Kollision der Hülle aus; Wände aus den Innendaten
         for w in r['waende']: w['h'] = idx[w['rolle']]

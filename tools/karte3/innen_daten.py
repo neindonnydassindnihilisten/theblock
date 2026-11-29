@@ -191,6 +191,7 @@ def kesselhaus(H, hoehe):
                 empore_dicke=EM['dicke'], treppen=[TREPPE], koerper=KOERPER, waende=W, oeffnungen=OEFF, stellflaechen=STELL, tueren=[TUER], bild=BILD,
                 huelle=[dict(rolle=h['k']['rolle'], name=h['spec']['name'], p=h['k']['p'], unten=h['k']['unten'], oben=h['k']['oben']) for h in HU],
                 aufsatz=[dict(rolle=k['rolle'], p=k['p']) for k in AUF],
+                nachbarn=[dict(rolle=k['rolle'], p=k['p']) for k in KH if k['rolle'] in ('turm', 'schornstein', 'kopfbau', 'treppe', 'nebenbau', 'torbogen', 'werkstatt')],
                 rahmen=dict(T=[R2(v) for v in T], a=[R2(v) for v in a], r=[R2(v) for v in r]))
     return raum
 
@@ -265,8 +266,8 @@ def sprungpunkte(R):
     vor = (Tk['x'] + Tk['n'][0] * 4, Tk['z'] + Tk['n'][1] * 4)
     out.append(dict(id='k_tuer', n='Test: Innen – Kesselhaus vor der Tür (nahtlos hinein)', x=vor[0], z=vor[1], blick=bl(-Tk['n'][0], -Tk['n'][1])))
     p = P(41.5, 2.5); out.append(dict(id='k_halle', n='Test: Innen – Kesselhaus Halle unten (Dampfmaschine, Lagerplatz)', x=p[0], z=p[1], blick=bl(ax, az)))
-    p = P(51.6, -11.9); out.append(dict(id='k_treppe', n='Test: Innen – Kesselhaus Fuß der Treppe (hinauf zur Empore)', x=p[0], z=p[1], blick=bl(-ax, -az)))
-    p = P(49.4, 9.6); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(-rx, -rz), ebene_y=K_['ebenen'][1]['y']))
+    t_ = K_['treppen'][0]; p = (t_['a'][0] - t_['d'][0] * .9, t_['a'][1] - t_['d'][1] * .9); out.append(dict(id='k_treppe', n='Test: Innen – Kesselhaus Fuß der Treppe (hinauf zur Empore)', x=p[0], z=p[1], blick=bl(*t_['d'])))
+    p = P(49.65, -11.8); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(rx, rz), ebene_y=K_['ebenen'][1]['y']))
     p = P(41.5, 2.5); out.append(dict(id='k_iso', n='Test: Innen – Kesselhaus isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(ax, az), sicht=4))
     p = P(41.5, 2.5); out.append(dict(id='k_oben', n='Test: Innen – Kesselhaus von oben (Sicht 1, Dach blendet aus)', x=p[0], z=p[1], blick=bl(ax, az), sicht=0))
     vor = (Tl['x'] + Tl['n'][0] * 3, Tl['z'] + Tl['n'][1] * 3)
