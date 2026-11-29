@@ -25,5 +25,11 @@ module.exports = [
   ['M22 steht der Hintere, gibt der Vordere trotzdem nicht nach', 'verkehr.js', ' && x.v >= NB.steh_v) continue;', ') continue;', 'N11'],
   ['M23 der andere nur bremsend vorausgesagt', 'verkehr.js', 'wegeX = [t_ => x.v * t_].concat(', 'wegeX = [].concat(', 'N1,N2,N7,N8'],
   ['M32 der Hintere schneller werdend statt gleich schnell', 'verkehr.js', 'const w0 = ta => a.v * ta;', 'const w0 = ta => a.v * ta + 0.9 * ta * ta;', 'N1,N2,N7,N8'],
+  ['M33 kein Lösen nach Regel 8 (beide warten für immer)', 'verkehr.js', '{ (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }', '{ }', 'N14'],
+  ['M34 Regel 8 ohne Geduld (fährt sofort)', 'verkehr.js', 'wa > (STIL[a.fahrstil] || STIL.normal).geduld_s &&', 'wa >= 0 &&', 'N11'],
+  ['M35 Gleichstand bis 1 m', 'verkehr.js', 'const gleich = Math.abs(xp - ca.pos) < 1e-6;', 'const gleich = Math.abs(xp - ca.pos) < 1.0;', 'N10'],
+  ['M36 Warten nie gezählt', 'verkehr.js', 'if (f.nbBrems && a.v < NB.steh_v) a.nbWarte = (a.nbWarte || 0) + dt;', 'if (false) a.nbWarte = 0;', 'N14'],
+  ['M37 Lage nach dem eigenen Schritt (wer zuerst fuhr, liegt vorn)', 'verkehr.js', 'xp = (xv && xv[0] === x.seg ? xv[1] : x.d) * ca.L / ts.L.l;', 'xp = x.d * ca.L / ts.L.l;', 'N10'],
+  ['M38 gleich lang gewartet nur genau gleich', 'verkehr.js', 'warte_gleich_s: 0.15', 'warte_gleich_s: 0', 'N14'],
   ['M30 Bremsen des anderen nicht gemerkt', 'verkehr.js', 'a.nbAcc = acc;', 'a.nbAcc = 0;', 'N8']
 ];

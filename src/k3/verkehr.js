@@ -44,7 +44,7 @@
   // berühren sich die Kästen (beide rundum rand_m größer), wenn beide bis zeit_s weiterfahren (Schritt schritt_s; er gleich schnell, der andere gleich schnell oder weiter bremsend), bremst er mit
   // der kleinsten Verzögerung (Stufen von brems_schritt bis brems_max), mit der sie sich bis zeit_s nicht berühren – früh gesehen sanft, spät stark. Steht der Hintere (unter steh_v),
   // gibt der Vordere nach (Wahl W59, Fassung 2)
-  const NB = { lang_m: 6.0, zeit_s: 4.0, schritt_s: 0.1, rand_m: 0.12, brems_schritt: 0.25, brems_max: 9.0, steh_v: 0.5 };
+  const NB = { lang_m: 6.0, zeit_s: 4.0, schritt_s: 0.1, rand_m: 0.12, brems_schritt: 0.25, brems_max: 9.0, steh_v: 0.5, warte_gleich_s: 0.15 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -427,6 +427,8 @@
         const i = sb.autos.indexOf(b); if (i > 0 && sb.autos[i - 1].d - sb.autos[i - 1].l - b.d < 15) continue;
         for (const sp of this.N.richtungen[g].spuren) { const gs = this.seg.get('S' + g + '_' + sp.i), f = gs.L.l / sb.L.l, L_ = this.busGegen.get(gs.id) || []; L_.push([gs.L.l - b.d * f, gs.L.l - (b.d - b.l) * f]); this.busGegen.set(gs.id, L_); } }
       // 2. Bewegen
+      // AUSBAU-B (B1f): Lage jedes Wagens zu Beginn des Bewegens – wer hinten liegt, entscheidet die Lage vor dem Schritt, nicht wer in der Reihe zuerst fuhr (gemessen 29.11., N10)
+      this.nbVor = new Map(); for (const c of this.autos) this.nbVor.set(c, [c.seg, c.d]);
       for (const a of this.autos) {
         const seg = this.seg.get(a.seg); const f = this.voraus(a);
         // AUSBAU-B (B2): nie schneller als das Höchsttempo des Modells
@@ -451,6 +453,7 @@
         let acc = P_.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
         acc = Math.max(-9, acc);
         if (f.nbBrems) acc = Math.min(acc, -f.nbBrems);   // AUSBAU-B (B1f)
+        if (f.nbBrems && a.v < NB.steh_v) a.nbWarte = (a.nbWarte || 0) + dt; else if (a.v >= NB.steh_v) a.nbWarte = 0;   // AUSBAU-B (B1f): Warten wegen der Regel (Regel 8)
         a.nbAcc = acc;   // AUSBAU-B (B1f): wer neben ihm nachgibt, rechnet mit seinem Bremsen (gemessen 29.11.: bremste der Vordere, musste der Hintere immer stärker nachbremsen)
         a.v = Math.max(0, a.v + acc * dt);
         if (a.v > rotE) a.v = Math.max(rotE, a.v - 2 * EZ.brems * dt);   // AUSBAU-B (B5, D15): das IDM folgt dem fallenden Wunschtempo zu langsam – der Einsatzwagen bremst selbst (höchstens 5 m/s²)
@@ -545,7 +548,9 @@
         if (t.i === ca.i) continue; const id = 'S' + ca.r + '_' + t.i, ts = this.seg.get(id); if (!ts) continue;
         for (const x of ts.autos) {
           if (x === a || x.fort || (a.l <= NB.lang_m && x.l <= NB.lang_m)) continue;
-          const xp = x.d * ca.L / ts.L.l;
+          const xv = this.nbVor && this.nbVor.get(x), xp = (xv && xv[0] === x.seg ? xv[1] : x.d) * ca.L / ts.L.l;
+          // freigegeben (Regel 8, unten): bis sie auseinander sind
+          if (a.nbFrei && a.nbFrei.has(x.nr)) { if (Math.abs(xp - ca.pos) > a.l + x.l + 2) a.nbFrei.delete(x.nr); else continue; }
           // gleiche Lage (bis 1 µm – die Lagen im Bogen davor sind Differenzen, die beim Rechnen um Bruchteile abweichen): die kleinere Nummer fährt
           // steht der Hintere (unter NB.steh_v), kann er nicht nachgeben – dann gibt auch der Vordere nach (gemessen 29.11.: der Kurze fuhr vorn am stehenden Sattelzug vorbei in dessen Sehne)
           const gleich = Math.abs(xp - ca.pos) < 1e-6; if (((xp < ca.pos && !gleich) || (gleich && x.nr > a.nr)) && x.v >= NB.steh_v) continue;
@@ -568,6 +573,11 @@
             return false;
           };
           if (!trifft(0)) continue;
+          // stehen beide und wartet a länger als seine Geduld (Fahrstil, STIL.geduld_s), fährt er – und der, der länger wartet (gleich: kleinere Nummer): verkehr.md Regel 8 „stehen alle, fährt einer“
+          // (zweiter Prüfer B1f, Runde 2: sonst warteten zwei für immer aufeinander, gemessen 58 von 337 Fällen; im Bild nimmt Regel 18 sie nicht heraus)
+          // gleich lange gewartet heißt: bis warte_gleich_s (mehr als ein Rechenschritt – der eine zählt im Schritt vor dem anderen; sonst gab keiner nach, gemessen 29.11., N14)
+          const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
+          if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }

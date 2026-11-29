@@ -13,7 +13,7 @@ Der Ladetest B1 (`k3-verkehr-b1-welt`) war in Lauf 9 einmal rot und in Lauf 10 i
 | Bus (oepnv.js, 12 m), Bahn (strassenbahn.js, 18,1 m), Sattelzug (wagentypen.js) | dieselbe Regel für jeden Wagen über 6 m | – | Pflichtprüfungen (k3-oepnv, k3-strassenbahn, k3-taxi, k3-lieferwagen, k3-gesamt) |
 
 ## 2. Regel (Fassung 2, nach dem zweiten Prüfer; Wahl W59)
-Auf einer Spur mit Nachbarspuren derselben Richtung – und schon im Bogen, der in eine solche Spur führt – sieht jeder Wagen die Wagen der Nachbarspuren, wenn einer der beiden länger als 6 m ist (`NB.lang_m`). Nachgeben muss, wer mit der Nase weiter hinten liegt: die eigene Lage auf der eigenen Spur, die des anderen umgerechnet wie beim Herübergleiten, im Bogen davor negativ. Bei gleicher Lage (bis 1 µm) gibt die höhere Nummer nach. Steht der Hintere (unter `NB.steh_v` = 0,5 m/s), gibt auch der Vordere nach.
+Auf einer Spur mit Nachbarspuren derselben Richtung – und schon im Bogen, der in eine solche Spur führt – sieht jeder Wagen die Wagen der Nachbarspuren, wenn einer der beiden länger als 6 m ist (`NB.lang_m`). Nachgeben muss, wer mit der Nase weiter hinten liegt: die eigene Lage auf der eigenen Spur, die des anderen umgerechnet wie beim Herübergleiten, im Bogen davor negativ. Die Lage des anderen ist die vom Beginn des Schritts (`V.nbVor`); sonst läge, wer in der Reihe zuerst fuhr, schon einen Schritt weiter. Bei gleicher Lage (bis 1 µm) gibt die höhere Nummer nach. Steht der Hintere (unter `NB.steh_v` = 0,5 m/s), gibt auch der Vordere nach. Stehen beide und wartet einer schon länger als seine Geduld (`STIL.geduld_s`, 15–35 s nach Fahrstil), fährt der, der länger wartet. Gleich lange heißt dabei bis 0,15 s Unterschied; dann fährt die kleinere Nummer, und er beachtet den anderen nicht mehr, bis sie auseinander sind. Das ist verkehr.md Regel 8: „stehen alle, fährt einer“ (Runde 2 des zweiten Prüfers).
 
 Der Nachgebende rechnet bis `NB.zeit_s` = 4 s voraus (Schritt 0,1 s; er selbst einen Schritt voraus), ob sich die Kästen (rundum `NB.rand_m` = 0,12 m größer) berühren, solange seine Nase auf den Spuren dieser Richtung ist. Danach regelt die Kreuzung die Freigabe (G13). Dabei rechnet er mit mehreren Verläufen: er selbst bleibt gleich schnell, der andere bleibt gleich schnell oder bremst weiter so wie jetzt (`a.nbAcc`, die Beschleunigung des letzten Schritts). Trifft einer der Verläufe, bremst er mit der kleinsten Verzögerung in Stufen von 0,25 m/s² bis 9 m/s², mit der sich die Kästen bis 4 s nicht berühren; gesucht wird durch Halbieren. Der Vordere fährt sonst unverändert. Eingehängt an markierten Stellen: in `voraus` (`f.nbBrems`) und in der Beschleunigung.
 
@@ -52,10 +52,12 @@ Startwerte: Tempo der Richtung aus dem Spurnetz (Wallring 13,89 m/s). Beide Wage
 - N8 sanft, Start 40 m davor: höchstens 3,5 m/s² oder so stark, wie der andere selbst bremst, plus 0,5 (W60).
 - N9 Anfahren aus dem Stand.
 - N10 gleiche Lage (die Nase des zweiten auf die des ersten umgerechnet): genau einer bremst.
-- N11 der lange Wagen steht in der Engstelle.
+- N11 der lange Wagen steht in der Engstelle (15 s, kürzer als die kleinste Geduld).
 - N12 Spurwechsel neben einen langen Wagen (Regressionsprüfung; ohne Regel berühren sie sich hier auch nicht).
 - N13 Bus (typ) statt Sattelzug.
-- Gegenproben `test/k3-nebenspur-mutationen.cjs` (22).
+- N14 beide stehen nebeneinander: nach Regel 8 fährt einer, alle kommen weiter, nicht mehr Berührung als ohne Regel.
+- N10 dazu: Nr. 1 liegt 0,5 m hinten – dann bremst Nr. 1.
+- Gegenproben `test/k3-nebenspur-mutationen.cjs` (28).
 
 ## 4. Was nicht
 Keine Änderung an Spurnetz oder Generator (Karte 3, nicht Spur B; die Knicke wären dort zu glätten – Frage an den Projektinhaber), keine Breite je Modell, kein Fahrwerk, keine Kreuzung (dort gilt G13 aus B1c), **nicht die Gegenrichtung**.
@@ -70,4 +72,5 @@ Keine Änderung an Spurnetz oder Generator (Karte 3, nicht Spur B; die Knicke w�
   - V7 (echter Kasten bei t = 0): Der Kasten des anderen bei t = 0 ist der echte (kasten); ohne Heck über die Linien wäre er sonst anders – gleichwertig in allen Prüfungen.
   - Befund 6 (`oepnv.js` setzt den Bus ohne Länge): fremder Kern, nicht gemessen – Frage an den Projektinhaber.
   - Befund 8 (gleiches Wagenmodell): gesetzt, der Motor zeichnet denselben Kasten.
+- Zweiter Prüfer, Runde 2 (`art/karte3/ausbau-b/b1f-zweiter-pruefer-2.md`): Neu war gegenseitiges Warten für immer, wenn beide stehen (58 von 337 Fällen); behoben mit Regel 8. Die Fehlervariante W3 (Gleichstand bis 1 m) blieb grün; jetzt fängt sie N10, und dabei kam die Lage vor dem Schritt hinzu. W5 ist gleichwertig.
 - **Befund B1g (nicht behoben):** Dieselbe Sehne schneidet an Knicken auch über die Mitte in die Gegenrichtung. Abgetastet (Kästen des Kerns, je Kante beide Richtungen): 12/4,4 m an 119 Spurpaaren, 7,5/4,4 an 27, 12/12 an 316, sogar 5,2/5,2 an 26 (auch Wohnstraßen). Im Langlauf N5 zählt der Kern 25–39 solche Berührungen in 10 Spielminuten (Wallring, ein Drittel lange Wagen); in 50 Ladetests B1 kam keine vor. Ursache sind die scharfen Knicke der Spurlinien (drei Stützpunkte je Spur) – eigentlich Sache des Spurnetzes (Karte 3), nicht des Verkehrs.

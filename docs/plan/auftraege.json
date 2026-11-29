@@ -27727,21 +27727,21 @@
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b1f-ausgangswert.txt",
        "enthaelt": [
-        "1 von 13"
+        "2 von 14"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b1f-test.txt",
        "enthaelt": [
-        "ERGEBNIS: 13 von 13 Prüfungen, Gegenproben 22 von 22 rot"
+        "ERGEBNIS: 14 von 14 Prüfungen, Gegenproben 28 von 28 rot"
        ]
       }
      ]
     },
     {
      "nr": 5,
-     "text": "B1f zweiter Prüfer, Befunde behoben oder begründet",
+     "text": "B1f zweiter Prüfer (zwei Runden), Befunde behoben oder begründet",
      "status": "erfüllt",
      "pruefung": [
       {
@@ -27756,6 +27756,13 @@
        "datei": "docs/plan/bauzettel-nebenspur-ab.md",
        "enthaelt": [
         "Zweiter Prüfer (13 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1f-zweiter-pruefer-2.md",
+       "enthaelt": [
+        "## Behebung"
        ]
       }
      ]

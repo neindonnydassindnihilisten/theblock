@@ -8,16 +8,17 @@
   ✔ N7 Spät gesehen: Start 15 m vor der Engstelle – 71 von 74 Engstellen, Start 15 m davor: 0 Berührungen, Kern 0, 0-mal steht einer im Bogen davor
   ✔ N8 Sanft: wer nachgibt, bremst komfortabel – 61 Engstellen, Start 40 m davor: stärkste Verzögerung 3.25 m/s²; am nächsten an der Grenze (höchstens 3.5 oder der andere + 0.5): Richtung 148 12/4.4 m, Wagen 2: 3.25 m/s², der andere 2.57 · 59-mal bremst einer stärker als ohne Regel (Fall nicht leer)
   ✔ N9 Anfahren aus dem Stand neben einem langen Wagen – 97 Fälle (langer Wagen mit 3 m/s, 12 m vor der Engstelle; der andere steht 1/3/5 m hinter dessen Nase): 0 Berührungen, Kern 0 · ohne Regel 14 Fälle mit Berührung
-  ✔ N10 Gleiche Lage: genau einer gibt nach – 9 Fälle gleicher Lage (5 m vor der Engstelle, gleich lang): 0-mal nicht genau der Zweite
+  ✔ N10 Gleiche Lage: genau einer gibt nach – 9 Fälle gleicher Lage (5 m vor der Engstelle, gleich lang), 3 mit Nr. 1 0.5 m hinten: 0-mal nicht genau der Zweite
   ✔ N11 Langer Wagen steht in der Engstelle – 65 Fälle: 0 Berührungen, Kern 0 · ohne Regel 62 Fälle mit Berührung
   ✔ N12 Spurwechsel neben einen langen Wagen – 36 Fälle, 36-mal hat der kurze Wagen die Spur gewechselt (mindestens die Hälfte): 0 Berührungen, Kern 0 · ohne Regel 0 Fälle mit Berührung
   ✔ N13 Bus (Kern-Wagen) statt Sattelzug – 18 Fälle wie N1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 12 mit Berührung
-Gegenproben (22), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ N14 Beide stehen nebeneinander: einer fährt (Regel 8) – 48 Fälle (12/4,4 m, beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · Schritte mit Berührung 275 (ohne Regel 346, höchstens so viele)
+Gegenproben (28), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
   ✔ M1 Regel aus (keiner gibt nach) – rot: N1,N2,N7
   ✔ M2 der Vordere gibt nach statt des Hinteren – rot: N3
   ✔ M3 nur wer selbst lang ist, gibt nach – rot: N1,N2
   ✔ M4 nur wenn beide lang sind – rot: N1,N2
-  ✔ M5 Vorausschau 1 s statt 4 s – rot: N1,N8
+  ✔ M5 Vorausschau 1 s statt 4 s – rot: N8
   ✔ M7 Rand 1 m statt 0,12 m – rot: N4
   ✔ M8 ohne Rand – rot: N1,N2,N7
   ✔ M9 Grenze 12 m statt 6 m (Klasse gross 7,5 m nicht mehr dabei) – rot: N2
@@ -34,6 +35,12 @@ Gegenproben (22), unveränderter Kern im selben Modus: ROT: „“ (leer – ric
   ✔ M22 steht der Hintere, gibt der Vordere trotzdem nicht nach – rot: N11
   ✔ M23 der andere nur bremsend vorausgesagt – rot: N2,N7,N8
   ✔ M32 der Hintere schneller werdend statt gleich schnell – rot: N2,N8
+  ✔ M33 kein Lösen nach Regel 8 (beide warten für immer) – rot: N14
+  ✔ M34 Regel 8 ohne Geduld (fährt sofort) – rot: N11
+  ✔ M35 Gleichstand bis 1 m – rot: N10
+  ✔ M36 Warten nie gezählt – rot: N14
+  ✔ M37 Lage nach dem eigenen Schritt (wer zuerst fuhr, liegt vorn) – rot: N10
+  ✔ M38 gleich lang gewartet nur genau gleich – rot: N14
   ✔ M30 Bremsen des anderen nicht gemerkt – rot: N8
-ERGEBNIS: 13 von 13 Prüfungen, Gegenproben 22 von 22 rot
+ERGEBNIS: 14 von 14 Prüfungen, Gegenproben 28 von 28 rot
 rc=0
