@@ -210,6 +210,8 @@ var R5_LANG;
     T.W.uhr.t += 9 * H; const w2 = WK(T); if (!w2 || Math.abs(w2.ruhe - 0.6) > 1e-9) f.push('Raucher im Entzug 2: Ruhe ' + (w2 && w2.ruhe)); }
   // die Sucht bleibt unverändert: Prüfsumme der Sucht gleich mit und ohne Nehmen
   { const a = welt(), b = welt(); step(a); step(b); for (const s of SORTEN) a.k.nimm(s); a.k.wirkung(); a.k.nuechtern(); step(a, 20); step(b, 20); if (JSON.stringify(a.su.zustand()) !== JSON.stringify(b.su.zustand())) f.push('Sucht verändert durchs Nehmen'); }
+  // nüchtern zählt das jüngste Stück jeder Sorte: [Ware 1] vor 30 Tagen, [Ware 2] vor 2 Tagen – nicht nüchtern; umgekehrt dasselbe
+  for (const [alt, neu] of [['w1', 'w2'], ['w2', 'w1']]) { const T = welt({ sucht: false }); step(T); T.k.nimm(alt); T.W.uhr.t += 28 * TAG; T.k.nimm(neu); T.W.uhr.t += 2 * TAG; if (T.k.nuechtern()) f.push('jüngstes Stück ' + neu + ' vor 2 Tagen, ' + alt + ' vor 30: nüchtern'); }
   // nüchtern ohne Sucht: nur die Ware zählt
   { const T = welt({ sucht: false }); step(T); if (!T.k.nuechtern()) f.push('nie genommen: nicht nüchtern'); T.k.nimm('w2'); if (T.k.nuechtern()) f.push('nach dem Stück nüchtern'); const w = WK(T); if (!gleichW(w, wSoll([{ sorte: 'w2', phase: 'rausch' }]))) f.push('ohne Sucht: ' + JSON.stringify(w)); }
   pruef('R6 Nüchternheit mit Sucht', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'Nichtraucher ohne Ware 1,15, mit Ware in 21 Tagen 1,0 (Grenze genau); Raucher 0,9 × Rausch; Ruhe die kleinere; Sucht unverändert');
@@ -230,6 +232,10 @@ var R5_LANG;
     const drei = T => { for (const d_ of [0, 1, 2]) { T.W.uhr.t = d_ * TAG + 10 * H; T.k.nimm('w7'); } };
     const e = (() => { const T = welt(); step(T); drei(T); step(T, 3); return T; })(), g = (() => { const T = welt({ regeln: { gew_tage: 4 } }); step(T); drei(T); step(T, 3); return T; })();
     if (!LG(e, 'w7').abhaengig || LG(g, 'w7').abhaengig) f.push('Fall: Schwelle wirkt nicht'); else if (JSON.stringify(e.k.zustand()) === JSON.stringify(g.k.zustand())) f.push('Prüfsumme sieht die Abhängigkeit nicht');
+    // jedes Feld des Zustands einzeln verändert (LA21 d): die Prüfsumme muss es sehen
+    { const z0 = JSON.stringify(e.k.zustand()), feld = (name, fn) => { const alt = JSON.stringify(e.k.zustand()); fn(e.k); if (JSON.stringify(e.k.zustand()) === alt) f.push('Prüfsumme sieht ' + name + ' nicht'); };
+      feld('die Abhängigkeit (Feld)', k => { k.abh.w7 = !k.abh.w7; }); feld('einen Tag der Gewöhnung', k => { k.tage.w7 = k.tage.w7.slice(1); }); feld('die letzte Zeit einer Sorte', k => { k.letzte.w3 = 5; });
+      for (const zf of Object.keys(e.k.z)) feld('den Zähler ' + zf, k => { k.z[zf] += 1; }); if (z0 === JSON.stringify(e.k.zustand())) f.push('Fall leer: nichts verändert'); }
     const T = welt(); step(T); const p = T.k.pruefe(); if (Object.values(p).some(v => v)) f.push('pruefe ' + JSON.stringify(p)); }
   pruef('R7 Ereignisse und Gleichlauf', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'ein Ereignis je Stück am Spieler (5 m, 60 s, Sorte), keines bei Ablehnung; Prüfsumme gleich und sieht Stück, Zeit, Abhängigkeit');
 }

@@ -419,5 +419,35 @@
     A.pakete.push('A10a');
     A.a10 = { su, W, zettel: () => text10(), meldung: () => m10 };
   }
+  // ---------- Paket A10b: Ware nehmen – Rausch, Absturz, Gewöhnung (Lauf 13, Auftrag 2026-11-29-0759-ausbau-a, Bauzettel docs/plan/bauzettel-sucht-ab.md Teil A10b) ----------
+  // Kern src/k3/rausch.js; Stücke aus der Tasche der Ware (A6), Wirkung mit der Sucht (A10a); Gewahrsam der Polizei II, am Steuer (imAuto), Fahrgast aus Mitfahren/Bahn/Taxi. Zettel und Knöpfe: Platzhalter.
+  if (A.a6 && window.K3 && window.K3.Rausch3) {
+    const RAK = window.K3.Rausch3, W = A.a6.W, wa = A.a6.wa, Q = p2 && p2.Q;
+    const ra = new RAK.Rausch({ ware: wa, sucht: A.a10 ? A.a10.su : null, gewahrsam: () => !!(Q && Q.gewahrsam), auto: () => typeof imAuto !== 'undefined' && !!imAuto,
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('rausch', 'folgen', ra); ra.verbinde(W);
+    const G10b = gruppe('Ausbau A10b (Probe): Ware nehmen'); let m10b = '';
+    const GRUND = { gewahrsam: 'im Gewahrsam', am_steuer: 'nicht am Steuer – erst aussteigen', unterwegs: 'als Fahrgast nicht (Bus, Bahn, Taxi)', unbekannt: 'unbekannte Sorte', keine_ware: 'davon hast du nichts in der Tasche (Hehler: A6)' };
+    const PH = { rausch: 'Rausch', absturz: 'Absturz' }, ZU = { ruhig: 'ruhig', verlangen: 'Verlangen', entzug: 'Entzug' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:380px;bottom:150px;display:none;max-width:320px;font-size:12px;white-space:pre-line'; zl.id = 'rauschzettel'; document.body.appendChild(zl);
+    const min = s => (s / 60).toFixed(1).replace('.', ',') + ' Spielmin.', zahl = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
+    const text10b = () => { const z = ['[Ware nehmen – Platzhalter]'], S = wa.R.sorten;
+      z.push('Sorte (A6): ' + S[A.a6.sorte()].name + ' · Tasche: ' + (Object.entries(wa.tasche).filter(e => e[1] > 0).map(e => S[e[0]].name + ' ' + e[1]).join(', ') || 'leer'));
+      for (const k of Object.keys(ra.R.sorten)) { const L = ra.lage(k), R = ra.R.sorten[k]; if (!L.phase && !L.abhaengig) continue;
+        z.push(S[k].name + ': ' + (L.phase ? PH[L.phase] + ' noch ' + min((L.phase === 'rausch' ? R.rausch_s : R.rausch_s + R.absturz_s) - L.seit_s) : 'vorbei') + (L.abhaengig ? ' · [abhängig] – ' + ZU[L.zustand] : '')); }
+      const w = ra.wirkung(); z.push('Wirkung (noch ohne Folgen im Spiel): Tempo ' + zahl(w.tempo) + ', Puste ' + zahl(w.puste) + ', Schlag ' + zahl(w.schlag) + ', Schaden ' + zahl(w.schaden_ein) + ', Heilung ' + zahl(w.heilung) + ', Ruhe ' + zahl(w.ruhe));
+      z.push(ra.nuechtern() ? (A.a10 && A.a10.su.lage().stufe === 'nichtraucher' ? '[ganz nüchtern] – Vorteil der Puste gilt' : '21 Tage ohne Ware – [ganz nüchtern] erst als [Nichtraucher]') : 'in den letzten 21 Tagen Ware genommen – kein Vorteil der Nüchternheit');
+      if (m10b) z.push(m10b); return z.join('\n'); };
+    const zeichne10b = () => { zl.style.display = 'block'; zl.textContent = text10b(); };
+    G10b.knopf('Ein Stück nehmen (Sorte wie bei A6)', () => { const k = A.a6.sorte(), r = ra.nimm(k); m10b = 'Nehmen ' + wa.R.sorten[k].name + ': ' + (r.ok ? 'genommen (noch ' + r.rest + ' in der Tasche)' + (ra.lage(k).abhaengig ? ' – du bist davon [abhängig]' : '') : GRUND[r.grund] || r.grund); zeichne10b(); });
+    G10b.knopf('Je Sorte 1 Stück in die Tasche (Entwickler)', () => { let n = 0; for (const k of Object.keys(wa.R.sorten)) n += wa.einlege(k, 1); m10b = n + ' Stück in die Tasche gelegt (Entwickler, höchstens 30)'; zeichne10b(); });
+    G10b.knopf('30 Spielminuten vorspulen (Ware nehmen)', () => { W.uhr.t += 1800; m10b = '30 Spielminuten vorgespult'; zeichne10b(); });
+    G10b.knopf('1 Spieltag vorspulen (Ware nehmen)', () => { W.uhr.t += 86400; m10b = '1 Spieltag vorgespult'; zeichne10b(); });
+    G10b.knopf('21 Spieltage vorspulen (Ware nehmen, Entwickler)', () => { W.uhr.t += 21 * 86400; m10b = '21 Spieltage vorgespult'; zeichne10b(); });
+    setInterval(zeichne10b, 250); window.__ausbauA10bZeichne = zeichne10b;
+    A.pakete.push('A10b');
+    A.a10b = { ra, W, zettel: () => text10b(), meldung: () => m10b };
+  }
   window.__ausbauA = () => A;
 })();

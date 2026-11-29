@@ -444,6 +444,27 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         else if (!/angezündet \(noch 18 Kippen\)/.test(r.rauch || '') || r.l0 !== 'ruhig' || r.l4 !== 'entzug1' || r.l22 !== 'nichtraucher') f.push('A10a Rauchen und Stufen: ' + JSON.stringify(r));
         else if (r.ids !== 1 || !/\[Nichtraucher\]/.test(r.zettel || '') || !/Puste 1,15/.test(r.zettel || '') || !/noch \[Nichtraucher\]/.test(r.rueck || '') || r.rueck_stufe !== 'nichtraucher') f.push('A10a Zettel und Rückfall: ' + JSON.stringify(r));
         else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A10a Prüfung Geld/Sucht: ' + JSON.stringify(r)); } }
+    // ================= Lauf 13: Paket A10b Ware nehmen – über die Knöpfe: am Hehler des Sprungpunkts je Sorte ein Stück, [Ware 7] an 3 Spieltagen (abhängig), Entzug, 21 Tage (frei, ganz nüchtern) =================
+    const da10b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da10b || !da10b.includes('A10b')) f.push('Ausbau A10b fehlt in der Seite (window.__ausbauA, Paket A10b)');
+    else { const n10b = 'Test: A10b – Ware nehmen: Rausch, Absturz, Gewöhnung', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n10b);
+      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n10b);
+      else { const r = await p.evaluate(([i, kFuell, kNimm, kTag, k21]) => { const A = window.__ausbauA(), ra = A.a10b.ra, wa = A.a6.wa, W = A.a10b.W, g = window.__geld().g, aus = {};
+          __sprung(i); __schritt(0.05, 30); const h = wa.hehler_hier(); aus.hier = h && h.id; aus.text = !!h && D.orte[i].soll.includes('(' + h.id + ', ');
+          // Einrichten: Tasche leer (die Abschnitte davor haben gekauft), dann über den Knopf je Sorte ein Stück
+          for (const k in wa.tasche) wa.tasche[k] = 0; eval(kFuell); aus.fuell = A.a10b.meldung(); aus.tasche = wa.in_tasche();
+          A.a6.sorte('w7'); eval(kNimm); aus.nimm = A.a10b.meldung(); __schritt(0.05, 2); aus.phase = ra.lage('w7').phase; window.__ausbauA10bZeichne(); const z0 = document.getElementById('rauschzettel'); aus.zettel0 = z0 && z0.style.display === 'block' ? z0.textContent : null; aus.ids = document.querySelectorAll('#rauschzettel').length;
+          for (let n = 0; n < 2; n++) { eval(kTag); __schritt(0.05, 2); wa.einlege('w7', 1); eval(kNimm); } aus.nimm3 = A.a10b.meldung(); aus.abh = ra.lage('w7').abhaengig;
+          eval(kTag); __schritt(0.05, 2); aus.entzug = ra.lage('w7').zustand; aus.ruhe = ra.wirkung().ruhe;
+          eval(k21); __schritt(0.05, 2); aus.frei = ra.lage('w7').abhaengig; window.__ausbauA10bZeichne(); aus.zettel = document.getElementById('rauschzettel').textContent; aus.stufe = A.a10 ? A.a10.su.lage().stufe : null;
+          aus.geld = g.pruefe(); aus.pruefe = ra.pruefe(); return aus; },
+          [pl[0], knopf('Je Sorte 1 Stück in die Tasche (Entwickler)'), knopf('Ein Stück nehmen (Sorte wie bei A6)'), knopf('1 Spieltag vorspulen (Ware nehmen)'), knopf('21 Spieltage vorspulen (Ware nehmen, Entwickler)')]);
+        console.log('A10b:', JSON.stringify(Object.assign({}, r, { zettel0: (r.zettel0 || '').slice(0, 300), zettel: (r.zettel || '').slice(0, 300) })));
+        if (!r.hier || !r.text) f.push('A10b: Sprungpunkt steht nicht am genannten Hehler ' + JSON.stringify(r));
+        else if (r.tasche !== 9 || !/9 Stück in die Tasche/.test(r.fuell || '') || !/genommen \(noch 0 in der Tasche\)/.test(r.nimm || '') || r.phase !== 'rausch' || r.ids !== 1 || !/\[Ware 7\]: Rausch noch/.test(r.zettel0 || '')) f.push('A10b Nehmen: ' + JSON.stringify(r));
+        else if (!r.abh || !/\[abhängig\]/.test(r.nimm3 || '') || r.entzug !== 'entzug' || !(r.ruhe <= 0.6)) f.push('A10b Gewöhnung und Entzug: ' + JSON.stringify(r));
+        else if (r.frei || r.stufe !== 'nichtraucher' || !/\[ganz nüchtern\]/.test(r.zettel || '') || !/Puste 1,15/.test(r.zettel || '')) f.push('A10b frei und ganz nüchtern: ' + JSON.stringify(r));
+        else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A10b Prüfung Geld/Rausch: ' + JSON.stringify(r)); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
