@@ -27332,6 +27332,22 @@
      "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, 19 Befunde als Fehler behandelt."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0647-ausbau-b",
+   "zeit": "2026-11-29 06:47",
+   "eingetragen": "29.11.2026, 06:47",
+   "system": "wirtschaft",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 9 (Fortsetzung nach B7; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11.). Dieser Abschnitt baut B8 Autohändler, Garage, Tuning.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung von 2026-11-29-0533-ausbau-b. Neuer Kern src/k3/autohaendler.js (Händler, eigene Autos bis 12, Holen und Reparieren gegen Anteil, Tuning in Stufen als Werte am Wagen); autoklau.js und schaden.js (Spur B) nur an markierten Stellen; gesamt.js und welt3.py nur an markierten Stellen (AUSBAU-B). Geld nur über geld.js. Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert; Namen und Aussehen nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
