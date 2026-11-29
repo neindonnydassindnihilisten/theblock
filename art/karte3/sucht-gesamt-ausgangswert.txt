@@ -1,0 +1,6 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Sucht (vor Paket A10a):
+✗ GS1 Sucht in der Gesamtwelt
+✗ GS2 Gewahrsam der Polizei II
+✗ GS3 im eigenen Auto und als Fahrgast
+✗ GS4 Gleichlauf und unberührt
+ERGEBNIS: 0 von 4 Prüfungen

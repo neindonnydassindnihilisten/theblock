@@ -158,6 +158,14 @@
         unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });
       W.melde_an('telefon', 'folgen', T.Tf); T.Tf.verbinde(W);
     }
+    // Paket A10a (29.11.2026, Auftrag 2026-11-29-0602-ausbau-a): Sucht – Rauchen, Entzug, Nüchternheit; Kippen aus Läden der Wirtschaft, Gewahrsam aus Polizei II; im eigenen Auto erlaubt
+    if (T.Wi && M.SU && hat('sucht')) {
+      T.Su = new M.SU.Sucht({ wirtschaft: T.Wi, geld: G,
+        betriebe: T.Be || null, laeden: D.k3w,
+        gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam),
+        unterwegs: () => Boolean((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });
+      W.melde_an('sucht', 'folgen', T.Su); T.Su.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

@@ -1,0 +1,11 @@
+✔ GS1 Sucht in der Gesamtwelt
+✔ GS2 Gewahrsam der Polizei II
+✔ GS3 im eigenen Auto und als Fahrgast
+✔ GS4 Gleichlauf und unberührt
+  rot GS1 Sucht meldet sich nicht an – 3 von 4 (rot: GS1)
+  rot GS1 eigene Wirtschaft statt der Welt – 3 von 4 (rot: GS4)
+  rot GS1 Türen der Läden fehlen – 3 von 4 (rot: GS1)
+  rot GS2 Gewahrsam nicht verbunden – 3 von 4 (rot: GS2)
+  rot GS3 Fahrgast zählt nicht – 3 von 4 (rot: GS3)
+  rot GS3 eigenes Auto zählt als Fahrgast – 3 von 4 (rot: GS3)
+ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 6 von 6
