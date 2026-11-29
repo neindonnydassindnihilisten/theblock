@@ -1,0 +1,7 @@
+Datei: der-block-karte3-probe-b.html
+  Markt, Knopf Zusammenstoß: 2 Läufer reagieren (1 ruft Polizei, 1 gafft), Kästchen gezeichnet 2
+  im Auto true, bis 78 km/h, Kasten 0.9 m von der Figur; Taste G: 1× gehupt, als Ereignis des Spielers 1
+  Sprungpunkt Ampel am Bahnhof vorhanden
+B4 WELT: ok
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B4): rot – richtig: Kern Verkehr ↔ Leute fehlt · Probe Leute und Autos fehlt · kein System „verkehrsleute“ in „folgen“

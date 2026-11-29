@@ -1,13 +1,15 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-28T23:18:17+01:00",
- "herzschlag": "2026-11-29T00:44:32+01:00",
+ "herzschlag": "2026-11-29T01:07:40+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
- "paket": "B4: Behebung zweiter Prüfer (22 Befunde) – Kern Fassung 2, Prüfung 15/15, Gegenproben (83) laufen; danach Probe-Ladetest, Pflichtprüfungen, Abschluss B4, dann B5",
+ "paket": "B4 fertig und geprüft (Lauf 6); nächstes: B5 Polizei als Autos im Verkehr",
  "erledigt": [
   "B1",
   "B2",
-  "B3 (G7 Taxi offen, W27)"
+  "B3 (G7 Taxi vorbestehend, W27)",
+  "B4"
  ],
- "notiz": "Spur B Lauf 6 (seit 2026-11-28T23:18:17+01:00, Opus 5.5): übernimmt B3 von Lauf 5 (Lauf 5 endete vorzeitig, Herzschlag 19:05, letzter Commit 19:19 B3 Behebung zweiter Prüfer). Spur B Lauf 5 (seit 2026-11-28T16:18:55+01:00, Opus 5.5): übernimmt B1e von Lauf 4 (Lauf 4 endete vorzeitig, Herzschlag 14:07). Spur B Lauf 4 (seit 2026-11-28T13:34, Opus 5.5): übernimmt B1c/B1d von Lauf 3 (Lauf 3 endete vorzeitig, Herzschlag 02:47). Spur B Lauf 3 (seit 28.11., 01:48): B1c – Freigabe G13 genau (konflikt13), Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens, Lage je Schritt einmal gerechnet. B1d – Parkverbot an 72 von 6 972 Plätzen (Klasse Plaetze, parkverbot()). Bauzettel Fassung 2. Nächster Schritt: Gegenproben lesen, Probe bauen, Ladetest, zweiter Prüfer, Kurzstand."
+ "notiz": "Spur B Lauf 6 (28.11., 23:18 – 29.11., 01:1x, Opus 5.5): B3 abgeschlossen (G7 gemessen, W27), B4 Passanten reagieren auf Autos und Unfälle gebaut, zweiter Prüfer (22 Befunde) behoben, Gegenproben 83/83, Ladetest ok. Spur B Lauf 6 (seit 2026-11-28T23:18:17+01:00, Opus 5.5): übernimmt B3 von Lauf 5 (Lauf 5 endete vorzeitig, Herzschlag 19:05, letzter Commit 19:19 B3 Behebung zweiter Prüfer). Spur B Lauf 5 (seit 2026-11-28T16:18:55+01:00, Opus 5.5): übernimmt B1e von Lauf 4 (Lauf 4 endete vorzeitig, Herzschlag 14:07). Spur B Lauf 4 (seit 2026-11-28T13:34, Opus 5.5): übernimmt B1c/B1d von Lauf 3 (Lauf 3 endete vorzeitig, Herzschlag 02:47). Spur B Lauf 3 (seit 28.11., 01:48): B1c – Freigabe G13 genau (konflikt13), Vortritt für den länger Wartenden, G12 auf dem Weg des Wagens, Lage je Schritt einmal gerechnet. B1d – Parkverbot an 72 von 6 972 Plätzen (Klasse Plaetze, parkverbot()). Bauzettel Fassung 2. Nächster Schritt: Gegenproben lesen, Probe bauen, Ladetest, zweiter Prüfer, Kurzstand.",
+ "naechstes_paket": "B5 Polizei als Autos im Verkehr"
 }

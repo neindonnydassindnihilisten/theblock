@@ -1,0 +1,47 @@
+Bahnhof                 8 Uhr Saat 1: Soll 17.2 Ist 16.6 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 26 s
+Bahnhof                 8 Uhr Saat 2: Soll 17.2 Ist 16.6 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 37 s
+Bahnhof                14 Uhr Saat 1: Soll 15.8 Ist 15.2 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 18 s
+Bahnhof                14 Uhr Saat 2: Soll 15.8 Ist 15.2 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 21 s
+Bahnhof                22 Uhr Saat 1: Soll 15.0 Ist 14.4 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 23 s
+Bahnhof                22 Uhr Saat 2: Soll 15.0 Ist 14.4 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 28 s
+Markt (Altstadt)        8 Uhr Saat 1: Soll 12.6 Ist 11.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 6 s
+Markt (Altstadt)        8 Uhr Saat 2: Soll 12.6 Ist 11.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 2, über 2 min 0, längste Wartezeit 45 s
+Markt (Altstadt)       14 Uhr Saat 1: Soll 11.6 Ist 11.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Markt (Altstadt)       14 Uhr Saat 2: Soll 11.6 Ist 11.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 18 s
+Markt (Altstadt)       22 Uhr Saat 1: Soll 11.0 Ist 10.5 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 17 s
+Markt (Altstadt)       22 Uhr Saat 2: Soll 11.0 Ist 10.4 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 1, über 2 min 0, längste Wartezeit 45 s
+Platte Ost, Endstelle   8 Uhr Saat 1: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Platte Ost, Endstelle   8 Uhr Saat 2: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 19 s
+Platte Ost, Endstelle  14 Uhr Saat 1: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Platte Ost, Endstelle  14 Uhr Saat 2: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 19 s
+Platte Ost, Endstelle  22 Uhr Saat 1: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Platte Ost, Endstelle  22 Uhr Saat 2: Soll 5.0 Ist 3.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Meile                   8 Uhr Saat 1: Soll 21.0 Ist 20.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 15 s
+Meile                   8 Uhr Saat 2: Soll 21.0 Ist 20.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 18 s
+Meile                  14 Uhr Saat 1: Soll 21.0 Ist 20.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 15 s
+Meile                  14 Uhr Saat 2: Soll 21.0 Ist 20.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 18 s
+Meile                  22 Uhr Saat 1: Soll 20.0 Ist 19.1 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 13 s
+Meile                  22 Uhr Saat 2: Soll 20.0 Ist 19.1 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 15 s
+Nordvorstadt            8 Uhr Saat 1: Soll 21.0 Ist 20.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 16 s
+Nordvorstadt            8 Uhr Saat 2: Soll 21.0 Ist 19.7 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 21 s
+Nordvorstadt           14 Uhr Saat 1: Soll 19.0 Ist 18.1 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 18 s
+Nordvorstadt           14 Uhr Saat 2: Soll 19.0 Ist 17.9 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 17 s
+Nordvorstadt           22 Uhr Saat 1: Soll 18.0 Ist 17.2 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 19 s
+Nordvorstadt           22 Uhr Saat 2: Soll 18.0 Ist 17.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 21 s
+Gewerbe                 8 Uhr Saat 1: Soll 14.2 Ist 13.5 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 10 s
+Gewerbe                 8 Uhr Saat 2: Soll 14.2 Ist 13.4 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 23 s
+Gewerbe                14 Uhr Saat 1: Soll 12.8 Ist 12.1 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 11 s
+Gewerbe                14 Uhr Saat 2: Soll 12.8 Ist 12.0 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 13 s
+Gewerbe                22 Uhr Saat 1: Soll 12.0 Ist 11.4 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 20 s
+Gewerbe                22 Uhr Saat 2: Soll 12.0 Ist 11.3 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 19 s
+Fahrt Nordwest-Chaussee → Kaistraße, Saat 1: Soll 8.3 Ist 7.1, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0
+Fahrt Nordwest-Chaussee → Kaistraße, Saat 2: Soll 8.3 Ist 7.1, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0
+
+38 Läufe zu 10 min in 34 s. Summe: {"zusammenstoss":0,"streift_geparkt":0,"im_bild_erzeugt":0,"im_bild_weg":0,"im_bild_eingeparkt":0,"lang":0,"laeufe":38,"rot_gefahren":0,"harte_bremsung":0,"ueber45":3}
+ok     Zusammenstöße 0 (Rechtecke in der Welt)
+ok     kein fahrendes Auto streift ein geparktes
+ok     im Bild erzeugt 0 (selbst gemessen)
+ok     im Bild verschwunden 0
+ok     kein Auto wartet über 2 min
+ok     bei Rot in die Kreuzung 0
+ok     unmögliche Bremsung (über 9,5 m/s²) 0

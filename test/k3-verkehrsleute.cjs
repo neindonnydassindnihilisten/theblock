@@ -398,19 +398,19 @@ if (will('R1')) {
   pruef(P_('R1'), !f.length, f.length ? f : [STAT.n_ev + ' Ereignisse, ' + STAT.n_wahr + '× wahrgenommen (' + STAT.ziel + ' als Ziel), keine Reaktion ohne Wahrnehmung, keine bei laufender Reaktion oder Meldung']);
 }
 // ================= R2 Anteile =================
-// dazu Einzelversuche (Fassung 2, Gegenproben R09, R10, R12, R26–R28 blieben grün): je Art 300 Läufer, das Ereignis 1 m neben ihm (rundum gesehen), gezählt nur seine Reaktion – als Ziel (hupen, beinahe) oder als Sehender
+// dazu Einzelversuche (Fassung 2, Gegenproben R09, R10, R12, R26–R28 blieben grün): je Art 300 Läufer (Unfall 800, angefahren 2000), das Ereignis 1 m neben ihm (rundum gesehen), gezählt nur seine Reaktion – als Ziel (hupen, beinahe) oder als Sehender
 if (will('R2')) {
   const T = weltG({ saat: 25, leute: 4 }), { W, F, N } = T; W.laufe_echt(10); let jetzt = null; { const o = T.VL.reagiere.bind(T.VL); T.VL.reagiere = e => { if (e.von === 'pruefung') jetzt = new Map(F.leute.map(m => [m.nr, F.lage(m)])); o(e); }; }
   const opfer_weit = () => F.leute.find(x => !N.r.has(x.nr));
-  for (const art of ['hupen', 'beinahe', 'sirene', 'raser', 'rempler', 'unfall', 'angefahren']) { let n = 0, versuch = 0;
-    while (n < 300 && versuch < 3000) { versuch++; const frei = F.leute.filter(m => !N.r.has(m.nr) && F.K[m.e][2] !== 'uebergang'); if (!frei.length) { W.laufe_echt(3); continue; }
+  for (const art of ['hupen', 'beinahe', 'sirene', 'raser', 'rempler', 'unfall', 'angefahren']) { let n = 0, versuch = 0; const soll_n = art === 'angefahren' ? 2000 : art === 'unfall' ? 800 : 300;   // angefahren 2000: helfen ×1 statt ×0,5 muss bei 4,5 σ auffallen (Gegenprobe R10; mit 800 blieb sie grün)
+    while (n < soll_n && versuch < 20000) { versuch++; const frei = F.leute.filter(m => !N.r.has(m.nr) && F.K[m.e][2] !== 'uebergang'); if (!frei.length) { W.laufe_echt(3); continue; }
       const m = frei[versuch % frei.length], q = F.lage(m), zl = art === 'hupen' || art === 'beinahe', op = art === 'angefahren' ? (frei.find(x => x !== m && Math.hypot(F.lage(x).x - q.x, F.lage(x).y - q.y) > 80) || null) : null;
       if (art === 'angefahren' && !op) { W.laufe_echt(1); continue; }
       jetzt = null; const nr = W.ereignisse.melde(art, { x: q.x + 1, y: q.y, dauer: 30, von: 'pruefung', daten: zl ? { ziel: m.nr } : op ? { opfer: op.nr } : {} }); W.schritt();
       if (!jetzt || !jetzt.has(m.nr) || !F.leute.includes(m)) continue; const w = wahr(N, jetzt.get(m.nr), q.x + 1, q.y, art, W.uhr.stunde); if (!w.sah && !w.hoerte) continue; n++;   // 1 m daneben kann eine Wand sein: dann nur gehört
       const r = N.r.get(m.nr), ist = r && r.ev === nr ? r.zeige : null, pr = N.profil(m), rolle = zl ? 'ziel' : w.sah ? 'sah' : 'hoerte', gw = gewichte(art, rolle, pr, false), g = 'einzel:' + art + '/' + rolle;
       zaehle(g, gw, ist); zaehle(g + '/J' + band(pr.jaehzorn), gw, ist); zaehle(g + '/A' + band(pr.angst), gw, ist); zaehle(g + '/G' + band(pr.gesetz), gw, ist); zaehle(g + '/' + (pr.alter === 'alt' ? 'alt' : 'nicht alt'), gw, ist); }
-    if (n < 300) STAT.einzel_leer = (STAT.einzel_leer || []).concat([art + ' ' + n]); }
+    if (n < soll_n) STAT.einzel_leer = (STAT.einzel_leer || []).concat([art + ' ' + n]); }
 }
 if (will('R2')) {
   const f = [], t = [], keys = new Set([...Object.keys(STAT.erwart), ...Object.keys(STAT.ist)]);

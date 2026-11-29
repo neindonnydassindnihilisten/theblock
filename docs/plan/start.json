@@ -1,7 +1,7 @@
 {
- "system": "verkehr",
+ "system": "npc",
  "schritt": null,
- "zeit": "2026-11-28 16:20",
- "auftrag": "2026-11-28-1619-ausbau-b",
- "quellen_ok": true
+ "zeit": "2026-11-29 01:01",
+ "auftrag": "2026-11-28-2325-ausbau-b",
+ "quellen_ok": false
 }

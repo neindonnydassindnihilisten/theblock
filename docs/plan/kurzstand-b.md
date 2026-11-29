@@ -1,16 +1,16 @@
 # Kurzstand Spur B „Verkehr und Autos“ (Ausbau-Läufe 27.–29.11.2026)
 
-Fassung 3, 29.11.2026, 01:0x (Lauf 6, Opus 5.5). Zweig `claude/ausbau-verkehr`. Anweisung: `docs/plan/ausbau-lauf-b.md`, Plan: `docs/plan/ausbau-1127.md` (Nachtrag 5: Ende **29.11.2026, 21:30**, Zusammenführen 22:00, nur Spuren A und B, ohne Pausen – jeder Lauf startet am Ende den nächsten: `fire_trigger` mit `trig_01Fs4UUx9R6udSeEb2r4rV5e`, erst nach Sperre frei und Hochladen).
+Fassung 3, 29.11.2026, 01:1x (Lauf 6, Opus 5.5; Lauf 6 endet hier nach B4 und startet Lauf 7 für B5). Zweig `claude/ausbau-verkehr`. Anweisung: `docs/plan/ausbau-lauf-b.md`, Plan: `docs/plan/ausbau-1127.md` (Nachtrag 5: Ende **29.11.2026, 21:30**, Zusammenführen 22:00, nur Spuren A und B, ohne Pausen – jeder Lauf startet am Ende den nächsten: `fire_trigger` mit `trig_01Fs4UUx9R6udSeEb2r4rV5e`, erst nach Sperre frei und Hochladen).
 
 ## 1. Stand
 - **B1 Befunde Verkehr** (B1a–B1e) ✔ – `test/k3-verkehr-b1.cjs` (V1–V15), Gegenproben voll 29/33 (C10–C12, D27 grün, siehe Lauf 5), zweiter Prüfer behandelt.
 - **B2 Wagentypen** ✔ – `src/k3/wagentypen.js`, `test/k3-wagentypen.cjs` 6/6, Gegenproben 29/31 (T08, T20 grün), zweiter Prüfer (B1e/B2) behandelt.
 - **B3 Verkehrsdynamik** ✔ – markierte Stellen in `verkehr.js` (Vorbeifahren, Einsatz, Fahrstile, Pulk), `test/k3-dynamik.cjs` D1–D13 13/13, Gegenproben 69/69, zweiter Prüfer (21 Befunde) behoben (Lauf 5). Lauf 6: G7 Taxi in `k3-gesamt` gemessen und als vorbestehend belegt (W27, LB10).
-- **B4 Passanten reagieren auf Autos und Unfälle** ✔ (Lauf 6) – neuer Kern `src/k3/verkehrsleute.js` (npc.js unverändert, W28), Prüfung `test/k3-verkehrsleute.cjs` L1–L8, R1–R7 (15/15), Gegenproben `test/k3-verkehrsleute-mutationen.cjs` (83; Stand siehe `art/karte3/ausbau-b/b4-test.txt`), Ladetest `test/k3-verkehrsleute-welt.cjs` ok, Gegenprobe an der Gamedesign-Probe rot, zweiter Prüfer (22 Befunde) behoben (`b4-zweiter-pruefer.md`, Abschnitt Behebung). Bauzettel `bauzettel-verkehrsleute-ab.md` Fassung 2.
+- **B4 Passanten reagieren auf Autos und Unfälle** ✔ (Lauf 6) – neuer Kern `src/k3/verkehrsleute.js` (npc.js unverändert, W28), Prüfung `test/k3-verkehrsleute.cjs` L1–L8, R1–R7 (15/15), Gegenproben `test/k3-verkehrsleute-mutationen.cjs` 83 von 83 rot (`art/karte3/ausbau-b/b4-test.txt`), Ladetest `test/k3-verkehrsleute-welt.cjs` ok, Gegenprobe an der Gamedesign-Probe rot, zweiter Prüfer (22 Befunde) behoben (`b4-zweiter-pruefer.md`, Abschnitt Behebung). Bauzettel `bauzettel-verkehrsleute-ab.md` Fassung 2.
 - **Spur A kann B1–B4 hereinholen** (Jobs am Steuer). Danach: **B5 Polizei als Autos im Verkehr** (nutzt `a.einsatz` aus B3b → Sirene und Ausweichen aus B4; hört `unfall_meldung`), B6 Autos klauen, B7 Schaden/Unfälle/Werkstatt (hört `unfall`, `rempler`, `angefahren`), B8 Händler/Garage/Tuning, B9 Straßenrennen.
 
 ## 2. Pflichtprüfungen (nach jeder Änderung an `verkehr.js` oder `gesamt.js`; `sh test/k3-pflicht-b.sh <stand>`, ~5 min)
-| Prüfung | letzter Stand (b4, 29.11., 00:0x) |
+| Prüfung | letzter Stand (b4b, 29.11., 01:0x, nach B4 Fassung 2) |
 |---|---|
 | `k3-verkehr` (Belastungsprobe 600 Autos) | Rückgabewert 1 wie seit Beginn (keine Messlatte) |
 | `k3-blase`, `k3-fuss`, `k3-lieferwagen`, `k3-strassenbahn` | ok / 10/10 |
@@ -38,6 +38,7 @@ Vergleichsstand der Spur: `test/k3-stand-b.json` (Prüfsummen von verkehr.js, ta
 - Lehren `docs/plan/lehren-b.md` LB1–LB12 (neu in Lauf 6: LB10 Grenze an zwei Saaten misst Glück; LB11 Wahrnehmung im Augenblick des Kerns messen; LB12 Verhalten statt Anzeige messen).
 
 ## 6. Offen, Fragen an den Projektinhaber
+- **Abnahme** (01:1x): Anforderungen des Auftrags 6 von 6 erfüllt; rot bleiben (nicht von der Spur lösbar): Quellen-Check „npc“ (s. u.), Entscheidungsliste „heute“ (macht das Zusammenführen), Uhrzeiten F25 (die Stopp-Zeit 21:30 steht als künftige Uhrzeit in ausbau-1127.md, ausbau-lauf-b.md, kurzstand-b.md), Lesenachweis für typen.md, bevoelkerung.md, gta2-studie.md, vorbilder.md (in Lauf 6 nicht gelesen – für B4 nicht gebraucht).
 - **Quellen-Check „npc“** meldet `gamedesign-1125.md` seit dem letzten Abgleich geändert; gelesen in Lauf 6, aber den Abgleich-Stempel (`quellencheck.py npc --abgeglichen`) durfte der Lauf nicht setzen (Werkzeug-Sperre) – bitte bestätigen.
 - **G7 Taxi** (W27): Zentrale nach Zeit statt Länge wählen, Anfahrt bis 300 m oder Soll 120 s?
 - **B4:** Polizei kommt nach einem Unfall erst mit B5; Hupen ist häufiger als nach StVO § 16 erlaubt (wie GTA) – passt das? Gewichte für Helfen/Gaffen ohne Quelle (Spielzahlen, W30). Sätze beim Schimpfen sind Platzhalter.

@@ -26720,9 +26720,146 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-28-1619-ausbau-b. B4 als Ereignisse an npc.js über dessen Schnittstelle; Änderungen dort nur markiert (AUSBAU-B) und mit neu gelaufenen Prüfungen. Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
    "status": "offen",
-   "anforderungen": [],
-   "gelesen": {},
-   "vorab": {}
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B3 abschließen: G7 Taxi in k3-gesamt untersuchen, ohne Prüfer zu lockern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/g7-taxi-saaten.txt",
+       "enthaelt": [
+        "über 90 s: 3 von 20",
+        "über 90 s: 2 von 20"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-b.md",
+       "enthaelt": [
+        "W27 – G7 Taxi"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B4 Bauzettel mit Verbindungsplan, Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-verkehrsleute-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B4 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b4-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 15"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b4-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 83 von 83 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B4 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b4-welt.txt",
+       "enthaelt": [
+        "B4 WELT: ok",
+        "Gegenprobe (ohne B4): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "B4 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b4-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 3",
+        "## 8. Nächstes Paket"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Ausweichen vor dem Auto des Spielers:** Schritt zur Seite (bis 1 m neben der Gehweglinie) mit höchstem Rang, nur wenn der Wagen in höchstens 1,5 s auf 2,5 m herankommt",
+     "regel": "Ganz gelesen (Abschnitte 1–4, Wahlen Lauf 1–17). Für B4: Wahrnehmung, Gewichte, Rang und Panik wie NPC I (Lauf 5), Melder nicht stören (Lauf 7); das Ausweichen bleibt bei NPC I, B4 setzt danach an (Schimpfen nach dem Ausweichen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Fußgänger ↔ Verkehr | Gefahr | Ereignisse | springt zur Seite bei Hupen, gafft beim Unfall, flieht bei Vollgas auf dem Gehweg |",
+     "regel": "Abschnitte 1 (GTA-Vorbilder, Liste der schockierenden Ereignisse), 4 (Verbindungskarte) und 5 (Verkehr meldet und hört Ereignisse) gelesen, nicht das ganze Doc. Für B4: Arten hupen, sirene, raser, beinahe, unfall, angefahren; Reichweiten ohne Quelle (Wahl W31)."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "Reaktionen auf „zu nah\", „Waffe gezogen\", „Auto angefahren\"; Temperament je Figur; Zeugen melden Verbrechen",
+     "regel": "Ganz gelesen. Für B4: Reaktion nach Typ und Temperament, Ereignis-Kanal (Art, Ort, Stärke, Reichweite)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Ausweichen: Schritt zur Seite oder Hechtsprung vor Autos.",
+     "regel": "Abschnitte 7.2, 11 und 12 gelesen. Für B4: Rang über Schwere, Rückkehr zum Alltag, „fast überfahren“ als Ereignis, Gewichte je Profil (Angst, Jähzorn, Gesetzestreue)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Ganz gelesen; zweiter Prüfer B4 mit den Fragen 1–3 und eigenen Fehlervarianten (22 Befunde, alle behandelt)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Nur nach Unfall, Hupen, Gaffen, Beinahe-Unfall durchsucht (nicht ganz gelesen). Für B4: Unfall als Szene gehört zu B7/C6; „Knapp!“ beim Beinahe-Unfall war im alten Spiel eine Anzeige beim Fahren, nicht eine Reaktion der Leute."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Spurnetz Karte 3 (D.k3v.netz der Probe-Spieldatei der Spur: Richtungen mit Tempo – 706 mit 30 km/h, 478 mit 50, 8 mit 70 –, Spuren, Bordsteinplätze), Läufer und Übergänge (D.k3f), NPC-Daten (Wände, Profile nach Gruppen der Belegung), Polizei-Daten (162 Zellen, Wache). Bedeutung aus Code gelesen (verkehr.js, fuss.js, npc.js, polizei.js), nicht aus Namen.",
+    "f2": "Annahmen A1–A7 im Bauzettel B4 (NPC I hört nur eigene Arten, Polizei nur Verbrechen, starte() mit fremder Art nur mit Dauer, Läufer auf der Fahrbahn in fussHindernisse, Spieler in hindernisse, Wagen des Motors x/z/b/L/B/fz, Melder bleiben bei anderen Reaktionen stehen) – alle im Code gelesen, Ergebnis je Zeile im Bauzettel.",
+    "f3": "Ursache: Passanten kannten bisher nur das Spieler-Auto (Ausweichen in NPC I) und Verbrechen; Verkehrs-Anlässe fehlten als Ereignisse. Gleicher Grund wie verbindungen.md 5 Punkt 5 („Verkehr meldet und hört Ereignisse“) – offen seit 11.11. Gehört in einen eigenen Kern auf der Schnittstelle, nicht in die Welt.",
+    "f4": "Gemessen mit test/k3-verkehrsleute.cjs (vor dem Kern geschrieben; Ausgangswert 0 von 15: Kern fehlt), Gegenproben test/k3-verkehrsleute-mutationen.cjs (83), Ladetest test/k3-verkehrsleute-welt.cjs; dazu die Pflichtprüfungen (b4, b4b).",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Leute reagieren auf dein Auto (Markt)“, „… Unfall am Markt (Knopf)“, „… Hupen an der Ampel (Bahnhof)“ – Kästchen über den Köpfen und Zettel; vorher reagierte niemand. Der Projektinhaber sieht es in dist/der-block-karte3-probe-b.html (hier ohne Grafikkarte nur Ladetest und Bildschirmfoto).",
+    "f6": "Kleinster Schritt: erst nur der Bauzettel und die Prüfung (eigene Commits), dann der Kern; nicht angefasst: npc.js, fuss.js, polizei.js, fahren.js, verkehr.js (in B4), Motor, Hauptspieldatei (byte-gleich 3af4500c), alt/."
+   }
   }
  ]
 }
