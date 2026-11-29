@@ -1,0 +1,13 @@
+# Ausgangswert B1h (Lauf 13, 29.11.2026, 21:17): N5 und V8 am heutigen Stand (verkehr.js wie bb1cd21, B1g an)
+
+## node test/k3-nebenspur.cjs --ohne-gegenproben --nur N5
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) – Teil-Lauf N5 ===
+  ✗ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 45776-mal · saat 301: längstes Stehen 44.9 s (ohne Regel 37.8), 13 Berührungen (ohne Regel 41), Kern derselben Richtung 13 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 817 / 829 (99 %) · saat 302: längstes Stehen 44.9 s (ohne Regel 40.9), 0 Berührungen (ohne Regel 36), Kern derselben Richtung 0 (ohne Regel 36; Gegenrichtung 7, sonst 0 – nicht Teil von B1f, Befund B1g), durch 842 / 863 (98 %) · saat 303: längstes Stehen 44.9 s (ohne Regel 37.5), 41 Berührungen (ohne Regel 64), Kern derselben Richtung 40 (ohne Regel 64; Gegenrichtung 9, sonst 0 – nicht Teil von B1f, Befund B1g), durch 801 / 851 (94 %)
+ERGEBNIS: 0 von 1 Prüfungen (Teil-Lauf, ohne Gegenproben)
+RC 1
+
+## node test/k3-verkehr-b1.cjs --ohne-gegenproben --nur V8
+=== Prüfung Befunde Verkehr B1 (test/k3-verkehr-b1.cjs) – Teil-Lauf V8 ===
+  ✗ V8 Linksabbieger und Heck langer Wagen – 3 von 3802 Szenen mit Zusammenstoß (eigene Kästen): 18.1 m normal 1/395, 18.1 m langsam 1/395, 18.1 m weg 1/395 – z. B. 18.1 m normal, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m; 18.1 m langsam, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 20 m; 18.1 m weg, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m | 37 Szenen, in denen ein Wagen nach 45 s nicht durch ist: 12 m normal, Bogen 960 gegen 968, Anfahrt 0.5 m: X nach 45 s nicht durch; 12 m normal, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m langsam, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m halt, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch | 3802 Szenen an 94 von 3732 Paaren, in 1784 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 3, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 37 | nicht gewertet: schwenkt über den Wartenden 442 (B1d), gegenseitige Sperre an der Gasse 61 (B3)
+ERGEBNIS: 0 von 1 Prüfungen (Teil-Lauf, ohne Gegenproben)
+RC 1

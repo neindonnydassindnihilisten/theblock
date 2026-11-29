@@ -28069,6 +28069,63 @@
     "f5": "Kein neues Bild: Sprungpunkte „Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)“ und „… neben der Nachbarspur am Knick (Wallring, behoben)“ in der neu gebauten Probe; der Projektinhaber sieht sie nach dem Zusammenführen.",
     "f6": "Kleinster Schritt: Befunde aufschreiben und melden, ohne verkehr.js zu ändern; der Projektinhaber entscheidet vor dem Zusammenführen (B1g so lassen, abschalten oder später beheben). Nicht angefasst: verkehr.js, fahren.js, Motor, Hauptspieldatei, Spurnetz, alt/."
    }
+  },
+  {
+   "id": "2026-11-29-2107-ausbau-b",
+   "zeit": "2026-11-29 21:07",
+   "eingetragen": "29.11.2026, 21:10",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 13 – Paket B1h (Projektinhaber 29.11.2026, 21:0x, zur Frage aus kurzstand-b.md Abschnitt 6 „B1g macht zwei ältere Prüfungen rot“ – k3-nebenspur N5: Berührungen derselben Richtung mit B1g 13 / 0 / 40, ohne 0, längstes Stehen 44,9 s statt 0 s; k3-verkehr-b1 V8: mit B1g 3 Zusammenstöße und 37 Szenen „nach 45 s nicht durch“, ohne 0 / 0 –, Auswahl „Jetzt als B1h beheben (Vorschlag)“: „Es gibt keinen festen Stopp mehr, also behebt B das vor dem Zusammenführen: Prüfung ist schon da, dann der Kern, alle Pflichtprüfungen und der zweite Prüfer.“). Dazu zur Frage (a) „Ausnahmen vom Vorrang des Gegenverkehrs“: „So lassen (Vorschlag)“ – ist der lange Wagen schon im Knick, fährt er durch; nach langem Warten drängt er, wenn der Gegenverkehr dafür nur sanft bremst. Ablauf gründlich: Ursache von N5 und V8 messen, Bauzettel-Abschnitt B1h mit Quellen und Annahmen, Prüfung zuerst (N5 und V8 als Ausgangswert rot am heutigen Stand; k3-gegenrichtung muss grün bleiben), Regel im Kern verkehr.js (markiert AUSBAU-B), dann die acht Pflichtprüfungen, alle Prüfungen der Spur, Gegenproben, Ladetests, zweiter Prüfer, beheben. Ziel: N5, V8 und k3-gegenrichtung zugleich grün, ohne eine Prüfung zu lockern. Gelingt das bis 30.11., 11:00 nicht: B1g abschalten (GG.min_l: Infinity, markiert AUSBAU-B), Stand wie nach B1f prüfen, im Schlussstand genau sagen, was offen ist. Ende: bis die Liste (nur B1h) fertig und geprüft ist, längstens 30.11.2026, 11:30; dann Kurzstand „Schlussstand“ mit „Spur B fertig“, Sperre „fertig“.",
+   "okay": {
+    "wortlaut": "Jetzt als B1h beheben (Vorschlag)“: „Es gibt keinen festen Stopp mehr, also behebt B das vor dem Zusammenführen: Prüfung ist schon da, dann der Kern, alle Pflichtprüfungen und der zweite Prüfer.",
+    "zeit": "29.11.2026, 21:0x",
+    "nachtrag": "Frage (a) Ausnahmen vom Vorrang des Gegenverkehrs: „So lassen (Vorschlag)“. Ende und Zusammenführen (20:09): „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“ – „Bis fertig, Merge danach (Vorschlag)“, „Nur fertig machen (Vorschlag)“."
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Behebung im Verkehrskern verkehr.js (markiert AUSBAU-B), sonst nichts Neues. Spurnetz, Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Wahlen in wahlen-b.md; die beiden Antworten als „vom Projektinhaber entschieden, 29.11.“.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache von N5 und V8 gemessen (Szenen-Dateien b12-n5-befund.txt, b12-v8-befund.txt und Ursachenmessung Lauf 13)",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel-Abschnitt B1h mit Quellen und Annahmen",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst: N5 und V8 als Ausgangswert rot am heutigen Stand, k3-gegenrichtung grün",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Regel im Kern verkehr.js (markiert AUSBAU-B); N5, V8 und k3-gegenrichtung zugleich grün, ohne eine Prüfung zu lockern",
+     "status": "offen"
+    },
+    {
+     "nr": 5,
+     "text": "Die acht Pflichtprüfungen wie vorher, alle Prüfungen der Spur grün, Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 6,
+     "text": "Ladetests der Spur ok (Probe neu gebaut)",
+     "status": "offen"
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer als Subagent, Befunde behoben",
+     "status": "offen"
+    },
+    {
+     "nr": 8,
+     "text": "Beide Antworten des Projektinhabers als Wahl „vom Projektinhaber entschieden, 29.11.“ in wahlen-b.md; Kurzstand mit Schlussstand und „Spur B fertig“, Sperre fertig",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
