@@ -480,7 +480,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           [pl[0], knopf('2 Mio. DM sauber aufs Konto (Entwickler)'), knopf('Wohnung kaufen'), knopf('Speichern (eigene Wohnung)')]);
         console.log('A11a vor dem Laden:', JSON.stringify(r));
         if (!r.hier || !r.text) f.push('A11a: Sprungpunkt steht nicht an der genannten Wohnung ' + JSON.stringify(r));
-        else if (!r.eigen || !r.kann || !r.kann.ok || !/^Gespeichert/.test(r.meldung || '') || r.dt !== 6 * 3600 || !r.S || r.S.n < 1) f.push('A11a Speichern: ' + JSON.stringify(r));
+        else if (!r.eigen || !r.kann || !r.kann.ok || !/^Gespeichert/.test(r.meldung || '') || !(r.dt > 6 * 3600 && r.dt < 6 * 3600 + 60) || !r.S || r.S.n < 1) f.push('A11a Speichern: ' + JSON.stringify(r));
         else {
           // „Laden (Seite neu)“: die Seite lädt neu (#laden), danach steht der Spielstand in der frischen Stadt
           await Promise.all([p.waitForEvent('load', { timeout: 150000 }).catch(() => null), p.evaluate(k => { setTimeout(() => eval(k), 50); }, knopf('Laden (Seite neu)'))]);

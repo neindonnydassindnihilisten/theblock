@@ -460,7 +460,7 @@
     const G11 = gruppe('Ausbau A11 (Probe): Speichern und Laden'); let m11 = '';
     const GRUND = { gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (zu Fuß speichern)', gesucht: 'die Polizei sucht dich – erst entkommen', keine_wohnung: 'nur an oder in einer eigenen Wohnung (bis 5 m an der Haustür)',
       laeuft_schicht: 'erst die Schicht beenden', laeuft_tagelohn: 'erst den Tagelohn beenden', laeuft_musik: 'erst aufhören zu spielen', laeuft_auftrag: 'erst den Telefon-Auftrag beenden', laeuft_stand: 'erst den Flohmarkt-Stand abbauen',
-      fassung: 'kein gültiger Spielstand', andere_welt: 'Spielstand einer anderen Stadt (Saat)', nicht_frisch: 'die Stadt hat schon Besitz – Laden nur nach dem Neuladen der Seite' };
+      fassung: 'kein gültiger Spielstand', andere_welt: 'Spielstand einer anderen Stadt (Saat)', nicht_frisch: 'die Stadt läuft schon oder hat Besitz – Laden nur gleich nach dem Neuladen der Seite', laeuft_ueberfall: 'erst den Überfall beenden', 'kaputt:siegel': 'der Spielstand wurde verändert (Siegel)' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;bottom:200px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'spielstandzettel'; document.body.appendChild(zl);
     const gelesen = () => { try { const j = localStorage.getItem(SCHL); return j ? JSON.parse(j) : null; } catch (e) { return null; } };
     const uhr = t => { const d = Math.floor(t / 86400), m = Math.floor((t % 86400) / 60); return 'Tag ' + d + ', ' + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
@@ -475,7 +475,7 @@
     G11.knopf('Speichern (Entwickler, ohne Wohnung)', () => speichern({ entwickler: true }));
     G11.knopf('Laden (Seite neu)', () => { if (!gelesen()) { m11 = 'Laden: noch kein Spielstand'; return zeichne11(); } location.hash = '#laden'; location.reload(); });
     // nach dem Neuladen mit #laden: den Spielstand in die frische Stadt schreiben und die Figur an ihren Ort stellen (LA11: die Figur, nicht W.spieler)
-    if (location.hash === '#laden') { const S = gelesen(); const r = S ? sp.lade(S) : { ok: false, grund: 'fassung' };
+    if (location.hash === '#laden') { const S = gelesen(); let r; try { r = S ? sp.lade(S) : { ok: false, grund: 'fassung' }; } catch (e) { r = { ok: false, grund: 'Fehler beim Laden: ' + e.message }; }
       // die Figur entsteht im Motor erst nach dem Laden der Seite: warten, bis es sie gibt
       const stelle = (n = 0) => { if (window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; } else if (n < 100) setTimeout(() => stelle(n + 1), 100); }; if (r.ok) stelle();
       m11 = 'Laden: ' + (r.ok ? 'geladen (' + uhr(S.t) + ')' : GRUND[r.grund] || r.grund); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
