@@ -1,13 +1,13 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T16:56:55+01:00",
+ "herzschlag": "2026-11-29T17:01:56+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C8 Inventar und Ausrüstung: Bauzettel fertig, Prüfung zuerst als Nächstes · C5/C6 Nachläufe laufen",
+ "paket": "C8: Prüfung zuerst fertig, Kern als Nächstes · C6 Gegenproben 101 von 101 · C5 Nachprüfung läuft",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "C6-Nachlauf (15 grüne Gegenproben, seit 16:52) und danach C5-Nachprüfung der 69 Zeilen mit erstem Rot in C4/C5 (Ende etwa 17:40); daneben C8 Prüfung zuerst"
+ "jetzt": "C5-Nachprüfung der 69 Zeilen mit erstem Rot in C4/C5 (seit 16:57, 16 von 69, Ende etwa 17:30); daneben C8 Kern src/k3/inventar.js"
 }

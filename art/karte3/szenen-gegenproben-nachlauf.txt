@@ -1,0 +1,19 @@
+Nachlauf Gegenproben C6 Szenen (Lauf 6, 29.11.2026, nach den neuen Fällen in test/k3-szenen.cjs für die 15 grünen Zeilen des vollen Laufs vom 29.11., 16:11 – art/karte3/szenen-test.txt):
+  rot Z1 Raub 0,65 – 0 von 5 (rot: Z1)
+  rot Z2 unterbricht erst ab Schwere 3 – 1 von 5 (rot: Z2)
+  rot Z2 unterbricht schon ab Schwere 1 – 1 von 5 (rot: Z2)
+  rot Z1 Liegende machen mit – 0 von 5 (rot: Z1)
+  rot Z1 Paar durch die Wand – 0 von 5 (rot: Z1)
+  rot Z1 nie das letzte Paar – 0 von 5 (rot: Z1)
+  rot Z1 Takt ab dem Ende statt ab dem Beginn – 0 von 5 (rot: Z1)
+  rot Z1 zwei Szenen zugleich – 0 von 5 (rot: Z1)
+  rot Z1 ohne Paar gleich wieder – 0 von 5 (rot: Z1)
+  rot Z2 eigener Streit nicht gemerkt – 1 von 5 (rot: Z2)
+  rot Z2 Angriff unterbricht nicht – 1 von 5 (rot: Z2)
+  rot Z2 Gehtempo immer 1,3 – 1 von 5 (rot: Z2)
+  rot Z3 Raub bleibt als Szene – 2 von 5 (rot: Z3)
+  rot Z4 gestört: beide fliehen (keine Zeugen) – 3 von 5 (rot: Z4)
+  rot Z5 Kern würfelt jede Runde – 4 von 5 (rot: Z5)
+STAND: 15 von 15
+ENDE: 15 rot, 0 grün
+GESAMT: voller Lauf 86 von 101 rot + Nachlauf 15 von 15 rot = 101 von 101 (die neuen Fälle prüfen nur zusätzlich; die übrigen Prüfungen sind unverändert oder strenger: Arten über 2000 Szenen, Grenze 0,035 statt 200 und 0,1)

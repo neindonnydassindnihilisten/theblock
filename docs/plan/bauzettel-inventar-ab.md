@@ -11,8 +11,10 @@ Ein Rechenkern `src/k3/inventar.js` (Hülle wie `fundament.js`, Node und Browser
 5. **Ablegen und holen** `lege_ab(ding)`, `hole(ding)`: bis 3 m vor einer Ablage – den Unterschlüpfen aus Polizei II (Verstecke) oder einer eigenen Wohnung über den Haken `wohnungen()` (Spur A liefert ihn beim Zusammenführen; bis dahin leer). Je Ablage höchstens 40 Stück (**A**). Abgelegtes bleibt bei Festnahme und Tod.
 6. **Festnahme:** Polizei II fragt an der markierten Stelle `AUSBAU-C` in `festnahme()` den Haken `taschen` (gesetzt von `verknuepfe`): alles Getragene (auch Tasche und Beute) wird eingezogen und steht in `gewahrsam.eingezogen.ausruestung` und im Ereignis `festnahme`.
 7. **Tod** (`spieler_tot`): alles Getragene ist weg (wie Waffen und Ware in C1); die Ablagen bleiben.
-8. **Verdächtig:** sichtbar ist, wer die Sturmhaube aufhat oder ein großes Werkzeug ohne Tasche trägt. Solange das so ist (zu Fuß, nicht drinnen, nicht in Gewahrsam), meldet der Kern das Ereignis `verdaechtig` am Spieler – beim ersten Sichtbarwerden und dann alle 10 echte Sekunden. Die Art steht in NPC I (markierte Stelle `AUSBAU-C`, Klasse „verbrechen“, Schwere 1, sehen 20 m, hören 0): Leute sehen hin, schauen, melden; Polizei I nimmt die Meldung wie jede Tat der Schwere 1.
+8. **Verdächtig:** sichtbar ist, wer die Sturmhaube aufhat oder ein großes Werkzeug ohne Tasche trägt. Solange das so ist (zu Fuß, nicht drinnen, nicht in Gewahrsam), meldet der Kern das Ereignis `verdaechtig` am Spieler – beim ersten Sichtbarwerden und dann alle 30 echte Sekunden. Die Art steht in NPC I (markierte Stelle `AUSBAU-C`, Klasse „verbrechen“, Schwere 1, sehen 20 m, hören 0): Leute sehen hin, schauen, melden; Polizei I nimmt die Meldung wie jede Tat der Schwere 1.
 9. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Zettel „Inventar (Probe)“ (Plätze, Gewicht, Tempo, sichtbar), Knöpfe (kaufen je Ding, Sturmhaube auf/ab, ablegen/holen, Platzhalter-Beute 10 kg), zwei Sprungpunkte „Test: Inventar – …“.
+
+**Schnittstelle** (`K3.Inventar3`): `kaufe(ding)`, `setze_auf()`, `setze_ab()`, `ablagen()`, `lege_ab(ding)`, `hole(ding)`, `lager(id)` (Kopie), `packe_beute(art, kg, wert_pf)`, `einziehen()` → `{ getragen, tasche }`, `plaetze()`, `belegt()`, `gewicht()`, `tempo_faktor()`, `sichtbar()`, Felder `getragen` (`[{ d }]`, Beute `{ d: 'beute', art, kg, wert_pf }`), `tasche`, `auf`, `z`; Gründe beim Ablehnen: `unbekannt`, `kein_laden`, `zu`, `kein_geld`, `kein_platz`, `zu_schwer`, `hat_schon`, `im_auto`, der Grund aus `L.gesperrt()`, `keine_ablage`, `hat_nicht`, `nicht_da`, `voll`, `keine_sturmhaube`, `nicht_auf`, `buchung`.
 
 ## 2. Was nicht gebaut wird
 Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (Türen, Zäune, Tresore – kommen mit den Heists und Innenräumen), Kleidung, Rucksack-Größen, Bild der Dinge, eigene Polizeiantwort auf „verdächtig“ (die Polizei sieht es nur über Meldungen), Verkauf der Ausrüstung, Spur-A-Wohnungen selbst. Keine Änderung an `fahren.js`, `verkehr.js`, Motor, Hauptspieldatei, `schuss.js` (Waffen kaufen bleibt dort, ohne Platzprüfung – Waffen brauchen keinen Platz).
@@ -44,7 +46,7 @@ Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (
 | Abstand Laden und Ablage | 3 m | wie die Händler in C3 (`haendler_m`) |
 | Ablage | höchstens 40 Stück | **A** |
 | Hehler | 60 % des Ladenpreises, schwarz | **A** (Gegenstück zu 40 % Ankauf in C7a) |
-| verdächtig | alle 10 echte s; sehen 20 m, hören 0; Schwere 1 | **A**; Sichtweite wie `bedrohung` in NPC I |
+| verdächtig | alle 30 echte s (Polizei I zählt jede gemeldete Tat; 10 s hätten bei einer Streife in Sicht alle 10 s Punkte gebracht); sehen 20 m, hören 0; Schwere 1 | **A**; Sichtweite wie `bedrohung` in NPC I |
 | Sortiment | Baumarkt `L001`: alle sieben; Elektro (6 Läden): Bohrmaschine; Hehler `L145`: Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Tasche; Waffenhändler `L007`, `L008`, `L145`: Sturmhaube, Handschuhe | `wirtschaft.json` (Arten), `waffen-daten.json`; Zuteilung **A** |
 
 ## 5. Prüfung zuerst (`test/k3-inventar.cjs`, vor dem Kern; Ausgangswert `art/karte3/inventar-ausgangswert.txt`)
@@ -52,7 +54,7 @@ Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (
 - **I2 Kaufen:** je Ding im richtigen Laden zum Preis; Kasse bekommt genau den Preis (normale Läden), unter der Hand geht das Geld nach auswärts, Hehler 60 %; abgelehnt: falscher Laden, 3,1 m, Wand, geschlossen (eine Minute vor und genau zur Öffnung), im Auto, gesperrt, zu wenig Geld, kein Platz, zu schwer – jedes Mal ganzer Zustand unverändert (LC2 d).
 - **I3 Ablegen:** am Unterschlupf und an einer Wohnung aus dem Haken; 3,0 m ja, 3,1 m nein; ohne Haken keine Wohnung; 40 Stück, das 41. nicht; holen nur, was dort liegt, nur mit Platz.
 - **I4 Festnahme und Tod:** echte Festnahme über Polizei II: Getragenes in `eingezogen.ausruestung`, danach leer, Abgelegtes bleibt; Tod: Getragenes weg, Abgelegtes bleibt; ohne Inventar ist die Festnahme wie vorher (Gleichlauf).
-- **I5 Verdächtig:** Sturmhaube auf → Ereignis sofort, dann alle 10 s (300 Runden), ab → keines; großes Werkzeug ohne Tasche ja, mit Tasche nein, kleine Dinge nein; im Auto, drinnen, in Gewahrsam nein; ein Läufer in 15 m mit Sicht wird Zeuge, Polizei I hat danach die Tat.
+- **I5 Verdächtig:** Sturmhaube auf → Ereignis sofort, dann alle 30 s (900 Runden), ab → keines; großes Werkzeug ohne Tasche ja, mit Tasche nein, kleine Dinge nein; im Auto, drinnen, in Gewahrsam nein; ein Läufer in 15 m mit Sicht wird Zeuge, Polizei I hat danach die Tat.
 - **I6 Gleichlauf, Zustand, Langlauf:** alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf; Kerne außerhalb der markierten Stellen unverändert.
 - Gegenproben: Mutationen des Kerns `test/k3-inventar-mutationen.cjs` (jede Zahl beidseitig, jede Bedingung weg).
 
