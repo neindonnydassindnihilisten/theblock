@@ -148,6 +148,16 @@
         unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || T.auto) });
       W.melde_an('flohmarkt', 'folgen', T.Fm); T.Fm.verbinde(W);
     }
+    // Paket A9 (29.11.2026, Auftrag 2026-11-29-0450-ausbau-a): Telefon-Aufträge – Zellen von Polizei I, Lohn über das Geld, Ruf über den Aufstieg der Welt,
+    // Festnahme am Zähler der Polizei II, eigenes Auto (T.auto) für den Fahrdienst
+    if (G && M.TF && hat('telefon') && D.k3tf) {
+      T.Tf = new M.TF.Telefon({ geld: G, aufstieg: T.Au || null,
+        telefone: (D.k3p && D.k3p.telefone) || null, daten: D.k3tf,
+        festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin), fahndung: stufe,
+        auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null),
+        unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });
+      W.melde_an('telefon', 'folgen', T.Tf); T.Tf.verbinde(W);
+    }
     // AUSBAU-A Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

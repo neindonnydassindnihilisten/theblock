@@ -1,0 +1,7 @@
+Ausgangswert am Zusammenbau gesamt.js ohne Telefon (vor Paket A9):
+✗ GT1 Telefon in der Gesamtwelt
+✗ GT2 Festnahme, Gewahrsam und drinnen
+✗ GT3 im eigenen Auto und als Fahrgast
+✗ GT4 Fahndung der Polizei I
+✗ GT5 Gleichlauf und unberührt
+ERGEBNIS: 0 von 5 Prüfungen
