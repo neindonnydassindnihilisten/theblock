@@ -339,5 +339,56 @@
     A.pakete.push('A8b');
     A.a8b = { fm, W, hier, zettel: () => text8b(), meldung: () => m8b, gezeichnet: () => gezeichnet8b };
   }
+  // ---------- Paket A9: Telefon-Aufträge – klingelnde Zellen, Kurier, Fahrdienst (Lauf 11, Auftrag 2026-11-29-0450-ausbau-a, Bauzettel docs/plan/bauzettel-telefon-ab.md) ----------
+  // Kern src/k3/telefon.js; Zellen von Polizei I (D.k3p.telefone), Wege aus D.k3tf, Geld, Ruf (A4), Fahndung, Festnahme und Gewahrsam der Seite; Fahrdienst mit dem eigenen Auto (imAuto).
+  // Zellen und Ziele als Kästchen, Zettel und Knöpfe: Platzhalter.
+  if (gd && wi && window.K3 && window.K3.Telefon3 && D.k3tf) {
+    const TFK = window.K3.Telefon3, W = wi.W, dm = window.K3.Geld3.dm, Q = p2 && p2.Q;
+    const autoIst = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
+    const tf = new TFK.Telefon({ geld: gd.g, aufstieg: A.a4 ? A.a4.au : null, telefone: D.k3p ? D.k3p.telefone : null, daten: D.k3tf, saat: 1,
+      fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), festnahmen: () => (Q ? Q.z.festnahmen || 0 : 0), gewahrsam: () => !!(Q && Q.gewahrsam), drin: () => !!(Q && Q.drin),
+      auto: () => { const a = autoIst(); return a ? { id: 'K' + (typeof karren !== 'undefined' ? karren.indexOf(a) : 0), v: Math.abs(a.v || 0) } : null; },
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('telefon', 'folgen', tf); tf.verbinde(W);
+    // klingelnde Zellen als gelbe Säule (3 m, bis 400 m), Abholung rot, Ziel grün (nur im laufenden Auftrag, bis 2 km – das Ziel soll man von Weitem suchen können)
+    const vorher9 = window.__k3zeichne; let gezeichnet9 = 0;
+    window.__k3zeichne = (kasten, bodenY, eye, AF) => {
+      if (vorher9) vorher9(kasten, bodenY, eye, AF);
+      gezeichnet9 = 0; const nah = q => Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) < 400;
+      for (const z of tf.klingelnde()) if (nah(z)) { kasten(z.x, bodenY(z.x, z.y) + 1.5, z.y, 0, 0.6, 0.6, 3.0, [0.95, 0.8, 0.15]); gezeichnet9++; }
+      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; if (Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) < 2000) { kasten(q.x, bodenY(q.x, q.y) + 1.0, q.y, 0, 0.5, 0.5, 2.0, X.phase === 'abholen' ? [0.85, 0.2, 0.2] : [0.2, 0.75, 0.3]); gezeichnet9++; } }
+    };
+    const G9 = gruppe('Ausbau A9 (Probe): Telefon-Aufträge'); let m9 = '';
+    const GRUND = { gewahrsam: 'im Gewahrsam', drinnen: 'erst rausgehen', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', im_auto: 'erst aussteigen – abnehmen nur zu Fuß', fahndung: 'die Polizei sucht dich (ab Stufe 2 nimmt der [Auftraggeber] nichts an)',
+      laeuft: 'du hast schon einen Auftrag', nichts_hier: 'hier klingelt keine Zelle (höchstens 3 m an einer klingelnden Zelle)', kein_angebot: 'erst abnehmen', zu_weit: 'zu weit von der Zelle (höchstens 3 m)', vorbei: 'das Angebot ist vorbei (neues Zeitfenster)',
+      kein_auftrag: 'kein Auftrag', zeit: 'die Frist ist um', zu_spaet: 'zu spät abgeholt (5 echte Minuten)', festnahme: 'festgenommen', ausgestiegen: 'der [Fahrgast] ist weg (ausgestiegen oder anderes Auto)', aufgegeben: 'aufgegeben' };
+    const ART = { kurier: 'Kurier (Paket an Haustür abholen, an anderer Haustür abgeben, zu Fuß bis 2 m)', fahrdienst: 'Fahrdienst ([Fahrgast] im eigenen Auto bis 8 m stehend aufnehmen und am Ziel absetzen)' };
+    const PH = { abholen: 'abholen', bringen: 'Paket bringen', fahren: '[Fahrgast] fahren' };
+    const echt = t => Math.max(0, Math.round(t / W.uhr.tempo));
+    const naechste = art => { const p = W.spieler, f = TFK.fenster(W.uhr.t); let b = null, bd = Infinity; for (const z of tf.klingelnde()) { if (art && TFK.art_von(tf.saat, z.id, f) !== art) continue; const a = Math.hypot(z.x - p.x, z.y - p.y); if (a < bd) { bd = a; b = z; } } return b ? [b, bd] : null; };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:650px;display:none;max-width:340px;font-size:12px;white-space:pre-line'; zl.id = 'telzettel'; document.body.appendChild(zl);
+    const text9 = () => { const p = W.spieler, z = ['[Telefon-Auftrag – Platzhalter]'], n = naechste(null), au = A.a4 ? A.a4.au : null, f = TFK.fenster(W.uhr.t);
+      z.push('Ruf ' + (au ? au.ruf : 0) + ' → Stufe ' + TFK.stufe_nach_ruf(au ? au.ruf : 0, tf.R) + ' · Zeitfenster bis ' + String(Math.floor(((f + 1) * tf.R.fenster_s % 86400) / 3600)).padStart(2, '0') + ':00 · klingelnd: ' + tf.klingelnde().length);
+      if (n && !tf.auftrag) z.push('nächste klingelnde Zelle: ' + n[0].id + ' (' + n[0].v + ') in ' + Math.round(n[1]) + ' m – Angebot: ' + TFK.art_von(tf.saat, n[0].id, f));
+      if (tf.angebot && !tf.auftrag) { const a = tf.angebot; z.push('Angebot [Auftraggeber]: ' + ART[a.art] + ', Stufe ' + a.stufe + ', Lohn ' + dm(a.lohn_pf) + ' schwarz, Frist ' + Math.round(a.frist_s) + ' echte s ab der Abholung'); }
+      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; z.push('Auftrag ' + X.art + ' (Stufe ' + X.stufe + ', ' + dm(X.lohn_pf) + '): ' + PH[X.phase] + ' – Ziel in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s'); }
+      if (tf.zuletzt) { const L = tf.zuletzt; z.push('zuletzt: ' + L.art + ' – ' + (L.ok ? 'geschafft, ' + dm(L.lohn_pf) + ' schwarz, Ruf +3' : 'gescheitert: ' + (GRUND[L.grund] || L.grund))); }
+      if (m9) z.push(m9); return z.join('\n'); };
+    const zeichne9 = () => { zl.style.display = 'block'; zl.textContent = text9(); };
+    const springe = (x, y) => { const a = autoIst(); if (a && typeof autoSetzen === 'function') autoSetzen(a, x, y, a.b); if (window.__sp) { window.__sp.x = x; window.__sp.z = y; } };
+    G9.knopf('Abnehmen (Zelle hier)', () => { const r = tf.abnehmen(); m9 = 'Abnehmen: ' + (r.ok ? ART[r.angebot.art] + ', Lohn ' + dm(r.angebot.lohn_pf) : GRUND[r.grund] || r.grund); zeichne9(); });
+    G9.knopf('Annehmen', () => { const r = tf.annehmen(); m9 = 'Annehmen: ' + (r.ok ? 'läuft – ' + PH.abholen + ' (5 echte Minuten)' : GRUND[r.grund] || r.grund); zeichne9(); });
+    G9.knopf('Aufgeben', () => { const r = tf.aufgeben(); m9 = 'Aufgeben: ' + (r.ok ? 'aufgegeben' : GRUND[r.grund] || r.grund); zeichne9(); });
+    const zuZelle = art => { const n = naechste(art); if (!n) { m9 = 'gerade keine klingelnde Zelle' + (art ? ' mit ' + art : '') + (tf.auftrag ? ' (es läuft ein Auftrag)' : ''); return zeichne9(); } springe(n[0].x + 1, n[0].y); m9 = 'zur Zelle ' + n[0].id + ' gesprungen (' + Math.round(n[1]) + ' m)'; zeichne9(); };
+    G9.knopf('Zur nächsten klingelnden Zelle (Kurier)', () => zuZelle('kurier'));
+    G9.knopf('Zur nächsten klingelnden Zelle (Fahrdienst)', () => zuZelle('fahrdienst'));
+    G9.knopf('Zum Ziel des Auftrags springen (Entwickler)', () => { const X = tf.auftrag; if (!X) { m9 = 'kein Auftrag'; return zeichne9(); } const q = X.phase === 'abholen' ? X.a : X.b; springe(q.x + (X.art === 'kurier' ? 1 : 3), q.y); m9 = 'zum Ziel gesprungen (' + (X.phase === 'abholen' ? 'Abholung' : 'Abgabe') + ')'; zeichne9(); });
+    G9.knopf('Zum nächsten Zeitfenster vorspulen', () => { W.uhr.t = (TFK.fenster(W.uhr.t) + 1) * tf.R.fenster_s + 60; m9 = 'zum nächsten Zeitfenster vorgespult (andere Zellen klingeln)'; zeichne9(); });
+    G9.knopf('Ruf auf 12 setzen (Entwickler, Stufe 1)', () => { if (A.a4) A.a4.au.ruf = Math.max(A.a4.au.ruf, 12); m9 = 'Ruf ' + (A.a4 ? A.a4.au.ruf : '–'); zeichne9(); });
+    setInterval(zeichne9, 250); window.__ausbauA9Zeichne = zeichne9;
+    A.pakete.push('A9');
+    A.a9 = { tf, W, zettel: () => text9(), meldung: () => m9, gezeichnet: () => gezeichnet9 };
+  }
   window.__ausbauA = () => A;
 })();

@@ -18,7 +18,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   // dieselben Daten wie die Node-Prüfungen (F58): D ohne die Sprungpunkte gleich der Probe-Spieldatei Gamedesign
   { const a = dAus(datei), g = dAus(path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html')), h = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12), ungleich = [];
     // AUSBAU-A Lauf 5: Daten, die nur die Spur hat, gegen ihre Datei (k3im = Paket A5)
-    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json', k3fm: 'art/karte3/flohmarkt-daten.json' };   // Lauf 9: k3fd = Paket A8a; Lauf 10: k3fm = Paket A8b
+    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json', k3fm: 'art/karte3/flohmarkt-daten.json', k3tf: 'art/karte3/telefon-daten.json' };   // Lauf 9: k3fd = Paket A8a; Lauf 10: k3fm = Paket A8b; Lauf 11: k3tf = Paket A9
     for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
     for (const [k, d] of Object.entries(NUR_A)) if (datei.endsWith('probe-a.html') && h(a[k] === undefined ? null : a[k]) !== h(JSON.parse(fs.readFileSync(path.join(ROOT, d), 'utf8')))) ungleich.push(k + ' (≠ ' + d + ')');
     console.log('Daten D gegen die Probe Gamedesign:', Object.keys(a).length, 'Schlüssel, ungleich (ohne orte):', ungleich.join(', ') || 'keiner'); if (ungleich.length && datei.endsWith('probe-a.html')) f.push('Daten D weichen ab: ' + ungleich.join(', ')); }
@@ -386,6 +386,42 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         else if (!(r.verkauft > 0) || r.plus !== r.pf || !r.offen || r.ids !== 1 || !/Eigener Stand: offen, Faktor 0,3, verkauft \d+/.test(r.zettel || '') || !/^Eigener Stand: zu – \d+ verkauft/.test(r.zu || '')) f.push('A8b Verkauf am eigenen Stand: ' + JSON.stringify(r));
         else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A8b Prüfung Geld/Flohmarkt: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a8b.png' }); } }
+    // ================= Lauf 11: Paket A9 Telefon-Aufträge – über die Knöpfe: Kurier ganz (zur klingelnden Zelle, abnehmen, annehmen, im Auto keine Abholung, zu Fuß abholen, Ziel, Lohn und Ruf);
+    // Fahrdienst bis zum Absetzen mit dem eigenen Auto des Motors (Auto hierher und einsteigen); Zettel genau einmal =================
+    const da9 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da9 || !da9.includes('A9')) f.push('Ausbau A9 fehlt in der Seite (window.__ausbauA, Paket A9)');
+    else { const P9 = ['Test: A9 – Telefon-Auftrag: Kurier', 'Test: A9 – Telefon-Auftrag: Fahrdienst'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P9);
+      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P9[k]);
+      if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kK, kF, kAb, kAn, kZiel, kVor]) => { const A = window.__ausbauA(), tf = A.a9.tf, g = window.__geld().g, au = A.a4 ? A.a4.au : null, aus = {};
+          const w = () => g.stand('sp:bar').w;
+          __sprung(i); __schritt(0.05, 6); aus.fenster0 = tf.klingelnde().length; eval(kK); __schritt(0.05, 4); aus.zelle = A.a9.meldung();
+          if (!/zur Zelle \d+ gesprungen/.test(aus.zelle)) { eval(kVor); __schritt(0.05, 4); eval(kK); __schritt(0.05, 4); aus.zelle = A.a9.meldung(); }
+          eval(kAb); aus.ab = A.a9.meldung(); eval(kAn); aus.an = A.a9.meldung(); aus.phase0 = tf.auftrag && tf.auftrag.phase; aus.klingelt = tf.klingelnde().length;
+          // im Auto an der Abholung: nichts; zu Fuß: Paket
+          const X = tf.auftrag; if (!X) { aus.zettel = A.a9.zettel(); return aus; }
+          const ok = typeof autoHer === 'function' && autoHer(); aus.auto = !!ok; eval(kZiel); __schritt(0.05, 6); aus.im_auto = tf.auftrag && tf.auftrag.phase;
+          if (typeof imAuto !== 'undefined') imAuto = null; __schritt(0.05, 4); aus.zufuss = tf.auftrag && tf.auftrag.phase;   // ausgestiegen an der Abholung: jetzt zu Fuß dort
+          window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [A.a9.W.spieler.x, 0, A.a9.W.spieler.y], []); aus.kaestchen = A.a9.gezeichnet();
+          const w0 = w(), r0 = au ? au.ruf : 0; eval(kZiel); __schritt(0.05, 6); aus.ende = tf.zuletzt; aus.lohn = w() - w0; aus.ruf = (au ? au.ruf : 0) - r0;
+          // Fahrdienst: nächstes Zeitfenster, Zelle mit Fahrdienst, Auto her, zum Fahrgast, zum Ziel
+          __sprung(j); __schritt(0.05, 6); eval(kVor); __schritt(0.05, 4); eval(kF); __schritt(0.05, 4); aus.fzelle = A.a9.meldung();
+          for (let n = 0; n < 6 && !/zur Zelle \d+ gesprungen/.test(aus.fzelle); n++) { eval(kVor); __schritt(0.05, 4); eval(kF); __schritt(0.05, 4); aus.fzelle = A.a9.meldung(); }
+          eval(kAb); eval(kAn); aus.fan = A.a9.meldung(); const Y = tf.auftrag; if (!Y) { aus.zettel = A.a9.zettel(); return aus; }
+          eval(kZiel); __schritt(0.05, 4); aus.f_zufuss = tf.auftrag && tf.auftrag.phase; aus.fauto = typeof autoHer === 'function' && autoHer(); __schritt(0.05, 2);
+          const ka = typeof imAuto !== 'undefined' && imAuto; aus.f_ab = ka ? Math.round(Math.hypot(ka.x - Y.a.x, ka.z - Y.a.y) * 10) / 10 : null; __schritt(0.05, 6); aus.f_drin = tf.auftrag && tf.auftrag.phase;
+          if (aus.f_drin !== 'fahren') { eval(kZiel); __schritt(0.05, 6); aus.f_drin2 = tf.auftrag && tf.auftrag.phase; }
+          const w1 = w(); eval(kZiel); __schritt(0.05, 8); aus.f_ende = tf.zuletzt; aus.f_lohn = w() - w1; if (typeof imAuto !== 'undefined') imAuto = null;
+          window.__ausbauA9Zeichne(); const z = document.getElementById('telzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#telzettel').length;
+          aus.geld = g.pruefe(); aus.pruefe = tf.pruefe(); return aus; },
+          [pl[0][0], pl[1][0], knopf('Zur nächsten klingelnden Zelle (Kurier)'), knopf('Zur nächsten klingelnden Zelle (Fahrdienst)'), knopf('Abnehmen (Zelle hier)'), knopf('Annehmen'), knopf('Zum Ziel des Auftrags springen (Entwickler)'), knopf('Zum nächsten Zeitfenster vorspulen')]);
+        console.log('A9:', JSON.stringify(Object.assign({}, r, { zettel: (r.zettel || '').slice(0, 300) })));
+        if (r.fenster0 !== 7 || !/zur Zelle \d+ gesprungen/.test(r.zelle || '') || !/Abnehmen: Kurier/.test(r.ab || '') || !/Annehmen: läuft/.test(r.an || '') || r.phase0 !== 'abholen' || r.klingelt !== 0) f.push('A9 Kurier annehmen: ' + JSON.stringify(r));
+        else if (!r.auto || r.im_auto !== 'abholen' || r.zufuss !== 'bringen') f.push('A9 Kurier abholen (im Auto nicht, zu Fuß ja): ' + JSON.stringify(r));
+        else if (!r.ende || !r.ende.ok || r.lohn !== 50000 || r.ruf !== 3 || !(r.kaestchen > 0)) f.push('A9 Kurier abgeben: ' + JSON.stringify(r));
+        else if (!/zur Zelle \d+ gesprungen/.test(r.fzelle || '') || !/Annehmen: läuft/.test(r.fan || '') || r.f_zufuss !== 'abholen' || !r.fauto || (r.f_drin !== 'fahren' && r.f_drin2 !== 'fahren')) f.push('A9 Fahrdienst einsteigen: ' + JSON.stringify(r));
+        else if (!r.f_ende || !r.f_ende.ok || r.f_ende.art !== 'fahrdienst' || r.f_lohn !== 30000 || r.ids !== 1 || !/zuletzt: fahrdienst – geschafft/.test(r.zettel || '')) f.push('A9 Fahrdienst absetzen: ' + JSON.stringify(r));
+        else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A9 Prüfung Geld/Telefon: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a9.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
