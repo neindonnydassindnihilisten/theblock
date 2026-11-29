@@ -423,6 +423,26 @@
     "docs/plan/bauzettel-leben-ab.md": "479d08921b1d"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "schusswaffen": {
+   "doc": "docs/plan/bauzettel-schusswaffen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-nahkampf-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C3 Schusswaffen und Waffenhandel). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [

@@ -27126,6 +27126,106 @@
     "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ und Sprungpunkte „Test: Nahkampf – …“ in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: nur Kern Nahkampf, seine Prüfung und seine Probe; bestehende Kerne nur über ihre Schnittstellen."
    }
+  },
+  {
+   "id": "2026-11-29-1056-ausbau-c",
+   "zeit": "2026-11-29 10:56",
+   "eingetragen": "29.11.2026, 10:56",
+   "system": "schusswaffen",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C3 Schusswaffen und Waffenhandel (Werte, Preise in D-Mark) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern Schusswaffen (src/k3/schuss.js): sieben Schusswaffen mit Schaden, Takt, Reichweite, Magazin, Nachladen; Munition je Waffe; Ziel im Kegel ohne Wand; Treffer gehen über den Nahkampf (dort steht das Leben der Leute), Leben 0 durch Schuss = tot (abgeholt); drei Händler unter der Hand mit Preisen in D-Mark nach Recherche, Geld über geld.js. Nur Regeln und Zahlen; Namen, Aussehen, Steuerung Platzhalter. Reaktionen Dritter, Polizei und Fahndung für Schüsse: C4.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Schusswaffen mit Quellen (Recherche der Preise) und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-schusswaffen-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern src/k3/schuss.js, Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Schusswaffen – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C3 Schusswaffen und Waffenhandel (Werte, Preise in D-Mark)",
+     "regel": "In Lauf 4 ganz gelesen. C3 baut Regeln und Zahlen; Reaktionen von Leuten und Polizei sind C4."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Kein Geld fürs Töten.** Stattdessen lässt ein Umgehauener manchmal sein Portemonnaie fallen, Betrag nach Schicht.",
+     "regel": "In Lauf 4 ganz gelesen. Sieben Schusswaffen aus der Liste (Kalaschnikow ausdrücklich gewünscht), Hehler als Ort für Waffen, echte Preise; Wurf- und Sprengwaffen offen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse).",
+     "regel": "In Lauf 4 ganz gelesen. Leben der Leute bleibt im Nahkampf, Besitz im Inventar; Schuss als Ereignis für spätere Reaktionen; nichts hängt für immer."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "Ziel, Sperren, Börse und Abholen wie im Nahkampf; Leben der Leute über verletze()."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (Hafenkneipen L007, L008 täglich 10:00–01:00; Pfandhaus L145 werktags 7:00–18:30), npc-daten.json (Punkt vor der Tür je Laden), daten/preise.json (muni, waffe), Recherche der Schwarzmarktpreise (Bauzettel Quellen).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „## Annahmen“), je vor dem Bau an den Daten geprüft.",
+    "f3": "Kein Flick: neuer Kern in neuer Datei; das Leben der Leute bleibt im Nahkampf (verletze), keine zweite Stelle.",
+    "f4": "Prüfung test/k3-schuss.cjs vor dem Kern mit Ausgangswert art/karte3/schuss-ausgangswert.txt; Gegenproben in test/k3-schuss-mutationen.cjs.",
+    "f5": "Entwickler-Menü „Schusswaffen (Probe)“ und Sprungpunkte „Test: Schusswaffen – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, ein Daten-Werkzeug, eine Probe-Datei, Sprungpunkte im Block AUSBAU-C; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne außer der neuen Schnittstelle im Nahkampf."
+   }
   }
  ]
 }

@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T10:55:40+01:00",
+ "herzschlag": "2026-11-29T11:01:26+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2 Nahkampf (Fassung 2 fertig bis auf den Gegenproben-Lauf, der läuft) · C3 Schusswaffen (angefangen: Bauzettel)",
+ "paket": "C2 Nahkampf (Gegenproben-Lauf läuft) · C3 Schusswaffen (angefangen: Bauzettel, Daten, Prüfung zuerst)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: Gegenproben Nahkampf laufen; als Nächstes Händler-Daten, Prüfung Schuss zuerst"
+ "notiz": "Lauf 4: als Nächstes Kern src/k3/schuss.js"
 }

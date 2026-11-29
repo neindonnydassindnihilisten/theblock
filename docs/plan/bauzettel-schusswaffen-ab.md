@@ -35,12 +35,12 @@ Tasten, Zielen mit der Maus, Fadenkreuz, Rückstoß, Mündungsfeuer, Ton (Steuer
 | Maschinenpistole | 15 | 0,1 | 25 | 30 | 2,0 | 100 | 1000 | 90 |
 | Schrotflinte | 100 (bis 5 m) | 0,9 | 15 | 6 | 3,0 | 25 | 600 | 35 |
 | Abgesägte | 100 (bis 3 m) | 0,6 | 8 | 2 | 2,0 | 25 | 350 | 35 |
-| Sturmgewehr | 30 | 0,12 | 75 | 30 | 2,5 | 100 | 700 | 65 |
+| Sturmgewehr | 30 | 0,1 | 75 | 30 | 2,5 | 100 | 700 | 65 |
 | Scharfschützengewehr | 125 | 1,4 | 100 | 5 | 3,0 | 20 | 2500 | 50 |
 | Zahl | Wert | Herkunft |
 |---|---|---|
 | Schaden Pistole 25, Schrot 100, Scharfschütze 125; Reichweiten Pistole 30, Schrot 15, Sturmgewehr 75, Scharfschütze 100 m; Magazin Pistole 12 | | `re3-studie.md` 28 (GTA 3) |
-| Takt | aus `erfahrung-altes-spiel.json` WEAPONS `rate` (0,3 / 0,6 / 0,085 / 0,85 / 0,55 / 0,11 / 1,4), auf die Runde gerundet | altes Spiel [P] |
+| Takt | aus `erfahrung-altes-spiel.json` WEAPONS `rate` (0,3 / 0,6 / 0,085 / 0,85 / 0,55 / 0,11 / 1,4), auf Zehntel gerundet (ganze Runden) | altes Spiel [P] |
 | Schaden Revolver 45, MP 15, Sturmgewehr 30; Magazine außer Pistole; Nachladen; Reichweite Revolver, MP, Abgesägte; Nah-Grenze Schrot 5 m / 3 m, danach linear bis 30 % an der Reichweite | | **A** (Verhältnisse des alten Spiels: Revolver doppelt so stark wie die Pistole, MP halb so stark) |
 | Preise der Waffen | Pistole 500 (Makarow „vor einigen Jahren 250 Euro, ohne Munition“, Berliner Zeitung 2012, rund 490 DM); Revolver 400 („Revolver sind 50 Euro billiger“, Berliner Zeitung 2010); Sturmgewehr 700 („modernes Sturmgewehr 450–700 DM“ in den 1990ern, Balkan); MP 1000 („Maschinenpistole für 500 Euro“, 2014, nur als Überschrift gelesen – **A**); Schrotflinte 600, Abgesägte 350, Scharfschützengewehr 2500 **A** | Recherche (Quellen unten); 1996 eher billiger als 2010 (Abzug der Westgruppe, Balkan) |
 | Packung | Preise aus `daten/preise.json` → `muni` (Entscheidung 09.11.: „alles kostet so viel wie in echt“); Schuss je Packung **A** | |
