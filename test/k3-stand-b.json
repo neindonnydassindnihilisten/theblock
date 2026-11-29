@@ -31,8 +31,8 @@
   "paket": "B5: neuer Kern Polizeiwagen (Einheiten von Polizei I nah als Wagen im Verkehr, B5b Unfall-Meldung); polizei.js und polizei2.js unverändert"
  },
  "src/k3/autoklau.js": {
-  "sha1": "f77ec47fbfc0f3252590ea4c0f1a7fb29e6dc77f",
-  "seit": "Lauf 8, B6",
+  "sha1": "49e1f583bc9be6e38e91a6b3a1971f8cdf54b4f8",
+  "seit": "Lauf 8, B6 Fassung 2 (nach dem zweiten Prüfer)",
   "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I)"
  }
 }

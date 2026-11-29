@@ -2,7 +2,8 @@
 // Nur in der Probe-Spieldatei der Spur B (welt3.py mit AUSBAU_B=1). Hängt den Kern src/k3/autoklau.js an Verkehr, Läufer, NPC I und Polizei I der Probe (wie gesamt.js, markierte Stelle).
 // Taste F zu Fuß: steht kein Wagen des Motors bis 3,4 m (den nimmt der Motor selbst), versucht der Kern zu klauen (geparkt: aufbrechen, im Verkehr: Fahrer herausziehen).
 // Der geklaute Wagen wird ein Wagen des Motors (Eintrag in karren, Fahrwerk wie gewählt, Länge und Farbe wie vorher); fortgenommene Wagen legt die Probe weit weg (die Nummern der
-// anderen Wagen bleiben, Polizei II kennt Wagen als „K<Nummer>/<Farbe>“). Alles Sichtbare ist PLATZHALTER: Zettel, Kästchen über dem Wagen beim Aufbrechen (gelb, mit Alarm rot blinkend).
+// anderen Wagen bleiben, Polizei II kennt Wagen als „K<Nummer>/<Farbe>“). Steht ein stehengelassener Wagen als Wagen des Verkehrs auf der Spur, liegt der Wagen des Motors weit weg;
+// F neben ihm steigt wieder ein (der Kern nimmt ihn aus dem Verkehr, die Probe stellt den Wagen des Motors dorthin). Alles Sichtbare ist PLATZHALTER: Zettel, Kästchen über dem Wagen beim Aufbrechen (gelb, mit Alarm rot blinkend).
 (function () {
   'use strict';
   const k = window.__k3 && window.__k3(), np = window.__npc && window.__npc(), po = window.__polizei && window.__polizei(), p2 = window.__polizei2 && window.__polizei2();
@@ -16,14 +17,22 @@
   let AK = null;
   const spielerAuto = () => { if (typeof imAuto === 'undefined' || !imAuto) return null; return (AK && AK.wagen.find(w => w.k === imAuto)) || { probe: true }; };
   // eingestiegen: der Wagen wird ein Wagen des Motors
+  // den Wagen des Motors an die Lage des Kerns stellen (nach dem Stehen auf der Spur: dort, wo der Verkehr ihn hatte)
+  const stelle = (c, w) => { c.x = w.x; c.z = w.y; c.b = w.a + Math.PI / 2; c.v = 0; if (c.fz) { FZ.setze(c.fz, c.x, c.z, c.b); if (c.lenker) { c.lenker.vorher = { x: c.x, y: c.z, b: c.b }; c.lenker.rest = 0; } } };
   const einsteigen = w => {
-    const c = { x: w.x, z: w.y, b: w.a + Math.PI / 2, v: 0, lenk: 0, L: w.l, B: w.b, H: w.l > 6 ? 2.9 : 1.45, f: FARBEN ? FARBEN[w.farbe % FARBEN.length] : [0.5, 0.5, 0.5], n: '[geklaut]' };
-    const d = fahrphysik(); if (d) { c.wagen = WAHL; c.fz = FZ.neuesAuto(d, c.x, c.z, c.b, c.L, c.B); c.lenker = new FZ.Lenker(c.fz); }
-    karren.push(c); w.k = c; imAuto = c; if (typeof AL !== 'undefined') AL = null; if (d) FZ.schalte(c.fz, 1);
+    let c = w.k;
+    if (!c) { c = { x: w.x, z: w.y, b: w.a + Math.PI / 2, v: 0, lenk: 0, L: w.l, B: w.b, H: w.l > 6 ? 2.9 : 1.45, f: FARBEN ? FARBEN[w.farbe % FARBEN.length] : [0.5, 0.5, 0.5], n: '[geklaut]' };
+      const d = fahrphysik(); if (d) { c.wagen = WAHL; c.fz = FZ.neuesAuto(d, c.x, c.z, c.b, c.L, c.B); c.lenker = new FZ.Lenker(c.fz); }
+      karren.push(c); w.k = c; } else stelle(c, w);
+    imAuto = c; if (typeof AL !== 'undefined') AL = null; if (c.fz) FZ.schalte(c.fz, 1);
   };
+  // steht der Wagen als Wagen des Verkehrs auf der Spur, zeichnet ihn der Motor als Verkehr – der Wagen des Motors liegt so lange weit weg (die Nummer bleibt)
+  const geist = (w, an) => { if (!w.k) return; if (an) { w.k.x = -100000; w.k.z = -100000; w.k.v = 0; if (w.k.fz) FZ.setze(w.k.fz, -100000, -100000, 0); } else stelle(w.k, w); };
+  // Fahrgast im Bus, in der Bahn oder im Taxi: gesperrt wie in gesamt.js (zweiter Prüfer, Befund 9)
+  const fahrgast = () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi(); return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); };
   AK = new Autoklau({ verkehr: V, fuss: F, npc: N, polizei: P, sichtbar: sicht, farben: FARBEN ? FARBEN.length : 10, spieler_auto: spielerAuto, einsteigen,
-    lage: w => (w.k ? lageK(w.k) : w),
-    frei: () => (Q && Q.gewahrsam ? 'gewahrsam' : Q && Q.drin ? 'drin' : null) });
+    lage: w => (w.k ? lageK(w.k) : w), geist,
+    frei: () => (Q && Q.gewahrsam ? 'gewahrsam' : Q && Q.drin ? 'drin' : fahrgast() ? 'fahrgast' : null) });
   W.melde_an('autoklau', 'folgen', AK); W.melde_an('autoklau_vor', 'stadt', AK.vor_system()); AK.verbinde(W);
   // fortgenommene Wagen: weit weg legen (Nummern der übrigen bleiben)
   const nimm0 = AK.nimm.bind(AK); AK.nimm = w => { nimm0(w); if (w.k) { w.k.x = -100000; w.k.z = -100000; w.k.v = 0; if (w.k.fz) FZ.setze(w.k.fz, -100000, -100000, 0); } };
@@ -32,7 +41,7 @@
     if (e.code !== 'KeyF' || e.repeat) return;
     if (typeof imAuto !== 'undefined' && imAuto) return;                                 // aussteigen macht der Motor
     const sp = window.__sp; if (sp) for (const c of karren) if (Math.hypot(c.x - sp.x, c.z - sp.z) < 3.4) return;   // einsteigen in einen Wagen des Motors macht der Motor
-    const r = AK.versuche(); meldung = r.ok ? (r.art === 'park' ? 'Aufbrechen … ' + r.dauer_s + ' s' + (r.alarm ? ' – ALARM' : '') : 'Fahrer herausziehen … ' + r.dauer_s + ' s') : (r.grund === 'nichts' ? '' : 'geht nicht: ' + r.grund);
+    const r = AK.versuche(); meldung = r.ok ? r.art === 'eigen' ? 'eingestiegen' : (r.art === 'park' ? 'Aufbrechen … ' + r.dauer_s + ' s' + (r.alarm ? ' – ALARM' : '') : 'Fahrer herausziehen … ' + r.dauer_s + ' s') : (r.grund === 'nichts' ? '' : 'geht nicht: ' + r.grund);
   });
   W.ereignisse.hoere(e => {
     if (e.art === 'auto_geklaut') meldung = 'Geklaut (' + (e.daten.herkunft === 'park' ? 'geparkt' : 'aus dem Verkehr') + ') – du fährst ' + e.daten.wagen;

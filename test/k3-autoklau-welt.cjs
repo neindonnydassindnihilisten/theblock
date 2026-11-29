@@ -54,9 +54,9 @@ async function pruefe(datei) {
     if (!g) f.push('Fall leer: kein stehender Wagen bis 150 m in 40 s'); else {
       await taste(); const e = await p.evaluate(S => { const v = __autoklau(); for (let s = 0; s < (S.raus_s + 0.2) * 30; s++) __schritt(1 / 30, 1);
         const ev = v.W.ereignisse, c = typeof imAuto !== 'undefined' ? imAuto : null, w = v.AK.wagen[v.AK.wagen.length - 1], P = __polizei().P;
-        return { geklaut: v.AK.z.geklaut, im: !!(c && w && w.k === c), herkunft: w ? w.herkunft : null, imVerkehr: v.V.autos.some(a => a.nr === w.nr && w.herkunft === 'verkehr'), melder: P.melder.size, raube: v.AK.z.raube }; }, SOLL);
-      r.push('Verkehr (Wagen ' + g.nr + '): ' + (e.im ? 'im Wagen (' + e.herkunft + ')' : 'nicht drin') + ', noch im Verkehr: ' + e.imVerkehr + ', Melder der Polizei ' + e.melder);
-      if (!e.im || e.herkunft !== 'verkehr') f.push('nach F und 1,5 s nicht im Wagen aus dem Verkehr'); if (e.imVerkehr) f.push('geklauter Wagen noch im Verkehr'); if (!e.melder) f.push('Fahrer ist kein Melder der Polizei');
+        return { geklaut: v.AK.z.geklaut, im: !!(c && w && w.k === c), herkunft: w ? w.herkunft : null, imVerkehr: v.V.autos.some(a => a.nr === w.nr && w.herkunft === 'verkehr'), melder: P.melder.size, raube: v.AK.z.raube, wie: v.AK.z.fahrer_melden ? 'melden' : v.AK.z.fahrer_fliehen ? 'fliehen' : v.AK.z.fahrer_fern ? 'fern' : '?' }; }, SOLL);
+      r.push('Verkehr (Wagen ' + g.nr + '): ' + (e.im ? 'im Wagen (' + e.herkunft + ')' : 'nicht drin') + ', noch im Verkehr: ' + e.imVerkehr + ', Fahrer: ' + e.wie + ', Melder der Polizei ' + e.melder);
+      if (!e.im || e.herkunft !== 'verkehr') f.push('nach F und 1,5 s nicht im Wagen aus dem Verkehr'); if (e.imVerkehr) f.push('geklauter Wagen noch im Verkehr'); if (e.wie === 'melden' && !e.melder) f.push('Fahrer meldet, ist aber kein Melder der Polizei'); if (e.wie === '?') f.push('kein Fahrer nach dem Herausziehen');
       // (3) Sachfahndung über die Knöpfe
       await klick('Anzeige jetzt'); await p.evaluate(() => { for (let s = 0; s < 15; s++) __schritt(1 / 30, 1); }); await klick('Streife 25 m neben dich');
       const h = await p.evaluate(() => { for (let s = 0; s < 45; s++) __schritt(1 / 30, 1); const v = __autoklau(), P = __polizei().P; return { gesucht: v.AK.wagen.filter(w => w.gesucht).length, stufe: P.fahndung.stufe, erkannt: v.AK.z.erkannt, auto: P.fahndung.beschreibung && P.fahndung.beschreibung.auto, mk: P.merkmale().auto, meldung: v.meldung() }; });
