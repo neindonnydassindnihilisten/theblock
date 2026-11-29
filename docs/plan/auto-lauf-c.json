@@ -1,11 +1,11 @@
 {
  "status": "läuft",
- "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T12:05:51+01:00",
+ "start": "2026-11-29T14:28:16+01:00",
+ "herzschlag": "2026-11-29T14:28:16+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
- "paket": "C2/C3 (Gegenproben laufen) · C4 Reaktionen auf Kampf (angefangen: Bauzettel, Prüfung zuerst)",
+ "paket": "C2/C3 Gegenproben-Stand prüfen · C4 Reaktionen auf Kampf weiter (Prüfung steht, Kern?)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: C4 wird in einem eigenen Arbeitsbaum gebaut, bis die Gegenproben C2/C3 durch sind"
+ "notiz": "Lauf 5 (Opus 5.5) übernimmt die verwaiste Sperre (Herzschlag 12:05, Lauf 4 endete ohne Freigabe); nächster Schritt: Stand von C4 lesen"
 }
