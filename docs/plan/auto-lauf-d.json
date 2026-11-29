@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T18:23:43+01:00",
+ "status": "läuft",
+ "start": "2026-11-29T18:38:44+01:00",
+ "herzschlag": "2026-11-29T18:38:44+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "D6 weiter (Platte Dienstleistungszentrum, weitere Läden) – nächster Lauf",
+ "paket": "Lauf 2: Kurzstand lesen, dann D6 weiter",
  "erledigt": [
   "D1",
   "D2",
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 1 beendet um 18:23: D1–D5 und D6 Ärzte gebaut und geprüft, Kurzstand Fassung 2; Abnahme bis auf „Übergabe vollständig“ grün (uebergabe.md darf die Spur nicht ändern).",
+ "jetzt": "Lauf 2 gestartet 18:38: Kurzstand lesen, Lage prüfen; Ende spätestens 21:30.",
  "notiz": "Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
