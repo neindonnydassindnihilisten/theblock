@@ -38,6 +38,14 @@
   function stilWahl(klasse, nr) { const A = STIL_ANTEIL[klasse] || STIL_ANTEIL.standard, z = K3 && K3.wuerfel ? K3.wuerfel('fahrstil', nr) : 0.5; return z < A[0] ? 'vorsichtig' : z < A[0] + A[1] ? 'normal' : 'forsch'; }
   // AUSBAU-B (B3d): ab diesem Tempo gilt der Vordermann auf demselben Weg als fahrender Pulk (m/s)
   const PULK_V = 2.0;
+  // AUSBAU-B Anfang (B1f, Lauf 10, Auftrag 2026-11-29-0918-ausbau-b, Bauzettel docs/plan/bauzettel-nebenspur-ab.md): lange Wagen neben der Nachbarspur.
+  // Am Knick einer Spur liegt der Kasten eines langen Wagens als Sehne innen über der Linie und reicht in die Nachbarspur (gemessen 29.11.: art/karte3/ausbau-b/b10-b1-flackern.txt;
+  // zwei Wagen bis 5,2 m berühren sich nirgends). Ist einer von zwei Wagen auf Nachbarspuren derselben Richtung länger als lang_m, gibt der mit der Nase weiter hinten nach:
+  // berühren sich die Kästen (beide rundum rand_m größer), wenn beide bis zeit_s weiterfahren (Schritt schritt_s; der andere mit seinem Tempo, der Hintere mit anfahr m/s² schneller
+  // werdend – so schnell fährt der forscheste Stil an, STIL.forsch.a), bremst er mit der kleinsten Verzögerung (Stufen von brems_schritt bis brems_max), mit der sie sich bis zeit_s
+  // nicht berühren – früh gesehen sanft, spät stark (Wahl W59)
+  const NB = { lang_m: 6.0, zeit_s: 4.0, schritt_s: 0.1, anfahr: 1.8, rand_m: 0.12, brems_schritt: 0.25, brems_max: 9.0 };
+  // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
   //   dem Wagen wird geschaut). Reicht der Platz nicht, damit der Einsatzwagen vorbeikommt, hält er nicht an, sondern fährt weiter (der Einsatzwagen folgt ihm, bis Platz ist)
@@ -209,6 +217,8 @@
 
     // ---------- Vordermann und Haltelinie auf dem eigenen Weg ----------
     voraus(a) { const f = this.voraus0(a);
+      // AUSBAU-B (B1f): lange Wagen neben der Nachbarspur – der Hintere bremst, so wenig es reicht, damit sich die Kästen am Knick nicht berühren
+      { const nb = this.nebenspur(a); if (nb) f.nbBrems = nb; }
       if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a, this.hindernisse, 25); if (h < f.gap) { f.gap = h; f.vv = 0; } }
       if (this.fussHindernisse && this.fussHindernisse.length) { const h = this.hindernis(a, this.fussHindernisse, 50); if (h < f.gap) { f.gap = h; f.vv = 0; } }   // Läufer auf dem Übergang (src/k3/fuss.js): 50 m, damit aus 50 km/h ruhig gebremst wird
       // AUSBAU-B (B3a): wer auf der Gegenspur vorbeifährt, ist für den Gegenverkehr ein Hindernis (Nase, Mitte, Heck)
@@ -440,6 +450,7 @@
         const sStern = IDM.s0 + Math.max(0, a.v * P_.T + a.v * (a.v - vv) / (2 * Math.sqrt(P_.a * IDM.b)));
         let acc = P_.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
         acc = Math.max(-9, acc);
+        if (f.nbBrems) acc = Math.min(acc, -f.nbBrems);   // AUSBAU-B (B1f)
         a.v = Math.max(0, a.v + acc * dt);
         if (a.v > rotE) a.v = Math.max(rotE, a.v - 2 * EZ.brems * dt);   // AUSBAU-B (B5, D15): das IDM folgt dem fallenden Wunschtempo zu langsam – der Einsatzwagen bremst selbst (höchstens 5 m/s²)
         let ds = a.v * dt;
@@ -521,6 +532,63 @@
     // Einsatzwagen auf der Mitte der Spur, der Wagen daneben war nur 1,4 m nach rechts gerückt (gefunden mit der Prüfung Polizeiwagen P11, 29.11.)
     machtPlatz(a, x, seg) { return !!(a.einsatz && x.platz && x.platz.wegen === a && x.seg === seg.id && x.d <= a.d + 0.5); }
     // Lage des Hecks von a auf der Linie segId (Meter ab ihrem Anfang); Infinity, wenn a ganz über sie hinaus ist
+    // AUSBAU-B Anfang (B1f): Nachbarspur derselben Richtung (auch schon im Bogen davor); nur wenn einer der beiden länger als NB.lang_m ist; der mit der Nase weiter vorn (auf die eigene Spur umgerechnet;
+    // gleich: kleinere Nummer) fährt, der andere folgt ihm, wenn sich die Kästen bis NB.zeit_s berühren würden
+    nebenspur(a) {
+      const ca = this.nbLage(a); if (!ca) return 0;
+      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null;
+      for (const t of R.spuren) {
+        if (t.i === ca.i) continue; const id = 'S' + ca.r + '_' + t.i, ts = this.seg.get(id); if (!ts) continue;
+        // die Nachbarspur und die Bögen, die in sie führen (wer gerade einbiegt, liegt mit der Nase noch davor)
+        const kand = this.nbRein(id).reduce((L, b) => L.concat(this.seg.get(b).autos), ts.autos.slice());
+        for (const x of kand) {
+          if (x === a || x.fort || (a.l <= NB.lang_m && x.l <= NB.lang_m)) continue;
+          const cx = this.nbLage(x); if (!cx || cx.r !== ca.r || cx.i !== t.i) continue;
+          const xp = cx.pos > 0 ? cx.pos * ca.L / ts.L.l : cx.pos;
+          if (xp < ca.pos || (xp === ca.pos && x.nr > a.nr)) continue;
+          ba = ba || this.bahn(a); const bx = this.bahn(x);
+          // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: mit anfahr schneller werdend)?
+          const trifft = (b) => {
+            // a einen Schritt voraus: der andere kann in diesem Schritt schon gefahren sein, a fährt erst noch (gemessen 29.11.: sonst Berührung bei Richtung 116 trotz Regel)
+            for (let t_ = 0; t_ <= NB.zeit_s + 1e-9; t_ += NB.schritt_s) {
+              const ta = t_ + NB.schritt_s, sa = b > 0 ? (ta < a.v / b ? a.v * ta - b * ta * ta / 2 : a.v * a.v / (2 * b)) : a.v * ta + NB.anfahr * ta * ta / 2;
+              // nur solange beide Nasen auf den Spuren dieser Richtung bleiben (die Kreuzung danach regelt die Freigabe, G13)
+              if (ca.pos + sa > ca.L || cx.pos + x.v * t_ > ts.L.l) return false;
+              const ka = this.kastenAuf(ba, a, a.d + sa), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + x.v * t_);
+              if (!ka || !kx) return false;
+              if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
+            }
+            return false;
+          };
+          if (!trifft(0)) continue;
+          // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
+          let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
+          while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
+          brems = Math.max(brems, hi * NB.brems_schritt);
+        }
+      }
+      return brems;
+    }
+    // Lage eines Wagens zu einer mehrspurigen Richtung: auf ihrer Spur (Meter ab Anfang) oder im Bogen, der in sie führt (negativ: Meter bis zum Anfang)
+    nbLage(a) {
+      const s = this.seg.get(a.seg); if (!s) return null;
+      if (s.art === 'spur') { const R = this.N.richtungen[s.r]; return R && R.spuren.length > 1 ? { r: s.r, i: s.i, pos: a.d, L: s.L.l } : null; }
+      const n = this.seg.get(s.nach); if (!n) return null; const R = this.N.richtungen[n.r];
+      return R && R.spuren.length > 1 ? { r: n.r, i: n.i, pos: a.d - s.L.l, L: n.L.l } : null;
+    }
+    nbRein(id) {
+      if (!this.nbRein_) { this.nbRein_ = new Map(); for (const s of this.seg.values()) if (s.art === 'bogen') { const l = this.nbRein_.get(s.nach) || []; l.push(s.id); this.nbRein_.set(s.nach, l); } }
+      return this.nbRein_.get(id) || [];
+    }
+    // Kasten auf dem geplanten Weg (bahn), Nase s Meter ab dem Anfang des eigenen Segments; liegt das Heck davor, gerade nach hinten (wie kastenBei)
+    kastenAuf(bahn, a, s) {
+      const f = bahn(s); if (!f) return null; let h;
+      if (s - a.l >= 0) h = bahn(s - a.l); else { const s0 = this.seg.get(a.seg), st = lage(s0.L, 0), r = a.l - s; h = { x: st.x - Math.cos(st.w) * r, y: st.y - Math.sin(st.w) * r }; }
+      if (!h) return null;
+      return this.rechteck((f.x + h.x) / 2, (f.y + h.y) / 2, Math.atan2(f.y - h.y, f.x - h.x), a.l, this.breite(a.l));
+    }
+    groesser(k) { return Object.assign({}, k, { hl: k.hl + NB.rand_m, hb: k.hb + NB.rand_m }); }
+    // AUSBAU-B Ende
     heckAuf(a, segId) { if (a.seg === segId) return a.d - a.l; const s = this.seg.get(segId); return s ? this.heckIm(a, s) : Infinity; }
     // AUSBAU-B Ende
     // AUSBAU-B (B3b): seitlicher Versatz eines Wagens: rechts ran (platz, Anteil k) oder links (links, Anteil) – senkrecht zur Linie am Ort der Nase
@@ -832,6 +900,6 @@
   function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
-  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LAENGSTE, LANG_KL, STIL, STIL_ANTEIL };
+  const V3 = { Verkehr, Blase, GEGEND, linie, lage, IDM, TAKT, LAENGE, LAENGSTE, LANG_KL, STIL, STIL_ANTEIL, NB };   // AUSBAU-B (B1f): NB
   if (typeof module !== 'undefined' && module.exports) module.exports = V3; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Verkehr3: V3 });
 })(typeof window !== 'undefined' ? window : globalThis);
