@@ -1,0 +1,221 @@
+// THE BLOCK – Messung Geld-Leiter A12 (Ausbau-Lauf 15 der Spur A, 29.11.2026, Auftrag 2026-11-29-1248-ausbau-a; Bauzettel docs/plan/bauzettel-geldleiter-ab.md).
+// Alle Wege zu Geld und Ruf in der Gesamtwelt (gesamt.js baue, alle Kerne der Spur, Daten der Probe-Spieldatei, je Weg eine eigene Welt gleicher Saat): ein Spieler-Ablauf je Weg,
+// der nur über die Schnittstellen der Kerne handelt und „mit Bezugstempo“ geht (Luftlinie × 1,32 bei 4 m/s, wie der Langlauf in test/k3-telefon.cjs). Sollwerte in SOLL (F66) mit Begründung im Bauzettel.
+// Gemessen je Weg: D-Mark je echte Spielstunde (sauber, schwarz), Ruf je Stunde, Fahndungen und Festnahmen je Stunde, Startkapital; dazu die Leiter (Zeit bis Laden, Wohnung, Labor, Mietshaus).
+// Aufruf: node test/k3-geldleiter.cjs [--kurz] [--ausgang]   intern: --kern <datei> --ziel <src/k3/x.js> (Gegenprobe: ein verfälschter Kern ersetzt den Kern gleichen Namens), --mutation
+'use strict';
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
+const KURZ = A_.includes('--kurz') || MUT, log = MUT ? () => {} : console.log;
+const PRUEF = ['GL1 Wege gemessen', 'GL2 sauber langsamer, aber sicherer', 'GL3 Leiter in vernünftiger Spielzeit', 'GL4 kein Weg macht alle anderen überflüssig', 'GL5 Geld aus dem Nichts 0'];
+const H = 3600, TAG = 86400, ECHT_H = 30 * H;   // eine echte Stunde = 30 Spielstunden (fundament.js SPIELSEK_JE_SEK 30)
+const SOLL = {
+  // Dauer je Weg in echten Stunden (--kurz: Gegenproben)
+  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 0.6, musik: 0.6, fund: 0.6, telefon: 1, ware: 0.6, ueberfall: 0.6, schutzgeld: 6 } : { arbeit: 3, tagelohn: 3, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 2.5, ware: 1.5, ueberfall: 1.5, schutzgeld: 12 },
+  tempo: 4.0, umweg: 1.32,                         // Bezugstempo (test/k3-telefon.cjs Langlauf)
+  leiter_h: { laden: 4, wohnung: 8, labor: 10, mietshaus: 20 }, mietshaus_min_h: 2,   // S2 (Bauzettel Abschnitt 4)
+  faktor_max: 4,                                   // S3: schnellster Weg höchstens 4 × der zweitschnellste
+  amort_h: [2, 30],                                // S3: Amortisation still
+  schutz_laeden: 12, ware_sorte: 'w7', ware_n: 30, ware_start_dm: 2000
+};
+const lade = n => require(path.join(DIR, n + '.js'));
+// Gegenprobe: --kern <datei> ersetzt den Kern, dessen Name in --ziel steht
+const ZIEL = arg('--ziel'), KERN = arg('--kern');
+const lk = n => (ZIEL && KERN && path.basename(ZIEL, '.js') === n) ? require(KERN) : lade(n);
+let M, GS;
+try {
+  M = { K3: lk('fundament'), G3: lk('geld'), W3: lk('wirtschaft'), LW: lk('lieferwagen'), B3: lk('betriebe'), V3: lk('verkehr'), FU: lk('fuss'), L3: lk('leute'), N3: lk('npc'), M2: lk('npc2'),
+    P3: lk('polizei'), P2: lk('polizei2'), OE: lk('oepnv'), MF: lk('mitfahren'), TX: lk('taxi'), SB: lk('strassenbahn'), AR: lk('arbeit'), KK: lk('kleinkram'), AU: lk('aufstieg'), IM: lk('immobilien'),
+    WA: lk('ware'), LA: lk('labor'), FD: lk('fund'), FM: lk('flohmarkt'), TF: lk('telefon'), SU: lk('sucht'), RA: lk('rausch'), SP: lk('spielstand') };
+  GS = require(path.join(DIR, 'gesamt.js'));
+} catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
+const PROBE = path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
+const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('const D={') + 8; let t = 0, inS = false, esc = false;
+  for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; }
+    if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
+const liesf = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const IMD = liesf('art/karte3/immobilien-daten.json'), FDS = liesf('art/karte3/fund-daten.json'), FMS = liesf('art/karte3/flohmarkt-daten.json'), TFS = liesf('art/karte3/telefon-daten.json');
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDS), k3fm: JSON.parse(FMS), k3tf: JSON.parse(TFS) }), D0 = neueD();
+const erg = [];
+function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
+log('=== Messung Geld-Leiter A12 (test/k3-geldleiter.cjs' + (KURZ ? ', kurz' : '') + ') ===');
+const SAAT = 7, START = TAG + 7 * H;   // Dienstag 7 Uhr (Tag 0 = Montag)
+function welt(o = {}) { const T = GS.baue(M, neueD(), { saat: SAAT, start: START, nur: o.nur }); T.W.spieler = { x: 0, y: 0, blick: 0, tempo: 0 }; return T; }
+const ok = r => !!(r && r.ok);
+const an = (T, x, y) => { T.W.spieler.x = x; T.W.spieler.y = y; };
+const ab = (T, x, y) => Math.hypot(T.W.spieler.x - x, T.W.spieler.y - y);
+// gehen mit Bezugstempo: die Zeit vergeht (die Welt läuft), dann steht der Spieler am Ziel
+const reise = (T, x, y) => { const d = ab(T, x, y) * SOLL.umweg; if (d > 0.5) T.W.laufe_echt(d / SOLL.tempo); an(T, x, y); T.W.schritt(); };
+const warte = (T, s) => T.W.laufe_echt(s);
+const tuer = l => l.tuer ? [l.tuer[0], l.tuer[1]] : [l.x, l.y];
+const LAEDEN = D0.k3w.laeden.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
+const naechste = (T, liste, f = () => true) => liste.filter(f).map(l => [l, Math.hypot(tuer(l)[0] - T.W.spieler.x, tuer(l)[1] - T.W.spieler.y)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+const offen = (T, id) => { const L = T.Wi.laeden.get(id), s = T.Be && T.Be.S.get(id), t = T.W.uhr.t, tag = Math.floor(t / TAG); return !!L && (!s || s.stand === 'offen') && T.Wi.offen(L, tag, (t - tag * TAG) / 60); };
+const ORT = name => { const o = D0.orte.find(o => o.n === name); return o ? [o.x, o.z] : null; };
+const MARKT = ORT('Test: Leute – Markt (Streit, Gefahr)') || [0, 0];
+const spielerGeld = T => { let s = 0, w = 0; for (const t of T.G.toepfe()) if (t.besitzer === 'spieler') { s += t.s; w += t.w; } return [s, w]; };
+const frei = (T, bis) => { let n = 0; while (T.Q && T.Q.gewahrsam && T.W.uhr.t < bis && n++ < 400) warte(T, 30); };
+// ---------- ein Weg: eigene Welt, Startkapital vom Entwickler (zählt ab), Ablauf bis zur Dauer ----------
+const WEGE = [];
+function miss(name, klasse, h, ablauf, o = {}) {
+  const T = welt(o), f = []; T.W.schritt(); T.W.schritt();
+  const start = o.start_dm || 0; if (start) T.G.schoepfe('sp:bar', start * 100, o.start_art || 's', 'entwickler');
+  const g0 = spielerGeld(T), r0 = T.Au ? T.Au.ruf : 0, fa0 = T.P ? T.P.z.fahndungen : 0, fe0 = T.Q ? T.Q.z.festnahmen : 0, t0 = T.W.uhr.t, ende = t0 + h * ECHT_H, ms = Date.now();
+  let info = {};
+  try { info = ablauf(T, ende, f) || {}; } catch (e) { f.push('ABSTURZ ' + name + ': ' + String(e && e.message || e).split('\n')[0]); }
+  if (T.W.uhr.t < ende) warte(T, (ende - T.W.uhr.t) / 30);
+  const g1 = spielerGeld(T), eh = (T.W.uhr.t - t0) / ECHT_H, p = T.G.pruefe();
+  const W = { name, klasse, h: eh, ds: (g1[0] - g0[0]) / 100, dw: (g1[1] - g0[1]) / 100, start_dm: start, ruf: ((T.Au ? T.Au.ruf : 0) - r0) / eh, fahndungen: ((T.P ? T.P.z.fahndungen : 0) - fa0) / eh,
+    festnahmen: ((T.Q ? T.Q.z.festnahmen : 0) - fe0) / eh, geld_pruefe: Object.values(p).some(v => v) ? p : null, info, fehler: f, s: (Date.now() - ms) / 1000 };
+  W.rate = (W.ds + W.dw) / eh; W.rate_s = W.ds / eh; W.rate_w = W.dw / eh; WEGE.push(W);
+  log('  · ' + name.padEnd(22) + ' ' + W.rate.toFixed(0).padStart(7) + ' DM/h (sauber ' + W.rate_s.toFixed(0) + ', schwarz ' + W.rate_w.toFixed(0) + '), Ruf ' + W.ruf.toFixed(1) + '/h, Fahndungen ' + W.fahndungen.toFixed(2) + '/h, Festnahmen ' + W.festnahmen.toFixed(2) + '/h, ' + eh.toFixed(2) + ' h, ' + W.s.toFixed(0) + ' s ' + JSON.stringify(info) + (f.length ? ' FEHLER ' + f.slice(0, 3).join(' · ') : ''));
+  return { T, W };
+}
+// ---------- die Abläufe ----------
+const AB = {
+  // Anstellung am nächsten Kiosk mit freiem Platz: jede Schicht, die geht; dazwischen am Laden warten
+  arbeit(T, ende, f) {
+    const L = naechste(T, LAEDEN, l => l.art === 'kiosk' && l.tuer).find(l => { reise(T, ...tuer(l)); return ok(T.Ar.annehmen(l.id)); });
+    if (!L) { f.push('Fall leer: keine Stelle'); return; } let n = 0;
+    while (T.W.uhr.t < ende) { if (!T.Ar.schicht && ok(T.Ar.beginnen())) n++; warte(T, 30); if (!T.Ar.stelle) { f.push('Stelle weg: ' + JSON.stringify(T.Ar.zuletzt.weg)); break; } }
+    if (T.Ar.schicht) T.Ar.beenden(); return { laden: L.id, schichten: n };
+  },
+  // Tagelohn am nächsten Betrieb mit Tagelohn: jeden Morgen anheuern, 4 Stunden, sonst warten
+  tagelohn(T, ende, f) {
+    const L = naechste(T, LAEDEN, l => T.Kk.R.tagelohn_arten.includes(l.art) && l.tuer)[0]; if (!L) { f.push('Fall leer: kein Betrieb'); return; } reise(T, ...tuer(L)); let n = 0;
+    while (T.W.uhr.t < ende) { if (!T.Kk.tagelohn && ok(T.Kk.anheuern(L.id))) n++; warte(T, 30); }
+    return { betrieb: L.id, tage: n };
+  },
+  // Pfand: die nächste Stelle mit Flaschen, bis der Beutel voll ist, dann der nächste offene Laden mit Pfand
+  pfand(T, ende, f) {
+    let n = 0; while (T.W.uhr.t < ende) {
+      const q = T.Kk.stellen.filter(q => q.n > 0).sort((a, b) => ab(T, a.x, a.y) - ab(T, b.x, b.y))[0];
+      if (T.Kk.beutel >= T.Kk.R.beutel_max || (!q && T.Kk.beutel > 0) || (q && ab(T, q.x, q.y) > 400 && T.Kk.beutel > 0)) {
+        const L = naechste(T, LAEDEN, l => T.Kk.R.pfand_arten.includes(l.art) && l.tuer && offen(T, l.id))[0]; if (!L) { warte(T, 60); continue; }
+        reise(T, ...tuer(L)); if (ok(T.Kk.abgeben(L.id))) n++; continue; }
+      if (!q) { warte(T, 120); continue; } reise(T, q.x, q.y); T.W.schritt();
+    } return { abgaben: n, flaschen: T.Kk.z.flaschen };
+  },
+  // Straßenmusik am Markt: Gitarre beim nächsten Trödel (zählt ab), dann spielen, solange es geht
+  musik(T, ende, f) {
+    const L = naechste(T, LAEDEN, l => l.art === T.Kk.R.gitarre_art && l.tuer).find(l => { reise(T, ...tuer(l)); return offen(T, l.id) && ok(T.Kk.kaufe_gitarre(l.id)); });
+    if (!L) { f.push('Fall leer: keine Gitarre'); return; } reise(T, ...MARKT);
+    while (T.W.uhr.t < ende) { if (!T.Kk.musik) T.Kk.spiele(); warte(T, 30); } return { lieder: T.Kk.z.lieder, muenzen: T.Kk.z.muenzen };
+  },
+  // Tonnen und Container: das nächste nicht leere Ding durchwühlen, mit voller Tasche zum nächsten offenen Trödel
+  fund(T, ende, f) {
+    let n = 0; while (T.W.uhr.t < ende) {
+      if (T.Fd.tasche.length >= T.Fd.R.tasche_max) { const L = naechste(T, LAEDEN, l => l.art === T.Fd.R.troedel_art && l.tuer && offen(T, l.id))[0]; if (!L) { warte(T, 60); continue; } reise(T, ...tuer(L)); if (ok(T.Fd.verkaufe(L.id))) n++; else warte(T, 60); continue; }
+      const d = T.Fd.dinge().filter(x => !T.Fd._leer(x)).sort((a, b) => ab(T, a.x, a.y) - ab(T, b.x, b.y))[0]; if (!d) { warte(T, 120); continue; }
+      reise(T, d.x, d.y); T.Fd.wuehle(d.id);
+    } return { gewuehlt: T.Fd.z.gewuehlt, verkauft: n };
+  },
+  // Telefon-Kurier: die nächste klingelnde Zelle, abnehmen; nur Kurier (zu Fuß), sonst die nächste
+  telefon(T, ende, f) {
+    let n = 0, ja = 0; while (T.W.uhr.t < ende) {
+      const z = T.Tf.klingelnde().slice().sort((a, b) => ab(T, a.x, a.y) - ab(T, b.x, b.y))[0]; if (!z) { warte(T, 60); continue; }
+      reise(T, z.x, z.y); const r = T.Tf.abnehmen(); if (!ok(r)) { warte(T, 60); continue; } n++;
+      if (r.angebot.art !== 'kurier' || !ok(T.Tf.annehmen())) { warte(T, 60); continue; } const A = T.Tf.auftrag;
+      reise(T, A.a.x, A.a.y); reise(T, A.b.x, A.b.y); warte(T, 2); if (T.Tf.zuletzt && T.Tf.zuletzt.ok && T.Tf.zuletzt.nr === A.nr) ja++;
+      if (T.Q && T.Q.gewahrsam) frei(T, ende);
+    } return { abgenommen: n, geschafft: ja };
+  },
+  // Ware: beim nächsten Hehler 30 Stück kaufen, am Markt an Läufer ticken (bis 3 m), leer → nachkaufen
+  ware(T, ende, f) {
+    const S = SOLL.ware_sorte; let n = 0;
+    while (T.W.uhr.t < ende) {
+      if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
+      if (!(T.Wa.tasche[S] > 0)) { const h = naechste(T, T.Wa.hehler().map(x => Object.assign({ tuer: [x.x, x.y] }, x)), x => offen(T, x.id))[0]; if (!h) { warte(T, 120); continue; } reise(T, h.x, h.y);
+        const k = Math.min(SOLL.ware_n, Math.floor(spielerGeld(T).reduce((a, b) => a + b, 0) / T.Wa.einkaufspreis(S))); if (k < 1 || !ok(T.Wa.kaufe(h.id, S, k))) { warte(T, 120); continue; } reise(T, ...MARKT); }
+      const m = (T.F ? T.F.leute : []).map(m => [m, T.F.lage(m)]).filter(([m]) => !(T.Wa.gefragt.has('n' + m.nr))).sort((a, b) => ab(T, a[1].x, a[1].y) - ab(T, b[1].x, b[1].y))[0];
+      if (!m || ab(T, m[1].x, m[1].y) > 150) { reise(T, ...MARKT); warte(T, 20); continue; }
+      reise(T, m[1].x, m[1].y); const q = T.F.lage(m[0]); an(T, q.x, q.y); if (ok(T.Wa.ticke(m[0].nr, S))) n++;
+    } return { verkauft: n, stueck: T.Wa.z.stueck };
+  },
+  // Ladenüberfall: der nächste offene Laden ohne Vorsicht, 8 echte Sekunden bleiben, 300 m weg, warten bis die Fahndung endet
+  ueberfall(T, ende, f) {
+    let n = 0, beute = 0; while (T.W.uhr.t < ende) {
+      if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
+      const tag = Math.floor(T.W.uhr.t / TAG), L = naechste(T, LAEDEN, l => l.tuer && T.Be.S.get(l.id) && T.Be.S.get(l.id).handel && T.Be.S.get(l.id).vorsichtig_bis < tag && offen(T, l.id))[0];
+      if (!L) { warte(T, 120); continue; } reise(T, ...tuer(L)); const g = spielerGeld(T)[1]; if (!ok(T.Be.ueberfall(L.id))) { warte(T, 30); continue; }
+      warte(T, 8); if (spielerGeld(T)[1] > g) { n++; beute += spielerGeld(T)[1] - g; }
+      const p = T.W.spieler, w = Math.atan2(p.y - L.y, p.x - L.x); reise(T, p.x + 300 * Math.cos(w), p.y + 300 * Math.sin(w));
+      for (let i = 0; i < 40 && T.P && T.P.fahndung.stufe > 0 && !(T.Q && T.Q.gewahrsam); i++) warte(T, 15);
+    } return { ueberfaelle: n, beute_dm: Math.round(beute / 100) };
+  },
+  // Schutzgeld: an den nächsten Einzel-Läden fordern, dann jeden Tag reihum abholen
+  schutzgeld(T, ende, f) {
+    const liste = []; for (const l of naechste(T, LAEDEN, l => l.tuer && T.Be.S.get(l.id) && T.Be.einzel(T.Be.S.get(l.id).L))) { if (liste.length >= SOLL.schutz_laeden) break; reise(T, ...tuer(l)); if (ok(T.Be.schutzgeld_fordern(l.id))) liste.push(l); }
+    if (!liste.length) { f.push('Fall leer: kein Schutzgeld'); return; } let b = 0;
+    while (T.W.uhr.t < ende) { if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
+      for (const l of liste) { const s = T.Be.S.get(l.id); if (!s.schutz || !(s.schutz.offen_pf > 0)) continue; reise(T, ...tuer(l)); const r = T.Be.schutzgeld_abholen(l.id); if (ok(r)) b += r.betrag; }
+      warte(T, 1800); }
+    return { laeden: liste.length, kassiert_dm: Math.round(b / 100) };
+  }
+};
+// ---------- still: Mietshaus, eigener Laden (mit Waschen) – Welt ohne Leute (die Wirtschaft rechnet ohne Zufall) ----------
+const NUR = ['geld', 'wirtschaft', 'betriebe', 'immobilien', 'aufstieg', 'spielstand'];
+function still() {
+  const r = {};
+  { const T = welt({ nur: NUR }); T.W.schritt(); T.W.schritt(); const H_ = [...T.Im.haeuser.values()].map(X => [X, T.Im.preis_haus(X.id)]).filter(x => x[1] > 0).sort((a, b) => a[1] - b[1])[0];
+    if (H_) { T.G.schoepfe('sp:bar', H_[1], 's', 'entwickler'); an(T, H_[0].x, H_[0].y); const k = T.Im.kaufe_haus(H_[0].id); const t0 = T.W.uhr.t; T.W.laufe(60 * TAG); an(T, H_[0].x, H_[0].y); const m = T.Im.miete_abholen(H_[0].id);
+      const eh = (T.W.uhr.t - t0) / ECHT_H, b = ok(m) ? (m.pf || m.betrag || 0) / 100 : 0; r.mietshaus = { id: H_[0].id, preis_dm: H_[1] / 100, gekauft: ok(k), miete_dm: b, rate: b / eh, amort_h: b > 0 ? (H_[1] / 100) / (b / eh) : Infinity, pruefe: T.G.pruefe() }; } }
+  { const T = welt({ nur: NUR }); T.W.schritt(); T.W.schritt(); T.W.laufe(7 * TAG);
+    const B = LAEDEN.filter(l => l.tuer && T.Be.kaufbar(l.id) && T.Be.S.get(l.id).stand === 'offen').map(l => [l, T.Be.preis(l.id)]).sort((a, b) => a[1] - b[1])[0];
+    if (B) { const [l, P] = B; T.G.schoepfe('sp:bar', P, 's', 'entwickler'); T.G.schoepfe('sp:bar', 50000000, 'w', 'entwickler'); an(T, ...tuer(l)); const k = T.Be.kaufen(l.id);
+      const w0 = T.G.bilanz.gewaschen, t0 = T.W.uhr.t; if (ok(k)) T.Be.einlegen(l.id, 50000000); T.W.laufe(30 * TAG); an(T, ...tuer(l)); const a = T.Be.abholen(l.id); const eh = (T.W.uhr.t - t0) / ECHT_H;
+      const ein = ok(a) ? a.betrag / 100 : 0, gew = (T.G.bilanz.gewaschen - w0) / 100;
+      r.laden = { id: l.id, art: l.art, preis_dm: P / 100, gekauft: ok(k), einnahmen_dm: ein, rate: ein / eh, wasch_rate: gew / eh, amort_h: ein > 0 ? (P / 100) / (ein / eh) : Infinity, pruefe: T.G.pruefe() }; } }
+  r.wohnung_dm = Math.min(...D0.k3im.wohnungen.map(x => x.preis_dm)); r.wohnung_labor_dm = Math.min(...D0.k3im.wohnungen.filter(x => ['arm', 'einfach'].includes(x.s)).map(x => x.preis_dm));
+  return r;
+}
+
+// ---------- Lauf ----------
+const t_ms = Date.now();
+const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'schwarz', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
+for (const k of Object.keys(AB)) miss(k, klasse[k], SOLL.dauer_h[k], AB[k], k === 'ware' ? { start_dm: SOLL.ware_start_dm, start_art: 'w' } : {});
+const ST = still();
+log('  · still: ' + JSON.stringify(ST));
+// Klasse nach dem Geld, das wirklich ankam (Messung, nicht Annahme)
+for (const W of WEGE) W.klasse_gemessen = W.rate_w > Math.abs(W.rate_s) ? 'schwarz' : 'sauber';
+// ---------- GL1 Wege gemessen ----------
+{ const f = []; for (const W of WEGE) { if (W.fehler.length) f.push(W.name + ': ' + W.fehler.join(', ')); if (!(W.rate > 0)) f.push(W.name + ': kein Geld (' + W.rate.toFixed(0) + ' DM/h)'); if (W.klasse_gemessen !== W.klasse) f.push(W.name + ': Klasse ' + W.klasse_gemessen + ' statt ' + W.klasse); }
+  for (const k of ['mietshaus', 'laden']) if (!ST[k] || !ST[k].gekauft || !(ST[k].rate > 0)) f.push('still ' + k + ': ' + JSON.stringify(ST[k]));
+  pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, 8).join(' · ') : WEGE.length + ' Wege und 2 stille, jeder bringt Geld in seiner Klasse'); }
+const saub = WEGE.filter(W => W.klasse === 'sauber'), schw = WEGE.filter(W => W.klasse === 'schwarz'), best = L => L.slice().sort((a, b) => b.rate - a.rate)[0];
+// ---------- GL2 sauber langsamer, aber sicherer ----------
+{ const f = [], bs = best(saub), bw = best(schw);
+  if (!(bs && bw && bs.rate < bw.rate)) f.push('sauber ' + (bs && bs.name) + ' ' + (bs ? bs.rate.toFixed(0) : '–') + ' DM/h nicht unter schwarz ' + (bw && bw.name) + ' ' + (bw ? bw.rate.toFixed(0) : '–'));
+  for (const W of saub) if (W.fahndungen > 0 || W.festnahmen > 0) f.push(W.name + ' (sauber) mit Risiko ' + W.fahndungen.toFixed(2) + '/h');
+  if (!schw.some(W => W.fahndungen > 0)) f.push('kein schwarzer Weg mit Risiko');
+  pruef(PRUEF[1], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'bester sauberer Weg ' + bs.name + ' ' + bs.rate.toFixed(0) + ' DM/h < bester schwarzer ' + bw.name + ' ' + bw.rate.toFixed(0) + ' DM/h; sauber ohne Risiko'); }
+// ---------- GL3 Leiter ----------
+// erst nur sauber bis zum ersten Laden; danach zusätzlich die Einnahmen des Ladens und Schwarzgeld, gewaschen höchstens so schnell wie der Laden wäscht; Labor kostet jedes Geld (labor.js)
+const LEITER = (() => { const rs = best(saub) ? best(saub).rate : 0, rw = best(schw) ? best(schw).rate : 0, L = ST.laden || { preis_dm: Infinity, rate: 0, wasch_rate: 0 }, MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 };
+  const t_laden = L.preis_dm / rs, sauber_mit = rs + L.rate + Math.min(rw, L.wasch_rate * 0.85);
+  const t_wohnung = t_laden + ST.wohnung_labor_dm / sauber_mit, t_labor = t_wohnung + 45000 / (sauber_mit + Math.max(0, rw - L.wasch_rate)), t_mh = t_labor + MH.preis_dm / sauber_mit;
+  return { laden: t_laden, wohnung: t_wohnung, labor: t_labor, mietshaus: t_mh, nur_sauber_wohnung: ST.wohnung_labor_dm / rs, sauber_mit, rs, rw }; })();
+{ const f = []; for (const k of Object.keys(SOLL.leiter_h)) if (!(LEITER[k] <= SOLL.leiter_h[k])) f.push(k + ' nach ' + (isFinite(LEITER[k]) ? LEITER[k].toFixed(1) : '∞') + ' h (Soll ≤ ' + SOLL.leiter_h[k] + ')');
+  if (!(LEITER.mietshaus >= SOLL.mietshaus_min_h)) f.push('Mietshaus schon nach ' + LEITER.mietshaus.toFixed(1) + ' h');
+  pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
+// ---------- GL4 kein Weg macht alle anderen überflüssig ----------
+{ const f = [], R = WEGE.slice().sort((a, b) => b.rate - a.rate), dom = (a, b) => a.rate >= b.rate && a.fahndungen <= b.fahndungen && a.start_dm <= b.start_dm;
+  for (const a of WEGE) if (WEGE.every(b => b === a || dom(a, b))) f.push(a.name + ' ist in Rate, Risiko und Startkapital mindestens so gut wie jeder andere Weg');
+  if (R.length > 1 && R[0].rate > SOLL.faktor_max * R[1].rate) f.push(R[0].name + ' ' + R[0].rate.toFixed(0) + ' DM/h > ' + SOLL.faktor_max + ' × ' + R[1].name + ' ' + R[1].rate.toFixed(0));
+  for (const k of ['mietshaus', 'laden']) { const a = ST[k] && ST[k].amort_h; if (!(a >= SOLL.amort_h[0] && a <= SOLL.amort_h[1])) f.push(k + ' amortisiert sich in ' + (isFinite(a) ? a.toFixed(1) : '∞') + ' h (Soll ' + SOLL.amort_h.join('–') + ')'); }
+  pruef(PRUEF[3], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Rangfolge: ' + R.map(W => W.name + ' ' + W.rate.toFixed(0)).join(', ') + '; Amortisation Mietshaus ' + (ST.mietshaus ? ST.mietshaus.amort_h.toFixed(1) : '–') + ' h, Laden ' + (ST.laden ? ST.laden.amort_h.toFixed(1) : '–') + ' h'); }
+// ---------- GL5 Geld aus dem Nichts ----------
+{ const f = []; for (const W of WEGE) if (W.geld_pruefe) f.push(W.name + ': ' + JSON.stringify(W.geld_pruefe)); for (const k of ['mietshaus', 'laden']) if (ST[k] && Object.values(ST[k].pruefe).some(v => v)) f.push(k + ': ' + JSON.stringify(ST[k].pruefe));
+  pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'geld.pruefe in allen ' + (WEGE.length + 2) + ' Welten 0'); }
+
+const gruen = erg.filter(e => e.ok).length;
+const tab = ['| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |', '|---|---|---|---|---|---|---|---|---|',
+  ...WEGE.map(W => '| ' + W.name + ' | ' + W.klasse + ' | ' + W.rate.toFixed(0) + ' | ' + W.rate_s.toFixed(0) + ' | ' + W.rate_w.toFixed(0) + ' | ' + W.ruf.toFixed(1) + ' | ' + W.fahndungen.toFixed(2) + ' | ' + W.festnahmen.toFixed(2) + ' | ' + W.start_dm + ' |'),
+  ...['mietshaus', 'laden'].filter(k => ST[k]).map(k => '| ' + k + ' (still) | sauber | ' + ST[k].rate.toFixed(0) + ' | | | | | | ' + ST[k].preis_dm + ' (Amortisation ' + ST[k].amort_h.toFixed(1) + ' h) |'),
+  '', 'Leiter (echte Stunden): Laden ' + LEITER.laden.toFixed(1) + ', Wohnung ' + LEITER.wohnung.toFixed(1) + ', Labor ' + LEITER.labor.toFixed(1) + ', Mietshaus ' + LEITER.mietshaus.toFixed(1) + '; nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h'];
+const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen (' + ((Date.now() - t_ms) / 1000).toFixed(0) + ' s)';
+if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' '));
+console.log(zeile);
+if (!MUT && !KERN) { const aus = erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n\n' + tab.join('\n') + '\n\n' + JSON.stringify({ WEGE: WEGE.map(W => Object.assign({}, W, { fehler: W.fehler })), ST, LEITER }) + '\n' + zeile + '\n';
+  fs.writeFileSync(path.join(ROOT, A_.includes('--ausgang') ? 'art/karte3/geldleiter-ausgangswert.txt' : 'art/karte3/geldleiter-test.txt'), aus); log(tab.join('\n')); }
+process.exit(gruen === PRUEF.length ? 0 : 1);
