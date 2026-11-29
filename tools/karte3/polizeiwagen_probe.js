@@ -16,7 +16,7 @@
     const alle = P.einheiten; P.einheiten = alle.filter(u => !PW.hat(u)); marken = P.einheiten.length;
     try { if (vorher) vorher(kasten, bodenY, eye, AF); } finally { P.einheiten = alle; }
     balken = 0; const an = Math.floor(performance.now() / 250) % 2 === 0;
-    const wagen = [...PW.wagen.values()].map(x => x.a).concat(PW.waisen);
+    const wagen = [...PW.wagen.values()].map(x => x.a).concat(PW.waisen.map(w => w.a));
     for (const a of wagen) { if (a.fort) continue; const q = V.koerper(a); if (Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) > 400) continue;
       kasten(q.x, bodenY(q.x, q.y) + 1.5, q.y, q.a + Math.PI / 2, 0.45, 1.3, 0.14, a.blaulicht ? (an ? [0.1, 0.3, 1] : [0.85, 0.9, 1]) : [0.12, 0.12, 0.14]); balken++; }
   };

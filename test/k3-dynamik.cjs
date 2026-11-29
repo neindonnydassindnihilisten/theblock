@@ -14,7 +14,7 @@ const ALLE = ['D1 Vorbeifahren am stehenden Bus über die Gegenspur', 'D2 Vorbei
   'D4 Vorbeifahren über die Nachbarspur derselben Richtung', 'D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei', 'D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet',
   'D7 Fahrstile: Anteile, Abstand, Anfahren, Ungeduld', 'D8 Stau an der Ampel bildet sich und löst sich', 'D9 Dichte nach Uhrzeit (San Andreas popcycle)',
   'D10 Vorbeifahren: Sonderfälle (zwei hintereinander, Gasse/Kreisel/Bahn, getrennte Fahrbahn, Kurve, Gegenverkehr am Bus, Einmündung, Fenster, Zeitbedarf)', 'D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien', 'D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur', 'D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist',
-  'D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7)'];
+  'D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7)', 'D15 Einsatzwagen bei Rot höchstens 30 km/h in den Knoten, bei Grün nicht gebremst (B5, Lauf 7)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log, erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); beleg[name] = (beleg[name] || []).concat(b); }
@@ -276,6 +276,26 @@ if (will('D14')) {
   if (ueber === null) f.push('der Einsatzwagen kam in ' + SOLL.k_s + ' s nicht über die Kreuzung (Grund ' + V.grund + ')'); else if (an !== null && ueber - an > SOLL.k_warte_max_s) f.push('über die Kreuzung erst ' + (ueber - an).toFixed(1) + ' s nach dem Ankommen');
   if (stoss) f.push(stoss + ' Schritte mit Berührung');
   pruef(P_('D14'), !f.length, f.length ? f : ['Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie ' + an.toFixed(1) + ' s, über die Kreuzung ' + ueber.toFixed(1) + ' s, keine Berührung']);
+}
+
+// ================= D15 Einsatzwagen bei Rot langsam in den Knoten =================
+// AUSBAU-B (B5, Lauf 7, Befund 1.2 des zweiten Prüfers B5): StVO § 35 Abs. 8 – Sonderrechte nur mit gebührender Rücksicht; Sollwert eigene Tabelle (30 km/h, Wahl W38)
+if (will('D15')) {
+  const f = [], t15 = [], { gerade } = PN, ROT_V = 30 / 3.6;
+  for (const [name, gruenWO] of [['Rot', false], ['Grün', true]]) {
+    const N = PN.netz({ knoten: [{ art: 'rand' }, { art: 'kreuzung', regel: 'ampel' }],
+      richtungen: [{ nach: 1, spuren: [gerade([0, 0], [400, 0])] }, { nach: 0, spuren: [gerade([412, 0], [700, 0])] }, { nach: 1, spuren: [gerade([406, -200], [406, -6])] }, { nach: 0, spuren: [gerade([406, 6], [406, 200])] }],
+      boegen: [{ knoten: 1, von: [0, 0], nach: [1, 0], p: gerade([400, 0], [412, 0]), feinde: [[1, 6, 6]] }, { knoten: 1, von: [2, 0], nach: [3, 0], p: gerade([406, -6], [406, 6]), feinde: [[0, 6, 6]] }],
+      phasen: { 1: { umlauf: 300, versatz: 0, phasen: gruenWO ? [{ gruen: [0], von: 0, bis: 290 }, { gruen: [1], von: 292, bis: 299 }] : [{ gruen: [1], von: 0, bis: 290 }, { gruen: [0], von: 292, bis: 299 }], gelb: 3 } } });
+    const { w, V } = welt(N, 15); const E = V.neu('S0_0', 100, { v: 15, klasse: 'normal', weg: [0], einsatz: true }); E.wunsch = 1.2; let rein = null, vmax = 0;
+    for (let s = 0; s < 40 * 30 && rein === null; s++) { const vor = E.seg; w.schritt(); if (!V.autos.includes(E)) break; if (E.seg === 'S0_0') vmax = Math.max(vmax, E.v); if (vor === 'S0_0' && E.seg === 'B0') rein = E.v; }
+    if (rein === null) f.push(name + ': Fall leer – der Einsatzwagen kam nicht in den Knoten');
+    else if (!gruenWO && rein > ROT_V + 0.3) f.push('bei Rot mit ' + (rein * 3.6).toFixed(0) + ' km/h in den Knoten (Soll ≤ 30)');
+    else if (gruenWO && rein < ROT_V + 2) f.push('bei Grün auf ' + (rein * 3.6).toFixed(0) + ' km/h gebremst (Soll: nicht auf 30 km/h – nur bei Rot)');
+    if (vmax < 12) f.push(name + ': Fall leer – vorher nicht schnell (' + (vmax * 3.6).toFixed(0) + ' km/h)');
+    if (rein !== null) t15.push(name + ': mit ' + (rein * 3.6).toFixed(0) + ' km/h in den Knoten (vorher bis ' + (vmax * 3.6).toFixed(0) + ' km/h)');
+  }
+  pruef(P_('D15'), !f.length, f.length ? f : t15);
 }
 
 // ================= D7 Fahrstile =================

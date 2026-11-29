@@ -6,7 +6,7 @@
 // Einsatz) und die Einheit liest ihre Lage von ihm. polizei.js, polizei2.js und verkehr.js bleiben unverändert: der Kern umhüllt an der Instanz von Polizei I `fahre(u, dt)` und
 // `lage(u)` (so wie Polizei I `weiter` an den Läufern und Polizei II `sicht`/`einsatz` an Polizei I).
 // B5b: auf `unfall_meldung` (B4, verkehrsleute.js) fährt die nach Fahrzeit nächste freie Streife mit Blaulicht zum Unfall, steht dort und fährt danach wieder Streife.
-// Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (Wahlen W34–W37 in docs/plan/wahlen-b.md).
+// Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (Wahlen W34–W38 in docs/plan/wahlen-b.md). Fassung 2 nach dem zweiten Prüfer B5 (art/karte3/ausbau-b/b5-zweiter-pruefer.md).
 (function (wurzel) {
   'use strict';
   const REGELN = {
@@ -33,12 +33,12 @@
       const kat = o.typen && o.typen.fahrzeuge ? new Map(o.typen.fahrzeuge.map(f => [f.id, f])) : new Map();
       this.L = { streife: (kat.get('streife') || {}).laenge_m || this.R.laenge.streife, sperre: (kat.get('streife') || {}).laenge_m || this.R.laenge.sperre, sek: (kat.get('wanne') || {}).laenge_m || this.R.laenge.sek };
       this.modell = { streife: 'streife', sperre: 'streife', sek: 'wanne' };
-      this.welt = null; this.runde = 0;
+      this.welt = null; this.runde = 0; this.enden = this.P.z.enden;
       this.wagen = new Map();            // Einheit (id) → { u, a, wegRef, zr, zd, plan, cur, da, stop, ohne, sync, odo, k }
-      this.waisen = [];                  // Wagen, deren Einheit fort ist: stehen, bis sie außer Sicht sind
+      this.waisen = [];                  // Wagen, deren Einheit fort ist: { a, v0, t0 } – bremsen weich, stehen ohne Blaulicht, fort, sobald sie außer Sicht sind (Befund 2.1, 2.2)
       this.warten = new Map();           // Einheit (id) → Runde, seit der sie fern auf einen Platz wartet; 'vorbei' = Wartezeit dieser Annäherung verbraucht
       this.unfaelle = []; this.orte = new Map();
-      this.z = { erschienen: 0, entfernt: 0, uebergeben: 0, versetzt: 0, waisen: 0, umgeplant: 0, gewendet: 0, ausgestiegen: 0, gewartet: 0, ohne_plan: 0, unfall_meldungen: 0, unfall_fahrten: 0, unfall_fertig: 0, unfall_abgebrochen: 0, unfall_verfallen: 0 };
+      this.z = { erschienen: 0, entfernt: 0, uebergeben: 0, versetzt: 0, waisen: 0, umgeplant: 0, gewendet: 0, ausgestiegen: 0, gewartet: 0, ohne_plan: 0, unfall_meldungen: 0, unfall_fahrten: 0, unfall_weiter: 0, unfall_fertig: 0, unfall_abgebrochen: 0, unfall_verfallen: 0 };
       // Bögen je Paar von Richtungen (für den Weg der Einheit als Bögen des Verkehrs)
       this.paar = new Map(); for (const b of this.V.N.boegen) { const k = b.von[0] + '>' + b.nach[0]; (this.paar.get(k) || this.paar.set(k, []).get(k)).push(b); }
       for (const l of this.paar.values()) l.sort((x, y) => x.von[1] - y.von[1] || x.nach[1] - y.nach[1] || x.id - y.id);
@@ -94,12 +94,15 @@
       if (u.zr !== null && u.zr !== undefined) { if (this.P.plane(u, u.zr, u.zd, u.modus) === null) { this.z.ohne_plan++; u.zr = u.r; u.zd = u.d; u.weg = []; } }
       else u.weg = [];
     }
-    zuWaise(W) { this.wagen.delete(W.u.id); this.waisen.push(W.a); this.z.waisen++; }
+    zuWaise(W) { this.wagen.delete(W.u.id); W.a.einsatz = false; W.a.blaulicht = false; this.waisen.push({ a: W.a, v0: W.a.v, t0: this.runde, hold: null }); this.z.waisen++; }
+    // gleichmäßig mit brems bremsen ab v0 (Runde t0): Rest, den das Grenztempo dieses Tempos hat
+    restZeit(v0, t0) { const vz = Math.max(0, v0 - this.R.brems * (this.runde - t0) / 30); return vz > 0 ? vz * vz / (2 * this.R.brems) : 0; }
+    halte(a, h) { if (a.v === 0) { if (!h.hold || h.hold.seg !== a.seg) h.hold = { seg: a.seg, d: a.d }; else a.d = h.hold.d; } else h.hold = null; }
     imBlick(a) { return this.V.imBlick(a, this.sichtbar); }
 
     // Lage des Wagens auf Spur 0 seiner Richtung: Mitte des Wagens; im Bogen das Ende der Richtung, aus der er kommt
     auf0(a) { const s = this.V.seg.get(a.seg); if (s.art === 'spur') return { r: s.r, d: Math.max(0, a.d - a.l / 2) * this.P.RLEN[s.r] / s.L.l }; const b = this.V.N.boegen[s.b.id]; return { r: b.von[0], d: this.P.RLEN[b.von[0]] }; }
-    einsatzFahrt(u, t) { return u.modus === 'einsatz' && u.zr !== null && u.zr !== undefined && (u.zustand === 'zugriff' || u.zustand === 'unfall' || (u.zustand === 'einsatz' && t >= u.ab)); }
+    einsatzFahrt(u, t) { return u.modus === 'einsatz' && u.zr !== null && u.zr !== undefined && (u.zustand === 'zugriff' || ((u.zustand === 'unfall' || u.zustand === 'einsatz') && t >= u.ab)); }
     // ein Ziel, an dem die Einheit stehen bleibt (nicht durchfährt): Zugriff, SEK und Sperre, Unfall
     haltZiel(u) { return u.zustand === 'zugriff' || u.art !== 'streife' || u.zustand === 'unfall'; }
     sollStehen(u, W) { return u.zustand === 'halt' || u.zustand === 'steht' || ((u.zr === null || u.zr === undefined) && (this.haltZiel(u) || W.ohne > this.R.ohne_ziel_s * 30)); }
@@ -163,11 +166,14 @@
           const zp = P.punkt_bei(j.x, j.y);
           const frei = P.einheiten.filter(u => u.art === 'streife' && u.zustand === 'streife' && u.r !== null).map(u => [P.plane(Object.assign({}, u, { weg: [] }), zp.r, zp.d, 'einsatz'), u]).filter(x => x[0] !== null).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1));
           if (!frei.length) continue;
-          const u = frei[0][1]; P.plane(u, zp.r, zp.d, 'einsatz'); u.zustand = 'unfall'; u.ab = t; j.u = u; j.zustand = 'fahrt'; this.z.unfall_fahrten++;
+          const u = frei[0][1]; P.plane(u, zp.r, zp.d, 'einsatz'); u.zustand = 'unfall'; u.ab = t + P.R.ausruecken_s; j.u = u; j.zp = zp; j.zustand = 'fahrt'; this.z.unfall_fahrten++;   // Ausrücken wie Polizei I (Befund 2.6)
         }
         if (j.zustand === 'fahrt' || j.zustand === 'steht') {
-          const u = j.u; if (u.zustand !== 'unfall' || !P.einheiten.includes(u)) { this.unfaelle.splice(this.unfaelle.indexOf(j), 1); this.z.unfall_abgebrochen++; continue; }
-          if (j.zustand === 'fahrt') { if (this.fahre(u, dt)) { j.zustand = 'steht'; j.an = t; u.zr = null; u.zd = null; u.weg = []; u.modus = 'streife'; } }
+          const u = j.u;
+          // endet eine Fahndung, setzt Polizei I alle Streifen auf „streife“ – der Unfall-Einsatz geht weiter (Befund 1.3); anderes (Zugriff, Probe-Halt) beendet ihn
+          if (u.zustand === 'streife' && P.z.enden !== this.enden && P.einheiten.includes(u)) { u.zustand = 'unfall'; if (j.zustand === 'fahrt') P.plane(u, j.zp.r, j.zp.d, 'einsatz'); else { u.zr = null; u.weg = []; } this.z.unfall_weiter++; }
+          if (u.zustand !== 'unfall' || !P.einheiten.includes(u)) { this.unfaelle.splice(this.unfaelle.indexOf(j), 1); this.z.unfall_abgebrochen++; continue; }
+          if (j.zustand === 'fahrt') { if (t < u.ab) continue; if (this.fahre(u, dt)) { j.zustand = 'steht'; j.an = t; u.zr = null; u.zd = null; u.weg = []; u.modus = 'streife'; } }
           else if (t - j.an >= this.R.unfall_bleib_s) { u.zustand = 'streife'; u.zr = null; u.weg = []; this.unfaelle.splice(this.unfaelle.indexOf(j), 1); this.z.unfall_fertig++; }
         }
       }
@@ -178,9 +184,9 @@
       this.welt = welt; this.runde++; const V = this.V, P = this.P, R = this.R, t = welt.uhr.t, sp = welt.spieler;
       const ab = (a) => { const k = V.koerper(a); return Math.hypot(k.x - sp.x, k.y - sp.y); };
       // Waisen: stehen bleiben, außer Sicht fort
-      for (const a of [...this.waisen]) { if (a.fort || !V.autos.includes(a)) { this.waisen.splice(this.waisen.indexOf(a), 1); continue; }
-        if (!this.imBlick(a)) { V.entferne(a, 'polizeiwagen'); this.waisen.splice(this.waisen.indexOf(a), 1); this.z.entfernt++; continue; }
-        a.einsatz = false; a.steht = 0; this.bremse(a, Math.max(0, a.v * a.v / (2 * R.brems)), dt); }
+      for (const w of [...this.waisen]) { const a = w.a; if (a.fort || !V.autos.includes(a)) { this.waisen.splice(this.waisen.indexOf(w), 1); continue; }
+        if (!this.imBlick(a)) { V.entferne(a, 'polizeiwagen'); this.waisen.splice(this.waisen.indexOf(w), 1); this.z.entfernt++; continue; }
+        a.einsatz = false; a.blaulicht = false; a.steht = 0; this.bremse(a, this.restZeit(w.v0, w.t0), dt); this.halte(a, w); }
       const da = new Set(P.einheiten);
       for (const W of [...this.wagen.values()]) {
         const u = W.u, a = W.a;
@@ -210,25 +216,28 @@
         if (W.zr !== null && W.zr !== undefined && !W.da && W.plan.length === 0) { if (sg.art === 'spur' && sg.r === W.zr) { if (u.d >= W.zd - 0.5) W.da = true; } else if (W.warAuf) W.da = true; }
         W.warAuf = W.zr !== null && W.zr !== undefined && W.plan.length === 0 && sg.art === 'spur' && sg.r === W.zr;
         // fort, wenn weit weg und außer Sicht
-        if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a)) { V.entferne(a, 'polizeiwagen'); this.z.entfernt++; this.fern(W); continue; }
+        // nie wartend an Rot (re3-studie.md 5.2; Befund 2.7)
+        if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a) && !(V.amRot(sg) && a.v < 0.3)) { V.entferne(a, 'polizeiwagen'); this.z.entfernt++; this.fern(W); continue; }
         // Tempo, Blaulicht, Stehen; vor dem Aufräumen der Blase geschützt (wie Bus, Taxi, Lieferwagen)
         W.ohne = u.zr === null || u.zr === undefined ? W.ohne + 1 : 0;
         const ein = this.einsatzFahrt(u, t); a.einsatz = ein; a.blaulicht = ein || u.zustand === 'unfall' || u.zustand === 'zugriff' || (u.art !== 'streife' && u.zustand === 'steht');
         a.wunsch = ein ? P.R.v_einsatz_mal : 1; a.vmax = ein ? P.R.v_einsatz_max : P.R.v_streife; a.steht = 0;
+        { const g = sg.art === 'spur' ? Math.min(a.vmax, sg.v0 * a.wunsch) : a.vmax; if (a.v > g) a.v = Math.max(g, a.v - R.brems_max * dt); }   // Befund 3.4: nie länger schneller als die Einheit
         const k = V.koerper(a); W.odo += Math.hypot(k.x - W.k.x, k.y - W.k.y); W.k = k;
         let rest = null;
         // jetzt stehen: Tempo fällt gleichmäßig mit brems (Bremsweg v² / (2 · brems)); als Rest ausgedrückt, den das Grenztempo dieses Tempos hat
-        if (this.sollStehen(u, W)) { if (!W.stop) W.stop = { v0: a.v, t0: this.runde }; const vz = Math.max(0, W.stop.v0 - R.brems * (this.runde - W.stop.t0) / 30); rest = vz > 0 ? vz * vz / (2 * R.brems) : 0; }
+        if (this.sollStehen(u, W)) { if (!W.stop) W.stop = { v0: a.v, t0: this.runde }; rest = this.restZeit(W.stop.v0, W.stop.t0); }
         else { W.stop = null; if (this.haltZiel(u) && W.zr !== null && W.zr !== undefined && W.plan.length === 0 && sg.art === 'spur' && sg.r === W.zr) rest = Math.max(0, (W.zd - u.d) * sg.L.l / P.RLEN[sg.r]); }
         if (rest !== null) this.bremse(a, rest, dt);
         // steht er, bleibt er an der Stelle (das Anfahren des IDM aus dem Stand wird jede Runde zurückgenommen, wie beim Bus am Halt)
-        if (rest !== null && a.v === 0) { if (!W.hold || W.hold.seg !== a.seg) W.hold = { seg: a.seg, d: a.d }; else { a.d = W.hold.d; } } else W.hold = null;
+        if (rest !== null) this.halte(a, W); else W.hold = null;
       }
       // Zugriff (Polizei II) zählt als Ankunft bei der Fahndung (Polizei I zählt das Ende ab der Ankunft der ersten Einheit; wer unterwegs erkennt und zugreift, kommt nie
       // „suchend“ an – mit der langsameren Anfahrt im Verkehr endete die Fahndung in der Runde nach dem Zugriff; Wahl W36)
-      if (P.fahndung.stufe && P.fahndung.ankunft === null && P.einheiten.some(u => u.zustand === 'zugriff')) { P.fahndung.ankunft = t; this.z.zugriff_ankunft = (this.z.zugriff_ankunft || 0) + 1; }
+      // nur für Einheiten mit Wagen (Befund 2.4: fern bleibt Polizei I, wie sie ist)
+      if (P.fahndung.stufe && P.fahndung.ankunft === null && P.einheiten.some(u => u.zustand === 'zugriff' && this.hat(u))) { P.fahndung.ankunft = t; this.z.zugriff_ankunft = (this.z.zugriff_ankunft || 0) + 1; }
       // B5b
-      this.unfall_schritt(dt, t);
+      this.unfall_schritt(dt, t); this.enden = P.z.enden;
       // nah: Wagen setzen (außer Sicht, mit Platz); ohne Platz wartet die Einheit fern höchstens halten_s
       for (const u of P.einheiten) {
         if (this.hat(u) || u.r === null || u.r === undefined || u.zustand === 'anfahrt' || u.zustand === 'aus') continue;

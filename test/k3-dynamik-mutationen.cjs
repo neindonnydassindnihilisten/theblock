@@ -82,4 +82,8 @@ module.exports = [
   ['G02 Platz endet, sobald die Nase die Spur verlässt', 'verkehr.js', 'this.heckAuf(e, c.platz.seg) > c.d + EZ.vorbei_m', 'e.seg !== c.platz.seg || e.d - e.l > c.d + EZ.vorbei_m', 'D14'],
   ['G03 links nur neben Wagen auf der Spur der Nase', 'verkehr.js', ': c.d > this.heckAuf(e, c.seg) - 2));', ': false));', 'D14'],
   ['G04 Heck des Einsatzwagens nicht versetzt', 'verkehr.js', '(a.d >= a.l || a.links)', '(a.d >= a.l)', 'D14'],
+  ['G08 Einsatzwagen neben dem Ersten fragt nicht', 'verkehr.js', 'if (e && e.seg === seg.id && e.d >= a.d - a.l && this.machtPlatz(e, a, seg)) a = e;', '', 'D14'],
+  ['G05 Einsatzwagen bei Rot ungebremst in den Knoten', 'verkehr.js', 'if (a.einsatz) { if (seg.art', 'if (false) { if (seg.art', 'D15'],
+  ['G06 Einsatzwagen bei Rot mit 50 statt 30 km/h', 'verkehr.js', 'const EZ = { rot_v: 30 / 3.6,', 'const EZ = { rot_v: 50 / 3.6,', 'D15'],
+  ['G07 Einsatzwagen bremst auch bei Grün', 'verkehr.js', "this.licht(a.weg[0]) !== 'gruen') rotE = Math.sqrt(", 'true) rotE = Math.sqrt(', 'D15'],
 ];

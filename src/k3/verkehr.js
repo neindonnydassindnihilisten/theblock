@@ -38,7 +38,7 @@
   function stilWahl(klasse, nr) { const A = STIL_ANTEIL[klasse] || STIL_ANTEIL.standard, z = K3 && K3.wuerfel ? K3.wuerfel('fahrstil', nr) : 0.5; return z < A[0] ? 'vorsichtig' : z < A[0] + A[1] ? 'normal' : 'forsch'; }
   // AUSBAU-B (B3d): ab diesem Tempo gilt der Vordermann auf demselben Weg als fahrender Pulk (m/s)
   const PULK_V = 2.0;
-  const EZ = { hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
+  const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
   //   dem Wagen wird geschaut). Reicht der Platz nicht, damit der Einsatzwagen vorbeikommt, hält er nicht an, sondern fährt weiter (der Einsatzwagen folgt ihm, bis Platz ist)
   const VB = { steht_s: 3, warten_s: 1, luecke_m: 12, vor_frei_m: 20, linie_m: 25, kreuzung_m: 15, v: 20 / 3.6, gleiten_s: 1.5, rest_s: 3, hinten_m: 2, quer_max_m: 5, krumm_m: 0.5, gegen_v: 20 / 3.6, gegen_b: 1.5, einm_m: 25, gegen_vor_m: 10, abbruch_m: 30 };
@@ -361,7 +361,8 @@
       const fertig = [];
       // 1. Freigaben vergeben: je Konfliktpunkt nur eine pro Schritt (Regel 25), wer am längsten wartet zuerst (Regel 24)
       const kandidaten = [];
-      for (const seg of this.seg.values()) if (seg.art === 'spur' && seg.autos.length) { const a = seg.autos[0]; if (a.frei === null && a.weg.length && seg.L.l - a.d < 25) kandidaten.push([a, seg]); }
+      // AUSBAU-B (B5, D14): macht der Erste der Spur einem Einsatzwagen Platz, der neben ihm ist, fragt der Einsatzwagen (vorher nur der Erste – stand der Einsatzwagen auf gleicher Höhe, kam er nie dran)
+      for (const seg of this.seg.values()) if (seg.art === 'spur' && seg.autos.length) { let a = seg.autos[0]; const e = a.platz && a.platz.wegen; if (e && e.seg === seg.id && e.d >= a.d - a.l && this.machtPlatz(e, a, seg)) a = e; if (a.frei === null && a.weg.length && seg.L.l - a.d < 25) kandidaten.push([a, seg]); }
       kandidaten.sort((p, q) => q[0].warten - p[0].warten || p[0].nr - q[0].nr);
       const vergeben = new Set();
       // AUSBAU-B (B1c): solange die Freigaben vergeben werden, bewegt sich kein Wagen – die Lage jedes Wagens wird dafür nur einmal gerechnet (vorher für jede Anfrage alle Wagen zweimal)
@@ -413,6 +414,13 @@
         let v0 = Math.min(seg.v0 * a.wunsch, seg.art === 'bogen' ? seg.v0 : 99, a.vmax || 99);
         // AUSBAU-B (B3a): beim Vorbeifahren langsam
         if (a.vorbei) v0 = Math.min(v0, VB.v);
+        // AUSBAU-B Anfang (B5, Befund 1.2 des zweiten Prüfers B5; Prüfung k3-dynamik D15): der Einsatzwagen fährt bei Rot nur mit höchstens EZ.rot_v in den Knoten (StVO § 35 Abs. 8:
+        // Sonderrechte „nur unter gebührender Berücksichtigung der öffentlichen Sicherheit und Ordnung“) und bremst dafür mit EZ.brems vorher; vorher fuhr er mit vollem Tempo bei Rot hinein
+        let rotE = Infinity;
+        if (a.einsatz) { if (seg.art === 'spur' && a.weg.length && this.phasen[this.N.boegen[a.weg[0]].knoten] && this.licht(a.weg[0]) !== 'gruen') rotE = Math.sqrt(EZ.rot_v * EZ.rot_v + 2 * EZ.brems * Math.max(0, seg.L.l - a.d));
+          else if (seg.art === 'bogen' && this.phasen[seg.b.knoten] && this.licht(seg.b.id) !== 'gruen') rotE = EZ.rot_v;
+          v0 = Math.min(v0, rotE); }
+        // AUSBAU-B Ende
         { const bg = this.busGegen.get(a.seg); if (bg) for (const [d0, d1] of bg) { if (a.d - a.l > d1) continue; v0 = Math.min(v0, Math.sqrt(VB.gegen_v * VB.gegen_v + 2 * VB.gegen_b * Math.max(0, d0 - VB.gegen_vor_m - a.d))); } }
         // AUSBAU-B (B3b): wer rechts ranfährt, hält an der gemerkten Stelle (Bremsweg)
         if (a.platz && a.platz.seg === a.seg && this.platzReicht(a, a.platz.wegen, true)) { const hp = a.platz.halt_d - a.d; if (hp < f.halt) f.halt = Math.max(0, hp); }
@@ -423,7 +431,9 @@
         const sStern = IDM.s0 + Math.max(0, a.v * P_.T + a.v * (a.v - vv) / (2 * Math.sqrt(P_.a * IDM.b)));
         let acc = P_.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
         acc = Math.max(-9, acc);
-        a.v = Math.max(0, a.v + acc * dt); let ds = a.v * dt;
+        a.v = Math.max(0, a.v + acc * dt);
+        if (a.v > rotE) a.v = Math.max(rotE, a.v - 2 * EZ.brems * dt);   // AUSBAU-B (B5, D15): das IDM folgt dem fallenden Wunschtempo zu langsam – der Einsatzwagen bremst selbst (höchstens 5 m/s²)
+        let ds = a.v * dt;
         if (f.gap < 0.3 && f.gap !== Infinity) { this.z.auffahren++; if (this.o.melde) this.o.melde('auffahren', a, f); }
         if (ds > Math.max(0, f.halt)) { const v0_ = a.v; ds = Math.max(0, f.halt); a.v = Math.min(a.v, ds / dt); if ((v0_ - a.v) / dt > 9.5) { this.z.harte_bremsung++; if (this.o.melde) this.o.melde('bremsung', a, f); } }
         a.d += ds;
