@@ -11,7 +11,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 | C3 Schusswaffen und Waffenhandel | 11/11 | 253/253 | `bauzettel-schusswaffen-ab.md` F2 |
 | C4 Reaktionen auf Kampf | 7/7 | 152/152 | `bauzettel-kampfreaktion-ab.md` F2 |
 | C5 Crews und Reviere | 6/6 | 185/185 | `bauzettel-crews-ab.md` F2 |
-| C6 Szenen am Straßenrand | 5/5 | Fassung 2: 101/101; Fassung 3 (Ort 100 m): ZEILE_SZ | `bauzettel-szenen-ab.md` F3 (Abschnitt 6a) |
+| C6 Szenen am Straßenrand | 5/5 | Fassung 2: 101/101; Fassung 3 (Ort 100 m): Z1 30/30, Z2–Z5 offen | `bauzettel-szenen-ab.md` F3 (Abschnitt 6a) |
 | C8 Inventar und Ausrüstung | 6/6 | Fassung 3: ZEILE_INV | `bauzettel-inventar-ab.md` F3 (Abschnitt 7) |
 
 **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Projektinhaber 29.11., 16:3x: Heists ruhen bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind). Kern und Prüfung 5/5; Gegenproben nicht gelaufen, kein zweiter Prüfer, nicht in der Probe. C7b Transporter und C7c Bank entfallen bis dahin.
@@ -28,7 +28,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 - Test: Crews – Meile · Test: Crews – Hafenkneipe · Test: Reaktionen – Markt · Test: Reaktionen – Kiosk
 - Test: Schusswaffen – Hafenkneipe · Test: Schusswaffen – Markt · Test: Nahkampf – Kiosk · Test: Nahkampf – Markt
 - Test: Leben – Apotheke · Test: Leben – Imbiss · Test: Leben – Krankenhaus
-Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“ (je „(Probe)“). Alles Sichtbare ist Platzhalter. Heist (C7a) ist nicht in der Probe. STAND_PROBE
+Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“ (je „(Probe)“). Alles Sichtbare ist Platzhalter. Heist (C7a) ist nicht in der Probe. Probe neu gebaut in Lauf 7 (Szenen Fassung 3), Ladetest SZENEN-WELT: ok.
 
 ## 3. Schnittstellen der Kerne der Spur (nur über diese benutzen)
 - **Leben** `K3.Leben3`: `schaden(n, art, daten)`, `gesperrt()`, `liegt()`, `tempo_faktor()`, `krankenhaus`; Ereignis `spieler_tot`.
@@ -56,8 +56,8 @@ Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reakti
 - Stand hochladen: `python3 tools/ausbau_c_stand.py "<Nachricht>" [--paket …] [--notiz …] [--jetzt "…"] [--frei] [--erledigt …] [--naechstes …]`.
 
 ## 6. Gemessen (Lauf 6 und 7)
-- Langlauf an der Meile (`art/karte3/c-langlauf.txt`, vorher `c-langlauf-vorher.txt`): STAND_MESS
-- Belegung an der Meile: mittags keine Kriminellen (0 von 785 Stichproben), um 23 Uhr 129 von 800 – Raub (nur Kriminelle) mittags unmöglich (LC13).
+- Langlauf an der Meile (`art/karte3/c-langlauf.txt`, vorher `c-langlauf-vorher.txt`): mittags (Fall A) nach Fassung 3 der Szenen 1,00 Szenen je Spielstunde und 0,00 ohne Paar (vorher 0,50 / 0,50) – im Ziel; nachts (A2, neu) 0,60 / 0,40, Raub 0,17 – außerhalb (Frage 12).
+- Belegung an der Meile: mittags fast keine Kriminellen (0 von 785 Stichproben), um 23 Uhr 129 von 800 – Raub (nur Kriminelle) mittags selten (LC13).
 - Crew feindlich (−30): tot nach 25 echten s im Stehen; im Krieg (−60): 20 s, mit Schüssen. Schläger: Fahndung nach 150 s, Festnahme nach 6 Schlägen. Vermummt 10 min: 10 Ereignisse, 1 Zeuge, keine Meldung.
 - C8: Streife 8 m mit Sicht: Sturmhaube 2 Punkte (Stufe 1), Brecheisen 0; große Beute 12 kg ab 5 000 DM: Tempo 0,944; alle elf Waffen 23,7 kg.
 
