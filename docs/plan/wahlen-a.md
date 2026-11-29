@@ -220,3 +220,23 @@ Alle folgenden: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
 - **Sollwerte** (Bauzettel Abschnitt 4): sauber < schwarz und ohne Risiko; Laden ≤ 4 h, Wohnung ≤ 8 h, Labor ≤ 10 h, Mietshaus ≤ 20 h (und ≥ 2 h); schnellster Weg ≤ 4 × zweitschnellster, keiner in allem vorn; Amortisation still 2–30 h. Quelle: GTA Vice City (gtabase: Geschäfte 10 000–120 000 $, Tageserträge 1 500–10 000 $; HowLongToBeat über TheGamer: Hauptgeschichte 19 h).
 - **Abgestimmt: `kleinkram.js` zuhoerer_m 12 → 25 m** (markiert AUSBAU-A). Grund: so weit hört man die Musik (`job_musik` 25 m im selben Kern, `npc.js` hören 25 m); gemessen je eine Spielwoche mit Platzwechsel: Musik 2 → 31 DM je echte Stunde. Quelle: `art/karte3/geldleiter-musik-vorher.txt`, `geldleiter-test.txt`.
 - **Nicht abgestimmt (Entscheidung des Projektinhabers nötig):** Leiter (erster Laden 334 h, Wohnung 582 h), Amortisation (Laden 171 h, Mietshaus 3 456 h), Telefon ohne Risiko. Grund: mit REGELN-Zahlen allein nur über unsinnige Werte (Mietshaus ≤ 0,05 Jahresmieten, Laden ≤ 400 DM); Vorschlag Variante a (Kauf auch mit Schwarzgeld – gerechnet Wohnung nach 7,5 h), gestützt durch `erfahrungen.md` 8 („… → Aufträge und Überfälle → erste Wohnung …“).
+
+## Lauf 15/16 – Paket A12b Entscheidungen zu Leiter, Telefon, Ruf und Überfällen (29.11.2026; Bauzettel `bauzettel-ueberfall-ab.md`)
+**Vom Projektinhaber entschieden, 29.11.** (Auswahl im Chat, 17:1x–17:5x; Wortlaut in `auftraege.json`, Auftrag 2026-11-29-1805-ausbau-a, und `ausbau-1127.md` Nachtrag 29.11., 17:5x):
+- a) Laden, Wohnung und Mietshaus lassen sich auch mit Schwarzgeld kaufen (`immobilien.js` `_kauf`, `betriebe.js` `kaufen`).
+- b) Telefon-Aufträge: Risiko statt weniger Lohn (`telefon.js`: Kontrolle am Ziel).
+- c) Festnahme kostet einen Teil des Rufs (`aufstieg.js`).
+- d) Überfälle schwerer: Viertel wird vorsichtig, Läden rüsten auf (stiller Alarm), gleiche Taten bringen weniger Ruf, Stufen brauchen Vielfalt, Beute aus der echten Kasse, kein Tresor in Kiosk, Imbiss, Späti (`betriebe.js`, `aufstieg.js`). Mehr Streifen, Besitzer wehrt sich, Zeugen und Täterprofil, Farbpatrone, notierte Scheine, Gewicht, Heist-Planung und Spezialhändler: Schnittstelle oder später (Bauzettel Abschnitt 1).
+
+Die Zahlen dazu: **entschieden nach Vorschlag, 27.–29.11., kippbar** (Bauzettel Abschnitt 2): Festnahme −25 % (abgerundet); k-te gleiche Tat in 7 Spieltagen × 0,5^k (gerundet); Juwelier 12/2 Arten, Transporter 35/3, Bank 70/4; Kontrolle am Ziel 15 %; Tresor → 30 % am Tresen; Vorsicht je Viertel Halbwert 7 Spieltage, Tresen ÷ (1 + Vorsicht); aufgerüstet 30 Spieltage; Kauf: erst Schwarzgeld bar, dann sauber bar, dann Konto.
+
+Lauf 16 nach dem zweiten Prüfer (28 Fehlervarianten, 10 nicht erkannt), alle **entschieden nach Vorschlag, 27.–29.11., kippbar**:
+- **Abnahme nur für Taten mit Gewalt** (Überfall, Schutzgeld, Raub, Heist); Ticken, Aufträge, Kurier, Taxi haben schon Tagesdeckel oder Sperren in ihren Kernen. Grund: doppelte Bremse würde diese Wege unter den Tagelohn drücken. Der Bauzettel nannte sie (Befund 1) – berichtigt.
+- **Ein geschafftes Ding (Heist) zählt als eigene Art** für die Vielfalt (Befund 2). Grund: ein Heist ist ein eigener Weg; so braucht die Bank nach Juwelier und Transporter noch zwei Tat-Arten.
+- **Telefon-Stufen nur nach Ruf**, ohne Vielfalt (Befund 4). Grund: Aufträge sind der Einstieg, der die Vielfalt erst bringt.
+- **Pleite lässt den Laden aufgerüstet** (Befund 6): der Alarmknopf bleibt im Laden, das Viertel erinnert sich an den Überfall; nur die eigene Vorsicht des alten Pächters endet.
+- **„30 Spieltage aufgerüstet“ in Kalendertagen** wie `vorsichtig_bis` (Befund 7): bis zum Ende des 30. Tages nach dem Tag des Überfalls.
+- **Fenster der Abnahme halb offen** (Befund 8): eine Tat genau 7 Spieltage später zählt wieder voll. Die Kante ist noch ohne Fall (X1 offen).
+- **Läden ohne Viertel in den Daten** zählen zu keinem Viertel (Befund 5, behoben: `betriebe.js`). Grund: Spur D ändert die Läden.
+- **Grund `kein_geld`** auch bei gescheiterter Teilbuchung, Ergebnis mit `aus_schwarz_pf` (Befund 10, behoben).
+- **Offen, Frage an den Projektinhaber (Befund 12):** Wer mit Schwarzgeld kauft und verkauft, bekommt 60 % sauber aufs Konto – ein Waschweg ohne Grenze (mit 40 % Verlust statt 15 % Steuer im eigenen Laden). Vorschlag: der Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz aus (braucht ein Feld im Spielstand; nicht in Lauf 16, weil die Gegenproben des Spielstands 70 Minuten brauchen).

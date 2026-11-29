@@ -329,6 +329,9 @@ function erledige(T, z, o = {}) {
   { const { T, z } = weltMit('kurier'); an(T, z.x, z.y); T.k.abnehmen(); const s0 = T.W.pruefsumme(), A = T.k.angebot; if (!A) f.push('Fall leer: kein Angebot'); else { T.k.angebot = null; if (T.W.pruefsumme() === s0) f.push('Prüfsumme sieht das Angebot nicht'); T.k.angebot = A; A.weg = (A.weg + 1) % 4; if (T.W.pruefsumme() === s0) f.push('Prüfsumme sieht den Weg des Angebots nicht'); } }
   // Selbstprüfung des Kerns nach allen Fällen 0
   { const { T, z } = weltMit('fahrdienst'); nehme(T, z); erledige(T, z); const p = T.k.pruefe(); if (!p || Object.values(p).some(v => v !== 0)) f.push('pruefe() ' + JSON.stringify(p)); }
+  // Lauf 16 (zweiter Prüfer A12b, X24): die Prüfsumme sieht die Kontrolle eines offenen Angebots (abgenommen, noch nicht angenommen)
+  { const { T, z } = weltMit('kurier'); if (T) { an(T, z.x + SOLL.nah_m, z.y); const a = T.k.abnehmen(); if (!ok(a) || !T.k.angebot) f.push('Fall leer: kein Angebot');
+      else { const p0 = T.W.pruefsumme(); T.k.angebot.kontrolle = !T.k.angebot.kontrolle; const p1 = T.W.pruefsumme(); T.k.angebot.kontrolle = !T.k.angebot.kontrolle; if (p0 === p1) f.push('Prüfsumme sieht die Kontrolle des Angebots nicht'); } } }
   pruef('T8 Ereignisse und Gleichlauf', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'je Auftrag 1 angenommen, 2 Übergaben (10 m, 60 s), 1 Ende; Prüfsumme gleich in gleichen Welten und sieht Phase, Stufe, Fristen');
 }
 

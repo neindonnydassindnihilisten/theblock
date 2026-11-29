@@ -23,7 +23,7 @@ Auftrag 2026-11-29-1805-ausbau-a (bezug 2026-11-29-1248-ausbau-a). **Okay:** Ent
 
 ## 2. Regeln mit Zahlen (alle A, kippbar, wo nicht der Projektinhaber entschied)
 - c) Festnahme: Ruf × (1 − 0,25), abgerundet (A; GTA: „Busted“ kostet Waffen und Geld – hier ein Teil des Rufs).
-- d1) Je Quelle des Rufs (Überfall, Schutzgeld, Raub, Ticken, Auftrag, Kurier …): bringt die k-te Tat derselben Art in 7 Spieltagen gerundet n × 0,5^k (k = frühere Taten dieser Art im Fenster; 2, 1, 1, 0 …) (A).
+- d1) Je Quelle des Rufs mit Gewalt (Überfall, Schutzgeld, Raub, Heist; Ticken, Auftrag, Kurier und Taxi haben eigene Tagesdeckel – berichtigt in Lauf 16 nach dem zweiten Prüfer, Befund 1): bringt die k-te Tat derselben Art in 7 Spieltagen gerundet n × 0,5^k (k = frühere Taten dieser Art im Fenster; 2, 1, 1, 0 …) (A).
 - d2) Juwelier ab Ruf 12 und Ruf aus mindestens 2 Arten, Transporter 35 und 3 Arten, Bank 70 und 4 Arten (A).
 - b) Telefon: je Auftrag Kontrolle am Ziel mit 15 % (A); dann meldet die Polizei die Übergabe wie eine gesehene Tat (Fahndung).
 - d6/d7) Tresor in jedem Laden außer Kiosk, Imbiss, Currywurst, Späti (A); dort liegt nur 30 % des Tresen-Werts am Tresen (A).
@@ -40,6 +40,9 @@ Auftrag 2026-11-29-1805-ausbau-a (bezug 2026-11-29-1248-ausbau-a). **Okay:** Ent
 | d3, d6, d7, d10 | `test/k3-betriebe.cjs` B4 (Soll mit Tresor und Viertel), B10 (Tresor je Laden), B11; Gesamtwelt GR5 | `art/karte3/betriebe-a12b-ausgangswert.txt` (6 von 11) |
 
 Gegenfälle in jeder Prüfung (ohne Kontrolle keine Meldung, anderes Viertel × 1, erster Überfall ohne Alarm, nach 30 Tagen kein Alarm, Aufgeben entkommt); Läden werden aus den Daten gewählt, nicht nach Kennung (Spur D ändert die Läden).
+
+## 4. Zweiter Prüfer (Lauf 16, 29.11., 19:5x–20:05)
+28 Fehlervarianten, 18 rot, 10 nicht erkannt; 13 Befunde. Behoben: Läden ohne Viertel (5; Fall in B11, Mutation X19), Grund `kein_geld` und `aus_schwarz_pf` (10), Absturz in `k3-immobilien` I4 bei gescheitertem Kauf (X27 jetzt Mutation), Fälle in R10 (d2) für X5 und X12. Als Wahl festgehalten (`wahlen-a.md`, Lauf 15/16): Befunde 1, 2, 4, 6, 7, 8. Offen: X1 (Kante genau 7 Tage), X7/X8 (Abnahme bei Schutzgeld und Heist ohne eigenen Fall), X10 (`geschafft` meldet den Ruf), X17 (stiller Alarm ohne Beute), X24 (Kontrolle in der Prüfsumme des Angebots), Befund 9 (Spielstand prüft die Arten nicht gegen die Quellen), Befund 12 (Waschen über Kauf und Verkauf von Immobilien – Frage an den Projektinhaber).
 
 ## Quellen
 - Entscheidungen des Projektinhabers 29.11.2026, 17:1x–17:5x (Wortlaut im Auftrag).

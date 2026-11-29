@@ -136,5 +136,7 @@ module.exports = [
   ['T9 Kontrolle kostet den Lohn', K, "if (this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts'))", "if (!X.kontrolle && this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts'))"],
   ['T9 Aufgeben wird gesehen', K, 'const X = this.auftrag; this.auftrag = null; let lohn = 0;', "const X = this.auftrag; this.auftrag = null; let lohn = 0; if (!ok && X.kontrolle && this.gesehen) this.gesehen({ art: 'auftrag_uebergabe', x: X.b.x, y: X.b.y, nr: X.nr });"],
   ['T9 Kontrolle am Telefon zu sehen', K, 'delete ang.kontrolle;', ''],
-  ['T9 Prüfsumme ohne Kontrolle', K, 'X.tempo, X.frist_s, X.kontrolle ? 1 : 0);', 'X.tempo, X.frist_s);']
+  ['T9 Prüfsumme ohne Kontrolle', K, 'X.tempo, X.frist_s, X.kontrolle ? 1 : 0);', 'X.tempo, X.frist_s);'],
+  // Lauf 16: Fehlervariante des zweiten Prüfers A12b (X24), Fall in T8
+  ['T8 X24 Prüfsumme ohne Kontrolle des Angebots', K, 'A.weg, A.lohn_pf, A.frist_s, A.kontrolle ? 1 : 0);', 'A.weg, A.lohn_pf, A.frist_s);'],
 ];
