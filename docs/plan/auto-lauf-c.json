@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T14:53:39+01:00",
+ "herzschlag": "2026-11-29T15:18:50+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C5 Gegenproben laufen · C6 Szenen am Straßenrand (Kern, Prüfung 5 von 5; offen: Probe, Ladetest, zweiter Prüfer, Gegenproben)",
+ "paket": "C5 Gegenproben laufen · C6 Szenen (Fassung 2, Prüfung 5 von 5; offen: Gegenproben, Probe, Ladetest)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"

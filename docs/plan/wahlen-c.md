@@ -109,3 +109,15 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen mit Herkunft
 - **Crew-Schüsse** melden die Art `gefahr` (Leute fliehen, keine Tat, keine Fahndung); Mitglieder fliehen nicht vor den Schüssen der eigenen Crew. Grund: keine Änderung an NPC I nötig.
 - **Probe:** zwei Sprungpunkte „Test: Crews – Meile (Revier der [Crew Meile])“ und „Test: Crews – Hafenkneipe (Revier der [Crew Hafen])“; Zettel „Crews (Probe)“, Knöpfe Respekt −60 / 0 je Crew, „zum nächsten Mitglied“.
 - **Offen (Fragen an den Projektinhaber):** Sprühen und Blöcke erobern; Namen, Farben, Bosse; ob Crew-Mitglieder im Bild erkennbar sein sollen (Motor); wie nah ein Angreifer ohne Waffe kommt; Schutzgeld und Aufträge der Crews.
+
+## Lauf 4 – Paket C6 Szenen am Straßenrand (29.11.2026, ab 14:46; Auftrag 2026-11-29-1446-ausbau-c; Bauzettel `bauzettel-szenen-ab.md` Fassung 2)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
+- **Zwei Szenen:** Prügelei und Handtaschenraub unter Leuten; Unfall bleibt bei Spur B (B4), Deal bei Spur A (A6). Quelle: `erfahrungen.md` 12.
+- **Takt:** eine Szene je Spielstunde (120 echte s) in der Blase bis 80 m, höchstens eine zugleich, je zur Hälfte. **A**.
+- **Paar** höchstens 3 m, freie Sicht, keine Alten, nicht auf der Fahrbahn, niemand in einer Reaktion, im Kampf, im Gespräch (Leute II) oder im Crew-Angriff. **A**.
+- **Prügelei:** 30 s stehen, Streit alle 5 s (NPC I: gaffen, einmischen, weggehen); der Ängstlichere flieht danach. Quelle: `re3-studie.md` 7.2 (Angst gegen Jähzorn).
+- **Raub:** nur Kriminelle rauben; Panik am Opfer, beide rennen auseinander. Quelle: `re3-studie.md` 7.2.
+- **Ohne Polizei, Zeugen, Geld, Schaden** unter Leuten (Platzhalter). Grund: Polizei I, Nahkampf und Geld rechnen heute nur mit dem Spieler; Änderung dort wäre ein eigenes Paket.
+- **Der Spieler stört:** Treffer an einem Beteiligten beendet die Szene; danach gilt alles wie bei jeder Tat. **A**.
+- **Probe:** zwei Sprungpunkte „Test: Szenen – Markt (Prügelei und Raub unter Leuten)“ und „Test: Szenen – Meile (dazwischengehen)“; Zettel „Szenen (Probe)“, Knöpfe „Prügelei hier“, „Handtaschenraub hier“.
+- **Offen (Fragen):** Polizei und Zeugen für Taten unter Leuten; Geld des Opfers (mit Spur A); ob NPC I Beteiligte einer Szene ganz ausnehmen soll (Änderung an `npc.js`).

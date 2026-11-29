@@ -6,7 +6,7 @@
   const nk = window.__nahkampf && window.__nahkampf(), cr = window.__crews && window.__crews();
   if (!nk || !nk.K || !window.K3 || !window.K3.Szenen3) { window.__szenen = () => null; return; }
   const { W, N, K, F } = nk, C = cr && cr.C ? cr.C : null;
-  const Z = window.K3.Szenen3.verknuepfe({ W, F, N, K, C });
+  const Z = window.K3.Szenen3.verknuepfe({ W, F, N, N2: nk.N2 || null, K, C });
   let meldung = '';
   const NAME = { pruegelei: 'Prügelei', raub: 'Handtaschenraub' };
   const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:740px;top:640px;display:none;max-width:320px;font-size:12px;z-index:4'; zl.id = 'szzettel'; document.body.appendChild(zl);
@@ -14,7 +14,7 @@
   if (dk) {
     const box = document.createElement('div'); box.style.cssText = 'margin-top:6px;border-top:1px solid #2b2620;padding-top:4px'; box.innerHTML = '<b style="display:block">Szenen (Probe)</b>';
     const knopf = (t, fn) => { const e = document.createElement('button'); e.textContent = t; e.style.cssText = 'font:inherit;cursor:pointer;padding:2px 6px;margin:2px'; e.onclick = () => { fn(); e.blur(); zeichne(); }; box.appendChild(e); };
-    const hier = art => { nk.gleiche_ab(); const r = Z.starte(art, null, null); meldung = r.ok ? NAME[r.art] + ' beginnt' + (r.art === 'raub' ? ': Läufer ' + r.taeter + ' reißt Läufer ' + r.opfer + ' die Tasche weg' : ' zwischen Läufer ' + r.a + ' und ' + r.b) : (r.grund === 'laeuft' ? 'es läuft schon eine Szene' : 'kein Paar bis ' + Z.R.paar_m + ' m (beide bis ' + Z.R.ort_m + ' m von dir, freie Sicht, keine Alten)'); };
+    const hier = art => { nk.gleiche_ab(); const r = Z.starte(art, null, null); meldung = r.ok ? NAME[r.art] + ' beginnt' + (r.art === 'raub' ? ': Läufer ' + r.taeter + ' reißt Läufer ' + r.opfer + ' die Tasche weg' : ' zwischen Läufer ' + r.a + ' und ' + r.b) : (r.grund === 'laeuft' ? 'es läuft schon eine Szene' : (r.grund === 'kein_taeter' ? 'kein Krimineller im Paar' : 'kein Paar bis ' + Z.R.paar_m + ' m (beide bis ' + Z.R.ort_m + ' m von dir, freie Sicht, keine Alten)' + (art === 'raub' ? ', einer davon aus der Gruppe Kriminelle' : ''))); };
     knopf('Entwickler: Prügelei hier (sofort)', () => hier('pruegelei'));
     knopf('Entwickler: Handtaschenraub hier (sofort)', () => hier('raub'));
     knopf('Zettel Szenen an/aus', () => { zl.dataset.aus = zl.dataset.aus ? '' : '1'; });

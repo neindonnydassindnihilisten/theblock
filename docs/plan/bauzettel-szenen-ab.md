@@ -1,14 +1,16 @@
-# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 1
+# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 2
+
+Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu.
 
 Auftrag 2026-11-29-1446-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Aktivitäten: … Szenen am Straßenrand“; Paket „C6 Szenen am Straßenrand“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
 ## 1. Was gebaut wird
-Ein kleiner Rechenkern `src/k3/szenen.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach den Crews, eigener Zufallsstrang `szenen`). Szenen „passieren, ob man hinschaut oder nicht“ (`erfahrungen.md` 12): unter den Läufern in der Blase um den Spieler, ohne dass der Spieler etwas tut. Abhängigkeiten nur als Übergabe (F68): Fußgänger `F`, NPC I `N`, Nahkampf `K` (wer liegt), Crews `C` (wer angreift), Rückruf `im_auto()` wird nicht gebraucht.
+Ein kleiner Rechenkern `src/k3/szenen.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach den Crews, eigener Zufallsstrang `szenen`). Szenen „passieren, ob man hinschaut oder nicht“ (`erfahrungen.md` 12): unter den Läufern in der Blase um den Spieler, ohne dass der Spieler etwas tut. Abhängigkeiten nur als Übergabe (F68): Fußgänger `F`, NPC I `N`, NPC II `N2` (wer gerade steht), Nahkampf `K` (wer liegt oder kämpft), Crews `C` (wer angreift).
 1. **Takt:** alle 120 echten Sekunden (eine Spielstunde) würfelt der Kern eine Szene (je zur Hälfte Prügelei oder Handtaschenraub); höchstens eine Szene zugleich.
-2. **Wer:** zwei Läufer bis 80 m vom Spieler, höchstens 8 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt (Nahkampf), gerade reagiert (NPC I) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn).
-3. **Prügelei** (zwei Leute geraten aneinander): beide bleiben 30 s stehen; alle 5 s meldet der Kern `streit` am Ort (NPC I kennt die Art: Leute gaffen, mischen sich ein oder gehen weg, keiner meldet, keine Polizei); danach flieht der Verlierer (zufällig einer der beiden), der andere geht weiter. Ereignisse `szene_start`, `szene_ende` (Art, Läufer, Ort).
-4. **Handtaschenraub** (ein Läufer reißt einem anderen die Tasche weg): Täter ist bevorzugt ein Läufer der Gruppe „Kriminelle“ (NPC I), sonst der mit dem größeren Jähzorn; das Opfer gerät in Panik (Art `panik` von NPC I mit dem Opfer als Auslöser: Leute in der Nähe fliehen oder gaffen) und flieht, der Täter rennt in die andere Richtung. Kein Geld (Platzhalter; Frage an den Projektinhaber und Spur A), keine Polizei.
-5. **Der Spieler stört:** schlägt oder schießt der Spieler einen Beteiligten (Ereignisse `nahkampf_treffer`, `schuss_treffer`), endet die Szene sofort und beide fliehen (die Tat zählt wie jede Tat: Kampfreaktion, Crews).
+2. **Wer:** zwei Läufer bis 80 m vom Spieler, höchstens 3 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt oder sich gegen den Spieler wehrt (Nahkampf), gerade reagiert (NPC I), bei Leute II steht (plaudert, angesprochen) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn). Das gilt in jeder Runde der Szene: fällt einer heraus, endet sie („unterbrochen“).
+3. **Prügelei** (zwei Leute geraten aneinander): beide bleiben 30 s stehen; alle 5 s meldet der Kern `streit` am Ort (NPC I kennt die Art: Leute gaffen, mischen sich ein oder gehen weg, keiner meldet, keine Polizei). Reagieren die beiden selbst auf ihren Streit, endet diese Reaktion sofort; eine wichtigere Reaktion (ab Schwere 2: Schuss, Gefahr, Auto, Flucht) beendet die Szene. Danach flieht der Verlierer vor dem Sieger – wer mehr Angst als Jähzorn hat (Angst gegen Jähzorn wie in GTA 3, `re3-studie.md` 7.2; bei Gleichstand der Zufall) –, der Sieger geht in seine alte Richtung weiter (mit seinem Gehtempo; wer stand, mit 1,3 m/s wie in `fuss.js`). Ereignisse `szene_start`, `szene_ende` (Art, Läufer, Ort).
+4. **Handtaschenraub** (ein Läufer reißt einem anderen die Tasche weg): Täter ist nur ein Läufer der Gruppe „Kriminelle“ (NPC I; „Kriminelle … rauben jemanden aus“); sind es beide, der Jähzornigere; ohne Kriminellen im Paar wird es eine Prügelei; das Opfer gerät in Panik (Art `panik` von NPC I mit dem Opfer als Auslöser: Leute in der Nähe fliehen oder gaffen) und flieht, der Täter rennt in die andere Richtung. Kein Geld (Platzhalter; Frage an den Projektinhaber und Spur A), keine Polizei.
+5. **Der Spieler stört:** schlägt oder schießt der Spieler einen Beteiligten (Ereignisse `nahkampf_treffer`, `schuss_treffer`), endet die Szene sofort; beide reagieren dann wie alle Leute auf die Tat des Spielers (der Getroffene wehrt sich oder flieht im Nahkampf, der andere ist Zeuge – Kampfreaktion, Crews).
 6. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Zettel „Szenen (Probe)“ (laufende Szene, Beteiligte, Abstand, nächste Szene in …), Knöpfe „Prügelei hier“, „Handtaschenraub hier“ (sofort, ohne Takt), zwei Sprungpunkte „Test: Szenen – …“.
 
 ## 2. Was nicht gebaut wird
@@ -18,7 +20,8 @@ Unfall (Spur B, Paket B4 „Passanten reagieren auf Autos und Unfälle“), Deal
 | Verbunden mit | über | was nie passieren darf | gemessen in |
 |---|---|---|---|
 | Fußgänger (`fuss.js`) | `F.leute`, `F.lage(m)`, `m.v`, Kanten (`F.K`) | eine Szene mit einem Läufer, der aus der Blase ist; einer bleibt nach dem Ende stehen; eine Szene auf der Fahrbahn | Z1, Z4 |
-| NPC I (`npc.js`) | `profil(m)`, `frei()`, `r` (laufende Reaktionen), `starte(m, 'fliehen', …)`, Arten `streit` und `panik` | Zeugen, Meldungen oder Fahndung durch eine Szene; ein Beteiligter reagiert auf seine eigene Szene | Z2, Z3 |
+| NPC I (`npc.js`) | `profil(m)`, `frei()`, `r` (laufende Reaktionen), `starte(m, 'fliehen', …)`, `ende(m, r)`, Arten `streit` und `panik` | Zeugen, Meldungen oder Fahndung durch eine Szene; ein Beteiligter bleibt in einer Reaktion auf seine eigene Szene; eine wichtigere Reaktion wird unterdrückt | Z2, Z3 |
+| NPC II (`npc2.js`) | `plausch`, `steht` | eine Szene mit jemandem, der gerade plaudert oder angesprochen wird | Z1 |
 | Nahkampf, Schuss, Crews | `K.liegt(m)`, Ereignisse `nahkampf_treffer`, `schuss_treffer`; `C.angreifer` | ein Liegender oder ein Angreifer in einer Szene; die Szene läuft weiter, wenn der Spieler dazwischenschlägt | Z1, Z4 |
 | Polizei I, Kampfreaktion | – (keine Verbindung) | Punkte der Fahndung durch eine Szene | Z3 |
 
@@ -26,10 +29,10 @@ Unfall (Spur B, Paket B4 „Passanten reagieren auf Autos und Unfälle“), Deal
 | Zahl | Wert | Herkunft |
 |---|---|---|
 | Takt | eine Szene je 120 echte s (1 Spielstunde), höchstens eine zugleich; je zur Hälfte Prügelei und Raub | **A** (selten genug, dass es auffällt) |
-| Ort | bis 80 m vom Spieler, Paar höchstens 8 m, freie Sicht, nicht auf dem Übergang | **A**; 80 m = in der Blase der Läufer (Erzeugen 35–110 m, `fuss.js`) |
-| Prügelei | 30 s stehen, `streit` alle 5 s, danach flieht einer | Art `streit` aus `npc.js` (25 m hören, 30 m sehen); Dauer **A** |
-| Raub | Täter: Gruppe „Kriminelle“ zuerst, sonst der Jähzornigere; Opfer: `panik`, beide fliehen | Art `panik` aus `npc.js`; „Kriminelle … rauben jemanden aus“ (`re3-studie.md` 7.2) |
-| Spieler stört | Treffer an einem Beteiligten beendet die Szene, beide fliehen | **A** |
+| Ort | bis 80 m vom Spieler, Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 80 m = in der Blase der Läufer (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
+| Prügelei | 30 s stehen, `streit` alle 5 s; eine Reaktion ab Schwere 2 unterbricht; danach flieht der Ängstlichere (Flucht Schwere 2), der Sieger geht mit seinem Tempo (wer stand: 1,3 m/s) weiter | Art `streit` aus `npc.js` (25 m hören, 30 m sehen); Angst gegen Jähzorn `re3-studie.md` 7.2; 1,3 m/s `fuss.js`; Dauer, Schwere **A** |
+| Raub | Täter nur aus der Gruppe „Kriminelle“ (bei zweien der Jähzornigere, **A**); Opfer: `panik`, beide fliehen voreinander (Schwere 2) | Art `panik` aus `npc.js`; „Kriminelle … rauben jemanden aus“ (`re3-studie.md` 7.2) |
+| Spieler stört | Treffer an einem Beteiligten beendet die Szene; beide reagieren wie alle Leute | **A** |
 | Ereignisse | `szene_start`, `szene_ende` (0 m, 60 s) | wie die übrigen Kerne |
 
 **Erfahrungen Punkt für Punkt** (`erfahrungen.md` 12; „Ja, Claude entscheidet“, kippbar): „Szenen am Straßenrand: Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht“ – Prügelei und Raub gebaut, Unfall bei Spur B, Deal bei Spur A.
@@ -43,6 +46,23 @@ Sollwerte in `SOLL` (F66), Gegenproben als Mutationen in `test/k3-szenen-mutatio
 | Z3 Handtaschenraub | Täter nach Gruppe und Jähzorn; `panik` mit dem Opfer als Auslöser; beide fliehen in verschiedene Richtungen; keine Zeugen, keine Meldung, Fahndung unverändert (auch bei der Prügelei) |
 | Z4 Der Spieler stört, Blase | Schlag oder Schuss an einem Beteiligten: Szene endet, beide fliehen; ein Beteiligter verlässt die Blase: Szene endet ohne Fehler |
 | Z5 Gleichlauf, Zustand, Langlauf | alle Systeme ohne Szenen gleich wie mit dem Kern bei abgeschaltetem Takt; Prüfsumme zweimal gleich; jedes Feld im Zustand; Langlauf 12 echte Minuten (6 Szenen) mit Selbstprüfungen; Kerne unverändert |
+
+## 6. Zweiter Prüfer (Lauf 4, 29.11.2026) – Befunde und was daraus wurde
+Eigener Agent nach `pruefer-vorlage.md` gegen Fassung 1; 12 Befunde, 18 eigene Fehlervarianten, **13 grün**. Jeder Befund ist behoben und in Z1–Z5 geprüft oder hier als offen benannt; die grünen Varianten stehen als Zeilen in `test/k3-szenen-mutationen.cjs`.
+| Nr. | Befund | Was daraus wurde |
+|---|---|---|
+| 1 | die Szene löscht jede Reaktion der Beteiligten, auch wichtigere (Schuss, Gefahr, Auto) | ab Schwere 2 (nicht aus dem eigenen Streit) endet die Szene („unterbrochen“) |
+| 2 | ein Crew-Angreifer bleibt in der Prügelei eingefroren | die Bedingungen gelten in jeder Runde; sonst „unterbrochen“ |
+| 3 | Beteiligte reagieren auf ihren eigenen Streit (Zufall von NPC I, Richtung umgedreht) | die Reaktion endet sofort, danach geht jeder in seine alte Richtung; **offen**: NPC I könnte Beteiligte ganz ausnehmen (Änderung an `npc.js`, Frage) |
+| 4 | wer sich gegen den Spieler wehrt oder bei Leute II steht, wird gewählt | beide ausgenommen (Nahkampf `kaempft`, NPC II `plausch`, `steht`) |
+| 5 | Raub und Prügelei auf 8 m Abstand | Paar höchstens 3 m |
+| 6 | „gestört“: der andere flieht mit Schwere 3 und kann kein Zeuge sein | beide reagieren wie alle Leute auf die Tat; der andere ist Zeuge |
+| 7 | Ersatztempo 1,3 m/s ohne Bauzettel | im Bauzettel mit Quelle `fuss.js` |
+| 8 | Zustand ohne Ort | Ort, eigene Streite und alte Richtungen im Zustand |
+| 9 | 13 grüne Varianten (Orte der Ereignisse, a/b, Zuschauer, Obergrenze, „höchstens eine zugleich“ ohne Wirkung) | Fälle je Seite, Orte genau, Zuschauer einzeln, Obergrenze im Langlauf |
+| 10 | Täter „sonst der Jähzornigere“ ohne Quelle | nur Kriminelle rauben |
+| 11 | Verlierer per Münzwurf gegen die Quelle | Angst gegen Jähzorn |
+| 12 | Fluchtschweren ohne Bauzettel | in Abschnitt 4 |
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
