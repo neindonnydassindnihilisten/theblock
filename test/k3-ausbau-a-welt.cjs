@@ -472,10 +472,10 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
       // Lauf 15, Paket A11b: am Kiosk des Sprungpunkts „Pleite erzwingen“ (Knopf der Betriebe, Laden vor dir); er muss nach dem Laden weiter leer sein
       const n11b = 'Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden', pb = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n11b);
       let r11b = null; if (!da11.includes('A11b') || !pb || pb[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11b);
-      else { r11b = await p.evaluate(([i, kPleite]) => { const b = window.__betriebe().b, aus = {}; __sprung(i); __schritt(0.05, 30); const m = /\((L\d+), Kiosk\)/.exec(D.orte[i].soll); aus.id = m ? m[1] : null;
+      else { r11b = await p.evaluate(([i, kPleite]) => { const b = window.__betriebe().b, aus = {}; __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const m = /\((L\d+), Kiosk\)/.exec(D.orte[i].soll); aus.id = m ? m[1] : null; const H_ = window.__wirtschaft().hier(); aus.hier = H_ && H_.id;
           const s = aus.id && b.S.get(aus.id); aus.vor = s ? s.stand : null; if (!s) return aus; eval(kPleite); __schritt(0.05, 5); aus.nach = s.stand; aus.ben = s.L.benannte.length; aus.orig = s.orig ? s.orig.benannte.length : -1; return aus; }, [pb[0], knopf('Pleite erzwingen')]);
         console.log('A11b vor dem Speichern:', JSON.stringify(r11b));
-        if (!r11b.id || r11b.vor !== 'offen' || r11b.nach !== 'leer' || r11b.ben !== 0) { f.push('A11b Pleite am Kiosk des Sprungpunkts: ' + JSON.stringify(r11b)); r11b = null; } }
+        if (!r11b.id || r11b.hier !== r11b.id || r11b.vor !== 'offen' || r11b.nach !== 'leer' || r11b.ben !== 0) { f.push('A11b Pleite am Kiosk des Sprungpunkts: ' + JSON.stringify(r11b)); r11b = null; } }
       if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11);
       else { const r = await p.evaluate(([i, kKonto, kKauf, kSpeichern]) => { const A = window.__ausbauA(), sp = A.a11.sp, im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); const X = im.hier(); aus.hier = X && X.id; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' (');

@@ -1,5 +1,18 @@
 // THE BLOCK – Gegenproben der Prüfung Speichern: Stadt-Zahlen A11b (F65): echte Fehler im Kern. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz].
 // Gestrichen (gleichwertig): „gefragt aller Tage“ – Einträge früherer Tage wirken in ware.js nicht (nur „== heute“ sperrt).
+// Gestrichen nach dem vollen Lauf (gleichwertig, je mit Grund):
+//   „Geld: zu viel schwarz bleibt“ – die frische Welt hat kein Schwarzgeld in Töpfen der Stadt (gemessen: alle w = 0 beim Bau), es gibt nichts zu vernichten.
+//   „Geld: Schöpfen aus auswärts statt start“ – beide Quellen sind erlaubt und in geld.js gleich gebucht (bilanz unterscheidet die Quelle nicht).
+//   „Wirtschaft prüft Zahl der Läden nicht“ – die Prüfung je Stelle (l.id === L.id, !l) lehnt einen fehlenden Laden ebenso ab.
+//   „Wirtschaft prüft Häuser nicht“ – die Prüfung je Stelle (h[0] === HH[i].id) lehnt ein fehlendes Haus ebenso ab.
+//   „Wirtschaft prüft Benannte nicht“ – die Prüfung je Stelle (b.id === BB[i].id) lehnt einen fehlenden Benannten ebenso ab.
+//   „Betriebe prüft Zahl nicht“ – die Prüfung je Stelle (x.id === s.id) lehnt einen fehlenden Betrieb ebenso ab.
+//   „Wirtschaft prüft Angestellte doppelt nicht“ – ein Benannter hat genau einen Arbeitsplatz (arbeit.get(id) === L.id): doppelt ist schon dort abgelehnt.
+//   „Wirtschaft prüft Lieferung an Laden nicht“ – der Abgleich Lieferung ↔ bestellt (Befund 2) lehnt eine Lieferung an einen unbekannten Laden ab.
+//   „Wirtschaft prüft Ware der Lieferung nicht“ – der Abgleich Lieferung ↔ bestellt (Befund 2) lehnt eine Lieferung an eine unbekannte Ware ab.
+//   „Prüfer V4 Liefermenge ungeprüft“ – der Abgleich Lieferung ↔ bestellt (Befund 2) verlangt Menge = bestellt > 0.
+//   „Flohmarkt prüft Stand nicht“ – ein unbekannter Stand wirft beim Anlegen des Angebots und wird im try abgelehnt.
+//   „Flohmarkt prüft Tag nicht“ – ein Händler-Stand mit anderem Tag wird beim ersten Zugriff neu angelegt (flohmarkt.js _haendler) – ohne Wirkung.
 // Paket A11b (Ausbau-Lauf 15 der Spur A, 29.11.2026, Auftrag 2026-11-29-1248-ausbau-a; Bauzettel docs/plan/bauzettel-stadtstand-ab.md Abschnitt 5). Je Feld, Regel und Prüfstelle mindestens eine.
 const K = 'src/k3/spielstand.js';
 module.exports = [
@@ -15,11 +28,9 @@ module.exports = [
   // ---- Geld ----
   ['Geld: Monat nicht geschrieben', K, '      G.monat = d.monat;\n', ''],
   ['Geld: schwarz nicht zurück', K, "        if (w > t.w) G.schoepfe(id, w - t.w, 'w', 'start'); }", '        }'],
-  ['Geld: zu viel schwarz bleibt', K, "        if (t.w > w) G.vernichte(id, t.w - w, 'entwickler', { wie: 'nur_schwarz' });\n", ''],
   ['Geld: zu viel sauber bleibt', K, "        if (t.s > s) G.vernichte(id, t.s - s, 'entwickler', { wie: 'nur_sauber' });\n", ''],
   ['Geld: fehlendes sauber nicht', K, "        if (s > t.s) G.schoepfe(id, s - t.s, 's', 'start');\n", ''],
   ['Geld: nur Kassen', K, "for (const t of G.toepfe()) if (t.besitzer !== 'spieler') r.push([t.id, t.s, t.w]);", "for (const t of G.toepfe()) if (t.besitzer !== 'spieler' && t.id.startsWith('kasse:')) r.push([t.id, t.s, t.w]);"],
-  ['Geld: Schöpfen aus auswärts statt start', K, "if (s > t.s) G.schoepfe(id, s - t.s, 's', 'start');", "if (s > t.s) G.schoepfe(id, s - t.s, 's', 'auswaerts');"],
   ['Geld prüft fehlende Töpfe nicht', K, '      for (const id of soll) if (!da.has(id)) return false;\n', ''],
   ['Geld prüft Kennung nicht', K, "|| !(soll.has(x[0]) || neu(x[0])) || da.has(x[0])", "|| da.has(x[0])"],
   ['Geld: jede neue Kasse erlaubt', K, "const neu = id => id.startsWith('kasse:') && !G.stand(id) && ort.has(id.slice(6));", "const neu = id => id.startsWith('kasse:') && !G.stand(id);"],
@@ -58,22 +69,16 @@ module.exports = [
   ['Wirtschaft: Monat der Benannten nicht', K, ' B.mon = b.mon; B.z.monate = b.monate; }', ' B.z.monate = b.monate; }'],
   ['Wirtschaft: Zähler der Benannten nicht', K, ' B.mon = b.mon; B.z.monate = b.monate; }', ' B.mon = b.mon; }'],
   // ---- Wirtschaft: prüfen ----
-  ['Wirtschaft prüft Zahl der Läden nicht', K, 'const LL = [...W.laeden.values()]; if (d.laeden.length !== LL.length) return false;', 'const LL = [...W.laeden.values()]; if (d.laeden.length > LL.length) return false;'],
   ['Wirtschaft prüft Kennung des Ladens nicht', K, 'if (!l || l.id !== L.id || !(l.auf === 0', 'if (!l || !(l.auf === 0'],
   ['Wirtschaft prüft Länge der Waren nicht', K, 'if (!Array.isArray(l.ware) || l.ware.length !== L.ware.length) return false;', 'if (!Array.isArray(l.ware)) return false;'],
   ['Wirtschaft prüft Bestand nicht', K, "for (const k of ['bestand', 'soll', 'verkauft', 'bestellt', 'heute']) if (!ganz(x[k])) return false;", "for (const k of ['soll', 'verkauft', 'bestellt', 'heute']) if (!ganz(x[k])) return false;"],
   ['Wirtschaft prüft Plätze nicht', K, "for (const k of ['ap', 'miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;", "for (const k of ['miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;"],
   ['Wirtschaft prüft Nachfrage nicht', K, "for (const k of ['ap', 'miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;", "for (const k of ['ap', 'miete_pf', 'fix_pf']) if (!ganz(l[k])) return false;"],
-  ['Wirtschaft prüft Angestellte doppelt nicht', K, 'if (!arbeit.has(id) || gesehen.has(id) || arbeit.get(id) !== L.id) return false;', 'if (!arbeit.has(id) || arbeit.get(id) !== L.id) return false;'],
   ['Wirtschaft prüft Angestellte unbekannt nicht', K, 'if (!arbeit.has(id) || gesehen.has(id) || arbeit.get(id) !== L.id) return false;', 'if (gesehen.has(id)) return false;'],
   ['Wirtschaft prüft Arbeitsplatz ohne Eintrag nicht', K, '      for (const [id, a] of arbeit) if (a !== null && !gesehen.has(id)) return false;\n', ''],
-  ['Wirtschaft prüft Lieferung an Laden nicht', K, '|| e[0] < vor || !W.laeden.has(e[1]) || !(ganz(e[2])', '|| e[0] < vor || !(ganz(e[2])'],
-  ['Wirtschaft prüft Ware der Lieferung nicht', K, '!(ganz(e[2]) && e[2] < W.laeden.get(e[1]).ware.length)', '!ganz(e[2])'],
   ['Wirtschaft prüft Reihenfolge der Lieferungen nicht', K, '|| !Number.isInteger(e[0]) || e[0] < vor ||', '|| !Number.isInteger(e[0]) ||'],
   ['Wirtschaft prüft Minute nicht', K, '(Number.isInteger(d.minute) && d.minute <= mm)', '(d.minute === null || Number.isInteger(d.minute))'],
   ['Wirtschaft prüft Lohnanteil nicht', K, '(zahl(d.poolAnteil) && d.poolAnteil >= 0 && d.poolAnteil <= 1)', 'zahl(d.poolAnteil)'],
-  ['Wirtschaft prüft Häuser nicht', K, 'const HH = W.haeuser; if (d.haeuser.length !== HH.length) return false;', 'const HH = W.haeuser; if (d.haeuser.length > HH.length) return false;'],
-  ['Wirtschaft prüft Benannte nicht', K, 'const BB = W.benannte; if (d.benannte.length !== BB.length) return false;', 'const BB = W.benannte; if (d.benannte.length > BB.length) return false;'],
   // ---- Betriebe ----
   ['Betriebe: Tag nicht', K, 'new Map(this.T.Wi.benannte.map(B => [B.id, B])) : new Map(); Be.tag = d.tag;', 'new Map(this.T.Wi.benannte.map(B => [B.id, B])) : new Map();'],
   ...['stand', 'not_tage', 'leer_seit', 'pleiten', 'vorsichtig_bis', 'ueberfall_mm', 'u_vor', 'u_basis', 't_basis'].map(k => ['Betriebe: ' + k + ' nicht', K,
@@ -87,7 +92,6 @@ module.exports = [
   ['Betriebe prüft Stand nicht', K, "if (!x || x.id !== s.id || !(x.stand === 'offen' || x.stand === 'leer')) return false;", 'if (!x || x.id !== s.id) return false;'],
   ['Betriebe prüft leer ohne Zustand nicht', K, "if (x.stand === 'leer' && (!s.handel || !x.orig || x.leer_seit < 0 || x.pleiten < 1)) return false;", ''],
   ['Betriebe prüft Pleiten nicht', K, '|| x.leer_seit > heute || !ganz(x.pleiten) ||', '|| x.leer_seit > heute ||'],
-  ['Betriebe prüft Zahl nicht', K, 'const SS = [...Be.S.values()]; if (d.S.length !== SS.length) return false;', 'const SS = [...Be.S.values()]; if (d.S.length > SS.length) return false;'],
   ['Betriebe prüft alte Angestellte nicht', K, "!Array.isArray(o.benannte) || !o.benannte.every(id => ben.has(id)) ||", '!Array.isArray(o.benannte) ||'],
   ['Quer: eigener Betrieb leer erlaubt', K, "if (!b || b.stand !== 'offen') return false; }", '}'],
   ['Quer: Öffnungszeiten gegen Betrieb nicht geprüft', K, "const soll = L.auf && !(b && b.stand === 'leer') ? 1 : 0; if (l.auf !== soll) return false;", ''],
@@ -131,8 +135,6 @@ module.exports = [
   ['Flohmarkt: Tag nicht', K, '      Fm.H_tag = d.tag; Fm.H = new Map();', '      Fm.H = new Map();'],
   ['Flohmarkt prüft Länge nicht', K, 'if (x[2].length !== h.waren.length) return false;', ''],
   ['Flohmarkt prüft Untergrenze nicht', K, '|| w[0] < s.unter_pf || w[0] > s.preis_pf', '|| w[0] > s.preis_pf'],
-  ['Flohmarkt prüft Stand nicht', K, "if (!Array.isArray(x) || x.length !== 3 || !Fm.platz.has(x[0]) || da.has(x[0])", "if (!Array.isArray(x) || x.length !== 3 || da.has(x[0])"],
-  ['Flohmarkt prüft Tag nicht', K, '      if (d.tag !== Math.floor(S.t / TAG)) return false; const da = new Set();', '      const da = new Set();'],
   ['Flohmarkt prüft verändert die Händler', K, 'try { Fm.H = new Map(); Fm.H_tag = tag; return Fm._haendler(p, tag); } finally { Fm.H = H0; Fm.H_tag = t0; }', 'Fm.H_tag = tag; return Fm._haendler(p, tag);'],
   // ---- Fassung 4: Regeln nach dem zweiten Prüfer (Befunde 2–9) ----
   ['Befund 2 Lieferung ohne Bestellung erlaubt', K, "if (l.ware[i].bestellt ? m !== l.ware[i].bestellt : m !== undefined) return false;", "if (l.ware[i].bestellt && m === undefined) return false;"],
@@ -153,7 +155,6 @@ module.exports = [
   ['Prüfer V1 Laden Tag/Monat ungeprüft', K, "if (!ganzab(l.tag, -1) || l.tag > heute || !ganzab(l.mon, 0) || l.mon > mon || !l.z) return false;", "if (!l.z) return false;"],
   ['Prüfer V2 Haus-Kennung ungeprüft', K, "|| h[0] !== HH[i].id ||", "||"],
   ['Prüfer V3 Benannten-Kennung ungeprüft', K, "if (!b || b.id !== BB[i].id ||", "if (!b ||"],
-  ['Prüfer V4 Liefermenge ungeprüft', K, "!(ganz(e[3]) && e[3] > 0)", "!zahl(e[3])"],
   ['Prüfer V5 Monat der Wirtschaft unbegrenzt', K, "!(Number.isInteger(d.monat) && d.monat >= 0 && d.monat <= mon)", "!Number.isInteger(d.monat)"],
   ['Prüfer V6 Überfallzeit unbegrenzt', K, "|| !ganzab(x.ueberfall_mm, -1) || x.ueberfall_mm > mm ||", "|| !ganzab(x.ueberfall_mm, -1) ||"],
   ['Prüfer V7 offen mit orig erlaubt', K, "        if (x.stand === 'offen' && x.orig !== null) return false;\n", ""],

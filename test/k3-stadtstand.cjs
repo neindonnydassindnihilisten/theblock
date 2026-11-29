@@ -92,6 +92,7 @@ function vergleiche(a, b, wo, f) {
 const summe = T => { let s = 0; for (const t of T.G.toepfe()) s += t.s + t.w; return s; };
 // Läden aus den Daten (LA9 c): handelnd, mit Benannten als Angestellten, Tür; ein zweiter für den Überfall
 const LAEDEN = D0.k3w.laeden.filter(l => l.tuer && l.auf).sort((a, b) => (a.id < b.id ? -1 : 1));
+const MARKT = (() => { const o = D0.orte.find(o => o.n === 'Test: Leute – Markt (Streit, Gefahr)'); return o ? [o.x, o.z] : [0, 0]; })();
 // eine Stadt in Bewegung: Pleite eines Ladens mit Angestellten, Überfall, Erinnerung, Gerücht, Tonne, Flaschen, gefragter Benannter, Flohmarkt
 function inBewegung(T, f, o = {}) {
   schritt(T, 2); T.G.schoepfe('sp:bar', 50000000, 's', 'entwickler');
@@ -101,7 +102,6 @@ function inBewegung(T, f, o = {}) {
   // Überfall: echt, wenn ein Laden offen ist (Spieler an der Tür, Lauf bis zum Ende) – in Welten mit Polizei danach die Fahndung beendet (Speichern nur ohne Fahndung, A11a)
   let UE = null; for (const l of LAEDEN) { if (PL && l.id === PL.id) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.ueberfall(l.id))) { UE = l.id; break; } }
   if (!UE) f.push('Fall leer: Überfall'); else { for (let i = 0; i < 400 && T.Be.lauf; i++) schritt(T); if (T.Be.lauf) f.push('Überfall endet nicht'); if (!(T.Be.S.get(UE).vorsichtig_bis >= 0)) f.push('Fall leer: Überfall ohne Vorsicht'); }
-  if (T.P) { T.P.fahndung.stufe = 0; T.P.fahndung.punkte = 0; }
   // Fund: eine Tonne durchwühlen (Spieler an der Tonne)
   if (T.Fd) { const d = T.Fd.tonnen.slice().sort((a, b) => (a.id < b.id ? -1 : 1)).find(x => { an(T, x.x, x.y); return ok(T.Fd.wuehle(x.id)); }); if (!d || !T.Fd.offen.size) f.push('Fall leer: Tonne'); }
   // Kleinkram: an einer Stelle mit Flaschen stehen, bis sie aufgehoben sind
@@ -120,9 +120,14 @@ function inBewegung(T, f, o = {}) {
   // Schutzgeld an einem Einzel-Laden (Teil des Spielers, Betriebe) und – nur mit Arbeit – eine Stelle an einem Laden, der schon einmal pleite war (zweiter Prüfer, Befunde 1 und 15)
   let SG = null; if (o.mehr) { for (const l of LAEDEN) { if ([PL && PL.id, UE].includes(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.schutzgeld_fordern(l.id))) { SG = l.id; break; } } if (!SG) f.push('Fall leer: Schutzgeld'); }
   let AR = null; if (o.mehr && T.Ar) { for (const l of LAEDEN.filter(l => l.art === 'kiosk')) { const s = T.Be.S.get(l.id); if ([PL && PL.id, UE, SG].includes(l.id) || !s || s.stand !== 'offen') continue; const p0 = s.pleiten; s.pleiten = 1; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Ar.annehmen(l.id))) { AR = l.id; break; } s.pleiten = p0; } if (!AR) f.push('Fall leer: Stelle'); }
+  // Nachlauf der Gegenproben: Schwarzgeld in einer Kasse der Stadt (der Spieler bezahlt einen Einkauf mit Schwarzgeld, wie geld.js bezahle) und ein paar Lieder (Lied-Nummer)
+  { const l = LAEDEN.find(l => l.id !== (PL && PL.id) && l.id !== UE); T.G.schoepfe('sp:bar', 50000, 'w', 'entwickler'); if (!T.G.buche('sp:bar', 'kasse:' + l.id, 40000, 'kauf', { wie: 'nur_schwarz' })) f.push('Fall leer: Schwarzgeld in der Kasse'); }
+  if (T.Kk) { T.Kk.gitarre = true; an(T, MARKT[0], MARKT[1]); T.Kk.spiele(); T.W.laufe_echt(40); T.Kk.hoere_auf(); if (!(T.Kk.lied_nr > 0)) f.push('Fall leer: keine Lieder'); }
   schritt(T, 30);
   if (!T.Wi.lieferungen.length) f.push('Fall leer: keine offene Lieferung');
   an(T, 0, 0); if (T.Q) T.Q.drin = null;
+  // in Welten mit Polizei: die Fahndung nach dem Überfall ist beendet (Speichern nur ohne Fahndung, A11a) – erst hier, nachdem alle Meldungen angekommen sind
+  if (T.P) { T.P.fahndung.stufe = 0; T.P.fahndung.punkte = 0; }
   return { PL: PL && PL.id, UE, SG, AR };
 }
 let S0 = null, A0 = null, A0DATEI = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
@@ -133,7 +138,9 @@ let S0 = null, A0 = null, A0DATEI = null;   // Spielstand mit Stadt aus ST1 (fü
     // Gegenproben (--a0): die Stadt in Bewegung kommt aus dem Stand, den der Vergleichslauf mit dem unveränderten Kern geschrieben hat – geladen mit dem unveränderten Kern;
     // gespeichert und geladen wird danach mit dem verfälschten (spart je Gegenprobe die 3 Spieltage; der Vergleichslauf prüft im selben Modus, F73)
     let T, x; const A0F = arg('--a0');
-    if (A0F) { const q = JSON.parse(fs.readFileSync(A0F, 'utf8')); T = welt({ start: q.S.t }); const OR = require(path.join(DIR, 'spielstand.js')), r0 = new OR.Spielstand({ T, saat: SAAT }).lade(q.S); if (!ok(r0)) f.push('Fall leer: A0 ' + JSON.stringify(r0)); an(T, q.S.ort.x, q.S.ort.y); T.W.schritt(); x = q.x; }
+    if (A0F) { const q = JSON.parse(fs.readFileSync(A0F, 'utf8')); T = welt({ start: q.S.t }); const OR = require(path.join(DIR, 'spielstand.js')), r0 = new OR.Spielstand({ T, saat: SAAT }).lade(q.S); if (!ok(r0)) f.push('Fall leer: A0 ' + JSON.stringify(r0)); an(T, q.S.ort.x, q.S.ort.y); T.W.schritt(); x = q.x;
+      // was der Stand nicht trägt, aber die Welt des Vergleichslaufs hatte: ein Namenloser beim Ticken gefragt (sonst sähe die Gegenprobe „auch Namenlose“ nichts)
+      if (T.Wa) T.Wa.gefragt.set('n77', T.W.uhr.tag); }
     else { T = welt(); x = inBewegung(T, f, { mehr: true }); }
     const r = T.Sp.speichere({ entwickler: true }); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
     else { const S = r.stand; S0 = S; A0 = { T, z: stadtZahlen(T), summe: summe(T), x };
@@ -164,8 +171,10 @@ function st2() {
   const f = []; let beleg = '';
   try {
     const nur = SOLL.gleichlauf_nur, A = welt({ nur }); const x = inBewegung(A, f);
-    // bis 19:30 warten: die 6 Stunden beim Speichern gehen über Mitternacht (Händler vom Vortag, neue Flaschen, Tageswechsel – zweiter Prüfer, Befund 16)
-    { const t = A.W.uhr.t, z = Math.floor(t / TAG) * TAG + 19.5 * H; A.W.laufe(Math.max(0, z - t)); }
+    // bis Tag 33, 19:30 warten: ein Monatswechsel vor dem Speichern (Monats-Stände, Lohnanteil, Not, Neueröffnung nach der Pleite – Nachlauf der Gegenproben) und die 6 Stunden gehen über Mitternacht (zweiter Prüfer, Befund 16)
+    // ein Laden in Not: am Tag 31 bis auf 10 DM abgeschöpft (Entwickler-Abfluss) – an den Tagen danach zählt er Not-Tage
+    { const t = A.W.uhr.t; A.W.laufe(Math.max(0, 31 * TAG - t)); const l = LAEDEN.find(l => { const s_ = A.Be.S.get(l.id); return s_ && s_.handel && s_.stand === 'offen' && l.id !== x.PL && l.id !== x.UE; }), K = A.G.stand('kasse:' + l.id); if (K.s + K.w > 1000) A.G.vernichte(K.id, K.s + K.w - 1000, 'entwickler', { wie: 'sauber_zuerst' }); }
+    { const t = A.W.uhr.t, z = 33 * TAG + 19.5 * H; A.W.laufe(Math.max(0, z - t)); const fl = { monat: A.Wi.monat >= 1, neu: [...A.Be.S.values()].some(s => s.u_basis > 0), not: [...A.Be.S.values()].some(s => s.not_tage > 0) }; if (Object.values(fl).some(v => !v)) f.push('Fall leer vor dem Speichern: ' + JSON.stringify(fl)); }
     const tag0 = Math.floor(A.W.uhr.t / TAG), r = A.Sp.speichere({ entwickler: true }); if (ok(r) && Math.floor(r.stand.t / TAG) !== tag0 + 1) f.push('Fall: Speichern ging nicht über Mitternacht'); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
     else { const S = r.stand, B = welt({ nur, start: S.t }), L = ladeSicher(B, kopie(S)); if (!ok(L)) f.push('Laden: ' + JSON.stringify(L));
       else { an(B, A.W.spieler.x, A.W.spieler.y); vergleiche(stadtZahlen(A), stadtZahlen(B), 'gleich nach dem Laden', f);
@@ -173,7 +182,7 @@ function st2() {
         const ms = Date.now(); let tage = 0, erste = null;
         for (const d of [1, 4, 10, 25, SOLL.gleichlauf_tage]) { A.W.laufe((d - tage) * TAG); B.W.laufe((d - tage) * TAG); tage = d; const g = []; vergleiche(stadtZahlen(A), stadtZahlen(B), 'nach ' + d + ' Tagen', g); if (g.length && !erste) erste = g; if (g.length) break; }
         if (erste) f.push(...erste.slice(0, 4));
-        const sP = B.Be.S.get(x.PL); if (!sP || sP.stand !== 'offen' || sP.pleiten !== 1) f.push('Fall: der Laden nach der Pleite ist nicht wieder offen (' + JSON.stringify(sP && nimm(sP, ['stand', 'pleiten', 'leer_seit'])) + ')');
+        const sP = B.Be.S.get(x.PL); if (!sP || sP.stand !== 'offen' || sP.pleiten < 1) f.push('Fall: der Laden nach der Pleite ist nicht wieder offen (' + JSON.stringify(sP && nimm(sP, ['stand', 'pleiten', 'leer_seit'])) + ')');
         if (Math.floor(B.W.uhr.t / (30 * TAG)) - Math.floor(S.t / (30 * TAG)) < 1) f.push('Fall: kein Monatswechsel');
         pruefe0(B, f, 'B');
         beleg = 'A und B ' + SOLL.gleichlauf_tage + ' Spieltage gleich (' + stadtZahlen(B).toepfe.length + ' Töpfe, Pleite ' + x.PL + ' wieder offen, Überfall ' + x.UE + '; ' + ((Date.now() - ms) / 1000).toFixed(0) + ' s)'; } }
@@ -358,7 +367,8 @@ erg.sort((a, b) => PRUEF.indexOf(a.name) - PRUEF.indexOf(b.name));
 const gruen = erg.filter(e => e.ok).length;
 let mz = '';
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-stadtstand-mutationen.cjs'))) {
-  const MU = require('./k3-stadtstand-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stadtstand-mut-' + process.pid + '-'));
+  const NL = process.env.NACHLAUF ? fs.readFileSync(process.env.NACHLAUF, 'utf8').split('\n').filter(Boolean) : null;
+  const MU = require('./k3-stadtstand-mutationen.cjs').filter(x => !NL || NL.includes(x[0])), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stadtstand-mut-' + process.pid + '-'));
   { const loch = MU.findIndex(x => !Array.isArray(x) || x.length !== 4 || x.some(y => typeof y !== 'string')); if (loch >= 0) { console.log('Gegenproben-Liste beschädigt: Eintrag ' + loch + ' (LA2)'); process.exit(1); } }
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log('Gegenproben (Mutationen, test/k3-stadtstand-mutationen.cjs):'); let rot = 0; const R = [];
@@ -376,7 +386,7 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
     for (const [name, erkannt, was] of R) { if (erkannt) rot++; log((erkannt ? '  ✔ ' : '  ✗ NICHT ERKANNT ') + name + ' – ' + was); }
     mz = ', Gegenproben ' + rot + ' von ' + MU.length;
     const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz; console.log(zeile);
-    fs.writeFileSync(path.join(ROOT, 'art/karte3/stadtstand-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
+    fs.writeFileSync(path.join(ROOT, NL ? 'art/karte3/stadtstand-gegenproben-nachlauf.txt' : 'art/karte3/stadtstand-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
     process.exit(rot === MU.length && gruen === PRUEF.length ? 0 : 1);
   })();
 } else { if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' ')); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz); process.exit(gruen === PRUEF.length ? 0 : 1); }
