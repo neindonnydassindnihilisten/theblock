@@ -22,7 +22,9 @@
     trink_arten: ['kiosk', 'spaeti', 'imbiss', 'currywurst', 'kneipe', 'hafenkneipe'],   // davor liegen Flaschen
     gitarre_pf: 8000, gitarre_art: 'troedel',   // Gitarre beim Trödel, einmal (A, geschätzt)
     lied_s: 180,             // ein Lied: 3 Spielminuten (A)
-    zuhoerer_m: 12,          // wer am Liedende so nah steht, gibt vielleicht etwas (A)
+    // AUSBAU-A Anfang (Paket A12 Geld-Leiter, Lauf 15, 29.11.2026): 25 statt 12 m – so weit hört man die Musik (job_musik 25 m unten); gemessen 3 echte Stunden mit Platzwechsel: −10 → +15 DM je Stunde nach der Gitarre (art/karte3/geldleiter-test.txt); kippbar
+    zuhoerer_m: 25,          // wer am Liedende so nah steht, gibt vielleicht etwas (A)
+    // AUSBAU-A Ende
     muenze_p: 0.10,          // je Zuhörer und Lied (A)
     muenzen: [[50, 60], [100, 30], [200, 10]],  // Pfennig und Gewicht (Spanne aus daten/preise.json „gitarre“)
     musik_von_h: 8, musik_bis_h: 22,            // Geld nur für Lieder, die in dieser Zeit enden (A)

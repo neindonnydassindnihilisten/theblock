@@ -22,7 +22,8 @@ module.exports = [
   ['K5 Gitarre am Kiosk', K, "gitarre_art: 'troedel'", "gitarre_art: 'kiosk'"],
   ['K6 Lied 170 s', K, 'lied_s: 180,', 'lied_s: 170,'],
   ['K6 Lied 190 s', K, 'lied_s: 180,', 'lied_s: 190,'],
-  ['K6 Zuhörer bis 15 m', K, 'zuhoerer_m: 12,', 'zuhoerer_m: 15,'],
+  // A12 (Lauf 15): Zuhörer bis 25 m – die Gegenprobe verschiebt die neue Grenze
+  ['K6 Zuhörer bis 30 m', K, 'zuhoerer_m: 25,', 'zuhoerer_m: 30,'],
   ['K6 Münze mit 12 %', K, 'muenze_p: 0.10,', 'muenze_p: 0.12,'],
   ['K6 Münzen 50/40/10', K, 'muenzen: [[50, 60], [100, 30], [200, 10]]', 'muenzen: [[50, 50], [100, 40], [200, 10]]'],
   ['K6 Münze 2,50 DM', K, '[200, 10]]', '[250, 10]]'],

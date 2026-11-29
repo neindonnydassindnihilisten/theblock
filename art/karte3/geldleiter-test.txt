@@ -1,4 +1,4 @@
-✔ GL1 Wege gemessen
+✗ GL1 Wege gemessen
 ✗ GL2 sauber langsamer, aber sicherer
 ✗ GL3 Leiter in vernünftiger Spielzeit
 ✗ GL4 kein Weg macht alle anderen überflüssig
@@ -6,13 +6,11 @@
 
 | Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |
 |---|---|---|---|---|---|---|---|---|
-| arbeit | sauber | 102 | 102 | 0 | 0.0 | 0.00 | 0.00 | 0 |
-| tagelohn | schwarz | 21 | 0 | 21 | 0.0 | 0.00 | 0.00 | 0 |
-| pfand | sauber | 13 | 13 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| musik | sauber | -10 | -10 | 0 | 0.0 | 0.00 | 0.00 | 80 |
 | mietshaus (still) | sauber | 131 | | | | | | 451440 (Amortisation 3456.0 h) |
 | laden (still) | sauber | 364 | | | | | | 29700 (Amortisation 81.6 h) |
 
-Leiter (echte Stunden): Laden 290.5, Wohnung 475.2, Labor 567.6, Mietshaus 1494.1; nur sauber bis zur Wohnung 880 h
+Leiter (echte Stunden): Laden -3076.0, Wohnung -2821.9, Labor -2694.9, Mietshaus -1420.2; nur sauber bis zur Wohnung -9321 h
 
-{"WEGE":[{"name":"arbeit","klasse":"sauber","h":1.5025648148148147,"ds":153.6,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"laden":"L249","schichten":2},"fehler":[],"s":34.654,"rate":102.22520751554441,"rate_s":102.22520751554441,"rate_w":0,"klasse_gemessen":"sauber"},{"name":"tagelohn","klasse":"schwarz","h":1.5080740740740741,"ds":0,"dw":32,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"betrieb":"L336","tage":1},"fehler":[],"s":32.944,"rate":21.219116852497667,"rate_s":0,"rate_w":21.219116852497667,"klasse_gemessen":"schwarz"},{"name":"pfand","klasse":"sauber","h":0.6003703703703703,"ds":7.75,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"abgaben":2,"flaschen":50},"fehler":[],"s":15.943,"rate":12.908698334361507,"rate_s":12.908698334361507,"rate_w":0,"klasse_gemessen":"sauber"}],"ST":{"mietshaus":{"id":"M2","preis_dm":451440,"gekauft":true,"miete_dm":6270,"rate":130.625,"amort_h":3456,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"laden":{"id":"L063","art":"cafe","preis_dm":29700,"gekauft":true,"einnahmen_dm":8731.41,"rate":363.80875,"wasch_rate":223.54,"amort_h":81.63629929186696,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"wohnung_dm":90000,"wohnung_labor_dm":90000},"LEITER":{"laden":290.5349934895833,"wohnung":475.24393579175,"labor":567.5984069428333,"mietshaus":1494.0984615305013,"nur_sauber_wohnung":880.4090711805555,"sauber_mit":487.25307436804206,"rs":102.22520751554441,"rw":21.219116852497667}}
-ERGEBNIS: 2 von 5 Prüfungen (155 s)
+{"WEGE":[{"name":"musik","klasse":"sauber","h":3.0035462962962964,"ds":-29,"dw":0,"start_dm":80,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"lieder":1445,"muenzen":61,"wechsel":37},"fehler":[],"s":171.146,"rate":-9.65525320377455,"rate_s":-9.65525320377455,"rate_w":0,"klasse_gemessen":"sauber"}],"ST":{"mietshaus":{"id":"M2","preis_dm":451440,"gekauft":true,"miete_dm":6270,"rate":130.625,"amort_h":3456,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"laden":{"id":"L063","art":"cafe","preis_dm":29700,"gekauft":true,"einnahmen_dm":8731.41,"rate":363.80875,"wasch_rate":223.54,"amort_h":81.63629929186696,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"wohnung_dm":90000,"wohnung_labor_dm":90000},"LEITER":{"laden":-3076.0456896551727,"wohnung":-2821.918592748984,"labor":-2694.8550442958895,"mietshaus":-1420.1535262144466,"nur_sauber_wohnung":-9321.350574712646,"sauber_mit":354.15349679622545,"rs":-9.65525320377455,"rw":0}}
+ERGEBNIS: 1 von 5 Prüfungen (307 s)

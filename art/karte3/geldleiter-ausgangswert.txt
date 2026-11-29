@@ -1,0 +1,25 @@
+✗ GL1 Wege gemessen
+✔ GL2 sauber langsamer, aber sicherer
+✗ GL3 Leiter in vernünftiger Spielzeit
+✗ GL4 kein Weg macht alle anderen überflüssig
+✔ GL5 Geld aus dem Nichts 0
+
+| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |
+|---|---|---|---|---|---|---|---|---|
+| arbeit | sauber | 102 | 102 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| tagelohn | schwarz | 32 | 0 | 32 | 0.0 | 0.00 | 0.00 | 0 |
+| pfand | sauber | 24 | 24 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| musik | sauber | 0 | 0 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| fund | sauber | 99 | 99 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| telefon | schwarz | 1397 | 0 | 1397 | 7.2 | 0.00 | 0.00 | 0 |
+| ware | schwarz | 10979 | 0 | 10979 | 5.9 | 5.27 | 0.00 | 2000 |
+| ueberfall | schwarz | 6754 | 0 | 6754 | 12.0 | 5.98 | 0.66 | 0 |
+| schutzgeld | schwarz | 239 | 0 | 239 | 1.9 | 0.08 | 0.00 | 0 |
+| mietshaus (still) | sauber | 131 | | | | | | 451440 (Amortisation 3456.0 h) |
+| laden (still) | sauber | 364 | | | | | | 29700 (Amortisation 81.6 h) |
+
+Leiter (echte Stunden): Laden 290.3, Wohnung 427.5, Labor 431.4, Mietshaus 1119.4; nur sauber bis zur Wohnung 880 h
+
+{"WEGE":[{"name":"arbeit","klasse":"sauber","h":3.0025648148148147,"ds":307.2,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"laden":"L249","schichten":4},"fehler":[],"s":73.875,"rate":102.31252910320498,"rate_s":102.31252910320498,"rate_w":0,"klasse_gemessen":"sauber"},{"name":"tagelohn","klasse":"schwarz","h":3.008074074074074,"ds":0,"dw":96,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"betrieb":"L336","tage":3},"fehler":[],"s":70.003,"rate":31.91410771011352,"rate_s":0,"rate_w":31.91410771011352,"klasse_gemessen":"schwarz"},{"name":"pfand","klasse":"sauber","h":1.5085833333333334,"ds":36.25,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"abgaben":8,"flaschen":165},"fehler":[],"s":41.598,"rate":24.029166436502237,"rate_s":24.029166436502237,"rate_w":0,"klasse_gemessen":"sauber"},{"name":"musik","klasse":"sauber","h":1.5,"ds":0,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{},"fehler":["Fall leer: keine Gitarre"],"s":40.252,"rate":0,"rate_s":0,"rate_w":0,"klasse_gemessen":"sauber"},{"name":"fund","klasse":"sauber","h":1.506324074074074,"ds":148.8,"dw":0,"start_dm":0,"ruf":0,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"gewuehlt":440,"verkauft":5},"fehler":[],"s":43.141,"rate":98.78352378552155,"rate_s":98.78352378552155,"rate_w":0,"klasse_gemessen":"sauber"},{"name":"telefon","klasse":"schwarz","h":2.504648148148148,"ds":0,"dw":3500,"start_dm":0,"ruf":7.1866381764275316,"fahndungen":0,"festnahmen":0,"geld_pruefe":null,"info":{"abgenommen":59,"geschafft":6},"fehler":[],"s":60.513,"rate":1397.4018676386868,"rate_s":0,"rate_w":1397.4018676386868,"klasse_gemessen":"schwarz"},{"name":"ware","klasse":"schwarz","h":1.5166111111111111,"ds":0,"dw":16651.5,"start_dm":2000,"ruf":5.934283307080845,"fahndungen":5.274918495182973,"festnahmen":0,"geld_pruefe":null,"info":{"verkauft":127,"stueck":240},"fehler":[],"s":34.678,"rate":10979.41316531741,"rate_s":0,"rate_w":10979.41316531741,"klasse_gemessen":"schwarz"},{"name":"ueberfall","klasse":"schwarz","h":1.5055370370370371,"ds":0,"dw":10168.37,"start_dm":0,"ruf":11.955866615825533,"fahndungen":5.977933307912767,"festnahmen":0.6642148119903073,"geld_pruefe":null,"info":{"ueberfaelle":9,"beute_dm":10168},"fehler":[],"s":30.544,"rate":6753.981967797882,"rate_s":0,"rate_w":6753.981967797882,"klasse_gemessen":"schwarz"},{"name":"schutzgeld","klasse":"schwarz","h":12.552731481481482,"ds":0,"dw":3000,"start_dm":0,"ruf":1.911934469036177,"fahndungen":0.0796639362098407,"festnahmen":0,"geld_pruefe":null,"info":{"laeden":12,"kassiert_dm":3000},"fehler":[],"s":350.88,"rate":238.99180862952213,"rate_s":0,"rate_w":238.99180862952213,"klasse_gemessen":"schwarz"}],"ST":{"mietshaus":{"id":"M2","preis_dm":451440,"gekauft":true,"miete_dm":6270,"rate":130.625,"amort_h":3456,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"laden":{"id":"L063","art":"cafe","preis_dm":29700,"gekauft":true,"einnahmen_dm":8731.41,"rate":363.80875,"wasch_rate":223.54,"amort_h":81.63629929186696,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"wohnung_dm":90000,"wohnung_labor_dm":90000},"LEITER":{"laden":290.28702799479163,"wohnung":427.4549089269313,"labor":431.3981254023873,"mietshaus":1119.4322161579998,"nur_sauber_wohnung":879.6576605902777,"sauber_mit":656.130279103205,"rs":102.31252910320498,"rw":10979.41316531741}}
+ERGEBNIS: 2 von 5 Prüfungen (817 s)
+Nachtrag (29.11.2026, Lauf 15): Weg musik einzeln gemessen, nachdem der Spieler-Ablauf 80 DM Startkapital bekam (Startgeld 50 DM < Gitarre 80 DM):   · musik                      -51 DM/h (sauber -51, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 1.50 h, 35 s {"lieder":790,"muenzen":3}

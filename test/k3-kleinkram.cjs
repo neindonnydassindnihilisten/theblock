@@ -21,7 +21,7 @@ const PRUEF = ['K1 Geld stimmt', 'K2 Flaschen entstehen', 'K3 Aufheben', 'K4 Abg
 const TAG = 86400;
 const SOLL = { pfand_pf: 25, neu: [0.50, 0.35, 0.15], liegen_max: 3, heb_m: 2.5, beutel_max: 20, nah_m: 8,
   pfand_arten: ['kiosk', 'spaeti', 'supermarkt', 'kaufhalle', 'discounter', 'getraenkemarkt', 'getraenke', 'tankstelle'], trink_arten: ['kiosk', 'spaeti', 'imbiss', 'currywurst', 'kneipe', 'hafenkneipe'],
-  stellen_min: 150, pfandlaeden: 51, tagelohn_betriebe: 12, gitarre_pf: 8000, lied_s: 180, zuhoerer_m: 12, muenze_p: 0.10, muenzen: { 50: 0.60, 100: 0.30, 200: 0.10 }, musik_von: 8, musik_bis: 22, platz_m: 60, platz_lieder: 20, musik_weg_m: 5,
+  stellen_min: 150, pfandlaeden: 51, tagelohn_betriebe: 12, gitarre_pf: 8000, lied_s: 180, zuhoerer_m: 25, muenze_p: 0.10, muenzen: { 50: 0.60, 100: 0.30, 200: 0.10 }, musik_von: 8, musik_bis: 22, platz_m: 60, platz_lieder: 20, musik_weg_m: 5,
   tagelohn_pf: 3200, tagelohn_min: 240, fenster_min: 120, tagelohn_arten: ['lager', 'spedition', 'schrottplatz', 'bootswerft', 'baumarkt', 'fischhalle'], weg_m: 25, gesucht_ab: 1,
   arten: { job_pfand: { hoeren: 0, sehen: 8, g: { schauen: 20, ignorieren: 80 } }, job_musik: { hoeren: 25, sehen: 15, g: { gaffen: 25, schauen: 30, ignorieren: 45 } }, job_tagelohn: { hoeren: 0, sehen: 12, g: { schauen: 25, ignorieren: 75 } } },
   reichweite: { job_pfand: 8, job_musik: 25, job_tagelohn: 12 } };
@@ -187,7 +187,7 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
       if (a.length !== 11 || l.length !== 10) f.push('31 Minuten: ' + a.length + ' Liedanfänge, ' + l.length + ' Lieder zu Ende statt 11 und 10');
       for (const e of a) if (Math.hypot(e.x - P[0], e.y - P[1]) > 0.01 || e.reichweite !== SOLL.reichweite.job_musik || e.von !== 'kleinkram') { f.push('job_musik falsch: ' + JSON.stringify([e.x, e.y, e.reichweite, e.von])); break; }
       if (b1.s !== b0.s || b1.w !== b0.w || l.some(e => e.daten.pf)) f.push('ohne Passanten Geld: +' + (b1.s - b0.s));
-      // gefragt wird nach den Passanten am Platz im Umkreis von 12 m (Lauf 5: vorher nicht geprüft)
+      // gefragt wird nach den Passanten am Platz im Umkreis von SOLL.zuhoerer_m (25 m seit A12, Lauf 15; Lauf 5: vorher nicht geprüft)
       { const q = T.zs.frage; if (!q || Math.hypot(q[0] - P[0], q[1] - P[1]) > 0.01 || q[2] !== SOLL.zuhoerer_m) f.push('Zuhörer gefragt: ' + JSON.stringify(q) + ' statt am Platz in ' + SOLL.zuhoerer_m + ' m'); }
       // 4,9 m weg: spielt weiter; 5,1 m: hört auf
       // Lauf 5: 3 m neben dem Platz weiterspielen – die nächsten Liedanfänge liegen am Platz, nicht beim Spieler

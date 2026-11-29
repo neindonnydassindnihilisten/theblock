@@ -125,14 +125,19 @@ function inBewegung(T, f, o = {}) {
   an(T, 0, 0); if (T.Q) T.Q.drin = null;
   return { PL: PL && PL.id, UE, SG, AR };
 }
-let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
+let S0 = null, A0 = null, A0DATEI = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
 // ---------- ST1 Hin und zurück (Gesamtwelt) ----------
 {
   const f = []; let beleg = '';
   try {
-    const T = welt(); const x = inBewegung(T, f, { mehr: true });
+    // Gegenproben (--a0): die Stadt in Bewegung kommt aus dem Stand, den der Vergleichslauf mit dem unveränderten Kern geschrieben hat – geladen mit dem unveränderten Kern;
+    // gespeichert und geladen wird danach mit dem verfälschten (spart je Gegenprobe die 3 Spieltage; der Vergleichslauf prüft im selben Modus, F73)
+    let T, x; const A0F = arg('--a0');
+    if (A0F) { const q = JSON.parse(fs.readFileSync(A0F, 'utf8')); T = welt({ start: q.S.t }); const OR = require(path.join(DIR, 'spielstand.js')), r0 = new OR.Spielstand({ T, saat: SAAT }).lade(q.S); if (!ok(r0)) f.push('Fall leer: A0 ' + JSON.stringify(r0)); an(T, q.S.ort.x, q.S.ort.y); T.W.schritt(); x = q.x; }
+    else { T = welt(); x = inBewegung(T, f, { mehr: true }); }
     const r = T.Sp.speichere({ entwickler: true }); if (!ok(r)) f.push('Speichern: ' + JSON.stringify(r));
     else { const S = r.stand; S0 = S; A0 = { T, z: stadtZahlen(T), summe: summe(T), x };
+      if (!MUT && !A0F) { A0DATEI = path.join(os.tmpdir(), 'stadtstand-a0-' + process.pid + '.json'); fs.writeFileSync(A0DATEI, JSON.stringify({ S, x })); }
       if (!S.stadt || typeof S.stadt !== 'object') f.push('kein Block stadt im Spielstand'); else for (const k of SOLL.stadt) if (!(k in S.stadt) || S.stadt[k] === null) f.push('Stadt-Teil fehlt: ' + k);
       const B = welt({ start: S.t }), L = ladeSicher(B, kopie(S)); if (!ok(L)) f.push('Laden: ' + JSON.stringify(L));
       else { const zb = stadtZahlen(B); vergleiche(A0.z, zb, 'B', f);
@@ -154,8 +159,8 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
   } catch (e) { f.push('ABSTURZ der Prüfung: ' + String(e && e.message || e).split('\n')[0]); }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : beleg);
 }
-// ---------- ST2 Gleichlauf (Welt ohne Zufall) ----------
-{
+// ---------- ST2 Gleichlauf (Welt ohne Zufall) – in den Gegenproben als letzte (die teuerste) ----------
+function st2() {
   const f = []; let beleg = '';
   try {
     const nur = SOLL.gleichlauf_nur, A = welt({ nur }); const x = inBewegung(A, f);
@@ -175,6 +180,7 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
   } catch (e) { f.push('ABSTURZ der Prüfung: ' + String(e && e.message || e).split('\n')[0]); }
   pruef(PRUEF[1], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : beleg);
 }
+if (!MUT) st2();
 // ---------- ST3 Laden prüft die Stadt ----------
 {
   const f = []; let n = 0;
@@ -182,9 +188,11 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
     if (!S0 || !S0.stadt) f.push('Fall leer (ST1)'); else {
       const Z = S0.stadt, sp = S0.teile;
       // jeder Fall: Kopie verfälschen, Siegel neu (sonst lehnt schon das Siegel ab), in eine frische Welt laden → abgelehnt mit Grund „…stadt…“, Welt unverändert
-      const nein = (name, aendere, grund) => {
+      const B3 = welt({ start: S0.t }), B3p = B3.W.pruefsumme(), B3z = stadtZahlen(B3);
+      const nein = (name, aendere, grund) => { if (MUT && f.length) return;
         const J = kopie(S0); let gemacht; try { gemacht = aendere(J.stadt, J); } catch (e) { f.push('Fall ' + name + ' wirft: ' + e.message); return; } if (gemacht === false) { f.push('Fall leer: ' + name); return; }
-        J.siegel = SPK.siegel(J); const B = welt({ start: S0.t }), p0 = B.W.pruefsumme(), z0 = stadtZahlen(B), r = ladeSicher(B, J); n++;
+        // eine frische Welt für alle Fälle: ein abgelehnter Stand ändert nichts (genau das wird je Fall geprüft); lädt einer doch, sind alle späteren Fälle ohnehin rot
+        J.siegel = SPK.siegel(J); const B = B3, p0 = B3p, z0 = B3z, r = ladeSicher(B, J); n++;
         if (ok(r) || !String(r.grund).startsWith(grund || 'kaputt:stadt')) f.push(name + ': ' + JSON.stringify(r));
         if (B.W.pruefsumme() !== p0 || !gleich(stadtZahlen(B), z0)) f.push(name + ': Welt verändert');
         // der Spieler-Teil darf auch nicht geschrieben sein (Bargeld des Stands ist viel größer als das Startgeld der frischen Welt)
@@ -345,6 +353,8 @@ let S0 = null, A0 = null;   // Spielstand mit Stadt aus ST1 (für ST3–ST5)
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') : 'jeder Topf der Welt (Stadt und Spieler) sauber und schwarz wie in A; Summe gleich; geld.pruefe 0; nichts gewaschen; zwei Ladungen gleiche Prüfsumme');
 }
 
+if (MUT) st2();
+erg.sort((a, b) => PRUEF.indexOf(a.name) - PRUEF.indexOf(b.name));
 const gruen = erg.filter(e => e.ok).length;
 let mz = '';
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-stadtstand-mutationen.cjs'))) {
@@ -356,7 +366,7 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
     const src = fs.readFileSync(path.join(ROOT, datei), 'utf8'), n = src.split(alt).length - 1;
     if (n !== 1) return res([name, false, 'Stelle ' + n + '-mal gefunden']);
     const fdat = path.join(tmp, i + '_' + name.replace(/[^a-z0-9]/gi, '_').slice(0, 60) + '.js'); fs.writeFileSync(fdat, src.replace(alt, neu));
-    const p = cp.spawn(process.execPath, [__filename, datei.endsWith('gesamt.js') ? '--gesamt' : '--kern', fdat, '--mutation']); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
+    const p = cp.spawn(process.execPath, [__filename, datei.endsWith('gesamt.js') ? '--gesamt' : '--kern', fdat, '--mutation', '--a0', A0DATEI]); let out = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);
     p.on('close', code => { const m = out.match(/ERGEBNIS: (\d+) von (\d+)/), rt = (out.match(/ROT: (.*)/) || [])[1] || '', erkannt = code !== 0 && !/Kern fehlt|LÄDT NICHT/.test(out) && !!m && +m[1] < +m[2] && !!rt.trim();
       res([name, erkannt, m ? m[1] + ' von ' + m[2] + ' (rot: ' + rt + ')' : 'ABBRUCH: ' + out.split('\n').filter(Boolean).slice(-1)[0]]); });
   });

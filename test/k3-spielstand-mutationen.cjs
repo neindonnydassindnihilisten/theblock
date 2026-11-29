@@ -7,7 +7,8 @@ module.exports = [
   ['SP3 Uhr 5 Stunden', K, 'const REGELN = { uhr_s: 6 * H };', 'const REGELN = { uhr_s: 5 * H };'],
   ['SP3 Uhr 7 Stunden', K, 'const REGELN = { uhr_s: 6 * H };', 'const REGELN = { uhr_s: 7 * H };'],
   ['SP3 Speichern ohne Vorspulen', K, '      this.T.W.uhr.t += this.R.uhr_s; this.T.W.schritt(); this.z.gespeichert++;', '      this.T.W.schritt(); this.z.gespeichert++;'],
-  ['SP3 Laden stellt die Uhr nicht', K, '      const T = this.T; T.W.uhr.t = stand.t; if (T.W.spieler)', '      const T = this.T; if (T.W.spieler)'],
+  // Lauf 15 (Fassung 3/4 des Kerns): Stellen nach dem Umbau von lade() und siegel() nachgeführt (LA13)
+  ['SP3 Laden stellt die Uhr nicht', K, '      T.W.uhr.t = stand.t; if (T.W.spieler)', '      if (T.W.spieler)'],
   ['SP1 Laden stellt den Spieler nicht', K, '{ T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }', '{ }'],
   // ---- Speichern nur, wo es geht ----
   ['SP2 Gewahrsam', K, "      if (T.Q && T.Q.gewahrsam) return this._nein('gewahrsam');\n", ''],
@@ -71,7 +72,7 @@ module.exports = [
   ['SP3 Rausch ohne Zeiten', K, 'Ra.zeiten[k] = d.zeiten[k].slice();', 'Ra.zeiten[k] = [];'],
   // ---- Fassung 2 (zweiter Prüfer, Lauf 14) ----
   ['Prüfer Siegel egal', K, "      if (stand.siegel !== siegel(stand)) return this._nein('kaputt:siegel');\n", ''],
-  ['Prüfer Siegel ohne Teile', K, "const j = JSON.stringify({ fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile });", "const j = JSON.stringify({ fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort });"],
+  ['Prüfer Siegel ohne Teile', K, "const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile };", "const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort };"],
   ['Prüfer Befund 3 Laden nach Schritten', K, '      return (T.W.runde || 0) === 0;', '      return true;'],
   ['Prüfer Befund 9 kein Schritt nach dem Vorspulen', K, 'this.T.W.uhr.t += this.R.uhr_s; this.T.W.schritt();', 'this.T.W.uhr.t += this.R.uhr_s;'],
   ['Prüfer Befund 1 leere Fächer im Stand', K, "for (const t of G.toepfe()) if (t.besitzer === 'spieler' && !weg(t)) r.push(", "for (const t of G.toepfe()) if (t.besitzer === 'spieler') r.push("],
