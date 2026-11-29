@@ -28888,6 +28888,21 @@
    "deutung": "AUSBAU-A. A12 fortsetzen mit den Entscheidungen a)–d); erst Bauzettel bauzettel-ueberfall-ab.md (je Punkt Kern, Spur, heute, später), dann bauen, was in den Kernen der Spur geht; Namen, Texte, Aussehen nur Platzhalter.",
    "status": "offen",
    "anforderungen": []
+  },
+  {
+   "id": "2026-11-29-1949-ausbau-a",
+   "zeit": "2026-11-29 19:49",
+   "eingetragen": "29.11.2026, 19:49",
+   "system": "aufstieg",
+   "wortlaut": "Lauf 16 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“: Sperre nach dem Limit übernehmen (Projektinhaber 29.11., 19:29: „Limit wieder da“, Auswahl „Jetzt alle vier übernehmen (Vorschlag)“), am letzten hochgeladenen Stand weiter: A12b Gegenproben Betriebe, Telefon, Aufstieg, Immobilien, danach Geld-Leiter neu; dann A5c, A7 (nach Spur B).",
+   "okay": {
+    "wortlaut": "Entscheidungen des Projektinhabers zu A12 und zu Überfällen (Auswahl im Chat, 29.11.2026, 17:1x–17:5x), übermittelt in der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“",
+    "zeit": "29.11.2026, 17:5x"
+   },
+   "bezug": "2026-11-29-1805-ausbau-a",
+   "deutung": "AUSBAU-A. Fortsetzung von 2026-11-29-1805-ausbau-a ohne neue Entscheidungen; Ungeprüftes aus Lauf 15 neu messen statt annehmen.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
