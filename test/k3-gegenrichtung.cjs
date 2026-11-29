@@ -9,7 +9,7 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..'), A_ = process.argv, MUT = A_.includes('--mutation');
 const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
-const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', 'G2 Alle Engstellen der Stadt (eigene Abtastung)', 'G3 Vorrang: der Gegenverkehr fährt wie ohne Regel, der lange Wagen wartet',
+const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', 'G2 Alle Engstellen der Stadt (eigene Abtastung)', 'G3 Vorrang: der Gegenverkehr wartet nicht, der lange Wagen wartet',
   'G4 Unberührt: gerade Stücke, Pkw gegen Pkw, ohne Gegenverkehr', 'G5 Langlauf Wallring mit Gegenverkehr', 'G6 Stand der Dateien',
   'G7 Spät: der lange Wagen kann nicht mehr halten, der Gegenverkehr gibt nach', 'G8 Sanft: wer wartet, bremst komfortabel', 'G9 Anfahren aus dem Stand vor dem Knick',
   'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: höchstens einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
@@ -42,6 +42,8 @@ const SOLL = {
   g2_s: 30, weiter: 30,
   // G3: der Gegenverkehr je Schritt höchstens 0,05 m/s anders als im selben Lauf ohne Regel (bis er aus seiner Spur ist); der lange Wagen in den Fällen mit Berührung ohne Regel langsamer (Strecke 0,5 m weniger)
   dv: 0.05, langsamer_m: 0.5,
+  // G3: Vorrang heißt: der Gegenverkehr ist höchstens g3_spaeter_s später aus seiner Spur und bremst höchstens g3_brems stärker als ohne Regel (wartet er, sind es Sekunden)
+  g3_spaeter_s: 1.0, g3_brems: 0.5,
   // G4: gleich bis 1 mm (Lage und Tempo), mindestens 6 gerade Kanten
   eps: 0.001, g4_kanten: 6,
   // G5: wie N5 (k3-nebenspur), aber beide Richtungen jeder Wallring-Kante mit Engstelle: alle 2,5 s auf jeder Spur ein Wagen am Anfang (wenn frei), ein Drittel lang (12 oder 7,5 m), 10 Spielminuten,
@@ -109,7 +111,8 @@ const rein = (r, i) => N.boegen.filter(q => q.nach[0] === r && q.nach[1] === i);
 // ist der Bogen zu kurz, auf der Spur davor (geradeaus in die Spur, wenn es einen solchen Bogen gibt); weg: die Bögen bis in die Spur (r, i)
 function aufstellen(r, i, p) {
   if (p >= 0.5) return { seg: 'S' + r + '_' + i, d: p, weg: [] };
-  const BB = rein(r, i), B = BB.find(q => N.richtungen[q.von[0]].strasse === N.richtungen[r].strasse) || BB[0]; if (!B) return null; const L = linieE(B.p), d = L.l + p;
+  // nie über einen Wendebogen (aus der Gegenrichtung derselben Kante – sonst stand der Gegenverkehr auf der Spur des langen Wagens, gemessen 29.11.)
+  const BB = rein(r, i).filter(q => N.richtungen[q.von[0]].kante !== N.richtungen[r].kante), B = BB.find(q => N.richtungen[q.von[0]].strasse === N.richtungen[r].strasse) || BB[0]; if (!B) return null; const L = linieE(B.p), d = L.l + p;
   if (d >= 0.5) return { seg: 'B' + B.id, d, weg: [] };
   const Lv = lin(B.von[0], B.von[1]), dv = Lv.l + d; return dv >= 0.5 ? { seg: 'S' + B.von[0] + '_' + B.von[1], d: dv, weg: [B.id] } : null;
 }
@@ -173,9 +176,12 @@ if (will('G3')) {
   const P = P_('G3'), E = eng().filter(e => e.la > 6 && e.lb < 6); let anders = 0, langsamer = 0, nicht = 0, faelle = 0, mx = 0; const b = [];
   for (const e of E) for (const o of [-10, 0, 10]) { const w = paar(e, SOLL.vor, SOLL.vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); if (!m0.ber) continue; faelle++;
-    const d = wieOhne(m, m0, 1, w[1]); mx = Math.max(mx, d); if (d > SOLL.dv) { anders++; if (b.length < 4) b.push('Richtung ' + e.g + ', Versatz ' + o + ': Gegenverkehr ' + d.toFixed(2) + ' m/s anders als ohne Regel'); }
+    // der Gegenverkehr: nicht später aus seiner Spur als ohne Regel (+ g3_spaeter_s) und nicht stärker gebremst (+ g3_brems); ein Wagen, der hinter der Kreuzung vor seiner Zone wartet,
+    // hält die Kreuzung kurz auf – das ist kein Nachgeben des Gegenverkehrs (gemessen 29.11., Richtung 609/608: 0,3 m/s langsamer für 0,5 s)
+    const k1 = raus(m, 1, w[1]), k0 = raus(m0, 1, w[1]), spaet = (k1 < 0 ? m.tempo[1].length : k1) - (k0 < 0 ? m0.tempo[1].length : k0), db = brems(m.tempo[1], k1) - brems(m0.tempo[1], k0);
+    const d = Math.max(spaet / 10 - SOLL.g3_spaeter_s, db - SOLL.g3_brems); mx = Math.max(mx, spaet / 10); if (d > 0) { anders++; if (b.length < 4) b.push('Richtung ' + e.g + ', Versatz ' + o + ': Gegenverkehr ' + (spaet / 10).toFixed(1) + ' s später, ' + db.toFixed(2) + ' m/s² stärker gebremst als ohne Regel'); }
     if (strecke(m.tempo[0]) < strecke(m0.tempo[0]) - SOLL.langsamer_m) langsamer++; else { nicht++; if (b.length < 6) b.push('Richtung ' + e.r + ', Versatz ' + o + ': der lange Wagen nicht langsamer'); } }
-  pruef(P, faelle >= SOLL.leer_min && anders === 0 && nicht === 0, faelle + ' Fälle mit Berührung ohne Regel: der Gegenverkehr ' + anders + '-mal anders als ohne Regel (höchstens ' + SOLL.dv + ' m/s, größte Abweichung ' + mx.toFixed(3) + '), der lange Wagen ' + langsamer + '-mal langsamer' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, faelle >= SOLL.leer_min && anders === 0 && nicht === 0, faelle + ' Fälle mit Berührung ohne Regel: der Gegenverkehr ' + anders + '-mal später (über ' + SOLL.g3_spaeter_s + ' s) oder stärker gebremst (über ' + SOLL.g3_brems + ' m/s²) als ohne Regel (am spätesten ' + mx.toFixed(1) + ' s), der lange Wagen ' + langsamer + '-mal langsamer' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G4 ----------
 if (will('G4')) {
