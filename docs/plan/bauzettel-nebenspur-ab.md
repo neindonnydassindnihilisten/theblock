@@ -12,8 +12,8 @@ Der Ladetest B1 (`k3-verkehr-b1-welt`) war in Lauf 9 einmal rot und in Lauf 10 i
 | Zähler `z.zusammenstoss` | Ladetest B1, k3-blase, k3-gesamt | – | Ladetest B1 30-mal unter Last |
 | Bus (oepnv.js, 12 m), Bahn (strassenbahn.js, 18,1 m), Sattelzug (wagentypen.js) | dieselbe Regel für jeden Wagen über 6 m | – | Pflichtprüfungen (k3-oepnv, k3-strassenbahn, k3-taxi, k3-lieferwagen, k3-gesamt) |
 
-## 2. Regel
-Auf einer Spur mit Nachbarspuren derselben Richtung prüft jeder Wagen die Wagen der Nachbarspuren, wenn einer der beiden länger als 6 m ist (`NB.lang_m`). Wer mit der Nase weiter hinten liegt (Lage der Nase umgerechnet auf die eigene Spur, wie beim Herübergleiten; gleich: die höhere Nummer), gibt nach: Er tastet seinen Weg bis `NB.sicht_m` = 20 m voraus in Schritten von 0,5 m ab und hält vor der ersten Stelle, an der sein Kasten (rundum `NB.rand_m` = 0,12 m größer) den Kasten des anderen berührt – wie vor einem Vordermann mit dessen Tempo. Der Vordere fährt unverändert.
+## 2. Regel (so gebaut, nach drei Anläufen – siehe Abschnitt 5)
+Auf einer Spur mit Nachbarspuren derselben Richtung – und schon im Bogen, der in eine solche Spur führt – sieht jeder Wagen die Wagen der Nachbarspuren und der Bögen in sie, wenn einer der beiden länger als 6 m ist (`NB.lang_m`). Wer mit der Nase weiter hinten liegt (Lage auf der eigenen Spur, die des anderen umgerechnet wie beim Herübergleiten; im Bogen davor negativ und nicht umgerechnet; gleich: die höhere Nummer), gibt nach: Er rechnet bis `NB.zeit_s` = 4 s voraus (Schritt 0,1 s; der andere mit seinem Tempo, er selbst einen Schritt voraus und mit `NB.anfahr` = 1,8 m/s² schneller werdend – so schnell fährt der forscheste Stil an), ob sich die Kästen (rundum `NB.rand_m` = 0,12 m größer) berühren, solange beide Nasen noch auf den Spuren dieser Richtung sind (danach regelt die Kreuzung, G13). Wenn ja, bremst er mit der kleinsten Verzögerung in Stufen von 0,25 m/s² bis 9 m/s², mit der sie sich bis 4 s nicht berühren. Der Vordere fährt unverändert. Eingehängt in `voraus` (Feld `nbBrems`) und in die Beschleunigung (markiert).
 
 ## Quellen
 - `docs/plan/re3-studie.md` 5.4 (gelesen 29.11.): „Prüffeld 11 m um das Auto. Für jedes Auto davor: Würden sich die bewegten Rechtecke treffen? Daraus ein Faktor 0–1 für das Tempo“ – GTA 3 prüft Rechtecke, nicht Spuren; daher auch die Nachbarspur.
@@ -30,13 +30,24 @@ Auf einer Spur mit Nachbarspuren derselben Richtung prüft jeder Wagen die Wagen
 - A5: Auf geraden Stücken greift die Regel nie (2,4/2 + 1,75/2 + 2 × 0,12 = 2,32 m < 3 m Spurabstand; 7,5/7,5: 2,64 m < 3 m).
 
 ## 3. Prüfung zuerst (`test/k3-nebenspur.cjs`, eigene Geometrie aus `spurnetz.json`, LB26)
-- N1 Fall aus dem Ladetest: 12 m auf S101_1 und S97_1, 4,4 m daneben, Versatz −8 … +8 m, beide 9 m/s – 0 Berührungen (eigene Rechnung der Kästen); Fall nicht leer: ohne Regel berühren sich mindestens 3 Versätze.
-- N2 Alle Engstellen der Stadt (eigene Abtastung, Längen 12/4,4, 12/7,5, 7,5/7,5, 12/12): Paar am schlechtesten Versatz, 30 s – 0 Berührungen, beide kommen mindestens 30 m weiter (kein gegenseitiges Warten).
-- N3 Der Hintere gibt nach: der Vordere fährt wie allein (Tempo gleich bis 0,05 m/s), der Hintere ist langsamer.
-- N4 Unberührt: auf geraden Stücken und bei zwei kurzen Wagen fährt jeder Wagen genau wie ohne Regel (`NB.lang_m` = ∞).
-- N5 Langlauf: Wallring mit Zufallsverkehr (ein Drittel lange Wagen), 10 Spielminuten, drei Saaten – 0 Berührungen zwischen Nachbarspuren, Durchsatz mindestens 85 % von ohne Regel.
-- N6 Stand: `verkehr.js` trägt die Regel nur an markierten Stellen; `fahren.js`, Motor unverändert.
-- Gegenproben `test/k3-nebenspur-mutationen.cjs`: Regel aus, Vordere gibt nach, Vorausschau 2 m, Rand 1 m, nur wenn ich selbst lang bin, Vordermann-Tempo 0, keine Rangfolge bei gleicher Lage.
+Ausgangswert am alten Kern: 0 von 10 (`art/karte3/ausbau-b/b1f-ausgangswert.txt`). Eigene Rechnung: Kasten als Sehne Nase–Heck über die Linie, Trennachsen-Probe mit 15 cm Spiel (wie der Zähler des Kerns); Engstellen aus eigener Abtastung aller Spurpaare (68 bei 12/4,4, 12/7,5, 7,5/7,5, 12/12 m).
+- N1 Fall aus dem Ladetest (Wallring 101 und 97): 12 m auf Spur 1, 4,4 m auf Spur 0, Start 30 m vor der Engstelle (im Bogen davor, wenn nötig), Versatz −8 … +8 m – 0 Berührungen; ohne Regel mindestens 3 Fälle mit Berührung.
+- N2 alle 68 Engstellen, Start 30 m davor – 0 Berührungen, beide kommen weiter.
+- N3 der Vordere fährt wie allein (bis 0,05 m/s), der Hintere ist langsamer (Fälle mit klarer Rangfolge ≥ 2 m).
+- N4 unberührt: Spuren ohne Engstelle (gerade, auch mit Weg über die Kreuzung, auch zwei 12-m-Wagen an der Kaistraße, deren Kästen sich erst in den Bögen berühren) und zwei 4,4-m-Wagen an den Engstellen fahren genau wie ohne Regel.
+- N5 Langlauf Wallring (ein Drittel lange Wagen, 10 Spielminuten, drei Saaten): 0 Berührungen derselben Richtung, Durchsatz ≥ 85 % (gemessen 99–102 %).
+- N6 Marken; fahren.js, Motor, Hauptspieldatei unverändert.
+- N7 spät gesehen (Start 15 m davor): 0 Berührungen (stark bremsen erlaubt).
+- N8 sanft: bei Start 30 m davor bremst keiner stärker als 3,5 m/s² (verkehr.js `kannHalten`: „komfortabel bremsen mit 3,5 m/s²“) bis 10 m hinter seiner Engstelle.
+- N9 Anfahren aus dem Stand knapp hinter der Nase eines langsamen langen Wagens: 0 Berührungen.
+- N10 gleiche Lage in den Bögen davor: in den ersten 0,3 s bremst genau der mit der höheren Nummer.
+- Gegenproben `test/k3-nebenspur-mutationen.cjs` (21).
 
 ## 4. Was nicht
-Keine Änderung an Spurnetz oder Generator (Karte 3, nicht Spur B; die Knicke wären dort zu glätten – Frage an den Projektinhaber), keine Breite je Modell, kein Fahrwerk, keine Bögen (dort gilt G13 aus B1c).
+Keine Änderung an Spurnetz oder Generator (Karte 3, nicht Spur B; die Knicke wären dort zu glätten – Frage an den Projektinhaber), keine Breite je Modell, kein Fahrwerk, keine Kreuzung (dort gilt G13 aus B1c), **nicht die Gegenrichtung**.
+
+## 5. Verlauf und Befund B1g
+- Anlauf 1 (Halt vor der ersten Stelle, an der der eigene Kasten den jetzigen des anderen berührt): N1 noch 32 Berührungen – die Sehne schwenkt erst ein, wenn der lange Wagen am Knick ist, dann liegt die Stelle schon neben einem.
+- Anlauf 2 (dem anderen folgen wie einem Vordermann, wenn sich die Kästen beim Weiterfahren berühren würden): Berührungen weg bis auf Einzelfälle, aber das IDM wollte sofort den vollen Abstand – Vollbremsungen mit 9 m/s² (N8).
+- Anlauf 3 (so bremsen, wie es reicht; Vorausschau einen Schritt voraus, weil der andere im selben Schritt schon gefahren sein kann – gemessen an Richtung 116): grün.
+- **Befund B1g (nicht behoben):** Dieselbe Sehne schneidet an Knicken auch über die Mitte in die Gegenrichtung. Abgetastet (Kästen des Kerns, je Kante beide Richtungen): 12/4,4 m an 119 Spurpaaren, 7,5/4,4 an 27, 12/12 an 316, sogar 5,2/5,2 an 26 (auch Wohnstraßen). Im Langlauf N5 zählt der Kern 25–39 solche Berührungen in 10 Spielminuten (Wallring, ein Drittel lange Wagen); in 50 Ladetests B1 kam keine vor. Ursache sind die scharfen Knicke der Spurlinien (drei Stützpunkte je Spur) – eigentlich Sache des Spurnetzes (Karte 3), nicht des Verkehrs.

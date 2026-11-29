@@ -1,0 +1,35 @@
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) ===
+  ✔ N1 Fall aus dem Ladetest (Wallring, 12 m neben 4,4 m) – 18 Fälle: 0 Berührungen (eigene Rechnung), Kern zählt 0 · ohne Regel 13 Fälle mit Berührung (mindestens 3)
+  ✔ N2 Alle Engstellen der Stadt (eigene Abtastung) – 68 Engstellen (mindestens 8, davon 3 nicht aufstellbar, höchstens ein Viertel; 12/4.4, 12/7.5, 7.5/7.5, 12/12 m): 0 Berührungen, Kern 0, 0 kommen nicht weiter
+  ✔ N3 Der Hintere gibt nach, der Vordere fährt wie allein – 16 Fälle: der Vordere 0-mal anders als allein (Grenze 0.05 m/s); der Hintere in 8 Fällen mit Berührung ohne Regel langsamer
+  ✔ N4 Unberührt: gerade Stücke und kurze Wagen – 54 Fälle (6 Richtungen ohne Engstelle, dazu zwei 4,4-m-Wagen an den Engstellen): 0 fahren anders als ohne Regel · 28 Fälle mit Weg über die Kreuzung
+  ✔ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 16628-mal · saat 301: 0 Berührungen (ohne Regel 24), Kern derselben Richtung 0 (ohne Regel 24; Gegenrichtung 31, sonst 0 – nicht Teil von B1f, Befund B1g), durch 911 / 917 (99 %) · saat 302: 0 Berührungen (ohne Regel 33), Kern derselben Richtung 0 (ohne Regel 33; Gegenrichtung 39, sonst 0 – nicht Teil von B1f, Befund B1g), durch 922 / 926 (100 %) · saat 303: 0 Berührungen (ohne Regel 38), Kern derselben Richtung 0 (ohne Regel 38; Gegenrichtung 33, sonst 0 – nicht Teil von B1f, Befund B1g), durch 902 / 901 (100 %)
+  ✔ N6 Stand der Dateien – verkehr.js markiert (AUSBAU-B B1f, NB); fahren.js, Motor, Hauptspieldatei unverändert
+  ✔ N7 Spät gesehen: Start 15 m vor der Engstelle – 65 von 68 Engstellen, Start 15 m davor: 0 Berührungen, Kern 0
+  ✔ N8 Sanft: wer nachgibt, bremst komfortabel – 65 Engstellen, Start 30 m davor: stärkste Verzögerung 3.50 m/s² (höchstens 3.5; Richtung 318 12/7.5 m, Wagen 2), 65-mal bremst einer stärker als ohne Regel (Fall nicht leer)
+  ✔ N9 Anfahren aus dem Stand neben einem langen Wagen – 79 Fälle (langer Wagen mit 3 m/s, 12 m vor der Engstelle; der andere steht 1/3/5 m hinter dessen Nase): 0 Berührungen, Kern 0 · ohne Regel 12 Fälle mit Berührung
+  ✔ N10 Gleiche Lage: genau einer gibt nach – 10 Fälle gleicher Lage (5 m vor dem Anfang der Spur, gleich lang): 0-mal nicht genau der Zweite
+Gegenproben (21), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ M1 Regel aus (keiner gibt nach) – rot: N1,N2,N7
+  ✔ M2 der Vordere gibt nach statt des Hinteren – rot: N3
+  ✔ M3 nur wer selbst lang ist, gibt nach – rot: N1,N2
+  ✔ M4 nur wenn beide lang sind – rot: N1,N2
+  ✔ M5 Vorausschau 1 s statt 4 s – rot: N1,N2,N8
+  ✔ M6 ohne Anfahren in der Vorausschau – rot: N8,N10
+  ✔ M7 Rand 1 m statt 0,12 m – rot: N4
+  ✔ M8 ohne Rand – rot: N2,N7
+  ✔ M9 Grenze 12 m statt 6 m (Klasse gross 7,5 m nicht mehr dabei) – rot: N2
+  ✔ M10 auch über die Kreuzung hinaus (Ende der Spur nicht beachtet) – rot: N4
+  ✔ M11 Bögen davor nicht angesehen – rot: N8
+  ✔ M12 nur die Nachbarspur, nicht die Bögen in sie – rot: N8
+  ✔ M13 halbe Bremsung – rot: N1,N2,N7
+  ✔ M14 immer volle Bremsung – rot: N8
+  ✔ M15 Bremsung nicht angewandt – rot: N1,N2,N7
+  ✔ M16 Kern ohne Marke – rot: N6
+  ✔ M17 der Hintere nicht einen Schritt voraus – rot: N2,N7
+  ✔ M18 Stufen von 2 m/s² statt 0,25 – rot: N8
+  ✔ M19 der andere steht in der Vorausschau – rot: N8
+  ✔ M20 höchstens 3 m/s² (reicht spät nicht) – rot: N7
+  ✔ M21 ohne Rangfolge bei gleicher Lage (beide geben nach) – rot: N10
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 21 von 21 rot
+rc=0
