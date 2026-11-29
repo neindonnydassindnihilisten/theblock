@@ -67,7 +67,8 @@
     jetzt() { return this.welt ? this.welt.uhr.t : 0; }
     melde(art, x, y, reichweite, dauer_s, daten) { return this.welt.ereignisse.melde(art, { x, y, reichweite, dauer: dauer_s * this.welt.uhr.tempo, von: 'autoklau', daten }); }
     alarm(p, tag) { return this.wuerfel('alarm', p.id, tag) < this.R.alarm; }
-    klaubar(a) { return !a.typ && !a.einsatz && this.R.klassen.includes(a.klasse) && a.l <= this.R.laenge_max; }
+    // B7 (Lauf 9): ein kaputter Wagen (Zustand 0, schaden.js) springt nicht an – kein Raubziel
+    klaubar(a) { return !a.typ && !a.einsatz && !a.kaputt && this.R.klassen.includes(a.klasse) && a.l <= this.R.laenge_max; }
     nein(grund) { this.z.abgelehnt++; return { ok: false, grund }; }
     nahePlaetze(x, y) { const r = [], g0 = Math.floor(x / ZG), h0 = Math.floor(y / ZG); for (let gx = g0 - 1; gx <= g0 + 1; gx++) for (let gy = h0 - 1; gy <= h0 + 1; gy++) for (const p of this.pg.get(gx * 100003 + gy) || []) r.push(p); return r; }
     anzeige(t) { return t + 60 * (this.R.anzeige_min[0] + this.zufall.zahl() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])); }
@@ -122,6 +123,8 @@
       else { const a = G.a, k = V.koerper(a); V.entferne(a, 'geklaut');
         w = { id: 'G' + (++this.n), x: k.x, y: k.y, a: k.a, v: 0, l: a.l, b: breite(a.l), farbe: a.nr % this.farben, herkunft: 'verkehr', modell: a.modell || null,
           t, taten: G.taten, merkmal: null, gesucht: false, anzeige_t: null, erkannt: -Infinity, nr: a.nr, geist: null, ruhe: 0 };
+        // B7 (Lauf 9): der Wagen behält seinen Schaden (schaden.js schreibt ihn an den Wagen des Verkehrs)
+        if (a.zustand !== undefined) w.zustand = a.zustand;
         // der Fahrer: steht am Gehweg und ruft nach seiner Gesetzestreue die Polizei (Beschreibung: er sah dich) oder flieht – dann zeigt er später an (W40 Fassung 2)
         const m = this.fahrer(k.x, k.y);
         if (m) { fahrer = m.nr; const pr = this.N ? this.N.profil(m) : { gesetz: 70 }, schweigt = this.N && this.N.o && this.N.o.schweigt && this.N.o.schweigt(m);

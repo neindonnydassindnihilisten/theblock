@@ -7,4 +7,3 @@ B7 WELT: ok
 --- Gegenprobe
 Datei: der-block-karte3-probe-gamedesign.html
 Gegenprobe (ohne B7): rot – richtig: Kern Schaden fehlt · Probe Schaden fehlt · kein System „schaden“ in „folgen“
-rc=0

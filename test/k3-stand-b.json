@@ -31,12 +31,12 @@
   "paket": "B5: neuer Kern Polizeiwagen (Einheiten von Polizei I nah als Wagen im Verkehr, B5b Unfall-Meldung); polizei.js und polizei2.js unverändert"
  },
  "src/k3/autoklau.js": {
-  "sha1": "49e1f583bc9be6e38e91a6b3a1971f8cdf54b4f8",
-  "seit": "Lauf 8, B6 Fassung 2 (nach dem zweiten Prüfer)",
+  "sha1": "c782ced2c2905ee32341c10b1536e767b8fd2d04",
+  "seit": "Lauf 9, B7 (kaputter Wagen kein Raubziel; geklauter Wagen behält seinen Schaden)",
   "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I)"
  },
  "src/k3/schaden.js": {
-  "sha1": "0d4d2042bea27345836845e94e2ce8402e2ea977",
+  "sha1": "cc1618f226965853e8eed0abb9bf369da8837f6a",
   "seit": "Lauf 9, B7",
   "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur)"
  }

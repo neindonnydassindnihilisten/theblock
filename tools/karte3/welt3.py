@@ -836,9 +836,9 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten (7,5 m, überall) oder das längste Modell der Stadt (12 m, auf Haupt-, Sammel- und Schnellstraßen) überstreicht, keinen geparkten Wagen an (123 Plätze, 1,8 %%), kein Auto wählt dort ein Parkziel, und auch Taxi und Lieferwagen halten dort nicht. '
                  'Hier: Platz %s am Knick einer Sammelstraße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz steht nie ein Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
             fehlt='Lkw sind selten (Klasse „groß“, rund 3 % der Wagen der Blase, nur auf Haupt-, Sammel- und Schnellstraßen); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m überall und 12 m auf den großen Straßen; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
-    # B2 Wagentypen (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): Katalog als D.k3typ, Kern und Probe; Zuordnung der Zonen zu den Vierteln: Wahl W15 (wahlen-b.md)
+    # B2 Wagentypen (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): Katalog als D.k3typ, Kern und Probe; Zuordnung der Zonen zu den Vierteln: Wahl W15 (wahlen-b.md) (B7, Lauf 9: dazu masse_kg für den Schaden)
     _kat = json.load(open('daten/fahrzeuge.json'))
-    D['k3typ'] = dict(fahrzeuge=[{k: f[k] for k in ('id', 'name', 'klasse', 'fraktion', 'haeufigkeit', 'laenge_m', 'vmax_kmh', 'zonen', 'zeit')} for f in _kat['fahrzeuge']],
+    D['k3typ'] = dict(fahrzeuge=[{k: f[k] for k in ('id', 'name', 'klasse', 'fraktion', 'haeufigkeit', 'laenge_m', 'vmax_kmh', 'zonen', 'zeit', 'masse_kg')} for f in _kat['fahrzeuge']],
                       reise_kmh=_kat['reise_kmh'], besonders_anteil=_kat['besonders_anteil'],
                       zonen={'industrie': ['Stadthafen', 'Hafen West', 'Werk', 'Gewerbe am Güterbahnhof', 'Bahngelände'], 'hafen': ['Stadthafen', 'Hafen West'], 'werk': ['Werk'],
                              'bahnhof': ['Bahnhofsviertel'], 'meile': ['Hafenvorstadt mit der Meile'], 'platte': ['Platte West', 'Platte Ost']})
@@ -927,7 +927,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
            'schimpft, schaut, gafft, flieht, hilft (geht hin) oder ruft die Polizei (geht zur nächsten Telefonzelle und telefoniert dort); das Opfer liegt 20 s (Platzhalter). Wem gehupt wurde oder wer ausweichen musste, schimpft eher, je jähzorniger er ist. '
            'Zahlen: Wahlen W29–W33 (docs/plan/wahlen-b.md), gemessen in art/karte3/ausbau-b/b4-test.txt. Oberes Kästchen über dem Kopf: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei oder telefoniert, rot flieht; '
            'Zettel „Leute und Autos (Probe)“ links. Taste G im Auto: hupen. ')
-    _VF = ('Ruft jemand die Polizei, kommt seit Paket B5 eine Streife (Sprungpunkt „Test: Verkehr B – Polizei kommt zum Unfall (Markt)“); Polizeiwagen im Einsatz fahren mit Blaulicht. Autos nehmen keinen Schaden und Fahrer steigen nicht aus (B7), Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
+    _VF = ('Ruft jemand die Polizei, kommt seit Paket B5 eine Streife (Sprungpunkt „Test: Verkehr B – Polizei kommt zum Unfall (Markt)“); Polizeiwagen im Einsatz fahren mit Blaulicht. Autos nehmen seit B7 Schaden (Sprungpunkt „Test: Verkehr B – Unfall und Schaden (Bahnhof)“), Fahrer steigen nicht aus, Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
            'Die Kästchen zeichnet der Motor als Kästen (keine Figuren-Bewegung wie Fäusteschütteln).')
     _ab_vl = []
     _oa = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Auto auf Leute zu'), None)
@@ -956,7 +956,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
            'Nach einem Unfall, zu dem jemand die Polizei ruft (B4), fährt die nach Fahrzeit nächste freie Streife nach dem Ausrücken mit Blaulicht hin und steht dort 20 Spielminuten (auch wenn derweil eine Fahndung endet). Gemessen: art/karte3/ausbau-b/b5-test.txt (P1–P15). '
            'Zettel „Polizeiwagen (Probe)“ rechts unten; Balken auf dem Dach (Platzhalter): dunkel = Streife, blau blinkend = Blaulicht. ')
     _PF = ('Aussehen (Lackierung, Blaulicht, Martinshorn) ist Platzhalter: der Motor zeichnet den Wagen wie jedes Auto (Farbe nach Nummer) und spielt kein Horn. Keine Verfolgungsjagd mit Rammen und Blockieren, '
-           'keine Polizisten als Figuren, kein Abschleppen (B7). Die Sperre steht als Wagen auf der Spur, nicht quer.')
+           'keine Polizisten als Figuren, kein Abschleppwagen (B7: ein Wrack ist fort, wenn keiner hinsieht). Die Sperre steht als Wagen auf der Spur, nicht quer.')
     _ab_pw = []
     _ab_pw.append(dict(n='Test: Verkehr B – Streife im Verkehr (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
         soll=_PS + 'Hier: Ampel am Bahnhof. Entwickler-Menü (H) → „Polizeiwagen (Probe)“ → „Streife 180 m hinter dich“, dann umdrehen und warten. '
@@ -1008,9 +1008,9 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
     GELD_PROBE = ';if (window.K3 && window.K3.Schaden3 && window.K3.Npc3) window.K3.Schaden3.eintragen(window.K3.Npc3.ARTEN);\n' + GELD_PROBE
     GELD_PROBE += '\n;' + open('tools/karte3/schaden_probe.js').read()
     _SS = ('Autos, Spur B, Paket B7: Schaden, Unfälle, Werkstatt. Jeder Wagen hat einen Zustand (100 % neu, 0 % kaputt). Ein Stoß ab 2 m/s Unterschied kostet 0,15 % × Δv² (m/s): 25 km/h rund 7 %, 50 km/h rund 29 %, 72 km/h rund 60 % – '
-           'mit Wagen des Verkehrs, geparkten Wagen und Wänden; der getroffene Wagen bekommt denselben Schaden. Unter 60 % beschädigt, unter 25 % raucht, bei 0 % ist der Motor aus (der Wagen fährt nicht mehr). '
-           'Triffst du einen Wagen mit 14 km/h Unterschied oder mehr, bleibt er stehen (Unfallaufnahme): mindestens 10 Spielminuten, länger, solange die Polizei gerufen ist und kommt (B5b), höchstens 60; die anderen fahren vorbei. Ein Wrack (0 %) ist fort, sobald du wegsiehst (abgeschleppt). '
-           'Fährst du jemanden an, ist das eine Tat (Zeugen, Streife bis 40 m). Nach einem Unfall musst du warten: bist du in den ersten 5 Spielminuten mehr als 40 m weg, ist das Fahrerflucht (StGB § 142) – wer am Unfallort steht, sieht es. '
+           'mit Wagen des Verkehrs, geparkten Wagen und Wänden; der leichtere Wagen nimmt mehr (Faktor 2 × Masse des anderen / beide Massen, Wand wie gleich schwer); Busse, Taxis, Polizei- und Lieferwagen nehmen keinen Schaden (Platzhalter). Unter 60 % beschädigt, unter 25 % raucht, bei 0 % ist der Motor aus (der Wagen fährt nicht mehr). '
+           'Triffst du einen Wagen mit 14 km/h Unterschied oder mehr, bleibt er stehen (Unfallaufnahme): mindestens 35 Spielminuten, länger, solange die Polizei gerufen ist und kommt (B5b), höchstens 120; die anderen fahren vorbei. Ein Wrack (0 %) ist fort, sobald du wegsiehst (abgeschleppt). '
+           'Fährst du jemanden an, ist das eine Tat (Zeugen, Streife bis 40 m). Nach einem Unfall musst du warten: bist du in den ersten 5 Spielminuten mehr als 40 m weg, ist das Fahrerflucht (StGB § 142) – wer am Unfallort steht, sieht es, und der andere Fahrer meldet es. Ein Wagen, den du geklaut und stehen gelassen hast (B6), behält seinen Schaden; ein Wrack lässt sich nicht klauen. '
            'Werkstatt (offen werktags 7–18, samstags 7–13 Uhr): bis 30 m, stehend im Wagen – „Reparieren“ kostet 750 DM × Schaden (auf 10 DM), dauert 10 Spielminuten. Gemessen: art/karte3/ausbau-b/b7-test.txt (S1–S12). '
            'Kästchen über deinem Wagen: grün heil, gelb beschädigt, orange raucht, schwarz kaputt, blau in der Werkstatt; orange blinkend über einem Unfallwagen. Zettel „Schaden (Probe)“ rechts oben. ')
     _SF = ('Platzhalter: keine Beulen, kein Rauch, kein Feuer, keine Explosion (Spur C); kein Abschleppwagen als Fahrzeug (das Wrack ist fort, wenn keiner hinsieht); Fahrer steigen nicht aus. Der Motor kennt den Verkehr nicht als Körper: Stöße mit dem Verkehr erkennt B4 aus der Überlappung.')

@@ -109,7 +109,9 @@
     // AUSBAU-B Ende
     // AUSBAU-B Anfang (Spur B, B7 Schaden, Unfälle, Werkstatt, Auftrag 2026-11-29-0533-ausbau-b): wie schaden_probe.js – nur mit dem Kern (M.SC); Zustand am Auto des Spielers (T.auto)
     if (V && hat('schaden') && M.SC) {
-      T.SC = new M.SC.Schaden({ verkehr: V, polizei: T.P || null, polizeiwagen: T.PW || null, geld: G, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: () => T.auto, sichtbar: sicht });
+      const kat = new Map(((D.k3typ && D.k3typ.fahrzeuge) || []).map(f => [f.id, f.masse_kg]));
+      T.SC = new M.SC.Schaden({ verkehr: V, polizei: T.P || null, polizeiwagen: T.PW || null, geld: G, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: () => T.auto, sichtbar: sicht,
+        besitzer: a => (T.AK ? T.AK.wagen.find(w => w.geist === a) || null : null), masse: w => (w && w.modell ? kat.get(w.modell) : null) || null });
       W.melde_an('schaden', 'folgen', T.SC); T.SC.verbinde(W);
     }
     // AUSBAU-B Ende

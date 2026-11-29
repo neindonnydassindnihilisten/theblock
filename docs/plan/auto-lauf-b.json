@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T05:32:47+01:00",
- "herzschlag": "2026-11-29T05:44:43+01:00",
+ "herzschlag": "2026-11-29T06:08:33+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
- "paket": "B7 Schaden, Unfälle, Werkstatt (Lauf 9, angefangen)",
+ "paket": "B7 Schaden, Unfälle, Werkstatt (Lauf 9, Fassung 2 nach dem zweiten Prüfer)",
  "erledigt": [
   "B1",
   "B2",

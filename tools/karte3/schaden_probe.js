@@ -12,7 +12,10 @@
   const autoIst = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
   // Lage eines Wagens des Motors in Karten-Richtung (wie verkehrsleute_probe.js)
   const lageK = c => { const z = c.fz, b = z ? z.b : c.b, fx = Math.sin(b), fy = -Math.cos(b); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v: z ? (z.vx * fx + z.vy * fy) : (c.v || 0) }; };
-  const SC = new Schaden({ verkehr: V, polizei: P, polizeiwagen: pw && pw.PW, geld: ge && ge.g, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: autoIst, lage: lageK, sichtbar: sicht });
+  const SC = new Schaden({ verkehr: V, polizei: P, polizeiwagen: pw && pw.PW, geld: ge && ge.g, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: autoIst, lage: lageK, sichtbar: sicht,
+    // Fassung 2 (Befunde 4 und 5 des zweiten Prüfers): Besitzer eines Geist-Wagens aus B6 (Schaden landet am Wagen des Motors) und Masse je Modell aus dem Katalog (sonst 1 300 kg)
+    besitzer: a => { const ak = window.__autoklau && window.__autoklau(); return ak && ak.AK ? ak.AK.wagen.find(w => w.geist === a) || null : null; },
+    masse: w => { const f = w && w.modell && D.k3typ && (D.k3typ.fahrzeuge || []).find(x => x.id === w.modell); return f && f.masse_kg ? f.masse_kg : null; } });
   W.melde_an('schaden', 'folgen', SC); SC.verbinde(W);
   // Motor aus (kaputt) und in der Werkstatt: der Wagen steht; Wände: Stoß an den Kern
   if (typeof fahren === 'function') { const f0 = fahren; window.fahren = dt => { const c = autoIst();

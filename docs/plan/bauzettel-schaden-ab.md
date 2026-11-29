@@ -60,3 +60,15 @@ Kern: `src/k3/schaden.js` (neu, Stufe `folgen`, eigener Zufallsstrang `schaden` 
 | A4 | B5b führt offene Meldungen mit der Nummer des `unfall`-Ereignisses (`unfaelle[].ev`) | gelesen `polizeiwagen.js` 158–177 | stimmt |
 | A5 | `G.bezahle(nach, Pfennig, {grund})` bucht vom Bargeld des Spielers, Schwarzgeld zuerst, und gibt false ohne Deckung | gelesen `geld.js` 126, `polizei2.js` 96 | stimmt |
 | A6 | `fahren` ist im Motor eine Funktion der Seite (global) – die Probe kann sie für „Motor aus“ umhüllen | gelesen `welt_motor.html` Zeile 338 (`fahren(dt)`) | stimmt |
+
+## Fassung 2 – nach dem zweiten Prüfer (29.11.2026, 05:55–06:3x; Bericht `art/karte3/ausbau-b/b7-zweiter-pruefer.md`, 19 Befunde)
+Geändert (entschieden nach Vorschlag, 27.–29.11., kippbar; Wahlen W46 Fassung 2, W47 Fassung 2, W50):
+- **Masse:** Schaden × 2·m_anderer/(m_eigen + m_anderer); Masse je Modell aus dem Katalog (`k3typ.fahrzeuge[].masse_kg`, welt3.py gibt das Feld jetzt mit), ohne Modell 1 300 kg; Wand wie gleich schwer (Befund 12).
+- **Getypte Wagen** (Bus, Taxi, Lieferwagen, Straßenbahn, Polizeiwagen, Einsatz): kein Schaden, kein Anhalten (Befund 4; Platzhalter, Frage).
+- **B6:** Schaden am Geist-Wagen eines stehengelassenen Wagens landet beim Besitzer (`besitzer`), geht beim Einsteigen nicht verloren; geklaute Unfallwagen behalten ihren Zustand; ein Wrack ist nicht klaubar (`autoklau.js` `klaubar`, `fertig`) (Befunde 3, 7). Kein Fahrerflucht-Fall bei eigenem Wagen und ohne fremden Schaden (Befund 6).
+- **Unfallaufnahme:** mindestens 35 Spielminuten (der B4-Melder braucht bis 30 bis zur Zelle), solange B5b eine der Meldungen zum Unfall führt länger, höchstens 120 (Befund 5).
+- **Wartepflicht:** Unfälle bis 40 m auseinander sind ein Unfallort, eine Tat (Befund 8); Sprung > 30 m und Festnahme leeren sie (Befund 9); der andere Fahrer meldet die Flucht (Ereignis `zeuge_will_melden` aus dem Wagen, B4-Weg), auch auf leerer Straße (Befund 15). Anfahren eines Läufers löst ebenfalls die Wartepflicht aus.
+- `REGELN.unfall_v` gelesen (Befund 10); Stufen-Ereignisse nur fürs eigene Auto.
+- Prüfung verschärft (Befunde 1, 2): S1 Masse und Filter `wer`, S2 je Schwelle, S3 B6-Fälle, S4 35/120 und Bus, S5 fahrendes Wrack außer Sicht, S7 (f)–(k), S8 Rundung und Samstag; Gegenproben 60 (alle Ziele eindeutig).
+- Texte in welt3.py berichtigt (Befunde 16–18), Kopf der Prüfung (Befund 19).
+Nicht geändert, als Frage an den Projektinhaber: Werkstatt und Lackierer ein Vorgang (Befund 11)? Preis nach Wagenwert statt 750 DM fest (Befund 14)? Brand und Explosion unter 25 % (Befund 13, Spur C)?
