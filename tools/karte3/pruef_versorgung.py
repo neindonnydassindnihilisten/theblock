@@ -241,6 +241,10 @@ def bericht(E):
     z.append('Eckläden (Zahl/Soll): ' + ' · '.join('%s %d/%d' % (kurz(v), r['anzahl'], r['soll']) for v, r in E['eckladen'].items()))   # Lauf 3
     z.append('Wohngebietszentrum Platte (je Art Zahl): ' + ' · '.join('%s %s' % (kurz(v), ', '.join('%s %d' % (a, n) for a, n in r.items())) for v, r in E['wohngebiet_platte'].items()))
     z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
+    # AUSBAU-D Lauf 4 (zweiter Prüfer Fassung 7, Befund 6): Stellen des Generators ohne Platz – offen für den Karten-Chat (kein Befund dieser Prüfung, eigene Liste)
+    try: ng_ = json.load(open(A + 'stadt-haeuser/laeden.json')).get('nicht_gesetzt_d') or []
+    except OSError: ng_ = []
+    z.append('Stellen ohne Platz (offen, Karten-Chat): %d – %s' % (len(ng_), ', '.join('%s %s' % (g['art'], g['viertel']) for g in ng_) or '–'))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
     z.append('')
     z.append('Quellen der Sollwerte:')

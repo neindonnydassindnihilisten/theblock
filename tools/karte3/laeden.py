@@ -132,8 +132,8 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); nur an Haupt-/Sammelstraßen (Fassung 3)'),
  # Fachhandel (Fassung 3 nach dem zweiten Prüfer D3–D5): Einwohner je Geschäft aus der Handels- und Gaststättenzählung 1993 ohne Umrechnung (die Zahl enthält Abfluss und Zufluss schon);
  # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
+ ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29); vor der Bekleidung gesetzt, damit die Fußgängerzone gemischt wird (Fassung 7b, WD37)'),
  ('D3', 'klamotten', ('klamotten',), 2130, 0.8, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte seit Lauf 3 – Kundschaft aus dem Umland (Antwort d des Projektinhabers, daten/wirtschaft.json umland_d, WD26); zentrenrelevant – 80 % im Kern, dort ohne Mindestabstand (Antwort c), erst Fußgängerzone und Markt, dann Haupt- und Sammelstraßen, Gassen zuletzt (Fassung 7, Rundgang Lauf 4, WD33); 20 % an die Hauptstraßen der Vorstädte (WD29)'),
- ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29)'),
  ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1)'),
  ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
  # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md) – angehängt, damit alle Stellen von D2/D3 und ihre Kennungen gleich bleiben.
@@ -151,7 +151,7 @@ PAKETE_D = ('D2', 'D3', 'D6')        # welche Pakete der Spur D gebaut sind
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
-VORSTADT_BANK_D = ('sparkasse', 'sparkasse', 'genossenschaft')   # in den Vorstädten 2 : 1 – Sparkasse mit dem dichtesten Netz (eigene Wahl WD7, nicht an Ost-Zahlen geprüft)
+VORSTADT_BANK_D = ('sparkasse', 'sparkasse', 'genossenschaft')   # in den Vorstädten 2 : 1 – Sparkasse mit dem dichtesten Netz (WD7; Lauf 4 an der Bankstellenstatistik 2000 der neuen Länder geprüft)
 POST_BANK_ABSTAND_D = 60             # Post nicht Wand an Wand mit einer Bank (Prüfer 3; eigene Wahl) – außer in der Platte: Dienstleistungszentrum mit Post und Sparkasse unter einem Dach
 ECKE_D = ()                          # Fassung 3: auch Lebensmittelmärkte nicht an Ecken von Wohnstraßen – dort passt kein Markt ab 400 m² ins Erdgeschoss (zweiter Prüfer D3 A1)
 NICHT_GESETZT_D = []                 # Stellen, für die kein Platz war (Ausgabe in laeden.json → nicht_gesetzt_d)
@@ -165,16 +165,17 @@ DECKEL_D = {'klamotten': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 
 
 
 def verteile_d(gesamt, gewicht, deckel):
-    """gesamt Stellen nach Gewicht auf die Schlüssel (größte Reste), höchstens deckel[k] je Schlüssel; Überschuss an die übrigen."""
+    """gesamt Stellen nach Gewicht auf die Schlüssel, höchstens deckel[k] je Schlüssel. Fassung 7b (zweiter Prüfer Fassung 7, Befund 5): erst die Schlüssel, deren Anteil
+    den Deckel erreicht, auf den Deckel setzen (wiederholt), dann den Rest einmal nach größten Resten verteilen (vorher zweimal gerundet: Ostvorstadt 7 statt 6 Banken)."""
     n = {k: 0 for k in gewicht}; offen = dict(gewicht); rest = gesamt
-    while rest > 0 and offen:
-        s = sum(offen.values()); roh = {k: rest * w / s for k, w in offen.items()}; vor = rest
-        add = {k: int(roh[k]) for k in offen}; ueb = rest - sum(add.values())
-        for k in sorted(offen, key=lambda k: (-(roh[k] - int(roh[k])), k))[:ueb]: add[k] += 1
-        for k in list(offen):
-            m = min(add[k], deckel.get(k, 10 ** 6) - n[k]); n[k] += m; rest -= m
-            if n[k] >= deckel.get(k, 10 ** 6): offen.pop(k)
-        if rest == vor: break
+    while offen and sum(offen.values()) > 0:
+        s_ = sum(offen.values()); voll = [k for k in offen if rest * offen[k] / s_ >= deckel.get(k, 10 ** 6)]
+        if not voll: break
+        for k in voll: n[k] = deckel[k]; rest -= deckel[k]; offen.pop(k)
+    if offen and rest > 0 and sum(offen.values()) > 0:
+        s_ = sum(offen.values()); roh = {k: rest * w / s_ for k, w in offen.items()}
+        for k in offen: n[k] = int(roh[k])
+        for k in sorted(offen, key=lambda k: (-(roh[k] - int(roh[k])), k))[:rest - sum(int(roh[k]) for k in offen)]: n[k] += 1
     return n
 
 
@@ -191,8 +192,9 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
     i_vor = [0]; i_kern = [0]
     HAUPT = shapely.union_all([LineString([(q[0], q[1]) for q in s_['p']]).buffer(max(s_.get('w', 0), 3) / 2 + s_.get('sw', 0) + 4) for s_ in ST.S if s_['kl'] in ('haupt', 'sammel', 'schnell')]); shapely.prepare(HAUPT)
     def haupt_lage(i):                                                          # an Haupt-/Sammel-/Schnellstraße: eigene Front oder Eckgrundstück an der Einmündung (Front an der Nebenstraße)
-        # Fassung 7 (Rundgang Lauf 4, Befund 3): ohne den Kreis von 150 m um Markt und Meile (er machte jede Gasse zur Hauptlage); dafür Fußgängerzone und die Häuser an der Kante des Markts (WD33)
-        return klasse(i) in PL_HAUPTLAGE_KL_D or (G[i]['art'] == 'eck' and HAUPT.intersects(GP[i])) or G[i]['nutzung'] == 34 or PL_AM_MARKT_D(GP[i])
+        # Fassung 7 (Rundgang Lauf 4, Befund 3): ohne den Kreis von 150 m um Markt und Meile (er machte jede Gasse zur Hauptlage); dafür die Fußgängerzone (WD33).
+        # Fassung 7b (zweiter Prüfer Fassung 7, Befunde 1, 11): keine „Kante des Markts“ – jedes Haus mit Tür zum Markt liegt an der Fußgängerzone (gemessen an der Frontmitte)
+        return klasse(i) in PL_HAUPTLAGE_KL_D or (G[i]['art'] == 'eck' and HAUPT.intersects(GP[i])) or G[i]['nutzung'] == 34
     for paket, art, gruppe, je_ew, kern_anteil, abst, quelle in VERSORGUNG_D:
         if paket not in PAKETE_D: continue
         if je_ew is None:                                                      # Lauf 2 (D6b): nur Grundausstattung des Wohngebietszentrums je Plattenviertel
@@ -201,7 +203,9 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             if art == 'eckladen':                                                # Lauf 3 (f): nur Altbau-Wohnviertel, Zahl nach deren Bewohnern
                 soll = {v: (round(bew[v] / je_ew) if v in PL_ECKLADEN_VIERTEL_D else 0) for v in WOHNVIERTEL_D}; kern = 0
             else:
-              gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil); deck_ = DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')}
+              gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil); deck_ = dict(DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
+              n_bhf_ = sum(1 for l in LL if l['art'] in gruppe and l['viertel'] == 'Bahnhofsviertel')   # Fassung 7b: im Bahnhofsviertel keine neuen Stellen (LD8, WD19) – sein Anteil geht an die übrigen Viertel
+              deck_['Bahnhofsviertel'] = min(deck_.get('Bahnhofsviertel', 10 ** 6), n_bhf_)
               soll = verteile_d(gesamt, {v: bew[v] for v in WOHNVIERTEL_D}, deck_)
               if soll[KERN_D] < kern:                                              # Fassung 7 (Rundgang Befund 4): der Kernanteil deckt den Anteil der Altstadt, nicht zusätzlich (WD34)
                   soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D if v != KERN_D}, deck_); soll[KERN_D] = kern
@@ -235,7 +239,8 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                 kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and haupt_lage(i)), key=lambda i: (round(GP[i].distance(markt), 1), i))
                 if art in PL_KERN_FREI_D:                                            # Fassung 7 (Rundgang Befunde 1–2): erst Fußgängerzone und Markt, dann Haupt-/Sammelstraßen im Kern, Gassen zuletzt (WD33)
                     kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and markt.distance(frontpunkt(i)) <= PL_KERN_R_D),
-                                   key=lambda i: (PL_STUFE_D(klasse(i), PL_AM_MARKT_D(GP[i])), round(GP[i].distance(markt), 1), i))
+                                   key=lambda i: (PL_STUFE_D(klasse(i)), sum(1 for l in LL if l['art'] == art and math.dist((l['x'], l['y']), (frontpunkt(i).x, frontpunkt(i).y)) < PL_MISCH_R_D),
+                                                  round(GP[i].distance(markt), 1), i))   # Fassung 7b (Prüfer Befund 4): gleiche Art nicht nebeneinander, solange es in der Stufe anders geht (WD37)
                 g_ = next((i for i in kand_ if frei(i, name_)), None)
                 if g_ is not None: setze_d(g_, name_, grp)
                 else: nicht_gesetzt(v, 'kein Platz im Kern')
@@ -501,7 +506,7 @@ def baue(D, K, L):
     # Vorbild: SB10 (Läden an Hauptstraßen und Ecken; Dichte fällt vom Zentrum). Nach den bestehenden 342 Läden, damit deren Lage, Kennung und Leerstand gleich bleiben.
     global viertel_d, PL_ECK_KIOSK_D, PL_KERN_FREI_D, PL_KERN_R_D, PL_ECKLADEN_VIERTEL_D; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
     PL_ECKLADEN_VIERTEL_D = PL.ECKLADEN_VIERTEL_D; PL_ECK_KIOSK_D = PL.ECK_KIOSK_D                                                                                                         # Fassung 6
-    global PL_HAUPTLAGE_KL_D, PL_AM_MARKT_D, PL_STUFE_D; PL_HAUPTLAGE_KL_D = PL.HAUPTLAGE_KL_D; PL_STUFE_D = PL.stufe_kern_d; PL_AM_MARKT_D = PL.am_markt_d(L)                          # Fassung 7 (Rundgang)
+    global PL_HAUPTLAGE_KL_D, PL_STUFE_D, PL_MISCH_R_D; PL_HAUPTLAGE_KL_D = PL.HAUPTLAGE_KL_D; PL_STUFE_D = PL.stufe_kern_d; PL_MISCH_R_D = PL.MISCH_R_D                               # Fassung 7/7b (Rundgang)
     versorgung_d(LL, ziel, lambda v, **kw: frei_kand(v, cap=lambda s_: PL.obergrenze_d(s_, K), **kw), setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST)   # Lauf 3 (b): Obergrenze je 100 m an Hauptstraßen
     # AUSBAU-D Ende
     namen_vergeben(LL)

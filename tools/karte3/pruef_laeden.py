@@ -57,25 +57,25 @@ def obergrenze_d(name, K):
             n_ = s_.get('n') or ''; l_ = LineString([(q[0], q[1]) for q in s_['p']]).length
             a_ = _LAENGE_D.setdefault(n_, [0.0, False]); a_[0] += l_; a_[1] = a_[1] or s_['kl'] in ('haupt', 'sammel', 'schnell')
     a_ = _LAENGE_D.get(name)
+    if name and '(Fußgängerzone)' in name: return 10 ** 6       # Fassung 7b (zweiter Prüfer Fassung 7, Befund 3): Fußgängerzone ohne Obergrenze je Straße, ein Laden je Grundstück (WD36)
     if not a_ or not a_[1]: return 12
     return max(12, int(a_[0] / 100 * LAEDEN_JE_100M_D))
 def bekl_grenze_d(name, K):
-    """Fassung 6 (zweiter Prüfer Lauf 3, Befund 3): höchstens 4 Bekleidungs- und Schuhläden je 100 m Straße (mindestens 2) – eigene Wahl WD29."""
+    """Nicht mehr benutzt seit Fassung 7 (Rundgang Lauf 4, WD33). Früher: höchstens 4 Bekleidungs- und Schuhläden je 100 m Straße (mindestens 2), WD29."""
     obergrenze_d('', K); a_ = _LAENGE_D.get(name)
     return max(2, int((a_[0] if a_ else 0) / 100 * 4))
 ECKLADEN_ABST_D = 150
 ECKLADEN_GRUPPE_D = ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer')
 ECK_KIOSK_D = 80          # Fassung 6b: zu Kiosk und Getränkeladen 80 m (Vorschlag des zweiten Prüfers, Befund 5; eigene Wahl WD31)
-# Fassung 7 (Rundgang Lauf 4, Befunde 1–3, WD33): Hauptlage ohne Kreis um Markt und Meile – Haupt-, Sammel-, Schnellstraße, Fußgängerzone, Eckhaus an der Einmündung,
-# Bahnhofsviertel oder Haus an der Kante des Markts (bis AM_MARKT_D m vom Platz). Eine Liste für Generator und Prüfung.
+# Fassung 7 (Rundgang Lauf 4, Befunde 1–3, WD33): Hauptlage ohne Kreis um Markt und Meile – Haupt-, Sammel-, Schnellstraße, Fußgängerzone, Eckhaus an der Einmündung
+# oder Bahnhofsviertel. Fassung 7b (zweiter Prüfer Fassung 7, Befunde 1, 2, 11): ohne „Kante des Markts“ – gemessen an der Frontmitte liegen alle Türen zum Markt an der
+# Fußgängerzone (Front 1–24 m vom Platz), die Gassen-Grundstücke am Markt haben ihre Tür 20–86 m entfernt. Eine Liste für Generator und Prüfung.
 HAUPTLAGE_KL_D = ('haupt', 'sammel', 'schnell', 'fuss')
-AM_MARKT_D = 12
-def am_markt_d(L):
-    M_ = shapely.union_all([Polygon(p_['p']) for p_ in L.get('plaetze', []) if p_.get('art') == 'markt'])
-    return lambda P: P.distance(M_) <= AM_MARKT_D
-def stufe_kern_d(kl, am_markt):
-    """Reihenfolge für Bekleidung/Schuhe im Kern: 0 Fußgängerzone oder Markt, 1 Haupt-/Sammel-/Schnellstraße, 2 Gassen und Wohnstraßen."""
-    return 0 if (kl == 'fuss' or am_markt) else 1 if kl in ('haupt', 'sammel', 'schnell') else 2
+MISCH_R_D = 25             # Fassung 7b (WD37): Bekleidung/Schuhe im Kern – gleiche Art in 25 m zählt gegen eine Stelle (eigene Wahl, rund zwei Altstadt-Parzellen je Seite)
+MISCH_ANTEIL_D = 2 / 3     # L26: an der Fußgängerzone stellt keine Art der Spur D mehr als zwei Drittel ihrer neuen Läden (eigene Wahl WD37)
+def stufe_kern_d(kl):
+    """Reihenfolge für Bekleidung/Schuhe im Kern: 0 Fußgängerzone, 1 Haupt-/Sammel-/Schnellstraße, 2 Gassen und Wohnstraßen."""
+    return 0 if kl == 'fuss' else 1 if kl in ('haupt', 'sammel', 'schnell') else 2
 def im_kern_d(l, markt):
     return l.get('viertel') == 'Altstadt' and math.dist((l['x'], l['y']), markt) <= KERN_R_D
 # AUSBAU-D Ende
@@ -113,7 +113,7 @@ class Strassen:
         return self.c[gid]
 
 def pruefe(LD, D, K, L):
-    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24', 'L25')}
+    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24', 'L25', 'L26')}
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])
     G = {g['id']: g for g in D['grundstuecke']}; GP = {}
@@ -206,12 +206,11 @@ def pruefe(LD, D, K, L):
             if a['art'] in KERN_FREI_D and a['art'] == b['art'] and im_kern_d(a, mk_) and im_kern_d(b, mk_): continue   # AUSBAU-D (c)
             if a['art'] == b['art'] and math.dist((a['x'], a['y']), (b['x'], b['y'])) < 50: E['L14'].append((a['id'], b['id'], a['art'], round(math.dist((a['x'], a['y']), (b['x'], b['y'])))))
     HAUPT_ = shapely.union_all([LineString([(q[0], q[1]) for q in s_['p']]).buffer(max(s_.get('w', 0), 3) / 2 + s_.get('sw', 0) + 4) for s_ in ST.S if s_['kl'] in ('haupt', 'sammel', 'schnell')])
-    AM_MARKT_ = am_markt_d(L)                                                                  # Fassung 7
     for l in LL:                                                                              # AUSBAU-D (f) L23: Eckladen nur an Ecke einer Wohnstraße im Altbau
         if l['art'] != 'eckladen': continue
         g = G.get(l.get('grund'))
         if l['lage'] != 'haus' or g is None or g['art'] != 'eck' or l['viertel'] not in ECKLADEN_VIERTEL_D or ST.von(g['id'], gp(g['id']))[1] != 'wohn': E['L23'].append((l['id'], l['viertel'], g and g['art'])); continue
-        if HAUPT_.intersects(gp(g['id'])) or AM_MARKT_(gp(g['id'])): E['L23'].append((l['id'], 'an Haupt-/Sammelstraße oder am Markt'))   # Fassung 6 (Prüfer 11); Fassung 7: ohne Kreis um die Zentren wie der Generator (WD33)
+        if HAUPT_.intersects(gp(g['id'])): E['L23'].append((l['id'], 'an Haupt-/Sammelstraße'))   # Fassung 6 (Prüfer 11); Fassung 7: ohne Kreis um die Zentren wie der Generator (WD33)
         nah_ = [m['id'] for m in LL if m is not l and m['art'] in ECKLADEN_GRUPPE_D and not m.get('leer') and math.dist((m['x'], m['y']), (l['x'], l['y'])) < ECKLADEN_ABST_D]
         nah_ += [m['id'] for m in LL if m['art'] in ('kiosk', 'getraenke') and not m.get('leer') and math.dist((m['x'], m['y']), (l['x'], l['y'])) < ECK_KIOSK_D]
         if nah_: E['L23'].append((l['id'], 'Lebensmittel näher als %d m (Kiosk/Getränke %d m)' % (ECKLADEN_ABST_D, ECK_KIOSK_D), nah_[:3]))   # Fassung 6 (Prüfer 10)
@@ -221,7 +220,7 @@ def pruefe(LD, D, K, L):
     try: WG_ = set(json.load(open('art/karte3/versorgung-nachfrage.json'))['wohnhaus_grund'])
     except OSError: WG_ = set()
     viertel_von_ = lambda gid: BL.get(G[gid].get('block'), {}).get('viertel')
-    stufe_ = lambda gid: stufe_kern_d(ST.von(gid, gp(gid))[1], AM_MARKT_(gp(gid)))
+    stufe_ = lambda gid: stufe_kern_d(ST.von(gid, gp(gid))[1])
     belegt_ = {l.get('grund') for l in LL if l.get('grund') is not None}; je_s_ = collections.Counter(l.get('strasse') for l in LL if l.get('strasse'))
     frei_beste_ = {}
     for gid in WG_:
@@ -238,7 +237,10 @@ def pruefe(LD, D, K, L):
     for l in LL:
         if l.get('ausbau') != 'D' or l['lage'] != 'haus' or l['art'] == 'eckladen' or (l['art'] in KERN_FREI_D and im_kern_d(l, mk_)) or l.get('grund') not in G: continue
         g = G[l['grund']]; kl_ = ST.von(g['id'], gp(g['id']))[1]
-        if not (kl_ in HAUPTLAGE_KL_D or (g['art'] == 'eck' and HAUPT_.intersects(gp(g['id']))) or g['nutzung'] == 34 or AM_MARKT_(gp(g['id']))): E['L25'].append((l['id'], l['art'], kl_))
+        if not (kl_ in HAUPTLAGE_KL_D or (g['art'] == 'eck' and HAUPT_.intersects(gp(g['id']))) or g['nutzung'] == 34): E['L25'].append((l['id'], l['art'], kl_))
+    # L26 (Fassung 7b, zweiter Prüfer Fassung 7, Befunde 4, 12): an der Fußgängerzone keine Art der Spur D über zwei Drittel ihrer neuen Läden (WD37)
+    fz_ = collections.Counter(l['art'] for l in LL if l.get('ausbau') == 'D' and l.get('grund') in G and ST.von(l['grund'], gp(l['grund']))[1] == 'fuss')
+    if sum(fz_.values()) >= 6: E['L26'] = [(a_, n_, sum(fz_.values())) for a_, n_ in fz_.items() if n_ > MISCH_ANTEIL_D * sum(fz_.values())]
     for l in LL:
         if l['lage'] == 'haus' and l['art'] in MIN_HAUS and G.get(l.get('grund')) and gp(l['grund']).area < MIN_HAUS[l['art']] and G[l['grund']]['nutzung'] != 34: E['L15'].append((l['id'], l['art'], round(gp(l['grund']).area)))
         if l['lage'] == 'haus' and l['art'] in ('werkstatt', 'lager', 'schlosserei') and G.get(l.get('grund'), {}).get('nutzung') in (30, 31, 32, 34) and G[l['grund']]['art'] != 'hof': E['L17'].append((l['id'], l['art']))
@@ -327,14 +329,21 @@ def gegenprobe(LD, D, K, L):
     # Fassung 7: L24 – eine neue Bekleidung im Kern auf ein Gassen-Grundstück im Kern; L25 – eine neue Bank auf ein Gassen-Grundstück
     SR7_ = mp(D['strassenraum']).buffer(0.3); ST7_ = Strassen(K, SR7_); mk7_ = Point(next(o['p'] for o in L['orte'] if o['n'] == 'Markt mit Rathaus'))
     bel7_ = {l.get('grund') for l in LD['laeden']}
-    gasse7_ = next((g['id'] for g in D['grundstuecke'] if g['nutzung'] in (30, 31, 32) and g['id'] not in bel7_ and mp(g['p']).distance(mk7_) < 250 and ST7_.von(g['id'], mp(g['p']))[1] == 'gasse'
-                    and not am_markt_d(L)(mp(g['p']))), None)
+    gasse7_ = next((g['id'] for g in D['grundstuecke'] if g['nutzung'] in (30, 31, 32) and g['id'] not in bel7_ and mp(g['p']).distance(mk7_) < 250 and ST7_.von(g['id'], mp(g['p']))[1] == 'gasse'), None)
     bk7_ = [i for i in bk_ if math.dist((LD['laeden'][i]['x'], LD['laeden'][i]['y']), (mk7_.x, mk7_.y)) <= KERN_R_D]
     if bk7_ and gasse7_ is not None:
         rp7_ = mp(GG[gasse7_]['p']).representative_point()
         lauf('L24', lambda h: h['laeden'][bk7_[0]].update(grund=gasse7_, x=rp7_.x, y=rp7_.y))
         bn7_ = [i for i, l in enumerate(LD['laeden']) if l['art'] == 'bank' and l.get('ausbau') == 'D' and l['lage'] == 'haus']
         if bn7_: lauf('L25', lambda h: h['laeden'][bn7_[0]].update(grund=gasse7_, x=rp7_.x, y=rp7_.y))
+    # Fassung 7b: L24 auch mit einer Gasse direkt am Markt (Grundstück bis 12 m vom Platz, Tür an der Gasse – der Fall aus Befund 1/2 des zweiten Prüfers Fassung 7)
+    MK7_ = shapely.union_all([Polygon(p_['p']) for p_ in L.get('plaetze', []) if p_.get('art') == 'markt'])
+    gm7_ = next((g['id'] for g in D['grundstuecke'] if g['nutzung'] in (30, 31, 32) and mp(g['p']).distance(MK7_) <= 12 and ST7_.von(g['id'], mp(g['p']))[1] == 'gasse'), None)
+    if bk7_ and gm7_ is not None:
+        rq7_ = mp(GG[gm7_]['p']).representative_point()
+        lauf('L24', key='L24 Gasse am Markt', f=lambda h: [h['laeden'].__setitem__(j, dict(l_, grund=None)) for j, l_ in enumerate(h['laeden']) if l_.get('grund') == gm7_] + [h['laeden'][bk7_[0]].update(grund=gm7_, x=rq7_.x, y=rq7_.y)])
+    fzi7_ = [i for i, l in enumerate(LD['laeden']) if l.get('ausbau') == 'D' and l.get('grund') in GG and ST7_.von(l['grund'], mp(GG[l['grund']]['p']))[1] == 'fuss']
+    if fzi7_: lauf('L26', lambda h: [h['laeden'][i].update(art='klamotten') for i in fzi7_])
     fr = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('frei', 'ladenzeile')]
     if len(fr) > 1: lauf('L12', lambda h: h['laeden'][fr[1]].update(x=h['laeden'][fr[0]]['x'] + 1, y=h['laeden'][fr[0]]['y']))
     return erg
@@ -347,6 +356,6 @@ if __name__ == '__main__':
     if '--gegenprobe' in a:
         g = gegenprobe(LD, D, K, L); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(LD, D, K, L); fehl = 0
-    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24', 'L25'):
+    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24', 'L25', 'L26'):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:5] if E[k] else '')); fehl += len(E[k])
     print('Summe', E['summe']); sys.exit(1 if fehl else 0)

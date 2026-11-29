@@ -23,11 +23,15 @@ Der zweite Prüfer lief über alle Stellen der Spur D auf Fassung 6b (13 Befunde
 
 ## Annahmen (vor dem Bau an den Daten geprüft)
 1. Die Fußgängerzone zählte nur über den Kreis als Hauptlage – geprüft mit einer Analyse vor `versorgung_d`: im Kern 26 freie Grundstücke mit Wohnhaus an der Fußgängerzone, alle nur „Hauptlage“ durch den Kreis; dazu 125 Gassen im Kern und 46 Wohnstraßen an der Meile.
-2. Die Häuser an der Kante des Markts haben teils Gassen als Straße (Nebenstraße 41, 81) – geprüft: 17 Grundstücke bis 12 m vom Platz, davon 5 an Gassen. Darum zählt die Kante des Markts selbst als Hauptlage.
+2. ~~Die Häuser an der Kante des Markts haben teils Gassen als Straße (Nebenstraße 41, 81) – geprüft: 17 Grundstücke bis 12 m vom Platz, davon 5 an Gassen. Darum zählt die Kante des Markts selbst als Hauptlage.~~ **Falsch (zweiter Prüfer Fassung 7, Befund 1):** es sind 23 Grundstücke (Nutzung 30–32), davon 6 an Gassen, und deren Tür liegt 20–86 m vom Markt (an der Frontmitte gemessen); alle Türen zum Markt liegen an der Fußgängerzone (1–24 m). Die Zählung war über gruppierte Zeilen statt Grundstücke gemacht und am Grundstück statt an der Tür gemessen (LD17). Fassung 7b: keine Markt-Kante.
 3. Ohne Kreis bleibt im Kern genug Platz für Bekleidung/Schuhe ohne Gassen – geprüft im Probelauf: L24 0 (keine Gasse, solange Fußgängerzone/Markt oder Haupt-/Sammelstraße frei ist).
 4. Die Altstadt verliert Supermärkte, weil an ihrer Hauptlage kaum Grundstücke ab 400 m² stehen – geprüft im Probelauf: 2 statt 1 Supermarkt der Altstadt nicht gesetzt (`nicht_gesetzt_d`); gemessen mit `pruef_versorgung.py` nach der Kette.
 5. Der Bestand (342 Läden) bleibt gleich – geprüft nach der Kette mit `pruef_d_gleich.py`.
 6. Ausgangswert vor dem Bau: auf Fassung 6b L24 20 und L25 10 Befunde (`art/karte3/probe-versorgung/laeden-fassung6b-ausgangswert-lauf4.txt`); im Probelauf beide 0, Gegenproben 29 von 29.
+
+## Fassung 7b (zweiter Prüfer über Fassung 7, 22:0x, 12 Befunde – Feld `pruefer_fassung7` im Auftrag)
+Behoben: 1, 2, 11 (Markt-Kante weg, Gegenprobe „Gasse am Markt“ für L24); 3 (Fußgängerzone ohne Obergrenze, WD36); 4, 12 (Mischung: Schuhe vor Bekleidung, gleiche Art in 25 m nachrangig, L26 höchstens zwei Drittel einer Art an der Fußgängerzone, WD37); 5 (`verteile_d`: Deckel zuerst, dann einmal größte Reste); 6 (`pruef_versorgung.py` listet „Stellen ohne Platz“ für den Karten-Chat); 8 (WD7 nach Messung, Kommentar im Code); 9, 10 (WD33/WD29 nachgezogen: der Kreis bleibt nur in der Kandidatenliste des Bestands).
+Nicht geändert, mit Grund: 7 (Banken am Markt 59–71 m: im Kern dürfen Banken dicht stehen, WD12 – die Großbanken sitzen in einer Stadt dieser Größe am Markt; eigene Wahl, bleibt).
 
 ## Woran fertig
 `pruef_laeden.py` L1–L25 0 und Gegenproben alle, `pruef_versorgung.py` nur Grundschulen (oder neue Befunde mit Grund), `pruef_d_gleich.py` 0, Prüfungen der Kerne neu gelaufen (Liste im Kurzstand), Probe-Spieldatei mit Sprungpunkt „Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)“ und Ladetest, Kurzstand mit Schlussstand.
