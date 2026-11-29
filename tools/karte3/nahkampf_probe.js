@@ -32,7 +32,7 @@
   const zu = r => 'geht nicht: ' + (r ? (GRUND[r.grund] || r.grund) : '?');
   const schlag = () => { gleiche_ab(); const r = K.schlag(); if (!r.ok) { meldung = zu(r); return r; }
     if (!r.treffer) { meldung = NAME[r.waffe] + ': Luftschlag (niemand in Reichweite, im Blick und ohne Wand dazwischen)'; return r; }
-    meldung = NAME[r.waffe] + ' trifft Läufer ' + r.opfer + ': ' + r.schaden + ' Punkte, Leben ' + r.leben + (r.umgehauen ? (r.schwer ? ' – schwer verletzt, bleibt liegen' : ' – umgehauen, liegt ' + R.ko_s + ' s') : r.boden ? ' – umgestoßen, ' + R.boden_s + ' s am Boden' : '')
+    meldung = NAME[r.waffe] + ' trifft Läufer ' + r.opfer + ': ' + r.schaden + ' Punkte, Leben ' + r.leben + (r.umgehauen ? (r.schwer ? ' – schwer verletzt, wird nach ' + R.abholen_s + ' s abgeholt' : ' – umgehauen, liegt ' + R.ko_s + ' s') : r.boden ? ' – umgestoßen, ' + R.boden_s + ' s am Boden' : '')
       + (r.umgehauen ? '' : r.haltung === 'wehrt' ? ' – wehrt sich' : ' – flieht') + (r.boerse_pf ? ' · Geldbörse fällt: ' + dm(r.boerse_pf) : r.umgehauen ? ' · keine Geldbörse' : ''); return r; };
   const dk = document.getElementById('devknoepfe');
   if (dk) {
@@ -57,7 +57,7 @@
     const g = K.darf(); if (g) h += 'Du kannst gerade nicht schlagen: ' + (GRUND[g] || g) + '<br>';
     if (x && x.d < 30) { const S = K.stand(x.m), z = K.ziel();
       h += 'Nächster Läufer ' + x.m.nr + ': ' + x.d.toFixed(1).replace('.', ',') + ' m' + (z && z.m === x.m ? ' – <b>in Reichweite</b>' : '') + '<br>';
-      h += S ? 'Leben ' + S.leben + ' von ' + S.max + ' · ' + LAGE[S.lage] + (S.lage === 'steht' ? (S.kaempft ? ' · <b>wehrt sich</b> (schlägt bis ' + String(R.gegner_reich_m).replace('.', ',') + ' m zurück)' : S.haltung === 'flieht' ? ' · flieht' : ' · hat abgelassen') : '') + '<br>' : '<small>noch nicht getroffen</small><br>'; }
+      h += S ? 'Leben ' + S.leben + ' von ' + S.max + ' · ' + LAGE[S.lage] + (S.lage === 'steht' ? (S.kaempft ? ' · <b>wehrt sich</b> (schlägt bis ' + String(Math.round(S.reich_m * 100) / 100).replace('.', ',') + ' m zurück, lässt ab über ' + R.ablassen_m + ' m)' : S.haltung === 'flieht' ? ' · flieht' : ' · hat abgelassen') : '') + '<br>' : '<small>noch nicht getroffen</small><br>'; }
     else h += '<small>kein Läufer bis 30 m</small><br>';
     const B = K.boersen(); if (B.length) { let bd = 1e9, b = null; for (const q of B) { const d = Math.hypot(q.x - s.x, q.y - s.y); if (d < bd) { bd = d; b = q; } } h += 'Geldbörsen am Boden: ' + B.length + ' · nächste ' + bd.toFixed(1).replace('.', ',') + ' m (' + dm(b.pf) + ')<br>'; }
     h += '<small>Treffer ' + K.z.treffer + ' · umgehauen ' + K.z.umgehauen + ' · schwer verletzt ' + K.z.schwer + ' · Börsen ' + K.z.boersen + ' (aufgehoben ' + K.z.aufgehoben + ') · Gegenschläge ' + K.z.gegner_schlaege + '</small>';

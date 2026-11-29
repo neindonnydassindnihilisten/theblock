@@ -13,13 +13,13 @@ const K3 = lade('fundament'), GM = lade('geld'), LM = lade('leben');
 const A_ = process.argv, MUT = A_.includes('--mutation');
 const KERN = A_.includes('--kern') ? A_[A_.indexOf('--kern') + 1] : path.join(ROOT, 'src/k3/nahkampf.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['K1 Waffen und Besitz', 'K2 Ziel', 'K3 Takt und Sperren', 'K4 Treffer und Haltung', 'K5 Umstoßen', 'K6 Umgehauen', 'K7 Gegner', 'K8 Geldbörse', 'K9 Aufheben und Zurück', 'K10 Zustände, Gleichlauf, Langlauf'];
+const PRUEF = ['K1 Waffen und Besitz', 'K2 Ziel', 'K3 Takt und Sperren', 'K4 Treffer und Haltung', 'K5 Umstoßen', 'K6 Umgehauen', 'K7 Gegner', 'K8 Geldbörse', 'K9 Aufheben und Zurück', 'K10 Zustände, Gleichlauf, Langlauf', 'K11 Befunde des zweiten Prüfers (Lauf 4)'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
   waffen: { faust: { schaden: 8, takt: 0.3, reich: 1.2, art: 'schlag', stoss: false }, schlagring: { schaden: 11, takt: 0.3, reich: 1.2, art: 'schlag', stoss: false },
-    baseball: { schaden: 21, takt: 0.6, reich: 1.7, art: 'schlag', stoss: true }, messer: { schaden: 10, takt: 0.2, reich: 1.3, art: 'stich', stoss: false }, machete: { schaden: 26, takt: 0.5, reich: 1.6, art: 'stich', stoss: false } },
+    baseball: { schaden: 21, takt: 0.6, reich: 1.7, art: 'schlag', stoss: true }, messer: { schaden: 10, takt: 0.3, reich: 1.3, art: 'stich', stoss: false }, machete: { schaden: 26, takt: 0.5, reich: 1.6, art: 'stich', stoss: false } },
   blick_grad: 60, leben: 100, leben_alt: 40,
-  gegner: { schaden: 8, takt_s: 1, reich: 1.5, ablassen_s: 20, flieht_bis: 30 },
+  gegner: { schaden: 8, takt_s: 1, reich: 1.5, ablassen_s: 20, ablassen_m: 10, flieht_bis: 30 }, abholen_s: 60, versorgt_tage: 3, flucht_schwere: 2,
   boden_s: 2, ko_s: 20, auf_leben: 30, gehtempo: 1.3, boerse_p: 0.5, beute_dm: { arm: [5, 40], einfach: [20, 120], wohlhabend: [50, 300] }, aufheben_m: 2, erinnerung: -60,
   ereignis: { reichweite: 30, dauer: 60, von: 'spieler' }, arten: ['nahkampf_treffer', 'nahkampf_umgehauen', 'geldboerse_faellt', 'geldboerse_genommen'],
   runden_je_s: 30, tag: 86400,
@@ -416,7 +416,9 @@ versuch(7, () => {
 // ---------- K9 Aufheben und Zurück ----------
 versuch(8, () => {
   const f = [], T = welt(), K = T.K;
-  const zur = (b, d) => { const s = sp(T); s.x = b.x + d; s.y = b.y; };
+  // an die Börse heran aus einer Richtung ohne Wand (seit Fassung 2 hebt man nicht durch Wände auf)
+  const zur = (b, d) => { const s = sp(T); let w = null; for (let k = 0; k < 8 && w === null; k++) { const a = k * Math.PI / 4; if (T.N.frei(b.x + 3 * Math.cos(a), b.y + 3 * Math.sin(a), b.x, b.y)) w = a; }
+    if (w === null) throw new Error('kein freier Platz an der Börse'); s.x = b.x + d * Math.cos(w); s.y = b.y + d * Math.sin(w); };
   // 2 m: 5 cm weiter nichts, genau 2 m ja; wird Schwarzgeld
   { const { m, r } = mit_boerse(T), b = K.boersen().find(q => q.nr === m.nr), topf = topf_von(T, m), b0 = bar(T), e0 = T.ev.length, s0 = T.W.pruefsumme();
     zur(b, SOLL.aufheben_m + 0.05); let a = K.hebe_auf(); if (!a || a.ok !== false || a.grund !== 'keine_boerse') f.push('Aufheben auf 2,05 m: ' + JSON.stringify(a));
@@ -511,6 +513,152 @@ versuch(9, () => {
     if (!(p1.treffer >= 5) || !(p1.umgehauen >= 1) || !(p1.bar_w > 0)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));
     if (!MUT && !A_.includes('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/nahkampf-probelauf.json'), JSON.stringify(p1) + '\n'); MESS.push('Probelauf ' + p1.summe); }
   pruef(PRUEF[9], f, 'Prüfsumme ' + A.summe + ' zweimal (' + A.n + ' Treffer); alle anderen Systeme mit und ohne Nahkampf gleich; Langlauf 6 echte Minuten: kein Liegender bewegt sich, niemand steht ohne Grund, Geld-Bilanz 0, keine Börse ohne Opfer; Treffer bis umgehauen je Waffe; Kerne unverändert; Probelauf');
+});
+
+const K_boersen = (T, m) => T.K.boersen().filter(b => b.nr === m.nr);
+// ---------- K11 Befunde des zweiten Prüfers (Lauf 4, 29.11.2026; Bauzettel Abschnitt 6) – je Befund und je grün gebliebener Fehlervariante ein Fall ----------
+// Jeder Fall in einer eigenen Funktion: V8 hält Welten aus Geschwister-Blöcken derselben Funktion bis zu deren Ende fest (je Welt rund 90 MB; Lehre LC5)
+versuch(10, () => {
+  const f = [], n = rd(SOLL.gegner.takt_s), G = SOLL.gegner, TAG = SOLL.tag;
+  const gegner = (T, w = 'faust', d = 1.0, profil = {}) => { const m = stell(T, profil); nimmw(T, w); schritte(T, 30); ran(T, m, d); const r = T.K.schlag(); if (!r || !r.treffer || st(T, m).haltung !== 'wehrt') throw new Error('Fall leer: kein Gegner (' + w + ', ' + d + ' m)'); return m; };
+  const ort = (T, m) => { const q = T.F.lage(m); return [q.x, q.y]; }, weg = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const uebergang = T => { let b = null, bd = 1e9; T.F.K.forEach((e, i) => { if (e[2] !== 'uebergang' || e[3] < 6) return; const P = T.F.P[e[0]], d = Math.hypot(P[0] - 1100, P[1] - 1728); if (d < bd) { bd = d; b = i; } }); if (b === null) throw new Error('Fall leer: kein Übergang'); return b; };
+  // (a) Befund 1: der Gegner rückt bis zur Entfernung des letzten Treffers nach (Machete aus 1,58 m), nicht weiter; ein späterer Treffer aus 1 m setzt 1,5 m zurück
+  (() => { const T = welt(), m = gegner(T, 'machete', 1.58); ran(T, m, 1.58); schritte(T, n + 1); if (T.L.leben !== SOLL.leben - G.schaden) f.push('Gegner schlägt aus 1,58 m nicht zurück (Treffer aus 1,58 m): Leben ' + T.L.leben); })();
+  (() => { const T = welt(), m = gegner(T, 'machete', 1.58); ran(T, m, 1.63); schritte(T, 3 * n); if (T.L.leben !== SOLL.leben) f.push('Gegner schlägt aus 1,63 m nach Treffer aus 1,58 m'); })();
+  (() => { const T = welt(), m = gegner(T, 'machete', 1.58); ran(T, m, 5); schritte(T, rd(SOLL.waffen.machete.takt)); nimmw(T, 'faust'); ran(T, m, 1.0); const r = T.K.schlag(); if (!r || !r.treffer) f.push('Fall leer: zweiter Treffer aus 1 m');
+    ran(T, m, G.reich + 0.05); schritte(T, 3 * n); if (T.L.leben !== SOLL.leben) f.push('nach Treffer aus 1 m reicht der Gegner noch 1,55 m'); ran(T, m, G.reich); schritte(T, 2); if (T.L.leben !== SOLL.leben - G.schaden) f.push('nach Treffer aus 1 m kein Gegenschlag auf 1,5 m: Leben ' + T.L.leben); })();
+  // (b) Befund 2: lässt ab, wenn der Spieler weiter als 10 m weg ist (genau 10 m: kämpft noch), und geht dann weiter
+  (() => { const T = welt(), m = gegner(T); ran(T, m, G.ablassen_m); schritte(T, 1); if (!st(T, m).kaempft) f.push('lässt auf genau 10 m schon ab'); ran(T, m, G.ablassen_m + 0.05); schritte(T, 1); if (st(T, m).kaempft) f.push('lässt auf 10,05 m nicht ab');
+    const q0 = ort(T, m); schritte(T, 90); if (!(m.v > 0) || weg(ort(T, m), q0) < 2) f.push('geht nach dem Ablassen nicht weiter (v ' + m.v + ')'); })();
+  // (c) Befund 4: auf der Fahrbahn wehrt sich niemand – er flieht (Schwere der Flucht 2 wie raub_passant)
+  (() => { const T = welt(), i = uebergang(T), m = T.F.neu(i, T.F.K[i][3] / 2, true); m.v = 1.3; m.seite = 0; m.quert = true; m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 0, jaehzorn: 100, gesetz: 50 };
+    nimmw(T, 'faust'); ran(T, m, 1.0); const r = T.K.schlag(); if (!r || !r.treffer) f.push('Fall leer: auf der Fahrbahn nicht getroffen');
+    else { const ra = T.N.r.get(m.nr); if (st(T, m).haltung !== 'flieht' || st(T, m).kaempft || r.haltung !== 'flieht') f.push('wehrt sich auf der Fahrbahn: ' + st(T, m).haltung); if (!ra || ra.art !== 'fliehen' || ra.schwere !== SOLL.flucht_schwere) f.push('Flucht von der Fahrbahn: ' + JSON.stringify(ra && { art: ra.art, schwere: ra.schwere })); } })();
+  (() => { const T = welt(), m = stell(T, { jaehzorn: 0, angst: 100 }); hau(T, m, 'faust'); const ra = T.N.r.get(m.nr); if (!ra || ra.schwere !== SOLL.flucht_schwere) f.push('Schwere der Flucht ' + (ra && ra.schwere) + ' statt 2'); })();
+  // (d) Befunde 4 und 8: schwer Verletzte werden nach genau 60 s abgeholt (Börse zurück); als Benannte sind sie 3 Spieltage nicht unterwegs (NPC II wo), danach wieder; auch wer aus der Blase fällt
+  (() => { const T = welt({ ohneLeben: true }), N2 = T.N2, wo0 = (r, t) => Object.getPrototypeOf(N2).wo.call(N2, r, t);
+    let m = null, r = null; for (let k = 0; k < 24 && !(r && r.boerse_pf > 0); k++) { m = stell(T, { alter: 'alt' }); r = um(T, m, 'messer'); }
+    if (!r || !r.schwer || !(r.boerse_pf > 0)) f.push('Fall leer: kein schwer Verletzter mit Börse');
+    else { const topf = topf_von(T, m), h0 = hat(T, topf), q0 = ort(T, m), N = rd(SOLL.abholen_s) - rd(SOLL.waffen.messer.takt);
+      schritte(T, N - 1); if (!T.F.leute.includes(m) || !st(T, m) || st(T, m).lage !== 'schwer' || weg(ort(T, m), q0) > 1e-6) f.push('schwer Verletzter vor 60 s abgeholt oder bewegt');
+      m.warten = 39.9; schritte(T, 1); if (T.F.leute.includes(m) || st(T, m)) f.push('nach genau 60 s nicht abgeholt'); if (hat(T, topf) !== h0 + r.boerse_pf || K_boersen(T, m).length) f.push('Börse beim Abholen nicht zurück');
+      const rec = N2.rec(m.benannt), t = T.W.uhr.t; if (!rec || !wo0(rec, t + 3600)) f.push('Fall leer: Benannter ohne Plan');
+      else { if (N2.wo(rec, t + 3600) !== null || N2.wo(rec, t + SOLL.versorgt_tage * TAG - 60) !== null) f.push('abgeholter Benannter ist unterwegs'); if (!N2.wo(rec, t + SOLL.versorgt_tage * TAG + 60)) f.push('nach 3 Spieltagen nicht wieder unterwegs'); } }
+    // aus der Blase gefallen
+    let m2 = null, r2 = null; for (let k = 0; k < 6 && !(r2 && r2.schwer); k++) { m2 = stell(T, { alter: 'alt' }); r2 = um(T, m2, 'messer'); }
+    if (!r2 || !r2.schwer) f.push('Fall leer: zweiter schwer Verletzter'); else { const rec = N2.rec(m2.benannt); T.F.entferne(m2, 'test'); schritte(T, 1); if (N2.wo(rec, T.W.uhr.t + 3600) !== null) f.push('aus der Blase gefallener schwer Verletzter ist unterwegs'); } })();
+  // (e) Befund 3: wer am Boden liegt (umgehauen oder umgestoßen), lässt sich nicht ansprechen, bedrohen, berauben, bestechen – und nichts ändert sich; steht er, wieder ja
+  (() => { const T = welt({ ohneLeben: true }); T.G.schoepfe('sp:bar', 50000, 's', 'entwickler');
+    const m = stell(T, { alter: 'alt' }), r = um(T, m, 'baseball'); if (!r.umgehauen) f.push('Fall leer: nicht umgehauen');
+    for (const [name, fn] of [['ansprechen', x => T.N2.ansprechen(x)], ['bedrohen', x => T.N2.bedrohen(x)], ['berauben', x => T.N2.berauben(x)], ['bestechen', x => T.N2.bestechen(x, 50)]]) {
+      ran(T, m, 1.0); const s0 = T.W.pruefsumme(), e0 = T.ev.length, b0 = bar(T), a = fn(m); if (!a || a.ausgang !== 'liegt') f.push(name + ' an Umgehauenem: ' + JSON.stringify(a));
+      if (T.W.pruefsumme() !== s0 || T.ev.length !== e0 || bar(T).s !== b0.s || bar(T).w !== b0.w) f.push(name + ' an Umgehauenem ändert etwas'); }
+    const m2 = stell(T); nimmw(T, 'baseball'); schritte(T, 30); ran(T, m2, 1.0); const r2 = T.K.schlag(); if (!r2 || !r2.boden) f.push('Fall leer: nicht umgestoßen'); else { const a = T.N2.ansprechen(m2); if (!a || a.ausgang !== 'liegt') f.push('ansprechen am Boden: ' + JSON.stringify(a)); }
+    schritte(T, rd(SOLL.boden_s) + 2); ran(T, m2, 1.0); const a2 = T.N2.ansprechen(m2); if (!a2 || a2.ausgang === 'liegt') f.push('nach dem Aufstehen: ' + JSON.stringify(a2)); })();
+  // (f) Befund 5: ein Plausch endet mit dem ersten Treffer, auch für den, der sich wehrt; der Partner geht weiter
+  (() => { const T = welt({ ohneLeben: true }), a = stell(T), b = stell(T), N2 = T.N2; N2.halte(a, b.nr, 30, N2.plausch); N2.halte(b, a.nr, 30, N2.plausch); schritte(T, 2);
+    if (!N2.plausch.has(a.nr) || !N2.plausch.has(b.nr)) f.push('Fall leer: kein Plausch'); else { nimmw(T, 'faust'); ran(T, a, 1.0); const r = T.K.schlag(); if (!r || !r.treffer || r.haltung !== 'wehrt') f.push('Fall leer: Plaudernder wehrt sich nicht');
+      if (N2.plausch.has(a.nr)) f.push('Plausch des Gegners läuft weiter'); schritte(T, 3); if (N2.plausch.has(b.nr) || !(b.v > 0)) f.push('Partner plaudert weiter (v ' + b.v + ')'); if (a.v !== 0) f.push('Gegner geht'); } })();
+  // (g) Befund 6: keine Börse durch die Wand – von der freien Seite ja
+  (() => { const T = welt({ ohneLeben: true }); let fall = null;
+    for (const g of T.F.gehwege) { if (fall || g.l < 20 || Math.hypot(g.x - 1100, g.y - 1700) > 500) continue; const p = T.F.lage({ e: g.i, vor: true, s: g.l / 2, seite: 0.5 }); let ww = null, wf = null;
+      for (let k = 0; k < 16; k++) { const w = k * Math.PI / 8, x = p.x + 1.5 * Math.cos(w), y = p.y + 1.5 * Math.sin(w); if (!T.N.frei(x, y, p.x, p.y)) { if (ww === null) ww = w; } else if (wf === null && T.N.frei(p.x + 3 * Math.cos(w), p.y + 3 * Math.sin(w), p.x, p.y)) wf = w; }
+      if (ww === null || wf === null) continue;
+      for (let k = 0; k < 16 && !fall; k++) { const m = stell(T, { kante: g.i }); m.phi_test = wf; const r = um(T, m, 'baseball'); if (r.boerse_pf > 0) fall = { m, ww, wf }; else { T.F.entferne(m, 'test'); schritte(T, 1); } } }
+    if (!fall) f.push('Fall leer: keine Börse an einer Wand');
+    else { const b = T.K.boersen().find(q => q.nr === fall.m.nr), s = sp(T); s.x = b.x + 1.5 * Math.cos(fall.ww); s.y = b.y + 1.5 * Math.sin(fall.ww);
+      if (T.N.frei(s.x, s.y, b.x, b.y)) f.push('Fall leer: keine Wand zwischen Spieler und Börse'); const a = T.K.hebe_auf(); if (!a || a.ok !== false || a.grund !== 'keine_boerse') f.push('Börse durch die Wand aufgehoben: ' + JSON.stringify(a));
+      s.x = b.x + 1.5 * Math.cos(fall.wf); s.y = b.y + 1.5 * Math.sin(fall.wf); const a2 = T.K.hebe_auf(); if (!a2 || !a2.ok) f.push('von der freien Seite nicht aufgehoben: ' + JSON.stringify(a2)); } })();
+  // (h) Befund 9: wer liegt oder kämpft, bleibt am Ort, auch wenn andere Systeme Seite, Stelle, Kante oder Warten ändern; die Selbstprüfung des Kerns sieht es
+  for (const [name, w, prof] of [['umgehauen', 'baseball', { alter: 'alt' }], ['umgestoßen', 'baseball', {}], ['schwer verletzt', 'messer', { alter: 'alt' }], ['kämpft', 'faust', {}]]) {
+    const T = welt({ ohneLeben: true }), m = stell(T, prof); let r = null;
+    if (name === 'umgestoßen' || name === 'kämpft') { nimmw(T, w); schritte(T, 30); ran(T, m, 1.0); r = T.K.schlag(); } else r = um(T, m, w);
+    const lage0 = st(T, m) && st(T, m).lage; if (!r || !r.treffer || (name === 'kämpft' ? !st(T, m).kaempft : lage0 === 'steht')) { f.push('Fall leer: ' + name); continue; }
+    const q0 = ort(T, m), e0 = m.e, vor0 = m.vor; m.seite += 0.6; m.s += 1.0; m.warten = 39.9;
+    if (name !== 'kämpft' && T.K.pruefe().liegt_bewegt !== 1) f.push(name + ': Selbstprüfung sieht den Versetzten nicht (' + T.K.pruefe().liegt_bewegt + ')');
+    m.v = 1.5; if (name !== 'kämpft' && T.K.pruefe().liegt_bewegt !== 1) f.push(name + ': Selbstprüfung sieht den Gehenden nicht');
+    schritte(T, 1); if (weg(ort(T, m), q0) > 1e-6 || m.e !== e0 || m.vor !== vor0 || m.v !== 0 || m.warten !== 0) f.push(name + ': bewegt sich (' + weg(ort(T, m), q0).toFixed(3) + ' m, warten ' + m.warten + ')');
+    if (T.K.pruefe().liegt_bewegt !== 0) f.push(name + ': Selbstprüfung meldet nach der Runde noch Bewegte'); }
+  // (i) Befund 10: jedes Feld, das das Weitere bestimmt, zählt im Zustand (Prüfsumme) – Feld für Feld verändert und zurückgesetzt
+  (() => { const T = welt({ ohneLeben: true }), K = T.K, a = gegner(T); schritte(T, 30); const { m } = mit_boerse(T); let sv = null; for (let k = 0; k < 6 && !sv; k++) { const x = stell(T, { alter: 'alt' }), r = um(T, x, 'messer'); if (r.schwer) { T.F.entferne(x, 'test'); schritte(T, 1); sv = x; } }
+    if (!sv || !K.versorgt.size || !K.b.length || !K.k.get(a.nr)) f.push('Fall leer: Zustand ohne Gegner, Börse oder Versorgten');
+    else { const S = K.k.get(a.nr), B = K.b[0], vk = [...K.versorgt.keys()][0], z0 = JSON.stringify(K.zustand()), p0 = T.W.pruefsumme();
+      const felder = [['Waffe', () => { const v = K.waffe; K.waffe = v === 'messer' ? 'machete' : 'messer'; return () => K.waffe = v; }], ['echte Zeit', () => { K.echt += 0.1; return () => K.echt -= 0.1; }], ['Takt frei ab', () => { K.frei_ab += 0.1; return () => K.frei_ab -= 0.1; }],
+        ['Börsen-Nummer', () => { K.nb++; return () => K.nb--; }]];
+      for (const x of ['leben', 'max', 'bis', 'aktiv_bis', 'naechster', 'v0', 'reich']) felder.push(['Eintrag ' + x, () => { const v = S[x]; S[x] = v + 1; return () => S[x] = v; }]);
+      felder.push(['Eintrag Lage', () => { const v = S.lage; S.lage = 'boden'; return () => S.lage = v; }], ['Eintrag Haltung', () => { const v = S.haltung; S.haltung = 'flieht'; return () => S.haltung = v; }], ['Eintrag Person', () => { const v = S.id; S.id = 'N9999'; return () => S.id = v; }],
+        ['Eintrag Lage festgehalten', () => { const v = S.pose; S.pose = v ? null : { e: 0 }; return () => S.pose = v; }], ['Eintrag Nummer', () => { const v = S.nr; S.nr = v + 100000; return () => S.nr = v; }]);
+      for (const x of ['x', 'y', 'nr', 'pf']) felder.push(['Börse ' + x, () => { const v = B[x]; B[x] = v + 1; return () => B[x] = v; }]);
+      felder.push(['Börse Topf', () => { const v = B.topf; B.topf = 'boerse:nk999'; return () => B.topf = v; }], ['Börse Herkunft', () => { const v = B.von; B.von = 'hh:H999999'; return () => B.von = v; }],
+        ['Versorgt bis', () => { const v = K.versorgt.get(vk); K.versorgt.set(vk, v + 1); return () => K.versorgt.set(vk, v); }], ['Versorgter', () => { K.versorgt.set('N8888', 1e9); return () => K.versorgt.delete('N8888'); }]);
+      for (const [name, an] of felder) { const zurueck = an(); const z1 = JSON.stringify(K.zustand()), p1 = T.W.pruefsumme(); zurueck(); if (z1 === z0 || p1 === p0) f.push('Zustand ohne ' + name); }
+      if (JSON.stringify(K.zustand()) !== z0) f.push('Zustand nach dem Zurücksetzen anders'); } })();
+  // (j) Befund 11: nach der Festnahme ist die Hand die Faust – auch wenn die Waffe neu ins Inventar kommt; ein Schlag direkt nach der Festnahme meldet die Faust
+  (() => { const T = welt(), K = T.K; nimmw(T, 'machete'); const m = stell(T); T.Q.festnahme(); T.Q.gewahrsam = null; T.Q.drin = null; ran(T, m, 1.0); const e0 = T.ev.length, r = K.schlag();
+    const E = evs(T, 'nahkampf_treffer', e0); if (!r || !r.treffer || r.waffe !== 'faust' || r.schaden !== SOLL.waffen.faust.schaden) f.push('Schlag direkt nach der Festnahme: ' + JSON.stringify(r)); schritte(T, 2);
+    const E2 = evs(T, 'nahkampf_treffer', e0); if (E2.length !== 1 || E2[0].daten.waffe !== 'faust') f.push('Ereignis nach der Festnahme: ' + JSON.stringify(E2.map(e => e.daten.waffe)));
+    K.nimm('machete'); if (K.hand() !== 'faust') f.push('Machete neu im Inventar und ohne Wahl in der Hand'); K.waehle('machete'); if (K.hand() !== 'machete') f.push('Machete lässt sich nach der Festnahme nicht wählen'); })();
+  // (k) Befund 12: jede Börse hat einen eigenen Topf (nie wieder vergeben)
+  (() => { const T = welt({ ohneLeben: true }), namen = [];
+    for (let k = 0; k < 3; k++) { const { m } = mit_boerse(T), b = T.K.boersen().find(q => q.nr === m.nr); namen.push(b.topf); const s = sp(T); s.x = b.x; s.y = b.y; const a = T.K.hebe_auf(); if (!a || !a.ok) f.push('Fall leer: Börse nicht aufgehoben'); }
+    if (new Set(namen).size !== 3 || namen.some(x => !/^boerse:nk\d+$/.test(x))) f.push('Topf-Namen der Börsen: ' + namen.join(', ')); })();
+  // (l) grün gebliebene Fehlervarianten des zweiten Prüfers
+  // v6: „leer bis Tagesende“ in Spielzeit, auch an Spieltag 2
+  (() => { const T = welt({ ohneLeben: true, tag: 2 }), { m } = mit_boerse(T), rec = T.N2.rec(m.benannt), t = T.W.uhr.t; if (rec.leer_bis !== (Math.floor(t / TAG) + 1) * TAG) f.push('leer bis ' + rec.leer_bis + ' statt Ende von Spieltag ' + Math.floor(t / TAG)); })();
+  // v7: Haushalt nur mit Schwarzgeld – die Börse fällt trotzdem, höchstens das Schwarzgeld
+  (() => { const T = welt({ ohneLeben: true }); T.G.topf('test:ablage', 'test', 'test'); let b = 0, ok = true;
+    for (let k = 0; k < 24 && !b; k++) { const m = stell(T, { alter: 'alt' }); let leer_ = false;
+      const r = um(T, m, 'baseball', () => { if (!leer_ && m.benannt) { const tp = topf_von(T, m), S = T.G.stand(tp), alles = S.s + S.w; if (alles > 0) T.G.buche(tp, 'test:ablage', alles, 'test'); T.G.schoepfe(tp, 2000, 'w', 'entwickler'); leer_ = true; } });
+      if (r.boerse_pf > 0) { b = r.boerse_pf; if (b > 2000) ok = false; } }
+    if (!b) f.push('Haushalt nur mit Schwarzgeld: in 24 Versuchen keine Börse'); else if (!ok) f.push('Börse größer als das Schwarzgeld'); })();
+  // v27: Haushalt ohne Geld – keine Börse und kein leerer Topf
+  (() => { const T = welt({ ohneLeben: true }); T.G.topf('test:ablage', 'test', 'test');
+    for (let k = 0; k < 12; k++) { const m = stell(T, { alter: 'alt' }); let leer_ = false; const r = um(T, m, 'baseball', () => { if (!leer_ && m.benannt) { const tp = topf_von(T, m), S = T.G.stand(tp), alles = S.s + S.w; if (alles > 0) T.G.buche(tp, 'test:ablage', alles, 'test'); leer_ = true; } }); if (r.boerse_pf) f.push('Börse aus leerem Haushalt'); }
+    if (T.G.stand('boerse:nk1')) f.push('leerer Börsen-Topf angelegt'); })();
+  // v8: gesperrt und im Takt – der Grund ist die Sperre
+  (() => { const T = welt(), m = stell(T); nimmw(T, 'faust'); schritte(T, 30); ran(T, m, 1.0); T.K.schlag(); T.auto = { id: 'A1' }; const r = T.K.schlag(); if (!r || r.ok !== false || r.grund !== 'im_auto') f.push('gesperrt im Takt: ' + JSON.stringify(r)); T.auto = null; })();
+  // v9, v22, v21: Haltung einmal je Opfer gezählt; Grund der Beförderung „geschlagen“; Freunde erfahren es
+  (() => { const T = welt({ ohneLeben: true }), K = T.K; let mf = null;
+    for (let k = 0; k < 20 && !mf; k++) { const m = stell(T), w0 = T.N2.weitersagen.length, z0 = K.z.wehrt + K.z.flieht; hau(T, m, 'faust', 3); const rec = T.N2.rec(m.benannt);
+      if (!rec || rec.grund !== 'geschlagen') f.push('Grund der Beförderung ' + (rec && rec.grund)); if (K.z.wehrt + K.z.flieht !== z0 + 1) f.push('Haltung ' + (K.z.wehrt + K.z.flieht - z0) + '-mal gezählt');
+      const fr = T.N2.freunde(rec.id).length; if (fr) { mf = m; if (T.N2.weitersagen.length !== w0 + fr) f.push('Freunde erfahren es nicht: ' + (T.N2.weitersagen.length - w0) + ' statt ' + fr); } T.F.entferne(m, 'test'); schritte(T, 1); }
+    if (!mf) f.push('Fall leer: kein Opfer mit Freunden'); })();
+  // v12: Benannte aus den Daten zahlen aus ihrem eigenen Topf p:<id>, nicht aus einem Haushalt
+  (() => { const T = welt({ ohneLeben: true }), N2 = T.N2; let fall = null;
+    for (const p of T.D.k3n2.personen) { if (fall) break; if (!(hat(T, 'p:' + p.id) > 30000) || N2.sicht.has(p.id)) continue; const g = T.F.gehwege.find(q => q.l >= 20 && !T.benutzt.has(q.i) && Math.hypot(q.x - 1100, q.y - 1728) < 300); T.benutzt.add(g.i);
+      const m = N2.erscheine(p.id, g.i, g.l / 2, true); m.v = 1.3; m.npc = Object.assign({}, m.npc, { jaehzorn: 100, angst: 0 }); const s = sp(T), q = T.F.lage(m); s.x = q.x + 4; s.y = q.y;
+      const vor = hat(T, 'p:' + p.id), rec = N2.rec(p.id), hh = rec.haus ? hat(T, 'hh:' + rec.haus) : 0, r = um(T, m, 'baseball'); if (r.boerse_pf > 0) fall = { p, vor, r, hh, rec }; }
+    if (!fall) f.push('Fall leer: keine Börse eines Benannten aus den Daten');
+    else { if (hat(T, 'p:' + fall.p.id) !== fall.vor - fall.r.boerse_pf) f.push('Börse nicht aus p:' + fall.p.id); if (fall.rec.haus && hat(T, 'hh:' + fall.rec.haus) !== fall.hh) f.push('Börse eines Benannten aus dem Haushalt'); } })();
+  // v16, v18, v26: Felder der Ereignisse – genommen mit Opfer und am Ort der Börse; Treffer mit dem wirklich abgezogenen Schaden
+  (() => { const T = welt({ ohneLeben: true }), e0 = T.ev.length, { m, r } = mit_boerse(T), b = T.K.boersen().find(q => q.nr === m.nr), s = sp(T); s.x = b.x + 1; s.y = b.y; let a = T.K.hebe_auf();
+    if (!a || !a.ok) { s.x = b.x; s.y = b.y; a = T.K.hebe_auf(); } schritte(T, 2); const E = evs(T, 'geldboerse_genommen', e0);
+    if (E.length !== 1 || E[0].daten.opfer !== m.nr || !gleich(E[0].x, b.x) || !gleich(E[0].y, b.y) || E[0].daten.betrag !== r.boerse_pf) f.push('Ereignis genommen: ' + JSON.stringify(E.map(e => [e.x, e.y, e.daten])));
+    const H = evs(T, 'nahkampf_treffer', e0).filter(e => e.daten.opfer === m.nr); if (H.length !== 2 || H[0].daten.schaden !== SOLL.waffen.baseball.schaden || H[1].daten.schaden !== SOLL.leben_alt - SOLL.waffen.baseball.schaden || H[1].daten.leben !== 0) f.push('Ereignis Treffer, Schaden: ' + JSON.stringify(H.map(e => e.daten))); })();
+  // v20: ohne Inventar lässt sich keine Waffe wählen
+  (() => { const T = welt({ ohneInventar: true }), r = T.K.waehle('messer'); if (!r || r.ok !== false || r.grund !== 'nicht_im_besitz' || T.K.hand() !== 'faust') f.push('ohne Inventar Messer gewählt: ' + JSON.stringify(r)); })();
+  // v25: Jähzorn 30 / Angst 30 – die Hälfte wehrt sich (Angst zählt mit)
+  (() => { const T = welt({ ohneLeben: true }); let w = 0, N = 0; for (let k = 0; k < 150; k++) { const m = stell(T, { jaehzorn: 30, angst: 30 }); const r = hau(T, m, 'faust')[0]; if (r && r.treffer) { N++; if (r.haltung === 'wehrt') w++; } T.F.entferne(m, 'test'); T.benutzt.clear(); schritte(T, 1); }
+    if (N < 140 || Math.abs(w / N - 0.5) > 0.12) f.push('Jähzorn 30 / Angst 30: ' + w + ' von ' + N + ' wehren sich'); MESS.push('Jähzorn 30 / Angst 30: ' + Math.round(100 * w / N) + ' % wehren sich (Soll 50 %)'); })();
+  // v3, v23: ein Halt von NPC II (angesprochen) während des Kampfs – nach dem Ablassen steht er, solange der Halt läuft, und geht danach mit seinem Gehtempo weiter
+  (() => { const T = welt({ ohneLeben: true }), m = gegner(T), N = rd(G.ablassen_s); ran(T, m, 2.5); schritte(T, N - 61); const a = T.N2.ansprechen(m); schritte(T, 60);
+    if (!a || !T.N2.steht.has(m.nr) || !st(T, m).kaempft) f.push('Fall leer: kein Halt während des Kampfs (' + JSON.stringify(a) + ')');
+    else { schritte(T, 1); if (st(T, m).kaempft) f.push('Fall leer: kämpft noch'); const q0 = ort(T, m); schritte(T, 1); if (T.N2.steht.has(m.nr) && weg(ort(T, m), q0) > 1e-6) f.push('geht nach dem Kampf, obwohl der Halt läuft');
+      schritte(T, rd(4)); const q1 = ort(T, m); schritte(T, 60); if (T.N2.steht.has(m.nr) || !(m.v > 0) || weg(ort(T, m), q1) < 1) f.push('nach Kampf und Halt bleibt er stehen (v ' + m.v + ')'); } })();
+  // Luftschlag: kein Ereignis (auch nicht eine Runde später)
+  (() => { const T = welt(); nimmw(T, 'faust'); sp(T).blick = 0; const e0 = T.ev.length, r = T.K.schlag(); schritte(T, 2); if (!r || !r.ok || r.treffer) f.push('Fall leer: kein Luftschlag ' + JSON.stringify(r)); if (evz(T, e0)) f.push('Luftschlag meldet ein Ereignis'); })();
+  // zwei Gegner in derselben Runde, der erste schlägt den Spieler tot: der zweite Schlag wird abgelehnt und zählt nicht
+  (() => { const T = welt(), k = kante_bei(T), a = stell(T, { kante: k, s: 10 }), b = stell(T, { kante: k, s: 11 }); nimmw(T, 'faust'); schritte(T, 30);
+    ran(T, a, 1.0); T.K.schlag(); schritte(T, rd(SOLL.waffen.faust.takt)); ran(T, b, 1.0); T.K.schlag(); const A = T.K.k.get(a.nr), B = T.K.k.get(b.nr);
+    if (!A || !B || A.haltung !== 'wehrt' || B.haltung !== 'wehrt') f.push('Fall leer: zwei Gegner'); else { B.naechster = A.naechster; const qa = T.F.lage(a), qb = T.F.lage(b), s = sp(T); s.x = (qa.x + qb.x) / 2; s.y = (qa.y + qb.y) / 2;
+      if (!T.N.frei(qa.x, qa.y, s.x, s.y) || !T.N.frei(qb.x, qb.y, s.x, s.y)) f.push('Fall leer: Wand zwischen den Gegnern'); T.L.schaden(T.L.leben - G.schaden, 'entwickler'); const z0 = T.K.z.gegner_schlaege; schritte(T, 2 * n);
+      if (!T.L.krankenhaus || T.K.z.gegner_schlaege !== z0 + 1) f.push('zwei Gegner, Tod: ' + (T.K.z.gegner_schlaege - z0) + ' Gegenschläge gezählt, Krankenhaus ' + !!T.L.krankenhaus); } })();
+  // ein Halt (angesprochen) während des Kampfs endet, wenn der Gegner bei Leben 30 flieht
+  (() => { const T = welt({ ohneLeben: true }), m = gegner(T, 'machete', 1.0); ran(T, m, 2.5); const a = T.N2.ansprechen(m); if (!a || !T.N2.steht.has(m.nr)) f.push('Fall leer: kein Halt (' + JSON.stringify(a) + ')');
+    else { for (const w of ['machete', 'faust', 'messer']) { schritte(T, 30); nimmw(T, w); ran(T, m, 1.0); T.K.schlag(); } if (st(T, m).haltung !== 'flieht') f.push('Fall leer: keine Flucht bei Leben ' + st(T, m).leben);
+      if (T.N2.steht.has(m.nr) || T.N2.plausch.has(m.nr)) f.push('Halt von NPC II bleibt bei der Flucht'); } })();
+  pruef(PRUEF[10], f, 'Gegner rückt bis zur Entfernung des Treffers nach (1,58/1,63 m, danach 1,5 m); lässt ab über 10 m; auf der Fahrbahn Flucht (Schwere 2); schwer Verletzte nach genau 60 s abgeholt, 3 Spieltage nicht unterwegs; Liegende reden nicht (4 Aufrufe, nichts geändert); Plausch endet; keine Börse durch die Wand; Liegende und Kämpfende bleiben am Ort (4 Lagen); 25 Felder im Zustand; Hand nach Festnahme; eigene Töpfe; leer bis an Tag 2; Schwarzgeld-Haushalt; leerer Haushalt; Sperre vor Takt; Haltung einmal, Grund, Freunde; Benannte aus den Daten; Felder der Ereignisse; ohne Inventar; Angst zählt; Halt nach dem Kampf');
 });
 
 // ---------- Ergebnis und Gegenproben ----------
