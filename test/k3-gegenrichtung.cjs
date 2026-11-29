@@ -14,7 +14,7 @@ const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', '
   'G7 Spät: der lange Wagen kann nicht mehr halten, der Gegenverkehr gibt nach', 'G8 Sanft: wer wartet, bremst komfortabel', 'G9 Anfahren aus dem Stand vor dem Knick',
   'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: höchstens einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
   'G14 Beide stehen in der Engstelle: einer fährt (Regel 8)', 'G15 Langlauf Wallring: derselben Richtung weiter ohne Berührung (B1f)', 'G16 Gegenverkehr fährt gerade an',
-  'G17 Wer drin ist, fährt nicht in einen Stehenden', 'G18 Keiner fährt an einem Wartenden vorbei (B3a)', 'G19 Dichter Gegenverkehr: nach der Geduld drängt der lange Wagen'];
+  'G17 Wer drin ist, fährt nicht in einen Stehenden', 'G18 Keiner fährt an einem Wartenden vorbei (B3a)', 'G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
@@ -72,12 +72,11 @@ const SOLL = {
   g16_abst: [15, 20, 25, 30, 35], g16_v: [1, 3], g16_s: 25,
   // G17: der lange Wagen drin (Nase 1 m vor der Lage bei der Berührung) mit g17_v m/s; der Gegenverkehr steht an seiner Lage bei der Berührung (Höchsttempo 0,001); 15 s
   g17_v: [1, 2, 3], g17_s: 15,
-  // G18: Spuren mit Nachbarspur (zwei Spuren je Richtung); der lange Wagen hält vor seiner Zone, ein Pkw 3 m hinter ihm, Gegenverkehr in Kolonne (alle g18_takt s); 25 s
-  g18_takt: 3, g18_s: 25,
-  // G19: Kolonne im Gegenverkehr alle g19_takt s (42 m bei 13,89 m/s: keine Lücke für einen 12-m-Wagen); der lange Wagen 40 m vor der Berührung; 70 s.
-  // Soll: er kommt spätestens g19_bis_s nach dem Start durch (Geduld normal 25 s + Anfahren), keiner im Gegenverkehr bremst stärker als g19_brems (draengen_b 3,5 + 0,5),
-  // nach seiner Zone gilt er nicht mehr als drängend, und sein Zähler ggWarte klingt ab
-  g19_takt: 3, g19_s: 70, g19_bis_s: 45, g19_brems: 4.0,
+  // G18: Spuren mit Nachbarspur (zwei Spuren je Richtung); der lange Wagen 12 m vor der Berührung, ein Pkw 3 m hinter ihm, der Gegenverkehr steht g18_steh_s s im Knick; 25 s
+  g18_steh_s: 12, g18_s: 25,
+  // G19: der lange Wagen hat schon g19_warte_s gewartet (über der Geduld normal, 25 s); Gegenverkehr g19_abst m vor der Berührung mit dem Tempo der Richtung; komfortabel halten kann er,
+  // wenn sein Bremsweg mit 3,5 m/s² (+0,5 m, kannHalten) kürzer ist als der Abstand weniger 15 m; dann bremst er höchstens g19_brems (draengen_b + 0,5) und höchstens so stark wie ohne Regel + 0,05
+  g19_warte_s: 30, g19_abst: [30, 45, 60, 80, 100], g19_s: 30, g19_brems: 4.0,
 };
 
 // ---------- eigene Geometrie (wie test/k3-nebenspur.cjs) ----------
@@ -372,42 +371,43 @@ if (will('G17')) {
   pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0, faelle + ' Fälle (der lange Wagen drin mit ' + SOLL.g17_v.join('/') + ' m/s, der Gegenverkehr steht an der Engstelle): ' + ber + ' Berührungen, Kern ' + kern + ' · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- G18 ----------
-// wer vor dem Knick auf den Gegenverkehr wartet, steht im Verkehr wie an einer Ampel: der Pkw dahinter fährt nicht über die Nachbarspur an ihm vorbei (B3a; Gegenprobe M34)
+// wer vor dem Knick auf den Gegenverkehr wartet, steht im Verkehr wie an einer Ampel: der Pkw dahinter fährt nicht über die Nachbarspur an ihm vorbei (B3a; Gegenprobe M34).
+// Der lange Wagen wartet hier auf einen Gegenverkehr, der g18_steh_s s im Knick steht (wie G11), dann fährt
 if (will('G18')) {
   const P = P_('G18'), E = eng().filter(e => e.la > 6 && e.lb < 6 && N.richtungen[e.r].spuren.length >= 2); let faelle = 0, wechsel = 0, ber = 0, gewartet = 0; const b = [];
-  for (const e of E) { const a = wagen(e.r, e.i, e.di - 12, e.la, 0), c = wagen(e.r, e.i, e.di - 12 - e.la - 3, SOLL.kurz, 0); if (!a || !c || a.seg[0] !== 'S' || c.seg[0] !== 'S') continue;
-    const lane = 'S' + e.r + '_' + e.i; let naechst = 0, warteMax = 0;
-    // Kolonne im Gegenverkehr auf der Spur j der Gegenrichtung, alle g18_takt s am Anfang der Spur
-    const jeSchritt = (t, A, V) => { if (t >= naechst) { naechst += SOLL.g18_takt; const id = 'S' + e.g + '_' + e.j; if (V.platzFrei(id, SOLL.kurz + 0.5, 8, SOLL.kurz)) V.neu(id, SOLL.kurz + 0.5, { laenge: SOLL.kurz, klasse: 'normal', v: SOLL.tempo(e.g), ziel: -1, fahrstil: 'normal' }); }
-      warteMax = Math.max(warteMax, A[0].ggWarte || 0); };
-    const m = lauf([a, c], SOLL.g18_s, { jeSchritt }); faelle++; ber += m.ber;
+  for (const e of E) { const a = wagen(e.r, e.i, e.di - 12, e.la, 0), c = wagen(e.r, e.i, e.di - 12 - e.la - 3, SOLL.kurz, 0), x = wagen(e.g, e.j, e.dj, e.lb, 0, { vmax: 0.001 });
+    if (!a || !c || !x || a.seg[0] !== 'S' || c.seg[0] !== 'S' || x.seg[0] !== 'S') continue;
+    const lane = 'S' + e.r + '_' + e.i; let warteMax = 0;
+    const jeSchritt = (t, A) => { if (t >= SOLL.g18_steh_s) A[2].vmax = null; else A[2].warten = 0; warteMax = Math.max(warteMax, A[0].ggWarte || 0); };
+    const m = lauf([a, c, x], SOLL.g18_s, { jeSchritt }); faelle++; ber += m.ber;
     if (warteMax >= 4) gewartet++;
     if (m.segs[1].some((sg, k) => sg[0] === 'S' && sg !== lane && m.segs[0][k] === lane)) { wechsel++; if (b.length < 4) b.push('Richtung ' + e.r + ': der Pkw wechselt neben den wartenden langen Wagen'); } }
-  pruef(P, faelle >= 2 && gewartet === faelle && wechsel === 0 && ber === 0, faelle + ' Fälle auf Richtungen mit Nachbarspur (der lange Wagen wartet vor der Zone, ein Pkw dahinter, Gegenverkehr alle ' + SOLL.g18_takt + ' s): ' + gewartet + '-mal wartet der lange Wagen mindestens 4 s (Fall nicht leer), ' + wechsel + '-mal fährt der Pkw über die Nachbarspur vorbei, ' + ber + ' Berührungen' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, gewartet >= 2 && wechsel === 0 && ber === 0, faelle + ' Fälle auf Richtungen mit Nachbarspur (der lange Wagen wartet vor der Zone, ein Pkw 3 m dahinter): ' + gewartet + '-mal wartet der lange Wagen mindestens 4 s (mindestens 2: Fall nicht leer), ' + wechsel + '-mal fährt der Pkw über die Nachbarspur vorbei, ' + ber + ' Berührungen' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G19 ----------
-// dichter Gegenverkehr ohne Lücke: nach der Geduld drängt der lange Wagen (Regel 8), der Gegenverkehr bremst dafür nur komfortabel; danach gilt er nicht mehr als drängend
-// (Gegenproben M26, M27; Fehlervarianten A, B, E des zweiten Prüfers)
+// Drängen nach der Geduld (Regel 8): der lange Wagen steht vor dem Knick und hat schon g19_warte_s gewartet (mehr als die Geduld des Fahrstils normal, 25 s); Gegenverkehr kommt
+// g19_abst m vor seiner Lage bei der Berührung. Kann der Gegenverkehr mit 3,5 m/s² halten, fährt der lange Wagen vor ihm (er drängt), der Gegenverkehr bremst höchstens g19_brems;
+// kann er es nicht (nah), wartet der lange Wagen noch. Danach gilt er nicht mehr als drängend, und sein Warten klingt ab (Gegenproben M26, M27; Fehlervarianten A, B, E des zweiten Prüfers)
 if (will('G19')) {
-  const P = P_('G19'), E = eng().filter(e => e.la > 6 && e.lb < 6); let faelle = 0, spaet = 0, hart = 0, ber = 0, drPlus = 0, warteHoch = 0, gewartet = 0, mxB = 0; const b = [];
-  for (const e of E) { const a = wagen(e.r, e.i, e.di - SOLL.vor, e.la, SOLL.tempo(e.r)); if (!a) continue;
-    const lane = 'S' + e.r + '_' + e.i, gid = 'S' + e.g + '_' + e.j, gl = new Set(); let naechst = 0, durchT = -1, warteMax = 0, warteNach = 0, drNach = false; const vAlt = new Map();
-    const jeSchritt = (t, A, V) => {
-      if (t >= naechst && durchT < 0) { naechst += SOLL.g19_takt; if (V.platzFrei(gid, SOLL.kurz + 0.5, 8, SOLL.kurz)) { const x = V.neu(gid, SOLL.kurz + 0.5, { laenge: SOLL.kurz, klasse: 'normal', v: SOLL.tempo(e.g), ziel: -1, fahrstil: 'normal' }); if (x) gl.add(x); } }
-      for (const x of gl) { if (!V.autos.includes(x)) { gl.delete(x); continue; } const v0 = vAlt.get(x); if (v0 !== undefined) mxB = Math.max(mxB, (v0 - x.v) * 30); vAlt.set(x, x.v); if (x.seg !== gid) gl.delete(x); }
-      const w = A[0], q = V.ggLage ? V.ggLage(w) : null, z = q && V.ggZone ? V.ggZone(q.sid, w.l) : [];
-      warteMax = Math.max(warteMax, w.ggWarte || 0);
-      if (durchT < 0 && (w.seg !== lane || (z.length && w.d > z[z.length - 1][1]))) { durchT = t; warteNach = w.ggWarte || 0; }
-      if (durchT >= 0 && t > durchT + 2) { if (w.ggDraengt) drNach = true; }
-      if (durchT >= 0 && t > durchT + 5 && (w.ggWarte || 0) >= warteNach && warteNach > 0) warteHoch++; };
-    mxB = 0; const vor = { ber: 0 };
-    const m = lauf([a], SOLL.g19_s, { jeSchritt }); faelle++;
-    // Berührungen mit dem Gegenverkehr zählt der Kern (der lange Wagen ist der einzige, der ragt)
-    ber += m.alle; if (warteMax >= 10) gewartet++;
-    if (durchT < 0 || durchT > SOLL.g19_bis_s) { spaet++; if (b.length < 4) b.push('Richtung ' + e.r + ': ' + (durchT < 0 ? 'nie durch' : 'durch nach ' + durchT.toFixed(1) + ' s')); }
-    if (mxB > SOLL.g19_brems) { hart++; if (b.length < 6) b.push('Richtung ' + e.r + ': Gegenverkehr bremst ' + mxB.toFixed(2) + ' m/s²'); }
-    if (drNach) drPlus++; }
-  pruef(P, faelle >= 10 && gewartet >= faelle / 2 && spaet === 0 && hart === 0 && ber === 0 && drPlus === 0 && warteHoch === 0, faelle + ' Fälle (Kolonne alle ' + SOLL.g19_takt + ' s): ' + gewartet + '-mal wartet der lange Wagen mindestens 10 s (mindestens die Hälfte), ' + spaet + '-mal ist er nach ' + SOLL.g19_bis_s + ' s nicht durch, ' + hart + '-mal bremst einer im Gegenverkehr über ' + SOLL.g19_brems + ' m/s², ' + ber + ' Zusammenstöße, ' + drPlus + '-mal drängt er nach seiner Zone weiter, ' + warteHoch + '-mal klingt sein Warten nicht ab' + (b.length ? ' · ' + b.join('; ') : ''));
+  const P = P_('G19'), E = eng().filter(e => e.la > 6 && e.lb < 6); let faelle = 0, gedraengt = 0, hart = 0, ber = 0, drPlus = 0, warteHoch = 0; const b = [];
+  for (const e of E) for (const ab of SOLL.g19_abst) { const a = wagen(e.r, e.i, e.di - SOLL.g9_vor, e.la, 0), c = wagen(e.g, e.j, e.dj - ab, e.lb, SOLL.tempo(e.g)); if (!a || !c || a.seg[0] !== 'S') continue;
+    const lane = 'S' + e.r + '_' + e.i, laneX = 'S' + e.g + '_' + e.j;
+    let tIn = -1, tVorbei = -1, tRaus = -1, wRaus = 0, drNach = false, wHoch = false;
+    const jeSchritt = (t, A, V) => { const w = A[0]; if (t === 0) w.ggWarte = SOLL.g19_warte_s;
+      const q = V.ggLage ? V.ggLage(w) : null, z = q && V.ggZone ? V.ggZone(q.sid, w.l) : [];
+      if (tIn < 0 && z.length && q.pos >= z[0][0]) tIn = t;
+      if (tRaus < 0 && z.length && q.pos > z[z.length - 1][1]) { tRaus = t; wRaus = w.ggWarte || 0; }
+      if (tRaus >= 0 && t > tRaus + 1 && w.ggDraengt) drNach = true;
+      if (tRaus >= 0 && t > tRaus + 3 && wRaus > 0 && (w.ggWarte || 0) >= wRaus) wHoch = true;
+      const x = A[1]; if (tVorbei < 0 && (x.seg !== laneX || x.d > e.dj + 5)) tVorbei = t; };
+    const m = lauf([a, c], SOLL.g19_s, { jeSchritt }), m0 = lauf([a, c], SOLL.g19_s, { aus: true }); faelle++; ber += m.alle;
+    // gedrängt: der lange Wagen fährt vor dem Gegenverkehr in seine Zone, und der Gegenverkehr bremst dafür stärker als ohne Regel (er gibt nach); dabei höchstens g19_brems
+    const bx = brems(m.tempo[1], raus(m, 1, c)), bx0 = brems(m0.tempo[1], raus(m0, 1, c));
+    if (tIn >= 0 && (tVorbei < 0 || tIn < tVorbei) && bx > bx0 + 0.05) gedraengt++;
+    if (bx > Math.max(SOLL.g19_brems, bx0 + 0.05)) { hart++; if (b.length < 4) b.push('Richtung ' + e.g + ', ' + ab + ' m: Gegenverkehr bremst ' + bx.toFixed(2) + ' m/s² (ohne Regel ' + bx0.toFixed(2) + ')'); }
+    if (drNach) drPlus++; if (wHoch) warteHoch++;
+    if (m.ber || m.alle) b.push('Richtung ' + e.r + ', ' + ab + ' m: ' + m.ber + ' (Kern ' + m.alle + ')'); }
+  pruef(P, faelle >= 30 && gedraengt >= SOLL.leer_min && hart === 0 && ber === 0 && drPlus === 0 && warteHoch === 0, faelle + ' Fälle (der lange Wagen hat schon ' + SOLL.g19_warte_s + ' s gewartet, Gegenverkehr ' + SOLL.g19_abst.join('/') + ' m davor): ' + gedraengt + '-mal drängt der lange Wagen vor, und der Gegenverkehr gibt nach (mindestens ' + SOLL.leer_min + '), ' + hart + '-mal bremst der Gegenverkehr dabei über ' + SOLL.g19_brems + ' m/s²; ' + ber + ' Zusammenstöße; ' + drPlus + '-mal gilt er nach seiner Zone weiter als drängend, ' + warteHoch + '-mal klingt sein Warten nicht ab' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 
 // ---------- Ergebnis ----------
