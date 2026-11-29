@@ -1,0 +1,7 @@
+Ausgangswert: src/k3/spielstand.js ohne Stadt-Zahlen (kein Stadt-Teil im Modul (STADT fehlt))
+  ✗ ST1 Hin und zurück (Gesamtwelt) – fehlt
+  ✗ ST2 Gleichlauf (Welt ohne Zufall) – fehlt
+  ✗ ST3 Laden prüft die Stadt – fehlt
+  ✗ ST4 Alte Stände und Siegel – fehlt
+  ✗ ST5 Geld – fehlt
+ERGEBNIS: 0 von 5 Prüfungen – Kern fehlt

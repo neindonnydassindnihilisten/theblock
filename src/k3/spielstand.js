@@ -1,4 +1,7 @@
-// THE BLOCK – Speichern und Laden, Teil A11a: Spieler und Besitz (Ausbau-Läufe der Spur A „Geld und Aufstieg“; Bauzettel docs/plan/bauzettel-spielstand-ab.md).
+// THE BLOCK – Speichern und Laden, Teil A11a: Spieler und Besitz, Teil A11b: Stadt-Zahlen (Ausbau-Läufe der Spur A „Geld und Aufstieg“; Bauzettel docs/plan/bauzettel-spielstand-ab.md, bauzettel-stadtstand-ab.md).
+// Fassung 3 (Lauf 15, 29.11.2026, Auftrag 2026-11-29-1248-ausbau-a), geschrieben nach der Prüfung test/k3-stadtstand.cjs (F73; Ausgangswert „Kern fehlt“): Block stand.stadt mit den Stadt-Zahlen
+// (Geld der Stadt, Läden, Häuser, Benannte der Wirtschaft, Betriebe, Erinnerung je Viertel und feste Personen der Leute II, durchwühlte Tonnen, Flaschen, gefragte Benannte, Händler des Flohmarkts).
+// Ein Stand ohne stadt (Lauf 14) lädt wie vorher; das Siegel deckt stadt, wenn es da ist. Beförderte Namenlose, Läufer, Autos, Polizei I und Zufallsstränge werden nicht gespeichert („Nicht jede Figur“).
 // Fassung 2 (Lauf 14, nach dem zweiten Prüfer: 16 Befunde, 18 von 18 Varianten grün): Siegel über den Spielstand; Laden nur vor dem ersten Schritt der frischen Welt (sonst rechnet sie
 // die Zeit bis zum Spielstand nach); nach dem Vorspulen ein Schritt, damit die 6 Stunden in der alten Welt gerechnet sind; Tagesstände und Sperren (Arbeit, Kleinkram, Geld, Telefon, Flohmarkt),
 // Kleidung (Polizei II) und Schutzgeld (Betriebe) im Spielstand; jeder Wert vor dem Schreiben geprüft (Töpfe gegen die Welt), leere Fächer verkaufter Wohnungen nicht im Stand; Überfall hält auf.
@@ -14,6 +17,10 @@
   const FASSUNG = 1;
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
   const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'];
+  // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
+  const STADT = ['geld', 'wirtschaft', 'betriebe', 'leute', 'fund', 'kleinkram', 'ware', 'flohmarkt'];
+  const ganzab = (v, a) => Number.isInteger(v) && v >= a;
+  const schl = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   const ganz = v => Number.isInteger(v) && v >= 0;
   const zahl = v => typeof v === 'number' && Number.isFinite(v);
   const hat = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
@@ -22,7 +29,10 @@
   const paare = (a, f) => Array.isArray(a) && a.every(x => Array.isArray(x) && x.length === 2 && f(x[0], x[1]));
   // Siegel: FNV-1a über den Spielstand ohne Siegel – ein kaputter oder von Hand geänderter Stand wird abgelehnt
   function siegel(stand) {
-    const j = JSON.stringify({ fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile }); let h = 0x811C9DC5;
+    const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile };
+    // A11b: die Stadt gehört zum Siegel, wenn der Stand sie trägt (Stände aus Lauf 14 ohne stadt behalten ihr Siegel)
+    if (hat(stand, 'stadt')) k.stadt = stand.stadt;
+    const j = JSON.stringify(k); let h = 0x811C9DC5;
     for (let i = 0; i < j.length; i++) h = Math.imul(h ^ j.charCodeAt(i), 0x01000193) >>> 0;
     return ('0000000' + h.toString(16)).slice(-8);
   }
@@ -69,7 +79,10 @@
     lies() {
       const T = this.T, p = T.W.spieler || { x: 0, y: 0 }, teile = {};
       for (const k of TEILE) teile[k] = this['_lies_' + k]();
-      const S = { fassung: FASSUNG, saat: this.saat, t: T.W.uhr.t, ort: { x: p.x, y: p.y }, teile }; S.siegel = siegel(S); return S;
+      const S = { fassung: FASSUNG, saat: this.saat, t: T.W.uhr.t, ort: { x: p.x, y: p.y }, teile };
+      // A11b: Stadt-Zahlen
+      const stadt = {}; for (const k of STADT) stadt[k] = this['_sl_' + k](); S.stadt = stadt;
+      S.siegel = siegel(S); return S;
     }
     _lies_uhr() { return { t: this.T.W.uhr.t }; }
     _lies_geld() {
@@ -121,9 +134,19 @@
       for (const k of TEILE) if (!hat(stand.teile, k)) return this._nein('fehlt:' + k);
       // ein Teil ist null nur, wenn es den Kern in dieser Welt auch nicht gibt; jeder Wert wird vor dem Schreiben geprüft (abgelehnt heißt: nichts geändert)
       for (const k of TEILE) { const d = stand.teile[k]; if (d === null) { if (this['_lies_' + k]() !== null) return this._nein('kaputt:' + k); continue; } let gut = false; try { gut = !!this['_gut_' + k](d, stand); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:' + k); }
+      // A11b: die Stadt (wenn der Stand sie trägt) – ebenso erst ganz geprüft
+      const mitStadt = hat(stand, 'stadt');
+      if (mitStadt) {
+        const Z = stand.stadt; if (!Z || typeof Z !== 'object' || Array.isArray(Z)) return this._nein('kaputt:stadt');
+        for (const k of STADT) if (!hat(Z, k)) return this._nein('fehlt:stadt.' + k);
+        for (const k of STADT) { const d = Z[k]; if (d === null) { if (this['_sl_' + k]() !== null) return this._nein('kaputt:stadt.' + k); continue; } let gut = false; try { gut = !!this['_sg_' + k](d, stand); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:stadt.' + k); }
+        let gut = false; try { gut = this._sg_quer(Z, stand); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:stadt.quer');
+      }
       if (stand.siegel !== siegel(stand)) return this._nein('kaputt:siegel');
-      const T = this.T; T.W.uhr.t = stand.t; if (T.W.spieler) { T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }
+      const T = this.T, auf0 = T.Wi ? new Map([...T.Wi.laeden.values()].map(L => [L.id, L.auf])) : new Map();
+      T.W.uhr.t = stand.t; if (T.W.spieler) { T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }
       for (const k of TEILE) { const d = stand.teile[k]; if (d !== null) this['_schreibe_' + k](d, stand); }
+      if (mitStadt) for (const k of STADT) { const d = stand.stadt[k]; if (d !== null) this['_ss_' + k](d, stand, auf0); }
       this.z.geladen++; return { ok: true };
     }
     // ----- Prüfen je Teil (ohne Seitenwirkung) -----
@@ -258,7 +281,192 @@
     _schreibe_rausch(d) {
       const Ra = this.T.Ra; for (const k of Object.keys(Ra.R.sorten)) { Ra.letzte[k] = d.letzte[k]; Ra.zeiten[k] = d.zeiten[k].slice(); Ra.abh[k] = d.abh[k]; }
     }
+    // ================= A11b: Stadt-Zahlen (Lauf 15) =================
+    _heute() { return Math.floor(this.T.W.uhr.t / TAG); }
+    _fest() { const T = this.T; return T.N2 ? T.N2.pers : (T.Wi ? new Map(T.Wi.benannte.map(B => [B.id, B])) : new Map()); }
+    // ----- lesen -----
+    _sl_geld() {
+      const G = this.T.G; if (!G) return null; const r = [];
+      for (const t of G.toepfe()) if (t.besitzer !== 'spieler') r.push([t.id, t.s, t.w]);
+      return { toepfe: r.sort(schl), monat: G.monat };
+    }
+    _sl_wirtschaft() {
+      const W = this.T.Wi; if (!W) return null;
+      const laeden = [...W.laeden.values()].map(L => ({ id: L.id, auf: L.auf ? 1 : 0, ap: L.ap, miete_pf: L.miete_pf, fix_pf: L.fix_pf, nachfrage: L.nachfrage, tag: L.tag, mon: L.mon,
+        z: { tage: L.z.tage, monate: L.z.monate, umsatz_pf: L.z.umsatz_pf, verpasst_pf: L.z.verpasst_pf, not: L.z.not },
+        ware: L.ware.map(x => ({ bestand: x.bestand, soll: x.soll, absatz: x.absatz, verkauft: x.verkauft, bestellt: x.bestellt, heute: x.heute })), benannte: L.benannte.map(B => B.id) }));
+      return { minute: W.minute, monat: W.monat, poolAnteil: W.poolAnteil, lieferungen: W.lieferungen.map(e => [e.mm, e.L.id, e.i, e.menge]), laeden,
+        haeuser: W.haeuser.map(H_ => [H_.id, H_.tag, H_.mon, H_.z.tage, H_.z.monate]), benannte: W.benannte.map(B => ({ id: B.id, arbeit: B.arbeit ? B.arbeit.id : null, mon: B.mon, monate: B.z.monate })) };
+    }
+    _sl_betriebe() {
+      const Be = this.T.Be; if (!Be) return null;
+      return { tag: Be.tag, S: [...Be.S.values()].map(s => ({ id: s.id, stand: s.stand, not_tage: s.not_tage, leer_seit: s.leer_seit, pleiten: s.pleiten, vorsichtig_bis: s.vorsichtig_bis, ueberfall_mm: s.ueberfall_mm,
+        u_vor: s.u_vor, u_basis: s.u_basis, t_basis: s.t_basis, orig: s.orig ? { ap: s.orig.ap, miete_pf: s.orig.miete_pf, fix_pf: s.orig.fix_pf, benannte: s.orig.benannte.map(B => B.id) } : null })) };
+    }
+    _sl_leute() {
+      const N = this.T.N2; if (!N) return null; const c = o => JSON.parse(JSON.stringify(o));
+      // nur feste Personen der Daten; Beförderte (N…) werden nach dem Laden wieder Namenlose – ihr Weitersagen fällt mit weg
+      const personen = [...N.ben.values()].filter(r => !r.neu && N.pers.has(r.id)).map(r => ({ id: r.id, mag: r.mag, t_mag: r.t_mag, letzter: c(r.letzter), kennt: r.kennt, hoerensagen: r.hoerensagen,
+        schweigt_bis: r.schweigt_bis, gruss_tag: r.gruss_tag, bezeugt: c(r.bezeugt), leer_bis: r.leer_bis, profil: c(r.profil) })).sort((a, b) => (a.id < b.id ? -1 : 1));
+      return { tag: N.tag, geruecht: N.geruecht.slice(), weitersagen: N.weitersagen.filter(x => N.pers.has(x[0])).map(x => x.slice()), personen };
+    }
+    _sl_fund() { const Fd = this.T.Fd; if (!Fd) return null; return { offen: [...Fd.offen.entries()].map(([id, S]) => [id, JSON.parse(JSON.stringify(S))]).sort(schl) }; }
+    _sl_kleinkram() { const Kk = this.T.Kk; if (!Kk) return null; return { tag: Kk.tag, stellen: Kk.stellen.map(q => [q.id, q.n]) }; }
+    _sl_ware() { const Wa = this.T.Wa; if (!Wa) return null; const P = this._fest(); return { gefragt: [...Wa.gefragt.entries()].filter(([k]) => P.has(k)).sort(schl) }; }
+    _sl_flohmarkt() {
+      const Fm = this.T.Fm; if (!Fm) return null;
+      // Händler gelten nur am eigenen Tag (danach legt der Kern sie neu an) – ein Stand vom Vortag wird nicht gespeichert
+      if (Fm.H_tag !== this._heute()) return { tag: null, H: [] };
+      return { tag: Fm.H_tag, H: [...Fm.H.entries()].map(([id, h]) => [id, h.abgelehnt, h.waren.map(s => [s.preis_pf, !!s.weg])]).sort(schl) };
+    }
+    // ----- prüfen (ohne Seitenwirkung) -----
+    _sg_geld(d) {
+      const G = this.T.G; if (!G || !d || !Array.isArray(d.toepfe) || !(d.monat === null || Number.isInteger(d.monat))) return false;
+      // genau die Töpfe der Stadt in dieser Welt (alle entstehen beim Bau, Bauzettel Annahme 1), keiner doppelt, keiner des Spielers
+      const soll = new Set(); for (const t of G.toepfe()) if (t.besitzer !== 'spieler') soll.add(t.id);
+      if (d.toepfe.length !== soll.size) return false; const da = new Set();
+      for (const x of d.toepfe) { if (!Array.isArray(x) || x.length !== 3 || !soll.has(x[0]) || da.has(x[0]) || !ganz(x[1]) || !ganz(x[2])) return false; if (G.stand(x[0]).art === 'konto' && x[2]) return false; da.add(x[0]); }
+      return true;
+    }
+    _sg_wirtschaft(d, S) {
+      const W = this.T.Wi; if (!W || !d || !Array.isArray(d.laeden) || !Array.isArray(d.haeuser) || !Array.isArray(d.benannte) || !Array.isArray(d.lieferungen)) return false;
+      const mm = Math.floor(S.t / 60), heute = Math.floor(S.t / TAG), mon = Math.floor(heute / W.T.monat_tage);
+      if (!(d.minute === null || (Number.isInteger(d.minute) && d.minute <= mm)) || !(Number.isInteger(d.monat) && d.monat >= 0 && d.monat <= mon) || !(zahl(d.poolAnteil) && d.poolAnteil >= 0 && d.poolAnteil <= 1)) return false;
+      const LL = [...W.laeden.values()]; if (d.laeden.length !== LL.length) return false;
+      const BB = W.benannte; if (d.benannte.length !== BB.length) return false;
+      const arbeit = new Map(); for (let i = 0; i < BB.length; i++) { const b = d.benannte[i]; if (!b || b.id !== BB[i].id || !(b.arbeit === null || W.laeden.has(b.arbeit)) || !ganzab(b.mon, 0) || b.mon > mon || !ganz(b.monate)) return false; arbeit.set(b.id, b.arbeit); }
+      const gesehen = new Set();
+      for (let i = 0; i < LL.length; i++) {
+        const l = d.laeden[i], L = LL[i]; if (!l || l.id !== L.id || !(l.auf === 0 || l.auf === 1) || (l.auf === 1 && !L.auf)) return false;
+        for (const k of ['ap', 'miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;
+        if (!ganzab(l.tag, -1) || l.tag > heute || !ganzab(l.mon, 0) || l.mon > mon || !l.z) return false;
+        for (const k of ['tage', 'monate', 'umsatz_pf', 'verpasst_pf', 'not']) if (!ganz(l.z[k])) return false;
+        if (!Array.isArray(l.ware) || l.ware.length !== L.ware.length) return false;
+        for (const x of l.ware) { if (!x || !(zahl(x.absatz) && x.absatz >= 0)) return false; for (const k of ['bestand', 'soll', 'verkauft', 'bestellt', 'heute']) if (!ganz(x[k])) return false; }
+        // Angestellte: jeder Benannte höchstens in einem Laden, und sein Arbeitsplatz ist genau dieser Laden
+        if (!Array.isArray(l.benannte)) return false; for (const id of l.benannte) { if (!arbeit.has(id) || gesehen.has(id) || arbeit.get(id) !== L.id) return false; gesehen.add(id); }
+      }
+      for (const [id, a] of arbeit) if (a !== null && !gesehen.has(id)) return false;
+      const HH = W.haeuser; if (d.haeuser.length !== HH.length) return false;
+      for (let i = 0; i < HH.length; i++) { const h = d.haeuser[i]; if (!Array.isArray(h) || h.length !== 5 || h[0] !== HH[i].id || !ganzab(h[1], -1) || h[1] > heute || !ganzab(h[2], 0) || h[2] > mon || !ganz(h[3]) || !ganz(h[4])) return false; }
+      let vor = -Infinity; for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4 || !Number.isInteger(e[0]) || e[0] < vor || !W.laeden.has(e[1]) || !(ganz(e[2]) && e[2] < W.laeden.get(e[1]).ware.length) || !(ganz(e[3]) && e[3] > 0)) return false; vor = e[0]; }
+      return true;
+    }
+    _sg_betriebe(d, S) {
+      const Be = this.T.Be; if (!Be || !d || !Array.isArray(d.S) || !(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      const SS = [...Be.S.values()]; if (d.S.length !== SS.length) return false;
+      const ben = this.T.Wi ? new Set(this.T.Wi.benannte.map(B => B.id)) : new Set(), mm = Math.floor(S.t / 60), heute = Math.floor(S.t / TAG);
+      for (let i = 0; i < SS.length; i++) {
+        const x = d.S[i], s = SS[i]; if (!x || x.id !== s.id || !(x.stand === 'offen' || x.stand === 'leer')) return false;
+        if (!ganz(x.not_tage) || !ganzab(x.leer_seit, -1) || x.leer_seit > heute || !ganz(x.pleiten) || !ganzab(x.vorsichtig_bis, -1) || !ganzab(x.ueberfall_mm, -1) || x.ueberfall_mm > mm || !ganz(x.u_vor) || !ganz(x.u_basis) || !ganz(x.t_basis)) return false;
+        // leer heißt: ein handelnder Laden nach einer Pleite (mit dem Zustand davor); offen hat keinen
+        if (x.stand === 'leer' && (!s.handel || !x.orig || x.leer_seit < 0 || x.pleiten < 1)) return false;
+        if (x.stand === 'offen' && x.orig !== null) return false;
+        if (x.orig) { const o = x.orig; if (!ganz(o.ap) || !ganz(o.miete_pf) || !ganz(o.fix_pf) || !Array.isArray(o.benannte) || !o.benannte.every(id => ben.has(id)) || new Set(o.benannte).size !== o.benannte.length) return false; }
+      }
+      return true;
+    }
+    _sg_leute(d, S) {
+      const N = this.T.N2; if (!N || !d || !Array.isArray(d.geruecht) || !Array.isArray(d.weitersagen) || !Array.isArray(d.personen)) return false;
+      if (!(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      const gmax = N.R.geruecht.max, egr = N.R.erinnerung.grenze;
+      if (d.geruecht.length !== N.geruecht.length || !d.geruecht.every(g => zahl(g) && g >= 0 && g <= gmax)) return false;
+      if (!d.weitersagen.every(x => Array.isArray(x) && x.length === 3 && N.pers.has(x[0]) && zahl(x[1]) && typeof x[2] === 'string')) return false;
+      const ids = new Set();
+      for (const r of d.personen) {
+        if (!r || !N.pers.has(r.id) || ids.has(r.id)) return false; ids.add(r.id);
+        if (!(zahl(r.mag) && Math.abs(r.mag) <= egr) || !zeit(r.t_mag, S.t) || typeof r.kennt !== 'boolean' || typeof r.hoerensagen !== 'boolean' || !zahl(r.schweigt_bis) || !Number.isInteger(r.gruss_tag) || !zahl(r.leer_bis)) return false;
+        if (!(r.letzter === null || (r.letzter && typeof r.letzter.art === 'string' && zeit(r.letzter.t, S.t) && Number.isInteger(r.letzter.viertel)))) return false;
+        if (!Array.isArray(r.bezeugt) || !r.bezeugt.every(b => b && typeof b.art === 'string' && zeit(b.t, S.t))) return false;
+        if (!(r.profil === null || (typeof r.profil === 'object' && !Array.isArray(r.profil)))) return false;
+      }
+      return true;
+    }
+    _sg_fund(d, S) {
+      const Fd = this.T.Fd; if (!Fd || !d || !Array.isArray(d.offen)) return false;
+      const ids = new Set([...Fd.tonnen, ...Fd.container].map(x => x.id)), da = new Set();
+      // Sperrmüll: Kennung „S<Haus>_<Tag>“ an einem bekannten Haus (der Kern legt die Liste aus der Saat neu an und räumt Fremdes ab)
+      const sperr = id => { const m = /^S(.+)_(-?\d+)$/.exec(id); return !!m && Fd.tuer_haus.has(m[1]); };
+      for (const x of d.offen) {
+        if (!Array.isArray(x) || x.length !== 2 || typeof x[0] !== 'string' || da.has(x[0]) || !(ids.has(x[0]) || sperr(x[0]))) return false; da.add(x[0]);
+        const o = x[1]; if (!o || !Number.isInteger(o.tag) || !zeit(o.seit, S.t) || !ganz(o.pf) || !Array.isArray(o.rest)) return false;
+        if (!o.rest.every(s => s && (s.art === 'kram' || s.art === 'tontraeger') && ganz(s.wert_pf))) return false;
+      }
+      return true;
+    }
+    _sg_kleinkram(d, S) {
+      const Kk = this.T.Kk; if (!Kk || !d || !Array.isArray(d.stellen) || d.stellen.length !== Kk.stellen.length || !(d.tag === null || (Number.isInteger(d.tag) && d.tag <= Math.floor(S.t / TAG)))) return false;
+      return d.stellen.every((x, i) => Array.isArray(x) && x.length === 2 && x[0] === Kk.stellen[i].id && ganz(x[1]) && x[1] <= Kk.R.liegen_max);
+    }
+    _sg_ware(d, S) {
+      const Wa = this.T.Wa; if (!Wa || !d || !Array.isArray(d.gefragt)) return false; const P = this._fest(), da = new Set();
+      for (const x of d.gefragt) { if (!Array.isArray(x) || x.length !== 2 || !P.has(x[0]) || da.has(x[0]) || !Number.isInteger(x[1]) || x[1] > Math.floor(S.t / TAG)) return false; da.add(x[0]); }
+      return true;
+    }
+    // das Angebot eines Stands an einem Tag, wie der Kern es anlegt (ohne Seitenwirkung: die Händler des Kerns werden davor gesichert und danach zurückgestellt)
+    _fm_neu(p, tag) { const Fm = this.T.Fm, H0 = Fm.H, t0 = Fm.H_tag; try { Fm.H = new Map(); Fm.H_tag = tag; return Fm._haendler(p, tag); } finally { Fm.H = H0; Fm.H_tag = t0; } }
+    _sg_flohmarkt(d, S) {
+      const Fm = this.T.Fm; if (!Fm || !d || !Array.isArray(d.H)) return false;
+      if (d.tag === null) return d.H.length === 0;
+      if (d.tag !== Math.floor(S.t / TAG)) return false; const da = new Set();
+      for (const x of d.H) {
+        if (!Array.isArray(x) || x.length !== 3 || !Fm.platz.has(x[0]) || da.has(x[0]) || !ganz(x[1]) || !Array.isArray(x[2])) return false; da.add(x[0]);
+        const h = this._fm_neu(Fm.platz.get(x[0]), d.tag); if (x[2].length !== h.waren.length) return false;
+        for (let i = 0; i < x[2].length; i++) { const w = x[2][i], s = h.waren[i]; if (!Array.isArray(w) || w.length !== 2 || !ganz(w[0]) || w[0] < s.unter_pf || w[0] > s.preis_pf || typeof w[1] !== 'boolean') return false; }
+      }
+      return true;
+    }
+    // quer über die Teile: Öffnungszeiten passen zum Stand des Betriebs; ein eigener Betrieb ist nicht leer
+    _sg_quer(Z, S) {
+      const W = this.T.Wi, Be = this.T.Be;
+      if (Z.wirtschaft) for (let i = 0; i < Z.wirtschaft.laeden.length; i++) {
+        const l = Z.wirtschaft.laeden[i], L = W.laeden.get(l.id), b = Z.betriebe ? Z.betriebe.S.find(x => x.id === l.id) : null;
+        const soll = L.auf && !(b && b.stand === 'leer') ? 1 : 0; if (l.auf !== soll) return false;
+      }
+      if (Z.betriebe && S.teile.betriebe) for (const id of S.teile.betriebe.eigen) { const b = Z.betriebe.S.find(x => x.id === id); if (!b || b.stand !== 'offen') return false; }
+      return !!Be || !Z.betriebe;
+    }
+    // ----- schreiben -----
+    _ss_geld(d) {
+      const G = this.T.G;
+      for (const [id, s, w] of d.toepfe) { const t = G.stand(id);
+        if (t.s > s) G.vernichte(id, t.s - s, 'entwickler', { wie: 'nur_sauber' });
+        if (t.w > w) G.vernichte(id, t.w - w, 'entwickler', { wie: 'nur_schwarz' });
+        if (s > t.s) G.schoepfe(id, s - t.s, 's', 'start');
+        if (w > t.w) G.schoepfe(id, w - t.w, 'w', 'start'); }
+      G.monat = d.monat;
+    }
+    _ss_wirtschaft(d, S, auf0) {
+      const W = this.T.Wi, BB = new Map(W.benannte.map(B => [B.id, B]));
+      W.minute = d.minute; W.monat = d.monat; W.poolAnteil = d.poolAnteil;
+      W.lieferungen = d.lieferungen.map(e => ({ mm: e[0], L: W.laeden.get(e[1]), i: e[2], menge: e[3] }));
+      for (const l of d.laeden) { const L = W.laeden.get(l.id);
+        L.auf = l.auf ? auf0.get(l.id) : null; L.ap = l.ap; L.miete_pf = l.miete_pf; L.fix_pf = l.fix_pf; L.nachfrage = l.nachfrage; L.tag = l.tag; L.mon = l.mon; Object.assign(L.z, l.z);
+        l.ware.forEach((x, i) => Object.assign(L.ware[i], x)); L.benannte = l.benannte.map(id => BB.get(id)); }
+      d.haeuser.forEach((h, i) => { const H_ = W.haeuser[i]; H_.tag = h[1]; H_.mon = h[2]; H_.z.tage = h[3]; H_.z.monate = h[4]; });
+      for (const b of d.benannte) { const B = BB.get(b.id); B.arbeit = b.arbeit ? W.laeden.get(b.arbeit) : null; B.mon = b.mon; B.z.monate = b.monate; }
+    }
+    _ss_betriebe(d, S, auf0) {
+      const Be = this.T.Be, BB = this.T.Wi ? new Map(this.T.Wi.benannte.map(B => [B.id, B])) : new Map(); Be.tag = d.tag;
+      for (const x of d.S) { const s = Be.S.get(x.id);
+        for (const k of ['stand', 'not_tage', 'leer_seit', 'pleiten', 'vorsichtig_bis', 'ueberfall_mm', 'u_vor', 'u_basis', 't_basis']) s[k] = x[k];
+        s.orig = x.orig ? { auf: auf0.get(x.id) || null, ap: x.orig.ap, miete_pf: x.orig.miete_pf, fix_pf: x.orig.fix_pf, benannte: x.orig.benannte.map(id => BB.get(id)) } : null; }
+    }
+    _ss_leute(d) {
+      const N = this.T.N2; N.tag = d.tag; d.geruecht.forEach((g, i) => { N.geruecht[i] = g; }); N.weitersagen = d.weitersagen.map(x => x.slice());
+      const c = o => JSON.parse(JSON.stringify(o));
+      for (const p of d.personen) { const r = N.rec(p.id); r.mag = p.mag; r.t_mag = p.t_mag; r.letzter = c(p.letzter); r.kennt = p.kennt; r.hoerensagen = p.hoerensagen; r.schweigt_bis = p.schweigt_bis;
+        r.gruss_tag = p.gruss_tag; r.bezeugt = c(p.bezeugt); r.leer_bis = p.leer_bis; r.profil = c(p.profil); }
+    }
+    _ss_fund(d) { this.T.Fd.offen = new Map(d.offen.map(([id, o]) => [id, JSON.parse(JSON.stringify(o))])); }
+    _ss_kleinkram(d) { const Kk = this.T.Kk; Kk.tag = d.tag; d.stellen.forEach((x, i) => { Kk.stellen[i].n = x[1]; }); }
+    _ss_ware(d) { const Wa = this.T.Wa; for (const [k, t] of d.gefragt) Wa.gefragt.set(k, t); }
+    _ss_flohmarkt(d) {
+      const Fm = this.T.Fm; if (d.tag === null) return;
+      Fm.H_tag = d.tag; Fm.H = new Map();
+      for (const [id, abg, ws] of d.H) { const h = this._fm_neu(Fm.platz.get(id), d.tag); h.abgelehnt = abg; ws.forEach((w, i) => { h.waren[i].preis_pf = w[0]; h.waren[i].weg = w[1]; }); Fm.H.set(id, h); }
+    }
   }
-  const SP = { Spielstand, FASSUNG, TEILE, REGELN, siegel };
+  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel };
   if (typeof module !== 'undefined' && module.exports) module.exports = SP; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Spielstand3: SP });
 })(typeof window !== 'undefined' ? window : globalThis);
