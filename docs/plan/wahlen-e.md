@@ -1,0 +1,23 @@
+# Wahlen Spur E (Innenräume) – entschieden nach Vorschlag, 29.–30.11., kippbar
+
+Niemand hat zugeschaut; jede Wahl ist einzeln kippbar. Grund und Quelle je Punkt. Auftrag 2026-11-29-2319-ausbau-e, Bauzettel `bauzettel-innen-ab.md`.
+
+| Nr | Wahl | Grund | Quelle |
+|---|---|---|---|
+| W1 | Motor-Datei `tools/welt_motor.html` **nicht** geändert; die Probe setzt sechs Haken per Textersatz (`tools/karte3/innen_probe.py`, je genau einmal) und umwickelt `bodenY`, `blockiert`, `einAus`, `sprung`, `schritt`, `zeichne` in `tools/karte3/innen_motor.js` | `test/k3-gesamt.cjs` (G10) und `test/k3-taxi.cjs` (P10) vergleichen `welt_motor.html` mit einem alten Stand – eine Änderung der Datei hätte fremde Prüfungen rot gemacht; so bleibt die Ausgabe ohne Schalter sicher byte-gleich | Auftrag (Grenzen), ausbau-1127.md Regel 3–4 |
+| W2 | Motor-Teil als `tools/karte3/innen_motor.js` (nicht `.py`) | Der Auftrag nennt `tools/karte3/innen_*.py`; JavaScript in einer Python-Zeichenkette wäre schlecht prüfbar; der Name folgt `geld_probe.js` usw. | Auftrag, frühere Proben |
+| W3 | Kesselhaus innen = Anbau vorn (Vorraum) + Halle + Flügel + Anbau links als **ein** Raum; Kopfbau bleibt zu | Halle allein ist 14,5 × 13 m – zu klein für Empore, Maschine, Lagerplatz und Wohnbereich; Architektur nennt „etwa 30 × 20 m“ | architektur.md 5, sonderbauten.py |
+| W4 | Laden-Vorlage auf **L119 Juwelier** (Haus G1918, Erdgeschoss 8,2 × 13,3 m) | klassisches Überfall- und Heist-Ziel (Vitrinen), kein Laden ohne Tresor (Spur A), Größe passt zur Vorlage 8 × 12 m | erfahrungen.md 12, Spur A A12b |
+| W5 | Schnitt-Raum an eigenem Ort **400 m über der Tür**, dunkler Grund darunter (Kacheln 50 m) | wie San Andreas „eigene Welt“; über derselben Stelle laufen Verkehr und Leute um den Spieler weiter; der Boden des Raums kann nie mit dem Gelände verwechselt werden | re3-studie.md 18, R35 |
+| W6 | Treppe 6 m auf 10 m (31°), 1,4 m breit, ein Lauf ohne Podest, Wangen geschlossen, Unterseite zu | übliche Treppen in Gewerbebauten 30–35°; Breite für Figur + Abstand (1,16 m nötig) | eigene Wahl im üblichen Rahmen |
+| W7 | Wand, Treppenwange und hohe Körper (ab 1,6 m) halten die Figur 0,2 m weiter weg als ihr Radius (0,58 statt 0,38 m); Kamera drinnen 0,5 m von Wänden | sonst ragt die Nahebene der Brustsicht (bis 0,54 m) in die Wand – Blick durch Wände | Messung I6 |
+| W8 | Schnitthöhe von oben und isometrisch = **Fußhöhe + 2,6 m**; Dach der Hülle, Aufsätze und Nachbarteile (Turm, Schornstein, Kopfbau, Außentreppe) werden drinnen mit demselben Schnitt gezeichnet | „Ausblenden nur über dem Spieler“; Turm und Kopfbau verdeckten isometrisch die Halle (zweiter Prüfer 2.4) | Auftrag, ideen.md |
+| W9 | Isometrische Sicht als **Sicht 5** (Taste 5, Knopf), gerade Projektion, Neigung 35,26°, Q/E und Maus drehen, Mausrad = Ausschnitt; nur zu Fuß; beim Türdurchgang dreht sie nicht | ideen.md: Draufsicht ohne Fluchtpunkt, Vorbild Project Zomboid; Tasten 1–4 waren belegt | ideen.md, entscheidungen 18.11. |
+| W10 | Blende 0,3 s ab, 0,3 s auf; Tür löst bis 0,9 m aus, erst nach 1,3 m wieder scharf; im Auto nie | „kurzes Abblenden an der Tür“; scharf-Abstand verhindert Hin-und-her | Auftrag |
+| W11 | Empore 6 m über dem Hallenboden (Höhe des mittleren Podests der Außentreppe), 2 m breit umlaufend, Geländer 1 m | spätere Tür zur Außentreppe möglich; „man kann oben laufen“ | entscheidungen 11.11., 22:53; sonderbauten.py |
+| W12 | Wohnbereich in der **Ecke links hinten** (6 × 6,5 m) an der Gartenwand mit zwei Fenstern (2 × 2,5 m) | der Garten liegt links hinten (Werkstatt, Ort „im Garten“); „in einer Ecke der Empore“ (zweiter Prüfer 1.5, 3.3) | architektur.md 5, sonderbauten.py |
+| W13 | Tor zur Halle 4 × 4 m in einer Wand zwischen Vorraum und Halle; zwei Stützen je Seite (0,5 m) und ein Unterzug rechts, wo die Hallenwände zum Flügel und Anbau offen sind | Tragwerk statt offener Wände (zweiter Prüfer 1.3) | eigene Wahl |
+| W14 | Wanddicke Kesselhaus 0,5 m, Laden 0,2 m | Mauerwerk 1920er ab etwa 0,5 m (zweiter Prüfer 1.7); Laden ist ein Raum an eigenem Ort | zweiter Prüfer |
+| W15 | Laden-Tür in der Mitte der Front, Schaufenster links und rechts | so liegt der Raum auf dem Grundriss des Hauses (vorher 1,9 m darüber hinaus) | zweiter Prüfer 1.6 |
+| W16 | Stellflächen „auf“, „in“, „unter“ einem Möbel (Kasse in der Kasse, Auslage auf der Vitrine, stiller Alarm unter dem Tresen) | Daten für Überfall und Heist (Spur A, C), kein Design | Auftrag |
+| W17 | Außentreppe zur Wohnung, Fensterwand des Flügels unten, Fensterblick: **nicht gebaut**, Frage an den Projektinhaber | Außentreppe ist draußen nicht begehbar; Fenster im Flügel lägen hinter Podesten und Schornstein | Schlussstand |

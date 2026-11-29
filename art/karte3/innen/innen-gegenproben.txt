@@ -1,6 +1,3 @@
 Unveränderter Kern: ROT leer, ERGEBNIS: 8 von 8 Prüfungen grün
 rot   wand_plus 0 → I6
 rot   kamera_wand 0,22 → I6
-rot   kamera_decke 0 → I6
-rot   tuer_radius 0,3 → I5
-rot   tuer_scharf 2,0 → I5

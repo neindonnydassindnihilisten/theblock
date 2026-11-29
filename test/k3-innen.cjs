@@ -219,7 +219,7 @@ function laufHin(W, r, mit) {      // läuft von 3 m vor der Tür hinein und wie
       const W7 = neu(); W7.schritt(SOLL.dt, st); W7.abbrechen(); for (let i = 0; i < 30; i++) { const a = W7.schritt(SOLL.dt, Object.assign({}, st, { x: st.x + t.n[0] * 3, z: st.z + t.n[1] * 3 })); if (a && a.setze) setz++; } if (setz) f.push('abbrechen() setzt trotzdem'); }
     if (gesetzt < 0 || Math.abs(gesetzt - SOLL.blende_ab_s) > 2 * SOLL.dt) f.push('Blende setzt nach ' + gesetzt.toFixed(3) + ' s statt ' + SOLL.blende_ab_s);
     if (frei < 0 || frei > SOLL.blende_max_s) f.push('Blende frei nach ' + frei.toFixed(3) + ' s');
-    const W3 = neu(); for (let i = 0; i < 60; i++) { const a = W3.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: true }); if (a && a.setze) { f.push('im Auto durch die Ladentür'); break; } } }
+    const W3 = neu(); for (let i = 0; i < 60; i++) { const a = W3.schritt(SOLL.dt, { x: t.x + t.n[0] * .6, z: t.z + t.n[1] * .6, y: t.aussen.y, blick: 0, auto: true }); if ((a && a.setze) || W3.zustand().blende > 0) { f.push('im Auto durch die Ladentür (oder Blende)'); break; } } }
   pruef(PRUEF[4], !f.length, f.length ? f : ['Kesselhaus nahtlos hinein und hinaus, Laden mit Blende (setzt nach ' + SOLL.blende_ab_s + ' s), drinnen hinter der Tür mit Blick in den Raum, draußen ' + SOLL.tuer_aussen_m + ' m vor der richtigen Tür mit Blick nach draußen; je ' + SOLL.wiederholungen + '× gleich; Ereignisse je einmal; im Auto kein Schnitt']);
 }
 
@@ -324,7 +324,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     if (!st || st.raum !== LA.id) f.push('Speichern drinnen kennt den Raum nicht');
     if (!a || Math.hypot(a.x - t.innen.x, a.z - t.innen.z) > .01 || Math.abs(a.y - t.innen.y) > .01) f.push('Laden setzt nicht an denselben Platz');
     else { W2.schritt(SOLL.dt, { x: a.x, z: a.z, y: a.y, blick: a.blick, auto: false }); if (!W2.spielerDrinnen() || W2.raum() !== LA.id) f.push('nach dem Laden nicht drinnen'); }
-    if (!st || Math.abs(st.blick - 1) > 1e-9) f.push('Speichern ohne Blick');
+    if (!st || !(Math.abs(st.blick - 1) < 1e-9)) f.push('Speichern ohne Blick');
     const tr = LA.koerper.find(k => k.name === '[Tresen]'), [tx_, tz_] = mitte(tr.p);
     for (const [nm, q] of [['im Tresen', { v: 1, raum: LA.id, x: tx_, z: tz_, y: LA.y0, blick: 0 }], ['in der Luft', { v: 1, raum: LA.id, x: t.innen.x, z: t.innen.z, y: LA.y0 + 5, blick: 0 }]]) { const a3 = W2.laden(q); if (!a3 || Math.hypot(a3.x - t.aussen.x, a3.z - t.aussen.z) > .01) f.push('Stand ' + nm + ' wird angenommen'); }
     const kaputt = W2.laden({ v: 1, raum: LA.id, x: 0, z: 0, y: 0, blick: 0 }); if (!kaputt || Math.hypot(kaputt.x - t.aussen.x, kaputt.z - t.aussen.z) > .01) f.push('kaputter Stand landet nicht vor der Tür');
