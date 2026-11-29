@@ -28,7 +28,8 @@ const SOLL = {
 };
 const WN = Object.keys(SOLL.waffen), RD = SOLL.runden_je_s, rd = s => Math.round(s * RD);
 const erg = [], MESS = [];
-function pruef(name, f, beleg) { const ok = !f.length; erg.push({ name, ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg + (ok ? '' : ' · FEHLER: ' + f.slice(0, 6).join(' | ') + (f.length > 6 ? ' … (' + f.length + ')' : ''))); }
+// Gegenprobe (--mutation): die erste rote Prüfung genügt (Fassung 2, 29.11.2026 – der volle Lauf dauerte über zwei Stunden); der unveränderte Kern läuft immer ganz
+function pruef(name, f, beleg) { const ok = !f.length; erg.push({ name, ok }); if (MUT && !ok) { console.log('ROT: ' + name.split(' ')[0]); console.log('ERGEBNIS: ' + erg.filter(e => e.ok).length + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); } log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg + (ok ? '' : ' · FEHLER: ' + f.slice(0, 6).join(' | ') + (f.length > 6 ? ' … (' + f.length + ')' : ''))); }
 // eine Prüfung, die an einem falschen Kern abbricht, ist rot (und die übrigen laufen weiter)
 function versuch(i, fn) { try { fn(); } catch (e) { pruef(PRUEF[i], ['ABBRUCH ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' ').replace(/\s+/g, ' ').slice(0, 240)], 'abgebrochen'); } }
 log('=== Prüfung Nahkampf (test/k3-nahkampf.cjs) ===');

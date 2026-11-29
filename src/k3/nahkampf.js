@@ -11,6 +11,8 @@
 // bleiben am Ort (ganze Lage festgehalten, nicht nur das Tempo), Gegner rückt bis zur Entfernung des Treffers nach und lässt ab, wenn der Spieler weggeht, niemand wehrt sich
 // auf der Fahrbahn, schwer Verletzte werden nach einer Frist abgeholt und sind als Benannte einige Tage nicht unterwegs, Liegende reden nicht (NPC II), Börsen nicht durch Wände,
 // eigene Topf-Nummern, vollständiger Zustand für den Gleichlauf.
+// Schnittstelle für Paket C3 Schusswaffen (src/k3/schuss.js, Bauzettel docs/plan/bauzettel-schusswaffen-ab.md): verletze() – das Leben der Leute bleibt hier (eine Wahrheit);
+// wer angeschossen wird, flieht; Leben 0 durch einen Schuss: tot (liegt, wird abgeholt, ein toter Benannter ist nie mehr unterwegs); Rückrufe hand_fern / lege_fern_weg für die eine Hand.
 (function (wurzel) {
   'use strict';
   const TAG = 86400;
@@ -32,7 +34,7 @@
     ereignis_m: 30, ereignis_s: 60,
     gehtempo: 1.3, flucht_schwere: 2
   };
-  const WAFFEN = Object.keys(REGELN.waffen), LAGEN = ['steht', 'boden', 'umgehauen', 'schwer'], HALTUNGEN = [null, 'wehrt', 'flieht'];
+  const WAFFEN = Object.keys(REGELN.waffen), LAGEN = ['steht', 'boden', 'umgehauen', 'schwer', 'tot'], HALTUNGEN = [null, 'wehrt', 'flieht'];
 
   class Nahkampf {
     constructor(o = {}) {
@@ -40,12 +42,13 @@
       this.F = o.fuss; this.N = o.npc; if (!this.F || !this.N) throw new Error('Nahkampf braucht die Läufer (fuss) und NPC I (npc)');
       this.N2 = o.npc2 || null; this.G = o.geld || null; this.L = o.leben || null;
       this.inventar = o.inventar || (() => null); this.im_auto = o.im_auto || (() => false);
+      this.hand_fern = o.hand_fern || (() => null); this.lege_fern_weg = o.lege_fern_weg || (() => {});   // eine Hand mit dem Kern Schusswaffen (C3)
       this.welt = null; this.echt = 0; this.waffe = 'faust'; this.frei_ab = 0;
       this.k = new Map();              // Läufer-Nummer → Stand im Kampf (Leben, Lage, Haltung)
       this.b = [];                     // Geldbörsen, die am Boden liegen
       this.nb = 0;                     // laufende Nummer der Börsen-Töpfe (nie wieder vergeben)
       this.versorgt = new Map();       // Benannte (NPC II), die schwer verletzt abgeholt wurden → bis wann (Spielzeit) sie nicht unterwegs sind
-      this.z = { schlaege: 0, treffer: 0, luft: 0, abgewiesen: 0, umgehauen: 0, schwer: 0, abgeholt: 0, boersen: 0, aufgehoben: 0, zurueck: 0, gegner_schlaege: 0, wehrt: 0, flieht: 0 };
+      this.z = { schlaege: 0, treffer: 0, luft: 0, abgewiesen: 0, umgehauen: 0, schwer: 0, tot: 0, abgeholt: 0, boersen: 0, aufgehoben: 0, zurueck: 0, gegner_schlaege: 0, wehrt: 0, flieht: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     nein(grund) { this.z.abgewiesen++; return { ok: false, grund }; }
@@ -64,7 +67,7 @@
     waehle(w) {
       if (!this.kennt(w)) return this.nein('unbekannt');
       if (!this.besitzt(w)) return this.nein('nicht_im_besitz');
-      this.waffe = w; return { ok: true, waffe: w };
+      this.waffe = w; this.lege_fern_weg(); return { ok: true, waffe: w };
     }
     // warum der Spieler gerade weder schlagen noch aufheben kann: gesperrt laut Leben (Krankenhaus, Gewahrsam, drinnen, Fahrgast), im Auto, im Liegen nach einem Sturz
     darf() { const g = this.L ? this.L.gesperrt() : null; if (g) return g; if (this.im_auto()) return 'im_auto'; if (this.L && this.L.liegt()) return 'liegt'; return null; }
@@ -72,7 +75,7 @@
     ziel(w = this.hand()) {
       const s = this.welt.spieler, reich = this.R.waffen[w].reich_m, gr = this.R.blick_grad * Math.PI / 180; let b = null, bd = Infinity;
       for (const m of this.F.leute) {
-        const S = this.k.get(m.nr); if (S && (S.lage === 'umgehauen' || S.lage === 'schwer')) continue;
+        const S = this.k.get(m.nr); if (S && (S.lage === 'umgehauen' || S.lage === 'schwer' || S.lage === 'tot')) continue;
         const q = this.F.lage(m), dx = q.x - s.x, dy = q.y - s.y, d = Math.hypot(dx, dy); if (d > reich + 1e-9 || d >= bd) continue;
         if (d > 1e-6) { let a = Math.atan2(dy, dx) - s.blick; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) > gr + 1e-9) continue; }
         if (!this.N.frei(s.x, s.y, q.x, q.y)) continue;
@@ -83,6 +86,7 @@
     // ---------- Schlag ----------
     schlag() {
       const g = this.darf(); if (g) return this.nein(g);
+      if (this.hand_fern()) return this.nein('schusswaffe');
       if (this.echt < this.frei_ab - 1e-9) return this.nein('takt');
       const w = this.hand(), W = this.R.waffen[w];
       this.frei_ab = this.echt + W.takt_s; this.z.schlaege++;
@@ -106,14 +110,16 @@
         // ein Halt von NPC II (Plaudern, Ansprechen) endet mit dem ersten Treffer – auch für den, der sich wehrt (der Partner hört dann von selbst auf)
         const h = this.halt_von(m); if (h) { h.v0 = S.v0; this.N2.lass_halt(m); }
         // der Geschlagene wird eine Person mit Gedächtnis (NPC II), und er entscheidet einmal: wehren oder fliehen (Angst gegen Jähzorn; Alte fliehen)
-        if (this.N2) { const r = this.N2.befoerdere(m, 'geschlagen'); if (r) { S.id = r.id; this.N2.vorfall(r, 'geschlagen', R.erinnerung, this.N2.viertel_von(q.x, q.y), true); } }
+        const grund = W.art === 'schuss' ? 'angeschossen' : 'geschlagen';
+        if (this.N2) { const r = this.N2.befoerdere(m, grund); if (r) { S.id = r.id; this.N2.vorfall(r, grund, R.erinnerung, this.N2.viertel_von(q.x, q.y), true); } }
+        // angeschossen: Flucht (Fäuste gegen Schusswaffe, re3-studie.md 7.2); sonst Angst gegen Jähzorn
         const p = this.N.profil(m), summe = p.jaehzorn + p.angst;
-        S.haltung = p.alter !== 'alt' && summe > 0 && this.zufall.zahl() < p.jaehzorn / summe ? 'wehrt' : 'flieht';
+        S.haltung = W.art !== 'schuss' && p.alter !== 'alt' && summe > 0 && this.zufall.zahl() < p.jaehzorn / summe ? 'wehrt' : 'flieht';
         this.z[S.haltung]++;
       }
       // auf der Fahrbahn wehrt sich niemand: wer dort getroffen wird, flieht
-      if (S.haltung === 'wehrt' && this.fahrbahn(m)) { S.haltung = 'flieht'; S.aktiv_bis = 0; }
-      this.melde('nahkampf_treffer', q, { opfer: m.nr, waffe: w, schaden: n, leben: S.leben });
+      if (S.haltung === 'wehrt' && (this.fahrbahn(m) || W.art === 'schuss')) { S.haltung = 'flieht'; S.aktiv_bis = 0; }
+      this.melde(W.art === 'schuss' ? 'schuss_treffer' : 'nahkampf_treffer', q, { opfer: m.nr, waffe: w, schaden: n, leben: S.leben });
       let boerse = 0, boden = false;
       if (S.leben <= 0) boerse = this.umhauen(m, S, q, w, W, t);
       else {
@@ -128,8 +134,10 @@
     // Leben 0: mit Schlagwaffe umgehauen (steht nach ko_s wieder auf), mit Stichwaffe schwer verletzt (bleibt liegen, bis er nach abholen_s abgeholt wird oder aus der Blase fällt)
     umhauen(m, S, q, w, W, t) {
       S.leben = 0; S.aktiv_bis = 0;
-      if (W.art === 'stich') { S.lage = 'schwer'; S.bis = this.echt + this.R.abholen_s; this.z.schwer++; } else { S.lage = 'umgehauen'; S.bis = this.echt + this.R.ko_s; this.z.umgehauen++; }
-      this.melde('nahkampf_umgehauen', q, { opfer: m.nr, schwer: S.lage === 'schwer', waffe: w });
+      if (W.art === 'schuss') { S.lage = 'tot'; S.bis = this.echt + this.R.abholen_s; this.z.tot++; }
+      else if (W.art === 'stich') { S.lage = 'schwer'; S.bis = this.echt + this.R.abholen_s; this.z.schwer++; } else { S.lage = 'umgehauen'; S.bis = this.echt + this.R.ko_s; this.z.umgehauen++; }
+      if (S.lage === 'tot') this.melde('person_tot', q, { opfer: m.nr, waffe: w });
+      else this.melde('nahkampf_umgehauen', q, { opfer: m.nr, schwer: S.lage === 'schwer', waffe: w });
       return this.boerse_faellt(m, S, q, t);
     }
     // ---------- Geldbörse: manchmal, Betrag nach Schicht wie beim Raub in NPC II, aus dem Topf des Haushalts in einen Topf am Boden ----------
@@ -176,7 +184,14 @@
     liegt(m) { const S = m && this.k.get(m.nr); return !!S && S.lage !== 'steht'; }
     versorgt_bis(id) { return (id && this.versorgt.get(id)) || -Infinity; }
     // ein schwer Verletzter ist weg (abgeholt oder aus der Blase): als Benannter ist er einige Spieltage nicht unterwegs (NPC II zeigt ihn nicht)
-    versorge(S) { if (S.id) this.versorgt.set(S.id, this.welt.uhr.t + this.R.versorgt_tage * TAG); }
+    versorge(S) { if (S.id) this.versorgt.set(S.id, S.lage === 'tot' ? Infinity : this.welt.uhr.t + this.R.versorgt_tage * TAG); }
+    // Treffer von außen (Schusswaffen, C3): dieselbe Regel wie ein Schlag, Art „schuss“; Liegende (umgehauen, schwer verletzt, tot) trifft man nicht
+    verletze(m, n, o = {}) {
+      if (!m || !this.F.leute.includes(m)) return this.nein('kein_opfer');
+      const S = this.k.get(m.nr); if (S && S.lage !== 'steht' && S.lage !== 'boden') return this.nein('liegt');
+      if (!(Number.isInteger(n) && n > 0)) return this.nein('betrag');
+      return this.treffer(m, this.F.lage(m), o.waffe || 'schuss', { schaden: n, art: o.art || 'schuss', stoss: false }, o.d || 0);
+    }
     // wieder gehen lassen: läuft eine Reaktion (NPC I) oder ein Halt (NPC II), setzen die das Tempo – ihr gemerktes Gehtempo wird richtiggestellt
     // (sie haben es sich vielleicht gemerkt, als der Läufer lag oder stand: Tempo 0); sonst geht er mit dem Gehtempo von vorher
     lasse(m, S) { const lauf = this.N.r.get(m.nr), h = this.halt_von(m); if (lauf) lauf.v0 = S.v0; if (h) h.v0 = S.v0; if (!lauf && !h) m.v = S.v0; }
@@ -198,9 +213,9 @@
       for (const [nr, S] of [...this.k]) {
         const m = da.get(nr);
         // der Läufer ist weg (ins Haus, aus der Blase): Eintrag endet, eine liegende Börse geht zurück
-        if (!m) { if (S.boerse) this.zurueck(S.boerse); if (S.lage === 'schwer') this.versorge(S); this.k.delete(nr); continue; }
+        if (!m) { if (S.boerse) this.zurueck(S.boerse); if (S.lage === 'schwer' || S.lage === 'tot') this.versorge(S); this.k.delete(nr); continue; }
         // schwer verletzt: nach abholen_s abgeholt (Platzhalter für den Rettungswagen) – der Läufer geht aus der Welt, die Börse zurück
-        if (S.lage === 'schwer' && this.echt >= S.bis - 1e-9) { if (S.boerse) this.zurueck(S.boerse); this.versorge(S); this.k.delete(nr); this.F.entferne(m, 'abgeholt'); this.z.abgeholt++; continue; }
+        if ((S.lage === 'schwer' || S.lage === 'tot') && this.echt >= S.bis - 1e-9) { if (S.boerse) this.zurueck(S.boerse); this.versorge(S); this.k.delete(nr); this.F.entferne(m, 'abgeholt'); this.z.abgeholt++; continue; }
         // aufstehen: nach dem Umstoßen weiter wie zuvor; nach dem Umhauen mit wenig Leben, die Börse wieder eingesteckt, und weg
         if ((S.lage === 'boden' || S.lage === 'umgehauen') && this.echt >= S.bis - 1e-9) {
           if (S.lage === 'umgehauen') { S.leben = R.auf_leben; S.haltung = 'flieht'; if (S.boerse) this.zurueck(S.boerse); }
@@ -242,7 +257,7 @@
       for (const S of this.k.values()) a.push(S.nr, id(S.id), S.leben, S.max, LAGEN.indexOf(S.lage), r3(S.bis), HALTUNGEN.indexOf(S.haltung), r3(S.aktiv_bis), r3(S.naechster), r3(S.v0), r3(S.reich), S.pose ? 1 : 0, S.boerse ? S.boerse.pf / 100 : 0);
       for (const b of this.b) a.push(parseInt(b.topf.slice(9), 10), r3(b.x), r3(b.y), b.nr, b.pf / 100, id(b.von));
       for (const [k, t] of this.versorgt) a.push(id(k), r3(t));
-      return a.concat([z.schlaege, z.treffer, z.luft, z.umgehauen, z.schwer, z.abgeholt, z.boersen, z.aufgehoben, z.zurueck, z.gegner_schlaege, z.wehrt, z.flieht]);
+      return a.concat([z.schlaege, z.treffer, z.luft, z.umgehauen, z.schwer, z.tot, z.abgeholt, z.boersen, z.aufgehoben, z.zurueck, z.gegner_schlaege, z.wehrt, z.flieht]);
     }
   }
 

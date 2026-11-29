@@ -17,7 +17,7 @@
   let meldung = '';
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
   const NAME = { faust: 'Faust', schlagring: 'Schlagring', baseball: 'Baseballschläger', messer: 'Messer', machete: 'Machete' };
-  const LAGE = { steht: 'steht', boden: 'am Boden (umgestoßen)', umgehauen: 'umgehauen (liegt)', schwer: 'schwer verletzt (liegt)' };
+  const LAGE = { steht: 'steht', boden: 'am Boden (umgestoßen)', umgehauen: 'umgehauen (liegt)', schwer: 'schwer verletzt (liegt)', tot: 'tot (liegt, Platzhalter)' };
   const GRUND = { krankenhaus: 'du liegst im Krankenhaus', gewahrsam: 'du sitzt in Gewahrsam', drin: 'du bist drinnen', fahrgast: 'du bist Fahrgast', im_auto: 'nur zu Fuß', liegt: 'du liegst noch (nach dem Sturz)',
     takt: 'noch im Schlag (Takt der Waffe)', keine_boerse: 'keine Geldbörse bis ' + R.aufheben_m + ' m', buchung: 'Buchung abgelehnt', unbekannt: 'unbekannte Waffe', hat_schon: 'hast du schon', kein_inventar: 'kein Inventar', nicht_im_besitz: 'hast du nicht' };
   // Ort und Blick des Spielers so an die Kerne geben, wie es der Motor in jedem Bild tut (verkehrSchritt): sonst gilt bis zum nächsten Bild der alte Stand
