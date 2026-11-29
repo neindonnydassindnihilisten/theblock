@@ -51,7 +51,8 @@ const menge = T => { let s = 0; for (const t of T.g.toepfe()) s += t.s + t.w; re
 const nul = o => Object.values(o).every(v => v === 0);
 const fehlerAus = f => (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : '');
 // Wohnung kaufen (sauberes Geld aufs Konto) und Bargeld für das Labor
-const kaufe = (T, X) => { T.g.schoepfe('sp:konto', X.preis_dm * 100 + 100, 's', 'entwickler'); an(T, X); const r = T.im.kaufen(X.id); weg(T); return r; };
+// Lauf 17: seit A12b (Kauf auch mit Schwarzgeld, Schwarzgeld zuerst) nähme der Kauf das Bargeld für das Labor – der Kaufpreis kommt daher als Schwarzgeld dazu, das übrige Bargeld bleibt
+const kaufe = (T, X) => { T.g.schoepfe('sp:bar', X.preis_dm * 100, 'w', 'entwickler'); an(T, X); const r = T.im.kaufen(X.id); weg(T); return r; };
 const geld = (T, dm, s = 'w') => T.g.schoepfe('sp:bar', dm * 100, s, 'entwickler');
 // eingerichtetes Labor in einer einfachen Wohnung (Spielzeit danach: Spielstand t0)
 const mit_labor = (o = {}) => { const T = welt(o), X = o.X || WOHN.einfach[0]; sek(T.W, 2); kaufe(T, X); geld(T, 50000); an(T, X); const r = T.k.einrichte(X.id, o.sorte || 'w9'); weg(T); T.X = X; T.r = r; T.t0 = T.W.uhr.t; T.L = () => T.k.labore.get(X.id); T.lg = () => T.k.lager(X.id); return T; };

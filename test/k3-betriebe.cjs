@@ -440,6 +440,8 @@ const gruen = erg.filter(e => e.ok).length;
 let mz = '';
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-betriebe-mutationen.cjs'))) {
   const MU = require('./k3-betriebe-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-mut-'));
+  // Lauf 17 (LA29): ein fehlendes Komma verschmolz zwei Einträge zu einem Loch – die Liste wird vor dem Lauf gezählt
+  { const loch = MU.findIndex(x => !Array.isArray(x) || x.length !== 4 || x.some(y => typeof y !== 'string')); if (loch >= 0) { console.log('Gegenproben-Liste beschädigt: Eintrag ' + loch + ' ist keine Zeile mit 4 Texten (LA29)'); process.exit(1); } }
   log('Gegenproben (Mutationen, test/k3-betriebe-mutationen.cjs):'); let rot = 0;
   for (const [name, datei, alt, neu] of MU) {
     const quelle = path.join(ROOT, datei), src = fs.readFileSync(quelle, 'utf8'), n = src.split(alt).length - 1;

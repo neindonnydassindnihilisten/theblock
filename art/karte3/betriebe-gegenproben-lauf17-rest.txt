@@ -1,0 +1,50 @@
+Lauf 17 (29.11., 21:10–21:32): Rest der Gegenproben Betriebe ab Eintrag 40 (die ersten 40 in betriebe-gegenproben-lauf16-teil.txt); die Liste hatte ein Loch (fehlendes Komma, LA29) – behoben, die beiden verschmolzenen Mutationen und X17 einzeln rot (unten).
+  ✔ [40] B6 Filialen kaufbar (Prüfer 1) – 8 von 11
+  ✔ [41] B6 Käufer bekommt die Kasse des Vorbesitzers (Prüfer 25) – 9 von 11
+  ✔ [42] B5 Schutzgeld bei geschlossenem Laden abholbar (Prüfer 26) – 9 von 11
+  ✔ [43] B4 7 s in Spielzeit (Prüfer 27) – 9 von 11
+  ✔ [44] B6 Wasch-Fach nach der Pleite gesperrt (Prüfer 28) – 9 von 11
+  ✔ [45] B7 Waschen ohne Steuer (Prüfer 3) – 9 von 11
+  ✔ [46] B3 Nachmieter ohne die alten Angestellten (Prüfer 10) – 9 von 11
+  ✔ [47] B4 keine Obergrenze am Tresen – 10 von 11
+  ✔ [48] B3 Leerstand verdoppelt sich nicht – 9 von 11
+  ✔ [49] B3 Nachmieter so groß wie vorher – 9 von 11
+  ✔ [50] B8 Hülle verschiebt die Minute – 10 von 11
+  ✔ [51] B1 buche_schwarz zählt nicht – 9 von 11
+  ✔ [52] B1 buche_schwarz lässt das Geld sauber – 7 von 11
+  ✔ [53] B2 eigener Betrieb geht nie von selbst pleite (Prüfer B05) – 10 von 11
+  ✔ [54] B2 Not schon unter zwei Monaten Fixkosten (Prüfer B06) – 10 von 11
+  ✔ [55] B2 Not auch genau an der Schwelle – 10 von 11
+  ✔ [56] B2 Not erst unter 90 % der Fixkosten – 10 von 11
+  ✔ [57] B3 Leerstand verdoppelt sich nur einmal – 10 von 11
+  ✔ [58] B6 Kauf wieder nur sauber – 9 von 11
+  ✔ [59] B6 Kauf sauber zuerst – 10 von 11
+  ✔ [60] B6 Konto bucht nicht – 10 von 11
+  ✔ [61] B6 alter Grund – 10 von 11
+  ✔ [62] B10 Tresor auch im Kiosk – 8 von 11
+  ✔ [63] B10 Späti mit Tresor – 10 von 11
+  ✔ [64] B11 Tresor-Anteil 50 % – 9 von 11
+  ✔ [65] B11 Tresor wirkt nicht – 9 von 11
+  ✔ [66] B11 Viertel wirkt nicht – 9 von 11
+  ✔ [67] B11 Viertel halb so stark – 9 von 11
+  ✔ [68] B11 Halbwert 14 Tage – 9 von 11
+  ✔ [69] B11 Halbwert in Minuten statt Tagen – 9 von 11
+  ✔ [70] B11 Vorsicht klingt nicht ab – 9 von 11
+  ✔ [71] B11 Vorsicht in der ganzen Stadt – 9 von 11
+  ✔ [72] B11 Viertel aus der falschen Spalte – 10 von 11
+  ✔ [73] B11 aufgerüstet 10 Tage – 10 von 11
+  ✔ [74] B11 aufgerüstet einen Tag länger – 10 von 11
+  ✔ [75] B11 Alarm schon beim ersten Überfall – 10 von 11
+  ✔ [76] B11 kein stiller Alarm – 10 von 11
+  ✔ [77] B11 Alarm hörbar – 10 von 11
+  ✔ [78] B11 Alarm ohne Ereignis – 10 von 11
+  ✔ [79] B11 Alarm ohne Haken – 10 von 11
+  ✔ [80] B11 Alarm nur ein Versuch – 10 von 11
+  ✔ [81] B11 Alarm wiederholt nach Erfolg – 10 von 11
+  ✔ [82] B11 Alarm meldet das falsche Ereignis – 10 von 11
+  ✔ [83] B11 X19 Läden ohne Viertel bilden ein Schein-Viertel – 10 von 11
+BEREICH 40–84: 44 von 44 erkannt
+EXIT
+RC 0
+Einzeln (k3-einzel-gegenprobe.cjs): rot B11 Alarm meldet das falsche Ereignis – 10 von 11; rot B11 X19 Läden ohne Viertel bilden ein Schein-Viertel – 10 von 11; rot B11 X17 stiller Alarm nur mit Beute – 10 von 11
+GESAMT Betriebe: 40 (Lauf 16) + 44 (Lauf 17) + X17 = 85 von 85 erkannt

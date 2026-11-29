@@ -43,7 +43,9 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gl' + T.
 const menge = T => { let s = 0; for (const t of T.G.toepfe()) s += t.s + t.w; return s; };
 const nul = o => Object.values(o).every(v => v === 0);
 // Wohnung kaufen und Labor einrichten (gibt die Antworten zurück)
-const richte_ein = (T, sorte = 'w9') => { spielmin(T, 1); an(T, W1); const k = T.Im.kaufen(W1.id); const r = T.La ? T.La.einrichte(W1.id, sorte) : { ok: false, grund: 'kein Kern' }; return { k, r }; };
+// Lauf 17: seit A12b nimmt der Kauf das Schwarzgeld zuerst – der Kaufpreis kommt als Schwarzgeld dazu, damit das Bargeld für das Labor bleibt (jeder Kauf über kaufW1)
+const kaufW1 = T => { if (T.G) T.G.schoepfe('sp:bar', W1.preis_dm * 100, 'w', 'entwickler'); return T.Im.kaufen(W1.id); };
+const richte_ein = (T, sorte = 'w9') => { spielmin(T, 1); an(T, W1); const k = kaufW1(T); const r = T.La ? T.La.einrichte(W1.id, sorte) : { ok: false, grund: 'kein Kern' }; return { k, r }; };
 let summe1 = null;
 
 // ---------- GL1 Labor in der Gesamtwelt: angemeldet, Einrichten mit echter Wohnung und echtem Geld, Herstellen nach der Spieluhr, Abholen in die echte Tasche ----------
@@ -53,7 +55,7 @@ let summe1 = null;
   else if (!T.Im || !T.Wa) f.push('Fall leer: ' + JSON.stringify([!!T.Im, !!T.Wa]));
   else {
     if (!T.W.systeme.some(e => e.name === 'labor' && e.s === T.La)) f.push('nicht in der Welt angemeldet (fehlt in Prüfsumme und Takt)');
-    spielmin(T, 1); an(T, W1); const k = T.Im.kaufen(W1.id); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
+    spielmin(T, 1); an(T, W1); const k = kaufW1(T); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
     const m0 = menge(T), b0 = T.G.stand('sp:bar').w, r = T.La.einrichte(W1.id, 'w9');
     if (!r.ok) f.push('Einrichten: ' + JSON.stringify(r)); else { if (m0 - menge(T) !== SOLL.kosten_pf) f.push('Geldmenge −' + (m0 - menge(T)) + ' statt −' + SOLL.kosten_pf); if (b0 - T.G.stand('sp:bar').w !== SOLL.kosten_pf) f.push('Schwarzgeld −' + (b0 - T.G.stand('sp:bar').w)); }
     weg(T); vor(T, 3 * SOLL.takt_s); const l = T.La.lager(W1.id); if (l !== 3) f.push('nach 3 Spielstunden ' + l + ' Stück statt 3');
@@ -88,7 +90,7 @@ let summe1 = null;
   const f = []; let beleg = '';
   const T = welt(); if (!T.La || !T.P) f.push('Fall leer');
   else {
-    spielmin(T, 1); an(T, W1); const k = T.Im.kaufen(W1.id); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
+    spielmin(T, 1); an(T, W1); const k = kaufW1(T); if (!k.ok) f.push('Fall leer: Kauf ' + JSON.stringify(k));
     fahndung_hier(T); spielmin(T, 1); an(T, W1); const st = T.P.fahndung.stufe, b0 = T.G.stand('sp:bar').w, r = T.La.einrichte(W1.id, 'w9');
     if (!(st >= 1)) f.push('Fall leer: Stufe ' + st); else if (r.ok || r.grund !== 'gesucht' || T.La.labore.size || T.G.stand('sp:bar').w !== b0) f.push('gesucht (Stufe ' + st + '): ' + JSON.stringify(r));
     // ohne Fahndung einrichten, dann gesucht abholen
@@ -103,7 +105,7 @@ let summe1 = null;
   const f = [];
   const T = welt(); if (!T.La) f.push('Fall leer');
   else {
-    spielmin(T, 1); an(T, W1); T.Im.kaufen(W1.id); T.auto = { id: 'A1', farbe: 0, v: 0 }; const a = T.La.einrichte(W1.id, 'w9'); T.auto = null;
+    spielmin(T, 1); an(T, W1); kaufW1(T); T.auto = { id: 'A1', farbe: 0, v: 0 }; const a = T.La.einrichte(W1.id, 'w9'); T.auto = null;
     if (a.ok || a.grund !== 'unterwegs') f.push('Auto einrichten: ' + JSON.stringify(a));
     for (const k of ['MB', 'MT', 'TX']) { if (!T[k]) { f.push('Fall leer: ' + k + ' fehlt'); continue; } const alt = T[k].fahrt; T[k].fahrt = { platzhalter: 1 }; const r = T.La.einrichte(W1.id, 'w9'); T[k].fahrt = alt; if (r.ok || r.grund !== 'unterwegs') f.push(k + ' Fahrgast einrichten: ' + JSON.stringify(r)); }
     const e = T.La.einrichte(W1.id, 'w9'); if (!e.ok) f.push('Fall leer: zu Fuß einrichten ' + JSON.stringify(e));
@@ -134,7 +136,7 @@ let summe1 = null;
   const folge = T => { richte_ein(T); weg(T); vor(T, 5 * SOLL.takt_s); an(T, W1); if (T.La) T.La.abhole(W1.id); spielmin(T, 1); return T.W.pruefsumme(); };
   const s1 = folge(welt()), s2 = folge(welt()); if (s1 !== s2) f.push('Prüfsumme ' + s1 + ' ≠ ' + s2); summe1 = s1;
   const toepfe = T => { const r = {}; for (const [id, t] of T.G.t) r[id] = [t.s, t.w]; return JSON.stringify(r); };
-  const gang = T => { spielmin(T, 1); an(T, W1); T.Im.kaufen(W1.id); weg(T); vor(T, 3 * SOLL.takt_s); spielmin(T, 1); return toepfe(T); };
+  const gang = T => { spielmin(T, 1); an(T, W1); kaufW1(T); weg(T); vor(T, 3 * SOLL.takt_s); spielmin(T, 1); return toepfe(T); };
   const A = welt(), B = welt({ ohneLabor: true }); if (!A.La || B.La) f.push('Fall leer: ' + JSON.stringify([!!A.La, !!B.La]));
   else if (gang(A) !== gang(B)) f.push('Welt mit Labor-Kern (nichts eingerichtet) ≠ Welt ohne Kern');
   pruef(PRUEF[5], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'zweimal ' + s1 + '; ohne eingerichtetes Labor alle Töpfe wie ohne Kern');
