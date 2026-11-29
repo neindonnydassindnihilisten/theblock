@@ -121,3 +121,13 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
 - **Der Spieler stört:** Treffer an einem Beteiligten beendet die Szene; danach gilt alles wie bei jeder Tat. **A**.
 - **Probe:** zwei Sprungpunkte „Test: Szenen – Markt (Prügelei und Raub unter Leuten)“ und „Test: Szenen – Meile (dazwischengehen)“; Zettel „Szenen (Probe)“, Knöpfe „Prügelei hier“, „Handtaschenraub hier“.
 - **Offen (Fragen):** Polizei und Zeugen für Taten unter Leuten; Geld des Opfers (mit Spur A); ob NPC I Beteiligte einer Szene ganz ausnehmen soll (Änderung an `npc.js`).
+
+## C8 Inventar und Ausrüstung (Lauf 6, 29.11.2026; Bauzettel `bauzettel-inventar-ab.md`) – alle: entschieden nach Vorschlag, 27.–29.11., kippbar
+- **Dinge:** Brecheisen 28 DM, Bolzenschneider 65 DM, Seil 19 DM, Sturmhaube 12 DM, Tasche 35 DM (alle `daten/preise.json` → baumarkt); Bohrmaschine 129 DM und Handschuhe 8 DM **A** (kein Beleg für 1996 gefunden). Gewichte **A**. Bezeichnungen sind Gattungen, keine Namen oder Marken.
+- **Plätze 4, mit Tasche 8; 30 kg; Tempo ab 10 kg bis 0,6 bei 30 kg.** Grund: „große Beute macht langsamer“ (Wunsch 29.11.), Maßstab GTA. **A**.
+- **Waffen zählen nur beim Gewicht** (bleiben in Polizei II, eine Wahrheit; `schuss.js` unverändert, Waffenkauf ohne Platzprüfung). Grund: Waffen trägt man in GTA am Körper; sonst bräche C3.
+- **Läden:** Baumarkt alles; Elektro nur Bohrmaschine; Hehler (Pfandhaus) Werkzeug, Sturmhaube, Tasche für 60 %, schwarz; Waffenhändler aus C3 Sturmhaube und Handschuhe. Normale Läden: Geld in die Kasse; unter der Hand: nach auswärts (wie C3). **A**.
+- **Baumarkt ohne Tür im Gehwegnetz:** Eingang = nächster Punkt des Gehwegnetzes. Grund: Daten (`npc-daten.json`).
+- **Ablagen:** Unterschlüpfe von Polizei II (S1, S2) und eigene Wohnungen über den Haken `wohnungen()` (Spur A); je 40 Stück, ohne Gewichtsgrenze. **A**.
+- **Festnahme** zieht alles Getragene ein (Haken `taschen` in `polizei2.js`, AUSBAU-C); **Tod** nimmt alles Getragene; Abgelegtes bleibt. Grund: `gamedesign-1125.md` (Festnahme zieht das Platzhalter-Inventar ein), C1 (Tod nimmt Waffen und Ware).
+- **Verdächtig:** Sturmhaube auf oder großes Werkzeug ohne Tasche; Ereignis `verdaechtig` sofort und alle 10 echte s; Art in NPC I (Klasse verbrechen, Schwere 1, sehen 20 m, hören 0). Quelle: GTA V „sichtbare Waffe“ (`verbindungen.md` 1); Zahlen **A**.

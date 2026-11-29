@@ -1,0 +1,80 @@
+# Bauzettel Inventar und Ausrüstung (Ausbau-Lauf C 6, 29.11.2026) – Paket C8, Fassung 1
+
+Auftrag 2026-11-29-1655-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. **Okay:** Änderung des Projektinhabers vom 29.11.2026, 16:3x (Wortlaut in `ausbau-1127.md` Abschnitt 7): „Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.“ Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
+
+## 1. Was gebaut wird
+Ein Rechenkern `src/k3/inventar.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, Stufe `leute`, ohne Zufall) und die Daten `art/karte3/inventar-daten.json` (`tools/karte3/inventar_daten.py`). Abhängigkeiten nur als Übergabe (F68): Geld `G`, Wirtschaft `Wi` (Öffnungszeiten), NPC I `N` (`frei()` = Wand), Polizei II `Q` (Waffen im Inventar, Unterschlüpfe, Haken beim Einziehen), Leben `L` (gesperrt), `im_auto()`, `wohnungen()` (Spur A).
+1. **Dinge** (Platzhalter-Bezeichnungen, keine Marken): Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil, Tasche – je mit Preis (DM), Gewicht (kg), „groß“ ja/nein. Dazu **Beute** als Schnittstelle für spätere Heists: `packe_beute(art, kg, wert_pf)` – ein Stück je Platz.
+2. **Plätze und Gewicht:** ohne Tasche 4 Plätze, mit Tasche 8 (die Tasche selbst braucht keinen Platz, höchstens eine); höchstens 30 kg. Waffen aus Polizei II (`Q.inventar.waffen`, dort bleibt die eine Wahrheit) zählen beim Gewicht mit, nicht bei den Plätzen. **Tempo zu Fuß:** bis 10 kg 1, darüber gerade Linie bis 0,6 bei 30 kg (`tempo_faktor()`; die Probe bremst die Figur wie bei Leben).
+3. **Kaufen** `kaufe(ding)`: nur zu Fuß, nicht gesperrt (Leben), bis 3 m vor der Tür eines Ladens mit diesem Ding im Sortiment, ohne Wand, während der Öffnungszeit (`Wi.offen`), mit genug Bargeld und freiem Platz und Gewicht. Normale Läden (Baumarkt, Elektro): Geld in die Kasse des Ladens (`G.bezahle('kasse:<id>')`, wie Verband und Essen in C1). Unter der Hand (Hehler im Pfandhaus, Waffenhändler aus C3): Geld geht nach auswärts (`G.vernichte(…, 'auswaerts')`, wie Waffen in C3); der Hehler verkauft für 60 % des Ladenpreises. Ereignis `ausruestung_gekauft`.
+4. **Sturmhaube** auf- und absetzen (`setze_auf()`, `setze_ab()`); nur wer eine hat.
+5. **Ablegen und holen** `lege_ab(ding)`, `hole(ding)`: bis 3 m vor einer Ablage – den Unterschlüpfen aus Polizei II (Verstecke) oder einer eigenen Wohnung über den Haken `wohnungen()` (Spur A liefert ihn beim Zusammenführen; bis dahin leer). Je Ablage höchstens 40 Stück (**A**). Abgelegtes bleibt bei Festnahme und Tod.
+6. **Festnahme:** Polizei II fragt an der markierten Stelle `AUSBAU-C` in `festnahme()` den Haken `taschen` (gesetzt von `verknuepfe`): alles Getragene (auch Tasche und Beute) wird eingezogen und steht in `gewahrsam.eingezogen.ausruestung` und im Ereignis `festnahme`.
+7. **Tod** (`spieler_tot`): alles Getragene ist weg (wie Waffen und Ware in C1); die Ablagen bleiben.
+8. **Verdächtig:** sichtbar ist, wer die Sturmhaube aufhat oder ein großes Werkzeug ohne Tasche trägt. Solange das so ist (zu Fuß, nicht drinnen, nicht in Gewahrsam), meldet der Kern das Ereignis `verdaechtig` am Spieler – beim ersten Sichtbarwerden und dann alle 10 echte Sekunden. Die Art steht in NPC I (markierte Stelle `AUSBAU-C`, Klasse „verbrechen“, Schwere 1, sehen 20 m, hören 0): Leute sehen hin, schauen, melden; Polizei I nimmt die Meldung wie jede Tat der Schwere 1.
+9. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Zettel „Inventar (Probe)“ (Plätze, Gewicht, Tempo, sichtbar), Knöpfe (kaufen je Ding, Sturmhaube auf/ab, ablegen/holen, Platzhalter-Beute 10 kg), zwei Sprungpunkte „Test: Inventar – …“.
+
+## 2. Was nicht gebaut wird
+Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (Türen, Zäune, Tresore – kommen mit den Heists und Innenräumen), Kleidung, Rucksack-Größen, Bild der Dinge, eigene Polizeiantwort auf „verdächtig“ (die Polizei sieht es nur über Meldungen), Verkauf der Ausrüstung, Spur-A-Wohnungen selbst. Keine Änderung an `fahren.js`, `verkehr.js`, Motor, Hauptspieldatei, `schuss.js` (Waffen kaufen bleibt dort, ohne Platzprüfung – Waffen brauchen keinen Platz).
+
+## 3. Verbindungsplan
+| Verbunden mit | über | was nie passieren darf | gemessen in |
+|---|---|---|---|
+| Geld (`geld.js`) | `bezahle('kasse:<id>')`, `vernichte('sp:bar', …, 'auswaerts')` | Ding ohne Bezahlung; Geld weg ohne Ding; Geld neben `geld.js` | I2 |
+| Wirtschaft (`wirtschaft.js`) | `offen(laden, tag, mi)` | Kauf bei geschlossenem Laden oder im falschen Laden | I2 |
+| NPC I (`npc.js`, AUSBAU-C) | `frei()` (Wand), Art `verdaechtig` | Kauf durch die Wand; „verdächtig“ ohne Sichtbares; Meldung im Auto oder drinnen | I2, I5 |
+| Polizei I (`polizei.js`) | Tat aus der Art `verdaechtig` (Klasse verbrechen) | Fahndung ohne Zeugen | I5 |
+| Polizei II (`polizei2.js`, AUSBAU-C) | `inventar.waffen` (Gewicht), `D.unterschlupfe` (Ablagen), Haken `taschen` in `festnahme()` | Ausrüstung nach Festnahme noch da; Abgelegtes eingezogen; ohne Haken eine Änderung an der Festnahme | I4 |
+| Leben (`leben.js`) | `gesperrt()`, Ereignis `spieler_tot` | Kauf im Krankenhaus; Ausrüstung nach dem Tod | I2, I4 |
+| Spur A (`immobilien.js`, nicht in diesem Zweig) | Haken `wohnungen()` → `[{ id, x, y }]` | Ablage in einer fremden Wohnung (Spur A gibt nur eigene) | I3 |
+
+## 4. Regeln mit Zahlen
+| Zahl | Wert | Herkunft |
+|---|---|---|
+| Brecheisen | 28 DM, 1,8 kg, groß | Preis `daten/preise.json` → baumarkt; Gewicht **A** (Kuhfuß 60 cm) |
+| Bolzenschneider | 65 DM, 2,5 kg, groß | Preis `preise.json`; Gewicht **A** (600 mm) |
+| Bohrmaschine | 129 DM, 2,2 kg, groß | **A** (Netzsuche ohne Beleg für 1996, Abschnitt Quellen; Vergleich: Flex 390 DM in `preise.json`) |
+| Sturmhaube | 12 DM, 0,1 kg | `preise.json` → baumarkt „maske“ |
+| Handschuhe | 8 DM, 0,2 kg | **A** |
+| Seil | 19 DM, 1,5 kg, groß | Preis `preise.json`; Gewicht **A** (20 m) |
+| Tasche | 35 DM, 0,8 kg; +4 Plätze, verdeckt Großes | Preis `preise.json`; Rest **A** |
+| Plätze | 4, mit Tasche 8 | **A** |
+| Gewicht | höchstens 30 kg; Tempo 1 bis 10 kg, 0,6 bei 30 kg | **A** |
+| Waffen (nur Gewicht) | Pistole 1,0, Revolver 1,2, MP 3,0, Flinte 3,5, abgesägte 2,5, Sturmgewehr 4,3, Gewehr mit Zielfernrohr 6,0, Schläger 1,0, Messer 0,2, Schlagring 0,2, Machete 0,8 kg | **A** (Größenordnung echter Waffen) |
+| Abstand Laden und Ablage | 3 m | wie die Händler in C3 (`haendler_m`) |
+| Ablage | höchstens 40 Stück | **A** |
+| Hehler | 60 % des Ladenpreises, schwarz | **A** (Gegenstück zu 40 % Ankauf in C7a) |
+| verdächtig | alle 10 echte s; sehen 20 m, hören 0; Schwere 1 | **A**; Sichtweite wie `bedrohung` in NPC I |
+| Sortiment | Baumarkt `L001`: alle sieben; Elektro (6 Läden): Bohrmaschine; Hehler `L145`: Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Tasche; Waffenhändler `L007`, `L008`, `L145`: Sturmhaube, Handschuhe | `wirtschaft.json` (Arten), `waffen-daten.json`; Zuteilung **A** |
+
+## 5. Prüfung zuerst (`test/k3-inventar.cjs`, vor dem Kern; Ausgangswert `art/karte3/inventar-ausgangswert.txt`)
+- **I1 Plätze, Gewicht, Tempo:** 4 Plätze ohne, 8 mit Tasche (5. ohne Tasche abgelehnt, nichts geändert); 30,0 kg geht, darüber abgelehnt; Waffen zählen beim Gewicht, nicht bei Plätzen; Tempo genau 1 bei 10,0 kg, 0,8 bei 20 kg, 0,6 bei 30 kg; Beute ein Platz je Stück.
+- **I2 Kaufen:** je Ding im richtigen Laden zum Preis; Kasse bekommt genau den Preis (normale Läden), unter der Hand geht das Geld nach auswärts, Hehler 60 %; abgelehnt: falscher Laden, 3,1 m, Wand, geschlossen (eine Minute vor und genau zur Öffnung), im Auto, gesperrt, zu wenig Geld, kein Platz, zu schwer – jedes Mal ganzer Zustand unverändert (LC2 d).
+- **I3 Ablegen:** am Unterschlupf und an einer Wohnung aus dem Haken; 3,0 m ja, 3,1 m nein; ohne Haken keine Wohnung; 40 Stück, das 41. nicht; holen nur, was dort liegt, nur mit Platz.
+- **I4 Festnahme und Tod:** echte Festnahme über Polizei II: Getragenes in `eingezogen.ausruestung`, danach leer, Abgelegtes bleibt; Tod: Getragenes weg, Abgelegtes bleibt; ohne Inventar ist die Festnahme wie vorher (Gleichlauf).
+- **I5 Verdächtig:** Sturmhaube auf → Ereignis sofort, dann alle 10 s (300 Runden), ab → keines; großes Werkzeug ohne Tasche ja, mit Tasche nein, kleine Dinge nein; im Auto, drinnen, in Gewahrsam nein; ein Läufer in 15 m mit Sicht wird Zeuge, Polizei I hat danach die Tat.
+- **I6 Gleichlauf, Zustand, Langlauf:** alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf; Kerne außerhalb der markierten Stellen unverändert.
+- Gegenproben: Mutationen des Kerns `test/k3-inventar-mutationen.cjs` (jede Zahl beidseitig, jede Bedingung weg).
+
+**Was unbemerkt falsch sein kann:** der Kauf bucht in den falschen Topf; ein abgelehnter Kauf ändert doch etwas; Tasche doppelt; Gewicht der Waffen fehlt; Ablagen werden eingezogen; „verdächtig“ im Auto; die Festnahme ändert sich ohne Inventar. Gemessen in I1–I6.
+
+## Quellen
+- `docs/plan/ausbau-1127.md` (Stand 29.11., Abschnitt 7: Wortlaut des Pakets C8; Abschnitt 3: Regeln der Läufe).
+- `daten/preise.json` (Stand 13.11.2026, aus dem alten Spiel, „alles kostet so viel wie in echt, in D-Mark der 90er“): baumarkt brecheisen 28, bolzenschneider 65, flex 390, seil 19, maske 12, tasche 35; waffe-Preise für den Vergleich.
+- `docs/plan/erfahrungen.md` 12 (Stand 29.11.): Heist „Werkzeug holen“; 23 (Ideen-Durchgang offen).
+- `docs/plan/gamedesign-1125.md` (Stand 25.11.): „Festnahme zieht Waffen und Ware aus einem Platzhalter-Inventar ein“.
+- `docs/plan/bauzettel-schusswaffen-ab.md` Fassung 2 (Stand 29.11.): Händler bis 3 m, ohne Wand, Öffnungszeiten aus der Wirtschaft, Geld nach auswärts.
+- `docs/plan/bauzettel-leben-ab.md` (Stand 27.11.): Kauf in die Kasse des Ladens, Tod nimmt Waffen und Ware, `tempo_faktor()`.
+- `docs/plan/bauzettel-heist-juwelier-ab.md` Abschnitt 7 (Stand 29.11.): was ein späterer Heist aus C8 braucht.
+- Spur A (`claude/ausbau-geld`, nur gelesen, Stand 29.11.): `immobilien.js` (eigene Wohnungen `eigen`, `x`, `y`), Haken-Muster `o.unterschlupfe` in `polizei2.js`.
+- Netzsuche 29.11.2026 nach Preisen für Bohrmaschine und Arbeitshandschuhe 1996 (Suchmaschine, deutsch): nur heutige Angebote (z. B. hornbach.de, bauhaus.info), kein Beleg für 1996 – deshalb **A**.
+- `docs/plan/verbindungen.md` Abschnitt 1 (Stand 29.11.): GTA V kennt „schockierende Ereignisse“, darunter „sichtbare Waffe“ – Vorbild für `verdaechtig`. `docs/plan/pruefer-vorlage.md` (Stand 29.11.).
+
+## Annahmen (je Punkt vor dem Bau an den Daten geprüft)
+- Es gibt genau einen Baumarkt (`L001`, „Halbe Sachen“) – geprüft in `wirtschaft.json` (Arten gezählt). Er hat **keinen Türpunkt** im Gehwegnetz (`npc-daten.json`: `[1873.5, 1163.0, 0]`); die Daten nehmen den nächsten Punkt des Gehwegnetzes als Eingang (Abstand in den Daten vermerkt).
+- Sechs Elektro-Läden (`L081`, `L124`, `L232`–`L235`), alle mit Türpunkt – geprüft.
+- Das Pfandhaus `L145` ist Hehler (C3, `waffen-daten.json`) und hat einen Türpunkt – geprüft; Waffenhändler `L007`, `L008`, `L145` – geprüft in `waffen_daten.py`.
+- Polizei II hat zwei Unterschlüpfe (`S1`, `S2` in `polizei2-daten.json`) – geprüft.
+- Polizei II zieht in `festnahme()` `inventar.waffen` und `ware` ein und legt `ez` in `gewahrsam.eingezogen` und ins Ereignis – geprüft (Zeilen 141–162).
+- Polizei I hört alle Arten der Klasse „verbrechen“ aus `N3.ARTEN` – geprüft (`polizei.js` Zeile 66); Schwere ohne eigenen Eintrag = 1 (`?? 1`, Zeile 139).
+- Die Probe bremst die Figur über einen Mantel um `window.schritt` (`leben_probe.js` Zeile 36–44) – dasselbe Muster für das Inventar.

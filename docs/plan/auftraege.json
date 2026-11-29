@@ -27794,6 +27794,153 @@
     "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
    },
    "fehlt": "ruht auf Wunsch des Projektinhabers (29.11.2026, 16:3x: „Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind“): Gegenproben, Probe und zweiter Prüfer nicht gelaufen; vorläufig"
+  },
+  {
+   "id": "2026-11-29-1655-ausbau-c",
+   "zeit": "2026-11-29 16:55",
+   "eingetragen": "29.11.2026, 16:55",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 6 der Spur C: C7a vorläufig markieren, C5 und C6 abschließen, Paket C8 Inventar und Ausrüstung mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind. Bau C7 nicht weiter (kein Transporter, keine Bank). … Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.",
+    "zeit": "29.11.2026, 16:3x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern src/k3/inventar.js: sieben Dinge (Platzhalter-Bezeichnungen) mit Preis, Gewicht und Größe, Plätze 4/8 (Tasche) und 30 kg, Tempo ab 10 kg langsamer, Waffen aus Polizei II zählen beim Gewicht; kaufen in Baumarkt, Elektro, beim Hehler und bei den Waffenhändlern aus C3 zu deren Öffnungszeiten; ablegen an den Unterschlüpfen von Polizei II und über den Haken wohnungen() (Spur A); Festnahme zieht über den Haken taschen in polizei2.js (AUSBAU-C) ein, Tod nimmt alles Getragene; Ereignis verdaechtig (Art in npc.js, AUSBAU-C), wenn Sturmhaube oder großes Werkzeug sichtbar sind.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Inventar mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Inventar – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-welt-test.txt",
+       "enthaelt": [
+        "INVENTAR-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "C7a als vorläufig markiert; C5 und C6 Gegenproben geschlossen",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "VORLÄUFIG"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Gemeinsame Dateien (`welt3.py`, `gesamt.js`, `auftraege.json`, `quellen.json`, bestehende Kerne) nur an einer kleinen, klar markierten Stelle ändern",
+     "regel": "Ganz gelesen, Abschnitt 7 neu. Änderungen an npc.js und polizei2.js nur in Blöcken AUSBAU-C, danach deren Prüfungen neu."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Große Heists [W]** beim Hehler, Ausrüstung vorher bezahlt, danach ist der Ort eine Weile „zu heiß“",
+     "regel": "Abschnitt 12 gelesen: Ausrüstung ist Voraussetzung späterer Heists; C8 liefert Dinge und Beute-Schnittstelle, keine Heists."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Kopf und Abschnitte 1–3 gelesen: 3 m vor der Tür, ohne Wand, Öffnungszeiten über die Wirtschaft, Geld nach auswärts; Waffen bleiben in Polizei II."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Ausrüstung kaufen oder klauen: kommt aus C8 Inventar und Ausrüstung",
+     "regel": "Abschnitte 1, 2, 7 gelesen: Beute als Stand, Verlust bei Festnahme und Tod; C8 bietet packe_beute() für später."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Festnahme zieht „Waffen und Ware“ aus einem **Platzhalter-Inventar** ein",
+     "regel": "Zeilen 60 und 173 gelesen: Festnahme zieht Getragenes ein, Bargeld bleibt; C8 hängt sich an dieselbe Stelle (Haken taschen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "GTA V kennt rund 50 „schockierende Ereignisse“, auf die Leute reagieren können, darunter",
+     "regel": "Abschnitt 1 gelesen: „sichtbare Waffe“ als Ereignis, auf das Leute reagieren – Vorbild für das Ereignis verdaechtig; Ereignisse wirken eine Runde später."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent nach der Probe, mit eigenen Fehlervarianten; Befunde beheben."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: wirtschaft.json (Arten baumarkt, elektro, pfandhaus; Öffnungszeiten), npc-daten.json (Türpunkte; L001 ohne Tür), waffen-daten.json (Händler C3), polizei2-daten.json (Unterschlüpfe S1, S2), daten/preise.json (baumarkt); neue Datei art/karte3/inventar-daten.json aus tools/karte3/inventar_daten.py.",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an wirtschaft.json, npc-daten.json, polizei2.js, polizei.js, leben_probe.js geprüft; Zahlen ohne Quelle sind als A markiert.",
+    "f3": "Kein Fehler, ein neues Paket; Fallen aus C1–C6 (Ereignisse eine Runde später, Grenzen beidseitig, Öffnungszeit an der Minute, abgelehnter Aufruf ändert nichts, LC2–LC11).",
+    "f4": "Prüfung test/k3-inventar.cjs (I1–I6) vor dem Kern, Ausgangswert „Kern fehlt“; Gegenproben test/k3-inventar-mutationen.cjs; Ladetest test/k3-inventar-welt.cjs vor der Probe.",
+    "f5": "Zettel „Inventar (Probe)“ und zwei Sprungpunkte „Test: Inventar – …“ in dist/der-block-karte3-probe-c.html: vor dem Baumarkt-Eingang kaufen, am Unterschlupf ablegen; Tempo mit 10-kg-Beute sichtbar langsamer.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py, je ein kleiner Block AUSBAU-C in npc.js (Art) und polizei2.js (Haken); nicht angefasst: schuss.js, alle übrigen Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   }
   }
  ]
 }
