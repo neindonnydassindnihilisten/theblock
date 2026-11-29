@@ -121,4 +121,8 @@ module.exports = [
   ['E12 Wartezeit für Regel 18 beim Rollen auf 0 (Fehlervariante m09 des zweiten Prüfers B1e/B2)', 'verkehr.js', 'a.haengt = Math.max(0, (a.haengt || 0) - dt * 2);', 'a.haengt = 0;', 'V15'],
   ['E13 an jeder Ampel-Zufahrt ausgenommen, Licht egal (m05)', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", 'seg.L.l - h.d < 40 && !!this.phasen[b.knoten]', 'V15'],
   ['E14 an Rot ohne 40-m-Grenze (m06)', 'verkehr.js', "seg.L.l - h.d < 40 && this.licht(bid) !== 'gruen'", "this.licht(bid) !== 'gruen'", 'V15'],
+  // B1h (Lauf 13, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md Abschnitt 6): Zone der Gegenrichtung (B1g) nur auf der Strecke
+  ['H01 Zone bis an die Spurenden (ohne Abstand von der Kreuzung)', 'verkehr.js', 'z = z.map(q => [Math.max(q[0], l + GG.kreuz_m), Math.min(q[1], s.L.l - GG.kreuz_m)]).filter(q => q[1] >= q[0]);', '', 'V8'],
+  ['H02 Abstand von der Kreuzung 0 m (nur ganzer Kasten auf der Spur)', 'verkehr.js', 'kreuz_m: 7.5', 'kreuz_m: 0', 'V8'],
+  ['H03 Zone am Ende ungekürzt', 'verkehr.js', 'Math.min(q[1], s.L.l - GG.kreuz_m)', 'q[1]', 'V8'],
 ];

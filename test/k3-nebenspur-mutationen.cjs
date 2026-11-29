@@ -40,4 +40,6 @@ module.exports = [
   ['MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach', 'verkehr.js', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '', 'N15,N5'],
   ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
   ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'const halt = x.v < NB.steh_v;', 'const halt = false;', 'N15,N5'],
+  ['MH9 keine Suche ohne Puffer (wer schon im Puffer ist, hält mit 9 m/s²)', 'verkehr.js', 'if (hi === Math.round(NB.brems_max / NB.brems_schritt) && x.v < NB.steh_v) { ohneP = true;', 'if (false) { ohneP = true;', 'N8'],
+  ['MH10 Halten hinter der Nase sofort statt ab halt_b', 'verkehr.js', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {', 'if (bh > 0 || D <= 0.05) {', 'N15,N5,N8,N3'],
 ];

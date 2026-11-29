@@ -586,6 +586,7 @@
           const vA0 = Math.min(this.seg.get(a.seg).v0 * (a.wunsch || 1), a.vmax || 99), AA = (STIL[a.fahrstil] || STIL.normal).a, tbA = a.v < vA0 - 0.1 ? (vA0 - a.v) / AA : 0;
           const wAn = tbA > 0 ? (t_ => t_ < tbA ? a.v * t_ + AA * t_ * t_ / 2 : a.v * tbA + AA * tbA * tbA / 2 + vA0 * (t_ - tbA)) : null;
           const trifft = (b) => wegeX.some(wegX => trifft1(b, wegX) || (b === 0 && !!wAn && trifft1(0, wegX, wAn)));
+          let ohneP = false;   // AUSBAU-B (B1h): Suche ohne Puffer
           const trifft1 = (b, wegX, wA, roh) => {   // AUSBAU-B (B1h): wA eigener Verlauf statt Bremsen, roh ohne Zugabe
             // a einen Schritt voraus: der andere kann in diesem Schritt schon gefahren sein, a fährt erst noch (gemessen 29.11.: sonst Berührung bei Richtung 116 trotz Regel)
             for (let t_ = 0; t_ <= (wegX.lang ? GG.zeit_s : NB.zeit_s) + 1e-9; t_ += NB.schritt_s) {   // AUSBAU-B (B1h): Anfahren des Vorderen so weit voraus wie B1g
@@ -593,7 +594,7 @@
               // nur solange a mit der Nase auf den Spuren dieser Richtung ist (danach regelt die Kreuzung die Freigabe, G13)
               if (ca.pos + sa > ca.L) return false;
               // AUSBAU-B (B1h): gegen einen Stehenden mit Puffer (NB.puffer_m; Fassung 1 auch gegen das Anfahren eines fahrenden Vorderen – dann bremste, wer schon neben ihm war, mit 4,75 m/s², N8)
-              const ka = this.kastenAuf(ba, a, a.d + sa + (x.v < NB.steh_v ? NB.puffer_m : 0)), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_));
+              const ka = this.kastenAuf(ba, a, a.d + sa + (x.v < NB.steh_v && !ohneP ? NB.puffer_m : 0)), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_));
               if (!ka || !kx) return false;
               if (roh ? this.ueberlappen(ka, kx) : this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
             }
@@ -612,6 +613,8 @@
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
+          // AUSBAU-B (B1h): hilft keine Stufe nur wegen des Puffers (a ist schon darin), sucht a ohne Puffer – sonst hielt es aus 0,7 m/s mit 9 m/s² (gemessen 29.11., N8 Richtung 318)
+          if (hi === Math.round(NB.brems_max / NB.brems_schritt) && x.v < NB.steh_v) { ohneP = true; lo = 0; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; } ohneP = false; }
           brems = Math.max(brems, hi * NB.brems_schritt);
           // AUSBAU-B (B1h): steht der Vordere, bleibt a mit der Nase NB.puffer_m hinter seiner Nase (sonst tauschen sie die Rollen, und a steht in seinem Weg – gemessen 29.11., N5 saat 301).
           // (Fassung 1 hielt auch, wenn a vorn selbst halten müsste – f0.halt ist aber auch bei Grün gesetzt, das bremste in N8 mit 9 m/s²; gestrichen nach dem zweiten Prüfer, Befund 1.4)
