@@ -28042,6 +28042,51 @@
      "regel": "Zweiter Prüfer als eigener Agent nach Kern und Probe; Befunde sind Fehler."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0602-ausbau-a",
+   "zeit": "2026-11-29 06:02",
+   "eingetragen": "29.11.2026, 06:02",
+   "system": "sucht",
+   "wortlaut": "Automatischer Ausbau-Lauf 12 der Spur A „Geld und Aufstieg“, Paket A10 „Sucht und Nüchternheit“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Technik: … Sucht und Nüchternheit“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Verbindungsplan, Bauzettel docs/plan/bauzettel-sucht-ab.md, Prüfung zuerst, Rechenkern src/k3/sucht.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. A7 wartet (Spur B: B1–B6 fertig, Lauf 9 der Spur B läuft mit B7, 29.11., 05:44).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A10 „Sucht und Nüchternheit“; ideen.md (Sucht und Nüchternheit), erfahrungen.md 10, 13, 19 (Rausch-Fundsachen weg), daten/erfahrung-altes-spiel.json KONSUM/WARE. Namen der Sorten, Wirkungen im Bild, Sprüche: nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": [],
+   "vorab": {
+    "f1": "Daten: wirtschaft.json laeden (art, x, y, tuer, kasse; 91 Läden der Verkaufs-Arten), Öffnungszeiten aus wirtschaft.js offen(), Stand der Betriebe; daten/preise.json kippen 5 DM; Uhr des Fundaments (Spielzeit, 1 Spielminute = 2 echte s).",
+    "f2": "Annahmen 1–4 im Bauzettel an den Daten gezählt (Arten und Zahl der Läden); Stufe nur aus der Zeit der letzten Kippe (zeitsprungfest, LA7); keine Folgekosten.",
+    "f3": "Neues System. Gleiche Ursachen früher: Zeit nur am Schrittende (LA7) → Stufe als reine Funktion der Zeit; übernommene Zahl ohne Gegengewicht (LA21) → Wirkung nur als Platzhalter-Zahl, nicht eingebaut.",
+    "f4": "test/k3-sucht.cjs vor dem Kern (Ausgangswert „Kern fehlt“), Mutationen test/k3-sucht-mutationen.cjs, Gesamtwelt test/k3-sucht-gesamt.cjs vor der Verknüpfung, Ladetest test/k3-ausbau-a-welt.cjs, Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Zettel „Rauchen“ in der Probe der Spur (Stufe, Zeit seit der Kippe, Kippen, Ruhe und Puste); Sprungpunkt „Test: A10 – Rauchen: Kippen am Kiosk, Entzug, Nüchternheit“.",
+    "f6": "Kleinster Schritt: neuer Kern sucht.js, Verknüpfung in gesamt.js (markiert), Block in der Probe der Spur; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, ware.js (A10b)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Technik: Speichern und Laden; alles zusammenführen; Leben, Tod, Krankenhaus; Sucht und Nüchternheit.",
+     "regel": "Sucht und Nüchternheit ist im Umfang angekreuzt; Claude entscheidet nach Vorschlag, jede Wahl kippbar (wahlen-a.md, Lauf 12)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Jede Kippe endet nach 5 Spielminuten; Entzug endet mit der Kippe oder nach 22 Tagen als Nichtraucher."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Seit 12.11. als Idee [W]:** Sucht und Nüchternheit als zwei Wege mit eigenen Vorteilen (`ideen.md`).",
+     "regel": "Zwei Wege: Raucher mit Entzug, Nüchternheit mit Vorteil; Rausch-Fundsachen bleiben weg (Abschnitt 19)."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Man ist Raucher, und muss auch Rauchen um entspannt zu bleiben, wenn man lange nicht raucht bzw. die Drogen die man konsumiert nicht nimmt, gibts Probleme.",
+     "regel": "Start als Raucher; Verlangen und Entzug nach Zeit ohne Kippe; erst Raucher fertig (A10a), Ware später (A10b)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent nach Kern und Probe; Befunde sind Fehler."
+    }
+   }
   }
  ]
 }

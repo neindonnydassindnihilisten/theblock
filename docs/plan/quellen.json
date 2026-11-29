@@ -518,6 +518,26 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "sucht": {
+   "doc": "docs/plan/bauzettel-sucht-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/ideen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 29.11.2026, 06:02 (Ausbau-Lauf 12 der Spur A, Paket A10 Sucht und Nüchternheit). Gelesen in Lauf 11/12: ausbau-1127 ganz, verbindungen ganz, pruefer-vorlage ganz, erfahrungen Abschnitte 1 (Kopf), 8, 10, 12, 19–23, ideen.md Abschnitt Ideen (Brustkamera, Sucht und Nüchternheit); daten/preise.json (kippen, dreh), erfahrung-altes-spiel.json WARE/KONSUM; nicht gelesen: erfahrungen übrige Abschnitte.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "b80848ebbde5",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/ideen.md": "2e5ce9b41a41",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [
