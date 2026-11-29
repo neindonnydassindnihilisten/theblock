@@ -26860,6 +26860,22 @@
     "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Leute reagieren auf dein Auto (Markt)“, „… Unfall am Markt (Knopf)“, „… Hupen an der Ampel (Bahnhof)“ – Kästchen über den Köpfen und Zettel; vorher reagierte niemand. Der Projektinhaber sieht es in dist/der-block-karte3-probe-b.html (hier ohne Grafikkarte nur Ladetest und Bildschirmfoto).",
     "f6": "Kleinster Schritt: erst nur der Bauzettel und die Prüfung (eigene Commits), dann der Kern; nicht angefasst: npc.js, fuss.js, polizei.js, fahren.js, verkehr.js (in B4), Motor, Hauptspieldatei (byte-gleich 3af4500c), alt/."
    }
+  },
+  {
+   "id": "2026-11-29-0112-ausbau-b",
+   "zeit": "2026-11-29 01:12",
+   "eingetragen": "29.11.2026, 01:12",
+   "system": "polizei",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 7 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11., 13:3x). Lauf 6 endete regulär nach B4 (Sperre frei, 01:07). Dieser Lauf baut B5 Polizei als Autos im Verkehr (statt Marken; Blaulicht, Vorfahrt; nutzt polizei.js über dessen Schnittstelle), geteilt in B5a (Streifen als Wagen im Verkehr) und B5b (Unfall-Meldung: Streife fährt hin).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung von 2026-11-28-2325-ausbau-b. Neuer Kern src/k3/polizeiwagen.js; polizei.js und polizei2.js bleiben unverändert (Haken an der Instanz wie Polizei I an den Läufern); gesamt.js, welt3.py nur an markierten Stellen (AUSBAU-B). Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
