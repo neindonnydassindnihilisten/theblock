@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-29T00:05:09+01:00",
- "herzschlag": "2026-11-29T01:45:37+01:00",
- "auftrag": "2026-11-28-1753-ausbau-a",
- "paket": "A8a: Gegenproben 116/123 voll, 7 nach neuen Fällen einzeln rot (123/123); Ladetest als Nächstes",
+ "herzschlag": "2026-11-29T01:56:36+01:00",
+ "auftrag": "2026-11-29-0010-ausbau-a",
+ "paket": "–",
  "erledigt": [
   "A1",
   "A2",
@@ -11,8 +11,9 @@
   "A4",
   "A5",
   "A6a",
-  "A6b"
+  "A6b",
+  "A8a"
  ],
- "notiz": "Lauf 9 (Opus 5.5, ab 2026-11-29T00:05:09+01:00). Lauf 8 (Opus 5.5, 28.11., 23:08 – 2026-11-29T00:04:09+01:00): A6b fertig (labor.js Fassung 2 nach zweitem Prüfer, Prüfung 7/7, Gegenproben 59/59 mit Nachlauf, Gesamtwelt 6/6 mit 7/7, Ladetest ok, Hauptspieldatei byte-gleich). Quellen-Check „ware“ offen (nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 7. Nächster Lauf: A8. Lauf 7 (19:10–19:15): A6b Kern Fassung 1, endete ohne Sperre frei. Lauf 6 (17:52–19:09): A6a fertig.",
- "naechstes_paket": "A8 Fundsachen und Flohmarkt (A7 wartet auf B1–B4 der Spur B)"
+ "notiz": "Lauf 9 (Opus 5.5, 29.11., 00:04 – 2026-11-29T01:56:36+01:00): A8a Fundsachen fertig (fund.js Fassung 2 nach zweitem Prüfer, Prüfung 9/9, Gegenproben 116/123 voll und 123/123 nach Nachlauf, Gesamtwelt 5/5 (8/8), k3-gesamt 11/12 (nur G4), Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 8. Nächster Lauf: A8b Flohmarkt. Lauf 8 (Opus 5.5, 28.11., 23:08 – 2026-11-29T00:04:09+01:00): A6b fertig (labor.js Fassung 2 nach zweitem Prüfer, Prüfung 7/7, Gegenproben 59/59 mit Nachlauf, Gesamtwelt 6/6 mit 7/7, Ladetest ok, Hauptspieldatei byte-gleich). Quellen-Check „ware“ offen (nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 7. Nächster Lauf: A8. Lauf 7 (19:10–19:15): A6b Kern Fassung 1, endete ohne Sperre frei. Lauf 6 (17:52–19:09): A6a fertig.",
+ "naechstes_paket": "A8b Flohmarkt (A7 wartet auf B4 der Spur B)"
 }

@@ -24,7 +24,7 @@ try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
   // AUSBAU-A (Lauf 5, 28.11.2026): Arbeit und Kleinkram wie in der Probe der Spur (G1 liest ausbau_a_probe.js mit melde_an('arbeit') und melde_an('kleinkram'); war seit Paket A2 rot)
-  M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien'); M.WA = lade('ware'); M.LA = lade('labor');   // AUSBAU-A Lauf 6: Ware (A6a); Lauf 8: Labor (A6b)
+  M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien'); M.WA = lade('ware'); M.LA = lade('labor'); M.FD = lade('fund');   // AUSBAU-A Lauf 6: Ware (A6a); Lauf 8: Labor (A6b); Lauf 9: Fund (A8a)
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 
@@ -36,12 +36,13 @@ const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('c
 const D0 = JSON.parse(DSTR);
 // AUSBAU-A (Lauf 5): Daten der Immobilien (k3im) wie in der Probe-Spieldatei der Spur
 const IMD = fs.readFileSync(path.join(ROOT, 'art/karte3/immobilien-daten.json'), 'utf8');
-const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD) });   // jede Welt eigene Daten (F71)
+const FDD = fs.readFileSync(path.join(ROOT, 'art/karte3/fund-daten.json'), 'utf8');   // AUSBAU-A Lauf 9: Daten Fund (k3fd)
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDD) });   // jede Welt eigene Daten (F71)
 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { spielsek: 30, laden_min: [3, 5], meldung_min_ab: 2, fahndung_ende_min: [20, 60], warten_bus_s: 150, warten_tram_s: 90, taxi_s: 90, steht_v: 1.0, pleiten_monat: 0.03, geld_monat: 0.10,
   ms_runde: 4, geist_runden: 3, halt_m: 4, halt_weg_m: 6, preis_bus: 320, sicht_nah: 60, sicht_fern: 240, kegel: 1.05, d_halt: 3.5, d_taxi: 45, monate: 4,
-  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': 'b0d6ad6', 'src/k3/strassenbahn.js': '2ec33e4', 'src/k3/polizei2.js': 'b687a8f', 'src/k3/betriebe.js': 'e216391', 'src/k3/npc2.js': '0ce007d', 'src/k3/npc.js': 'b687a8f', 'src/k3/arbeit.js': 'dcaab24', 'src/k3/kleinkram.js': '06a262b', 'src/k3/wirtschaft.js': 'e3aa9cf' , 'src/k3/aufstieg.js': 'e216391', 'src/k3/immobilien.js': 'dc2bfdd', 'src/k3/ware.js': 'dc2bfdd', 'src/k3/labor.js': 'dc2bfdd'} };   // AUSBAU-A: npc.js und kleinkram.js seit Paket A3 (Lauf 5), arbeit.js seit A2 Fassung 2 (Lauf 3); npc.js (Art ticken) und polizei2.js (Haken ware_in_tasche) seit A6a (Lauf 6); immobilien.js (Verkaufs-Zähler), ware.js (einlege), labor.js seit A6b (Lauf 8)
+  reihe_motor: [['blase', 'stadt'], ['verkehr', 'verkehr'], ['fuss', 'leute']], stand: { 'src/k3/oepnv.js': 'b0d6ad6', 'src/k3/strassenbahn.js': '2ec33e4', 'src/k3/polizei2.js': 'b687a8f', 'src/k3/betriebe.js': 'e216391', 'src/k3/npc2.js': '0ce007d', 'src/k3/npc.js': 'b687a8f', 'src/k3/arbeit.js': 'dcaab24', 'src/k3/kleinkram.js': '06a262b', 'src/k3/wirtschaft.js': 'e3aa9cf' , 'src/k3/aufstieg.js': 'e216391', 'src/k3/immobilien.js': 'dc2bfdd', 'src/k3/ware.js': 'dc2bfdd', 'src/k3/labor.js': 'dc2bfdd', 'src/k3/fund.js': '51ef6bd'} };   // AUSBAU-A: npc.js und kleinkram.js seit Paket A3 (Lauf 5), arbeit.js seit A2 Fassung 2 (Lauf 3); npc.js (Art ticken) und polizei2.js (Haken ware_in_tasche) seit A6a (Lauf 6); immobilien.js (Verkaufs-Zähler), ware.js (einlege), labor.js seit A6b (Lauf 8); fund.js seit A8a (Lauf 9)
 const STUFEN = ['uhr', 'ereignisse', 'stufen', 'stadt', 'leute', 'verkehr', 'bewegung', 'folgen'];
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < SOLL.sicht_nah) return true; if (d > SOLL.sicht_fern) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < SOLL.kegel; }
 const ORT = n => { const o = D0.orte.find(q => q.n === n); if (!o) throw new Error('Sprungpunkt fehlt: ' + n); return { x: o.x, y: o.z, blick: o.blick || 0 }; };
