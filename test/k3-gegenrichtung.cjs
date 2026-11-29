@@ -63,7 +63,7 @@ const SOLL = {
   // G10: drei Wagen Gegenverkehr, 40/60/80 m vor der Berührung; der lange Wagen 40 m davor; spätestens 15 s nachdem der letzte aus seiner Spur ist, ist der lange 30 m weiter; 45 s
   g10_abst: [40, 60, 80], g10_nach_s: 15, g10_s: 45,
   // G11: Gegenverkehr steht g11_steh_s s mit der Nase an seiner Lage bei der Berührung (Höchsttempo 0,001), dann fährt er; der lange Wagen kommt 40 m davor; spätestens 15 s nach dem Losfahren 30 m weiter
-  g11_steh_s: 20, g11_nach_s: 15, g11_s: 50,
+  g11_steh_s: 40, g11_nach_s: 15, g11_s: 70,
   // G12: 12/12 m, beide 40 m davor, Versatz −10 … +10: höchstens einer fährt anders als ohne Regel, 0 Berührungen, beide kommen weiter
   g12_versatz: [-10, -5, 0, 5, 10], g12_max: 40,
   // G14: beide stehen an ihrer Lage bei der Berührung, der Gegenverkehr n m dahinter (ohne Berührung am Start), 60 s: beide kommen 10 m weiter; Berührungen beim Lösen höchstens wie ohne Regel

@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:18:31+01:00",
- "herzschlag": "2026-11-29T17:30:36+01:00",
+ "herzschlag": "2026-11-29T17:42:28+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
  "paket": "B1g (Gegenrichtung am Knick: langer Wagen wartet, StVO § 6) – angefangen",
  "erledigt": [
@@ -18,5 +18,5 @@
  ],
  "notiz": "Spur B Lauf 10 (29.11., 09:18 – 15:00, Opus 5.5): Prüflauf – alles grün; Ursache des flackernden Ladetests B1 gefunden (12-m-Wagen neben der Nachbarspur am Knick) und als B1f behoben (Prüfung N1–N14 14/14, Gegenproben 28/28, zwei Runden zweiter Prüfer, Pflichtprüfungen wie vorher, alle Ladetests ok, B1-Ladetest 54/54 unter Last). Offen: B1g Gegenrichtung (Frage an den Projektinhaber). Davor: Spur B Lauf 9 (29.11., 05:32 – 09:09): B7, B8, B9; Läufe 1–8: B1–B6 (Einzelheiten im Kurzstand und git log).",
  "naechstes_paket": "keins (spätere Läufe nur prüfen und Schlussstand nachführen; B1g erst nach Antwort des Projektinhabers)",
- "jetzt": "Seit 17:20: Prüfung B1g mit Gegenproben läuft noch (node test/k3-gegenrichtung.cjs; Prüfteil fertig, Gegenproben im Gang, Ende ~17:50); danach Ausgangswert am alten Kern, Pflichtprüfungen, Ladetests"
+ "jetzt": "Seit 17:43: Prüfung B1g mit Gegenproben läuft (node test/k3-gegenrichtung.cjs, 19 Prüfungen + 43 Gegenproben, ~12 min, Ende ~17:55); Teil-Lauf: G16 jetzt grün, G12 1 von 60 knapp"
 }

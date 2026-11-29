@@ -7,7 +7,7 @@ const FEST = 'const fest = (c, cl, n) => !!n && (!this.kannHalten(c, n[0] - cl.p
 const VORA = 'vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);';
 const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && ';
 module.exports = [
-  ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
+  ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a, f); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
   ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'let gibt = (r0.ta || r0.tx) && !(na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF));', 'G3'],
   ['M3 nie „schon drin oder kann nicht halten“', 'verkehr.js', FEST, 'const fest = () => false;', 'G7,G14'],
   ['M4 „kann nicht mehr halten“ zählt nur, wenn schon drin', 'verkehr.js', '(!this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt)', '(cl.pos >= n[0] || !!c.ggDraengt)', 'G7'],
@@ -47,5 +47,7 @@ module.exports = [
   ['M47 wer hält, lässt sofort los (ohne 0,5 s)', 'verkehr.js', 'else if (a.ggHalt && (a.ggLos = (a.ggLos || 0) + 1) < GG.los_n) brems = a.ggB || 0;', '', 'G12,G8'],
   ['M48 wer angefangen hat zu halten, hört unter halt_b auf', 'verkehr.js', 'if (bh >= GG.halt_b || a.ggHalt || a.v * a.v', 'if (bh >= GG.halt_b || a.v * a.v', 'G12,G8'],
   ['M49 der Wartende rechnet nicht mit seinem eigenen Bremsen', 'verkehr.js', 'if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));', '', 'G16,G3'],
+  ['M51 der Wartende rechnet nicht mit dem Halt an der Linie vor ihm', 'verkehr.js', 'if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));', '', 'G16,G3'],
+  ['M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen', 'verkehr.js', 'for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }', '}', 'G12,G2'],
   ['M45 Vorausschau 4 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 4.0', 'G9,G19,G16'],
 ];

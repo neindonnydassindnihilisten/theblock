@@ -229,7 +229,7 @@
       // AUSBAU-B (B1f): lange Wagen neben der Nachbarspur – der Hintere bremst, so wenig es reicht, damit sich die Kästen am Knick nicht berühren
       { const nb = this.nebenspur(a); if (nb) f.nbBrems = nb; }
       // AUSBAU-B (B1g): Gegenrichtung am Knick – wer über die Mitte ragen würde, wartet, bis der Gegenverkehr durch ist (StVO § 6)
-      { const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }
+      { const gg = this.gegenspur(a, f); if (gg) f.ggBrems = gg; }
       if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a, this.hindernisse, 25); if (h < f.gap) { f.gap = h; f.vv = 0; } }
       if (this.fussHindernisse && this.fussHindernisse.length) { const h = this.hindernis(a, this.fussHindernisse, 50); if (h < f.gap) { f.gap = h; f.vv = 0; } }   // Läufer auf dem Übergang (src/k3/fuss.js): 50 m, damit aus 50 km/h ruhig gebremst wird
       // AUSBAU-B (B3a): wer auf der Gegenspur vorbeifährt, ist für den Gegenverkehr ein Hindernis (Nase, Mitte, Heck)
@@ -648,7 +648,7 @@
       M.set(key, z); return z;
     }
     // Verzögerung (m/s²) für a wegen der Gegenrichtung, oder 0
-    gegenspur(a) {
+    gegenspur(a, f0) {
       const ca = this.ggLage(a); if (!ca) { a.ggHalt = false; return 0; }
       const za = this.ggZone(ca.sid, a.l), na = za.find(q => q[1] >= ca.pos) || null, cav = this.ggLage(a, true) || ca;
       // wer drängt (Regel 8, unten), drängt bis aus seiner Zone
@@ -668,9 +668,14 @@
         const X = ts.autos.slice(); for (const j of ts.rein || []) for (const y of this.seg.get('B' + j).autos) X.push(y);
         // dazu, wer die Gegenspur mit der Nase schon verlassen hat und mit dem Heck noch auf ihr liegt (Befund 2.5)
         for (const j of ts.raus || []) for (const y of this.seg.get('B' + j).autos) if (y.d < y.l) X.push(y);
+        // und wer auf der Spur davor mit Weg durch einen Bogen in die Gegenspur kommt (zweiter Prüfer B1g, Befund 2.4: sonst sah man ihn erst im Bogen, und wer nachgab,
+        // musste mit 3,75 m/s² halten – gemessen 29.11., G12 Richtung 117); Lage negativ: Meter bis zum Anfang der Gegenspur
+        const vorher = new Map();
+        for (const j of ts.rein || []) { const bs = this.seg.get('B' + j), fb = this.N.boegen[j], fs = this.seg.get('S' + fb.von[0] + '_' + fb.von[1]); if (!fs) continue;
+          for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }
         for (const x of X) {
           if (x === a || x.fort) continue;
-          const cx = this.ggLage(x); if (!cx || cx.sid !== ts.id) continue;
+          const cx = vorher.has(x) ? { sid: ts.id, r: ca.g, g: ca.r, pos: vorher.get(x), L: ts.L.l } : this.ggLage(x); if (!cx || cx.sid !== ts.id) continue;
           const zx = this.ggZone(cx.sid, x.l), nx = zx.find(q => q[1] >= cx.pos) || null; if (!na && !nx) continue;
           // schon aneinander vorbei: das Heck von x liegt (auf die eigene Spur umgerechnet) hinter dem eigenen Heck
           // (freigegeben nach Regel 8, unten: bis dahin)
@@ -695,11 +700,14 @@
           // eigene Verläufe: gleich schnell, anfahren – und weiter bremsend wie jetzt, so wie der andere einen rechnet (sonst sah der Sattelzug, der für die Kurve bremste, keine Berührung,
           // der anfahrende Gegenverkehr aber schon, und der musste nachgeben – gemessen 29.11., G16)
           const w0 = [konst(a)], wan = anfahren(a, ca), aa = Math.min(0, a.nbAcc || 0); if (wan) w0.push(wan); if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));
+          // und halten an der Haltelinie vor ihm (Ampel, Vorfahrt: f.halt aus voraus0), wenn sie näher ist als das Ende der Spur + 30 m (sonst fuhr der Sattelzug nach dem Warten los,
+          // bremste dann für die rote Ampel am Spurende und stand länger im Knick, als er gerechnet hatte – der Gegenverkehr musste nachgeben; gemessen 29.11., G16 Richtung 117)
+          if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));
           const r0 = trifft(w0); if (!r0.ta && !r0.tx) continue;
           // wer wartet: ragt nur a (und kann noch halten), wartet a – der Gegenverkehr hat Vorrang; ist x schon drin oder kann nicht mehr halten, wartet a;
           // haben beide eine Zone vor sich und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer – gleich, in wessen Zone
           // sie sich berühren würden (gemessen 29.11., Richtung 117/116: zwei 12-m-Wagen, jeder sah die Berührung nur in seiner Zone, beide warteten)
-          const cxv = this.ggLage(x, true) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
+          const cxv = (vorher.has(x) ? null : this.ggLage(x, true)) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
           let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
           // in einen stehenden Wagen fährt keiner, auch wer drin ist oder drängt (gemessen 29.11., G5 saat 302: der drängende Sattelzug fuhr in den Pkw, der für ihn angehalten hatte)
           if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [() => 0]); gibt = r1.ta || r1.tx; }
