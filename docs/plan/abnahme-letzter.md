@@ -1,18 +1,19 @@
-# Abnahme-Bericht 2026-11-29-1537-stadtdesign (29.11.2026)
+# Abnahme-Bericht 2026-11-29-2105-rundgang-d (29.11.2026)
 
-Auftrag im Wortlaut: „Automatischer Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Zweig claude/ausbau-stadt, geplante Aufgabe „THE BLOCK Ausbau D – Stadtdesign“): D1 Bestandsaufnahme der Versorgung (Messwerkzeug tools/karte3/pruef_versorgung.py mit Sollwerten aus Quellen), dann D2 Banken/Automaten/Post, D3 Supermärkte und Läden, D4 Wachen und Telefonzellen, D5 Villen und Stadtbild, D6 weitere Punkte – je Verbindungsplan, Bauzettel, Prüfung zuerst, Generator, Daten, Prüfungen der Kerne, Probe, zweiter Prüfer."
+Auftrag im Wortlaut: „Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste."
 
-**6 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**7 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | D1: Messwerkzeug Versorgung mit Sollwerten aus Quellen, Selbsttest, Ausgangswert | ✔ erfüllt | SELBSTTEST: 5 von 5 Gegenproben erkannt; art/karte3/versorgung-ausgangswert.txt vorhanden und belegt |
-| 2 | D2–D6: Versorgung nach Bewohnern und Wegen – nur noch der Befund Grundschulen (Karten-Chat) | ✔ erfüllt |   - grundschule: 0 Stellen, Soll mindestens 22 (Ziel 22) |
-| 3 | Formen, Netze, Grundstücke und Hauptspieldatei unverändert | ✔ erfüllt | PRÜFUNG GLEICH (gegen f9005ac): 0 Befunde · Wohnungen in Vorderhäusern 44647 → 44392 (-255); SELBSTTEST: 5 von 5 |
-| 4 | Läden L1–L22 ohne Befund, Bevölkerung in Ordnung | ✔ erfüllt | art/karte3/stadt-haeuser/pruefung-laeden.txt vorhanden und belegt; art/karte3/bevoelkerung-pruefung.txt vorhanden und belegt |
-| 5 | Probe-Spieldatei mit Sprungpunkten „Test: Stadt – …“, Ladetest | ✔ erfüllt | dist/der-block-karte3-probe-d.html vorhanden und belegt; art/karte3/probe-versorgung/ladetest-d.txt vorhanden und belegt |
-| 6 | Bauzettel mit Quellen und Annahmen, Wahlen, Lehren, Kurzstand | ✔ erfüllt | docs/plan/bauzettel-banken-ab.md vorhanden und belegt; docs/plan/bauzettel-lebensmittel-ab.md vorhanden und belegt; docs/plan/bauzettel-wachen-ab.md vorhanden und belegt; docs/plan/bauzettel-villen-ab.md vorhanden und belegt; docs/plan/bauzettel-aerzte-ab.md vorhanden und belegt; docs/plan/wahlen-d.md vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
-| 7 | Prüfungen der Kerne auf den neuen Daten gelaufen, Abweichungen mit Ursache im Kurzstand | ◐ teilweise | Betriebe B4, Lieferwagen L1/L10, NPC I N4, Polizei I P5/P10 sind auf den Daten der Spur D rot (Ursachen im Kurzstand); die Kerne gehören anderen Spuren und werden hier nicht geändert, die Prüfungen nicht gelockert (F56) |
+| 1 | Zweiter Prüfer über die ganze Stadt gelaufen, Befunde nummeriert im Auftrag (Feld pruefer_rundgang) | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt |
+| 2 | Befunde behoben oder mit Grund offen (Kurzstand, Schlussstand) | ✔ erfüllt | docs/plan/bauzettel-rundgang-ab.md vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
+| 3 | Formen, Netze, Grundstücke und Hauptspieldatei unverändert | ✔ erfüllt | PRÜFUNG GLEICH (gegen f9005ac): 0 Befunde · Wohnungen in Vorderhäusern 44647 → 44167 (-480) |
+| 4 | Versorgung nur noch der Befund Grundschulen | ◐ teilweise | 2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – jede freie Ecke an einer Wohnstraße liegt dort unter 150 m von Lebensmitteln (nächste 148 m), Frage (i) an den Projektinhaber; kein Lockern der Prüfung (F56). |
+| 5 | Läden L1–L26 ohne Befund, Gegenproben alle (neu L24 Stufe, L25 Hauptlage, L26 Mischung) | ✔ erfüllt | Summe {'gesamt': 484, 'je_lage': {'eigener_bau': 7, 'haus': 433, 'flaeche': 4, 'ladenzeile': 25, 'flaeche_frei': 4, 'frei': 11}, 'leer': 15, 'im_haus': 433, 'gut_gelegen': 429, 'ketten': 45, 'ohne_nam; Gegenprobe (jede Prüfung muss anschlagen): {'L1': True, 'L2': True, 'L3': True, 'L4': True, 'L5': True, 'L6': True, 'L7': True, 'L8': True, 'L9': True, 'L10': True, 'L11': True, 'L13': True, 'L14': Tr |
+| 6 | Probe-Spieldatei mit Sprungpunkt „Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)“, Ladetest | ✔ erfüllt | dist/der-block-karte3-probe-d.html vorhanden und belegt; art/karte3/probe-versorgung/ladetest-d.txt vorhanden und belegt |
+| 7 | Prüfungen der Kerne auf Fassung 7b gelaufen, Abweichungen mit Ursache im Kurzstand | ✔ erfüllt | art/karte3/probe-versorgung/kerne-d.txt vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
+| 8 | Zweiter Prüfer über die Behebung (Fassung 7) gelaufen, Befunde behoben oder mit Grund offen | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt; docs/plan/bauzettel-rundgang-ab.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -25,15 +26,15 @@ Auftrag im Wortlaut: „Automatischer Ausbau-Lauf 1 der Spur D „Stadtdesign“
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „stadtdesign“ um 2026-11-29 16:02, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „stadtdesign“ um 2026-11-29 22:31, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Probe, Prüfer und Okay vor dem Bau |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-1537-stadtdesign ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Sind die ganzen Läden und Immobilien sowie Banken usw. auch “ (29.11.2026, 15:29–15:4x) für 11 gesperrte Dateien |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-2105-rundgang-d ist keine Lieferung |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt · Auftrag 2026-11-29-1957-antworten-d (18:4x) nicht erwähnt · Auftrag 2026-11-29-2105-rundgang-d (20:09) nicht erwähnt (Rückgabewert 1) |
+| Okay-Sperre | ✔ | Okay belegt: „Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusamme“ (2026-11-29 20:09) für 6 gesperrte Dateien |
 
 ## Fehler
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt (Rückgabewert 1)
+- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt · Auftrag 2026-11-29-1957-antworten-d (18:4x) nicht erwähnt · Auftrag 2026-11-29-2105-rundgang-d (20:09) nicht erwähnt (Rückgabewert 1)

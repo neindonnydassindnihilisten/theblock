@@ -65,5 +65,7 @@ Keine Prüfung wurde gelockert (F56). Zahlen, die sich verschieben: Läden 469 o
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
 - Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
 
-## Abnahme
-ABNAHME
+## Abnahme (Lauf 4, Auftrag 2026-11-29-2105-rundgang-d)
+`python3 tools/abnahme.py`: 7 erfüllt, 1 teilweise (Versorgung 2 Befunde: Grundschulen, Eckladen Ostvorstadt 3/4 – Frage i); Daueranforderungen grün bis auf **„Übergabe vollständig“** – `uebergabe.md` erwähnt die Aufträge 2026-11-29-1529, -1957-antworten-d und -2105-rundgang-d nicht; Ausbau-Läufe dürfen `uebergabe*.md` nicht ändern (`ausbau-1127.md` 3.4) → im Zusammenführ-Lauf nachtragen. Eigene Fehler der ersten Abnahme (Zitat nicht wörtlich, drei statt vier Probestellen, Okay ohne Feld `zeit`) behoben.
+
+**Spur D fertig – 29.11.2026, 22:52** (Liste der geplanten Aufgabe abgearbeitet und geprüft; kein neues Paket).
