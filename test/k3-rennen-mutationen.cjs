@@ -81,7 +81,7 @@ module.exports = [
   ['M70 Rennen ohne Ende', 'rennen.js', "if (this.gegner.length && this.gegner.every(g => g.ziel_t !== null)) { this.platz = this.gegner.length + 1; return this.ende(false, 'zu_langsam'); }", '', 'R6,R7'],
   ['M71 Gegner im Ziel erst auf der Linie', 'rennen.js', 'if (g.s >= K.laenge - R.tor_r) { g.v = 0; g.ziel_t = this.t; }', 'if (g.s >= K.laenge) { g.s = K.laenge; g.v = 0; g.ziel_t = this.t; }', 'R4'],
   ['M72 Sprint sperrt bis zum Ende des letzten Versuchs', 'rennen.js', 'return this.fertig(P, beste.segs.slice(0, last + 1), false);', 'return this.fertig(P, beste.segs, false);', 'R3'],
-  ['M73 Runde mit einem Stück zu viel', 'rennen.js', 'const neu_ = segs.slice(0, PS[PS.length - 1] + 1);', 'const neu_ = segs.slice();', 'R3'],
+  // M73 (Runde mit einem Stück zu viel) gestrichen: gleichwertig – eine Runde schließt immer auf dem zuletzt angehängten Stück, das Kürzen ist dort ohne Wirkung
   ['M74 dieselbe Strecke wieder', 'rennen.js', "if (zu && this.letzte.get(Tf.id) === neu_.join(',') && v < R.versuche - 1) continue;", '', 'R3'],
   ['M75 Fans auf anderen Fahrbahnen', 'rennen.js', 'if (this.spurNah(x, y) < R.fan_spur_m) continue;', '', 'R9'],
   ['M76 Treffen im Blick aufgebaut', 'rennen.js', 'if (this.szene_sichtbar(K.map(p => p.id))) return;', '', 'R9'],

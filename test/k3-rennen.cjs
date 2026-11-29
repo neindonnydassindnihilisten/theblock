@@ -152,6 +152,20 @@ if (will('R3')) {
     T.RN.ende(false, 'test'); lauf(T, 0.2); geld(T, 600, 'w'); setze(T, TR[ti].x, TR[ti].y); const r2 = T.RN.starte(); if (!r2.ok) f.push('zweites Rennen: ' + r2.grund); else if (JSON.stringify(T.RN.kurs.segs) === JSON.stringify(K.segs)) f.push('Treffpunkt ' + ti + ': zweite Strecke gleich der ersten');
     t.push(TR[ti].id + ': ' + (K.runde ? 'Runde' : 'Sprint') + ' ' + K.laenge.toFixed(0) + ' m, ' + K.tore.length + ' Tore, ' + S.length + ' Stücke');
   }
+  // 12 Strecken (je Treffpunkt 4 Rennen hintereinander): Länge, Gassen; dazu ein erzwungener Sprint (ohne Runde: runde_m 0): das letzte Stück enthält das Ziel
+  { const T = welt({ saat: 125 }); T.W.schritt(); let n = 0, lang = 0, gas = 0, Lmin = Infinity, Lmax = 0;
+    if (T.RN.R.min_m !== SOLL.min_m || T.RN.R.max_m !== SOLL.max_m) f.push('Grenzen der Strecke ' + T.RN.R.min_m + '–' + T.RN.R.max_m + ' m statt 510–1 620');
+    for (let ti = 0; ti < TR.length; ti++) for (let k = 0; k < 4; k++) { setze(T, TR[ti].x, TR[ti].y); geld(T, 600, 'w'); const r = T.RN.starte(); if (!r.ok) continue; n++; const K = r.kurs; Lmin = Math.min(Lmin, K.laenge); Lmax = Math.max(Lmax, K.laenge);
+      if (K.laenge < SOLL.min_m - 0.5 || K.laenge > SOLL.max_m + 0.5) lang++;
+      const S = K.segs; for (let i = 2; i < S.length; i++) { const x = T.V.seg.get(S[i]); if (x.art !== 'spur' || RICHT.get(x.r).kl !== 'gasse') continue; const vor = T.V.seg.get(S[i - 2]); if (vor.raus.map(b => T.V.seg.get('B' + b)).some(b => b && T.V.seg.get(b.nach) && RICHT.get(T.V.seg.get(b.nach).r).kl !== 'gasse')) { gas++; break; } }
+      T.RN.ende(false, 'test'); }
+    if (n < 10) f.push('nur ' + n + ' von 12 Rennen gestartet'); if (lang) f.push(lang + ' Strecken außerhalb 510–1 620 m'); if (gas) f.push(gas + ' Strecken mit Gasse trotz anderem Weg'); if (!lang && !gas && n >= 10) t.push(n + ' Strecken ' + Lmin.toFixed(0) + '–' + Lmax.toFixed(0) + ' m, ohne vermeidbare Gasse');
+    T.RN.R.runde_m = 0; setze(T, TR[0].x, TR[0].y); geld(T, 600, 'w'); const r = T.RN.starte(); if (!r.ok) f.push('Sprint: ' + r.grund); else { const K = r.kurs, e = K.weg[K.weg.length - 1], S = K.segs; if (K.runde) f.push('Sprint erzwungen, aber Runde');
+      if (abLinie(T.V.seg.get(S[S.length - 1]).L.p, e.x, e.y) > 0.5) f.push('Sprint: Ziel nicht auf dem letzten Stück (Sperre reicht darüber hinaus)'); else t.push('Sprint ' + K.laenge.toFixed(0) + ' m, Sperre bis zum Ziel');
+      T.RN.ende(false, 'test');
+      // mit verschiedenen Höchstlängen (das Ziel fällt mal in einen Bogen, mal in eine Spur): immer auf dem letzten Stück
+      let falsch = 0, gez = 0; for (let mx = 560; mx <= 1600; mx += 40) { T.RN.R.max_m = mx; setze(T, TR[0].x, TR[0].y); geld(T, 600, 'w'); const q = T.RN.starte(); if (!q.ok) continue; gez++; const K2 = q.kurs, e2 = K2.weg[K2.weg.length - 1]; if (abLinie(T.V.seg.get(K2.segs[K2.segs.length - 1]).L.p, e2.x, e2.y) > 0.5) falsch++; T.RN.ende(false, 'test'); }
+      T.RN.R.max_m = SOLL.max_m; if (falsch) f.push(falsch + ' von ' + gez + ' Sprints sperren über das Ziel hinaus'); else t.push(gez + ' Sprints mit 560–1 600 m: Sperre bis zum Ziel'); } }
   { const k = () => { const T = welt({ saat: 124 }); T.W.schritt(); starte(T); return JSON.stringify(T.RN.kurs && T.RN.kurs.segs); }; if (k() !== k()) f.push('gleiche Saat: andere Strecke'); else t.push('gleiche Saat: gleiche Strecke'); }
   pruef(P_('R3'), !f.length, f.length ? f : t);
 }
@@ -177,6 +191,8 @@ if (will('R4')) {
         const k = Math.max(0, Math.min(K.weg.length - 1, Math.floor(g.s / 5))); const vk = Math.sqrt(GEGNER[j].quer * radius(K.weg, k)); if (g.s > 0 && g.v > vk + 0.5) { kurve++; vmaxK = Math.max(vmaxK, g.v - vk); } } }
     void v0;
     if (zuSchnell) f.push(zuSchnell + '-mal über der Spitze'); if (kurve) f.push(kurve + '-mal zu schnell in der Kurve (bis ' + vmaxK.toFixed(1) + ' m/s drüber)'); if (maxA > SOLL.anfahren + 0.01) f.push('Anfahren ' + maxA.toFixed(2) + ' m/s²'); if (maxB > SOLL.bremsen + 0.5) f.push('Bremsen ' + maxB.toFixed(2) + ' m/s² (soll höchstens 7: rechtzeitig vor der Kurve)');
+    if (G.some(g => g.prof.some(v => v > g.vmax + 1e-9))) f.push('Tempo-Profil über der Spitze');
+    for (const g of G) if (g.ziel_t !== null && (g.s < K.laenge - SOLL.tor_r - 1e-9 || g.s > K.laenge - SOLL.tor_r + g.vmax / RUNDEN + 1e-6)) f.push('Gegner im Ziel bei s = ' + g.s.toFixed(1) + ' (soll ' + (K.laenge - SOLL.tor_r).toFixed(1) + ', 12 m vor der Linie wie der Spieler)');
     const zt = G.map(g => g.ziel_t); if (zt.some(z => z === null)) f.push('nicht alle Gegner im Ziel (' + zt.join(', ') + ')'); else {
       for (let i = 0; i < G.length; i++) { const tmin = K.laenge / G[i].vmax, z = zt[i]; if (z < tmin || z > K.laenge / 10) f.push('Gegner ' + i + ': ' + z.toFixed(1) + ' s für ' + K.laenge.toFixed(0) + ' m (soll zwischen Länge/Spitze und Länge/10 m/s)'); }
       if (Math.max(...zt) - Math.min(...zt) < 0.5) f.push('alle Gegner gleich schnell (' + zt.map(z => z.toFixed(1)).join(' / ') + ' s): die Kraft wirkt nicht');
@@ -304,7 +320,9 @@ if (will('R9')) {
       if (Math.abs(F.length - soll) > Math.max(3, soll * 0.05)) f.push(F.length + ' Fans statt ' + soll); if (schlecht) f.push(schlecht + ' Fans nicht 7 m neben der Strecke');
       { const naheSpur = F.filter(x => spurAb(x.x, x.y) < SOLL.fan_spur_m - 0.05).length; if (naheSpur) f.push(naheSpur + ' Fans auf einer Fahrbahn (näher als 3,5 m an einer Spur)'); }
       const ab = F.filter(x => x.absperr).length; if (ab < F.length * 0.3 || ab > F.length * 0.7) f.push(ab + ' Absperrautos von ' + F.length); if (!f.length) t.push(F.length + ' Fans 7 m neben der Strecke, ' + ab + ' mit Absperrauto'); } }
-  { const T = welt({ saat: 182, treff: TI, stunde: 14, ort: { x: TM.x + 30, y: TM.y } }); lauf(T, 2); if ((T.RN.szene.get(TM.id) || []).length) f.push('tags ein Tuningtreffen'); else t.push('tags: keins'); }
+  // tags, außer Sicht (140 m, Rücken): keins; nachts im Blick (30 m, hinsehend): keins (wird nicht im Blick aufgebaut)
+  { const T = welt({ saat: 184, treff: TI, ort: { x: TM.x + 30, y: TM.y, blick: Math.PI } }); for (const p of NETZ.parken) if (Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && T.V.belegt.get(p.id) === 'fest') T.V.belegt.delete(p.id); lauf(T, 2); if ((T.RN.szene.get(TM.id) || []).length) f.push('nachts im Blick aufgebaut'); else t.push('nachts im Blick: nicht aufgebaut'); }
+  { const T = welt({ saat: 182, treff: TI, stunde: 14, ort: { x: TM.x + 140, y: TM.y, blick: 0 } }); for (const p of NETZ.parken) if (Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && T.V.belegt.get(p.id) === 'fest') T.V.belegt.delete(p.id); let je = 0; lauf(T, 2, () => { je = Math.max(je, (T.RN.szene.get(TM.id) || []).length); }); if (je) f.push('tags zwischendurch ein Treffen (' + je + ' Wagen)'); if ((T.RN.szene.get(TM.id) || []).length) f.push('tags ein Tuningtreffen'); else t.push('tags: keins'); }
   { const T = welt({ saat: 183, treff: TI, ort: { x: TM.x + 140, y: TM.y, blick: 0 } }); for (const p of NETZ.parken) if (Math.hypot(p.x - TM.x, p.y - TM.y) <= SOLL.szene_m && T.V.belegt.get(p.id) === 'fest') T.V.belegt.delete(p.id); lauf(T, 2); const S = [...(T.RN.szene.get(TM.id) || [])];
     // 6 Uhr, im Blick: bleibt
     T.W.spieler.x = TM.x + 30; T.W.spieler.blick = Math.PI; T.W.uhr.t = Math.floor(T.W.uhr.t / 86400 + 1) * 86400 + 6.2 * 3600; lauf(T, 1); if (!S.length) f.push('6 Uhr: Fall leer'); else if ((T.RN.szene.get(TM.id) || []).length !== S.length) f.push('6 Uhr im Blick: Treffen verschwindet'); else t.push('6 Uhr im Blick: bleibt');
