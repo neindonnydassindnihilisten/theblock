@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T07:59:00+01:00",
- "herzschlag": "2026-11-29T09:31:39+01:00",
+ "herzschlag": "2026-11-29T09:35:22+01:00",
  "auftrag": "2026-11-29-0759-ausbau-a",
- "paket": "A10b Ware nehmen (Probe neu, k3-gesamt)",
+ "paket": "A10b Ware nehmen (k3-gesamt)",
  "erledigt": [
   "A1",
   "A2",
