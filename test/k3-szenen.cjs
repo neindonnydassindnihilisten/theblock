@@ -16,7 +16,7 @@ const PRUEF = ['Z1 Takt und Auswahl', 'Z2 Prügelei', 'Z3 Handtaschenraub', 'Z4 
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
   takt: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
-  meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60',
+  meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60', arten_n: 2000, arten_tol: 0.035,
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
 };
@@ -109,8 +109,25 @@ versuch(0, () => { (() => {
   // Raub nur mit einem Kriminellen im Paar; Arten über viele Szenen je rund zur Hälfte (Paar mit einem Kriminellen)
   (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); if (T.Z.waehle_paar('raub')) f.push('Raub-Paar ohne Kriminellen'); const r = T.Z.starte('raub', P.a, P.b); if (!r || r.ok || r.grund !== 'kein_taeter') f.push('Raub ohne Kriminellen: ' + JSON.stringify(r));
     P.b.npc.gruppe = 'Kriminelle'; const w = T.Z.waehle_paar('raub'); if (!w || !w.includes(P.b.nr)) f.push('Raub-Paar mit Kriminellem nicht gewählt'); })();
-  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); let r = 0, n = 0; for (let k = 0; k < 200; k++) { const x = T.Z.starte(null, P.a, P.b); if (x && x.ok) { n++; if (x.art === 'raub') r++; } T.Z.beende('test'); P.a.v = 0; P.b.v = 0; T.N.r.delete(P.a.nr); T.N.r.delete(P.b.nr); }
-    MESS.push('Arten: ' + r + ' Raube von ' + n + ' Szenen'); if (n < 200 || Math.abs(r / n - SOLL.anteil_raub) > 0.1) f.push('Arten: ' + r + ' Raube von ' + n); })();
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); let r = 0, n = 0; for (let k = 0; k < SOLL.arten_n; k++) { const x = T.Z.starte(null, P.a, P.b); if (x && x.ok) { n++; if (x.art === 'raub') r++; } T.Z.beende('test'); P.a.v = 0; P.b.v = 0; T.N.r.delete(P.a.nr); T.N.r.delete(P.b.nr); }
+    MESS.push('Arten: ' + r + ' Raube von ' + n + ' Szenen'); if (n < SOLL.arten_n || Math.abs(r / n - SOLL.anteil_raub) > SOLL.arten_tol) f.push('Arten: ' + r + ' Raube von ' + n); })();
+  // Nachlauf Lauf 6 (29.11., grüne Gegenproben der Fassung 2): Liegende ohne Reaktion; Wand zwischen beiden (Sicht wie NPC I, auch nur in eine Richtung); jedes Paar kommt dran, auch das letzte;
+  // keine zweite Szene, solange eine läuft; Takt ab dem Beginn der Prügelei; ohne Paar erst nach dem nächsten Takt wieder
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); if (!T.Z.waehle_paar()) { f.push('liegt ohne Reaktion: Fall leer'); return; }
+    const S = T.K.neu(P.a); S.lage = 'umgehauen'; S.bis = 1e12; if (!T.K.liegt(P.a) || T.N.r.has(P.a.nr)) { f.push('liegt ohne Reaktion: Fall leer'); return; }
+    const w = T.Z.waehle_paar(); if (w && w.includes(P.a.nr)) f.push('Liegender ohne Reaktion gewählt'); })();
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); if (!T.Z.waehle_paar()) { f.push('Wand: Fall leer'); return; } const frei = T.N.frei.bind(T.N), qa = T.F.lage(P.a);
+    for (const [name, zu] of [['Wand', () => false], ['Wand nur von a aus', (x, y) => !(Math.abs(x - qa.x) < 1e-9 && Math.abs(y - qa.y) < 1e-9)], ['Wand nur von b aus', (x, y) => Math.abs(x - qa.x) < 1e-9 && Math.abs(y - qa.y) < 1e-9]]) {
+      T.N.frei = (x, y, x2, y2) => zu(x, y) && frei(x, y, x2, y2); if (T.Z.waehle_paar()) f.push(name + ': Paar trotzdem gewählt'); T.N.frei = frei; }
+    if (!T.Z.waehle_paar()) f.push('Wand: ohne Wand kein Paar mehr'); })();
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }), c = T.F.neu(P.g.i, 2 + 2.9, true); c.v = 0; c.seite = 0.5; c.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; schritte(T, 1);
+    const alle = T.Z.paare('pruegelei'); if (alle.length !== 3) { f.push('letztes Paar: Fall leer, ' + alle.length + ' Paare'); return; } const n = new Map(); for (let k = 0; k < 300; k++) { const w = T.Z.waehle_paar(); n.set(String(w), (n.get(String(w)) || 0) + 1); }
+    for (const q of alle) if (!(n.get(String(q)) >= 50)) f.push('Paar ' + q + ' kaum gewählt (' + (n.get(String(q)) || 0) + ' von 300)'); MESS.push('drei Paare in 300 Wahlen: ' + alle.map(q => n.get(String(q)) || 0).join('/')); })();
+  (() => { const T = welt({}); const P = paar(T, 2, { v: 0 }), Q = paar(T, 2, { v: 0 }); schritte(T, 1); const r1 = T.Z.starte('pruegelei', P.a, P.b), r2 = T.Z.starte('pruegelei', Q.a, Q.b);
+    if (!r1.ok) { f.push('zweite Szene: Fall leer'); return; } if (r2.ok || r2.grund !== 'laeuft' || T.Z.szene.a !== P.a.nr || T.Z.z.pruegeleien !== 1) f.push('zweite Szene neben der ersten: ' + JSON.stringify(r2));
+    const e = T.Z.echt; if (Math.abs(T.Z.naechste - (e + SOLL.takt)) > 1e-9) f.push('Takt nach der Prügelei nicht ab dem Beginn: ' + (T.Z.naechste - e)); })();
+  (() => { const T = welt({}), n = rd(SOLL.takt); schritte(T, n + rd(10)); if (T.Z.z.ohne_paar !== 1) f.push('ohne Paar: ' + T.Z.z.ohne_paar + ' Versuche in 130 s statt 1');
+    if (Math.abs(T.Z.naechste - 2 * SOLL.takt) > 1 / RD + 1e-9) f.push('ohne Paar: nächster Versuch bei ' + T.Z.naechste + ' s statt ' + 2 * SOLL.takt); })();
   pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler 80 ja / 80,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
 })(); });
 
@@ -141,6 +158,19 @@ versuch(1, () => { (() => {
     if (!E.length || E[0].daten.grund !== 'unterbrochen') f.push('Gefahr: Ende ' + JSON.stringify(E.map(e => e.daten))); if (!T.N.r.has(P.a.nr) && !T.N.r.has(P.b.nr)) f.push('Gefahr: keiner reagiert'); })();
   (() => { const T = welt({ regeln: AUS }); polizei_weg(T); const P = paar(T, 2, { v: 0 }); schritte(T, 1); T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(2)); T.C.nimm_auf(P.b, 'meile', false); T.C.vergeltung.set(P.b.nr, 1e12); schritte(T, 3); if (!T.C.angreifer.has(P.b.nr)) { f.push('Angriff: Fall leer'); return; }
     if (T.Z.szene) f.push('Angriff: Szene läuft weiter'); if (P.a.v !== SOLL.gehtempo) f.push('wer stand, geht mit ' + P.a.v + ' statt ' + SOLL.gehtempo); })();
+  // Nachlauf Lauf 6: eine fremde Reaktion ab Schwere 2 unterbricht, Schwere 1 nicht (die Szene läuft, die Reaktion endet); die eigene Reaktion auf den eigenen Streit unterbricht nie
+  // (auch nicht, wenn schon Schwere 1 unterbräche); wer während der Szene liegt, beendet sie; nach der Szene das Gehtempo von vorher (0,9 m/s)
+  for (const [name, schwere, soll] of [['fremde Reaktion Schwere 2', 2, false], ['fremde Reaktion Schwere 1', 1, true]]) (() => {
+    const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(2)); const q = T.F.lage(P.a);
+    T.N.starte(P.a, 'gaffen', schwere, [q.x + 5, q.y], -7); schritte(T, 2); if (!!T.Z.szene !== soll) f.push(name + ': Szene ' + (T.Z.szene ? 'läuft weiter' : 'beendet'));
+    if (soll && T.N.r.has(P.a.nr)) f.push(name + ': Reaktion bleibt in der Szene'); if (!soll && T.Z.z.unterbrochen !== 1) f.push(name + ': nicht als unterbrochen gezählt'); })();
+  (() => { const T = welt({ regeln: Object.assign({ unterbricht_ab: 1 }, AUS) }); const P = paar(T, 2, { v: 0, pa: { angst: 0, jaehzorn: 100 }, pb: { angst: 100, jaehzorn: 0 } }); schritte(T, 1); T.Z.starte('pruegelei', P.a, P.b);
+    let eigene = 0, ende = null; const e0 = T.ev.length; for (let k = 0; k < rd(SOLL.pruegelei.dauer) - 1; k++) { T.W.schritt(); if (!T.Z.szene && ende === null) ende = k; }
+    const S = evs(T, 'streit', e0).length; if (ende !== null || T.Z.z.unterbrochen) f.push('eigener Streit unterbricht (Runde ' + ende + ', ' + S + ' Streite)'); if (S < 5) f.push('eigener Streit: Fall leer, ' + S + ' Streite'); })();
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(2)); const S = T.K.neu(P.b); S.lage = 'umgehauen'; S.bis = 1e12; const e0 = T.ev.length; schritte(T, 2);
+    if (T.N.r.has(P.b.nr)) { f.push('liegt in der Szene: Fall leer (Reaktion)'); return; } if (T.Z.szene) f.push('wer in der Szene liegt, beendet sie nicht'); const E = evs(T, 'szene_ende', e0); if (!E.length || E[0].daten.grund !== 'unterbrochen') f.push('liegt: Ende ' + JSON.stringify(E.map(e => e.daten))); })();
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0.9 }); schritte(T, 1); if (P.a.v !== 0.9) { f.push('Gehtempo 0,9: Fall leer'); return; } T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(2)); T.Z.beende('test');
+    if (P.a.v !== 0.9 || P.b.v !== 0.9) f.push('nach der Szene ' + P.a.v + ' / ' + P.b.v + ' m/s statt 0,9 wie vorher'); })();
   pruef(PRUEF[1], f, 'beide stehen 30 s ohne eigene Reaktion, Streit alle 5 s am Ort (6 Ereignisse), Start und Ende; der Ängstlichere flieht vor dem Sieger, der Sieger geht in seine Richtung weiter; Zuschauer reagieren; Gefahr oder Angriff unterbricht; Gehtempo');
 })(); });
 
@@ -150,7 +180,8 @@ versuch(2, () => { (() => {
   for (const [name, pa, pb, soll] of [['Krimineller a', { gruppe: 'Kriminelle', jaehzorn: 10 }, { jaehzorn: 90 }, 'a'], ['Krimineller b', { jaehzorn: 90 }, { gruppe: 'Kriminelle', jaehzorn: 10 }, 'b'], ['beide, Jähzorn', { gruppe: 'Kriminelle', jaehzorn: 30 }, { gruppe: 'Kriminelle', jaehzorn: 70 }, 'b'], ['beide gleich', { gruppe: 'Kriminelle' }, { gruppe: 'Kriminelle' }, 'klein']]) (() => {
     const T = welt({ regeln: AUS }); const P = paar(T, 2, { pa, pb }); polizei_weg(T); schritte(T, 1); const e0 = T.ev.length, z0 = T.N.zeugen.length, p0 = T.P.fahndung.punkte, d0 = dist(T, P.a, P.b);
     const t = soll === 'a' ? P.a : soll === 'b' ? P.b : (P.a.nr < P.b.nr ? P.a : P.b), o = t === P.a ? P.b : P.a, qo = T.F.lage(o), qt = T.F.lage(t);
-    const r = T.Z.starte('raub', P.a, P.b); if (!r || !r.ok) { f.push(name + ': Start ' + JSON.stringify(r)); return; } schritte(T, 2);
+    const r = T.Z.starte('raub', P.a, P.b); if (!r || !r.ok) { f.push(name + ': Start ' + JSON.stringify(r)); return; } if (T.Z.szene) f.push(name + ': Raub bleibt als Szene'); schritte(T, 2);
+    if (evs(T, 'szene_ende', e0).length !== 1 || T.Z.z.unterbrochen) f.push(name + ': Ende ' + JSON.stringify(evs(T, 'szene_ende', e0).map(e => e.daten)) + ', unterbrochen ' + T.Z.z.unterbrochen);
     const E = evs(T, 'panik', e0); if (E.length !== 1 || E[0].daten.nr !== o.nr || E[0].daten.taeter !== t.nr || E[0].von !== SOLL.ereignis.von || Math.abs(E[0].x - qo.x) > 1e-6 || Math.abs(E[0].y - qo.y) > 1e-6) f.push(name + ': Panik ' + JSON.stringify(E.map(e => [e.daten, e.x, e.y])) + ' statt Opfer ' + o.nr);
     const rt = T.N.r.get(t.nr), ro = T.N.r.get(o.nr); if (!rt || rt.art !== 'fliehen' || !ro || ro.art !== 'fliehen') f.push(name + ': fliehen ' + (rt && rt.art) + ' / ' + (ro && ro.art));
     else if (Math.abs(rt.x - qo.x) > 0.5 || Math.abs(ro.x - qt.x) > 0.5) f.push(name + ': fliehen nicht voreinander');
@@ -182,6 +213,11 @@ versuch(3, () => { (() => {
     if (T.Z.szene) f.push('Blase ' + wen + ': Szene läuft weiter'); if (!(bleibt.v > 0)) f.push('Blase ' + wen + ': der andere bleibt stehen'); if (T.Z.z.abgebrochen !== 1) f.push('Blase ' + wen + ': Zähler'); })();
   (() => { const T = welt({ regeln: AUS }); polizei_weg(T); const P = paar(T, 2), z = T.F.neu(P.g.i, 2 + 2 + 6, true); z.v = 0; z.seite = 0.5; z.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 100, jaehzorn: 0, gesetz: 50 };
     schritte(T, 1); T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(1)); const e0 = T.ev.length, r = faust(T, z); schritte(T, 3); if (!r.ok || r.opfer !== z.nr) { f.push('Zuschauer: Fall leer'); return; } const E = evs(T, 'szene_ende', e0); if (E.some(e => e.daten.grund === 'gestoert') || T.Z.z.gestoert) f.push('Treffer am Zuschauer gilt als Stören'); })();
+  // Nachlauf Lauf 6: stört der Spieler, reagiert der andere mit der Schwere seiner Tat wie ohne Szene (die Art wählt NPC I nach eigenem Zufall) – die Szene gibt ihm keine eigene Flucht
+  (() => { const R = []; for (const mit of [true, false]) { const T = welt({ regeln: AUS }); polizei_weg(T); const P = paar(T, 2, { v: 0, pa: { angst: 100, jaehzorn: 0, gesetz: 100 }, pb: { angst: 100, jaehzorn: 0, gesetz: 100 } }); schritte(T, 1);
+      if (mit) T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(2)); T.N.r.delete(P.b.nr); const r = faust(T, P.a); if (!r.ok || r.opfer !== P.a.nr) { f.push('gestört wie ohne Szene: Fall leer'); return; } schritte(T, 3);
+      const x = T.N.r.get(P.b.nr); R.push(x ? x.schwere : -1); }
+    if (R.length === 2 && (R[0] !== R[1] || R[1] !== 2)) f.push('gestört: der andere reagiert mit Schwere ' + R[0] + ' statt wie ohne Szene ' + R[1] + ' (Körperverletzung: 2)'); MESS.push('gestört, Schwere des anderen: ' + R.join(' = ')); })();
   pruef(PRUEF[3], f, 'Faust an a oder b, Schuss an b: Szene endet („gestört“), der andere ist Zeuge deiner Tat; Beteiligter a oder b aus der Blase: Ende, der andere geht weiter; Treffer an einem Zuschauer stört nicht');
 })(); });
 
@@ -198,6 +234,10 @@ versuch(4, () => { (() => {
       ['Gehtempo', () => { Z.szene.v0[0] += 1; return () => Z.szene.v0[0] -= 1; }], ['Ort x', () => { Z.szene.x += 1; return () => Z.szene.x -= 1; }], ['Ort y', () => { Z.szene.y += 1; return () => Z.szene.y -= 1; }], ['eigene Streite', () => { Z.szene.ev.push(1); return () => Z.szene.ev.pop(); }], ['alte Richtung', () => { Z.szene.weg[0].vor = !Z.szene.weg[0].vor; return () => Z.szene.weg[0].vor = !Z.szene.weg[0].vor; }], ['alte Stelle', () => { Z.szene.weg[1].s += 1; return () => Z.szene.weg[1].s -= 1; }], ['Wartende', () => { Z.warte.push({ art: 'x' }); return () => Z.warte.pop(); }], ['Zähler', () => { Z.z.pruegeleien++; return () => Z.z.pruegeleien--; }]]) {
       const zur = an(); n++; if (JSON.stringify(Z.zustand()) === z0) f.push('Zustand ohne ' + name); zur(); }
     Z.szene.a = 999999; if (!Z.pruefe().szene_ohne_laeufer) f.push('Selbstprüfung sieht Szene ohne Läufer nicht'); })();
+  // Nachlauf Lauf 6: der eigene Zufall wird nur bei einer Wahl gezogen (Art, Paar, Verlierer bei Gleichstand) – 20 s ohne Szene: kein Zug; eine Prügelei mit verschiedenen Profilen: ein Zug (das Paar wird übergeben, Art fest)
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0, pa: { angst: 80, jaehzorn: 20 } }); schritte(T, 1); let n = 0; const z = T.Z.zufall, alt = z.zahl.bind(z); z.zahl = () => { n++; return alt(); };
+    schritte(T, rd(20)); const n0 = n; T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(SOLL.pruegelei.dauer) + 2); z.zahl = alt;
+    if (n0 !== 0) f.push('Zufall ohne Szene ' + n0 + '-mal gezogen'); if (n !== 0) f.push('Zufall bei fester Art, festem Paar und klarem Verlierer ' + n + '-mal gezogen'); if (T.Z.z.pruegeleien !== 1) f.push('Zufall: Fall leer'); })();
   // Langlauf: 12 echte Minuten an der Meile mit Leuten, Selbstprüfungen aller Kerne, höchstens eine Szene zugleich
   (() => { const T = welt({ saat: 9, leute: 3, dichte: 1.5, stunde: 22 }); let fehler = 0; for (let s = 0; s < 720; s++) { schritte(T, 30); if (s % 20 === 0) for (const [k, v] of [...Object.entries(T.Z.pruefe()), ...Object.entries(T.K.pruefe()), ...Object.entries(T.N.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 6) f.push('Sekunde ' + s + ': ' + k + ' = ' + v); } }
     const z = T.Z.z; MESS.push('Langlauf 12 echte Minuten: ' + z.pruegeleien + ' Prügeleien, ' + z.raube + ' Raube, ' + z.ohne_paar + ' ohne Paar'); if (z.pruegeleien + z.raube < 4) f.push('Fall leer: ' + JSON.stringify(z)); if (z.pruegeleien + z.raube > 720 / SOLL.takt + 1) f.push('zu viele Szenen: ' + JSON.stringify(z)); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen'); })();
