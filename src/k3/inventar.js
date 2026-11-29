@@ -21,7 +21,7 @@
     plaetze: 4, plaetze_tasche: 8, max_kg: 30,
     tempo: { ab_kg: 10, bei_max: 0.6 },
     waffen_kg: { pistole: 1.0, revolver: 1.2, mp: 3.0, flinte: 3.5, abgesaegt: 2.5, kalasch: 4.3, sniper: 6.0, baseball: 1.0, messer: 0.2, schlagring: 0.2, machete: 0.8 },
-    laden_m: 3, ablage_m: 3, ablage_max: 40, hehler_anteil: 0.6,
+    laden_m: 3, ablage_m: 3, ablage_max: 40,   // der Hehler (60 %) steht in den Daten: Feld anteil je Laden
     verdacht_s: 30, verdacht: [0, 60],      // alle 30 echte s; Reichweite 0 (NPC I nimmt Sicht 20 m aus seiner Art), Dauer 60 Spielsekunden
     kauf: [0, 60]
   };

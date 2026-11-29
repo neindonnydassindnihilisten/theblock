@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T17:06:50+01:00",
+ "herzschlag": "2026-11-29T17:14:12+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8: Kern und Prüfung 6/6; Prüfungen von NPC I, Polizei I/II und Vergleichsstände der übrigen Prüfungen als Nächstes",
  "erledigt": [
@@ -9,5 +9,5 @@
   "C2 Nahkampf"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "C5-Nachprüfung (69 Zeilen, seit 16:57, rund 26 von 69, Ende etwa 17:30); C8: Prüfungen der geänderten Kerne npc.js und polizei2.js"
+ "jetzt": "C5-Nachprüfung (seit 16:57, 37 von 69, Ende etwa 17:35); Prüfungen der geänderten Kerne laufen (Kampfreaktion, Szenen, Heist, Inventar; danach Polizei I/II nach tieferem Klon); Ausgangswert Ladetest C8"
 }

@@ -21,8 +21,8 @@ const SOLL = {
   salve_pause_s: 10, neu_s: 20, neu_m: 30, ereignis: { dauer: 60, von: 'spieler', reichweite: 0 },
   polizei: { ab_stufe: 2, reich: 30, erkannt_s: 60, zugleich: 2, streife: { takt: 1.5, p: 0.4, schaden: 15 }, sek: { takt: 1, p: 0.5, schaden: 20 }, ereignis_m: 150, dauer: 60, zustaende: ['einsatz', 'sucht', 'steht', 'zugriff'] },
   leben: 100, runden_je_s: 30, alt: 'f9005ac',
-  unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
-  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js']
+  unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
+  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js', 'src/k3/polizei2.js']   // polizei2.js: Block AUSBAU-C des Pakets C8 (Lauf 6, 29.11.)
 };
 const RD = SOLL.runden_je_s, rd = s => Math.round(s * RD);
 const LD0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/leben-daten.json'), 'utf8'));
@@ -224,7 +224,7 @@ versuch(5, () => { (() => {
       ['wartende Ereignisse', () => { R.warte.push({ art: 'x' }); return () => R.warte.pop(); }]]) { const z = an(), z1 = JSON.stringify(R.zustand()), p1 = T.W.pruefsumme(); z(); if (z1 === z0 || p1 === p0) f.push('Zustand ohne ' + name); } })();
   // Tabellen: alte Tabellen von NPC I, Polizei I und NPC II plus genau die neuen Einträge (v21–v24)
   (() => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kr-alt-')), alt = d => { const z = path.join(tmp, path.basename(d)); fs.writeFileSync(z, cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 })); return require(z); };
-    const nA = alt('src/k3/npc.js'), pA = alt('src/k3/polizei.js'), mA = alt('src/k3/npc2.js'), soll_n = Object.assign({}, SOLL.arten, nA.ARTEN);
+    const nA = alt('src/k3/npc.js'), pA = alt('src/k3/polizei.js'), mA = alt('src/k3/npc2.js'), soll_n = Object.assign({}, SOLL.arten, nA.ARTEN, { verdaechtig: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' } });   // + die Art des Pakets C8 (Lauf 6, 29.11.; Bauzettel bauzettel-inventar-ab.md)
     if (JSON.stringify(Object.keys(N3.ARTEN).sort()) !== JSON.stringify(Object.keys(soll_n).sort()) || Object.keys(soll_n).some(k => JSON.stringify(N3.ARTEN[k]) !== JSON.stringify(soll_n[k]))) f.push('ARTEN von NPC I anders als alt + 4 neue');
     const pS = JSON.parse(JSON.stringify(pA.REGELN)); Object.assign(pS.schwere, SOLL.punkte); if (JSON.stringify(P3.REGELN) !== JSON.stringify(pS)) f.push('REGELN von Polizei I anders als alt + 3 Punkte');
     const mS = JSON.parse(JSON.stringify(mA.REGELN || mA.Npc2 && mA.Npc2.REGELN || {})); if (mS.taeter_spieler) { mS.taeter_spieler.push(...Object.keys(SOLL.npc2_schwere)); Object.assign(mS.schwere, SOLL.npc2_schwere); }

@@ -868,6 +868,23 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
            dict(n='Test: Szenen – Meile (dazwischengehen)', x=_H3['x'], z=_H3['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
                 soll=_ZS + 'Hier: vor dem Pfandhaus an der Meile. „Prügelei hier“, dann einen der beiden schlagen („Nahkampf (Probe)“): die Szene endet, beide rennen weg; Zettel „Reaktionen“: eine Körperverletzung (deine Tat).', fehlt=_ZF)]
     D['orte'][1:1] = _sz
+    # C8 Inventar und Ausrüstung (Auftrag 2026-11-29-1655-ausbau-c): Kern, Läden (dieselbe Datei wie test/k3-inventar.cjs, F58) und Probe; zwei Sprungpunkte „Test: Inventar – …“
+    KERN += '\n' + open('src/k3/inventar.js').read()
+    D['k3iv'] = json.load(open('art/karte3/inventar-daten.json'))
+    GELD_PROBE += '\n;' + open('tools/karte3/inventar_probe.js').read()
+    _IS = ('Inventar und Ausrüstung (Probe, Paket C8): sieben Dinge (Platzhalter-Bezeichnungen) – Brecheisen 28 DM, Bolzenschneider 65 DM, Bohrmaschine 129 DM, Sturmhaube 12 DM, Handschuhe 8 DM, Seil 19 DM, Tasche 35 DM. '
+           'Du trägst 4 Dinge, mit Tasche 8, höchstens 30 kg; Waffen zählen beim Gewicht mit. Ab 10 kg gehst du langsamer (bei 30 kg 60 %). '
+           'Kaufen bis 3 m vor der Tür (ohne Wand), nur zur Öffnungszeit: Baumarkt (alles), Elektro (Bohrmaschine), Hehler im Pfandhaus (Werkzeug, Sturmhaube, Tasche für 60 %, schwarz), Waffenhändler in den Hafenkneipen (Sturmhaube, Handschuhe). '
+           'Ablegen und holen an den Verstecken (Unterschlüpfe), je 40 Stück; eigene Wohnungen kommen mit Spur A. Festnahme zieht alles Getragene ein, Tod nimmt es; Abgelegtes bleibt. '
+           'Verdächtig: Sturmhaube auf oder großes Werkzeug (Brecheisen, Bolzenschneider, Bohrmaschine, Seil) ohne Tasche – Leute bis 20 m sehen es und können es melden (sofort, dann alle 30 s). '
+           'Entwickler-Menü (H) → „Inventar (Probe)“: zum Baumarkt, zum Hehler, zum Versteck, kaufen, Sturmhaube auf/ab, Platzhalter-Beute 10 kg, ablegen, holen. Zettel links unten: Plätze, Gewicht, Tempo, sichtbar. ')
+    _IF = 'Klauen von Ausrüstung, Benutzen der Werkzeuge (Türen, Zäune, Tresore), Heists (ruhen, C7a vorläufig und nicht in dieser Probe), Kleidung, Bilder der Dinge, eigene Wohnungen (Spur A), Verkauf der Ausrüstung: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _BM = next(l for l in D['k3iv']['laeden'] if l['art'] == 'baumarkt'); _U1 = json.load(open('art/karte3/polizei2-daten.json'))['unterschlupfe'][0]
+    _iv = [dict(n='Test: Inventar – Baumarkt (kaufen, Plätze, Gewicht)', x=_BM['x'], z=_BM['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
+                soll=_IS + 'Hier: der Eingang des Baumarkts %s (am Gehwegnetz, %s m neben der Mitte; werktags 7–18 Uhr, samstags 7–13 Uhr, sonntags zu). „500 DM bar dazu“, dann Brecheisen, Bohrmaschine, Seil kaufen: „Sichtbar“ zeigt sie (ohne Tasche); Tasche kaufen: nicht mehr sichtbar, 8 Plätze. „Platzhalter-Beute 10 kg“ zweimal: Tempo sinkt, loslaufen.' % (_BM['id'], str(_BM['ersatz_m']).replace('.', ',')), fehlt=_IF),
+           dict(n='Test: Inventar – Versteck am Markt (ablegen, Sturmhaube, verdächtig)', x=_U1['x'], z=_U1['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
+                soll=_IS + 'Hier: vor dem Versteck %s am Markt. Erst am Baumarkt eine Sturmhaube und ein Brecheisen kaufen („zum Baumarkt-Eingang“), dann „zum Versteck“: „alles hier ablegen“, „alles hier holen“. „Sturmhaube auf“ unter Leuten: Zettel „verdächtig gesehen“, Leute schauen her; Zettel „Reaktionen“ zeigt Meldungen.' % _U1['id'], fehlt=_IF)]
+    D['orte'][1:1] = _iv
 # AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

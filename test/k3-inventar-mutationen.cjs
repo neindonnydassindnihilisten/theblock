@@ -1,0 +1,108 @@
+// THE BLOCK – Gegenproben der Prüfung Inventar und Ausrüstung (F65): echte Fehler im Kern src/k3/inventar.js. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz].
+// Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a). Vor dem Start per Skript geprüft (LC7).
+const K = 'src/k3/inventar.js';
+const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
+const D = n => '    ' + n;
+const BR = 'brecheisen: { dm: 28, kg: 1.8, gross: true },', BO = 'bolzenschneider: { dm: 65, kg: 2.5, gross: true },', BM = 'bohrmaschine: { dm: 129, kg: 2.2, gross: true },';
+const ST = 'sturmhaube: { dm: 12, kg: 0.1, gross: false },', HA = 'handschuhe: { dm: 8, kg: 0.2, gross: false },', SE = 'seil: { dm: 19, kg: 1.5, gross: true },', TA = 'tasche: { dm: 35, kg: 0.8, gross: false }';
+const PL = 'plaetze: 4, plaetze_tasche: 8, max_kg: 30,', TE = 'tempo: { ab_kg: 10, bei_max: 0.6 },';
+const WA = 'waffen_kg: { pistole: 1.0, revolver: 1.2, mp: 3.0, flinte: 3.5, abgesaegt: 2.5, kalasch: 4.3, sniper: 6.0, baseball: 1.0, messer: 0.2, schlagring: 0.2, machete: 0.8 },';
+const AB = 'laden_m: 3, ablage_m: 3, ablage_max: 40,', VE = 'verdacht_s: 30, verdacht: [0, 60],';
+module.exports = [
+  // ---- Zahlen der Dinge, beidseitig ----
+  z('Brecheisen 29 DM', BR, 'dm: 28', 'dm: 29'), z('Brecheisen 27 DM', BR, 'dm: 28', 'dm: 27'), z('Brecheisen 1,9 kg', BR, 'kg: 1.8', 'kg: 1.9'), z('Brecheisen 1,7 kg', BR, 'kg: 1.8', 'kg: 1.7'), z('Brecheisen klein', BR, 'gross: true', 'gross: false'),
+  z('Bolzenschneider 66 DM', BO, 'dm: 65', 'dm: 66'), z('Bolzenschneider 64 DM', BO, 'dm: 65', 'dm: 64'), z('Bolzenschneider 2,6 kg', BO, 'kg: 2.5', 'kg: 2.6'), z('Bolzenschneider 2,4 kg', BO, 'kg: 2.5', 'kg: 2.4'), z('Bolzenschneider klein', BO, 'gross: true', 'gross: false'),
+  z('Bohrmaschine 130 DM', BM, 'dm: 129', 'dm: 130'), z('Bohrmaschine 128 DM', BM, 'dm: 129', 'dm: 128'), z('Bohrmaschine 2,3 kg', BM, 'kg: 2.2', 'kg: 2.3'), z('Bohrmaschine 2,1 kg', BM, 'kg: 2.2', 'kg: 2.1'), z('Bohrmaschine klein', BM, 'gross: true', 'gross: false'),
+  z('Sturmhaube 13 DM', ST, 'dm: 12', 'dm: 13'), z('Sturmhaube 11 DM', ST, 'dm: 12', 'dm: 11'), z('Sturmhaube 0,2 kg', ST, 'kg: 0.1', 'kg: 0.2'), z('Sturmhaube 0 kg', ST, 'kg: 0.1', 'kg: 0'), z('Sturmhaube groß', ST, 'gross: false', 'gross: true'),
+  z('Handschuhe 9 DM', HA, 'dm: 8', 'dm: 9'), z('Handschuhe 7 DM', HA, 'dm: 8', 'dm: 7'), z('Handschuhe 0,3 kg', HA, 'kg: 0.2', 'kg: 0.3'), z('Handschuhe 0,1 kg', HA, 'kg: 0.2', 'kg: 0.1'), z('Handschuhe groß', HA, 'gross: false', 'gross: true'),
+  z('Seil 20 DM', SE, 'dm: 19', 'dm: 20'), z('Seil 18 DM', SE, 'dm: 19', 'dm: 18'), z('Seil 1,6 kg', SE, 'kg: 1.5', 'kg: 1.6'), z('Seil 1,4 kg', SE, 'kg: 1.5', 'kg: 1.4'), z('Seil klein', SE, 'gross: true', 'gross: false'),
+  z('Tasche 36 DM', TA, 'dm: 35', 'dm: 36'), z('Tasche 34 DM', TA, 'dm: 35', 'dm: 34'), z('Tasche 0,9 kg', TA, 'kg: 0.8', 'kg: 0.9'), z('Tasche 0,7 kg', TA, 'kg: 0.8', 'kg: 0.7'),
+  // ---- Plätze, Gewicht, Tempo ----
+  z('5 Plätze', PL, 'plaetze: 4,', 'plaetze: 5,'), z('3 Plätze', PL, 'plaetze: 4,', 'plaetze: 3,'), z('9 Plätze mit Tasche', PL, 'plaetze_tasche: 8', 'plaetze_tasche: 9'), z('7 Plätze mit Tasche', PL, 'plaetze_tasche: 8', 'plaetze_tasche: 7'),
+  z('31 kg', PL, 'max_kg: 30', 'max_kg: 31'), z('29 kg', PL, 'max_kg: 30', 'max_kg: 29'), z('Tempo ab 11 kg', TE, 'ab_kg: 10', 'ab_kg: 11'), z('Tempo ab 9 kg', TE, 'ab_kg: 10', 'ab_kg: 9'),
+  z('Tempo 0,65 bei 30 kg', TE, 'bei_max: 0.6', 'bei_max: 0.65'), z('Tempo 0,55 bei 30 kg', TE, 'bei_max: 0.6', 'bei_max: 0.55'),
+  ...[['pistole', '1.0', '1.1', '0.9'], ['revolver', '1.2', '1.3', '1.1'], ['mp', '3.0', '3.1', '2.9'], ['flinte', '3.5', '3.6', '3.4'], ['abgesaegt', '2.5', '2.6', '2.4'], ['kalasch', '4.3', '4.4', '4.2'], ['sniper', '6.0', '6.1', '5.9'],
+    ['baseball', '1.0', '1.1', '0.9'], ['messer', '0.2', '0.3', '0.1'], ['schlagring', '0.2', '0.3', '0.1'], ['machete', '0.8', '0.9', '0.7']].flatMap(([w, a, h, n]) => [z('Waffe ' + w + ' ' + h + ' kg', WA, w + ': ' + a, w + ': ' + h), z('Waffe ' + w + ' ' + n + ' kg', WA, w + ': ' + a, w + ': ' + n)]),
+  z('Laden 3,1 m', AB, 'laden_m: 3,', 'laden_m: 3.1,'), z('Laden 2,9 m', AB, 'laden_m: 3,', 'laden_m: 2.9,'), z('Ablage 3,1 m', AB, 'ablage_m: 3,', 'ablage_m: 3.1,'), z('Ablage 2,9 m', AB, 'ablage_m: 3,', 'ablage_m: 2.9,'),
+  z('Ablage 41 Stück', AB, 'ablage_max: 40', 'ablage_max: 41'), z('Ablage 39 Stück', AB, 'ablage_max: 40', 'ablage_max: 39'),
+  z('verdächtig alle 31 s', VE, 'verdacht_s: 30', 'verdacht_s: 31'), z('verdächtig alle 29 s', VE, 'verdacht_s: 30', 'verdacht_s: 29'), z('verdächtig mit Reichweite 20', VE, 'verdacht: [0, 60]', 'verdacht: [20, 60]'),
+  // ---- Bedingungen ----
+  ['Waffen ohne Gewicht', K, 'for (const w of this.waffen()) s += g(this.R.waffen_kg[w] || 0);', ''],
+  ['Tasche ohne Gewicht', K, 'let s = this.tasche ? g(this.DI.tasche.kg) : 0;', 'let s = 0;'],
+  ['Tempo ohne Deckel', K, 'if (k >= this.R.max_kg) return T.bei_max; return', 'return'],
+  ['Gewicht der Beute als Ding', K, "gramm_von(x) { return x.d === 'beute' ? g(x.kg) :", 'gramm_von(x) { return false ? g(x.kg) :'],
+  ['Platz ohne Grenze', K, "if (this.belegt() + platz > this.plaetze()) return 'kein_platz';", ''],
+  ['Gewicht ohne Grenze', K, "if (this.gramm() + gramm > g(this.R.max_kg)) return 'zu_schwer';", ''],
+  ['Gewicht schon an der Grenze voll', K, 'if (this.gramm() + gramm > g(this.R.max_kg))', 'if (this.gramm() + gramm >= g(this.R.max_kg))'],
+  ['Laden durch die Wand', K, 'if (d > this.R.laden_m + 1e-9 || !this.sicht(H.x, H.y)) continue;', 'if (d > this.R.laden_m + 1e-9) continue;'],
+  ['Sicht nur vom Spieler aus', K, 'return !this.N || (this.N.frei(s.x, s.y, x, y) && this.N.frei(x, y, s.x, s.y));', 'return !this.N || this.N.frei(s.x, s.y, x, y);'],
+  ['Sicht nur vom Laden aus', K, 'return !this.N || (this.N.frei(s.x, s.y, x, y) && this.N.frei(x, y, s.x, s.y));', 'return !this.N || this.N.frei(x, y, s.x, s.y);'],
+  ['Laden ohne Sortiment', K, 'if (!H.sortiment.includes(ding)) continue;', ''],
+  ['Kauf ohne Öffnungszeit', K, "if (!this.offen(H)) return this.nein('zu');", ''],
+  ['Öffnung bis einschließlich Schluss', K, 'if (a && mi >= a[0] && mi < a[1]) return true;\n      return', 'if (a && mi >= a[0] && mi <= a[1]) return true;\n      return'],
+  ['Öffnungszeit ohne die Wirtschaft', K, 'if (this.Wi && this.Wi.offen) return', 'if (false) return'],
+  ['Kauf im Auto', K, "if (this.im_auto()) return 'im_auto'; return null; }", 'return null; }'],
+  ['Kauf gesperrt', K, "const s = this.L ? this.L.gesperrt() : null; if (s) return s;", 'const s = null;'],
+  ['zweite Tasche', K, "if (ding === 'tasche' && this.tasche) return this.nein('hat_schon');\n      const p", "if (false) return this.nein('hat_schon');\n      const p"],
+  ['Kauf ohne Geld', K, "if (!B || B.s + B.w < p) return this.nein('kein_geld');", ''],
+  ['Kauf ein Pfennig knapp', K, 'B.s + B.w < p)', 'B.s + B.w <= p)'],
+  ['Tasche braucht einen Platz', K, "const v = this.passt(g(this.DI[ding].kg), ding === 'tasche' ? 0 : 1); if (v) return this.nein(v);", 'const v = this.passt(g(this.DI[ding].kg), 1); if (v) return this.nein(v);'],
+  ['alles in die Kasse', K, 'if (H.unter_der_hand) ok =', 'if (false) ok ='],
+  ['alles nach auswärts', K, 'if (H.unter_der_hand) ok =', 'if (true) ok ='],
+  ['Hehler voller Preis', K, "return Math.round(this.DI[ding].dm * 100 * (H.anteil ?? 1)); }", 'return Math.round(this.DI[ding].dm * 100); }'],
+  ['Kauf ohne Ereignis', K, "this.melde('ausruestung_gekauft', s.x, s.y, this.R.kauf, { laden: H.id, ding, betrag_pf: p });", ''],
+  ['Ereignis ohne Betrag', K, '{ laden: H.id, ding, betrag_pf: p }', '{ laden: H.id, ding }'],
+  ['Tasche als Ding getragen', K, "if (ding === 'tasche') this.tasche = true; else this.getragen.push({ d: ding });\n      this.z.gekauft++;", "this.getragen.push({ d: ding }); if (ding === 'tasche') this.tasche = true;\n      this.z.gekauft++;"],
+  ['unbekanntes Ding', K, "if (!Object.prototype.hasOwnProperty.call(this.DI, ding)) return this.nein('unbekannt');", "if (!ding) return this.nein('unbekannt');"],
+  ['aufsetzen ohne Sturmhaube', K, "if (!this.hat('sturmhaube')) return this.nein('keine_sturmhaube');", ''],
+  ['aufsetzen im Auto', K, 'setze_auf() { const d = this.darf(); if (d) return this.nein(d);', 'setze_auf() {'],
+  ['absetzen ohne auf', K, "setze_ab() { if (!this.auf) return this.nein('nicht_auf');", 'setze_ab() {'],
+  ['Sturmhaube abgelegt bleibt auf', K, " if (ding === 'sturmhaube' && !this.hat('sturmhaube')) this.auf = false; }", ' }'],
+  ['Beute ohne Platzprüfung', K, "const v = this.passt(g(kg)); if (v) return this.nein(v);\n      this.getragen.push({ d: 'beute'", "this.getragen.push({ d: 'beute'"],
+  ['Beute ohne Wert', K, "this.getragen.push({ d: 'beute', art: String(art), kg, wert_pf });", "this.getragen.push({ d: 'beute', art: String(art), kg, wert_pf: 0 });"],
+  ['keine Unterschlüpfe', K, "for (const u of U) A.push({ id: u.id, x: u.x, y: u.y, art: 'versteck' });", ''],
+  ['keine Wohnungen', K, "for (const w of (this.wohnungen() || [])) A.push({ id: w.id, x: w.x, y: w.y, art: 'wohnung' });", ''],
+  ['Ablage durch die Wand', K, 'if (d > this.R.ablage_m + 1e-9 || !this.sicht(A.x, A.y)) continue;', 'if (d > this.R.ablage_m + 1e-9) continue;'],
+  ['Ablage ohne Grenze', K, "if (L.length >= this.R.ablage_max) return this.nein('voll');", ''],
+  ['Ablage ohne Sperre', K, "lege_ab(ding) {\n      const d = this.darf(); if (d) return this.nein(d);", 'lege_ab(ding) {'],
+  ['holen ohne Sperre', K, "hole(ding) {\n      const d = this.darf(); if (d) return this.nein(d);", 'hole(ding) {'],
+  ['ablegen, was man nicht hat', K, "if (!this.hat(ding)) return this.nein('hat_nicht');", ''],
+  ['Tasche ablegen ohne Platzprüfung', K, "if (this.belegt() > this.R.plaetze) return this.nein('kein_platz'); this.tasche = false;", 'this.tasche = false;'],
+  ['holen ohne Platzprüfung', K, "const v = this.passt(ding === 'tasche' ? g(this.DI.tasche.kg) : this.gramm_von(L[i]), ding === 'tasche' ? 0 : 1); if (v) return this.nein(v);", ''],
+  ['holen lässt es liegen', K, 'const x = L.splice(i, 1)[0];', 'const x = L[i];'],
+  ['Festnahme lässt die Tasche', K, 'this.getragen = []; this.tasche = false; this.auf = false; return r; }', 'this.getragen = []; this.auf = false; return r; }'],
+  ['Festnahme lässt die Sturmhaube auf', K, 'this.getragen = []; this.tasche = false; this.auf = false; return r; }', 'this.getragen = []; this.tasche = false; return r; }'],
+  ['Festnahme zieht nichts ein', K, 'if (q.Q) q.Q.taschen = () => { I.z.eingezogen++; return I.einziehen(); };', ''],
+  ['Tod nimmt nichts', K, "for (const e of w) if (e.art === 'spieler_tot' && (this.getragen.length || this.tasche)) { this.einziehen(); this.z.verloren++; }", ''],
+  ['Tod hört nicht', K, "const VERLUST = ['spieler_tot'];", "const VERLUST = ['spieler_weg'];"],
+  ['Tod räumt die Ablagen', K, "{ this.einziehen(); this.z.verloren++; }", "{ this.einziehen(); this.lagerung.clear(); this.z.verloren++; }"],
+  ['verdächtig ohne Sturmhaube', K, "if (this.auf && this.hat('sturmhaube')) S.push('sturmhaube');", ''],
+  ['verdächtig mit der Tasche', K, 'if (!this.tasche) for (const x of this.getragen)', 'for (const x of this.getragen)'],
+  ['verdächtig auch kleines', K, "if (this.DI[x.d] && this.DI[x.d].gross && !S.includes(x.d)) S.push(x.d);", "if (this.DI[x.d] && !S.includes(x.d)) S.push(x.d);"],
+  ['verdächtig nie Werkzeug', K, 'if (!this.tasche) for (const x of this.getragen)', 'if (false) for (const x of this.getragen)'],
+  ['verdächtig im Auto und gesperrt', K, 'if (!S.length || this.darf()) { this.verdacht_bis = -Infinity; return; }', 'if (!S.length) { this.verdacht_bis = -Infinity; return; }'],
+  ['verdächtig: Takt läuft weiter', K, 'if (!S.length || this.darf()) { this.verdacht_bis = -Infinity; return; }', 'if (!S.length || this.darf()) return;'],
+  ['verdächtig nur einmal', K, 'this.verdacht_bis = (this.verdacht_bis === -Infinity ? this.echt : this.verdacht_bis) + this.R.verdacht_s;', 'this.verdacht_bis = Infinity;'],
+  ['verdächtig ab dem Melden statt im Takt', K, 'this.verdacht_bis = (this.verdacht_bis === -Infinity ? this.echt : this.verdacht_bis) + this.R.verdacht_s;', 'this.verdacht_bis = this.echt + this.R.verdacht_s + 1 / 30;'],
+  ['verdächtig ohne was', K, "this.melde('verdaechtig', s.x, s.y, this.R.verdacht, { was: S });", "this.melde('verdaechtig', s.x, s.y, this.R.verdacht, {});"],
+  ['verdächtig von der Szene', K, "return this.welt.ereignisse.melde(art, { x, y, reichweite: rw[0], dauer: rw[1], von: 'spieler', daten }); }", "return this.welt.ereignisse.melde(art, { x, y, reichweite: rw[0], dauer: rw[1], von: 'inventar', daten }); }"],
+  // ---- Zustand und Selbstprüfung ----
+  ['Zustand ohne echte Zeit', K, 'const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = [r3(this.echt), ', 'const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = ['],
+  ['Zustand ohne nächsten Verdacht', K, 'r3(this.verdacht_bis), this.warte.length,', 'this.warte.length,'],
+  ['Zustand ohne Wartende', K, 'this.warte.length, this.tasche ? 1 : 0,', 'this.tasche ? 1 : 0,'],
+  ['Zustand ohne Tasche', K, 'this.tasche ? 1 : 0, this.auf ? 1 : 0,', 'this.auf ? 1 : 0,'],
+  ['Zustand ohne auf', K, 'this.auf ? 1 : 0, this.getragen.length];', 'this.getragen.length];'],
+  ['Zustand ohne Ding', K, "a.push(Object.keys(this.DI).indexOf(x.d)); if (x.d === 'beute')", "if (x.d === 'beute')"],
+  ['Zustand ohne Beute-Gewicht', K, 'a.push(r3(x.kg), x.wert_pf, x.art.length);', 'a.push(x.wert_pf, x.art.length);'],
+  ['Zustand ohne Beute-Wert', K, 'a.push(r3(x.kg), x.wert_pf, x.art.length);', 'a.push(r3(x.kg), x.art.length);'],
+  ['Zustand ohne Lager', K, 'for (const x of L) ding(x); }', '}'],
+  ['Zustand ohne Zähler', K, 'for (const k of Object.keys(this.z)) a.push(this.z[k]);\n      return a;', 'return a;'],
+  ['Selbstprüfung ohne Plätze', K, 'if (this.getragen.length > this.plaetze()) viel++;', ''],
+  ['Selbstprüfung ohne Gewicht', K, 'if (gr > g(this.R.max_kg)) schwer++;', ''],
+  ['Selbstprüfung ohne fremde Dinge', K, "if (x.d !== 'beute' && (!this.DI[x.d] || x.d === 'tasche')) fremd++;", ''],
+  ['Selbstprüfung ohne Sturmhaube', K, "auf_ohne_sturmhaube: this.auf && !this.hat('sturmhaube') ? 1 : 0,", 'auf_ohne_sturmhaube: 0,'],
+  ['Selbstprüfung ohne Ablage', K, 'if (L.length > this.R.ablage_max) lager++;', '']
+];
+// Gleichwertig oder ohne zweite Seite, deshalb keine Zeile (F72a):
+//  – Dauer der Ereignisse (60 Spielsekunden): kein Leser fragt sie ab (NPC I nimmt die Sicht aus seiner Art; Polizei I die Tat beim Eintreffen).
+//  – Tasche 0 kg auf der anderen Seite: „Tasche 0,7 kg“ zeigt die Regel.

@@ -24,8 +24,8 @@ const SOLL = {
   ereignis: { reichweite: 30, dauer: 60, von: 'spieler' }, arten: ['nahkampf_treffer', 'nahkampf_umgehauen', 'geldboerse_faellt', 'geldboerse_genommen'],
   runden_je_s: 30, tag: 86400,
   // seit C4 (Auftrag 2026-11-29-1203-ausbau-c): npc.js, polizei.js, npc2.js nur mit Block AUSBAU-C (neue Tat-Arten der Kampfreaktion)
-  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js'],
-  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/polizei2.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
+  nur_block: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js', 'src/k3/polizei2.js'],   // polizei2.js: Block AUSBAU-C des Pakets C8 (Lauf 6, 29.11.)
+  unberuehrt: { f9005ac: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'],
     '13134d9': ['src/k3/leben.js'] }
 };
 const WN = Object.keys(SOLL.waffen), RD = SOLL.runden_je_s, rd = s => Math.round(s * RD);
