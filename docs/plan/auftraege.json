@@ -27495,6 +27495,22 @@
      "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, 14 Befunde als Fehler behandelt, 15 Fehlervarianten."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0754-ausbau-b",
+   "zeit": "2026-11-29 07:54",
+   "eingetragen": "29.11.2026, 07:54",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 9 (Fortsetzung nach B8; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5). Dieser Abschnitt baut B9 Straßenrennen bei Nacht (letztes Paket der Spur).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung von 2026-11-29-0647-ausbau-b. Neuer Kern src/k3/rennen.js (Treffpunkte nachts, Einsatz, Strecke am Spurnetz, Kontrollpunkte, drei Gegner auf der Strecke, Fans und Absperrautos als Platzhalter, Tuningtreffen); verkehr.js nur an einer markierten Stelle (keine neuen Wagen auf der Strecke während des Rennens) mit den Pflichtprüfungen; gesamt.js und welt3.py nur an markierten Stellen. Geld nur über geld.js. Wahlen in wahlen-b.md. Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert; Namen und Aussehen nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

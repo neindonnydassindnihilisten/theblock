@@ -1068,6 +1068,28 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         soll=_AS + 'Hier: vor dem Tuner %s (%.0f m). Erst einen Wagen kaufen (Sprungpunkt „Test: Verkehr B – Autohändler (Kaufen und Holen)“), dann hier „Probe: ersten eigenen Wagen neben mich“ (nur in der Probe), einsteigen (F), stehen bleiben, „Tuning: motor“ … ' % (_T['id'], _dd - 2.5)
              + 'Worauf achten: Stufen der Reihe nach, Preise wie oben, Bargeld (Schwarzgeld zuerst); im fremden Wagen, fahrend, weiter als 30 m oder sonntags geht es nicht; mit Panzer weniger Schaden („Schaden −30 %“ zeigt dann −23 %).',
         fehlt=_AF))
+    # B9 Straßenrennen bei Nacht (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0754-ausbau-b; Bauzettel docs/plan/bauzettel-rennen-ab.md): Daten D.k3rn für den Kern rennen.js
+    # Treffpunkte: drei Hauptstraßen-Punkte (Mitte einer Spur ab 80 m Länge, mit mindestens 3 Bordsteinplätzen bis 40 m), der erste nahe der Kartenmitte, dann je der weiteste (Wahl W55)
+    def _treffs():
+        _N = D['k3v']['netz']; _pk = _N['parken']; _K = []
+        for _r in _N['richtungen']:
+            if _r.get('kl') not in ('haupt', 'schnell'): continue
+            _P = _r['spuren'][0]['p']; _L = [0.0]
+            for _i in range(1, len(_P)): _L.append(_L[-1] + math.dist(_P[_i - 1], _P[_i]))
+            if _L[-1] < 80: continue
+            # an 9 Stellen der Spur (10 … 90 %) die mit den meisten Bordsteinplätzen bis 40 m (Hauptstraßen haben selbst keine – die Plätze liegen in den Nebenstraßen daneben)
+            _best = None
+            for _k in range(1, 10):
+                _h = _L[-1] * _k / 10; _j = next(_i for _i in range(1, len(_P)) if _L[_i] >= _h); _u = (_h - _L[_j - 1]) / ((_L[_j] - _L[_j - 1]) or 1)
+                _x, _y = _P[_j - 1][0] + _u * (_P[_j][0] - _P[_j - 1][0]), _P[_j - 1][1] + _u * (_P[_j][1] - _P[_j - 1][1])
+                _n = sum(1 for _q in _pk if abs(_q['x'] - _x) <= 40 and abs(_q['y'] - _y) <= 40 and math.hypot(_q['x'] - _x, _q['y'] - _y) <= 40)
+                if _best is None or (_n, -abs(_k - 5)) > (_best[0], -abs(_best[1] - 5)): _best = (_n, _k, _h, _x, _y)
+            if _best[0] < 3: continue
+            _K.append(dict(r=_r['id'], i=0, d=round(_best[2], 2), x=round(_best[3], 2), y=round(_best[4], 2)))
+        _m = 768 * 3 / 2; _W = [min(_K, key=lambda k: (math.hypot(k['x'] - _m, k['y'] - _m), k['r']))]
+        while len(_W) < 3: _W.append(max(_K, key=lambda k: (min(math.hypot(k['x'] - w['x'], k['y'] - w['y']) for w in _W), -k['r'])))
+        return [dict(id='T%d' % (_n + 1), name='[Treffpunkt %d]' % (_n + 1), **_w) for _n, _w in enumerate(_W)]
+    D['k3rn'] = dict(treffs=_treffs(), einsatz=_pr['rennen'], gegner=['turbo_gt', 'kings_coupe', 'bomber_buggy'])
     D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
