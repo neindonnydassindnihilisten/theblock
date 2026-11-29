@@ -18,7 +18,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   // dieselben Daten wie die Node-Prüfungen (F58): D ohne die Sprungpunkte gleich der Probe-Spieldatei Gamedesign
   { const a = dAus(datei), g = dAus(path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html')), h = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12), ungleich = [];
     // AUSBAU-A Lauf 5: Daten, die nur die Spur hat, gegen ihre Datei (k3im = Paket A5)
-    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json' };   // Lauf 9: k3fd = Paket A8a
+    const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json', k3fm: 'art/karte3/flohmarkt-daten.json' };   // Lauf 9: k3fd = Paket A8a; Lauf 10: k3fm = Paket A8b
     for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
     for (const [k, d] of Object.entries(NUR_A)) if (datei.endsWith('probe-a.html') && h(a[k] === undefined ? null : a[k]) !== h(JSON.parse(fs.readFileSync(path.join(ROOT, d), 'utf8')))) ungleich.push(k + ' (≠ ' + d + ')');
     console.log('Daten D gegen die Probe Gamedesign:', Object.keys(a).length, 'Schlüssel, ungleich (ohne orte):', ungleich.join(', ') || 'keiner'); if (ungleich.length && datei.endsWith('probe-a.html')) f.push('Daten D weichen ab: ' + ungleich.join(', ')); }
@@ -356,6 +356,36 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         else if (!/^Durchwühlen: /.test(r.cmeld || '') || /hier ist nichts/.test(r.cmeld) || !r.cding || r.cding[0] !== 'C' || !r.ctext) f.push('A8a Container: ' + JSON.stringify(r));
         else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A8a Prüfung Geld/Fund: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a8.png' }); } }
+    // ================= Lauf 10: Paket A8b Flohmarkt – über die Knöpfe: zum Samstag vorspulen, am Stand ein Drittel bieten (kein Entgegenkommen), drei Viertel (neuer Preis oder gekauft), billigstes kaufen; eigener Stand mit 8 Stück, 1 Spielstunde =================
+    const da8b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da8b || !da8b.includes('A8b')) f.push('Ausbau A8b fehlt in der Seite (window.__ausbauA, Paket A8b)');
+    else { const P8b = ['Test: A8b – Flohmarkt: am Stand feilschen', 'Test: A8b – Flohmarkt: eigener Stand'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P8b);
+      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P8b[k]);
+      if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kSa, kDrittel, kHalb, kKauf, kFuell, kAuf, kStd, kZu]) => { const A = window.__ausbauA(), fm = A.a8b.fm, fd = A.a8.fd, g = window.__geld().g, aus = {};
+          const bar = () => g.stand('sp:bar').s + g.stand('sp:bar').w; g.schoepfe('sp:bar', 20000, 's', 'entwickler'); fd.tasche.length = 0;
+          __sprung(i); __schritt(0.05, 6); eval(kSa); __schritt(0.05, 4); aus.sa = A.a8b.meldung(); __sprung(i); __schritt(0.05, 6);
+          const s = A.a8b.hier(); aus.stand = s && s.id; aus.text = !!s && D.orte[i].soll.includes('Stand ' + s.id + ' ');
+          if (!s) { aus.zettel = A.a8b.zettel(); return aus; }
+          const L0 = fm.angebot(s.id); let k = 0; L0.forEach((x, q) => { if (x.preis_pf < L0[k].preis_pf) k = q; }); aus.p0 = L0[k].preis_pf;
+          eval(kDrittel); aus.drittel = A.a8b.meldung(); aus.neu1 = fm.angebot(s.id)[k].preis_pf; eval(kHalb); aus.halb = A.a8b.meldung(); aus.neu = fm.angebot(s.id)[k].preis_pf; aus.weg = fm.angebot(s.id)[k].weg;
+          const L1 = fm.angebot(s.id); aus.erwart = Math.min(...L1.filter(x => !x.weg).map(x => x.preis_pf)); const b0 = bar(), t0 = fd.tasche.length; eval(kKauf); aus.kauf = A.a8b.meldung(); aus.minus = b0 - bar(); aus.tasche = fd.tasche.length - t0;
+          window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [A.a8b.W.spieler.x, 0, A.a8b.W.spieler.y], []); aus.kaestchen = A.a8b.gezeichnet();
+          // eigener Stand: 8 Stück, Faktor 0,3, eine Spielstunde
+          __sprung(j); __schritt(0.05, 6); aus.eigen_ab = Math.round(Math.hypot(A.a8b.W.spieler.x - D.k3fm.eigen.x, A.a8b.W.spieler.y - D.k3fm.eigen.y) * 10) / 10;
+          eval(kFuell); const b1 = bar(); eval(kAuf); aus.auf = A.a8b.meldung(); aus.gebuehr = b1 - bar(); const v0 = fm.z.verkauft, pf0 = fm.z.verkauf_pf, b2 = bar();
+          eval(kStd); __schritt(0.05, 4); aus.verkauft = fm.z.verkauft - v0; aus.plus = bar() - b2; aus.pf = fm.z.verkauf_pf - pf0; aus.offen = !!fm.eigen;
+          window.__ausbauA8bZeichne(); const z = document.getElementById('flohzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#flohzettel').length;
+          eval(kZu); aus.zu = A.a8b.meldung(); aus.geld = g.pruefe(); aus.pruefe = fm.pruefe(); return aus; },
+          [pl[0][0], pl[1][0], knopf('Zum nächsten Samstag, 9 Uhr, vorspulen'), knopf('Bieten: ein Drittel des Preises (billigstes Stück hier)'), knopf('Bieten: drei Viertel des Preises (billigstes Stück hier)'), knopf('Billigstes Stück hier kaufen'), knopf('Tasche mit 8 Stück [Kram] füllen (Entwickler, je 10 DM Wert)'),
+            knopf('Eigenen Stand aufmachen (Faktor 0,3)'), knopf('1 Spielstunde vorspulen (Flohmarkt)'), knopf('Eigenen Stand zumachen')]);
+        console.log('A8b:', JSON.stringify(Object.assign({}, r, { zettel: (r.zettel || '').slice(0, 300) })));
+        if (!/vorgespult auf Spieltag \d+ \(Samstag\), 9 Uhr/.test(r.sa || '') || !r.stand || !r.text) f.push('A8b: Sprungpunkt steht nicht am genannten Stand oder kein Markt ' + JSON.stringify(r));
+        else if (!/abgelehnt – kein Entgegenkommen/.test(r.drittel || '') || r.neu1 !== r.p0 || !(/abgelehnt – neuer Preis/.test(r.halb || '') && r.neu < r.p0 || /gekauft für/.test(r.halb || '') && r.weg)) f.push('A8b Bieten: ' + JSON.stringify(r));
+        else if (!/gekauft für/.test(r.kauf || '') || r.minus !== r.erwart || r.tasche !== 1 || !(r.kaestchen > 0)) f.push('A8b Kaufen: ' + JSON.stringify(r));
+        else if (!(r.eigen_ab <= 2.5) || !/offen, Gebühr 20,00 DM/.test(r.auf || '') || r.gebuehr !== 2000) f.push('A8b eigener Stand: ' + JSON.stringify(r));
+        else if (!(r.verkauft > 0) || r.plus !== r.pf || !r.offen || r.ids !== 1 || !/Eigener Stand: offen, Faktor 0,3, verkauft \d+/.test(r.zettel || '') || !/^Eigener Stand: zu – \d+ verkauft/.test(r.zu || '')) f.push('A8b Verkauf am eigenen Stand: ' + JSON.stringify(r));
+        else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A8b Prüfung Geld/Flohmarkt: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a8b.png' }); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);

@@ -282,5 +282,62 @@
     A.pakete.push('A8a');
     A.a8 = { fd, W, zettel: () => text8(), meldung: () => m8, gezeichnet: () => gezeichnet8 };
   }
+  // ---------- Paket A8b: Flohmarkt – Stände im Hof am Speicher, Feilschen, eigener Stand (Lauf 10, Auftrag 2026-11-29-0158-ausbau-a, Bauzettel docs/plan/bauzettel-fund-ab.md Abschnitt 7) ----------
+  // Kern src/k3/flohmarkt.js; benutzt die Tasche des Funds der Probe (A.a8.fd) und dessen Sperren (eine Wahrheit), Stände aus D.k3fm. Stände als Kästchen, Zettel und Knöpfe: Platzhalter.
+  if (A.a8 && window.K3 && window.K3.Flohmarkt3 && D.k3fm) {
+    const FMK = window.K3.Flohmarkt3, fd = A.a8.fd, W = A.a8.W, dm = window.K3.Geld3.dm, TAG = 86400;
+    const fm = new FMK.Flohmarkt({ fund: fd, fundmodul: window.K3.Fund3, geld: gd.g, wirtschaft: wi.w, daten: D.k3fm, saat: 1, gewahrsam: () => fd.gewahrsam(), unterwegs: () => fd.unterwegs(), drin: () => fd.drin() });
+    W.melde_an('flohmarkt', 'folgen', fm); fm.verbinde(W);
+    // Stände als Kästchen (Platzhalter): Tisch 3 × 1 m, nur wenn er heute zur Marktzeit steht; der eigene Platz grün, wenn offen, sonst grau und flach
+    const vorher8b = window.__k3zeichne; let gezeichnet8b = 0;
+    window.__k3zeichne = (kasten, bodenY, eye, AF) => {
+      if (vorher8b) vorher8b(kasten, bodenY, eye, AF);
+      gezeichnet8b = 0; if (Math.abs(D.k3fm.eigen.x - eye[0]) + Math.abs(D.k3fm.eigen.y - eye[2]) > 160) return;
+      for (const s of fm.staende()) { if (!s.auf) continue; const quer = s.seite === 'west' || s.seite === 'ost'; kasten(s.x, bodenY(s.x, s.y) + 0.45, s.y, quer ? Math.PI / 2 : 0, 3.0, 1.0, 0.9, [0.55, 0.42, 0.3]); gezeichnet8b++; }
+      const e = D.k3fm.eigen, h = fm.eigen ? 0.9 : 0.15; kasten(e.x, bodenY(e.x, e.y) + h / 2, e.y, Math.PI / 2, 3.0, 1.0, h, fm.eigen ? [0.3, 0.6, 0.3] : [0.5, 0.5, 0.5]); gezeichnet8b++;
+    };
+    const G8b = gruppe('Ausbau A8b (Probe): Flohmarkt'); let m8b = '';
+    const GRUND = { gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', drinnen: 'erst rausgehen', nicht_moeglich: 'hier nicht möglich', zu: 'gerade kein Markt an diesem Platz (Sa, So 8–16 Uhr alle Stände, werktags 10–18 Uhr vier)',
+      zu_weit: 'zu weit weg (höchstens 2,5 m)', veraergert: 'der Händler handelt heute nicht mehr mit dir (3 Gebote abgelehnt)', weg: 'schon verkauft', tasche_voll: 'die Tasche ist voll (höchstens 8 Stück)',
+      kein_geld: 'zu wenig sauberes Bargeld (Schwarzgeld nimmt der Flohmarkt nicht)', ungueltig: 'ungültig (Gebote in 50 Pf)', nichts_anzubieten: 'nichts in der Tasche', nicht_auf: 'dein Stand ist nicht offen',
+      zu_spaet: 'zu spät – den eigenen Stand nur in den ersten 2 Marktstunden aufmachen' };
+    const TAGNAME = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+    const stueck = s => (s.art === 'kram' ? '[Kram ' + s.sorte + ']' : '[Tonträger ' + s.nr + ', ' + s.sorte + ']') + ' ' + dm(s.preis_pf) + (s.weg ? ' (weg)' : '');
+    // der Stand bis 2,5 m (nächster), der heute steht
+    const hier = () => { const p = W.spieler; let b = null, bd = Infinity; for (const s of fm.staende()) { if (!s.auf) continue; const a = Math.hypot(s.x - p.x, s.y - p.y); if (a < bd) { bd = a; b = s; } } return b && bd <= fm.R.nah_m ? b : null; };
+    const billig = id => { const L = fm.angebot(id); let k = -1; L.forEach((x, i) => { if (!x.weg && (k < 0 || x.preis_pf < L[k].preis_pf)) k = i; }); return k; };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:520px;display:none;max-width:340px;font-size:12px;white-space:pre-line'; zl.id = 'flohzettel'; document.body.appendChild(zl);
+    const text8b = () => { const t = W.uhr.t, M = FMK.markt(t, fm.R), z = fm.R.zeiten[M.typ], tag = Math.floor(t / TAG), hh = Math.floor((t - tag * TAG) / 3600), mm = Math.floor((t - tag * TAG) / 60) % 60;
+      const zz = ['[Flohmarkt – Platzhalter]', 'Spieltag ' + tag + ' (' + TAGNAME[((tag % 7) + 7) % 7] + '), ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ' – Markt ' + (M.auf ? 'offen' : 'zu') + ' (heute ' + z[0] + '–' + z[1] + ' Uhr, ' + (M.typ === 'wochenende' ? '24 Stände' : '4 Stände') + ')'];
+      const s = hier(); if (s) zz.push('Stand ' + s.id + ': ' + fm.angebot(s.id).map(stueck).join(' · ')); else zz.push('kein Stand bis 2,5 m');
+      zz.push('Tasche: ' + fd.tasche.length + ' von ' + fd.R.tasche_max + ' · Sammlung Tonträger: ' + fd.sammlung.size + ' von ' + fd.R.ton_nr);
+      const teuer = fm.eigen ? fd.tasche.filter(x => fm.preis_eigen(x, fm.eigen.faktor) >= fm.R.p_max * x.wert_pf).length : 0;
+      zz.push(fm.eigen ? 'Eigener Stand: offen, Faktor ' + String(fm.eigen.faktor).replace('.', ',') + ', verkauft ' + fm.eigen.n + ' für ' + dm(fm.eigen.pf) + (teuer ? ' – ' + teuer + ' Stück zu teuer (ab 70 % des Werts kauft keiner)' : '') : 'Eigener Stand: zu (Gebühr ' + dm(fm.R.gebuehr_pf) + ' je Markttag, aufmachen in den ersten 2 Marktstunden, Mitte der Westseite)');
+      if (m8b) zz.push(m8b); return zz.join('\n'); };
+    const zeichne8b = () => { zl.style.display = 'block'; zl.textContent = text8b(); };
+    const sprungTag = (art, std) => { const t = W.uhr.t; for (let d = Math.floor(t / TAG); d < Math.floor(t / TAG) + 9; d++) { const w = ((d % 7) + 7) % 7; if ((art === 'samstag' ? w === 5 : w < 5) && d * TAG + std * 3600 > t) { W.uhr.t = d * TAG + std * 3600; return d; } } return null; };
+    G8b.knopf('Zum nächsten Samstag, 9 Uhr, vorspulen', () => { const d = sprungTag('samstag', 9); m8b = 'vorgespult auf Spieltag ' + d + ' (Samstag), 9 Uhr'; zeichne8b(); });
+    G8b.knopf('Zum nächsten Werktag, 11 Uhr, vorspulen', () => { const d = sprungTag('werktag', 11); m8b = 'vorgespult auf Spieltag ' + d + ' (' + TAGNAME[d % 7] + '), 11 Uhr'; zeichne8b(); });
+    G8b.knopf('Zum nächsten Stand', () => { const p = W.spieler; let b = null, bd = Infinity; for (const s of fm.staende()) { if (!s.auf) continue; const a = Math.hypot(s.x - p.x, s.y - p.y); if (a < bd) { bd = a; b = s; } }
+      if (!b) { m8b = 'gerade kein Stand (Markt zu)'; return zeichne8b(); } const o = { sued: [0, 1.5], nord: [0, -1.5], west: [-1.5, 0], ost: [1.5, 0] }[b.seite] || [0, 1.5];
+      if (window.__sp) { window.__sp.x = b.x + o[0]; window.__sp.z = b.y + o[1]; } m8b = 'zum Stand ' + b.id + ' gesprungen'; zeichne8b(); });
+    const handle = (was, fn) => { const s = hier(); if (!s) { m8b = was + ': kein Stand bis 2,5 m'; return zeichne8b(); } const k = billig(s.id); if (k < 0) { m8b = was + ': nichts mehr da'; return zeichne8b(); }
+      const vor = fm.angebot(s.id)[k], r = fn(s.id, k, vor); m8b = was + ' (' + s.id + ', ' + stueck(vor) + '): ' + (r.ok ? 'gekauft für ' + dm(r.pf) : r.grund === 'zu_wenig' ? (r.gegen < vor.preis_pf ? 'abgelehnt – neuer Preis ' + dm(r.gegen) : 'abgelehnt – kein Entgegenkommen (Gebot unter der Hälfte), Preis ' + dm(r.gegen)) : GRUND[r.grund] || r.grund); zeichne8b(); };
+    G8b.knopf('Billigstes Stück hier kaufen', () => handle('Kaufen', (id, k) => fm.kaufe(id, k)));
+    const gebot = x => Math.max(50, Math.round(x / 50) * 50);
+    G8b.knopf('Bieten: ein Drittel des Preises (billigstes Stück hier)', () => handle('Bieten', (id, k, v) => fm.biete(id, k, gebot(v.preis_pf / 3))));
+    G8b.knopf('Bieten: drei Viertel des Preises (billigstes Stück hier)', () => handle('Bieten', (id, k, v) => fm.biete(id, k, gebot(v.preis_pf * 0.75))));
+    G8b.knopf('Bieten: 1 DM unter dem Preis (billigstes Stück hier)', () => handle('Bieten', (id, k, v) => fm.biete(id, k, gebot(v.preis_pf - 100))));
+    G8b.knopf('Tasche mit 8 Stück [Kram] füllen (Entwickler, je 10 DM Wert)', () => { while (fd.tasche.length < fd.R.tasche_max) fd.tasche.push({ art: 'kram', sorte: 1 + (fd.tasche.length % 12), wert_pf: 1000 }); m8b = 'Tasche gefüllt (Entwickler)'; zeichne8b(); });
+    G8b.knopf('Zum eigenen Platz', () => { const e = D.k3fm.eigen; if (window.__sp) { window.__sp.x = e.x + 1.5; window.__sp.z = e.y; } m8b = 'zum eigenen Platz gesprungen'; zeichne8b(); });
+    const auf = f => { const r = fm.stand_auf(f); m8b = 'Eigener Stand (Faktor ' + String(f).replace('.', ',') + '): ' + (r.ok ? 'offen' + (r.gebuehr ? ', Gebühr ' + dm(r.gebuehr) : ', Gebühr heute schon bezahlt') : GRUND[r.grund] || r.grund); zeichne8b(); };
+    G8b.knopf('Eigenen Stand aufmachen (Faktor 0,5)', () => auf(0.5));
+    G8b.knopf('Eigenen Stand aufmachen (Faktor 0,3)', () => auf(0.3));
+    G8b.knopf('Eigenen Stand zumachen', () => { const r = fm.stand_zu(); m8b = 'Eigener Stand: ' + (r.ok ? 'zu – ' + r.n + ' verkauft für ' + dm(r.pf) : GRUND[r.grund] || r.grund); zeichne8b(); });
+    G8b.knopf('1 Spielstunde vorspulen (Flohmarkt)', () => { W.uhr.t += 3600; m8b = '1 Spielstunde vorgespult'; zeichne8b(); });
+    setInterval(zeichne8b, 250); window.__ausbauA8bZeichne = zeichne8b;
+    A.pakete.push('A8b');
+    A.a8b = { fm, W, hier, zettel: () => text8b(), meldung: () => m8b, gezeichnet: () => gezeichnet8b };
+  }
   window.__ausbauA = () => A;
 })();

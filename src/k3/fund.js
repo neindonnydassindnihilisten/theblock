@@ -224,6 +224,7 @@
     return { summe: W.pruefsumme(), stuecke: k.z.stuecke, verkauf_pf: k.z.verkauf_pf, geld_pf: k.z.geld_pf, fehler };
   }
 
-  const FU = { Fund, REGELN, inhalt, sperrmuell, termin, mal, ankauf_pf, probelauf };
+  // AUSBAU-A (Paket A8b, Lauf 10): kram und tontraeger auch für den Flohmarkt (eine Wahrheit für das Wertmodell)
+  const FU = { Fund, REGELN, inhalt, sperrmuell, termin, mal, ankauf_pf, probelauf, kram, tontraeger };
   if (typeof module !== 'undefined' && module.exports) module.exports = FU; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Fund3: FU });
 })(typeof window !== 'undefined' ? window : globalThis);

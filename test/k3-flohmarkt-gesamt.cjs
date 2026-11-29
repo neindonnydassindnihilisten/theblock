@@ -56,7 +56,7 @@ const billigstes = A => A.reduce((b, x, k) => (x.preis_pf < A[b].preis_pf ? k : 
     if (T.Fm.fd !== T.Fd) f.push('Flohmarkt benutzt nicht den Fund der Welt');
     spielmin(T, 1); const S = T.Fm.staende(); if (!Array.isArray(S) || S.filter(s => s.auf).length !== FMD.staende.length) f.push('Stände am Samstag: ' + (Array.isArray(S) ? S.filter(s => s.auf).length : S));
     // das Angebot hängt an der Saat der Welt (eine Saat für alle Kerne): gleich der reinen Funktion mit dieser Saat
-    { const P = M.FM.angebot(saat, tag0, 0, M.FD.REGELN), A0 = T.Fm.angebot(S0.id); if (!Array.isArray(A0) || A0.length !== P.length || A0.some((x, k) => x.wert_pf !== P[k].wert_pf || x.preis_pf !== P[k].preis_pf)) f.push('Angebot nicht aus der Saat der Welt (' + saat + ')'); }
+    { const P = M.FM.angebot(saat, tag0, 0, M.FD), A0 = T.Fm.angebot(S0.id); if (!Array.isArray(A0) || A0.length !== P.length || A0.some((x, k) => x.wert_pf !== P[k].wert_pf || x.preis_pf !== P[k].preis_pf)) f.push('Angebot nicht aus der Saat der Welt (' + saat + ')'); }
     const A = T.Fm.angebot(S0.id), i = A.length ? billigstes(A) : -1, pid = T.Wi.pool.id, p0 = T.G.stand(pid).s + T.G.stand(pid).w, b0 = bar(T);
     if (i < 0) f.push('Fall leer: kein Angebot'); else {
       const r = T.Fm.kaufe(S0.id, i), b1 = bar(T);
@@ -137,7 +137,8 @@ const gruen = erg.filter(e => e.ok).length;
 const MU = [
   ['GM1 Flohmarkt meldet sich nicht an', "W.melde_an('flohmarkt', 'folgen', T.Fm); T.Fm.verbinde(W);", 'T.Fm.verbinde(W);'],
   ['GM1 eigener Fund statt des Funds der Welt', 'T.Fm = new M.FM.Flohmarkt({ fund: T.Fd,', 'T.Fm = new M.FM.Flohmarkt({ fund: new M.FD.Fund({ wirtschaft: T.Wi, geld: G, daten: D.k3fd, laeden: D.k3w }),'],
-  ['GM4 eigener Topf statt der Wirtschaft der Welt', 'geld: G, wirtschaft: T.Wi, daten: D.k3fm,', 'geld: G, wirtschaft: { pool: G.topf(\'hh:flohmarkt\', \'hh\', \'stadt\') }, daten: D.k3fm,'],
+  ['GM1 Wertmodell fehlt', 'fundmodul: M.FD, geld: G,', 'fundmodul: null, geld: G,'],
+  ['GM4 eigener Topf statt der Wirtschaft der Welt', 'fundmodul: M.FD, geld: G, wirtschaft: T.Wi, daten: D.k3fm,', 'fundmodul: M.FD, geld: G, wirtschaft: { pool: G.topf(\'hh:flohmarkt\', \'hh\', \'stadt\') }, daten: D.k3fm,'],
   ['GM2 Gewahrsam nicht verbunden', 'drin: () => !!(T.Q && T.Q.drin), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),', 'drin: () => !!(T.Q && T.Q.drin), gewahrsam: () => false,'],
   ['GM2 drinnen nicht verbunden', 'drin: () => !!(T.Q && T.Q.drin), gewahrsam: () => !!(T.Q && T.Q.gewahrsam),', 'drin: () => false, gewahrsam: () => !!(T.Q && T.Q.gewahrsam),'],
   ['GM3 nur Fahrgast zählt', '(T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || T.auto)', '(T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt))'],

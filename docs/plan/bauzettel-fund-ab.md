@@ -93,17 +93,17 @@ Seine 16 Varianten: 15 grüne wurden Fälle (F9 V1–V18, F2 Sorten) und Gegenpr
 
 
 
-## 7. A8b Flohmarkt (Lauf 10, 29.11.2026, 02:03, Auftrag 2026-11-29-0158-ausbau-a)
-Eigener Kern `src/k3/flohmarkt.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, eigener fester Zufall „fm-…“ aus Saat, Tag, Stand und Minute, Geld nur über `geld.js`), Ortsdaten `art/karte3/flohmarkt-daten.json` (Werkzeug `tools/karte3/flohmarkt_daten.py`). Benutzt die Tasche und die Sammlung von `fund.js` (eine Wahrheit: was man findet, kauft und anbietet, liegt in derselben Tasche) und dessen Wertmodell für Kram und Tonträger.
+## 7. A8b Flohmarkt (Lauf 10, 29.11.2026, 02:03, Auftrag 2026-11-29-0158-ausbau-a; Fassung 2 nach dem zweiten Prüfer, Abschnitt 7.6)
+Eigener Kern `src/k3/flohmarkt.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, eigener fester Zufall „fm-…“ aus Saat, Tag, Stand und Minute, Geld nur über `geld.js`), Ortsdaten `art/karte3/flohmarkt-daten.json` (Werkzeug `tools/karte3/flohmarkt_daten.py`). Benutzt die Tasche und die Sammlung von `fund.js` (eine Wahrheit: was man findet, kauft und anbietet, liegt in derselben Tasche) und dessen Wertmodell für Kram und Tonträger – Fassung 2 ruft dafür `kram` und `tontraeger` aus `fund.js` auf (Export an markierter Stelle, Befund 12), statt die Formel nachzubauen.
 
 ### 7.1 Was gebaut wird
 1. **Ort:** Sonderfläche „Flohmarkt“ (Altstadt, Grund 1033,5–1091,5 × 1928,5–1974,0). In ihrer Mitte steht der Platzhalter-Körper des Speichers (12 m hoch, 6 m vom Rand) – der Hof ist der 6 m breite Streifen rundherum. **24 Stand-Plätze** je in der Mitte des Streifens (Süd an der Kaistraße 8, Nord 8, West 4, Ost 4; Abstand mindestens 6 m) und ein **eigener Platz** in der Mitte des Weststreifens.
 2. **Zeiten:** Samstag und Sonntag 8–16 Uhr alle 24 Stände („am Wochenende voll“), werktags 10–18 Uhr 4 Stände (fester Zufall je Tag: welche). Wochentag wie die Wirtschaft (`Tag % 7`: 0–4 werktags, 5 Samstag, 6 Sonntag).
 3. **Angebot:** je Stand und Tag 3–6 Stücke (fest aus Saat, Tag, Stand): 70 % [Kram] (Wert wie ein Fund der Schicht „einfach“: 2 + 38·x³ DM × 0,9), 30 % Tonträger (Kassette, Platte, CD; Nummer 1–40 – damit kann man der Sammlung fehlende Nummern zukaufen). Am nächsten Markttag ein neues Angebot.
-4. **Preis und Feilschen:** Anfangspreis = Wert × 1,2, aufgerundet auf ganze Mark. Jedes Stück hat eine **verdeckte Untergrenze** = Wert × u (u fest je Stück zwischen 0,8 und 1,0), aufgerundet auf ganze Mark. „Kaufen“ zahlt den angesagten Preis. „Bieten“: ein Gebot ab der Untergrenze wird angenommen (bezahlt wird das Gebot, höchstens der angesagte Preis); darunter lehnt der Händler ab und sagt einen neuen Preis an: max(Untergrenze, (Preis + Gebot) / 2 aufgerundet auf ganze Mark). Nach **3 abgelehnten Geboten** handelt dieser Händler an diesem Tag nicht mehr mit dem Spieler (auch kein Kauf). Ungültig: kein ganzer positiver Pfennig-Betrag.
-5. **Eigener Stand:** am eigenen Platz (bis 2,5 m) während der Marktzeit; **Standgebühr 20 DM** je Markttag (einmal; wieder aufmachen am selben Tag kostet nichts). Angeboten wird die ganze Tasche zu einem Preisfaktor (Preis = Faktor × Wert, auf ganze Mark gerundet, mindestens 1 DM). Je Stück und Spielminute kauft ein Besucher mit der Chance k × (1 − Preis / (0,8 × Wert)), k = 0,03 am Wochenende, 0,006 werktags (fünfmal weniger Besucher); ab 80 % des Werts kauft **niemand**. Der Stand schließt am Marktende, wenn der Spieler mehr als 10 m weggeht, im Wagen, im Gewahrsam, drinnen oder wenn die Tasche leer ist. Nach einem Zeitsprung werden die Minuten bis jetzt (höchstens bis Marktende) nachgerechnet – nur am Minutenzähler, nicht an der Schrittweite (LA7).
-6. **Geld** (wie A3/A8a: Händler und Besucher sind Bewohner): Kauf und Standgebühr Spieler → Topf der Bewohner (`hh:lohn`, Schwarzgeld zuerst, wie der Kauf der Gitarre); Verkauf am eigenen Stand Topf der Bewohner → Spieler (nur sauber; was der Topf nicht zahlen kann, wird nicht verkauft).
-7. **Kein Kreislauf:** Untergrenze der Händler ≥ 0,8 × Wert, Besucher am eigenen Stand zahlen < 0,8 × Wert, der Trödler ein Drittel – wer kauft und wieder verkauft, verliert immer (dazu die Standgebühr).
+4. **Preis und Feilschen (Fassung 2):** Anfangspreis = Wert (der Flohmarkt ist nicht teurer als der Trödel-Laden; Befund 1). Jedes Stück hat eine **verdeckte Untergrenze** = Wert × u (u fest je Stück zwischen 0,7 und 0,9), aufgerundet auf 50 Pf. Preise und Gebote in **50 Pfennig** (Befund 4, 5). „Kaufen“ zahlt den angesagten Preis. „Bieten“: ein Gebot ab der Untergrenze wird angenommen (bezahlt wird das Gebot, höchstens der angesagte Preis); darunter lehnt der Händler ab – ab der Hälfte des Preises mit neuem Preis max(Untergrenze, (Preis + Gebot) / 2 aufgerundet auf 50 Pf), **unter der Hälfte ohne Entgegenkommen** (so verrät ein Spottgebot die Untergrenze nicht, Befund 5). Die **dritte Ablehnung** heißt „verärgert“ (ohne neuen Preis, Befund 11): dieser Händler handelt an diesem Tag nicht mehr mit dem Spieler (auch kein Kauf zum Preis – Spielregel, Befund 6). Ungültig: kein positiver Betrag in 50 Pf.
+5. **Eigener Stand:** am eigenen Platz (bis 2,5 m), aufmachen nur in den **ersten 2 Marktstunden** (Plätze werden morgens vergeben, Befund 7); **Standgebühr 20 DM** je Markttag (einmal; wieder aufmachen am selben Tag kostet nichts). Angeboten wird die ganze Tasche zu einem Preisfaktor (über 0 bis 5; Preis = Faktor × Wert, auf 50 Pf gerundet, mindestens 50 Pf – so werden auch Stücke für 1 DM verkauft, Befund 16). Je Stück und Spielminute kauft ein Besucher mit der Chance k × (1 − Preis / (0,7 × Wert)), k = 0,03 am Wochenende, 0,006 werktags (fünfmal weniger Besucher); ab 70 % des Werts kauft **niemand** (der Zettel zeigt, wie viele Stücke zu teuer sind). Der Stand schließt am Marktende seines Tages, wenn der Spieler mehr als 10 m weggeht, im Wagen, im Gewahrsam, drinnen oder wenn die Tasche leer ist. Bei jedem Schritt, beim Ändern des Faktors und beim Zumachen werden zuerst die vollen Minuten bis jetzt (höchstens bis Marktende) zum bisherigen Faktor nachgerechnet – nur am Minutenzähler, nicht an der Schrittweite (LA7, Befund 17, 18). Steht am Ende eines Zeitsprungs eine Sperre oder ist der Spieler über 10 m weg, schließt der Stand ohne Nachrechnen (die Zeit seit dem letzten Schritt zählt nicht, Befund 19 – kippbar); ein Sprung aus dem offenen Stand über Tage verkauft den Rest seines Markttags.
+6. **Geld** (wie A3/A8a: Händler und Besucher sind Bewohner): Kauf und Standgebühr Spieler → Topf der Bewohner (`hh:lohn`, **nur sauberes Bargeld** – Fassung 2, Befund 15: Schwarzgeld im Topf käme am eigenen Stand sauber zurück, gewaschen wird nur im eigenen Betrieb, `geld.js`); Verkauf am eigenen Stand Topf der Bewohner → Spieler (nur sauber; was der Topf nicht zahlen kann, wird nicht verkauft). Die Standgebühr bekäme in echt ein Veranstalter (Befund 3) – es gibt keinen Topf dafür; der Topf der Bewohner steht für ihn (kippbar).
+7. **Kein Kreislauf:** Untergrenze der Händler ≥ 0,7 × Wert, Besucher am eigenen Stand zahlen < 0,7 × Wert, der Trödler ein Drittel – wer kauft und wieder verkauft, verliert immer (dazu die Standgebühr). Dass dieselben Bewohner den Händlern mehr zahlen als dem Spieler, ist eine **Spielregel** gegen den Kreislauf, keine Quelle (Befund 2, Frage an den Projektinhaber).
 8. **Ereignis** `flohmarkt_handel` (Reichweite 0, 60 s) je abgeschlossenem Handel (Kauf beim Händler, Verkauf am eigenen Stand) – nur zum Mitzählen; Leute reagieren nicht (offen, kippbar).
 9. **Sichtbar** in der Probe-Spieldatei der Spur (Gruppe „Ausbau A8b (Probe): Flohmarkt“, Zettel `flohzettel`, Stände als Kästchen), Sprungpunkte „Test: A8b – Flohmarkt: am Stand feilschen“ und „Test: A8b – Flohmarkt: eigener Stand“, Ladetest; in der Gesamtwelt (`gesamt.js`, markierte Stelle) angemeldet (nur mit dem Fund).
 
@@ -128,12 +128,15 @@ Kein Versteigern (offen, kippbar), keine „secrets“ mit geheimer Belohnung (A
 | Handeln | zu Fuß bis 2,5 m (einschließlich) am Stand | **A** |
 | Angebot | 3–6 Stücke je Stand und Tag (gleich verteilt), 30 % Tonträger | **A** |
 | Wert | wie `fund.js` (Kram 2 + 38·x³ DM × 0,9; Tonträger 2 / 3 / 8 DM) | A8a |
-| Anfangspreis | Wert × 1,2, aufgerundet auf ganze Mark | **A** (taz 2012: „für 80 Euro … die kostet 100“ – Feilschen um ein Fünftel) |
-| Untergrenze | Wert × u, u gleich verteilt in [0,8; 1,0], aufgerundet auf ganze Mark | **A** |
-| Gegengebot | max(Untergrenze, (Preis + Gebot) / 2 aufgerundet) | **A** |
-| Geduld | 3 abgelehnte Gebote je Händler und Tag | **A** (Vorschlag vom 29.11., 00:10) |
-| Standgebühr | 20 DM je Markttag | taz 2012: 3–5 € je Meter (**nicht 1996**), für 3 m umgerechnet **A** |
-| Kaufchance eigener Stand | k × (1 − Preis / (0,8 × Wert)) je Stück und Spielminute; k Wochenende 0,03, werktags 0,006 | **A** |
+| Anfangspreis | = Wert (aufgerundet auf 50 Pf) – nicht teurer als der Trödel-Laden | **A** (Fassung 2, Befund 1) |
+| Untergrenze | Wert × u, u gleich verteilt in [0,7; 0,9], aufgerundet auf 50 Pf | **A** (taz 2012: „für 80 Euro … die kostet 100“ – Feilschen um ein Fünftel; Spanne 10–30 %) |
+| Preise, Gebote | in 50 Pf | **A** (Fassung 2, Befund 4, 5) |
+| Gegengebot | ab der Hälfte des Preises: max(Untergrenze, (Preis + Gebot) / 2 aufgerundet auf 50 Pf); darunter kein Entgegenkommen | **A** (Fassung 2, Befund 5) |
+| Geduld | die 3. Ablehnung verärgert ihn (kein Handel mehr heute, auch kein Kauf) | **A** (Vorschlag vom 29.11., 00:10; Befund 6, 11) |
+| Standgebühr | 20 DM je Markttag, nur sauberes Geld, an den Topf der Bewohner (statt eines Veranstalters) | taz 2012: 3–5 € je Meter (**nicht 1996**), für 3 m umgerechnet **A**; Befund 3, 15 |
+| Aufbau | eigener Stand nur in den ersten 2 Marktstunden | **A** (Fassung 2, Befund 7) |
+| Preisfaktor | über 0 bis 5; Preis auf 50 Pf gerundet, mindestens 50 Pf | **A** (Fassung 2, Befund 10, 16) |
+| Kaufchance eigener Stand | k × (1 − Preis / (0,7 × Wert)) je Stück und Spielminute; k Wochenende 0,03, werktags 0,006 | **A** (Fassung 2: 0,7 statt 0,8) |
 | Stand schließt | Marktende, weiter als 10 m, Wagen, Gewahrsam, drinnen, Tasche leer | **A** |
 | Ereignis | `flohmarkt_handel`, Reichweite 0, Dauer 60 s | **A** |
 
@@ -146,10 +149,40 @@ Kein Versteigern (offen, kippbar), keine „secrets“ mit geheimer Belohnung (A
 | M4 Kaufen | jeder Ablehnungsgrund (Gewahrsam, Wagen, drinnen, kein Stand, zu, 2,5 / 2,6 m, weg, Tasche voll, kein Geld, verärgert); Betrag genau; Schwarzgeld zuerst; Tasche +1; Tonträger in der Sammlung; am nächsten Markttag neues Angebot |
 | M5 Feilschen | Gebot genau auf der Untergrenze angenommen, 1 Pf darunter abgelehnt mit Gegengebot nach Formel; Gebot über dem Preis zahlt den Preis; nach 3 Ablehnungen verärgert (nur dieser Händler, nur heute); ungültige Gebote |
 | M6 Eigener Stand | Gebühr einmal je Tag; jeder Ablehnungsgrund; schließt bei 10,1 m (nicht bei 9,9), am Marktende, Wagen, Gewahrsam, drinnen, leerer Tasche; ab 0,8 × Wert kein Verkauf; Kaufchance im Band (viele Minuten); werktags weniger; Topf leer → kein Verkauf; Zeitsprung = Schritt für Schritt (gleiche Verkäufe); nach Marktende kein Verkauf |
-| M7 Kein Kreislauf | alle Stücke aller Stände über 60 Tage: Untergrenze ≥ 0,8 × Wert > höchster Preis eines Besuchers; Kauf zur Untergrenze und Verkauf am eigenen Stand knapp unter 0,8 verliert |
+| M7 Kein Kreislauf | alle Stücke aller Stände über 60 Tage: Untergrenze ≥ 0,7 × Wert > höchster Preis eines Besuchers; Kauf zur Untergrenze und Verkauf am eigenen Stand knapp unter 0,7 verliert |
 | M8 Gleichlauf und Ereignisse | Prüfsumme zweimal gleich; Welt mit Kern ohne Handlung = Welt ohne Kern; Prüfsumme sieht Preis nach Gegengebot, Ablehnungen, eigenen Stand; ein Ereignis je Handel, keins je abgelehntem Gebot |
 | Gegenproben | Mutationen des Kerns je Regel und Zahl (`test/k3-flohmarkt-mutationen.cjs`) |
 | Langlauf | 34 Tage: werktags Tonnen-Runde wie F1 (A8a), am Wochenende der eigene Stand mit Faktor 0,5 – Geld je Markttag gegen den Verkauf beim Trödler |
+
+### 7.6 Gebaut und gemessen (Lauf 10, 29.11.2026)
+- **Prüfung zuerst** (`test/k3-flohmarkt.cjs`, Ausgangswert „Kern fehlt“ `art/karte3/flohmarkt-ausgangswert.txt`), dann Kern Fassung 1: am ersten Lauf 6 von 8 – ein Fehler im Kern (der Wurf eines verkauften Stücks ging aufs nächste über, LA20 a) und ein Band schmaler als die Streuung (LA20 b); danach 8 von 8. Gegenproben Fassung 1 voll: 84 von 87 (eine Prüfung stürzte ab, zwei Lücken: Wurf vererbt sich, Prüfsumme ohne Preise).
+- **Gesamtwelt** `test/k3-flohmarkt-gesamt.cjs` vor der Verknüpfung (Ausgangswert 0 von 5 `art/karte3/flohmarkt-gesamt-ausgangswert.txt`), danach 5 von 5; die Gegenprobe „andere Saat“ war zuerst grün – Fall ergänzt (Angebot aus der Saat der Welt); Fassung 2: 9 von 9.
+- **Fassung 2** nach dem zweiten Prüfer (unten). Der Kern Fassung 1 hat eine andere Schnittstelle für das Wertmodell (Regeln statt Modul) – die Prüfung Fassung 2 lässt sich an ihm nicht als Ausgangswert je Fall messen (sie bricht ab); die Berichtigungen sind stattdessen über die grünen Varianten des Prüfers belegt, die jetzt Gegenproben sind und rot werden müssen (F79 sinngemäß).
+- Messwerte Fassung 2: Testprotokoll `art/karte3/flohmarkt-test.txt` (Langlauf M1, Kaufchance M6), Gesamtwelt `art/karte3/flohmarkt-gesamt-test.txt`, Ladetest `art/karte3/ausbau-a-welt-lauf10.txt`.
+
+### Befunde des zweiten Prüfers (A8b, Lauf 10; 20 Befunde, 12 von 16 eigenen Fehlervarianten grün)
+Alle als Fehler behandelt (Vorlage):
+1. Händler teurer als der Trödel-Laden (1,2 × Wert) → Anfangspreis = Wert, Untergrenze 0,7–0,9.
+2. Gespaltener Markt (Bewohner zahlen Händlern mehr als dem Spieler) → bleibt als Spielregel gegen den Kreislauf, so gekennzeichnet (7.1 Punkt 7), Frage.
+3. Gebühr an den Topf der Bewohner statt an einen Veranstalter → bleibt (es gibt keinen Topf dafür), gekennzeichnet, kippbar.
+4. Rundung auf ganze Mark verzerrt billige Stücke (54 % über 1,3 × Wert) → Preise in 50 Pf, Anfangspreis = Wert.
+5. Ein 1-Pf-Gebot drückt den Preis auf die Untergrenze und verrät sie → unter der Hälfte kein Entgegenkommen; Gebote in 50 Pf.
+6. Verärgert: auch kein Kauf zum Preis → bleibt als Spielregel (gekennzeichnet).
+7. 3–6 Stücke wenig; eigener Stand noch um 15:59 für die volle Gebühr → Stücke bleiben (Maßstab, Frage); Aufbau nur in den ersten 2 Marktstunden.
+8. Hilfetext „halber Preis wird meist abgelehnt“ falsch → Knöpfe „ein Drittel“ (kein Entgegenkommen) und „drei Viertel“, Texte nach dem Kern neu.
+9. Text A8a „kein Flohmarkt (A8b)“ veraltet → berichtigt.
+10. `faktor_max` nicht im Bauzettel → in 7.4.
+11. Dritte Ablehnung nannte noch einen Preis → heißt jetzt „verärgert“.
+12. Wertmodell nachgebaut → `kram`/`tontraeger` aus `fund.js` (Export, markiert).
+13. Wahlen fehlten → `wahlen-a.md` Lauf 10.
+14. Belege fehlten → dieser Abschnitt, Testprotokolle, Ladetest Lauf 10.
+15. Schwarzgeld wird über den Topf der Bewohner sauber → Kauf und Gebühr nur mit sauberem Geld.
+16. Stücke für 1 DM nie verkauft (Mindestpreis 1 DM = Wert) → Mindestpreis 50 Pf, Rundung auf 50 Pf; der Zettel zeigt zu teure Stücke.
+17. Faktor ändern wirkte rückwirkend, Zumachen rechnete nicht nach → beides rechnet zuerst die Minuten bis jetzt nach.
+18. Stand vom Vortag galt bei `stand_auf` noch als offen → `stand_auf` rechnet zuerst nach (schließt ihn).
+19. Sperre am Ende eines Sprungs: nichts nachgerechnet, ohne Sperre alles → bleibt, im Bauzettel (7.1 Punkt 5) begründet, kippbar.
+20. Annahme 8 (unter dem Tagelohn) für A8b nicht gemessen → Langlauf M1 misst DM je Markttag und je Spielstunde mit Stand.
+Seine 16 Varianten: die 12 grünen sind als Gegenproben „Prüfer v…“ aufgenommen (v08 als „Stand bleibt bei Sperre offen“), dazu neue Fälle (M6 genaues Nachrechnen a–c, Rundung, genau 10 m, Sperre nach dem Sprung, Faktor ändern; M3 Untergrenze je Stand; M5 Ereignis mit Betrag).
 
 ## Quellen
 - **Projektinhaber, 27.11.2026** (`ausbau-1127.md` Abschnitt 1 „Umfang – Aktivitäten: … Pfand, Fundsachen, Flohmarkt“, „Ja, Claude entscheidet“ – kippbar; Abschnitt 4 und 5), Stand 28.11.2026 (Nachtrag 5).

@@ -884,7 +884,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     D['k3fd'] = json.load(open('art/karte3/fund-daten.json'))
     _a8 = []
     _A8S = 'Ausbau A8 (Probe): Fundsachen, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A8 (Probe): Fundsachen“. Zettel „Fundsachen“ links (Platzhalter); Kästchen: Tonne grau, Container blau, Sperrmüll braun, durchwühlt flach. '
-    _A8F = 'Keine Handgriffe (kein Treten, nichts fällt heraus), keine offen liegenden Funde, keine Verstecke, keine Waffen oder Rauschmittel in Sachen, kein Flohmarkt (A8b), keine Namen der Stücke; Leute reagieren nicht aufs Wühlen.'
+    _A8F = 'Keine Handgriffe (kein Treten, nichts fällt heraus), keine offen liegenden Funde, keine Verstecke, keine Waffen oder Rauschmittel in Sachen, keine Namen der Stücke (Flohmarkt: Sprungpunkte „Test: A8b – …“); Leute reagieren nicht aufs Wühlen.'
     _l = _a2_laden('troedel', False)
     if _l:
         _x, _y, _b = _vor_tuer(dict(haus=_LH[_l['id']]))
@@ -893,7 +893,17 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     if _c:
         _c = _c[0]
         _a8.append(dict(n='Test: A8 – Container am Lager', x=round(_c['x'] + 1.0, 1), z=round(_c['y'], 1), blick=round(math.atan2(-1.0, 0), 3), fest=1, neu=1, k='Neu zum Testen', soll=_A8S + 'Hier: der Container am Lager ' + _c['laden'] + ' (blaues Kästchen, 1 m vor dir). „Durchwühlen“: Container haben öfter Kram (12 %) und Kleingeld (4 %) als eine Tonne mit 20 Bewohnern; 24 Spielstunden leer („24 Spielstunden vorspulen“, dann wieder durchwühlen).', fehlt=_A8F))
-    D['orte'][1:1] = _a8 + _a6b + _a6 + _a5 + _a4 + _a3 + _an
+    # Paket A8b (Auftrag 2026-11-29-0158-ausbau-a): Flohmarkt im Hof am Speicher (Text nach dem Kern src/k3/flohmarkt.js, F80)
+    KERN += '\n' + open('src/k3/flohmarkt.js').read()
+    D['k3fm'] = json.load(open('art/karte3/flohmarkt-daten.json'))
+    _a8b = []
+    _A8bS = 'Ausbau A8b (Probe): Flohmarkt, nach Vorschlag entschieden (kippbar). Entwickler-Menü (H) → „Ausbau A8b (Probe): Flohmarkt“. Zettel „Flohmarkt“ links (Platzhalter); Stände als braune Kästchen, dein Platz grau (offen: grün). Der Markt ist im Hof um den Speicher (Platzhalter-Körper) an der Kaistraße: Samstag und Sonntag 8–16 Uhr 24 Stände, werktags 10–18 Uhr vier. '
+    _A8bF = 'Kein Versteigern, keine Dinge mit Wirkung, keine sichtbaren Besucher (sie sind nur gezählt), kein Ankauf durch Händler (das macht der Trödler), keine Namen, keine Sprüche beim Feilschen; Leute reagieren nicht.'
+    _s = D['k3fm']['staende'][3]
+    _a8b.append(dict(n='Test: A8b – Flohmarkt: am Stand feilschen', x=_s['x'], z=round(_s['y'] + 1.5, 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_A8bS + 'Hier: Stand ' + _s['id'] + ' (Südseite an der Kaistraße, 1,5 m vor dir). Ist gerade kein Markt, erst „Zum nächsten Samstag, 9 Uhr, vorspulen“. Jeder Händler hat je Tag 3–6 Stücke ([Kram], Tonträger), Anfangspreis = Wert (wie im Trödel-Laden). Er hat eine verdeckte Untergrenze von 0,7 bis 0,9 × Wert: ein Gebot ab da nimmt er an. „Bieten: ein Drittel des Preises“ lehnt er ohne Entgegenkommen ab (Gebot unter der Hälfte); „Bieten: drei Viertel des Preises“ nimmt er an oder sagt einen neuen Preis an (Mitte aus Preis und Gebot, nie unter der Untergrenze). Die dritte Ablehnung verärgert ihn: heute kein Handel mehr. Preise und Gebote in 50 Pf, bezahlt wird nur mit sauberem Bargeld. „Billigstes Stück hier kaufen“ zahlt den angesagten Preis; Tonträger zählen in die Sammlung des Funds (A8).', fehlt=_A8bF))
+    _e = D['k3fm']['eigen']
+    _a8b.append(dict(n='Test: A8b – Flohmarkt: eigener Stand', x=round(_e['x'] + 1.5, 1), z=_e['y'], blick=round(math.atan2(-1.5, 0), 3), fest=1, neu=1, k='Neu zum Testen', soll=_A8bS + 'Hier: dein Platz (Mitte der Westseite, 1,5 m vor dir). Erst Ware in die Tasche (durchwühlen, am Stand kaufen oder „Tasche mit 8 Stück [Kram] füllen (Entwickler, je 10 DM Wert)“), dann in den ersten 2 Marktstunden „Eigenen Stand aufmachen (Faktor 0,5)“: 20 DM Standgebühr je Markttag (nur sauberes Geld); angeboten wird die ganze Tasche zum Faktor × Wert (auf 50 Pf, mindestens 50 Pf). Besucher kaufen je Stück und Spielminute mit 3 % × (1 − Preis / 70 % des Werts) am Wochenende, werktags fünfmal seltener; ab 70 % des Werts kauft niemand (der Zettel zeigt, wie viele Stücke zu teuer sind). „1 Spielstunde vorspulen (Flohmarkt)“ zeigt die Verkäufe. Der Stand schließt am Marktende, über 10 m weg, im Wagen, im Gewahrsam, drinnen oder mit leerer Tasche.', fehlt=_A8bF))
+    D['orte'][1:1] = _a8b + _a8 + _a6b + _a6 + _a5 + _a4 + _a3 + _an
 # AUSBAU-A Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
