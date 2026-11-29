@@ -1,4 +1,4 @@
-# Bauzettel D3: Lebensmittelmärkte und weitere Läden nach Bewohnern und Kaufkraft (Fassung 1, 29.11.2026)
+# Bauzettel D3: Lebensmittelmärkte und weitere Läden nach Bewohnern und Kaufkraft (Fassung 2, 29.11.2026)
 
 Auftrag 2026-11-29-1537-stadtdesign (AUSBAU-D), Umfang „Supermärkte und Läden“. Verbindungsplan und Messwerkzeug: `bauzettel-versorgung-ab.md`; Regel und Lage wie D2 (`bauzettel-banken-ab.md`, Funktion `versorgung_d` in `laeden.py`).
 
@@ -8,7 +8,7 @@ Auftrag 2026-11-29-1537-stadtdesign (AUSBAU-D), Umfang „Supermärkte und Läde
 - Läden je 1 000 Bewohner: Nordvorstadt 3,1, Ostvorstadt 3,0, Bahnhofsviertel 2,0, Platte 2,0–2,3 gegen Altstadt 5,8 und Meile 6,5; Einzelhandel Brandenburg 1993 rund 5,0 Arbeitsstätten je 1 000 (ohne Gaststätten und Friseure).
 
 ## Was
-Tabelle `VERSORGUNG_D` in `laeden.py` (Paket D3), je Wohnviertel Quote = Bewohner ÷ Einwohner je Stelle, neu = Quote − vorhandene Stellen der Gruppe, Lage wie D2 (Kandidaten nach SB10, gierig nach Weg, Mindestabstand 150 m bzw. Supermarkt 250 m, Supermarkt nur auf Grundstücken ab 400 m²):
+Tabelle `VERSORGUNG_D` in `laeden.py` (Paket D3), Zahl und Lage wie D2 Fassung 2 (`bauzettel-banken-ab.md`): Zahl für die ganze Stadt, Kernanteil (Bekleidung und Schuhe 50 % in der Altstadt um den Markt – Innenstadt, eigene Wahl), Rest nach Bewohnern, Platte höchstens eine je Art; Lage an Haupt-/Sammelstraßen und Einmündungen, **Lebensmittelmärkte zusätzlich an jeder Ecke** (SB10 „Läden an Hauptstraßen und Ecken“, Nahversorgung im Wohngebiet); Mindestabstand gleicher Art Supermarkt 200 m, Drogerie/Getränke/Apotheke 150 m, Bekleidung/Schuhe 50 m; Supermarkt nur auf Grundstücken ab 400 m² (MIN_HAUS); nie im Bahnhofsviertel (LD8):
 | Art | Einwohner je Stelle | Herleitung |
 |---|---|---|
 | Lebensmittelmarkt (Platzhalter `[Supermarkt n]`, Art supermarkt) | 3 400 | Rostock-Südstadt 5 Kaufhallen für 17 000 EW |

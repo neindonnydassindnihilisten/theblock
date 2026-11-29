@@ -766,6 +766,58 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
+# AUSBAU-D Anfang (Spur D „Stadtdesign“, Auftrag 2026-11-29-1537-stadtdesign): nur mit AUSBAU_D=1 → Probe-Spieldatei dist/der-block-karte3-probe-d.html; nie die Hauptspieldatei.
+# Sprungpunkte „Test: Stadt – …“ an den neuen Stellen der Versorgung (Banken, Automaten, Post, Lebensmittel, Läden, Wachen, Telefonzellen, Wohlhabende); nur Lage und Zettel-Text, keine neuen Bauten.
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_D') == '1':
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Punkte der Spur D
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign-Läufe)'; _o['neu'] = 0
+    _LD = {l['id']: l for l in json.load(open('art/karte3/stadt-haeuser/laeden.json'))['laeden']}
+    _VS = ('Stadtdesign (Spur D, Probe): Versorgung nach Bewohnern und Fußwegen (Messung tools/karte3/pruef_versorgung.py, Bauzettel docs/plan/bauzettel-versorgung-ab.md). '
+           'Neue Stellen liegen im Erdgeschoss bestehender Häuser an Ecke, Haupt- oder Sammelstraße (SB10); Namen in eckigen Klammern sind Platzhalter (Name fehlt). Im Rohbau ist ein Laden nur als Tür zu sehen; '
+           'Geldautomaten sind unsichtbar (Zettel „Geld“ bis 3 m davor). ')
+    _VF = 'Schilder, Fronten, Innenräume, Namen: später (Namen fragt der Projektinhaber); Ärzte, Schulen, Kirchen fehlen der Karte (Auftrag an den Karten-Chat).'
+    _dn = []
+    def _vor_laden(lid):
+        h = _LH.get(lid)
+        if not h or h not in _GT: return None
+        return _vor_tuer(dict(haus=h))
+    def _erste(f):
+        c = [l for l in _LD.values() if f(l) and _vor_laden(l['id'])]
+        return min(c, key=lambda l: math.dist((l['x'], l['y']), START[:2])) if c else None
+    for _n, _f, _was in (
+            ('Bank Schweinspart (neue Stelle, Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('name') == 'Schweinspart' and l['viertel'] == 'Nordvorstadt',
+             'neue Sparkassen-Stelle mit dem Schild der beschlossenen Kette; Automat an der Tür, Konto des Spielers (gebührenfrei), Schalter.'),
+            ('Bank [Platzhalter] (Genossenschaftsbank)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'genossenschaft',
+             'neue Bank ohne Namen (Platzhalter); fremder Automat (4 DM Gebühr).'),
+            ('Hauptstelle mit zwei Automaten', lambda l: l['art'] == 'bank' and l.get('ausbau') != 'D' and l.get('name') == 'Schweinspart',
+             'Bank des Bestands: jetzt zwei Automaten an der Tür (1,5 m nebeneinander).'),
+            ('Postamt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'post', 'neues Postamt (Platzhalter, ohne Automat); 1 je 4 824 Bewohner, Fußweg höchstens 2 000 m.'),
+            ('Bank in der Platte', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l['viertel'].startswith('Platte'), 'Bank im Erdgeschoss eines Riegels neben der Ladenzeile.'),
+            ('Supermarkt [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l['viertel'] == 'Nordvorstadt',
+             'neuer Lebensmittelmarkt im Erdgeschoss (Platzhalter); vorher hatte die Nordvorstadt (31 457 Bewohner) keinen.'),
+            ('Laden nach Kaufkraft (Bekleidung, Drogerie, Getränke)', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'drogerie', 'getraenke', 'schuhe'),
+             'neuer Fachhandel nach Kaufkraft (Platzhalter-Name).'),
+            ('Apotheke [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'apotheke', 'neue Apotheke (1 je 5 000 Bewohner, Rostock 1997).')):
+        _l = _erste(_f)
+        if not _l: continue
+        _x, _y, _b = _vor_laden(_l['id'])
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['viertel'] + ') – ' + _was, fehlt=_VF))
+    _PDD = json.load(open('art/karte3/polizei-daten.json'))
+    for _w in _PDD['wachen'][1:]:
+        _x, _y, _b = _vor_tuer(dict(haus=_w['haus']))
+        _dn.append(dict(n='Test: Stadt – zweite Wache (Polizeistation, nur Daten)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Haus ' + _w['haus'] + ' – zweite Wache in den Daten (1 Revier oder Station je rund 52 000 Bewohner). Die Kerne Polizei I/II benutzen bisher nur die erste Wache am Bahnhof (Frage an den Projektinhaber).', fehlt=_VF))
+    _tz = sorted(_PDD['telefone'], key=lambda t: math.dist((t[1], t[2]), START[:2]))[:1]
+    for _t in _tz:
+        _dn.append(dict(n='Test: Stadt – Telefonzelle mit Halteplatz', x=round(_t[1] + 1.5, 1), z=round(_t[2], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Telefonzelle nahe dem Start – jede Zelle hat jetzt einen Bordsteinplatz bis 40 m (außer der Pflicht-Zelle am Markt, Fußgängerzone); „Taxi rufen“ (Taxi-Probe) holt ein Taxi hierher.', fehlt=_VF))
+    _wh = [h for h in D['k3w']['haeuser'] if h['s'] == 'wohlhabend' and h['v'] == 'Ostvorstadt' and h['id'] in _GT]
+    if _wh:
+        _h = min(_wh, key=lambda h: (math.dist((h['x'], h['y']), (1627, 1705)), h['id'])); _x, _y, _b = _vor_tuer(dict(haus=_h['id']))
+        _dn.append(dict(n='Test: Stadt – wohlhabendes Haus am Teich', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Haus ' + _h['id'] + ' (Ostvorstadt, am Stadtteich) – wohlhabende Bewohner (Schicht in den Daten der Wirtschaft): die 5 % Wohlhabenden wohnen jetzt am Teich (50 %), um Markt und Kirche (30 %) und am Volkspark (20 %) statt zufällig verteilt. Villen als eigene Bauform fehlen (Karten-Chat).', fehlt=_VF))
+    D['orte'][1:1] = _dn
+# AUSBAU-D Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
