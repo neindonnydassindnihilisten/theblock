@@ -11,6 +11,10 @@
 // Beute-Stück wählbar; ein abgelehnter Aufruf legt nichts an.
 // Fassung 3 (Projektinhaber 29.11., 17:1x–17:5x): kleine Beute (unter 5 000 DM) zählt nicht, große braucht eine Tasche; Tresorbohrer und Sprengmittel als Platzhalter
 // (nicht kaufbar); beschreibung() für die Zeugen-Beschreibung von Spur A (Sturmhaube, Handschuhe, Tasche, Sichtbares).
+// Fassung 4 (Lauf 8, 29.11.2026, nach dem zweiten Prüfer über Fassung 3 und den Antworten des Projektinhabers 21:3x–21:5x): die 5 000-DM-Grenze gilt für die ganze getragene
+// Beute; ein Stück über 2 kg ist nie kleine Beute; Tresorbohrer über 30 kg (nicht zu tragen – Transportauto); die Beschreibung behält mit Sturmhaube die Kleidung
+// („Sturmhaube hilft teilweise“) und sagt vermummt dazu; Polizei I: vermummt Schwere 0 („wer Sturmhaube aufzieht, sich aber nicht verdächtig verhält, sollte kein Problem
+// bekommen“; die Stufe „Ermittlung“ kommt mit eigenem Bauzettel); beschreibung() im Auto ohne Werkzeug und Tasche.
 (function (wurzel) {
   'use strict';
   // Dinge: Preis (DM, daten/preise.json → baumarkt, sonst A), Gewicht (kg, A), groß (sichtbar ohne Tasche)
@@ -23,12 +27,15 @@
     seil: { dm: 19, kg: 1.5, gross: true },
     tasche: { dm: 35, kg: 0.8, gross: false },
     // Fassung 3 (Projektinhaber 29.11., Fragerunde zu Überfällen): nur Platzhalter, nicht kaufbar – Bezug über einen Spezialhändler und Kontakte, ruht mit den Heists (Gewicht A)
-    tresorbohrer: { dm: null, kg: 9, gross: true, kaufbar: false, bezug: 'Spezialhändler über Kontakte – ruht mit den Heists' },
+    // Fassung 4: der Tresorbohrer wiegt mehr, als man trägt (über max_kg) – „den bohrer abholen und Transportauto für die Werkzeuge organisieren“ (Projektinhaber 29.11.)
+    tresorbohrer: { dm: null, kg: 35, gross: true, kaufbar: false, bezug: 'Spezialhändler über Kontakte, abholen mit dem Transportauto – ruht mit den Heists' },
     sprengmittel: { dm: null, kg: 1, gross: false, kaufbar: false, bezug: 'Spezialhändler über Kontakte – ruht mit den Heists' }
   };
   const REGELN = {
-    plaetze: 4, plaetze_tasche: 8, max_kg: 30, haende: 2,
-    beute_gross_pf: 500000,    // Fassung 3, Projektinhaber 29.11.: „Erst ab großer Beute“ – darunter kein Platz, kein Gewicht; ab 5 000 DM nur mit Tasche   // ohne Tasche höchstens zwei große Dinge (zwei Hände; Fassung 2)
+    plaetze: 4, plaetze_tasche: 8, max_kg: 30, haende: 2,   // ohne Tasche höchstens zwei große Dinge (zwei Hände; Fassung 2)
+    // Fassung 3, Projektinhaber 29.11.: „Erst ab großer Beute“ – darunter kein Platz, kein Gewicht; ab 5 000 DM nur mit Tasche. Fassung 4: die Grenze gilt für die Summe
+    // aller getragenen Beute; ein Stück über beute_klein_kg passt in keine Jackentasche und zählt immer (A)
+    beute_gross_pf: 500000, beute_klein_kg: 2,
     tempo: { ab_kg: 10, bei_max: 0.6 },
     waffen_kg: { pistole: 1.0, revolver: 1.2, mp: 3.0, flinte: 3.5, abgesaegt: 2.5, kalasch: 4.3, sniper: 6.0, baseball: 1.0, messer: 0.2, schlagring: 0.2, machete: 0.8 },
     ware_kg: 0.5,              // je Einheit Ware im Platzhalter-Inventar von Polizei II (Fassung 2; Munition gleichwertig leicht, nicht gezählt)
@@ -63,10 +70,20 @@
     darf_ablage() { const g_ = this.darf(); return g_ === 'drin' && this.drinnen() ? null : g_; }
     // ---------- Plätze und Gewicht ----------
     plaetze() { return this.tasche ? this.R.plaetze_tasche : this.R.plaetze; }
-    gross_beute(x) { return x.d === 'beute' && x.wert_pf >= this.R.beute_gross_pf; }
+    // Beute zählt (Platz, Gewicht, nur mit Tasche), wenn alle getragene Beute zusammen die Grenze erreicht oder das Stück über beute_klein_kg wiegt (Fassung 4)
+    beute_pf() { let s = 0; for (const x of this.getragen) if (x.d === 'beute') s += x.wert_pf; return s; }
+    gross_beute(x) { return x.d === 'beute' && (this.beute_pf() >= this.R.beute_gross_pf || x.kg > this.R.beute_klein_kg + 1e-9); }
     zaehlt(x) { return x.d !== 'beute' || this.gross_beute(x); }
     belegt() { let n = 0; for (const x of this.getragen) if (this.zaehlt(x)) n++; return n; }
     gramm_von(x) { return x.d === 'beute' ? (this.gross_beute(x) ? g(x.kg) : 0) : g(this.DI[x.d] ? this.DI[x.d].kg : 0); }
+    // Beute dazunehmen (einpacken oder holen): probeweise anhängen, prüfen, sonst zurück – die Summe kann auch schon Getragenes zu großer Beute machen
+    beute_dazu(x) {
+      this.getragen.push(x); let v = null;
+      if (!this.tasche && this.getragen.some(y => this.gross_beute(y))) v = 'braucht_tasche';
+      else if (this.belegt() > this.plaetze()) v = 'kein_platz';
+      else if (this.gramm() > g(this.R.max_kg)) v = 'zu_schwer';
+      if (v) this.getragen.pop(); return v;
+    }
     waffen() { const I = this.Q && this.Q.inventar; return I && I.waffen ? I.waffen : []; }
     ware() { const I = this.Q && this.Q.inventar; return I && Number.isFinite(I.ware) ? I.ware : 0; }
     gramm() { let s = this.tasche ? g(this.DI.tasche.kg) : 0; for (const x of this.getragen) s += this.gramm_von(x); for (const w of this.waffen()) s += g(this.R.waffen_kg[w] || 0); s += this.ware() * g(this.R.ware_kg); return s; }
@@ -115,8 +132,8 @@
     packe_beute(art, kg, wert_pf) {
       const d = this.darf(); if (d) return this.nein(d);
       if (!(kg > 0) || !(Number.isInteger(wert_pf) && wert_pf >= 0)) return this.nein('betrag');
-      if (wert_pf >= this.R.beute_gross_pf) { if (!this.tasche) return this.nein('braucht_tasche'); const v = this.passt(g(kg)); if (v) return this.nein(v); }
-      this.getragen.push({ d: 'beute', art: String(art), kg, wert_pf }); return { ok: true };
+      const v = this.beute_dazu({ d: 'beute', art: String(art), kg, wert_pf }); if (v) return this.nein(v);
+      return { ok: true };
     }
     // ---------- Ablagen: Unterschlüpfe von Polizei II und eigene Wohnungen (Haken von Spur A) ----------
     ablagen() {
@@ -151,17 +168,18 @@
       const A = this.ablage_hier(); if (!A) return this.nein('keine_ablage');
       const L = this.lagerung.get(A.id) || [], i = this.stueck(L, ding, nr); if (i < 0) return this.nein('nicht_da');
       if (ding === 'tasche' && this.tasche) return this.nein('hat_schon');
-      if (this.gross_beute(L[i]) && !this.tasche) return this.nein('braucht_tasche');
-      const v = this.passt(ding === 'tasche' ? g(this.DI.tasche.kg) : this.gramm_von(L[i]), ding === 'tasche' || !this.zaehlt(L[i]) ? 0 : 1, this.DI[ding] && this.DI[ding].gross ? 1 : 0); if (v) return this.nein(v);
-      const x = L.splice(i, 1)[0]; if (ding === 'tasche') this.tasche = true; else this.getragen.push(x);
+      if (ding === 'beute') { const v = this.beute_dazu(L[i]); if (v) return this.nein(v); L.splice(i, 1); }
+      else { const v = this.passt(ding === 'tasche' ? g(this.DI.tasche.kg) : g(this.DI[ding] ? this.DI[ding].kg : 0), ding === 'tasche' ? 0 : 1, this.DI[ding] && this.DI[ding].gross ? 1 : 0); if (v) return this.nein(v);
+        const x = L.splice(i, 1)[0]; if (ding === 'tasche') this.tasche = true; else this.getragen.push(x); }
       this.z.geholt++; return { ok: true, ablage: A.id };
     }
     // ---------- Festnahme (Haken taschen in Polizei II) und Tod ----------
     einziehen() { const r = { getragen: this.getragen, tasche: this.tasche }; this.getragen = []; this.tasche = false; this.auf = false; return r; }
     // ---------- verdächtig ----------
     vermummt() { return this.auf && this.hat('sturmhaube'); }
-    // Schnittstelle für die Beschreibung durch Zeugen (Spur A, Überfälle): was man an dir sieht – Maske hilft nur teilweise (die Zeugen beschreiben trotzdem Statur, Kleidung, Fahrzeug)
-    beschreibung() { return { vermummt: this.vermummt(), handschuhe: this.hat('handschuhe'), tasche: this.tasche, sichtbar: this.sichtbar() }; }
+    // Schnittstelle für die Beschreibung durch Zeugen (Spur A, Überfälle): was man an dir sieht – Maske hilft nur teilweise (die Zeugen beschreiben trotzdem Statur, Kleidung, Fahrzeug).
+    // Handschuhe gelten als angezogen, solange man sie trägt (Platzhalter ohne An- und Ausziehen, A). Im Auto (Fassung 4): Maske zu sehen, Werkzeug und Tasche nicht.
+    beschreibung() { const a = !!this.im_auto(); return { vermummt: this.vermummt(), handschuhe: this.hat('handschuhe'), tasche: this.tasche && !a, sichtbar: a ? [] : this.sichtbar(), im_auto: a }; }
     sichtbar() { const S = []; if (this.vermummt()) S.push('sturmhaube'); if (!this.tasche) for (const x of this.getragen) if (this.DI[x.d] && this.DI[x.d].gross && !S.includes(x.d)) S.push(x.d); return S; }
     // ---------- Spielschritt ----------
     schritt(dt, welt) {
@@ -198,8 +216,8 @@
     const I = new Inventar({ geld: q.G, wirtschaft: q.Wi || null, npc: q.N || null, polizei2: q.Q || null, leben: q.L || null, im_auto: q.im_auto, wohnungen: q.wohnungen, daten: q.daten, regeln: q.regeln });
     q.W.melde_an('inventar', 'leute', I); I.verbinde(q.W);
     if (q.Q) q.Q.taschen = () => { if (I.getragen.length || I.tasche) I.z.eingezogen++; return I.einziehen(); };
-    // vermummt: Polizei I beschreibt den Spieler als „vermummt“ (wer die Sturmhaube abnimmt, passt nicht mehr auf die Beschreibung einer Tat mit Sturmhaube)
-    if (q.P && typeof q.P.merkmale === 'function') { const m0 = q.P.merkmale; q.P.merkmale = () => { const m = m0(); return I.vermummt() ? Object.assign({}, m, { kleidung: 'vermummt' }) : m; }; }
+    // vermummt: Polizei I bekommt zur Kleidung „vermummt“ dazu – die Kleidung bleibt erkennbar (Fassung 4, Projektinhaber 29.11., 21:5x: „Sturmhaube hilft teilweise“)
+    if (q.P && typeof q.P.merkmale === 'function') { const m0 = q.P.merkmale; q.P.merkmale = () => { const m = m0(); return I.vermummt() ? Object.assign({}, m, { vermummt: true }) : m; }; }
     // Schusswaffen kauft man nur, solange sie ins Gewicht passen (der Kauf selbst bleibt in schuss.js)
     if (q.S && typeof q.S.kaufe === 'function') { const k0 = q.S.kaufe.bind(q.S); q.S.kaufe = w => { const I_ = q.Q && q.Q.inventar; if (I_ && !I_.waffen.includes(w) && I.R.waffen_kg[w] !== undefined && I.gramm() + g(I.R.waffen_kg[w]) > g(I.R.max_kg)) return { ok: false, grund: 'zu_schwer' }; return k0(w); }; }
     return I;

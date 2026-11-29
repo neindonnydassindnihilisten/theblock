@@ -377,7 +377,7 @@ versuch(4, () => { (() => {
     const p0 = T.P.fahndung.punkte; if (auf) T.I.setze_auf(); schritte(T, 3); const dp = T.P.fahndung.punkte - p0;
     if (dp !== punkte) f.push('Streife sieht ' + name + ': ' + dp + ' Punkte statt ' + punkte); if (!punkte && T.P.fahndung.stufe) f.push('Brecheisen bringt Fahndung'); MESS.push('Streife 8 m, ' + name + ': ' + dp + ' Punkte, Stufe ' + T.P.fahndung.stufe); })();
   // Fassung 3: Schnittstelle beschreibung() für die Zeugen von Spur A (vermummt, Handschuhe, Tasche, Sichtbares)
-  (() => { const T = welt(); geld(T, 500); offen(T, B); vor(T, B); schritte(T, 1); const b0 = JSON.stringify(T.I.beschreibung()); if (b0 !== JSON.stringify({ vermummt: false, handschuhe: false, tasche: false, sichtbar: [] })) f.push('Beschreibung leer: ' + b0);
+  (() => { const T = welt(); geld(T, 500); offen(T, B); vor(T, B); schritte(T, 1); const b0 = JSON.stringify(T.I.beschreibung()); if (b0 !== JSON.stringify({ vermummt: false, handschuhe: false, tasche: false, sichtbar: [], im_auto: false })) f.push('Beschreibung leer: ' + b0);
     for (const d of ['sturmhaube', 'handschuhe', 'brecheisen']) T.I.kaufe(d); T.I.setze_auf(); const b1 = T.I.beschreibung(); if (!b1.vermummt || !b1.handschuhe || b1.tasche || JSON.stringify(b1.sichtbar) !== JSON.stringify(['sturmhaube', 'brecheisen'])) f.push('Beschreibung: ' + JSON.stringify(b1));
     T.I.kaufe('tasche'); const b2 = T.I.beschreibung(); if (!b2.tasche || JSON.stringify(b2.sichtbar) !== JSON.stringify(['sturmhaube'])) f.push('Beschreibung mit Tasche: ' + JSON.stringify(b2));
     // Fassung 4 (zweiter Prüfer über Fassung 3, Befunde 6 und 12): im Auto sieht man weder Werkzeug noch Tasche, wohl aber die Maske; Sturmhaube dabei, nicht auf: nicht vermummt; Handschuhe ohne Maske
