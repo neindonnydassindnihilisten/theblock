@@ -55,7 +55,7 @@
       this.S = new Map();
       for (const L of this.w.laeden.values()) this.S.set(L.id, { id: L.id, L, tuer: tuer.get(L.id) || null, ap0: L.ap, handel: !L.gewerbe && !!L.auf, stand: 'offen', not_tage: 0, leer_seit: -1, pleiten: 0,
         schutz: null, eigen: false, vorsichtig_bis: -1, ueberfall_mm: -1, u_vor: 0, u_basis: 0, t_basis: 0, orig: null,
-        v: vier.has(L.id) ? vier.get(L.id) : null, tresor: !this.R.tresorlos.includes(L.art) });   // AUSBAU-A (A12b)
+        v: vier.get(L.id) == null ? null : vier.get(L.id), tresor: !this.R.tresorlos.includes(L.art) });   // AUSBAU-A (A12b)
       this.je_v = new Map(); for (const s of this.S.values()) if (s.v !== null) { if (!this.je_v.has(s.v)) this.je_v.set(s.v, []); this.je_v.get(s.v).push(s); }   // AUSBAU-A (A12b)
     }
     // ---------- Daten ----------

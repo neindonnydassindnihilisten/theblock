@@ -43,7 +43,7 @@ const tuer = l => l.tuer || [l.x, l.y];
 function welt(mitB = true, o = {}) {
   const W = new K3.Welt({ saat: 1, uhr: { start: 0, tempo: 1800 } }), g = new G3.Geld({ orte: GO }), w = new W3.Wirtschaft({ daten: WD, tabellen: TAB, geld: g });
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
-  let b = null; if (mitB) { b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: WD, alarm: o.alarm }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W); }
+  let b = null; if (mitB) { b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: o.daten || WD, alarm: o.alarm }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   const ev = []; W.ereignisse.hoere(e => ev.push(Object.assign({ tag: Math.floor(W.uhr.t / 86400), t: W.uhr.t }, e)));
   return { W, g, w, b, ev };
@@ -400,6 +400,15 @@ const vfSoll = (ev, l, t) => 1 / (1 + vSoll(ev, l.v, t));
     { const T2 = welt(); raube(T2, A, 7, 12); raube(T2, A, 8, 12); T2.W.laufe(120); if (T2.ev.filter(e => e.art === 'stiller_alarm').length !== 1) f.push('ohne Haken kein Ereignis stiller_alarm'); if (!nul(T2.b.pruefe())) f.push('pruefe ohne Haken'); }
     beleg.push('stiller Alarm beim zweiten Überfall von ' + A.id + ' (Haken nach ' + hk.length + ' Versuchen), aufgerüstet ' + SOLL.aufgeruestet_tage + ' Tage');
     merke(T.g, T.w, 'B11 Alarm'); }
+  // Lauf 16 (zweiter Prüfer A12b, Befund 5 / X19): Läden ohne Viertel in den Daten (Spur D ändert die Läden) zählen zu keinem Viertel und machen sich nicht gegenseitig vorsichtig
+  if (VV) { const [A, B] = JE.get(VV), D2 = JSON.parse(JSON.stringify(WD)); for (const l of D2.laeden) if (l.id === A.id || l.id === B.id) delete l.v;
+    const T = welt(true, { daten: D2 }), ea = raube(T, A, 7, 12), eb = raube(T, B, 7, 13);
+    if (!ea || !eb) f.push('ohne Viertel: Überfälle ' + [!!ea, !!eb]);
+    else { const sa = T.b.S.get(A.id), sb = T.b.S.get(B.id), roh = tresenSoll(T.w, B, 7, Math.floor(eb.seit / 60) % 1440, null, false, 1);
+      if (sa.v !== null || sb.v !== null) f.push('Laden ohne Viertel hat v = ' + sa.v + '/' + sb.v);
+      if (T.b.vorsicht_viertel(undefined) !== 0 || T.b.vorsicht_viertel(null) !== 0) f.push('Schein-Viertel: vorsicht ' + T.b.vorsicht_viertel(undefined) + '/' + T.b.vorsicht_viertel(null));
+      if (Math.abs(eb.daten.beute - Math.min(st(T.g, T.w.laeden.get(B.id).kasse) + eb.daten.beute, roh)) > 500) f.push('ohne Viertel: zweiter Laden ' + eb.daten.beute + ' statt ' + roh);
+      beleg.push('ohne Viertel: zweiter Laden ' + (eb.daten.beute / 100).toFixed(0) + ' DM (× 1)'); } }
   pruef('B11 Tresor, Viertel, Alarm', !f.length, (f.length ? 'FEHLER ' + f.slice(0, 6).join(' · ') + ' · ' : '') + beleg.join('; '));
 }
 

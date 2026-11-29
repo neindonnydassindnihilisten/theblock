@@ -89,4 +89,6 @@ module.exports = [
   ['B11 Alarm nur ein Versuch', K, '&& welt.uhr.t - a.t < this.R.alarm_warte_s);', '&& false);'],
   ['B11 Alarm wiederholt nach Erfolg', K, 'this.alarme = this.alarme.filter(a => !(this.alarm && this.alarm({', 'this.alarme = this.alarme.filter(a => (this.alarm && this.alarm({'],
   ['B11 Alarm meldet das falsche Ereignis', K, "this._ev('stiller_alarm', s, { ereignis: nr }, 0); if (nr !== null) this.alarme.push({ laden: s.id, nr,", "this._ev('stiller_alarm', s, { ereignis: nr }, 0); if (nr !== null) this.alarme.push({ laden: s.id, nr: nr + 1,"]
+  // Lauf 16: Fehlervariante des zweiten Prüfers A12b (X19, Befund 5): Läden ohne Viertel in den Daten bilden ein Schein-Viertel
+  ['B11 X19 Läden ohne Viertel bilden ein Schein-Viertel', K, 'v: vier.get(L.id) == null ? null : vier.get(L.id), tresor:', 'v: vier.get(L.id), tresor:'],
 ];

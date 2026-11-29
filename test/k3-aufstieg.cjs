@@ -249,6 +249,11 @@ const R9 = {};
       const r2 = T.a.ruf; T.a.__fz.n = 0; sek(T.W, 2); if (T.a.ruf !== r2) f.push('Zähler kleiner: Ruf ' + T.a.ruf + ' statt ' + r2); T.a.__fz.n = 1; sek(T.W, 2); if (T.a.ruf !== r2 - Math.floor(r2 * 0.25)) f.push('nach neuem Ausgangswert: ' + T.a.ruf);
       if (!nul(T.a.pruefe())) f.push('pruefe ' + JSON.stringify(T.a.pruefe()));
       beleg.push('Festnahme 15 → ' + (15 - Math.floor(15 * SOLL.festnahme_anteil)) + ', zweimal ' + e3); }
+    // (d2) Lauf 16, zweiter Prüfer A12b (X5, X12): eine Festnahme lässt die Arten stehen; Festnahmen vor dem ersten Schritt (Zähler schon 2) kosten nichts
+    { const T = welt({ neu: true }); T.a.__fz.n = 2; sek(T.W, 3); for (let i = 0; i < 5; i++) T.a.gib('auftrag'); T.a.gib('ticken'); sek(T.W, 2);
+      if (T.a.ruf !== 5 * SOLL.quellen.auftrag + SOLL.quellen.ticken) f.push('Festnahmen vor dem Anmelden kosteten Ruf: ' + T.a.ruf + ' statt ' + (5 * SOLL.quellen.auftrag + SOLL.quellen.ticken));
+      const a0 = T.a.arten.size; T.a.__fz.n = 3; sek(T.W, 2); if (T.a.arten.size !== a0 || a0 !== 2) f.push('Arten nach der Festnahme ' + T.a.arten.size + ' statt ' + a0 + ' (Soll 2)');
+      beleg.push('Festnahme lässt ' + T.a.arten.size + ' Arten'); }
     // (e) die Prüfsumme sieht die neuen Zustände
     { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); A.n2.z.beute_pf += 100; B.a.gib('ticken'); sek(A.W, 2); sek(B.W, 2); if (A.W.pruefsumme() === B.W.pruefsumme()) f.push('Prüfsumme sieht Arten und Fenster nicht'); }
   } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }

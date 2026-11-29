@@ -53,4 +53,6 @@ module.exports = [
   ["P V17 drinnen-Pruefung nach der Auszahlung", K, "[[\"      if (this.drin() === id) return this._nein('drinnen');\\n\", \"\"], [\"return this._nein('kein_geld');\", \"return this._nein('kein_geld');\\n      if (this.drin() === X.id) return this._nein('drinnen');\"]]", ''],
   ["P V18 pruefe() blind", K, "let f = 0, v = 0; for (const X of this.wohnungen.values()) if (X.eigen !== (X.gezahlt_pf > 0)) f++;", "let f = 0, v = 0; for (const X of this.wohnungen.values()) if (false) f++;"],
   ["P V19 zuletzt mit Bar-Anteil statt Preis", K, "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };", "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: ausBar };"],
+  // Lauf 16: Fehlervariante des zweiten Prüfers A12b (X27): Schwarzanteil aus dem ganzen Bargeld – vorher stürzte I4 ab (Test berichtigt: fehlendes Fach ist rot, kein Absturz)
+  ["P X27 Schwarzanteil aus dem ganzen Bargeld", K, "ausW = this.R.schwarz_kauf ? Math.min(P, B ? B.w : 0) : 0", "ausW = this.R.schwarz_kauf ? Math.min(P, B ? B.w + B.s : 0) : 0"],
 ];

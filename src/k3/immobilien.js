@@ -59,11 +59,11 @@
       if (ausW + ausBar + (K ? K.s : 0) < P) return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes');
       const pid = this.w.pool.id;
       if (ausW > 0 && !this.g.buche('sp:bar', pid, ausW, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
-      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) { if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_sauberes'); }
-      if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausW - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_sauberes'); }
+      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) { if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes'); }
+      if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausW - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes'); }
       X.eigen = true; X.gezahlt_pf = P; this.g.topf(fach, 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
       this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };
-      return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar };
+      return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar, aus_schwarz_pf: ausW };
     }
     // 60 % des bezahlten Preises aufs Konto, aus dem Topf der Bewohner (so viel er sauber hat); nur mit leerem Fach
     _verkauf(X, fach, was) {

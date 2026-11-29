@@ -82,4 +82,7 @@ module.exports = [
   ['P V14 Deckel-Zähler läuft über', K, 'if (this.raub_heute < this.R.raub_tag_max) { this.raub_heute++; this.z.raub++;', 'if (this.raub_heute++ < this.R.raub_tag_max) { this.z.raub++;'],
   ['P V15 Betriebe nur mit Leute II gelesen', K, 'if (this.b) { this._ueberfaelle();', 'if (this.b && this.n2) { this._ueberfaelle();'],
   ['P V16 Raub nur mit Betrieben gelesen', K, 'if (this.n2) { const b = this.n2.z.beute_pf;', 'if (this.n2 && this.b) { const b = this.n2.z.beute_pf;'],
+  // Lauf 16: Fehlervarianten des zweiten Prüfers A12b (X5, X12), dazu Fälle in R10 (d2)
+  ['P X5 Festnahme löscht die Arten', K, 'this.zf.festnahme++;', 'this.zf.festnahme++; this.arten.clear();'],
+  ['P X12 Festnahmen vor dem Anmelden zählen', K, 'if (this.fest0 === null || f < this.fest0) this.fest0 = f;', 'if (this.fest0 === null) this.fest0 = 0; else if (f < this.fest0) this.fest0 = f;'],
 ];

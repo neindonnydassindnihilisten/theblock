@@ -101,8 +101,8 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   erwarte(f, 'Fach fremde Wohnung', T.k.einlegen(W2.id, pf(10)), 'nicht_deine');
   an(T.W, W1.x + SOLL.nah_m + 0.1, W1.y); erwarte(f, 'Fach 5,1 m', T.k.einlegen(W1.id, pf(10)), 'zu_weit'); an(T.W, W1.x, W1.y);
   T.zs.unterwegs = true; erwarte(f, 'Fach im Wagen', T.k.einlegen(W1.id, pf(10)), 'unterwegs'); T.zs.unterwegs = false;
-  const r = T.k.einlegen(W1.id, pf(2500)); const Ft = g.stand(F); if (!r || !r.ok || Ft.w !== pf(2000) || Ft.s !== pf(500) || bar(g).s !== pf(500) || bar(g).w !== 0) f.push('einlegen 2 500 DM (Schwarzgeld zuerst): ' + JSON.stringify(r) + ', Fach ' + Ft.s + '/' + Ft.w);
-  const r2 = T.k.herausnehmen(W1.id, pf(2100)); if (!r2 || !r2.ok || bar(g).w !== pf(2000) || bar(g).s !== pf(600) || g.stand(F).s !== pf(400)) f.push('herausnehmen 2 100 DM: ' + JSON.stringify(r2) + ', bar ' + bar(g).s + '/' + bar(g).w);
+  const r = T.k.einlegen(W1.id, pf(2500)); const Ft = g.stand(F) || { s: -1, w: -1 }; if (!r || !r.ok || Ft.w !== pf(2000) || Ft.s !== pf(500) || bar(g).s !== pf(500) || bar(g).w !== 0) f.push('einlegen 2 500 DM (Schwarzgeld zuerst): ' + JSON.stringify(r) + ', Fach ' + Ft.s + '/' + Ft.w);
+  const r2 = T.k.herausnehmen(W1.id, pf(2100)); if (!r2 || !r2.ok || bar(g).w !== pf(2000) || bar(g).s !== pf(600) || (g.stand(F) || { s: -1 }).s !== pf(400)) f.push('herausnehmen 2 100 DM: ' + JSON.stringify(r2) + ', bar ' + bar(g).s + '/' + bar(g).w);
   erwarte(f, 'mehr herausnehmen als drin', T.k.herausnehmen(W1.id, pf(401)), 'zu_wenig');
   if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe()));
   pruef(PRUEF[3], !f.length, 'einlegen und herausnehmen, schwarz bleibt schwarz, nur eigene, nur bis 5 m' + fehlerAus(f));
