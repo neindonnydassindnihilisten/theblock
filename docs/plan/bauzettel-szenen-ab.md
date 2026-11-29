@@ -82,7 +82,7 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 
 **Raub:** Täter ist nur ein Läufer der Gruppe „Kriminelle“ (Abschnitt 1, `re3-studie.md` 7.2). Gemessen (Lauf 7): mittags an der Meile **kein** Krimineller unter 785 Stichproben (Geschäftsleute, Wohlhabende, Normale – Belegung nach San Andreas), um 23 Uhr 129 von 800. Mittags gibt es also keinen Raub; das Ziel „Anteil Raub 0,3–0,7“ der Messung von Lauf 6 war mittags falsch gesetzt (aus der Regel „je zur Hälfte“ geschlossen statt aus den Daten, F35) und steht jetzt als Fall A2 um 23 Uhr. Nachts mit Ort 100 m (Saat 7 und 11): 0,60 Szenen je Spielstunde, Raub 0,17 (mit 80 m: 0,60 und 0). Mit REGELN-Zahlen allein kommt der Raub nachts nicht auf die Hälfte – dafür müsste die Auswahl anders werden (etwa ein Krimineller sucht sich ein Opfer in der Nähe), das ist Logik und eine **Frage an den Projektinhaber**.
 
-**Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, voller Gegenproben-Lauf neu (`art/karte3/szenen-gegenproben-f3.txt`).
+**Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, Gegenproben der Prüfung Z1 neu: 30 von 30 rot (`art/karte3/szenen-gegenproben-f3.txt`); Z2–Z5 (71 Zeilen) offen für den nächsten Lauf (LC14).
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
