@@ -1,0 +1,2 @@
+Vorher (Messung Fassung 2, kleinkram.js vor A12: zuhoerer_m 12; 29.11.2026, 15:36):
+  · musik                        2 DM/h (sauber 2, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 246 s {"lieder":2790,"muenzen":107,"wechsel":67}

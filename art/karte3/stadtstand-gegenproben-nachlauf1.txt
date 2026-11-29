@@ -1,0 +1,22 @@
+=== Prüfung Speichern: Stadt-Zahlen A11b (test/k3-stadtstand.cjs) ===
+  ✔ ST1 Hin und zurück (Gesamtwelt) – Stadt gleich: 8662 Töpfe, 327 Läden (Pleite L007, Überfall L008), 3371 Häuser, 2478 Benannte, 15 Lieferungen, 9 Personen, Gerücht, 1 Tonnen, Flaschen, 1 Händler; Geld der Welt gleich (81384516.30 DM)
+  ✔ ST2 Gleichlauf (Welt ohne Zufall) – A und B 40 Spieltage gleich (8660 Töpfe, Pleite L007 wieder offen, Überfall L008; 87 s)
+  ✔ ST3 Laden prüft die Stadt – 107 verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)
+  ✔ ST4 Alte Stände und Siegel – Stand ohne Stadt lädt (Stadt frisch, Spieler wie gespeichert); geänderte Stadt → Siegel; kaputter Spieler-Teil → Stadt nicht geschrieben; Siegel deckt die Stadt
+  ✔ ST5 Geld – jeder Topf der Welt (Stadt und Spieler) sauber und schwarz wie in A; Summe gleich; geld.pruefe 0; nichts gewaschen; zwei Ladungen gleiche Prüfsumme
+Gegenproben (Mutationen, test/k3-stadtstand-mutationen.cjs):
+  ✔ Geld: schwarz nicht zurück – 0 von 5 (rot: ST1)
+  ✔ Wirtschaft: Monat nicht – 4 von 5 (rot: ST2)
+  ✔ Wirtschaft: Lohnanteil nicht – 4 von 5 (rot: ST2)
+  ✔ Wirtschaft: Monat des Ladens nicht – 4 von 5 (rot: ST2)
+  ✗ NICHT ERKANNT Wirtschaft: Not-Zähler nicht gelesen – 5 von 5 (rot: )
+  ✔ Wirtschaft: Haus Monat nicht – 4 von 5 (rot: ST2)
+  ✔ Wirtschaft: Monat der Benannten nicht – 4 von 5 (rot: ST2)
+  ✔ Wirtschaft: Zähler der Benannten nicht – 4 von 5 (rot: ST2)
+  ✔ Betriebe: not_tage nicht – 4 von 5 (rot: ST2)
+  ✔ Betriebe: u_basis nicht – 4 von 5 (rot: ST2)
+  ✔ Betriebe: t_basis nicht – 4 von 5 (rot: ST2)
+  ✔ Kleinkram: Lied-Nummer nicht – 0 von 5 (rot: ST1)
+  ✔ Ware: auch Namenlose – 0 von 5 (rot: ST1)
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 12 von 13
+EXIT 1

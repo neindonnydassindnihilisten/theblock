@@ -1,0 +1,7 @@
+✔ ST1 Hin und zurück (Gesamtwelt)
+✔ ST2 Gleichlauf (Welt ohne Zufall)
+✔ ST3 Laden prüft die Stadt
+✔ ST4 Alte Stände und Siegel
+✔ ST5 Geld
+  rot Wirtschaft: Not-Zähler nicht gelesen – 4 von 5 (rot: ST2)
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 1 von 1
