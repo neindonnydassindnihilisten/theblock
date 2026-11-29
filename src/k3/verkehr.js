@@ -51,8 +51,8 @@
   // keines unter 7,5 m). Wer dort ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; der Gegenverkehr hat Vorrang, außer der lange Wagen ist schon drin oder
   // kann nicht mehr komfortabel halten (kannHalten). min_l: kürzere Wagen haben keine Zone (0: alle; Infinity schaltet die Regel ab – nur für Prüfungen); zeit_s: Vorausschau höchstens;
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand; halt_b: wer wartet, hält mit dieser Verzögerung 1 m vor der Zone
-  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig) (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5 };
+  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (kannHalten) (Wahl W61)
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -590,7 +590,9 @@
           // (zweiter Prüfer B1f, Runde 2: sonst warteten zwei für immer aufeinander, gemessen 58 von 337 Fällen; im Bild nimmt Regel 18 sie nicht heraus)
           // gleich lange gewartet heißt: bis warte_gleich_s (mehr als ein Rechenschritt – der eine zählt im Schritt vor dem anderen; sonst gab keiner nach, gemessen 29.11., N14)
           const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
-          if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
+          // AUSBAU-B (B1g): nicht gegen einen, der wegen der Gegenrichtung wartet – er fährt, sobald sie frei ist (sonst fuhr der Nachbar nach seiner Geduld in den Kasten des
+          // vor dem Knick wartenden Sattelzugs, gemessen 29.11., G5 saat 302: 23 Berührungen derselben Richtung)
+          if (a.v < NB.steh_v && x.v < NB.steh_v && !(x.ggWarte > 0) && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
@@ -645,6 +647,8 @@
     gegenspur(a) {
       const ca = this.ggLage(a); if (!ca) return 0;
       const za = this.ggZone(ca.sid, a.l), na = za.find(q => q[1] >= ca.pos) || null, cav = this.ggLage(a, true) || ca;
+      // wer drängt (Regel 8, unten), drängt bis aus seiner Zone
+      if (!na) a.ggDraengt = false;
       const G = this.N.richtungen[ca.g]; let brems = 0, ba = null;
       // Wege in t Sekunden: gleich schnell, anfahren (Fahrstil, bis zum Tempo der Straße), bremsen mit b bis zum Stand
       const vz = (c, cl) => Math.min(this.seg.get(cl.sid).v0 * (c.wunsch || 1), c.vmax || 99), an_ = c => (STIL[c.fahrstil] || STIL.normal).a;
@@ -652,7 +656,7 @@
       const anfahren = (c, cl) => { const v0 = vz(c, cl), A = an_(c); if (c.v >= v0 - 0.1) return null; const tb = (v0 - c.v) / A; return t => t < tb ? c.v * t + A * t * t / 2 : c.v * tb + A * tb * tb / 2 + v0 * (t - tb); };
       const bremsen = (v, b) => t => t < v / b ? v * t - b * t * t / 2 : v * v / (2 * b);
       // schon drin oder kann vor der Zone nicht mehr komfortabel halten (3,5 m/s², kannHalten)
-      const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos));
+      const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);
       const inZ = (z, p) => z.some(q => p >= q[0] && p <= q[1]);
       const geduld = (STIL[a.fahrstil] || STIL.normal).geduld_s;
       for (const t of G.spuren) {
@@ -669,15 +673,15 @@
           ba = ba || this.bahn(a); const bx = this.bahn(x);
           const ax = Math.min(0, x.nbAcc || 0), wx = [konst(x)]; if (ax < 0) wx.push(bremsen(x.v, -ax)); if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }
           // berühren sich die Kästen (rundum NB.rand_m größer), solange einer von beiden mit der Nase in seiner Zone ist? ta: a ist drin, tx: x ist drin; a einen Schritt voraus (wie B1f)
-          const trifft = (wa) => { const r = { ta: false, tx: false };
-            for (const wA of wa) for (const wX of wx) {
+          const trifft = (wa, wxL = wx) => { const r = { ta: false, tx: false, t: Infinity };
+            for (const wA of wa) for (const wX of wxL) {
               for (let s_ = 0; s_ <= GG.zeit_s + 1e-9; s_ += GG.schritt_s) {
                 const sa = wA(s_ + GG.schritt_s), sx = wX(s_), pa = ca.pos + sa, px = cx.pos + sx;
                 if ((!na || pa > na[1]) && (!nx || px > nx[1])) break;
                 const aIn = inZ(za, pa), xIn = inZ(zx, px); if (!aIn && !xIn) continue;
                 const ka = this.kastenAuf(ba, a, a.d + sa), kx = s_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + sx); if (!ka || !kx) break;
                 if (Math.abs(ka.x - kx.x) > ka.hl + kx.hl + 1 || Math.abs(ka.y - kx.y) > ka.hl + kx.hl + 1) continue;
-                if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) { if (aIn) r.ta = true; if (xIn) r.tx = true; break; }
+                if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) { if (aIn) r.ta = true; if (xIn) r.tx = true; r.t = Math.min(r.t, s_); break; }
               }
               if (r.ta && r.tx) break;
             }
@@ -688,8 +692,14 @@
           // haben beide eine Zone vor sich und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer – gleich, in wessen Zone
           // sie sich berühren würden (gemessen 29.11., Richtung 117/116: zwei 12-m-Wagen, jeder sah die Berührung nur in seiner Zone, beide warteten)
           const cxv = this.ggLage(x, true) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
-          const gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
+          let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
+          // in einen stehenden Wagen fährt keiner, auch wer drin ist oder drängt (gemessen 29.11., G5 saat 302: der drängende Sattelzug fuhr in den Pkw, der für ihn angehalten hatte)
+          if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [konst(x)]); gibt = r1.ta || r1.tx; }
           if (!gibt) continue;
+          // wartet a wegen dieser Regel länger als seine Geduld und berührt er den fahrenden anderen nicht, wenn der komfortabel bremst (draengen_b, wie kannHalten), fährt a („drängt“) und gilt bis
+          // aus seiner Zone als drin – der andere gibt nach (sonst wartete ein Sattelzug im dichten Gegenverkehr des Wallrings bis 44 s, gemessen 29.11., G5 saat 302;
+          // verkehr.md Regel 8, re3-studie 5.1: „15 Sekunden Gegenüberstehen (einer darf ausweichen)“)
+          if ((a.ggWarte || 0) > geduld && x.v >= GG.steh_v && (() => { const r1 = trifft(w0, [bremsen(x.v, GG.draengen_b)]); return !(r1.ta || r1.tx); })()) { a.ggDraengt = true; continue; }
           // stehen beide, fährt nach der Geduld (Fahrstil) der, der wegen dieser Regel länger wartet (gleich lange bis gleich_s: kleinere Nummer) – verkehr.md Regel 8 „stehen alle,
           // fährt einer“. Auch wenn der andere aus einem anderen Grund steht (gemessen 29.11., Richtung 802/801: der lange Wagen stand drin an der Linie, weil das Heck des Wartenden
           // in der Kreuzung lag – beide standen für immer)
