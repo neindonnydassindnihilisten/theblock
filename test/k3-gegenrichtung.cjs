@@ -53,7 +53,8 @@ const SOLL = {
   // drei Saaten; Durchsatz mit Regel mindestens 85 % von ohne Regel (wie W59); niemand steht länger als 45 s (verkehr.md Regel 18)
   g5_takt: 2.5, g5_s: 600, g5_saaten: [301, 302, 303], g5_anteil_lang: 1 / 3, g5_durchsatz: 0.85, g5_steht_s: 45, g5_ohne_min: 10,
   // G7: der lange Wagen „spaet“ m vor der Berührung (bei 13,89 m/s kann er nicht mehr mit 3,5 m/s² halten: v²/7 = 27,6 m), der Gegenverkehr „vor“ m davor
-  spaet: 15,
+  // der Gegenverkehr g7_vor m davor (± g7_versatz): er trifft ohne Regel den langen Wagen in dessen Zone und kann noch halten (13,89²/(2 · 25) = 3,9 m/s²); bei 15 m konnte er es auch mit 9 m/s² nicht
+  spaet: 15, g7_vor: 28, g7_versatz: [-3, 0, 3],
   // G8: Start vor_g8 m vor der Berührung; wer wartet, bremst höchstens 3,5 m/s² (verkehr.js kannHalten: „komfortabel“) oder wie der andere selbst bremst + 0,5 (W60)
   vor_g8: 60, brems_max: 3.5, folge: 0.5,
   // G9: der lange Wagen steht mit der Nase g9_vor m vor seiner Lage bei der Berührung; Gegenverkehr g9_abst m vor seiner; 30 s
@@ -202,7 +203,7 @@ if (will('G4')) {
     for (const r of gerade) { const g = GEGEN.get(r), i = N.richtungen[r].spuren[0].i, j = N.richtungen[g].spuren[0].i, L = lin(r, i).l, Lg = lin(g, j).l;
       vgl([wagen(r, i, 14, SOLL.lang, SOLL.tempo(r)), wagen(g, j, Lg - L + 14, SOLL.lang, SOLL.tempo(g))].filter(Boolean), 10, 'gerade Kante ' + r + '/' + g); }
     // Pkw gegen Pkw an den Engstellen (Lagen wie bei 12 m) und der lange Wagen ohne Gegenverkehr
-    for (const e of eng().filter(e => e.la === SOLL.lang && e.lb === SOLL.kurz).slice(0, 12)) {
+    for (const e of eng().filter(e => e.la > 6 && e.lb < 6)) {
       const a = wagen(e.r, e.i, e.di - SOLL.vor, SOLL.kurz, SOLL.tempo(e.r)), c = wagen(e.g, e.j, e.dj - SOLL.vor, SOLL.kurz, SOLL.tempo(e.g)); if (a && c) vgl([a, c], SOLL.g1_s, 'Pkw/Pkw ' + e.r + '/' + e.g);
       const l = wagen(e.r, e.i, e.di - SOLL.vor, SOLL.lang, SOLL.tempo(e.r)); if (l) vgl([l], SOLL.g1_s, 'allein ' + e.r); }
     pruef(P, gerade.length >= SOLL.g4_kanten && faelle >= 20 && abw === 0, faelle + ' Fälle (' + gerade.length + ' gerade Kanten, Pkw gegen Pkw und lange Wagen allein an Engstellen): ' + abw + ' fahren anders als ohne Regel' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
@@ -249,21 +250,21 @@ if (will('G6')) {
 // ---------- G7 ----------
 if (will('G7')) {
   const P = P_('G7'), E = eng().filter(e => e.la > 6 && e.lb < 6); let ber = 0, kern = 0, faelle = 0, leer = 0, anders = 0; const b = [];
-  for (const e of E) for (const o of [-5, 0, 5]) { const w = paar(e, SOLL.spaet, SOLL.vor, o + SOLL.vor - SOLL.spaet); if (!w) continue;
+  for (const e of E) for (const o of SOLL.g7_versatz) { const w = paar(e, SOLL.spaet, SOLL.g7_vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
     if (wieOhne(m, m0, 0, w[0]) > SOLL.dv) anders++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders <= faelle / 10, faelle + ' Fälle (langer Wagen ' + SOLL.spaet + ' m vor der Berührung, Gegenverkehr ' + SOLL.vor + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', der lange Wagen ' + anders + '-mal anders als ohne Regel (höchstens ein Zehntel) · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
+  pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders <= faelle / 10, faelle + ' Fälle (langer Wagen ' + SOLL.spaet + ' m vor der Berührung, Gegenverkehr ' + SOLL.g7_vor + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', der lange Wagen ' + anders + '-mal anders als ohne Regel (höchstens ein Zehntel) · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- G8 ----------
 if (will('G8')) {
-  const P = P_('G8'), E = eng(); let schlimm = -Infinity, wo = '', faelle = 0, nach = 0, mx = 0;
+  const P = P_('G8'), E = eng(); let schlimm = -Infinity, wo = '', faelle = 0, nach = 0, mx = 0, woMx = '';
   for (const e of E) { const w = paar(e, SOLL.vor_g8, SOLL.vor_g8); if (!w) continue; const m = lauf(w, SOLL.g2_s), o = lauf(w, SOLL.g2_s, { aus: true }); faelle++;
     const bis = [0, 1].map(x => raus(m, x, w[x])), bm = [0, 1].map(x => brems(m.tempo[x], bis[x]));
     // gezählt wird nur, was stärker ist als ohne Regel (am alten Kern bremste ein 12-m-Wagen an der Kreuzung von Richtung 449 mit 9 m/s² – nicht die Regel)
-    for (let x = 0; x < 2; x++) { const bo = brems(o.tempo[x], raus(o, x, w[x])), grenze = Math.max(SOLL.brems_max, bm[1 - x] + SOLL.folge, bo + 0.05); if (bm[x] > bo + 0.05) nach++; mx = Math.max(mx, bm[x]);
+    for (let x = 0; x < 2; x++) { const bo = brems(o.tempo[x], raus(o, x, w[x])), grenze = Math.max(SOLL.brems_max, bm[1 - x] + SOLL.folge, bo + 0.05); if (bm[x] > bo + 0.05) nach++; if (bm[x] > mx) { mx = bm[x]; woMx = 'Richtung ' + (x ? e.g : e.r) + ' ' + e.la + '/' + e.lb + ' m, Wagen ' + (x + 1) + ', ohne Regel ' + bo.toFixed(2); }
       if (bm[x] - grenze > schlimm) { schlimm = bm[x] - grenze; wo = 'Richtung ' + (x ? e.g : e.r) + ' ' + e.la + '/' + e.lb + ' m, Wagen ' + (x + 1) + ': ' + bm[x].toFixed(2) + ' m/s²'; } } }
-  pruef(P, faelle >= eng().length * 3 / 4 && nach >= SOLL.leer_min && schlimm <= 0, faelle + ' Engstellen, Start ' + SOLL.vor_g8 + ' m davor: stärkste Verzögerung ' + mx.toFixed(2) + ' m/s²; am nächsten an der Grenze (höchstens ' + SOLL.brems_max + ' oder der andere + ' + SOLL.folge + '): ' + wo + ' · ' + nach + '-mal bremst einer stärker als ohne Regel (Fall nicht leer)');
+  pruef(P, faelle >= eng().length * 3 / 4 && nach >= SOLL.leer_min && schlimm <= 0, faelle + ' Engstellen, Start ' + SOLL.vor_g8 + ' m davor: stärkste Verzögerung ' + mx.toFixed(2) + ' m/s² (' + woMx + '); am nächsten an der Grenze (höchstens ' + SOLL.brems_max + ' oder der andere + ' + SOLL.folge + '): ' + wo + ' · ' + nach + '-mal bremst einer stärker als ohne Regel (Fall nicht leer)');
 }
 // ---------- G9 ----------
 if (will('G9')) {

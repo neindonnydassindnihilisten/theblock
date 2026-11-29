@@ -698,13 +698,17 @@
           // wer ragen würde (und noch halten kann), hält vor seiner Zone: er fährt weiter, solange er 1 m vor ihr mit höchstens GG.halt_b stehen kann, sonst bremst er genau dafür.
           // Vorher bremste er so wenig, wie es gegen die Berührung reichte – früh und sanft schon im Bogen davor: dort hielt er die Kreuzung auf (gemessen 29.11., Richtung 609/608),
           // und beim sanften Nachgeben wurde er „fest“, und der Gegenverkehr musste stark bremsen (Richtung 97/96: 6,75 m/s²)
-          if (r0.ta && !aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity;
-            if (bh >= GG.halt_b || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) brems = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt, brems); continue; }
-          // sonst (der andere ist schon drin oder kann nicht mehr halten): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
+          // Das gilt für jeden, der wartet und eine Zone vor sich hat (auch wer bei zwei langen Wagen nachgibt: sonst wurde er beim sanften Nachgeben selbst „fest“, und der andere
+          // musste mit 4,5 m/s² nachgeben – gemessen 29.11., Richtung 116/117)
+          let h = 0;
+          if (!aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (bh >= GG.halt_b || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
+          // ragt nur er selbst, reicht das Halten vor der Zone
+          if (r0.ta && !r0.tx && !aF && na) { brems = Math.max(h, brems); continue; }
+          // sonst (der andere ist schon drin oder kann nicht mehr halten, oder beide ragen): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           const hilft = b => { const r = trifft([bremsen(a.v, b)]); return !(r.ta || r.tx); };
           let un = 0, ob = Math.round(NB.brems_max / NB.brems_schritt);
           while (ob - un > 1) { const m = (un + ob) >> 1; if (hilft(m * NB.brems_schritt)) ob = m; else un = m; }
-          brems = Math.max(ob * NB.brems_schritt, brems);
+          brems = Math.max(ob * NB.brems_schritt, h, brems);
         }
       }
       return brems;
