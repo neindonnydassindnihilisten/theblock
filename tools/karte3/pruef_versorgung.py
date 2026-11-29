@@ -244,7 +244,7 @@ def bericht(E):
     # AUSBAU-D Lauf 4 (zweiter Prüfer Fassung 7, Befund 6): Stellen des Generators ohne Platz – offen für den Karten-Chat (kein Befund dieser Prüfung, eigene Liste)
     try: ng_ = json.load(open(A + 'stadt-haeuser/laeden.json')).get('nicht_gesetzt_d') or []
     except OSError: ng_ = []
-    z.append('Stellen ohne Platz (offen, Karten-Chat): %d – %s' % (len(ng_), ', '.join('%s %s' % (g['art'], g['viertel']) for g in ng_) or '–'))
+    z.append('Stellen ohne Platz: %d – %s' % (len(ng_), ', '.join('%s %s (%s)' % (g['art'], g['viertel'], 'keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln' if g['art'] == 'eckladen' else 'Karten-Chat: kein Grundstück an der Hauptlage') for g in ng_) or '–'))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
     z.append('')
     z.append('Quellen der Sollwerte:')
