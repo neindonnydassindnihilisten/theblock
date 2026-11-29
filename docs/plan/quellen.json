@@ -443,6 +443,28 @@
     "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "kampfreaktion": {
+   "doc": "docs/plan/bauzettel-kampfreaktion-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-nahkampf-ab.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C4 Reaktionen auf Kampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [

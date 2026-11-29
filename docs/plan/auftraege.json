@@ -27226,6 +27226,104 @@
     "f5": "Entwickler-Menü „Schusswaffen (Probe)“ und Sprungpunkte „Test: Schusswaffen – …“ in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: ein neuer Kern, ein Daten-Werkzeug, eine Probe-Datei, Sprungpunkte im Block AUSBAU-C; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne außer der neuen Schnittstelle im Nahkampf."
    }
+  },
+  {
+   "id": "2026-11-29-1203-ausbau-c",
+   "zeit": "2026-11-29 12:03",
+   "eingetragen": "29.11.2026, 12:03",
+   "system": "kampfreaktion",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C4 Reaktionen auf Kampf (Leute, Zeugen, Polizei schießt zurück, Stufen) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Brückenkern (src/k3/kampfreaktion.js) macht aus den Ereignissen von Nahkampf und Schuss zusammengefasste Taten (Körperverletzung, Schüsse, Tötung), die NPC I und Polizei I schon verarbeiten – die drei Arten kommen in deren Tabellen (Blöcke AUSBAU-C in npc.js und polizei.js); ab Stufe 2 schießt die Polizei zurück (Schaden über leben.js). Nur Regeln und Zahlen; Aussehen, Ton, Polizisten zu Fuß Platzhalter.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Reaktionen auf Kampf mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kampfreaktion-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Blöcke in npc.js und polizei.js, Prüfung grün, Gegenproben alle rot, Prüfungen von NPC I und Polizei I neu gelaufen",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Reaktionen – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C4 Reaktionen auf Kampf (Leute, Zeugen, Polizei schießt zurück, Stufen)",
+     "regel": "In Lauf 4 ganz gelesen. C4 nutzt NPC I und Polizei I über ihre Tabellen; gemeinsame Kerne nur an markierten Stellen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Polizei nur mit Zeugen oder wenn ein Polizist es selbst sieht (`entscheidungen.md`).",
+     "regel": "In Lauf 4 ganz gelesen. Fahndung nur mit Meldung; Flucht vom Tatort muss möglich bleiben."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "In Lauf 4 ganz gelesen. Taten als Ereignisse, Reaktionen nur auf Wahrgenommenes."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "Ereignisse des Nahkampfs als Quelle der Taten."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "Reaktionen Dritter, Panik, Zeugen, Polizei, Fahndung für Schüsse und Tote (C4)",
+     "regel": "Ereignisse schuss und person_tot als Quelle der Taten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Ereignisse nahkampf_treffer, schuss, person_tot (C2/C3); NPC I ARTEN (hören, sehen, Schwere, Klasse), Polizei I REGELN.schwere, Stufen [1, 6, 12], Einheiten mit Lage auf dem Spurnetz und Zuständen.",
+    "f2": "Annahmen im Bauzettel, je an npc.js, polizei.js, polizei2.js und am Zweig der Spur A geprüft.",
+    "f3": "Keine zweite Wahrnehmung oder Fahndung: nur Taten in die bestehenden Kerne. Lehre LC8: ein Entwurf des Kerns entstand in einer Wartezeit vor der Prüfung; die Prüfung wurde danach aus dem Bauzettel geschrieben und ohne Kern gemessen.",
+    "f4": "Prüfung test/k3-kampfreaktion.cjs, Ausgangswert „Kern fehlt“, Gegenproben in test/k3-kampfreaktion-mutationen.cjs.",
+    "f5": "Zettel „Reaktionen (Probe)“ und Sprungpunkte „Test: Reaktionen – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, zwei kleine Blöcke in Tabellen; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Polizei II."
+   }
   }
  ]
 }

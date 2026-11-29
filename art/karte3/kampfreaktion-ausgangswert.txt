@@ -1,0 +1,8 @@
+Ausgangswert: src/k3/kampfreaktion.js fehlt (Cannot find module '/home/claude/theblock/src/k3/kampfreaktion.js')
+  ✗ R1 Taten aus dem Kampf – fehlt
+  ✗ R2 Leute und Zeugen – fehlt
+  ✗ R3 Polizei und Stufen – fehlt
+  ✗ R4 Polizei schießt – fehlt
+  ✗ R5 Langlauf – fehlt
+  ✗ R6 Gleichlauf, Zustand, Tabellen – fehlt
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt
