@@ -27,6 +27,7 @@ Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere S
 - Langlauf 30 Tage mit Geld: 11,4 Kippen je Tag, rund 3 DM je Spieltag; nachts oft nichts zu bekommen (70-mal).
 - Zweiter Prüfer: 17 Befunde – alle eingearbeitet oder als Frage (Bauzettel Abschnitt 6, LA22). F59 zweimal (Kommentar mitten in der Zeile) – beide vor dem Lauf gefunden.
 - Danach: `k3-wirtschaft` 17/17 mit 53/53, `k3-betriebe` 10/10 (B8 Vergleichsstand wirtschaft.js 4e9020a), `k3-gesamt` 11/12 (nur G4; Sucht in G1, sucht.js 4e9020a; `art/karte3/gesamt-test-lauf12.txt`); Quellen-Check „sucht“ nach der Änderung an `ideen.md` neu bestätigt; Hauptspieldatei byte-gleich. Abnahme: eigene 10 Punkte erfüllt; offen wie Lauf 5–11.
+- Selbststart des nächsten Laufs (`fire_trigger`) um 07:47 wieder abgelehnt (nicht umgangen) – der stündliche Start bleibt als Rückfall.
 - Spur B beim Schluss von Lauf 12: Sperre „läuft 2026-11-29T07:25:23+01:00 B8 Autohändler, Garage, Tuning“, erledigt B1–B7 – A7 weiter zurückgestellt.
 
 ## 3e. Lauf 11 – gemessen (29.11., 04:48–06:00, Opus 5.5)
