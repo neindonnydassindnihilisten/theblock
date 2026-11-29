@@ -26,8 +26,17 @@ def main():
         haus, tuer = haus_von[l['id']]
         if haus not in T: sys.exit('Haus %s der Bank %s hat keine Tür im Gehwegnetz' % (haus, l['id']))
         q = P[T[haus]]
-        automaten.append(dict(id='GA-' + l['id'], laden=l['id'], bank=l['name'], art=l['art'], eigene=l['name'] == EIGENE_BANK, schalter=l['art'] == 'bank' and l['name'] == EIGENE_BANK,
-                              haus=haus, x=round(q[0], 2), y=round(q[1], 2), tuer=[round(tuer[0], 2), round(tuer[1], 2)], viertel=l['viertel'], strasse=l.get('strasse')))
+        # AUSBAU-D Anfang (Spur D, Paket D2, Bauzettel docs/plan/bauzettel-banken-ab.md): neue Post-Stellen ohne Automat (1996 standen Automaten an Bankstellen; Postbank-Automat nur am Hauptpostamt, wie bisher);
+        # Hauptstellen (die Banken des Bestands, nicht ausbau D) mit zwei Automaten im Vorraum, damit die Stadt das Soll 1 je 2 181 EW erreicht (Bundesbank, Monatsbericht März 1998, S. 37)
+        if l['art'] == 'post' and l.get('ausbau') == 'D': continue
+        zahl = 2 if l['art'] == 'bank' and l.get('ausbau') != 'D' else 1
+        for n_ in range(zahl):
+            dx, dy = q[0] - tuer[0], q[1] - tuer[1]; d_ = math.hypot(dx, dy) or 1.0
+            xy = (q[0] + n_ * 1.5 * -dy / d_, q[1] + n_ * 1.5 * dx / d_)       # zweiter Automat 1,5 m daneben, quer zur Richtung Tür → Gehweg
+            automaten.append(dict(id='GA-' + l['id'] + ('' if n_ == 0 else '-%d' % (n_ + 1)), laden=l['id'], bank=l['name'], art=l['art'], eigene=l['name'] == EIGENE_BANK,
+                                  schalter=l['art'] == 'bank' and l['name'] == EIGENE_BANK and n_ == 0,
+                                  haus=haus, x=round(xy[0], 2), y=round(xy[1], 2), tuer=[round(tuer[0], 2), round(tuer[1], 2)], viertel=l['viertel'], strasse=l.get('strasse')))
+        # AUSBAU-D Ende
     # Verstecke: Mitten von Fußweg-Kanten (Höfe, Parks), nächst dem Start, ab 15 m Länge, 40 m Abstand untereinander
     wege = []
     for e in G['kanten']:
