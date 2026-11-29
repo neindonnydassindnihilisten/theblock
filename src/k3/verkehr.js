@@ -231,7 +231,7 @@
     // ---------- Vordermann und Haltelinie auf dem eigenen Weg ----------
     voraus(a) { const f = this.voraus0(a);
       // AUSBAU-B (B1f): lange Wagen neben der Nachbarspur – der Hintere bremst, so wenig es reicht, damit sich die Kästen am Knick nicht berühren
-      { const nb = this.nebenspur(a, f); if (nb) f.nbBrems = nb; }   // AUSBAU-B (B1h): mit Vordermann und Haltelinie (f)
+      { const nb = this.nebenspur(a); if (nb) f.nbBrems = nb; }
       // AUSBAU-B (B1g): Gegenrichtung am Knick – wer über die Mitte ragen würde, wartet, bis der Gegenverkehr durch ist (StVO § 6)
       { const gg = this.gegenspur(a, f); if (gg) f.ggBrems = gg; }
       if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a, this.hindernisse, 25); if (h < f.gap) { f.gap = h; f.vv = 0; } }
@@ -443,7 +443,7 @@
         for (const sp of this.N.richtungen[g].spuren) { const gs = this.seg.get('S' + g + '_' + sp.i), f = gs.L.l / sb.L.l, L_ = this.busGegen.get(gs.id) || []; L_.push([gs.L.l - b.d * f, gs.L.l - (b.d - b.l) * f]); this.busGegen.set(gs.id, L_); } }
       // 2. Bewegen
       // AUSBAU-B (B1f): Lage jedes Wagens zu Beginn des Bewegens – wer hinten liegt, entscheidet die Lage vor dem Schritt, nicht wer in der Reihe zuerst fuhr (gemessen 29.11., N10)
-      this.nbVor = new Map(); for (const c of this.autos) this.nbVor.set(c, [c.seg, c.d]);
+      this.nbVor = new Map(); for (const c of this.autos) { this.nbVor.set(c, [c.seg, c.d]); c.ggHaltVor = !!c.ggHalt; }   // AUSBAU-B (B1h): ggHalt vom Beginn des Schritts (LB32; zweiter Prüfer B1h, Befund 2.6)
       for (const a of this.autos) {
         const seg = this.seg.get(a.seg); const f = this.voraus(a);
         // AUSBAU-B (B2): nie schneller als das Höchsttempo des Modells
@@ -557,7 +557,7 @@
     // Lage des Hecks von a auf der Linie segId (Meter ab ihrem Anfang); Infinity, wenn a ganz über sie hinaus ist
     // AUSBAU-B Anfang (B1f): Nachbarspur derselben Richtung (auch schon im Bogen davor); nur wenn einer der beiden länger als NB.lang_m ist; der mit der Nase weiter vorn (auf die eigene Spur umgerechnet;
     // gleich: kleinere Nummer) fährt, der andere folgt ihm, wenn sich die Kästen bis NB.zeit_s berühren würden
-    nebenspur(a, f0) {   // AUSBAU-B (B1h): f0 = voraus0(a)
+    nebenspur(a) {
       const ca = this.nbLage(a); if (!ca) { a.nbHalt = false; return 0; }   // AUSBAU-B (B1h): nbHalt zurück
       const R = this.N.richtungen[ca.r]; let brems = 0, ba = null, hielt = false;   // AUSBAU-B (B1h): hielt – hinter der Nase eines Vorderen gehalten
       // ohne Bremsen der Regel bleibt a gleich schnell (gemessen 29.11., Richtung 149: das Zweirad bremste vor dem Bogen, gerechnet wurde nur das Schnellerwerden – es „überholte“ in der
@@ -592,8 +592,8 @@
               const ta = t_ + NB.schritt_s, sa = wA ? wA(ta) : b > 0 ? (ta < a.v / b ? a.v * ta - b * ta * ta / 2 : a.v * a.v / (2 * b)) : w0(ta);
               // nur solange a mit der Nase auf den Spuren dieser Richtung ist (danach regelt die Kreuzung die Freigabe, G13)
               if (ca.pos + sa > ca.L) return false;
-              // AUSBAU-B (B1h): gegen einen Stehenden und gegen das Anfahren des Vorderen mit Puffer (NB.puffer_m)
-              const ka = this.kastenAuf(ba, a, a.d + sa + (wegX.lang || x.v < NB.steh_v ? NB.puffer_m : 0)), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_));
+              // AUSBAU-B (B1h): gegen einen Stehenden mit Puffer (NB.puffer_m; Fassung 1 auch gegen das Anfahren eines fahrenden Vorderen – dann bremste, wer schon neben ihm war, mit 4,75 m/s², N8)
+              const ka = this.kastenAuf(ba, a, a.d + sa + (x.v < NB.steh_v ? NB.puffer_m : 0)), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_));
               if (!ka || !kx) return false;
               if (roh ? this.ueberlappen(ka, kx) : this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
             }
@@ -608,16 +608,14 @@
           const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
           if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))
             // AUSBAU-B (B1h): nicht in einen, der auf den Gegenverkehr wartet (B1g, x.ggHalt) – der fährt von selbst, sobald er darf (gemessen 29.11., N5 saat 303: Regel 8 fuhr in ihn)
-            && !(x.ggHalt && wegeX.some(w => trifft1(0, w, wAn || null, true)))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
+            && !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
           brems = Math.max(brems, hi * NB.brems_schritt);
-          // AUSBAU-B (B1h): steht der Vordere, bleibt a mit der Nase NB.puffer_m hinter seiner Nase (sonst tauschen sie die Rollen, und a steht in seinem Weg – gemessen 29.11., N5 saat 301);
-          // ebenso, wenn a vorn selbst halten muss (Vordermann steht, Haltelinie) und dort im Weg stünde, den der langsame Vordere beim Anfahren nimmt
-          if (xp > ca.pos && !gleich) { let halt = x.v < NB.steh_v;
-            if (!halt && f0 && wegeX.some(w => w.lang)) { const H = Math.min(f0.vv < 0.5 ? f0.gap : Infinity, f0.halt > 0 ? f0.halt : Infinity) - 1;
-              if (H < Infinity && H > 0 && ca.pos + H > xp - NB.puffer_m) { const bS = a.v * a.v / (2 * Math.max(0.05, H)), wS = t_ => t_ < a.v / bS ? a.v * t_ - bS * t_ * t_ / 2 : a.v * a.v / (2 * bS); halt = wegeX.some(w => w.lang && trifft1(0, w, wS)); } }
+          // AUSBAU-B (B1h): steht der Vordere, bleibt a mit der Nase NB.puffer_m hinter seiner Nase (sonst tauschen sie die Rollen, und a steht in seinem Weg – gemessen 29.11., N5 saat 301).
+          // (Fassung 1 hielt auch, wenn a vorn selbst halten müsste – f0.halt ist aber auch bei Grün gesetzt, das bremste in N8 mit 9 m/s²; gestrichen nach dem zweiten Prüfer, Befund 1.4)
+          if (xp > ca.pos && !gleich) { const halt = x.v < NB.steh_v;
             // wie das Halten vor der Zone (B1g): weiterfahren, solange a dort mit GG.halt_b stehen kann, dann genau dafür bremsen und dabei bleiben (a.nbHalt) – sonst bremste es dicht vor der
             // Nase mit 9 m/s² (gemessen 29.11., N8); wer dort schon steht, bleibt stehen
             if (halt) { const D = xp - ca.pos - NB.puffer_m, bh = D > 0.05 ? a.v * a.v / (2 * D) : (a.v < NB.steh_v ? NB.brems_schritt : NB.brems_max);

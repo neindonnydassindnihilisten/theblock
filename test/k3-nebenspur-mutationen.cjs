@@ -38,7 +38,6 @@ module.exports = [
   ['MH3 ohne Puffer', 'verkehr.js', 'puffer_m: 1.0', 'puffer_m: 0', 'N15,N5'],
   ['MH4 eigenes Anfahren nicht gerechnet', 'verkehr.js', '(b === 0 && !!wAn && trifft1(0, wegX, wAn))', 'false', 'N15,N5'],
   ['MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach', 'verkehr.js', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '', 'N15,N5'],
-  ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !(x.ggHalt && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
-  ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'if (halt) { const D = xp - ca.pos - NB.puffer_m;', 'if (false) { const D = xp - ca.pos - NB.puffer_m;', 'N15,N5'],
-  ['MH8 Halt vorn im Anfahrweg nicht beachtet', 'verkehr.js', 'if (!halt && f0 && wegeX.some(w => w.lang))', 'if (false)', 'N5,N15'],
+  ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
+  ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'const halt = x.v < NB.steh_v;', 'const halt = false;', 'N15,N5'],
 ];
