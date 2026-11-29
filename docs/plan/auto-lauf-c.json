@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:28:14+01:00",
- "herzschlag": "2026-11-30T00:07:50+01:00",
+ "herzschlag": "2026-11-30T00:21:52+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 Fassung 4 fertig; Szenen F4 und Crews F3: Gegenproben",
  "erledigt": [
@@ -13,6 +13,6 @@
   "C6 Szenen Fassung 3 (Ort 100 m, bis auf Gegenproben Z2–Z5)"
  ],
  "notiz": "Lauf 8 ab 21:28: Sperre war frei; Regel 20:09 (kein Stopp 21:30, bis fertig, längstens 30.11. 11:30)",
- "jetzt": "Lauf 8: Gegenproben Szenen F4 voll (108 Zeilen) seit 23:33, danach Crews F3 (185); Nachlauf C8 F4 (2 grüne mit neuen Fällen) · crews-f3.txt: STAND 58 von 185 · rot 58 · 27 min · 2026-11-29T23:06:41.437Z · inventar-f4-nach.txt: STAND 2 von 2 · rot 2 · 1 min · 2026-11-29T22:36:19.479Z · szenen-f4.txt: STAND 74 von 108 · rot 74 · 34 min · 2026-11-29T23:07:33.468Z (Herzschlag 00:07)",
+ "jetzt": "Lauf 8: Gegenproben Szenen F4 voll (108 Zeilen) seit 23:33, danach Crews F3 (185); Nachlauf C8 F4 (2 grüne mit neuen Fällen) · crews-f3.txt: STAND 96 von 185 · rot 96 · 42 min · 2026-11-29T23:21:45.285Z · inventar-f4-nach.txt: STAND 2 von 2 · rot 2 · 1 min · 2026-11-29T22:36:19.479Z · szenen-f4.txt: STAND 96 von 108 · rot 96 · 47 min · 2026-11-29T23:20:18.765Z (Herzschlag 00:21)",
  "naechstes_paket": "Stopp 21:30 – nur noch Zusammenführen (Kurzstand Abschnitt 4); danach Gegenproben Szenen Z2–Z5"
 }
