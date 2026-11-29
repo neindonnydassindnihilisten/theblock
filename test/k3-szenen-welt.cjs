@@ -29,7 +29,7 @@ const SOLL = { dauer: 30 };
           O.abstand = Math.hypot(F.lage(m1).x - F.lage(m2).x, F.lage(m1).y - F.lage(m2).y);
           knopf('Entwickler: Prügelei hier'); O.m1 = X.meldung(); O.laeuft = !!Z.szene && Z.szene.art === 'pruegelei';
           __schritt(1 / 30, 30); O.stehen = m1.v === 0 && m2.v === 0; __schritt(1 / 30, Math.round(SOLL.dauer * 30)); O.ende = !Z.szene; O.flieht = [m1, m2].filter(m => { const r = N.r.get(m.nr); return r && r.art === 'fliehen'; }).length;
-          for (const m of [m1, m2]) N.r.delete(m.nr); m1.v = m2.v = 0; __schritt(1 / 30, 2);
+          for (const m of [m1, m2]) N.r.delete(m.nr); m1.v = m2.v = 0; m2.e = m1.e; m2.vor = m1.vor; m2.s = Math.max(0, m1.s - 2); m2.seite = m1.seite; nk.tritt_an(m1); __schritt(1 / 30, 2);
           m1.npc.gruppe = 'Kriminelle'; knopf('Entwickler: Handtaschenraub hier'); O.m2 = X.meldung(); __schritt(1 / 30, 3); O.raub_flieht = [m1, m2].filter(m => { const r = N.r.get(m.nr); return r && r.art === 'fliehen'; }).length;
           window.__szenenZeichne(); const zl = document.getElementById('szzettel'); O.zettel = zl && zl.style.display === 'block' ? zl.textContent : null;
           knopf('Zettel Szenen an/aus'); O.aus = zl.style.display; knopf('Zettel Szenen an/aus'); window.__szenenZeichne(); O.an = zl.style.display;

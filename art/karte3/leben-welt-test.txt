@@ -1,4 +1,4 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 16.83 MB
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 16.97 MB
 Probelauf Seite: {"summe":550368415,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4} · Node: {"summe":550368415,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4}
 Sprungpunkte: Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg) [Neu zum Testen] · Test: Leben – Apotheke (Verband) [Neu zum Testen] · Test: Leben – Imbiss (Essen) [Neu zum Testen]
 Krankenhaus: {"vor":46,"nach":100,"bar_vor":50000,"bar_nach":38000,"meldung":"behandelt: +54 Leben für 120,00 DM"}
@@ -13,5 +13,3 @@ Gewahrsam: {"vor":100,"drin":100,"meldung":"geht nicht: du sitzt in Gewahrsam","
 übrige Knöpfe: {"stich":90,"sturz6":93,"anf30":80,"anf50":25,"geld":20000,"um1":true,"um2":true,"aus":"none","an":"block","vorspulen_gesund":"geht nicht: du liegst nicht im Krankenhaus"}
 Verknüpfung der Seite: {"auto":"im_auto","drin":"drin","bus":"fahrgast","bahn":"fahrgast","taxi":"fahrgast","leer":"kein_offener_laden","wirtschaft":"kein_offener_laden","wirtschaft_zurueck":true,"danach":75}
 LEBEN-WELT: ok
-rc=0
-LEBEN-WELT: ok (29.11.2026, Lauf 4, nach der Erweiterung um die Sprungpunkte C3–C5)

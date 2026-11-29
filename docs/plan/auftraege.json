@@ -27547,7 +27547,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Ein kleiner Rechenkern (src/k3/szenen.js): unter den Läufern in der Blase entsteht von selbst eine Szene je Spielstunde – Prügelei (zwei stehen 30 s, Streit für NPC I, einer flieht) oder Handtaschenraub (Panik des Opfers, beide fliehen); der Spieler kann dazwischengehen. Ohne Geld, ohne Polizei, ohne Schaden unter Leuten; Unfall und Deal bei den Spuren B und A; bestehende Kerne unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -27568,8 +27568,16 @@
     {
      "nr": 2,
      "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -27580,14 +27588,30 @@
     {
      "nr": 4,
      "text": "Probe mit Sprungpunkten „Test: Szenen – …“, Ladetest",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
@@ -27637,7 +27661,8 @@
     "f4": "Prüfung test/k3-szenen.cjs (Z1–Z5), Ausgangswert „Kern fehlt“, Gegenproben test/k3-szenen-mutationen.cjs, Ladetest test/k3-szenen-welt.cjs.",
     "f5": "Zettel „Szenen (Probe)“ und zwei Sprungpunkte „Test: Szenen – …“ in dist/der-block-karte3-probe-c.html; die Läufer stehen bzw. fliehen sichtbar, Bewegungen eigens gibt es nicht.",
     "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
-   }
+   },
+   "fehlt": "Rechenkern, Prüfung grün, Gegenproben alle rot"
   }
  ]
 }
