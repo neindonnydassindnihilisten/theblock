@@ -1,0 +1,10 @@
+Ausgangswert: src/k3/flohmarkt.js fehlt (Cannot find module '/home/claude/theblock/src/k3/flohmarkt.js')
+  ✗ M1 Geld stimmt – fehlt
+  ✗ M2 Stände und Zeiten – fehlt
+  ✗ M3 Angebot – fehlt
+  ✗ M4 Kaufen – fehlt
+  ✗ M5 Feilschen – fehlt
+  ✗ M6 Eigener Stand – fehlt
+  ✗ M7 Kein Kreislauf – fehlt
+  ✗ M8 Gleichlauf und Ereignisse – fehlt
+ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt
