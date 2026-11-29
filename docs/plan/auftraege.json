@@ -27022,6 +27022,22 @@
      "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, Befunde sind Fehler, eigene Fehlervarianten."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0349-ausbau-b",
+   "zeit": "2026-11-29 03:49",
+   "eingetragen": "29.11.2026, 03:49",
+   "system": "polizei",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 8 (Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5 vom 28.11., 13:3x). Lauf 7 endete regulär nach B5 (Sperre frei, 03:29). Dieser Lauf baut B6 Autos klauen (einsteigen in parkende und stehende Autos, Besitzer, Zeugen, Fahndung).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Fortsetzung von 2026-11-29-0112-ausbau-b. Neuer Kern src/k3/autoklau.js; polizei.js, polizei2.js, verkehr.js, fahren.js unverändert, wo es geht (Haken an der Instanz); npc.js nur an einer markierten Stelle (neue Ereignisarten), gesamt.js und welt3.py nur an markierten Stellen (AUSBAU-B). Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
