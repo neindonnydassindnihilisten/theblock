@@ -121,6 +121,8 @@ module.exports = [
   ['Prüfer Befund 9 Arten ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!gl.every(([q]) => GQ.has(q))) return false; }'],
   ['Prüfer Befund 9 Fenster ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!ar.every(q => Q.has(q))) return false; }'],
   ['Prüfer Befund 9 Regel-Quellen fehlen', K, "['ueberfall', 'schutzgeld', 'raub', 'heist'].concat(Object.keys(Au.R.quellen || {}))", "['ueberfall', 'schutzgeld', 'raub', 'heist']"],
+  // Lauf 17 (A5c, Befund 17): Fassung bleibt 1 – alte Stände mit verschobenen Kennungen laden
+  ['A5c Fassung bleibt 1', K, '  const FASSUNG = 2;', '  const FASSUNG = 1;'],
   // ---- Gesamtwelt ----
   ['SP1 nicht angemeldet', G, "    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });", "    if (false) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });"],
   ['SP4 Saat fest 1', G, 'T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });', 'T.Sp = new M.SP.Spielstand({ T, saat: 1 });']

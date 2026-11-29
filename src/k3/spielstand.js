@@ -16,7 +16,8 @@
 (function (wurzel) {
   'use strict';
   const H = 3600, TAG = 86400;
-  const FASSUNG = 1;
+  // Lauf 17 (A5c, zweiter Prüfer Befund 17): Fassung 2 – die Kennungen der Wohnungen und Mietshäuser zeigen seit der neuen Verteilung auf andere Häuser; ein Stand von vorher wird abgelehnt
+  const FASSUNG = 2;
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
   const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'];
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)

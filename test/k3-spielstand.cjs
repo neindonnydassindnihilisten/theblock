@@ -13,7 +13,8 @@ const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = p
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['SP1 Hin und zurück', 'SP2 Speichern nur, wo es geht', 'SP3 Uhr', 'SP4 Laden prüft', 'SP5 Weiter nach dem Laden', 'SP6 JSON und Geld'];
 const H = 3600, TAG = 86400;
-const SOLL = { fassung: 1, uhr_s: 6 * H, nah_m: 5,
+const SOLL = { fassung: 2,   // Lauf 17: Fassung 2 seit der neuen Verteilung der Immobilien (A5c, zweiter Prüfer Befund 17)
+  uhr_s: 6 * H, nah_m: 5,
   teile: ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'],
   // Fassung 2: Grenzen der Kerne, die beim Laden geprüft werden (aus deren REGELN-Tabellen: ware.js 30, fund.js 8, sucht.js 40, kleinkram.js 20, labor.js 12)
   grenzen: { ware: 30, fund: 8, kippen: 40, beutel: 20, lager: 12 } };
@@ -194,7 +195,8 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
       if (r.ok || (grund instanceof RegExp ? !grund.test(r.grund) : r.grund !== grund)) f.push(name + ': ' + JSON.stringify(r) + ' statt ' + grund);
       if (B.W.pruefsumme() !== p0 || B.W.uhr.t !== t0 || JSON.stringify(spielerToepfe(B)) !== g0) f.push(name + ': die Welt wurde trotz Ablehnung verändert'); };
     const mach = fn => { const s = kopie(S); try { fn(s); } catch (e) { f.push('Fall leer (Einrichten): ' + e.message); } return s; };
-    nein('andere Fassung', mach(s => { s.fassung = 2; }), 'fassung');
+    nein('andere Fassung', mach(s => { s.fassung = SOLL.fassung + 1; }), 'fassung');
+    nein('Fassung 1 (vor A5c)', mach(s => { s.fassung = 1; }), 'fassung');
     nein('andere Saat', mach(s => { s.saat = 8; }), 'andere_welt');
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 50000000, 's', 'entwickler'); an(B, WO.x, WO.y); B.Im.kaufen(WO.id); nein('Welt mit eigener Wohnung', kopie(S), 'nicht_frisch', { welt: B }); }
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 5000000000, 's', 'entwickler'); an(B, HA.x, HA.y); if (ok(B.Im.kaufe_haus(HA.id))) nein('Welt mit eigenem Haus', kopie(S), 'nicht_frisch', { welt: B }); else f.push('Fall leer: Haus in B'); }
