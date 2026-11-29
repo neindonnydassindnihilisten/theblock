@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T23:14:38+01:00",
- "herzschlag": "2026-11-30T00:02:00+01:00",
+ "herzschlag": "2026-11-30T00:13:53+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
- "paket": "E1+E2 (zweiter Prüfer)",
+ "paket": "E1+E2 (Befunde zweiter Prüfer)",
  "erledigt": [],
- "jetzt": "Lauf 1: Gegenproben 32/32 rot, Prüfung 8/8; jetzt zweiter Prüfer (Subagent) und Weltprüfung neu, erwartet bis etwa 01:30.",
+ "jetzt": "Lauf 1: zweiter Prüfer fertig (rund 40 Befunde, art/karte3/innen/pruefer2-lauf1.txt); jetzt Befunde beheben (Daten, Kern, Prüfungen, Motor), erwartet bis etwa 02:30.",
  "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
 }
