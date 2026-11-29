@@ -56,7 +56,7 @@ function welt(o = {}) {
   const zs = { gewahrsam: false, drin: false, unterwegs: false, auto: null, stufe: 0, festn: 0 };
   let k = null;
   if (o.mitKern !== false) {
-    k = new TF.Telefon({ geld: g, daten: kopie(TD), telefone: kopie(PD.telefone), aufstieg: au, saat: o.saat ?? 1, regeln: o.regeln,
+    k = new TF.Telefon({ geld: g, daten: o.daten || kopie(TD), telefone: o.telefone || kopie(PD.telefone), aufstieg: au, saat: o.saat ?? 1, regeln: o.regeln,
       fahndung: () => zs.stufe, festnahmen: () => zs.festn, gewahrsam: () => zs.gewahrsam, drin: () => zs.drin, unterwegs: () => zs.unterwegs, auto: () => zs.auto });
     W.melde_an('telefon', 'folgen', k); k.verbinde(W);
   }
@@ -111,6 +111,17 @@ function erledige(T, z, o = {}) {
       an(T, z.x + 1, z.y); erwarte(f, 'abnehmen an der schweigenden Zelle', T.k.abnehmen(), 'nichts_hier');
       // nächstes Fenster: alle 7 wieder
       const f1 = fenster(T.W.uhr.t); T.W.laufe((f1 + 1) * SOLL.fenster_s + 10 - T.W.uhr.t); const L2 = T.k.klingelnde(); if (!Array.isArray(L2) || L2.length !== SOLL.viertel) f.push('nächstes Fenster: ' + ids(L2)); } }
+  // Reihenfolge der Daten egal (Zellen je Viertel nach Kennung)
+  { const D = kopie(TD); D.zellen.reverse(); const T = welt({ daten: D, start: 5 * SOLL.fenster_s + 60 }); let rot = 0; for (let i = 0; i < 12; i++) { schritt(T); if (ids(T.k.klingelnde()) !== [...klingelSoll(1, fenster(T.W.uhr.t)).values()].sort((a, b) => a - b).join(',')) rot++; T.W.laufe(SOLL.fenster_s); }
+    if (rot) f.push('Daten umgekehrt: ' + rot + ' von 12 Fenstern andere Zellen'); }
+  // eine Zelle, die Polizei I nicht kennt, klingelt nie (eine Wahrheit)
+  { let X = null, fx = -1; for (let ff = 3; ff < 40 && !X; ff++) { const id = [...klingelSoll(1, ff).values()][0]; X = id; fx = ff; }
+    const tel = PD.telefone.filter(t => t[0] !== X), T = welt({ telefone: kopie(tel), start: fx * SOLL.fenster_s + 60 }); schritt(T); const L = T.k.klingelnde(), z = ZID.get(X);
+    if (!Array.isArray(L) || L.some(q => q.id === X)) f.push('Zelle ' + X + ' ohne Telefon bei Polizei I klingelt'); an(T, z.x, z.y); erwarte(f, 'abnehmen an Zelle ohne Telefon', T.k.abnehmen(), 'nichts_hier'); }
+  // die angenommene Zelle klingelt im nächsten Fenster, in dem sie dran ist, wieder
+  { let fa = -1, fb = -1, X = null; for (let ff = 2; ff < 200 && fb < 0; ff++) { const A = klingelSoll(1, ff); for (const id of A.values()) { if (artSoll(1, id, ff) !== 'kurier') continue; for (let g2 = ff + 1; g2 < ff + 30; g2++) if ([...klingelSoll(1, g2).values()].includes(id)) { fa = ff; fb = g2; X = id; break; } if (X) break; } }
+    if (!X) f.push('Fall leer: Zelle zweimal'); else { const T = welt({ start: fa * SOLL.fenster_s + 60 }); schritt(T); const r = nehme(T, ZID.get(X)); if (!ok(r.b)) f.push('zweimal: annehmen ' + JSON.stringify(r.b)); T.k.aufgeben();
+      T.W.laufe(fb * SOLL.fenster_s + 60 - T.W.uhr.t); const L = T.k.klingelnde(); if (!Array.isArray(L) || !L.some(q => q.id === X)) f.push('Zelle ' + X + ' klingelt im Fenster ' + fb + ' nicht wieder (angenommen in ' + fa + ')'); } }
   // andere Saat: andere Zellen
   { let g = 0; for (let ff = 0; ff < 40; ff++) { const a = klingelSoll(1, ff), b = klingelSoll(2, ff); for (const v of VIERTEL) if (a.get(v) === b.get(v)) g++; }
     const T = welt({ saat: 2, start: 7 * SOLL.fenster_s + 60 }); schritt(T); if (ids(T.k.klingelnde()) !== [...klingelSoll(2, 7).values()].sort((x, y) => x - y).join(',')) f.push('Saat 2: andere Zellen als nachgerechnet');
@@ -140,17 +151,17 @@ function erledige(T, z, o = {}) {
   for (let st = 0; st < 3; st++) for (const spaet of [false, true]) {
     const { T: U, z: y } = weltMit('kurier'); if (!U) { f.push('Fall leer'); continue; } U.au.ruf = SOLL.stufen[st]; const r = nehme(U, y); if (!ok(r.b)) { f.push('Stufe ' + st + ' annehmen: ' + JSON.stringify(r.b)); continue; }
     const w = wegSoll(1, y.id, fenster(U.W.uhr.t)); an(U, w.ax, w.ay); schritt(U); const t1 = U.W.uhr.t, bis = t1 + fristSoll('kurier', w, st) * U.W.uhr.tempo;
-    an(U, w.bx + 50, w.by); while (U.W.uhr.t + U.W.uhr.tempo * K3.SCHRITT * 1.5 < bis) schritt(U);
+    an(U, w.bx + 50, w.by); while (U.W.uhr.t + 2 * U.W.uhr.tempo * K3.SCHRITT <= bis) schritt(U);
     // jetzt: der nächste Schritt landet ≤ bis, der übernächste > bis
     if (spaet) schritt(U); an(U, w.bx, w.by); schritt(U);
     const e = ende(U), soll_ok = !spaet; if (U.W.uhr.t > bis !== spaet) f.push('Fall: Zeitpunkt ' + (U.W.uhr.t - bis).toFixed(2) + ' s');
     if (phase(U) !== null || e.ok !== soll_ok || (spaet && e.grund !== 'zeit')) f.push('Stufe ' + st + (spaet ? ' einen Schritt zu spät' : ' genau in der Frist') + ': ' + JSON.stringify(e));
     if (!spaet && st === 0) beleg.push('Frist Stufe 0 für ' + w.netz_m + ' m: ' + fristSoll('kurier', w, 0).toFixed(1) + ' s');
   }
-  // Abholfrist: 300 echte s ab dem Annehmen
-  for (const spaet of [false, true]) {
-    const { T: U, z: y } = weltMit('kurier'); if (!U) { f.push('Fall leer'); continue; } const r = nehme(U, y); const t0 = U.W.uhr.t, bis = t0 + SOLL.abhol_s * U.W.uhr.tempo;
-    const w = wegSoll(1, y.id, fenster(t0)); an(U, w.ax + 40, w.ay); while (U.W.uhr.t + U.W.uhr.tempo * K3.SCHRITT * 1.5 < bis) schritt(U); if (spaet) schritt(U); an(U, w.ax, w.ay); schritt(U);
+  // Abholfrist: 300 echte s ab dem Annehmen (auch bei anderem Tempo der Uhr)
+  for (const [spaet, tempo] of [[false, 30], [true, 30], [false, 60], [true, 60]]) {
+    const { T: U, z: y } = weltMit('kurier', { tempo }); if (!U) { f.push('Fall leer'); continue; } const r = nehme(U, y); const t0 = U.W.uhr.t, bis = t0 + SOLL.abhol_s * U.W.uhr.tempo;
+    const w = wegSoll(1, y.id, fenster(t0)); an(U, w.ax + 40, w.ay); while (U.W.uhr.t + 2 * U.W.uhr.tempo * K3.SCHRITT <= bis) schritt(U); if (spaet) schritt(U); an(U, w.ax, w.ay); schritt(U);
     if (spaet ? (phase(U) !== null || ende(U).grund !== 'zu_spaet') : phase(U) !== 'bringen') f.push('Abholfrist ' + (spaet ? 'überschritten' : 'genau') + ': Phase ' + phase(U) + ' ' + JSON.stringify(ende(U)));
   }
   pruef('T3 Kurier', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'abnehmen bis 3,0 m, Übergaben bis 2,0 m, nur am Ziel; Frist und Abholfrist auf der Grenze (Stufe 0–2); ' + beleg.join(', '));
@@ -179,10 +190,10 @@ function erledige(T, z, o = {}) {
     U.zs.auto = wie === 'aus' ? null : { id: 'A2', v: 0 }; schritt(U); if (phase(U) !== null || ende(U).grund !== 'ausgestiegen') f.push('Spieler ' + (wie === 'aus' ? 'steigt aus' : 'im anderen Auto') + ': ' + JSON.stringify(ende(U)));
   }
   // Frist auf der Grenze (Stufe 0 und 2) und Zeitsprung über die Frist
-  for (const st of [0, 2]) for (const spaet of [false, true]) {
+  for (const st of [0, 1, 2]) for (const spaet of [false, true]) {
     const { T: U, z: y } = weltMit('fahrdienst'); if (!U) { f.push('Fall leer'); continue; } U.au.ruf = SOLL.stufen[st]; nehme(U, y); const w = wegSoll(1, y.id, fenster(U.W.uhr.t));
     U.zs.auto = { id: 'A1', v: 0 }; an(U, w.ax, w.ay); schritt(U); const bis = U.W.uhr.t + fristSoll('fahrdienst', w, st) * U.W.uhr.tempo;
-    an(U, w.bx + 60, w.by); while (U.W.uhr.t + U.W.uhr.tempo * K3.SCHRITT * 1.5 < bis) schritt(U); if (spaet) schritt(U); an(U, w.bx, w.by); schritt(U);
+    an(U, w.bx + 60, w.by); while (U.W.uhr.t + 2 * U.W.uhr.tempo * K3.SCHRITT <= bis) schritt(U); if (spaet) schritt(U); an(U, w.bx, w.by); schritt(U);
     if (phase(U) !== null || ende(U).ok !== !spaet || (spaet && ende(U).grund !== 'zeit')) f.push('Fahrdienst Stufe ' + st + (spaet ? ' zu spät' : ' genau') + ': ' + JSON.stringify(ende(U)));
     if (st === 0 && !spaet) beleg.push('Frist Stufe 0 für ' + w.fahr_m + ' m (' + w.fahr_s + ' s ohne Verkehr): ' + fristSoll('fahrdienst', w, 0).toFixed(1) + ' s');
   }
@@ -247,6 +258,8 @@ function erledige(T, z, o = {}) {
   { const { T, z } = weltMit('kurier'); nehme(T, z); an(T, z.x, z.y); erwarte(f, 'abnehmen während Auftrag', T.k.abnehmen(), 'laeuft'); }
   { const { T, z } = weltMit('kurier'); an(T, z.x, z.y); T.k.abnehmen(); an(T, z.x + SOLL.nah_m + 0.1, z.y); erwarte(f, 'annehmen nach 3,1 m', T.k.annehmen(), 'zu_weit'); }
   { const { T, z } = weltMit('kurier'); an(T, z.x, z.y); T.k.abnehmen(); const f1 = fenster(T.W.uhr.t); T.W.laufe((f1 + 1) * SOLL.fenster_s + 5 - T.W.uhr.t); erwarte(f, 'annehmen im nächsten Fenster', T.k.annehmen(), 'vorbei'); }
+  { const { T, z } = weltMit('kurier'); nehme(T, z); T.k.aufgeben(); an(T, z.x, z.y); erwarte(f, 'annehmen nach dem Ende', T.k.annehmen(), 'kein_angebot'); if (T.k.auftrag) f.push('altes Angebot noch einmal angenommen'); }
+  { const { T, z } = weltMit('kurier'); const L = T.k.klingelnde(), o2 = Array.isArray(L) && L.find(q => q.id !== z.id); an(T, z.x, z.y); if (!o2) f.push('Fall leer'); else erwarte(f, 'abnehmen mit fremder Kennung', T.k.abnehmen(o2.id), 'nichts_hier'); }
   { const T = welt(); schritt(T); erwarte(f, 'annehmen ohne Abnehmen', T.k.annehmen(), 'kein_angebot'); an(T, 0, 0); erwarte(f, 'abnehmen fern', T.k.abnehmen(), 'nichts_hier'); }
   pruef('T7 Sperren', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'Gewahrsam, drinnen, unterwegs, im Auto, Fahndung 2 (1 geht) bei Abnehmen, Annehmen, Abholung; Festnahme am Zähler auch im Sprung; ein Auftrag zugleich; Angebot verfällt');
 }
@@ -270,6 +283,12 @@ function erledige(T, z, o = {}) {
       for (const k of Object.keys(a.k.auftrag)) if (/bis/.test(k) && typeof a.k.auftrag[k] === 'number') { a.k.auftrag[k] += 7; if (a.W.pruefsumme() === s0) f.push('Prüfsumme sieht ' + k + ' nicht'); a.k.auftrag[k] -= 7; } } else f.push('Fall leer: kein Auftrag'); }
   // andere Saat → andere Angebote (Art je Zelle und Fenster)
   { let g = 0, n = 0; for (const z of ZELLEN.slice(0, 40)) for (let ff = 0; ff < 10; ff++) { n++; if (artSoll(1, z.id, ff) === artSoll(2, z.id, ff)) g++; } if (g > 0.75 * n) f.push('Saat ändert die Art kaum'); }
+  // jedes Angebot nachgerechnet (Art und Weg aus dem nachgebauten Zufall), Saat 1 und 2, 24 Fenster
+  for (const saat of [1, 2]) { const T = welt({ saat, start: 60, tempo: 1800 }); let n = 0, rot = 0, e = '';
+    for (let ff = 0; ff < 24; ff++) { T.W.laufe(ff * SOLL.fenster_s + 300 - T.W.uhr.t); const L = T.k.klingelnde(); if (!Array.isArray(L)) { rot++; continue; }
+      for (const q of L) { an(T, q.x, q.y); const a = T.k.abnehmen(q.id), art = artSoll(saat, q.id, ff), w = wegSoll(saat, q.id, ff); n++;
+        if (!ok(a) || a.angebot.art !== art || a.angebot.a.x !== w.ax || a.angebot.b.y !== w.by) { rot++; if (!e) e = 'Zelle ' + q.id + ' Fenster ' + ff + ': ' + (a && a.angebot ? a.angebot.art : JSON.stringify(a)) + ' statt ' + art; } } }
+    if (n < 100) f.push('Fall leer: ' + n + ' Angebote'); if (rot) f.push('Saat ' + saat + ': ' + rot + ' von ' + n + ' Angeboten anders (' + e + ')'); }
   // Selbstprüfung des Kerns nach allen Fällen 0
   { const { T, z } = weltMit('fahrdienst'); nehme(T, z); erledige(T, z); const p = T.k.pruefe(); if (!p || Object.values(p).some(v => v !== 0)) f.push('pruefe() ' + JSON.stringify(p)); }
   pruef('T8 Ereignisse und Gleichlauf', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'je Auftrag 1 angenommen, 2 Übergaben (10 m, 60 s), 1 Ende; Prüfsumme gleich in gleichen Welten und sieht Phase, Stufe, Fristen');
