@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:27+01:00",
- "herzschlag": "2026-11-29T20:42:50+01:00",
+ "herzschlag": "2026-11-29T20:48:36+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 3: Antworten b, c, f, d; dann D6b neu messen",
  "erledigt": [
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 3, 20:42: Prüfungen der Kerne auf Fassung 6b seit 20:40 (Geld grün, Wirtschaft läuft), Messung „in Not“ je Art läuft; Ende etwa 21:05, dann Probe, Kurzstand, Abnahme.",
+ "jetzt": "Lauf 3, 20:48: Prüfungen der Kerne auf Fassung 6b (Geld, Wirtschaft grün; Betriebe 7/10 mit Ursache; NPC läuft), Probe gebaut, Ladetest ok; Ende etwa 21:05.",
  "notiz": "übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
