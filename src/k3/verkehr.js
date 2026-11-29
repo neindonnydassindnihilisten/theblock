@@ -44,7 +44,7 @@
   // berühren sich die Kästen (beide rundum rand_m größer), wenn beide bis zeit_s weiterfahren (Schritt schritt_s; der andere mit seinem Tempo, der Hintere mit anfahr m/s² schneller
   // werdend – so schnell fährt der forscheste Stil an, STIL.forsch.a), bremst er mit der kleinsten Verzögerung (Stufen von brems_schritt bis brems_max), mit der sie sich bis zeit_s
   // nicht berühren – früh gesehen sanft, spät stark (Wahl W59)
-  const NB = { lang_m: 6.0, zeit_s: 4.0, schritt_s: 0.1, anfahr: 1.8, rand_m: 0.12, brems_schritt: 0.25, brems_max: 9.0 };
+  const NB = { lang_m: 6.0, zeit_s: 4.0, schritt_s: 0.1, anfahr: 1.8, rand_m: 0.12, brems_schritt: 0.25, brems_max: 9.0, bogen_v: 3.0, steh_v: 0.5 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -450,7 +450,9 @@
         const sStern = IDM.s0 + Math.max(0, a.v * P_.T + a.v * (a.v - vv) / (2 * Math.sqrt(P_.a * IDM.b)));
         let acc = P_.a * (1 - Math.pow(a.v / Math.max(v0, 0.1), 4) - Math.pow(sStern / Math.max(gap, 0.1), 2));
         acc = Math.max(-9, acc);
-        if (f.nbBrems) acc = Math.min(acc, -f.nbBrems);   // AUSBAU-B (B1f)
+        // AUSBAU-B (B1f): im Bogen (nach der Freigabe) nicht unter NB.bogen_v – nicht in der Kreuzung stehen bleiben (StVO § 11 Abs. 1; Befund 3 des zweiten Prüfers)
+        if (f.nbBrems) acc = Math.min(acc, -(seg.art === 'bogen' ? Math.min(f.nbBrems, Math.max(0, (a.v - NB.bogen_v) / dt)) : f.nbBrems));
+        a.nbAcc = acc;   // AUSBAU-B (B1f): wer neben ihm nachgibt, rechnet mit seinem Bremsen (gemessen 29.11.: bremste der Vordere, musste der Hintere immer stärker nachbremsen)
         a.v = Math.max(0, a.v + acc * dt);
         if (a.v > rotE) a.v = Math.max(rotE, a.v - 2 * EZ.brems * dt);   // AUSBAU-B (B5, D15): das IDM folgt dem fallenden Wunschtempo zu langsam – der Einsatzwagen bremst selbst (höchstens 5 m/s²)
         let ds = a.v * dt;
@@ -536,34 +538,50 @@
     // gleich: kleinere Nummer) fährt, der andere folgt ihm, wenn sich die Kästen bis NB.zeit_s berühren würden
     nebenspur(a) {
       const ca = this.nbLage(a); if (!ca) return 0;
-      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null;
+      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null, oa = null;
+      // Tempo, bis zu dem a in der Vorausschau schneller wird (Wunschtempo der Linie, Höchsttempo des Modells; Befund 2 des zweiten Prüfers B1f)
+      const sg = this.seg.get(a.seg), vcap = Math.max(a.v, Math.min(sg.v0 * a.wunsch, a.vmax || 99));
+      const weg0 = ta => { if (a.v >= vcap) return a.v * ta; const t1 = (vcap - a.v) / NB.anfahr; return ta < t1 ? a.v * ta + NB.anfahr * ta * ta / 2 : a.v * t1 + NB.anfahr * t1 * t1 / 2 + vcap * (ta - t1); };
+      // ohne Bremsen der Regel kann a schneller werden (weg0), gleich schnell bleiben oder weiter so bremsen wie jetzt (gemessen 29.11., Richtung 149: das Zweirad bremste vor dem Bogen,
+      // gerechnet wurde nur das Schnellerwerden – es „überholte“ in der Vorausschau und sah nichts, bis 9 m/s² nötig waren)
+      const aa = Math.min(0, a.nbAcc || 0), wegAlt = [weg0, ta => a.v * ta].concat(aa < 0 ? [ta => ta < a.v / -aa ? a.v * ta + aa * ta * ta / 2 : a.v * a.v / (-2 * aa)] : []);
       for (const t of R.spuren) {
         if (t.i === ca.i) continue; const id = 'S' + ca.r + '_' + t.i, ts = this.seg.get(id); if (!ts) continue;
-        // die Nachbarspur und die Bögen, die in sie führen (wer gerade einbiegt, liegt mit der Nase noch davor)
-        const kand = this.nbRein(id).reduce((L, b) => L.concat(this.seg.get(b).autos), ts.autos.slice());
+        // die Nachbarspur, die Bögen in sie (wer gerade einbiegt, liegt mit der Nase noch davor) und die Bögen aus ihr, solange das Heck noch auf ihr liegt (Befund 4)
+        const kand = ts.autos.slice(); for (const b of this.nbRein(id)) kand.push(...this.seg.get(b).autos);
+        for (const j of ts.raus) for (const x of this.seg.get('B' + j).autos) if (x.d < x.l) kand.push(x);
         for (const x of kand) {
           if (x === a || x.fort || (a.l <= NB.lang_m && x.l <= NB.lang_m)) continue;
-          const cx = this.nbLage(x); if (!cx || cx.r !== ca.r || cx.i !== t.i) continue;
-          const xp = cx.pos > 0 ? cx.pos * ca.L / ts.L.l : cx.pos;
-          if (xp < ca.pos || (xp === ca.pos && x.nr > a.nr)) continue;
+          const sx = this.seg.get(x.seg), xpos = sx.art === 'spur' ? x.d : sx.nach === id ? x.d - sx.L.l : ts.L.l + x.d;
+          const xp = xpos > 0 ? xpos * ca.L / ts.L.l : xpos;
+          // gleiche Lage (bis 1 µm – die Lagen im Bogen davor sind Differenzen, die beim Rechnen um Bruchteile abweichen): die kleinere Nummer fährt
+          // steht der Hintere (unter NB.steh_v), kann er nicht nachgeben – dann gibt auch der Vordere nach (gemessen 29.11.: der Kurze fuhr vorn am stehenden Sattelzug vorbei in dessen Sehne)
+          const gleich = Math.abs(xp - ca.pos) < 1e-6; if (((xp < ca.pos && !gleich) || (gleich && x.nr > a.nr)) && x.v >= NB.steh_v) continue;
           ba = ba || this.bahn(a); const bx = this.bahn(x);
-          // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: mit anfahr schneller werdend)?
-          const trifft = (b) => {
+          // seitlicher Versatz jetzt (Spurwechsel, Vorbeifahren, rechts ran, links versetzt) – über die Vorausschau gleich gehalten (Befund 5)
+          if (!oa) oa = this.nbVersatz(a, ba); const ox = this.nbVersatz(x, bx);
+          if (!oa || !ox) continue;
+          // der andere: gleich schnell, und bremst er gerade, auch mit dieser Verzögerung bis zum Stand (wird er schneller, gleich schnell – für den Hinteren die sichere Seite).
+          // Beides: nur mit Bremsen gerechnet, „überholte“ der Hintere ihn in der Vorausschau und sah nichts (gemessen 29.11., Richtung 148)
+          const ax = Math.min(0, x.nbAcc || 0), wegeX = [t_ => x.v * t_].concat(ax < 0 ? [t_ => t_ < x.v / -ax ? x.v * t_ + ax * t_ * t_ / 2 : x.v * x.v / (-2 * ax)] : []);
+          // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: mit anfahr schneller werdend bis zum Wunschtempo)?
+          const trifft = (b, w0) => wegeX.some(wegX => trifft1(b, w0, wegX));
+          const trifft1 = (b, w0, wegX) => {
             // a einen Schritt voraus: der andere kann in diesem Schritt schon gefahren sein, a fährt erst noch (gemessen 29.11.: sonst Berührung bei Richtung 116 trotz Regel)
             for (let t_ = 0; t_ <= NB.zeit_s + 1e-9; t_ += NB.schritt_s) {
-              const ta = t_ + NB.schritt_s, sa = b > 0 ? (ta < a.v / b ? a.v * ta - b * ta * ta / 2 : a.v * a.v / (2 * b)) : a.v * ta + NB.anfahr * ta * ta / 2;
-              // nur solange beide Nasen auf den Spuren dieser Richtung bleiben (die Kreuzung danach regelt die Freigabe, G13)
-              if (ca.pos + sa > ca.L || cx.pos + x.v * t_ > ts.L.l) return false;
-              const ka = this.kastenAuf(ba, a, a.d + sa), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + x.v * t_);
+              const ta = t_ + NB.schritt_s, sa = b > 0 ? (ta < a.v / b ? a.v * ta - b * ta * ta / 2 : a.v * a.v / (2 * b)) : w0(ta);
+              // nur solange a mit der Nase auf den Spuren dieser Richtung ist (danach regelt die Kreuzung die Freigabe, G13)
+              if (ca.pos + sa > ca.L) return false;
+              const ka = this.kastenAuf(ba, a, a.d + sa, oa), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_), ox);
               if (!ka || !kx) return false;
               if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
             }
             return false;
           };
-          if (!trifft(0)) continue;
+          if (!wegAlt.some(w0 => trifft(0, w0))) continue;
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
-          while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
+          while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt, weg0)) lo = m; else hi = m; }
           brems = Math.max(brems, hi * NB.brems_schritt);
         }
       }
@@ -576,16 +594,18 @@
       const n = this.seg.get(s.nach); if (!n) return null; const R = this.N.richtungen[n.r];
       return R && R.spuren.length > 1 ? { r: n.r, i: n.i, pos: a.d - s.L.l, L: n.L.l } : null;
     }
+    // Versatz des echten Kastens gegen den Kasten auf der Linie (beide jetzt)
+    nbVersatz(a, bahn) { const k = this.kasten(a), l = this.kastenAuf(bahn, a, a.d); return l ? { x: k.x - l.x, y: k.y - l.y } : null; }
     nbRein(id) {
       if (!this.nbRein_) { this.nbRein_ = new Map(); for (const s of this.seg.values()) if (s.art === 'bogen') { const l = this.nbRein_.get(s.nach) || []; l.push(s.id); this.nbRein_.set(s.nach, l); } }
       return this.nbRein_.get(id) || [];
     }
-    // Kasten auf dem geplanten Weg (bahn), Nase s Meter ab dem Anfang des eigenen Segments; liegt das Heck davor, gerade nach hinten (wie kastenBei)
-    kastenAuf(bahn, a, s) {
-      const f = bahn(s); if (!f) return null; let h;
-      if (s - a.l >= 0) h = bahn(s - a.l); else { const s0 = this.seg.get(a.seg), st = lage(s0.L, 0), r = a.l - s; h = { x: st.x - Math.cos(st.w) * r, y: st.y - Math.sin(st.w) * r }; }
-      if (!h) return null;
-      return this.rechteck((f.x + h.x) / 2, (f.y + h.y) / 2, Math.atan2(f.y - h.y, f.x - h.x), a.l, this.breite(a.l));
+    // Kasten auf dem geplanten Weg (bahn), Nase s Meter ab dem Anfang des eigenen Segments; liegt das Heck davor, über die Linien hinter dem Wagen (a.her, wie hinten());
+    // o: seitlicher Versatz (nbVersatz)
+    kastenAuf(bahn, a, s, o) {
+      const f = bahn(s); if (!f) return null; const q = s - a.l, h = q >= 0 ? bahn(q) : this.hinten({ seg: a.seg, d: 0, her: a.her }, -q);
+      if (!h) return null; const dx = o ? o.x : 0, dy = o ? o.y : 0;
+      return this.rechteck((f.x + h.x) / 2 + dx, (f.y + h.y) / 2 + dy, Math.atan2(f.y - h.y, f.x - h.x), a.l, this.breite(a.l));
     }
     groesser(k) { return Object.assign({}, k, { hl: k.hl + NB.rand_m, hb: k.hb + NB.rand_m }); }
     // AUSBAU-B Ende
