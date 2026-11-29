@@ -25,7 +25,7 @@ const SOLL = {
   sortiment: { baumarkt: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'handschuhe', 'seil', 'tasche'], elektro: ['bohrmaschine'],
     pfandhaus: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'tasche', 'handschuhe'], hafenkneipe: ['sturmhaube', 'handschuhe'] },
   unter_der_hand: ['pfandhaus', 'hafenkneipe'], baumarkt: 'L001', hehler_id: 'L145', waffen_id: 'L007', elektro_id: 'L081',
-  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a',
+  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a', alt_je: { 'src/k3/szenen.js': '40b3469' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m) – gegen diesen Stand gleich
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc2.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
     'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/szenen.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js',
     'tools/welt_motor.html', 'dist/der-block-karte3.html'],
@@ -364,7 +364,9 @@ versuch(5, () => { (() => {
       const zur = an(); n++; if (JSON.stringify(I.zustand()) === z0) f.push('Zustand ohne ' + name); zur(); }
     if (JSON.stringify(I.zustand()) !== z0) f.push('Zustand nach dem Zurücksetzen anders');
     for (const [name, an] of [['zu viele Stück', () => { const a = I.getragen.slice(); for (let k = 0; k < 9; k++) I.getragen.push({ d: 'handschuhe' }); return () => { I.getragen = a; }; }], ['zu schwer', () => { const b = I.getragen.find(x => x.d === 'beute'); b.kg += 40; return () => b.kg -= 40; }],
-      ['auf ohne Sturmhaube', () => { const a = I.getragen.slice(); I.getragen = I.getragen.filter(x => x.d !== 'sturmhaube'); I.auf = true; return () => { I.getragen = a; }; }], ['unbekanntes Ding', () => { I.getragen.push({ d: 'flex' }); return () => I.getragen.pop(); }], ['Ablage zu voll', () => { const L = I.lager_von(S.id), a = L.length; for (let k = 0; k < 41; k++) L.push({ d: 'seil' }); return () => { L.length = a; }; }]]) {
+      ['auf ohne Sturmhaube', () => { const a = I.getragen.slice(); I.getragen = I.getragen.filter(x => x.d !== 'sturmhaube'); I.auf = true; return () => { I.getragen = a; }; }], ['unbekanntes Ding', () => { I.getragen.push({ d: 'flex' }); return () => I.getragen.pop(); }], ['Ablage zu voll', () => { const L = I.lager_von(S.id), a = L.length; for (let k = 0; k < 41; k++) L.push({ d: 'seil' }); return () => { L.length = a; }; }],
+      // Lauf 7 (grüne Gegenprobe „Selbstprüfung: große Beute ohne Tasche“): nur dieser Teil wirkt – ein großes Beutestück, sonst nichts, keine Tasche, nicht auf (LC2)
+      ['große Beute ohne Tasche', () => { const a = I.getragen, t = I.tasche, u = I.auf; I.getragen = [{ d: 'beute', art: 'platzhalter', kg: 1, wert_pf: SOLL.beute_gross_pf }]; I.tasche = false; I.auf = false; return () => { I.getragen = a; I.tasche = t; I.auf = u; }; }]]) {
       const zur = an(); const p = I.pruefe(); if (!Object.values(p).some(v => v)) f.push('Selbstprüfung sieht ' + name + ' nicht'); zur(); }
     if (Object.values(I.pruefe()).some(v => v)) f.push('Selbstprüfung ohne Fehler meldet ' + JSON.stringify(I.pruefe())); })();
   // Langlauf: 6 echte Minuten an der Meile mit Leuten, Sturmhaube auf und Brecheisen ohne Tasche; Selbstprüfungen aller Kerne; Zahl der Ereignisse
@@ -372,12 +374,12 @@ versuch(5, () => { (() => {
     const e0 = T.ev.length, p0 = T.P.fahndung.punkte; let fehler = 0; for (let k = 0; k < 360; k++) { schritte(T, RD); if (k % 20 === 0) for (const [n_, v] of [...Object.entries(T.I.pruefe()), ...Object.entries(T.N.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 6) f.push('Sekunde ' + k + ': ' + n_ + ' = ' + v); } }
     const n = evs(T, 'vermummt', e0).length, soll = 360 / SOLL.verdacht_s + 1; if (Math.abs(n - soll) > 1) f.push('Langlauf: ' + n + ' Ereignisse statt ' + soll); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen');
     MESS.push('Langlauf 6 echte Minuten an der Meile mit Sturmhaube und Brecheisen: ' + n + ' Ereignisse verdächtig, ' + [...T.P.taten.values()].filter(x => x.art === 'vermummt' && x.gemeldet).length + ' gemeldet, Fahndungspunkte ' + p0 + ' → ' + T.P.fahndung.punkte + ', Stufe ' + T.P.fahndung.stufe); })();
-  (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } if (!fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); }
+  (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + ((SOLL.alt_je || {})[d] || SOLL.alt) + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } if (!fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); }
     const ohne = s => { const a = s.indexOf('AUSBAU-C Anfang (Paket C8'); if (a < 0) return s; const z0 = s.lastIndexOf('\n', a) + 1, e = s.indexOf('AUSBAU-C Ende', a); if (e < 0) return s; const z1 = s.indexOf('\n', e) + 1; return ohne(s.slice(0, z0) + s.slice(z1)); };
     for (const d of SOLL.markiert) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } const neu = fs.readFileSync(path.join(ROOT, d), 'utf8');
       if (ohne(neu) !== alt) f.push(d + ': außerhalb des Blocks AUSBAU-C (Paket C8) geändert'); if (neu === alt) f.push(d + ': Block AUSBAU-C (Paket C8) fehlt'); }
     MESS.push(n + ' Dateien geprüft (' + SOLL.markiert.length + ' nur im Block C8 geändert)'); })();
-  pruef(PRUEF[5], f, 'alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung sieht fünf kaputte Stände; Langlauf 6 echte Minuten; Kerne unverändert, npc.js und polizei2.js nur im Block C8');
+  pruef(PRUEF[5], f, 'alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung sieht sechs kaputte Stände; Langlauf 6 echte Minuten; Kerne unverändert, npc.js und polizei2.js nur im Block C8');
 })(); });
 
 // ---------- Ergebnis und Gegenproben ----------

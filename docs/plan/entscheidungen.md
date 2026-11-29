@@ -1839,3 +1839,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 27.11.2026, 02:30 – Gamedesign-Lauf 14: Paket 10b Feinabstimmung, Teil 1 (Auftrag 2026-11-27-0025-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.
+
+## 29.11.2026, 21:06 – Ausbau-Lauf C 7: C8 Inventar Gegenproben geschlossen, Szenen Fassung 3 (Auftrag 2026-11-29-1954-ausbau-c, automatisch nach Plan ausbau-lauf-c.md)
+- C8 Inventar und Ausrüstung Fassung 3: Gegenproben 213 von 213 (eine grüne Zeile mit neuem Fall in I6), Prüfung 6/6.
+- Szenen Fassung 3: Beteiligte bis 100 m statt 80 m nach Langlauf-Messung (mittags 1,00 Szenen je Spielstunde statt 0,50); Raub kommt mittags kaum vor (keine Kriminellen in der Belegung), nachts außerhalb des Ziels – Frage an den Projektinhaber.
+- Eigene Wahlen: `wahlen-c.md` („C6 Szenen Fassung 3“, entschieden nach Vorschlag, 27.–29.11., kippbar). Lehren LC13, LC14 in `lehren-c.md`. Stand: `kurzstand-c.md` (Schlussstand).

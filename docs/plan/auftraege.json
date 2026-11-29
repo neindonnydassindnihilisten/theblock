@@ -27889,7 +27889,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Ein Rechenkern src/k3/inventar.js: sieben Dinge (Platzhalter-Bezeichnungen) mit Preis, Gewicht und Größe, Plätze 4/8 (Tasche) und 30 kg, Tempo ab 10 kg langsamer, Waffen aus Polizei II zählen beim Gewicht; kaufen in Baumarkt, Elektro, beim Hehler und bei den Waffenhändlern aus C3 zu deren Öffnungszeiten; ablegen an den Unterschlüpfen von Polizei II und über den Haken wohnungen() (Spur A); Festnahme zieht über den Haken taschen in polizei2.js (AUSBAU-C) ein, Tod nimmt alles Getragene; Ereignis verdaechtig (Art in npc.js, AUSBAU-C), wenn Sturmhaube oder großes Werkzeug sichtbar sind.",
-   "status": "teilweise",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -27924,8 +27924,16 @@
     {
      "nr": 3,
      "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 213 von 213"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
@@ -28037,14 +28045,52 @@
     {
      "nr": 1,
      "text": "Gegenproben C8 Fassung 3 voll gelaufen, alle rot oder begründet",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-test.txt",
+       "enthaelt": [
+        "Gegenproben 213 von 213"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Abstimmung der Szenen nach Messung, als Wahl",
-     "status": "offen",
-     "fehlt": "nach Nr. 1"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6a. Fassung 3",
+        "Gewählt: Ort 100 m"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-c.md",
+       "enthaelt": [
+        "C6 Szenen Fassung 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert-f3.txt",
+       "enthaelt": [
+        "4 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f3.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -28054,6 +28100,26 @@
       {
        "art": "befehl",
        "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben Szenen Fassung 3 ganz (Z1 30/30 gelaufen)",
+     "status": "teilweise",
+     "fehlt": "Z2–Z5 (71 Zeilen) – Rechenzeit reichte nicht bis zur Stopp-Zeit (LC14); nächster Lauf"
+    },
+    {
+     "nr": 5,
+     "text": "Kurzstand mit Schlussstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## Schlussstand"
+       ]
       }
      ]
     }

@@ -12,7 +12,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 | C4 Reaktionen auf Kampf | 7/7 | 152/152 | `bauzettel-kampfreaktion-ab.md` F2 |
 | C5 Crews und Reviere | 6/6 | 185/185 | `bauzettel-crews-ab.md` F2 |
 | C6 Szenen am Straßenrand | 5/5 | Fassung 2: 101/101; Fassung 3 (Ort 100 m): Z1 30/30, Z2–Z5 offen | `bauzettel-szenen-ab.md` F3 (Abschnitt 6a) |
-| C8 Inventar und Ausrüstung | 6/6 | Fassung 3: ZEILE_INV | `bauzettel-inventar-ab.md` F3 (Abschnitt 7) |
+| C8 Inventar und Ausrüstung | 6/6 | Fassung 3: 213/213 (voller Lauf 212, die grüne Zeile mit neuem Fall in I6 rot) | `bauzettel-inventar-ab.md` F3 (Abschnitt 7) |
 
 **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Projektinhaber 29.11., 16:3x: Heists ruhen bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind). Kern und Prüfung 5/5; Gegenproben nicht gelaufen, kein zweiter Prüfer, nicht in der Probe. C7b Transporter und C7c Bank entfallen bis dahin.
 
