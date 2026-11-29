@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:27+01:00",
- "herzschlag": "2026-11-29T20:15:34+01:00",
+ "herzschlag": "2026-11-29T20:22:37+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 3: Antworten b, c, f, d; dann D6b neu messen",
  "erledigt": [
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 3, 20:15: Datenkette seit 20:08 (stadt.py, Wirtschaft, NPC, Geld fertig; Polizei läuft), Ende etwa 20:20, dann Prüfungen.",
+ "jetzt": "Lauf 3, 20:22: Prüfungen der Kerne seit 20:17 (Fassung 5), zweiter Prüfer meldete 19 Befunde – behebe Kernlage Bekleidung, Abstand Eckläden, Reisebüros; neuer Datenlauf ~8 min.",
  "notiz": "übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
