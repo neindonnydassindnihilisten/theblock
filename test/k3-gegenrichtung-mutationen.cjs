@@ -45,7 +45,7 @@ module.exports = [
   ['M41 Warten klingt nie ab (Fehlervariante E)', 'verkehr.js', 'else if (a.ggWarte) a.ggWarte = Math.max(0, a.ggWarte - 2 * dt);', '', 'G19'],
   ['M42 Regel 8 auch gegen einen, der aus eigenem Grund im Weg steht', 'verkehr.js', ' && (wxw > 0 || !blockiert())', '', 'G11'],
   ['M47 wer hält, lässt sofort los (ohne 0,5 s)', 'verkehr.js', 'else if (a.ggHalt && (a.ggLos = (a.ggLos || 0) + 1) < GG.los_n) brems = a.ggB || 0;', '', 'G12,G8'],
-  ['M48 wer angefangen hat zu halten, hört unter halt_b auf', 'verkehr.js', 'if (bh >= GG.halt_b || a.ggHalt || a.v * a.v', 'if (bh >= GG.halt_b || a.v * a.v', 'G15,G12'],
+  ['M48 wer angefangen hat zu halten, hört unter halt_b auf', 'verkehr.js', 'if (bh >= GG.halt_b || a.ggHalt || a.v * a.v', 'if (bh >= GG.halt_b || a.v * a.v', 'G15,G12,G21'],
   ['M49 der Wartende rechnet nicht mit seinem eigenen Bremsen', 'verkehr.js', 'if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));', '', 'G16,G3'],
   ['M51 der Wartende rechnet nicht mit dem Halt an der Linie vor ihm', 'verkehr.js', 'if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));', '', 'G16,G3'],
   ['M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen', 'verkehr.js', 'for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }', '}', 'G12,G2'],

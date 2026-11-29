@@ -34,8 +34,14 @@ module.exports = [
   ['M30 Bremsen des anderen nicht gemerkt', 'verkehr.js', 'a.nbAcc = acc;', 'a.nbAcc = 0;', 'N8'],
   // B1h (Lauf 13, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md Abschnitt 6): je Teilregel eine
   ['MH1 Anfahren des Vorderen nicht gerechnet', 'verkehr.js', 'w.lang = true; wegeX.push(w);', '', 'N15,N5'],
+  ['MH2 Anfahren des Vorderen nur 4 s voraus', 'verkehr.js', '(wegX.lang ? GG.zeit_s : NB.zeit_s)', 'NB.zeit_s', 'N15,N5'],
   ['MH3 ohne Puffer', 'verkehr.js', 'puffer_m: 1.0', 'puffer_m: 0', 'N15,N5'],
   ['MH4 eigenes Anfahren nicht gerechnet', 'verkehr.js', '(b === 0 && !!wAn && trifft1(0, wegX, wAn))', 'false', 'N15,N5'],
+  ['MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach', 'verkehr.js', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '', 'N15,N5'],
+  ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
   ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'const halt = x.v < NB.steh_v;', 'const halt = false;', 'N15,N5'],
   ['MH9 keine Suche ohne Puffer (wer schon im Puffer ist, hält mit 9 m/s²)', 'verkehr.js', 'if (hi === Math.round(NB.brems_max / NB.brems_schritt) && x.v < NB.steh_v) { ohneP = true;', 'if (false) { ohneP = true;', 'N8'],
+  ['MH10 Halten hinter der Nase sofort statt ab halt_b', 'verkehr.js', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {', 'if (bh > 0 || D <= 0.05) {', 'N15,N5,N8,N3'],
+  // Lauf 13, nach dem Lauf gegen alle Prüfungen (b13-gegenproben-alle.txt): MH2, MH5, MH6, MH10 sind einzeln ohne Wirkung, zusammen nötig – ohne alle vier (Fassung 3) N5 mit 9 Berührungen
+  ['MH11 MH2, MH5, MH6 und MH10 zusammen', 'verkehr.js', ['(wegX.lang ? GG.zeit_s : NB.zeit_s)', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {'], ['NB.zeit_s', '', '', 'if (bh > 0 || D <= 0.05) {'], 'N5'],
 ];

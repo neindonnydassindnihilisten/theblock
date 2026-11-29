@@ -1,0 +1,20 @@
+# Lauf 13 (29./30.11.2026): grüne Gegenproben gegen alle Prüfungen (LB31), Kern B1h Fassung 2 (Commit 80e2f6f)
+
+## k3-nebenspur (ohne --nur, alle 15 Prüfungen)
+M23 der andere nur bremsend vorausgesagt => ROT: N10,N11
+M22 steht der Hintere, gibt der Vordere trotzdem nicht nach => ROT: 
+MH2 Anfahren des Vorderen nur 4 s voraus => ROT: 
+M38 gleich lang gewartet nur genau gleich => ROT: 
+MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach => ROT: 
+MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet => ROT: 
+MH10 Halten hinter der Nase sofort statt ab halt_b => ROT: 
+
+## k3-gegenrichtung (ohne --nur, alle 20 Prüfungen)
+M39 Regel 8 auch gegen fahrenden Gegenverkehr => ROT: (leer) – vorher (b12) rot über G5
+M48 wer angefangen hat zu halten, hört unter halt_b auf => ROT: (leer) – vorher (b12) rot über G15; am alten Kern mit M48 G15 23 Berührungen derselben Richtung (B1h fängt das ab); Wirkung am Kern B1h: G8 stärkste Bremsung 3,25 → 3,50 m/s², Nachfassen in G21 (neu): 1 Fall, Richtung 97 12/12 m → M48 jetzt über G21
+
+## Fassung 3 (MH2, MH5, MH6, MH10 zusammen gestrichen, Commit 25b2d21)
+  ✗ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 38148-mal · saat 301: längstes Stehen 37.0 s (ohne Regel 37.8), 9 Berührungen (ohne Regel 41), Kern derselben Richtung 9 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 854 / 829 (103 %) · saat 302: längstes Stehen 39.2 s (
+=> zusammen nötig; zurück auf Fassung 2, Gegenprobe MH11 (alle vier zusammen) über N5
+
+## Versuch Szene für M39 (G22-Entwurf, 65 Fälle wie G19, Warten 6 s über der Geduld gehalten): am Kern und mit M39 0-mal frei überhaupt – die Lage tritt in Einzelszenen nicht auf; Entwurf verworfen (nicht eingecheckt)
