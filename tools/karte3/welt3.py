@@ -839,8 +839,25 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'er bremst so wenig, wie es reicht (bei 40 m Vorlauf höchstens 3,5 m/s²), und fällt hinter den langen Wagen zurück; steht der Hintere, wartet der Vordere. '
                  'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten (Sattelzüge kommen nur ab und zu). Worauf achten: kein Auto fährt am Knick neben einem langen Wagen, '
                  'das hintere Auto lässt sich zurückfallen, ohne hart zu bremsen; auf geraden Stücken fahren sie weiter nebeneinander.',
-            fehlt='Nicht behoben: dieselbe Sehne schneidet an Knicken auch über die Mitte in die Gegenrichtung (Befund B1g, Frage an den Projektinhaber: Knicke im Spurnetz glätten?). '
+            fehlt='Die Gegenrichtung am Knick regelt B1g (eigener Sprungpunkt). '
                   'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
+    # AUSBAU-B Anfang (B1g, Lauf 11, 29.11.2026, Auftrag 2026-11-29-1522-ausbau-b, Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md): der Knick des Wallrings (Richtung 97 gegen 96),
+    # an dem der Kasten eines langen Wagens über die Mitte in die Gegenrichtung ragt. Spieler 8 m neben der Gegenspur am Knick, Blick auf den Knick; der Ladetest setzt dort Paare ein.
+    _r97 = next((r for r in _N3['richtungen'] if r['id'] == 97), None); _r96 = next((r for r in _N3['richtungen'] if r['id'] == 96), None)
+    if _r97 and _r96 and len(_r97['spuren'][0]['p']) == 3 and len(_r96['spuren'][0]['p']) == 3:
+        _s0 = _r97['spuren'][0]['p'][1]; _s1 = _r96['spuren'][0]['p'][1]
+        _dx, _dy = _s1[0] - _s0[0], _s1[1] - _s0[1]; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _s1[0] + _dx / _ln * 8.0, _s1[1] + _dy / _ln * 8.0
+        _ab.append(dict(n='Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)', x=round(_x, 1), z=round(_y, 1), blick=round(math.atan2(_s0[1] - _y, _s0[0] - _x), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1g (Antwort des Projektinhabers 29.11.: „Verkehr gibt nach“): Am Knick einer Spur liegt der Kasten eines langen Wagens (Sattelzug, Bus, Lkw) als gerade Linie von Heck zu Nase '
+                 'innen über der Spur; in einer Linkskurve reicht er über die Mitte in die Gegenrichtung (an 93 Spurpaaren der Stadt, auf Haupt- und Sammelstraßen an 25). Jetzt wartet der lange Wagen 1 m vor dem Knick, '
+                 'solange Gegenverkehr dort ist oder kommt (StVO § 6: „muß entgegenkommende Fahrzeuge durchfahren lassen“); er bremst dafür höchstens etwa 2,5 m/s². Der Gegenverkehr fährt weiter wie sonst – '
+                 'nur wenn der lange Wagen schon im Knick ist oder nicht mehr halten kann, wartet der Gegenverkehr. Nach 15–35 s Warten (Fahrstil) fährt der lange Wagen, wenn der Gegenverkehr dafür nur sanft bremsen muss. '
+                 'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten. Worauf achten: kein langer Wagen schneidet im Knick ein entgegenkommendes Auto; er hält vor dem Knick, '
+                 'nicht in der Kreuzung; der Gegenverkehr bremst nicht für ihn.',
+            fehlt='Offen (Befund, im Kurzstand): im dichten Verkehr mit vielen langen Wagen kommt es beim Lösen nach langem Warten selten noch zu einer Berührung (Langlauf: etwa einmal in 20 Spielminuten). '
+                  'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
+    # AUSBAU-B Ende
     # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt.
     # B1e (Befund 18): an einer Sammelstraße (dort fahren Lkw), vorher B6326 in einer Wohnstraße, ein Taxi-Platz
     _pk = next((p for p in _N3['parken'] if p['id'] == 'B416'), None)
