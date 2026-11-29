@@ -26,7 +26,7 @@ Auftrag `2026-11-29-1537-stadtdesign` (Okay des Projektinhabers 15:29–15:4x, U
 1. Plattenviertel haben je etwa 2 650 und 3 680 Bewohner – zusammen ungefähr ein Wohnkomplex (6 000); je Viertel ein Zentrum ist reichlich, aber jedes Viertel hat schon eine Ladenzeile mit Kaufhalle/Discounter, Bank, Apotheke. Geprüft: `versorgung-d6b-ausgangswert.txt` Zeile „Wohngebietszentrum“.
 2. Am Riegel neben der Ladenzeile ist Platz für 2–3 weitere Läden mit ≤ 20 m zum Riegel – geprüft erst beim Bau (`nicht_gesetzt_d`).
 3. Reisebüros haben in Wirtschaft I geringe Nachfrage (4 Läden, 36 268 DM Umsatz je Laden und Monat, 5 530 DM über Kapazität): 13 Läden teilen sie dreifach – Gefahr „in Not“ (LD11). Gemessen nach dem Bau; ist die Zahl in Not der Reisebüros über der Hälfte, wird wie WD16 die Dichte halbiert (eigene Wahl, aufgeschrieben).
-4. Neue Einträge am Ende von `VERSORGUNG_D` lassen alle Stellen von D2/D3 gleich (Kennungen und Lage) – geprüft durch Vergleich der alten 406 Läden nach dem Lauf.
+4. Neue Einträge am Ende von `VERSORGUNG_D` lassen alle Stellen von D2/D3 gleich (Kennungen und Lage) – **gilt nicht mehr ab Lauf 3:** Antwort d änderte die D3-Zeilen (volle Bekleidungsdichte), damit rückten die Kennungen der Spur-D-Läden (zweiter Prüfer Lauf 3, Befund 9; LD14). Der Bestand (342) bleibt gleich (geprüft).
 
 ## Woran fertig
 `pruef_versorgung.py` ohne die Befunde „reisebuero“ und „Wohngebietszentrum“ (Grundschulen bleiben: Karten-Chat), `pruef_d_gleich.py` 0, Läden L1–L22 0, in Not gemessen, Prüfungen der Kerne neu gelaufen, Probe-Spieldatei mit Sprungpunkten „Test: Stadt – Gaststätte Platte Ost [Platzhalter]“, „Test: Stadt – Reisebüro Nordvorstadt [Platzhalter]“ und Ladetest, zweiter Prüfer.

@@ -26913,7 +26913,24 @@
     "f4": "pruef_laeden (L8 je 100 m, L14 Kern, L23; Gegenproben 25/25), pruef_versorgung (Selbsttest 9/9); Ausgangswert art/karte3/versorgung-antworten-ausgangswert.txt (10 Befunde) vor dem Bau.",
     "f5": "Probe-Spieldatei: Sprungpunkte „Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)“, „Einkaufsstraße im Kern“, „Reisebüro [Platzhalter] (Nordvorstadt)“, „Gaststätte Platte Ost [Platzhalter]“; der Projektinhaber sieht sie nach dem Zusammenführen oder in der Probe.",
     "f6": "Ein Datenlauf mit allen vier Antworten plus D6b; nicht angefasst: Häuser, Netze, Kerne, Hauptspieldatei, Namen."
-   }
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 29.11., 20:18–20:23, über Fassung 5, Vorlage pruefer-vorlage.md): 19 Befunde. 1 Bekleidung/Schuhe alle bis 96 m um den Markt (Ring); 2 24 von 40 an Gassen; 3 Kern bis 16 Läden je 100 m; 4 Vorstädte ohne Bekleidung; 5 Eckladen 40 m neben Kiosk, Kiosk/Getränke nicht in der Abstandsgruppe; 6 Reisebüros nicht im Kern, Platte West überversorgt; 7 14 statt 13 Reisebüros; 8 Obergrenze begünstigt kurze Nebenstraßen; 9 Kennungen der D-Läden verschoben; 10 Abstand der Eckläden ungeprüft; 11 L23 schwächer als Generator; 12 Fläche 80–200 m² fehlt; 13 Viertel-Liste doppelt; 14 Umland wirkt nicht; 15 WD25 Quelle ungeprüft/Altstadt; 16 Mindestwert 12 ohne Wahl; 17 WD26 vom Ergebnis gewählt; 18 WD28 Zirkelschluss; 19 WD24 Würfel je Viertel statt je 6 000. Behandlung: bauzettel-antworten-ab.md Abschnitt „Zweiter Prüfer“ (behoben 1–6, 10–13, 15–19; offen 7, 8, 9, 14 mit Grund).",
+   "neue_regel": true,
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/lauf3-eck-bekleidung-reise.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/lauf3-eck-bekleidung-reise.png",
+     "art/karte3/probe-versorgung/lauf3-fassung6.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)",
+     "Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Gaststätte Platte Ost [Platzhalter]"
+    ],
+    "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10 und die Quellen des Bauzettels bauzettel-antworten-ab.md"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6."
   }
  ]
 }

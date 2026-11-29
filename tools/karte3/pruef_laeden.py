@@ -40,7 +40,8 @@ KETTEN = {'Fast wie neu', 'Saufland', 'Fetto', 'Penner', 'SHNIDL', "E'DICKER", '
 FREI_STRASSE = ('Meile', 'Markt')
 # AUSBAU-D Anfang (Spur D, Lauf 3, Antworten des Projektinhabers 29.11., 18:4x, Auftrag 2026-11-29-1957-antworten-d; Bauzettel docs/plan/bauzettel-antworten-ab.md)
 # (b) „Hauptstraßen höher“: an Haupt-, Sammel- und Schnellstraßen höchstens LAEDEN_JE_100M_D Läden je 100 m Straßenlänge (beide Seiten), mindestens 12; Wohnstraßen bleiben 12.
-#     4 je 100 m = jedes zweite Haus bei Parzellen von 20–31 m Front (Kodydek 2019, StadtParterre Berlin, S. 119, Nollendorfstraße) – eigene Wahl WD25.
+#     4 je 100 m = jedes zweite Haus bei Parzellen von 20–31 m Front (Kodydek 2019, StadtParterre Berlin, S. 119, Nollendorfstraße – Stelle nicht wörtlich geprüft,
+#     Berliner Gründerzeit, für die Altstadt nicht übertragbar) – eigene Wahl WD25; Mindestwert 12 = alter Wert, eigene Wahl.
 # (c) „Im Kern nicht“: Bekleidung und Schuhe dürfen in der Innenstadt (Altstadt bis KERN_R_D m um den Markt) nebeneinander liegen; sonst bleiben 50 m (L14).
 # (f) „Eckläden als eigene Art“: Art 'eckladen' nur an Eckgrundstücken an Wohnstraßen, nicht in Platte und Bahnhofsviertel (L23).
 LAEDEN_JE_100M_D = 4
@@ -58,6 +59,12 @@ def obergrenze_d(name, K):
     a_ = _LAENGE_D.get(name)
     if not a_ or not a_[1]: return 12
     return max(12, int(a_[0] / 100 * LAEDEN_JE_100M_D))
+def bekl_grenze_d(name, K):
+    """Fassung 6 (zweiter Prüfer Lauf 3, Befund 3): höchstens 4 Bekleidungs- und Schuhläden je 100 m Straße (mindestens 2) – eigene Wahl WD29."""
+    obergrenze_d('', K); a_ = _LAENGE_D.get(name)
+    return max(2, int((a_[0] if a_ else 0) / 100 * 4))
+ECKLADEN_ABST_D = 150
+ECKLADEN_GRUPPE_D = ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer', 'kiosk', 'getraenke')
 def im_kern_d(l, markt):
     return l.get('viertel') == 'Altstadt' and math.dist((l['x'], l['y']), markt) <= KERN_R_D
 # AUSBAU-D Ende
@@ -95,7 +102,7 @@ class Strassen:
         return self.c[gid]
 
 def pruefe(LD, D, K, L):
-    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23')}
+    E = {k: [] for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24')}
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])
     G = {g['id']: g for g in D['grundstuecke']}; GP = {}
@@ -187,10 +194,17 @@ def pruefe(LD, D, K, L):
         for b in gleich[i + 1:]:
             if a['art'] in KERN_FREI_D and a['art'] == b['art'] and im_kern_d(a, mk_) and im_kern_d(b, mk_): continue   # AUSBAU-D (c)
             if a['art'] == b['art'] and math.dist((a['x'], a['y']), (b['x'], b['y'])) < 50: E['L14'].append((a['id'], b['id'], a['art'], round(math.dist((a['x'], a['y']), (b['x'], b['y'])))))
+    HAUPT_ = shapely.union_all([LineString([(q[0], q[1]) for q in s_['p']]).buffer(max(s_.get('w', 0), 3) / 2 + s_.get('sw', 0) + 4) for s_ in ST.S if s_['kl'] in ('haupt', 'sammel', 'schnell')])
     for l in LL:                                                                              # AUSBAU-D (f) L23: Eckladen nur an Ecke einer Wohnstraße im Altbau
         if l['art'] != 'eckladen': continue
         g = G.get(l.get('grund'))
-        if l['lage'] != 'haus' or g is None or g['art'] != 'eck' or l['viertel'] not in ECKLADEN_VIERTEL_D or ST.von(g['id'], gp(g['id']))[1] != 'wohn': E['L23'].append((l['id'], l['viertel'], g and g['art']))
+        if l['lage'] != 'haus' or g is None or g['art'] != 'eck' or l['viertel'] not in ECKLADEN_VIERTEL_D or ST.von(g['id'], gp(g['id']))[1] != 'wohn': E['L23'].append((l['id'], l['viertel'], g and g['art'])); continue
+        if HAUPT_.intersects(gp(g['id'])) or min(z.distance(gp(g['id'])) for z in zentren) <= 150: E['L23'].append((l['id'], 'an Haupt-/Sammelstraße oder Zentrum'))   # Fassung 6 (Prüfer 11)
+        nah_ = [m['id'] for m in LL if m is not l and m['art'] in ECKLADEN_GRUPPE_D and not m.get('leer') and math.dist((m['x'], m['y']), (l['x'], l['y'])) < ECKLADEN_ABST_D]
+        if nah_: E['L23'].append((l['id'], 'Lebensmittel näher als %d m' % ECKLADEN_ABST_D, nah_[:3]))                     # Fassung 6 (Prüfer 10)
+        if not 80 <= (l.get('flaeche_m2') or 0) <= 200: E['L23'].append((l['id'], 'Fläche', l.get('flaeche_m2')))            # Fassung 6 (Prüfer 12)
+    bs_ = collections.Counter(l.get('strasse') for l in LL if l['art'] in KERN_FREI_D and im_kern_d(l, mk_) and l.get('ausbau') == 'D')   # L24 (Fassung 6, Prüfer 3): neue Bekleidung/Schuhe im Kern je Straße
+    E['L24'] = [(s_, n_, bekl_grenze_d(s_, K)) for s_, n_ in bs_.items() if n_ > bekl_grenze_d(s_, K)]
     for l in LL:
         if l['lage'] == 'haus' and l['art'] in MIN_HAUS and G.get(l.get('grund')) and gp(l['grund']).area < MIN_HAUS[l['art']] and G[l['grund']]['nutzung'] != 34: E['L15'].append((l['id'], l['art'], round(gp(l['grund']).area)))
         if l['lage'] == 'haus' and l['art'] in ('werkstatt', 'lager', 'schlosserei') and G.get(l.get('grund'), {}).get('nutzung') in (30, 31, 32, 34) and G[l['grund']]['art'] != 'hof': E['L17'].append((l['id'], l['art']))
@@ -271,6 +285,12 @@ def gegenprobe(LD, D, K, L):
     SRb_ = mp(D['strassenraum']).buffer(0.3); ST_ = Strassen(K, SRb_)
     hl_ = [i for i in ei if ST_.von(LD['laeden'][i].get('grund'), mp(GG[LD['laeden'][i]['grund']]['p']))[1] == 'haupt'] if ei else []
     if hl_: lauf('L23', lambda h: h['laeden'][hl_[0]].update(art='eckladen'))
+    if ek_:                                                                                   # Fassung 6: Eckladen neben einen Kiosk; Fläche 400 m²; Bekleidung im Kern auf eine kurze Straße
+        ki_ = next((i for i, l in enumerate(LD['laeden']) if l['art'] == 'kiosk'), None)
+        if ki_ is not None: lauf('L23', key='L23 Abstand', f=lambda h: h['laeden'][ki_].update(x=h['laeden'][ek_[0]]['x'] + 20, y=h['laeden'][ek_[0]]['y']))
+        lauf('L23', key='L23 Fläche', f=lambda h: h['laeden'][ek_[0]].update(flaeche_m2=400))
+    bk_ = [i for i, l in enumerate(LD['laeden']) if l['art'] in KERN_FREI_D and l.get('ausbau') == 'D' and l['viertel'] == 'Altstadt']
+    if bk_: lauf('L24', lambda h: [h['laeden'][i].update(strasse='Prüfgasse') for i in bk_])
     fr = [i for i, l in enumerate(LD['laeden']) if l['lage'] in ('frei', 'ladenzeile')]
     if len(fr) > 1: lauf('L12', lambda h: h['laeden'][fr[1]].update(x=h['laeden'][fr[0]]['x'] + 1, y=h['laeden'][fr[0]]['y']))
     return erg
@@ -283,6 +303,6 @@ if __name__ == '__main__':
     if '--gegenprobe' in a:
         g = gegenprobe(LD, D, K, L); print('Gegenprobe (jede Prüfung muss anschlagen):', g); sys.exit(0 if all(g.values()) else 1)
     E = pruefe(LD, D, K, L); fehl = 0
-    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23'):
+    for k in ('L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24'):
         print('%-4s %3d %s' % (k, len(E[k]), E[k][:5] if E[k] else '')); fehl += len(E[k])
     print('Summe', E['summe']); sys.exit(1 if fehl else 0)

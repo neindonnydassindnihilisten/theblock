@@ -132,12 +132,12 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); nur an Haupt-/Sammelstraßen (Fassung 3)'),
  # Fachhandel (Fassung 3 nach dem zweiten Prüfer D3–D5): Einwohner je Geschäft aus der Handels- und Gaststättenzählung 1993 ohne Umrechnung (die Zahl enthält Abfluss und Zufluss schon);
  # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
- ('D3', 'klamotten', ('klamotten',), 2130, 1.0, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte seit Lauf 3 – Kundschaft aus dem Umland (Antwort d des Projektinhabers, daten/wirtschaft.json umland_d, WD26); zentrenrelevant – im Kern, dort ohne Mindestabstand (Antwort c)'),
- ('D3', 'schuhe', ('schuhe',), 7100, 1.0, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – im Kern, dort ohne Mindestabstand'),
+ ('D3', 'klamotten', ('klamotten',), 2130, 0.8, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte seit Lauf 3 – Kundschaft aus dem Umland (Antwort d des Projektinhabers, daten/wirtschaft.json umland_d, WD26); zentrenrelevant – 80 % im Kern an Fußgängerzone, Haupt- oder Sammelstraße, dort ohne Mindestabstand (Antwort c), höchstens 4 Bekleidung/Schuhe je 100 m Straße; 20 % an die Hauptstraßen der Vorstädte (Fassung 6 nach dem zweiten Prüfer Lauf 3, Befunde 1–4, WD29)'),
+ ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29)'),
  ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1)'),
  ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
  # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md) – angehängt, damit alle Stellen von D2/D3 und ihre Kennungen gleich bleiben.
- ('D6', 'reisebuero', ('reisebuero',), 6100, 0.0, 150, 'Nationalatlas BRD Bd. 10, S. 124–127 (IfL, um 1999/2000): „etwa 6100 Einwohner auf ein Reisebüro“ in beiden Teilen Deutschlands; keine amtliche Statistik'),
+ ('D6', 'reisebuero', ('reisebuero',), 6100, 0.3, 150, 'Nationalatlas BRD Bd. 10, S. 124–127 (IfL, um 1999/2000): „etwa 6100 Einwohner auf ein Reisebüro“ in beiden Teilen Deutschlands; keine amtliche Statistik; 30 % im Kern, ein Reisebüro für beide Plattenviertel (WD30)'),
  # Einwohner je Stelle None = nur Grundausstattung des Wohngebietszentrums: je Plattenviertel mindestens eine Stelle (WGZ_PLATTE_D), sonst keine neue.
  ('D6', 'post', ('post',), None, 0.0, 300, 'Wohngebietszentrum der Platte: Wohnkomplex für etwa 6 000 Menschen mit „Kaufhalle oder sogenannte Dienstleistungswürfel“ (MieterEcho 2018); Post im Würfel eigene Wahl WD24'),
  ('D6', 'baeckerei', ('baeckerei',), None, 0.0, 300, 'Wohngebietszentrum der Platte (MieterEcho 2018); Bäcker im Würfel eigene Wahl WD24'),
@@ -145,7 +145,7 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D6', 'kneipe', ('kneipe',), None, 0.0, 50, 'Wohngebietszentrum der Platte (MieterEcho 2018); Gaststätte im Würfel eigene Wahl WD24'),
  # Lauf 3 (Antwort f des Projektinhabers, Bauzettel docs/plan/bauzettel-antworten-ab.md): Eckläden – kleine Lebensmittelläden an Ecken von Wohnstraßen, nur im Altbau.
  # Abstand 150 m zu jedem Lebensmittelladen (Gruppe), Zahl 1 je 4 000 Bewohner der Altbau-Wohnviertel (eigene Wahl WD27).
- ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
+ ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer', 'kiosk', 'getraenke'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
 ]
 PAKETE_D = ('D2', 'D3', 'D6')        # welche Pakete der Spur D gebaut sind
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
@@ -159,7 +159,9 @@ PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Su
                  'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]',
                  'reisebuero': '[Reisebüro %d]', 'baeckerei': '[Bäckerei %d]', 'fleischer': '[Fleischer %d]', 'kneipe': '[Gaststätte %d]',   # Lauf 2 (D6b)
                  'eckladen': '[Eckladen %d]'}   # Lauf 3 (f)
-ECKLADEN_VIERTEL_D = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Hafenvorstadt mit der Meile')   # Lauf 3 (f): Altbau-Wohnviertel; Bahnhofsviertel nie (LD8), Platte hat die Ladenzeile
+# Lauf 3 (f): Altbau-Wohnviertel für Eckläden stehen in pruef_laeden.ECKLADEN_VIERTEL_D (eine Liste für Generator und Prüfung, Prüfer Lauf 3 Befund 13)
+DECKEL_D = {'klamotten': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0}, 'schuhe': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0},
+            'reisebuero': {'Platte Ost': 1, 'Platte West': 0}}   # Fassung 6: keine Bekleidung in Platte/Bahnhofsviertel; ein Reisebüro für beide Plattenviertel (WD29, WD30)
 
 
 def verteile_d(gesamt, gewicht, deckel):
@@ -196,10 +198,10 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             gesamt = kern = 0; soll = {v: (1 if v.startswith('Platte') else 0) for v in WOHNVIERTEL_D}
         else:
             if art == 'eckladen':                                                # Lauf 3 (f): nur Altbau-Wohnviertel, Zahl nach deren Bewohnern
-                soll = {v: (round(bew[v] / je_ew) if v in ECKLADEN_VIERTEL_D else 0) for v in WOHNVIERTEL_D}; kern = 0
+                soll = {v: (round(bew[v] / je_ew) if v in PL_ECKLADEN_VIERTEL_D else 0) for v in WOHNVIERTEL_D}; kern = 0
             else:
               gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil)
-              soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D}, {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
+              soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D}, DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
               soll[KERN_D] += kern
         S_ = lambda: [(l['x'], l['y'], l.get('block'), l.get('name'), l['art']) for l in LL if l['art'] in gruppe]
         def name_gruppe(im_kern):
@@ -210,7 +212,8 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             return ('Schweinspart' if g_ == 'sparkasse' else None), g_
         def setze_d(gid, name_, grp):
             if not name_: nr[art] += 1
-            setze(gid, art, name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)', gruppe=grp, ausbau='D', quelle_d=quelle)
+            setze(gid, art, name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)', gruppe=grp, ausbau='D', quelle_d=quelle,
+                  **({'flaeche_m2': int(min(200, max(80, round(GP[gid].area * 0.3))))} if art == 'eckladen' else {}))   # Fassung 6 (Prüfer Befund 12): Verkaufsfläche 80–200 m² (Antwort f), 30 % der Grundstücksfläche (eigene Wahl WD27)
         def nicht_gesetzt(v, grund):                                       # Stelle ohne Platz: Ziel zurück, aufschreiben (pruef_versorgung misst gegen das Soll aus den Quellen)
             ziel[v] -= 1; NICHT_GESETZT_D.append(dict(art=art, viertel=v, grund=grund))
         def frei(gid, name_):
@@ -227,6 +230,12 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             for k in range(n_kern):                                               # Kern: nächst dem Markt (SB10)
                 name_, grp = name_gruppe(True)
                 kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and haupt_lage(i)), key=lambda i: (round(GP[i].distance(markt), 1), i))
+                if art in PL_KERN_FREI_D:                                            # Fassung 6 (Prüfer Lauf 3, Befunde 1–3): nur Einkaufsstraßen im Kern, höchstens 4 je 100 m Straße
+                    def _bekl_ok(i):
+                        s_ = ST.von(i, GP[i])[0]
+                        return (klasse(i) in ('fuss', 'haupt', 'sammel', 'schnell') and markt.distance(frontpunkt(i)) <= PL_KERN_R_D
+                                and sum(1 for l in LL if l['art'] in PL_KERN_FREI_D and l.get('strasse') == s_) < PL_BEKL_GRENZE(s_))
+                    kand_ = [i for i in kand_ if _bekl_ok(i)]
                 g_ = next((i for i in kand_ if frei(i, name_)), None)
                 if g_ is not None: setze_d(g_, name_, grp)
                 else: nicht_gesetzt(v, 'kein Platz im Kern')
@@ -254,6 +263,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                 for i in frei_kand(v):
                     if art == 'eckladen':                                                    # Lauf 3 (f): nur Eckgrundstück an einer Wohnstraße, nicht an der Hauptlage
                         if not (i in WG and G[i]['art'] == 'eck' and klasse(i) == 'wohn' and not haupt_lage(i)): continue
+                    elif art in PL_KERN_FREI_D and v == KERN_D and markt.distance(frontpunkt(i)) <= PL_KERN_R_D: continue   # Fassung 6: Vorstadt-Anteil nicht in den Kern
                     elif not (GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and (haupt_lage(i) or (art in ECKE_D and G[i]['art'] == 'eck'))): continue   # nie im Bahnhofsviertel (nutzung 34): dort teilt haeuser.py die Blöcke nach den Läden neu (LD8)
                     if not frei(i, name_): continue
                     q = frontpunkt(i); dk = np.sqrt(((P - np.array([q.x, q.y])) ** 2).sum(1)); gewinn = float((W_ * (dj - np.minimum(dj, dk))).sum())
@@ -489,7 +499,8 @@ def baue(D, K, L):
         l.update(leer=True, art_vorher=l['art'], art='leer')
     # AUSBAU-D Anfang (Spur D Stadtdesign, Auftrag 2026-11-29-1537-stadtdesign; Bauzettel docs/plan/bauzettel-banken-ab.md, -lebensmittel-ab.md)
     # Vorbild: SB10 (Läden an Hauptstraßen und Ecken; Dichte fällt vom Zentrum). Nach den bestehenden 342 Läden, damit deren Lage, Kennung und Leerstand gleich bleiben.
-    global viertel_d, PL_KERN_FREI_D, PL_KERN_R_D; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
+    global viertel_d, PL_KERN_FREI_D, PL_KERN_R_D, PL_ECKLADEN_VIERTEL_D, PL_BEKL_GRENZE; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
+    PL_ECKLADEN_VIERTEL_D = PL.ECKLADEN_VIERTEL_D; PL_BEKL_GRENZE = lambda s_: PL.bekl_grenze_d(s_, K)                                                              # Fassung 6
     versorgung_d(LL, ziel, lambda v, **kw: frei_kand(v, cap=lambda s_: PL.obergrenze_d(s_, K), **kw), setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST)   # Lauf 3 (b): Obergrenze je 100 m an Hauptstraßen
     # AUSBAU-D Ende
     namen_vergeben(LL)
