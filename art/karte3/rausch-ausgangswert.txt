@@ -1,0 +1,9 @@
+Ausgangswert: src/k3/rausch.js fehlt (Cannot find module '/home/claude/theblock/src/k3/rausch.js')
+  ✗ R1 Tasche und Geld – fehlt
+  ✗ R2 Sperren – fehlt
+  ✗ R3 Rausch und Absturz nach Zeit – fehlt
+  ✗ R4 Wirkung – fehlt
+  ✗ R5 Gewöhnung – fehlt
+  ✗ R6 Nüchternheit mit Sucht – fehlt
+  ✗ R7 Ereignisse und Gleichlauf – fehlt
+ERGEBNIS: 0 von 7 Prüfungen – Kern fehlt
