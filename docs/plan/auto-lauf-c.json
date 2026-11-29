@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:28:14+01:00",
- "herzschlag": "2026-11-29T21:32:17+01:00",
+ "herzschlag": "2026-11-29T21:46:12+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 fertig (213/213); C6 Fassung 3 (Ort 100 m) bis auf Gegenproben Z2–Z5",
  "erledigt": [
@@ -13,6 +13,6 @@
   "C6 Szenen Fassung 3 (Ort 100 m, bis auf Gegenproben Z2–Z5)"
  ],
  "notiz": "Lauf 8 ab 21:28: Sperre war frei; Regel 20:09 (kein Stopp 21:30, bis fertig, längstens 30.11. 11:30)",
- "jetzt": "Lauf 8 seit 21:27: Gegenproben Szenen Fassung 3 voll (101 Zeilen, seit 21:31, Ende gegen 22:15); zweiter Prüfer C8 Fassung 3 (ab ~21:45)",
+ "jetzt": "Lauf 8 seit 21:27: Gegenproben Szenen Fassung 3 voll (101 Zeilen, seit 21:31, Ende gegen 22:15); zweiter Prüfer C8 Fassung 3 (ab ~21:45) · szenen-voll.txt: STAND 48 von 101 · rot 48 · 14 min · 2026-11-29T20:45:26.808Z (Herzschlag 21:46)",
  "naechstes_paket": "Stopp 21:30 – nur noch Zusammenführen (Kurzstand Abschnitt 4); danach Gegenproben Szenen Z2–Z5"
 }
