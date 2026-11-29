@@ -1,0 +1,6 @@
+M9 Vorausschau 3 s statt 10 s → ROT: G5,G8,G12,G15,G16
+M8 Gegenverkehr bremst in der Vorausschau nicht weiter → ROT: 
+M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht) → ROT: G9,G15
+M23 der Wartende nicht einen Schritt voraus → ROT: G19
+M45 Vorausschau 4 s statt 10 s → ROT: G8,G12
+M48 wer angefangen hat zu halten, hört unter halt_b auf → ROT: G15

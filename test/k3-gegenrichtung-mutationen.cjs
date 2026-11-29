@@ -1,6 +1,10 @@
 // THE BLOCK – Gegenproben der Prüfung B1g „Lange Wagen und die Gegenrichtung an Knicken“ (Spur B, Lauf 11, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md):
 // je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen]. Jede Stelle muss genau einmal im Kern vorkommen; jede Mutation muss mindestens eine der genannten Prüfungen rot machen
 // (je Regel und je Zahl der Regel eine). Eine grüne Gegenprobe vor dem Streichen ohne Einschränkung gegen alle Prüfungen laufen lassen (LB31).
+// Gestrichen (29.11., Lauf 11, nach dem Lauf gegen alle 19 Prüfungen, art/karte3/ausbau-b/b1g-gegenproben-voll.txt): M5, M12 (Code gestrichen, gleichwertig), M8 (Code gestrichen),
+// M11 und M25 (auf einer gemeinsamen Linie oder überall „ragt“ zu sein, ändert keine Rolle, die Berührung entscheidet), M20 (Gegenspuren lang genug), M29, M35, M36 (Mitnahmen in B1f gestrichen),
+// M40, M43, M44 (Spurende: auf Karte 3 reicht an keiner der 25 Engstellen der Straßen mit langen Wagen die Zone ans Spurende; die 5 Zonen dort berühren keinen Gegenverkehr –
+// nicht messbar auf dieser Karte, der Code bleibt nach Befund 2.5 des zweiten Prüfers; offen im Kurzstand)
 'use strict';
 const GIBT = 'let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);';
 const FEST = 'const fest = (c, cl, n) => !!n && (!this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);';
@@ -13,8 +17,7 @@ module.exports = [
   ['M4 „kann nicht mehr halten“ zählt nur, wenn schon drin', 'verkehr.js', '(!this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt)', '(cl.pos >= n[0] || !!c.ggDraengt)', 'G7'],
   ['M6 Anfahren des Wartenden nicht vorausgerechnet', 'verkehr.js', 'if (wan) w0.push(wan);', '', 'G9'],
   ['M7 Gegenverkehr nur gleich schnell (nicht schneller)', 'verkehr.js', 'if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }', '', 'G16,G11,G10'],
-  ['M8 Gegenverkehr bremst in der Vorausschau nicht weiter', 'verkehr.js', 'if (ax < 0) wx.push(bremsen(x.v, -ax));', '', 'G10,G12'],
-  ['M9 Vorausschau 3 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 3.0', 'G9,G1,G2'],
+  ['M9 Vorausschau 3 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 3.0', 'G8,G12,G16'],
   ['M10 Zone nur an den Ecken des Kastens', 'verkehr.js', 'n = Math.max(1, Math.ceil(2 * k.hl / GG.punkt_m)); let ragt = false;', 'n = 1; let ragt = false;', 'G1,G2'],
   ['M13 Regel 8 aus (warten beide, wartet jeder)', 'verkehr.js', GEDULD, 'if (false && a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && ', 'G14,G11'],
   ['M14 Regel 8 sofort (ohne Geduld)', 'verkehr.js', 'x.ggFrei.has(a.nr)) && wa > geduld && ', 'x.ggFrei.has(a.nr)) && ', 'G14'],
@@ -25,7 +28,7 @@ module.exports = [
   ['M19 immer die stärkste Bremsstufe', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(NB.brems_max, h, brems);', 'G8'],
   ['M21 kürzer als 8 m ohne Zone', 'verkehr.js', 'min_l: 0,', 'min_l: 8,', 'G2'],
   ['M22 Vorausschau in Schritten von 1 s', 'verkehr.js', 'zeit_s: 10.0, schritt_s: 0.1,', 'zeit_s: 10.0, schritt_s: 1.0,', 'G1,G2,G7'],
-  ['M23 der Wartende nicht einen Schritt voraus', 'verkehr.js', 'const sa = wA(s_ + GG.schritt_s)', 'const sa = wA(s_)', 'G1,G2,G7'],
+  ['M23 der Wartende nicht einen Schritt voraus', 'verkehr.js', 'const sa = wA(s_ + GG.schritt_s)', 'const sa = wA(s_)', 'G19,G1,G2,G7'],
   ['M24 Berührung nur, wenn der Wartende in seiner Zone ist', 'verkehr.js', 'const aIn = inZ(za, pa), xIn = inZ(zx, px); if (!aIn && !xIn) continue;', 'const aIn = inZ(za, pa), xIn = false; if (!aIn) continue;', 'G7'],
   ['M26 Drängen aus', 'verkehr.js', "if ((a.ggWarte || 0) > geduld && x.v >= GG.steh_v && (", "if (false && (a.ggWarte || 0) > geduld && x.v >= GG.steh_v && (", 'G19,G5'],
   ['M27 Drängen ohne Rücksicht auf den Gegenverkehr', 'verkehr.js', 'const r1 = trifft(w0, [bremsen(x.v, GG.draengen_b)]); return !(r1.ta || r1.tx); })()) { a.ggDraengt = true; continue; }', 'return true; })()) { a.ggDraengt = true; continue; }', 'G19,G5'],
@@ -35,20 +38,17 @@ module.exports = [
   ['M31 Halt 3 m in der Zone statt 1 m davor', 'verkehr.js', 'const D = na[0] - cav.pos - 1;', 'const D = na[0] - cav.pos + 3;', 'G1,G2'],
   ['M32 ragen beide: kein Entscheid nach Länge und Nummer', 'verkehr.js', 'let gibt = na && nx && aF === xF ? !vorA : ', 'let gibt = false ? !vorA : ', 'G12'],
   ['M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben)', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, brems);', 'G8,G12'],
-  ['M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht)', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(bS, h, brems);', 'G12,G8'],
+  ['M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht)', 'verkehr.js', 'brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);', 'brems = Math.max(bS, h, brems);', 'G9,G15,G12'],
   ['M37 Drängen: Gegenverkehr darf bis 9 m/s² bremsen (Fehlervariante A)', 'verkehr.js', 'draengen_b: 2.5,', 'draengen_b: 9,', 'G19'],
   ['M38 wer gedrängt hat, drängt für immer (Fehlervariante B)', 'verkehr.js', '      if (!na) a.ggDraengt = false;\n', '', 'G19,G3'],
   ['M39 Regel 8 auch gegen fahrenden Gegenverkehr (Fehlervariante C)', 'verkehr.js', 'if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei', 'if (a.v < GG.steh_v && !(x.ggFrei', 'G11,G19,G5'],
-  ['M40 Zone endet am Spurende (Fehlervariante D)', 'verkehr.js', 'if (an[1] >= s.L.l - GG.abtast_m) an[1] = s.L.l + l; ', '', 'G2,G1'],
   ['M41 Warten klingt nie ab (Fehlervariante E)', 'verkehr.js', 'else if (a.ggWarte) a.ggWarte = Math.max(0, a.ggWarte - 2 * dt);', '', 'G19'],
   ['M42 Regel 8 auch gegen einen, der aus eigenem Grund im Weg steht', 'verkehr.js', ' && (wxw > 0 || !blockiert())', '', 'G11'],
-  ['M43 im Bogen hinaus nicht mehr zur Spur davor', 'verkehr.js', "if (hv && hv.art === 'spur' && this.gegen.get(hv.r) !== undefined) { sp = hv; pos = hv.L.l + d; }\n      else ", '', 'G2,G1'],
-  ['M44 Gegenverkehr im Bogen hinaus nicht gesehen', 'verkehr.js', "for (const j of ts.raus || []) for (const y of this.seg.get('B' + j).autos) if (y.d < y.l) X.push(y);", '', 'G2,G1'],
   ['M47 wer hält, lässt sofort los (ohne 0,5 s)', 'verkehr.js', 'else if (a.ggHalt && (a.ggLos = (a.ggLos || 0) + 1) < GG.los_n) brems = a.ggB || 0;', '', 'G12,G8'],
-  ['M48 wer angefangen hat zu halten, hört unter halt_b auf', 'verkehr.js', 'if (bh >= GG.halt_b || a.ggHalt || a.v * a.v', 'if (bh >= GG.halt_b || a.v * a.v', 'G12,G8'],
+  ['M48 wer angefangen hat zu halten, hört unter halt_b auf', 'verkehr.js', 'if (bh >= GG.halt_b || a.ggHalt || a.v * a.v', 'if (bh >= GG.halt_b || a.v * a.v', 'G15,G12'],
   ['M49 der Wartende rechnet nicht mit seinem eigenen Bremsen', 'verkehr.js', 'if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));', '', 'G16,G3'],
   ['M51 der Wartende rechnet nicht mit dem Halt an der Linie vor ihm', 'verkehr.js', 'if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));', '', 'G16,G3'],
   ['M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen', 'verkehr.js', 'for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }', '}', 'G12,G2'],
   ['M53 kein sanftes Ende des Haltens', 'verkehr.js', ' if (a.v < 1 && D < 0.3 && a.ggHalt) bh = Math.min(bh, GG.halt_b);', '', 'G12'],
-  ['M45 Vorausschau 4 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 4.0', 'G9,G19,G16'],
+  ['M45 Vorausschau 4 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 4.0', 'G8,G12'],
 ];

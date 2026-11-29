@@ -682,7 +682,9 @@
           const f_ = ca.L / cx.L; if (ca.L - (cx.pos - x.l) * f_ < ca.pos - a.l - 1) { if (a.ggFrei) a.ggFrei.delete(x.nr); continue; }
           if (a.ggFrei && a.ggFrei.has(x.nr)) continue;
           ba = ba || this.bahn(a); const bx = this.bahn(x);
-          const ax = Math.min(0, x.nbAcc || 0), wx = [konst(x)]; if (ax < 0) wx.push(bremsen(x.v, -ax)); if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }
+          // der andere: gleich schnell oder schneller bis zum Tempo seiner Straße (Fassung 1 rechnete auch „weiter bremsend wie jetzt“ – das änderte in keiner Prüfung etwas, Gegenprobe M8,
+          // und ist gestrichen; sein Langsamerwerden deckt das Kriechen beim Nachgeben ab)
+          const wx = [konst(x)]; if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }
           // berühren sich die Kästen (rundum NB.rand_m größer), solange einer von beiden mit der Nase in seiner Zone ist? ta: a ist drin, tx: x ist drin; a einen Schritt voraus (wie B1f)
           const trifft = (wa, wxL = wx) => { const r = { ta: false, tx: false, t: Infinity };
             for (const wA of wa) for (const wX of wxL) {
