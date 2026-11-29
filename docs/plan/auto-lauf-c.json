@@ -1,11 +1,11 @@
 {
  "status": "läuft",
- "start": "2026-11-28T01:58:06+01:00",
- "herzschlag": "2026-11-28T02:43:44+01:00",
+ "start": "2026-11-29T09:57:29+01:00",
+ "herzschlag": "2026-11-29T09:57:29+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
  "paket": "C2 Nahkampf (angefangen: Kern 10 von 10, Probe gebaut; offen: Ergebnis der 165 Gegenproben, Ladetest der Probe, zweiter Prüfer, Wahlen, Kurzstand)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 3: als Nächstes node test/k3-nahkampf.cjs (alle Gegenproben, rund 45 min) und node test/k3-nahkampf-welt.cjs aus einem Arbeitsordner; Achtung: der Bauordner von haeuser_probe.py wird geleert – nie den Testordner nehmen"
+ "notiz": "Lauf 4 (Opus 5.5): Sperre übernommen (Lauf 3 endete am 28.11. nach 02:43 ohne Schlussstand). Als Nächstes: Nachträge 28./29.11., dann C2 Gegenproben zu Ende, Ladetest, zweiter Prüfer."
 }
