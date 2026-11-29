@@ -26875,7 +26875,153 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-28-2325-ausbau-b. Neuer Kern src/k3/polizeiwagen.js; polizei.js und polizei2.js bleiben unverändert (Haken an der Instanz wie Polizei I an den Läufern); gesamt.js, welt3.py nur an markierten Stellen (AUSBAU-B). Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B5 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-polizeiwagen-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B5 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 15"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 15 von 15 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B5 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5-welt.txt",
+       "enthaelt": [
+        "B5 WELT: ok",
+        "Gegenprobe (ohne B5): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B5 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Änderungen an verkehr.js mit Pflichtprüfungen und neuen Prüfungen D14, D15",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5b-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "ENDE"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b5-dynamik.txt",
+       "enthaelt": [
+        "ERGEBNIS: 15 von 15 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 4",
+        "## 8. Nächstes Paket"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Spurnetz der Probe (1 365 Richtungen, 1 111 mit einer, 254 mit zwei Spuren; 3 288 Bögen, 9 Wenden); Einheiten von Polizei I (4 Streifen, Sperren/SEK je Stufe); fahrzeuge.json streife 4,8 m, wanne 5,5 m. Spur 0 im Verkehr höchstens 0,11 m anders lang als bei der Polizei (anteilig umgerechnet).",
+    "f2": "Annahmen A1–A8 im Bauzettel, je an Daten oder Code geprüft (u. a. Haken an der Instanz wirkt, Polizei I bewegt unbekannte Zustände nicht, Blase nimmt jeden Wagen ab 260 m, vmax 0 heißt ohne Grenze).",
+    "f3": "Ursache statt Stelle: zwei Wettläufe in Nachbarkernen (Ende der Fahndung nach Zugriff; Einsatzwagen und Platzmacher an der Linie) an ihrer Ursache behoben bzw. markiert; LB16.",
+    "f4": "Prüfung test/k3-polizeiwagen.cjs vor dem Kern (Ausgangswert 0 von 15), Gegenproben test/k3-polizeiwagen-mutationen.cjs, Ladetest test/k3-polizeiwagen-welt.cjs, D14/D15 in k3-dynamik.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Streife im Verkehr (Bahnhof)“, „… Polizei kommt zum Unfall (Markt)“, „… Festnahme mit Streifenwagen“; Bildschirmfoto b5_welt_bahnhof.png im Arbeitsordner des Ladetests; der Projektinhaber sieht es beim Zusammenführen.",
+    "f6": "Kleinster Schritt: Kern ohne Änderung an polizei.js/polizei2.js, abschaltbar über gesamt.js (M.PW); nicht angefasst: Hauptspieldatei, fahren.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "4 Funkstreifen**, Einsatz mit 1,2 × Straßentempo (höchstens 17 m/s), Ausrücken 1 Spielminute; gemessen: Eintreffzeit Median 22,8 Spielminuten",
+     "regel": "Wahlen Lauf 7 (Polizei I), 8 (Polizei II), 9 (ÖPNV nah/fern) gelesen: Tempo und Ausrücken der Einheit gelten für den Wagen; nah/fern wie der Bus."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Nur normaler Verkehr hält; Polizei im Einsatz, Panik und der Spieler nicht.",
+     "regel": "Abschnitte 4 und 5 gelesen: Einsatzwagen mit Vorrang; Polizei nur mit Zeugen oder Sicht (unverändert in Polizei I)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Polizei und Rettung ↔ alles | Meldung, Einsatzort | Ereignisse, Wege | Zeuge ruft an, Streife fährt hin, Verkehr macht Platz, Abschleppen nach Unfall |",
+     "regel": "Abschnitt 1 (Cities: Skylines II) und 4 gelesen: B5b Unfall-Meldung → Streife; Abschleppen erst B7."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Verschwinden: sichtbar ab 130 m (43 Felder) mit Ausblenden; unsichtbar ab 50 m (17 Felder); stehend und unsichtbar ab 25 m nach 5 Sekunden, **nie an der roten Ampel**.",
+     "regel": "Abschnitte 5.1–5.3 und 8 gelesen: nur außer Sicht erscheinen/verschwinden, nie an Rot; Streife 36–48 km/h (Frage); Rammen/Blockieren nicht in B5."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "**Polizei nur mit Zeugen** oder wenn ein Polizist es selbst sieht.",
+     "regel": "Nur die Stellen zur Polizei gelesen (Suche), nicht ganz: B5 ändert nichts an Wahrnehmung oder Meldung."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "| 34 | Streifenpolizist | 25–50 | überall, Wache | beige Hose, moosgrüne Lederjacke, Schirmmütze",
+     "regel": "Nur die Zeilen zur Polizei gelesen (Suche): Aussehen ist Sache des Projektinhabers, B5 zeichnet nur Platzhalter."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "| Dienste | 45 | Streife, Sanitäter, Müll, Post, Abschlepper, Hausmeister, Rathaus |",
+     "regel": "Nur die Zeilen zu Autos und Diensten gelesen (Suche): 4 Streifen bleiben Polizei I."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, Befunde sind Fehler, eigene Fehlervarianten."
+    }
+   }
   }
  ]
 }

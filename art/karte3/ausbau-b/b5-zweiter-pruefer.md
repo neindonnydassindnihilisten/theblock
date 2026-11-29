@@ -71,3 +71,24 @@ Jeder Befund ist ein Fehler.
 | K43 | Unfall-Streife bekommt keinen neuen Wagen (`setze`) | **grün** |
 | K44 | `weg_m` → 1e9 (nur die Blase nimmt weg) | **grün** |
 | K45 | `kurz`-Ziel 15 m verschoben (Z. 191) | rot P10 |
+
+## Behebung (Lauf 7, 29.11., 02:1x–02:4x; Fassung 2 von Kern, Prüfung, Bauzettel)
+**1. Was es in echt so nicht gibt**
+1. Streife 8 m/s: bleibt – die Zahl gehört Polizei I (`v_streife`, gamedesign-1125.md Lauf 7); der Wagen fährt wie seine Einheit, sonst springt die Lage beim Übergang. GTA 3 36–48 km/h steht als Frage an den Projektinhaber im Kurzstand (W35).
+2. Einsatzwagen bei Rot: behoben in `verkehr.js` (markiert) – höchstens 30 km/h in den Knoten, vorher bremsen (StVO § 35 Abs. 8); neue Prüfung `k3-dynamik` D15, Gegenproben G05–G07 (W38).
+3. Unfall-Einsatz endet mit fremder Fahndung: behoben – nach `ende()` setzt der Kern den Unfall-Einsatz fort (P11 „in der Fahndung“, M51).
+4. Anfahrt 31–34 Spielminuten: so lange wie jeder Einsatz von Polizei I (Bewegung in echten Sekunden, Fristen in Spielzeit; gamedesign-1125.md Lauf 7: Median 22,8 Spielminuten); Sollwert in P11: abstrakte Fahrzeit × 1,5 + 60 s; das Warten von 30 Spielminuten gilt bis zur Zuteilung, nicht bis zur Ankunft (Bauzettel W37).
+5. Sperre auf der Spur: als Platzhalter benannt („Wagen quer“ von GTA 3 nicht gebaut; Bauzettel, Sprungpunkt-Text).
+6. Spielzahlen: im Bauzettel und in W34–W38 als Spielzahlen ohne Polizei-Quelle benannt, mit Herkunft (Blase, ÖPNV, Polizei II).
+**2. Regel nicht oder falsch umgesetzt**
+1., 2. Waise: bremst gleichmäßig, steht fest, ohne Blaulicht (P8 Szene „Waise im Blick“, M44–M46).
+3. Abstände: Bauzettel auf 245/255 m nachgezogen (mit Grund); Prüfung misst beide (P1 Erscheinen ≤ 245 m, P7 weit außer Sicht fort ab 255 m; M56, M57).
+4. Zugriff als Ankunft nur mit Wagen; P12 „alles im Blick“ vergleicht die ganze Welt mit Fahndung und Zugriff mit der Welt ohne Kern (M53).
+5. „Wendet bis 40 m“: mit Wagen nicht möglich (der Verkehr fährt nicht rückwärts) – bis 30 m steigen die Beamten aus, weiter um den Block; im Bauzettel und W36 begründet.
+6. Unfall-Fahrt mit Ausrücken (1 Spielminute; P11, M52).
+7. Nie wartend an Rot fort (P7, Kern).
+8. Bauzettel-Kopf berichtigt (vier markierte Stellen in `verkehr.js`, Abschnitt 5).
+9. W34–W38 in `wahlen-b.md` eingetragen.
+**3. Prüfung**
+1. Abstände gemessen (siehe 2.3). 2. `aufSpur0`/`einsatzFahrt` sind die Regeln des Bauzettels (W34, W35) – dazu Szenen, die Verhalten messen (freie 50er-Straße, Ausrücken). 3. P13 gegen den bewusst eingetragenen Stand (W4); die Wirkung messen die Pflichtprüfungen (`b5b-nach-*.txt`). 4. Gnade 2 s, Kern begrenzt das Tempo selbst; Szene mit Ober- und Untergrenze (M54, M59, M25). 5., 6. Szene „Waise im Blick“. 7. P9: die stehende Einheit bekommt ihren Wagen stehend (M49). 8. P15 wartet 59 s und prüft das Weiterfahren nach 60 s (M47). 9. P11 bedient nach 55 echten s (1 650 Spielsekunden) noch (M39 bleibt). 10. P11 „in der Fahndung“. 11. P11 verlangt, dass die Streife ohne Wagen losfährt und nah ihren Wagen bekommt (M58). 12. Balken im Beobachter nach Regel (M50); „ohne Ziel steht“ in P9 (M48). 13. P4 verlangt Runden, in denen eine Streife an Rot wartet; P5 meldet einen Spurwechsel, wenn der Bogen aus der alten Spur ging (M55). Dazu: ein Abbruch im Kern ist jetzt rot (M12 „lädt nicht“ zählte als grün).
+**4. Sprungpunkt-Texte** – nach dem Lauf der Prüfung Fassung 2 gegen `b5-test.txt` neu gelesen (Abstände, Tempo, Warten, Stehen, Festnahme-Zahlen).
