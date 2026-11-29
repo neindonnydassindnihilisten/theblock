@@ -1,0 +1,5 @@
+Lauf 16, 29.11.2026 – Gegenproben k3-immobilien nach A12b: voller Lauf 46 von 50 (unveränderter Kern 7/7). Nicht erkannt: I2 sauber vor schwarz (neuer Fall in I2: genug sauberes und Schwarzgeld – Schwarzgeld zuerst), P V09 (Stelle seit Lauf 15 veraltet – auf ausW umgestellt), P X27 (Absturz in I4/Z.173 – Test berichtigt), P V17 (Stelle 2-mal, wie seit Lauf 5, LA13 – offen). Nachlauf einzeln (test/k3-einzel-gegenprobe.cjs):
+rot I2 sauber vor schwarz – ERGEBNIS: 6 von 7 Prüfungen
+rot P V09 Kauf nur mit Bargeld scheitert – ERGEBNIS: 5 von 7 Prüfungen
+rot P X27 Schwarzanteil aus dem ganzen Bargeld – ERGEBNIS: 1 von 7 Prüfungen
+GEGENPROBEN: 49 von 50 (46 voll + 3 im Nachlauf; V17 Stelle 2-mal, offen)

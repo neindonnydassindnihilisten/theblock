@@ -81,6 +81,9 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   // Preis nach Schicht in der Welt
   for (const X of [WA, WR]) if (T.k.preis(X.id) !== pf(SOLL.basis_dm * SOLL.faktor[X.s])) f.push(X.id + ' Preis ' + T.k.preis(X.id));
   if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe())); if (!nul(T.k.pruefe())) f.push('pruefe ' + JSON.stringify(T.k.pruefe()));
+  // Lauf 16 (Gegenprobe „I2 sauber vor schwarz“ war grün): genug sauberes Bargeld UND Schwarzgeld – das Schwarzgeld geht zuerst
+  { const T2 = welt(), g2 = T2.g, P2 = pf(W2.preis_dm), h = Math.round(P2 / 2); leere(g2, 'sp:bar'); an(T2.W, W2.x, W2.y); g2.schoepfe('sp:bar', P2, 's', 'entwickler'); g2.schoepfe('sp:bar', h, 'w', 'entwickler');
+    const r2 = T2.k.kaufen(W2.id), b2 = bar(g2); if (!r2 || !r2.ok || b2.w !== 0 || b2.s !== P2 - h || r2.aus_schwarz_pf !== h) f.push('Schwarzgeld zuerst: ' + JSON.stringify(r2) + ', bar ' + b2.s + '/' + b2.w); }
   pruef(PRUEF[1], !f.length, W1.id + ' für ' + W1.preis_dm + ' DM: erst Schwarzgeld, dann sauberes Bargeld, Rest vom Konto (A12b); zu wenig: kein_geld' + fehlerAus(f));
 }
 
@@ -167,7 +170,7 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
     const pid = T.w.pool.id, s0 = T.g.stand(pid).s; T.g.vernichte(pid, s0 - pf(100), 'entwickler', { wie: 'nur_sauber' }); const v = T.k.verkaufen(WA.id); if (!v.ok || T.k.z.gekuerzt_pf !== Math.round(P * SOLL.verkauf) - pf(100)) f.push('Kürzung gezählt: ' + JSON.stringify([v, T.k.z.gekuerzt_pf])); beleg.push('reiner Barkauf, Kürzung gezählt'); }
   // wie: nur sauber einlegen und herausnehmen
   { const T = welt(), g = T.g; g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); an(T.W, W1.x, W1.y); T.k.kaufen(W1.id); leere(g, 'sp:bar'); g.schoepfe('sp:bar', pf(10), 's', 'entwickler'); g.schoepfe('sp:bar', pf(10), 'w', 'entwickler');
-    T.k.einlegen(W1.id, pf(10), 'nur_sauber'); const F = g.stand(T.k.fach(W1.id)); if (F.s !== pf(10) || F.w !== 0) f.push('nur sauber einlegen: Fach ' + F.s + '/' + F.w);
+    T.k.einlegen(W1.id, pf(10), 'nur_sauber'); const F = g.stand(T.k.fach(W1.id)) || { s: -1, w: -1 }; if (F.s !== pf(10) || F.w !== 0) f.push('nur sauber einlegen: Fach ' + F.s + '/' + F.w);
     g.buche('sp:bar', T.k.fach(W1.id), pf(10), 'x', { wie: 'nur_schwarz' }); T.k.herausnehmen(W1.id, pf(10), 'nur_sauber'); if (F.s !== 0 || F.w !== pf(10)) f.push('nur sauber herausnehmen: Fach ' + F.s + '/' + F.w); beleg.push('wie wirkt'); }
   pruef(PRUEF[6], !f.length, beleg.join('; ') + fehlerAus(f));
 }

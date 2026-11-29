@@ -43,7 +43,7 @@ module.exports = [
   ["P V06 Fach-Pruefung sieht nur sauberes Geld", K, "[[\"if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');\", \"if (F && F.s > 0) return this._nein('fach_nicht_leer');\"]]", ''],
   ["P V07 Fach-Pruefung nach der Auszahlung (Geldpumpe)", K, "[[\"      const F = this.g.stand(fach); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');\\n\", \"\"], [\"return this._nein('kein_geld');\\n      X.eigen = false;\", \"return this._nein('kein_geld');\\n      { const F = this.g.stand(fach); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer'); }\\n      X.eigen = false;\"]]", ""],
   ["P V08 gesucht erst nach dem Bezahlen (Geld weg)", K, "[[\"      if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\\n\", \"\"], [\"X.eigen = true; X.gezahlt_pf = P;\", \"if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');\\n      X.eigen = true; X.gezahlt_pf = P;\"]]", ''],
-  ["P V09 Kauf nur mit Bargeld scheitert", K, "[[\"if (P - ausBar > 0 && !this.g.buche('sp:konto'\", \"if (P - ausBar >= 0 && !this.g.buche('sp:konto'\"]]", ''],
+  ["P V09 Kauf nur mit Bargeld scheitert", K, "[[\"if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto'\", \"if (P - ausW - ausBar >= 0 && !this.g.buche('sp:konto'\"]]", ''],
   ["P V11 Verkauf laesst gezahlt_pf stehen", K, "[[\"X.eigen = false; X.gezahlt_pf = 0; this.z.verkauft++;\", \"X.eigen = false; this.z.verkauft++;\"]]", ''],
   ["P V12 Kuerzung nicht gezaehlt", K, "[[\"this.z.gekuerzt_pf += soll - b;\", \"this.z.gekuerzt_pf += 0;\"]]", ''],
   ["P V13 einlegen ignoriert wie", K, "[[\"this.g.buche('sp:bar', this.fach(id), b, 'versteck', { wie })\", \"this.g.buche('sp:bar', this.fach(id), b, 'versteck', { wie: 'schwarz_zuerst' })\"]]", ''],
