@@ -46,7 +46,7 @@ const ROOT = path.join(__dirname, '..');
         if (!a.mantel) f.push('kein Mantel um window.schritt mit tempo_faktor');
         if (!/abgelegt/.test(a.ab) || !(a.lager >= 4) || a.belegt0 !== 0) f.push('ablegen: ' + a.ab + ', Lager ' + a.lager + ', getragen ' + a.belegt0);
         if (!/geholt/.test(a.hol) || a.belegt1 !== 4) f.push('holen: ' + a.hol + ', getragen ' + a.belegt1);
-        if (!/Sturmhaube auf/.test(a.auf) || !/verdächtig gesehen/.test(a.verd)) f.push('verdächtig: ' + a.auf + ' / ' + a.verd);
+        if (!/Sturmhaube auf/.test(a.auf) || !/vermummt gesehen/.test(a.verd)) f.push('verdächtig: ' + a.auf + ' / ' + a.verd);
         if (!/Sturmhaube ab/.test(a.abs)) f.push('absetzen: ' + a.abs);
         if (!/Festnahme: eingezogen/.test(a.fest) || a.nach !== 0) f.push('Festnahme: ' + a.fest + ', danach ' + a.nach);
         if (!a.zettel || !a.zettel.includes('Plätze')) f.push('Zettel: ' + a.zettel); if (a.aus !== 'none' || a.an !== 'block') f.push('Zettel an/aus');

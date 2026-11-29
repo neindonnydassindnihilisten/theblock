@@ -1,4 +1,4 @@
-# Bauzettel Inventar und Ausrüstung (Ausbau-Lauf C 6, 29.11.2026) – Paket C8, Fassung 1
+# Bauzettel Inventar und Ausrüstung (Ausbau-Lauf C 6, 29.11.2026) – Paket C8, Fassung 2 (nach dem zweiten Prüfer, Abschnitt 6)
 
 Auftrag 2026-11-29-1655-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. **Okay:** Änderung des Projektinhabers vom 29.11.2026, 16:3x (Wortlaut in `ausbau-1127.md` Abschnitt 7): „Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.“ Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
@@ -14,7 +14,9 @@ Ein Rechenkern `src/k3/inventar.js` (Hülle wie `fundament.js`, Node und Browser
 8. **Verdächtig:** sichtbar ist, wer die Sturmhaube aufhat oder ein großes Werkzeug ohne Tasche trägt. Solange das so ist (zu Fuß, nicht drinnen, nicht in Gewahrsam), meldet der Kern das Ereignis `verdaechtig` am Spieler – beim ersten Sichtbarwerden und dann alle 30 echte Sekunden. Die Art steht in NPC I (markierte Stelle `AUSBAU-C`, Klasse „verbrechen“, Schwere 1, sehen 20 m, hören 0): Leute sehen hin, schauen, melden; Polizei I nimmt die Meldung wie jede Tat der Schwere 1.
 9. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Zettel „Inventar (Probe)“ (Plätze, Gewicht, Tempo, sichtbar), Knöpfe (kaufen je Ding, Sturmhaube auf/ab, ablegen/holen, Platzhalter-Beute 10 kg), zwei Sprungpunkte „Test: Inventar – …“.
 
-**Schnittstelle** (`K3.Inventar3`): `kaufe(ding)`, `setze_auf()`, `setze_ab()`, `ablagen()`, `lege_ab(ding)`, `hole(ding)`, `lager(id)` (Kopie), `packe_beute(art, kg, wert_pf)`, `einziehen()` → `{ getragen, tasche }`, `plaetze()`, `belegt()`, `gewicht()`, `tempo_faktor()`, `sichtbar()`, Felder `getragen` (`[{ d }]`, Beute `{ d: 'beute', art, kg, wert_pf }`), `tasche`, `auf`, `z`; Gründe beim Ablehnen: `unbekannt`, `kein_laden`, `zu`, `kein_geld`, `kein_platz`, `zu_schwer`, `hat_schon`, `im_auto`, der Grund aus `L.gesperrt()`, `keine_ablage`, `hat_nicht`, `nicht_da`, `voll`, `keine_sturmhaube`, `nicht_auf`, `buchung`.
+**Schnittstelle** (`K3.Inventar3`): `kaufe(ding)`, `setze_auf()`, `setze_ab()`, `ablagen()`, `lege_ab(ding)`, `hole(ding)`, `lager(id)` (Kopie), `packe_beute(art, kg, wert_pf)`, `einziehen()` → `{ getragen, tasche }`, `plaetze()`, `belegt()`, `gewicht()`, `tempo_faktor()`, `sichtbar()`, Felder `getragen` (`[{ d }]`, Beute `{ d: 'beute', art, kg, wert_pf }`), `tasche`, `auf`, `z`; Gründe beim Ablehnen: `unbekannt`, `kein_laden`, `zu`, `kein_geld`, `kein_platz`, `zu_schwer`, `hat_schon`, `im_auto`, der Grund aus `L.gesperrt()`, `keine_ablage`, `hat_nicht`, `nicht_da`, `voll`, `keine_sturmhaube`, `nicht_auf`, `buchung`, `betrag` (Beute mit 0 kg oder krummem Wert), `haende_voll`, `liegt`.
+
+**Fassung 2 (zweiter Prüfer):** Sturmhaube auf = Art `vermummt` (Polizei I Schwere 1 wie eine Bedrohung; die Beschreibung einer Tat lautet „vermummt“ – wer die Sturmhaube abnimmt, passt nicht mehr darauf); großes Werkzeug ohne Tasche = Art `verdaechtig` (Polizei I Schwere 0: allein keine Fahndung, bei laufender Fahndung Ort und Beschreibung); beim Sichtbarwerden und dann alle **60** echte s. Ohne Tasche höchstens **zwei große Dinge** (zwei Hände, Grund `haende_voll`). Ware aus Polizei II wiegt 0,5 kg je Einheit. Schusswaffen kauft man nur bis 30 kg (Mantel um `Schuss.kaufe`, `schuss.js` unverändert). Im Liegen geht nichts (`liegt`). Im eigenen Unterschlupf drinnen ablegen und holen (Polizei II `drin`), kaufen dort nicht. `lege_ab(ding, nr)`, `hole(ding, nr)`: das nr-te Stück (Beute einzeln). Beute einpacken nur, wenn nicht gesperrt. Ein abgelehnter Aufruf legt nichts an (auch keine leere Ablage).
 
 ## 2. Was nicht gebaut wird
 Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (Türen, Zäune, Tresore – kommen mit den Heists und Innenräumen), Kleidung, Rucksack-Größen, Bild der Dinge, eigene Polizeiantwort auf „verdächtig“ (die Polizei sieht es nur über Meldungen), Verkauf der Ausrüstung, Spur-A-Wohnungen selbst. Keine Änderung an `fahren.js`, `verkehr.js`, Motor, Hauptspieldatei, `schuss.js` (Waffen kaufen bleibt dort, ohne Platzprüfung – Waffen brauchen keinen Platz).
@@ -46,12 +48,14 @@ Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (
 | Abstand Laden und Ablage | 3 m | wie die Händler in C3 (`haendler_m`) |
 | Ablage | höchstens 40 Stück | **A** |
 | Hehler | 60 % des Ladenpreises, schwarz | **A** (Gegenstück zu 40 % Ankauf in C7a) |
-| verdächtig | alle 30 echte s (Polizei I zählt jede gemeldete Tat; 10 s hätten bei einer Streife in Sicht alle 10 s Punkte gebracht); sehen 20 m, hören 0; Schwere 1 | **A**; Sichtweite wie `bedrohung` in NPC I |
+| verdächtig / vermummt | beim Sichtbarwerden, dann alle 60 echte s; sehen 20 m, hören 0; NPC I Schwere 1; Polizei I Schwere 0 (Werkzeug) und 1 (Sturmhaube) | **A**; Sichtweite und Schwere wie `bedrohung` in NPC I |
+| Hände | ohne Tasche höchstens 2 große Dinge | **A** |
+| Ware | 0,5 kg je Einheit (Platzhalter-Inventar von Polizei II) | **A** |
 | Sortiment | Baumarkt `L001`: alle sieben; Elektro (6 Läden): Bohrmaschine; Hehler `L145`: Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Tasche; Waffenhändler `L007`, `L008`, `L145`: Sturmhaube, Handschuhe | `wirtschaft.json` (Arten), `waffen-daten.json`; Zuteilung **A** |
 
 ## 5. Prüfung zuerst (`test/k3-inventar.cjs`, vor dem Kern; Ausgangswert `art/karte3/inventar-ausgangswert.txt`)
 - **I1 Plätze, Gewicht, Tempo:** 4 Plätze ohne, 8 mit Tasche (5. ohne Tasche abgelehnt, nichts geändert); 30,0 kg geht, darüber abgelehnt; Waffen zählen beim Gewicht, nicht bei Plätzen; Tempo genau 1 bei 10,0 kg, 0,8 bei 20 kg, 0,6 bei 30 kg; Beute ein Platz je Stück.
-- **I2 Kaufen:** je Ding im richtigen Laden zum Preis; Kasse bekommt genau den Preis (normale Läden), unter der Hand geht das Geld nach auswärts, Hehler 60 %; abgelehnt: falscher Laden, 3,1 m, Wand, geschlossen (eine Minute vor und genau zur Öffnung), im Auto, gesperrt, zu wenig Geld, kein Platz, zu schwer – jedes Mal ganzer Zustand unverändert (LC2 d).
+- **I2 Kaufen:** je Ding im richtigen Laden zum Preis; Kasse bekommt genau den Preis (normale Läden), unter der Hand geht das Geld nach auswärts, Hehler 60 %; abgelehnt: falscher Laden, 3,1 m, Wand, geschlossen (eine Minute vor der Öffnung und genau zum Schluss; genau zur Öffnung geht es), im Auto, gesperrt, zu wenig Geld, kein Platz, zu schwer – jedes Mal ganzer Zustand unverändert (LC2 d).
 - **I3 Ablegen:** am Unterschlupf und an einer Wohnung aus dem Haken; 3,0 m ja, 3,1 m nein; ohne Haken keine Wohnung; 40 Stück, das 41. nicht; holen nur, was dort liegt, nur mit Platz.
 - **I4 Festnahme und Tod:** echte Festnahme über Polizei II: Getragenes in `eingezogen.ausruestung`, danach leer, Abgelegtes bleibt; Tod: Getragenes weg, Abgelegtes bleibt; ohne Inventar ist die Festnahme wie vorher (Gleichlauf).
 - **I5 Verdächtig:** Sturmhaube auf → Ereignis sofort, dann alle 30 s (900 Runden), ab → keines; großes Werkzeug ohne Tasche ja, mit Tasche nein, kleine Dinge nein; im Auto, drinnen, in Gewahrsam nein; ein Läufer in 15 m mit Sicht wird Zeuge, Polizei I hat danach die Tat.
@@ -80,3 +84,22 @@ Klauen von Ausrüstung (aus Läden, Autos, Baustellen), Benutzen der Werkzeuge (
 - Polizei II zieht in `festnahme()` `inventar.waffen` und `ware` ein und legt `ez` in `gewahrsam.eingezogen` und ins Ereignis – geprüft (Zeilen 141–162).
 - Polizei I hört alle Arten der Klasse „verbrechen“ aus `N3.ARTEN` – geprüft (`polizei.js` Zeile 66); Schwere ohne eigenen Eintrag = 1 (`?? 1`, Zeile 139).
 - Die Probe bremst die Figur über einen Mantel um `window.schritt` (`leben_probe.js` Zeile 36–44) – dasselbe Muster für das Inventar.
+
+## 6. Zweiter Prüfer (29.11.2026, Lauf 6; Agent nach `pruefer-vorlage.md`): 21 Befunde, 19 eigene Varianten grün – alle eingearbeitet
+| Nr | Befund | behoben |
+|---|---|---|
+| 1, 2 | Legaler Kauf (Bohrmaschine, Seil) ergab vor einer Streife Fahndung; jede Meldung alle 30 s eine neue Tat | Werkzeug = `verdaechtig` mit Polizei-Schwere 0 (keine Fahndung allein); nur die Sturmhaube (`vermummt`) zählt wie eine Bedrohung; Takt 60 s; Prüfung I5 „Streife 8 m: Sturmhaube 2 Punkte, Brecheisen 0“ |
+| 3 | Sturmhaube nur mit Nachteilen | Beschreibung „vermummt“ bei Polizei I (Mantel um `P.merkmale`); Handschuhe ohne Wirkung bleiben Frage (keine Spuren im Spiel) |
+| 4 | vier große Werkzeuge ohne Tasche | höchstens zwei große Dinge ohne Tasche (`haende_voll`) |
+| 5 | Ablegen nur draußen | drinnen im eigenen Unterschlupf ablegen und holen |
+| 6 | Baumarkt-Eingang 36 m neben der Mitte | bleibt: der Baumarkt hat in den Kartendaten keine Tür; Eingang am nächsten Gehweg – Frage an den Projektinhaber |
+| 7, 8 | 30 kg gelten nicht für Waffen; Ware wiegt nichts | Schusswaffen nur bis 30 kg (Mantel um `Schuss.kaufe`); Ware 0,5 kg je Einheit; Nahkampf-Waffen aufheben (`nimm`) bleibt ohne Grenze (Frage) |
+| 9 | im Liegen alles erlaubt | `darf()` kennt `liegt` |
+| 10, 11 | Bauzettel gegen Test bei der Öffnung; I5 prüfte die Meldung nicht | Bauzettel berichtigt; I5 misst die Polizei-Punkte mit einer Streife in Sicht und die Beschreibung der Tat |
+| 12 | abgelehnte Tasche legte eine leere Ablage an | Ablage erst beim Gelingen; Fall an einer frischen Ablage |
+| 13 | Beute ohne Sperre, Betrag ungeprüft | Sperre; Fälle 0 kg, negativ, krumm |
+| 14 | Beute-Stück nicht wählbar | `lege_ab(ding, nr)`, `hole(ding, nr)` |
+| 15 | Zähler eingezogen bei leerer Festnahme | nur mit Getragenem; Zähler in I4 und I5 gemessen |
+| 16 | Zahlen ohne Quelle | als **A** in Abschnitt 4; Hehler mit unbegrenztem Vorrat bleibt Platzhalter |
+| 17–21 | nächster Laden, Gleichstand, Mitternacht ohne Wirtschaft, Tasche holen, Schwarzgeld zuerst, Sturmhaube gesperrt/doppelt, Kopie des Lagers, Tod mit nur der Tasche, zweite Ablage, Beute sichtbar | je ein Fall in I2–I5; die 19 Varianten des Prüfers stehen als Zeilen in `test/k3-inventar-mutationen.cjs` |
+
