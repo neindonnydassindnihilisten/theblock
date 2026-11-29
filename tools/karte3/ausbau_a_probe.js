@@ -423,12 +423,11 @@
   // Kern src/k3/rausch.js; Stücke aus der Tasche der Ware (A6), Wirkung mit der Sucht (A10a); Gewahrsam der Polizei II, am Steuer (imAuto), Fahrgast aus Mitfahren/Bahn/Taxi. Zettel und Knöpfe: Platzhalter.
   if (A.a6 && window.K3 && window.K3.Rausch3) {
     const RAK = window.K3.Rausch3, W = A.a6.W, wa = A.a6.wa, Q = p2 && p2.Q;
-    const ra = new RAK.Rausch({ ware: wa, sucht: A.a10 ? A.a10.su : null, gewahrsam: () => !!(Q && Q.gewahrsam), auto: () => typeof imAuto !== 'undefined' && !!imAuto,
-      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
-        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    // Fassung 2: als Fahrgast erlaubt (altes Spiel: nur der Fahrersitz gesperrt)
+    const ra = new RAK.Rausch({ ware: wa, sucht: A.a10 ? A.a10.su : null, gewahrsam: () => !!(Q && Q.gewahrsam), auto: () => typeof imAuto !== 'undefined' && !!imAuto });
     W.melde_an('rausch', 'folgen', ra); ra.verbinde(W);
     const G10b = gruppe('Ausbau A10b (Probe): Ware nehmen'); let m10b = '';
-    const GRUND = { gewahrsam: 'im Gewahrsam', am_steuer: 'nicht am Steuer – erst aussteigen', unterwegs: 'als Fahrgast nicht (Bus, Bahn, Taxi)', unbekannt: 'unbekannte Sorte', keine_ware: 'davon hast du nichts in der Tasche (Hehler: A6)' };
+    const GRUND = { gewahrsam: 'im Gewahrsam', am_steuer: 'nicht am Steuer – erst aussteigen', unbekannt: 'unbekannte Sorte', keine_ware: 'davon hast du nichts in der Tasche (Hehler: A6)' };
     const PH = { rausch: 'Rausch', absturz: 'Absturz' }, ZU = { ruhig: 'ruhig', verlangen: 'Verlangen', entzug: 'Entzug' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:380px;bottom:150px;display:none;max-width:320px;font-size:12px;white-space:pre-line'; zl.id = 'rauschzettel'; document.body.appendChild(zl);
     const min = s => (s / 60).toFixed(1).replace('.', ',') + ' Spielmin.', zahl = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
@@ -437,7 +436,7 @@
       for (const k of Object.keys(ra.R.sorten)) { const L = ra.lage(k), R = ra.R.sorten[k]; if (!L.phase && !L.abhaengig) continue;
         z.push(S[k].name + ': ' + (L.phase ? PH[L.phase] + ' noch ' + min((L.phase === 'rausch' ? R.rausch_s : R.rausch_s + R.absturz_s) - L.seit_s) : 'vorbei') + (L.abhaengig ? ' · [abhängig] – ' + ZU[L.zustand] : '')); }
       const w = ra.wirkung(); z.push('Wirkung (noch ohne Folgen im Spiel): Tempo ' + zahl(w.tempo) + ', Puste ' + zahl(w.puste) + ', Schlag ' + zahl(w.schlag) + ', Schaden ' + zahl(w.schaden_ein) + ', Heilung ' + zahl(w.heilung) + ', Ruhe ' + zahl(w.ruhe));
-      z.push(ra.nuechtern() ? (A.a10 && A.a10.su.lage().stufe === 'nichtraucher' ? '[ganz nüchtern] – Vorteil der Puste gilt' : '21 Tage ohne Ware – [ganz nüchtern] erst als [Nichtraucher]') : 'in den letzten 21 Tagen Ware genommen – kein Vorteil der Nüchternheit');
+      z.push(ra.ganz_nuechtern() ? '[ganz nüchtern] – Vorteil der Puste gilt' : ra.ohne_ware() ? '21 Tage ohne Ware – [ganz nüchtern] erst als [Nichtraucher]' : 'in den letzten 21 Tagen Ware genommen – kein Vorteil der Nüchternheit');
       if (m10b) z.push(m10b); return z.join('\n'); };
     const zeichne10b = () => { zl.style.display = 'block'; zl.textContent = text10b(); };
     G10b.knopf('Ein Stück nehmen (Sorte wie bei A6)', () => { const k = A.a6.sorte(), r = ra.nimm(k); m10b = 'Nehmen ' + wa.R.sorten[k].name + ': ' + (r.ok ? 'genommen (noch ' + r.rest + ' in der Tasche)' + (ra.lage(k).abhaengig ? ' – du bist davon [abhängig]' : '') : GRUND[r.grund] || r.grund); zeichne10b(); });

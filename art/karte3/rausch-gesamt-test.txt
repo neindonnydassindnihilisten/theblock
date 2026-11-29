@@ -7,7 +7,7 @@
   rot GR1 eigene Tasche statt der Welt – 1 von 4 (rot: GR1 GR2 GR3)
   rot GR2 Gewahrsam nicht verbunden – 3 von 4 (rot: GR2)
   rot GR3 am Steuer nicht verbunden – 3 von 4 (rot: GR3)
-  rot GR3 Fahrgast zählt nicht – 3 von 4 (rot: GR3)
-  rot GR3 nur das Taxi zählt – 3 von 4 (rot: GR3)
+  rot GR3 Taxi-Fahrgast zählt als Steuer – 3 von 4 (rot: GR3)
+  rot GR3 Bus-Fahrgast zählt als Steuer – 3 von 4 (rot: GR3)
   rot GR3 drinnen gesperrt – 3 von 4 (rot: GR3)
 ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 8 von 8

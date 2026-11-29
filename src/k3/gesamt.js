@@ -167,12 +167,12 @@
       W.melde_an('sucht', 'folgen', T.Su); T.Su.verbinde(W);
     }
     // Paket A10b (29.11.2026, Auftrag 2026-11-29-0759-ausbau-a): Ware nehmen – Stücke aus der Tasche der Ware der Welt, Wirkung mit der Sucht der Welt; nicht im Gewahrsam,
-    // nicht am Steuer des eigenen Autos, nicht als Fahrgast; im Unterschlupf erlaubt
+    // nicht am Steuer des eigenen Autos; als Fahrgast und im Unterschlupf erlaubt (Fassung 2)
     if (T.Wa && M.RA && hat('rausch')) {
-      const am_steuer = () => Boolean(T.auto), fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));
+      const am_steuer = () => Boolean(T.auto);
       const festgehalten = () => Boolean(T.Q && T.Q.gewahrsam);
       T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,
-        gewahrsam: festgehalten, auto: am_steuer, unterwegs: fahrgast });
+        gewahrsam: festgehalten, auto: am_steuer });
       W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);
     }
     // AUSBAU-A Ende

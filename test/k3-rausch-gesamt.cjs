@@ -7,7 +7,7 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['GR1 Rausch in der Gesamtwelt', 'GR2 Gewahrsam und Festnahme der Polizei II', 'GR3 am Steuer, als Fahrgast, drinnen', 'GR4 Gleichlauf und unberührt'];
+const PRUEF = ['GR1 Rausch in der Gesamtwelt', 'GR2 Gewahrsam und Festnahme der Polizei II', 'GR3 am Steuer, als Fahrgast, drinnen', 'GR4 Gleichlauf und unberührt'];   // Fassung 2: Fahrgast erlaubt
 // Sollwerte aus dem Bauzettel Abschnitt 10 ([Ware 5]: tempo 1,32, puste 3; Raucher ruhig: Puste 0,9)
 const SOLL = { spielsek: 30, w5_tempo: 1.32, w5_puste: 3, raucher_puste: 0.9, w5_rausch_s: 45 * 60 };
 const lade = n => require(path.join(DIR, n + '.js'));
@@ -70,12 +70,13 @@ const nah = (a, b) => typeof a === 'number' && Math.abs(a - b) < 1e-9;
   const f = [];
   const T = welt(); if (!T.Ra) f.push('Fall leer'); else {
     spielmin(T, 1); T.Wa.einlege('w3', 5);
-    for (const k of ['MB', 'MT', 'TX']) { if (!T[k]) { f.push('Fall leer: ' + k); continue; } const alt = T[k].fahrt; T[k].fahrt = { platzhalter: 1 }; const r = T.Ra.nimm('w3'); T[k].fahrt = alt; if (r.ok || r.grund !== 'unterwegs') f.push(k + ' Fahrgast: ' + JSON.stringify(r)); }
+    // Fassung 2: als Fahrgast erlaubt (altes Spiel: nur der Fahrersitz gesperrt)
+    for (const k of ['MB', 'MT', 'TX']) { if (!T[k]) { f.push('Fall leer: ' + k); continue; } const alt = T[k].fahrt; T[k].fahrt = { platzhalter: 1 }; const r = T.Ra.nimm('w3'); T[k].fahrt = alt; if (!ok(r)) f.push(k + ' Fahrgast: ' + JSON.stringify(r)); }
     T.auto = { id: 'A1', farbe: 0, v: 0 }; const r = T.Ra.nimm('w3'); T.auto = null; if (r.ok || r.grund !== 'am_steuer') f.push('am Steuer: ' + JSON.stringify(r));
     const ag = T.Q.drin; T.Q.drin = { art: 'unterschlupf', id: 'gr' }; const d = T.Ra.nimm('w3'); T.Q.drin = ag; if (!ok(d)) f.push('drinnen: ' + JSON.stringify(d));
-    if (T.Wa.tasche.w3 !== 4) f.push('Tasche ' + T.Wa.tasche.w3 + ' statt 4');
+    if (T.Wa.tasche.w3 !== 1) f.push('Tasche ' + T.Wa.tasche.w3 + ' statt 1 (5 − 3 Fahrgast − 1 drinnen)');
   }
-  pruef(PRUEF[2], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'als Fahrgast in Bus, Bahn, Taxi und am Steuer nicht; im Unterschlupf ja');
+  pruef(PRUEF[2], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'am Steuer nicht; als Fahrgast in Bus, Bahn, Taxi und im Unterschlupf ja');
 }
 // ---------- GR4 Gleichlauf und unberührt ----------
 {
@@ -92,10 +93,10 @@ const MU = [
   ['GR1 ohne die Sucht der Welt', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: null,'],
   ['GR1 eigene Tasche statt der Welt', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,', 'T.Ra = new M.RA.Rausch({ ware: new M.WA.Ware({ wirtschaft: T.Wi, geld: G, daten: D.k3w }), sucht: T.Su || null,'],
   ['GR2 Gewahrsam nicht verbunden', 'const festgehalten = () => Boolean(T.Q && T.Q.gewahrsam);', 'const festgehalten = () => false;'],
-  ['GR3 am Steuer nicht verbunden', 'const am_steuer = () => Boolean(T.auto), fahrgast', 'const am_steuer = () => false, fahrgast'],
-  ['GR3 Fahrgast zählt nicht', 'fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));', 'fahrgast = () => false;'],
-  ['GR3 nur das Taxi zählt', 'fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));', 'fahrgast = () => Boolean(T.TX && T.TX.fahrt);'],
-  ['GR3 drinnen gesperrt', 'fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));', 'fahrgast = () => Boolean((T.Q && T.Q.drin) || (T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));']
+  ['GR3 am Steuer nicht verbunden', 'const am_steuer = () => Boolean(T.auto);', 'const am_steuer = () => false;'],
+  ['GR3 Taxi-Fahrgast zählt als Steuer', 'const am_steuer = () => Boolean(T.auto);', 'const am_steuer = () => Boolean(T.auto || (T.TX && T.TX.fahrt));'],
+  ['GR3 Bus-Fahrgast zählt als Steuer', 'const am_steuer = () => Boolean(T.auto);', 'const am_steuer = () => Boolean(T.auto || (T.MB && T.MB.fahrt));'],
+  ['GR3 drinnen gesperrt', 'const am_steuer = () => Boolean(T.auto);', 'const am_steuer = () => Boolean(T.auto || (T.Q && T.Q.drin));']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !arg('--gesamt')) {
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
