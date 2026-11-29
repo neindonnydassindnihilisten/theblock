@@ -28035,8 +28035,9 @@
    "system": "inventar",
    "wortlaut": "Ausbau-Lauf 7 der Spur C (übernommen nach Limit, Wunsch des Projektinhabers 29.11., 19:29): voller Gegenproben-Lauf C8 Fassung 3 neu messen, Befunde beheben; danach Abstimmung der Szenen nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl); Schlussstand",
    "okay": {
-    "wortlaut": "Erst C5 und C6 sauber abschließen (Gegenproben-Nachläufe), falls noch offen. Neues Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket […] Bleibt danach Zeit: C nachprüfen – Kampf, Crews und Szenen im Langlauf messen und nach Messwerten abstimmen (nur REGELN-Zahlen, jede Änderung als Wahl).",
-    "zeit": "29.11.2026, 16:3x"
+    "wortlaut": "Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen.",
+    "zeit": "29.11.2026, 16:3x",
+    "dazu": "Gegenproben C8: „Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket“ (derselbe Auftrag 2026-11-29-1638-ausbau-c)"
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Lauf 6 hat den Gegenproben-Lauf von C8 Fassung 3 nicht hochgeladen (Stand 122 von 213 im Feld jetzt): neu messen statt annehmen. Grüne Gegenproben bekommen neue Fälle oder eine Begründung. Danach die vorbereitete Abstimmung der Szenen (neuer Versuch nach 30 s, art/karte3/c-langlauf-vorher.txt) mit Messung vorher/nachher und Gegenproben der Szenen.",

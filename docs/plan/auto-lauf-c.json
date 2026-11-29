@@ -1,7 +1,7 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-11-29T19:54:28+01:00",
- "herzschlag": "2026-11-29T21:06:16+01:00",
+ "herzschlag": "2026-11-29T21:10:11+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 fertig (213/213); C6 Fassung 3 (Ort 100 m) bis auf Gegenproben Z2–Z5",
  "erledigt": [
@@ -9,8 +9,10 @@
   "C2 Nahkampf",
   "C5 Crews und Reviere",
   "C6 Szenen am Straßenrand",
-  "C8 Inventar und Ausrüstung"
+  "C8 Inventar und Ausrüstung",
+  "C6 Szenen Fassung 3 (Ort 100 m, bis auf Gegenproben Z2–Z5)"
  ],
- "notiz": "Lauf 7 übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 6: 18:51, verwaist). Vorher: Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 21:06: Abnahme und Schlussstand, dann Sperre frei"
+ "notiz": "Lauf 7 (19:54–21:08) übernommen nach Limit, Wunsch des Projektinhabers 19:29; Schlussstand in kurzstand-c.md. Nach 21:30 nichts mehr bauen.",
+ "jetzt": "nichts – Lauf 7 beendet um 21:10",
+ "naechstes_paket": "Stopp 21:30 – nur noch Zusammenführen (Kurzstand Abschnitt 4); danach Gegenproben Szenen Z2–Z5"
 }
