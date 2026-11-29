@@ -250,12 +250,20 @@ const R9 = {};
       if (!nul(T.a.pruefe())) f.push('pruefe ' + JSON.stringify(T.a.pruefe()));
       beleg.push('Festnahme 15 → ' + (15 - Math.floor(15 * SOLL.festnahme_anteil)) + ', zweimal ' + e3); }
     // (d2) Lauf 16, zweiter Prüfer A12b (X5, X12): eine Festnahme lässt die Arten stehen; Festnahmen vor dem ersten Schritt (Zähler schon 2) kosten nichts
-    { const T = welt({ neu: true }); T.a.__fz.n = 2; sek(T.W, 3); for (let i = 0; i < 5; i++) T.a.gib('auftrag'); T.a.gib('ticken'); sek(T.W, 2);
+    { const T = welt({ neu: true }); T.a.__fz.n = 2; for (let i = 0; i < 5; i++) T.a.gib('auftrag'); T.a.gib('ticken'); sek(T.W, 3); sek(T.W, 2);
       if (T.a.ruf !== 5 * SOLL.quellen.auftrag + SOLL.quellen.ticken) f.push('Festnahmen vor dem Anmelden kosteten Ruf: ' + T.a.ruf + ' statt ' + (5 * SOLL.quellen.auftrag + SOLL.quellen.ticken));
       const a0 = T.a.arten.size; T.a.__fz.n = 3; sek(T.W, 2); if (T.a.arten.size !== a0 || a0 !== 2) f.push('Arten nach der Festnahme ' + T.a.arten.size + ' statt ' + a0 + ' (Soll 2)');
       beleg.push('Festnahme lässt ' + T.a.arten.size + ' Arten'); }
+    // (d3) Lauf 16 (Gegenproben Lauf 15 nicht erkannt): Fenster 7 Tage – ein zweiter Überfall nach 4 Tagen (anderer Laden) bringt die Hälfte; eine Art ohne Ruf zählt nicht (Überfall mit Wert 0)
+    { const T = welt({ neu: true }); sek(T.W, 3); const [A, B] = LADEN; ueberfall(T, A); const tag = Math.floor(T.W.uhr.t / TAG); bis(T.W, tag + 4, 10); const r0 = T.a.ruf; ueberfall(T, B);
+      const soll = Math.round(SOLL.ueberfall * SOLL.gleich_faktor); if (T.a.ruf - r0 !== soll) f.push('zweiter Überfall nach 4 Tagen +' + (T.a.ruf - r0) + ' statt +' + soll);
+      if (!(T.b.S.get(B.id).ueberfall_mm >= 0)) f.push('Fall leer: Überfall nach 4 Tagen gelang nicht'); beleg.push('nach 4 Tagen +' + (T.a.ruf - r0)); }
+    { const T = welt({ neu: true, regeln: { ueberfall: 0 } }); sek(T.W, 3); ueberfall(T, LADEN[0]); if (!(T.b.S.get(LADEN[0].id).ueberfall_mm >= 0)) f.push('Fall leer: Überfall mit Wert 0');
+      if (T.a.arten.has('ueberfall')) f.push('Überfall ohne Ruf zählt als Art'); }
     // (e) die Prüfsumme sieht die neuen Zustände
     { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); A.n2.z.beute_pf += 100; B.a.gib('ticken'); sek(A.W, 2); sek(B.W, 2); if (A.W.pruefsumme() === B.W.pruefsumme()) f.push('Prüfsumme sieht Arten und Fenster nicht'); }
+    { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); for (let i = 0; i < 3; i++) A.a.gib('ticken'); B.a.gib('ticken'); B.a.gib('taxi_fahrt'); B.a.gib('kurier'); sek(A.W, 2); sek(B.W, 2);
+      if (A.a.ruf !== B.a.ruf) f.push('Fall: Ruf ungleich'); else if (A.W.pruefsumme() === B.W.pruefsumme()) f.push('Prüfsumme sieht die Zahl der Arten nicht'); }
   } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }
   pruef(PRUEF[9], !f.length, beleg.join('; ') + fehlerAus(f));
 }

@@ -6,7 +6,7 @@
 #   V2 Schichten nach den Häusern des Viertels: Anteil je Schicht = Häuser der Schicht × Gewicht (wohlhabend 3, sonst 1), größte Reste; jede Schicht des Viertels mindestens eine Wohnung, wenn es genug gibt
 #   V3 Lage nach Regeln: mindestens 150 m Luftlinie zur Wache, 60 m zu den Platzhalter-Unterschlüpfen, 80 m zwischen den Objekten eines Viertels (wo das Viertel genug Häuser hat)
 #   V4 Erreichbarkeit: Mittel der Wege zur nächsten Haltestelle der gewählten Objekte nicht über dem Median der Kandidaten des Viertels
-#   V5 Wahl nicht über sha1 (der Generator wählt nach den Regeln, tools/karte3/immobilien_daten.py ohne hashlib bei der Wahl), Daten Byte-gleich bei zweitem Lauf
+#   V5 Wahl nicht über sha1 (gelesen wird der Generator aus dem Feld quelle der Daten), Daten Byte-gleich bei zweitem Lauf
 # Aufruf: python3 tools/karte3/immobilien_verteilung_pruef.py [immobilien-daten.json] [--ausgang]
 import json, math, sys, collections, re
 ARG = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -89,9 +89,10 @@ for v in sorted(bew):
 pruef('V4 Erreichbarkeit (Haltestelle)', f, 'Mittel/Median m: ' + ', '.join(bel))
 # V5
 f = []
-src = open('tools/karte3/immobilien_daten.py').read()
+GEN = (I.get('quelle') or 'tools/karte3/immobilien_daten.py').split(';')[0].strip()   # der Generator, der die Daten schrieb
+src = open(GEN).read()
 if re.search(r"sha1\(\('(immo|mietshaus):", src): f.append('Wahl über sha1 im Generator')
-pruef('V5 Wahl nach Regeln, nicht über sha1', f, 'Generator gelesen')
+pruef('V5 Wahl nach Regeln, nicht über sha1', f, 'Generator ' + GEN)
 gruen = sum(1 for _, o in erg if o)
 zeile = 'ERGEBNIS: %d von %d Prüfungen' % (gruen, len(erg))
 print(zeile)

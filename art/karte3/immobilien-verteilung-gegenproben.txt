@@ -1,0 +1,8 @@
+  rot eine Wohnung zu wenig – rot: V1
+  rot ein Mietshaus zu viel – rot: V1 V3
+  rot Schicht vertauscht – rot: V2
+  rot Wohnung an die Wache – rot: V3
+  rot zwei Objekte übereinander – rot: V3
+  rot Viertel weit weg von Halten – rot: V4
+  rot sha1-Wahl im Generator erkannt (Muster)
+GEGENPROBEN: 7 von 7
