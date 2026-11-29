@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 const SOLL = { orte: ['Test: Verkehr B – Auto aufbrechen (Bahnhof)', 'Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)', 'Test: Verkehr B – gesuchtes Auto (Sachfahndung)'], gruppe: 'Neu zum Testen',
-  knoepfe: ['Anzeige jetzt', 'Streife 25 m neben dich', 'Zettel Autos klauen'], arten: ['auto_aufbruch', 'auto_alarm', 'auto_raub'], aufbruch_s: 3, raus_s: 1.5, lage_m: 0.1 };
+  knoepfe: ['Anzeige jetzt', 'Streife 25 m neben dich', 'Zettel Autos klauen'], arten: { auto_aufbruch: 'verbrechen', auto_raub: 'verbrechen', auto_alarm: 'laerm' }, aufbruch_s: 3, raus_s: 1.5, lage_m: 0.1 };
 function nodeProbe(datei) {
   const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf('const D={') + 8; let t = 0, inS = false, esc = false, DS = null;
   for (let j = i; j < s.length; j++) { const c = s[j]; if (inS) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inS = false; continue; } if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) { DS = s.slice(i, j + 1); break; } } }
@@ -24,9 +24,9 @@ async function pruefe(datei) {
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
   const k = await p.evaluate(S => { const v = window.__autoklau && window.__autoklau(); const tx = [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent), A = window.K3 && window.K3.Npc3 && window.K3.Npc3.ARTEN;
     return { probe: !!v, kern: !!(window.K3 && window.K3.Autoklau3), system: !!(v && v.W.systeme.some(e => e.name === 'autoklau' && e.stufe === 'folgen')), vor: !!(v && v.W.systeme.some(e => e.name === 'autoklau_vor' && e.stufe === 'stadt')),
-      arten: A ? S.arten.filter(a => A[a] && A[a].klasse === 'verbrechen').length : 0, knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
+      arten: A ? Object.keys(S.arten).filter(a => A[a] && A[a].klasse === S.arten[a]).length : 0, knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Autoklau fehlt'); if (!k.probe) f.push('Probe Autoklau fehlt'); if (!k.system) f.push('kein System „autoklau“ in „folgen“'); if (!k.vor) f.push('kein Helfer „autoklau_vor“ in „stadt“');
-  if (k.arten !== SOLL.arten.length) f.push('Arten in NPC I fehlen (' + k.arten + ' von ' + SOLL.arten.length + ')'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
+  if (k.arten !== Object.keys(SOLL.arten).length) f.push('Arten in NPC I fehlen oder falsche Klasse (' + k.arten + ' von ' + Object.keys(SOLL.arten).length + ')'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const orte = []; for (const n of SOLL.orte) { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, n);
     if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); else orte.push(o); }
   const taste = () => p.evaluate(() => { dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', key: 'f' })); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', key: 'f' })); });

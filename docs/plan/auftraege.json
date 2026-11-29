@@ -27037,7 +27037,146 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-29-0112-ausbau-b. Neuer Kern src/k3/autoklau.js; polizei.js, polizei2.js, verkehr.js, fahren.js unverändert, wo es geht (Haken an der Instanz); npc.js nur an einer markierten Stelle (neue Ereignisarten), gesamt.js und welt3.py nur an markierten Stellen (AUSBAU-B). Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B6 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-autoklau-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B6 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b6-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 16"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b6-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 16 von 16 Prüfungen, Gegenproben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B6 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b6-welt.txt",
+       "enthaelt": [
+        "B6 WELT: ok",
+        "Gegenprobe (ohne B6): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B6 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b6-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Änderung an verkehr.js (hindernisAuf) mit Pflichtprüfungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b6-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "ENDE"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 5",
+        "## 8. Nächstes Paket"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Bordsteinplätze der Probe (6 972, je Tag rund die Hälfte belegt „fest“, 4,3 × 1,7 m wie der Motor sie zeichnet, 2,06–2,31 m neben der Spurmitte), Gehwegnetz (11 002 Gehweg-Kanten; 96,6 % der Spurpunkte bis 8 m an einem Gehweg), Zufallsverkehr ohne typ (Klassen aus wagentypen.js), Polizei I/II (Merkmal Auto = Nummer/Farbe).",
+    "f2": "Annahmen A1–A8 im Bauzettel, je an Daten oder Code geprüft (/tmp/claude-0/b6/annahmen.cjs): Platz neben der Spur, Winkel des Platzes, Gehweg nahe, typ der Kern-Wagen, Polizei I liest Arten bei verbinde, Melder-Zuordnung über ereignis, Belegt-Schreiber, Merkmale aus Polizei II.",
+    "f3": "Ursache statt Stelle: Spurwechsel und Entstehen kannten keine Hindernisse (verkehr.js hindernisAuf, markiert – gilt auch für den Spieler des Motors); stehengelassene Wagen als stehende Wagen im Verkehr statt nur Hindernis (B3a wirkt), LB18–LB20.",
+    "f4": "Prüfung test/k3-autoklau.cjs vor dem Kern (Ausgangswert 0 von 16), Gegenproben test/k3-autoklau-mutationen.cjs (88), Ladetest test/k3-autoklau-welt.cjs mit Gegenprobe an der Gamedesign-Probe.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Auto aufbrechen (Bahnhof)“, „… Fahrer herausziehen (Ampel Bahnhof)“, „… gesuchtes Auto (Sachfahndung)“; Bildschirmfoto b6_welt_aufbruch.png im Arbeitsordner des Ladetests; der Projektinhaber sieht es beim Zusammenführen.",
+    "f6": "Kleinster Schritt: neuer Kern, abschaltbar über gesamt.js (M.AK) und welt3.py; nicht angefasst: Hauptspieldatei (byte-gleich), fahren.js, npc.js, polizei.js, polizei2.js, fuss.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Die Merkmale gehören Polizei II:** Kleidung zu Fuß, Auto (`Nummer/Farbe`) im Auto – im Auto sieht man nur das Auto.",
+     "regel": "Wahlen Lauf 7/8 gelesen: Sachfahndung über P.merkmale().auto; Lackierer macht unkenntlich; Polizei kennt nur Gemeldetes und Gesehenes."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "gekaufte Autos gehören einem (kein Klauen, keine Fahndung), stehen vor dem Laden, bis 12 Stück",
+     "regel": "Abschnitte 3–5 gelesen: geklaute Autos werden gesucht (Gegensatz zu gekauften, B8); Polizei nur mit Zeugen oder Sicht."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "| Fahrer ↔ Auto | Zugehörigkeit | Rollen | steigt aus, kommt später zurück; nach Diebstahl flieht er oder wehrt sich |",
+     "regel": "Abschnitte 1 und 3 gelesen: Fahrer wird beim Herausziehen eine Figur (Läufer), flieht oder meldet; Wehren ist Spur C."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "**Kriminelle Passanten: ja.** Verhältnis der Taten wie echt, aber häufiger.",
+     "regel": "Entscheidungen gelesen (nicht ganz): Zeugen und Meldung über NPC I; kriminelle Passanten, die selbst Autos klauen, sind nicht Teil von B6 (Frage)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Aus dem Auto gezerrt | fliehen 75, kämpfen 10, **Auto zurückklauen 15**",
+     "regel": "Abschnitte 7.2 und 8 gelesen: Fahrer flieht oder meldet; Alarm bemerkt die Polizei bis 20 m; Auto klauen zählt einmal."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "| 30 | Taschendieb und Autoknacker | 16–30 | Mitte, Bahnhof, Parkplätze | Jeansjacke, Rucksack vor dem Bauch",
+     "regel": "Nur die Zeilen zu Fahrern und Autoknackern gelesen (Suche): Aussehen ist Sache des Projektinhabers; B6 zeichnet nur Platzhalter."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Autos gehören Leuten.** Etwa 340 der 900 Personen haben ein eigenes Auto; es steht nachts vor ihrer Tür.",
+     "regel": "Nur die Stellen zu Autos gelesen (Suche): Besitzer als benannte Personen gibt es noch nicht – B6 lässt den Besitzer nur anzeigen (Frage im Kurzstand)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, Befunde sind Fehler, eigene Fehlervarianten."
+    }
+   }
   }
  ]
 }

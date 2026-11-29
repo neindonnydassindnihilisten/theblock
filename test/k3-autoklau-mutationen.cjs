@@ -75,7 +75,7 @@ module.exports = [
   ['M50 Kreise r 2,5 statt 0,7 m', 'autoklau.js', 'hind_r: 0.7,', 'hind_r: 2.5,', 'K10'],
   ['M51 Kreise r 0,3 statt 0,7 m', 'autoklau.js', 'hind_r: 0.7,', 'hind_r: 0.3,', 'K10'],
   ['M52 Verkehr: Hindernisse nirgends geprüft (verkehr.js)', 'verkehr.js', 'const H = this.hindernisse; if (!H || !H.length) return false;', 'return false;', 'K10,K14'],
-  ['M53 Verkehr: Spurwechsel neben ein Hindernis (verkehr.js)', 'verkehr.js', '!this.hindernisAuf(t, dm - a.l - 2, dm + 4 + a.v) && ', '', 'K14'],
+  ['M53 Verkehr: Spurwechsel neben ein Hindernis (verkehr.js)', 'verkehr.js', '!this.hindernisAuf(t, dm - a.l - 2, dm + 4 + a.v) && ', '', 'K10,K14'],
   // Fassung 2: stehengelassen auf der Spur = stehender Wagen im Verkehr
   ['M64 nie auf die Spur gesetzt', 'autoklau.js', 'if (w.ruhe >= R.geist_s * R.sp_runden) this.geist_setzen(w);', '', 'K10'],
   ['M65 stehender Wagen nicht geschützt', 'autoklau.js', 'a.v = 0; a.d = a.gd; a.steht = 0; a.warten = 0; a.haengt = 0;', '', 'K10'],
@@ -86,7 +86,7 @@ module.exports = [
   ['M70 Bordsteinplatz unter dem Wagen nicht gesperrt', 'autoklau.js', 'for (const w of this.wagen) if (w !== jetzt_drin && !w.geist) for (const p of this.nahePlaetze(w.x, w.y)) if (Math.hypot(w.x - p.x, w.y - p.y) < R.sperre_m) this.sperre_platz(p.id, w);', '', 'K10'],
   ['M71 Wahl: der nächste Wagen sperrt (Taxi vor dem geparkten)', 'autoklau.js', "if (!this.klaubar(a)) { if (!sonst || d < sonst.d) sonst = { d, grund: 'nicht_klaubar' }; continue; }", "if (!this.klaubar(a)) return this.nein('nicht_klaubar');", 'K4'],
   ['M72 Abbruch, wenn der Platz belegt wird, fehlt', 'autoklau.js', " || (G.art === 'park' && V.belegt.get(G.p.id) !== 'fest')", '', 'K2'],
-  ['M73 Zustand fehlt in der Prüfsumme', 'autoklau.js', 'const z = [this.wagen.length, this.vorgang ? this.vorgang.bis : -1, this.alarme.length, this.sperre.size];', 'const z = [];', 'K12'],
+  ['M73 Zustand fehlt in der Prüfsumme', 'autoklau.js', ['const z = [this.wagen.length, this.vorgang ? this.vorgang.bis : -1, this.alarme.length, this.sperre.size];', 'for (const w of this.wagen) z.push(w.x, w.y, w.anzeige_t === null ? -1 : w.anzeige_t, w.gesucht ? 1 : 0, w.geist ? 1 : 0, w.erkannt === -Infinity ? -1 : w.erkannt);'], ['const z = [];', ''], 'K12'],
   ['M74 Zustand auch ohne Wagen', 'autoklau.js', 'if (!this.wagen.length && !this.vorgang && !this.alarme.length) return [];', '', 'K12'],
   ['M75 Anzeige mit Math.random', 'autoklau.js', 'this.zufall.zahl() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])', 'Math.random() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])', 'K12'],
   ['M76 Fahrgast nicht gesperrt (gesamt.js)', 'gesamt.js', "(T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast'", "false ? 'fahrgast'", 'K13'],

@@ -338,6 +338,14 @@ if (will('K8')) {
   // Raub: vor der Meldung des Fahrers nicht gesucht (Streife 35 m: sieht den Raub nicht, 30 m, erkennt aber bis 40 m) (Befund 15, k-9)
   { const T = welt({ saat: 146, leute: 0 }), sp = T.W.spieler; T.W.schritt(); const a = stehender(T, sp.x, sp.y, 0.3); nebenA(T, a, 1.0); const k = T.V.koerper(a); const E = einheitBei(T, k.x, k.y, 35);
     T.AK.versuche(); lauf(T, SOLL.raus_s + 0.2); if (T.auto) { sp.x = T.auto.x; sp.y = T.auto.y; } lauf(T, 3); if (!E) f.push('keine Stelle 35 m'); else if (fa(T).stufe) f.push('Raub-Wagen vor der Meldung erkannt (Stufe ' + fa(T).stufe + ')'); else t.push('Raub-Wagen vor der Meldung: nicht gesucht'); }
+  // hinter einer Wand: an der Karte gibt es bis 38 m vom Bordstein keine Stelle des Spurnetzes mit Wand dazwischen (an 8 Wagen gesucht, Fassung 1) – also eine Wand im Prüfnetz-Sinn (LB1):
+  // die Sichtprüfung von Polizei I (P.frei) meldet für diese Einheit „Wand“, sonst bleibt alles wie an der Karte
+  { const { T, w } = nachAnzeige(130, 300); T.W.uhr.tempo = 30; const E = einheitBei(T, w.x, w.y, 25); if (!E) f.push('keine Stelle 25 m (Wand)'); else {
+    const fr0 = T.P.frei.bind(T.P), q = E.q; T.P.frei = (ax, ay, bx, by) => (Math.hypot(ax - q.x, ay - q.y) < 1 || Math.hypot(bx - q.x, by - q.y) < 1) ? false : fr0(ax, ay, bx, by);
+    lauf(T, 1.5); if (fa(T).stufe) f.push('hinter der Wand (' + E.d.toFixed(1) + ' m) erkannt'); else t.push(E.d.toFixed(1) + ' m hinter einer Wand (Prüfnetz) → Stufe 0');
+    T.P.frei = fr0; lauf(T, 1.5); if (!fa(T).stufe) f.push('ohne die Wand an derselben Stelle nicht erkannt'); } }
+  // in Gewahrsam (Polizei II) sieht ihn keiner – die Sicht von Polizei I ist dann ohnehin aus; gezählt an auto_erkannt
+  { const { T, w } = nachAnzeige(140, 300); T.W.uhr.tempo = 30; const E = einheitBei(T, w.x, w.y, 25); const r0 = T.W.runde; T.Q.gewahrsam = { ort: { x: w.x, y: w.y } }; lauf(T, 1.5); if (!E) f.push('keine Stelle 25 m (Gewahrsam)'); else if (erk(T, r0)) f.push('in Gewahrsam erkannt'); else t.push('in Gewahrsam: nicht erkannt'); }
   if (!erkannt) f.push('Fall leer: nie erkannt');
   pruef(P_('K8'), !f.length, f.length ? f : t);
 }
@@ -413,7 +421,8 @@ if (will('K10')) {
     const T = welt({ saat, leute: 0, dichte: 0 }), V = T.V; T.W.schritt(); const a = stehender(T, T.W.spieler.x, T.W.spieler.y, 0.3); nebenA(T, a, 1.0); const seg = a.seg, dW = a.d;
     T.AK.versuche(); lauf(T, SOLL.raus_s + 0.2); const w = T.auto; if (!w) { f.push('saat ' + saat + ': kein Wagen'); continue; } T.auto = null; T.W.spieler.x += 30; T.W.spieler.y += 30;
     const li = saat === 125 ? 1 : -1; w.x += -Math.sin(w.a) * li * 1.6; w.y += Math.cos(w.a) * li * 1.6; lauf(T, 0.1);
-    lauf(T, SOLL.geist_s + 0.5); if (V.autos.some(x => x.typ === 'stehengelassen')) f.push('saat ' + saat + ': 1,6 m neben der Spur trotzdem auf die Spur gesetzt');
+    lauf(T, SOLL.geist_s + 0.5); { const s0 = { x: T.W.spieler.x, y: T.W.spieler.y, blick: T.W.spieler.blick }; T.W.spieler.x = w.x + 200; T.W.spieler.y = w.y; T.W.spieler.blick = 0; lauf(T, 1.5); Object.assign(T.W.spieler, s0); }
+    if (V.autos.some(x => x.typ === 'stehengelassen')) f.push('saat ' + saat + ': 1,6 m neben der Spur trotzdem auf die Spur gesetzt');
     if (V.platzFrei(seg, dW, 0, 4.4)) f.push('saat ' + saat + ': platzFrei auf dem stehengelassenen Wagen'); if (!V.platzFrei(seg, Math.max(0, dW - 40), 0, 4.4) && dW > 45) f.push('saat ' + saat + ': platzFrei 40 m davor nicht frei');
     const Y = V.neu(seg, 0, { v: 8, klasse: 'normal' }); Y.weg = []; let ueber = 0;
     lauf(T, 30, () => { if (!V.autos.includes(Y)) return false; Y.warten = 0; Y.steht = 0; if (ueberlappt(rV(V, Y), rW(w))) ueber++; });
@@ -424,6 +433,16 @@ if (will('K10')) {
     if (!w) f.push('(f) kein Wagen'); else { T.auto = null; w.x += -Math.sin(w.a) * 0.8; w.y += Math.cos(w.a) * 0.8; const sp = T.W.spieler; sp.x = w.x + Math.cos(w.a) * 20; sp.y = w.y + Math.sin(w.a) * 20; lauf(T, 3);
       if (V.autos.some(x => x.typ === 'stehengelassen')) f.push('(f) im Blick 0,8 m auf die Spur gesprungen'); sp.x = w.x + 200; sp.y = w.y; sp.blick = 0; lauf(T, 2);
       if (!V.autos.some(x => x.typ === 'stehengelassen')) f.push('(f) außer Sicht nicht auf die Spur gesetzt'); else t.push('0,8 m daneben: im Blick bleibt er, außer Sicht auf die Spur'); } }
+  // (g) Spurwechsel: ein Wagen auf Spur 1, dessen nächster Bogen aus Spur 0 geht, wechselt nicht neben ein Hindernis (hier der Spieler zu Fuß auf Spur 0, wie im Motor) – verkehr.js hindernisAuf
+  { const T = welt({ saat: 131, leute: 0, dichte: 0 }), V = T.V; T.motor = true; T.W.schritt(); let r = null, b = null;
+    for (const R of NETZ.richtungen) { if (R.spuren.length !== 2) continue; const S0 = V.seg.get('S' + R.id + '_0'), S1 = V.seg.get('S' + R.id + '_1'); if (!S0 || !S1 || S0.L.l < 90 || S0.autos.length || S1.autos.length) continue;
+      const bb = NETZ.boegen.find(x => x.von[0] === R.id && x.von[1] === 0); if (bb && !NETZ.boegen.some(x => x.von[0] === R.id && x.von[1] === 1 && x.nach[0] === bb.nach[0])) { r = R.id; b = bb; break; } }
+    if (r === null) f.push('(g) keine zweispurige Richtung mit Bogen nur aus Spur 0'); else {
+      const S0 = V.seg.get('S' + r + '_0'), S1 = V.seg.get('S' + r + '_1'), sp = T.W.spieler, q = V3.lage(S0.L, 50); sp.x = q.x; sp.y = q.y; sp.blick = 0;
+      // Y steht mit der Mitte neben dem Spieler
+      const Y = V.neu(S1.id, (50 + 2.2) * S1.L.l / S0.L.l, { v: 2, klasse: 'normal' }); Y.weg = [b.id]; let neben = 0, gewechselt = 0;
+      lauf(T, 6, () => { if (!V.autos.includes(Y)) return false; if (Y.seg === S0.id) { gewechselt++; if (Math.abs(Y.d - Y.l / 2 - 50) < Y.l / 2 + 0.5) neben++; } });
+      if (neben) f.push('(g) Spurwechsel auf den Spieler (' + neben + ' Runden neben ihm auf Spur 0)'); else t.push('Spurwechsel nicht neben das Hindernis' + (gewechselt ? ' (wechselt davor oder dahinter)' : ' (wartet)')); } }
   // (e) auf einem freien Bordsteinplatz stehengelassen: der Platz ist gesperrt (keiner parkt hinein), 5 m weiter frei (zweiter Prüfer, Befund 8)
   { const T = welt({ saat: 129, leute: 0, dichte: 0 }), V = T.V, sp = T.W.spieler; T.W.schritt(); const p0 = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p0, 1.0); T.AK.versuche(); lauf(T, SOLL.aufbruch_s + 0.2); const w = T.auto;
     const q = NETZ.parken.filter(x => !V.belegt.has(x.id) && Math.hypot(x.x - sp.x, x.y - sp.y) < 300).sort((a, b) => Math.hypot(a.x - sp.x, a.y - sp.y) - Math.hypot(b.x - sp.x, b.y - sp.y) || (a.id < b.id ? -1 : 1))[0];
@@ -488,7 +507,10 @@ if (will('K12')) {
   }
   // mit Diebstahl: zwei Läufe gleich (Zufallsstrang, nicht Math.random – der Kern ist in der Prüfsumme; Befund 10)
   { const s2 = () => { const T = welt({ saat: 143, leute: 0 }), sp = T.W.spieler; T.W.schritt(); const p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); T.AK.versuche(); lauf(T, 5); return [T.W.pruefsumme(), T.AK.wagen.length]; };
-    const a = s2(), b = s2(); if (a[0] !== b[0]) f.push('mit Diebstahl: zwei Läufe ungleich'); if (!a[1]) f.push('Fall leer: nichts geklaut'); else t.push('mit Diebstahl: ' + a[0] + ' = ' + b[0]); }
+    const a = s2(), b = s2(); if (a[0] !== b[0]) f.push('mit Diebstahl: zwei Läufe ungleich');
+    // der Kern ist in der Prüfsumme: ändert sich nur seine Anzeigezeit, ändert sich die Summe (Seite = Node im Ladetest vergleicht so auch den Kern)
+    { const T = welt({ saat: 143, leute: 0 }), sp = T.W.spieler; T.W.schritt(); const p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); T.AK.versuche(); lauf(T, 5); const w = T.AK.wagen[0], s1 = T.W.pruefsumme();
+      if (w) { const alt = w.anzeige_t; w.anzeige_t = (alt ?? 0) + 60; const s3 = T.W.pruefsumme(); w.anzeige_t = alt; if (s3 === s1) f.push('Zustand des Kerns nicht in der Prüfsumme'); } } if (!a[1]) f.push('Fall leer: nichts geklaut'); else t.push('mit Diebstahl: ' + a[0] + ' = ' + b[0]); }
   pruef(P_('K12'), !f.length, f.length ? f : t);
 }
 
