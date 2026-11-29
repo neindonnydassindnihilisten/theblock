@@ -28441,6 +28441,21 @@
      "regel": "Zweiter Prüfer als eigener Agent nach Kern und Probe; 16 Befunde als Fehler behandelt (Fassung 2)."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0943-ausbau-a",
+   "zeit": "2026-11-29 09:43",
+   "eingetragen": "29.11.2026, 09:43",
+   "system": "spielstand",
+   "wortlaut": "Automatischer Ausbau-Lauf 14 der Spur A „Geld und Aufstieg“, Paket A11 „Speichern und Laden“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Technik: Speichern und Laden“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Verbindungsplan, Bauzettel docs/plan/bauzettel-spielstand-ab.md, Prüfung zuerst, Rechenkern src/k3/spielstand.js, Node-Test, Probe-Spieldatei der Spur mit Sprungpunkt, zweiter Prüfer. A7 wartet (Spur B: B1–B9 fertig, ihr Lauf 10 läuft noch, Herzschlag 29.11., 09:22).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A11 „Speichern und Laden“, Teil a: Spieler und Besitz (verbindungen.md Grundsatz 9); Stadt-Zahlen als Teil b. Aussehen (abgerissene Seite), Texte: nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

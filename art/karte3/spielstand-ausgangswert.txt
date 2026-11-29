@@ -1,0 +1,8 @@
+Ausgangswert: src/k3/spielstand.js fehlt (Cannot find module '/home/claude/theblock/src/k3/spielstand.js')
+  ✗ SP1 Hin und zurück – fehlt
+  ✗ SP2 Speichern nur, wo es geht – fehlt
+  ✗ SP3 Uhr – fehlt
+  ✗ SP4 Laden prüft – fehlt
+  ✗ SP5 Weiter nach dem Laden – fehlt
+  ✗ SP6 JSON und Geld – fehlt
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt
