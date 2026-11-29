@@ -29125,36 +29125,148 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "A12b-Reste: Fälle und Gegenproben für X1, X7/X8, X10 (Aufstieg R10 f), X17 (Betriebe B11), Befund 9 (Spielstand SP4)",
-     "status": "teilweise",
+     "text": "A12b X1, X7, X8, X10: Fälle in k3-aufstieg R10 (f), je Mutation einzeln rot",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "test/k3-aufstieg-mutationen.cjs",
        "enthaelt": [
-        "R10 X1 Fenster schließt die Kante ein"
+        "R10 X1 Fenster schließt die Kante ein",
+        "R10 X10 geschafft meldet den vollen Wert"
        ]
       }
-     ],
-     "fehlt": "volle Gegenproben-Läufe"
+     ]
     },
     {
      "nr": 2,
-     "text": "A5c Verteilung der Immobilien auf den Spieldaten, Prüfungen, Gegenproben, Ladetest, zweiter Prüfer",
+     "text": "A12b X17: stiller Alarm auch ohne Beute (k3-betriebe B11), Gegenproben Betriebe ganz",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/betriebe-gegenproben-lauf17-rest.txt",
+       "enthaelt": [
+        "85 von 85 erkannt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "A12b Befund 9: Spielstand prüft Arten und Fenster gegen die Quellen; Gegenproben Spielstand ganz",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielstand-gegenproben-lauf17.txt",
+       "enthaelt": [
+        "Gegenproben 113 von 113"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Durchlauf aller Prüfungen der Spur nach A12b; seit A12b rote Prüfungen (Spielstand SP4, Labor) berichtigt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA30 (Lauf 17"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/labor-gegenproben-lauf17.txt",
+       "enthaelt": [
+        "Gegenproben 59 von 59"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "A5c Spieldaten nach Regeln (Fassung 3), Prüfung 6/6, Gegenproben der Prüfung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-verteilung-nachher.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-verteilung-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 27 von 27"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "A5c zweiter Prüfer eingearbeitet (Bauzettel Abschnitt 5)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-immobilien-verteilung-ab.md",
+       "enthaelt": [
+        "## 5. Zweiter Prüfer (Lauf 17"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "A5c Datenleser neu geprüft (Mietshaus, Immobilien Gegenproben), Probe mit Sprungpunkt, Ladetest, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/mietshaus-gegenproben-lauf17.txt",
+       "enthaelt": [
+        "Gegenproben 33 von 33"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A5c – Wohnung in wohlhabendem Haus"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf17.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "A12 Geld-Leiter nach A5c neu gemessen",
      "status": "teilweise",
      "pruefung": [
       {
        "art": "datei",
-       "datei": "art/karte3/immobilien-verteilung-ausgangswert.txt",
+       "datei": "art/karte3/geldleiter-lauf17-voll.txt",
        "enthaelt": [
-        "ERGEBNIS: 0 von 5 Prüfungen"
+        "ERGEBNIS: 3 von 5 Prüfungen"
        ]
       }
      ],
-     "fehlt": "noch nicht umgestellt"
+     "fehlt": "GL3 Leiter und GL4 Amortisation rot – Entscheidung des Projektinhabers (kurzstand-a.md Abschnitt 8)"
     },
     {
-     "nr": 3,
+     "nr": 9,
      "text": "A7 Jobs am Steuer nach dem Hereinholen von claude/ausbau-verkehr",
      "status": "teilweise",
      "pruefung": [
@@ -29162,11 +29274,11 @@
        "art": "datei",
        "datei": "docs/plan/kurzstand-a.md",
        "enthaelt": [
-        "A7"
+        "A7 Jobs am Steuer"
        ]
       }
      ],
-     "fehlt": "noch nicht angefangen"
+     "fehlt": "Spur B lief während Lauf 17 (Sperre „läuft“); Probe-Zusammenführen mit Konflikten"
     }
    ],
    "vorab": {
@@ -29189,9 +29301,21 @@
     "docs/plan/kurzstand-a.md": {
      "zitat": "A5c Verteilung der Immobilien",
      "regel": "Fassung 15 ganz gelesen: nächstes Paket A12b-Reste, A5c, A7."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Erst belegen, dann hingehen:** Wer einen Platz will, belegt ihn vorher. Bei Gleichstand gewinnt die kleinere Nummer.",
+     "regel": "Abschnitt 2 gelesen (Lauf 17): Wahl der Immobilien fest ohne Zufall, bei Gleichstand nach Kennung; Gespeichert wird wenig (Besitz) – Spielstand Fassung 2 nach neuer Verteilung."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Schicht wirkt: Kaufpreis 0,5- bis 2,6-fach, Miete 0,68- bis 2,2-fach (arm bringt im Verhältnis mehr), Wiederverkauf 50 bis 80 %.",
+     "regel": "Abschnitt 11 (Zeile 126) und die Tabelle KLASSE in daten/erfahrung-altes-spiel.json gelesen: 2,6 gehört zur vierten Klasse „reich“ – A5c nimmt 0,5 / 0,85 / 2,05 (Befund 1 des zweiten Prüfers)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer A5c als eigener Agent nach der Vorlage; 18 Befunde als Fehler behandelt (behoben oder als Wahl/Frage, Bauzettel A5c Abschnitt 5)."
     }
    },
-   "fehlt": "siehe Anforderungen"
+   "fehlt": "A12 GL3/GL4 (Entscheidung), A7 (Spur B, Konflikte)"
   }
  ]
 }

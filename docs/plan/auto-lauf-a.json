@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:08:44+01:00",
- "herzschlag": "2026-11-29T23:36:37+01:00",
+ "herzschlag": "2026-11-29T23:54:00+01:00",
  "auftrag": "2026-11-29-0943-ausbau-a",
- "paket": "A5c (Gegenproben), A12b-Reste (Gegenproben Spielstand, Labor)",
+ "paket": "A7 (wartet auf Spur B)",
  "erledigt": [
   "A1",
   "A2",
@@ -18,9 +18,11 @@
   "A10a",
   "A10b",
   "A11a",
-  "A11b"
+  "A11b",
+  "A12b",
+  "A5c"
  ],
  "notiz": "Lauf 17 (Opus 5.5, 29.11., 2026-11-29T21:08:44+01:00 –): neue Regel des Projektinhabers 29.11., 20:09 – kein Stopp 21:30, bis die Liste fertig ist (A12/A12b, A5c, A7), längstens 30.11., 11:30. Lauf 16 (Opus 5.5, 29.11., 2026-11-29T19:48:35+01:00 – 2026-11-29T21:03:32+01:00): übernommen nach Limit, Wunsch des Projektinhabers 19:29. Stand von Lauf 15 neu gemessen; A12b: zweiter Prüfer eingearbeitet, Gegenproben Aufstieg 75/75, Mietshaus 33/33, Telefon 126/126, Immobilien 49/50, Betriebe 40/84 gelaufen (Rest offen), Ladetest ok, Probe mit Sprungpunkt A12b, Hauptspieldatei byte-gleich. A12 Geld-Leiter Fassung 3: 3/5 (GL3/GL4 rot, Entscheidung nötig). A5c angefangen (Prüfung 0/5 an den Spieldaten, Fassung 2 daneben 5/5). Kein fire_trigger (nach 21:00). Stand: docs/plan/kurzstand-a.md Fassung 15 mit Schlussstand. Lauf 14 (Opus 5.5, 29.11., 2026-11-29T09:43:53+01:00 – 2026-11-29T12:34:14+01:00): A11a Speichern und Laden (Spieler und Besitz) fertig (spielstand.js Fassung 2 nach zweitem Prüfer, Prüfung 6/6, Gegenproben 101/110 voll – 8 nach Nachlauf rot, 1 gleichwertig gestrichen, Ladetest mit Neuladen ok, k3-gesamt 11/12 nur G4, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 13. Nächster Lauf: A7, wenn Spur B frei, sonst A11b Stadt-Zahlen. Lauf 13 (Opus 5.5, 29.11., 2026-11-29T07:59:00+01:00 – 2026-11-29T09:42:51+01:00): A10b Ware nehmen fertig (rausch.js Fassung 2 nach zweitem Prüfer, Prüfung 7/7, Gegenproben 106/108 voll – 2 gleichwertig gestrichen, Gesamtwelt 4/4 (8/8), k3-gesamt 11/12 nur G4, Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 12. Nächster Lauf: A7, wenn Spur B frei (B1–B9 fertig), sonst A11. Lauf 12 (Opus 5.5, 29.11., 2026-11-29T06:02:45+01:00 – 2026-11-29T07:45:54+01:00): A10a Rauchen, Entzug, Nüchternheit fertig (sucht.js Fassung 2 nach zweitem Prüfer, Prüfung 7/7, Gegenproben 82/82, Gesamtwelt 4/4 (8/8), wirtschaft.js + spieler_kauft (k3-wirtschaft 17/17, 53/53), k3-gesamt 11/12 nur G4, Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 11. Nächster Lauf: A7, wenn Spur B frei, sonst A10b Ware nehmen. Lauf 11 (Opus 5.5, 29.11., 2026-11-29T04:49:01+01:00 – 2026-11-29T06:01:44+01:00): A9 Telefon-Aufträge fertig (telefon.js Fassung 2 nach zweitem Prüfer, Prüfung 8/8, Gegenproben 113/113, Gesamtwelt 5/5 (10/10), k3-gesamt 11/12 nur G4, Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 10. Nächster Lauf: A7, wenn Spur B frei, sonst A10. Lauf 10 (Opus 5.5, 29.11., 2026-11-29T01:57:38+01:00 – 2026-11-29T04:28:44+01:00): A8b Flohmarkt fertig (flohmarkt.js Fassung 2 nach zweitem Prüfer, Prüfung 8/8, Gegenproben 107/107, Gesamtwelt 5/5 (9/9), k3-gesamt 11/12 nur G4, Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 9. Nächster Lauf: A7, wenn Spur B frei, sonst A9. Lauf 9 (Opus 5.5, 29.11., 00:04 – 2026-11-29T01:56:36+01:00): A8a Fundsachen fertig (fund.js Fassung 2 nach zweitem Prüfer, Prüfung 9/9, Gegenproben 116/123 voll und 123/123 nach Nachlauf, Gesamtwelt 5/5 (8/8), k3-gesamt 11/12 (nur G4), Ladetest ok, Hauptspieldatei byte-gleich). Stand: docs/plan/kurzstand-a.md Fassung 8. Nächster Lauf: A8b Flohmarkt. Lauf 8 (Opus 5.5, 28.11., 23:08 – 2026-11-29T00:04:09+01:00): A6b fertig (labor.js Fassung 2 nach zweitem Prüfer, Prüfung 7/7, Gegenproben 59/59 mit Nachlauf, Gesamtwelt 6/6 mit 7/7, Ladetest ok, Hauptspieldatei byte-gleich). Quellen-Check „ware“ offen (nicht umgangen). Stand: docs/plan/kurzstand-a.md Fassung 7. Nächster Lauf: A8. Lauf 7 (19:10–19:15): A6b Kern Fassung 1, endete ohne Sperre frei. Lauf 6 (17:52–19:09): A6a fertig.",
  "naechstes_paket": "A12b-Reste (Gegenproben Betriebe ganz, X1, X7/X8, X10, X17, Befund 9), A5c fertig, A7 (Spur B frei seit 20:36) – nach dem Stopp 21:30 nur im Zusammenführ-Lauf",
- "jetzt": "Gegenproben k3-spielstand 113/113 (22:15–23:33). Seit 23:33 Gegenproben k3-mietshaus, dann immobilien, labor (bis ~00:15). Stand 23:36."
+ "jetzt": "A12b und A5c fertig (Gegenproben Spielstand 113/113, Mietshaus 33/33, Immobilien 49/50 wie seit Lauf 5, Labor 59/59, Betriebe 85/85). A12 gemessen, GL3/GL4 Entscheidung offen. Warte auf Spur B (Sperre „läuft“, Herzschlag 23:47) für A7. Stand 23:54."
 }
