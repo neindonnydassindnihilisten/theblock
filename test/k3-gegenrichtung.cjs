@@ -36,7 +36,8 @@ const SOLL = {
   // Starttempo: Tempo der Richtung im Spurnetz (richtungen[].tempo; Wallring 13,89 m/s) – LB29
   tempo: r => N.richtungen[r].tempo,
   // G1: Wallring-Engstellen 12/4,4 m; beide „vor“ m Weg vor ihrer Lage bei der ersten Berührung, Gegenverkehr um o m versetzt (positiv: weiter vorn); 20 s; ohne Regel mindestens 3 Fälle mit Berührung
-  vor: 40, versatz: [-20, -15, -10, -5, 0, 5, 10, 15, 20], g1_s: 20, leer_min: 3,
+  // g1_stellen: am Wallring gibt es 3 Engstellen 12/4,4 m (art/karte3/ausbau-b/b1g-abtastung.txt: R97/R96, R101/R100, R117/R116)
+  vor: 40, versatz: [-20, -15, -10, -5, 0, 5, 10, 15, 20], g1_s: 20, leer_min: 3, g1_stellen: 3,
   // G2: je Engstelle 30 s; beide kommen mindestens 30 m weiter (oder sind aus ihrer Spur heraus)
   g2_s: 30, weiter: 30,
   // G3: der Gegenverkehr je Schritt höchstens 0,05 m/s anders als allein (bis er aus seiner Spur ist); der lange Wagen in den Fällen mit Berührung ohne Regel langsamer (Strecke 0,5 m weniger)
@@ -152,7 +153,7 @@ if (will('G1')) {
   for (const e of E) for (const o of SOLL.versatz) { const w = paar(e, SOLL.vor, SOLL.vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber > 0) leer++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, E.length >= 4 && faelle >= E.length * SOLL.versatz.length * 0.75 && leer >= SOLL.leer_min && ber === 0 && kern === 0, E.length + ' Engstellen am Wallring, ' + faelle + ' Fälle: ' + ber + ' Berührungen (eigene Rechnung), Kern ' + kern + ' · ohne Regel ' + leer + ' Fälle mit Berührung (mindestens ' + SOLL.leer_min + ')' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
+  pruef(P, E.length >= SOLL.g1_stellen && faelle >= E.length * SOLL.versatz.length * 0.75 && leer >= SOLL.leer_min && ber === 0 && kern === 0, E.length + ' Engstellen am Wallring, ' + faelle + ' Fälle: ' + ber + ' Berührungen (eigene Rechnung), Kern ' + kern + ' · ohne Regel ' + leer + ' Fälle mit Berührung (mindestens ' + SOLL.leer_min + ')' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- G2 ----------
 if (will('G2')) {
