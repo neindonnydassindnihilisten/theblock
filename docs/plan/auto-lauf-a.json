@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:43:53+01:00",
- "herzschlag": "2026-11-29T09:53:11+01:00",
+ "herzschlag": "2026-11-29T10:29:24+01:00",
  "auftrag": "2026-11-29-0943-ausbau-a",
- "paket": "A11a Speichern und Laden (angefangen: Kern)",
+ "paket": "A11a Speichern und Laden (angefangen: Probe)",
  "erledigt": [
   "A1",
   "A2",
