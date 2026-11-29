@@ -1,0 +1,153 @@
+From 620dcb602a02c20e86b8e9d661ff0f44132cfe7b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:12:08 +0100
+Subject: [PATCH 1/2] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+ =?UTF-8?q?=203=20=E2=80=93=20Ort=20bis=20100=20m=20(nach=20Langlauf-Messu?=
+ =?UTF-8?q?ng);=20Pr=C3=BCfung=20zuerst=20(Ausgangswert=204=20von=205),=20?=
+ =?UTF-8?q?dann=205=20von=205?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ art/karte3/szenen-ausgangswert-f3.txt | 7 +++++++
+ src/k3/szenen.js                      | 2 +-
+ test/k3-szenen-mutationen.cjs         | 6 +++---
+ test/k3-szenen.cjs                    | 8 ++++----
+ 4 files changed, 15 insertions(+), 8 deletions(-)
+ create mode 100644 art/karte3/szenen-ausgangswert-f3.txt
+
+diff --git a/art/karte3/szenen-ausgangswert-f3.txt b/art/karte3/szenen-ausgangswert-f3.txt
+new file mode 100644
+index 0000000..d8ecc9d
+--- /dev/null
++++ b/art/karte3/szenen-ausgangswert-f3.txt
+@@ -0,0 +1,7 @@
++Ausgangswert Fassung 3 der Prüfung Szenen (Lauf 7, 29.11.2026 20:10): Soll ort_m 100, Kern noch mit 80 m – erwartet rot in Z1
++  ✗ Z1 Takt und Auswahl – erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler 100 ja / 100,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte · FEHLER: Spieler 100 m: nicht gewählt null
++  ✔ Z2 Prügelei – beide stehen 30 s ohne eigene Reaktion, Streit alle 5 s am Ort (6 Ereignisse), Start und Ende; der Ängstlichere flieht vor dem Sieger, der Sieger geht in seine Richtung weiter; Zuschauer reagieren; Gefahr oder Angriff unterbricht; Gehtempo
++  ✔ Z3 Handtaschenraub – nur Kriminelle rauben (a oder b), bei zweien der Jähzornigere, bei Gleichstand die kleinere Nummer; Panik am Opfer mit dem Opfer als Auslöser; beide fliehen voreinander; Takt neu; keine Zeugen, Meldung, Fahndung, Tat des Spielers
++  ✔ Z4 Der Spieler stört, Blase – Faust an a oder b, Schuss an b: Szene endet („gestört“), der andere ist Zeuge deiner Tat; Beteiligter a oder b aus der Blase: Ende, der andere geht weiter; Treffer an einem Zuschauer stört nicht
++  ✔ Z5 Gleichlauf, Zustand, Langlauf – alle Systeme mit Szenen ohne Takt gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf 12 echte Minuten; Kerne unverändert
++ERGEBNIS: 4 von 5 Prüfungen
+diff --git a/src/k3/szenen.js b/src/k3/szenen.js
+index 8e9e219..ad5c226 100644
+--- a/src/k3/szenen.js
++++ b/src/k3/szenen.js
+@@ -10,7 +10,7 @@
+ (function (wurzel) {
+   'use strict';
+   const REGELN = {
+-    takt_s: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3,
++    takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,
+     pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,
+     ereignis: [0, 60]
+   };
+diff --git a/test/k3-szenen-mutationen.cjs b/test/k3-szenen-mutationen.cjs
+index 39f1653..2d24792 100644
+--- a/test/k3-szenen-mutationen.cjs
++++ b/test/k3-szenen-mutationen.cjs
+@@ -1,12 +1,12 @@
+ // THE BLOCK – Gegenproben der Prüfung Szenen am Straßenrand (F65), Fassung 2 (nach dem zweiten Prüfer, dessen 13 grüne Varianten als Zeilen dabei): echte Fehler im Kern src/k3/szenen.js.
+ // Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
+ const K = 'src/k3/szenen.js';
+-const R1 = 'takt_s: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3,', R2 = 'pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,', R3 = 'ereignis: [0, 60]';
++const R1 = 'takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,', R2 = 'pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,', R3 = 'ereignis: [0, 60]';
+ const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
+ module.exports = [
+   z('Z1 Takt 121 s', R1, 'takt_s: 120', 'takt_s: 121'), z('Z1 Takt 119 s', R1, 'takt_s: 120', 'takt_s: 119'),
+   z('Z1 Raub 0,65', R1, 'anteil_raub: 0.5', 'anteil_raub: 0.65'), z('Z1 Raub 0,35', R1, 'anteil_raub: 0.5', 'anteil_raub: 0.35'),
+-  z('Z1 Ort 81 m', R1, 'ort_m: 80', 'ort_m: 81'), z('Z1 Ort 79 m', R1, 'ort_m: 80', 'ort_m: 79'),
++  z('Z1 Ort 101 m', R1, 'ort_m: 100', 'ort_m: 101'), z('Z1 Ort 99 m', R1, 'ort_m: 100', 'ort_m: 99'),
+   z('Z1 Paar 3,1 m', R1, 'paar_m: 3', 'paar_m: 3.1'), z('Z1 Paar 2,9 m', R1, 'paar_m: 3', 'paar_m: 2.9'),
+   z('Z2 Prügelei 31 s', R2, 'dauer_s: 30', 'dauer_s: 31'), z('Z2 Prügelei 29 s', R2, 'dauer_s: 30', 'dauer_s: 29'),
+   z('Z2 Streit alle 6 s', R2, 'streit_s: 5', 'streit_s: 6'), z('Z2 Streit alle 4 s', R2, 'streit_s: 5', 'streit_s: 4'),
+@@ -23,7 +23,7 @@ module.exports = [
+   ['Z1 Reagierende machen mit', K, 'if (!this.darf(m) || this.N.r.has(m.nr)) return false;', 'if (!this.darf(m)) return false;'],
+   ['Z1 auf dem Übergang', K, "const K = this.F.K && this.F.K[m.e]; if (K && K[2] === 'uebergang') return false;", ''],
+   ['Z1 Ort ohne Grenze', K, 'if (Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 && this.frei(m)) L.push([m, q]);', 'if (this.frei(m)) L.push([m, q]);'],
+-  ['Z1 Ort unter 80 m', K, 'Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 &&', 'Math.hypot(q.x - s.x, q.y - s.y) < this.R.ort_m - 1e-9 &&'],
++  ['Z1 Ort unter der Grenze', K, 'Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 &&', 'Math.hypot(q.x - s.x, q.y - s.y) < this.R.ort_m - 1e-9 &&'],
+   ['Z1 Paar unter 3 m', K, 'Math.hypot(qa.x - qb.x, qa.y - qb.y) <= this.R.paar_m + 1e-9', 'Math.hypot(qa.x - qb.x, qa.y - qb.y) < this.R.paar_m - 1e-9'],
+   ['Z1 Paar durch die Wand', K, ' && this.N.frei(qa.x, qa.y, qb.x, qb.y) && this.N.frei(qb.x, qb.y, qa.x, qa.y)) P.push', ') P.push'],
+   ['Z1 immer das erste Paar', K, 'return P.length ? P[Math.min(P.length - 1, Math.floor(this.zufall.zahl() * P.length))] : null;', 'return P.length ? P[0] : null;'],
+diff --git a/test/k3-szenen.cjs b/test/k3-szenen.cjs
+index d290135..f435672 100644
+--- a/test/k3-szenen.cjs
++++ b/test/k3-szenen.cjs
+@@ -15,7 +15,7 @@ const log = MUT ? () => {} : console.log;
+ const PRUEF = ['Z1 Takt und Auswahl', 'Z2 Prügelei', 'Z3 Handtaschenraub', 'Z4 Der Spieler stört, Blase', 'Z5 Gleichlauf, Zustand, Langlauf'];
+ // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
+ const SOLL = {
+-  takt: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
++  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
+   meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60', arten_n: 2000, arten_tol: 0.035,
+   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
+     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
+@@ -90,8 +90,8 @@ versuch(0, () => { (() => {
+     let offen = 0, mx = 0; const e0 = T.ev.length; let i = e0;
+     for (let k = 0; k < rd(3 * SOLL.takt); k++) { T.W.schritt(); for (; i < T.ev.length; i++) { const e = T.ev[i]; if (e.art === 'szene_start') offen++; if (e.art === 'szene_ende') offen--; } mx = Math.max(mx, offen); }
+     const n2 = T.Z.z.pruegeleien + T.Z.z.raube; if (n2 < 3 || n2 > 4) f.push('in 4 Takten ' + n2 + ' Szenen (' + JSON.stringify(T.Z.z) + ')'); if (mx > 1) f.push(mx + ' Szenen zugleich'); })();
+-  // Paar bis 3 m genau, 3,1 m nicht; bis 80 m vom Spieler, 80,5 m nicht
+-  for (const [name, d, sm, soll] of [['Paar 3,0 m', SOLL.paar_m, undefined, true], ['Paar 3,1 m', SOLL.paar_m + 0.1, undefined, false], ['Spieler 80 m', 2, SOLL.ort_m, true], ['Spieler 80,5 m', 2, SOLL.ort_m + 0.5, false]]) (() => {
++  // Paar bis 3 m genau, 3,1 m nicht; bis ort_m (Fassung 3: 100 m) vom Spieler, 0,5 m darüber nicht
++  for (const [name, d, sm, soll] of [['Paar 3,0 m', SOLL.paar_m, undefined, true], ['Paar 3,1 m', SOLL.paar_m + 0.1, undefined, false], ['Spieler ' + SOLL.ort_m + ' m', 2, SOLL.ort_m, true], ['Spieler ' + SOLL.ort_m + ',5 m', 2, SOLL.ort_m + 0.5, false]]) (() => {
+     const T = welt({ regeln: AUS }); const P = paar(T, d, { spieler_m: sm, v: 0 }); schritte(T, 1); const w = T.Z.waehle_paar(); const ok = !!w && new Set(w).has(P.a.nr) && new Set(w).has(P.b.nr);
+     if (Math.abs(dist(T, P.a, P.b) - d) > 1e-6) { f.push(name + ': Fall leer, Paar ' + dist(T, P.a, P.b)); return; }
+     if (sm !== undefined) { const s = sp(T), q = T.F.lage(P.a); if (Math.abs(Math.hypot(q.x - s.x, q.y - s.y) - sm) > 1e-6) { f.push(name + ': Fall leer, Abstand ' + Math.hypot(q.x - s.x, q.y - s.y)); return; } }
+@@ -128,7 +128,7 @@ versuch(0, () => { (() => {
+     const e = T.Z.echt; if (Math.abs(T.Z.naechste - (e + SOLL.takt)) > 1e-9) f.push('Takt nach der Prügelei nicht ab dem Beginn: ' + (T.Z.naechste - e)); })();
+   (() => { const T = welt({}), n = rd(SOLL.takt); schritte(T, n + rd(10)); if (T.Z.z.ohne_paar !== 1) f.push('ohne Paar: ' + T.Z.z.ohne_paar + ' Versuche in 130 s statt 1');
+     if (Math.abs(T.Z.naechste - 2 * SOLL.takt) > 1 / RD + 1e-9) f.push('ohne Paar: nächster Versuch bei ' + T.Z.naechste + ' s statt ' + 2 * SOLL.takt); })();
+-  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler 80 ja / 80,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
++  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler ' + SOLL.ort_m + ' ja / ' + SOLL.ort_m + ',5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
+ })(); });
+ 
+ // ---------- Z2 Prügelei ----------
+-- 
+2.43.0
+
+
+From d9eff3c5eaaf59a09b4619f892be8d6fef988651 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:14:31 +0100
+Subject: [PATCH 2/2] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
+ =?UTF-8?q?glauf=20=E2=80=93=20Fall=20A2=20nachts=20(Raub-Ziel),=20Raub=20?=
+ =?UTF-8?q?mittags=20als=20Frage=20(keine=20Kriminellen=20in=20der=20Beleg?=
+ =?UTF-8?q?ung)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tools/karte3/mess_c_langlauf.cjs | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/tools/karte3/mess_c_langlauf.cjs b/tools/karte3/mess_c_langlauf.cjs
+index e886a16..48bcd64 100644
+--- a/tools/karte3/mess_c_langlauf.cjs
++++ b/tools/karte3/mess_c_langlauf.cjs
+@@ -46,10 +46,17 @@ const t0 = Date.now();
+ (() => { const T = welt({ saat: 7 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120;
+   zeile('A ruhig ' + MIN_A + ' echte min', 'Szenen je Spielstunde', ((z.pruegeleien + z.raube) / h).toFixed(2), '0,7–1,0 (eine je Takt, ohne Paar fällt aus)', (z.pruegeleien + z.raube) / h >= 0.7 && (z.pruegeleien + z.raube) / h <= 1.0001);
+   zeile('A', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
+-  zeile('A', 'Anteil Raub', (z.raube / Math.max(1, z.pruegeleien + z.raube)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, z.pruegeleien + z.raube) >= 0.3 && z.raube / Math.max(1, z.pruegeleien + z.raube) <= 0.7);
++  // Lauf 7: mittags gibt es an der Meile keine Kriminellen in der Belegung (Stichprobe 785 Läufer: 0) – Raub nur mit Kriminellem (Bauzettel Szenen); Ziel daher im Fall A2 (nachts)
++  zeile('A', 'Anteil Raub', (z.raube / Math.max(1, z.pruegeleien + z.raube)).toFixed(2), 'Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2)', null);
+   zeile('A', 'Crew-Angriffe auf den Spieler', T.C.z.angriffe || 0, '0 (Respekt 0)', !(T.C.z.angriffe));
+   zeile('A', 'Fahndungsstufe am Ende', T.P.fahndung.stufe, '0', T.P.fahndung.stufe === 0);
+   zeile('A', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
++// A2 nachts (Lauf 7): wie A um 23 Uhr – Nachtschwärmer, Prostituierte, Kriminelle (Stichprobe 800 Läufer: 129 Kriminelle)
++(() => { const T = welt({ saat: 7, stunde: 23 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120, sz = z.pruegeleien + z.raube;
++  zeile('A2 nachts 23 Uhr ' + MIN_A + ' echte min', 'Szenen je Spielstunde', (sz / h).toFixed(2), '0,7–1,0', sz / h >= 0.7 && sz / h <= 1.0001);
++  zeile('A2', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
++  zeile('A2', 'Anteil Raub', (z.raube / Math.max(1, sz)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, sz) >= 0.3 && z.raube / Math.max(1, sz) <= 0.7);
++  zeile('A2', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
+ // B und C: Crew feindlich (−30) bzw. im Krieg (−60); der Spieler steht 3 echte Minuten im Revier
+ for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5, ort: PFAND }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;
+   const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y) && T.C.revier(q.x, q.y) === 'meile') n++; } nah = Math.max(nah, n); }); const z = T.C.z;
+-- 
+2.43.0
+
