@@ -28266,7 +28266,181 @@
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A10 „Sucht und Nüchternheit“, Teil b: Ware nehmen; erfahrungen.md 10, 13, 19 (Rausch-Fundsachen weg), daten/erfahrung-altes-spiel.json KONSUM/WARE (Verwendung in alt/ nachgelesen, LA17). Namen der Sorten, Wirkungen im Bild, Sprüche: nur Platzhalter.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel Teil A10b mit Verbindungsplan, Regeln, Prüfung, Gebaut und gemessen, Befunden des zweiten Prüfers, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-sucht-ab.md",
+       "enthaelt": [
+        "## 9. Verbindungsplan (A10b)",
+        "## 12. Gebaut und gemessen (A10b",
+        "### Befunde des zweiten Prüfers (A10b",
+        "## Quellen (A10b)",
+        "## Annahmen (A10b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/rausch-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 7 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kern Rausch Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/rausch.js",
+       "enthaelt": [
+        "Fassung 2",
+        "ganz_nuechtern()",
+        "gew_abstand_s: 20 * H",
+        "nimm_heraus(sorte)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Ware: nimm_heraus (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/ware.js",
+       "enthaelt": [
+        "AUSBAU-A Anfang (Paket A10b",
+        "nimm_heraus(sorte) {"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Prüfung und Gegenproben grün (Fassung 2: 106 von 108 im vollen Lauf, die 2 übrigen gleichwertig und gestrichen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/rausch-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 106 von 108"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/rausch-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "gleichwertig",
+        "106 von 106"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/rausch-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Probe der Spur mit Sprungpunkt und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A10b – Ware nehmen: Rausch, Absturz, Gewöhnung",
+        "Ausbau A10b (Probe): Ware nehmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf13.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "## Lauf 13 – Paket A10b Ware nehmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA23"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Tasche der Ware (ware.js w1–w9 = preise.json ware = WARE in erfahrung-altes-spiel.json, gleiche Reihenfolge), WARE buff/crash (Dauer in echten Sekunden, alt/src/62-street.js stepBuffs), Uhr des Fundaments (Tempo 30), Lage der Sucht (sucht.js).",
+    "f2": "Annahmen 1–5 im Bauzettel Teil A10b an Daten und altem Code geprüft (Reihenfolge der Sorten, T.auto = am Steuer, echte Sekunden, kein Drehzeug als Ware, kein Geld).",
+    "f3": "Neues System. Gleiche Ursachen früher: Zeit nur am Schrittende (LA7) → Phasen als reine Funktion der Zeit; Zahl ohne ihren Zusammenhang (LA17, LA21) → Verwendung der alten Zahlen in alt/ nachgelesen; Sperre aus dem Nachbarpaket (LA23, vom zweiten Prüfer).",
+    "f4": "test/k3-rausch.cjs vor dem Kern (Ausgangswert „Kern fehlt“), Mutationen test/k3-rausch-mutationen.cjs, Gesamtwelt test/k3-rausch-gesamt.cjs vor der Verknüpfung (0/4), Ladetest test/k3-ausbau-a-welt.cjs, Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Zettel „Ware nehmen“ in der Probe der Spur (Tasche, Rausch, Absturz, Abhängigkeit, Wirkung, Nüchternheit); Sprungpunkt „Test: A10b – Ware nehmen: Rausch, Absturz, Gewöhnung“ am Hehler.",
+    "f6": "Kleinster Schritt: neuer Kern rausch.js, nimm_heraus in ware.js (markiert), Verknüpfung in gesamt.js (markiert), Block in der Probe der Spur; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, sucht.js."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Technik: Speichern und Laden; alles zusammenführen; Leben, Tod, Krankenhaus; Sucht und Nüchternheit.",
+     "regel": "Sucht und Nüchternheit ist im Umfang; Teil b (Ware nehmen) nach Vorschlag entschieden, jede Wahl kippbar (wahlen-a.md, Lauf 13)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Rausch und Absturz enden nach ihrer Dauer; Abhängigkeit endet nach 21 Tagen ohne die Sorte und wird gelöscht."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Jede mit Art des Nehmens (Line ziehen, Joint, einwerfen, auf die Zunge, vom Blech rauchen, essen), Einheit, Wirkung und **Absturz danach**.",
+     "regel": "Rausch, dann Absturz je Sorte mit den Werten aus WARE; Bildwirkungen und Hände bleiben weg (Motor, Design)."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "wenn man lange nicht raucht bzw. die Drogen die man konsumiert nicht nimmt, gibts Probleme. Man kann aber wenn man will komplett sober werden",
+     "regel": "Gewöhnung bei stark abhängig machenden Sorten mit Verlangen und Entzug; ganz nüchtern = Nichtraucher und 21 Tage ohne Ware."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent nach Kern und Probe; 16 Befunde als Fehler behandelt (Fassung 2)."
+    }
+   }
   }
  ]
 }

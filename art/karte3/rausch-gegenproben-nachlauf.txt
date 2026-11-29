@@ -2,3 +2,8 @@ Nachlauf Lauf 13 (29.11.2026, 08:30): die zwei im vollen Lauf grünen Gegenprobe
   rot R6 nüchtern nach der ersten Sorte (Fall „jüngstes Stück zählt“, R6)
   rot R7 Prüfsumme ohne Abhängigkeit (Fall „jedes Feld einzeln“, R7)
 Gegenproben damit 83 von 83.
+
+Nachlauf Lauf 13, Fassung 2 (29.11.2026, 09:31): voller Lauf 7/7, Gegenproben 106 von 108 (art/karte3/rausch-test.txt). Die 2 grünen sind gleichwertig zum Kern Fassung 2 und gestrichen (kein Fehler):
+  „R5 abhängig ohne Zeit“ – seit() ruft _uhr, das die Abhängigkeit nach 21 Tagen löscht; abhaengig() ist damit dieselbe Funktion.
+  „Prüfer V5 Ruhe ohne Minimum“ (Entzug) – 0,6 ist der kleinste Wert der Ruhe, Zuweisen und Minimum sind gleich; V5 bleibt mit „Ruhe Verlangen überschreibt“ (rot).
+Gegenproben damit 106 von 106.

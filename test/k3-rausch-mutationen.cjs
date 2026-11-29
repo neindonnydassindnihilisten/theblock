@@ -1,5 +1,6 @@
 // THE BLOCK – Gegenproben der Prüfung Ware nehmen A10b (F65): echte Fehler im Kern. Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz].
 // Paket A10b (Ausbau-Lauf 13 der Spur A, 29.11.2026, Auftrag 2026-11-29-0759-ausbau-a; Bauzettel docs/plan/bauzettel-sucht-ab.md Abschnitt 11). Je Regel und je Zahl aus REGELN mindestens eine.
+// Gestrichen nach dem vollen Lauf Fassung 2 (gleichwertig, kein Fehler): „abhängig ohne Zeit“ (seit() räumt die Abhängigkeit nach 21 Tagen schon ab), „Prüfer V5 Ruhe ohne Minimum“ im Entzug (0,6 ist der kleinste Wert).
 // Fassung 2: Gewöhnung je Sorte, Abstand und Fenster, Fahrgast erlaubt; „Prüfer V…“ = die grünen Fehlervarianten des zweiten Prüfers (Lauf 13), jetzt als Gegenproben.
 const K = 'src/k3/rausch.js', WA = 'src/k3/ware.js';
 module.exports = [
@@ -67,9 +68,7 @@ module.exports = [
   ['R5 Ruhe Verlangen 0,8', K, 'ruhe_verlangen: 0.9,', 'ruhe_verlangen: 0.8,'],
   ['R5 Ruhe Entzug 0,7', K, 'ruhe_entzug: 0.6,', 'ruhe_entzug: 0.7,'],
   ['R5 Ruhe im Verlangen fehlt', K, "        else if (L.zustand === 'verlangen') w.ruhe = Math.min(w.ruhe, this.R.ruhe_verlangen);\n", ''],
-  ['R5 abhängig ohne Zeit', K, "abhaengig(sorte) { const s = this.seit(sorte); return !!this.abh[sorte] && s !== null && zustand_nach(sorte, s, this.R) !== 'frei'; }", 'abhaengig(sorte) { return !!this.abh[sorte]; }'],
   ['Prüfer V23 Zustand auch ohne Gewöhnung', K, "    if (!G || s === null || s === undefined) return 'ruhig';", "    if (s === null || s === undefined) return 'ruhig';\n    if (!G) return s >= 12 * H && s < 7 * TAG ? 'verlangen' : 'ruhig';"],
-  ['Prüfer V5 Ruhe ohne Minimum', K, "        if (L.zustand === 'entzug') w.ruhe = Math.min(w.ruhe, this.R.ruhe_entzug);", "        if (L.zustand === 'entzug') w.ruhe = this.R.ruhe_entzug;"],
   ['Prüfer V5 Ruhe Verlangen überschreibt', K, "        else if (L.zustand === 'verlangen') w.ruhe = Math.min(w.ruhe, this.R.ruhe_verlangen);", "        else if (L.zustand === 'verlangen') w.ruhe = this.R.ruhe_verlangen;"],
   ['Prüfer V6 Zähler abhängig fehlt', K, '{ this.abh[sorte] = true; this.z.abhaengig++; }', '{ this.abh[sorte] = true; }'],
   ['Prüfer V13 Zähler genommen fehlt', K, '      this.letzte[sorte] = t; this.z.genommen++;', '      this.letzte[sorte] = t;'],
