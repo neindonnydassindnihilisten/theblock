@@ -227,9 +227,9 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
   // keines unter 7,5 m). Wer dort ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; der Gegenverkehr hat Vorrang, außer der lange Wagen ist schon drin oder
   // kann nicht mehr komfortabel halten (kannHalten). min_l: kürzere Wagen haben keine Zone (0: alle; Infinity schaltet die Regel ab – nur für Prüfungen); zeit_s: Vorausschau höchstens;
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand; halt_b: wer wartet, hält mit dieser Verzögerung 1 m vor der Zone
-  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (kannHalten); kriech_v: wer nachgibt,
+  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (wie halt_b: wer nachgibt, bremst erst ab halt_b – mit 3,5 musste er dann bis 5 m/s², gemessen 29.11., G19); kriech_v: wer nachgibt,
   // rechnet auch damit, dass der andere so langsam durch die Engstelle kriecht (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5, kriech_v: 2.0, anfahr_v: 5.0 };
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 2.5, kriech_v: 2.0, los_n: 15 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -405,7 +405,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
       // AUSBAU-B (B1f): lange Wagen neben der Nachbarspur – der Hintere bremst, so wenig es reicht, damit sich die Kästen am Knick nicht berühren
       { const nb = this.nebenspur(a); if (nb) f.nbBrems = nb; }
       // AUSBAU-B (B1g): Gegenrichtung am Knick – wer über die Mitte ragen würde, wartet, bis der Gegenverkehr durch ist (StVO § 6)
-      { const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }
+      { const gg = this.gegenspur(a, f); if (gg) f.ggBrems = gg; }
       if (this.hindernisse && this.hindernisse.length) { const h = this.hindernis(a, this.hindernisse, 25); if (h < f.gap) { f.gap = h; f.vv = 0; } }
       if (this.fussHindernisse && this.fussHindernisse.length) { const h = this.hindernis(a, this.fussHindernisse, 50); if (h < f.gap) { f.gap = h; f.vv = 0; } }   // Läufer auf dem Übergang (src/k3/fuss.js): 50 m, damit aus 50 km/h ruhig gebremst wird
       // AUSBAU-B (B3a): wer auf der Gegenspur vorbeifährt, ist für den Gegenverkehr ein Hindernis (Nase, Mitte, Heck)
@@ -642,7 +642,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
         if (f.nbBrems) acc = Math.min(acc, -f.nbBrems);   // AUSBAU-B (B1f)
         if (f.ggBrems) acc = Math.min(acc, -f.ggBrems);   // AUSBAU-B (B1g)
         // AUSBAU-B (B1g): Warten wegen der Regel (Regel 8)
-        if (f.ggBrems && a.v < GG.steh_v) a.ggWarte = (a.ggWarte || 0) + dt; else if (a.v >= GG.steh_v) a.ggWarte = 0;
+        // fällt der Grund weg, klingt er ab (wie warten; zweiter Prüfer B1g, Befund 2.6: vorher blieb ein alter Wert stehen, solange der Wagen aus anderem Grund stand)
+        if (f.ggBrems && a.v < GG.steh_v) a.ggWarte = (a.ggWarte || 0) + dt; else if (a.ggWarte) a.ggWarte = Math.max(0, a.ggWarte - 2 * dt);
         if (f.nbBrems && a.v < NB.steh_v) a.nbWarte = (a.nbWarte || 0) + dt; else if (a.v >= NB.steh_v) a.nbWarte = 0;   // AUSBAU-B (B1f): Warten wegen der Regel (Regel 8)
         a.nbAcc = acc;   // AUSBAU-B (B1f): wer neben ihm nachgibt, rechnet mit seinem Bremsen (gemessen 29.11.: bremste der Vordere, musste der Hintere immer stärker nachbremsen)
         a.v = Math.max(0, a.v + acc * dt);
@@ -748,12 +749,6 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
           // der andere: gleich schnell, und bremst er gerade, auch mit dieser Verzögerung bis zum Stand (wird er schneller, gleich schnell – für den Hinteren die sichere Seite).
           // Beides: nur mit Bremsen gerechnet, „überholte“ der Hintere ihn in der Vorausschau und sah nichts (gemessen 29.11., Richtung 148)
           const ax = Math.min(0, x.nbAcc || 0), wegeX = [t_ => x.v * t_].concat(ax < 0 ? [t_ => t_ < x.v / -ax ? x.v * t_ + ax * t_ * t_ / 2 : x.v * x.v / (-2 * ax)] : []);
-          // AUSBAU-B (B1g): steht der andere oder fährt er gerade an, rechnet man auch mit seinem Anfahren (Fahrstil, bis zum Tempo seiner Spur) – wer neben einem stehenden langen Wagen hält,
-          // hält außerhalb dessen Sehne beim Anfahren, und wer schneller von hinten kommt, sieht den anfahrenden langen Wagen (sonst standen beide am Knick so, dass jeder den anderen beim
-          // Anfahren berührt hätte, und erst Regel 8 löste es mit einer Berührung, oder der Schnellere fuhr neben den anfahrenden Sattelzug – gemessen 29.11., G5 saat 301/302).
-          // Für jeden Wagen unter dem Tempo seiner Spur wurde es versucht: dann warteten in saat 302 zwei 181 s aufeinander
-          { const sx = this.seg.get(x.seg), vx0 = sx ? Math.min(sx.v0 * (x.wunsch || 1), x.vmax || 99) : 0, Ax = (STIL[x.fahrstil] || STIL.normal).a;
-            if ((x.v < NB.steh_v || ((x.nbAcc || 0) > 0.05 && x.v < GG.anfahr_v && a.v > x.v)) && x.v < vx0 - 0.1) { const tb = (vx0 - x.v) / Ax; wegeX.push(t_ => t_ < tb ? x.v * t_ + Ax * t_ * t_ / 2 : x.v * tb + Ax * tb * tb / 2 + vx0 * (t_ - tb)); } }
           // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: Verlauf w0 ohne Bremsen der Regel)?
           const trifft = (b) => wegeX.some(wegX => trifft1(b, wegX));
           const trifft1 = (b, wegX) => {
@@ -773,10 +768,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
           // (zweiter Prüfer B1f, Runde 2: sonst warteten zwei für immer aufeinander, gemessen 58 von 337 Fällen; im Bild nimmt Regel 18 sie nicht heraus)
           // gleich lange gewartet heißt: bis warte_gleich_s (mehr als ein Rechenschritt – der eine zählt im Schritt vor dem anderen; sonst gab keiner nach, gemessen 29.11., N14)
           const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
-          // AUSBAU-B (B1g): nicht gegen einen, der wegen der Gegenrichtung wartet – er fährt, sobald sie frei ist (sonst fuhr der Nachbar nach seiner Geduld in den Kasten des
-          // vor dem Knick wartenden Sattelzugs, gemessen 29.11., G5 saat 302: 23 Berührungen derselben Richtung)
-          // AUSBAU-B (B1g): und nicht, wenn der andere schon gegen ihn freigegeben ist – „fährt einer“, nicht beide (gemessen 29.11., G5 saat 301: beide hatten nbFrei füreinander)
-          if (a.v < NB.steh_v && x.v < NB.steh_v && !(x.ggWarte > 0) && !(x.nbFrei && x.nbFrei.has(a.nr)) && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
+          if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
@@ -806,7 +798,10 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     ggLage(a, vor) {
       let sg = a.seg, d = a.d; if (vor && this.nbVor) { const q = this.nbVor.get(a); if (q) { sg = q[0]; d = q[1]; } }
       const s = this.seg.get(sg); if (!s) return null; let sp = s, pos = d;
-      if (s.art !== 'spur') { sp = this.seg.get(s.nach); if (!sp || sp.art !== 'spur') return null; pos = d - s.L.l; }
+      // im Bogen: liegt das Heck noch auf der Spur davor (zweiter Prüfer B1g, Befund 2.5: am Spurende schützte niemand), zu ihr (Lage über ihr Ende hinaus); sonst zur Spur, in die er führt
+      const hv = s.art !== 'spur' && d < a.l && a.her && a.her[0] ? this.seg.get(a.her[0]) : null;
+      if (hv && hv.art === 'spur' && this.gegen.get(hv.r) !== undefined) { sp = hv; pos = hv.L.l + d; }
+      else if (s.art !== 'spur') { sp = this.seg.get(s.nach); if (!sp || sp.art !== 'spur') return null; pos = d - s.L.l; }
       const R = this.N.richtungen[sp.r]; if (!R || R.einspurig) return null; const g = this.gegen.get(sp.r); if (g === undefined) return null;
       return { sid: sp.id, r: sp.r, g, pos, L: sp.L.l };
     }
@@ -823,13 +818,14 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
             for (const q of [-k.hb, k.hb]) { const x = k.x + k.ax[0] * t + k.ay[0] * q, y = k.y + k.ax[1] * t + k.ay[1] * q, e = abstLinie(s.L, x, y); if (GL.some(L => abstLinie(L, x, y) < e)) { ragt = true; break; } } }
           if (ragt) { if (an) an[1] = d; else an = [d, d]; } else if (an) { z.push(an); an = null; }
         }
-        if (an) z.push(an);
+        // reicht die Zone bis ans Spurende, ragt der Kasten noch, bis das Heck aus der Spur ist (zweiter Prüfer B1g, Befund 2.5; dort ist die Nase schon im Bogen)
+        if (an) { if (an[1] >= s.L.l - GG.abtast_m) an[1] = s.L.l + l; z.push(an); }
       }
       M.set(key, z); return z;
     }
     // Verzögerung (m/s²) für a wegen der Gegenrichtung, oder 0
-    gegenspur(a) {
-      const ca = this.ggLage(a); if (!ca) return 0;
+    gegenspur(a, f0) {
+      const ca = this.ggLage(a); if (!ca) { a.ggHalt = false; return 0; }
       const za = this.ggZone(ca.sid, a.l), na = za.find(q => q[1] >= ca.pos) || null, cav = this.ggLage(a, true) || ca;
       // wer drängt (Regel 8, unten), drängt bis aus seiner Zone
       if (!na) a.ggDraengt = false;
@@ -839,23 +835,32 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
       const konst = c => t => c.v * t;
       const anfahren = (c, cl) => { const v0 = vz(c, cl), A = an_(c); if (c.v >= v0 - 0.1) return null; const tb = (v0 - c.v) / A; return t => t < tb ? c.v * t + A * t * t / 2 : c.v * tb + A * tb * tb / 2 + v0 * (t - tb); };
       const bremsen = (v, b) => t => t < v / b ? v * t - b * t * t / 2 : v * v / (2 * b);
-      // schon drin oder kann vor der Zone nicht mehr komfortabel halten (3,5 m/s², kannHalten)
-      const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);
+      // schon drin oder kann vor der Zone nicht mehr komfortabel halten (3,5 m/s², kannHalten; wer schon drin ist, hat einen Weg unter 0 – kannHalten ist dann immer falsch), oder drängt
+      const fest = (c, cl, n) => !!n && (!this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);
       const inZ = (z, p) => z.some(q => p >= q[0] && p <= q[1]);
       const geduld = (STIL[a.fahrstil] || STIL.normal).geduld_s;
       for (const t of G.spuren) {
         const ts = this.seg.get('S' + ca.g + '_' + t.i); if (!ts) continue;
         const X = ts.autos.slice(); for (const j of ts.rein || []) for (const y of this.seg.get('B' + j).autos) X.push(y);
+        // dazu, wer die Gegenspur mit der Nase schon verlassen hat und mit dem Heck noch auf ihr liegt (Befund 2.5)
+        for (const j of ts.raus || []) for (const y of this.seg.get('B' + j).autos) if (y.d < y.l) X.push(y);
+        // und wer auf der Spur davor mit Weg durch einen Bogen in die Gegenspur kommt (zweiter Prüfer B1g, Befund 2.4: sonst sah man ihn erst im Bogen, und wer nachgab,
+        // musste mit 3,75 m/s² halten – gemessen 29.11., G12 Richtung 117); Lage negativ: Meter bis zum Anfang der Gegenspur
+        const vorher = new Map();
+        for (const j of ts.rein || []) { const bs = this.seg.get('B' + j), fb = this.N.boegen[j], fs = this.seg.get('S' + fb.von[0] + '_' + fb.von[1]); if (!fs) continue;
+          for (const y of fs.autos) if (y.weg && y.weg[0] === j) { X.push(y); vorher.set(y, y.d - fs.L.l - bs.L.l); } }
         for (const x of X) {
           if (x === a || x.fort) continue;
-          const cx = this.ggLage(x); if (!cx || cx.sid !== ts.id) continue;
+          const cx = vorher.has(x) ? { sid: ts.id, r: ca.g, g: ca.r, pos: vorher.get(x), L: ts.L.l } : this.ggLage(x); if (!cx || cx.sid !== ts.id) continue;
           const zx = this.ggZone(cx.sid, x.l), nx = zx.find(q => q[1] >= cx.pos) || null; if (!na && !nx) continue;
           // schon aneinander vorbei: das Heck von x liegt (auf die eigene Spur umgerechnet) hinter dem eigenen Heck
           // (freigegeben nach Regel 8, unten: bis dahin)
           const f_ = ca.L / cx.L; if (ca.L - (cx.pos - x.l) * f_ < ca.pos - a.l - 1) { if (a.ggFrei) a.ggFrei.delete(x.nr); continue; }
           if (a.ggFrei && a.ggFrei.has(x.nr)) continue;
           ba = ba || this.bahn(a); const bx = this.bahn(x);
-          const ax = Math.min(0, x.nbAcc || 0), wx = [konst(x)]; if (ax < 0) wx.push(bremsen(x.v, -ax)); if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }
+          // der andere: gleich schnell oder schneller bis zum Tempo seiner Straße (Fassung 1 rechnete auch „weiter bremsend wie jetzt“ – das änderte in keiner Prüfung etwas, Gegenprobe M8,
+          // und ist gestrichen; sein Langsamerwerden deckt das Kriechen beim Nachgeben ab)
+          const wx = [konst(x)]; if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }
           // berühren sich die Kästen (rundum NB.rand_m größer), solange einer von beiden mit der Nase in seiner Zone ist? ta: a ist drin, tx: x ist drin; a einen Schritt voraus (wie B1f)
           const trifft = (wa, wxL = wx) => { const r = { ta: false, tx: false, t: Infinity };
             for (const wA of wa) for (const wX of wxL) {
@@ -870,12 +875,17 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
               if (r.ta && r.tx) break;
             }
             return r; };
-          const w0 = [konst(a)], wan = anfahren(a, ca); if (wan) w0.push(wan);
+          // eigene Verläufe: gleich schnell, anfahren – und weiter bremsend wie jetzt, so wie der andere einen rechnet (sonst sah der Sattelzug, der für die Kurve bremste, keine Berührung,
+          // der anfahrende Gegenverkehr aber schon, und der musste nachgeben – gemessen 29.11., G16)
+          const w0 = [konst(a)], wan = anfahren(a, ca), aa = Math.min(0, a.nbAcc || 0); if (wan) w0.push(wan); if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));
+          // und halten an der Haltelinie vor ihm (Ampel, Vorfahrt: f.halt aus voraus0), wenn sie näher ist als das Ende der Spur + 30 m (sonst fuhr der Sattelzug nach dem Warten los,
+          // bremste dann für die rote Ampel am Spurende und stand länger im Knick, als er gerechnet hatte – der Gegenverkehr musste nachgeben; gemessen 29.11., G16 Richtung 117)
+          if (f0 && f0.halt > 0.5 && f0.halt < ca.L - ca.pos + 30 && a.v > 0.5) w0.push(bremsen(a.v, a.v * a.v / (2 * f0.halt)));
           const r0 = trifft(w0); if (!r0.ta && !r0.tx) continue;
           // wer wartet: ragt nur a (und kann noch halten), wartet a – der Gegenverkehr hat Vorrang; ist x schon drin oder kann nicht mehr halten, wartet a;
           // haben beide eine Zone vor sich und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer – gleich, in wessen Zone
           // sie sich berühren würden (gemessen 29.11., Richtung 117/116: zwei 12-m-Wagen, jeder sah die Berührung nur in seiner Zone, beide warteten)
-          const cxv = this.ggLage(x, true) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
+          const cxv = (vorher.has(x) ? null : this.ggLage(x, true)) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
           let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
           // in einen stehenden Wagen fährt keiner, auch wer drin ist oder drängt (gemessen 29.11., G5 saat 302: der drängende Sattelzug fuhr in den Pkw, der für ihn angehalten hatte)
           if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [() => 0]); gibt = r1.ta || r1.tx; }
@@ -888,14 +898,22 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
           // fährt einer“. Auch wenn der andere aus einem anderen Grund steht (gemessen 29.11., Richtung 802/801: der lange Wagen stand drin an der Linie, weil das Heck des Wartenden
           // in der Kreuzung lag – beide standen für immer)
           const wa = a.ggWarte || 0, wxw = x.ggWarte || 0;
-          if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && (wa > wxw + GG.gleich_s || (Math.abs(wa - wxw) <= GG.gleich_s && a.nr < x.nr))) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
+          // Nicht, wenn a den Stehenden schon im Stehen berühren würde und der nicht wegen dieser Regel wartet: der steht aus eigenem Grund (Schlange, Ampel) und fährt von selbst
+          // (zweiter Prüfer B1g, Fehlervariante C und Befund 2.3: sonst fuhr ein forscher Sattelzug nach 15 s in einen stehenden Wagen)
+          const blockiert = () => { const r1 = trifft(w0, [() => 0]); return r1.ta || r1.tx; };
+          if (a.v < GG.steh_v && x.v < GG.steh_v && !(x.ggFrei && x.ggFrei.has(a.nr)) && wa > geduld && (wa > wxw + GG.gleich_s || (Math.abs(wa - wxw) <= GG.gleich_s && a.nr < x.nr)) && (wxw > 0 || !blockiert())) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
           // wer ragen würde (und noch halten kann), hält vor seiner Zone: er fährt weiter, solange er 1 m vor ihr mit höchstens GG.halt_b stehen kann, sonst bremst er genau dafür.
           // Vorher bremste er so wenig, wie es gegen die Berührung reichte – früh und sanft schon im Bogen davor: dort hielt er die Kreuzung auf (gemessen 29.11., Richtung 609/608),
           // und beim sanften Nachgeben wurde er „fest“, und der Gegenverkehr musste stark bremsen (Richtung 97/96: 6,75 m/s²)
           // Das gilt für jeden, der wartet und eine Zone vor sich hat (auch wer bei zwei langen Wagen nachgibt: sonst wurde er beim sanften Nachgeben selbst „fest“, und der andere
           // musste mit 4,5 m/s² nachgeben – gemessen 29.11., Richtung 116/117)
           let h = 0;
-          if (!aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (bh >= GG.halt_b || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
+          // hat er einmal angefangen zu bremsen, bremst er weiter genau so, bis er steht (sonst ließ er die Bremse los, wenn der Plan unter halt_b fiel, rollte wieder an und musste am
+          // Ende mit 9 m/s² halten – gemessen 29.11., G12 Richtung 148)
+          // ganz langsam (unter 1 m/s) dicht am Haltepunkt: höchstens halt_b, er rollt dann bis 0,2 m weiter in den Abstand von 1 m (sonst stand er am Ende mit einem Ruck von 0,4 m/s auf 0
+          // in einer Zehntelsekunde – gemessen 29.11., G12 Richtung 148; 0,7 m Ausrollen bei jedem Halt brachte ihn in die Zone)
+          if (!aF && na) { const D = na[0] - cav.pos - 1; let bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (a.v < 1 && D < 0.3 && a.ggHalt) bh = Math.min(bh, GG.halt_b);
+            if (bh >= GG.halt_b || a.ggHalt || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
           // ragt nur er selbst, reicht das Halten vor der Zone
           if (r0.ta && !r0.tx && !aF && na) { brems = Math.max(h, brems); continue; }
           // sonst (der andere ist schon drin oder kann nicht mehr halten, oder beide ragen): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
@@ -906,9 +924,16 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
           const hilft = b => { const r = trifft([bremsen(a.v, b)], wxK); return !(r.ta || r.tx); };
           let un = 0, ob = Math.round(NB.brems_max / NB.brems_schritt);
           while (ob - un > 1) { const m = (un + ob) >> 1; if (hilft(m * NB.brems_schritt)) ob = m; else un = m; }
-          brems = Math.max(ob * NB.brems_schritt, h, brems);
+          // und wie beim Halten vor der Zone: erst bremsen, wenn es halt_b braucht (sonst bremste er früh ganz wenig, wurde dabei immer knapper und musste spät stark nachbremsen –
+          // gemessen 29.11., G12: bis 9 m/s²); wer steht oder kriecht, bleibt stehen
+          const bS = ob * NB.brems_schritt;
+          brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);
         }
       }
+      // wer hält, hält bis 0,5 s lang keine Berührung mehr droht (15 Schritte; sonst ließ er für einen Schritt los, rollte an und musste dicht vor der Zone mit 9 m/s² halten –
+      // gemessen 29.11., G12 Richtung 97)
+      if (brems > 0) { a.ggLos = 0; a.ggB = brems; } else if (a.ggHalt && (a.ggLos = (a.ggLos || 0) + 1) < GG.los_n) brems = a.ggB || 0;
+      a.ggHalt = brems > 0;
       return brems;
     }
     // AUSBAU-B Ende
@@ -1223,10 +1248,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     }
     pruefe() { return { im_bild_erzeugt: this.z.im_bild_erzeugt, im_bild_entfernt: this.z.im_bild_entfernt }; }
   }
-  // AUSBAU-B (B1g): Abstand eines Punkts zu einer Linie (linie(): p, s, l), an beiden Enden gerade verlängert (wie das Heck vor dem Anfang einer Spur – sonst lagen die Ecken hinter
-  // dem Ende einer Linie scheinbar näher an der Gegenspur: Zonen an den Enden gerader Spuren, gemessen 29.11.)
-  function abstLinie(L, x, y) { let m = Infinity; const n = L.p.length - 1; for (let i = 1; i <= n; i++) { const a = L.p[i - 1], b = L.p[i], dx = b[0] - a[0], dy = b[1] - a[1]; let t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1);
-    if (i > 1) t = Math.max(0, t); if (i < n) t = Math.min(1, t); m = Math.min(m, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); } return m; }
+  // AUSBAU-B (B1g): Abstand eines Punkts zu einer Linie (linie(): p, s, l). Fassung 1 verlängerte die Enden gerade – das änderte in keiner Prüfung etwas (Gegenprobe M12) und ist gestrichen
+  function abstLinie(L, x, y) { let m = Infinity; for (let i = 1; i < L.p.length; i++) { const a = L.p[i - 1], b = L.p[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); } return m; }
   function abstandStrecke(p, h) { const dx = h.bx - h.x, dy = h.by - h.y, L2 = dx * dx + dy * dy || 1; const t = Math.max(0, Math.min(1, ((p.x - h.x) * dx + (p.y - h.y) * dy) / L2)); return Math.hypot(p.x - h.x - t * dx, p.y - h.y - t * dy); }
   function innen(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 
