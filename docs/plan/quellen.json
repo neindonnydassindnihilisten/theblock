@@ -373,6 +373,18 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-26"
+  },
+  "stadtdesign": {
+   "doc": "docs/plan/bauzettel-versorgung-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/stadtbau-regeln.md",
+    "docs/plan/bauzettel-laeden-karte3.md",
+    "docs/plan/uebergabe-gamedesign.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-D: angelegt 29.11.2026 (Ausbau-Lauf 1 der Spur D Stadtdesign)."
   }
  },
  "eintraege": [

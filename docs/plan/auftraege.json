@@ -26565,6 +26565,20 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-29-1537-stadtdesign",
+   "zeit": "2026-11-29 15:37",
+   "eingetragen": "29.11.2026, 15:55",
+   "system": "stadtdesign",
+   "wortlaut": "Automatischer Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Zweig claude/ausbau-stadt, geplante Aufgabe „THE BLOCK Ausbau D – Stadtdesign“): D1 Bestandsaufnahme der Versorgung (Messwerkzeug tools/karte3/pruef_versorgung.py mit Sollwerten aus Quellen), dann D2 Banken/Automaten/Post, D3 Supermärkte und Läden, D4 Wachen und Telefonzellen, D5 Villen und Stadtbild, D6 weitere Punkte – je Verbindungsplan, Bauzettel, Prüfung zuerst, Generator, Daten, Prüfungen der Kerne, Probe, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+    "zeit": "29.11.2026, 15:29–15:4x"
+   },
+   "deutung": "AUSBAU-D. Ändern nur Generatoren und Daten der Läden, Betriebe, Banken, Automaten, Wachen, Telefonzellen und Schichten der Häuser (laeden.py, pruef_laeden.py, wirtschaft_daten.py, geld_orte.py, polizei_daten.py, polizei2_daten.py und ihre Daten in art/karte3/), markiert AUSBAU-D. Nicht: Straßen, Spurnetz, Gehwegnetz, Grundstücke, Häuserformen, Höhe, Wasser, fahren.js, verkehr.js, welt_motor.html, alt/, Hauptspieldatei (byte-gleich), Kerne anderer Spuren, Immobilien. Neue Ladennamen nur als Platzhalter [Bank 4]. Wahlen in wahlen-d.md, Lehren in lehren-d.md.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }
