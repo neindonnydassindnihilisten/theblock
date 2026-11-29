@@ -1,11 +1,11 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T10:45:57+01:00",
+ "herzschlag": "2026-11-29T10:47:09+01:00",
  "auftrag": "2026-11-27-2107-ausbau-c",
  "paket": "C2 Nahkampf (Fassung 2: Kern und Prüfung 11 von 11; läuft: 226 Gegenproben; offen: Probe neu bauen, Ladetest, Wahlen, Bauzettel Abschnitt 6)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus"
  ],
- "notiz": "Lauf 4: Gegenproben Fassung 2 laufen (/tmp-Log); danach Probe bauen und Ladetest"
+ "notiz": "Lauf 4: Gegenproben Fassung 2 laufen; parallel Bauzettel Abschnitt 6 und Wahlen"
 }

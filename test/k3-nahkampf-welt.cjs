@@ -5,14 +5,14 @@
 // Markt: herantreten (1 m, Blick auf den Läufer – in der Bildschleife der Seite), Faustschlag kostet 8 Punkte; Blick weggedreht: Luftschlag;
 // wer sich wehrt, schlägt in der Seite zurück (Leben der Probe Leben sinkt um 8 je Sekunde), wer flieht, entfernt sich;
 // Baseballschläger: umgestoßen (2 s am Ort), umgehauen (liegt 20 s am Ort, dann Leben 30); Geldbörse aufheben macht Schwarzgeld, Haushalt und Bargeld stimmen;
-// Messer: schwer verletzt, bleibt liegen; Waffen stehen im Inventar von Polizei II (nach dem Tod Faust); gesperrt (Gewahrsam, Auto) kein Schlag;
+// Messer: schwer verletzt, bleibt liegen und ist nach 60 s abgeholt (Fassung 2, 29.11.2026); Waffen stehen im Inventar von Polizei II (nach dem Tod Faust); gesperrt (Gewahrsam, Auto) kein Schlag;
 // jeder Knopf einmal mit seiner Wirkung. Jede Station misst die Wirkung ihrer Handlung und einen Gegenwert; „nicht eingetreten“ ist rot (F80).
 // Alles, was auf Runden genau gemessen wird, läuft in einem Aufruf in der Seite (LC4).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-nahkampf-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 // Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66)
-const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 8, gegner_takt_s: 1, boden_s: 2, ko_s: 20, auf_leben: 30, aufheben_m: 2, takt: { faust: 0.3, baseball: 0.6, messer: 0.2 } };
+const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 8, gegner_takt_s: 1, boden_s: 2, ko_s: 20, auf_leben: 30, aufheben_m: 2, takt: { faust: 0.3, baseball: 0.6, messer: 0.3 }, abholen_s: 60 };
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-c.html');
   const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/nahkampf-probelauf.json'), 'utf8'));
@@ -97,10 +97,11 @@ const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 
           if (k.vor_auf.stand.lage !== 'umgehauen' || k.vor_auf.v !== 0 || Math.abs(k.vor_auf.x - k.t2.x) > 0.01) f.push('Umgehauener liegt nicht am Ort bis kurz vor 20 s');
           if (k.nach_auf.da && (k.nach_auf.stand.lage !== 'steht' || k.nach_auf.stand.leben !== SOLL.auf_leben)) f.push('nach 20 s nicht mit Leben 30 auf: ' + JSON.stringify(k.nach_auf.stand)); }
         // (6) „Zuschlagen, bis er liegt“ mit dem Messer: schwer verletzt, bleibt liegen; der Zettel sagt es
-        const ms = await p.evaluate(SOLL => { const N = window.__nt; N.frisch({ jaehzorn: 0, angst: 100 }); N.knopf('Waffe: Messer'); N.knopf('Zuschlagen, bis er liegt'); const t = N.lage(); __schritt(1 / 30, Math.round(SOLL.ko_s * 30) + 60); return { t, nach: N.lage() }; }, SOLL);
+        const ms = await p.evaluate(SOLL => { const N = window.__nt; N.frisch({ jaehzorn: 0, angst: 100 }); N.knopf('Waffe: Messer'); N.knopf('Zuschlagen, bis er liegt'); const t = N.lage(); __schritt(1 / 30, Math.round(SOLL.ko_s * 30) + 60); const nach = N.lage(); __schritt(1 / 30, Math.round(SOLL.abholen_s * 30) - Math.round(SOLL.ko_s * 30) - 60); return { t, nach, weg: N.lage() }; }, SOLL);
         console.log('Messer:', JSON.stringify({ stand: ms.t.stand, meldung: ms.t.meldung, nach: ms.nach.stand, treffer: ms.t.z.treffer }));
         if (!ms.t.stand || ms.t.stand.lage !== 'schwer' || !/^10 Treffer/.test(ms.t.meldung) || !/schwer verletzt/.test(ms.t.zettel || '')) f.push('Messer bis er liegt: ' + ms.t.meldung + ' · ' + ms.t.zettel);
         if (!ms.nach.stand || ms.nach.stand.lage !== 'schwer' || ms.nach.v !== 0 || Math.abs(ms.nach.x - ms.t.x) > 0.01) f.push('schwer Verletzter steht in der Seite auf');
+        if (ms.weg.da || ms.weg.stand || !(ms.weg.z.abgeholt >= 1)) f.push('schwer Verletzter nach 60 s nicht abgeholt: ' + JSON.stringify({ da: ms.weg.da, stand: ms.weg.stand, abgeholt: ms.weg.z.abgeholt }));
         // (7) Sperren und Inventar der Seite: Gewahrsam und Auto – kein Schlag; Tod – Faust
         const sp = await p.evaluate(() => { const N = window.__nt, X = window.__nahkampf(), R = {}; N.frisch({ jaehzorn: 0, angst: 100 }); const s = window.__sp;
           X.Q.gewahrsam = { seit: 0, stufe: 1, kaution: 1, frei_t: Infinity, ort: { x: s.x, y: s.z }, eingezogen: {} }; N.knopf('Zuschlagen'); R.gew = N.lage(); X.Q.gewahrsam = null;
