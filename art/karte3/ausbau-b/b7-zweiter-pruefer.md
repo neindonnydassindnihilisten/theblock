@@ -25,3 +25,23 @@ Bericht in Kurzform (je Befund verdichtet). Jeder Befund ist ein Fehler; die Beh
 
 Fehlervarianten des Prüfers: K01, K04, K07, K08, K09, K12, K15, K17, K22, K43 grün; K02, K05, K14, K21, K26, K45 rot; K44 gleichwertig.
 Fragen an den Projektinhaber: Werkstatt und Lackierer ein Vorgang? Preis nach Wagenwert? Brand/Explosion (Spur C)?
+
+## Behebung (29.11.2026, 05:55–06:3x, Fassung 2; Bauzettel Abschnitt „Fassung 2“, Wahlen W46 F2, W47 F2, W50)
+1. Prüfung verschärft: S2 je Schwelle (Liste 61 … 0), S4 mit Mindest- und Höchstdauer und laufender B5b-Meldung, S5 fahrendes Wrack außer Sicht bei 100 m, Fahren nach der Unfallaufnahme gemessen; 60 Gegenproben, alle Ziele eindeutig (M35 auf `q.v`). Ergebnis in `b7-test.txt`.
+2. Die 10 grünen Fehlervarianten des Prüfers sind als Gegenproben aufgenommen (M44–M60): Ausschluss getypter Wagen, Wartepflicht nach dem Anfahren, Hörweiten, Schwere, Samstag, Stufen nur fürs eigene Auto, Höchstdauer mit Meldung, Filter `wer`.
+3. Wrack nicht klaubar (`autoklau.js` `klaubar`: `!a.kaputt`), geklauter Wagen übernimmt `zustand` (`fertig`); S3.
+4. Bus, Taxi, Lieferwagen, Straßenbahn, Polizei (`typ`, `einsatz`): kein Schaden, kein Anhalten; S4(e).
+5. Unfallaufnahme mindestens 35 Spielminuten, mit offener B5b-Meldung bis 120; S4(b).
+6. Keine Wartepflicht bei eigenem B6-Wagen; S3.
+7. Schaden am Geist-Wagen landet beim Besitzer-Eintrag (`besitzer`, gesamt.js und Probe); S3.
+8. Unfälle bis 40 m sind ein Unfallort (eine Tat); S7(h).
+9. Sprung > 30 m und Festnahme leeren die Wartepflicht; S7(i), S7(j).
+10. `unfall_v` gelesen (Unfall erst ab 4 m/s); Gegenprobe.
+11. Frage an den Projektinhaber (Werkstatt und Lackierer ein Vorgang?) – im Kurzstand; nicht gebaut, weil Design.
+12. Masse je Modell (Katalog `masse_kg`, ohne Modell 1 300 kg); S1.
+13. Frage (Brand/Explosion, Spur C) – im Kurzstand.
+14. Frage (Preis nach Wagenwert) – im Kurzstand; 750 DM bleibt Quelle preise.json.
+15. Der andere Fahrer meldet die Flucht (`zeuge_will_melden` am Wagen, Weg wie B4-Melder); S7(g).
+16.–18. Texte in welt3.py berichtigt (B4, B5, `_SS`).
+19. Kopf der Prüfung nennt W46–W50.
+Neue Lehren: LB21, LB22.

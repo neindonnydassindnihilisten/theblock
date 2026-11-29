@@ -15,7 +15,7 @@ module.exports = [
   ['M10 kaputt nie gesetzt', 'schaden.js', "if (nach <= 0 && !w.kaputt) { w.kaputt = true; this.melde('auto_kaputt'", "if (false) { w.kaputt = true; this.melde('auto_kaputt'", 'S2'],
   ['M11 Stufe jedes Mal gemeldet', 'schaden.js', "if (vor >= R.beschaedigt && nach < R.beschaedigt) this.melde('auto_beschaedigt'", "if (nach < R.beschaedigt) this.melde('auto_beschaedigt'", 'S2'],
   // Zustand am Wagen
-  ['M12 Zustand am Kern statt am Wagen', 'schaden.js', 'const zustandVon = w => (w && w.zustand !== undefined ? w.zustand : 100);', 'let ZZ = 100; const zustandVon = w => (w && w.zustand !== undefined ? Math.min(w.zustand, ZZ) : ZZ);', 'S3'],
+  ['M12 Zustand am Kern statt am Wagen (ein Wert für alle Wagen)', 'schaden.js', ['const zustandVon = w => (w && w.zustand !== undefined ? w.zustand : 100);', 'w.zustand = nach;'], ['let ZZ = 100; const zustandVon = w => ZZ;', 'w.zustand = nach; ZZ = nach;'], 'S3'],
   // Unfallwagen
   ['M13 Unfallwagen hält nicht', 'schaden.js', 'if (alter < R.bleib_s || (offen && alter < R.bleib_max_s)) { a.wunsch = 0;', 'if (false) { a.wunsch = 0;', 'S4'],
   ['M14 Unfallwagen 5 statt 10 Spielminuten', 'schaden.js', 'bleib_s: 2100, bleib_max_s: 7200,', 'bleib_s: 1200, bleib_max_s: 7200,', 'S4'],

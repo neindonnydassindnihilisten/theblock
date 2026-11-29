@@ -27192,7 +27192,146 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Fortsetzung von 2026-11-29-0349-ausbau-b. Neuer Kern src/k3/schaden.js; verkehr.js, polizei.js, polizei2.js, npc.js, verkehrsleute.js, polizeiwagen.js unverändert, wo es geht (Ereignisse, Haken an der Instanz); gesamt.js und welt3.py nur an markierten Stellen (AUSBAU-B). Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "B7 Bauzettel mit Verbindungsplan, Quellen und Annahmen (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-schaden-ab.md",
+       "enthaelt": [
+        "## 1. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "B7 Prüfung zuerst (Ausgangswert), Kern, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b7-ausgangswert.txt",
+       "enthaelt": [
+        "0 von 12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b7-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 60 von 60 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "B7 sichtbar in der Probe der Spur mit Sprungpunkten und Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b7-welt.txt",
+       "enthaelt": [
+        "B7 WELT: ok",
+        "Gegenprobe (ohne B7): rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "B7 zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b7-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Behebung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Änderung an gesamt.js (markiert) mit Pflichtprüfungen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b7-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "ENDE"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand neu gefasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Fassung 6",
+        "## 8. Nächstes Paket"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: B4-Ereignisse unfall/rempler/angefahren mit Δv (verkehrsleute.js spieler()), Stoß des Motors k.stoss/fz.stoss, 9 Werkstätten aus polizei2-daten.json (9,1–28,0 m neben der nächsten Spur), Öffnungszeiten, B5b-Meldungen unfaelle[].ev, Massen je Modell im Katalog (wagentypen, masse_kg).",
+    "f2": "Annahmen A1–A6 im Bauzettel, je an Code oder Daten geprüft (Lesen und grep, Abstände Werkstatt–Spur gerechnet).",
+    "f3": "Ursache statt Stelle: Zustand am Objekt des Wagens (überlebt Aussteigen, B6-Klau über fertig/klaubar), Haltezeit des Unfallwagens aus der gemessenen Laufzeit des B4-Melders (LB21, LB22).",
+    "f4": "Prüfung test/k3-schaden.cjs vor dem Kern (Ausgangswert 0 von 12), Gegenproben test/k3-schaden-mutationen.cjs (60), Ladetest test/k3-schaden-welt.cjs mit Gegenprobe an der Gamedesign-Probe.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Unfall und Schaden (Bahnhof)“ und „Test: Verkehr B – Werkstatt (Reparatur)“; Kästchen über dem Wagen und Zettel sind Platzhalter; der Projektinhaber sieht es beim Zusammenführen.",
+    "f6": "Kleinster Schritt: neuer Kern, abschaltbar über gesamt.js (M.SC) und welt3.py; autoklau.js nur klaubar/fertig (Spur B); nicht angefasst: Hauptspieldatei (byte-gleich), verkehr.js, fahren.js, npc.js, polizei.js, polizei2.js, verkehrsleute.js, polizeiwagen.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Loswerden: **aus der Sicht und abwarten; Beschreibung ändern (Kleidung, Auto); Lackierer;",
+     "regel": "Lauf 8 und Polizei gelesen: Lackierer bleibt bei Polizei II; Werkstatt repariert nur (Frage: ein Vorgang?)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "kaputt oder versenkt = gegen Anteil des Preises reparieren und holen",
+     "regel": "Abschnitt 3 gelesen: Reparatur anteilig nach Zustand (750 DM × Anteil), Garage/Händler erst B8."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Zeuge ruft an, Streife fährt hin, Verkehr macht Platz, Abschleppen nach Unfall",
+     "regel": "Abschnitt 4 gelesen: Unfallwagen bleibt für die Unfallaufnahme stehen (gekoppelt an B5b), Wrack fort außer Sicht."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "Szenen (Prügelei, Handtaschenraub, Unfall, Deal)",
+     "regel": "Entscheidungen gelesen (nicht ganz): Gaffer und Melder am Unfall kommen aus B4/NPC I, nicht aus B7."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "rücksichtslos fahren 5, rote Ampel 10, Auto klauen 15, jemanden überfahren 18",
+     "regel": "Abschnitt 8 gelesen: Anfahren eines Läufers ist eine Tat (Schwere 2), Fahrerflucht kleiner (Schwere 1)."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "| Industrie und Hafen | 34 | Hafenarbeiter, Werkstatt, Wachmann, Schlachthof |",
+     "regel": "Nur die Zeilen zu Werkstatt gelesen (Suche): Personal der Werkstatt ist nicht Teil von B7 (Platzhalter)."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Autos gehören Leuten.** Etwa 340 der 900 Personen haben ein eigenes Auto",
+     "regel": "Nur die Stellen zu Autos gelesen (Suche): Schaden an fremden Wagen landet am Wagen; Besitzer als Person gibt es noch nicht."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Ganz gelesen: zweiter Prüfer als eigener Agent, 19 Befunde als Fehler behandelt."
+    }
+   }
   }
  ]
 }

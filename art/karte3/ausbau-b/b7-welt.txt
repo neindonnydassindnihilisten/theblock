@@ -7,3 +7,10 @@ B7 WELT: ok
 --- Gegenprobe
 Datei: der-block-karte3-probe-gamedesign.html
 Gegenprobe (ohne B7): rot – richtig: Kern Schaden fehlt · Probe Schaden fehlt · kein System „schaden“ in „folgen“
+--- Alle Ladetests der Spur (LB17), 29.11., 06:19, Probe nach B7 Fassung 2
+  k3-verkehr-b1-welt: B1 WELT: ok
+  k3-wagentypen-welt: B2 WELT: ok
+  k3-dynamik-welt: B3 WELT: ok
+  k3-verkehrsleute-welt: B4 WELT: ok
+  k3-polizeiwagen-welt: B5 WELT: ok
+  k3-autoklau-welt: B6 WELT: ok

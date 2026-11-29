@@ -163,8 +163,8 @@ if (will('S2')) {
 if (will('S3')) {
   const f = [], t = [];
   const T = welt({ saat: 221, leute: 0, dichte: 0 }); T.W.schritt(); const w1 = neuesAuto('A'), w2 = neuesAuto('B'); T.auto = w1; T.SC.stoss(10); lauf(T, 0.2); const z1 = zu(w1);
-  T.auto = null; lauf(T, 0.5); T.auto = w2; lauf(T, 0.5); if (zu(w2) !== 100) f.push('anderer Wagen beginnt bei ' + zu(w2) + ' %'); T.SC.stoss(5); lauf(T, 0.2);
-  T.auto = w1; lauf(T, 0.5); if (zu(w1) !== z1) f.push('erster Wagen nach dem Wechsel ' + zu(w1) + ' % statt ' + z1); if (zu(w2) >= 100) f.push('zweiter Wagen ohne Schaden');
+  T.auto = null; lauf(T, 0.5); T.auto = w2; lauf(T, 0.5); if (zu(w2) !== 100 || T.SC.zustand_von(w2) !== 100) f.push('anderer Wagen beginnt bei ' + T.SC.zustand_von(w2) + ' %'); T.SC.stoss(5); lauf(T, 0.2);
+  T.auto = w1; lauf(T, 0.5); if (zu(w1) !== z1) f.push('erster Wagen nach dem Wechsel ' + zu(w1) + ' % statt ' + z1); if (zu(w2) >= 100) f.push('zweiter Wagen ohne Schaden'); else if (Math.abs(zu(w2) - (100 - SOLL.k * 25)) > 0.01) f.push('zweiter Wagen ' + zu(w2).toFixed(2) + ' % nach 5 m/s (soll ' + (100 - SOLL.k * 25).toFixed(2) + ': Zustand je Wagen)');
   // ein geklauter Wagen (B6) beginnt bei 100 %
   T.auto = null; const sp = T.W.spieler, p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); T.AK.versuche(); lauf(T, 3.2); if (!T.auto) f.push('Fall leer: nichts geklaut'); else if (zu(T.auto) !== 100) f.push('geklauter Wagen beginnt bei ' + zu(T.auto) + ' %');
   t.push('Wagen A ' + z1.toFixed(1) + ' % bleibt, B eigener Zustand, geklauter Wagen 100 %');
@@ -280,10 +280,16 @@ if (will('S7')) {
   if (e && e.E && fa(e.T).stufe) { const T = e.T, n = T.P.meldungen.filter(m => m.art === 'fahrerflucht' && m.quelle === 'polizei').length; if (!n) f.push('(f) keine Meldung der Streife zur Fahrerflucht'); const pk = fa(T).punkte; if (pk !== 2) f.push('(f) Fahrerflucht gesehen: ' + pk + ' Punkte (soll 2)'); else t.push('Fahrerflucht gesehen: 2 Punkte'); }
   // (g) der Fahrer des getroffenen Wagens ruft an: ohne Zeugen und ohne Streife kommt eine Meldung mit dem Auto (zweiter Prüfer, Befund 15)
   if (a) { const T = a.T; let ok = false; lauf(T, 90, () => { if (fa(T).stufe) { ok = true; return false; } }); const B = fa(T).beschreibung || {}; if (!ok) f.push('(g) Fahrerflucht ohne Zeugen: der Fahrer meldet nicht in 90 s'); else if (B.auto !== T.P.merkmale().auto) f.push('(g) Meldung des Fahrers ohne Auto'); else t.push('Fahrer meldet die Fahrerflucht mit dem Auto'); }
-  // (h) zwei Stöße am selben Ort: eine Fahrerflucht (Befund 8); (i) Sprung 300 m: keine (Befund 9); (j) Festnahme: keine
-  { const T = welt({ saat: 266, leute: 0, dichte: 0 }); T.W.schritt(); const R = rammen(T, 10, 0); if (R && R.e) { const w = R.w, s = R.seg; let pd = R.X.d - R.X.l - 3; lauf(T, 11); w.v = 9; for (let i = 0; i < 60 && !T.ev.filter(x => x.art === 'unfall' && x.d.auto === R.X.nr).slice(1).length; i++) { pd += 9 / RUNDEN; autoAuf(T, s, pd, w); T.W.schritt(); } w.v = 0;
-      const r0 = T.W.runde, k = T.V.koerper(R.X); for (let i = 0; i < 30 * 8; i++) { w.x = k.x - Math.sin(k.a) * (i / 4); w.y = k.y + Math.cos(k.a) * (i / 4); T.W.spieler.x = w.x; T.W.spieler.y = w.y; T.W.schritt(); } lauf(T, 1);
-      const n = ev(T, 'fahrerflucht', r0).length; if (n !== 1) f.push('(h) zwei Stöße an einem Ort: ' + n + ' Fahrerfluchten'); else t.push('zwei Stöße an einem Ort: eine Fahrerflucht'); } }
+  // (h) zwei Unfälle an einem Ort (zwei Wagen, 20 m auseinander, gleich nacheinander): eine Fahrerflucht (Befund 8); (i) Sprung 300 m: keine (Befund 9); (j) Festnahme: keine
+  // derselbe Wagen zweimal geht nicht: B4 meldet je Wagen höchstens alle 10 s (= 5 Spielminuten = flucht_s)
+  { const T = welt({ saat: 266, leute: 0, dichte: 0 }); T.W.schritt(); const R = rammen(T, 10, 0); if (R && R.e) { const w = R.w, s = R.seg, r00 = R.e.r;
+      const X2 = T.V.neu(s.id, R.X.d + 20, { v: 0, klasse: 'normal', wunsch: 0 }); X2.weg = []; let pd = X2.d - X2.l - 3; w.v = 10; autoAuf(T, s, pd, w); T.W.schritt();
+      for (let i = 0; i < 60 && !T.ev.some(x => x.art === 'unfall' && x.d.auto === X2.nr); i++) { pd += 10 / RUNDEN; autoAuf(T, s, pd, w); T.W.schritt(); } w.v = 0; lauf(T, 0.5);
+      const u2 = T.ev.find(x => x.art === 'unfall' && x.d.auto === X2.nr), k = T.V.koerper(X2);
+      for (let i = 0; i < 30 * 8; i++) { w.x = k.x - Math.sin(k.a) * (i / 4); w.y = k.y + Math.cos(k.a) * (i / 4); T.W.spieler.x = w.x; T.W.spieler.y = w.y; T.W.schritt(); } lauf(T, 1);
+      const n = ev(T, 'fahrerflucht', r00).length;
+      // der Fall muss zwei Unfälle enthalten (Regel 4), sonst prüft er die Zusammenlegung nicht
+      if (!u2) f.push('(h) kein zweiter Unfall'); else if (n !== 1) f.push('(h) zwei Unfälle an einem Ort: ' + n + ' Fahrerfluchten'); else t.push('zwei Unfälle an einem Ort (20 m): eine Fahrerflucht'); } else f.push('(h) kein erster Unfall'); }
   { const T = welt({ saat: 267, leute: 0, dichte: 0 }); T.W.schritt(); const R = rammen(T, 10, 0); if (R && R.e) { const r0 = T.W.runde; R.w.x += 300; T.W.spieler.x = R.w.x; T.W.spieler.y = R.w.y; lauf(T, 2); if (ev(T, 'fahrerflucht', r0).length) f.push('(i) Sprung 300 m: Fahrerflucht'); else t.push('Sprung: keine Fahrerflucht'); } }
   { const T = welt({ saat: 268, leute: 0, dichte: 0 }); T.W.schritt(); const R = rammen(T, 10, 0); if (R && R.e) { T.W.ereignisse.melde('festnahme', { x: R.w.x, y: R.w.y, reichweite: 0, dauer: 60, von: 'test', daten: { stufe: 1, eingezogen: { waffen: 0, ware: 0 }, kaution: 0 } }); lauf(T, 0.2);
       const r0 = T.W.runde; for (let i = 0; i < 30 * 8; i++) { R.w.x += 7 / RUNDEN; T.W.spieler.x = R.w.x; T.W.spieler.y = R.w.y; T.W.schritt(); } lauf(T, 1); if (ev(T, 'fahrerflucht', r0).length) f.push('(j) nach der Festnahme: Fahrerflucht'); else t.push('nach der Festnahme: keine Fahrerflucht'); } }
