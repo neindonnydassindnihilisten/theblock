@@ -11,7 +11,8 @@ const lade = n => require(path.join(ROOT, 'src/k3', n + '.js'));
 const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = lade('schuss'), KRM = lade('kampfreaktion'), CRM = lade('crews'), SZ = lade('szenen'), IV = lade('inventar');
 const J = n => JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3', n), 'utf8'));
 const LD0 = J('leben-daten.json'), WD0 = J('waffen-daten.json'), CD0 = J('crews-daten.json'), ID0 = J('inventar-daten.json');
-const MEILE = { x: 500, y: 1615 }, RD = 30, MIN_A = +(process.argv[2] || 20);
+const MEILE = { x: 500, y: 1615 }, PFAND = { x: 402.8, y: 1572.1 },   // vor dem Pfandhaus L145, Sprungpunkt „Test: Crews – Meile“
+      RD = 30, MIN_A = +(process.argv[2] || 20);
 let GW = null;
 function welt(o = {}) {
   if (!GW) {
@@ -24,7 +25,7 @@ function welt(o = {}) {
   }
   const D = JSON.parse(GW.DSTR);
   const T = GW.GS.baue(GW.M, D, { saat: o.saat ?? 7, start: (o.stunde ?? 12) * 3600, nur: ['verkehr', 'fuss', 'geld', 'wirtschaft', 'npc', 'npc2', 'polizei', 'polizei2'], messen: false,
-    spieler: { x: MEILE.x, y: MEILE.y, blick: 0, tempo: 0 }, leute: o.leute ?? 2, dichte: o.dichte ?? 1 });
+    spieler: { x: (o.ort || MEILE).x, y: (o.ort || MEILE).y, blick: 0, tempo: 0 }, leute: o.leute ?? 2, dichte: o.dichte ?? 1 });
   T.ev = []; T.W.ereignisse.hoere(e => T.ev.push(e)); T.fahrgast = { fahrt: null }; T.auto = null;
   T.L = LM.verknuepfe({ W: T.W, G: T.G, P: T.P, Q: T.Q, MB: T.fahrgast, daten: JSON.parse(JSON.stringify(LD0)), im_auto: () => !!T.auto });
   T.K = NK.verknuepfe({ W: T.W, F: T.F, N: T.N, N2: T.N2, G: T.G, L: T.L, Q: T.Q, im_auto: () => !!T.auto });
@@ -50,9 +51,9 @@ const t0 = Date.now();
   zeile('A', 'Fahndungsstufe am Ende', T.P.fahndung.stufe, '0', T.P.fahndung.stufe === 0);
   zeile('A', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // B und C: Crew feindlich (−30) bzw. im Krieg (−60); der Spieler steht 3 echte Minuten im Revier
-for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5 }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;
-  const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y)) n++; } nah = Math.max(nah, n); }); const z = T.C.z;
-  zeile(fall, 'Mitglieder bis 25 m mit Sicht (höchstens)', nah, 'über 0 (Fall nicht leer)', nah > 0);
+for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5, ort: PFAND }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;
+  const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y) && T.C.revier(q.x, q.y) === 'meile') n++; } nah = Math.max(nah, n); }); const z = T.C.z;
+  zeile(fall, 'Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens)', nah, 'über 0 (Fall nicht leer)', nah > 0);
   zeile(fall, 'Leben weg in 5 echten Minuten', L0 - r.leben_min, 'Frage (wie stark sollen Crews sein?)', null);
   zeile(fall, 'tot nach … echten Sekunden', r.tot === null ? 'nicht tot' : r.tot, 'Frage', null);
   zeile(fall, 'Schläge / Schüsse / Treffer der Crew', (z.schlaege || 0) + ' / ' + (z.schuesse || 0) + ' / ' + (z.schuss_treffer || 0), resp <= -50 ? 'Schüsse > 0' : 'Schüsse 0', resp <= -50 ? (z.schuesse || 0) > 0 : !(z.schuesse));

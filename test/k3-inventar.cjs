@@ -175,6 +175,11 @@ versuch(1, () => { (() => {
   for (const ohneWi of [false, true]) (() => { const H = laden(SOLL.waffen_id), T = welt({ ohneWi }); geld(T, 500); vor(T, H); schritte(T, 1); const d = tag_mit(T, 'werktag'), a = H.auf.werktag;
     if (!(a[1] > 1440)) { f.push('Kneipe: Fall leer (schließt vor Mitternacht)'); return; } zeit(T, d + 1, a[1] - 1440 - 1, 59); const r1 = T.I.kaufe('handschuhe'); zeit(T, d + 1, a[1] - 1440); const r2 = T.I.kaufe('handschuhe');
     if (!r1.ok || r2.ok || r2.grund !== 'zu') f.push('Kneipe über Mitternacht' + (ohneWi ? ' ohne Wirtschaft' : '') + ': ' + JSON.stringify([r1, r2])); })();
+  // ohne Wirtschaft: Regel aus den Daten auch am Schluss genau (zu um a1); mit Wirtschaft zählt deren Laden (ohne Öffnungszeiten dort: zu)
+  (() => { const T = welt({ ohneWi: true }); geld(T, 500); vor(T, B); schritte(T, 1); const d = tag_mit(T, 'werktag'); zeit(T, d, B.auf.werktag[1]); const r = T.I.kaufe('seil'); zeit(T, d, B.auf.werktag[1] - 1, 59); const r2 = T.I.kaufe('seil');
+    if (r.ok || r.grund !== 'zu' || !r2.ok) f.push('ohne Wirtschaft am Schluss: ' + JSON.stringify([r, r2])); })();
+  (() => { const T = welt(); geld(T, 500); offen(T, B); vor(T, B); schritte(T, 1); const WL = T.Wi.laeden && T.Wi.laeden.get(B.id); if (!WL) { f.push('Wirtschaft: Fall leer (Laden fehlt)'); return; } const auf = WL.auf; WL.auf = null;
+    const r = T.I.kaufe('seil'); WL.auf = auf; if (r.ok || r.grund !== 'zu') f.push('Wirtschaft ohne Öffnungszeiten, Kauf trotzdem: ' + JSON.stringify(r)); })();
   // Schwarzgeld zuerst (unter der Hand und im Laden)
   for (const id of [SOLL.waffen_id, SOLL.baumarkt]) (() => { const L = laden(id), T = welt(); setze_bar(T, 0); T.G.schoepfe('sp:bar', 5000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 5000, 'w', 'auswaerts'); offen(T, L); vor(T, L); schritte(T, 1);
     const w0 = T.G.stand('sp:bar').w, s0 = T.G.stand('sp:bar').s, r = T.I.kaufe('sturmhaube'); if (!r.ok) { f.push(id + ' schwarz zuerst: Fall leer ' + JSON.stringify(r)); return; }
