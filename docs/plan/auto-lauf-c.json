@@ -1,7 +1,7 @@
 {
  "status": "läuft",
- "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T18:51:09+01:00",
+ "start": "2026-11-29T19:54:28+01:00",
+ "herzschlag": "2026-11-29T19:54:28+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8: zweiter Prüfer zurück (21 Befunde, 19 Varianten grün) – Fassung 2 als Nächstes; C6 ebenfalls zu schließen (Kurzstand)",
  "erledigt": [
@@ -10,6 +10,6 @@
   "C5 Crews und Reviere",
   "C6 Szenen am Straßenrand"
  ],
- "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 18:31: voller Gegenproben-Lauf C8 Fassung 3 (STAND: 122 von 213, 0 grün, Ende etwa 19:15); danach Abstimmung Szenen und deren Gegenproben"
+ "notiz": "Lauf 7 übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 6: 18:51, verwaist). Vorher: Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
+ "jetzt": "seit 19:54: Lauf 7 übernimmt; liest Kurzstand, misst den Stand von C8 Fassung 3 neu (Gegenproben-Lauf von Lauf 6 nicht hochgeladen)"
 }
