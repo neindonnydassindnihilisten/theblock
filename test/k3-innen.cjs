@@ -10,7 +10,7 @@ const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen
 // Sollwerte dieser Prüfung (eigene Tabelle, F66) – aus dem Bauzettel und dem Motor (welt_motor.html: Radius der Figur 0,38, STUFE_HOCH 0,6, Absturz-Grenze 1,5)
 const SOLL = { r_figur: 0.38, stufe_hoch: 0.6, absturz: 1.5, schritt_m: 0.05, raster_m: 0.25, kamera_abst: 2.4, kamera_hoch: 1.6, kamera_seite: 0.55, kamera_r: 0.22,
   kamera_frei_k: 0.9, kamera_decke_min: 0.3, near: 0.3, fov_schulter: 1.12, fov_ego: 1.25, seiten: 16 / 9, ego_hoehe: 1.45, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, tuer_innen_m: 1.4, blende_max_s: 1.0, blende_ab_s: 0.3,
-  haus_toleranz_m: 1.5, wiederholungen: 10, dt: 1 / 30 };
+  haus_toleranz_m: 1.5, haus_ueberstand_m: 0.5, abstand_hart: 0.58, abstand_toleranz: 0.03, wiederholungen: 10, dt: 1 / 30 };
 const PRUEF = ['I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt zum Haus', 'I2 Sturzkarte innen: jeder Boden trägt', 'I3 Wände: kein Durchgang außer Tür',
   'I4 Empore nur über die Treppe', 'I5 Hin und zurück (nahtlos und Schnitt)', 'I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler',
   'I7 Schnittstelle: Ereignisse, Speichern/Laden, Sichtlinie, Stellflächen', 'I8 Gleichlauf: wiederholbar, unabhängig von der Schrittgröße'];
@@ -76,8 +76,10 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   for (const z of ['kasse', 'tresor', 'stiller_alarm', 'kunde', 'personal', 'auslage']) if (!LA.stellflaechen.some(s => s.zweck === z)) f.push('Laden ohne Stellfläche ' + z);
   for (const z of ['lager', 'bett']) if (!KH.stellflaechen.some(s => s.zweck === z)) f.push('Kesselhaus ohne Stellfläche ' + z);
   if (Math.abs(LA.hausmasse.breite - LA.masse.breite) > SOLL.haus_toleranz_m || Math.abs(LA.hausmasse.tiefe - LA.masse.tiefe) > SOLL.haus_toleranz_m) f.push('Vorlage ' + LA.masse.breite + ' × ' + LA.masse.tiefe + ' passt nicht zum Haus ' + LA.hausmasse.breite + ' × ' + LA.hausmasse.tiefe);
+  { let ue = 0; for (let k = 0; k <= 40; k++) for (const [p0, p1] of LA.umriss.map((q, i) => [q, LA.umriss[(i + 1) % LA.umriss.length]])) { const x = p0[0] + (p1[0] - p0[0]) * k / 40, z = p0[1] + (p1[1] - p0[1]) * k / 40; if (!imPoly(x, z, LA.haus_p)) ue = Math.max(ue, polyAbst(x, z, LA.haus_p)); }
+    if (ue > SOLL.haus_ueberstand_m) f.push('Laden-Raum ragt ' + ue.toFixed(2) + ' m über den Grundriss des Hauses'); var ueberstand = ue; }
   if (KH.ebenen.length !== 2 || Math.abs(KH.ebenen[1].y - KH.ebenen[0].y - 6.0) > 0.01) f.push('Empore nicht 6 m über der Halle');
-  pruef(PRUEF[0], !f.length, f.length ? f : [R.length + ' Räume, ' + R.reduce((s, r) => s + r.stellflaechen.length, 0) + ' Stellflächen, ' + R.reduce((s, r) => s + r.koerper.length, 0) + ' Körper; Haus ' + LA.hausmasse.breite + ' × ' + LA.hausmasse.tiefe + ' m, Vorlage ' + LA.masse.breite + ' × ' + LA.masse.tiefe + ' m']);
+  pruef(PRUEF[0], !f.length, f.length ? f : [R.length + ' Räume, ' + R.reduce((s, r) => s + r.stellflaechen.length, 0) + ' Stellflächen, ' + R.reduce((s, r) => s + r.koerper.length, 0) + ' Körper; Haus ' + LA.hausmasse.breite + ' × ' + LA.hausmasse.tiefe + ' m, Vorlage ' + LA.masse.breite + ' × ' + LA.masse.tiefe + ' m, ragt höchstens ' + ueberstand.toFixed(2) + ' m über den Grundriss']);
 }
 
 // ================= I2 Sturzkarte innen =================
@@ -131,6 +133,15 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
       if (W.blockiert(x, z, SOLL.r_figur, y)) continue; let ok = true;
       for (let st = 0; st < 60; st++) { const nx = x - dx * (gross + 1.2) / 60, nz = z - dz * (gross + 1.2) / 60; if (W.blockiert(nx, nz, SOLL.r_figur, y)) { ok = false; break; } x = nx; z = nz; }
       if (ok) f.push(r.id + ': durch ' + (k.name || k.art) + ' hindurch'); else koerperGesperrt++; } }
+  // Abstand: an Wand, Treppenwange und hohen Körpern (ab 1,6 m) bleibt die Figur abstand_hart vom Körper (W7; eigene Regel der Prüfung) – 0,45 m vor jeder Seite muss gesperrt sein
+  let naeh = 0;
+  for (const r of R) for (const k of r.koerper.filter(k => k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6))) {
+    const y = r.ebenen.map(e => e.y).filter(e => e <= k.y0 + .01).pop(); if (y === undefined || k.y1 < y + .35 || k.y0 > y + 2) continue;
+    for (let a = 0; a < k.p.length; a++) { const p0 = k.p[a], p1 = k.p[(a + 1) % k.p.length], ex = (p0[0] + p1[0]) / 2, ez = (p0[1] + p1[1]) / 2, el = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); if (el < .05) continue;
+      let dx = -(p1[1] - p0[1]) / el, dz = (p1[0] - p0[0]) / el; if (imPoly(ex + dx * .01, ez + dz * .01, k.p)) { dx = -dx; dz = -dz; }
+      const d = SOLL.abstand_hart - .13, x = ex + dx * d, z = ez + dz * d; if (polyAbst(x, z, k.p) < d - .01) continue; naeh++;
+      if (!W.blockiert(x, z, SOLL.r_figur, y)) { f.push(r.id + ': ' + d.toFixed(2) + ' m vor ' + (k.name || k.art) + ' nicht gesperrt'); break; } } }
+  if (naeh < 100) f.push('zu wenig Annäherungen an harte Körper (' + naeh + ')');
   pruef(PRUEF[2], !f.length && n > 200 && tuerDurch >= 3 && koerperGesperrt > 50, f.length ? f : [n + ' Stellen an allen Wänden je beide Richtungen gesperrt, ' + tuerDurch + ' Türen begehbar, Fenster gesperrt; Möbel, Säulen, Wangen: ' + koerperGesperrt + ' Wege hinein gesperrt']);
 }
 

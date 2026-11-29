@@ -267,7 +267,7 @@ def sprungpunkte(R):
     out.append(dict(id='k_tuer', n='Test: Innen – Kesselhaus vor der Tür (nahtlos hinein)', x=vor[0], z=vor[1], blick=bl(-Tk['n'][0], -Tk['n'][1])))
     p = P(43.0, 0.6); out.append(dict(id='k_halle', n='Test: Innen – Kesselhaus Halle unten (Dampfmaschine, Lagerplatz)', x=p[0], z=p[1], blick=bl(ax, az)))
     t_ = K_['treppen'][0]; p = (t_['a'][0] - t_['d'][0] * .9, t_['a'][1] - t_['d'][1] * .9); out.append(dict(id='k_treppe', n='Test: Innen – Kesselhaus Fuß der Treppe (hinauf zur Empore)', x=p[0], z=p[1], blick=bl(*t_['d'])))
-    p = P(49.65, -11.8); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(rx, rz), ebene_y=K_['ebenen'][1]['y']))
+    p = P(49.65, 11.8); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(-rx, -rz), ebene_y=K_['ebenen'][1]['y']))
     p = P(43.0, 0.6); out.append(dict(id='k_iso', n='Test: Innen – Kesselhaus isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(ax, az), sicht=4))
     p = P(43.0, 0.6); out.append(dict(id='k_oben', n='Test: Innen – Kesselhaus von oben (Sicht 1, Dach blendet aus)', x=p[0], z=p[1], blick=bl(ax, az), sicht=0))
     vor = (Tl['x'] + Tl['n'][0] * 3, Tl['z'] + Tl['n'][1] * 3)

@@ -3,7 +3,7 @@
  "name": "[Laden mit Hinterzimmer]",
  "art": "schnitt",
  "vorlage": true,
- "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Vorlage 3 von 8 aus architektur.md 5a, Grauraum. Rahmen: u entlang der Front (von außen gesehen von links nach rechts), v von der Front in den Raum. Höhen über dem Boden. Der Raum liegt an eigenem Ort (hoehe_ueber_tuer) und darf größer sein als das Haus. Stellflächen sind Daten für Überfall (Kasse, Tresor, stiller Alarm), Kunden, Personal und Auslage (Vitrinen). Fassung 2 (30.11.): Tür in der Mitte der Front, damit der Raum auf das Haus des Ladens passt (zweiter Prüfer 1.6); Schaufenster links und rechts der Tür.",
+ "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Vorlage 3 von 8 aus architektur.md 5a, Grauraum. Rahmen: u entlang der Front (von außen gesehen von links nach rechts), v von der Front in den Raum. Höhen über dem Boden. Der Raum liegt an eigenem Ort (hoehe_ueber_tuer) und darf größer sein als das Haus. Stellflächen sind Daten für Überfall (Kasse, Tresor, stiller Alarm), Kunden, Personal und Auslage (Vitrinen). Fassung 2 (30.11.): Tür in der Mitte der Front, damit der Raum fast ganz auf dem Grundriss des Hauses liegt (zweiter Prüfer 1.6; am schrägen Haus G1918 ragt eine Ecke bis 0,4 m hinaus – im Schnitt-Raum ohne Folgen); Schaufenster links und rechts der Tür.",
  "masse": {
   "breite": 8.0,
   "tiefe": 12.0,

@@ -3,7 +3,7 @@
  "name": "[Kesselhaus innen]",
  "art": "nahtlos",
  "vorlage": false,
- "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Einzelstück, Grauraum. Rahmen wie tools/karte3/sonderbauten.py (kesselhaus): s vom Tor ins Werk, q nach rechts (Motor: rechts = (-vorn_y, vorn_x)). Höhen in m über dem Hallenboden. Namen in eckigen Klammern sind Platzhalter. Beschreibung: architektur.md 5, entscheidungen.md 11.11., 22:53. Fassung 2 (30.11., nach dem zweiten Prüfer): Wand 0,5 m, Treppe 31° mit geschlossener Unterseite, Stützen und Tor zur Halle, Wohnbereich in der Ecke zum Garten (links hinten), Fenster in der Gartenwand.",
+ "hinweis": "AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e): Einzelstück, Grauraum. Rahmen wie tools/karte3/sonderbauten.py (kesselhaus): s vom Tor ins Werk, q nach rechts (Motor: rechts = (-vorn_y, vorn_x)). Höhen in m über dem Hallenboden. Namen in eckigen Klammern sind Platzhalter. Beschreibung: architektur.md 5, entscheidungen.md 11.11., 22:53. Fassung 3 (30.11., nach dem zweiten Prüfer, Runde 2): Wand 0,5 m, Treppe 31° mit geschlossener Unterseite hinten links, Stützen und Tor zur Halle, Wohnbereich in der Ecke rechts hinten an der Fensterwand des Flügels (wie architektur.md 5: an der Fensterwand, Außentreppe davor), Fenster in der Fensterwand.",
  "rahmen": {
   "koerper": "haupt",
   "s": [
@@ -106,32 +106,32 @@
    "name": "[Tür zum Hof]"
   },
   {
-   "id": "fenster_garten_1",
+   "id": "fenster_wohnen_1",
    "art": "fenster",
-   "q": -15,
+   "q": 15,
    "s": [
-    47.3,
-    49.3
+    44.0,
+    46.0
    ],
    "y": [
     6.9,
     9.4
    ],
-   "name": "[Fenster zum Garten]"
+   "name": "[Fenster in der Fensterwand]"
   },
   {
-   "id": "fenster_garten_2",
+   "id": "fenster_wohnen_2",
    "art": "fenster",
-   "q": -15,
+   "q": 15,
    "s": [
-    50.0,
-    52.0
+    47.0,
+    49.0
    ],
    "y": [
     6.9,
     9.4
    ],
-   "name": "[Fenster zum Garten]"
+   "name": "[Fenster in der Fensterwand]"
   }
  ],
  "ebenen": [
@@ -195,8 +195,8 @@
      52.5
     ],
     "q": [
-     -14.5,
-     -8.0
+     8.0,
+     14.5
     ],
     "name": "[Wohnbereich]"
    }
@@ -211,11 +211,11 @@
    "name": "[Treppe zur Empore]",
    "von": [
     49.7,
-    2.5
+    -2.5
    ],
    "nach": [
     49.7,
-    12.5
+    -12.5
    ],
    "breite": 1.4,
    "y": [
@@ -246,8 +246,8 @@
   {
    "name": "[Schwungrad]",
    "s": [
-    48.6,
-    49.1
+    42.9,
+    43.4
    ],
    "q": [
     -6.0,
@@ -266,8 +266,8 @@
     52.5
    ],
    "q": [
-    -7.0,
-    -5.2
+    5.2,
+    7.0
    ],
    "y": [
     6.3,
@@ -283,8 +283,8 @@
     52.5
    ],
    "q": [
-    -4.9,
-    -3.1
+    3.1,
+    4.9
    ],
    "y": [
     6.3,
@@ -300,8 +300,8 @@
     52.5
    ],
    "q": [
-    -2.8,
-    -1.0
+    1.0,
+    2.8
    ],
    "y": [
     6.3,
@@ -317,8 +317,8 @@
     52.3
    ],
    "q": [
-    -14.3,
-    -12.7
+    12.7,
+    14.3
    ],
    "y": [
     6.0,
@@ -333,8 +333,8 @@
     49.2
    ],
    "q": [
-    -9.0,
-    -8.15
+    8.15,
+    9.0
    ],
    "y": [
     6.0,
@@ -349,8 +349,8 @@
     48.7
    ],
    "q": [
-    -11.2,
-    -10.4
+    10.4,
+    11.2
    ],
    "y": [
     6.0,
@@ -365,8 +365,8 @@
     47.3
    ],
    "q": [
-    -14.3,
-    -11.9
+    11.9,
+    14.3
    ],
    "y": [
     6.0,
@@ -469,8 +469,8 @@
     52.3
    ],
    "q": [
-    -14.3,
-    -12.7
+    12.7,
+    14.3
    ],
    "name": "[Bett]"
   },
@@ -483,8 +483,8 @@
     49.2
    ],
    "q": [
-    -9.0,
-    -8.15
+    8.15,
+    9.0
    ],
    "name": "[Sofa]"
   },
@@ -497,8 +497,8 @@
     48.7
    ],
    "q": [
-    -11.2,
-    -10.4
+    10.4,
+    11.2
    ],
    "name": "[Tisch]"
   },
@@ -511,8 +511,8 @@
     47.3
    ],
    "q": [
-    -14.3,
-    -11.9
+    11.9,
+    14.3
    ],
    "name": "[Küchenzeile]"
   },
@@ -525,8 +525,8 @@
     51.8
    ],
    "q": [
-    -11.5,
-    -9.3
+    9.3,
+    11.5
    ],
    "name": "[freie Stellfläche]"
   }
@@ -571,7 +571,7 @@
  "stuetzen": [
   {
    "name": "[Stütze]",
-   "s": 44.3,
+   "s": 44.0,
    "q": -7.25,
    "breite": 0.5,
    "y": [
@@ -581,7 +581,7 @@
   },
   {
    "name": "[Stütze]",
-   "s": 48.7,
+   "s": 48.0,
    "q": -7.25,
    "breite": 0.5,
    "y": [
@@ -591,7 +591,7 @@
   },
   {
    "name": "[Stütze]",
-   "s": 44.3,
+   "s": 44.0,
    "q": 7.25,
    "breite": 0.5,
    "y": [
@@ -601,7 +601,7 @@
   },
   {
    "name": "[Stütze]",
-   "s": 48.7,
+   "s": 48.0,
    "q": 7.25,
    "breite": 0.5,
    "y": [

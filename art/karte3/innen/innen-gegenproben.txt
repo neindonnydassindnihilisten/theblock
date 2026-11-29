@@ -1,30 +1,13 @@
-Unveränderter Kern: ROT leer, ERGEBNIS: 8 von 8 Prüfungen grün
-rot   wand_plus 0 → I6
-rot   kamera_wand 0,22 → I6
-rot   kamera_decke 0 → I6
-rot   tuer_radius 0,3 → I5
-rot   tuer_scharf 2,0 → I5
-rot   blende_ab 0,6 → I5
-rot   blende_auf 1,0 → I5
-rot   boden_greift 6,5 → I2, I4, I6
-rot   ebene_ueber -0,5 → I4
-rot   raum_unter -1 → I5, I6, I7
-rot   raum_ueber -20 → I4, I5, I6, I7
-rot   schnitt_ueber 4 → I6
-rot   Schnitt nur von oben → I6
-rot   Boden ohne Bezug auch im Schnitt-Raum → I2
-rot   Kollision ohne Höhenband → I3, I4, I5
-rot   Hohe Körper ohne Abstand → I6
-rot   Kamera ohne Höhenband → I6
-rot   Kamera drinnen ohne Wände → I6
-rot   Kamera nur am Ende geprüft → I6
-rot   Kamera-Deckenregel nur in der Mitte → I6
-rot   Tür in jeder Höhe → I5, I6
-rot   Blende im Auto nicht abgebrochen → I5
-rot   Abbrechen wirkungslos → I5
-rot   Halten nie → I5
-rot   Blende ohne Aufblenden → I5
-rot   Blendewert 0 → I5
-rot   Kesselhaus ohne Bezug null → I2
-rot   Speichern ohne Blick → I7
-rot   Abmelden wirkungslos → I7
+Unveränderter Kern im Mutationsmodus nicht grün:
+Kern fehlt oder lädt nicht: /tmp/innen-mut-IIawhc/ohne.js (missing ) after argument list)
+ROT: I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt zum Haus
+ROT: I2 Sturzkarte innen: jeder Boden trägt
+ROT: I3 Wände: kein Durchgang außer Tür
+ROT: I4 Empore nur über die Treppe
+ROT: I5 Hin und zurück (nahtlos und Schnitt)
+ROT: I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler
+ROT: I7 Schnittstelle: Ereignisse, Speichern/Laden, Sichtlinie, Stellflächen
+ROT: I8 Gleichlauf: wiederholbar, unabhängig von der Schrittgröße
+ERGEBNIS: 0 von 8 Prüfungen grün
+
+RC=1
