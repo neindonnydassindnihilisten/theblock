@@ -390,5 +390,34 @@
     A.pakete.push('A9');
     A.a9 = { tf, W, zettel: () => text9(), meldung: () => m9, gezeichnet: () => gezeichnet9 };
   }
+  // ---------- Paket A10a: Rauchen, Entzug, Nüchternheit (Lauf 12, Auftrag 2026-11-29-0602-ausbau-a, Bauzettel docs/plan/bauzettel-sucht-ab.md) ----------
+  // Kern src/k3/sucht.js; Kippen aus Läden der Wirtschaft (Kasse), Gewahrsam der Polizei II, Fahrgast aus Mitfahren/Taxi. Zettel und Knöpfe: Platzhalter; die Wirkung (Ruhe, Puste) wirkt noch nirgends.
+  if (gd && wi && window.K3 && window.K3.Sucht3) {
+    const SUK = window.K3.Sucht3, W = wi.W, dm = window.K3.Geld3.dm, Q = p2 && p2.Q;
+    const su = new SUK.Sucht({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, laeden: D.k3w, gewahrsam: () => !!(Q && Q.gewahrsam),
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+    W.melde_an('sucht', 'folgen', su); su.verbinde(W);
+    const G10 = gruppe('Ausbau A10 (Probe): Rauchen'); let m10 = '';
+    const GRUND = { gewahrsam: 'im Gewahrsam', unterwegs: 'als Fahrgast nicht (Bus, Bahn, Taxi)', keine_kippe: 'keine Kippe mehr – kaufen (Kiosk, Späti, Tankstelle, Märkte, Automat in der Kneipe)', raucht_schon: 'du rauchst gerade (5 Spielminuten)',
+      nicht_moeglich: 'hier nicht möglich', keine_kippen_hier: 'hier gibt es keine Kippen', zu: 'gerade zu', zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', voll: 'du hast genug dabei (höchstens 40)', kein_geld: 'zu wenig Bargeld (5 DM)' };
+    const STUFE = { raucher: '[Raucher]', entwoehnung: '[Entwöhnung]', nichtraucher: '[Nichtraucher]' }, ZU = { ruhig: 'ruhig', verlangen: 'Verlangen', entzug1: 'Entzug 1', entzug2: 'Entzug 2' };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:380px;bottom:12px;display:none;max-width:320px;font-size:12px;white-space:pre-line'; zl.id = 'rauchzettel'; document.body.appendChild(zl);
+    const std = s => (s / 3600 >= 48 ? (s / 86400).toFixed(1).replace('.', ',') + ' Spieltage' : (s / 3600).toFixed(1).replace('.', ',') + ' Spielstunden');
+    const text10 = () => { const L = su.lage(), w = su.wirkung(), z = ['[Rauchen – Platzhalter]'];
+      z.push(STUFE[L.stufe] + ' – ' + ZU[L.zustand] + (su.raucht() ? ' (raucht gerade)' : '') + ' · letzte Kippe vor ' + std(L.seit_s) + ' · ' + su.kippen + ' Kippen dabei');
+      z.push('Wirkung (noch ohne Folgen im Spiel): Ruhe ' + String(w.ruhe).replace('.', ',') + ', Puste ' + String(w.puste).replace('.', ','));
+      if (m10) z.push(m10); return z.join('\n'); };
+    const zeichne10 = () => { zl.style.display = 'block'; zl.textContent = text10(); };
+    G10.knopf('Eine rauchen', () => { const r = su.rauche(); m10 = 'Rauchen: ' + (r.ok ? 'angezündet (noch ' + r.kippen + ' Kippen)' + (r.vorher !== 'raucher' ? ' – Rückfall, wieder ' + STUFE.raucher : '') : GRUND[r.grund] || r.grund); zeichne10(); });
+    G10.knopf('Kippen kaufen (Laden hier)', () => { const L = wi.hier(); if (!L) { m10 = 'Kaufen: kein Laden in der Nähe'; return zeichne10(); } const r = su.kaufe(L.id);
+      m10 = 'Kaufen bei ' + (L.name || L.art) + ' (' + L.id + ', ' + L.art + '): ' + (r.ok ? 'eine Schachtel (19) für ' + dm(r.pf) + ', jetzt ' + r.kippen : GRUND[r.grund] || r.grund); zeichne10(); });
+    G10.knopf('4 Spielstunden vorspulen', () => { W.uhr.t += 4 * 3600; m10 = '4 Spielstunden vorgespult'; zeichne10(); });
+    G10.knopf('1 Spieltag vorspulen', () => { W.uhr.t += 86400; m10 = '1 Spieltag vorgespult'; zeichne10(); });
+    G10.knopf('22 Spieltage vorspulen (Entwickler)', () => { W.uhr.t += 22 * 86400; m10 = '22 Spieltage vorgespult'; zeichne10(); });
+    setInterval(zeichne10, 250); window.__ausbauA10Zeichne = zeichne10;
+    A.pakete.push('A10a');
+    A.a10 = { su, W, zettel: () => text10(), meldung: () => m10 };
+  }
   window.__ausbauA = () => A;
 })();

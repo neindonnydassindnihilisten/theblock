@@ -422,6 +422,26 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         else if (!r.f_ende || !r.f_ende.ok || r.f_ende.art !== 'fahrdienst' || r.f_lohn !== 30000 || r.ids !== 1 || !/zuletzt: fahrdienst – geschafft/.test(r.zettel || '')) f.push('A9 Fahrdienst absetzen: ' + JSON.stringify(r));
         else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A9 Prüfung Geld/Telefon: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a9.png' }); } }
+    // ================= Lauf 12: Paket A10a Rauchen – über die Knöpfe: am Kiosk des Sprungpunkts eine Schachtel (Werktag 11 Uhr), rauchen, 4 Stunden (Entzug 1), 22 Spieltage (Nichtraucher), Rückfall =================
+    const da10 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+    if (!da10 || !da10.includes('A10a')) f.push('Ausbau A10a fehlt in der Seite (window.__ausbauA, Paket A10a)');
+    else { const n10 = 'Test: A10 – Rauchen: Kippen am Kiosk, Entzug, Nüchternheit', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n10);
+      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n10);
+      else { const r = await p.evaluate(([i, kKauf, kRauch, k4, k22]) => { const A = window.__ausbauA(), su = A.a10.su, W = A.a10.W, g = window.__geld().g, aus = {};
+          __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const L = window.__wirtschaft().hier(); aus.hier = L && L.id; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Kiosk');
+          if (!L) return aus; const d0 = Math.floor(W.uhr.t / 86400) + 1; let d = d0; while (d % 7 >= 5) d++; W.uhr.t = d * 86400 + 11 * 3600; __schritt(0.05, 4); window.__wirtschaftZeichne();
+          g.schoepfe('sp:bar', 1000, 's', 'entwickler'); su.kippen = 0; const bar = () => g.stand('sp:bar').s + g.stand('sp:bar').w, X = window.__wirtschaft().w.laeden.get(L.id), kas = () => { const K = g.stand(X.kasse); return K.s + K.w; };
+          const b0 = bar(), k0 = kas(); eval(kKauf); aus.kauf = A.a10.meldung(); aus.minus = b0 - bar(); aus.kasse = kas() - k0; aus.kippen = su.kippen;
+          eval(kRauch); aus.rauch = A.a10.meldung(); aus.l0 = su.lage().zustand; eval(k4); __schritt(0.05, 2); aus.l4 = su.lage().zustand;
+          eval(k22); __schritt(0.05, 2); aus.l22 = su.lage().stufe; window.__ausbauA10Zeichne(); const z = document.getElementById('rauchzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#rauchzettel').length;
+          eval(kRauch); aus.rueck = A.a10.meldung(); aus.geld = g.pruefe(); aus.pruefe = su.pruefe(); return aus; },
+          [pl[0], knopf('Kippen kaufen (Laden hier)'), knopf('Eine rauchen'), knopf('4 Spielstunden vorspulen'), knopf('22 Spieltage vorspulen (Entwickler)')]);
+        console.log('A10a:', JSON.stringify(Object.assign({}, r, { zettel: (r.zettel || '').slice(0, 300) })));
+        if (!r.hier || !r.text) f.push('A10a: Sprungpunkt steht nicht am genannten Kiosk ' + JSON.stringify(r));
+        else if (!/eine Schachtel \(19\) für 5,00 DM, jetzt 19/.test(r.kauf || '') || r.minus !== 500 || r.kasse !== 500 || r.kippen !== 19) f.push('A10a Kauf: ' + JSON.stringify(r));
+        else if (!/angezündet \(noch 18 Kippen\)/.test(r.rauch || '') || r.l0 !== 'ruhig' || r.l4 !== 'entzug1' || r.l22 !== 'nichtraucher') f.push('A10a Rauchen und Stufen: ' + JSON.stringify(r));
+        else if (r.ids !== 1 || !/\[Nichtraucher\]/.test(r.zettel || '') || !/Puste 1,15/.test(r.zettel || '') || !/Rückfall/.test(r.rueck || '')) f.push('A10a Zettel und Rückfall: ' + JSON.stringify(r));
+        else if (Object.values(r.geld).some(v => v) || Object.values(r.pruefe).some(v => v)) f.push('A10a Prüfung Geld/Sucht: ' + JSON.stringify(r)); } }
   }
   console.log(f.length ? 'AUSBAU-A-WELT: FEHLER ' + JSON.stringify(f) : 'AUSBAU-A-WELT: ok');
   await b.close(); process.exit(f.length ? 1 : 0);
