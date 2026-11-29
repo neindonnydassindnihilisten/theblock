@@ -6090,9 +6090,13 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
         if (K.weg.some(p => Math.hypot(p.x - x, p.y - y) < R.fan_seite - 1)) continue;
         // und keiner auf einer anderen Fahrbahn (Gegenfahrbahn, Querstraße; Befund 10)
         if (this.spurNah(x, y) < R.fan_spur_m) continue; F.push({ x, y, absperr: ab }); } } return F; }
-    // Abstand zur nächsten Fahrspur (Punkte der Spuren alle 2 m in einem 20-m-Gitter, einmal gebaut)
-    spurNah(x, y) { if (!this.gitter) { this.gitter = new Map(); for (const sg of this.V.seg.values()) { if (sg.art !== 'spur') continue; const L = sg.L.l; for (let d = 0; d <= L; d += 2) { const q = this.lage_auf(sg.L, d), k = Math.floor(q.x / 20) * 100003 + Math.floor(q.y / 20); if (!this.gitter.has(k)) this.gitter.set(k, []); this.gitter.get(k).push(q); } } }
-      let m = Infinity; const gx = Math.floor(x / 20), gy = Math.floor(y / 20); for (let i = gx - 1; i <= gx + 1; i++) for (let j = gy - 1; j <= gy + 1; j++) for (const q of this.gitter.get(i * 100003 + j) || []) m = Math.min(m, Math.hypot(q.x - x, q.y - y)); return m; }
+    // Abstand zur nächsten Fahrspur: Linienstücke aller Spuren in einem 20-m-Gitter (einmal gebaut), genau gerechnet
+    spurNah(x, y) {
+      if (!this.gitter) { this.gitter = new Map(); for (const sg of this.V.seg.values()) { if (sg.art !== 'spur') continue; const P = sg.L.p;
+        for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; for (let gx = Math.floor(Math.min(a[0], b[0]) / 20) - 1; gx <= Math.floor(Math.max(a[0], b[0]) / 20) + 1; gx++) for (let gy = Math.floor(Math.min(a[1], b[1]) / 20) - 1; gy <= Math.floor(Math.max(a[1], b[1]) / 20) + 1; gy++) {
+          const k = gx * 100003 + gy; if (!this.gitter.has(k)) this.gitter.set(k, []); this.gitter.get(k).push([a, b]); } } } }
+      let m = Infinity; for (const [a, b] of this.gitter.get(Math.floor(x / 20) * 100003 + Math.floor(y / 20)) || []) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let u = L ? ((x - a[0]) * dx + (y - a[1]) * dy) / L : 0; u = Math.max(0, Math.min(1, u)); m = Math.min(m, Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)); }
+      return m; }
 
     // ---------- Ende ----------
     ende(gewonnen, grund) {
