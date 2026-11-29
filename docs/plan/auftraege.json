@@ -27320,8 +27320,8 @@
      "regel": "Abschnitt 8 gelesen: Anfahren eines Läufers ist eine Tat (Schwere 2), Fahrerflucht kleiner (Schwere 1)."
     },
     "docs/plan/typen.md": {
-     "zitat": "| Industrie und Hafen | 34 | Hafenarbeiter, Werkstatt, Wachmann, Schlachthof |",
-     "regel": "Nur die Zeilen zu Werkstatt gelesen (Suche): Personal der Werkstatt ist nicht Teil von B7 (Platzhalter)."
+     "zitat": "| 11 | Fahrer | 25–55 | Ostkreuz, Tankstelle, Taxistand |",
+     "regel": "Nur die Zeilen zu Fahrern gelesen (Suche): Fahrer steigen nach dem Unfall nicht aus; Aussehen ist Sache des Projektinhabers (Platzhalter)."
     },
     "docs/plan/bevoelkerung.md": {
      "zitat": "**Autos gehören Leuten.** Etwa 340 der 900 Personen haben ein eigenes Auto",
