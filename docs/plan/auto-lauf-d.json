@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T17:13:04+01:00",
+ "herzschlag": "2026-11-29T17:19:24+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D2–D5",
  "erledigt": [],
- "jetzt": "Lauf 1: ganze Kette D2–D5 seit 17:07, laeden.py fertig (Häuser laufen), Ende etwa 17:22.",
+ "jetzt": "Lauf 1: Kette D2–D5 zweiter Versuch seit 17:24 (keine Läden mehr im Bahnhofsviertel, LD8), Ende etwa 17:37; danach Messung, Kerne, Probe, Prüfer.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
