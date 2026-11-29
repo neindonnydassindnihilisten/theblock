@@ -105,10 +105,10 @@ module.exports = [
   ['Prüfer V6 Fahrgast steigt drinnen oder im Gewahrsam ein', K, '&& !this.unterwegs() && !this.drin() && !this.gewahrsam();', '&& !this.unterwegs();'],
   ['Prüfer V7 keine Abholfrist beim Fahrdienst', K, 'bis_t: t + this.R.abhol_s * tempo,', "bis_t: t + (A.art === 'kurier' ? this.R.abhol_s : 1e9) * tempo,"],
   ['Prüfer V15 Grund nicht gezählt', K, '      else { this.z.gescheitert++; this.z[grund]++; }', '      else { this.z.gescheitert++; }'],
-  ['Prüfer V17 Auto nicht in der Prüfsumme', K, 'X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s);', 'X.auto ? 1 : 0, X.tempo, X.frist_s);'],
+  ['Prüfer V17 Auto nicht in der Prüfsumme', K, 'X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s, X.kontrolle', 'X.auto ? 1 : 0, X.tempo, X.frist_s, X.kontrolle'],
   ['Prüfer V18 Angebot nicht in der Prüfsumme', K, 'z.push(A ? 1 : 0); if (A) z.push(', 'if (0) z.push('],
   ['Prüfer V19 Lohn und Festnahmen-Stand nicht in der Prüfsumme', K, 'X.bis_t, X.lohn_pf, X.festn0,', 'X.bis_t, 0, 0,'],
-  ['Prüfsumme ohne Tempo', K, 'X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s);', 'X.auto ? zahl(X.auto) : 0, 0, X.frist_s);'],
+  ['Prüfsumme ohne Tempo', K, 'X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s, X.kontrolle', 'X.auto ? zahl(X.auto) : 0, 0, X.frist_s, X.kontrolle'],
   // Prüfer V24 (verfallenes Angebot bleibt nach „vorbei“) ist gleichwertig: _fenster() im selben Aufruf räumt es schon (Fassung 2, gemessen Lauf 11)
   ['Prüfer V27 Autowechsel nahe am Ziel zählt', K, "if (!A || A.id !== X.auto) return", "if (!A || (A.id !== X.auto && !nah(X.b, 50))) return"],
   ['Befund 5 Angebot verfällt nicht beim Fensterwechsel', K, 'if (this.angebot && this.angebot.fenster !== f) this.angebot = null;', ''],
@@ -119,9 +119,22 @@ module.exports = [
   // ---- Ereignisse und Prüfsumme ----
   ['T8 kein Ereignis beim Annehmen', K, "this._melde('auftrag_angenommen', z.x, z.y, 0,", "if (0) this._melde('auftrag_angenommen', z.x, z.y, 0,"],
   ['T8 kein Ende-Ereignis', K, "const p = this._sp() || { x: 0, y: 0 }; this._melde('auftrag_ende'", "const p = this._sp() || { x: 0, y: 0 }; if (0) this._melde('auftrag_ende'"],
-  ['T8 Übergabe am Ziel ohne Ereignis (Kurier)', K, "{ this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._ende(true); }\n        return;", "{ this._ende(true); }\n        return;"],
+  ['T8 Übergabe am Ziel ohne Ereignis (Kurier)', K, "{ this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._abgabe(X); this._ende(true); }\n        return;", "{ this._abgabe(X); this._ende(true); }\n        return;"],
   ['T8 Prüfsumme ohne Phase', K, 'PHASE[X.phase] || 0, X.bis_t,', '0, X.bis_t,'],
   ['T8 Prüfsumme ohne Frist', K, 'PHASE[X.phase] || 0, X.bis_t,', 'PHASE[X.phase] || 0, 0,'],
   ['T8 Prüfsumme ohne Stufe', K, "X.art === 'kurier' ? 1 : 2, X.stufe, X.weg, PHASE", "X.art === 'kurier' ? 1 : 2, 0, X.weg, PHASE"],
-  ['T8 Selbstprüfung meldet immer', K, 'gruende: GRUND.reduce((s, g) => s + this.z[g], 0) !== this.z.gescheitert ? 1 : 0', 'gruende: 1']
+  ['T8 Selbstprüfung meldet immer', K, 'gruende: GRUND.reduce((s, g) => s + this.z[g], 0) !== this.z.gescheitert ? 1 : 0', 'gruende: 1'],
+  // A12b (Lauf 15, 29.11.2026, Entscheidung des Projektinhabers: Risiko statt weniger Lohn) – Kontrolle am Ziel
+  ['T9 nie Kontrolle', K, 'kontrolle_p: 0.15, kontrolle_m: 30', 'kontrolle_p: 0, kontrolle_m: 30'],
+  ['T9 Kontrolle 30 %', K, 'kontrolle_p: 0.15, kontrolle_m: 30', 'kontrolle_p: 0.3, kontrolle_m: 30'],
+  ['T9 Kontrolle sichtbar nur 10 m', K, 'kontrolle_p: 0.15, kontrolle_m: 30', 'kontrolle_p: 0.15, kontrolle_m: 10'],
+  ['T9 anderer Wurf', K, "'tf-ko', z.id, f)", "'tf-ko', z.id, f + 1)"],
+  ['T9 Kontrolle nicht sichtbar', K, "{ this.z.kontrolle++; this._melde('auftrag_kontrolle', X.b.x, X.b.y, this.R.kontrolle_m, { nr: X.nr }); }", '{ this.z.kontrolle++; }'],
+  ['T9 Kontrolle am Abholort', K, "this._melde('auftrag_kontrolle', X.b.x, X.b.y,", "this._melde('auftrag_kontrolle', X.a.x, X.a.y,"],
+  ['T9 Abgabe nicht gesehen', K, 'if (this.gesehen) this.gesehen({', 'if (false) this.gesehen({'],
+  ['T9 gesehen am Abholort', K, "{ art: 'auftrag_uebergabe', x: X.b.x, y: X.b.y, nr: X.nr }", "{ art: 'auftrag_uebergabe', x: X.a.x, y: X.a.y, nr: X.nr }"],
+  ['T9 Kontrolle kostet den Lohn', K, "if (this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts'))", "if (!X.kontrolle && this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts'))"],
+  ['T9 Aufgeben wird gesehen', K, 'const X = this.auftrag; this.auftrag = null; let lohn = 0;', "const X = this.auftrag; this.auftrag = null; let lohn = 0; if (!ok && X.kontrolle && this.gesehen) this.gesehen({ art: 'auftrag_uebergabe', x: X.b.x, y: X.b.y, nr: X.nr });"],
+  ['T9 Kontrolle am Telefon zu sehen', K, 'delete ang.kontrolle;', ''],
+  ['T9 Prüfsumme ohne Kontrolle', K, 'X.tempo, X.frist_s, X.kontrolle ? 1 : 0);', 'X.tempo, X.frist_s);']
 ];

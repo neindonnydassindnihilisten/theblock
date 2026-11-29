@@ -17,10 +17,11 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const TD = lies('art/karte3/telefon-daten.json'), PD = lies('art/karte3/polizei-daten.json'), GO = lies('art/karte3/geld-orte.json'), WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/telefon.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['T1 Geld stimmt', 'T2 Zellen und Klingeln', 'T3 Kurier', 'T4 Fahrdienst', 'T5 Lohn und Ruf', 'T6 Stufe nach Ruf', 'T7 Sperren', 'T8 Ereignisse und Gleichlauf'];
+const PRUEF = ['T1 Geld stimmt', 'T2 Zellen und Klingeln', 'T3 Kurier', 'T4 Fahrdienst', 'T5 Lohn und Ruf', 'T6 Stufe nach Ruf', 'T7 Sperren', 'T8 Ereignisse und Gleichlauf', 'T9 Kontrolle am Ziel'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = { fenster_s: 6 * 3600, nah_m: 3, kurier_m: 2, fahrgast_m: 8, steht_v: 1, abhol_s: 300, kurier_v: [3.5, 4.25, 5.0], kurier_plus: 24, fd_anteil: [0.5, 0.6, 0.7], fd_plus: 20,
-  lohn_dm: { kurier: 500, fahrdienst: 300 }, lohn_stufe: 0.5, ruf: 3, stufen: [0, 12, 35], sperre_fahndung: 2, art_p: 0.5, uebergabe_m: 10, ereignis_s: 60, viertel: 7 };
+  lohn_dm: { kurier: 500, fahrdienst: 300 }, lohn_stufe: 0.5, ruf: 3, stufen: [0, 12, 35], sperre_fahndung: 2, art_p: 0.5, uebergabe_m: 10, ereignis_s: 60, viertel: 7,
+  kontrolle_p: 0.15, kontrolle_m: 30 };   // A12b (Entscheidung des Projektinhabers 29.11.: Risiko statt weniger Lohn) – Kontrolle am Ziel, Zahlen A
 const ZEIG = process.env.ALLE ? 99 : 8;
 const pf = dm => Math.round(dm * 100);
 const erg = [];
@@ -53,11 +54,12 @@ function welt(o = {}) {
   let w = null; if (o.wirtschaft) { w = new W3.Wirtschaft({ daten: kopie(WD), tabellen: TAB, geld: g }); W.melde_an('wirtschaft', 'stadt', w); w.verbinde(W); }
   W.melde_an('geld', 'folgen', g); g.verbinde(W);
   const au = new AU.Aufstieg({}); W.melde_an('aufstieg', 'folgen', au); au.verbinde(W);
-  const zs = { gewahrsam: false, drin: false, unterwegs: false, auto: null, stufe: 0, festn: 0 };
+  const zs = { gewahrsam: false, drin: false, unterwegs: false, auto: null, stufe: 0, festn: 0, gesehen: [] };
   let k = null;
   if (o.mitKern !== false) {
     k = new TF.Telefon({ geld: g, daten: o.daten || kopie(TD), telefone: o.telefone || kopie(PD.telefone), aufstieg: au, saat: o.saat ?? 1, regeln: o.regeln,
-      fahndung: () => zs.stufe, festnahmen: () => zs.festn, gewahrsam: () => zs.gewahrsam, drin: () => zs.drin, unterwegs: () => zs.unterwegs, auto: () => zs.auto });
+      fahndung: () => zs.stufe, festnahmen: () => zs.festn, gewahrsam: () => zs.gewahrsam, drin: () => zs.drin, unterwegs: () => zs.unterwegs, auto: () => zs.auto,
+      gesehen: o.ohneGesehen ? undefined : e => zs.gesehen.push(Object.assign({ tt: W.uhr.t }, e)) });
     W.melde_an('telefon', 'folgen', k); k.verbinde(W);
   }
   W.spieler = { x: 0, y: 0, blick: 0 };
@@ -296,12 +298,12 @@ function erledige(T, z, o = {}) {
   const f = [];
   for (const art of ['kurier', 'fahrdienst']) {
     const { T, z } = weltMit(art); if (!T) { f.push('Fall leer'); continue; } nehme(T, z); erledige(T, z); schritt(T, 2);
-    const A = T.ev.filter(e => e.von === 'telefon'), n = a => A.filter(e => e.art === a).length, u = A.filter(e => e.art === 'auftrag_uebergabe');
+    const A = T.ev.filter(e => e.von === 'telefon' && e.art !== 'auftrag_kontrolle'), n = a => A.filter(e => e.art === a).length, u = A.filter(e => e.art === 'auftrag_uebergabe');   // Kontrolle: T9
     if (n('auftrag_angenommen') !== 1 || u.length !== 2 || n('auftrag_ende') !== 1 || A.length !== 4) f.push(art + ': ' + A.map(e => e.art).join(','));
     if (u.some(e => e.reichweite !== SOLL.uebergabe_m || e.dauer !== SOLL.ereignis_s)) f.push(art + ' Übergabe-Ereignis ' + JSON.stringify(u.map(e => [e.reichweite, e.dauer])));
     const E = A.find(e => e.art === 'auftrag_ende'); if (!E || !E.daten || E.daten.ok !== true) f.push(art + ' Ende ohne ok');
   }
-  { const { T, z } = weltMit('kurier'); nehme(T, z); T.k.aufgeben(); schritt(T, 2); const A = T.ev.filter(e => e.von === 'telefon'); if (A.map(e => e.art).join(',') !== 'auftrag_angenommen,auftrag_ende') f.push('Aufgeben: ' + A.map(e => e.art).join(',')); }
+  { const { T, z } = weltMit('kurier'); nehme(T, z); T.k.aufgeben(); schritt(T, 2); const A = T.ev.filter(e => e.von === 'telefon' && e.art !== 'auftrag_kontrolle'); if (A.map(e => e.art).join(',') !== 'auftrag_angenommen,auftrag_ende') f.push('Aufgeben: ' + A.map(e => e.art).join(',')); }
   // Gleichlauf: zwei gleiche Welten, gleicher Ablauf → gleiche Prüfsumme; Prüfsumme sieht Phase, Frist und Stufe
   { const lauf = () => { const { T, z } = weltMit('kurier'); nehme(T, z); const w = wegSoll(1, z.id, fenster(T.W.uhr.t)); an(T, w.ax, w.ay); schritt(T, 20); return T; };
     const a = lauf(), b = lauf(); if (a.W.pruefsumme() !== b.W.pruefsumme()) f.push('gleiche Welten, andere Prüfsumme');
@@ -328,6 +330,44 @@ function erledige(T, z, o = {}) {
   // Selbstprüfung des Kerns nach allen Fällen 0
   { const { T, z } = weltMit('fahrdienst'); nehme(T, z); erledige(T, z); const p = T.k.pruefe(); if (!p || Object.values(p).some(v => v !== 0)) f.push('pruefe() ' + JSON.stringify(p)); }
   pruef('T8 Ereignisse und Gleichlauf', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + 'je Auftrag 1 angenommen, 2 Übergaben (10 m, 60 s), 1 Ende; Prüfsumme gleich in gleichen Welten und sieht Phase, Stufe, Fristen');
+}
+
+// ---------- T9 Kontrolle am Ziel (A12b, Entscheidung des Projektinhabers 29.11.: „Risiko statt weniger Lohn – Polizei am Ziel, Übergaben sichtbar“) ----------
+// Soll (Bauzettel bauzettel-ueberfall-ab.md, Abschnitt 2 b): je Angebot fester Wurf wurf(saat, 'tf-ko', Zelle, Fenster) < 15 % → am Ziel steht eine Kontrolle. Sichtbar ab dem Abholen
+// (Ereignis auftrag_kontrolle am Ziel, Reichweite 30 m); wer dort abgibt, wird gesehen (gesehen({art: 'auftrag_uebergabe', x, y, nr}) → Polizei meldet wie eine gesehene Tat); Lohn und Ruf
+// bleiben (Risiko statt weniger Lohn). Wer vorher aufgibt, wird nicht gesehen. Ohne Haken gesehen läuft alles wie vorher.
+const koSoll = (saat, zid, f) => wurf(saat, 'tf-ko', zid, f) < SOLL.kontrolle_p;
+{
+  const f = [], beleg = []; let n = 0, nk = 0;
+  for (const saat of [1, 2]) { const T = welt({ saat, start: 60, tempo: 1800 });
+    for (let ff = 0; ff < 40; ff++) { T.W.laufe(ff * SOLL.fenster_s + 300 - T.W.uhr.t); const L = T.k.klingelnde(); if (!Array.isArray(L) || !L.length) continue;
+      const z = ZID.get(L[ff % L.length].id), soll = koSoll(saat, z.id, ff), e0 = T.ev.length, g0 = T.zs.gesehen.length, b0 = bar(T.g).w, r0 = T.au.ruf;
+      const r = nehme(T, z); if (!ok(r.b)) { f.push('Annehmen ' + JSON.stringify(r.b)); continue; } const { weg } = erledige(T, z); n++; if (soll) nk++;
+      const E = T.ev.slice(e0).filter(e => e.von === 'telefon' && e.art === 'auftrag_kontrolle'), G = T.zs.gesehen.slice(g0), E1 = T.ev.slice(e0).find(e => e.art === 'auftrag_ende');
+      if (!ende(T).ok) { f.push('Saat ' + saat + ' Fenster ' + ff + ': Auftrag nicht gelungen ' + JSON.stringify(ende(T))); continue; }
+      if (bar(T.g).w - b0 !== ende(T).lohn_pf || ende(T).lohn_pf <= 0) f.push('Lohn bei Kontrolle ' + soll + ': ' + (bar(T.g).w - b0));
+      if (!(T.au.ruf > r0)) f.push('Ruf bei Kontrolle ' + soll + ' nicht gestiegen');
+      if (soll) {
+        if (E.length !== 1 || Math.hypot(E[0].x - weg.bx, E[0].y - weg.by) > 0.01 || E[0].reichweite !== SOLL.kontrolle_m || E[0].dauer < SOLL.ereignis_s) f.push('Fenster ' + ff + ': Kontrolle-Ereignis ' + JSON.stringify(E.map(e => [e.x, e.y, e.reichweite, e.dauer])));
+        else if (E1 && E[0].tt >= E1.tt) f.push('Kontrolle erst mit dem Ende sichtbar');
+        if (G.length !== 1 || G[0].art !== 'auftrag_uebergabe' || Math.hypot(G[0].x - weg.bx, G[0].y - weg.by) > 0.01 || G[0].nr === undefined) f.push('Fenster ' + ff + ': gesehen ' + JSON.stringify(G));
+      } else if (E.length || G.length) f.push('Fenster ' + ff + ' ohne Kontrolle: ' + E.length + ' Ereignisse, ' + G.length + ' gesehen');
+    }
+    const p = T.k.pruefe(); if (!p || Object.values(p).some(v => v !== 0)) f.push('pruefe() ' + JSON.stringify(p)); }
+  beleg.push(n + ' Aufträge, ' + nk + ' mit Kontrolle (Soll-Wurf)'); if (n < 40 || nk < 3 || nk === n) f.push('Fall leer: ' + n + ' Aufträge, ' + nk + ' mit Kontrolle');
+  // Anteil über viele Angebote nahe 15 % (der Wurf, nicht der Kern – Fall-Beleg)
+  { let a = 0, m = 0; for (const z of ZELLEN) for (let ff = 0; ff < 30; ff++) { m++; if (koSoll(1, z.id, ff)) a++; } beleg.push('Soll-Anteil ' + (100 * a / m).toFixed(1) + ' %'); if (a / m < 0.1 || a / m > 0.2) f.push('Soll-Wurf weicht ab: ' + a + '/' + m); }
+  // aufgeben, nachdem die Kontrolle sichtbar ist: nicht gesehen, kein Lohn; ohne Haken: Lohn, kein Absturz; Prüfsumme sieht die Kontrolle
+  { let T = null, z = null, ff = 0; for (ff = 2; ff < 80 && !T; ff++) { const W = welt({ start: ff * SOLL.fenster_s + 60 }); schritt(W); const L = [...klingelSoll(1, ff).values()].sort((a, b) => a - b).filter(id => koSoll(1, id, ff)); if (L.length) { T = W; z = ZID.get(L[0]); } }
+    if (!T) f.push('Fall leer: keine Zelle mit Kontrolle'); else { ff--; const r = nehme(T, z); if (r.a && r.a.angebot && Object.keys(r.a.angebot).some(q => /kontroll/.test(q))) f.push('Kontrolle schon am Telefon zu sehen (soll: erst nach dem Abholen)'); const art = artSoll(1, z.id, ff), w = wegSoll(1, z.id, ff); if (art === 'fahrdienst') T.zs.auto = { id: 'A1', v: 0 };
+      an(T, w.ax, w.ay); schritt(T, 2); const X = T.k.auftrag;
+      if (!ok(r.b) || !X) f.push('Fall leer: kein Auftrag mit Kontrolle'); else { const s0 = T.W.pruefsumme(), k = Object.keys(X).find(q => /kontroll/.test(q));
+        if (!k) f.push('Auftrag trägt die Kontrolle nicht'); else { const alt = X[k]; X[k] = !alt; if (T.W.pruefsumme() === s0) f.push('Prüfsumme sieht die Kontrolle nicht'); X[k] = alt; }
+        const b0 = bar(T.g).w; T.k.aufgeben(); schritt(T, 2); if (T.zs.gesehen.length) f.push('aufgegeben, trotzdem gesehen'); if (bar(T.g).w !== b0) f.push('aufgegeben, trotzdem Lohn');
+        if (!T.ev.some(e => e.art === 'auftrag_kontrolle')) f.push('Kontrolle vor dem Aufgeben nicht sichtbar'); }
+      const U = welt({ start: ff * SOLL.fenster_s + 60, ohneGesehen: true }); schritt(U); const b1 = bar(U.g).w; const r2 = nehme(U, z); if (ok(r2.b)) { try { erledige(U, z); } catch (e) { f.push('ohne Haken: ' + e.message); } }
+      if (!ende(U).ok || bar(U.g).w - b1 !== lohnSoll(art, 0)) f.push('ohne Haken gesehen: ' + JSON.stringify(ende(U)) + ' ' + (bar(U.g).w - b1)); } }
+  pruef('T9 Kontrolle am Ziel', !f.length, (f.length ? 'FEHLER ' + f.slice(0, ZEIG).join(' · ') + ' · ' : '') + beleg.join(', ') + '; Kontrolle sichtbar ab dem Abholen (30 m am Ziel), Abgabe dort gesehen, Lohn und Ruf bleiben, Aufgeben entkommt');
 }
 
 // ---------- T1 Geld stimmt: zwei Welten mit und ohne Aufträge (Wirtschaft I, 3 Spieltage) – jeder Topf außer Bargeld nach jedem Spieltag gleich (LA6); dazu der Langlauf ----------

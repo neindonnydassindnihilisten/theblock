@@ -7,7 +7,7 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['GT1 Telefon in der Gesamtwelt', 'GT2 Festnahme, Gewahrsam und drinnen', 'GT3 im eigenen Auto und als Fahrgast', 'GT4 Fahndung der Polizei I', 'GT5 Gleichlauf und unberührt'];
+const PRUEF = ['GT1 Telefon in der Gesamtwelt', 'GT2 Festnahme, Gewahrsam und drinnen', 'GT3 im eigenen Auto und als Fahrgast', 'GT4 Fahndung der Polizei I', 'GT5 Gleichlauf und unberührt', 'GT6 Kontrolle am Ziel meldet der Polizei'];
 const SOLL = { spielsek: 30, viertel: 7, ruf: 3, lohn_kurier_pf: 50000, lohn_fd_pf: 30000, nah_m: 3 };
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
@@ -130,6 +130,24 @@ const nehme = (T, z) => { an(T, z.x + 1, z.y); const a = T.Tf.abnehmen(); return
   if (O.Tf) f.push('Welt ohne Kern hat ein Telefon');
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'zweimal ' + s1 + '; ohne Handlung alle Töpfe wie ohne Kern');
 }
+
+// ---------- GT6 Kontrolle am Ziel (A12b, Entscheidung des Projektinhabers 29.11.): Abgabe unter Kontrolle → Polizei I meldet wie eine von einer Einheit gesehene Tat, Fahndung am Ziel ----------
+// Soll: eine Meldung mit Quelle „polizei“ und Art auftrag_uebergabe, Fahndung ab Stufe 1 (Schwere 1 × 2 gesehen ≥ 1 Punkt), Ort der Fahndung am Ziel; ohne Kontrolle keine Meldung. Lohn bleibt.
+{
+  const f = []; let beleg = '';
+  const lauf = mit => { const T = welt(); if (!T.Tf) return { T, A: null }; spielmin(T, 1); let z = null;
+    for (let i = 0; i < 40 && !z; i++) { const ff = M.TF.fenster(T.W.uhr.t); z = T.Tf.klingelnde().find(q => M.TF.art_von(saat, q.id, ff) === 'kurier' && (M.TF.wurf(saat, 'tf-ko', q.id, ff) < 0.15) === mit) || null; if (!z) T.W.laufe(6 * 3600); }
+    if (!z) return { T, A: null }; const b0 = bar(T), m0 = T.P.meldungen.length, A = nehme(T, z); if (!A) return { T, A: null };
+    an(T, A.a.x, A.a.y); spielmin(T, 0.2); an(T, A.b.x, A.b.y); spielmin(T, 0.2); return { T, A, b0, M: T.P.meldungen.slice(m0) }; };
+  { const { T, A, b0, M: L } = lauf(true); if (!A) f.push('Fall leer: kein Kurier mit Kontrolle'); else {
+      const m = L.filter(q => q.art === 'auftrag_uebergabe'), Fa = T.P.fahndung;
+      if (m.length !== 1 || m[0].quelle !== 'polizei') f.push('Meldungen ' + JSON.stringify(m));
+      if (!(Fa.stufe >= 1) || !Fa.ort || Math.hypot(Fa.ort.x - A.b.x, Fa.ort.y - A.b.y) > 5) f.push('Fahndung ' + JSON.stringify({ stufe: Fa.stufe, ort: Fa.ort }) + ' statt am Ziel ' + A.b.x + ',' + A.b.y);
+      if (!T.Tf.zuletzt || !T.Tf.zuletzt.ok || bar(T).w - b0.w !== SOLL.lohn_kurier_pf) f.push('Lohn unter Kontrolle ' + (bar(T).w - b0.w));
+      beleg = 'Kurier unter Kontrolle: Meldung ' + (m[0] ? m[0].quelle : '-') + ', Fahndung Stufe ' + Fa.stufe + ' am Ziel, Lohn ' + (bar(T).w - b0.w) / 100 + ' DM'; } }
+  { const { T, A, M: L } = lauf(false); if (!A) f.push('Fall leer: kein Kurier ohne Kontrolle'); else { if (L.some(q => q.art === 'auftrag_uebergabe') || T.P.fahndung.stufe) f.push('ohne Kontrolle gemeldet: ' + JSON.stringify(L)); beleg += '; ohne Kontrolle keine Meldung'; } }
+  pruef(PRUEF[5], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg);
+}
 const gruen = erg.filter(e => e.ok).length;
 // Gegenproben: die Verknüpfungen des Telefons in gesamt.js (markierte Stelle AUSBAU-A, Paket A9)
 const MU = [
@@ -142,8 +160,12 @@ const MU = [
   ['GT4 Fahndung nicht verbunden', 'drin: () => !!(T.Q && T.Q.drin), fahndung: stufe, festnahmen:', 'drin: () => !!(T.Q && T.Q.drin), fahndung: () => 0, festnahmen:'],
   ['GT3 eigenes Auto nicht verbunden', 'auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null),', 'auto: () => null,'],
   ['GT3 Auto ohne Tempo', 'auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null),', 'auto: () => (T.auto ? { id: T.auto.id, v: 0 } : null),'],
-  ['GT3 Fahrgast zählt nicht', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });', 'unterwegs: () => false, saat: o.saat ?? 1 });'],
-  ['GT5 andere Saat', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: 99 });']
+  ['GT3 Fahrgast zählt nicht', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1,', 'unterwegs: () => false, saat: o.saat ?? 1,'],
+  ['GT5 andere Saat', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1,', 'unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: 99,'],
+  // A12b (Lauf 15): Kontrolle am Ziel
+  ['GT6 Kontrolle nicht an die Polizei', "if (!Ta.gemeldet) T.P.meldung(Ta, 'polizei', true, 'kontrolle'); } });", '} });'],
+  ['GT6 Kontrolle als Zeuge statt Einheit', "if (!Ta.gemeldet) T.P.meldung(Ta, 'polizei', true, 'kontrolle'); } });", "if (!Ta.gemeldet) T.P.meldung(Ta, 'zeuge', true, 'kontrolle'); } });"],
+  ['GT6 Kontrolle am Ort der Zelle', 'x: e.x, y: e.y, daten: {} }); if (!Ta.gemeldet)', 'x: 0, y: 0, daten: {} }); if (!Ta.gemeldet)']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !arg('--gesamt')) {
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }

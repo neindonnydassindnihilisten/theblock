@@ -1,0 +1,3 @@
+Ausgangswert GT6 (Lauf 15, A12b) am Zusammenbau gesamt.js vor dem Haken gesehen (git HEAD e27cb36):
+  ✗ GT6 Kontrolle am Ziel meldet der Polizei – FEHLER Meldungen [] · Fahndung {"stufe":0,"ort":null} statt am Ziel 210.5,1667.8
+ERGEBNIS: 5 von 6 Prüfungen

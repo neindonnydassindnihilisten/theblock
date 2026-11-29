@@ -351,7 +351,9 @@
       fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), festnahmen: () => (Q ? Q.z.festnahmen || 0 : 0), gewahrsam: () => !!(Q && Q.gewahrsam), drin: () => !!(Q && Q.drin),
       auto: () => { const a = autoIst(); return a ? { id: 'K' + (typeof karren !== 'undefined' ? karren.indexOf(a) : 0), v: Math.abs(a.v || 0) } : null; },
       unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
-        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
+        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); },
+      // A12b: Übergabe unter Kontrolle am Ziel → Polizei I meldet wie eine gesehene Tat (wie gesamt.js)
+      gesehen: e => { const P = pz && pz.P; if (!P || !P.welt) return; const Ta = P.tat({ nr: 'tf' + e.nr + '@' + Math.round(W.uhr.t), art: e.art, x: e.x, y: e.y, daten: {} }); if (!Ta.gemeldet) P.meldung(Ta, 'polizei', true, 'kontrolle'); } });
     W.melde_an('telefon', 'folgen', tf); tf.verbinde(W);
     // klingelnde Zellen als gelbe Säule (3 m, bis 400 m), Abholung rot, Ziel grün (nur im laufenden Auftrag, bis 2 km – das Ziel soll man von Weitem suchen können)
     const vorher9 = window.__k3zeichne; let gezeichnet9 = 0;
@@ -359,7 +361,9 @@
       if (vorher9) vorher9(kasten, bodenY, eye, AF);
       gezeichnet9 = 0; const nah = q => Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) < 400;
       for (const z of tf.klingelnde()) if (nah(z)) { kasten(z.x, bodenY(z.x, z.y) + 1.5, z.y, 0, 0.6, 0.6, 3.0, [0.95, 0.8, 0.15]); gezeichnet9++; }
-      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; if (Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) < 2000) { kasten(q.x, bodenY(q.x, q.y) + 1.0, q.y, 0, 0.5, 0.5, 2.0, X.phase === 'abholen' ? [0.85, 0.2, 0.2] : [0.2, 0.75, 0.3]); gezeichnet9++; } }
+      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; if (Math.abs(q.x - eye[0]) + Math.abs(q.y - eye[2]) < 2000) { kasten(q.x, bodenY(q.x, q.y) + 1.0, q.y, 0, 0.5, 0.5, 2.0, X.phase === 'abholen' ? [0.85, 0.2, 0.2] : [0.2, 0.75, 0.3]); gezeichnet9++; } 
+        // A12b: Kontrolle am Ziel nach dem Abholen sichtbar – zwei blaue Kästen neben dem Ziel (Platzhalter für Polizei)
+        if (X.kontrolle && X.phase !== 'abholen' && Math.abs(X.b.x - eye[0]) + Math.abs(X.b.y - eye[2]) < 400) { for (const d of [-4, 4]) kasten(X.b.x + d, bodenY(X.b.x + d, X.b.y + 3) + 0.9, X.b.y + 3, 0, 0.5, 0.5, 1.8, [0.15, 0.25, 0.8]); gezeichnet9 += 2; } }
     };
     const G9 = gruppe('Ausbau A9 (Probe): Telefon-Aufträge'); let m9 = '';
     const GRUND = { gewahrsam: 'im Gewahrsam', drinnen: 'erst rausgehen', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', im_auto: 'erst aussteigen – abnehmen nur zu Fuß', fahndung: 'die Polizei sucht dich (ab Stufe 2 nimmt der [Auftraggeber] nichts an)',
@@ -374,7 +378,7 @@
       z.push('Ruf ' + (au ? au.ruf : 0) + ' → Stufe ' + TFK.stufe_nach_ruf(au ? au.ruf : 0, tf.R) + ' · Zeitfenster bis ' + String(Math.floor(((f + 1) * tf.R.fenster_s % 86400) / 3600)).padStart(2, '0') + ':00 · klingelnd: ' + tf.klingelnde().length);
       if (n && !tf.auftrag) z.push('nächste klingelnde Zelle: ' + n[0].id + ' (' + n[0].v + ') in ' + Math.round(n[1]) + ' m – Angebot: ' + TFK.art_von(tf.saat, n[0].id, f));
       if (tf.angebot && !tf.auftrag) { const a = tf.angebot; z.push('Angebot [Auftraggeber]: ' + ART[a.art] + ', Stufe ' + a.stufe + ', Lohn ' + dm(a.lohn_pf) + ' schwarz, Frist ' + Math.round(a.frist_s) + ' echte s ab der Abholung'); }
-      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; z.push('Auftrag ' + X.art + ' (Stufe ' + X.stufe + ', ' + dm(X.lohn_pf) + '): ' + PH[X.phase] + ' – Ziel in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s'); }
+      const X = tf.auftrag; if (X) { const q = X.phase === 'abholen' ? X.a : X.b; z.push('Auftrag ' + X.art + ' (Stufe ' + X.stufe + ', ' + dm(X.lohn_pf) + '): ' + PH[X.phase] + ' – Ziel in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s'); if (X.kontrolle && X.phase !== 'abholen') z.push('Kontrolle am Ziel (blau): wer dort abgibt, wird gesehen – aufgeben geht'); }
       if (tf.zuletzt) { const L = tf.zuletzt; z.push('zuletzt: ' + L.art + ' – ' + (L.ok ? 'geschafft, ' + dm(L.lohn_pf) + ' schwarz' + (au ? ', Ruf +' + au.R.quellen.auftrag : '') : 'gescheitert: ' + (GRUND[L.grund] || L.grund))); }
       if (m9) z.push(m9); return z.join('\n'); };
     const zeichne9 = () => { zl.style.display = 'block'; zl.textContent = text9(); };

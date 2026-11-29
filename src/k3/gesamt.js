@@ -157,7 +157,10 @@
         telefone: (D.k3p && D.k3p.telefone) || [], daten: D.k3tf,
         gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin), fahndung: stufe, festnahmen: () => (T.Q ? T.Q.z.festnahmen || 0 : 0),
         auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null),
-        unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });
+        unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1,
+        // AUSBAU-A Anfang (A12b, Entscheidung des Projektinhabers 29.11.): Übergabe unter Kontrolle am Ziel → Polizei I meldet sie wie eine von einer Einheit gesehene Tat (Fahndung)
+        gesehen: e => { if (!T.P || !T.P.welt) return; const Ta = T.P.tat({ nr: 'tf' + e.nr + '@' + Math.round(W.uhr.t), art: e.art, x: e.x, y: e.y, daten: {} }); if (!Ta.gemeldet) T.P.meldung(Ta, 'polizei', true, 'kontrolle'); } });
+        // AUSBAU-A Ende
       W.melde_an('telefon', 'folgen', T.Tf); T.Tf.verbinde(W);
     }
     // Paket A10a (29.11.2026, Auftrag 2026-11-29-0602-ausbau-a): Sucht – Rauchen, Entzug, Nüchternheit; Kippen aus Läden der Wirtschaft, Gewahrsam aus Polizei II; im eigenen Auto erlaubt

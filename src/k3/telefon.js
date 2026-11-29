@@ -1,4 +1,7 @@
 // THE BLOCK – Telefon-Aufträge: klingelnde Münztelefone, Kurier und Fahrdienst (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A9; Bauzettel docs/plan/bauzettel-telefon-ab.md).
+// Fassung 3 (Lauf 15, 29.11.2026, A12b – Entscheidung des Projektinhabers 29.11.: „Risiko statt weniger Lohn“): je Angebot fester Wurf, ob am Ziel eine Kontrolle steht (15 %, A);
+// sichtbar ab dem Abholen (Ereignis auftrag_kontrolle am Ziel, 30 m); wer dort abgibt, wird gesehen (Haken gesehen → Polizei meldet wie eine gesehene Tat); Lohn und Ruf bleiben; Aufgeben entkommt.
+// Geschrieben nach T9 in test/k3-telefon.cjs (Ausgangswert art/karte3/telefon-kontrolle-ausgangswert.txt: T9 rot). Kontrollen unterwegs und Wachen mit Kampf: später (Bauzettel bauzettel-ueberfall-ab.md).
 // Fassung 2 (Lauf 11, 29.11.2026, nach dem zweiten Prüfer: 14 Befunde, 16 von 28 Varianten grün): nach einem angenommenen Auftrag klingelt im selben Zeitfenster keine Zelle mehr,
 // Lohn × (1 + 0,5 × Stufe), Kurier-Frist 3,5 / 4,25 / 5,0 m/s, ein Angebot verfällt beim Fensterwechsel und beim Weggehen, ohne eigenes Auto kein Fahrdienst-Angebot,
 // Lohn und Ruf nur nach gelungener Buchung, Prüfsumme mit Auto, Tempo und Angebot.
@@ -25,7 +28,8 @@
     stufen: [0, 12, 35],     // Stufe 1 ab Ruf 12, Stufe 2 ab Ruf 35 (Juwelier, Transporter – aufstieg.js)
     sperre_fahndung: 2,      // ab dieser Fahndungsstufe kein Abnehmen und Annehmen (wie Taxi-Anruf)
     art_p: 0.5,              // Anteil Kurier unter den Angeboten (A)
-    uebergabe_m: 10, ereignis_s: 60      // Ereignisse 60 Spielsekunden (wie fund.js)
+    uebergabe_m: 10, ereignis_s: 60,     // Ereignisse 60 Spielsekunden (wie fund.js)
+    kontrolle_p: 0.15, kontrolle_m: 30   // Fassung 3: Kontrolle am Ziel je Angebot (A), sichtbar im Umkreis (A)
   };
   // fester Zufall ohne fremde Datei: FNV-1a über die Teile, danach gemischt – wie fund.js, eigener Strang „tf-…“
   function wurf(...teile) {
@@ -48,18 +52,19 @@
 
   class Telefon {
     // o: geld, daten (art/karte3/telefon-daten.json), telefone (polizei-daten.json → telefone: nur Zellen, die es dort gibt, mit deren Lage), aufstieg (optional), fahndung () → Stufe,
-    //    festnahmen () → Zähler, gewahrsam, drin, unterwegs () → ja/nein, auto () → {id, v} oder nichts (eigenes Auto des Spielers), saat, regeln (überschreibt REGELN)
+    //    festnahmen () → Zähler, gewahrsam, drin, unterwegs () → ja/nein, auto () → {id, v} oder nichts (eigenes Auto des Spielers), saat, regeln (überschreibt REGELN),
+//    gesehen ({art, x, y, nr}) – Fassung 3: Übergabe unter Kontrolle (gesamt.js gibt sie der Polizei)
     constructor(o) {
       if (!o || !o.geld) throw new Error('Telefon braucht geld (geld.js)');
       this.g = o.geld; this.au = o.aufstieg || null; this.R = Object.assign({}, REGELN, o.regeln || {}); this.saat = o.saat ?? 1;
       const nein = () => false; this.fahndung = o.fahndung || (() => 0); this.festnahmen = o.festnahmen || (() => 0);
-      this.gewahrsam = o.gewahrsam || nein; this.drin = o.drin || nein; this.unterwegs = o.unterwegs || nein; this.auto = o.auto || (() => null); this.mit_auto = !!o.auto;
+      this.gewahrsam = o.gewahrsam || nein; this.drin = o.drin || nein; this.unterwegs = o.unterwegs || nein; this.auto = o.auto || (() => null); this.mit_auto = !!o.auto; this.gesehen = o.gesehen || null;
       const D = o.daten || {}, T = o.telefone ? new Map(o.telefone.map(t => [t[0], t])) : null;
       this.zellen = (D.zellen || []).filter(z => !T || T.has(z.id)).map(z => ({ id: z.id, x: T ? T.get(z.id)[1] : z.x, y: T ? T.get(z.id)[2] : z.y, v: z.v, kurier: z.kurier || [], fahrdienst: z.fahrdienst || [] }));
       this.zid = new Map(this.zellen.map(z => [z.id, z]));
       this.welt = null; this.f = null; this.kl = new Map(); this.pause_f = null;
       this.angebot = null; this.auftrag = null; this.zuletzt = null; this.nr = 0;
-      this.z = { abgenommen: 0, angenommen: 0, erfolg: 0, gescheitert: 0, lohn_pf: 0, zeit: 0, zu_spaet: 0, festnahme: 0, ausgestiegen: 0, aufgegeben: 0, buchung: 0, ereignisse: 0 };
+      this.z = { abgenommen: 0, angenommen: 0, erfolg: 0, gescheitert: 0, lohn_pf: 0, zeit: 0, zu_spaet: 0, festnahme: 0, ausgestiegen: 0, aufgegeben: 0, buchung: 0, ereignisse: 0, kontrolle: 0, gesehen: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     jetzt() { return this.welt ? this.welt.uhr.t : 0; }
@@ -88,8 +93,9 @@
       const z = this.zid.get(L.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0].id), f = this.f;
       const art = this.mit_auto ? art_von(this.saat, z.id, f, this.R) : 'kurier', wege = z[art]; if (!wege.length) return this._nein('nichts_hier');
       const weg = Math.floor(wurf(this.saat, 'tf-weg', z.id, f) * wege.length), W = wege[weg], st = stufe_nach_ruf(this.au ? this.au.ruf : 0, this.R);
-      this.angebot = { zelle: z.id, fenster: f, art, stufe: st, weg, lohn_pf: lohn_pf(art, st, this.R), frist_s: frist_s(art, W, st, this.R), a: { id: W.a, x: W.ax, y: W.ay }, b: { id: W.b, x: W.bx, y: W.by } };
-      this.z.abgenommen++; return { ok: true, angebot: Object.assign({}, this.angebot, { a: Object.assign({}, this.angebot.a), b: Object.assign({}, this.angebot.b) }) };
+      this.angebot = { zelle: z.id, fenster: f, art, stufe: st, weg, lohn_pf: lohn_pf(art, st, this.R), frist_s: frist_s(art, W, st, this.R), kontrolle: wurf(this.saat, 'tf-ko', z.id, f) < this.R.kontrolle_p, a: { id: W.a, x: W.ax, y: W.ay }, b: { id: W.b, x: W.bx, y: W.by } };
+      this.z.abgenommen++; const ang = Object.assign({}, this.angebot, { a: Object.assign({}, this.angebot.a), b: Object.assign({}, this.angebot.b) }); delete ang.kontrolle;   // am Telefon nicht zu sehen
+      return { ok: true, angebot: ang };
     }
     annehmen() {
       const A = this.angebot; if (!A || this.auftrag) return this._nein('kein_angebot');
@@ -103,6 +109,9 @@
       return { ok: true, auftrag: { nr: this.nr, art: A.art, stufe: A.stufe, phase: 'abholen' } };
     }
     aufgeben() { if (!this.auftrag) return this._nein('kein_auftrag'); this._ende(false, 'aufgegeben'); return { ok: true }; }
+    // Fassung 3: nach dem Abholen ist die Kontrolle am Ziel zu sehen; Abgabe dort wird gesehen
+    _abgeholt(X) { if (X.kontrolle) { this.z.kontrolle++; this._melde('auftrag_kontrolle', X.b.x, X.b.y, this.R.kontrolle_m, { nr: X.nr }); } }
+    _abgabe(X) { if (X.kontrolle) { this.z.gesehen++; if (this.gesehen) this.gesehen({ art: 'auftrag_uebergabe', x: X.b.x, y: X.b.y, nr: X.nr }); } }
     _ende(ok, grund) {
       const X = this.auftrag; this.auftrag = null; let lohn = 0;
       if (ok) {
@@ -124,17 +133,17 @@
       const nah = (q, r) => Math.hypot(q.x - p.x, q.y - p.y) <= r;
       if (X.art === 'kurier') {
         if (!this._zufuss()) return;
-        if (X.phase === 'abholen' && nah(X.a, this.R.kurier_m)) { X.phase = 'bringen'; X.bis_t = t + X.frist_s * X.tempo; this._melde('auftrag_uebergabe', X.a.x, X.a.y, this.R.uebergabe_m, { nr: X.nr, wo: 'a' }); }
-        else if (X.phase === 'bringen' && nah(X.b, this.R.kurier_m)) { this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._ende(true); }
+        if (X.phase === 'abholen' && nah(X.a, this.R.kurier_m)) { X.phase = 'bringen'; X.bis_t = t + X.frist_s * X.tempo; this._melde('auftrag_uebergabe', X.a.x, X.a.y, this.R.uebergabe_m, { nr: X.nr, wo: 'a' }); this._abgeholt(X); }
+        else if (X.phase === 'bringen' && nah(X.b, this.R.kurier_m)) { this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._abgabe(X); this._ende(true); }
         return;
       }
       const A = this.auto(), steht = A && Math.abs(A.v || 0) < this.R.steht_v && !this.unterwegs() && !this.drin() && !this.gewahrsam();
       if (X.phase === 'abholen') {
-        if (steht && nah(X.a, this.R.fahrgast_m)) { X.phase = 'fahren'; X.auto = A.id; X.bis_t = t + X.frist_s * X.tempo; this._melde('auftrag_uebergabe', X.a.x, X.a.y, this.R.uebergabe_m, { nr: X.nr, wo: 'a' }); }
+        if (steht && nah(X.a, this.R.fahrgast_m)) { X.phase = 'fahren'; X.auto = A.id; X.bis_t = t + X.frist_s * X.tempo; this._melde('auftrag_uebergabe', X.a.x, X.a.y, this.R.uebergabe_m, { nr: X.nr, wo: 'a' }); this._abgeholt(X); }
         return;
       }
       if (!A || A.id !== X.auto) return this._ende(false, 'ausgestiegen');
-      if (steht && nah(X.b, this.R.fahrgast_m)) { this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._ende(true); }
+      if (steht && nah(X.b, this.R.fahrgast_m)) { this._melde('auftrag_uebergabe', X.b.x, X.b.y, this.R.uebergabe_m, { nr: X.nr, wo: 'b' }); this._abgabe(X); this._ende(true); }
     }
     // ---------- Prüfsumme und Selbstprüfung ----------
     pruefe() {
@@ -144,9 +153,9 @@
     }
     zustand() {
       const z = Object.values(this.z); z.push(this.f === null ? -1 : this.f, this.pause_f === null ? -1 : this.pause_f, this.nr);
-      const A = this.angebot; z.push(A ? 1 : 0); if (A) z.push(A.zelle, A.fenster, A.art === 'kurier' ? 1 : 2, A.stufe, A.weg, A.lohn_pf, A.frist_s);
+      const A = this.angebot; z.push(A ? 1 : 0); if (A) z.push(A.zelle, A.fenster, A.art === 'kurier' ? 1 : 2, A.stufe, A.weg, A.lohn_pf, A.frist_s, A.kontrolle ? 1 : 0);
       const X = this.auftrag; z.push(X ? 1 : 0);
-      if (X) z.push(X.nr, X.zelle, X.art === 'kurier' ? 1 : 2, X.stufe, X.weg, PHASE[X.phase] || 0, X.bis_t, X.lohn_pf, X.festn0, X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s);
+      if (X) z.push(X.nr, X.zelle, X.art === 'kurier' ? 1 : 2, X.stufe, X.weg, PHASE[X.phase] || 0, X.bis_t, X.lohn_pf, X.festn0, X.auto ? zahl(X.auto) : 0, X.tempo, X.frist_s, X.kontrolle ? 1 : 0);
       return z;
     }
   }
