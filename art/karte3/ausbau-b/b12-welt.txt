@@ -6,3 +6,9 @@ k3-polizeiwagen-welt rc=0 dauer=33s: B5 WELT: ok
 k3-autoklau-welt rc=0 dauer=23s: B6 WELT: ok
 k3-schaden-welt rc=0 dauer=21s: B7 WELT: ok
 k3-autohaendler-welt rc=0 dauer=21s: B8 WELT: ok
+k3-rennen-welt rc=0 dauer=23s: B9 WELT: ok
+k3-nebenspur-welt rc=0 dauer=22s: B1F WELT: ok
+k3-gegenrichtung-welt rc=0 dauer=35s: B1G WELT: ok
+k3-nebenspur-welt Gegenprobe rc=0: Gegenprobe (ohne B1f): rot – richtig: Verkehrskern ohne B1f (NB oder nebenspur fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)
+k3-gegenrichtung-welt Gegenprobe rc=0: Gegenprobe (ohne B1g): rot – richtig: Verkehrskern ohne B1g (GG oder gegenspur fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)
+ENDE

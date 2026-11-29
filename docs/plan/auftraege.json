@@ -27881,61 +27881,54 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Behebung B1g im Verkehrskern (verkehr.js, markiert AUSBAU-B). Spurnetz, Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“).",
-   "status": "läuft",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
      "text": "Bauzettel B1g mit Verbindungsplan, Quellen (StVO § 6) und Annahmen",
-     "status": "offen",
-     "fehlt": "noch nicht geschrieben"
+     "status": "fertig"
     },
     {
      "nr": 2,
      "text": "Prüfung zuerst: Szenen an echten Knicken mit Gegenverkehr (langer Wagen und Pkw), Langlauf Wallring; Ausgangswert am alten Kern",
-     "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "status": "fertig"
     },
     {
      "nr": 3,
      "text": "Regel im Kern verkehr.js (markiert AUSBAU-B): wer in die Gegenrichtung ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; Gegenverkehr hat Vorrang; nichts hängt für immer (Geduld wie Regel 8)",
-     "status": "offen",
-     "fehlt": "noch nicht gebaut"
+     "status": "fertig"
     },
     {
      "nr": 4,
      "text": "Gegenproben (Mutationen des Kerns) alle rot",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "fertig"
     },
     {
      "nr": 5,
      "text": "Die acht Pflichtprüfungen nach der Änderung an verkehr.js wie vorher, Prüfungen der Spur ohne Gegenproben grün",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "teilweise",
+     "fehlt": "Pflichtprüfungen wie vorher (b11-nach-*.txt), B2–B9 grün; aber k3-nebenspur N5 und k3-verkehr-b1 V8 rot durch B1g (Lauf 12, b12-n5-befund.txt, b12-v8-befund.txt), nicht behoben (W64)"
     },
     {
      "nr": 6,
      "text": "Ladetests der Spur ok, Sprungpunkt „Test: …“ für B1g in der Probe",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "fertig"
     },
     {
      "nr": 7,
      "text": "Zweiter Prüfer als Subagent, Befunde behoben",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "fertig"
     },
     {
      "nr": 8,
      "text": "Spurnetz (tools/karte3/spurnetz3.py, art/karte3/spurnetz.json), Hauptspieldatei, fahren.js, Motor unverändert",
-     "status": "offen",
-     "fehlt": "am Ende prüfen"
+     "status": "fertig"
     },
     {
      "nr": 9,
      "text": "Wahl in wahlen-b.md, Kurzstand neu gefasst, Frage B1g in Abschnitt 6 als beantwortet vermerkt, Sperre frei",
-     "status": "offen",
-     "fehlt": "am Ende"
+     "status": "teilweise",
+     "fehlt": "Wahl W61–W63, Kurzstand Fassung 11 und Sperre in Lauf 12 nachgeführt; offen bleibt die Entscheidung des Projektinhabers zu N5/V8"
     }
    ]
   },
@@ -27952,33 +27945,39 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Kein neuer Bau. Am letzten hochgeladenen Stand (5ab82eb) neu messen: amtlicher Lauf test/k3-gegenrichtung.cjs mit 40 Gegenproben, Prüfungen der Spur ohne Gegenproben (B1–B9, B1f), Probe neu bauen (falls veraltet), Ladetests der Spur mit Gegenproben, Abnahme lesen; Kurzstand und Sperre (frei) nachführen. Neue Fehler nur mit Prüfung zuerst beheben.",
-   "status": "läuft",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
      "text": "Amtlicher Lauf B1g: 19 Prüfungen grün, 40 Gegenproben rot, unveränderter Kern im selben Modus ohne Rot",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "fertig"
     },
     {
      "nr": 2,
      "text": "Prüfungen der Spur ohne Gegenproben (B1–B9, B1f) grün nach B1g",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "teilweise",
+     "fehlt": "N5 (k3-nebenspur) und V8 (k3-verkehr-b1) rot durch B1g – Befund, nicht behoben (W64)"
     },
     {
      "nr": 3,
      "text": "Probe mit dem aktuellen Kern, Ladetests der Spur ok (mit Gegenproben B1f, B1g), Hauptspieldatei byte-gleich",
-     "status": "offen",
-     "fehlt": "noch nicht gelaufen"
+     "status": "fertig"
     },
     {
      "nr": 4,
      "text": "Abnahme gelesen, eigene Fehler behoben; Kurzstand neu gefasst; Sperre frei; hochgeladen und mit ls-remote geprüft",
-     "status": "offen",
-     "fehlt": "am Ende"
+     "status": "teilweise",
+     "fehlt": "Abnahme gelesen; offen und nicht von der Spur lösbar: Entscheidungsliste heute und Übergabe (Zusammenführen), Uhrzeiten F25 (Stopp 21:30 in den Docs); Lesenachweis der Leseliste in Lauf 12 nicht erbracht (kein Bau, die sieben Docs nicht ganz gelesen)"
     }
-   ]
+   ],
+   "vorab": {
+    "f1": "Daten: art/karte3/spurnetz.json (Spurnetz Karte 3, unverändert) über die Prüfungen test/k3-*.cjs, die dieselben Daten wie das Spiel laden; Kern src/k3/verkehr.js Stand bb1cd21 (B1g Fassung 2); Probe dist/der-block-karte3-probe-b.html. Zahlen nur aus den Ausgaben der Prüfungen (b12-*.txt), nicht aus dem Kurzstand von Lauf 11.",
+    "f2": "Annahme 1: der hochgeladene Stand 5ab82eb ist der letzte Stand von Lauf 11 – geprüft mit git log und den Messdateien (b11-*). Annahme 2: die Probe trägt den aktuellen Kern – geprüft mit grep auf die Zeile aus bb1cd21: falsch, neu gebaut. Annahme 3: die Prüfungen der Spur waren nach B1g grün – nicht angenommen, neu gemessen: N5 (k3-nebenspur) und V8 (k3-verkehr-b1) rot.",
+    "f3": "Kein Bau in diesem Lauf. Die roten N5 und V8 sind Stellen; die Ursache liegt in der neuen Wartestelle von B1g (LB37, Vergleich mit GG.min_l = Infinity). Derselbe Grund wie in Lauf 11 (LB37): eine neue Wartestelle stört die Nachbarregeln.",
+    "f4": "Gemessen mit den vorhandenen Prüfungen (test/k3-gegenrichtung.cjs mit 40 Gegenproben, die Prüfungen der Spur ohne Gegenproben, die Ladetests mit Gegenproben); Vergleichswert je Befund am selben Kern ohne B1g (Kopie mit GG.min_l = Infinity).",
+    "f5": "Kein neues Bild: Sprungpunkte „Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)“ und „… neben der Nachbarspur am Knick (Wallring, behoben)“ in der neu gebauten Probe; der Projektinhaber sieht sie nach dem Zusammenführen.",
+    "f6": "Kleinster Schritt: Befunde aufschreiben und melden, ohne verkehr.js zu ändern; der Projektinhaber entscheidet vor dem Zusammenführen (B1g so lassen, abschalten oder später beheben). Nicht angefasst: verkehr.js, fahren.js, Motor, Hauptspieldatei, Spurnetz, alt/."
+   }
   }
  ]
 }
