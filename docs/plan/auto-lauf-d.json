@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T16:07:42+01:00",
+ "herzschlag": "2026-11-29T16:17:04+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D2 Banken, Automaten, Post",
  "erledigt": [],
- "jetzt": "Lauf 1: D2 Banken/Post – Regel in laeden.py geschrieben, Probelauf laeden.py läuft seit 16:1x (rund 6 min), danach ganze Kette (11 min) und Prüfungen der Kerne; Ende D2 etwa 17:30.",
+ "jetzt": "Lauf 1: D2 – ganze Kette mit neuen Banken/Post läuft seit 16:17 (rund 12 min), danach Prüfungen der Kerne; Ende D2 etwa 17:15.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
