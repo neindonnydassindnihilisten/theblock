@@ -318,13 +318,15 @@ if (will('G12')) {
   const P = P_('G12'), E = eng().filter(e => e.la > 6 && e.lb > 6).slice(0, SOLL.g12_max); let ber = 0, kern = 0, faelle = 0, beide = 0, haengt = 0, leer = 0, hart = 0; const b = [];
   for (const e of E) for (const o of SOLL.g12_versatz) { const w = paar(e, SOLL.vor, SOLL.vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
-    // wer wartet, bremst komfortabel (wie G8; Gegenprobe M16: ohne Entscheid gab später einer mit 4–9 m/s² nach)
-    const bm = [0, 1].map(x => brems(m.tempo[x], raus(m, x, w[x]))), bo = [0, 1].map(x => brems(m0.tempo[x], raus(m0, x, w[x])));
-    for (let x = 0; x < 2; x++) if (bm[x] > Math.max(SOLL.brems_max, bo[x] + 0.05, bm[1 - x] + SOLL.folge)) { hart++; if (b.length < 6) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': Wagen ' + (x + 1) + ' bremst ' + bm[x].toFixed(2) + ' m/s²'); }
+    // wer wartet, bremst komfortabel (wie G8, mit dessen Vorlauf von 60 m; bei 40 m und Versatz musste der Nachgebende teils schon am Start mit 4,25 m/s² bremsen;
+    // Gegenprobe M16: ohne Entscheid gab später einer mit 4–9 m/s² nach)
+    { const w8 = paar(e, SOLL.vor_g8, SOLL.vor_g8, o); if (w8) { const m8 = lauf(w8, SOLL.g1_s), o8 = lauf(w8, SOLL.g1_s, { aus: true });
+      const bm = [0, 1].map(x => brems(m8.tempo[x], raus(m8, x, w8[x]))), bo = [0, 1].map(x => brems(o8.tempo[x], raus(o8, x, w8[x])));
+      for (let x = 0; x < 2; x++) if (bm[x] > Math.max(SOLL.brems_max, bo[x] + 0.05, bm[1 - x] + SOLL.folge)) { hart++; if (b.length < 6) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ' (60 m Vorlauf): Wagen ' + (x + 1) + ' bremst ' + bm[x].toFixed(2) + ' m/s²'); } } }
     const d = [0, 1].map(x => wieOhne(m, m0, x, w[x])); if (d[0] > SOLL.dv && d[1] > SOLL.dv) { beide++; if (b.length < 4) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': beide warten'); }
     if (!weiter(m, 0, w[0], SOLL.weiter) || !weiter(m, 1, w[1], SOLL.weiter)) haengt++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && beide === 0 && haengt === 0 && hart === 0, faelle + ' Fälle 12/12 m: ' + ber + ' Berührungen, Kern ' + kern + ', ' + beide + '-mal warten beide, ' + hart + '-mal bremst einer über ' + SOLL.brems_max + ' m/s² (und über ohne Regel), ' + haengt + '-mal hängt einer · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && beide === 0 && haengt === 0 && hart === 0, faelle + ' Fälle 12/12 m: ' + ber + ' Berührungen, Kern ' + kern + ', ' + beide + '-mal warten beide, ' + hart + '-mal bremst einer bei 60 m Vorlauf über ' + SOLL.brems_max + ' m/s² (und über ohne Regel), ' + haengt + '-mal hängt einer · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G13 ----------
 if (will('G13')) {

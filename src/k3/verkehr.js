@@ -53,7 +53,7 @@
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand; halt_b: wer wartet, hält mit dieser Verzögerung 1 m vor der Zone
   // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (wie halt_b: wer nachgibt, bremst erst ab halt_b – mit 3,5 musste er dann bis 5 m/s², gemessen 29.11., G19); kriech_v: wer nachgibt,
   // rechnet auch damit, dass der andere so langsam durch die Engstelle kriecht (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 2.5, kriech_v: 2.0 };
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 2.5, kriech_v: 2.0, los_n: 15 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -649,7 +649,7 @@
     }
     // Verzögerung (m/s²) für a wegen der Gegenrichtung, oder 0
     gegenspur(a) {
-      const ca = this.ggLage(a); if (!ca) return 0;
+      const ca = this.ggLage(a); if (!ca) { a.ggHalt = false; return 0; }
       const za = this.ggZone(ca.sid, a.l), na = za.find(q => q[1] >= ca.pos) || null, cav = this.ggLage(a, true) || ca;
       // wer drängt (Regel 8, unten), drängt bis aus seiner Zone
       if (!na) a.ggDraengt = false;
@@ -692,7 +692,9 @@
               if (r.ta && r.tx) break;
             }
             return r; };
-          const w0 = [konst(a)], wan = anfahren(a, ca); if (wan) w0.push(wan);
+          // eigene Verläufe: gleich schnell, anfahren – und weiter bremsend wie jetzt, so wie der andere einen rechnet (sonst sah der Sattelzug, der für die Kurve bremste, keine Berührung,
+          // der anfahrende Gegenverkehr aber schon, und der musste nachgeben – gemessen 29.11., G16)
+          const w0 = [konst(a)], wan = anfahren(a, ca), aa = Math.min(0, a.nbAcc || 0); if (wan) w0.push(wan); if (aa < 0 && !a.ggHalt) w0.push(bremsen(a.v, -aa));
           const r0 = trifft(w0); if (!r0.ta && !r0.tx) continue;
           // wer wartet: ragt nur a (und kann noch halten), wartet a – der Gegenverkehr hat Vorrang; ist x schon drin oder kann nicht mehr halten, wartet a;
           // haben beide eine Zone vor sich und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer – gleich, in wessen Zone
@@ -720,7 +722,9 @@
           // Das gilt für jeden, der wartet und eine Zone vor sich hat (auch wer bei zwei langen Wagen nachgibt: sonst wurde er beim sanften Nachgeben selbst „fest“, und der andere
           // musste mit 4,5 m/s² nachgeben – gemessen 29.11., Richtung 116/117)
           let h = 0;
-          if (!aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (bh >= GG.halt_b || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
+          // hat er einmal angefangen zu bremsen, bremst er weiter genau so, bis er steht (sonst ließ er die Bremse los, wenn der Plan unter halt_b fiel, rollte wieder an und musste am
+          // Ende mit 9 m/s² halten – gemessen 29.11., G12 Richtung 148)
+          if (!aF && na) { const D = na[0] - cav.pos - 1, bh = D > 0.05 ? a.v * a.v / (2 * D) : Infinity; if (bh >= GG.halt_b || a.ggHalt || a.v * a.v >= 2 * GG.halt_b * Math.max(0, D) - 0.01) h = Math.max(Math.min(bh, NB.brems_max), NB.brems_schritt); }
           // ragt nur er selbst, reicht das Halten vor der Zone
           if (r0.ta && !r0.tx && !aF && na) { brems = Math.max(h, brems); continue; }
           // sonst (der andere ist schon drin oder kann nicht mehr halten, oder beide ragen): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
@@ -734,9 +738,13 @@
           // und wie beim Halten vor der Zone: erst bremsen, wenn es halt_b braucht (sonst bremste er früh ganz wenig, wurde dabei immer knapper und musste spät stark nachbremsen –
           // gemessen 29.11., G12: bis 9 m/s²); wer steht oder kriecht, bleibt stehen
           const bS = ob * NB.brems_schritt;
-          brems = Math.max(bS >= GG.halt_b || a.v < GG.steh_v ? bS : 0, h, brems);
+          brems = Math.max(bS >= GG.halt_b || a.ggHalt || a.v < GG.steh_v ? bS : 0, h, brems);
         }
       }
+      // wer hält, hält bis 0,5 s lang keine Berührung mehr droht (15 Schritte; sonst ließ er für einen Schritt los, rollte an und musste dicht vor der Zone mit 9 m/s² halten –
+      // gemessen 29.11., G12 Richtung 97)
+      if (brems > 0) { a.ggLos = 0; a.ggB = brems; } else if (a.ggHalt && (a.ggLos = (a.ggLos || 0) + 1) < GG.los_n) brems = a.ggB || 0;
+      a.ggHalt = brems > 0;
       return brems;
     }
     // AUSBAU-B Ende
