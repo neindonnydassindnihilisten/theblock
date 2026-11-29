@@ -766,6 +766,11 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
+# AUSBAU-E Anfang: Innenräume (Auftrag 2026-11-29-2319-ausbau-e) – nur mit INNEN=1 (Probe-Spieldatei), sonst bleibt die Ausgabe byte-gleich
+if os.environ.get('INNEN') == '1':
+    import innen_probe as _IP
+    _IP.daten(D, K)
+# AUSBAU-E Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
@@ -773,6 +778,9 @@ if GELD_PROBE:                                                          # Zeiche
     _alt = "K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}"
     assert html.count(_alt) == 1, 'Zeichen-Haken: Stelle im Motor nicht genau einmal gefunden'
     html = html.replace(_alt, _alt[:-1] + 'if(window.__k3zeichne)window.__k3zeichne(kasten,bodenY,eye,AFARBE)}')
+# AUSBAU-E Anfang: Kern und Motor-Haken der Innenräume (nur INNEN=1)
+if os.environ.get('INNEN') == '1': html = _IP.html(html)
+# AUSBAU-E Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

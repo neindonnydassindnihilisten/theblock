@@ -1,0 +1,112 @@
+// THE BLOCK – Ladetest und Weltprüfung Innenräume in der Probe-Spieldatei (Spur E, AUSBAU-E; Auftrag 2026-11-29-2319-ausbau-e; F20, F58, F80).
+// Rechnet mit den echten Motorfunktionen der Seite (schritt, bodenY, blockiert, frei, sprung, zeichne) in Rechenschritten – ohne Grafikkarte zählt die Logik, nicht die Bildrate.
+// W0 lädt ohne Fehler, Kern = src/k3/innen.js, Daten = art/karte3/innen/innen-daten.json, Sprungpunkte · W1 Kesselhaus hinein und hinaus · W2 Treppe hinauf, Empore nicht herunter
+// W3 Wände (16 Richtungen, hinaus nur durch die Tür) · W4 Laden mit Schnitt hin und zurück · W5 Kamera und Ausblenden in allen Sichten · W6 drinnen kein Einsteigen ins Auto.
+// Gegenprobe: mit der Hauptspieldatei als Datei meldet W0 „Innenräume fehlen“. Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-innen-welt.cjs [datei]
+'use strict';
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
+(async () => {
+  const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-e.html');
+  const KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), DATEN = fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8');
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }); const f = [], erg = [];
+  const p = await b.newPage({ viewport: { width: 1200, height: 760 } }); p.on('pageerror', e => f.push('Seitenfehler: ' + e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
+  const t0 = Date.now(); await p.goto('file://' + datei);
+  try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 200000 }); } catch (e) { f.push('lädt nicht in 200 s'); }
+  console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB, geladen in', ((Date.now() - t0) / 1000).toFixed(0), 's');
+  const pr = (name, fehler, info) => { erg.push([name, !fehler.length]); console.log((fehler.length ? 'ROT  ' : 'OK   ') + name + '\n       ' + (fehler.length ? fehler : info).slice(0, 10).join('\n       ')); };
+  // W0
+  { const w = [...f]; const html = fs.readFileSync(datei, 'utf8');
+    if (!html.includes(KERN)) w.push('Kern in der Seite ≠ src/k3/innen.js');
+    const s = await p.evaluate(() => ({ innen: !!(window.D && D.innen && window.__innen), daten: D.innen ? JSON.stringify(Object.assign({}, D.innen, { raeume: D.innen.raeume.map(r => Object.assign({}, r, { waende: (r.waende || []).map(x => Object.assign({}, x, { h: undefined })) })) })) : '',
+      orte: D.orte.map(o => [o.n, o.k]) }));
+    if (!s.innen) w.push('Innenräume fehlen in der Seite');
+    else { const a = JSON.parse(DATEN), c = JSON.parse(s.daten); for (const r of c.raeume) for (const x of r.waende || []) delete x.h; if (JSON.stringify(a) !== JSON.stringify(c)) w.push('Daten der Seite ≠ art/karte3/innen/innen-daten.json'); }
+    const neu = s.orte.filter(o => o[1] === 'Neu zum Testen'), innen = s.orte.filter(o => o[0].startsWith('Test: Innen – '));
+    if (innen.length !== SOLL.orte || innen.some(o => o[1] !== 'Neu zum Testen') || neu.length !== innen.length) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in „Neu zum Testen“');
+    pr('W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)', w, ['geladen, Kern = src/k3/innen.js, Daten gleich, ' + innen.length + ' Sprungpunkte in „Neu zum Testen“']);
+    if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 7 – Abbruch nach W0'); process.exit(1); }
+  }
+  // Hilfen in der Seite: gehen mit dem Motor (schritt + Bodenhöhe wie zeichne), Sprung über den Namen
+  await p.evaluate(() => {
+    window.__t = {
+      ort: n => D.orte.findIndex(o => o.n.startsWith(n)),
+      hin: (n) => { const i = __t.ort(n); sprung(i); for (const k in taste) taste[k] = 0; const gy = bodenY(sp.x, sp.z, steht); steht = gy; return { x: sp.x, z: sp.z, y: steht }; },
+      geh: (sek, gier, tasten) => { kam.modus = 1; if (gier !== undefined) kam.gier = gier; kam.neig = -.08; for (const k of tasten || ['KeyW']) taste[k] = 1; const log = [];
+        for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); const gy = bodenY(sp.x, sp.z, steht); steht = gy; log.push([sp.x, sp.z, steht, __innen.zustand().raum]); }
+        for (const k in taste) taste[k] = 0; return log; },
+      zust: () => Object.assign(__innen.zustand(), { x: sp.x, z: sp.z, y: steht, blick: sp.blick }),
+    };
+  });
+  const I = JSON.parse(DATEN), KH = I.raeume[0], LA = I.raeume[1], imPoly = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], q = P[j]; if ((a[1] > z) !== (q[1] > z) && x < (q[0] - a[0]) * (z - a[1]) / (q[1] - a[1]) + a[0]) c = !c; } return c; };
+  // W1 Kesselhaus hinein und hinaus
+  { const w = []; const T = KH.tueren[0];
+    await p.evaluate(() => __t.hin('Test: Innen – Kesselhaus vor der Tür'));
+    const hin = await p.evaluate(g => __t.geh(4, g), Math.atan2(-T.n[0], T.n[1]));
+    const drin = await p.evaluate(() => __t.zust());
+    if (drin.raum !== KH.id || !imPoly(drin.x, drin.z, KH.umriss) || Math.abs(drin.y - KH.y0) > .01) w.push('nicht hinein: ' + JSON.stringify(drin));
+    const raus = await p.evaluate(g => __t.geh(4, g), Math.atan2(T.n[0], -T.n[1]));
+    const aus = await p.evaluate(() => __t.zust()); if (aus.raum !== null || imPoly(aus.x, aus.z, KH.umriss)) w.push('nicht hinaus: ' + JSON.stringify(aus));
+    if (hin.concat(raus).some(q => !isFinite(q[0]) || !isFinite(q[2]))) w.push('ungültige Lage');
+    pr('W1 Kesselhaus nahtlos hinein und hinaus (Motor)', w, ['hinein: drinnen bei Höhe ' + drin.y.toFixed(2) + ', hinaus: draußen bei ' + aus.y.toFixed(2)]);
+  }
+  // W2 Treppe hinauf, Empore nicht herunter außer über die Treppe
+  { const w = []; const t = KH.treppen[0], yE = KH.ebenen[1].y;
+    await p.evaluate(() => __t.hin('Test: Innen – Kesselhaus Fuß der Treppe'));
+    await p.evaluate(g => __t.geh(7, g), Math.atan2(t.d[0], -t.d[1]));
+    const oben = await p.evaluate(() => __t.zust()); if (Math.abs(oben.y - yE) > .01 || oben.ebene !== 1) w.push('nicht auf der Empore: ' + JSON.stringify(oben));
+    const log = await p.evaluate(() => { const L = []; for (let k = 0; k < 40; k++) L.push(...__t.geh(1.5, (k * 2.39) % 6.283)); return L; });
+    let unten = 0; for (const q of log) if (q[2] < yE - .01 && !imPoly(q[0], q[1], t.p)) unten++;
+    if (unten) w.push(unten + ' Bilder unter der Empore ohne Treppe');
+    pr('W2 Treppe hinauf, von der Empore nur über die Treppe (Motor)', w, ['oben auf ' + oben.y.toFixed(2) + ' m (Ebene ' + oben.ebene + '), ' + log.length + ' Bilder Zufallsweg oben: nie unten außer auf der Treppe (' + log.filter(q => q[2] < yE - .01).length + ' Bilder auf der Treppe)']);
+  }
+  // W3 Wände: aus der Halle in 16 Richtungen; hinaus nur durch die Tür
+  { const w = []; const T = KH.tueren[0]; let durch = 0;
+    for (let k = 0; k < 16; k++) {
+      await p.evaluate(() => __t.hin('Test: Innen – Kesselhaus Halle unten'));
+      const log = await p.evaluate(g => __t.geh(12, g), k * Math.PI / 8 + .05);
+      for (let i = 1; i < log.length; i++) { const a = imPoly(log[i - 1][0], log[i - 1][1], KH.umriss), c = imPoly(log[i][0], log[i][1], KH.umriss);
+        if (a && !c) { durch++; if (Math.hypot(log[i][0] - T.x, log[i][1] - T.z) > 1.2) w.push('Richtung ' + k + ': hinaus bei (' + log[i][0].toFixed(2) + ' | ' + log[i][1].toFixed(2) + '), nicht an der Tür'); } } }
+    pr('W3 Wände: 16 Richtungen aus der Halle, hinaus nur durch die Tür (Motor)', w, ['16 Wege je 12 s, ' + durch + ' davon durch die Tür hinaus, keiner durch eine Wand']);
+  }
+  // W4 Laden mit Schnitt hin und zurück
+  { const w = []; const T = LA.tueren[0];
+    await p.evaluate(() => { __t.hin('Test: Innen – Laden vor der Tür'); __innenLog.length = 0; });
+    await p.evaluate(g => __t.geh(3, g), Math.atan2(-T.n[0], T.n[1]));
+    const drin = await p.evaluate(() => __t.zust());
+    if (drin.raum !== LA.id || Math.hypot(drin.x - T.innen.x, drin.z - T.innen.z) > .05 || Math.abs(drin.y - T.innen.y) > .01) w.push('drinnen nicht hinter der Tür: ' + JSON.stringify(drin));
+    const g2 = await p.evaluate(() => sp.blick); if (Math.abs(Math.atan2(Math.sin(g2 - T.innen.blick), Math.cos(g2 - T.innen.blick))) > .01) w.push('drinnen Blick ' + g2.toFixed(3) + ' statt ' + T.innen.blick);
+    await p.evaluate(g => __t.geh(3, g), Math.atan2(T.n[0], -T.n[1]));
+    const aus = await p.evaluate(() => Object.assign(__t.zust(), { frei: frei(sp.x, sp.z, .38, steht), log: __innenLog.length }));
+    if (aus.raum !== null || Math.hypot(aus.x - T.aussen.x, aus.z - T.aussen.z) > .05) w.push('draußen nicht vor der Tür: ' + JSON.stringify(aus));
+    if (Math.abs(Math.atan2(Math.sin(aus.blick - T.aussen.blick), Math.cos(aus.blick - T.aussen.blick))) > .01) w.push('draußen Blick nicht nach draußen');
+    if (!aus.frei) w.push('Platz vor der Tür im Motor gesperrt'); if (aus.log !== 2) w.push(aus.log + ' Mal gesetzt statt 2');
+    const sh = await p.evaluate(() => { kam.modus = 1; zeichne(0); return document.querySelector('div[style*="z-index:30"]').style.opacity; });
+    pr('W4 Laden mit Schnitt hin und zurück (Motor)', w, ['drinnen hinter der Tür (Blick in den Raum), draußen ' + Math.hypot(aus.x - T.x, aus.z - T.z).toFixed(2) + ' m vor derselben Tür, Platz frei, zweimal gesetzt, Blende jetzt ' + sh]);
+  }
+  // W5 Kamera und Ausblenden: echte Kamera aus zeichne(), alle Sichten; Bilder
+  { const w = []; const bilder = [];
+    for (const [ort, raum] of [['Test: Innen – Kesselhaus Halle unten', KH], ['Test: Innen – Kesselhaus Empore', KH], ['Test: Innen – Laden Verkaufsraum', LA], ['Test: Innen – Kesselhaus vor der Tür', null]]) {
+      for (const m of [0, 1, 2, 4]) {
+        const r = await p.evaluate(([ort, m]) => { __t.hin(ort); sicht(m); kam.neig = m === 1 ? -.3 : kam.neig; schritt(0); zeichne(1 / 30); return Object.assign({ eye: eye.slice(), steht, bild: window.__innenBild }, __innen.zustand()); }, [ort, m]);
+        const name = ort.replace('Test: Innen – ', '') + ' Sicht ' + (m + 1);
+        if (raum) {
+          if (r.raum !== raum.id) { w.push(name + ': nicht drinnen'); continue; }
+          if ((m === 1 || m === 2) && !imPoly(r.eye[0], r.eye[2], raum.umriss)) w.push(name + ': Kamera außerhalb des Raums');
+          const soll = m === 0 || m === 4 ? r.steht + SOLL.schnitt_ueber : null;
+          if (soll !== null && Math.abs(r.bild.schnitt - soll) > 1e-6) w.push(name + ': Schnitt ' + r.bild.schnitt + ' statt ' + soll);
+          if (soll === null && r.bild.schnitt !== null && isFinite(r.bild.schnitt)) w.push(name + ': schneidet in Sicht ' + (m + 1));
+          if (raum.art === 'nahtlos' && (m === 0 || m === 4) && r.bild.weg <= 4) w.push(name + ': Dach nicht ausgeblendet');
+        } else if (r.raum !== null || isFinite(r.bild.schnitt) || r.bild.weg !== 4) w.push(name + ': draußen wird ausgeblendet (' + JSON.stringify(r.bild) + ')');
+        if (m !== 2) { await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'welt-' + (raum ? raum.id.split(':')[0] : 'draussen') + '-' + ort.split('– ')[1].split(' ')[1].replace(/[^a-zäöü]/gi, '') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); }
+      } }
+    pr('W5 Kamera und Ausblenden in allen Sichten (Motor, zeichne)', w, ['Schulter und Brust im Raum, von oben und isometrisch Schnitt bei Spielerhöhe + ' + SOLL.schnitt_ueber + ' m, Dach weg; draußen nichts ausgeblendet; Bilder: ' + bilder.length]);
+  }
+  // W6 drinnen kein Einsteigen
+  { const w = []; await p.evaluate(() => __t.hin('Test: Innen – Laden Verkaufsraum'));
+    const r = await p.evaluate(() => { if (typeof autoHer === 'function') { const i0 = imAuto; einAus(); return { vorher: !!i0, nachher: !!imAuto }; } return { fehlt: true }; });
+    if (r.nachher) w.push('drinnen ins Auto gestiegen'); pr('W6 drinnen kein Einsteigen ins Auto', w, ['einAus drinnen ohne Wirkung']); }
+  await b.close();
+  const n = erg.filter(e => e[1]).length; console.log('ERGEBNIS: ' + n + ' von ' + erg.length + ' Weltprüfungen grün'); process.exit(n === erg.length ? 0 : 1);
+})();

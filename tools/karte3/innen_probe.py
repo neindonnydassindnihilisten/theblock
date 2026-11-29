@@ -1,0 +1,73 @@
+# AUSBAU-E (Auftrag 2026-11-29-2319-ausbau-e, Bauzettel docs/plan/bauzettel-innen-ab.md): Innenräume in die Probe-Spieldatei.
+"""Wird von tools/karte3/welt3.py nur mit INNEN=1 benutzt (zwei Stellen, markiert AUSBAU-E). Ohne Schalter läuft hier nichts – die Ausgabe bleibt byte-gleich.
+
+daten(D, K): Hülle des Kesselhauses ohne Kollision (Wände kommen aus den Innendaten, mit Tür), Bereiche für den Körperpuffer (ix, ir), Innendaten (D['innen']),
+             Sprungpunkte „Test: Innen – …“ in der Gruppe „Neu zum Testen“ (die übrigen Punkte dieser Gruppe wandern nach „Getestet (vor dem 29.11.)“).
+html(h):     Kern src/k3/innen.js und tools/karte3/innen_motor.js hinter den Motor; sechs Textstellen im Motor (je genau einmal, sonst Abbruch)."""
+import json
+
+QUELLE = 'art/karte3/innen/innen-daten.json'
+GRUND = ('Innenräume (Probe, Spur E, Grauraum): Wände, Böden und Möbel sind Kästen, Namen in eckigen Klammern sind Platzhalter. Zettel links: Raum, Ebene, was nah ist '
+         '(Möbel, Stellflächen). Sichten: 1 von oben und 5 isometrisch (neu, gerade Projektion) blenden drinnen das Dach und alles über Kopfhöhe + 2,6 m aus; '
+         '2 Schulter und 3 Brust zeigen das Dach als Decke, die Kamera bleibt an den Wänden. ')
+FEHLT = 'Bilder, Glas in den Fenstern, Fensterblick, Außentreppe zur Wohnung, Leute und Polizei drinnen, Überfall-Ablauf (Spur A), Einrichten, weitere Vorlagen; Aussehen und Namen: Platzhalter.'
+SOLL = {
+    'k_tuer': 'Kesselhaus (nahtlos): geh durch die Tür im vorderen Anbau (1,6 m breit) hinein – kein Schnitt, die Kamera bleibt. Drinnen Vorraum, dahinter die Halle mit Dampfmaschine und Schwungrad, '
+              'sechs gelbe Stellflächen (Lagerplatz), hinten links die Treppe zur Empore (6 m), rechts im Flügel der Wohnbereich auf der Empore. Wieder hinaus durch dieselbe Tür.',
+    'k_halle': 'Kesselhaus, Halle unten. Lauf herum: Wände, Säulen, Maschine sperren; unter der Empore (Umlauf 2,2 m breit) kannst du gehen. Sieh dir alle Sichten an (1, 2, 3, 5).',
+    'k_treppe': 'Kesselhaus, Fuß der Treppe: geradeaus hinauf auf die Empore; seitlich sperren die Wangen. Oben links ins Wohnzimmer (Bett, Sofa, Tisch, Küchenzeile als Kästen) und an die Fenster zum Garten.',
+    'k_empore': 'Kesselhaus, Empore im Wohnbereich (6 m): Geländer 1 m an allen freien Kanten, herunter nur über die Treppe. Blick über das Geländer auf den Lagerplatz; Schalttafeln an der Rückwand der Empore.',
+    'k_iso': 'Kesselhaus in Sicht 5 (isometrisch): gerade Projektion von schräg oben, Q/E oder Maus drehen, Mausrad zoomt. Dach weg, Wände auf Kopfhöhe + 2,6 m abgeschnitten; geh die Treppe hinauf – der Schnitt steigt mit.',
+    'k_oben': 'Kesselhaus in Sicht 1 (von oben): Dach und Empore über dir ausgeblendet; auf der Empore siehst du sie wieder. Draußen ist alles wie vorher.',
+    'l_tuer': 'Laden mit Hinterzimmer (Vorlage, mit Schnitt): geh an die Ladentür – kurze Blende (0,3 s), dann stehst du im Verkaufsraum hinter der Tür, Blick in den Raum. Der Raum liegt an eigenem Ort (400 m über der Tür, Boden dunkel) und darf größer sein als das Haus. Zurück: an die Tür innen – du stehst 1,6 m vor derselben Tür, Blick auf die Straße.',
+    'l_verkauf': 'Laden, Verkaufsraum: Tresen mit Kasse (orange), zwei Vitrinen und Regal mit Auslage (gelb), Kundenplätze (grün), hinter dem Tresen Platz für das Personal (blau); der stille Alarm sitzt unter dem Tresen (nur Daten). Tür zum Hinterzimmer hinten rechts.',
+    'l_hinten': 'Laden, Hinterzimmer: Tresorplatz (rot) in der Ecke, Lagerplatz, Tisch, Regal. Durch die Tür nach vorn in den Verkaufsraum.',
+    'l_iso': 'Laden in Sicht 5 (isometrisch): Decke weg, Wände auf Kopfhöhe + 2,6 m abgeschnitten.'}
+
+
+def daten(D, K):
+    I = json.load(open(QUELLE))
+    for ir, r in enumerate(I['raeume']):
+        if r['art'] != 'nahtlos': continue
+        idx = {}
+        for i, k in enumerate(K['koerper']):
+            if k.get('n') != 'S-Kesselhaus': continue
+            for j, h in enumerate(r['huelle']):
+                if k['p'] == h['p'] and j not in idx: idx[j] = i
+            for h in r['aufsatz']:
+                if k['p'] == h['p']: D['haus'][i]['ix'] = 2; D['haus'][i]['ir'] = ir
+        assert len(idx) == len(r['huelle']), 'Hülle des Raums %s nicht in der Karte gefunden (%d von %d)' % (r['id'], len(idx), len(r['huelle']))
+        for j, i in idx.items(): D['haus'][i]['k'] = 0; D['haus'][i]['ix'] = 1; D['haus'][i]['ir'] = ir      # Kollision der Hülle aus; Wände aus den Innendaten
+        for w in r['waende']: w['h'] = idx[w['rolle']]
+    D['innen'] = I
+    for o in D['orte']:
+        if o.get('k') == 'Neu zum Testen': o['k'] = 'Getestet (vor dem 29.11.)'; o['neu'] = 0
+    neu = []
+    for o in I['orte']:
+        q = dict(n=o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, k='Neu zum Testen', soll=GRUND + 'Hier: ' + SOLL[o['id']], fehlt=FEHLT)
+        if 'ebene_y' in o: q['innen_y'] = o['ebene_y']
+        if 'sicht' in o: q['sicht'] = o['sicht']
+        neu.append(q)
+    D['orte'][1:1] = neu
+
+
+HAKEN = [   # (Stelle im Motor, Ersatz) – jede genau einmal
+    ('for(const h of D.haus){SH=h.sh||null;', 'for(const h of D.haus){const _ie0=k.length;SH=h.sh||null;'),
+    ('lauf+=l}\n  if(h.r3){', 'lauf+=l}\n  const _ie1=k.length;if(h.r3){'),
+    ('else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton)}\n // Schornstein', 'else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton);if(h.ix&&window.__innenBereich)__innenBereich(h,_ie0,_ie1,k.length)}\n // Schornstein'),
+    ('setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;',
+     'setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);if(window.__innenKoerper)rufe+=__innenKoerper(setz,kr);else{gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++}'),
+    ('const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}',
+     'if(window.__innenKamK)k=__innenKamK(tp,r,A,k);const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];if(window.__innenKamY)eye[1]=__innenKamY(eye,steht);fov=1.12}'),
+    ('VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));',
+     'VP=window.__innenVP&&kam.modus===4?__innenVP(w,h):mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));'),
+]
+
+
+def html(h):
+    for alt, neu in HAKEN:
+        assert h.count(alt) == 1, 'Haken im Motor nicht genau einmal gefunden: ' + alt[:60]
+        h = h.replace(alt, neu)
+    js = open('src/k3/innen.js').read() + '\n;' + open('tools/karte3/innen_motor.js').read()
+    i = h.rindex('</body></html>')
+    return h[:i] + '<script>' + js + '</script>' + h[i:]
