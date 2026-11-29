@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-11-29T18:38:44+01:00",
- "herzschlag": "2026-11-29T18:57:51+01:00",
+ "start": "2026-11-29T19:54:27+01:00",
+ "herzschlag": "2026-11-29T19:54:27+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "Lauf 2: Kurzstand lesen, dann D6 weiter",
+ "paket": "Lauf 3: Antworten b, c, f, d; dann D6b neu messen",
  "erledigt": [
   "D1",
   "D2",
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 2: Datenkette D6b Fassung 2 läuft seit 19:00 (gemeinsames Zentrum der Platten bis 300 m, Bäckerei als Goldene Kruste); Ende etwa 19:08, dann Prüfungen.",
- "notiz": "Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
+ "jetzt": "Lauf 3 seit 19:54: Sperre übernommen, lese Kurzstand und Stand von Lauf 2 (D6b nicht hochgeladen – neu messen).",
+ "notiz": "übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
