@@ -27867,6 +27867,77 @@
      "regel": "Abschnitte 3 (Autos und Fahren) und 4 (Verkehr) gelesen: Ladetests der Spur laufen in der Welt, nicht nur im Rechenkern."
     }
    }
+  },
+  {
+   "id": "2026-11-29-1522-ausbau-b",
+   "zeit": "2026-11-29 15:22",
+   "eingetragen": "29.11.2026, 15:22",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 11 – Paket B1g (Projektinhaber 29.11.2026, 13:5x, Frage zum Befund B1g – an Knicken der Spurlinien schneidet der Kasten langer Wagen in die Gegenrichtung, 119 Spurpaare mit 12 m, 26 mit 5,2 m –, Auswahl „B: Verkehr gibt nach“): „B baut heute noch ein, dass ein Wagen wartet, wenn die Gegenrichtung am Knick geschnitten würde (langer Wagen wartet nach StVO § 6).“ Nach B1f, gründlich wie jedes Paket: Bauzettel-Abschnitt mit Quellen (StVO § 6) und Annahmen; Prüfung zuerst (Szenen an echten Knicken mit Gegenverkehr, langer Wagen und Pkw, Langlauf am Wallring; Ausgangswert am alten Kern mit den gezählten 18–39 Überschneidungen in 10 Spielminuten); Regel im Kern verkehr.js (markiert AUSBAU-B): Ein Wagen, dessen Kasten am Knick in die Gegenrichtung ragen würde, fährt nicht in den Knick, solange dort Gegenverkehr ist oder kommt; der lange Wagen wartet, der Gegenverkehr hat Vorrang; nichts darf für immer hängen (Geduld wie bei Regel 8). Danach die acht Pflichtprüfungen, Gegenproben, Ladetests, zweiter Prüfer, beheben. Das Spurnetz der Karte (tools/karte3/spurnetz3.py, art/karte3/spurnetz.json) bleibt unverändert. Wahl in wahlen-b.md und Kurzstand; Frage im Kurzstand Abschnitt 6 als beantwortet vermerken.",
+   "okay": {
+    "wortlaut": "B baut heute noch ein, dass ein Wagen wartet, wenn die Gegenrichtung am Knick geschnitten würde (langer Wagen wartet nach StVO § 6).",
+    "zeit": "29.11.2026, 13:5x",
+    "nachtrag": "Auswahl „B: Verkehr gibt nach“ zur Frage B1g im Kurzstand Abschnitt 6"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Behebung B1g im Verkehrskern (verkehr.js, markiert AUSBAU-B). Spurnetz, Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Wahlen in wahlen-b.md („entschieden nach Vorschlag, 27.–29.11., kippbar“).",
+   "status": "läuft",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel B1g mit Verbindungsplan, Quellen (StVO § 6) und Annahmen",
+     "status": "offen",
+     "fehlt": "noch nicht geschrieben"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst: Szenen an echten Knicken mit Gegenverkehr (langer Wagen und Pkw), Langlauf Wallring; Ausgangswert am alten Kern",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 3,
+     "text": "Regel im Kern verkehr.js (markiert AUSBAU-B): wer in die Gegenrichtung ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; Gegenverkehr hat Vorrang; nichts hängt für immer (Geduld wie Regel 8)",
+     "status": "offen",
+     "fehlt": "noch nicht gebaut"
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben (Mutationen des Kerns) alle rot",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 5,
+     "text": "Die acht Pflichtprüfungen nach der Änderung an verkehr.js wie vorher, Prüfungen der Spur ohne Gegenproben grün",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 6,
+     "text": "Ladetests der Spur ok, Sprungpunkt „Test: …“ für B1g in der Probe",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer als Subagent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "noch nicht gelaufen"
+    },
+    {
+     "nr": 8,
+     "text": "Spurnetz (tools/karte3/spurnetz3.py, art/karte3/spurnetz.json), Hauptspieldatei, fahren.js, Motor unverändert",
+     "status": "offen",
+     "fehlt": "am Ende prüfen"
+    },
+    {
+     "nr": 9,
+     "text": "Wahl in wahlen-b.md, Kurzstand neu gefasst, Frage B1g in Abschnitt 6 als beantwortet vermerkt, Sperre frei",
+     "status": "offen",
+     "fehlt": "am Ende"
+    }
+   ]
   }
  ]
 }
