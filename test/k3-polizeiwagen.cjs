@@ -70,7 +70,8 @@ function aufSpur0(P, V, a) { const s = V.seg.get(a.seg); if (s.art === 'spur') r
 const richtungVon = (V, a) => { const s = V.seg.get(a.seg); return s.art === 'spur' ? s.r : V.N.boegen[s.b.id].von[0]; };
 function einsatzFahrt(u, t) { return u.modus === 'einsatz' && u.zr !== null && u.zr !== undefined && (u.zustand === 'zugriff' || u.zustand === 'unfall' || (u.zustand === 'einsatz' && t >= u.ab)); }
 const faehrt = (u, t) => u.r !== null && u.zr !== null && u.zr !== undefined && ['streife', 'sucht', 'einsatz', 'zugriff', 'unfall'].includes(u.zustand) && !(u.zustand === 'einsatz' && t < u.ab);
-function fahndung(T, art, quelle) { const s = T.W.spieler, Tt = T.P.tat({ nr: 'pt' + T.W.runde + art, art, x: s.x, y: s.y, daten: {} }); T.P.meldung(Tt, quelle || 'zeuge', true, null); }
+// Fahndung: Tat am Spieler oder ab m Meter neben ihm (dann fährt die Einheit dorthin, nicht zum Spieler – Fall „Einsatzfahrt kommt an“)
+function fahndung(T, art, quelle, ab) { const s = T.W.spieler, q = ab ? T.P.punkt_bei(s.x + ab, s.y) : s, Tt = T.P.tat({ nr: 'pt' + T.W.runde + art, art, x: q.x, y: q.y, daten: {} }); T.P.meldung(Tt, quelle || 'zeuge', true, null); }
 
 // ---------- Beobachter (P1–P8, P14): läuft nach jeder Runde ----------
 function beobachter(T) {
@@ -89,7 +90,7 @@ function beobachter(T) {
     for (const u of P.einheiten) {
       const a = jetzt.get(u.id), q = P.lage(u);
       if (a) {
-        B.n.wagen_runden++;
+        B.n.wagen_runden++; if (q && faehrt(u, t) && Math.hypot(q.x - sp.x, q.y - sp.y) <= SOLL.geist_m) B.n.nah++;
         // P2 Lage
         const k = V.koerper(a); if (!q || Math.hypot(q.x - k.x, q.y - k.y) > SOLL.lage_m) fehler('P2', u.id + ': Lage ' + (q ? Math.hypot(q.x - k.x, q.y - k.y).toFixed(2) + ' m' : 'null') + ' neben dem Wagen');
         const s0 = aufSpur0(P, V, a); if (u.r !== s0.r || Math.abs(u.d - s0.d) > SOLL.d_m) fehler('P2', u.id + ': r/d ' + u.r + '/' + (+u.d).toFixed(1) + ' statt ' + s0.r + '/' + s0.d.toFixed(1));
@@ -107,7 +108,7 @@ function beobachter(T) {
           if (u.weg.length) ok = nx === u.weg[0]; else ok = sg.art === 'spur' && sg.r === u.zr;
           const n = ok ? 0 : (B.unstimmig.get(u.id) || 0) + 1; B.unstimmig.set(u.id, n); if (n === SOLL.folge_runden + 1) fehler('P5', u.id + ': Wagen will nach ' + nx + ', Einheit nach ' + (u.weg[0] ?? u.zr) + ' (' + u.zustand + ')');
         }
-        const m0 = B.modus.get(u.id); if (m0 && m0.z === 'einsatz' && m0.wagen && (u.zustand === 'sucht' || u.zustand === 'steht')) B.n.ankunft++;
+        const m0 = B.modus.get(u.id); if (m0 && m0.z === 'einsatz' && m0.wagen && (u.zustand === 'sucht' || u.zustand === 'steht')) { B.n.ankunft++; const k = V.koerper(a), zp = P.punkt_bei(P.fahndung.ort ? P.fahndung.ort.x : k.x, P.fahndung.ort ? P.fahndung.ort.y : k.y); if (P.fahndung.ort && Math.hypot(k.x - zp.x, k.y - zp.y) > 15) fehler('P5', u.id + ': „angekommen“ ' + Math.round(Math.hypot(k.x - zp.x, k.y - zp.y)) + ' m vom Ziel'); }
       } else {
         // P1 Geist: fahrende Einheit ohne Wagen, ihr Punkt im Blick, bis 240 m; und außer Sicht bis 240 m ohne Wagen höchstens halten_s
         if (q && faehrt(u, t)) { const d = Math.hypot(q.x - sp.x, q.y - sp.y); if (d <= SOLL.geist_m) { B.n.nah++; if ((T.si)(q, sp)) { B.n.geist++; B.ohne.set(u.id, 0); } else { const n = (B.ohne.get(u.id) || 0) + 1; B.ohne.set(u.id, n); if (n === (SOLL.halten_s + 1) * RUNDEN) fehler('P1', u.id + ': ' + Math.round(d) + ' m außer Sicht ohne Wagen seit ' + (SOLL.halten_s + 1) + ' s'); } } else B.ohne.set(u.id, 0); }
@@ -132,12 +133,14 @@ function beobachter(T) {
 }
 const lauf = (T, B, s, jede) => { const n = Math.round(s * RUNDEN); for (let k = 0; k < n; k++) { if (jede && jede(k) === false) return k; T.W.schritt(); if (B) B.runde(); } return n; };
 
+// Für Untersuchungen: B5_LIB=1 liefert die Hilfen, ohne zu prüfen
+if (process.env.B5_LIB) { module.exports = { welt, ORT, beobachter, lauf, fahndung, wagenVon, sicht, einsatzFahrt, faehrt, aufSpur0, SOLL }; return; }
 // ================= Langläufe (Beobachter: P1–P8, P14) =================
 const LANG = [
-  { ort: 'Test: Gesamt – Markt (alles zusammen, Messwerte)', saat: 21, stunde: 14, tat: [['raub_passant', 'zeuge']], s: 120 },
+  { ort: 'Test: Gesamt – Markt (alles zusammen, Messwerte)', saat: 21, stunde: 14, tat: [['raub_passant', 'zeuge', 150]], s: 120 },
   { ort: 'Test: Verkehr B – Hupen an der Ampel (Bahnhof)', saat: 22, stunde: 17, tat: [['ueberfall_laden', 'polizei']], s: 150 },
   { ort: 'Test: Polizei II – Festnahme (Streife kommt)', saat: 23, stunde: 22, tat: [['ueberfall_laden', 'polizei'], ['ueberfall_laden', 'polizei']], s: 150 },
-  { ort: 'Test: Verkehr B – Wagentypen Hafen (Tag)', saat: 24, stunde: 9, tat: [['raub_passant', 'zeuge']], s: 120, drehen: true },
+  { ort: 'Test: Verkehr B – Wagentypen Hafen (Tag)', saat: 24, stunde: 9, tat: [['raub_passant', 'zeuge', -150]], s: 120, drehen: true },
   { ort: 'Test: Seitenstraße der Meile', saat: 25, stunde: 2, tat: [['ueberfall_laden', 'polizei']], s: 120, drehen: true },
   { ort: 'Test: Bus – Bahnhof (Linien 2 und 3)', saat: 26, stunde: 12, tat: [], s: 120, drehen: true }
 ];
@@ -145,8 +148,8 @@ const GESAMT = { erschienen: 0, entfernt: 0, einsatz_runden: 0, ankunft: 0, geis
 if (['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P14'].some(will)) {
   for (const L of LANG) {
     const T = welt({ ort: ORT(L.ort), saat: L.saat, stunde: L.stunde }), B = beobachter(T);
-    lauf(T, B, 3); for (const [art, q] of L.tat) fahndung(T, art, q);
-    lauf(T, B, L.s, k => { if (L.drehen) T.W.spieler.blick += 0.3 / RUNDEN; if (k === Math.round(L.s * RUNDEN / 2)) { B.sprung = true; T.sprung(); } });
+    lauf(T, B, 3); for (const [art, q, ab] of L.tat) fahndung(T, art, q, ab);
+    lauf(T, B, L.s, k => { if (L.drehen) T.W.spieler.blick += 0.3 / RUNDEN; if (k === Math.round(L.s * RUNDEN / 2)) { B.sprung = true; T.sprung(); Object.assign(T.W.spieler, ORT(LANG[(LANG.indexOf(L) + 1) % LANG.length].ort)); } });
     for (const k of Object.keys(GESAMT)) GESAMT[k] += B.n[k]; for (const [k, l] of Object.entries(B.f)) FEHL[k] = (FEHL[k] || []).concat(l.map(x => L.ort.replace('Test: ', '') + ': ' + x));
     ZEILEN.push(L.ort.replace('Test: ', '') + ' ' + L.stunde + ' Uhr: Wagen ' + B.n.erschienen + ', entfernt ' + B.n.entfernt + ', Einsatz-Runden ' + B.n.einsatz_runden + ', Ankünfte ' + B.n.ankunft + ', Übergaben fern ' + B.n.uebergaben + ', Stufe ' + T.P.fahndung.stufe + ', Festnahmen ' + (T.Q ? T.Q.z.festnahmen : '–'));
   }
@@ -205,13 +208,16 @@ if (will('P10')) {
   if (mit < 2) f.push('Fall leer: nur ' + mit + ' von 3 Festnahmen mit Kern');
   // Ziel hinter dem Wagen (Polizei II „kurz“): Sicht ausgeschaltet, damit der Wagen 25 m vor dir stehen darf; er fährt nicht rückwärts, kommt aber
   { const T = welt({ ort: ORT('Test: Polizei II – Festnahme (Streife kommt)'), saat: 44, sichtbar: () => false }), V = T.V, P = T.P; lauf(T, null, 1);
-    const sp = T.W.spieler, q = P.punkt_bei(sp.x, sp.y), u = P.einheiten[0]; P.stelle(u, q.r, Math.min(P.RLEN[q.r] - 1, q.d + 25), { halt: true }); lauf(T, null, 1);
+    // der Spieler steht auf der Fahrbahn (Punkt der Polizei), die Streife 25 m weiter auf derselben Richtung: Polizei II wählt das Ziel hinter ihr („kurz“, bis 40 m)
+    const sp = T.W.spieler, q = P.punkt_bei(sp.x, sp.y), u = P.einheiten[0]; sp.x = q.x; sp.y = q.y; P.stelle(u, q.r, Math.min(P.RLEN[q.r] - 1, q.d + 25), { halt: true }); lauf(T, null, 1);
+    const fz0 = T.Q.fahre_zu.bind(T.Q); let kurz_ = 0; T.Q.fahre_zu = (e, x, y) => { fz0(e, x, y); if (e === u && e.kurz !== null && e.kurz !== undefined) kurz_++; };
     const a = wagenVon(V, u)[0]; if (!a) f.push('kurz: Fall leer – kein Wagen am Platz');
     else { u.zustand = 'streife'; fahndung(T, 'raub_passant', 'polizei'); let rueck = 0, dmin = Infinity, d0 = null, s_ = 0; const vor = new Map();
       lauf(T, null, 180, k => { if (T.Q.z.festnahmen) return false; const b = wagenVon(V, u)[0]; if (b) { const sg = V.seg.get(b.seg), p = vor.get(b.nr); if (p && p.seg === b.seg && b.d < p.d - 0.01) rueck++; vor.set(b.nr, { seg: b.seg, d: b.d }); }
         if (u.kurz !== null && u.kurz !== undefined) s_++; });
-      if (rueck) f.push('kurz: Wagen fährt ' + rueck + '-mal rückwärts'); if (!T.Q.z.festnahmen) f.push('kurz: keine Festnahme in 180 s (Zugriff ' + T.Q.z.zugriffe + ', kurz ' + s_ + ' Runden)');
-      t10.push('Ziel hinter dem Wagen: ' + (T.Q.z.festnahmen ? 'festgenommen' : 'nein') + ', rückwärts ' + rueck + ', Runden mit „kurz“ ' + s_); }
+      if (!kurz_) f.push('kurz: Fall leer – Polizei II wählte nie ein Ziel hinter dem Wagen');
+      if (rueck) f.push('kurz: Wagen fährt ' + rueck + '-mal rückwärts'); if (!T.Q.z.festnahmen) f.push('kurz: keine Festnahme in 180 s (Zugriff ' + T.Q.z.zugriffe + ', kurz ' + kurz_ + '-mal gewählt)');
+      t10.push('Ziel hinter dem Wagen (' + kurz_ + '-mal gewählt): ' + (T.Q.z.festnahmen ? 'festgenommen' : 'nein') + ', rückwärts ' + rueck); }
   }
   pruef(P_('P10'), !f.length, f.length ? f : t10);
 }
@@ -225,7 +231,7 @@ if (will('P11')) {
     const T = welt({ ort: ORT(ort), saat }), V = T.V, P = T.P; lauf(T, null, 2);
     const q = punktHinter(T, 120) || P.punkt_bei(T.W.spieler.x + 80, T.W.spieler.y), X = { x: q.x, y: q.y }, zp = P.punkt_bei(X.x, X.y);
     const kosten = P.einheiten.filter(u => u.art === 'streife' && u.zustand === 'streife' && u.r !== null).map(u => [P.plane(Object.assign({}, u, { weg: [] }), zp.r, zp.d, 'einsatz'), u]).filter(x => x[0] !== null).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1));
-    melde(T, X.x, X.y); lauf(T, null, 0.2);
+    const t0 = T.W.uhr.t; melde(T, X.x, X.y); lauf(T, null, 0.2);
     const u = P.einheiten.find(e => e.zustand === 'unfall');
     if (!u) { f.push(ort + ': keine Streife fährt zum Unfall'); continue; }
     if (kosten.length && u !== kosten[0][1]) f.push(ort + ': ' + u.id + ' fährt, nächste nach Fahrzeit wäre ' + kosten[0][1].id);
@@ -238,7 +244,7 @@ if (will('P11')) {
     else if (Math.abs(ende - an - SOLL.unfall_bleib_s) > 2 * SPIELSEK) f.push(ort + ': steht ' + ((ende - an) / 60).toFixed(1) + ' Spielminuten (Soll ' + SOLL.unfall_bleib_s / 60 + ')');
     if (ende !== null && u.zustand !== 'streife') f.push(ort + ': danach ' + u.zustand + ' statt streife');
     if (stufe || P.fahndung.punkte) f.push(ort + ': Fahndung aus dem Unfall (Stufe ' + stufe + ')');
-    const mitWagen = blau > 0; t11.push(ort.replace('Test: ', '') + ': ' + u.id + ' (nächste nach Fahrzeit) ' + (an !== null ? 'kommt an nach ' + ((an - T.W.uhr.t + (ende !== null ? T.W.uhr.t - ende : 0)) / 60 + 0).toFixed(0) : 'nicht') + (mitWagen ? ', mit Blaulicht ' + (blau / RUNDEN).toFixed(0) + ' s' : ', ohne Wagen') + ', steht ' + (ende !== null && an !== null ? ((ende - an) / 60).toFixed(1) : '–') + ' Spielminuten');
+    const mitWagen = blau > 0; t11.push(ort.replace('Test: ', '') + ': ' + u.id + ' (nächste nach Fahrzeit) ' + (an !== null ? 'kommt an nach ' + ((an - t0) / 60).toFixed(1) + ' Spielminuten' : 'nicht') + (mitWagen ? ', mit Blaulicht ' + (blau / RUNDEN).toFixed(0) + ' s' : ', ohne Wagen') + ', steht ' + (ende !== null && an !== null ? ((ende - an) / 60).toFixed(1) : '–') + ' Spielminuten');
   }
   if (!t11.some(x => /mit Blaulicht/.test(x))) f.push('Fall leer: keine Unfall-Fahrt mit Wagen und Blaulicht');
   // (b) keine Streife frei: die Meldung wartet; wird eine frei, fährt sie; (c) nach 30 Spielminuten verfällt die Meldung
@@ -258,7 +264,10 @@ if (will('P12')) {
     for (const a of T.V.autos) { m(a.nr); m(a.d); m(a.v); } for (const x of T.F.leute) { m(x.nr); m(x.s); } return h; };
   // Spieler am Rand der Stadt (weit weg von den Streifen): bis zum ersten Polizeiwagen gleich wie ohne Kern
   let gleich = 0, erst = null;
-  { const o = { ort: ORT('Test: Seitenstraße der Meile'), saat: 61 }, A = welt(o), Bw = welt(Object.assign({}, o, { ohne: true }));
+  { const o = { ort: { x: -5000, y: -5000, blick: 0 }, saat: 61 }, A = welt(o), Bw = welt(Object.assign({}, o, { ohne: true }));   // erster Schritt weit außerhalb der Stadt
+    // nach dem ersten Schritt (die Streifen stehen jetzt) der Ort, der am weitesten von allen Streifen weg ist – in beiden Welten derselbe
+    A.W.schritt(); Bw.W.schritt(); let best = null, bd = -1; for (const x of D0.orte) { if (!/^Test: /.test(x.n)) continue; const m = Math.min(...A.P.einheiten.map(u => { const q = A.P.lage(u); return Math.hypot(q.x - x.x, q.y - x.z); })); if (m > bd) { bd = m; best = x; } }
+    for (const T of [A, Bw]) Object.assign(T.W.spieler, { x: best.x, y: best.z, blick: best.blick || 0 }); t12.push('Ort ' + best.n.replace('Test: ', '') + ', nächste Streife ' + Math.round(bd) + ' m');
     for (let k = 0; k < 120 * RUNDEN; k++) { A.W.schritt(); Bw.W.schritt(); if (A.V.autos.some(a => a.typ === 'polizei')) { erst = k; break; } if (hash(A) !== hash(Bw)) { f.push('Runde ' + k + ': ohne Polizeiwagen anders als ohne Kern'); break; } gleich++; } }
   if (gleich < 300) f.push('Fall leer: nur ' + gleich + ' Runden ohne Polizeiwagen');
   t12.push(gleich + ' Runden gleich wie ohne Kern' + (erst !== null ? ' (erster Polizeiwagen in Runde ' + erst + ')' : ''));

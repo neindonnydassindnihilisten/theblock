@@ -13,7 +13,8 @@ const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(R
 const ALLE = ['D1 Vorbeifahren am stehenden Bus über die Gegenspur', 'D2 Vorbeifahren mit Gegenverkehr', 'D3 Kein Vorbeifahren in der Schlange, an der Haltelinie, vor der Kreuzung',
   'D4 Vorbeifahren über die Nachbarspur derselben Richtung', 'D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei', 'D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet',
   'D7 Fahrstile: Anteile, Abstand, Anfahren, Ungeduld', 'D8 Stau an der Ampel bildet sich und löst sich', 'D9 Dichte nach Uhrzeit (San Andreas popcycle)',
-  'D10 Vorbeifahren: Sonderfälle (zwei hintereinander, Gasse/Kreisel/Bahn, getrennte Fahrbahn, Kurve, Gegenverkehr am Bus, Einmündung, Fenster, Zeitbedarf)', 'D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien', 'D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur', 'D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist'];
+  'D10 Vorbeifahren: Sonderfälle (zwei hintereinander, Gasse/Kreisel/Bahn, getrennte Fahrbahn, Kurve, Gegenverkehr am Bus, Einmündung, Fenster, Zeitbedarf)', 'D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien', 'D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur', 'D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist',
+  'D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log, erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); beleg[name] = (beleg[name] || []).concat(b); }
@@ -252,6 +253,29 @@ if (will('D6')) {
   if (!V.z.einsatz_rot) f.push('der Kern zählt die Fahrt des Einsatzwagens bei Rot nicht (einsatz_rot)');
   if (neu_frei) f.push(neu_frei + ' neue Freigaben im Querverkehr, während der Einsatzwagen kam (bis ' + SOLL.k_vorrang_m + ' m vor der Linie)'); if (frei_vorher < 3) f.push('Fall leer: nur ' + frei_vorher + ' Freigaben im Querverkehr ohne Einsatzwagen');
   pruef(P_('D6'), !f.length, f.length ? f : ['an der Linie ' + an.toFixed(1) + ' s, über die Kreuzung ' + ueber.toFixed(1) + ' s, Querverkehr ' + quer_.length + ' Wagen (Freigaben ohne Einsatzwagen ' + frei_vorher + ', während er kam 0), keine Berührung, einsatz_rot ' + V.z.einsatz_rot]);
+}
+
+// ================= D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht =================
+// AUSBAU-B (B5, Lauf 7, 29.11.): gefunden mit der Prüfung Polizeiwagen P11 – ein Wagen wartet an Rot vor der Linie, der Einsatzwagen kommt von hinten, der Wagen fährt rechts ran,
+// der Einsatzwagen fährt links an ihm vorbei bis an die Linie; dort sperrte ihn der Freiraum des Knotens (G12) an dem Wagen, der ihm Platz machte – beide standen für immer.
+if (will('D14')) {
+  const f = [], { gerade } = PN;
+  const N = PN.netz({ knoten: [{ art: 'rand' }, { art: 'kreuzung', regel: 'ampel' }],
+    richtungen: [{ nach: 1, spuren: [gerade([0, 0], [200, 0])] }, { nach: 0, spuren: [gerade([212, 0], [400, 0])] }, { nach: 1, spuren: [gerade([206, -200], [206, -6])] }, { nach: 0, spuren: [gerade([206, 6], [206, 200])] }],
+    boegen: [{ knoten: 1, von: [0, 0], nach: [1, 0], p: gerade([200, 0], [212, 0]), feinde: [[1, 6, 6]] }, { knoten: 1, von: [2, 0], nach: [3, 0], p: gerade([206, -6], [206, 6]), feinde: [[0, 6, 6]] }],
+    phasen: { 1: { umlauf: 300, versatz: 0, phasen: [{ gruen: [1], von: 0, bis: 290 }, { gruen: [0], von: 292, bis: 299 }], gelb: 3 } } });
+  const { w, V } = welt(N, 14); const C = V.neu('S0_0', 150, { v: 0, klasse: 'normal', weg: [0] }); let E = null, an = null, ueber = null, stoss = 0, platz = false, neben = false;
+  for (let s = 0; s < SOLL.k_s * 30; s++) { const t = s / 30;
+    if (s === 8 * 30) { E = V.neu('S0_0', 60, { v: 10, klasse: 'normal', weg: [0], einsatz: true }); E.wunsch = 1.2; }
+    w.schritt(); if (!E) continue;
+    stoss += stoesse(V, [E, C]); if (C.platz && C.platz.wegen === E) platz = true;
+    if (V.autos.includes(E) && E.seg === 'S0_0' && E.d - E.l < C.d && E.d > C.d - C.l) neben = true;
+    if (an === null && V.autos.includes(E) && E.seg === 'S0_0' && E.d > 200 - 12) an = t; if (ueber === null && (!V.autos.includes(E) || E.seg === 'S1_0')) ueber = t; }
+  if (C.d < 190) f.push('Fall leer: der Wagen stand nicht an der Linie (' + C.d.toFixed(1) + ' m)'); if (!platz) f.push('Fall leer: der Wagen machte keinen Platz'); if (!neben) f.push('Fall leer: der Einsatzwagen kam nicht neben ihn');
+  if (an === null) f.push('Fall leer: der Einsatzwagen kam nicht an die Linie');
+  if (ueber === null) f.push('der Einsatzwagen kam in ' + SOLL.k_s + ' s nicht über die Kreuzung (Grund ' + V.grund + ')'); else if (an !== null && ueber - an > SOLL.k_warte_max_s) f.push('über die Kreuzung erst ' + (ueber - an).toFixed(1) + ' s nach dem Ankommen');
+  if (stoss) f.push(stoss + ' Schritte mit Berührung');
+  pruef(P_('D14'), !f.length, f.length ? f : ['Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie ' + an.toFixed(1) + ' s, über die Kreuzung ' + ueber.toFixed(1) + ' s, keine Berührung']);
 }
 
 // ================= D7 Fahrstile =================

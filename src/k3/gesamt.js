@@ -91,6 +91,9 @@
     if (V && F && T.N && hat('verkehrsleute') && M.VL) { T.VL = new M.VL.Verkehrsleute({ verkehr: V, fuss: F, npc: T.N, stil: M.V3.STIL, spieler_auto: () => (T.auto && T.auto.x !== undefined ? T.auto : null),
       ist_melder: nr => !!(T.P && T.P.melder.has(nr)), stumm: !!o.vl_stumm, telefon: T.P ? { feld: T.P.feld, ziele: new Set([...T.P.tel, T.P.wache.tuer]), erlaubt: i => T.P.erlaubt(i) } : null }); W.melde_an('verkehrsleute', 'folgen', T.VL); T.VL.verbinde(W); }
     // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B5 Polizei als Autos im Verkehr, Auftrag 2026-11-29-0112-ausbau-b): wie polizeiwagen_probe.js – nur mit dem Kern (M.PW); nach Polizei II und Verkehr ↔ Leute
+    if (V && T.P && hat('polizeiwagen') && M.PW) { T.PW = new M.PW.Polizeiwagen({ polizei: T.P, verkehr: V, v3: M.V3, sichtbar: sicht, typen: D.k3typ }); W.melde_an('polizeiwagen', 'folgen', T.PW); T.PW.verbinde(W); }
+    // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }
@@ -139,7 +142,10 @@
         // Geister: Wagen, die ein Kern führt, die nicht mehr im Verkehr sind
         const da = new Set(V.autos), st = new Map(), ref = (k, a) => { if (a && !da.has(a)) { const n = (this.stale.get(k) || 0) + 1; st.set(k, n); if (n === this.R.geist_runden + 1) this.geister++; } };
         if (T.O) for (const b of T.O.busse) ref('b' + b.id, b.a); if (T.S) for (const b of T.S.busse) ref('s' + b.id, b.a);
-        if (T.TX) for (const x of T.TX.taxis) if (x.zustand !== 'weg') ref('t' + x.id, x.a); if (T.Lw) for (const g of T.Lw.wagen) ref('l' + g.nr, g.a); this.stale = st; }
+        if (T.TX) for (const x of T.TX.taxis) if (x.zustand !== 'weg') ref('t' + x.id, x.a); if (T.Lw) for (const g of T.Lw.wagen) ref('l' + g.nr, g.a);
+        // AUSBAU-B (B5): auch die Wagen der Polizeiwagen
+        if (T.PW) for (const x of T.PW.wagen.values()) ref('p' + x.u.id, x.a);
+        this.stale = st; }
       // Geldmenge je Spielstunde und je Spielmonat
       const t = W.uhr.t, h = Math.floor(t / 3600), mo = Math.floor(t / this.R.monat_s);
       if (T.G && h !== this.stunde) { this.stunde = h; const g = this.geld(); this.geld_h.push({ h, summe: g.summe }); if (this.geld_h.length > this.R.geld_stunden) this.geld_h.shift();

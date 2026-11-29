@@ -77,4 +77,9 @@ module.exports = [
   ['F15 Pulk aus jeder Spur', 'verkehr.js', "(x.her[0] === seg.id || x.her[0] === 'B' + bid)", 'true', 'D12'],
   ['F16 Pulk-Platz ohne Bogen', 'verkehr.js', "for (const x of this.seg.get('B' + bid).autos) { if (!pulk(x)) { rest_ = -1; break; } rest_ -= x.l + IDM.s0; im_++; }", '', 'D12'],
   ['B01 Nachbarbogen: auch wer hinter mir ist, gilt als Vordermann', 'verkehr.js', 'if (x.d - x.l < 12 && basis + x.d > 0.5) {', 'if (x.d - x.l < 12) {', 'D13'],
+  // B5 (Lauf 7): Einsatzwagen an der Linie neben dem, der ihm Platz macht
+  ['G01 Freiraum: wer Platz macht, sperrt den Einsatzwagen doch', 'verkehr.js', 'machtPlatz(a, x, seg) { return !!(', 'machtPlatz(a, x, seg) { return false && !!(', 'D14'],
+  ['G02 Platz endet, sobald die Nase die Spur verlässt', 'verkehr.js', 'this.heckAuf(e, c.platz.seg) > c.d + EZ.vorbei_m', 'e.seg !== c.platz.seg || e.d - e.l > c.d + EZ.vorbei_m', 'D14'],
+  ['G03 links nur neben Wagen auf der Spur der Nase', 'verkehr.js', ': c.d > this.heckAuf(e, c.seg) - 2));', ': false));', 'D14'],
+  ['G04 Heck des Einsatzwagens nicht versetzt', 'verkehr.js', '(a.d >= a.l || a.links)', '(a.d >= a.l)', 'D14'],
 ];
