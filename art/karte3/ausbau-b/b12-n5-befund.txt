@@ -1,0 +1,15 @@
+# Befund Lauf 12 (29.11.2026, 20:16–20:18): B1g macht k3-nebenspur N5 (B1f-Langlauf Wallring, ein Drittel lange Wagen) rot
+# Stand: verkehr.js wie bb1cd21 (B1g Fassung 2). Lauf 11 hatte k3-nebenspur nach B1g nicht neu laufen lassen (b11-spur: nur dynamik).
+
+## Mit B1g (aktueller Kern, node test/k3-nebenspur.cjs --ohne-gegenproben)
+  ✗ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 45776-mal · saat 301: längstes Stehen 44.9 s (ohne Regel 37.8), 13 Berührungen (ohne Regel 41), Kern derselben Richtung 13 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 817 / 829 (99 %) · saat 302: längstes Stehen 44.9 s (ohne Regel 40.9), 0 Berührungen (ohne Regel 36), Kern derselben Richtung 0 (ohne Regel 36; Gegenrichtung 7, sonst 0 – nicht Teil von B1f, Befund B1g), durch 842 / 863 (98 %) · saat 303: längstes Stehen 44.9 s (ohne Regel 37.5), 41 Berührungen (ohne Regel 64), Kern derselben Richtung 40 (ohne Regel 64; Gegenrichtung 9, sonst 0 – nicht Teil von B1f, Befund B1g), durch 801 / 851 (94 %)
+
+## Ohne B1g (Kopie des Kerns mit GG.min_l = Infinity, node test/k3-nebenspur.cjs --kerne <kopie> --nur N5)
+  ✔ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 16352-mal · saat 301: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 24), Kern derselben Richtung 0 (ohne Regel 24; Gegenrichtung 18, sonst 0 – nicht Teil von B1f, Befund B1g), durch 912 / 917 (99 %) · saat 302: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 33), Kern derselben Richtung 0 (ohne Regel 33; Gegenrichtung 39, sonst 0 – nicht Teil von B1f, Befund B1g), durch 922 / 926 (100 %) · saat 303: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 38), Kern derselben Richtung 0 (ohne Regel 38; Gegenrichtung 30, sonst 0 – nicht Teil von B1f, Befund B1g), durch 906 / 901 (101 %)
+
+## Lesart
+- Berührungen derselben Richtung (Kern): mit B1g 13 / 0 / 40, ohne B1g 0 / 0 / 0.
+- Berührungen der Gegenrichtung (Kern): mit B1g 0 / 7 / 9, ohne B1g 18 / 39 / 30.
+- Längstes Stehen: mit B1g 44,9 s (Grenze 45 s), ohne B1g 0,0 s; Durchsatz mit B1g 94–99 %, ohne 99–101 %.
+- G5/G15 in test/k3-gegenrichtung.cjs (Zufallsverkehr wie die Blase) zeigen 0 / 0 / 0 – der dichtere Mix aus N5 (alle 2,5 s je Spur, ein Drittel 12 oder 7,5 m) trifft eine Lücke, die G15 nicht abdeckt (LB37).
+- Nicht behoben in Lauf 12: für eine gründliche Behebung samt Pflichtprüfungen, Gegenproben, Ladetests und zweitem Prüfer reicht die Zeit bis 21:30 nicht; verkehr.js unverändert. Frage an den Projektinhaber im Kurzstand Abschnitt 6.
