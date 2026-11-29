@@ -1,0 +1,4 @@
+Ausgangswert GR5/GR6 (Lauf 15, A12b) am Zusammenbau gesamt.js vor A12b (git a78efa9, ohne Haken alarm und festnahmen):
+  ✗ GR5 Stiller Alarm an die Polizei – FEHLER zweiter Überfall (aufgerüstet): 0 Meldungen des Ladens, 1 verzögerte noch offen
+  ✗ GR6 Festnahme kostet Ruf – FEHLER Ruf nach Festnahme 41 statt 31
+ERGEBNIS: 4 von 6 Prüfungen

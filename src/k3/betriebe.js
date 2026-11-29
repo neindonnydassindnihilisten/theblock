@@ -5,6 +5,10 @@
 // Sitzt auf dem Kern Wirtschaft I und ändert dessen Datei nicht („So lassen“, 25.11., 13:48): eine Hülle um minute_rechnen sieht jede Spielminute der Wirtschaft
 // (auch beim Vorspulen); geschlossen wird über die Felder des Ladens (auf, ap, miete_pf, fix_pf, benannte), die Wirtschaft I liest. Geld nur über den Geld-Kern.
 // Kein Zufall nötig: alles folgt aus Uhr und Handlungen. Kein Code aus alt/ (nur die Zahl „7 s“ des alten Überfalls).
+// AUSBAU-A (A12b, Lauf 15, 29.11.2026, Entscheidungen des Projektinhabers 29.11.; Bauzettel docs/plan/bauzettel-ueberfall-ab.md): Kauf auch mit Schwarzgeld; Tresor (nicht in Kiosk, Imbiss,
+// Currywurst, Späti – dort liegt alles am Tresen, sonst 30 %); Viertel wird vorsichtig (jeder überfallene Laden mit seinem letzten Überfall, Halbwert 7 Tage, Tresen ÷ (1 + Vorsicht));
+// ein überfallener Laden ist 30 Tage aufgerüstet, ein Überfall dort löst den stillen Alarm aus (Ereignis stiller_alarm, Haken alarm). Kein neuer Zustand: alles folgt aus ueberfall_mm
+// (Spielstand und Prüfsumme tragen es schon). Geschrieben nach B11 in test/k3-betriebe.cjs (Ausgangswert art/karte3/betriebe-a12b-ausgangswert.txt). Zahlen A, kippbar.
 (function (wurzel) {
   'use strict';
   const REGELN = {
@@ -28,6 +32,12 @@
     steuer_anteil: 0.15,     // beim Waschen geht die Umsatzsteuer 1996 (15 %) an das Finanzamt (nach auswärts) – zweiter Prüfer 25.11.
     filiale_ab: 3,           // gleicher Name bei so vielen Läden = Filialen einer Kette (Bäckerei-Kette, immobilien.md 1; Daten führen sie als Einzelläden)
     schnitt_ab_tage: 7, dienst_anteil: 0.8,                  // vorher Schätzung statt Schnitt (gemessen, siehe tagesumsatz)
+    // AUSBAU-A Anfang (A12b): Tresor, Viertel, aufgerüstet (A, kippbar)
+    tresorlos: ['kiosk', 'imbiss', 'currywurst', 'spaeti'], tresor_anteil: 0.3,   // kleine Läden haben keinen Tresor (Entscheidung 29.11.); sonst 30 % am Tresen, der Rest hinten
+    viertel_halbwert_tage: 7,                 // Vorsicht des Viertels halbiert sich alle 7 Spieltage
+    aufgeruestet_tage: 30,                    // so lange ist ein überfallener Laden aufgerüstet (stiller Alarm)
+    alarm_warte_s: 600,                       // so lange versucht der stille Alarm, die Polizei zu erreichen (Spielsekunden)
+    // AUSBAU-A Ende
   };
   const pf = dm => Math.round(dm * 100), TAG = 1440;
   const TAGTYP = w => (w < 5 ? 'werktag' : w === 5 ? 'samstag' : 'sonntag');
@@ -36,19 +46,32 @@
     constructor(o) {
       this.w = o.wirtschaft; this.g = o.geld; this.T = o.tabellen; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.welt = null; this.tag = null; this.lauf = null; this.eigene = [];
+      this.alarm = o.alarm || null; this.alarme = [];   // AUSBAU-A (A12b): stiller Alarm – Haken alarm({laden, nr, x, y}) → true, wenn die Polizei ihn hat; bis dahin je Schritt wieder
       this.z = { pleiten: 0, neu: 0, ueberfaelle: 0, abgebrochen: 0, beute_pf: 0, schutz_pf: 0, gekauft: 0, gewaschen_pf: 0, abgewiesen: 0, abgeschoepft_pf: 0 };
       const tuer = new Map(((o.daten && o.daten.laeden) || []).map(l => [l.id, l.tuer])), namen = new Map();
+      const vier = new Map(((o.daten && o.daten.laeden) || []).map(l => [l.id, l.v]));   // AUSBAU-A (A12b): Viertel je Laden
       for (const L of this.w.laeden.values()) if (L.name) namen.set(L.name, (namen.get(L.name) || 0) + 1);
       this.filiale = new Set([...this.w.laeden.values()].filter(L => L.name && namen.get(L.name) >= this.R.filiale_ab).map(L => L.id));
       this.S = new Map();
       for (const L of this.w.laeden.values()) this.S.set(L.id, { id: L.id, L, tuer: tuer.get(L.id) || null, ap0: L.ap, handel: !L.gewerbe && !!L.auf, stand: 'offen', not_tage: 0, leer_seit: -1, pleiten: 0,
-        schutz: null, eigen: false, vorsichtig_bis: -1, ueberfall_mm: -1, u_vor: 0, u_basis: 0, t_basis: 0, orig: null });
+        schutz: null, eigen: false, vorsichtig_bis: -1, ueberfall_mm: -1, u_vor: 0, u_basis: 0, t_basis: 0, orig: null,
+        v: vier.has(L.id) ? vier.get(L.id) : null, tresor: !this.R.tresorlos.includes(L.art) });   // AUSBAU-A (A12b)
+      this.je_v = new Map(); for (const s of this.S.values()) if (s.v !== null) { if (!this.je_v.has(s.v)) this.je_v.set(s.v, []); this.je_v.get(s.v).push(s); }   // AUSBAU-A (A12b)
     }
     // ---------- Daten ----------
     einzel(L) { return !L.kette && !L.gewerbe && !this.filiale.has(L.id); }
     groesse(ap) { const g = this.T.gewerbemiete_grenze; return ap <= g[0] ? 'klein' : ap <= g[1] ? 'mittel' : 'gross'; }
     woche_pf(id) { const s = this.S.get(id); return s && this.einzel(s.L) ? pf(this.R.schutz_woche[this.groesse(s.ap0)]) : 0; }
     kaufbar(id) { const s = this.S.get(id); return !!s && this.einzel(s.L); }
+    // AUSBAU-A Anfang (A12b): Schnittstellen – Tresor, Vorsicht des Viertels (für Polizei: mehr Streifen, Zusammenführen), aufgerüstet
+    tresor(id) { const s = this.S.get(id); return !!s && s.tresor; }
+    vorsicht_viertel(v, mm = null) {
+      const L = this.je_v.get(v); if (!L || !this.welt) return 0; const jetzt = mm === null ? this.welt.uhr.t / 60 : mm, hw = this.R.viertel_halbwert_tage * TAG; let x = 0;
+      for (const s of L) if (s.ueberfall_mm >= 0 && s.ueberfall_mm <= jetzt) x += 0.5 ** ((jetzt - s.ueberfall_mm) / hw);
+      return x;
+    }
+    aufgeruestet(id) { const s = this.S.get(id); if (!s || s.ueberfall_mm < 0 || !this.welt) return false; return this._jetzt().tag <= Math.floor(s.ueberfall_mm / TAG) + this.R.aufgeruestet_tage; }
+    // AUSBAU-A Ende
     fach_pf(id) { const T = this.g.stand('fach:' + id); return T ? T.s + T.w : 0; }
     wfach_pf(id) { const T = this.g.stand('wfach:' + id); return T ? T.s + T.w : 0; }
     _st(id) { const T = this.g.stand(id); return T ? T.s + T.w : 0; }
@@ -125,7 +148,9 @@
     tresen(id) {
       const s = this.S.get(id); if (!s || !this.welt || s.stand !== 'offen') return 0; const { mm, tag, mi } = this._jetzt(), f = this.fenster(s.L, tag, mi); if (!f) return 0;
       const start = mm - (f[2] - f[0]), von = Math.max(start, s.ueberfall_mm), anteil = Math.max(0, Math.min(1, (mm - von) / (f[1] - f[0])));
-      return Math.min(pf(this.R.beute_max), Math.round(this.tagesumsatz(s) * anteil * (tag <= s.vorsichtig_bis ? this.R.vorsicht_anteil : 1)));
+      // AUSBAU-A (A12b): × Anteil am Tresen (Tresor) × 1 / (1 + Vorsicht des Viertels)
+      const tr = s.tresor ? this.R.tresor_anteil : 1, vv = s.v === null ? 0 : this.vorsicht_viertel(s.v, this.welt.uhr.t / 60);
+      return Math.min(pf(this.R.beute_max), Math.round(this.tagesumsatz(s) * anteil * (tag <= s.vorsichtig_bis ? this.R.vorsicht_anteil : 1) * tr / (1 + vv)));
     }
     ueberfall(id) {
       const s = this.S.get(id); if (!s || !this.welt) return this._nein('unbekannt');
@@ -136,14 +161,20 @@
       this.lauf = { s, echt: 0 }; return { ok: true };
     }
     schritt(dt, welt) {
-      this.welt = welt; const U = this.lauf; if (!U) return;
+      this.welt = welt;
+      // AUSBAU-A (A12b): stiller Alarm, bis der Haken greift (höchstens alarm_warte_s)
+      if (this.alarme.length) this.alarme = this.alarme.filter(a => !(this.alarm && this.alarm({ laden: a.laden, nr: a.nr, x: a.x, y: a.y })) && welt.uhr.t - a.t < this.R.alarm_warte_s);
+      const U = this.lauf; if (!U) return;
       const { tag, mi, mm } = this._jetzt();
       if (!this._nah(U.s) || !this.w.offen(U.s.L, tag, mi)) { this.lauf = null; this.z.abgebrochen++; return; }
       U.echt += dt; if (U.echt < this.R.ueberfall_echt_s - 1e-9) return;
       const s = U.s, L = s.L, beute = Math.min(this._st(L.kasse), this.tresen(s.id)); this.lauf = null;
+      const auf = this.aufgeruestet(s.id);   // AUSBAU-A (A12b): vor diesem Überfall aufgerüstet?
       if (beute > 0) this.g.buche_schwarz(L.kasse, 'sp:bar', beute, 'ueberfall');
       s.ueberfall_mm = mm; s.vorsichtig_bis = tag + this.R.vorsicht_tage; this.z.ueberfaelle++; this.z.beute_pf += beute;
-      this._ev('ueberfall_laden', s, { beute }, this.R.ueberfall_reichweite);
+      const nr = this.welt.ereignisse.melde('ueberfall_laden', { x: s.L.x, y: s.L.y, reichweite: this.R.ueberfall_reichweite, dauer: this.R.ereignis_dauer, von: 'betriebe', daten: { laden: s.id, beute } });
+      // AUSBAU-A (A12b): stiller Alarm ohne Zeugen (Reichweite 0 – niemand hört ihn); die Polizei bekommt ihn über den Haken
+      if (auf) { this.z.alarme = (this.z.alarme || 0) + 1; this._ev('stiller_alarm', s, { ereignis: nr }, 0); if (nr !== null) this.alarme.push({ laden: s.id, nr, x: s.L.x, y: s.L.y, t: this.welt.uhr.t }); }
     }
     // ---------- Schutzgeld ----------
     schutzgeld_fordern(id) {
@@ -173,11 +204,12 @@
       const s = this.S.get(id); if (!s || !this.welt) return this._nein('unbekannt');
       if (!s.handel || s.stand !== 'offen' || s.eigen || !this.einzel(s.L)) return this._nein('nicht_moeglich');
       if (!this._nah(s)) return this._nein('zu_weit');
-      // nur sauberes Geld (Vertrag beim Notar, wie Konto, Wohnung, Auto vom Händler – Entscheidung 25.11.; zweiter Prüfer: sonst umgeht der Kauf die Waschgrenze): erst Bargeld, dann Konto
-      const p = this.preis(id), B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'); if (B.s + K.s < p) return this._nein('kein_sauberes');
-      const ausBar = Math.min(B.s, p);
-      if (ausBar > 0 && !this.g.buche('sp:bar', this.w.pool.id, ausBar, 'betrieb', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
-      if (p - ausBar > 0) this.g.buche('sp:konto', this.w.pool.id, p - ausBar, 'betrieb', { wie: 'nur_sauber' });   // Ablöse an den Vorbesitzer (wohnt in der Stadt)
+      // AUSBAU-A (A12b, Entscheidung des Projektinhabers 29.11.: „Laden auch mit Schwarzgeld“; vorher nur sauber, Entscheidung 25.11.): erst Schwarzgeld bar, dann sauberes bar, dann Konto
+      const p = this.preis(id), B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'); if (B.w + B.s + K.s < p) return this._nein('kein_geld');
+      const ausW = Math.min(B.w, p), ausBar = Math.min(B.s, p - ausW), ausK = p - ausW - ausBar;
+      if (ausW > 0 && !this.g.buche('sp:bar', this.w.pool.id, ausW, 'betrieb', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
+      if (ausBar > 0 && !this.g.buche('sp:bar', this.w.pool.id, ausBar, 'betrieb', { wie: 'nur_sauber' })) { if (ausW > 0) this.g.buche(this.w.pool.id, 'sp:bar', ausW, 'betrieb', { wie: 'nur_schwarz' }); return this._nein('kein_geld'); }
+      if (ausK > 0) this.g.buche('sp:konto', this.w.pool.id, ausK, 'betrieb', { wie: 'nur_sauber' });   // Ablöse an den Vorbesitzer (wohnt in der Stadt)
       { const L = s.L, ueber = this._st(L.kasse) - this.T.ruecklage_monate * L.fix_pf; if (ueber > 0) this.g.buche(L.kasse, this.w.pool.id, ueber, 'betrieb', { wie: 'sauber_zuerst' }); }   // was über der Rücklage liegt, nimmt der Vorbesitzer mit
       this.g.betrieb_an(id); this.g.topf('fach:' + id, 'fach', 'spieler'); this.g.topf('wfach:' + id, 'waschfach', 'spieler');
       s.eigen = true; s.schutz = null; this.eigene.push(s); this.z.gekauft++;

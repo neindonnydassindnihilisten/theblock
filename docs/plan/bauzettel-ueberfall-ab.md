@@ -27,7 +27,19 @@ Auftrag 2026-11-29-1805-ausbau-a (bezug 2026-11-29-1248-ausbau-a). **Okay:** Ent
 - d2) Juwelier ab Ruf 12 und Ruf aus mindestens 2 Arten, Transporter 35 und 3 Arten, Bank 70 und 4 Arten (A).
 - b) Telefon: je Auftrag Kontrolle am Ziel mit 15 % (A); dann meldet die Polizei die Übergabe wie eine gesehene Tat (Fahndung).
 - d6/d7) Tresor in jedem Laden außer Kiosk, Imbiss, Currywurst, Späti (A); dort liegt nur 30 % des Tresen-Werts am Tresen (A).
-- d3/d10) Vorsicht je Viertel: jeder Überfall +1, Halbwert 7 Spieltage; Tresen × 1 / (1 + Vorsicht) (A). Aufgerüstet: ein überfallener Laden 30 Spieltage; dort stiller Alarm (A).
+- d3/d10) Vorsicht je Viertel: jeder überfallene Laden des Viertels zählt mit seinem **letzten** Überfall 1, Halbwert 7 Spieltage; Tresen × 1 / (1 + Vorsicht) (A). Beim Bau (18:3x) so gefasst statt „jeder Überfall +1“: kein neuer Zustand nötig (folgt aus `ueberfall_mm`, das Spielstand und Prüfsumme schon tragen); wer denselben Laden wiederholt überfällt, trifft schon dessen eigene Vorsicht (¼ für 7 Tage) und den stillen Alarm. Aufgerüstet: ein überfallener Laden bis 30 Spieltage nach dem Überfall; ein Überfall dort löst den stillen Alarm aus (Ereignis `stiller_alarm` ohne Reichweite; Haken `alarm` → in `gesamt.js` meldet der Laden sofort an Polizei I, Quelle „laden“, die verzögerte Meldung entfällt) (A).
+- b) Kontrolle am Ziel: Wurf je Angebot (`tf-ko`, Zelle, Fenster), am Telefon nicht zu sehen; nach dem Abholen sichtbar (Ereignis `auftrag_kontrolle` am Ziel, 30 m; in der Probe zwei blaue Kästen); Abgabe dort → Haken `gesehen` → Polizei I meldet wie eine von einer Einheit gesehene Tat (Fahndung Stufe 1 am Ziel); Lohn und Ruf bleiben; Aufgeben entkommt (A).
+- a) Kauf: erst Schwarzgeld bar, dann sauberes bar, dann Konto; zu wenig → Grund `kein_geld` (Laden, Wohnung, Mietshaus gleich).
+
+## 3. Prüfungen zuerst (Ausgangswerte am alten Kern)
+| Punkt | Prüfung | Ausgangswert |
+|---|---|---|
+| c, d1, d2 | `test/k3-aufstieg.cjs` R10; Gesamtwelt GR6 (`test/k3-aufstieg-gesamt.cjs`) | R10 rot am alten Kern |
+| a | `test/k3-immobilien.cjs` I2, `test/k3-mietshaus.cjs` M2, `test/k3-betriebe.cjs` B6 | rot (`kein_sauberes`) |
+| b | `test/k3-telefon.cjs` T9; Gesamtwelt GT6 (`test/k3-telefon-gesamt.cjs`) | `art/karte3/telefon-kontrolle-ausgangswert.txt`, `telefon-kontrolle-gesamt-ausgangswert.txt` (rot) |
+| d3, d6, d7, d10 | `test/k3-betriebe.cjs` B4 (Soll mit Tresor und Viertel), B10 (Tresor je Laden), B11; Gesamtwelt GR5 | `art/karte3/betriebe-a12b-ausgangswert.txt` (6 von 11) |
+
+Gegenfälle in jeder Prüfung (ohne Kontrolle keine Meldung, anderes Viertel × 1, erster Überfall ohne Alarm, nach 30 Tagen kein Alarm, Aufgeben entkommt); Läden werden aus den Daten gewählt, nicht nach Kennung (Spur D ändert die Läden).
 
 ## Quellen
 - Entscheidungen des Projektinhabers 29.11.2026, 17:1x–17:5x (Wortlaut im Auftrag).
@@ -39,3 +51,6 @@ Auftrag 2026-11-29-1805-ausbau-a (bezug 2026-11-29-1248-ausbau-a). **Okay:** Ent
 1. Die Festnahmen zählt Polizei II in `z.festnahmen` (gelesen) – Aufstieg liest den Zähler wie die Ware (`fest0`).
 2. Schwarzgeld beim Kauf geht in denselben Topf wie sauberes (Topf der Bewohner) – `geld.js buche` mit `schwarz_zuerst` (gelesen).
 3. Ein Spielstand trägt die neuen Felder des Aufstiegs (Fenster je Art, Arten) – `spielstand.js` Teil aufstieg wird erweitert (LA24).
+4. Der stille Alarm wartet höchstens 600 Spielsekunden darauf, dass Polizei I die Tat kennt (Ereignisse kommen eine Runde später an); ein Spielstand in diesen Sekunden verliert ihn (nicht gespeichert – Überfälle sind ohnehin Augenblicke). Geprüft: GR5.
+5. Polizei I legt die Tat eines Überfalls unter der Nummer des Ereignisses an (`polizei.js tat`, Schlüssel `e.nr`) – gelesen 29.11., 18:2x.
+
