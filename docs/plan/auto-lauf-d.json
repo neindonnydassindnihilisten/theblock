@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T18:38:44+01:00",
- "herzschlag": "2026-11-29T18:38:44+01:00",
+ "herzschlag": "2026-11-29T18:41:42+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 2: Kurzstand lesen, dann D6 weiter",
  "erledigt": [
@@ -12,6 +12,6 @@
   "D5",
   "D6 Ärzte"
  ],
- "jetzt": "Lauf 2 gestartet 18:38: Kurzstand lesen, Lage prüfen; Ende spätestens 21:30.",
+ "jetzt": "Lauf 2 seit 18:38: D6b Wohngebietszentrum Platte und Reisebüros – Quellen gelesen (18:55), jetzt Bauzettel und Prüfung; Daten etwa 19:40, Ende spätestens 21:30.",
  "notiz": "Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
