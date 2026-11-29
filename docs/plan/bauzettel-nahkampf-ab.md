@@ -1,22 +1,26 @@
-# Bauzettel Nahkampf – Fäuste, Schlag- und Stichwaffen, Umhauen, Geldbörse fällt (Ausbau-Lauf C 3, 28.11.2026, 02:16) – Paket C2
+# Bauzettel Nahkampf – Fäuste, Schlag- und Stichwaffen, Umhauen, Geldbörse fällt (Ausbau-Lauf C 3, 28.11.2026, 02:16; Fassung 2: Lauf 4, 29.11.2026) – Paket C2
 
-Auftrag 2026-11-28-0212-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Kampf: Regeln und Zahlen ganz – Leben, Nahkampf, Schusswaffen …; Steuerung und Gefühl später mit dem Projektinhaber“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–28.11., kippbar). **A** = Annahme ohne Quelle.
+Aufträge 2026-11-28-0212-ausbau-c (Lauf 3) und 2026-11-29-0959-ausbau-c (Lauf 4; bezug 2026-11-27-1607). Fassung 2 arbeitet die 18 Befunde des zweiten Prüfers ein (Abschnitt 6). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Kampf: Regeln und Zahlen ganz – Leben, Nahkampf, Schusswaffen …; Steuerung und Gefühl später mit dem Projektinhaber“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
 ## 1. Was gebaut wird
 `src/k3/nahkampf.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach Läufern, NPC I und NPC II, eigener Zufallsstrang `nahkampf`). Abhängigkeiten nur als Übergabe (F68): Läufer `F` (`fuss.js`), NPC I `N` (Profil, Reaktionen, Wände), NPC II `N2` (Haushalt, Schicht, Erinnerung; darf fehlen), Geld `G` (darf fehlen), Leben `L` (darf fehlen), Rückrufe `inventar()` (Platzhalter-Inventar von Polizei II) und `im_auto()`.
 1. **Fünf Nahkampfwaffen als Daten** (Tabelle in 4): Faust (immer da), Schlagring, Baseballschläger, Messer, Machete. Je Waffe: Schaden, Takt (echte Sekunden zwischen zwei Schlägen), Reichweite (m, Mitte zu Mitte), Art (`schlag` oder `stich`), „stößt um“ (nur Baseballschläger).
-2. **Besitz steht im Inventar** (eine Wahrheit: `inventar().waffen`, die Liste, die Festnahme und Tod leeren). `nimm(waffe)` legt eine Waffe hinein (Probe: Entwickler-Knopf; der Kauf kommt mit dem Waffenhandel in C3), `waehle(waffe)` nimmt sie in die Hand. Ist die Waffe in der Hand nicht mehr im Inventar, gilt die Faust.
+2. **Besitz steht im Inventar** (eine Wahrheit: `inventar().waffen`, die Liste, die Festnahme und Tod leeren). `nimm(waffe)` legt eine Waffe hinein (Probe: Entwickler-Knopf; der Kauf kommt mit dem Waffenhandel in C3), `waehle(waffe)` nimmt sie in die Hand. Ist die Waffe in der Hand nicht mehr im Inventar, gilt die Faust – und die Wahl ist dann die Faust (kommt die Waffe neu ins Inventar, muss sie wieder gewählt werden).
 3. **Schlag** `schlag()`: nur zu Fuß und nicht, solange der Kern Leben den Spieler sperrt (Krankenhaus, Gewahrsam, drinnen, Fahrgast) oder er liegt; frühestens einen Takt nach dem letzten Schlag (auch nach einem Luftschlag). **Ziel** ist der nächste Läufer, der nicht umgehauen ist, bis zur Reichweite der Waffe, im Blick (bis 60° neben der Blickrichtung) und ohne Wand dazwischen; gibt es keinen, ist es ein Luftschlag (nichts passiert außer dem Takt).
 4. **Leute haben Leben:** 100, Alte 40 (ganze Zahl; es kommt nie von selbst zurück, solange der Läufer in der Blase ist). Ein Treffer zieht den Schaden der Waffe ab, nie unter 0.
 5. **Erster Treffer:** Der Läufer wird zur Person (NPC II `befoerdere`, Grund „geschlagen“) und merkt es sich (Erinnerung −60, Freunde erfahren es am Abend). Er entscheidet einmal, ob er **sich wehrt oder flieht**: Alte fliehen immer; sonst wehrt er sich mit der Wahrscheinlichkeit Jähzorn ÷ (Jähzorn + Angst) seines Profils.
    - **Flieht:** Reaktion „fliehen“ von NPC I, weg vom Spieler.
-   - **Wehrt sich:** bleibt stehen und schlägt zurück, sobald der Spieler bis 1,5 m heran ist und keine Wand dazwischen liegt – 8 Punkte je Schlag über `leben.js` `schaden(8, 'schlag')`, höchstens ein Schlag je Sekunde, der erste frühestens 1 s nach dem Treffer. Er lässt ab, wenn er 20 s nicht getroffen wurde, wenn der Spieler gesperrt ist (in jeder Runde geprüft, LC3) oder wenn sein Leben auf 30 oder darunter fällt – dann flieht er.
-6. **Umstoßen:** Ein Treffer mit dem Baseballschläger wirft den Läufer 2 s zu Boden (liegt, Tempo 0, schlägt nicht), danach macht er weiter (flieht oder wehrt sich).
+   - **Wehrt sich:** bleibt stehen und schlägt zurück, sobald der Spieler heran ist – bis 1,5 m oder bis zur Entfernung des letzten Treffers, wenn die größer war (er rückt nach; Fassung 2) – und keine Wand dazwischen liegt: 8 Punkte je Schlag über `leben.js` `schaden(8, 'schlag')`, höchstens ein Schlag je Sekunde, der erste frühestens 1 s nach dem Treffer. Er lässt ab, wenn er 20 s nicht getroffen wurde, wenn der Spieler weiter als 10 m weg ist, wenn der Spieler gesperrt ist (in jeder Runde geprüft, LC3) oder wenn sein Leben auf 30 oder darunter fällt – dann flieht er. Haben Jähzorn und Angst zusammen 0, flieht er.
+   - **Auf der Fahrbahn** (Übergang, auch am Bordstein) wehrt sich niemand: wer dort getroffen wird, flieht.
+   - Ein Halt von NPC II (Plaudern, Ansprechen) endet mit dem ersten Treffer, auch für den, der sich wehrt; der Partner hört dann von selbst auf.
+   - **Flucht** ist die Reaktion „fliehen“ von NPC I mit Schwere 2 (wie `raub_passant` in `npc.js`).
+6. **Umstoßen:** Ein Treffer mit dem Baseballschläger wirft den Läufer 2 s zu Boden (liegt, Tempo 0, schlägt nicht), danach macht er weiter (flieht oder wehrt sich). Ein weiterer Treffer am Boden zählt und lässt ihn wieder volle 2 s liegen.
+   **Am Ort bleiben** (Fassung 2): Wer liegt oder sich wehrt, bleibt genau, wo er war – der Kern hält jede Runde die ganze Lage auf dem Gehweg fest (Kante, Richtung, Stelle, Seite, Warten am Bordstein), nicht nur das Tempo.
 7. **Umgehauen** (Leben 0):
    - mit Schlagwaffe (Faust, Schlagring, Baseballschläger): liegt 20 echte Sekunden, steht dann mit Leben 30 auf und flieht;
-   - mit Stichwaffe (Messer, Machete): **schwer verletzt** – bleibt liegen, bis er außer Sicht aus der Blase fällt (Platzhalter für Tod und Rettungswagen; in C2 stirbt niemand).
-   Wer umgehauen ist, kann nicht weiter geschlagen werden.
-8. **Geldbörse:** Wer umgehauen wird, lässt mit Wahrscheinlichkeit 0,5 seine Geldbörse fallen – nur, wenn er einen Haushalt hat (NPC II) und heute noch nichts abgegeben hat (dieselbe Regel „was er bei sich hat“ wie beim Raub in NPC II: Betrag nach Schicht aus dessen Tabelle, höchstens was der Topf des Haushalts hat, danach „leer bis zum nächsten Spieltag“). Das Geld geht über `geld.js` aus dem Topf des Haushalts in einen Topf `boerse:<n>`, der am Ort des Opfers liegt. **Aufheben** `hebe_auf()`: bis 2 m, das Geld wird Schwarzgeld im Bargeld des Spielers (wie Beute beim Raub). Steht das Opfer wieder auf oder verschwindet es aus der Blase, bevor die Börse aufgehoben ist, geht das Geld zurück in den Topf des Haushalts. Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).
+   - mit Stichwaffe (Messer, Machete): **schwer verletzt** – bleibt liegen und wird nach 60 echten Sekunden abgeholt (der Läufer geht aus der Welt; Platzhalter für den Rettungswagen; in C2 stirbt niemand). Ist er ein Benannter (NPC II), ist er danach 3 Spieltage nirgends unterwegs; ebenso, wenn er vorher aus der Blase fällt.
+   Wer umgehauen ist, kann nicht weiter geschlagen werden. Wer am Boden liegt (umgestoßen, umgehauen, schwer verletzt), lässt sich nicht ansprechen, bedrohen, berauben oder bestechen (Antwort „liegt“, nichts ändert sich).
+8. **Geldbörse:** Wer umgehauen wird, lässt mit Wahrscheinlichkeit 0,5 seine Geldbörse fallen – nur, wenn er einen Haushalt hat (NPC II) und heute noch nichts abgegeben hat (dieselbe Regel „was er bei sich hat“ wie beim Raub in NPC II: Betrag nach Schicht aus dessen Tabelle, höchstens was der Topf des Haushalts hat, danach „leer bis zum nächsten Spieltag“). Das Geld (sauber und schwarz) geht über `geld.js` aus dem Topf des Haushalts (Benannte aus den Daten: ihr Topf `p:<id>`) in einen Topf `boerse:nk<laufende Nummer>` (nie wieder vergeben), der am Ort des Opfers liegt; hat der Haushalt nichts, fällt keine Börse und kein Topf wird angelegt. **Aufheben** `hebe_auf()`: bis 2 m und ohne Wand dazwischen, das Geld wird Schwarzgeld im Bargeld des Spielers (wie Beute beim Raub). Steht das Opfer wieder auf oder verschwindet es aus der Blase, bevor die Börse aufgehoben ist, geht das Geld zurück in den Topf des Haushalts. Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).
 9. **Ereignisse** (für C4; bis dahin nimmt sie niemand wahr): `nahkampf_treffer` (Opfer, Waffe, Schaden), `nahkampf_umgehauen` (Opfer, schwer ja/nein), `geldboerse_faellt`, `geldboerse_genommen` (Betrag); Reichweite 30 m, Dauer 60 Spielsekunden, Auslöser „spieler“. Ein Luftschlag und ein abgelehnter Aufruf melden nichts.
 10. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Entwickler-Menü „Nahkampf (Probe)“ (Waffe nehmen und wählen, zuschlagen, Geldbörse aufheben, einen Läufer vor sich stellen), Zettel mit Waffe, Ziel, dessen Leben und Zustand; Sprungpunkte „Test: Nahkampf – …“. Alles Sichtbare ist Platzhalter.
 
@@ -28,7 +32,7 @@ Tasten, Bewegungen, Trefferbilder, Ton (Steuerung und Gefühl später mit dem Pr
 |---|---|---|---|
 | Läufer (`fuss.js`) | `leute`, `lage(m)`, Tempo `m.v` | ein Liegender bewegt sich; ein Läufer bleibt nach dem Aufstehen oder nach dem Kampf für immer stehen; Eintrag für einen Läufer, den es nicht mehr gibt | K5, K6, K10 (Langlauf) |
 | NPC I (`npc.js`) | `profil(m)`, `starte(m, 'fliehen', …)`, `frei()` (Wände), `r` (laufende Reaktion, Feld `v0`) | Treffer durch eine Wand; Reaktion merkt sich Tempo 0 eines Liegenden; NPC I ändert sich, ohne dass geschlagen wird | K2, K4, K10 (Gleichlauf mit und ohne Nahkampf) |
-| NPC II (`npc2.js`) | `befoerdere`, `vorfall`, `viertel_von`, Tabelle `beute_dm`, Felder `haus`, `schicht`, `leer_bis`, `lass_halt` | Geldbörse von jemandem ohne Haushalt oder zweimal am selben Tag (auch nach einem Raub); Opfer ohne Erinnerung | K4, K8 |
+| NPC II (`npc2.js`) | `befoerdere`, `vorfall`, `viertel_von`, Tabelle `beute_dm`, Felder `haus`, `schicht`, `leer_bis`, `lass_halt`; Fassung 2: `ansprechen`, `bedrohen`, `berauben`, `bestechen` und `wo` werden in `verknuepfe` am Objekt umgelegt (die Datei bleibt unverändert) | Geldbörse von jemandem ohne Haushalt oder zweimal am selben Tag (auch nach einem Raub); Opfer ohne Erinnerung; ein Liegender antwortet; ein abgeholter schwer Verletzter ist unterwegs; ein Plausch läuft neben dem Kampf weiter | K4, K8, K11 |
 | Geld (`geld.js`) | `topf`, `buche` (Haushalt → Börse und zurück), `buche_schwarz` (Börse → `sp:bar`) | Geld aus dem Nichts oder verloren; Geld für einen Treffer; Börse bleibt für immer liegen; aufgehobenes Geld sauber | K8, K9, K10 (Bilanz im Langlauf) |
 | Leben (`leben.js`) | `schaden(8, 'schlag')`, `gesperrt()`, `liegt()` | der Spieler schlägt oder wird getroffen, während er im Krankenhaus liegt, in Gewahrsam sitzt, drinnen oder Fahrgast ist; Leben des Spielers neben dem Kern geführt | K3, K7, K10 |
 | Polizei II (`polizei2.js`) | `inventar` (Rückruf) | Waffe in der Hand, die nach Festnahme oder Tod nicht mehr im Inventar ist | K1 |
@@ -42,19 +46,25 @@ Tasten, Bewegungen, Trefferbilder, Ton (Steuerung und Gefühl später mit dem Pr
 | Schaden Messer | 10 | `re3-studie.md` 27 (San Andreas: Messer 10 / 10 / 25) |
 | Schaden Schlagring | 11 | **A**: Verhältnis des alten Spiels Schlagring 18 zu Faust 13 (`erfahrung-altes-spiel.json` → WEAPONS [P]) auf Faust 8 |
 | Schaden Machete | 26 | **A**: Verhältnis des alten Spiels Machete 30 zu Baseballschläger 24 auf Schläger 21 |
-| Takt Faust / Schlagring / Baseballschläger / Messer / Machete | 0,3 / 0,3 / 0,6 / 0,2 / 0,5 s | altes Spiel WEAPONS `rate` 0,34 / 0,28 / 0,55 / 0,24 / 0,5 [P], auf Zehntel gerundet (3 Runden) |
+| Takt Faust / Schlagring / Baseballschläger / Messer / Machete | 0,3 / 0,3 / 0,6 / 0,3 / 0,5 s | altes Spiel WEAPONS `rate` 0,34 / 0,28 / 0,55 / 0,24 / 0,5 [P], auf Zehntel gerundet; Messer **A** 0,3 s wie die Faust (Fassung 2: 0,2 s = fünf Stiche je Sekunde, zweiter Prüfer Befund 7) |
 | Reichweite Faust / Schlagring / Messer / Machete / Baseballschläger | 1,2 / 1,2 / 1,3 / 1,6 / 1,7 m | **A**: altes Spiel `range` 0,75 / 0,78 / 0,8 / 1,0 / 1,05 mal 1,6 (so, dass die Faust 1,2 m von Mitte zu Mitte reicht), auf 0,1 m gerundet |
 | Blick | bis 60° neben der Blickrichtung | **A** |
 | Leben der Leute | 100; Alte 40 | Skala wie der Spieler (`bauzettel-leben-ab.md`); Alte: `re3-studie.md` 26 („steckt ein“ Alter Mann 2,5 → 100 ÷ 2,5) |
 | wehrt sich | Jähzorn ÷ (Jähzorn + Angst); Alte nie | `re3-studie.md` 7.2 („Angst gegen Jähzorn … entscheidet über Zurückschlagen oder Flucht“); Formel **A** |
 | Gegner: Schaden, Takt, Reichweite | 8 Punkte, 1 s, 1,5 m | Faust 8 wie oben; 1 s und 1,5 m **A** |
-| Gegner lässt ab | nach 20 s ohne Treffer; flieht ab Leben ≤ 30 | **A** |
-| Umstoßen (Baseballschläger) | 2 s am Boden | altes Spiel: „Baseballschläger (stößt weg)“ (`erfahrungen.md` 6); 2 s **A** |
+| Gegner lässt ab | nach 20 s ohne Treffer oder wenn der Spieler weiter als 10 m weg ist; flieht ab Leben ≤ 30 | **A** |
+| Gegner rückt nach | Reichweite des Gegenschlags = größere von 1,5 m und der Entfernung des letzten Treffers (höchstens 1,7 m, die Reichweite des Schlägers) | **A** (zweiter Prüfer Befund 1; die Läufer sind an ihre Wege gebunden, Nachsetzen ist nicht gebaut) |
+| Fahrbahn | wer auf einem Übergang getroffen wird, flieht | **A**; Grund: NPC II hält dort nie an (`npc2.js` `halte`), Autos warten sonst auf einen, der kämpft |
+| Flucht | Reaktion „fliehen“ von NPC I, Schwere 2 | wie `raub_passant` in `npc.js` (`ARTEN`) |
+| Abgeholt | schwer Verletzte nach 60 echten s; Benannte danach 3 Spieltage nicht unterwegs | **A** (Platzhalter für Rettungswagen und Krankenhaus der Leute) |
+| Umstoßen (Baseballschläger) | 2 s am Boden; ein weiterer Treffer am Boden: wieder volle 2 s | altes Spiel: „Baseballschläger (stößt weg)“ (`erfahrungen.md` 6); 2 s und „wieder volle 2 s“ **A** |
 | Umgehauen | 20 echte s liegen, dann Leben 30 und Flucht | **A** |
 | Geldbörse fällt | Wahrscheinlichkeit 0,5 | `erfahrungen.md` 6 [W] („manchmal“); 0,5 **A** |
 | Betrag | arm 5–40, einfach 20–120, wohlhabend 50–300 DM, höchstens der Topf des Haushalts; danach leer bis zum nächsten Spieltag | Tabelle `beute_dm` und Regel `leer_bis` aus `npc2.js` (Wahlen Lauf 6, 26.11.) – eine Wahrheit mit dem Raub |
 | Aufheben | bis 2 m; wird Schwarzgeld | **A** (2 m); Schwarzgeld wie Raub (`geld.js` `buche_schwarz`) |
 | Erinnerung „geschlagen“ | −60 | wie „beraubt“ in `npc2.js`; **A**, dass Schläge gleich schwer wiegen |
+| Gehtempo, wenn keines gemerkt ist | 1,3 m/s | `fuss.js` Kopf („Messwerte für Erwachsene rund 1,3 m/s“) |
+| Jähzorn + Angst = 0 | flieht | **A** |
 | Ereignisse | Reichweite 30 m, Dauer 60 Spielsekunden | wie `raub_passant` (sehen 30 m) in `npc.js`; **A**, bis C4 die Reaktionen baut |
 
 **Erfahrungen Punkt für Punkt** (`erfahrungen.md` 6; „Ja, Claude entscheidet“, kippbar): „19 Waffen“ – in C2 die fünf für die Hand (Faust, Schlagring, Baseballschläger, Messer, Machete), Gitarre und Wurfwaffen später · „Baseballschläger (stößt weg)“ – bleibt als Umstoßen · „Kein Geld fürs Töten, Portemonnaie fällt manchmal, Betrag nach Schicht“ [W] – bleibt, so gebaut · „Pfandflasche abbrechen“ [W, offen] – offen (C3) · „Tonnen treten“ [K] – offen (braucht Dinge in der Welt) · „Waffenrad“, „Ziellinie“ [K] – offen (Steuerung) · „Gangs tragen Waffen“ – C5 · „Blutflecken bunt“ [W, offen] – offen (Aussehen) · „Nahkampf nach Sleeping Dogs, vier Stile“ (11.11.) – bleibt entschieden, in C2 nicht gebaut (Frage im Kurzstand).
@@ -74,6 +84,27 @@ Sollwerte in `SOLL` des Tests (F66), Gegenproben als Mutationen in `test/k3-nahk
 | K9 Aufheben und Zurück | 2 m beidseitig und genau; wird Schwarzgeld; nach Aufstehen zurück in den Haushalt; nach Verschwinden zurück; nichts aufzuheben ändert nichts |
 | K10 Zustände, Gleichlauf, Langlauf | Prüfsumme zweimal gleich; NPC I/II und Polizei mit und ohne Nahkampf gleich, solange nicht geschlagen wird; Langlauf in der großen Welt: Geld-Bilanz 0, keine Börse ohne Opfer, kein Liegender bewegt sich, niemand steht für immer; Kerne unberührt; Probelauf |
 Messgrößen (Feinabstimmung): Treffer und Sekunden bis „umgehauen“ je Waffe (normal, alt), Anteil „wehrt sich“, Schaden am Spieler je Faustkampf, Börsen je Umgehauenem, mittlerer Betrag je Schicht.
+
+## 6. Zweiter Prüfer (Lauf 4, 29.11.2026) – Befunde und was daraus wurde
+Eigener Agent nach `pruefer-vorlage.md`; 18 Befunde, 34 eigene Fehlervarianten des Kerns, **23 grün** (11 erkannt; davon 2 gleichwertig, 2 fast gleichwertig). Vorher lief der Gegenproben-Lauf von Fassung 1 zu Ende: **161 von 165** – nicht erkannt: „Luftschlag meldet ein Ereignis“, „Halt von NPC II bleibt“, „Gegenschläge ohne Leben gezählt“, „Zustand ohne Waffe“ (`art/karte3/nahkampf-test-fassung1.txt`). Jeder Befund ist behoben oder hier als offen benannt.
+| Nr. | Befund | Was daraus wurde |
+|---|---|---|
+| 1 | Gegner chancenlos gegen Schläger (1,7 m) und Machete (1,6 m), er reicht nur 1,5 m und geht nicht heran | er rückt bis zur Entfernung des letzten Treffers nach (1.5, Abschnitt 4) |
+| 2 | wer sich wehrt, steht 20 s still, auch wenn der Spieler 100 m weg ist | lässt ab über 10 m (1.5) |
+| 3 | Liegende reagieren auf Ansprechen, Bedrohen, Raub, Bestechen (NPC II) | Antwort „liegt“, nichts ändert sich; über die Schnittstelle von NPC II in `verknuepfe` (ohne `npc2.js` zu ändern) |
+| 4 | Gegner und schwer Verletzte stehen bzw. liegen für immer auf der Fahrbahn | auf der Fahrbahn Flucht; schwer Verletzte nach 60 s abgeholt (1.5, 1.7) |
+| 5 | der Plauderpartner plaudert neben der Prügelei weiter | Halt endet mit dem ersten Treffer (1.5) |
+| 6 | Börse durch die Wand aufgehoben | nur ohne Wand (1.8) |
+| 7 | Messer-Takt 0,2 s wie ein Maschinengewehr | 0,3 s (**A**, Abschnitt 4) |
+| 8 | ein niedergestochener Benannter kommt gesund wieder | 3 Spieltage nicht unterwegs (`wo()` von NPC II gibt dann nichts) |
+| 9 | Liegende bewegen sich doch: NPC I verschiebt die Seite (Ausweichen) und dreht am Bordstein um, `fuss.js` wendet nach 40 s | die ganze Lage wird festgehalten (1.6); die Selbstprüfung misst den Ort, nicht nur das Tempo |
+| 10 | `zustand()` unvollständig (echte Zeit, Takt, Fristen, Gehtempo, Haltung, Börsen-Ort, Person) | alle Felder einzeln; die Prüfung verändert jedes Feld und verlangt eine andere Prüfsumme (K11 i) |
+| 11 | nach Festnahme bleibt die alte Wahl, die Waffe ist nach neuem Kauf ohne Wahl in der Hand | Wahl wird die Faust (1.2) |
+| 12 | Topf-Namen der Börsen werden wieder vergeben | laufende Nummer (1.8) |
+| 13 | gleiche Läufer-Nummer kommt wieder? | nein (`fuss.js` zählt nur hoch) – kein Fehler |
+| 14 | (bestätigt, was stimmt) | – |
+| 15–18 | Gehtempo 1,3, zweiter Treffer am Boden, Schwere 2 der Flucht, Jähzorn + Angst = 0 ohne Quelle | stehen jetzt mit Herkunft bzw. als **A** in Abschnitt 4 |
+Die 19 echten grünen Varianten und die 4 nicht erkannten Gegenproben von Fassung 1 haben je einen Fall in **K11** (`test/k3-nahkampf.cjs`, 24 Fallgruppen) und eine Zeile in `test/k3-nahkampf-mutationen.cjs` (Namen „K11 …“); die neuen Regeln von Fassung 2 haben je Regel und Zahl eine Gegenprobe, beidseitig (226 statt 165). Gleichwertig (dort am Ende begründet): v29, v32, v33. **Ladetest** (`test/k3-nahkampf-welt.cjs`): zusätzlich „schwer Verletzter nach 60 s abgeholt“. **Nicht gebaut:** ein Gegner, der dem Spieler nachläuft (Läufer an Wege gebunden), Rettungswagen und Krankenhaus der Leute (Platzhalter „abgeholt“).
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
@@ -97,3 +128,6 @@ Messgrößen (Feinabstimmung): Treffer und Sekunden bis „umgehauen“ je Waffe
 | `befoerdere` nimmt jeden Grund und gibt den Datensatz mit `haus`, `schicht`, `leer_bis` zurück (oder nichts, wenn die Liste voll ist) | `src/k3/npc2.js` Zeile 94–108 | ja; bei voller Liste (3 000) gibt es keine Börse und keine Erinnerung |
 | `buche_schwarz` macht aus jedem Geld Schwarzgeld beim Empfänger | `src/k3/geld.js` Zeile 110–115 | ja (Bilanz „verschmutzt“) |
 | Das Inventar von Polizei II ist `{ waffen: [], ware }`, Festnahme und Tod leeren `waffen` | `src/k3/polizei2.js`, `src/k3/leben.js` `tod` | ja |
+| Fassung 2: NPC II zeigt Benannte nur, wenn `wo(r, t)` einen Ort gibt | `src/k3/npc2.js` `zeige` (`if (!l \|\| l.x === null) return;`) | ja; `wo` wird nur dort und in der Probe von Leute II gelesen |
+| Fassung 2: `fuss.js` wendet einen Wartenden am Bordstein nach 40 s und NPC I verschiebt beim Ausweichen die Seite | `src/k3/fuss.js` `schritt`, `src/k3/npc.js` `schritt` (ausweichen), `starte` (Bordstein) | ja – deshalb hält der Kern die ganze Lage fest |
+| Fassung 2: `F.entferne(m, grund)` nimmt einen Läufer aus der Welt; NPC I und II räumen ihre Einträge in der nächsten Runde ab | `src/k3/fuss.js` `entferne`, `npc.js` und `npc2.js` `schritt` | ja (NPC II benutzt dasselbe mit Grund „plan“) |

@@ -1,6 +1,6 @@
-# Wahlen der Spur C „Leben, Kampf, Crews“ (Ausbau-Läufe 27.–28.11.2026)
+# Wahlen der Spur C „Leben, Kampf, Crews“ (Ausbau-Läufe 27.–29.11.2026)
 
-Jede Wahl: **entschieden nach Vorschlag, 27.–28.11., kippbar.** Grund und Quelle je Punkt; Zahlen mit Herkunft im Bauzettel des Pakets. **A** = Annahme ohne Quelle.
+Jede Wahl: **entschieden nach Vorschlag, 27.–28.11., kippbar** (ab Lauf 4: **27.–29.11.**, Nachtrag 6 in `ausbau-1127.md`). Grund und Quelle je Punkt; Zahlen mit Herkunft im Bauzettel des Pakets. **A** = Annahme ohne Quelle.
 
 ## Lauf 1 – Paket C1 Leben, Verletzung, Tod, Krankenhaus (27.11.2026, ab 17:09; Bauzettel `bauzettel-leben-ab.md`)
 Alle: **entschieden nach Vorschlag, 27.–28.11., kippbar.**
@@ -37,3 +37,34 @@ Alle: **entschieden nach Vorschlag, 27.–28.11., kippbar.**
 - **Knöpfe der Probe mit den Zahlen der Studie:** Faust 8, Schläger 21, Pistole 25, Messer 10. Quelle: `re3-studie.md` 27/28. Die Kampf-Pakete legen ihre eigenen Zahlen fest.
 - **„Zustand ohne Zähler der Tode“:** Ein Fall mit gleichem Leben und gleich vielen Treffern zeigt die Gegenprobe; nur einen der beiden Zähler (Tode, Entlassungen) zu streichen, ändert nichts Messbares und ist keine Gegenprobe (F72a).
 - **Nicht behoben, als Frage:** In welche Senke vernichtetes Geld geht (`tod`, `auswaerts`), lässt sich nicht messen, weil `geld.js` nur eine Summe führt (Befund 15) – `geld.js` wird dafür nicht geändert.
+
+## Lauf 3 – Paket C2 Nahkampf, Fassung 1 (28.11.2026, ab 02:12; Auftrag 2026-11-28-0212-ausbau-c; Bauzettel `bauzettel-nahkampf-ab.md`) – nachgetragen in Lauf 4
+Alle: **entschieden nach Vorschlag, 27.–28.11., kippbar.** Zahlen mit Herkunft im Bauzettel Abschnitt 4.
+- **Fünf Waffen für die Hand:** Faust, Schlagring, Baseballschläger, Messer, Machete. Grund: die Nahkampfwaffen des alten Spiels ohne Gitarre und Wurfwaffen (C3). Quelle: `erfahrungen.md` 6, `erfahrung-altes-spiel.json` WEAPONS.
+- **Schaden nach den Vorbildern auf Skala 100:** Faust 8, Schläger 21, Messer 10 (GTA 3 / San Andreas, `re3-studie.md` 27/28); Schlagring 11 und Machete 26 über die Verhältnisse des alten Spiels (**A**).
+- **Takt und Reichweite aus dem alten Spiel** (Takt auf Zehntel gerundet; Reichweiten mal 1,6, damit die Faust 1,2 m reicht – **A**). Blick bis 60° (**A**).
+- **Leute haben Leben 100, Alte 40.** Quelle: Skala wie der Spieler, `re3-studie.md` 26 („steckt ein“ Alter Mann 2,5).
+- **Wehren oder fliehen beim ersten Treffer nach Jähzorn ÷ (Jähzorn + Angst); Alte fliehen immer.** Quelle: `re3-studie.md` 7.2; Formel **A**.
+- **Gegner: 8 Punkte, 1 s Takt, 1,5 m; lässt nach 20 s ohne Treffer ab; flieht ab Leben 30.** **A** (Faust 8 wie oben).
+- **Baseballschläger stößt 2 s um.** Quelle: „stößt weg“ (`erfahrungen.md` 6); 2 s **A**.
+- **Umgehauen 20 s, dann Leben 30 und Flucht; mit Stichwaffe schwer verletzt.** **A**; in C2 stirbt niemand (Tod von Leuten kommt mit C3).
+- **Geldbörse fällt mit 0,5, Betrag und „leer bis Tagesende“ wie beim Raub in NPC II; Aufheben bis 2 m, Schwarzgeld; nicht aufgehoben zurück in den Haushalt.** Quelle: `erfahrungen.md` 6 [W] („Kein Geld fürs Töten, Portemonnaie fällt manchmal, Betrag nach Schicht“), Tabelle `beute_dm` (Wahlen Lauf 6, 26.11.); 0,5 und 2 m **A**.
+- **Erinnerung „geschlagen“ −60** wie „beraubt“ (**A**, dass Schläge gleich schwer wiegen).
+- **Ereignisse `nahkampf_treffer`, `nahkampf_umgehauen`, `geldboerse_faellt`, `geldboerse_genommen`, 30 m, 60 Spielsekunden** – für C4; bis dahin hört sie niemand. Quelle: Maße wie `raub_passant`.
+- **Nicht in C2:** Tasten, Bewegungen, Trefferbilder (Steuerung und Gefühl später mit dem Projektinhaber), Kombinationen, Blocken, die vier Stile (Entscheidung 11.11. bleibt, Frage an den Projektinhaber), Kauf der Waffen (C3), Reaktionen Dritter (C4).
+- **Probe:** zwei Sprungpunkte „Test: Nahkampf – Markt …“ und „… – Kiosk …“ an Orten, wo tagsüber Läufer gehen; Knöpfe im Entwickler-Menü „Nahkampf (Probe)“.
+
+## Lauf 4 – Paket C2 Nahkampf, Fassung 2 nach dem zweiten Prüfer (29.11.2026, ab 09:59; Auftrag 2026-11-29-0959-ausbau-c)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Befunde im Bauzettel Abschnitt 6.
+- **Der Gegner rückt bis zur Entfernung des letzten Treffers nach** (mindestens 1,5 m, also höchstens 1,7 m). Grund: sonst verprügelt man mit Schläger oder Machete aus 1,6–1,7 m jeden ohne Gegenschlag (Befund 1); ein echtes Nachsetzen braucht Wege abseits der Gehweglinie. **A**.
+- **Er lässt ab, wenn der Spieler weiter als 10 m weg ist.** Grund: niemand bleibt 20 s wie eine Statue stehen, wenn der Angreifer weggeht (Befund 2). **A**.
+- **Auf der Fahrbahn wehrt sich niemand, er flieht.** Grund: Autos warten auf Leute auf dem Übergang; NPC II hält dort auch nie an (Befund 4). Quelle: `npc2.js` `halte`.
+- **Schwer Verletzte werden nach 60 echten Sekunden abgeholt (der Läufer geht aus der Welt); Benannte sind danach 3 Spieltage nicht unterwegs.** Grund: sonst liegen sie für immer (auch auf der Fahrbahn) oder kommen gesund wieder (Befunde 4, 8). Platzhalter für Rettungswagen und Krankenhaus der Leute; Zahlen **A**. Frage an den Projektinhaber: Rettungswagen sichtbar? Sterben Leute an Stichen (C3)?
+- **Wer am Boden liegt, lässt sich nicht ansprechen, bedrohen, berauben, bestechen** (Antwort „liegt“). Gebaut über die Schnittstelle von NPC II in `verknuepfe` (Methoden am Objekt umgelegt), nicht in `npc2.js`. Grund: die Datei bleibt für das Zusammenführen unberührt; Vorbild `leben_probe.js` (legt sich um `window.schritt`) (Befund 3).
+- **Ein Plausch endet mit dem ersten Treffer, auch für den, der sich wehrt** (Befund 5).
+- **Börsen nur ohne Wand aufheben** (Befund 6), **Börsen-Töpfe mit laufender Nummer** (Befund 12), **nach Festnahme oder Tod ist die Wahl die Faust** (Befund 11).
+- **Messer-Takt 0,3 s statt 0,2 s** (wie die Faust). Grund: fünf Stiche je Sekunde fühlen sich wie ein Maschinengewehr an (Befund 7); gemessen: bis „schwer verletzt“ 10 Treffer in 2,7 s statt 1,8 s. **A**.
+- **Wer liegt oder sich wehrt, bleibt mit der ganzen Lage am Ort** (Kante, Richtung, Stelle, Seite, Warten am Bordstein). Grund: NPC I verschiebt sonst die Seite beim Ausweichen und `fuss.js` wendet Wartende am Bordstein (Befund 9).
+- **Zustand für den Gleichlauf mit allen Feldern einzeln** (Befund 10). Die Zähler „abgewiesen“ bleiben draußen (ein abgelehnter Aufruf ändert nichts, K1).
+- **Flucht mit Schwere 2** wie `raub_passant` (Befund 17); **Jähzorn + Angst = 0: flieht** (Befund 18, **A**); **zweiter Treffer am Boden: wieder volle 2 s** (Befund 16, **A**).
+- **Gleichwertige Varianten ohne Fall** (v29, v32, v33): Begründung am Ende von `test/k3-nahkampf-mutationen.cjs`.
