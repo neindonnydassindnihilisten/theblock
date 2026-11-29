@@ -153,7 +153,7 @@
     if (G && M.TF && hat('telefon') && D.k3tf) {
       T.Tf = new M.TF.Telefon({ geld: G, aufstieg: T.Au || null,
         telefone: (D.k3p && D.k3p.telefone) || null, daten: D.k3tf,
-        festnahmen: () => (T.Q ? T.Q.z.festnahmen : 0), gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin), fahndung: stufe,
+        gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin), fahndung: stufe, festnahmen: () => (T.Q ? T.Q.z.festnahmen || 0 : 0),
         auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null),
         unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)), saat: o.saat ?? 1 });
       W.melde_an('telefon', 'folgen', T.Tf); T.Tf.verbinde(W);
