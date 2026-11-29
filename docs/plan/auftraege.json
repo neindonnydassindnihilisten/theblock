@@ -27845,8 +27845,177 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A9 „Telefon-Aufträge“; erfahrungen.md 12 (klingelndes Münztelefon, zehn Arten), 5 (Ruf als Leiter: Auftrag 3), daten/preise.json auftrag, alt/src/65-missions.js (nur gelesen). Nur Arten, die ohne Kampf (Spur C pausiert), ohne Crews (C5) und ohne Autos klauen (B6 läuft) gehen; übrige als offen vermerkt. Namen, Auftraggeber, Sprüche: nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ortsdaten aus den Daten (162 Zellen von Polizei I, Kurier- und Fahrdienst-Wege)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-daten.json",
+       "enthaelt": [
+        "\"zellen\"",
+        "\"kurier\"",
+        "\"fahrdienst\"",
+        "\"netz_m\"",
+        "\"fahr_s\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel mit Verbindungsplan, Regeln, Prüfung, Gebaut und gemessen, Befunden des zweiten Prüfers, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-telefon-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## 6. Gebaut und gemessen",
+        "### Befunde des zweiten Prüfers (A9",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kern Telefon Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/telefon.js",
+       "enthaelt": [
+        "Fassung 2",
+        "pause_f",
+        "lohn_stufe: 0.5",
+        "mit_auto"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test mit Gegenproben (voller Lauf) und Langlauf",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen, Gegenproben 113 von 113",
+        "Langlauf 3 Spieltage"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt zuerst (Ausgangswert) und grün mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-gesamt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Verknüpfung in gesamt.js (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt.js",
+       "enthaelt": [
+        "Paket A9 (29.11.2026, Auftrag 2026-11-29-0450-ausbau-a)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkte in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A9 – Telefon-Auftrag: Kurier",
+        "Test: A9 – Telefon-Auftrag: Fahrdienst",
+        "telzettel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ladetest der Probe der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf11.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA21"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "Lauf 11 – Paket A9 Telefon-Aufträge"
+       ]
+      }
+     ]
+    }
+   ],
    "vorab": {
     "f1": "Daten: polizei-daten.json telefone (162 [Gehweg-Punkt, x, y]), gehwege.json (14 042 Punkte, 19 022 Kanten, tueren je Haus), wirtschaft.json haeuser (Viertel v, Bewohner b), spurnetz.json (richtungen mit Länge und Straßentempo 8,3/13,9 m/s, parken 6 972 Bordsteinplätze mit richtung und s); daraus telefon-daten.json: 648 Kurier- und 648 Fahrdienst-Wege.",
     "f2": "Annahmen 1–10 im Bauzettel an den Daten gemessen: Zellabstand ≥ 60,35 m, Umweg Netz/Luftlinie Median 1,32, Bordstein 2,16–2,23 m neben der Spur, keine Zelle ohne Wege, kein Weg mit gleichem Anfang und Ende, Fahrzeit Median 121 s.",
