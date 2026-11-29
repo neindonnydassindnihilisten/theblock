@@ -123,3 +123,4 @@ A3: „Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben“, „Test: A
 - **Fragen:** Abschnitt 8 (wichtigste: Leiter gegen echte Preise; Konflikte mit Spur B für A7; Waschen über Immobilien, Befund 12).
 - **Ansehen** in `dist/der-block-karte3-probe-a.html`, Gruppe „Neu zum Testen“: „Test: A5c – Wohnung in wohlhabendem Haus (Verteilung nach Bewohnern)“, „Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm“, „Test: A9 – Telefon-Auftrag: Kurier“, „Test: A5 – Wohnung kaufen (Unterschlupf und Fach)“.
 - Abnahme (23:5x): rot nur „Entscheidungsliste nachgezogen“, „Uhrzeiten der Entscheidungsliste“ (21:30 als Stopp-Zeit in den Anweisungen), „Übergabe vollständig“ – Dateien, die Spur A nicht ändern darf (Zusammenführ-Lauf).
+- Lauf 17 endete 00:23 mit Sperre „frei“; kein fire_trigger (Spur B läuft noch – ein sofortiger Neustart fände nichts zu tun; der stündliche Start um :07 prüft B neu).
