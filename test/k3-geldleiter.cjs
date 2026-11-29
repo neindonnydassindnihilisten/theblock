@@ -2,6 +2,9 @@
 // Alle Wege zu Geld und Ruf in der Gesamtwelt (gesamt.js baue, alle Kerne der Spur, Daten der Probe-Spieldatei, je Weg eine eigene Welt gleicher Saat): ein Spieler-Ablauf je Weg,
 // der nur über die Schnittstellen der Kerne handelt und „mit Bezugstempo“ geht (Luftlinie × 1,32 bei 4 m/s, wie der Langlauf in test/k3-telefon.cjs). Sollwerte in SOLL (F66) mit Begründung im Bauzettel.
 // Gemessen je Weg: D-Mark je echte Spielstunde (sauber, schwarz), Ruf je Stunde, Fahndungen und Festnahmen je Stunde, Startkapital; dazu die Leiter (Zeit bis Laden, Wohnung, Labor, Mietshaus).
+// Fassung 2 (Lauf 15, nach dem zweiten Prüfer: 27 Befunde): Gehen in Schritten (der Spieler ist unterwegs, nicht am alten Ort), nach dem Gewahrsam an der Wache; je Weg eine Spielwoche ab Dienstag 7 Uhr;
+// Ticken nur, wenn der Läufer wirklich bis 3 m erreicht ist; Leiter als Ablauf je Viertelstunde (eine Tätigkeit zur Zeit, Läden dazukaufen, Waschen nicht doppelt, Monatsdeckel der Arbeit, Labor aus labor.js);
+// Prüfungen in Teile zerlegt (Gegenproben sehen neue rote Teile); Geld für den Spieler „von auswärts“ nur beim Telefon-Lohn.
 // Aufruf: node test/k3-geldleiter.cjs [--kurz] [--ausgang]   intern: --kern <datei> --ziel <src/k3/x.js> (Gegenprobe: ein verfälschter Kern ersetzt den Kern gleichen Namens), --mutation
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -11,13 +14,15 @@ const PRUEF = ['GL1 Wege gemessen', 'GL2 sauber langsamer, aber sicherer', 'GL3 
 const H = 3600, TAG = 86400, ECHT_H = 30 * H;   // eine echte Stunde = 30 Spielstunden (fundament.js SPIELSEK_JE_SEK 30)
 const SOLL = {
   // Dauer je Weg in echten Stunden (--kurz: Gegenproben)
-  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 0.6, musik: 1.5, fund: 0.6, telefon: 1, ware: 0.6, ueberfall: 0.6, schutzgeld: 6 } : { arbeit: 3, tagelohn: 3, pfand: 1.5, musik: 3, fund: 1.5, telefon: 2.5, ware: 1.5, ueberfall: 1.5, schutzgeld: 12 },
+  // Fassung 2: je Weg eine Spielwoche (7 Spieltage = 5,6 echte Stunden, mit Wochenende), Schutzgeld zwei (zwei Montage); --kurz für Gegenproben
+  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 1.5, ware: 1.5, ueberfall: 1.5, schutzgeld: 6 } : { arbeit: 5.6, tagelohn: 5.6, pfand: 5.6, musik: 5.6, fund: 5.6, telefon: 5.6, ware: 5.6, ueberfall: 5.6, schutzgeld: 11.2 },
   tempo: 4.0, umweg: 1.32,                         // Bezugstempo (test/k3-telefon.cjs Langlauf)
-  leiter_h: { laden: 4, wohnung: 8, labor: 10, mietshaus: 20 }, mietshaus_min_h: 2,   // S2 (Bauzettel Abschnitt 4)
-  faktor_max: 4,                                   // S3: schnellster Weg höchstens 4 × der zweitschnellste
-  amort_h: [2, 30],                                // S3: Amortisation still
+  // S2 (Bauzettel Abschnitt 4, Fassung 2): Wohnung, Labor in der ersten Hälfte der Hauptgeschichte von Vice City (19 h), Mietshaus bis zu ihrem Ende
+  leiter_h: { laden: 4, wohnung: 8, labor: 9.5, mietshaus: 19 }, mietshaus_min_h: 2,
+  faktor_max: 4,                                   // S3: schnellster Weg höchstens 4 × der zweitschnellste (A)
+  amort_h: [2, 13],                                // S3: Amortisation still – Vice City 5–33 Spieltage zu 24 echten Minuten (Fassung 2: 30 h hatte keine Quelle)
   schutz_laeden: 12, ware_sorte: 'w7', ware_n: 30, ware_start_dm: 2000,
-  musik_start_dm: 80   // die Gitarre kostet 80 DM (kleinkram.js gitarre_pf), das Startgeld ist 50 DM (geld.js start) – Startkapital wie bei der Ware
+  musik_start_dm: 30   // die Gitarre kostet 80 DM (kleinkram.js gitarre_pf), das Startgeld ist 50 DM (geld.js start): es fehlen 30 DM
 };
 const lade = n => require(path.join(DIR, n + '.js'));
 // Gegenprobe: --kern <datei> ersetzt den Kern, dessen Name in --ziel steht
@@ -45,8 +50,9 @@ function welt(o = {}) { const T = GS.baue(M, neueD(), { saat: SAAT, start: START
 const ok = r => !!(r && r.ok);
 const an = (T, x, y) => { T.W.spieler.x = x; T.W.spieler.y = y; };
 const ab = (T, x, y) => Math.hypot(T.W.spieler.x - x, T.W.spieler.y - y);
-// gehen mit Bezugstempo: die Zeit vergeht (die Welt läuft), dann steht der Spieler am Ziel
-const reise = (T, x, y) => { const d = ab(T, x, y) * SOLL.umweg; if (d > 0.5) T.W.laufe_echt(d / SOLL.tempo); an(T, x, y); T.W.schritt(); };
+// gehen mit Bezugstempo: je echte Sekunde ein Stück der Luftlinie (der Spieler ist unterwegs, nicht am alten Ort – zweiter Prüfer, Befund 11), am Ende steht er am Ziel
+const reise = (T, x, y) => { const p = T.W.spieler, x0 = p.x, y0 = p.y, d = Math.hypot(x - x0, y - y0), s = d * SOLL.umweg / SOLL.tempo, n = Math.floor(s);
+  for (let i = 1; i <= n; i++) { an(T, x0 + (x - x0) * i / s, y0 + (y - y0) * i / s); T.W.laufe_echt(1); } if (s - n > 0.02) T.W.laufe_echt(s - n); an(T, x, y); T.W.schritt(); };
 const warte = (T, s) => T.W.laufe_echt(s);
 const tuer = l => l.tuer ? [l.tuer[0], l.tuer[1]] : [l.x, l.y];
 const LAEDEN = D0.k3w.laeden.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -55,19 +61,22 @@ const offen = (T, id) => { const L = T.Wi.laeden.get(id), s = T.Be && T.Be.S.get
 const ORT = name => { const o = D0.orte.find(o => o.n === name); return o ? [o.x, o.z] : null; };
 const MARKT = ORT('Test: Leute – Markt (Streit, Gefahr)') || [0, 0];
 const spielerGeld = T => { let s = 0, w = 0; for (const t of T.G.toepfe()) if (t.besitzer === 'spieler') { s += t.s; w += t.w; } return [s, w]; };
-const frei = (T, bis) => { let n = 0; while (T.Q && T.Q.gewahrsam && T.W.uhr.t < bis && n++ < 400) warte(T, 30); };
+// im Gewahrsam: der Spieler sitzt auf der Wache und kommt dort heraus (zweiter Prüfer, Befund 11)
+const frei = (T, bis) => { let n = 0; const G_ = T.Q && T.Q.gewahrsam; if (G_ && G_.ort) an(T, G_.ort.x, G_.ort.y); while (T.Q && T.Q.gewahrsam && T.W.uhr.t < bis && n++ < 400) warte(T, 30); };
 // ---------- ein Weg: eigene Welt, Startkapital vom Entwickler (zählt ab), Ablauf bis zur Dauer ----------
 const WEGE = [];
 function miss(name, klasse, h, ablauf, o = {}) {
   const T = welt(o), f = []; T.W.schritt(); T.W.schritt();
   const start = o.start_dm || 0; if (start) T.G.schoepfe('sp:bar', start * 100, o.start_art || 's', 'entwickler');
+  // Geld, das für den Spieler neu entsteht (nicht aus einem Topf der Stadt): gezählt je Quelle (zweiter Prüfer, Befund 22)
+  const neu = {}; { const g = T.G, s0 = g.schoepfe.bind(g); g.schoepfe = (nach, b, sorte, q) => { const r = s0(nach, b, sorte, q); if (r && String(nach).startsWith('sp:')) neu[q] = (neu[q] || 0) + b / 100; return r; }; }
   const g0 = spielerGeld(T), r0 = T.Au ? T.Au.ruf : 0, fa0 = T.P ? T.P.z.fahndungen : 0, fe0 = T.Q ? T.Q.z.festnahmen : 0, t0 = T.W.uhr.t, ende = t0 + h * ECHT_H, ms = Date.now();
   let info = {};
   try { info = ablauf(T, ende, f) || {}; } catch (e) { f.push('ABSTURZ ' + name + ': ' + String(e && e.message || e).split('\n')[0]); }
   if (T.W.uhr.t < ende) warte(T, (ende - T.W.uhr.t) / 30);
   const g1 = spielerGeld(T), eh = (T.W.uhr.t - t0) / ECHT_H, p = T.G.pruefe();
   const W = { name, klasse, h: eh, ds: (g1[0] - g0[0]) / 100, dw: (g1[1] - g0[1]) / 100, start_dm: start, ruf: ((T.Au ? T.Au.ruf : 0) - r0) / eh, fahndungen: ((T.P ? T.P.z.fahndungen : 0) - fa0) / eh,
-    festnahmen: ((T.Q ? T.Q.z.festnahmen : 0) - fe0) / eh, geld_pruefe: Object.values(p).some(v => v) ? p : null, info, fehler: f, s: (Date.now() - ms) / 1000 };
+    festnahmen: ((T.Q ? T.Q.z.festnahmen : 0) - fe0) / eh, neu, geld_pruefe: Object.values(p).some(v => v) ? p : null, info, fehler: f, s: (Date.now() - ms) / 1000 };
   W.rate = (W.ds + W.dw) / eh; W.rate_s = W.ds / eh; W.rate_w = W.dw / eh; WEGE.push(W);
   log('  · ' + name.padEnd(22) + ' ' + W.rate.toFixed(0).padStart(7) + ' DM/h (sauber ' + W.rate_s.toFixed(0) + ', schwarz ' + W.rate_w.toFixed(0) + '), Ruf ' + W.ruf.toFixed(1) + '/h, Fahndungen ' + W.fahndungen.toFixed(2) + '/h, Festnahmen ' + W.festnahmen.toFixed(2) + '/h, ' + eh.toFixed(2) + ' h, ' + W.s.toFixed(0) + ' s ' + JSON.stringify(info) + (f.length ? ' FEHLER ' + f.slice(0, 3).join(' · ') : ''));
   return { T, W };
@@ -128,14 +137,17 @@ const AB = {
   },
   // Ware: beim nächsten Hehler 30 Stück kaufen, am Markt an Läufer ticken (bis 3 m), leer → nachkaufen
   ware(T, ende, f) {
-    const S = SOLL.ware_sorte; let n = 0;
+    const S = SOLL.ware_sorte, gefragt = new Set(); let n = 0, gefragt_tag = -1;
     while (T.W.uhr.t < ende) {
       if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
       if (!(T.Wa.tasche[S] > 0)) { const h = naechste(T, T.Wa.hehler().map(x => Object.assign({ tuer: [x.x, x.y] }, x)), x => offen(T, x.id))[0]; if (!h) { warte(T, 120); continue; } reise(T, h.x, h.y);
         const k = Math.min(SOLL.ware_n, Math.floor(spielerGeld(T).reduce((a, b) => a + b, 0) / T.Wa.einkaufspreis(S))); if (k < 1 || !ok(T.Wa.kaufe(h.id, S, k))) { warte(T, 120); continue; } reise(T, ...MARKT); }
-      const m = (T.F ? T.F.leute : []).map(m => [m, T.F.lage(m)]).filter(([m]) => !(T.Wa.gefragt.has('n' + m.nr))).sort((a, b) => ab(T, a[1].x, a[1].y) - ab(T, b[1].x, b[1].y))[0];
+      // der nächste Läufer, den der Spieler heute noch nicht gefragt hat (eigene Liste je Tag; die Sperre selbst prüft der Kern); hingehen, bis er wirklich bis 3 m nah ist (höchstens drei Anläufe, kein Sprung)
+      const tag = Math.floor(T.W.uhr.t / TAG); if (gefragt_tag !== tag) { gefragt_tag = tag; gefragt.clear(); }
+      const m = (T.F ? T.F.leute : []).map(m => [m, T.F.lage(m)]).filter(([m]) => !gefragt.has(m.nr)).sort((a, b) => ab(T, a[1].x, a[1].y) - ab(T, b[1].x, b[1].y))[0];
       if (!m || ab(T, m[1].x, m[1].y) > 150) { reise(T, ...MARKT); warte(T, 20); continue; }
-      reise(T, m[1].x, m[1].y); const q = T.F.lage(m[0]); an(T, q.x, q.y); if (ok(T.Wa.ticke(m[0].nr, S))) n++;
+      for (let k = 0; k < 3; k++) { const q = T.F.lage(m[0]); if (ab(T, q.x, q.y) <= T.Wa.R.kunde_m) break; reise(T, q.x, q.y); }
+      gefragt.add(m[0].nr); if (!T.F.leute.includes(m[0])) continue; if (ok(T.Wa.ticke(m[0].nr, S))) n++;
     } return { verkauft: n, stueck: T.Wa.z.stueck };
   },
   // Ladenüberfall: der nächste offene Laden ohne Vorsicht, 8 echte Sekunden bleiben, 300 m weg, warten bis die Fahndung endet
@@ -165,13 +177,16 @@ function still() {
   const r = {};
   { const T = welt({ nur: NUR }); T.W.schritt(); T.W.schritt(); const H_ = [...T.Im.haeuser.values()].map(X => [X, T.Im.preis_haus(X.id)]).filter(x => x[1] > 0).sort((a, b) => a[1] - b[1])[0];
     if (H_) { T.G.schoepfe('sp:bar', H_[1], 's', 'entwickler'); an(T, H_[0].x, H_[0].y); const k = T.Im.kaufe_haus(H_[0].id); const t0 = T.W.uhr.t; T.W.laufe(60 * TAG); an(T, H_[0].x, H_[0].y); const m = T.Im.miete_abholen(H_[0].id);
-      const eh = (T.W.uhr.t - t0) / ECHT_H, b = ok(m) ? (m.pf || m.betrag || 0) / 100 : 0; r.mietshaus = { id: H_[0].id, preis_dm: H_[1] / 100, gekauft: ok(k), miete_dm: b, rate: b / eh, amort_h: b > 0 ? (H_[1] / 100) / (b / eh) : Infinity, pruefe: T.G.pruefe() }; } }
+      const eh = (T.W.uhr.t - t0) / ECHT_H, b = ok(m) ? (m.pf || m.betrag || 0) / 100 : 0, bar = T.G.stand('sp:bar'); r.mietshaus = { id: H_[0].id, preis_dm: H_[1] / 100, gekauft: ok(k), miete_dm: b, schwarz_dm: bar.w / 100, rate: b / eh, amort_h: b > 0 ? (H_[1] / 100) / (b / eh) : Infinity, pruefe: T.G.pruefe() }; } }
   { const T = welt({ nur: NUR }); T.W.schritt(); T.W.schritt(); T.W.laufe(7 * TAG);
-    const B = LAEDEN.filter(l => l.tuer && T.Be.kaufbar(l.id) && T.Be.S.get(l.id).stand === 'offen').map(l => [l, T.Be.preis(l.id)]).sort((a, b) => a[1] - b[1])[0];
+    const BL = LAEDEN.filter(l => l.tuer && T.Be.kaufbar(l.id) && T.Be.S.get(l.id).stand === 'offen').map(l => [l, T.Be.preis(l.id)]).sort((a, b) => a[1] - b[1]), B = BL[0];
+    r.laden_preise_dm = BL.map(x => x[1] / 100);
     if (B) { const [l, P] = B; T.G.schoepfe('sp:bar', P, 's', 'entwickler'); T.G.schoepfe('sp:bar', 50000000, 'w', 'entwickler'); an(T, ...tuer(l)); const k = T.Be.kaufen(l.id);
       const w0 = T.G.bilanz.gewaschen, t0 = T.W.uhr.t; if (ok(k)) T.Be.einlegen(l.id, 50000000); T.W.laufe(30 * TAG); an(T, ...tuer(l)); const a = T.Be.abholen(l.id); const eh = (T.W.uhr.t - t0) / ECHT_H;
       const ein = ok(a) ? a.betrag / 100 : 0, gew = (T.G.bilanz.gewaschen - w0) / 100;
-      r.laden = { id: l.id, art: l.art, preis_dm: P / 100, gekauft: ok(k), einnahmen_dm: ein, rate: ein / eh, wasch_rate: gew / eh, amort_h: ein > 0 ? (P / 100) / (ein / eh) : Infinity, pruefe: T.G.pruefe() }; } }
+      // die Einnahmen enthalten das Gewaschene (nach Steuer) – der Laden selbst bringt den Rest (zweiter Prüfer, Befund 8); Amortisation ohne Waschen
+      const st = T.Be.R.steuer_anteil, eigen = ein - gew * (1 - st);
+      r.laden = { id: l.id, art: l.art, preis_dm: P / 100, gekauft: ok(k), einnahmen_dm: ein, rate: ein / eh, eigen_rate: eigen / eh, wasch_rate: gew / eh, steuer: st, amort_h: eigen > 0 ? (P / 100) / (eigen / eh) : Infinity, pruefe: T.G.pruefe() }; } }
   r.wohnung_dm = Math.min(...D0.k3im.wohnungen.map(x => x.preis_dm)); r.wohnung_labor_dm = Math.min(...D0.k3im.wohnungen.filter(x => ['arm', 'einfach'].includes(x.s)).map(x => x.preis_dm));
   return r;
 }
@@ -186,41 +201,64 @@ const ST = still();
 log('  · still: ' + JSON.stringify(ST));
 // Klasse nach dem Geld, das wirklich ankam (Messung, nicht Annahme)
 for (const W of WEGE) W.klasse_gemessen = W.rate_w > Math.abs(W.rate_s) ? 'schwarz' : 'sauber';
+// Prüfungen in Teilen: jedes Teil hat eine Kennung; Gegenproben sehen jedes Teil, das beim unveränderten Kern grün ist und rot wird (zweiter Prüfer, Befund 21)
+const ROT_TEILE = []; const teil = (f, id, gut, text) => { if (!gut) { ROT_TEILE.push(id); f.push(text); } };
 // ---------- GL1 Wege gemessen ----------
-{ const f = []; for (const W of WEGE) { if (W.fehler.length) f.push(W.name + ': ' + W.fehler.join(', ')); if (!(W.rate > 0)) f.push(W.name + ': kein Geld (' + W.rate.toFixed(0) + ' DM/h)'); if (W.klasse_gemessen !== W.klasse) f.push(W.name + ': Klasse ' + W.klasse_gemessen + ' statt ' + W.klasse); }
-  for (const k of ['mietshaus', 'laden']) if (!ST[k] || !ST[k].gekauft || !(ST[k].rate > 0)) f.push('still ' + k + ': ' + JSON.stringify(ST[k]));
+{ const f = []; for (const W of WEGE) { teil(f, 'GL1:' + W.name + ':ablauf', !W.fehler.length, W.name + ': ' + W.fehler.join(', ')); teil(f, 'GL1:' + W.name + ':geld', W.rate > 0, W.name + ': kein Geld (' + W.rate.toFixed(0) + ' DM/h)');
+    teil(f, 'GL1:' + W.name + ':klasse', W.klasse_gemessen === W.klasse, W.name + ': Klasse ' + W.klasse_gemessen + ' statt ' + W.klasse); }
+  for (const k of ['mietshaus', 'laden']) teil(f, 'GL1:' + k, ST[k] && ST[k].gekauft && ST[k].rate > 0, 'still ' + k + ': ' + JSON.stringify(ST[k]));
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, 8).join(' · ') : WEGE.length + ' Wege und 2 stille, jeder bringt Geld in seiner Klasse'); }
 const saub = WEGE.filter(W => W.klasse === 'sauber'), schw = WEGE.filter(W => W.klasse === 'schwarz'), best = L => L.slice().sort((a, b) => b.rate - a.rate)[0];
 // ---------- GL2 sauber langsamer, aber sicherer ----------
-{ const f = [], bs = best(saub), bw = best(schw);
-  if (!(bs && bw && bs.rate < bw.rate)) f.push('sauber ' + (bs && bs.name) + ' ' + (bs ? bs.rate.toFixed(0) : '–') + ' DM/h nicht unter schwarz ' + (bw && bw.name) + ' ' + (bw ? bw.rate.toFixed(0) : '–'));
-  for (const W of saub) if (W.fahndungen > 0 || W.festnahmen > 0) f.push(W.name + ' (sauber) mit Risiko ' + W.fahndungen.toFixed(2) + '/h');
-  if (!schw.some(W => W.fahndungen > 0)) f.push('kein schwarzer Weg mit Risiko');
-  pruef(PRUEF[1], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'bester sauberer Weg ' + bs.name + ' ' + bs.rate.toFixed(0) + ' DM/h < bester schwarzer ' + bw.name + ' ' + bw.rate.toFixed(0) + ' DM/h; sauber ohne Risiko'); }
+// Risiko = Fahndungen + Festnahmen je Stunde; jeder schwarze Weg, der schneller ist als der beste saubere, trägt Risiko (zweiter Prüfer, Befund 16)
+{ const f = [], bs = best(saub), bw = best(schw), risiko = W => W.fahndungen + W.festnahmen;
+  teil(f, 'GL2:schneller', bs && bw && bs.rate < bw.rate, 'sauber ' + (bs && bs.name) + ' ' + (bs ? bs.rate.toFixed(0) : '–') + ' DM/h nicht unter schwarz ' + (bw && bw.name) + ' ' + (bw ? bw.rate.toFixed(0) : '–'));
+  for (const W of saub) teil(f, 'GL2:' + W.name + ':sicher', !risiko(W), W.name + ' (sauber) mit Risiko ' + risiko(W).toFixed(2) + '/h');
+  for (const W of schw) if (bs && W.rate > bs.rate) teil(f, 'GL2:' + W.name + ':risiko', risiko(W) > 0, W.name + ' (schwarz, ' + W.rate.toFixed(0) + ' DM/h) schneller als ' + bs.name + ' und ohne Risiko');
+  teil(f, 'GL2:festnahme', schw.some(W => W.festnahmen > 0), 'kein schwarzer Weg mit Festnahmen');
+  pruef(PRUEF[1], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'bester sauberer Weg ' + (bs ? bs.name + ' ' + bs.rate.toFixed(0) : '–') + ' DM/h, bester schwarzer ' + (bw ? bw.name + ' ' + bw.rate.toFixed(0) : '–') + ' DM/h'); }
 // ---------- GL3 Leiter ----------
-// erst nur sauber bis zum ersten Laden; danach zusätzlich die Einnahmen des Ladens und Schwarzgeld, gewaschen höchstens so schnell wie der Laden wäscht; Labor kostet jedes Geld (labor.js)
-const LEITER = (() => { const rs = best(saub) ? best(saub).rate : 0, rw = best(schw) ? best(schw).rate : 0, L = ST.laden || { preis_dm: Infinity, rate: 0, wasch_rate: 0 }, MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 };
-  const t_laden = L.preis_dm / rs, sauber_mit = rs + L.rate + Math.min(rw, L.wasch_rate * 0.85);
-  const t_wohnung = t_laden + ST.wohnung_labor_dm / sauber_mit, t_labor = t_wohnung + 45000 / (sauber_mit + Math.max(0, rw - L.wasch_rate)), t_mh = t_labor + MH.preis_dm / sauber_mit;
-  return { laden: t_laden, wohnung: t_wohnung, labor: t_labor, mietshaus: t_mh, nur_sauber_wohnung: ST.wohnung_labor_dm / rs, sauber_mit, rs, rw }; })();
-{ const f = []; for (const k of Object.keys(SOLL.leiter_h)) if (!(LEITER[k] <= SOLL.leiter_h[k])) f.push(k + ' nach ' + (isFinite(LEITER[k]) ? LEITER[k].toFixed(1) : '∞') + ' h (Soll ≤ ' + SOLL.leiter_h[k] + ')');
-  if (!(LEITER.mietshaus >= SOLL.mietshaus_min_h)) f.push('Mietshaus schon nach ' + LEITER.mietshaus.toFixed(1) + ' h');
-  pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
+// Fassung 2: Ablauf je Viertelstunde, eine Tätigkeit zur Zeit (zweiter Prüfer, Befunde 8–10). Ohne Laden arbeitet der Spieler sauber (Dauer-Rate: Arbeit höchstens Monatsdeckel ÷ 24 echte Stunden);
+// mit Laden geht er dem besten schwarzen Weg nach, die Läden waschen (je Laden die gemessene Waschrate, nach Steuer) und bringen ihre eigenen Einnahmen. Gekauft wird: der erste Laden, dann die Wohnung (Schicht für das Labor),
+// dazwischen weitere Läden, solange ihre Waschgrenze kleiner ist als das Schwarzgeld je Stunde (Preise der kaufbaren Läden aufsteigend; Annahme: jeder weitere Laden bringt und wäscht wie der erste); Labor mit jedem Geld (labor.js), Mietshaus sauber.
+function leiter(o = {}) {
+  const L = ST.laden || { preis_dm: Infinity, eigen_rate: 0, wasch_rate: 0, steuer: 0.15 }, MH = ST.mietshaus || { preis_dm: Infinity }, P = ST.laden_preise_dm || [L.preis_dm];
+  const dauer = W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate;
+  const rs = Math.max(0, ...saub.map(dauer)), rw = best(schw) ? best(schw).rate : 0, wr = L.wasch_rate * (o.wasch || 1), kl = M.LA.REGELN.kosten_pf / 100;
+  let S = 0, W = 0, n = 0, t = 0; const z = { laden: Infinity, wohnung: Infinity, labor: Infinity, mietshaus: Infinity }, dt = 0.25, kauf = b => { if (o.schwarz) { const a = Math.min(S, b); S -= a; W -= b - a; } else S -= b; }, hat = b => (o.schwarz ? S + W : S) >= b;
+  while (t < 3000 && z.mietshaus === Infinity) {
+    t += dt; if (!n) { if (o.schwarz) W += rw * dt; else S += rs * dt; } else { W += rw * dt; const w = Math.min(W, n * wr * dt); W -= w; S += w * (1 - L.steuer) + n * L.eigen_rate * dt; }
+    if (!n) { if (hat(P[0])) { kauf(P[0]); n = 1; z.laden = t; } continue; }
+    if (z.wohnung === Infinity && hat(ST.wohnung_labor_dm)) { kauf(ST.wohnung_labor_dm); z.wohnung = t; }
+    if (z.wohnung < Infinity && z.labor === Infinity && S + W >= kl) { const a = Math.min(W, kl); W -= a; S -= kl - a; z.labor = t; }
+    if (z.labor < Infinity && hat(MH.preis_dm)) { kauf(MH.preis_dm); z.mietshaus = t; }
+    if (o.zukauf && n < P.length && n * wr < rw && hat(P[n])) { kauf(P[n]); n++; }
+  }
+  return Object.assign(z, { laeden: n, rs, rw });
+}
+// zwei Wege durch die Leiter: ohne und mit Zukauf weiterer Läden (mehr Waschgrenze); je Stufe zählt der schnellere
+const L_ohne = leiter(), L_mit = leiter({ zukauf: true }), L_best = {}; for (const k of ['laden', 'wohnung', 'labor', 'mietshaus']) L_best[k] = Math.min(L_ohne[k], L_mit[k]);
+const LEITER = Object.assign(L_best, { laeden: L_mit.laeden, rs: L_ohne.rs, rw: L_ohne.rw, ohne: { wohnung: L_ohne.wohnung, mietshaus: L_ohne.mietshaus }, mit: { wohnung: L_mit.wohnung, mietshaus: L_mit.mietshaus, laeden: L_mit.laeden } }, { nur_sauber_wohnung: (ST.wohnung_labor_dm) / Math.max(1e-9, Math.max(0, ...saub.map(W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate))) });
+{ const f = []; for (const k of Object.keys(SOLL.leiter_h)) teil(f, 'GL3:' + k, LEITER[k] <= SOLL.leiter_h[k], k + ' nach ' + (isFinite(LEITER[k]) ? LEITER[k].toFixed(1) : '∞') + ' h (Soll ≤ ' + SOLL.leiter_h[k] + ')');
+  teil(f, 'GL3:mietshaus_min', LEITER.mietshaus >= SOLL.mietshaus_min_h, 'Mietshaus schon nach ' + LEITER.mietshaus.toFixed(1) + ' h');
+  pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h, ' + LEITER.laeden + ' Läden (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
 // Varianten zur Entscheidung des Projektinhabers (nur gerechnet aus den Messwerten, keine Sollwerte): (a) Laden und Wohnung auch mit Schwarzgeld, (b) Waschen 4 ×, (c) Miete wöchentlich
-const VARIANTEN = (() => { const L = ST.laden || { preis_dm: Infinity, rate: 0, wasch_rate: 0 }, MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 }, rw = LEITER.rw, rs = LEITER.rs, r = {};
-  { const ein = rs + rw; r.a_schwarz_kauft = { laden: L.preis_dm / ein, wohnung: L.preis_dm / ein + ST.wohnung_labor_dm / (ein + L.rate), mietshaus: L.preis_dm / ein + (ST.wohnung_labor_dm + 45000 + MH.preis_dm) / (ein + L.rate) }; }
-  { const sm = rs + L.rate + Math.min(rw, 4 * L.wasch_rate * 0.85); r.b_waschen_4x = { laden: LEITER.laden, wohnung: LEITER.laden + ST.wohnung_labor_dm / sm, mietshaus: LEITER.laden + (ST.wohnung_labor_dm + MH.preis_dm) / sm }; }
+const VARIANTEN = (() => { const MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 }, r = {}, k = z => ({ laden: z.laden, wohnung: z.wohnung, labor: z.labor, mietshaus: z.mietshaus, laeden: z.laeden });
+  r.a_schwarz_kauft = k(leiter({ schwarz: true })); r.b_waschen_2x = k(leiter({ wasch: 2, zukauf: true }));
   r.c_miete_woechentlich = { mietshaus_amort_h: MH.rate > 0 ? MH.preis_dm / (MH.rate * 30 / 7) : Infinity };
-  for (const v of Object.values(r)) for (const k of Object.keys(v)) v[k] = Math.round(v[k] * 10) / 10; return r; })();
+  for (const v of Object.values(r)) for (const q of Object.keys(v)) v[q] = Math.round(v[q] * 10) / 10; return r; })();
 log('  · Varianten (nur gerechnet): ' + JSON.stringify(VARIANTEN));
 // ---------- GL4 kein Weg macht alle anderen überflüssig ----------
 { const f = [], R = WEGE.slice().sort((a, b) => b.rate - a.rate), dom = (a, b) => a.rate >= b.rate && a.fahndungen <= b.fahndungen && a.start_dm <= b.start_dm;
-  for (const a of WEGE) if (WEGE.every(b => b === a || dom(a, b))) f.push(a.name + ' ist in Rate, Risiko und Startkapital mindestens so gut wie jeder andere Weg');
-  if (R.length > 1 && R[0].rate > SOLL.faktor_max * R[1].rate) f.push(R[0].name + ' ' + R[0].rate.toFixed(0) + ' DM/h > ' + SOLL.faktor_max + ' × ' + R[1].name + ' ' + R[1].rate.toFixed(0));
-  for (const k of ['mietshaus', 'laden']) { const a = ST[k] && ST[k].amort_h; if (!(a >= SOLL.amort_h[0] && a <= SOLL.amort_h[1])) f.push(k + ' amortisiert sich in ' + (isFinite(a) ? a.toFixed(1) : '∞') + ' h (Soll ' + SOLL.amort_h.join('–') + ')'); }
+  for (const a of WEGE) teil(f, 'GL4:' + a.name + ':vorn', !WEGE.every(b => b === a || dom(a, b)), a.name + ' ist in Rate, Risiko und Startkapital mindestens so gut wie jeder andere Weg');
+  teil(f, 'GL4:faktor', !(R.length > 1 && R[0].rate > SOLL.faktor_max * R[1].rate), R[0].name + ' ' + R[0].rate.toFixed(0) + ' DM/h > ' + SOLL.faktor_max + ' × ' + (R[1] ? R[1].name + ' ' + R[1].rate.toFixed(0) : '–'));
+  for (const k of ['mietshaus', 'laden']) { const a = ST[k] && ST[k].amort_h; teil(f, 'GL4:amort_' + k, a >= SOLL.amort_h[0] && a <= SOLL.amort_h[1], k + ' amortisiert sich in ' + (isFinite(a) ? a.toFixed(1) : '∞') + ' h (Soll ' + SOLL.amort_h.join('–') + ')'); }
   pruef(PRUEF[3], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Rangfolge: ' + R.map(W => W.name + ' ' + W.rate.toFixed(0)).join(', ') + '; Amortisation Mietshaus ' + (ST.mietshaus ? ST.mietshaus.amort_h.toFixed(1) : '–') + ' h, Laden ' + (ST.laden ? ST.laden.amort_h.toFixed(1) : '–') + ' h'); }
 // ---------- GL5 Geld aus dem Nichts ----------
-{ const f = []; for (const W of WEGE) if (W.geld_pruefe) f.push(W.name + ': ' + JSON.stringify(W.geld_pruefe)); for (const k of ['mietshaus', 'laden']) if (ST[k] && Object.values(ST[k].pruefe).some(v => v)) f.push(k + ': ' + JSON.stringify(ST[k].pruefe));
+// Geld für den Spieler neu: nur Startkapital (entwickler) und der Lohn der Telefon-Aufträge (telefon.js: von auswärts); jeder andere Weg nimmt sein Geld aus einem Topf der Stadt
+{ const f = []; for (const W of WEGE) { teil(f, 'GL5:' + W.name + ':pruefe', !W.geld_pruefe, W.name + ': ' + JSON.stringify(W.geld_pruefe));
+    const fremd = Object.entries(W.neu).filter(([q]) => q !== 'entwickler' && !(W.name === 'telefon' && q === 'auswaerts')); teil(f, 'GL5:' + W.name + ':neu', !fremd.length, W.name + ': Geld neu für den Spieler ' + JSON.stringify(fremd)); }
+  for (const k of ['mietshaus', 'laden']) teil(f, 'GL5:' + k, !(ST[k] && Object.values(ST[k].pruefe).some(v => v)), k + ': ' + JSON.stringify(ST[k] && ST[k].pruefe));
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'geld.pruefe in allen ' + (WEGE.length + 2) + ' Welten 0'); }
 
 const gruen = erg.filter(e => e.ok).length;
@@ -229,9 +267,9 @@ const tab = ['| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | F
   ...['mietshaus', 'laden'].filter(k => ST[k]).map(k => '| ' + k + ' (still) | sauber | ' + ST[k].rate.toFixed(0) + ' | | | | | | ' + ST[k].preis_dm + ' (Amortisation ' + ST[k].amort_h.toFixed(1) + ' h) |'),
   '', 'Varianten (gerechnet): ' + JSON.stringify(VARIANTEN), 'Leiter (echte Stunden): Laden ' + LEITER.laden.toFixed(1) + ', Wohnung ' + LEITER.wohnung.toFixed(1) + ', Labor ' + LEITER.labor.toFixed(1) + ', Mietshaus ' + LEITER.mietshaus.toFixed(1) + '; nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h'];
 const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen (' + ((Date.now() - t_ms) / 1000).toFixed(0) + ' s)';
-if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' '));
+if (MUT) console.log('ROT: ' + ROT_TEILE.join(' '));
 console.log(zeile);
-if (!MUT && !KERN) { const aus = erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n\n' + tab.join('\n') + '\n\n' + JSON.stringify({ WEGE: WEGE.map(W => Object.assign({}, W, { fehler: W.fehler })), ST, LEITER, VARIANTEN }) + '\n' + zeile + '\n';
+if (!MUT && !KERN) { const aus = erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n\n' + tab.join('\n') + '\n\n' + JSON.stringify({ WEGE: WEGE.map(W => Object.assign({}, W, { fehler: W.fehler })), ST, LEITER, VARIANTEN, ROT_TEILE }) + '\n' + zeile + '\n';
   fs.writeFileSync(path.join(ROOT, A_.includes('--ausgang') ? 'art/karte3/geldleiter-ausgangswert.txt' : 'art/karte3/geldleiter-test.txt'), aus); log(tab.join('\n')); }
 // ---------- Gegenproben (im Modus --kurz; erkannt, wenn eine Prüfung rot wird, die der unveränderte Kern im selben Modus grün hat) ----------
 if (!MUT && !KERN && A_.includes('--gegenproben')) {

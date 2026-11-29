@@ -6,5 +6,9 @@ module.exports = [
   ['GL4 Beute × 20', 'src/k3/betriebe.js', 'return Math.min(pf(this.R.beute_max), Math.round(this.tagesumsatz(s) * anteil', 'return Math.min(20 * pf(this.R.beute_max), Math.round(20 * this.tagesumsatz(s) * anteil'],
   ['GL5 Pfand aus dem Nichts', 'src/k3/kleinkram.js', "if (!this.g.buche(L.kasse, 'sp:bar', b, 'pfand', { wie: 'nur_sauber' }))", "if ((this.g.stand('sp:bar').s += b, false))"],
   ['GL1 Telefon zahlt sauber', 'src/k3/telefon.js', "if (this.g.schoepfe('sp:bar', X.lohn_pf, 'w', 'auswaerts')) lohn = X.lohn_pf;", "if (this.g.schoepfe('sp:bar', X.lohn_pf, 's', 'auswaerts')) lohn = X.lohn_pf;"],
-  ['GL1 Pfand bringt nichts', 'src/k3/kleinkram.js', 'pfand_pf: 25,', 'pfand_pf: 0,']
+  ['GL1 Pfand bringt nichts', 'src/k3/kleinkram.js', 'pfand_pf: 25,', 'pfand_pf: 0,'],
+  // Varianten des zweiten Prüfers (Lauf 15); V1, V3, V6–V9 wirken nur auf Teile von GL3/GL4, die schon am unveränderten Kern rot sind – erst nach einer Entscheidung prüfbar (Bauzettel Abschnitt 7)
+  ['Prüfer V2 Tagelohn aus dem Nichts', 'src/k3/kleinkram.js', "if (b > 0 && !this.g.buche_schwarz(this.w.pool.id, 'sp:bar', b, 'tagelohn')) b = 0;", "if (b > 0 && !this.g.schoepfe('sp:bar', b, 'w', 'auswaerts')) b = 0;"],
+  ['Prüfer V4 Kurier immer zu spät', 'src/k3/telefon.js', 'kurier_v: [3.5, 4.25, 5.0]', 'kurier_v: [350, 425, 500]'],
+  ['Prüfer V5 Festnahmen nicht gezählt', 'src/k3/polizei2.js', 'this.z.festnahmen++;', '']
 ];
