@@ -170,8 +170,9 @@
     // nicht am Steuer des eigenen Autos, nicht als Fahrgast; im Unterschlupf erlaubt
     if (T.Wa && M.RA && hat('rausch')) {
       const am_steuer = () => Boolean(T.auto), fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));
+      const festgehalten = () => Boolean(T.Q && T.Q.gewahrsam);
       T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,
-        gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam), auto: am_steuer, unterwegs: fahrgast });
+        gewahrsam: festgehalten, auto: am_steuer, unterwegs: fahrgast });
       W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);
     }
     // AUSBAU-A Ende

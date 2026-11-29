@@ -1,0 +1,13 @@
+✔ GR1 Rausch in der Gesamtwelt
+✔ GR2 Gewahrsam und Festnahme der Polizei II
+✔ GR3 am Steuer, als Fahrgast, drinnen
+✔ GR4 Gleichlauf und unberührt
+  rot GR1 Rausch meldet sich nicht an – 3 von 4 (rot: GR1)
+  rot GR1 ohne die Sucht der Welt – 3 von 4 (rot: GR1)
+  rot GR1 eigene Tasche statt der Welt – 1 von 4 (rot: GR1 GR2 GR3)
+  rot GR2 Gewahrsam nicht verbunden – 3 von 4 (rot: GR2)
+  rot GR3 am Steuer nicht verbunden – 3 von 4 (rot: GR3)
+  rot GR3 Fahrgast zählt nicht – 3 von 4 (rot: GR3)
+  rot GR3 nur das Taxi zählt – 3 von 4 (rot: GR3)
+  rot GR3 drinnen gesperrt – 3 von 4 (rot: GR3)
+ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 8 von 8

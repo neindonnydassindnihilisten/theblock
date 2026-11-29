@@ -91,7 +91,7 @@ const MU = [
   ['GR1 Rausch meldet sich nicht an', "W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);", 'T.Ra.verbinde(W);'],
   ['GR1 ohne die Sucht der Welt', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: null,'],
   ['GR1 eigene Tasche statt der Welt', 'T.Ra = new M.RA.Rausch({ ware: T.Wa, sucht: T.Su || null,', 'T.Ra = new M.RA.Rausch({ ware: new M.WA.Ware({ wirtschaft: T.Wi, geld: G, daten: D.k3w }), sucht: T.Su || null,'],
-  ['GR2 Gewahrsam nicht verbunden', 'gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam), auto: am_steuer,', 'gewahrsam: () => false, auto: am_steuer,'],
+  ['GR2 Gewahrsam nicht verbunden', 'const festgehalten = () => Boolean(T.Q && T.Q.gewahrsam);', 'const festgehalten = () => false;'],
   ['GR3 am Steuer nicht verbunden', 'const am_steuer = () => Boolean(T.auto), fahrgast', 'const am_steuer = () => false, fahrgast'],
   ['GR3 Fahrgast zählt nicht', 'fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));', 'fahrgast = () => false;'],
   ['GR3 nur das Taxi zählt', 'fahrgast = () => Boolean((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt));', 'fahrgast = () => Boolean(T.TX && T.TX.fahrt);'],
