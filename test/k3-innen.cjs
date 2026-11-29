@@ -68,6 +68,8 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
       const da = Math.hypot(t.aussen.x - t.x, t.aussen.z - t.z); if (Math.abs(da - SOLL.tuer_aussen_m) > 0.02) f.push(r.id + ': vor der Tür ' + da.toFixed(2) + ' m statt ' + SOLL.tuer_aussen_m);
     }
   }
+  { const W = neu(); for (const o of DATEN.orte) { const r = R.find(q => imPoly(o.x, o.z, q.umriss)); if (!r) continue; const y = o.ebene_y !== undefined ? o.ebene_y : r.y0;
+      if (W.blockiert(o.x, o.z, SOLL.r_figur, y)) f.push('Sprungpunkt ' + o.n + ' liegt in einem Körper'); if (W.boden(o.x, o.z, y) !== y) f.push('Sprungpunkt ' + o.n + ' ohne Boden auf ' + y); } }
   const tr = LA.stellflaechen.find(s => s.zweck === 'tresor'), hz = LA.zonen.find(z => z.id === 'hinterzimmer');
   if (!tr || !imPoly(...mitte(tr.p), hz.p)) f.push('Tresorplatz nicht im Hinterzimmer');
   const al = LA.stellflaechen.find(s => s.zweck === 'stiller_alarm'); if (!al || al.unter !== '[Tresen]') f.push('stiller Alarm nicht unter dem Tresen');
@@ -275,7 +277,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
         if (!W.dachAus(0) || !W.dachAus(4) || W.dachAus(1) || W.dachAus(2)) f.push(r.id + ': Dach in der falschen Sicht ausgeblendet');
       } }
     // besondere Stellen: hinter der Tür mit dem Rücken zur Tür (die Kamera darf nicht hinaus)
-    for (const t of r.tueren) for (const ab of [.7, 1.0, 1.5]) { const tp_ = r.art === 'schnitt' ? t.innen_tuer : t, x = tp_.x - t.n[0] * ab, z = tp_.z - t.n[1] * ab, y = r.y0;
+    for (const t of r.tueren) for (const ab of [.7, 1.0, 1.5]) for (const vers of [0, -SOLL.kamera_seite]) { const tp_ = r.art === 'schnitt' ? t.innen_tuer : t, g_ = Math.atan2(-t.n[0], t.n[1]), x = tp_.x - t.n[0] * ab + Math.cos(g_) * vers, z = tp_.z - t.n[1] * ab + Math.sin(g_) * vers, y = r.y0;   // vers: so, dass der Kopfpunkt der Kamera genau in der Türachse liegt
       if (W.blockiert(x, z, SOLL.r_figur, y)) continue; const W2 = neu(); W2.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false }); if (W2.zustand().halte) continue;
       for (const neig of [-.5, -.08]) { n++; const c = kameraSchulter(W2, x, z, y, Math.atan2(-t.n[0], t.n[1]), neig), e = durchWand(W2, r, c.eye, c.f, c.rechts, SOLL.fov_schulter); if (e) f.push(r.id + ' Schulter ' + ab + ' m hinter der Tür: ' + e); } }
     // freier Raum: wo die Strecke Kopf–Kamera nach eigener Rechnung frei ist, bleibt die Kamera mindestens kamera_frei_k × Abstand hinter dem Kopf

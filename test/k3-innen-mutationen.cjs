@@ -24,7 +24,6 @@ const M = [
   ['Hohe Körper ohne Abstand', "k.hart = k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6);", "k.hart = k.art === 'wand';"],
   ['Kamera ohne Höhenband', 'if (k.y0 > py + 3.95 || k.y1 < py + .3) continue; ', ''],
   ['Kamera drinnen ohne Wände', 'if (nahe(x, z, k, rr)) return true; } return false; }', '} return false; }'],
-  ['Kamera drinnen darf aus dem Raum', 'if (a) { if (!imPoly(x, z, a.umriss)) return true;', 'if (a) {'],
   ['Kamera nur am Ende geprüft', 'for (let i = 1; i <= n; i++) {', 'for (let i = n; i <= n; i++) {'],
   ['Kamera-Deckenregel nur in der Mitte', 'for (let i = -1; i < 8; i++)', 'for (let i = -1; i < 0; i++)'],
   ['Tür in jeder Höhe', 'Math.abs(s.y - t.aussen.y) < 3', 'Math.abs(s.y - t.aussen.y) < 1e9'],

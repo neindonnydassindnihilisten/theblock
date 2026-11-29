@@ -77,7 +77,8 @@
       const R = this.REGELN;
       if (y === undefined) {                       // Kamera (der Motor fragt ohne Höhe)
         const a = this.zust.raum ? this.raumNach(this.zust.raum) : null;
-        if (a) { if (!imPoly(x, z, a.umriss)) return true; const rr = Math.max(r, R.kamera_wand), py = this.letzt ? this.letzt.y : a.y0;   // drinnen: Wände, Wangen, hohe Körper – nur die auf Höhe der Kamera (Füße + 0,3 bis + 3,95 m – das Auge ist nie tiefer als Boden + 0,35; höchstes Auge 3,74 m + Nahebene 0,19 m)
+        if (a) {   // aus dem Raum kommt die Kamera nur durch Öffnungen – deren Stürze und Brüstungen sperren im Höhenband (Gegenprobe zeigte: eine Umriss-Regel wirkt nie)
+          const rr = Math.max(r, R.kamera_wand), py = this.letzt ? this.letzt.y : a.y0;   // drinnen: Wände, Wangen, hohe Körper – nur die auf Höhe der Kamera (Füße + 0,3 bis + 3,95 m – das Auge ist nie tiefer als Boden + 0,35; höchstes Auge 3,74 m + Nahebene 0,19 m)
           for (const k of a.kw) { if (k.y0 > py + 3.95 || k.y1 < py + .3) continue; if (nahe(x, z, k, rr)) return true; } return false; }
         return this.huelle(x, z, r);
       }

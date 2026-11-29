@@ -1,17 +1,17 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.16 MB, geladen in 5 s
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.17 MB, geladen in 5 s
 OK   W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)
        geladen, Kern = src/k3/innen.js, Daten gleich, 10 Sprungpunkte in „Neu zum Testen“
 OK   W1 Kesselhaus nahtlos hinein und hinaus (Motor)
        hinein: drinnen bei Höhe 3.70, hinaus: draußen bei 3.67
-OK   W2 Treppe hinauf, von der Empore nur über die Treppe (Motor)
-       oben auf 9.70 m (Ebene 1), 1800 Bilder Zufallsweg oben: nie unten außer auf der Treppe (0 Bilder auf der Treppe)
+OK   W2 Treppe hinauf und hinunter, von der Empore nur über die Treppe (Motor)
+       oben auf 9.70 m (Ebene 1), hinunter wieder unten, 1800 Bilder Zufallsweg oben: nie unten außer auf der Treppe (0 Bilder auf der Treppe)
 OK   W3 Wände: 16 Richtungen aus der Halle, hinaus nur durch die Tür (Motor)
        16 Wege je 12 s, 0 davon durch die Tür hinaus, keiner durch eine Wand
 OK   W4 Laden mit Schnitt hin und zurück (Motor)
        drinnen hinter der Tür (Blick in den Raum), draußen 1.60 m vor derselben Tür, Platz frei, zweimal gesetzt, Blende jetzt 0
 OK   W5 Kamera und Ausblenden in allen Sichten (Motor, zeichne)
        Schulter und Brust im Raum, von oben und isometrisch Schnitt bei Spielerhöhe + 2.6 m, Dach weg; draußen nichts ausgeblendet; Bilder: 12
-OK   W6 drinnen kein Einsteigen ins Auto
-       einAus drinnen ohne Wirkung
+OK   W6 drinnen kein Einsteigen, Passanten sehen die Straße, Sicht 5 ohne Drehung
+       einAus drinnen ohne Wirkung, blockiert ohne Höhe draußen frei, Sicht 5 durch die Ladentür ohne Drehung
 ERGEBNIS: 7 von 7 Weltprüfungen grün
 RC=0

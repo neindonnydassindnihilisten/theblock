@@ -62,7 +62,11 @@ const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
     const log = await p.evaluate(() => { const L = []; for (let k = 0; k < 40; k++) L.push(...__t.geh(1.5, (k * 2.39) % 6.283)); return L; });
     let unten = 0; for (const q of log) if (q[2] < yE - .01 && !imPoly(q[0], q[1], t.p)) unten++;
     if (unten) w.push(unten + ' Bilder unter der Empore ohne Treppe');
-    pr('W2 Treppe hinauf, von der Empore nur über die Treppe (Motor)', w, ['oben auf ' + oben.y.toFixed(2) + ' m (Ebene ' + oben.ebene + '), ' + log.length + ' Bilder Zufallsweg oben: nie unten außer auf der Treppe (' + log.filter(q => q[2] < yE - .01).length + ' Bilder auf der Treppe)']);
+    // hinunter: an den Kopf der Treppe, dann gegen die Laufrichtung
+    await p.evaluate(([x, z, y]) => { sp.x = x; sp.z = z; steht = y; }, [t.a[0] + t.d[0] * (t.l + .7), t.a[1] + t.d[1] * (t.l + .7), yE]);
+    await p.evaluate(g => __t.geh(8, g), Math.atan2(-t.d[0], t.d[1]));
+    const unten2 = await p.evaluate(() => __t.zust()); if (Math.abs(unten2.y - KH.y0) > .01) w.push('Treppe hinunter endet auf ' + unten2.y.toFixed(2));
+    pr('W2 Treppe hinauf und hinunter, von der Empore nur über die Treppe (Motor)', w, ['oben auf ' + oben.y.toFixed(2) + ' m (Ebene ' + oben.ebene + '), hinunter wieder unten, ' + log.length + ' Bilder Zufallsweg oben: nie unten außer auf der Treppe (' + log.filter(q => q[2] < yE - .01).length + ' Bilder auf der Treppe)']);
   }
   // W3 Wände: aus der Halle in 16 Richtungen; hinaus nur durch die Tür
   { const w = []; const T = KH.tueren[0]; let durch = 0;
@@ -102,14 +106,24 @@ const SOLL = { orte: 10, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
           if (soll === null && r.bild.schnitt !== null && isFinite(r.bild.schnitt)) w.push(name + ': schneidet in Sicht ' + (m + 1));
           if (raum.art === 'nahtlos' && (m === 0 || m === 4) && r.bild.weg <= 4) w.push(name + ': Dach nicht ausgeblendet');
         } else if (r.raum !== null || isFinite(r.bild.schnitt) || r.bild.weg !== 4) w.push(name + ': draußen wird ausgeblendet (' + JSON.stringify(r.bild) + ')');
-        if (m !== 2) { await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'welt-' + (raum ? raum.id.split(':')[0] : 'draussen') + '-' + ort.split('– ')[1].split(' ')[1].replace(/[^a-zäöü]/gi, '') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); }
+        if (raum && raum.art === 'nahtlos' && (m === 0 || m === 4) && !(r.bild.geschnitten > 0)) w.push(name + ': Nachbarteile und Dach nicht mit Schnitt gezeichnet');
+        if (m !== 2) { await p.evaluate(() => { document.getElementById('soll').style.display = 'none'; }); await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'welt-' + (raum ? raum.id.split(':')[0] : 'draussen') + '-' + ort.split('– ')[1].split(' ')[1].replace(/[^a-zäöü]/gi, '') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); }
       } }
     pr('W5 Kamera und Ausblenden in allen Sichten (Motor, zeichne)', w, ['Schulter und Brust im Raum, von oben und isometrisch Schnitt bei Spielerhöhe + ' + SOLL.schnitt_ueber + ' m, Dach weg; draußen nichts ausgeblendet; Bilder: ' + bilder.length]);
   }
   // W6 drinnen kein Einsteigen
   { const w = []; await p.evaluate(() => __t.hin('Test: Innen – Laden Verkaufsraum'));
     const r = await p.evaluate(() => { if (typeof autoHer === 'function') { const i0 = imAuto; einAus(); return { vorher: !!i0, nachher: !!imAuto }; } return { fehlt: true }; });
-    if (r.nachher) w.push('drinnen ins Auto gestiegen'); pr('W6 drinnen kein Einsteigen ins Auto', w, ['einAus drinnen ohne Wirkung']); }
+    if (r.nachher) w.push('drinnen ins Auto gestiegen');
+    const T = LA.tueren[0], g = await p.evaluate(([x, z]) => blockiert(x, z, .3), [T.aussen.x + T.n[0] * 2, T.aussen.z + T.n[1] * 2]); if (g) w.push('drinnen sperrt blockiert ohne Höhe (Passanten) die Straße');
+    // Sicht 5: der Türdurchgang dreht die Ansicht nicht
+    const g0 = Math.atan2(-T.n[0], T.n[1]);
+    const iso = await p.evaluate(g => { __t.hin('Test: Innen – Laden vor der Tür'); sicht(4); kam.gier = g; taste.KeyW = 1; const a0 = __innenLog.length; let n = -1;
+      for (let i = 0; i < 150; i++) { schritt(1 / 30); const gy = bodenY(sp.x, sp.z, steht); steht = gy; if (n < 0 && __innenLog.length > a0) { n = 0; taste.KeyW = 0; } if (n >= 0 && ++n > 15) break; }
+      taste.KeyW = 0; return { gier: kam.gier, modus: kam.modus, raum: __innen.zustand().raum }; }, g0);
+    if (iso.raum !== LA.id) w.push('Sicht 5: nicht in den Laden gekommen'); else if (Math.abs(iso.gier - g0) > 1e-9 || iso.modus !== 4) w.push('Sicht 5 dreht beim Türdurchgang (' + iso.gier.toFixed(3) + ' statt ' + g0.toFixed(3) + ')');
+    await p.evaluate(() => sicht(1));
+    pr('W6 drinnen kein Einsteigen, Passanten sehen die Straße, Sicht 5 ohne Drehung', w, ['einAus drinnen ohne Wirkung, blockiert ohne Höhe draußen frei, Sicht 5 durch die Ladentür ohne Drehung']); }
   await b.close();
   const n = erg.filter(e => e[1]).length; console.log('ERGEBNIS: ' + n + ' von ' + erg.length + ' Weltprüfungen grün'); process.exit(n === erg.length ? 0 : 1);
 })();
