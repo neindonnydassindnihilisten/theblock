@@ -91,3 +91,74 @@ Kein Drehen (Minispiel, Drehtabak 6,50 DM – später), kein Rauch-Angriff und k
 2. **Läden haben Tür und Öffnungszeiten** – wie in A3/A8 (`offen()`, Tür aus `wirtschaft.json`; Kioske mit Tür mehr als 1 m von der Mitte gibt es, gemessen in A3).
 3. **Die Stufe braucht keinen Zustand außer der Zeit der letzten Kippe** – darum gleich nach jedem Zeitsprung (Uhr direkt oder Schritte).
 4. **Rauchen kostet nur über den Kauf Geld** – keine Folgekosten (Krankheit, Leben: Spur C).
+
+---
+
+# Teil A10b – Ware nehmen: Rausch, Absturz, Gewöhnung (Lauf 13, 29.11.2026, 08:04; Fassung 1)
+
+Auftrag 2026-11-29-0759-ausbau-a (bezug 2026-11-27-1607). Alle Regeln und Zahlen: **entschieden nach Vorschlag, 27.–29.11., kippbar** (`wahlen-a.md`, Lauf 13). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Grundlage: das Wort des Projektinhabers vom 12.11., 15:43 (`ideen.md`): „wenn man lange nicht raucht bzw. die Drogen die man konsumiert nicht nimmt, gibts Probleme. Man kann aber wenn man will komplett sober werden und dann krasse Vorteile davon bekommen“.
+
+## 7. Was gebaut wird (A10b)
+Ein eigener Rechenkern `src/k3/rausch.js` (neue Datei statt Erweiterung von `sucht.js`; Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, kein Zufall, kein Geld):
+1. **Nehmen** (`nimm(sorte)`): ein Stück der Sorte aus der Tasche des Kerns Ware (`ware.js`, neue markierte Funktion `nimm_heraus(sorte)` – nur Abzug eines Stücks, nie Geld). Nicht im Gewahrsam, nicht am Steuer (das alte Spiel: „Nicht beim Fahren“), nicht als Fahrgast (Bus, Bahn, Taxi – wie das Rauchen vereinfacht gesperrt). Zu Fuß und drinnen (Unterschlupf) erlaubt. Kein Drehzeug nötig (Drehen ist nicht gebaut, A10a Abschnitt 2), kein Nehmen-Ablauf mit Dauer.
+2. **Rausch, dann Absturz** je Sorte, als reine Funktion der Spielzeit seit dem letzten Stück dieser Sorte (zeitsprungfest, LA7): Rausch `rausch_s`, danach Absturz `absturz_s` ([Ware 6] ohne Absturz). **Nachlegen** derselben Sorte beginnt den Rausch neu, ihr Absturz entfällt (wie im alten Spiel `take`: Rausch und Absturz der Sorte werden ersetzt). Verschiedene Sorten wirken gleichzeitig.
+3. **Wirkung als Zahlen** (`wirkung()` → tempo, puste, schlag, schaden_ein, heilung, ruhe): je laufendem Rausch, Absturz und Entzug die Werte der Tabelle; tempo, puste, schlag, schaden_ein werden multipliziert, heilung addiert (wie das alte Spiel `mul`/`add`); ruhe ist die kleinste. Mit Übergabe `sucht` (Kern A10a) kommt dessen Ruhe und Puste dazu (Ruhe: die kleinere; Puste: mal). **Noch nirgends eingebaut** (Motor gesperrt, Kampf und Leben Spur C) – wie A10a.
+4. **Gewöhnung** (nur Sorten, die laut Quelle mindestens so abhängig machen wie Tabak – die Sucht, die A10a schon abbildet): wer eine solche Sorte an **3 verschiedenen Spieltagen innerhalb von 7 Spieltagen** nimmt, ist von ihr **abhängig** (wie die Rückfall-Regel des Rauchers). Abhängig gilt nach Zeit seit dem letzten Stück: bis 12 Spielstunden ruhig, ab 12 h **Verlangen**, ab 24 h **Entzug** bis zum 7. Tag, dann wieder Verlangen; nach 21 Spieltagen ohne die Sorte ist man **frei** (wie der Nichtraucher). Im Entzug gilt die Wirkung des Absturzes der Sorte, dazu Ruhe 0,6 (Entzug) bzw. 0,9 (Verlangen).
+5. **Nüchternheit als ganzer Weg:** „ganz nüchtern“ heißt [Nichtraucher] (A10a) **und** 21 Spieltage ohne jede Ware (wer nie Ware nahm, ist es von Anfang an). Der Vorteil der Puste (1,15) gilt nur ganz nüchtern; ein Nichtraucher, der in den letzten 21 Tagen Ware nahm, hat Puste 1,0.
+6. **Ereignis** `ware_nehmen` (Reichweite 5 m, 60 Spielsekunden) je Stück – zum Mitzählen; Leute und Polizei reagieren nicht (Frage).
+7. **Sichtbar** in der Probe der Spur (Zettel „Ware nehmen“: Tasche, laufende Räusche, Abstürze, Abhängigkeiten, Wirkung; Knöpfe je Sorte in der Tasche, Vorspulen; Entwickler-Knopf „je Sorte 1 Stück in die Tasche“ über `ware.einlege`), Sprungpunkt „Test: A10b – …“, Ladetest; Gesamtwelt angemeldet (`M.RA`, nur mit Ware).
+
+## 8. Was nicht gebaut wird (A10b)
+Keine Bildwirkungen (Farbe, Zittern, Verbiegen – Design, Motor gesperrt), keine Hände in der Ego-Sicht, kein Drehen und kein Joint-Minispiel, keine Überdosis und kein Tod (Leben ist Spur C), keine Verwahrlosung, keine Wirkung auf andere Kerne, keine Reaktion der Leute oder Polizei aufs Nehmen, keine Namen der Sorten (Platzhalter [Ware 1]–[Ware 9]), kein Skillbaum.
+
+## 9. Verbindungsplan (A10b)
+| Womit verbunden | Über | Was nie passieren darf | Gemessen in |
+|---|---|---|---|
+| Rausch ↔ Ware | `ware.nimm_heraus(sorte)` (markiert), `ware.tasche` lesen | Stück ohne Rausch; Rausch ohne Stück; andere Sorte abgezogen; Geld bewegt | R1, R7 |
+| Rausch ↔ Uhr | Lage aus `uhr.t − letzte[sorte]` | Lage hängt an Schritten; Zeitsprung ohne Wirkung; Uhr zurück lässt einen Rausch in der Zukunft | R3, R5 |
+| Rausch ↔ Polizei II, Mitfahren, Taxi, eigenes Auto | Übergaben `gewahrsam`, `unterwegs`, `auto` | Nehmen im Gewahrsam, am Steuer, als Fahrgast | R2 |
+| Rausch ↔ Sucht (A10a) | `sucht.lage()`, `sucht.wirkung()` | Nüchternheits-Vorteil trotz Ware; Sucht verändert | R6 |
+| Rausch ↔ Ereignisse | `ware_nehmen` je Stück | Ereignis ohne Stück | R7 |
+| Rausch ↔ Geld | keine | irgendein Topf ändert sich durchs Nehmen | R1 |
+
+## 10. Regeln mit Zahlen (alle **A**, entschieden nach Vorschlag, 27.–29.11., kippbar)
+Dauer: die alten Werte (`erfahrung-altes-spiel.json` WARE `buff.dur`, `crash.dur`) waren **echte Sekunden** (`alt/src/62-street.js` `stepBuffs`: `b.t -= dt`, dt echte Zeit; Stärke 1 beim direkten Nehmen: `dur*(.6+.4*str)`), hier als Spielsekunden × 30 (Uhr: 1 Spielminute = 2 echte Sekunden) – im Spiel also gleich lang wie früher. Wirkungen: alte Felder spd → tempo, stam → puste, punch → schlag, dmgIn → schaden_ein, regen → heilung (Lebenspunkte je echte Sekunde wie im alten Spiel; im alten Spiel `Street.mul('spd')` aufs Lauftempo, `mul('stam')` aufs Auffüllen der Puste, `mul('dmgIn')` auf erlittenen Schaden).
+
+| Sorte | Rausch (Spielmin.) | Wirkung im Rausch | Absturz (Spielmin.) | Wirkung im Absturz | abhängig |
+|---|---|---|---|---|---|
+| [Ware 1] (alt „schnee“) | 30 | tempo 1,22, puste 2,2, schlag 1,25 | 20 | tempo 0,85, puste 0,6, schaden_ein 1,1 | ja (2,39) |
+| [Ware 2] („mj“) | 45 | heilung 0,35, schaden_ein 0,88, tempo 0,92 | 15 | puste 0,8 | nein (1,51) |
+| [Ware 3] („schoki“) | 55 | heilung 0,3, schaden_ein 0,84, tempo 0,86 | 20 | puste 0,75, tempo 0,9 | nein (1,51) |
+| [Ware 4] („teile“) | 60 | puste 3, tempo 1,1, schlag 1,1 | 30 | schaden_ein 1,15, tempo 0,9 | nein (1,13) |
+| [Ware 5] („pep“) | 45 | tempo 1,32, puste 3 | 25 | tempo 0,75, puste 0,5 | nein (1,67) |
+| [Ware 6] („pappe“) | 75 | heilung 0,15 | – | – | nein (1,23) |
+| [Ware 7] („h“) | 40 | schaden_ein 0,5, heilung 0,5, tempo 0,72 | 45 | schaden_ein 1,3, tempo 0,8, puste 0,6 | ja (3,00) |
+| [Ware 8] („snief“) | 22,5 | tempo 1,28, puste 2 | 12,5 | tempo 0,85, puste 0,6 | nein (ohne Beleg) |
+| [Ware 9] („kruste“) | 17,5 | schlag 2,2, tempo 1,15, heilung −0,4 | 15 | tempo 0,8, schaden_ein 1,2 | nein (ohne Beleg) |
+
+In Klammern: Abhängigkeitswert der nächsten Stoffgruppe (Skala 0–3) nach Nutt u. a. 2007; Schwelle = Tabak 2,21. Gewöhnung: 3 Spieltage in 7; Verlangen ab 12 h, Entzug ab 24 h bis Tag 7, Verlangen bis Tag 21, frei ab 21 Tagen (Opiat-Entzug: Beginn nach rund 8–24 Stunden, Höhepunkt in den ersten Tagen, abklingend in rund einer Woche; Verlangen deutlich länger – allgemein bekannt, ohne Tabelle). Ruhe Verlangen 0,9, Entzug 0,6 (wie Raucher Verlangen und Entzug 2). Ganz nüchtern: 21 Spieltage ohne Ware und [Nichtraucher]; sonst als Nichtraucher Puste 1,0. Ereignis 5 m, 60 s.
+
+## 11. Prüfung zuerst (`test/k3-rausch.cjs`; Sollwerte in eigener Tabelle; Ausgangswert `art/karte3/rausch-ausgangswert.txt` = „Kern fehlt“)
+- **R1 Tasche und Geld:** je Sorte ein Stück: Tasche genau −1 dieser Sorte, die anderen gleich; ohne Stück „keine_ware“, unbekannte Sorte; jeder Topf und `geld.pruefe()` gleich; die Ware-Prüfung (`pruefe`) 0.
+- **R2 Sperren:** Gewahrsam, am Steuer, Fahrgast gesperrt (Tasche bleibt); drinnen erlaubt; nach Ende der Sperre geht es.
+- **R3 Rausch und Absturz nach Zeit:** je Sorte jede Grenze (Rausch-Ende, Absturz-Ende) eine Spielsekunde davor und genau darauf; [Ware 6] ohne Absturz; Nachlegen beginnt neu und streicht den Absturz; zwei Sorten zugleich.
+- **R4 Wirkung:** je Sorte Rausch- und Absturz-Werte; zwei Sorten multipliziert, heilung addiert; nichts genommen = alles 1, heilung 0.
+- **R5 Gewöhnung:** abhängige Sorte an 2 Tagen nein, am 3. Tag in 7 ja; 3 Stück am selben Tag nein; Tage 1, 4, 8 nein (nicht in 7); nicht abhängige Sorte an 5 Tagen nein; Grenzen 12 h, 24 h, Tag 7, Tag 21 davor/darauf; frei nach 21 Tagen, danach wieder 3 Tage nötig; Zeitsprung (Schritte und Uhr direkt) gleich; Uhr zurück.
+- **R6 Nüchternheit mit Sucht:** Nichtraucher ohne Ware Puste 1,15; Nichtraucher mit Ware vor 20 Tagen 1,0, vor 21 Tagen 1,15; Raucher 0,9 × Rausch; Ruhe die kleinere aus Sucht und Ware; die Sucht bleibt unverändert (Prüfsumme der Sucht gleich).
+- **R7 Ereignisse und Gleichlauf:** je Stück ein Ereignis am Ort des Spielers, keines bei Ablehnung; Prüfsumme gleich in gleichen Welten und anders nach einem Stück, nach Abhängigkeit, nach der Zeit.
+- Langlauf (Messgröße): 30 Spieltage, jeden Tag ein Stück [Ware 7] bis Tag 10, dann keins: Tag der Abhängigkeit, Stunden im Entzug, Tag frei; dazu ein Gelegenheitsnehmer (jede Woche einmal [Ware 1]) – nie abhängig.
+
+## Quellen (A10b)
+- `docs/plan/ideen.md` (Stand 29.11.2026, Zeile „Sucht und Nüchternheit als zwei Wege“ gelesen): Wortlaut oben.
+- `docs/plan/erfahrungen.md` (Stand 13.11.2026, Abschnitte 10, 13, 19 gelesen): Ware mit Wirkung und Absturz [P], Werte in `WARE`; Rausch-Fundsachen bleiben weg (19).
+- `daten/erfahrung-altes-spiel.json` `WARE`, `KONSUM` (gelesen 29.11.); Verwendung in `alt/src/62-street.js` `take`, `stepBuffs`, `use` und `alt/src/60-game.js` Zeilen 226, 228, 445 nachgelesen (LA17): Dauer echte Sekunden, Nachlegen ersetzt Rausch und Absturz der Sorte, Wirkungen multipliziert, „Nicht beim Fahren“, Joint braucht Drehzeug.
+- `daten/preise.json` `ware` (Reihenfolge der Sorten = Reihenfolge `WARE`; w1–w9 in `ware.js`).
+- Netz (29.11.2026): Nutt, King, Saulsbury, Blakemore: „Development of a rational scale to assess the harm of drugs of potential misuse“, Lancet 369 (2007), S. 1047–1053, Spalte „Dependence“, gelesen in der Zusammenstellung https://www.drugpolicyfacts.org/cms/files/Drug-Rankings-by-Harm.pdf (Stand Januar 2011; nicht am Original geprüft): Heroin 3,00, Kokain 2,39, Tabak 2,21, Alkohol 1,93, Amphetamin 1,67, Ketamin 1,54, Cannabis 1,51, LSD 1,23, Ecstasy 1,13, Lösungsmittel 1,01. Zuordnung der alten Sorten zu Stoffgruppen nur nach `WARE` (Art des Nehmens, Wirkung) – Namen bleiben Platzhalter.
+- `docs/plan/ausbau-1127.md`, `verbindungen.md`, `pruefer-vorlage.md` (Stand 29.11.2026, gelesen).
+
+## Annahmen (A10b; je Punkt vor dem Bau an den Daten geprüft)
+1. **Die Sorten der Tasche sind die alten Sorten in derselben Reihenfolge** – `preise.json` `ware`: schnee, mj, schoki, teile, pep, pappe, h, snief, kruste; `WARE` dieselbe Reihenfolge; `ware.js` w1–w9 „in der Reihenfolge der Datei“ (gelesen).
+2. **`T.auto` heißt: der Spieler sitzt am Steuer** – gesamt.js und die Tests setzen `T.auto` nur für das Auto des Spielers (`test/k3-arbeit-gesamt.cjs` Z. 110–112, `k3-flohmarkt-gesamt.cjs` Z. 99), Fahrgast ist `MB/MT/TX.fahrt`.
+3. **Die alte Dauer war echte Zeit** – `stepBuffs(dt)` mit `b.t-=dt`, `dt` aus der Bildschleife (gelesen); Uhr hier: `SPIELSEK_JE_SEK = 30` (`fundament.js` Z. 9).
+4. **Es gibt kein Drehzeug als Ware** – `grep` nach Tabak/Blättchen/Dreh in `daten/wirtschaft.json`: nichts.
+5. **Nehmen kostet kein Geld** – nur der Kauf beim Hehler (A6a) und das Labor (A6b).
