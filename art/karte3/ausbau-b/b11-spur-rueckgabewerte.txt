@@ -1,0 +1,1 @@
+dynamik rc=0 dauer=37s ERGEBNIS: 15 von 15 Prüfungen
