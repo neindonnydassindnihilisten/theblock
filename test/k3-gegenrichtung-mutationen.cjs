@@ -1,0 +1,35 @@
+// THE BLOCK – Gegenproben der Prüfung B1g „Lange Wagen und die Gegenrichtung an Knicken“ (Spur B, Lauf 11, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md):
+// je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen]. Jede Stelle muss genau einmal im Kern vorkommen; jede Mutation muss mindestens eine der genannten Prüfungen rot machen
+// (je Regel und je Zahl der Regel eine). Eine grüne Gegenprobe vor dem Streichen ohne Einschränkung gegen alle Prüfungen laufen lassen (LB31).
+'use strict';
+const GIBT = 'const gibt = r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF && !(r0.tx && !xF && vorA));';
+const FEST = 'const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos));';
+const VORA = 'vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);';
+const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && wxw > 0 && wa > geduld && ';
+module.exports = [
+  ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
+  ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'const gibt = (r0.ta || r0.tx) && !(r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF && !(r0.tx && !xF && vorA)));', 'G3'],
+  ['M3 nie „schon drin oder kann nicht halten“', 'verkehr.js', FEST, 'const fest = () => false;', 'G7,G14'],
+  ['M4 „kann nicht mehr halten“ zählt nicht (nur drin)', 'verkehr.js', ' || !this.kannHalten(c, n[0] - cl.pos));', ');', 'G7'],
+  ['M5 „schon drin“ zählt nicht (nur kann nicht halten)', 'verkehr.js', '!!n && (cl.pos >= n[0] || ', '!!n && (false || ', 'G7,G14'],
+  ['M6 Anfahren des Wartenden nicht vorausgerechnet', 'verkehr.js', 'if (wan) w0.push(wan);', '', 'G9'],
+  ['M7 Gegenverkehr nur gleich schnell (nicht schneller)', 'verkehr.js', 'if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }', '', 'G11,G10'],
+  ['M8 Gegenverkehr bremst in der Vorausschau nicht weiter', 'verkehr.js', 'if (ax < 0) wx.push(bremsen(x.v, -ax));', '', 'G10,G12'],
+  ['M9 Vorausschau 3 s statt 10 s', 'verkehr.js', 'zeit_s: 10.0', 'zeit_s: 3.0', 'G9,G1,G2'],
+  ['M10 Zone nur an den Ecken des Kastens', 'verkehr.js', 'n = Math.max(1, Math.ceil(2 * k.hl / GG.punkt_m)); let ragt = false;', 'n = 1; let ragt = false;', 'G1,G2'],
+  ['M11 Zone überall (ragt, wenn näher an der eigenen Linie)', 'verkehr.js', 'if (GL.some(L => abstLinie(L, x, y) < e)) { ragt = true; break; }', 'if (GL.some(L => abstLinie(L, x, y) > e)) { ragt = true; break; }', 'G4'],
+  ['M12 Linien nicht verlängert (Ecken hinter dem Ende)', 'verkehr.js', 'if (i > 1) t = Math.max(0, t); if (i < n) t = Math.min(1, t);', 't = Math.max(0, Math.min(1, t));', 'G4'],
+  ['M13 Regel 8 aus (warten beide, wartet jeder)', 'verkehr.js', GEDULD, 'if (false && a.v < GG.steh_v && x.v < GG.steh_v && wxw > 0 && wa > geduld && ', 'G14,G11'],
+  ['M14 Regel 8 sofort (ohne Geduld)', 'verkehr.js', 'wxw > 0 && wa > geduld && ', 'wxw > 0 && ', 'G14'],
+  ['M15 ragen beide: beide warten', 'verkehr.js', VORA, 'vorA = false;', 'G12'],
+  ['M16 ragen beide: keiner wartet', 'verkehr.js', VORA, 'vorA = true;', 'G12'],
+  ['M17 aneinander vorbei schon 30 m zu früh', 'verkehr.js', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos - a.l - 1) {', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos + 30) {', 'G1,G2'],
+  ['M18 ohne Rand um die Kästen', 'verkehr.js', 'if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) { if (aIn)', 'if (this.ueberlappen(ka, kx)) { if (aIn)', 'G1,G2,G5'],
+  ['M19 immer die stärkste Bremsstufe', 'verkehr.js', 'brems = Math.max(ob * NB.brems_schritt, brems);', 'brems = Math.max(NB.brems_max, brems);', 'G8'],
+  ['M20 Gegenverkehr im Bogen davor nicht gesehen', 'verkehr.js', "for (const j of ts.rein || []) for (const y of this.seg.get('B' + j).autos) X.push(y);", '', 'G1,G2'],
+  ['M21 kürzer als 8 m ohne Zone', 'verkehr.js', 'min_l: 0,', 'min_l: 8,', 'G2'],
+  ['M22 Vorausschau in Schritten von 1 s', 'verkehr.js', 'zeit_s: 10.0, schritt_s: 0.1,', 'zeit_s: 10.0, schritt_s: 1.0,', 'G1,G2,G7'],
+  ['M23 der Wartende nicht einen Schritt voraus', 'verkehr.js', 'const sa = wA(s_ + GG.schritt_s)', 'const sa = wA(s_)', 'G1,G2,G7'],
+  ['M24 Berührung nur, wenn der Wartende in seiner Zone ist', 'verkehr.js', 'const aIn = inZ(za, pa), xIn = inZ(zx, px); if (!aIn && !xIn) continue;', 'const aIn = inZ(za, pa), xIn = false; if (!aIn) continue;', 'G7'],
+  ['M25 einspurige Gassen nicht ausgenommen', 'verkehr.js', 'const R = this.N.richtungen[sp.r]; if (!R || R.einspurig) return null;', 'const R = this.N.richtungen[sp.r]; if (!R) return null;', 'G4'],
+];

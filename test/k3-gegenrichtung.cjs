@@ -9,10 +9,10 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..'), A_ = process.argv, MUT = A_.includes('--mutation');
 const NUR = A_.includes('--nur') ? A_[A_.indexOf('--nur') + 1].split(',') : null, OHNE = A_.includes('--ohne-gegenproben') || MUT || !!NUR;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
-const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', 'G2 Alle Engstellen der Stadt (eigene Abtastung)', 'G3 Vorrang: der Gegenverkehr fährt wie allein, der lange Wagen wartet',
+const ALLE = ['G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt', 'G2 Alle Engstellen der Stadt (eigene Abtastung)', 'G3 Vorrang: der Gegenverkehr fährt wie ohne Regel, der lange Wagen wartet',
   'G4 Unberührt: gerade Stücke, Pkw gegen Pkw, ohne Gegenverkehr', 'G5 Langlauf Wallring mit Gegenverkehr', 'G6 Stand der Dateien',
   'G7 Spät: der lange Wagen kann nicht mehr halten, der Gegenverkehr gibt nach', 'G8 Sanft: wer wartet, bremst komfortabel', 'G9 Anfahren aus dem Stand vor dem Knick',
-  'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: genau einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
+  'G10 Kolonne im Gegenverkehr', 'G11 Gegenverkehr steht am Knick, fährt dann', 'G12 Zwei lange Wagen: höchstens einer wartet', 'G13 Bus (Kern-Wagen) statt Sattelzug',
   'G14 Beide stehen in der Engstelle: einer fährt (Regel 8)'];
 const PRUEF = ALLE.filter(p => !NUR || NUR.includes(p.split(' ')[0])), will = k => PRUEF.some(p => p.startsWith(k + ' ')), P_ = k => ALLE.find(p => p.startsWith(k + ' '));
 const log = MUT ? () => {} : console.log;
@@ -40,7 +40,7 @@ const SOLL = {
   vor: 40, versatz: [-20, -15, -10, -5, 0, 5, 10, 15, 20], g1_s: 20, leer_min: 3, g1_stellen: 3,
   // G2: je Engstelle 30 s; beide kommen mindestens 30 m weiter (oder sind aus ihrer Spur heraus)
   g2_s: 30, weiter: 30,
-  // G3: der Gegenverkehr je Schritt höchstens 0,05 m/s anders als allein (bis er aus seiner Spur ist); der lange Wagen in den Fällen mit Berührung ohne Regel langsamer (Strecke 0,5 m weniger)
+  // G3: der Gegenverkehr je Schritt höchstens 0,05 m/s anders als im selben Lauf ohne Regel (bis er aus seiner Spur ist); der lange Wagen in den Fällen mit Berührung ohne Regel langsamer (Strecke 0,5 m weniger)
   dv: 0.05, langsamer_m: 0.5,
   // G4: gleich bis 1 mm (Lage und Tempo), mindestens 6 gerade Kanten
   eps: 0.001, g4_kanten: 6,
@@ -57,7 +57,7 @@ const SOLL = {
   g10_abst: [40, 60, 80], g10_nach_s: 15, g10_s: 45,
   // G11: Gegenverkehr steht g11_steh_s s mit der Nase an seiner Lage bei der Berührung (Höchsttempo 0,001), dann fährt er; der lange Wagen kommt 40 m davor; spätestens 15 s nach dem Losfahren 30 m weiter
   g11_steh_s: 20, g11_nach_s: 15, g11_s: 50,
-  // G12: 12/12 m, beide 40 m davor, Versatz −10 … +10: höchstens einer fährt anders als allein, 0 Berührungen, beide kommen weiter
+  // G12: 12/12 m, beide 40 m davor, Versatz −10 … +10: höchstens einer fährt anders als ohne Regel, 0 Berührungen, beide kommen weiter
   g12_versatz: [-10, -5, 0, 5, 10], g12_max: 40,
   // G14: beide stehen an ihrer Lage bei der Berührung, der Gegenverkehr n m dahinter (ohne Berührung am Start), 60 s: beide kommen 10 m weiter; Berührungen beim Lösen höchstens wie ohne Regel
   g14_versatz: [-14, -12, -10, -8, -6, -4], g14_s: 60, g14_weiter: 10,
@@ -106,18 +106,21 @@ function welt() { return new V3.Verkehr(N, {}); }
 const NB0 = V3.GG ? V3.GG.min_l : null;
 // Aufstellen: Nase an Lage p der Spur (r, i); p < 0.5: im Bogen davor (p Meter vor dem Anfang der Spur)
 const rein = (r, i) => N.boegen.filter(q => q.nach[0] === r && q.nach[1] === i);
+// ist der Bogen zu kurz, auf der Spur davor (geradeaus in die Spur, wenn es einen solchen Bogen gibt); weg: die Bögen bis in die Spur (r, i)
 function aufstellen(r, i, p) {
-  if (p >= 0.5) return { seg: 'S' + r + '_' + i, d: p };
-  const B = rein(r, i)[0]; if (!B) return null; const L = linieE(B.p), d = L.l + p; return d >= 0.5 ? { seg: 'B' + B.id, d } : null;
+  if (p >= 0.5) return { seg: 'S' + r + '_' + i, d: p, weg: [] };
+  const BB = rein(r, i), B = BB.find(q => N.richtungen[q.von[0]].strasse === N.richtungen[r].strasse) || BB[0]; if (!B) return null; const L = linieE(B.p), d = L.l + p;
+  if (d >= 0.5) return { seg: 'B' + B.id, d, weg: [] };
+  const Lv = lin(B.von[0], B.von[1]), dv = Lv.l + d; return dv >= 0.5 ? { seg: 'S' + B.von[0] + '_' + B.von[1], d: dv, weg: [B.id] } : null;
 }
 // Weg über die Kreuzung am Ende (Befund 11 des zweiten Prüfers B1f): der Bogen aus der eigenen Spur in dieselbe Straße, sonst der erste
 const ausfahrt = (r, i) => { const B = N.boegen.filter(q => q.von[0] === r && q.von[1] === i); const g = B.find(q => N.richtungen[q.nach[0]].strasse === N.richtungen[r].strasse && N.richtungen[q.nach[0]].kante !== N.richtungen[r].kante) || B[0]; return g ? g.id : undefined; };
 // Wagen w: {r, i, p (Lage der Nase), l, v, typ, vmax}
-const wagen = (r, i, p, l, v, x = {}) => { const a = aufstellen(r, i, p); return a ? Object.assign(a, { r, i, l, v, bogen: ausfahrt(r, i) }, x) : null; };
+const wagen = (r, i, p, l, v, x = {}) => { const a = aufstellen(r, i, p); if (!a) return null; const b = ausfahrt(r, i); return Object.assign(a, { r, i, l, v, weg: b === undefined ? a.weg : a.weg.concat([b]) }, x); };
 function lauf(W, sek, o = {}) {
   const V = o.V || welt(); if (o.aus && V3.GG) V3.GG.min_l = Infinity;
   const A = W.map(w => V.neu(w.seg, w.d, { laenge: w.l, klasse: w.l > 6 ? 'gross' : 'normal', v: w.v, ziel: -1, typ: w.typ, vmax: w.vmax, fahrstil: 'normal' }));
-  A.forEach((a, x) => { if (W[x].bogen !== undefined) { a.weg = [W[x].bogen]; a.ziel = N.boegen[W[x].bogen].nach[0]; } });
+  A.forEach((a, x) => { const w = W[x].weg || []; if (w.length) { a.weg = w.slice(); a.ziel = N.boegen[w[w.length - 1]].nach[0]; } });
   const spurD = A.map(() => []), tempo = A.map(() => []), segs = A.map(() => []); let ber = 0;
   try {
     for (let k = 0; k < sek * 30; k++) {
@@ -143,8 +146,9 @@ const strecke = t => t.reduce((s, v) => s + v * 0.1, 0);
 const brems = (t, bis) => { let mx = 0; for (let k = 1; k < Math.min(t.length, bis < 0 ? t.length : bis); k++) mx = Math.max(mx, (t[k - 1] - t[k]) / 0.1); return mx; };
 // Paar an einer Engstelle: der lange Wagen „va“ m vor seiner Lage bei der Berührung, der Gegenverkehr „vx“ m vor seiner plus Versatz o
 function paar(e, va, vx, o = 0, xa = {}, xx = {}) { const a = wagen(e.r, e.i, e.di - va, e.la, SOLL.tempo(e.r), xa), b = wagen(e.g, e.j, e.dj - vx + o, e.lb, SOLL.tempo(e.g), xx); return a && b ? [a, b] : null; }
-// weicht das Tempo von Wagen x bis zum Verlassen seiner Spur von dem Lauf allein ab (höchstens SOLL.dv je Schritt)?
-function wieAllein(m, x, w, sek) { const al = lauf([w], sek), k1 = raus(al, 0, w), K = k1 < 0 ? al.tempo[0].length : k1; let d = 0; for (let k = 0; k < K; k++) d = Math.max(d, Math.abs(m.tempo[x][k] - al.tempo[0][k])); return d; }
+// größte Abweichung des Tempos von Wagen x vom selben Lauf ohne Regel (m0), bis x dort aus seiner Spur ist. Verglichen wird mit „ohne Regel“, nicht mit „allein“: beide Spuren
+// teilen sich an jedem Ende eine Kreuzung, wo die Freigabe (G-Regeln) den einen schon ohne B1g warten lässt (gemessen 29.11., Richtung 96/97)
+function wieOhne(m, m0, x, w) { const k1 = raus(m0, x, w), K = k1 < 0 ? m0.tempo[x].length : k1; let d = 0; for (let k = 0; k < K; k++) d = Math.max(d, Math.abs(m.tempo[x][k] - m0.tempo[x][k])); return d; }
 const istWall = e => N.richtungen[e.r].strasse === 'Wallring';
 
 // ---------- G1 ----------
@@ -169,9 +173,9 @@ if (will('G3')) {
   const P = P_('G3'), E = eng().filter(e => e.la > 6 && e.lb < 6); let anders = 0, langsamer = 0, nicht = 0, faelle = 0, mx = 0; const b = [];
   for (const e of E) for (const o of [-10, 0, 10]) { const w = paar(e, SOLL.vor, SOLL.vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); if (!m0.ber) continue; faelle++;
-    const d = wieAllein(m, 1, w[1], SOLL.g1_s); mx = Math.max(mx, d); if (d > SOLL.dv) { anders++; if (b.length < 4) b.push('Richtung ' + e.g + ', Versatz ' + o + ': Gegenverkehr ' + d.toFixed(2) + ' m/s anders als allein'); }
+    const d = wieOhne(m, m0, 1, w[1]); mx = Math.max(mx, d); if (d > SOLL.dv) { anders++; if (b.length < 4) b.push('Richtung ' + e.g + ', Versatz ' + o + ': Gegenverkehr ' + d.toFixed(2) + ' m/s anders als ohne Regel'); }
     if (strecke(m.tempo[0]) < strecke(m0.tempo[0]) - SOLL.langsamer_m) langsamer++; else { nicht++; if (b.length < 6) b.push('Richtung ' + e.r + ', Versatz ' + o + ': der lange Wagen nicht langsamer'); } }
-  pruef(P, faelle >= SOLL.leer_min && anders === 0 && nicht === 0, faelle + ' Fälle mit Berührung ohne Regel: der Gegenverkehr ' + anders + '-mal anders als allein (höchstens ' + SOLL.dv + ' m/s, größte Abweichung ' + mx.toFixed(3) + '), der lange Wagen ' + langsamer + '-mal langsamer' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, faelle >= SOLL.leer_min && anders === 0 && nicht === 0, faelle + ' Fälle mit Berührung ohne Regel: der Gegenverkehr ' + anders + '-mal anders als ohne Regel (höchstens ' + SOLL.dv + ' m/s, größte Abweichung ' + mx.toFixed(3) + '), der lange Wagen ' + langsamer + '-mal langsamer' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G4 ----------
 if (will('G4')) {
@@ -235,16 +239,17 @@ if (will('G7')) {
   const P = P_('G7'), E = eng().filter(e => e.la > 6 && e.lb < 6); let ber = 0, kern = 0, faelle = 0, leer = 0, anders = 0; const b = [];
   for (const e of E) for (const o of [-5, 0, 5]) { const w = paar(e, SOLL.spaet, SOLL.vor, o + SOLL.vor - SOLL.spaet); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
-    if (wieAllein(m, 0, w[0], SOLL.g1_s) > SOLL.dv) anders++;
+    if (wieOhne(m, m0, 0, w[0]) > SOLL.dv) anders++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders <= faelle / 10, faelle + ' Fälle (langer Wagen ' + SOLL.spaet + ' m vor der Berührung, Gegenverkehr ' + SOLL.vor + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', der lange Wagen ' + anders + '-mal anders als allein (höchstens ein Zehntel) · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
+  pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders <= faelle / 10, faelle + ' Fälle (langer Wagen ' + SOLL.spaet + ' m vor der Berührung, Gegenverkehr ' + SOLL.vor + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', der lange Wagen ' + anders + '-mal anders als ohne Regel (höchstens ein Zehntel) · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- G8 ----------
 if (will('G8')) {
   const P = P_('G8'), E = eng(); let schlimm = -Infinity, wo = '', faelle = 0, nach = 0, mx = 0;
   for (const e of E) { const w = paar(e, SOLL.vor_g8, SOLL.vor_g8); if (!w) continue; const m = lauf(w, SOLL.g2_s), o = lauf(w, SOLL.g2_s, { aus: true }); faelle++;
     const bis = [0, 1].map(x => raus(m, x, w[x])), bm = [0, 1].map(x => brems(m.tempo[x], bis[x]));
-    for (let x = 0; x < 2; x++) { const bo = brems(o.tempo[x], raus(o, x, w[x])), grenze = Math.max(SOLL.brems_max, bm[1 - x] + SOLL.folge); if (bm[x] > bo + 0.05) nach++; mx = Math.max(mx, bm[x]);
+    // gezählt wird nur, was stärker ist als ohne Regel (am alten Kern bremste ein 12-m-Wagen an der Kreuzung von Richtung 449 mit 9 m/s² – nicht die Regel)
+    for (let x = 0; x < 2; x++) { const bo = brems(o.tempo[x], raus(o, x, w[x])), grenze = Math.max(SOLL.brems_max, bm[1 - x] + SOLL.folge, bo + 0.05); if (bm[x] > bo + 0.05) nach++; mx = Math.max(mx, bm[x]);
       if (bm[x] - grenze > schlimm) { schlimm = bm[x] - grenze; wo = 'Richtung ' + (x ? e.g : e.r) + ' ' + e.la + '/' + e.lb + ' m, Wagen ' + (x + 1) + ': ' + bm[x].toFixed(2) + ' m/s²'; } } }
   pruef(P, faelle >= eng().length * 3 / 4 && nach >= SOLL.leer_min && schlimm <= 0, faelle + ' Engstellen, Start ' + SOLL.vor_g8 + ' m davor: stärkste Verzögerung ' + mx.toFixed(2) + ' m/s²; am nächsten an der Grenze (höchstens ' + SOLL.brems_max + ' oder der andere + ' + SOLL.folge + '): ' + wo + ' · ' + nach + '-mal bremst einer stärker als ohne Regel (Fall nicht leer)');
 }
@@ -253,9 +258,9 @@ if (will('G9')) {
   const P = P_('G9'), E = eng().filter(e => e.la > 6 && e.lb < 6); let ber = 0, kern = 0, faelle = 0, leer = 0, anders = 0, haengt = 0; const b = [];
   for (const e of E) for (const ab of SOLL.g9_abst) { const a = wagen(e.r, e.i, e.di - SOLL.g9_vor, e.la, 0), c = wagen(e.g, e.j, e.dj - ab, e.lb, SOLL.tempo(e.g)); if (!a || !c || a.seg[0] !== 'S') continue;
     const w = [a, c], m = lauf(w, SOLL.g9_s), m0 = lauf(w, SOLL.g9_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
-    if (wieAllein(m, 1, c, SOLL.g9_s) > SOLL.dv) anders++; if (!weiter(m, 0, a, SOLL.weiter)) haengt++;
+    if (wieOhne(m, m0, 1, c) > SOLL.dv) anders++; if (!weiter(m, 0, a, SOLL.weiter)) haengt++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + ', Gegenverkehr ' + ab + ' m: ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders === 0 && haengt === 0, faelle + ' Fälle (langer Wagen steht ' + SOLL.g9_vor + ' m vor der Berührung, Gegenverkehr ' + SOLL.g9_abst.join('/') + ' m davor): ' + ber + ' Berührungen, Kern ' + kern + ', Gegenverkehr ' + anders + '-mal anders als allein, ' + haengt + '-mal kommt der lange nicht weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
+  pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && anders === 0 && haengt === 0, faelle + ' Fälle (langer Wagen steht ' + SOLL.g9_vor + ' m vor der Berührung, Gegenverkehr ' + SOLL.g9_abst.join('/') + ' m davor): ' + ber + ' Berührungen, Kern ' + kern + ', Gegenverkehr ' + anders + '-mal anders als ohne Regel, ' + haengt + '-mal kommt der lange nicht weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- G10 ----------
 if (will('G10')) {
@@ -285,7 +290,7 @@ if (will('G12')) {
   const P = P_('G12'), E = eng().filter(e => e.la > 6 && e.lb > 6).slice(0, SOLL.g12_max); let ber = 0, kern = 0, faelle = 0, beide = 0, haengt = 0, leer = 0; const b = [];
   for (const e of E) for (const o of SOLL.g12_versatz) { const w = paar(e, SOLL.vor, SOLL.vor, o); if (!w) continue;
     const m = lauf(w, SOLL.g1_s), m0 = lauf(w, SOLL.g1_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
-    const d = [0, 1].map(x => wieAllein(m, x, w[x], SOLL.g1_s)); if (d[0] > SOLL.dv && d[1] > SOLL.dv) { beide++; if (b.length < 4) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': beide warten'); }
+    const d = [0, 1].map(x => wieOhne(m, m0, x, w[x])); if (d[0] > SOLL.dv && d[1] > SOLL.dv) { beide++; if (b.length < 4) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': beide warten'); }
     if (!weiter(m, 0, w[0], SOLL.weiter) || !weiter(m, 1, w[1], SOLL.weiter)) haengt++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ', Versatz ' + o + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
   pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && beide === 0 && haengt === 0, faelle + ' Fälle 12/12 m: ' + ber + ' Berührungen, Kern ' + kern + ', ' + beide + '-mal warten beide, ' + haengt + '-mal hängt einer · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));

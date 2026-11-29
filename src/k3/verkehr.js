@@ -51,7 +51,7 @@
   // keines unter 7,5 m). Wer dort ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; der Gegenverkehr hat Vorrang, außer der lange Wagen ist schon drin oder
   // kann nicht mehr komfortabel halten (kannHalten). min_l: kürzere Wagen haben keine Zone (0: alle; Infinity schaltet die Regel ab – nur für Prüfungen); zeit_s: Vorausschau höchstens;
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, warte_gleich_s: 0.15 };
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -690,12 +690,15 @@
           if (!gibt) continue;
           // stehen beide und warten beide wegen dieser Regel, fährt nach der Geduld (Fahrstil) der, der länger wartet (gleich lange bis warte_gleich_s: kleinere Nummer) – verkehr.md Regel 8
           const wa = a.ggWarte || 0, wxw = x.ggWarte || 0;
-          if (a.v < GG.steh_v && x.v < GG.steh_v && wxw > 0 && wa > geduld && (wa > wxw + GG.warte_gleich_s || (Math.abs(wa - wxw) <= GG.warte_gleich_s && a.nr < x.nr))) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
+          if (a.v < GG.steh_v && x.v < GG.steh_v && wxw > 0 && wa > geduld && (wa > wxw + GG.gleich_s || (Math.abs(wa - wxw) <= GG.gleich_s && a.nr < x.nr))) { (a.ggFrei = a.ggFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           const hilft = b => { const r = trifft([bremsen(a.v, b)]); return !(r.ta || r.tx); };
-          let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
-          while (hi - lo > 1) { const m = (lo + hi) >> 1; if (hilft(m * NB.brems_schritt)) hi = m; else lo = m; }
-          brems = Math.max(brems, hi * NB.brems_schritt);
+          let un = 0, ob = Math.round(NB.brems_max / NB.brems_schritt);
+          while (ob - un > 1) { const m = (un + ob) >> 1; if (hilft(m * NB.brems_schritt)) ob = m; else un = m; }
+          // wer ragen würde und wartet, bleibt vor seiner Zone haltefähig: mindestens so stark, dass er 1 m vor ihr steht (sonst wurde er beim sanften Nachgeben „fest“, und der
+          // Gegenverkehr musste stark bremsen – gemessen 29.11., Richtung 97/96: 6,75 m/s²)
+          const halt = r0.ta && !aF && na && cav.pos < na[0] ? a.v * a.v / (2 * Math.max(0.1, na[0] - cav.pos - 1)) : 0;
+          brems = Math.max(ob * NB.brems_schritt, halt, brems);
         }
       }
       return brems;
