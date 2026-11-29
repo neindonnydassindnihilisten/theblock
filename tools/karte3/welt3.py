@@ -1090,7 +1090,25 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         while len(_W) < 3: _W.append(max(_K, key=lambda k: (min(math.hypot(k['x'] - w['x'], k['y'] - w['y']) for w in _W), -k['r'])))
         return [dict(id='T%d' % (_n + 1), name='[Treffpunkt %d]' % (_n + 1), **_w) for _n, _w in enumerate(_W)]
     D['k3rn'] = dict(treffs=_treffs(), einsatz=_pr['rennen'], gegner=['turbo_gt', 'kings_coupe', 'bomber_buggy'])
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah
+    KERN += '\n' + open('src/k3/rennen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/rennen_probe.js').read()
+    _RS = ('Autos, Spur B, Paket B9: Straßenrennen bei Nacht. Drei Treffpunkte an Hauptstraßen (Platzhalter), nur nachts 21–6 Uhr (gelbes Kästchen); dort nachts ohne Rennen ein Tuningtreffen (bunte Wagen auf freien Bordsteinplätzen bis 40 m). '
+           'Im Wagen am Treffpunkt (bis 15 m, stehend, ohne Fahndung): „Rennen starten“ kostet %d DM Einsatz (Bargeld, Schwarzgeld zuerst); die drei Gegner bringen ihren Einsatz von außerhalb mit. '
+           'Die Strecke ist jedes Mal neu und folgt dem Spurnetz: eine Runde (600–1 620 m, zurück bis 40 m an den Start), sonst ein Sprint; Tore alle 54 m (gelbes hohes Kästchen, bis 12 m). '
+           'Countdown 3 s, dann fahren die Gegner (rote Kästchen) mit 27, 28,6 und 30,3 m/s Spitze, in Kurven höchstens √(7 · Radius). Im Ziel als Erster: %d DM Schwarzgeld; sonst ist der Einsatz weg. '
+           'Mehr als 270 m vom nächsten Tor (verfahren), aussteigen oder Wagen kaputt: verloren. Während des Rennens setzt der Verkehr keine neuen Wagen auf die Strecke; Fans (grau) und Absperrautos (dunkel) stehen 7 m daneben. '
+           'Das Rennen ist keine Tat (1996 eine Ordnungswidrigkeit, § 29 StVO). Gemessen: art/karte3/ausbau-b/b9-test.txt (R1–R12). Zettel „Straßenrennen (Probe)“ rechts. ' % (D['k3rn']['einsatz'], 2 * D['k3rn']['einsatz']))
+    _RF = ('Platzhalter: Treffpunkt-Namen, keine Fans als Figuren, keine Stimmen, Gegner ohne Körper (kein Rammen, sie fahren durch alles), Kreuzungsverkehr hält nicht an, keine Wetten, keine Razzia; '
+           'die Fahrwerte des Tunings (B8) wirken nicht (fahren.js gesperrt). Die Uhr läuft 30 Spielsekunden je echter Sekunde.')
+    _T1 = D['k3rn']['treffs'][0]; _sp1 = next(x for x in D['k3v']['netz']['richtungen'][_T1['r']]['spuren'] if x['i'] == _T1['i'])['p']
+    _hb = min(range(1, len(_sp1)), key=lambda k: math.hypot((_sp1[k - 1][0] + _sp1[k][0]) / 2 - _T1['x'], (_sp1[k - 1][1] + _sp1[k][1]) / 2 - _T1['y']))
+    _h1 = math.atan2(_sp1[_hb][1] - _sp1[_hb - 1][1], _sp1[_hb][0] - _sp1[_hb - 1][0])
+    _ab_rn = [dict(n='Test: Verkehr B – Straßenrennen (Treffpunkt, nachts)', x=round(_T1['x'] - math.sin(_h1) * 4, 1), z=round(_T1['y'] + math.cos(_h1) * 4, 1), blick=round(_h1, 3),
+                   auto=[_T1['x'], _T1['y'], round(_h1 + math.pi / 2, 3)], fest=1, neu=1, k='Neu zum Testen',
+                   soll=_RS + 'Hier: %s, der Wagen steht vor dir auf der Spur (F einsteigen). Entwickler-Menü (H) → „Straßenrennen (Probe)“: „Probe: Uhr auf 23 Uhr“, „Probe: +1 000 DM schwarz“, dann „Rennen starten“. ' % _T1['name']
+                        + 'Worauf achten: Countdown, dann fahren die roten Kästchen los; folge dem gelben Tor; der Zettel zeigt Platz, Tor und Zeit; Abbiegen weg von der Strecke: nach 270 m verloren.',
+                   fehlt=_RF)]
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah + _ab_rn
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

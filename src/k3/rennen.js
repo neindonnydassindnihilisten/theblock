@@ -168,7 +168,8 @@
       // Gegner
       for (const g of this.gegner) {
         if (g.ziel_t !== null) continue;
-        const i0 = Math.max(0, Math.min(K.weg.length - 1, Math.floor(g.s / R.schritt_m))), i1 = Math.min(K.weg.length - 1, i0 + 1), erl = Math.min(g.prof[i0], g.prof[i1]);
+        // erlaubt: das Profil hier und die Bremskurve zum nächsten Wegpunkt (gleichmäßig mit höchstens R.bremsen verzögert)
+        const i0 = Math.max(0, Math.min(K.weg.length - 1, Math.floor(g.s / R.schritt_m))), i1 = Math.min(K.weg.length - 1, i0 + 1), erl = Math.min(g.prof[i0], Math.sqrt(g.prof[i1] * g.prof[i1] + 2 * R.bremsen * Math.max(0, K.weg[i1].s - g.s)));
         g.v = Math.min(g.v + R.anfahren * dt, erl); g.s += g.v * dt;
         if (g.s >= K.laenge) { g.s = K.laenge; g.v = 0; g.ziel_t = this.t; }
       }

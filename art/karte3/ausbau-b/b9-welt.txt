@@ -1,0 +1,8 @@
+Datei: der-block-karte3-probe-b.html
+  „Rennen starten“: Runde über 1016 m – Einsatz 500 DM · Phase count → fahrt · nach 8 s Gegner bei 47.0 / 42.8 / 38.7 m · 19 Tore, 93 Fans · Einsatz 500 DM
+  abgefahren: Runde über 1016 m – Einsatz 500 DM · {"gewonnen":true,"platz":1,"grund":"ziel","t":30.566666666667345,"dm":1000} · Bargeld +1000 DM · Sperre danach 0
+  Probelauf: Seite 3286843266 (1089 m, Gegner 78.1/74.1/69.7), Node 3286843266 (1089 m, Gegner 78.1/74.1/69.7)
+B9 WELT: ok
+--- Gegenprobe
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B9): rot – richtig: Kern Rennen fehlt · Probe Rennen fehlt · kein System „rennen“ in „folgen“

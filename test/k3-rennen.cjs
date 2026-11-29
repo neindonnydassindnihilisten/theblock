@@ -112,6 +112,10 @@ if (will('R2')) {
   nein({}, T => { T.P.fahndung.stufe = 1; }, 'fahndung', 'Fahndung');
   nein({}, T => { T.Q.gewahrsam = { bis: Infinity }; }, 'gewahrsam', 'Gewahrsam');
   nein({ dm: 0 }, T => { const b = bar(T); T.G.schoepfe('sp:bar', pf(499) - b.s - b.w, 's', 'entwickler'); }, 'zu_wenig', '499 DM');
+  // ein abgelehnter Start würfelt keine Strecke: danach dieselbe Strecke wie ohne den Versuch (Gleichlauf)
+  { const ref = (() => { const T = welt({ saat: 114 }); T.W.schritt(); geld(T, 600, 'w'); const r = T.RN.starte(); return r.ok ? JSON.stringify(r.kurs.segs) : null; })();
+    const T = welt({ saat: 114 }); T.W.schritt(); { const B = bar(T); if (B.w) T.G.vernichte('sp:bar', B.w, 'entwickler', { wie: 'nur_schwarz' }); const B2 = bar(T); if (B2.s) T.G.vernichte('sp:bar', B2.s, 'entwickler', { wie: 'nur_sauber' }); }
+    const r0 = T.RN.starte(); geld(T, 600, 'w'); const r = T.RN.starte(); if (r0.ok || r0.grund !== 'zu_wenig') f.push('ohne Geld: ' + (r0.ok ? 'gestartet' : r0.grund)); else if (!r.ok || !ref || JSON.stringify(r.kurs.segs) !== ref) f.push('nach abgelehntem Start eine andere Strecke'); else t.push('abgelehnter Start würfelt nichts'); }
   { const T = welt({ saat: 113 }); T.W.schritt(); geld(T, 1000, 'w'); const q = TR[0]; setze(T, q.x + SOLL.start_m - 1, q.y); const r = T.RN.starte(); if (!r.ok) f.push('14 m: ' + r.grund); else t.push('14 m: gestartet'); }
   pruef(P_('R2'), !f.length, f.length ? f : t);
 }
@@ -147,13 +151,14 @@ if (will('R4')) {
     const K = T.RN.kurs, G = T.RN.gegner; if (G.length !== SOLL.gegner) f.push(G.length + ' Gegner');
     for (let i = 0; i < G.length; i++) { const soll = SOLL.spitze * SOLL.kraft[i]; if (Math.abs(G[i].vmax - soll) > 1e-9) f.push('Gegner ' + i + ': Spitze ' + G[i].vmax + ' statt ' + soll); if (Math.abs(G[i].s + 2.4 + 1.6 * i) > 1e-6) f.push('Gegner ' + i + ': Start ' + G[i].s); }
     lauf(T, SOLL.count_s - 0.2); if (G.some(g => Math.abs(g.s + 2.4 + 1.6 * G.indexOf(g)) > 1e-6)) f.push('Gegner fahren im Countdown'); lauf(T, 0.3);
-    const v0 = G.map(g => g.v); let zuSchnell = 0, kurve = 0, vmaxK = 0, maxA = 0; const vor = G.map(g => g.v);
+    const v0 = G.map(g => g.v); let zuSchnell = 0, kurve = 0, vmaxK = 0, maxA = 0, maxB = 0; const vor = G.map(g => g.v);
     // der Spieler steht am Start (das Rennen läuft für die Gegner)
     for (let i = 0; i < 400 * RUNDEN && G.some(g => g.ziel_t === null); i++) { motor(T); T.W.schritt(); if (!T.RN.phase) break;
-      for (let j = 0; j < G.length; j++) { const g = G[j]; if (g.v > g.vmax + 1e-9) zuSchnell++; maxA = Math.max(maxA, (g.v - vor[j]) * RUNDEN); vor[j] = g.v;
-        const k = Math.max(0, Math.min(K.weg.length - 1, Math.round(g.s / 5))); const vk = Math.sqrt(SOLL.quer * radius(K.weg, k)); if (g.s > 0 && g.v > vk + 0.5) { kurve++; vmaxK = Math.max(vmaxK, g.v - vk); } } }
+      for (let j = 0; j < G.length; j++) { const g = G[j]; if (g.v > g.vmax + 1e-9) zuSchnell++; maxA = Math.max(maxA, (g.v - vor[j]) * RUNDEN); if (g.ziel_t === null) maxB = Math.max(maxB, (vor[j] - g.v) * RUNDEN); vor[j] = g.v;
+        // k: der zuletzt erreichte Wegpunkt (dort gilt sein Kurventempo; vor dem nächsten bremst er gleichmäßig, siehe maxB)
+        const k = Math.max(0, Math.min(K.weg.length - 1, Math.floor(g.s / 5))); const vk = Math.sqrt(SOLL.quer * radius(K.weg, k)); if (g.s > 0 && g.v > vk + 0.5) { kurve++; vmaxK = Math.max(vmaxK, g.v - vk); } } }
     void v0;
-    if (zuSchnell) f.push(zuSchnell + '-mal über der Spitze'); if (kurve) f.push(kurve + '-mal zu schnell in der Kurve (bis ' + vmaxK.toFixed(1) + ' m/s drüber)'); if (maxA > SOLL.anfahren + 0.01) f.push('Anfahren ' + maxA.toFixed(2) + ' m/s²');
+    if (zuSchnell) f.push(zuSchnell + '-mal über der Spitze'); if (kurve) f.push(kurve + '-mal zu schnell in der Kurve (bis ' + vmaxK.toFixed(1) + ' m/s drüber)'); if (maxA > SOLL.anfahren + 0.01) f.push('Anfahren ' + maxA.toFixed(2) + ' m/s²'); if (maxB > SOLL.bremsen + 0.5) f.push('Bremsen ' + maxB.toFixed(2) + ' m/s² (soll höchstens 7: rechtzeitig vor der Kurve)');
     const zt = G.map(g => g.ziel_t); if (zt.some(z => z === null)) f.push('nicht alle Gegner im Ziel (' + zt.join(', ') + ')'); else {
       for (let i = 0; i < G.length; i++) { const tmin = K.laenge / G[i].vmax, z = zt[i]; if (z < tmin || z > 3 * tmin) f.push('Gegner ' + i + ': ' + z.toFixed(1) + ' s für ' + K.laenge.toFixed(0) + ' m'); }
       if (!(zt[2] <= zt[1] && zt[1] <= zt[0])) f.push('Reihenfolge im Ziel ' + zt.map(z => z.toFixed(1)).join(' / ') + ' (soll der schnellste zuerst)');
@@ -210,8 +215,11 @@ if (will('R8')) {
   const T = welt({ saat: 171, dichte: 1, leute: 0 }); lauf(T, 20);
   // vor dem Start: Wagen auf den Richtungen einer Probe-Strecke zählen – erst nach dem Start ist die Strecke bekannt; daher: Start, dann prüfen
   const vor = new Map(T.V.autos.map(a => [a.nr, { seg: a.seg, typ: a.typ, blick: T.V.imBlick(a, p => sicht(p, T.W.spieler)) }]));
+  // ein Wagen im Blick auf dem ersten Stück der Strecke (25 m hinter dem Treffpunkt): bleibt
+  const s0id = 'S' + TR[0].r + '_' + TR[0].i, Xb = T.V.neu(s0id, Math.min(T.V.seg.get(s0id).L.l - 1, TR[0].d + 25), { v: 0, klasse: 'normal', wunsch: 0 }); if (Xb) { Xb.weg = []; vor.set(Xb.nr, { seg: s0id, typ: null, blick: T.V.imBlick(Xb, p => sicht(p, T.W.spieler)) }); }
   const r = starte(T);
   if (!r.ok) f.push('Start: ' + r.grund); else {
+    if (!Xb || !vor.get(Xb.nr).blick) f.push('Fall leer: kein Wagen im Blick auf der Strecke'); else if (!T.V.autos.includes(Xb)) f.push('Wagen im Blick auf der Strecke entfernt');
     const K = T.RN.kurs, auf = new Set(K.segs), richt = new Set(K.segs.filter(id => T.V.seg.get(id).art === 'spur').map(id => T.V.seg.get(id).r));
     let fortU = 0, blieb = 0, fortG = 0, typB = 0, n = 0;
     for (const [nr, a] of vor) { if (!auf.has(a.seg)) continue; n++; const da = T.V.autos.some(x => x.nr === nr); if (a.typ) { if (!da) f.push('Wagen mit typ ' + a.typ + ' entfernt'); else typB++; continue; } if (a.blick) { if (da) blieb++; else fortG++; } else if (da) blieb++; else fortU++; }
@@ -232,7 +240,11 @@ if (will('R8')) {
 // ================= R9 Szene =================
 if (will('R9')) {
   const f = [], t = [];
-  { const T = welt({ saat: 181, ort: { x: TR[0].x + 30, y: TR[0].y } }); lauf(T, 2); const S = T.RN.szene.get(TR[0].id) || [];
+  { const T = welt({ saat: 181, ort: { x: TR[0].x + 30, y: TR[0].y } }); T.W.schritt();
+    // einer der freien Plätze bekommt einen geparkten Wagen: dort steht kein Wagen des Treffens
+    const fp = NETZ.parken.filter(p => Math.hypot(p.x - TR[0].x, p.y - TR[0].y) <= SOLL.szene_m && !T.V.belegt.has(p.id) && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).sort((a, b) => Math.hypot(a.x - TR[0].x, a.y - TR[0].y) - Math.hypot(b.x - TR[0].x, b.y - TR[0].y))[0];
+    if (!fp) f.push('Fall leer: kein freier Platz'); else T.V.belegt.set(fp.id, 'fest');
+    lauf(T, 2); const S = T.RN.szene.get(TR[0].id) || []; if (fp && S.includes(fp.id)) f.push('Treffen auf einem belegten Platz');
     if (!S.length) f.push('nachts am Treffpunkt kein Tuningtreffen'); if (S.length > SOLL.szene_max) f.push(S.length + ' Wagen');
     for (const id of S) { const p = NETZ.parken.find(q => q.id === id); if (!p || Math.hypot(p.x - TR[0].x, p.y - TR[0].y) > SOLL.szene_m) f.push(id + ' weiter als 40 m'); if (T.V.belegt.get(id) !== 'rennen') f.push(id + ' nicht gesperrt (' + T.V.belegt.get(id) + ')'); }
     const frei0 = NETZ.parken.filter(p => Math.hypot(p.x - TR[0].x, p.y - TR[0].y) <= SOLL.szene_m && (!T.V.belegt.has(p.id) || T.V.belegt.get(p.id) === 'rennen') && !(T.V.belegt.verbot && T.V.belegt.verbot(p.id))).length;
