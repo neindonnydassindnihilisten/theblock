@@ -5,7 +5,7 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-crews-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const SOLL = { takt: 1.2, schaden: 8, schlag: -5, feind: 1 };
+const SOLL = { takt: 1.2, schaden: 3, schlag: -5, feind: 1 };   // schaden 3 seit Crews Fassung 3 (Lauf 8, 29.11.; vorher 8)
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-c.html');
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }); const f = [];
