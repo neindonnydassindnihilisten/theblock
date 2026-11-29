@@ -1,4 +1,4 @@
-Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T19:34 UTC, 63 s Rechenzeit)
+Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T22:39 UTC, 82 s Rechenzeit)
 Fall | Größe | Wert | Ziel | Urteil
 A ruhig 20 echte min | Szenen je Spielstunde | 1.00 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | im Ziel
 A | Anteil ohne Paar | 0.00 | unter 0,3 | im Ziel
@@ -6,19 +6,19 @@ A | Anteil Raub | 0.10 | Frage (mittags kaum Kriminelle in der Belegung; Ziel im
 A | Crew-Angriffe auf den Spieler | 0 | 0 (Respekt 0) | im Ziel
 A | Fahndungsstufe am Ende | 0 | 0 | im Ziel
 A | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
-A2 nachts 23 Uhr 20 echte min | Szenen je Spielstunde | 0.60 | 0,7–1,0 | AUSSERHALB
-A2 | Anteil ohne Paar | 0.40 | unter 0,3 | AUSSERHALB
-A2 | Anteil Raub | 0.17 | 0,3–0,7 | AUSSERHALB
+A2 nachts 23 Uhr 20 echte min, Saaten 7/11/13/17/19 | Szenen je Spielstunde | 0.78 | 0,7–1,0 | im Ziel
+A2 | Anteil ohne Paar | 0.22 | unter 0,3 | im Ziel
+A2 | Anteil Raub | 0.41 | 0,3–0,7 | im Ziel
 A2 | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 B Crew feindlich (−30) | Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens) | 2 | über 0 (Fall nicht leer) | im Ziel
 B Crew feindlich (−30) | Leben weg in 5 echten Minuten | 100 | Frage (wie stark sollen Crews sein?) | Frage
-B Crew feindlich (−30) | tot nach … echten Sekunden | 25 | Frage | Frage
-B Crew feindlich (−30) | Schläge / Schüsse / Treffer der Crew | 13 / 0 / 0 | Schüsse 0 | im Ziel
+B Crew feindlich (−30) | tot nach … echten Sekunden | 50 | 45–60 | im Ziel
+B Crew feindlich (−30) | Schläge / Schüsse / Treffer der Crew | 34 / 0 / 0 | Schüsse 0 | im Ziel
 B Crew feindlich (−30) | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 C Crew im Krieg (−60) | Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens) | 2 | über 0 (Fall nicht leer) | im Ziel
 C Crew im Krieg (−60) | Leben weg in 5 echten Minuten | 100 | Frage (wie stark sollen Crews sein?) | Frage
-C Crew im Krieg (−60) | tot nach … echten Sekunden | 20 | Frage | Frage
-C Crew im Krieg (−60) | Schläge / Schüsse / Treffer der Crew | 9 / 4 / 2 | Schüsse > 0 | im Ziel
+C Crew im Krieg (−60) | tot nach … echten Sekunden | 32 | 25–35 (rund 30) | im Ziel
+C Crew im Krieg (−60) | Schläge / Schüsse / Treffer der Crew | 19 / 12 / 3 | Schüsse > 0 | im Ziel
 C Crew im Krieg (−60) | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 D Schläger 10 echte min | Schläge getroffen (bis zur Festnahme) | 6 | über 3 (Fall nicht leer) | im Ziel
 D | Fahndung ab … echten s / höchste Stufe | 150 / 1 | Stufe ≥ 1 innerhalb 5 min (Taten mit Zeugen) | im Ziel
@@ -27,5 +27,5 @@ D | Körperverletzungen gemeldet (Kampfreaktion) | 6 | ≈ Schläge | im Ziel
 D | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 E | Zeugen / wollen melden | 0 / 0 | Frage | Frage
 E vermummt 10 echte min | Ereignisse vermummt | 10 | 10–11 (alle 60 s) | im Ziel
-E | Meldungen bei Polizei I / Punkte dazu / Stufe | 0 / 0 / 0 | Frage (Stufe 1 nach einigen Minuten unter Leuten wäre GTA-ähnlich) | Frage
+E | Meldungen bei Polizei I / Punkte dazu / Stufe | 0 / 0 / 0 | Punkte 0, Stufe 0 (Projektinhaber 29.11., 21:4x: Sturmhaube allein ohne verdächtiges Verhalten – kein Problem) | im Ziel
 E | Fehler der Selbstprüfungen | 0 | 0 | im Ziel

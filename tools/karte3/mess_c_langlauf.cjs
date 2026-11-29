@@ -52,8 +52,10 @@ const t0 = Date.now();
   zeile('A', 'Fahndungsstufe am Ende', T.P.fahndung.stufe, '0', T.P.fahndung.stufe === 0);
   zeile('A', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // A2 nachts (Lauf 7): wie A um 23 Uhr – Nachtschwärmer, Prostituierte, Kriminelle (Stichprobe 800 Läufer: 129 Kriminelle)
-(() => { const T = welt({ saat: 7, stunde: 23 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120, sz = z.pruegeleien + z.raube;
-  zeile('A2 nachts 23 Uhr ' + MIN_A + ' echte min', 'Szenen je Spielstunde', (sz / h).toFixed(2), '0,7–1,0', sz / h >= 0.7 && sz / h <= 1.0001);
+// Lauf 8: fünf Saaten statt einer (eine Saat sind nur 10 Takte – 0,30 „ohne Paar“ waren 3 von 10); Mittel über alle
+(() => { const SA = [7, 11, 13, 17, 19], z = { pruegeleien: 0, raube: 0, ohne_paar: 0 }, r = { fehler: 0 }; for (const saat of SA) { const T = welt({ saat, stunde: 23 }); const r1 = lauf(T, MIN_A * 60); r.fehler += r1.fehler; for (const k of Object.keys(z)) z[k] += T.Z.z[k]; }
+  const h = SA.length * MIN_A * 60 / 120, sz = z.pruegeleien + z.raube;
+  zeile('A2 nachts 23 Uhr ' + MIN_A + ' echte min, Saaten ' + SA.join('/'), 'Szenen je Spielstunde', (sz / h).toFixed(2), '0,7–1,0', sz / h >= 0.7 && sz / h <= 1.0001);
   zeile('A2', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
   zeile('A2', 'Anteil Raub', (z.raube / Math.max(1, sz)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, sz) >= 0.3 && z.raube / Math.max(1, sz) <= 0.7);
   zeile('A2', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
@@ -62,7 +64,8 @@ for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg
   const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y) && T.C.revier(q.x, q.y) === 'meile') n++; } nah = Math.max(nah, n); }); const z = T.C.z;
   zeile(fall, 'Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens)', nah, 'über 0 (Fall nicht leer)', nah > 0);
   zeile(fall, 'Leben weg in 5 echten Minuten', L0 - r.leben_min, 'Frage (wie stark sollen Crews sein?)', null);
-  zeile(fall, 'tot nach … echten Sekunden', r.tot === null ? 'nicht tot' : r.tot, 'Frage', null);
+  // Ziel seit Lauf 8 (Projektinhaber 29.11., 21:3x: „Etwas schwächer“): feindlich 45–60 echte s, Krieg rund 30 s (hier 25–35), wenn der Spieler sich nicht wehrt
+  zeile(fall, 'tot nach … echten Sekunden', r.tot === null ? 'nicht tot' : r.tot, resp <= -50 ? '25–35 (rund 30)' : '45–60', r.tot !== null && (resp <= -50 ? r.tot >= 25 && r.tot <= 35 : r.tot >= 45 && r.tot <= 60));
   zeile(fall, 'Schläge / Schüsse / Treffer der Crew', (z.schlaege || 0) + ' / ' + (z.schuesse || 0) + ' / ' + (z.schuss_treffer || 0), resp <= -50 ? 'Schüsse > 0' : 'Schüsse 0', resp <= -50 ? (z.schuesse || 0) > 0 : !(z.schuesse));
   zeile(fall, 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // D der Spieler schlägt alle 30 echte s den nächsten Läufer mit der Faust (10 echte Minuten)
@@ -79,7 +82,7 @@ for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg
   const r = lauf(T, 600); const n = evs(T, 'vermummt', e0), mel = T.P.meldungen.filter(m => m.art === 'vermummt').length, zg = T.N.zeugen.filter(q => q.art === 'vermummt'), wm = zg.filter(q => q.will_melden).length;
   zeile('E', 'Zeugen / wollen melden', zg.length + ' / ' + wm, 'Frage', null);
   zeile('E vermummt 10 echte min', 'Ereignisse vermummt', n, '10–11 (alle 60 s)', n >= 10 && n <= 11);
-  zeile('E', 'Meldungen bei Polizei I / Punkte dazu / Stufe', mel + ' / ' + (T.P.fahndung.punkte - p0) + ' / ' + T.P.fahndung.stufe, 'Frage (Stufe 1 nach einigen Minuten unter Leuten wäre GTA-ähnlich)', null);
+  zeile('E', 'Meldungen bei Polizei I / Punkte dazu / Stufe', mel + ' / ' + (T.P.fahndung.punkte - p0) + ' / ' + T.P.fahndung.stufe, 'Punkte 0, Stufe 0 (Projektinhaber 29.11., 21:4x: Sturmhaube allein ohne verdächtiges Verhalten – kein Problem)', (T.P.fahndung.punkte - p0) === 0 && T.P.fahndung.stufe === 0);
   zeile('E', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 const kopf = 'Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, ' + new Date().toISOString().slice(0, 16) + ' UTC, ' + Math.round((Date.now() - t0) / 1000) + ' s Rechenzeit)';
 const txt = [kopf, 'Fall | Größe | Wert | Ziel | Urteil', ...Z.map(z => z.join(' | '))].join('\n') + '\n';

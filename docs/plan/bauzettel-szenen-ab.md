@@ -106,6 +106,7 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 **Gewählt:** Opfer bis 10 m und Raub statt „kein Paar“ (entschieden nach Vorschlag, 27.–30.11., kippbar): trifft nachts alle drei Ziele (0,7–1,0; unter 0,3; Raub 0,3–0,7), mittags bleibt der Raub selten (Belegung). 6 m brächte zu wenig Raub, 15 m wäre ein Raub über eine Straßenbreite.
 - **Prüfung zuerst:** Z1 neu – Raub-Paar 10,0 m ja, 10,1 m nein, Prügelei-Paar bei 10 m nein, bei 3 m beides; „Raub statt Prügelei“ (8 m, Krimineller), „ohne Kriminellen kein Paar“, „Paar da: Prügelei“. Ausgangswert am Kern Fassung 3: **4 von 5** (`art/karte3/szenen-ausgangswert-f4.txt`, rot Z1: „Raub 10,0 m: Raub-Paar null“, „Raub statt Prügelei: kein_paar“); danach 5 von 5.
 - **Gegenproben:** 108 Zeilen (7 neu: Opfer 10,1 / 9,9 m, Raub nur bis 3 m, Prügelei bis 10 m, kein Raub statt Prügelei, Raub statt Prügelei auch mit Paar, auch von Hand; „Paar unter 3 m“ auf die neue Stelle übertragen) – Ergebnis unten.
+- **Messung nachher** (`art/karte3/c-langlauf.txt`, Lauf 8; vorher `c-langlauf-lauf7.txt`): mittags (A, Saat 7) 1,00 Szenen je Spielstunde, 0,00 ohne Paar, Raub 0,10 – wie vorher; nachts (A2, Lauf 8 mit fünf Saaten 7/11/13/17/19 statt einer – eine Saat sind nur 10 Takte) **0,78 / 0,22 / Raub 0,41 – alle drei im Ziel** (Lauf 7: 0,60 / 0,40 / 0,17). Mit Saat 7 allein: 0,70 / 0,30 / 0,57.
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
