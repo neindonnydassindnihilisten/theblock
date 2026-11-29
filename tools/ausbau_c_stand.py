@@ -25,7 +25,7 @@ def main():
     S['status'] = 'frei' if '--frei' in arg else 'läuft'
     with open(SPERRE, 'w', encoding='utf-8') as f: json.dump(S, f, ensure_ascii=False, indent=1); f.write('\n')
     lauf('git', 'add', '-A')
-    nachricht = arg[0] + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SiMaTYE3uzFVWE8yCbGDUo'
+    nachricht = arg[0] + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SiMaTXpWKGSDvpuEx3MACV'
     c = lauf('git', 'commit', '-q', '-m', nachricht)
     if c.returncode: print('FEHLER beim Commit: ' + (c.stdout + c.stderr).strip()[:300]); return 1
     for versuch in range(4):

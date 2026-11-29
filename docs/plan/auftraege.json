@@ -28171,6 +28171,61 @@
     "f5": "Probe: Sprungpunkte „Test: Szenen – …“, Zettel-Text mit 3 m und 100 m.",
     "f6": "Kleinster Schritt: eine Zahl in REGELN von szenen.js; nicht angefasst: übrige Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
    }
+  },
+  {
+   "id": "2026-11-29-2127-ausbau-c",
+   "zeit": "2026-11-29 21:27",
+   "eingetragen": "29.11.2026, 21:33",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 8 der Spur C (geplante Aufgabe, neue Regel 29.11., 20:09: kein Stopp 21:30, bis die Liste fertig ist, längstens 30.11., 11:30): C8 fertig und geprüft (Fassung 3 mit vollem Gegenproben-Lauf und Nachlauf; zweiter Prüfer über Fassung 3), C5 und C6 abschließen (Gegenproben Szenen Fassung 3 ganz), C7a vorläufig, dann Abstimmung der Szenen nach der Langlauf-Messung; danach Schlussstand „Spur C fertig“",
+   "okay": {
+    "wortlaut": "Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur fertig‘. Zusammengeführt wird, sobald alle vier fertig sind, spätestens Montag 30.11. um 12:00. Die stündlichen Neustarts laufen weiter, auch über Nacht.",
+    "zeit": "29.11.2026, 20:09",
+    "dazu": "„Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Kein neues Paket. Offen laut Kurzstand Fassung 4: Gegenproben Szenen Fassung 3 außerhalb Z1; der zweite Prüfer lief über C8 Fassung 2, nicht über die Änderungen der Fragerunde (Fassung 3) – also zweiter Prüfer über Fassung 3; Abstimmung nachts (Fall A2) nur über REGELN-Zahlen mit Gegenproben; Nachtrag der neuen Ende-Regel in ausbau-1127.md.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zweiter Prüfer über C8 Fassung 3, Befunde behoben",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Gegenproben Szenen Fassung 3 ganz (alle Zeilen rot oder begründet)",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Abstimmung der Szenen nachts nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl, mit Gegenproben) oder begründet offen",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Nachtrag zur neuen Ende-Regel in ausbau-1127.md",
+     "status": "offen"
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand mit Schlussstand und Zeile „Spur C fertig“",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {},
+   "vorab": {}
   }
  ]
 }
