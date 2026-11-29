@@ -137,7 +137,7 @@ const toepfe = g => { const m = new Map(); for (const [id, t] of g.t) m.set(id, 
 // ---------- R4 Wirkung ----------
 {
   const f = [];
-  { const T = welt(); step(T); const w = WK(T); if (!gleichW(w, wSoll([]))) f.push('nichts genommen: ' + JSON.stringify(w)); }
+  { const T = welt({ sucht: false }); step(T); const w = WK(T); if (!gleichW(w, wSoll([]))) f.push('nichts genommen: ' + JSON.stringify(w)); }
   for (const s of SORTEN) { const S = SOLL.sorten[s], T = welt({ sucht: false }); step(T); const t0 = T.W.uhr.t; T.k.nimm(s);
     T.W.uhr.t = t0 + 1; let w = WK(T); if (!gleichW(w, wSoll([{ sorte: s, phase: 'rausch' }]))) f.push(s + ' Rausch: ' + JSON.stringify(w));
     if (S.absturz_s) { T.W.uhr.t = t0 + S.rausch_s + 1; w = WK(T); if (!gleichW(w, wSoll([{ sorte: s, phase: 'absturz' }]))) f.push(s + ' Absturz: ' + JSON.stringify(w)); }
@@ -161,7 +161,7 @@ const toepfe = g => { const m = new Map(); for (const [id, t] of g.t) m.set(id, 
   { const T = tage('w1', [1, 4, 7]); if (!LG(T, 'w1').abhaengig) f.push('Tage 1, 4, 7: nicht abhängig'); }
   { const T = tage('w1', [1, 4, 8]); if (LG(T, 'w1').abhaengig) f.push('Tage 1, 4, 8: abhängig (nicht in 7)'); }
   // Tagesgrenze: 23:59 und 00:01 sind zwei Spieltage
-  { const T = welt({ start: 23 * H + 59 * M }); step(T); T.k.nimm('w7'); T.W.uhr.t = TAG + 60; T.k.nimm('w7'); T.W.uhr.t = TAG + 2 * H; T.k.nimm('w7'); if (LG(T, 'w7').abhaengig) f.push('3 Stück an 2 Tagen über Mitternacht: abhängig');
+  { const T = welt({ start: 23 * H + 59 * M }); step(T); T.wa.einlege('w7', 1); T.k.nimm('w7'); T.W.uhr.t = TAG + 60; T.k.nimm('w7'); T.W.uhr.t = TAG + 2 * H; T.k.nimm('w7'); if (LG(T, 'w7').abhaengig) f.push('3 Stück an 2 Tagen über Mitternacht: abhängig');
     T.W.uhr.t = 2 * TAG + 60; T.k.nimm('w7'); if (!LG(T, 'w7').abhaengig) f.push('Tag 0, 1, 2 (über Mitternacht): nicht abhängig'); }
   for (const s of SORTEN.filter(x => !SOLL.sorten[x].abh)) { const T = tage(s, [0, 1, 2, 3, 4]); if (LG(T, s).abhaengig) f.push(s + ' (nicht abhängig machend) nach 5 Tagen abhängig'); }
   // abhängig: Zustände nach der letzten Dosis; Grenzen davor/darauf; frei nach 21 Tagen; danach braucht es wieder 3 Tage
@@ -180,7 +180,8 @@ const toepfe = g => { const m = new Map(); for (const [id, t] of g.t) m.set(id, 
   { const a = tage('w7', [0, 1, 2]), b = tage('w7', [0, 1, 2]), t0 = a.k.letzte.w7; a.W.uhr.t = t0 + 26 * H; b.W.laufe(26 * H); const La = LG(a, 'w7'), Lb = LG(b, 'w7');
     if (La.zustand !== 'entzug' || Lb.zustand !== La.zustand || Lb.abhaengig !== La.abhaengig) f.push('Zeitsprung: ' + JSON.stringify([La, Lb])); }
   { const T = tage('w7', [0, 3]); if (LG(T, 'w7').abhaengig) f.push('Fall: Tage 0 und 3 schon abhängig'); T.W.uhr.t = 1 * TAG + 12 * H; step(T); T.k.nimm('w7'); if (LG(T, 'w7').abhaengig) f.push('Uhr zurück: Tag aus der Zukunft zählt mit');
-    const U = tage('w7', [0, 3]); U.W.uhr.t = 3 * TAG + 12 * H; U.k.nimm('w7'); if (!LG(U, 'w7').abhaengig) f.push('Fall: Tage 0, 3, 3 + 2 h nicht abhängig erwartet – zwei Tage'); }
+    // Gegenstück ohne Zurückstellen: Tage 0, 1, 3 machen abhängig (der Fall oben misst also wirklich den gestrichenen Tag 3)
+    const U = tage('w7', [0, 1, 3]); if (!LG(U, 'w7').abhaengig) f.push('Fall: Tage 0, 1, 3 nicht abhängig'); }
   // Langlauf: [Ware 7] jeden Tag bis Tag 10, dann nichts – Tag abhängig, Stunden im Entzug, Tag frei; Gelegenheit: jede Woche [Ware 1] – nie abhängig
   { const T = welt({ start: 0, fuelle: false }); step(T); let abh = -1, frei = -1, entzug = 0; T.wa.einlege('w7', 11);
     for (let h = 0; h < 30 * 24; h++) { T.W.uhr.t = h * H + 1; const d = Math.floor(h / 24); if (d <= 10 && h % 24 === 12) T.k.nimm('w7'); const L = LG(T, 'w7'); if (abh < 0 && L.abhaengig) abh = d; if (abh >= 0 && frei < 0 && !L.abhaengig) frei = d; if (L.zustand === 'entzug') entzug++; }
@@ -223,6 +224,7 @@ var R5_LANG;
   { const lauf = (fn) => { const T = welt(); step(T); if (fn) fn(T); step(T, 3); return JSON.stringify(T.k.zustand()); };
     const a = lauf(), b = lauf(); if (a !== b) f.push('gleiche Welten, andere Prüfsumme');
     if (lauf(T => T.k.nimm('w1')) === a) f.push('Prüfsumme sieht kein Stück');
+    if (lauf(T => T.k.nimm('w99')) === a) f.push('Prüfsumme sieht keine Ablehnung (Zähler)');
     const c = lauf(T => { T.k.nimm('w1'); }), d = lauf(T => { T.W.uhr.t += 60; T.k.nimm('w1'); }); if (c === d) f.push('Prüfsumme sieht die Zeit des Stücks nicht');
     // gleiche Stücke zu gleichen Zeiten, nur die Schwelle der Gewöhnung anders (4 Tage): die Prüfsumme muss die Abhängigkeit sehen
     const drei = T => { for (const d_ of [0, 1, 2]) { T.W.uhr.t = d_ * TAG + 10 * H; T.k.nimm('w7'); } };

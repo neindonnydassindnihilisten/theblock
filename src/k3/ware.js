@@ -1,4 +1,5 @@
 // THE BLOCK – Ware und Ticken (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A6a; Bauzettel docs/plan/bauzettel-ware-ab.md).
+// Nachtrag Lauf 13 (29.11.2026, Paket A10b): nimm_heraus (ein Stück aus der Tasche für rausch.js, nie Geld; markiert).
 // Nachtrag Lauf 7–8 (28.11.2026, Paket A6b): einlege (Ware aus dem eigenen Labor in die Tasche, nur bis zur Grenze, nie Geld), Zähler z.eingelegt von Anfang an (zweiter Prüfer A6b, Befund 6).
 // Fassung 2 (Lauf 6, 28.11.2026, Auftrag 2026-11-28-1753-ausbau-a) nach dem zweiten Prüfer: Schichten nach einer Regel aus KLASSE umgelegt, Kunde ohne Haushalt „kein_kunde“, Sperre je Person
 // (Benannte über ihre Kennung), nach einem Raub leer bis zum nächsten Tag, nicht im Unterschlupf, Festnahme nur bei steigendem Zähler, Kunde aus Leute II wie beim Raub (kunde_aus_npc2).
@@ -94,6 +95,12 @@
       const k = Math.min(n, this.R.tasche_max - this.in_tasche()); if (k <= 0) return 0;
       this.tasche[sorte] += k; this.z.eingelegt += k; return k;
     }
+    // AUSBAU-A Anfang (Paket A10b, 29.11.2026, Auftrag 2026-11-29-0759-ausbau-a): ein Stück aus der Tasche nehmen (rausch.js) – nur Abzug, nie Geld; ja, wenn eins da war
+    nimm_heraus(sorte) {
+      if (!this.sorte(sorte) || !(this.tasche[sorte] >= 1)) return false;
+      this.tasche[sorte] = this.tasche[sorte] - 1; return true;
+    }
+    // AUSBAU-A Ende
     // ---------- ticken ----------
     ticke(nr, sorte) {
       if (this.gewahrsam()) return this._nein('gewahrsam');
