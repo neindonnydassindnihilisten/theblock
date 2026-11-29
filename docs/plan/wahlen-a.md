@@ -161,3 +161,16 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Quelle der Idee: Pr
 - **Besucher kaufen je Stück und Spielminute mit 3 % (werktags 0,6 %) × (1 − Preis / 70 % des Werts); ab 70 % niemand.** Grund: kein Kreislauf (Untergrenze ≥ 70 %); dass Bewohner den Händlern mehr zahlen als dem Spieler, ist eine Spielregel (Befund 2) – Frage an den Projektinhaber.
 - **Der Stand schließt am Marktende, über 10 m, im Wagen, im Gewahrsam, drinnen, mit leerer Tasche; Zeitsprünge rechnen die Minuten bis jetzt nach, nicht über eine Sperre am Ende des Sprungs hinweg.** Grund: LA7, Befunde 17–19.
 - **Kein Versteigern, keine Dinge mit Wirkung, keine sichtbaren Besucher, kein Ankauf durch Händler, keine Namen und Sprüche; Leute reagieren nicht (Ereignis `flohmarkt_handel`, Reichweite 0).** Grund: Maßstab „nicht so deep“; Versteigern war in der Idee „offen“; kein Job-Paket.
+
+## Lauf 11 – Paket A9 Telefon-Aufträge (29.11.2026; Bauzettel `bauzettel-telefon-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Quelle der Idee: `erfahrungen.md` 12 (klingelndes Münztelefon, zehn Arten), Fragerunde 27.11. („Ja, Claude entscheidet“), `daten/preise.json` auftrag, `alt/src/65-missions.js` (nur gelesen).
+- **A9 vor A7.** Grund: Spur B läuft noch (29.11., 04:48: Sperre „läuft“, B6 Autos klauen) – A7 erst nach dem Zusammenführen bei freier Sperre (ausbau-lauf-a.md Punkt 6).
+- **Nur zwei Arten: Kurier und Fahrdienst.** Grund: die übrigen acht alten Arten brauchen Kampf (Spur C pausiert), Crews (C5), Autos klauen (B6) oder Rennen (B9); Crossing fällt weg (Sprühen ist weg). Sie kommen, wenn die Systeme da sind – Frage an den Projektinhaber, welche zuerst.
+- **Je Viertel eine klingelnde Zelle, Wechsel alle 6 Spielstunden; die angenommene Zelle schweigt bis zum nächsten Fenster; solange ein Auftrag läuft, klingelt keine.** Grund: ohne Crews gibt es keine Telefone „je Bande“ (GTA 2); je Viertel hält die Wege kurz.
+- **Am Apparat „[Auftraggeber]“ (Platzhalter), kein Respekt je Crew; Stufe nach Ruf 0 / 12 / 35.** Grund: Ruf als Leiter (A4) ersetzt den Respekt; Schwellen = Juwelier und Transporter.
+- **Lohn aus `preise.json` × (1 + Stufe), ohne +15 % je erledigtem Auftrag.** Grund: der alte Zuschlag wuchs ohne Grenze; die Stufen tragen das Wachstum.
+- **Lohn ist Schwarzgeld von auswärts (`schoepfe 'auswaerts'`).** Grund: der Auftraggeber steht außerhalb der Stadt-Wirtschaft, bis die Crews eigene Töpfe haben; kein Topf der Stadt wird ärmer. Frage: aus einem Topf der Crew zahlen, sobald es sie gibt?
+- **Fristen aus gemessenen Wegen: Kurier Netzweg ÷ 3,5/4,0/4,5 m/s + 24 s, Fahrdienst Fahrzeit ohne Verkehr ÷ 0,5/0,6/0,7 + 20 s; Abholen in 5 echten Minuten.** Grund: das alte Spiel nahm die Luftlinie (Umweg im Netz Median 1,32); Stufe 0 schafft man rennend mit Pausen, Stufe 2 kaum ohne Auto.
+- **Scheitern kostet nichts außer dem Lohn (kein Ruf-Abzug).** Grund: Ruf sinkt nie (A4, offene Frage).
+- **Abnehmen nur zu Fuß, nicht ab Fahndung Stufe 2; Festnahme beendet den Auftrag; Paket ist keine Ware.** Grund: wie Taxi-Anruf; Polizei II bleibt unverändert.
+- **Leute und Polizei reagieren nicht (Ereignisse nur zum Mitzählen).** Grund: kein Job-Paket; `npc.js` bleibt unverändert. Frage: sollen Passanten Übergaben sehen und melden?

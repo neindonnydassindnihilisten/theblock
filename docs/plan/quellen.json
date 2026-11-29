@@ -500,6 +500,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "telefon": {
+   "doc": "docs/plan/bauzettel-telefon-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-A: angelegt 29.11.2026, 04:50 (Ausbau-Lauf 11 der Spur A, Paket A9 Telefon-Aufträge). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen ganz, pruefer-vorlage ganz, erfahrungen Abschnitte 1 (Kopf), 8, 12, 19–23 und die Gliederung; dazu alt/src/65-missions.js (nur gelesen), daten/preise.json auftrag, erfahrung-altes-spiel.json RUF_FOR/TPL; nicht gelesen: erfahrungen übrige Abschnitte.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "b80848ebbde5",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [

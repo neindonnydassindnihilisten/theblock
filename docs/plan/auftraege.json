@@ -27832,6 +27832,47 @@
      "regel": "Zweiter Prüfer als eigener Agent; 20 Befunde als Fehler eingearbeitet (Fassung 2, Bauzettel 7.6)."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0450-ausbau-a",
+   "zeit": "2026-11-29 04:50",
+   "eingetragen": "29.11.2026, 04:50",
+   "system": "telefon",
+   "wortlaut": "Automatischer Ausbau-Lauf 11 der Spur A „Geld und Aufstieg“, Paket A9 „Telefon-Aufträge“ (Plan docs/plan/ausbau-1127.md Abschnitt 1 „Aktivitäten: Telefon-Aufträge“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Verbindungsplan, Bauzettel docs/plan/bauzettel-telefon-ab.md, Prüfung zuerst, Rechenkern src/k3/telefon.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. A7 wartet (Spur B: B1–B5 fertig, Lauf 8 der Spur B läuft mit B6, 29.11., 04:18).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A9 „Telefon-Aufträge“; erfahrungen.md 12 (klingelndes Münztelefon, zehn Arten), 5 (Ruf als Leiter: Auftrag 3), daten/preise.json auftrag, alt/src/65-missions.js (nur gelesen). Nur Arten, die ohne Kampf (Spur C pausiert), ohne Crews (C5) und ohne Autos klauen (B6 läuft) gehen; übrige als offen vermerkt. Namen, Auftraggeber, Sprüche: nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": [],
+   "vorab": {
+    "f1": "Daten: polizei-daten.json telefone (162 [Gehweg-Punkt, x, y]), gehwege.json (14 042 Punkte, 19 022 Kanten, tueren je Haus), wirtschaft.json haeuser (Viertel v, Bewohner b), spurnetz.json (richtungen mit Länge und Straßentempo 8,3/13,9 m/s, parken 6 972 Bordsteinplätze mit richtung und s); daraus telefon-daten.json: 648 Kurier- und 648 Fahrdienst-Wege.",
+    "f2": "Annahmen 1–10 im Bauzettel an den Daten gemessen: Zellabstand ≥ 60,35 m, Umweg Netz/Luftlinie Median 1,32, Bordstein 2,16–2,23 m neben der Spur, keine Zelle ohne Wege, kein Weg mit gleichem Anfang und Ende, Fahrzeit Median 121 s.",
+    "f3": "Neues System, keine Behebung. Gleiche Ursachen früher: Zeit nur am Schrittende (LA7) → Fristen als Spielzeit-Ende und Festnahme am Zähler; Taten nur über Ereignisse (LA10) → Lohn und Ruf direkt im Kern.",
+    "f4": "test/k3-telefon.cjs vor dem Kern (Ausgangswert „Kern fehlt“), Mutationen test/k3-telefon-mutationen.cjs, Gesamtwelt test/k3-telefon-gesamt.cjs vor der Verknüpfung, Ladetest test/k3-ausbau-a-welt.cjs, Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: in der Probe der Spur Zettel „Telefon-Auftrag“ (Angebot, Phase, Frist, Lohn), Marken an klingelnden Zellen und am Ziel; der Projektinhaber springt mit „Test: A9 – …“ hin.",
+    "f6": "Kleinster Schritt: neuer Kern telefon.js, Daten telefon_daten.py, Verknüpfung in gesamt.js (markiert), Block in der Probe der Spur; nicht angefasst: Hauptspieldatei (byte-gleich), fahren.js, verkehr.js, welt_motor.html, alt/, npc.js, polizei*.js, aufstieg.js."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Aktivitäten: Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt.",
+     "regel": "Telefon-Aufträge sind im Umfang angekreuzt; „Ja, Claude entscheidet“ – jede Wahl kippbar in wahlen-a.md (Lauf 11)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Jede Phase eines Auftrags hat eine Frist (Abholen 5 echte Minuten, Bringen nach Weg); kein Auftrag ohne Ende."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Telefon-Aufträge:** klingelndes Münztelefon, Boss der Crew am Apparat; zehn Arten: Kurier, Auto klauen, Zielperson, Aufräumen",
+     "regel": "Zellen von Polizei I klingeln; nur Kurier und Fahrdienst ohne Kampf, Crews und Autos klauen; der Rest offen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent nach Kern und Probe; Befunde sind Fehler."
+    }
+   }
   }
  ]
 }
