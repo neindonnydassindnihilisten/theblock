@@ -55,6 +55,9 @@
     if (T.Wi && V && hat('lieferwagen')) { T.Lw = new M.LW.Lieferwagen({ wirtschaft: T.Wi, verkehr: V, daten: D.k3w, sichtbar: sicht }); W.melde_an('lieferwagen', 'folgen', T.Lw); }
     if (T.Wi && hat('betriebe')) { T.Be = new M.B3.Betriebe({ wirtschaft: T.Wi, geld: G, tabellen: D.k3wt, daten: D.k3w }); W.melde_an('betriebe', 'folgen', T.Be); T.Be.verbinde(W); }
     // npc_probe.js, npc2_probe.js
+    // AUSBAU-B Anfang (Spur B, B6 Autos klauen, Auftrag 2026-11-29-0349-ausbau-b): die Ereignisarten des Kerns in die Tabelle von NPC I, bevor NPC I und Polizei I sich anmelden (npc.js bleibt unverändert)
+    if (M.AK && M.N3 && hat('autoklau')) M.AK.eintragen(M.N3.ARTEN);
+    // AUSBAU-B Ende
     if (F && hat('npc') && D.k3n) { T.N = new M.N3.Npc(F, { daten: D.k3n, beleg: D.k3v.beleg, gegend: (x, y) => T.B.gegend(x, y), wuerfel: K3.wuerfel, im_auto: () => !!T.auto }); W.melde_an('npc', 'leute', T.N); T.N.verbinde(W); }
     if (T.N && hat('npc2') && D.k3n2) { T.N2 = new M.M2.Npc2(F, T.N, { daten: D.k3n2, geld: G, wuerfel: K3.wuerfel, Leute: M.L3.Leute }); W.melde_an('npc2', 'leute', T.N2); T.N2.verbinde(W); }
     // polizei_probe.js, polizei2_probe.js
@@ -93,6 +96,14 @@
     // AUSBAU-B Ende
     // AUSBAU-B Anfang (Spur B, B5 Polizei als Autos im Verkehr, Auftrag 2026-11-29-0112-ausbau-b): wie polizeiwagen_probe.js – nur mit dem Kern (M.PW); nach Polizei II und Verkehr ↔ Leute
     if (V && T.P && hat('polizeiwagen') && M.PW) { T.PW = new M.PW.Polizeiwagen({ polizei: T.P, verkehr: V, v3: M.V3, sichtbar: sicht, typen: D.k3typ }); W.melde_an('polizeiwagen', 'folgen', T.PW); T.PW.verbinde(W); }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B6 Autos klauen, Auftrag 2026-11-29-0349-ausbau-b): wie autoklau_probe.js – nur mit dem Kern (M.AK); das geklaute Auto wird T.auto (wie das Probe-Auto)
+    if (V && F && hat('autoklau') && M.AK) {
+      T.AK = new M.AK.Autoklau({ verkehr: V, fuss: F, npc: T.N || null, polizei: T.P || null, sichtbar: sicht, wuerfel: K3.wuerfel, farben: o.farben ?? REGELN.farben,
+        spieler_auto: () => T.auto, einsteigen: w => { T.auto = w; },
+        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast' : null) });
+      W.melde_an('autoklau', 'folgen', T.AK); T.AK.verbinde(W);
+    }
     // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;

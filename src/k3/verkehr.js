@@ -149,10 +149,20 @@
     }
     // Ausparken oder Erzeugen nur mit Lücke: vorn 8 m, hinten 8 m plus 2,5 s Fahrt des Nachfolgers; am Spuranfang auch nicht, wenn gleich einer aus dem Bogen kommt
     // AUSBAU-B (B2): l = Länge des neuen Wagens (vorher fest 4,5 m; ein 12-m-Wagen entstand sonst mit dem Heck auf dem Hintermann)
+    // AUSBAU-B Anfang (Spur B, B6 Autos klauen, Auftrag 2026-11-29-0349-ausbau-b): liegt auf der Spur s zwischen d0 und d1 ein Hindernis (Kreis wie in hindernis(): näher als 1,1 m + r)?
+    // Für Entstehen (platzFrei) und Spurwechsel – vorher sahen beide nur Autos: ein Wagen wechselte neben einem stehengelassenen Auto in die Spur und stand in ihm (Prüfung k3-autoklau K14)
+    hindernisAuf(s, d0, d1) {
+      const H = this.hindernisse; if (!H || !H.length) return false;
+      for (let d = Math.max(0, d0); d <= Math.min(s.L.l, d1) + 1e-9; d += 1) { const p = lage(s.L, Math.min(d, s.L.l)); for (const h of H) if (h.bx === undefined && Math.hypot(p.x - h.x, p.y - h.y) < 1.1 + h.r) return true; }
+      return false;
+    }
+    // AUSBAU-B Ende
     platzFrei(segId, d, v = 0, l = 4.5) {
       const s = this.seg.get(segId); if (!s) return false;
       if (s.art === 'spur' && this.N.richtungen[s.r].einspurig && !this.gasseFrei(s.r)) return false;   // einspurige Gasse: nicht gegen den Gegenverkehr
       for (const x of s.autos) { if (x.d >= d && x.d - x.l - d < 8) return false; if (x.d < d && d - l - x.d < 8 + Math.max(0, x.v - v) * 2.5) return false; }
+      // AUSBAU-B (B6): nicht auf ein Hindernis (stehengelassenes Auto, Spieler) – bis 2 m hinter dem Heck und 8 m vor der Nase
+      if (this.hindernisAuf(s, d - l - 2, d + 8)) return false;
       if (d < 40 && (s.rein || []).some(j => this.seg.get('B' + j).autos.length)) return false;
       if (s.art === 'spur') for (const t of this.N.richtungen[s.r].spuren) { if (t.i === s.i) continue; const ts = this.seg.get('S' + s.r + '_' + t.i);   // wer gerade die Spur wechselt, belegt noch beide
         for (const x of ts.autos) if (x.quer && Math.abs(x.d * s.L.l / ts.L.l - d) < 12) return false; }
@@ -485,7 +495,8 @@
             const hinAlt = s.autos.find(x => x.d < a.d);                     // auch hinten in der alten Spur Abstand: der Wechsel gleitet 1,5 s über beide Spuren
             // wer schon aus der Zielspur in einen Bogen gefahren ist, steht mit dem Heck noch in ihr (Fußgänger-Test 18.11. nachts: Pkw wechselte neben einen Lkw, dessen Heck 7 m in die Spur ragte)
             let heck = Infinity; for (const j of t.raus || []) for (const x of this.seg.get('B' + j).autos) if (x.d - x.l < 0) heck = Math.min(heck, t.L.l + x.d - x.l);
-            if (!zulauf && !a.quer && heck - dm > 4 + a.v * 1.0 && (!vor || vor.d - vor.l - dm > 4 + Math.max(0, a.v - vor.v) * 1.0) && (!hin || dm - a.l - hin.d > 4 + hin.v * 0.8) && (!hinAlt || a.d - a.l - hinAlt.d > 2 + hinAlt.v * 0.5)) { const alt = this.lage(a); s.autos = s.autos.filter(x => x !== a); a.seg = t.id; a.d = Math.min(dm, t.L.l - 0.5); t.autos.push(a); this.sortiere(t); a.quer = null; const neu = this.lage(a); a.quer = { dx: alt.x - neu.x, dy: alt.y - neu.y, t: 1.5 }; }   // Spurwechsel gleitet über 1,5 s
+            // AUSBAU-B (B6): nicht neben ein Hindernis in der Zielspur (vom Heck bis 4 m + 1 s vor der Nase)
+            if (!zulauf && !a.quer && !this.hindernisAuf(t, dm - a.l - 2, dm + 4 + a.v) && heck - dm > 4 + a.v * 1.0 && (!vor || vor.d - vor.l - dm > 4 + Math.max(0, a.v - vor.v) * 1.0) && (!hin || dm - a.l - hin.d > 4 + hin.v * 0.8) && (!hinAlt || a.d - a.l - hinAlt.d > 2 + hinAlt.v * 0.5)) { const alt = this.lage(a); s.autos = s.autos.filter(x => x !== a); a.seg = t.id; a.d = Math.min(dm, t.L.l - 0.5); t.autos.push(a); this.sortiere(t); a.quer = null; const neu = this.lage(a); a.quer = { dx: alt.x - neu.x, dy: alt.y - neu.y, t: 1.5 }; }   // Spurwechsel gleitet über 1,5 s
           }
           // keine passende Spur mehr erreichbar (zu nah an der Linie): einen anderen Bogen aus dieser Spur nehmen und neu planen
           if (b.von[0] === s.r && b.von[1] !== s.i && s.L.l - a.d <= 6 && a.v < 1 && s.raus.length) { const alt = this.rausFuer(a, s.raus)[0]; const rest = this.weg(this.N.boegen[alt].nach[0], a.ziel ?? this.N.boegen[alt].nach[0]); a.weg = [alt].concat(rest || []); if (!rest) a.ziel = null; this.z.umgeplant = (this.z.umgeplant || 0) + 1; }

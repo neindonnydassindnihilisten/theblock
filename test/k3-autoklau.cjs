@@ -70,7 +70,9 @@ function welt(o = {}) {
   if (!o.polizei_nah && T.P) { T.W.schritt(); for (const u of T.P.einheiten) { const q = T.P.punkt_bei(sp.x + 900, sp.y + 900); T.P.stelle(u, q.r, q.d, { halt: true }); } }
   return T;
 }
-function lauf(T, s, fn) { const n = Math.round(s * RUNDEN); for (let i = 0; i < n; i++) { if (fn && fn(i) === false) return i; T.W.schritt(); } return n; }
+// wie der Motor (verkehrSchritt in tools/welt_motor.html): vor jedem Schritt ist der Spieler ein Hindernis des Verkehrs – im Auto r 2,4 m an seiner Lage, zu Fuß 0,5 m (T.motor; im Auto folgt die Figur dem Wagen)
+function motor(T) { if (!T.motor) return; const sp = T.W.spieler; if (T.auto) { sp.x = T.auto.x; sp.y = T.auto.y; } T.V.hindernisse = [{ x: sp.x, y: sp.y, r: T.auto ? 2.4 : 0.5 }]; }
+function lauf(T, s, fn) { const n = Math.round(s * RUNDEN); for (let i = 0; i < n; i++) { if (fn && fn(i) === false) return i; motor(T); T.W.schritt(); } return n; }
 // belegte Bordsteinplätze nahe einem Ort, mit der Seite zum Gehweg (weg von der Spurmitte)
 function seite(p) { const P = NETZ.richtungen[p.richtung].spuren[0].p; let bx = 0, by = 0, bd = Infinity;
   for (let k = 1; k < P.length; k++) { const ax = P[k - 1][0], ay = P[k - 1][1], dx = P[k][0] - ax, dy = P[k][1] - ay, L = dx * dx + dy * dy; let u = L ? ((p.x - ax) * dx + (p.y - ay) * dy) / L : 0; u = Math.max(0, Math.min(1, u)); const qx = ax + u * dx, qy = ay + u * dy, d = Math.hypot(p.x - qx, p.y - qy); if (d < bd) { bd = d; bx = qx; by = qy; } }
@@ -79,7 +81,10 @@ function plaetze(T, x, y, rad, n) { const V = T.V; return NETZ.parken.filter(p =
 // Spieler auf der Gehwegseite des Platzes, so weit vom Umriss (4,3 × 1,7)
 function neben(T, p, ab) { const s = seite(p), sp = T.W.spieler; sp.x = p.x + s.nx * (SOLL.park_B / 2 + ab); sp.y = p.y + s.ny * (SOLL.park_B / 2 + ab); sp.blick = Math.atan2(-s.ny, -s.nx); }
 // Spieler links oder rechts neben einem Wagen des Verkehrs
-function nebenA(T, a, ab, li = 1) { const k = T.V.koerper(a), sp = T.W.spieler; sp.x = k.x - Math.sin(k.a) * li * (breite(a.l) / 2 + ab); sp.y = k.y + Math.cos(k.a) * li * (breite(a.l) / 2 + ab); sp.blick = k.a + Math.PI; }
+// die Seite, auf der kein belegter Bordsteinplatz näher liegt als der Wagen (sonst greift der Spieler das geparkte Auto) – li fest oder die freiere Seite
+function parkAb(T, x, y) { let m = Infinity; for (const q of NETZ.parken) { if (T.V.belegt.get(q.id) !== 'fest' || Math.abs(q.x - x) > 10 || Math.abs(q.y - y) > 10) continue; m = Math.min(m, abstandR(x, y, q.x, q.y, q.a, SOLL.park_L, SOLL.park_B)); } return m; }
+function nebenA(T, a, ab, li) { const k = T.V.koerper(a), sp = T.W.spieler, pos = l => ({ x: k.x - Math.sin(k.a) * l * (breite(a.l) / 2 + ab), y: k.y + Math.cos(k.a) * l * (breite(a.l) / 2 + ab) });
+  if (li === undefined) li = parkAb(T, pos(1).x, pos(1).y) >= parkAb(T, pos(-1).x, pos(-1).y) ? 1 : -1; const q = pos(li); sp.x = q.x; sp.y = q.y; sp.blick = k.a + Math.PI; return parkAb(T, q.x, q.y) > ab + 0.3; }
 // freie Spur nahe einem Ort: Spurstück mit mind. 70 m, ohne Wagen, Tempo ≥ 8 m/s
 function freieSpur(T, x, y, rad = 300) { const V = T.V; let best = null, bd = Infinity;
   for (const s of V.seg.values()) { if (s.art !== 'spur' || s.L.l < 70 || s.autos.length || s.v0 < 8) continue; const q = V3.lage(s.L, s.L.l / 2), d = Math.hypot(q.x - x, q.y - y); if (d < bd && d <= rad) { bd = d; best = s; } } return best; }
@@ -136,14 +141,18 @@ if (will('K2')) {
 
 // ================= K3 Fahrer herausziehen =================
 function stehender(T, x, y, v = 0.6, klasse = 'normal', o = {}) {
-  const V = T.V, s = freieSpur(T, x, y); if (!s) return null; const a = V.neu(s.id, 25, Object.assign({ v, klasse }, o)); a.weg = []; return a;
+  // freie Spur nahe dem Ort, an der eine Seite des Wagens bis 3 m keinen belegten Platz hat (sonst greift der Spieler dort das geparkte Auto)
+  const V = T.V, L = []; for (const s of V.seg.values()) { if (s.art !== 'spur' || s.L.l < 70 || s.autos.length || s.v0 < 8) continue; const q = V3.lage(s.L, s.L.l / 2); L.push([Math.hypot(q.x - x, q.y - y), s]); }
+  L.sort((p, q) => p[0] - q[0] || (p[1].id < q[1].id ? -1 : 1));
+  for (const [d, s] of L.slice(0, 40)) { if (d > 400) break; const a = V.neu(s.id, 25, Object.assign({ v, klasse }, o)); a.weg = []; const k = V.koerper(a), ok = [1, -1].some(l => parkAb(T, k.x - Math.sin(k.a) * l * (breite(a.l) / 2 + 1.7), k.y + Math.cos(k.a) * l * (breite(a.l) / 2 + 1.7)) > 3); if (ok) return a; V.entferne(a); }
+  return null;
 }
 if (will('K3')) {
   const f = [], t = []; let n = 0;
-  for (const [saat, li] of [[51, 1], [52, -1], [53, 1]]) {
+  for (const saat of [51, 52, 53]) {
     const T = welt({ saat }), V = T.V; T.W.schritt();
     const a = stehender(T, T.W.spieler.x, T.W.spieler.y, saat === 53 ? 0.9 : 0.4); if (!a) { f.push('saat ' + saat + ': keine freie Spur'); continue; }
-    nebenA(T, a, 1.0, li); const k0 = V.koerper(a), nr = a.nr, l = a.l, r0 = T.W.runde, res = T.AK.versuche();
+    nebenA(T, a, 1.0); const k0 = V.koerper(a), nr = a.nr, l = a.l, r0 = T.W.runde, res = T.AK.versuche();
     if (!res || !res.ok) { f.push('saat ' + saat + ': abgelehnt (' + (res && res.grund) + ')'); continue; }
     let weg = 0, raus = null, kk = k0;
     lauf(T, SOLL.raus_s + 0.5, () => { if (V.autos.includes(a)) { kk = V.koerper(a); weg = Math.max(weg, Math.hypot(kk.x - k0.x, kk.y - k0.y)); } else if (raus === null) raus = T.W.runde - r0; });
@@ -253,34 +262,45 @@ if (will('K7')) {
 // ================= K8 Besitzer zeigt an, Sachfahndung =================
 if (will('K8')) {
   const f = [], t = [], an = []; let erkannt = 0;
-  // (a) Band der Anzeige: 12 Diebstähle ohne Zeugen und ohne Polizei, Uhr im Zeitraffer (300 Spielsek je echte s)
-  const T = welt({ saat: 101, leute: 0, tempo: 300 }), V = T.V, sp = T.W.spieler; T.W.schritt();
-  const L = plaetze(T, sp.x, sp.y, 300, 12); const t0 = new Map();
-  for (const p of L) { neben(T, p, 1.0); const r = T.AK.versuche(); lauf(T, SOLL.aufbruch_s + 0.1); if (!r || !r.ok || !T.auto) { f.push('Platz ' + p.id + ': kein Diebstahl'); continue; } t0.set(T.auto, T.W.uhr.t); T.auto = null; }
-  lauf(T, (SOLL.anzeige_min[1] + 10) * 60 / 300, () => { for (const e of ev(T, 'auto_angezeigt', T.W.runde)) { const w = T.AK.wagen.find(x => x.id === e.d.wagen) || [...t0.keys()].find(x => x.id === e.d.wagen); if (w && t0.has(w) && !an.some(a => a.w === w)) an.push({ w, min: (e.t - t0.get(w)) / 60 }); } });
+  // (a) Band der Anzeige: 12 Diebstähle (3 Welten zu 4 – mehr räumt der Kern auf) ohne Zeugen und ohne Polizei, Uhr im Zeitraffer (300 Spielsek je echte s)
+  const t0 = new Map(); let T;
+  for (const saat of [101, 105, 106]) {
+    T = welt({ saat, leute: 0, tempo: 300 }); const sp = T.W.spieler; T.W.schritt(); const L = plaetze(T, sp.x, sp.y, 300, 4), hier = new Map();
+    for (const p of L) { neben(T, p, 1.0); const r = T.AK.versuche(); lauf(T, SOLL.aufbruch_s + 0.1); if (!r || !r.ok || !T.auto) { f.push('Platz ' + p.id + ': kein Diebstahl'); continue; } t0.set(T.auto, T.W.uhr.t); hier.set(T.auto.id, T.auto); T.auto = null; }
+    let i0 = 0; lauf(T, (SOLL.anzeige_min[1] + 10) * 60 / 300, () => { for (; i0 < T.ev.length; i0++) { const e = T.ev[i0]; if (e.art !== 'auto_angezeigt') continue; const w = hier.get(e.d.wagen); if (w && !an.some(a => a.w === w)) an.push({ w, min: (e.t - t0.get(w)) / 60 }); } });
+    if (fa(T).stufe) f.push('saat ' + saat + ': Anzeige allein gab Fahndung (Stufe ' + fa(T).stufe + ')');
+  }
   if (an.length !== t0.size) f.push(an.length + ' Anzeigen von ' + t0.size + ' Diebstählen in ' + SOLL.anzeige_min[1] + ' Spielminuten');
   for (const a of an) if (a.min < SOLL.anzeige_min[0] - 0.5 || a.min > SOLL.anzeige_min[1] + 0.5) f.push('Anzeige nach ' + a.min.toFixed(0) + ' Spielminuten');
   const fr = an.filter(a => a.min < (SOLL.anzeige_min[0] + SOLL.anzeige_min[1]) / 2).length; if (an.length >= 8 && (fr === 0 || fr === an.length)) f.push('alle Anzeigen in einer Hälfte des Bands (' + fr + ' von ' + an.length + ')');
-  if (fa(T).stufe) f.push('Anzeige allein gab Fahndung (Stufe ' + fa(T).stufe + ')');
   t.push(an.length + ' Anzeigen nach ' + an.map(a => a.min.toFixed(0)).join(', ') + ' Spielminuten');
   // (b) Sachfahndung: vor der Anzeige nicht, danach bis 40 m ja, 45 m nein, hinter der Wand nein, lackiert nein, Lücke 60 s
   const szene = (o) => { const T = welt({ saat: o.saat, leute: 0, tempo: o.tempo || 30 }), sp = T.W.spieler; T.W.schritt(); const p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); T.AK.versuche(); lauf(T, SOLL.aufbruch_s + 0.1); return { T, p, w: T.auto }; };
   { const { T, w } = szene({ saat: 102 }); const E = einheitBei(T, w.x, w.y, 20); lauf(T, 5); if (fa(T).stufe) f.push('vor der Anzeige erkannt (Stufe ' + fa(T).stufe + ')'); else t.push('vor der Anzeige: 20 m, nicht erkannt'); if (!E) f.push('keine Stelle 20 m'); }
   const nachAnzeige = (saat, tempo) => { const s = szene({ saat, tempo }); const { T } = s; lauf(T, (SOLL.anzeige_min[1] + 5) * 60 / tempo, () => !ev(T, 'auto_angezeigt').length); if (!ev(T, 'auto_angezeigt').length) f.push('saat ' + saat + ': keine Anzeige'); return s; };
-  for (const [d, soll, frei, nacht] of [[25, true, true], [SOLL.erkennen_m - 3, true, true], [SOLL.erkennen_m + 5, false, true], [22, false, false], [SOLL.erkennen_m * SOLL.nacht + 5, false, true, 1], [SOLL.erkennen_m * SOLL.nacht - 4, true, true, 1]]) {
+  for (const [d, soll, frei, nacht] of [[25, true, true], [SOLL.erkennen_m - 3, true, true], [SOLL.erkennen_m + 5, false, true], [SOLL.erkennen_m * SOLL.nacht + 5, false, true, 1], [SOLL.erkennen_m * SOLL.nacht - 4, true, true, 1]]) {
     const { T, w } = nachAnzeige(103 + Math.round(d), 300); T.W.uhr.tempo = 30; if (nacht) T.W.uhr.t = Math.floor(T.W.uhr.t / 86400) * 86400 + 23 * 3600;
-    const E = einheitBei(T, w.x, w.y, d, frei); if (!E) { if (frei) f.push('keine Stelle ' + d + ' m'); else t.push('keine Stelle hinter einer Wand bis ' + d + ' m – nicht gezählt'); continue; }
+    const E = einheitBei(T, w.x, w.y, d, frei); if (!E) { f.push('keine Stelle ' + d + ' m'); continue; }
     lauf(T, 1.5); const st = fa(T).stufe, B = fa(T).beschreibung || {};
     if (!!st !== soll) f.push((nacht ? 'nachts ' : '') + 'Streife ' + E.d.toFixed(1) + ' m' + (frei ? '' : ' hinter der Wand') + ': Stufe ' + st + ' (soll ' + (soll ? '≥ 1' : '0') + ')');
     if (st && B.auto !== T.P.merkmale().auto) f.push('erkannt, aber Beschreibung ohne das Auto (' + B.auto + ')');
     if (st) erkannt++; t.push((nacht ? 'nachts ' : '') + E.d.toFixed(1) + ' m' + (frei ? '' : ' Wand') + ' → Stufe ' + st);
     if (soll && st && d === 25) {
       // Lücke: nach dem Ende der Fahndung nicht vor 60 s wieder, danach ja
-      T.P.ende(); lauf(T, SOLL.erkannt_luecke_s - 5); if (fa(T).stufe) f.push('wieder erkannt nach ' + (SOLL.erkannt_luecke_s - 5) + ' s'); lauf(T, 7); if (!fa(T).stufe) f.push('nach ' + (SOLL.erkannt_luecke_s + 2) + ' s nicht wieder erkannt'); else t.push('Lücke 60 s eingehalten');
+      // nach dem Ende fährt die Streife wieder (Zugriff → Streife): sie wird wieder 25 m neben ihn gestellt
+      T.P.ende(); einheitBei(T, w.x, w.y, 25); lauf(T, SOLL.erkannt_luecke_s - 5); if (fa(T).stufe) f.push('wieder erkannt nach ' + (SOLL.erkannt_luecke_s - 5) + ' s'); lauf(T, 7); if (!fa(T).stufe) f.push('nach ' + (SOLL.erkannt_luecke_s + 2) + ' s nicht wieder erkannt'); else t.push('Lücke 60 s eingehalten');
       // lackiert: nicht mehr gesucht
-      T.P.ende(); T.Q.lackiere((w.farbe + 3) % SOLL.farben, w.id); lauf(T, SOLL.erkannt_luecke_s + 5); if (fa(T).stufe) f.push('lackiert und trotzdem erkannt'); else t.push('lackiert: nicht erkannt');
+      T.P.ende(); einheitBei(T, w.x, w.y, 25); T.Q.lackiere((w.farbe + 3) % SOLL.farben, w.id); lauf(T, SOLL.erkannt_luecke_s + 5); if (fa(T).stufe) f.push('lackiert und trotzdem erkannt'); else t.push('lackiert: nicht erkannt');
     }
   }
+  // hinter einer Wand: an der Karte gibt es bis 38 m vom Bordstein keine Stelle des Spurnetzes mit Wand dazwischen (an 8 Wagen gesucht, Fassung 1) – also eine Wand im Prüfnetz-Sinn (LB1):
+  // die Sichtprüfung von Polizei I (P.frei) meldet für diese Einheit „Wand“, sonst bleibt alles wie an der Karte
+  { const { T, w } = nachAnzeige(130, 300); T.W.uhr.tempo = 30; const E = einheitBei(T, w.x, w.y, 25); if (!E) f.push('keine Stelle 25 m (Wand)'); else {
+    const fr0 = T.P.frei.bind(T.P), q = E.q; T.P.frei = (ax, ay, bx, by) => (Math.hypot(ax - q.x, ay - q.y) < 1 || Math.hypot(bx - q.x, by - q.y) < 1) ? false : fr0(ax, ay, bx, by);
+    lauf(T, 1.5); if (fa(T).stufe) f.push('hinter der Wand (' + E.d.toFixed(1) + ' m) erkannt'); else t.push(E.d.toFixed(1) + ' m hinter einer Wand (Prüfnetz) → Stufe 0');
+    T.P.frei = fr0; lauf(T, 1.5); if (!fa(T).stufe) f.push('ohne die Wand an derselben Stelle nicht erkannt'); } }
+  // in Gewahrsam (Polizei II) sieht ihn keiner
+  { const { T, w } = nachAnzeige(140, 300); T.W.uhr.tempo = 30; const E = einheitBei(T, w.x, w.y, 25); T.Q.gewahrsam = { ort: { x: w.x, y: w.y } }; lauf(T, 1.5); if (fa(T).stufe) f.push('in Gewahrsam erkannt'); else t.push('in Gewahrsam: nicht erkannt'); void E; }
   if (!erkannt) f.push('Fall leer: nie erkannt');
   pruef(P_('K8'), !f.length, f.length ? f : t);
 }
@@ -392,19 +412,18 @@ if (will('K14')) {
   // Spielstart: Versuch in der ersten Runde
   { const T = welt({ saat: 161, leute: 0, polizei_nah: true }), sp = T.W.spieler; const p = plaetze(T, sp.x, sp.y, 200, 1)[0]; neben(T, p, 1.0); const r = T.AK.versuche(); lauf(T, SOLL.aufbruch_s + 0.2); if (!r || !r.ok || !T.auto) f.push('Spielstart: kein Diebstahl (' + (r && r.grund) + ')'); else t.push('Spielstart: geht'); }
   // Langlauf: alle 5 s zum nächsten stehenden Wagen des Zufallsverkehrs bis 120 m und klauen; danach aussteigen und stehen lassen
-  let versuche = 0, geklaut = 0, stoss = 0, doppelt = 0, ueber = 0, entstanden = 0;
+  let versuche = 0, geklaut = 0, stoss = 0, doppelt = 0, ueber = 0, entstanden = 0, erst = '';
   for (const [ort, saat] of [[BAHNHOF, 171], [BAHNHOF, 172], [MARKT, 173], [BAHNHOF, 174], [MARKT, 175]]) {
-    const T = welt({ saat, ort: ORT(ort), polizei_nah: true }), V = T.V, sp = T.W.spieler; lauf(T, 3); const z0 = V.z.zusammenstoss;
+    const T = welt({ saat, ort: ORT(ort), polizei_nah: true }), V = T.V, sp = T.W.spieler; T.motor = true; lauf(T, 3);
     for (let k = 0; k < 24; k++) {
       T.auto = null; const c = V.autos.filter(a => !a.typ && !a.einsatz && Math.abs(a.v) < 0.5 && SOLL.klassen.includes(a.klasse) && a.l <= SOLL.laenge_max && Math.hypot(V.koerper(a).x - sp.x, V.koerper(a).y - sp.y) < 120).sort((x, y) => x.nr - y.nr)[0];
       if (c) { nebenA(T, c, 0.8); const r = T.AK.versuche(); versuche++; if (r && r.ok) { const nr = c.nr; lauf(T, SOLL.raus_s + 0.2, () => { for (const x of V.stoesse || []) if ((x.a[0] === nr || x.b[0] === nr) && x.r === undefined) { x.r = 1; stoss++; } }); if (T.auto) geklaut++; } }
       const n0 = V.z.erzeugt; lauf(T, 5 - (c ? SOLL.raus_s + 0.2 : 0), () => { const ids = new Set(); for (const a of V.autos) { if (ids.has(a)) doppelt++; ids.add(a); }
-        for (const w of T.AK.wagen) { if (w === T.auto) continue; for (const a of V.autos) { const k = V.koerper(a); if (Math.abs(k.x - w.x) > 8 || Math.abs(k.y - w.y) > 8) continue; if (ueberlappt(rV(V, a), rW(w))) { if (a.ak_neu === undefined) a.ak_neu = a.d < 6; if (a.ak_neu) entstanden++; else ueber++; } } } });
+        for (const w of T.AK.wagen) { if (w === T.auto) continue; for (const a of V.autos) { const k = V.koerper(a); if (Math.abs(k.x - w.x) > 8 || Math.abs(k.y - w.y) > 8) continue; if (ueberlappt(rV(V, a), rW(w))) { if (a.ak_neu === undefined) a.ak_neu = a.d < 6; if (a.ak_neu) entstanden++; else { ueber++; if (!erst) erst = 'saat ' + saat + ': Wagen ' + a.nr + ' ' + a.seg + ' d ' + a.d.toFixed(1) + ' v ' + a.v.toFixed(1) + ' frei ' + (a.frei !== null) + ' in ' + w.id + ' (' + w.herkunft + ', ' + Math.round(T.W.runde / RUNDEN) + ' s)'; } } } } });
     }
-    stoss += 0 * (V.z.zusammenstoss - z0);
   }
   if (!geklaut) f.push('Fall leer: nichts geklaut');
-  if (stoss) f.push(stoss + ' Stöße mit dem gehaltenen Wagen'); if (doppelt) f.push(doppelt + ' doppelte Wagen'); if (ueber) f.push(ueber + ' Runden: Verkehr fährt in einen stehengelassenen Wagen');
+  if (stoss) f.push(stoss + ' Stöße mit dem gehaltenen Wagen'); if (doppelt) f.push(doppelt + ' doppelte Wagen'); if (ueber) f.push(ueber + ' Runden: Verkehr fährt in einen stehengelassenen Wagen (zuerst ' + erst + ')');
   t.push(versuche + ' Versuche, ' + geklaut + ' geklaut, Stöße 0, Überlappen ' + ueber + (entstanden ? ', dazu ' + entstanden + ' Runden mit einem am Spuranfang entstandenen Wagen (Grenze, Bauzettel)' : ''));
   pruef(P_('K14'), !f.length, f.length ? f : t);
 }
