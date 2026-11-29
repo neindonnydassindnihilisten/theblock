@@ -826,6 +826,21 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'jetzt in 53 Szenen keiner; Prüfung V12). Hier: auf den Bus warten (alle 2 echten Minuten). Worauf achten: Kommen Rechtsabbieger und Bus zugleich, fährt einer nach dem anderen, '
                  'nie beide nebeneinander durch den engen Teil; der Bus wartet höchstens auf die ersten ein, zwei Wagen.' % (_b1c2['knoten'], _b1c2['id'], 193),
             fehlt='Ob gerade Rechtsabbieger kommen, wenn der Bus da ist, hängt vom Verkehr ab; es kann mehrere Busse dauern.'))
+    # B1f (Lauf 10, 29.11.2026, Auftrag 2026-11-29-0918-ausbau-b, Bauzettel docs/plan/bauzettel-nebenspur-ab.md): der Knick des Wallrings (Richtung 101), an dem ein 12-m-Wagen der Blase
+    # einen Wagen auf der Nachbarspur streifte (Ladetest B1 2-mal rot in 50 Läufen). Spieler 6 m neben der äußeren Spur am Knick, Blick auf den Knick; der Ladetest setzt dort ein Paar ein.
+    _r101 = next((r for r in _N3['richtungen'] if r['id'] == 101 and len(r['spuren']) == 2), None)
+    if _r101:
+        _s0 = next(q for q in _r101['spuren'] if q['i'] == 0)['p'][1]; _s1 = next(q for q in _r101['spuren'] if q['i'] == 1)['p'][1]
+        _dx, _dy = _s1[0] - _s0[0], _s1[1] - _s0[1]; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _s1[0] + _dx / _ln * 6.0, _s1[1] + _dy / _ln * 6.0
+        _ab.append(dict(n='Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)', x=round(_x, 1), z=round(_y, 1), blick=round(math.atan2(_s0[1] - _y, _s0[0] - _x), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Befund aus dem Prüflauf (B1f, behoben): Am Knick einer Spur liegt der Kasten eines langen Wagens (Sattelzug 12 m, Bus, Lkw 7,5 m) als gerade Linie von Heck zu Nase innen über der Spur '
+                 'und reicht in die Nachbarspur. Fuhr dort ein Auto daneben, berührten sich beide (Ladetest B1 in 50 Läufen 2-mal rot: 7 Zusammenstöße hier am Wallring). Jetzt gibt nach, wer mit der Nase hinten liegt: '
+                 'er bremst so wenig, wie es reicht (bei 40 m Vorlauf höchstens 3,5 m/s²), und fällt hinter den langen Wagen zurück; steht der Hintere, wartet der Vordere. '
+                 'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten (Sattelzüge kommen nur ab und zu). Worauf achten: kein Auto fährt am Knick neben einem langen Wagen, '
+                 'das hintere Auto lässt sich zurückfallen, ohne hart zu bremsen; auf geraden Stücken fahren sie weiter nebeneinander.',
+            fehlt='Nicht behoben: dieselbe Sehne schneidet an Knicken auch über die Mitte in die Gegenrichtung (Befund B1g, Frage an den Projektinhaber: Knicke im Spurnetz glätten?). '
+                  'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
     # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt.
     # B1e (Befund 18): an einer Sammelstraße (dort fahren Lkw), vorher B6326 in einer Wohnstraße, ein Taxi-Platz
     _pk = next((p for p in _N3['parken'] if p['id'] == 'B416'), None)
