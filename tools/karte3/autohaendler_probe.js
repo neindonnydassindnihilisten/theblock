@@ -12,7 +12,8 @@
   const lageM = c => { const z = c.fz, b = z ? z.b : c.b, fx = Math.sin(b), fy = -Math.cos(b); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v: z ? (z.vx * fx + z.vy * fy) : (c.v || 0) }; };
   const karre = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
   // wie autoklau_probe.js: im Wagen eines Eintrags → der Eintrag, sonst ein Platzhalter (ein Wagen des Motors ohne Eintrag)
-  const spielerAuto = () => { const c = karre(); if (!c) return null; return AK.wagen.find(w => w.k === c) || { probe: true, k: c }; };
+  // Fassung 2: im Wagen des Motors ohne Eintrag ist es dieser Wagen selbst (Tuning bleibt an ihm, wie im alten Spiel)
+  const spielerAuto = () => { const c = karre(); if (!c) return null; return AK.wagen.find(w => w.k === c) || c; };
   // Wagen des Motors an den Stellplatz legen (neu anlegen beim ersten Mal)
   const gestellt = w => {
     let c = w.k;
@@ -23,7 +24,8 @@
     if (FARBEN) c.f = FARBEN[w.farbe % FARBEN.length];
   };
   const AH = new Autohaendler({ autoklau: AK, verkehr: V, geld: g, daten: D.k3ah, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], spieler_auto: spielerAuto,
-    lage: w => lageM(w.k || w), gestellt, farben: FARBEN ? FARBEN.length : 10 });
+    lage: w => lageM(w.k || w), gestellt, farben: FARBEN ? FARBEN.length : 10, frei: () => AK.frei(),
+    offen: id => { const v = window.__betriebe && window.__betriebe(), S = v && v.b && v.b.S; const x = S && S.get(id); return !x || x.stand === 'offen'; } });
   W.melde_an('autohaendler', 'folgen', AH); AH.verbinde(W);
   let meldung = '';
   W.ereignisse.hoere(e => {
@@ -46,8 +48,8 @@
     if (zl.dataset.aus) { zl.style.display = 'none'; return; }
     const B = g ? g.stand('sp:bar') : null, a = spielerAuto();
     let h = '<b>Autohändler (Probe)</b><br><small>Bargeld ' + (B ? ((B.s + B.w) / 100).toFixed(0) + ' DM (sauber ' + (B.s / 100).toFixed(0) + ')' : '–') + ' · eigene Wagen ' + AH.besitz.length + '/' + REGELN.max + '</small>';
-    for (const e of AH.besitz) h += '<br><small>' + e.id + ' ' + (NAME[e.modell] || e.modell) + ': ' + (e.kaputt ? 'kaputt in der Garage (' + Math.round(e.preis_dm * REGELN.reparatur / 10) * 10 + ' DM)' : a === e.w ? 'du fährst ihn' : 'steht ' + Math.round(Math.hypot(e.w.x - W.spieler.x, e.w.y - W.spieler.y)) + ' m weg')
-      + (Object.keys(e.w.tuning).length ? ' · ' + Object.entries(e.w.tuning).map(([k2, v]) => k2 + ' ' + v).join(', ') : '') + '</small>';
+    for (const e of AH.besitz) h += '<br><small>' + e.id + ' ' + (NAME[e.modell] || e.modell) + ': ' + (e.kaputt ? 'kaputt in der Garage (' + Math.round(e.preis_dm * AH.R.reparatur / 10) * 10 + ' DM)' : a === e.w ? 'du fährst ihn' : 'steht ' + Math.round(Math.hypot(e.w.x - W.spieler.x, e.w.y - W.spieler.y)) + ' m weg')
+      + (Object.keys(e.w.tuning || {}).length ? ' · ' + Object.entries(e.w.tuning).map(([k2, v]) => k2 + ' ' + v).join(', ') : '') + '</small>';
     if (meldung) h += '<br><small>' + meldung + '</small>';
     zl.innerHTML = h; zl.style.display = 'block';
   }
@@ -62,7 +64,7 @@
     for (const t of ['motor', 'bremsen', 'reifen', 'panzer', 'nitro']) knopf('Tuning: ' + t, () => antwort(AH.tune(t), r => t + ' Stufe ' + r.stufe + ' (' + r.dm + ' DM)'));
     knopf('Probe: +10 000 DM sauber', () => { if (g) g.schoepfe('sp:bar', 1000000, 's', 'entwickler'); });
     // nur in der Probe: den ersten eigenen Wagen 4 m neben den Spieler stellen (zum Tuning ohne Fahrt quer durch die Stadt)
-    knopf('Probe: ersten eigenen Wagen neben mich', () => { const e = AH.besitz.find(x => !x.kaputt); if (!e || karre()) { meldung = 'nur zu Fuß mit einem eigenen Wagen'; return; } const w = e.w, s = W.spieler;
+    knopf('Probe: ersten eigenen Wagen neben mich', () => { const e = AH.besitz.find(x => !x.kaputt && (x.w.zustand ?? 100) > 0); if (!e || karre()) { meldung = 'nur zu Fuß mit einem eigenen Wagen'; return; } const w = e.w, s = W.spieler;
       if (AK.wagen.includes(w)) AK.nimm(w); Object.assign(w, { x: s.x + Math.cos(s.blick) * 4, y: s.y + Math.sin(s.blick) * 4, a: s.blick + Math.PI / 2, v: 0 }); AK.aufnehmen(w); gestellt(w); meldung = e.id + ' steht vor dir'; });
     knopf('Zettel Autohändler an/aus', () => { zl.dataset.aus = zl.dataset.aus ? '' : '1'; });
     dk.appendChild(box);

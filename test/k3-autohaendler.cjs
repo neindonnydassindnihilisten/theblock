@@ -31,12 +31,12 @@ process.on('uncaughtException', e => { console.log('ABBRUCH: ' + (e && e.stack ?
 // ---------- Sollwerte (eigene Tabelle, F66; Zahlen: Bauzettel Abschnitt 2, Wahlen W51–W54) ----------
 const SOLL = {
   pkw: ['arm', 'normal', 'gehoben', 'chef', 'arbeiter'], max: 12, kauf_m: 40, stell_m: 60, reparatur: 0.15, auf_dm: 10, tuner_m: 30, steht_v: 1, griff_m: 1.5,
-  stufen: { motor: 3, bremsen: 2, reifen: 2, panzer: 2, nitro: 1 }, faktor: { spitze: 0.07, zug: 0.14, bremse: 0.18, haftung: 0.12, lenkung: 0.07, panzer_schaden: 0.22, panzer_masse: 0.12 },
+  stufen: { motor: 3, bremsen: 2, reifen: 2, panzer: 2, nitro: 1 }, faktor: { spitze: 0.07, zug: 0.14, bremse: 0.18, haftung: 0.12, lenkung: 0.07, panzer_schaden: 0.22, panzer_haltbar: 0.35, panzer_masse: 0.12 },
   k: 0.15, park_L: 4.3, park_B: 1.7, b6_max: 4
 };
 const PREISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'daten/preise.json'), 'utf8')).preise, FZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'daten/fahrzeuge.json'), 'utf8')).fahrzeuge;
 // das Angebot aus den Daten, eigene Rechnung: Pkw mit Preis über im_spiel
-const ANGEBOT = FZ.filter(f => f.im_spiel && PREISE.auto[f.im_spiel] !== undefined && SOLL.pkw.includes(f.klasse)).map(f => ({ modell: f.id, preis_dm: PREISE.auto[f.im_spiel], l: f.laenge_m, m: f.masse_kg })).sort((a, b) => a.preis_dm - b.preis_dm);
+const ANGEBOT = FZ.filter(f => f.im_spiel && PREISE.auto[f.im_spiel] !== undefined && SOLL.pkw.includes(f.klasse)).map(f => ({ modell: f.id, preis_dm: PREISE.auto[f.im_spiel], l: f.laenge_m, b: f.breite_m, m: f.masse_kg })).sort((a, b) => a.preis_dm - b.preis_dm);
 const RUNDEN = 30, TAG = 86400;
 function sicht(p, s) { const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy); if (d < 60) return true; if (d > 240) return false; let w = Math.atan2(dy, dx) - s.blick; w = Math.atan2(Math.sin(w), Math.cos(w)); return Math.abs(w) < 1.05; }
 function abstandR(px, py, x, y, w, L, B) { const c = Math.cos(w), s = Math.sin(w), lx = (px - x) * c + (py - y) * s, ly = -(px - x) * s + (py - y) * c; return Math.hypot(Math.max(0, Math.abs(lx) - L / 2), Math.max(0, Math.abs(ly) - B / 2)); }
@@ -61,7 +61,7 @@ const MOD = () => ({ K3, G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lie
 const beiHaendler = ab => ({ x: HA.x + ab, y: HA.y, blick: Math.PI });
 function welt(o = {}) {
   const M = MOD(); if (o.ohne) M.AH = null;
-  const nur = ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen', 'autoklau', 'schaden', 'autohaendler'];
+  const nur = ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen', 'autoklau', 'schaden', 'autohaendler'].concat(o.dazu || []);
   const sp = Object.assign({ tempo: 0 }, o.ort || beiHaendler(10)), si = o.sichtbar || sicht;
   const T = GS.baue(M, JSON.parse(DSTR), { saat: o.saat ?? 41, start: (o.tag ?? 0) * TAG + (o.stunde ?? 14) * 3600, nur, messen: false, dichte: o.dichte ?? 0, leute: o.leute ?? 0, sichtbar: si, spieler: sp });
   T.si = si; T.ev = []; T.W.ereignisse.hoere(e => T.ev.push({ art: e.art, nr: e.nr, t: T.W.uhr.t, r: T.W.runde, x: e.x, y: e.y, d: e.daten || {} }));
@@ -96,9 +96,9 @@ if (will('H1')) {
   // Länge und Masse am gekauften Wagen
   geld(T, 300000, 's'); setze(T, beiHaendler(10));
   for (const a of ANGEBOT) { const r = T.AH.kaufe(a.modell); if (!r || !r.ok) { f.push(a.modell + ' nicht kaufbar (' + (r && r.grund) + ')'); continue; }
-    if (Math.abs(r.w.l - a.l) > 1e-9) f.push(a.modell + ': Länge ' + r.w.l + ' statt ' + a.l); if (r.w.modell !== a.modell) f.push(a.modell + ': Modell ' + r.w.modell); if (r.dm !== a.preis_dm) f.push(a.modell + ': ' + r.dm + ' DM statt ' + a.preis_dm); }
+    if (Math.abs(r.w.l - a.l) > 1e-9) f.push(a.modell + ': Länge ' + r.w.l + ' statt ' + a.l); if (Math.abs(r.w.b - a.b) > 1e-9) f.push(a.modell + ': Breite ' + r.w.b + ' statt ' + a.b); if (r.w.modell !== a.modell) f.push(a.modell + ': Modell ' + r.w.modell); if (r.dm !== a.preis_dm) f.push(a.modell + ': ' + r.dm + ' DM statt ' + a.preis_dm); }
   if (T.AH.kaufe('taxi').ok) f.push('Taxi kaufbar');
-  pruef(P_('H1'), !f.length, f.length ? f : t.concat(['Länge, Modell, Preis am Wagen']));
+  pruef(P_('H1'), !f.length, f.length ? f : t.concat(['Länge, Breite (Katalog), Modell, Preis am Wagen']));
 }
 
 // ================= H2 Kaufen =================
@@ -122,8 +122,12 @@ if (will('H2')) {
   nein({ dm: [[2000, 'w'], [100, 's']] }, null, 'zu_wenig', 'nur Schwarzgeld');
   nein({ modell: 'turbo_gt' }, null, 'zu_wenig', 'zu wenig sauber');
   nein({ modell: 'gibtsnicht' }, null, 'unbekannt', 'unbekanntes Modell');
+  nein({}, T => { T.Q.gewahrsam = { bis: Infinity }; }, 'gewahrsam', 'im Gewahrsam (frei() wie B6, Befund 7)');
+  nein({ dazu: ['wirtschaft', 'betriebe'] }, T => { const st = T.Be && T.Be.S && T.Be.S.get(HA.id); if (st) st.stand = 'pleite'; else f.push('Betriebe: Fall leer'); }, 'geschlossen', 'Händler pleite (Betriebe, Befund 10)');
   { const T = welt({ saat: 113, tag: 5, stunde: 12 }); T.W.schritt(); geld(T, 1000, 's'); setze(T, beiHaendler(10)); const r = T.AH.kaufe('rostlaube'); if (!r.ok) f.push('Samstag 12 Uhr: ' + r.grund); else t.push('Samstag 12 Uhr: offen'); }
   { const T = welt({ saat: 114 }); T.W.schritt(); geld(T, 900 * 13, 's'); setze(T, beiHaendler(10)); let n = 0; for (let i = 0; i < SOLL.max; i++) if (T.AH.kaufe('rostlaube').ok) n++; lauf(T, 0.2);
+    // einer davon ein Wrack in der Garage: zählt mit (K56)
+    { const e = T.AH.besitz[0]; T.auto = e.w; T.SC.stoss(26); T.auto = null; T.W.spieler.x += 500; lauf(T, 1); setze(T, beiHaendler(10)); if (!e.kaputt) f.push('voll: Fall leer (kein Wrack)'); }
     const r = T.AH.kaufe('rostlaube'); if (n !== SOLL.max) f.push('nur ' + n + ' von 12 gekauft'); else if (r.ok || r.grund !== 'voll') f.push('13. Wagen: ' + (r.ok ? 'gekauft' : r.grund)); else t.push('12 Wagen, der 13.: voll'); }
   pruef(P_('H2'), !f.length, f.length ? f : t);
 }
@@ -181,7 +185,8 @@ if (will('H5')) {
   const T = welt({ saat: 141 }); T.W.schritt(); geld(T, 9000, 's'); setze(T, beiHaendler(10)); const W = []; for (let i = 0; i < 5; i++) { const r = T.AH.kaufe('rostlaube'); if (r.ok) W.push(r.w); } lauf(T, 1);
   if (W.length !== 5) f.push('nur ' + W.length + ' gekauft');
   // vier fremde stehengelassene Wagen (B6) 100 m hinter dem Spieler (außer Sicht, näher als 250 m)
-  const sp = T.W.spieler; sp.blick = 0; const fremd = []; for (let i = 0; i < SOLL.b6_max; i++) { const w = { id: 'GX' + i, x: sp.x - 100, y: sp.y + 8 * i, a: Math.PI / 2, v: 0, l: 4.3, b: 1.7, farbe: 0, herkunft: 'park', t: 0, taten: [], merkmal: null, gesucht: false, anzeige_t: null, erkannt: -Infinity, nr: null, geist: null, ruhe: 0 }; T.AK.wagen.push(w); fremd.push(w); }
+  // Spieler 130 m östlich, Blick nach Osten: die eigenen Wagen (am Händler) und die fremden (100 m hinter ihm) sind außer Sicht (K27)
+  const sp = T.W.spieler; sp.x = HA.x + 130; sp.y = HA.y; sp.blick = 0; if (W.some(w => T.si(w, sp))) f.push('Fall: eigener Wagen im Blick'); const fremd = []; for (let i = 0; i < SOLL.b6_max; i++) { const w = { id: 'GX' + i, x: sp.x - 100, y: sp.y + 8 * i, a: Math.PI / 2, v: 0, l: 4.3, b: 1.7, farbe: 0, herkunft: 'park', t: 0, taten: [], merkmal: null, gesucht: false, anzeige_t: null, erkannt: -Infinity, nr: null, geist: null, ruhe: 0 }; T.AK.wagen.push(w); fremd.push(w); }
   lauf(T, 2); const fr = fremd.filter(w => T.AK.wagen.includes(w)).length, ei = W.filter(w => T.AK.wagen.includes(w)).length;
   if (fr !== SOLL.b6_max) f.push('B6 hält ' + fr + ' fremde statt ' + SOLL.b6_max + ' (eigene zählen mit)'); if (ei !== W.length) f.push('eigene in B6: ' + ei + ' von ' + W.length);
   { const w = { id: 'GX9', x: sp.x - 100, y: sp.y + 40, a: Math.PI / 2, v: 0, l: 4.3, b: 1.7, farbe: 0, herkunft: 'park', t: 0, taten: [], merkmal: null, gesucht: false, anzeige_t: null, erkannt: -Infinity, nr: null, geist: null, ruhe: 0 }; T.AK.wagen.push(w); lauf(T, 1);
@@ -199,22 +204,32 @@ if (will('H6')) {
   const f = [], t = [];
   const T = welt({ saat: 151 }); T.W.schritt(); geld(T, 2000, 's'); setze(T, beiHaendler(10)); const r = T.AH.kaufe('rostlaube'); lauf(T, 0.5);
   if (!r.ok) f.push('nicht gekauft'); else {
-    const w = r.w, e = T.AH.besitz[0]; T.auto = w; w.x += 300; w.y += 40; setze(T, { x: w.x, y: w.y }); lauf(T, 0.5); w.zustand = 70; T.auto = null; lauf(T, 1);
+    const w = r.w, e = T.AH.besitz[0];
+    // steht er schon am Händler, bleibt er beim Holen stehen (kein Sprung im Blick, Befund 9)
+    { const x0 = w.x, y0 = w.y, h0 = T.AH.hole(e.id); if (!h0.ok || Math.hypot(w.x - x0, w.y - y0) > 0.01) f.push('steht am Händler: Holen ' + (h0.ok ? 'versetzt ihn ' + Math.hypot(w.x - x0, w.y - y0).toFixed(1) + ' m' : h0.grund)); else t.push('steht am Händler: bleibt stehen'); }
+    w.tuning.bremsen = 2; T.auto = w; w.x += 300; w.y += 40; setze(T, { x: w.x, y: w.y }); lauf(T, 0.5); w.zustand = 70; T.auto = null; lauf(T, 1);
     const alt = { x: w.x, y: w.y }; setze(T, beiHaendler(10)); lauf(T, 0.5); const b0 = bar(T), r0 = T.W.runde;
     const h = T.AH.hole(e.id); lauf(T, 0.5);
     if (!h || !h.ok) f.push('Holen: ' + (h && h.grund)); else {
       if (h.dm !== 0 || bar(T).s !== b0.s) f.push('Holen kostet ' + h.dm + ' DM'); if (Math.hypot(w.x - alt.x, w.y - alt.y) < 1) f.push('Wagen steht noch am alten Ort');
       const q = platzVon(w); if (!q || Math.hypot(q.x - HA.x, q.y - HA.y) > SOLL.stell_m) f.push('nach dem Holen nicht auf einem Platz bis 60 m');
       if (T.AK.wagen.filter(x => x === w).length !== 1) f.push('Wagen ' + T.AK.wagen.filter(x => x === w).length + '-mal in B6'); if (T.AK.wagen.some(x => x !== w && Math.hypot(x.x - alt.x, x.y - alt.y) < 1)) f.push('am alten Ort steht noch ein Wagen');
-      if (w.zustand !== 70) f.push('Zustand nach dem Holen ' + w.zustand); if (!ev(T, 'auto_geholt', r0).length) f.push('kein Ereignis auto_geholt');
-      if (!f.length) t.push('300 m weg gelassen, geholt: am Stellplatz, 0 DM, Zustand 70 % bleibt'); }
+      if (w.zustand !== 70) f.push('Zustand nach dem Holen ' + w.zustand); if (w.tuning.bremsen !== 2) f.push('Tuning nach dem Holen weg (K58)'); if (!ev(T, 'auto_geholt', r0).length) f.push('kein Ereignis auto_geholt');
+      if (!f.length) t.push('300 m weg gelassen, geholt: am Stellplatz, 0 DM, Zustand 70 % und Tuning bleiben'); }
     T.auto = w; const h2 = T.AH.hole(e.id); if (h2.ok || h2.grund !== 'drin') f.push('drin: ' + (h2.ok ? 'geholt' : h2.grund)); else t.push('drin: nein'); T.auto = null;
     setze(T, beiHaendler(SOLL.kauf_m + 2)); const h3 = T.AH.hole(e.id); if (h3.ok || h3.grund !== 'zu_weit') f.push('42 m: ' + (h3.ok ? 'geholt' : h3.grund)); else t.push('42 m: zu_weit');
     setze(T, beiHaendler(10)); if (T.AH.hole('E999').ok) f.push('unbekannter Eintrag geholt');
+    T.Q.gewahrsam = { bis: Infinity }; { const hg = T.AH.hole(e.id); if (hg.ok || hg.grund !== 'gewahrsam') f.push('im Gewahrsam: ' + (hg.ok ? 'geholt' : hg.grund)); else t.push('im Gewahrsam: nein'); } T.Q.gewahrsam = null;
+    // anderswo im Blick: springt nicht (im_blick); außer Sicht: geholt
+    T.auto = w; w.x = HA.x + 120; w.y = HA.y; setze(T, { x: w.x, y: w.y }); lauf(T, 0.3); T.auto = null; setze(T, Object.assign(beiHaendler(10), { blick: 0 })); lauf(T, 0.3);
+    { const x0 = w.x, hb = T.AH.hole(e.id); if (!T.AK.imBlick(w)) f.push('im Blick: Fall leer'); else if (hb.ok || hb.grund !== 'im_blick') f.push('110 m im Blick: ' + (hb.ok ? 'geholt' : hb.grund)); else if (w.x !== x0) f.push('im Blick versetzt'); else t.push('anderswo im Blick: im_blick'); }
+    // kein freier Platz am Händler: kein_platz (K05)
+    setze(T, beiHaendler(10)); for (const p of NETZ.parken) if (Math.hypot(p.x - HA.x, p.y - HA.y) <= SOLL.stell_m + 1 && frei(T, p)) T.V.belegt.set(p.id, 'fest');
+    { const hk = T.AH.hole(e.id); if (hk.ok || hk.grund !== 'kein_platz') f.push('kein Platz frei: ' + (hk.ok ? 'geholt' : hk.grund)); else t.push('kein Platz frei: kein_platz'); }
   }
   // auf der Spur gelassen: dort ein stehender Wagen im Verkehr (B6) – nach dem Holen ist er dort fort (zweiter Fall: Geist)
   { const T3 = welt({ saat: 153 }); T3.W.schritt(); geld(T3, 2000, 's'); setze(T3, beiHaendler(10)); const r3 = T3.AH.kaufe('rostlaube'); lauf(T3, 0.3);
-    let sg = null, bd = Infinity; for (const s2 of T3.V.seg.values()) { if (s2.art !== 'spur' || s2.L.l < 40 || s2.autos.length) continue; const q = V3.lage(s2.L, 20), d = Math.hypot(q.x - HA.x, q.y - HA.y); if (d < bd) { bd = d; sg = s2; } }
+    let sg = null, bd = Infinity; for (const s2 of T3.V.seg.values()) { if (s2.art !== 'spur' || s2.L.l < 40 || s2.autos.length) continue; const q = V3.lage(s2.L, 20), d = Math.hypot(q.x - HA.x, q.y - HA.y); if (d >= 300 && d < bd) { bd = d; sg = s2; } }   // außer Sicht vom Händler
     if (!r3.ok || !sg) f.push('Geist: Fall leer'); else { const w = r3.w, q = V3.lage(sg.L, 20), q2 = V3.lage(sg.L, 20.5); T3.auto = w; w.x = q.x; w.y = q.y; w.a = Math.atan2(q2.y - q.y, q2.x - q.x); w.v = 0; setze(T3, { x: w.x, y: w.y }); lauf(T3, 0.3); T3.auto = null; T3.W.spieler.x += 3; lauf(T3, 2);
       const g = w.geist; if (!g) f.push('Geist: auf der Spur kein stehender Wagen im Verkehr'); else { setze(T3, beiHaendler(10)); const h = T3.AH.hole(T3.AH.besitz[0].id); lauf(T3, 0.3);
         if (!h.ok) f.push('Geist: Holen ' + h.grund); else if (T3.V.autos.includes(g) || w.geist) f.push('Geist: nach dem Holen steht er noch im Verkehr'); else t.push('auf der Spur gelassen (stehender Wagen im Verkehr), geholt: dort fort'); } } }
@@ -226,22 +241,30 @@ if (will('H6')) {
 // ================= H7 Wrack =================
 if (will('H7')) {
   const f = [], t = [];
-  const T = welt({ saat: 161 }); T.W.schritt(); geld(T, 2000, 's'); setze(T, beiHaendler(10)); const r = T.AH.kaufe('rostlaube'); lauf(T, 0.5);
-  if (!r.ok) f.push('nicht gekauft'); else {
-    const w = r.w, e = T.AH.besitz[0]; T.auto = w; T.SC.stoss(26); lauf(T, 0.2); T.auto = null; if ((w.zustand ?? 100) > 0) f.push('Fall leer: Wagen nicht kaputt (' + w.zustand + ')');
+  const sollDm = Math.round(900 * SOLL.reparatur / SOLL.auf_dm) * SOLL.auf_dm;
+  const T = welt({ saat: 161 }); T.W.schritt(); geld(T, 8000, 's'); setze(T, beiHaendler(10)); const r = T.AH.kaufe('rostlaube'); const r1 = T.AH.kaufe('kiste'); lauf(T, 0.5);
+  if (!r.ok || !r1.ok) f.push('nicht gekauft'); else {
+    const w = r.w, e = T.AH.besitz[0], w1 = r1.w; w.tuning.motor = 1;
+    // ein beschädigter (50 %) eigener Wagen außer Sicht bleibt (K19); der andere wird ein Wrack (0 %)
+    w1.zustand = 50; T.auto = w; T.SC.stoss(26); lauf(T, 0.2); T.auto = null; if ((w.zustand ?? 100) > 0) f.push('Fall leer: Wagen nicht kaputt (' + w.zustand + ')');
     const sp = T.W.spieler; sp.x = w.x + 10; sp.y = w.y; sp.blick = Math.PI; lauf(T, 5); if (!T.AK.wagen.includes(w)) f.push('Wrack im Blick fort'); else t.push('Wrack im Blick bleibt (5 s)');
-    const r0 = T.W.runde; sp.x += 400; lauf(T, 1);
-    if (T.AK.wagen.includes(w)) f.push('Wrack außer Sicht nach 1 s noch da'); else if (!e.kaputt) f.push('Eintrag nicht kaputt'); else if (!ev(T, 'auto_abgeschleppt', r0).length) f.push('kein Ereignis auto_abgeschleppt'); else t.push('außer Sicht abgeschleppt, in der Garage kaputt');
-    setze(T, beiHaendler(10)); geld(T, 5000, 'w'); const s0 = bar(T).s; const sollDm = Math.round(900 * SOLL.reparatur / SOLL.auf_dm) * SOLL.auf_dm;
-    { const b = bar(T); T.G.buche('sp:bar', 'kasse:' + HA.id, b.s, 'test', { wie: 'nur_sauber' }); }   // sauberes Geld weg: nur Schwarzgeld
-    const h0 = T.AH.hole(e.id); if (h0.ok || h0.grund !== 'zu_wenig') f.push('kaputt, nur Schwarzgeld: ' + (h0.ok ? 'geholt' : h0.grund)); else t.push('nur Schwarzgeld: zu_wenig');
-    geld(T, 1000, 's'); const b1 = bar(T), k1 = kasse(T, HA.id); const h = T.AH.hole(e.id); lauf(T, 0.3);
+    // nah, aber außer Sicht: 70 m weg, Rücken zum Wrack (K47)
+    const r0 = T.W.runde; sp.x = w.x + 70; sp.y = w.y; sp.blick = 0; lauf(T, 1);
+    if (T.AK.wagen.includes(w)) f.push('Wrack 70 m weg außer Sicht nach 1 s noch da'); else if (!e.kaputt) f.push('Eintrag nicht kaputt'); else if (!ev(T, 'auto_abgeschleppt', r0).length) f.push('kein Ereignis auto_abgeschleppt'); else t.push('70 m weg, außer Sicht: abgeschleppt, in der Garage kaputt');
+    sp.x += 400; lauf(T, 3); if (!T.AK.wagen.includes(w1) || T.AH.besitz[1].kaputt) f.push('beschädigter Wagen (50 %) außer Sicht fort'); else t.push('beschädigt (50 %) außer Sicht: bleibt');
+    // bezahlt wird mit Bargeld, Schwarzgeld zuerst (wie B7; W52 Fassung 2)
+    setze(T, beiHaendler(10)); { const b = bar(T); if (b.s) T.G.buche('sp:bar', 'kasse:' + HA.id, b.s, 'test', { wie: 'nur_sauber' }); } geld(T, sollDm - 10, 'w');
+    const h0 = T.AH.hole(e.id); if (h0.ok || h0.grund !== 'zu_wenig') f.push('kaputt, ' + (sollDm - 10) + ' DM: ' + (h0.ok ? 'geholt' : h0.grund)); else t.push((sollDm - 10) + ' DM: zu_wenig');
+    geld(T, 1000, 'w'); geld(T, 1000, 's'); const b1 = bar(T), k1 = kasse(T, HA.id); const h = T.AH.hole(e.id); lauf(T, 0.3);
     if (!h.ok) f.push('kaputt holen: ' + h.grund); else {
-      if (h.dm !== sollDm) f.push('Reparatur ' + h.dm + ' DM statt ' + sollDm); if (b1.s - bar(T).s !== pf(sollDm) || bar(T).w !== b1.w) f.push('bezahlt ' + (b1.s - bar(T).s) / 100 + ' DM sauber'); if (kasse(T, HA.id) - k1 !== pf(sollDm)) f.push('Kasse +' + (kasse(T, HA.id) - k1) / 100);
-      const w2 = e.w; if (!w2 || !T.AK.wagen.includes(w2)) f.push('nach dem Holen kein Wagen'); else { if ((w2.zustand ?? 100) !== 100 || w2.kaputt) f.push('nach dem Holen ' + w2.zustand + ' %'); if (e.kaputt) f.push('Eintrag noch kaputt'); const q = platzVon(w2); if (!q) f.push('nicht auf einem Platz'); }
-      if (!f.length) t.push('repariert und geholt: ' + sollDm + ' DM (15 % von 900, auf 10 DM), 100 %'); }
-    void s0;
+      if (h.dm !== sollDm) f.push('Reparatur ' + h.dm + ' DM statt ' + sollDm); if (b1.w - bar(T).w !== pf(sollDm) || bar(T).s !== b1.s) f.push('bezahlt ' + (b1.w - bar(T).w) / 100 + ' DM schwarz, ' + (b1.s - bar(T).s) / 100 + ' sauber (soll schwarz zuerst)'); if (kasse(T, HA.id) - k1 !== pf(sollDm)) f.push('Kasse +' + (kasse(T, HA.id) - k1) / 100);
+      const w2 = e.w; if (!w2 || !T.AK.wagen.includes(w2)) f.push('nach dem Holen kein Wagen'); else { if ((w2.zustand ?? 100) !== 100 || w2.kaputt) f.push('nach dem Holen ' + w2.zustand + ' %'); if (e.kaputt) f.push('Eintrag noch kaputt'); const q = platzVon(w2); if (!q) f.push('nicht auf einem Platz'); if ((w2.tuning || {}).motor !== 1) f.push('Tuning nach der Reparatur weg (K60)'); }
+      if (!f.length) t.push('repariert und geholt: ' + sollDm + ' DM (15 % von 900, auf 10 DM), Schwarzgeld zuerst, 100 %, Tuning bleibt'); }
   }
+  // Wrack, das noch beim Händler im Blick steht: Holen repariert es für 15 % (Befund 8)
+  { const T3 = welt({ saat: 163 }); T3.W.schritt(); geld(T3, 2000, 's'); setze(T3, beiHaendler(10)); const r3 = T3.AH.kaufe('rostlaube'); lauf(T3, 0.3);
+    if (!r3.ok) f.push('Wrack im Blick: Fall leer'); else { const w = r3.w; T3.auto = w; T3.SC.stoss(26); T3.auto = null; setze(T3, beiHaendler(10)); lauf(T3, 1); const im = T3.AK.imBlick(w), h = T3.AH.hole(T3.AH.besitz[0].id);
+      if (!im) f.push('Wrack im Blick: Fall leer (nicht im Blick)'); else if (!h.ok || h.dm !== sollDm || (w.zustand ?? 100) !== 100) f.push('Wrack im Blick holen: ' + (h.ok ? h.dm + ' DM, ' + w.zustand + ' %' : h.grund)); else t.push('Wrack im Blick am Händler: ' + sollDm + ' DM, repariert'); } }
   { const T2 = welt({ saat: 162 }); T2.W.schritt(); geld(T2, 200000, 's'); setze(T2, beiHaendler(10)); const r2 = T2.AH.kaufe('turbo_gt'); if (r2.ok) { const e = T2.AH.besitz[0]; T2.auto = r2.w; T2.SC.stoss(40); T2.auto = null; T2.W.spieler.x += 500; lauf(T2, 1); setze(T2, beiHaendler(10));
       const h = T2.AH.hole(e.id), soll = Math.round(125000 * SOLL.reparatur / SOLL.auf_dm) * SOLL.auf_dm; if (!h.ok || h.dm !== soll) f.push('Turbo GT kaputt: ' + (h.ok ? h.dm : h.grund) + ' statt ' + soll); else t.push('Turbo GT: ' + soll + ' DM'); } else f.push('Turbo GT nicht gekauft'); }
   pruef(P_('H7'), !f.length, f.length ? f : t);
@@ -285,12 +308,21 @@ if (will('H9')) {
     // Panzer: Schaden und Masse
     const m0 = ANGEBOT.find(a => a.modell === 'rostlaube').m;
     const sch = () => { const z0 = w.zustand ?? 100; w.zustand = 100; T.SC.stoss(10); const d = 100 - w.zustand; w.zustand = z0; return d; };
-    const d1 = sch(), m1 = T.SC.m_von(w); const x2 = T.AH.tune('panzer'); const d2 = sch(), m2 = T.SC.m_von(w); const x3 = T.AH.tune('panzer');
+    // Wagen gegen Wagen (1 300 kg): die Masse wirkt zusätzlich im Faktor 2·m_anderer/(m_eigen + m_anderer) (K64)
+    const gegen = () => { const z0 = w.zustand ?? 100; w.zustand = 100; T.SC.treffe(w, 10, true, 1300); const d = 100 - w.zustand; w.zustand = z0; return d; };
+    const d1 = sch(), m1 = T.SC.m_von(w), g1 = gegen(); const x2 = T.AH.tune('panzer'); const d2 = sch(), m2 = T.SC.m_von(w), g2 = gegen(); const x3 = T.AH.tune('panzer');
     const ds = SOLL.k * 100; if (!x2.ok) f.push('Panzer 2: ' + x2.grund); if (x3.ok || x3.grund !== 'voll') f.push('Panzer 3: ' + (x3.ok ? 'getunt' : x3.grund));
-    if (!nah(d1, ds * (1 - S.panzer_schaden)) || !nah(d2, ds * (1 - 2 * S.panzer_schaden))) f.push('Schaden mit Panzer ' + d1.toFixed(2) + ' / ' + d2.toFixed(2) + ' statt ' + (ds * 0.78).toFixed(2) + ' / ' + (ds * 0.56).toFixed(2)); else t.push('Panzer: Schaden ' + d1.toFixed(2) + ' / ' + d2.toFixed(2) + ' (ohne ' + ds.toFixed(1) + ')');
+    const pz1 = 1 - S.panzer_schaden, pz2 = (1 - 2 * S.panzer_schaden) / (1 + S.panzer_haltbar);
+    if (!nah(d1, ds * pz1) || !nah(d2, ds * pz2)) f.push('Schaden mit Panzer (Wand) ' + d1.toFixed(3) + ' / ' + d2.toFixed(3) + ' statt ' + (ds * pz1).toFixed(3) + ' / ' + (ds * pz2).toFixed(3)); else t.push('Panzer an der Wand: Schaden ' + d1.toFixed(2) + ' / ' + d2.toFixed(2) + ' (ohne ' + ds.toFixed(1) + ')');
+    const gs = (m, pz) => ds * 2 * 1300 / (m + 1300) * pz;
+    if (!nah(g1, gs(m0 * (1 + S.panzer_masse), pz1)) || !nah(g2, gs(m0 * (1 + 2 * S.panzer_masse), pz2))) f.push('Panzer gegen 1 300 kg: ' + g1.toFixed(3) + ' / ' + g2.toFixed(3) + ' statt ' + gs(m0 * 1.12, pz1).toFixed(3) + ' / ' + gs(m0 * 1.24, pz2).toFixed(3)); else t.push('gegen 1 300 kg: ' + g1.toFixed(2) + ' / ' + g2.toFixed(2));
     if (!nah(m1, m0 * (1 + S.panzer_masse)) || !nah(m2, m0 * (1 + 2 * S.panzer_masse))) f.push('Masse mit Panzer ' + m1 + ' / ' + m2 + ' statt ' + m0 * 1.12 + ' / ' + m0 * 1.24); else t.push('Masse ' + m1.toFixed(0) + ' / ' + m2.toFixed(0) + ' kg');
-    // fremder Wagen: ohne Tuning, ohne Wirkung
-    const fw = neuesAuto('F1'); T.auto = fw; beiTuner(T, fw, 10); const xf = T.AH.tune('motor'); if (xf.ok || xf.grund !== 'nicht_eigen') f.push('fremder Wagen: ' + (xf.ok ? 'getunt' : xf.grund)); fw.zustand = 100; T.SC.stoss(10); if (!nah(100 - fw.zustand, ds)) f.push('fremder Wagen: Schaden ' + (100 - fw.zustand));
+    // fremder Wagen (geklaut oder Probe): ungetunt voller Schaden; tunen geht auch hier, die Teile bleiben an diesem Wagen (wie im alten Spiel, W53 Fassung 2)
+    const fw = neuesAuto('F1'); T.auto = fw; beiTuner(T, fw, 10); fw.zustand = 100; T.SC.stoss(10); if (!nah(100 - fw.zustand, ds)) f.push('fremder Wagen: Schaden ' + (100 - fw.zustand));
+    const xf = T.AH.tune('panzer'); if (!xf.ok) f.push('fremder Wagen: ' + xf.grund); else { fw.zustand = 100; T.SC.stoss(10); if (!nah(100 - fw.zustand, ds * pz1)) f.push('fremder Wagen mit Panzer: ' + (100 - fw.zustand)); else t.push('fremder Wagen: tunbar, Panzer wirkt'); }
+    // Nitro ab Werk (Turbo GT, erfahrungen.md 3): schon da, der Tuner baut keins ein
+    { T.auto = null; setze(T, beiHaendler(10)); geld(T, 130000, 's'); const rt = T.AH.kaufe('turbo_gt'); if (!rt.ok) f.push('Turbo GT: ' + rt.grund); else { const wt = rt.w; T.auto = wt; beiTuner(T, wt, 10); const xn = T.AH.tune('nitro');
+      if (!(wt.fahrwerte && wt.fahrwerte.nitro) || xn.ok || xn.grund !== 'voll') f.push('Turbo GT: Nitro ab Werk ' + !!(wt.fahrwerte && wt.fahrwerte.nitro) + ', Tuner ' + (xn.ok ? 'baut ein' : xn.grund)); else t.push('Turbo GT: Nitro ab Werk, Tuner: voll'); } }
     // Bedingungen
     T.auto = w; beiTuner(T, w, 10);
     const nein = (fn, soll, text) => { fn(); const b0 = bar(T); const x = T.AH.tune('bremsen'); if (x.ok || x.grund !== soll) f.push(text + ': ' + (x.ok ? 'getunt' : x.grund) + ' statt ' + soll); else if (bar(T).s !== b0.s || bar(T).w !== b0.w) f.push(text + ': Geld weg'); else t.push(text + ': ' + soll); };
@@ -314,7 +346,10 @@ if (will('H10')) {
   const a = s({}), b = s({}), c = s({ ohne: true }); if (a !== b) f.push('zwei Läufe ungleich'); if (a !== c) f.push('mit Kern ' + a + ', ohne ' + c); else t.push('ohne eigenen Wagen: ' + a + ' = ohne Kern');
   const s2 = () => { const T = welt({ saat: 192, leute: 1, dichte: 1 }); T.W.schritt(); geld(T, 2000, 's'); const r = T.AH.kaufe('rostlaube'); lauf(T, 10); return [T.W.pruefsumme(), r.ok, T]; };
   const x = s2(), y = s2(); if (x[0] !== y[0]) f.push('mit Kauf: zwei Läufe ungleich'); if (!x[1]) f.push('Fall leer: kein Kauf');
-  { const T = x[2], e = T.AH.besitz[0], p0 = T.W.pruefsumme(); if (e) { e.kaputt = !e.kaputt; const p1 = T.W.pruefsumme(); e.kaputt = !e.kaputt; if (p1 === p0) f.push('Besitz nicht in der Prüfsumme'); else t.push('mit Kauf gleich, Besitz in der Prüfsumme'); } }
+  { const T = x[2], e = T.AH.besitz[0], p0 = T.W.pruefsumme(); if (e) { e.kaputt = !e.kaputt; const p1 = T.W.pruefsumme(); e.kaputt = !e.kaputt; if (p1 === p0) f.push('Besitz nicht in der Prüfsumme'); else t.push('mit Kauf gleich, Besitz in der Prüfsumme');
+      // Lage, Zustand und Tuning je einzeln (K01–K03)
+      const w = e.w, je = (n, fn, zu) => { fn(); const p = T.W.pruefsumme(); zu(); if (p === p0) f.push(n + ' nicht in der Prüfsumme'); };
+      je('Lage', () => { w.x += 1; }, () => { w.x -= 1; }); je('Zustand', () => { w.zustand = 50; }, () => { delete w.zustand; }); je('Tuning', () => { w.tuning.reifen = 1; }, () => { delete w.tuning.reifen; }); } }
   pruef(P_('H10'), !f.length, f.length ? f : t);
 }
 
