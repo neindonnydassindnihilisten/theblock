@@ -1,13 +1,14 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T17:14:12+01:00",
+ "herzschlag": "2026-11-29T17:34:52+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C8: Kern und Prüfung 6/6; Prüfungen von NPC I, Polizei I/II und Vergleichsstände der übrigen Prüfungen als Nächstes",
+ "paket": "C8: zweiter Prüfer zurück (21 Befunde, 19 Varianten grün) – Fassung 2 als Nächstes; C6 ebenfalls zu schließen (Kurzstand)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
-  "C2 Nahkampf"
+  "C2 Nahkampf",
+  "C5 Crews und Reviere"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "C5-Nachprüfung (seit 16:57, 37 von 69, Ende etwa 17:35); Prüfungen der geänderten Kerne laufen (Kampfreaktion, Szenen, Heist, Inventar; danach Polizei I/II nach tieferem Klon); Ausgangswert Ladetest C8"
+ "jetzt": "seit 17:34: Probe-Spieldatei mit C8 bauen (rund 3 min), Prüfungen Polizei I/II und Kampfreaktion neu; danach C8 Fassung 2 nach dem zweiten Prüfer (Ende etwa 18:30)"
 }
