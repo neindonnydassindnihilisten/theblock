@@ -1,13 +1,13 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T16:47:10+01:00",
+ "herzschlag": "2026-11-29T16:48:28+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "Änderung 29.11., 16:3x: C7a vorläufig, C5/C6 abschließen, dann C8 Inventar und Ausrüstung",
+ "paket": "C5/C6 abschließen (Nachläufe), danach C8 Inventar und Ausrüstung; C7 ruht",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "C5-Nachlauf der 29 grünen Gegenproben (seit 16:41, 20 von 29); danach C6-Nachlauf der 15 grünen; Ende etwa 17:15"
+ "jetzt": "C5-Nachlauf der 29 grünen Gegenproben (seit 16:41, 22 von 29); danach C6-Nachlauf der 15 grünen; Ende etwa 17:15"
 }

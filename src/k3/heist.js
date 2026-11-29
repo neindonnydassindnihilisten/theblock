@@ -1,3 +1,4 @@
+// VORLÄUFIG – ruht (Projektinhaber 29.11.2026, 16:3x: Heists erst nach Banken, Karte, Innenräumen und Ausrüstung); nicht in der Probe, Gegenproben nicht gelaufen (bauzettel-heist-juwelier-ab.md, Abschnitt 7).
 // THE BLOCK – Heist I: Juwelier für Karte 3 (Ausbau-Lauf C 4, 29.11.2026, Auftrag 2026-11-29-1600-ausbau-c; Bauzettel docs/plan/bauzettel-heist-juwelier-ab.md, Paket C7a).
 // Nach erfahrungen.md 12: „Werkzeug holen, 4 Vitrinen einschlagen, bevor die Bullen kommen, Schmuck zum Hehler“; danach ist der Ort eine Weile „zu heiß“. Maßstab des Projektinhabers:
 // „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (docs/plan/wahlen-c.md).

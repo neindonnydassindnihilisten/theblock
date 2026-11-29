@@ -1,5 +1,7 @@
 # Bauzettel Heist I: Juwelier (Ausbau-Lauf C 4, 29.11.2026) – Paket C7a, Fassung 1
 
+> **VORLÄUFIG – ruht** (Projektinhaber 29.11.2026, 16:3x: „Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind. Bau C7 nicht weiter (kein Transporter, keine Bank).“). Stand beim Anhalten (Lauf 6, 29.11.): Kern `src/k3/heist.js` und Prüfung `test/k3-heist.cjs` 5 von 5; die 97 Gegenproben-Zeilen sind **nicht gelaufen** (der Lauf von Lauf 4 lag in dessen Rechner und ist verloren), kein zweiter Prüfer, **nicht in der Probe-Spieldatei** (Lauf 4 kam nicht mehr dazu; bleibt draußen). Was ein späterer Heist-Bau davon nimmt und was neu muss: Abschnitt 7 unten und `kurzstand-c.md`.
+
 Auftrag 2026-11-29-1600-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Unterwelt: … Heists“; Paket „C7 Heists (Juwelier, Geldtransporter, Bank)“). Das Paket ist zu groß für einen Lauf und wird geteilt (Plan Abschnitt 2: „Ein zu großes Paket darf der Lauf teilen (a, b, c)“): **C7a Juwelier**, C7b Geldtransporter, C7c Bank. Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
 ## 1. Was gebaut wird
@@ -65,3 +67,20 @@ Sollwerte in `SOLL` (F66), Gegenproben in `test/k3-heist-mutationen.cjs`; Welt w
 | Öffnungszeiten von L119 und L145 | `wirtschaft.json`: beide werktags 420–1110, samstags 420–840, sonntags zu; `waffen-daten.json` führt L145 als Händler | ja |
 | Kassenüberfall gibt es schon | `betriebe.js` `ueberfall` (8 m, 7 s, Kasse, `ueberfall_laden` mit Quelle `betriebe`) | ja – bleibt; der Heist ist ein eigener Ablauf |
 | Geld von außerhalb als schwarzes Bargeld | `geld.js` QUELLEN `auswaerts`, Sorte `w` | ja |
+
+## 7. Vorläufig: was ein späterer Heist-Bau weiterverwenden kann und was neu muss (Lauf 6, 29.11.2026)
+**Weiterverwenden** (geprüft 5 von 5, Gegenproben offen):
+- Alarm als die bekannte Tat `ueberfall_laden` (NPC I, NPC II und Polizei I reagieren schon) statt eigener Polizei – gilt für jeden lauten Heist.
+- Verlust der Beute bei `festnahme` und `spieler_tot`; Beute als eigener Stand, nicht als Geld; Verkauf nur beim Hehler (40 %, schwarz über `geld.js`, Quelle `auswaerts`) zu dessen Öffnungszeit.
+- Zeitregel „zu heiß“ je Ort (drei Spieltage), Abbruch über Abstand (15 m), Öffnungszeiten aus der Wirtschaft, Sperren aus Leben und `im_auto()`.
+- Prüfung zuerst mit Sollwerten in eigener Tabelle; die 97 Gegenproben-Zeilen als Vorlage (vor dem Weiterbau einmal voll laufen lassen).
+
+**Neu muss** (nach Wunsch des Projektinhabers vom 29.11., 16:3x):
+- Vorbereitung als kleine Missionen (Ablauf in Schritten, je mit eigenem Ziel und Ende) statt „sofort vor der Tür“.
+- Auskundschaften (Ort ansehen, Wachen, Kameras, Öffnungszeit, Fluchtweg – Wissen als Stand).
+- Ausrüstung kaufen oder klauen: kommt aus C8 Inventar und Ausrüstung (Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil); der Heist fragt dann das Inventar statt „Schlagwaffe in der Hand“.
+- Leise oder laut: leise ohne sofortigen Alarm (Zeit, Werkzeug, gesehen werden), laut mit Alarm wie heute.
+- Fluchtauto (Fahrzeug bereitstellen, Fahrer, Fahndung beim Wegfahren) – braucht Spur B und die Fahrzeuge.
+- Tresor (Bohrmaschine, Zeit, Lärm), Innenräume und Wachleute – brauchen Karte, Innenräume und Banken (Spur D).
+- Große Beute macht langsamer (Gewicht im Inventar, C8).
+
