@@ -1,0 +1,8 @@
+k3-verkehr-b1-welt rc=0 dauer=58s: B1 WELT: ok
+k3-wagentypen-welt rc=0 dauer=42s: B2 WELT: ok
+k3-dynamik-welt rc=0 dauer=46s: B3 WELT: ok
+k3-verkehrsleute-welt rc=0 dauer=37s: B4 WELT: ok
+k3-polizeiwagen-welt rc=0 dauer=33s: B5 WELT: ok
+k3-autoklau-welt rc=0 dauer=23s: B6 WELT: ok
+k3-schaden-welt rc=0 dauer=21s: B7 WELT: ok
+k3-autohaendler-welt rc=0 dauer=21s: B8 WELT: ok

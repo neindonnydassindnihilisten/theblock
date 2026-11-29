@@ -7,3 +7,5 @@ autohaendler rc=0 dauer=33s ERGEBNIS: 12 von 12 Prüfungen
 rennen rc=0 dauer=40s ERGEBNIS: 12 von 12 Prüfungen
 polizeiwagen rc=0 dauer=78s ERGEBNIS: 15 von 15 Prüfungen
 nebenspur rc=1 dauer=161s ERGEBNIS: 13 von 14 Prüfungen
+verkehr-b1 rc=1 dauer=542s ERGEBNIS: 14 von 15 Prüfungen
+ENDE
