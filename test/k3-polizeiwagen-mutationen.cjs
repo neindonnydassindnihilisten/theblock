@@ -4,11 +4,11 @@ module.exports = [
   // Haken an Polizei I
   ['M01 Einheit liest ihre Lage nicht vom Wagen', 'polizeiwagen.js', 'const k = this.V.koerper(W.a); return { x: k.x, y: k.y, r: u.r, d: u.d }; }', 'return this.lage0(u); }', 'P2'],
   ['M02 Einheit fährt auch mit Wagen fern weiter', 'polizeiwagen.js', '      this.lenke(u, W2);\n', '      return this.fahre0(u, dt);\n', 'P2,P5'],
-  ['M03 neues Ziel der Einheit nicht übernommen', 'polizeiwagen.js', 'lenke(u, W) { if (', 'lenke(u, W) { if (false && ', 'P5,P10,P11'],
+  ['M03 neues Ziel der Einheit nicht übernommen', 'polizeiwagen.js', 'lenke(u, W) { if (u.weg !== W.wegRef || u.zr !== W.zr || u.zd !== W.zd)', 'lenke(u, W) { if (false)', 'P5,P10,P11'],
   // Weg
   ['M04 Bogen, auf dem der Wagen schon ist, nicht festgehalten', 'polizeiwagen.js', 'const fb = fest ?? (', 'const fb = fest ?? null; void (', 'P5'],
   ['M05 Einheit rückt nicht in die nächste Richtung ihres Wegs', 'polizeiwagen.js', 'if (u.weg.length && u.weg[0] === sg.r) u.weg.shift();', '', 'P5'],
-  ['M06 Abweichung vom Weg nicht neu geplant', 'polizeiwagen.js', 'else if (!(W.plan.length === 0 && sg.r === W.zr)) {', 'else if (false) {', 'P5'],
+  // M06 gestrichen (Fassung 2): die Nachplanung beim Eintritt in eine unerwartete Richtung war gleichwertig zur Übernahme des festen Bogens (M60) – Code zurückgenommen (LB14)
   ['M07 Ankunft nie erkannt', 'polizeiwagen.js', 'if (u.d >= W.zd - 0.5) W.da = true;', '', 'P5,P11'],
   ['M08 Ankunft schon 20 m vor dem Ziel', 'polizeiwagen.js', 'if (u.d >= W.zd - 0.5) W.da = true;', 'if (u.d >= W.zd - 20) W.da = true;', 'P5,P11'],
   // Lage
@@ -18,7 +18,7 @@ module.exports = [
   // M11 gestrichen (Fassung 2): fern ohne die Lage des Wagens ist gleichwertig – sync() schreibt r/d der Einheit in jeder Runde (gemessen: grün in Fassung 1)
   ['M12 fern ohne neuen Weg', 'polizeiwagen.js', 'if (u.zr !== null && u.zr !== undefined) { if (this.P.plane(u, u.zr, u.zd, u.modus) === null) {', 'if (false) { if (this.P.plane(u, u.zr, u.zd, u.modus) === null) {', 'P6,P14'],
   // Fassung 2: M13 so, dass er wirkt (Fassung 1 entfernte nur einen von drei Wegen, auf denen der Kern den entfernten Wagen bemerkt)
-  ['M13 entfernter Wagen nicht bemerkt', 'polizeiwagen.js', 'return W && W.u === u && !W.a.fort ? W : null; }', 'return W && W.u === u ? W : null; }', 'P2,P6'],
+  ['M13 entfernter Wagen nicht bemerkt (alle drei Stellen)', 'polizeiwagen.js', ['return W && W.u === u && !W.a.fort ? W : null; }', '      if (W && W.u === u && W.a.fort) this.fern(W);\n', 'if (a.fort || !V.autos.includes(a)) { this.fern(W); continue; }'], ['return W && W.u === u ? W : null; }', '', ''], 'P2,P6'],
   ['M14 fort auch mitten im Knoten', 'polizeiwagen.js', "if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a) && !(", 'if (ab(a) > R.weg_m && !this.imBlick(a) && !(', 'P6'],
   ['M15 fort auch im Blick', 'polizeiwagen.js', "if (sg.art === 'spur' && ab(a) > R.weg_m && !this.imBlick(a) && !(", "if (sg.art === 'spur' && ab(a) > 80 && !(", 'P7'],
   // nah
@@ -66,11 +66,13 @@ module.exports = [
   ['M51 Ende der Fahndung beendet den Unfall-Einsatz', 'polizeiwagen.js', "if (u.zustand === 'streife' && P.z.enden !== this.enden", "if (false && P.z.enden !== this.enden", 'P11'],
   ['M52 Unfall ohne Ausrücken', 'polizeiwagen.js', 'u.ab = t + P.R.ausruecken_s;', 'u.ab = t;', 'P11'],
   ['M53 Zugriff zählt auch ohne Wagen als Ankunft', 'polizeiwagen.js', "u.zustand === 'zugriff' && this.hat(u))", "u.zustand === 'zugriff')", 'P12'],
-  ['M54 Tempo nach dem Einsatz nicht begrenzt', 'polizeiwagen.js', 'if (a.v > g) a.v = Math.max(g, a.v - R.brems_max * dt);', '', 'P3'],
+  // M54 gestrichen: die Tempo-Klammer nach dem Einsatz war gleichwertig zum IDM (bremst in unter 2 s auf die Grenze) – Klammer zurückgenommen (LB14)
   ['M55 Bogen aus einer anderen Spur gewählt', 'polizeiwagen.js', 'const b = k.find(x => x.von[1] === ln) || k[0];', 'const b = k[k.length - 1];', 'P5'],
   ['M56 Kern nimmt den Wagen nie selbst weg', 'polizeiwagen.js', "if (sg.art === 'spur' && ab(a) > R.weg_m", "if (false && ab(a) > R.weg_m", 'P7'],
   ['M57 Wagen bis 300 statt 245 m', 'polizeiwagen.js', 'erz_m: 245,', 'erz_m: 300,', 'P1'],
   ['M58 Unfall-Streife bekommt keinen Wagen', 'polizeiwagen.js', 'if (this.hat(u) || u.r === null', "if (this.hat(u) || u.zustand === 'unfall' || u.r === null", 'P11'],
   ['M59 Streife 8,5 statt 8 m/s', 'polizeiwagen.js', 'a.vmax = ein ? P.R.v_einsatz_max : P.R.v_streife; a.steht = 0;', 'a.vmax = ein ? P.R.v_einsatz_max : P.R.v_streife + 0.5; a.steht = 0;', 'P3'],
+  ['M60 Bogen, den der Verkehr gewählt hat, nicht übernommen', 'polizeiwagen.js', "if (fest !== null && fest !== W.curB && W.zr !== null", "if (false && fest !== W.curB && W.zr !== null", 'P5'],
+  ['M61 Umplanen des Verkehrs vor der Freigabe nicht übernommen', 'polizeiwagen.js', "else if (sg.art === 'spur' && W.zr !== null && W.zr !== undefined && !W.da && (a.frei === null", "else if (false && W.zr !== null && W.zr !== undefined && !W.da && (a.frei === null", 'P5'],
   ['M43 Gesamtwelt ohne Polizeiwagen', 'gesamt.js', "if (V && T.P && hat('polizeiwagen') && M.PW) {", 'if (false) {', 'P1,P2,P4,P11']
 ];

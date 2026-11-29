@@ -80,7 +80,7 @@ module.exports = [
   // B5 (Lauf 7): Einsatzwagen an der Linie neben dem, der ihm Platz macht
   ['G01 Freiraum: wer Platz macht, sperrt den Einsatzwagen doch', 'verkehr.js', 'machtPlatz(a, x, seg) { return !!(', 'machtPlatz(a, x, seg) { return false && !!(', 'D14'],
   ['G02 Platz endet, sobald die Nase die Spur verlässt', 'verkehr.js', 'this.heckAuf(e, c.platz.seg) > c.d + EZ.vorbei_m', 'e.seg !== c.platz.seg || e.d - e.l > c.d + EZ.vorbei_m', 'D14'],
-  ['G03 links nur neben Wagen auf der Spur der Nase', 'verkehr.js', ': c.d > this.heckAuf(e, c.seg) - 2));', ': false));', 'D14'],
+  // G03 gestrichen (Lauf 7): „links auch neben Wagen hinter der Spur der Nase“ war nicht nötig – die Gegenprobe blieb grün, die Regel ist zurückgenommen (LB14)
   ['G04 Heck des Einsatzwagens nicht versetzt', 'verkehr.js', '(a.d >= a.l || a.links)', '(a.d >= a.l)', 'D14'],
   ['G08 Einsatzwagen neben dem Ersten fragt nicht', 'verkehr.js', 'if (e && e.seg === seg.id && e.d >= a.d - a.l && this.machtPlatz(e, a, seg)) a = e;', '', 'D14'],
   ['G05 Einsatzwagen bei Rot ungebremst in den Knoten', 'verkehr.js', 'if (a.einsatz) { if (seg.art', 'if (false) { if (seg.art', 'D15'],

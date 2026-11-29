@@ -203,11 +203,14 @@
         if (sg.art === 'spur' && sg.r !== W.cur) {
           W.cur = sg.r;
           if (u.weg.length && u.weg[0] === sg.r) u.weg.shift();          // die Einheit ist in der nächsten Richtung ihres Wegs (an Ort und Stelle, die Liste bleibt dieselbe)
-          if (W.zr !== null && W.zr !== undefined && !W.da) {
-            if (W.plan.length && W.plan[0] === sg.r) W.plan.shift();
-            else if (!(W.plan.length === 0 && sg.r === W.zr)) { this.sync(W); this.z.umgeplant++; if (P.plane(u, W.zr, W.zd, u.modus) === null) { this.z.ohne_plan++; u.zr = u.r; u.zd = u.d; u.weg = []; } this.plane_wagen(u, W, null); }
-          }
+          // (jede neue Richtung erreicht der Wagen über einen Bogen, den die Einheit schon übernommen hat – siehe unten „fest“; Fassung 2: die Nachplanung hier war gleichwertig, LB14)
+          if (W.zr !== null && W.zr !== undefined && !W.da && W.plan.length && W.plan[0] === sg.r) W.plan.shift();
         }
+        // im Bogen, der nicht in die nächste Richtung der Einheit führt (der Verkehr hat mit der Freigabe umgeplant): die Einheit plant ab seinem Ende (Fassung 2, Prüfung P5 Szene)
+        // (der Bogen, auf dem der Wagen ist oder für den er die Freigabe hat)
+        { const fest = sg.art === 'bogen' ? sg.b.id : (a.frei !== null && a.frei !== undefined ? a.frei : null);
+          if (fest !== null && fest !== W.curB && W.zr !== null && W.zr !== undefined && !W.da && V.N.boegen[fest].nach[0] !== (u.weg.length ? u.weg[0] : W.zr)) { this.z.umgeplant++; this.plane_wagen(u, W, fest); }
+          W.curB = fest; }
         // der Verkehr hat den nächsten Bogen geändert (keine passende Spur mehr erreichbar): die Einheit folgt ihm
         if (sg.art === 'bogen' && W.erst === sg.b.id) W.erst = a.weg.length ? a.weg[0] : null;
         else if (sg.art === 'spur' && W.zr !== null && W.zr !== undefined && !W.da && (a.frei === null || a.frei === undefined) && a.weg.length && W.erst !== null && a.weg[0] !== W.erst && W.plan.length && V.N.boegen[a.weg[0]].von[0] === sg.r) { this.sync(W); this.z.umgeplant++; this.plane_wagen(u, W, a.weg[0]); }
@@ -222,7 +225,6 @@
         W.ohne = u.zr === null || u.zr === undefined ? W.ohne + 1 : 0;
         const ein = this.einsatzFahrt(u, t); a.einsatz = ein; a.blaulicht = ein || u.zustand === 'unfall' || u.zustand === 'zugriff' || (u.art !== 'streife' && u.zustand === 'steht');
         a.wunsch = ein ? P.R.v_einsatz_mal : 1; a.vmax = ein ? P.R.v_einsatz_max : P.R.v_streife; a.steht = 0;
-        { const g = sg.art === 'spur' ? Math.min(a.vmax, sg.v0 * a.wunsch) : a.vmax; if (a.v > g) a.v = Math.max(g, a.v - R.brems_max * dt); }   // Befund 3.4: nie länger schneller als die Einheit
         const k = V.koerper(a); W.odo += Math.hypot(k.x - W.k.x, k.y - W.k.y); W.k = k;
         let rest = null;
         // jetzt stehen: Tempo fällt gleichmäßig mit brems (Bremsweg v² / (2 · brems)); als Rest ausgedrückt, den das Grenztempo dieses Tempos hat

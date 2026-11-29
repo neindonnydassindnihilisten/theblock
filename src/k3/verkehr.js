@@ -395,8 +395,7 @@
             c.platz.k = vorbei ? c.platz.k - dt / EZ.gleiten_s : Math.min(1, c.platz.k + dt / EZ.gleiten_s); if (c.platz.k <= 0 || c.seg !== c.platz.seg) c.platz = null; } }
         // die Reihenfolge auf der Spur des Einsatzwagens folgt der Lage (er fährt an Stehenden vorbei – wie B3a)
         for (const e of this.autos) if (e.einsatz) { const sg = this.seg.get(e.seg); if (sg.art === 'spur') this.sortiere(sg); }
-        // AUSBAU-B (B5, D14): neben ihm ist auch, wer auf der Spur hinter seiner Nase Platz macht, solange das Heck noch nicht an ihm vorbei ist (vorher nur auf der eigenen Spur der Nase)
-        for (const e of this.autos) if (e.einsatz || e.links) { const sg = this.seg.get(e.seg), neben = e.einsatz && this.autos.some(c => c.platz && c.platz.wegen === e && (c.seg === e.seg ? c.d > e.d - e.l - 2 && c.d - c.l < e.d + 25 : c.d > this.heckAuf(e, c.seg) - 2));
+        for (const e of this.autos) if (e.einsatz || e.links) { const sg = this.seg.get(e.seg), neben = e.einsatz && sg.autos.some(c => c.platz && c.platz.wegen === e && c.d > e.d - e.l - 2 && c.d - c.l < e.d + 25);
           e.links = Math.max(0, Math.min(1, (e.links || 0) + (neben ? 1 : -1) * dt / EZ.gleiten_s)); } }
       // AUSBAU-B (B3a): Punkte der Vorbeifahrenden für den Gegenverkehr (einmal je Schritt)
       this.vorbeiPunkte = [];
