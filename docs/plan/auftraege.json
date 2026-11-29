@@ -27663,6 +27663,138 @@
     "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
    },
    "fehlt": "Rechenkern, Prüfung grün, Gegenproben alle rot"
+  },
+  {
+   "id": "2026-11-29-1600-ausbau-c",
+   "zeit": "2026-11-29 16:00",
+   "eingetragen": "29.11.2026, 16:00",
+   "system": "heist",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C7 Heists, geteilt – C7a Juwelier mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein kleiner Rechenkern (src/k3/heist.js) für den Juwelier L119: mit Baseballschläger oder Machete vor der Tür beginnen (Alarm als Tat ueberfall_laden), vier Vitrinen je 2 echte Sekunden einschlagen, Schmuck beim Hehler im Pfandhaus L145 für 40 % schwarz verkaufen; Festnahme und Tod nehmen den Schmuck; danach drei Spieltage zu heiß. Geldtransporter und Bank (C7b, C7c) später; bestehende Kerne unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Heist I (Juwelier) mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/heist-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Heist – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/heist-welt-test.txt",
+       "enthaelt": [
+        "HEIST-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "läuft",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ein zu großes Paket darf der Lauf teilen (a, b, c) und vermerkt das im Kurzstand.",
+     "regel": "In Lauf 4 ganz gelesen. C7 Heists (Juwelier, Geldtransporter, Bank) geteilt: C7a Juwelier jetzt, C7b und C7c später; im Kurzstand vermerkt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "*Juwelier:* Werkzeug holen, 4 Vitrinen einschlagen, bevor die Bullen kommen, Schmuck zum Hehler.",
+     "regel": "Abschnitte 9 und 12 gelesen: Hehler, „zu heiß“; Ruf als Voraussetzung (Spur A) und Ausrüstung kaufen nicht in C7a."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten",
+     "regel": "Hehler ist das Pfandhaus L145; 3 m vor der Tür, ohne Wand, Öffnungszeiten aus der Wirtschaft."
+    },
+    "docs/plan/bauzettel-betriebe-gd.md": {
+     "zitat": "Spieler bis 8 m vor einem offenen Laden",
+     "regel": "Den Kassenüberfall gibt es schon (betriebe.js); der Heist ist ein eigener Ablauf und lässt die Kasse unberührt."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Alarm als Tat ueberfall_laden; Tod und Festnahme als Ereignisse eine Runde später gelesen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Laden L119 und Pfandhaus L145 (wirtschaft.json: Öffnungszeiten; npc-daten.json: Türen), Waffen baseball und machete (nahkampf.js); neue Datei art/karte3/heist-daten.json aus diesen Daten (tools/karte3/heist_daten.py).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an wirtschaft.json, npc-daten.json, nahkampf.js, leben.js, polizei2.js, betriebe.js und geld.js geprüft.",
+    "f3": "Kein Fehler, sondern ein neues Paket; dieselben Fallen wie in C2–C6 (Ereignisse eine Runde später, Grenzen beidseitig, Öffnungszeit an der Minute, Lehren LC5–LC11).",
+    "f4": "Prüfung test/k3-heist.cjs (H1–H5), Ausgangswert „Kern fehlt“, Gegenproben test/k3-heist-mutationen.cjs, Ladetest test/k3-heist-welt.cjs.",
+    "f5": "Zettel „Heist (Probe)“ und zwei Sprungpunkte „Test: Heist – …“ in dist/der-block-karte3-probe-c.html; Vitrinen und Schmuck nur als Zahlen auf dem Zettel.",
+    "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   },
+   "fehlt": "Prüfung, Kern, Probe, zweiter Prüfer"
   }
  ]
 }

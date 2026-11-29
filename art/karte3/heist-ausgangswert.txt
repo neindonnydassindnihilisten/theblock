@@ -1,0 +1,7 @@
+Ausgangswert: src/k3/heist.js fehlt (Cannot find module '/home/claude/theblock/src/k3/heist.js')
+  ✗ H1 Beginnen – fehlt
+  ✗ H2 Vitrinen – fehlt
+  ✗ H3 Hehler – fehlt
+  ✗ H4 Folgen – fehlt
+  ✗ H5 Gleichlauf, Zustand – fehlt
+ERGEBNIS: 0 von 5 Prüfungen – Kern fehlt

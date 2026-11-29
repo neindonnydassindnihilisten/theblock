@@ -509,6 +509,28 @@
     "docs/plan/bauzettel-crews-ab.md": "d0d26e88d746"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "heist": {
+   "doc": "docs/plan/bauzettel-heist-juwelier-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md",
+    "docs/plan/bauzettel-betriebe-gd.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C7a Heist Juwelier). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "9684028b1f2b",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd",
+    "docs/plan/bauzettel-betriebe-gd.md": "e8da7a595149",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [
