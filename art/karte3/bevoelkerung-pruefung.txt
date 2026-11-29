@@ -1,4 +1,4 @@
-Bevölkerung Karte 3: 81966 Bewohner, 2459 Benannte, 11202 Orte
+Bevölkerung Karte 3: 81942 Bewohner, 2458 Benannte, 11202 Orte
 B1      0 
 B2      0 
 B3      0 
@@ -10,6 +10,6 @@ B8      0
 B9      0 
 B10     0 
 B11     0 
-B12     0 
-Zahlen (Ist, Soll): {"alter 14–17": [5.3, 5.0], "alter 18–24": [10.0, 9.3], "alter 25–34": [24.7, 22.0], "alter 35–44": [18.5, 17.4], "alter 45–54": [13.2, 16.2], "alter 55–64": [12.6, 13.9], "alter 65–85": [15.7, 16.2], "lage arbeit": [51.5, 54], "lage rente": [18.0, 19], "lage schule": [8.5, 11], "lage ohne": [14.8, 10], "lage zuhause": [7.2, 6], "wege je person": 2.86, "mittel auto": 32.2, "mittel fuss": 42.5, "mittel tram": 21.6, "mittel rad": 3.7, "stosszeit morgens": 14.7, "stosszeit abends": 9.2, "autos je 1000 ab 18": 436, "samstag mittel": {"auto": 27.7, "tram": 0.8, "fuss": 64.8, "rad": 6.6}}
-Bevölkerung: in Ordnung
+B12     4 [('samstag', '20:45', 'L:L163', 'kneipe', 27), ('samstag', '21:00', 'L:L163', 'kneipe', 26), ('samstag', '21:15', 'L:L163', 'kneipe', 27), ('samstag', '21:30', 'L:L163', 'kneipe', 28)]
+Zahlen (Ist, Soll): {"alter 14–17": [4.9, 5.0], "alter 18–24": [10.3, 9.3], "alter 25–34": [24.3, 22.0], "alter 35–44": [17.5, 17.4], "alter 45–54": [15.0, 16.2], "alter 55–64": [13.3, 13.9], "alter 65–85": [14.6, 16.2], "lage arbeit": [51.3, 54], "lage rente": [17.8, 19], "lage schule": [8.8, 11], "lage ohne": [14.4, 10], "lage zuhause": [7.7, 6], "wege je person": 2.83, "mittel auto": 32.4, "mittel fuss": 41.6, "mittel tram": 22.5, "mittel rad": 3.5, "stosszeit morgens": 14.7, "stosszeit abends": 9.7, "autos je 1000 ab 18": 427, "samstag mittel": {"auto": 27.6, "tram": 1.1, "fuss": 64.7, "rad": 6.6}}
+Bevölkerung: 4 Befunde

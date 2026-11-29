@@ -64,7 +64,8 @@ def bekl_grenze_d(name, K):
     obergrenze_d('', K); a_ = _LAENGE_D.get(name)
     return max(2, int((a_[0] if a_ else 0) / 100 * 4))
 ECKLADEN_ABST_D = 150
-ECKLADEN_GRUPPE_D = ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer', 'kiosk', 'getraenke')
+ECKLADEN_GRUPPE_D = ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer')
+ECK_KIOSK_D = 80          # Fassung 6b: zu Kiosk und Getränkeladen 80 m (Vorschlag des zweiten Prüfers, Befund 5; eigene Wahl WD31)
 def im_kern_d(l, markt):
     return l.get('viertel') == 'Altstadt' and math.dist((l['x'], l['y']), markt) <= KERN_R_D
 # AUSBAU-D Ende
@@ -201,7 +202,8 @@ def pruefe(LD, D, K, L):
         if l['lage'] != 'haus' or g is None or g['art'] != 'eck' or l['viertel'] not in ECKLADEN_VIERTEL_D or ST.von(g['id'], gp(g['id']))[1] != 'wohn': E['L23'].append((l['id'], l['viertel'], g and g['art'])); continue
         if HAUPT_.intersects(gp(g['id'])) or min(z.distance(gp(g['id'])) for z in zentren) <= 150: E['L23'].append((l['id'], 'an Haupt-/Sammelstraße oder Zentrum'))   # Fassung 6 (Prüfer 11)
         nah_ = [m['id'] for m in LL if m is not l and m['art'] in ECKLADEN_GRUPPE_D and not m.get('leer') and math.dist((m['x'], m['y']), (l['x'], l['y'])) < ECKLADEN_ABST_D]
-        if nah_: E['L23'].append((l['id'], 'Lebensmittel näher als %d m' % ECKLADEN_ABST_D, nah_[:3]))                     # Fassung 6 (Prüfer 10)
+        nah_ += [m['id'] for m in LL if m['art'] in ('kiosk', 'getraenke') and not m.get('leer') and math.dist((m['x'], m['y']), (l['x'], l['y'])) < ECK_KIOSK_D]
+        if nah_: E['L23'].append((l['id'], 'Lebensmittel näher als %d m (Kiosk/Getränke %d m)' % (ECKLADEN_ABST_D, ECK_KIOSK_D), nah_[:3]))   # Fassung 6 (Prüfer 10)
         if not 80 <= (l.get('flaeche_m2') or 0) <= 200: E['L23'].append((l['id'], 'Fläche', l.get('flaeche_m2')))            # Fassung 6 (Prüfer 12)
     bs_ = collections.Counter(l.get('strasse') for l in LL if l['art'] in KERN_FREI_D and im_kern_d(l, mk_) and l.get('ausbau') == 'D')   # L24 (Fassung 6, Prüfer 3): neue Bekleidung/Schuhe im Kern je Straße
     E['L24'] = [(s_, n_, bekl_grenze_d(s_, K)) for s_, n_ in bs_.items() if n_ > bekl_grenze_d(s_, K)]

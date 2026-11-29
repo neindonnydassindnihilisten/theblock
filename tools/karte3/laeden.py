@@ -145,7 +145,7 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D6', 'kneipe', ('kneipe',), None, 0.0, 50, 'Wohngebietszentrum der Platte (MieterEcho 2018); Gaststätte im Würfel eigene Wahl WD24'),
  # Lauf 3 (Antwort f des Projektinhabers, Bauzettel docs/plan/bauzettel-antworten-ab.md): Eckläden – kleine Lebensmittelläden an Ecken von Wohnstraßen, nur im Altbau.
  # Abstand 150 m zu jedem Lebensmittelladen (Gruppe), Zahl 1 je 4 000 Bewohner der Altbau-Wohnviertel (eigene Wahl WD27).
- ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer', 'kiosk', 'getraenke'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
+ ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
 ]
 PAKETE_D = ('D2', 'D3', 'D6')        # welche Pakete der Spur D gebaut sind
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
@@ -222,6 +222,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             if not kern_frei and any(math.dist((q.x, q.y), (s[0], s[1])) < abst for s in S_()): return False
             if name_ and any(s[2] == G[gid]['block'] and s[3] == name_ for s in S_()): return False                      # Kette nie doppelt im Block (L6)
             if art == 'post' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < POST_BANK_ABSTAND_D for l in LL if l['art'] == 'bank'): return False
+            if art == 'eckladen' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < PL_ECK_KIOSK_D for l in LL if l['art'] in ('kiosk', 'getraenke') and not l.get('leer')): return False   # Fassung 6b (Prüfer 5): 80 m zu Kiosk/Getränke
             return True
         for v in WOHNVIERTEL_D:
             da = [l for l in LL if l['art'] in (('eckladen',) if art == 'eckladen' else gruppe) and l['viertel'] == v]   # Lauf 3 (f): Eckläden zählen nur sich
@@ -235,7 +236,8 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                         s_ = ST.von(i, GP[i])[0]
                         return (klasse(i) in ('fuss', 'haupt', 'sammel', 'schnell') and markt.distance(frontpunkt(i)) <= PL_KERN_R_D
                                 and sum(1 for l in LL if l['art'] in PL_KERN_FREI_D and l.get('strasse') == s_) < PL_BEKL_GRENZE(s_))
-                    kand_ = [i for i in kand_ if _bekl_ok(i)]
+                    kand_ = [i for i in kand_ if _bekl_ok(i)] + [i for i in kand_ if not _bekl_ok(i) and klasse(i) not in ('fuss', 'haupt', 'sammel', 'schnell') and markt.distance(frontpunkt(i)) <= PL_KERN_R_D
+                                                                and sum(1 for l in LL if l['art'] in PL_KERN_FREI_D and l.get('strasse') == ST.von(i, GP[i])[0]) < PL_BEKL_GRENZE(ST.von(i, GP[i])[0])]   # Fassung 6b: Gassen erst danach (Prüfer 2)
                 g_ = next((i for i in kand_ if frei(i, name_)), None)
                 if g_ is not None: setze_d(g_, name_, grp)
                 else: nicht_gesetzt(v, 'kein Platz im Kern')
@@ -499,8 +501,8 @@ def baue(D, K, L):
         l.update(leer=True, art_vorher=l['art'], art='leer')
     # AUSBAU-D Anfang (Spur D Stadtdesign, Auftrag 2026-11-29-1537-stadtdesign; Bauzettel docs/plan/bauzettel-banken-ab.md, -lebensmittel-ab.md)
     # Vorbild: SB10 (Läden an Hauptstraßen und Ecken; Dichte fällt vom Zentrum). Nach den bestehenden 342 Läden, damit deren Lage, Kennung und Leerstand gleich bleiben.
-    global viertel_d, PL_KERN_FREI_D, PL_KERN_R_D, PL_ECKLADEN_VIERTEL_D, PL_BEKL_GRENZE; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
-    PL_ECKLADEN_VIERTEL_D = PL.ECKLADEN_VIERTEL_D; PL_BEKL_GRENZE = lambda s_: PL.bekl_grenze_d(s_, K)                                                              # Fassung 6
+    global viertel_d, PL_ECK_KIOSK_D, PL_KERN_FREI_D, PL_KERN_R_D, PL_ECKLADEN_VIERTEL_D, PL_BEKL_GRENZE; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
+    PL_ECKLADEN_VIERTEL_D = PL.ECKLADEN_VIERTEL_D; PL_ECK_KIOSK_D = PL.ECK_KIOSK_D; PL_BEKL_GRENZE = lambda s_: PL.bekl_grenze_d(s_, K)                                                              # Fassung 6
     versorgung_d(LL, ziel, lambda v, **kw: frei_kand(v, cap=lambda s_: PL.obergrenze_d(s_, K), **kw), setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST)   # Lauf 3 (b): Obergrenze je 100 m an Hauptstraßen
     # AUSBAU-D Ende
     namen_vergeben(LL)

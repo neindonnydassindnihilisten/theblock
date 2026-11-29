@@ -67,10 +67,10 @@
 {
 "id": "A07",
 "art": "arzt",
-"haus": "G1895",
+"haus": "G1905",
 "viertel": "Altstadt",
-"x": 924.9,
-"y": 1680.9,
+"x": 945.6,
+"y": 1679.3,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
@@ -437,30 +437,30 @@
 {
 "id": "A44",
 "art": "arzt",
-"haus": "G1145",
+"haus": "G1574",
 "viertel": "Hafenvorstadt mit der Meile",
-"x": 315.8,
-"y": 1591.2,
+"x": 365.4,
+"y": 1591.8,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
 {
 "id": "A45",
 "art": "arzt",
-"haus": "G1593",
+"haus": "G1594",
 "viertel": "Hafenvorstadt mit der Meile",
-"x": 606.9,
-"y": 1604.0,
+"x": 622.0,
+"y": 1606.4,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 },
 {
 "id": "A46",
 "art": "arzt",
-"haus": "G1567",
+"haus": "G1566",
 "viertel": "Hafenvorstadt mit der Meile",
-"x": 109.5,
-"y": 1588.4,
+"x": 123.6,
+"y": 1588.6,
 "ort": "Praxis im 1. Obergeschoss",
 "geschoss": 1
 }
