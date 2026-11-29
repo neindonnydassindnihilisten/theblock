@@ -1,0 +1,3 @@
+autoklau rc=0 dauer=208s ERGEBNIS: 16 von 16 Prüfungen
+dynamik rc=0 dauer=321s ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 76 von 76 rot
+wagentypen rc=0 dauer=164s ERGEBNIS: 6 von 6 Prüfungen
