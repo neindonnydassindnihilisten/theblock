@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:02:07+01:00",
- "herzschlag": "2026-11-29T21:05:18+01:00",
+ "herzschlag": "2026-11-29T21:06:45+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 4: Reisebüros in Not",
  "erledigt": [
@@ -14,6 +14,6 @@
   "D6b Wohngebietszentrum, Reisebüros",
   "Antworten b, c, f, d (Fassung 6b nach zweitem Prüfer)"
  ],
- "jetzt": "Lauf 4 seit 21:01: Reisebüros in Not gemessen (WD32, keine Halbierung); als Nächstes Planbild der ganzen Stadt und zweiter Prüfer über die ganze Stadt, erwartet bis 22:00.",
+ "jetzt": "Lauf 4 seit 21:01: zweiter Prüfer über die ganze Stadt (Fassung 6b) läuft seit 21:06, erwartet bis etwa 21:30; danach Befunde beheben.",
  "notiz": "Lauf 4 ab 21:02 (Sperre war frei). Lauf 3 (19:53–21:0x, übernommen nach Limit, Wunsch des Projektinhabers 19:29): Antworten b, c, f, d und D6b gebaut, zweiter Prüfer 19 Befunde → Fassung 6b; Versorgung 10 → 1 Befund; in Not 54 von 465 (Reisebüros 14/14). übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }

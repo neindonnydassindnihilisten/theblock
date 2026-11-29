@@ -27071,6 +27071,92 @@
    },
    "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6.",
    "fehlt": "Reisebüros in Not (Anforderung 7: Ursache im Kern Wirtschaft I, gemessen, WD32 – Aufgabe Zusammenführ-Lauf); Prüfungen anderer Kerne mit Befunden (Kurzstand); Grundschulen (Karten-Chat)"
+  },
+  {
+   "id": "2026-11-29-2105-rundgang-d",
+   "zeit": "2026-11-29 20:09",
+   "eingetragen": "29.11.2026, 21:05 (automatischer Lauf 4 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste.",
+   "okay": {
+    "wortlaut": "Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste.",
+    "wer": "Projektinhaber",
+    "wann": "29.11.2026, 20:09 (in der geplanten Aufgabe)"
+   },
+   "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Zweiter Prüfer (Subagent, pruefer-vorlage.md) über alle Stellen der Spur D in der ganzen Stadt auf Fassung 6b; Befunde beheben, soweit sie in den Grenzen der Spur D liegen (Generatoren der Läden, Banken, Wachen, Zellen); sonst mit Grund in den Kurzstand. Keine neuen Arten, keine neuen D6-Punkte. Bei neuen Daten: Kette, Prüfungen der Kerne, Probe, Ladetest neu.",
+   "status": "in Arbeit",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zweiter Prüfer über die ganze Stadt gelaufen, Befunde nummeriert im Auftrag (Feld pruefer_rundgang)",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Befunde behoben oder mit Grund offen (Kurzstand, Schlussstand)",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Versorgung nur noch der Befund Grundschulen",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 1"
+       ],
+       "code_egal": true
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Verbindungsplan → Bauzettel `docs/plan/bauzettel-<system>-ab.md` mit „## Quellen“ und „## Annahmen“ → Prüfung zuerst mit Ausgangswert",
+     "regel": "Abschnitt 3 (gelesen Lauf 4, 21:1x): Befunde des Prüfers beheben nur über Generatoren der Spur D; Kerne nicht ändern; uebergabe*.md nicht ändern; oft hochladen mit Herzschlag."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10 ist der Maßstab des Rundgangs (Lage der Läden); SB6 Altstadt-Parzellen 6–11 m (für WD25 nicht übertragbar), SB8 Platte."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "kartenregeln A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lageregeln des Bestands (A4, A26, O7) gelten auch für die neuen Stellen; Bestand (342) bleibt."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Anhang E 3 und 18: rote Prüfungen der Kerne erst mit gefundener Ursache zuschreiben; Vergleichs-Commits im Klon prüfen (F78)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Prüfer als eigener Agent, ändert nichts; Antwort ins Feld pruefer_rundgang."
+    }
+   },
+   "vorab": {
+    "f1": "Daten Fassung 6b: art/karte3/stadt-haeuser/laeden.json (465 offene Läden), art/karte3/wirtschaft.json, polizei-daten.json (Wachen, 174 Zellen), geld-orte.json (Banken, Automaten), aerzte-d.json, versorgung-nachfrage.json (Bewohner je Haus, eingefroren).",
+    "f2": "Annahme: Fassung 6b ist der hochgeladene Stand (git 8c14160, geprüft: Sperre und Kurzstand nennen 6b, pruef_versorgung gibt BEFUNDE: 1). Annahme: Befunde des Rundgangs betreffen nur Generatoren der Spur D – je Befund geprüft, sonst Karten-Chat oder Kern.",
+    "f3": "Rundgang sucht Ursachen in den Regeln (versorgung_d in laeden.py), nicht Einzelstellen; Einzelstellen nur, wenn die Regel sie nicht erklären kann.",
+    "f4": "pruef_versorgung.py, pruef_laeden.py, pruef_d_gleich.py, mess_kaufkraft_d.cjs; Ausgangswert: Versorgung 1 Befund, Läden L1–L24 0, d_gleich 0, in Not 54/465.",
+    "f5": "Planbilder lauf4-*.png (vorher/nachher je Art); Sprungpunkte der Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: Befundliste im Kurzstand; Behebung je Regel mit neuer Kette; nicht angefasst: Formen, Netze, Grundstücke, Kerne, Immobilien (Spur A)."
+   }
   }
  ]
 }
