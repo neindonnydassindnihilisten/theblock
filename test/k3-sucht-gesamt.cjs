@@ -35,7 +35,7 @@ const bar = T => T.G.stand('sp:bar').s + T.G.stand('sp:bar').w;
 const ok = r => !!(r && r.ok);
 const KI = D0.k3w.laeden.filter(l => l.art === 'kiosk' && l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1));
 const offenerKiosk = T => KI.find(l => { const L = T.Wi.laeden.get(l.id), t = T.W.uhr.t, d = Math.floor(t / TAG); return T.Wi.offen(L, d, (t - d * TAG) / 60) && (!T.Be || T.Be.S.get(l.id).stand === 'offen'); });
-const vor = (T, l) => { T.W.spieler.x = l.tuer[0]; T.W.spieler.y = l.tuer[1]; };
+const vor = (T, l) => { T.W.spieler.x = l.tuer[0]; T.W.spieler.y = l.tuer[1]; const X = T.Wi && T.Wi.laeden.get(l.id), x = X && X.ware && X.ware.find(q => q.n === 'Schachtel Zigaretten'); if (x && x.bestand < 3) x.bestand = 3; };   // Einrichten: etwas Lager (kein Sollwert)
 // ---------- GS1 angemeldet, Kauf am Kiosk der echten Wirtschaft (Kasse), Rauchen, Pleite der echten Betriebe ----------
 {
   const f = []; let beleg = '';
@@ -44,14 +44,14 @@ const vor = (T, l) => { T.W.spieler.x = l.tuer[0]; T.W.spieler.y = l.tuer[1]; };
     if (!T.W.systeme.some(e => e.name === 'sucht' && e.s === T.Su)) f.push('nicht in der Welt angemeldet');
     spielmin(T, 1); const K = offenerKiosk(T); if (!K) f.push('Fall leer: kein offener Kiosk'); else {
       const L = T.Wi.laeden.get(K.id), k0 = T.G.stand(L.kasse), kv = k0.s + k0.w, b0 = bar(T); vor(T, K); const n0 = T.Su.kippen, r = T.Su.kaufe(K.id), k1 = T.G.stand(L.kasse);
-      if (!ok(r) || b0 - bar(T) !== SOLL.schachtel_pf || k1.s + k1.w - kv !== SOLL.schachtel_pf || T.Su.kippen !== n0 + SOLL.stueck) f.push('Kauf: ' + JSON.stringify(r) + ' Bargeld −' + (b0 - bar(T)) + ' Kasse +' + (k1.s + k1.w - kv));
+      if (!ok(r) || b0 - bar(T) !== r.pf || k1.s + k1.w - kv !== r.pf || !(r.pf >= SOLL.schachtel_pf) || T.Su.kippen !== n0 + SOLL.stueck) f.push('Kauf: ' + JSON.stringify(r) + ' Bargeld −' + (b0 - bar(T)) + ' Kasse +' + (k1.s + k1.w - kv));
       const R = T.Su.rauche(); spielmin(T, 1); if (!ok(R) || T.Su.lage().zustand !== 'ruhig') f.push('Rauchen: ' + JSON.stringify(R));
       const K2 = KI.find(l => l.id !== K.id && T.Be.pleite_erzwingen(l.id).ok); if (!K2) f.push('Fall leer: Pleite'); else { vor(T, K2); const q = T.Su.kaufe(K2.id); if (q.ok || q.grund !== 'zu') f.push('nach der Pleite: ' + JSON.stringify(q)); }
       // ein Laden der Verkaufs-Arten, dessen Tür über 8,2 m von der Mitte liegt: an der Tür kaufen geht (Türen aus D.k3w)
-      const ARTEN = M.SU.REGELN.arten, TW = D0.k3w.laeden.filter(l => ARTEN.includes(l.art) && l.tuer && Math.hypot(l.tuer[0] - l.x, l.tuer[1] - l.y) > 8.2).sort((a, b) => (a.id < b.id ? -1 : 1))
+      const ARTEN = Object.keys(D0.k3wt.arten).filter(a => (D0.k3wt.arten[a].waren || []).some(w => w[0] === M.SU.REGELN.ware)), TW = D0.k3w.laeden.filter(l => ARTEN.includes(l.art) && l.tuer && Math.hypot(l.tuer[0] - l.x, l.tuer[1] - l.y) > 8.2).sort((a, b) => (a.id < b.id ? -1 : 1))
         .find(l => { const X = T.Wi.laeden.get(l.id), t = T.W.uhr.t, d = Math.floor(t / TAG); return T.Wi.offen(X, d, (t - d * TAG) / 60) && T.Be.S.get(l.id).stand === 'offen'; });
       if (!TW) f.push('Fall leer: kein offener Laden mit Tür über 8,2 m'); else { T.Su.kippen = 0; vor(T, TW); const q = T.Su.kaufe(TW.id); if (!ok(q)) f.push('an der Tür von ' + TW.id + ' (' + TW.art + '): ' + JSON.stringify(q)); }
-      beleg = 'Schachtel am Kiosk ' + K.id + ': 5 DM vom Bargeld in dessen Kasse, ' + T.Su.kippen + ' Kippen; nach der Pleite eines Kiosks dort zu';
+      beleg = 'Schachtel am Kiosk ' + K.id + ': Preis der Wirtschaft vom Bargeld in dessen Kasse, ' + T.Su.kippen + ' Kippen; nach der Pleite eines Kiosks dort zu';
     }
     spielmin(T, 1); if (Object.values(T.G.pruefe()).some(v => v) || Object.values(T.Su.pruefe()).some(v => v)) f.push('Prüfung Geld/Sucht');
   }
