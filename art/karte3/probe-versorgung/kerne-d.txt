@@ -1,37 +1,36 @@
-Prüfungen der Kerne auf den Daten Fassung 7 (Spur D, Lauf 4, 29.11.2026, 21:47–22:05; aus einem Arbeitsordner, --ohne-gegenproben wo vorhanden)
-=== k3-geld rc=0 8 s
+Prüfungen der Kerne auf den Daten Fassung 7b (Spur D, Lauf 4, 29.11.2026, 22:31–22:43; aus einem Arbeitsordner, --ohne-gegenproben wo vorhanden; Klon vorher vertieft, F78/LD16)
+=== k3-geld rc=0 13 s
 ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37
-=== k3-wirtschaft rc=0 673 s
+=== k3-wirtschaft rc=0 700 s
 ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53
-=== k3-betriebe rc=1 (erneut nach git fetch --deepen; der erste Lauf hatte B8 rot nur wegen des flachen Klons, F78)
-  ✗ B4 Überfall … FEHLER Supermarkt mittags: Beute 255765 statt Obergrenze 500000
-  ✗ B3 Neueröffnung … Langlauf 180 Tage ≤ 3 % je Monat im Schnitt · FEHLER Pleiten je Monat 4.0 %
+=== k3-betriebe rc=1 56 s
+  ✗ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll · FEHLER Supermarkt mittags: Beute 253554 statt Obergrenze 500000
+  ✗ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt · FEHLER Pleiten je Monat 4.0 %
 ERGEBNIS: 8 von 10 Prüfungen
-=== k3-lieferwagen rc=1 102 s
-  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 162, ohne Eintrag 0 (–), kein Start 6, kein Platz 10, mitgenommen 57, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L433: wagen; L267: wagen (mindestens ein Wagen steht schon da)
-  ✗ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 7
+=== k3-lieferwagen rc=1 87 s
+  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 149, ohne Eintrag 0 (–), kein Start 6, kein Platz 20, mitgenommen 42, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L342: kein_platz; L050: wagen (mindestens ein Wagen steht schon da)
+  ✗ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 8
 ERGEBNIS: 8 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)
 === k3-npc rc=1 37 s
-  ✗ N4 Bewegung – fliehen schnell genug 100 % von 14361, weiter weg nach 4 s 98 % von 166 · gaffen/schauen steht 100 % von 72522, Blick zum Ort 100 % von 72522 · Polizei rufen weiter weg nach 10 s 97 % von 36 · einmischen kommt heran 80 % von 30 · Flucht an einer offenen Tür (Laden) hinein 34 % von 150, an einer verschlossenen 0 von 150, am Ort selbst 0 von 60 · im Langlauf durch eine T…
+  ✗ N4 Bewegung – fliehen schnell genug 100 % von 14361, weiter weg nach 4 s 98 % von 166 · gaffen/schauen steht 100 % von 72522, Blick zum Ort 100 % von 72522 · Polizei rufen weiter weg nach 10 s 97 % von 36 · einmischen kommt heran 80 % von 30 · Flucht an einer offenen Tür (Laden) hinein 41 % von 150, an einer verschlossenen 0 von 150, am Ort selbst 0 von 60 · im Langlauf durch eine T…
 ERGEBNIS: 9 von 10 Prüfungen
-=== k3-npc2 rc=1 18 s
-  ✗ B3 Gerüchte – Überfall mit 3 Sehenden → 18 in Altstadt, sonst 0; Streit und Spieler als Opfer: 0; am nächsten Tag in 0 Viertel weitergetragen (3 Träger), 7 Tage später 0.50 des Werts; höchstens 8.2 · FEHLER nicht weitergetragen (3 Benannte mit Vorfall)
-ERGEBNIS: 9 von 10 Prüfungen
-=== k3-polizei rc=1 (erneut; der erste Lauf fiel in git fetch)
-  ✗ P5 Punkte und Stufen … 0 Punkte → Stufe 0 statt 2; 2 Punkte → Stufe 1 statt 3; vier Überfälle: 2 Punkte, Stufe 1
-  ✗ P10 Gleichlauf und unberührt … 161 Zellen: 161 Telefonzellen
+=== k3-npc2 rc=0 31 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-polizei rc=1 33 s
+  ✗ P5 Punkte und Stufen – 8 Fälle (Überfall mit 3 Zeugen und Laden; 1/3/5/6/11/12 Punkte; Sperren und SEK mit Zeit, Ring, Straße; Ende Stufe 2 und 3; NPC II Opfer + Zeuge; Polizei sieht es; Sichtung nach Lücke): 0 Punkte → Stufe 0 statt 2; 2 Punkte → Stufe 1 statt 3; vier Überfälle: 2 Punkte, Stufe 1; Stufe 3: {"streife":1,"sperre":0,"sek":0}; SEK nie da; Stufe 3 endet nach 32.4 Spi
+  ✗ P10 Gleichlauf und unberührt – Prüfsumme 2531567218 zweimal; Probelauf 1928996978 zweimal (1 Meldungen, Stufe 1); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66; 161 Zellen: 161 Telefonzellen
 ERGEBNIS: 8 von 10 Prüfungen
-=== k3-polizei2 rc=0 (erneut; der erste Lauf fiel in git fetch und brach ohne Ausgabe ab)
+=== k3-polizei2 rc=0 8 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-oepnv rc=0 22 s
+=== k3-oepnv rc=0 17 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-mitfahren rc=0 19 s
+=== k3-mitfahren rc=0 20 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-strassenbahn rc=0 17 s
+=== k3-strassenbahn rc=0 34 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-taxi rc=0 25 s
+=== k3-taxi rc=0 46 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-gesamt rc=1 191 s
+=== k3-gesamt rc=1 182 s
   ✗ G4 Verkehr des Hauptspiels (Befunde) – 0 Zusammenstöße in 61479 Runden; Autos der Blase im Bild erschienen 3 (chef 209 m t=36646; arbeiter 118 m t=324346; normal 218 m t=46352), verschwunden 0
 ERGEBNIS: 11 von 12 Prüfungen
 KERNE FERTIG

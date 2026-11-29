@@ -27085,7 +27085,7 @@
    },
    "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d",
    "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Zweiter Prüfer (Subagent, pruefer-vorlage.md) über alle Stellen der Spur D in der ganzen Stadt auf Fassung 6b; Befunde beheben, soweit sie in den Grenzen der Spur D liegen (Generatoren der Läden, Banken, Wachen, Zellen); sonst mit Grund in den Kurzstand. Keine neuen Arten, keine neuen D6-Punkte. Bei neuen Daten: Kette, Prüfungen der Kerne, Probe, Ladetest neu.",
-   "status": "in Arbeit",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -27104,12 +27104,32 @@
     {
      "nr": 2,
      "text": "Befunde behoben oder mit Grund offen (Kurzstand, Schlussstand)",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rundgang-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 7b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "## Schlussstand",
+        "Rundgang 7",
+        "Rundgang 12"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
@@ -27123,15 +27143,110 @@
     {
      "nr": 4,
      "text": "Versorgung nur noch der Befund Grundschulen",
-     "status": "offen",
+     "status": "teilweise",
      "pruefung": [
       {
        "art": "befehl",
        "befehl": "python3 tools/karte3/pruef_versorgung.py",
        "erwartet": [
-        "BEFUNDE: 1"
+        "BEFUNDE: 2",
+        "grundschule: 0 Stellen",
+        "eckladen Ostvorstadt: 3 Stellen"
        ],
        "code_egal": true
+      }
+     ],
+     "fehlt": "2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – jede freie Ecke an einer Wohnstraße liegt dort unter 150 m von Lebensmitteln (nächste 148 m), Frage (i) an den Projektinhaber; kein Lockern der Prüfung (F56)."
+    },
+    {
+     "nr": 5,
+     "text": "Läden L1–L26 ohne Befund, Gegenproben alle (neu L24 Stufe, L25 Hauptlage, L26 Mischung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L24 +0",
+        "L25 +0",
+        "L26 +0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json --gegenprobe",
+       "erwartet": [
+        "'L24 Gasse am Markt': True",
+        "'L26': True",
+        "'L25': True"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkt „Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "Fassung 7b",
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf Fassung 7b gelaufen, Abweichungen mit Ursache im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "Fassung 7b",
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Fassung 7b",
+        "Keine Prüfung wurde gelockert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer über die Behebung (Fassung 7) gelaufen, Befunde behoben oder mit Grund offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "Zweiter Prüfer über Fassung 7 (Subagent"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rundgang-ab.md",
+       "enthaelt": [
+        "Fassung 7b (zweiter Prüfer über Fassung 7"
+       ]
       }
      ]
     }
@@ -27167,7 +27282,25 @@
     "f6": "Kleinster Schritt: Befundliste im Kurzstand; Behebung je Regel mit neuer Kette; nicht angefasst: Formen, Netze, Grundstücke, Kerne, Immobilien (Spur A)."
    },
    "pruefer_rundgang": "Zweiter Prüfer (Subagent, 29.11., 21:08–21:13, über Fassung 6b, Vorlage pruefer-vorlage.md, ganze Stadt): 13 Befunde. Gesamtbild: Läden je 1 000 Bewohner nach Abstand vom Markt 11,5 → 4,3 → 5,5 → 4,6 → 1,6, ohne Bahnhofsviertel fallend – SB10 hält im Großen. 1 Fußgängerzone halb leer (34 Grundstücke, 20 mit Wohnhaus, 8 mit Laden), 8 von 12 Schuhläden in Gassen 64–79 m vom Markt (L431–L438), keiner an der Fußgängerzone – Ursache bekl_grenze_d je Straßenname (Stücke 16–90 m → je 2); 2 4 je 100 m im Kern, obwohl WD25 die Quelle für die Altstadt (Parzellen 6–11 m) ausschließt; 3 Radius 150 m um Markt und Meile macht Gassen zur Hauptlage (laeden.py haupt_lage): 26 von 111 neuen Läden > 20 m von Haupt-/Sammel-/Schnellstraße, L384 Supermarkt 81 m in einer Gasse (gegen WD15), L349 Bank, L374 Post, L372 Bank, L459 Reisebüro; 150 m ohne Quelle und nicht in den Wahlen; 4 Altstadt doppelt gezählt: 11 Banken (1 je 1 199), 5 Reisebüros (1 je 2 637) – soll[KERN] += kern zusätzlich zum Anteil nach Bewohnern; dieselbe Bankgruppe 3-mal in 313 m; 5 Post: WD8 sagt 400 m, WD12 und Code 300 m; 9 von 13 Postämtern 311–366 m vom nächsten; 6 Mischung der Banken (9 Genossenschaft, 17 Sparkasse, 6 Geschäftsbank) ohne Ost-Quelle; 7 nur Hausärzte, keine Zahn-/Fachärzte, Polikliniken nur in der Platte; 8 kaum Leerstand (15 von 480, 3 %), keine Zahl in den Docs; 9 nichts am Stadtrand (grüne Wiese fehlt, auch als offener Punkt); 10 Zahlen von 1993 als 1996 ohne eigene Wahl (Drogerie, Bekleidung, Schuhe); 11 Bäcker und Fleischer je 13 (1 je 6 300) als Lücke im Stadtbild nicht genannt; 12 weitere Apotheken-Paare des Bestands unter 150 m (L083/L126 106 m, L208/L210 135 m); 13 zwei Bevölkerungszahlen (Generator 82 592, pruef_versorgung 81 942). Unauffällig: Supermärkte ≥ 210 m, Eckläden Soll = Ist, Wohngebietszentren, Zellen, Post-Wege ≤ 807 m.",
-   "pruefer_fassung7": "Zweiter Prüfer über Fassung 7 (Subagent, 29.11., 22:0x, nach dem Bau der Behebung): Befunde 1, 3, 4, 5, 10, 13 des Rundgangs behoben (Fußgängerzone 38 → 50 Läden bis 12 m, Läden abseits der Hauptlage 27 → 18, davon 16 Eckläden; Banken Altstadt 11 → 7). 12 neue Befunde: 1 „Kante des Markts“ am ganzen Grundstück gemessen – 6 Gassen-Grundstücke (Nebenstraße 81, 41, 38; Tür 20–86 m vom Markt) als Stufe 0, dort L404, L405, L408, L410, Bank L346; 2 L24/L25 rechnen denselben Fehler mit, Gegenprobe schließt den Fall aus; 3 Hafentorstraße (Fußgängerzone) mit 12 von 12 voll, 6 freie Wohnhäuser, 8 Schuhläden an Sammelstraßen – Obergrenze 12 an der Fußgängerzone ohne Wahl; 4 Fußgängerzone 61 % Bekleidung, 1 Schuhladen, 5 Schuhläden in einer Reihe an der Osttorstraße; 5 verteile_d rundet zweimal – Ostvorstadt 7 statt 6 Banken, Kern kaum dichter; 6 Lebensmittel Altstadt und Bahnhofsviertel ohne Platz, pruef_versorgung meldet es nicht; 7 Banken am Markt 59–71 m auseinander, alle Geschäftsbanken am Markt; 8 WD7 nennt 17 : 9 : 6, gemessen 18 : 9 : 6, Kommentar im Code veraltet; 9 150-m-Kreis steckt noch in ok_lage und wert (Bestand); 10 WD29 unverändert, bekl_grenze_d-Docstring veraltet; 11 12 m Markt-Kante ohne Grund; 12 L24 prüft keine Mischung, L25 nimmt Bekleidung im Kern ganz aus."
+   "pruefer_fassung7": "Zweiter Prüfer über Fassung 7 (Subagent, 29.11., 22:0x, nach dem Bau der Behebung): Befunde 1, 3, 4, 5, 10, 13 des Rundgangs behoben (Fußgängerzone 38 → 50 Läden bis 12 m, Läden abseits der Hauptlage 27 → 18, davon 16 Eckläden; Banken Altstadt 11 → 7). 12 neue Befunde: 1 „Kante des Markts“ am ganzen Grundstück gemessen – 6 Gassen-Grundstücke (Nebenstraße 81, 41, 38; Tür 20–86 m vom Markt) als Stufe 0, dort L404, L405, L408, L410, Bank L346; 2 L24/L25 rechnen denselben Fehler mit, Gegenprobe schließt den Fall aus; 3 Hafentorstraße (Fußgängerzone) mit 12 von 12 voll, 6 freie Wohnhäuser, 8 Schuhläden an Sammelstraßen – Obergrenze 12 an der Fußgängerzone ohne Wahl; 4 Fußgängerzone 61 % Bekleidung, 1 Schuhladen, 5 Schuhläden in einer Reihe an der Osttorstraße; 5 verteile_d rundet zweimal – Ostvorstadt 7 statt 6 Banken, Kern kaum dichter; 6 Lebensmittel Altstadt und Bahnhofsviertel ohne Platz, pruef_versorgung meldet es nicht; 7 Banken am Markt 59–71 m auseinander, alle Geschäftsbanken am Markt; 8 WD7 nennt 17 : 9 : 6, gemessen 18 : 9 : 6, Kommentar im Code veraltet; 9 150-m-Kreis steckt noch in ok_lage und wert (Bestand); 10 WD29 unverändert, bekl_grenze_d-Docstring veraltet; 11 12 m Markt-Kante ohne Grund; 12 L24 prüft keine Mischung, L25 nimmt Bekleidung im Kern ganz aus.",
+   "fehlt": "Eckladen Ostvorstadt 3 von 4 (Frage i), Grundschulen (Karten-Chat); Rundgang 7, 8, 9, 11, 12 offen mit Grund (Kurzstand, Schlussstand) – nichts Neues anfangen (20:09).",
+   "neue_regel": true,
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 29.11., 21:08–21:13, über Fassung 6b, Vorlage pruefer-vorlage.md, ganze Stadt): 13 Befunde. Gesamtbild: Läden je 1 000 Bewohner nach Abstand vom Markt 11,5 → 4,3 → 5,5 → 4,6 → 1,6, ohne Bahnhofsviertel fallend – SB10 hält im Großen. 1 Fußgängerzone halb leer (34 Grundstücke … (vollständig im Feld pruefer_rundgang); nach dem Bau zweiter Prüfer über Fassung 7 (Feld pruefer_fassung7).",
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/lauf4-fassung7-bekleidung.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/lauf4-banken-post.png",
+     "art/karte3/probe-versorgung/lauf4-fassung7-bekleidung.png",
+     "art/karte3/probe-versorgung/lauf4-fassung7-banken-post.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)",
+     "Test: Stadt – Großbank am Markt [Platzhalter]",
+     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)"
+    ],
+    "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10, SB6, A26"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ (Projektinhaber 29.11.2026, 15:29) und „Nur fertig machen (Vorschlag)“ – Liste mit zweitem Prüfer über die ganze Stadt und Behebung seiner Befunde (20:09); kein eigenes Okay zur Probe, die Probe ist der Probelauf von laeden.py vor jeder Kette (Fassung 7 und 7b)."
   }
  ]
 }
