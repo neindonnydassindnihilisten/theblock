@@ -28019,6 +28019,45 @@
     "f5": "Zettel „Inventar (Probe)“ und zwei Sprungpunkte „Test: Inventar – …“ in dist/der-block-karte3-probe-c.html: vor dem Baumarkt-Eingang kaufen, am Unterschlupf ablegen; Tempo mit 10-kg-Beute sichtbar langsamer.",
     "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py, je ein kleiner Block AUSBAU-C in npc.js (Art) und polizei2.js (Haken); nicht angefasst: schuss.js, alle übrigen Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
    }
+  },
+  {
+   "id": "2026-11-29-1954-ausbau-c",
+   "zeit": "2026-11-29 19:54",
+   "eingetragen": "29.11.2026, 19:58",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 7 der Spur C (übernommen nach Limit, Wunsch des Projektinhabers 29.11., 19:29): voller Gegenproben-Lauf C8 Fassung 3 neu messen, Befunde beheben; danach Abstimmung der Szenen nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl); Schlussstand",
+   "okay": {
+    "wortlaut": "Erst C5 und C6 sauber abschließen (Gegenproben-Nachläufe), falls noch offen. Neues Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket […] Bleibt danach Zeit: C nachprüfen – Kampf, Crews und Szenen im Langlauf messen und nach Messwerten abstimmen (nur REGELN-Zahlen, jede Änderung als Wahl).",
+    "zeit": "29.11.2026, 16:3x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Lauf 6 hat den Gegenproben-Lauf von C8 Fassung 3 nicht hochgeladen (Stand 122 von 213 im Feld jetzt): neu messen statt annehmen. Grüne Gegenproben bekommen neue Fälle oder eine Begründung. Danach die vorbereitete Abstimmung der Szenen (neuer Versuch nach 30 s, art/karte3/c-langlauf-vorher.txt) mit Messung vorher/nachher und Gegenproben der Szenen.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gegenproben C8 Fassung 3 voll gelaufen, alle rot oder begründet",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 2,
+     "text": "Abstimmung der Szenen nach Messung, als Wahl",
+     "status": "offen",
+     "fehlt": "nach Nr. 1"
+    },
+    {
+     "nr": 3,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
