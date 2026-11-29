@@ -26874,8 +26874,125 @@
    },
    "bezug": "2026-11-29-1537-stadtdesign",
    "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Reihenfolge: b, c, f, d mit Prüfung zuerst und neuen Daten, dann D6b, dann Prüfungen der Kerne und zweiter Prüfer.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Soll Bekleidung/Schuhe/Eckläden in pruef_versorgung (Selbsttest), Ausgangswert vor dem Bau",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 9 von 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/versorgung-antworten-ausgangswert.txt",
+       "enthaelt": [
+        "BEFUNDE: 10",
+        "eckladen Nordvorstadt: 0 Stellen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "(b, c, f) Läden-Regeln L8 je 100 m, L14 Kern, L23 Eckläden, L24 Bekleidung je Straße – alle 0, Gegenproben alle",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L23 +0",
+        "L24 +0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "(b, c, d, f) und D6b: Versorgung nur noch der Befund Grundschulen (Karten-Chat)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 1",
+        "Eckläden \\(Zahl/Soll\\): Altstadt 3/3 · Nordvorstadt 8/8 · Ostvorstadt 4/4 · Hafenvorstadt 1/1"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "(d) Schnittstelle umland_d in daten/wirtschaft.json; Kern liest sie noch nicht (Kurzstand)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/wirtschaft.json",
+       "enthaelt": [
+        "umland_d",
+        "zufluss_anteil"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Schnittstelle für den Zusammenführ-Lauf"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten Lauf 3, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Reisebüros tragen sich im Modell (in Not höchstens die Hälfte) – Bauzettel D6b Annahme 3",
+     "status": "offen",
+     "fehlt": "14 von 14 Reisebüros in Not; Halbierung nicht mehr gebaut (Zeit), nächster Lauf"
+    }
+   ],
    "gelesen": {
     "docs/plan/stadtbau-regeln.md": {
      "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
@@ -26930,7 +27047,8 @@
     ],
     "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10 und die Quellen des Bauzettels bauzettel-antworten-ab.md"
    },
-   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6."
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6.",
+   "fehlt": "Reisebüros in Not (Anforderung 7); Prüfungen anderer Kerne mit Befunden (Kurzstand); Grundschulen (Karten-Chat)"
   }
  ]
 }
