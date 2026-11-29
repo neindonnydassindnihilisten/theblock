@@ -115,6 +115,9 @@ versuch(0, () => { (() => {
     if (I.belegt() !== 0) f.push('Waffen belegen ' + I.belegt() + ' Plätze'); if (Math.abs(I.tempo_faktor() - (1 - 0.4 * (s - 10) / 20)) > 1e-9) f.push('Tempo mit ' + s + ' kg Waffen: ' + I.tempo_faktor());
     T.Q.inventar.waffen.push('kalasch', 'sniper'); if (I.tempo_faktor() !== SOLL.tempo_max) f.push('über 30 kg: Tempo ' + I.tempo_faktor()); const r = I.packe_beute('platzhalter', 0.1, 1); if (r.ok) f.push('mit 33,8 kg Waffen noch Beute');
     MESS.push('alle elf Waffen: ' + s.toFixed(1) + ' kg'); })();
+  // Gewicht je Ding genau (mit Tasche, Hände frei): jeder Kauf erhöht das Gewicht um das Soll des Dings
+  (() => { const T = welt(); geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); const I = T.I; I.kaufe('tasche'); for (const d of Object.keys(SOLL.dinge)) { if (d === 'tasche') continue; const k0 = kg(T), r = I.kaufe(d);
+      if (!r.ok) { f.push('Gewicht ' + d + ': ' + JSON.stringify(r)); continue; } if (Math.abs(kg(T) - k0 - SOLL.dinge[d].kg) > 1e-9) f.push(d + ' wiegt ' + (kg(T) - k0).toFixed(3) + ' statt ' + SOLL.dinge[d].kg); } })();
   // Fassung 2: ohne Tasche höchstens zwei große Dinge (zwei Hände), mit Tasche mehr; Ware aus Polizei II wiegt 0,5 kg je Einheit
   (() => { const T = welt(); geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); const I = T.I; for (const d of ['brecheisen', 'seil']) if (!I.kaufe(d).ok) f.push('Hände: ' + d);
     const z0 = zust(T), r = I.kaufe('bolzenschneider'); if (r.ok || r.grund !== 'haende_voll') f.push('drittes großes Ding ohne Tasche: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('haende_voll ändert den Zustand');

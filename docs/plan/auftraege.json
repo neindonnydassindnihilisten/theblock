@@ -27796,13 +27796,95 @@
    "fehlt": "ruht auf Wunsch des Projektinhabers (29.11.2026, 16:3x: „Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind“): Gegenproben, Probe und zweiter Prüfer nicht gelaufen; vorläufig"
   },
   {
+   "id": "2026-11-29-1638-ausbau-c",
+   "zeit": "2026-11-29 16:38",
+   "eingetragen": "29.11.2026, 16:55",
+   "system": "inventar",
+   "wortlaut": "Änderung vom Projektinhaber (29.11., 16:3x): Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind. Bau C7 nicht weiter (kein Transporter, keine Bank). Lass laufende Gegenproben von C7a nur fertig laufen, wenn sie in wenigen Minuten durch sind. Markiere C7a in Bauzettel, Kurzstand und Probe als „vorläufig“ und schreib in den Kurzstand, was ein späterer Heist-Bau daraus weiterverwenden kann und was neu muss (Vorbereitung als kleine Missionen, auskundschaften, Ausrüstung kaufen oder klauen, leise oder laut, Fluchtauto, Tresor). Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen. Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen. Und: Lade ab jetzt mindestens alle 15 Minuten einen Herzschlag hoch, mit einem Feld „jetzt“ in der Sperre (was läuft, seit wann, wie weit, Ende). Ende bleibt 21:30.",
+   "okay": {
+    "wortlaut": "Schließ dann C5 und C6 sauber ab.",
+    "zeit": "29.11.2026, 16:3x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Wunsch des Projektinhabers im Chat des Laufs 6 (dazu „Ja, übernimm jetzt“ auf die Frage nach der Sperre von Lauf 4): C7a vorläufig, C5 und C6 abschließen, neues Paket C8 (Auftrag 2026-11-29-1655-ausbau-c), Herzschlag alle 15 Minuten mit Feld „jetzt“. Nachgetragen in ausbau-1127.md Abschnitt 7.",
+   "status": "teilweise",
+   "fehlt": "C8 Gegenproben laufen; Langlauf-Messung Kampf, Crews, Szenen nur, wenn Zeit bleibt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "C7a in Bauzettel und Kurzstand als vorläufig, mit Weiterverwendung und Neuem",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "VORLÄUFIG",
+        "## 7. Vorläufig"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "VORLÄUFIG",
+        "Weiterverwenden",
+        "Neu muss"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C5 und C6 Gegenproben geschlossen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "185 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "101 von 101"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Paket C8 Inventar und Ausrüstung (Auftrag 2026-11-29-1655-ausbau-c)",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Herzschlag alle 15 Minuten mit Feld „jetzt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auto-lauf-c.json",
+       "enthaelt": [
+        "\"jetzt\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-11-29-1655-ausbau-c",
    "zeit": "2026-11-29 16:55",
    "eingetragen": "29.11.2026, 16:55",
    "system": "inventar",
    "wortlaut": "Ausbau-Lauf 6 der Spur C: C7a vorläufig markieren, C5 und C6 abschließen, Paket C8 Inventar und Ausrüstung mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
    "okay": {
-    "wortlaut": "Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind. Bau C7 nicht weiter (kein Transporter, keine Bank). … Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.",
+    "wortlaut": "Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.",
     "zeit": "29.11.2026, 16:3x"
    },
    "bezug": "2026-11-27-1607",
@@ -27828,8 +27910,7 @@
     {
      "nr": 2,
      "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
-     "status": "offen",
-     "fehlt": "läuft",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -27849,8 +27930,7 @@
     {
      "nr": 4,
      "text": "Probe mit Sprungpunkten „Test: Inventar – …“, Ladetest",
-     "status": "offen",
-     "fehlt": "läuft",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -27864,8 +27944,7 @@
     {
      "nr": 5,
      "text": "zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -27890,8 +27969,7 @@
     {
      "nr": 7,
      "text": "C7a als vorläufig markiert; C5 und C6 Gegenproben geschlossen",
-     "status": "offen",
-     "fehlt": "läuft",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -27925,8 +28003,8 @@
      "regel": "Zeilen 60 und 173 gelesen: Festnahme zieht Getragenes ein, Bargeld bleibt; C8 hängt sich an dieselbe Stelle (Haken taschen)."
     },
     "docs/plan/verbindungen.md": {
-     "zitat": "GTA V kennt rund 50 „schockierende Ereignisse“, auf die Leute reagieren können, darunter",
-     "regel": "Abschnitt 1 gelesen: „sichtbare Waffe“ als Ereignis, auf das Leute reagieren – Vorbild für das Ereignis verdaechtig; Ereignisse wirken eine Runde später."
+     "zitat": "auf die Leute reagieren können, darunter Autounfall, Massenkarambolage",
+     "regel": "Abschnitt 1 gelesen: GTA V „sichtbare Waffe“ als Ereignis, auf das Leute reagieren – Vorbild für verdaechtig und vermummt; Ereignisse wirken eine Runde später."
     },
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
