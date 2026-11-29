@@ -333,8 +333,9 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
       if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kVoll, kW, kVerk, kVor]) => { const A = window.__ausbauA(), fd = A.a8.fd, wi = window.__wirtschaft(), g = window.__geld().g, aus = { meld: [] };
           __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); let L = wi.hier(); aus.laden = L && L.id; aus.art = L && L.art; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Trödel');
           if (!L || L.art !== 'troedel') return aus;
-          // der Trödler muss offen sein: sonst 24 Spielstunden vorspulen (höchstens 3-mal, Sonntag)
-          aus.vorgespult = 0; while (fd._zu(wi.w.laeden.get(L.id)) && aus.vorgespult < 3) { eval(kVor); __schritt(0.05, 2); aus.vorgespult++; }
+          // der Trödler muss offen sein: sonst auf den nächsten Tag 10 Uhr stellen (höchstens 3-mal, Sonntag); dazu einmal der Knopf „24 Spielstunden vorspulen“ (Meldung)
+          eval(kVor); __schritt(0.05, 2); aus.knopf24 = A.a8.meldung();
+          aus.vorgespult = 0; while (fd._zu(wi.w.laeden.get(L.id)) && aus.vorgespult < 3) { const W8 = A.a8.W; W8.uhr.t = (Math.floor(W8.uhr.t / 86400) + 1) * 86400 + 10 * 3600; __schritt(0.05, 2); aus.vorgespult++; }
           aus.offen = !fd._zu(wi.w.laeden.get(L.id)); const g0 = fd.z.gewuehlt;
           for (let n = 0; n < 60 && !fd.tasche.length; n++) { eval(kVoll); __schritt(0.05, 2); eval(kW); aus.meld.push(A.a8.meldung()); }
           aus.gewuehlt = fd.z.gewuehlt - g0; aus.tasche = fd.tasche.length; aus.wert = fd.tasche.reduce((a, s) => a + window.K3.Fund3.ankauf_pf(s.wert_pf), 0); aus.leer_danach = !!fd.zuletzt && fd._leer(fd.dinge().find(d => d.id === fd.zuletzt.ding));
@@ -349,6 +350,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         console.log('A8a:', JSON.stringify(Object.assign({}, r, { meld: (r.meld || []).slice(-3), n_meld: (r.meld || []).length })));
         if (!r.laden || r.art !== 'troedel' || !r.text) f.push('A8a: Sprungpunkt steht nicht am genannten Trödler ' + JSON.stringify(r));
         else if (!r.offen) f.push('A8a: Trödler nach 3-mal Vorspulen noch zu ' + JSON.stringify(r));
+        else if (!/24 Spielstunden vorgespult/.test(r.knopf24 || '')) f.push('A8a Knopf 24 Spielstunden: ' + r.knopf24);
         else if (!(r.tasche >= 1) || r.gewuehlt !== r.meld.length || !r.leer_danach || !(r.kaestchen > 0) || r.meld.some(m => /hier ist nichts|schon durchwühlt|erst aussteigen/.test(m))) f.push('A8a Durchwühlen: ' + JSON.stringify(r));
         else if (!/Verkaufen .*: \d+ Stück für/.test(r.verk) || r.plus !== r.wert || r.kasse !== 0 || r.tasche_nach !== 0 || r.ids !== 1 || !/Tasche: 0 von 8/.test(r.zettel || '')) f.push('A8a Verkaufen: ' + JSON.stringify(r));
         else if (!/^Durchwühlen: /.test(r.cmeld || '') || /hier ist nichts/.test(r.cmeld) || !r.cding || r.cding[0] !== 'C' || !r.ctext) f.push('A8a Container: ' + JSON.stringify(r));

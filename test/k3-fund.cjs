@@ -133,15 +133,18 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     if (!n) f.push('Fall leer: kein Container ohne Mixtape-Nähe'); beleg.push('Container ' + (100 * k / (n + nm)).toFixed(1) + ' % Kram'); }
   // Sperrmüll: nur am Termin des Viertels (Tag 3, 7, 11 … im 30-Tage-Kreis), dort 8 % der Tonnenplätze; 1–3 Stück Kram (50/35/15), Tonträger 25 % (nahe Mixtape 50 %), kein Kleingeld; hängt an Saat und Tag
   { let n = 0, s_ = 0, falsch = 0; const kn = [0, 0, 0, 0], tn = [0, 0], tm = [0, 0]; let geld = 0;
-    for (let d = 0; d < 600; d++) { const M = FU.sperrmuell(7, d, FD.tonnen), k = d % SOLL.sperr_zyklus; for (const h of M) { const t = FD.tonnen.find(x => x.haus === h); if (TERMIN(t.v) !== k) falsch++; } s_ += M.length; n += FD.tonnen.filter(t => TERMIN(t.v) === k).length;
-      if (d < 300) for (const h of M) { const I = FU.inhalt(7, d, sperrDing(h, d)), kr = I.stuecke.filter(q => q.art === 'kram').length, tt = I.stuecke.filter(q => q.art === 'tontraeger').length, t = FD.tonnen.find(x => x.haus === h);
+    let gleich = 0, mehr = 0; for (let d = 0; d < 1500; d++) { const M = FU.sperrmuell(7, d, FD.tonnen), k = d % SOLL.sperr_zyklus; for (const h of M) { const t = FD.tonnen.find(x => x.haus === h); if (TERMIN(t.v) !== k) falsch++; } s_ += M.length; n += FD.tonnen.filter(t => TERMIN(t.v) === k).length;
+      if (d < 1500) for (const h of M) { const I = FU.inhalt(7, d, sperrDing(h, d)), kr = I.stuecke.filter(q => q.art === 'kram').length, tt = I.stuecke.filter(q => q.art === 'tontraeger').length, t = FD.tonnen.find(x => x.haus === h);
+        if (kr >= 2) { mehr++; const w = I.stuecke.filter(q => q.art === 'kram').map(WERT); if (w.every(v => v === w[0])) gleich++; }
         kn[Math.min(3, kr)]++; (t.mix ? tm : tn)[tt ? 1 : 0]++; if (I.pf) geld++; if (tt > 1) f.push('Sperrmüll mit ' + tt + ' Tonträgern'); } }
     if (falsch) f.push(falsch + ' Sperrmüll außerhalb des Termins seines Viertels');
     band('Sperrmüll am Termin', s_ / n, SOLL.sperr_p, 0.006);
     for (const v of VIERTEL) { const d = terminTag(0, v); if (!FU.sperrmuell(7, d, FD.tonnen).length && FD.tonnen.filter(t => t.v === v).length > 30) f.push('Viertel ' + v + ' ohne Sperrmüll am Termin Tag ' + d); }
     if (kn[0]) f.push(kn[0] + ' Sperrmüll ohne Kram');
-    const ns = kn[1] + kn[2] + kn[3]; for (let i = 0; i < 3; i++) band('Sperrmüll ' + (i + 1) + ' Stück', kn[i + 1] / ns, SOLL.sperr_n[i], 0.03);
-    band('Sperrmüll Tonträger', tn[1] / (tn[0] + tn[1]), SOLL.sperr_ton, 0.03); if (tm[0] + tm[1] < 200) f.push('Fall leer: ' + (tm[0] + tm[1]) + ' Sperrmüll nahe Mixtape'); else band('Sperrmüll Tonträger nahe Mixtape', tm[1] / (tm[0] + tm[1]), SOLL.sperr_ton_mix, 0.08);
+    // Lauf 9, Gegenproben: 1 500 Tage (rund 13 000 Sperrmüll), Bänder kleiner als die kleinste Verfälschung (0,05)
+    const ns = kn[1] + kn[2] + kn[3]; for (let i = 0; i < 3; i++) band('Sperrmüll ' + (i + 1) + ' Stück', kn[i + 1] / ns, SOLL.sperr_n[i], 0.015);
+    band('Sperrmüll Tonträger', tn[1] / (tn[0] + tn[1]), SOLL.sperr_ton, 0.015); if (tm[0] + tm[1] < 1000) f.push('Fall leer: ' + (tm[0] + tm[1]) + ' Sperrmüll nahe Mixtape'); else band('Sperrmüll Tonträger nahe Mixtape', tm[1] / (tm[0] + tm[1]), SOLL.sperr_ton_mix, 0.04);
+    if (!(mehr > 500) || gleich > 0.3 * mehr) f.push('Sperrmüll mit mehreren Stücken: ' + gleich + ' von ' + mehr + ' mit lauter gleichen Werten');
     if (geld) f.push(geld + ' Sperrmüll mit Kleingeld');
     { let gl = 0, m = 0; for (let d = 0; d < 60; d++) { const a = new Set(FU.sperrmuell(5, d, FD.tonnen)); m += a.size; gl += FU.sperrmuell(6, d, FD.tonnen).filter(h => a.has(h)).length; } if (gl > 0.25 * m) f.push('Sperrmüll andere Saat: ' + gl + ' von ' + m + ' gleich'); }
     { let gl = 0, m = 0; for (let d = 0; d < 30; d++) { const a = new Set(FU.sperrmuell(5, d, FD.tonnen)); m += a.size; gl += FU.sperrmuell(5, d + 30, FD.tonnen).filter(h => a.has(h)).length; } if (gl > 0.25 * m) f.push('Sperrmüll im nächsten Kreis gleich: ' + gl + ' von ' + m); }
@@ -152,7 +155,8 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     else for (const [start, z] of [[0, [-8 * 60 - 1, false]], [0, [-8 * 60 + 1, true]], [0, [9 * 60 - 1, true]], [0, [9 * 60 + 1, false]], [d * TAG - 3 * 3600, [-60, true]], [d * TAG + 8 * 3600, [8 * 60 + 30, true]]]) {
       const T2 = welt({ saat: SAAT, start }), ziel = d * TAG + z[0] * 60; if (ziel > T2.W.uhr.t) T2.W.laufe(ziel - T2.W.uhr.t); const ist = da(T2);
       if (z[1] ? (ist.size !== M.length || M.some(h => !ist.has(h))) : ist.size) f.push('Start ' + (start / 3600).toFixed(0) + ' h, ' + (z[0] / 60).toFixed(2) + ' h zum Termin: ' + ist.size + ' statt ' + (z[1] ? M.length : 0));
-      if (z[1]) { const q = T2.k.dinge().find(x => x.art === 'sperrmuell' && x.haus === M[0]), t = FD.tonnen.find(x => x.haus === M[0]); if (!q || q.s !== t.s || q.mix !== t.mix || q.b !== t.b || q.x !== t.x || q.y !== t.y) f.push('Sperrmüll-Felder ≠ Tonnenplatz: ' + JSON.stringify(q)); } }
+      if (z[1]) for (const h of [M.find(h => FD.tonnen.find(x => x.haus === h).s !== 'einfach'), M.find(h => FD.tonnen.find(x => x.haus === h).mix === 1)]) { if (!h) { f.push('Fall leer: Sperrmüll an Tag ' + d + ' ohne Platz der Schicht ≠ einfach oder nahe Mixtape'); continue; }
+        const q = T2.k.dinge().find(x => x.art === 'sperrmuell' && x.haus === h), t = FD.tonnen.find(x => x.haus === h); if (!q || q.s !== t.s || q.mix !== t.mix || q.b !== t.b || q.x !== t.x || q.y !== t.y) f.push('Sperrmüll-Felder ≠ Tonnenplatz: ' + JSON.stringify(q)); } }
     beleg.push('Sperrmüll in der Welt vom Vorabend 16 Uhr bis 9 Uhr (Spielstart, anderer Starttag)'); }
   merke(T, 'F2');
   pruef('F2 Orte und Inhalt', !f.length, ton.length + ' Tonnen, ' + con.length + ' Container, ' + spe.length + ' Sperrmüll am Spielstart; ' + beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
@@ -236,7 +240,8 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
       T.W.uhr.t += 6 * TAG - 3600; T.W.laufe(60); const n1 = T.k.tasche.length, r2 = T.k.wuehle(); if (!r2 || !r2.ok || T.k.tasche.length !== n1 + 1 || WERT(T.k.tasche[n1]) !== WERT(FU.inhalt(SAAT, d + 7, t).stuecke[0])) f.push('nach 6 Tagen Sprung: ' + JSON.stringify(r2) + ' statt Inhalt von Tag d+7');
       erwarte(f, 'nach dem Sprung zweimal', T.k.wuehle(), 'leer');
       // Sprung ohne Schritt danach (die Uhr springt, dann gleich „Durchwühlen“): schon der neue Tag
-      { const T4 = welt(); bis(T4.W, d, 10); T4.W.uhr.t += TAG; an(T4.W, t.x, t.y); const r4 = T4.k.wuehle(); if (!r4 || !r4.ok || !T4.k.tasche.length || WERT(T4.k.tasche[0]) !== WERT(FU.inhalt(SAAT, d + 1, t).stuecke[0])) f.push('Sprung ohne Schritt: ' + JSON.stringify(r4) + ' statt Inhalt von Tag d+1'); }
+      { const t4 = both.find(x => JSON.stringify(FU.inhalt(SAAT, d, x)) !== JSON.stringify(FU.inhalt(SAAT, d + 1, x))), T4 = welt(); bis(T4.W, d, 10); T4.W.uhr.t += TAG; an(T4.W, t4.x, t4.y); const r4 = T4.k.wuehle();
+        if (!r4 || !r4.ok || JSON.stringify(r4.stuecke) !== JSON.stringify(FU.inhalt(SAAT, d + 1, t4).stuecke)) f.push('Sprung ohne Schritt: ' + JSON.stringify(r4) + ' statt Inhalt von Tag d+1'); }
       beleg.push(t.id + ': leer 24 Spielstunden (auch über Mitternacht), danach der Inhalt des Tags; nach einem Sprung über 6 Tage der Inhalt des Tags'); }
     // eine Tonne, die an Tag d nicht angefasst wird, gibt an Tag d+1 nur den Inhalt von d+1 (nichts stapelt sich)
     const z = FD.tonnen.filter(t => FU.inhalt(SAAT, d, t).stuecke.length && !FU.inhalt(SAAT, d + 1, t).stuecke.length && !FU.inhalt(SAAT, d + 1, t).pf && ![d, d + 1].some(x => sperrHaus(SAAT, x).has(t.haus)));
@@ -335,6 +340,9 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     // Fassung 2: der Zeitpunkt des Griffs gehört zum Zustand (24 Stunden leer) – gleiches Durchwühlen heißt zur selben Spielzeit
     const T0 = welt(); bis(T0.W, d, 9); an(T1.W, N[0].x, N[0].y); T1.k.wuehle(); an(T2.W, N[0].x, N[0].y); T2.k.wuehle(); T0.W.laufe(60); T1.W.laufe(60); T2.W.laufe(60);
     if (T1.W.pruefsumme() === T0.W.pruefsumme()) f.push('Prüfsumme sieht die leere Tonne nicht'); if (T1.W.pruefsumme() !== T2.W.pruefsumme()) f.push('gleiches Durchwühlen, verschiedene Prüfsumme');
+    // dieselbe Tonne eine Minute später durchwühlt: anderer Zustand (bis wann sie leer ist)
+    { const A1 = welt(), A2 = welt(); bis(A1.W, d, 9); bis(A2.W, d, 9); an(A1.W, N[1].x, N[1].y); an(A2.W, N[1].x, N[1].y); A1.k.wuehle(); A1.W.laufe(60); A2.W.laufe(60); A2.k.wuehle(); A1.W.laufe(60); A2.W.laufe(60);
+      if (A1.W.pruefsumme() === A2.W.pruefsumme()) f.push('Prüfsumme sieht die Zeit des Griffs nicht'); }
     an(T1.W, K[0].x, K[0].y); T1.k.wuehle(); T1.W.laufe(60); T2.W.laufe(60); if (T1.W.pruefsumme() === T2.W.pruefsumme()) f.push('Prüfsumme sieht die Tasche nicht');
     // jeder Teil für sich, bei gleichen Zählern und gleicher Länge (Lauf 9: die Zähler allein verrieten jede Änderung)
     const T3 = welt(); bis(T3.W, d, 9); const tt = tonnenMit(SAAT, d, 'tontraeger')[0]; if (tt && K[1]) { an(T3.W, tt.x, tt.y); T3.k.wuehle(); an(T3.W, K[1].x, K[1].y); T3.k.wuehle();
@@ -395,9 +403,9 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     const teuer = KK[0], billig = KK.find(x => ankauf(x[1]) < ankauf(teuer[1])); if (!billig) return f.push('V15 Fall leer'); for (const [t] of [teuer, billig]) { an(T.W, t.x, t.y); T.k.wuehle(); }
     vor(T.W, TR); const pid = T.w.pool.id, p = st(T.g, pid); if (p > 0) T.g.vernichte(pid, p, 'entwickler'); T.g.schoepfe(pid, ankauf(billig[1]), 's', 'entwickler'); const b0 = bar(T.g).s, r = T.k.verkaufe(TR.id);
     if (!r || !r.ok || r.n !== 1 || bar(T.g).s - b0 !== ankauf(billig[1]) || T.k.tasche.length !== 1 || WERT(T.k.tasche[0]) !== teuer[1]) f.push('V15 ' + JSON.stringify(r) + ', Tasche ' + JSON.stringify(T.k.tasche.map(WERT))); });
-  fall('V14 das nächste Ding, nicht der Sperrmüll zuerst', () => { let fund = null; for (let x = 33; x < 300 && !fund; x++) { const M = new Set(FU.sperrmuell(SAAT, x, FD.tonnen)); for (const a of FD.tonnen) { if (!M.has(a.haus)) continue; const c = FD.tonnen.find(b => b !== a && !M.has(b.haus) && Math.hypot(a.x - b.x, a.y - b.y) > 4 && Math.hypot(a.x - b.x, a.y - b.y) < 5.5); if (c) { fund = [a, c, x]; break; } } }
+  fall('V14 das nächste Ding, nicht der Sperrmüll zuerst', () => { let fund = null; for (let x = 33; x < 300 && !fund; x++) { const M = new Set(FU.sperrmuell(SAAT, x, FD.tonnen)); for (const a of FD.tonnen) { if (!M.has(a.haus)) continue; const c = FD.tonnen.find(b => b !== a && !M.has(b.haus) && Math.hypot(a.x - b.x, a.y - b.y) > 4 && Math.hypot(a.x - b.x, a.y - b.y) < 5.2); if (c) { fund = [a, c, x]; break; } } }
     if (!fund) return f.push('V14 Fall leer'); const [a, c, x] = fund, T = welt({ regeln: { wuehl_m: 3 } }); bis(T.W, x, 7); const L = Math.hypot(c.x - a.x, c.y - a.y); an(T.W, a.x + (c.x - a.x) / L * (L / 2 + 0.3), a.y + (c.y - a.y) / L * (L / 2 + 0.3));
-    const r = T.k.wuehle(); if (!r || !r.ok || r.ding !== c.id) f.push('V14 ' + JSON.stringify(r) + ' statt ' + c.id + ' (Sperrmüll an ' + a.id + ' weiter weg)'); });
+    if (Math.hypot(T.W.spieler.x - a.x, T.W.spieler.y - a.y) > 3) f.push('V14 Fall: Sperrmüll außer Reichweite'); const r = T.k.wuehle(); if (!r || !r.ok || r.ding !== c.id) f.push('V14 ' + JSON.stringify(r) + ' statt ' + c.id + ' (Sperrmüll an ' + a.id + ' weiter weg)'); });
   fall('V18 ohne Welt kein Absturz', () => { const g = new G3.Geld({ orte: kopie(GO) }), w = new W3.Wirtschaft({ daten: kopie(WD), tabellen: TAB, geld: g }), k = new FU.Fund({ wirtschaft: w, geld: g, daten: kopie(FD), laeden: WD }); const r = k.wuehle(); if (!r || r.ok) f.push('V18 ' + JSON.stringify(r)); });
   pruef('F9 Befunde des zweiten Prüfers', !f.length, Object.entries(F9).map(([n, ok]) => (ok ? '✔ ' : '✗ ') + n).join(' · ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
   if (A_.includes('--ausgangswert')) fs.writeFileSync(path.join(ROOT, 'art/karte3/fund-ausgangswert-f9.txt'), 'Ausgangswert F9 am Kern ' + path.relative(ROOT, KERN) + ' (Lauf 9, ' + new Date().toISOString() + '):\n' + Object.entries(F9).map(([n, ok]) => (ok ? '  grün ' : '  ROT  ') + n).join('\n') + '\n' + f.join('\n') + '\n');

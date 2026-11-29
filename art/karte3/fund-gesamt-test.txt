@@ -1,13 +1,14 @@
 ✔ GF1 Fund in der Gesamtwelt
-✔ GF2 Festnahme und Gewahrsam
+✔ GF2 Festnahme, Gewahrsam und drinnen
 ✔ GF3 im eigenen Auto und als Fahrgast
 ✔ GF4 Trödler der echten Wirtschaft
 ✔ GF5 Gleichlauf und unberührt
   rot GF1 Fund meldet sich nicht an – 4 von 5 (rot: GF1)
   rot GF1 eigener Topf statt der Wirtschaft der Welt – 4 von 5 (rot: GF5)
   rot GF2 Gewahrsam nicht verbunden – 4 von 5 (rot: GF2)
+  rot GF2 drinnen nicht verbunden – 4 von 5 (rot: GF2)
   rot GF3 Auto zählt nicht – 4 von 5 (rot: GF3)
   rot GF3 nur das Auto zählt – 4 von 5 (rot: GF3)
   rot GF4 Türen der Läden fehlen – 4 von 5 (rot: GF4)
   rot GF5 andere Saat – 3 von 5 (rot: GF1 GF4)
-ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 7 von 7
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 8 von 8

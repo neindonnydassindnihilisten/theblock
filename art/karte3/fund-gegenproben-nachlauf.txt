@@ -1,0 +1,9 @@
+Nachlauf der Gegenproben A8a (Lauf 9, 29.11.2026, 01:45): voller Lauf 116 von 123 (art/karte3/fund-gegenproben-voll-lauf9.txt); die 7 nicht erkannten nach neuen Fällen (Sperrmüll 1 500 Tage und engere Bänder, Felder am Platz der Schicht ≠ einfach und nahe Mixtape, gleiche Werte im Sperrmüll, Paar in Reichweite, Sprung ohne Schritt mit verschiedenem Inhalt, Zeit des Griffs) einzeln:
+rot  F7 Prüfsumme ohne Zeit des Griffs – ERGEBNIS: 8 von 9 rot: F7
+rot  F2 Sperrmüll Tonträger 30 % – ERGEBNIS: 8 von 9 rot: F2
+rot  F2 Sperrmüll ohne Schicht des Platzes – ERGEBNIS: 8 von 9 rot: F2
+rot  F2 Sperrmüll ohne Mixtape-Nähe – ERGEBNIS: 8 von 9 rot: F2
+rot  F2 Sperrmüll-Stücke alle gleicher Wert (Prüfer V14) – ERGEBNIS: 8 von 9 rot: F2
+rot  F3 Sperrmüll vor dem Nächsten – ERGEBNIS: 8 von 9 rot: F9
+rot  F4 Stand nur im Schritt nachgezogen – ERGEBNIS: 8 von 9 rot: F4
+Gegenproben zusammen: 123 von 123 (116 im vollen Lauf, 7 nach den neuen Fällen einzeln)

@@ -27455,8 +27455,183 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A8 „Fundsachen und Flohmarkt“; erfahrungen.md 10 (Fundregeln: auf Gehweg und Straße nur Pfand, alles andere in Sachen – Sperrmüll, Tonnen, Container –, was es wo gibt, hängt am Ort, durchwühlte Sachen eine Weile leer), 19 (keine geheimen Belohnungen; Tonträger als Sammelstücke, Feinheiten später), 20 Lehre 2 (der Ort entscheidet); ideen.md (Flohmarkt in der Altstadt: wechselndes Angebot, Feilschen, eigener Stand). Zahlen nach Vorschlag, kippbar. Namen der Stücke, Aussehen, Sprüche: nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ortsdaten aus der Karte (Tonnenplätze, Container, Flohmarkt-Fläche)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fund-daten.json",
+       "enthaelt": [
+        "\"tonnen\"",
+        "\"container\"",
+        "\"flohmarkt\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel mit Quellen, Annahmen, Verbindungsplan und Befunden des zweiten Prüfers",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fund-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "### Befunde des zweiten Prüfers (A8a"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fund-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kern Fundsachen Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/fund.js",
+       "enthaelt": [
+        "Fassung 2",
+        "sperr_zyklus",
+        "drinnen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test mit Gegenproben (voller Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fund-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt zuerst (Ausgangswert) und grün mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fund-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Verknüpfung in gesamt.js (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt.js",
+       "enthaelt": [
+        "Paket A8a (29.11.2026, Auftrag 2026-11-29-0010-ausbau-a)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkte in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A8 – Tonnen durchwühlen und beim Trödler verkaufen",
+        "Test: A8 – Container am Lager",
+        "fundzettel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ladetest der Probe der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf9.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA19"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: wirtschaft.json haeuser (3 371 bewohnte Häuser, Schicht, Bewohner), gehwege.json tueren (alle 3 371 mit Tür), haeuser.json koerper (100 Häuser Art platte in 8 Blöcken), laeden (Container-Arten 18, troedel 11, mixtape 2), karte.json sonderflaechen „Flohmarkt“; preise.json fund [2,40] = „Geld, das auf der Straße liegt“ (alt/src/05-preise.js nachgelesen, umgedeutet), KLASSE[].beute (umgedeutet), platte:40 gehört zum Heft (nicht übernommen).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen) an den Daten geprüft; Annahme 2 (zwei Dinge nie in 1,5 m) war nur an Tonnen geprüft und falsch – vom zweiten Prüfer gefunden, berichtigt (LA19).",
+    "f3": "Ursachen an ihrer Stelle: Tonnen im Plattenbau als Müllplatz in den Daten (Generator der Daten), Sperrmüll als Termin statt Zufall je Feld, Leere als Zeitraum statt Tageswechsel; keine Grenze verschoben (F56), ein falsch hergeleiteter Sollwert gestrichen (LA8 c).",
+    "f4": "test/k3-fund.cjs vor dem Kern (Ausgangswert „Kern fehlt“), test/k3-fund-gesamt.cjs vor der Verknüpfung (0/5), 123 Gegenproben, F9 am Kern Fassung 1 (art/karte3/fund-ausgangswert-f9.txt), Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Zettel „Fundsachen“ links, Kästchen an Tonnen (grau), Containern (blau), Sperrmüll (braun) in der Probe-Spieldatei der Spur; Ladetest geht den Sprungpunkt am Trödler über die Knöpfe ab (zum nächsten Ding, durchwühlen, verkaufen) und den am Container.",
+    "f6": "Kleinster Schritt: neuer Kern fund.js, Daten fund_daten.py, Verknüpfung in gesamt.js, Block in der Probe der Spur; nicht angefasst: Hauptspieldatei (byte-gleich geprüft), fahren.js, verkehr.js, welt_motor.html, alt/, npc.js, kleinkram.js."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Aktivitäten: Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt.",
+     "regel": "Fundsachen und Flohmarkt sind im Umfang angekreuzt; „Ja, Claude entscheidet“ – jede Wahl kippbar in wahlen-a.md."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Leere hat ein Ende (24 Spielstunden), Sperrmüll ein Ende (Abfuhr um 9 Uhr); Zustände aus der Uhr, nicht aus Ereignissen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Durchwühlte Sachen sind eine Weile leer.",
+     "regel": "Leer 24 Spielstunden (Fassung 2), nicht bis Mitternacht; was es wo gibt, hängt am Ort (Schicht, Bewohner, Mixtape-Nähe)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; 20 Befunde als Fehler eingearbeitet (Fassung 2, Bauzettel Abschnitt 6)."
+    }
+   }
   }
  ]
 }
