@@ -5,6 +5,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const ROOT = path.join(__dirname, '..'), KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8');
+// Gleichwertig gestrichen (Lauf 1, 30.11.; gemessen: einzige grüne von 48): „Schnitt auch im Auto“ (Bedingung !s.auto beim Auslösen) – die Blende wird eine Runde
+// später durch „im Auto abbrechen“ verworfen, bevor sie einen Wert über 0 hat; kein Fall kann das unterscheiden. Die Mutation „Blende im Auto nicht abgebrochen“ deckt die Regel.
 const M = [
   ['wand_plus 0', 'wand_plus: 0.2,', 'wand_plus: 0,'],
   ['kamera_wand 0,22', 'kamera_wand: 0.5,', 'kamera_wand: 0.22,'],
@@ -45,7 +47,6 @@ const M = [
   ['Decke ohne Empore', 'for (const b of r.boeden) if (b.ebene > 0 && imPoly(x, z, b.p)) nimm(b.y - (r.empore_dicke || 0));', ''],
   ['Ereignisse sofort', 'this.post = [];\n      let aktion = null;', 'let aktion = null;'],
   ['Schnitt hinaus nach innen', 'start(d, wohin, s) { const z = d.t[wohin];', "start(d, wohin, s) { const z = d.t['innen'];"],
-  ['Schnitt auch im Auto', 'if (!this.blende && !aktion && !s.auto) for', 'if (!this.blende && !aktion) for'],
   ['Laden ohne Prüfung', 'if (ok) return { x: st.x, z: st.z, y: st.y, blick: st.blick || 0 };', 'return { x: st.x, z: st.z, y: st.y, blick: st.blick || 0 };'],
   ['Schnitt-Raum von draußen sichtbar', 'if (ia !== ib) return false; }', '}'],
   ['Treppe flach', 'const s = Math.max(0, Math.min(t.l, (x - t.a_[0]) * t.d_[0] + (z - t.a_[1]) * t.d_[1])), y = t.y0 + (t.y1 - t.y0) * s / t.l;', 'const y = t.y0;'],

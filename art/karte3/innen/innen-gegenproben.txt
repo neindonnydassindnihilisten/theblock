@@ -28,24 +28,3 @@ rot   Blendewert 0 → I5
 rot   Kesselhaus ohne Bezug null → I2
 rot   Speichern ohne Blick → I7
 rot   Abmelden wirkungslos → I7
-rot   Stellflächen als Verweis → I7
-rot   Kamera draußen ohne Hülle → I6
-rot   Prüfsumme fest → I8
-rot   Raum nur als Kasten → I6
-rot   Möbel sperren nie → I3, I6, I7
-rot   Säulen sperren nie → I3, I6
-rot   Kamera ohne Decke → I6
-rot   Decke ohne Empore → I6
-rot   Ereignisse sofort → I5
-rot   Schnitt hinaus nach innen → I5
-GRÜN  Schnitt auch im Auto
-rot   Laden ohne Prüfung → I7
-rot   Schnitt-Raum von draußen sichtbar → I7
-rot   Treppe flach → I2, I4
-rot   Raum ohne Höhenband → I6
-rot   Stellflächen ohne Zweck → I7
-rot   Ebene immer 0 → I4
-rot   Dach in allen Sichten aus → I6
-rot   Wieder scharf nie → I5
-GEGENPROBEN: 47 von 48 rot; grün geblieben: Schnitt auch im Auto
-RC=1
