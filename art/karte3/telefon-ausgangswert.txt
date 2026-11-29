@@ -1,0 +1,10 @@
+Ausgangswert: src/k3/telefon.js fehlt (Cannot find module '/home/claude/theblock/src/k3/telefon.js')
+  ✗ T1 Geld stimmt – fehlt
+  ✗ T2 Zellen und Klingeln – fehlt
+  ✗ T3 Kurier – fehlt
+  ✗ T4 Fahrdienst – fehlt
+  ✗ T5 Lohn und Ruf – fehlt
+  ✗ T6 Stufe nach Ruf – fehlt
+  ✗ T7 Sperren – fehlt
+  ✗ T8 Ereignisse und Gleichlauf – fehlt
+ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt

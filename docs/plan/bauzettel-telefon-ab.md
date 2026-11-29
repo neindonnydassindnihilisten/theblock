@@ -28,7 +28,7 @@ Kein Gespräch, keine Stimme, keine Sprüche (Platzhalter); keine Arten mit Kamp
 | Telefon ↔ Polizei II | liest `z.festnahmen` (Zähler, LA7/LA10) und `gewahrsam` | Auftrag überlebt eine Festnahme (auch im Zeitsprung) | T7 |
 | Telefon ↔ Fahren (eigenes Auto) | Übergabe `auto()` → `{id, v}` oder nichts | Fahrgast steigt in ein fahrendes Auto, bleibt nach dem Aussteigen drin | T4 |
 | Telefon ↔ Mitfahren, Taxi, Bahn | Übergabe `unterwegs()` | Abnehmen oder Übergabe als Fahrgast | T7 |
-| Telefon ↔ Ereignisse | `melde` je Annahme, Übergabe, Ende | mehr als 3 Ereignisse je Auftrag; Ereignis ohne Vorgang | T8 |
+| Telefon ↔ Ereignisse | `melde` je Annahme, Übergabe, Ende | mehr als 4 Ereignisse je Auftrag (angenommen, 2 Übergaben, Ende); Ereignis ohne Vorgang | T8 |
 | Telefon ↔ Uhr | Fenster aus `uhr.t`; Fristen als Spielzeit-Ende (echte Sekunden × Tempo beim Annehmen) | Auftrag ohne Ende (Grundsatz 12); Frist hält über einen Zeitsprung | T3, T4 (Sprung) |
 
 ## 4. Regeln mit Zahlen (alle **A**, entschieden nach Vorschlag, 27.–29.11., kippbar)
