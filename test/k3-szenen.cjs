@@ -14,8 +14,9 @@ const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = la
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['Z1 Takt und Auswahl', 'Z2 Prügelei', 'Z3 Handtaschenraub', 'Z4 Der Spieler stört, Blase', 'Z5 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
+// opfer_m: Fassung 4 (Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“)
 const SOLL = {
-  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
+  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
   meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60', arten_n: 2000, arten_tol: 0.035,
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
@@ -106,6 +107,19 @@ versuch(0, () => { (() => {
   (() => { const T = welt({ regeln: AUS }), F = T.F; let i = -1; for (let k = 0; k < F.K.length; k++) { const K = F.K[k]; if (K[2] !== 'uebergang' || !(K[3] >= 6)) continue; const m = F.neu(k, 1, true), q = F.lage(m); F.entferne(m, 'test'); if (Math.hypot(q.x - SOLL.meile.x, q.y - SOLL.meile.y) < 400) { i = k; break; } }
     if (i < 0) { f.push('Übergang: Fall leer'); return; } const a = F.neu(i, 1, true), b = F.neu(i, 3, true); for (const m of [a, b]) { m.v = 0; m.seite = 0.3; m.npc = { gruppe: 'Kriminelle', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; } const s = sp(T), q = F.lage(a); s.x = q.x + 3; s.y = q.y;
     if (F.K[a.e][2] !== 'uebergang') { f.push('Übergang: Läufer nicht auf dem Übergang'); return; } for (const art of ['pruegelei', 'raub']) { const w = T.Z.waehle_paar(art); if (w && (w.includes(a.nr) || w.includes(b.nr))) f.push('Paar auf dem Übergang gewählt (' + art + ')'); } })();
+  // Fassung 4 (Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): ein Krimineller nimmt sich ein Opfer bis 10 m (10,0 ja, 10,1 nein) – die Prügelei bleibt bei 3 m
+  for (const [name, d, soll_r, soll_p] of [['Raub 10,0 m', SOLL.opfer_m, true, false], ['Raub 10,1 m', SOLL.opfer_m + 0.1, false, false], ['Raub 3,0 m', SOLL.paar_m, true, true]]) (() => {
+    const T = welt({ regeln: AUS }); const P = paar(T, d, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); if (Math.abs(dist(T, P.a, P.b) - d) > 1e-6) { f.push(name + ': Fall leer'); return; }
+    const has = w => !!w && w.includes(P.a.nr) && w.includes(P.b.nr), wr = T.Z.waehle_paar('raub'), wp = T.Z.waehle_paar('pruegelei');
+    if (has(wr) !== soll_r) f.push(name + ': Raub-Paar ' + JSON.stringify(wr)); if (has(wp) !== soll_p) f.push(name + ': Prügelei-Paar ' + JSON.stringify(wp)); })();
+  // ohne Paar für die Prügelei, aber mit Krimineller und Opfer bis 10 m: es wird ein Raub (statt „kein Paar“); ohne Kriminellen bleibt es „kein Paar“; gibt es ein Paar, bleibt es die Prügelei
+  for (const [name, d, gr, soll] of [['Raub statt Prügelei', 8, 'Kriminelle', 'raub'], ['ohne Kriminellen kein Paar', 8, 'Normale', null], ['Paar da: Prügelei', 2, 'Kriminelle', 'pruegelei']]) (() => {
+    const T = welt({ regeln: { takt_s: 1e9, anteil_raub: 0 } }); const P = paar(T, d, { v: 0, pa: { gruppe: gr } }); schritte(T, 1); const z0 = T.Z.z.ohne_paar, r = T.Z.starte(null, null, null);
+    if (soll === null) { if (r.ok || r.grund !== 'kein_paar' || T.Z.z.ohne_paar !== z0 + 1) f.push(name + ': ' + JSON.stringify(r)); return; }
+    if (!r.ok || r.art !== soll) f.push(name + ': ' + JSON.stringify(r)); else if (soll === 'raub' && (r.taeter !== P.a.nr || r.opfer !== P.b.nr)) f.push(name + ': Täter/Opfer ' + JSON.stringify(r)); })();
+  // von Hand mit gegebenem Paar (Knöpfe der Probe, Prüffälle): gewürfelt wird die Art, aber kein „Raub statt Prügelei“ – das gilt nur für die Auswahl im Takt
+  (() => { const T = welt({ regeln: { takt_s: 1e9, anteil_raub: 0 } }); const P = paar(T, 8, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); const r = T.Z.starte(null, P.a, P.b);
+    if (!r.ok || r.art !== 'pruegelei') f.push('von Hand (Paar 8 m, Krimineller): ' + JSON.stringify(r)); if (T.Z.szene) T.Z.beende('test'); })();
   // Raub nur mit einem Kriminellen im Paar; Arten über viele Szenen je rund zur Hälfte (Paar mit einem Kriminellen)
   (() => { const T = welt({ regeln: AUS }); const P = paar(T, 2, { v: 0 }); schritte(T, 1); if (T.Z.waehle_paar('raub')) f.push('Raub-Paar ohne Kriminellen'); const r = T.Z.starte('raub', P.a, P.b); if (!r || r.ok || r.grund !== 'kein_taeter') f.push('Raub ohne Kriminellen: ' + JSON.stringify(r));
     P.b.npc.gruppe = 'Kriminelle'; const w = T.Z.waehle_paar('raub'); if (!w || !w.includes(P.b.nr)) f.push('Raub-Paar mit Kriminellem nicht gewählt'); })();
@@ -128,7 +142,7 @@ versuch(0, () => { (() => {
     const e = T.Z.echt; if (Math.abs(T.Z.naechste - (e + SOLL.takt)) > 1e-9) f.push('Takt nach der Prügelei nicht ab dem Beginn: ' + (T.Z.naechste - e)); })();
   (() => { const T = welt({}), n = rd(SOLL.takt); schritte(T, n + rd(10)); if (T.Z.z.ohne_paar !== 1) f.push('ohne Paar: ' + T.Z.z.ohne_paar + ' Versuche in 130 s statt 1');
     if (Math.abs(T.Z.naechste - 2 * SOLL.takt) > 1 / RD + 1e-9) f.push('ohne Paar: nächster Versuch bei ' + T.Z.naechste + ' s statt ' + 2 * SOLL.takt); })();
-  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler ' + SOLL.ort_m + ' ja / ' + SOLL.ort_m + ',5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
+  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Raub: Krimineller und Opfer 10,0 ja / 10,1 nein (Prügelei weiter 3 m), ohne Prügelei-Paar ein Raub statt „kein Paar“; Spieler ' + SOLL.ort_m + ' ja / ' + SOLL.ort_m + ',5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
 })(); });
 
 // ---------- Z2 Prügelei ----------

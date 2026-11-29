@@ -20,7 +20,7 @@ const SOLL = {
   anteil: 0.1, bewaffnet: 0.5, profil: { angst: 20, jaehzorn: 65, gesetz: 10 },
   respekt: { min: -100, max: 100, schlag: -5, schuss: -10, tot: -15, feind: { schlag: 1, schuss: 2, tot: 3 }, schuesse_revier: -2, schlag_pause_s: 20, zurueck_je_h: 2 },
   haltung: { feindlich: -20, krieg: -50, mag: 20 }, sicht_m: 25, vergeltung_m: 20, vergeltung_s: 60,
-  angriff: { zugleich: 4, hinter: 4, faust: { reich: 1.5, takt: 1.2, schaden: 8 }, pistole: { reich: 30, takt: 1.5, p: 0.3, schaden: 15 } },
+  angriff: { zugleich: 4, hinter: 4, faust: { reich: 1.5, takt: 1.2, schaden: 3 }, pistole: { reich: 30, takt: 1.5, p: 0.3, schaden: 15 } },
   bullen_m: 40, bullen_stufe: 1,
   ereignis: { respekt: { reichweite: 0, dauer: 60 }, angriff: { reichweite: 25, dauer: 60 }, schuss: { art: 'gefahr', reichweite: 150, dauer: 60 } },
   meile: { x: 500, y: 1615 }, hafen: { x: 600, y: 1780 }, aussen: { x: 1150, y: 1700 },
@@ -234,7 +234,7 @@ versuch(3, () => { (() => {
     const T2 = welt(); polizei_weg(T2); const M2 = sechs(T2), s2 = sp(T2); schritte(T2, 2); T2.C.setze('meile', -30);
     const d = M2.map(m => { const q = T2.F.lage(m); return [Math.hypot(q.x - s2.x, q.y - s2.y), m.nr, T2.N.frei(q.x, q.y, s2.x, s2.y)]; }).filter(x => x[0] <= SOLL.sicht_m && x[2]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     T2.W.schritt(); const soll = d.slice(0, A.zugleich).map(x => x[1]).sort((a, b) => a - b).join(), ist = [...T2.C.angreifer.keys()].sort((a, b) => a - b).join(); if (soll !== ist) f.push('die nächsten: ' + ist + ' statt ' + soll); })();
-  // Faust: erst ausholen (1,2 s), dann alle 1,2 s 8 Punkte über das Leben; Ereignis crew_angriff
+  // Faust: erst ausholen (1,2 s), dann alle 1,2 s 3 Punkte über das Leben (Fassung 3, Lauf 8: 3 statt 8); Ereignis crew_angriff
   (() => { const T = welt(); polizei_weg(T); const m = stell(T, { crew: 'meile' }); schritte(T, 2); T.C.setze('meile', -30); const e0 = T.ev.length; const t = []; const n = rd(A.faust.takt);
     for (let k = 1; k <= 4 * n + 2; k++) { ran(T, m, 1.0); const l = T.L.leben; T.W.schritt(); if (T.L.leben < l) t.push([k, l - T.L.leben]); if (T.L.leben < 30) T.L.leben = 100; }
     if (t.length < 3) { f.push('Fall leer: ' + t.length + ' Schläge'); return; }
@@ -315,7 +315,7 @@ versuch(3, () => { (() => {
     if (!T.C.angreifer.has(m.nr)) { f.push('folgen: Fall leer'); return; } const s = sp(T), q = T.F.lage(m); let neu = null; for (let k = 0; k < 64 && !neu; k++) { const w = k * Math.PI / 32, x = s.x + 15 * Math.cos(w), y = s.y + 15 * Math.sin(w); if (Math.hypot(x - q.x, y - q.y) < 24 && T.N.frei(x, y, q.x, q.y) && revier_soll(q.x, q.y) === 'meile') neu = { x, y }; }
     if (!neu) { f.push('folgen: kein Platz'); return; } for (let k = 0; k < rd(2.5); k++) { s.x = neu.x; s.y = neu.y; T.W.schritt(); T.L.leben = 100; } const r = T.N.r.get(m.nr);
     if (!T.C.angreifer.has(m.nr)) f.push('folgen: kein Angreifer mehr'); else if (!r || Math.hypot(r.x - neu.x, r.y - neu.y) > A.hinter + 0.5) f.push('folgen: Ziel des Angreifers ' + (r ? Math.round(Math.hypot(r.x - neu.x, r.y - neu.y)) + ' m vom neuen Ort' : 'fehlt')); })();
-  pruef(PRUEF[3], f, 'höchstens 4 zugleich, die nächsten; Faust erst nach 1,2 s, dann im Takt, 8 Punkte, bis 1,5 m; Pistole im Krieg: Takt 1,5 s, Trefferanteil 0,3, 15 Punkte, bis 30 m; Crew-Schüsse als Gefahr: keine Tat, keine Fahndung, Leute fliehen; gesperrt, Auto, liegend, fliehend nicht');
+  pruef(PRUEF[3], f, 'höchstens 4 zugleich, die nächsten; Faust erst nach 1,2 s, dann im Takt, 3 Punkte (Fassung 3), bis 1,5 m; Pistole im Krieg: Takt 1,5 s, Trefferanteil 0,3, 15 Punkte, bis 30 m; Crew-Schüsse als Gefahr: keine Tat, keine Fahndung, Leute fliehen; gesperrt, Auto, liegend, fliehend nicht');
 })(); });
 
 // ---------- C5 Vergeltung und Bullen ----------

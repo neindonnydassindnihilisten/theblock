@@ -7,10 +7,12 @@
 // Fassung 2 (29.11.2026, zweiter Prüfer, Bauzettel Abschnitt 6): Paar höchstens 3 m; nur Kriminelle rauben; Verlierer nach Angst gegen Jähzorn; eine wichtigere Reaktion (Schuss, Auto, Flucht)
 // oder ein Angriff, ein Sturz, ein Kampf mit dem Spieler beendet die Szene; wer bei Leute II steht oder sich gegen dich wehrt, macht nicht mit; stört der Spieler, reagieren beide wie alle Leute
 // auf seine Tat; nach der Szene gehen beide in ihre alte Richtung weiter.
+// Fassung 3 (Lauf 7): Ort bis 100 m. Fassung 4 (Lauf 8, 29.11.2026; Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): ein Krimineller nimmt sich ein Opfer bis
+// opfer_m (statt nur im Paar bis 3 m), und findet sich für die Prügelei kein Paar, wird es ein Raub, wenn ein Krimineller ein Opfer hat (Bauzettel Abschnitt 6b).
 (function (wurzel) {
   'use strict';
   const REGELN = {
-    takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,
+    takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10,   // opfer_m: Fassung 4 (A: ein paar Schritte, die der Täter heranrennt)
     pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,
     ereignis: [0, 60]
   };
@@ -42,7 +44,7 @@
       return true;
     }
     krimi(m) { return this.N.profil(m).gruppe === 'Kriminelle'; }
-    // alle Paare bis paar_m mit freier Sicht, beide bis ort_m vom Spieler (Raub: einer von beiden aus der Gruppe Kriminelle); eines davon nach dem eigenen Zufall
+    // alle Paare bis paar_m (Raub: bis opfer_m, einer von beiden aus der Gruppe Kriminelle) mit freier Sicht, beide bis ort_m vom Spieler; eines davon nach dem eigenen Zufall
     paare(art) {
       const s = this.welt.spieler, L = [];
       for (const m of this.F.leute) { const q = this.F.lage(m); if (Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 && this.frei(m)) L.push([m, q]); }
@@ -51,7 +53,7 @@
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
         const [a, qa] = L[i], [b, qb] = L[j];
         if (art === 'raub' && !this.krimi(a) && !this.krimi(b)) continue;
-        if (Math.hypot(qa.x - qb.x, qa.y - qb.y) <= this.R.paar_m + 1e-9 && this.N.frei(qa.x, qa.y, qb.x, qb.y) && this.N.frei(qb.x, qb.y, qa.x, qa.y)) P.push([a.nr, b.nr]);
+        if (Math.hypot(qa.x - qb.x, qa.y - qb.y) <= (art === 'raub' ? this.R.opfer_m : this.R.paar_m) + 1e-9 && this.N.frei(qa.x, qa.y, qb.x, qb.y) && this.N.frei(qb.x, qb.y, qa.x, qa.y)) P.push([a.nr, b.nr]);
       }
       return P;
     }
@@ -60,7 +62,8 @@
     // ---------- eine Szene beginnen (Takt oder von Hand: art null = würfeln; a, b Läufer oder null = wählen) ----------
     starte(art, a, b) {
       if (this.szene) return { ok: false, grund: 'laeuft' };
-      if (!art) { art = this.zufall.zahl() < this.R.anteil_raub ? 'raub' : 'pruegelei'; if (art === 'raub' && !a && !this.paare('raub').length) { this.z.ohne_taeter++; art = 'pruegelei'; } }
+      if (!art) { art = this.zufall.zahl() < this.R.anteil_raub ? 'raub' : 'pruegelei'; if (art === 'raub' && !a && !this.paare('raub').length) { this.z.ohne_taeter++; art = 'pruegelei'; }
+        else if (art === 'pruegelei' && !a && !this.paare('pruegelei').length && this.paare('raub').length) art = 'raub'; }   // Fassung 4: der Kriminelle sucht sich ein Opfer
       if (!a || !b) { const w = this.waehle_paar(art); if (!w) { this.z.ohne_paar++; return { ok: false, grund: 'kein_paar' }; } a = this.finde(w[0]); b = this.finde(w[1]); }
       if (art === 'raub' && !this.krimi(a) && !this.krimi(b)) return { ok: false, grund: 'kein_taeter' };
       const qa = this.F.lage(a), qb = this.F.lage(b), x = (qa.x + qb.x) / 2, y = (qa.y + qb.y) / 2;

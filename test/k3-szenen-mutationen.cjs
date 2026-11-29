@@ -14,6 +14,13 @@ module.exports = [
   z('Z2 Gehtempo 1,4', R2, 'gehtempo: 1.3', 'gehtempo: 1.4'), z('Z2 Gehtempo 1,2', R2, 'gehtempo: 1.3', 'gehtempo: 1.2'),
   z('Z2 Ereignis 5 m', R3, '[0, 60]', '[5, 60]'), z('Z2 Ereignis 59 s', R3, '[0, 60]', '[0, 59]'),
   // ---- Auswahl ----
+  // ---- Fassung 4 (Lauf 8, 29.11.2026): „Krimineller sucht Opfer“ ----
+  z('Z1 Opfer 10,1 m', 'paar_m: 3, opfer_m: 10,', 'opfer_m: 10', 'opfer_m: 10.1'), z('Z1 Opfer 9,9 m', 'paar_m: 3, opfer_m: 10,', 'opfer_m: 10', 'opfer_m: 9.9'),
+  ['Z1 Raub nur im Paar bis 3 m', K, "(art === 'raub' ? this.R.opfer_m : this.R.paar_m)", 'this.R.paar_m'],
+  ['Z1 Prügelei bis 10 m', K, "(art === 'raub' ? this.R.opfer_m : this.R.paar_m)", 'this.R.opfer_m'],
+  ['Z1 kein Raub statt Prügelei', K, "\n        else if (art === 'pruegelei' && !a && !this.paare('pruegelei').length && this.paare('raub').length) art = 'raub'; }", ' }'],
+  ['Z1 Raub statt Prügelei auch mit Paar', K, "art === 'pruegelei' && !a && !this.paare('pruegelei').length && this.paare('raub').length", "art === 'pruegelei' && !a && this.paare('raub').length"],
+  ['Z1 Raub statt Prügelei auch von Hand', K, "art === 'pruegelei' && !a && !this.paare('pruegelei').length && this.paare('raub').length", "art === 'pruegelei' && !this.paare('pruegelei').length && this.paare('raub').length"],
   ['Z1 Alte machen mit', K, "if (this.N.profil(m).alter === 'alt') return false;", ''],
   ['Z1 auch Junge ausgeschlossen', K, "if (this.N.profil(m).alter === 'alt') return false;", "if (this.N.profil(m).alter !== 'mittel') return false;"],
   ['Z1 Liegende machen mit', K, 'if (this.K && (this.K.liegt(m) || ((this.K.stand(m) || {}).kaempft))) return false;', 'if (this.K && ((this.K.stand(m) || {}).kaempft)) return false;'],
@@ -24,7 +31,7 @@ module.exports = [
   ['Z1 auf dem Übergang', K, "const K = this.F.K && this.F.K[m.e]; if (K && K[2] === 'uebergang') return false;", ''],
   ['Z1 Ort ohne Grenze', K, 'if (Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 && this.frei(m)) L.push([m, q]);', 'if (this.frei(m)) L.push([m, q]);'],
   ['Z1 Ort unter der Grenze', K, 'Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 &&', 'Math.hypot(q.x - s.x, q.y - s.y) < this.R.ort_m - 1e-9 &&'],
-  ['Z1 Paar unter 3 m', K, 'Math.hypot(qa.x - qb.x, qa.y - qb.y) <= this.R.paar_m + 1e-9', 'Math.hypot(qa.x - qb.x, qa.y - qb.y) < this.R.paar_m - 1e-9'],
+  ['Z1 Paar unter 3 m', K, "Math.hypot(qa.x - qb.x, qa.y - qb.y) <= (art === 'raub' ? this.R.opfer_m : this.R.paar_m) + 1e-9", "Math.hypot(qa.x - qb.x, qa.y - qb.y) < (art === 'raub' ? this.R.opfer_m : this.R.paar_m) - 1e-9"],
   ['Z1 Paar durch die Wand', K, ' && this.N.frei(qa.x, qa.y, qb.x, qb.y) && this.N.frei(qb.x, qb.y, qa.x, qa.y)) P.push', ') P.push'],
   ['Z1 immer das erste Paar', K, 'return P.length ? P[Math.min(P.length - 1, Math.floor(this.zufall.zahl() * P.length))] : null;', 'return P.length ? P[0] : null;'],
   ['Z1 nie das letzte Paar', K, 'P[Math.min(P.length - 1, Math.floor(this.zufall.zahl() * P.length))]', 'P[Math.max(0, Math.min(P.length - 2, Math.floor(this.zufall.zahl() * P.length)))]'],
@@ -106,3 +113,4 @@ module.exports = [
 //  – Fluchtschwere 1 oder 3 nach der Prügelei und beim Raub: NPC I flieht bei jeder Schwere gleich; nur eine stärkere Reaktion danach hängt daran.
 //  – „Zustand ohne Beginn der Szene“ (S.seit): Beginn und Ende hängen fest zusammen (bis = seit + Dauer); „ohne Streit-Zeit“ und „ohne Szene“ decken den Zustand.
 //  – Varianten des zweiten Prüfers v1, v3, v9, v10 betrafen Regeln der Fassung 1 (Streit am Spieler, „gestört: nur a flieht“, Flucht vom Szenenort) – in Fassung 2 als „Streit am Spieler“, „gestört: beide fliehen“, „Verlierer flieht vom eigenen Ort“.
+// Fassung 4: „Raub statt Prügelei ohne die Bedingung ‚ein Raub-Paar da‘“ ist gleichwertig: ohne Raub-Paar findet waehle_paar('raub') nichts – derselbe Ausgang „kein Paar“ (F72a).

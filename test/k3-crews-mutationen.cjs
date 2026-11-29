@@ -4,7 +4,7 @@ const K = 'src/k3/crews.js';
 const RA = 'anteil: 0.1, bewaffnet: 0.5, profil: { angst: 20, jaehzorn: 65, gesetz: 10 },';
 const RR = 'respekt: { min: -100, max: 100, schlag: -5, schuss: -10, tot: -15, feind: { schlag: 1, schuss: 2, tot: 3 }, schuesse_revier: -2, schlag_pause_s: 20, zurueck_je_h: 2 },';
 const RH = 'haltung: { feindlich: -20, krieg: -50, mag: 20 },', RS = 'sicht_m: 25, vergeltung_m: 20, vergeltung_s: 60,';
-const RG = 'angriff: { zugleich: 4, neu_s: 2, hinter_m: 4, faust: { reich_m: 1.5, takt_s: 1.2, schaden: 8 }, pistole: { reich_m: 30, takt_s: 1.5, p: 0.3, schaden: 15 } },';
+const RG = 'angriff: { zugleich: 4, neu_s: 2, hinter_m: 4, faust: { reich_m: 1.5, takt_s: 1.2, schaden: 3 }, pistole: { reich_m: 30, takt_s: 1.5, p: 0.3, schaden: 15 } },';
 const RB = 'bullen_m: 40, bullen_stufe: 1, flucht_s: 60, flucht_schwere: 2,', RE = 'ereignis: { respekt: [0, 60], angriff: [25, 60], schuss: [150, 60] }';
 const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
 module.exports = [
@@ -28,7 +28,7 @@ module.exports = [
   z('C5 Vergeltung 61 s', RS, 'vergeltung_s: 60', 'vergeltung_s: 61'), z('C5 Vergeltung 59 s', RS, 'vergeltung_s: 60', 'vergeltung_s: 59'),
   z('C4 fünf zugleich', RG, 'zugleich: 4', 'zugleich: 5'), z('C4 drei zugleich', RG, 'zugleich: 4', 'zugleich: 3'),
   z('C4 Faust 1,6 m', RG, 'reich_m: 1.5', 'reich_m: 1.6'), z('C4 Faust 1,4 m', RG, 'reich_m: 1.5', 'reich_m: 1.4'), z('C4 Faust Takt 1,3 s', RG, 'takt_s: 1.2', 'takt_s: 1.3'), z('C4 Faust Takt 1,1 s', RG, 'takt_s: 1.2', 'takt_s: 1.1'),
-  z('C4 Faust 9 Punkte', RG, 'schaden: 8', 'schaden: 9'), z('C4 Faust 7 Punkte', RG, 'schaden: 8', 'schaden: 7'),
+  z('C4 Faust 4 Punkte', RG, 'schaden: 3', 'schaden: 4'), z('C4 Faust 2 Punkte', RG, 'schaden: 3', 'schaden: 2'),   // Fassung 3 (Lauf 8): 3 statt 8
   z('C4 Pistole 31 m', RG, 'reich_m: 30', 'reich_m: 31'), z('C4 Pistole 29 m', RG, 'reich_m: 30', 'reich_m: 29'), z('C4 Pistole Takt 1,6 s', RG, 'takt_s: 1.5', 'takt_s: 1.6'), z('C4 Pistole Takt 1,4 s', RG, 'takt_s: 1.5', 'takt_s: 1.4'),
   z('C4 Pistole trifft 0,4', RG, 'p: 0.3', 'p: 0.4'), z('C4 Pistole trifft 0,2', RG, 'p: 0.3', 'p: 0.2'), z('C4 Pistole 16 Punkte', RG, 'schaden: 15', 'schaden: 16'), z('C4 Pistole 14 Punkte', RG, 'schaden: 15', 'schaden: 14'),
   z('C5 Bullen 41 m', RB, 'bullen_m: 40', 'bullen_m: 41'), z('C5 Bullen 39 m', RB, 'bullen_m: 40', 'bullen_m: 39'), z('C5 Bullen ab Stufe 0', RB, 'bullen_stufe: 1', 'bullen_stufe: 0'), z('C5 Bullen ab Stufe 2', RB, 'bullen_stufe: 1', 'bullen_stufe: 2'),

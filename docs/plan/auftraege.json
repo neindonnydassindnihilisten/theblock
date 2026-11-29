@@ -28224,8 +28224,45 @@
      "status": "offen"
     }
    ],
-   "gelesen": {},
-   "vorab": {}
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Reihenfolge der Spur C ab jetzt: C7a vorläufig (ruht) · C5 und C6 abschließen · **C8 Inventar und Ausrüstung** · bleibt Zeit: Langlauf-Messung Kampf, Crews, Szenen und Abstimmen über gemessene Größen.",
+     "regel": "Abschnitte 3–7 gelesen (Lauf 8); Nachtrag 8 zur Ende-Regel eingetragen; kein neues Paket, Abstimmen nur über gemessene Größen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Abschnitte 7 und 12 gelesen: der Raub soll wirklich passieren (Krimineller sucht Opfer); Heists „Ausrüstung vorher bezahlt“ – C8 bleibt Grundlage, Heists ruhen."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Abschnitt 1 gelesen: Waffenkauf bleibt in schuss.js (Mantel bis 30 kg in C8 unverändert)."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Werkzeug holen, 4 Vitrinen einschlagen, bevor die Bullen kommen, Schmuck zum Hehler.",
+     "regel": "Kopf und Abschnitt 1 gelesen: C7a bleibt VORLÄUFIG; vier Vitrinen zu je 2 500 DM zeigen, warum die 5 000-DM-Grenze für die Summe gelten muss (Befund 1 des Prüfers)."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "regel": "Abschnitte 1–2 gelesen: Crews und Szenen nur nach Langlauf-Messung abstimmen, mit Suchlauf außerhalb des Projekts."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Abschnitt 2 gelesen: neue Fälle lesen Ereignisse eine Runde später (LC6); Szenen und Crews bleiben über ihre Schnittstellen verbunden."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer über C8 Fassung 3 nach der Vorlage; alle 16 Befunde behoben oder begründet (Bauzettel Inventar Abschnitt 8)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: inventar-daten.json, Belegung an der Meile (mittags 0 Kriminelle, nachts 129 von 800), Messung c-langlauf.txt (B/C Saat 11: 25 s / 20 s; A2: 0,60 / 0,40 / 0,17).",
+    "f2": "Annahmen: Summe statt je Stück (Wortlaut „ab etwa 5 000 DM“), 2 kg, 35 kg, Opfer 10 m, Faustschaden 3 – je mit Suchlauf oder Befund geprüft, als A in den Bauzetteln.",
+    "f3": "Ursache Raub nachts selten: Auswahl nur im 3-m-Paar (Logik), nicht die Zahlen – deshalb die Entscheidung des Projektinhabers; Ursache Maske „schützt ganz“: Beschreibung ersetzte die Kleidung.",
+    "f4": "Prüfung zuerst mit Ausgangswert: Inventar 1 von 6, Szenen 4 von 5, Crews 5 von 6 am alten Kern; Gegenproben voll; Langlauf-Messung nachher.",
+    "f5": "Probe: Sprungpunkte „Test: Inventar – …“, „Test: Szenen – …“, „Test: Crews – …“; Zettel-Texte nachgezogen.",
+    "f6": "Kleinster Schritt je Paket eine Zahl oder eine Bedingung; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Ladendaten; Stufe „Ermittlung“ nicht gebaut."
+   },
+   "pruefer": "Zweiter Prüfer über C8 Fassung 3 (Agent, 29.11.2026, 21:33–21:55): 16 Befunde (Summe statt je Stück, kleine Beute ohne Gewichtsgrenze, Maske schützt ganz, Tresorbohrer 9 kg in der Tasche, Handschuhe gesehen bei Besitz, Beschreibung im Auto, Kleidung fehlt, zwei Beute-Wege, Bauzettel nicht nachgezogen, Lücken der Prüfung) und 17 eigene Varianten, 14 grün – alle eingearbeitet (Bauzettel Inventar Abschnitt 8, Zeilen in test/k3-inventar-mutationen.cjs)."
   }
  ]
 }

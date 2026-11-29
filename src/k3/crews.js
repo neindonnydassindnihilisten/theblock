@@ -5,6 +5,8 @@
 // erfahrungen.md 5 [W] („höchstens 4 greifen gleichzeitig an“, „Gangmitglieder hauen ab, wenn Bullen kommen“). Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar. Kein Code aus alt/.
 // Fassung 2 (29.11.2026, zweiter Prüfer, Bauzettel Abschnitt 6): Angreifer kommen bis an den Spieler heran; das Opfer rächt sich nicht selbst (es wehrt sich im Nahkampf);
 // Mitglieder fliehen nicht vor den Schüssen ihrer eigenen Crew; Benannte (Leute II) sind keine Mitglieder; der Respekt kehrt in ganzen Punkten zur 0 zurück; nach einem Wechsel Faust/Pistole erst wieder ausholen bzw. zielen.
+// Fassung 3 (Lauf 8, 29.11.2026; Projektinhaber 29.11., 21:3x: „Etwas schwächer“ – feindlich eher 45–60 echte s bis tot, Krieg rund 30 s): Faustschaden 3 statt 8
+// (Suchlauf und Messung im Bauzettel Abschnitt 7).
 (function (wurzel) {
   'use strict';
   const REGELN = {
@@ -12,7 +14,7 @@
     respekt: { min: -100, max: 100, schlag: -5, schuss: -10, tot: -15, feind: { schlag: 1, schuss: 2, tot: 3 }, schuesse_revier: -2, schlag_pause_s: 20, zurueck_je_h: 2 },
     haltung: { feindlich: -20, krieg: -50, mag: 20 },
     sicht_m: 25, vergeltung_m: 20, vergeltung_s: 60,
-    angriff: { zugleich: 4, neu_s: 2, hinter_m: 4, faust: { reich_m: 1.5, takt_s: 1.2, schaden: 8 }, pistole: { reich_m: 30, takt_s: 1.5, p: 0.3, schaden: 15 } },
+    angriff: { zugleich: 4, neu_s: 2, hinter_m: 4, faust: { reich_m: 1.5, takt_s: 1.2, schaden: 3 }, pistole: { reich_m: 30, takt_s: 1.5, p: 0.3, schaden: 15 } },
     bullen_m: 40, bullen_stufe: 1, flucht_s: 60, flucht_schwere: 2,
     ereignis: { respekt: [0, 60], angriff: [25, 60], schuss: [150, 60] }
   };
