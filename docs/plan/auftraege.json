@@ -27632,6 +27632,21 @@
      "regel": "Zweiter Prüfer als eigener Agent; 20 Befunde als Fehler eingearbeitet (Fassung 2, Bauzettel Abschnitt 6)."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0158-ausbau-a",
+   "zeit": "2026-11-29 01:58",
+   "eingetragen": "29.11.2026, 01:58",
+   "system": "fund",
+   "wortlaut": "Automatischer Ausbau-Lauf 10 der Spur A „Geld und Aufstieg“, Paket A8b „Flohmarkt“ (Teil von A8 „Fundsachen und Flohmarkt“; Plan docs/plan/ausbau-1127.md Abschnitt 1 „Pfand, Fundsachen, Flohmarkt“, 2, 4, 5; Anweisung docs/plan/ausbau-lauf-a.md Punkt 6 und 7). Bauzettel docs/plan/bauzettel-fund-ab.md Abschnitt 7 ausbauen, Prüfung zuerst, Rechenkern src/k3/flohmarkt.js, Node-Test, Gesamtwelt, Probe-Spieldatei der Spur mit Sprungpunkten, zweiter Prüfer. A7 wartet (Spur B: B1–B4 fertig, aber Lauf 7 der Spur B läuft, 29.11., 01:56).",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Plan A8 „Fundsachen und Flohmarkt“, Teil b; ideen.md (Flohmarkt in der Altstadt: wechselndes Angebot, Feilschen, eigener Stand); erfahrungen.md 10, 19. Zahlen nach Vorschlag, kippbar. Namen der Stücke, Aussehen, Sprüche: nur Platzhalter. Kein Kreislauf „kaufen und anderswo teurer verkaufen“.",
+   "status": "in Arbeit",
+   "anforderungen": []
   }
  ]
 }
