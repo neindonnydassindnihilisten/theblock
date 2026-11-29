@@ -558,8 +558,8 @@
     // AUSBAU-B Anfang (B1f): Nachbarspur derselben Richtung (auch schon im Bogen davor); nur wenn einer der beiden länger als NB.lang_m ist; der mit der Nase weiter vorn (auf die eigene Spur umgerechnet;
     // gleich: kleinere Nummer) fährt, der andere folgt ihm, wenn sich die Kästen bis NB.zeit_s berühren würden
     nebenspur(a, f0) {   // AUSBAU-B (B1h): f0 = voraus0(a)
-      const ca = this.nbLage(a); if (!ca) return 0;
-      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null;
+      const ca = this.nbLage(a); if (!ca) { a.nbHalt = false; return 0; }   // AUSBAU-B (B1h): nbHalt zurück
+      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null, hielt = false;   // AUSBAU-B (B1h): hielt – hinter der Nase eines Vorderen gehalten
       // ohne Bremsen der Regel bleibt a gleich schnell (gemessen 29.11., Richtung 149: das Zweirad bremste vor dem Bogen, gerechnet wurde nur das Schnellerwerden – es „überholte“ in der
       // Vorausschau und sah nichts, bis 9 m/s² nötig waren; Schnellerwerden und Weiterbremsen änderten in keiner Prüfung etwas und fielen weg)
       const w0 = ta => a.v * ta;
@@ -618,9 +618,13 @@
           if (xp > ca.pos && !gleich) { let halt = x.v < NB.steh_v;
             if (!halt && f0 && wegeX.some(w => w.lang)) { const H = Math.min(f0.vv < 0.5 ? f0.gap : Infinity, f0.halt > 0 ? f0.halt : Infinity) - 1;
               if (H < Infinity && H > 0 && ca.pos + H > xp - NB.puffer_m) { const bS = a.v * a.v / (2 * Math.max(0.05, H)), wS = t_ => t_ < a.v / bS ? a.v * t_ - bS * t_ * t_ / 2 : a.v * a.v / (2 * bS); halt = wegeX.some(w => w.lang && trifft1(0, w, wS)); } }
-            if (halt) { const D = xp - ca.pos - NB.puffer_m; brems = Math.max(brems, D > 0.05 ? Math.min(NB.brems_max, a.v * a.v / (2 * D)) : NB.brems_max); } }
+            // wie das Halten vor der Zone (B1g): weiterfahren, solange a dort mit GG.halt_b stehen kann, dann genau dafür bremsen und dabei bleiben (a.nbHalt) – sonst bremste es dicht vor der
+            // Nase mit 9 m/s² (gemessen 29.11., N8); wer dort schon steht, bleibt stehen
+            if (halt) { const D = xp - ca.pos - NB.puffer_m, bh = D > 0.05 ? a.v * a.v / (2 * D) : (a.v < NB.steh_v ? NB.brems_schritt : NB.brems_max);
+              if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) { brems = Math.max(brems, Math.min(NB.brems_max, Math.max(bh, NB.brems_schritt))); hielt = true; } } }
         }
       }
+      a.nbHalt = hielt;   // AUSBAU-B (B1h)
       return brems;
     }
     // Lage eines Wagens zu einer mehrspurigen Richtung: auf ihrer Spur (Meter ab Anfang) oder im Bogen, der in sie führt (negativ: Meter bis zum Anfang)
