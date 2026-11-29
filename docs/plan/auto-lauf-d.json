@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T16:29:56+01:00",
+ "herzschlag": "2026-11-29T16:34:37+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "D2 Banken, Automaten, Post",
  "erledigt": [],
- "jetzt": "Lauf 1: D2 zweiter Kettenlauf seit 16:33 (Platte-Läden jetzt am Riegel), Ausgangswerte der Kerne laufen parallel im Vergleichsordner; Ende etwa 16:50, danach Prüfungen der Kerne.",
+ "jetzt": "Lauf 1: D2 Kettenlauf 2 (seit 16:33, laeden.py fertig, haeuser.py läuft), parallel Ausgangswerte der Kerne im Vergleichsordner (Geld 17/17, Wirtschaft läuft); Ende Kette etwa 16:50.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
