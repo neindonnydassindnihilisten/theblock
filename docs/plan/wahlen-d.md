@@ -36,3 +36,11 @@ Jede Wahl: **entschieden nach Vorschlag, 29.11., kippbar.** Grund und Quelle ste
 ## D6 Weitere Punkte
 - **WD22 Arztpraxen als Daten zur Probe:** 46 Praxen (1 je 1 795 Bewohner, Allgemeinärzte 1996) im 1. Obergeschoss bestehender Wohnhäuser an Haupt- und Sammelstraßen, nach Bewohnern auf die Viertel, mindestens 80 m auseinander; in der Platte ein Ärztehaus an der Ladenzeile. Kein Laden, keine Änderung an Häusern; kein Kern liest die Datei (`art/karte3/aerzte-d.json`). Eine Praxis je Arzt, Abstand und Lage: eigene Wahl.
 - **WD23 Weg zum Arzt: 90 % höchstens 1 000 m** (wie Apotheke, eigene Wahl).
+
+## Lauf 3 – Antworten des Projektinhabers (29.11., 18:4x; Bauzettel `bauzettel-antworten-ab.md`)
+Die Grundsatzfragen (b, c, d, f) sind **vom Projektinhaber entschieden, 29.11.**; nur die Zahlen darunter sind eigene Wahl („entschieden nach Vorschlag, 29.11., kippbar“).
+- **WD24 (Lauf 2) Arten im Dienstleistungswürfel der Platte:** Lebensmittel, Sparkasse, Post, Apotheke, Bäcker (Kette „Goldene Kruste“, L13), Fleischer, Gaststätte, Friseur. Grund: Vorbild Wohnkomplex (MieterEcho 2018), Komplexrichtlinie nicht gelesen.
+- **WD25 (b) 4 Läden je 100 m Straße an Haupt-, Sammel- und Schnellstraßen, mindestens 12.** Grund: Parzellen 20–31 m (Kodydek 2019, S. 119) → je Seite rund 4 Häuser je 100 m, also etwa jedes zweite Haus mit Laden; bleibt unter der Richtgröße 15–20 Türen je 100 m. Gilt für neue Stellen der Spur D; der Bestand bleibt mit 12 gesetzt (Kennungen gleich).
+- **WD26 (d) Umland-Zufluss Bekleidung 1,0 (Zentralität 200 in dieser Kategorie)** in `daten/wirtschaft.json → umland_d`, Bekleidung 1 je 2 130 und Schuhe 1 je 7 100 (volle HGZ-Dichte). Grund: damit trägt sich die volle Dichte; keine Zentralitätswerte von 1996 gefunden. Der Kern liest die Zahl noch nicht (Schnittstelle im Kurzstand).
+- **WD27 (f) Eckläden 1 je 4 000 Bewohner der Altbau-Wohnviertel, 150 m zu jedem Lebensmittelladen, nur Eckhaus an Wohnstraße.** Grund: 1989 rund 1 je 425 Einwohner Verkaufsstellen aller Branchen (Heft 21), nach den Schließungen 1991 (IWH 4/1998) viel weniger; die Zahl 1996 ist nicht belegt. Größe 80–200 m² nach Antwort f, DDR-Durchschnitt 70 m² (IWH).
+- **WD28 (c) Kern = Altstadt bis 300 m um den Markt** für „Bekleidung und Schuhe ohne Mindestabstand“. Grund: die Kernstellen von D3 liegen nach Messung alle in diesem Kreis (nächst dem Markt gesetzt).

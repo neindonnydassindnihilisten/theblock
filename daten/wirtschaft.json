@@ -1064,6 +1064,27 @@
    "kette": false,
    "lager": false,
    "gewerbe": true
+  },
+  "eckladen": {
+   "kat": [
+    [
+     "lebensmittel",
+     0.7
+    ]
+   ],
+   "waren": [
+    [
+     "Warenkorb (Platzhalter-Einheit)",
+     10.0,
+     1
+    ]
+   ],
+   "ek": 0.78,
+   "bon": 8,
+   "kette": false,
+   "lager": true,
+   "gruppe": "supermarkt",
+   "hinweis": "AUSBAU-D Lauf 3 (Antwort f, 29.11.): kleiner Lebensmittelladen an der Ecke einer Wohnstraße (80–200 m², Vorbild Konsum/HO); teilt die Lebensmittel-Kaufkraft mit Supermarkt, Discounter, Kaufhalle (gruppe); Werte wie Discounter/Späti, eigene Wahl WD27"
   }
  },
  "spar_puffer_monate": 1,
@@ -1081,5 +1102,13 @@
   "arbeit",
   "rente",
   "ohne"
- ]
+ ],
+ "umland_d": {
+  "hinweis": "AUSBAU-D Lauf 3 (Antwort d des Projektinhabers 29.11., 18:4x): Kaufkraft aus dem Umland. SCHNITTSTELLE für den Kern src/k3/wirtschaft.js, der sie HEUTE NICHT LIEST (Spur D ändert keine Kerne). Vorschlag zum Einbau: je Monat und Kategorie k fließen bewohner × ausgaben_kopf[k] × (1 − abfluss[k]) × zufluss_anteil[k] DM von 'auswaerts' (schoepfe) in die Kassen der Läden mit Kategorie k, verteilt wie die Kaufkraft der Häuser im Kern (laeden_je_art nächste zum Ziel 'zentrum'), Ziel = Markt mit Rathaus (lage.json). Größe: Zentralitätskennziffer = Einzelhandelsumsatz ÷ einzelhandelsrelevante Kaufkraft × 100 (Definition MB-Research, IHK Arnsberg 'Begriffsdefinitionen'); Werte für 1996 nicht gefunden – zufluss_anteil eigene Wahl WD26, so groß, dass die volle Brandenburger Dichte für Bekleidung und Schuhe (HGZ 93) sich trägt (Lauf 1 gemessen: mit der halben Dichte und ohne Umland 22 von 37 in Not bei voller Dichte).",
+  "zufluss_anteil": {
+   "bekleidung": 1.0
+  },
+  "ziel": "Markt mit Rathaus",
+  "stand": "29.11.2026, Spur D Lauf 3"
+ }
 }
