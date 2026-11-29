@@ -27647,6 +27647,93 @@
      "regel": "Abschnitt 12 gelesen: drei Treffpunkte, Einsatz, doppelt, Strecke neu, Fans und Absperrautos, drei Gegner, Tuningtreffen."
     }
    }
+  },
+  {
+   "id": "2026-11-29-0918-ausbau-b",
+   "zeit": "2026-11-29 09:18",
+   "eingetragen": "29.11.2026, 09:18",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 10 (nach dem Schlussstand von Lauf 9; Anweisung docs/plan/ausbau-lauf-b.md, Plan docs/plan/ausbau-1127.md mit Nachtrag 5). Kein neues Paket: Abnahme und Prüfungen ohne Gegenproben (B6–B9, Pflichtprüfungen, Ladetests) erneut laufen lassen, neue Fehler beheben (Prüfung zuerst), Kurzstand und Sperre nachführen.",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07",
+    "nachtrag": "28.11.2026, 13:27/13:32: „Dann ändern wir jetzt die Arbeitsweise, so macht das kein Sinn. Lass uns auf Opus 5.5 wechseln und nur höchstens zwei stränge gleichzeitig haben, oder?“ – Auswahl A Geld + B Verkehr, bis Sonntag 29.11., 21:30, gründlich wie bisher – „Fange jetzt an, es muss nicht stündlich sein, sondern einfach so effizient wie möglich. Ohne unnötige Pausen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Prüflauf. Nichts Neues bauen (ausbau-lauf-b.md Punkt 6 kennt kein Paket nach B9). Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfungen B6–B9 ohne Gegenproben, Pflichtprüfungen und Ladetests der Spur erneut gelaufen, Ergebnis in art/karte3/ausbau-b/b10-pruef.txt",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b10-pruef.txt",
+       "enthaelt": [
+        "k3-rennen",
+        "k3-autohaendler",
+        "k3-schaden",
+        "k3-autoklau",
+        "Ladetests"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kurzstand und Sperre nachgeführt (Lauf 10)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Lauf 10"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: dieselben wie die Prüfungen der Spur (art/karte3/spurnetz.json, stadt-haeuser/haeuser.json, daten/preise.json, die Kerne src/k3/*.js); der Prüflauf liest nur, er setzt keine Zahl.",
+    "f2": "Annahme A1: der Stand des Zweigs ist der von Lauf 9 (git log df37857, geprüft). A2: die Prüfungen ohne Gegenproben reichen für einen Prüflauf ohne Änderung am Kern (Gegenproben liefen in Lauf 9 am selben Stand: b6- bis b9-test.txt). A3: k3-verkehr hat Rückgabewert 1 seit Beginn (Kurzstand Abschnitt 2, geprüft am Ergebnis).",
+    "f3": "Kein Bau. Ein neuer Fehler würde erst mit einer Prüfung nachgestellt (Ursache statt Stelle); vorbestehende Rote (G7 Taxi, W27) bleiben vermerkt.",
+    "f4": "Gemessen mit den bestehenden Prüfungen (k3-pflicht-b.sh, k3-rennen/autohaendler/schaden/autoklau/dynamik/verkehr-b1/verkehrsleute) und den Ladetests der Spur; Ausgangswert ist der Stand aus Lauf 9 (Kurzstand Abschnitt 2, b9-*.txt).",
+    "f5": "Kein neues Bild; die Sprungpunkte der Spur (Kurzstand Abschnitt 7) bleiben; der Projektinhaber sieht sie beim Zusammenführen.",
+    "f6": "Kleinster Schritt: nur Messdateien b10-*.txt, Kurzstand, Sperre, dieser Auftrag. Nicht angefasst: alle Kerne, Hauptspieldatei (byte-gleich 3af4500c…), fahren.js, Motor, alt/."
+   },
+   "gelesen": {
+    "docs/plan/re3-studie.md": {
+     "zitat": "Verschwinden: sichtbar ab 130 m (43 Felder) mit Ausblenden; unsichtbar ab 50 m (17 Felder)",
+     "regel": "Abschnitt 5 (Verkehr) und 6 (Fahrphysik) gelesen, nicht die ganze Studie: Prüflauf ohne Bau, die Blase der Spur bleibt wie geprüft."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Fahrpfeile** auf jedem Straßenfeld (normaler Verkehr) und rote Sonderpfeile (Abkürzungen für Polizei",
+     "regel": "Ganz gelesen; nichts daraus ändert den Prüflauf."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Messen statt glauben:** `node test/verkehr-diag.cjs` zählt Gehweg, Gegenspur, Zusammenstöße, Stillstand, Auftauchen – vor und nach jeder Änderung",
+     "regel": "Regeln und Aufbau gelesen (bis Belegung um den Spieler): vor und nach jeder Änderung messen – hier ohne Änderung nur nachmessen."
+    },
+    "docs/plan/strassenbau.md": {
+     "zitat": "Lagepläne kommen aus dem Generator (`tools/stadtgen.py`) und laufen durch Prüfer (`tools/stadt_pruef.py`) und Verkehrssimulation",
+     "regel": "Abschnitte 1–2 gelesen; der Prüflauf ändert kein Netz."
+    },
+    "docs/plan/verbindungen-karte2.md": {
+     "zitat": "Karte 2 – nur noch Erfahrung (gekennzeichnet 17.11.2026, Auftrag 2026-11-17-1823)",
+     "regel": "Ganz gelesen; gilt für Karte 3 nur als Wunschliste, kein Einfluss auf den Prüflauf."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Wir übernehmen Prinzipien, keinen Code, keine Grafik, keine Namen.",
+     "regel": "Anfang und Messlatte gelesen; im Prüflauf keine neuen Namen oder Vorbilder."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Eine Karte gilt erst als geprüft, wenn an jeder Engstelle wirklich Autos durchfahren.",
+     "regel": "Abschnitte 3 (Autos und Fahren) und 4 (Verkehr) gelesen: Ladetests der Spur laufen in der Welt, nicht nur im Rechenkern."
+    }
+   }
   }
  ]
 }
