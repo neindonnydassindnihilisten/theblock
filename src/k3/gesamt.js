@@ -50,7 +50,12 @@
     // wirtschaft_probe.js, lieferwagen_probe.js, betriebe_probe.js
     if (G && hat('wirtschaft') && D.k3w) { T.Wi = new M.W3.Wirtschaft({ daten: D.k3w, tabellen: D.k3wt, geld: G }); W.melde_an('wirtschaft', 'stadt', T.Wi); T.Wi.verbinde(W); }
     if (T.Wi && V && hat('lieferwagen')) { T.Lw = new M.LW.Lieferwagen({ wirtschaft: T.Wi, verkehr: V, daten: D.k3w, sichtbar: sicht }); W.melde_an('lieferwagen', 'folgen', T.Lw); }
-    if (T.Wi && hat('betriebe')) { T.Be = new M.B3.Betriebe({ wirtschaft: T.Wi, geld: G, tabellen: D.k3wt, daten: D.k3w }); W.melde_an('betriebe', 'folgen', T.Be); T.Be.verbinde(W); }
+    if (T.Wi && hat('betriebe')) { T.Be = new M.B3.Betriebe({ wirtschaft: T.Wi, geld: G, tabellen: D.k3wt, daten: D.k3w,
+      // AUSBAU-A Anfang (A12b, Entscheidung des Projektinhabers 29.11.): stiller Alarm eines aufgerüsteten Ladens – der Laden meldet den Überfall sofort (Quelle „laden“, ohne Zeugen,
+      // auch wenn der Spieler noch dort ist); die verzögerte Meldung des Ladens (polizei.js laden) entfällt dann. Ohne Polizei verfällt er; solange die Polizei die Tat noch nicht kennt: false (wieder)
+      alarm: a => { const P = T.P; if (!P) return true; if (!P.welt) return false; const Ta = P.taten.get(a.nr); if (!Ta) return false; if (!Ta.gemeldet) P.meldung(Ta, 'laden', true, 'alarm'); P.laden = P.laden.filter(q => q.key !== a.nr); return true; } });
+      // AUSBAU-A Ende
+      W.melde_an('betriebe', 'folgen', T.Be); T.Be.verbinde(W); }
     // npc_probe.js, npc2_probe.js
     if (F && hat('npc') && D.k3n) { T.N = new M.N3.Npc(F, { daten: D.k3n, beleg: D.k3v.beleg, gegend: (x, y) => T.B.gegend(x, y), wuerfel: K3.wuerfel, im_auto: () => !!T.auto }); W.melde_an('npc', 'leute', T.N); T.N.verbinde(W); }
     if (T.N && hat('npc2') && D.k3n2) { T.N2 = new M.M2.Npc2(F, T.N, { daten: D.k3n2, geld: G, wuerfel: K3.wuerfel, Leute: M.L3.Leute }); W.melde_an('npc2', 'leute', T.N2); T.N2.verbinde(W); }

@@ -6,8 +6,8 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['GR1 Ruf in der Gesamtwelt', 'GR2 Ladenüberfall', 'GR3 Raub an einem Läufer', 'GR4 Gleichlauf'];
-const SOLL = { ueberfall: 2, raub: 1, spielsek: 30 };
+const PRUEF = ['GR1 Ruf in der Gesamtwelt', 'GR2 Ladenüberfall', 'GR3 Raub an einem Läufer', 'GR4 Gleichlauf', 'GR5 Stiller Alarm an die Polizei', 'GR6 Festnahme kostet Ruf'];
+const SOLL = { ueberfall: 2, raub: 1, spielsek: 30, festnahme_anteil: 0.25 };   // A12b: Festnahme kostet ein Viertel des Rufs (abgerundet)
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
 try {
@@ -55,11 +55,33 @@ let summe1 = null;
 { const f = []; if (summe1 === null) f.push('Fall leer: GR2 lief nicht'); else { const T = welt(); spielmin(T, 1); an_tuer(T); T.Be.ueberfall(KIOSK.id); T.W.laufe_echt(8); T.W.laufe_echt(0.2); const s2 = T.W.pruefsumme(); if (s2 !== summe1) f.push('Prüfsumme ' + s2 + ' ≠ ' + summe1); }
   pruef(PRUEF[3], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'zweimal ' + summe1); }
 
+// ---------- GR5 stiller Alarm (A12b, Entscheidung des Projektinhabers 29.11.): zweiter Überfall im aufgerüsteten Kiosk → der Laden meldet sofort (Quelle „laden“), auch wenn der Spieler noch dort ist ----------
+{ const f = []; let beleg = '';
+  const T = welt(); if (!T.Be || !T.P) f.push('Fall leer'); else { spielmin(T, 1); an_tuer(T);
+    const nrs = () => T.W.ereignisse.aktiv.filter(e => e.art === 'ueberfall_laden' && e.daten && e.daten.laden === KIOSK.id).map(e => e.nr);
+    T.Be.ueberfall(KIOSK.id); T.W.laufe_echt(8); T.W.laufe_echt(2); const n1 = nrs()[0], m1 = T.P.meldungen.filter(m => m.quelle === 'laden' && m.tat === n1).length;
+    if (n1 === undefined) f.push('Fall leer: erster Überfall ohne Ereignis'); else if (m1) f.push('erster Überfall: Laden meldet sofort (' + m1 + ')');
+    an_tuer(T); const r2 = T.Be.ueberfall(KIOSK.id); T.W.laufe_echt(8); T.W.laufe_echt(2); const n2 = nrs().find(n => n !== n1);
+    const m2 = T.P.meldungen.filter(m => m.quelle === 'laden' && m.tat === n2).length, offen = T.P.laden.filter(q => q.key === n2).length;
+    if (!r2.ok || n2 === undefined) f.push('Fall leer: zweiter Überfall ' + JSON.stringify(r2)); else if (m2 !== 1 || offen) f.push('zweiter Überfall (aufgerüstet): ' + m2 + ' Meldungen des Ladens, ' + offen + ' verzögerte noch offen');
+    beleg = KIOSK.id + ': erster Überfall ohne Sofortmeldung, zweiter stiller Alarm → Meldung des Ladens ' + m2 + ', Fahndung Stufe ' + T.P.fahndung.stufe; }
+  pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg); }
+
+// ---------- GR6 Festnahme (Zähler der Polizei II) kostet ein Viertel des Rufs (A12b, Entscheidung des Projektinhabers 29.11.) ----------
+{ const f = []; const T = welt(); if (!T.Au || !T.Q) f.push('Fall leer'); else { spielmin(T, 1); T.Au.ruf = 41; T.Q.z.festnahmen = (T.Q.z.festnahmen || 0) + 1; spielmin(T, 0.2);
+    const soll = 41 - Math.floor(41 * SOLL.festnahme_anteil); if (T.Au.ruf !== soll) f.push('Ruf nach Festnahme ' + T.Au.ruf + ' statt ' + soll); }
+  pruef(PRUEF[5], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'Ruf 41 → ' + T.Au.ruf + ' nach einer Festnahme der Polizei II'); }
+
 const gruen = erg.filter(e => e.ok).length;
 const MU = [
   ['GR2 Betriebe nicht übergeben', 'T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null, npc2: T.N2 || null });', 'T.Au = new M.AU.Aufstieg({ npc2: T.N2 || null });'],
   ['GR3 Leute II nicht übergeben', 'T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null, npc2: T.N2 || null });', 'T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null });'],
-  ['GR1 Aufstieg meldet sich nicht an', "W.melde_an('aufstieg', 'folgen', T.Au); T.Au.verbinde(W);", 'T.Au.verbinde(W);']
+  ['GR1 Aufstieg meldet sich nicht an', "W.melde_an('aufstieg', 'folgen', T.Au); T.Au.verbinde(W);", 'T.Au.verbinde(W);'],
+  // A12b (Lauf 15): stiller Alarm und Festnahme
+  ['GR5 stiller Alarm nicht verbunden', 'alarm: a => { const P = T.P; if (!P) return true;', 'alarm: null, x: a => { const P = T.P; if (!P) return true;'],
+  ['GR5 Alarm meldet nicht', "if (!Ta.gemeldet) P.meldung(Ta, 'laden', true, 'alarm'); P.laden =", 'P.laden ='],
+  ['GR5 verzögerte Meldung bleibt', 'P.laden = P.laden.filter(q => q.key !== a.nr); return true; } });', 'return true; } });'],
+  ['GR6 Festnahme nicht verbunden', 'if (T.Au.festnahmen === null) T.Au.festnahmen = () => (T.Q ? T.Q.z.festnahmen : 0);', '']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !A_.includes('--ausgangswert')) {
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }

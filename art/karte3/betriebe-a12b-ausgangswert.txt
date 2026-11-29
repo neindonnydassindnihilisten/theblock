@@ -1,0 +1,13 @@
+Ausgangswert A12b (Lauf 15, 29.11.2026, 18:3x): test/k3-betriebe.cjs nach den neuen Prüfungen (B4/B6/B10 angepasst, B11 neu) am alten Kern src/k3/betriebe.js (git e27cb36):
+  ✗ B10 Daten des Spiels – 327 Läden im Kern; Schutzgeld je Woche nach Größe (Grenzen 4/15 Plätze), kaufbar = Einzelladen (nicht Kette, nicht Gewerbe); Testläden L026 kiosk, L101 kneipe, L004 tankstelle, L033 bank, L006 fischhalle · FEHLER L001 (baumarkt): Tresor fehlt · L002 (autohaendle
+  ✗ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll · FEHLER zweite Beute 4172 ≠ Soll 2091 (seit dem ersten, ein Viertel) · Beute nach 8 Tagen 134683 ≠ Soll 92916 (nicht mehr vorsicht
+  ✔ B5 Schutzgeld – nur Einzelläden, nah; montags fällig, nach Größe, höchstens 4 Wochen; Abholen zahlt min(offen, Kasse) schwarz, Rest bleibt
+  ✗ B6 Eigener Betrieb – Preis nach Formel; Kette, zu weit, ohne Geld abgewiesen; Kaufpreis an die Bewohner; Kasse auf Rücklage, Gewinn im Fach, keine Entnahme; Abholen sauber · FEHLER 1 DM zu wenig (schwarz + sauber): {"ok":false,"grund":"kein_sauberes"} · Kauf schwarz + sauber + Konto: {"ok
+  ✗ B7 Waschen – nur im eigenen Betrieb, nur Schwarzgeld; je Tag höchstens 50 % des Vortagsumsatzes (±10 % Messrahmen), sonst voll · FEHLER Einlegen von 5 000 DM Schwarzgeld ging nicht · nichts gewaschen
+  ✔ B2 Pleite – L036 (spielhalle, 3 Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag 50 (30. Prüfung); 29 + Erholung + 29 → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg; Kasse 1 Pf unter der Schwelle → Pleite nach
+  ✔ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt
+  ✗ B11 Tresor, Viertel, Alarm – FEHLER Tresor L006: Beute 395125 ≠ 118538 · Fall leer: Tresen ohne Tresor 395125 nicht größer · zweiter im Viertel L099: 103845 ≠ 52030 · Fall leer: Tresen von L099 ohne Vorsicht 103845 nicht größer als 103845 · vorsicht_viertel NaN/NaN statt 1.992/1.
+  ✔ B8 Wirtschaft unberührt – 30 Spieltage ohne Handlungen: Zustand von Wirtschaft und Geld mit Betrieben = ohne: true; src/k3/wirtschaft.js unverändert seit Lauf 3: true
+  ✔ B9 Gleichlauf – Probelauf zweimal: Prüfsumme 834167927 = 834167927, 7 Handlungen, Geldfehler 0
+  ✔ B1 Geld stimmt – geld.pruefe() und wirtschaft.pruefe() nach jeder Handlung und jedem Tag 0
+ERGEBNIS: 6 von 11 Prüfungen

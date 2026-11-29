@@ -20,6 +20,8 @@
   // ---------- Paket A2: Anstellung bei Läden und Betrieben (Auftrag 2026-11-27-2122-ausbau-a, Bauzettel docs/plan/bauzettel-arbeit-ab.md) ----------
   // Kern src/k3/arbeit.js; nutzt Wirtschaft, Geld, Betriebe und die Polizei der Seite (eine Wahrheit). Zettel und Knöpfe sind Platzhalter.
   const wi = window.__wirtschaft && window.__wirtschaft(), gd = window.__geld && window.__geld(), be = window.__betriebe && window.__betriebe(), pz = window.__polizei && window.__polizei(), p2 = window.__polizei2 && window.__polizei2();
+  // A12b: stiller Alarm der aufgerüsteten Läden an die Polizei I der Seite (wie gesamt.js)
+  if (be && be.b && pz && pz.P) be.b.alarm = a => { const P = pz.P; if (!P.welt) return false; const Ta = P.taten.get(a.nr); if (!Ta) return false; if (!Ta.gemeldet) P.meldung(Ta, 'laden', true, 'alarm'); P.laden = P.laden.filter(q => q.key !== a.nr); return true; };
   if (wi && gd && window.K3 && window.K3.Arbeit3) {
     const { Arbeit } = window.K3.Arbeit3, W = wi.W, dm = window.K3.Geld3.dm;
     // Fassung 2 (Lauf 3, 28.11.2026): Sichtpunkte der Läden (D.k3n) für die Job-Ereignisse; die Anzeige liest das letzte Ergebnis aus dem Kern (ar.zuletzt), nicht aus Ereignissen (die beim Vorspulen verworfen werden können)
