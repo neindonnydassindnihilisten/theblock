@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:07:34+01:00",
- "herzschlag": "2026-11-29T23:05:14+01:00",
+ "herzschlag": "2026-11-29T23:15:33+01:00",
  "auftrag": "2026-11-29-2107-ausbau-b",
  "paket": "B1h – B1g ohne Rückschritt (N5, V8 grün, k3-gegenrichtung grün)",
  "erledigt": [
@@ -19,5 +19,5 @@
  ],
  "notiz": "Lauf 13 (29.11., ab 21:07, Opus 5.5): Paket B1h nach Antwort des Projektinhabers 29.11., 21:0x. Lauf 12 (29.11., 19:53–20:36, Opus 5.5): Sperre übernommen nach Limit, Wunsch des Projektinhabers 19:29. Nachmessung am Stand bb1cd21: B1g 19/19, Gegenproben 40/40; Spur B2–B9 grün; Probe neu gebaut (trug den Kern vor 18:15); Ladetests alle ok mit Gegenproben B1f/B1g. Zwei Befunde durch B1g, nicht behoben (W64): k3-nebenspur N5 (derselben Richtung 13/0/40, ohne B1g 0) und k3-verkehr-b1 V8 (3 Zusammenstöße, 37 Hänger, ohne B1g 0/0). verkehr.js unverändert. Davor: Lauf 11 (15:18–18:51) B1g, Lauf 10 B1f, Läufe 1–9 B1–B9.",
  "naechstes_paket": "keins nach B1h (Liste der Spur: nur B1h)",
- "jetzt": "Seit 23:04 (date): amtliche Läufe test/k3-nebenspur.cjs (15 Prüfungen, 37 Gegenproben) und test/k3-gegenrichtung.cjs (20 Prüfungen, 41 Gegenproben) parallel am Kern B1h Fassung 2 (Stand 23:05: laufen; Ende geschätzt 23:50–00:20). Vorher Teilläufe N5, N8, N15 grün. B1g ist an."
+ "jetzt": "Seit 23:04 (date): amtliche Läufe k3-nebenspur (Stand 23:15: 15/15 Prüfungen grün, 37 Gegenproben laufen) und k3-gegenrichtung (läuft) am Kern B1h Fassung 2; Ende geschätzt 00:00–00:30. B1g ist an."
 }
