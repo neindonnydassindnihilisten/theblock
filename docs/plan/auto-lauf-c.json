@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:28+01:00",
- "herzschlag": "2026-11-29T20:14:31+01:00",
+ "herzschlag": "2026-11-29T20:20:23+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 Fassung 3: voller Gegenproben-Lauf (neu gemessen in Lauf 7); danach Abstimmung Szenen",
  "erledigt": [
@@ -11,5 +11,5 @@
   "C6 Szenen am Straßenrand"
  ],
  "notiz": "Lauf 7 übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 6: 18:51, verwaist). Vorher: Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 19:57: Gegenproben C8 Fassung 3 (STAND 84 von 213, grün 0, 17 min), Ende etwa 20:50; seit 20:12 im Arbeitsbaum /home/claude/wt-c Gegenproben Szenen Fassung 3 (STAND 2 von 101, grün 0, 1 min), Ende etwa 20:55; Szenen-Änderung erst danach in den Zweig, weil die Prüfung Inventar szenen.js als unverändert vergleicht"
+ "jetzt": "seit 19:57: Gegenproben C8 Fassung 3 (STAND 102 von 213, grün 0, 22 min), Ende etwa 21:00; seit 20:16 Gegenproben Szenen Fassung 3 nur Prüfung Z1 (STAND 10 von 30, grün 0, 4 min, LC14), Ende etwa 20:30; danach Probe im Arbeitsbaum bauen, nach C8 alles in den Zweig"
 }

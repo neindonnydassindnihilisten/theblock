@@ -1,7 +1,47 @@
+From d62b35e41ac30128e2b0d1212bdbaa6e9bd629f7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:05:06 +0100
+Subject: [PATCH 1/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Herzschlag=20?=
+ =?UTF-8?q?=E2=80=93=20Gegenproben=20C8=20Fassung=203:=20STAND=2032=20von?=
+ =?UTF-8?q?=20213,=20gr=C3=BCn=200,=208=20min?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SiMaTYE3uzFVWE8yCbGDUo
+---
+ docs/plan/auto-lauf-c.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/docs/plan/auto-lauf-c.json b/docs/plan/auto-lauf-c.json
+index 08a8665..e0ca9d9 100644
+--- a/docs/plan/auto-lauf-c.json
++++ b/docs/plan/auto-lauf-c.json
+@@ -1,7 +1,7 @@
+ {
+  "status": "läuft",
+  "start": "2026-11-29T19:54:28+01:00",
+- "herzschlag": "2026-11-29T20:00:01+01:00",
++ "herzschlag": "2026-11-29T20:05:05+01:00",
+  "auftrag": "2026-11-29-1315-ausbau-c",
+  "paket": "C8 Fassung 3: voller Gegenproben-Lauf (neu gemessen in Lauf 7); danach Abstimmung Szenen",
+  "erledigt": [
+@@ -11,5 +11,5 @@
+   "C6 Szenen am Straßenrand"
+  ],
+  "notiz": "Lauf 7 übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 6: 18:51, verwaist). Vorher: Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
+- "jetzt": "seit 19:57: voller Gegenproben-Lauf C8 Fassung 3 (213 Zeilen, 2 zugleich; STAND 15 von 213, grün 0, 3 min), Ende etwa 20:35; daneben seit 19:59 Suchlauf Szenen-REGELN außerhalb des Projekts (Messwerkzeug mit regeln-Übergabe, Kern unverändert)"
++ "jetzt": "seit 19:57: voller Gegenproben-Lauf C8 Fassung 3 (STAND 32 von 213, grün 0, 8 min), Ende etwa 20:50; daneben Suchlauf Szenen-REGELN außerhalb des Projekts (bisher: takt 80 s → 0,97 Szenen/Spielstunde, Paar 4 m → 0,80, Ort 120 m → 0,90; Raub überall fast 0)"
+ }
+-- 
+2.43.0
+
+
 From 620dcb602a02c20e86b8e9d661ff0f44132cfe7b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:12:08 +0100
-Subject: [PATCH 1/2] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 2/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Ort=20bis=20100=20m=20(nach=20Langlauf-Messu?=
  =?UTF-8?q?ng);=20Pr=C3=BCfung=20zuerst=20(Ausgangswert=204=20von=205),=20?=
  =?UTF-8?q?dann=205=20von=205?=
@@ -112,7 +152,7 @@ index d290135..f435672 100644
 From d9eff3c5eaaf59a09b4619f892be8d6fef988651 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:14:31 +0100
-Subject: [PATCH 2/2] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
+Subject: [PATCH 3/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
  =?UTF-8?q?glauf=20=E2=80=93=20Fall=20A2=20nachts=20(Raub-Ziel),=20Raub=20?=
  =?UTF-8?q?mittags=20als=20Frage=20(keine=20Kriminellen=20in=20der=20Beleg?=
  =?UTF-8?q?ung)?=
@@ -148,6 +188,126 @@ index e886a16..48bcd64 100644
  // B und C: Crew feindlich (−30) bzw. im Krieg (−60); der Spieler steht 3 echte Minuten im Revier
  for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5, ort: PFAND }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;
    const L0 = T.L.leben; const r = lauf(T, 300, () => { T.C.setze('meile', resp); const sp = T.W.spieler; let n = 0; for (const m of T.F.leute) { if (!T.C.mitglied(m)) continue; const q = T.F.lage(m); if (Math.hypot(q.x - sp.x, q.y - sp.y) <= 25 && T.N.frei(q.x, q.y, sp.x, sp.y) && T.C.revier(q.x, q.y) === 'meile') n++; } nah = Math.max(nah, n); }); const z = T.C.z;
+-- 
+2.43.0
+
+
+From cbbdadf56ca24b636058b0613dd1ee9b1dc99316 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:20:23 +0100
+Subject: [PATCH 4/4] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+ =?UTF-8?q?=203=20=E2=80=93=20Bauzettel=20Abschnitt=206a=20(Suchlauf,=20Wa?=
+ =?UTF-8?q?hl=20Ort=20100=20m,=20Raub=20nur=20nachts),=20Wahlen,=20Lehren?=
+ =?UTF-8?q?=20LC13/LC14,=20Probe-Text=203=20m=20und=20100=20m?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/plan/bauzettel-szenen-ab.md | 28 ++++++++++++++++++++++++----
+ docs/plan/lehren-c.md            |  4 ++++
+ docs/plan/wahlen-c.md            |  5 +++++
+ tools/karte3/welt3.py            |  4 ++--
+ 4 files changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/docs/plan/bauzettel-szenen-ab.md b/docs/plan/bauzettel-szenen-ab.md
+index eb6754f..8a8d829 100644
+--- a/docs/plan/bauzettel-szenen-ab.md
++++ b/docs/plan/bauzettel-szenen-ab.md
+@@ -1,13 +1,13 @@
+-# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 2
++# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 3
+ 
+-Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu.
++Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.**
+ 
+ Auftrag 2026-11-29-1446-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Aktivitäten: … Szenen am Straßenrand“; Paket „C6 Szenen am Straßenrand“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
+ 
+ ## 1. Was gebaut wird
+ Ein kleiner Rechenkern `src/k3/szenen.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach den Crews, eigener Zufallsstrang `szenen`). Szenen „passieren, ob man hinschaut oder nicht“ (`erfahrungen.md` 12): unter den Läufern in der Blase um den Spieler, ohne dass der Spieler etwas tut. Abhängigkeiten nur als Übergabe (F68): Fußgänger `F`, NPC I `N`, NPC II `N2` (wer gerade steht), Nahkampf `K` (wer liegt oder kämpft), Crews `C` (wer angreift).
+ 1. **Takt:** alle 120 echten Sekunden (eine Spielstunde) würfelt der Kern eine Szene (je zur Hälfte Prügelei oder Handtaschenraub); höchstens eine Szene zugleich.
+-2. **Wer:** zwei Läufer bis 80 m vom Spieler, höchstens 3 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt oder sich gegen den Spieler wehrt (Nahkampf), gerade reagiert (NPC I), bei Leute II steht (plaudert, angesprochen) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn). Das gilt in jeder Runde der Szene: fällt einer heraus, endet sie („unterbrochen“).
++2. **Wer:** zwei Läufer bis 100 m vom Spieler (Fassung 3; vorher 80 m), höchstens 3 m voneinander, mit freier Sicht zueinander; keine Alten, niemand, der liegt oder sich gegen den Spieler wehrt (Nahkampf), gerade reagiert (NPC I), bei Leute II steht (plaudert, angesprochen) oder als Crew-Mitglied angreift; nicht auf einem Übergang (Fahrbahn). Das gilt in jeder Runde der Szene: fällt einer heraus, endet sie („unterbrochen“).
+ 3. **Prügelei** (zwei Leute geraten aneinander): beide bleiben 30 s stehen; alle 5 s meldet der Kern `streit` am Ort (NPC I kennt die Art: Leute gaffen, mischen sich ein oder gehen weg, keiner meldet, keine Polizei). Reagieren die beiden selbst auf ihren Streit, endet diese Reaktion sofort; eine wichtigere Reaktion (ab Schwere 2: Schuss, Gefahr, Auto, Flucht) beendet die Szene. Danach flieht der Verlierer vor dem Sieger – wer mehr Angst als Jähzorn hat (Angst gegen Jähzorn wie in GTA 3, `re3-studie.md` 7.2; bei Gleichstand der Zufall) –, der Sieger geht in seine alte Richtung weiter (mit seinem Gehtempo; wer stand, mit 1,3 m/s wie in `fuss.js`). Ereignisse `szene_start`, `szene_ende` (Art, Läufer, Ort).
+ 4. **Handtaschenraub** (ein Läufer reißt einem anderen die Tasche weg): Täter ist nur ein Läufer der Gruppe „Kriminelle“ (NPC I; „Kriminelle … rauben jemanden aus“); sind es beide, der Jähzornigere; ohne Kriminellen im Paar wird es eine Prügelei; das Opfer gerät in Panik (Art `panik` von NPC I mit dem Opfer als Auslöser: Leute in der Nähe fliehen oder gaffen) und flieht, der Täter rennt in die andere Richtung. Kein Geld (Platzhalter; Frage an den Projektinhaber und Spur A), keine Polizei.
+ 5. **Der Spieler stört:** schlägt oder schießt der Spieler einen Beteiligten (Ereignisse `nahkampf_treffer`, `schuss_treffer`), endet die Szene sofort; beide reagieren dann wie alle Leute auf die Tat des Spielers (der Getroffene wehrt sich oder flieht im Nahkampf, der andere ist Zeuge – Kampfreaktion, Crews).
+@@ -29,7 +29,7 @@ Unfall (Spur B, Paket B4 „Passanten reagieren auf Autos und Unfälle“), Deal
+ | Zahl | Wert | Herkunft |
+ |---|---|---|
+ | Takt | eine Szene je 120 echte s (1 Spielstunde), höchstens eine zugleich; je zur Hälfte Prügelei und Raub | **A** (selten genug, dass es auffällt) |
+-| Ort | bis 80 m vom Spieler, Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 80 m = in der Blase der Läufer (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
++| Ort | bis 100 m vom Spieler (Fassung 3, nach Messung; vorher 80 m), Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 100 m = noch in der Blase der Läufer (Fassung 1: 80 m) (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
+ | Prügelei | 30 s stehen, `streit` alle 5 s; eine Reaktion ab Schwere 2 unterbricht; danach flieht der Ängstlichere (Flucht Schwere 2), der Sieger geht mit seinem Tempo (wer stand: 1,3 m/s) weiter | Art `streit` aus `npc.js` (25 m hören, 30 m sehen); Angst gegen Jähzorn `re3-studie.md` 7.2; 1,3 m/s `fuss.js`; Dauer, Schwere **A** |
+ | Raub | Täter nur aus der Gruppe „Kriminelle“ (bei zweien der Jähzornigere, **A**); Opfer: `panik`, beide fliehen voreinander (Schwere 2) | Art `panik` aus `npc.js`; „Kriminelle … rauben jemanden aus“ (`re3-studie.md` 7.2) |
+ | Spieler stört | Treffer an einem Beteiligten beendet die Szene; beide reagieren wie alle Leute | **A** |
+@@ -64,6 +64,26 @@ Eigener Agent nach `pruefer-vorlage.md` gegen Fassung 1; 12 Befunde, 18 eigene F
+ | 11 | Verlierer per Münzwurf gegen die Quelle | Angst gegen Jähzorn |
+ | 12 | Fluchtschweren ohne Bauzettel | in Abschnitt 4 |
+ 
++## 6a. Fassung 3 – Abstimmung nach der Langlauf-Messung (Lauf 7, 29.11.2026)
++Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen“ – nur REGELN-Zahlen, jede Änderung als Wahl. Messung `tools/karte3/mess_c_langlauf.cjs` (Lauf 6, `art/karte3/c-langlauf-vorher.txt`): an der Meile mittags 0,50 Szenen je Spielstunde, in jedem zweiten Takt kein Paar, kein Raub.
++
++**Suchlauf** (Lauf 7, außerhalb des Projekts, nur `regeln`-Übergabe an `verknuepfe`, Kern unverändert; 20 echte Minuten an der Meile um 12 Uhr, Mittel über Saat 7, 11, 13; Ziele aus der Messung von Lauf 6: 0,7–1,0 Szenen je Spielstunde, unter 0,3 Takte ohne Paar):
++
++| REGELN | Szenen je Spielstunde | Takte ohne Paar | Urteil |
++|---|---|---|---|
++| heute (Takt 120 s, Ort 80 m, Paar 3 m) | 0,63 | 0,37 | außerhalb |
++| Takt 80 s | 0,97 | 0,35 | ohne Paar außerhalb |
++| Paar 4 m | 0,80 | 0,20 | im Ziel – aber gegen Befund 5 des zweiten Prüfers (Paar höchstens 3 m) |
++| **Ort 100 m** | **0,73** | **0,27** | **im Ziel, gewählt** |
++| Ort 120 m | 0,90 | 0,10 | im Ziel – aber außerhalb der Blase der Läufer (Erzeugen bis 110 m, `fuss.js`) |
++| Takt 100 s und Ort 100 m | 1,13 | 0,06 | über 1,0 |
++
++**Gewählt: Ort 100 m** (entschieden nach Vorschlag, 27.–29.11., kippbar). Grund: kleinste Änderung, die beide Ziele trifft, ohne Befund 5 (Paar 3 m) aufzuheben; bleibt in der Blase der Läufer (35–110 m). Die Szenen liegen damit öfter außerhalb des Bildes – ob man sie sehen soll, ist eine Frage an den Projektinhaber (Sichtweite der Kamera nicht gemessen).
++
++**Raub:** Täter ist nur ein Läufer der Gruppe „Kriminelle“ (Abschnitt 1, `re3-studie.md` 7.2). Gemessen (Lauf 7): mittags an der Meile **kein** Krimineller unter 785 Stichproben (Geschäftsleute, Wohlhabende, Normale – Belegung nach San Andreas), um 23 Uhr 129 von 800. Mittags gibt es also keinen Raub; das Ziel „Anteil Raub 0,3–0,7“ der Messung von Lauf 6 war mittags falsch gesetzt (aus der Regel „je zur Hälfte“ geschlossen statt aus den Daten, F35) und steht jetzt als Fall A2 um 23 Uhr. Nachts mit Ort 100 m (Saat 7 und 11): 0,60 Szenen je Spielstunde, Raub 0,17 (mit 80 m: 0,60 und 0). Mit REGELN-Zahlen allein kommt der Raub nachts nicht auf die Hälfte – dafür müsste die Auswahl anders werden (etwa ein Krimineller sucht sich ein Opfer in der Nähe), das ist Logik und eine **Frage an den Projektinhaber**.
++
++**Prüfung zuerst:** Sollwert in `test/k3-szenen.cjs` auf 100 m, Ausgangswert mit dem alten Kern 4 von 5 (`art/karte3/szenen-ausgangswert-f3.txt`, rot: „Spieler 100 m: nicht gewählt“), danach 5 von 5; Gegenproben „Z1 Ort 101 m“ und „Z1 Ort 99 m“ statt 81/79 m, voller Gegenproben-Lauf neu (`art/karte3/szenen-gegenproben-f3.txt`).
++
+ ## Quellen
+ | Quelle | Stand | Was übernommen | Abweichung |
+ |---|---|---|---|
+diff --git a/docs/plan/lehren-c.md b/docs/plan/lehren-c.md
+index 5b27c8f..08b3715 100644
+--- a/docs/plan/lehren-c.md
++++ b/docs/plan/lehren-c.md
+@@ -25,3 +25,7 @@ Neue Lehren der Spur (Nummern LC1, LC2 …), im Stil der Fehlerliste in `arbeits
+ **LC11 – Zwei Läufe auf einem Zweig (29.11.2026, Lauf 4 und Lauf 5).** Lauf 4 lud zwischen 12:05 und 14:30 nichts hoch, weil zwei lange Gegenproben-Läufe den Hauptbaum belegten und der Kern C4 nur im Arbeitsbaum lag. Die nächste geplante Ausführung sah den alten Herzschlag, hielt die Sperre für verwaist und übernahm sie (14:28) – ohne den Stand von Lauf 4. **Regel:** Den Herzschlag mindestens alle 30 Minuten hochladen, auch wenn nur Prüfläufe laufen (`tools/ausbau_c_stand.py` oder `tools/sperre_c.py herz`); Arbeit aus einem Arbeitsbaum spätestens zum Herzschlag als eigenen Commit sichern; vor jedem Hochladen `git fetch` und die Sperre lesen.
+ 
+ **LC12 – Eine markierte Änderung in einem fremden Kern macht die Vergleichsstände anderer Prüfungen rot (29.11.2026, Lauf 6, Paket C8).** Die Blöcke AUSBAU-C des Pakets C8 in `npc.js`, `polizei.js` und `polizei2.js` brachen die Abschnitte „Kerne unverändert“ in sieben Prüfungen (Leben, Nahkampf, Schuss, Kampfreaktion, Crews, Szenen, Heist) – und hätten im laufenden Nachlauf der Crews-Gegenproben jede unerkannte Zeile als „rot in C6“ gezählt (falsches Rot). Dazu fehlten im flachen Klon (`--depth=80`) die alten Vergleichs-Commits der Polizei-Prüfungen. **Regel:** Vor einer Änderung an einem fremden Kern alle Prüfungen suchen, die ihn vergleichen (`grep -l <datei> test/*.cjs`), und sie im selben Schritt auf „außerhalb der Blöcke AUSBAU-C gleich“ umstellen; während ein Gegenproben-Lauf eine dieser Prüfungen benutzt, fremde Kerne nicht anfassen; nach dem Klonen `git fetch --deepen=600`, bevor Prüfungen alte Stände lesen.
++
++**LC13 – Zielbereich einer Messung aus der Regel geschlossen statt aus den Daten (29.11.2026, Lauf 6 → Lauf 7, Messung Langlauf).** Die Messung erwartete an der Meile mittags „Anteil Raub 0,3–0,7“, weil die Regel „je zur Hälfte Prügelei und Raub“ lautet. Täter kann aber nur ein Krimineller sein, und die Belegung (San Andreas) hat mittags an der Meile keinen (0 von 785 Stichproben; um 23 Uhr 129 von 800). Dazu stand im Probe-Text noch „bis 8 m auseinander“ aus Fassung 1, obwohl Fassung 2 auf 3 m ging. **Regel:** Vor jedem Zielbereich die Eingangsgröße in den Daten zählen (wer kann überhaupt mitmachen, zu welcher Uhrzeit, wo); Zahlen in Probe-Texten bei jeder Fassung mit den REGELN abgleichen (`grep` nach der alten Zahl im Block AUSBAU-C von `welt3.py`).
++
++**LC14 – Zwei Gegenproben-Läufe zugleich auf zwei Kernen (29.11.2026, Lauf 7).** Der volle Lauf C8 (213 Zeilen) und ein voller Lauf Szenen (101 Zeilen) zugleich hätten zusammen rund 80 Minuten gebraucht – bis nach der Stopp-Zeit. Abgebrochen nach 6 Zeilen; Szenen nur mit den Zeilen der geänderten Prüfung Z1 (die Änderung betrifft nur den Ort). **Regel:** Vor dem Start die Rechenzeit überschlagen (Zeilen × Sekunden je Zeile ÷ Kerne, gemessen am letzten Lauf) und gegen die Stopp-Zeit legen; bei einer einzelnen geänderten Zahl die Zeilen der betroffenen Prüfung voll, den Rest im nächsten Lauf.
+diff --git a/docs/plan/wahlen-c.md b/docs/plan/wahlen-c.md
+index 4b84d68..445da54 100644
+--- a/docs/plan/wahlen-c.md
++++ b/docs/plan/wahlen-c.md
+@@ -133,3 +133,8 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.**
+ - **Verdächtig:** Sturmhaube auf oder großes Werkzeug ohne Tasche; Ereignis `verdaechtig` sofort und alle 30 echte s; Art in NPC I (Klasse verbrechen, Schwere 1, sehen 20 m, hören 0). Quelle: GTA V „sichtbare Waffe“ (`verbindungen.md` 1); Zahlen **A**.
+ - **Fassung 2 (zweiter Prüfer, 29.11.):** Sturmhaube = Art `vermummt` (Polizei I Schwere 1, Beschreibung „vermummt“), Werkzeug = `verdaechtig` (Polizei I Schwere 0), alle 60 s; zwei große Dinge ohne Tasche; Ware 0,5 kg je Einheit; Schusswaffen nur bis 30 kg; drinnen im Unterschlupf ablegen. Grund: Befunde 1–9 des zweiten Prüfers (`bauzettel-inventar-ab.md` Abschnitt 6). **A**.
+ - **Fassung 3 – vom Projektinhaber entschieden, 29.11. (Fragerunde zu Überfällen, 17:1x–17:5x):** Beute erst ab großer Beute: unter 5 000 DM Wert zählt ein Beutestück weder beim Platz noch beim Gewicht; ab 5 000 DM braucht es eine Tasche (ohne Tasche abgelehnt: `braucht_tasche`), es belegt einen Platz und wiegt. Tresorbohrer und Sprengmittel nur als Platzhalter-Gegenstände, nicht kaufbar (Bezug „Spezialhändler über Kontakte – ruht mit den Heists“). Schnittstelle `beschreibung()` für die Zeugen-Beschreibung von Spur A. Die Grenze 5 000 DM: Wortlaut „ab etwa 5 000 DM“; genau 5 000,00 DM gilt als groß (**A** an der Grenze).
++
++## C6 Szenen Fassung 3 – Abstimmung nach Messung (Lauf 7, 29.11.2026; Bauzettel `bauzettel-szenen-ab.md` Abschnitt 6a) – entschieden nach Vorschlag, 27.–29.11., kippbar
++- **Ort bis 100 m statt 80 m.** Grund: Langlauf-Messung an der Meile (Lauf 6: 0,50 Szenen je Spielstunde, jeder zweite Takt ohne Paar); Suchlauf über REGELN-Zahlen (Mittel über drei Saaten): Ort 100 m 0,73 Szenen/Spielstunde und 0,27 Takte ohne Paar (Ziel 0,7–1,0 und unter 0,3); kleinste Änderung im Ziel, Paar bleibt 3 m (Befund 5 des zweiten Prüfers), bleibt in der Blase der Läufer (bis 110 m, `fuss.js`). Quelle: `art/karte3/c-langlauf-vorher.txt`, Suchlauf in Abschnitt 6a. **A**.
++- **Probe-Text:** „bis 3 m auseinander“ (stand noch „8 m“ aus Fassung 1) und „bis 100 m von dir“.
++- **Messung Raub:** Ziel „Anteil Raub 0,3–0,7“ nur noch nachts (Fall A2, 23 Uhr); mittags „Frage“, weil die Belegung an der Meile mittags keine Kriminellen hat (Stichprobe 0 von 785). Grund: Daten statt Schluss aus der Regel (F35).
+diff --git a/tools/karte3/welt3.py b/tools/karte3/welt3.py
+index c72f540..718a08a 100644
+--- a/tools/karte3/welt3.py
++++ b/tools/karte3/welt3.py
+@@ -859,8 +859,8 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
+     KERN += '\n' + open('src/k3/szenen.js').read()
+     GELD_PROBE += '\n;' + open('tools/karte3/szenen_probe.js').read()
+     _ZS = ('Szenen am Straßenrand (Probe, Paket C6): Unter den Läufern um dich passiert von selbst etwas – eine Szene je Spielstunde (alle 2 echten Minuten), höchstens eine zugleich, je zur Hälfte: '
+-           'Prügelei (zwei Leute bis 8 m auseinander bleiben 30 s stehen und streiten; Leute gaffen, mischen sich ein oder gehen weg; danach flieht einer) oder Handtaschenraub (ein Krimineller oder der Jähzornigere reißt dem anderen die Tasche weg: das Opfer gerät in Panik, beide rennen auseinander, Leute daneben fliehen oder gaffen). '
+-           'Beteiligt sind nur Läufer bis 80 m von dir, keine Alten, niemand, der liegt, gerade reagiert oder als Crew-Mitglied angreift, niemand auf der Fahrbahn. Schlägst oder schießt du einen Beteiligten, endet die Szene und beide fliehen (deine Tat zählt wie jede Tat). '
++           'Prügelei (zwei Leute bis 3 m auseinander bleiben 30 s stehen und streiten; Leute gaffen, mischen sich ein oder gehen weg; danach flieht einer) oder Handtaschenraub (ein Krimineller oder der Jähzornigere reißt dem anderen die Tasche weg: das Opfer gerät in Panik, beide rennen auseinander, Leute daneben fliehen oder gaffen). '
++           'Beteiligt sind nur Läufer bis 100 m von dir, keine Alten, niemand, der liegt, gerade reagiert oder als Crew-Mitglied angreift, niemand auf der Fahrbahn. Schlägst oder schießt du einen Beteiligten, endet die Szene und beide fliehen (deine Tat zählt wie jede Tat). '
+            'Keine Polizei, keine Zeugen, kein Geld, kein Schaden unter Leuten (Platzhalter). Entwickler-Menü (H) → „Szenen (Probe)“: Prügelei oder Handtaschenraub sofort hier. Zettel unten: laufende Szene, nächste Szene in … s. ')
+     _ZF = 'Unfall (Spur B), Deal (Spur A), Geld des Opfers, Polizei und Zeugen für Taten unter Leuten, Schaden unter Leuten, Bewegungen, Bilder, Ton, Sprüche: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+     _sz = [dict(n='Test: Szenen – Markt (Prügelei und Raub unter Leuten)', x=_mk['x'], z=_mk['z'], blick=_mk['blick'], fest=1, neu=1, k='Neu zum Testen',
 -- 
 2.43.0
 
