@@ -1,65 +1,60 @@
-# Kurzstand Spur D „Stadtdesign“ (Fassung 2, 29.11.2026, Lauf 1, Stand 18:1x)
+# Kurzstand Spur D „Stadtdesign“ (Fassung 3, 29.11.2026, Lauf 3, Stand 20:4x)
 
-Zweig `claude/ausbau-stadt` (abgezweigt von `f9005ac`). Auftrag `2026-11-29-1537-stadtdesign`, System `stadtdesign`. Sperre `auto-lauf-d.json`, Wahlen `wahlen-d.md` (WD1–WD23), Lehren `lehren-d.md` (LD1–LD11). Bauzettel: `bauzettel-versorgung-ab.md` (D1, Verbindungsplan), `-banken-ab.md` (D2), `-lebensmittel-ab.md` (D3), `-wachen-ab.md` (D4), `-villen-ab.md` (D5), `-aerzte-ab.md` (D6).
+Zweig `claude/ausbau-stadt` (abgezweigt von `f9005ac`). Aufträge `2026-11-29-1537-stadtdesign` (Lauf 1–2) und `2026-11-29-1957-antworten-d` (Lauf 3, Antworten b, c, d, f), System `stadtdesign`. Sperre `auto-lauf-d.json`, Wahlen `wahlen-d.md` (WD1–WD31), Lehren `lehren-d.md` (LD1–LD14). Bauzettel: `bauzettel-versorgung-ab.md` (D1, Verbindungsplan), `-banken-ab.md`, `-lebensmittel-ab.md`, `-wachen-ab.md`, `-villen-ab.md`, `-aerzte-ab.md`, `-wohngebiet-ab.md` (D6b), **`-antworten-ab.md` (Lauf 3)**.
 
 ## Antwort auf die Frage des Projektinhabers („sinnvoll platziert?“)
-Vorher nein: 3 Banken und 1 Post für 82 592 Bewohner (Nordvorstadt ohne), 6 Lebensmittelmärkte (Nordvorstadt ohne), eine Wache, 33 Zellen ohne Halteplatz, Wohlhabende zufällig, keine Ärzte, keine Schulen. Jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz):
-| Art | vorher | jetzt | halber Weg vorher → jetzt | Soll (Quelle) |
-|---|---|---|---|---|
-| Banken | 3 | 33 (11 im Kern am Markt) | 802 → 180 m | ≥ 33 (Ost 2000: 1 je 2 455) |
-| Automaten | 4 | 45 | 777 → 164 m | ≥ 38 (1996: 1 je 2 181) |
-| Post | 1 | 12 | 948 → 271 m (größter 2 047 → 807) | ≥ 12, alle ≤ 2 000 m |
-| Lebensmittelmärkte | 6 | 21 | 519 → 223 m (Nordvorstadt 715 → ~150) | 8–24 |
-| Apotheken | 11 | 16 | 371 → 290 m | 16–21 |
-| Arztpraxen (Daten) | 0 | 46 | – → 150 m | 46 |
-| Wachen | 1 | 2 (zweite nur Daten) | 940 → 756 m | 2 |
-| Zellen ohne Halteplatz | 33 | 0 (+12 in Plattenhöfen, gewollt) | | 0 |
-| Grundschulen | 0 | 0 | | 22 → **Karten-Chat** |
-Kaufkraft über die Kapazität nach auswärts (Wirtschaft I, 91 Tage): 49,9 → 37,3 Mio. DM; Läden in Not 18 → 22 (von 327 → 406). Läden je 1 000: Nordvorstadt 3,1 → 4,1, Ostvorstadt 3,0 → 3,9, Altstadt 5,8 → 7,8, Platte 2,0–2,3 → 2,6–2,8, Bahnhofsviertel 2,0 (unverändert, LD8).
+Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz, Daten **Fassung 6b**):
+| Art | vorher (f9005ac) | jetzt | Soll (Quelle) |
+|---|---|---|---|
+| Banken | 3 | 33 (halber Weg 802 → 184 m) | ≥ 33 (Ost 2000: 1 je 2 455) |
+| Automaten | 4 | 46 | ≥ 38 (1996: 1 je 2 181) |
+| Post | 1 | 13 (größter Weg 2 047 → 807 m; neu: Platte West) | ≥ 12, alle ≤ 2 000 m |
+| Lebensmittelmärkte | 6 | 23 (halber Weg 216 m) + 16 Eckläden | 8–24; Eckläden 1 je 4 000 im Altbau (WD27) |
+| Bekleidung / Schuhe | 11 / 1 | 40 / 12 (Kern an Einkaufsstraßen, 7 bzw. 2 in den Vorstädten) | 1 je 2 130 / 7 100 (HGZ 93, mit Umland, Antwort d) |
+| Reisebüros | 4 | 14 (5 Altstadt, 1 für beide Platten) | 1 je 6 100 (Nationalatlas Bd. 10) |
+| Apotheken, Drogerien | 11, 2 | 16, 6 | 1 je 5 000, 1 je 13 000 |
+| Arztpraxen (Daten) | 0 | 46 | 1 je 1 795 |
+| Wachen | 1 | 2 (zweite nur Daten) | 2 |
+| Zellen ohne Halteplatz | 33 | 0 (+12 in Plattenhöfen, WD20) | 0 |
+| Wohngebietszentrum Platte | lückenhaft | je Viertel Lebensmittel, Bank, Post, Apotheke, Bäcker (Goldene Kruste), Fleischer, Gaststätte, Friseur | WD24 |
+| Grundschulen | 0 | 0 | 22 → **Karten-Chat** |
+Läden je 1 000 Bewohner: Altstadt 5,8 → 9,8 · Nordvorstadt 3,1 → 4,7 · Ostvorstadt 3,0 → 4,4 · Hafenvorstadt 8,3 · Platte West 2,3 → 3,4 · Platte Ost 2,0 → 3,3 · Bahnhofsviertel 2,0 (LD8). `pruef_versorgung`: **10 → 1 Befund** (Grundschulen). Läden gesamt 327 → 465 offene (480 mit leeren und Betrieben; 138 der Spur D).
 
 ## Stand der Pakete
-- **D1** fertig: `tools/karte3/pruef_versorgung.py` (Selbsttest 5/5), `pruef_d_gleich.py` (Formen, Netze, Hauptspieldatei gegen f9005ac; Selbsttest 5/5), `mess_kaufkraft_d.cjs`, `plan_versorgung_d.py` (Planbilder `art/karte3/probe-versorgung/`). Ausgangswerte `art/karte3/versorgung-ausgangswert.*`, `kaufkraft-ausgangswert.json`.
-- **D2** fertig, Fassung 2 nach dem zweiten Prüfer (19 Befunde, alle behandelt): `laeden.py` AUSBAU-D `versorgung_d`.
-- **D3** fertig, Fassung 3/4 nach dem zweiten Prüfer (18 Befunde): Lebensmittelmärkte nur an Hauptstraßen, Bekleidung/Schuhe im Kern mit halber Dichte (Messung „in Not“, WD16), Getränke gestrichen.
-- **D4** fertig (`polizei_daten.py`): Zellen mit Halteplatz, in der Platte auch Höfe; zweite Wache nach Fußweg.
-- **D5** fertig (`wirtschaft_daten.py`, `daten/wirtschaft.json` → `wohlhabend_viertel`): Siedlung der 30er 25 %, Altstadt verstreut 25 %, Teich 50 %. Rundgang des zweiten Prüfers über die ganze Stadt: Befunde unten.
-- **D6** Arztpraxen als Daten (`aerzte_d.py` → `aerzte-d.json`).
-- Probe-Spieldatei `dist/der-block-karte3-probe-d.html` mit 12 Sprungpunkten „Test: Stadt – …“ (Gruppe „Neu zum Testen“), Ladetest siehe unten. Hauptspieldatei byte-gleich (sha1 3af4500c…).
+- **D1–D5, D6 Ärzte** fertig (Lauf 1, Einzelheiten in Fassung 2 dieses Kurzstands, git `3e43ce7`).
+- **Lauf 3 – Antworten b, c, f, d** fertig und vom zweiten Prüfer geprüft (19 Befunde über Fassung 5, behoben in Fassung 6/6b, offen 7, 8, 9, 14 mit Grund – `bauzettel-antworten-ab.md`):
+  - (b) Haupt-, Sammel-, Schnellstraßen: höchstens 4 Läden je 100 m, mindestens 12 (WD25); Wohnstraßen 12. Prüfung L8.
+  - (c) Bekleidung/Schuhe im Kern (Altstadt bis 300 m um den Markt) ohne Mindestabstand, aber nur an Fußgängerzone/Haupt-/Sammelstraße, dann Gassen, höchstens 4 je 100 m (WD28, WD29). Prüfung L14, L24.
+  - (f) Art `eckladen` (Platzhalter `[Eckladen n]`, Feld `flaeche_m2` 80–200), Eckhaus an Wohnstraße im Altbau, 150 m zu Lebensmitteln, 80 m zu Kiosk/Getränke (WD27, WD31). Prüfung L23. In `daten/wirtschaft.json → arten.eckladen` (Gruppe `supermarkt`).
+  - (d) volle Dichte Bekleidung/Schuhe; **Schnittstelle `daten/wirtschaft.json → umland_d`** (Zufluss Bekleidung 1,0, WD26, vom Ergebnis her gewählt).
+- **D6b** (Wohngebietszentrum Platte, Reisebüros) mitgebaut; Reisebüros 30 % im Kern (WD30).
+- Werkzeuge: `pruef_laeden.py` (L23, L24, Obergrenze je 100 m; Gegenproben 28/28), `pruef_versorgung.py` (Selbsttest 9/9), `mess_kaufkraft_d.cjs` (neu: „in Not“ je Art). Ausgangswert `art/karte3/versorgung-antworten-ausgangswert.txt`, nachher `-nachher.txt`; Planbild `art/karte3/probe-versorgung/lauf3-eck-bekleidung-reise.png` (Fassung 5).
+- `pruef_d_gleich.py` 0 Befunde (Formen, Netze, Hauptspieldatei sha1 3af4500c… unverändert); Bestand 342 Läden unverändert. Wohnungen in Vorderhäusern 44 647 → 44 208 (Erdgeschosse wurden Läden).
+
+## Kaufkraft und „in Not“ (Wirtschaft I, 91 Tage, `mess_kaufkraft_d.cjs`)
+Über die Kapazität nach auswärts 49,9 (f9005ac) → 37,3 (Fassung 4) → **32,1 Mio. DM**. Läden in Not 18 → 22 → **54 von 465**: Bekleidung 22 von 40, Schuhe 4 von 12 (erwartet, solange der Kern `umland_d` nicht liest – LD11, WD26), **Reisebüros 14 von 14** (Umsatz je Laden und Monat 36 268 → 13 236 DM), Kneipen 6, Kiosk 3, Imbiss 2, Blumen 2, Trödel 1.
+**Offen, nächster Lauf:** Bauzettel D6b, Annahme 3 sagt: „ist die Zahl in Not der Reisebüros über der Hälfte, wird wie WD16 die Dichte halbiert“ – heute alle 14. Nicht mehr gebaut (Zeit; ein Datenlauf hätte die Prüfungen der Kerne ungültig gemacht). Vorher messen, wie viele der 4 alten Reisebüros schon am Stand f9005ac in Not waren (dann liegt es am Modell, nicht an der Dichte).
+
+## Schnittstelle für den Zusammenführ-Lauf und Spur A (Antwort d)
+`daten/wirtschaft.json → umland_d`: `zufluss_anteil` je Kategorie (heute nur `bekleidung: 1.0`), `ziel: "Markt mit Rathaus"`. Vorschlag zum Einbau in `src/k3/wirtschaft.js` (Spur D ändert keine Kerne): je Monat und Kategorie k fließen `Bewohner × ausgaben_kopf[k] × (1 − abfluss[k]) × zufluss_anteil[k]` DM über `schoepfe('auswaerts')` in die Kassen der Läden mit Kategorie k, verteilt wie die Kaufkraft eines Hauses am Ziel (nächste `laeden_je_art` Läden). Danach „in Not“ der Bekleidung messen; ist sie unter einem Viertel, gilt WD26.
+Neue Art `eckladen`: liest jeder Kern über `T.arten`; `bevoelkerung3.py` kennt sie nicht als Einkaufsziel der Benannten (EINKAUF-Liste) – Spur A/C beim Zusammenführen entscheiden, ob Benannte dort einkaufen.
 
 ## Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen
-Ausgangswert am Stand f9005ac (Vergleichsordner, 29.11., 15:5x–16:4x, `--ohne-gegenproben`, Wirtschaft und Geld mit): alle grün, Gesamt 11/12 mit dem bekannten Befund G4 Verkehr. Auf den Daten der Spur D (Commit mit „Daten Fassung 4“, 29.11., 18:0x–18:2x):
-| Prüfung | f9005ac | Spur D | Ursache (gemessen) | An wen |
-|---|---|---|---|---|
-| Geld `k3-geld` | 17/17 | 17/17 | – (45 Automaten, G11 grün) | – |
-| Wirtschaft `k3-wirtschaft` | 17/17, 53/53 | 17/17, 53/53 | W8 liest die Viertel der Wohlhabenden aus `daten/wirtschaft.json` → `wohlhabend_viertel` (von Spur D angepasst) | Spur A: Zeile `wohlhabend_viertel` beim Zusammenführen übernehmen |
-| Betriebe `k3-betriebe` | 10/10 | **9/10** | B4 nimmt den ersten Supermarkt (`wahl(...)[0]`) und erwartet mittags die Obergrenze 5 000 DM am Tresen; jetzt ist es ein neuer, kleinerer Platzhalter-Markt mit 4 995,94 DM | Spur A: Prüfung auf den Laden festlegen oder Obergrenze je Größe – Prüfung nicht gelockert |
-| Lieferwagen `k3-lieferwagen` | 10/10 | **8/10** | L1 (Spieler kommt beim Entladen, ein Wagen steht schon da: L276, L048, L260) und L10 (7 Zusammenstöße mit fahrenden Wagen): die Szenen werden aus den Lieferungen der Spieltage 4–5 gewählt; mit mehr Läden andere (alte) Läden und neue Lkw-Läden – Schwäche des Kerns an Stellen, die vorher nie geprüft wurden (wie F71/F77) | Spur B (Verkehr) und Spur A |
-| NPC I `k3-npc` | 10/10 | **9/10** | N4: im Langlauf flieht ein Läufer durch eine Tür ohne offenen Laden oder näher als 10 m am Tatort; mit `npc-daten.json` von f9005ac grün → hängt an den Türen der neuen Läden | Spur C (Leben, Reaktionen) |
-| NPC II `k3-npc2` | 10/10 | 10/10 | – | – |
-| Polizei I `k3-polizei` | 10/10 | **8/10** | P5: Fall „Überfall mit 3 Zeugen“ am Laden `LAEDEN[10]` – mit den Zellen von f9005ac grün, also hängt er an der Lage der Zellen (D4); P10: zählt fest 162 Zellen für 82 592 Bewohner, die Stadt hat jetzt 82 203 Bewohner (Wohnungen wurden Läden) → 161 | Spur C (Polizei); P10 Bewohnerzahl aus den Daten lesen |
-| Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi | je 10/10 | je 10/10 | – | – |
-| Gesamt `k3-gesamt` | 11/12 | 11/12 | G4 wie vorher (Befund Verkehr) | – |
-Andere Zahlen, die sich verschieben: Bewohner 82 592 → 82 203 (−255 Wohnungen in Vorderhäusern, weil Erdgeschosse Läden wurden), Benannte 2 478 → 2 466, Läden in der Wirtschaft 327 → 406, Prüfsummen der Probeläufe (Geld, Wirtschaft, NPC, Polizei), Kleidungsläden für Polizei II 11 → 20.
+Auf Fassung 4 (Lauf 1, 18:0x–18:2x): Geld 17/17, Wirtschaft 17/17 und 53/53 (W8 liest `wohlhabend_viertel` – Spur A übernehmen), Betriebe **9/10** (B4: erster Supermarkt), Lieferwagen **8/10** (L1, L10), NPC I **9/10** (N4), Polizei I **8/10** (P5 Zellen, P10 feste Bewohnerzahl), NPC II, Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi 10/10, Gesamt 11/12 (G4 wie vorher). Ursachen und Empfänger: Fassung 2 dieses Kurzstands (git `3e43ce7`).
+**Auf Fassung 6b (Lauf 3, ab 20:40):** siehe Tabelle unten (Abschnitt „Kerne Lauf 3“).
+Zahlen, die sich gegen Fassung 4 verschieben: Läden 406 → 465 offene, Kennungen der Spur-D-Läden (LD14 – alle Daten aus einem Lauf übernehmen), Wohnungen −439 gegen f9005ac, Kleidungsläden für Polizei II 20 → 40, Prüfsummen der Probeläufe.
 
-## Was fehlt, was falsch liegt – offen (aus D1 und dem Rundgang)
-**Karten-Chat (braucht Grundstücke, Formen oder Teilung):**
-1. Grundschulen (Soll 22, lage.json nennt „Schule“ in Nordvorstadt und Platte West ohne Fläche), Kitas und Spielplätze in den Plattenhöfen.
-2. Kirchen nur in der Altstadt (2); Nordvorstadt (31 000) ohne Kirche; Friedhof, Feuerwehr, Schwimmhalle, Bibliothek, Gericht fehlen.
-3. Bahnhofsviertel: Teilung so, dass Läden in Häuser kommen, ohne die Häuser neu zu bauen (LD8); 8 Stellen der Spur D dort nicht gesetzt (Bank, 2 Lebensmittel, 2 Apotheken, Drogerie …).
-4. Tankstellen nur 2 (Kaufkraft 1,56 Mio. DM verpasst) – eigene Grundstücke an Ausfallstraßen.
-5. Villen als Bauform (freistehend, Garten) am Teich; Wachen als eigenes Gebäude mit Hof und Einsatzwagen.
-**Daten (spätere Läufe der Spur D):** Platte Ost ohne Bäckerei, Gaststätte, Fleischer (Dienstleistungszentrum); Platte West ohne Postamt; Nordvorstadt ohne Optiker, Buchladen, Reisebüro; „arm“ nur in der Platte (unsanierte Altbauten der Hafenvorstadt?); gleiche Läden des Bestands dicht beieinander (Getränke L228/L230 73 m, Apotheken L084/L085 84 m).
-**Fragen an den Projektinhaber:** (a) Namen der Platzhalter `[Bank n]`, `[Postamt n]`, `[Supermarkt n]`, `[Bekleidung n]`, `[Schuhe n]`, `[Apotheke n]`, `[Drogerie n]`; (b) Obergrenze 12 Läden je Straße (L8) auch für Hauptstraßen? (sperrt viele Plätze); (c) Mindestabstand 50 m gleicher Art (L14) auch für Bekleidung in der Innenstadt?; (d) Umland-Kaufkraft in Wirtschaft I (dann volle Bekleidungsdichte, WD16); (e) zweite Wache auch in den Kernen Polizei I/II (lesen nur `wachen[0]`); (f) Kleine Lebensmittelläden an Wohnstraßen-Ecken (Konsum/HO, 80–200 m²) als eigene Art?
-**Sprungpunkte (Probe, H → „Neu zum Testen“):** Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt) · Bank [Platzhalter] (Genossenschaftsbank) · Großbank am Markt [Platzhalter] · Postamt [Platzhalter] · Bank in der Platte · Supermarkt [Platzhalter] (Nordvorstadt) · Bekleidung im Kern [Platzhalter] · Drogerie [Platzhalter] · Apotheke [Platzhalter] · zweite Wache (Polizeistation, nur Daten) · Telefonzelle mit Halteplatz · wohlhabendes Haus am Teich.
+## Was fehlt, was falsch liegt – offen
+**Karten-Chat:** 1. Grundschulen (Soll 22), Kitas, Spielplätze; 2. Kirchen außerhalb der Altstadt, Friedhof, Feuerwehr, Schwimmhalle, Bibliothek, Gericht; 3. Bahnhofsviertel teilen, damit dort Läden in Häuser passen (LD8; 7 Stellen nicht gesetzt: Bank, 2 Lebensmittel, Drogerie, 2 Apotheken, dazu 1 Lebensmittelmarkt Altstadt); 4. Tankstellen (nur 2); 5. Villen als Bauform, Wache als eigenes Gebäude.
+**Daten (nächster Lauf Spur D):** Reisebüros in Not (oben); Optiker, Buchläden in der Nordvorstadt (keine Quelle von 1996 gefunden); Bäcker und Fleischer nach Dichte (keine Quelle); „arm“ auch in unsanierten Altbauten?; gleiche Läden des Bestands dicht beieinander (Getränke L228/L230 73 m, Apotheken L084/L085 84 m).
+**Fragen an den Projektinhaber:** (a) Namen der Platzhalter (`[Bank n]`, `[Postamt n]`, `[Supermarkt n]`, `[Bekleidung n]`, `[Schuhe n]`, `[Apotheke n]`, `[Drogerie n]`, `[Reisebüro n]`, `[Fleischer n]`, `[Gaststätte n]`, `[Eckladen n]`) – offen; (g) Obergrenze 12 auch für kurze Nebenstraßen je 100 m begrenzen? (Prüfer Befund 8: eine 25-m-Gasse darf 12 haben); (h) Reisebüros halbieren, wenn sie im Modell nicht tragen, oder Kosten/Umsatz der Reisebüros im Kern prüfen lassen?
+**Für den Bericht / nächsten Ausbau (Antwort e):** zweite Wache auch in den Kernen Polizei I/II (lesen nur `wachen[0]`) – beim Zusammenführen, nicht durch Spur D.
+
+## Sprungpunkte (Probe `dist/der-block-karte3-probe-d.html`, H → „Neu zum Testen“)
+Lauf 1: Bank Schweinspart (Nordvorstadt) · Bank [Platzhalter] (Genossenschaftsbank) · Großbank am Markt · Postamt · Bank in der Platte · Supermarkt (Nordvorstadt) · Bekleidung im Kern · Drogerie · Apotheke · zweite Wache (nur Daten) · Telefonzelle mit Halteplatz · wohlhabendes Haus am Teich. **Lauf 3:** Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt) · Einkaufsstraße im Kern (Bekleidung nebeneinander) · Reisebüro [Platzhalter] (Nordvorstadt) · Gaststätte Platte Ost [Platzhalter].
 
 ## Befehle
-- Ganze Kette (rund 13 min): `python3 tools/karte3/stadt.py --aus <arbeitsordner>/stadt-d.html`, dann `wirtschaft_daten.py`, `npc_daten.py`, `npc2_daten.py`, `geld_orte.py`, `polizei_daten.py`, `polizei2_daten.py`, `node tools/karte3/oepnv_daten.cjs`, `node tools/karte3/tram_daten.cjs`, `aerzte_d.py` – Rückgabewert jedes Schritts lesen (LD4).
-- Messen: `python3 tools/karte3/pruef_versorgung.py [--selbsttest]`, `python3 tools/karte3/pruef_d_gleich.py [--selbsttest]`, `node tools/karte3/mess_kaufkraft_d.cjs 91`.
+- Ganze Kette (Lauf 3: 7 min): `python3 tools/karte3/stadt.py --aus <arb>/stadt-d.html`, dann `wirtschaft_daten.py`, `npc_daten.py`, `npc2_daten.py`, `geld_orte.py`, `polizei_daten.py`, `polizei2_daten.py`, `node tools/karte3/oepnv_daten.cjs`, `node tools/karte3/tram_daten.cjs`, `aerzte_d.py` – Rückgabewert je Schritt (LD4).
+- Messen: `pruef_laeden.py art/karte3/stadt-haeuser/laeden.json [--gegenprobe]`, `pruef_versorgung.py [--selbsttest]`, `pruef_d_gleich.py`, `node tools/karte3/mess_kaufkraft_d.cjs 91`.
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
-- Für den Zusammenführ-Lauf: die Daten in `art/karte3/` dieses Zweigs sind fertig gebaut; wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
-
-## Abnahme (29.11., 18:2x) und nächster Lauf
-- `python3 tools/abnahme.py`: alles grün bis auf **„Übergabe vollständig“** – sie verlangt, dass `uebergabe.md` den Auftrag 2026-11-29-1529 (15:29, Wortlaut des Projektinhabers) erwähnt; die Ausbau-Läufe dürfen `uebergabe*.md` nicht ändern (`ausbau-1127.md` Abschnitt 3.4). Nicht umgangen – nachtragen im Zusammenführ-Lauf oder durch den Projektinhaber.
-- Quellen-Check `stadtdesign` bestanden (abgeglichen 29.11.; gelesen wie im Hinweis in `quellen.json`).
-- **Nächster Lauf (D6 weiter):** Platte als Dienstleistungszentrum (Bäckerei, Gaststätte, Fleischer in Platte Ost; Post in Platte West), Nordvorstadt Optiker/Buchladen/Reisebüro, gleiche Läden des Bestands zu dicht, „arm“ auch in unsanierten Altbauten?; danach zweiter Prüfer über Fassung 4 (Rundgang erneut). Vorher Kurzstand, `lehren-d.md`, Fehlerliste lesen; Prüfungen der Kerne nach jedem Datenlauf (Liste oben).
-- Selbststart (fire_trigger der geplanten Aufgabe) um 18:3x von der Arbeitsumgebung abgelehnt – nicht umgangen; der stündliche Start um :37 und der Chat des Projektinhabers starten den nächsten Lauf.
+- Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
