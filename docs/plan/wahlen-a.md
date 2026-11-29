@@ -133,3 +133,18 @@ Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Zahlen im Bauzettel
 - **Abholen geht auch gesucht und von drinnen (Unterschlupf); nur Gewahrsam und unterwegs sperren.** Grund: Einrichten ist der Kauf (gesperrt wie der Kauf einer Wohnung), Abholen ist wie das Fach der Wohnung (A5a: Fach benutzen geht auch gesucht).
 - **Festnahme: das Labor bleibt und stellt weiter her; nur die Tasche wird eingezogen (A6a).** Grund: die Polizei weiß nichts vom Labor; Razzia ist nicht in diesem Paket – Frage an den Projektinhaber.
 - **Verkauf der Wohnung: das Labor ist weg, ohne Geld, auch bei sofortigem Rückkauf (Verkaufs-Zähler der Wohnung); der Verkaufspreis der Wohnung steigt nicht.** Grund: einfachste Regel; Frage an den Projektinhaber (Labor mitverkaufen?).
+
+## Lauf 9 – Paket A8a Fundsachen (29.11.2026, Fassung 2 um 01:06; Bauzettel `bauzettel-fund-ab.md`)
+Alle: **entschieden nach Vorschlag, 27.–29.11., kippbar.** Quelle der Idee: `erfahrungen.md` 10 „Fundregeln“, 19, 20 Lehre 2; Prüfer-Befunde siehe Bauzettel Abschnitt 6.
+- **Nur Kram, Tonträger und Kleingeld in Sachen; keine Waffen, Jacken, Pflaster, Dosen, Rauschmittel.** Grund: Kampf und Crews sind Spur C; Rausch-Fundsachen sind Abschnitt 19 „weg“.
+- **Tonnenplätze: im Altbau an der Haustür (Stellvertreter für den Hof), im Plattenbau ein Müllplatz je Block.** Grund: Karte 3 hat keine begehbaren Höfe; zweiter Prüfer Befund 1 (im Altbau stehen Tonnen im Hof, in der Platte auf Müllplätzen). Frage an den Projektinhaber: Tonnen in die Höfe, sobald es Wege gibt?
+- **Bewohner wirken: Inhalt einer Tonne × Bewohner / 20 (0,5- bis 3-fach).** Grund: Befund 9, „der Ort entscheidet“.
+- **Sperrmüll am Termin des Viertels (Tag 3, 7, 11 … im 30-Tage-Kreis), 8 % der Plätze, vom Vorabend 16 Uhr bis zur Abfuhr um 9 Uhr.** Grund: Befund 2 (feste Termine nach Bezirk, abends hinausgestellt, morgens abgeholt); Zahlen geschätzt.
+- **Durchwühlt: Tonne und Container 24 Spielstunden leer, Sperrmüll bis zur Abfuhr.** Grund: Befund 8 („eine Weile“ war bei Fassung 1 eine Minute über Mitternacht).
+- **Kleingeld 0,50–5,00 DM in Groschen; Tonträger Kassette 2 DM (45 %), Platte 3 DM (40 %), CD 8 DM (15 %).** Grund: Befunde 3 und 4 (10 DM ist ein Schein; 1996 wurden Platten massenhaft weggeworfen, CDs waren mehr wert). Werte geschätzt, keine Quelle.
+- **Kram 2–40 DM × Schicht, Platzhalter-Sorten [Kram 1]–[Kram 12]; Container immer Schicht „einfach“.** Grund: Spanne aus `preise.json` „fund“ (umgedeutet), Schicht aus `KLASSE[].beute` (umgedeutet); Befund 12 (keine Schicht eines fremden Hauses).
+- **Trödler kauft zu einem Drittel des Werts („Wert“ = Verkaufspreis beim Trödler), Geld wie Pfand: Topf der Bewohner → Kasse → Spieler, nur sauber.** Quelle: taz 2012 („fürs Dreifache“) – nicht 1996 (Befund 5); Frage an den Projektinhaber.
+- **Das nächste Ding zuerst; am selben Punkt der Sperrmüll vor der Tonne; mit voller Tasche das nächste Ding, das nichts oder Kleingeld hat.** Grund: Befunde 14, 19.
+- **Kein Wühlen und Verkaufen im Wagen, im Gewahrsam und drinnen (Unterschlupf, Lackierer).** Grund: Befund 10, wie die Ware.
+- **Festnahme: die Tasche bleibt.** Grund: wie Flaschenbeutel und Gitarre (A3); Frage an den Projektinhaber.
+- **Leute reagieren nicht aufs Wühlen (Ereignis `fund_wuehlen` nur mit Reichweite 0).** Grund: kein Job-Paket; `npc.js` bleibt unverändert. Frage: sollen Passanten schauen?

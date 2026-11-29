@@ -333,7 +333,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
       if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kVoll, kW, kVerk, kVor]) => { const A = window.__ausbauA(), fd = A.a8.fd, wi = window.__wirtschaft(), g = window.__geld().g, aus = { meld: [] };
           __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); let L = wi.hier(); aus.laden = L && L.id; aus.art = L && L.art; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Trödel');
           if (!L || L.art !== 'troedel') return aus;
-          // der Trödler muss offen sein: sonst bis morgen 9 Uhr vorspulen (höchstens 3-mal, Sonntag)
+          // der Trödler muss offen sein: sonst 24 Spielstunden vorspulen (höchstens 3-mal, Sonntag)
           aus.vorgespult = 0; while (fd._zu(wi.w.laeden.get(L.id)) && aus.vorgespult < 3) { eval(kVor); __schritt(0.05, 2); aus.vorgespult++; }
           aus.offen = !fd._zu(wi.w.laeden.get(L.id)); const g0 = fd.z.gewuehlt;
           for (let n = 0; n < 60 && !fd.tasche.length; n++) { eval(kVoll); __schritt(0.05, 2); eval(kW); aus.meld.push(A.a8.meldung()); }
@@ -345,7 +345,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           // Container am Lager: 1 m davor, durchwühlen
           __sprung(j); __schritt(0.05, 6); eval(kW); aus.cmeld = A.a8.meldung(); aus.cding = fd.zuletzt && fd.zuletzt.ding; aus.ctext = !!aus.cding && D.orte[j].soll.includes('Lager ' + aus.cding.slice(1) + ' ');
           aus.geld = g.pruefe(); aus.pruefe = fd.pruefe(); return aus; },
-          [pl[0][0], pl[1][0], knopf('Zum nächsten vollen Ding'), knopf('Durchwühlen (Ding hier)'), knopf('Alles verkaufen (Trödel hier)'), knopf('Bis morgen 9 Uhr vorspulen')]);
+          [pl[0][0], pl[1][0], knopf('Zum nächsten vollen Ding'), knopf('Durchwühlen (Ding hier)'), knopf('Alles verkaufen (Trödel hier)'), knopf('24 Spielstunden vorspulen')]);
         console.log('A8a:', JSON.stringify(Object.assign({}, r, { meld: (r.meld || []).slice(-3), n_meld: (r.meld || []).length })));
         if (!r.laden || r.art !== 'troedel' || !r.text) f.push('A8a: Sprungpunkt steht nicht am genannten Trödler ' + JSON.stringify(r));
         else if (!r.offen) f.push('A8a: Trödler nach 3-mal Vorspulen noch zu ' + JSON.stringify(r));
